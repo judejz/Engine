@@ -19,7 +19,7 @@
 #include "string_ex.h"
 
 namespace {
-    constexpr OHOS::HiviewDFX::HiLogLabel LABEL = {LOG_CORE, LOG_DOMAIN_RECORDER, "RecorderProfilesXmlParser"};
+constexpr OHOS::HiviewDFX::HiLogLabel LABEL = { LOG_CORE, LOG_DOMAIN_RECORDER, "RecorderProfilesXmlParser" };
 }
 
 namespace OHOS {
@@ -43,57 +43,57 @@ const std::vector<std::string> M4A_AUDIO_CODEC_VECTOR = {
 };
 
 const std::unordered_map<std::string, std::vector<std::string>> CONTAINER_VIDEOCAPS_VIDEO_MAP = {
-    {"mp4", MP4_VIDEO_CODEC_VECTOR},
+    { "mp4", MP4_VIDEO_CODEC_VECTOR },
 };
 
 const std::unordered_map<std::string, std::vector<std::string>> CONTAINER_VIDEOCAPS_AUDIO_MAP = {
-    {"mp4", MP4_AUDIO_CODEC_VECTOR},
+    { "mp4", MP4_AUDIO_CODEC_VECTOR },
 };
 
 const std::unordered_map<std::string, std::vector<std::string>> CONTAINER_AUDIOCAPS_AUDIO_MAP = {
-    {"m4a", M4A_AUDIO_CODEC_VECTOR},
+    { "m4a", M4A_AUDIO_CODEC_VECTOR },
 };
 
 const std::unordered_map<std::string, int> SOURCE_TYPE_MAP = {
-    {"CameraRecorder", static_cast<int>(ProfileSourceType::PORFILE_SOURCE_CAMERA_RECORDER)},
-    {"VirtualDisplay", static_cast<int>(ProfileSourceType::PORFILE_SOURCE_VIRTUAL_DISPLAY)},
+    { "CameraRecorder", static_cast<int>(ProfileSourceType::PORFILE_SOURCE_CAMERA_RECORDER) },
+    { "VirtualDisplay", static_cast<int>(ProfileSourceType::PORFILE_SOURCE_VIRTUAL_DISPLAY) },
 };
 
 const std::unordered_map<std::string, std::string> SOURCE_TYPE_ID_MAP = {
-    {"CameraRecorder", "cameraId"},
-    {"VirtualDisplay", "displayId"},
+    { "CameraRecorder", "cameraId" },
+    { "VirtualDisplay", "displayId" },
 };
 
 const std::unordered_map<std::string, int> PROFILE_QUALITY_MAP = {
-    {"low", RECORDER_QUALITY_LOW},
-    {"high", RECORDER_QUALITY_HIGH},
-    {"qcif", RECORDER_QUALITY_QCIF},
-    {"cif", RECORDER_QUALITY_CIF},
-    {"480p", RECORDER_QUALITY_480P},
-    {"720p", RECORDER_QUALITY_720P},
-    {"1080p", RECORDER_QUALITY_1080P},
-    {"qvga", RECORDER_QUALITY_QVGA},
-    {"2160p", RECORDER_QUALITY_2160P},
-    {"timelapse_low", RECORDER_QUALITY_TIME_LAPSE_LOW},
-    {"timelapse_high", RECORDER_QUALITY_TIME_LAPSE_HIGH},
-    {"timelapse_qcif", RECORDER_QUALITY_TIME_LAPSE_QCIF},
-    {"timelapse_cif", RECORDER_QUALITY_TIME_LAPSE_CIF},
-    {"timelapse_480p", RECORDER_QUALITY_TIME_LAPSE_480P},
-    {"timelapse_720p", RECORDER_QUALITY_TIME_LAPSE_720P},
-    {"timelapse_1080p", RECORDER_QUALITY_TIME_LAPSE_1080P},
-    {"timelapse_qvga", RECORDER_QUALITY_TIME_LAPSE_QVGA},
-    {"timelapse_2160p", RECORDER_QUALITY_TIME_LAPSE_2160P},
-    {"highspeed_low", RECORDER_QUALITY_HIGH_SPEED_LOW},
-    {"highspeed_high", RECORDER_QUALITY_HIGH_SPEED_HIGH},
-    {"highspeed_480p", RECORDER_QUALITY_HIGH_SPEED_480P},
-    {"highspeed_720p", RECORDER_QUALITY_HIGH_SPEED_720P},
-    {"highspeed_1080p", RECORDER_QUALITY_HIGH_SPEED_1080P},
+    { "low", RECORDER_QUALITY_LOW },
+    { "high", RECORDER_QUALITY_HIGH },
+    { "qcif", RECORDER_QUALITY_QCIF },
+    { "cif", RECORDER_QUALITY_CIF },
+    { "480p", RECORDER_QUALITY_480P },
+    { "720p", RECORDER_QUALITY_720P },
+    { "1080p", RECORDER_QUALITY_1080P },
+    { "qvga", RECORDER_QUALITY_QVGA },
+    { "2160p", RECORDER_QUALITY_2160P },
+    { "timelapse_low", RECORDER_QUALITY_TIME_LAPSE_LOW },
+    { "timelapse_high", RECORDER_QUALITY_TIME_LAPSE_HIGH },
+    { "timelapse_qcif", RECORDER_QUALITY_TIME_LAPSE_QCIF },
+    { "timelapse_cif", RECORDER_QUALITY_TIME_LAPSE_CIF },
+    { "timelapse_480p", RECORDER_QUALITY_TIME_LAPSE_480P },
+    { "timelapse_720p", RECORDER_QUALITY_TIME_LAPSE_720P },
+    { "timelapse_1080p", RECORDER_QUALITY_TIME_LAPSE_1080P },
+    { "timelapse_qvga", RECORDER_QUALITY_TIME_LAPSE_QVGA },
+    { "timelapse_2160p", RECORDER_QUALITY_TIME_LAPSE_2160P },
+    { "highspeed_low", RECORDER_QUALITY_HIGH_SPEED_LOW },
+    { "highspeed_high", RECORDER_QUALITY_HIGH_SPEED_HIGH },
+    { "highspeed_480p", RECORDER_QUALITY_HIGH_SPEED_480P },
+    { "highspeed_720p", RECORDER_QUALITY_HIGH_SPEED_720P },
+    { "highspeed_1080p", RECORDER_QUALITY_HIGH_SPEED_1080P },
 };
 
 RecorderProfilesXmlParser::RecorderProfilesXmlParser()
 {
-    capabilityKeys_ = {"format", "codecMime", "bitrate", "width", "height", "frameRate",
-        "sampleRate", "channels", "quality", "duration", "name", "hasVideo"};
+    capabilityKeys_ = { "format", "codecMime", "bitrate", "width", "height", "frameRate", "sampleRate", "channels",
+        "quality", "duration", "name", "hasVideo" };
     MEDIA_LOGD("0x%{public}06" PRIXPTR " Instances create", FAKE_POINTER(this));
 }
 
@@ -102,14 +102,14 @@ RecorderProfilesXmlParser::~RecorderProfilesXmlParser()
     MEDIA_LOGD("0x%{public}06" PRIXPTR " Instances destroy", FAKE_POINTER(this));
 }
 
-bool RecorderProfilesXmlParser::ParseInternal(xmlNode *node)
+bool RecorderProfilesXmlParser::ParseInternal(xmlNode* node)
 {
     containerFormatArray_.clear();
     videoEncoderCapsArray_.clear();
     audioEncoderCapsArray_.clear();
     capabilityDataArray_.clear();
 
-    xmlNode *currNode = node;
+    xmlNode* currNode = node;
     for (; currNode != nullptr; currNode = currNode->next) {
         if (currNode->type == XML_ELEMENT_NODE) {
             switch (GetNodeNameAsInt(currNode)) {
@@ -132,7 +132,7 @@ bool RecorderProfilesXmlParser::ParseInternal(xmlNode *node)
 }
 
 bool RecorderProfilesXmlParser::SetCapabilityIntData(std::unordered_map<std::string, int32_t&> dataMap,
-    const std::string &capabilityKey, const std::string &capabilityValue) const
+    const std::string& capabilityKey, const std::string& capabilityValue) const
 {
     if (PROFILE_QUALITY_MAP.find(capabilityValue) != PROFILE_QUALITY_MAP.end()) {
         dataMap.at(capabilityKey) = PROFILE_QUALITY_MAP.at(capabilityValue);
@@ -148,7 +148,7 @@ bool RecorderProfilesXmlParser::SetCapabilityIntData(std::unordered_map<std::str
 }
 
 bool RecorderProfilesXmlParser::SetCapabilityVectorData(std::unordered_map<std::string, std::vector<int32_t>&> dataMap,
-    const std::string &capabilityKey, const std::string &capabilityValue) const
+    const std::string& capabilityKey, const std::string& capabilityValue) const
 {
     std::vector<std::string> spilt;
     std::vector<int32_t> array;
@@ -167,9 +167,9 @@ bool RecorderProfilesXmlParser::SetCapabilityVectorData(std::unordered_map<std::
     return true;
 }
 
-bool RecorderProfilesXmlParser::ParseRecorderCapsData(xmlNode *node)
+bool RecorderProfilesXmlParser::ParseRecorderCapsData(xmlNode* node)
 {
-    xmlNode *child = node->xmlChildrenNode;
+    xmlNode* child = node->xmlChildrenNode;
 
     for (; child; child = child->next) {
         if (xmlStrcmp(child->name, reinterpret_cast<const xmlChar*>("ContainerFormat")) == 0) {
@@ -190,15 +190,15 @@ bool RecorderProfilesXmlParser::ParseRecorderCapsData(xmlNode *node)
     return true;
 }
 
-bool RecorderProfilesXmlParser::ParseRecorderContainerFormatData(xmlNode *node)
+bool RecorderProfilesXmlParser::ParseRecorderContainerFormatData(xmlNode* node)
 {
     ContainerFormatInfo containerFormatInfo;
 
     for (auto it = capabilityKeys_.begin(); it != capabilityKeys_.end(); it++) {
         std::string capabilityValue;
         if (xmlHasProp(node, reinterpret_cast<xmlChar*>(const_cast<char*>((*it).c_str())))) {
-            capabilityValue = std::string(reinterpret_cast<char*>(xmlGetProp(node,
-                reinterpret_cast<xmlChar*>(const_cast<char*>((*it).c_str())))));
+            capabilityValue = std::string(reinterpret_cast<char*>(
+                xmlGetProp(node, reinterpret_cast<xmlChar*>(const_cast<char*>((*it).c_str())))));
             bool ret = SetContainerFormat(containerFormatInfo, (*it), capabilityValue);
             CHECK_AND_RETURN_RET_LOG(ret != false, false, "SetContainerFormat failed");
         }
@@ -208,15 +208,15 @@ bool RecorderProfilesXmlParser::ParseRecorderContainerFormatData(xmlNode *node)
     return true;
 }
 
-bool RecorderProfilesXmlParser::ParseRecorderEncodeCapsData(xmlNode *node, bool isVideo)
+bool RecorderProfilesXmlParser::ParseRecorderEncodeCapsData(xmlNode* node, bool isVideo)
 {
     RecorderProfilesData capabilityData;
 
     for (auto it = capabilityKeys_.begin(); it != capabilityKeys_.end(); it++) {
         std::string capabilityValue;
         if (xmlHasProp(node, reinterpret_cast<xmlChar*>(const_cast<char*>((*it).c_str())))) {
-            capabilityValue = std::string(reinterpret_cast<char*>(xmlGetProp(node,
-                reinterpret_cast<xmlChar*>(const_cast<char*>((*it).c_str())))));
+            capabilityValue = std::string(reinterpret_cast<char*>(
+                xmlGetProp(node, reinterpret_cast<xmlChar*>(const_cast<char*>((*it).c_str())))));
             bool ret = false;
             if (isVideo) {
                 ret = SetVideoRecorderCaps(capabilityData, (*it), capabilityValue);
@@ -237,11 +237,11 @@ bool RecorderProfilesXmlParser::ParseRecorderEncodeCapsData(xmlNode *node, bool 
     return true;
 }
 
-bool RecorderProfilesXmlParser::SetContainerFormat(ContainerFormatInfo &data, const std::string &capabilityKey,
-                                                   const std::string &capabilityValue)
+bool RecorderProfilesXmlParser::SetContainerFormat(
+    ContainerFormatInfo& data, const std::string& capabilityKey, const std::string& capabilityValue)
 {
-    std::unordered_map<std::string, std::string&> capabilityStringMap = {
-        {"name", data.name}, {"hasVideo", data.hasVideo}};
+    std::unordered_map<std::string, std::string&> capabilityStringMap = { { "name", data.name },
+        { "hasVideo", data.hasVideo } };
 
     bool ret = false;
     if (capabilityStringMap.find(capabilityKey) != capabilityStringMap.end()) {
@@ -254,15 +254,15 @@ bool RecorderProfilesXmlParser::SetContainerFormat(ContainerFormatInfo &data, co
     return true;
 }
 
-bool RecorderProfilesXmlParser::SetVideoRecorderCaps(RecorderProfilesData &data, const std::string &capabilityKey,
-                                                     const std::string &capabilityValue)
+bool RecorderProfilesXmlParser::SetVideoRecorderCaps(
+    RecorderProfilesData& data, const std::string& capabilityKey, const std::string& capabilityValue)
 {
-    std::unordered_map<std::string, std::string&> capabilityStringMap = {
-        {"codecMime", data.videoCaps.videoEncoderMime}};
+    std::unordered_map<std::string, std::string&> capabilityStringMap = { { "codecMime",
+        data.videoCaps.videoEncoderMime } };
 
-    std::unordered_map<std::string, Range&> capabilityRangeMap = {
-        {"bitrate", data.videoCaps.videoBitrateRange}, {"width", data.videoCaps.videoWidthRange},
-        {"height", data.videoCaps.videoHeightRange}, {"frameRate", data.videoCaps.videoFramerateRange}};
+    std::unordered_map<std::string, Range&> capabilityRangeMap = { { "bitrate", data.videoCaps.videoBitrateRange },
+        { "width", data.videoCaps.videoWidthRange }, { "height", data.videoCaps.videoHeightRange },
+        { "frameRate", data.videoCaps.videoFramerateRange } };
 
     bool ret = false;
     if (capabilityStringMap.find(capabilityKey) != capabilityStringMap.end()) {
@@ -278,17 +278,16 @@ bool RecorderProfilesXmlParser::SetVideoRecorderCaps(RecorderProfilesData &data,
     return true;
 }
 
-bool RecorderProfilesXmlParser::SetAudioRecorderCaps(RecorderProfilesData &data, const std::string &capabilityKey,
-                                                     const std::string &capabilityValue)
+bool RecorderProfilesXmlParser::SetAudioRecorderCaps(
+    RecorderProfilesData& data, const std::string& capabilityKey, const std::string& capabilityValue)
 {
-    std::unordered_map<std::string, std::string&> capabilityStringMap = {
-        {"codecMime", data.audioCaps.mimeType}};
+    std::unordered_map<std::string, std::string&> capabilityStringMap = { { "codecMime", data.audioCaps.mimeType } };
 
-    std::unordered_map<std::string, Range&> capabilityRangeMap = {
-        {"bitrate", data.audioCaps.bitrate}, {"channels", data.audioCaps.channels}};
+    std::unordered_map<std::string, Range&> capabilityRangeMap = { { "bitrate", data.audioCaps.bitrate },
+        { "channels", data.audioCaps.channels } };
 
-    std::unordered_map<std::string, std::vector<int32_t>&> capabilityVectorMap = {
-        {"sampleRate", data.audioCaps.sampleRate}};
+    std::unordered_map<std::string, std::vector<int32_t>&> capabilityVectorMap = { { "sampleRate",
+        data.audioCaps.sampleRate } };
 
     bool ret = false;
     if (capabilityStringMap.find(capabilityKey) != capabilityStringMap.end()) {
@@ -319,7 +318,7 @@ void RecorderProfilesXmlParser::PackageRecorderCaps()
     MEDIA_LOGD("RecorderProfilesXmlParser::PackageRecorderCaps end");
 }
 
-void RecorderProfilesXmlParser::PackageVideoRecorderCaps(const std::string &formatType)
+void RecorderProfilesXmlParser::PackageVideoRecorderCaps(const std::string& formatType)
 {
     if ((CONTAINER_VIDEOCAPS_VIDEO_MAP.find(formatType) == CONTAINER_VIDEOCAPS_VIDEO_MAP.end()) ||
         (CONTAINER_VIDEOCAPS_AUDIO_MAP.find(formatType) == CONTAINER_VIDEOCAPS_AUDIO_MAP.end())) {
@@ -339,7 +338,7 @@ void RecorderProfilesXmlParser::PackageVideoRecorderCaps(const std::string &form
 }
 
 void RecorderProfilesXmlParser::PaddingVideoCapsByAudioCaps(
-    const std::string &formatType, RecorderProfilesData &videoData)
+    const std::string& formatType, RecorderProfilesData& videoData)
 {
     for (auto itAudio = audioEncoderCapsArray_.begin(); itAudio != audioEncoderCapsArray_.end(); itAudio++) {
         auto itAudioCodec = find(CONTAINER_VIDEOCAPS_AUDIO_MAP.at(formatType).begin(),
@@ -355,7 +354,7 @@ void RecorderProfilesXmlParser::PaddingVideoCapsByAudioCaps(
     MEDIA_LOGD("RecorderProfilesXmlParser::PaddingVideoCapsByAudioCaps end");
 }
 
-void RecorderProfilesXmlParser::PackageAudioRecorderCaps(const std::string &formatType)
+void RecorderProfilesXmlParser::PackageAudioRecorderCaps(const std::string& formatType)
 {
     if (CONTAINER_AUDIOCAPS_AUDIO_MAP.find(formatType) == CONTAINER_AUDIOCAPS_AUDIO_MAP.end()) {
         MEDIA_LOGE("formatType not found in CONTAINER_AUDIOCAPS_AUDIO_MAP");
@@ -373,9 +372,9 @@ void RecorderProfilesXmlParser::PackageAudioRecorderCaps(const std::string &form
     MEDIA_LOGD("RecorderProfilesXmlParser::PackageAudioRecorderCaps end");
 }
 
-bool RecorderProfilesXmlParser::ParseRecorderProfilesData(xmlNode *node)
+bool RecorderProfilesXmlParser::ParseRecorderProfilesData(xmlNode* node)
 {
-    xmlNode *child = node->xmlChildrenNode;
+    xmlNode* child = node->xmlChildrenNode;
 
     for (; child; child = child->next) {
         for (auto it = SOURCE_TYPE_ID_MAP.begin(); it != SOURCE_TYPE_ID_MAP.end(); it++) {
@@ -387,13 +386,13 @@ bool RecorderProfilesXmlParser::ParseRecorderProfilesData(xmlNode *node)
     return true;
 }
 
-bool RecorderProfilesXmlParser::ParseRecorderProfilesSourceData(const std::string &sourceType, xmlNode *node)
+bool RecorderProfilesXmlParser::ParseRecorderProfilesSourceData(const std::string& sourceType, xmlNode* node)
 {
     if (xmlStrcmp(node->name, reinterpret_cast<const xmlChar*>(sourceType.c_str())) == 0) {
         std::string property = SOURCE_TYPE_ID_MAP.at(sourceType);
         if (xmlHasProp(node, reinterpret_cast<xmlChar*>(const_cast<char*>(property.c_str())))) {
-            std::string capabilityValue = std::string(reinterpret_cast<char*>(xmlGetProp(node,
-                reinterpret_cast<xmlChar*>(const_cast<char*>(property.c_str())))));
+            std::string capabilityValue = std::string(reinterpret_cast<char*>(
+                xmlGetProp(node, reinterpret_cast<xmlChar*>(const_cast<char*>(property.c_str())))));
             int32_t id = 0;
             if (!StrToInt(capabilityValue, id)) {
                 MEDIA_LOGE("call StrToInt func false, input str is: %{public}s", capabilityValue.c_str());
@@ -414,9 +413,9 @@ bool RecorderProfilesXmlParser::ParseRecorderProfilesSourceData(const std::strin
     return true;
 }
 
-bool RecorderProfilesXmlParser::ParseRecorderProfileSettingsData(xmlNode *node, RecorderProfilesData &capabilityData)
+bool RecorderProfilesXmlParser::ParseRecorderProfileSettingsData(xmlNode* node, RecorderProfilesData& capabilityData)
 {
-    xmlNode *child = node->xmlChildrenNode;
+    xmlNode* child = node->xmlChildrenNode;
     for (; child; child = child->next) {
         if (xmlStrcmp(child->name, reinterpret_cast<const xmlChar*>("ProfileSettings")) == 0) {
             bool ret = true;
@@ -434,21 +433,20 @@ bool RecorderProfilesXmlParser::ParseRecorderProfileSettingsData(xmlNode *node, 
 }
 
 bool RecorderProfilesXmlParser::ParseVideoRecorderProfiles(
-    xmlNode *node, RecorderProfilesData &capabilityData, const std::string &capabilityKey)
+    xmlNode* node, RecorderProfilesData& capabilityData, const std::string& capabilityKey)
 {
     if (xmlHasProp(node, reinterpret_cast<xmlChar*>(const_cast<char*>(capabilityKey.c_str())))) {
-        std::string capabilityValue = std::string(reinterpret_cast<char*>(xmlGetProp(node,
-            reinterpret_cast<xmlChar*>(const_cast<char*>(capabilityKey.c_str())))));
+        std::string capabilityValue = std::string(reinterpret_cast<char*>(
+            xmlGetProp(node, reinterpret_cast<xmlChar*>(const_cast<char*>(capabilityKey.c_str())))));
         bool ret = SetVideoRecorderProfiles(capabilityData, capabilityKey, capabilityValue);
         CHECK_AND_RETURN_RET_LOG(ret != false, false, "SetVideoRecorderProfiles failed");
     }
     return true;
 }
 
-bool RecorderProfilesXmlParser::ParseRecorderProfileVideoAudioData(xmlNode *node,
-    RecorderProfilesData &capabilityData)
+bool RecorderProfilesXmlParser::ParseRecorderProfileVideoAudioData(xmlNode* node, RecorderProfilesData& capabilityData)
 {
-    xmlNode *leafChild = node->xmlChildrenNode;
+    xmlNode* leafChild = node->xmlChildrenNode;
     for (; leafChild; leafChild = leafChild->next) {
         if (xmlStrcmp(leafChild->name, reinterpret_cast<const xmlChar*>("Video")) == 0) {
             for (auto it = capabilityKeys_.begin(); it != capabilityKeys_.end(); it++) {
@@ -470,11 +468,11 @@ bool RecorderProfilesXmlParser::ParseRecorderProfileVideoAudioData(xmlNode *node
 }
 
 bool RecorderProfilesXmlParser::ParseVideoRecorderProfilesForVideoAudioData(
-    xmlNode *node, RecorderProfilesData &capabilityData, const std::string &capabilityKey)
+    xmlNode* node, RecorderProfilesData& capabilityData, const std::string& capabilityKey)
 {
     if (xmlHasProp(node, reinterpret_cast<xmlChar*>(const_cast<char*>(capabilityKey.c_str())))) {
-        std::string capabilityValue = std::string(reinterpret_cast<char*>(xmlGetProp(node,
-            reinterpret_cast<xmlChar*>(const_cast<char*>(capabilityKey.c_str())))));
+        std::string capabilityValue = std::string(reinterpret_cast<char*>(
+            xmlGetProp(node, reinterpret_cast<xmlChar*>(const_cast<char*>(capabilityKey.c_str())))));
         capabilityData.mediaProfileType = RECORDER_TYPE_PROFILE;
         bool ret = SetVideoRecorderProfiles(capabilityData, capabilityKey, capabilityValue);
         CHECK_AND_RETURN_RET_LOG(ret != false, false, "SetVideoRecorderProfiles failed");
@@ -483,27 +481,28 @@ bool RecorderProfilesXmlParser::ParseVideoRecorderProfilesForVideoAudioData(
 }
 
 bool RecorderProfilesXmlParser::ParseAudioRecorderProfiles(
-    xmlNode *node, RecorderProfilesData &capabilityData, const std::string &capabilityKey)
+    xmlNode* node, RecorderProfilesData& capabilityData, const std::string& capabilityKey)
 {
     if (xmlHasProp(node, reinterpret_cast<xmlChar*>(const_cast<char*>(capabilityKey.c_str())))) {
-        std::string capabilityValue = std::string(reinterpret_cast<char*>(xmlGetProp(node,
-            reinterpret_cast<xmlChar*>(const_cast<char*>(capabilityKey.c_str())))));
+        std::string capabilityValue = std::string(reinterpret_cast<char*>(
+            xmlGetProp(node, reinterpret_cast<xmlChar*>(const_cast<char*>(capabilityKey.c_str())))));
         bool ret = SetAudioRecorderProfiles(capabilityData, capabilityKey, capabilityValue);
         CHECK_AND_RETURN_RET_LOG(ret != false, false, "SetAudioRecorderProfiles failed");
     }
     return true;
 }
 
-bool RecorderProfilesXmlParser::SetVideoRecorderProfiles(RecorderProfilesData &data, const std::string &capabilityKey,
-                                                         const std::string &capabilityValue)
+bool RecorderProfilesXmlParser::SetVideoRecorderProfiles(
+    RecorderProfilesData& data, const std::string& capabilityKey, const std::string& capabilityValue)
 {
     std::unordered_map<std::string, std::string&> capabilityStringMap = {
-        {"format", data.recorderProfile.containerFormatType}, {"codecMime", data.recorderProfile.videoCodec}};
+        { "format", data.recorderProfile.containerFormatType }, { "codecMime", data.recorderProfile.videoCodec }
+    };
 
-    std::unordered_map<std::string, int32_t&> capabilityIntMap = {
-        {"duration", data.recorderProfile.durationTime}, {"bitrate", data.recorderProfile.videoBitrate},
-        {"width", data.recorderProfile.videoFrameWidth}, {"height", data.recorderProfile.videoFrameHeight},
-        {"frameRate", data.recorderProfile.videoFrameRate}, {"quality", data.recorderProfile.qualityLevel}};
+    std::unordered_map<std::string, int32_t&> capabilityIntMap = { { "duration", data.recorderProfile.durationTime },
+        { "bitrate", data.recorderProfile.videoBitrate }, { "width", data.recorderProfile.videoFrameWidth },
+        { "height", data.recorderProfile.videoFrameHeight }, { "frameRate", data.recorderProfile.videoFrameRate },
+        { "quality", data.recorderProfile.qualityLevel } };
 
     bool ret = false;
     if (capabilityStringMap.find(capabilityKey) != capabilityStringMap.end()) {
@@ -519,15 +518,15 @@ bool RecorderProfilesXmlParser::SetVideoRecorderProfiles(RecorderProfilesData &d
     return true;
 }
 
-bool RecorderProfilesXmlParser::SetAudioRecorderProfiles(RecorderProfilesData &data, const std::string &capabilityKey,
-                                                         const std::string &capabilityValue)
+bool RecorderProfilesXmlParser::SetAudioRecorderProfiles(
+    RecorderProfilesData& data, const std::string& capabilityKey, const std::string& capabilityValue)
 {
     std::unordered_map<std::string, std::string&> capabilityStringMap = {
-        {"format", data.recorderProfile.containerFormatType}, {"codecMime", data.recorderProfile.audioCodec}};
+        { "format", data.recorderProfile.containerFormatType }, { "codecMime", data.recorderProfile.audioCodec }
+    };
 
-    std::unordered_map<std::string, int32_t&> capabilityIntMap = {
-        {"bitrate", data.recorderProfile.audioBitrate}, {"sampleRate", data.recorderProfile.audioSampleRate},
-        {"channels", data.recorderProfile.audioChannels}};
+    std::unordered_map<std::string, int32_t&> capabilityIntMap = { { "bitrate", data.recorderProfile.audioBitrate },
+        { "sampleRate", data.recorderProfile.audioSampleRate }, { "channels", data.recorderProfile.audioChannels } };
 
     bool ret = false;
     if (capabilityStringMap.find(capabilityKey) != capabilityStringMap.end()) {
@@ -543,7 +542,7 @@ bool RecorderProfilesXmlParser::SetAudioRecorderProfiles(RecorderProfilesData &d
     return true;
 }
 
-RecorderProfilesNodeName RecorderProfilesXmlParser::GetNodeNameAsInt(xmlNode *node)
+RecorderProfilesNodeName RecorderProfilesXmlParser::GetNodeNameAsInt(xmlNode* node)
 {
     if (!xmlStrcmp(node->name, reinterpret_cast<const xmlChar*>("RecorderConfigurations"))) {
         return RecorderProfilesNodeName::RECORDER_CONFIGURATIONS;
@@ -560,5 +559,5 @@ std::vector<RecorderProfilesData> RecorderProfilesXmlParser::GetRecorderProfileD
 {
     return this->capabilityDataArray_;
 }
-}  // namespace Media
-}  // namespace OHOS
+} // namespace Media
+} // namespace OHOS

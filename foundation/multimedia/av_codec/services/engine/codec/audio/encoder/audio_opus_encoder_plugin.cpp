@@ -26,7 +26,7 @@
 #include "audio_opus_encoder_plugin.h"
 
 namespace {
-constexpr OHOS::HiviewDFX::HiLogLabel LABEL = {LOG_CORE, LOG_DOMAIN_AUDIO, "AvCodec-AudioOpusEncoderPlugin"};
+constexpr OHOS::HiviewDFX::HiLogLabel LABEL = { LOG_CORE, LOG_DOMAIN_AUDIO, "AvCodec-AudioOpusEncoderPlugin" };
 constexpr std::string_view AUDIO_CODEC_NAME = "opus";
 constexpr int32_t INITVAL = -1;
 constexpr float TIME_S = 0.02;
@@ -37,16 +37,14 @@ constexpr int32_t MIN_COMPLEX = 1;
 constexpr int32_t MAX_COMPLEX = 10;
 constexpr int32_t MIN_BITRATE = 6000;
 constexpr int32_t MAX_BITRATE = 510000;
-static const int32_t OPUS_ENCODER_SAMPLE_RATE_TABLE[] = {
-    8000, 12000, 16000, 24000, 48000
-};
-}
+static const int32_t OPUS_ENCODER_SAMPLE_RATE_TABLE[] = { 8000, 12000, 16000, 24000, 48000 };
+} // namespace
 
 namespace OHOS {
 namespace MediaAVCodec {
 AudioOpusEncoderPlugin::AudioOpusEncoderPlugin()
-    : PluginCodecPtr(nullptr), fbytes(nullptr), len(-1), codeData(nullptr), sampleFmt(-1),
-      channels(-1), sampleRate(-1), bitRate(-1), complexity(-1)
+    : PluginCodecPtr(nullptr), fbytes(nullptr), len(-1), codeData(nullptr), sampleFmt(-1), channels(-1), sampleRate(-1),
+      bitRate(-1), complexity(-1)
 {
     ret = 0;
     handle = dlopen("libav_codec_ext_base.z.so", 1);
@@ -54,8 +52,8 @@ AudioOpusEncoderPlugin::AudioOpusEncoderPlugin()
         ret = -1;
         AVCODEC_LOGE("AudioOpusEncoderPlugin dlopen error, check .so file exist");
     }
-    OpusPluginClassCreateFun* PluginCodecCreate = (OpusPluginClassCreateFun *)dlsym(handle,
-        "OpusPluginClassEncoderCreate");
+    OpusPluginClassCreateFun* PluginCodecCreate =
+        (OpusPluginClassCreateFun*)dlsym(handle, "OpusPluginClassEncoderCreate");
     if (!PluginCodecCreate) {
         ret = -1;
         AVCODEC_LOGE("AudioOpusEncoderPlugin dlsym error, check .so file has this function");
@@ -106,7 +104,7 @@ int32_t AudioOpusEncoderPlugin::CheckSampleFormat()
     return AVCodecServiceErrCode::AVCS_ERR_OK;
 }
 
-int32_t AudioOpusEncoderPlugin::Init(const Format &format)
+int32_t AudioOpusEncoderPlugin::Init(const Format& format)
 {
     if (!PluginCodecPtr) {
         AVCODEC_LOGE("AudioOpusEncoderPlugin Init dlopen or dlsym error");
@@ -115,7 +113,7 @@ int32_t AudioOpusEncoderPlugin::Init(const Format &format)
     channels = INITVAL;
     sampleRate = INITVAL;
     sampleFmt = INITVAL;
-    bitRate = (int64_t) INITVAL;
+    bitRate = (int64_t)INITVAL;
     complexity = INITVAL;
     format.GetIntValue(MediaDescriptionKey::MD_KEY_CHANNEL_COUNT, channels);
     format.GetIntValue(MediaDescriptionKey::MD_KEY_SAMPLE_RATE, sampleRate);
@@ -138,7 +136,7 @@ int32_t AudioOpusEncoderPlugin::Init(const Format &format)
     }
     ret = PluginCodecPtr->SetPluginParameter(CHANNEL, channels);
     ret = PluginCodecPtr->SetPluginParameter(SAMPLE_RATE, sampleRate);
-    ret = PluginCodecPtr->SetPluginParameter(BIT_RATE, (int32_t) bitRate);
+    ret = PluginCodecPtr->SetPluginParameter(BIT_RATE, (int32_t)bitRate);
     ret = PluginCodecPtr->SetPluginParameter(COMPLEXITY, complexity);
     ret = PluginCodecPtr->Init();
     if (ret != AVCodecServiceErrCode::AVCS_ERR_OK) {
@@ -147,7 +145,7 @@ int32_t AudioOpusEncoderPlugin::Init(const Format &format)
     return AVCodecServiceErrCode::AVCS_ERR_OK;
 }
 
-int32_t AudioOpusEncoderPlugin::ProcessSendData(const std::shared_ptr<AudioBufferInfo> &inputBuffer)
+int32_t AudioOpusEncoderPlugin::ProcessSendData(const std::shared_ptr<AudioBufferInfo>& inputBuffer)
 {
     if (!inputBuffer) {
         AVCODEC_LOGE("AudioOpusEncoderPlugin inputBuffer is nullptr");
@@ -162,9 +160,9 @@ int32_t AudioOpusEncoderPlugin::ProcessSendData(const std::shared_ptr<AudioBuffe
         auto attr = inputBuffer->GetBufferAttr();
         bool isEos = inputBuffer->CheckIsEos();
         AVCODEC_LOGD("SendBuffer buffer size:%{public}d", attr.size);
-        if (attr.size != ((int32_t) (sampleRate*TIME_S))*channels*sizeof(short) && !isEos) {
+        if (attr.size != ((int32_t)(sampleRate * TIME_S)) * channels * sizeof(short) && !isEos) {
             AVCODEC_LOGE("SendBuffer buffer size:%{public}d, expect:%{public}f", attr.size,
-                ((int32_t) sampleRate*TIME_S*sizeof(short)*channels));
+                ((int32_t)sampleRate * TIME_S * sizeof(short) * channels));
             return AVCodecServiceErrCode::AVCS_ERR_INVALID_DATA;
         }
         if (!isEos) {
@@ -180,7 +178,7 @@ int32_t AudioOpusEncoderPlugin::ProcessSendData(const std::shared_ptr<AudioBuffe
     return AVCodecServiceErrCode::AVCS_ERR_OK;
 }
 
-int32_t AudioOpusEncoderPlugin::ProcessRecieveData(std::shared_ptr<AudioBufferInfo> &outBuffer)
+int32_t AudioOpusEncoderPlugin::ProcessRecieveData(std::shared_ptr<AudioBufferInfo>& outBuffer)
 {
     if (!PluginCodecPtr) {
         AVCODEC_LOGE("AudioOpusEncoderPlugin ProcessRecieveData dlopen or dlsym error");

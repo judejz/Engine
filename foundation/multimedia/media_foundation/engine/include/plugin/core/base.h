@@ -34,12 +34,12 @@ struct PluginBase;
 struct CallbackWrap {
     virtual ~CallbackWrap() = default;
 
-    virtual void OnEvent(const PluginEvent &event) = 0;
+    virtual void OnEvent(const PluginEvent& event) = 0;
 };
 
 class CallbackImpl : public Plugin::Callback {
 public:
-    void OnEvent(const PluginEvent &event) override
+    void OnEvent(const PluginEvent& event) override
     {
         callbackWrap_->OnEvent(event);
     }
@@ -50,14 +50,14 @@ public:
     }
 
 private:
-    CallbackWrap* callbackWrap_ {nullptr};
+    CallbackWrap* callbackWrap_ { nullptr };
 };
 
 class Base {
 public:
-    Base(const Base &) = delete;
+    Base(const Base&) = delete;
 
-    Base operator=(const Base &) = delete;
+    Base operator=(const Base&) = delete;
 
     virtual ~Base() = default;
 
@@ -73,11 +73,11 @@ public:
 
     virtual Status Stop();
 
-    virtual Status GetParameter(Tag tag, ValueType &value);
+    virtual Status GetParameter(Tag tag, ValueType& value);
 
-    virtual Status SetParameter(Tag tag, const ValueType &value);
+    virtual Status SetParameter(Tag tag, const ValueType& value);
 
-    virtual Status GetState(State &state);
+    virtual Status GetState(State& state);
 
     virtual std::shared_ptr<Allocator> GetAllocator();
 
@@ -98,7 +98,8 @@ protected:
     std::shared_ptr<PluginBase> plugin_;
 
     OHOS::Media::OSAL::Mutex stateChangeMutex_ {};
-    std::atomic<State> pluginState_ {State::CREATED};
+    std::atomic<State> pluginState_ { State::CREATED };
+
 private:
     CallbackImpl pluginCallback_ {};
 };

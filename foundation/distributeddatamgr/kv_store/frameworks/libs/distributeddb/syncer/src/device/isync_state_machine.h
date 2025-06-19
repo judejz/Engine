@@ -30,14 +30,14 @@ public:
     virtual ~ISyncStateMachine() {};
 
     // Init the SyncStateMachine, this function must be called before any other call.
-    virtual int Initialize(ISyncTaskContext *context, ISyncInterface *syncInterface,
-        const std::shared_ptr<Metadata> &metadata, ICommunicator *communicator) = 0;
+    virtual int Initialize(ISyncTaskContext* context, ISyncInterface* syncInterface,
+        const std::shared_ptr<Metadata>& metadata, ICommunicator* communicator) = 0;
 
     // start a sync step
     virtual int StartSync() = 0;
 
     // send Message to the StateMachine
-    virtual int ReceiveMessageCallback(Message *inMsg) = 0;
+    virtual int ReceiveMessageCallback(Message* inMsg) = 0;
 
     // call when timeout
     virtual int TimeoutCallback(TimerId timerId) = 0;
@@ -61,7 +61,7 @@ public:
     virtual void StopFeedDogForSync(SyncDirectionFlag flag) = 0;
 
     // check if need trigger query auto sync and get query from inMsg
-    virtual bool IsNeedTriggerQueryAutoSync(Message *inMsg, QuerySyncObject &query) = 0;
+    virtual bool IsNeedTriggerQueryAutoSync(Message* inMsg, QuerySyncObject& query) = 0;
 
     // Notify machine is closing, should release some lock
     virtual void NotifyClosing() = 0;

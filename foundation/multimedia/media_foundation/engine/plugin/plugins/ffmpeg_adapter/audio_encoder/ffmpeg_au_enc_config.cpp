@@ -23,16 +23,16 @@
 
 namespace {
 #define ASSIGN_IF_NOT_NULL(exec, target) \
-do { \
-    auto tmp = (exec); \
-    if (tmp != nullptr) { \
-        (target) = *tmp; \
-    } \
-} while (0) \
+    do {                                 \
+        auto tmp = (exec);               \
+        if (tmp != nullptr) {            \
+            (target) = *tmp;             \
+        }                                \
+    } while (0)
 
 using namespace OHOS::Media::Plugin;
 using namespace Ffmpeg;
-template <typename T>
+template<typename T>
 const T* FindTagInMap(Tag tag, const std::map<Tag, ValueType>& tagStore)
 {
     auto ite = tagStore.find(tag);
@@ -56,7 +56,7 @@ void ConfigAudioCommonAttr(AVCodecContext& codecContext, const std::map<Tag, Val
             codecContext.sample_fmt = ffFmt;
         }
     }
-    auto layoutPtr  = FindTagInMap<AudioChannelLayout>(Tag::AUDIO_CHANNEL_LAYOUT, tagStore);
+    auto layoutPtr = FindTagInMap<AudioChannelLayout>(Tag::AUDIO_CHANNEL_LAYOUT, tagStore);
     if (layoutPtr != nullptr) {
         auto ffLayout = ConvertChannelLayoutToFFmpeg(*layoutPtr);
         codecContext.channel_layout = ffLayout;
@@ -78,10 +78,8 @@ void ConfigAacCodec(AVCodecContext& codecContext, const std::map<Tag, ValueType>
     }
 }
 using ConfigFunc = std::function<void(AVCodecContext&, const std::map<Tag, ValueType>&)>;
-std::map<AVCodecID, ConfigFunc> g_ConfigFuncMap = {
-    {AV_CODEC_ID_AAC, ConfigAacCodec},
-    {AV_CODEC_ID_AAC_LATM, ConfigAacCodec}
-};
+std::map<AVCodecID, ConfigFunc> g_ConfigFuncMap = { { AV_CODEC_ID_AAC, ConfigAacCodec },
+    { AV_CODEC_ID_AAC_LATM, ConfigAacCodec } };
 
 void GetAudioCommonAttr(const AVCodecContext& codecContext, Tag tag, ValueType& outVal)
 {
@@ -115,11 +113,9 @@ void GetAacAttr(const AVCodecContext& codecContext, Tag tag, ValueType& outVal)
 }
 
 using GetAttrFunc = std::function<void(const AVCodecContext&, Tag, ValueType&)>;
-std::map<AVCodecID, GetAttrFunc> g_GetAttrFuncMap = {
-    {AV_CODEC_ID_AAC, GetAacAttr},
-    {AV_CODEC_ID_AAC_LATM, GetAacAttr}
-};
-}
+std::map<AVCodecID, GetAttrFunc> g_GetAttrFuncMap = { { AV_CODEC_ID_AAC, GetAacAttr },
+    { AV_CODEC_ID_AAC_LATM, GetAacAttr } };
+} // namespace
 
 namespace OHOS {
 namespace Media {
@@ -145,7 +141,7 @@ Status GetAudioEncoderParameters(const AVCodecContext& codecContext, Tag tag, Pl
         return Status::ERROR_INVALID_PARAMETER;
     }
 }
-} // Ffmpeg
+} // namespace Ffmpeg
 } // namespace Plugin
 } // namespace Media
 } // namespace OHOS

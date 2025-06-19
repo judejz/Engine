@@ -18,8 +18,8 @@
 
 namespace OHOS {
 namespace Media {
-sptr<IRemoteObject> MediaServiceProxyFuzzer::GetSubSystemAbility(IStandardMediaService::MediaSystemAbility subSystemId,
-    const sptr<IRemoteObject> &listener)
+sptr<IRemoteObject> MediaServiceProxyFuzzer::GetSubSystemAbility(
+    IStandardMediaService::MediaSystemAbility subSystemId, const sptr<IRemoteObject>& listener)
 {
     MessageParcel data;
     MessageParcel reply;
@@ -38,5 +38,5 @@ sptr<IRemoteObject> MediaServiceProxyFuzzer::GetSubSystemAbility(IStandardMediaS
     }
     return reply.ReadRemoteObject();
 }
-}
-}
+} // namespace Media
+} // namespace OHOS

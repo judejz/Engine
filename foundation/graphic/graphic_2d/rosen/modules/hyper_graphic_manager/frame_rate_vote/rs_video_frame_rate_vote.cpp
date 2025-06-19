@@ -22,13 +22,12 @@
 namespace OHOS {
 namespace Rosen {
 namespace {
-    const static uint32_t NORMAL_RATE_MIN = 1;
-    const static uint32_t NORMAL_RATE_MAX = 144;
-    constexpr int32_t DELAY_TIME = 1000 * 1000;
-}
+const static uint32_t NORMAL_RATE_MIN = 1;
+const static uint32_t NORMAL_RATE_MAX = 144;
+constexpr int32_t DELAY_TIME = 1000 * 1000;
+} // namespace
 
-RSVideoFrameRateVote::RSVideoFrameRateVote(uint64_t surfaceNodeId,
-    const std::function<void(uint64_t)>& releaseCallback,
+RSVideoFrameRateVote::RSVideoFrameRateVote(uint64_t surfaceNodeId, const std::function<void(uint64_t)>& releaseCallback,
     const std::function<void(uint64_t, uint32_t)>& voteCallback)
     : surfaceNodeId_(surfaceNodeId), releaseCallback_(releaseCallback), voteCallback_(voteCallback)
 {
@@ -69,9 +68,7 @@ void RSVideoFrameRateVote::VoteVideoFrameRate(double videoRate)
 void RSVideoFrameRateVote::SendDelayTask()
 {
     std::lock_guard<ffrt::mutex> autoLock(ffrtMutex_);
-    auto initTask = [this]() {
-        DoReleaseCallback();
-    };
+    auto initTask = [this]() { DoReleaseCallback(); };
     ffrt::task_attr taskAttr;
     taskAttr.delay(DELAY_TIME);
     if (ffrtQueue_) {

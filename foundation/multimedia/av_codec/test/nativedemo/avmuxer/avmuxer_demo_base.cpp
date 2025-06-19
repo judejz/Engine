@@ -19,19 +19,19 @@
 #include "avcodec_errors.h"
 
 namespace {
-    constexpr int MODE_ZERO = 0;
-    constexpr int MODE_ONE = 1;
-    constexpr int MODE_TWO = 2;
-    constexpr int MODE_THREE = 3;
-    constexpr int MODE_FOUR = 4;
-    constexpr int CONFIG_BUFFER_SZIE = 0x1FFF;
-}
+constexpr int MODE_ZERO = 0;
+constexpr int MODE_ONE = 1;
+constexpr int MODE_TWO = 2;
+constexpr int MODE_THREE = 3;
+constexpr int MODE_FOUR = 4;
+constexpr int CONFIG_BUFFER_SZIE = 0x1FFF;
+} // namespace
 
 namespace OHOS {
 namespace MediaAVCodec {
-const AudioTrackParam *AVMuxerDemoBase::audioParams_ = nullptr;
-const VideoTrackParam *AVMuxerDemoBase::videoParams_ = nullptr;
-const VideoTrackParam *AVMuxerDemoBase::coverParams_ = nullptr;
+const AudioTrackParam* AVMuxerDemoBase::audioParams_ = nullptr;
+const VideoTrackParam* AVMuxerDemoBase::videoParams_ = nullptr;
+const VideoTrackParam* AVMuxerDemoBase::coverParams_ = nullptr;
 std::string AVMuxerDemoBase::videoType_ = std::string("");
 std::string AVMuxerDemoBase::audioType_ = std::string("");
 std::string AVMuxerDemoBase::coverType_ = std::string("");
@@ -40,11 +40,9 @@ Plugins::OutputFormat AVMuxerDemoBase::outputFormat_ = Plugins::OutputFormat::DE
 bool AVMuxerDemoBase::hasSetMode_ = false;
 using namespace OHOS::Media;
 
-AVMuxerDemoBase::AVMuxerDemoBase()
-{
-}
+AVMuxerDemoBase::AVMuxerDemoBase() {}
 
-std::shared_ptr<std::ifstream> OpenFile(const std::string &filePath)
+std::shared_ptr<std::ifstream> OpenFile(const std::string& filePath)
 {
     auto file = std::make_shared<std::ifstream>();
     file->open(filePath, std::ios::in | std::ios::binary);
@@ -58,8 +56,8 @@ std::shared_ptr<std::ifstream> OpenFile(const std::string &filePath)
 void AVMuxerDemoBase::SelectFormatMode()
 {
     int num;
-    std::cout<<"\nplease select muxer type: 0.mp4 1.m4a 2.amr 3.mp3"<<std::endl;
-    std::cin>>num;
+    std::cout << "\nplease select muxer type: 0.mp4 1.m4a 2.amr 3.mp3" << std::endl;
+    std::cin >> num;
     switch (num) {
         case MODE_ZERO:
             format_ = "mp4";
@@ -87,8 +85,8 @@ void AVMuxerDemoBase::SelectFormatMode()
 void AVMuxerDemoBase::SelectAudioMode()
 {
     int num;
-    std::cout<<"\nplease select audio file: 0.noAudio 1.aac 2.mpeg 3.amrnb 4.amrwb"<<std::endl;
-    std::cin>>num;
+    std::cout << "\nplease select audio file: 0.noAudio 1.aac 2.mpeg 3.amrnb 4.amrwb" << std::endl;
+    std::cin >> num;
     switch (num) {
         case MODE_ZERO:
             audioType_ = "noAudio";
@@ -113,7 +111,7 @@ void AVMuxerDemoBase::SelectAudioMode()
         default:
             audioType_ = "noAudio";
             audioParams_ = nullptr;
-            std::cout<<"do not support audio type index: "<<num<<", set to noAudio"<<std::endl;
+            std::cout << "do not support audio type index: " << num << ", set to noAudio" << std::endl;
             break;
     }
 }
@@ -121,8 +119,8 @@ void AVMuxerDemoBase::SelectAudioMode()
 void AVMuxerDemoBase::SelectVideoMode()
 {
     int num;
-    std::cout<<"please select video file:0.noVideo 1.h264 2.mpeg4 3.h265 4.hdr vivid"<<std::endl;
-    std::cin>>num;
+    std::cout << "please select video file:0.noVideo 1.h264 2.mpeg4 3.h265 4.hdr vivid" << std::endl;
+    std::cin >> num;
     switch (num) {
         case MODE_ZERO:
             videoType_ = "noVideo";
@@ -147,7 +145,8 @@ void AVMuxerDemoBase::SelectVideoMode()
         default:
             videoType_ = "noVideo";
             videoParams_ = nullptr;
-            std::cout<<"do not support video type index: "<<", set to noVideo"<<num<<std::endl;
+            std::cout << "do not support video type index: "
+                      << ", set to noVideo" << num << std::endl;
             break;
     }
 }
@@ -155,8 +154,8 @@ void AVMuxerDemoBase::SelectVideoMode()
 void AVMuxerDemoBase::SelectCoverMode()
 {
     int num;
-    std::cout<<"please select cover file:0.NoCover 1.jpg 2.png 3.bmp"<<std::endl;
-    std::cin>>num;
+    std::cout << "please select cover file:0.NoCover 1.jpg 2.png 3.bmp" << std::endl;
+    std::cin >> num;
     switch (num) {
         case MODE_ZERO:
             coverType_ = "noCover";
@@ -177,7 +176,8 @@ void AVMuxerDemoBase::SelectCoverMode()
         default:
             coverType_ = "noCover";
             coverParams_ = nullptr;
-            std::cout<<"do not support cover type index: "<<", set to noCover"<<num<<std::endl;
+            std::cout << "do not support cover type index: "
+                      << ", set to noCover" << num << std::endl;
             break;
     }
 }
@@ -205,30 +205,30 @@ int AVMuxerDemoBase::SelectModeAndOpenFile()
     if (audioParams_ != nullptr) {
         audioFile_ = OpenFile(audioParams_->fileName);
         if (audioFile_ == nullptr) {
-            std::cout<<"open audio file failed! file name:"<<audioParams_->fileName<<std::endl;
+            std::cout << "open audio file failed! file name:" << audioParams_->fileName << std::endl;
             return -1;
         }
-        std::cout<<"open audio file success! file name:"<<audioParams_->fileName<<std::endl;
+        std::cout << "open audio file success! file name:" << audioParams_->fileName << std::endl;
     }
 
     if (videoParams_ != nullptr) {
         videoFile_ = OpenFile(videoParams_->fileName);
         if (videoFile_ == nullptr) {
-            std::cout<<"open video file failed! file name:"<<videoParams_->fileName<<std::endl;
+            std::cout << "open video file failed! file name:" << videoParams_->fileName << std::endl;
             Reset();
             return -1;
         }
-        std::cout<<"video file success! file name:"<<videoParams_->fileName<<std::endl;
+        std::cout << "video file success! file name:" << videoParams_->fileName << std::endl;
     }
 
     if (coverParams_ != nullptr) {
         coverFile_ = OpenFile(coverParams_->fileName);
         if (coverFile_ == nullptr) {
-            std::cout<<"open cover file failed! file name:"<<coverParams_->fileName<<std::endl;
+            std::cout << "open cover file failed! file name:" << coverParams_->fileName << std::endl;
             Reset();
             return -1;
         }
-        std::cout<<"cover file success! file name:"<<coverParams_->fileName<<std::endl;
+        std::cout << "cover file success! file name:" << coverParams_->fileName << std::endl;
     }
     return 0;
 }
@@ -266,7 +266,7 @@ void AVMuxerDemoBase::RunCase()
 
 void AVMuxerDemoBase::RunMultiThreadCase()
 {
-    std::cout<<"==== start AVMuxerDemoBase::RunMultiThreadCase ==="<<std::endl;
+    std::cout << "==== start AVMuxerDemoBase::RunMultiThreadCase ===" << std::endl;
     if (SelectModeAndOpenFile() != 0) {
         return;
     }
@@ -279,44 +279,43 @@ void AVMuxerDemoBase::RunMultiThreadCase()
 void AVMuxerDemoBase::WriteSingleTrackSample(uint32_t trackId, std::shared_ptr<std::ifstream> file)
 {
     if (file == nullptr) {
-        std::cout<<"AVMuxerDemoBase::WriteTrackSample file is nullptr"<<std::endl;
+        std::cout << "AVMuxerDemoBase::WriteTrackSample file is nullptr" << std::endl;
         return;
     }
     std::shared_ptr<AVBuffer> buffer = nullptr;
     bool ret = ReadSampleDataInfo(file, buffer);
     while (ret) {
         if (DoWriteSample(trackId, buffer) != AVCS_ERR_OK) {
-            std::cout<<"WriteSample failed"<<std::endl;
+            std::cout << "WriteSample failed" << std::endl;
             break;
         }
         ret = ReadSampleDataInfo(file, buffer);
     }
 }
 
-void AVMuxerDemoBase::WriteSingleTrackSampleByBufferQueue(sptr<AVBufferQueueProducer> bufferQueue,
-    std::shared_ptr<std::ifstream> file)
+void AVMuxerDemoBase::WriteSingleTrackSampleByBufferQueue(
+    sptr<AVBufferQueueProducer> bufferQueue, std::shared_ptr<std::ifstream> file)
 {
     if (file == nullptr) {
-        std::cout<<"AVMuxerDemoBase::WriteSingleTrackSampleByBufferQueue file is nullptr"<<std::endl;
+        std::cout << "AVMuxerDemoBase::WriteSingleTrackSampleByBufferQueue file is nullptr" << std::endl;
         return;
     }
     std::shared_ptr<AVBuffer> buffer = nullptr;
     if (bufferQueue == nullptr) {
-        std::cout<<"AVMuxerDemoBase::WriteSingleTrackSampleByBufferQueue buffer queue is nullptr"<<std::endl;
+        std::cout << "AVMuxerDemoBase::WriteSingleTrackSampleByBufferQueue buffer queue is nullptr" << std::endl;
         return;
     }
     bool ret = ReadSampleDataInfoByBufferQueue(file, buffer, bufferQueue);
     while (ret) {
         if (bufferQueue->PushBuffer(buffer, true) != Status::OK) {
-            std::cout<<"BufferQueue PushBuffer failed"<<std::endl;
+            std::cout << "BufferQueue PushBuffer failed" << std::endl;
             break;
         }
         ret = ReadSampleDataInfoByBufferQueue(file, buffer, bufferQueue);
     }
 }
 
-bool AVMuxerDemoBase::ReadSampleDataInfo(std::shared_ptr<std::ifstream> file,
-    std::shared_ptr<AVBuffer> &buffer)
+bool AVMuxerDemoBase::ReadSampleDataInfo(std::shared_ptr<std::ifstream> file, std::shared_ptr<AVBuffer>& buffer)
 {
     int64_t pts = 0;
     uint32_t flags = 0;
@@ -350,8 +349,8 @@ bool AVMuxerDemoBase::ReadSampleDataInfo(std::shared_ptr<std::ifstream> file,
     return true;
 }
 
-bool AVMuxerDemoBase::ReadSampleDataInfoByBufferQueue(std::shared_ptr<std::ifstream> file,
-    std::shared_ptr<AVBuffer> &buffer, sptr<AVBufferQueueProducer> bufferQueue)
+bool AVMuxerDemoBase::ReadSampleDataInfoByBufferQueue(
+    std::shared_ptr<std::ifstream> file, std::shared_ptr<AVBuffer>& buffer, sptr<AVBufferQueueProducer> bufferQueue)
 {
     int64_t pts = 0;
     uint32_t flags = 0;
@@ -414,7 +413,7 @@ void AVMuxerDemoBase::WriteAvTrackSample()
             isOver = true;
         }
         if (ret != AVCS_ERR_OK) {
-            std::cout<<"WriteSample failed"<<std::endl;
+            std::cout << "WriteSample failed" << std::endl;
             break;
         }
     }
@@ -423,11 +422,11 @@ void AVMuxerDemoBase::WriteAvTrackSample()
 void AVMuxerDemoBase::WriteAvTrackSampleByBufferQueue()
 {
     if (audioFile_ == nullptr || videoFile_ == nullptr) {
-        std::cout<<"WriteAvTrackSampleByBufferQueue file is null"<<std::endl;
+        std::cout << "WriteAvTrackSampleByBufferQueue file is null" << std::endl;
         return;
     }
     if (audioBufferQueue_ == nullptr || videoBufferQueue_ == nullptr) {
-        std::cout<<"WriteAvTrackSampleByBufferQueue buffer queue is null"<<std::endl;
+        std::cout << "WriteAvTrackSampleByBufferQueue buffer queue is null" << std::endl;
         return;
     }
     std::shared_ptr<AVBuffer> audioBuffer = nullptr;
@@ -451,7 +450,7 @@ void AVMuxerDemoBase::WriteAvTrackSampleByBufferQueue()
             isOver = true;
         }
         if (ret != Status::OK) {
-            std::cout<<"BufferQueue PushBuffer failed"<<std::endl;
+            std::cout << "BufferQueue PushBuffer failed" << std::endl;
             break;
         }
     }
@@ -460,45 +459,45 @@ void AVMuxerDemoBase::WriteAvTrackSampleByBufferQueue()
 void AVMuxerDemoBase::WriteTrackSample()
 {
     if (audioFile_ != nullptr && videoFile_ != nullptr && audioTrackId_ >= 0 && videoTrackId_ >= 0) {
-        std::cout<<"AVMuxerDemoBase::WriteTrackSample write AUDIO and VIDEO sample"<<std::endl;
-        std::cout<<"audio trackId:"<<audioTrackId_<<" video trackId:"<<videoTrackId_<<std::endl;
+        std::cout << "AVMuxerDemoBase::WriteTrackSample write AUDIO and VIDEO sample" << std::endl;
+        std::cout << "audio trackId:" << audioTrackId_ << " video trackId:" << videoTrackId_ << std::endl;
         WriteAvTrackSample();
     } else if (audioFile_ != nullptr && audioTrackId_ >= 0) {
-        std::cout<<"AVMuxerDemoBase::WriteTrackSample write AUDIO sample"<<std::endl;
+        std::cout << "AVMuxerDemoBase::WriteTrackSample write AUDIO sample" << std::endl;
         WriteSingleTrackSample(audioTrackId_, audioFile_);
     } else if (videoFile_ != nullptr && videoTrackId_ >= 0) {
-        std::cout<<"AVMuxerDemoBase::WriteTrackSample write VIDEO sample"<<std::endl;
+        std::cout << "AVMuxerDemoBase::WriteTrackSample write VIDEO sample" << std::endl;
         WriteSingleTrackSample(videoTrackId_, videoFile_);
     } else {
-        std::cout<<"AVMuxerDemoBase::WriteTrackSample don't write AUDIO and VIDEO track!!"<<std::endl;
+        std::cout << "AVMuxerDemoBase::WriteTrackSample don't write AUDIO and VIDEO track!!" << std::endl;
     }
 }
 
 void AVMuxerDemoBase::WriteTrackSampleByBufferQueue()
 {
     if (audioFile_ != nullptr && videoFile_ != nullptr && audioTrackId_ >= 0 && videoTrackId_ >= 0) {
-        std::cout<<"AVMuxerDemoBase::WriteTrackSampleByBufferQueue write AUDIO and VIDEO sample"<<std::endl;
-        std::cout<<"audio trackId:"<<audioTrackId_<<" video trackId:"<<videoTrackId_<<std::endl;
+        std::cout << "AVMuxerDemoBase::WriteTrackSampleByBufferQueue write AUDIO and VIDEO sample" << std::endl;
+        std::cout << "audio trackId:" << audioTrackId_ << " video trackId:" << videoTrackId_ << std::endl;
         WriteAvTrackSampleByBufferQueue();
     } else if (audioFile_ != nullptr && audioTrackId_ >= 0) {
-        std::cout<<"AVMuxerDemoBase::WriteTrackSampleByBufferQueue write AUDIO sample"<<std::endl;
+        std::cout << "AVMuxerDemoBase::WriteTrackSampleByBufferQueue write AUDIO sample" << std::endl;
         WriteSingleTrackSampleByBufferQueue(audioBufferQueue_, audioFile_);
     } else if (videoFile_ != nullptr && videoTrackId_ >= 0) {
-        std::cout<<"AVMuxerDemoBase::WriteTrackSampleByBufferQueue write VIDEO sample"<<std::endl;
+        std::cout << "AVMuxerDemoBase::WriteTrackSampleByBufferQueue write VIDEO sample" << std::endl;
         WriteSingleTrackSampleByBufferQueue(videoBufferQueue_, videoFile_);
     } else {
-        std::cout<<"AVMuxerDemoBase::WriteTrackSampleByBufferQueue don't write AUDIO and VIDEO track!!"<<std::endl;
+        std::cout << "AVMuxerDemoBase::WriteTrackSampleByBufferQueue don't write AUDIO and VIDEO track!!" << std::endl;
     }
 }
 
-void AVMuxerDemoBase::MulThdWriteTrackSample(AVMuxerDemoBase *muxerBase, uint32_t trackId,
-    std::shared_ptr<std::ifstream> file)
+void AVMuxerDemoBase::MulThdWriteTrackSample(
+    AVMuxerDemoBase* muxerBase, uint32_t trackId, std::shared_ptr<std::ifstream> file)
 {
     muxerBase->WriteSingleTrackSample(trackId, file);
 }
 
-void AVMuxerDemoBase::MulThdWriteTrackSampleByBufferQueue(AVMuxerDemoBase *muxerBase,
-    sptr<AVBufferQueueProducer> bufferQueue, std::shared_ptr<std::ifstream> file)
+void AVMuxerDemoBase::MulThdWriteTrackSampleByBufferQueue(
+    AVMuxerDemoBase* muxerBase, sptr<AVBufferQueueProducer> bufferQueue, std::shared_ptr<std::ifstream> file)
 {
     muxerBase->WriteSingleTrackSampleByBufferQueue(bufferQueue, file);
 }
@@ -508,9 +507,9 @@ void AVMuxerDemoBase::WriteCoverSample()
     if (coverParams_ == nullptr) {
         return;
     }
-    std::cout<<"AVMuxerDemoBase::WriteCoverSample"<<std::endl;
+    std::cout << "AVMuxerDemoBase::WriteCoverSample" << std::endl;
     if (coverFile_ == nullptr) {
-        std::cout<<"AVMuxerDemoBase::WriteCoverSample coverFile_ is nullptr!"<<std::endl;
+        std::cout << "AVMuxerDemoBase::WriteCoverSample coverFile_ is nullptr!" << std::endl;
         return;
     }
 
@@ -518,7 +517,7 @@ void AVMuxerDemoBase::WriteCoverSample()
     int32_t size = coverFile_->tellg();
     coverFile_->seekg(0, std::ios::beg);
     if (size <= 0) {
-        std::cout<<"AVMuxerDemoBase::WriteCoverSample coverFile_ size is 0!"<<std::endl;
+        std::cout << "AVMuxerDemoBase::WriteCoverSample coverFile_ size is 0!" << std::endl;
         return;
     }
 
@@ -528,14 +527,14 @@ void AVMuxerDemoBase::WriteCoverSample()
     avMemBuffer->pts_ = 0;
     avMemBuffer->memory_->SetSize(size);
     if (DoWriteSample(coverTrackId_, avMemBuffer) != AVCS_ERR_OK) {
-        std::cout<<"WriteCoverSample error"<<std::endl;
+        std::cout << "WriteCoverSample error" << std::endl;
     }
 }
 
-int AVMuxerDemoBase::AddVideoTrack(const VideoTrackParam *param)
+int AVMuxerDemoBase::AddVideoTrack(const VideoTrackParam* param)
 {
     if (param == nullptr) {
-        std::cout<<"AVMuxerDemoBase::AddVideoTrack video is not select!"<<std::endl;
+        std::cout << "AVMuxerDemoBase::AddVideoTrack video is not select!" << std::endl;
         return -1;
     }
     std::shared_ptr<Meta> videoParams = std::make_shared<Meta>();
@@ -559,7 +558,7 @@ int AVMuxerDemoBase::AddVideoTrack(const VideoTrackParam *param)
         videoFile_->read(reinterpret_cast<char*>(buffer.data()), extSize);
         videoParams->Set<Tag::MEDIA_CODEC_CONFIG>(buffer);
     } else {
-        std::cout<<"AVMuxerDemoBase::AddVideoTrack DoAddTrack failed!"<<std::endl;
+        std::cout << "AVMuxerDemoBase::AddVideoTrack DoAddTrack failed!" << std::endl;
     }
 
     if (DoAddTrack(videoTrackId_, videoParams) != AVCS_ERR_OK) {
@@ -570,10 +569,10 @@ int AVMuxerDemoBase::AddVideoTrack(const VideoTrackParam *param)
     return 0;
 }
 
-int AVMuxerDemoBase::AddAudioTrack(const AudioTrackParam *param)
+int AVMuxerDemoBase::AddAudioTrack(const AudioTrackParam* param)
 {
     if (param == nullptr) {
-        std::cout<<"AVMuxerDemoBase::AddAudioTrack audio is not select!"<<std::endl;
+        std::cout << "AVMuxerDemoBase::AddAudioTrack audio is not select!" << std::endl;
         return -1;
     }
     std::shared_ptr<Meta> audioParams = std::make_shared<Meta>();
@@ -592,11 +591,11 @@ int AVMuxerDemoBase::AddAudioTrack(const AudioTrackParam *param)
         audioFile_->read(reinterpret_cast<char*>(buffer.data()), extSize);
         audioParams->Set<Tag::MEDIA_CODEC_CONFIG>(buffer);
     } else {
-        std::cout<<"AVMuxerDemoBase::AddAudioTrack error extSize:"<<extSize<<std::endl;
+        std::cout << "AVMuxerDemoBase::AddAudioTrack error extSize:" << extSize << std::endl;
     }
 
     if (DoAddTrack(audioTrackId_, audioParams) != 0) {
-        std::cout<<"AVMuxerDemoBase::AddAudioTrack DoAddTrack failed!"<<std::endl;
+        std::cout << "AVMuxerDemoBase::AddAudioTrack DoAddTrack failed!" << std::endl;
         return -1;
     }
     std::cout << "AVMuxerDemoBase::AddAudioTrack audio trackId is: " << audioTrackId_ << std::endl;
@@ -604,10 +603,10 @@ int AVMuxerDemoBase::AddAudioTrack(const AudioTrackParam *param)
     return 0;
 }
 
-int AVMuxerDemoBase::AddCoverTrack(const VideoTrackParam *param)
+int AVMuxerDemoBase::AddCoverTrack(const VideoTrackParam* param)
 {
     if (param == nullptr) {
-        std::cout<<"AVMuxerDemoBase::AddCoverTrack cover is not select!"<<std::endl;
+        std::cout << "AVMuxerDemoBase::AddCoverTrack cover is not select!" << std::endl;
         return -1;
     }
     std::shared_ptr<Meta> coverParams = std::make_shared<Meta>();
@@ -638,5 +637,5 @@ std::string AVMuxerDemoBase::GetOutputFileName(std::string header)
     outputFileName += "." + format_;
     return outputFileName;
 }
-} // MediaAVCodec
-} // OHOS
+} // namespace MediaAVCodec
+} // namespace OHOS

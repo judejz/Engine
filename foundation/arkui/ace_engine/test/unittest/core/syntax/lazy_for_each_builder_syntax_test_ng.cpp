@@ -215,13 +215,13 @@ HWTEST_F(LazyForEachSyntaxTestNg, LazyForEachOnDatasetChangeTest001, TestSize.Le
     lazyForEach.Create(mockLazyForEachActuator);
     auto lazyForEachNode = AceType::DynamicCast<LazyForEachNode>(ViewStackProcessor::GetInstance()->Finish());
     auto lazyForEachBuilder = AceType::DynamicCast<LazyForEachBuilder>(mockLazyForEachActuator);
-    
+
     for (auto iter : LAZY_FOR_EACH_NODE_IDS_INT) {
         lazyForEachBuilder->GetChildByIndex(iter.value_or(0), true);
     }
     lazyForEachBuilder->OnDataAdded(INDEX_0);
     std::list<V2::Operation> DataOperations;
-    V2::Operation operation1 = {.type = "text"};
+    V2::Operation operation1 = { .type = "text" };
     DataOperations.push_back(operation1);
     UpdateItems(lazyForEachNode, mockLazyForEachActuator);
     lazyForEachNode->OnDataAdded(INDEX_GREATER_THAN_END_INDEX);
@@ -361,12 +361,12 @@ HWTEST_F(LazyForEachSyntaxTestNg, LazyForEachOperateDeleteTest001, TestSize.Leve
         lazyForEachBuilder->GetChildByIndex(iter.value_or(0), true);
     }
 
-    V2::Operation operation1 = {.type = "delete", .index = INDEX_0, .count = INDEX_8};
+    V2::Operation operation1 = { .type = "delete", .index = INDEX_0, .count = INDEX_8 };
     int32_t num;
     num = 1;
     lazyForEachBuilder->OperateDelete(operation1, num);
 
-    V2::Operation operation2 = {.type = "delete", .index = INDEX_8, .count = INDEX_8};
+    V2::Operation operation2 = { .type = "delete", .index = INDEX_8, .count = INDEX_8 };
     lazyForEachBuilder->OperateDelete(operation2, num);
 }
 
@@ -397,7 +397,7 @@ HWTEST_F(LazyForEachSyntaxTestNg, LazyForEachOperateChangeTest001, TestSize.Leve
     }
 
     std::list<V2::Operation> DataOperations;
-    V2::Operation operation1 = {.type = "change", .index = INDEX_0, .count = INDEX_8};
+    V2::Operation operation1 = { .type = "change", .index = INDEX_0, .count = INDEX_8 };
     DataOperations.push_back(operation1);
     lazyForEachBuilder->OnDatasetChange(DataOperations);
 }
@@ -429,17 +429,17 @@ HWTEST_F(LazyForEachSyntaxTestNg, LazyForEachOperateMoveTest001, TestSize.Level1
     }
 
     std::list<V2::Operation> DataOperations;
-    V2::Operation operation1 = {.type = "move", .index = INDEX_0, .count = INDEX_8, .coupleIndex = std::pair(8, 8)};
+    V2::Operation operation1 = { .type = "move", .index = INDEX_0, .count = INDEX_8, .coupleIndex = std::pair(8, 8) };
     DataOperations.push_back(operation1);
     lazyForEachBuilder->OnDatasetChange(DataOperations);
-    
+
     std::list<V2::Operation> DataOperations1;
-    V2::Operation operation2 = {.type = "move", .index = INDEX_0, .count = INDEX_8, .coupleIndex = std::pair(0, 8)};
+    V2::Operation operation2 = { .type = "move", .index = INDEX_0, .count = INDEX_8, .coupleIndex = std::pair(0, 8) };
     DataOperations1.push_back(operation2);
     lazyForEachBuilder->OnDatasetChange(DataOperations1);
 
     std::list<V2::Operation> DataOperations2;
-    V2::Operation operation3 = {.type = "move", .index = INDEX_3, .key = "", .coupleIndex = std::pair(0, 1)};
+    V2::Operation operation3 = { .type = "move", .index = INDEX_3, .key = "", .coupleIndex = std::pair(0, 1) };
     DataOperations2.push_back(operation3);
     lazyForEachBuilder->OnDatasetChange(DataOperations2);
 }
@@ -471,26 +471,30 @@ HWTEST_F(LazyForEachSyntaxTestNg, LazyForEachOperateExchangeTest001, TestSize.Le
     }
 
     std::list<V2::Operation> DataOperations;
-    V2::Operation operation1 = {.type = "exchange", .index = INDEX_0, .count = INDEX_8,
-     .coupleIndex = std::pair(1, 3)};
+    V2::Operation operation1 = {
+        .type = "exchange", .index = INDEX_0, .count = INDEX_8, .coupleIndex = std::pair(1, 3)
+    };
     DataOperations.push_back(operation1);
     lazyForEachBuilder->OnDatasetChange(DataOperations);
-    
+
     std::list<V2::Operation> DataOperations1;
-    V2::Operation operation2 = {.type = "exchange", .index = INDEX_0, .count = INDEX_8,
-     .coupleIndex = std::pair(20, 3)};
+    V2::Operation operation2 = {
+        .type = "exchange", .index = INDEX_0, .count = INDEX_8, .coupleIndex = std::pair(20, 3)
+    };
     DataOperations1.push_back(operation2);
     lazyForEachBuilder->OnDatasetChange(DataOperations1);
 
     std::list<V2::Operation> DataOperations2;
-    V2::Operation operation3 = {.type = "exchange", .index = INDEX_3, .coupleKey = std::pair("", ""),
-     .coupleIndex = std::pair(0, 20)};
+    V2::Operation operation3 = {
+        .type = "exchange", .index = INDEX_3, .coupleKey = std::pair("", ""), .coupleIndex = std::pair(0, 20)
+    };
     DataOperations2.push_back(operation3);
     lazyForEachBuilder->OnDatasetChange(DataOperations2);
 
     std::list<V2::Operation> DataOperations3;
-    V2::Operation operation4 = {.type = "exchange", .index = INDEX_3, .coupleKey = std::pair("1", "1"),
-     .coupleIndex = std::pair(0, 20)};
+    V2::Operation operation4 = {
+        .type = "exchange", .index = INDEX_3, .coupleKey = std::pair("1", "1"), .coupleIndex = std::pair(0, 20)
+    };
     DataOperations3.push_back(operation4);
     lazyForEachBuilder->OnDatasetChange(DataOperations3);
 }
@@ -522,7 +526,7 @@ HWTEST_F(LazyForEachSyntaxTestNg, LazyForEachOperateReloadTest001, TestSize.Leve
     }
 
     std::list<V2::Operation> DataOperations;
-    V2::Operation operation1 = {.type = "reload", .index = INDEX_0, .count = INDEX_8, .coupleIndex = std::pair(1, 3)};
+    V2::Operation operation1 = { .type = "reload", .index = INDEX_0, .count = INDEX_8, .coupleIndex = std::pair(1, 3) };
     DataOperations.push_back(operation1);
     lazyForEachBuilder->OnDatasetChange(DataOperations);
 }
@@ -583,7 +587,7 @@ HWTEST_F(LazyForEachSyntaxTestNg, LazyForEachRecycleChildByIndexTest001, TestSiz
     }
 
     std::list<V2::Operation> DataOperations;
-    V2::Operation operation1 = {.type = "add", .index = INDEX_0, .count = INDEX_8, .coupleIndex = std::pair(1, 3)};
+    V2::Operation operation1 = { .type = "add", .index = INDEX_0, .count = INDEX_8, .coupleIndex = std::pair(1, 3) };
     DataOperations.push_back(operation1);
     lazyForEachBuilder->OnDatasetChange(DataOperations);
     lazyForEachBuilder->OnDataAdded(INDEX_GREATER_THAN_END_INDEX);

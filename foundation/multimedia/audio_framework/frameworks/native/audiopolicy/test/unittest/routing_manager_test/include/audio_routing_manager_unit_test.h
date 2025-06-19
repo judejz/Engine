@@ -30,19 +30,19 @@ public:
      *
      * @param micStateChangeEvent Microphone Status Information.
      */
-    virtual void OnMicStateUpdated(const MicStateChangeEvent &micStateChangeEvent) {};
+    virtual void OnMicStateUpdated(const MicStateChangeEvent& micStateChangeEvent) {};
 };
 
 class AudioPreferredOutputDeviceChangeCallbackTest : public AudioPreferredOutputDeviceChangeCallback {
 public:
     virtual ~AudioPreferredOutputDeviceChangeCallbackTest() = default;
-    virtual void OnPreferredOutputDeviceUpdated(const std::vector<sptr<AudioDeviceDescriptor>> &desc) {};
+    virtual void OnPreferredOutputDeviceUpdated(const std::vector<sptr<AudioDeviceDescriptor>>& desc) {};
 };
 
 class AudioPreferredInputDeviceChangeCallbackTest : public AudioPreferredInputDeviceChangeCallback {
 public:
     virtual ~AudioPreferredInputDeviceChangeCallbackTest() = default;
-    virtual void OnPreferredInputDeviceUpdated(const std::vector<sptr<AudioDeviceDescriptor>> &desc) {};
+    virtual void OnPreferredInputDeviceUpdated(const std::vector<sptr<AudioDeviceDescriptor>>& desc) {};
 };
 
 class AudioRoutingManagerUnitTest : public testing::Test {

@@ -24,7 +24,7 @@
 #include "telephony_errors.h"
 
 namespace {
-    constexpr OHOS::HiviewDFX::HiLogLabel LABEL = {LOG_CORE, LOG_DOMAIN_PLAYER, "InCallObserver"};
+constexpr OHOS::HiviewDFX::HiLogLabel LABEL = { LOG_CORE, LOG_DOMAIN_PLAYER, "InCallObserver" };
 }
 
 using namespace OHOS;
@@ -117,8 +117,8 @@ bool InCallObserver::RegisterObserver()
     for (int slotId = 0; slotId < SIM_SLOT_COUNT; slotId++) {
         MEDIA_LOGI("InCallObserver Register Listener slotId:%{public}d", slotId);
         auto telephonyObserver_ = std::make_unique<MediaTelephonyListener>().release();
-        auto res = TelephonyObserverClient::GetInstance().AddStateObserver(telephonyObserver_, slotId,
-            TelephonyObserverBroker::OBSERVER_MASK_CALL_STATE, true);
+        auto res = TelephonyObserverClient::GetInstance().AddStateObserver(
+            telephonyObserver_, slotId, TelephonyObserverBroker::OBSERVER_MASK_CALL_STATE, true);
         MEDIA_LOGI("InCallObserver Register  Listener observer ret:%{public}d", res);
         if (res == OHOS::Telephony::TELEPHONY_SUCCESS) {
             ret = true;
@@ -134,10 +134,10 @@ void InCallObserver::UnRegisterObserver()
     std::unique_lock<std::mutex> lock(mutex_);
     for (int slotId = 0; slotId < SIM_SLOT_COUNT; slotId++) {
         MEDIA_LOGI("UnRegister Listener slotId:%{public}d", slotId);
-        TelephonyObserverClient::GetInstance().RemoveStateObserver(slotId,
-            TelephonyObserverBroker::OBSERVER_MASK_CALL_STATE);
+        TelephonyObserverClient::GetInstance().RemoveStateObserver(
+            slotId, TelephonyObserverBroker::OBSERVER_MASK_CALL_STATE);
     }
     mediaTelephonyListeners_.clear();
 }
-}
-}
+} // namespace Media
+} // namespace OHOS

@@ -24,7 +24,7 @@
 #include "platform_specific.h"
 
 namespace DistributedDB {
-bool ParamCheckUtils::CheckDataDir(const std::string &dataDir, std::string &canonicalDir)
+bool ParamCheckUtils::CheckDataDir(const std::string& dataDir, std::string& canonicalDir)
 {
     if (dataDir.empty() || (dataDir.length() > DBConstant::MAX_DATA_DIR_LENGTH)) {
         LOGE("Invalid data directory[%zu]", dataDir.length());
@@ -36,15 +36,14 @@ bool ParamCheckUtils::CheckDataDir(const std::string &dataDir, std::string &cano
     return (OS::GetRealPath(dataDir, canonicalDir) == E_OK);
 }
 
-bool ParamCheckUtils::IsStoreIdSafe(const std::string &storeId, bool allowStoreIdWithDot)
+bool ParamCheckUtils::IsStoreIdSafe(const std::string& storeId, bool allowStoreIdWithDot)
 {
     if (storeId.empty() || (storeId.length() > DBConstant::MAX_STORE_ID_LENGTH)) {
         LOGE("Invalid store id[%zu]", storeId.length());
         return false;
     }
 
-    auto iter = std::find_if_not(storeId.begin(), storeId.end(),
-        [allowStoreIdWithDot](char value) {
+    auto iter = std::find_if_not(storeId.begin(), storeId.end(), [allowStoreIdWithDot](char value) {
         return (std::isalnum(value) || value == '_') || (allowStoreIdWithDot && value == '.');
     });
     if (iter != storeId.end()) {
@@ -54,18 +53,18 @@ bool ParamCheckUtils::IsStoreIdSafe(const std::string &storeId, bool allowStoreI
     return true;
 }
 
-bool ParamCheckUtils::CheckStoreParameter(const std::string &storeId, const std::string &appId,
-    const std::string &userId, bool isIgnoreUserIdCheck, const std::string &subUser)
+bool ParamCheckUtils::CheckStoreParameter(const std::string& storeId, const std::string& appId,
+    const std::string& userId, bool isIgnoreUserIdCheck, const std::string& subUser)
 {
-    return CheckStoreParameter({userId, appId, storeId}, isIgnoreUserIdCheck, subUser);
+    return CheckStoreParameter({ userId, appId, storeId }, isIgnoreUserIdCheck, subUser);
 }
 
-bool ParamCheckUtils::CheckStoreParameter(const StoreInfo &info, bool isIgnoreUserIdCheck,
-    const std::string &subUser, bool allowStoreIdWithDot)
+bool ParamCheckUtils::CheckStoreParameter(
+    const StoreInfo& info, bool isIgnoreUserIdCheck, const std::string& subUser, bool allowStoreIdWithDot)
 {
-    const auto &storeId = info.storeId;
-    const auto &userId = info.userId;
-    const auto &appId = info.appId;
+    const auto& storeId = info.storeId;
+    const auto& userId = info.userId;
+    const auto& appId = info.appId;
     if (!IsStoreIdSafe(storeId, allowStoreIdWithDot)) {
         return false;
     }
@@ -98,7 +97,7 @@ bool ParamCheckUtils::CheckStoreParameter(const StoreInfo &info, bool isIgnoreUs
     return true;
 }
 
-bool ParamCheckUtils::CheckEncryptedParameter(CipherType cipher, const CipherPassword &passwd)
+bool ParamCheckUtils::CheckEncryptedParameter(CipherType cipher, const CipherPassword& passwd)
 {
     if (cipher != CipherType::DEFAULT && cipher != CipherType::AES_256_GCM) {
         LOGE("Invalid cipher type!");
@@ -126,7 +125,7 @@ bool ParamCheckUtils::CheckConflictNotifierType(int conflictType)
     return (conflictType == 0);
 }
 
-bool ParamCheckUtils::CheckSecOption(const SecurityOption &secOption)
+bool ParamCheckUtils::CheckSecOption(const SecurityOption& secOption)
 {
     if (secOption.securityLabel > S4 || secOption.securityLabel < NOT_SET) {
         LOGE("[DBCommon] SecurityLabel is invalid, label is [%d].", secOption.securityLabel);
@@ -141,7 +140,7 @@ bool ParamCheckUtils::CheckSecOption(const SecurityOption &secOption)
     return true;
 }
 
-bool ParamCheckUtils::CheckObserver(const Key &key, unsigned int mode)
+bool ParamCheckUtils::CheckObserver(const Key& key, unsigned int mode)
 {
     if (key.size() > DBConstant::MAX_KEY_SIZE) {
         return false;
@@ -150,19 +149,19 @@ bool ParamCheckUtils::CheckObserver(const Key &key, unsigned int mode)
     if (rawMode == OBSERVER_CHANGES_NATIVE || rawMode == OBSERVER_CHANGES_FOREIGN ||
         rawMode == OBSERVER_CHANGES_LOCAL_ONLY || rawMode == OBSERVER_CHANGES_CLOUD ||
         rawMode == (OBSERVER_CHANGES_NATIVE | OBSERVER_CHANGES_FOREIGN)) {
-            return true;
+        return true;
     }
     return false;
 }
 
-bool ParamCheckUtils::IsS3SECEOpt(const SecurityOption &secOpt)
+bool ParamCheckUtils::IsS3SECEOpt(const SecurityOption& secOpt)
 {
-    SecurityOption S3SeceOpt = {SecurityLabel::S3, SecurityFlag::SECE};
+    SecurityOption S3SeceOpt = { SecurityLabel::S3, SecurityFlag::SECE };
     return (secOpt == S3SeceOpt);
 }
 
-int ParamCheckUtils::CheckAndTransferAutoLaunchParam(const AutoLaunchParam &param, bool checkDir,
-    SchemaObject &schemaObject, std::string &canonicalDir)
+int ParamCheckUtils::CheckAndTransferAutoLaunchParam(
+    const AutoLaunchParam& param, bool checkDir, SchemaObject& schemaObject, std::string& canonicalDir)
 {
     if ((param.option.notifier && !ParamCheckUtils::CheckConflictNotifierType(param.option.conflictType)) ||
         (!param.option.notifier && param.option.conflictType != 0)) {
@@ -174,7 +173,7 @@ int ParamCheckUtils::CheckAndTransferAutoLaunchParam(const AutoLaunchParam &para
         return -E_INVALID_ARGS;
     }
 
-    const AutoLaunchOption &option = param.option;
+    const AutoLaunchOption& option = param.option;
     if (!ParamCheckUtils::CheckSecOption(option.secOption)) {
         LOGE("[AutoLaunch] CheckSecOption is invalid.");
         return -E_INVALID_ARGS;
@@ -217,7 +216,7 @@ uint8_t ParamCheckUtils::GetValidCompressionRate(uint8_t compressionRate)
     return compressionRate;
 }
 
-bool ParamCheckUtils::CheckRelationalTableName(const std::string &tableName)
+bool ParamCheckUtils::CheckRelationalTableName(const std::string& tableName)
 {
     if (!DBCommon::CheckIsAlnumOrUnderscore(tableName)) {
         return false;
@@ -225,7 +224,7 @@ bool ParamCheckUtils::CheckRelationalTableName(const std::string &tableName)
     return tableName.compare(0, DBConstant::SYSTEM_TABLE_PREFIX.size(), DBConstant::SYSTEM_TABLE_PREFIX) != 0;
 }
 
-bool ParamCheckUtils::CheckTableReference(const std::vector<TableReferenceProperty> &tableReferenceProperty)
+bool ParamCheckUtils::CheckTableReference(const std::vector<TableReferenceProperty>& tableReferenceProperty)
 {
     if (tableReferenceProperty.empty()) {
         LOGI("[CheckTableReference] tableReferenceProperty is empty");
@@ -235,13 +234,13 @@ bool ParamCheckUtils::CheckTableReference(const std::vector<TableReferenceProper
     std::vector<std::vector<int>> dependency;
     std::map<std::string, int, CaseInsensitiveComparator> tableName2Int;
     int index = 0;
-    for (const auto &item : tableReferenceProperty) {
+    for (const auto& item : tableReferenceProperty) {
         if (item.sourceTableName.empty() || item.targetTableName.empty() || item.columns.empty()) {
             LOGE("[CheckTableReference] table name or column is empty");
             return false;
         }
         std::vector<int> vec;
-        for (const auto &tableName : { item.sourceTableName, item.targetTableName }) {
+        for (const auto& tableName : { item.sourceTableName, item.targetTableName }) {
             if (tableName2Int.find(tableName) != tableName2Int.end()) {
                 vec.push_back(tableName2Int.at(tableName));
             } else {
@@ -264,13 +263,13 @@ bool ParamCheckUtils::CheckTableReference(const std::vector<TableReferenceProper
     return true;
 }
 
-bool ParamCheckUtils::CheckSharedTableName(const DataBaseSchema &schema)
+bool ParamCheckUtils::CheckSharedTableName(const DataBaseSchema& schema)
 {
     DataBaseSchema lowerSchema = schema;
     TransferSchemaToLower(lowerSchema);
     std::set<std::string> tableNames;
     std::set<std::string> sharedTableNames;
-    for (const auto &tableSchema : lowerSchema.tables) {
+    for (const auto& tableSchema : lowerSchema.tables) {
         if (tableSchema.sharedTableName.empty()) {
             continue;
         }
@@ -291,7 +290,7 @@ bool ParamCheckUtils::CheckSharedTableName(const DataBaseSchema &schema)
         tableNames.insert(tableSchema.name);
         sharedTableNames.insert(tableSchema.sharedTableName);
         std::set<std::string> fields;
-        for (const auto &field : tableSchema.fields) {
+        for (const auto& field : tableSchema.fields) {
             if (fields.find(field.colName) != fields.end() || field.colName == CloudDbConstant::CLOUD_OWNER ||
                 field.colName == CloudDbConstant::CLOUD_PRIVILEGE) {
                 LOGE("[CheckSharedTableName] fields are duplicate.");
@@ -303,13 +302,13 @@ bool ParamCheckUtils::CheckSharedTableName(const DataBaseSchema &schema)
     return true;
 }
 
-void ParamCheckUtils::TransferSchemaToLower(DataBaseSchema &schema)
+void ParamCheckUtils::TransferSchemaToLower(DataBaseSchema& schema)
 {
-    for (auto &tableSchema : schema.tables) {
+    for (auto& tableSchema : schema.tables) {
         std::transform(tableSchema.name.begin(), tableSchema.name.end(), tableSchema.name.begin(), ::tolower);
         std::transform(tableSchema.sharedTableName.begin(), tableSchema.sharedTableName.end(),
             tableSchema.sharedTableName.begin(), ::tolower);
-        for (auto &field : tableSchema.fields) {
+        for (auto& field : tableSchema.fields) {
             std::transform(field.colName.begin(), field.colName.end(), field.colName.begin(), ::tolower);
         }
     }

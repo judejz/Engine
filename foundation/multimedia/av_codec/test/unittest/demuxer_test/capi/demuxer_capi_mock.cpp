@@ -23,7 +23,7 @@ namespace OHOS {
 namespace MediaAVCodec {
 
 #ifdef SUPPORT_DRM
-static void OnMediaKeySystemInfoUpdated(DRM_MediaKeySystemInfo *drmInfo)
+static void OnMediaKeySystemInfoUpdated(DRM_MediaKeySystemInfo* drmInfo)
 {
     printf("OnMediaKeySystemInfoUpdated \n");
     if (drmInfo == nullptr || drmInfo->psshCount > MAX_PSSH_INFO_COUNT) {
@@ -41,7 +41,7 @@ static void OnMediaKeySystemInfoUpdated(DRM_MediaKeySystemInfo *drmInfo)
         if (drmInfo->psshInfo[i].dataLen > MAX_PSSH_DATA_LEN) {
             return;
         }
-        unsigned char *pssh = static_cast<unsigned char*>(drmInfo->psshInfo[i].data);
+        unsigned char* pssh = static_cast<unsigned char*>(drmInfo->psshInfo[i].data);
         for (uint32_t k = 0; k < drmInfo->psshInfo[i].dataLen; k++) {
             printf("%x ", pssh[k]);
         }
@@ -51,7 +51,7 @@ static void OnMediaKeySystemInfoUpdated(DRM_MediaKeySystemInfo *drmInfo)
 #endif
 
 #ifdef SUPPORT_DRM
-static void OnMediaKeySystemInfoUpdatedWithObj(OH_AVDemuxer *demuxer, DRM_MediaKeySystemInfo *drmInfo)
+static void OnMediaKeySystemInfoUpdatedWithObj(OH_AVDemuxer* demuxer, DRM_MediaKeySystemInfo* drmInfo)
 {
     printf("OnMediaKeySystemInfoUpdatedWithObj \n");
     if (drmInfo == nullptr || drmInfo->psshCount > MAX_PSSH_INFO_COUNT) {
@@ -69,7 +69,7 @@ static void OnMediaKeySystemInfoUpdatedWithObj(OH_AVDemuxer *demuxer, DRM_MediaK
         if (drmInfo->psshInfo[i].dataLen > MAX_PSSH_DATA_LEN) {
             return;
         }
-        unsigned char *pssh = static_cast<unsigned char*>(drmInfo->psshInfo[i].data);
+        unsigned char* pssh = static_cast<unsigned char*>(drmInfo->psshInfo[i].data);
         for (uint32_t k = 0; k < drmInfo->psshInfo[i].dataLen; k++) {
             printf("%x ", pssh[k]);
         }
@@ -77,7 +77,6 @@ static void OnMediaKeySystemInfoUpdatedWithObj(OH_AVDemuxer *demuxer, DRM_MediaK
     }
 }
 #endif
-
 
 int32_t DemuxerCapiMock::Destroy()
 {
@@ -106,11 +105,11 @@ int32_t DemuxerCapiMock::UnselectTrackByID(uint32_t trackIndex)
 }
 
 int32_t DemuxerCapiMock::ReadSample(uint32_t trackIndex, std::shared_ptr<AVMemoryMock> sample,
-    AVCodecBufferInfo *bufferInfo, uint32_t &flag, bool checkBufferInfo)
+    AVCodecBufferInfo* bufferInfo, uint32_t& flag, bool checkBufferInfo)
 {
     (void)checkBufferInfo;
     auto mem = std::static_pointer_cast<AVMemoryCapiMock>(sample);
-    OH_AVMemory *avMemory = (mem != nullptr) ? mem->GetAVMemory() : nullptr;
+    OH_AVMemory* avMemory = (mem != nullptr) ? mem->GetAVMemory() : nullptr;
     if (demuxer_ != nullptr) {
         OH_AVCodecBufferAttr bufferAttr;
         int32_t ret = OH_AVDemuxer_ReadSample(demuxer_, trackIndex, avMemory, &bufferAttr);
@@ -171,14 +170,14 @@ int32_t DemuxerCapiMock::GetMediaKeySystemInfo()
     return AV_ERR_OK;
 }
 
-int32_t DemuxerCapiMock::GetIndexByRelativePresentationTimeUs(const uint32_t trackIndex,
-    const uint64_t relativePresentationTimeUs, uint32_t &index)
+int32_t DemuxerCapiMock::GetIndexByRelativePresentationTimeUs(
+    const uint32_t trackIndex, const uint64_t relativePresentationTimeUs, uint32_t& index)
 {
     return AV_ERR_OK;
 }
 
-int32_t DemuxerCapiMock::GetRelativePresentationTimeUsByIndex(const uint32_t trackIndex,
-    const uint32_t index, uint64_t &relativePresentationTimeUs)
+int32_t DemuxerCapiMock::GetRelativePresentationTimeUsByIndex(
+    const uint32_t trackIndex, const uint32_t index, uint64_t& relativePresentationTimeUs)
 {
     return AV_ERR_OK;
 }

@@ -20,53 +20,48 @@ UtdClient::UtdClient()
     Init();
 }
 
-UtdClient::~UtdClient()
-{
-}
+UtdClient::~UtdClient() {}
 
-UtdClient &UtdClient::GetInstance()
+UtdClient& UtdClient::GetInstance()
 {
     static auto instance = new UtdClient();
     return *instance;
 }
 
-void UtdClient::Init()
-{
-}
+void UtdClient::Init() {}
 
-Status UtdClient::GetTypeDescriptor(const std::string &typeId, std::shared_ptr<TypeDescriptor> &descriptor)
+Status UtdClient::GetTypeDescriptor(const std::string& typeId, std::shared_ptr<TypeDescriptor>& descriptor)
 {
     return Status::E_OK;
 }
 
-bool UtdClient::IsValidFileExtension(const std::string &fileExtension)
+bool UtdClient::IsValidFileExtension(const std::string& fileExtension)
 {
     return true;
 }
 
-bool UtdClient::IsValidMimeType(const std::string &mimeType)
+bool UtdClient::IsValidMimeType(const std::string& mimeType)
 {
     return true;
 }
 
-Status UtdClient::GetFlexibleTypeDescriptor(const std::string &typeId, std::shared_ptr<TypeDescriptor> &descriptor)
+Status UtdClient::GetFlexibleTypeDescriptor(const std::string& typeId, std::shared_ptr<TypeDescriptor>& descriptor)
 {
     return Status::E_OK;
 }
 
-Status UtdClient::GetUniformDataTypeByFilenameExtension(const std::string &fileExtension, std::string &typeId,
-    std::string belongsTo)
+Status UtdClient::GetUniformDataTypeByFilenameExtension(
+    const std::string& fileExtension, std::string& typeId, std::string belongsTo)
 {
     return Status::E_OK;
 }
 
-Status UtdClient::GetUniformDataTypeByMIMEType(const std::string &mimeType, std::string &typeId,
-    std::string belongsTo)
+Status UtdClient::GetUniformDataTypeByMIMEType(const std::string& mimeType, std::string& typeId, std::string belongsTo)
 {
     return Status::E_OK;
 }
 
-Status UtdClient::IsUtd(std::string typeId, bool &result)
+Status UtdClient::IsUtd(std::string typeId, bool& result)
 {
     return Status::E_OK;
 }

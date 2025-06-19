@@ -34,13 +34,13 @@ using namespace OHOS::FFI;
 using namespace OHOS::NativePreferences;
 
 namespace OHOS::Preferences {
-std::tuple<int32_t, std::string> GetInstancePath(OHOS::AbilityRuntime::Context* context, const std::string &name,
-    const std::string &dataGroupId)
+std::tuple<int32_t, std::string> GetInstancePath(
+    OHOS::AbilityRuntime::Context* context, const std::string& name, const std::string& dataGroupId)
 {
     std::string path;
     if (context == nullptr) {
         LOGE("The context is nullptr.");
-        return {E_ERROR, path};
+        return { E_ERROR, path };
     }
     int32_t errcode = 0;
     auto tempContext = std::make_shared<HelperAysncContext>();
@@ -49,14 +49,14 @@ std::tuple<int32_t, std::string> GetInstancePath(OHOS::AbilityRuntime::Context* 
     std::string preferencesDir;
     errcode = context->GetSystemPreferencesDir(dataGroupId, false, preferencesDir);
     if (errcode != 0) {
-        return {errcode, path};
+        return { errcode, path };
     }
     tempContext->path = preferencesDir.append("/").append(tempContext->name);
-    return {E_OK, tempContext->path};
+    return { E_OK, tempContext->path };
 }
 
-PreferencesImpl::PreferencesImpl(OHOS::AbilityRuntime::Context* context,
-    const std::string& name, const std::string& dataGroupId, int32_t* errCode)
+PreferencesImpl::PreferencesImpl(
+    OHOS::AbilityRuntime::Context* context, const std::string& name, const std::string& dataGroupId, int32_t* errCode)
 {
     if (context == nullptr) {
         LOGE("Failed to get native context instance");
@@ -83,8 +83,8 @@ PreferencesImpl::PreferencesImpl(OHOS::AbilityRuntime::Context* context,
     }
 }
 
-int32_t PreferencesImpl::DeletePreferences(OHOS::AbilityRuntime::Context* context, const std::string &name,
-    const std::string &dataGroupId)
+int32_t PreferencesImpl::DeletePreferences(
+    OHOS::AbilityRuntime::Context* context, const std::string& name, const std::string& dataGroupId)
 {
     auto [code, path] = GetInstancePath(context, name, dataGroupId);
     if (code != E_OK) {
@@ -97,8 +97,8 @@ int32_t PreferencesImpl::DeletePreferences(OHOS::AbilityRuntime::Context* contex
     return 0;
 }
 
-int32_t PreferencesImpl::RemovePreferencesFromCache(OHOS::AbilityRuntime::Context* context, const std::string &name,
-    const std::string &dataGroupId)
+int32_t PreferencesImpl::RemovePreferencesFromCache(
+    OHOS::AbilityRuntime::Context* context, const std::string& name, const std::string& dataGroupId)
 {
     auto [code, path] = GetInstancePath(context, name, dataGroupId);
     if (code != 0) {
@@ -131,7 +131,7 @@ void PreferencesImpl::Clear()
     return;
 }
 
-int32_t PreferencesImpl::Delete(const std::string &key)
+int32_t PreferencesImpl::Delete(const std::string& key)
 {
     if (preferences == nullptr) {
         LOGE("The preferences is nullptr.");
@@ -141,7 +141,7 @@ int32_t PreferencesImpl::Delete(const std::string &key)
     return errCode;
 }
 
-bool PreferencesImpl::HasKey(const std::string &key)
+bool PreferencesImpl::HasKey(const std::string& key)
 {
     if (preferences == nullptr) {
         LOGE("The preferences is nullptr.");
@@ -158,22 +158,21 @@ OHOS::FFI::RuntimeType* PreferencesImpl::GetRuntimeType()
 
 OHOS::FFI::RuntimeType* PreferencesImpl::GetClassType()
 {
-    static OHOS::FFI::RuntimeType runtimeType =
-        OHOS::FFI::RuntimeType::Create<OHOS::FFI::FFIData>("PreferencesImpl");
+    static OHOS::FFI::RuntimeType runtimeType = OHOS::FFI::RuntimeType::Create<OHOS::FFI::FFIData>("PreferencesImpl");
     return &runtimeType;
 }
 
-static bool IsSameFunction(const std::function<void(std::string)> *f1, const std::function<void(std::string)> *f2)
+static bool IsSameFunction(const std::function<void(std::string)>* f1, const std::function<void(std::string)>* f2)
 {
     return f1 == f2;
 }
 
-RegisterMode PreferencesImpl::ConvertToRegisterMode(const std::string &mode)
+RegisterMode PreferencesImpl::ConvertToRegisterMode(const std::string& mode)
 {
     return (mode == strChange) ? RegisterMode::LOCAL_CHANGE : RegisterMode::MULTI_PRECESS_CHANGE;
 }
 
-static PreferencesValue CValueTypeToNativeValue(const ValueType &value)
+static PreferencesValue CValueTypeToNativeValue(const ValueType& value)
 {
     NativePreferences::PreferencesValue preferencesValue = NativePreferences::PreferencesValue(-1);
     switch (value.tag) {
@@ -224,7 +223,7 @@ static PreferencesValue CValueTypeToNativeValue(const ValueType &value)
     return preferencesValue;
 }
 
-static void FreeValueType(ValueType &v)
+static void FreeValueType(ValueType& v)
 {
     switch (v.tag) {
         case TYPE_STR: {
@@ -251,22 +250,22 @@ static void FreeValueType(ValueType &v)
     }
 }
 
-static void FreeValueTypes(ValueType *v, int count)
+static void FreeValueTypes(ValueType* v, int count)
 {
     for (int i = 0; i < count; i++) {
         FreeValueType(v[i]);
     }
 }
 
-static CArrDouble VectorToDoubleArray(const std::vector<double> &doubles, int32_t &code)
+static CArrDouble VectorToDoubleArray(const std::vector<double>& doubles, int32_t& code)
 {
     if (doubles.size() == 0) {
-        return CArrDouble{0};
+        return CArrDouble { 0 };
     }
     double* head = static_cast<double*>(malloc(doubles.size() * sizeof(double)));
     if (head == nullptr) {
         code = E_ERROR;
-        return CArrDouble{0};
+        return CArrDouble { 0 };
     }
     for (unsigned long i = 0; i < doubles.size(); i++) {
         head[i] = doubles[i];
@@ -275,15 +274,15 @@ static CArrDouble VectorToDoubleArray(const std::vector<double> &doubles, int32_
     return doubleArray;
 }
 
-static CArrBool VectorToBoolArray(std::vector<bool> &bools, int32_t &code)
+static CArrBool VectorToBoolArray(std::vector<bool>& bools, int32_t& code)
 {
     if (bools.size() == 0) {
-        return CArrBool{0};
+        return CArrBool { 0 };
     }
     bool* head = static_cast<bool*>(malloc(bools.size() * sizeof(bool)));
     if (head == nullptr) {
         code = E_ERROR;
-        return CArrBool{0};
+        return CArrBool { 0 };
     }
     for (unsigned long i = 0; i < bools.size(); i++) {
         head[i] = bools[i];
@@ -299,7 +298,7 @@ static void FreeCharPointer(char** ptr, int count)
     }
 }
 
-static char** VectorToCharPointer(std::vector<std::string> &vec, int32_t &code)
+static char** VectorToCharPointer(std::vector<std::string>& vec, int32_t& code)
 {
     if (vec.size() == 0) {
         return nullptr;
@@ -321,20 +320,20 @@ static char** VectorToCharPointer(std::vector<std::string> &vec, int32_t &code)
     return result;
 }
 
-static CArrStr VectorToStringArray(std::vector<std::string> &strings, int32_t &code)
+static CArrStr VectorToStringArray(std::vector<std::string>& strings, int32_t& code)
 {
     CArrStr strArray;
     strArray.size = static_cast<int64_t>(strings.size());
     strArray.head = VectorToCharPointer(strings, code);
     if (code != E_OK) {
-        return CArrStr{0};
+        return CArrStr { 0 };
     }
     return strArray;
 }
 
-static ValueType NativeValueToCValueType(const PreferencesValue &pValue, int32_t &code)
+static ValueType NativeValueToCValueType(const PreferencesValue& pValue, int32_t& code)
 {
-    ValueType v = {0};
+    ValueType v = { 0 };
     if (pValue.IsInt()) {
         v.integer = (int64_t)std::get<int>(pValue.value_);
         v.tag = TYPE_INT;
@@ -373,9 +372,9 @@ static ValueType NativeValueToCValueType(const PreferencesValue &pValue, int32_t
     return v;
 }
 
-static ValueTypes NativeValuesToCValueTypes(const std::map<std::string, PreferencesValue> &objects, int32_t &code)
+static ValueTypes NativeValuesToCValueTypes(const std::map<std::string, PreferencesValue>& objects, int32_t& code)
 {
-    ValueTypes valueTypes = {0};
+    ValueTypes valueTypes = { 0 };
     valueTypes.size = static_cast<int64_t>(objects.size());
     valueTypes.key = static_cast<char**>(malloc(valueTypes.size * sizeof(char*)));
     if (valueTypes.key == nullptr) {
@@ -414,22 +413,22 @@ static ValueTypes NativeValuesToCValueTypes(const std::map<std::string, Preferen
     return valueTypes;
 }
 
-ValueType PreferencesImpl::Get(const std::string &key, const ValueType &defValue)
+ValueType PreferencesImpl::Get(const std::string& key, const ValueType& defValue)
 {
     if (preferences == nullptr) {
         LOGE("The preferences is nullptr.");
-        return ValueType{0};
+        return ValueType { 0 };
     }
     PreferencesValue p = CValueTypeToNativeValue(defValue);
     int32_t err = E_OK;
     ValueType v = NativeValueToCValueType(preferences->Get(key, p), err);
     if (err != E_OK) {
-        return ValueType{0};
+        return ValueType { 0 };
     }
     return v;
 }
 
-int32_t PreferencesImpl::Put(const std::string &key, const ValueType &value)
+int32_t PreferencesImpl::Put(const std::string& key, const ValueType& value)
 {
     if (preferences == nullptr) {
         LOGE("The preferences is nullptr.");
@@ -442,17 +441,17 @@ ValueTypes PreferencesImpl::GetAll()
 {
     if (preferences == nullptr) {
         LOGE("The preferences is nullptr.");
-        return ValueTypes{0};
+        return ValueTypes { 0 };
     }
     int32_t err = E_OK;
     ValueTypes vs = NativeValuesToCValueTypes(preferences->GetAll(), err);
     if (err != E_OK) {
-        return ValueTypes{0};
+        return ValueTypes { 0 };
     }
     return vs;
 }
 
-int32_t PreferencesImpl::RegisterObserver(const std::string &mode, std::function<void(std::string)> *callback,
+int32_t PreferencesImpl::RegisterObserver(const std::string& mode, std::function<void(std::string)>* callback,
     const std::function<void(std::string)>& callbackRef)
 {
     std::lock_guard<std::mutex> lck(listMutex_);
@@ -465,17 +464,17 @@ int32_t PreferencesImpl::RegisterObserver(const std::string &mode, std::function
     if (errCode != E_OK) {
         return errCode;
     }
-    auto &observers = (ConvertToRegisterMode(mode) == RegisterMode::LOCAL_CHANGE) ?
-                        localObservers_ : multiProcessObservers_;
+    auto& observers =
+        (ConvertToRegisterMode(mode) == RegisterMode::LOCAL_CHANGE) ? localObservers_ : multiProcessObservers_;
     observers.push_back(observer);
     return E_OK;
 }
 
-int32_t PreferencesImpl::UnRegisterObserver(const std::string &mode, std::function<void(std::string)> *callback)
+int32_t PreferencesImpl::UnRegisterObserver(const std::string& mode, std::function<void(std::string)>* callback)
 {
     std::lock_guard<std::mutex> lck(listMutex_);
-    auto &observers = (ConvertToRegisterMode(mode) == RegisterMode::LOCAL_CHANGE) ?
-                        localObservers_ : multiProcessObservers_;
+    auto& observers =
+        (ConvertToRegisterMode(mode) == RegisterMode::LOCAL_CHANGE) ? localObservers_ : multiProcessObservers_;
     auto it = observers.begin();
     if (preferences == nullptr) {
         LOGE("The preferences is nullptr.");
@@ -495,18 +494,18 @@ int32_t PreferencesImpl::UnRegisterObserver(const std::string &mode, std::functi
     return E_OK;
 }
 
-int32_t PreferencesImpl::UnRegisteredAllObservers(const std::string &mode)
+int32_t PreferencesImpl::UnRegisteredAllObservers(const std::string& mode)
 {
     std::lock_guard<std::mutex> lck(listMutex_);
-    auto &observers = (ConvertToRegisterMode(mode) == RegisterMode::LOCAL_CHANGE) ?
-                        localObservers_ : multiProcessObservers_;
+    auto& observers =
+        (ConvertToRegisterMode(mode) == RegisterMode::LOCAL_CHANGE) ? localObservers_ : multiProcessObservers_;
     bool hasFailed = false;
     int errCode;
     if (preferences == nullptr) {
         LOGE("The preferences is nullptr.");
         return E_ERROR;
     }
-    for (auto &observer : observers) {
+    for (auto& observer : observers) {
         errCode = preferences->UnRegisterObserver(observer, ConvertToRegisterMode(mode));
         if (errCode != E_OK) {
             hasFailed = true;
@@ -516,8 +515,8 @@ int32_t PreferencesImpl::UnRegisteredAllObservers(const std::string &mode)
     return hasFailed ? E_ERROR : E_OK;
 }
 
-CJPreferencesObserver::CJPreferencesObserver(std::function<void(std::string)> *callback,
-    const std::function<void(std::string)>& callbackRef)
+CJPreferencesObserver::CJPreferencesObserver(
+    std::function<void(std::string)>* callback, const std::function<void(std::string)>& callbackRef)
 {
     if (callback == nullptr) {
         LOGI("WARNING: nullptr");
@@ -526,8 +525,8 @@ CJPreferencesObserver::CJPreferencesObserver(std::function<void(std::string)> *c
     m_callbackRef = callbackRef;
 }
 
-void CJPreferencesObserver::OnChange(const std::string &key)
+void CJPreferencesObserver::OnChange(const std::string& key)
 {
     m_callbackRef(key);
 }
-}
+} // namespace OHOS::Preferences

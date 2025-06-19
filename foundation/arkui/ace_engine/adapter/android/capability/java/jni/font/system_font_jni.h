@@ -37,6 +37,7 @@ public:
     static void NativeInit(JNIEnv* env, jobject jobj);
     // Called by C++
     static void GetSystemFontInfo(std::vector<FontInfoAndroid>& fontInfos);
+
 private:
     static void OnJniRegistered();
     static void InitFontInfo(JNIEnv* env);

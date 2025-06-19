@@ -29,7 +29,7 @@ public:
     MonitorServer();
     ~MonitorServer();
 
-    static MonitorServer &GetInstance();
+    static MonitorServer& GetInstance();
     int32_t Click(int32_t pid);
     int32_t EnableMonitor(int32_t pid);
     int32_t DisableMonitor(int32_t pid);
@@ -44,20 +44,17 @@ private:
     uint64_t GetTimeMS();
     void MonitorThread();
     int32_t GetWaitTime();
-    int32_t GetObjListByPid(int32_t pid, std::list<wptr<MonitorServerObject>> &list);
-    int32_t ObjCtrl(std::list<wptr<MonitorServerObject>> &recoveryList,
-        std::list<wptr<MonitorServerObject>> &abnormalList);
+    int32_t GetObjListByPid(int32_t pid, std::list<wptr<MonitorServerObject>>& list);
+    int32_t ObjCtrl(
+        std::list<wptr<MonitorServerObject>>& recoveryList, std::list<wptr<MonitorServerObject>>& abnormalList);
 
     struct TimeInfo {
-        TimeInfo(int32_t t, bool flag)
-            : time(t), triggerFlag(flag), alarmed(false)
-        {
-        }
+        TimeInfo(int32_t t, bool flag) : time(t), triggerFlag(flag), alarmed(false) {}
         int32_t time;
         bool triggerFlag;
         bool alarmed;
     };
- 
+
     bool waitingAgain_ = false;
     std::map<int32_t, std::list<wptr<MonitorServerObject>>> objListMap_;
     std::multimap<int32_t, TimeInfo> timesMap_;

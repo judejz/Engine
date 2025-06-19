@@ -227,7 +227,6 @@ HWTEST_F(WebpEncoderTest, FinalizeEncode005, TestSize.Level3)
     GTEST_LOG_(INFO) << "WebpEncoderTest: FinalizeEncode005 end";
 }
 
-
 /**
  * @tc.name: FinalizeEncode006
  * @tc.desc: The first case of CheckEncodeFormat
@@ -1004,5 +1003,5 @@ HWTEST_F(WebpEncoderTest, DoTransformGrayTest001, TestSize.Level3)
     delete pixelMap.data_;
     GTEST_LOG_(INFO) << "WebpEncoderTest: DoTransformGrayTest001 end";
 }
-}
-}
+} // namespace ImagePlugin
+} // namespace OHOS

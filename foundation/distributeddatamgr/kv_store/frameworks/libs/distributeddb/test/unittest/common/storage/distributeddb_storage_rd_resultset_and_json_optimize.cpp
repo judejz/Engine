@@ -33,16 +33,16 @@ using namespace DistributedDB;
 using namespace DistributedDBUnitTest;
 
 namespace {
-    const int INSERT_NUMBER = 10;
-    const Key EMPTY_KEY;
+const int INSERT_NUMBER = 10;
+const Key EMPTY_KEY;
 
-    string g_testDir;
-    string g_identifier;
-    RdSingleVerNaturalStore *g_store = nullptr;
-    RdSingleVerNaturalStoreConnection *g_connection = nullptr;
-    KvDBProperties g_Property;
-    const string STORE_ID = STORE_ID_SYNC;
-}
+string g_testDir;
+string g_identifier;
+RdSingleVerNaturalStore* g_store = nullptr;
+RdSingleVerNaturalStoreConnection* g_connection = nullptr;
+KvDBProperties g_Property;
+const string STORE_ID = STORE_ID_SYNC;
+} // namespace
 class DistributedDBStorageRdResultAndJsonOptimizeTest : public testing::Test {
 public:
     static void SetUpTestCase(void);
@@ -58,7 +58,7 @@ void DistributedDBStorageRdResultAndJsonOptimizeTest::SetUpTestCase(void)
     std::string identifier = DBCommon::TransferHashString(origIdentifier);
     g_identifier = DBCommon::TransferStringToHex(identifier);
     std::string dir = g_testDir + g_identifier + "/" + DBConstant::SINGLE_SUB_DIR;
-    DIR *dirTmp = opendir(dir.c_str());
+    DIR* dirTmp = opendir(dir.c_str());
     if (dirTmp == nullptr) {
         OS::MakeDBDirectory(dir);
     } else {
@@ -90,7 +90,7 @@ void DistributedDBStorageRdResultAndJsonOptimizeTest::SetUp(void)
     ASSERT_EQ(g_store->Open(g_Property), E_OK);
 
     int errCode = E_OK;
-    g_connection = static_cast<RdSingleVerNaturalStoreConnection *>(g_store->GetDBConnection(errCode));
+    g_connection = static_cast<RdSingleVerNaturalStoreConnection*>(g_store->GetDBConnection(errCode));
     ASSERT_NE(g_connection, nullptr);
     g_store->DecObjRef(g_store);
     EXPECT_EQ(errCode, E_OK);
@@ -123,19 +123,18 @@ void DistributedDBStorageRdResultAndJsonOptimizeTest::TearDown(void)
 }
 
 /**
-  * @tc.name: ResultSetOpen001
-  * @tc.desc: Test the RdSingleVerResultSet Open function
-  * @tc.type: FUNC
-  * @tc.require: AR000F3OP0
-  * @tc.author: xushaohua
-  */
+ * @tc.name: ResultSetOpen001
+ * @tc.desc: Test the RdSingleVerResultSet Open function
+ * @tc.type: FUNC
+ * @tc.require: AR000F3OP0
+ * @tc.author: xushaohua
+ */
 HWTEST_F(DistributedDBStorageRdResultAndJsonOptimizeTest, ResultSetOpen001, TestSize.Level1)
 {
     /**
      * @tc.steps: step1. Create a RdSingleVerResultSet.
      */
-    std::unique_ptr<RdSingleVerResultSet> resultSet1 =
-        std::make_unique<RdSingleVerResultSet>(g_store, EMPTY_KEY);
+    std::unique_ptr<RdSingleVerResultSet> resultSet1 = std::make_unique<RdSingleVerResultSet>(g_store, EMPTY_KEY);
 
     /**
      * @tc.steps: step2. Call RdSingleVerResultSet.Open with parameter true.
@@ -146,8 +145,7 @@ HWTEST_F(DistributedDBStorageRdResultAndJsonOptimizeTest, ResultSetOpen001, Test
     /**
      * @tc.steps: step3. Create a RdSingleVerResultSet.
      */
-    std::unique_ptr<RdSingleVerResultSet> resultSet2 =
-        std::make_unique<RdSingleVerResultSet>(g_store, EMPTY_KEY);
+    std::unique_ptr<RdSingleVerResultSet> resultSet2 = std::make_unique<RdSingleVerResultSet>(g_store, EMPTY_KEY);
 
     /**
      * @tc.steps: step4. Call RdSingleVerResultSet.Open with parameter false.
@@ -163,19 +161,18 @@ HWTEST_F(DistributedDBStorageRdResultAndJsonOptimizeTest, ResultSetOpen001, Test
 }
 
 /**
-  * @tc.name: ResultSetGetCount001
-  * @tc.desc: Test the RdSingleVerResultSet GetCount function.
-  * @tc.type: FUNC
-  * @tc.require: AR000F3OP0
-  * @tc.author: xushaohua
-  */
+ * @tc.name: ResultSetGetCount001
+ * @tc.desc: Test the RdSingleVerResultSet GetCount function.
+ * @tc.type: FUNC
+ * @tc.require: AR000F3OP0
+ * @tc.author: xushaohua
+ */
 HWTEST_F(DistributedDBStorageRdResultAndJsonOptimizeTest, ResultSetGetCount001, TestSize.Level1)
 {
     /**
      * @tc.steps: step1. Create a RdSingleVerResultSet.
      */
-    std::unique_ptr<RdSingleVerResultSet> resultSet =
-        std::make_unique<RdSingleVerResultSet>(g_store, EMPTY_KEY);
+    std::unique_ptr<RdSingleVerResultSet> resultSet = std::make_unique<RdSingleVerResultSet>(g_store, EMPTY_KEY);
 
     /**
      * @tc.steps: step2. Call RdSingleVerResultSet.Open
@@ -196,19 +193,18 @@ HWTEST_F(DistributedDBStorageRdResultAndJsonOptimizeTest, ResultSetGetCount001, 
 }
 
 /**
-  * @tc.name: ResultSetMoveTo001
-  * @tc.desc: Test the RdSingleVerResultSet MoveTo And GetPosition function.
-  * @tc.type: FUNC
-  * @tc.require: AR000F3OP0
-  * @tc.author: xushaohua
-  */
+ * @tc.name: ResultSetMoveTo001
+ * @tc.desc: Test the RdSingleVerResultSet MoveTo And GetPosition function.
+ * @tc.type: FUNC
+ * @tc.require: AR000F3OP0
+ * @tc.author: xushaohua
+ */
 HWTEST_F(DistributedDBStorageRdResultAndJsonOptimizeTest, ResultSetMoveTo001, TestSize.Level1)
 {
     /**
      * @tc.steps: step1. Create a RdSingleVerResultSet.
      */
-    std::unique_ptr<RdSingleVerResultSet> resultSet =
-        std::make_unique<RdSingleVerResultSet>(g_store, EMPTY_KEY);
+    std::unique_ptr<RdSingleVerResultSet> resultSet = std::make_unique<RdSingleVerResultSet>(g_store, EMPTY_KEY);
 
     /**
      * @tc.steps: step2. Call RdSingleVerResultSet.Open.
@@ -271,19 +267,18 @@ HWTEST_F(DistributedDBStorageRdResultAndJsonOptimizeTest, ResultSetMoveTo001, Te
 }
 
 /**
-  * @tc.name: ResultSetGetEntry001
-  * @tc.desc: Test the RdSingleVerResultSet GetEntry function.
-  * @tc.type: FUNC
-  * @tc.require: AR000F3OP0
-  * @tc.author: xushaohua
-  */
+ * @tc.name: ResultSetGetEntry001
+ * @tc.desc: Test the RdSingleVerResultSet GetEntry function.
+ * @tc.type: FUNC
+ * @tc.require: AR000F3OP0
+ * @tc.author: xushaohua
+ */
 HWTEST_F(DistributedDBStorageRdResultAndJsonOptimizeTest, ResultSetGetEntry001, TestSize.Level1)
 {
     /**
      * @tc.steps: step1. Create a RdSingleVerResultSet.
      */
-    std::unique_ptr<RdSingleVerResultSet> resultSet =
-        std::make_unique<RdSingleVerResultSet>(g_store, EMPTY_KEY);
+    std::unique_ptr<RdSingleVerResultSet> resultSet = std::make_unique<RdSingleVerResultSet>(g_store, EMPTY_KEY);
 
     /**
      * @tc.steps: step2. Call RdSingleVerResultSet.Open
@@ -313,20 +308,19 @@ HWTEST_F(DistributedDBStorageRdResultAndJsonOptimizeTest, ResultSetGetEntry001, 
 }
 
 /**
-  * @tc.name: ResultSetTest002
-  * @tc.desc: Check the resultSet move,then get
-  * @tc.type: FUNC
-  * @tc.require:
-  * @tc.author: bty
-  */
+ * @tc.name: ResultSetTest002
+ * @tc.desc: Check the resultSet move,then get
+ * @tc.type: FUNC
+ * @tc.require:
+ * @tc.author: bty
+ */
 HWTEST_F(DistributedDBStorageRdResultAndJsonOptimizeTest, ResultSetTest002, TestSize.Level1)
 {
     /**
      * @tc.steps: step1. Check resultSet MoveTo when resultSet is not opened
      * @tc.expected: step1. Expect return -E_RESULT_SET_STATUS_INVALID.
      */
-    std::unique_ptr<RdSingleVerResultSet> resultSet1 =
-        std::make_unique<RdSingleVerResultSet>(g_store, EMPTY_KEY);
+    std::unique_ptr<RdSingleVerResultSet> resultSet1 = std::make_unique<RdSingleVerResultSet>(g_store, EMPTY_KEY);
     ASSERT_NE(resultSet1, nullptr);
     EXPECT_EQ(resultSet1->MoveTo(INSERT_NUMBER - 1), -E_RESULT_SET_STATUS_INVALID);
 
@@ -343,8 +337,7 @@ HWTEST_F(DistributedDBStorageRdResultAndJsonOptimizeTest, ResultSetTest002, Test
      * @tc.steps: step3. Check resultSet MoveTo when db is empty
      * @tc.expected: step3. Expect return -E_RESULT_SET_EMPTY.
      */
-    std::unique_ptr<RdSingleVerResultSet> resultSet2 =
-        std::make_unique<RdSingleVerResultSet>(g_store, EMPTY_KEY);
+    std::unique_ptr<RdSingleVerResultSet> resultSet2 = std::make_unique<RdSingleVerResultSet>(g_store, EMPTY_KEY);
     ASSERT_NE(resultSet2, nullptr);
     IOption option;
     option.dataType = IOption::SYNC_DATA;

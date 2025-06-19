@@ -46,7 +46,7 @@ DividerModel* DividerModel::GetInstance()
 }
 
 } // namespace OHOS::Ace
-    
+
 namespace OHOS::Ace::NG {
 
 void DividerModelNG::Create()

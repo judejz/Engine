@@ -18,7 +18,7 @@
 
 using namespace DistributedDB;
 
-void KvStoreSnapshotCallback::Callback(DBStatus status, const std::vector<Entry> &entriesVec)
+void KvStoreSnapshotCallback::Callback(DBStatus status, const std::vector<Entry>& entriesVec)
 {
     this->status_ = status;
     this->entriesVec_ = entriesVec;

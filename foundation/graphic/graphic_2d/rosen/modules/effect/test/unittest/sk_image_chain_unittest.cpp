@@ -93,12 +93,11 @@ HWTEST_F(SKImageChainUnittest, DrawTest003, TestSize.Level1)
 
     std::shared_ptr<Media::PixelMap> srcPixelMap(std::move(uniPixelMap));
     SkImageInfo imageInfo = SkImageInfo::Make(srcPixelMap->GetWidth(), srcPixelMap->GetHeight(),
-        SkColorType::kRGBA_8888_SkColorType,
-        static_cast<SkAlphaType>(srcPixelMap->GetAlphaType()));
-    std::shared_ptr<SkPixmap> dstPixmap = std::make_shared<SkPixmap>(imageInfo, srcPixelMap->GetPixels(),
-        srcPixelMap->GetRowStride());
-    sk_sp<SkSurface> cpuSurface = SkSurface::MakeRasterDirect(imageInfo, const_cast<void*>(dstPixmap->addr()),
-        srcPixelMap->GetRowStride());
+        SkColorType::kRGBA_8888_SkColorType, static_cast<SkAlphaType>(srcPixelMap->GetAlphaType()));
+    std::shared_ptr<SkPixmap> dstPixmap =
+        std::make_shared<SkPixmap>(imageInfo, srcPixelMap->GetPixels(), srcPixelMap->GetRowStride());
+    sk_sp<SkSurface> cpuSurface =
+        SkSurface::MakeRasterDirect(imageInfo, const_cast<void*>(dstPixmap->addr()), srcPixelMap->GetRowStride());
     ASSERT_NE(cpuSurface, nullptr);
 
     auto canvas = cpuSurface->getCanvas();
@@ -144,7 +143,7 @@ HWTEST_F(SKImageChainUnittest, SetTest001, TestSize.Level1)
     auto filterBlur = Rosen::SKImageFilterFactory::Blur(0.5);
     ASSERT_NE(filterBlur, nullptr);
     skImageChain->SetFilters(filterBlur);
-    
+
     auto filterBrightness = Rosen::SKImageFilterFactory::Brightness(0.5);
     ASSERT_NE(filterBrightness, nullptr);
     skImageChain->SetFilters(filterBrightness);
@@ -172,8 +171,8 @@ HWTEST_F(SKImageChainUnittest, SetClipTest001, TestSize.Level1)
     ASSERT_NE(skImageChain, nullptr);
 
     SkRect rect = SkRect::MakeEmpty();
-    SkPath *path = new SkPath();
-    SkRRect *rRect = new SkRRect();
+    SkPath* path = new SkPath();
+    SkRRect* rRect = new SkRRect();
     skImageChain->SetClipRect(&rect);
     skImageChain->Draw();
     skImageChain->SetClipRect(nullptr);
@@ -211,8 +210,8 @@ HWTEST_F(SKImageChainUnittest, DestroyGPUCanvasTest001, TestSize.Level1)
     ASSERT_NE(skImageChain, nullptr);
 
     SkRect rect = SkRect::MakeEmpty();
-    SkPath *path = new SkPath();
-    SkRRect *rRect = new SkRRect();
+    SkPath* path = new SkPath();
+    SkRRect* rRect = new SkRRect();
     skImageChain->SetClipRect(&rect);
     skImageChain->ForceCPU(false);
     EXPECT_EQ(skImageChain->Draw(), DrawError::ERR_OK);

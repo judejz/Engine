@@ -60,14 +60,14 @@ public:
     static constexpr char UNKNOW[] = "unknow";
 
 public:
-    RdbRadar(Scene scene, const char *funcName, std::string bundleName);
+    RdbRadar(Scene scene, const char* funcName, std::string bundleName);
     ~RdbRadar();
 
-    RdbRadar &operator=(int x);
+    RdbRadar& operator=(int x);
     operator int() const;
 
 private:
-    int errCode_{ 0 };
+    int errCode_ { 0 };
     Scene scene_;
     const char* funcName_;
     std::string bundleName_;
@@ -75,8 +75,8 @@ private:
     static std::string hostPkg_;
     static std::mutex mutex_;
 
-    void LocalReport(int bizSence, const char *funcName, int state, int errCode = 0);
+    void LocalReport(int bizSence, const char* funcName, int state, int errCode = 0);
     std::string GetHostPkgInfo();
 };
 } // namespace OHOS::NativeRdb
-#endif //DISTRIBUTEDDATAMGR_RDB_RADAR_REPORTER_H
+#endif // DISTRIBUTEDDATAMGR_RDB_RADAR_REPORTER_H

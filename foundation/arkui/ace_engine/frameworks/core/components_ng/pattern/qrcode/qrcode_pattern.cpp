@@ -71,8 +71,7 @@ void QRCodePattern::DumpInfo()
         std::string("Color: ").append(paintProperty->GetColorValue(Color::TRANSPARENT).ColorToString()));
     DumpLog::GetInstance().AddDesc(
         std::string("ContentOpacity: ").append(std::to_string(paintProperty->GetOpacityValue(1.0f))));
-    DumpLog::GetInstance().AddDesc(
-        std::string("ContentString: ").append(paintProperty->GetValueValue(" ")));
+    DumpLog::GetInstance().AddDesc(std::string("ContentString: ").append(paintProperty->GetValueValue(" ")));
 }
 
 FocusPattern QRCodePattern::GetFocusPattern() const

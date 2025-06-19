@@ -34,47 +34,47 @@ public:
     using error_handler_t = nlohmann::detail::error_handler_t;
     API_EXPORT json Marshall() const;
     template<typename T>
-    static std::string Marshall(T &values)
+    static std::string Marshall(T& values)
     {
         json root;
         SetValue(root, values);
         return root.dump(-1, ' ', false, error_handler_t::replace);
     }
 
-    API_EXPORT bool Unmarshall(const std::string &jsonStr);
+    API_EXPORT bool Unmarshall(const std::string& jsonStr);
     template<typename T>
-    static bool Unmarshall(const std::string &body, T &values)
+    static bool Unmarshall(const std::string& body, T& values)
     {
         return GetValue(ToJson(body), "", values);
     }
-    API_EXPORT static json ToJson(const std::string &jsonStr);
-    API_EXPORT static bool IsJson(const std::string &jsonStr);
-    virtual bool Marshal(json &node) const = 0;
-    virtual bool Unmarshal(const json &node) = 0;
-    API_EXPORT static bool GetValue(const json &node, const std::string &name, std::string &value);
-    API_EXPORT static bool GetValue(const json &node, const std::string &name, uint32_t &value);
-    API_EXPORT static bool GetValue(const json &node, const std::string &name, int32_t &value);
-    API_EXPORT static bool GetValue(const json &node, const std::string &name, int64_t &value);
-    API_EXPORT static bool GetValue(const json &node, const std::string &name, uint64_t &value);
-    API_EXPORT static bool GetValue(const json &node, const std::string &name, bool &value);
-    API_EXPORT static bool GetValue(const json &node, const std::string &name, std::vector<uint8_t> &value);
-    API_EXPORT static bool GetValue(const json &node, const std::string &name, Serializable &value);
-    API_EXPORT static bool SetValue(json &node, const std::string &value);
-    API_EXPORT static bool SetValue(json &node, const uint32_t &value);
-    API_EXPORT static bool SetValue(json &node, const int32_t &value);
-    API_EXPORT static bool SetValue(json &node, const int64_t &value);
-    API_EXPORT static bool SetValue(json &node, const uint64_t &value);
-    API_EXPORT static bool SetValue(json &node, const bool &value);
-    API_EXPORT static bool SetValue(json &node, const std::vector<uint8_t> &value);
-    API_EXPORT static bool SetValue(json &node, const Serializable &value);
+    API_EXPORT static json ToJson(const std::string& jsonStr);
+    API_EXPORT static bool IsJson(const std::string& jsonStr);
+    virtual bool Marshal(json& node) const = 0;
+    virtual bool Unmarshal(const json& node) = 0;
+    API_EXPORT static bool GetValue(const json& node, const std::string& name, std::string& value);
+    API_EXPORT static bool GetValue(const json& node, const std::string& name, uint32_t& value);
+    API_EXPORT static bool GetValue(const json& node, const std::string& name, int32_t& value);
+    API_EXPORT static bool GetValue(const json& node, const std::string& name, int64_t& value);
+    API_EXPORT static bool GetValue(const json& node, const std::string& name, uint64_t& value);
+    API_EXPORT static bool GetValue(const json& node, const std::string& name, bool& value);
+    API_EXPORT static bool GetValue(const json& node, const std::string& name, std::vector<uint8_t>& value);
+    API_EXPORT static bool GetValue(const json& node, const std::string& name, Serializable& value);
+    API_EXPORT static bool SetValue(json& node, const std::string& value);
+    API_EXPORT static bool SetValue(json& node, const uint32_t& value);
+    API_EXPORT static bool SetValue(json& node, const int32_t& value);
+    API_EXPORT static bool SetValue(json& node, const int64_t& value);
+    API_EXPORT static bool SetValue(json& node, const uint64_t& value);
+    API_EXPORT static bool SetValue(json& node, const bool& value);
+    API_EXPORT static bool SetValue(json& node, const std::vector<uint8_t>& value);
+    API_EXPORT static bool SetValue(json& node, const Serializable& value);
 
 protected:
     API_EXPORT ~Serializable() = default;
 
     template<typename T>
-    static bool GetValue(const json &node, const std::string &name, T *&value)
+    static bool GetValue(const json& node, const std::string& name, T*& value)
     {
-        auto &subNode = GetSubNode(node, name);
+        auto& subNode = GetSubNode(node, name);
         if (subNode.is_null()) {
             return false;
         }
@@ -90,9 +90,9 @@ protected:
         return result;
     }
     template<typename T>
-    static bool GetValue(const json &node, const std::string &name, std::vector<T> &values)
+    static bool GetValue(const json& node, const std::string& name, std::vector<T>& values)
     {
-        auto &subNode = GetSubNode(node, name);
+        auto& subNode = GetSubNode(node, name);
         if (subNode.is_null() || !subNode.is_array()) {
             return false;
         }
@@ -105,19 +105,19 @@ protected:
     }
 
     template<typename T>
-    static bool SetValue(json &node, const std::vector<T> &values)
+    static bool SetValue(json& node, const std::vector<T>& values)
     {
         bool result = true;
         size_type i = 0;
         node = json::value_t::array;
-        for (const auto &value : values) {
+        for (const auto& value : values) {
             result = SetValue(node[i], value) && result;
             i++;
         }
         return result;
     }
 
-    API_EXPORT static const json &GetSubNode(const json &node, const std::string &name);
+    API_EXPORT static const json& GetSubNode(const json& node, const std::string& name);
 };
 } // namespace OHOS
 #endif // DISTRIBUTED_RDB_SERIALIZABLE_H

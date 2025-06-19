@@ -33,10 +33,11 @@ class ImageInfo {
 public:
     ImageInfo() = default;
     ImageInfo(int width, int height, ColorType colorType, AlphaType alphaType,
-	          std::shared_ptr<ColorSpace> colorSpace = nullptr)
-        : width_(width), height_(height), colorType_(colorType), alphaType_(alphaType), colorSpace_(colorSpace) {}
+        std::shared_ptr<ColorSpace> colorSpace = nullptr)
+        : width_(width), height_(height), colorType_(colorType), alphaType_(alphaType), colorSpace_(colorSpace)
+    {}
     ~ImageInfo() = default;
-    
+
     static ImageInfo MakeN32Premul(int32_t width, int32_t height)
     {
         return ImageInfo(width, height, COLORTYPE_N32, ALPHATYPE_PREMUL, nullptr);

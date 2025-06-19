@@ -80,20 +80,20 @@ bool RawDecoder::HasProperty(std::string key)
     return false;
 }
 
-uint32_t RawDecoder::PromoteIncrementalDecode(uint32_t index, ProgDecodeContext &progContext)
+uint32_t RawDecoder::PromoteIncrementalDecode(uint32_t index, ProgDecodeContext& progContext)
 {
     IMAGE_LOGD("PromoteIncrementalDecode index=%{public}u", index);
     return Media::ERR_IMAGE_DATA_UNSUPPORT;
 }
 
-uint32_t RawDecoder::GetTopLevelImageNum(uint32_t &num)
+uint32_t RawDecoder::GetTopLevelImageNum(uint32_t& num)
 {
     num = RAW_IMAGE_NUM;
     IMAGE_LOGD("GetTopLevelImageNum, num=%{public}u", num);
     return Media::SUCCESS;
 }
 
-void RawDecoder::SetSource(InputDataStream &sourceStream)
+void RawDecoder::SetSource(InputDataStream& sourceStream)
 {
     IMAGE_LOGD("SetSource IN");
 
@@ -105,18 +105,18 @@ void RawDecoder::SetSource(InputDataStream &sourceStream)
     IMAGE_LOGD("SetSource OUT");
 }
 
-uint32_t RawDecoder::SetDecodeOptions(uint32_t index, const PixelDecodeOptions &opts, PlImageInfo &info)
+uint32_t RawDecoder::SetDecodeOptions(uint32_t index, const PixelDecodeOptions& opts, PlImageInfo& info)
 {
     IMAGE_LOGD("SetDecodeOptions IN index=%{public}u", index);
 
     if (index >= RAW_IMAGE_NUM) {
-        IMAGE_LOGE("[SetDecodeOptions] decode image index[%{public}u], out of range[%{public}u].",
-            index, RAW_IMAGE_NUM);
+        IMAGE_LOGE(
+            "[SetDecodeOptions] decode image index[%{public}u], out of range[%{public}u].", index, RAW_IMAGE_NUM);
         return Media::ERR_IMAGE_INVALID_PARAMETER;
     }
 
     IMAGE_LOGD("SetDecodeOptions opts, pixelFormat=%{public}d, alphaType=%{public}d, "
-        "colorSpace=%{public}d, size=(%{public}u, %{public}u), state=%{public}d",
+               "colorSpace=%{public}d, size=(%{public}u, %{public}u), state=%{public}d",
         static_cast<int32_t>(opts.desiredPixelFormat), static_cast<int32_t>(opts.desireAlphaType),
         static_cast<int32_t>(opts.desiredColorSpace), opts.desiredSize.width, opts.desiredSize.height, state_);
 
@@ -154,13 +154,12 @@ uint32_t RawDecoder::SetDecodeOptions(uint32_t index, const PixelDecodeOptions &
     return Media::SUCCESS;
 }
 
-uint32_t RawDecoder::GetImageSize(uint32_t index, Size &size)
+uint32_t RawDecoder::GetImageSize(uint32_t index, Size& size)
 {
     IMAGE_LOGD("GetImageSize IN index=%{public}u", index);
 
     if (index >= RAW_IMAGE_NUM) {
-        IMAGE_LOGE("[GetImageSize] decode image index[%{public}u], out of range[%{public}u].",
-            index, RAW_IMAGE_NUM);
+        IMAGE_LOGE("[GetImageSize] decode image index[%{public}u], out of range[%{public}u].", index, RAW_IMAGE_NUM);
         return Media::ERR_IMAGE_INVALID_PARAMETER;
     }
 
@@ -196,14 +195,13 @@ uint32_t RawDecoder::GetImageSize(uint32_t index, Size &size)
     return Media::SUCCESS;
 }
 
-uint32_t RawDecoder::Decode(uint32_t index, DecodeContext &context)
+uint32_t RawDecoder::Decode(uint32_t index, DecodeContext& context)
 {
     ImageTrace imageTrace("RawDecoder::Decode, index:%u", index);
     IMAGE_LOGD("Decode IN index=%{public}u", index);
 
     if (index >= RAW_IMAGE_NUM) {
-        IMAGE_LOGE("[Decode] decode image index:[%{public}u] out of range:[%{public}u].",
-            index, RAW_IMAGE_NUM);
+        IMAGE_LOGE("[Decode] decode image index:[%{public}u] out of range:[%{public}u].", index, RAW_IMAGE_NUM);
         return Media::ERR_IMAGE_INVALID_PARAMETER;
     }
     if (state_ < RawDecodingState::IMAGE_DECODING) {
@@ -297,7 +295,7 @@ uint32_t RawDecoder::DoDecodeHeaderByPiex()
     return Media::SUCCESS;
 }
 
-uint32_t RawDecoder::DoSetDecodeOptions(uint32_t index, const PixelDecodeOptions &opts, PlImageInfo &info)
+uint32_t RawDecoder::DoSetDecodeOptions(uint32_t index, const PixelDecodeOptions& opts, PlImageInfo& info)
 {
     IMAGE_LOGD("DoSetDecodeOptions IN index=%{public}u", index);
     uint32_t ret;
@@ -318,13 +316,13 @@ uint32_t RawDecoder::DoSetDecodeOptions(uint32_t index, const PixelDecodeOptions
     }
 
     IMAGE_LOGD("DoSetDecodeOptions OUT pixelFormat=%{public}d, alphaType=%{public}d, "
-        "colorSpace=%{public}d, size=(%{public}u, %{public}u)",
+               "colorSpace=%{public}d, size=(%{public}u, %{public}u)",
         static_cast<int32_t>(info.pixelFormat), static_cast<int32_t>(info.alphaType),
         static_cast<int32_t>(info.colorSpace), info.size.width, info.size.height);
     return ret;
 }
 
-uint32_t RawDecoder::DoGetImageSize(uint32_t index, Size &size)
+uint32_t RawDecoder::DoGetImageSize(uint32_t index, Size& size)
 {
     IMAGE_LOGD("DoGetImageSize IN index=%{public}u", index);
     uint32_t ret;
@@ -348,7 +346,7 @@ uint32_t RawDecoder::DoGetImageSize(uint32_t index, Size &size)
     return ret;
 }
 
-uint32_t RawDecoder::DoDecode(uint32_t index, DecodeContext &context)
+uint32_t RawDecoder::DoDecode(uint32_t index, DecodeContext& context)
 {
     IMAGE_LOGD("DoDecode IN index=%{public}u", index);
     uint32_t ret;

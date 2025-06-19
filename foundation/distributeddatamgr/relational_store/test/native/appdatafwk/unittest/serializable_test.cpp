@@ -31,10 +31,10 @@ public:
         uint32_t status = 1;
         int64_t value = 2;
         bool isClear = false;
-        std::vector<std::string> cols{ "123", "345", "789" };
-        std::vector<std::vector<int32_t>> colRow{ { 123, 345, 789 }, { 123, 345, 789 } };
+        std::vector<std::string> cols { "123", "345", "789" };
+        std::vector<std::vector<int32_t>> colRow { { 123, 345, 789 }, { 123, 345, 789 } };
 
-        bool Marshal(json &node) const override
+        bool Marshal(json& node) const override
         {
             SetValue(node[GET_NAME(name)], name);
             SetValue(node[GET_NAME(count)], count);
@@ -45,7 +45,7 @@ public:
             SetValue(node[GET_NAME(colRow)], colRow);
             return true;
         }
-        bool Unmarshal(const json &node) override
+        bool Unmarshal(const json& node) override
         {
             GetValue(node, GET_NAME(name), name);
             GetValue(node, GET_NAME(count), count);
@@ -56,7 +56,7 @@ public:
             GetValue(node, GET_NAME(colRow), colRow);
             return true;
         }
-        bool operator==(const Normal &ref) const
+        bool operator==(const Normal& ref) const
         {
             return name == ref.name && count == ref.count && status == ref.status && value == ref.value &&
                    isClear == ref.isClear && cols == ref.cols;
@@ -65,11 +65,11 @@ public:
 
     struct NormalEx final : public Serializable {
     public:
-        std::vector<Normal> normals{ Normal(), Normal() };
+        std::vector<Normal> normals { Normal(), Normal() };
         Normal normal;
         int32_t count = 123;
         std::string name = "wdt";
-        bool Marshal(json &node) const override
+        bool Marshal(json& node) const override
         {
             SetValue(node[GET_NAME(normals)], normals);
             SetValue(node[GET_NAME(normal)], normal);
@@ -77,7 +77,7 @@ public:
             SetValue(node[GET_NAME(name)], name);
             return true;
         }
-        bool Unmarshal(const json &node) override
+        bool Unmarshal(const json& node) override
         {
             GetValue(node, GET_NAME(normals), normals);
             GetValue(node, GET_NAME(normal), normal);
@@ -85,17 +85,13 @@ public:
             GetValue(node, GET_NAME(name), name);
             return true;
         }
-        bool operator==(const NormalEx &normalEx) const
+        bool operator==(const NormalEx& normalEx) const
         {
             return normals == normalEx.normals && count == normalEx.count && name == normalEx.name;
         }
     };
-    static void SetUpTestCase(void)
-    {
-    }
-    static void TearDownTestCase(void)
-    {
-    }
+    static void SetUpTestCase(void) {}
+    static void TearDownTestCase(void) {}
     void SetUp()
     {
         Test::SetUp();
@@ -106,18 +102,18 @@ public:
     }
 
     template<typename T>
-    static inline bool EqualPtr(const T *src, const T *target)
+    static inline bool EqualPtr(const T* src, const T* target)
     {
         return (((src) == (target)) || ((src) != nullptr && (target) != nullptr && *(src) == *(target)));
     }
 };
 
 /**
-* @tc.name: SerializableSuiteGetVal
-* @tc.desc: Get Value.
-* @tc.type: FUNC
-* @tc.require:
-*/
+ * @tc.name: SerializableSuiteGetVal
+ * @tc.desc: Get Value.
+ * @tc.type: FUNC
+ * @tc.require:
+ */
 HWTEST_F(SerializableTest, GetNormalVal, TestSize.Level2)
 {
     Normal normal;
@@ -134,11 +130,11 @@ HWTEST_F(SerializableTest, GetNormalVal, TestSize.Level2)
 }
 
 /**
-* @tc.name: Delete Serializable
-* @tc.desc: can delete child class, but not delete parent class point.
-* @tc.type: FUNC
-* @tc.require:
-*/
+ * @tc.name: Delete Serializable
+ * @tc.desc: can delete child class, but not delete parent class point.
+ * @tc.type: FUNC
+ * @tc.require:
+ */
 HWTEST_F(SerializableTest, DeleteSerializable, TestSize.Level2)
 {
     ASSERT_FALSE(std::is_destructible<Serializable>::value);
@@ -146,11 +142,11 @@ HWTEST_F(SerializableTest, DeleteSerializable, TestSize.Level2)
 }
 
 /**
-* @tc.name: SerializableSuiteGetMutilVal
-* @tc.desc: mutil value case.
-* @tc.type: FUNC
-* @tc.require:
-*/
+ * @tc.name: SerializableSuiteGetMutilVal
+ * @tc.desc: mutil value case.
+ * @tc.type: FUNC
+ * @tc.require:
+ */
 HWTEST_F(SerializableTest, GetMutilVal, TestSize.Level2)
 {
     NormalEx normalEx;
@@ -163,10 +159,10 @@ HWTEST_F(SerializableTest, GetMutilVal, TestSize.Level2)
 }
 
 /**
-* @tc.name: IsJson
-* @tc.desc: is json.
-* @tc.type: FUNC
-*/
+ * @tc.name: IsJson
+ * @tc.desc: is json.
+ * @tc.type: FUNC
+ */
 HWTEST_F(SerializableTest, IsJson, TestSize.Level1)
 {
     std::string str = "test";
@@ -176,10 +172,10 @@ HWTEST_F(SerializableTest, IsJson, TestSize.Level1)
 }
 
 /**
-* @tc.name: ToJson_01
-* @tc.desc: to json.
-* @tc.type: FUNC
-*/
+ * @tc.name: ToJson_01
+ * @tc.desc: to json.
+ * @tc.type: FUNC
+ */
 HWTEST_F(SerializableTest, ToJson_01, TestSize.Level1)
 {
     std::string jsonStr = "{\"key\":\"value\"}";
@@ -188,10 +184,10 @@ HWTEST_F(SerializableTest, ToJson_01, TestSize.Level1)
 }
 
 /**
-* @tc.name: ToJson_02
-* @tc.desc: to json.
-* @tc.type: FUNC
-*/
+ * @tc.name: ToJson_02
+ * @tc.desc: to json.
+ * @tc.type: FUNC
+ */
 HWTEST_F(SerializableTest, ToJson_02, TestSize.Level1)
 {
     std::string jsonStr = "invalid_json";
@@ -200,10 +196,10 @@ HWTEST_F(SerializableTest, ToJson_02, TestSize.Level1)
 }
 
 /**
-* @tc.name: ToJson_03
-* @tc.desc: to json.
-* @tc.type: FUNC
-*/
+ * @tc.name: ToJson_03
+ * @tc.desc: to json.
+ * @tc.type: FUNC
+ */
 HWTEST_F(SerializableTest, ToJson_03, TestSize.Level1)
 {
     std::string jsonStr = "";
@@ -212,10 +208,10 @@ HWTEST_F(SerializableTest, ToJson_03, TestSize.Level1)
 }
 
 /**
-* @tc.name: ToJson_04
-* @tc.desc: to json.
-* @tc.type: FUNC
-*/
+ * @tc.name: ToJson_04
+ * @tc.desc: to json.
+ * @tc.type: FUNC
+ */
 HWTEST_F(SerializableTest, ToJson_04, TestSize.Level1)
 {
     std::string jsonStr = "{invalid_json}";

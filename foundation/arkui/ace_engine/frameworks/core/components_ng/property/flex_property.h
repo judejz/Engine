@@ -125,12 +125,12 @@ struct FlexItemProperty {
         if (filter.IsFastFilter()) {
             return;
         }
-        json->PutExtAttr("flexBasis",
-            propFlexBasis.has_value() ? propFlexBasis.value().ToString().c_str() : "auto", filter);
+        json->PutExtAttr(
+            "flexBasis", propFlexBasis.has_value() ? propFlexBasis.value().ToString().c_str() : "auto", filter);
         json->PutExtAttr("flexGrow", round(static_cast<double>(propFlexGrow.value_or(0.0)) * 100) / 100, filter);
         json->PutExtAttr("flexShrink", round(static_cast<double>(propFlexShrink.value_or(1)) * 100) / 100, filter);
-        json->PutExtAttr("alignSelf",
-            ITEM_ALIGN[static_cast<int32_t>(propAlignSelf.value_or(FlexAlign::AUTO))], filter);
+        json->PutExtAttr(
+            "alignSelf", ITEM_ALIGN[static_cast<int32_t>(propAlignSelf.value_or(FlexAlign::AUTO))], filter);
         json->PutExtAttr("displayPriority", propDisplayIndex.value_or(1), filter);
     }
 

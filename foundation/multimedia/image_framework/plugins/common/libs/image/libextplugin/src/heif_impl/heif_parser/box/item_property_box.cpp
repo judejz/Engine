@@ -18,31 +18,31 @@
 #include <algorithm>
 
 namespace {
-    const uint8_t LARGE_PROPERTY_INDEX_FLAG = 1;
+const uint8_t LARGE_PROPERTY_INDEX_FLAG = 1;
 }
 
 namespace OHOS {
 namespace ImagePlugin {
-heif_error HeifIprpBox::ParseContent(HeifStreamReader &reader)
+heif_error HeifIprpBox::ParseContent(HeifStreamReader& reader)
 {
     return ReadChildren(reader);
 }
 
-heif_error HeifIpcoBox::ParseContent(HeifStreamReader &reader)
+heif_error HeifIpcoBox::ParseContent(HeifStreamReader& reader)
 {
     return ReadChildren(reader);
 }
 
-heif_error HeifIpcoBox::GetProperties(uint32_t itemId, const std::shared_ptr<class HeifIpmaBox> &ipma,
-                                      std::vector<std::shared_ptr<HeifBox>> &outProperties) const
+heif_error HeifIpcoBox::GetProperties(uint32_t itemId, const std::shared_ptr<class HeifIpmaBox>& ipma,
+    std::vector<std::shared_ptr<HeifBox>>& outProperties) const
 {
-    const std::vector<PropertyAssociation> *propertyAssocs = ipma->GetProperties(itemId);
+    const std::vector<PropertyAssociation>* propertyAssocs = ipma->GetProperties(itemId);
     if (propertyAssocs == nullptr) {
         return heif_error_property_not_found;
     }
 
-    const auto &allProperties = GetChildren();
-    for (const PropertyAssociation &assoc: *propertyAssocs) {
+    const auto& allProperties = GetChildren();
+    for (const PropertyAssociation& assoc : *propertyAssocs) {
         if (assoc.propertyIndex > allProperties.size()) {
             return heif_error_invalid_property_index;
         }
@@ -55,22 +55,21 @@ heif_error HeifIpcoBox::GetProperties(uint32_t itemId, const std::shared_ptr<cla
     return heif_error_ok;
 }
 
-std::shared_ptr<HeifBox> HeifIpcoBox::GetProperty(heif_item_id itemId,
-    const std::shared_ptr<class HeifIpmaBox> &ipma, uint32_t boxType) const
+std::shared_ptr<HeifBox> HeifIpcoBox::GetProperty(
+    heif_item_id itemId, const std::shared_ptr<class HeifIpmaBox>& ipma, uint32_t boxType) const
 {
-    const std::vector<PropertyAssociation> *propertyAssocs = ipma->GetProperties(itemId);
+    const std::vector<PropertyAssociation>* propertyAssocs = ipma->GetProperties(itemId);
     if (propertyAssocs == nullptr) {
         return nullptr;
     }
 
-    const auto &allProperties = GetChildren();
-    for (const PropertyAssociation &assoc: *propertyAssocs) {
-        if (assoc.propertyIndex > allProperties.size() ||
-            assoc.propertyIndex == 0) {
+    const auto& allProperties = GetChildren();
+    for (const PropertyAssociation& assoc : *propertyAssocs) {
+        if (assoc.propertyIndex > allProperties.size() || assoc.propertyIndex == 0) {
             return nullptr;
         }
 
-        const auto &property = allProperties[assoc.propertyIndex - 1];
+        const auto& property = allProperties[assoc.propertyIndex - 1];
         if (property->GetBoxType() == boxType) {
             return property;
         }
@@ -79,7 +78,7 @@ std::shared_ptr<HeifBox> HeifIpcoBox::GetProperty(heif_item_id itemId,
     return nullptr;
 }
 
-heif_error HeifIpmaBox::ParseContent(HeifStreamReader &reader)
+heif_error HeifIpmaBox::ParseContent(HeifStreamReader& reader)
 {
     ParseFullHeader(reader);
 
@@ -112,11 +111,10 @@ heif_error HeifIpmaBox::ParseContent(HeifStreamReader &reader)
     return reader.GetError();
 }
 
-const std::vector<PropertyAssociation> *HeifIpmaBox::GetProperties(uint32_t itemId) const
+const std::vector<PropertyAssociation>* HeifIpmaBox::GetProperties(uint32_t itemId) const
 {
-    auto iter = std::find_if(entries_.begin(), entries_.end(), [&itemId](const auto& entry) {
-        return entry.itemId == itemId;
-    });
+    auto iter =
+        std::find_if(entries_.begin(), entries_.end(), [&itemId](const auto& entry) { return entry.itemId == itemId; });
     return iter == entries_.end() ? nullptr : &(iter->associations);
 }
 
@@ -143,44 +141,42 @@ void HeifIpmaBox::InferFullBoxVersion()
     int version = HEIF_BOX_VERSION_ZERO;
     bool largeIndices = false;
 
-    for (const PropertyEntry &entry: entries_) {
+    for (const PropertyEntry& entry : entries_) {
         if (entry.itemId > 0xFFFF) {
             version = HEIF_BOX_VERSION_ONE;
         }
 
-        for (const auto &assoc: entry.associations) {
+        for (const auto& assoc : entry.associations) {
             if (assoc.propertyIndex > 0x7F) {
                 largeIndices = true;
             }
         }
     }
 
-    SetVersion((uint8_t) version);
+    SetVersion((uint8_t)version);
     SetFlags(largeIndices ? LARGE_PROPERTY_INDEX_FLAG : 0);
 }
 
-heif_error HeifIpmaBox::Write(HeifStreamWriter &writer) const
+heif_error HeifIpmaBox::Write(HeifStreamWriter& writer) const
 {
     size_t boxStart = ReserveHeader(writer);
 
     size_t entryNum = entries_.size();
-    writer.Write32((uint32_t) entryNum);
+    writer.Write32((uint32_t)entryNum);
 
-    for (const PropertyEntry &entry: entries_) {
+    for (const PropertyEntry& entry : entries_) {
         if (GetVersion() < HEIF_BOX_VERSION_ONE) {
-            writer.Write16((uint16_t) entry.itemId);
+            writer.Write16((uint16_t)entry.itemId);
         } else {
             writer.Write32(entry.itemId);
         }
         size_t assocNum = entry.associations.size();
-        writer.Write8((uint8_t) assocNum);
-        for (const PropertyAssociation &association: entry.associations) {
+        writer.Write8((uint8_t)assocNum);
+        for (const PropertyAssociation& association : entry.associations) {
             if (GetFlags() & LARGE_PROPERTY_INDEX_FLAG) {
-                writer.Write16((uint16_t) ((association.essential ? 0x8000 : 0) |
-                                           (association.propertyIndex & 0x7FFF)));
+                writer.Write16((uint16_t)((association.essential ? 0x8000 : 0) | (association.propertyIndex & 0x7FFF)));
             } else {
-                writer.Write8((uint8_t) ((association.essential ? 0x80 : 0) |
-                                         (association.propertyIndex & 0x7F)));
+                writer.Write8((uint8_t)((association.essential ? 0x80 : 0) | (association.propertyIndex & 0x7F)));
             }
         }
     }
@@ -189,7 +185,7 @@ heif_error HeifIpmaBox::Write(HeifStreamWriter &writer) const
     return heif_error_ok;
 }
 
-void HeifIpmaBox::MergeImpaBoxes(const HeifIpmaBox &b)
+void HeifIpmaBox::MergeImpaBoxes(const HeifIpmaBox& b)
 {
     entries_.insert(entries_.end(), b.entries_.begin(), b.entries_.end());
 }

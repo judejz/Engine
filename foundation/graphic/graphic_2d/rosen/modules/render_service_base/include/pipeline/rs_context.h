@@ -57,11 +57,7 @@ public:
     };
 #endif
 
-    enum PurgeType {
-        NONE,
-        GENTLY,
-        STRONGLY
-    };
+    enum PurgeType { NONE, GENTLY, STRONGLY };
 
     RSRenderNodeMap& GetMutableNodeMap()
     {
@@ -160,6 +156,7 @@ public:
 
     // save some need sync finish to client animations in list
     void AddSyncFinishAnimationList(NodeId nodeId, AnimationId animationId);
+
 private:
     // This function is used for initialization, should be called once after constructor.
     void Initialize();

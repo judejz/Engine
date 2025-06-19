@@ -25,8 +25,8 @@ class MediaParcel {
 public:
     MediaParcel() = delete;
     ~MediaParcel() = delete;
-    static bool Marshalling(MessageParcel &parcel, const Format &format);
-    static bool Unmarshalling(MessageParcel &parcel, Format &format);
+    static bool Marshalling(MessageParcel& parcel, const Format& format);
+    static bool Unmarshalling(MessageParcel& parcel, Format& format);
 };
 } // namespace Media
 } // namespace OHOS

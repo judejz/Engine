@@ -32,7 +32,7 @@ namespace nmd {
 namespace {
 using namespace testing::ext;
 const uint32_t MAX_RESULT_SIZE = 32;
-}  // namespace
+} // namespace
 
 class DnsQualityDiagTest : public testing::Test {
 public:
@@ -63,8 +63,8 @@ HWTEST_F(DnsQualityDiagTest, DnsQualityDiag_ShouldReturnZero_WhenCalled, TestSiz
 
 HWTEST_F(DnsQualityDiagTest, GetInstanceShouldReturnSingletonInstance, TestSize.Level0)
 {
-    DnsQualityDiag &instance1 = DnsQualityDiag::GetInstance();
-    DnsQualityDiag &instance2 = DnsQualityDiag::GetInstance();
+    DnsQualityDiag& instance1 = DnsQualityDiag::GetInstance();
+    DnsQualityDiag& instance2 = DnsQualityDiag::GetInstance();
     EXPECT_EQ(&instance1, &instance2);
 }
 
@@ -110,8 +110,8 @@ HWTEST_F(DnsQualityDiagTest, ReportDnsResult_ShouldReturnZero_WhenCalled, TestSi
     int32_t failreason = 0;
     QueryParam queryParam;
     AddrInfo addrinfo;
-    EXPECT_EQ(dnsQualityDiag.ReportDnsResult(netId, uid, pid, usedtime, name, size, failreason, queryParam, &addrinfo),
-              0);
+    EXPECT_EQ(
+        dnsQualityDiag.ReportDnsResult(netId, uid, pid, usedtime, name, size, failreason, queryParam, &addrinfo), 0);
 }
 
 HWTEST_F(DnsQualityDiagTest, RegisterResultListener_ShouldReturnZero_WhenCalled, TestSize.Level0)
@@ -174,7 +174,7 @@ HWTEST_F(DnsQualityDiagTest, add_dns_report_ShouldReturnZero_WhenCalled, TestSiz
 
 HWTEST_F(DnsQualityDiagTest, load_query_addr_ShouldReturnZero_WhenCalled, TestSize.Level0)
 {
-    const char *defaultAddr = "test";
+    const char* defaultAddr = "test";
     EXPECT_EQ(dnsQualityDiag.load_query_addr(defaultAddr), 0);
 }
 
@@ -184,5 +184,5 @@ HWTEST_F(DnsQualityDiagTest, HandleEvent_ShouldReturnZero_WhenCalled, TestSize.L
     EXPECT_EQ(dnsQualityDiag.HandleEvent(event), 0);
 }
 
-}  // namespace nmd
-}  // namespace OHOS
+} // namespace nmd
+} // namespace OHOS

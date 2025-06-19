@@ -48,7 +48,6 @@ protected:
     void ResetInitializedStyle() override;
 
 private:
-
     RefPtr<TrackComponent> trackChild_;
     RefPtr<BlockComponent> blockChild_;
     RefPtr<SliderComponent> sliderChild_;

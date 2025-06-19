@@ -17,7 +17,7 @@
 #include "avcodec_log.h"
 
 namespace {
-constexpr OHOS::HiviewDFX::HiLogLabel LABEL = {LOG_CORE, LOG_DOMAIN_FRAMEWORK, "CodecListServer"};
+constexpr OHOS::HiviewDFX::HiLogLabel LABEL = { LOG_CORE, LOG_DOMAIN_FRAMEWORK, "CodecListServer" };
 }
 
 namespace OHOS {
@@ -49,18 +49,18 @@ bool CodecListServer::Init()
     return true;
 }
 
-std::string CodecListServer::FindDecoder(const Format &format)
+std::string CodecListServer::FindDecoder(const Format& format)
 {
     return codecListCore_->FindDecoder(format);
 }
 
-std::string CodecListServer::FindEncoder(const Format &format)
+std::string CodecListServer::FindEncoder(const Format& format)
 {
     return codecListCore_->FindEncoder(format);
 }
 
-int32_t CodecListServer::GetCapability(CapabilityData &capabilityData, const std::string &mime, const bool isEncoder,
-                                       const AVCodecCategory &category)
+int32_t CodecListServer::GetCapability(
+    CapabilityData& capabilityData, const std::string& mime, const bool isEncoder, const AVCodecCategory& category)
 {
     return codecListCore_->GetCapability(capabilityData, mime, isEncoder, category);
 }

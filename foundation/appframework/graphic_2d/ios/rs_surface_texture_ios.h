@@ -43,20 +43,15 @@ public:
 #else
     void DrawTextureImage(RSPaintFilterCanvas& canvas, bool freeze, const Drawing::Rect& clipRect) override;
 #endif
-    void SetAttachCallback(const RSSurfaceTextureAttachCallBack& attachCallback) override
-    {
-    }
-    void SetUpdateCallback(const RSSurfaceTextureUpdateCallBack& updateCallback) override
-    {
-    }
-    void MarkUiFrameAvailable(bool available) override
-    {
-    }
+    void SetAttachCallback(const RSSurfaceTextureAttachCallBack& attachCallback) override {}
+    void SetUpdateCallback(const RSSurfaceTextureUpdateCallBack& updateCallback) override {}
+    void MarkUiFrameAvailable(bool available) override {}
     bool IsUiFrameAvailable() const override
     {
         return false;
     }
     void UpdateSurfaceDefaultSize(float width, float height) override;
+
 private:
     void EnsureTextureCacheExists();
     void CreateTextureFromPixelBuffer();

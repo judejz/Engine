@@ -59,10 +59,10 @@ public:
     };
 
     template<typename... Types>
-    static variant_size_of<Types...> variant_size_test(const std::variant<Types...> &);
+    static variant_size_of<Types...> variant_size_test(const std::variant<Types...>&);
 
     template<typename T, typename... Types>
-    static variant_index_of<T, Types...> variant_index_test(const T &, const std::variant<Types...> &);
+    static variant_index_of<T, Types...> variant_index_test(const T&, const std::variant<Types...>&);
 
     template<typename T>
     inline constexpr static int32_t TYPE_INDEX =
@@ -103,7 +103,7 @@ public:
      * @brief convert a std::variant input to another std::variant output with different (..._Types)
      */
     template<typename T>
-    static inline std::enable_if_t<(TYPE_INDEX<T>) < TYPE_MAX, const char *> DeclType()
+    static inline std::enable_if_t<(TYPE_INDEX<T>) < TYPE_MAX, const char*> DeclType()
     {
         return DECLARE_TYPES[TYPE_INDEX<T>];
     }
@@ -127,12 +127,12 @@ public:
     /**
      * @brief Move constructor.
      */
-    ValueObject(ValueObject &&val) noexcept;
+    ValueObject(ValueObject&& val) noexcept;
 
     /**
      * @brief Copy constructor.
      */
-    ValueObject(const ValueObject &val);
+    ValueObject(const ValueObject& val);
 
     /**
      * @brief Constructor.
@@ -186,7 +186,7 @@ public:
      *
      * @param val Indicates an const char * input parameter.
      */
-    ValueObject(const char *val);
+    ValueObject(const char* val);
 
     /**
      * @brief Constructor.
@@ -195,7 +195,7 @@ public:
      *
      * @param val Indicates an vector<uint8_t> input parameter.
      */
-    ValueObject(const std::vector<uint8_t> &blob);
+    ValueObject(const std::vector<uint8_t>& blob);
 
     /**
      * @brief Constructor.
@@ -235,12 +235,12 @@ public:
     /**
      * @brief Move assignment operator overloaded function.
      */
-    ValueObject &operator=(ValueObject &&valueObject) noexcept;
+    ValueObject& operator=(ValueObject&& valueObject) noexcept;
 
     /**
      * @brief Copy assignment operator overloaded function.
      */
-    ValueObject &operator=(const ValueObject &valueObject);
+    ValueObject& operator=(const ValueObject& valueObject);
 
     /**
      * @brief Obtains the type in this {@code ValueObject} object.
@@ -250,47 +250,47 @@ public:
     /**
      * @brief Obtains the int value in this {@code ValueObject} object.
      */
-    int GetInt(int &val) const;
+    int GetInt(int& val) const;
 
     /**
      * @brief Obtains the long value in this {@code ValueObject} object.
      */
-    int GetLong(int64_t &val) const;
+    int GetLong(int64_t& val) const;
 
     /**
      * @brief Obtains the double value in this {@code ValueObject} object.
      */
-    int GetDouble(double &val) const;
+    int GetDouble(double& val) const;
 
     /**
      * @brief Obtains the bool value in this {@code ValueObject} object.
      */
-    int GetBool(bool &val) const;
+    int GetBool(bool& val) const;
 
     /**
      * @brief Obtains the string value in this {@code ValueObject} object.
      */
-    int GetString(std::string &val) const;
+    int GetString(std::string& val) const;
 
     /**
      * @brief Obtains the vector<uint8_t> value in this {@code ValueObject} object.
      */
-    int GetBlob(std::vector<uint8_t> &val) const;
+    int GetBlob(std::vector<uint8_t>& val) const;
 
     /**
      * @brief Obtains the vector<uint8_t> value in this {@code ValueObject} object.
      */
-    int GetAsset(Asset &val) const;
+    int GetAsset(Asset& val) const;
 
     /**
      * @brief Obtains the vector<uint8_t> value in this {@code ValueObject} object.
      */
-    int GetAssets(Assets &val) const;
+    int GetAssets(Assets& val) const;
 
     /**
      * @brief Obtains the vector<float> value in this {@code ValueObject} object.
      */
-    int GetVecs(FloatVector &val) const;
+    int GetVecs(FloatVector& val) const;
 
     operator int() const;
     operator int64_t() const;
@@ -302,17 +302,17 @@ public:
     operator Assets() const;
 
     /**
-    * @brief Type conversion function.
-    *
-    * @return Returns the vector<float> type ValueObject.
-    */
+     * @brief Type conversion function.
+     *
+     * @return Returns the vector<float> type ValueObject.
+     */
     operator FloatVector() const;
 
     /**
-    * @brief Type conversion function.
-    *
-    * @return Returns the BigInt type ValueObject.
-    */
+     * @brief Type conversion function.
+     *
+     * @return Returns the BigInt type ValueObject.
+     */
     operator BigInt() const;
 
     /**
@@ -327,8 +327,8 @@ public:
 
 private:
     template<class T>
-    int Get(T &output) const;
-    static constexpr const char *DECLARE_TYPES[TypeId::TYPE_BUTT] = {
+    int Get(T& output) const;
+    static constexpr const char* DECLARE_TYPES[TypeId::TYPE_BUTT] = {
         /** Indicates the ValueObject type is NULL.*/
         "",
         /** Indicates the ValueObject type is int.*/

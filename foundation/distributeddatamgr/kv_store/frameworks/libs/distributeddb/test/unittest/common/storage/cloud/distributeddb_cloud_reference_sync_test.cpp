@@ -39,28 +39,29 @@ public:
     static void TearDownTestCase();
     void SetUp() override;
     void TearDown() override;
+
 protected:
     void InitTestDir();
     DataBaseSchema GetSchema();
     void CloseDb();
     void SetReference();
-    void InsertUserTableRecord(const std::string &tableName, int64_t recordCounts, bool isShared = false,
+    void InsertUserTableRecord(const std::string& tableName, int64_t recordCounts, bool isShared = false,
         int64_t begin = 0, std::string owner = "");
-    void UpdateUserTableRecord(const std::string &tableName, int64_t begin, int64_t count);
-    void DeleteUserTableRecord(const std::string &tableName, int64_t begin, int64_t count);
+    void UpdateUserTableRecord(const std::string& tableName, int64_t begin, int64_t count);
+    void DeleteUserTableRecord(const std::string& tableName, int64_t begin, int64_t count);
     void InsertCloudSharedTableRecord(int64_t begin, int64_t count, int64_t photoSize, bool assetIsNull);
     void UpdateCloudSharedTableRecord(int64_t begin, int64_t count, int64_t photoSize, bool assetIsNull);
     void DeleteCloudSharedTableRecordByGid(int64_t begin, int64_t count);
-    void CheckCloudData(const std::string &tableName, bool hasRef, const std::vector<Entries> &refData);
-    void CheckDistributedSharedData(const std::vector<std::string> &expect);
-    void CheckSharedDataAfterUpdated(const std::vector<double> &expect);
-    DataBaseSchema GetSchema(const std::vector<std::string> &tableNames);
+    void CheckCloudData(const std::string& tableName, bool hasRef, const std::vector<Entries>& refData);
+    void CheckDistributedSharedData(const std::vector<std::string>& expect);
+    void CheckSharedDataAfterUpdated(const std::vector<double>& expect);
+    DataBaseSchema GetSchema(const std::vector<std::string>& tableNames);
     std::vector<std::string> InitMultiTable(int count);
-    static void InitWalModeAndTable(sqlite3 *db, const std::vector<std::string> &tableName);
+    static void InitWalModeAndTable(sqlite3* db, const std::vector<std::string>& tableName);
     std::string testDir_;
     std::string storePath_;
-    sqlite3 *db_ = nullptr;
-    RelationalStoreDelegate *delegate_ = nullptr;
+    sqlite3* db_ = nullptr;
+    RelationalStoreDelegate* delegate_ = nullptr;
     std::shared_ptr<VirtualCloudDb> virtualCloudDb_ = nullptr;
     std::shared_ptr<RelationalStoreManager> mgr_ = nullptr;
     const std::string parentTableName_ = "parent";
@@ -68,14 +69,24 @@ protected:
     const std::string childTableName_ = "child";
     const std::string sharedChildTableName_ = "child_shared";
     const std::vector<std::string> sharedTables_ = { sharedParentTableName_, sharedChildTableName_ };
-    const Asset cloudAsset1_ = {
-        .version = 2, .name = "Phone", .assetId = "0", .subpath = "/local/sync", .uri = "/cloud/sync",
-        .modifyTime = "123456", .createTime = "0", .size = "1024", .hash = "DEC"
-    };
-    const Asset cloudAsset2_ = {
-        .version = 2, .name = "Phone", .assetId = "0", .subpath = "/local/sync", .uri = "/cloud/sync",
-        .modifyTime = "123456", .createTime = "0", .size = "1024", .hash = "UPDATE"
-    };
+    const Asset cloudAsset1_ = { .version = 2,
+        .name = "Phone",
+        .assetId = "0",
+        .subpath = "/local/sync",
+        .uri = "/cloud/sync",
+        .modifyTime = "123456",
+        .createTime = "0",
+        .size = "1024",
+        .hash = "DEC" };
+    const Asset cloudAsset2_ = { .version = 2,
+        .name = "Phone",
+        .assetId = "0",
+        .subpath = "/local/sync",
+        .uri = "/cloud/sync",
+        .modifyTime = "123456",
+        .createTime = "0",
+        .size = "1024",
+        .hash = "UPDATE" };
 };
 
 void DistributedDBCloudReferenceSyncTest::SetUpTestCase()
@@ -83,8 +94,7 @@ void DistributedDBCloudReferenceSyncTest::SetUpTestCase()
     RuntimeConfig::SetCloudTranslate(std::make_shared<VirtualCloudDataTranslate>());
 }
 
-void DistributedDBCloudReferenceSyncTest::TearDownTestCase()
-{}
+void DistributedDBCloudReferenceSyncTest::TearDownTestCase() {}
 
 void DistributedDBCloudReferenceSyncTest::SetUp()
 {
@@ -138,33 +148,27 @@ DataBaseSchema DistributedDBCloudReferenceSyncTest::GetSchema()
     TableSchema tableSchema;
     tableSchema.name = parentTableName_;
     tableSchema.sharedTableName = sharedParentTableName_;
-    tableSchema.fields = {
-        {"id", TYPE_INDEX<std::string>, true}, {"name", TYPE_INDEX<std::string>}, {"height", TYPE_INDEX<double>},
-        {"photo", TYPE_INDEX<Bytes>}, {"age", TYPE_INDEX<int64_t>}
-    };
+    tableSchema.fields = { { "id", TYPE_INDEX<std::string>, true }, { "name", TYPE_INDEX<std::string> },
+        { "height", TYPE_INDEX<double> }, { "photo", TYPE_INDEX<Bytes> }, { "age", TYPE_INDEX<int64_t> } };
     TableSchema childSchema;
     childSchema.name = childTableName_;
     childSchema.sharedTableName = sharedChildTableName_;
-    childSchema.fields = {
-        {"id", TYPE_INDEX<std::string>, true}, {"name", TYPE_INDEX<std::string>}, {"height", TYPE_INDEX<double>},
-        {"photo", TYPE_INDEX<Bytes>}, {"age", TYPE_INDEX<int64_t>}
-    };
+    childSchema.fields = { { "id", TYPE_INDEX<std::string>, true }, { "name", TYPE_INDEX<std::string> },
+        { "height", TYPE_INDEX<double> }, { "photo", TYPE_INDEX<Bytes> }, { "age", TYPE_INDEX<int64_t> } };
     schema.tables.push_back(tableSchema);
     schema.tables.push_back(childSchema);
     return schema;
 }
 
-DataBaseSchema DistributedDBCloudReferenceSyncTest::GetSchema(const std::vector<std::string> &tableNames)
+DataBaseSchema DistributedDBCloudReferenceSyncTest::GetSchema(const std::vector<std::string>& tableNames)
 {
     DataBaseSchema schema;
-    for (const auto &table : tableNames) {
+    for (const auto& table : tableNames) {
         TableSchema tableSchema;
         tableSchema.name = table;
         tableSchema.sharedTableName = table + "_shared";
-        tableSchema.fields = {
-            {"id", TYPE_INDEX<std::string>, true}, {"name", TYPE_INDEX<std::string>}, {"height", TYPE_INDEX<double>},
-            {"photo", TYPE_INDEX<Bytes>}, {"age", TYPE_INDEX<int64_t>}
-        };
+        tableSchema.fields = { { "id", TYPE_INDEX<std::string>, true }, { "name", TYPE_INDEX<std::string> },
+            { "height", TYPE_INDEX<double> }, { "photo", TYPE_INDEX<Bytes> }, { "age", TYPE_INDEX<int64_t> } };
         schema.tables.push_back(tableSchema);
     }
     return schema;
@@ -189,26 +193,26 @@ void DistributedDBCloudReferenceSyncTest::SetReference()
     delegate_->SetReference(tableReferenceProperty);
 }
 
-void DistributedDBCloudReferenceSyncTest::InitWalModeAndTable(sqlite3 *db, const std::vector<std::string> &tableName)
+void DistributedDBCloudReferenceSyncTest::InitWalModeAndTable(sqlite3* db, const std::vector<std::string>& tableName)
 {
     ASSERT_NE(db, nullptr);
     EXPECT_EQ(RelationalTestUtils::ExecSql(db, "PRAGMA journal_mode=WAL;"), SQLITE_OK);
-    static constexpr const char *createSQLBegin =  "CREATE TABLE IF NOT EXISTS ";
-    static constexpr const char *createSQLEnd =  " (" \
-        "id TEXT PRIMARY KEY," \
-        "name TEXT," \
-        "height REAL ," \
-        "photo BLOB," \
-        "age INT);";
-    for (const auto &table : tableName) {
+    static constexpr const char* createSQLBegin = "CREATE TABLE IF NOT EXISTS ";
+    static constexpr const char* createSQLEnd = " ("
+                                                "id TEXT PRIMARY KEY,"
+                                                "name TEXT,"
+                                                "height REAL ,"
+                                                "photo BLOB,"
+                                                "age INT);";
+    for (const auto& table : tableName) {
         std::string createSQL = createSQLBegin + table + createSQLEnd;
         LOGD("[DistributedDBCloudReferenceSyncTest] create sql is %s", createSQL.c_str());
         EXPECT_EQ(RelationalTestUtils::ExecSql(db, createSQL), SQLITE_OK);
     }
 }
 
-void DistributedDBCloudReferenceSyncTest::InsertUserTableRecord(const std::string &tableName,
-    int64_t recordCounts, bool isShared, int64_t begin, std::string owner)
+void DistributedDBCloudReferenceSyncTest::InsertUserTableRecord(
+    const std::string& tableName, int64_t recordCounts, bool isShared, int64_t begin, std::string owner)
 {
     ASSERT_NE(db_, nullptr);
     for (int64_t i = begin; i < recordCounts; ++i) {
@@ -230,8 +234,8 @@ void DistributedDBCloudReferenceSyncTest::InsertUserTableRecord(const std::strin
     }
 }
 
-void DistributedDBCloudReferenceSyncTest::UpdateUserTableRecord(const std::string &tableName, int64_t begin,
-    int64_t count)
+void DistributedDBCloudReferenceSyncTest::UpdateUserTableRecord(
+    const std::string& tableName, int64_t begin, int64_t count)
 {
     string updateAge = "UPDATE " + tableName + " SET age = '99' where id in (";
     for (int64_t j = begin; j < begin + count; ++j) {
@@ -242,8 +246,8 @@ void DistributedDBCloudReferenceSyncTest::UpdateUserTableRecord(const std::strin
     ASSERT_EQ(RelationalTestUtils::ExecSql(db_, updateAge), SQLITE_OK);
 }
 
-void DistributedDBCloudReferenceSyncTest::DeleteUserTableRecord(const std::string &tableName, int64_t begin,
-    int64_t count)
+void DistributedDBCloudReferenceSyncTest::DeleteUserTableRecord(
+    const std::string& tableName, int64_t begin, int64_t count)
 {
     for (int64_t i = begin; i < begin + count; i++) {
         string sql = "Delete from " + tableName + " where id = " + std::to_string(i) + ";";
@@ -251,8 +255,8 @@ void DistributedDBCloudReferenceSyncTest::DeleteUserTableRecord(const std::strin
     }
 }
 
-void DistributedDBCloudReferenceSyncTest::InsertCloudSharedTableRecord(int64_t begin, int64_t count, int64_t photoSize,
-    bool assetIsNull)
+void DistributedDBCloudReferenceSyncTest::InsertCloudSharedTableRecord(
+    int64_t begin, int64_t count, int64_t photoSize, bool assetIsNull)
 {
     std::vector<uint8_t> photo(photoSize, 'v');
     std::vector<VBucket> record1;
@@ -271,15 +275,15 @@ void DistributedDBCloudReferenceSyncTest::InsertCloudSharedTableRecord(int64_t b
         data.insert_or_assign(std::string("cloud_privilege"), std::string("true"));
         Asset asset = cloudAsset1_;
         asset.name = asset.name + std::to_string(i);
-        assetIsNull ? data.insert_or_assign(std::string("asset"), Nil()) :
-            data.insert_or_assign(std::string("asset"), asset);
+        assetIsNull ? data.insert_or_assign(std::string("asset"), Nil())
+                    : data.insert_or_assign(std::string("asset"), asset);
         record1.push_back(data);
         record2.push_back(data);
         VBucket log;
-        log.insert_or_assign(CloudDbConstant::CREATE_FIELD,
-            static_cast<int64_t>(now / CloudDbConstant::TEN_THOUSAND + i));
-        log.insert_or_assign(CloudDbConstant::MODIFY_FIELD,
-            static_cast<int64_t>(now / CloudDbConstant::TEN_THOUSAND + i));
+        log.insert_or_assign(
+            CloudDbConstant::CREATE_FIELD, static_cast<int64_t>(now / CloudDbConstant::TEN_THOUSAND + i));
+        log.insert_or_assign(
+            CloudDbConstant::MODIFY_FIELD, static_cast<int64_t>(now / CloudDbConstant::TEN_THOUSAND + i));
         log.insert_or_assign(CloudDbConstant::DELETE_FIELD, false);
         extend1.push_back(log);
         extend2.push_back(log);
@@ -289,8 +293,8 @@ void DistributedDBCloudReferenceSyncTest::InsertCloudSharedTableRecord(int64_t b
     std::this_thread::sleep_for(std::chrono::milliseconds(count));
 }
 
-void DistributedDBCloudReferenceSyncTest::UpdateCloudSharedTableRecord(int64_t begin, int64_t count, int64_t photoSize,
-    bool assetIsNull)
+void DistributedDBCloudReferenceSyncTest::UpdateCloudSharedTableRecord(
+    int64_t begin, int64_t count, int64_t photoSize, bool assetIsNull)
 {
     std::vector<uint8_t> photo(photoSize, 'v');
     std::vector<VBucket> record1;
@@ -313,10 +317,10 @@ void DistributedDBCloudReferenceSyncTest::UpdateCloudSharedTableRecord(int64_t b
         record1.push_back(data);
         record2.push_back(data);
         VBucket log;
-        log.insert_or_assign(CloudDbConstant::CREATE_FIELD,
-            static_cast<int64_t>(now / CloudDbConstant::TEN_THOUSAND + i));
-        log.insert_or_assign(CloudDbConstant::MODIFY_FIELD,
-            static_cast<int64_t>(now / CloudDbConstant::TEN_THOUSAND + i));
+        log.insert_or_assign(
+            CloudDbConstant::CREATE_FIELD, static_cast<int64_t>(now / CloudDbConstant::TEN_THOUSAND + i));
+        log.insert_or_assign(
+            CloudDbConstant::MODIFY_FIELD, static_cast<int64_t>(now / CloudDbConstant::TEN_THOUSAND + i));
         log.insert_or_assign(CloudDbConstant::DELETE_FIELD, false);
         log.insert_or_assign(CloudDbConstant::GID_FIELD, std::to_string(i));
         extend1.push_back(log);
@@ -340,18 +344,18 @@ void DistributedDBCloudReferenceSyncTest::DeleteCloudSharedTableRecordByGid(int6
     std::this_thread::sleep_for(std::chrono::milliseconds(count));
 }
 
-void DistributedDBCloudReferenceSyncTest::CheckCloudData(const std::string &tableName, bool hasRef,
-    const std::vector<Entries> &refData)
+void DistributedDBCloudReferenceSyncTest::CheckCloudData(
+    const std::string& tableName, bool hasRef, const std::vector<Entries>& refData)
 {
     VBucket extend;
     extend[CloudDbConstant::CURSOR_FIELD] = std::string();
     std::vector<VBucket> queryRes;
-    (void) virtualCloudDb_->Query(tableName, extend, queryRes);
+    (void)virtualCloudDb_->Query(tableName, extend, queryRes);
     if (hasRef) {
         ASSERT_EQ(refData.size(), queryRes.size());
     }
     int index = 0;
-    for (const auto &data : queryRes) {
+    for (const auto& data : queryRes) {
         if (!hasRef) {
             EXPECT_EQ(data.find(CloudDbConstant::REFERENCE_FIELD), data.end());
             continue;
@@ -363,11 +367,11 @@ void DistributedDBCloudReferenceSyncTest::CheckCloudData(const std::string &tabl
     }
 }
 
-void DistributedDBCloudReferenceSyncTest::CheckDistributedSharedData(const std::vector<std::string> &expect)
+void DistributedDBCloudReferenceSyncTest::CheckDistributedSharedData(const std::vector<std::string>& expect)
 {
     for (size_t i = 0; i < sharedTables_.size(); i++) {
         std::string sql = "SELECT version FROM " + DBCommon::GetLogTableName(sharedTables_[i]) + " WHERE rowid = 1;";
-        sqlite3_stmt *stmt = nullptr;
+        sqlite3_stmt* stmt = nullptr;
         ASSERT_EQ(SQLiteUtils::GetStatement(db_, sql, stmt), E_OK);
         while (SQLiteUtils::StepWithRetry(stmt) == SQLiteUtils::MapSQLiteErrno(SQLITE_ROW)) {
             ASSERT_EQ(sqlite3_column_type(stmt, 0), SQLITE_TEXT);
@@ -382,11 +386,11 @@ void DistributedDBCloudReferenceSyncTest::CheckDistributedSharedData(const std::
     }
 }
 
-void DistributedDBCloudReferenceSyncTest::CheckSharedDataAfterUpdated(const std::vector<double> &expect)
+void DistributedDBCloudReferenceSyncTest::CheckSharedDataAfterUpdated(const std::vector<double>& expect)
 {
     for (size_t i = 0; i < sharedTables_.size(); i++) {
         std::string sql = "SELECT height FROM " + sharedTables_[i] + " WHERE _rowid_ = 1;";
-        sqlite3_stmt *stmt = nullptr;
+        sqlite3_stmt* stmt = nullptr;
         ASSERT_EQ(SQLiteUtils::GetStatement(db_, sql, stmt), E_OK);
         while (SQLiteUtils::StepWithRetry(stmt) == SQLiteUtils::MapSQLiteErrno(SQLITE_ROW)) {
             ASSERT_EQ(sqlite3_column_type(stmt, 0), SQLITE_FLOAT);
@@ -410,7 +414,7 @@ std::vector<std::string> DistributedDBCloudReferenceSyncTest::InitMultiTable(int
         tableName.push_back(table);
     }
     InitWalModeAndTable(db_, tableName);
-    for (const auto &table : tableName) {
+    for (const auto& table : tableName) {
         EXPECT_EQ(delegate_->CreateDistributedTable(table, CLOUD_COOPERATION), DBStatus::OK);
         LOGW("table %s", table.c_str());
     }
@@ -514,7 +518,7 @@ HWTEST_F(DistributedDBCloudReferenceSyncTest, CloudSyncTest004, TestSize.Level0)
     RelationalTestUtils::CloudBlockSync(query, delegate_);
     InsertCloudSharedTableRecord(0, num, 10240, true);
     RelationalTestUtils::CloudBlockSync(query, delegate_);
-    CheckDistributedSharedData({"0", "200"});
+    CheckDistributedSharedData({ "0", "200" });
 
     /**
      * @tc.steps: step2. user update records then sync, check distributed shared table
@@ -523,7 +527,7 @@ HWTEST_F(DistributedDBCloudReferenceSyncTest, CloudSyncTest004, TestSize.Level0)
     UpdateUserTableRecord(sharedParentTableName_, 0, num);
     UpdateUserTableRecord(sharedChildTableName_, 0, num);
     RelationalTestUtils::CloudBlockSync(query, delegate_);
-    CheckDistributedSharedData({"400", "600"});
+    CheckDistributedSharedData({ "400", "600" });
     CheckCloudData(sharedParentTableName_, false, {});
     std::vector<Entries> expectEntries;
     Entries entries;
@@ -540,7 +544,7 @@ HWTEST_F(DistributedDBCloudReferenceSyncTest, CloudSyncTest004, TestSize.Level0)
     DeleteUserTableRecord(sharedParentTableName_, 0, 1);
     DeleteUserTableRecord(sharedChildTableName_, 0, 1);
     RelationalTestUtils::CloudBlockSync(query, delegate_);
-    CheckDistributedSharedData({"400", "600"});
+    CheckDistributedSharedData({ "400", "600" });
 }
 
 /**
@@ -562,7 +566,7 @@ HWTEST_F(DistributedDBCloudReferenceSyncTest, CloudSyncTest005, TestSize.Level0)
     InsertUserTableRecord(sharedParentTableName_, 1, true, 0);
     InsertUserTableRecord(sharedChildTableName_, 1, true, 0);
     RelationalTestUtils::CloudBlockSync(query, delegate_);
-    CheckDistributedSharedData({"0", "1"});
+    CheckDistributedSharedData({ "0", "1" });
 
     /**
      * @tc.steps: step2. user update records then sync, check distributed shared table
@@ -572,7 +576,7 @@ HWTEST_F(DistributedDBCloudReferenceSyncTest, CloudSyncTest005, TestSize.Level0)
     UpdateUserTableRecord(sharedParentTableName_, 0, 1);
     UpdateUserTableRecord(sharedChildTableName_, 0, 1);
     RelationalTestUtils::CloudBlockSync(query, delegate_);
-    CheckDistributedSharedData({"2", "3"});
+    CheckDistributedSharedData({ "2", "3" });
     CheckCloudData(sharedParentTableName_, false, {});
     std::vector<Entries> expectEntries;
     Entries entries;
@@ -602,7 +606,7 @@ HWTEST_F(DistributedDBCloudReferenceSyncTest, CloudSyncTest006, TestSize.Level0)
     RelationalTestUtils::CloudBlockSync(query, delegate_);
     InsertCloudSharedTableRecord(0, 1, 1, true);
     RelationalTestUtils::CloudBlockSync(query, delegate_);
-    CheckDistributedSharedData({"0", "1"});
+    CheckDistributedSharedData({ "0", "1" });
 
     /**
      * @tc.steps: step2. cloud update records then sync, check distributed shared table
@@ -610,7 +614,7 @@ HWTEST_F(DistributedDBCloudReferenceSyncTest, CloudSyncTest006, TestSize.Level0)
      */
     UpdateCloudSharedTableRecord(0, 1, 1, true);
     RelationalTestUtils::CloudBlockSync(query, delegate_);
-    CheckDistributedSharedData({"2", "3"});
+    CheckDistributedSharedData({ "2", "3" });
 }
 
 /**
@@ -634,7 +638,7 @@ HWTEST_F(DistributedDBCloudReferenceSyncTest, CloudSyncTest007, TestSize.Level0)
     std::this_thread::sleep_for(std::chrono::milliseconds(1));
     InsertCloudSharedTableRecord(0, 1, 1, true);
     RelationalTestUtils::CloudBlockSync(query, delegate_);
-    CheckSharedDataAfterUpdated({166.0, 166.0}); // 166.0 is the height col val on the cloud
+    CheckSharedDataAfterUpdated({ 166.0, 166.0 }); // 166.0 is the height col val on the cloud
 }
 
 /**
@@ -651,7 +655,7 @@ HWTEST_F(DistributedDBCloudReferenceSyncTest, CloudSyncTest008, TestSize.Level0)
      * @tc.expected: open ok.
      */
     RelationalStoreDelegate::Option option;
-    RelationalStoreDelegate *delegate = nullptr;
+    RelationalStoreDelegate* delegate = nullptr;
     ASSERT_EQ(mgr_->OpenStore(storePath_, STORE_ID_1 + ".test", option, delegate), DBStatus::OK);
     ASSERT_NE(delegate, nullptr);
     EXPECT_EQ(delegate->SetCloudDB(virtualCloudDb_), DBStatus::OK);
@@ -682,7 +686,7 @@ HWTEST_F(DistributedDBCloudReferenceSyncTest, CloudSyncTest008, TestSize.Level0)
     EXPECT_EQ(mgr_->CloseStore(delegate), DBStatus::OK);
 }
 
-void ComplexReferenceCheck001SetReference(RelationalStoreDelegate *delegate)
+void ComplexReferenceCheck001SetReference(RelationalStoreDelegate* delegate)
 {
     // the reference like this
     // h <-  a
@@ -755,7 +759,7 @@ HWTEST_F(DistributedDBCloudReferenceSyncTest, ComplexReferenceCheck001, TestSize
     RelationalTestUtils::CloudBlockSync(query, delegate_);
 }
 
-void ComplexReferenceCheck002SetReference(RelationalStoreDelegate *delegate)
+void ComplexReferenceCheck002SetReference(RelationalStoreDelegate* delegate)
 {
     // the reference like this
     // a -> b -> c -> d -> e
@@ -806,16 +810,16 @@ HWTEST_F(DistributedDBCloudReferenceSyncTest, ComplexReferenceCheck002, TestSize
     query = Query::Select().FromTable(tableNames);
     std::vector<std::string> actualTables;
     std::set<std::string> addTables;
-    virtualCloudDb_->ForkQuery([&addTables, &actualTables](const std::string &table, VBucket &) {
+    virtualCloudDb_->ForkQuery([&addTables, &actualTables](const std::string& table, VBucket&) {
         if (addTables.find(table) != addTables.end()) {
-            return ;
+            return;
         }
         actualTables.push_back(table);
         addTables.insert(table);
     });
     RelationalTestUtils::CloudBlockSync(query, delegate_);
     virtualCloudDb_->ForkQuery(nullptr);
-    for (const auto &item : actualTables) {
+    for (const auto& item : actualTables) {
         LOGW("table is %s", item.c_str());
     }
     ASSERT_EQ(actualTables.size(), tableName.size() * 2); // 2 is table size + shared table size
@@ -827,8 +831,8 @@ HWTEST_F(DistributedDBCloudReferenceSyncTest, ComplexReferenceCheck002, TestSize
         const std::string actualSharedTable = actualTables[expectSharedIndex];
         bool equal = (actualTable == tableName[i]);
         equal = equal && (actualSharedTable == (tableName[i] + "_shared"));
-        LOGW("index %zu expectIndex %zu expectSharedIndex %zu actualTable %s actualSharedTable %s",
-            i, expectIndex, expectSharedIndex, actualTable.c_str(), actualSharedTable.c_str());
+        LOGW("index %zu expectIndex %zu expectSharedIndex %zu actualTable %s actualSharedTable %s", i, expectIndex,
+            expectSharedIndex, actualTable.c_str(), actualSharedTable.c_str());
         EXPECT_TRUE(equal);
     }
 }
@@ -877,9 +881,10 @@ HWTEST_F(DistributedDBCloudReferenceSyncTest, ComplexReferenceCheck003, TestSize
      * @tc.steps: step3. operator target table, check source table timeStamp
      * @tc.expected: OK.
      */
-    sqlite3_stmt *stmt = nullptr;
-    ASSERT_EQ(SQLiteUtils::GetStatement(db_, "SELECT max(timestamp) FROM " + DBCommon::GetLogTableName("table_c"),
-        stmt), E_OK);
+    sqlite3_stmt* stmt = nullptr;
+    ASSERT_EQ(
+        SQLiteUtils::GetStatement(db_, "SELECT max(timestamp) FROM " + DBCommon::GetLogTableName("table_c"), stmt),
+        E_OK);
     ASSERT_EQ(SQLiteUtils::StepWithRetry(stmt, false), SQLiteUtils::MapSQLiteErrno(SQLITE_ROW));
     int64_t timeStamp = static_cast<int64_t>(sqlite3_column_int64(stmt, 0));
     int errCode;
@@ -891,8 +896,11 @@ HWTEST_F(DistributedDBCloudReferenceSyncTest, ComplexReferenceCheck003, TestSize
     updateSql = "UPDATE table_a SET age = '99' where id = 3";
     ASSERT_EQ(RelationalTestUtils::ExecSql(db_, updateSql), SQLITE_OK);
     stmt = nullptr;
-    ASSERT_EQ(SQLiteUtils::GetStatement(db_, "SELECT count(*) FROM " + DBCommon::GetLogTableName("table_c") +
-        " WHERE timestamp > '" + std::to_string(timeStamp) + "';", stmt), E_OK);
+    ASSERT_EQ(SQLiteUtils::GetStatement(db_,
+                  "SELECT count(*) FROM " + DBCommon::GetLogTableName("table_c") + " WHERE timestamp > '" +
+                      std::to_string(timeStamp) + "';",
+                  stmt),
+        E_OK);
     ASSERT_EQ(SQLiteUtils::StepWithRetry(stmt, false), SQLiteUtils::MapSQLiteErrno(SQLITE_ROW));
     int64_t count = static_cast<int64_t>(sqlite3_column_int64(stmt, 0));
     SQLiteUtils::ResetStatement(stmt, true, errCode);
@@ -933,9 +941,10 @@ HWTEST_F(DistributedDBCloudReferenceSyncTest, ComplexReferenceCheck004, TestSize
      * @tc.steps: step3. operator target table, check source table timeStamp
      * @tc.expected: OK.
      */
-    sqlite3_stmt *stmt = nullptr;
-    ASSERT_EQ(SQLiteUtils::GetStatement(db_, "SELECT max(timestamp) FROM " + DBCommon::GetLogTableName("table_d"),
-        stmt), E_OK);
+    sqlite3_stmt* stmt = nullptr;
+    ASSERT_EQ(
+        SQLiteUtils::GetStatement(db_, "SELECT max(timestamp) FROM " + DBCommon::GetLogTableName("table_d"), stmt),
+        E_OK);
     ASSERT_EQ(SQLiteUtils::StepWithRetry(stmt, false), SQLiteUtils::MapSQLiteErrno(SQLITE_ROW));
     int64_t timeStamp = static_cast<int64_t>(sqlite3_column_int64(stmt, 0));
     int errCode;
@@ -947,8 +956,11 @@ HWTEST_F(DistributedDBCloudReferenceSyncTest, ComplexReferenceCheck004, TestSize
     updateSql = "UPDATE table_b SET age = '99' where id = 7";
     ASSERT_EQ(RelationalTestUtils::ExecSql(db_, updateSql), SQLITE_OK);
     stmt = nullptr;
-    ASSERT_EQ(SQLiteUtils::GetStatement(db_, "SELECT count(*) FROM " + DBCommon::GetLogTableName("table_d") +
-        " WHERE timestamp > '" + std::to_string(timeStamp) + "';", stmt), E_OK);
+    ASSERT_EQ(SQLiteUtils::GetStatement(db_,
+                  "SELECT count(*) FROM " + DBCommon::GetLogTableName("table_d") + " WHERE timestamp > '" +
+                      std::to_string(timeStamp) + "';",
+                  stmt),
+        E_OK);
     ASSERT_EQ(SQLiteUtils::StepWithRetry(stmt, false), SQLiteUtils::MapSQLiteErrno(SQLITE_ROW));
     int64_t count = static_cast<int64_t>(sqlite3_column_int64(stmt, 0));
     SQLiteUtils::ResetStatement(stmt, true, errCode);
@@ -1037,5 +1049,5 @@ HWTEST_F(DistributedDBCloudReferenceSyncTest, SetSharedReference001, TestSize.Le
     tableReferenceProperty.push_back(property);
     EXPECT_EQ(delegate_->SetReference(tableReferenceProperty), NOT_SUPPORT);
 }
-}
+} // namespace
 #endif // RELATIONAL_STORE

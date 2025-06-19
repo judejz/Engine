@@ -31,6 +31,7 @@ public:
     void RegisterScreenCaptureMonitorListener(sptr<ScreenCaptureMonitor::ScreenCaptureMonitorListener> listener);
     void UnregisterScreenCaptureMonitorListener(sptr<ScreenCaptureMonitor::ScreenCaptureMonitorListener> listener);
     int32_t Init();
+
 private:
     std::shared_ptr<IScreenCaptureMonitorService> screenCaptureMonitorService_ = nullptr;
 };

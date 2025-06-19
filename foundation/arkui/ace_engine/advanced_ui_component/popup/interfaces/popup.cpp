@@ -51,4 +51,3 @@ extern "C" __attribute__((constructor)) void PopupRegisterModule(void)
 {
     napi_module_register(&PopupModule);
 }
-

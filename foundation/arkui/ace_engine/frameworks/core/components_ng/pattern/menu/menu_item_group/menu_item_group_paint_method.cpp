@@ -63,10 +63,10 @@ GroupDividerInfo MenuItemGroupPaintMethod::PreparePaintData(
     GroupDividerInfo info;
     if (selectTheme) {
         float horIntervalF = static_cast<float>(selectTheme->GetMenuIconPadding().ConvertToPx()) -
-            static_cast<float>(selectTheme->GetOutPadding().ConvertToPx());
+                             static_cast<float>(selectTheme->GetOutPadding().ConvertToPx());
         horInterval = Dimension(horIntervalF, DimensionUnit::PX);
         strokeWidth = selectTheme->GetDefaultDividerWidth();
-        dividerColor =  selectTheme->GetLineColor();
+        dividerColor = selectTheme->GetLineColor();
     }
     auto groupSize = paintWrapper->GetGeometryNode()->GetFrameSize();
     info.width = groupSize.Width();

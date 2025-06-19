@@ -30,10 +30,10 @@ class NetStatsCallback : public virtual RefBase {
 public:
     NetStatsCallback() = default;
     ~NetStatsCallback() = default;
-    void RegisterNetStatsCallback(const sptr<INetStatsCallback> &callback);
-    void UnregisterNetStatsCallback(const sptr<INetStatsCallback> &callback);
-    int32_t NotifyNetIfaceStatsChanged(const std::string &iface);
-    int32_t NotifyNetUidStatsChanged(const std::string &iface, uint32_t uid);
+    void RegisterNetStatsCallback(const sptr<INetStatsCallback>& callback);
+    void UnregisterNetStatsCallback(const sptr<INetStatsCallback>& callback);
+    int32_t NotifyNetIfaceStatsChanged(const std::string& iface);
+    int32_t NotifyNetUidStatsChanged(const std::string& iface, uint32_t uid);
 
 private:
     std::vector<sptr<INetStatsCallback>> netStatsCallback_;

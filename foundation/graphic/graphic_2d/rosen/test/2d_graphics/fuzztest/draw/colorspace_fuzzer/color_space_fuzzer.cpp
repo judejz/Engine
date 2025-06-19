@@ -28,7 +28,7 @@ namespace {
 constexpr size_t CMSMATRIX_SIZE = 3;
 constexpr size_t FUNCTYPE_SIZE = 4;
 constexpr size_t MATRIXTYPE_SIZE = 5;
-}
+} // namespace
 namespace Drawing {
 
 bool ColorSpaceFuzzTest001(const uint8_t* data, size_t size)
@@ -64,9 +64,9 @@ bool ColorSpaceFuzzTest002(const uint8_t* data, size_t size)
     std::shared_ptr<ColorSpace> colorSpaceOne = ColorSpace::CreateSRGBLinear();
     uint32_t funcType = GetObject<uint32_t>();
     uint32_t matrixType = GetObject<uint32_t>();
-    std::shared_ptr<ColorSpace> colorSpaceTwo = ColorSpace::CreateRGB(
-        static_cast<CMSTransferFuncType>(funcType % FUNCTYPE_SIZE),
-        static_cast<CMSMatrixType>(matrixType % MATRIXTYPE_SIZE));
+    std::shared_ptr<ColorSpace> colorSpaceTwo =
+        ColorSpace::CreateRGB(static_cast<CMSTransferFuncType>(funcType % FUNCTYPE_SIZE),
+            static_cast<CMSMatrixType>(matrixType % MATRIXTYPE_SIZE));
     float g = GetObject<float>();
     float a = GetObject<float>();
     float b = GetObject<float>();

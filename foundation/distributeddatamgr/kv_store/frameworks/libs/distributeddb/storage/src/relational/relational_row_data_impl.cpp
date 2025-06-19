@@ -23,9 +23,9 @@ std::size_t RelationalRowDataImpl::GetColSize()
 
 int RelationalRowDataImpl::CalcLength() const
 {
-    size_t length = Parcel::GetUInt32Len();  // For save the count.
-    for (const auto &dataValue : data_) {
-        length += Parcel::GetUInt32Len();  // For save the dataValue's type.
+    size_t length = Parcel::GetUInt32Len(); // For save the count.
+    for (const auto& dataValue : data_) {
+        length += Parcel::GetUInt32Len(); // For save the dataValue's type.
         length += DataTransformer::CalDataValueLength(dataValue);
         if (length > static_cast<size_t>(INT_MAX)) {
             return 0;
@@ -34,10 +34,10 @@ int RelationalRowDataImpl::CalcLength() const
     return static_cast<int>(Parcel::GetEightByteAlign(length));
 }
 
-int RelationalRowDataImpl::Serialize(Parcel &parcel) const
+int RelationalRowDataImpl::Serialize(Parcel& parcel) const
 {
     parcel.WriteUInt32(data_.size());
-    for (const auto &dataValue : data_) {
+    for (const auto& dataValue : data_) {
         if (DataTransformer::SerializeDataValue(dataValue, parcel) != E_OK) {
             return -E_PARSE_FAIL;
         }
@@ -49,7 +49,7 @@ int RelationalRowDataImpl::Serialize(Parcel &parcel) const
     return E_OK;
 }
 
-int RelationalRowDataImpl::DeSerialize(Parcel &parcel)
+int RelationalRowDataImpl::DeSerialize(Parcel& parcel)
 {
     uint32_t size = 0;
     (void)parcel.ReadUInt32(size);
@@ -71,7 +71,7 @@ int RelationalRowDataImpl::DeSerialize(Parcel &parcel)
     return E_OK;
 }
 
-int RelationalRowDataImpl::GetType(int index, StorageType &type) const
+int RelationalRowDataImpl::GetType(int index, StorageType& type) const
 {
     if (index < 0 || index >= static_cast<int>(data_.size())) {
         return -E_NONEXISTENT;
@@ -80,7 +80,7 @@ int RelationalRowDataImpl::GetType(int index, StorageType &type) const
     return E_OK;
 }
 
-int RelationalRowDataImpl::Get(int index, int64_t &value) const
+int RelationalRowDataImpl::Get(int index, int64_t& value) const
 {
     if (index < 0 || index >= static_cast<int>(data_.size())) {
         return -E_NONEXISTENT;
@@ -91,7 +91,7 @@ int RelationalRowDataImpl::Get(int index, int64_t &value) const
     return E_OK;
 }
 
-int RelationalRowDataImpl::Get(int index, double &value) const
+int RelationalRowDataImpl::Get(int index, double& value) const
 {
     if (index < 0 || index >= static_cast<int>(data_.size())) {
         return -E_NONEXISTENT;
@@ -102,7 +102,7 @@ int RelationalRowDataImpl::Get(int index, double &value) const
     return E_OK;
 }
 
-int RelationalRowDataImpl::Get(int index, std::string &value) const
+int RelationalRowDataImpl::Get(int index, std::string& value) const
 {
     if (index < 0 || index >= static_cast<int>(data_.size())) {
         return -E_NONEXISTENT;
@@ -113,7 +113,7 @@ int RelationalRowDataImpl::Get(int index, std::string &value) const
     return E_OK;
 }
 
-int RelationalRowDataImpl::Get(int index, std::vector<uint8_t> &value) const
+int RelationalRowDataImpl::Get(int index, std::vector<uint8_t>& value) const
 {
     if (index < 0 || index >= static_cast<int>(data_.size())) {
         return -E_NONEXISTENT;
@@ -126,5 +126,5 @@ int RelationalRowDataImpl::Get(int index, std::vector<uint8_t> &value) const
     value = blob.ToVector();
     return errCode;
 }
-}  // namespace DistributedDB
+} // namespace DistributedDB
 #endif

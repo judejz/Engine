@@ -26,12 +26,13 @@
 
 namespace OHOS::NetStack::HttpOverCurl {
 
-template <typename T> class ThreadSafeStorage {
+template<typename T>
+class ThreadSafeStorage {
 public:
-    void Push(const T &element);
+    void Push(const T& element);
     std::vector<T> Flush();
     [[nodiscard]] bool IsEmpty() const;
-    [[nodiscard]] const ManualResetEvent &GetSyncEvent() const;
+    [[nodiscard]] const ManualResetEvent& GetSyncEvent() const;
 
 private:
     spinlock_mutex queueMutex_;
@@ -39,19 +40,22 @@ private:
     ManualResetEvent syncEvent_;
 };
 
-template <typename T> const ManualResetEvent &ThreadSafeStorage<T>::GetSyncEvent() const
+template<typename T>
+const ManualResetEvent& ThreadSafeStorage<T>::GetSyncEvent() const
 {
     return syncEvent_;
 }
 
-template <typename T> void ThreadSafeStorage<T>::Push(const T &element)
+template<typename T>
+void ThreadSafeStorage<T>::Push(const T& element)
 {
     std::lock_guard lock(queueMutex_);
     queue_.push(element);
     syncEvent_.Set();
 }
 
-template <typename T> std::vector<T> ThreadSafeStorage<T>::Flush()
+template<typename T>
+std::vector<T> ThreadSafeStorage<T>::Flush()
 {
     std::vector<T> elementsToReturn;
     std::lock_guard lock(queueMutex_);
@@ -65,7 +69,8 @@ template <typename T> std::vector<T> ThreadSafeStorage<T>::Flush()
     return elementsToReturn;
 }
 
-template <typename T> bool ThreadSafeStorage<T>::IsEmpty() const
+template<typename T>
+bool ThreadSafeStorage<T>::IsEmpty() const
 {
     std::lock_guard lock(queueMutex_);
     return queue_.empty();

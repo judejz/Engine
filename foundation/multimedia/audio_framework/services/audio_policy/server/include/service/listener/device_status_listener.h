@@ -27,20 +27,20 @@ namespace AudioStandard {
 class AudioPnpStatusCallback;
 class DeviceStatusListener {
 public:
-    DeviceStatusListener(IDeviceStatusObserver &observer);
+    DeviceStatusListener(IDeviceStatusObserver& observer);
     ~DeviceStatusListener();
 
     int32_t RegisterDeviceStatusListener();
     int32_t UnRegisterDeviceStatusListener();
 
-    IDeviceStatusObserver &deviceObserver_;
-    void OnPnpDeviceStatusChanged(const std::string &info);
+    IDeviceStatusObserver& deviceObserver_;
+    void OnPnpDeviceStatusChanged(const std::string& info);
 
 private:
-    AudioPnpServer *audioPnpServer_;
+    AudioPnpServer* audioPnpServer_;
     std::shared_ptr<AudioPnpStatusCallback> pnpDeviceCB_ = nullptr;
-    struct HDIServiceManager *hdiServiceManager_;
-    struct ServiceStatusListener *listener_;
+    struct HDIServiceManager* hdiServiceManager_;
+    struct ServiceStatusListener* listener_;
 };
 
 class AudioPnpStatusCallback : public AudioPnpDeviceChangeCallback {
@@ -49,11 +49,12 @@ public:
 
     virtual ~AudioPnpStatusCallback();
 
-    void OnPnpDeviceStatusChanged(const std::string &info);
+    void OnPnpDeviceStatusChanged(const std::string& info);
 
-    void SetDeviceStatusListener(DeviceStatusListener *listener);
+    void SetDeviceStatusListener(DeviceStatusListener* listener);
+
 private:
-    DeviceStatusListener *listener_ = nullptr;
+    DeviceStatusListener* listener_ = nullptr;
 };
 } // namespace AudioStandard
 } // namespace OHOS

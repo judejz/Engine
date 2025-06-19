@@ -41,28 +41,25 @@ public:
     static void TearDownTestCase(void);
     void SetUp();
     void TearDown();
+
 private:
 };
 
 const bool IS_LOCAL = GetRandBool();
-KvStoreDelegate *g_kvStoreDelegate = nullptr; // the delegate used in this suit.
-KvStoreDelegateManager *g_manager = nullptr;
-void DistributeddbKvCrudTest::SetUpTestCase(void)
-{
-}
+KvStoreDelegate* g_kvStoreDelegate = nullptr; // the delegate used in this suit.
+KvStoreDelegateManager* g_manager = nullptr;
+void DistributeddbKvCrudTest::SetUpTestCase(void) {}
 
-void DistributeddbKvCrudTest::TearDownTestCase(void)
-{
-}
+void DistributeddbKvCrudTest::TearDownTestCase(void) {}
 
 void DistributeddbKvCrudTest::SetUp(void)
 {
     MST_LOG("SetUp TestCase before every case local[%d].", IS_LOCAL);
     RemoveDir(DIRECTOR);
 
-    UnitTest *test = UnitTest::GetInstance();
+    UnitTest* test = UnitTest::GetInstance();
     ASSERT_NE(test, nullptr);
-    const TestInfo *testinfo = test->current_test_info();
+    const TestInfo* testinfo = test->current_test_info();
     ASSERT_NE(testinfo, nullptr);
     string testCaseName = string(testinfo->name());
     MST_LOG("[SetUp] test case %s is start to run", testCaseName.c_str());
@@ -662,35 +659,35 @@ HWTEST_F(DistributeddbKvCrudTest, ReadWritePerformance001, TestSize.Level3)
 {
     const int PERFORMANCE_SIZE = 6;
     PerformanceData performanceData[PERFORMANCE_SIZE] = {
-    /**
-     * @tc.steps: step1. put/get 16B key,100B value with random model.
-     * @tc.expected: step1. Performance of put&get is normal.
-     */
+        /**
+         * @tc.steps: step1. put/get 16B key,100B value with random model.
+         * @tc.expected: step1. Performance of put&get is normal.
+         */
         { 1, 16, 100, false, false, false, false, IS_LOCAL },
-    /**
-     * @tc.steps: step2. put/get 16B key,100KB value with random model.
-     * @tc.expected: step2. Performance of put&get is normal.
-     */
+        /**
+         * @tc.steps: step2. put/get 16B key,100KB value with random model.
+         * @tc.expected: step2. Performance of put&get is normal.
+         */
         { 1, 16, 100 * 1000, false, false, false, false, IS_LOCAL },
-    /**
-     * @tc.steps: step3. put/get 16B key,100B value with random model.
-     * @tc.expected: step3. Performance of put&get is normal.
-     */
+        /**
+         * @tc.steps: step3. put/get 16B key,100B value with random model.
+         * @tc.expected: step3. Performance of put&get is normal.
+         */
         { 50, 16, 100, false, false, false, false, IS_LOCAL },
-    /**
-     * @tc.steps: step4. put/get 16B key,100KB value with random model.
-     * @tc.expected: step4. Performance of put&get is normal.
-     */
+        /**
+         * @tc.steps: step4. put/get 16B key,100KB value with random model.
+         * @tc.expected: step4. Performance of put&get is normal.
+         */
         { 50, 16, 100 * 1000, false, false, false, false, IS_LOCAL },
-    /**
-     * @tc.steps: step5. put/get 16B key,100B value with random model.
-     * @tc.expected: step5. Performance of put&get is normal.
-     */
+        /**
+         * @tc.steps: step5. put/get 16B key,100B value with random model.
+         * @tc.expected: step5. Performance of put&get is normal.
+         */
         { 100, 16, 100, false, false, false, false, IS_LOCAL },
-    /**
-     * @tc.steps: step6. put/get 16B key,100B value with random model.
-     * @tc.expected: step6. Performance of put&get is normal.
-     */
+        /**
+         * @tc.steps: step6. put/get 16B key,100B value with random model.
+         * @tc.expected: step6. Performance of put&get is normal.
+         */
         { 100, 16, 100 * 1000, false, false, false, false, IS_LOCAL }
     };
 
@@ -703,5 +700,5 @@ HWTEST_F(DistributeddbKvCrudTest, ReadWritePerformance001, TestSize.Level3)
         EXPECT_TRUE(DistributedTestTools::CalculateUseClearPerformance(performanceData[ps]));
     }
 }
-}
+} // namespace DistributeddbKvCrud
 #endif // OMIT_MULTI_VER

@@ -38,17 +38,17 @@ using namespace OHOS::DistributedRdb;
 constexpr int RDB_STORE_CID = 1234560; // The class id used to uniquely identify the OH_Rdb_Store class.
 constexpr int RDB_CONFIG_SIZE_V0 = 41;
 constexpr int RDB_CONFIG_SIZE_V1 = 45;
-OH_VObject *OH_Rdb_CreateValueObject()
+OH_VObject* OH_Rdb_CreateValueObject()
 {
     return new (std::nothrow) RelationalPredicatesObjects();
 }
 
-OH_VBucket *OH_Rdb_CreateValuesBucket()
+OH_VBucket* OH_Rdb_CreateValuesBucket()
 {
     return new (std::nothrow) RelationalValuesBucket();
 }
 
-OH_Predicates *OH_Rdb_CreatePredicates(const char *table)
+OH_Predicates* OH_Rdb_CreatePredicates(const char* table)
 {
     if (table == nullptr) {
         return nullptr;
@@ -61,12 +61,11 @@ OHOS::RdbNdk::RelationalStore::RelationalStore(std::shared_ptr<OHOS::NativeRdb::
     id = RDB_STORE_CID;
 }
 
-int RelationalStore::SubscribeAutoSyncProgress(const Rdb_ProgressObserver *callback)
+int RelationalStore::SubscribeAutoSyncProgress(const Rdb_ProgressObserver* callback)
 {
-    std::lock_guard<decltype(mutex_)> lock(mutex_) ;
-    bool result = std::any_of(callbacks_.begin(), callbacks_.end(), [callback](const auto &observer) {
-        return *observer == callback;
-    });
+    std::lock_guard<decltype(mutex_)> lock(mutex_);
+    bool result = std::any_of(
+        callbacks_.begin(), callbacks_.end(), [callback](const auto& observer) { return *observer == callback; });
     if (result) {
         LOG_INFO("duplicate subscribe.");
         return OH_Rdb_ErrCode::RDB_OK;
@@ -81,9 +80,9 @@ int RelationalStore::SubscribeAutoSyncProgress(const Rdb_ProgressObserver *callb
     return OH_Rdb_ErrCode::RDB_OK;
 }
 
-int RelationalStore::UnsubscribeAutoSyncProgress(const Rdb_ProgressObserver *callback)
+int RelationalStore::UnsubscribeAutoSyncProgress(const Rdb_ProgressObserver* callback)
 {
-    std::lock_guard<decltype(mutex_)> lock(mutex_) ;
+    std::lock_guard<decltype(mutex_)> lock(mutex_);
     for (auto it = callbacks_.begin(); it != callbacks_.end();) {
         if (callback != nullptr && !(**it == callback)) {
             ++it;
@@ -106,12 +105,12 @@ RelationalStore::~RelationalStore()
     if (store_ == nullptr || callbacks_.empty()) {
         return;
     }
-    for (auto &callback : callbacks_) {
+    for (auto& callback : callbacks_) {
         store_->UnregisterAutoSyncCallback(callback);
     }
 }
 
-SyncMode NDKUtils::TransformMode(Rdb_SyncMode &mode)
+SyncMode NDKUtils::TransformMode(Rdb_SyncMode& mode)
 {
     switch (mode) {
         case RDB_SYNC_MODE_TIME_FIRST:
@@ -125,7 +124,7 @@ SyncMode NDKUtils::TransformMode(Rdb_SyncMode &mode)
     }
 }
 
-OHOS::DistributedRdb::SubscribeMode NDKUtils::GetSubscribeType(Rdb_SubscribeType &type)
+OHOS::DistributedRdb::SubscribeMode NDKUtils::GetSubscribeType(Rdb_SubscribeType& type)
 {
     switch (type) {
         case Rdb_SubscribeType::RDB_SUBSCRIBE_TYPE_CLOUD:
@@ -141,35 +140,35 @@ OHOS::DistributedRdb::SubscribeMode NDKUtils::GetSubscribeType(Rdb_SubscribeType
 
 class MainOpenCallback : public OHOS::NativeRdb::RdbOpenCallback {
 public:
-    int OnCreate(OHOS::NativeRdb::RdbStore &rdbStore) override;
-    int OnUpgrade(OHOS::NativeRdb::RdbStore &rdbStore, int oldVersion, int newVersion) override;
+    int OnCreate(OHOS::NativeRdb::RdbStore& rdbStore) override;
+    int OnUpgrade(OHOS::NativeRdb::RdbStore& rdbStore, int oldVersion, int newVersion) override;
 };
 
-int MainOpenCallback::OnCreate(OHOS::NativeRdb::RdbStore &rdbStore)
+int MainOpenCallback::OnCreate(OHOS::NativeRdb::RdbStore& rdbStore)
 {
     return OH_Rdb_ErrCode::RDB_OK;
 }
 
-int MainOpenCallback::OnUpgrade(OHOS::NativeRdb::RdbStore &rdbStore, int oldVersion, int newVersion)
+int MainOpenCallback::OnUpgrade(OHOS::NativeRdb::RdbStore& rdbStore, int oldVersion, int newVersion)
 {
     return OH_Rdb_ErrCode::RDB_OK;
 }
 
-RelationalStore *GetRelationalStore(OH_Rdb_Store *store)
+RelationalStore* GetRelationalStore(OH_Rdb_Store* store)
 {
     if (store == nullptr || store->id != RDB_STORE_CID) {
         LOG_ERROR("store is invalid. is null %{public}d", (store == nullptr));
         return nullptr;
     }
-    return static_cast<RelationalStore *>(store);
+    return static_cast<RelationalStore*>(store);
 }
 
-OH_Rdb_Store *OH_Rdb_GetOrOpen(const OH_Rdb_Config *config, int *errCode)
+OH_Rdb_Store* OH_Rdb_GetOrOpen(const OH_Rdb_Config* config, int* errCode)
 {
     if (config == nullptr || config->selfSize > RDB_CONFIG_SIZE_V1 || errCode == nullptr) {
         LOG_ERROR("Parameters set error:config is NULL ? %{public}d and config size is %{public}zu or "
                   "errCode is NULL ? %{public}d ",
-                  (config == nullptr), sizeof(OH_Rdb_Config), (errCode == nullptr));
+            (config == nullptr), sizeof(OH_Rdb_Config), (errCode == nullptr));
         return nullptr;
     }
 
@@ -202,7 +201,7 @@ OH_Rdb_Store *OH_Rdb_GetOrOpen(const OH_Rdb_Config *config, int *errCode)
     return new (std::nothrow) RelationalStore(store);
 }
 
-int OH_Rdb_CloseStore(OH_Rdb_Store *store)
+int OH_Rdb_CloseStore(OH_Rdb_Store* store)
 {
     auto rdbStore = GetRelationalStore(store);
     if (rdbStore == nullptr) {
@@ -212,7 +211,7 @@ int OH_Rdb_CloseStore(OH_Rdb_Store *store)
     return OH_Rdb_ErrCode::RDB_OK;
 }
 
-int OH_Rdb_DeleteStore(const OH_Rdb_Config *config)
+int OH_Rdb_DeleteStore(const OH_Rdb_Config* config)
 {
     if (config == nullptr || config->dataBaseDir == nullptr || config->storeName == nullptr) {
         LOG_ERROR("Parameters set error:path is NULL ? %{public}d", (config == nullptr));
@@ -227,7 +226,7 @@ int OH_Rdb_DeleteStore(const OH_Rdb_Config *config)
     return ConvertorErrorCode::NativeToNdk(OHOS::NativeRdb::RdbHelper::DeleteRdbStore(realPath));
 }
 
-int OH_Rdb_Insert(OH_Rdb_Store *store, const char *table, OH_VBucket *valuesBucket)
+int OH_Rdb_Insert(OH_Rdb_Store* store, const char* table, OH_VBucket* valuesBucket)
 {
     auto rdbStore = GetRelationalStore(store);
     auto bucket = RelationalValuesBucket::GetSelf(valuesBucket);
@@ -239,7 +238,7 @@ int OH_Rdb_Insert(OH_Rdb_Store *store, const char *table, OH_VBucket *valuesBuck
     return rowId >= 0 ? rowId : OH_Rdb_ErrCode::RDB_ERR;
 }
 
-int OH_Rdb_Update(OH_Rdb_Store *store, OH_VBucket *valueBucket, OH_Predicates *predicates)
+int OH_Rdb_Update(OH_Rdb_Store* store, OH_VBucket* valueBucket, OH_Predicates* predicates)
 {
     auto rdbStore = GetRelationalStore(store);
     auto predicate = RelationalPredicate::GetSelf(predicates);
@@ -252,7 +251,7 @@ int OH_Rdb_Update(OH_Rdb_Store *store, OH_VBucket *valueBucket, OH_Predicates *p
     return updatedRows >= 0 ? updatedRows : OH_Rdb_ErrCode::RDB_ERR;
 }
 
-int OH_Rdb_Delete(OH_Rdb_Store *store, OH_Predicates *predicates)
+int OH_Rdb_Delete(OH_Rdb_Store* store, OH_Predicates* predicates)
 {
     auto rdbStore = GetRelationalStore(store);
     auto predicate = RelationalPredicate::GetSelf(predicates);
@@ -264,7 +263,7 @@ int OH_Rdb_Delete(OH_Rdb_Store *store, OH_Predicates *predicates)
     return deletedRows >= 0 ? deletedRows : OH_Rdb_ErrCode::RDB_ERR;
 }
 
-OH_Cursor *OH_Rdb_Query(OH_Rdb_Store *store, OH_Predicates *predicates, const char *const *columnNames, int length)
+OH_Cursor* OH_Rdb_Query(OH_Rdb_Store* store, OH_Predicates* predicates, const char* const* columnNames, int length)
 {
     auto rdbStore = GetRelationalStore(store);
     auto predicate = RelationalPredicate::GetSelf(predicates);
@@ -287,31 +286,31 @@ OH_Cursor *OH_Rdb_Query(OH_Rdb_Store *store, OH_Predicates *predicates, const ch
     return new (std::nothrow) RelationalCursor(std::move(resultSet));
 }
 
-OH_Cursor *OH_Rdb_ExecuteQuery(OH_Rdb_Store *store, const char *sql)
+OH_Cursor* OH_Rdb_ExecuteQuery(OH_Rdb_Store* store, const char* sql)
 {
     auto rdbStore = GetRelationalStore(store);
     if (rdbStore == nullptr || sql == nullptr) {
         return nullptr;
     }
     std::shared_ptr<OHOS::NativeRdb::ResultSet> resultSet =
-        rdbStore->GetStore()->QuerySql(sql, std::vector<std::string>{});
+        rdbStore->GetStore()->QuerySql(sql, std::vector<std::string> {});
     if (resultSet == nullptr) {
         return nullptr;
     }
     return new OHOS::RdbNdk::RelationalCursor(std::move(resultSet));
 }
 
-int OH_Rdb_Execute(OH_Rdb_Store *store, const char *sql)
+int OH_Rdb_Execute(OH_Rdb_Store* store, const char* sql)
 {
     auto rdbStore = GetRelationalStore(store);
     if (rdbStore == nullptr || sql == nullptr) {
         return OH_Rdb_ErrCode::RDB_E_INVALID_ARGS;
     }
     return ConvertorErrorCode::NativeToNdk(
-        rdbStore->GetStore()->ExecuteSql(sql, std::vector<OHOS::NativeRdb::ValueObject>{}));
+        rdbStore->GetStore()->ExecuteSql(sql, std::vector<OHOS::NativeRdb::ValueObject> {}));
 }
 
-int OH_Rdb_BeginTransaction(OH_Rdb_Store *store)
+int OH_Rdb_BeginTransaction(OH_Rdb_Store* store)
 {
     auto rdbStore = GetRelationalStore(store);
     if (rdbStore == nullptr) {
@@ -320,7 +319,7 @@ int OH_Rdb_BeginTransaction(OH_Rdb_Store *store)
     return ConvertorErrorCode::NativeToNdk(rdbStore->GetStore()->BeginTransaction());
 }
 
-int OH_Rdb_RollBack(OH_Rdb_Store *store)
+int OH_Rdb_RollBack(OH_Rdb_Store* store)
 {
     auto rdbStore = GetRelationalStore(store);
     if (rdbStore == nullptr) {
@@ -329,7 +328,7 @@ int OH_Rdb_RollBack(OH_Rdb_Store *store)
     return ConvertorErrorCode::NativeToNdk(rdbStore->GetStore()->RollBack());
 }
 
-int OH_Rdb_Commit(OH_Rdb_Store *store)
+int OH_Rdb_Commit(OH_Rdb_Store* store)
 {
     auto rdbStore = GetRelationalStore(store);
     if (rdbStore == nullptr) {
@@ -338,7 +337,7 @@ int OH_Rdb_Commit(OH_Rdb_Store *store)
     return ConvertorErrorCode::NativeToNdk(rdbStore->GetStore()->Commit());
 }
 
-int OH_Rdb_Backup(OH_Rdb_Store *store, const char *databasePath)
+int OH_Rdb_Backup(OH_Rdb_Store* store, const char* databasePath)
 {
     auto rdbStore = GetRelationalStore(store);
     if (rdbStore == nullptr || databasePath == nullptr) {
@@ -347,7 +346,7 @@ int OH_Rdb_Backup(OH_Rdb_Store *store, const char *databasePath)
     return ConvertorErrorCode::NativeToNdk(rdbStore->GetStore()->Backup(databasePath));
 }
 
-int OH_Rdb_Restore(OH_Rdb_Store *store, const char *databasePath)
+int OH_Rdb_Restore(OH_Rdb_Store* store, const char* databasePath)
 {
     auto rdbStore = GetRelationalStore(store);
     if (rdbStore == nullptr || databasePath == nullptr) {
@@ -356,7 +355,7 @@ int OH_Rdb_Restore(OH_Rdb_Store *store, const char *databasePath)
     return ConvertorErrorCode::NativeToNdk(rdbStore->GetStore()->Restore(databasePath));
 }
 
-int OH_Rdb_GetVersion(OH_Rdb_Store *store, int *version)
+int OH_Rdb_GetVersion(OH_Rdb_Store* store, int* version)
 {
     auto rdbStore = GetRelationalStore(store);
     if (rdbStore == nullptr || version == nullptr) {
@@ -365,7 +364,7 @@ int OH_Rdb_GetVersion(OH_Rdb_Store *store, int *version)
     return ConvertorErrorCode::NativeToNdk(rdbStore->GetStore()->GetVersion(*version));
 }
 
-int OH_Rdb_SetVersion(OH_Rdb_Store *store, int version)
+int OH_Rdb_SetVersion(OH_Rdb_Store* store, int version)
 {
     auto rdbStore = GetRelationalStore(store);
     if (rdbStore == nullptr) {
@@ -374,13 +373,13 @@ int OH_Rdb_SetVersion(OH_Rdb_Store *store, int version)
     return ConvertorErrorCode::NativeToNdk(rdbStore->GetStore()->SetVersion(version));
 }
 
-static std::pair<int32_t, Rdb_DistributedConfig> Convert(const Rdb_DistributedConfig *config)
+static std::pair<int32_t, Rdb_DistributedConfig> Convert(const Rdb_DistributedConfig* config)
 {
     std::pair<int32_t, Rdb_DistributedConfig> result = { OH_Rdb_ErrCode::RDB_E_INVALID_ARGS, {} };
-    auto &[errCode, cfg] = result;
+    auto& [errCode, cfg] = result;
     switch (config->version) {
         case DISTRIBUTED_CONFIG_V0: {
-            const auto *realCfg = reinterpret_cast<const DistributedConfigV0 *>(config);
+            const auto* realCfg = reinterpret_cast<const DistributedConfigV0*>(config);
             cfg.version = realCfg->version;
             cfg.isAutoSync = realCfg->isAutoSync;
             errCode = OH_Rdb_ErrCode::RDB_OK;
@@ -392,8 +391,8 @@ static std::pair<int32_t, Rdb_DistributedConfig> Convert(const Rdb_DistributedCo
     return result;
 }
 
-int OH_Rdb_SetDistributedTables(OH_Rdb_Store *store, const char *tables[], uint32_t count, Rdb_DistributedType type,
-                                const Rdb_DistributedConfig *config)
+int OH_Rdb_SetDistributedTables(OH_Rdb_Store* store, const char* tables[], uint32_t count, Rdb_DistributedType type,
+    const Rdb_DistributedConfig* config)
 {
     auto rdbStore = GetRelationalStore(store);
     if (rdbStore == nullptr || type != Rdb_DistributedType::RDB_DISTRIBUTED_CLOUD || (count > 0 && tables == nullptr)) {
@@ -412,11 +411,11 @@ int OH_Rdb_SetDistributedTables(OH_Rdb_Store *store, const char *tables[], uint3
         }
         tableNames.emplace_back(tables[i]);
     }
-    return ConvertorErrorCode::NativeToNdk(rdbStore->GetStore()->SetDistributedTables(tableNames,
-        DistributedTableType::DISTRIBUTED_CLOUD, { cfg.isAutoSync }));
+    return ConvertorErrorCode::NativeToNdk(rdbStore->GetStore()->SetDistributedTables(
+        tableNames, DistributedTableType::DISTRIBUTED_CLOUD, { cfg.isAutoSync }));
 }
 
-OH_Cursor *OH_Rdb_FindModifyTime(OH_Rdb_Store *store, const char *tableName, const char *columnName, OH_VObject *values)
+OH_Cursor* OH_Rdb_FindModifyTime(OH_Rdb_Store* store, const char* tableName, const char* columnName, OH_VObject* values)
 {
     auto rdbStore = GetRelationalStore(store);
     auto selfObjects = RelationalPredicatesObjects::GetSelf(values);
@@ -426,7 +425,7 @@ OH_Cursor *OH_Rdb_FindModifyTime(OH_Rdb_Store *store, const char *tableName, con
     std::vector<ValueObject> objects = selfObjects->Get();
     std::vector<OHOS::NativeRdb::RdbStore::PRIKey> keys;
     keys.reserve(objects.size());
-    for (auto &object : objects) {
+    for (auto& object : objects) {
         OHOS::NativeRdb::RdbStore::PRIKey priKey;
         OHOS::NativeRdb::RawDataParser::Convert(std::move(object.value), priKey);
         keys.push_back(std::move(priKey));
@@ -435,7 +434,7 @@ OH_Cursor *OH_Rdb_FindModifyTime(OH_Rdb_Store *store, const char *tableName, con
     return new (std::nothrow) ModifyTimeCursor(std::move(results));
 }
 
-int OH_Rdb_Subscribe(OH_Rdb_Store *store, Rdb_SubscribeType type, const Rdb_DataObserver *observer)
+int OH_Rdb_Subscribe(OH_Rdb_Store* store, Rdb_SubscribeType type, const Rdb_DataObserver* observer)
 {
     auto rdbStore = GetRelationalStore(store);
     if (rdbStore == nullptr || observer == nullptr) {
@@ -444,7 +443,7 @@ int OH_Rdb_Subscribe(OH_Rdb_Store *store, Rdb_SubscribeType type, const Rdb_Data
     return rdbStore->DoSubScribe(type, observer);
 }
 
-int OH_Rdb_Unsubscribe(OH_Rdb_Store *store, Rdb_SubscribeType type, const Rdb_DataObserver *observer)
+int OH_Rdb_Unsubscribe(OH_Rdb_Store* store, Rdb_SubscribeType type, const Rdb_DataObserver* observer)
 {
     auto rdbStore = GetRelationalStore(store);
     if (rdbStore == nullptr) {
@@ -453,7 +452,7 @@ int OH_Rdb_Unsubscribe(OH_Rdb_Store *store, Rdb_SubscribeType type, const Rdb_Da
     return rdbStore->DoUnsubScribe(type, observer);
 }
 
-int RelationalStore::DoSubScribe(Rdb_SubscribeType type, const Rdb_DataObserver *observer)
+int RelationalStore::DoSubScribe(Rdb_SubscribeType type, const Rdb_DataObserver* observer)
 {
     if (store_ == nullptr || type < RDB_SUBSCRIBE_TYPE_CLOUD || type > RDB_SUBSCRIBE_TYPE_LOCAL_DETAILS ||
         observer == nullptr || observer->callback.briefObserver == nullptr ||
@@ -463,17 +462,16 @@ int RelationalStore::DoSubScribe(Rdb_SubscribeType type, const Rdb_DataObserver 
 
     std::lock_guard<decltype(mutex_)> lock(mutex_);
     auto result = std::any_of(dataObservers_[type].begin(), dataObservers_[type].end(),
-                              [observer](const std::shared_ptr<NDKStoreObserver> &item) {
-                                  return *item.get() == observer;
-                              });
+        [observer](const std::shared_ptr<NDKStoreObserver>& item) { return *item.get() == observer; });
     if (result) {
         LOG_INFO("duplicate subscribe.");
         return OH_Rdb_ErrCode::RDB_OK;
     }
-    auto subscribeOption = SubscribeOption{ .mode = NDKUtils::GetSubscribeType(type), .event = "data_change" };
+    auto subscribeOption = SubscribeOption { .mode = NDKUtils::GetSubscribeType(type), .event = "data_change" };
     auto ndkObserver = std::make_shared<NDKStoreObserver>(observer, type);
-    int subscribeResult = (type == RDB_SUBSCRIBE_TYPE_LOCAL_DETAILS) ?
-        store_->SubscribeObserver(subscribeOption, ndkObserver) : store_->Subscribe(subscribeOption, ndkObserver.get());
+    int subscribeResult = (type == RDB_SUBSCRIBE_TYPE_LOCAL_DETAILS)
+                              ? store_->SubscribeObserver(subscribeOption, ndkObserver)
+                              : store_->Subscribe(subscribeOption, ndkObserver.get());
     if (subscribeResult != OHOS::NativeRdb::E_OK) {
         LOG_ERROR("subscribe failed.");
     } else {
@@ -482,7 +480,7 @@ int RelationalStore::DoSubScribe(Rdb_SubscribeType type, const Rdb_DataObserver 
     return ConvertorErrorCode::NativeToNdk(subscribeResult);
 }
 
-int RelationalStore::DoUnsubScribe(Rdb_SubscribeType type, const Rdb_DataObserver *observer)
+int RelationalStore::DoUnsubScribe(Rdb_SubscribeType type, const Rdb_DataObserver* observer)
 {
     if (store_ == nullptr || type < RDB_SUBSCRIBE_TYPE_CLOUD || type > RDB_SUBSCRIBE_TYPE_LOCAL_DETAILS) {
         return OH_Rdb_ErrCode::RDB_E_INVALID_ARGS;
@@ -493,9 +491,9 @@ int RelationalStore::DoUnsubScribe(Rdb_SubscribeType type, const Rdb_DataObserve
             ++it;
             continue;
         }
-        auto subscribeOption = SubscribeOption{ .mode = NDKUtils::GetSubscribeType(type), .event = "data_change" };
-        int errCode = (type == RDB_SUBSCRIBE_TYPE_LOCAL_DETAILS) ?
-            store_->UnsubscribeObserver(subscribeOption, *it) : store_->UnSubscribe(subscribeOption, it->get());
+        auto subscribeOption = SubscribeOption { .mode = NDKUtils::GetSubscribeType(type), .event = "data_change" };
+        int errCode = (type == RDB_SUBSCRIBE_TYPE_LOCAL_DETAILS) ? store_->UnsubscribeObserver(subscribeOption, *it)
+                                                                 : store_->UnSubscribe(subscribeOption, it->get());
         if (errCode != NativeRdb::E_OK) {
             LOG_ERROR("unsubscribe failed.");
             return ConvertorErrorCode::NativeToNdk(errCode);
@@ -508,19 +506,19 @@ int RelationalStore::DoUnsubScribe(Rdb_SubscribeType type, const Rdb_DataObserve
 
 namespace {
 struct RelationalProgressDetails : public Rdb_ProgressDetails {
-    Rdb_TableDetails *details_ = nullptr;
-    explicit RelationalProgressDetails(const ProgressDetail &detail);
+    Rdb_TableDetails* details_ = nullptr;
+    explicit RelationalProgressDetails(const ProgressDetail& detail);
     ~RelationalProgressDetails();
 
-    Rdb_TableDetails *GetTableDetails(int paraVersion);
+    Rdb_TableDetails* GetTableDetails(int paraVersion);
     void DestroyTableDetails();
 
 private:
-    uint8_t *ResizeBuff(size_t size);
+    uint8_t* ResizeBuff(size_t size);
 
     TableDetails tableDetails_;
     size_t size_ = 0;
-    uint8_t *buffer_ = nullptr;
+    uint8_t* buffer_ = nullptr;
 };
 
 void RelationalProgressDetails::DestroyTableDetails()
@@ -529,7 +527,7 @@ void RelationalProgressDetails::DestroyTableDetails()
     details_ = nullptr;
 }
 
-RelationalProgressDetails::RelationalProgressDetails(const ProgressDetail &detail)
+RelationalProgressDetails::RelationalProgressDetails(const ProgressDetail& detail)
 {
     version = DISTRIBUTED_PROGRESS_DETAIL_VERSION;
     schedule = detail.progress;
@@ -546,23 +544,23 @@ RelationalProgressDetails::~RelationalProgressDetails()
     buffer_ = nullptr;
 }
 
-Rdb_TableDetails *RelationalProgressDetails::GetTableDetails(int paraVersion)
+Rdb_TableDetails* RelationalProgressDetails::GetTableDetails(int paraVersion)
 {
     switch (paraVersion) {
         case TABLE_DETAIL_V0: {
             auto length = sizeof(TableDetailsV0) * (tableLength + 1);
-            auto *detailsV0 = (TableDetailsV0 *)ResizeBuff(length);
+            auto* detailsV0 = (TableDetailsV0*)ResizeBuff(length);
             (void)memset_s(detailsV0, length, 0, length);
             int index = 0;
-            for (const auto &pair : tableDetails_) {
+            for (const auto& pair : tableDetails_) {
                 detailsV0[index].table = pair.first.c_str();
-                detailsV0[index].upload = StatisticV0{
+                detailsV0[index].upload = StatisticV0 {
                     .total = (int)pair.second.upload.total,
                     .successful = (int)pair.second.upload.success,
                     .failed = (int)pair.second.upload.failed,
                     .remained = (int)pair.second.upload.untreated,
                 };
-                detailsV0[index].download = StatisticV0{
+                detailsV0[index].download = StatisticV0 {
                     .total = (int)pair.second.download.total,
                     .successful = (int)pair.second.download.success,
                     .failed = (int)pair.second.download.failed,
@@ -570,14 +568,14 @@ Rdb_TableDetails *RelationalProgressDetails::GetTableDetails(int paraVersion)
                 };
                 index++;
             }
-            return reinterpret_cast<Rdb_TableDetails *>(reinterpret_cast<uint8_t *>(detailsV0));
+            return reinterpret_cast<Rdb_TableDetails*>(reinterpret_cast<uint8_t*>(detailsV0));
         }
         default:
             return nullptr;
     }
 }
 
-uint8_t *RelationalProgressDetails::ResizeBuff(size_t size)
+uint8_t* RelationalProgressDetails::ResizeBuff(size_t size)
 {
     if (size_ >= size) {
         return buffer_;
@@ -585,20 +583,20 @@ uint8_t *RelationalProgressDetails::ResizeBuff(size_t size)
     if (buffer_ != nullptr) {
         free(buffer_);
     }
-    buffer_ = (uint8_t *)malloc(size);
+    buffer_ = (uint8_t*)malloc(size);
     return buffer_;
 }
 } // namespace
 
-static std::pair<int, RelationalProgressDetails *> GetDetails(Rdb_ProgressDetails *progress)
+static std::pair<int, RelationalProgressDetails*> GetDetails(Rdb_ProgressDetails* progress)
 {
     if (progress->version != DISTRIBUTED_PROGRESS_DETAIL_VERSION) {
         return { -1, nullptr };
     }
-    return { 0, (RelationalProgressDetails *)progress };
+    return { 0, (RelationalProgressDetails*)progress };
 }
 
-Rdb_TableDetails *OH_Rdb_GetTableDetails(Rdb_ProgressDetails *progress, int32_t version)
+Rdb_TableDetails* OH_Rdb_GetTableDetails(Rdb_ProgressDetails* progress, int32_t version)
 {
     auto [errCode, details] = GetDetails(progress);
     if (errCode == -1 || details == nullptr) {
@@ -607,15 +605,15 @@ Rdb_TableDetails *OH_Rdb_GetTableDetails(Rdb_ProgressDetails *progress, int32_t 
     return details->GetTableDetails(version);
 }
 
-int OH_Rdb_CloudSync(OH_Rdb_Store *store, Rdb_SyncMode mode, const char *tables[], uint32_t count,
-                     const Rdb_ProgressObserver *observer)
+int OH_Rdb_CloudSync(
+    OH_Rdb_Store* store, Rdb_SyncMode mode, const char* tables[], uint32_t count, const Rdb_ProgressObserver* observer)
 {
     auto rdbStore = GetRelationalStore(store);
     if (rdbStore == nullptr || mode < RDB_SYNC_MODE_TIME_FIRST || mode > RDB_SYNC_MODE_CLOUD_FIRST ||
         observer == nullptr || observer->callback == nullptr || (count > 0 && tables == nullptr)) {
         return OH_Rdb_ErrCode::RDB_E_INVALID_ARGS;
     }
-    SyncOption syncOption{ .mode = NDKUtils::TransformMode(mode), .isBlock = false };
+    SyncOption syncOption { .mode = NDKUtils::TransformMode(mode), .isBlock = false };
     std::vector<std::string> tableNames;
     for (uint32_t i = 0; i < count; ++i) {
         if (tables[i] == nullptr) {
@@ -624,7 +622,7 @@ int OH_Rdb_CloudSync(OH_Rdb_Store *store, Rdb_SyncMode mode, const char *tables[
         tableNames.emplace_back(tables[i]);
     }
 
-    auto progressCallback = [cxt = (*observer).context, cb = (*observer).callback](Details &&details) {
+    auto progressCallback = [cxt = (*observer).context, cb = (*observer).callback](Details&& details) {
         if (details.size() > 1) {
             LOG_ERROR("Not support edge to edge detail notify.");
             return;
@@ -633,7 +631,7 @@ int OH_Rdb_CloudSync(OH_Rdb_Store *store, Rdb_SyncMode mode, const char *tables[
             LOG_ERROR("No device or cloud synced.");
             return;
         }
-        for (auto &[device, detail] : details) {
+        for (auto& [device, detail] : details) {
             RelationalProgressDetails cloudDetail(detail);
             cb(cxt, &cloudDetail);
             break;
@@ -642,7 +640,7 @@ int OH_Rdb_CloudSync(OH_Rdb_Store *store, Rdb_SyncMode mode, const char *tables[
     return ConvertorErrorCode::NativeToNdk(rdbStore->GetStore()->Sync(syncOption, tableNames, progressCallback));
 }
 
-int OH_Rdb_SubscribeAutoSyncProgress(OH_Rdb_Store *store, const Rdb_ProgressObserver *callback)
+int OH_Rdb_SubscribeAutoSyncProgress(OH_Rdb_Store* store, const Rdb_ProgressObserver* callback)
 {
     auto rdbStore = GetRelationalStore(store);
     if (rdbStore == nullptr || callback == nullptr) {
@@ -651,7 +649,7 @@ int OH_Rdb_SubscribeAutoSyncProgress(OH_Rdb_Store *store, const Rdb_ProgressObse
     return ConvertorErrorCode::NativeToNdk(rdbStore->SubscribeAutoSyncProgress(callback));
 }
 
-int OH_Rdb_UnsubscribeAutoSyncProgress(OH_Rdb_Store *store, const Rdb_ProgressObserver *callback)
+int OH_Rdb_UnsubscribeAutoSyncProgress(OH_Rdb_Store* store, const Rdb_ProgressObserver* callback)
 {
     auto rdbStore = GetRelationalStore(store);
     if (rdbStore == nullptr) {
@@ -660,7 +658,7 @@ int OH_Rdb_UnsubscribeAutoSyncProgress(OH_Rdb_Store *store, const Rdb_ProgressOb
     return ConvertorErrorCode::NativeToNdk(rdbStore->UnsubscribeAutoSyncProgress(callback));
 }
 
-int OH_Rdb_LockRow(OH_Rdb_Store *store, OH_Predicates *predicates)
+int OH_Rdb_LockRow(OH_Rdb_Store* store, OH_Predicates* predicates)
 {
     auto rdbStore = GetRelationalStore(store);
     auto predicate = RelationalPredicate::GetSelf(predicates);
@@ -670,7 +668,7 @@ int OH_Rdb_LockRow(OH_Rdb_Store *store, OH_Predicates *predicates)
     return ConvertorErrorCode::NativeToNdk(rdbStore->GetStore()->ModifyLockStatus(predicate->Get(), true));
 }
 
-int OH_Rdb_UnlockRow(OH_Rdb_Store *store, OH_Predicates *predicates)
+int OH_Rdb_UnlockRow(OH_Rdb_Store* store, OH_Predicates* predicates)
 {
     auto rdbStore = GetRelationalStore(store);
     auto predicate = RelationalPredicate::GetSelf(predicates);
@@ -680,8 +678,8 @@ int OH_Rdb_UnlockRow(OH_Rdb_Store *store, OH_Predicates *predicates)
     return ConvertorErrorCode::NativeToNdk(rdbStore->GetStore()->ModifyLockStatus(predicate->Get(), false));
 }
 
-OH_Cursor *OH_Rdb_QueryLockedRow(
-    OH_Rdb_Store *store, OH_Predicates *predicates, const char *const *columnNames, int length)
+OH_Cursor* OH_Rdb_QueryLockedRow(
+    OH_Rdb_Store* store, OH_Predicates* predicates, const char* const* columnNames, int length)
 {
     auto rdbStore = GetRelationalStore(store);
     auto predicate = RelationalPredicate::GetSelf(predicates);
@@ -710,11 +708,9 @@ OH_Cursor *OH_Rdb_QueryLockedRow(
     return new OHOS::RdbNdk::RelationalCursor(std::move(resultSet));
 }
 
-NDKDetailProgressObserver::NDKDetailProgressObserver(const Rdb_ProgressObserver *callback):callback_(callback)
-{
-}
+NDKDetailProgressObserver::NDKDetailProgressObserver(const Rdb_ProgressObserver* callback) : callback_(callback) {}
 
-void NDKDetailProgressObserver::ProgressNotification(const Details &details)
+void NDKDetailProgressObserver::ProgressNotification(const Details& details)
 {
     if (callback_ == nullptr || details.empty()) {
         return;
@@ -724,18 +720,18 @@ void NDKDetailProgressObserver::ProgressNotification(const Details &details)
     progressDetails.DestroyTableDetails();
 }
 
-bool NDKDetailProgressObserver::operator==(const Rdb_ProgressObserver *callback)
+bool NDKDetailProgressObserver::operator==(const Rdb_ProgressObserver* callback)
 {
     return callback == callback_;
 }
 
-NDKStoreObserver::NDKStoreObserver(const Rdb_DataObserver *observer, int mode) : mode_(mode), observer_(observer) {}
+NDKStoreObserver::NDKStoreObserver(const Rdb_DataObserver* observer, int mode) : mode_(mode), observer_(observer) {}
 
-void NDKStoreObserver::OnChange(const std::vector<std::string> &devices)
+void NDKStoreObserver::OnChange(const std::vector<std::string>& devices)
 {
     if (mode_ == Rdb_SubscribeType::RDB_SUBSCRIBE_TYPE_CLOUD) {
         auto count = devices.size();
-        std::unique_ptr<const char *[]> deviceIds = std::make_unique<const char *[]>(count);
+        std::unique_ptr<const char*[]> deviceIds = std::make_unique<const char*[]>(count);
         for (uint32_t i = 0; i < count; ++i) {
             deviceIds[i] = devices[i].c_str();
         }
@@ -743,7 +739,7 @@ void NDKStoreObserver::OnChange(const std::vector<std::string> &devices)
     }
 }
 
-size_t NDKStoreObserver::GetKeyInfoSize(RdbStoreObserver::ChangeInfo &&changeInfo)
+size_t NDKStoreObserver::GetKeyInfoSize(RdbStoreObserver::ChangeInfo&& changeInfo)
 {
     size_t size = 0;
     for (auto it = changeInfo.begin(); it != changeInfo.end(); ++it) {
@@ -754,7 +750,7 @@ size_t NDKStoreObserver::GetKeyInfoSize(RdbStoreObserver::ChangeInfo &&changeInf
     return size;
 }
 
-int32_t NDKStoreObserver::GetKeyDataType(std::vector<RdbStoreObserver::PrimaryKey> &primaryKey)
+int32_t NDKStoreObserver::GetKeyDataType(std::vector<RdbStoreObserver::PrimaryKey>& primaryKey)
 {
     if (primaryKey.size() == 0) {
         return OH_ColumnType::TYPE_NULL;
@@ -768,8 +764,8 @@ int32_t NDKStoreObserver::GetKeyDataType(std::vector<RdbStoreObserver::PrimaryKe
     return OH_ColumnType::TYPE_NULL;
 }
 
-void NDKStoreObserver::OnChange(const Origin &origin, const RdbStoreObserver::PrimaryFields &fields,
-                                RdbStoreObserver::ChangeInfo &&changeInfo)
+void NDKStoreObserver::OnChange(
+    const Origin& origin, const RdbStoreObserver::PrimaryFields& fields, RdbStoreObserver::ChangeInfo&& changeInfo)
 {
     uint32_t count = changeInfo.size();
     if (count == 0) {
@@ -779,17 +775,17 @@ void NDKStoreObserver::OnChange(const Origin &origin, const RdbStoreObserver::Pr
 
     if (mode_ == Rdb_SubscribeType::RDB_SUBSCRIBE_TYPE_CLOUD_DETAILS ||
         mode_ == Rdb_SubscribeType::RDB_SUBSCRIBE_TYPE_LOCAL_DETAILS) {
-        size_t size = count * (sizeof(Rdb_ChangeInfo *) + sizeof(Rdb_ChangeInfo)) +
-            GetKeyInfoSize(std::forward<RdbStoreObserver::ChangeInfo &&>(changeInfo));
+        size_t size = count * (sizeof(Rdb_ChangeInfo*) + sizeof(Rdb_ChangeInfo)) +
+                      GetKeyInfoSize(std::forward<RdbStoreObserver::ChangeInfo&&>(changeInfo));
         std::unique_ptr<uint8_t[]> buffer = std::make_unique<uint8_t[]>(size);
-        Rdb_ChangeInfo **infos = (Rdb_ChangeInfo **)(buffer.get());
+        Rdb_ChangeInfo** infos = (Rdb_ChangeInfo**)(buffer.get());
         if (infos == nullptr) {
             LOG_ERROR("Failed to allocate memory for Rdb_ChangeInfo.");
             return;
         }
 
-        Rdb_ChangeInfo *details = (Rdb_ChangeInfo *)(infos + count);
-        Rdb_KeyInfo::Rdb_KeyData *data = (Rdb_KeyInfo::Rdb_KeyData *)(details + count);
+        Rdb_ChangeInfo* details = (Rdb_ChangeInfo*)(infos + count);
+        Rdb_KeyInfo::Rdb_KeyData* data = (Rdb_KeyInfo::Rdb_KeyData*)(details + count);
 
         int index = 0;
         for (auto it = changeInfo.begin(); it != changeInfo.end(); ++it) {
@@ -805,11 +801,11 @@ void NDKStoreObserver::OnChange(const Origin &origin, const RdbStoreObserver::Pr
             infos[index]->deleted.type = GetKeyDataType(it->second[RdbStoreObserver::CHG_TYPE_DELETE]);
             ConvertKeyInfoData(data, it->second[RdbStoreObserver::CHG_TYPE_INSERT]);
             infos[index]->inserted.data = data;
-            ConvertKeyInfoData(data+infos[index]->inserted.count, it->second[RdbStoreObserver::CHG_TYPE_UPDATE]);
-            infos[index]->updated.data = data+infos[index]->inserted.count;
-            ConvertKeyInfoData(data+infos[index]->inserted.count+infos[index]->updated.count,
+            ConvertKeyInfoData(data + infos[index]->inserted.count, it->second[RdbStoreObserver::CHG_TYPE_UPDATE]);
+            infos[index]->updated.data = data + infos[index]->inserted.count;
+            ConvertKeyInfoData(data + infos[index]->inserted.count + infos[index]->updated.count,
                 it->second[RdbStoreObserver::CHG_TYPE_DELETE]);
-            infos[index]->deleted.data = data+infos[index]->inserted.count+infos[index]->updated.count;
+            infos[index]->deleted.data = data + infos[index]->inserted.count + infos[index]->updated.count;
             index++;
         }
 
@@ -822,8 +818,8 @@ void NDKStoreObserver::OnChange()
     RdbStoreObserver::OnChange();
 }
 
-void NDKStoreObserver::ConvertKeyInfoData(Rdb_KeyInfo::Rdb_KeyData *keyInfoData,
-    std::vector<RdbStoreObserver::PrimaryKey> &primaryKey)
+void NDKStoreObserver::ConvertKeyInfoData(
+    Rdb_KeyInfo::Rdb_KeyData* keyInfoData, std::vector<RdbStoreObserver::PrimaryKey>& primaryKey)
 {
     if (keyInfoData == nullptr || primaryKey.empty()) {
         LOG_WARN("no data, keyInfoData is nullptr:%{public}d", keyInfoData == nullptr);
@@ -831,7 +827,7 @@ void NDKStoreObserver::ConvertKeyInfoData(Rdb_KeyInfo::Rdb_KeyData *keyInfoData,
     }
 
     for (size_t i = 0; i < primaryKey.size(); ++i) {
-        const auto &key = primaryKey[i];
+        const auto& key = primaryKey[i];
         if (auto val = std::get_if<double>(&key)) {
             keyInfoData[i].real = *val;
         } else if (auto val = std::get_if<int64_t>(&key)) {
@@ -845,7 +841,7 @@ void NDKStoreObserver::ConvertKeyInfoData(Rdb_KeyInfo::Rdb_KeyData *keyInfoData,
     }
 }
 
-bool NDKStoreObserver::operator==(const Rdb_DataObserver *other)
+bool NDKStoreObserver::operator==(const Rdb_DataObserver* other)
 {
     if (other == nullptr) {
         return false;

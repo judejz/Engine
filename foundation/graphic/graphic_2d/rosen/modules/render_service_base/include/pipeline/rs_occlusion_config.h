@@ -28,13 +28,9 @@ public:
     bool IsStartingWindow(std::string win);
     bool IsAlphaWindow(std::string win);
     bool IsDividerBar(std::string win);
+
 private:
-    std::vector<std::string> alphaWins_ = {
-        "StatusBar",
-        "NavigationBar",
-        "DropdownPanel",
-        "SUBWINDOW",
-        "freeze0"};
+    std::vector<std::string> alphaWins_ = { "StatusBar", "NavigationBar", "DropdownPanel", "SUBWINDOW", "freeze0" };
     std::string leashWin_ = "leashWindow";
     std::string startWin_ = "startingWindow";
     std::string dividerBar_ = "divider_bar";

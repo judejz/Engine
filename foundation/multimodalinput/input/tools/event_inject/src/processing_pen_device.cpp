@@ -25,8 +25,8 @@ constexpr int32_t EV_ABS_Z_DEFAULT_VALUE { 450 };
 constexpr int32_t EV_ABS_MISC_DEFAULT_VALUE { 2114 };
 } // namespace
 
-int32_t ProcessingPenDevice::TransformJsonDataToInputData(const DeviceItem& penEventArrays,
-    InputEventArray& inputEventArray)
+int32_t ProcessingPenDevice::TransformJsonDataToInputData(
+    const DeviceItem& penEventArrays, InputEventArray& inputEventArray)
 {
     CALL_DEBUG_ENTER;
     if (penEventArrays.events.empty()) {
@@ -47,11 +47,11 @@ int32_t ProcessingPenDevice::TransformJsonDataToInputData(const DeviceItem& penE
     return RET_OK;
 }
 
-void ProcessingPenDevice::TransformPenEventToInputEvent(const std::vector<PenEvent>& penEventArray,
-                                                        InputEventArray& inputEventArray)
+void ProcessingPenDevice::TransformPenEventToInputEvent(
+    const std::vector<PenEvent>& penEventArray, InputEventArray& inputEventArray)
 {
     SetPenApproachPadEvent(penEventArray[0], inputEventArray);
-    for (const auto &item : penEventArray) {
+    for (const auto& item : penEventArray) {
         SetPenSlidePadEvent(item, inputEventArray);
     }
     uint64_t lastEventIndex = penEventArray.size() - 1;
@@ -137,8 +137,8 @@ void ProcessingPenDevice::SetPenLeavePadEvent(const PenEvent& penEvent, InputEve
     SetSynReport(inputEventArray);
 }
 
-int32_t ProcessingPenDevice::AnalysisPenPadEvent(const std::vector<DeviceEvent>& inputData,
-    std::vector<PenEvent>& penEventArray)
+int32_t ProcessingPenDevice::AnalysisPenPadEvent(
+    const std::vector<DeviceEvent>& inputData, std::vector<PenEvent>& penEventArray)
 {
     if (inputData.empty()) {
         return RET_ERR;

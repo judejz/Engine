@@ -47,7 +47,7 @@ int32_t DemuxerCapiMock::UnselectTrackByID(uint32_t trackIndex)
 }
 
 int32_t DemuxerCapiMock::ReadSample(uint32_t trackIndex, std::shared_ptr<AVMemoryMock> sample,
-    AVCodecBufferInfo *bufferInfo, uint32_t &flag, bool checkBufferInfo)
+    AVCodecBufferInfo* bufferInfo, uint32_t& flag, bool checkBufferInfo)
 {
     auto mem = std::static_pointer_cast<AVMemoryCapiMock>(sample);
     if (mem == nullptr) {
@@ -55,7 +55,7 @@ int32_t DemuxerCapiMock::ReadSample(uint32_t trackIndex, std::shared_ptr<AVMemor
         return AV_ERR_UNKNOWN;
     }
     int32_t cap = OH_AVMemory_GetSize(mem->GetAVMemory());
-    OH_AVBuffer *avBuffer = OH_AVBuffer_Create(cap);
+    OH_AVBuffer* avBuffer = OH_AVBuffer_Create(cap);
     if (avBuffer == nullptr) {
         printf("OH_AVBuffer is nullptr\n");
         return AV_ERR_UNKNOWN;
@@ -75,7 +75,7 @@ int32_t DemuxerCapiMock::ReadSample(uint32_t trackIndex, std::shared_ptr<AVMemor
         bufferInfo->offset = bufferAttr.offset;
         flag = bufferAttr.flags;
         if (checkBufferInfo) {
-            OH_AVFormat *format = OH_AVBuffer_GetParameter(avBuffer);
+            OH_AVFormat* format = OH_AVBuffer_GetParameter(avBuffer);
             if (format == nullptr) {
                 printf("OH_AVBuffer format is nullptr\n");
             } else {
@@ -118,16 +118,16 @@ int32_t DemuxerCapiMock::GetMediaKeySystemInfo()
     return AV_ERR_OK;
 }
 
-int32_t DemuxerCapiMock::GetIndexByRelativePresentationTimeUs(const uint32_t trackIndex,
-    const uint64_t relativePresentationTimeUs, uint32_t &index)
+int32_t DemuxerCapiMock::GetIndexByRelativePresentationTimeUs(
+    const uint32_t trackIndex, const uint64_t relativePresentationTimeUs, uint32_t& index)
 {
     return AV_ERR_OK;
 }
 
-int32_t DemuxerCapiMock::GetRelativePresentationTimeUsByIndex(const uint32_t trackIndex,
-    const uint32_t index, uint64_t &relativePresentationTimeUs)
+int32_t DemuxerCapiMock::GetRelativePresentationTimeUsByIndex(
+    const uint32_t trackIndex, const uint32_t index, uint64_t& relativePresentationTimeUs)
 {
     return AV_ERR_OK;
 }
-}
-}
+} // namespace MediaAVCodec
+} // namespace OHOS

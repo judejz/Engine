@@ -106,7 +106,7 @@ typedef struct OH_Cursor {
      * @see OH_Cursor.
      * @since 10
      */
-    int (*getColumnCount)(OH_Cursor *cursor, int *count);
+    int (*getColumnCount)(OH_Cursor* cursor, int* count);
 
     /**
      * @brief Function pointer. Obtains data type of the given column's value.
@@ -118,7 +118,7 @@ typedef struct OH_Cursor {
      * @see OH_Cursor, OH_ColumnType.
      * @since 10
      */
-    int (*getColumnType)(OH_Cursor *cursor, int32_t columnIndex, OH_ColumnType *columnType);
+    int (*getColumnType)(OH_Cursor* cursor, int32_t columnIndex, OH_ColumnType* columnType);
 
     /**
      * @brief Function pointer. Obtains the zero-based index for the given column name.
@@ -131,7 +131,7 @@ typedef struct OH_Cursor {
      * @see OH_Cursor.
      * @since 10
      */
-    int (*getColumnIndex)(OH_Cursor *cursor, const char *name, int *columnIndex);
+    int (*getColumnIndex)(OH_Cursor* cursor, const char* name, int* columnIndex);
 
     /**
      * @brief Function pointer. Obtains the column name at the given column index.
@@ -145,7 +145,7 @@ typedef struct OH_Cursor {
      * @see OH_Cursor.
      * @since 10
      */
-    int (*getColumnName)(OH_Cursor *cursor, int32_t columnIndex, char *name, int length);
+    int (*getColumnName)(OH_Cursor* cursor, int32_t columnIndex, char* name, int length);
 
     /**
      * @brief Function pointer. Obtains the numbers of rows in the result set.
@@ -157,7 +157,7 @@ typedef struct OH_Cursor {
      * @see OH_Cursor.
      * @since 10
      */
-    int (*getRowCount)(OH_Cursor *cursor, int *count);
+    int (*getRowCount)(OH_Cursor* cursor, int* count);
 
     /**
      * @brief Function pointer. Move the cursor to the next row.
@@ -167,7 +167,7 @@ typedef struct OH_Cursor {
      * @see OH_Cursor.
      * @since 10
      */
-    int (*goToNextRow)(OH_Cursor *cursor);
+    int (*goToNextRow)(OH_Cursor* cursor);
 
     /**
      * @brief Function pointer. Obtains the size of blob or text.
@@ -180,7 +180,7 @@ typedef struct OH_Cursor {
      * @see OH_Cursor.
      * @since 10
      */
-    int (*getSize)(OH_Cursor *cursor, int32_t columnIndex, size_t *size);
+    int (*getSize)(OH_Cursor* cursor, int32_t columnIndex, size_t* size);
 
     /**
      * @brief Function pointer. Obtains the value of the requested column as a string.
@@ -194,7 +194,7 @@ typedef struct OH_Cursor {
      * @see OH_Cursor.
      * @since 10
      */
-    int (*getText)(OH_Cursor *cursor, int32_t columnIndex, char *value, int length);
+    int (*getText)(OH_Cursor* cursor, int32_t columnIndex, char* value, int length);
 
     /**
      * @brief Function pointer. Obtains the value of the requested column as a int64_t.
@@ -207,7 +207,7 @@ typedef struct OH_Cursor {
      * @see OH_Cursor.
      * @since 10
      */
-    int (*getInt64)(OH_Cursor *cursor, int32_t columnIndex, int64_t *value);
+    int (*getInt64)(OH_Cursor* cursor, int32_t columnIndex, int64_t* value);
 
     /**
      * @brief Function pointer. Obtains the value of the requested column as a double.
@@ -220,7 +220,7 @@ typedef struct OH_Cursor {
      * @see OH_Cursor.
      * @since 10
      */
-    int (*getReal)(OH_Cursor *cursor, int32_t columnIndex, double *value);
+    int (*getReal)(OH_Cursor* cursor, int32_t columnIndex, double* value);
 
     /**
      * @brief Function pointer. Obtains the value of the requested column as a byte array.
@@ -234,7 +234,7 @@ typedef struct OH_Cursor {
      * @see OH_Cursor.
      * @since 10
      */
-    int (*getBlob)(OH_Cursor *cursor, int32_t columnIndex, unsigned char *value, int length);
+    int (*getBlob)(OH_Cursor* cursor, int32_t columnIndex, unsigned char* value, int length);
 
     /**
      * @brief Function pointer. Obtains Whether the value of the requested column is null.
@@ -247,7 +247,7 @@ typedef struct OH_Cursor {
      * @see OH_Cursor.
      * @since 10
      */
-    int (*isNull)(OH_Cursor *cursor, int32_t columnIndex, bool *isNull);
+    int (*isNull)(OH_Cursor* cursor, int32_t columnIndex, bool* isNull);
 
     /**
      * @brief Function pointer. Destroy the result set, releasing all of its resources and making it completely invalid.
@@ -257,7 +257,7 @@ typedef struct OH_Cursor {
      * @see OH_Cursor.
      * @since 10
      */
-    int (*destroy)(OH_Cursor *cursor);
+    int (*destroy)(OH_Cursor* cursor);
 
     /**
      * @brief Function pointer. Obtains the value of the requested column as an {@link Data_Asset} instance.
@@ -270,7 +270,7 @@ typedef struct OH_Cursor {
      * @see OH_Cursor.
      * @since 11
      */
-    int (*getAsset)(OH_Cursor *cursor, int32_t columnIndex, Data_Asset *value);
+    int (*getAsset)(OH_Cursor* cursor, int32_t columnIndex, Data_Asset* value);
 
     /**
      * @brief Function pointer. Obtains the value of the requested column as an {@link Data_Asset} instance.
@@ -284,7 +284,7 @@ typedef struct OH_Cursor {
      * @see OH_Cursor.
      * @since 11
      */
-    int (*getAssets)(OH_Cursor *cursor, int32_t columnIndex, Data_Asset **value, uint32_t *length);
+    int (*getAssets)(OH_Cursor* cursor, int32_t columnIndex, Data_Asset** value, uint32_t* length);
 
     /**
      * @brief Function pointer. Obtains the count of the {@Data_Asset} in the given column.
@@ -296,7 +296,7 @@ typedef struct OH_Cursor {
      * @see OH_Cursor.
      * @since 11
      */
-    int (*getAssetsCount)(OH_Cursor *cursor, int32_t columnIndex, uint32_t *count);
+    int (*getAssetsCount)(OH_Cursor* cursor, int32_t columnIndex, uint32_t* count);
 } OH_Cursor;
 
 #ifdef __cplusplus

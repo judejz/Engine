@@ -21,7 +21,7 @@
 
 constexpr OHOS::HiviewDFX::HiLogLabel LogLabel(const char* tag = "PostProcessing")
 {
-    auto label = OHOS::HiviewDFX::HiLogLabel{LOG_CORE, LOG_DOMAIN_FRAMEWORK, tag};
+    auto label = OHOS::HiviewDFX::HiLogLabel { LOG_CORE, LOG_DOMAIN_FRAMEWORK, tag };
     return label;
 }
 

@@ -27,7 +27,7 @@ namespace NetManagerStandard {
 namespace {
 using namespace testing::ext;
 constexpr uint32_t TEST_DELAY_TIME = 1;
-constexpr const char *TEST_VALUE = "TEST_VALUE";
+constexpr const char* TEST_VALUE = "TEST_VALUE";
 constexpr int32_t TEST_TASK_ID = 10054;
 } // namespace
 

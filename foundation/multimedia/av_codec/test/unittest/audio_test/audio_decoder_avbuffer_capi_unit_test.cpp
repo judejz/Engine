@@ -53,7 +53,7 @@ constexpr uint32_t ABNORMAL_AAC_TYPE = 999999;
 constexpr int32_t DEFAULT_SAMPLE_FORMAT = AudioSampleFormat::SAMPLE_S16LE;
 constexpr int32_t ABNORMAL_SAMPLE_FORMAT = AudioSampleFormat::INVALID_WIDTH;
 constexpr int32_t FLAC_S24_SAMPLE_FORMAT = AudioSampleFormat::SAMPLE_S24LE;
-constexpr int64_t BITS_RATE[7] = {199000, 261000, 60000, 320000};
+constexpr int64_t BITS_RATE[7] = { 199000, 261000, 60000, 320000 };
 constexpr uint32_t AMRWB_SAMPLE_RATE = 16000;
 constexpr uint32_t AMRNB_SAMPLE_RATE = 8000;
 constexpr uint32_t ONE_CHANNEL_COUNT = 1;
@@ -108,11 +108,11 @@ public:
     std::condition_variable startCond_;
     std::queue<uint32_t> inQueue_;
     std::queue<uint32_t> outQueue_;
-    std::queue<OH_AVBuffer *> inBufferQueue_;
-    std::queue<OH_AVBuffer *> outBufferQueue_;
+    std::queue<OH_AVBuffer*> inBufferQueue_;
+    std::queue<OH_AVBuffer*> outBufferQueue_;
 };
 
-static void OnError(OH_AVCodec *codec, int32_t errorCode, void *userData)
+static void OnError(OH_AVCodec* codec, int32_t errorCode, void* userData)
 {
     (void)codec;
     (void)errorCode;
@@ -120,7 +120,7 @@ static void OnError(OH_AVCodec *codec, int32_t errorCode, void *userData)
     cout << "Error received, errorCode:" << errorCode << endl;
 }
 
-static void OnOutputFormatChanged(OH_AVCodec *codec, OH_AVFormat *format, void *userData)
+static void OnOutputFormatChanged(OH_AVCodec* codec, OH_AVFormat* format, void* userData)
 {
     (void)codec;
     (void)format;
@@ -128,20 +128,20 @@ static void OnOutputFormatChanged(OH_AVCodec *codec, OH_AVFormat *format, void *
     cout << "OnOutputFormatChanged received" << endl;
 }
 
-static void OnInputBufferAvailable(OH_AVCodec *codec, uint32_t index, OH_AVBuffer *data, void *userData)
+static void OnInputBufferAvailable(OH_AVCodec* codec, uint32_t index, OH_AVBuffer* data, void* userData)
 {
     (void)codec;
-    AudioCodecBufferSignal *signal = static_cast<AudioCodecBufferSignal *>(userData);
+    AudioCodecBufferSignal* signal = static_cast<AudioCodecBufferSignal*>(userData);
     unique_lock<mutex> lock(signal->inMutex_);
     signal->inQueue_.push(index);
     signal->inBufferQueue_.push(data);
     signal->inCond_.notify_all();
 }
 
-static void OnOutputBufferAvailable(OH_AVCodec *codec, uint32_t index, OH_AVBuffer *data, void *userData)
+static void OnOutputBufferAvailable(OH_AVCodec* codec, uint32_t index, OH_AVBuffer* data, void* userData)
 {
     (void)codec;
-    AudioCodecBufferSignal *signal = static_cast<AudioCodecBufferSignal *>(userData);
+    AudioCodecBufferSignal* signal = static_cast<AudioCodecBufferSignal*>(userData);
     unique_lock<mutex> lock(signal->outMutex_);
     signal->outQueue_.push(index);
     signal->outBufferQueue_.push(data);
@@ -154,7 +154,7 @@ public:
     static void TearDownTestCase(void);
     void SetUp();
     void TearDown();
-    bool ReadBuffer(OH_AVBuffer *buffer, uint32_t index);
+    bool ReadBuffer(OH_AVBuffer* buffer, uint32_t index);
     int32_t InitFile(AudioBufferFormatType audioType);
     void InputFunc();
     void OutputFunc();
@@ -171,9 +171,9 @@ protected:
     std::unique_ptr<std::thread> inputLoop_;
     std::unique_ptr<std::thread> outputLoop_;
     struct OH_AVCodecCallback cb_;
-    AudioCodecBufferSignal *signal_ = nullptr;
-    OH_AVCodec *audioDec_ = nullptr;
-    OH_AVFormat *format_ = nullptr;
+    AudioCodecBufferSignal* signal_ = nullptr;
+    OH_AVCodec* audioDec_ = nullptr;
+    OH_AVFormat* format_ = nullptr;
     bool isFirstFrame_ = true;
     uint32_t frameCount_ = 0;
     std::ifstream inputFile_;
@@ -226,11 +226,11 @@ void AudioDecoderBufferCapiUnitTest::HandleInputEOS(const uint32_t index)
     signal_->inQueue_.pop();
 }
 
-bool AudioDecoderBufferCapiUnitTest::ReadBuffer(OH_AVBuffer *buffer, uint32_t index)
+bool AudioDecoderBufferCapiUnitTest::ReadBuffer(OH_AVBuffer* buffer, uint32_t index)
 {
     int64_t size;
     int64_t pts;
-    inputFile_.read(reinterpret_cast<char *>(&size), sizeof(size));
+    inputFile_.read(reinterpret_cast<char*>(&size), sizeof(size));
     if (inputFile_.eof() || inputFile_.gcount() == 0 || size == 0) {
         buffer->buffer_->memory_->SetSize(1);
         buffer->buffer_->flag_ = AVCODEC_BUFFER_FLAGS_EOS;
@@ -244,13 +244,13 @@ bool AudioDecoderBufferCapiUnitTest::ReadBuffer(OH_AVBuffer *buffer, uint32_t in
         return false;
     }
 
-    inputFile_.read(reinterpret_cast<char *>(&buffer->buffer_->pts_), sizeof(buffer->buffer_->pts_));
+    inputFile_.read(reinterpret_cast<char*>(&buffer->buffer_->pts_), sizeof(buffer->buffer_->pts_));
     if (inputFile_.gcount() != sizeof(pts)) {
         cout << "Fatal: read size fail" << endl;
         return false;
     }
 
-    inputFile_.read((char *)OH_AVBuffer_GetAddr(buffer), size);
+    inputFile_.read((char*)OH_AVBuffer_GetAddr(buffer), size);
     buffer->buffer_->memory_->SetSize(size);
     if (inputFile_.gcount() != size) {
         cout << "Fatal: read buffer fail" << endl;
@@ -316,13 +316,13 @@ void AudioDecoderBufferCapiUnitTest::OutputFunc()
         }
 
         uint32_t index = signal_->outQueue_.front();
-        OH_AVBuffer *data = signal_->outBufferQueue_.front();
+        OH_AVBuffer* data = signal_->outBufferQueue_.front();
 
         if (data == nullptr) {
             cout << "OutputFunc OH_AVBuffer is nullptr" << endl;
             continue;
         }
-        pcmOutputFile_.write(reinterpret_cast<char *>(OH_AVBuffer_GetAddr(data)), data->buffer_->memory_->GetSize());
+        pcmOutputFile_.write(reinterpret_cast<char*>(OH_AVBuffer_GetAddr(data)), data->buffer_->memory_->GetSize());
 
         if (data != nullptr &&
             (data->buffer_->flag_ == AVCODEC_BUFFER_FLAGS_EOS || data->buffer_->memory_->GetSize() == 0)) {
@@ -434,7 +434,7 @@ int32_t AudioDecoderBufferCapiUnitTest::InitFile(AudioBufferFormatType audioType
         cout << "Fatal: audio format type not support" << endl;
         return OH_AVErrCode::AV_ERR_UNKNOWN;
     }
-    
+
     if (!inputFile_.is_open()) {
         cout << "Fatal: open input file failed" << endl;
         return OH_AVErrCode::AV_ERR_UNKNOWN;
@@ -481,7 +481,7 @@ int32_t AudioDecoderBufferCapiUnitTest::CreateCodecFunc(AudioBufferFormatType au
         cout << "Fatal: create signal fail" << endl;
         return OH_AVErrCode::AV_ERR_UNKNOWN;
     }
-    cb_ = {&OnError, &OnOutputFormatChanged, &OnInputBufferAvailable, &OnOutputBufferAvailable};
+    cb_ = { &OnError, &OnOutputFormatChanged, &OnInputBufferAvailable, &OnOutputBufferAvailable };
     int32_t ret = OH_AudioCodec_RegisterCallback(audioDec_, cb_, signal_);
     if (ret != OH_AVErrCode::AV_ERR_OK) {
         cout << "Fatal: SetCallback fail" << endl;
@@ -502,30 +502,27 @@ int32_t AudioDecoderBufferCapiUnitTest::Configure(AudioBufferFormatType audioTyp
     int32_t sampleRate = DEFAULT_SAMPLE_RATE;
     if (audioType == AudioBufferFormatType::TYPE_AAC) {
         OH_AVFormat_SetIntValue(format_, MediaDescriptionKey::MD_KEY_AAC_IS_ADTS.data(), DEFAULT_AAC_TYPE);
-        OH_AVFormat_SetIntValue(format_, MediaDescriptionKey::MD_KEY_AUDIO_SAMPLE_FORMAT.data(),
-                                DEFAULT_SAMPLE_FORMAT);
+        OH_AVFormat_SetIntValue(format_, MediaDescriptionKey::MD_KEY_AUDIO_SAMPLE_FORMAT.data(), DEFAULT_SAMPLE_FORMAT);
     } else if (audioType == AudioBufferFormatType::TYPE_AMRNB || audioType == AudioBufferFormatType::TYPE_G711MU ||
-        audioType == AudioBufferFormatType::TYPE_OPUS || audioType == AudioBufferFormatType::TYPE_APE) {
+               audioType == AudioBufferFormatType::TYPE_OPUS || audioType == AudioBufferFormatType::TYPE_APE) {
         channelCount = 1;
         sampleRate = AMRNB_SAMPLE_RATE;
     } else if (audioType == AudioBufferFormatType::TYPE_AMRWB) {
         channelCount = 1;
         sampleRate = AMRWB_SAMPLE_RATE;
-        OH_AVFormat_SetIntValue(format_, MediaDescriptionKey::MD_KEY_AUDIO_SAMPLE_FORMAT.data(),
-                                DEFAULT_SAMPLE_FORMAT);
+        OH_AVFormat_SetIntValue(format_, MediaDescriptionKey::MD_KEY_AUDIO_SAMPLE_FORMAT.data(), DEFAULT_SAMPLE_FORMAT);
     }
     OH_AVFormat_SetIntValue(format_, MediaDescriptionKey::MD_KEY_CHANNEL_COUNT.data(), channelCount);
     OH_AVFormat_SetIntValue(format_, MediaDescriptionKey::MD_KEY_SAMPLE_RATE.data(), sampleRate);
     OH_AVFormat_SetLongValue(format_, MediaDescriptionKey::MD_KEY_BITRATE.data(), BITS_RATE[(uint32_t)audioType]);
     if (audioType == AudioBufferFormatType::TYPE_VORBIS) {
-        OH_AVFormat_SetIntValue(format_, MediaDescriptionKey::MD_KEY_AUDIO_SAMPLE_FORMAT.data(),
-                                DEFAULT_SAMPLE_FORMAT);
+        OH_AVFormat_SetIntValue(format_, MediaDescriptionKey::MD_KEY_AUDIO_SAMPLE_FORMAT.data(), DEFAULT_SAMPLE_FORMAT);
         int64_t extradataSize;
         if (!inputFile_.is_open()) {
             cout << "Fatal: file is not open" << endl;
             return OH_AVErrCode::AV_ERR_UNKNOWN;
         }
-        inputFile_.read(reinterpret_cast<char *>(&extradataSize), sizeof(int64_t));
+        inputFile_.read(reinterpret_cast<char*>(&extradataSize), sizeof(int64_t));
         if (inputFile_.gcount() != sizeof(int64_t) || extradataSize < 0) {
             cout << "Fatal: read extradataSize bytes error" << endl;
             return OH_AVErrCode::AV_ERR_UNKNOWN;
@@ -536,8 +533,8 @@ int32_t AudioDecoderBufferCapiUnitTest::Configure(AudioBufferFormatType audioTyp
             cout << "Fatal: read extradata bytes error" << endl;
             return OH_AVErrCode::AV_ERR_UNKNOWN;
         }
-        OH_AVFormat_SetBuffer(format_, MediaDescriptionKey::MD_KEY_CODEC_CONFIG.data(), (uint8_t *)buffer,
-                              extradataSize);
+        OH_AVFormat_SetBuffer(
+            format_, MediaDescriptionKey::MD_KEY_CODEC_CONFIG.data(), (uint8_t*)buffer, extradataSize);
     }
     return OH_AudioCodec_Configure(audioDec_, format_);
 }
@@ -582,8 +579,8 @@ HWTEST_F(AudioDecoderBufferCapiUnitTest, audioDecoder_Mp3_Configure_02, TestSize
 
     OH_AVFormat_SetIntValue(format_, MediaDescriptionKey::MD_KEY_AUDIO_SAMPLE_FORMAT.data(), DEFAULT_SAMPLE_FORMAT);
     OH_AVFormat_SetIntValue(format_, MediaDescriptionKey::MD_KEY_SAMPLE_RATE.data(), DEFAULT_SAMPLE_RATE);
-    OH_AVFormat_SetLongValue(format_, MediaDescriptionKey::MD_KEY_BITRATE.data(),
-        BITS_RATE[(uint32_t)AudioBufferFormatType::TYPE_MP3]);
+    OH_AVFormat_SetLongValue(
+        format_, MediaDescriptionKey::MD_KEY_BITRATE.data(), BITS_RATE[(uint32_t)AudioBufferFormatType::TYPE_MP3]);
     EXPECT_NE(OH_AVErrCode::AV_ERR_OK, OH_AudioCodec_Configure(audioDec_, format_)); // missing channel count
 
     EXPECT_EQ(OH_AVErrCode::AV_ERR_OK, OH_AudioCodec_Reset(audioDec_));
@@ -609,8 +606,8 @@ HWTEST_F(AudioDecoderBufferCapiUnitTest, audioDecoder_Mp3_Configure_03, TestSize
 
     OH_AVFormat_SetIntValue(format_, MediaDescriptionKey::MD_KEY_AUDIO_SAMPLE_FORMAT.data(), DEFAULT_SAMPLE_FORMAT);
     OH_AVFormat_SetIntValue(format_, MediaDescriptionKey::MD_KEY_CHANNEL_COUNT.data(), DEFAULT_CHANNEL_COUNT);
-    OH_AVFormat_SetLongValue(format_, MediaDescriptionKey::MD_KEY_BITRATE.data(),
-        BITS_RATE[(uint32_t)AudioBufferFormatType::TYPE_MP3]);
+    OH_AVFormat_SetLongValue(
+        format_, MediaDescriptionKey::MD_KEY_BITRATE.data(), BITS_RATE[(uint32_t)AudioBufferFormatType::TYPE_MP3]);
     EXPECT_NE(OH_AVErrCode::AV_ERR_OK, OH_AudioCodec_Configure(audioDec_, format_)); // missing sample rate
 
     EXPECT_EQ(OH_AVErrCode::AV_ERR_OK, OH_AudioCodec_Reset(audioDec_));
@@ -632,12 +629,12 @@ HWTEST_F(AudioDecoderBufferCapiUnitTest, audioDecoder_Mp3_Configure_04, TestSize
 
     OH_AVFormat_SetIntValue(format_, MediaDescriptionKey::MD_KEY_AUDIO_SAMPLE_FORMAT.data(), DEFAULT_SAMPLE_FORMAT);
     OH_AVFormat_SetIntValue(format_, MediaDescriptionKey::MD_KEY_CHANNEL_COUNT.data(), DEFAULT_CHANNEL_COUNT);
-    OH_AVFormat_SetLongValue(format_, MediaDescriptionKey::MD_KEY_BITRATE.data(),
-        BITS_RATE[(uint32_t)AudioBufferFormatType::TYPE_MP3]);
+    OH_AVFormat_SetLongValue(
+        format_, MediaDescriptionKey::MD_KEY_BITRATE.data(), BITS_RATE[(uint32_t)AudioBufferFormatType::TYPE_MP3]);
     OH_AVFormat_SetIntValue(format_, MediaDescriptionKey::MD_KEY_SAMPLE_RATE.data(), DEFAULT_SAMPLE_RATE);
     OH_AVFormat_SetLongValue(format_, MediaDescriptionKey::MD_KEY_CHANNEL_LAYOUT.data(), CHANNEL_LAYOUT);
     EXPECT_EQ(OH_AVErrCode::AV_ERR_OK, OH_AudioCodec_Configure(audioDec_, format_)); // normal channel layout
-    
+
     EXPECT_EQ(OH_AVErrCode::AV_ERR_OK, OH_AudioCodec_Reset(audioDec_));
     OH_AVFormat_SetLongValue(format_, MediaDescriptionKey::MD_KEY_CHANNEL_LAYOUT.data(), ABNORMAL_CHANNEL_LAYOUT);
     ASSERT_NE(OH_AVErrCode::AV_ERR_OK, OH_AudioCodec_Configure(audioDec_, format_)); // abnormal channel layout
@@ -861,8 +858,8 @@ HWTEST_F(AudioDecoderBufferCapiUnitTest, audioDecoder_Flac_Configure_02, TestSiz
     EXPECT_NE(nullptr, format_);
     OH_AVFormat_SetIntValue(format_, MediaDescriptionKey::MD_KEY_CHANNEL_COUNT.data(), ABNORMAL_MIN_CHANNEL_COUNT);
     OH_AVFormat_SetIntValue(format_, MediaDescriptionKey::MD_KEY_SAMPLE_RATE.data(), DEFAULT_SAMPLE_RATE);
-    OH_AVFormat_SetLongValue(format_, MediaDescriptionKey::MD_KEY_BITRATE.data(),
-                             BITS_RATE[(uint32_t)AudioBufferFormatType::TYPE_FLAC]);
+    OH_AVFormat_SetLongValue(
+        format_, MediaDescriptionKey::MD_KEY_BITRATE.data(), BITS_RATE[(uint32_t)AudioBufferFormatType::TYPE_FLAC]);
     ASSERT_NE(OH_AVErrCode::AV_ERR_OK, OH_AudioCodec_Configure(audioDec_, format_));
     Release();
 }
@@ -874,8 +871,8 @@ HWTEST_F(AudioDecoderBufferCapiUnitTest, audioDecoder_Flac_Configure_03, TestSiz
     EXPECT_NE(nullptr, format_);
     OH_AVFormat_SetIntValue(format_, MediaDescriptionKey::MD_KEY_CHANNEL_COUNT.data(), ABNORMAL_MAX_CHANNEL_COUNT);
     OH_AVFormat_SetIntValue(format_, MediaDescriptionKey::MD_KEY_SAMPLE_RATE.data(), DEFAULT_SAMPLE_RATE);
-    OH_AVFormat_SetLongValue(format_, MediaDescriptionKey::MD_KEY_BITRATE.data(),
-                             BITS_RATE[(uint32_t)AudioBufferFormatType::TYPE_FLAC]);
+    OH_AVFormat_SetLongValue(
+        format_, MediaDescriptionKey::MD_KEY_BITRATE.data(), BITS_RATE[(uint32_t)AudioBufferFormatType::TYPE_FLAC]);
     ASSERT_NE(OH_AVErrCode::AV_ERR_OK, OH_AudioCodec_Configure(audioDec_, format_));
     Release();
 }
@@ -887,8 +884,8 @@ HWTEST_F(AudioDecoderBufferCapiUnitTest, audioDecoder_Flac_Configure_04, TestSiz
     EXPECT_NE(nullptr, format_);
     OH_AVFormat_SetIntValue(format_, MediaDescriptionKey::MD_KEY_CHANNEL_COUNT.data(), DEFAULT_CHANNEL_COUNT);
     OH_AVFormat_SetIntValue(format_, MediaDescriptionKey::MD_KEY_SAMPLE_RATE.data(), ABNORMAL_SAMPLE_RATE);
-    OH_AVFormat_SetLongValue(format_, MediaDescriptionKey::MD_KEY_BITRATE.data(),
-                             BITS_RATE[(uint32_t)AudioBufferFormatType::TYPE_FLAC]);
+    OH_AVFormat_SetLongValue(
+        format_, MediaDescriptionKey::MD_KEY_BITRATE.data(), BITS_RATE[(uint32_t)AudioBufferFormatType::TYPE_FLAC]);
     ASSERT_NE(OH_AVErrCode::AV_ERR_OK, OH_AudioCodec_Configure(audioDec_, format_));
     Release();
 }
@@ -900,8 +897,8 @@ HWTEST_F(AudioDecoderBufferCapiUnitTest, audioDecoder_Flac_Configure_05, TestSiz
     EXPECT_NE(nullptr, format_);
     OH_AVFormat_SetIntValue(format_, MediaDescriptionKey::MD_KEY_CHANNEL_COUNT.data(), DEFAULT_CHANNEL_COUNT);
     OH_AVFormat_SetIntValue(format_, MediaDescriptionKey::MD_KEY_SAMPLE_RATE.data(), FLAC_192K_SAMPLE_RATE);
-    OH_AVFormat_SetLongValue(format_, MediaDescriptionKey::MD_KEY_BITRATE.data(),
-                             BITS_RATE[(uint32_t)AudioBufferFormatType::TYPE_FLAC]);
+    OH_AVFormat_SetLongValue(
+        format_, MediaDescriptionKey::MD_KEY_BITRATE.data(), BITS_RATE[(uint32_t)AudioBufferFormatType::TYPE_FLAC]);
     EXPECT_EQ(OH_AVErrCode::AV_ERR_OK, OH_AudioCodec_Configure(audioDec_, format_));
     Release();
 }
@@ -913,8 +910,8 @@ HWTEST_F(AudioDecoderBufferCapiUnitTest, audioDecoder_Flac_Configure_06, TestSiz
     EXPECT_NE(nullptr, format_);
     OH_AVFormat_SetIntValue(format_, MediaDescriptionKey::MD_KEY_CHANNEL_COUNT.data(), DEFAULT_CHANNEL_COUNT);
     OH_AVFormat_SetIntValue(format_, MediaDescriptionKey::MD_KEY_SAMPLE_RATE.data(), DEFAULT_SAMPLE_RATE);
-    OH_AVFormat_SetLongValue(format_, MediaDescriptionKey::MD_KEY_BITRATE.data(),
-                             BITS_RATE[(uint32_t)AudioBufferFormatType::TYPE_FLAC]);
+    OH_AVFormat_SetLongValue(
+        format_, MediaDescriptionKey::MD_KEY_BITRATE.data(), BITS_RATE[(uint32_t)AudioBufferFormatType::TYPE_FLAC]);
     OH_AVFormat_SetIntValue(format_, MediaDescriptionKey::MD_KEY_AUDIO_SAMPLE_FORMAT.data(), DEFAULT_SAMPLE_FORMAT);
     EXPECT_EQ(OH_AVErrCode::AV_ERR_OK, OH_AudioCodec_Configure(audioDec_, format_));
     Release();
@@ -927,8 +924,8 @@ HWTEST_F(AudioDecoderBufferCapiUnitTest, audioDecoder_Flac_Configure_07, TestSiz
     EXPECT_NE(nullptr, format_);
     OH_AVFormat_SetIntValue(format_, MediaDescriptionKey::MD_KEY_CHANNEL_COUNT.data(), DEFAULT_CHANNEL_COUNT);
     OH_AVFormat_SetIntValue(format_, MediaDescriptionKey::MD_KEY_SAMPLE_RATE.data(), DEFAULT_SAMPLE_RATE);
-    OH_AVFormat_SetLongValue(format_, MediaDescriptionKey::MD_KEY_BITRATE.data(),
-                             BITS_RATE[(uint32_t)AudioBufferFormatType::TYPE_FLAC]);
+    OH_AVFormat_SetLongValue(
+        format_, MediaDescriptionKey::MD_KEY_BITRATE.data(), BITS_RATE[(uint32_t)AudioBufferFormatType::TYPE_FLAC]);
     OH_AVFormat_SetIntValue(format_, MediaDescriptionKey::MD_KEY_AUDIO_SAMPLE_FORMAT.data(), FLAC_S24_SAMPLE_FORMAT);
     EXPECT_EQ(OH_AVErrCode::AV_ERR_OK, OH_AudioCodec_Configure(audioDec_, format_));
     Release();
@@ -941,8 +938,8 @@ HWTEST_F(AudioDecoderBufferCapiUnitTest, audioDecoder_Flac_Configure_08, TestSiz
     EXPECT_NE(nullptr, format_);
     OH_AVFormat_SetIntValue(format_, MediaDescriptionKey::MD_KEY_CHANNEL_COUNT.data(), DEFAULT_CHANNEL_COUNT);
     OH_AVFormat_SetIntValue(format_, MediaDescriptionKey::MD_KEY_SAMPLE_RATE.data(), DEFAULT_SAMPLE_RATE);
-    OH_AVFormat_SetLongValue(format_, MediaDescriptionKey::MD_KEY_BITRATE.data(),
-                             BITS_RATE[(uint32_t)AudioBufferFormatType::TYPE_FLAC]);
+    OH_AVFormat_SetLongValue(
+        format_, MediaDescriptionKey::MD_KEY_BITRATE.data(), BITS_RATE[(uint32_t)AudioBufferFormatType::TYPE_FLAC]);
     OH_AVFormat_SetIntValue(format_, MediaDescriptionKey::MD_KEY_AUDIO_SAMPLE_FORMAT.data(), DEFAULT_SAMPLE_FORMAT);
     OH_AVFormat_SetLongValue(format_, MediaDescriptionKey::MD_KEY_CHANNEL_LAYOUT.data(), CHANNEL_LAYOUT);
     EXPECT_EQ(OH_AVErrCode::AV_ERR_OK, OH_AudioCodec_Configure(audioDec_, format_)); // normal channel layout
@@ -1150,8 +1147,8 @@ HWTEST_F(AudioDecoderBufferCapiUnitTest, audioDecoder_Flac_192k_01, TestSize.Lev
     EXPECT_NE(nullptr, format_);
     OH_AVFormat_SetIntValue(format_, MediaDescriptionKey::MD_KEY_CHANNEL_COUNT.data(), DEFAULT_CHANNEL_COUNT);
     OH_AVFormat_SetIntValue(format_, MediaDescriptionKey::MD_KEY_SAMPLE_RATE.data(), FLAC_192K_SAMPLE_RATE);
-    OH_AVFormat_SetLongValue(format_, MediaDescriptionKey::MD_KEY_BITRATE.data(),
-                             BITS_RATE[(uint32_t)AudioBufferFormatType::TYPE_FLAC]);
+    OH_AVFormat_SetLongValue(
+        format_, MediaDescriptionKey::MD_KEY_BITRATE.data(), BITS_RATE[(uint32_t)AudioBufferFormatType::TYPE_FLAC]);
     EXPECT_EQ(OH_AVErrCode::AV_ERR_OK, OH_AudioCodec_Configure(audioDec_, format_));
     EXPECT_EQ(OH_AVErrCode::AV_ERR_OK, Start());
     {
@@ -1192,8 +1189,8 @@ HWTEST_F(AudioDecoderBufferCapiUnitTest, audioDecoder_Aac_Configure_02, TestSize
     OH_AVFormat_SetIntValue(format_, MediaDescriptionKey::MD_KEY_AUDIO_SAMPLE_FORMAT.data(), DEFAULT_SAMPLE_FORMAT);
     OH_AVFormat_SetIntValue(format_, MediaDescriptionKey::MD_KEY_CHANNEL_COUNT.data(), DEFAULT_CHANNEL_COUNT);
     OH_AVFormat_SetIntValue(format_, MediaDescriptionKey::MD_KEY_SAMPLE_RATE.data(), DEFAULT_SAMPLE_RATE);
-    OH_AVFormat_SetLongValue(format_, MediaDescriptionKey::MD_KEY_BITRATE.data(),
-        BITS_RATE[(uint32_t)AudioBufferFormatType::TYPE_AAC]);
+    OH_AVFormat_SetLongValue(
+        format_, MediaDescriptionKey::MD_KEY_BITRATE.data(), BITS_RATE[(uint32_t)AudioBufferFormatType::TYPE_AAC]);
     OH_AVFormat_SetIntValue(format_, MediaDescriptionKey::MD_KEY_AAC_IS_ADTS.data(), ABNORMAL_AAC_TYPE);
     EXPECT_NE(OH_AVErrCode::AV_ERR_OK, OH_AudioCodec_Configure(audioDec_, format_)); // abnormal aac type
 
@@ -1213,8 +1210,8 @@ HWTEST_F(AudioDecoderBufferCapiUnitTest, audioDecoder_Aac_Configure_03, TestSize
     OH_AVFormat_SetIntValue(format_, MediaDescriptionKey::MD_KEY_AUDIO_SAMPLE_FORMAT.data(), DEFAULT_SAMPLE_FORMAT);
     OH_AVFormat_SetIntValue(format_, MediaDescriptionKey::MD_KEY_AAC_IS_ADTS.data(), DEFAULT_AAC_TYPE);
     OH_AVFormat_SetIntValue(format_, MediaDescriptionKey::MD_KEY_SAMPLE_RATE.data(), DEFAULT_SAMPLE_RATE);
-    OH_AVFormat_SetLongValue(format_, MediaDescriptionKey::MD_KEY_BITRATE.data(),
-        BITS_RATE[(uint32_t)AudioBufferFormatType::TYPE_AAC]);
+    OH_AVFormat_SetLongValue(
+        format_, MediaDescriptionKey::MD_KEY_BITRATE.data(), BITS_RATE[(uint32_t)AudioBufferFormatType::TYPE_AAC]);
     EXPECT_NE(OH_AVErrCode::AV_ERR_OK, OH_AudioCodec_Configure(audioDec_, format_)); // missing channel count
 
     EXPECT_EQ(OH_AVErrCode::AV_ERR_OK, OH_AudioCodec_Reset(audioDec_));
@@ -1241,8 +1238,8 @@ HWTEST_F(AudioDecoderBufferCapiUnitTest, audioDecoder_Aac_Configure_04, TestSize
     OH_AVFormat_SetIntValue(format_, MediaDescriptionKey::MD_KEY_AUDIO_SAMPLE_FORMAT.data(), DEFAULT_SAMPLE_FORMAT);
     OH_AVFormat_SetIntValue(format_, MediaDescriptionKey::MD_KEY_AAC_IS_ADTS.data(), DEFAULT_AAC_TYPE);
     OH_AVFormat_SetIntValue(format_, MediaDescriptionKey::MD_KEY_CHANNEL_COUNT.data(), DEFAULT_CHANNEL_COUNT);
-    OH_AVFormat_SetLongValue(format_, MediaDescriptionKey::MD_KEY_BITRATE.data(),
-        BITS_RATE[(uint32_t)AudioBufferFormatType::TYPE_AAC]);
+    OH_AVFormat_SetLongValue(
+        format_, MediaDescriptionKey::MD_KEY_BITRATE.data(), BITS_RATE[(uint32_t)AudioBufferFormatType::TYPE_AAC]);
     EXPECT_NE(OH_AVErrCode::AV_ERR_OK, OH_AudioCodec_Configure(audioDec_, format_)); // missing sample rate
 
     EXPECT_EQ(OH_AVErrCode::AV_ERR_OK, OH_AudioCodec_Reset(audioDec_));
@@ -1265,8 +1262,8 @@ HWTEST_F(AudioDecoderBufferCapiUnitTest, audioDecoder_Aac_Configure_05, TestSize
     OH_AVFormat_SetIntValue(format_, MediaDescriptionKey::MD_KEY_AAC_IS_ADTS.data(), DEFAULT_AAC_TYPE);
     OH_AVFormat_SetIntValue(format_, MediaDescriptionKey::MD_KEY_CHANNEL_COUNT.data(), DEFAULT_CHANNEL_COUNT);
     OH_AVFormat_SetIntValue(format_, MediaDescriptionKey::MD_KEY_SAMPLE_RATE.data(), DEFAULT_SAMPLE_RATE);
-    OH_AVFormat_SetLongValue(format_, MediaDescriptionKey::MD_KEY_BITRATE.data(),
-        BITS_RATE[(uint32_t)AudioBufferFormatType::TYPE_AAC]);
+    OH_AVFormat_SetLongValue(
+        format_, MediaDescriptionKey::MD_KEY_BITRATE.data(), BITS_RATE[(uint32_t)AudioBufferFormatType::TYPE_AAC]);
     OH_AVFormat_SetIntValue(format_, MediaDescriptionKey::MD_KEY_AUDIO_SAMPLE_FORMAT.data(), ABNORMAL_SAMPLE_FORMAT);
     EXPECT_EQ(OH_AVErrCode::AV_ERR_OK, OH_AudioCodec_Configure(audioDec_, format_)); // default change to s16le
 
@@ -1497,8 +1494,8 @@ HWTEST_F(AudioDecoderBufferCapiUnitTest, audioDecoder_Vorbis_Configure_02, TestS
 
     OH_AVFormat_SetIntValue(format_, MediaDescriptionKey::MD_KEY_AUDIO_SAMPLE_FORMAT.data(), DEFAULT_SAMPLE_FORMAT);
     OH_AVFormat_SetIntValue(format_, MediaDescriptionKey::MD_KEY_SAMPLE_RATE.data(), DEFAULT_SAMPLE_RATE);
-    OH_AVFormat_SetLongValue(format_, MediaDescriptionKey::MD_KEY_BITRATE.data(),
-        BITS_RATE[(uint32_t)AudioBufferFormatType::TYPE_VORBIS]);
+    OH_AVFormat_SetLongValue(
+        format_, MediaDescriptionKey::MD_KEY_BITRATE.data(), BITS_RATE[(uint32_t)AudioBufferFormatType::TYPE_VORBIS]);
     EXPECT_NE(OH_AVErrCode::AV_ERR_OK, OH_AudioCodec_Configure(audioDec_, format_)); // missing channel count
 
     EXPECT_EQ(OH_AVErrCode::AV_ERR_OK, OH_AudioCodec_Reset(audioDec_));
@@ -1513,13 +1510,12 @@ HWTEST_F(AudioDecoderBufferCapiUnitTest, audioDecoder_Vorbis_Configure_02, TestS
     OH_AVFormat_SetIntValue(format_, MediaDescriptionKey::MD_KEY_CHANNEL_COUNT.data(), DEFAULT_CHANNEL_COUNT);
     int64_t extradataSize;
     EXPECT_EQ(true, inputFile_.is_open());
-    inputFile_.read(reinterpret_cast<char *>(&extradataSize), sizeof(int64_t));
+    inputFile_.read(reinterpret_cast<char*>(&extradataSize), sizeof(int64_t));
     EXPECT_EQ(false, inputFile_.gcount() != sizeof(int64_t) || extradataSize < 0);
     char buffer[extradataSize];
     inputFile_.read(buffer, extradataSize);
     EXPECT_EQ(false, inputFile_.gcount() != extradataSize);
-    OH_AVFormat_SetBuffer(format_, MediaDescriptionKey::MD_KEY_CODEC_CONFIG.data(), (uint8_t *)buffer,
-                            extradataSize);
+    OH_AVFormat_SetBuffer(format_, MediaDescriptionKey::MD_KEY_CODEC_CONFIG.data(), (uint8_t*)buffer, extradataSize);
     EXPECT_EQ(OH_AVErrCode::AV_ERR_OK, OH_AudioCodec_Configure(audioDec_, format_)); // normal channel count
 
     Release();
@@ -1534,8 +1530,8 @@ HWTEST_F(AudioDecoderBufferCapiUnitTest, audioDecoder_Vorbis_Configure_03, TestS
 
     OH_AVFormat_SetIntValue(format_, MediaDescriptionKey::MD_KEY_AUDIO_SAMPLE_FORMAT.data(), DEFAULT_SAMPLE_FORMAT);
     OH_AVFormat_SetIntValue(format_, MediaDescriptionKey::MD_KEY_CHANNEL_COUNT.data(), DEFAULT_CHANNEL_COUNT);
-    OH_AVFormat_SetLongValue(format_, MediaDescriptionKey::MD_KEY_BITRATE.data(),
-        BITS_RATE[(uint32_t)AudioBufferFormatType::TYPE_VORBIS]);
+    OH_AVFormat_SetLongValue(
+        format_, MediaDescriptionKey::MD_KEY_BITRATE.data(), BITS_RATE[(uint32_t)AudioBufferFormatType::TYPE_VORBIS]);
     EXPECT_NE(OH_AVErrCode::AV_ERR_OK, OH_AudioCodec_Configure(audioDec_, format_)); // missing sample rate
 
     EXPECT_EQ(OH_AVErrCode::AV_ERR_OK, OH_AudioCodec_Reset(audioDec_));
@@ -1546,13 +1542,12 @@ HWTEST_F(AudioDecoderBufferCapiUnitTest, audioDecoder_Vorbis_Configure_03, TestS
     OH_AVFormat_SetIntValue(format_, MediaDescriptionKey::MD_KEY_SAMPLE_RATE.data(), DEFAULT_SAMPLE_RATE);
     int64_t extradataSize;
     EXPECT_EQ(true, inputFile_.is_open());
-    inputFile_.read(reinterpret_cast<char *>(&extradataSize), sizeof(int64_t));
+    inputFile_.read(reinterpret_cast<char*>(&extradataSize), sizeof(int64_t));
     EXPECT_EQ(false, inputFile_.gcount() != sizeof(int64_t) || extradataSize < 0);
     char buffer[extradataSize];
     inputFile_.read(buffer, extradataSize);
     EXPECT_EQ(false, inputFile_.gcount() != extradataSize);
-    OH_AVFormat_SetBuffer(format_, MediaDescriptionKey::MD_KEY_CODEC_CONFIG.data(), (uint8_t *)buffer,
-                            extradataSize);
+    OH_AVFormat_SetBuffer(format_, MediaDescriptionKey::MD_KEY_CODEC_CONFIG.data(), (uint8_t*)buffer, extradataSize);
     EXPECT_EQ(OH_AVErrCode::AV_ERR_OK, OH_AudioCodec_Configure(audioDec_, format_)); // normal sample rate
 
     Release();
@@ -1567,8 +1562,8 @@ HWTEST_F(AudioDecoderBufferCapiUnitTest, audioDecoder_Vorbis_Configure_04, TestS
 
     OH_AVFormat_SetIntValue(format_, MediaDescriptionKey::MD_KEY_CHANNEL_COUNT.data(), DEFAULT_CHANNEL_COUNT);
     OH_AVFormat_SetIntValue(format_, MediaDescriptionKey::MD_KEY_SAMPLE_RATE.data(), DEFAULT_SAMPLE_RATE);
-    OH_AVFormat_SetLongValue(format_, MediaDescriptionKey::MD_KEY_BITRATE.data(),
-        BITS_RATE[(uint32_t)AudioBufferFormatType::TYPE_VORBIS]);
+    OH_AVFormat_SetLongValue(
+        format_, MediaDescriptionKey::MD_KEY_BITRATE.data(), BITS_RATE[(uint32_t)AudioBufferFormatType::TYPE_VORBIS]);
     OH_AVFormat_SetIntValue(format_, MediaDescriptionKey::MD_KEY_AUDIO_SAMPLE_FORMAT.data(), ABNORMAL_SAMPLE_FORMAT);
     EXPECT_NE(OH_AVErrCode::AV_ERR_OK, OH_AudioCodec_Configure(audioDec_, format_)); // abnormal sample format
 
@@ -1576,13 +1571,12 @@ HWTEST_F(AudioDecoderBufferCapiUnitTest, audioDecoder_Vorbis_Configure_04, TestS
     OH_AVFormat_SetIntValue(format_, MediaDescriptionKey::MD_KEY_AUDIO_SAMPLE_FORMAT.data(), DEFAULT_SAMPLE_FORMAT);
     int64_t extradataSize;
     EXPECT_EQ(true, inputFile_.is_open());
-    inputFile_.read(reinterpret_cast<char *>(&extradataSize), sizeof(int64_t));
+    inputFile_.read(reinterpret_cast<char*>(&extradataSize), sizeof(int64_t));
     EXPECT_EQ(false, inputFile_.gcount() != sizeof(int64_t) || extradataSize < 0);
     char buffer[extradataSize];
     inputFile_.read(buffer, extradataSize);
     EXPECT_EQ(false, inputFile_.gcount() != extradataSize);
-    OH_AVFormat_SetBuffer(format_, MediaDescriptionKey::MD_KEY_CODEC_CONFIG.data(), (uint8_t *)buffer,
-                            extradataSize);
+    OH_AVFormat_SetBuffer(format_, MediaDescriptionKey::MD_KEY_CODEC_CONFIG.data(), (uint8_t*)buffer, extradataSize);
     EXPECT_EQ(OH_AVErrCode::AV_ERR_OK, OH_AudioCodec_Configure(audioDec_, format_)); // normal sample format
 
     Release();
@@ -2755,12 +2749,11 @@ HWTEST_F(AudioDecoderBufferCapiUnitTest, audioDecoder_APE_Configure_04, TestSize
     format_ = OH_AVFormat_Create();
     OH_AVFormat_SetIntValue(format_, MediaDescriptionKey::MD_KEY_CHANNEL_COUNT.data(), ONE_CHANNEL_COUNT);
     OH_AVFormat_SetIntValue(format_, MediaDescriptionKey::MD_KEY_SAMPLE_RATE.data(), AMRWB_SAMPLE_RATE);
-    OH_AVFormat_SetIntValue(format_, MediaDescriptionKey::MD_KEY_AUDIO_SAMPLE_FORMAT.data(),
-                                AudioSampleFormat::SAMPLE_U8P);
+    OH_AVFormat_SetIntValue(
+        format_, MediaDescriptionKey::MD_KEY_AUDIO_SAMPLE_FORMAT.data(), AudioSampleFormat::SAMPLE_U8P);
     EXPECT_EQ(OH_AVErrCode::AV_ERR_OK, OH_AudioCodec_Configure(audioDec_, format_));
     Release();
 }
-
 
 HWTEST_F(AudioDecoderBufferCapiUnitTest, audioDecoder_APE_Configure_05, TestSize.Level1)
 {
@@ -2768,8 +2761,8 @@ HWTEST_F(AudioDecoderBufferCapiUnitTest, audioDecoder_APE_Configure_05, TestSize
     format_ = OH_AVFormat_Create();
     OH_AVFormat_SetIntValue(format_, MediaDescriptionKey::MD_KEY_CHANNEL_COUNT.data(), ONE_CHANNEL_COUNT);
     OH_AVFormat_SetIntValue(format_, MediaDescriptionKey::MD_KEY_SAMPLE_RATE.data(), 16000);
-    OH_AVFormat_SetIntValue(format_, MediaDescriptionKey::MD_KEY_AUDIO_SAMPLE_FORMAT.data(),
-                                AudioSampleFormat::SAMPLE_S32LE);
+    OH_AVFormat_SetIntValue(
+        format_, MediaDescriptionKey::MD_KEY_AUDIO_SAMPLE_FORMAT.data(), AudioSampleFormat::SAMPLE_S32LE);
     EXPECT_EQ(OH_AVErrCode::AV_ERR_OK, OH_AudioCodec_Configure(audioDec_, format_));
     Release();
 }
@@ -2797,8 +2790,8 @@ HWTEST_F(AudioDecoderBufferCapiUnitTest, audioDecoder_Ape_SetParameter_02, TestS
     ASSERT_EQ(OH_AVErrCode::AV_ERR_OK, CreateCodecFunc(AudioBufferFormatType::TYPE_APE));
     OH_AVFormat_SetIntValue(format_, MediaDescriptionKey::MD_KEY_CHANNEL_COUNT.data(), 1);
     OH_AVFormat_SetIntValue(format_, MediaDescriptionKey::MD_KEY_SAMPLE_RATE.data(), 0);
-    OH_AVFormat_SetIntValue(format_, MediaDescriptionKey::MD_KEY_AUDIO_SAMPLE_FORMAT.data(),
-                                AudioSampleFormat::SAMPLE_S16LE);
+    OH_AVFormat_SetIntValue(
+        format_, MediaDescriptionKey::MD_KEY_AUDIO_SAMPLE_FORMAT.data(), AudioSampleFormat::SAMPLE_S16LE);
     EXPECT_NE(OH_AVErrCode::AV_ERR_OK, OH_AudioCodec_SetParameter(audioDec_, format_));
     Release();
 }
@@ -2808,8 +2801,8 @@ HWTEST_F(AudioDecoderBufferCapiUnitTest, audioDecoder_Ape_SetParameter_03, TestS
     ASSERT_EQ(OH_AVErrCode::AV_ERR_OK, CreateCodecFunc(AudioBufferFormatType::TYPE_APE));
     OH_AVFormat_SetIntValue(format_, MediaDescriptionKey::MD_KEY_CHANNEL_COUNT.data(), 1);
     OH_AVFormat_SetIntValue(format_, MediaDescriptionKey::MD_KEY_SAMPLE_RATE.data(), AMRWB_SAMPLE_RATE);
-    OH_AVFormat_SetIntValue(format_, MediaDescriptionKey::MD_KEY_AUDIO_SAMPLE_FORMAT.data(),
-                                AudioSampleFormat::SAMPLE_U8);
+    OH_AVFormat_SetIntValue(
+        format_, MediaDescriptionKey::MD_KEY_AUDIO_SAMPLE_FORMAT.data(), AudioSampleFormat::SAMPLE_U8);
     EXPECT_NE(OH_AVErrCode::AV_ERR_OK, OH_AudioCodec_SetParameter(audioDec_, format_));
     Release();
 }
@@ -2819,8 +2812,8 @@ HWTEST_F(AudioDecoderBufferCapiUnitTest, audioDecoder_Ape_SetParameter_04, TestS
     ASSERT_EQ(OH_AVErrCode::AV_ERR_OK, CreateCodecFunc(AudioBufferFormatType::TYPE_APE));
     OH_AVFormat_SetIntValue(format_, MediaDescriptionKey::MD_KEY_CHANNEL_COUNT.data(), 1);
     OH_AVFormat_SetIntValue(format_, MediaDescriptionKey::MD_KEY_SAMPLE_RATE.data(), AMRWB_SAMPLE_RATE);
-    OH_AVFormat_SetIntValue(format_, MediaDescriptionKey::MD_KEY_AUDIO_SAMPLE_FORMAT.data(),
-                                AudioSampleFormat::SAMPLE_S32LE);
+    OH_AVFormat_SetIntValue(
+        format_, MediaDescriptionKey::MD_KEY_AUDIO_SAMPLE_FORMAT.data(), AudioSampleFormat::SAMPLE_S32LE);
     EXPECT_NE(OH_AVErrCode::AV_ERR_OK, OH_AudioCodec_SetParameter(audioDec_, format_));
     Release();
 }
@@ -2904,5 +2897,5 @@ HWTEST_F(AudioDecoderBufferCapiUnitTest, audioDecoder_Aac_SetDecryptionConfig_01
 #endif
 }
 
-}
-}
+} // namespace MediaAVCodec
+} // namespace OHOS

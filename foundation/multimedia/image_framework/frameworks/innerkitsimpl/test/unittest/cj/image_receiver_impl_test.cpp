@@ -72,5 +72,5 @@ HWTEST_F(ImageReceiverImplTest, ImageReceiverImplTest002, TestSize.Level3)
     imageReceiverNull.ReadLatestImage();
     GTEST_LOG_(INFO) << "ImageReceiverImplTest: ImageReceiverImplTest002 end";
 }
-}
-}
+} // namespace Multimedia
+} // namespace OHOS

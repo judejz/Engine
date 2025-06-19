@@ -93,6 +93,7 @@ class SearchBases : public testing::Test {
 public:
     static void SetUpTestSuite();
     static void TearDownTestSuite();
+
 protected:
     std::pair<RefPtr<FrameNode>, RefPtr<LayoutWrapperNode>> CreateColumn();
     PaddingProperty CreatePadding(float left, float top, float right, float bottom);

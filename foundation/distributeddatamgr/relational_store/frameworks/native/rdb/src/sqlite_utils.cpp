@@ -39,13 +39,13 @@ using namespace OHOS::Rdb;
 constexpr int32_t HEAD_SIZE = 3;
 constexpr int32_t END_SIZE = 3;
 constexpr int32_t MIN_SIZE = HEAD_SIZE + END_SIZE + 3;
-constexpr const char *REPLACE_CHAIN = "***";
-constexpr const char *DEFAULT_ANONYMOUS = "******";
+constexpr const char* REPLACE_CHAIN = "***";
+constexpr const char* DEFAULT_ANONYMOUS = "******";
 
 constexpr SqliteUtils::SqlType SqliteUtils::SQL_TYPE_MAP[];
-constexpr const char *SqliteUtils::ON_CONFLICT_CLAUSE[];
+constexpr const char* SqliteUtils::ON_CONFLICT_CLAUSE[];
 
-int SqliteUtils::GetSqlStatementType(const std::string &sql)
+int SqliteUtils::GetSqlStatementType(const std::string& sql)
 {
     /* the sql string length less than 3 can not be any type sql */
     if (sql.length() < 3) {
@@ -54,9 +54,7 @@ int SqliteUtils::GetSqlStatementType(const std::string &sql)
     /* analyze the sql type through first 3 character */
     std::string prefixSql = StrToUpper(sql.substr(0, 3));
     SqlType type = { prefixSql.c_str(), STATEMENT_OTHER };
-    auto comp = [](const SqlType &first, const SqlType &second) {
-        return strcmp(first.sql, second.sql) < 0;
-    };
+    auto comp = [](const SqlType& first, const SqlType& second) { return strcmp(first.sql, second.sql) < 0; };
     auto it = std::lower_bound(SQL_TYPE_MAP, SQL_TYPE_MAP + TYPE_SIZE, type, comp);
     if (it < SQL_TYPE_MAP + TYPE_SIZE && !comp(type, *it)) {
         return it->type;
@@ -70,7 +68,7 @@ std::string SqliteUtils::StrToUpper(std::string s)
     return s;
 }
 
-void SqliteUtils::Replace(std::string &src, const std::string &rep, const std::string &dst)
+void SqliteUtils::Replace(std::string& src, const std::string& rep, const std::string& dst)
 {
     if (src.empty() || rep.empty()) {
         return;
@@ -101,7 +99,7 @@ bool SqliteUtils::IsSpecial(int sqlType)
     return false;
 }
 
-const char *SqliteUtils::GetConflictClause(int conflictResolution)
+const char* SqliteUtils::GetConflictClause(int conflictResolution)
 {
     if (conflictResolution < 0 || conflictResolution >= CONFLICT_CLAUSE_COUNT) {
         return nullptr;
@@ -109,7 +107,7 @@ const char *SqliteUtils::GetConflictClause(int conflictResolution)
     return ON_CONFLICT_CLAUSE[conflictResolution];
 }
 
-bool SqliteUtils::DeleteFile(const std::string &filePath)
+bool SqliteUtils::DeleteFile(const std::string& filePath)
 {
     auto ret = remove(filePath.c_str());
     if (ret != 0) {
@@ -119,18 +117,18 @@ bool SqliteUtils::DeleteFile(const std::string &filePath)
     return true;
 }
 
-bool SqliteUtils::RenameFile(const std::string &srcFile, const std::string &destFile)
+bool SqliteUtils::RenameFile(const std::string& srcFile, const std::string& destFile)
 {
     auto ret = rename(srcFile.c_str(), destFile.c_str());
     if (ret != 0) {
-        LOG_WARN("rename failed errno %{public}d ret %{public}d %{public}s -> %{public}s", errno, ret,
-            destFile.c_str(), srcFile.c_str());
+        LOG_WARN("rename failed errno %{public}d ret %{public}d %{public}s -> %{public}s", errno, ret, destFile.c_str(),
+            srcFile.c_str());
         return false;
     }
     return true;
 }
 
-bool SqliteUtils::CopyFile(const std::string &srcFile, const std::string &destFile)
+bool SqliteUtils::CopyFile(const std::string& srcFile, const std::string& destFile)
 {
     std::ifstream src(srcFile.c_str(), std::ios::binary);
     if (!src.is_open()) {
@@ -149,7 +147,7 @@ bool SqliteUtils::CopyFile(const std::string &srcFile, const std::string &destFi
     return true;
 }
 
-std::string SqliteUtils::Anonymous(const std::string &srcFile)
+std::string SqliteUtils::Anonymous(const std::string& srcFile)
 {
     if (srcFile.length() <= HEAD_SIZE) {
         return DEFAULT_ANONYMOUS;
@@ -162,19 +160,19 @@ std::string SqliteUtils::Anonymous(const std::string &srcFile)
     return (srcFile.substr(0, HEAD_SIZE) + REPLACE_CHAIN + srcFile.substr(srcFile.length() - END_SIZE, END_SIZE));
 }
 
-int SqliteUtils::GetFileSize(const std::string &fileName)
+int SqliteUtils::GetFileSize(const std::string& fileName)
 {
     struct stat fileStat;
     if (fileName.empty() || stat(fileName.c_str(), &fileStat) < 0) {
-        LOG_ERROR("Failed to get file infos, errno: %{public}d, fileName:%{public}s",
-                  errno, Anonymous(fileName).c_str());
+        LOG_ERROR(
+            "Failed to get file infos, errno: %{public}d, fileName:%{public}s", errno, Anonymous(fileName).c_str());
         return 0;
     }
 
     return static_cast<int>(fileStat.st_size);
 }
 
-bool SqliteUtils::IsSlaveDbName(const std::string &fileName)
+bool SqliteUtils::IsSlaveDbName(const std::string& fileName)
 {
     std::string slaveSuffix("_slave.db");
     if (fileName.size() < slaveSuffix.size()) {
@@ -184,8 +182,7 @@ bool SqliteUtils::IsSlaveDbName(const std::string &fileName)
     return (pos != std::string::npos) && (pos == fileName.size() - slaveSuffix.size());
 }
 
-bool SqliteUtils::TryAccessSlaveLock(const std::string &dbPath, bool isDelete, bool needCreate,
-    bool isSlaveFailure)
+bool SqliteUtils::TryAccessSlaveLock(const std::string& dbPath, bool isDelete, bool needCreate, bool isSlaveFailure)
 {
     std::string lockFile = isSlaveFailure ? dbPath + "-slaveFailure" : dbPath + "-syncInterrupt";
     if (isDelete) {

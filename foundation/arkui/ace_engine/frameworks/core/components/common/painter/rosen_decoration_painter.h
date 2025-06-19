@@ -67,17 +67,17 @@ public:
 
     static void PaintShadow(const SkPath& path, const Shadow& shadow, const std::shared_ptr<RSNode>& rsNode);
 
-    static void PaintGrayScale(const SkRRect& outerRRect, SkCanvas* canvas, const Dimension& grayscale,
-        const Color& color);
+    static void PaintGrayScale(
+        const SkRRect& outerRRect, SkCanvas* canvas, const Dimension& grayscale, const Color& color);
 
-    static void PaintBrightness(const SkRRect& outerRRect, SkCanvas* canvas, const Dimension& brightness,
-        const Color& color);
+    static void PaintBrightness(
+        const SkRRect& outerRRect, SkCanvas* canvas, const Dimension& brightness, const Color& color);
 
-    static void PaintContrast(const SkRRect& outerRRect, SkCanvas* canvas, const Dimension& contrast,
-        const Color& color);
+    static void PaintContrast(
+        const SkRRect& outerRRect, SkCanvas* canvas, const Dimension& contrast, const Color& color);
 
-    static void PaintSaturate(const SkRRect& outerRRect, SkCanvas* canvas, const Dimension& saturate,
-        const Color& color);
+    static void PaintSaturate(
+        const SkRRect& outerRRect, SkCanvas* canvas, const Dimension& saturate, const Color& color);
 
     static void PaintSepia(const SkRRect& outerRRect, SkCanvas* canvas, const Dimension& sepia, const Color& color);
 
@@ -92,26 +92,24 @@ public:
     static void PaintBorderImage(RefPtr<OHOS::Ace::Decoration>& decoration, Size& paintSize, const Offset& position,
         SkCanvas* canvas, const sk_sp<SkImage>& image, double dipScale);
 #else
-    static void PaintShadow(const RSPath& path, const Shadow& shadow,
-        RSCanvas* canvas, const RSBrush* brush = nullptr, const RSPen* pen = nullptr);
-    static void PaintShadow(const RSPath& path, const Shadow& shadow,
-        const std::shared_ptr<RSNode>& rsNode);
-    static void PaintGrayScale(const RSRoundRect& outerRRect, RSCanvas* canvas,
-        const Dimension& grayscale, const Color& color);
-    static void PaintBrightness(const RSRoundRect& outerRRect, RSCanvas* canvas,
-        const Dimension& brightness, const Color& color);
-    static void PaintContrast(const RSRoundRect& outerRRect, RSCanvas* canvas,
-        const Dimension& contrast, const Color& color);
-    static void PaintSaturate(const RSRoundRect& outerRRect, RSCanvas* canvas,
-        const Dimension& saturate, const Color& color);
-    static void PaintSepia(const RSRoundRect& outerRRect, RSCanvas* canvas,
-        const Dimension& sepia, const Color& color);
-    static void PaintInvert(const RSRoundRect& outerRRect, RSCanvas* canvas,
-        const Dimension& invert, const Color& color);
-    static void PaintHueRotate(const RSRoundRect& outerRRect, RSCanvas* canvas,
-        const float& hueRotate, const Color& color);
-    void PaintDecoration(const Offset& offset, RSCanvas* canvas, RenderContext& context,
-        const std::shared_ptr<RSImage>& image);
+    static void PaintShadow(const RSPath& path, const Shadow& shadow, RSCanvas* canvas, const RSBrush* brush = nullptr,
+        const RSPen* pen = nullptr);
+    static void PaintShadow(const RSPath& path, const Shadow& shadow, const std::shared_ptr<RSNode>& rsNode);
+    static void PaintGrayScale(
+        const RSRoundRect& outerRRect, RSCanvas* canvas, const Dimension& grayscale, const Color& color);
+    static void PaintBrightness(
+        const RSRoundRect& outerRRect, RSCanvas* canvas, const Dimension& brightness, const Color& color);
+    static void PaintContrast(
+        const RSRoundRect& outerRRect, RSCanvas* canvas, const Dimension& contrast, const Color& color);
+    static void PaintSaturate(
+        const RSRoundRect& outerRRect, RSCanvas* canvas, const Dimension& saturate, const Color& color);
+    static void PaintSepia(const RSRoundRect& outerRRect, RSCanvas* canvas, const Dimension& sepia, const Color& color);
+    static void PaintInvert(
+        const RSRoundRect& outerRRect, RSCanvas* canvas, const Dimension& invert, const Color& color);
+    static void PaintHueRotate(
+        const RSRoundRect& outerRRect, RSCanvas* canvas, const float& hueRotate, const Color& color);
+    void PaintDecoration(
+        const Offset& offset, RSCanvas* canvas, RenderContext& context, const std::shared_ptr<RSImage>& image);
     void PaintDecoration(const Offset& offset, RSCanvas* canvas, RenderContext& context);
     static void PaintBorderImage(RefPtr<OHOS::Ace::Decoration>& decoration, Size& paintSize, const Offset& position,
         RSCanvas* canvas, const std::shared_ptr<RSImage>& image, double dipScale);
@@ -126,11 +124,11 @@ public:
     static void PaintBorder(std::shared_ptr<RSNode>& rsNode, Border& border, double dipScale);
 
 #ifndef USE_ROSEN_DRAWING
-    static void PaintColorBlend(const SkRRect& outerRRect, SkCanvas* canvas, const Color& colorBlend,
-        const Color& color);
+    static void PaintColorBlend(
+        const SkRRect& outerRRect, SkCanvas* canvas, const Color& colorBlend, const Color& color);
 #else
-    static void PaintColorBlend(const RSRoundRect& outerRRect, RSCanvas* canvas,
-        const Color& colorBlend, const Color& color);
+    static void PaintColorBlend(
+        const RSRoundRect& outerRRect, RSCanvas* canvas, const Color& colorBlend, const Color& color);
 #endif
 
     void PaintGradient(RenderContext& context);
@@ -167,8 +165,7 @@ public:
 #ifndef USE_ROSEN_DRAWING
     SkRRect GetBoxRRect(const Offset& offset, const Border& border, double shrinkFactor, bool isRound);
 #else
-    RSRoundRect GetBoxRRect(const Offset& offset, const Border& border,
-        double shrinkFactor, bool isRound);
+    RSRoundRect GetBoxRRect(const Offset& offset, const Border& border, double shrinkFactor, bool isRound);
 #endif
 
     void CheckWidth(const Border& border);
@@ -176,8 +173,8 @@ public:
 #ifndef USE_ROSEN_DRAWING
     static sk_sp<SkShader> CreateGradientShader(const Gradient& gradient, const SkSize& size, double dipScale);
 #else
-    static std::shared_ptr<RSShaderEffect> CreateGradientShader(const Gradient& gradient,
-        const RSSize& size, double dipScale);
+    static std::shared_ptr<RSShaderEffect> CreateGradientShader(
+        const Gradient& gradient, const RSSize& size, double dipScale);
 #endif
 
 protected:
@@ -198,21 +195,16 @@ protected:
     bool CanUseFillStyle(const Border& border, SkPaint& paint);
     bool CanUsePathRRect(const Border& border, SkPaint& paint);
 #else
-    void PaintColorAndImage(const Offset& offset, RSCanvas* canvas,
-        RSBrush& brush, RenderContext& context);
+    void PaintColorAndImage(const Offset& offset, RSCanvas* canvas, RSBrush& brush, RenderContext& context);
 
-    void PaintAllEqualBorder(const RSRoundRect& rrect, const Border& border,
-        RSCanvas* canvas, RSBrush& brush);
+    void PaintAllEqualBorder(const RSRoundRect& rrect, const Border& border, RSCanvas* canvas, RSBrush& brush);
     void SetBorderStyle(const BorderEdge& borderEdge, RSPen& pen, bool useDefaultColor = false,
         double spaceBetweenDot = 0.0, double borderLength = 0.0);
 
-    void PaintBorder(const Offset& offset, const Border& border, RSCanvas* canvas,
-        RSPen& pen);
-    void PaintBorderWithLine(const Offset& offset, const Border& border, RSCanvas* canvas,
-        RSPen& pen);
+    void PaintBorder(const Offset& offset, const Border& border, RSCanvas* canvas, RSPen& pen);
+    void PaintBorderWithLine(const Offset& offset, const Border& border, RSCanvas* canvas, RSPen& pen);
     void PaintImage(const Offset& offset, RenderContext& context);
-    std::shared_ptr<RSShaderEffect> CreateGradientShader(const Gradient& gradient,
-        const RSSize& size);
+    std::shared_ptr<RSShaderEffect> CreateGradientShader(const Gradient& gradient, const RSSize& size);
     RSRoundRect GetOuterRRect(const Offset& offset, const Border& border);
     RSRoundRect GetInnerRRect(const Offset& offset, const Border& border);
     RSRoundRect GetClipRRect(const Offset& offset, const Border& border);

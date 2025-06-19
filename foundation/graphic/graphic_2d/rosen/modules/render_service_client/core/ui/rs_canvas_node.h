@@ -17,7 +17,6 @@
 
 #include "ui/rs_node.h"
 
-
 namespace OHOS {
 namespace Rosen {
 class RSNodeMap;
@@ -44,7 +43,7 @@ public:
     void DrawOnNode(RSModifierType type, DrawFunc func) override;
 
     void SetHDRPresent(bool hdrPresent);
-    
+
     void SetBoundsChangedCallback(BoundsChangedCallback callback) override;
 
 protected:

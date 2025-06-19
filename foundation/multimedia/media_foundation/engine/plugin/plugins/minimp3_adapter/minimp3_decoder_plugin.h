@@ -29,14 +29,14 @@ using Mp3DecoderSample = Minimp3WrapperMp3dSample;
 
 struct AudioDecoderRst {
     uint32_t usedInputLength;
-    uint8_t *packetBuffer;
+    uint8_t* packetBuffer;
     uint32_t packetLength;
 };
 
 struct AudioDecoderMp3Attr {
-    Mp3DecoderHandle  mp3DecoderHandle;
-    Mp3DecoderSample *pcm;
-    AudioDecoderRst  *rst;
+    Mp3DecoderHandle mp3DecoderHandle;
+    Mp3DecoderSample* pcm;
+    AudioDecoderRst* rst;
 };
 
 namespace OHOS {
@@ -80,26 +80,25 @@ public:
     Status SetDataCallback(DataCallback* dataCallback) override;
 
 private:
-
     void AudioDecoderMp3Open();
 
-    int  AudioDecoderMp3Close();
+    int AudioDecoderMp3Close();
 
     Status AudioDecoderMp3Process(std::shared_ptr<Buffer> inBuffer, std::shared_ptr<Buffer> outBuffer);
 
-    int  AudioDecoderMp3FreePacket(uint8_t *packet);
+    int AudioDecoderMp3FreePacket(uint8_t* packet);
 
     Status SendOutputBuffer();
 
-    mutable OSAL::Mutex         ioMutex_{};
-    uint32_t                    samplesPerFrame_;
-    uint32_t                    channels_;
-    State                       state_{State::CREATED};
-    Minimp3DemuxerOp            minimp3DecoderImpl_{};
-    AudioDecoderMp3Attr         mp3DecoderAttr_{};
-    std::map<Tag, ValueType>    mp3Parameter_ {};
-    std::shared_ptr<Buffer>     inputBuffer_ {nullptr};
-    std::shared_ptr<Buffer>     outputBuffer_ {nullptr};
+    mutable OSAL::Mutex ioMutex_ {};
+    uint32_t samplesPerFrame_;
+    uint32_t channels_;
+    State state_ { State::CREATED };
+    Minimp3DemuxerOp minimp3DecoderImpl_ {};
+    AudioDecoderMp3Attr mp3DecoderAttr_ {};
+    std::map<Tag, ValueType> mp3Parameter_ {};
+    std::shared_ptr<Buffer> inputBuffer_ { nullptr };
+    std::shared_ptr<Buffer> outputBuffer_ { nullptr };
     DataCallback* dataCb_ {};
 };
 } // namespace Minimp3

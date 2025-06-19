@@ -26,21 +26,21 @@ namespace Rosen {
 class RSB_EXPORT RSColorfulShadowFilter : public RSForegroundEffectFilter {
 public:
     RSColorfulShadowFilter(float blurRadius, float offsetX, float offsetY);
-    RSColorfulShadowFilter(const RSColorfulShadowFilter &) = delete;
-    RSColorfulShadowFilter operator=(const RSColorfulShadowFilter &) = delete;
+    RSColorfulShadowFilter(const RSColorfulShadowFilter&) = delete;
+    RSColorfulShadowFilter operator=(const RSColorfulShadowFilter&) = delete;
     ~RSColorfulShadowFilter() override = default;
 
     bool IsValid() const override;
     std::string GetDescription() override;
-    void DrawImageRect(Drawing::Canvas &canvas, const std::shared_ptr<Drawing::Image> &image, const Drawing::Rect &src,
-        const Drawing::Rect &dst) const override;
+    void DrawImageRect(Drawing::Canvas& canvas, const std::shared_ptr<Drawing::Image>& image, const Drawing::Rect& src,
+        const Drawing::Rect& dst) const override;
 
 private:
-    float blurRadius_{};
-    float offsetX_{};
-    float offsetY_{};
+    float blurRadius_ {};
+    float offsetX_ {};
+    float offsetY_ {};
 };
-}  // namespace Rosen
-}  // namespace OHOS
+} // namespace Rosen
+} // namespace OHOS
 
-#endif  // RENDER_SERVICE_CLIENT_CORE_RENDER_RS_FOREGROUND_EFFECT_FILTER_H
+#endif // RENDER_SERVICE_CLIENT_CORE_RENDER_RS_FOREGROUND_EFFECT_FILTER_H

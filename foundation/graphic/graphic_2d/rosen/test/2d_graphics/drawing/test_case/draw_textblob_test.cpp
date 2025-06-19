@@ -21,8 +21,7 @@ void DrawTextBlobTest::OnTestFunction(Drawing::Canvas* canvas)
 {
     Font font = Font();
     font.SetSize(60); // text size 60
-    std::shared_ptr<TextBlob> textblob = TextBlob::MakeFromString("Hello",
-        font, TextEncoding::UTF8);
+    std::shared_ptr<TextBlob> textblob = TextBlob::MakeFromString("Hello", font, TextEncoding::UTF8);
     // 1. test pen + BlurDrawLooper
     Pen pen;
     pen.SetWidth(2.f);
@@ -31,8 +30,8 @@ void DrawTextBlobTest::OnTestFunction(Drawing::Canvas* canvas)
     canvas->DrawTextBlob(textblob.get(), 100, 100); // Screen coordinates(100, 100)
     canvas->DetachPen();
 
-    auto blurDrawLooper = BlurDrawLooper::CreateBlurDrawLooper(3.f,
-        -3.f, 3.f, Color{0xFF00FF00}); // radius:3.f, offset(-3.f, 3.f), color:green
+    auto blurDrawLooper = BlurDrawLooper::CreateBlurDrawLooper(
+        3.f, -3.f, 3.f, Color { 0xFF00FF00 }); // radius:3.f, offset(-3.f, 3.f), color:green
     pen.SetLooper(blurDrawLooper);
     canvas->AttachPen(pen);
     canvas->DrawTextBlob(textblob.get(), 100, 200); // Screen coordinates(100, 200)
@@ -68,8 +67,8 @@ void DrawTextBlobTest::OnTestFunction(Drawing::Canvas* canvas)
     canvas->DetachPen();
 
     // 4. test pen + BlurDrawLooper, brush + BlurDrawLooper2, can not combine paint
-    auto blurDrawLooper2 = BlurDrawLooper::CreateBlurDrawLooper(3.f,
-        -3.f, 3.f, Color{0xFF00FF00}); // radius:3.f, offset(-3.f, 3.f), color:green
+    auto blurDrawLooper2 = BlurDrawLooper::CreateBlurDrawLooper(
+        3.f, -3.f, 3.f, Color { 0xFF00FF00 }); // radius:3.f, offset(-3.f, 3.f), color:green
     pen.SetLooper(blurDrawLooper);
     brush.SetLooper(blurDrawLooper2);
     canvas->AttachPen(pen);
@@ -83,13 +82,12 @@ void DrawTextBlobTest::OnTestPerformance(Drawing::Canvas* canvas)
 {
     Font font = Font();
     font.SetSize(60); // text size 60
-    std::shared_ptr<TextBlob> textblob = TextBlob::MakeFromString("Hello",
-        font, TextEncoding::UTF8);
+    std::shared_ptr<TextBlob> textblob = TextBlob::MakeFromString("Hello", font, TextEncoding::UTF8);
     // test drawtextblob performance with BlurDrawLooper
     Brush brush;
     brush.SetColor(0xFFFF0000); // color:red
-    auto blurDrawLooper = BlurDrawLooper::CreateBlurDrawLooper(3.f,
-        3.f, 3.f, Color{0xFF00FF00}); // radius:3.f, offset(3.f, 3.f), color:green
+    auto blurDrawLooper = BlurDrawLooper::CreateBlurDrawLooper(
+        3.f, 3.f, 3.f, Color { 0xFF00FF00 }); // radius:3.f, offset(3.f, 3.f), color:green
     brush.SetLooper(blurDrawLooper);
     canvas->AttachBrush(brush);
     for (int i = 0; i < testCount_; i++) {

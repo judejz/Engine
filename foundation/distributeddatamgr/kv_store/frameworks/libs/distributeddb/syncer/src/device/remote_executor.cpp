@@ -27,31 +27,26 @@
 
 namespace DistributedDB {
 namespace {
-    constexpr uint32_t MAX_SEARCH_TASK_EXECUTE = 2;
-    constexpr uint32_t MAX_SEARCH_TASK_PER_DEVICE = 5;
-    constexpr uint32_t MAX_QUEUE_COUNT = 10;
-    constexpr uint32_t REMOTE_EXECUTOR_SEND_TIME_OUT = 3000; // 3S
+constexpr uint32_t MAX_SEARCH_TASK_EXECUTE = 2;
+constexpr uint32_t MAX_SEARCH_TASK_PER_DEVICE = 5;
+constexpr uint32_t MAX_QUEUE_COUNT = 10;
+constexpr uint32_t REMOTE_EXECUTOR_SEND_TIME_OUT = 3000; // 3S
 
-    void ReleaseMessageAndPacket(Message *message, ISyncPacket *packet)
-    {
-        delete message;
-        message = nullptr;
-        delete packet;
-        packet = nullptr;
-    }
+void ReleaseMessageAndPacket(Message* message, ISyncPacket* packet)
+{
+    delete message;
+    message = nullptr;
+    delete packet;
+    packet = nullptr;
 }
+} // namespace
 
 RemoteExecutor::RemoteExecutor()
-    : workingThreadsCount_(0),
-      syncInterface_(nullptr),
-      communicator_(nullptr),
-      lastSessionId_(0),
-      lastTaskId_(0),
+    : workingThreadsCount_(0), syncInterface_(nullptr), communicator_(nullptr), lastSessionId_(0), lastTaskId_(0),
       closed_(false)
-{
-}
+{}
 
-int RemoteExecutor::Initialize(ISyncInterface *syncInterface, ICommunicator *communicator)
+int RemoteExecutor::Initialize(ISyncInterface* syncInterface, ICommunicator* communicator)
 {
     if (syncInterface == nullptr || communicator == nullptr) {
         return -E_INVALID_ARGS;
@@ -63,8 +58,8 @@ int RemoteExecutor::Initialize(ISyncInterface *syncInterface, ICommunicator *com
     return E_OK;
 }
 
-int RemoteExecutor::RemoteQuery(const std::string &device, const RemoteCondition &condition,
-    uint64_t timeout, uint64_t connectionId, std::shared_ptr<ResultSet> &result)
+int RemoteExecutor::RemoteQuery(const std::string& device, const RemoteCondition& condition, uint64_t timeout,
+    uint64_t connectionId, std::shared_ptr<ResultSet>& result)
 {
     if (closed_) {
         return -E_BUSY;
@@ -94,7 +89,7 @@ int RemoteExecutor::RemoteQuery(const std::string &device, const RemoteCondition
     return taskErrCode;
 }
 
-int RemoteExecutor::ReceiveMessage(const std::string &targetDev, Message *inMsg)
+int RemoteExecutor::ReceiveMessage(const std::string& targetDev, Message* inMsg)
 {
     if (inMsg == nullptr) {
         return -E_INVALID_ARGS;
@@ -116,7 +111,7 @@ int RemoteExecutor::ReceiveMessage(const std::string &targetDev, Message *inMsg)
     return errCode;
 }
 
-void RemoteExecutor::NotifyDeviceOffline(const std::string &device)
+void RemoteExecutor::NotifyDeviceOffline(const std::string& device)
 {
     if (closed_) {
         return;
@@ -124,7 +119,7 @@ void RemoteExecutor::NotifyDeviceOffline(const std::string &device)
     LOGD("[RemoteExecutor][NotifyDeviceOffline] device=%s{private} offline", device.c_str());
     std::vector<uint32_t> removeList;
     RemoveTaskByDevice(device, removeList);
-    for (const auto &sessionId : removeList) {
+    for (const auto& sessionId : removeList) {
         DoFinished(sessionId, -E_PERIPHERAL_INTERFACE_FAIL);
     }
 }
@@ -159,12 +154,12 @@ void RemoteExecutor::NotifyConnectionClosed(uint64_t connectionId)
     }
     std::vector<uint32_t> removeList;
     RemoveTaskByConnection(connectionId, removeList);
-    for (const auto &sessionId : removeList) {
+    for (const auto& sessionId : removeList) {
         DoFinished(sessionId, -E_BUSY);
     }
 }
 
-int RemoteExecutor::ReceiveRemoteExecutorRequest(const std::string &targetDev, Message *inMsg)
+int RemoteExecutor::ReceiveRemoteExecutorRequest(const std::string& targetDev, Message* inMsg)
 {
     LOGD("[RemoteExecutor][ReceiveRemoteExecutorRequest] receive request");
     {
@@ -178,7 +173,7 @@ int RemoteExecutor::ReceiveRemoteExecutorRequest(const std::string &targetDev, M
     }
     bool empty = true;
     do {
-        std::pair<std::string, Message *> entry;
+        std::pair<std::string, Message*> entry;
         {
             std::lock_guard<std::mutex> autoLock(msgQueueLock_);
             empty = searchMessageQueue_.empty();
@@ -197,7 +192,7 @@ int RemoteExecutor::ReceiveRemoteExecutorRequest(const std::string &targetDev, M
     return -E_NOT_NEED_DELETE_MSG;
 }
 
-void RemoteExecutor::ParseOneRequestMessage(const std::string &device, Message *inMsg)
+void RemoteExecutor::ParseOneRequestMessage(const std::string& device, Message* inMsg)
 {
     if (closed_) {
         LOGW("[RemoteExecutor][ParseOneRequestMessage] closed");
@@ -214,9 +209,9 @@ void RemoteExecutor::ParseOneRequestMessage(const std::string &device, Message *
     }
 }
 
-int RemoteExecutor::CheckPermissions(const std::string &device, Message *inMsg)
+int RemoteExecutor::CheckPermissions(const std::string& device, Message* inMsg)
 {
-    SyncGenericInterface *storage = static_cast<SyncGenericInterface *>(GetAndIncSyncInterface());
+    SyncGenericInterface* storage = static_cast<SyncGenericInterface*>(GetAndIncSyncInterface());
     if (storage == nullptr) {
         LOGE("[RemoteExecutor][CheckPermissions] storage is nullptr.");
         return -E_BUSY;
@@ -233,21 +228,21 @@ int RemoteExecutor::CheckPermissions(const std::string &device, Message *inMsg)
         storage->DecRefCount();
         return errCode;
     }
-    const auto *packet = inMsg->GetObject<ISyncPacket>();
+    const auto* packet = inMsg->GetObject<ISyncPacket>();
     if (packet == nullptr) {
         LOGE("[RemoteExecutor] get packet object failed");
         storage->DecRefCount();
         return -E_INVALID_ARGS;
     }
-    const auto *requestPacket = static_cast<const RemoteExecutorRequestPacket *>(packet);
+    const auto* requestPacket = static_cast<const RemoteExecutorRequestPacket*>(packet);
     errCode = CheckRemoteRecvData(device, storage, requestPacket->GetSecLabel(), requestPacket->GetVersion());
     storage->DecRefCount();
     return errCode;
 }
 
-int RemoteExecutor::SendRemoteExecutorData(const std::string &device, const Message *inMsg)
+int RemoteExecutor::SendRemoteExecutorData(const std::string& device, const Message* inMsg)
 {
-    auto *syncInterface = GetAndIncSyncInterface();
+    auto* syncInterface = GetAndIncSyncInterface();
     if (syncInterface == nullptr) {
         LOGE("[RemoteExecutor][ParseOneRequestMessage] storage is nullptr.");
         return -E_INVALID_ARGS;
@@ -257,27 +252,27 @@ int RemoteExecutor::SendRemoteExecutorData(const std::string &device, const Mess
         syncInterface->DecRefCount();
         return -E_NOT_SUPPORT;
     }
-    RelationalDBSyncInterface *storage = static_cast<RelationalDBSyncInterface *>(syncInterface);
+    RelationalDBSyncInterface* storage = static_cast<RelationalDBSyncInterface*>(syncInterface);
 
-    const auto *packet = inMsg->GetObject<ISyncPacket>();
+    const auto* packet = inMsg->GetObject<ISyncPacket>();
     if (packet == nullptr) {
         LOGE("[RemoteExecutor] get packet object failed");
         storage->DecRefCount();
         return -E_INVALID_ARGS;
     }
-    const RemoteExecutorRequestPacket *requestPacket = static_cast<const RemoteExecutorRequestPacket *>(packet);
+    const RemoteExecutorRequestPacket* requestPacket = static_cast<const RemoteExecutorRequestPacket*>(packet);
     int errCode = ResponseRemoteQueryRequest(storage, requestPacket->GetPreparedStmt(), device, inMsg->GetSessionId());
     storage->DecRefCount();
     return errCode;
 }
 
-int RemoteExecutor::ReceiveRemoteExecutorAck(const std::string &targetDev, Message *inMsg)
+int RemoteExecutor::ReceiveRemoteExecutorAck(const std::string& targetDev, Message* inMsg)
 {
-    const auto *ack = inMsg->GetObject<ISyncPacket>();
+    const auto* ack = inMsg->GetObject<ISyncPacket>();
     if (ack == nullptr) {
         return -E_INVALID_ARGS;
     }
-    const auto *packet = static_cast<const RemoteExecutorAckPacket *>(ack);
+    const auto* packet = static_cast<const RemoteExecutorAckPacket*>(ack);
     int errCode = packet->GetAckCode();
     uint32_t sessionId = inMsg->GetSessionId();
     uint32_t sequenceId = inMsg->GetSequenceId();
@@ -302,7 +297,7 @@ int RemoteExecutor::ReceiveRemoteExecutorAck(const std::string &targetDev, Messa
     return E_OK;
 }
 
-bool RemoteExecutor::CheckParamValid(const std::string &device, uint64_t timeout) const
+bool RemoteExecutor::CheckParamValid(const std::string& device, uint64_t timeout) const
 {
     if (timeout < DBConstant::MIN_TIMEOUT || timeout > DBConstant::MAX_TIMEOUT) {
         LOGD("[RemoteExecutor][CheckParamValid] timeout=invalid %" PRIu64, timeout);
@@ -316,7 +311,7 @@ bool RemoteExecutor::CheckParamValid(const std::string &device, uint64_t timeout
         LOGE("[RemoteExecutor] dev is too long len=%zu", device.length());
         return false;
     }
-    ICommunicator *communicator = GetAndIncCommunicator();
+    ICommunicator* communicator = GetAndIncCommunicator();
     if (communicator == nullptr) {
         return false;
     }
@@ -333,7 +328,7 @@ bool RemoteExecutor::CheckParamValid(const std::string &device, uint64_t timeout
     return true;
 }
 
-bool RemoteExecutor::CheckTaskExeStatus(const std::string &device)
+bool RemoteExecutor::CheckTaskExeStatus(const std::string& device)
 {
     uint32_t queueCount = 0u;
     uint32_t exeTaskCount = 0u;
@@ -344,18 +339,18 @@ bool RemoteExecutor::CheckTaskExeStatus(const std::string &device)
     if (deviceWorkingSet_.find(device) != deviceWorkingSet_.end()) {
         exeTaskCount = deviceWorkingSet_.at(device).size();
     }
-    for (auto &entry : searchTaskQueue_) {
+    for (auto& entry : searchTaskQueue_) {
         int currentExeCount = static_cast<int>(deviceWorkingSet_[device].size());
         int currentQueueCount = static_cast<int>(entry.second.size());
         if ((currentQueueCount + currentExeCount) < static_cast<int>(MAX_SEARCH_TASK_PER_DEVICE)) {
             // all task in this queue can execute, no need calculate as waiting task count
             continue;
         }
-        totalCount += static_cast<uint32_t>(currentQueueCount + currentExeCount -
-            static_cast<int>(MAX_SEARCH_TASK_PER_DEVICE));
+        totalCount +=
+            static_cast<uint32_t>(currentQueueCount + currentExeCount - static_cast<int>(MAX_SEARCH_TASK_PER_DEVICE));
     }
     return (queueCount + exeTaskCount + 1 <= MAX_SEARCH_TASK_PER_DEVICE + MAX_SEARCH_TASK_EXECUTE) &&
-        (totalCount + 1 <= MAX_QUEUE_COUNT);
+           (totalCount + 1 <= MAX_QUEUE_COUNT);
 }
 
 uint32_t RemoteExecutor::GenerateSessionId()
@@ -380,7 +375,7 @@ uint32_t RemoteExecutor::GenerateTaskId()
     return lastTaskId_;
 }
 
-int RemoteExecutor::RemoteQueryInner(const Task &task)
+int RemoteExecutor::RemoteQueryInner(const Task& task)
 {
     uint32_t sessionId = 0u;
     {
@@ -415,7 +410,7 @@ int RemoteExecutor::RemoteQueryInner(const Task &task)
     return errCode;
 }
 
-void RemoteExecutor::TryExecuteTaskInLock(const std::string &device)
+void RemoteExecutor::TryExecuteTaskInLock(const std::string& device)
 {
     uint32_t sessionId = 0u;
     {
@@ -475,14 +470,14 @@ void RemoteExecutor::DoRollBack(uint32_t sessionId)
 
 int RemoteExecutor::RequestStart(uint32_t sessionId)
 {
-    Message *message = new (std::nothrow) Message(REMOTE_EXECUTE_MESSAGE);
+    Message* message = new (std::nothrow) Message(REMOTE_EXECUTE_MESSAGE);
     if (message == nullptr) {
         LOGE("[RemoteExecutor][RequestStart] new message error");
         return -E_OUT_OF_MEMORY;
     }
     message->SetSessionId(sessionId);
     message->SetMessageType(TYPE_REQUEST);
-    auto *packet = new (std::nothrow) RemoteExecutorRequestPacket();
+    auto* packet = new (std::nothrow) RemoteExecutorRequestPacket();
     if (packet == nullptr) {
         LOGE("[RemoteExecutor][RequestStart] new packet error");
         ReleaseMessageAndPacket(message, nullptr);
@@ -494,7 +489,7 @@ int RemoteExecutor::RequestStart(uint32_t sessionId)
         ReleaseMessageAndPacket(message, packet);
         return errCode;
     }
-    auto exObj = static_cast<ISyncPacket *>(packet);
+    auto exObj = static_cast<ISyncPacket*>(packet);
     errCode = message->SetExternalObject(exObj);
     if (errCode != E_OK) {
         ReleaseMessageAndPacket(message, packet);
@@ -504,7 +499,7 @@ int RemoteExecutor::RequestStart(uint32_t sessionId)
     return SendRequestMessage(target, message, sessionId);
 }
 
-int RemoteExecutor::SendRequestMessage(const std::string &target, Message *message, uint32_t sessionId)
+int RemoteExecutor::SendRequestMessage(const std::string& target, Message* message, uint32_t sessionId)
 {
     auto communicator = GetAndIncCommunicator();
     auto syncInterface = GetAndIncSyncInterface();
@@ -534,10 +529,9 @@ int RemoteExecutor::SendRequestMessage(const std::string &target, Message *messa
     return errCode;
 }
 
-int RemoteExecutor::ResponseFailed(int errCode, uint32_t sessionId, uint32_t sequenceId,
-    const std::string &device)
+int RemoteExecutor::ResponseFailed(int errCode, uint32_t sessionId, uint32_t sequenceId, const std::string& device)
 {
-    RemoteExecutorAckPacket *packet = new (std::nothrow) RemoteExecutorAckPacket();
+    RemoteExecutorAckPacket* packet = new (std::nothrow) RemoteExecutorAckPacket();
     if (packet == nullptr) {
         LOGE("[RemoteExecutor][ResponseFailed] new RemoteExecutorAckPacket error");
         return -E_OUT_OF_MEMORY;
@@ -547,10 +541,10 @@ int RemoteExecutor::ResponseFailed(int errCode, uint32_t sessionId, uint32_t seq
     return ResponseStart(packet, sessionId, sequenceId, device);
 }
 
-int RemoteExecutor::ResponseData(RelationalRowDataSet &&dataSet, const SendMessage &sendMessage,
-    const std::string &device)
+int RemoteExecutor::ResponseData(
+    RelationalRowDataSet&& dataSet, const SendMessage& sendMessage, const std::string& device)
 {
-    RemoteExecutorAckPacket *packet = new (std::nothrow) RemoteExecutorAckPacket();
+    RemoteExecutorAckPacket* packet = new (std::nothrow) RemoteExecutorAckPacket();
     if (packet == nullptr) {
         LOGE("[RemoteExecutor][ResponseFailed] new RemoteExecutorAckPacket error");
         return -E_OUT_OF_MEMORY;
@@ -564,16 +558,16 @@ int RemoteExecutor::ResponseData(RelationalRowDataSet &&dataSet, const SendMessa
     return ResponseStart(packet, sendMessage.sessionId, sendMessage.sequenceId, device);
 }
 
-int RemoteExecutor::ResponseStart(RemoteExecutorAckPacket *packet, uint32_t sessionId, uint32_t sequenceId,
-    const std::string &device)
+int RemoteExecutor::ResponseStart(
+    RemoteExecutorAckPacket* packet, uint32_t sessionId, uint32_t sequenceId, const std::string& device)
 {
-    SyncGenericInterface *storage = static_cast<SyncGenericInterface *>(GetAndIncSyncInterface());
+    SyncGenericInterface* storage = static_cast<SyncGenericInterface*>(GetAndIncSyncInterface());
     if (storage == nullptr) {
         ReleaseMessageAndPacket(nullptr, packet);
         LOGE("[RemoteExecutor][ResponseStart] storage is nullptr.");
         return -E_BUSY;
     }
-    Message *message = new (std::nothrow) Message(REMOTE_EXECUTE_MESSAGE);
+    Message* message = new (std::nothrow) Message(REMOTE_EXECUTE_MESSAGE);
     if (message == nullptr) {
         LOGE("[RemoteExecutor][ResponseStart] new message error");
         storage->DecRefCount();
@@ -581,7 +575,7 @@ int RemoteExecutor::ResponseStart(RemoteExecutorAckPacket *packet, uint32_t sess
         return -E_OUT_OF_MEMORY;
     }
     packet->SetVersion(RemoteExecutorAckPacket::RESPONSE_PACKET_VERSION_CURRENT);
-    auto exObj = static_cast<ISyncPacket *>(packet);
+    auto exObj = static_cast<ISyncPacket*>(packet);
     int errCode = message->SetExternalObject(exObj);
     if (errCode != E_OK) {
         ReleaseMessageAndPacket(message, packet);
@@ -589,7 +583,7 @@ int RemoteExecutor::ResponseStart(RemoteExecutorAckPacket *packet, uint32_t sess
         LOGE("[RemoteExecutor][ResponseStart] set external object failed errCode: %d", errCode);
         return errCode;
     }
-    auto *communicator = GetAndIncCommunicator();
+    auto* communicator = GetAndIncCommunicator();
     if (communicator == nullptr) {
         ReleaseMessageAndPacket(message, nullptr);
         storage->DecRefCount();
@@ -618,9 +612,8 @@ void RemoteExecutor::StartTimer(uint64_t timeout, uint32_t sessionId)
     TimerId timerId = 0u;
     RefObject::IncObjRef(this);
     TimerAction timeoutCallBack = [this](TimerId timerId) { return TimeoutCallBack(timerId); };
-    int errCode = RuntimeContext::GetInstance()->SetTimer(timeout, timeoutCallBack, [this]() {
-        RefObject::DecObjRef(this);
-    }, timerId);
+    int errCode = RuntimeContext::GetInstance()->SetTimer(
+        timeout, timeoutCallBack, [this]() { RefObject::DecObjRef(this); }, timerId);
     if (errCode != E_OK) {
         RefObject::DecObjRef(this);
         LOGW("[RemoteExecutor][StartTimer] errCode=%d", errCode);
@@ -705,7 +698,7 @@ void RemoteExecutor::DoFinished(uint32_t sessionId, int errCode)
     }
 }
 
-int RemoteExecutor::ClearTaskInfo(uint32_t sessionId, Task &task)
+int RemoteExecutor::ClearTaskInfo(uint32_t sessionId, Task& task)
 {
     {
         std::lock_guard<std::mutex> autoLock(taskLock_);
@@ -737,9 +730,9 @@ void RemoteExecutor::ClearInnerSource()
     }
 }
 
-int RemoteExecutor::FillRequestPacket(RemoteExecutorRequestPacket *packet, uint32_t sessionId, std::string &target)
+int RemoteExecutor::FillRequestPacket(RemoteExecutorRequestPacket* packet, uint32_t sessionId, std::string& target)
 {
-    ISyncInterface *storage = GetAndIncSyncInterface();
+    ISyncInterface* storage = GetAndIncSyncInterface();
     if (storage == nullptr) {
         return -E_BUSY;
     }
@@ -773,7 +766,7 @@ int RemoteExecutor::FillRequestPacket(RemoteExecutorRequestPacket *packet, uint3
     return E_OK;
 }
 
-void RemoteExecutor::ReceiveMessageInner(const std::string &targetDev, Message *inMsg)
+void RemoteExecutor::ReceiveMessageInner(const std::string& targetDev, Message* inMsg)
 {
     int errCode = E_OK;
     if (inMsg->IsFeedbackError() && IsPacketValid(inMsg->GetSessionId())) {
@@ -805,8 +798,8 @@ bool RemoteExecutor::IsPacketValid(uint32_t sessionId)
     return taskMap_.find(sessionId) != taskMap_.end() && taskMap_[sessionId].status == Status::WORKING;
 }
 
-void RemoteExecutor::ReceiveDataWithValidSession(const std::string &targetDev, uint32_t sessionId, uint32_t sequenceId,
-    const RemoteExecutorAckPacket *packet)
+void RemoteExecutor::ReceiveDataWithValidSession(
+    const std::string& targetDev, uint32_t sessionId, uint32_t sequenceId, const RemoteExecutorAckPacket* packet)
 {
     bool isReceiveFinished = false;
     {
@@ -831,34 +824,34 @@ void RemoteExecutor::ReceiveDataWithValidSession(const std::string &targetDev, u
     }
 }
 
-ICommunicator *RemoteExecutor::GetAndIncCommunicator() const
+ICommunicator* RemoteExecutor::GetAndIncCommunicator() const
 {
     std::lock_guard<std::mutex> autoLock(innerSourceLock_);
-    ICommunicator *communicator = communicator_;
+    ICommunicator* communicator = communicator_;
     RefObject::IncObjRef(communicator);
     return communicator;
 }
 
-ISyncInterface *RemoteExecutor::GetAndIncSyncInterface() const
+ISyncInterface* RemoteExecutor::GetAndIncSyncInterface() const
 {
     std::lock_guard<std::mutex> autoLock(innerSourceLock_);
-    ISyncInterface *syncInterface = syncInterface_;
+    ISyncInterface* syncInterface = syncInterface_;
     if (syncInterface != nullptr) {
         syncInterface->IncRefCount();
     }
     return syncInterface;
 }
 
-void RemoteExecutor::RemoveTaskByDevice(const std::string &device, std::vector<uint32_t> &removeList)
+void RemoteExecutor::RemoveTaskByDevice(const std::string& device, std::vector<uint32_t>& removeList)
 {
     std::lock_guard<std::mutex> autoLock(taskLock_);
     if (deviceWorkingSet_.find(device) != deviceWorkingSet_.end()) {
-        for (auto &sessionId : deviceWorkingSet_[device]) {
+        for (auto& sessionId : deviceWorkingSet_[device]) {
             removeList.push_back(sessionId);
         }
     }
     if (searchTaskQueue_.find(device) != searchTaskQueue_.end()) {
-        for (auto &sessionId : searchTaskQueue_[device]) {
+        for (auto& sessionId : searchTaskQueue_[device]) {
             removeList.push_back(sessionId);
         }
     }
@@ -870,11 +863,11 @@ void RemoteExecutor::RemoveAllTask(int errCode)
     std::vector<uint32_t> removeTimerList;
     {
         std::lock_guard<std::mutex> autoLock(taskLock_);
-        for (auto &taskEntry : taskMap_) {
+        for (auto& taskEntry : taskMap_) {
             if (taskEntry.second.onFinished != nullptr) {
                 waitToNotify.push_back(taskEntry.second.onFinished);
-                LOGD("[RemoteExecutor][RemoveAllTask] taskId=%" PRIu32 " result is %d",
-                    taskEntry.second.taskId, errCode);
+                LOGD("[RemoteExecutor][RemoveAllTask] taskId=%" PRIu32 " result is %d", taskEntry.second.taskId,
+                    errCode);
             }
             if (taskEntry.second.status == Status::WORKING) {
                 removeTimerList.push_back(taskEntry.first);
@@ -884,10 +877,10 @@ void RemoteExecutor::RemoveAllTask(int errCode)
         deviceWorkingSet_.clear();
         searchTaskQueue_.clear();
     }
-    for (const auto &callBack : waitToNotify) {
+    for (const auto& callBack : waitToNotify) {
         callBack(errCode, nullptr);
     }
-    for (const auto &sessionId : removeTimerList) {
+    for (const auto& sessionId : removeTimerList) {
         RemoveTimer(sessionId);
     }
     std::lock_guard<std::mutex> autoLock(timeoutLock_);
@@ -895,19 +888,19 @@ void RemoteExecutor::RemoveAllTask(int errCode)
     taskFinishMap_.clear();
 }
 
-void RemoteExecutor::RemoveTaskByConnection(uint64_t connectionId, std::vector<uint32_t> &removeList)
+void RemoteExecutor::RemoveTaskByConnection(uint64_t connectionId, std::vector<uint32_t>& removeList)
 {
     std::lock_guard<std::mutex> autoLock(taskLock_);
-    for (auto &entry : taskMap_) {
+    for (auto& entry : taskMap_) {
         if (entry.second.connectionId == connectionId) {
             removeList.push_back(entry.first);
         }
     }
 }
 
-int RemoteExecutor::GetPacketSize(const std::string &device, size_t &packetSize) const
+int RemoteExecutor::GetPacketSize(const std::string& device, size_t& packetSize) const
 {
-    auto *communicator = GetAndIncCommunicator();
+    auto* communicator = GetAndIncCommunicator();
     if (communicator == nullptr) {
         LOGD("communicator is nullptr");
         return -E_BUSY;
@@ -918,25 +911,23 @@ int RemoteExecutor::GetPacketSize(const std::string &device, size_t &packetSize)
     return E_OK;
 }
 
-bool RemoteExecutor::CheckRemoteSecurityOption(const std::string &device, const SecurityOption &remoteOption,
-    const SecurityOption &localOption)
+bool RemoteExecutor::CheckRemoteSecurityOption(
+    const std::string& device, const SecurityOption& remoteOption, const SecurityOption& localOption)
 {
     bool res = false;
     if (remoteOption.securityLabel == localOption.securityLabel ||
-        (remoteOption.securityLabel == SecurityLabel::NOT_SET ||
-        localOption.securityLabel == SecurityLabel::NOT_SET)) {
+        (remoteOption.securityLabel == SecurityLabel::NOT_SET || localOption.securityLabel == SecurityLabel::NOT_SET)) {
         res = RuntimeContext::GetInstance()->CheckDeviceSecurityAbility(device, remoteOption);
     }
     if (!res) {
         LOGE("[RemoteExecutor][CheckRemoteSecurityOption] check error remote:%d, %d local:%d, %d",
-            remoteOption.securityLabel, remoteOption.securityFlag,
-            localOption.securityLabel, localOption.securityFlag);
+            remoteOption.securityLabel, remoteOption.securityFlag, localOption.securityLabel, localOption.securityFlag);
     }
     return res;
 }
 
-int RemoteExecutor::ResponseRemoteQueryRequest(RelationalDBSyncInterface *storage, const PreparedStmt &stmt,
-    const std::string &device, uint32_t sessionId)
+int RemoteExecutor::ResponseRemoteQueryRequest(
+    RelationalDBSyncInterface* storage, const PreparedStmt& stmt, const std::string& device, uint32_t sessionId)
 {
     size_t packetSize = 0u;
     int errCode = GetPacketSize(device, packetSize);
@@ -975,8 +966,8 @@ int RemoteExecutor::ResponseRemoteQueryRequest(RelationalDBSyncInterface *storag
     return errCode;
 }
 
-int RemoteExecutor::CheckSecurityOption(ISyncInterface *storage, ICommunicator *communicator,
-    const SecurityOption &remoteOption)
+int RemoteExecutor::CheckSecurityOption(
+    ISyncInterface* storage, ICommunicator* communicator, const SecurityOption& remoteOption)
 {
     if (storage == nullptr || communicator == nullptr) {
         return -E_BUSY;
@@ -1002,13 +993,13 @@ int RemoteExecutor::CheckSecurityOption(ISyncInterface *storage, ICommunicator *
     return errCode;
 }
 
-int RemoteExecutor::CheckRemoteRecvData(const std::string &device, SyncGenericInterface *storage,
-    int32_t remoteSecLabel, uint32_t remoteVersion)
+int RemoteExecutor::CheckRemoteRecvData(
+    const std::string& device, SyncGenericInterface* storage, int32_t remoteSecLabel, uint32_t remoteVersion)
 {
     SecurityOption localOption;
     int errCode = storage->GetSecurityOption(localOption);
     LOGI("[RemoteExecutor] remote label:%d local l:%d, f:%d, errCode:%d, remote ver %" PRIu32, remoteSecLabel,
-         localOption.securityLabel, localOption.securityFlag, errCode, remoteVersion);
+        localOption.securityLabel, localOption.securityFlag, errCode, remoteVersion);
     if (remoteSecLabel == NOT_SUPPORT_SEC_CLASSIFICATION && errCode == -E_NOT_SUPPORT) {
         return E_OK;
     }
@@ -1034,4 +1025,4 @@ int RemoteExecutor::CheckRemoteRecvData(const std::string &device, SyncGenericIn
     }
     return -E_SECURITY_OPTION_CHECK_ERROR;
 }
-}
+} // namespace DistributedDB

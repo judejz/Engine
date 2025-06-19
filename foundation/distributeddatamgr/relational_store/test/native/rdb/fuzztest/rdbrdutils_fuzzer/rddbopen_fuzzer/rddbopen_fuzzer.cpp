@@ -25,31 +25,31 @@ using namespace OHOS;
 using namespace OHOS::NativeRdb;
 namespace OHOS {
 
-uint32_t ConvertToUint32(const uint8_t *ptr, size_t size)
+uint32_t ConvertToUint32(const uint8_t* ptr, size_t size)
 {
     if (ptr == nullptr || (size < sizeof(uint32_t))) {
         return 0;
     }
-    return *(reinterpret_cast<const uint32_t *>(ptr));
+    return *(reinterpret_cast<const uint32_t*>(ptr));
 }
 
-int32_t ConvertToInt32(const uint8_t *ptr, size_t size)
+int32_t ConvertToInt32(const uint8_t* ptr, size_t size)
 {
     if (ptr == nullptr || (size < sizeof(int32_t))) {
         return 0;
     }
-    return *(reinterpret_cast<const int32_t *>(ptr));
+    return *(reinterpret_cast<const int32_t*>(ptr));
 }
 
-int64_t ConvertToInt64(const uint8_t *ptr, size_t size)
+int64_t ConvertToInt64(const uint8_t* ptr, size_t size)
 {
     if (ptr == nullptr || (size < sizeof(int64_t))) {
         return 0;
     }
-    return *(reinterpret_cast<const int64_t *>(ptr));
+    return *(reinterpret_cast<const int64_t*>(ptr));
 }
 
-double ConvertToDouble(const uint8_t *ptr, size_t size)
+double ConvertToDouble(const uint8_t* ptr, size_t size)
 {
     if (ptr == nullptr || size < DOUBLE_SIZE) {
         return 0;
@@ -66,7 +66,7 @@ double ConvertToDouble(const uint8_t *ptr, size_t size)
     return fa;
 }
 
-float ConvertToFloat(const uint8_t *ptr, size_t size)
+float ConvertToFloat(const uint8_t* ptr, size_t size)
 {
     if (ptr == nullptr || size < INT_SIZE) {
         return 0;
@@ -83,20 +83,20 @@ float ConvertToFloat(const uint8_t *ptr, size_t size)
     return fa;
 }
 
-void RdDbOpenFuzzer(const uint8_t *data, size_t size)
+void RdDbOpenFuzzer(const uint8_t* data, size_t size)
 {
     uint32_t unit32t = ConvertToUint32(data, size);
     int32_t nit32t = ConvertToInt32(data, size);
     int32_t nit64t = ConvertToInt64(data, size);
     double doubleValue = ConvertToDouble(data, size);
-    GRD_DB *dbHandle_ = nullptr;
-    RdUtils::RdDbOpen(reinterpret_cast<const char *>(data), reinterpret_cast<const char *>(data), unit32t, &dbHandle_);
-    GRD_SqlStmt *stmtHandle = nullptr;
-    RdUtils::RdSqlPrepare(dbHandle_, reinterpret_cast<const char *>(data), size, &stmtHandle, nullptr);
+    GRD_DB* dbHandle_ = nullptr;
+    RdUtils::RdDbOpen(reinterpret_cast<const char*>(data), reinterpret_cast<const char*>(data), unit32t, &dbHandle_);
+    GRD_SqlStmt* stmtHandle = nullptr;
+    RdUtils::RdSqlPrepare(dbHandle_, reinterpret_cast<const char*>(data), size, &stmtHandle, nullptr);
     RdUtils::RdSqlReset(stmtHandle);
     RdUtils::RdSqlFinalize(stmtHandle);
-    RdUtils::RdSqlBindBlob(stmtHandle, unit32t, static_cast<const void *>(data), size, nullptr);
-    RdUtils::RdSqlBindText(stmtHandle, unit32t, static_cast<const void *>(data), size, nullptr);
+    RdUtils::RdSqlBindBlob(stmtHandle, unit32t, static_cast<const void*>(data), size, nullptr);
+    RdUtils::RdSqlBindText(stmtHandle, unit32t, static_cast<const void*>(data), size, nullptr);
     RdUtils::RdSqlBindInt(stmtHandle, unit32t, nit32t);
     RdUtils::RdSqlBindInt64(stmtHandle, unit32t, nit64t);
     RdUtils::RdSqlBindDouble(stmtHandle, unit32t, doubleValue);
@@ -110,7 +110,7 @@ void RdDbOpenFuzzer(const uint8_t *data, size_t size)
 } // namespace OHOS
 
 /* Fuzzer entry point */
-extern "C" int LLVMFuzzerTestOneInput(const uint8_t *data, size_t size)
+extern "C" int LLVMFuzzerTestOneInput(const uint8_t* data, size_t size)
 {
     /* Run your code on data */
     OHOS::RdDbOpenFuzzer(data, size);

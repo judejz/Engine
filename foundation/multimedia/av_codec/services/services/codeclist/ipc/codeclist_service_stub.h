@@ -32,20 +32,20 @@ public:
     static sptr<CodecListServiceStub> Create();
     virtual ~CodecListServiceStub();
 
-    int OnRemoteRequest(uint32_t code, MessageParcel &data, MessageParcel &reply, MessageOption &option) override;
-    std::string FindDecoder(const Media::Format &format) override;
-    std::string FindEncoder(const Media::Format &format) override;
-    int32_t GetCapability(CapabilityData &capabilityData, const std::string &mime, const bool isEncoder,
-                          const AVCodecCategory &category) override;
+    int OnRemoteRequest(uint32_t code, MessageParcel& data, MessageParcel& reply, MessageOption& option) override;
+    std::string FindDecoder(const Media::Format& format) override;
+    std::string FindEncoder(const Media::Format& format) override;
+    int32_t GetCapability(CapabilityData& capabilityData, const std::string& mime, const bool isEncoder,
+        const AVCodecCategory& category) override;
     int32_t DestroyStub() override;
 
 private:
     CodecListServiceStub();
     int32_t Init();
-    int32_t DoFindDecoder(MessageParcel &data, MessageParcel &reply);
-    int32_t DoFindEncoder(MessageParcel &data, MessageParcel &reply);
-    int32_t DoGetCapability(MessageParcel &data, MessageParcel &reply);
-    int32_t DoDestroyStub(MessageParcel &data, MessageParcel &reply);
+    int32_t DoFindDecoder(MessageParcel& data, MessageParcel& reply);
+    int32_t DoFindEncoder(MessageParcel& data, MessageParcel& reply);
+    int32_t DoGetCapability(MessageParcel& data, MessageParcel& reply);
+    int32_t DoDestroyStub(MessageParcel& data, MessageParcel& reply);
     std::shared_ptr<ICodecListService> codecListServer_ = nullptr;
     std::shared_mutex mutex_;
 };

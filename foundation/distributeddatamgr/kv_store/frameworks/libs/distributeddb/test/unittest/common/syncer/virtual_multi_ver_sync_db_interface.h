@@ -34,57 +34,57 @@ public:
 
     std::vector<uint8_t> GetIdentifier() const override;
 
-    void GetMaxTimestamp(Timestamp &stamp) const override;
+    void GetMaxTimestamp(Timestamp& stamp) const override;
 
-    int GetMetaData(const Key &key, Value &value) const override;
+    int GetMetaData(const Key& key, Value& value) const override;
 
-    int PutMetaData(const Key &key, const Value &value, bool isInTransaction) override;
+    int PutMetaData(const Key& key, const Value& value, bool isInTransaction) override;
 
     // Delete multiple meta data records in a transaction.
-    int DeleteMetaData(const std::vector<Key> &keys) override;
+    int DeleteMetaData(const std::vector<Key>& keys) override;
 
     // Delete multiple meta data records with key prefix in a transaction.
-    int DeleteMetaDataByPrefixKey(const Key &keyPrefix) const override;
+    int DeleteMetaDataByPrefixKey(const Key& keyPrefix) const override;
 
-    int GetAllMetaKeys(std::vector<Key> &keys) const override;
+    int GetAllMetaKeys(std::vector<Key>& keys) const override;
 
-    bool IsCommitExisted(const MultiVerCommitNode &) const override;
+    bool IsCommitExisted(const MultiVerCommitNode&) const override;
 
-    int GetDeviceLatestCommit(std::map<std::string, MultiVerCommitNode> &) const override;
+    int GetDeviceLatestCommit(std::map<std::string, MultiVerCommitNode>&) const override;
 
-    int GetCommitTree(const std::map<std::string, MultiVerCommitNode> &,
-        std::vector<MultiVerCommitNode> &) const override;
+    int GetCommitTree(
+        const std::map<std::string, MultiVerCommitNode>&, std::vector<MultiVerCommitNode>&) const override;
 
-    int GetCommitData(const MultiVerCommitNode &commit, std::vector<MultiVerKvEntry *> &entries) const override;
+    int GetCommitData(const MultiVerCommitNode& commit, std::vector<MultiVerKvEntry*>& entries) const override;
 
-    MultiVerKvEntry *CreateKvEntry(const std::vector<uint8_t> &) override;
+    MultiVerKvEntry* CreateKvEntry(const std::vector<uint8_t>&) override;
 
-    void ReleaseKvEntry(const MultiVerKvEntry *entry) override;
+    void ReleaseKvEntry(const MultiVerKvEntry* entry) override;
 
-    bool IsValueSliceExisted(const ValueSliceHash &value) const override;
+    bool IsValueSliceExisted(const ValueSliceHash& value) const override;
 
-    int GetValueSlice(const ValueSliceHash &hashValue, ValueSlice &sliceValue) const override;
+    int GetValueSlice(const ValueSliceHash& hashValue, ValueSlice& sliceValue) const override;
 
-    int PutValueSlice(const ValueSliceHash &hashValue, const ValueSlice &sliceValue) const override;
+    int PutValueSlice(const ValueSliceHash& hashValue, const ValueSlice& sliceValue) const override;
 
-    int PutCommitData(const MultiVerCommitNode &commit, const std::vector<MultiVerKvEntry *> &entries,
-        const std::string &deviceName) override;
+    int PutCommitData(const MultiVerCommitNode& commit, const std::vector<MultiVerKvEntry*>& entries,
+        const std::string& deviceName) override;
 
-    int MergeSyncCommit(const MultiVerCommitNode &commit, const std::vector<MultiVerCommitNode> &commits) override;
+    int MergeSyncCommit(const MultiVerCommitNode& commit, const std::vector<MultiVerCommitNode>& commits) override;
 
     void NotifyStartSyncOperation() override {};
 
     void NotifyFinishSyncOperation() override {};
 
-    int TransferSyncCommitDevInfo(MultiVerCommitNode &commit, const std::string &devId, bool isSyncedIn) const override;
+    int TransferSyncCommitDevInfo(MultiVerCommitNode& commit, const std::string& devId, bool isSyncedIn) const override;
 
-    int Initialize(const std::string &deviceId);
+    int Initialize(const std::string& deviceId);
 
-    int GetData(const Key &key, Key &value);
+    int GetData(const Key& key, Key& value);
 
-    int PutData(const Key &key, const Key &value);
+    int PutData(const Key& key, const Key& value);
 
-    int DeleteData(const Key &key);
+    int DeleteData(const Key& key);
 
     int StartTransaction();
 
@@ -92,14 +92,14 @@ public:
 
     int DeleteDatabase();
 
-    const KvDBProperties &GetDbProperties() const override;
+    const KvDBProperties& GetDbProperties() const override;
 
 private:
     DistributedDBUnitTest::DistributedDBToolsUnitTest testTool_;
-    MultiVerNaturalStore *kvStore_;
-    MultiVerNaturalStoreConnection *connection_;
+    MultiVerNaturalStore* kvStore_;
+    MultiVerNaturalStoreConnection* connection_;
     KvDBProperties properties_;
 };
-}  // namespace DistributedDB
+} // namespace DistributedDB
 #endif // OMIT_MULTI_VER
 #endif // VIRTUAL_MULTI_VER_SYNC_INTERFACE

@@ -21,9 +21,7 @@
 namespace OHOS {
 namespace Media {
 namespace OSAL {
-ScopedLock::ScopedLock() : mutex_(nullptr)
-{
-}
+ScopedLock::ScopedLock() : mutex_(nullptr) {}
 
 ScopedLock::ScopedLock(Mutex& mutex) : mutex_(&mutex)
 {

@@ -305,4 +305,4 @@ HWTEST_F(RSAnimationTest, PauseTest002, Level1)
     rsAnimation.Pause();
     ASSERT_NE(per, nullptr);
 }
-}
+} // namespace OHOS::Rosen

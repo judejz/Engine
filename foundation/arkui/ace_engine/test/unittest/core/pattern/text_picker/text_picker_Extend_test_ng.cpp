@@ -1457,7 +1457,7 @@ HWTEST_F(TextPickerExTestNg, GetOptionsMultiStr001, TestSize.Level1)
      */
     auto theme = MockPipelineContext::GetCurrent()->GetTheme<PickerTheme>();
     TextPickerModelNG::GetInstance()->Create(theme, TEXT);
-    auto frameNode =ViewStackProcessor::GetInstance()->GetMainFrameNode();
+    auto frameNode = ViewStackProcessor::GetInstance()->GetMainFrameNode();
     ASSERT_NE(frameNode, nullptr);
     auto pickerPattern = frameNode->GetPattern<TextPickerPattern>();
     ASSERT_NE(pickerPattern, nullptr);

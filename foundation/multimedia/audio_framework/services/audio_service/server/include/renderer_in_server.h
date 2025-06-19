@@ -31,12 +31,14 @@ public:
     virtual ~StreamCallbacks() = default;
     void OnStatusUpdate(IOperation operation) override;
     int32_t OnWriteData(size_t length) override;
+
 private:
     uint32_t streamIndex_ = 0;
 };
 
-class RendererInServer : public IStatusCallback, public IWriteCallback,
-    public std::enable_shared_from_this<RendererInServer> {
+class RendererInServer : public IStatusCallback,
+                         public IWriteCallback,
+                         public std::enable_shared_from_this<RendererInServer> {
 public:
     RendererInServer(AudioProcessConfig processConfig, std::weak_ptr<IStreamListener> streamListener);
     virtual ~RendererInServer();
@@ -45,8 +47,8 @@ public:
     void HandleOperationFlushed();
     int32_t OnWriteData(size_t length) override;
 
-    int32_t ResolveBuffer(std::shared_ptr<OHAudioBuffer> &buffer);
-    int32_t GetSessionId(uint32_t &sessionId);
+    int32_t ResolveBuffer(std::shared_ptr<OHAudioBuffer>& buffer);
+    int32_t GetSessionId(uint32_t& sessionId);
     int32_t Start();
     int32_t Pause();
     int32_t Flush();
@@ -54,21 +56,21 @@ public:
     int32_t Stop();
     int32_t Release();
 
-    int32_t GetAudioTime(uint64_t &framePos, uint64_t &timestamp);
-    int32_t GetAudioPosition(uint64_t &framePos, uint64_t &timestamp);
-    int32_t GetLatency(uint64_t &latency);
+    int32_t GetAudioTime(uint64_t& framePos, uint64_t& timestamp);
+    int32_t GetAudioPosition(uint64_t& framePos, uint64_t& timestamp);
+    int32_t GetLatency(uint64_t& latency);
     int32_t SetRate(int32_t rate);
     int32_t SetLowPowerVolume(float volume);
-    int32_t GetLowPowerVolume(float &volume);
+    int32_t GetLowPowerVolume(float& volume);
     int32_t SetAudioEffectMode(int32_t effectMode);
-    int32_t GetAudioEffectMode(int32_t &effectMode);
+    int32_t GetAudioEffectMode(int32_t& effectMode);
     int32_t SetPrivacyType(int32_t privacyType);
-    int32_t GetPrivacyType(int32_t &privacyType);
+    int32_t GetPrivacyType(int32_t& privacyType);
 
     int32_t SetOffloadMode(int32_t state, bool isAppBack);
     int32_t UnsetOffloadMode();
-    int32_t GetOffloadApproximatelyCacheTime(uint64_t &timestamp, uint64_t &paWriteIndex,
-        uint64_t &cacheTimeDsp, uint64_t &cacheTimePa);
+    int32_t GetOffloadApproximatelyCacheTime(
+        uint64_t& timestamp, uint64_t& paWriteIndex, uint64_t& cacheTimeDsp, uint64_t& cacheTimePa);
     int32_t OffloadSetVolume(float volume);
     int32_t UpdateSpatializationState(bool spatializationEnabled, bool headTrackingEnabled);
 
@@ -77,7 +79,7 @@ public:
     int32_t InitBufferStatus();
     int32_t UpdateWriteIndex();
     BufferDesc DequeueBuffer(size_t length);
-    void VolumeHandle(BufferDesc &desc);
+    void VolumeHandle(BufferDesc& desc);
     int32_t WriteData();
     void WriteEmptyData();
     int32_t DrainAudioBuffer();
@@ -96,15 +98,17 @@ public:
     int32_t SetSilentModeAndMixWithOthers(bool on);
     int32_t SetClientVolume();
     int32_t GetActualStreamManagerType() const noexcept;
+
 public:
     const AudioProcessConfig processConfig_;
+
 private:
     void OnStatusUpdateSub(IOperation operation);
     bool IsHighResolution() const noexcept;
     void DoFadingOut(BufferDesc& bufferDesc);
-    void WriteMuteDataSysEvent(uint8_t *buffer, size_t bufferSize);
+    void WriteMuteDataSysEvent(uint8_t* buffer, size_t bufferSize);
     void ReportDataToResSched(bool isSilent);
-    void OtherStreamEnqueue(const BufferDesc &bufferDesc);
+    void OtherStreamEnqueue(const BufferDesc& bufferDesc);
     void StandByCheck();
     bool ShouldEnableStandBy();
 
@@ -136,7 +140,7 @@ private:
     size_t spanSizeInFrame_ = 0;
     size_t spanSizeInByte_ = 0;
     size_t byteSizePerFrame_ = 0;
-    bool isBufferConfiged_  = false;
+    bool isBufferConfiged_ = false;
     std::atomic<bool> isInited_ = false;
     std::shared_ptr<OHAudioBuffer> audioServerBuffer_ = nullptr;
     std::atomic<size_t> needForceWrite_ = 0;
@@ -151,7 +155,7 @@ private:
     bool resetTime_ = false;
     uint64_t resetTimestamp_ = 0;
     std::mutex writeLock_;
-    FILE *dumpC2S_ = nullptr; // client to server dump file
+    FILE* dumpC2S_ = nullptr; // client to server dump file
     std::string dumpFileName_ = "";
     ManagerType managerType_;
     std::mutex fadeoutLock_;

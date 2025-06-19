@@ -30,35 +30,35 @@
 
 namespace DistributedDB {
 namespace {
-    int GetEntriesFromItems(std::vector<SingleVerKvEntry *> &entries, const std::vector<VirtualDataItem> &dataItems)
-    {
-        int errCode = E_OK;
-        for (const auto &item : dataItems) {
-            auto entry = new (std::nothrow) GenericSingleVerKvEntry();
-            if (entry == nullptr) {
-                LOGE("Create entry failed.");
-                errCode = -E_OUT_OF_MEMORY;
-                break;
-            }
-            DataItem storageItem;
-            storageItem.key = item.key;
-            storageItem.value = item.value;
-            storageItem.flag = item.flag;
-            storageItem.timestamp = item.timestamp;
-            storageItem.writeTimestamp = item.writeTimestamp;
-            entry->SetEntryData(std::move(storageItem));
-            entries.push_back(entry);
+int GetEntriesFromItems(std::vector<SingleVerKvEntry*>& entries, const std::vector<VirtualDataItem>& dataItems)
+{
+    int errCode = E_OK;
+    for (const auto& item : dataItems) {
+        auto entry = new (std::nothrow) GenericSingleVerKvEntry();
+        if (entry == nullptr) {
+            LOGE("Create entry failed.");
+            errCode = -E_OUT_OF_MEMORY;
+            break;
         }
-        if (errCode != E_OK) {
-            for (auto &kvEntry : entries) {
-                delete kvEntry;
-                kvEntry = nullptr;
-            }
-            entries.clear();
-        }
-        return errCode;
+        DataItem storageItem;
+        storageItem.key = item.key;
+        storageItem.value = item.value;
+        storageItem.flag = item.flag;
+        storageItem.timestamp = item.timestamp;
+        storageItem.writeTimestamp = item.writeTimestamp;
+        entry->SetEntryData(std::move(storageItem));
+        entries.push_back(entry);
     }
+    if (errCode != E_OK) {
+        for (auto& kvEntry : entries) {
+            delete kvEntry;
+            kvEntry = nullptr;
+        }
+        entries.clear();
+    }
+    return errCode;
 }
+} // namespace
 
 VirtualSingleVerSyncDBInterface::VirtualSingleVerSyncDBInterface()
 {
@@ -71,15 +71,11 @@ int VirtualSingleVerSyncDBInterface::GetInterfaceType() const
     return SYNC_SVD;
 }
 
-void VirtualSingleVerSyncDBInterface::IncRefCount()
-{
-}
+void VirtualSingleVerSyncDBInterface::IncRefCount() {}
 
-void VirtualSingleVerSyncDBInterface::DecRefCount()
-{
-}
+void VirtualSingleVerSyncDBInterface::DecRefCount() {}
 
-void VirtualSingleVerSyncDBInterface::SetIdentifier(std::vector<uint8_t> &identifier)
+void VirtualSingleVerSyncDBInterface::SetIdentifier(std::vector<uint8_t>& identifier)
 {
     identifier_ = std::move(identifier);
 }
@@ -89,7 +85,7 @@ std::vector<uint8_t> VirtualSingleVerSyncDBInterface::GetIdentifier() const
     return identifier_;
 }
 
-int VirtualSingleVerSyncDBInterface::GetMetaData(const Key &key, Value &value) const
+int VirtualSingleVerSyncDBInterface::GetMetaData(const Key& key, Value& value) const
 {
     if (readBusy_) {
         return -E_BUSY;
@@ -102,7 +98,7 @@ int VirtualSingleVerSyncDBInterface::GetMetaData(const Key &key, Value &value) c
     return -E_NOT_FOUND;
 }
 
-int VirtualSingleVerSyncDBInterface::PutMetaData(const Key &key, const Value &value, bool isInTransaction)
+int VirtualSingleVerSyncDBInterface::PutMetaData(const Key& key, const Value& value, bool isInTransaction)
 {
     (void)isInTransaction;
     if (busy_) {
@@ -112,15 +108,15 @@ int VirtualSingleVerSyncDBInterface::PutMetaData(const Key &key, const Value &va
     return E_OK;
 }
 
-int VirtualSingleVerSyncDBInterface::DeleteMetaData(const std::vector<Key> &keys)
+int VirtualSingleVerSyncDBInterface::DeleteMetaData(const std::vector<Key>& keys)
 {
-    for (const auto &key : keys) {
+    for (const auto& key : keys) {
         (void)metadata_.erase(key);
     }
     return E_OK;
 }
 
-int VirtualSingleVerSyncDBInterface::GetAllMetaKeys(std::vector<Key> &keys) const
+int VirtualSingleVerSyncDBInterface::GetAllMetaKeys(std::vector<Key>& keys) const
 {
     for (auto iter = metadata_.begin(); iter != metadata_.end(); ++iter) {
         keys.push_back(iter->first);
@@ -129,21 +125,21 @@ int VirtualSingleVerSyncDBInterface::GetAllMetaKeys(std::vector<Key> &keys) cons
     return E_OK;
 }
 
-int VirtualSingleVerSyncDBInterface::GetSyncData(Timestamp begin, Timestamp end, std::vector<DataItem> &dataItems,
-    ContinueToken &continueStmtToken, const DataSizeSpecInfo &dataSizeInfo) const
+int VirtualSingleVerSyncDBInterface::GetSyncData(Timestamp begin, Timestamp end, std::vector<DataItem>& dataItems,
+    ContinueToken& continueStmtToken, const DataSizeSpecInfo& dataSizeInfo) const
 {
     return -E_NOT_SUPPORT;
 }
 
-int VirtualSingleVerSyncDBInterface::GetSyncDataNext(std::vector<DataItem> &dataItems, ContinueToken &continueStmtToken,
-    const DataSizeSpecInfo &dataSizeInfo) const
+int VirtualSingleVerSyncDBInterface::GetSyncDataNext(
+    std::vector<DataItem>& dataItems, ContinueToken& continueStmtToken, const DataSizeSpecInfo& dataSizeInfo) const
 {
     return -E_NOT_SUPPORT;
 }
 
 void VirtualSingleVerSyncDBInterface::ReleaseContinueToken(ContinueToken& continueStmtToken) const
 {
-    VirtualContinueToken *token = static_cast<VirtualContinueToken *>(continueStmtToken);
+    VirtualContinueToken* token = static_cast<VirtualContinueToken*>(continueStmtToken);
     if (token != nullptr) {
         delete token;
         continueStmtToken = nullptr;
@@ -164,7 +160,7 @@ bool VirtualSingleVerSyncDBInterface::CheckCompatible(const std::string& schema,
     return (schemaObj_.CompareAgainstSchemaString(schema) == -E_SCHEMA_EQUAL_EXACTLY);
 }
 
-int VirtualSingleVerSyncDBInterface::PutData(const Key &key, const Value &value, const Timestamp &time, int flag)
+int VirtualSingleVerSyncDBInterface::PutData(const Key& key, const Value& value, const Timestamp& time, int flag)
 {
     VirtualDataItem item;
     item.key = key;
@@ -187,7 +183,7 @@ void VirtualSingleVerSyncDBInterface::GetMaxTimestamp(Timestamp& stamp) const
     LOGD("VirtualSingleVerSyncDBInterface::GetMaxTimestamp time = %" PRIu64, stamp);
 }
 
-int VirtualSingleVerSyncDBInterface::RemoveDeviceData(const std::string &deviceName, bool isNeedNotify)
+int VirtualSingleVerSyncDBInterface::RemoveDeviceData(const std::string& deviceName, bool isNeedNotify)
 {
     std::lock_guard<std::mutex> autoLock(deviceDataLock_);
     deviceData_.erase(deviceName);
@@ -195,7 +191,7 @@ int VirtualSingleVerSyncDBInterface::RemoveDeviceData(const std::string &deviceN
     if (deviceMapping_.find(deviceName) != deviceMapping_.end()) {
         devId = deviceMapping_[deviceName];
     }
-    for (auto &item : dbData_) {
+    for (auto& item : dbData_) {
         if (item.deviceId == devId && devId > 0) {
             item.flag = VirtualDataItem::DELETE_FLAG;
         }
@@ -204,10 +200,10 @@ int VirtualSingleVerSyncDBInterface::RemoveDeviceData(const std::string &deviceN
     return E_OK;
 }
 
-int VirtualSingleVerSyncDBInterface::GetSyncData(const Key &key, VirtualDataItem &dataItem)
+int VirtualSingleVerSyncDBInterface::GetSyncData(const Key& key, VirtualDataItem& dataItem)
 {
-    auto iter = std::find_if(dbData_.begin(), dbData_.end(),
-        [key](const VirtualDataItem& item) { return item.key == key; });
+    auto iter =
+        std::find_if(dbData_.begin(), dbData_.end(), [key](const VirtualDataItem& item) { return item.key == key; });
     if (iter != dbData_.end()) {
         if (iter->flag == VirtualDataItem::DELETE_FLAG) {
             return -E_NOT_FOUND;
@@ -224,8 +220,8 @@ int VirtualSingleVerSyncDBInterface::GetSyncData(const Key &key, VirtualDataItem
 }
 
 int VirtualSingleVerSyncDBInterface::GetSyncData(Timestamp begin, Timestamp end,
-    std::vector<SingleVerKvEntry *> &entries, ContinueToken &continueStmtToken,
-    const DataSizeSpecInfo &dataSizeInfo) const
+    std::vector<SingleVerKvEntry*>& entries, ContinueToken& continueStmtToken,
+    const DataSizeSpecInfo& dataSizeInfo) const
 {
     std::vector<VirtualDataItem> dataItems;
     int errCode = GetSyncData(begin, end, dataSizeInfo, dataItems, continueStmtToken);
@@ -240,8 +236,8 @@ int VirtualSingleVerSyncDBInterface::GetSyncData(Timestamp begin, Timestamp end,
     return errCode;
 }
 
-int VirtualSingleVerSyncDBInterface::GetSyncDataNext(std::vector<SingleVerKvEntry *> &entries,
-    ContinueToken &continueStmtToken, const DataSizeSpecInfo &dataSizeInfo) const
+int VirtualSingleVerSyncDBInterface::GetSyncDataNext(std::vector<SingleVerKvEntry*>& entries,
+    ContinueToken& continueStmtToken, const DataSizeSpecInfo& dataSizeInfo) const
 {
     if (continueStmtToken == nullptr) {
         return -E_INVALID_ARGS;
@@ -250,7 +246,7 @@ int VirtualSingleVerSyncDBInterface::GetSyncDataNext(std::vector<SingleVerKvEntr
     if (errCode != E_OK) {
         return errCode;
     }
-    VirtualContinueToken *token = static_cast<VirtualContinueToken *>(continueStmtToken);
+    VirtualContinueToken* token = static_cast<VirtualContinueToken*>(continueStmtToken);
     Timestamp currentWaterMark = 0;
     std::vector<VirtualDataItem> dataItems;
     bool isFinished = GetDataInner(token->begin, token->end, currentWaterMark, dataSizeInfo, dataItems);
@@ -268,8 +264,8 @@ int VirtualSingleVerSyncDBInterface::GetSyncDataNext(std::vector<SingleVerKvEntr
     return isFinished ? E_OK : -E_UNFINISHED;
 }
 
-int VirtualSingleVerSyncDBInterface::GetSyncData(Timestamp begin, Timestamp end, const DataSizeSpecInfo &dataSizeInfo,
-    std::vector<VirtualDataItem> &dataItems, ContinueToken &continueStmtToken) const
+int VirtualSingleVerSyncDBInterface::GetSyncData(Timestamp begin, Timestamp end, const DataSizeSpecInfo& dataSizeInfo,
+    std::vector<VirtualDataItem>& dataItems, ContinueToken& continueStmtToken) const
 {
     if (getDataDelayTime_ > 0) {
         std::this_thread::sleep_for(std::chrono::milliseconds(getDataDelayTime_));
@@ -281,7 +277,7 @@ int VirtualSingleVerSyncDBInterface::GetSyncData(Timestamp begin, Timestamp end,
     Timestamp currentWaterMark = 0;
     bool isFinished = GetDataInner(begin, end, currentWaterMark, dataSizeInfo, dataItems);
     if (!isFinished) {
-        VirtualContinueToken *token = new(std::nothrow) VirtualContinueToken();
+        VirtualContinueToken* token = new (std::nothrow) VirtualContinueToken();
         if (token == nullptr) {
             LOGD("virtual alloc token failed");
             dataItems.clear();
@@ -290,7 +286,7 @@ int VirtualSingleVerSyncDBInterface::GetSyncData(Timestamp begin, Timestamp end,
         currentWaterMark++;
         token->begin = currentWaterMark;
         token->end = end;
-        continueStmtToken = static_cast<VirtualContinueToken *>(token);
+        continueStmtToken = static_cast<VirtualContinueToken*>(token);
     }
     LOGD("dataItems size %zu", dataItems.size());
     return isFinished ? E_OK : -E_UNFINISHED;
@@ -301,8 +297,8 @@ void VirtualSingleVerSyncDBInterface::SetSaveDataDelayTime(uint64_t milliDelayTi
     saveDataDelayTime_ = milliDelayTime;
 }
 
-int VirtualSingleVerSyncDBInterface::GetSyncDataNext(std::vector<VirtualDataItem>& dataItems,
-    uint32_t blockSize, ContinueToken& continueStmtToken) const
+int VirtualSingleVerSyncDBInterface::GetSyncDataNext(
+    std::vector<VirtualDataItem>& dataItems, uint32_t blockSize, ContinueToken& continueStmtToken) const
 {
     if (continueStmtToken == nullptr) {
         return -E_NOT_SUPPORT;
@@ -310,8 +306,7 @@ int VirtualSingleVerSyncDBInterface::GetSyncDataNext(std::vector<VirtualDataItem
     return 0;
 }
 
-int VirtualSingleVerSyncDBInterface::PutSyncData(std::vector<VirtualDataItem>& dataItems,
-    const std::string &deviceName)
+int VirtualSingleVerSyncDBInterface::PutSyncData(std::vector<VirtualDataItem>& dataItems, const std::string& deviceName)
 {
     if (dataItems.size() > 0 && deviceMapping_.find(deviceName) == deviceMapping_.end()) {
         availableDeviceId_++;
@@ -320,8 +315,8 @@ int VirtualSingleVerSyncDBInterface::PutSyncData(std::vector<VirtualDataItem>& d
     }
     for (auto iter = dataItems.begin(); iter != dataItems.end(); ++iter) {
         LOGD("PutSyncData");
-        auto dbDataIter = std::find_if(dbData_.begin(), dbData_.end(),
-            [iter](VirtualDataItem item) { return item.key == iter->key; });
+        auto dbDataIter = std::find_if(
+            dbData_.begin(), dbData_.end(), [iter](VirtualDataItem item) { return item.key == iter->key; });
         if ((dbDataIter != dbData_.end()) && (dbDataIter->writeTimestamp < iter->writeTimestamp)) {
             // if has conflict, compare writeTimestamp
             LOGI("conflict data time local %" PRIu64 ", remote %" PRIu64, dbDataIter->writeTimestamp,
@@ -357,12 +352,12 @@ void VirtualSingleVerSyncDBInterface::SetSchemaInfo(const std::string& schema)
     schemaObj_.ParseFromSchemaString(schema);
 }
 
-const KvDBProperties &VirtualSingleVerSyncDBInterface::GetDbProperties() const
+const KvDBProperties& VirtualSingleVerSyncDBInterface::GetDbProperties() const
 {
     return properties_;
 }
 
-int VirtualSingleVerSyncDBInterface::GetSecurityOption(SecurityOption &option) const
+int VirtualSingleVerSyncDBInterface::GetSecurityOption(SecurityOption& option) const
 {
     if (getSecurityOptionCallBack_) {
         return getSecurityOptionCallBack_(option);
@@ -379,12 +374,12 @@ bool VirtualSingleVerSyncDBInterface::IsReadable() const
     return true;
 }
 
-void VirtualSingleVerSyncDBInterface::SetSecurityOption(SecurityOption &option)
+void VirtualSingleVerSyncDBInterface::SetSecurityOption(SecurityOption& option)
 {
     secOption_ = option;
 }
 
-void VirtualSingleVerSyncDBInterface::NotifyRemotePushFinished(const std::string &targetId) const
+void VirtualSingleVerSyncDBInterface::NotifyRemotePushFinished(const std::string& targetId) const
 {
     std::lock_guard<std::mutex> autoLock(pushNotifierMutex_);
     if (pushNotifier_) {
@@ -393,15 +388,15 @@ void VirtualSingleVerSyncDBInterface::NotifyRemotePushFinished(const std::string
     }
 }
 
-int VirtualSingleVerSyncDBInterface::GetDatabaseCreateTimestamp(Timestamp &outTime) const
+int VirtualSingleVerSyncDBInterface::GetDatabaseCreateTimestamp(Timestamp& outTime) const
 {
     outTime = dbCreateTime_;
     return E_OK;
 }
 
-int VirtualSingleVerSyncDBInterface::GetSyncData(QueryObject &query, const SyncTimeRange &timeRange,
-    const DataSizeSpecInfo &dataSizeInfo, ContinueToken &continueStmtToken,
-    std::vector<SingleVerKvEntry *> &entries) const
+int VirtualSingleVerSyncDBInterface::GetSyncData(QueryObject& query, const SyncTimeRange& timeRange,
+    const DataSizeSpecInfo& dataSizeInfo, ContinueToken& continueStmtToken,
+    std::vector<SingleVerKvEntry*>& entries) const
 {
     if (getDataDelayTime_ > 0) {
         std::this_thread::sleep_for(std::chrono::milliseconds(getDataDelayTime_));
@@ -410,12 +405,12 @@ int VirtualSingleVerSyncDBInterface::GetSyncData(QueryObject &query, const SyncT
     if (errCode != E_OK) {
         return errCode;
     }
-    const auto &startKey = query.GetPrefixKey();
+    const auto& startKey = query.GetPrefixKey();
     Key endKey = startKey;
     endKey.resize(DBConstant::MAX_KEY_SIZE, UCHAR_MAX);
 
     std::vector<VirtualDataItem> dataItems;
-    for (const auto &data : dbData_) {
+    for (const auto& data : dbData_) {
         // Only get local data.
         if (!data.isLocal) {
             continue;
@@ -426,8 +421,8 @@ int VirtualSingleVerSyncDBInterface::GetSyncData(QueryObject &query, const SyncT
                 dataItems.push_back(data);
             }
         } else {
-            if (data.timestamp >= timeRange.beginTime && data.timestamp < timeRange.endTime &&
-                data.key >= startKey && data.key <= endKey) {
+            if (data.timestamp >= timeRange.beginTime && data.timestamp < timeRange.endTime && data.key >= startKey &&
+                data.key <= endKey) {
                 dataItems.push_back(data);
             }
         }
@@ -437,7 +432,7 @@ int VirtualSingleVerSyncDBInterface::GetSyncData(QueryObject &query, const SyncT
     return GetEntriesFromItems(entries, dataItems);
 }
 
-int VirtualSingleVerSyncDBInterface::DeleteMetaDataByPrefixKey(const Key &keyPrefix) const
+int VirtualSingleVerSyncDBInterface::DeleteMetaDataByPrefixKey(const Key& keyPrefix) const
 {
     size_t prefixKeySize = keyPrefix.size();
     for (auto iter = metadata_.begin(); iter != metadata_.end();) {
@@ -451,7 +446,7 @@ int VirtualSingleVerSyncDBInterface::DeleteMetaDataByPrefixKey(const Key &keyPre
     return E_OK;
 }
 
-int VirtualSingleVerSyncDBInterface::GetCompressionOption(bool &needCompressOnSync, uint8_t &compressionRate) const
+int VirtualSingleVerSyncDBInterface::GetCompressionOption(bool& needCompressOnSync, uint8_t& compressionRate) const
 {
     if (compressSync_) {
         needCompressOnSync = true;
@@ -460,7 +455,7 @@ int VirtualSingleVerSyncDBInterface::GetCompressionOption(bool &needCompressOnSy
     return E_OK;
 }
 
-int VirtualSingleVerSyncDBInterface::GetCompressionAlgo(std::set<CompressAlgorithm> &algorithmSet) const
+int VirtualSingleVerSyncDBInterface::GetCompressionAlgo(std::set<CompressAlgorithm>& algorithmSet) const
 {
     if (compressSync_) {
         DataCompression::GetCompressionAlgo(algorithmSet);
@@ -468,24 +463,24 @@ int VirtualSingleVerSyncDBInterface::GetCompressionAlgo(std::set<CompressAlgorit
     return E_OK;
 }
 
-int VirtualSingleVerSyncDBInterface::PutSyncData(const DataItem &item)
+int VirtualSingleVerSyncDBInterface::PutSyncData(const DataItem& item)
 {
     return E_OK;
 }
 
-int VirtualSingleVerSyncDBInterface::CheckAndInitQueryCondition(QueryObject &query) const
+int VirtualSingleVerSyncDBInterface::CheckAndInitQueryCondition(QueryObject& query) const
 {
     return E_OK;
 }
 
-int VirtualSingleVerSyncDBInterface::InterceptData(std::vector<SingleVerKvEntry *> &entries,
-    const std::string &sourceID, const std::string &targetID, bool isPush) const
+int VirtualSingleVerSyncDBInterface::InterceptData(std::vector<SingleVerKvEntry*>& entries, const std::string& sourceID,
+    const std::string& targetID, bool isPush) const
 {
     return E_OK;
 }
 
-int VirtualSingleVerSyncDBInterface::PutSyncDataWithQuery(const QueryObject &query,
-    const std::vector<SingleVerKvEntry *> &entries, const std::string &deviceName)
+int VirtualSingleVerSyncDBInterface::PutSyncDataWithQuery(
+    const QueryObject& query, const std::vector<SingleVerKvEntry*>& entries, const std::string& deviceName)
 {
     std::function<void()> callback;
     {
@@ -498,7 +493,7 @@ int VirtualSingleVerSyncDBInterface::PutSyncDataWithQuery(const QueryObject &que
     std::this_thread::sleep_for(std::chrono::milliseconds(saveDataDelayTime_));
     std::vector<VirtualDataItem> dataItems;
     for (auto kvEntry : entries) {
-        auto genericKvEntry = static_cast<GenericSingleVerKvEntry *>(kvEntry);
+        auto genericKvEntry = static_cast<GenericSingleVerKvEntry*>(kvEntry);
         VirtualDataItem item;
         genericKvEntry->GetKey(item.key);
         genericKvEntry->GetValue(item.value);
@@ -511,18 +506,18 @@ int VirtualSingleVerSyncDBInterface::PutSyncDataWithQuery(const QueryObject &que
     return PutSyncData(dataItems, deviceName);
 }
 
-int VirtualSingleVerSyncDBInterface::AddSubscribe(const std::string &subscribeId, const QueryObject &query,
-    bool needCacheSubscribe)
+int VirtualSingleVerSyncDBInterface::AddSubscribe(
+    const std::string& subscribeId, const QueryObject& query, bool needCacheSubscribe)
 {
     return E_OK;
 }
 
-int VirtualSingleVerSyncDBInterface::RemoveSubscribe(const std::string &subscribeId)
+int VirtualSingleVerSyncDBInterface::RemoveSubscribe(const std::string& subscribeId)
 {
     return E_OK;
 }
 
-int VirtualSingleVerSyncDBInterface::RemoveSubscribe(const std::vector<std::string> &subscribeIds)
+int VirtualSingleVerSyncDBInterface::RemoveSubscribe(const std::vector<std::string>& subscribeIds)
 {
     return E_OK;
 }
@@ -533,19 +528,19 @@ void VirtualSingleVerSyncDBInterface::SetBusy(bool busy, bool readBusy)
     readBusy_ = readBusy;
 }
 
-void VirtualSingleVerSyncDBInterface::PutDeviceData(const std::string &deviceName, const Key &key, const Value &value)
+void VirtualSingleVerSyncDBInterface::PutDeviceData(const std::string& deviceName, const Key& key, const Value& value)
 {
     std::lock_guard<std::mutex> autoLock(deviceDataLock_);
     deviceData_[deviceName][key] = value;
 }
 
-void VirtualSingleVerSyncDBInterface::GetDeviceData(const std::string &deviceName, const Key &key, Value &value)
+void VirtualSingleVerSyncDBInterface::GetDeviceData(const std::string& deviceName, const Key& key, Value& value)
 {
     std::lock_guard<std::mutex> autoLock(deviceDataLock_);
     value = deviceData_[deviceName][key];
 }
 
-void VirtualSingleVerSyncDBInterface::SetDbProperties(KvDBProperties &kvDBProperties)
+void VirtualSingleVerSyncDBInterface::SetDbProperties(KvDBProperties& kvDBProperties)
 {
     properties_ = kvDBProperties;
 }
@@ -585,11 +580,11 @@ void VirtualSingleVerSyncDBInterface::ResetDataControl()
     expectedErrCode_ = E_OK;
 }
 
-bool VirtualSingleVerSyncDBInterface::GetDataInner(Timestamp begin, Timestamp end, Timestamp &currentWaterMark,
-    const DataSizeSpecInfo &dataSizeInfo, std::vector<VirtualDataItem> &dataItems) const
+bool VirtualSingleVerSyncDBInterface::GetDataInner(Timestamp begin, Timestamp end, Timestamp& currentWaterMark,
+    const DataSizeSpecInfo& dataSizeInfo, std::vector<VirtualDataItem>& dataItems) const
 {
     bool isFinished = true;
-    for (const auto &data : dbData_) {
+    for (const auto& data : dbData_) {
         if (data.isLocal) {
             if (dataItems.size() >= dataSizeInfo.packetSize) {
                 LOGD("virtual device dataItem size reach to packetSize=%u", dataSizeInfo.packetSize);
@@ -605,18 +600,18 @@ bool VirtualSingleVerSyncDBInterface::GetDataInner(Timestamp begin, Timestamp en
     return isFinished;
 }
 
-void VirtualSingleVerSyncDBInterface::SetSaveDataCallback(const std::function<void()> &callback)
+void VirtualSingleVerSyncDBInterface::SetSaveDataCallback(const std::function<void()>& callback)
 {
     std::lock_guard<std::mutex> autoLock(saveDataMutex_);
     saveDataCallback_ = callback;
 }
 
-void VirtualSingleVerSyncDBInterface::ForkGetSecurityOption(std::function<int(SecurityOption &)> callBack)
+void VirtualSingleVerSyncDBInterface::ForkGetSecurityOption(std::function<int(SecurityOption&)> callBack)
 {
     getSecurityOptionCallBack_ = callBack;
 }
 
-void VirtualSingleVerSyncDBInterface::SetPushNotifier(const std::function<void(const std::string &)> &pushNotifier)
+void VirtualSingleVerSyncDBInterface::SetPushNotifier(const std::function<void(const std::string&)>& pushNotifier)
 {
     std::lock_guard<std::mutex> autoLock(pushNotifierMutex_);
     pushNotifier_ = pushNotifier;
@@ -626,4 +621,4 @@ void VirtualSingleVerSyncDBInterface::SetCompressSync(bool compressSync)
 {
     compressSync_ = compressSync;
 }
-}  // namespace DistributedDB
+} // namespace DistributedDB

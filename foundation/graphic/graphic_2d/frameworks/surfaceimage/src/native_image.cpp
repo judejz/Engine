@@ -176,8 +176,8 @@ void OH_NativeImage_Destroy(OH_NativeImage** image)
     *image = nullptr;
 }
 
-int32_t OH_NativeImage_AcquireNativeWindowBuffer(OH_NativeImage* image,
-    OHNativeWindowBuffer** nativeWindowBuffer, int32_t* fenceFd)
+int32_t OH_NativeImage_AcquireNativeWindowBuffer(
+    OH_NativeImage* image, OHNativeWindowBuffer** nativeWindowBuffer, int32_t* fenceFd)
 {
     if (image == nullptr || image->consumer == nullptr || nativeWindowBuffer == nullptr || fenceFd == nullptr) {
         BLOGE("parameter error, please check input parameter");
@@ -186,8 +186,8 @@ int32_t OH_NativeImage_AcquireNativeWindowBuffer(OH_NativeImage* image,
     return image->consumer->AcquireNativeWindowBuffer(nativeWindowBuffer, fenceFd);
 }
 
-int32_t OH_NativeImage_ReleaseNativeWindowBuffer(OH_NativeImage* image,
-    OHNativeWindowBuffer* nativeWindowBuffer, int32_t fenceFd)
+int32_t OH_NativeImage_ReleaseNativeWindowBuffer(
+    OH_NativeImage* image, OHNativeWindowBuffer* nativeWindowBuffer, int32_t fenceFd)
 {
     if (image == nullptr || image->consumer == nullptr || nativeWindowBuffer == nullptr) {
         BLOGE("parameter error, please check input parameter");

@@ -38,7 +38,8 @@ RSEffectNode::SharedPtr RSEffectNode::Create(bool isRenderServiceNode, bool isTe
 }
 
 RSEffectNode::RSEffectNode(bool isRenderServiceNode, bool isTextureExportNode)
-    : RSNode(isRenderServiceNode, isTextureExportNode) {}
+    : RSNode(isRenderServiceNode, isTextureExportNode)
+{}
 
 } // namespace Rosen
 } // namespace OHOS

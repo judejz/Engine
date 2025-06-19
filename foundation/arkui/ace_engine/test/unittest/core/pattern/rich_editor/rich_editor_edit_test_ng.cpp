@@ -67,7 +67,6 @@ void RichEditorEditTestNg::TearDownTestSuite()
     TestNG::TearDownTestSuite();
 }
 
-
 /**
  * @tc.name: RichEditorInsertValue001
  * @tc.desc: test calc insert value object
@@ -351,7 +350,7 @@ HWTEST_F(RichEditorEditTestNg, CalcInsertValueObj002, TestSize.Level1)
 {
     /**
      * @tc.steps: step1. init and call function.
-    */
+     */
     ASSERT_NE(richEditorNode_, nullptr);
     auto richEditorPattern = richEditorNode_->GetPattern<RichEditorPattern>();
     ASSERT_NE(richEditorPattern, nullptr);
@@ -376,7 +375,7 @@ HWTEST_F(RichEditorEditTestNg, RedoDrag001, TestSize.Level1)
 {
     /**
      * @tc.steps: step1. init and call function.
-    */
+     */
     ASSERT_NE(richEditorNode_, nullptr);
     auto richEditorPattern = richEditorNode_->GetPattern<RichEditorPattern>();
     ASSERT_NE(richEditorPattern, nullptr);
@@ -397,7 +396,7 @@ HWTEST_F(RichEditorEditTestNg, UndoDrag001, TestSize.Level1)
 {
     /**
      * @tc.steps: step1. init and call function.
-    */
+     */
     ASSERT_NE(richEditorNode_, nullptr);
     auto richEditorPattern = richEditorNode_->GetPattern<RichEditorPattern>();
     ASSERT_NE(richEditorPattern, nullptr);
@@ -418,7 +417,7 @@ HWTEST_F(RichEditorEditTestNg, IsTouchInFrameArea001, TestSize.Level1)
 {
     /**
      * @tc.steps: step1. init and call function.
-    */
+     */
     ASSERT_NE(richEditorNode_, nullptr);
     auto richEditorPattern = richEditorNode_->GetPattern<RichEditorPattern>();
     ASSERT_NE(richEditorPattern, nullptr);
@@ -466,7 +465,7 @@ HWTEST_F(RichEditorEditTestNg, UpdateChildrenOffset002, TestSize.Level1)
 {
     /**
      * @tc.steps: step1. init and call function.
-    */
+     */
     ASSERT_NE(richEditorNode_, nullptr);
     auto richEditorPattern = richEditorNode_->GetPattern<RichEditorPattern>();
     ASSERT_NE(richEditorPattern, nullptr);
@@ -477,7 +476,7 @@ HWTEST_F(RichEditorEditTestNg, UpdateChildrenOffset002, TestSize.Level1)
     ASSERT_NE(host, nullptr);
     /**
      * @tc.steps: step2. change parameter and call function.
-    */
+     */
     AddSpan(INIT_VALUE_1);
     OHOS::Ace::RefPtr<OHOS::Ace::NG::SpanItem> spanItem1 = AceType::MakeRefPtr<ImageSpanItem>();
     richEditorPattern->spans_.emplace_back(spanItem1);
@@ -522,7 +521,7 @@ HWTEST_F(RichEditorEditTestNg, RichEditorToJsonValue002, TestSize.Level1)
 {
     /**
      * @tc.steps: step1. init and call function.
-    */
+     */
     ASSERT_NE(richEditorNode_, nullptr);
     auto richEditorPattern = richEditorNode_->GetPattern<RichEditorPattern>();
     ASSERT_NE(richEditorPattern, nullptr);
@@ -631,7 +630,7 @@ HWTEST_F(RichEditorEditTestNg, RedoDrag002, TestSize.Level1)
 {
     /**
      * @tc.steps: step1. init and call function.
-    */
+     */
     ASSERT_NE(richEditorNode_, nullptr);
     auto richEditorPattern = richEditorNode_->GetPattern<RichEditorPattern>();
     ASSERT_NE(richEditorPattern, nullptr);
@@ -654,7 +653,7 @@ HWTEST_F(RichEditorEditTestNg, HandleOnDragDropTextOperation001, TestSize.Level1
 {
     /**
      * @tc.steps: step1. init and call function.
-    */
+     */
     ASSERT_NE(richEditorNode_, nullptr);
     auto richEditorPattern = richEditorNode_->GetPattern<RichEditorPattern>();
     ASSERT_NE(richEditorPattern, nullptr);
@@ -676,7 +675,7 @@ HWTEST_F(RichEditorEditTestNg, UndoDrag002, TestSize.Level1)
 {
     /**
      * @tc.steps: step1. init and call function.
-    */
+     */
     ASSERT_NE(richEditorNode_, nullptr);
     auto richEditorPattern = richEditorNode_->GetPattern<RichEditorPattern>();
     ASSERT_NE(richEditorPattern, nullptr);
@@ -699,7 +698,7 @@ HWTEST_F(RichEditorEditTestNg, HandleOnDragInsertValueOperation001, TestSize.Lev
 {
     /**
      * @tc.steps: step1. init and call function.
-    */
+     */
     ASSERT_NE(richEditorNode_, nullptr);
     auto richEditorPattern = richEditorNode_->GetPattern<RichEditorPattern>();
     ASSERT_NE(richEditorPattern, nullptr);
@@ -724,7 +723,7 @@ HWTEST_F(RichEditorEditTestNg, RichEditorGetCrossOverHeight001, TestSize.Level1)
 {
     /**
      * @tc.steps: step1. init and call function.
-    */
+     */
     ASSERT_NE(richEditorNode_, nullptr);
     auto richEditorPattern = richEditorNode_->GetPattern<RichEditorPattern>();
     ASSERT_NE(richEditorPattern, nullptr);
@@ -1657,7 +1656,7 @@ HWTEST_F(RichEditorEditTestNg, InsertValueByPaste001, TestSize.Level1)
     richEditorPattern->InsertValueByPaste(pasteStr);
 
     richEditorPattern->OnAreaChangedInner();
-    OffsetF Offset = {1, 2};
+    OffsetF Offset = { 1, 2 };
     EXPECT_NE(richEditorPattern->GetPaintRectGlobalOffset(), Offset);
 }
 
@@ -1710,7 +1709,7 @@ HWTEST_F(RichEditorEditTestNg, SetSelection001, TestSize.Level1)
     richEditorPattern->InitScrollablePattern();
     EXPECT_EQ(richEditorPattern->GetScrollBar(), true);
 
-    Offset Offset = {1, 4};
+    Offset Offset = { 1, 4 };
     richEditorPattern->isTextChange_ = true;
     richEditorPattern->UpdateTextFieldManager(Offset, 1.0f);
     EXPECT_EQ(richEditorPattern->HasFocus(), false);
@@ -1728,8 +1727,8 @@ HWTEST_F(RichEditorEditTestNg, SetSelection001, TestSize.Level1)
     SelectionOptions options;
     options.menuPolicy = MenuPolicy::SHOW;
     richEditorPattern->HandleSelectOverlayWithOptions(options);
-    EXPECT_EQ(richEditorPattern->selectionMenuOffsetByMouse_.GetX(),
-        richEditorPattern->selectionMenuOffsetByMouse_.GetX());
+    EXPECT_EQ(
+        richEditorPattern->selectionMenuOffsetByMouse_.GetX(), richEditorPattern->selectionMenuOffsetByMouse_.GetX());
 
     int32_t start = 1;
     int32_t end = 3;
@@ -1738,8 +1737,8 @@ HWTEST_F(RichEditorEditTestNg, SetSelection001, TestSize.Level1)
 
     options.menuPolicy = MenuPolicy::HIDE;
     richEditorPattern->HandleSelectOverlayWithOptions(options);
-    EXPECT_EQ(richEditorPattern->selectionMenuOffsetByMouse_.GetX(),
-        richEditorPattern->selectionMenuOffsetByMouse_.GetX());
+    EXPECT_EQ(
+        richEditorPattern->selectionMenuOffsetByMouse_.GetX(), richEditorPattern->selectionMenuOffsetByMouse_.GetX());
 
     richEditorPattern->SetSelection(start, end, options);
     EXPECT_NE(richEditorPattern->textSelector_.GetEnd(), end);
@@ -1774,7 +1773,7 @@ HWTEST_F(RichEditorEditTestNg, CreateHandles001, TestSize.Level1)
     richEditorPattern->ShowHandles(true);
     EXPECT_EQ(richEditorPattern->showSelect_, true);
 
-    Offset textOffset = {1, 3};
+    Offset textOffset = { 1, 3 };
     EXPECT_NE(richEditorPattern->BetweenSelection(textOffset), true);
 
     richEditorPattern->CloseHandleAndSelect();
@@ -1823,7 +1822,7 @@ HWTEST_F(RichEditorEditTestNg, RefreshSelectOverlay001, TestSize.Level1)
     richEditorPattern->InitScrollablePattern();
     EXPECT_EQ(richEditorPattern->GetScrollBar(), true);
 
-    Offset Offset = {1, 4};
+    Offset Offset = { 1, 4 };
     richEditorPattern->isTextChange_ = true;
     richEditorPattern->UpdateTextFieldManager(Offset, 1.0f);
     EXPECT_EQ(richEditorPattern->HasFocus(), false);
@@ -1913,7 +1912,6 @@ HWTEST_F(RichEditorEditTestNg, GetTextBoxes001, TestSize.Level1)
     std::vector<RectF> res;
     auto ret = richEditorPattern->GetTextBoxes();
     EXPECT_EQ(ret, res);
-
 
     TextLineMetrics lineMetrics;
     richEditorPattern->GetLineCount();
@@ -2242,7 +2240,7 @@ HWTEST_F(RichEditorEditTestNg, VirtualKeyboardAreaChanged002, TestSize.Level1)
 {
     /**
      * @tc.steps: step1. init and call function.
-    */
+     */
     ASSERT_NE(richEditorNode_, nullptr);
     auto richEditorPattern = richEditorNode_->GetPattern<RichEditorPattern>();
     ASSERT_NE(richEditorPattern, nullptr);
@@ -2268,7 +2266,7 @@ HWTEST_F(RichEditorEditTestNg, GetSelectedBackgroundColor001, TestSize.Level1)
 {
     /**
      * @tc.steps: step1. init and call function.
-    */
+     */
     ASSERT_NE(richEditorNode_, nullptr);
     auto richEditorPattern = richEditorNode_->GetPattern<RichEditorPattern>();
     ASSERT_NE(richEditorPattern, nullptr);
@@ -2293,7 +2291,7 @@ HWTEST_F(RichEditorEditTestNg, HandleOnDragDrop001, TestSize.Level1)
 {
     /**
      * @tc.steps: step1. init and call function.
-    */
+     */
     ASSERT_NE(richEditorNode_, nullptr);
     auto richEditorPattern = richEditorNode_->GetPattern<RichEditorPattern>();
     ASSERT_NE(richEditorPattern, nullptr);
@@ -2324,7 +2322,7 @@ HWTEST_F(RichEditorEditTestNg, ResetKeyboardIfNeed001, TestSize.Level1)
 {
     /**
      * @tc.steps: step1. init and call function.
-    */
+     */
     ASSERT_NE(richEditorNode_, nullptr);
     auto richEditorPattern = richEditorNode_->GetPattern<RichEditorPattern>();
     ASSERT_NE(richEditorPattern, nullptr);
@@ -2351,7 +2349,7 @@ HWTEST_F(RichEditorEditTestNg, GetChangeSpanStyle001, TestSize.Level1)
 {
     /**
      * @tc.steps: step1. init and call function.
-    */
+     */
     ASSERT_NE(richEditorNode_, nullptr);
     auto richEditorPattern = richEditorNode_->GetPattern<RichEditorPattern>();
     ASSERT_NE(richEditorPattern, nullptr);
@@ -2388,7 +2386,7 @@ HWTEST_F(RichEditorEditTestNg, GetChangeSpanStyle001, TestSize.Level1)
     EXPECT_FALSE(spanTextStyle.has_value());
     /**
      * @tc.steps: step2. change parameter and call function.
-    */
+     */
     OHOS::Ace::RefPtr<OHOS::Ace::NG::SpanItem> spanItem3 = AceType::MakeRefPtr<ImageSpanItem>();
     richEditorPattern->spans_.emplace_back(spanItem3);
     lastInfo.SetSpanIndex(richEditorPattern->spans_.size() - 1);
@@ -2396,7 +2394,7 @@ HWTEST_F(RichEditorEditTestNg, GetChangeSpanStyle001, TestSize.Level1)
     EXPECT_FALSE(spanTextStyle.has_value());
     /**
      * @tc.steps: step4. change parameter and call function.
-    */
+     */
     lastInfo.SetEraseLength(lastLength - 1);
     richEditorPattern->GetChangeSpanStyle(changeValue, spanTextStyle, spanParaStyle, spanNode, spanIndex);
     EXPECT_FALSE(spanTextStyle.has_value());

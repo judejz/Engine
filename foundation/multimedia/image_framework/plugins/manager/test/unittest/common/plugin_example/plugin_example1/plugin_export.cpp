@@ -36,10 +36,8 @@ using std::string;
 static const string PACKAGE_NAME = "plugin_example1";
 using ImplClassMap = map<const string, PluginObjectCreatorFunc>;
 
-static ImplClassMap implClassMap = {
-    PLUGIN_EXPORT_REGISTER_CLASS(OHOS::PluginExample::LabelDetector)
-    PLUGIN_EXPORT_REGISTER_CLASS(OHOS::PluginExample::CloudLabelDetector)
-};
+static ImplClassMap implClassMap = { PLUGIN_EXPORT_REGISTER_CLASS(OHOS::PluginExample::LabelDetector)
+        PLUGIN_EXPORT_REGISTER_CLASS(OHOS::PluginExample::CloudLabelDetector) };
 
 bool PluginExternalStart()
 {
@@ -57,15 +55,15 @@ void PluginExternalStop()
     return;
 }
 
-OHOS::MultimediaPlugin::PluginClassBase *PluginExternalCreate(const string &className)
+OHOS::MultimediaPlugin::PluginClassBase* PluginExternalCreate(const string& className)
 {
-    IMAGE_LOGD("PluginExternalCreate: create object for package: %{public}s, class: %{public}s.",
-        PACKAGE_NAME.c_str(), className.c_str());
+    IMAGE_LOGD("PluginExternalCreate: create object for package: %{public}s, class: %{public}s.", PACKAGE_NAME.c_str(),
+        className.c_str());
 
     auto iter = implClassMap.find(className);
     if (iter == implClassMap.end()) {
-        IMAGE_LOGE("PluginExternalCreate: failed to find class: %{public}s, in package: %{public}s.",
-            className.c_str(), PACKAGE_NAME.c_str());
+        IMAGE_LOGE("PluginExternalCreate: failed to find class: %{public}s, in package: %{public}s.", className.c_str(),
+            PACKAGE_NAME.c_str());
         return nullptr;
     }
 

@@ -31,65 +31,62 @@ using namespace OHOS::Media::Plugins;
 using namespace OHOS::Media::Plugins::Ffmpeg;
 using namespace OHOS::MediaAVCodec;
 
-constexpr OHOS::HiviewDFX::HiLogLabel LABEL = {LOG_CORE, LOG_DOMAIN_AUDIO, "FFmpegEncoderPlugin"};
+constexpr OHOS::HiviewDFX::HiLogLabel LABEL = { LOG_CORE, LOG_DOMAIN_AUDIO, "FFmpegEncoderPlugin" };
 
-std::vector<std::string_view> codecVec = {
-    AVCodecCodecName::AUDIO_DECODER_MP3_NAME, AVCodecCodecName::AUDIO_DECODER_AAC_NAME,
-    AVCodecCodecName::AUDIO_DECODER_FLAC_NAME, AVCodecCodecName::AUDIO_DECODER_VORBIS_NAME,
-    AVCodecCodecName::AUDIO_DECODER_AMRNB_NAME, AVCodecCodecName::AUDIO_DECODER_AMRWB_NAME,
-    AVCodecCodecName::AUDIO_DECODER_APE_NAME
-};
+std::vector<std::string_view> codecVec = { AVCodecCodecName::AUDIO_DECODER_MP3_NAME,
+    AVCodecCodecName::AUDIO_DECODER_AAC_NAME, AVCodecCodecName::AUDIO_DECODER_FLAC_NAME,
+    AVCodecCodecName::AUDIO_DECODER_VORBIS_NAME, AVCodecCodecName::AUDIO_DECODER_AMRNB_NAME,
+    AVCodecCodecName::AUDIO_DECODER_AMRWB_NAME, AVCodecCodecName::AUDIO_DECODER_APE_NAME };
 
-void SetDefinition(size_t index, CodecPluginDef &definition, Capability &cap);
+void SetDefinition(size_t index, CodecPluginDef& definition, Capability& cap);
 
-template <class T>
-void InitDefinition(const std::string &mimetype, const std::string_view &codecName,
-                    CodecPluginDef &definition, Capability &cap)
+template<class T>
+void InitDefinition(
+    const std::string& mimetype, const std::string_view& codecName, CodecPluginDef& definition, Capability& cap)
 {
     cap.SetMime(mimetype);
     definition.name = codecName;
-    definition.SetCreator([](const std::string &name) -> std::shared_ptr<CodecPlugin> {
-        return std::make_shared<T>(name);
-    });
+    definition.SetCreator(
+        [](const std::string& name) -> std::shared_ptr<CodecPlugin> { return std::make_shared<T>(name); });
 }
 
-void SetDefinition(size_t index, CodecPluginDef &definition, Capability &cap)
+void SetDefinition(size_t index, CodecPluginDef& definition, Capability& cap)
 {
     switch (index) {
         case 0: // 0:mp3
-            InitDefinition<FFmpegMp3DecoderPlugin>(MimeType::AUDIO_MPEG,
-                AVCodecCodecName::AUDIO_DECODER_MP3_NAME, definition, cap);
+            InitDefinition<FFmpegMp3DecoderPlugin>(
+                MimeType::AUDIO_MPEG, AVCodecCodecName::AUDIO_DECODER_MP3_NAME, definition, cap);
             break;
         case 1: // 1:aac
-            InitDefinition<FFmpegAACDecoderPlugin>(MimeType::AUDIO_AAC,
-                AVCodecCodecName::AUDIO_DECODER_AAC_NAME, definition, cap);
+            InitDefinition<FFmpegAACDecoderPlugin>(
+                MimeType::AUDIO_AAC, AVCodecCodecName::AUDIO_DECODER_AAC_NAME, definition, cap);
             break;
         case 2: // 2:flac
-            InitDefinition<FFmpegFlacDecoderPlugin>(MimeType::AUDIO_FLAC,
-                AVCodecCodecName::AUDIO_DECODER_FLAC_NAME, definition, cap);
+            InitDefinition<FFmpegFlacDecoderPlugin>(
+                MimeType::AUDIO_FLAC, AVCodecCodecName::AUDIO_DECODER_FLAC_NAME, definition, cap);
             break;
         case 3: // 3:vorbis
-            InitDefinition<FFmpegVorbisDecoderPlugin>(MimeType::AUDIO_VORBIS,
-                AVCodecCodecName::AUDIO_DECODER_VORBIS_NAME, definition, cap);
+            InitDefinition<FFmpegVorbisDecoderPlugin>(
+                MimeType::AUDIO_VORBIS, AVCodecCodecName::AUDIO_DECODER_VORBIS_NAME, definition, cap);
             break;
         case 4: // 4:amrnb
-            InitDefinition<FFmpegAmrnbDecoderPlugin>(MimeType::AUDIO_AMR_NB,
-                AVCodecCodecName::AUDIO_DECODER_AMRNB_NAME, definition, cap);
+            InitDefinition<FFmpegAmrnbDecoderPlugin>(
+                MimeType::AUDIO_AMR_NB, AVCodecCodecName::AUDIO_DECODER_AMRNB_NAME, definition, cap);
             break;
         case 5: // 5:amrwb
-            InitDefinition<FFmpegAmrWbDecoderPlugin>(MimeType::AUDIO_AMR_WB,
-                AVCodecCodecName::AUDIO_DECODER_AMRWB_NAME, definition, cap);
+            InitDefinition<FFmpegAmrWbDecoderPlugin>(
+                MimeType::AUDIO_AMR_WB, AVCodecCodecName::AUDIO_DECODER_AMRWB_NAME, definition, cap);
             break;
         case 6: // 6:ape
-            InitDefinition<FFmpegAPEDecoderPlugin>(MimeType::AUDIO_APE,
-                AVCodecCodecName::AUDIO_DECODER_APE_NAME, definition, cap);
+            InitDefinition<FFmpegAPEDecoderPlugin>(
+                MimeType::AUDIO_APE, AVCodecCodecName::AUDIO_DECODER_APE_NAME, definition, cap);
             break;
         default:
             MEDIA_LOG_I("codec is not supported right now");
     }
 }
 
-Status RegisterAudioDecoderPlugins(const std::shared_ptr<Register> &reg)
+Status RegisterAudioDecoderPlugins(const std::shared_ptr<Register>& reg)
 {
     for (size_t i = 0; i < codecVec.size(); i++) {
         CodecPluginDef definition;

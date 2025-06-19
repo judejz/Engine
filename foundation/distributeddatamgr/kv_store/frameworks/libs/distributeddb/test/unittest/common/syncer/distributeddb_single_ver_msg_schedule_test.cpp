@@ -25,8 +25,7 @@ using namespace DistributedDB;
 using namespace DistributedDBUnitTest;
 using namespace std;
 
-namespace {
-}
+namespace {}
 
 class DistributedDBSingleVerMsgScheduleTest : public testing::Test {
 public:
@@ -36,21 +35,13 @@ public:
     void TearDown();
 };
 
-void DistributedDBSingleVerMsgScheduleTest::SetUpTestCase(void)
-{
-}
+void DistributedDBSingleVerMsgScheduleTest::SetUpTestCase(void) {}
 
-void DistributedDBSingleVerMsgScheduleTest::TearDownTestCase(void)
-{
-}
+void DistributedDBSingleVerMsgScheduleTest::TearDownTestCase(void) {}
 
-void DistributedDBSingleVerMsgScheduleTest::SetUp(void)
-{
-}
+void DistributedDBSingleVerMsgScheduleTest::SetUp(void) {}
 
-void DistributedDBSingleVerMsgScheduleTest::TearDown(void)
-{
-}
+void DistributedDBSingleVerMsgScheduleTest::TearDown(void) {}
 
 /**
  * @tc.name: MsgSchedule001
@@ -66,7 +57,7 @@ HWTEST_F(DistributedDBSingleVerMsgScheduleTest, MsgSchedule001, TestSize.Level0)
      * @tc.expected: put msg ok
      */
     SingleVerDataMessageSchedule msgSchedule;
-    auto *context = new SingleVerKvSyncTaskContext();
+    auto* context = new SingleVerKvSyncTaskContext();
     context->SetRemoteSoftwareVersion(SOFTWARE_VERSION_CURRENT);
     DataSyncMessageInfo info;
     info.sessionId_ = 10;
@@ -75,11 +66,11 @@ HWTEST_F(DistributedDBSingleVerMsgScheduleTest, MsgSchedule001, TestSize.Level0)
     for (uint32_t i = 3; i >= 1; i--) {
         info.sequenceId_ = i;
         info.packetId_ = i;
-        DistributedDB::Message *message = nullptr;
+        DistributedDB::Message* message = nullptr;
         DistributedDBToolsUnitTest::BuildMessage(info, message);
         msgSchedule.PutMsg(message);
         if (i > 1) {
-            Message *msg = msgSchedule.MoveNextMsg(context, isNeedHandle, isNeedContinue);
+            Message* msg = msgSchedule.MoveNextMsg(context, isNeedHandle, isNeedContinue);
             ASSERT_TRUE(msg == nullptr);
         }
     }
@@ -88,7 +79,7 @@ HWTEST_F(DistributedDBSingleVerMsgScheduleTest, MsgSchedule001, TestSize.Level0)
      * @tc.expected: get msg by sequence_1, sequence_2, sequence_3
      */
     for (uint32_t i = 1; i <= 3; i++) {
-        Message *msg = msgSchedule.MoveNextMsg(context, isNeedHandle, isNeedContinue);
+        Message* msg = msgSchedule.MoveNextMsg(context, isNeedHandle, isNeedContinue);
         ASSERT_TRUE(msg != nullptr);
         EXPECT_EQ(isNeedContinue, true);
         EXPECT_EQ(isNeedHandle, true);
@@ -96,7 +87,7 @@ HWTEST_F(DistributedDBSingleVerMsgScheduleTest, MsgSchedule001, TestSize.Level0)
         msgSchedule.ScheduleInfoHandle(isNeedHandle, false, msg);
         delete msg;
     }
-    Message *msg = msgSchedule.MoveNextMsg(context, isNeedHandle, isNeedContinue);
+    Message* msg = msgSchedule.MoveNextMsg(context, isNeedHandle, isNeedContinue);
     ASSERT_TRUE(msg == nullptr);
     RefObject::KillAndDecObjRef(context);
     context = nullptr;
@@ -116,7 +107,7 @@ HWTEST_F(DistributedDBSingleVerMsgScheduleTest, MsgSchedule002, TestSize.Level0)
      * @tc.expected: put msg ok
      */
     SingleVerDataMessageSchedule msgSchedule;
-    auto *context = new SingleVerKvSyncTaskContext();
+    auto* context = new SingleVerKvSyncTaskContext();
     context->SetRemoteSoftwareVersion(SOFTWARE_VERSION_RELEASE_2_0);
     DataSyncMessageInfo info;
     bool isNeedHandle = true;
@@ -124,7 +115,7 @@ HWTEST_F(DistributedDBSingleVerMsgScheduleTest, MsgSchedule002, TestSize.Level0)
     for (uint32_t i = 1; i <= 2; i++) {
         info.sessionId_ = i;
         info.sequenceId_ = 1;
-        DistributedDB::Message *message = nullptr;
+        DistributedDB::Message* message = nullptr;
         DistributedDBToolsUnitTest::BuildMessage(info, message);
         msgSchedule.PutMsg(message);
     }
@@ -132,7 +123,7 @@ HWTEST_F(DistributedDBSingleVerMsgScheduleTest, MsgSchedule002, TestSize.Level0)
      * @tc.steps: step2. get msg
      * @tc.expected: get msg by session2_sequence1
      */
-    Message *msg = msgSchedule.MoveNextMsg(context, isNeedHandle, isNeedContinue);
+    Message* msg = msgSchedule.MoveNextMsg(context, isNeedHandle, isNeedContinue);
     ASSERT_TRUE(msg != nullptr);
     EXPECT_EQ(isNeedContinue, true);
     EXPECT_EQ(isNeedHandle, true);
@@ -159,7 +150,7 @@ HWTEST_F(DistributedDBSingleVerMsgScheduleTest, MsgSchedule003, TestSize.Level0)
      * @tc.expected: handle ok
      */
     SingleVerDataMessageSchedule msgSchedule;
-    auto *context = new SingleVerKvSyncTaskContext();
+    auto* context = new SingleVerKvSyncTaskContext();
     context->SetRemoteSoftwareVersion(SOFTWARE_VERSION_CURRENT);
     DataSyncMessageInfo info;
     bool isNeedHandle = true;
@@ -167,10 +158,10 @@ HWTEST_F(DistributedDBSingleVerMsgScheduleTest, MsgSchedule003, TestSize.Level0)
     info.sessionId_ = 1;
     info.sequenceId_ = 1;
     info.packetId_ = 1;
-    DistributedDB::Message *message = nullptr;
+    DistributedDB::Message* message = nullptr;
     DistributedDBToolsUnitTest::BuildMessage(info, message);
     msgSchedule.PutMsg(message);
-    Message *msg = msgSchedule.MoveNextMsg(context, isNeedHandle, isNeedContinue);
+    Message* msg = msgSchedule.MoveNextMsg(context, isNeedHandle, isNeedContinue);
     ASSERT_TRUE(msg != nullptr);
     EXPECT_EQ(isNeedContinue, true);
     EXPECT_EQ(isNeedHandle, true);
@@ -226,7 +217,7 @@ HWTEST_F(DistributedDBSingleVerMsgScheduleTest, MsgSchedule004, TestSize.Level0)
      * @tc.expected: put msg ok
      */
     SingleVerDataMessageSchedule msgSchedule;
-    auto *context = new SingleVerKvSyncTaskContext();
+    auto* context = new SingleVerKvSyncTaskContext();
     context->SetRemoteSoftwareVersion(SOFTWARE_VERSION_CURRENT);
     DataSyncMessageInfo info;
     info.sessionId_ = 10;
@@ -235,16 +226,16 @@ HWTEST_F(DistributedDBSingleVerMsgScheduleTest, MsgSchedule004, TestSize.Level0)
     for (uint32_t i = 2; i <= 3; i++) {
         info.sequenceId_ = i;
         info.packetId_ = i;
-        DistributedDB::Message *message = nullptr;
+        DistributedDB::Message* message = nullptr;
         DistributedDBToolsUnitTest::BuildMessage(info, message);
         msgSchedule.PutMsg(message);
-        Message *msg = msgSchedule.MoveNextMsg(context, isNeedHandle, isNeedContinue);
+        Message* msg = msgSchedule.MoveNextMsg(context, isNeedHandle, isNeedContinue);
         ASSERT_TRUE(msg == nullptr);
     }
     for (uint32_t i = 1; i <= 3; i++) {
         info.sequenceId_ = i;
         info.packetId_ = i + 3;
-        DistributedDB::Message *message = nullptr;
+        DistributedDB::Message* message = nullptr;
         DistributedDBToolsUnitTest::BuildMessage(info, message);
         msgSchedule.PutMsg(message);
     }
@@ -255,17 +246,17 @@ HWTEST_F(DistributedDBSingleVerMsgScheduleTest, MsgSchedule004, TestSize.Level0)
     isNeedHandle = true;
     isNeedContinue = true;
     for (uint32_t i = 1; i <= 3; i++) {
-        Message *msg = msgSchedule.MoveNextMsg(context, isNeedHandle, isNeedContinue);
+        Message* msg = msgSchedule.MoveNextMsg(context, isNeedHandle, isNeedContinue);
         ASSERT_TRUE(msg != nullptr);
         EXPECT_EQ(isNeedContinue, true);
         EXPECT_EQ(isNeedHandle, true);
         EXPECT_EQ(msg->GetSequenceId(), i);
-        const DataRequestPacket *packet = msg->GetObject<DataRequestPacket>();
+        const DataRequestPacket* packet = msg->GetObject<DataRequestPacket>();
         EXPECT_EQ(packet->GetPacketId(), i + 3);
         msgSchedule.ScheduleInfoHandle(isNeedHandle, false, msg);
         delete msg;
     }
-    Message *msg = msgSchedule.MoveNextMsg(context, isNeedHandle, isNeedContinue);
+    Message* msg = msgSchedule.MoveNextMsg(context, isNeedHandle, isNeedContinue);
     ASSERT_TRUE(msg == nullptr);
     RefObject::KillAndDecObjRef(context);
     context = nullptr;
@@ -285,7 +276,7 @@ HWTEST_F(DistributedDBSingleVerMsgScheduleTest, MsgSchedule005, TestSize.Level0)
      * @tc.expected: put msg ok
      */
     SingleVerDataMessageSchedule msgSchedule;
-    auto *context = new SingleVerKvSyncTaskContext();
+    auto* context = new SingleVerKvSyncTaskContext();
     context->SetRemoteSoftwareVersion(SOFTWARE_VERSION_CURRENT);
     DataSyncMessageInfo info;
     info.sessionId_ = 10;
@@ -294,14 +285,14 @@ HWTEST_F(DistributedDBSingleVerMsgScheduleTest, MsgSchedule005, TestSize.Level0)
     for (uint32_t i = 1; i <= 2; i++) {
         info.sequenceId_ = i;
         info.packetId_ = i + 3;
-        DistributedDB::Message *message = nullptr;
+        DistributedDB::Message* message = nullptr;
         DistributedDBToolsUnitTest::BuildMessage(info, message);
         msgSchedule.PutMsg(message);
     }
     for (uint32_t i = 2; i <= 3; i++) {
         info.sequenceId_ = i;
         info.packetId_ = i;
-        DistributedDB::Message *message = nullptr;
+        DistributedDB::Message* message = nullptr;
         DistributedDBToolsUnitTest::BuildMessage(info, message);
         msgSchedule.PutMsg(message);
     }
@@ -312,17 +303,17 @@ HWTEST_F(DistributedDBSingleVerMsgScheduleTest, MsgSchedule005, TestSize.Level0)
     isNeedHandle = true;
     isNeedContinue = true;
     for (uint32_t i = 1; i <= 2; i++) {
-        Message *msg = msgSchedule.MoveNextMsg(context, isNeedHandle, isNeedContinue);
+        Message* msg = msgSchedule.MoveNextMsg(context, isNeedHandle, isNeedContinue);
         ASSERT_TRUE(msg != nullptr);
         EXPECT_EQ(isNeedContinue, true);
         EXPECT_EQ(isNeedHandle, true);
         EXPECT_EQ(msg->GetSequenceId(), i);
-        const DataRequestPacket *packet = msg->GetObject<DataRequestPacket>();
+        const DataRequestPacket* packet = msg->GetObject<DataRequestPacket>();
         EXPECT_EQ(packet->GetPacketId(), i + 3);
         msgSchedule.ScheduleInfoHandle(isNeedHandle, false, msg);
         delete msg;
     }
-    Message *msg = msgSchedule.MoveNextMsg(context, isNeedHandle, isNeedContinue);
+    Message* msg = msgSchedule.MoveNextMsg(context, isNeedHandle, isNeedContinue);
     ASSERT_TRUE(msg == nullptr);
     RefObject::KillAndDecObjRef(context);
     context = nullptr;
@@ -342,7 +333,7 @@ HWTEST_F(DistributedDBSingleVerMsgScheduleTest, MsgSchedule006, TestSize.Level0)
      * @tc.expected: put msg ok
      */
     SingleVerDataMessageSchedule msgSchedule;
-    auto *context = new SingleVerKvSyncTaskContext();
+    auto* context = new SingleVerKvSyncTaskContext();
     context->SetRemoteSoftwareVersion(SOFTWARE_VERSION_CURRENT);
     DataSyncMessageInfo info;
     info.sessionId_ = 10;
@@ -351,12 +342,12 @@ HWTEST_F(DistributedDBSingleVerMsgScheduleTest, MsgSchedule006, TestSize.Level0)
     for (uint32_t i = 1; i <= 2; i++) {
         info.sequenceId_ = i;
         info.packetId_ = i;
-        DistributedDB::Message *message = nullptr;
+        DistributedDB::Message* message = nullptr;
         DistributedDBToolsUnitTest::BuildMessage(info, message);
         msgSchedule.PutMsg(message);
     }
     for (uint32_t i = 1; i <= 2; i++) {
-        Message *msg = msgSchedule.MoveNextMsg(context, isNeedHandle, isNeedContinue);
+        Message* msg = msgSchedule.MoveNextMsg(context, isNeedHandle, isNeedContinue);
         ASSERT_TRUE(msg != nullptr);
         EXPECT_EQ(isNeedContinue, true);
         EXPECT_EQ(isNeedHandle, true);
@@ -371,24 +362,24 @@ HWTEST_F(DistributedDBSingleVerMsgScheduleTest, MsgSchedule006, TestSize.Level0)
     for (uint32_t i = 1; i <= 3; i++) {
         info.sequenceId_ = i;
         info.packetId_ = i;
-        DistributedDB::Message *message = nullptr;
+        DistributedDB::Message* message = nullptr;
         DistributedDBToolsUnitTest::BuildMessage(info, message);
         msgSchedule.PutMsg(message);
     }
     isNeedHandle = true;
     isNeedContinue = true;
     for (uint32_t i = 1; i <= 3; i++) {
-        Message *msg = msgSchedule.MoveNextMsg(context, isNeedHandle, isNeedContinue);
+        Message* msg = msgSchedule.MoveNextMsg(context, isNeedHandle, isNeedContinue);
         ASSERT_TRUE(msg != nullptr);
         EXPECT_EQ(isNeedContinue, true);
         EXPECT_EQ(isNeedHandle, (i == 3) ? true : false);
         EXPECT_EQ(msg->GetSequenceId(), i);
-        const DataRequestPacket *packet = msg->GetObject<DataRequestPacket>();
+        const DataRequestPacket* packet = msg->GetObject<DataRequestPacket>();
         EXPECT_EQ(packet->GetPacketId(), i);
         msgSchedule.ScheduleInfoHandle(isNeedHandle, false, msg);
         delete msg;
     }
-    Message *msg = msgSchedule.MoveNextMsg(context, isNeedHandle, isNeedContinue);
+    Message* msg = msgSchedule.MoveNextMsg(context, isNeedHandle, isNeedContinue);
     ASSERT_TRUE(msg == nullptr);
     RefObject::KillAndDecObjRef(context);
     context = nullptr;
@@ -408,7 +399,7 @@ HWTEST_F(DistributedDBSingleVerMsgScheduleTest, MsgSchedule007, TestSize.Level0)
      * @tc.expected: put msg ok and get msg seq1_packet4, seq2_packet5
      */
     SingleVerDataMessageSchedule msgSchedule;
-    auto *context = new SingleVerKvSyncTaskContext();
+    auto* context = new SingleVerKvSyncTaskContext();
     context->SetRemoteSoftwareVersion(SOFTWARE_VERSION_CURRENT);
     DataSyncMessageInfo info;
     info.sessionId_ = 10;
@@ -417,22 +408,22 @@ HWTEST_F(DistributedDBSingleVerMsgScheduleTest, MsgSchedule007, TestSize.Level0)
     for (uint32_t i = 1; i <= 2; i++) {
         info.sequenceId_ = i;
         info.packetId_ = i + 3;
-        DistributedDB::Message *message = nullptr;
+        DistributedDB::Message* message = nullptr;
         DistributedDBToolsUnitTest::BuildMessage(info, message);
         msgSchedule.PutMsg(message);
     }
     for (uint32_t i = 1; i <= 2; i++) {
-        Message *msg = msgSchedule.MoveNextMsg(context, isNeedHandle, isNeedContinue);
+        Message* msg = msgSchedule.MoveNextMsg(context, isNeedHandle, isNeedContinue);
         ASSERT_TRUE(msg != nullptr);
         EXPECT_EQ(isNeedContinue, true);
         EXPECT_EQ(isNeedHandle, true);
         EXPECT_EQ(msg->GetSequenceId(), i);
-        const DataRequestPacket *packet = msg->GetObject<DataRequestPacket>();
+        const DataRequestPacket* packet = msg->GetObject<DataRequestPacket>();
         EXPECT_EQ(packet->GetPacketId(), i + 3);
         msgSchedule.ScheduleInfoHandle(isNeedHandle, false, msg);
         delete msg;
     }
-    Message *msg2 = msgSchedule.MoveNextMsg(context, isNeedHandle, isNeedContinue);
+    Message* msg2 = msgSchedule.MoveNextMsg(context, isNeedHandle, isNeedContinue);
     ASSERT_TRUE(msg2 == nullptr);
     /**
      * @tc.steps: step2. put msg seq1_packet1, seq2_packet2
@@ -441,14 +432,14 @@ HWTEST_F(DistributedDBSingleVerMsgScheduleTest, MsgSchedule007, TestSize.Level0)
     for (uint32_t i = 1; i <= 2; i++) {
         info.sequenceId_ = i;
         info.packetId_ = i;
-        DistributedDB::Message *message = nullptr;
+        DistributedDB::Message* message = nullptr;
         DistributedDBToolsUnitTest::BuildMessage(info, message);
         msgSchedule.PutMsg(message);
     }
     isNeedHandle = true;
     isNeedContinue = true;
     for (uint32_t i = 1; i <= 3; i++) {
-        Message *msg3 = msgSchedule.MoveNextMsg(context, isNeedHandle, isNeedContinue);
+        Message* msg3 = msgSchedule.MoveNextMsg(context, isNeedHandle, isNeedContinue);
         EXPECT_EQ(isNeedContinue, true);
         ASSERT_TRUE(msg3 == nullptr);
     }

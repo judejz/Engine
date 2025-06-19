@@ -57,9 +57,9 @@ public:
 
     Status Stop() override;
 
-    Status GetParameter(Tag tag, ValueType &value) override;
+    Status GetParameter(Tag tag, ValueType& value) override;
 
-    Status SetParameter(Tag tag, const ValueType &value) override;
+    Status SetParameter(Tag tag, const ValueType& value) override;
 
     std::shared_ptr<Allocator> GetAllocator() override;
 
@@ -69,11 +69,11 @@ public:
 
     Status Resume() override;
 
-    Status Write(const std::shared_ptr<Buffer> &input) override;
+    Status Write(const std::shared_ptr<Buffer>& input) override;
 
     Status Flush() override;
 
-    Status GetLatency(uint64_t &nanoSec) override;
+    Status GetLatency(uint64_t& nanoSec) override;
 
 private:
     void SetSurfaceTimeFromSysPara();
@@ -92,19 +92,19 @@ private:
     uint32_t width_;
     uint32_t height_;
     VideoPixelFormat decodeOutputPixelFmt_;
-    sptr<Surface> surface_ {nullptr};
-    std::shared_ptr<SurfaceAllocator> mAllocator_ {nullptr};
+    sptr<Surface> surface_ { nullptr };
+    std::shared_ptr<SurfaceAllocator> mAllocator_ { nullptr };
     uint32_t maxSurfaceNum_;
-    bool needConvFormat {false};
-    VideoScaleType scalingType_ {VideoScaleType::VIDEO_SCALE_TYPE_FIT};
+    bool needConvFormat { false };
+    VideoScaleType scalingType_ { VideoScaleType::VIDEO_SCALE_TYPE_FIT };
 
 #ifdef DUMP_RAW_DATA
     std::FILE* dumpFd_;
 #endif
 };
-} // SurfaceSinkPlugin
-} // Plugin
-} // Media
-} // OHOS
+} // namespace VidSurfaceSinkPlugin
+} // namespace Plugin
+} // namespace Media
+} // namespace OHOS
 #endif
 #endif // MEDIA_PIPELINE_SDL_VIDEO_SINK_PLUGIN_H

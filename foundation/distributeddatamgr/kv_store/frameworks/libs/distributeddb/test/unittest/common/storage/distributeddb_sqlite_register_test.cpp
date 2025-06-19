@@ -25,41 +25,42 @@ using namespace DistributedDBUnitTest;
 using namespace std;
 
 namespace {
-    string g_testDir;
-    char *g_errMsg = nullptr;
-    sqlite3 *g_sqliteDb = nullptr;
+string g_testDir;
+char* g_errMsg = nullptr;
+sqlite3* g_sqliteDb = nullptr;
 
-    const char * const DB_NAME = "test.db";
-    const char * const SQL_HASH = "SELECT CALC_HASH_KEY(KEY) FROM ADDRESS_TEST";
+const char* const DB_NAME = "test.db";
+const char* const SQL_HASH = "SELECT CALC_HASH_KEY(KEY) FROM ADDRESS_TEST";
 #ifndef OMIT_JSON
-    const char * const SQL_JSON_RIGHT = "SELECT * FROM ADDRESS_TEST \
+const char* const SQL_JSON_RIGHT = "SELECT * FROM ADDRESS_TEST \
         WHERE JSON_EXTRACT_BY_PATH(VALUE, '$.population', 0) > 800000";
-    const char * const SQL_JSON_WRONG_PATH = "SELECT * FROM ADDRESS_TEST \
+const char* const SQL_JSON_WRONG_PATH = "SELECT * FROM ADDRESS_TEST \
         WHERE JSON_EXTRACT_BY_PATH(VALUE, '.populationWrong', 0) > 800000";
-    const char * const SQL_JSON_WRONG_ARGS = "SELECT * FROM ADDRESS_TEST \
+const char* const SQL_JSON_WRONG_ARGS = "SELECT * FROM ADDRESS_TEST \
         WHERE JSON_EXTRACT_BY_PATH(VALUE, '$.population') > 800000";
 #endif
-    const char * const SQL_CREATE_TABLE = "CREATE TABLE IF NOT EXISTS ADDRESS_TEST("  \
-        "KEY    BLOB    NOT NULL    PRIMARY KEY,"  \
-        "VALUE  BLOB    NOT NULL);";
+const char* const SQL_CREATE_TABLE = "CREATE TABLE IF NOT EXISTS ADDRESS_TEST("
+                                     "KEY    BLOB    NOT NULL    PRIMARY KEY,"
+                                     "VALUE  BLOB    NOT NULL);";
 
-    const char * const SQL_INSERT = "INSERT INTO ADDRESS_TEST (KEY, VALUE)"  \
-        "VALUES ('1', '{\"province\":\"hunan\", \"city\":\"shaoyang\", \"population\":1000000}');" \
-        "INSERT INTO ADDRESS_TEST (KEY, VALUE)"  \
-        "VALUES ('12', '{\"province\":\"jiangsu\", \"city\":\"nanjing\", \"population\":3500000}');" \
-        "INSERT INTO ADDRESS_TEST (KEY, VALUE)"  \
-        "VALUES ('123', '{\"province\":\"guangdong\", \"city\":\"shenzhen\", \"population\":700000}');";
+const char* const SQL_INSERT =
+    "INSERT INTO ADDRESS_TEST (KEY, VALUE)"
+    "VALUES ('1', '{\"province\":\"hunan\", \"city\":\"shaoyang\", \"population\":1000000}');"
+    "INSERT INTO ADDRESS_TEST (KEY, VALUE)"
+    "VALUES ('12', '{\"province\":\"jiangsu\", \"city\":\"nanjing\", \"population\":3500000}');"
+    "INSERT INTO ADDRESS_TEST (KEY, VALUE)"
+    "VALUES ('123', '{\"province\":\"guangdong\", \"city\":\"shenzhen\", \"population\":700000}');";
 
 #ifndef OMIT_JSON
-    int Callback(void *data, int argc, char **argv, char **azColName)
-    {
-        for (int i = 0; i < argc; i++) {
-            LOGI("%s = %s", azColName[i], argv[i] ? argv[i] : "NULL");
-        }
-        return 0;
+int Callback(void* data, int argc, char** argv, char** azColName)
+{
+    for (int i = 0; i < argc; i++) {
+        LOGI("%s = %s", azColName[i], argv[i] ? argv[i] : "NULL");
     }
-#endif
+    return 0;
 }
+#endif
+} // namespace
 
 class DistributedDBSqliteRegisterTest : public testing::Test {
 public:
@@ -114,17 +115,15 @@ void DistributedDBSqliteRegisterTest::SetUp()
     DistributedDBToolsUnitTest::PrintTestCaseInfo();
 }
 
-void DistributedDBSqliteRegisterTest::TearDown()
-{
-}
+void DistributedDBSqliteRegisterTest::TearDown() {}
 #ifndef OMIT_JSON
 /**
-  * @tc.name: JsonExtract001
-  * @tc.desc: test json_extract_by_path function in sqlite
-  * @tc.type: FUNC
-  * @tc.require: AR000DR9K7
-  * @tc.author: yiguang
-  */
+ * @tc.name: JsonExtract001
+ * @tc.desc: test json_extract_by_path function in sqlite
+ * @tc.type: FUNC
+ * @tc.require: AR000DR9K7
+ * @tc.author: yiguang
+ */
 HWTEST_F(DistributedDBSqliteRegisterTest, JsonExtract001, TestSize.Level1)
 {
     ASSERT_NE(g_sqliteDb, nullptr);
@@ -140,12 +139,12 @@ HWTEST_F(DistributedDBSqliteRegisterTest, JsonExtract001, TestSize.Level1)
 }
 
 /**
-  * @tc.name: JsonExtract002
-  * @tc.desc: test json_extract_by_path function in sqlite
-  * @tc.type: FUNC
-  * @tc.require: AR000DR9K7
-  * @tc.author: yiguang
-  */
+ * @tc.name: JsonExtract002
+ * @tc.desc: test json_extract_by_path function in sqlite
+ * @tc.type: FUNC
+ * @tc.require: AR000DR9K7
+ * @tc.author: yiguang
+ */
 HWTEST_F(DistributedDBSqliteRegisterTest, JsonExtract002, TestSize.Level1)
 {
     ASSERT_NE(g_sqliteDb, nullptr);
@@ -165,12 +164,12 @@ HWTEST_F(DistributedDBSqliteRegisterTest, JsonExtract002, TestSize.Level1)
 }
 
 /**
-  * @tc.name: JsonExtract003
-  * @tc.desc: test json_extract_by_path function in sqlite
-  * @tc.type: FUNC
-  * @tc.require: AR000DR9K7
-  * @tc.author: yiguang
-  */
+ * @tc.name: JsonExtract003
+ * @tc.desc: test json_extract_by_path function in sqlite
+ * @tc.type: FUNC
+ * @tc.require: AR000DR9K7
+ * @tc.author: yiguang
+ */
 HWTEST_F(DistributedDBSqliteRegisterTest, JsonExtract003, TestSize.Level1)
 {
     ASSERT_NE(g_sqliteDb, nullptr);
@@ -186,12 +185,12 @@ HWTEST_F(DistributedDBSqliteRegisterTest, JsonExtract003, TestSize.Level1)
 }
 #endif
 /**
-  * @tc.name: CalcHashValue001
-  * @tc.desc: test calc_hash_key function in sqlite
-  * @tc.type: FUNC
-  * @tc.require: AR000DR9K7
-  * @tc.author: yiguang
-  */
+ * @tc.name: CalcHashValue001
+ * @tc.desc: test calc_hash_key function in sqlite
+ * @tc.type: FUNC
+ * @tc.require: AR000DR9K7
+ * @tc.author: yiguang
+ */
 HWTEST_F(DistributedDBSqliteRegisterTest, CalcHashValue001, TestSize.Level1)
 {
     ASSERT_NE(g_sqliteDb, nullptr);

@@ -21,4 +21,3 @@
 #include <fcntl.h>
 
 #define FUZZ_PROJECT_NAME "rsoverdrawcontroller_fuzzer"
-

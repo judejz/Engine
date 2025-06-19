@@ -19,32 +19,19 @@
 
 namespace OHOS {
 MessageParcel::MessageParcel()
-    : Parcel(),
-      writeRawDataFd_(-1),
-      readRawDataFd_(-1),
-      kernelMappedWrite_(nullptr),
-      kernelMappedRead_(nullptr),
-      rawData_(nullptr),
-      rawDataSize_(0)
+    : Parcel(), writeRawDataFd_(-1), readRawDataFd_(-1), kernelMappedWrite_(nullptr), kernelMappedRead_(nullptr),
+      rawData_(nullptr), rawDataSize_(0)
 {}
 
-MessageParcel::MessageParcel(Allocator *allocator)
-    : Parcel(allocator),
-      writeRawDataFd_(-1),
-      readRawDataFd_(-1),
-      kernelMappedWrite_(nullptr),
-      kernelMappedRead_(nullptr),
-      rawData_(nullptr),
-      rawDataSize_(0)
+MessageParcel::MessageParcel(Allocator* allocator)
+    : Parcel(allocator), writeRawDataFd_(-1), readRawDataFd_(-1), kernelMappedWrite_(nullptr),
+      kernelMappedRead_(nullptr), rawData_(nullptr), rawDataSize_(0)
 {}
 
-MessageParcel::~MessageParcel()
-{
-}
-
+MessageParcel::~MessageParcel() {}
 
 #ifndef CONFIG_IPC_SINGLE
-bool MessageParcel::WriteDBinderProxy(const sptr<IRemoteObject> &object, uint32_t handle, uint64_t stubIndex)
+bool MessageParcel::WriteDBinderProxy(const sptr<IRemoteObject>& object, uint32_t handle, uint64_t stubIndex)
 {
     (void)object;
     (void)handle;
@@ -53,7 +40,7 @@ bool MessageParcel::WriteDBinderProxy(const sptr<IRemoteObject> &object, uint32_
 }
 #endif
 
-bool MessageParcel::WriteRemoteObject(const sptr<IRemoteObject> &object)
+bool MessageParcel::WriteRemoteObject(const sptr<IRemoteObject>& object)
 {
     (void)object;
     return false;
@@ -74,9 +61,7 @@ int MessageParcel::ReadFileDescriptor()
     return -1;
 }
 
-void MessageParcel::ClearFileDescriptor()
-{
-}
+void MessageParcel::ClearFileDescriptor() {}
 
 bool MessageParcel::ContainFileDescriptors() const
 {
@@ -94,7 +79,7 @@ std::u16string MessageParcel::ReadInterfaceToken()
     return u"";
 }
 
-bool MessageParcel::WriteRawData(const void *data, size_t size)
+bool MessageParcel::WriteRawData(const void* data, size_t size)
 {
     (void)data;
     (void)size;
@@ -108,13 +93,13 @@ bool MessageParcel::RestoreRawData(std::shared_ptr<char> rawData, size_t size)
     return false;
 }
 
-const void *MessageParcel::ReadRawData(size_t size)
+const void* MessageParcel::ReadRawData(size_t size)
 {
     (void)size;
     return nullptr;
 }
 
-const void *MessageParcel::GetRawData() const
+const void* MessageParcel::GetRawData() const
 {
     return nullptr;
 }
@@ -129,9 +114,7 @@ size_t MessageParcel::GetRawDataCapacity() const
     return -1;
 }
 
-void MessageParcel::WriteNoException()
-{
-}
+void MessageParcel::WriteNoException() {}
 
 int32_t MessageParcel::ReadException()
 {

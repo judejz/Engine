@@ -39,19 +39,11 @@ constexpr uint16_t TAG_TYPE_UNDEFINED = 0x07;
 constexpr uint16_t TAG_TYPE_LONG = 0x04;
 constexpr uint16_t HDR_MULTI_PICTURE_APP_LENGTH = 90;
 
-static constexpr uint8_t MULTI_PICTURE_HEADER_FLAG[] = {
-    'M', 'P', 'F', '\0'
-};
-static constexpr uint8_t BIG_ENDIAN_FLAG[] = {
-    0x4D, 0x4D, 0x00, 0x2A
-};
-static constexpr uint8_t LITTLE_ENDIAN_FLAG[] = {
-    0x49, 0x49, 0x2A, 0x00
-};
+static constexpr uint8_t MULTI_PICTURE_HEADER_FLAG[] = { 'M', 'P', 'F', '\0' };
+static constexpr uint8_t BIG_ENDIAN_FLAG[] = { 0x4D, 0x4D, 0x00, 0x2A };
+static constexpr uint8_t LITTLE_ENDIAN_FLAG[] = { 0x49, 0x49, 0x2A, 0x00 };
 
-static constexpr uint8_t MPF_VERSION_DEFAULT[] = {
-    '0', '1', '0', '0'
-};
+static constexpr uint8_t MPF_VERSION_DEFAULT[] = { '0', '1', '0', '0' };
 
 enum MpfIFDTag : uint16_t {
     MPF_VERSION_TAG = 45056,
@@ -109,8 +101,8 @@ bool JpegMpfParser::ParsingMpIndexIFD(uint8_t* data, uint32_t size, uint32_t dat
         IMAGE_LOGD("mpf tag=%{public}d,type=%{public}d,count=%{public}d,value=%{public}d", tag, type, count, value);
         switch (tag) {
             case MpfIFDTag::MPF_VERSION_TAG:
-                if (memcmp(data + (dataOffset - UINT32_BYTE_SIZE), MPF_VERSION_DEFAULT,
-                    sizeof(MPF_VERSION_DEFAULT)) != 0) {
+                if (memcmp(data + (dataOffset - UINT32_BYTE_SIZE), MPF_VERSION_DEFAULT, sizeof(MPF_VERSION_DEFAULT)) !=
+                    0) {
                     return false;
                 }
                 break;
@@ -150,8 +142,8 @@ bool JpegMpfParser::ParsingMpEntry(uint8_t* data, uint32_t size, bool isBigEndia
         images_[i].offset = ImageUtils::BytesToUint32(data, dataOffset, isBigEndian);
         uint16_t image1EntryNum = ImageUtils::BytesToUint16(data, dataOffset, isBigEndian);
         uint16_t image2EntryNum = ImageUtils::BytesToUint16(data, dataOffset, isBigEndian);
-        IMAGE_LOGD("index=%{public}d, imageAttr=%{public}d, image1entrynum=%{public}d, image2entryNum=%{puublic}d",
-            i, imageAttr, image1EntryNum, image2EntryNum);
+        IMAGE_LOGD("index=%{public}d, imageAttr=%{public}d, image1entrynum=%{public}d, image2entryNum=%{puublic}d", i,
+            imageAttr, image1EntryNum, image2EntryNum);
     }
     return true;
 }
@@ -201,8 +193,8 @@ static void WriteMpIndexIFD(vector<uint8_t>& bytes, uint32_t& offset, uint8_t im
     ImageUtils::Uint32ToBytes(mpEntryCount, bytes, offset);
 
     // offset-markerSize(2)-lengthSize(2)-MULTI_PICTURE_FLAG size(4)+mpEntryOffsetSize(4)+attributeIfdOffset(4)
-    uint32_t mpEntryOffset = offset - UINT16_BYTE_SIZE - UINT16_BYTE_SIZE - UINT32_BYTE_SIZE +
-        UINT32_BYTE_SIZE + UINT32_BYTE_SIZE;
+    uint32_t mpEntryOffset =
+        offset - UINT16_BYTE_SIZE - UINT16_BYTE_SIZE - UINT32_BYTE_SIZE + UINT32_BYTE_SIZE + UINT32_BYTE_SIZE;
     ImageUtils::Uint32ToBytes(mpEntryOffset, bytes, offset);
 }
 
@@ -221,12 +213,12 @@ std::vector<uint8_t> JpegMpfPacker::PackHdrJpegMpfMarker(SingleJpegImage base, S
     // BIG_ENDIAN_FLAG size + IFDOffset size
     const uint32_t IFDOffset = UINT32_BYTE_SIZE + UINT32_BYTE_SIZE;
     ImageUtils::Uint32ToBytes(IFDOffset, bytes, index);
-    std::vector<SingleJpegImage> images = {base, gainmap};
+    std::vector<SingleJpegImage> images = { base, gainmap };
     WriteMpIndexIFD(bytes, index, images.size());
     const uint32_t attributeIfdOffset = 0;
     ImageUtils::Uint32ToBytes(attributeIfdOffset, bytes, index);
     WriteMPEntryToBytes(bytes, index, images);
     return bytes;
 }
-}
-}
+} // namespace Media
+} // namespace OHOS

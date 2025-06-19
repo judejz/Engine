@@ -26,12 +26,13 @@ namespace OHOS {
 namespace NetStack {
 namespace Socket {
 namespace {
-const uint8_t *g_netstackFuzzData = nullptr;
+const uint8_t* g_netstackFuzzData = nullptr;
 size_t g_netstackFuzzSize = 0;
 size_t g_netstackFuzzPos = 0;
-template <class T> T GetData()
+template<class T>
+T GetData()
 {
-    T object{};
+    T object {};
     size_t objectSize = sizeof(object);
     if (g_netstackFuzzData == nullptr || objectSize > g_netstackFuzzSize - g_netstackFuzzPos) {
         return object;
@@ -44,7 +45,7 @@ template <class T> T GetData()
     return object;
 }
 
-inline void SetGlobalFuzzData(const uint8_t *data, size_t size)
+inline void SetGlobalFuzzData(const uint8_t* data, size_t size)
 {
     g_netstackFuzzData = data;
     g_netstackFuzzSize = size;
@@ -52,7 +53,7 @@ inline void SetGlobalFuzzData(const uint8_t *data, size_t size)
 }
 } // namespace
 
-void MakeUdpSocketFuzzTest(const uint8_t *data, size_t size)
+void MakeUdpSocketFuzzTest(const uint8_t* data, size_t size)
 {
     if ((data == nullptr) || (size == 0)) {
         return;
@@ -66,7 +67,7 @@ void MakeUdpSocketFuzzTest(const uint8_t *data, size_t size)
     close(sockfd);
 }
 
-void MakeTcpSocketFuzzTest(const uint8_t *data, size_t size)
+void MakeTcpSocketFuzzTest(const uint8_t* data, size_t size)
 {
     if ((data == nullptr) || (size == 0)) {
         return;
@@ -80,7 +81,7 @@ void MakeTcpSocketFuzzTest(const uint8_t *data, size_t size)
     close(sockfd);
 }
 
-void ExecUdpBindFuzzTest(const uint8_t *data, size_t size)
+void ExecUdpBindFuzzTest(const uint8_t* data, size_t size)
 {
     if ((data == nullptr) || (size == 0)) {
         return;
@@ -93,7 +94,7 @@ void ExecUdpBindFuzzTest(const uint8_t *data, size_t size)
     SocketExec::ExecUdpBind(&context);
 }
 
-void ExecTcpBindFuzzTest(const uint8_t *data, size_t size)
+void ExecTcpBindFuzzTest(const uint8_t* data, size_t size)
 {
     if ((data == nullptr) || (size == 0)) {
         return;
@@ -106,7 +107,7 @@ void ExecTcpBindFuzzTest(const uint8_t *data, size_t size)
     SocketExec::ExecTcpBind(&context);
 }
 
-void ExecUdpSendFuzzTest(const uint8_t *data, size_t size)
+void ExecUdpSendFuzzTest(const uint8_t* data, size_t size)
 {
     if ((data == nullptr) || (size == 0)) {
         return;
@@ -119,7 +120,7 @@ void ExecUdpSendFuzzTest(const uint8_t *data, size_t size)
     SocketExec::ExecUdpSend(&context);
 }
 
-void ExecTcpSendFuzzTest(const uint8_t *data, size_t size)
+void ExecTcpSendFuzzTest(const uint8_t* data, size_t size)
 {
     if ((data == nullptr) || (size == 0)) {
         return;
@@ -132,7 +133,7 @@ void ExecTcpSendFuzzTest(const uint8_t *data, size_t size)
     SocketExec::ExecTcpSend(&context);
 }
 
-void ExecConnectFuzzTest(const uint8_t *data, size_t size)
+void ExecConnectFuzzTest(const uint8_t* data, size_t size)
 {
     if ((data == nullptr) || (size == 0)) {
         return;
@@ -145,7 +146,7 @@ void ExecConnectFuzzTest(const uint8_t *data, size_t size)
     SocketExec::ExecConnect(&context);
 }
 
-void ExecCloseFuzzTest(const uint8_t *data, size_t size)
+void ExecCloseFuzzTest(const uint8_t* data, size_t size)
 {
     if ((data == nullptr) || (size == 0)) {
         return;
@@ -158,7 +159,7 @@ void ExecCloseFuzzTest(const uint8_t *data, size_t size)
     SocketExec::ExecClose(&context);
 }
 
-void ExecGetStateFuzzTest(const uint8_t *data, size_t size)
+void ExecGetStateFuzzTest(const uint8_t* data, size_t size)
 {
     if ((data == nullptr) || (size == 0)) {
         return;
@@ -171,7 +172,7 @@ void ExecGetStateFuzzTest(const uint8_t *data, size_t size)
     SocketExec::ExecGetState(&context);
 }
 
-void ExecGetRemoteAddressFuzzTest(const uint8_t *data, size_t size)
+void ExecGetRemoteAddressFuzzTest(const uint8_t* data, size_t size)
 {
     if ((data == nullptr) || (size == 0)) {
         return;
@@ -184,7 +185,7 @@ void ExecGetRemoteAddressFuzzTest(const uint8_t *data, size_t size)
     SocketExec::ExecGetRemoteAddress(&context);
 }
 
-void ExecTcpSetExtraOptionsFuzzTest(const uint8_t *data, size_t size)
+void ExecTcpSetExtraOptionsFuzzTest(const uint8_t* data, size_t size)
 {
     if ((data == nullptr) || (size == 0)) {
         return;
@@ -197,7 +198,7 @@ void ExecTcpSetExtraOptionsFuzzTest(const uint8_t *data, size_t size)
     SocketExec::ExecTcpSetExtraOptions(&context);
 }
 
-void ExecUdpSetExtraOptionsFuzzTest(const uint8_t *data, size_t size)
+void ExecUdpSetExtraOptionsFuzzTest(const uint8_t* data, size_t size)
 {
     if ((data == nullptr) || (size == 0)) {
         return;
@@ -210,7 +211,7 @@ void ExecUdpSetExtraOptionsFuzzTest(const uint8_t *data, size_t size)
     SocketExec::ExecUdpSetExtraOptions(&context);
 }
 
-void ExecTcpServerListenFuzzTest(const uint8_t *data, size_t size)
+void ExecTcpServerListenFuzzTest(const uint8_t* data, size_t size)
 {
     if ((data == nullptr) || (size == 0)) {
         return;
@@ -223,7 +224,7 @@ void ExecTcpServerListenFuzzTest(const uint8_t *data, size_t size)
     SocketExec::ExecTcpServerListen(&context);
 }
 
-void ExecTcpServerSetExtraOptionsFuzzTest(const uint8_t *data, size_t size)
+void ExecTcpServerSetExtraOptionsFuzzTest(const uint8_t* data, size_t size)
 {
     if ((data == nullptr) || (size == 0)) {
         return;
@@ -236,7 +237,7 @@ void ExecTcpServerSetExtraOptionsFuzzTest(const uint8_t *data, size_t size)
     SocketExec::ExecTcpServerSetExtraOptions(&context);
 }
 
-void ExecTcpServerGetStateFuzzTest(const uint8_t *data, size_t size)
+void ExecTcpServerGetStateFuzzTest(const uint8_t* data, size_t size)
 {
     if ((data == nullptr) || (size == 0)) {
         return;
@@ -249,7 +250,7 @@ void ExecTcpServerGetStateFuzzTest(const uint8_t *data, size_t size)
     SocketExec::ExecTcpServerGetState(&context);
 }
 
-void ExecTcpConnectionSendFuzzTest(const uint8_t *data, size_t size)
+void ExecTcpConnectionSendFuzzTest(const uint8_t* data, size_t size)
 {
     if ((data == nullptr) || (size == 0)) {
         return;
@@ -262,7 +263,7 @@ void ExecTcpConnectionSendFuzzTest(const uint8_t *data, size_t size)
     SocketExec::ExecTcpConnectionSend(&context);
 }
 
-void ExecTcpConnectionGetRemoteAddressFuzzTest(const uint8_t *data, size_t size)
+void ExecTcpConnectionGetRemoteAddressFuzzTest(const uint8_t* data, size_t size)
 {
     if ((data == nullptr) || (size == 0)) {
         return;
@@ -275,7 +276,7 @@ void ExecTcpConnectionGetRemoteAddressFuzzTest(const uint8_t *data, size_t size)
     SocketExec::ExecTcpConnectionGetRemoteAddress(&context);
 }
 
-void ExecTcpConnectionCloseFuzzTest(const uint8_t *data, size_t size)
+void ExecTcpConnectionCloseFuzzTest(const uint8_t* data, size_t size)
 {
     if ((data == nullptr) || (size == 0)) {
         return;
@@ -288,7 +289,7 @@ void ExecTcpConnectionCloseFuzzTest(const uint8_t *data, size_t size)
     SocketExec::ExecTcpConnectionClose(&context);
 }
 
-void ExecUdpAddMembershipFuzzTest(const uint8_t *data, size_t size)
+void ExecUdpAddMembershipFuzzTest(const uint8_t* data, size_t size)
 {
     if ((data == nullptr) || (size == 0)) {
         return;
@@ -301,7 +302,7 @@ void ExecUdpAddMembershipFuzzTest(const uint8_t *data, size_t size)
     SocketExec::ExecUdpAddMembership(&context);
 }
 
-void ExecUdpDropMembershipFuzzTest(const uint8_t *data, size_t size)
+void ExecUdpDropMembershipFuzzTest(const uint8_t* data, size_t size)
 {
     if ((data == nullptr) || (size == 0)) {
         return;
@@ -314,7 +315,7 @@ void ExecUdpDropMembershipFuzzTest(const uint8_t *data, size_t size)
     SocketExec::ExecUdpDropMembership(&context);
 }
 
-void ExecSetMulticastTTLFuzzTest(const uint8_t *data, size_t size)
+void ExecSetMulticastTTLFuzzTest(const uint8_t* data, size_t size)
 {
     if ((data == nullptr) || (size == 0)) {
         return;
@@ -327,7 +328,7 @@ void ExecSetMulticastTTLFuzzTest(const uint8_t *data, size_t size)
     SocketExec::ExecSetMulticastTTL(&context);
 }
 
-void ExecGetMulticastTTLFuzzTest(const uint8_t *data, size_t size)
+void ExecGetMulticastTTLFuzzTest(const uint8_t* data, size_t size)
 {
     if ((data == nullptr) || (size == 0)) {
         return;
@@ -340,7 +341,7 @@ void ExecGetMulticastTTLFuzzTest(const uint8_t *data, size_t size)
     SocketExec::ExecGetMulticastTTL(&context);
 }
 
-void ExecSetLoopbackModeFuzzTest(const uint8_t *data, size_t size)
+void ExecSetLoopbackModeFuzzTest(const uint8_t* data, size_t size)
 {
     if ((data == nullptr) || (size == 0)) {
         return;
@@ -353,7 +354,7 @@ void ExecSetLoopbackModeFuzzTest(const uint8_t *data, size_t size)
     SocketExec::ExecSetLoopbackMode(&context);
 }
 
-void ExecGetLoopbackModeFuzzTest(const uint8_t *data, size_t size)
+void ExecGetLoopbackModeFuzzTest(const uint8_t* data, size_t size)
 {
     if ((data == nullptr) || (size == 0)) {
         return;
@@ -366,7 +367,7 @@ void ExecGetLoopbackModeFuzzTest(const uint8_t *data, size_t size)
     SocketExec::ExecGetLoopbackMode(&context);
 }
 
-void MakeLocalSocketFuzzTest(const uint8_t *data, size_t size)
+void MakeLocalSocketFuzzTest(const uint8_t* data, size_t size)
 {
     if ((data == nullptr) || (size == 0)) {
         return;
@@ -376,7 +377,7 @@ void MakeLocalSocketFuzzTest(const uint8_t *data, size_t size)
     close(sockfd);
 }
 
-void ExecLocalSocketBindFuzzTest(const uint8_t *data, size_t size)
+void ExecLocalSocketBindFuzzTest(const uint8_t* data, size_t size)
 {
     if ((data == nullptr) || (size == 0)) {
         return;
@@ -389,7 +390,7 @@ void ExecLocalSocketBindFuzzTest(const uint8_t *data, size_t size)
     LocalSocketExec::ExecLocalSocketBind(&context);
 }
 
-void ExecLocalSocketConnectFuzzTest(const uint8_t *data, size_t size)
+void ExecLocalSocketConnectFuzzTest(const uint8_t* data, size_t size)
 {
     if ((data == nullptr) || (size == 0)) {
         return;
@@ -402,7 +403,7 @@ void ExecLocalSocketConnectFuzzTest(const uint8_t *data, size_t size)
     LocalSocketExec::ExecLocalSocketConnect(&context);
 }
 
-void ExecLocalSocketSendFuzzTest(const uint8_t *data, size_t size)
+void ExecLocalSocketSendFuzzTest(const uint8_t* data, size_t size)
 {
     if ((data == nullptr) || (size == 0)) {
         return;
@@ -415,7 +416,7 @@ void ExecLocalSocketSendFuzzTest(const uint8_t *data, size_t size)
     LocalSocketExec::ExecLocalSocketSend(&context);
 }
 
-void ExecLocalSocketCloseFuzzTest(const uint8_t *data, size_t size)
+void ExecLocalSocketCloseFuzzTest(const uint8_t* data, size_t size)
 {
     if ((data == nullptr) || (size == 0)) {
         return;
@@ -428,7 +429,7 @@ void ExecLocalSocketCloseFuzzTest(const uint8_t *data, size_t size)
     LocalSocketExec::ExecLocalSocketClose(&context);
 }
 
-void ExecLocalSocketGetStateFuzzTest(const uint8_t *data, size_t size)
+void ExecLocalSocketGetStateFuzzTest(const uint8_t* data, size_t size)
 {
     if ((data == nullptr) || (size == 0)) {
         return;
@@ -441,7 +442,7 @@ void ExecLocalSocketGetStateFuzzTest(const uint8_t *data, size_t size)
     LocalSocketExec::ExecLocalSocketGetState(&context);
 }
 
-void ExecLocalSocketGetSocketFdFuzzTest(const uint8_t *data, size_t size)
+void ExecLocalSocketGetSocketFdFuzzTest(const uint8_t* data, size_t size)
 {
     if ((data == nullptr) || (size == 0)) {
         return;
@@ -454,7 +455,7 @@ void ExecLocalSocketGetSocketFdFuzzTest(const uint8_t *data, size_t size)
     LocalSocketExec::ExecLocalSocketGetSocketFd(&context);
 }
 
-void ExecLocalSocketSetExtraOptionsFuzzTest(const uint8_t *data, size_t size)
+void ExecLocalSocketSetExtraOptionsFuzzTest(const uint8_t* data, size_t size)
 {
     if ((data == nullptr) || (size == 0)) {
         return;
@@ -467,7 +468,7 @@ void ExecLocalSocketSetExtraOptionsFuzzTest(const uint8_t *data, size_t size)
     LocalSocketExec::ExecLocalSocketSetExtraOptions(&context);
 }
 
-void ExecLocalSocketGetExtraOptionsFuzzTest(const uint8_t *data, size_t size)
+void ExecLocalSocketGetExtraOptionsFuzzTest(const uint8_t* data, size_t size)
 {
     if ((data == nullptr) || (size == 0)) {
         return;
@@ -480,7 +481,7 @@ void ExecLocalSocketGetExtraOptionsFuzzTest(const uint8_t *data, size_t size)
     LocalSocketExec::ExecLocalSocketGetExtraOptions(&context);
 }
 
-void ExecLocalSocketServerListenFuzzTest(const uint8_t *data, size_t size)
+void ExecLocalSocketServerListenFuzzTest(const uint8_t* data, size_t size)
 {
     if ((data == nullptr) || (size == 0)) {
         return;
@@ -493,7 +494,7 @@ void ExecLocalSocketServerListenFuzzTest(const uint8_t *data, size_t size)
     LocalSocketExec::ExecLocalSocketServerListen(&context);
 }
 
-void ExecLocalSocketServerGetStateFuzzTest(const uint8_t *data, size_t size)
+void ExecLocalSocketServerGetStateFuzzTest(const uint8_t* data, size_t size)
 {
     if ((data == nullptr) || (size == 0)) {
         return;
@@ -506,7 +507,7 @@ void ExecLocalSocketServerGetStateFuzzTest(const uint8_t *data, size_t size)
     LocalSocketExec::ExecLocalSocketServerGetState(&context);
 }
 
-void ExecLocalSocketServerSetExtraOptionsFuzzTest(const uint8_t *data, size_t size)
+void ExecLocalSocketServerSetExtraOptionsFuzzTest(const uint8_t* data, size_t size)
 {
     if ((data == nullptr) || (size == 0)) {
         return;
@@ -519,7 +520,7 @@ void ExecLocalSocketServerSetExtraOptionsFuzzTest(const uint8_t *data, size_t si
     LocalSocketExec::ExecLocalSocketServerSetExtraOptions(&context);
 }
 
-void ExecLocalSocketServerGetExtraOptionsFuzzTest(const uint8_t *data, size_t size)
+void ExecLocalSocketServerGetExtraOptionsFuzzTest(const uint8_t* data, size_t size)
 {
     if ((data == nullptr) || (size == 0)) {
         return;
@@ -532,7 +533,7 @@ void ExecLocalSocketServerGetExtraOptionsFuzzTest(const uint8_t *data, size_t si
     LocalSocketExec::ExecLocalSocketServerGetExtraOptions(&context);
 }
 
-void ExecLocalSocketConnectionSendFuzzTest(const uint8_t *data, size_t size)
+void ExecLocalSocketConnectionSendFuzzTest(const uint8_t* data, size_t size)
 {
     if ((data == nullptr) || (size == 0)) {
         return;
@@ -545,7 +546,7 @@ void ExecLocalSocketConnectionSendFuzzTest(const uint8_t *data, size_t size)
     LocalSocketExec::ExecLocalSocketConnectionSend(&context);
 }
 
-void ExecLocalSocketConnectionCloseFuzzTest(const uint8_t *data, size_t size)
+void ExecLocalSocketConnectionCloseFuzzTest(const uint8_t* data, size_t size)
 {
     if ((data == nullptr) || (size == 0)) {
         return;
@@ -562,7 +563,7 @@ void ExecLocalSocketConnectionCloseFuzzTest(const uint8_t *data, size_t size)
 } // namespace OHOS
 
 /* Fuzzer entry point */
-extern "C" int LLVMFuzzerTestOneInput(const uint8_t *data, size_t size)
+extern "C" int LLVMFuzzerTestOneInput(const uint8_t* data, size_t size)
 {
     /* Run your code on data */
     OHOS::NetStack::Socket::MakeUdpSocketFuzzTest(data, size);

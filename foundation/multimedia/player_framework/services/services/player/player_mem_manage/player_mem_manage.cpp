@@ -22,7 +22,7 @@
 #include "hisysevent.h"
 
 namespace {
-    constexpr OHOS::HiviewDFX::HiLogLabel LABEL = {LOG_CORE, LOG_DOMAIN_PLAYER, "PlayerMemManage"};
+constexpr OHOS::HiviewDFX::HiLogLabel LABEL = { LOG_CORE, LOG_DOMAIN_PLAYER, "PlayerMemManage" };
 }
 
 namespace OHOS {
@@ -59,28 +59,28 @@ PlayerMemManage::~PlayerMemManage()
     MEDIA_LOGI("0x%{public}06" PRIXPTR " Instances destroy", FAKE_POINTER(this));
 }
 
-void PlayerMemManage::FindBackGroundPlayerFromVec(AppPlayerInfo &appPlayerInfo)
+void PlayerMemManage::FindBackGroundPlayerFromVec(AppPlayerInfo& appPlayerInfo)
 {
     if (appPlayerInfo.appState == static_cast<int32_t>(AppState::APP_STATE_BACK_GROUND)) {
-        std::chrono::duration<double> durationCost = std::chrono::duration_cast<
-        std::chrono::duration<double>>(std::chrono::steady_clock::now() - appPlayerInfo.appEnterBackTime);
+        std::chrono::duration<double> durationCost = std::chrono::duration_cast<std::chrono::duration<double>>(
+            std::chrono::steady_clock::now() - appPlayerInfo.appEnterBackTime);
         if (durationCost.count() > APP_BACK_GROUND_DESTROY_MEMERY_TIME) {
-            for (auto iter = appPlayerInfo.memRecallStructVec.begin();
-                iter != appPlayerInfo.memRecallStructVec.end(); iter++) {
+            for (auto iter = appPlayerInfo.memRecallStructVec.begin(); iter != appPlayerInfo.memRecallStructVec.end();
+                 iter++) {
                 ((*iter).resetBackGroundRecall)();
             }
         }
     }
 }
 
-void PlayerMemManage::FindFrontGroundPlayerFromVec(AppPlayerInfo &appPlayerInfo)
+void PlayerMemManage::FindFrontGroundPlayerFromVec(AppPlayerInfo& appPlayerInfo)
 {
     if (appPlayerInfo.appState == static_cast<int32_t>(AppState::APP_STATE_FRONT_GROUND)) {
-        std::chrono::duration<double> durationCost = std::chrono::duration_cast<
-            std::chrono::duration<double>>(std::chrono::steady_clock::now() - appPlayerInfo.appEnterFrontTime);
+        std::chrono::duration<double> durationCost = std::chrono::duration_cast<std::chrono::duration<double>>(
+            std::chrono::steady_clock::now() - appPlayerInfo.appEnterFrontTime);
         if (durationCost.count() > APP_FRONT_GROUND_DESTROY_MEMERY_TIME) {
-            for (auto iter = appPlayerInfo.memRecallStructVec.begin();
-                iter != appPlayerInfo.memRecallStructVec.end(); iter++) {
+            for (auto iter = appPlayerInfo.memRecallStructVec.begin(); iter != appPlayerInfo.memRecallStructVec.end();
+                 iter++) {
                 ((*iter).resetFrontGroundRecall)();
             }
         }
@@ -90,8 +90,8 @@ void PlayerMemManage::FindFrontGroundPlayerFromVec(AppPlayerInfo &appPlayerInfo)
 void PlayerMemManage::FindProbeTaskPlayer()
 {
     std::lock_guard<std::recursive_mutex> lock(recMutex_);
-    for (auto &[uid, pidPlayersInfo] : playerManage_) {
-        for (auto &[pid, appPlayerInfo] : pidPlayersInfo) {
+    for (auto& [uid, pidPlayersInfo] : playerManage_) {
+        for (auto& [pid, appPlayerInfo] : pidPlayersInfo) {
             FindFrontGroundPlayerFromVec(appPlayerInfo);
             FindBackGroundPlayerFromVec(appPlayerInfo);
         }
@@ -102,7 +102,7 @@ void PlayerMemManage::ProbeTask()
 {
     while (isProbeTaskCreated_) {
         FindProbeTaskPlayer();
-        sleep(1);  // 1 : one second interval check
+        sleep(1); // 1 : one second interval check
     }
 }
 
@@ -127,7 +127,7 @@ bool PlayerMemManage::Init()
     return true;
 }
 
-int32_t PlayerMemManage::RegisterPlayerServer(int32_t uid, int32_t pid, const MemManageRecall &memRecallStruct)
+int32_t PlayerMemManage::RegisterPlayerServer(int32_t uid, int32_t pid, const MemManageRecall& memRecallStruct)
 {
     {
         std::lock_guard<std::recursive_mutex> lock(recMutex_);
@@ -139,18 +139,18 @@ int32_t PlayerMemManage::RegisterPlayerServer(int32_t uid, int32_t pid, const Me
             objIter = ret.first;
         }
 
-        auto &pidPlayersInfo = objIter->second;
+        auto& pidPlayersInfo = objIter->second;
         auto pidIter = pidPlayersInfo.find(pid);
         if (pidIter == pidPlayersInfo.end()) {
             MEDIA_LOGI("new app in pid:%{public}d", pid);
-            auto ret = pidPlayersInfo.emplace(pid, AppPlayerInfo {std::vector<MemManageRecall>(),
-                static_cast<int32_t>(AppState::APP_STATE_FRONT_GROUND),
-                std::chrono::steady_clock::now(), std::chrono::steady_clock::now()});
+            auto ret = pidPlayersInfo.emplace(pid,
+                AppPlayerInfo { std::vector<MemManageRecall>(), static_cast<int32_t>(AppState::APP_STATE_FRONT_GROUND),
+                    std::chrono::steady_clock::now(), std::chrono::steady_clock::now() });
             Memory::MemMgrClient::GetInstance().RegisterActiveApps(pid, uid);
             pidIter = ret.first;
         }
 
-        auto &appPlayerInfo = pidIter->second;
+        auto& appPlayerInfo = pidIter->second;
         appPlayerInfo.memRecallStructVec.push_back(memRecallStruct);
     }
 
@@ -161,17 +161,15 @@ int32_t PlayerMemManage::RegisterPlayerServer(int32_t uid, int32_t pid, const Me
             isProbeTaskCreated_ = true;
             probeTaskQueue_ = std::make_unique<TaskQueue>("probeTaskQueue");
             CHECK_AND_RETURN_RET_LOG(probeTaskQueue_->Start() == MSERR_OK, false, "init task failed");
-            auto task = std::make_shared<TaskHandler<void>>([this] {
-                ProbeTask();
-            });
+            auto task = std::make_shared<TaskHandler<void>>([this] { ProbeTask(); });
         }
     }
 
     return MSERR_OK;
 }
 
-void PlayerMemManage::FindDeregisterPlayerFromVec(bool &isFind, AppPlayerInfo &appPlayerInfo,
-    const MemManageRecall &memRecallStruct)
+void PlayerMemManage::FindDeregisterPlayerFromVec(
+    bool& isFind, AppPlayerInfo& appPlayerInfo, const MemManageRecall& memRecallStruct)
 {
     for (auto iter = appPlayerInfo.memRecallStructVec.begin(); iter != appPlayerInfo.memRecallStructVec.end();) {
         if ((*iter).signAddr == memRecallStruct.signAddr) {
@@ -186,26 +184,26 @@ void PlayerMemManage::FindDeregisterPlayerFromVec(bool &isFind, AppPlayerInfo &a
     }
 }
 
-int32_t PlayerMemManage::DeregisterPlayerServer(const MemManageRecall &memRecallStruct)
+int32_t PlayerMemManage::DeregisterPlayerServer(const MemManageRecall& memRecallStruct)
 {
     bool isFind = false;
     {
         std::lock_guard<std::recursive_mutex> lock(recMutex_);
         MEDIA_LOGD("Deregister PlayerServerTask");
-        for (auto &[uid, pidPlayersInfo] : playerManage_) {
-            for (auto &[pid, appPlayerInfo] : pidPlayersInfo) {
+        for (auto& [uid, pidPlayersInfo] : playerManage_) {
+            for (auto& [pid, appPlayerInfo] : pidPlayersInfo) {
                 FindDeregisterPlayerFromVec(isFind, appPlayerInfo, memRecallStruct);
                 if (appPlayerInfo.memRecallStructVec.size() == 0) {
                     Memory::MemMgrClient::GetInstance().DeregisterActiveApps(pid, uid);
-                    MEDIA_LOGI("DeregisterActiveApps pid:%{public}d uid:%{public}d pidPlayersInfo size:%{public}u",
-                        pid, uid, static_cast<uint32_t>(pidPlayersInfo.size()));
+                    MEDIA_LOGI("DeregisterActiveApps pid:%{public}d uid:%{public}d pidPlayersInfo size:%{public}u", pid,
+                        uid, static_cast<uint32_t>(pidPlayersInfo.size()));
                     pidPlayersInfo.erase(pid);
                     break;
                 }
             }
             if (pidPlayersInfo.size() == 0) {
-                MEDIA_LOGI("remove uid:%{public}d playerManage_ size:%{public}u",
-                    uid, static_cast<uint32_t>(playerManage_.size()));
+                MEDIA_LOGI("remove uid:%{public}d playerManage_ size:%{public}u", uid,
+                    static_cast<uint32_t>(playerManage_.size()));
                 playerManage_.erase(uid);
                 break;
             }
@@ -236,11 +234,11 @@ int32_t PlayerMemManage::HandleForceReclaim(int32_t uid, int32_t pid)
     std::lock_guard<std::recursive_mutex> lock(recMutex_);
 
     MEDIA_LOGI("Enter ForceReclaim pid:%{public}d uid:%{public}d", pid, uid);
-    for (auto &[findUid, pidPlayersInfo] : playerManage_) {
+    for (auto& [findUid, pidPlayersInfo] : playerManage_) {
         if (findUid != uid) {
             continue;
         }
-        for (auto &[findPid, appPlayerInfo] : pidPlayersInfo) {
+        for (auto& [findPid, appPlayerInfo] : pidPlayersInfo) {
             if (findPid != pid) {
                 continue;
             }
@@ -248,8 +246,8 @@ int32_t PlayerMemManage::HandleForceReclaim(int32_t uid, int32_t pid)
                 MEDIA_LOGE("HandleForceReclaim appState not allow");
                 return MSERR_INVALID_OPERATION;
             }
-            for (auto iter = appPlayerInfo.memRecallStructVec.begin();
-                iter != appPlayerInfo.memRecallStructVec.end(); iter++) {
+            for (auto iter = appPlayerInfo.memRecallStructVec.begin(); iter != appPlayerInfo.memRecallStructVec.end();
+                 iter++) {
                 ((*iter).resetMemmgrRecall)();
                 MEDIA_LOGI("call ResetForMemManageRecall success");
             }
@@ -261,13 +259,13 @@ int32_t PlayerMemManage::HandleForceReclaim(int32_t uid, int32_t pid)
 
 void PlayerMemManage::HandleOnTrimLevelLow()
 {
-    for (auto &[findUid, pidPlayersInfo] : playerManage_) {
-        for (auto &[findPid, appPlayerInfo] : pidPlayersInfo) {
+    for (auto& [findUid, pidPlayersInfo] : playerManage_) {
+        for (auto& [findPid, appPlayerInfo] : pidPlayersInfo) {
             if (appPlayerInfo.appState != static_cast<int32_t>(AppState::APP_STATE_BACK_GROUND)) {
                 continue;
             }
-            for (auto iter = appPlayerInfo.memRecallStructVec.begin();
-                iter != appPlayerInfo.memRecallStructVec.end(); iter++) {
+            for (auto iter = appPlayerInfo.memRecallStructVec.begin(); iter != appPlayerInfo.memRecallStructVec.end();
+                 iter++) {
                 ((*iter).resetMemmgrRecall)();
                 MEDIA_LOGI("call ResetForMemManageRecall success");
             }
@@ -282,11 +280,11 @@ int32_t PlayerMemManage::HandleOnTrim(Memory::SystemMemoryLevel level)
 
     auto startTime = std::chrono::steady_clock::now();
     switch (level) {
-        case Memory::SystemMemoryLevel::MEMORY_LEVEL_MODERATE:  // remain 800MB trigger
+        case Memory::SystemMemoryLevel::MEMORY_LEVEL_MODERATE: // remain 800MB trigger
             HandleOnTrimLevelLow();
             break;
 
-        case Memory::SystemMemoryLevel::MEMORY_LEVEL_LOW:  // remain 700MB trigger
+        case Memory::SystemMemoryLevel::MEMORY_LEVEL_LOW: // remain 700MB trigger
             HandleOnTrimLevelLow();
             break;
 
@@ -305,16 +303,15 @@ int32_t PlayerMemManage::HandleOnTrim(Memory::SystemMemoryLevel level)
     return MSERR_OK;
 }
 
-void PlayerMemManage::AwakeFrontGroundAppMedia(AppPlayerInfo &appPlayerInfo)
+void PlayerMemManage::AwakeFrontGroundAppMedia(AppPlayerInfo& appPlayerInfo)
 {
-    for (auto iter = appPlayerInfo.memRecallStructVec.begin();
-        iter != appPlayerInfo.memRecallStructVec.end(); iter++) {
+    for (auto iter = appPlayerInfo.memRecallStructVec.begin(); iter != appPlayerInfo.memRecallStructVec.end(); iter++) {
         ((*iter).recoverRecall)();
     }
     MEDIA_LOGI("call RecoverByMemManageRecall success");
 }
 
-void PlayerMemManage::SetAppPlayerInfo(AppPlayerInfo &appPlayerInfo, int32_t state)
+void PlayerMemManage::SetAppPlayerInfo(AppPlayerInfo& appPlayerInfo, int32_t state)
 {
     if (appPlayerInfo.appState != state) {
         appPlayerInfo.appState = state;
@@ -322,8 +319,9 @@ void PlayerMemManage::SetAppPlayerInfo(AppPlayerInfo &appPlayerInfo, int32_t sta
             appPlayerInfo.appEnterFrontTime = std::chrono::steady_clock::now();
             AwakeFrontGroundAppMedia(appPlayerInfo);
             auto endTime = std::chrono::steady_clock::now();
-            int32_t useTime = std::chrono::duration_cast<std::chrono::microseconds>(endTime -
-                appPlayerInfo.appEnterFrontTime).count();
+            int32_t useTime =
+                std::chrono::duration_cast<std::chrono::microseconds>(endTime - appPlayerInfo.appEnterFrontTime)
+                    .count();
             WritePurgeableEvent(LEVEL_REBUILD, useTime);
         } else if (state == static_cast<int32_t>(AppState::APP_STATE_BACK_GROUND)) {
             appPlayerInfo.appEnterBackTime = std::chrono::steady_clock::now();
@@ -335,11 +333,11 @@ int32_t PlayerMemManage::RecordAppState(int32_t uid, int32_t pid, int32_t state)
 {
     std::lock_guard<std::recursive_mutex> lock(recMutex_);
     MEDIA_LOGD("Enter OnAppStateChanged pid:%{public}d uid:%{public}d state:%{public}d", pid, uid, state);
-    for (auto &[findUid, pidPlayersInfo] : playerManage_) {
+    for (auto& [findUid, pidPlayersInfo] : playerManage_) {
         if (findUid != uid) {
             continue;
         }
-        for (auto &[findPid, appPlayerInfo] : pidPlayersInfo) {
+        for (auto& [findPid, appPlayerInfo] : pidPlayersInfo) {
             if (findPid == pid) {
                 SetAppPlayerInfo(appPlayerInfo, state);
                 return MSERR_OK;
@@ -353,8 +351,8 @@ int32_t PlayerMemManage::RecordAppState(int32_t uid, int32_t pid, int32_t state)
 void PlayerMemManage::RemoteDieAgainRegisterActiveApps()
 {
     MEDIA_LOGI("Enter");
-    for (auto &[findUid, pidPlayersInfo] : playerManage_) {
-        for (auto &[findPid, appPlayerInfo] : pidPlayersInfo) {
+    for (auto& [findUid, pidPlayersInfo] : playerManage_) {
+        for (auto& [findPid, appPlayerInfo] : pidPlayersInfo) {
             MEDIA_LOGI("Again RegisterActiveApps uid:%{public}d, pid:%{public}d", findUid, findPid);
             Memory::MemMgrClient::GetInstance().RegisterActiveApps(findPid, findUid);
         }
@@ -379,7 +377,7 @@ void PlayerMemManage::HandleOnDisconnected()
     isAppStateListenerConnected_ = false;
 }
 
-void PlayerMemManage::HandleOnRemoteDied(const wptr<IRemoteObject> &object)
+void PlayerMemManage::HandleOnRemoteDied(const wptr<IRemoteObject>& object)
 {
     (void)object;
     std::lock_guard<std::recursive_mutex> lock(recMutex_);
@@ -387,8 +385,8 @@ void PlayerMemManage::HandleOnRemoteDied(const wptr<IRemoteObject> &object)
     isAppStateListenerRemoteDied_ = true;
     isAppStateListenerConnected_ = false;
 
-    for (auto &[findUid, pidPlayersInfo] : playerManage_) {
-        for (auto &[findPid, appPlayerInfo] : pidPlayersInfo) {
+    for (auto& [findUid, pidPlayersInfo] : playerManage_) {
+        for (auto& [findPid, appPlayerInfo] : pidPlayersInfo) {
             MEDIA_LOGI("Set all App front ground, uid:%{public}d, pid:%{public}d", findUid, findPid);
             appPlayerInfo.appState = static_cast<int32_t>(AppState::APP_STATE_FRONT_GROUND);
             appPlayerInfo.appEnterFrontTime = std::chrono::steady_clock::now();
@@ -400,11 +398,11 @@ void PlayerMemManage::WritePurgeableEvent(int32_t level, int32_t useTime)
 {
     MEDIA_LOGD("WritePurgeableEvent: level = %{public}d, useTime = %{public}d", level, useTime);
     int32_t res = HiSysEventWrite(HiviewDFX::HiSysEvent::Domain::MEMMGR, PURGEABLE_EVENT_NAME.c_str(),
-        HiviewDFX::HiSysEvent::EventType::STATISTIC, "TYPE", PURGEABLE_TYPE_NAME.c_str(),
-        "LEVEL", level, "USETIME", useTime);
+        HiviewDFX::HiSysEvent::EventType::STATISTIC, "TYPE", PURGEABLE_TYPE_NAME.c_str(), "LEVEL", level, "USETIME",
+        useTime);
     if (res != 0) {
         MEDIA_LOGE("write hiSysEvent error, res:%{public}d", res);
     }
 }
-}
-}
+} // namespace Media
+} // namespace OHOS

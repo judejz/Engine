@@ -42,7 +42,7 @@ void AudioRendererCapturerUnitTest::TearDownTestCase(void) {}
 void AudioRendererCapturerUnitTest::SetUp(void) {}
 void AudioRendererCapturerUnitTest::TearDown(void) {}
 
-void AudioCapturerCallbackTest::OnInterrupt(const InterruptEvent &interruptEvent)
+void AudioCapturerCallbackTest::OnInterrupt(const InterruptEvent& interruptEvent)
 {
     AudioRendererCapturerUnitTest::CaptureinterruptEventTest_.hintType = interruptEvent.hintType;
 }
@@ -100,8 +100,8 @@ void AudioRendererCapturerUnitTest::AudioInterruptUnitTestFunc(StreamUsage strea
     audioRenderer->Release();
 }
 
-void AudioRendererCapturerUnitTest::AudioInterruptDenyIncomingUnitTestFunc(StreamUsage streamUsage,
-    SourceType sourceType)
+void AudioRendererCapturerUnitTest::AudioInterruptDenyIncomingUnitTestFunc(
+    StreamUsage streamUsage, SourceType sourceType)
 {
     unique_ptr<AudioRenderer> audioRenderer = nullptr;
     unique_ptr<AudioCapturer> audioCapturer = nullptr;
@@ -157,8 +157,8 @@ HWTEST(AudioRendererCapturerUnitTest, SetRendererCaptureInterrupt_002, TestSize.
  */
 HWTEST(AudioRendererCapturerUnitTest, SetRendererCaptureInterrupt_003, TestSize.Level1)
 {
-    AudioRendererCapturerUnitTest::AudioInterruptUnitTestFunc(STREAM_USAGE_VOICE_COMMUNICATION,
-        SOURCE_TYPE_VOICE_MESSAGE);
+    AudioRendererCapturerUnitTest::AudioInterruptUnitTestFunc(
+        STREAM_USAGE_VOICE_COMMUNICATION, SOURCE_TYPE_VOICE_MESSAGE);
 }
 
 /**
@@ -168,8 +168,7 @@ HWTEST(AudioRendererCapturerUnitTest, SetRendererCaptureInterrupt_003, TestSize.
  */
 HWTEST(AudioRendererCapturerUnitTest, SetRendererCaptureInterrupt_004, TestSize.Level1)
 {
-    AudioRendererCapturerUnitTest::AudioInterruptUnitTestFunc(STREAM_USAGE_VOICE_ASSISTANT,
-        SOURCE_TYPE_VOICE_MESSAGE);
+    AudioRendererCapturerUnitTest::AudioInterruptUnitTestFunc(STREAM_USAGE_VOICE_ASSISTANT, SOURCE_TYPE_VOICE_MESSAGE);
 }
 
 /**
@@ -199,8 +198,8 @@ HWTEST(AudioRendererCapturerUnitTest, SetRendererCaptureInterrupt_006, TestSize.
  */
 HWTEST(AudioRendererCapturerUnitTest, SetRendererCaptureInterrupt_007, TestSize.Level1)
 {
-    AudioRendererCapturerUnitTest::AudioInterruptUnitTestFunc(STREAM_USAGE_NOTIFICATION_RINGTONE,
-        SOURCE_TYPE_VOICE_MESSAGE);
+    AudioRendererCapturerUnitTest::AudioInterruptUnitTestFunc(
+        STREAM_USAGE_NOTIFICATION_RINGTONE, SOURCE_TYPE_VOICE_MESSAGE);
 }
 
 /**
@@ -310,8 +309,8 @@ HWTEST(AudioRendererCapturerUnitTest, SetRendererCaptureInterrupt_017, TestSize.
  */
 HWTEST(AudioRendererCapturerUnitTest, SetRendererCaptureInterrupt_018, TestSize.Level1)
 {
-    AudioRendererCapturerUnitTest::AudioInterruptUnitTestFunc(STREAM_USAGE_VIDEO_COMMUNICATION,
-        SOURCE_TYPE_VOICE_MESSAGE);
+    AudioRendererCapturerUnitTest::AudioInterruptUnitTestFunc(
+        STREAM_USAGE_VIDEO_COMMUNICATION, SOURCE_TYPE_VOICE_MESSAGE);
 }
 
 /**
@@ -331,8 +330,8 @@ HWTEST(AudioRendererCapturerUnitTest, SetRendererCaptureInterrupt_019, TestSize.
  */
 HWTEST(AudioRendererCapturerUnitTest, SetRendererCaptureInterrupt_020, TestSize.Level1)
 {
-    AudioRendererCapturerUnitTest::AudioInterruptDenyIncomingUnitTestFunc(STREAM_USAGE_VOICE_MODEM_COMMUNICATION,
-        SOURCE_TYPE_VOICE_MESSAGE);
+    AudioRendererCapturerUnitTest::AudioInterruptDenyIncomingUnitTestFunc(
+        STREAM_USAGE_VOICE_MODEM_COMMUNICATION, SOURCE_TYPE_VOICE_MESSAGE);
 }
 } // namespace AudioStandard
 } // namespace OHOS

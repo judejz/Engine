@@ -20,7 +20,8 @@
 namespace OHOS::Ace {
 
 FontLoader::FontLoader(const std::string& familyName, const std::string& familySrc)
-    : familyName_(familyName), familySrc_(familySrc) {}
+    : familyName_(familyName), familySrc_(familySrc)
+{}
 
 const std::string& FontLoader::GetFamilyName() const
 {

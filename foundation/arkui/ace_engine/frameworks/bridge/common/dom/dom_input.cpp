@@ -50,9 +50,8 @@ std::set<std::string> g_textCategory;
 bool ShouldCreateNewComponent(const std::string& oldType, const std::string& newType)
 {
     if (g_textCategory.empty()) {
-        g_textCategory = std::set<std::string>({
-            INPUT_TYPE_TEXT, INPUT_TYPE_EMAIL, INPUT_TYPE_DATE, INPUT_TYPE_TIME, INPUT_TYPE_NUMBER, INPUT_TYPE_PASSWORD
-        });
+        g_textCategory = std::set<std::string>({ INPUT_TYPE_TEXT, INPUT_TYPE_EMAIL, INPUT_TYPE_DATE, INPUT_TYPE_TIME,
+            INPUT_TYPE_NUMBER, INPUT_TYPE_PASSWORD });
     }
     return g_textCategory.find(oldType) == g_textCategory.end() || g_textCategory.find(newType) == g_textCategory.end();
 }
@@ -313,11 +312,9 @@ void DOMInput::UpdateSpecializedComponentStyle()
                     DOMButtonUtil::SetChildStyle(
                         boxComponent, AceType::DynamicCast<ButtonComponent>(component), styles, input);
                 } },
-            { INPUT_TYPE_CHECKBOX,
-                [](const RefPtr<BoxComponent>& boxComponent, const RefPtr<Component>& component,
-                    const std::map<std::string, std::string>& styles, const Border& boxBorder, DOMInput& input) {
-                        input.HandlePadding(component, boxComponent, styles);
-                } },
+            { INPUT_TYPE_CHECKBOX, [](const RefPtr<BoxComponent>& boxComponent, const RefPtr<Component>& component,
+                                       const std::map<std::string, std::string>& styles, const Border& boxBorder,
+                                       DOMInput& input) { input.HandlePadding(component, boxComponent, styles); } },
             { INPUT_TYPE_DATE,
                 [](const RefPtr<BoxComponent>& boxComponent, const RefPtr<Component>& component,
                     const std::map<std::string, std::string>& styles, const Border& boxBorder, DOMInput& input) {
@@ -583,8 +580,8 @@ bool DOMInput::CheckPseduo(RefPtr<Decoration> decoration) const
     return true;
 }
 
-void DOMInput::HandlePadding(RefPtr<Component> component, RefPtr<BoxComponent> boxComponent,
-    const std::map<std::string, std::string>& styles)
+void DOMInput::HandlePadding(
+    RefPtr<Component> component, RefPtr<BoxComponent> boxComponent, const std::map<std::string, std::string>& styles)
 {
     auto checkable = AceType::DynamicCast<CheckableComponent>(component);
     if (!checkable || !boxComponent) {

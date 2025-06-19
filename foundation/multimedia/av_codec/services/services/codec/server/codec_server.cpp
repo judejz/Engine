@@ -32,62 +32,62 @@
 #include "surface_type.h"
 
 namespace {
-constexpr OHOS::HiviewDFX::HiLogLabel LABEL = {LOG_CORE, LOG_DOMAIN_FRAMEWORK, "CodecServer"};
+constexpr OHOS::HiviewDFX::HiLogLabel LABEL = { LOG_CORE, LOG_DOMAIN_FRAMEWORK, "CodecServer" };
 enum DumpIndex : uint32_t {
-    DUMP_INDEX_FORWARD_CALLER_PID          = 0x01'01'01'00,
-    DUMP_INDEX_FORWARD_CALLER_UID          = 0x01'01'02'00,
+    DUMP_INDEX_FORWARD_CALLER_PID = 0x01'01'01'00,
+    DUMP_INDEX_FORWARD_CALLER_UID = 0x01'01'02'00,
     DUMP_INDEX_FORWARD_CALLER_PROCESS_NAME = 0x01'01'03'00,
-    DUMP_INDEX_CALLER_PID                  = 0x01'01'04'00,
-    DUMP_INDEX_CALLER_UID                  = 0x01'01'05'00,
-    DUMP_INDEX_CALLER_PROCESS_NAME         = 0x01'01'06'00,
-    DUMP_INDEX_STATUS                      = 0x01'01'07'00,
-    DUMP_INDEX_LAST_ERROR                  = 0x01'01'08'00,
-    DUMP_INDEX_CODEC_INFO_START            = 0x01'02'00'00,
+    DUMP_INDEX_CALLER_PID = 0x01'01'04'00,
+    DUMP_INDEX_CALLER_UID = 0x01'01'05'00,
+    DUMP_INDEX_CALLER_PROCESS_NAME = 0x01'01'06'00,
+    DUMP_INDEX_STATUS = 0x01'01'07'00,
+    DUMP_INDEX_LAST_ERROR = 0x01'01'08'00,
+    DUMP_INDEX_CODEC_INFO_START = 0x01'02'00'00,
 };
 constexpr uint32_t DUMP_OFFSET_8 = 8;
 
 const std::map<OHOS::MediaAVCodec::CodecServer::CodecStatus, std::string> CODEC_STATE_MAP = {
-    {OHOS::MediaAVCodec::CodecServer::UNINITIALIZED, "uninitialized"},
-    {OHOS::MediaAVCodec::CodecServer::INITIALIZED, "initialized"},
-    {OHOS::MediaAVCodec::CodecServer::CONFIGURED, "configured"},
-    {OHOS::MediaAVCodec::CodecServer::RUNNING, "running"},
-    {OHOS::MediaAVCodec::CodecServer::FLUSHED, "flushed"},
-    {OHOS::MediaAVCodec::CodecServer::END_OF_STREAM, "end of stream"},
-    {OHOS::MediaAVCodec::CodecServer::ERROR, "error"},
+    { OHOS::MediaAVCodec::CodecServer::UNINITIALIZED, "uninitialized" },
+    { OHOS::MediaAVCodec::CodecServer::INITIALIZED, "initialized" },
+    { OHOS::MediaAVCodec::CodecServer::CONFIGURED, "configured" },
+    { OHOS::MediaAVCodec::CodecServer::RUNNING, "running" },
+    { OHOS::MediaAVCodec::CodecServer::FLUSHED, "flushed" },
+    { OHOS::MediaAVCodec::CodecServer::END_OF_STREAM, "end of stream" },
+    { OHOS::MediaAVCodec::CodecServer::ERROR, "error" },
 };
 
 const std::vector<std::pair<std::string_view, const std::string>> VIDEO_DUMP_TABLE = {
-    {OHOS::MediaAVCodec::MediaDescriptionKey::MD_KEY_CODEC_NAME, "Codec_Name"},
-    {OHOS::MediaAVCodec::MediaDescriptionKey::MD_KEY_WIDTH, "Width"},
-    {OHOS::MediaAVCodec::MediaDescriptionKey::MD_KEY_HEIGHT, "Height"},
-    {OHOS::MediaAVCodec::MediaDescriptionKey::MD_KEY_FRAME_RATE, "Frame_Rate"},
-    {OHOS::MediaAVCodec::MediaDescriptionKey::MD_KEY_BITRATE, "Bit_Rate"},
-    {OHOS::MediaAVCodec::MediaDescriptionKey::MD_KEY_PIXEL_FORMAT, "Pixel_Format"},
-    {OHOS::MediaAVCodec::MediaDescriptionKey::MD_KEY_SCALE_TYPE, "Scale_Type"},
-    {OHOS::MediaAVCodec::MediaDescriptionKey::MD_KEY_ROTATION_ANGLE, "Rotation_Angle"},
-    {OHOS::MediaAVCodec::MediaDescriptionKey::MD_KEY_MAX_INPUT_SIZE, "Max_Input_Size"},
-    {OHOS::MediaAVCodec::MediaDescriptionKey::MD_KEY_MAX_INPUT_BUFFER_COUNT, "Max_Input_Buffer_Count"},
-    {OHOS::MediaAVCodec::MediaDescriptionKey::MD_KEY_MAX_OUTPUT_BUFFER_COUNT, "Max_Output_Buffer_Count"},
+    { OHOS::MediaAVCodec::MediaDescriptionKey::MD_KEY_CODEC_NAME, "Codec_Name" },
+    { OHOS::MediaAVCodec::MediaDescriptionKey::MD_KEY_WIDTH, "Width" },
+    { OHOS::MediaAVCodec::MediaDescriptionKey::MD_KEY_HEIGHT, "Height" },
+    { OHOS::MediaAVCodec::MediaDescriptionKey::MD_KEY_FRAME_RATE, "Frame_Rate" },
+    { OHOS::MediaAVCodec::MediaDescriptionKey::MD_KEY_BITRATE, "Bit_Rate" },
+    { OHOS::MediaAVCodec::MediaDescriptionKey::MD_KEY_PIXEL_FORMAT, "Pixel_Format" },
+    { OHOS::MediaAVCodec::MediaDescriptionKey::MD_KEY_SCALE_TYPE, "Scale_Type" },
+    { OHOS::MediaAVCodec::MediaDescriptionKey::MD_KEY_ROTATION_ANGLE, "Rotation_Angle" },
+    { OHOS::MediaAVCodec::MediaDescriptionKey::MD_KEY_MAX_INPUT_SIZE, "Max_Input_Size" },
+    { OHOS::MediaAVCodec::MediaDescriptionKey::MD_KEY_MAX_INPUT_BUFFER_COUNT, "Max_Input_Buffer_Count" },
+    { OHOS::MediaAVCodec::MediaDescriptionKey::MD_KEY_MAX_OUTPUT_BUFFER_COUNT, "Max_Output_Buffer_Count" },
 };
 
 const std::map<int32_t, const std::string> PIXEL_FORMAT_STRING_MAP = {
-    {static_cast<int32_t>(OHOS::MediaAVCodec::VideoPixelFormat::YUV420P), "YUV420P"},
-    {static_cast<int32_t>(OHOS::MediaAVCodec::VideoPixelFormat::YUVI420), "YUVI420"},
-    {static_cast<int32_t>(OHOS::MediaAVCodec::VideoPixelFormat::NV12), "NV12"},
-    {static_cast<int32_t>(OHOS::MediaAVCodec::VideoPixelFormat::NV21), "NV21"},
-    {static_cast<int32_t>(OHOS::MediaAVCodec::VideoPixelFormat::SURFACE_FORMAT), "SURFACE_FORMAT"},
-    {static_cast<int32_t>(OHOS::MediaAVCodec::VideoPixelFormat::RGBA), "RGBA"},
-    {static_cast<int32_t>(OHOS::MediaAVCodec::VideoPixelFormat::UNKNOWN), "UNKNOWN_FORMAT"},
+    { static_cast<int32_t>(OHOS::MediaAVCodec::VideoPixelFormat::YUV420P), "YUV420P" },
+    { static_cast<int32_t>(OHOS::MediaAVCodec::VideoPixelFormat::YUVI420), "YUVI420" },
+    { static_cast<int32_t>(OHOS::MediaAVCodec::VideoPixelFormat::NV12), "NV12" },
+    { static_cast<int32_t>(OHOS::MediaAVCodec::VideoPixelFormat::NV21), "NV21" },
+    { static_cast<int32_t>(OHOS::MediaAVCodec::VideoPixelFormat::SURFACE_FORMAT), "SURFACE_FORMAT" },
+    { static_cast<int32_t>(OHOS::MediaAVCodec::VideoPixelFormat::RGBA), "RGBA" },
+    { static_cast<int32_t>(OHOS::MediaAVCodec::VideoPixelFormat::UNKNOWN), "UNKNOWN_FORMAT" },
 };
 
 const std::map<int32_t, const std::string> SCALE_TYPE_STRING_MAP = {
-    {OHOS::ScalingMode::SCALING_MODE_FREEZE, "Freeze"},
-    {OHOS::ScalingMode::SCALING_MODE_SCALE_TO_WINDOW, "Scale_to_window"},
-    {OHOS::ScalingMode::SCALING_MODE_SCALE_CROP, "Scale_crop"},
-    {OHOS::ScalingMode::SCALING_MODE_NO_SCALE_CROP, "No_scale_crop"},
+    { OHOS::ScalingMode::SCALING_MODE_FREEZE, "Freeze" },
+    { OHOS::ScalingMode::SCALING_MODE_SCALE_TO_WINDOW, "Scale_to_window" },
+    { OHOS::ScalingMode::SCALING_MODE_SCALE_CROP, "Scale_crop" },
+    { OHOS::ScalingMode::SCALING_MODE_NO_SCALE_CROP, "No_scale_crop" },
 };
 
-int32_t GetAudioCodecName(const OHOS::MediaAVCodec::AVCodecType type, std::string &name)
+int32_t GetAudioCodecName(const OHOS::MediaAVCodec::AVCodecType type, std::string& name)
 {
     using namespace OHOS::MediaAVCodec;
     if (name.compare(AVCodecCodecName::AUDIO_DECODER_API9_AAC_NAME) == 0) {
@@ -176,8 +176,8 @@ int32_t CodecServer::InitServer()
     return AVCS_ERR_OK;
 }
 
-int32_t CodecServer::Init(AVCodecType type, bool isMimeType, const std::string &name,
-                          Meta &callerInfo, API_VERSION apiVersion)
+int32_t CodecServer::Init(
+    AVCodecType type, bool isMimeType, const std::string& name, Meta& callerInfo, API_VERSION apiVersion)
 {
     std::lock_guard<std::shared_mutex> lock(mutex_);
     (void)mallopt(M_SET_THREAD_CACHE, M_THREAD_CACHE_DISABLE);
@@ -186,8 +186,7 @@ int32_t CodecServer::Init(AVCodecType type, bool isMimeType, const std::string &
     codecName_ = name;
     int32_t ret = isMimeType ? InitByMime(callerInfo, apiVersion) : InitByName(callerInfo, apiVersion);
     CHECK_AND_RETURN_RET_LOG(ret == AVCS_ERR_OK, ret,
-                             "Init failed. isMimeType:(%{public}d), name:(%{public}s), error:(%{public}d)", isMimeType,
-                             name.c_str(), ret);
+        "Init failed. isMimeType:(%{public}d), name:(%{public}s), error:(%{public}d)", isMimeType, name.c_str(), ret);
     SetCallerInfo(callerInfo);
 
     std::shared_ptr<AVCodecCallback> callback = std::make_shared<CodecBaseCallback>(shared_from_this());
@@ -202,7 +201,7 @@ int32_t CodecServer::Init(AVCodecType type, bool isMimeType, const std::string &
     return AVCS_ERR_OK;
 }
 
-int32_t CodecServer::InitByName(Meta &callerInfo, API_VERSION apiVersion)
+int32_t CodecServer::InitByName(Meta& callerInfo, API_VERSION apiVersion)
 {
     int32_t ret = GetAudioCodecName(codecType_, codecName_);
     CHECK_AND_RETURN_RET_LOG(ret == AVCS_ERR_OK, ret, "CodecName get failed.");
@@ -212,7 +211,7 @@ int32_t CodecServer::InitByName(Meta &callerInfo, API_VERSION apiVersion)
     return codecBase_->Init(callerInfo);
 }
 
-int32_t CodecServer::InitByMime(Meta &callerInfo, API_VERSION apiVersion)
+int32_t CodecServer::InitByMime(Meta& callerInfo, API_VERSION apiVersion)
 {
     int32_t ret = AVCS_ERR_NO_MEMORY;
     bool isEncoder = (codecType_ == AVCODEC_TYPE_VIDEO_ENCODER) || (codecType_ == AVCODEC_TYPE_AUDIO_ENCODER);
@@ -231,11 +230,11 @@ int32_t CodecServer::InitByMime(Meta &callerInfo, API_VERSION apiVersion)
     return iter == nameArray.end() ? ret : AVCS_ERR_OK;
 }
 
-int32_t CodecServer::Configure(const Format &format)
+int32_t CodecServer::Configure(const Format& format)
 {
     std::lock_guard<std::shared_mutex> lock(mutex_);
     CHECK_AND_RETURN_RET_LOG(status_ == INITIALIZED, AVCS_ERR_INVALID_STATE, "In invalid state, %{public}s",
-                             GetStatusDescription(status_).data());
+        GetStatusDescription(status_).data());
     CHECK_AND_RETURN_RET_LOG(codecBase_ != nullptr, AVCS_ERR_NO_MEMORY, "Codecbase is nullptr");
     Format config = format;
 
@@ -272,12 +271,12 @@ int32_t CodecServer::SetCustomBuffer(std::shared_ptr<AVBuffer> buffer)
 {
     std::lock_guard<std::shared_mutex> lock(mutex_);
     CHECK_AND_RETURN_RET_LOG(status_ == CONFIGURED, AVCS_ERR_INVALID_STATE, "In invalid state, %{public}s",
-                             GetStatusDescription(status_).data());
+        GetStatusDescription(status_).data());
     CHECK_AND_RETURN_RET_LOG(codecBase_ != nullptr, AVCS_ERR_NO_MEMORY, "Codecbase is nullptr");
     return codecBase_->SetCustomBuffer(buffer);
 }
 
-int32_t CodecServer::CodecScenarioInit(Format &config)
+int32_t CodecServer::CodecScenarioInit(Format& config)
 {
     switch (scenario_) {
         case CodecScenario::CODEC_SCENARIO_ENC_TEMPORAL_SCALABILITY:
@@ -311,7 +310,7 @@ int32_t CodecServer::Start()
     SetFreeStatus(false);
     std::lock_guard<std::shared_mutex> lock(mutex_);
     CHECK_AND_RETURN_RET_LOG(status_ == FLUSHED || status_ == CONFIGURED, AVCS_ERR_INVALID_STATE,
-                             "In invalid state, %{public}s", GetStatusDescription(status_).data());
+        "In invalid state, %{public}s", GetStatusDescription(status_).data());
     CHECK_AND_RETURN_RET_LOG(codecBase_ != nullptr, AVCS_ERR_NO_MEMORY, "Codecbase is nullptr");
     if (temporalScalability_ != nullptr && isCreateSurface_ && !isSetParameterCb_) {
         StartInputParamTask();
@@ -337,8 +336,7 @@ int32_t CodecServer::Stop()
     SetFreeStatus(true);
     std::lock_guard<std::shared_mutex> lock(mutex_);
     CHECK_AND_RETURN_RET_LOG(status_ == RUNNING || status_ == END_OF_STREAM || status_ == FLUSHED,
-                             AVCS_ERR_INVALID_STATE, "In invalid state, %{public}s",
-                             GetStatusDescription(status_).data());
+        AVCS_ERR_INVALID_STATE, "In invalid state, %{public}s", GetStatusDescription(status_).data());
     CHECK_AND_RETURN_RET_LOG(codecBase_ != nullptr, AVCS_ERR_NO_MEMORY, "Codecbase is nullptr");
     int32_t retPostProcessing = StopPostProcessing();
     int32_t retCodec = codecBase_->Stop();
@@ -356,7 +354,7 @@ int32_t CodecServer::Flush()
     SetFreeStatus(true);
     std::lock_guard<std::shared_mutex> lock(mutex_);
     CHECK_AND_RETURN_RET_LOG(status_ == RUNNING || status_ == END_OF_STREAM, AVCS_ERR_INVALID_STATE,
-                             "In invalid state, %{public}s", GetStatusDescription(status_).data());
+        "In invalid state, %{public}s", GetStatusDescription(status_).data());
     CHECK_AND_RETURN_RET_LOG(codecBase_ != nullptr, AVCS_ERR_NO_MEMORY, "Codecbase is nullptr");
     int32_t retPostProcessing = FlushPostProcessing();
     int32_t retCodec = codecBase_->Flush();
@@ -373,7 +371,7 @@ int32_t CodecServer::NotifyEos()
 {
     std::lock_guard<std::shared_mutex> lock(mutex_);
     CHECK_AND_RETURN_RET_LOG(status_ == RUNNING, AVCS_ERR_INVALID_STATE, "In invalid state, %{public}s",
-                             GetStatusDescription(status_).data());
+        GetStatusDescription(status_).data());
     CHECK_AND_RETURN_RET_LOG(codecBase_ != nullptr, AVCS_ERR_NO_MEMORY, "Codecbase is nullptr");
     int32_t ret = codecBase_->NotifyEos();
     if (ret == AVCS_ERR_OK) {
@@ -445,8 +443,8 @@ int32_t CodecServer::Release()
 sptr<Surface> CodecServer::CreateInputSurface()
 {
     std::lock_guard<std::shared_mutex> lock(mutex_);
-    CHECK_AND_RETURN_RET_LOG(status_ == CONFIGURED, nullptr, "In invalid state, %{public}s",
-                             GetStatusDescription(status_).data());
+    CHECK_AND_RETURN_RET_LOG(
+        status_ == CONFIGURED, nullptr, "In invalid state, %{public}s", GetStatusDescription(status_).data());
     CHECK_AND_RETURN_RET_LOG(codecBase_ != nullptr, nullptr, "Codecbase is nullptr");
     sptr<Surface> surface = codecBase_->CreateInputSurface();
     if (surface != nullptr) {
@@ -460,7 +458,7 @@ int32_t CodecServer::SetInputSurface(sptr<Surface> surface)
 {
     std::lock_guard<std::shared_mutex> lock(mutex_);
     CHECK_AND_RETURN_RET_LOG(status_ == CONFIGURED, AVCS_ERR_INVALID_STATE, "In invalid state, %{public}s",
-                             GetStatusDescription(status_).data());
+        GetStatusDescription(status_).data());
     CHECK_AND_RETURN_RET_LOG(codecBase_ != nullptr, AVCS_ERR_NO_MEMORY, "Codecbase is nullptr");
     if (surface != nullptr) {
         isSurfaceMode_ = true;
@@ -475,10 +473,10 @@ int32_t CodecServer::SetOutputSurface(sptr<Surface> surface)
     CHECK_AND_RETURN_RET_LOG(!isBufferMode, AVCS_ERR_INVALID_OPERATION, "In buffer mode.");
 
     bool isValidState = isModeConfirmed_ ? isSurfaceMode_ && (status_ == CONFIGURED || status_ == RUNNING ||
-                                                              status_ == FLUSHED    || status_ == END_OF_STREAM)
+                                                                 status_ == FLUSHED || status_ == END_OF_STREAM)
                                          : status_ == CONFIGURED;
-    CHECK_AND_RETURN_RET_LOG(isValidState, AVCS_ERR_INVALID_STATE, "In invalid state, %{public}s",
-                             GetStatusDescription(status_).data());
+    CHECK_AND_RETURN_RET_LOG(
+        isValidState, AVCS_ERR_INVALID_STATE, "In invalid state, %{public}s", GetStatusDescription(status_).data());
     CHECK_AND_RETURN_RET_LOG(codecBase_ != nullptr, AVCS_ERR_NO_MEMORY, "Codecbase is nullptr");
     GSError gsRet = surface->SetSurfaceSourceType(OHSurfaceSource::OH_SURFACE_SOURCE_VIDEO);
     EXPECT_AND_LOGW(gsRet != GSERROR_OK, "Set surface source type failed, %{public}s", GSErrorStr(gsRet).c_str());
@@ -515,8 +513,8 @@ int32_t CodecServer::DrmVideoCencDecrypt(uint32_t index)
                 return ret;
             }
             drmDecryptor_->SetCodecName(codecName_);
-            ret = drmDecryptor_->DrmVideoCencDecrypt(decryptVideoBufs_[index].inBuf,
-                decryptVideoBufs_[index].outBuf, dataSize);
+            ret = drmDecryptor_->DrmVideoCencDecrypt(
+                decryptVideoBufs_[index].inBuf, decryptVideoBufs_[index].outBuf, dataSize);
             decryptVideoBufs_[index].outBuf->memory_->SetSize(dataSize);
         }
     }
@@ -550,8 +548,7 @@ int32_t CodecServer::QueueInputBufferIn(uint32_t index, AVCodecBufferInfo info, 
 {
     int32_t ret = AVCS_ERR_OK;
     CHECK_AND_RETURN_RET_LOG(status_ == RUNNING || (isSetParameterCb_ && status_ == END_OF_STREAM),
-                             AVCS_ERR_INVALID_STATE, "In invalid state, %{public}s",
-                             GetStatusDescription(status_).data());
+        AVCS_ERR_INVALID_STATE, "In invalid state, %{public}s", GetStatusDescription(status_).data());
     CHECK_AND_RETURN_RET_LOG(codecBase_ != nullptr, AVCS_ERR_NO_MEMORY, "Codecbase is nullptr");
     if (temporalScalability_ != nullptr) {
         temporalScalability_->ConfigureLTR(index);
@@ -579,11 +576,11 @@ int32_t CodecServer::QueueInputParameter(uint32_t index)
     return AVCS_ERR_UNSUPPORT;
 }
 
-int32_t CodecServer::GetOutputFormat(Format &format)
+int32_t CodecServer::GetOutputFormat(Format& format)
 {
     std::lock_guard<std::shared_mutex> lock(mutex_);
     CHECK_AND_RETURN_RET_LOG(status_ != UNINITIALIZED, AVCS_ERR_INVALID_STATE, "In invalid state, %{public}s",
-                             GetStatusDescription(status_).data());
+        GetStatusDescription(status_).data());
     CHECK_AND_RETURN_RET_LOG(codecBase_ != nullptr, AVCS_ERR_NO_MEMORY, "Codecbase is nullptr");
     if (postProcessing_) {
         int32_t ret = codecBase_->GetOutputFormat(format);
@@ -595,7 +592,7 @@ int32_t CodecServer::GetOutputFormat(Format &format)
 }
 
 #ifdef SUPPORT_DRM
-int32_t CodecServer::SetDecryptConfig(const sptr<DrmStandard::IMediaKeySessionService> &keySession, const bool svpFlag)
+int32_t CodecServer::SetDecryptConfig(const sptr<DrmStandard::IMediaKeySessionService>& keySession, const bool svpFlag)
 {
     std::lock_guard<std::shared_mutex> lock(mutex_);
     AVCODEC_LOGI("CodecServer::SetDecryptConfig");
@@ -627,7 +624,7 @@ int32_t CodecServer::ReleaseOutputBuffer(uint32_t index, bool render)
     }
     std::shared_lock<std::shared_mutex> lock(mutex_);
     CHECK_AND_RETURN_RET_LOG(status_ == RUNNING || status_ == END_OF_STREAM, AVCS_ERR_INVALID_STATE,
-                             "In invalid state, %{public}s", GetStatusDescription(status_).data());
+        "In invalid state, %{public}s", GetStatusDescription(status_).data());
 
     if (postProcessing_) {
         return ReleaseOutputBufferOfPostProcessing(index, render);
@@ -659,7 +656,7 @@ int32_t CodecServer::RenderOutputBufferAtTime(uint32_t index, int64_t renderTime
     }
     std::shared_lock<std::shared_mutex> lock(mutex_);
     CHECK_AND_RETURN_RET_LOG(status_ == RUNNING || status_ == END_OF_STREAM, AVCS_ERR_INVALID_STATE,
-                             "In invalid state, %{public}s", GetStatusDescription(status_).data());
+        "In invalid state, %{public}s", GetStatusDescription(status_).data());
     CHECK_AND_RETURN_RET_LOG(codecBase_ != nullptr, AVCS_ERR_NO_MEMORY, "Codecbase is nullptr");
     if (postProcessing_) {
         return postProcessing_->ReleaseOutputBuffer(index, true);
@@ -668,11 +665,11 @@ int32_t CodecServer::RenderOutputBufferAtTime(uint32_t index, int64_t renderTime
     }
 }
 
-int32_t CodecServer::SetParameter(const Format &format)
+int32_t CodecServer::SetParameter(const Format& format)
 {
     std::lock_guard<std::shared_mutex> lock(mutex_);
     CHECK_AND_RETURN_RET_LOG(status_ != INITIALIZED && status_ != CONFIGURED, AVCS_ERR_INVALID_STATE,
-                             "In invalid state, %{public}s", GetStatusDescription(status_).data());
+        "In invalid state, %{public}s", GetStatusDescription(status_).data());
     CHECK_AND_RETURN_RET_LOG(codecBase_ != nullptr, AVCS_ERR_NO_MEMORY, "Codecbase is nullptr");
 
     if (codecType_ == AVCODEC_TYPE_VIDEO_ENCODER || codecType_ == AVCODEC_TYPE_VIDEO_DECODER) {
@@ -686,33 +683,33 @@ int32_t CodecServer::SetParameter(const Format &format)
     return codecBase_->SetParameter(format);
 }
 
-int32_t CodecServer::SetCallback(const std::shared_ptr<AVCodecCallback> &callback)
+int32_t CodecServer::SetCallback(const std::shared_ptr<AVCodecCallback>& callback)
 {
     std::lock_guard<std::shared_mutex> cbLock(cbMutex_);
     codecCb_ = callback;
     return AVCS_ERR_OK;
 }
 
-int32_t CodecServer::SetCallback(const std::shared_ptr<MediaCodecCallback> &callback)
+int32_t CodecServer::SetCallback(const std::shared_ptr<MediaCodecCallback>& callback)
 {
     std::lock_guard<std::shared_mutex> cbLock(cbMutex_);
     videoCb_ = callback;
     return AVCS_ERR_OK;
 }
 
-int32_t CodecServer::SetCallback(const std::shared_ptr<MediaCodecParameterCallback> &callback)
+int32_t CodecServer::SetCallback(const std::shared_ptr<MediaCodecParameterCallback>& callback)
 {
     (void)callback;
     return AVCS_ERR_UNSUPPORT;
 }
 
-int32_t CodecServer::SetCallback(const std::shared_ptr<MediaCodecParameterWithAttrCallback> &callback)
+int32_t CodecServer::SetCallback(const std::shared_ptr<MediaCodecParameterWithAttrCallback>& callback)
 {
     (void)callback;
     return AVCS_ERR_UNSUPPORT;
 }
 
-int32_t CodecServer::GetInputFormat(Format &format)
+int32_t CodecServer::GetInputFormat(Format& format)
 {
     std::lock_guard<std::shared_mutex> lock(mutex_);
     CHECK_AND_RETURN_RET_LOG(
@@ -735,8 +732,8 @@ int32_t CodecServer::DumpInfo(int32_t fd)
     if (forwardCaller_.pid != -1 || !forwardCaller_.processName.empty()) {
         dumpControler.AddInfo(DUMP_INDEX_FORWARD_CALLER_PID, "Forward_Caller_Pid", std::to_string(forwardCaller_.pid));
         dumpControler.AddInfo(DUMP_INDEX_FORWARD_CALLER_UID, "Forward_Caller_Uid", std::to_string(forwardCaller_.uid));
-        dumpControler.AddInfo(DUMP_INDEX_FORWARD_CALLER_PROCESS_NAME,
-            "Forward_Caller_Process_Name", forwardCaller_.processName);
+        dumpControler.AddInfo(
+            DUMP_INDEX_FORWARD_CALLER_PROCESS_NAME, "Forward_Caller_Process_Name", forwardCaller_.processName);
     }
     dumpControler.AddInfo(DUMP_INDEX_CALLER_PID, "Caller_Pid", std::to_string(caller_.pid));
     dumpControler.AddInfo(DUMP_INDEX_CALLER_UID, "Caller_Uid", std::to_string(caller_.uid));
@@ -748,11 +745,11 @@ int32_t CodecServer::DumpInfo(int32_t fd)
     for (auto iter : VIDEO_DUMP_TABLE) {
         uint32_t dumpIndex = DUMP_INDEX_CODEC_INFO_START + (infoIndex++ << DUMP_OFFSET_8);
         if (iter.first == MediaDescriptionKey::MD_KEY_PIXEL_FORMAT) {
-            dumpControler.AddInfoFromFormatWithMapping(dumpIndex, codecFormat,
-                                                       iter.first, iter.second, PIXEL_FORMAT_STRING_MAP);
+            dumpControler.AddInfoFromFormatWithMapping(
+                dumpIndex, codecFormat, iter.first, iter.second, PIXEL_FORMAT_STRING_MAP);
         } else if (iter.first == MediaDescriptionKey::MD_KEY_SCALE_TYPE) {
-            dumpControler.AddInfoFromFormatWithMapping(dumpIndex, codecFormat,
-                                                       iter.first, iter.second, SCALE_TYPE_STRING_MAP);
+            dumpControler.AddInfoFromFormatWithMapping(
+                dumpIndex, codecFormat, iter.first, iter.second, SCALE_TYPE_STRING_MAP);
         } else {
             dumpControler.AddInfoFromFormat(dumpIndex, codecFormat, iter.first, iter.second);
         }
@@ -765,7 +762,7 @@ int32_t CodecServer::DumpInfo(int32_t fd)
     return AVCS_ERR_OK;
 }
 
-void CodecServer::SetCallerInfo(const Meta &callerInfo)
+void CodecServer::SetCallerInfo(const Meta& callerInfo)
 {
     (void)callerInfo.GetData(Tag::AV_CODEC_CALLER_PID, caller_.pid);
     (void)callerInfo.GetData(Tag::AV_CODEC_CALLER_UID, caller_.uid);
@@ -780,12 +777,12 @@ void CodecServer::SetCallerInfo(const Meta &callerInfo)
     }
 
     EXPECT_AND_LOGI((forwardCaller_.pid >= 0) || (!forwardCaller_.processName.empty()),
-        "Forward caller pid: %{public}d, process name: %{public}s",
-        forwardCaller_.pid, forwardCaller_.processName.c_str());
+        "Forward caller pid: %{public}d, process name: %{public}s", forwardCaller_.pid,
+        forwardCaller_.processName.c_str());
     AVCODEC_LOGI("Caller pid: %{public}d, process name: %{public}s", caller_.pid, caller_.processName.c_str());
 }
 
-inline const std::string &CodecServer::GetStatusDescription(CodecStatus status)
+inline const std::string& CodecServer::GetStatusDescription(CodecStatus status)
 {
     if (status < UNINITIALIZED || status >= ERROR) {
         return CODEC_STATE_MAP.at(ERROR);
@@ -798,8 +795,8 @@ inline void CodecServer::StatusChanged(CodecStatus newStatus)
     if (status_ == newStatus) {
         return;
     }
-    AVCODEC_LOGI("Status %{public}s -> %{public}s",
-        GetStatusDescription(status_).data(), GetStatusDescription(newStatus).data());
+    AVCODEC_LOGI("Status %{public}s -> %{public}s", GetStatusDescription(status_).data(),
+        GetStatusDescription(newStatus).data());
     status_ = newStatus;
 }
 
@@ -816,7 +813,7 @@ void CodecServer::OnError(int32_t errorType, int32_t errorCode)
     }
 }
 
-void CodecServer::OnOutputFormatChanged(const Format &format)
+void CodecServer::OnOutputFormatChanged(const Format& format)
 {
     std::lock_guard<std::shared_mutex> lock(cbMutex_);
     if (postProcessing_) {
@@ -840,8 +837,8 @@ void CodecServer::OnInputBufferAvailable(uint32_t index, std::shared_ptr<AVShare
     codecCb_->OnInputBufferAvailable(index, buffer);
 }
 
-void CodecServer::OnOutputBufferAvailable(uint32_t index, AVCodecBufferInfo info, AVCodecBufferFlag flag,
-                                          std::shared_ptr<AVSharedMemory> buffer)
+void CodecServer::OnOutputBufferAvailable(
+    uint32_t index, AVCodecBufferInfo info, AVCodecBufferFlag flag, std::shared_ptr<AVSharedMemory> buffer)
 {
     std::shared_lock<std::shared_mutex> lock(cbMutex_);
     if (codecCb_ == nullptr) {
@@ -871,15 +868,15 @@ void CodecServer::OnInputBufferAvailable(uint32_t index, std::shared_ptr<AVBuffe
             AVCODEC_LOGE("CreateSharedAllocator failed");
             return;
         }
-        decryptVideoBuf.inBuf = AVBuffer::CreateAVBuffer(avAllocator,
-            static_cast<int32_t>(buffer->memory_->GetCapacity()));
+        decryptVideoBuf.inBuf =
+            AVBuffer::CreateAVBuffer(avAllocator, static_cast<int32_t>(buffer->memory_->GetCapacity()));
         if (decryptVideoBuf.inBuf == nullptr || decryptVideoBuf.inBuf->memory_ == nullptr ||
             decryptVideoBuf.inBuf->memory_->GetCapacity() != static_cast<int32_t>(buffer->memory_->GetCapacity())) {
             AVCODEC_LOGE("CreateAVBuffer failed");
             return;
         }
         decryptVideoBuf.outBuf = buffer;
-        decryptVideoBufs_.insert({index, decryptVideoBuf});
+        decryptVideoBufs_.insert({ index, decryptVideoBuf });
         videoCb_->OnInputBufferAvailable(index, decryptVideoBuf.inBuf);
     } else {
         videoCb_->OnInputBufferAvailable(index, buffer);
@@ -913,7 +910,7 @@ void CodecServer::OnOutputBufferAvailable(uint32_t index, std::shared_ptr<AVBuff
     }
 }
 
-CodecBaseCallback::CodecBaseCallback(const std::shared_ptr<CodecServer> &codec) : codec_(codec)
+CodecBaseCallback::CodecBaseCallback(const std::shared_ptr<CodecServer>& codec) : codec_(codec)
 {
     AVCODEC_LOGD("0x%{public}06" PRIXPTR " Instances create", FAKE_POINTER(this));
 }
@@ -930,7 +927,7 @@ void CodecBaseCallback::OnError(AVCodecErrorType errorType, int32_t errorCode)
     }
 }
 
-void CodecBaseCallback::OnOutputFormatChanged(const Format &format)
+void CodecBaseCallback::OnOutputFormatChanged(const Format& format)
 {
     if (codec_ != nullptr) {
         codec_->OnOutputFormatChanged(format);
@@ -944,15 +941,15 @@ void CodecBaseCallback::OnInputBufferAvailable(uint32_t index, std::shared_ptr<A
     }
 }
 
-void CodecBaseCallback::OnOutputBufferAvailable(uint32_t index, AVCodecBufferInfo info, AVCodecBufferFlag flag,
-                                                std::shared_ptr<AVSharedMemory> buffer)
+void CodecBaseCallback::OnOutputBufferAvailable(
+    uint32_t index, AVCodecBufferInfo info, AVCodecBufferFlag flag, std::shared_ptr<AVSharedMemory> buffer)
 {
     if (codec_ != nullptr) {
         codec_->OnOutputBufferAvailable(index, info, flag, buffer);
     }
 }
 
-VCodecBaseCallback::VCodecBaseCallback(const std::shared_ptr<CodecServer> &codec) : codec_(codec)
+VCodecBaseCallback::VCodecBaseCallback(const std::shared_ptr<CodecServer>& codec) : codec_(codec)
 {
     AVCODEC_LOGD("0x%{public}06" PRIXPTR " Instances create", FAKE_POINTER(this));
 }
@@ -969,7 +966,7 @@ void VCodecBaseCallback::OnError(AVCodecErrorType errorType, int32_t errorCode)
     }
 }
 
-void VCodecBaseCallback::OnOutputFormatChanged(const Format &format)
+void VCodecBaseCallback::OnOutputFormatChanged(const Format& format)
 {
     if (codec_ != nullptr) {
         codec_->OnOutputFormatChanged(format);
@@ -990,7 +987,7 @@ void VCodecBaseCallback::OnOutputBufferAvailable(uint32_t index, std::shared_ptr
     }
 }
 
-int32_t CodecServer::GetCodecDfxInfo(CodecDfxInfo &codecDfxInfo)
+int32_t CodecServer::GetCodecDfxInfo(CodecDfxInfo& codecDfxInfo)
 {
     Format format;
     codecBase_->GetOutputFormat(format);
@@ -1019,13 +1016,13 @@ int32_t CodecServer::GetCodecDfxInfo(CodecDfxInfo &codecDfxInfo)
     return 0;
 }
 
-int32_t CodecServer::Configure(const std::shared_ptr<Media::Meta> &meta)
+int32_t CodecServer::Configure(const std::shared_ptr<Media::Meta>& meta)
 {
     std::lock_guard<std::shared_mutex> lock(mutex_);
     CHECK_AND_RETURN_RET_LOG(meta != nullptr, AVCS_ERR_NO_MEMORY, "Codecbase is nullptr");
 
     CHECK_AND_RETURN_RET_LOG(status_ == INITIALIZED, AVCS_ERR_INVALID_STATE, "In invalid state, %{public}s",
-                             GetStatusDescription(status_).data());
+        GetStatusDescription(status_).data());
     CHECK_AND_RETURN_RET_LOG(codecBase_ != nullptr, AVCS_ERR_NO_MEMORY, "Codecbase is nullptr");
 
     int32_t ret = codecBase_->Configure(meta);
@@ -1034,24 +1031,24 @@ int32_t CodecServer::Configure(const std::shared_ptr<Media::Meta> &meta)
     StatusChanged(newStatus);
     return ret;
 }
-int32_t CodecServer::SetParameter(const std::shared_ptr<Media::Meta> &parameter)
+int32_t CodecServer::SetParameter(const std::shared_ptr<Media::Meta>& parameter)
 {
     std::lock_guard<std::shared_mutex> lock(mutex_);
     CHECK_AND_RETURN_RET_LOG(parameter != nullptr, AVCS_ERR_NO_MEMORY, "Codecbase is nullptr");
     CHECK_AND_RETURN_RET_LOG(status_ != INITIALIZED && status_ != CONFIGURED, AVCS_ERR_INVALID_STATE,
-                             "In invalid state, %{public}s", GetStatusDescription(status_).data());
+        "In invalid state, %{public}s", GetStatusDescription(status_).data());
     return codecBase_->SetParameter(parameter);
 }
-int32_t CodecServer::GetOutputFormat(std::shared_ptr<Media::Meta> &parameter)
+int32_t CodecServer::GetOutputFormat(std::shared_ptr<Media::Meta>& parameter)
 {
     std::lock_guard<std::shared_mutex> lock(mutex_);
     CHECK_AND_RETURN_RET_LOG(status_ != UNINITIALIZED, AVCS_ERR_INVALID_STATE, "In invalid state, %{public}s",
-                             GetStatusDescription(status_).data());
+        GetStatusDescription(status_).data());
     CHECK_AND_RETURN_RET_LOG(codecBase_ != nullptr, AVCS_ERR_NO_MEMORY, "codecBase is nullptr");
     return codecBase_->GetOutputFormat(parameter);
 }
 
-int32_t CodecServer::SetOutputBufferQueue(const sptr<Media::AVBufferQueueProducer> &bufferQueueProducer)
+int32_t CodecServer::SetOutputBufferQueue(const sptr<Media::AVBufferQueueProducer>& bufferQueueProducer)
 {
     std::lock_guard<std::shared_mutex> lock(mutex_);
     CHECK_AND_RETURN_RET_LOG(bufferQueueProducer != nullptr, AVCS_ERR_NO_MEMORY, "Codecbase is nullptr");
@@ -1083,8 +1080,8 @@ void CodecServer::ProcessInputBuffer()
 }
 
 #ifdef SUPPORT_DRM
-int32_t CodecServer::SetAudioDecryptionConfig(const sptr<DrmStandard::IMediaKeySessionService> &keySession,
-    const bool svpFlag)
+int32_t CodecServer::SetAudioDecryptionConfig(
+    const sptr<DrmStandard::IMediaKeySessionService>& keySession, const bool svpFlag)
 {
     std::lock_guard<std::shared_mutex> lock(mutex_);
     AVCODEC_LOGI("CodecServer::SetAudioDecryptionConfig");
@@ -1117,8 +1114,8 @@ int32_t CodecServer::CreatePostProcessing(const Format& format)
         return AVCS_ERR_OK;
     }
     auto capData = CodecAbilitySingleton::GetInstance().GetCapabilityByName(codecName_);
-    CHECK_AND_RETURN_RET_LOG(capData != std::nullopt && capData->isVendor, AVCS_ERR_UNKNOWN,
-        "Get codec capability from codec list failed");
+    CHECK_AND_RETURN_RET_LOG(
+        capData != std::nullopt && capData->isVendor, AVCS_ERR_UNKNOWN, "Get codec capability from codec list failed");
     CHECK_AND_RETURN_RET_LOG(codecBase_, AVCS_ERR_UNKNOWN, "Decoder is not found");
     int32_t ret;
     postProcessing_ = PostProcessingType::Create(codecBase_, format, ret);
@@ -1136,8 +1133,8 @@ int32_t CodecServer::SetCallbackForPostProcessing()
         std::bind(PostProcessingCallbackOnOutputBufferAvailable, _1, _2, _3);
     postProcessingCallback_.onOutputFormatChanged = std::bind(PostProcessingCallbackOnOutputFormatChanged, _1, _2);
     auto userData = new PostProcessingCallbackUserData;
-    CHECK_AND_RETURN_RET_LOG(userData != nullptr, AVCS_ERR_NO_MEMORY,
-        "Failed to create post processing callback userdata");
+    CHECK_AND_RETURN_RET_LOG(
+        userData != nullptr, AVCS_ERR_NO_MEMORY, "Failed to create post processing callback userdata");
     userData->codecServer = shared_from_this();
     postProcessingUserData_ = static_cast<void*>(userData);
     return postProcessing_->SetCallback(postProcessingCallback_, postProcessingUserData_);
@@ -1163,7 +1160,7 @@ int32_t CodecServer::PreparePostProcessing()
         return AVCS_ERR_OK;
     }
 
-    int32_t ret{AVCS_ERR_OK};
+    int32_t ret { AVCS_ERR_OK };
     if (postProcessingUserData_ == nullptr) {
         ret = SetCallbackForPostProcessing();
         CHECK_AND_RETURN_RET_LOG(ret == AVCS_ERR_OK, ret, "Set callback for post post processing failed");
@@ -1171,8 +1168,8 @@ int32_t CodecServer::PreparePostProcessing()
 
     if (decodedBufferInfoQueue_ == nullptr) {
         decodedBufferInfoQueue_ = DecodedBufferInfoQueue::Create("DecodedBufferInfoQueue");
-        CHECK_AND_RETURN_RET_LOG(decodedBufferInfoQueue_, AVCS_ERR_NO_MEMORY,
-            "Create decoded buffer info queue failed");
+        CHECK_AND_RETURN_RET_LOG(
+            decodedBufferInfoQueue_, AVCS_ERR_NO_MEMORY, "Create decoded buffer info queue failed");
     }
 
     if (postProcessingInputBufferInfoQueue_ == nullptr) {
@@ -1295,18 +1292,18 @@ int32_t CodecServer::ReleasePostProcessing()
         delete p;
         postProcessingUserData_ = nullptr;
     }
-    
+
     return AVCS_ERR_OK;
 }
 
 int32_t CodecServer::ReleaseOutputBufferOfPostProcessing(uint32_t index, bool render)
 {
     CHECK_AND_RETURN_RET_LOG(postProcessing_, AVCS_ERR_UNKNOWN, "Post processing is null");
-    std::shared_ptr<DecodedBufferInfo> info{nullptr};
+    std::shared_ptr<DecodedBufferInfo> info { nullptr };
     CHECK_AND_RETURN_RET_LOG(postProcessingOutputBufferInfoQueue_, AVCS_ERR_UNKNOWN, "Queue is null");
     auto ret = postProcessingOutputBufferInfoQueue_->PopWait(info);
-    CHECK_AND_RETURN_RET_LOG(ret == QueueResult::OK, AVCS_ERR_UNKNOWN,
-        "Failed to get data, %{public}s", QUEUE_RESULT_DESCRIPTION[static_cast<int32_t>(ret)]);
+    CHECK_AND_RETURN_RET_LOG(ret == QueueResult::OK, AVCS_ERR_UNKNOWN, "Failed to get data, %{public}s",
+        QUEUE_RESULT_DESCRIPTION[static_cast<int32_t>(ret)]);
     CHECK_AND_RETURN_RET_LOG(info, AVCS_ERR_UNKNOWN, "Data is null");
     return postProcessing_->ReleaseOutputBuffer(index, render);
 }
@@ -1350,15 +1347,15 @@ void CodecServer::PostProcessingOnOutputBufferAvailable(uint32_t index, [[maybe_
         return;
     }
     CHECK_AND_RETURN_LOG(postProcessingInputBufferInfoQueue_ && postProcessingOutputBufferInfoQueue_, "Queue is null");
-    std::shared_ptr<DecodedBufferInfo> info{nullptr};
+    std::shared_ptr<DecodedBufferInfo> info { nullptr };
     auto ret = postProcessingInputBufferInfoQueue_->PopWait(info);
-    CHECK_AND_RETURN_LOG(ret == QueueResult::OK, "Get data failed, %{public}s",
-        QUEUE_RESULT_DESCRIPTION[static_cast<int32_t>(ret)]);
+    CHECK_AND_RETURN_LOG(
+        ret == QueueResult::OK, "Get data failed, %{public}s", QUEUE_RESULT_DESCRIPTION[static_cast<int32_t>(ret)]);
     CHECK_AND_RETURN_LOG(info && info->buffer, "Invalid data");
     info->index = index;
     ret = postProcessingOutputBufferInfoQueue_->PushWait(info);
-    CHECK_AND_RETURN_LOG(ret == QueueResult::OK, "Push data failed, %{public}s",
-        QUEUE_RESULT_DESCRIPTION[static_cast<int32_t>(ret)]);
+    CHECK_AND_RETURN_LOG(
+        ret == QueueResult::OK, "Push data failed, %{public}s", QUEUE_RESULT_DESCRIPTION[static_cast<int32_t>(ret)]);
     videoCb_->OnOutputBufferAvailable(index, info->buffer);
 }
 
@@ -1419,14 +1416,14 @@ int32_t CodecServer::StartPostProcessingTask()
 void CodecServer::PostProcessingTask()
 {
     CHECK_AND_RETURN_LOG(decodedBufferInfoQueue_ && postProcessingInputBufferInfoQueue_, "Queue is null");
-    std::shared_ptr<DecodedBufferInfo> info{nullptr};
+    std::shared_ptr<DecodedBufferInfo> info { nullptr };
     auto ret = decodedBufferInfoQueue_->PopWait(info);
-    CHECK_AND_RETURN_LOG(ret == QueueResult::OK, "Get data failed, %{public}s",
-        QUEUE_RESULT_DESCRIPTION[static_cast<int32_t>(ret)]);
+    CHECK_AND_RETURN_LOG(
+        ret == QueueResult::OK, "Get data failed, %{public}s", QUEUE_RESULT_DESCRIPTION[static_cast<int32_t>(ret)]);
     CHECK_AND_RETURN_LOG(info && info->buffer, "Invalid data");
     ret = postProcessingInputBufferInfoQueue_->PushWait(info);
-    CHECK_AND_RETURN_LOG(ret == QueueResult::OK, "Push data failed, %{public}s",
-        QUEUE_RESULT_DESCRIPTION[static_cast<int32_t>(ret)]);
+    CHECK_AND_RETURN_LOG(
+        ret == QueueResult::OK, "Push data failed, %{public}s", QUEUE_RESULT_DESCRIPTION[static_cast<int32_t>(ret)]);
     if (info && info->buffer && info->buffer->flag_ == AVCODEC_BUFFER_FLAG_EOS) {
         AVCODEC_LOGI("index: %{public}u, EOS flag", info->index);
     }

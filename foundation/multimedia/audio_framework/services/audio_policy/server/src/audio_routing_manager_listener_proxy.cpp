@@ -23,7 +23,7 @@
 namespace OHOS {
 namespace AudioStandard {
 const int32_t DEVICE_SIZE_LIMIT = 100;
-AudioRoutingManagerListenerProxy::AudioRoutingManagerListenerProxy(const sptr<IRemoteObject> &impl)
+AudioRoutingManagerListenerProxy::AudioRoutingManagerListenerProxy(const sptr<IRemoteObject>& impl)
     : IRemoteProxy<IStandardAudioRoutingManagerListener>(impl)
 {
     AUDIO_DEBUG_LOG("Instances create");
@@ -34,16 +34,16 @@ AudioRoutingManagerListenerProxy::~AudioRoutingManagerListenerProxy()
     AUDIO_DEBUG_LOG("~AudioRoutingManagerListenerProxy: Instance destroy");
 }
 
-void AudioRoutingManagerListenerProxy::OnDistributedRoutingRoleChange(const sptr<AudioDeviceDescriptor> desciptor,
-    const CastType type)
+void AudioRoutingManagerListenerProxy::OnDistributedRoutingRoleChange(
+    const sptr<AudioDeviceDescriptor> desciptor, const CastType type)
 {
     AUDIO_DEBUG_LOG("AudioRoutingManagerListenerProxy: OnDistributedRoutingRoleChange as listener proxy");
     MessageParcel data;
     MessageParcel reply;
     MessageOption option(MessageOption::TF_ASYNC);
 
-    CHECK_AND_RETURN_LOG(data.WriteInterfaceToken(GetDescriptor()),
-        "OnDistributedRoutingRoleChange: WriteInterfaceToken failed");
+    CHECK_AND_RETURN_LOG(
+        data.WriteInterfaceToken(GetDescriptor()), "OnDistributedRoutingRoleChange: WriteInterfaceToken failed");
 
     desciptor->Marshalling(data);
     data.WriteInt32(type);
@@ -53,18 +53,18 @@ void AudioRoutingManagerListenerProxy::OnDistributedRoutingRoleChange(const sptr
 }
 
 int32_t AudioRoutingManagerListenerProxy::OnAudioOutputDeviceRefined(
-    std::vector<std::unique_ptr<AudioDeviceDescriptor>> &descs, RouterType routerType, StreamUsage streamUsage,
+    std::vector<std::unique_ptr<AudioDeviceDescriptor>>& descs, RouterType routerType, StreamUsage streamUsage,
     int32_t clientUid, AudioPipeType audioPipeType)
 {
     MessageParcel data;
     MessageParcel reply;
     MessageOption option;
 
-    CHECK_AND_RETURN_RET_LOG(data.WriteInterfaceToken(GetDescriptor()), ERROR,
-        "OnAudioOutputDeviceRefined: WriteInterfaceToken failed");
-    
+    CHECK_AND_RETURN_RET_LOG(
+        data.WriteInterfaceToken(GetDescriptor()), ERROR, "OnAudioOutputDeviceRefined: WriteInterfaceToken failed");
+
     data.WriteInt32(descs.size());
-    for (auto &desc : descs) {
+    for (auto& desc : descs) {
         desc->Marshalling(data);
     }
     data.WriteInt32(routerType);
@@ -76,8 +76,8 @@ int32_t AudioRoutingManagerListenerProxy::OnAudioOutputDeviceRefined(
     CHECK_AND_RETURN_RET_LOG(error == ERR_NONE, error, "OnAudioOutputDeviceRefined, error: %{public}d", error);
 
     int32_t result = reply.ReadInt32();
-    CHECK_AND_RETURN_RET_LOG(result == SUCCESS, result,
-        "OnAudioOutputDeviceRefined callback failed, error %{public}d", result);
+    CHECK_AND_RETURN_RET_LOG(
+        result == SUCCESS, result, "OnAudioOutputDeviceRefined callback failed, error %{public}d", result);
 
     descs.clear();
     int32_t size = reply.ReadInt32();
@@ -89,18 +89,18 @@ int32_t AudioRoutingManagerListenerProxy::OnAudioOutputDeviceRefined(
 }
 
 int32_t AudioRoutingManagerListenerProxy::OnAudioInputDeviceRefined(
-    std::vector<std::unique_ptr<AudioDeviceDescriptor>> &descs, RouterType routerType, SourceType sourceType,
+    std::vector<std::unique_ptr<AudioDeviceDescriptor>>& descs, RouterType routerType, SourceType sourceType,
     int32_t clientUid, AudioPipeType audioPipeType)
 {
     MessageParcel data;
     MessageParcel reply;
     MessageOption option;
 
-    CHECK_AND_RETURN_RET_LOG(data.WriteInterfaceToken(GetDescriptor()), ERROR,
-        "OnAudioInputDeviceRefined: WriteInterfaceToken failed");
-    
+    CHECK_AND_RETURN_RET_LOG(
+        data.WriteInterfaceToken(GetDescriptor()), ERROR, "OnAudioInputDeviceRefined: WriteInterfaceToken failed");
+
     data.WriteInt32(descs.size());
-    for (auto &desc : descs) {
+    for (auto& desc : descs) {
         desc->Marshalling(data);
     }
     data.WriteInt32(routerType);
@@ -112,8 +112,8 @@ int32_t AudioRoutingManagerListenerProxy::OnAudioInputDeviceRefined(
     CHECK_AND_RETURN_RET_LOG(error == ERR_NONE, error, "OnAudioInputDeviceRefined, error: %{public}d", error);
 
     int32_t result = reply.ReadInt32();
-    CHECK_AND_RETURN_RET_LOG(result == SUCCESS, result,
-        "OnAudioInputDeviceRefined callback failed, error %{public}d", result);
+    CHECK_AND_RETURN_RET_LOG(
+        result == SUCCESS, result, "OnAudioInputDeviceRefined callback failed, error %{public}d", result);
 
     descs.clear();
     int32_t size = reply.ReadInt32();

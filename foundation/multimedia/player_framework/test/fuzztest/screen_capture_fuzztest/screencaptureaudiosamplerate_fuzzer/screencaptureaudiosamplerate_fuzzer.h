@@ -33,10 +33,10 @@ class ScreenCaptureAudioSampleRateFuzzer : public TestScreenCapture {
 public:
     ScreenCaptureAudioSampleRateFuzzer();
     ~ScreenCaptureAudioSampleRateFuzzer();
-    bool FuzzScreenCaptureAudioSampleRate(uint8_t *data, size_t size);
+    bool FuzzScreenCaptureAudioSampleRate(uint8_t* data, size_t size);
     std::shared_ptr<TestScreenCapture> screenCapture = nullptr;
 };
 } // namespace Media
-bool FuzzTestScreenCaptureAudioSampleRate(uint8_t *data, size_t size);
+bool FuzzTestScreenCaptureAudioSampleRate(uint8_t* data, size_t size);
 } // namespace OHOS
 #endif

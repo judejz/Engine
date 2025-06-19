@@ -19,14 +19,14 @@
 #include "store_factory.h"
 #include "store_util.h"
 namespace OHOS::DistributedKv {
-StoreManager &StoreManager::GetInstance()
+StoreManager& StoreManager::GetInstance()
 {
     static StoreManager instance;
     return instance;
 }
 
-std::shared_ptr<SingleKvStore> StoreManager::GetKVStore(const AppId &appId, const StoreId &storeId,
-    const Options &options, Status &status)
+std::shared_ptr<SingleKvStore> StoreManager::GetKVStore(
+    const AppId& appId, const StoreId& storeId, const Options& options, Status& status)
 {
     ZLOGD("appId:%{public}s, storeId:%{public}s type:%{public}d area:%{public}d dir:%{public}s", appId.appId.c_str(),
         StoreUtil::Anonymous(storeId.storeId).c_str(), options.kvStoreType, options.area, options.baseDir.c_str());
@@ -46,7 +46,7 @@ std::shared_ptr<SingleKvStore> StoreManager::GetKVStore(const AppId &appId, cons
     return kvStore;
 }
 
-Status StoreManager::CloseKVStore(const AppId &appId, const StoreId &storeId)
+Status StoreManager::CloseKVStore(const AppId& appId, const StoreId& storeId)
 {
     ZLOGD("appId:%{public}s, storeId:%{public}s", appId.appId.c_str(), StoreUtil::Anonymous(storeId.storeId).c_str());
     if (!appId.IsValid() || !storeId.IsValid()) {
@@ -56,7 +56,7 @@ Status StoreManager::CloseKVStore(const AppId &appId, const StoreId &storeId)
     return StoreFactory::GetInstance().Close(appId, storeId);
 }
 
-Status StoreManager::CloseKVStore(const AppId &appId, std::shared_ptr<SingleKvStore> &kvStore)
+Status StoreManager::CloseKVStore(const AppId& appId, std::shared_ptr<SingleKvStore>& kvStore)
 {
     if (!appId.IsValid() || kvStore == nullptr) {
         return INVALID_ARGUMENT;
@@ -67,7 +67,7 @@ Status StoreManager::CloseKVStore(const AppId &appId, std::shared_ptr<SingleKvSt
     return StoreFactory::GetInstance().Close(appId, storeId);
 }
 
-Status StoreManager::CloseAllKVStore(const AppId &appId)
+Status StoreManager::CloseAllKVStore(const AppId& appId)
 {
     ZLOGD("appId:%{public}s", appId.appId.c_str());
     if (!appId.IsValid()) {
@@ -77,7 +77,7 @@ Status StoreManager::CloseAllKVStore(const AppId &appId)
     return StoreFactory::GetInstance().Close(appId, { "" }, true);
 }
 
-Status StoreManager::Delete(const AppId &appId, const StoreId &storeId, const std::string &path)
+Status StoreManager::Delete(const AppId& appId, const StoreId& storeId, const std::string& path)
 {
     ZLOGD("appId:%{public}s, storeId:%{public}s dir:%{public}s", appId.appId.c_str(),
         StoreUtil::Anonymous(storeId.storeId).c_str(), path.c_str());
@@ -88,7 +88,7 @@ Status StoreManager::Delete(const AppId &appId, const StoreId &storeId, const st
     return StoreFactory::GetInstance().Delete(appId, storeId, path);
 }
 
-Status StoreManager::GetStoreIds(const AppId &appId, std::vector<StoreId> &storeIds)
+Status StoreManager::GetStoreIds(const AppId& appId, std::vector<StoreId>& storeIds)
 {
     ZLOGD("appId:%{public}s", appId.appId.c_str());
     if (!appId.IsValid()) {

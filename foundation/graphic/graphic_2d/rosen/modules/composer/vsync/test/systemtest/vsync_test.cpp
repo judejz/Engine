@@ -36,12 +36,12 @@ namespace OHOS::Rosen {
 namespace {
 int32_t appVSyncFlag = 0;
 constexpr int32_t SAMPLER_NUMBER = 6;
-static void OnVSyncApp(int64_t time, void *data)
+static void OnVSyncApp(int64_t time, void* data)
 {
     std::cout << "OnVSyncApp in\n";
     appVSyncFlag = 1;
 }
-}
+} // namespace
 class VSyncTest : public testing::Test {
 public:
     void Process1();
@@ -62,7 +62,7 @@ public:
 static void InitNativeTokenInfo()
 {
     uint64_t tokenId;
-    const char *perms[2];
+    const char* perms[2];
     perms[0] = "ohos.permission.DISTRIBUTED_DATASYNC";
     perms[1] = "ohos.permission.CAMERA";
     NativeTokenInfoParams infoInstance = {
@@ -79,7 +79,7 @@ static void InitNativeTokenInfo()
     SetSelfTokenID(tokenId);
     int32_t ret = Security::AccessToken::AccessTokenKit::ReloadNativeTokenInfo();
     ASSERT_EQ(ret, Security::AccessToken::RET_SUCCESS);
-    std::this_thread::sleep_for(std::chrono::milliseconds(50));  // wait 50ms
+    std::this_thread::sleep_for(std::chrono::milliseconds(50)); // wait 50ms
 }
 
 void VSyncTest::Process1()
@@ -91,7 +91,7 @@ void VSyncTest::Process1()
     int64_t timestamp = 16666667; // 16666667ns
     while (count <= SAMPLER_NUMBER) {
         vsyncSampler->AddSample(timestamp);
-        usleep(1000); // 1000us
+        usleep(1000);          // 1000us
         timestamp += 16666667; // 16666667ns
         count++;
     }
@@ -120,7 +120,7 @@ void VSyncTest::Process2()
     read(pipe1Fd[0], buf, sizeof(buf));
     auto sam = SystemAbilityManagerClient::GetInstance().GetSystemAbilityManager();
     auto robj = sam->GetSystemAbility(systemAbilityID);
-    std::cout << "(robj==nullptr):" << (robj==nullptr) << std::endl;
+    std::cout << "(robj==nullptr):" << (robj == nullptr) << std::endl;
     auto conn = iface_cast<IVSyncConnection>(robj);
     sptr<VSyncReceiver> receiver = new VSyncReceiver(conn);
     receiver->Init();
@@ -139,11 +139,11 @@ void VSyncTest::Process2()
 }
 
 /*
-* Function: RequestNextVSyncTest
-* Type: Function
-* Rank: Important(2)
-* EnvConditions: N/A
-* CaseDescription: RequestNextVSyncTest
+ * Function: RequestNextVSyncTest
+ * Type: Function
+ * Rank: Important(2)
+ * EnvConditions: N/A
+ * CaseDescription: RequestNextVSyncTest
  */
 HWTEST_F(VSyncTest, RequestNextVSyncTest, Function | MediumTest | Level2)
 {
@@ -163,4 +163,4 @@ HWTEST_F(VSyncTest, RequestNextVSyncTest, Function | MediumTest | Level2)
         Process2();
     }
 }
-}
+} // namespace OHOS::Rosen

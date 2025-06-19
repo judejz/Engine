@@ -27,14 +27,14 @@ namespace {
 constexpr int64_t INJECT_SLEEP_TIMES { 10 };
 } // namespace
 
-int32_t ManageInjectDevice::TransformJsonData(const DeviceItems &configData)
+int32_t ManageInjectDevice::TransformJsonData(const DeviceItems& configData)
 {
     CALL_DEBUG_ENTER;
     if (configData.empty()) {
         MMI_HILOGE("Input data from json file is empty");
         return RET_ERR;
     }
-    for (const auto &item : configData) {
+    for (const auto& item : configData) {
         std::string deviceName = item.deviceName;
         uint16_t devIndex = item.deviceIndex;
         std::string deviceNode;
@@ -65,12 +65,12 @@ int32_t ManageInjectDevice::TransformJsonData(const DeviceItems &configData)
     return RET_OK;
 }
 
-int32_t ManageInjectDevice::SendEvent(const InputEventArray &inputEventArray)
+int32_t ManageInjectDevice::SendEvent(const InputEventArray& inputEventArray)
 {
     return SendEventToDeviceNode(inputEventArray);
 }
 
-int32_t ManageInjectDevice::SendEventToDeviceNode(const InputEventArray &inputEventArray)
+int32_t ManageInjectDevice::SendEventToDeviceNode(const InputEventArray& inputEventArray)
 {
     CALL_DEBUG_ENTER;
     std::string deviceNode = inputEventArray.target;
@@ -88,7 +88,7 @@ int32_t ManageInjectDevice::SendEventToDeviceNode(const InputEventArray &inputEv
         MMI_HILOGE("Open device node:%{public}s failed", deviceNode.c_str());
         return RET_ERR;
     }
-    for (const auto &item : inputEventArray.events) {
+    for (const auto& item : inputEventArray.events) {
         write(fd, &item.event, sizeof(item.event));
         int64_t blockTime = (item.blockTime == 0) ? INJECT_SLEEP_TIMES : item.blockTime;
         std::this_thread::sleep_for(std::chrono::milliseconds(blockTime));

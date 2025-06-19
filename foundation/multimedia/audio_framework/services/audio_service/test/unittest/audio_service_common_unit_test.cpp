@@ -67,17 +67,18 @@ void AudioServiceCommonUnitTest::TearDown(void)
  */
 HWTEST(AudioServiceCommonUnitTest, ProcessConfigTest_001, TestSize.Level1)
 {
-    AudioPlaybackCaptureConfig config = {{{STREAM_USAGE_MUSIC}, FilterMode::INCLUDE, {0}, FilterMode::INCLUDE}, false};
+    AudioPlaybackCaptureConfig config = { { { STREAM_USAGE_MUSIC }, FilterMode::INCLUDE, { 0 }, FilterMode::INCLUDE },
+        false };
     std::string dumpStr = ProcessConfig::DumpInnerCapConfig(config);
     EXPECT_NE(dumpStr, "");
 }
 
 /**
-* @tc.name  : Test LinearPosTimeModel API
-* @tc.type  : FUNC
-* @tc.number: LinearPosTimeModel_001
-* @tc.desc  : Test LinearPosTimeModel interface.
-*/
+ * @tc.name  : Test LinearPosTimeModel API
+ * @tc.type  : FUNC
+ * @tc.number: LinearPosTimeModel_001
+ * @tc.desc  : Test LinearPosTimeModel interface.
+ */
 HWTEST(AudioServiceCommonUnitTest, LinearPosTimeModel_001, TestSize.Level1)
 {
     linearPosTimeModel = std::make_unique<LinearPosTimeModel>();
@@ -100,11 +101,11 @@ HWTEST(AudioServiceCommonUnitTest, LinearPosTimeModel_001, TestSize.Level1)
 }
 
 /**
-* @tc.name  : Test LinearPosTimeModel API
-* @tc.type  : FUNC
-* @tc.number: LinearPosTimeModel_002
-* @tc.desc  : Test LinearPosTimeModel interface.
-*/
+ * @tc.name  : Test LinearPosTimeModel API
+ * @tc.type  : FUNC
+ * @tc.number: LinearPosTimeModel_002
+ * @tc.desc  : Test LinearPosTimeModel interface.
+ */
 HWTEST(AudioServiceCommonUnitTest, LinearPosTimeModel_002, TestSize.Level1)
 {
     int64_t deltaFrame = 0;
@@ -133,11 +134,11 @@ HWTEST(AudioServiceCommonUnitTest, LinearPosTimeModel_002, TestSize.Level1)
 }
 
 /**
-* @tc.name  : Test OHAudioBuffer API
-* @tc.type  : FUNC
-* @tc.number: OHAudioBuffer_001
-* @tc.desc  : Test OHAudioBuffer interface.
-*/
+ * @tc.name  : Test OHAudioBuffer API
+ * @tc.type  : FUNC
+ * @tc.number: OHAudioBuffer_001
+ * @tc.desc  : Test OHAudioBuffer interface.
+ */
 HWTEST(AudioServiceCommonUnitTest, OHAudioBuffer_001, TestSize.Level1)
 {
     uint32_t spanSizeInFrame = 1000;
@@ -148,11 +149,11 @@ HWTEST(AudioServiceCommonUnitTest, OHAudioBuffer_001, TestSize.Level1)
 }
 
 /**
-* @tc.name  : Test OHAudioBuffer API
-* @tc.type  : FUNC
-* @tc.number: OHAudioBuffer_002
-* @tc.desc  : Test OHAudioBuffer interface.
-*/
+ * @tc.name  : Test OHAudioBuffer API
+ * @tc.type  : FUNC
+ * @tc.number: OHAudioBuffer_002
+ * @tc.desc  : Test OHAudioBuffer interface.
+ */
 HWTEST(AudioServiceCommonUnitTest, OHAudioBuffer_002, TestSize.Level1)
 {
     uint32_t spanSizeInFrame = 1000;
@@ -173,11 +174,11 @@ HWTEST(AudioServiceCommonUnitTest, OHAudioBuffer_002, TestSize.Level1)
 }
 
 /**
-* @tc.name  : Test OHAudioBuffer API
-* @tc.type  : FUNC
-* @tc.number: OHAudioBuffer_003
-* @tc.desc  : Test OHAudioBuffer interface.
-*/
+ * @tc.name  : Test OHAudioBuffer API
+ * @tc.type  : FUNC
+ * @tc.number: OHAudioBuffer_003
+ * @tc.desc  : Test OHAudioBuffer interface.
+ */
 HWTEST(AudioServiceCommonUnitTest, OHAudioBuffer_003, TestSize.Level1)
 {
     uint64_t frames = 1000;
@@ -188,11 +189,11 @@ HWTEST(AudioServiceCommonUnitTest, OHAudioBuffer_003, TestSize.Level1)
 }
 
 /**
-* @tc.name  : Test OHAudioBuffer API
-* @tc.type  : FUNC
-* @tc.number: OHAudioBuffer_004
-* @tc.desc  : Test OHAudioBuffer interface.
-*/
+ * @tc.name  : Test OHAudioBuffer API
+ * @tc.type  : FUNC
+ * @tc.number: OHAudioBuffer_004
+ * @tc.desc  : Test OHAudioBuffer interface.
+ */
 HWTEST(AudioServiceCommonUnitTest, OHAudioBuffer_004, TestSize.Level1)
 {
     int32_t ret = -1;
@@ -237,11 +238,11 @@ HWTEST(AudioServiceCommonUnitTest, OHAudioBuffer_004, TestSize.Level1)
 }
 
 /**
-* @tc.name  : Test OHAudioBuffer API
-* @tc.type  : FUNC
-* @tc.number: OHAudioBuffer_005
-* @tc.desc  : Test OHAudioBuffer interface.
-*/
+ * @tc.name  : Test OHAudioBuffer API
+ * @tc.type  : FUNC
+ * @tc.number: OHAudioBuffer_005
+ * @tc.desc  : Test OHAudioBuffer interface.
+ */
 HWTEST(AudioServiceCommonUnitTest, OHAudioBuffer_005, TestSize.Level1)
 {
     int32_t ret = -1;
@@ -267,11 +268,11 @@ HWTEST(AudioServiceCommonUnitTest, OHAudioBuffer_005, TestSize.Level1)
 }
 
 /**
-* @tc.name  : Test OHAudioBuffer API
-* @tc.type  : FUNC
-* @tc.number: OHAudioBuffer_006
-* @tc.desc  : Test OHAudioBuffer interface.
-*/
+ * @tc.name  : Test OHAudioBuffer API
+ * @tc.type  : FUNC
+ * @tc.number: OHAudioBuffer_006
+ * @tc.desc  : Test OHAudioBuffer interface.
+ */
 HWTEST(AudioServiceCommonUnitTest, OHAudioBuffer_006, TestSize.Level1)
 {
     int32_t ret = -1;
@@ -289,7 +290,7 @@ HWTEST(AudioServiceCommonUnitTest, OHAudioBuffer_006, TestSize.Level1)
     ret = oHAudioBuffer->GetWriteBuffer(writePosInFrame, bufferDesc);
     EXPECT_EQ(SUCCESS, ret);
 
-    writePosInFrame = 3000 +1;
+    writePosInFrame = 3000 + 1;
     ret = oHAudioBuffer->GetWriteBuffer(writePosInFrame, bufferDesc);
     EXPECT_LT(ret, TEST_RET_NUM);
 
@@ -303,39 +304,38 @@ HWTEST(AudioServiceCommonUnitTest, OHAudioBuffer_006, TestSize.Level1)
 }
 
 /**
-* @tc.name  : Test OHAudioBuffer API
-* @tc.type  : FUNC
-* @tc.number: OHAudioBuffer_007
-* @tc.desc  : Test OHAudioBuffer interface.
-*/
+ * @tc.name  : Test OHAudioBuffer API
+ * @tc.type  : FUNC
+ * @tc.number: OHAudioBuffer_007
+ * @tc.desc  : Test OHAudioBuffer interface.
+ */
 HWTEST(AudioServiceCommonUnitTest, OHAudioBuffer_007, TestSize.Level1)
 {
     uint64_t posInFrame = 4000;
-    SpanInfo *spanInfo = oHAudioBuffer->GetSpanInfo(posInFrame);
+    SpanInfo* spanInfo = oHAudioBuffer->GetSpanInfo(posInFrame);
     EXPECT_EQ(NULL, spanInfo);
 
     uint32_t spanIndex = 2;
-    SpanInfo *spanInfoFromIndex = oHAudioBuffer->GetSpanInfoByIndex(spanIndex);
+    SpanInfo* spanInfoFromIndex = oHAudioBuffer->GetSpanInfoByIndex(spanIndex);
     EXPECT_EQ(NULL, spanInfoFromIndex);
 
     uint32_t spanCount = oHAudioBuffer->GetSpanCount();
     uint32_t spanCountExpect = 1;
     EXPECT_EQ(spanCountExpect, spanCount);
 
-
     size_t totalSize = oHAudioBuffer->GetDataSize();
     EXPECT_EQ(totalSize > TEST_RET_NUM, true);
 
-    uint8_t * dataBase = oHAudioBuffer->GetDataBase();
+    uint8_t* dataBase = oHAudioBuffer->GetDataBase();
     EXPECT_NE(nullptr, dataBase);
 }
 
 /**
-* @tc.name  : Test OHAudioBuffer API
-* @tc.type  : FUNC
-* @tc.number: OHAudioBuffer_008
-* @tc.desc  : Test OHAudioBuffer interface.
-*/
+ * @tc.name  : Test OHAudioBuffer API
+ * @tc.type  : FUNC
+ * @tc.number: OHAudioBuffer_008
+ * @tc.desc  : Test OHAudioBuffer interface.
+ */
 HWTEST(AudioServiceCommonUnitTest, OHAudioBuffer_008, TestSize.Level1)
 {
     MessageParcel parcel;
@@ -348,11 +348,11 @@ HWTEST(AudioServiceCommonUnitTest, OHAudioBuffer_008, TestSize.Level1)
 }
 
 /**
-* @tc.name  : Test AudioRingCache API
-* @tc.type  : FUNC
-* @tc.number: AudioRingCache_001
-* @tc.desc  : Test AudioRingCache interface.
-*/
+ * @tc.name  : Test AudioRingCache API
+ * @tc.type  : FUNC
+ * @tc.number: AudioRingCache_001
+ * @tc.desc  : Test AudioRingCache interface.
+ */
 HWTEST(AudioServiceCommonUnitTest, AudioRingCache_001, TestSize.Level1)
 {
     size_t testSize = 3840;
@@ -362,8 +362,8 @@ HWTEST(AudioServiceCommonUnitTest, AudioRingCache_001, TestSize.Level1)
     std::unique_ptr<uint8_t[]> writeBuffer = std::make_unique<uint8_t[]>(testSize);
     std::unique_ptr<uint8_t[]> readBuffer = std::make_unique<uint8_t[]>(testSize);
 
-    BufferWrap writeWrap = {writeBuffer.get(), testSize};
-    BufferWrap readWrap = {readBuffer.get(), testSize};
+    BufferWrap writeWrap = { writeBuffer.get(), testSize };
+    BufferWrap readWrap = { readBuffer.get(), testSize };
 
     int32_t tryCount = 200;
     while (tryCount-- > 0) {
@@ -376,11 +376,11 @@ HWTEST(AudioServiceCommonUnitTest, AudioRingCache_001, TestSize.Level1)
 }
 
 /**
-* @tc.name  : Test AudioRingCache API
-* @tc.type  : FUNC
-* @tc.number: AudioRingCache_002
-* @tc.desc  : Test AudioRingCache interface.
-*/
+ * @tc.name  : Test AudioRingCache API
+ * @tc.type  : FUNC
+ * @tc.number: AudioRingCache_002
+ * @tc.desc  : Test AudioRingCache interface.
+ */
 HWTEST(AudioServiceCommonUnitTest, AudioRingCache_002, TestSize.Level1)
 {
     size_t testSize = 3840;
@@ -391,8 +391,8 @@ HWTEST(AudioServiceCommonUnitTest, AudioRingCache_002, TestSize.Level1)
     std::unique_ptr<uint8_t[]> writeBuffer = std::make_unique<uint8_t[]>(tempSize);
     std::unique_ptr<uint8_t[]> readBuffer = std::make_unique<uint8_t[]>(tempSize);
 
-    BufferWrap writeWrap = {writeBuffer.get(), tempSize};
-    BufferWrap readWrap = {readBuffer.get(), tempSize};
+    BufferWrap writeWrap = { writeBuffer.get(), tempSize };
+    BufferWrap readWrap = { readBuffer.get(), tempSize };
 
     int32_t tryCount = 200;
     while (tryCount-- > 0) {
@@ -406,7 +406,6 @@ HWTEST(AudioServiceCommonUnitTest, AudioRingCache_002, TestSize.Level1)
         result1 = ringCache->GetWritableSize();
         EXPECT_EQ(result1.ret, OPERATION_SUCCESS);
         EXPECT_EQ(result1.size, testSize - tempSize); // left 1920
-
 
         OptResult result2 = ringCache->GetReadableSize();
         EXPECT_EQ(result2.ret, OPERATION_SUCCESS);
@@ -422,11 +421,11 @@ HWTEST(AudioServiceCommonUnitTest, AudioRingCache_002, TestSize.Level1)
 }
 
 /**
-* @tc.name  : Test AudioRingCache API
-* @tc.type  : FUNC
-* @tc.number: AudioRingCache_003
-* @tc.desc  : Test AudioRingCache interface.
-*/
+ * @tc.name  : Test AudioRingCache API
+ * @tc.type  : FUNC
+ * @tc.number: AudioRingCache_003
+ * @tc.desc  : Test AudioRingCache interface.
+ */
 HWTEST(AudioServiceCommonUnitTest, AudioRingCache_003, TestSize.Level1)
 {
     size_t cacheSize = 960;
@@ -436,36 +435,36 @@ HWTEST(AudioServiceCommonUnitTest, AudioRingCache_003, TestSize.Level1)
     std::unique_ptr<uint8_t[]> writeBuffer = std::make_unique<uint8_t[]>(tempSize);
     std::unique_ptr<uint8_t[]> readBuffer = std::make_unique<uint8_t[]>(tempSize);
 
-    for (size_t index = 0; index < tempSize;index++) {
+    for (size_t index = 0; index < tempSize; index++) {
         writeBuffer[index] = index;
     }
 
     int32_t totalCount = tempSize / cacheSize;
     size_t offset = 0;
     while (totalCount-- > 0) {
-        uint8_t *writePtr = writeBuffer.get() + offset;
-        BufferWrap spanWrap = {writePtr, cacheSize};
+        uint8_t* writePtr = writeBuffer.get() + offset;
+        BufferWrap spanWrap = { writePtr, cacheSize };
         OptResult result1 = ringCache->Enqueue(spanWrap);
         EXPECT_EQ(result1.ret, OPERATION_SUCCESS);
 
-        uint8_t *readPtr = readBuffer.get() + offset;
-        BufferWrap readWrap = {readPtr, cacheSize};
+        uint8_t* readPtr = readBuffer.get() + offset;
+        BufferWrap readWrap = { readPtr, cacheSize };
         OptResult result2 = ringCache->Dequeue(readWrap);
         EXPECT_EQ(result2.ret, OPERATION_SUCCESS);
         offset += cacheSize;
     }
 
-    for (size_t index = 0; index < tempSize;index++) {
+    for (size_t index = 0; index < tempSize; index++) {
         EXPECT_EQ(writeBuffer[index], readBuffer[index]);
     }
 }
 
 /**
-* @tc.name  : Test AudioRingCache API
-* @tc.type  : FUNC
-* @tc.number: AudioRingCache_004
-* @tc.desc  : Test AudioRingCache interface.
-*/
+ * @tc.name  : Test AudioRingCache API
+ * @tc.type  : FUNC
+ * @tc.number: AudioRingCache_004
+ * @tc.desc  : Test AudioRingCache interface.
+ */
 HWTEST(AudioServiceCommonUnitTest, AudioRingCache_004, TestSize.Level1)
 {
     size_t cacheSize = 960;
@@ -475,12 +474,12 @@ HWTEST(AudioServiceCommonUnitTest, AudioRingCache_004, TestSize.Level1)
     std::unique_ptr<uint8_t[]> writeBuffer = std::make_unique<uint8_t[]>(tempSize);
     std::unique_ptr<uint8_t[]> readBuffer = std::make_unique<uint8_t[]>(tempSize);
 
-    for (size_t index = 0; index < tempSize;index++) {
+    for (size_t index = 0; index < tempSize; index++) {
         writeBuffer[index] = index;
     }
 
-    BufferWrap writeWrap = {writeBuffer.get(), tempSize};
-    BufferWrap readWrap = {readBuffer.get(), tempSize};
+    BufferWrap writeWrap = { writeBuffer.get(), tempSize };
+    BufferWrap readWrap = { readBuffer.get(), tempSize };
 
     OptResult result1 = ringCache->Enqueue(writeWrap);
     EXPECT_EQ(result1.ret, OPERATION_SUCCESS);
@@ -493,17 +492,17 @@ HWTEST(AudioServiceCommonUnitTest, AudioRingCache_004, TestSize.Level1)
     EXPECT_EQ(result1.ret, OPERATION_SUCCESS);
     EXPECT_EQ(result1.size, tempSize);
 
-    for (size_t index = 0; index < tempSize;index++) {
+    for (size_t index = 0; index < tempSize; index++) {
         EXPECT_EQ(writeBuffer[index], readBuffer[index]);
     }
 }
 
 /**
-* @tc.name  : Test AudioRingCache API
-* @tc.type  : FUNC
-* @tc.number: AudioRingCache_005
-* @tc.desc  : Test AudioRingCache interface.
-*/
+ * @tc.name  : Test AudioRingCache API
+ * @tc.type  : FUNC
+ * @tc.number: AudioRingCache_005
+ * @tc.desc  : Test AudioRingCache interface.
+ */
 HWTEST(AudioServiceCommonUnitTest, AudioRingCache_005, TestSize.Level1)
 {
     size_t cacheSize = 960;
@@ -513,12 +512,12 @@ HWTEST(AudioServiceCommonUnitTest, AudioRingCache_005, TestSize.Level1)
     std::unique_ptr<uint8_t[]> writeBuffer = std::make_unique<uint8_t[]>(tempSize);
     std::unique_ptr<uint8_t[]> readBuffer = std::make_unique<uint8_t[]>(tempSize);
 
-    for (size_t index = 0; index < tempSize;index++) {
+    for (size_t index = 0; index < tempSize; index++) {
         writeBuffer[index] = index;
     }
 
-    BufferWrap writeWrap = {writeBuffer.get(), tempSize};
-    BufferWrap readWrap = {readBuffer.get(), tempSize};
+    BufferWrap writeWrap = { writeBuffer.get(), tempSize };
+    BufferWrap readWrap = { readBuffer.get(), tempSize };
 
     OptResult result1 = ringCache->Enqueue(writeWrap);
     EXPECT_EQ(result1.ret, OPERATION_SUCCESS);
@@ -538,17 +537,17 @@ HWTEST(AudioServiceCommonUnitTest, AudioRingCache_005, TestSize.Level1)
     EXPECT_EQ(result1.ret, OPERATION_SUCCESS);
     EXPECT_EQ(result1.size, tempSize);
 
-    for (size_t index = 0; index < tempSize;index++) {
+    for (size_t index = 0; index < tempSize; index++) {
         EXPECT_EQ(writeBuffer[index], readBuffer[index]);
     }
 }
 
 /**
-* @tc.name  : Test AudioRingCache API
-* @tc.type  : FUNC
-* @tc.number: AudioRingCache_006
-* @tc.desc  : Test AudioRingCache interface.
-*/
+ * @tc.name  : Test AudioRingCache API
+ * @tc.type  : FUNC
+ * @tc.number: AudioRingCache_006
+ * @tc.desc  : Test AudioRingCache interface.
+ */
 HWTEST(AudioServiceCommonUnitTest, AudioRingCache_006, TestSize.Level1)
 {
     size_t cacheSize = 960;
@@ -557,11 +556,11 @@ HWTEST(AudioServiceCommonUnitTest, AudioRingCache_006, TestSize.Level1)
     size_t tempSize = 480;
     std::unique_ptr<uint8_t[]> writeBuffer = std::make_unique<uint8_t[]>(tempSize);
 
-    for (size_t index = 0; index < tempSize;index++) {
+    for (size_t index = 0; index < tempSize; index++) {
         writeBuffer[index] = index;
     }
 
-    BufferWrap writeWrap = {writeBuffer.get(), tempSize};
+    BufferWrap writeWrap = { writeBuffer.get(), tempSize };
 
     OptResult result1 = ringCache->Enqueue(writeWrap);
     EXPECT_EQ(result1.ret, OPERATION_SUCCESS);
@@ -583,11 +582,11 @@ HWTEST(AudioServiceCommonUnitTest, AudioRingCache_006, TestSize.Level1)
 }
 
 /**
-* @tc.name  : Test AudioRingCache API
-* @tc.type  : FUNC
-* @tc.number: AudioRingCache_007
-* @tc.desc  : Test AudioRingCache interface.
-*/
+ * @tc.name  : Test AudioRingCache API
+ * @tc.type  : FUNC
+ * @tc.number: AudioRingCache_007
+ * @tc.desc  : Test AudioRingCache interface.
+ */
 HWTEST(AudioServiceCommonUnitTest, AudioRingCache_007, TestSize.Level1)
 {
     size_t cacheSize = 480;
@@ -596,11 +595,11 @@ HWTEST(AudioServiceCommonUnitTest, AudioRingCache_007, TestSize.Level1)
     size_t tempSize = 480;
     std::unique_ptr<uint8_t[]> writeBuffer = std::make_unique<uint8_t[]>(tempSize);
 
-    for (size_t index = 0; index < tempSize;index++) {
+    for (size_t index = 0; index < tempSize; index++) {
         writeBuffer[index] = index;
     }
 
-    BufferWrap writeWrap = {writeBuffer.get(), tempSize};
+    BufferWrap writeWrap = { writeBuffer.get(), tempSize };
 
     OptResult result1 = ringCache->Enqueue(writeWrap);
     EXPECT_EQ(result1.ret, OPERATION_SUCCESS);
@@ -636,11 +635,11 @@ HWTEST(AudioServiceCommonUnitTest, AudioRingCache_007, TestSize.Level1)
 }
 
 /**
-* @tc.name  : Test AudioRingCache API
-* @tc.type  : FUNC
-* @tc.number: AudioRingCache_008
-* @tc.desc  : Test cross ring cache.
-*/
+ * @tc.name  : Test AudioRingCache API
+ * @tc.type  : FUNC
+ * @tc.number: AudioRingCache_008
+ * @tc.desc  : Test cross ring cache.
+ */
 HWTEST(AudioServiceCommonUnitTest, AudioRingCache_008, TestSize.Level1)
 {
     size_t cacheSize = 480;
@@ -650,7 +649,7 @@ HWTEST(AudioServiceCommonUnitTest, AudioRingCache_008, TestSize.Level1)
     std::unique_ptr<uint8_t[]> writeBuffer = std::make_unique<uint8_t[]>(tempSize);
     std::unique_ptr<uint8_t[]> readBuffer = std::make_unique<uint8_t[]>(tempSize);
 
-    for (size_t index = 0; index < tempSize;index++) {
+    for (size_t index = 0; index < tempSize; index++) {
         writeBuffer[index] = index % UINT8_MAX;
     }
 
@@ -658,19 +657,19 @@ HWTEST(AudioServiceCommonUnitTest, AudioRingCache_008, TestSize.Level1)
     size_t spanSize = 320; // 480 * 2 /3
     int32_t totalCount = tempSize / spanSize;
     while (totalCount-- > 0) {
-        uint8_t *writePtr = writeBuffer.get() + offset;
-        BufferWrap spanWrap = {writePtr, spanSize};
+        uint8_t* writePtr = writeBuffer.get() + offset;
+        BufferWrap spanWrap = { writePtr, spanSize };
         OptResult result1 = ringCache->Enqueue(spanWrap);
         EXPECT_EQ(result1.ret, OPERATION_SUCCESS);
 
-        uint8_t *readPtr = readBuffer.get() + offset;
-        BufferWrap readWrap = {readPtr, spanSize};
+        uint8_t* readPtr = readBuffer.get() + offset;
+        BufferWrap readWrap = { readPtr, spanSize };
         OptResult result2 = ringCache->Dequeue(readWrap);
         EXPECT_EQ(result2.ret, OPERATION_SUCCESS);
         offset += spanSize;
     }
 
-    for (size_t index = 0; index < tempSize;index++) {
+    for (size_t index = 0; index < tempSize; index++) {
         EXPECT_EQ(writeBuffer[index], readBuffer[index]);
     }
 }

@@ -48,20 +48,14 @@ void SetTabContentLabel(ArkUINodeHandle node, ArkUI_CharPtr label)
 namespace NodeModifier {
 const ArkUITabContentModifier* GetTabContentModifier()
 {
-    static const ArkUITabContentModifier modifier = {
-        SetTabContentBuilder,
-        SetTabContentLabel
-    };
+    static const ArkUITabContentModifier modifier = { SetTabContentBuilder, SetTabContentLabel };
     return &modifier;
 }
 
 const CJUITabContentModifier* GetCJUITabContentModifier()
 {
-    static const CJUITabContentModifier modifier = {
-        SetTabContentBuilder,
-        SetTabContentLabel
-    };
+    static const CJUITabContentModifier modifier = { SetTabContentBuilder, SetTabContentLabel };
     return &modifier;
 }
-}
-}
+} // namespace NodeModifier
+} // namespace OHOS::Ace::NG

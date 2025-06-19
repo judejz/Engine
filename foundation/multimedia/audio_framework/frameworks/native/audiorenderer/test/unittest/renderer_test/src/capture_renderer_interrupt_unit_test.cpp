@@ -42,7 +42,7 @@ void AudioCaptureRendererUnitTest::TearDownTestCase(void) {}
 void AudioCaptureRendererUnitTest::SetUp(void) {}
 void AudioCaptureRendererUnitTest::TearDown(void) {}
 
-void AudioRendererCallbackTest::OnInterrupt(const InterruptEvent &interruptEvent)
+void AudioRendererCallbackTest::OnInterrupt(const InterruptEvent& interruptEvent)
 {
     AudioCaptureRendererUnitTest::RendererinterruptEventTest_.hintType = interruptEvent.hintType;
 }
@@ -127,8 +127,8 @@ HWTEST(AudioCaptureRendererUnitTest, SetRendererCaptureInterrupt_002, TestSize.L
  */
 HWTEST(AudioCaptureRendererUnitTest, SetRendererCaptureInterrupt_003, TestSize.Level1)
 {
-    AudioCaptureRendererUnitTest::AudioInterruptUnitTestFunc(SOURCE_TYPE_VOICE_MESSAGE,
-        STREAM_USAGE_VOICE_COMMUNICATION);
+    AudioCaptureRendererUnitTest::AudioInterruptUnitTestFunc(
+        SOURCE_TYPE_VOICE_MESSAGE, STREAM_USAGE_VOICE_COMMUNICATION);
 }
 
 /**
@@ -168,8 +168,8 @@ HWTEST(AudioCaptureRendererUnitTest, SetRendererCaptureInterrupt_006, TestSize.L
  */
 HWTEST(AudioCaptureRendererUnitTest, SetRendererCaptureInterrupt_007, TestSize.Level1)
 {
-    AudioCaptureRendererUnitTest::AudioInterruptUnitTestFunc(SOURCE_TYPE_VOICE_MESSAGE,
-        STREAM_USAGE_NOTIFICATION_RINGTONE);
+    AudioCaptureRendererUnitTest::AudioInterruptUnitTestFunc(
+        SOURCE_TYPE_VOICE_MESSAGE, STREAM_USAGE_NOTIFICATION_RINGTONE);
 }
 
 /**
@@ -279,8 +279,8 @@ HWTEST(AudioCaptureRendererUnitTest, SetRendererCaptureInterrupt_017, TestSize.L
  */
 HWTEST(AudioCaptureRendererUnitTest, SetRendererCaptureInterrupt_018, TestSize.Level1)
 {
-    AudioCaptureRendererUnitTest::AudioInterruptUnitTestFunc(SOURCE_TYPE_VOICE_MESSAGE,
-        STREAM_USAGE_VIDEO_COMMUNICATION);
+    AudioCaptureRendererUnitTest::AudioInterruptUnitTestFunc(
+        SOURCE_TYPE_VOICE_MESSAGE, STREAM_USAGE_VIDEO_COMMUNICATION);
 }
 
 /**
@@ -300,8 +300,8 @@ HWTEST(AudioCaptureRendererUnitTest, SetRendererCaptureInterrupt_019, TestSize.L
  */
 HWTEST(AudioCaptureRendererUnitTest, SetRendererCaptureInterrupt_020, TestSize.Level1)
 {
-    AudioCaptureRendererUnitTest::AudioInterruptUnitTestFunc(SOURCE_TYPE_VOICE_MESSAGE,
-        STREAM_USAGE_VOICE_MODEM_COMMUNICATION);
+    AudioCaptureRendererUnitTest::AudioInterruptUnitTestFunc(
+        SOURCE_TYPE_VOICE_MESSAGE, STREAM_USAGE_VOICE_MODEM_COMMUNICATION);
 }
 } // namespace AudioStandard
 } // namespace OHOS

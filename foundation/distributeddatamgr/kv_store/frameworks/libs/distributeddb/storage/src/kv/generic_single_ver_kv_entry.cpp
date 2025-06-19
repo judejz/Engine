@@ -22,20 +22,16 @@
 #include "version.h"
 
 namespace DistributedDB {
-GenericSingleVerKvEntry::GenericSingleVerKvEntry()
-{
-}
+GenericSingleVerKvEntry::GenericSingleVerKvEntry() {}
 
-GenericSingleVerKvEntry::~GenericSingleVerKvEntry()
-{
-}
+GenericSingleVerKvEntry::~GenericSingleVerKvEntry() {}
 
 std::string GenericSingleVerKvEntry::GetOrigDevice() const
 {
     return dataItem_.origDev;
 }
 
-void GenericSingleVerKvEntry::SetOrigDevice(const std::string &dev)
+void GenericSingleVerKvEntry::SetOrigDevice(const std::string& dev)
 {
     dataItem_.origDev = dev;
 }
@@ -60,32 +56,32 @@ void GenericSingleVerKvEntry::SetWriteTimestamp(Timestamp time)
     dataItem_.writeTimestamp = time;
 }
 
-void GenericSingleVerKvEntry::SetEntryData(DataItem &&dataItem)
+void GenericSingleVerKvEntry::SetEntryData(DataItem&& dataItem)
 {
     dataItem_ = dataItem;
 }
 
-void GenericSingleVerKvEntry::GetKey(Key &key) const
+void GenericSingleVerKvEntry::GetKey(Key& key) const
 {
     key = dataItem_.key;
 }
 
-void GenericSingleVerKvEntry::GetHashKey(Key &key) const
+void GenericSingleVerKvEntry::GetHashKey(Key& key) const
 {
     key = dataItem_.hashKey;
 }
 
-const Key &GenericSingleVerKvEntry::GetKey() const
+const Key& GenericSingleVerKvEntry::GetKey() const
 {
     return dataItem_.key;
 }
 
-void GenericSingleVerKvEntry::GetValue(Value &value) const
+void GenericSingleVerKvEntry::GetValue(Value& value) const
 {
     value = dataItem_.value;
 }
 
-const Value &GenericSingleVerKvEntry::GetValue() const
+const Value& GenericSingleVerKvEntry::GetValue() const
 {
     return dataItem_.value;
 }
@@ -95,23 +91,23 @@ uint64_t GenericSingleVerKvEntry::GetFlag() const
     return dataItem_.flag;
 }
 
-void GenericSingleVerKvEntry::SetKey(const Key &key)
+void GenericSingleVerKvEntry::SetKey(const Key& key)
 {
     dataItem_.key = key;
 }
 
-void GenericSingleVerKvEntry::SetValue(const Value &value)
+void GenericSingleVerKvEntry::SetValue(const Value& value)
 {
     dataItem_.value = value;
 }
 
-void GenericSingleVerKvEntry::SetHashKey(const Key &hashKey)
+void GenericSingleVerKvEntry::SetHashKey(const Key& hashKey)
 {
     dataItem_.hashKey = hashKey;
 }
 
 // this func should do compatible
-int GenericSingleVerKvEntry::SerializeData(Parcel &parcel, uint32_t targetVersion)
+int GenericSingleVerKvEntry::SerializeData(Parcel& parcel, uint32_t targetVersion)
 {
     uint64_t len = 0;
     int errCode = parcel.WriteUInt32(targetVersion);
@@ -121,8 +117,8 @@ int GenericSingleVerKvEntry::SerializeData(Parcel &parcel, uint32_t targetVersio
     return AdaptToVersion(OperType::SERIALIZE, targetVersion, parcel, len);
 }
 
-int GenericSingleVerKvEntry::SerializeDatas(const std::vector<SingleVerKvEntry *> &kvEntries, Parcel &parcel,
-    uint32_t targetVersion)
+int GenericSingleVerKvEntry::SerializeDatas(
+    const std::vector<SingleVerKvEntry*>& kvEntries, Parcel& parcel, uint32_t targetVersion)
 {
     uint32_t size = static_cast<uint32_t>(kvEntries.size());
     int errCode = parcel.WriteUInt32(size);
@@ -134,7 +130,7 @@ int GenericSingleVerKvEntry::SerializeDatas(const std::vector<SingleVerKvEntry *
     if (parcel.IsError()) {
         return -E_PARSE_FAIL;
     }
-    for (const auto &kvEntry : kvEntries) {
+    for (const auto& kvEntry : kvEntries) {
         if (kvEntry == nullptr) {
             continue;
         }
@@ -158,13 +154,12 @@ uint32_t GenericSingleVerKvEntry::CalculateLen(uint32_t targetVersion)
     return len;
 }
 
-uint32_t GenericSingleVerKvEntry::CalculateLens(const std::vector<SingleVerKvEntry *> &kvEntries,
-    uint32_t targetVersion)
+uint32_t GenericSingleVerKvEntry::CalculateLens(const std::vector<SingleVerKvEntry*>& kvEntries, uint32_t targetVersion)
 {
     uint64_t len = 0;
     len += Parcel::GetUInt32Len();
     len = BYTE_8_ALIGN(len);
-    for (const auto &kvEntry : kvEntries) {
+    for (const auto& kvEntry : kvEntries) {
         if (kvEntry == nullptr) {
             continue;
         }
@@ -177,7 +172,7 @@ uint32_t GenericSingleVerKvEntry::CalculateLens(const std::vector<SingleVerKvEnt
 }
 
 // this func should do compatible
-int GenericSingleVerKvEntry::DeSerializeData(Parcel &parcel)
+int GenericSingleVerKvEntry::DeSerializeData(Parcel& parcel)
 {
     uint32_t version = VERSION_INVALID;
     uint64_t len = parcel.ReadUInt32(version);
@@ -191,7 +186,7 @@ int GenericSingleVerKvEntry::DeSerializeData(Parcel &parcel)
     return len;
 }
 
-int GenericSingleVerKvEntry::DeSerializeDatas(std::vector<SingleVerKvEntry *> &kvEntries, Parcel &parcel)
+int GenericSingleVerKvEntry::DeSerializeDatas(std::vector<SingleVerKvEntry*>& kvEntries, Parcel& parcel)
 {
     uint32_t size = 0;
     uint64_t len = parcel.ReadUInt32(size);
@@ -218,7 +213,7 @@ int GenericSingleVerKvEntry::DeSerializeDatas(std::vector<SingleVerKvEntry *> &k
         }
     }
     if (len == 0) {
-        for (auto &kvEntry : kvEntries) {
+        for (auto& kvEntry : kvEntries) {
             delete kvEntry;
             kvEntry = nullptr;
         }
@@ -226,8 +221,8 @@ int GenericSingleVerKvEntry::DeSerializeDatas(std::vector<SingleVerKvEntry *> &k
     return len;
 }
 
-int GenericSingleVerKvEntry::AdaptToVersion(OperType operType, uint32_t targetVersion, Parcel &parcel,
-    uint64_t &dataLen)
+int GenericSingleVerKvEntry::AdaptToVersion(
+    OperType operType, uint32_t targetVersion, Parcel& parcel, uint64_t& dataLen)
 {
     if (targetVersion < SOFTWARE_VERSION_EARLIEST || targetVersion > SOFTWARE_VERSION_CURRENT) {
         return -E_VERSION_NOT_SUPPORT;
@@ -247,7 +242,7 @@ int GenericSingleVerKvEntry::AdaptToVersion(OperType operType, uint32_t targetVe
     return errCode;
 }
 
-int GenericSingleVerKvEntry::AdaptToVersion(OperType operType, uint32_t targetVersion, uint64_t &dataLen)
+int GenericSingleVerKvEntry::AdaptToVersion(OperType operType, uint32_t targetVersion, uint64_t& dataLen)
 {
     if (targetVersion < SOFTWARE_VERSION_EARLIEST || targetVersion > SOFTWARE_VERSION_CURRENT) {
         return -E_VERSION_NOT_SUPPORT;
@@ -261,7 +256,7 @@ int GenericSingleVerKvEntry::AdaptToVersion(OperType operType, uint32_t targetVe
     }
 }
 
-int GenericSingleVerKvEntry::SerializeDataByFirstVersion(Parcel &parcel) const
+int GenericSingleVerKvEntry::SerializeDataByFirstVersion(Parcel& parcel) const
 {
     (void)parcel.WriteVectorChar(dataItem_.key);
     (void)parcel.WriteVectorChar(dataItem_.value);
@@ -271,7 +266,7 @@ int GenericSingleVerKvEntry::SerializeDataByFirstVersion(Parcel &parcel) const
     return parcel.WriteString(dataItem_.origDev);
 }
 
-int GenericSingleVerKvEntry::SerializeDataByLaterVersion(Parcel &parcel, uint32_t targetVersion) const
+int GenericSingleVerKvEntry::SerializeDataByLaterVersion(Parcel& parcel, uint32_t targetVersion) const
 {
     Timestamp writeTimestamp = dataItem_.writeTimestamp;
     if (writeTimestamp == 0) {
@@ -287,7 +282,7 @@ int GenericSingleVerKvEntry::SerializeDataByLaterVersion(Parcel &parcel, uint32_
     return errCode;
 }
 
-int GenericSingleVerKvEntry::SerializeDataByVersion(uint32_t targetVersion, Parcel &parcel) const
+int GenericSingleVerKvEntry::SerializeDataByVersion(uint32_t targetVersion, Parcel& parcel) const
 {
     int errCode = SerializeDataByFirstVersion(parcel);
     if (targetVersion == SOFTWARE_VERSION_EARLIEST || errCode != E_OK) {
@@ -296,7 +291,7 @@ int GenericSingleVerKvEntry::SerializeDataByVersion(uint32_t targetVersion, Parc
     return SerializeDataByLaterVersion(parcel, targetVersion);
 }
 
-void GenericSingleVerKvEntry::CalLenByFirstVersion(uint64_t &len) const
+void GenericSingleVerKvEntry::CalLenByFirstVersion(uint64_t& len) const
 {
     len += Parcel::GetUInt32Len();
     len += Parcel::GetVectorCharLen(dataItem_.key);
@@ -306,7 +301,7 @@ void GenericSingleVerKvEntry::CalLenByFirstVersion(uint64_t &len) const
     len += Parcel::GetStringLen(dataItem_.origDev);
 }
 
-void GenericSingleVerKvEntry::CalLenByLaterVersion(uint64_t &len, uint32_t targetVersion) const
+void GenericSingleVerKvEntry::CalLenByLaterVersion(uint64_t& len, uint32_t targetVersion) const
 {
     len += Parcel::GetUInt64Len();
     if (targetVersion >= SOFTWARE_VERSION_RELEASE_6_0) {
@@ -314,7 +309,7 @@ void GenericSingleVerKvEntry::CalLenByLaterVersion(uint64_t &len, uint32_t targe
     }
 }
 
-int GenericSingleVerKvEntry::CalLenByVersion(uint32_t targetVersion, uint64_t &len) const
+int GenericSingleVerKvEntry::CalLenByVersion(uint32_t targetVersion, uint64_t& len) const
 {
     CalLenByFirstVersion(len);
     if (targetVersion == SOFTWARE_VERSION_EARLIEST) {
@@ -324,7 +319,7 @@ int GenericSingleVerKvEntry::CalLenByVersion(uint32_t targetVersion, uint64_t &l
     return E_OK;
 }
 
-void GenericSingleVerKvEntry::DeSerializeByFirstVersion(uint64_t &len, Parcel &parcel)
+void GenericSingleVerKvEntry::DeSerializeByFirstVersion(uint64_t& len, Parcel& parcel)
 {
     len += parcel.ReadVectorChar(dataItem_.key);
     len += parcel.ReadVectorChar(dataItem_.value);
@@ -334,7 +329,7 @@ void GenericSingleVerKvEntry::DeSerializeByFirstVersion(uint64_t &len, Parcel &p
     dataItem_.writeTimestamp = dataItem_.timestamp;
 }
 
-void GenericSingleVerKvEntry::DeSerializeByLaterVersion(uint64_t &len, Parcel &parcel, uint32_t targetVersion)
+void GenericSingleVerKvEntry::DeSerializeByLaterVersion(uint64_t& len, Parcel& parcel, uint32_t targetVersion)
 {
     len += parcel.ReadUInt64(dataItem_.writeTimestamp);
     if (targetVersion >= SOFTWARE_VERSION_RELEASE_6_0) {
@@ -342,7 +337,7 @@ void GenericSingleVerKvEntry::DeSerializeByLaterVersion(uint64_t &len, Parcel &p
     }
 }
 
-int GenericSingleVerKvEntry::DeSerializeByVersion(uint32_t targetVersion, Parcel &parcel, uint64_t &len)
+int GenericSingleVerKvEntry::DeSerializeByVersion(uint32_t targetVersion, Parcel& parcel, uint64_t& len)
 {
     DeSerializeByFirstVersion(len, parcel);
     if (targetVersion == SOFTWARE_VERSION_EARLIEST) {
@@ -352,7 +347,7 @@ int GenericSingleVerKvEntry::DeSerializeByVersion(uint32_t targetVersion, Parcel
     return E_OK;
 }
 
-uint32_t GenericSingleVerKvEntry::CalculateCompressedLens(const std::vector<uint8_t> &compressedData)
+uint32_t GenericSingleVerKvEntry::CalculateCompressedLens(const std::vector<uint8_t>& compressedData)
 {
     // No compressed data in sync.
     if (compressedData.empty()) {
@@ -361,14 +356,14 @@ uint32_t GenericSingleVerKvEntry::CalculateCompressedLens(const std::vector<uint
 
     // Calculate compressed data length.
     uint64_t len = 0;
-    len += Parcel::GetUInt32Len(); // srcLen.
-    len += Parcel::GetUInt32Len(); // compression algorithm type.
+    len += Parcel::GetUInt32Len();               // srcLen.
+    len += Parcel::GetUInt32Len();               // compression algorithm type.
     len += Parcel::GetVectorLen(compressedData); // compressed data.
     return (len > INT32_MAX) ? 0 : len;
 }
 
-int GenericSingleVerKvEntry::Compress(const std::vector<SingleVerKvEntry *> &kvEntries, std::vector<uint8_t> &destData,
-    const CompressInfo &compressInfo)
+int GenericSingleVerKvEntry::Compress(
+    const std::vector<SingleVerKvEntry*>& kvEntries, std::vector<uint8_t>& destData, const CompressInfo& compressInfo)
 {
     // Calculate length.
     auto srcLen = CalculateLens(kvEntries, compressInfo.targetVersion);
@@ -393,7 +388,7 @@ int GenericSingleVerKvEntry::Compress(const std::vector<SingleVerKvEntry *> &kvE
     return inst->Compress(srcData, destData);
 }
 
-int GenericSingleVerKvEntry::Uncompress(const std::vector<uint8_t> &srcData, std::vector<SingleVerKvEntry *> &kvEntries,
+int GenericSingleVerKvEntry::Uncompress(const std::vector<uint8_t>& srcData, std::vector<SingleVerKvEntry*>& kvEntries,
     uint32_t destLen, CompressAlgorithm algo)
 {
     // Uncompress data.
@@ -415,8 +410,8 @@ int GenericSingleVerKvEntry::Uncompress(const std::vector<uint8_t> &srcData, std
     return E_OK;
 }
 
-int GenericSingleVerKvEntry::SerializeCompressedDatas(const std::vector<SingleVerKvEntry *> &kvEntries,
-    const std::vector<uint8_t> &compressedEntries, Parcel &parcel, uint32_t targetVersion, CompressAlgorithm algo)
+int GenericSingleVerKvEntry::SerializeCompressedDatas(const std::vector<SingleVerKvEntry*>& kvEntries,
+    const std::vector<uint8_t>& compressedEntries, Parcel& parcel, uint32_t targetVersion, CompressAlgorithm algo)
 {
     uint32_t srcLen = CalculateLens(kvEntries, targetVersion);
     (void)parcel.WriteUInt32(static_cast<uint32_t>(algo));
@@ -425,7 +420,7 @@ int GenericSingleVerKvEntry::SerializeCompressedDatas(const std::vector<SingleVe
     return parcel.IsError() ? -E_PARSE_FAIL : E_OK;
 }
 
-int GenericSingleVerKvEntry::DeSerializeCompressedDatas(std::vector<SingleVerKvEntry *> &kvEntries, Parcel &parcel)
+int GenericSingleVerKvEntry::DeSerializeCompressedDatas(std::vector<SingleVerKvEntry*>& kvEntries, Parcel& parcel)
 {
     // Get compression algo type.
     uint32_t algoType = 0;

@@ -32,7 +32,7 @@ const int32_t START_POS = 6;
 const int32_t END_POS = 13;
 
 // LCOV_EXCL_START
-std::string GetEncryptAddr(const std::string &addr)
+std::string GetEncryptAddr(const std::string& addr)
 {
     if (addr.empty() || addr.length() != ADDRESS_STR_LEN) {
         return std::string("");
@@ -45,9 +45,7 @@ std::string GetEncryptAddr(const std::string &addr)
     return out;
 }
 
-AudioDeviceManager::AudioDeviceManager()
-{
-}
+AudioDeviceManager::AudioDeviceManager() {}
 
 static int64_t GetCurrentTimeMS()
 {
@@ -66,7 +64,7 @@ void AudioDeviceManager::ParseDeviceXml()
 }
 
 void AudioDeviceManager::OnXmlParsingCompleted(
-    const unordered_map<AudioDevicePrivacyType, list<DevicePrivacyInfo>> &xmlData)
+    const unordered_map<AudioDevicePrivacyType, list<DevicePrivacyInfo>>& xmlData)
 {
     CHECK_AND_RETURN_LOG(!xmlData.empty(), "Failed to parse xml file.");
 
@@ -83,8 +81,8 @@ void AudioDeviceManager::OnXmlParsingCompleted(
     }
 }
 
-bool AudioDeviceManager::DeviceAttrMatch(const shared_ptr<AudioDeviceDescriptor> &devDesc,
-    AudioDevicePrivacyType &privacyType, DeviceRole &devRole, DeviceUsage &devUsage)
+bool AudioDeviceManager::DeviceAttrMatch(const shared_ptr<AudioDeviceDescriptor>& devDesc,
+    AudioDevicePrivacyType& privacyType, DeviceRole& devRole, DeviceUsage& devUsage)
 {
     list<DevicePrivacyInfo> deviceList;
     if (privacyType == TYPE_PRIVACY) {
@@ -99,12 +97,11 @@ bool AudioDeviceManager::DeviceAttrMatch(const shared_ptr<AudioDeviceDescriptor>
         return false;
     }
 
-    for (auto &devInfo : deviceList) {
-        if ((devInfo.deviceType == devDesc->deviceType_) &&
-            (devRole == devDesc->deviceRole_) &&
+    for (auto& devInfo : deviceList) {
+        if ((devInfo.deviceType == devDesc->deviceType_) && (devRole == devDesc->deviceRole_) &&
             ((devInfo.deviceUsage & devUsage) != 0) &&
             ((devInfo.deviceCategory == devDesc->deviceCategory_) ||
-            ((devInfo.deviceCategory & devDesc->deviceCategory_) != 0))) {
+                ((devInfo.deviceCategory & devDesc->deviceCategory_) != 0))) {
             return true;
         }
     }
@@ -112,19 +109,19 @@ bool AudioDeviceManager::DeviceAttrMatch(const shared_ptr<AudioDeviceDescriptor>
     return false;
 }
 
-void AudioDeviceManager::FillArrayWhenDeviceAttrMatch(const shared_ptr<AudioDeviceDescriptor> &devDesc,
+void AudioDeviceManager::FillArrayWhenDeviceAttrMatch(const shared_ptr<AudioDeviceDescriptor>& devDesc,
     AudioDevicePrivacyType privacyType, DeviceRole devRole, DeviceUsage devUsage, string logName,
-    vector<shared_ptr<AudioDeviceDescriptor>> &descArray)
+    vector<shared_ptr<AudioDeviceDescriptor>>& descArray)
 {
     bool result = DeviceAttrMatch(devDesc, privacyType, devRole, devUsage);
     if (result) {
         descArray.push_back(devDesc);
-        AUDIO_INFO_LOG("Add to %{public}s list, and then %{public}s",
-            logName.c_str(), GetConnDevicesStr(descArray).c_str());
+        AUDIO_INFO_LOG(
+            "Add to %{public}s list, and then %{public}s", logName.c_str(), GetConnDevicesStr(descArray).c_str());
     }
 }
 
-void AudioDeviceManager::AddRemoteRenderDev(const shared_ptr<AudioDeviceDescriptor> &devDesc)
+void AudioDeviceManager::AddRemoteRenderDev(const shared_ptr<AudioDeviceDescriptor>& devDesc)
 {
     if ((devDesc->networkId_ != LOCAL_NETWORK_ID || devDesc->deviceType_ == DEVICE_TYPE_REMOTE_CAST) &&
         devDesc->deviceRole_ == DeviceRole::OUTPUT_DEVICE) {
@@ -132,17 +129,17 @@ void AudioDeviceManager::AddRemoteRenderDev(const shared_ptr<AudioDeviceDescript
     }
 }
 
-void AudioDeviceManager::AddRemoteCaptureDev(const shared_ptr<AudioDeviceDescriptor> &devDesc)
+void AudioDeviceManager::AddRemoteCaptureDev(const shared_ptr<AudioDeviceDescriptor>& devDesc)
 {
     if (devDesc->networkId_ != LOCAL_NETWORK_ID && devDesc->deviceRole_ == DeviceRole::INPUT_DEVICE) {
         remoteCaptureDevices_.push_back(devDesc);
     }
 }
 
-void AudioDeviceManager::MakePairedDeviceDescriptor(const shared_ptr<AudioDeviceDescriptor> &devDesc,
-    DeviceRole devRole)
+void AudioDeviceManager::MakePairedDeviceDescriptor(
+    const shared_ptr<AudioDeviceDescriptor>& devDesc, DeviceRole devRole)
 {
-    auto isPresent = [&devDesc, &devRole] (const shared_ptr<AudioDeviceDescriptor> &desc) {
+    auto isPresent = [&devDesc, &devRole](const shared_ptr<AudioDeviceDescriptor>& desc) {
         if (desc->networkId_ != devDesc->networkId_ || desc->deviceRole_ != devRole) {
             return false;
         }
@@ -162,7 +159,7 @@ void AudioDeviceManager::MakePairedDeviceDescriptor(const shared_ptr<AudioDevice
     MakePairedDefaultDeviceDescriptor(devDesc, devRole);
 }
 
-void AudioDeviceManager::MakePairedDeviceDescriptor(const shared_ptr<AudioDeviceDescriptor> &devDesc)
+void AudioDeviceManager::MakePairedDeviceDescriptor(const shared_ptr<AudioDeviceDescriptor>& devDesc)
 {
     if (devDesc->deviceRole_ == INPUT_DEVICE) {
         MakePairedDeviceDescriptor(devDesc, OUTPUT_DEVICE);
@@ -171,17 +168,17 @@ void AudioDeviceManager::MakePairedDeviceDescriptor(const shared_ptr<AudioDevice
     }
 }
 
-void AudioDeviceManager::MakePairedDefaultDeviceDescriptor(const shared_ptr<AudioDeviceDescriptor> &devDesc,
-    DeviceRole devRole)
+void AudioDeviceManager::MakePairedDefaultDeviceDescriptor(
+    const shared_ptr<AudioDeviceDescriptor>& devDesc, DeviceRole devRole)
 {
     // EARPIECE -> MIC ; SPEAKER -> MIC ; MIC -> SPEAKER
-    auto isPresent = [&devDesc, &devRole] (const shared_ptr<AudioDeviceDescriptor> &desc) {
+    auto isPresent = [&devDesc, &devRole](const shared_ptr<AudioDeviceDescriptor>& desc) {
         if ((devDesc->deviceType_ == DEVICE_TYPE_EARPIECE || devDesc->deviceType_ == DEVICE_TYPE_SPEAKER) &&
             devRole == INPUT_DEVICE && desc->deviceType_ == DEVICE_TYPE_MIC &&
             desc->networkId_ == devDesc->networkId_) {
             return true;
         } else if (devDesc->deviceType_ == DEVICE_TYPE_MIC && devRole == OUTPUT_DEVICE &&
-            desc->deviceType_ == DEVICE_TYPE_SPEAKER && desc->networkId_ == devDesc->networkId_) {
+                   desc->deviceType_ == DEVICE_TYPE_SPEAKER && desc->networkId_ == devDesc->networkId_) {
             return true;
         }
         return false;
@@ -193,8 +190,8 @@ void AudioDeviceManager::MakePairedDefaultDeviceDescriptor(const shared_ptr<Audi
     }
 }
 
-void AudioDeviceManager::MakePairedDefaultDeviceImpl(const shared_ptr<AudioDeviceDescriptor> &devDesc,
-    const shared_ptr<AudioDeviceDescriptor> &connectedDesc)
+void AudioDeviceManager::MakePairedDefaultDeviceImpl(
+    const shared_ptr<AudioDeviceDescriptor>& devDesc, const shared_ptr<AudioDeviceDescriptor>& connectedDesc)
 {
     devDesc->pairDeviceDescriptor_ = connectedDesc;
     if (devDesc->deviceType_ == DEVICE_TYPE_EARPIECE && earpiece_ != NULL &&
@@ -219,17 +216,16 @@ void AudioDeviceManager::MakePairedDefaultDeviceImpl(const shared_ptr<AudioDevic
     }
 }
 
-void AudioDeviceManager::AddConnectedDevices(const shared_ptr<AudioDeviceDescriptor> &devDesc)
+void AudioDeviceManager::AddConnectedDevices(const shared_ptr<AudioDeviceDescriptor>& devDesc)
 {
     connectedDevices_.insert(connectedDevices_.begin(), devDesc);
     AUDIO_INFO_LOG("Connected list %{public}s", GetConnDevicesStr(connectedDevices_).c_str());
 }
 
-void AudioDeviceManager::RemoveConnectedDevices(const shared_ptr<AudioDeviceDescriptor> &devDesc)
+void AudioDeviceManager::RemoveConnectedDevices(const shared_ptr<AudioDeviceDescriptor>& devDesc)
 {
-    auto isPresent = [&devDesc](const shared_ptr<AudioDeviceDescriptor> &descriptor) {
-        if (descriptor->deviceType_ == devDesc->deviceType_ &&
-            descriptor->networkId_ == devDesc->networkId_) {
+    auto isPresent = [&devDesc](const shared_ptr<AudioDeviceDescriptor>& descriptor) {
+        if (descriptor->deviceType_ == devDesc->deviceType_ && descriptor->networkId_ == devDesc->networkId_) {
             if (descriptor->deviceType_ != DEVICE_TYPE_BLUETOOTH_A2DP &&
                 descriptor->deviceType_ != DEVICE_TYPE_BLUETOOTH_SCO) {
                 return true;
@@ -253,7 +249,7 @@ void AudioDeviceManager::RemoveConnectedDevices(const shared_ptr<AudioDeviceDesc
     AUDIO_INFO_LOG("Connected list %{public}s", GetConnDevicesStr(connectedDevices_).c_str());
 }
 
-void AudioDeviceManager::AddDefaultDevices(const sptr<AudioDeviceDescriptor> &devDesc)
+void AudioDeviceManager::AddDefaultDevices(const sptr<AudioDeviceDescriptor>& devDesc)
 {
     DeviceType devType = devDesc->deviceType_;
     if (devType == DEVICE_TYPE_EARPIECE) {
@@ -265,7 +261,7 @@ void AudioDeviceManager::AddDefaultDevices(const sptr<AudioDeviceDescriptor> &de
     }
 }
 
-void AudioDeviceManager::UpdateDeviceInfo(shared_ptr<AudioDeviceDescriptor> &deviceDesc)
+void AudioDeviceManager::UpdateDeviceInfo(shared_ptr<AudioDeviceDescriptor>& deviceDesc)
 {
     if (deviceDesc->connectTimeStamp_ == 0) {
         deviceDesc->connectTimeStamp_ = GetCurrentTimeMS();
@@ -273,41 +269,41 @@ void AudioDeviceManager::UpdateDeviceInfo(shared_ptr<AudioDeviceDescriptor> &dev
     MakePairedDeviceDescriptor(deviceDesc);
 }
 
-void AudioDeviceManager::AddCommunicationDevices(const shared_ptr<AudioDeviceDescriptor> &devDesc)
+void AudioDeviceManager::AddCommunicationDevices(const shared_ptr<AudioDeviceDescriptor>& devDesc)
 {
-    FillArrayWhenDeviceAttrMatch(devDesc, TYPE_PRIVACY, OUTPUT_DEVICE, VOICE, "communication render privacy device",
-        commRenderPrivacyDevices_);
-    FillArrayWhenDeviceAttrMatch(devDesc, TYPE_PUBLIC, OUTPUT_DEVICE, VOICE, "communication render public device",
-        commRenderPublicDevices_);
-    FillArrayWhenDeviceAttrMatch(devDesc, TYPE_PRIVACY, INPUT_DEVICE, VOICE, "communication capture privacy device",
-        commCapturePrivacyDevices_);
-    FillArrayWhenDeviceAttrMatch(devDesc, TYPE_PUBLIC, INPUT_DEVICE, VOICE, "communication capture public device",
-        commCapturePublicDevices_);
+    FillArrayWhenDeviceAttrMatch(
+        devDesc, TYPE_PRIVACY, OUTPUT_DEVICE, VOICE, "communication render privacy device", commRenderPrivacyDevices_);
+    FillArrayWhenDeviceAttrMatch(
+        devDesc, TYPE_PUBLIC, OUTPUT_DEVICE, VOICE, "communication render public device", commRenderPublicDevices_);
+    FillArrayWhenDeviceAttrMatch(
+        devDesc, TYPE_PRIVACY, INPUT_DEVICE, VOICE, "communication capture privacy device", commCapturePrivacyDevices_);
+    FillArrayWhenDeviceAttrMatch(
+        devDesc, TYPE_PUBLIC, INPUT_DEVICE, VOICE, "communication capture public device", commCapturePublicDevices_);
 }
 
-void AudioDeviceManager::AddMediaDevices(const shared_ptr<AudioDeviceDescriptor> &devDesc)
+void AudioDeviceManager::AddMediaDevices(const shared_ptr<AudioDeviceDescriptor>& devDesc)
 {
-    FillArrayWhenDeviceAttrMatch(devDesc, TYPE_PRIVACY, OUTPUT_DEVICE, MEDIA, "media render privacy device",
-        mediaRenderPrivacyDevices_);
-    FillArrayWhenDeviceAttrMatch(devDesc, TYPE_PUBLIC, OUTPUT_DEVICE, MEDIA, "media render public device",
-        mediaRenderPublicDevices_);
-    FillArrayWhenDeviceAttrMatch(devDesc, TYPE_PRIVACY, INPUT_DEVICE, MEDIA, "media capture privacy device",
-        mediaCapturePrivacyDevices_);
-    FillArrayWhenDeviceAttrMatch(devDesc, TYPE_PUBLIC, INPUT_DEVICE, MEDIA, "media capture public device",
-        mediaCapturePublicDevices_);
+    FillArrayWhenDeviceAttrMatch(
+        devDesc, TYPE_PRIVACY, OUTPUT_DEVICE, MEDIA, "media render privacy device", mediaRenderPrivacyDevices_);
+    FillArrayWhenDeviceAttrMatch(
+        devDesc, TYPE_PUBLIC, OUTPUT_DEVICE, MEDIA, "media render public device", mediaRenderPublicDevices_);
+    FillArrayWhenDeviceAttrMatch(
+        devDesc, TYPE_PRIVACY, INPUT_DEVICE, MEDIA, "media capture privacy device", mediaCapturePrivacyDevices_);
+    FillArrayWhenDeviceAttrMatch(
+        devDesc, TYPE_PUBLIC, INPUT_DEVICE, MEDIA, "media capture public device", mediaCapturePublicDevices_);
 }
 
-void AudioDeviceManager::AddCaptureDevices(const shared_ptr<AudioDeviceDescriptor> &devDesc)
+void AudioDeviceManager::AddCaptureDevices(const shared_ptr<AudioDeviceDescriptor>& devDesc)
 {
-    FillArrayWhenDeviceAttrMatch(devDesc, TYPE_PRIVACY, INPUT_DEVICE, ALL_USAGE, "capture privacy device",
-        capturePrivacyDevices_);
-    FillArrayWhenDeviceAttrMatch(devDesc, TYPE_PUBLIC, INPUT_DEVICE, ALL_USAGE, "capture public device",
-        capturePublicDevices_);
-    FillArrayWhenDeviceAttrMatch(devDesc, TYPE_PRIVACY, INPUT_DEVICE, RECONGNITION, "capture recon privacy device",
-        reconCapturePrivacyDevices_);
+    FillArrayWhenDeviceAttrMatch(
+        devDesc, TYPE_PRIVACY, INPUT_DEVICE, ALL_USAGE, "capture privacy device", capturePrivacyDevices_);
+    FillArrayWhenDeviceAttrMatch(
+        devDesc, TYPE_PUBLIC, INPUT_DEVICE, ALL_USAGE, "capture public device", capturePublicDevices_);
+    FillArrayWhenDeviceAttrMatch(
+        devDesc, TYPE_PRIVACY, INPUT_DEVICE, RECONGNITION, "capture recon privacy device", reconCapturePrivacyDevices_);
 }
 
-void AudioDeviceManager::HandleScoWithDefaultCategory(const shared_ptr<AudioDeviceDescriptor> &devDesc)
+void AudioDeviceManager::HandleScoWithDefaultCategory(const shared_ptr<AudioDeviceDescriptor>& devDesc)
 {
     if (devDesc->deviceType_ == DEVICE_TYPE_BLUETOOTH_SCO && devDesc->deviceCategory_ == CATEGORY_DEFAULT &&
         devDesc->isEnable_) {
@@ -319,9 +315,9 @@ void AudioDeviceManager::HandleScoWithDefaultCategory(const shared_ptr<AudioDevi
     }
 }
 
-bool AudioDeviceManager::UpdateExistDeviceDescriptor(const sptr<AudioDeviceDescriptor> &deviceDescriptor)
+bool AudioDeviceManager::UpdateExistDeviceDescriptor(const sptr<AudioDeviceDescriptor>& deviceDescriptor)
 {
-    auto isPresent = [&deviceDescriptor](const shared_ptr<AudioDeviceDescriptor> &descriptor) {
+    auto isPresent = [&deviceDescriptor](const shared_ptr<AudioDeviceDescriptor>& descriptor) {
         if (descriptor->deviceType_ == deviceDescriptor->deviceType_ &&
             descriptor->networkId_ == deviceDescriptor->networkId_ &&
             descriptor->deviceRole_ == deviceDescriptor->deviceRole_) {
@@ -345,7 +341,7 @@ bool AudioDeviceManager::UpdateExistDeviceDescriptor(const sptr<AudioDeviceDescr
     return false;
 }
 
-void AudioDeviceManager::AddNewDevice(const sptr<AudioDeviceDescriptor> &deviceDescriptor)
+void AudioDeviceManager::AddNewDevice(const sptr<AudioDeviceDescriptor>& deviceDescriptor)
 {
     shared_ptr<AudioDeviceDescriptor> devDesc = make_shared<AudioDeviceDescriptor>(deviceDescriptor);
     CHECK_AND_RETURN_LOG(devDesc != nullptr, "Memory allocation failed");
@@ -377,7 +373,7 @@ std::string AudioDeviceManager::GetConnDevicesStr()
     return GetConnDevicesStr(connectedDevices_);
 }
 
-std::string AudioDeviceManager::GetConnDevicesStr(const vector<shared_ptr<AudioDeviceDescriptor>> &descs)
+std::string AudioDeviceManager::GetConnDevicesStr(const vector<shared_ptr<AudioDeviceDescriptor>>& descs)
 {
     std::string devices;
     devices.append("device type:id ");
@@ -389,24 +385,24 @@ std::string AudioDeviceManager::GetConnDevicesStr(const vector<shared_ptr<AudioD
     return devices;
 }
 
-void AudioDeviceManager::RemoveMatchDeviceInArray(const AudioDeviceDescriptor &devDesc, string logName,
-    vector<shared_ptr<AudioDeviceDescriptor>> &descArray)
+void AudioDeviceManager::RemoveMatchDeviceInArray(
+    const AudioDeviceDescriptor& devDesc, string logName, vector<shared_ptr<AudioDeviceDescriptor>>& descArray)
 {
-    auto isPresent = [&devDesc] (const shared_ptr<AudioDeviceDescriptor> &desc) {
+    auto isPresent = [&devDesc](const shared_ptr<AudioDeviceDescriptor>& desc) {
         CHECK_AND_RETURN_RET_LOG(desc != nullptr, false, "Invalid device descriptor");
         return devDesc.deviceType_ == desc->deviceType_ && devDesc.macAddress_ == desc->macAddress_ &&
-            devDesc.networkId_ == desc->networkId_;
+               devDesc.networkId_ == desc->networkId_;
     };
 
     auto removeBeginIt = std::remove_if(descArray.begin(), descArray.end(), isPresent);
     size_t deleteNum = descArray.end() - removeBeginIt;
     descArray.erase(removeBeginIt, descArray.end());
 
-    AUDIO_INFO_LOG("Remove %{public}zu desc from %{public}s list, and then %{public}s", deleteNum,
-        logName.c_str(), GetConnDevicesStr(descArray).c_str());
+    AUDIO_INFO_LOG("Remove %{public}zu desc from %{public}s list, and then %{public}s", deleteNum, logName.c_str(),
+        GetConnDevicesStr(descArray).c_str());
 }
 
-void AudioDeviceManager::RemoveNewDevice(const sptr<AudioDeviceDescriptor> &devDesc)
+void AudioDeviceManager::RemoveNewDevice(const sptr<AudioDeviceDescriptor>& devDesc)
 {
     int32_t audioId = devDesc->deviceId_;
     AUDIO_INFO_LOG("remove type:id %{public}d:%{public}d ", devDesc->getType(), audioId);
@@ -421,7 +417,7 @@ void AudioDeviceManager::RemoveNewDevice(const sptr<AudioDeviceDescriptor> &devD
 vector<unique_ptr<AudioDeviceDescriptor>> AudioDeviceManager::GetRemoteRenderDevices()
 {
     vector<unique_ptr<AudioDeviceDescriptor>> descs;
-    for (const auto &desc : remoteRenderDevices_) {
+    for (const auto& desc : remoteRenderDevices_) {
         if (desc == nullptr) {
             continue;
         }
@@ -433,7 +429,7 @@ vector<unique_ptr<AudioDeviceDescriptor>> AudioDeviceManager::GetRemoteRenderDev
 vector<unique_ptr<AudioDeviceDescriptor>> AudioDeviceManager::GetRemoteCaptureDevices()
 {
     vector<unique_ptr<AudioDeviceDescriptor>> descs;
-    for (const auto &desc : remoteCaptureDevices_) {
+    for (const auto& desc : remoteCaptureDevices_) {
         if (desc == nullptr) {
             continue;
         }
@@ -445,7 +441,7 @@ vector<unique_ptr<AudioDeviceDescriptor>> AudioDeviceManager::GetRemoteCaptureDe
 vector<unique_ptr<AudioDeviceDescriptor>> AudioDeviceManager::GetCommRenderPrivacyDevices()
 {
     vector<unique_ptr<AudioDeviceDescriptor>> descs;
-    for (const auto &desc : commRenderPrivacyDevices_) {
+    for (const auto& desc : commRenderPrivacyDevices_) {
         if (desc == nullptr) {
             continue;
         }
@@ -457,7 +453,7 @@ vector<unique_ptr<AudioDeviceDescriptor>> AudioDeviceManager::GetCommRenderPriva
 vector<unique_ptr<AudioDeviceDescriptor>> AudioDeviceManager::GetCommRenderPublicDevices()
 {
     vector<unique_ptr<AudioDeviceDescriptor>> descs;
-    for (const auto &desc : commRenderPublicDevices_) {
+    for (const auto& desc : commRenderPublicDevices_) {
         if (desc == nullptr) {
             continue;
         }
@@ -469,7 +465,7 @@ vector<unique_ptr<AudioDeviceDescriptor>> AudioDeviceManager::GetCommRenderPubli
 vector<unique_ptr<AudioDeviceDescriptor>> AudioDeviceManager::GetCommRenderBTCarDevices()
 {
     vector<unique_ptr<AudioDeviceDescriptor>> carDescs;
-    for (const auto &desc : commRenderPublicDevices_) {
+    for (const auto& desc : commRenderPublicDevices_) {
         if (desc == nullptr || desc->deviceCategory_ != BT_CAR) {
             continue;
         }
@@ -481,7 +477,7 @@ vector<unique_ptr<AudioDeviceDescriptor>> AudioDeviceManager::GetCommRenderBTCar
 vector<unique_ptr<AudioDeviceDescriptor>> AudioDeviceManager::GetCommCapturePrivacyDevices()
 {
     vector<unique_ptr<AudioDeviceDescriptor>> descs;
-    for (const auto &desc : commCapturePrivacyDevices_) {
+    for (const auto& desc : commCapturePrivacyDevices_) {
         if (desc == nullptr) {
             continue;
         }
@@ -493,7 +489,7 @@ vector<unique_ptr<AudioDeviceDescriptor>> AudioDeviceManager::GetCommCapturePriv
 vector<unique_ptr<AudioDeviceDescriptor>> AudioDeviceManager::GetCommCapturePublicDevices()
 {
     vector<unique_ptr<AudioDeviceDescriptor>> descs;
-    for (const auto &desc : commCapturePublicDevices_) {
+    for (const auto& desc : commCapturePublicDevices_) {
         if (desc == nullptr) {
             continue;
         }
@@ -505,7 +501,7 @@ vector<unique_ptr<AudioDeviceDescriptor>> AudioDeviceManager::GetCommCapturePubl
 vector<unique_ptr<AudioDeviceDescriptor>> AudioDeviceManager::GetMediaRenderPrivacyDevices()
 {
     vector<unique_ptr<AudioDeviceDescriptor>> descs;
-    for (const auto &desc : mediaRenderPrivacyDevices_) {
+    for (const auto& desc : mediaRenderPrivacyDevices_) {
         if (desc == nullptr) {
             continue;
         }
@@ -517,7 +513,7 @@ vector<unique_ptr<AudioDeviceDescriptor>> AudioDeviceManager::GetMediaRenderPriv
 vector<unique_ptr<AudioDeviceDescriptor>> AudioDeviceManager::GetMediaRenderPublicDevices()
 {
     vector<unique_ptr<AudioDeviceDescriptor>> descs;
-    for (const auto &desc : mediaRenderPublicDevices_) {
+    for (const auto& desc : mediaRenderPublicDevices_) {
         if (desc == nullptr) {
             continue;
         }
@@ -529,7 +525,7 @@ vector<unique_ptr<AudioDeviceDescriptor>> AudioDeviceManager::GetMediaRenderPubl
 vector<unique_ptr<AudioDeviceDescriptor>> AudioDeviceManager::GetMediaCapturePrivacyDevices()
 {
     vector<unique_ptr<AudioDeviceDescriptor>> descs;
-    for (const auto &desc : mediaCapturePrivacyDevices_) {
+    for (const auto& desc : mediaCapturePrivacyDevices_) {
         if (desc == nullptr) {
             continue;
         }
@@ -541,7 +537,7 @@ vector<unique_ptr<AudioDeviceDescriptor>> AudioDeviceManager::GetMediaCapturePri
 vector<unique_ptr<AudioDeviceDescriptor>> AudioDeviceManager::GetMediaCapturePublicDevices()
 {
     vector<unique_ptr<AudioDeviceDescriptor>> descs;
-    for (const auto &desc : mediaCapturePublicDevices_) {
+    for (const auto& desc : mediaCapturePublicDevices_) {
         if (desc == nullptr) {
             continue;
         }
@@ -553,7 +549,7 @@ vector<unique_ptr<AudioDeviceDescriptor>> AudioDeviceManager::GetMediaCapturePub
 vector<unique_ptr<AudioDeviceDescriptor>> AudioDeviceManager::GetCapturePrivacyDevices()
 {
     vector<unique_ptr<AudioDeviceDescriptor>> descs;
-    for (const auto &desc : capturePrivacyDevices_) {
+    for (const auto& desc : capturePrivacyDevices_) {
         if (desc == nullptr) {
             continue;
         }
@@ -565,7 +561,7 @@ vector<unique_ptr<AudioDeviceDescriptor>> AudioDeviceManager::GetCapturePrivacyD
 vector<unique_ptr<AudioDeviceDescriptor>> AudioDeviceManager::GetCapturePublicDevices()
 {
     vector<unique_ptr<AudioDeviceDescriptor>> descs;
-    for (const auto &desc : capturePublicDevices_) {
+    for (const auto& desc : capturePublicDevices_) {
         if (desc == nullptr) {
             continue;
         }
@@ -577,7 +573,7 @@ vector<unique_ptr<AudioDeviceDescriptor>> AudioDeviceManager::GetCapturePublicDe
 vector<unique_ptr<AudioDeviceDescriptor>> AudioDeviceManager::GetRecongnitionCapturePrivacyDevices()
 {
     vector<unique_ptr<AudioDeviceDescriptor>> descs;
-    for (const auto &desc : reconCapturePrivacyDevices_) {
+    for (const auto& desc : reconCapturePrivacyDevices_) {
         if (desc == nullptr) {
             continue;
         }
@@ -614,9 +610,8 @@ unique_ptr<AudioDeviceDescriptor> AudioDeviceManager::GetCaptureDefaultDevice()
 }
 
 // LCOV_EXCL_START
-void AudioDeviceManager::AddAvailableDevicesByUsage(const AudioDeviceUsage usage,
-    const DevicePrivacyInfo &deviceInfo, const sptr<AudioDeviceDescriptor> &dev,
-    std::vector<unique_ptr<AudioDeviceDescriptor>> &audioDeviceDescriptors)
+void AudioDeviceManager::AddAvailableDevicesByUsage(const AudioDeviceUsage usage, const DevicePrivacyInfo& deviceInfo,
+    const sptr<AudioDeviceDescriptor>& dev, std::vector<unique_ptr<AudioDeviceDescriptor>>& audioDeviceDescriptors)
 {
     switch (usage) {
         case MEDIA_OUTPUT_DEVICES:
@@ -658,15 +653,13 @@ void AudioDeviceManager::AddAvailableDevicesByUsage(const AudioDeviceUsage usage
     }
 }
 
-bool AudioDeviceManager::IsExistedDevice(const sptr<AudioDeviceDescriptor> &device,
-    const vector<unique_ptr<AudioDeviceDescriptor>> &audioDeviceDescriptors)
+bool AudioDeviceManager::IsExistedDevice(
+    const sptr<AudioDeviceDescriptor>& device, const vector<unique_ptr<AudioDeviceDescriptor>>& audioDeviceDescriptors)
 {
     bool isExistedDev = false;
-    for (const auto &dev : audioDeviceDescriptors) {
-        if (device->deviceType_ == dev->deviceType_ &&
-            device->networkId_ == dev->networkId_ &&
-            device->deviceRole_ == dev->deviceRole_ &&
-            device->macAddress_ == dev->macAddress_) {
+    for (const auto& dev : audioDeviceDescriptors) {
+        if (device->deviceType_ == dev->deviceType_ && device->networkId_ == dev->networkId_ &&
+            device->deviceRole_ == dev->deviceRole_ && device->macAddress_ == dev->macAddress_) {
             isExistedDev = true;
         }
     }
@@ -674,26 +667,25 @@ bool AudioDeviceManager::IsExistedDevice(const sptr<AudioDeviceDescriptor> &devi
 }
 
 void AudioDeviceManager::GetAvailableDevicesWithUsage(const AudioDeviceUsage usage,
-    const list<DevicePrivacyInfo> &deviceInfos, const sptr<AudioDeviceDescriptor> &dev,
-    vector<unique_ptr<AudioDeviceDescriptor>> &audioDeviceDescriptors)
+    const list<DevicePrivacyInfo>& deviceInfos, const sptr<AudioDeviceDescriptor>& dev,
+    vector<unique_ptr<AudioDeviceDescriptor>>& audioDeviceDescriptors)
 {
-    for (auto &deviceInfo : deviceInfos) {
-        if (dev->deviceType_ != deviceInfo.deviceType ||
-            IsExistedDevice(dev, audioDeviceDescriptors)) {
+    for (auto& deviceInfo : deviceInfos) {
+        if (dev->deviceType_ != deviceInfo.deviceType || IsExistedDevice(dev, audioDeviceDescriptors)) {
             continue;
         }
         AddAvailableDevicesByUsage(usage, deviceInfo, dev, audioDeviceDescriptors);
     }
 }
 
-void AudioDeviceManager::GetDefaultAvailableDevicesByUsage(AudioDeviceUsage usage,
-    vector<unique_ptr<AudioDeviceDescriptor>> &audioDeviceDescriptors)
+void AudioDeviceManager::GetDefaultAvailableDevicesByUsage(
+    AudioDeviceUsage usage, vector<unique_ptr<AudioDeviceDescriptor>>& audioDeviceDescriptors)
 {
     if (((usage & MEDIA_OUTPUT_DEVICES) != 0) || ((usage & CALL_OUTPUT_DEVICES) != 0)) {
         if (speaker_ != nullptr) {
             audioDeviceDescriptors.push_back(make_unique<AudioDeviceDescriptor>(speaker_));
         }
-        for (const auto &desc : connectedDevices_) {
+        for (const auto& desc : connectedDevices_) {
             if (desc->deviceType_ == DEVICE_TYPE_SPEAKER && desc->networkId_ != LOCAL_NETWORK_ID) {
                 audioDeviceDescriptors.push_back(make_unique<AudioDeviceDescriptor>(*desc));
             }
@@ -704,7 +696,7 @@ void AudioDeviceManager::GetDefaultAvailableDevicesByUsage(AudioDeviceUsage usag
         if (defalutMic_ != nullptr) {
             audioDeviceDescriptors.push_back(make_unique<AudioDeviceDescriptor>(defalutMic_));
         }
-        for (const auto &desc : connectedDevices_) {
+        for (const auto& desc : connectedDevices_) {
             if (desc->deviceType_ == DEVICE_TYPE_MIC && desc->networkId_ != LOCAL_NETWORK_ID) {
                 audioDeviceDescriptors.push_back(make_unique<AudioDeviceDescriptor>(*desc));
             }
@@ -715,7 +707,7 @@ void AudioDeviceManager::GetDefaultAvailableDevicesByUsage(AudioDeviceUsage usag
         if (earpiece_ != nullptr) {
             audioDeviceDescriptors.push_back(make_unique<AudioDeviceDescriptor>(earpiece_));
         }
-        for (const auto &desc : connectedDevices_) {
+        for (const auto& desc : connectedDevices_) {
             if (desc->deviceType_ == DEVICE_TYPE_EARPIECE && desc->networkId_ != LOCAL_NETWORK_ID) {
                 audioDeviceDescriptors.push_back(make_unique<AudioDeviceDescriptor>(*desc));
             }
@@ -729,8 +721,8 @@ std::vector<unique_ptr<AudioDeviceDescriptor>> AudioDeviceManager::GetAvailableD
 
     GetDefaultAvailableDevicesByUsage(usage, audioDeviceDescriptors);
 
-    for (const auto &dev : connectedDevices_) {
-        for (const auto &devicePrivacy : devicePrivacyMaps_) {
+    for (const auto& dev : connectedDevices_) {
+        for (const auto& devicePrivacy : devicePrivacyMaps_) {
             list<DevicePrivacyInfo> deviceInfos = devicePrivacy.second;
             sptr<AudioDeviceDescriptor> desc = new (std::nothrow) AudioDeviceDescriptor(*dev);
             GetAvailableDevicesWithUsage(usage, deviceInfos, desc, audioDeviceDescriptors);
@@ -744,12 +736,12 @@ unordered_map<AudioDevicePrivacyType, list<DevicePrivacyInfo>> AudioDeviceManage
     return devicePrivacyMaps_;
 }
 
-std::vector<unique_ptr<AudioDeviceDescriptor>> AudioDeviceManager::GetAvailableBluetoothDevice(DeviceType devType,
-    const std::string &macAddress)
+std::vector<unique_ptr<AudioDeviceDescriptor>> AudioDeviceManager::GetAvailableBluetoothDevice(
+    DeviceType devType, const std::string& macAddress)
 {
     std::vector<unique_ptr<AudioDeviceDescriptor>> audioDeviceDescriptors;
 
-    for (const auto &desc : connectedDevices_) {
+    for (const auto& desc : connectedDevices_) {
         if (desc->deviceType_ == devType && desc->macAddress_ == macAddress) {
             audioDeviceDescriptors.push_back(make_unique<AudioDeviceDescriptor>(*desc));
         }
@@ -757,9 +749,9 @@ std::vector<unique_ptr<AudioDeviceDescriptor>> AudioDeviceManager::GetAvailableB
     return audioDeviceDescriptors;
 }
 
-void AudioDeviceManager::UpdateScoState(const std::string &macAddress, bool isConnnected)
+void AudioDeviceManager::UpdateScoState(const std::string& macAddress, bool isConnnected)
 {
-    for (const auto &desc : connectedDevices_) {
+    for (const auto& desc : connectedDevices_) {
         if (desc->deviceType_ == DEVICE_TYPE_BLUETOOTH_SCO && desc->macAddress_ == macAddress) {
             desc->isScoRealConnected_ = isConnnected;
         }
@@ -768,7 +760,7 @@ void AudioDeviceManager::UpdateScoState(const std::string &macAddress, bool isCo
 
 bool AudioDeviceManager::GetScoState()
 {
-    for (const auto &desc : connectedDevices_) {
+    for (const auto& desc : connectedDevices_) {
         if (desc->deviceType_ == DEVICE_TYPE_BLUETOOTH_SCO && desc->connectState_ == CONNECTED) {
             return true;
         }
@@ -776,8 +768,8 @@ bool AudioDeviceManager::GetScoState()
     return false;
 }
 
-void AudioDeviceManager::UpdateDevicesListInfo(const sptr<AudioDeviceDescriptor> &d,
-    const DeviceInfoUpdateCommand updateCommand)
+void AudioDeviceManager::UpdateDevicesListInfo(
+    const sptr<AudioDeviceDescriptor>& d, const DeviceInfoUpdateCommand updateCommand)
 {
     shared_ptr<AudioDeviceDescriptor> devDesc = make_shared<AudioDeviceDescriptor>(d);
     bool ret = false;
@@ -804,18 +796,15 @@ void AudioDeviceManager::UpdateDevicesListInfo(const sptr<AudioDeviceDescriptor>
     }
 }
 
-bool AudioDeviceManager::UpdateDeviceCategory(const sptr<AudioDeviceDescriptor> &deviceDescriptor)
+bool AudioDeviceManager::UpdateDeviceCategory(const sptr<AudioDeviceDescriptor>& deviceDescriptor)
 {
     bool updateFlag = false;
     shared_ptr<AudioDeviceDescriptor> devDesc = make_shared<AudioDeviceDescriptor>(deviceDescriptor);
 
-    for (auto &desc : connectedDevices_) {
-        if ((devDesc->deviceType_ == DEVICE_TYPE_BLUETOOTH_A2DP ||
-            devDesc->deviceType_ == DEVICE_TYPE_BLUETOOTH_SCO) &&
-            desc->deviceType_ == devDesc->deviceType_ &&
-            desc->networkId_ == devDesc->networkId_ &&
-            desc->macAddress_ == devDesc->macAddress_ &&
-            desc->deviceCategory_ != devDesc->deviceCategory_) {
+    for (auto& desc : connectedDevices_) {
+        if ((devDesc->deviceType_ == DEVICE_TYPE_BLUETOOTH_A2DP || devDesc->deviceType_ == DEVICE_TYPE_BLUETOOTH_SCO) &&
+            desc->deviceType_ == devDesc->deviceType_ && desc->networkId_ == devDesc->networkId_ &&
+            desc->macAddress_ == devDesc->macAddress_ && desc->deviceCategory_ != devDesc->deviceCategory_) {
             desc->deviceCategory_ = devDesc->deviceCategory_;
             if (devDesc->deviceCategory_ == BT_UNWEAR_HEADPHONE) {
                 RemoveBtFromOtherList(deviceDescriptor);
@@ -830,14 +819,13 @@ bool AudioDeviceManager::UpdateDeviceCategory(const sptr<AudioDeviceDescriptor> 
     return updateFlag;
 }
 
-bool AudioDeviceManager::UpdateConnectState(const shared_ptr<AudioDeviceDescriptor> &devDesc)
+bool AudioDeviceManager::UpdateConnectState(const shared_ptr<AudioDeviceDescriptor>& devDesc)
 {
     bool updateFlag = false;
     bool isScoDevice = devDesc->deviceType_ == DEVICE_TYPE_BLUETOOTH_SCO;
 
-    for (const auto &desc : connectedDevices_) {
-        if (desc->networkId_ != devDesc->networkId_ ||
-            desc->macAddress_ != devDesc->macAddress_) {
+    for (const auto& desc : connectedDevices_) {
+        if (desc->networkId_ != devDesc->networkId_ || desc->macAddress_ != devDesc->macAddress_) {
             continue;
         }
         if (desc->deviceType_ == devDesc->deviceType_) {
@@ -847,15 +835,13 @@ bool AudioDeviceManager::UpdateConnectState(const shared_ptr<AudioDeviceDescript
         }
         // a2dp connectState needs to be updated simultaneously when connectState of sco is updated
         if (isScoDevice) {
-            if (desc->deviceType_ == DEVICE_TYPE_BLUETOOTH_A2DP &&
-                devDesc->connectState_ == CONNECTED) {
+            if (desc->deviceType_ == DEVICE_TYPE_BLUETOOTH_A2DP && devDesc->connectState_ == CONNECTED) {
                 // sco connected, suspend a2dp
                 desc->connectState_ = SUSPEND_CONNECTED;
                 updateFlag = true;
                 AUDIO_INFO_LOG("sco connectState is connected, update a2dp to suspend");
-            } else if (desc->deviceType_ == DEVICE_TYPE_BLUETOOTH_A2DP &&
-                desc->connectState_ == SUSPEND_CONNECTED &&
-                (devDesc->connectState_ == DEACTIVE_CONNECTED || devDesc->connectState_ == SUSPEND_CONNECTED)) {
+            } else if (desc->deviceType_ == DEVICE_TYPE_BLUETOOTH_A2DP && desc->connectState_ == SUSPEND_CONNECTED &&
+                       (devDesc->connectState_ == DEACTIVE_CONNECTED || devDesc->connectState_ == SUSPEND_CONNECTED)) {
                 // sco deactive or suspend, a2dp CONNECTED
                 desc->connectState_ = CONNECTED;
                 updateFlag = true;
@@ -866,31 +852,28 @@ bool AudioDeviceManager::UpdateConnectState(const shared_ptr<AudioDeviceDescript
     return updateFlag;
 }
 
-bool AudioDeviceManager::UpdateEnableState(const shared_ptr<AudioDeviceDescriptor> &devDesc)
+bool AudioDeviceManager::UpdateEnableState(const shared_ptr<AudioDeviceDescriptor>& devDesc)
 {
     bool updateFlag = false;
-    for (const auto &desc : connectedDevices_) {
-        if (devDesc->deviceType_ == DEVICE_TYPE_BLUETOOTH_A2DP ||
-            devDesc->deviceType_ == DEVICE_TYPE_BLUETOOTH_SCO) {
-            if (desc->deviceType_ == devDesc->deviceType_ &&
-                desc->macAddress_ == devDesc->macAddress_) {
+    for (const auto& desc : connectedDevices_) {
+        if (devDesc->deviceType_ == DEVICE_TYPE_BLUETOOTH_A2DP || devDesc->deviceType_ == DEVICE_TYPE_BLUETOOTH_SCO) {
+            if (desc->deviceType_ == devDesc->deviceType_ && desc->macAddress_ == devDesc->macAddress_) {
                 desc->isEnable_ = devDesc->isEnable_;
                 updateFlag = true;
             }
-        } else if (desc->deviceType_ == devDesc->deviceType_ &&
-            desc->networkId_ == devDesc->networkId_ &&
-            desc->isEnable_ != devDesc->isEnable_) {
-                desc->isEnable_ = devDesc->isEnable_;
-                updateFlag = true;
+        } else if (desc->deviceType_ == devDesc->deviceType_ && desc->networkId_ == devDesc->networkId_ &&
+                   desc->isEnable_ != devDesc->isEnable_) {
+            desc->isEnable_ = devDesc->isEnable_;
+            updateFlag = true;
         }
     }
     return updateFlag;
 }
 
-bool AudioDeviceManager::UpdateExceptionFlag(const shared_ptr<AudioDeviceDescriptor> &deviceDescriptor)
+bool AudioDeviceManager::UpdateExceptionFlag(const shared_ptr<AudioDeviceDescriptor>& deviceDescriptor)
 {
     bool updateFlag = false;
-    for (const auto &desc : connectedDevices_) {
+    for (const auto& desc : connectedDevices_) {
         if (deviceDescriptor->deviceType_ == DEVICE_TYPE_BLUETOOTH_A2DP ||
             deviceDescriptor->deviceType_ == DEVICE_TYPE_BLUETOOTH_SCO) {
             if (desc->deviceType_ == deviceDescriptor->deviceType_ &&
@@ -899,10 +882,10 @@ bool AudioDeviceManager::UpdateExceptionFlag(const shared_ptr<AudioDeviceDescrip
                 updateFlag = true;
             }
         } else if (desc->deviceType_ == deviceDescriptor->deviceType_ &&
-            desc->networkId_ == deviceDescriptor->networkId_ &&
-            desc->exceptionFlag_ != deviceDescriptor->exceptionFlag_) {
-                desc->exceptionFlag_ = deviceDescriptor->exceptionFlag_;
-                updateFlag = true;
+                   desc->networkId_ == deviceDescriptor->networkId_ &&
+                   desc->exceptionFlag_ != deviceDescriptor->exceptionFlag_) {
+            desc->exceptionFlag_ = deviceDescriptor->exceptionFlag_;
+            updateFlag = true;
         }
     }
     return updateFlag;
@@ -913,7 +896,7 @@ void AudioDeviceManager::UpdateEarpieceStatus(const bool hasEarPiece)
     hasEarpiece_ = hasEarPiece;
 }
 
-void AudioDeviceManager::AddBtToOtherList(const shared_ptr<AudioDeviceDescriptor> &devDesc)
+void AudioDeviceManager::AddBtToOtherList(const shared_ptr<AudioDeviceDescriptor>& devDesc)
 {
     if (devDesc->networkId_ != LOCAL_NETWORK_ID) {
         AddRemoteRenderDev(devDesc);
@@ -926,7 +909,7 @@ void AudioDeviceManager::AddBtToOtherList(const shared_ptr<AudioDeviceDescriptor
     }
 }
 
-void AudioDeviceManager::RemoveBtFromOtherList(const AudioDeviceDescriptor &devDesc)
+void AudioDeviceManager::RemoveBtFromOtherList(const AudioDeviceDescriptor& devDesc)
 {
     if (devDesc.networkId_ != LOCAL_NETWORK_ID) {
         RemoveRemoteDevices(devDesc);
@@ -937,13 +920,13 @@ void AudioDeviceManager::RemoveBtFromOtherList(const AudioDeviceDescriptor &devD
     }
 }
 
-void AudioDeviceManager::RemoveRemoteDevices(const AudioDeviceDescriptor &devDesc)
+void AudioDeviceManager::RemoveRemoteDevices(const AudioDeviceDescriptor& devDesc)
 {
     RemoveMatchDeviceInArray(devDesc, "remote render device", remoteRenderDevices_);
     RemoveMatchDeviceInArray(devDesc, "remote capture device", remoteCaptureDevices_);
 }
 
-void AudioDeviceManager::RemoveCommunicationDevices(const AudioDeviceDescriptor &devDesc)
+void AudioDeviceManager::RemoveCommunicationDevices(const AudioDeviceDescriptor& devDesc)
 {
     RemoveMatchDeviceInArray(devDesc, "communication render privacy device", commRenderPrivacyDevices_);
     RemoveMatchDeviceInArray(devDesc, "communication render public device", commRenderPublicDevices_);
@@ -951,7 +934,7 @@ void AudioDeviceManager::RemoveCommunicationDevices(const AudioDeviceDescriptor 
     RemoveMatchDeviceInArray(devDesc, "communication capture public device", commCapturePublicDevices_);
 }
 
-void AudioDeviceManager::RemoveMediaDevices(const AudioDeviceDescriptor &devDesc)
+void AudioDeviceManager::RemoveMediaDevices(const AudioDeviceDescriptor& devDesc)
 {
     RemoveMatchDeviceInArray(devDesc, "media render privacy device", mediaRenderPrivacyDevices_);
     RemoveMatchDeviceInArray(devDesc, "media render public device", mediaRenderPublicDevices_);
@@ -959,7 +942,7 @@ void AudioDeviceManager::RemoveMediaDevices(const AudioDeviceDescriptor &devDesc
     RemoveMatchDeviceInArray(devDesc, "media capture public device", mediaCapturePublicDevices_);
 }
 
-void AudioDeviceManager::RemoveCaptureDevices(const AudioDeviceDescriptor &devDesc)
+void AudioDeviceManager::RemoveCaptureDevices(const AudioDeviceDescriptor& devDesc)
 {
     RemoveMatchDeviceInArray(devDesc, "capture privacy device", capturePrivacyDevices_);
     RemoveMatchDeviceInArray(devDesc, "capture public device", capturePublicDevices_);
@@ -967,11 +950,11 @@ void AudioDeviceManager::RemoveCaptureDevices(const AudioDeviceDescriptor &devDe
 }
 
 vector<shared_ptr<AudioDeviceDescriptor>> AudioDeviceManager::GetDevicesByFilter(DeviceType devType, DeviceRole devRole,
-    const string &macAddress, const string &networkId, ConnectState connectState)
+    const string& macAddress, const string& networkId, ConnectState connectState)
 {
     vector<shared_ptr<AudioDeviceDescriptor>> audioDeviceDescriptors;
 
-    for (const auto &desc : connectedDevices_) {
+    for (const auto& desc : connectedDevices_) {
         if ((devType == DEVICE_TYPE_NONE || devType == desc->deviceType_) &&
             (devRole == DEVICE_ROLE_NONE || devRole == desc->deviceRole_) &&
             (macAddress == "" || macAddress == desc->macAddress_) &&
@@ -983,18 +966,18 @@ vector<shared_ptr<AudioDeviceDescriptor>> AudioDeviceManager::GetDevicesByFilter
     return audioDeviceDescriptors;
 }
 
-DeviceUsage AudioDeviceManager::GetDeviceUsage(const AudioDeviceDescriptor &desc)
+DeviceUsage AudioDeviceManager::GetDeviceUsage(const AudioDeviceDescriptor& desc)
 {
     AUDIO_DEBUG_LOG("device type [%{public}d] category [%{public}d]", desc.deviceType_, desc.deviceCategory_);
     DeviceUsage usage = MEDIA;
-    for (auto &devInfo : privacyDeviceList_) {
+    for (auto& devInfo : privacyDeviceList_) {
         if ((devInfo.deviceType == desc.deviceType_) &&
             ((devInfo.deviceCategory & desc.deviceCategory_) || devInfo.deviceCategory == 0)) {
             return devInfo.deviceUsage;
         }
     }
 
-    for (auto &devInfo : publicDeviceList_) {
+    for (auto& devInfo : publicDeviceList_) {
         if ((devInfo.deviceType == desc.deviceType_) &&
             ((devInfo.deviceCategory & desc.deviceCategory_) || devInfo.deviceCategory == 0)) {
             return devInfo.deviceUsage;
@@ -1021,17 +1004,17 @@ void AudioDeviceManager::OnReceiveBluetoothEvent(const std::string macAddress, c
     }
 }
 
-bool AudioDeviceManager::IsDeviceConnected(sptr<AudioDeviceDescriptor> &audioDeviceDescriptors)
+bool AudioDeviceManager::IsDeviceConnected(sptr<AudioDeviceDescriptor>& audioDeviceDescriptors)
 {
     size_t connectedDevicesNum = connectedDevices_.size();
     for (size_t i = 0; i < connectedDevicesNum; i++) {
         if (connectedDevices_[i] != nullptr) {
-            if (connectedDevices_[i]->deviceRole_ == audioDeviceDescriptors->deviceRole_
-                && connectedDevices_[i]->deviceType_ == audioDeviceDescriptors->deviceType_
-                && connectedDevices_[i]->networkId_ == audioDeviceDescriptors->networkId_
-                && connectedDevices_[i]->macAddress_ == audioDeviceDescriptors->macAddress_
-                && connectedDevices_[i]->interruptGroupId_ == audioDeviceDescriptors->interruptGroupId_
-                && connectedDevices_[i]->volumeGroupId_ == audioDeviceDescriptors->volumeGroupId_) {
+            if (connectedDevices_[i]->deviceRole_ == audioDeviceDescriptors->deviceRole_ &&
+                connectedDevices_[i]->deviceType_ == audioDeviceDescriptors->deviceType_ &&
+                connectedDevices_[i]->networkId_ == audioDeviceDescriptors->networkId_ &&
+                connectedDevices_[i]->macAddress_ == audioDeviceDescriptors->macAddress_ &&
+                connectedDevices_[i]->interruptGroupId_ == audioDeviceDescriptors->interruptGroupId_ &&
+                connectedDevices_[i]->volumeGroupId_ == audioDeviceDescriptors->volumeGroupId_) {
                 return true;
             }
         }
@@ -1042,9 +1025,8 @@ bool AudioDeviceManager::IsDeviceConnected(sptr<AudioDeviceDescriptor> &audioDev
     return false;
 }
 
-
-int32_t AudioDeviceManager::SetDefaultOutputDevice(const DeviceType deviceType, const uint32_t sessionID,
-    const StreamUsage streamUsage, bool isRunning)
+int32_t AudioDeviceManager::SetDefaultOutputDevice(
+    const DeviceType deviceType, const uint32_t sessionID, const StreamUsage streamUsage, bool isRunning)
 {
     std::lock_guard<std::mutex> lock(selectDefaultOutputDeviceMutex_);
     selectedDefaultOutputDeviceInfo_[sessionID] = std::make_pair(deviceType, streamUsage);
@@ -1052,12 +1034,12 @@ int32_t AudioDeviceManager::SetDefaultOutputDevice(const DeviceType deviceType, 
         AUDIO_INFO_LOG("no need to set default output device since current stream has not started");
         return SUCCESS;
     }
-    AUDIO_INFO_LOG("stream %{public}u with usage %{public}d selects output device %{public}d",
-        sessionID, streamUsage, deviceType);
+    AUDIO_INFO_LOG(
+        "stream %{public}u with usage %{public}d selects output device %{public}d", sessionID, streamUsage, deviceType);
     if (streamUsage == STREAM_USAGE_VOICE_MESSAGE) {
         // select media default output device
         auto it = std::find_if(mediaDefaultOutputDevices_.begin(), mediaDefaultOutputDevices_.end(),
-            [&sessionID](const std::pair<uint32_t, DeviceType> &mediaDefaultOutputDevice) {
+            [&sessionID](const std::pair<uint32_t, DeviceType>& mediaDefaultOutputDevice) {
                 return mediaDefaultOutputDevice.first == sessionID;
             });
         if (it != mediaDefaultOutputDevices_.end()) {
@@ -1071,10 +1053,10 @@ int32_t AudioDeviceManager::SetDefaultOutputDevice(const DeviceType deviceType, 
             return NEED_TO_FETCH;
         }
     } else if (streamUsage == STREAM_USAGE_VOICE_COMMUNICATION || streamUsage == STREAM_USAGE_VIDEO_COMMUNICATION ||
-        streamUsage == STREAM_USAGE_VOICE_MODEM_COMMUNICATION) {
+               streamUsage == STREAM_USAGE_VOICE_MODEM_COMMUNICATION) {
         // select call default output device
         auto it = std::find_if(callDefaultOutputDevices_.begin(), callDefaultOutputDevices_.end(),
-            [&sessionID](const std::pair<uint32_t, DeviceType> &callDefaultOutputDevice) {
+            [&sessionID](const std::pair<uint32_t, DeviceType>& callDefaultOutputDevice) {
                 return callDefaultOutputDevice.first == sessionID;
             });
         if (it != callDefaultOutputDevices_.end()) {
@@ -1106,7 +1088,7 @@ int32_t AudioDeviceManager::UpdateDefaultOutputDeviceWhenStarting(const uint32_t
     if (streamUsage == STREAM_USAGE_VOICE_MESSAGE) {
         // select media default output device
         auto it = std::find_if(mediaDefaultOutputDevices_.begin(), mediaDefaultOutputDevices_.end(),
-            [&sessionID](const std::pair<uint32_t, DeviceType> &mediaDefaultOutputDevice) {
+            [&sessionID](const std::pair<uint32_t, DeviceType>& mediaDefaultOutputDevice) {
                 return mediaDefaultOutputDevice.first == sessionID;
             });
         if (it != mediaDefaultOutputDevices_.end()) {
@@ -1117,10 +1099,10 @@ int32_t AudioDeviceManager::UpdateDefaultOutputDeviceWhenStarting(const uint32_t
             selectedMediaDefaultOutputDevice_, deviceType, sessionID);
         selectedMediaDefaultOutputDevice_ = deviceType;
     } else if (streamUsage == STREAM_USAGE_VOICE_COMMUNICATION || streamUsage == STREAM_USAGE_VIDEO_COMMUNICATION ||
-        streamUsage == STREAM_USAGE_VOICE_MODEM_COMMUNICATION) {
+               streamUsage == STREAM_USAGE_VOICE_MODEM_COMMUNICATION) {
         // select call default output device
         auto it = std::find_if(callDefaultOutputDevices_.begin(), callDefaultOutputDevices_.end(),
-            [&sessionID](const std::pair<uint32_t, DeviceType> &callDefaultOutputDevice) {
+            [&sessionID](const std::pair<uint32_t, DeviceType>& callDefaultOutputDevice) {
                 return callDefaultOutputDevice.first == sessionID;
             });
         if (it != callDefaultOutputDevices_.end()) {
@@ -1145,7 +1127,7 @@ int32_t AudioDeviceManager::UpdateDefaultOutputDeviceWhenStopping(const uint32_t
     if (streamUsage == STREAM_USAGE_VOICE_MESSAGE) {
         // select media default output device
         auto it = std::find_if(mediaDefaultOutputDevices_.begin(), mediaDefaultOutputDevices_.end(),
-            [&sessionID](const std::pair<uint32_t, DeviceType> &mediaDefaultOutputDevice) {
+            [&sessionID](const std::pair<uint32_t, DeviceType>& mediaDefaultOutputDevice) {
                 return mediaDefaultOutputDevice.first == sessionID;
             });
         if (it == mediaDefaultOutputDevices_.end()) {
@@ -1162,10 +1144,10 @@ int32_t AudioDeviceManager::UpdateDefaultOutputDeviceWhenStopping(const uint32_t
             selectedMediaDefaultOutputDevice_, currDeviceType, sessionID);
         selectedMediaDefaultOutputDevice_ = currDeviceType;
     } else if (streamUsage == STREAM_USAGE_VOICE_COMMUNICATION || streamUsage == STREAM_USAGE_VIDEO_COMMUNICATION ||
-        streamUsage == STREAM_USAGE_VOICE_MODEM_COMMUNICATION) {
+               streamUsage == STREAM_USAGE_VOICE_MODEM_COMMUNICATION) {
         // select call default output device
         auto it = std::find_if(callDefaultOutputDevices_.begin(), callDefaultOutputDevices_.end(),
-            [&sessionID](const std::pair<uint32_t, DeviceType> &callDefaultOutputDevice) {
+            [&sessionID](const std::pair<uint32_t, DeviceType>& callDefaultOutputDevice) {
                 return callDefaultOutputDevice.first == sessionID;
             });
         if (it == callDefaultOutputDevices_.end()) {
@@ -1216,5 +1198,5 @@ unique_ptr<AudioDeviceDescriptor> AudioDeviceManager::GetSelectedCallRenderDevic
     return devDesc;
 }
 // LCOV_EXCL_STOP
-}
-}
+} // namespace AudioStandard
+} // namespace OHOS

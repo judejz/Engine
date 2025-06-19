@@ -69,7 +69,7 @@ constexpr uint16_t LOCAL_NET_ID = 99;
 constexpr uint16_t NETID_UNSET = 0;
 constexpr uint32_t MARK_UNSET = 0;
 constexpr uid_t UID_ROOT = 0;
-constexpr std::pair<uid_t, uid_t> UID_ALLOW_INTERNAL = {7023, 7023};
+constexpr std::pair<uid_t, uid_t> UID_ALLOW_INTERNAL = { 7023, 7023 };
 constexpr uint32_t ROUTEMANAGER_SUCCESS = 0;
 constexpr uint32_t ROUTEMANAGER_ERROR = -1;
 constexpr bool ADD_CONTROL = true;
@@ -78,7 +78,7 @@ const std::string RULEIIF_LOOPBACK = "lo";
 const std::string RULEIIF_NULL = "";
 const std::string RULEOIF_NULL = "";
 const std::string LOCAL_MANGLE_INPUT = "routectrl_mangle_INPUT";
-constexpr const char *NETSYS_ROUTE_INIT_DIR_PATH = "/data/service/el1/public/netmanager/route";
+constexpr const char* NETSYS_ROUTE_INIT_DIR_PATH = "/data/service/el1/public/netmanager/route";
 
 struct FibRuleUidRange {
     __u32 start;
@@ -94,8 +94,8 @@ RouteManager::RouteManager()
     Init();
 }
 
-int32_t RouteManager::UpdateVnicRoute(const std::string &interfaceName, const std::string &destinationName,
-                                      const std::string &nextHop, bool add)
+int32_t RouteManager::UpdateVnicRoute(
+    const std::string& interfaceName, const std::string& destinationName, const std::string& nextHop, bool add)
 {
     NETNATIVE_LOGI(
         "VnicChangeRoute,interfaceName:%{public}s,destination:%{public}s, nextHop:%{public}s, add:%{public}d ",
@@ -112,11 +112,11 @@ int32_t RouteManager::UpdateVnicRoute(const std::string &interfaceName, const st
     return UpdateRouteRule(action, flags, routeInfo);
 }
 
-int32_t RouteManager::AddRoute(TableType tableType, const std::string &interfaceName,
-                               const std::string &destinationName, const std::string &nextHop)
+int32_t RouteManager::AddRoute(TableType tableType, const std::string& interfaceName,
+    const std::string& destinationName, const std::string& nextHop)
 {
     NETNATIVE_LOGI("AddRoute,interfaceName:%{public}s,destination:%{public}s, nextHop:%{public}s",
-                   interfaceName.c_str(), ToAnonymousIp(destinationName).c_str(), ToAnonymousIp(nextHop).c_str());
+        interfaceName.c_str(), ToAnonymousIp(destinationName).c_str(), ToAnonymousIp(nextHop).c_str());
 
     // This is a user-defined structure used to integrate the information required for setting up routes.
     RouteInfo routeInfo;
@@ -127,11 +127,11 @@ int32_t RouteManager::AddRoute(TableType tableType, const std::string &interface
     return UpdateRouteRule(RTM_NEWROUTE, NLM_F_CREATE | NLM_F_EXCL, routeInfo);
 }
 
-int32_t RouteManager::RemoveRoute(TableType tableType, const std::string &interfaceName,
-                                  const std::string &destinationName, const std::string &nextHop)
+int32_t RouteManager::RemoveRoute(TableType tableType, const std::string& interfaceName,
+    const std::string& destinationName, const std::string& nextHop)
 {
     NETNATIVE_LOGI("RemoveRoute,interfaceName:%{public}s,destination:%{public}s,nextHop:%{public}s",
-                   interfaceName.c_str(), ToAnonymousIp(destinationName).c_str(), ToAnonymousIp(nextHop).c_str());
+        interfaceName.c_str(), ToAnonymousIp(destinationName).c_str(), ToAnonymousIp(nextHop).c_str());
 
     RouteInfo routeInfo;
     if (SetRouteInfo(tableType, interfaceName, destinationName, nextHop, routeInfo) != 0) {
@@ -140,11 +140,11 @@ int32_t RouteManager::RemoveRoute(TableType tableType, const std::string &interf
     return UpdateRouteRule(RTM_DELROUTE, NLM_F_EXCL, routeInfo);
 }
 
-int32_t RouteManager::UpdateRoute(TableType tableType, const std::string &interfaceName,
-                                  const std::string &destinationName, const std::string &nextHop)
+int32_t RouteManager::UpdateRoute(TableType tableType, const std::string& interfaceName,
+    const std::string& destinationName, const std::string& nextHop)
 {
     NETNATIVE_LOGI("UpdateRoute,interfaceName:%{public}s,destination:%{public}s,nextHop:%{public}s",
-                   interfaceName.c_str(), ToAnonymousIp(destinationName).c_str(), ToAnonymousIp(nextHop).c_str());
+        interfaceName.c_str(), ToAnonymousIp(destinationName).c_str(), ToAnonymousIp(nextHop).c_str());
 
     RouteInfo routeInfo;
     if (SetRouteInfo(tableType, interfaceName, destinationName, nextHop, routeInfo) != 0) {
@@ -153,10 +153,10 @@ int32_t RouteManager::UpdateRoute(TableType tableType, const std::string &interf
     return UpdateRouteRule(RTM_NEWROUTE, NLM_F_REPLACE, routeInfo);
 }
 
-int32_t RouteManager::AddInterfaceToDefaultNetwork(const std::string &interfaceName, NetworkPermission permission)
+int32_t RouteManager::AddInterfaceToDefaultNetwork(const std::string& interfaceName, NetworkPermission permission)
 {
-    NETNATIVE_LOGI("AddInterfaceToDefaultNetwork, %{public}s;permission:%{public}d;", interfaceName.c_str(),
-                   permission);
+    NETNATIVE_LOGI(
+        "AddInterfaceToDefaultNetwork, %{public}s;permission:%{public}d;", interfaceName.c_str(), permission);
     uint32_t table = FindTableByInterfacename(interfaceName);
     if (table == RT_TABLE_UNSPEC) {
         return -1;
@@ -180,10 +180,10 @@ int32_t RouteManager::AddInterfaceToDefaultNetwork(const std::string &interfaceN
     return UpdateRuleInfo(RTM_NEWRULE, FR_ACT_TO_TBL, ruleInfo);
 }
 
-int32_t RouteManager::RemoveInterfaceFromDefaultNetwork(const std::string &interfaceName, NetworkPermission permission)
+int32_t RouteManager::RemoveInterfaceFromDefaultNetwork(const std::string& interfaceName, NetworkPermission permission)
 {
-    NETNATIVE_LOGI("RemoveInterfaceFromDefaultNetwork, %{public}s;permission:%{public}d;", interfaceName.c_str(),
-                   permission);
+    NETNATIVE_LOGI(
+        "RemoveInterfaceFromDefaultNetwork, %{public}s;permission:%{public}d;", interfaceName.c_str(), permission);
     uint32_t table = FindTableByInterfacename(interfaceName);
     if (table == RT_TABLE_UNSPEC) {
         return -1;
@@ -207,19 +207,19 @@ int32_t RouteManager::RemoveInterfaceFromDefaultNetwork(const std::string &inter
     return UpdateRuleInfo(RTM_DELRULE, FR_ACT_TO_TBL, ruleInfo);
 }
 
-int32_t RouteManager::AddInterfaceToPhysicalNetwork(uint16_t netId, const std::string &interfaceName,
-                                                    NetworkPermission permission)
+int32_t RouteManager::AddInterfaceToPhysicalNetwork(
+    uint16_t netId, const std::string& interfaceName, NetworkPermission permission)
 {
     NETNATIVE_LOGI("AddInterfaceToPhysicalNetwork, netId:%{public}d;interfaceName:%{public}s;permission:%{public}d;",
-                   netId, interfaceName.c_str(), permission);
+        netId, interfaceName.c_str(), permission);
     return UpdatePhysicalNetwork(netId, interfaceName, permission, ADD_CONTROL);
 }
 
-int32_t RouteManager::RemoveInterfaceFromPhysicalNetwork(uint16_t netId, const std::string &interfaceName,
-                                                         NetworkPermission permission)
+int32_t RouteManager::RemoveInterfaceFromPhysicalNetwork(
+    uint16_t netId, const std::string& interfaceName, NetworkPermission permission)
 {
     NETNATIVE_LOGI("RemoveInterfacePhysicalNetwork, netId:%{public}d;interfaceName:%{public}s;permission:%{public}d;",
-                   netId, interfaceName.c_str(), permission);
+        netId, interfaceName.c_str(), permission);
     if (int32_t ret = UpdatePhysicalNetwork(netId, interfaceName, permission, DEL_CONTROL)) {
         NETNATIVE_LOGE("UpdatePhysicalNetwork err, error is %{public}d", ret);
         return ret;
@@ -240,8 +240,8 @@ int32_t RouteManager::RemoveInterfaceFromPhysicalNetwork(uint16_t netId, const s
     return 0;
 }
 
-int32_t RouteManager::ModifyPhysicalNetworkPermission(uint16_t netId, const std::string &interfaceName,
-                                                      NetworkPermission oldPermission, NetworkPermission newPermission)
+int32_t RouteManager::ModifyPhysicalNetworkPermission(
+    uint16_t netId, const std::string& interfaceName, NetworkPermission oldPermission, NetworkPermission newPermission)
 {
     NETNATIVE_LOGI("ModifyPhysicalNetworkPermission, %{public}s", interfaceName.c_str());
     if (int32_t ret = UpdatePhysicalNetwork(netId, interfaceName, newPermission, ADD_CONTROL)) {
@@ -252,12 +252,12 @@ int32_t RouteManager::ModifyPhysicalNetworkPermission(uint16_t netId, const std:
     return UpdatePhysicalNetwork(netId, interfaceName, newPermission, DEL_CONTROL);
 }
 
-int32_t RouteManager::AddInterfaceToVirtualNetwork(int32_t netId, const std::string &interfaceName)
+int32_t RouteManager::AddInterfaceToVirtualNetwork(int32_t netId, const std::string& interfaceName)
 {
     return ModifyVirtualNetBasedRules(netId, interfaceName, true);
 }
 
-int32_t RouteManager::RemoveInterfaceFromVirtualNetwork(int32_t netId, const std::string &interfaceName)
+int32_t RouteManager::RemoveInterfaceFromVirtualNetwork(int32_t netId, const std::string& interfaceName)
 {
     if (ModifyVirtualNetBasedRules(netId, interfaceName, false) != ROUTEMANAGER_SUCCESS) {
         return ROUTEMANAGER_ERROR;
@@ -265,7 +265,7 @@ int32_t RouteManager::RemoveInterfaceFromVirtualNetwork(int32_t netId, const std
     return ClearRouteInfo(RTM_GETROUTE, ROUTE_VPN_NETWORK_TABLE);
 }
 
-int32_t RouteManager::ModifyVirtualNetBasedRules(int32_t netId, const std::string &ifaceName, bool add)
+int32_t RouteManager::ModifyVirtualNetBasedRules(int32_t netId, const std::string& ifaceName, bool add)
 {
     NETNATIVE_LOGI("ModifyVirtualNetBasedRules,add===%{public}d", add);
     uint32_t table = GetRouteTableFromType(RouteManager::VPN_NETWORK, ifaceName);
@@ -281,7 +281,7 @@ int32_t RouteManager::ModifyVirtualNetBasedRules(int32_t netId, const std::strin
     return ret;
 }
 
-int32_t RouteManager::UpdateVpnOutputToLocalRule(const std::string &interfaceName, bool add)
+int32_t RouteManager::UpdateVpnOutputToLocalRule(const std::string& interfaceName, bool add)
 {
     RuleInfo ruleInfo;
     ruleInfo.ruleTable = ROUTE_LOCAL_NETWORK_TABLE;
@@ -318,20 +318,20 @@ int32_t RouteManager::UpdateVpnSystemPermissionRule(int32_t netId, uint32_t tabl
     return UpdateRuleInfo(add ? RTM_NEWRULE : RTM_DELRULE, FR_ACT_TO_TBL, ruleInfo, INVALID_UID, INVALID_UID);
 }
 
-int32_t RouteManager::AddUsersToVirtualNetwork(int32_t netId, const std::string &interfaceName,
-                                               const std::vector<NetManagerStandard::UidRange> &uidRanges)
+int32_t RouteManager::AddUsersToVirtualNetwork(
+    int32_t netId, const std::string& interfaceName, const std::vector<NetManagerStandard::UidRange>& uidRanges)
 {
     return UpdateVirtualNetwork(netId, interfaceName, uidRanges, true);
 }
 
-int32_t RouteManager::RemoveUsersFromVirtualNetwork(int32_t netId, const std::string &interfaceName,
-                                                    const std::vector<NetManagerStandard::UidRange> &uidRanges)
+int32_t RouteManager::RemoveUsersFromVirtualNetwork(
+    int32_t netId, const std::string& interfaceName, const std::vector<NetManagerStandard::UidRange>& uidRanges)
 {
     return UpdateVirtualNetwork(netId, interfaceName, uidRanges, false);
 }
 
-int32_t RouteManager::UpdateVirtualNetwork(int32_t netId, const std::string &interfaceName,
-                                           const std::vector<NetManagerStandard::UidRange> &uidRanges, bool add)
+int32_t RouteManager::UpdateVirtualNetwork(int32_t netId, const std::string& interfaceName,
+    const std::vector<NetManagerStandard::UidRange>& uidRanges, bool add)
 {
     NETNATIVE_LOGI("UpdateVirtualNetwork, add == %{public}d", add);
     uint32_t table = GetRouteTableFromType(RouteManager::VPN_NETWORK, interfaceName);
@@ -349,10 +349,10 @@ int32_t RouteManager::UpdateVirtualNetwork(int32_t netId, const std::string &int
     return ret;
 }
 
-int32_t RouteManager::UpdateVnicUidRangesRule(const std::vector<NetManagerStandard::UidRange> &uidRanges, bool add)
+int32_t RouteManager::UpdateVnicUidRangesRule(const std::vector<NetManagerStandard::UidRange>& uidRanges, bool add)
 {
     int32_t ret = ROUTEMANAGER_SUCCESS;
-    for (const auto &range : uidRanges) {
+    for (const auto& range : uidRanges) {
         Fwmark fwmark;
         Fwmark mask;
         fwmark.protectedFromVpn = false;
@@ -387,8 +387,8 @@ int32_t RouteManager::UpdateVpnUidRangeRule(uint32_t table, uid_t uidStart, uid_
     return UpdateRuleInfo(add ? RTM_NEWRULE : RTM_DELRULE, FR_ACT_TO_TBL, ruleInfo, uidStart, uidEnd);
 }
 
-int32_t RouteManager::UpdateExplicitNetworkRuleWithUid(int32_t netId, uint32_t table, NetworkPermission permission,
-                                                       uid_t uidStart, uid_t uidEnd, bool add)
+int32_t RouteManager::UpdateExplicitNetworkRuleWithUid(
+    int32_t netId, uint32_t table, NetworkPermission permission, uid_t uidStart, uid_t uidEnd, bool add)
 {
     NETNATIVE_LOGI("UpdateExplicitNetworkRuleWithUid");
     Fwmark fwmark;
@@ -412,9 +412,8 @@ int32_t RouteManager::UpdateExplicitNetworkRuleWithUid(int32_t netId, uint32_t t
     return UpdateRuleInfo(add ? RTM_NEWRULE : RTM_DELRULE, FR_ACT_TO_TBL, ruleInfo, uidStart, uidEnd);
 }
 
-int32_t RouteManager::UpdateOutputInterfaceRulesWithUid(const std::string &interface, uint32_t table,
-                                                        NetworkPermission permission, uid_t uidStart, uid_t uidEnd,
-                                                        bool add)
+int32_t RouteManager::UpdateOutputInterfaceRulesWithUid(
+    const std::string& interface, uint32_t table, NetworkPermission permission, uid_t uidStart, uid_t uidEnd, bool add)
 {
     NETNATIVE_LOGI("UpdateOutputInterfaceRulesWithUid interface:%{public}s", interface.c_str());
     Fwmark fwmark;
@@ -434,7 +433,7 @@ int32_t RouteManager::UpdateOutputInterfaceRulesWithUid(const std::string &inter
     return UpdateRuleInfo(add ? RTM_NEWRULE : RTM_DELRULE, FR_ACT_TO_TBL, ruleInfo, uidStart, uidEnd);
 }
 
-int32_t RouteManager::AddInterfaceToLocalNetwork(uint16_t netId, const std::string &interfaceName)
+int32_t RouteManager::AddInterfaceToLocalNetwork(uint16_t netId, const std::string& interfaceName)
 {
     NETNATIVE_LOGI("AddInterfaceToLocalNetwork, %{public}s", interfaceName.c_str());
     if (int32_t ret = UpdateLocalNetwork(netId, interfaceName, ADD_CONTROL)) {
@@ -447,7 +446,7 @@ int32_t RouteManager::AddInterfaceToLocalNetwork(uint16_t netId, const std::stri
     return 0;
 }
 
-int32_t RouteManager::RemoveInterfaceFromLocalNetwork(uint16_t netId, const std::string &interfaceName)
+int32_t RouteManager::RemoveInterfaceFromLocalNetwork(uint16_t netId, const std::string& interfaceName)
 {
     NETNATIVE_LOGI("RemoveInterfaceFromLocalNetwork");
     if (int32_t ret = UpdateLocalNetwork(netId, interfaceName, DEL_CONTROL)) {
@@ -460,17 +459,17 @@ int32_t RouteManager::RemoveInterfaceFromLocalNetwork(uint16_t netId, const std:
     return 0;
 }
 
-int32_t RouteManager::EnableSharing(const std::string &inputInterface, const std::string &outputInterface)
+int32_t RouteManager::EnableSharing(const std::string& inputInterface, const std::string& outputInterface)
 {
     return UpdateSharingNetwork(RTM_NEWRULE, inputInterface, outputInterface);
 }
 
-int32_t RouteManager::DisableSharing(const std::string &inputInterface, const std::string &outputInterface)
+int32_t RouteManager::DisableSharing(const std::string& inputInterface, const std::string& outputInterface)
 {
     return UpdateSharingNetwork(RTM_DELRULE, inputInterface, outputInterface);
 }
 
-int32_t RouteManager::ReadAddrGw(const std::string &addr, InetAddr *res)
+int32_t RouteManager::ReadAddrGw(const std::string& addr, InetAddr* res)
 {
     if (res == nullptr) {
         return -1;
@@ -488,23 +487,23 @@ int32_t RouteManager::ReadAddrGw(const std::string &addr, InetAddr *res)
     return inet_pton(res->family, addressString.c_str(), res->data);
 }
 
-int32_t RouteManager::ReadAddr(const std::string &addr, InetAddr *res)
+int32_t RouteManager::ReadAddr(const std::string& addr, InetAddr* res)
 {
     if (res == nullptr) {
         return -EINVAL;
     }
 
-    const char *slashStr = strchr(addr.c_str(), '/');
+    const char* slashStr = strchr(addr.c_str(), '/');
     if (slashStr == nullptr) {
         return -EINVAL;
     }
 
-    const char *maskLenStr = slashStr + 1;
+    const char* maskLenStr = slashStr + 1;
     if (*maskLenStr == 0) {
         return -EINVAL;
     }
 
-    char *endptr = nullptr;
+    char* endptr = nullptr;
     unsigned templen = strtoul(maskLenStr, &endptr, DECIMAL_DIGITAL);
     if ((endptr == nullptr) || (templen > BIT_MAX_LEN)) {
         return -EINVAL;
@@ -523,11 +522,11 @@ int32_t RouteManager::ReadAddr(const std::string &addr, InetAddr *res)
     return inet_pton(res->family, addressString.c_str(), res->data);
 }
 
-int32_t RouteManager::AddClatTunInterface(const std::string &interfaceName, const std::string &dstAddr,
-                                          const std::string &nxtHop)
+int32_t RouteManager::AddClatTunInterface(
+    const std::string& interfaceName, const std::string& dstAddr, const std::string& nxtHop)
 {
     NETNATIVE_LOGI("AddClatTunInterface, interfaceName:%{public}s; dstAddr:%{public}s; nxtHop:%{public}s;",
-                   interfaceName.c_str(), dstAddr.c_str(), nxtHop.c_str());
+        interfaceName.c_str(), dstAddr.c_str(), nxtHop.c_str());
     if (int32_t ret = AddRoute(RouteManager::INTERFACE, interfaceName, dstAddr, nxtHop)) {
         NETNATIVE_LOGE("AddRoute err, error is %{public}d", ret);
         return ret;
@@ -535,7 +534,7 @@ int32_t RouteManager::AddClatTunInterface(const std::string &interfaceName, cons
     return UpdateClatTunInterface(interfaceName, PERMISSION_NONE, ADD_CONTROL);
 }
 
-int32_t RouteManager::RemoveClatTunInterface(const std::string &interfaceName)
+int32_t RouteManager::RemoveClatTunInterface(const std::string& interfaceName)
 {
     NETNATIVE_LOGI("RemoveClatTunInterface, interfaceName:%{public}s", interfaceName.c_str());
     if (int32_t ret = UpdateClatTunInterface(interfaceName, PERMISSION_NONE, DEL_CONTROL)) {
@@ -554,10 +553,10 @@ int32_t RouteManager::RemoveClatTunInterface(const std::string &interfaceName)
     return 0;
 }
 
-int32_t RouteManager::UpdateClatTunInterface(const std::string &interfaceName, NetworkPermission permission, bool add)
+int32_t RouteManager::UpdateClatTunInterface(const std::string& interfaceName, NetworkPermission permission, bool add)
 {
     NETNATIVE_LOGI("UpdateClatTunInterface, interfaceName: %{public}s, permission: %{public}d, add: %{public}d",
-                   interfaceName.c_str(), static_cast<int32_t>(permission), add);
+        interfaceName.c_str(), static_cast<int32_t>(permission), add);
     uint32_t table = FindTableByInterfacename(interfaceName);
     if (table == RT_TABLE_UNSPEC) {
         NETNATIVE_LOGE("table == RT_TABLE_UNSPEC, this is error");
@@ -620,7 +619,7 @@ int32_t RouteManager::ClearRules()
     return ClearRouteInfo(RTM_GETRULE, 0) >= 0 ? 0 : -1;
 }
 
-int32_t RouteManager::ClearRoutes(const std::string &interfaceName, int32_t netId)
+int32_t RouteManager::ClearRoutes(const std::string& interfaceName, int32_t netId)
 {
     std::lock_guard lock(RouteManager::interfaceToTableLock_);
     uint32_t table = FindTableByInterfacename(interfaceName, netId);
@@ -661,8 +660,8 @@ int32_t RouteManager::AddLocalNetworkRules()
     return UpdateRuleInfo(RTM_NEWRULE, FR_ACT_TO_TBL, ruleInfo);
 }
 
-int32_t RouteManager::UpdatePhysicalNetwork(uint16_t netId, const std::string &interfaceName,
-                                            NetworkPermission permission, bool add)
+int32_t RouteManager::UpdatePhysicalNetwork(
+    uint16_t netId, const std::string& interfaceName, NetworkPermission permission, bool add)
 {
     NETNATIVE_LOGI("UpdatePhysicalNetwork,add===%{public}d", add);
     uint32_t table = FindTableByInterfacename(interfaceName, netId);
@@ -684,14 +683,14 @@ int32_t RouteManager::UpdatePhysicalNetwork(uint16_t netId, const std::string &i
     return 0;
 }
 
-int32_t RouteManager::UpdateLocalNetwork(uint16_t netId, const std::string &interfaceName, bool add)
+int32_t RouteManager::UpdateLocalNetwork(uint16_t netId, const std::string& interfaceName, bool add)
 {
     NETNATIVE_LOGI("UpdateLocalNetwork");
     return UpdateOutputInterfaceRules(interfaceName, ROUTE_LOCAL_NETWORK_TABLE, PERMISSION_NONE, add);
 }
 
-int32_t RouteManager::UpdateIncomingPacketMark(uint16_t netId, const std::string &interfaceName,
-                                               NetworkPermission permission, bool add)
+int32_t RouteManager::UpdateIncomingPacketMark(
+    uint16_t netId, const std::string& interfaceName, NetworkPermission permission, bool add)
 {
     NETNATIVE_LOGI("UpdateIncomingPacketMark");
     Fwmark fwmark;
@@ -737,13 +736,13 @@ int32_t RouteManager::UpdateExplicitNetworkRule(uint16_t netId, uint32_t table, 
 
     if (NetManagerStandard::IsInternalNetId(netId)) {
         return UpdateRuleInfo(add ? RTM_NEWRULE : RTM_DELRULE, FR_ACT_TO_TBL, ruleInfo, UID_ALLOW_INTERNAL.first,
-                              UID_ALLOW_INTERNAL.second);
+            UID_ALLOW_INTERNAL.second);
     }
     return UpdateRuleInfo(add ? RTM_NEWRULE : RTM_DELRULE, FR_ACT_TO_TBL, ruleInfo);
 }
 
-int32_t RouteManager::UpdateOutputInterfaceRules(const std::string &interfaceName, uint32_t table,
-                                                 NetworkPermission permission, bool add)
+int32_t RouteManager::UpdateOutputInterfaceRules(
+    const std::string& interfaceName, uint32_t table, NetworkPermission permission, bool add)
 {
     NETNATIVE_LOGI("UpdateOutputInterfaceRules");
     Fwmark fwmark;
@@ -763,8 +762,8 @@ int32_t RouteManager::UpdateOutputInterfaceRules(const std::string &interfaceNam
     return UpdateRuleInfo(add ? RTM_NEWRULE : RTM_DELRULE, FR_ACT_TO_TBL, ruleInfo);
 }
 
-int32_t RouteManager::UpdateSharingNetwork(uint16_t action, const std::string &inputInterface,
-                                           const std::string &outputInterface)
+int32_t RouteManager::UpdateSharingNetwork(
+    uint16_t action, const std::string& inputInterface, const std::string& outputInterface)
 {
     NETNATIVE_LOGI("UpdateSharingNetwork");
     uint32_t table = FindTableByInterfacename(outputInterface);
@@ -783,7 +782,7 @@ int32_t RouteManager::UpdateSharingNetwork(uint16_t action, const std::string &i
     return UpdateRuleInfo(action, FR_ACT_TO_TBL, ruleInfo);
 }
 
-int32_t RouteManager::ClearSharingRules(const std::string &inputInterface)
+int32_t RouteManager::ClearSharingRules(const std::string& inputInterface)
 {
     NETNATIVE_LOGI("ClearSharingRules");
 
@@ -808,7 +807,7 @@ int32_t RouteManager::UpdateRuleInfo(uint32_t action, uint8_t ruleType, RuleInfo
 
     if (ruleInfo.ruleFwmark & ~ruleInfo.ruleMask) {
         NETNATIVE_LOGE("mask 0x%{public}x does not select all the bits set in fwmark 0x%{public}x", ruleInfo.ruleMask,
-                       ruleInfo.ruleFwmark);
+            ruleInfo.ruleFwmark);
         return ROUTEMANAGER_ERROR;
     }
 
@@ -818,20 +817,20 @@ int32_t RouteManager::UpdateRuleInfo(uint32_t action, uint8_t ruleType, RuleInfo
     }
 
     // The main work is to assemble the structure required for rule.
-    for (const uint8_t family : {AF_INET, AF_INET6}) {
+    for (const uint8_t family : { AF_INET, AF_INET6 }) {
         if (SendRuleToKernel(action, family, ruleType, ruleInfo, uidStart, uidEnd) < 0) {
             NETNATIVE_LOGE("Update %{public}s rule info failed, action = %{public}d",
-                           (family == AF_INET) ? "IPv4" : "IPv6", action);
+                (family == AF_INET) ? "IPv4" : "IPv6", action);
             return NETMANAGER_ERR_INTERNAL;
         }
     }
     return NETMANAGER_SUCCESS;
 }
 
-int32_t RouteManager::SendRuleToKernel(uint32_t action, uint8_t family, uint8_t ruleType, RuleInfo ruleInfo,
-                                       uid_t uidStart, uid_t uidEnd)
+int32_t RouteManager::SendRuleToKernel(
+    uint32_t action, uint8_t family, uint8_t ruleType, RuleInfo ruleInfo, uid_t uidStart, uid_t uidEnd)
 {
-    struct fib_rule_hdr msg = {0};
+    struct fib_rule_hdr msg = { 0 };
     msg.action = ruleType;
     msg.family = family;
     uint16_t ruleFlag = (action == RTM_NEWRULE) ? NLM_F_CREATE : NLM_F_EXCL;
@@ -854,21 +853,21 @@ int32_t RouteManager::SendRuleToKernel(uint32_t action, uint8_t family, uint8_t 
         }
     }
     if ((uidStart != INVALID_UID) && (uidEnd != INVALID_UID)) {
-        FibRuleUidRange uidRange = {uidStart, uidEnd};
+        FibRuleUidRange uidRange = { uidStart, uidEnd };
         if (int32_t ret = nlmsg.AddAttr(FRA_UID_RANGE, &uidRange, sizeof(uidRange))) {
             NETNATIVE_LOGE("SendRuleToKernel FRA_UID_RANGE is error.");
             return ret;
         }
     }
     if (ruleInfo.ruleIif != RULEIIF_NULL) {
-        char ruleIifName[IFNAMSIZ] = {0};
+        char ruleIifName[IFNAMSIZ] = { 0 };
         size_t ruleIifLength = strlcpy(ruleIifName, ruleInfo.ruleIif.c_str(), IFNAMSIZ) + 1;
         if (int32_t ret = nlmsg.AddAttr(FRA_IIFNAME, ruleIifName, ruleIifLength)) {
             return ret;
         }
     }
     if (ruleInfo.ruleOif != RULEOIF_NULL) {
-        char ruleOifName[IFNAMSIZ] = {0};
+        char ruleOifName[IFNAMSIZ] = { 0 };
         size_t ruleOifLength = strlcpy(ruleOifName, ruleInfo.ruleOif.c_str(), IFNAMSIZ) + 1;
         if (int32_t ret = nlmsg.AddAttr(FRA_OIFNAME, ruleOifName, ruleOifLength)) {
             return ret;
@@ -914,8 +913,8 @@ int32_t RouteManager::UpdateRouteRule(uint16_t action, uint16_t flags, RouteInfo
     return 0;
 }
 
-int32_t RouteManager::SendRouteToKernel(uint16_t action, uint16_t routeFlag, rtmsg msg, RouteInfo routeInfo,
-                                        uint32_t index)
+int32_t RouteManager::SendRouteToKernel(
+    uint16_t action, uint16_t routeFlag, rtmsg msg, RouteInfo routeInfo, uint32_t index)
 {
     InetAddr dst;
     int32_t readAddrResult = ReadAddr(routeInfo.routeDestinationName, &dst);
@@ -931,7 +930,7 @@ int32_t RouteManager::SendRouteToKernel(uint16_t action, uint16_t routeFlag, rtm
         msg.rtm_scope = RT_SCOPE_UNIVERSE;
     }
 
-    InetAddr gw = {0};
+    InetAddr gw = { 0 };
     if (!routeInfo.routeNextHop.empty() && ReadAddrGw(routeInfo.routeNextHop, &gw) <= 0) {
         NETNATIVE_LOGE("gw parse failed:%{public}d", readAddrResult);
         return -1;
@@ -963,7 +962,7 @@ int32_t RouteManager::SendRouteToKernel(uint16_t action, uint16_t routeFlag, rtm
     return SendNetlinkMsgToKernel(nlmsg.GetNetLinkMessage());
 }
 
-uint32_t RouteManager::FindTableByInterfacename(const std::string &interfaceName, int32_t netId)
+uint32_t RouteManager::FindTableByInterfacename(const std::string& interfaceName, int32_t netId)
 {
     NETNATIVE_LOGI("FindTableByInterfacename netId %{public}d", netId);
     if (NetManagerStandard::IsInternalNetId(netId)) {
@@ -984,7 +983,7 @@ uint32_t RouteManager::FindTableByInterfacename(const std::string &interfaceName
     return table;
 }
 
-uint32_t RouteManager::GetRouteTableFromType(TableType tableType, const std::string &interfaceName)
+uint32_t RouteManager::GetRouteTableFromType(TableType tableType, const std::string& interfaceName)
 {
     switch (tableType) {
         case RouteManager::INTERFACE:
@@ -1001,8 +1000,8 @@ uint32_t RouteManager::GetRouteTableFromType(TableType tableType, const std::str
     }
 }
 
-int32_t RouteManager::SetRouteInfo(TableType tableType, const std::string &interfaceName,
-                                   const std::string &destinationName, const std::string &nextHop, RouteInfo &routeInfo)
+int32_t RouteManager::SetRouteInfo(TableType tableType, const std::string& interfaceName,
+    const std::string& destinationName, const std::string& nextHop, RouteInfo& routeInfo)
 {
     uint32_t table = GetRouteTableFromType(tableType, interfaceName);
     if (table == RT_TABLE_UNSPEC) {

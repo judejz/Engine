@@ -25,26 +25,20 @@
 namespace OHOS::Ace::V2 {
 namespace {
 
-const std::unordered_map<std::string,
-    std::function<std::unique_ptr<JsonValue>(const FlexComposedElement&)>> CREATE_JSON_MAP {
-    { "constructor", [](const FlexComposedElement& inspector) { return inspector.GetConstructor(); } }
-};
+const std::unordered_map<std::string, std::function<std::unique_ptr<JsonValue>(const FlexComposedElement&)>>
+    CREATE_JSON_MAP { { "constructor",
+        [](const FlexComposedElement& inspector) { return inspector.GetConstructor(); } } };
 
 }
 
 void FlexComposedElement::Dump()
 {
     InspectorComposedElement::Dump();
-    DumpLog::GetInstance().AddDesc(
-        std::string("direction: ").append(GetFlexDirection()));
-    DumpLog::GetInstance().AddDesc(
-        std::string("wrap: ").append(GetWrap()));
-    DumpLog::GetInstance().AddDesc(
-        std::string("justifyContent: ").append(GetJustifyContent()));
-    DumpLog::GetInstance().AddDesc(
-        std::string("alignItems: ").append(GetAlignItems()));
-    DumpLog::GetInstance().AddDesc(
-        std::string("alignContent: ").append(GetAlignContent()));
+    DumpLog::GetInstance().AddDesc(std::string("direction: ").append(GetFlexDirection()));
+    DumpLog::GetInstance().AddDesc(std::string("wrap: ").append(GetWrap()));
+    DumpLog::GetInstance().AddDesc(std::string("justifyContent: ").append(GetJustifyContent()));
+    DumpLog::GetInstance().AddDesc(std::string("alignItems: ").append(GetAlignItems()));
+    DumpLog::GetInstance().AddDesc(std::string("alignContent: ").append(GetAlignContent()));
 }
 
 std::unique_ptr<JsonValue> FlexComposedElement::ToJsonObject() const

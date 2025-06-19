@@ -40,9 +40,9 @@ public:
      *
      * @param key Indicates the key of the preferences. It cannot be empty.
      */
-    virtual void OnChange(const std::string &key) = 0;
+    virtual void OnChange(const std::string& key) = 0;
 
-    virtual void OnChange(const std::map<std::string, NativePreferences::PreferencesValue> &records) {};
+    virtual void OnChange(const std::map<std::string, NativePreferences::PreferencesValue>& records) {};
 };
 } // End of namespace NativePreferences
 } // End of namespace OHOS

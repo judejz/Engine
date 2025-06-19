@@ -22,7 +22,7 @@ using namespace OHOS::Media;
 namespace {
 const std::string DUMP_PARAM = "w";
 const std::string DUMP_FILE_NAME = "DumpBufferTest.es";
-}
+} // namespace
 
 namespace OHOS {
 namespace Media {
@@ -51,5 +51,5 @@ HWTEST_F(FileSystemUnitTest, CreateFiles, TestSize.Level1)
     fileSystem->RemoveFilesInDir("/data/test/makedir");
     EXPECT_TRUE(fileSystem->IsExists("/data/test/makedir"));
 }
-}
-}
+} // namespace Media
+} // namespace OHOS

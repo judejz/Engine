@@ -46,7 +46,7 @@ public:
     };
 
     virtual ~IEngineFactory() = default;
-    virtual int32_t Score(Scene scene, const int32_t& appUid, const std::string &uri = "")
+    virtual int32_t Score(Scene scene, const int32_t& appUid, const std::string& uri = "")
     {
         (void)scene;
         (void)appUid;
@@ -65,8 +65,8 @@ public:
 #endif
 
 #ifdef SUPPORT_RECORDER
-    virtual std::unique_ptr<IRecorderEngine> CreateRecorderEngine(int32_t appUid, int32_t appPid, uint32_t appTokenId,
-        uint64_t appFullTokenId)
+    virtual std::unique_ptr<IRecorderEngine> CreateRecorderEngine(
+        int32_t appUid, int32_t appPid, uint32_t appTokenId, uint64_t appFullTokenId)
     {
         (void)appUid;
         (void)appPid;
@@ -84,8 +84,8 @@ public:
 #endif
 
 #ifdef SUPPORT_TRANSCODER
-    virtual std::unique_ptr<ITransCoderEngine> CreateTransCoderEngine(int32_t appUid, int32_t appPid,
-        uint32_t appTokenId, uint64_t appFullTokenId)
+    virtual std::unique_ptr<ITransCoderEngine> CreateTransCoderEngine(
+        int32_t appUid, int32_t appPid, uint32_t appTokenId, uint64_t appFullTokenId)
     {
         (void)appUid;
         (void)appPid;

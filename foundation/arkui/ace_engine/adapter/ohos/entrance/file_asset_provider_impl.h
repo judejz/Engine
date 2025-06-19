@@ -30,6 +30,7 @@
 namespace OHOS::Ace {
 class ACE_EXPORT FileAssetProviderImpl : public AssetProviderImpl {
     DECLARE_ACE_TYPE(FileAssetProviderImpl, AssetProviderImpl);
+
 public:
     FileAssetProviderImpl() = default;
     ~FileAssetProviderImpl() override = default;

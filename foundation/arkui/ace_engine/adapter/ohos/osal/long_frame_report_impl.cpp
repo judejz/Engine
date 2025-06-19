@@ -22,20 +22,19 @@
 
 namespace OHOS::Ace {
 namespace {
-    constexpr int32_t LONG_FRAME_EVENT_DELAY = 10000;
+constexpr int32_t LONG_FRAME_EVENT_DELAY = 10000;
 }
 
 void LongFrameReportImpl::SubmitEvent()
 {
-    ffrtTask = ffrt::submit_h([] {
-        ResSchedReport::GetInstance().ResSchedDataReport("long_frame_start");
-    }, {}, {}, ffrt::task_attr().delay(LONG_FRAME_EVENT_DELAY));
+    ffrtTask = ffrt::submit_h([] { ResSchedReport::GetInstance().ResSchedDataReport("long_frame_start"); }, {}, {},
+        ffrt::task_attr().delay(LONG_FRAME_EVENT_DELAY));
 }
 
 void LongFrameReportImpl::CancelEvent()
 {
     if (ffrt::skip(ffrtTask)) {
-        ffrt::wait({ffrtTask});
+        ffrt::wait({ ffrtTask });
         ResSchedReport::GetInstance().ResSchedDataReport("long_frame_end");
     }
 }

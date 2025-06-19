@@ -34,17 +34,17 @@
 
 namespace OHOS {
 namespace Media {
-ssize_t FileWrapper::FWrite(const void *src, size_t size, ssize_t nmemb, FILE *file)
+ssize_t FileWrapper::FWrite(const void* src, size_t size, ssize_t nmemb, FILE* file)
 {
     return ::fwrite(src, size, nmemb, file);
 }
 
-ssize_t FileWrapper::FRead(void *destv, size_t size, ssize_t nmemb, FILE *file)
+ssize_t FileWrapper::FRead(void* destv, size_t size, ssize_t nmemb, FILE* file)
 {
     return ::fread(destv, size, nmemb, file);
 }
 
-FileMetadataStream::FileMetadataStream(const std::string &filePath)
+FileMetadataStream::FileMetadataStream(const std::string& filePath)
 {
     initPath_ = INIT_FROM_PATH;
     Initialize(filePath);
@@ -56,7 +56,7 @@ FileMetadataStream::FileMetadataStream(int fileDescriptor)
     Initialize("", fileDescriptor);
 }
 
-FileMetadataStream::FileMetadataStream(const std::string &filePath, std::unique_ptr<FileWrapper> fileWrapper)
+FileMetadataStream::FileMetadataStream(const std::string& filePath, std::unique_ptr<FileWrapper> fileWrapper)
     : fp_(nullptr), fileWrapper_(std::move(fileWrapper))
 {
     initPath_ = INIT_FROM_PATH;
@@ -68,7 +68,7 @@ FileMetadataStream::~FileMetadataStream()
     Close();
 }
 
-void FileMetadataStream::Initialize(const std::string &filePath, int fileDescriptor)
+void FileMetadataStream::Initialize(const std::string& filePath, int fileDescriptor)
 {
     this->fp_ = nullptr;
     this->filePath_ = filePath;
@@ -80,24 +80,24 @@ void FileMetadataStream::Initialize(const std::string &filePath, int fileDescrip
 }
 
 // Error handling function
-void HandleFileError(const std::string &operation, const std::string &filePath, int fileDescriptor, ssize_t result,
-    ssize_t expectedSize)
+void HandleFileError(
+    const std::string& operation, const std::string& filePath, int fileDescriptor, ssize_t result, ssize_t expectedSize)
 {
     std::string buf(METADATA_STREAM_ERROR_BUFFER_SIZE, '\0');
     strerror_r(errno, &buf[0], buf.size());
 
     if (fileDescriptor != -1) { // If the operation is through a file descriptor
         IMAGE_LOGE("%{public}s file failed: %{public}d, reason: "
-            "%{public}s. result is %{public}zd, expected size is %{public}zd",
+                   "%{public}s. result is %{public}zd, expected size is %{public}zd",
             operation.c_str(), fileDescriptor, buf.c_str(), result, expectedSize);
     } else { // If the operation is through a file path
         IMAGE_LOGE("%{public}s file failed: %{public}s, reason: "
-            "%{public}s. result is %{public}zd, expected size is %{public}zd",
+                   "%{public}s. result is %{public}zd, expected size is %{public}zd",
             operation.c_str(), filePath.c_str(), buf.c_str(), result, expectedSize);
     }
 }
 
-ssize_t FileMetadataStream::Write(byte *data, ssize_t size)
+ssize_t FileMetadataStream::Write(byte* data, ssize_t size)
 {
     if (fp_ == nullptr) {
         HandleFileError("Write", filePath_, -1, -1, size);
@@ -113,7 +113,7 @@ ssize_t FileMetadataStream::Write(byte *data, ssize_t size)
     return result;
 }
 
-ssize_t FileMetadataStream::Read(byte *buf, ssize_t size)
+ssize_t FileMetadataStream::Read(byte* buf, ssize_t size)
 {
     if (fp_ == nullptr) {
         HandleFileError("Read", filePath_, -1, -1, size);
@@ -187,8 +187,8 @@ long FileMetadataStream::Tell()
         } else if (initPath_ == INIT_FROM_PATH) {
             IMAGE_LOGE("Tell file failed: %{public}s, reason: %{public}s", filePath_.c_str(), "fp is nullptr");
         } else if (initPath_ == INIT_FROM_UNKNOWN) {
-            IMAGE_LOGE("Tell file failed: %{public}s, reason: %{public}s", "initPath is INIT_FROM_UNKNOWN",
-                "fp is nullptr");
+            IMAGE_LOGE(
+                "Tell file failed: %{public}s, reason: %{public}s", "initPath is INIT_FROM_UNKNOWN", "fp is nullptr");
         }
         IMAGE_LOGE("Tell file failed: %{public}s, reason: %{public}s", filePath_.c_str(), "fp is nullptr");
         return -1;
@@ -253,7 +253,7 @@ void FileMetadataStream::Close()
     initPath_ = INIT_FROM_UNKNOWN;
 }
 
-bool FileMetadataStream::OpenFromFD(const char *modeStr)
+bool FileMetadataStream::OpenFromFD(const char* modeStr)
 {
     if (dupFD_ == -1) {
         HandleFileError("Open file", filePath_, -1, -1, -1);
@@ -271,7 +271,7 @@ bool FileMetadataStream::OpenFromFD(const char *modeStr)
     return true;
 }
 
-bool FileMetadataStream::OpenFromPath(const char *modeStr)
+bool FileMetadataStream::OpenFromPath(const char* modeStr)
 {
     IMAGE_LOGD("Open file: %{public}s, modeStr: %{public}s", filePath_.c_str(), modeStr);
     fp_ = fopen(filePath_.c_str(), modeStr);
@@ -287,11 +287,11 @@ bool FileMetadataStream::Open(OpenMode mode)
 {
     if (initPath_ == INIT_FROM_UNKNOWN) {
         IMAGE_LOGE("initPath is INIT_FROM_UNKNOWN. It seems that the file has "
-            "been closed before.");
+                   "been closed before.");
         return false;
     }
 
-    const char *modeStr;
+    const char* modeStr;
     switch (mode) {
         case OpenMode::Read:
             modeStr = "r";
@@ -320,12 +320,12 @@ bool FileMetadataStream::Open(OpenMode mode)
     return true;
 }
 
-byte *FileMetadataStream::GetAddr(bool isWriteable)
+byte* FileMetadataStream::GetAddr(bool isWriteable)
 {
     // If there is already a memory map, return it directly
     if (mappedMemory_ != nullptr) {
         IMAGE_LOGE("mmap: There is already a memory mapping, return it directly");
-        return (byte *)mappedMemory_;
+        return (byte*)mappedMemory_;
     }
 
     // If the file is not open, open it first
@@ -342,15 +342,15 @@ byte *FileMetadataStream::GetAddr(bool isWriteable)
     if (fileSize <= 0) {
         mappedMemory_ = nullptr;
     } else {
-        mappedMemory_ = ::mmap(nullptr, static_cast<size_t>(fileSize), isWriteable ?
-            (PROT_READ | PROT_WRITE) : PROT_READ, MAP_SHARED, fileDescriptor, 0);
-        if (mappedMemory_ == static_cast<void *>(MAP_FAILED)) {
+        mappedMemory_ = ::mmap(nullptr, static_cast<size_t>(fileSize),
+            isWriteable ? (PROT_READ | PROT_WRITE) : PROT_READ, MAP_SHARED, fileDescriptor, 0);
+        if (mappedMemory_ == static_cast<void*>(MAP_FAILED)) {
             HandleFileError("Create memory mapping", filePath_, fileDescriptor, -1, -1);
             mappedMemory_ = nullptr;
         }
     }
     IMAGE_LOGD("mmap: Memory mapping created: %{public}s, size: %{public}zu", filePath_.c_str(), GetSize());
-    return (byte *)mappedMemory_;
+    return (byte*)mappedMemory_;
 }
 
 bool FileMetadataStream::ReleaseAddr()
@@ -391,7 +391,7 @@ bool FileMetadataStream::Flush()
     return true;
 }
 
-bool FileMetadataStream::TruncateFile(size_t totalBytesWritten, MetadataStream &src, ssize_t src_cur)
+bool FileMetadataStream::TruncateFile(size_t totalBytesWritten, MetadataStream& src, ssize_t src_cur)
 {
     int fileDescriptor = fileno(fp_);
     if (ftruncate(fileDescriptor, totalBytesWritten) == -1) {
@@ -402,13 +402,13 @@ bool FileMetadataStream::TruncateFile(size_t totalBytesWritten, MetadataStream &
     return true;
 }
 
-bool FileMetadataStream::CopyDataFromSource(MetadataStream &src, ssize_t &totalBytesWritten)
+bool FileMetadataStream::CopyDataFromSource(MetadataStream& src, ssize_t& totalBytesWritten)
 {
     ssize_t buffer_size = std::min((ssize_t)METADATA_STREAM_COPY_FROM_BUFFER_SIZE, src.GetSize());
     if (buffer_size > METADATA_STREAM_COPY_FROM_BUFFER_SIZE) {
         return false;
     }
-    byte *tempBuffer = new (std::nothrow) byte[buffer_size];
+    byte* tempBuffer = new (std::nothrow) byte[buffer_size];
     if (tempBuffer == nullptr) {
         // Handle memory allocation failure
         HandleFileError("Memory allocation", filePath_, -1, -1, buffer_size);
@@ -423,8 +423,8 @@ bool FileMetadataStream::CopyDataFromSource(MetadataStream &src, ssize_t &totalB
     return result;
 }
 
-bool FileMetadataStream::ReadFromSourceAndWriteToFile(MetadataStream &src, byte *tempBuffer, ssize_t buffer_size,
-    ssize_t &totalBytesWritten)
+bool FileMetadataStream::ReadFromSourceAndWriteToFile(
+    MetadataStream& src, byte* tempBuffer, ssize_t buffer_size, ssize_t& totalBytesWritten)
 {
     while (!src.IsEof()) {
         ssize_t bytesRead = src.Read(tempBuffer, buffer_size);
@@ -445,7 +445,7 @@ bool FileMetadataStream::ReadFromSourceAndWriteToFile(MetadataStream &src, byte 
     return true;
 }
 
-bool FileMetadataStream::CopyFrom(MetadataStream &src)
+bool FileMetadataStream::CopyFrom(MetadataStream& src)
 {
     ssize_t oldSize = GetSize();
     if (!src.IsOpen()) {

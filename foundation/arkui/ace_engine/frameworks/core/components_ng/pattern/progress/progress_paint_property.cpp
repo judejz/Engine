@@ -43,10 +43,10 @@ void ProgressPaintProperty::ToJsonValue(std::unique_ptr<JsonValue>& json, const 
     json->PutExtAttr("total", std::to_string(GetMaxValue().value_or(PROGRSS_MAX_VALUE)).c_str(), filter);
     json->PutExtAttr("value", std::to_string(GetValue().value_or(0.f)).c_str(), filter);
     json->PutExtAttr("isSensitive", std::to_string(GetIsSensitive().value_or(false)).c_str(), filter);
-    json->PutExtAttr("scaleCount",
-        std::to_string(GetScaleCount().value_or(progressTheme->GetScaleNumber())).c_str(), filter);
-    json->PutExtAttr("scaleWidth",
-        (GetScaleWidth().value_or(progressTheme->GetScaleWidth()).ToString()).c_str(), filter);
+    json->PutExtAttr(
+        "scaleCount", std::to_string(GetScaleCount().value_or(progressTheme->GetScaleNumber())).c_str(), filter);
+    json->PutExtAttr(
+        "scaleWidth", (GetScaleWidth().value_or(progressTheme->GetScaleWidth()).ToString()).c_str(), filter);
     Color defaultBackgroundColor = progressTheme->GetTrackBgColor();
     Color defaultColor = progressTheme->GetTrackSelectedColor();
     ProgressType progressType = GetProgressType().value_or(ProgressType::LINEAR);
@@ -57,8 +57,8 @@ void ProgressPaintProperty::ToJsonValue(std::unique_ptr<JsonValue>& json, const 
         defaultBackgroundColor = progressTheme->GetRingProgressBgColor();
     }
     json->PutExtAttr("color", (GetColor().value_or(defaultColor)).ColorToString().c_str(), filter);
-    json->PutExtAttr("backgroundColor",
-        (GetBackgroundColor().value_or(defaultBackgroundColor)).ColorToString().c_str(), filter);
+    json->PutExtAttr(
+        "backgroundColor", (GetBackgroundColor().value_or(defaultBackgroundColor)).ColorToString().c_str(), filter);
     json->PutExtAttr("capsuleBorderColor",
         (GetBorderColor().value_or(progressTheme->GetBorderColor())).ColorToString().c_str(), filter);
     ToJsonValueForCapsule(json, filter);

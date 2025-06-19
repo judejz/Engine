@@ -23,7 +23,7 @@ class MoonProgressModifier : public OverlayModifier {
 public:
     MoonProgressModifier(const WeakPtr<FrameNode>& maskNode);
     ~MoonProgressModifier() override = default;
-    
+
     void onDraw(DrawingContext& context) override;
 
     void SetMaskColor(LinearColor color);

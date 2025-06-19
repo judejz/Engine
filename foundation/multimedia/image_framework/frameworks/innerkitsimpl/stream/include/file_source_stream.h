@@ -26,37 +26,36 @@ namespace OHOS {
 namespace Media {
 class FileSourceStream : public SourceStream {
 public:
-    static std::unique_ptr<FileSourceStream> CreateSourceStream(const std::string &pathName);
+    static std::unique_ptr<FileSourceStream> CreateSourceStream(const std::string& pathName);
     static std::unique_ptr<FileSourceStream> CreateSourceStream(const int fd);
-    static std::unique_ptr<FileSourceStream> CreateSourceStream(
-        const int fd, int32_t offset, int32_t size);
-    FileSourceStream(std::FILE *file, size_t size, size_t offset, size_t original);
+    static std::unique_ptr<FileSourceStream> CreateSourceStream(const int fd, int32_t offset, int32_t size);
+    FileSourceStream(std::FILE* file, size_t size, size_t offset, size_t original);
     ~FileSourceStream() override;
 
-    bool Read(uint32_t desiredSize, ImagePlugin::DataStreamBuffer &outData) override;
-    bool Read(uint32_t desiredSize, uint8_t *outBuffer, uint32_t bufferSize, uint32_t &readSize) override;
-    bool Peek(uint32_t desiredSize, ImagePlugin::DataStreamBuffer &outData) override;
-    bool Peek(uint32_t desiredSize, uint8_t *outBuffer, uint32_t bufferSize, uint32_t &readSize) override;
+    bool Read(uint32_t desiredSize, ImagePlugin::DataStreamBuffer& outData) override;
+    bool Read(uint32_t desiredSize, uint8_t* outBuffer, uint32_t bufferSize, uint32_t& readSize) override;
+    bool Peek(uint32_t desiredSize, ImagePlugin::DataStreamBuffer& outData) override;
+    bool Peek(uint32_t desiredSize, uint8_t* outBuffer, uint32_t bufferSize, uint32_t& readSize) override;
     uint32_t Tell() override;
     bool Seek(uint32_t position) override;
     size_t GetStreamSize() override;
-    uint8_t *GetDataPtr() override;
-    uint8_t *GetDataPtr(bool populate) override;
+    uint8_t* GetDataPtr() override;
+    uint8_t* GetDataPtr(bool populate) override;
     uint32_t GetStreamType() override;
     ImagePlugin::OutputDataStream* ToOutputDataStream() override;
     int GetMMapFd();
 
 private:
     DISALLOW_COPY_AND_MOVE(FileSourceStream);
-    bool GetData(uint32_t desiredSize, uint8_t *outBuffer, uint32_t bufferSize, uint32_t &readSize);
-    bool GetData(uint32_t desiredSize, ImagePlugin::DataStreamBuffer &outData);
+    bool GetData(uint32_t desiredSize, uint8_t* outBuffer, uint32_t bufferSize, uint32_t& readSize);
+    bool GetData(uint32_t desiredSize, ImagePlugin::DataStreamBuffer& outData);
     void ResetReadBuffer();
-    std::FILE *filePtr_ = nullptr;
+    std::FILE* filePtr_ = nullptr;
     size_t fileSize_ = 0;
     size_t fileOffset_ = 0;
     size_t fileOriginalOffset_ = 0;
-    uint8_t *readBuffer_ = nullptr;
-    uint8_t *fileData_ = nullptr;
+    uint8_t* readBuffer_ = nullptr;
+    uint8_t* fileData_ = nullptr;
     int mmapFd_ = -1;
     bool mmapFdPassedOn_ = false;
 };

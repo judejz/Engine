@@ -61,22 +61,21 @@ constexpr int32_t DELAY_TIME_INDEX2 = 2;
 constexpr int32_t DELAY_TIME_SHIFT = 8;
 } // namespace
 
-GifDecoder::GifDecoder()
-{}
+GifDecoder::GifDecoder() {}
 
 GifDecoder::~GifDecoder()
 {
     Reset();
 }
 
-void GifDecoder::SetSource(InputDataStream &sourceStream)
+void GifDecoder::SetSource(InputDataStream& sourceStream)
 {
     Reset();
     inputStreamPtr_ = &sourceStream;
 }
 
 // need decode all frame to get total number.
-uint32_t GifDecoder::GetTopLevelImageNum(uint32_t &num)
+uint32_t GifDecoder::GetTopLevelImageNum(uint32_t& num)
 {
     if (inputStreamPtr_ == nullptr) {
         IMAGE_LOGE("[GetTopLevelImageNum]set source need firstly");
@@ -107,7 +106,7 @@ uint32_t GifDecoder::GetTopLevelImageNum(uint32_t &num)
 }
 
 // return background size but not specific frame size, cause of frame drawing on background.
-uint32_t GifDecoder::GetImageSize(uint32_t index, Size &size)
+uint32_t GifDecoder::GetImageSize(uint32_t index, Size& size)
 {
     uint32_t errorCode = CheckIndex(index);
     if (errorCode != SUCCESS) {
@@ -125,7 +124,7 @@ uint32_t GifDecoder::GetImageSize(uint32_t index, Size &size)
     return SUCCESS;
 }
 
-uint32_t GifDecoder::SetDecodeOptions(uint32_t index, const PixelDecodeOptions &opts, PlImageInfo &info)
+uint32_t GifDecoder::SetDecodeOptions(uint32_t index, const PixelDecodeOptions& opts, PlImageInfo& info)
 {
     uint32_t errorCode = GetImageSize(index, info.size);
     if (errorCode != SUCCESS) {
@@ -138,7 +137,7 @@ uint32_t GifDecoder::SetDecodeOptions(uint32_t index, const PixelDecodeOptions &
     return SUCCESS;
 }
 
-uint32_t GifDecoder::Decode(uint32_t index, DecodeContext &context)
+uint32_t GifDecoder::Decode(uint32_t index, DecodeContext& context)
 {
     ImageTrace imageTrace("GifDecoder::Decode, index:%u", index);
 #if defined(ANDROID_PLATFORM) || defined(IOS_PLATFORM)
@@ -166,7 +165,7 @@ uint32_t GifDecoder::Decode(uint32_t index, DecodeContext &context)
         isOverlapped = false;
     }
     IMAGE_LOGD("[Decode]start frame: %{public}u, last frame: %{public}u,"
-        "last pixelMapIndex: %{public}d, isOverlapped: %{public}d",
+               "last pixelMapIndex: %{public}d, isOverlapped: %{public}d",
         startIndex, endIndex, lastPixelMapIndex_, isOverlapped);
 
     if (!isOverlapped) {
@@ -184,7 +183,7 @@ uint32_t GifDecoder::Decode(uint32_t index, DecodeContext &context)
     return SUCCESS;
 }
 
-uint32_t GifDecoder::PromoteIncrementalDecode(uint32_t index, ProgDecodeContext &context)
+uint32_t GifDecoder::PromoteIncrementalDecode(uint32_t index, ProgDecodeContext& context)
 {
     uint32_t errorCode = Decode(index, context.decodeContext);
     // get promote decode progress, in percentage: 0~100.
@@ -198,7 +197,7 @@ void GifDecoder::Reset()
         DGifCloseFile(gifPtr_, nullptr);
         gifPtr_ = nullptr;
     }
-    FreeLocalPixelMapBuffer();  // free local pixelmap buffer
+    FreeLocalPixelMapBuffer(); // free local pixelmap buffer
     inputStreamPtr_ = nullptr;
     isLoadAllFrame_ = false;
     lastPixelMapIndex_ = -1;
@@ -227,14 +226,14 @@ uint32_t GifDecoder::CreateGifFileTypeIfNotExist()
     return SUCCESS;
 }
 
-int32_t GifDecoder::InputStreamReader(GifFileType *gif, GifByteType *bytes, int32_t size)
+int32_t GifDecoder::InputStreamReader(GifFileType* gif, GifByteType* bytes, int32_t size)
 {
     uint32_t dataSize = 0;
     if (gif == nullptr) {
         IMAGE_LOGE("[InputStreamReader]GifFileType pointer is null");
         return dataSize;
     }
-    InputDataStream *inputStream = static_cast<InputDataStream *>(gif->UserData);
+    InputDataStream* inputStream = static_cast<InputDataStream*>(gif->UserData);
     if (inputStream == nullptr) {
         IMAGE_LOGE("[InputStreamReader]set source need firstly");
         return dataSize;
@@ -281,7 +280,7 @@ uint32_t GifDecoder::CheckIndex(uint32_t index)
 uint32_t GifDecoder::OverlapFrame(uint32_t startIndex, uint32_t endIndex)
 {
     for (uint32_t frameIndex = startIndex; frameIndex <= endIndex; frameIndex++) {
-        const SavedImage *savedImage = gifPtr_->SavedImages + frameIndex;
+        const SavedImage* savedImage = gifPtr_->SavedImages + frameIndex;
         if (savedImage == nullptr) {
             IMAGE_LOGE("[OverlapFrame]image frame %{public}u data is invalid", frameIndex);
             return ERR_IMAGE_DECODE_ABNORMAL;
@@ -291,7 +290,8 @@ uint32_t GifDecoder::OverlapFrame(uint32_t startIndex, uint32_t endIndex)
         int32_t disposalMode = DISPOSAL_UNSPECIFIED;
         GetTransparentAndDisposal(frameIndex, transColor, disposalMode);
         IMAGE_LOGD("[OverlapFrame]frameIndex = %{public}u, transColor = %{public}d, "
-            "disposalMode = %{public}d", frameIndex, transColor, disposalMode);
+                   "disposalMode = %{public}d",
+            frameIndex, transColor, disposalMode);
 
         if (frameIndex == 0 && AllocateLocalPixelMapBuffer() != SUCCESS) {
             IMAGE_LOGE("[OverlapFrame]first frame allocate local pixelmap buffer failed");
@@ -307,8 +307,7 @@ uint32_t GifDecoder::OverlapFrame(uint32_t startIndex, uint32_t endIndex)
             IMAGE_LOGE("[OverlapFrame]dispose frame %{public}d background failed", frameIndex);
             return ERR_IMAGE_DECODE_ABNORMAL;
         }
-        if (disposalMode != DISPOSE_PREVIOUS &&
-            PaddingData(savedImage, transColor) != SUCCESS) {
+        if (disposalMode != DISPOSE_PREVIOUS && PaddingData(savedImage, transColor) != SUCCESS) {
             IMAGE_LOGE("[OverlapFrame]dispose frame %{public}u data color failed", frameIndex);
             return ERR_IMAGE_DECODE_ABNORMAL;
         }
@@ -317,12 +316,12 @@ uint32_t GifDecoder::OverlapFrame(uint32_t startIndex, uint32_t endIndex)
     return SUCCESS;
 }
 
-uint32_t GifDecoder::DisposeBackground(uint32_t frameIndex, const SavedImage *curSavedImage)
+uint32_t GifDecoder::DisposeBackground(uint32_t frameIndex, const SavedImage* curSavedImage)
 {
     int32_t preTransColor = NO_TRANSPARENT_COLOR;
     int32_t preDisposalMode = DISPOSAL_UNSPECIFIED;
     GetTransparentAndDisposal(frameIndex - 1, preTransColor, preDisposalMode);
-    SavedImage *preSavedImage = gifPtr_->SavedImages + frameIndex - 1;
+    SavedImage* preSavedImage = gifPtr_->SavedImages + frameIndex - 1;
     if (preDisposalMode == DISPOSE_BACKGROUND && IsFramePreviousCoveredCurrent(preSavedImage, curSavedImage)) {
         return SUCCESS;
     }
@@ -333,14 +332,14 @@ uint32_t GifDecoder::DisposeBackground(uint32_t frameIndex, const SavedImage *cu
     return SUCCESS;
 }
 
-bool GifDecoder::IsFramePreviousCoveredCurrent(const SavedImage *preSavedImage, const SavedImage *curSavedImage)
+bool GifDecoder::IsFramePreviousCoveredCurrent(const SavedImage* preSavedImage, const SavedImage* curSavedImage)
 {
     return ((preSavedImage->ImageDesc.Left <= curSavedImage->ImageDesc.Left) &&
             (preSavedImage->ImageDesc.Left + preSavedImage->ImageDesc.Width >=
-             curSavedImage->ImageDesc.Left + curSavedImage->ImageDesc.Width) &&
+                curSavedImage->ImageDesc.Left + curSavedImage->ImageDesc.Width) &&
             (preSavedImage->ImageDesc.Top <= curSavedImage->ImageDesc.Top) &&
             (preSavedImage->ImageDesc.Top + preSavedImage->ImageDesc.Height >=
-             curSavedImage->ImageDesc.Top + curSavedImage->ImageDesc.Height));
+                curSavedImage->ImageDesc.Top + curSavedImage->ImageDesc.Height));
 }
 
 uint32_t GifDecoder::AllocateLocalPixelMapBuffer()
@@ -355,7 +354,7 @@ uint32_t GifDecoder::AllocateLocalPixelMapBuffer()
                 static_cast<unsigned long long>(pixelMapBufferSize));
             return ERR_IMAGE_TOO_LARGE;
         }
-        localPixelMapBuffer_ = reinterpret_cast<uint32_t *>(malloc(pixelMapBufferSize));
+        localPixelMapBuffer_ = reinterpret_cast<uint32_t*>(malloc(pixelMapBufferSize));
         if (localPixelMapBuffer_ == nullptr) {
             IMAGE_LOGE("[AllocateLocalPixelMapBuffer]allocate local pixelmap buffer memory error");
             return ERR_IMAGE_MALLOC_ABNORMAL;
@@ -386,7 +385,7 @@ void GifDecoder::FreeLocalPixelMapBuffer()
     }
 }
 
-uint32_t GifDecoder::PaddingBgColor(const SavedImage *savedImage)
+uint32_t GifDecoder::PaddingBgColor(const SavedImage* savedImage)
 {
     int32_t bgWidth = gifPtr_->SWidth;
     int32_t bgHeight = gifPtr_->SHeight;
@@ -402,12 +401,12 @@ uint32_t GifDecoder::PaddingBgColor(const SavedImage *savedImage)
     }
     if (frameWidth < 0 || frameHeight < 0) {
         IMAGE_LOGE("[PaddingBgColor]frameWidth || frameHeight is abnormal,"
-            "bgWidth:%{public}d, bgHeight:%{public}d, "
-            "frameTop:%{public}d, frameLeft:%{public}d",
+                   "bgWidth:%{public}d, bgHeight:%{public}d, "
+                   "frameTop:%{public}d, frameLeft:%{public}d",
             bgWidth, bgHeight, frameTop, frameLeft);
         return ERR_IMAGE_DECODE_ABNORMAL;
     }
-    uint32_t *dstPixelMapBuffer = localPixelMapBuffer_ + frameTop * bgWidth + frameLeft;
+    uint32_t* dstPixelMapBuffer = localPixelMapBuffer_ + frameTop * bgWidth + frameLeft;
     uint32_t lineBufferSize = frameWidth * sizeof(uint32_t);
     for (int32_t row = 0; row < frameHeight; row++) {
 #ifdef _WIN32
@@ -427,11 +426,11 @@ uint32_t GifDecoder::PaddingBgColor(const SavedImage *savedImage)
     return SUCCESS;
 }
 
-uint32_t GifDecoder::PaddingData(const SavedImage *savedImage, int32_t transparentColor)
+uint32_t GifDecoder::PaddingData(const SavedImage* savedImage, int32_t transparentColor)
 {
-    const ColorMapObject *colorMap = gifPtr_->SColorMap;
+    const ColorMapObject* colorMap = gifPtr_->SColorMap;
     if (savedImage->ImageDesc.ColorMap != nullptr) {
-        colorMap = savedImage->ImageDesc.ColorMap;  // local color map
+        colorMap = savedImage->ImageDesc.ColorMap; // local color map
     }
     if (colorMap == nullptr) {
         IMAGE_LOGE("[PaddingData]color map is null");
@@ -440,8 +439,8 @@ uint32_t GifDecoder::PaddingData(const SavedImage *savedImage, int32_t transpare
     int32_t colorCount = colorMap->ColorCount;
     int32_t bitsPerPixel = colorMap->BitsPerPixel;
     if ((bitsPerPixel < 0) || (colorCount != (1 << static_cast<uint32_t>(bitsPerPixel)))) {
-        IMAGE_LOGE("[PaddingData]colormap is invalid, bitsPerPixel: %{public}d, colorCount: %{public}d",
-            bitsPerPixel, colorCount);
+        IMAGE_LOGE("[PaddingData]colormap is invalid, bitsPerPixel: %{public}d, colorCount: %{public}d", bitsPerPixel,
+            colorCount);
         return ERR_IMAGE_DECODE_ABNORMAL;
     }
 
@@ -457,8 +456,8 @@ uint32_t GifDecoder::PaddingData(const SavedImage *savedImage, int32_t transpare
     if (frameTop + frameHeight > bgHeight) {
         frameHeight = bgHeight - frameTop;
     }
-    const GifByteType *srcFrame = savedImage->RasterBits;
-    uint32_t *dstPixelMapBuffer = localPixelMapBuffer_ + frameTop * bgWidth + frameLeft;
+    const GifByteType* srcFrame = savedImage->RasterBits;
+    uint32_t* dstPixelMapBuffer = localPixelMapBuffer_ + frameTop * bgWidth + frameLeft;
     for (int32_t row = 0; row < frameHeight; row++) {
         CopyLine(srcFrame, dstPixelMapBuffer, frameWidth, transparentColor, colorMap);
         srcFrame += savedImage->ImageDesc.Width;
@@ -467,18 +466,18 @@ uint32_t GifDecoder::PaddingData(const SavedImage *savedImage, int32_t transpare
     return SUCCESS;
 }
 
-void GifDecoder::CopyLine(const GifByteType *srcFrame, uint32_t *dstPixelMapBuffer, int32_t frameWidth,
-                          int32_t transparentColor, const ColorMapObject *colorMap)
+void GifDecoder::CopyLine(const GifByteType* srcFrame, uint32_t* dstPixelMapBuffer, int32_t frameWidth,
+    int32_t transparentColor, const ColorMapObject* colorMap)
 {
     for (int32_t col = 0; col < frameWidth; col++, srcFrame++, dstPixelMapBuffer++) {
         if ((*srcFrame != transparentColor) && (*srcFrame < colorMap->ColorCount)) {
-            const GifColorType &colorType = colorMap->Colors[*srcFrame];
+            const GifColorType& colorType = colorMap->Colors[*srcFrame];
             *dstPixelMapBuffer = GetPixelColor(colorType.Red, colorType.Green, colorType.Blue, NO_TRANSPARENT);
         }
     }
 }
 
-void GifDecoder::GetTransparentAndDisposal(uint32_t index, int32_t &transparentColor, int32_t &disposalMode)
+void GifDecoder::GetTransparentAndDisposal(uint32_t index, int32_t& transparentColor, int32_t& disposalMode)
 {
     GraphicsControlBlock graphicsControlBlock = GetGraphicsControlBlock(index);
     transparentColor = graphicsControlBlock.TransparentColor;
@@ -504,7 +503,7 @@ void GifDecoder::ParseBgColor()
         IMAGE_LOGW("[ParseBgColor]bgColor index %{public}d is invalid, use default bgColor", bgColorIndex);
         return;
     }
-    const ColorMapObject *bgColorMap = gifPtr_->SColorMap;
+    const ColorMapObject* bgColorMap = gifPtr_->SColorMap;
     if ((bgColorMap != nullptr) && (bgColorIndex < bgColorMap->ColorCount)) {
         const GifColorType bgColorType = bgColorMap->Colors[bgColorIndex];
         bgColor_ = GetPixelColor(bgColorType.Red, bgColorType.Green, bgColorType.Blue, NO_TRANSPARENT);
@@ -513,7 +512,7 @@ void GifDecoder::ParseBgColor()
 
 constexpr size_t SIZE_ZERO = 0;
 
-static uint32_t HeapMemoryCreate(PlImageBuffer &plBuffer)
+static uint32_t HeapMemoryCreate(PlImageBuffer& plBuffer)
 {
     IMAGE_LOGD("HeapMemoryCreate IN");
     if (plBuffer.buffer != nullptr) {
@@ -524,7 +523,7 @@ static uint32_t HeapMemoryCreate(PlImageBuffer &plBuffer)
         IMAGE_LOGE("HeapMemoryCreate Invalid value of bufferSize");
         return ERR_IMAGE_DATA_ABNORMAL;
     }
-    auto dataPtr = static_cast<uint8_t *>(malloc(plBuffer.bufferSize));
+    auto dataPtr = static_cast<uint8_t*>(malloc(plBuffer.bufferSize));
     if (dataPtr == nullptr) {
         IMAGE_LOGE("alloc buffer error");
         return ERR_IMAGE_MALLOC_ABNORMAL;
@@ -534,7 +533,7 @@ static uint32_t HeapMemoryCreate(PlImageBuffer &plBuffer)
     return SUCCESS;
 }
 
-static uint32_t HeapMemoryRelease(PlImageBuffer &plBuffer)
+static uint32_t HeapMemoryRelease(PlImageBuffer& plBuffer)
 {
     IMAGE_LOGD("HeapMemoryRelease IN");
     if (plBuffer.buffer == nullptr) {
@@ -546,7 +545,7 @@ static uint32_t HeapMemoryRelease(PlImageBuffer &plBuffer)
     return SUCCESS;
 }
 
-static uint32_t DmaMemoryCreate(PlImageBuffer &plBuffer, GifFileType *gifPtr)
+static uint32_t DmaMemoryCreate(PlImageBuffer& plBuffer, GifFileType* gifPtr)
 {
 #if defined(_WIN32) || defined(_APPLE) || defined(ANDROID_PLATFORM) || defined(IOS_PLATFORM)
     IMAGE_LOGE("Unsupport dma mem alloc");
@@ -556,7 +555,7 @@ static uint32_t DmaMemoryCreate(PlImageBuffer &plBuffer, GifFileType *gifPtr)
     BufferRequestConfig requestConfig = {
         .width = gifPtr->SWidth,
         .height = gifPtr->SHeight,
-        .strideAlignment = 0x8, // set 0x8 as default value to alloc SurfaceBufferImpl
+        .strideAlignment = 0x8,                // set 0x8 as default value to alloc SurfaceBufferImpl
         .format = GRAPHIC_PIXEL_FMT_RGBA_8888, // PixelFormat
         .usage = BUFFER_USAGE_CPU_READ | BUFFER_USAGE_CPU_WRITE | BUFFER_USAGE_MEM_DMA,
         .timeout = 0,
@@ -581,7 +580,7 @@ static uint32_t DmaMemoryCreate(PlImageBuffer &plBuffer, GifFileType *gifPtr)
 #endif
 }
 
-static uint32_t DmaMemoryRelease(PlImageBuffer &plBuffer)
+static uint32_t DmaMemoryRelease(PlImageBuffer& plBuffer)
 {
 #if defined(_WIN32) || defined(_APPLE) || defined(ANDROID_PLATFORM) || defined(IOS_PLATFORM)
     IMAGE_LOGE("Unsupport dma mem release");
@@ -611,7 +610,7 @@ static inline void ReleaseSharedMemory(int* fdPtr, uint8_t* ptr = nullptr, size_
     }
 }
 
-static uint32_t SharedMemoryCreate(PlImageBuffer &plBuffer)
+static uint32_t SharedMemoryCreate(PlImageBuffer& plBuffer)
 {
     IMAGE_LOGD("SharedMemoryCreate IN data size %{public}u", plBuffer.bufferSize);
     if (plBuffer.bufferSize == SIZE_ZERO) {
@@ -639,7 +638,7 @@ static uint32_t SharedMemoryCreate(PlImageBuffer &plBuffer)
     return SUCCESS;
 }
 
-static uint32_t SharedMemoryRelease(PlImageBuffer &plBuffer)
+static uint32_t SharedMemoryRelease(PlImageBuffer& plBuffer)
 {
     IMAGE_LOGD("SharedMemoryRelease IN");
     std::unique_ptr<int> fdPtr = std::unique_ptr<int>(static_cast<int*>(plBuffer.context));
@@ -651,17 +650,17 @@ static uint32_t SharedMemoryRelease(PlImageBuffer &plBuffer)
 }
 
 #else
-static uint32_t SharedMemoryCreate(PlImageBuffer &plBuffer)
+static uint32_t SharedMemoryCreate(PlImageBuffer& plBuffer)
 {
     return ERR_IMAGE_DATA_UNSUPPORT;
 }
-static uint32_t SharedMemoryRelease(PlImageBuffer &plBuffer)
+static uint32_t SharedMemoryRelease(PlImageBuffer& plBuffer)
 {
     return ERR_IMAGE_DATA_UNSUPPORT;
 }
 #endif
 
-static uint32_t AllocMemory(DecodeContext &context, GifFileType *gifPtr)
+static uint32_t AllocMemory(DecodeContext& context, GifFileType* gifPtr)
 {
     if (context.pixelsBuffer.buffer != nullptr) {
         IMAGE_LOGD("AllocMemory has created");
@@ -679,7 +678,7 @@ static uint32_t AllocMemory(DecodeContext &context, GifFileType *gifPtr)
     return SharedMemoryCreate(context.pixelsBuffer);
 }
 
-static uint32_t FreeMemory(DecodeContext &context)
+static uint32_t FreeMemory(DecodeContext& context)
 {
     if (context.pixelsBuffer.buffer == nullptr) {
         IMAGE_LOGD("FreeMemory has freed");
@@ -696,7 +695,7 @@ static uint32_t FreeMemory(DecodeContext &context)
     return ERR_IMAGE_DATA_UNSUPPORT;
 }
 
-uint32_t GifDecoder::RedirectOutputBuffer(DecodeContext &context)
+uint32_t GifDecoder::RedirectOutputBuffer(DecodeContext& context)
 {
     if (localPixelMapBuffer_ == nullptr) {
         IMAGE_LOGE("[RedirectOutputBuffer]local pixelmap buffer is null, redirect failed");
@@ -713,8 +712,8 @@ uint32_t GifDecoder::RedirectOutputBuffer(DecodeContext &context)
             return (allocRes != SUCCESS) ? allocRes : ERR_IMAGE_DATA_ABNORMAL;
         }
     }
-    if (memcpy_s(context.pixelsBuffer.buffer, context.pixelsBuffer.bufferSize,
-        localPixelMapBuffer_, imageBufferSize) != 0) {
+    if (memcpy_s(context.pixelsBuffer.buffer, context.pixelsBuffer.bufferSize, localPixelMapBuffer_, imageBufferSize) !=
+        0) {
         IMAGE_LOGE("[RedirectOutputBuffer]memory copy size %{public}llu failed",
             static_cast<unsigned long long>(imageBufferSize));
         FreeMemory(context);
@@ -723,7 +722,7 @@ uint32_t GifDecoder::RedirectOutputBuffer(DecodeContext &context)
     return SUCCESS;
 }
 
-uint32_t GifDecoder::GetImageDelayTime(uint32_t index, int32_t &value)
+uint32_t GifDecoder::GetImageDelayTime(uint32_t index, int32_t& value)
 {
     uint32_t errorCode = CheckIndex(index);
     if (errorCode != SUCCESS) {
@@ -737,10 +736,10 @@ uint32_t GifDecoder::GetImageDelayTime(uint32_t index, int32_t &value)
     return SUCCESS;
 }
 
-uint32_t GifDecoder::GetImageLoopCount(uint32_t index, int32_t &value)
+uint32_t GifDecoder::GetImageLoopCount(uint32_t index, int32_t& value)
 {
     for (int i = 0; i < gifPtr_->SavedImages[index].ExtensionBlockCount; i++) {
-        ExtensionBlock *ep = &gifPtr_->SavedImages[index].ExtensionBlocks[i];
+        ExtensionBlock* ep = &gifPtr_->SavedImages[index].ExtensionBlocks[i];
         if (ep == nullptr) {
             continue;
         }
@@ -748,7 +747,7 @@ uint32_t GifDecoder::GetImageLoopCount(uint32_t index, int32_t &value)
             (memcmp(ep->Bytes, "NETSCAPE2.0", NETSCAPE_EXTENSION_LENGTH) == 0)) {
             ep++;
             if (ep->ByteCount >= DELAY_TIME_LENGTH) {
-                unsigned char *params = ep->Bytes;
+                unsigned char* params = ep->Bytes;
                 value = params[DELAY_TIME_INDEX1] | (params[DELAY_TIME_INDEX2] << DELAY_TIME_SHIFT);
                 return SUCCESS;
             }
@@ -757,7 +756,7 @@ uint32_t GifDecoder::GetImageLoopCount(uint32_t index, int32_t &value)
     return ERR_IMAGE_PROPERTY_NOT_EXIST;
 }
 
-uint32_t GifDecoder::GetImagePropertyInt(uint32_t index, const std::string &key, int32_t &value)
+uint32_t GifDecoder::GetImagePropertyInt(uint32_t index, const std::string& key, int32_t& value)
 {
     IMAGE_LOGD("[GetImagePropertyInt] enter gif plugin, key:%{public}s", key.c_str());
     uint32_t errorCode = CheckIndex(0);
@@ -778,7 +777,7 @@ uint32_t GifDecoder::GetImagePropertyInt(uint32_t index, const std::string &key,
     return errorCode;
 }
 
-uint32_t GifDecoder::GetImagePropertyString(uint32_t index, const std::string &key, std::string &value)
+uint32_t GifDecoder::GetImagePropertyString(uint32_t index, const std::string& key, std::string& value)
 {
     IMAGE_LOGD("[GetImagePropertyString] enter, index:%{public}u, key:%{public}s", index, key.c_str());
 
@@ -790,14 +789,15 @@ uint32_t GifDecoder::GetImagePropertyString(uint32_t index, const std::string &k
     uint32_t errorCode = GetImagePropertyInt(index, key, intValue);
     if (errorCode != SUCCESS) {
         IMAGE_LOGE("[GetImagePropertyString] errorCode:%{public}u,"
-            " index:%{public}u, key:%{public}s", errorCode, index, key.c_str());
+                   " index:%{public}u, key:%{public}s",
+            errorCode, index, key.c_str());
         return errorCode;
     }
 
     value = std::to_string(intValue);
 
-    IMAGE_LOGD("[GetImagePropertyString] leave, index:%{public}u, key:%{public}s, value:%{public}s",
-        index, key.c_str(), value.c_str());
+    IMAGE_LOGD("[GetImagePropertyString] leave, index:%{public}u, key:%{public}s, value:%{public}s", index, key.c_str(),
+        value.c_str());
     return SUCCESS;
 }
 
@@ -811,13 +811,12 @@ uint32_t GifDecoder::ParseFrameDetail()
     // If error, we don't free the memory, next time decode will retry the allocated memory.
     // The total memory free will be called DGifCloseFile.
     int32_t frameIndex = gifPtr_->ImageCount - 1;
-    SavedImage *saveImagePtr = &gifPtr_->SavedImages[frameIndex];
+    SavedImage* saveImagePtr = &gifPtr_->SavedImages[frameIndex];
     int32_t imageWidth = saveImagePtr->ImageDesc.Width;
     int32_t imageHeight = saveImagePtr->ImageDesc.Height;
     uint64_t imageSize = static_cast<uint64_t>(imageWidth * imageHeight);
     if (imageWidth <= 0 || imageHeight <= 0 || imageSize > SIZE_MAX) {
-        IMAGE_LOGE("[ParseFrameDetail]check frame size[%{public}d, %{public}d] failed", imageWidth,
-            imageHeight);
+        IMAGE_LOGE("[ParseFrameDetail]check frame size[%{public}d, %{public}d] failed", imageWidth, imageHeight);
         // if error, imageCount go back and next time DGifGetImageDesc will retry.
         gifPtr_->ImageCount--;
         return ERR_IMAGE_DECODE_ABNORMAL;
@@ -838,15 +837,15 @@ uint32_t GifDecoder::ParseFrameDetail()
     return SUCCESS;
 }
 
-uint32_t GifDecoder::SetSavedImageRasterBits(SavedImage *saveImagePtr, int32_t frameIndex, uint64_t imageSize,
-                                             int32_t imageWidth, int32_t imageHeight)
+uint32_t GifDecoder::SetSavedImageRasterBits(
+    SavedImage* saveImagePtr, int32_t frameIndex, uint64_t imageSize, int32_t imageWidth, int32_t imageHeight)
 {
     if (saveImagePtr->RasterBits == nullptr) {
         if (imageSize == 0 || imageSize > PIXEL_MAP_MAX_RAM_SIZE) {
             IMAGE_LOGE("[SetSavedImageData]malloc frame %{public}d failed for invalid imagesize", frameIndex);
             return ERR_IMAGE_MALLOC_ABNORMAL;
         }
-        saveImagePtr->RasterBits = static_cast<GifPixelType *>(malloc(imageSize * sizeof(GifPixelType)));
+        saveImagePtr->RasterBits = static_cast<GifPixelType*>(malloc(imageSize * sizeof(GifPixelType)));
         if (saveImagePtr->RasterBits == nullptr) {
             IMAGE_LOGE("[SetSavedImageData]malloc frame %{public}d rasterBits failed", frameIndex);
             return ERR_IMAGE_MALLOC_ABNORMAL;
@@ -857,16 +856,16 @@ uint32_t GifDecoder::SetSavedImageRasterBits(SavedImage *saveImagePtr, int32_t f
         for (int32_t i = 0; i < INTERLACED_PASSES; i++) {
             for (int32_t j = INTERLACED_OFFSET[i]; j < imageHeight; j += INTERLACED_INTERVAL[i]) {
                 if (DGifGetLine(gifPtr_, saveImagePtr->RasterBits + j * imageWidth, imageWidth) == GIF_ERROR) {
-                    IMAGE_LOGE("[SetSavedImageData]interlace set frame %{public}d bits failed %{public}d",
-                        frameIndex, gifPtr_->Error);
+                    IMAGE_LOGE("[SetSavedImageData]interlace set frame %{public}d bits failed %{public}d", frameIndex,
+                        gifPtr_->Error);
                     return ERR_IMAGE_DECODE_ABNORMAL;
                 }
             }
         }
     } else {
         if (DGifGetLine(gifPtr_, saveImagePtr->RasterBits, imageSize) == GIF_ERROR) {
-            IMAGE_LOGE("[SetSavedImageData]normal set frame %{public}d bits failed %{public}d", frameIndex,
-                gifPtr_->Error);
+            IMAGE_LOGE(
+                "[SetSavedImageData]normal set frame %{public}d bits failed %{public}d", frameIndex, gifPtr_->Error);
             return ERR_IMAGE_DECODE_ABNORMAL;
         }
     }
@@ -875,7 +874,7 @@ uint32_t GifDecoder::SetSavedImageRasterBits(SavedImage *saveImagePtr, int32_t f
 
 uint32_t GifDecoder::ParseFrameExtension()
 {
-    GifByteType *extData = nullptr;
+    GifByteType* extData = nullptr;
     int32_t extFunc = 0;
     if (DGifGetExtension(gifPtr_, &extFunc, &extData) == GIF_ERROR) {
         IMAGE_LOGE("[ParseFrameExtension]get extension failed %{public}d", gifPtr_->Error);
@@ -888,7 +887,7 @@ uint32_t GifDecoder::ParseFrameExtension()
     IMAGE_LOGD("[ParseFrameExtension] get extension:0x%{public}x", extFunc);
 
     if (GifAddExtensionBlock(&gifPtr_->ExtensionBlockCount, &gifPtr_->ExtensionBlocks, extFunc,
-        extData[EXTENSION_LEN_INDEX], &extData[EXTENSION_DATA_INDEX]) == GIF_ERROR) {
+            extData[EXTENSION_LEN_INDEX], &extData[EXTENSION_DATA_INDEX]) == GIF_ERROR) {
         IMAGE_LOGE("[ParseFrameExtension]set extension to gif pointer failed");
         // GifAddExtensionBlock will allocate memory, if error, free extension ready to retry
         GifFreeExtensions(&gifPtr_->ExtensionBlockCount, &gifPtr_->ExtensionBlocks);
@@ -904,7 +903,7 @@ uint32_t GifDecoder::ParseFrameExtension()
         }
 
         if (GifAddExtensionBlock(&gifPtr_->ExtensionBlockCount, &gifPtr_->ExtensionBlocks, CONTINUE_EXT_FUNC_CODE,
-            extData[EXTENSION_LEN_INDEX], &extData[EXTENSION_DATA_INDEX]) == GIF_ERROR) {
+                extData[EXTENSION_LEN_INDEX], &extData[EXTENSION_DATA_INDEX]) == GIF_ERROR) {
             IMAGE_LOGE("[ParseFrameExtension]set next extension to gif pointer failed");
             GifFreeExtensions(&gifPtr_->ExtensionBlockCount, &gifPtr_->ExtensionBlocks);
             return ERR_IMAGE_DECODE_ABNORMAL;

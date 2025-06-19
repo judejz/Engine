@@ -47,23 +47,23 @@ public:
     ~PlayerServerTaskMgr();
 
     int32_t Init();
-    int32_t LaunchTask(const std::shared_ptr<ITaskHandler> &task, PlayerServerTaskType type,
-        const std::string &taskName, const std::shared_ptr<ITaskHandler> &cancelTask = nullptr);
-    int32_t SeekTask(const std::shared_ptr<ITaskHandler> &task, const std::shared_ptr<ITaskHandler> &cancelTask,
-        const std::string &taskName, int32_t seekMode, int32_t seekTime);
-    int32_t SpeedTask(const std::shared_ptr<ITaskHandler> &task, const std::shared_ptr<ITaskHandler> &cancelTask,
-        const std::string &taskName, int32_t speedMode);
-    int32_t SeekContinousTask(const std::shared_ptr<ITaskHandler> &task, const std::string &taskName);
+    int32_t LaunchTask(const std::shared_ptr<ITaskHandler>& task, PlayerServerTaskType type,
+        const std::string& taskName, const std::shared_ptr<ITaskHandler>& cancelTask = nullptr);
+    int32_t SeekTask(const std::shared_ptr<ITaskHandler>& task, const std::shared_ptr<ITaskHandler>& cancelTask,
+        const std::string& taskName, int32_t seekMode, int32_t seekTime);
+    int32_t SpeedTask(const std::shared_ptr<ITaskHandler>& task, const std::shared_ptr<ITaskHandler>& cancelTask,
+        const std::string& taskName, int32_t speedMode);
+    int32_t SeekContinousTask(const std::shared_ptr<ITaskHandler>& task, const std::string& taskName);
     // only take effect when it is called at the task thread.
-    int32_t MarkTaskDone(const std::string &taskName);
+    int32_t MarkTaskDone(const std::string& taskName);
     void ClearAllTask();
     int32_t Reset();
 
 private:
-    int32_t EnqueueTask(const std::shared_ptr<ITaskHandler> &task, PlayerServerTaskType type,
-        const std::string &taskName);
-    int32_t EnqueueSeekTask(const std::shared_ptr<ITaskHandler> &task, PlayerServerTaskType type,
-        const std::string &taskName, int32_t seekMode, int32_t seekTime);
+    int32_t EnqueueTask(
+        const std::shared_ptr<ITaskHandler>& task, PlayerServerTaskType type, const std::string& taskName);
+    int32_t EnqueueSeekTask(const std::shared_ptr<ITaskHandler>& task, PlayerServerTaskType type,
+        const std::string& taskName, int32_t seekMode, int32_t seekTime);
     struct TwoPhaseTaskItem {
         PlayerServerTaskType type;
         std::shared_ptr<ITaskHandler> task;
@@ -85,7 +85,7 @@ private:
     std::thread::id taskThreadId_;
     std::mutex mutex_;
 };
-}
-}
+} // namespace Media
+} // namespace OHOS
 
 #endif // PLAYER_SERVER_TASK_MGR_H

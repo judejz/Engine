@@ -87,8 +87,8 @@ private:
     bool ParsePayload(const Json::Value& payload, int& uid, int& pid, std::string& bundleName);
     std::string GetProcessNameByToken();
     void ModifyGameState(const Json::Value& payload);
-    int GetGamePid(const std::string &gameMsg) const;
-    GameStatus GetGameScene(const std::string &gameMsg) const;
+    int GetGamePid(const std::string& gameMsg) const;
+    GameStatus GetGameScene(const std::string& gameMsg) const;
     void NewForegroundAppRecord(int pid, int uiTid, bool ddlEnabled);
 
     std::mutex appInfoLock_;

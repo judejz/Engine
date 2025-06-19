@@ -39,7 +39,7 @@ sptr<AppExecFwk::BundleMgrProxy> GetBundleMgrProxy()
     return iface_cast<AppExecFwk::BundleMgrProxy>(remoteObject);
 }
 
-int32_t NetBundleImpl::GetJsonFromBundle(std::string &jsonProfile)
+int32_t NetBundleImpl::GetJsonFromBundle(std::string& jsonProfile)
 {
     sptr<AppExecFwk::BundleMgrProxy> bundleMgrProxy = GetBundleMgrProxy();
     if (bundleMgrProxy == nullptr) {
@@ -52,8 +52,8 @@ int32_t NetBundleImpl::GetJsonFromBundle(std::string &jsonProfile)
         NETMGR_LOG_E("GetSelfBundleName: bundleName get fail.");
         return NETMANAGER_ERR_INTERNAL;
     }
-    ret = bundleMgrProxy->GetJsonProfile(AppExecFwk::ProfileType::NETWORK_PROFILE,
-        bundleInfo.name, bundleInfo.entryModuleName, jsonProfile);
+    ret = bundleMgrProxy->GetJsonProfile(
+        AppExecFwk::ProfileType::NETWORK_PROFILE, bundleInfo.name, bundleInfo.entryModuleName, jsonProfile);
     if (ret != ERR_OK) {
         NETMGR_LOG_D("No network_config profile configured in bundle manager.[%{public}d]", ret);
         return NETMANAGER_SUCCESS;
@@ -61,7 +61,7 @@ int32_t NetBundleImpl::GetJsonFromBundle(std::string &jsonProfile)
     return NETMANAGER_SUCCESS;
 }
 
-bool NetBundleImpl::IsAtomicService(std::string &bundleName)
+bool NetBundleImpl::IsAtomicService(std::string& bundleName)
 {
     sptr<AppExecFwk::BundleMgrProxy> bundleMgrProxy = GetBundleMgrProxy();
     if (bundleMgrProxy == nullptr) {
@@ -116,13 +116,13 @@ std::optional<int32_t> NetBundleImpl::ObtainTargetApiVersionForSelf()
     return targetApiVersion;
 }
 
-INetBundle *GetNetBundle()
+INetBundle* GetNetBundle()
 {
     static NetBundleImpl impl;
     return &impl;
 }
 
-bool IsAtomicService(std::string &bundleName)
+bool IsAtomicService(std::string& bundleName)
 {
     NetBundleImpl impl;
     return impl.IsAtomicService(bundleName);

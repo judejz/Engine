@@ -46,16 +46,16 @@ public:
     {
         uint32_t refreshRate = 0;
         switch (modeId) {
-            case 0: // modeId 0 means 120hz
+            case 0:                // modeId 0 means 120hz
                 refreshRate = 120; // modeId 0 means 120hz
                 break;
-            case 1: // modeId 1 means 90hz
+            case 1:               // modeId 1 means 90hz
                 refreshRate = 90; // modeId 1 means 90hz
                 break;
-            case 2: // modeId 2 means 60hz
+            case 2:               // modeId 2 means 60hz
                 refreshRate = 60; // modeId 2 means 60hz
                 break;
-            case 3: // modeId 3 means 30hz
+            case 3:               // modeId 3 means 30hz
                 refreshRate = 30; // modeId 3 means 30hz
                 break;
             default:
@@ -66,17 +66,17 @@ public:
     }
 
 private:
-    static constexpr uint32_t SET_REFRESHRATE_SLEEP_US = 50000;  // wait for refreshrate change
+    static constexpr uint32_t SET_REFRESHRATE_SLEEP_US = 50000; // wait for refreshrate change
     uint32_t virtualScreenMirrorId = 1;
 };
 
 /*
-* Function: SetScreenSkipFrameInterval
-* Type: Function
-* Rank: Important(2)
-* EnvConditions: N/A
-* CaseDescription: 1. call SetScreenSkipFrameInterval with screenId 0
-*/
+ * Function: SetScreenSkipFrameInterval
+ * Type: Function
+ * Rank: Important(2)
+ * EnvConditions: N/A
+ * CaseDescription: 1. call SetScreenSkipFrameInterval with screenId 0
+ */
 HWTEST_F(RSScreenSkipFrameTest, SetScreenSkipFrameInterval001, Function | SmallTest | Level2)
 {
     ScreenId screenId = rsInterfaces->GetDefaultScreenId();
@@ -92,12 +92,12 @@ HWTEST_F(RSScreenSkipFrameTest, SetScreenSkipFrameInterval001, Function | SmallT
 }
 
 /*
-* Function: SetScreenSkipFrameInterval
-* Type: Function
-* Rank: Important(2)
-* EnvConditions: N/A
-* CaseDescription: 1. call SetScreenSkipFrameInterval with invalid screenId
-*/
+ * Function: SetScreenSkipFrameInterval
+ * Type: Function
+ * Rank: Important(2)
+ * EnvConditions: N/A
+ * CaseDescription: 1. call SetScreenSkipFrameInterval with invalid screenId
+ */
 HWTEST_F(RSScreenSkipFrameTest, SetScreenSkipFrameInterval002, Function | SmallTest | Level2)
 {
     ScreenId screenId = INVALID_SCREEN_ID;
@@ -108,12 +108,12 @@ HWTEST_F(RSScreenSkipFrameTest, SetScreenSkipFrameInterval002, Function | SmallT
 }
 
 /*
-* Function: SetScreenSkipFrameInterval
-* Type: Function
-* Rank: Important(2)
-* EnvConditions: N/A
-* CaseDescription: 1. call Set primary screen with skipFrameInterval 0
-*/
+ * Function: SetScreenSkipFrameInterval
+ * Type: Function
+ * Rank: Important(2)
+ * EnvConditions: N/A
+ * CaseDescription: 1. call Set primary screen with skipFrameInterval 0
+ */
 HWTEST_F(RSScreenSkipFrameTest, SetScreenSkipFrameInterval003, Function | SmallTest | Level2)
 {
     ScreenId screenId = rsInterfaces->GetDefaultScreenId();
@@ -125,12 +125,12 @@ HWTEST_F(RSScreenSkipFrameTest, SetScreenSkipFrameInterval003, Function | SmallT
 }
 
 /*
-* Function: SetScreenSkipFrameInterval
-* Type: Function
-* Rank: Important(2)
-* EnvConditions: N/A
-* CaseDescription: 1. call Set primary screen with skipFrameInterval 1
-*/
+ * Function: SetScreenSkipFrameInterval
+ * Type: Function
+ * Rank: Important(2)
+ * EnvConditions: N/A
+ * CaseDescription: 1. call Set primary screen with skipFrameInterval 1
+ */
 HWTEST_F(RSScreenSkipFrameTest, SetScreenSkipFrameInterval004, Function | SmallTest | Level2)
 {
     ScreenId screenId = rsInterfaces->GetDefaultScreenId();
@@ -142,12 +142,12 @@ HWTEST_F(RSScreenSkipFrameTest, SetScreenSkipFrameInterval004, Function | SmallT
 }
 
 /*
-* Function: SetScreenSkipFrameInterval
-* Type: Function
-* Rank: Important(1)
-* EnvConditions: N/A
-* CaseDescription: 1. Set primary screen with skipFrameInterval 2
-*/
+ * Function: SetScreenSkipFrameInterval
+ * Type: Function
+ * Rank: Important(1)
+ * EnvConditions: N/A
+ * CaseDescription: 1. Set primary screen with skipFrameInterval 2
+ */
 HWTEST_F(RSScreenSkipFrameTest, SetScreenSkipFrameInterval005, Function | SmallTest | Level1)
 {
     ScreenId screenId = rsInterfaces->GetDefaultScreenId();
@@ -163,12 +163,12 @@ HWTEST_F(RSScreenSkipFrameTest, SetScreenSkipFrameInterval005, Function | SmallT
 }
 
 /*
-* Function: SetScreenSkipFrameInterval
-* Type: Function
-* Rank: Important(1)
-* EnvConditions: N/A
-* CaseDescription: 1. Set primary screen with the most screen refreshrate
-*/
+ * Function: SetScreenSkipFrameInterval
+ * Type: Function
+ * Rank: Important(1)
+ * EnvConditions: N/A
+ * CaseDescription: 1. Set primary screen with the most screen refreshrate
+ */
 HWTEST_F(RSScreenSkipFrameTest, SetScreenSkipFrameInterval006, Function | SmallTest | Level1)
 {
     ScreenId screenId = rsInterfaces->GetDefaultScreenId();
@@ -185,12 +185,12 @@ HWTEST_F(RSScreenSkipFrameTest, SetScreenSkipFrameInterval006, Function | SmallT
 }
 
 /*
-* Function: SetScreenSkipFrameInterval
-* Type: Function
-* Rank: Important(1)
-* EnvConditions: N/A
-* CaseDescription: 1. Set primary screen with the most screen refreshrate pluse 1
-*/
+ * Function: SetScreenSkipFrameInterval
+ * Type: Function
+ * Rank: Important(1)
+ * EnvConditions: N/A
+ * CaseDescription: 1. Set primary screen with the most screen refreshrate pluse 1
+ */
 HWTEST_F(RSScreenSkipFrameTest, SetScreenSkipFrameInterval007, Function | SmallTest | Level1)
 {
     ScreenId screenId = rsInterfaces->GetDefaultScreenId();
@@ -207,12 +207,12 @@ HWTEST_F(RSScreenSkipFrameTest, SetScreenSkipFrameInterval007, Function | SmallT
 }
 
 /*
-* Function: SetScreenSkipFrameInterval
-* Type: Function
-* Rank: Important(1)
-* EnvConditions: N/A
-* CaseDescription: 1. Set virtual screen with skipFrameInterval 0
-*/
+ * Function: SetScreenSkipFrameInterval
+ * Type: Function
+ * Rank: Important(1)
+ * EnvConditions: N/A
+ * CaseDescription: 1. Set virtual screen with skipFrameInterval 0
+ */
 HWTEST_F(RSScreenSkipFrameTest, SetScreenSkipFrameInterval008, Function | SmallTest | Level1)
 {
     auto csurface = IConsumerSurface::Create();
@@ -234,12 +234,12 @@ HWTEST_F(RSScreenSkipFrameTest, SetScreenSkipFrameInterval008, Function | SmallT
 }
 
 /*
-* Function: SetScreenSkipFrameInterval
-* Type: Function
-* Rank: Important(1)
-* EnvConditions: N/A
-* CaseDescription: 1. Set virtual screen with skipFrameInterval 1
-*/
+ * Function: SetScreenSkipFrameInterval
+ * Type: Function
+ * Rank: Important(1)
+ * EnvConditions: N/A
+ * CaseDescription: 1. Set virtual screen with skipFrameInterval 1
+ */
 HWTEST_F(RSScreenSkipFrameTest, SetScreenSkipFrameInterval009, Function | SmallTest | Level1)
 {
     auto csurface = IConsumerSurface::Create();
@@ -261,12 +261,12 @@ HWTEST_F(RSScreenSkipFrameTest, SetScreenSkipFrameInterval009, Function | SmallT
 }
 
 /*
-* Function: SetScreenSkipFrameInterval
-* Type: Function
-* Rank: Important(1)
-* EnvConditions: N/A
-* CaseDescription: 1. Set virtual screen with skipFrameInterval 2
-*/
+ * Function: SetScreenSkipFrameInterval
+ * Type: Function
+ * Rank: Important(1)
+ * EnvConditions: N/A
+ * CaseDescription: 1. Set virtual screen with skipFrameInterval 2
+ */
 HWTEST_F(RSScreenSkipFrameTest, SetScreenSkipFrameInterval010, Function | SmallTest | Level1)
 {
     auto csurface = IConsumerSurface::Create();
@@ -292,12 +292,12 @@ HWTEST_F(RSScreenSkipFrameTest, SetScreenSkipFrameInterval010, Function | SmallT
 }
 
 /*
-* Function: SetScreenSkipFrameInterval
-* Type: Function
-* Rank: Important(1)
-* EnvConditions: N/A
-* CaseDescription: 1. Set virtual screen with the most screen refreshrate
-*/
+ * Function: SetScreenSkipFrameInterval
+ * Type: Function
+ * Rank: Important(1)
+ * EnvConditions: N/A
+ * CaseDescription: 1. Set virtual screen with the most screen refreshrate
+ */
 HWTEST_F(RSScreenSkipFrameTest, SetScreenSkipFrameInterval011, Function | SmallTest | Level1)
 {
     auto csurface = IConsumerSurface::Create();
@@ -326,12 +326,12 @@ HWTEST_F(RSScreenSkipFrameTest, SetScreenSkipFrameInterval011, Function | SmallT
 }
 
 /*
-* Function: SetScreenSkipFrameInterval
-* Type: Function
-* Rank: Important(1)
-* EnvConditions: N/A
-* CaseDescription: 1. Set virtual screen with the most screen refreshrate pluse 1
-*/
+ * Function: SetScreenSkipFrameInterval
+ * Type: Function
+ * Rank: Important(1)
+ * EnvConditions: N/A
+ * CaseDescription: 1. Set virtual screen with the most screen refreshrate pluse 1
+ */
 HWTEST_F(RSScreenSkipFrameTest, SetScreenSkipFrameInterval012, Function | SmallTest | Level1)
 {
     auto csurface = IConsumerSurface::Create();
@@ -360,12 +360,12 @@ HWTEST_F(RSScreenSkipFrameTest, SetScreenSkipFrameInterval012, Function | SmallT
 }
 
 /*
-* Function: SetScreenSkipFrameInterval
-* Type: Function
-* Rank: Important(1)
-* EnvConditions: N/A
-* CaseDescription: 1. Set virtual screen with skipFrameInterval 99999
-*/
+ * Function: SetScreenSkipFrameInterval
+ * Type: Function
+ * Rank: Important(1)
+ * EnvConditions: N/A
+ * CaseDescription: 1. Set virtual screen with skipFrameInterval 99999
+ */
 HWTEST_F(RSScreenSkipFrameTest, SetScreenSkipFrameInterval013, Function | SmallTest | Level1)
 {
     auto csurface = IConsumerSurface::Create();
@@ -391,12 +391,12 @@ HWTEST_F(RSScreenSkipFrameTest, SetScreenSkipFrameInterval013, Function | SmallT
 }
 
 /*
-* Function: SetScreenSkipFrameInterval
-* Type: Function
-* Rank: Important(1)
-* EnvConditions: N/A
-* CaseDescription: 1. Set virtual screen with skipFrameInterval 2.1
-*/
+ * Function: SetScreenSkipFrameInterval
+ * Type: Function
+ * Rank: Important(1)
+ * EnvConditions: N/A
+ * CaseDescription: 1. Set virtual screen with skipFrameInterval 2.1
+ */
 HWTEST_F(RSScreenSkipFrameTest, SetScreenSkipFrameInterval014, Function | SmallTest | Level1)
 {
     auto csurface = IConsumerSurface::Create();
@@ -422,12 +422,12 @@ HWTEST_F(RSScreenSkipFrameTest, SetScreenSkipFrameInterval014, Function | SmallT
 }
 
 /*
-* Function: SetScreenSkipFrameInterval
-* Type: Function
-* Rank: Important(1)
-* EnvConditions: N/A
-* CaseDescription: 1. Set virtual screen and primary screen with skipFrameInterval 2
-*/
+ * Function: SetScreenSkipFrameInterval
+ * Type: Function
+ * Rank: Important(1)
+ * EnvConditions: N/A
+ * CaseDescription: 1. Set virtual screen and primary screen with skipFrameInterval 2
+ */
 HWTEST_F(RSScreenSkipFrameTest, SetScreenSkipFrameInterval015, Function | SmallTest | Level1)
 {
     auto csurface = IConsumerSurface::Create();

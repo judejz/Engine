@@ -607,7 +607,7 @@ bool RSMarshallingHelper::Unmarshalling(Parcel& parcel, std::shared_ptr<RectT<fl
     return {};
 }
 
-//RRect
+// RRect
 bool RSMarshallingHelper::Marshalling(Parcel& parcel, const RRectT<float>& val)
 {
     return {};
@@ -660,14 +660,14 @@ MARSHALLING_AND_UNMARSHALLING(DrawCmdList)
 #endif
 #undef MARSHALLING_AND_UNMARSHALLING
 
-#define MARSHALLING_AND_UNMARSHALLING(TEMPLATE)                                                    \
-    bool RSMarshallingHelper::Marshalling(Parcel& parcel, const std::shared_ptr<TEMPLATE>& val)    \
-    {                                                                                              \
-        return {};                                                                                 \
-    }                                                                                              \
-    bool RSMarshallingHelper::Unmarshalling(Parcel& parcel, std::shared_ptr<TEMPLATE>& val)        \
-    {                                                                                              \
-        return {};                                                                                 \
+#define MARSHALLING_AND_UNMARSHALLING(TEMPLATE)                                                 \
+    bool RSMarshallingHelper::Marshalling(Parcel& parcel, const std::shared_ptr<TEMPLATE>& val) \
+    {                                                                                           \
+        return {};                                                                              \
+    }                                                                                           \
+    bool RSMarshallingHelper::Unmarshalling(Parcel& parcel, std::shared_ptr<TEMPLATE>& val)     \
+    {                                                                                           \
+        return {};                                                                              \
     }
 
 MARSHALLING_AND_UNMARSHALLING(RSRenderCurveAnimation)
@@ -799,16 +799,16 @@ BATCH_EXPLICIT_INSTANTIATION(RSRenderProperty)
     template bool RSMarshallingHelper::Marshalling(Parcel& parcel, const std::shared_ptr<TEMPLATE<TYPE>>& val); \
     template bool RSMarshallingHelper::Unmarshalling(Parcel& parcel, std::shared_ptr<TEMPLATE<TYPE>>& val);
 
-#define BATCH_EXPLICIT_INSTANTIATION(TEMPLATE)                            \
-    EXPLICIT_INSTANTIATION(TEMPLATE, float)                               \
-    EXPLICIT_INSTANTIATION(TEMPLATE, int)                                 \
-    EXPLICIT_INSTANTIATION(TEMPLATE, Color)                               \
-    EXPLICIT_INSTANTIATION(TEMPLATE, Matrix3f)                            \
-    EXPLICIT_INSTANTIATION(TEMPLATE, Quaternion)                          \
-    EXPLICIT_INSTANTIATION(TEMPLATE, std::shared_ptr<RSFilter>)           \
-    EXPLICIT_INSTANTIATION(TEMPLATE, Vector2f)                            \
-    EXPLICIT_INSTANTIATION(TEMPLATE, Vector4<Color>)                      \
-    EXPLICIT_INSTANTIATION(TEMPLATE, Vector4f)                            \
+#define BATCH_EXPLICIT_INSTANTIATION(TEMPLATE)                  \
+    EXPLICIT_INSTANTIATION(TEMPLATE, float)                     \
+    EXPLICIT_INSTANTIATION(TEMPLATE, int)                       \
+    EXPLICIT_INSTANTIATION(TEMPLATE, Color)                     \
+    EXPLICIT_INSTANTIATION(TEMPLATE, Matrix3f)                  \
+    EXPLICIT_INSTANTIATION(TEMPLATE, Quaternion)                \
+    EXPLICIT_INSTANTIATION(TEMPLATE, std::shared_ptr<RSFilter>) \
+    EXPLICIT_INSTANTIATION(TEMPLATE, Vector2f)                  \
+    EXPLICIT_INSTANTIATION(TEMPLATE, Vector4<Color>)            \
+    EXPLICIT_INSTANTIATION(TEMPLATE, Vector4f)                  \
     EXPLICIT_INSTANTIATION(TEMPLATE, RRectT<float>)
 
 BATCH_EXPLICIT_INSTANTIATION(RSRenderAnimatableProperty)

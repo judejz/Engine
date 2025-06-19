@@ -30,40 +30,40 @@ public:
 class KVDBServiceClient : public IRemoteProxy<KVDBServiceProxy> {
 public:
     static std::shared_ptr<KVDBServiceClient> GetInstance();
-    Status GetStoreIds(const AppId &appId, std::vector<StoreId> &storeIds) override;
-    Status BeforeCreate(const AppId &appId, const StoreId &storeId, const Options &options) override;
-    Status AfterCreate(const AppId &appId, const StoreId &storeId, const Options &options,
-        const std::vector<uint8_t> &password) override;
-    Status Delete(const AppId &appId, const StoreId &storeId) override;
-    Status Close(const AppId &appId, const StoreId &storeId) override;
-    Status Sync(const AppId &appId, const StoreId &storeId, SyncInfo &syncInfo) override;
-    Status SyncExt(const AppId &appId, const StoreId &storeId, SyncInfo &syncInfo) override;
-    Status RegServiceNotifier(const AppId &appId, sptr<IKVDBNotifier> notifier) override;
-    Status UnregServiceNotifier(const AppId &appIdd) override;
-    Status SetSyncParam(const AppId &appId, const StoreId &storeId, const KvSyncParam &syncParam) override;
-    Status GetSyncParam(const AppId &appId, const StoreId &storeId, KvSyncParam &syncParam) override;
-    Status EnableCapability(const AppId &appId, const StoreId &storeId) override;
-    Status DisableCapability(const AppId &appId, const StoreId &storeId) override;
-    Status SetCapability(const AppId &appId, const StoreId &storeId, const std::vector<std::string> &local,
-        const std::vector<std::string> &remote) override;
-    Status AddSubscribeInfo(const AppId &appId, const StoreId &storeId, const SyncInfo &syncInfo) override;
-    Status RmvSubscribeInfo(const AppId &appId, const StoreId &storeId, const SyncInfo &syncInfo) override;
-    Status Subscribe(const AppId &appId, const StoreId &storeId, sptr<IKvStoreObserver> observer) override;
-    Status Unsubscribe(const AppId &appId, const StoreId &storeId, sptr<IKvStoreObserver> observer) override;
-    Status GetBackupPassword(const AppId &appId, const StoreId &storeId, std::vector<uint8_t> &password) override;
-    Status CloudSync(const AppId &appId, const StoreId &storeId, const SyncInfo &syncInfo) override;
-    Status NotifyDataChange(const AppId &appId, const StoreId &storeId, uint64_t delay) override;
-    Status PutSwitch(const AppId &appId, const SwitchData &data) override;
-    Status GetSwitch(const AppId &appId, const std::string &networkId, SwitchData &data) override;
-    Status SubscribeSwitchData(const AppId &appId) override;
-    Status UnsubscribeSwitchData(const AppId &appId) override;
-    Status SetConfig(const AppId &appId, const StoreId &storeId, const StoreConfig &storeConfig) override;
-    Status RemoveDeviceData(const AppId &appId, const StoreId &storeId, const std::string &device) override;
+    Status GetStoreIds(const AppId& appId, std::vector<StoreId>& storeIds) override;
+    Status BeforeCreate(const AppId& appId, const StoreId& storeId, const Options& options) override;
+    Status AfterCreate(const AppId& appId, const StoreId& storeId, const Options& options,
+        const std::vector<uint8_t>& password) override;
+    Status Delete(const AppId& appId, const StoreId& storeId) override;
+    Status Close(const AppId& appId, const StoreId& storeId) override;
+    Status Sync(const AppId& appId, const StoreId& storeId, SyncInfo& syncInfo) override;
+    Status SyncExt(const AppId& appId, const StoreId& storeId, SyncInfo& syncInfo) override;
+    Status RegServiceNotifier(const AppId& appId, sptr<IKVDBNotifier> notifier) override;
+    Status UnregServiceNotifier(const AppId& appIdd) override;
+    Status SetSyncParam(const AppId& appId, const StoreId& storeId, const KvSyncParam& syncParam) override;
+    Status GetSyncParam(const AppId& appId, const StoreId& storeId, KvSyncParam& syncParam) override;
+    Status EnableCapability(const AppId& appId, const StoreId& storeId) override;
+    Status DisableCapability(const AppId& appId, const StoreId& storeId) override;
+    Status SetCapability(const AppId& appId, const StoreId& storeId, const std::vector<std::string>& local,
+        const std::vector<std::string>& remote) override;
+    Status AddSubscribeInfo(const AppId& appId, const StoreId& storeId, const SyncInfo& syncInfo) override;
+    Status RmvSubscribeInfo(const AppId& appId, const StoreId& storeId, const SyncInfo& syncInfo) override;
+    Status Subscribe(const AppId& appId, const StoreId& storeId, sptr<IKvStoreObserver> observer) override;
+    Status Unsubscribe(const AppId& appId, const StoreId& storeId, sptr<IKvStoreObserver> observer) override;
+    Status GetBackupPassword(const AppId& appId, const StoreId& storeId, std::vector<uint8_t>& password) override;
+    Status CloudSync(const AppId& appId, const StoreId& storeId, const SyncInfo& syncInfo) override;
+    Status NotifyDataChange(const AppId& appId, const StoreId& storeId, uint64_t delay) override;
+    Status PutSwitch(const AppId& appId, const SwitchData& data) override;
+    Status GetSwitch(const AppId& appId, const std::string& networkId, SwitchData& data) override;
+    Status SubscribeSwitchData(const AppId& appId) override;
+    Status UnsubscribeSwitchData(const AppId& appId) override;
+    Status SetConfig(const AppId& appId, const StoreId& storeId, const StoreConfig& storeConfig) override;
+    Status RemoveDeviceData(const AppId& appId, const StoreId& storeId, const std::string& device) override;
 
-    sptr<KVDBNotifierClient> GetServiceAgent(const AppId &appId);
+    sptr<KVDBNotifierClient> GetServiceAgent(const AppId& appId);
 
 protected:
-    explicit KVDBServiceClient(const sptr<IRemoteObject> &object);
+    explicit KVDBServiceClient(const sptr<IRemoteObject>& object);
     virtual ~KVDBServiceClient() = default;
 
 private:

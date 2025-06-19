@@ -56,15 +56,35 @@ public:
     {
         value_ = (x & READ) | (x & WRITE) | (x & EXECUTE);
     }
-    void SetR() { value_ |= READ; }
-    void SetW() { value_ |= WRITE; }
-    void SetE() { value_ |= EXECUTE; }
-    bool IsReadable() const { return (value_ & READ) == READ; }
-    bool IsWritable() const { return (value_ & WRITE) == WRITE; }
-    bool IsExecutable() const { return (value_ & EXECUTE) == EXECUTE; }
-    void Merge(const ACL_PERM &acl_perm) { value_ |= acl_perm.value_; }
+    void SetR()
+    {
+        value_ |= READ;
+    }
+    void SetW()
+    {
+        value_ |= WRITE;
+    }
+    void SetE()
+    {
+        value_ |= EXECUTE;
+    }
+    bool IsReadable() const
+    {
+        return (value_ & READ) == READ;
+    }
+    bool IsWritable() const
+    {
+        return (value_ & WRITE) == WRITE;
+    }
+    bool IsExecutable() const
+    {
+        return (value_ & EXECUTE) == EXECUTE;
+    }
+    void Merge(const ACL_PERM& acl_perm)
+    {
+        value_ |= acl_perm.value_;
+    }
 };
-
 
 /*
  * ACL data structure
@@ -80,9 +100,7 @@ struct AclXattrEntry {
     ACL_PERM perm_ = {};
     uint32_t id_ = ACL_UNDEFINED_ID;
 
-    AclXattrEntry(const ACL_TAG tag, const uint32_t id, const ACL_PERM mode) : tag_(tag), perm_(mode), id_(id)
-    {
-    }
+    AclXattrEntry(const ACL_TAG tag, const uint32_t id, const ACL_PERM mode) : tag_(tag), perm_(mode), id_(id) {}
 
     bool IsValid() const
     {
@@ -92,7 +110,7 @@ struct AclXattrEntry {
         return tag_ != ACL_TAG::UNDEFINED;
     }
 
-    bool operator<(const AclXattrEntry &rhs) const
+    bool operator<(const AclXattrEntry& rhs) const
     {
         if (tag_ == rhs.tag_) {
             return id_ < rhs.id_;
@@ -100,17 +118,17 @@ struct AclXattrEntry {
         return tag_ < rhs.tag_;
     }
 
-    bool operator==(const AclXattrEntry &rhs) const
+    bool operator==(const AclXattrEntry& rhs) const
     {
         return tag_ == rhs.tag_ && perm_.value_ == rhs.perm_.value_ && id_ == rhs.id_;
     }
 
-    friend inline bool operator<(const AclXattrEntry &lhs, const ACL_TAG &rhs)
+    friend inline bool operator<(const AclXattrEntry& lhs, const ACL_TAG& rhs)
     {
         return lhs.tag_ < rhs;
     }
 
-    friend inline bool operator<(const ACL_TAG &lhs, const AclXattrEntry &rhs)
+    friend inline bool operator<(const ACL_TAG& lhs, const AclXattrEntry& rhs)
     {
         return lhs < rhs.tag_;
     }
@@ -122,19 +140,19 @@ public:
     static constexpr uint16_t W_RIGHT = 2;
     static constexpr uint16_t E_RIGHT = 1;
 
-    API_EXPORT Acl(const std::string &path);
+    API_EXPORT Acl(const std::string& path);
     Acl();
     API_EXPORT ~Acl();
     API_EXPORT int32_t SetDefaultGroup(const uint32_t gid, const uint16_t mode);
     API_EXPORT int32_t SetDefaultUser(const uint32_t uid, const uint16_t mode);
     // just for Acl Test
-    bool HasEntry(const AclXattrEntry &entry);
+    bool HasEntry(const AclXattrEntry& entry);
 
 private:
     /*
      * ACL extended attributes (xattr) names
-    */
-    static constexpr const char *ACL_XATTR_DEFAULT = "system.posix_acl_default";
+     */
+    static constexpr const char* ACL_XATTR_DEFAULT = "system.posix_acl_default";
     static constexpr int32_t E_OK = 0;
     static constexpr int32_t E_ERROR = -1;
     static constexpr int32_t USER_OFFSET = 6;
@@ -146,29 +164,29 @@ private:
     int32_t SetDefault();
     void AclFromMode();
     void AclFromDefault();
-    void CompareInsertEntry(const AclXattrEntry &entry);
+    void CompareInsertEntry(const AclXattrEntry& entry);
     ACL_PERM ReCalcMaskPerm();
-    std::unique_ptr<char[]> Serialize(uint32_t &bufSize);
-    int DeSerialize(const char *p, int32_t bufSize);
-    int InsertEntry(const AclXattrEntry &entry);
+    std::unique_ptr<char[]> Serialize(uint32_t& bufSize);
+    int DeSerialize(const char* p, int32_t bufSize);
+    int InsertEntry(const AclXattrEntry& entry);
     AclXattrHeader header_;
     /*
-    * Only one entry should exist for the following types:
-    *     ACL_USER_OBJ
-    *     ACL_GROUP_OBJ
-    *     ACL_MASK
-    *     ACL_OTHER
-    * While for these types, multiple entries could exist, but one entry
-    * for each id (i.e. uid/gid):
-    *     ACL_USER
-    *     ACL_GROUP
-    */
+     * Only one entry should exist for the following types:
+     *     ACL_USER_OBJ
+     *     ACL_GROUP_OBJ
+     *     ACL_MASK
+     *     ACL_OTHER
+     * While for these types, multiple entries could exist, but one entry
+     * for each id (i.e. uid/gid):
+     *     ACL_USER
+     *     ACL_GROUP
+     */
     std::set<AclXattrEntry, std::less<>> entries_;
     unsigned maskDemand_ = 0;
     std::string path_;
     bool hasError_ = false;
 };
-} // DATABASE_UTILS
+} // namespace DATABASE_UTILS
 } // namespace OHOS
 
 #endif // OHOS_DISTRIBUTED_DATA_DATABASE_UTILS_ACL_H

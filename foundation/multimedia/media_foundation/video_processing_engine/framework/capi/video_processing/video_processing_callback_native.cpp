@@ -75,8 +75,8 @@ bool VideoProcessingCallbackNative::HasOnNewOutputBuffer() const
     return onNewOutputBuffer_ != nullptr;
 }
 
-void VideoProcessingCallbackNative::OnError(OH_VideoProcessing* instance, VideoProcessing_ErrorCode errorCode,
-    void* userData) const
+void VideoProcessingCallbackNative::OnError(
+    OH_VideoProcessing* instance, VideoProcessing_ErrorCode errorCode, void* userData) const
 {
     if (onError_ == nullptr) {
         VPE_LOGD("onError_ is null!");
@@ -85,8 +85,8 @@ void VideoProcessingCallbackNative::OnError(OH_VideoProcessing* instance, VideoP
     onError_(instance, errorCode, userData);
 }
 
-void VideoProcessingCallbackNative::OnState(OH_VideoProcessing* instance, VideoProcessing_State state,
-    void* userData) const
+void VideoProcessingCallbackNative::OnState(
+    OH_VideoProcessing* instance, VideoProcessing_State state, void* userData) const
 {
     if (onState_ == nullptr) {
         VPE_LOGD("onState_ is null!");
@@ -95,8 +95,8 @@ void VideoProcessingCallbackNative::OnState(OH_VideoProcessing* instance, VideoP
     onState_(instance, state, userData);
 }
 
-void VideoProcessingCallbackNative::OnNewOutputBuffer(OH_VideoProcessing* instance, uint32_t index,
-    void* userData) const
+void VideoProcessingCallbackNative::OnNewOutputBuffer(
+    OH_VideoProcessing* instance, uint32_t index, void* userData) const
 {
     if (onNewOutputBuffer_ == nullptr) {
         VPE_LOGD("onNewOutputBuffer_ is null!");

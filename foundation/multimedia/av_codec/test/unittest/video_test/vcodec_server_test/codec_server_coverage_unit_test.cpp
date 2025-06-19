@@ -27,9 +27,9 @@
 #include "window_option.h"
 #include "wm/window.h"
 #include "media_description.h"
-#define EXPECT_CALL_GET_HCODEC_CAPS_MOCK                                                                               \
+#define EXPECT_CALL_GET_HCODEC_CAPS_MOCK \
     EXPECT_CALL(*codecBaseMock_, GetHCapabilityList).Times(AtLeast(1)).WillRepeatedly
-#define EXPECT_CALL_GET_FCODEC_CAPS_MOCK                                                                               \
+#define EXPECT_CALL_GET_FCODEC_CAPS_MOCK \
     EXPECT_CALL(*codecBaseMock_, GetFCapabilityList).Times(AtLeast(1)).WillRepeatedly
 using namespace OHOS;
 using namespace OHOS::MediaAVCodec;
@@ -58,10 +58,10 @@ private:
 
 class CodecParamCheckerTest : public testing::Test {
 public:
-    static void SetUpTestCase(void){};
-    static void TearDownTestCase(void){};
-    void SetUp(void){};
-    void TearDown(void){};
+    static void SetUpTestCase(void) {};
+    static void TearDownTestCase(void) {};
+    void SetUp(void) {};
+    void TearDown(void) {};
 };
 
 void CodecServerUnitTest::SetUpTestCase(void) {}
@@ -106,8 +106,8 @@ void CodecServerUnitTest::CreateFCodecByName()
     EXPECT_CALL(*codecBaseMock_, SetCallback(std::shared_ptr<MediaCodecCallback>(nullptr)))
         .Times(1)
         .WillOnce(Return(AVCS_ERR_OK));
-    int32_t ret = server_->Init(AVCODEC_TYPE_VIDEO_ENCODER, false, codecName,
-        *validFormat_.GetMeta(), API_VERSION::API_VERSION_11);
+    int32_t ret = server_->Init(
+        AVCODEC_TYPE_VIDEO_ENCODER, false, codecName, *validFormat_.GetMeta(), API_VERSION::API_VERSION_11);
     EXPECT_EQ(ret, AVCS_ERR_OK);
 }
 
@@ -130,8 +130,8 @@ void CodecServerUnitTest::CreateFCodecByMime()
         .Times(1)
         .WillOnce(Return(AVCS_ERR_OK));
 
-    int32_t ret = server_->Init(AVCODEC_TYPE_VIDEO_ENCODER, true, codecMime,
-        *validFormat_.GetMeta(), API_VERSION::API_VERSION_11);
+    int32_t ret = server_->Init(
+        AVCODEC_TYPE_VIDEO_ENCODER, true, codecMime, *validFormat_.GetMeta(), API_VERSION::API_VERSION_11);
     EXPECT_EQ(ret, AVCS_ERR_OK);
 }
 
@@ -153,8 +153,8 @@ void CodecServerUnitTest::CreateHCodecByName()
         .Times(1)
         .WillOnce(Return(AVCS_ERR_OK));
 
-    int32_t ret = server_->Init(AVCODEC_TYPE_VIDEO_ENCODER, false, codecName,
-        *validFormat_.GetMeta(), API_VERSION::API_VERSION_11);
+    int32_t ret = server_->Init(
+        AVCODEC_TYPE_VIDEO_ENCODER, false, codecName, *validFormat_.GetMeta(), API_VERSION::API_VERSION_11);
     EXPECT_EQ(ret, AVCS_ERR_OK);
 }
 
@@ -177,8 +177,8 @@ void CodecServerUnitTest::CreateHCodecByMime()
         .Times(1)
         .WillOnce(Return(AVCS_ERR_OK));
 
-    int32_t ret = server_->Init(AVCODEC_TYPE_VIDEO_ENCODER, true, codecMime,
-        *validFormat_.GetMeta(), API_VERSION::API_VERSION_11);
+    int32_t ret = server_->Init(
+        AVCODEC_TYPE_VIDEO_ENCODER, true, codecMime, *validFormat_.GetMeta(), API_VERSION::API_VERSION_11);
     EXPECT_EQ(ret, AVCS_ERR_OK);
 }
 
@@ -248,8 +248,8 @@ HWTEST_F(CodecServerUnitTest, Codec_Server_Constructor_005, TestSize.Level1)
         .Times(1)
         .WillOnce(Return(AVCS_ERR_OK));
 
-    int32_t ret = server_->Init(AVCODEC_TYPE_VIDEO_DECODER, true, codecMime,
-        *validFormat_.GetMeta(), API_VERSION::API_VERSION_11);
+    int32_t ret = server_->Init(
+        AVCODEC_TYPE_VIDEO_DECODER, true, codecMime, *validFormat_.GetMeta(), API_VERSION::API_VERSION_11);
     EXPECT_EQ(ret, AVCS_ERR_OK);
 
     EXPECT_NE(server_->codecBase_, nullptr);
@@ -284,8 +284,8 @@ HWTEST_F(CodecServerUnitTest, Codec_Server_Constructor_006, TestSize.Level1)
         .Times(1)
         .WillOnce(Return(AVCS_ERR_OK));
 
-    int32_t ret = server_->Init(AVCODEC_TYPE_VIDEO_DECODER, true, codecMime, *validFormat_.GetMeta(),
-                                API_VERSION::API_VERSION_11);
+    int32_t ret = server_->Init(
+        AVCODEC_TYPE_VIDEO_DECODER, true, codecMime, *validFormat_.GetMeta(), API_VERSION::API_VERSION_11);
     EXPECT_EQ(ret, AVCS_ERR_OK);
 
     EXPECT_NE(server_->codecBase_, nullptr);
@@ -306,8 +306,8 @@ HWTEST_F(CodecServerUnitTest, Codec_Server_Constructor_Invalid_001, TestSize.Lev
     EXPECT_CALL(*codecBaseMock_, SetCallback(std::shared_ptr<AVCodecCallback>(nullptr))).Times(0);
     EXPECT_CALL(*codecBaseMock_, SetCallback(std::shared_ptr<MediaCodecCallback>(nullptr))).Times(0);
 
-    int32_t ret = server_->Init(AVCODEC_TYPE_VIDEO_ENCODER, false, codecName,
-            *validFormat_.GetMeta(), API_VERSION::API_VERSION_11);
+    int32_t ret = server_->Init(
+        AVCODEC_TYPE_VIDEO_ENCODER, false, codecName, *validFormat_.GetMeta(), API_VERSION::API_VERSION_11);
     EXPECT_EQ(ret, AVCS_ERR_NO_MEMORY);
 }
 
@@ -332,8 +332,8 @@ HWTEST_F(CodecServerUnitTest, Codec_Server_Constructor_Invalid_002, TestSize.Lev
         .WillOnce(Return(AVCS_ERR_INVALID_OPERATION));
     EXPECT_CALL(*codecBaseMock_, SetCallback(std::shared_ptr<MediaCodecCallback>(nullptr))).Times(0);
 
-    int32_t ret = server_->Init(AVCODEC_TYPE_VIDEO_ENCODER, false, codecName,
-            *validFormat_.GetMeta(), API_VERSION::API_VERSION_11);
+    int32_t ret = server_->Init(
+        AVCODEC_TYPE_VIDEO_ENCODER, false, codecName, *validFormat_.GetMeta(), API_VERSION::API_VERSION_11);
     EXPECT_EQ(ret, AVCS_ERR_INVALID_OPERATION);
 }
 
@@ -360,8 +360,8 @@ HWTEST_F(CodecServerUnitTest, Codec_Server_Constructor_Invalid_003, TestSize.Lev
         .Times(1)
         .WillOnce(Return(AVCS_ERR_INVALID_OPERATION));
 
-    int32_t ret = server_->Init(AVCODEC_TYPE_VIDEO_ENCODER, false, codecName,
-            *validFormat_.GetMeta(), API_VERSION::API_VERSION_11);
+    int32_t ret = server_->Init(
+        AVCODEC_TYPE_VIDEO_ENCODER, false, codecName, *validFormat_.GetMeta(), API_VERSION::API_VERSION_11);
     EXPECT_EQ(ret, AVCS_ERR_INVALID_OPERATION);
 }
 
@@ -388,9 +388,8 @@ HWTEST_F(CodecServerUnitTest, Codec_Server_Constructor_Invalid_004, TestSize.Lev
         .Times(1)
         .WillOnce(Return(AVCS_ERR_INVALID_OPERATION));
 
-    int32_t ret =
-        server_->Init(AVCODEC_TYPE_VIDEO_ENCODER, false, codecName,
-            *validFormat_.GetMeta(), API_VERSION::API_VERSION_11);
+    int32_t ret = server_->Init(
+        AVCODEC_TYPE_VIDEO_ENCODER, false, codecName, *validFormat_.GetMeta(), API_VERSION::API_VERSION_11);
     EXPECT_EQ(ret, AVCS_ERR_INVALID_OPERATION);
 }
 
@@ -401,9 +400,8 @@ HWTEST_F(CodecServerUnitTest, Codec_Server_Constructor_Invalid_004, TestSize.Lev
 HWTEST_F(CodecServerUnitTest, Codec_Server_Constructor_Invalid_005, TestSize.Level1)
 {
     std::string codecName = "AudioDecoder.InvaildName";
-    int32_t ret =
-        server_->Init(AVCODEC_TYPE_AUDIO_ENCODER, false, codecName,
-            *validFormat_.GetMeta(), API_VERSION::API_VERSION_11);
+    int32_t ret = server_->Init(
+        AVCODEC_TYPE_AUDIO_ENCODER, false, codecName, *validFormat_.GetMeta(), API_VERSION::API_VERSION_11);
     EXPECT_EQ(ret, AVCS_ERR_INVALID_OPERATION);
 }
 
@@ -417,8 +415,8 @@ HWTEST_F(CodecServerUnitTest, Codec_Server_Constructor_Invalid_006, TestSize.Lev
     EXPECT_CALL_GET_HCODEC_CAPS_MOCK(Return(RetAndCaps(AVCS_ERR_OK, HCODEC_CAPS)));
     EXPECT_CALL_GET_FCODEC_CAPS_MOCK(Return(RetAndCaps(AVCS_ERR_OK, FCODEC_CAPS)));
 
-    int32_t ret = server_->Init(AVCODEC_TYPE_VIDEO_ENCODER, true, codecMime, *validFormat_.GetMeta(),
-                                API_VERSION::API_VERSION_11);
+    int32_t ret = server_->Init(
+        AVCODEC_TYPE_VIDEO_ENCODER, true, codecMime, *validFormat_.GetMeta(), API_VERSION::API_VERSION_11);
     EXPECT_EQ(ret, AVCS_ERR_NO_MEMORY);
 }
 
@@ -446,12 +444,15 @@ HWTEST_F(CodecServerUnitTest, State_Test_Invalid_Configure_001, TestSize.Level1)
 {
     // valid: INITIALIZED
     std::vector<CodecServer::CodecStatus> testList = {
-        CodecServer::CodecStatus::UNINITIALIZED, CodecServer::CodecStatus::CONFIGURED,
-        CodecServer::CodecStatus::RUNNING,       CodecServer::CodecStatus::FLUSHED,
-        CodecServer::CodecStatus::END_OF_STREAM, CodecServer::CodecStatus::ERROR,
+        CodecServer::CodecStatus::UNINITIALIZED,
+        CodecServer::CodecStatus::CONFIGURED,
+        CodecServer::CodecStatus::RUNNING,
+        CodecServer::CodecStatus::FLUSHED,
+        CodecServer::CodecStatus::END_OF_STREAM,
+        CodecServer::CodecStatus::ERROR,
     };
     CreateHCodecByMime();
-    for (auto &val : testList) {
+    for (auto& val : testList) {
         server_->status_ = val;
         int32_t ret = server_->Configure(validFormat_);
         EXPECT_EQ(ret, AVCS_ERR_INVALID_STATE) << "state: " << val << "\n";
@@ -501,7 +502,7 @@ HWTEST_F(CodecServerUnitTest, State_Test_Start_001, TestSize.Level1)
     CreateHCodecByMime();
     EXPECT_CALL(*codecBaseMock_, Start()).Times(testList.size()).WillRepeatedly(Return(AVCS_ERR_OK));
     EXPECT_CALL(*codecBaseMock_, GetOutputFormat()).Times(testList.size()).WillRepeatedly(Return(AVCS_ERR_OK));
-    for (auto &val : testList) {
+    for (auto& val : testList) {
         server_->status_ = val;
         int32_t ret = server_->Start();
         EXPECT_EQ(ret, AVCS_ERR_OK);
@@ -516,12 +517,14 @@ HWTEST_F(CodecServerUnitTest, State_Test_Start_001, TestSize.Level1)
 HWTEST_F(CodecServerUnitTest, State_Test_Invalid_Start_001, TestSize.Level1)
 {
     std::vector<CodecServer::CodecStatus> testList = {
-        CodecServer::CodecStatus::INITIALIZED, CodecServer::CodecStatus::UNINITIALIZED,
-        CodecServer::CodecStatus::RUNNING,     CodecServer::CodecStatus::END_OF_STREAM,
+        CodecServer::CodecStatus::INITIALIZED,
+        CodecServer::CodecStatus::UNINITIALIZED,
+        CodecServer::CodecStatus::RUNNING,
+        CodecServer::CodecStatus::END_OF_STREAM,
         CodecServer::CodecStatus::ERROR,
     };
     CreateHCodecByMime();
-    for (auto &val : testList) {
+    for (auto& val : testList) {
         server_->status_ = val;
         int32_t ret = server_->Start();
         EXPECT_EQ(ret, AVCS_ERR_INVALID_STATE) << "state: " << val << "\n";
@@ -562,7 +565,7 @@ HWTEST_F(CodecServerUnitTest, State_Test_Invalid_Start_003, TestSize.Level1)
 sptr<Surface> CreateSurface()
 {
     sptr<Rosen::WindowOption> option = new Rosen::WindowOption();
-    option->SetWindowRect({0, 0, 1280, 1000}); // 1280: width, 1000: height
+    option->SetWindowRect({ 0, 0, 1280, 1000 }); // 1280: width, 1000: height
     option->SetWindowType(Rosen::WindowType::WINDOW_TYPE_APP_LAUNCHING);
     option->SetWindowMode(Rosen::WindowMode::WINDOW_MODE_FLOATING);
     auto window = Rosen::Window::Create("vcodec_unittest", option);
@@ -597,13 +600,16 @@ HWTEST_F(CodecServerUnitTest, CreateInputSurface_Valid_Test_001, TestSize.Level1
 HWTEST_F(CodecServerUnitTest, CreateInputSurface_Invalid_Test_001, TestSize.Level1)
 {
     std::vector<CodecServer::CodecStatus> testList = {
-        CodecServer::CodecStatus::INITIALIZED, CodecServer::CodecStatus::UNINITIALIZED,
-        CodecServer::CodecStatus::RUNNING,     CodecServer::CodecStatus::END_OF_STREAM,
-        CodecServer::CodecStatus::ERROR,       CodecServer::CodecStatus::FLUSHED,
+        CodecServer::CodecStatus::INITIALIZED,
+        CodecServer::CodecStatus::UNINITIALIZED,
+        CodecServer::CodecStatus::RUNNING,
+        CodecServer::CodecStatus::END_OF_STREAM,
+        CodecServer::CodecStatus::ERROR,
+        CodecServer::CodecStatus::FLUSHED,
     };
     CreateHCodecByMime();
 
-    for (auto &val : testList) {
+    for (auto& val : testList) {
         server_->status_ = val;
         sptr<Surface> ret = server_->CreateInputSurface();
         EXPECT_EQ(ret, nullptr) << "state: " << val << "\n";
@@ -663,15 +669,18 @@ HWTEST_F(CodecServerUnitTest, SetInputSurface_Valid_Test_002, TestSize.Level1)
 HWTEST_F(CodecServerUnitTest, SetInputSurface_Invalid_Test_001, TestSize.Level1)
 {
     std::vector<CodecServer::CodecStatus> testList = {
-        CodecServer::CodecStatus::INITIALIZED, CodecServer::CodecStatus::UNINITIALIZED,
-        CodecServer::CodecStatus::RUNNING,     CodecServer::CodecStatus::END_OF_STREAM,
-        CodecServer::CodecStatus::ERROR,       CodecServer::CodecStatus::FLUSHED,
+        CodecServer::CodecStatus::INITIALIZED,
+        CodecServer::CodecStatus::UNINITIALIZED,
+        CodecServer::CodecStatus::RUNNING,
+        CodecServer::CodecStatus::END_OF_STREAM,
+        CodecServer::CodecStatus::ERROR,
+        CodecServer::CodecStatus::FLUSHED,
     };
     CreateHCodecByMime();
 
     sptr<Surface> surface = CreateSurface();
     if (surface != nullptr) {
-        for (auto &val : testList) {
+        for (auto& val : testList) {
             server_->status_ = val;
             int32_t ret = server_->SetInputSurface(surface);
             EXPECT_EQ(ret, AVCS_ERR_INVALID_STATE) << "state: " << val << "\n";
@@ -706,16 +715,18 @@ HWTEST_F(CodecServerUnitTest, SetOutputSurface_Valid_Test_001, TestSize.Level1)
     server_->isSurfaceMode_ = true;
 
     std::vector<CodecServer::CodecStatus> testList = {
-        CodecServer::CodecStatus::CONFIGURED, CodecServer::CodecStatus::FLUSHED,
-        CodecServer::CodecStatus::RUNNING,     CodecServer::CodecStatus::END_OF_STREAM,
+        CodecServer::CodecStatus::CONFIGURED,
+        CodecServer::CodecStatus::FLUSHED,
+        CodecServer::CodecStatus::RUNNING,
+        CodecServer::CodecStatus::END_OF_STREAM,
     };
     sptr<Surface> surface = CreateSurface();
     if (surface != nullptr) {
         EXPECT_CALL(*codecBaseMock_, SetOutputSurface(surface))
-        .Times(testList.size())
-        .WillRepeatedly(Return(AVCS_ERR_OK));
+            .Times(testList.size())
+            .WillRepeatedly(Return(AVCS_ERR_OK));
 
-        for (auto &val : testList) {
+        for (auto& val : testList) {
             server_->status_ = val;
             int32_t ret = server_->SetOutputSurface(surface);
             EXPECT_EQ(ret, AVCS_ERR_OK) << "state: " << val << "\n";
@@ -805,14 +816,17 @@ HWTEST_F(CodecServerUnitTest, SetOutputSurface_Invalid_Test_003, TestSize.Level1
     CreateHCodecByMime();
     server_->isModeConfirmed_ = false;
     std::vector<CodecServer::CodecStatus> testList = {
-        CodecServer::CodecStatus::INITIALIZED, CodecServer::CodecStatus::UNINITIALIZED,
-        CodecServer::CodecStatus::RUNNING,     CodecServer::CodecStatus::END_OF_STREAM,
-        CodecServer::CodecStatus::ERROR,       CodecServer::CodecStatus::FLUSHED,
+        CodecServer::CodecStatus::INITIALIZED,
+        CodecServer::CodecStatus::UNINITIALIZED,
+        CodecServer::CodecStatus::RUNNING,
+        CodecServer::CodecStatus::END_OF_STREAM,
+        CodecServer::CodecStatus::ERROR,
+        CodecServer::CodecStatus::FLUSHED,
     };
 
     sptr<Surface> surface = CreateSurface();
     if (surface != nullptr) {
-        for (auto &val : testList) {
+        for (auto& val : testList) {
             server_->status_ = val;
             int32_t ret = server_->SetOutputSurface(surface);
             EXPECT_EQ(ret, AVCS_ERR_INVALID_STATE) << "state: " << val << "\n";
@@ -880,17 +894,18 @@ HWTEST_F(CodecServerUnitTest, GetOutputFormat_Valid_Test_001, TestSize.Level1)
 HWTEST_F(CodecServerUnitTest, GetOutputFormat_Invalid_Test_001, TestSize.Level1)
 {
     std::vector<CodecServer::CodecStatus> testList = {
-        CodecServer::CodecStatus::INITIALIZED, CodecServer::CodecStatus::CONFIGURED,
-        CodecServer::CodecStatus::RUNNING,     CodecServer::CodecStatus::END_OF_STREAM,
-        CodecServer::CodecStatus::ERROR,       CodecServer::CodecStatus::FLUSHED,
+        CodecServer::CodecStatus::INITIALIZED,
+        CodecServer::CodecStatus::CONFIGURED,
+        CodecServer::CodecStatus::RUNNING,
+        CodecServer::CodecStatus::END_OF_STREAM,
+        CodecServer::CodecStatus::ERROR,
+        CodecServer::CodecStatus::FLUSHED,
     };
     CreateHCodecByMime();
 
-    EXPECT_CALL(*codecBaseMock_, GetOutputFormat())
-        .Times(testList.size())
-        .WillRepeatedly(Return(AVCS_ERR_OK));
+    EXPECT_CALL(*codecBaseMock_, GetOutputFormat()).Times(testList.size()).WillRepeatedly(Return(AVCS_ERR_OK));
 
-    for (auto &val : testList) {
+    for (auto& val : testList) {
         server_->status_ = val;
         int32_t ret = server_->GetOutputFormat(validFormat_);
         EXPECT_EQ(ret, AVCS_ERR_OK) << "state: " << val << "\n";
@@ -925,7 +940,7 @@ HWTEST_F(CodecServerUnitTest, GetInputFormat_Valid_Test_001, TestSize.Level1)
     };
 
     EXPECT_CALL(*codecBaseMock_, GetInputFormat).Times(testList.size()).WillRepeatedly(Return(AVCS_ERR_OK));
-    for (auto &val : testList) {
+    for (auto& val : testList) {
         server_->status_ = val;
         int32_t ret = server_->GetInputFormat(validFormat_);
         EXPECT_EQ(ret, AVCS_ERR_OK) << "state: " << val << "\n";
@@ -944,7 +959,7 @@ HWTEST_F(CodecServerUnitTest, GetInputFormat_Invalid_Test_001, TestSize.Level1)
         CodecServer::CodecStatus::ERROR,
     };
     CreateHCodecByMime();
-    for (auto &val : testList) {
+    for (auto& val : testList) {
         server_->status_ = val;
         int32_t ret = server_->GetInputFormat(validFormat_);
         EXPECT_EQ(ret, AVCS_ERR_INVALID_STATE) << "state: " << val << "\n";
@@ -965,7 +980,7 @@ HWTEST_F(CodecServerUnitTest, GetInputFormat_Invalid_Test_002, TestSize.Level1)
     };
     CreateHCodecByMime();
     server_->codecBase_ = nullptr;
-    for (auto &val : testList) {
+    for (auto& val : testList) {
         server_->status_ = val;
         int32_t ret = server_->GetInputFormat(validFormat_);
         EXPECT_EQ(ret, AVCS_ERR_NO_MEMORY) << "state: " << val << "\n";
@@ -1301,7 +1316,8 @@ HWTEST_F(CodecParamCheckerTest, MergeFormat_Valid_Test_003, TestSize.Level1)
     CodecParamChecker codecParamChecker;
     codecParamChecker.MergeFormat(format, oldFormat);
 
-    format = Format();;
+    format = Format();
+    ;
     oldFormat = Format();
 }
 

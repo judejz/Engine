@@ -54,10 +54,10 @@ namespace OHOS {
 namespace AudioStandard {
 class RemoteFastAudioCapturerSourceInner : public RemoteFastAudioCapturerSource, public IAudioDeviceAdapterCallback {
 public:
-    explicit RemoteFastAudioCapturerSourceInner(const std::string &deviceNetworkId);
+    explicit RemoteFastAudioCapturerSourceInner(const std::string& deviceNetworkId);
     ~RemoteFastAudioCapturerSourceInner();
 
-    int32_t Init(const IAudioSourceAttr &attr) override;
+    int32_t Init(const IAudioSourceAttr& attr) override;
     bool IsInited(void) override;
     void DeInit(void) override;
 
@@ -67,39 +67,39 @@ public:
     int32_t Reset(void) override;
     int32_t Pause(void) override;
     int32_t Resume(void) override;
-    int32_t CaptureFrame(char *frame, uint64_t requestBytes, uint64_t &replyBytes) override;
+    int32_t CaptureFrame(char* frame, uint64_t requestBytes, uint64_t& replyBytes) override;
     int32_t SetVolume(float left, float right) override;
-    int32_t GetVolume(float &left, float &right) override;
+    int32_t GetVolume(float& left, float& right) override;
     int32_t SetMute(bool isMute) override;
-    int32_t GetMute(bool &isMute) override;
+    int32_t GetMute(bool& isMute) override;
     int32_t SetAudioScene(AudioScene audioScene, DeviceType activeDevice) override;
     int32_t SetInputRoute(DeviceType inputDevice) override;
     uint64_t GetTransactionId() override;
     int32_t GetPresentationPosition(uint64_t& frames, int64_t& timeSec, int64_t& timeNanoSec) override;
-    std::string GetAudioParameter(const AudioParamKey key, const std::string &condition) override;
-    void RegisterWakeupCloseCallback(IAudioSourceCallback *callback) override;
+    std::string GetAudioParameter(const AudioParamKey key, const std::string& condition) override;
+    void RegisterWakeupCloseCallback(IAudioSourceCallback* callback) override;
     void RegisterAudioCapturerSourceCallback(std::unique_ptr<ICapturerStateCallback> callback) override;
-    void RegisterParameterCallback(IAudioSourceCallback *callback) override;
-    int32_t GetMmapBufferInfo(int &fd, uint32_t &totalSizeInframe, uint32_t &spanSizeInframe,
-        uint32_t &byteSizePerFrame) override;
-    int32_t GetMmapHandlePosition(uint64_t &frames, int64_t &timeSec, int64_t &timeNanoSec) override;
+    void RegisterParameterCallback(IAudioSourceCallback* callback) override;
+    int32_t GetMmapBufferInfo(
+        int& fd, uint32_t& totalSizeInframe, uint32_t& spanSizeInframe, uint32_t& byteSizePerFrame) override;
+    int32_t GetMmapHandlePosition(uint64_t& frames, int64_t& timeSec, int64_t& timeNanoSec) override;
     int32_t CheckPositionTime();
 
-    void OnAudioParamChange(const std::string &adapterName, const AudioParamKey key, const std::string &condition,
-        const std::string &value) override;
-    
+    void OnAudioParamChange(const std::string& adapterName, const AudioParamKey key, const std::string& condition,
+        const std::string& value) override;
+
     float GetMaxAmplitude() override;
 
     int32_t UpdateAppsUid(const int32_t appsUid[PA_MAX_OUTPUTS_PER_SOURCE], const size_t size) final;
-    int32_t UpdateAppsUid(const std::vector<int32_t> &appsUid) final;
+    int32_t UpdateAppsUid(const std::vector<int32_t>& appsUid) final;
 
 private:
-    int32_t CreateCapture(const struct AudioPort &capturePort);
-    void InitAttrs(struct AudioSampleAttributes &attrs);
+    int32_t CreateCapture(const struct AudioPort& capturePort);
+    void InitAttrs(struct AudioSampleAttributes& attrs);
     AudioFormat ConvertToHdiFormat(HdiAdapterFormat format);
-    int32_t InitAshmem(const struct AudioSampleAttributes &attrs);
+    int32_t InitAshmem(const struct AudioSampleAttributes& attrs);
     AudioCategory GetAudioCategory(AudioScene audioScene);
-    int32_t SetInputPortPin(DeviceType inputDevice, AudioRouteNode &source);
+    int32_t SetInputPortPin(DeviceType inputDevice, AudioRouteNode& source);
     uint32_t PcmFormatToBits(HdiAdapterFormat format);
     void ClearCapture();
 
@@ -115,11 +115,11 @@ private:
     static constexpr int32_t EVENT_DES_SIZE = 60;
     static constexpr int64_t SECOND_TO_NANOSECOND = 1000000000;
     static constexpr int64_t CAPTURE_FIRST_FRIME_WAIT_NANO = 20000000; // 20ms
-    static constexpr int64_t CAPTURE_RESYNC_SLEEP_NANO = 2000000; // 2ms
-    static constexpr  uint32_t PCM_8_BIT = 8;
-    static constexpr  uint32_t PCM_16_BIT = 16;
-    static constexpr  uint32_t PCM_24_BIT = 24;
-    static constexpr  uint32_t PCM_32_BIT = 32;
+    static constexpr int64_t CAPTURE_RESYNC_SLEEP_NANO = 2000000;      // 2ms
+    static constexpr uint32_t PCM_8_BIT = 8;
+    static constexpr uint32_t PCM_16_BIT = 16;
+    static constexpr uint32_t PCM_24_BIT = 24;
+    static constexpr uint32_t PCM_32_BIT = 32;
 
     std::atomic<bool> micMuteState_ = false;
     std::atomic<bool> capturerInited_ = false;
@@ -133,7 +133,7 @@ private:
     uint32_t eachReadFrameSize_ = 0;
     std::shared_ptr<IAudioDeviceManager> audioManager_ = nullptr;
     std::shared_ptr<IAudioDeviceAdapter> audioAdapter_ = nullptr;
-    IAudioSourceCallback *paramCb_ = nullptr;
+    IAudioSourceCallback* paramCb_ = nullptr;
     sptr<IAudioCapture> audioCapture_ = nullptr;
     struct AudioPort audioPort_ = {};
     IAudioSourceAttr attr_ = {};
@@ -144,14 +144,14 @@ private:
     sptr<Ashmem> ashmemSource_ = nullptr;
     int32_t ashmemLen_ = 0;
     int32_t lenPerRead_ = 0;
-    const char *audioFilePath = "/data/local/tmp/remote_fast_audio_capture.pcm";
-    FILE *pfd_ = nullptr;
+    const char* audioFilePath = "/data/local/tmp/remote_fast_audio_capture.pcm";
+    FILE* pfd_ = nullptr;
 #endif // DEBUG_DIRECT_USE_HDI
 };
 
 std::mutex g_remoteFastSourcesMutex;
-std::map<std::string, RemoteFastAudioCapturerSourceInner *> allRFSources;
-IMmapAudioCapturerSource *RemoteFastAudioCapturerSource::GetInstance(const std::string &deviceNetworkId)
+std::map<std::string, RemoteFastAudioCapturerSourceInner*> allRFSources;
+IMmapAudioCapturerSource* RemoteFastAudioCapturerSource::GetInstance(const std::string& deviceNetworkId)
 {
     std::lock_guard<std::mutex> lock(g_remoteFastSourcesMutex);
     AUDIO_INFO_LOG("GetInstance.");
@@ -161,14 +161,14 @@ IMmapAudioCapturerSource *RemoteFastAudioCapturerSource::GetInstance(const std::
     if (allRFSources.count(deviceNetworkId)) {
         return allRFSources[deviceNetworkId];
     }
-    RemoteFastAudioCapturerSourceInner *rfCapturer =
-        new(std::nothrow) RemoteFastAudioCapturerSourceInner(deviceNetworkId);
+    RemoteFastAudioCapturerSourceInner* rfCapturer =
+        new (std::nothrow) RemoteFastAudioCapturerSourceInner(deviceNetworkId);
     AUDIO_DEBUG_LOG("New daudio remote fast capture device networkId: [%{public}s].", deviceNetworkId.c_str());
     allRFSources[deviceNetworkId] = rfCapturer;
     return rfCapturer;
 }
 
-RemoteFastAudioCapturerSourceInner::RemoteFastAudioCapturerSourceInner(const std::string &deviceNetworkId)
+RemoteFastAudioCapturerSourceInner::RemoteFastAudioCapturerSourceInner(const std::string& deviceNetworkId)
     : deviceNetworkId_(deviceNetworkId)
 {
     AUDIO_INFO_LOG("RemoteFastAudioCapturerSource Constract.");
@@ -237,9 +237,9 @@ void RemoteFastAudioCapturerSourceInner::DeInit()
     ClearCapture();
 
     // remove map recorder.
-    CHECK_AND_RETURN_LOG(allRFSources.count(this->deviceNetworkId_) > 0,
-        "not find %{public}s", this->deviceNetworkId_.c_str());
-    RemoteFastAudioCapturerSource *temp = allRFSources[this->deviceNetworkId_];
+    CHECK_AND_RETURN_LOG(
+        allRFSources.count(this->deviceNetworkId_) > 0, "not find %{public}s", this->deviceNetworkId_.c_str());
+    RemoteFastAudioCapturerSource* temp = allRFSources[this->deviceNetworkId_];
     allRFSources.erase(this->deviceNetworkId_);
     if (temp == nullptr) {
         AUDIO_ERR_LOG("temp is nullptr");
@@ -248,22 +248,21 @@ void RemoteFastAudioCapturerSourceInner::DeInit()
     }
 }
 
-int32_t RemoteFastAudioCapturerSourceInner::Init(const IAudioSourceAttr &attr)
+int32_t RemoteFastAudioCapturerSourceInner::Init(const IAudioSourceAttr& attr)
 {
     AUDIO_INFO_LOG("RemoteFastAudioCapturerSource::Init");
     attr_ = attr;
     audioManager_ = AudioDeviceManagerFactory::GetInstance().CreatDeviceManager(REMOTE_DEV_MGR);
     CHECK_AND_RETURN_RET_LOG(audioManager_ != nullptr, ERR_NOT_STARTED, "Init audio manager fail.");
 
-    struct AudioAdapterDescriptor *desc = audioManager_->GetTargetAdapterDesc(deviceNetworkId_, true);
+    struct AudioAdapterDescriptor* desc = audioManager_->GetTargetAdapterDesc(deviceNetworkId_, true);
     CHECK_AND_RETURN_RET_LOG(desc != nullptr, ERR_NOT_STARTED, "Get target adapters descriptor fail.");
     for (uint32_t port = 0; port < desc->ports.size(); port++) {
         if (desc->ports[port].portId == AudioPortPin::PIN_IN_MIC) {
             audioPort_ = desc->ports[port];
             break;
         }
-        CHECK_AND_RETURN_RET_LOG(port != (desc->ports.size() - 1), ERR_INVALID_INDEX,
-            "Not found the audio mic port.");
+        CHECK_AND_RETURN_RET_LOG(port != (desc->ports.size() - 1), ERR_INVALID_INDEX, "Not found the audio mic port.");
     }
 
     audioAdapter_ = audioManager_->LoadAdapters(deviceNetworkId_, true);
@@ -291,21 +290,21 @@ int32_t RemoteFastAudioCapturerSourceInner::Init(const IAudioSourceAttr &attr)
     return SUCCESS;
 }
 
-int32_t RemoteFastAudioCapturerSourceInner::CreateCapture(const struct AudioPort &capturePort)
+int32_t RemoteFastAudioCapturerSourceInner::CreateCapture(const struct AudioPort& capturePort)
 {
     CHECK_AND_RETURN_RET_LOG(audioAdapter_ != nullptr, ERR_INVALID_HANDLE, "CreateCapture: audio adapter is null.");
     struct AudioSampleAttributes param;
     InitAttrs(param);
-    param.type = attr_.audioStreamFlag == AUDIO_FLAG_VOIP_FAST ? AudioCategory::AUDIO_MMAP_VOIP :
-        AudioCategory::AUDIO_MMAP_NOIRQ;
+    param.type = attr_.audioStreamFlag == AUDIO_FLAG_VOIP_FAST ? AudioCategory::AUDIO_MMAP_VOIP
+                                                               : AudioCategory::AUDIO_MMAP_NOIRQ;
 
     struct AudioDeviceDescriptor deviceDesc;
     deviceDesc.portId = capturePort.portId;
     deviceDesc.pins = AudioPortPin::PIN_IN_MIC;
     deviceDesc.desc = "";
     int32_t ret = audioAdapter_->CreateCapture(deviceDesc, param, audioCapture_, this, captureId_);
-    CHECK_AND_RETURN_RET_LOG(ret == SUCCESS && audioCapture_ != nullptr, ret,
-        "Create capture fail, ret %{public}d.", ret);
+    CHECK_AND_RETURN_RET_LOG(
+        ret == SUCCESS && audioCapture_ != nullptr, ret, "Create capture fail, ret %{public}d.", ret);
     if (param.type == AudioCategory::AUDIO_MMAP_NOIRQ || param.type == AudioCategory::AUDIO_MMAP_VOIP) {
         InitAshmem(param); // The remote fast source first start
     }
@@ -315,7 +314,7 @@ int32_t RemoteFastAudioCapturerSourceInner::CreateCapture(const struct AudioPort
     return SUCCESS;
 }
 
-int32_t RemoteFastAudioCapturerSourceInner::InitAshmem(const struct AudioSampleAttributes &attrs)
+int32_t RemoteFastAudioCapturerSourceInner::InitAshmem(const struct AudioSampleAttributes& attrs)
 {
     CHECK_AND_RETURN_RET_LOG(audioCapture_ != nullptr, ERR_INVALID_HANDLE, "InitAshmem: Audio capture is null.");
 
@@ -324,17 +323,18 @@ int32_t RemoteFastAudioCapturerSourceInner::InitAshmem(const struct AudioSampleA
 
     struct AudioMmapBufferDescriptor desc;
     int32_t ret = audioCapture_->ReqMmapBuffer(reqSize, desc);
-    CHECK_AND_RETURN_RET_LOG((ret == 0), ERR_OPERATION_FAILED,
-        "InitAshmem require mmap buffer failed, ret %{public}d.", ret);
-    AUDIO_DEBUG_LOG("InitAshmem audio capture mmap buffer info, memoryFd[%{public}d] "
+    CHECK_AND_RETURN_RET_LOG(
+        (ret == 0), ERR_OPERATION_FAILED, "InitAshmem require mmap buffer failed, ret %{public}d.", ret);
+    AUDIO_DEBUG_LOG(
+        "InitAshmem audio capture mmap buffer info, memoryFd[%{public}d] "
         "totalBufferFrames [%{public}d] transferFrameSize[%{public}d] isShareable[%{public}d] offset[%{public}d]",
-        desc.memoryFd, desc.totalBufferFrames, desc.transferFrameSize,
-        desc.isShareable, desc.offset);
+        desc.memoryFd, desc.totalBufferFrames, desc.transferFrameSize, desc.isShareable, desc.offset);
 
     bufferFd_ = desc.memoryFd;
     int32_t periodFrameMaxSize = 1920000; // 192khz * 10s
-    CHECK_AND_RETURN_RET_LOG(desc.totalBufferFrames >= 0 && desc.transferFrameSize >= 0 &&
-        desc.transferFrameSize <= periodFrameMaxSize, ERR_OPERATION_FAILED,
+    CHECK_AND_RETURN_RET_LOG(
+        desc.totalBufferFrames >= 0 && desc.transferFrameSize >= 0 && desc.transferFrameSize <= periodFrameMaxSize,
+        ERR_OPERATION_FAILED,
         "ReqMmapBuffer invalid values: totalBufferFrames[%{public}d] transferFrameSize[%{public}d]",
         desc.totalBufferFrames, desc.transferFrameSize);
     bufferTotalFrameSize_ = desc.totalBufferFrames;
@@ -352,7 +352,7 @@ int32_t RemoteFastAudioCapturerSourceInner::InitAshmem(const struct AudioSampleA
     return SUCCESS;
 }
 
-void RemoteFastAudioCapturerSourceInner::InitAttrs(struct AudioSampleAttributes &attrs)
+void RemoteFastAudioCapturerSourceInner::InitAttrs(struct AudioSampleAttributes& attrs)
 {
     /* Initialization of audio parameters for playback */
     attrs.interleaved = CAPTURE_INTERLEAVED;
@@ -392,7 +392,7 @@ AudioFormat RemoteFastAudioCapturerSourceInner::ConvertToHdiFormat(HdiAdapterFor
     return hdiFormat;
 }
 
-inline std::string PrintRemoteAttr(const IAudioSourceAttr &attr)
+inline std::string PrintRemoteAttr(const IAudioSourceAttr& attr)
 {
     std::stringstream value;
     value << "adapterName[" << attr.adapterName << "] openMicSpeaker[" << attr.openMicSpeaker << "] ";
@@ -403,11 +403,10 @@ inline std::string PrintRemoteAttr(const IAudioSourceAttr &attr)
     return value.str();
 }
 
-int32_t RemoteFastAudioCapturerSourceInner::GetMmapBufferInfo(int &fd, uint32_t &totalSizeInframe,
-    uint32_t &spanSizeInframe, uint32_t &byteSizePerFrame)
+int32_t RemoteFastAudioCapturerSourceInner::GetMmapBufferInfo(
+    int& fd, uint32_t& totalSizeInframe, uint32_t& spanSizeInframe, uint32_t& byteSizePerFrame)
 {
-    CHECK_AND_RETURN_RET_LOG(bufferFd_ != INVALID_FD, ERR_INVALID_HANDLE,
-        "buffer fd has been released!");
+    CHECK_AND_RETURN_RET_LOG(bufferFd_ != INVALID_FD, ERR_INVALID_HANDLE, "buffer fd has been released!");
     fd = bufferFd_;
     totalSizeInframe = bufferTotalFrameSize_;
     spanSizeInframe = eachReadFrameSize_;
@@ -415,11 +414,11 @@ int32_t RemoteFastAudioCapturerSourceInner::GetMmapBufferInfo(int &fd, uint32_t 
     return SUCCESS;
 }
 
-int32_t RemoteFastAudioCapturerSourceInner::GetMmapHandlePosition(uint64_t &frames, int64_t &timeSec,
-    int64_t &timeNanoSec)
+int32_t RemoteFastAudioCapturerSourceInner::GetMmapHandlePosition(
+    uint64_t& frames, int64_t& timeSec, int64_t& timeNanoSec)
 {
-    CHECK_AND_RETURN_RET_LOG(audioCapture_ != nullptr, ERR_INVALID_HANDLE,
-        "GetMmapHandlePosition: Audio capture is null.");
+    CHECK_AND_RETURN_RET_LOG(
+        audioCapture_ != nullptr, ERR_INVALID_HANDLE, "GetMmapHandlePosition: Audio capture is null.");
 
     struct AudioTimeStamp timestamp;
     int32_t ret = audioCapture_->GetMmapPosition(frames, timestamp);
@@ -427,7 +426,8 @@ int32_t RemoteFastAudioCapturerSourceInner::GetMmapHandlePosition(uint64_t &fram
 
     int64_t maxSec = 9223372036; // (9223372036 + 1) * 10^9 > INT64_MAX, seconds should not bigger than it.
     CHECK_AND_RETURN_RET_LOG(timestamp.tvSec >= 0 && timestamp.tvSec <= maxSec && timestamp.tvNSec >= 0 &&
-        timestamp.tvNSec <= SECOND_TO_NANOSECOND, ERR_OPERATION_FAILED,
+                                 timestamp.tvNSec <= SECOND_TO_NANOSECOND,
+        ERR_OPERATION_FAILED,
         "Hdi GetMmapPosition get invaild second:%{public}" PRId64 " or nanosecond:%{public}" PRId64 " !",
         timestamp.tvSec, timestamp.tvNSec);
     timeSec = timestamp.tvSec;
@@ -436,7 +436,7 @@ int32_t RemoteFastAudioCapturerSourceInner::GetMmapHandlePosition(uint64_t &fram
     return SUCCESS;
 }
 
-int32_t RemoteFastAudioCapturerSourceInner::CaptureFrame(char *frame, uint64_t requestBytes, uint64_t &replyBytes)
+int32_t RemoteFastAudioCapturerSourceInner::CaptureFrame(char* frame, uint64_t requestBytes, uint64_t& replyBytes)
 {
     AUDIO_DEBUG_LOG("Capture frame is not supported.");
     return SUCCESS;
@@ -449,7 +449,7 @@ int32_t RemoteFastAudioCapturerSourceInner::CheckPositionTime()
     int64_t timeSec = 0;
     int64_t timeNanoSec = 0;
     int64_t maxHandleCost = 10000000; // ns
-    int64_t waitTime = 10000000; // 10ms
+    int64_t waitTime = 10000000;      // 10ms
     while (tryCount-- > 0) {
         ClockTime::RelativeSleep(waitTime); // us
         int32_t ret = GetMmapHandlePosition(frames, timeSec, timeNanoSec);
@@ -472,8 +472,8 @@ int32_t RemoteFastAudioCapturerSourceInner::Start(void)
     AUDIO_INFO_LOG("RemoteFastAudioCapturerSourceInner::Start");
     if (!isCapturerCreated_.load()) {
         int32_t err = CreateCapture(audioPort_);
-        CHECK_AND_RETURN_RET_LOG(err == SUCCESS, ERR_NOT_STARTED,
-            "Create capture failed, Audio Port: %{public}d.", audioPort_.portId);
+        CHECK_AND_RETURN_RET_LOG(
+            err == SUCCESS, ERR_NOT_STARTED, "Create capture failed, Audio Port: %{public}d.", audioPort_.portId);
     }
 
     if (started_.load()) {
@@ -486,8 +486,8 @@ int32_t RemoteFastAudioCapturerSourceInner::Start(void)
     CHECK_AND_RETURN_RET_LOG(ret == 0, ERR_NOT_STARTED, "Remote fast capturer start fail, ret %{public}d.", ret);
 
     ret = CheckPositionTime();
-    CHECK_AND_RETURN_RET_LOG(ret == SUCCESS, ERR_NOT_STARTED,
-        "Remote fast capturer check position time fail, ret %{public}d.", ret);
+    CHECK_AND_RETURN_RET_LOG(
+        ret == SUCCESS, ERR_NOT_STARTED, "Remote fast capturer check position time fail, ret %{public}d.", ret);
     started_.store(true);
 
     AUDIO_DEBUG_LOG("Start OK.");
@@ -589,7 +589,7 @@ int32_t RemoteFastAudioCapturerSourceInner::SetVolume(float left, float right)
     return ret;
 }
 
-int32_t RemoteFastAudioCapturerSourceInner::GetVolume(float &left, float &right)
+int32_t RemoteFastAudioCapturerSourceInner::GetVolume(float& left, float& right)
 {
     CHECK_AND_RETURN_RET_LOG(audioCapture_ != nullptr, ERR_INVALID_HANDLE, "GetVolume: Audio capture is null.");
     float val = 0;
@@ -611,7 +611,7 @@ int32_t RemoteFastAudioCapturerSourceInner::SetMute(bool isMute)
     return SUCCESS;
 }
 
-int32_t RemoteFastAudioCapturerSourceInner::GetMute(bool &isMute)
+int32_t RemoteFastAudioCapturerSourceInner::GetMute(bool& isMute)
 {
     CHECK_AND_RETURN_RET_LOG(audioCapture_ != nullptr, ERR_INVALID_HANDLE, "GetMute: Audio capture is null.");
     bool isHdiMute = false;
@@ -629,20 +629,19 @@ uint64_t RemoteFastAudioCapturerSourceInner::GetTransactionId()
     return ERR_NOT_SUPPORTED;
 }
 
-int32_t RemoteFastAudioCapturerSourceInner::GetPresentationPosition(uint64_t& frames, int64_t& timeSec,
-    int64_t& timeNanoSec)
+int32_t RemoteFastAudioCapturerSourceInner::GetPresentationPosition(
+    uint64_t& frames, int64_t& timeSec, int64_t& timeNanoSec)
 {
     return ERR_OPERATION_FAILED;
 }
 
-std::string RemoteFastAudioCapturerSourceInner::GetAudioParameter(const AudioParamKey key,
-                                                                  const std::string &condition)
+std::string RemoteFastAudioCapturerSourceInner::GetAudioParameter(const AudioParamKey key, const std::string& condition)
 {
     AUDIO_WARNING_LOG("not supported yet");
     return "";
 }
 
-int32_t RemoteFastAudioCapturerSourceInner::SetInputPortPin(DeviceType inputDevice, AudioRouteNode &source)
+int32_t RemoteFastAudioCapturerSourceInner::SetInputPortPin(DeviceType inputDevice, AudioRouteNode& source)
 {
     int32_t ret = SUCCESS;
     switch (inputDevice) {
@@ -726,14 +725,14 @@ int32_t RemoteFastAudioCapturerSourceInner::SetAudioScene(AudioScene audioScene,
     struct AudioSceneDescriptor scene;
     scene.scene.id = GetAudioCategory(audioScene);
     scene.desc.pins = AudioPortPin::PIN_IN_MIC;
-    CHECK_AND_RETURN_RET_LOG(audioScene >= AUDIO_SCENE_DEFAULT && audioScene < AUDIO_SCENE_MAX,
-        ERR_INVALID_PARAM, "invalid audioScene");
+    CHECK_AND_RETURN_RET_LOG(
+        audioScene >= AUDIO_SCENE_DEFAULT && audioScene < AUDIO_SCENE_MAX, ERR_INVALID_PARAM, "invalid audioScene");
 
     AUDIO_DEBUG_LOG("AudioCapturerSource::SelectScene start");
     int32_t ret = audioCapture_->SelectScene(scene);
     AUDIO_DEBUG_LOG("AudioCapturerSource::SelectScene over");
-    CHECK_AND_RETURN_RET_LOG(ret >= 0, ERR_OPERATION_FAILED,
-        "AudioCapturerSource: Select scene FAILED: %{public}d", ret);
+    CHECK_AND_RETURN_RET_LOG(
+        ret >= 0, ERR_OPERATION_FAILED, "AudioCapturerSource: Select scene FAILED: %{public}d", ret);
     AUDIO_DEBUG_LOG("AudioCapturerSource::Select audio scene SUCCESS: %{public}d", audioScene);
     return SUCCESS;
 }
@@ -756,7 +755,7 @@ uint32_t RemoteFastAudioCapturerSourceInner::PcmFormatToBits(HdiAdapterFormat fo
     }
 }
 
-void RemoteFastAudioCapturerSourceInner::RegisterWakeupCloseCallback(IAudioSourceCallback *callback)
+void RemoteFastAudioCapturerSourceInner::RegisterWakeupCloseCallback(IAudioSourceCallback* callback)
 {
     AUDIO_WARNING_LOG("RegisterWakeupCloseCallback FAILED");
 }
@@ -767,7 +766,7 @@ void RemoteFastAudioCapturerSourceInner::RegisterAudioCapturerSourceCallback(
     AUDIO_WARNING_LOG("RegisterAudioCapturerSourceCallback FAILED");
 }
 
-void RemoteFastAudioCapturerSourceInner::RegisterParameterCallback(IAudioSourceCallback *callback)
+void RemoteFastAudioCapturerSourceInner::RegisterParameterCallback(IAudioSourceCallback* callback)
 {
     AUDIO_INFO_LOG("register params callback");
     paramCb_ = callback;
@@ -779,11 +778,11 @@ void RemoteFastAudioCapturerSourceInner::RegisterParameterCallback(IAudioSourceC
 #endif
 }
 
-void RemoteFastAudioCapturerSourceInner::OnAudioParamChange(const std::string &adapterName, const AudioParamKey key,
-    const std::string &condition, const std::string &value)
+void RemoteFastAudioCapturerSourceInner::OnAudioParamChange(
+    const std::string& adapterName, const AudioParamKey key, const std::string& condition, const std::string& value)
 {
-    AUDIO_INFO_LOG("Audio param change event, key:%{public}d, condition:%{public}s, value:%{public}s",
-        key, condition.c_str(), value.c_str());
+    AUDIO_INFO_LOG("Audio param change event, key:%{public}d, condition:%{public}s, value:%{public}s", key,
+        condition.c_str(), value.c_str());
     if (key == AudioParamKey::PARAM_KEY_STATE) {
         ClearCapture();
     }
@@ -798,17 +797,17 @@ float RemoteFastAudioCapturerSourceInner::GetMaxAmplitude()
     return 0;
 }
 
-int32_t RemoteFastAudioCapturerSourceInner::UpdateAppsUid(const int32_t appsUid[PA_MAX_OUTPUTS_PER_SOURCE],
-    const size_t size)
+int32_t RemoteFastAudioCapturerSourceInner::UpdateAppsUid(
+    const int32_t appsUid[PA_MAX_OUTPUTS_PER_SOURCE], const size_t size)
 {
     AUDIO_WARNING_LOG("not supported.");
     return ERR_NOT_SUPPORTED;
 }
 
-int32_t RemoteFastAudioCapturerSourceInner::UpdateAppsUid(const std::vector<int32_t> &appsUid)
+int32_t RemoteFastAudioCapturerSourceInner::UpdateAppsUid(const std::vector<int32_t>& appsUid)
 {
     AUDIO_WARNING_LOG("not supported.");
     return ERR_NOT_SUPPORTED;
 }
 } // namespace AudioStandard
-} // namesapce OHOS
+} // namespace OHOS

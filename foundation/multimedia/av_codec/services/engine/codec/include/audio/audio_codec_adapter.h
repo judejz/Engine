@@ -26,13 +26,13 @@ namespace OHOS {
 namespace MediaAVCodec {
 class AudioCodecAdapter : public CodecBase, public NoCopyable {
 public:
-    explicit AudioCodecAdapter(const std::string &name);
+    explicit AudioCodecAdapter(const std::string& name);
 
     ~AudioCodecAdapter() override;
 
-    int32_t SetCallback(const std::shared_ptr<AVCodecCallback> &callback) override;
+    int32_t SetCallback(const std::shared_ptr<AVCodecCallback>& callback) override;
 
-    int32_t Configure(const Format &format) override;
+    int32_t Configure(const Format& format) override;
 
     int32_t Start() override;
 
@@ -46,11 +46,11 @@ public:
 
     int32_t NotifyEos() override;
 
-    int32_t SetParameter(const Format &format) override;
+    int32_t SetParameter(const Format& format) override;
 
-    int32_t GetOutputFormat(Format &format) override;
+    int32_t GetOutputFormat(Format& format) override;
 
-    int32_t QueueInputBuffer(uint32_t index, const AVCodecBufferInfo &info, AVCodecBufferFlag flag) override;
+    int32_t QueueInputBuffer(uint32_t index, const AVCodecBufferInfo& info, AVCodecBufferFlag flag) override;
 
     int32_t ReleaseOutputBuffer(uint32_t index) override;
 
@@ -68,7 +68,7 @@ private:
     int32_t doResume();
     int32_t doRelease();
     int32_t doInit();
-    int32_t doConfigure(const Format &format);
+    int32_t doConfigure(const Format& format);
     std::string_view stateToString(CodecState state);
 };
 } // namespace MediaAVCodec

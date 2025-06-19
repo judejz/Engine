@@ -88,11 +88,10 @@ typedef struct Region {
         int32_t y;
         uint32_t w;
         uint32_t h;
-    } *rects;
+    } * rects;
     /** if rectNumber is 0, fill the Buffer dirty size by default */
     int32_t rectNumber;
-}Region;
-
+} Region;
 
 /**
  * @brief Indicates the operation code in the function OH_NativeWindow_NativeWindowHandleOpt.
@@ -456,8 +455,7 @@ void OH_NativeWindow_DestroyNativeWindowBuffer(OHNativeWindowBuffer* buffer);
  * @since 8
  * @version 1.0
  */
-int32_t OH_NativeWindow_NativeWindowRequestBuffer(OHNativeWindow *window,
-    OHNativeWindowBuffer **buffer, int *fenceFd);
+int32_t OH_NativeWindow_NativeWindowRequestBuffer(OHNativeWindow* window, OHNativeWindowBuffer** buffer, int* fenceFd);
 
 /**
  * @brief Flushes the <b>OHNativeWindowBuffer</b> filled with the content to the buffer queue through an \n
@@ -472,8 +470,8 @@ int32_t OH_NativeWindow_NativeWindowRequestBuffer(OHNativeWindow *window,
  * @since 8
  * @version 1.0
  */
-int32_t OH_NativeWindow_NativeWindowFlushBuffer(OHNativeWindow *window, OHNativeWindowBuffer *buffer,
-    int fenceFd, Region region);
+int32_t OH_NativeWindow_NativeWindowFlushBuffer(
+    OHNativeWindow* window, OHNativeWindowBuffer* buffer, int fenceFd, Region region);
 
 /**
  * @brief Get the last flushed <b>OHNativeWindowBuffer</b> from an <b>OHNativeWindow</b> instance.
@@ -489,10 +487,10 @@ int32_t OH_NativeWindow_NativeWindowFlushBuffer(OHNativeWindow *window, OHNative
  * @deprecated since 12
  * @useinstead OH_NativeWindow_GetLastFlushedBufferV2
  */
-int32_t OH_NativeWindow_GetLastFlushedBuffer(OHNativeWindow *window, OHNativeWindowBuffer **buffer,
-    int *fenceFd, float matrix[16]);
+int32_t OH_NativeWindow_GetLastFlushedBuffer(
+    OHNativeWindow* window, OHNativeWindowBuffer** buffer, int* fenceFd, float matrix[16]);
 
- /**
+/**
  * @brief Returns the <b>OHNativeWindowBuffer</b> to the buffer queue through an <b>OHNativeWindow</b> instance, \n
  * without filling in any content. The <b>OHNativeWindowBuffer</b> can be used for another request.
  *
@@ -503,7 +501,7 @@ int32_t OH_NativeWindow_GetLastFlushedBuffer(OHNativeWindow *window, OHNativeWin
  * @since 8
  * @version 1.0
  */
-int32_t OH_NativeWindow_NativeWindowAbortBuffer(OHNativeWindow *window, OHNativeWindowBuffer *buffer);
+int32_t OH_NativeWindow_NativeWindowAbortBuffer(OHNativeWindow* window, OHNativeWindowBuffer* buffer);
 
 /**
  * @brief Sets or obtains the attributes of a native window, including the width, height, and content format.
@@ -516,7 +514,7 @@ int32_t OH_NativeWindow_NativeWindowAbortBuffer(OHNativeWindow *window, OHNative
  * @since 8
  * @version 1.0
  */
-int32_t OH_NativeWindow_NativeWindowHandleOpt(OHNativeWindow *window, int code, ...);
+int32_t OH_NativeWindow_NativeWindowHandleOpt(OHNativeWindow* window, int code, ...);
 
 /**
  * @brief Obtains the pointer to a <b>BufferHandle</b> of an <b>OHNativeWindowBuffer</b> instance.
@@ -527,7 +525,7 @@ int32_t OH_NativeWindow_NativeWindowHandleOpt(OHNativeWindow *window, int code, 
  * @since 8
  * @version 1.0
  */
-BufferHandle *OH_NativeWindow_GetBufferHandleFromNative(OHNativeWindowBuffer *buffer);
+BufferHandle* OH_NativeWindow_GetBufferHandleFromNative(OHNativeWindowBuffer* buffer);
 
 /**
  * @brief Adds the reference count of a native object.
@@ -538,7 +536,7 @@ BufferHandle *OH_NativeWindow_GetBufferHandleFromNative(OHNativeWindowBuffer *bu
  * @since 8
  * @version 1.0
  */
-int32_t OH_NativeWindow_NativeObjectReference(void *obj);
+int32_t OH_NativeWindow_NativeObjectReference(void* obj);
 
 /**
  * @brief Decreases the reference count of a native object and, when the reference count reaches 0, \n
@@ -550,7 +548,7 @@ int32_t OH_NativeWindow_NativeObjectReference(void *obj);
  * @since 8
  * @version 1.0
  */
-int32_t OH_NativeWindow_NativeObjectUnreference(void *obj);
+int32_t OH_NativeWindow_NativeObjectUnreference(void* obj);
 
 /**
  * @brief Obtains the magic ID of a native object.
@@ -561,7 +559,7 @@ int32_t OH_NativeWindow_NativeObjectUnreference(void *obj);
  * @since 8
  * @version 1.0
  */
-int32_t OH_NativeWindow_GetNativeObjectMagic(void *obj);
+int32_t OH_NativeWindow_GetNativeObjectMagic(void* obj);
 
 /**
  * @brief Sets scalingMode of a native window.
@@ -575,8 +573,8 @@ int32_t OH_NativeWindow_GetNativeObjectMagic(void *obj);
  * @version 1.0
  * @deprecated(since = "10")
  */
-int32_t OH_NativeWindow_NativeWindowSetScalingMode(OHNativeWindow *window, uint32_t sequence,
-                                                   OHScalingMode scalingMode);
+int32_t OH_NativeWindow_NativeWindowSetScalingMode(
+    OHNativeWindow* window, uint32_t sequence, OHScalingMode scalingMode);
 
 /**
  * @brief Sets metaData of a native window.
@@ -591,8 +589,8 @@ int32_t OH_NativeWindow_NativeWindowSetScalingMode(OHNativeWindow *window, uint3
  * @version 1.0
  * @deprecated(since = "10")
  */
-int32_t OH_NativeWindow_NativeWindowSetMetaData(OHNativeWindow *window, uint32_t sequence, int32_t size,
-                                                const OHHDRMetaData *metaData);
+int32_t OH_NativeWindow_NativeWindowSetMetaData(
+    OHNativeWindow* window, uint32_t sequence, int32_t size, const OHHDRMetaData* metaData);
 
 /**
  * @brief Sets metaDataSet of a native window.
@@ -608,8 +606,8 @@ int32_t OH_NativeWindow_NativeWindowSetMetaData(OHNativeWindow *window, uint32_t
  * @version 1.0
  * @deprecated(since = "10")
  */
-int32_t OH_NativeWindow_NativeWindowSetMetaDataSet(OHNativeWindow *window, uint32_t sequence, OHHDRMetadataKey key,
-                                                   int32_t size, const uint8_t *metaData);
+int32_t OH_NativeWindow_NativeWindowSetMetaDataSet(
+    OHNativeWindow* window, uint32_t sequence, OHHDRMetadataKey key, int32_t size, const uint8_t* metaData);
 
 /**
  * @brief Sets tunnel handle of a native window.
@@ -622,7 +620,7 @@ int32_t OH_NativeWindow_NativeWindowSetMetaDataSet(OHNativeWindow *window, uint3
  * @version 1.0
  * @deprecated(since = "10")
  */
-int32_t OH_NativeWindow_NativeWindowSetTunnelHandle(OHNativeWindow *window, const OHExtDataHandle *handle);
+int32_t OH_NativeWindow_NativeWindowSetTunnelHandle(OHNativeWindow* window, const OHExtDataHandle* handle);
 
 /**
  * @brief Get surfaceId from native window.
@@ -634,7 +632,7 @@ int32_t OH_NativeWindow_NativeWindowSetTunnelHandle(OHNativeWindow *window, cons
  * @since 12
  * @version 1.0
  */
-int32_t OH_NativeWindow_GetSurfaceId(OHNativeWindow *window, uint64_t *surfaceId);
+int32_t OH_NativeWindow_GetSurfaceId(OHNativeWindow* window, uint64_t* surfaceId);
 
 /**
  * @brief Creates an <b>OHNativeWindow</b> instance.\n
@@ -646,7 +644,7 @@ int32_t OH_NativeWindow_GetSurfaceId(OHNativeWindow *window, uint64_t *surfaceId
  * @since 12
  * @version 1.0
  */
-int32_t OH_NativeWindow_CreateNativeWindowFromSurfaceId(uint64_t surfaceId, OHNativeWindow **window);
+int32_t OH_NativeWindow_CreateNativeWindowFromSurfaceId(uint64_t surfaceId, OHNativeWindow** window);
 
 /**
  * @brief Attach a buffer to an <b>OHNativeWindow</b> instance.
@@ -658,7 +656,7 @@ int32_t OH_NativeWindow_CreateNativeWindowFromSurfaceId(uint64_t surfaceId, OHNa
  * @since 12
  * @version 1.0
  */
-int32_t OH_NativeWindow_NativeWindowAttachBuffer(OHNativeWindow *window, OHNativeWindowBuffer *buffer);
+int32_t OH_NativeWindow_NativeWindowAttachBuffer(OHNativeWindow* window, OHNativeWindowBuffer* buffer);
 
 /**
  * @brief Detach a buffer from an <b>OHNativeWindow</b> instance.
@@ -670,7 +668,7 @@ int32_t OH_NativeWindow_NativeWindowAttachBuffer(OHNativeWindow *window, OHNativ
  * @since 12
  * @version 1.0
  */
-int32_t OH_NativeWindow_NativeWindowDetachBuffer(OHNativeWindow *window, OHNativeWindowBuffer *buffer);
+int32_t OH_NativeWindow_NativeWindowDetachBuffer(OHNativeWindow* window, OHNativeWindowBuffer* buffer);
 
 /**
  * @brief Sets scalingMode of a native window.
@@ -682,7 +680,7 @@ int32_t OH_NativeWindow_NativeWindowDetachBuffer(OHNativeWindow *window, OHNativ
  * @since 12
  * @version 1.0
  */
-int32_t OH_NativeWindow_NativeWindowSetScalingModeV2(OHNativeWindow *window, OHScalingModeV2 scalingMode);
+int32_t OH_NativeWindow_NativeWindowSetScalingModeV2(OHNativeWindow* window, OHScalingModeV2 scalingMode);
 
 /**
  * @brief Set native window buffer hold.
@@ -692,7 +690,7 @@ int32_t OH_NativeWindow_NativeWindowSetScalingModeV2(OHNativeWindow *window, OHS
  * @since 12
  * @version 1.0
  */
-void OH_NativeWindow_SetBufferHold(OHNativeWindow *window);
+void OH_NativeWindow_SetBufferHold(OHNativeWindow* window);
 
 /**
  * @brief Write an OHNativeWindow to an OHIPCParcel.
@@ -704,7 +702,7 @@ void OH_NativeWindow_SetBufferHold(OHNativeWindow *window);
  * @since 12
  * @version 1.0
  */
-int32_t OH_NativeWindow_WriteToParcel(OHNativeWindow *window, OHIPCParcel *parcel);
+int32_t OH_NativeWindow_WriteToParcel(OHNativeWindow* window, OHIPCParcel* parcel);
 
 /**
  * @brief Read an OHNativeWindow from an OHIPCParcel.
@@ -717,7 +715,7 @@ int32_t OH_NativeWindow_WriteToParcel(OHNativeWindow *window, OHIPCParcel *parce
  * @since 12
  * @version 1.0
  */
-int32_t OH_NativeWindow_ReadFromParcel(OHIPCParcel *parcel, OHNativeWindow **window);
+int32_t OH_NativeWindow_ReadFromParcel(OHIPCParcel* parcel, OHNativeWindow** window);
 
 /**
  * @brief Get the last flushed <b>OHNativeWindowBuffer</b> from an <b>OHNativeWindow</b> instance.
@@ -733,8 +731,8 @@ int32_t OH_NativeWindow_ReadFromParcel(OHIPCParcel *parcel, OHNativeWindow **win
  * @since 12
  * @version 1.0
  */
-int32_t OH_NativeWindow_GetLastFlushedBufferV2(OHNativeWindow *window, OHNativeWindowBuffer **buffer,
-    int *fenceFd, float matrix[16]);
+int32_t OH_NativeWindow_GetLastFlushedBufferV2(
+    OHNativeWindow* window, OHNativeWindowBuffer** buffer, int* fenceFd, float matrix[16]);
 
 #ifdef __cplusplus
 }

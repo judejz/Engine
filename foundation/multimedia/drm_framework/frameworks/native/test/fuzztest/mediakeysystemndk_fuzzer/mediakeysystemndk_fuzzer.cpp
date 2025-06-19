@@ -13,7 +13,6 @@
  * limitations under the License.
  */
 
-
 #include <string>
 #include <refbase.h>
 #include <securec.h>
@@ -54,17 +53,16 @@ const int32_t OFFRESPONSELEN = 50;
 const int32_t DATAMAXSIZE = 12288;
 namespace OHOS {
 namespace DrmStandard {
-Drm_ErrCode TestSystemEventCallBack(DRM_EventType eventType, unsigned char *info, int32_t infoLen, char *extra)
+Drm_ErrCode TestSystemEventCallBack(DRM_EventType eventType, unsigned char* info, int32_t infoLen, char* extra)
 {
     return DRM_ERR_OK;
 }
 
-Drm_ErrCode TestSystemEventCallBackWithObj(MediaKeySystem *mediaKeySystem, DRM_EventType eventType,
-    uint8_t *info, int32_t infoLen, char *extra)
+Drm_ErrCode TestSystemEventCallBackWithObj(
+    MediaKeySystem* mediaKeySystem, DRM_EventType eventType, uint8_t* info, int32_t infoLen, char* extra)
 {
     DRM_INFO_LOG("TestSystemEventCallBackWithObj ok");
-    DRM_INFO_LOG("Event: the mediaKeySystem object is: 0x%{public}06" PRIXPTR,
-        FAKE_POINTER(mediaKeySystem));
+    DRM_INFO_LOG("Event: the mediaKeySystem object is: 0x%{public}06" PRIXPTR, FAKE_POINTER(mediaKeySystem));
     DRM_INFO_LOG("Event: event type: %d", eventType);
     DRM_INFO_LOG("Event: the info body is: ");
     if (info != nullptr) {
@@ -103,8 +101,8 @@ void MediaKeySystemNdkFuzzer::GenerateDeviceCertificate()
     DRM_INFO_LOG("MediaKeySystemNdkFuzzer::GenerateDeviceCertificate start");
     unsigned char request[12288] = { 0 }; // 12288:request len
     int32_t requestLen = 12288;           // 12288:request len
-    char defaultUrl[2048] = { 0 };       // 2048:url len
-    int32_t defaultUrlLen = 2048;        // 2048:url len
+    char defaultUrl[2048] = { 0 };        // 2048:url len
+    int32_t defaultUrlLen = 2048;         // 2048:url len
     OH_MediaKeySystem_GenerateKeySystemRequest(mediaKeySystem, request, &requestLen, defaultUrl, defaultUrlLen);
     uint8_t response[12288] = OFFRESPONSE;
     int32_t responseLen = sizeof(response);
@@ -147,8 +145,8 @@ void MediaKeySystemNdkFuzzer::GenerateLicense()
     }
     uint8_t mediaKeyId[64] = { 0 }; // 64:OFFLINE_MEDIA_KEY_ID_LEN
     int32_t mediaKeyIdLen = 64;     // 64:OFFLINE_MEDIA_KEY_ID_LEN
-    OH_MediaKeySession_ProcessMediaKeyResponse(mediaKeySession, keySessionResponse, keySessionResponseLen,
-        mediaKeyId, &mediaKeyIdLen);
+    OH_MediaKeySession_ProcessMediaKeyResponse(
+        mediaKeySession, keySessionResponse, keySessionResponseLen, mediaKeyId, &mediaKeyIdLen);
 }
 
 void MediaKeySystemNdkFuzzer::Init()
@@ -172,17 +170,17 @@ void MediaKeySystemNdkFuzzer::Deinitialize()
     DRM_INFO_LOG("MediaKeySystemNdkFuzzer::Deinitialize end");
 }
 
-bool MediaKeySystemNdkFuzzer::FuzzTestMediaKeySystemConfigurationNdk(uint8_t *rawData, size_t size)
+bool MediaKeySystemNdkFuzzer::FuzzTestMediaKeySystemConfigurationNdk(uint8_t* rawData, size_t size)
 {
     DRM_INFO_LOG("MediaKeySystemNdkFuzzer::FuzzTestMediaKeySystemConfigurationNdk start");
     if (rawData == nullptr) {
         return false;
     }
     Init();
-    MediaKeySystemObject *tmp = new MediaKeySystemObject(nullptr);
-    MediaKeySystem *tmpSystem = reinterpret_cast<MediaKeySystemObject *>(tmp);
-    const char *name = reinterpret_cast<const char *>(rawData);
-    const char *value = reinterpret_cast<const char *>(rawData);
+    MediaKeySystemObject* tmp = new MediaKeySystemObject(nullptr);
+    MediaKeySystem* tmpSystem = reinterpret_cast<MediaKeySystemObject*>(tmp);
+    const char* name = reinterpret_cast<const char*>(rawData);
+    const char* value = reinterpret_cast<const char*>(rawData);
     OH_MediaKeySystem_SetConfigurationString(mediaKeySystem, name, value);
     char destValue[size];
     char val[OFFRESPONSELEN];
@@ -191,30 +189,30 @@ bool MediaKeySystemNdkFuzzer::FuzzTestMediaKeySystemConfigurationNdk(uint8_t *ra
     OH_MediaKeySystem_GetConfigurationString(mediaKeySystem, name, destValue, size);
     OH_MediaKeySystem_SetConfigurationByteArray(mediaKeySystem, name, rawData, size);
     memset_s(destValue, size, 0, size);
-    OH_MediaKeySystem_GetConfigurationByteArray(mediaKeySystem, name,
-        reinterpret_cast<uint8_t *>(destValue), reinterpret_cast<int32_t *>(&size));
+    OH_MediaKeySystem_GetConfigurationByteArray(
+        mediaKeySystem, name, reinterpret_cast<uint8_t*>(destValue), reinterpret_cast<int32_t*>(&size));
     OH_MediaKeySystem_SetConfigurationString(tmpSystem, name, value);
     OH_MediaKeySystem_GetConfigurationString(tmpSystem, name, destValue, size);
     OH_MediaKeySystem_SetConfigurationByteArray(tmpSystem, name, rawData, size);
-    OH_MediaKeySystem_GetConfigurationByteArray(tmpSystem, "deviceUniqueId",
-        reinterpret_cast<uint8_t *>(val), reinterpret_cast<int32_t *>(&valLen));
-    OH_MediaKeySystem_GetConfigurationByteArray(tmpSystem, name,
-        reinterpret_cast<uint8_t *>(destValue), reinterpret_cast<int32_t *>(&size));
+    OH_MediaKeySystem_GetConfigurationByteArray(
+        tmpSystem, "deviceUniqueId", reinterpret_cast<uint8_t*>(val), reinterpret_cast<int32_t*>(&valLen));
+    OH_MediaKeySystem_GetConfigurationByteArray(
+        tmpSystem, name, reinterpret_cast<uint8_t*>(destValue), reinterpret_cast<int32_t*>(&size));
     delete tmp;
     Deinitialize();
     DRM_INFO_LOG("MediaKeySystemNdkFuzzer::FuzzTestMediaKeySystemConfigurationNdk end");
     return true;
 }
 
-bool MediaKeySystemNdkFuzzer::FuzzTestMediaKeySystemGetNdk(uint8_t *rawData, size_t size)
+bool MediaKeySystemNdkFuzzer::FuzzTestMediaKeySystemGetNdk(uint8_t* rawData, size_t size)
 {
     DRM_INFO_LOG("MediaKeySystemNdkFuzzer::FuzzTestMediaKeySystemGetNdk start");
     if (rawData == nullptr) {
         return false;
     }
     Init();
-    MediaKeySystemObject *tmp = new MediaKeySystemObject(nullptr);
-    MediaKeySystem *tmpSystem = reinterpret_cast<MediaKeySystemObject *>(tmp);
+    MediaKeySystemObject* tmp = new MediaKeySystemObject(nullptr);
+    MediaKeySystem* tmpSystem = reinterpret_cast<MediaKeySystemObject*>(tmp);
     DRM_Statistics statistics;
     memset_s(&statistics, sizeof(DRM_Statistics), 0, sizeof(DRM_Statistics));
     DRM_ContentProtectionLevel contentProtectionLevel = CONTENT_PROTECTION_LEVEL_UNKNOWN;
@@ -228,19 +226,19 @@ bool MediaKeySystemNdkFuzzer::FuzzTestMediaKeySystemGetNdk(uint8_t *rawData, siz
     return true;
 }
 
-bool MediaKeySystemNdkFuzzer::FuzzTestMediaKeySystemDeviceCertificateNdk(uint8_t *rawData, size_t size)
+bool MediaKeySystemNdkFuzzer::FuzzTestMediaKeySystemDeviceCertificateNdk(uint8_t* rawData, size_t size)
 {
     DRM_INFO_LOG("MediaKeySystemNdkFuzzer::FuzzTestMediaKeySystemDeviceCertificateNdk start");
     if (rawData == nullptr || size < sizeof(int32_t)) {
         return false;
     }
     Init();
-    MediaKeySystemObject *tmp = new MediaKeySystemObject(nullptr);
-    MediaKeySystem *tmpSystem = reinterpret_cast<MediaKeySystemObject *>(tmp);
+    MediaKeySystemObject* tmp = new MediaKeySystemObject(nullptr);
+    MediaKeySystem* tmpSystem = reinterpret_cast<MediaKeySystemObject*>(tmp);
     unsigned char request[12288] = { 0 }; // 12288:request len
     int32_t requestLen = size % 12288;    // 12288:request len
-    char defaultUrl[2048] = { 0 };       // 2048:url len
-    int32_t defaultUrlLen = size % 2048; // 2048:url len
+    char defaultUrl[2048] = { 0 };        // 2048:url len
+    int32_t defaultUrlLen = size % 2048;  // 2048:url len
     OH_MediaKeySystem_GenerateKeySystemRequest(tmpSystem, request, &requestLen, defaultUrl, defaultUrlLen);
     requestLen = sizeof(request);
     defaultUrlLen = sizeof(defaultUrl);
@@ -261,16 +259,16 @@ bool MediaKeySystemNdkFuzzer::FuzzTestMediaKeySystemDeviceCertificateNdk(uint8_t
     return true;
 }
 
-bool MediaKeySystemNdkFuzzer::FuzzTestMediaKeySystemCertificateOperationNdk(uint8_t *rawData, size_t size)
+bool MediaKeySystemNdkFuzzer::FuzzTestMediaKeySystemCertificateOperationNdk(uint8_t* rawData, size_t size)
 {
     DRM_INFO_LOG("MediaKeySystemNdkFuzzer::FuzzTestMediaKeySystemCertificateOperationNdk start");
     if (rawData == nullptr || size < sizeof(int32_t)) {
         return false;
     }
     Init();
-    MediaKeySystemObject *tmp = new MediaKeySystemObject(nullptr);
-    MediaKeySystem *tmpSystem = reinterpret_cast<MediaKeySystemObject *>(tmp);
-    DRM_ContentProtectionLevel *contentProtectionLevel = reinterpret_cast<DRM_ContentProtectionLevel *>(rawData);
+    MediaKeySystemObject* tmp = new MediaKeySystemObject(nullptr);
+    MediaKeySystem* tmpSystem = reinterpret_cast<MediaKeySystemObject*>(tmp);
+    DRM_ContentProtectionLevel* contentProtectionLevel = reinterpret_cast<DRM_ContentProtectionLevel*>(rawData);
 
     OH_MediaKeySystem_SetMediaKeySystemCallback(tmpSystem, &TestSystemEventCallBack);
     OH_MediaKeySystem_SetMediaKeySystemCallback(mediaKeySystem, &TestSystemEventCallBack);
@@ -278,7 +276,7 @@ bool MediaKeySystemNdkFuzzer::FuzzTestMediaKeySystemCertificateOperationNdk(uint
     OH_MediaKeySystem_SetCallback(tmpSystem, &TestSystemEventCallBackWithObj);
     OH_MediaKeySystem_SetCallback(mediaKeySystem, &TestSystemEventCallBackWithObj);
 
-    MediaKeySession *session = nullptr;
+    MediaKeySession* session = nullptr;
     OH_MediaKeySystem_CreateMediaKeySession(tmpSystem, contentProtectionLevel, &session);
 
     OH_MediaKeySystem_CreateMediaKeySession(mediaKeySystem, &ContentProtectionLevel, &session);
@@ -302,7 +300,7 @@ bool MediaKeySystemNdkFuzzer::FuzzTestMediaKeySystemCertificateOperationNdk(uint
     return true;
 }
 
-bool MediaKeySystemNdkFuzzer::FuzzTestMediaKeySystemLicenseOperationNdk(uint8_t *rawData, size_t size)
+bool MediaKeySystemNdkFuzzer::FuzzTestMediaKeySystemLicenseOperationNdk(uint8_t* rawData, size_t size)
 {
     if (rawData == nullptr || size < sizeof(int32_t)) {
         return false;
@@ -312,19 +310,18 @@ bool MediaKeySystemNdkFuzzer::FuzzTestMediaKeySystemLicenseOperationNdk(uint8_t 
     OH_MediaKeySystem_CreateMediaKeySession(mediaKeySystem, &ContentProtectionLevel, &mediaKeySession);
     GenerateLicense();
     DRM_OfflineMediakeyIdArray offlineMediaKeyIds;
-    MediaKeySystemObject *tmp = new MediaKeySystemObject(nullptr);
-    MediaKeySystem *tmpSystem = reinterpret_cast<MediaKeySystemObject *>(tmp);
+    MediaKeySystemObject* tmp = new MediaKeySystemObject(nullptr);
+    MediaKeySystem* tmpSystem = reinterpret_cast<MediaKeySystemObject*>(tmp);
     OH_MediaKeySystem_GetOfflineMediaKeyIds(tmpSystem, &offlineMediaKeyIds);
     OH_MediaKeySystem_GetOfflineMediaKeyIds(mediaKeySystem, &offlineMediaKeyIds);
     DRM_OfflineMediaKeyStatus status = OFFLINE_MEDIA_KEY_STATUS_UNKNOWN;
     OH_MediaKeySystem_GetOfflineMediaKeyStatus(tmpSystem, rawData, size, &status);
-    OH_MediaKeySystem_GetOfflineMediaKeyStatus(mediaKeySystem, offlineMediaKeyIds.ids[0],
-        offlineMediaKeyIds.idsLen[0], &status);
+    OH_MediaKeySystem_GetOfflineMediaKeyStatus(
+        mediaKeySystem, offlineMediaKeyIds.ids[0], offlineMediaKeyIds.idsLen[0], &status);
     OH_MediaKeySystem_ClearOfflineMediaKeys(tmpSystem, rawData, size);
-    OH_MediaKeySystem_ClearOfflineMediaKeys(mediaKeySystem, offlineMediaKeyIds.ids[0],
-        offlineMediaKeyIds.idsLen[0]);
-    OH_MediaKeySystem_GetOfflineMediaKeyStatus(mediaKeySystem, offlineMediaKeyIds.ids[0],
-        offlineMediaKeyIds.idsLen[0], &status);
+    OH_MediaKeySystem_ClearOfflineMediaKeys(mediaKeySystem, offlineMediaKeyIds.ids[0], offlineMediaKeyIds.idsLen[0]);
+    OH_MediaKeySystem_GetOfflineMediaKeyStatus(
+        mediaKeySystem, offlineMediaKeyIds.ids[0], offlineMediaKeyIds.idsLen[0], &status);
     OH_MediaKeySystem_Destroy(tmpSystem);
     if (mediaKeySession != nullptr) {
         OH_MediaKeySession_Destroy(mediaKeySession);
@@ -336,7 +333,7 @@ bool MediaKeySystemNdkFuzzer::FuzzTestMediaKeySystemLicenseOperationNdk(uint8_t 
 }
 } // namespace DrmStandard
 
-bool FuzzMediaKeySystemNdk(uint8_t *data, size_t size)
+bool FuzzMediaKeySystemNdk(uint8_t* data, size_t size)
 {
     if (data == nullptr) {
         return true;
@@ -349,10 +346,10 @@ bool FuzzMediaKeySystemNdk(uint8_t *data, size_t size)
     testMediaSystem.FuzzTestMediaKeySystemLicenseOperationNdk(data, size);
     return true;
 }
-} // namesapce OHOS
+} // namespace OHOS
 
 /* Fuzzer entry point */
-extern "C" int LLVMFuzzerTestOneInput(uint8_t *data, size_t size)
+extern "C" int LLVMFuzzerTestOneInput(uint8_t* data, size_t size)
 {
     /* Run your code on data */
     uint8_t rawData[DATAMAXSIZE] = { 0 };

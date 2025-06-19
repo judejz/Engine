@@ -23,32 +23,28 @@
 
 namespace {
 // should be same with OH_AudioScene in native_audio_common.h
-const std::set<OHOS::AudioStandard::AudioScene> INVALID_AUDIO_SCENES = {
-    OHOS::AudioStandard::AUDIO_SCENE_DEFAULT,
-    OHOS::AudioStandard::AUDIO_SCENE_RINGING,
-    OHOS::AudioStandard::AUDIO_SCENE_PHONE_CALL,
-    OHOS::AudioStandard::AUDIO_SCENE_PHONE_CHAT,
-    OHOS::AudioStandard::AUDIO_SCENE_VOICE_RINGING
-};
-}
+const std::set<OHOS::AudioStandard::AudioScene> INVALID_AUDIO_SCENES = { OHOS::AudioStandard::AUDIO_SCENE_DEFAULT,
+    OHOS::AudioStandard::AUDIO_SCENE_RINGING, OHOS::AudioStandard::AUDIO_SCENE_PHONE_CALL,
+    OHOS::AudioStandard::AUDIO_SCENE_PHONE_CHAT, OHOS::AudioStandard::AUDIO_SCENE_VOICE_RINGING };
+} // namespace
 using OHOS::AudioStandard::OHAudioManager;
-static OHOS::AudioStandard::OHAudioManager *convertManager(OH_AudioManager *audioManager)
+static OHOS::AudioStandard::OHAudioManager* convertManager(OH_AudioManager* audioManager)
 {
-    return (OHAudioManager*) audioManager;
+    return (OHAudioManager*)audioManager;
 }
 
-OH_AudioCommon_Result OH_GetAudioManager(OH_AudioManager **audioManager)
+OH_AudioCommon_Result OH_GetAudioManager(OH_AudioManager** audioManager)
 {
     if (audioManager == nullptr) {
         AUDIO_ERR_LOG("invalid OH_AudioManager");
         return AUDIOCOMMON_RESULT_ERROR_INVALID_PARAM;
     }
-    OHAudioManager *manager = OHAudioManager::GetInstance();
-    *audioManager = (OH_AudioManager *)manager;
+    OHAudioManager* manager = OHAudioManager::GetInstance();
+    *audioManager = (OH_AudioManager*)manager;
     return AUDIOCOMMON_RESULT_SUCCESS;
 }
 
-OH_AudioCommon_Result OH_GetAudioScene(OH_AudioManager* manager, OH_AudioScene *scene)
+OH_AudioCommon_Result OH_GetAudioScene(OH_AudioManager* manager, OH_AudioScene* scene)
 {
     if (manager == nullptr || scene == nullptr) {
         AUDIO_ERR_LOG("invalid OH_AudioManager or scene");
@@ -60,7 +56,7 @@ OH_AudioCommon_Result OH_GetAudioScene(OH_AudioManager* manager, OH_AudioScene *
 
 namespace OHOS {
 namespace AudioStandard {
-OHAudioManager *OHAudioManager::GetInstance()
+OHAudioManager* OHAudioManager::GetInstance()
 {
     static OHAudioManager manager;
     return &manager;
@@ -78,5 +74,5 @@ AudioScene OHAudioManager::GetAudioScene()
     }
     return scene;
 }
-}  // namespace AudioStandard
-}  // namespace OHOS
+} // namespace AudioStandard
+} // namespace OHOS

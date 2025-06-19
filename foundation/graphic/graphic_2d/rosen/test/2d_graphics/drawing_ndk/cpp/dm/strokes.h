@@ -26,7 +26,7 @@ public:
     ~Strokes2() override {};
 
 protected:
-    void OnTestFunction(OH_Drawing_Canvas *canvas) override;
-    OH_Drawing_Path *fPath = nullptr;
+    void OnTestFunction(OH_Drawing_Canvas* canvas) override;
+    OH_Drawing_Path* fPath = nullptr;
 };
 #endif // STROKES_H

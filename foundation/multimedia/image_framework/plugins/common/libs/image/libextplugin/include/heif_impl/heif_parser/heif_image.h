@@ -72,33 +72,33 @@ public:
 
     void SetThumbnailImage(heif_item_id id);
 
-    void AddThumbnailImage(const std::shared_ptr<HeifImage> &img);
+    void AddThumbnailImage(const std::shared_ptr<HeifImage>& img);
 
     bool IsThumbnailImage() const;
 
-    const std::vector<std::shared_ptr<HeifImage>> &GetThumbnailImages() const;
+    const std::vector<std::shared_ptr<HeifImage>>& GetThumbnailImages() const;
 
     bool IsAuxImage() const;
 
-    const std::string &GetAuxImageType() const;
+    const std::string& GetAuxImageType() const;
 
     std::vector<std::shared_ptr<HeifImage>> GetAuxImages() const;
 
     std::shared_ptr<HeifImage> GetAlphaImage() const;
 
-    void SetAuxImage(heif_item_id id, const std::string &aux_type);
+    void SetAuxImage(heif_item_id id, const std::string& aux_type);
 
     void AddAuxImage(std::shared_ptr<HeifImage> img);
 
-    const std::vector<std::shared_ptr<HeifMetadata>> &GetAllMetadata() const;
+    const std::vector<std::shared_ptr<HeifMetadata>>& GetAllMetadata() const;
 
     void AddMetadata(std::shared_ptr<HeifMetadata> metadata);
 
-    const std::shared_ptr<const HeifNclxColorProfile> &GetNclxColorProfile() const;
+    const std::shared_ptr<const HeifNclxColorProfile>& GetNclxColorProfile() const;
 
-    const std::shared_ptr<const HeifRawColorProfile> &GetRawColorProfile() const;
+    const std::shared_ptr<const HeifRawColorProfile>& GetRawColorProfile() const;
 
-    void SetColorProfile(const std::shared_ptr<const HeifColorProfile> &profile);
+    void SetColorProfile(const std::shared_ptr<const HeifColorProfile>& profile);
     void SetGainmapMasterImage(heif_item_id id);
     void AddGainmapImage(std::shared_ptr<HeifImage>& img);
     std::shared_ptr<HeifImage> GetGainmapImage() const;

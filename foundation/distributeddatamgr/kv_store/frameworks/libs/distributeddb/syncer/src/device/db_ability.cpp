@@ -22,13 +22,13 @@
 namespace DistributedDB {
 DbAbility::DbAbility()
 {
-    for (const auto &item : SyncConfig::ABILITYBITS) {
+    for (const auto& item : SyncConfig::ABILITYBITS) {
         dbAbilityItemSet_.insert(item);
     }
     dbAbility_.resize(SyncConfig::ABILITYBITS.back().first + SyncConfig::ABILITYBITS.back().second);
 }
 
-DbAbility::DbAbility(const DbAbility &other)
+DbAbility::DbAbility(const DbAbility& other)
 {
     if (&other != this) {
         dbAbility_ = other.dbAbility_;
@@ -36,7 +36,7 @@ DbAbility::DbAbility(const DbAbility &other)
     }
 }
 
-DbAbility& DbAbility::operator=(const DbAbility &other)
+DbAbility& DbAbility::operator=(const DbAbility& other)
 {
     if (&other != this) {
         dbAbility_ = other.dbAbility_;
@@ -45,19 +45,19 @@ DbAbility& DbAbility::operator=(const DbAbility &other)
     return *this;
 }
 
-bool DbAbility::operator==(const DbAbility &other) const
+bool DbAbility::operator==(const DbAbility& other) const
 {
     return (dbAbility_ == other.dbAbility_) && (dbAbilityItemSet_ == other.dbAbilityItemSet_);
 }
 
-int DbAbility::Serialize(Parcel &parcel, const DbAbility &curAbility)
+int DbAbility::Serialize(Parcel& parcel, const DbAbility& curAbility)
 {
     uint32_t div = curAbility.GetAbilityBitsLen() / SERIALIZE_BIT_SIZE;
     uint32_t buffLen = (curAbility.GetAbilityBitsLen() % SERIALIZE_BIT_SIZE != 0) ? div + 1 : div;
     std::vector<uint64_t> dstBuf(buffLen, 0);
     uint32_t buffOffset = 0;
     uint32_t innerBuffOffset = 0;
-    const std::vector<bool> &abilityBuff = curAbility.GetDbAbilityBuff();
+    const std::vector<bool>& abilityBuff = curAbility.GetDbAbilityBuff();
     for (uint32_t pos = 0; pos < curAbility.GetAbilityBitsLen(); pos++, innerBuffOffset++) {
         if (innerBuffOffset >= SERIALIZE_BIT_SIZE) {
             innerBuffOffset = 0;
@@ -69,7 +69,7 @@ int DbAbility::Serialize(Parcel &parcel, const DbAbility &curAbility)
     return parcel.WriteVector<uint64_t>(dstBuf);
 }
 
-int DbAbility::DeSerialize(Parcel &parcel, DbAbility &curAbility)
+int DbAbility::DeSerialize(Parcel& parcel, DbAbility& curAbility)
 {
     if (!parcel.IsContinueRead()) {
         return E_OK;
@@ -95,19 +95,19 @@ int DbAbility::DeSerialize(Parcel &parcel, DbAbility &curAbility)
     return E_OK;
 }
 
-uint32_t DbAbility::CalculateLen(const DbAbility &curAbility)
+uint32_t DbAbility::CalculateLen(const DbAbility& curAbility)
 {
     uint32_t div = curAbility.GetAbilityBitsLen() / SERIALIZE_BIT_SIZE;
     uint32_t buffLen = (curAbility.GetAbilityBitsLen() % SERIALIZE_BIT_SIZE != 0) ? div + 1 : div;
     return Parcel::GetVectorLen<uint64_t>(std::vector<uint64_t>(buffLen, 0));
 }
 
-void DbAbility::SetDbAbilityBuff(const std::vector<bool> &buff)
+void DbAbility::SetDbAbilityBuff(const std::vector<bool>& buff)
 {
     dbAbility_ = buff;
 }
 
-const std::vector<bool> &DbAbility::GetDbAbilityBuff() const
+const std::vector<bool>& DbAbility::GetDbAbilityBuff() const
 {
     return dbAbility_;
 }
@@ -117,14 +117,14 @@ uint32_t DbAbility::GetAbilityBitsLen() const
     return dbAbility_.size();
 }
 
-uint8_t DbAbility::GetAbilityItem(const AbilityItem &abilityType) const
+uint8_t DbAbility::GetAbilityItem(const AbilityItem& abilityType) const
 {
     uint8_t data = 0;
     auto iter = dbAbilityItemSet_.find(abilityType);
     if (iter != dbAbilityItemSet_.end()) {
         if ((iter->first + iter->second) > dbAbility_.size()) {
-            LOGE("[DbAbility] abilityType is error, start=%" PRIu32 ", use_bit=%" PRIu32 ", totalLen=%zu",
-                iter->first, iter->second, dbAbility_.size());
+            LOGE("[DbAbility] abilityType is error, start=%" PRIu32 ", use_bit=%" PRIu32 ", totalLen=%zu", iter->first,
+                iter->second, dbAbility_.size());
             return 0;
         }
         uint32_t skip = 0;
@@ -138,7 +138,7 @@ uint8_t DbAbility::GetAbilityItem(const AbilityItem &abilityType) const
     return data;
 }
 
-int DbAbility::SetAbilityItem(const AbilityItem &abilityType, uint8_t data)
+int DbAbility::SetAbilityItem(const AbilityItem& abilityType, uint8_t data)
 {
     auto iter = dbAbilityItemSet_.find(abilityType);
     if (iter != dbAbilityItemSet_.end()) {

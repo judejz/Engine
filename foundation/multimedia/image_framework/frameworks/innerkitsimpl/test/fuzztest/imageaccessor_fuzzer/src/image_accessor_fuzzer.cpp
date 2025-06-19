@@ -43,7 +43,7 @@ namespace OHOS {
 namespace Media {
 using namespace std;
 
-void JpegAccessorTest(const uint8_t *data, size_t size)
+void JpegAccessorTest(const uint8_t* data, size_t size)
 {
     IMAGE_LOGI("%{public}s IN", __func__);
     int fd = ConvertDataToFd(data, size);
@@ -72,7 +72,7 @@ void JpegAccessorTest(const uint8_t *data, size_t size)
     IMAGE_LOGI("%{public}s SUCCESS", __func__);
 }
 
-void PngAccessorTest(const uint8_t *data, size_t size)
+void PngAccessorTest(const uint8_t* data, size_t size)
 {
     IMAGE_LOGI("%{public}s IN", __func__);
     int fd = ConvertDataToFd(data, size, "image/png");
@@ -96,7 +96,7 @@ void PngAccessorTest(const uint8_t *data, size_t size)
     IMAGE_LOGI("%{public}s SUCCESS", __func__);
 }
 
-void WebpAccessorTest(const uint8_t *data, size_t size)
+void WebpAccessorTest(const uint8_t* data, size_t size)
 {
     IMAGE_LOGI("%{public}s IN", __func__);
     int fd = ConvertDataToFd(data, size, "image/webp");
@@ -126,7 +126,7 @@ void WebpAccessorTest(const uint8_t *data, size_t size)
     IMAGE_LOGI("%{public}s SUCCESS", __func__);
 }
 
-void HeifAccessorTest(const uint8_t *data, size_t size)
+void HeifAccessorTest(const uint8_t* data, size_t size)
 {
     IMAGE_LOGI("%{public}s IN", __func__);
     int fd = ConvertDataToFd(data, size, "image/heif");
@@ -150,7 +150,7 @@ void HeifAccessorTest(const uint8_t *data, size_t size)
     IMAGE_LOGI("%{public}s SUCCESS", __func__);
 }
 
-void DngAccessorTest(const uint8_t *data, size_t size)
+void DngAccessorTest(const uint8_t* data, size_t size)
 {
     IMAGE_LOGI("%{public}s IN", __func__);
     int fd = ConvertDataToFd(data, size, "image/dng");
@@ -174,7 +174,7 @@ void DngAccessorTest(const uint8_t *data, size_t size)
     IMAGE_LOGI("%{public}s SUCCESS", __func__);
 }
 
-void AccessorTest001(const uint8_t *data, size_t size)
+void AccessorTest001(const uint8_t* data, size_t size)
 {
     JpegAccessorTest(data, size);
     PngAccessorTest(data, size);
@@ -183,7 +183,7 @@ void AccessorTest001(const uint8_t *data, size_t size)
     DngAccessorTest(data, size);
 }
 
-void DataBufTest(const uint8_t *data, size_t size)
+void DataBufTest(const uint8_t* data, size_t size)
 {
     if (size == 0) {
         return;
@@ -223,8 +223,8 @@ void AccessorTest002(const uint8_t* data, size_t size)
         return;
     }
     BufferMetadataStream::MemoryMode mode = BufferMetadataStream::MemoryMode::Dynamic;
-    std::shared_ptr<MetadataAccessor> metadataAccessor1 = MetadataAccessorFactory::Create(const_cast<uint8_t*>(data),
-        size, mode);
+    std::shared_ptr<MetadataAccessor> metadataAccessor1 =
+        MetadataAccessorFactory::Create(const_cast<uint8_t*>(data), size, mode);
     MetadataAccessorFuncTest001(metadataAccessor1);
     std::shared_ptr<MetadataAccessor> metadataAccessor2 = MetadataAccessorFactory::Create(fd);
     MetadataAccessorFuncTest001(metadataAccessor2);
@@ -234,7 +234,7 @@ void AccessorTest002(const uint8_t* data, size_t size)
 } // namespace OHOS
 
 /* Fuzzer entry point */
-extern "C" int LLVMFuzzerTestOneInput(const uint8_t *data, size_t size)
+extern "C" int LLVMFuzzerTestOneInput(const uint8_t* data, size_t size)
 {
     /* Run your code on data */
     OHOS::Media::DataBufTest(data, size);

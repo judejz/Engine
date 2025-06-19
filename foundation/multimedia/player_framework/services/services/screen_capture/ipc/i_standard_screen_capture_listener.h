@@ -34,12 +34,7 @@ public:
     /**
      * IPC code ID
      */
-    enum ScreenCaptureListenerMsg {
-        ON_ERROR = 0,
-        ON_AUDIO_AVAILABLE = 1,
-        ON_VIDEO_AVAILABLE = 2,
-        ON_STAGE_CHANGE = 3
-    };
+    enum ScreenCaptureListenerMsg { ON_ERROR = 0, ON_AUDIO_AVAILABLE = 1, ON_VIDEO_AVAILABLE = 2, ON_STAGE_CHANGE = 3 };
 
     DECLARE_INTERFACE_DESCRIPTOR(u"IStandardScreenCaptureListener");
 };

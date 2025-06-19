@@ -30,68 +30,68 @@ using namespace DistributedDB;
 using namespace DistributedDBUnitTest;
 
 namespace {
-    std::string g_testDir;
-    std::string g_identifier;
+std::string g_testDir;
+std::string g_identifier;
 
-    KvStoreDelegateManager g_mgr(APP_ID, USER_ID);
-    DBStatus g_kvNbDelegateStatus = INVALID_ARGS;
-    KvStoreNbDelegate *g_kvNbDelegatePtr = nullptr;
-    auto g_kvNbDelegateCallback = bind(&DistributedDBToolsUnitTest::KvStoreNbDelegateCallback,
-        std::placeholders::_1, std::placeholders::_2, std::ref(g_kvNbDelegateStatus), std::ref(g_kvNbDelegatePtr));
+KvStoreDelegateManager g_mgr(APP_ID, USER_ID);
+DBStatus g_kvNbDelegateStatus = INVALID_ARGS;
+KvStoreNbDelegate* g_kvNbDelegatePtr = nullptr;
+auto g_kvNbDelegateCallback = bind(&DistributedDBToolsUnitTest::KvStoreNbDelegateCallback, std::placeholders::_1,
+    std::placeholders::_2, std::ref(g_kvNbDelegateStatus), std::ref(g_kvNbDelegatePtr));
 
-    const std::string BASE_SCHEMA_STRING = "{\"SCHEMA_VERSION\" : \"1.0\","
-        "\"SCHEMA_MODE\" : \"COMPATIBLE\","
-        "\"SCHEMA_DEFINE\" : {"
-           "\"name\" : \"STRING\","
-           "\"id\" : \"INTEGER\","
-           "\"father\" :  {"
-                   "\"name\" : \"STRING\","
-                   "\"id\" : \"INTEGER\""
-               "},"
-           "\"phone\" : \"INTEGER\""
-       "},"
-       "\"SCHEMA_INDEXES\" : ";
+const std::string BASE_SCHEMA_STRING = "{\"SCHEMA_VERSION\" : \"1.0\","
+                                       "\"SCHEMA_MODE\" : \"COMPATIBLE\","
+                                       "\"SCHEMA_DEFINE\" : {"
+                                       "\"name\" : \"STRING\","
+                                       "\"id\" : \"INTEGER\","
+                                       "\"father\" :  {"
+                                       "\"name\" : \"STRING\","
+                                       "\"id\" : \"INTEGER\""
+                                       "},"
+                                       "\"phone\" : \"INTEGER\""
+                                       "},"
+                                       "\"SCHEMA_INDEXES\" : ";
 
-    const std::string JSON_VALUE ="{\"name\":\"Tom\","
-        "\"id\":10,"
-        "\"father\":{\"name\":\"Jim\", \"id\":20},"
-        "\"phone\":20}";
+const std::string JSON_VALUE = "{\"name\":\"Tom\","
+                               "\"id\":10,"
+                               "\"father\":{\"name\":\"Jim\", \"id\":20},"
+                               "\"phone\":20}";
 
-    void GenerateSchemaString(std::string &schema, const std::string &indexString)
-    {
-        schema = BASE_SCHEMA_STRING + indexString + "}";
-    }
+void GenerateSchemaString(std::string& schema, const std::string& indexString)
+{
+    schema = BASE_SCHEMA_STRING + indexString + "}";
+}
 
-    std::string GetKvStoreDirectory(const std::string &userId, const std::string &appId, const std::string &storeId)
-    {
-        string identifier = DBCommon::GenerateIdentifierId(storeId, appId, userId);
-        string hashIdentifierName = DBCommon::TransferHashString(identifier);
-        string identifierName = DBCommon::TransferStringToHex(hashIdentifierName);
-        string filePath = g_testDir + "/" + identifierName + "/" + DBConstant::SINGLE_SUB_DIR + "/main/";
-        filePath += DBConstant::SINGLE_VER_DATA_STORE + DBConstant::DB_EXTENSION;
-        return filePath;
-    }
+std::string GetKvStoreDirectory(const std::string& userId, const std::string& appId, const std::string& storeId)
+{
+    string identifier = DBCommon::GenerateIdentifierId(storeId, appId, userId);
+    string hashIdentifierName = DBCommon::TransferHashString(identifier);
+    string identifierName = DBCommon::TransferStringToHex(hashIdentifierName);
+    string filePath = g_testDir + "/" + identifierName + "/" + DBConstant::SINGLE_SUB_DIR + "/main/";
+    filePath += DBConstant::SINGLE_VER_DATA_STORE + DBConstant::DB_EXTENSION;
+    return filePath;
+}
 
-    bool CheckIndexFromDbFile(const::std::string &filePath, const std::string &indexName)
-    {
-        sqlite3 *db = nullptr;
-        if (sqlite3_open_v2(filePath.c_str(), &db, SQLITE_OPEN_URI | SQLITE_OPEN_READWRITE, nullptr) != SQLITE_OK) {
-            LOGD("DB open failed %s", filePath.c_str());
-            if (db != nullptr) {
-                (void)sqlite3_close_v2(db);
-            }
-            return false;
-        }
-
-        std::string querySQL = "select sql from sqlite_master where name = '" + indexName + "'";
-        int errCode = sqlite3_exec(db, querySQL.c_str(), nullptr, nullptr, nullptr);
-        (void)sqlite3_close_v2(db);
-        if (errCode == SQLITE_OK) {
-            return true;
+bool CheckIndexFromDbFile(const ::std::string& filePath, const std::string& indexName)
+{
+    sqlite3* db = nullptr;
+    if (sqlite3_open_v2(filePath.c_str(), &db, SQLITE_OPEN_URI | SQLITE_OPEN_READWRITE, nullptr) != SQLITE_OK) {
+        LOGD("DB open failed %s", filePath.c_str());
+        if (db != nullptr) {
+            (void)sqlite3_close_v2(db);
         }
         return false;
     }
+
+    std::string querySQL = "select sql from sqlite_master where name = '" + indexName + "'";
+    int errCode = sqlite3_exec(db, querySQL.c_str(), nullptr, nullptr, nullptr);
+    (void)sqlite3_close_v2(db);
+    if (errCode == SQLITE_OK) {
+        return true;
+    }
+    return false;
 }
+} // namespace
 
 class DistributedDBStorageIndexOptimizeTest : public testing::Test {
 public:
@@ -108,7 +108,7 @@ void DistributedDBStorageIndexOptimizeTest::SetUpTestCase(void)
     std::string identifier = DBCommon::TransferHashString(origIdentifier);
     g_identifier = DBCommon::TransferStringToHex(identifier);
     std::string dir = g_testDir + g_identifier + "/" + DBConstant::SINGLE_SUB_DIR;
-    DIR *dirTmp = opendir(dir.c_str());
+    DIR* dirTmp = opendir(dir.c_str());
     if (dirTmp == nullptr) {
         OS::MakeDBDirectory(dir);
     } else {
@@ -132,17 +132,15 @@ void DistributedDBStorageIndexOptimizeTest::SetUp(void)
     DistributedDBToolsUnitTest::PrintTestCaseInfo();
 }
 
-void DistributedDBStorageIndexOptimizeTest::TearDown(void)
-{
-}
+void DistributedDBStorageIndexOptimizeTest::TearDown(void) {}
 
 /**
-  * @tc.name: ParseAndCheckUnionIndex001
-  * @tc.desc: Test the Json union index parse and check function Open function
-  * @tc.type: FUNC
-  * @tc.require: AR000F3OPD
-  * @tc.author: xushaohua
-  */
+ * @tc.name: ParseAndCheckUnionIndex001
+ * @tc.desc: Test the Json union index parse and check function Open function
+ * @tc.type: FUNC
+ * @tc.require: AR000F3OPD
+ * @tc.author: xushaohua
+ */
 HWTEST_F(DistributedDBStorageIndexOptimizeTest, ParseAndCheckUnionIndex001, TestSize.Level1)
 {
     /**
@@ -213,12 +211,12 @@ HWTEST_F(DistributedDBStorageIndexOptimizeTest, ParseAndCheckUnionIndex001, Test
 }
 
 /**
-  * @tc.name: UnionIndexCreatTest001
-  * @tc.desc: Test the Json uoin index create function
-  * @tc.type: FUNC
-  * @tc.require: AR000F3OPD
-  * @tc.author: xushaohua
-  */
+ * @tc.name: UnionIndexCreatTest001
+ * @tc.desc: Test the Json uoin index create function
+ * @tc.type: FUNC
+ * @tc.require: AR000F3OPD
+ * @tc.author: xushaohua
+ */
 HWTEST_F(DistributedDBStorageIndexOptimizeTest, UnionIndexCreatTest001, TestSize.Level1)
 {
     /**
@@ -240,12 +238,12 @@ HWTEST_F(DistributedDBStorageIndexOptimizeTest, UnionIndexCreatTest001, TestSize
 }
 
 /**
-  * @tc.name: SuggestIndexTest001
-  * @tc.desc: Test the Suggest index verify function
-  * @tc.type: FUNC
-  * @tc.require: AR000F3OPE
-  * @tc.author: xushaohua
-  */
+ * @tc.name: SuggestIndexTest001
+ * @tc.desc: Test the Suggest index verify function
+ * @tc.type: FUNC
+ * @tc.require: AR000F3OPE
+ * @tc.author: xushaohua
+ */
 HWTEST_F(DistributedDBStorageIndexOptimizeTest, SuggestIndexTest001, TestSize.Level1)
 {
     std::string schema;
@@ -289,12 +287,12 @@ HWTEST_F(DistributedDBStorageIndexOptimizeTest, SuggestIndexTest001, TestSize.Le
 }
 
 /**
-  * @tc.name: SuggestIndexTest002
-  * @tc.desc: Test the Query parse sql the SuggestIndex
-  * @tc.type: FUNC
-  * @tc.require: AR000F3OPE
-  * @tc.author: xushaohua
-  */
+ * @tc.name: SuggestIndexTest002
+ * @tc.desc: Test the Query parse sql the SuggestIndex
+ * @tc.type: FUNC
+ * @tc.require: AR000F3OPE
+ * @tc.author: xushaohua
+ */
 HWTEST_F(DistributedDBStorageIndexOptimizeTest, SuggestIndexTest002, TestSize.Level1)
 {
     /**

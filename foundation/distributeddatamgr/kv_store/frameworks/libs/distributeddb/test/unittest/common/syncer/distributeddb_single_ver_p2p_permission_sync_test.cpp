@@ -31,26 +31,26 @@ using namespace DistributedDBUnitTest;
 using namespace std;
 
 namespace {
-    string g_testDir;
-    const string STORE_ID = "kv_stroe_permission_sync_test";
-    const int WAIT_TIME = 1000;
-    const std::string DEVICE_A = "real_device";
-    const std::string DEVICE_B = "deviceB";
-    const std::string DEVICE_C = "deviceC";
+string g_testDir;
+const string STORE_ID = "kv_stroe_permission_sync_test";
+const int WAIT_TIME = 1000;
+const std::string DEVICE_A = "real_device";
+const std::string DEVICE_B = "deviceB";
+const std::string DEVICE_C = "deviceC";
 
-    KvStoreDelegateManager g_mgr(APP_ID, USER_ID);
-    KvStoreConfig g_config;
-    DistributedDBToolsUnitTest g_tool;
-    DBStatus g_kvDelegateStatus = INVALID_ARGS;
-    KvStoreNbDelegate* g_kvDelegatePtr = nullptr;
-    VirtualCommunicatorAggregator* g_communicatorAggregator = nullptr;
-    KvVirtualDevice *g_deviceB = nullptr;
-    KvVirtualDevice *g_deviceC = nullptr;
+KvStoreDelegateManager g_mgr(APP_ID, USER_ID);
+KvStoreConfig g_config;
+DistributedDBToolsUnitTest g_tool;
+DBStatus g_kvDelegateStatus = INVALID_ARGS;
+KvStoreNbDelegate* g_kvDelegatePtr = nullptr;
+VirtualCommunicatorAggregator* g_communicatorAggregator = nullptr;
+KvVirtualDevice* g_deviceB = nullptr;
+KvVirtualDevice* g_deviceC = nullptr;
 
-    // the type of g_kvDelegateCallback is function<void(DBStatus, KvStoreDelegate*)>
-    auto g_kvDelegateCallback = bind(&DistributedDBToolsUnitTest::KvStoreNbDelegateCallback,
-        placeholders::_1, placeholders::_2, std::ref(g_kvDelegateStatus), std::ref(g_kvDelegatePtr));
-}
+// the type of g_kvDelegateCallback is function<void(DBStatus, KvStoreDelegate*)>
+auto g_kvDelegateCallback = bind(&DistributedDBToolsUnitTest::KvStoreNbDelegateCallback, placeholders::_1,
+    placeholders::_2, std::ref(g_kvDelegateStatus), std::ref(g_kvDelegatePtr));
+} // namespace
 
 class DistributedDBSingleVerP2PPermissionSyncTest : public testing::Test {
 public:
@@ -105,20 +105,18 @@ void DistributedDBSingleVerP2PPermissionSyncTest::SetUp(void)
     ASSERT_TRUE(g_kvDelegatePtr != nullptr);
     g_deviceB = new (std::nothrow) KvVirtualDevice(DEVICE_B);
     ASSERT_TRUE(g_deviceB != nullptr);
-    VirtualSingleVerSyncDBInterface *syncInterfaceB = new (std::nothrow) VirtualSingleVerSyncDBInterface();
+    VirtualSingleVerSyncDBInterface* syncInterfaceB = new (std::nothrow) VirtualSingleVerSyncDBInterface();
     ASSERT_TRUE(syncInterfaceB != nullptr);
     ASSERT_EQ(g_deviceB->Initialize(g_communicatorAggregator, syncInterfaceB), E_OK);
 
     g_deviceC = new (std::nothrow) KvVirtualDevice(DEVICE_C);
     ASSERT_TRUE(g_deviceC != nullptr);
-    VirtualSingleVerSyncDBInterface *syncInterfaceC = new (std::nothrow) VirtualSingleVerSyncDBInterface();
+    VirtualSingleVerSyncDBInterface* syncInterfaceC = new (std::nothrow) VirtualSingleVerSyncDBInterface();
     ASSERT_TRUE(syncInterfaceC != nullptr);
     ASSERT_EQ(g_deviceC->Initialize(g_communicatorAggregator, syncInterfaceC), E_OK);
 
-    auto permissionCheckCallback = [] (const std::string &userId, const std::string &appId, const std::string &storeId,
-        const std::string &deviceId, uint8_t flag) -> bool {
-            return true;
-        };
+    auto permissionCheckCallback = [](const std::string& userId, const std::string& appId, const std::string& storeId,
+                                       const std::string& deviceId, uint8_t flag) -> bool { return true; };
     EXPECT_EQ(g_mgr.SetPermissionCheckCallback(permissionCheckCallback), OK);
 }
 
@@ -147,28 +145,28 @@ void DistributedDBSingleVerP2PPermissionSyncTest::TearDown(void)
 }
 
 /**
-  * @tc.name: PermissionCheck001
-  * @tc.desc: deviceA PermissionCheck not pass test, SYNC_MODE_PUSH_ONLY
-  * @tc.type: FUNC
-  * @tc.require: AR000D4876
-  * @tc.author: wangchuanqing
-  */
+ * @tc.name: PermissionCheck001
+ * @tc.desc: deviceA PermissionCheck not pass test, SYNC_MODE_PUSH_ONLY
+ * @tc.type: FUNC
+ * @tc.require: AR000D4876
+ * @tc.author: wangchuanqing
+ */
 HWTEST_F(DistributedDBSingleVerP2PPermissionSyncTest, PermissionCheck001, TestSize.Level3)
 {
     /**
      * @tc.steps: step1. SetPermissionCheckCallback
      * @tc.expected: step1. return OK.
      */
-    auto permissionCheckCallback = [] (const std::string &userId, const std::string &appId, const std::string &storeId,
-        const std::string &deviceId, uint8_t flag) -> bool {
-            if (flag & CHECK_FLAG_SEND) {
-                LOGD("in RunPermissionCheck callback func, check not pass, flag:%d", flag);
-                return false;
-            } else {
-                LOGD("in RunPermissionCheck callback func, check pass, flag:%d", flag);
-                return true;
-            }
-        };
+    auto permissionCheckCallback = [](const std::string& userId, const std::string& appId, const std::string& storeId,
+                                       const std::string& deviceId, uint8_t flag) -> bool {
+        if (flag & CHECK_FLAG_SEND) {
+            LOGD("in RunPermissionCheck callback func, check not pass, flag:%d", flag);
+            return false;
+        } else {
+            LOGD("in RunPermissionCheck callback func, check pass, flag:%d", flag);
+            return true;
+        }
+    };
     EXPECT_EQ(g_mgr.SetPermissionCheckCallback(permissionCheckCallback), OK);
     DBStatus status = OK;
     std::vector<std::string> devices;
@@ -178,8 +176,8 @@ HWTEST_F(DistributedDBSingleVerP2PPermissionSyncTest, PermissionCheck001, TestSi
     /**
      * @tc.steps: step2. deviceA put {k1, v1}
      */
-    Key key = {'1'};
-    Value value = {'1'};
+    Key key = { '1' };
+    Value value = { '1' };
     status = g_kvDelegatePtr->Put(key, value);
     ASSERT_TRUE(status == OK);
 
@@ -196,7 +194,7 @@ HWTEST_F(DistributedDBSingleVerP2PPermissionSyncTest, PermissionCheck001, TestSi
      * status == PERMISSION_CHECK_FORBID_SYNC, deviceB and deviceC do not have {k1, v1}
      */
     ASSERT_TRUE(result.size() == devices.size());
-    for (const auto &pair : result) {
+    for (const auto& pair : result) {
         LOGD("dev %s, status %d", pair.first.c_str(), pair.second);
         EXPECT_TRUE(pair.second == PERMISSION_CHECK_FORBID_SYNC);
     }
@@ -210,28 +208,28 @@ HWTEST_F(DistributedDBSingleVerP2PPermissionSyncTest, PermissionCheck001, TestSi
 }
 
 /**
-  * @tc.name: PermissionCheck002
-  * @tc.desc: deviceA PermissionCheck not pass test, SYNC_MODE_PULL_ONLY
-  * @tc.type: FUNC
-  * @tc.require: AR000D4876
-  * @tc.author: wangchuanqing
-  */
+ * @tc.name: PermissionCheck002
+ * @tc.desc: deviceA PermissionCheck not pass test, SYNC_MODE_PULL_ONLY
+ * @tc.type: FUNC
+ * @tc.require: AR000D4876
+ * @tc.author: wangchuanqing
+ */
 HWTEST_F(DistributedDBSingleVerP2PPermissionSyncTest, PermissionCheck002, TestSize.Level3)
 {
     /**
      * @tc.steps: step1. SetPermissionCheckCallback
      * @tc.expected: step1. return OK.
      */
-    auto permissionCheckCallback = [] (const std::string &userId, const std::string &appId, const std::string &storeId,
-        const std::string &deviceId, uint8_t flag) -> bool {
-            if (flag & CHECK_FLAG_RECEIVE) {
-                LOGD("in RunPermissionCheck callback func, check not pass, flag:%d", flag);
-                return false;
-            } else {
-                LOGD("in RunPermissionCheck callback func, check pass, flag:%d", flag);
-                return true;
-            }
-        };
+    auto permissionCheckCallback = [](const std::string& userId, const std::string& appId, const std::string& storeId,
+                                       const std::string& deviceId, uint8_t flag) -> bool {
+        if (flag & CHECK_FLAG_RECEIVE) {
+            LOGD("in RunPermissionCheck callback func, check not pass, flag:%d", flag);
+            return false;
+        } else {
+            LOGD("in RunPermissionCheck callback func, check pass, flag:%d", flag);
+            return true;
+        }
+    };
 
     EXPECT_EQ(g_mgr.SetPermissionCheckCallback(permissionCheckCallback), OK);
 
@@ -243,15 +241,15 @@ HWTEST_F(DistributedDBSingleVerP2PPermissionSyncTest, PermissionCheck002, TestSi
     /**
      * @tc.steps: step2. deviceB put {k1, v1}
      */
-    Key key = {'1'};
-    Value value = {'1'};
+    Key key = { '1' };
+    Value value = { '1' };
     g_deviceB->PutData(key, value, 0, 0);
 
     /**
      * @tc.steps: step2. deviceB put {k2, v2}
      */
-    Key key2 = {'2'};
-    Value value2 = {'2'};
+    Key key2 = { '2' };
+    Value value2 = { '2' };
     g_deviceC->PutData(key2, value2, 0, 0);
     ASSERT_TRUE(status == OK);
 
@@ -268,7 +266,7 @@ HWTEST_F(DistributedDBSingleVerP2PPermissionSyncTest, PermissionCheck002, TestSi
      * status == PERMISSION_CHECK_FORBID_SYNC, DeviceA do not have {k1, VALUE_1}, {K2. VALUE_2}
      */
     ASSERT_TRUE(result.size() == devices.size());
-    for (const auto &pair : result) {
+    for (const auto& pair : result) {
         LOGD("dev %s, status %d", pair.first.c_str(), pair.second);
         EXPECT_TRUE(pair.second == PERMISSION_CHECK_FORBID_SYNC);
     }
@@ -280,28 +278,28 @@ HWTEST_F(DistributedDBSingleVerP2PPermissionSyncTest, PermissionCheck002, TestSi
 }
 
 /**
-  * @tc.name: PermissionCheck003
-  * @tc.desc: deviceA PermissionCheck not pass test, SYNC_MODE_PUSH_PULL
-  * @tc.type: FUNC
-  * @tc.require: AR000D4876
-  * @tc.author: wangchuanqing
-  */
+ * @tc.name: PermissionCheck003
+ * @tc.desc: deviceA PermissionCheck not pass test, SYNC_MODE_PUSH_PULL
+ * @tc.type: FUNC
+ * @tc.require: AR000D4876
+ * @tc.author: wangchuanqing
+ */
 HWTEST_F(DistributedDBSingleVerP2PPermissionSyncTest, PermissionCheck003, TestSize.Level3)
 {
     /**
      * @tc.steps: step1. SetPermissionCheckCallback
      * @tc.expected: step1. return OK.
      */
-    auto permissionCheckCallback = [] (const std::string &userId, const std::string &appId, const std::string &storeId,
-        const std::string &deviceId, uint8_t flag) -> bool {
-            if (flag & (CHECK_FLAG_SEND | CHECK_FLAG_RECEIVE)) {
-                LOGD("in RunPermissionCheck callback func, check not pass, flag:%d", flag);
-                return false;
-            } else {
-                LOGD("in RunPermissionCheck callback func, check pass, flag:%d", flag);
-                return true;
-            }
-        };
+    auto permissionCheckCallback = [](const std::string& userId, const std::string& appId, const std::string& storeId,
+                                       const std::string& deviceId, uint8_t flag) -> bool {
+        if (flag & (CHECK_FLAG_SEND | CHECK_FLAG_RECEIVE)) {
+            LOGD("in RunPermissionCheck callback func, check not pass, flag:%d", flag);
+            return false;
+        } else {
+            LOGD("in RunPermissionCheck callback func, check pass, flag:%d", flag);
+            return true;
+        }
+    };
     EXPECT_EQ(g_mgr.SetPermissionCheckCallback(permissionCheckCallback), OK);
 
     std::vector<std::string> devices;
@@ -311,23 +309,23 @@ HWTEST_F(DistributedDBSingleVerP2PPermissionSyncTest, PermissionCheck003, TestSi
     /**
      * @tc.steps: step2. deviceA put {k1, v1}
      */
-    Key key1 = {'1'};
-    Value value1 = {'1'};
+    Key key1 = { '1' };
+    Value value1 = { '1' };
     DBStatus status = g_kvDelegatePtr->Put(key1, value1);
     EXPECT_TRUE(status == OK);
 
     /**
      * @tc.steps: step2. deviceB put {k2, v2}
      */
-    Key key2 = {'2'};
-    Value value2 = {'2'};
+    Key key2 = { '2' };
+    Value value2 = { '2' };
     g_deviceB->PutData(key2, value2, 0, 0);
 
     /**
      * @tc.steps: step2. deviceB put {k3, v3}
      */
-    Key key3 = {'3'};
-    Value value3 = {'3'};
+    Key key3 = { '3' };
+    Value value3 = { '3' };
     g_deviceC->PutData(key3, value3, 0, 0);
 
     /**
@@ -340,7 +338,7 @@ HWTEST_F(DistributedDBSingleVerP2PPermissionSyncTest, PermissionCheck003, TestSi
     ASSERT_TRUE(status == OK);
 
     ASSERT_TRUE(result.size() == devices.size());
-    for (const auto &pair : result) {
+    for (const auto& pair : result) {
         LOGD("dev %s, status %d", pair.first.c_str(), pair.second);
         EXPECT_TRUE(pair.second == PERMISSION_CHECK_FORBID_SYNC);
     }
@@ -369,28 +367,28 @@ HWTEST_F(DistributedDBSingleVerP2PPermissionSyncTest, PermissionCheck003, TestSi
 }
 
 /**
-  * @tc.name: PermissionCheck004
-  * @tc.desc: deviceB and deviceC PermissionCheck not pass test, SYNC_MODE_PUSH_ONLY
-  * @tc.type: FUNC
-  * @tc.require: AR000D4876
-  * @tc.author: wangchuanqing
-  */
+ * @tc.name: PermissionCheck004
+ * @tc.desc: deviceB and deviceC PermissionCheck not pass test, SYNC_MODE_PUSH_ONLY
+ * @tc.type: FUNC
+ * @tc.require: AR000D4876
+ * @tc.author: wangchuanqing
+ */
 HWTEST_F(DistributedDBSingleVerP2PPermissionSyncTest, PermissionCheck004, TestSize.Level3)
 {
     /**
      * @tc.steps: step1. SetPermissionCheckCallback
      * @tc.expected: step1. return OK.
      */
-    auto permissionCheckCallback = [] (const std::string &userId, const std::string &appId, const std::string &storeId,
-        const std::string &deviceId, uint8_t flag) -> bool {
-            if (flag & CHECK_FLAG_RECEIVE) {
-                LOGD("in RunPermissionCheck callback func, check not pass, flag:%d", flag);
-                return false;
-            } else {
-                LOGD("in RunPermissionCheck callback func, check pass, flag:%d", flag);
-                return true;
-            }
-        };
+    auto permissionCheckCallback = [](const std::string& userId, const std::string& appId, const std::string& storeId,
+                                       const std::string& deviceId, uint8_t flag) -> bool {
+        if (flag & CHECK_FLAG_RECEIVE) {
+            LOGD("in RunPermissionCheck callback func, check not pass, flag:%d", flag);
+            return false;
+        } else {
+            LOGD("in RunPermissionCheck callback func, check pass, flag:%d", flag);
+            return true;
+        }
+    };
     EXPECT_EQ(g_mgr.SetPermissionCheckCallback(permissionCheckCallback), OK);
     DBStatus status = OK;
     std::vector<std::string> devices;
@@ -400,8 +398,8 @@ HWTEST_F(DistributedDBSingleVerP2PPermissionSyncTest, PermissionCheck004, TestSi
     /**
      * @tc.steps: step2. deviceA put {k1, v1}
      */
-    Key key = {'1'};
-    Value value = {'1'};
+    Key key = { '1' };
+    Value value = { '1' };
     status = g_kvDelegatePtr->Put(key, value);
     ASSERT_TRUE(status == OK);
 
@@ -418,7 +416,7 @@ HWTEST_F(DistributedDBSingleVerP2PPermissionSyncTest, PermissionCheck004, TestSi
      * status == PERMISSION_CHECK_FORBID_SYNC, deviceB and deviceC do not have {k1, v1}
      */
     ASSERT_TRUE(result.size() == devices.size());
-    for (const auto &pair : result) {
+    for (const auto& pair : result) {
         LOGD("dev %s, status %d", pair.first.c_str(), pair.second);
         EXPECT_TRUE(pair.second == PERMISSION_CHECK_FORBID_SYNC);
     }
@@ -432,28 +430,28 @@ HWTEST_F(DistributedDBSingleVerP2PPermissionSyncTest, PermissionCheck004, TestSi
 }
 
 /**
-  * @tc.name: PermissionCheck005
-  * @tc.desc: deviceB and deviceC PermissionCheck not pass test, SYNC_MODE_PULL_ONLY
-  * @tc.type: FUNC
-  * @tc.require: AR000D4876
-  * @tc.author: wangchuanqing
-  */
+ * @tc.name: PermissionCheck005
+ * @tc.desc: deviceB and deviceC PermissionCheck not pass test, SYNC_MODE_PULL_ONLY
+ * @tc.type: FUNC
+ * @tc.require: AR000D4876
+ * @tc.author: wangchuanqing
+ */
 HWTEST_F(DistributedDBSingleVerP2PPermissionSyncTest, PermissionCheck005, TestSize.Level3)
 {
     /**
      * @tc.steps: step1. SetPermissionCheckCallback
      * @tc.expected: step1. return OK.
      */
-    auto permissionCheckCallback = [] (const std::string &userId, const std::string &appId, const std::string &storeId,
-        const std::string &deviceId, uint8_t flag) -> bool {
-            if (flag & CHECK_FLAG_SEND) {
-                LOGD("in RunPermissionCheck callback func, check not pass, flag:%d", flag);
-                return false;
-            } else {
-                LOGD("in RunPermissionCheck callback func, check pass, flag:%d", flag);
-                return true;
-            }
-        };
+    auto permissionCheckCallback = [](const std::string& userId, const std::string& appId, const std::string& storeId,
+                                       const std::string& deviceId, uint8_t flag) -> bool {
+        if (flag & CHECK_FLAG_SEND) {
+            LOGD("in RunPermissionCheck callback func, check not pass, flag:%d", flag);
+            return false;
+        } else {
+            LOGD("in RunPermissionCheck callback func, check pass, flag:%d", flag);
+            return true;
+        }
+    };
     EXPECT_EQ(g_mgr.SetPermissionCheckCallback(permissionCheckCallback), OK);
 
     DBStatus status = OK;
@@ -464,15 +462,15 @@ HWTEST_F(DistributedDBSingleVerP2PPermissionSyncTest, PermissionCheck005, TestSi
     /**
      * @tc.steps: step2. deviceB put {k1, v1}
      */
-    Key key = {'1'};
-    Value value = {'1'};
+    Key key = { '1' };
+    Value value = { '1' };
     g_deviceB->PutData(key, value, 0, 0);
 
     /**
      * @tc.steps: step2. deviceB put {k2, v2}
      */
-    Key key2 = {'2'};
-    Value value2 = {'2'};
+    Key key2 = { '2' };
+    Value value2 = { '2' };
     g_deviceC->PutData(key2, value2, 0, 0);
     ASSERT_TRUE(status == OK);
 
@@ -489,7 +487,7 @@ HWTEST_F(DistributedDBSingleVerP2PPermissionSyncTest, PermissionCheck005, TestSi
      * status == PERMISSION_CHECK_FORBID_SYNC, DeviceA do not have {k1, VALUE_1}, {K2. VALUE_2}
      */
     ASSERT_TRUE(result.size() == devices.size());
-    for (const auto &pair : result) {
+    for (const auto& pair : result) {
         LOGD("dev %s, status %d", pair.first.c_str(), pair.second);
         EXPECT_TRUE(pair.second == PERMISSION_CHECK_FORBID_SYNC);
     }
@@ -501,28 +499,28 @@ HWTEST_F(DistributedDBSingleVerP2PPermissionSyncTest, PermissionCheck005, TestSi
 }
 
 /**
-  * @tc.name: PermissionCheck006
-  * @tc.desc: deviceA PermissionCheck deviceB not pass, deviceC pass
-  * @tc.type: FUNC
-  * @tc.require: AR000EJJOJ
-  * @tc.author: wangchuanqing
-  */
+ * @tc.name: PermissionCheck006
+ * @tc.desc: deviceA PermissionCheck deviceB not pass, deviceC pass
+ * @tc.type: FUNC
+ * @tc.require: AR000EJJOJ
+ * @tc.author: wangchuanqing
+ */
 HWTEST_F(DistributedDBSingleVerP2PPermissionSyncTest, PermissionCheck006, TestSize.Level3)
 {
     /**
      * @tc.steps: step1. SetPermissionCheckCallback
      * @tc.expected: step1. return OK.
      */
-    auto permissionCheckCallback = [] (const std::string &userId, const std::string &appId, const std::string &storeId,
-        const std::string &deviceId, uint8_t flag) -> bool {
-            if (deviceId == g_deviceB->GetDeviceId()) {
-                LOGD("in RunPermissionCheck callback func, check not pass, flag:%d", flag);
-                return false;
-            } else {
-                LOGD("in RunPermissionCheck callback func, check pass, flag:%d", flag);
-                return true;
-            }
-        };
+    auto permissionCheckCallback = [](const std::string& userId, const std::string& appId, const std::string& storeId,
+                                       const std::string& deviceId, uint8_t flag) -> bool {
+        if (deviceId == g_deviceB->GetDeviceId()) {
+            LOGD("in RunPermissionCheck callback func, check not pass, flag:%d", flag);
+            return false;
+        } else {
+            LOGD("in RunPermissionCheck callback func, check pass, flag:%d", flag);
+            return true;
+        }
+    };
     EXPECT_EQ(g_mgr.SetPermissionCheckCallback(permissionCheckCallback), OK);
     DBStatus status = OK;
     std::vector<std::string> devices;
@@ -532,8 +530,8 @@ HWTEST_F(DistributedDBSingleVerP2PPermissionSyncTest, PermissionCheck006, TestSi
     /**
      * @tc.steps: step2. deviceA put {k1, v1}
      */
-    Key key = {'1'};
-    Value value = {'1'};
+    Key key = { '1' };
+    Value value = { '1' };
     status = g_kvDelegatePtr->Put(key, value);
     ASSERT_TRUE(status == OK);
 
@@ -550,7 +548,7 @@ HWTEST_F(DistributedDBSingleVerP2PPermissionSyncTest, PermissionCheck006, TestSi
      * status == PERMISSION_CHECK_FORBID_SYNC, deviceB and deviceC do not have {k1, v1}
      */
     ASSERT_TRUE(result.size() == devices.size());
-    for (const auto &pair : result) {
+    for (const auto& pair : result) {
         LOGD("dev %s, status %d", pair.first.c_str(), pair.second);
         if (g_deviceB->GetDeviceId() == pair.first) {
             EXPECT_TRUE(pair.second == PERMISSION_CHECK_FORBID_SYNC);
@@ -568,29 +566,28 @@ HWTEST_F(DistributedDBSingleVerP2PPermissionSyncTest, PermissionCheck006, TestSi
 }
 
 /**
-  * @tc.name: PermissionCheck007
-  * @tc.desc: deviceA PermissionCheck, deviceB not pass, deviceC pass in SYNC_MODE_AUTO_PUSH
-  * @tc.type: FUNC
-  * @tc.require: AR000G3RLS
-  * @tc.author: zhuwentao
-  */
+ * @tc.name: PermissionCheck007
+ * @tc.desc: deviceA PermissionCheck, deviceB not pass, deviceC pass in SYNC_MODE_AUTO_PUSH
+ * @tc.type: FUNC
+ * @tc.require: AR000G3RLS
+ * @tc.author: zhuwentao
+ */
 HWTEST_F(DistributedDBSingleVerP2PPermissionSyncTest, PermissionCheck007, TestSize.Level3)
 {
     /**
      * @tc.steps: step1. SetPermissionCheckCallback
      * @tc.expected: step1. return OK.
      */
-    auto permissionCheckCallback = [] (const std::string &userId, const std::string &appId, const std::string &storeId,
-        const std::string &deviceId, uint8_t flag) -> bool {
-            if (deviceId == g_deviceC->GetDeviceId() &&
-                (flag & (CHECK_FLAG_RECEIVE | CHECK_FLAG_AUTOSYNC))) {
-                LOGD("in RunPermissionCheck callback func, check not pass, flag:%d", flag);
-                return false;
-            } else {
-                LOGD("in RunPermissionCheck callback func, check pass, flag:%d", flag);
-                return true;
-            }
-        };
+    auto permissionCheckCallback = [](const std::string& userId, const std::string& appId, const std::string& storeId,
+                                       const std::string& deviceId, uint8_t flag) -> bool {
+        if (deviceId == g_deviceC->GetDeviceId() && (flag & (CHECK_FLAG_RECEIVE | CHECK_FLAG_AUTOSYNC))) {
+            LOGD("in RunPermissionCheck callback func, check not pass, flag:%d", flag);
+            return false;
+        } else {
+            LOGD("in RunPermissionCheck callback func, check pass, flag:%d", flag);
+            return true;
+        }
+    };
     EXPECT_EQ(g_mgr.SetPermissionCheckCallback(permissionCheckCallback), OK);
     DBStatus status = OK;
     std::vector<std::string> devices;
@@ -607,8 +604,8 @@ HWTEST_F(DistributedDBSingleVerP2PPermissionSyncTest, PermissionCheck007, TestSi
     /**
      * @tc.steps: step3. deviceA put {k1, v1}, and sleep 1s
      */
-    Key key = {'1'};
-    Value value = {'1'};
+    Key key = { '1' };
+    Value value = { '1' };
     status = g_kvDelegatePtr->Put(key, value);
     ASSERT_TRUE(status == OK);
     std::this_thread::sleep_for(std::chrono::milliseconds(WAIT_TIME));
@@ -638,17 +635,16 @@ HWTEST_F(DistributedDBSingleVerP2PPermissionSyncTest, PermissionCheck008, TestSi
      * @tc.steps: step1. SetPermissionCheckCallback
      * @tc.expected: step1. return OK.
      */
-    auto permissionCheckCallback = [] (const std::string &userId, const std::string &appId, const std::string &storeId,
-        const std::string &deviceId, uint8_t flag) -> bool {
-            if (deviceId == g_deviceC->GetDeviceId() &&
-                (flag & CHECK_FLAG_SPONSOR)) {
-                LOGD("in RunPermissionCheck callback func, check not pass, flag:%d", flag);
-                return false;
-            } else {
-                LOGD("in RunPermissionCheck callback func, check pass, flag:%d", flag);
-                return true;
-            }
-        };
+    auto permissionCheckCallback = [](const std::string& userId, const std::string& appId, const std::string& storeId,
+                                       const std::string& deviceId, uint8_t flag) -> bool {
+        if (deviceId == g_deviceC->GetDeviceId() && (flag & CHECK_FLAG_SPONSOR)) {
+            LOGD("in RunPermissionCheck callback func, check not pass, flag:%d", flag);
+            return false;
+        } else {
+            LOGD("in RunPermissionCheck callback func, check pass, flag:%d", flag);
+            return true;
+        }
+    };
     EXPECT_EQ(g_mgr.SetPermissionCheckCallback(permissionCheckCallback), OK);
     DBStatus status = OK;
     std::vector<std::string> devices;
@@ -658,15 +654,15 @@ HWTEST_F(DistributedDBSingleVerP2PPermissionSyncTest, PermissionCheck008, TestSi
     /**
      * @tc.steps: step2. deviceB put {k1, v1}
      */
-    Key key = {'1'};
-    Value value = {'1'};
+    Key key = { '1' };
+    Value value = { '1' };
     g_deviceB->PutData(key, value, 0, 0);
 
     /**
      * @tc.steps: step2. device put {k2, v2}
      */
-    Key key2 = {'2'};
-    Value value2 = {'2'};
+    Key key2 = { '2' };
+    Value value2 = { '2' };
     g_deviceC->PutData(key2, value2, 0, 0);
     ASSERT_TRUE(status == OK);
 
@@ -684,12 +680,12 @@ HWTEST_F(DistributedDBSingleVerP2PPermissionSyncTest, PermissionCheck008, TestSi
      * status == PERMISSION_CHECK_FORBID_SYNC, deviceB and deviceC do not have {k1, v1}
      */
     ASSERT_TRUE(result.size() == devices.size());
-    for (const auto &pair : result) {
+    for (const auto& pair : result) {
         LOGD("dev %s, status %d", pair.first.c_str(), pair.second);
         if (g_deviceC->GetDeviceId() == pair.first) {
-                EXPECT_TRUE(pair.second == PERMISSION_CHECK_FORBID_SYNC);
-            } else {
-                EXPECT_TRUE(pair.second == OK);
+            EXPECT_TRUE(pair.second == PERMISSION_CHECK_FORBID_SYNC);
+        } else {
+            EXPECT_TRUE(pair.second == OK);
         }
     }
     /**
@@ -703,12 +699,12 @@ HWTEST_F(DistributedDBSingleVerP2PPermissionSyncTest, PermissionCheck008, TestSi
 }
 
 /**
-  * @tc.name: PermissionCheck009
-  * @tc.desc: different runpermissioncheck call return different value
-  * @tc.type: FUNC
-  * @tc.require: AR000D4876
-  * @tc.author: zhuwentao
-  */
+ * @tc.name: PermissionCheck009
+ * @tc.desc: different runpermissioncheck call return different value
+ * @tc.type: FUNC
+ * @tc.require: AR000D4876
+ * @tc.author: zhuwentao
+ */
 HWTEST_F(DistributedDBSingleVerP2PPermissionSyncTest, PermissionCheck009, TestSize.Level3)
 {
     /**
@@ -716,57 +712,56 @@ HWTEST_F(DistributedDBSingleVerP2PPermissionSyncTest, PermissionCheck009, TestSi
      * @tc.expected: step1. return OK.
      */
     int count = 1;
-    auto permissionCheckCallback = [&count] (const std::string &userId, const std::string &appId,
-        const std::string &storeId, const std::string &deviceId, uint8_t flag) -> bool {
-            (void)userId;
-            (void)appId;
-            (void)storeId;
-            (void)deviceId;
-            if (flag & CHECK_FLAG_SEND) {
-                bool result = count % 2;
-                LOGD("in RunPermissionCheck callback, check result:%d, flag:%d", result, flag);
-                count++;
-                return result;
-            }
-            LOGD("in RunPermissionCheck callback, check pass, flag:%d", flag);
-            return true;
-        };
+    auto permissionCheckCallback = [&count](const std::string& userId, const std::string& appId,
+                                       const std::string& storeId, const std::string& deviceId, uint8_t flag) -> bool {
+        (void)userId;
+        (void)appId;
+        (void)storeId;
+        (void)deviceId;
+        if (flag & CHECK_FLAG_SEND) {
+            bool result = count % 2;
+            LOGD("in RunPermissionCheck callback, check result:%d, flag:%d", result, flag);
+            count++;
+            return result;
+        }
+        LOGD("in RunPermissionCheck callback, check pass, flag:%d", flag);
+        return true;
+    };
     EXPECT_EQ(g_mgr.SetPermissionCheckCallback(permissionCheckCallback), OK);
-    std::vector<std::string> devices = {g_deviceB->GetDeviceId()};
+    std::vector<std::string> devices = { g_deviceB->GetDeviceId() };
     /**
      * @tc.steps: step2. deviceA call sync three times and not wait
      * @tc.expected: step2. sync should return OK.
      */
     std::map<std::string, DBStatus> result;
-    ASSERT_TRUE(g_kvDelegatePtr->Sync(devices, SYNC_MODE_PUSH_ONLY,
-        [&result](const std::map<std::string, DBStatus>& statusMap) {
-            result = statusMap;
-        }, false) == OK);
+    ASSERT_TRUE(g_kvDelegatePtr->Sync(
+                    devices, SYNC_MODE_PUSH_ONLY,
+                    [&result](const std::map<std::string, DBStatus>& statusMap) { result = statusMap; }, false) == OK);
     std::map<std::string, DBStatus> result2;
-    ASSERT_TRUE(g_kvDelegatePtr->Sync(devices, SYNC_MODE_PUSH_ONLY,
-        [&result2](const std::map<std::string, DBStatus>& statusMap) {
-            result2 = statusMap;
-        }, false) == OK);
+    ASSERT_TRUE(
+        g_kvDelegatePtr->Sync(
+            devices, SYNC_MODE_PUSH_ONLY,
+            [&result2](const std::map<std::string, DBStatus>& statusMap) { result2 = statusMap; }, false) == OK);
     std::map<std::string, DBStatus> result3;
-    ASSERT_TRUE(g_kvDelegatePtr->Sync(devices, SYNC_MODE_PUSH_ONLY,
-        [&result3](const std::map<std::string, DBStatus>& statusMap) {
-            result3 = statusMap;
-        }, false) == OK);
+    ASSERT_TRUE(
+        g_kvDelegatePtr->Sync(
+            devices, SYNC_MODE_PUSH_ONLY,
+            [&result3](const std::map<std::string, DBStatus>& statusMap) { result3 = statusMap; }, false) == OK);
     std::this_thread::sleep_for(std::chrono::milliseconds(WAIT_TIME));
     /**
      * @tc.expected: step3. onComplete should be called,
      * status is : OK, PERMISSION_CHECK_FORBID_SYNC, OK
      */
     ASSERT_TRUE(result.size() == devices.size());
-    for (const auto &pair : result) {
+    for (const auto& pair : result) {
         EXPECT_TRUE(pair.second == OK);
     }
     ASSERT_TRUE(result2.size() == devices.size());
-    for (const auto &pair : result2) {
+    for (const auto& pair : result2) {
         EXPECT_TRUE(pair.second == PERMISSION_CHECK_FORBID_SYNC);
     }
     ASSERT_TRUE(result3.size() == devices.size());
-    for (const auto &pair : result3) {
+    for (const auto& pair : result3) {
         EXPECT_TRUE(pair.second == OK);
     }
     PermissionCheckCallbackV2 nullCallback;
@@ -774,12 +769,12 @@ HWTEST_F(DistributedDBSingleVerP2PPermissionSyncTest, PermissionCheck009, TestSi
 }
 
 /**
-  * @tc.name: PermissionCheck010
-  * @tc.desc: permission check cost lot of time and return false
-  * @tc.type: FUNC
-  * @tc.require: AR000D4876
-  * @tc.author: zhangqiquan
-  */
+ * @tc.name: PermissionCheck010
+ * @tc.desc: permission check cost lot of time and return false
+ * @tc.type: FUNC
+ * @tc.require: AR000D4876
+ * @tc.author: zhangqiquan
+ */
 HWTEST_F(DistributedDBSingleVerP2PPermissionSyncTest, PermissionCheck010, TestSize.Level3)
 {
     /**
@@ -787,8 +782,8 @@ HWTEST_F(DistributedDBSingleVerP2PPermissionSyncTest, PermissionCheck010, TestSi
      * @tc.expected: step1. return OK.
      */
     int count = 0;
-    auto permissionCheckCallback = [&count] (const std::string &userId, const std::string &appId,
-        const std::string &storeId, const std::string &deviceId, uint8_t flag) -> bool {
+    auto permissionCheckCallback = [&count](const std::string& userId, const std::string& appId,
+                                       const std::string& storeId, const std::string& deviceId, uint8_t flag) -> bool {
         std::this_thread::sleep_for(std::chrono::seconds(1));
         count++;
         LOGD("check permission %d", count);
@@ -799,8 +794,8 @@ HWTEST_F(DistributedDBSingleVerP2PPermissionSyncTest, PermissionCheck010, TestSi
      * @tc.steps: step2. put (k1, v1)
      * @tc.expected: step2. return OK.
      */
-    Key k1 = {'k', '1'};
-    Value v1 = {'v', '1'};
+    Key k1 = { 'k', '1' };
+    Value v1 = { 'v', '1' };
     EXPECT_EQ(g_kvDelegatePtr->Put(k1, v1), OK);
     /**
      * @tc.steps: step3. sync to DEVICE_B twice

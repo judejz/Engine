@@ -66,7 +66,7 @@ void CJ_ReleaseNetConnection(int64_t connId)
     FFI::FFIData::Release(connId);
 }
 
-int32_t CJ_GetDefaultNet(int32_t &netId)
+int32_t CJ_GetDefaultNet(int32_t& netId)
 {
     NetHandle netHandle;
     auto ret = NetConnClient::GetInstance().GetDefaultNet(netHandle);
@@ -76,40 +76,40 @@ int32_t CJ_GetDefaultNet(int32_t &netId)
     return ret;
 }
 
-void ParseAddrInfo(addrinfo *res, std::vector<CNetAddress> &addresses_)
+void ParseAddrInfo(addrinfo* res, std::vector<CNetAddress>& addresses_)
 {
-    for (addrinfo *tmp = res; tmp != nullptr; tmp = tmp->ai_next) {
+    for (addrinfo* tmp = res; tmp != nullptr; tmp = tmp->ai_next) {
         std::string host_;
         if (tmp->ai_family == AF_INET) {
-            auto addr = reinterpret_cast<sockaddr_in *>(tmp->ai_addr);
-            char ip[MAX_IPV4_STR_LEN] = {0};
+            auto addr = reinterpret_cast<sockaddr_in*>(tmp->ai_addr);
+            char ip[MAX_IPV4_STR_LEN] = { 0 };
             inet_ntop(AF_INET, &addr->sin_addr, ip, sizeof(ip));
             host_ = ip;
         } else if (tmp->ai_family == AF_INET6) {
-            auto addr = reinterpret_cast<sockaddr_in6 *>(tmp->ai_addr);
-            char ip[MAX_IPV6_STR_LEN] = {0};
+            auto addr = reinterpret_cast<sockaddr_in6*>(tmp->ai_addr);
+            char ip[MAX_IPV6_STR_LEN] = { 0 };
             inet_ntop(AF_INET6, &addr->sin6_addr, ip, sizeof(ip));
             host_ = ip;
         }
 
         uint16_t port = 0;
         if (tmp->ai_addr->sa_family == AF_INET) {
-            auto addr4 = reinterpret_cast<sockaddr_in *>(tmp->ai_addr);
+            auto addr4 = reinterpret_cast<sockaddr_in*>(tmp->ai_addr);
             port = addr4->sin_port;
         } else if (tmp->ai_addr->sa_family == AF_INET6) {
-            auto addr6 = reinterpret_cast<sockaddr_in6 *>(tmp->ai_addr);
+            auto addr6 = reinterpret_cast<sockaddr_in6*>(tmp->ai_addr);
             port = addr6->sin6_port;
         }
 
-        CNetAddress address = {.address = MallocCString(host_), .family = tmp->ai_addr->sa_family, .port = port};
+        CNetAddress address = { .address = MallocCString(host_), .family = tmp->ai_addr->sa_family, .port = port };
         addresses_.emplace_back(address);
     }
 }
 
-RetNetAddressArr CJ_GetAddressesByName(int32_t netId, const char *host)
+RetNetAddressArr CJ_GetAddressesByName(int32_t netId, const char* host)
 {
-    RetNetAddressArr ret = {.code = NETMANAGER_ERROR, .size = 0, .data = nullptr};
-    addrinfo *res = nullptr;
+    RetNetAddressArr ret = { .code = NETMANAGER_ERROR, .size = 0, .data = nullptr };
+    addrinfo* res = nullptr;
     queryparam param;
     param.qp_type = QEURY_TYPE_NORMAL;
     param.qp_netid = netId;
@@ -127,7 +127,7 @@ RetNetAddressArr CJ_GetAddressesByName(int32_t netId, const char *host)
 
     ret.size = static_cast<int64_t>(addresses_.size());
     if (ret.size > 0) {
-        ret.data = static_cast<CNetAddress *>(malloc(sizeof(CNetAddress) * ret.size));
+        ret.data = static_cast<CNetAddress*>(malloc(sizeof(CNetAddress) * ret.size));
         if (ret.data == nullptr) {
             ret.code = NETMANAGER_ERR_INTERNAL;
             return ret;
@@ -139,21 +139,21 @@ RetNetAddressArr CJ_GetAddressesByName(int32_t netId, const char *host)
     return ret;
 }
 
-int32_t CJ_IsDefaultNetMetered(bool &ret)
+int32_t CJ_IsDefaultNetMetered(bool& ret)
 {
     ret = false;
     return NetConnClient::GetInstance().IsDefaultNetMetered(ret);
 }
 
-int32_t CJ_HasDefaultNet(bool &ret)
+int32_t CJ_HasDefaultNet(bool& ret)
 {
     ret = false;
     return NetConnClient::GetInstance().HasDefaultNet(ret);
 }
 
-int32_t CJ_GetNetCapabilities(int32_t netId, CNetCapabilities &ret)
+int32_t CJ_GetNetCapabilities(int32_t netId, CNetCapabilities& ret)
 {
-    NetHandle netHandle{netId};
+    NetHandle netHandle { netId };
     NetAllCapabilities capabilities;
     auto code = NetConnClient::GetInstance().GetNetCapabilities(netHandle, capabilities);
     if (code == NETMANAGER_SUCCESS) {
@@ -162,7 +162,7 @@ int32_t CJ_GetNetCapabilities(int32_t netId, CNetCapabilities &ret)
         ret.bearedTypeSize = static_cast<int64_t>(capabilities.bearerTypes_.size());
         ret.networkCapSize = static_cast<int64_t>(capabilities.netCaps_.size());
         if (ret.bearedTypeSize > 0) {
-            ret.bearerTypes = static_cast<int32_t *>(malloc(sizeof(int32_t) * ret.bearedTypeSize));
+            ret.bearerTypes = static_cast<int32_t*>(malloc(sizeof(int32_t) * ret.bearedTypeSize));
             if (ret.bearerTypes == nullptr) {
                 return NETMANAGER_ERR_INTERNAL;
             }
@@ -173,7 +173,7 @@ int32_t CJ_GetNetCapabilities(int32_t netId, CNetCapabilities &ret)
             }
         }
         if (ret.networkCapSize > 0) {
-            ret.networkCap = static_cast<int32_t *>(malloc(sizeof(int32_t) * ret.networkCapSize));
+            ret.networkCap = static_cast<int32_t*>(malloc(sizeof(int32_t) * ret.networkCapSize));
             if (ret.networkCap == nullptr) {
                 free(ret.bearerTypes);
                 return NETMANAGER_ERR_INTERNAL;
@@ -188,26 +188,26 @@ int32_t CJ_GetNetCapabilities(int32_t netId, CNetCapabilities &ret)
     return code;
 }
 
-bool SetLinkAddr(NetLinkInfo &linkInfo, CConnectionProperties &ret)
+bool SetLinkAddr(NetLinkInfo& linkInfo, CConnectionProperties& ret)
 {
     if (ret.linkAddressSize > 0) {
-        ret.linkAddresses = static_cast<CLinkAddress *>(malloc(sizeof(CLinkAddress) * ret.linkAddressSize));
+        ret.linkAddresses = static_cast<CLinkAddress*>(malloc(sizeof(CLinkAddress) * ret.linkAddressSize));
         if (ret.linkAddresses == nullptr) {
             return false;
         }
         int i = 0;
         for (auto it = linkInfo.netAddrList_.begin(); it != linkInfo.netAddrList_.end(); ++it, ++i) {
-            CNetAddress netAddr{.address = MallocCString(it->address_), .family = it->family_, .port = it->port_};
-            ret.linkAddresses[i] = CLinkAddress{.address = netAddr, .prefixLength = it->prefixlen_};
+            CNetAddress netAddr { .address = MallocCString(it->address_), .family = it->family_, .port = it->port_ };
+            ret.linkAddresses[i] = CLinkAddress { .address = netAddr, .prefixLength = it->prefixlen_ };
         }
     }
     return true;
 }
 
-bool SetDns(NetLinkInfo &linkInfo, CConnectionProperties &ret)
+bool SetDns(NetLinkInfo& linkInfo, CConnectionProperties& ret)
 {
     if (ret.dnsSize > 0) {
-        ret.dnses = static_cast<CNetAddress *>(malloc(sizeof(CNetAddress) * ret.dnsSize));
+        ret.dnses = static_cast<CNetAddress*>(malloc(sizeof(CNetAddress) * ret.dnsSize));
         if (ret.dnses == nullptr) {
             free(ret.linkAddresses);
             return false;
@@ -215,16 +215,16 @@ bool SetDns(NetLinkInfo &linkInfo, CConnectionProperties &ret)
         int i = 0;
         for (auto it = linkInfo.dnsList_.begin(); it != linkInfo.dnsList_.end(); ++it, ++i) {
             ret.dnses[i] =
-                CNetAddress{.address = MallocCString(it->address_), .family = it->family_, .port = it->port_};
+                CNetAddress { .address = MallocCString(it->address_), .family = it->family_, .port = it->port_ };
         }
     }
     return true;
 }
 
-bool SetRoute(NetLinkInfo &linkInfo, CConnectionProperties &ret)
+bool SetRoute(NetLinkInfo& linkInfo, CConnectionProperties& ret)
 {
     if (ret.routeSize > 0) {
-        ret.routes = static_cast<CRouteInfo *>(malloc(sizeof(CRouteInfo) * ret.routeSize));
+        ret.routes = static_cast<CRouteInfo*>(malloc(sizeof(CRouteInfo) * ret.routeSize));
         if (ret.routes == nullptr) {
             free(ret.linkAddresses);
             free(ret.dnses);
@@ -233,26 +233,26 @@ bool SetRoute(NetLinkInfo &linkInfo, CConnectionProperties &ret)
         int i = 0;
 
         for (auto it = linkInfo.routeList_.begin(); it != linkInfo.routeList_.end(); ++it, ++i) {
-            CNetAddress destAddr = {.address = MallocCString(it->destination_.address_),
-                                    .family = it->destination_.family_,
-                                    .port = it->destination_.port_};
-            CLinkAddress dest = {.address = destAddr, .prefixLength = it->destination_.prefixlen_};
-            CNetAddress gateway = {.address = MallocCString(it->gateway_.address_),
-                                   .family = it->gateway_.family_,
-                                   .port = it->gateway_.port_};
-            ret.routes[i] = CRouteInfo{.interfaceName = MallocCString(it->iface_),
-                                       .destination = dest,
-                                       .gateway = gateway,
-                                       .hasGateway = it->hasGateway_,
-                                       .isDefaultRoute = it->isDefaultRoute_};
+            CNetAddress destAddr = { .address = MallocCString(it->destination_.address_),
+                .family = it->destination_.family_,
+                .port = it->destination_.port_ };
+            CLinkAddress dest = { .address = destAddr, .prefixLength = it->destination_.prefixlen_ };
+            CNetAddress gateway = { .address = MallocCString(it->gateway_.address_),
+                .family = it->gateway_.family_,
+                .port = it->gateway_.port_ };
+            ret.routes[i] = CRouteInfo { .interfaceName = MallocCString(it->iface_),
+                .destination = dest,
+                .gateway = gateway,
+                .hasGateway = it->hasGateway_,
+                .isDefaultRoute = it->isDefaultRoute_ };
         }
     }
     return true;
 }
 
-int32_t CJ_GetConnectionProperties(int32_t netId, CConnectionProperties &ret)
+int32_t CJ_GetConnectionProperties(int32_t netId, CConnectionProperties& ret)
 {
-    NetHandle netHandle{netId};
+    NetHandle netHandle { netId };
     NetLinkInfo linkInfo;
     auto code = NetConnClient::GetInstance().GetConnectionProperties(netHandle, linkInfo);
     if (code == NETMANAGER_SUCCESS) {
@@ -273,7 +273,7 @@ int32_t CJ_GetConnectionProperties(int32_t netId, CConnectionProperties &ret)
     return code;
 }
 
-int32_t CJ_GetGlobalHttpProxy(CHttpProxy &chttpProxy)
+int32_t CJ_GetGlobalHttpProxy(CHttpProxy& chttpProxy)
 {
     HttpProxy httpProxy;
     auto ret = NetConnClient::GetInstance().GetGlobalHttpProxy(httpProxy);
@@ -287,7 +287,7 @@ int32_t CJ_GetGlobalHttpProxy(CHttpProxy &chttpProxy)
     return ret;
 }
 
-int32_t CJ_GetDefaultHttpProxy(CHttpProxy &chttpProxy)
+int32_t CJ_GetDefaultHttpProxy(CHttpProxy& chttpProxy)
 {
     HttpProxy httpProxy;
     auto ret = NetConnClient::GetInstance().GetDefaultHttpProxy(httpProxy);
@@ -315,7 +315,7 @@ int32_t CJ_SetGlobalHttpProxy(CHttpProxy cHttpProxy)
     return NetConnClient::GetInstance().SetGlobalHttpProxy(httpProxy);
 }
 
-int32_t CJ_GetAppNet(int32_t &netId)
+int32_t CJ_GetAppNet(int32_t& netId)
 {
     return NetConnClient::GetInstance().GetAppNet(netId);
 }
@@ -329,15 +329,15 @@ RetDataCArrI32 CJ_GetAllNets()
 {
     std::list<sptr<NetHandle>> netList;
     auto code = NetConnClient::GetInstance().GetAllNets(netList);
-    CArrI32 data = {.head = nullptr, .size = 0 };
-    RetDataCArrI32 ret = {.code = code, .data = data};
+    CArrI32 data = { .head = nullptr, .size = 0 };
+    RetDataCArrI32 ret = { .code = code, .data = data };
     if (code != NETMANAGER_SUCCESS) {
         return ret;
     }
     auto listSize = netList.size();
     ret.data.size = static_cast<int64_t>(listSize);
     if (listSize > 0) {
-        int32_t *retValue = static_cast<int32_t *>(malloc(sizeof(int32_t) * listSize));
+        int32_t* retValue = static_cast<int32_t*>(malloc(sizeof(int32_t) * listSize));
         if (retValue == nullptr) {
             ret.code = NETMANAGER_ERR_INTERNAL;
             return ret;
@@ -366,13 +366,13 @@ int32_t CJ_DisableAirplaneMode()
 
 int32_t CJ_ReportNetConnected(int32_t netId)
 {
-    NetHandle netHandle{netId};
+    NetHandle netHandle { netId };
     return NetConnClient::GetInstance().NetDetection(netHandle);
 }
 
 int32_t CJ_ReportNetDisconnected(int32_t netId)
 {
-    NetHandle netHandle{netId};
+    NetHandle netHandle { netId };
     return NetConnClient::GetInstance().NetDetection(netHandle);
 }
 
@@ -462,26 +462,26 @@ void CJ_OnNetUnavailable(int64_t connId, void (*callback)())
     instance->OnNetUnavailable(callback);
 }
 
-char *MallocCString(const std::string &origin)
+char* MallocCString(const std::string& origin)
 {
     if (origin.empty()) {
         return nullptr;
     }
     auto len = origin.length() + 1;
-    char *res = static_cast<char *>(malloc(sizeof(char) * len));
+    char* res = static_cast<char*>(malloc(sizeof(char) * len));
     if (res == nullptr) {
         return nullptr;
     }
     return std::char_traits<char>::copy(res, origin.c_str(), len);
 }
 
-char **MallocCStringList(std::list<std::string> &list)
+char** MallocCStringList(std::list<std::string>& list)
 {
     auto size = list.size();
     if (size <= 0) {
         return nullptr;
     }
-    auto arr = static_cast<char **>(malloc(sizeof(char *) * size));
+    auto arr = static_cast<char**>(malloc(sizeof(char*) * size));
     if (arr == nullptr) {
         return nullptr;
     }

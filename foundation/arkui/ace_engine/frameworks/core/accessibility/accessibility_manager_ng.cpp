@@ -25,8 +25,7 @@
 namespace OHOS::Ace::NG {
 void AccessibilityManagerNG::HandleAccessibilityHoverEvent(const RefPtr<FrameNode>& root, const MouseEvent& event)
 {
-    if (root == nullptr ||
-        !AceApplicationInfo::GetInstance().IsAccessibilityEnabled() ||
+    if (root == nullptr || !AceApplicationInfo::GetInstance().IsAccessibilityEnabled() ||
         event.sourceType != SourceType::MOUSE) {
         return;
     }
@@ -50,8 +49,7 @@ void AccessibilityManagerNG::HandleAccessibilityHoverEvent(const RefPtr<FrameNod
 
 void AccessibilityManagerNG::HandleAccessibilityHoverEvent(const RefPtr<FrameNode>& root, const TouchEvent& event)
 {
-    if (root == nullptr ||
-        !AceApplicationInfo::GetInstance().IsAccessibilityEnabled() ||
+    if (root == nullptr || !AceApplicationInfo::GetInstance().IsAccessibilityEnabled() ||
         event.sourceType == SourceType::MOUSE) {
         return;
     }
@@ -79,26 +77,21 @@ void AccessibilityManagerNG::HandleAccessibilityHoverEvent(const RefPtr<FrameNod
     HandleAccessibilityHoverEventInner(root, point, event.sourceType, type, event.time);
 }
 
-void AccessibilityManagerNG::HandleAccessibilityHoverEvent(const RefPtr<FrameNode>& root, float pointX, float pointY,
-    int32_t sourceType, int32_t eventType, int64_t timeMs)
+void AccessibilityManagerNG::HandleAccessibilityHoverEvent(
+    const RefPtr<FrameNode>& root, float pointX, float pointY, int32_t sourceType, int32_t eventType, int64_t timeMs)
 {
-    if (root == nullptr ||
-        !AceApplicationInfo::GetInstance().IsAccessibilityEnabled() ||
-        eventType < 0 || eventType >= static_cast<int32_t>(AccessibilityHoverEventType::Count)) {
+    if (root == nullptr || !AceApplicationInfo::GetInstance().IsAccessibilityEnabled() || eventType < 0 ||
+        eventType >= static_cast<int32_t>(AccessibilityHoverEventType::Count)) {
         return;
     }
     PointF point(pointX, pointY);
     TimeStamp time((std::chrono::milliseconds(timeMs)));
-    HandleAccessibilityHoverEventInner(root, point, static_cast<SourceType>(sourceType),
-        static_cast<AccessibilityHoverEventType>(eventType), time);
+    HandleAccessibilityHoverEventInner(
+        root, point, static_cast<SourceType>(sourceType), static_cast<AccessibilityHoverEventType>(eventType), time);
 }
 
-void AccessibilityManagerNG::HandleAccessibilityHoverEventInner(
-    const RefPtr<FrameNode>& root,
-    const PointF& point,
-    SourceType sourceType,
-    AccessibilityHoverEventType eventType,
-    TimeStamp time)
+void AccessibilityManagerNG::HandleAccessibilityHoverEventInner(const RefPtr<FrameNode>& root, const PointF& point,
+    SourceType sourceType, AccessibilityHoverEventType eventType, TimeStamp time)
 {
     static constexpr size_t THROTTLE_INTERVAL_HOVER_EVENT = 100;
     uint64_t duration =
@@ -121,7 +114,7 @@ void AccessibilityManagerNG::HandleAccessibilityHoverEventInner(
     std::vector<WeakPtr<FrameNode>> currentNodesHovering;
     std::vector<RefPtr<FrameNode>> lastNodesHovering;
     std::vector<int32_t> lastNodesHoveringId;
-    for (const auto& nodeWeak: hoverState_.nodesHovering) {
+    for (const auto& nodeWeak : hoverState_.nodesHovering) {
         auto node = nodeWeak.Upgrade();
         if (node != nullptr) {
             lastNodesHovering.push_back(node);
@@ -131,7 +124,7 @@ void AccessibilityManagerNG::HandleAccessibilityHoverEventInner(
     if (eventType != AccessibilityHoverEventType::EXIT) {
         std::unique_ptr<AccessibilityProperty::HoverTestDebugTraceInfo> debugInfo = nullptr;
         AccessibilityHoverTestPath path = AccessibilityProperty::HoverTest(point, root, debugInfo);
-        for (const auto& node: path) {
+        for (const auto& node : path) {
             auto id = node->GetId();
             if (std::find(lastNodesHoveringId.begin(), lastNodesHoveringId.end(), id) != lastNodesHoveringId.end() ||
                 AccessibilityProperty::IsAccessibilityFocusable(node)) {
@@ -155,15 +148,13 @@ void AccessibilityManagerNG::HandleAccessibilityHoverEventInner(
     }
     if (lastHoveringId != INVALID_NODE_ID && lastHoveringId != currentHoveringId) {
         lastHovering->OnAccessibilityEvent(AccessibilityEventType::HOVER_EXIT_EVENT);
-        NotifyHoverEventToNodeSession(lastHovering, root, point,
-            sourceType, AccessibilityHoverEventType::EXIT, time);
+        NotifyHoverEventToNodeSession(lastHovering, root, point, sourceType, AccessibilityHoverEventType::EXIT, time);
     }
     if (currentHoveringId != INVALID_NODE_ID) {
         if (currentHoveringId != lastHoveringId && (!IgnoreCurrentHoveringNode(currentHovering))) {
             currentHovering->OnAccessibilityEvent(AccessibilityEventType::HOVER_ENTER_EVENT);
         }
-        NotifyHoverEventToNodeSession(currentHovering, root, point,
-            sourceType, eventType, time);
+        NotifyHoverEventToNodeSession(currentHovering, root, point, sourceType, eventType, time);
     }
 
     hoverState_.nodesHovering = std::move(currentNodesHovering);
@@ -172,7 +163,7 @@ void AccessibilityManagerNG::HandleAccessibilityHoverEventInner(
     hoverState_.idle = eventType == AccessibilityHoverEventType::EXIT;
 }
 
-bool AccessibilityManagerNG::IgnoreCurrentHoveringNode(const RefPtr<FrameNode> &node)
+bool AccessibilityManagerNG::IgnoreCurrentHoveringNode(const RefPtr<FrameNode>& node)
 {
     auto sessionAdapter = AccessibilitySessionAdapter::GetSessionAdapter(node);
     CHECK_NULL_RETURN(sessionAdapter, false);
@@ -180,8 +171,8 @@ bool AccessibilityManagerNG::IgnoreCurrentHoveringNode(const RefPtr<FrameNode> &
 }
 
 void AccessibilityManagerNG::NotifyHoverEventToNodeSession(const RefPtr<FrameNode>& node,
-    const RefPtr<FrameNode>& rootNode, const PointF& pointRoot,
-    SourceType sourceType, AccessibilityHoverEventType eventType, TimeStamp time)
+    const RefPtr<FrameNode>& rootNode, const PointF& pointRoot, SourceType sourceType,
+    AccessibilityHoverEventType eventType, TimeStamp time)
 {
     auto eventHub = node->GetEventHub<EventHub>();
     if (!eventHub->IsEnabled()) {
@@ -202,8 +193,8 @@ void AccessibilityManagerNG::ResetHoverState()
     hoverState_.nodesHovering.clear();
 }
 
-void AccessibilityManagerNG::HoverTestDebug(const RefPtr<FrameNode>& root, const PointF& point,
-    std::string& summary, std::string& detail) const
+void AccessibilityManagerNG::HoverTestDebug(
+    const RefPtr<FrameNode>& root, const PointF& point, std::string& summary, std::string& detail) const
 {
     auto summaryJson = JsonUtil::Create();
     auto detailJson = JsonUtil::Create();
@@ -238,9 +229,8 @@ void AccessibilityManagerNG::HoverTestDebug(const RefPtr<FrameNode>& root, const
     detail = detailJson->ToString();
 }
 
-bool AccessibilityManagerNG::ConvertPointFromAncestorToNode(
-    const RefPtr<NG::FrameNode>& ancestor, const RefPtr<NG::FrameNode>& endNode,
-    const PointF& pointAncestor, PointF& pointNode)
+bool AccessibilityManagerNG::ConvertPointFromAncestorToNode(const RefPtr<NG::FrameNode>& ancestor,
+    const RefPtr<NG::FrameNode>& endNode, const PointF& pointAncestor, PointF& pointNode)
 {
     CHECK_NULL_RETURN(ancestor, false);
     CHECK_NULL_RETURN(endNode, false);

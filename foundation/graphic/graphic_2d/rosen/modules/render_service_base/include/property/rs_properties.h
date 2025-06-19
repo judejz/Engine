@@ -259,7 +259,7 @@ public:
     float GetFgBrightnessFract() const;
     void SetFgBrightnessParams(const std::optional<RSDynamicBrightnessPara>& params);
     std::optional<RSDynamicBrightnessPara> GetFgBrightnessParams() const;
-    
+
     void SetWaterRippleParams(const std::optional<RSWaterRipplePara>& params);
     std::optional<RSWaterRipplePara> GetWaterRippleParams() const;
     void SetWaterRippleProgress(const float& progress);
@@ -625,7 +625,7 @@ private:
     float spherizeDegree_ = 0.f;
     bool isSpherizeValid_ = false;
     float lightUpEffectDegree_ = 1.0f;
-    std::shared_ptr<RSFilter> foregroundFilter_ = nullptr; // view content filter
+    std::shared_ptr<RSFilter> foregroundFilter_ = nullptr;      // view content filter
     std::shared_ptr<RSFilter> foregroundFilterCache_ = nullptr; // view content filter via cache
     bool foregroundEffectDirty_ = false;
 
@@ -687,7 +687,7 @@ private:
     float frameOffsetX_ = 0.f;
     float frameOffsetY_ = 0.f;
     bool needFilter_ = false;
-    RRect rrect_ = RRect{};
+    RRect rrect_ = RRect {};
     Drawing::Matrix prevAbsMatrix_;
 
     RSRenderParticleVector particles_;

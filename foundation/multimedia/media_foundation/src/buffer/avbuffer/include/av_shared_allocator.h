@@ -28,8 +28,8 @@ public:
     friend class AVAllocatorFactory;
     ~AVSharedAllocator() override = default;
 
-    void *Alloc(int32_t capacity) override;
-    bool Free(void *ptr) override;
+    void* Alloc(int32_t capacity) override;
+    bool Free(void* ptr) override;
     MemoryType GetMemoryType() override;
 
     MemoryFlag GetMemFlag();

@@ -27,8 +27,7 @@
 namespace OHOS {
 namespace Media {
 
-PixelMapFromSurface::PixelMapFromSurface()
-{}
+PixelMapFromSurface::PixelMapFromSurface() {}
 
 PixelMapFromSurface::~PixelMapFromSurface() noexcept
 {
@@ -59,36 +58,29 @@ void PixelMapFromSurface::Clear() noexcept
     }
 }
 
-bool PixelMapFromSurface::GetNativeWindowBufferFromSurface(const sptr<Surface> &surface, const Rect &srcRect)
+bool PixelMapFromSurface::GetNativeWindowBufferFromSurface(const sptr<Surface>& surface, const Rect& srcRect)
 {
     // private func, surface is not nullptr.
     sptr<SyncFence> fence;
     // a 4 * 4 idetity matrix
-    float matrix[16] = {
-        1, 0, 0, 0,
-        0, 1, 0, 0,
-        0, 0, 1, 0,
-        0, 0, 0, 1
-    };
+    float matrix[16] = { 1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1 };
     int ret = surface->GetLastFlushedBuffer(surfaceBuffer_, fence, matrix);
     if (ret != OHOS::GSERROR_OK || surfaceBuffer_ == nullptr) {
         Clear();
-        IMAGE_LOGE(
-            "CreatePixelMapFromSurface: GetLastFlushedBuffer from nativeWindow failed, err: %{public}d",
-            ret);
+        IMAGE_LOGE("CreatePixelMapFromSurface: GetLastFlushedBuffer from nativeWindow failed, err: %{public}d", ret);
         return false;
     }
 
     int bufferWidth = surfaceBuffer_->GetWidth();
     int bufferHeight = surfaceBuffer_->GetHeight();
-    if (srcRect.width > bufferWidth || srcRect.height > bufferHeight ||
-        srcRect.left >= bufferWidth || srcRect.top >= bufferHeight ||
-        srcRect.left + srcRect.width > bufferWidth || srcRect.top + srcRect.height > bufferHeight) {
+    if (srcRect.width > bufferWidth || srcRect.height > bufferHeight || srcRect.left >= bufferWidth ||
+        srcRect.top >= bufferHeight || srcRect.left + srcRect.width > bufferWidth ||
+        srcRect.top + srcRect.height > bufferHeight) {
         IMAGE_LOGE(
             "CreatePixelMapFromSurface: invalid argument: srcRect[%{public}d, %{public}d, %{public}d, %{public}d],"
             "bufferSize:[%{public}d, %{public}d]",
-            srcRect.left, srcRect.top, srcRect.width, srcRect.height,
-            surfaceBuffer_->GetWidth(), surfaceBuffer_->GetHeight());
+            srcRect.left, srcRect.top, srcRect.width, srcRect.height, surfaceBuffer_->GetWidth(),
+            surfaceBuffer_->GetHeight());
         return false;
     }
 
@@ -107,8 +99,7 @@ bool PixelMapFromSurface::CreateEGLImage()
         EGL_NONE,
     };
     eglImage_ = eglCreateImageKHR(
-        renderContext_->GetEGLDisplay(), EGL_NO_CONTEXT, EGL_NATIVE_BUFFER_OHOS,
-        nativeWindowBuffer_, attrs);
+        renderContext_->GetEGLDisplay(), EGL_NO_CONTEXT, EGL_NATIVE_BUFFER_OHOS, nativeWindowBuffer_, attrs);
     if (eglImage_ == EGL_NO_IMAGE_KHR) {
         Clear();
         IMAGE_LOGE("%{public}s create egl image fail %{public}d", __func__, eglGetError());
@@ -120,19 +111,18 @@ bool PixelMapFromSurface::CreateEGLImage()
     glTexParameteri(GL_TEXTURE_EXTERNAL_OES, GL_TEXTURE_MAG_FILTER, GL_LINEAR);
     glTexParameteri(GL_TEXTURE_EXTERNAL_OES, GL_TEXTURE_WRAP_S, GL_CLAMP_TO_EDGE);
     glTexParameteri(GL_TEXTURE_EXTERNAL_OES, GL_TEXTURE_WRAP_T, GL_CLAMP_TO_EDGE);
-    static auto glEGLImageTargetTexture2DOESFunc = reinterpret_cast<PFNGLEGLIMAGETARGETTEXTURE2DOESPROC>(
-        eglGetProcAddress("glEGLImageTargetTexture2DOES"));
+    static auto glEGLImageTargetTexture2DOESFunc =
+        reinterpret_cast<PFNGLEGLIMAGETARGETTEXTURE2DOESPROC>(eglGetProcAddress("glEGLImageTargetTexture2DOES"));
     if (glEGLImageTargetTexture2DOESFunc == nullptr) {
         Clear();
-        IMAGE_LOGE("%{public}s glEGLImageTargetTexture2DOES func not found: %{public}d",
-            __func__, eglGetError());
+        IMAGE_LOGE("%{public}s glEGLImageTargetTexture2DOES func not found: %{public}d", __func__, eglGetError());
         return false;
     }
     glEGLImageTargetTexture2DOESFunc(GL_TEXTURE_EXTERNAL_OES, static_cast<GLeglImageOES>(eglImage_));
     return true;
 }
 
-bool PixelMapFromSurface::DrawImage(const Rect &srcRect)
+bool PixelMapFromSurface::DrawImage(const Rect& srcRect)
 {
     GraphicPixelFormat pixelFormat = static_cast<GraphicPixelFormat>(surfaceBuffer_->GetFormat());
     SkColorType colorType = kRGBA_8888_SkColorType;
@@ -157,8 +147,8 @@ bool PixelMapFromSurface::DrawImage(const Rect &srcRect)
     }
 
     auto imageInfo = SkImageInfo::Make(srcRect.width, srcRect.height, kRGBA_8888_SkColorType, kPremul_SkAlphaType);
-    targetSurface_ = SkSurface::MakeRenderTarget(renderContext_->GetGrContext().get(), SkBudgeted::kYes,
-        imageInfo, 0, kTopLeft_GrSurfaceOrigin, nullptr);
+    targetSurface_ = SkSurface::MakeRenderTarget(
+        renderContext_->GetGrContext().get(), SkBudgeted::kYes, imageInfo, 0, kTopLeft_GrSurfaceOrigin, nullptr);
     if (targetSurface_ == nullptr) {
         Clear();
         IMAGE_LOGE("%{public}s SkSurface::MakeRenderTarget failed.", __func__);
@@ -169,15 +159,13 @@ bool PixelMapFromSurface::DrawImage(const Rect &srcRect)
     SkPaint paint;
     paint.setStyle(SkPaint::kFill_Style);
     SkSamplingOptions sampling(SkFilterMode::kNearest);
-    canvas->drawImageRect(image,
-        SkRect::MakeXYWH(srcRect.left, srcRect.top, srcRect.width, srcRect.height),
-        SkRect::MakeWH(srcRect.width, srcRect.height),
-        sampling, &paint, SkCanvas::kStrict_SrcRectConstraint);
+    canvas->drawImageRect(image, SkRect::MakeXYWH(srcRect.left, srcRect.top, srcRect.width, srcRect.height),
+        SkRect::MakeWH(srcRect.width, srcRect.height), sampling, &paint, SkCanvas::kStrict_SrcRectConstraint);
     canvas->flush();
     return true;
 }
 
-std::unique_ptr<PixelMap> PixelMapFromSurface::Create(uint64_t surfaceId, const Rect &srcRect)
+std::unique_ptr<PixelMap> PixelMapFromSurface::Create(uint64_t surfaceId, const Rect& srcRect)
 {
     if (srcRect.left < 0 || srcRect.top < 0 || srcRect.width <= 0 || srcRect.height <= 0) {
         IMAGE_LOGE(
@@ -189,8 +177,7 @@ std::unique_ptr<PixelMap> PixelMapFromSurface::Create(uint64_t surfaceId, const 
     Clear();
     sptr<Surface> surface = SurfaceUtils::GetInstance()->GetSurface(surfaceId);
     if (surface == nullptr) {
-        IMAGE_LOGE(
-            "CreatePixelMapFromSurface: can't find surface for surfaceId: %{public}" PRIu64 ".", surfaceId);
+        IMAGE_LOGE("CreatePixelMapFromSurface: can't find surface for surfaceId: %{public}" PRIu64 ".", surfaceId);
         return nullptr;
     }
 
@@ -230,7 +217,7 @@ std::unique_ptr<PixelMap> PixelMapFromSurface::Create(uint64_t surfaceId, const 
     return pixelMap;
 }
 
-std::unique_ptr<PixelMap> CreatePixelMapFromSurfaceId(uint64_t surfaceId, const Rect &srcRect)
+std::unique_ptr<PixelMap> CreatePixelMapFromSurfaceId(uint64_t surfaceId, const Rect& srcRect)
 {
     auto helper = std::make_unique<PixelMapFromSurface>();
     return helper->Create(surfaceId, srcRect);

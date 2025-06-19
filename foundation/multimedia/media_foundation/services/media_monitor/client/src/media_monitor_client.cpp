@@ -18,7 +18,7 @@
 #include "log.h"
 
 namespace {
-constexpr OHOS::HiviewDFX::HiLogLabel LABEL = {LOG_CORE, LOG_DOMAIN_FOUNDATION, "MediaMonitorClient"};
+constexpr OHOS::HiviewDFX::HiLogLabel LABEL = { LOG_CORE, LOG_DOMAIN_FOUNDATION, "MediaMonitorClient" };
 }
 
 using namespace std;
@@ -29,13 +29,12 @@ namespace MediaMonitor {
 
 constexpr int MAX_MAP_SIZE = 1000;
 
-MediaMonitorClient::MediaMonitorClient(const sptr<IRemoteObject> &impl)
-    : IRemoteProxy<IMediaMonitor>(impl)
+MediaMonitorClient::MediaMonitorClient(const sptr<IRemoteObject>& impl) : IRemoteProxy<IMediaMonitor>(impl)
 {
     MEDIA_LOG_I("MediaMonitorClient::MediaMonitorClient");
 }
 
-void MediaMonitorClient::WriteLogMsg(std::shared_ptr<EventBean> &bean)
+void MediaMonitorClient::WriteLogMsg(std::shared_ptr<EventBean>& bean)
 {
     MessageParcel data;
     MessageParcel reply;
@@ -43,12 +42,11 @@ void MediaMonitorClient::WriteLogMsg(std::shared_ptr<EventBean> &bean)
 
     data.WriteInterfaceToken(GetDescriptor());
     bean->WriteToParcel(data);
-    Remote()->SendRequest(
-        static_cast<uint32_t>(MediaMonitorInterfaceCode::WRITE_LOG_MSG), data, reply, option);
+    Remote()->SendRequest(static_cast<uint32_t>(MediaMonitorInterfaceCode::WRITE_LOG_MSG), data, reply, option);
 }
 
-int32_t MediaMonitorClient::GetAudioRouteMsg(std::map<PerferredType,
-    std::shared_ptr<MonitorDeviceInfo>> &perferredDevices)
+int32_t MediaMonitorClient::GetAudioRouteMsg(
+    std::map<PerferredType, std::shared_ptr<MonitorDeviceInfo>>& perferredDevices)
 {
     MessageParcel data;
     MessageParcel reply;
@@ -77,7 +75,7 @@ int32_t MediaMonitorClient::GetAudioRouteMsg(std::map<PerferredType,
     return reply.ReadInt32();
 }
 
-int32_t MediaMonitorClient::WriteAudioBuffer(const std::string &fileName, std::shared_ptr<AVBuffer> &buffer)
+int32_t MediaMonitorClient::WriteAudioBuffer(const std::string& fileName, std::shared_ptr<AVBuffer>& buffer)
 {
     MessageParcel data;
     MessageParcel reply;
@@ -92,7 +90,7 @@ int32_t MediaMonitorClient::WriteAudioBuffer(const std::string &fileName, std::s
     return reply.ReadInt32();
 }
 
-int32_t MediaMonitorClient::GetInputBuffer(std::shared_ptr<AVBuffer> &buffer, int32_t size)
+int32_t MediaMonitorClient::GetInputBuffer(std::shared_ptr<AVBuffer>& buffer, int32_t size)
 {
     MessageParcel data;
     MessageParcel reply;
@@ -100,8 +98,8 @@ int32_t MediaMonitorClient::GetInputBuffer(std::shared_ptr<AVBuffer> &buffer, in
 
     data.WriteInterfaceToken(GetDescriptor());
     data.WriteInt32(size);
-    int32_t error = Remote()->SendRequest(
-        static_cast<uint32_t>(MediaMonitorInterfaceCode::GET_INPUT_BUFFER), data, reply, option);
+    int32_t error =
+        Remote()->SendRequest(static_cast<uint32_t>(MediaMonitorInterfaceCode::GET_INPUT_BUFFER), data, reply, option);
     FALSE_RETURN_V_MSG_E(error == ERR_NONE, error, "get pcm buffer failed %{public}d", error);
 
     buffer = AVBuffer::CreateAVBuffer();
@@ -123,8 +121,8 @@ int32_t MediaMonitorClient::InputBufferFilled(std::string fileName, uint64_t buf
     data.WriteInterfaceToken(GetDescriptor());
     data.WriteString(fileName);
     data.WriteUint64(bufferId);
-    int32_t error = Remote()->SendRequest(
-        static_cast<uint32_t>(MediaMonitorInterfaceCode::INPUT_BUFFER_FILL), data, reply, option);
+    int32_t error =
+        Remote()->SendRequest(static_cast<uint32_t>(MediaMonitorInterfaceCode::INPUT_BUFFER_FILL), data, reply, option);
     FALSE_RETURN_V_MSG_E(error == ERR_NONE, error, "send request error %{public}d", error);
     return reply.ReadInt32();
 }
@@ -138,8 +136,8 @@ int32_t MediaMonitorClient::SetMediaParameters(const std::string& dumpType, cons
     data.WriteInterfaceToken(GetDescriptor());
     data.WriteString(dumpType);
     data.WriteString(dumpEnable);
-    int32_t error = Remote()->SendRequest(
-        static_cast<uint32_t>(MediaMonitorInterfaceCode::SET_MEDIA_PARAMS), data, reply, option);
+    int32_t error =
+        Remote()->SendRequest(static_cast<uint32_t>(MediaMonitorInterfaceCode::SET_MEDIA_PARAMS), data, reply, option);
     FALSE_RETURN_V_MSG_E(error == ERR_NONE, error, "set media param error %{public}d", error);
     return reply.ReadInt32();
 }

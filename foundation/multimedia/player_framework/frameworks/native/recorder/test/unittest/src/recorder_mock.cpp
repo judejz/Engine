@@ -34,45 +34,31 @@ using namespace OHOS::Media::RecorderTestParam;
 
 // config for surface buffer flush to the queue
 static OHOS::BufferFlushConfig g_esFlushConfig = {
-    .damage = {
-        .x = 0,
-        .y = 0,
-        .w = CODEC_BUFFER_WIDTH,
-        .h = CODEC_BUFFER_HEIGHT
-    },
+    .damage = { .x = 0, .y = 0, .w = CODEC_BUFFER_WIDTH, .h = CODEC_BUFFER_HEIGHT },
     .timestamp = 0
 };
 
 // config for surface buffer request from the queue
-static OHOS::BufferRequestConfig g_esRequestConfig = {
-    .width = CODEC_BUFFER_WIDTH,
+static OHOS::BufferRequestConfig g_esRequestConfig = { .width = CODEC_BUFFER_WIDTH,
     .height = CODEC_BUFFER_HEIGHT,
     .strideAlignment = STRIDE_ALIGN,
     .format = PIXEL_FMT_RGBA_8888,
     .usage = BUFFER_USAGE_CPU_READ | BUFFER_USAGE_CPU_WRITE | BUFFER_USAGE_MEM_DMA,
-    .timeout = INT_MAX
-};
+    .timeout = INT_MAX };
 
 // config for surface buffer flush to the queue
 static OHOS::BufferFlushConfig g_yuvFlushConfig = {
-    .damage = {
-        .x = 0,
-        .y = 0,
-        .w = YUV_BUFFER_WIDTH,
-        .h = YUV_BUFFER_HEIGHT
-    },
+    .damage = { .x = 0, .y = 0, .w = YUV_BUFFER_WIDTH, .h = YUV_BUFFER_HEIGHT },
     .timestamp = 0
 };
 
 // config for surface buffer request from the queue
-static OHOS::BufferRequestConfig g_yuvRequestConfig = {
-    .width = YUV_BUFFER_WIDTH,
+static OHOS::BufferRequestConfig g_yuvRequestConfig = { .width = YUV_BUFFER_WIDTH,
     .height = YUV_BUFFER_HEIGHT,
     .strideAlignment = STRIDE_ALIGN,
     .format = PIXEL_FMT_YCRCB_420_SP,
     .usage = BUFFER_USAGE_CPU_READ | BUFFER_USAGE_CPU_WRITE | BUFFER_USAGE_MEM_DMA,
-    .timeout = INT_MAX
-};
+    .timeout = INT_MAX };
 
 void RecorderCallbackTest::OnError(RecorderErrorType errorType, int32_t errorCode)
 {
@@ -84,9 +70,9 @@ void RecorderCallbackTest::OnInfo(int32_t type, int32_t extra)
     cout << "Info received, Infotype:" << type << " Infocode:" << extra << endl;
 }
 
-void OHOS::Media::RecorderCallbackTest::OnAudioCaptureChange(const AudioRecorderChangeInfo &audioRecorderChangeInfo)
+void OHOS::Media::RecorderCallbackTest::OnAudioCaptureChange(const AudioRecorderChangeInfo& audioRecorderChangeInfo)
 {
-    cout<< "AudioCaptureChange" << audioRecorderChangeInfo.capturerState << endl;
+    cout << "AudioCaptureChange" << audioRecorderChangeInfo.capturerState << endl;
 }
 
 int32_t RecorderCallbackTest::GetErrorCode()
@@ -100,19 +86,19 @@ bool RecorderMock::CreateRecorder()
     return recorder_ != nullptr;
 }
 
-int32_t RecorderMock::SetVideoSource(VideoSourceType source, int32_t &sourceId)
+int32_t RecorderMock::SetVideoSource(VideoSourceType source, int32_t& sourceId)
 {
     UNITTEST_CHECK_AND_RETURN_RET_LOG(recorder_ != nullptr, MSERR_INVALID_OPERATION, "recorder_ == nullptr");
     return recorder_->SetVideoSource(source, sourceId);
 }
 
-int32_t RecorderMock::SetAudioSource(AudioSourceType source, int32_t &sourceId)
+int32_t RecorderMock::SetAudioSource(AudioSourceType source, int32_t& sourceId)
 {
     UNITTEST_CHECK_AND_RETURN_RET_LOG(recorder_ != nullptr, MSERR_INVALID_OPERATION, "recorder_ == nullptr");
     return recorder_->SetAudioSource(source, sourceId);
 }
 
-int32_t RecorderMock::SetDataSource(DataSourceType dataType, int32_t &sourceId)
+int32_t RecorderMock::SetDataSource(DataSourceType dataType, int32_t& sourceId)
 {
     UNITTEST_CHECK_AND_RETURN_RET_LOG(recorder_ != nullptr, MSERR_INVALID_OPERATION, "recorder_ == nullptr");
     return recorder_->SetDataSource(dataType, sourceId);
@@ -226,19 +212,19 @@ void RecorderMock::SetOrientationHint(int32_t rotation)
     return recorder_->SetOrientationHint(rotation);
 }
 
-int32_t OHOS::Media::RecorderMock::SetGenre(std::string &genre)
+int32_t OHOS::Media::RecorderMock::SetGenre(std::string& genre)
 {
     UNITTEST_CHECK_AND_RETURN_RET_LOG(recorder_ != nullptr, MSERR_INVALID_OPERATION, "recorder_ == nullptr");
     return recorder_->SetGenre(genre);
 }
 
-int32_t OHOS::Media::RecorderMock::SetUserCustomInfo(Meta &userCustomInfo)
+int32_t OHOS::Media::RecorderMock::SetUserCustomInfo(Meta& userCustomInfo)
 {
     UNITTEST_CHECK_AND_RETURN_RET_LOG(recorder_ != nullptr, MSERR_INVALID_OPERATION, "recorder_ == nullptr");
     return recorder_->SetUserCustomInfo(userCustomInfo);
 }
 
-int32_t RecorderMock::SetRecorderCallback(const std::shared_ptr<RecorderCallback> &callback)
+int32_t RecorderMock::SetRecorderCallback(const std::shared_ptr<RecorderCallback>& callback)
 {
     UNITTEST_CHECK_AND_RETURN_RET_LOG(recorder_ != nullptr, MSERR_INVALID_OPERATION, "recorder_ == nullptr");
     return recorder_->SetRecorderCallback(callback);
@@ -307,13 +293,13 @@ int32_t RecorderMock::SetFileSplitDuration(FileSplitType type, int64_t timestamp
     return recorder_->SetFileSplitDuration(type, timestamp, duration);
 }
 
-int32_t RecorderMock::SetParameter(int32_t sourceId, const Format &format)
+int32_t RecorderMock::SetParameter(int32_t sourceId, const Format& format)
 {
     UNITTEST_CHECK_AND_RETURN_RET_LOG(recorder_ != nullptr, MSERR_INVALID_OPERATION, "recorder_ == nullptr");
     return recorder_->SetParameter(sourceId, format);
 }
 
-int32_t RecorderMock::RequesetBuffer(const std::string &recorderType, VideoRecorderConfig &recorderConfig)
+int32_t RecorderMock::RequesetBuffer(const std::string& recorderType, VideoRecorderConfig& recorderConfig)
 {
     UNITTEST_CHECK_AND_RETURN_RET_LOG(recorder_ != nullptr, MSERR_INVALID_OPERATION, "recorder_ == nullptr");
     if (recorderType != PURE_AUDIO) {
@@ -324,7 +310,7 @@ int32_t RecorderMock::RequesetBuffer(const std::string &recorderType, VideoRecor
             cout << "es source stream, get from file" << endl;
             int32_t ret = GetStubFile();
             UNITTEST_CHECK_AND_RETURN_RET_LOG(ret == MSERR_OK, MSERR_INVALID_OPERATION, "GetStubFile failed ");
-            camereHDIThread_.reset(new(std::nothrow) std::thread(&RecorderMock::HDICreateESBuffer, this));
+            camereHDIThread_.reset(new (std::nothrow) std::thread(&RecorderMock::HDICreateESBuffer, this));
         } else {
             if (recorderConfig.videoFormat == H264) {
                 g_yuvRequestConfig.format = PIXEL_FMT_YCBCR_420_SP;
@@ -332,16 +318,16 @@ int32_t RecorderMock::RequesetBuffer(const std::string &recorderType, VideoRecor
                 g_yuvRequestConfig.format = PIXEL_FMT_YCRCB_420_SP;
             }
             if (recorderType == PURE_ERROR) {
-                camereHDIThread_.reset(new(std::nothrow) std::thread(&RecorderMock::HDICreateYUVBufferError, this));
+                camereHDIThread_.reset(new (std::nothrow) std::thread(&RecorderMock::HDICreateYUVBufferError, this));
             } else {
-                camereHDIThread_.reset(new(std::nothrow) std::thread(&RecorderMock::HDICreateYUVBuffer, this));
+                camereHDIThread_.reset(new (std::nothrow) std::thread(&RecorderMock::HDICreateYUVBuffer, this));
             }
         }
     }
     return MSERR_OK;
 }
 
-void RecorderMock::StopBuffer(const std::string &recorderType)
+void RecorderMock::StopBuffer(const std::string& recorderType)
 {
     if (recorderType != PURE_AUDIO && camereHDIThread_ != nullptr) {
         camereHDIThread_->join();
@@ -366,13 +352,13 @@ int32_t RecorderMock::GetStubFile()
 
 uint64_t RecorderMock::GetPts()
 {
-    struct timespec timestamp = {0, 0};
+    struct timespec timestamp = { 0, 0 };
     clock_gettime(CLOCK_MONOTONIC, &timestamp);
     uint64_t time = (uint64_t)timestamp.tv_sec * SEC_TO_NS + (uint64_t)timestamp.tv_nsec;
     return time;
 }
 
-int32_t OHOS::Media::RecorderMock::GetCurrentCapturerChangeInfo(AudioRecorderChangeInfo &changeInfo)
+int32_t OHOS::Media::RecorderMock::GetCurrentCapturerChangeInfo(AudioRecorderChangeInfo& changeInfo)
 {
     UNITTEST_CHECK_AND_RETURN_RET_LOG(recorder_ != nullptr, MSERR_INVALID_OPERATION, "recorder_ == nullptr");
     return recorder_->GetCurrentCapturerChangeInfo(changeInfo);
@@ -381,7 +367,7 @@ int32_t OHOS::Media::RecorderMock::GetCurrentCapturerChangeInfo(AudioRecorderCha
 void RecorderMock::HDICreateESBuffer()
 {
     // camera hdi loop to requeset buffer
-    const uint32_t *frameLenArray = HIGH_VIDEO_FRAME_SIZE;
+    const uint32_t* frameLenArray = HIGH_VIDEO_FRAME_SIZE;
     while (count_ < STUB_STREAM_SIZE) {
         UNITTEST_CHECK_AND_BREAK_LOG(!isExit_.load(), "close camera hdi thread");
         usleep(FRAME_RATE);
@@ -394,13 +380,13 @@ void RecorderMock::HDICreateESBuffer()
         sptr<SyncFence> tempFence = new SyncFence(releaseFence);
         tempFence->Wait(100); // 100ms
 
-        auto addr = static_cast<uint8_t *>(buffer->GetVirAddr());
+        auto addr = static_cast<uint8_t*>(buffer->GetVirAddr());
         if (addr == nullptr) {
             cout << "GetVirAddr failed" << endl;
             (void)producerSurface_->CancelBuffer(buffer);
             break;
         }
-        char *tempBuffer = static_cast<char *>(malloc(sizeof(char) * (*frameLenArray) + 1));
+        char* tempBuffer = static_cast<char*>(malloc(sizeof(char) * (*frameLenArray) + 1));
         if (tempBuffer == nullptr) {
             (void)producerSurface_->CancelBuffer(buffer);
             break;
@@ -414,7 +400,7 @@ void RecorderMock::HDICreateESBuffer()
         (void)memcpy_s(addr, *frameLenArray, tempBuffer, *frameLenArray);
 
         if (isStart_.load()) {
-            pts_= (int64_t)(GetPts());
+            pts_ = (int64_t)(GetPts());
             isStart_.store(false);
         }
 
@@ -442,14 +428,12 @@ void RecorderMock::HDICreateYUVBufferError()
         usleep(FRAME_RATE);
         OHOS::sptr<OHOS::SurfaceBuffer> buffer;
         int32_t releaseFence;
-        OHOS::BufferRequestConfig yuvRequestConfig = {
-            .width = YUV_BUFFER_WIDTH,
+        OHOS::BufferRequestConfig yuvRequestConfig = { .width = YUV_BUFFER_WIDTH,
             .height = 100,
             .strideAlignment = STRIDE_ALIGN,
             .format = PIXEL_FMT_YCRCB_420_SP,
             .usage = BUFFER_USAGE_CPU_READ | BUFFER_USAGE_CPU_WRITE | BUFFER_USAGE_MEM_DMA,
-            .timeout = INT_MAX
-        };
+            .timeout = INT_MAX };
         OHOS::SurfaceError ret = producerSurface_->RequestBuffer(buffer, releaseFence, yuvRequestConfig);
         UNITTEST_CHECK_AND_BREAK_LOG(ret != OHOS::SURFACE_ERROR_NO_BUFFER, "surface loop full, no buffer now");
         UNITTEST_CHECK_AND_BREAK_LOG(ret == SURFACE_ERROR_OK && buffer != nullptr, "RequestBuffer failed");
@@ -465,7 +449,7 @@ void RecorderMock::HDICreateYUVBufferError()
         }
 
         // get time
-        pts_= (int64_t)(GetPts());
+        pts_ = (int64_t)(GetPts());
         (void)buffer->GetExtraData()->ExtraSet("dataSize", static_cast<int32_t>(YUV_BUFFER_SIZE));
         (void)buffer->GetExtraData()->ExtraSet("timeStamp", pts_);
         (void)buffer->GetExtraData()->ExtraSet("isKeyFrame", isKeyFrame_);
@@ -491,12 +475,12 @@ void RecorderMock::HDICreateYUVBuffer()
         sptr<SyncFence> tempFence = new SyncFence(releaseFence);
         tempFence->Wait(100); // 100ms
 
-        char *tempBuffer = static_cast<char *>(buffer->GetVirAddr());
+        char* tempBuffer = static_cast<char*>(buffer->GetVirAddr());
         (void)memset_s(tempBuffer, YUV_BUFFER_SIZE, color_, YUV_BUFFER_SIZE);
 
         (void)srand((int)time(0));
-        for (uint32_t i = 0; i < YUV_BUFFER_SIZE - 1; i += (YUV_BUFFER_SIZE - 1)) {  // 100 is the steps between noise
-            tempBuffer[i] = (unsigned char)(rand() % 255); // 255 is the size of yuv, add noise
+        for (uint32_t i = 0; i < YUV_BUFFER_SIZE - 1; i += (YUV_BUFFER_SIZE - 1)) { // 100 is the steps between noise
+            tempBuffer[i] = (unsigned char)(rand() % 255);                          // 255 is the size of yuv, add noise
         }
 
         color_ = color_ - 3; // 3 is the step of the pic change
@@ -506,7 +490,7 @@ void RecorderMock::HDICreateYUVBuffer()
         }
 
         // get time
-        pts_= (int64_t)(GetPts());
+        pts_ = (int64_t)(GetPts());
         (void)buffer->GetExtraData()->ExtraSet("dataSize", static_cast<int32_t>(YUV_BUFFER_SIZE));
         (void)buffer->GetExtraData()->ExtraSet("timeStamp", pts_);
         (void)buffer->GetExtraData()->ExtraSet("isKeyFrame", isKeyFrame_);
@@ -517,27 +501,24 @@ void RecorderMock::HDICreateYUVBuffer()
     cout << "exit camera hdi loop" << endl;
 }
 
-int32_t RecorderMock::CameraServicesForVideo(VideoRecorderConfig &recorderConfig) const
+int32_t RecorderMock::CameraServicesForVideo(VideoRecorderConfig& recorderConfig) const
 {
     UNITTEST_CHECK_AND_RETURN_RET_LOG(recorder_ != nullptr, MSERR_INVALID_OPERATION, "recorder_ == nullptr");
-    int32_t ret = recorder_->SetVideoEncoder(recorderConfig.videoSourceId,
-        recorderConfig.videoFormat);
+    int32_t ret = recorder_->SetVideoEncoder(recorderConfig.videoSourceId, recorderConfig.videoFormat);
     UNITTEST_CHECK_AND_RETURN_RET_LOG(ret == MSERR_OK, MSERR_INVALID_OPERATION, "SetVideoEncoder failed ");
 
-    ret = recorder_->SetVideoSize(recorderConfig.videoSourceId,
-        recorderConfig.width, recorderConfig.height);
+    ret = recorder_->SetVideoSize(recorderConfig.videoSourceId, recorderConfig.width, recorderConfig.height);
     UNITTEST_CHECK_AND_RETURN_RET_LOG(ret == MSERR_OK, MSERR_INVALID_OPERATION, "SetVideoSize failed ");
 
     ret = recorder_->SetVideoFrameRate(recorderConfig.videoSourceId, recorderConfig.frameRate);
     UNITTEST_CHECK_AND_RETURN_RET_LOG(ret == MSERR_OK, MSERR_INVALID_OPERATION, "SetVideoFrameRate failed ");
 
-    ret = recorder_->SetVideoEncodingBitRate(recorderConfig.videoSourceId,
-        recorderConfig.videoEncodingBitRate);
+    ret = recorder_->SetVideoEncodingBitRate(recorderConfig.videoSourceId, recorderConfig.videoEncodingBitRate);
     UNITTEST_CHECK_AND_RETURN_RET_LOG(ret == MSERR_OK, MSERR_INVALID_OPERATION, "SetVideoEncodingBitRate failed ");
     return MSERR_OK;
 }
 
-int32_t RecorderMock::CameraServicesForAudio(VideoRecorderConfig &recorderConfig) const
+int32_t RecorderMock::CameraServicesForAudio(VideoRecorderConfig& recorderConfig) const
 {
     UNITTEST_CHECK_AND_RETURN_RET_LOG(recorder_ != nullptr, MSERR_INVALID_OPERATION, "recorder_ == nullptr");
     int32_t ret = recorder_->SetAudioEncoder(recorderConfig.audioSourceId, recorderConfig.audioFormat);
@@ -549,14 +530,13 @@ int32_t RecorderMock::CameraServicesForAudio(VideoRecorderConfig &recorderConfig
     ret = recorder_->SetAudioChannels(recorderConfig.audioSourceId, recorderConfig.channelCount);
     UNITTEST_CHECK_AND_RETURN_RET_LOG(ret == MSERR_OK, MSERR_INVALID_OPERATION, "SetAudioChannels failed ");
 
-    ret = recorder_->SetAudioEncodingBitRate(recorderConfig.audioSourceId,
-        recorderConfig.audioEncodingBitRate);
+    ret = recorder_->SetAudioEncodingBitRate(recorderConfig.audioSourceId, recorderConfig.audioEncodingBitRate);
     UNITTEST_CHECK_AND_RETURN_RET_LOG(ret == MSERR_OK, MSERR_INVALID_OPERATION, "SetAudioEncodingBitRate failed ");
 
     return MSERR_OK;
 }
 
-int32_t RecorderMock::SetAudVidFormat(const std::string &recorderType, VideoRecorderConfig &recorderConfig) const
+int32_t RecorderMock::SetAudVidFormat(const std::string& recorderType, VideoRecorderConfig& recorderConfig) const
 {
     UNITTEST_CHECK_AND_RETURN_RET_LOG(recorder_ != nullptr, MSERR_INVALID_OPERATION, "recorder_ == nullptr");
     int32_t ret = 0;
@@ -571,8 +551,7 @@ int32_t RecorderMock::SetAudVidFormat(const std::string &recorderType, VideoReco
     ret = recorder_->SetOutputFormat(recorderConfig.outPutFormat);
     UNITTEST_CHECK_AND_RETURN_RET_LOG(ret == MSERR_OK, MSERR_INVALID_OPERATION, "SetOutputFormat failed ");
     ret = recorder_->SetVideoEnableTemporalScale(recorderConfig.videoSourceId, recorderConfig.enableTemporalScale);
-    UNITTEST_CHECK_AND_RETURN_RET_LOG(ret == MSERR_OK, MSERR_INVALID_OPERATION,
-        "SetVideoEnableTemporalScale failed ");
+    UNITTEST_CHECK_AND_RETURN_RET_LOG(ret == MSERR_OK, MSERR_INVALID_OPERATION, "SetVideoEnableTemporalScale failed ");
     ret = CameraServicesForVideo(recorderConfig);
     UNITTEST_CHECK_AND_RETURN_RET_LOG(ret == MSERR_OK, MSERR_INVALID_OPERATION, "CameraServicesForVideo failed ");
     ret = CameraServicesForAudio(recorderConfig);
@@ -584,7 +563,7 @@ int32_t RecorderMock::SetAudVidFormat(const std::string &recorderType, VideoReco
     return ret;
 }
 
-int32_t RecorderMock::SetFormat(const std::string &recorderType, VideoRecorderConfig &recorderConfig) const
+int32_t RecorderMock::SetFormat(const std::string& recorderType, VideoRecorderConfig& recorderConfig) const
 {
     UNITTEST_CHECK_AND_RETURN_RET_LOG(recorder_ != nullptr, MSERR_INVALID_OPERATION, "recorder_ == nullptr");
     int32_t ret = 0;
@@ -594,8 +573,8 @@ int32_t RecorderMock::SetFormat(const std::string &recorderType, VideoRecorderCo
         ret = recorder_->SetOutputFormat(recorderConfig.outPutFormat);
         UNITTEST_CHECK_AND_RETURN_RET_LOG(ret == MSERR_OK, MSERR_INVALID_OPERATION, "SetOutputFormat failed ");
         ret = recorder_->SetVideoEnableTemporalScale(recorderConfig.videoSourceId, recorderConfig.enableTemporalScale);
-        UNITTEST_CHECK_AND_RETURN_RET_LOG(ret == MSERR_OK, MSERR_INVALID_OPERATION,
-            "SetVideoEnableTemporalScale failed ");
+        UNITTEST_CHECK_AND_RETURN_RET_LOG(
+            ret == MSERR_OK, MSERR_INVALID_OPERATION, "SetVideoEnableTemporalScale failed ");
         ret = CameraServicesForVideo(recorderConfig);
         UNITTEST_CHECK_AND_RETURN_RET_LOG(ret == MSERR_OK, MSERR_INVALID_OPERATION, "CameraServices failed ");
     } else if (recorderType == PURE_AUDIO) {

@@ -35,7 +35,7 @@ bool AudioStrategyRouterParser::LoadConfiguration()
     if (doc_ == nullptr) {
         AUDIO_ERR_LOG("Not found audio_strategy_router.xml!");
         std::shared_ptr<Media::MediaMonitor::EventBean> bean = std::make_shared<Media::MediaMonitor::EventBean>(
-        Media::MediaMonitor::AUDIO, Media::MediaMonitor::LOAD_CONFIG_ERROR, Media::MediaMonitor::FAULT_EVENT);
+            Media::MediaMonitor::AUDIO, Media::MediaMonitor::LOAD_CONFIG_ERROR, Media::MediaMonitor::FAULT_EVENT);
         bean->Add("CATEGORY", Media::MediaMonitor::AUDIO_STRATEGY_ROUTER);
         Media::MediaMonitor::MediaMonitorManager::GetInstance().WriteLogMsg(bean);
         return false;
@@ -45,7 +45,7 @@ bool AudioStrategyRouterParser::LoadConfiguration()
 
 bool AudioStrategyRouterParser::Parse()
 {
-    xmlNode *root = xmlDocGetRootElement(doc_);
+    xmlNode* root = xmlDocGetRootElement(doc_);
     CHECK_AND_RETURN_RET_LOG(root != nullptr, false, "xmlDocGetRootElement failed");
 
     bool ret = ParseInternal(root);
@@ -60,9 +60,9 @@ void AudioStrategyRouterParser::Destroy()
     }
 }
 
-bool AudioStrategyRouterParser::ParseInternal(xmlNode *node)
+bool AudioStrategyRouterParser::ParseInternal(xmlNode* node)
 {
-    xmlNode *currNode = node;
+    xmlNode* currNode = node;
 
     for (; currNode; currNode = currNode->next) {
         if (XML_ELEMENT_NODE == currNode->type) {
@@ -76,9 +76,9 @@ bool AudioStrategyRouterParser::ParseInternal(xmlNode *node)
     return true;
 }
 
-void AudioStrategyRouterParser::ParserStrategyInfo(xmlNode *node)
+void AudioStrategyRouterParser::ParserStrategyInfo(xmlNode* node)
 {
-    xmlNode *strategyNode = node;
+    xmlNode* strategyNode = node;
     string name = ExtractPropertyValue("name", strategyNode);
     string routers = ExtractPropertyValue("routers", strategyNode);
 
@@ -99,10 +99,10 @@ void AudioStrategyRouterParser::ParserStrategyInfo(xmlNode *node)
     }
 }
 
-std::string AudioStrategyRouterParser::ExtractPropertyValue(const std::string &propName, xmlNode *node)
+std::string AudioStrategyRouterParser::ExtractPropertyValue(const std::string& propName, xmlNode* node)
 {
     std::string propValue = "";
-    xmlChar *tempValue = nullptr;
+    xmlChar* tempValue = nullptr;
 
     if (xmlHasProp(node, reinterpret_cast<const xmlChar*>(propName.c_str()))) {
         tempValue = xmlGetProp(node, reinterpret_cast<const xmlChar*>(propName.c_str()));
@@ -116,7 +116,7 @@ std::string AudioStrategyRouterParser::ExtractPropertyValue(const std::string &p
     return propValue;
 }
 
-std::vector<std::string> AudioStrategyRouterParser::split(const std::string &line, const std::string &sep)
+std::vector<std::string> AudioStrategyRouterParser::split(const std::string& line, const std::string& sep)
 {
     std::vector<std::string> buf;
     size_t temp = 0;
@@ -126,17 +126,17 @@ std::vector<std::string> AudioStrategyRouterParser::split(const std::string &lin
         if (pos == std::string::npos) {
             break;
         }
-        buf.push_back(line.substr(temp, pos-temp));
+        buf.push_back(line.substr(temp, pos - temp));
         temp = pos + sep.length();
     }
     buf.push_back(line.substr(temp, line.length()));
     return buf;
 }
 
-void AudioStrategyRouterParser::AddRouters(std::vector<std::unique_ptr<RouterBase>> &routers, string &routeName)
+void AudioStrategyRouterParser::AddRouters(std::vector<std::unique_ptr<RouterBase>>& routers, string& routeName)
 {
     vector<string> buf = split(routeName, ",");
-    for (const auto &name : buf) {
+    for (const auto& name : buf) {
         if (name == "UserSelectRouter") {
             routers.push_back(make_unique<UserSelectRouter>());
         } else if (name == "PrivacyPriorityRouter") {

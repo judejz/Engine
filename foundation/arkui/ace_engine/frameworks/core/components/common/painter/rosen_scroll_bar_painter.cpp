@@ -38,8 +38,8 @@ constexpr float FLOAT_HALF = 0.5f;
 void RosenScrollBarPainter::PaintBar(SkCanvas* canvas, const Offset& offset, const Rect& paintRect,
     const RefPtr<ScrollBar>& scrollBar, const Offset& globalOffset, int32_t alpha)
 #else
-void RosenScrollBarPainter::PaintBar(RSCanvas* canvas, const Offset& offset,
-    const Rect& paintRect, const RefPtr<ScrollBar>& scrollBar, const Offset& globalOffset, int32_t alpha)
+void RosenScrollBarPainter::PaintBar(RSCanvas* canvas, const Offset& offset, const Rect& paintRect,
+    const RefPtr<ScrollBar>& scrollBar, const Offset& globalOffset, int32_t alpha)
 #endif
 {
     if ((canvas != nullptr) && scrollBar && scrollBar->NeedScrollBar()) {
@@ -88,8 +88,8 @@ void RosenScrollBarPainter::PaintCircleBar(
     }
 }
 #else
-void RosenScrollBarPainter::PaintCircleBar(RSCanvas* canvas, const Offset& offset,
-    const Rect& paintRect, const RefPtr<ScrollBar>& scrollBar)
+void RosenScrollBarPainter::PaintCircleBar(
+    RSCanvas* canvas, const Offset& offset, const Rect& paintRect, const RefPtr<ScrollBar>& scrollBar)
 {
     if (canvas && scrollBar->GetTrickSweepAngle() > 0.0) {
         RSPen pen;
@@ -106,11 +106,8 @@ void RosenScrollBarPainter::PaintCircleBar(RSCanvas* canvas, const Offset& offse
         }
         double scrollBarWidth = scrollBar->GetNormalWidthToPx();
         double diameter = rootSize.Width() - scrollBarWidth;
-        RSRect arcRect = RSRect(
-            scrollBarWidth * FLOAT_HALF,
-            scrollBarWidth * FLOAT_HALF,
-            diameter + scrollBarWidth * FLOAT_HALF,
-            diameter + scrollBarWidth * FLOAT_HALF);
+        RSRect arcRect = RSRect(scrollBarWidth * FLOAT_HALF, scrollBarWidth * FLOAT_HALF,
+            diameter + scrollBarWidth * FLOAT_HALF, diameter + scrollBarWidth * FLOAT_HALF);
         // paint background
         double deltaAngle = scrollBar->GetBottomAngle() - scrollBar->GetTopAngle();
         pen.SetColor(scrollBar->GetBackgroundColor().GetValue());
@@ -174,8 +171,7 @@ void RosenScrollBarPainter::PaintRectBar(
         brush.SetAntiAlias(true);
 
         // paint background
-        RSRect backgroundRect = RSRect(
-            barRect.Left(), barRect.Top(), barRect.Right(), barRect.Bottom());
+        RSRect backgroundRect = RSRect(barRect.Left(), barRect.Top(), barRect.Right(), barRect.Bottom());
         pen.SetColor(scrollBar->GetBackgroundColor().GetValue());
         brush.SetColor(scrollBar->GetBackgroundColor().GetValue());
         double filletRadius = backgroundRect.GetWidth() * FLOAT_HALF;
@@ -189,8 +185,7 @@ void RosenScrollBarPainter::PaintRectBar(
         // paint foreground
         pen.SetColor(scrollBar->GetForegroundColor().BlendOpacity(alpha / FULL_ALPHA).GetValue());
         brush.SetColor(scrollBar->GetForegroundColor().BlendOpacity(alpha / FULL_ALPHA).GetValue());
-        RSRect foregroundRect = RSRect(
-            activeRect.Left(), activeRect.Top(), activeRect.Right(), activeRect.Bottom());
+        RSRect foregroundRect = RSRect(activeRect.Left(), activeRect.Top(), activeRect.Right(), activeRect.Bottom());
         RSRoundRect foreRoundRect(foregroundRect, filletRadius, filletRadius);
         canvas->AttachPen(pen);
         canvas->AttachBrush(brush);
@@ -205,8 +200,7 @@ void RosenScrollBarPainter::PaintRectBar(
 #ifndef USE_ROSEN_DRAWING
 void RosenScrollBarPainter::RenderScrollBarBoundary(SkCanvas* canvas, const Offset& offset, double width, double height)
 #else
-void RosenScrollBarPainter::RenderScrollBarBoundary(RSCanvas* canvas, const Offset& offset,
-    double width, double height)
+void RosenScrollBarPainter::RenderScrollBarBoundary(RSCanvas* canvas, const Offset& offset, double width, double height)
 #endif
 {
     if (SystemProperties::GetDebugBoundaryEnabled()) {

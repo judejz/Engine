@@ -60,6 +60,7 @@ public:
 
     void SetHeaders(std::string headersStr);
     std::unique_ptr<JsonValue> GetResultString() const;
+
 private:
     int32_t code_ = COMMON_ERROR_CODE;
     std::string data_;

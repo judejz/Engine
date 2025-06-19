@@ -263,7 +263,7 @@ public:
     {
         return values_;
     }
- 
+
     const std::vector<uint32_t>& GetSelecteds()
     {
         return selecteds_;
@@ -387,27 +387,27 @@ public:
     {
         hasUserDefinedDisappearFontFamily_ = isUserDefined;
     }
- 
+
     bool GetHasUserDefinedDisappearFontFamily()
     {
         return hasUserDefinedDisappearFontFamily_;
     }
- 
+
     void HasUserDefinedNormalFontFamily(bool isUserDefined)
     {
         hasUserDefinedNormalFontFamily_ = isUserDefined;
     }
- 
+
     bool GetHasUserDefinedNormalFontFamily()
     {
         return hasUserDefinedNormalFontFamily_;
     }
- 
+
     void HasUserDefinedSelectedFontFamily(bool isUserDefined)
     {
         hasUserDefinedSelectedFontFamily_ = isUserDefined;
     }
- 
+
     bool GetHasUserDefinedSelectedFontFamily()
     {
         return hasUserDefinedSelectedFontFamily_;
@@ -490,26 +490,23 @@ private:
     std::string GetRangeStr() const;
     std::string GetOptionsMultiStr() const;
     std::string GetOptionsMultiStrInternal() const;
-    std::string GetOptionsCascadeStr(
-        const std::vector<NG::TextCascadePickerOptions>& options) const;
-    bool ChangeCurrentOptionValue(NG::TextCascadePickerOptions& option,
-        uint32_t value, uint32_t curColumn, uint32_t replaceColumn);
+    std::string GetOptionsCascadeStr(const std::vector<NG::TextCascadePickerOptions>& options) const;
+    bool ChangeCurrentOptionValue(
+        NG::TextCascadePickerOptions& option, uint32_t value, uint32_t curColumn, uint32_t replaceColumn);
     void OnColumnsBuildingUnCascade();
     void OnColumnsBuildingCascade();
-    std::string GetSelectedObjectMulti(const std::vector<std::string>& values,
-        const std::vector<uint32_t>& indexs, int32_t status) const;
+    std::string GetSelectedObjectMulti(
+        const std::vector<std::string>& values, const std::vector<uint32_t>& indexs, int32_t status) const;
     void SupplementOption(const std::vector<NG::TextCascadePickerOptions>& reOptions,
         std::vector<NG::RangeContent>& rangeContents, uint32_t patterIndex);
     void ProcessCascadeOptionsValues(const std::vector<std::string>& rangeResultValue, uint32_t index);
     void SetFocusCornerRadius(RoundRect& paintRect);
-    void UpdateConfirmButtonMargin(
-        const RefPtr<FrameNode>& buttonConfirmNode, const RefPtr<DialogTheme>& dialogTheme);
-    void UpdateCancelButtonMargin(
-        const RefPtr<FrameNode>& buttonCancelNode, const RefPtr<DialogTheme>& dialogTheme);
+    void UpdateConfirmButtonMargin(const RefPtr<FrameNode>& buttonConfirmNode, const RefPtr<DialogTheme>& dialogTheme);
+    void UpdateCancelButtonMargin(const RefPtr<FrameNode>& buttonCancelNode, const RefPtr<DialogTheme>& dialogTheme);
     void CheckFocusID(int32_t childSize);
     bool ParseDirectionKey(RefPtr<TextPickerColumnPattern>& textPickerColumnPattern, KeyCode& code, int32_t childSize);
-    RectF CalculatePaintRect(int32_t currentFocusIndex,
-        float centerX, float centerY, float piantRectWidth, float piantRectHeight, float columnWidth);
+    RectF CalculatePaintRect(int32_t currentFocusIndex, float centerX, float centerY, float piantRectWidth,
+        float piantRectHeight, float columnWidth);
 
     bool enabled_ = true;
     int32_t focusKeyID_ = 0;

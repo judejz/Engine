@@ -23,10 +23,10 @@
 
 #ifdef RATING_SUPPORTED
 namespace {
-    constexpr double RATING_SCORE_DEFAULT = 0;
-    constexpr int32_t STARS_DEFAULT = 5;
-    constexpr double STEPS_DEFAULT = 0.5;
-}
+constexpr double RATING_SCORE_DEFAULT = 0;
+constexpr int32_t STARS_DEFAULT = 5;
+constexpr double STEPS_DEFAULT = 0.5;
+} // namespace
 #endif
 
 using namespace OHOS::Ace;
@@ -36,7 +36,7 @@ extern "C" {
 void FfiOHOSAceFrameworkRatingCreate(double rating, bool indicator)
 {
 #ifdef RATING_SUPPORTED
-    double ratnum = rating <= 0 ?  RATING_SCORE_DEFAULT : rating;
+    double ratnum = rating <= 0 ? RATING_SCORE_DEFAULT : rating;
     RatingModel::GetInstance()->Create(ratnum, indicator);
 #endif
 }
@@ -74,9 +74,7 @@ void FfiOHOSAceFrameworkRatingSetStarStyle(
 void FfiOHOSAceFrameworkRatingSetOnChange(void (*callback)(double))
 {
 #ifdef RATING_SUPPORTED
-    auto onChange = [lambda = CJLambda::Create(callback)](const std::string& value) {
-        lambda(std::stod(value));
-    };
+    auto onChange = [lambda = CJLambda::Create(callback)](const std::string& value) { lambda(std::stod(value)); };
     RatingModel::GetInstance()->SetOnChange(onChange);
 #endif
 }

@@ -12,7 +12,7 @@
  * See the License for the specific language governing permissions and
  * limitations under the License.
  */
- 
+
 #ifndef LIBINPUT_ADAPTER_H
 #define LIBINPUT_ADAPTER_H
 
@@ -27,10 +27,10 @@
 
 namespace OHOS {
 namespace MMI {
-typedef std::function<void(void *event, int64_t frameTime)> FunInputEvent;
+typedef std::function<void(void* event, int64_t frameTime)> FunInputEvent;
 class LibinputAdapter final {
 public:
-    static int32_t DeviceLedUpdate(struct libinput_device *device, int32_t funcKey, bool isEnable);
+    static int32_t DeviceLedUpdate(struct libinput_device* device, int32_t funcKey, bool isEnable);
     LibinputAdapter() = default;
     DISALLOW_COPY_AND_MOVE(LibinputAdapter);
     ~LibinputAdapter() = default;
@@ -42,7 +42,7 @@ public:
 
     auto GetInputFds() const
     {
-        return std::array{fd_, hotplugDetector_.GetFd()};
+        return std::array { fd_, hotplugDetector_.GetFd() };
     }
 
 private:
@@ -51,7 +51,7 @@ private:
     void OnDeviceRemoved(std::string path);
 
     int32_t fd_ { -1 };
-    libinput *input_ { nullptr };
+    libinput* input_ { nullptr };
 
     FunInputEvent funInputEvent_;
 

@@ -29,16 +29,16 @@
 
 namespace OHOS {
 namespace NativePreferences {
-static bool ParseNodeElement(const xmlNode *node, Element &element);
-static bool ParsePrimitiveNodeElement(const xmlNode *node, Element &element);
-static bool ParseStringNodeElement(const xmlNode *node, Element &element);
-static bool ParseArrayNodeElement(const xmlNode *node, Element &element);
-static xmlNode *CreateElementNode(Element &element);
-static xmlNode *CreatePrimitiveNode(Element &element);
-static xmlNode *CreateStringNode(Element &element);
-static xmlNode *CreateArrayNode(Element &element);
+static bool ParseNodeElement(const xmlNode* node, Element& element);
+static bool ParsePrimitiveNodeElement(const xmlNode* node, Element& element);
+static bool ParseStringNodeElement(const xmlNode* node, Element& element);
+static bool ParseArrayNodeElement(const xmlNode* node, Element& element);
+static xmlNode* CreateElementNode(Element& element);
+static xmlNode* CreatePrimitiveNode(Element& element);
+static xmlNode* CreateStringNode(Element& element);
+static xmlNode* CreateArrayNode(Element& element);
 
-static bool IsFileExist(const std::string &inputPath)
+static bool IsFileExist(const std::string& inputPath)
 {
     if (inputPath.length() > PATH_MAX) {
         return false;
@@ -47,7 +47,7 @@ static bool IsFileExist(const std::string &inputPath)
     return (stat(inputPath.c_str(), &buffer) == 0);
 }
 
-static void RemoveBackupFile(const std::string &fileName)
+static void RemoveBackupFile(const std::string& fileName)
 {
     std::string backupFileName = MakeFilePath(fileName, STR_BACKUP);
     if (IsFileExist(backupFileName) && std::remove(backupFileName.c_str())) {
@@ -55,12 +55,12 @@ static void RemoveBackupFile(const std::string &fileName)
     }
 }
 
-static xmlDoc *ReadFile(const std::string &fileName)
+static xmlDoc* ReadFile(const std::string& fileName)
 {
     return xmlReadFile(fileName.c_str(), "UTF-8", XML_PARSE_NOBLANKS | XML_PARSE_HUGE);
 }
 
-static bool RenameFromBackupFile(const std::string &fileName)
+static bool RenameFromBackupFile(const std::string& fileName)
 {
     std::string backupFileName = MakeFilePath(fileName, STR_BACKUP);
     if (!IsFileExist(backupFileName)) {
@@ -68,10 +68,10 @@ static bool RenameFromBackupFile(const std::string &fileName)
         return false;
     }
     xmlResetLastError();
-    auto bakDoc = std::shared_ptr<xmlDoc>(ReadFile(backupFileName), [](xmlDoc *bakDoc) { xmlFreeDoc(bakDoc); });
+    auto bakDoc = std::shared_ptr<xmlDoc>(ReadFile(backupFileName), [](xmlDoc* bakDoc) { xmlFreeDoc(bakDoc); });
     if (bakDoc == nullptr) {
-        LOG_ERROR("failed to read backup file:%{public}s, errno %{public}d.",
-            ExtractFileName(backupFileName).c_str(), errno);
+        LOG_ERROR(
+            "failed to read backup file:%{public}s, errno %{public}d.", ExtractFileName(backupFileName).c_str(), errno);
         std::remove(backupFileName.c_str());
         return false;
     }
@@ -90,7 +90,7 @@ static bool RenameFromBackupFile(const std::string &fileName)
     return true;
 }
 
-static bool RenameFile(const std::string &fileName, const std::string &fileType)
+static bool RenameFile(const std::string& fileName, const std::string& fileType)
 {
     std::string name = MakeFilePath(fileName, fileType);
     if (std::rename(fileName.c_str(), name.c_str())) {
@@ -100,20 +100,20 @@ static bool RenameFile(const std::string &fileName, const std::string &fileType)
     return true;
 }
 
-static bool RenameToBackupFile(const std::string &fileName)
+static bool RenameToBackupFile(const std::string& fileName)
 {
     return RenameFile(fileName, STR_BACKUP);
 }
 
-static bool RenameToBrokenFile(const std::string &fileName, const ReportParam &reportParam)
+static bool RenameToBrokenFile(const std::string& fileName, const ReportParam& reportParam)
 {
     PreferencesDfxManager::ReportDbFault(reportParam);
     return RenameFile(fileName, STR_BROKEN);
 }
 
-static xmlDoc *XmlReadFile(const std::string &fileName, const std::string &bundleName, const std::string &dataGroupId)
+static xmlDoc* XmlReadFile(const std::string& fileName, const std::string& bundleName, const std::string& dataGroupId)
 {
-    xmlDoc *doc = nullptr;
+    xmlDoc* doc = nullptr;
     PreferencesFileLock fileLock(MakeFilePath(fileName, STR_LOCK), dataGroupId);
     if (IsFileExist(fileName)) {
         doc = ReadFile(fileName);
@@ -124,8 +124,8 @@ static xmlDoc *XmlReadFile(const std::string &fileName, const std::string &bundl
         std::string errMessage = (xmlErr != nullptr) ? xmlErr->message : "null";
         LOG_ERROR("failed to read XML format file: %{public}s, errno is %{public}d, error is %{public}s.",
             ExtractFileName(fileName).c_str(), errno, errMessage.c_str());
-        ReportParam reportParam = { bundleName, NORMAL_DB,
-            ExtractFileName(fileName), E_ERROR, errno, "operation: failed to read XML format file." };
+        ReportParam reportParam = { bundleName, NORMAL_DB, ExtractFileName(fileName), E_ERROR, errno,
+            "operation: failed to read XML format file." };
         if (!RenameToBrokenFile(fileName, reportParam)) {
             return doc;
         }
@@ -137,8 +137,8 @@ static xmlDoc *XmlReadFile(const std::string &fileName, const std::string &bundl
 }
 
 /* static */
-bool PreferencesXmlUtils::ReadSettingXml(const std::string &fileName, const std::string &bundleName,
-    const std::string &dataGroupId, std::vector<Element> &settings)
+bool PreferencesXmlUtils::ReadSettingXml(const std::string& fileName, const std::string& bundleName,
+    const std::string& dataGroupId, std::vector<Element>& settings)
 {
     LOG_RECORD_FILE_NAME("Read setting xml start.");
     if (fileName.size() == 0) {
@@ -146,19 +146,19 @@ bool PreferencesXmlUtils::ReadSettingXml(const std::string &fileName, const std:
         return false;
     }
     auto doc =
-        std::shared_ptr<xmlDoc>(XmlReadFile(fileName, bundleName, dataGroupId), [](xmlDoc *doc) { xmlFreeDoc(doc); });
+        std::shared_ptr<xmlDoc>(XmlReadFile(fileName, bundleName, dataGroupId), [](xmlDoc* doc) { xmlFreeDoc(doc); });
     if (doc == nullptr) {
         return false;
     }
 
-    xmlNode *root = xmlDocGetRootElement(doc.get());
-    if (!root || xmlStrcmp(root->name, reinterpret_cast<const xmlChar *>("preferences"))) {
+    xmlNode* root = xmlDocGetRootElement(doc.get());
+    if (!root || xmlStrcmp(root->name, reinterpret_cast<const xmlChar*>("preferences"))) {
         LOG_ERROR("Failed to obtain the XML root element.");
         return false;
     }
 
     bool success = true;
-    const xmlNode *cur = nullptr;
+    const xmlNode* cur = nullptr;
     for (cur = root->children; cur != nullptr; cur = cur->next) {
         Element element;
 
@@ -177,28 +177,28 @@ bool PreferencesXmlUtils::ReadSettingXml(const std::string &fileName, const std:
 }
 
 /* static */
-bool ParseNodeElement(const xmlNode *node, Element &element)
+bool ParseNodeElement(const xmlNode* node, Element& element)
 {
-    if (!xmlStrcmp(node->name, reinterpret_cast<const xmlChar *>("int"))
-        || !xmlStrcmp(node->name, reinterpret_cast<const xmlChar *>("long"))
-        || !xmlStrcmp(node->name, reinterpret_cast<const xmlChar *>("bool"))
-        || !xmlStrcmp(node->name, reinterpret_cast<const xmlChar *>("float"))
-        || !xmlStrcmp(node->name, reinterpret_cast<const xmlChar *>("double"))
-        || !xmlStrcmp(node->name, reinterpret_cast<const xmlChar *>("uint64_t"))) {
+    if (!xmlStrcmp(node->name, reinterpret_cast<const xmlChar*>("int")) ||
+        !xmlStrcmp(node->name, reinterpret_cast<const xmlChar*>("long")) ||
+        !xmlStrcmp(node->name, reinterpret_cast<const xmlChar*>("bool")) ||
+        !xmlStrcmp(node->name, reinterpret_cast<const xmlChar*>("float")) ||
+        !xmlStrcmp(node->name, reinterpret_cast<const xmlChar*>("double")) ||
+        !xmlStrcmp(node->name, reinterpret_cast<const xmlChar*>("uint64_t"))) {
         return ParsePrimitiveNodeElement(node, element);
     }
 
-    if (!xmlStrcmp(node->name, reinterpret_cast<const xmlChar *>("string"))
-        || !xmlStrcmp(node->name, reinterpret_cast<const xmlChar *>("uint8Array"))
-        || !xmlStrcmp(node->name, reinterpret_cast<const xmlChar *>("object"))) {
+    if (!xmlStrcmp(node->name, reinterpret_cast<const xmlChar*>("string")) ||
+        !xmlStrcmp(node->name, reinterpret_cast<const xmlChar*>("uint8Array")) ||
+        !xmlStrcmp(node->name, reinterpret_cast<const xmlChar*>("object"))) {
         return ParseStringNodeElement(node, element);
     }
 
-    if (!xmlStrcmp(node->name, reinterpret_cast<const xmlChar *>("boolArray"))
-        || !xmlStrcmp(node->name, reinterpret_cast<const xmlChar *>("stringArray"))
-        || !xmlStrcmp(node->name, reinterpret_cast<const xmlChar *>("doubleArray"))
-        || !xmlStrcmp(node->name, reinterpret_cast<const xmlChar *>("BigInt"))
-        || !xmlStrcmp(node->name, reinterpret_cast<const xmlChar *>("set"))) {
+    if (!xmlStrcmp(node->name, reinterpret_cast<const xmlChar*>("boolArray")) ||
+        !xmlStrcmp(node->name, reinterpret_cast<const xmlChar*>("stringArray")) ||
+        !xmlStrcmp(node->name, reinterpret_cast<const xmlChar*>("doubleArray")) ||
+        !xmlStrcmp(node->name, reinterpret_cast<const xmlChar*>("BigInt")) ||
+        !xmlStrcmp(node->name, reinterpret_cast<const xmlChar*>("set"))) {
         return ParseArrayNodeElement(node, element);
     }
 
@@ -207,18 +207,18 @@ bool ParseNodeElement(const xmlNode *node, Element &element)
 }
 
 /* static */
-bool ParsePrimitiveNodeElement(const xmlNode *node, Element &element)
+bool ParsePrimitiveNodeElement(const xmlNode* node, Element& element)
 {
-    xmlChar *key = xmlGetProp(node, reinterpret_cast<const xmlChar *>("key"));
-    xmlChar *value = xmlGetProp(node, reinterpret_cast<const xmlChar *>("value"));
+    xmlChar* key = xmlGetProp(node, reinterpret_cast<const xmlChar*>("key"));
+    xmlChar* value = xmlGetProp(node, reinterpret_cast<const xmlChar*>("value"));
 
     bool success = false;
     if (value != nullptr) {
-        element.tag_ = std::string(reinterpret_cast<const char *>(node->name));
+        element.tag_ = std::string(reinterpret_cast<const char*>(node->name));
         if (key != nullptr) {
-            element.key_ = std::string(reinterpret_cast<char *>(key));
+            element.key_ = std::string(reinterpret_cast<char*>(key));
         }
-        element.value_ = std::string(reinterpret_cast<char *>(value));
+        element.value_ = std::string(reinterpret_cast<char*>(value));
         success = true;
     } else {
         LOG_ERROR("Failed to obtain a valid key or value when parsing %{public}s.", node->name);
@@ -234,18 +234,18 @@ bool ParsePrimitiveNodeElement(const xmlNode *node, Element &element)
 }
 
 /* static */
-bool ParseStringNodeElement(const xmlNode *node, Element &element)
+bool ParseStringNodeElement(const xmlNode* node, Element& element)
 {
-    xmlChar *key = xmlGetProp(node, (const xmlChar *)"key");
-    xmlChar *text = xmlNodeGetContent(node);
+    xmlChar* key = xmlGetProp(node, (const xmlChar*)"key");
+    xmlChar* text = xmlNodeGetContent(node);
 
     bool success = false;
     if (text != nullptr) {
-        element.tag_ = std::string(reinterpret_cast<const char *>(node->name));
+        element.tag_ = std::string(reinterpret_cast<const char*>(node->name));
         if (key != nullptr) {
-            element.key_ = std::string(reinterpret_cast<char *>(key));
+            element.key_ = std::string(reinterpret_cast<char*>(key));
         }
-        element.value_ = std::string(reinterpret_cast<char *>(text));
+        element.value_ = std::string(reinterpret_cast<char*>(text));
         success = true;
     } else {
         LOG_ERROR("Failed to obtain a valid key or value when parsing string element.");
@@ -261,17 +261,17 @@ bool ParseStringNodeElement(const xmlNode *node, Element &element)
 }
 
 /* static */
-bool ParseArrayNodeElement(const xmlNode *node, Element &element)
+bool ParseArrayNodeElement(const xmlNode* node, Element& element)
 {
-    xmlChar *key = xmlGetProp(node, (const xmlChar *)"key");
-    const xmlNode *children = node->children;
+    xmlChar* key = xmlGetProp(node, (const xmlChar*)"key");
+    const xmlNode* children = node->children;
 
     bool success = false;
     if (key != nullptr) {
-        element.tag_ = std::string(reinterpret_cast<const char *>(node->name));
-        element.key_ = std::string(reinterpret_cast<char *>(key));
+        element.tag_ = std::string(reinterpret_cast<const char*>(node->name));
+        element.key_ = std::string(reinterpret_cast<char*>(key));
 
-        const xmlNode *cur = nullptr;
+        const xmlNode* cur = nullptr;
         bool finishTravelChild = true;
         for (cur = children; cur != nullptr; cur = cur->next) {
             Element child;
@@ -294,13 +294,13 @@ bool ParseArrayNodeElement(const xmlNode *node, Element &element)
     return success;
 }
 
-static bool SaveFormatFileEnc(const std::string &fileName, xmlDoc *doc)
+static bool SaveFormatFileEnc(const std::string& fileName, xmlDoc* doc)
 {
     return xmlSaveFormatFileEnc(fileName.c_str(), doc, "UTF-8", 1) > 0;
 }
 
 bool XmlSaveFormatFileEnc(
-    const std::string &fileName, const std::string &bundleName, const std::string &dataGroupId, xmlDoc *doc)
+    const std::string& fileName, const std::string& bundleName, const std::string& dataGroupId, xmlDoc* doc)
 {
     PreferencesFileLock fileLock(MakeFilePath(fileName, STR_LOCK), dataGroupId);
     LOG_INFO("save xml file:%{public}s.", ExtractFileName(fileName).c_str());
@@ -314,8 +314,8 @@ bool XmlSaveFormatFileEnc(
         LOG_ERROR("failed to save XML format file: %{public}s, errno is %{public}d, error is %{public}s.",
             ExtractFileName(fileName).c_str(), errno, errMessage.c_str());
         if (IsFileExist(fileName)) {
-            ReportParam reportParam = { bundleName, NORMAL_DB,
-                ExtractFileName(fileName), E_ERROR, errno, "operation: failed to save XML format file." };
+            ReportParam reportParam = { bundleName, NORMAL_DB, ExtractFileName(fileName), E_ERROR, errno,
+                "operation: failed to save XML format file." };
             RenameToBrokenFile(fileName, reportParam);
         }
         RenameFromBackupFile(fileName);
@@ -333,8 +333,8 @@ bool XmlSaveFormatFileEnc(
 }
 
 /* static */
-bool PreferencesXmlUtils::WriteSettingXml(const std::string &fileName, const std::string &bundleName,
-    const std::string &dataGroupId, const std::vector<Element> &settings)
+bool PreferencesXmlUtils::WriteSettingXml(const std::string& fileName, const std::string& bundleName,
+    const std::string& dataGroupId, const std::vector<Element>& settings)
 {
     LOG_RECORD_FILE_NAME("Write setting xml start.");
     if (fileName.size() == 0) {
@@ -343,12 +343,12 @@ bool PreferencesXmlUtils::WriteSettingXml(const std::string &fileName, const std
     }
 
     // define doc and root Node
-    auto doc = std::shared_ptr<xmlDoc>(xmlNewDoc(BAD_CAST "1.0"), [](xmlDoc *doc) { xmlFreeDoc(doc); });
+    auto doc = std::shared_ptr<xmlDoc>(xmlNewDoc(BAD_CAST "1.0"), [](xmlDoc* doc) { xmlFreeDoc(doc); });
     if (doc == nullptr) {
         LOG_ERROR("Failed to initialize the xmlDoc.");
         return false;
     }
-    xmlNode *rootNode = xmlNewNode(NULL, BAD_CAST "preferences");
+    xmlNode* rootNode = xmlNewNode(NULL, BAD_CAST "preferences");
     if (rootNode == nullptr) {
         LOG_ERROR("The xmlDoc failed to initialize the root node.");
         return false;
@@ -360,7 +360,7 @@ bool PreferencesXmlUtils::WriteSettingXml(const std::string &fileName, const std
 
     // set children node
     for (Element element : settings) {
-        xmlNode *node = CreateElementNode(element);
+        xmlNode* node = CreateElementNode(element);
         if (node == nullptr) {
             LOG_ERROR("The xmlDoc failed to initialize the element node.");
             return false;
@@ -380,21 +380,21 @@ bool PreferencesXmlUtils::WriteSettingXml(const std::string &fileName, const std
 }
 
 /* static */
-xmlNode *CreateElementNode(Element &element)
+xmlNode* CreateElementNode(Element& element)
 {
-    if ((element.tag_.compare("int") == 0) || (element.tag_.compare("long") == 0)
-        || (element.tag_.compare("float") == 0) || (element.tag_.compare("bool") == 0)
-        || (element.tag_.compare("double") == 0)) {
+    if ((element.tag_.compare("int") == 0) || (element.tag_.compare("long") == 0) ||
+        (element.tag_.compare("float") == 0) || (element.tag_.compare("bool") == 0) ||
+        (element.tag_.compare("double") == 0)) {
         return CreatePrimitiveNode(element);
     }
 
-    if (element.tag_.compare("string") == 0 || element.tag_.compare("uint8Array") == 0
-        || element.tag_.compare("object") == 0) {
+    if (element.tag_.compare("string") == 0 || element.tag_.compare("uint8Array") == 0 ||
+        element.tag_.compare("object") == 0) {
         return CreateStringNode(element);
     }
 
-    if ((element.tag_.compare("doubleArray") == 0) || (element.tag_.compare("stringArray") == 0)
-        || (element.tag_.compare("boolArray") == 0) || (element.tag_.compare("BigInt") == 0)) {
+    if ((element.tag_.compare("doubleArray") == 0) || (element.tag_.compare("stringArray") == 0) ||
+        (element.tag_.compare("boolArray") == 0) || (element.tag_.compare("BigInt") == 0)) {
         return CreateArrayNode(element);
     }
 
@@ -403,37 +403,37 @@ xmlNode *CreateElementNode(Element &element)
 }
 
 /* static */
-xmlNode *CreatePrimitiveNode(Element &element)
+xmlNode* CreatePrimitiveNode(Element& element)
 {
-    xmlNode *node = xmlNewNode(NULL, BAD_CAST element.tag_.c_str());
+    xmlNode* node = xmlNewNode(NULL, BAD_CAST element.tag_.c_str());
     if (node == nullptr) {
         LOG_ERROR("The xmlDoc failed to initialize the primitive element node.");
         return nullptr;
     }
     if (!element.key_.empty()) {
-        const char *key = element.key_.c_str();
+        const char* key = element.key_.c_str();
         xmlNewProp(node, BAD_CAST "key", BAD_CAST key);
     }
 
-    const char *value = element.value_.c_str();
+    const char* value = element.value_.c_str();
     xmlNewProp(node, BAD_CAST "value", BAD_CAST value);
     return node;
 }
 
-xmlNode *CreateStringNode(Element &element)
+xmlNode* CreateStringNode(Element& element)
 {
-    xmlNode *node = xmlNewNode(NULL, BAD_CAST element.tag_.c_str());
+    xmlNode* node = xmlNewNode(NULL, BAD_CAST element.tag_.c_str());
     if (node == nullptr) {
         LOG_ERROR("The xmlDoc failed to initialize the string element node.");
         return nullptr;
     }
 
     if (!element.key_.empty()) {
-        const char *key = element.key_.c_str();
+        const char* key = element.key_.c_str();
         xmlNewProp(node, BAD_CAST "key", BAD_CAST key);
     }
 
-    const char *value = element.value_.c_str();
+    const char* value = element.value_.c_str();
     xmlNodePtr text = xmlNewText(BAD_CAST value);
     if (xmlAddChild(node, text) == nullptr) {
         xmlFreeNode(text);
@@ -441,15 +441,15 @@ xmlNode *CreateStringNode(Element &element)
     return node;
 }
 
-xmlNode *CreateArrayNode(Element &element)
+xmlNode* CreateArrayNode(Element& element)
 {
-    xmlNode *node = xmlNewNode(NULL, BAD_CAST element.tag_.c_str());
+    xmlNode* node = xmlNewNode(NULL, BAD_CAST element.tag_.c_str());
     if (node == nullptr) {
         LOG_ERROR("The xmlDoc failed to initialize the array element node.");
         return nullptr;
     }
 
-    const char *key = element.key_.c_str();
+    const char* key = element.key_.c_str();
     xmlNewProp(node, BAD_CAST "key", BAD_CAST key);
 
     if (element.children_.empty()) {
@@ -458,8 +458,8 @@ xmlNode *CreateArrayNode(Element &element)
     Element flag = element.children_[0];
     if ((flag.tag_.compare("bool") == 0) || (flag.tag_.compare("double") == 0) ||
         (flag.tag_.compare("uint64_t") == 0)) {
-        for (Element &child : element.children_) {
-            xmlNode *childNode = CreatePrimitiveNode(child);
+        for (Element& child : element.children_) {
+            xmlNode* childNode = CreatePrimitiveNode(child);
             if (childNode == nullptr) {
                 continue;
             }
@@ -469,7 +469,7 @@ xmlNode *CreateArrayNode(Element &element)
         }
     } else if (flag.tag_.compare("string") == 0) {
         for (Element child : element.children_) {
-            xmlNode *childNode = CreateStringNode(child);
+            xmlNode* childNode = CreateStringNode(child);
             if (childNode == nullptr) {
                 continue;
             }
@@ -481,7 +481,7 @@ xmlNode *CreateArrayNode(Element &element)
     return node;
 }
 
-void PreferencesXmlUtils::LimitXmlPermission(const std::string &fileName)
+void PreferencesXmlUtils::LimitXmlPermission(const std::string& fileName)
 {
     /* clear execute permission of owner, clear execute permission of group, clear all permission of group. */
     struct stat fileStat = { 0 };

@@ -46,14 +46,14 @@ public:
     virtual int32_t SetMicrophoneEnabled(bool isMicrophone) = 0;
     virtual int32_t SetCanvasRotation(bool canvasRotation) = 0;
     virtual int32_t ResizeCanvas(int32_t width, int32_t height) = 0;
-    virtual int32_t SkipPrivacyMode(std::vector<uint64_t> &windowIDsVec) = 0;
-    virtual int32_t SetListenerObject(const sptr<IRemoteObject> &object) = 0;
-    virtual int32_t AcquireAudioBuffer(std::shared_ptr<AudioBuffer> &audioBuffer, AudioCaptureSourceType type) = 0;
-    virtual int32_t AcquireVideoBuffer(sptr<OHOS::SurfaceBuffer> &surfaceBuffer, int32_t &fence,
-                                       int64_t &timestamp, OHOS::Rect &damage) = 0;
+    virtual int32_t SkipPrivacyMode(std::vector<uint64_t>& windowIDsVec) = 0;
+    virtual int32_t SetListenerObject(const sptr<IRemoteObject>& object) = 0;
+    virtual int32_t AcquireAudioBuffer(std::shared_ptr<AudioBuffer>& audioBuffer, AudioCaptureSourceType type) = 0;
+    virtual int32_t AcquireVideoBuffer(
+        sptr<OHOS::SurfaceBuffer>& surfaceBuffer, int32_t& fence, int64_t& timestamp, OHOS::Rect& damage) = 0;
     virtual int32_t ReleaseAudioBuffer(AudioCaptureSourceType type) = 0;
     virtual int32_t ReleaseVideoBuffer() = 0;
-    virtual int32_t ExcludeContent(ScreenCaptureContentFilter &contentFilter) = 0;
+    virtual int32_t ExcludeContent(ScreenCaptureContentFilter& contentFilter) = 0;
 
     /**
      * IPC code ID

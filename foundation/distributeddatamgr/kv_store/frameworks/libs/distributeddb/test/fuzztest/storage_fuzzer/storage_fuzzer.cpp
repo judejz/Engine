@@ -44,8 +44,8 @@ const auto STORE_ID = "Relational_Store_ID";
 std::string TEST_DIR;
 std::string STORE_PATH = "./g_store.db";
 DistributedDB::RelationalStoreManager g_mgr(APP_ID, USER_ID);
-RelationalStoreDelegate *g_delegate = nullptr;
-IRelationalStore *g_store = nullptr;
+RelationalStoreDelegate* g_delegate = nullptr;
+IRelationalStore* g_store = nullptr;
 std::shared_ptr<StorageProxy> g_storageProxy = nullptr;
 
 class StorageFuzzer {
@@ -64,7 +64,7 @@ public:
             LOGE("unexpected g_delegate");
             return;
         }
-        g_storageProxy = GetStorageProxy((ICloudSyncStorageInterface *) GetRelationalStore());
+        g_storageProxy = GetStorageProxy((ICloudSyncStorageInterface*)GetRelationalStore());
     }
 
     void TearDown()
@@ -99,7 +99,7 @@ public:
 private:
     void CreateDB()
     {
-        sqlite3 *db = nullptr;
+        sqlite3* db = nullptr;
         int errCode = sqlite3_open(STORE_PATH.c_str(), &db);
         if (errCode != SQLITE_OK) {
             LOGE("open db failed:%d", errCode);
@@ -115,8 +115,8 @@ private:
         sqlite3_close(db);
     }
 
-    void InitStoreProp(const std::string &storePath, const std::string &appId, const std::string &userId,
-        RelationalDBProperties &properties)
+    void InitStoreProp(const std::string& storePath, const std::string& appId, const std::string& userId,
+        RelationalDBProperties& properties)
     {
         properties.SetStringProp(RelationalDBProperties::DATA_DIR, storePath);
         properties.SetStringProp(RelationalDBProperties::APP_ID, appId);
@@ -127,7 +127,7 @@ private:
         properties.SetStringProp(RelationalDBProperties::IDENTIFIER_DATA, hashIdentifier);
     }
 
-    const RelationalSyncAbleStorage *GetRelationalStore()
+    const RelationalSyncAbleStorage* GetRelationalStore()
     {
         RelationalDBProperties properties;
         InitStoreProp(STORE_PATH, APP_ID, USER_ID, properties);
@@ -137,15 +137,15 @@ private:
             LOGE("Get db failed:%d", errCode);
             return nullptr;
         }
-        return static_cast<SQLiteRelationalStore *>(g_store)->GetStorageEngine();
+        return static_cast<SQLiteRelationalStore*>(g_store)->GetStorageEngine();
     }
 
-    std::shared_ptr<StorageProxy> GetStorageProxy(ICloudSyncStorageInterface *store)
+    std::shared_ptr<StorageProxy> GetStorageProxy(ICloudSyncStorageInterface* store)
     {
         return StorageProxy::GetCloudDb(store);
     }
 
-    bool SetAndGetLocalWaterMark(TableName &tableName, Timestamp mark)
+    bool SetAndGetLocalWaterMark(TableName& tableName, Timestamp mark)
     {
         if (g_storageProxy->PutLocalWaterMark(tableName, mark) != E_OK) {
             LOGE("Can not put local watermark");
@@ -163,7 +163,7 @@ private:
         return true;
     }
 
-    bool SetAndGetCloudWaterMark(TableName &tableName, std::string &mark)
+    bool SetAndGetCloudWaterMark(TableName& tableName, std::string& mark)
     {
         if (g_storageProxy->SetCloudWaterMark(tableName, mark) != E_OK) {
             LOGE("Can not set cloud watermark");
@@ -182,12 +182,12 @@ private:
     }
 };
 
-StorageFuzzer *g_storageFuzzerTest = nullptr;
+StorageFuzzer* g_storageFuzzerTest = nullptr;
 
 void Setup()
 {
     LOGI("Set up");
-    g_storageFuzzerTest = new(std::nothrow) StorageFuzzer();
+    g_storageFuzzerTest = new (std::nothrow) StorageFuzzer();
     if (g_storageFuzzerTest == nullptr) {
         return;
     }
@@ -211,7 +211,7 @@ void CombineTest(const uint8_t* data, size_t size)
     }
     g_storageFuzzerTest->FuzzTest(data, size);
 }
-}
+} // namespace OHOS
 
 /* Fuzzer entry point */
 extern "C" int LLVMFuzzerTestOneInput(const uint8_t* data, size_t size)

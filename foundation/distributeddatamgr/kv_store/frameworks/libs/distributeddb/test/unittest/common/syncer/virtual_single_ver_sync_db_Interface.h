@@ -56,41 +56,41 @@ public:
 
     int PutMetaData(const Key& key, const Value& value, bool isInTransaction) override;
 
-    int DeleteMetaData(const std::vector<Key> &keys) override;
+    int DeleteMetaData(const std::vector<Key>& keys) override;
     // Delete multiple meta data records with key prefix in a transaction.
-    int DeleteMetaDataByPrefixKey(const Key &keyPrefix) const override;
+    int DeleteMetaDataByPrefixKey(const Key& keyPrefix) const override;
 
     int GetAllMetaKeys(std::vector<Key>& keys) const override;
 
-    int GetSyncData(Timestamp begin, Timestamp end, std::vector<DataItem> &dataItems,
-        ContinueToken &continueStmtToken, const DataSizeSpecInfo &dataSizeInfo) const override;
+    int GetSyncData(Timestamp begin, Timestamp end, std::vector<DataItem>& dataItems, ContinueToken& continueStmtToken,
+        const DataSizeSpecInfo& dataSizeInfo) const override;
 
-    int GetSyncDataNext(std::vector<DataItem> &dataItems, ContinueToken &continueStmtToken,
-        const DataSizeSpecInfo &dataSizeInfo) const override;
+    int GetSyncDataNext(std::vector<DataItem>& dataItems, ContinueToken& continueStmtToken,
+        const DataSizeSpecInfo& dataSizeInfo) const override;
 
     void ReleaseContinueToken(ContinueToken& continueStmtToken) const override;
 
     void GetMaxTimestamp(Timestamp& stamp) const override;
 
-    int RemoveDeviceData(const std::string &deviceName, bool isNeedNotify) override;
+    int RemoveDeviceData(const std::string& deviceName, bool isNeedNotify) override;
 
     int GetSyncData(const Key& key, VirtualDataItem& dataItem);
 
     int PutSyncData(const DataItem& item);
 
-    int PutData(const Key &key, const Value &value, const Timestamp &time, int flag);
+    int PutData(const Key& key, const Value& value, const Timestamp& time, int flag);
 
-    int GetSyncData(Timestamp begin, Timestamp end, std::vector<SingleVerKvEntry *> &entries,
-        ContinueToken &continueStmtToken, const DataSizeSpecInfo &dataSizeInfo) const override;
+    int GetSyncData(Timestamp begin, Timestamp end, std::vector<SingleVerKvEntry*>& entries,
+        ContinueToken& continueStmtToken, const DataSizeSpecInfo& dataSizeInfo) const override;
 
-    int GetSyncData(QueryObject &query, const SyncTimeRange &timeRange, const DataSizeSpecInfo &dataSizeInfo,
-        ContinueToken &continueStmtToken, std::vector<SingleVerKvEntry *> &entries) const override;
+    int GetSyncData(QueryObject& query, const SyncTimeRange& timeRange, const DataSizeSpecInfo& dataSizeInfo,
+        ContinueToken& continueStmtToken, std::vector<SingleVerKvEntry*>& entries) const override;
 
-    int GetSyncDataNext(std::vector<SingleVerKvEntry *> &entries, ContinueToken &continueStmtToken,
-        const DataSizeSpecInfo &dataSizeInfo) const override;
+    int GetSyncDataNext(std::vector<SingleVerKvEntry*>& entries, ContinueToken& continueStmtToken,
+        const DataSizeSpecInfo& dataSizeInfo) const override;
 
-    int PutSyncDataWithQuery(const QueryObject &query, const std::vector<SingleVerKvEntry *> &entries,
-        const std::string &deviceName) override;
+    int PutSyncDataWithQuery(const QueryObject& query, const std::vector<SingleVerKvEntry*>& entries,
+        const std::string& deviceName) override;
 
     SchemaObject GetSchemaInfo() const override;
 
@@ -98,70 +98,71 @@ public:
 
     void SetSchemaInfo(const std::string& schema);
 
-    const KvDBProperties &GetDbProperties() const override;
+    const KvDBProperties& GetDbProperties() const override;
 
     void SetSaveDataDelayTime(uint64_t milliDelayTime);
 
-    int GetSecurityOption(SecurityOption &option) const override;
+    int GetSecurityOption(SecurityOption& option) const override;
 
     bool IsReadable() const override;
 
-    void SetSecurityOption(SecurityOption &option);
+    void SetSecurityOption(SecurityOption& option);
 
-    void NotifyRemotePushFinished(const std::string &targetId) const override;
+    void NotifyRemotePushFinished(const std::string& targetId) const override;
 
-    int GetDatabaseCreateTimestamp(Timestamp &outTime) const override;
+    int GetDatabaseCreateTimestamp(Timestamp& outTime) const override;
 
-    int GetCompressionOption(bool &needCompressOnSync, uint8_t &compressionRate) const override;
-    int GetCompressionAlgo(std::set<CompressAlgorithm> &algorithmSet) const override;
+    int GetCompressionOption(bool& needCompressOnSync, uint8_t& compressionRate) const override;
+    int GetCompressionAlgo(std::set<CompressAlgorithm>& algorithmSet) const override;
 
     // return E_OK if subscribe is legal, ERROR on exception.
-    int CheckAndInitQueryCondition(QueryObject &query) const override;
+    int CheckAndInitQueryCondition(QueryObject& query) const override;
 
-    int InterceptData(std::vector<SingleVerKvEntry *> &entries, const std::string &sourceID,
-        const std::string &targetID, bool isPush) const override;
+    int InterceptData(std::vector<SingleVerKvEntry*>& entries, const std::string& sourceID, const std::string& targetID,
+        bool isPush) const override;
 
-    int AddSubscribe(const std::string &subscribeId, const QueryObject &query, bool needCacheSubscribe) override;
+    int AddSubscribe(const std::string& subscribeId, const QueryObject& query, bool needCacheSubscribe) override;
 
-    int RemoveSubscribe(const std::string &subscribeId) override;
+    int RemoveSubscribe(const std::string& subscribeId) override;
 
-    int RemoveSubscribe(const std::vector<std::string> &subscribeIds) override;
+    int RemoveSubscribe(const std::vector<std::string>& subscribeIds) override;
 
     void SetBusy(bool busy, bool readBusy = false);
 
-    void PutDeviceData(const std::string &deviceName, const Key &key, const Value &value);
+    void PutDeviceData(const std::string& deviceName, const Key& key, const Value& value);
 
-    void GetDeviceData(const std::string &deviceName, const Key &key, Value &value);
+    void GetDeviceData(const std::string& deviceName, const Key& key, Value& value);
 
-    void SetIdentifier(std::vector<uint8_t> &identifier);
+    void SetIdentifier(std::vector<uint8_t>& identifier);
 
-    void SetDbProperties(KvDBProperties &kvDBProperties);
+    void SetDbProperties(KvDBProperties& kvDBProperties);
 
     void DelayGetSyncData(uint32_t milliDelayTime);
 
     void SetGetDataErrCode(int whichTime, int errCode, bool isGetDataControl);
     void ResetDataControl();
 
-    void SetSaveDataCallback(const std::function<void()> &callback);
+    void SetSaveDataCallback(const std::function<void()>& callback);
 
-    void ForkGetSecurityOption(std::function<int(SecurityOption &)> callBack);
+    void ForkGetSecurityOption(std::function<int(SecurityOption&)> callBack);
 
-    void SetPushNotifier(const std::function<void(const std::string &)> &pushNotifier);
+    void SetPushNotifier(const std::function<void(const std::string&)>& pushNotifier);
 
     void SetCompressSync(bool compressSync);
+
 private:
-    int GetSyncData(Timestamp begin, Timestamp end, const DataSizeSpecInfo &dataSizeInfo,
-        std::vector<VirtualDataItem> &dataItems, ContinueToken &continueStmtToken) const;
+    int GetSyncData(Timestamp begin, Timestamp end, const DataSizeSpecInfo& dataSizeInfo,
+        std::vector<VirtualDataItem>& dataItems, ContinueToken& continueStmtToken) const;
 
-    int GetSyncDataNext(std::vector<VirtualDataItem>& dataItems,
-        uint32_t blockSize, ContinueToken& continueStmtToken) const;
+    int GetSyncDataNext(
+        std::vector<VirtualDataItem>& dataItems, uint32_t blockSize, ContinueToken& continueStmtToken) const;
 
-    int PutSyncData(std::vector<VirtualDataItem>& dataItems, const std::string &deviceName);
+    int PutSyncData(std::vector<VirtualDataItem>& dataItems, const std::string& deviceName);
 
     int DataControl() const;
 
-    bool GetDataInner(Timestamp begin, Timestamp end, Timestamp &currentWaterMark,
-        const DataSizeSpecInfo &dataSizeInfo, std::vector<VirtualDataItem> &dataItems) const;
+    bool GetDataInner(Timestamp begin, Timestamp end, Timestamp& currentWaterMark, const DataSizeSpecInfo& dataSizeInfo,
+        std::vector<VirtualDataItem>& dataItems) const;
 
     mutable std::map<std::vector<uint8_t>, std::vector<uint8_t>> metadata_;
     std::vector<VirtualDataItem> dbData_;
@@ -188,13 +189,13 @@ private:
     std::mutex saveDataMutex_;
     std::function<void()> saveDataCallback_;
 
-    std::function<int(SecurityOption &)> getSecurityOptionCallBack_;
+    std::function<int(SecurityOption&)> getSecurityOptionCallBack_;
 
     mutable std::mutex pushNotifierMutex_;
-    std::function<void(const std::string &)> pushNotifier_;
+    std::function<void(const std::string&)> pushNotifier_;
 
     bool compressSync_ = false;
 };
-}  // namespace DistributedDB
+} // namespace DistributedDB
 
 #endif // KVDB_SYNCABLE_TEST_H

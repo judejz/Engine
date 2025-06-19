@@ -45,7 +45,6 @@ double FfiOHOSAceFrameworkPx2Vp(double value)
     return value / density;
 }
 
-
 double GetFp2PxParam()
 {
     double density = PipelineBase::GetCurrentDensity();
@@ -105,4 +104,4 @@ double FfiOHOSAceFrameworkPx2Lpx(double value)
     return value / designWidthScale;
 }
 }
-}
+} // namespace OHOS::Ace::Framework

@@ -23,17 +23,18 @@
 namespace DistributedDB {
 class SQLiteStorageExecutor : public StorageExecutor {
 public:
-    SQLiteStorageExecutor(sqlite3 *dbHandle, bool writable, bool isMemDb);
+    SQLiteStorageExecutor(sqlite3* dbHandle, bool writable, bool isMemDb);
     ~SQLiteStorageExecutor() override;
 
     // Delete the copy and assign constructors
     DISABLE_COPY_ASSIGN_MOVE(SQLiteStorageExecutor);
 
     int Reset() override;
-    int GetDbHandle(sqlite3 *&dbHandle) const;
+    int GetDbHandle(sqlite3*& dbHandle) const;
     bool IsMemory() const;
+
 protected:
-    sqlite3 *dbHandle_;
+    sqlite3* dbHandle_;
     bool isMemDb_;
 };
 } // namespace DistributedDB

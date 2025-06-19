@@ -30,14 +30,14 @@ using namespace testing::ext;
 constexpr int32_t TEST_NETID = 12;
 constexpr int32_t INVALID_VALUE = 100;
 constexpr uint32_t TEST_SUPPLIERID = 214;
-constexpr const char *IDENT = "666";
-constexpr const char *TEST_PROXY_HOST = "testHttpProxy";
-constexpr const char *TEST_IFACE_NAME = "eth0";
+constexpr const char* IDENT = "666";
+constexpr const char* TEST_PROXY_HOST = "testHttpProxy";
+constexpr const char* TEST_IFACE_NAME = "eth0";
 
 class NetDetectionCallbackTest : public NetDetectionCallbackStub {
 public:
-    inline int32_t OnNetDetectionResultChanged(NetDetectionResultCode detectionResult,
-                                               const std::string &urlRedirect) override
+    inline int32_t OnNetDetectionResultChanged(
+        NetDetectionResultCode detectionResult, const std::string& urlRedirect) override
     {
         return NETMANAGER_SUCCESS;
     }
@@ -195,7 +195,7 @@ HWTEST_F(NetworkTest, NetworkTestBranchTest001, TestSize.Level1)
     auto ret = instance_->UnRegisterNetDetectionCallback(callback);
     EXPECT_EQ(ret, NetManagerStandard::NETMANAGER_ERR_LOCAL_PTR_NULL);
 
-    HttpProxy httpProxy = {TEST_PROXY_HOST, 0, {}};
+    HttpProxy httpProxy = { TEST_PROXY_HOST, 0, {} };
     instance_->UpdateGlobalHttpProxy(httpProxy);
 
     NetConnState netConnState = NetConnState::NET_CONN_STATE_UNKNOWN;

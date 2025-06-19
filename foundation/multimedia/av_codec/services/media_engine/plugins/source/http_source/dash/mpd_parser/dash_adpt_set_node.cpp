@@ -43,7 +43,7 @@ void DashAdptSetNode::ParseNode(std::shared_ptr<XmlParser> xmlParser, std::share
     }
 }
 
-void DashAdptSetNode::GetAttr(const std::string &attrName, std::string &sAttrVal)
+void DashAdptSetNode::GetAttr(const std::string& attrName, std::string& sAttrVal)
 {
     uint32_t index = DashGetAttrIndex(attrName, adptSetAttrs_, DASH_ADAPTATION_SET_ATTR_NUM);
     if (index < DASH_ADAPTATION_SET_ATTR_NUM) {
@@ -57,7 +57,7 @@ void DashAdptSetNode::GetAttr(const std::string &attrName, std::string &sAttrVal
     }
 }
 
-void DashAdptSetNode::GetAttr(const std::string &attrName, uint32_t &uiAttrVal)
+void DashAdptSetNode::GetAttr(const std::string& attrName, uint32_t& uiAttrVal)
 {
     uint32_t index = DashGetAttrIndex(attrName, adptSetAttrs_, DASH_ADAPTATION_SET_ATTR_NUM);
     if (index < DASH_ADAPTATION_SET_ATTR_NUM) {
@@ -71,7 +71,7 @@ void DashAdptSetNode::GetAttr(const std::string &attrName, uint32_t &uiAttrVal)
     }
 }
 
-void DashAdptSetNode::GetAttr(const std::string &attrName, int32_t &iAttrVal)
+void DashAdptSetNode::GetAttr(const std::string& attrName, int32_t& iAttrVal)
 {
     uint32_t index = DashGetAttrIndex(attrName, adptSetAttrs_, DASH_ADAPTATION_SET_ATTR_NUM);
     if (index < DASH_ADAPTATION_SET_ATTR_NUM) {
@@ -85,7 +85,7 @@ void DashAdptSetNode::GetAttr(const std::string &attrName, int32_t &iAttrVal)
     }
 }
 
-void DashAdptSetNode::GetAttr(const std::string &attrName, uint64_t &ullAttrVal)
+void DashAdptSetNode::GetAttr(const std::string& attrName, uint64_t& ullAttrVal)
 {
     uint32_t index = DashGetAttrIndex(attrName, adptSetAttrs_, DASH_ADAPTATION_SET_ATTR_NUM);
     if (index < DASH_ADAPTATION_SET_ATTR_NUM) {
@@ -99,7 +99,7 @@ void DashAdptSetNode::GetAttr(const std::string &attrName, uint64_t &ullAttrVal)
     }
 }
 
-void DashAdptSetNode::GetAttr(const std::string &attrName, double &dAttrVal)
+void DashAdptSetNode::GetAttr(const std::string& attrName, double& dAttrVal)
 {
     uint32_t index = DashGetAttrIndex(attrName, adptSetAttrs_, DASH_ADAPTATION_SET_ATTR_NUM);
     if (index < DASH_ADAPTATION_SET_ATTR_NUM) {
@@ -112,7 +112,7 @@ void DashAdptSetNode::GetAttr(const std::string &attrName, double &dAttrVal)
         comAttrsElements_.GetAttr(attrName, dAttrVal);
     }
 }
-} // namespace HttpPluginLite
-} // namespace Plugin
+} // namespace HttpPlugin
+} // namespace Plugins
 } // namespace Media
 } // namespace OHOS

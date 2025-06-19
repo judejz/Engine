@@ -47,8 +47,8 @@ public:
 
 private:
     void PaintDivider(RSCanvas& canvas, PaintWrapper* paintWrapper, GroupDividerInfo info);
-    GroupDividerInfo PreparePaintData(RefPtr<PipelineBase>& pipeline,
-        RefPtr<MenuItemGroupPaintProperty>& props, PaintWrapper* paintWrapper);
+    GroupDividerInfo PreparePaintData(
+        RefPtr<PipelineBase>& pipeline, RefPtr<MenuItemGroupPaintProperty>& props, PaintWrapper* paintWrapper);
 
     ACE_DISALLOW_COPY_AND_MOVE(MenuItemGroupPaintMethod);
 };

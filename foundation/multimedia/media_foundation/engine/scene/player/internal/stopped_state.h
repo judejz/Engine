@@ -26,7 +26,7 @@ public:
 
     std::tuple<ErrorCode, Action> Enter(Intent) override
     {
-        return {executor_.DoStop(), Action::ACTION_BUTT};
+        return { executor_.DoStop(), Action::ACTION_BUTT };
     }
 };
 } // namespace Media

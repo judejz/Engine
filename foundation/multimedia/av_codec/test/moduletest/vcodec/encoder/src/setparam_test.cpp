@@ -22,14 +22,14 @@
 #include "avcodec_codec_name.h"
 #include "native_avcapability.h"
 namespace {
-OH_AVCodec *venc_ = NULL;
-OH_AVCapability *cap = nullptr;
-OH_AVCapability *cap_hevc = nullptr;
+OH_AVCodec* venc_ = NULL;
+OH_AVCapability* cap = nullptr;
+OH_AVCapability* cap_hevc = nullptr;
 constexpr uint32_t CODEC_NAME_SIZE = 128;
 constexpr uint32_t DEFAULT_BITRATE = 1000000;
 char g_codecName[CODEC_NAME_SIZE] = {};
 char g_codecNameHEVC[CODEC_NAME_SIZE] = {};
-const char *INP_DIR_720 = "/data/test/media/1280_720_nv.yuv";
+const char* INP_DIR_720 = "/data/test/media/1280_720_nv.yuv";
 constexpr uint32_t DEFAULT_WIDTH = 1280;
 constexpr uint32_t DEFAULT_HEIGHT = 720;
 } // namespace
@@ -57,12 +57,12 @@ using namespace testing::ext;
 void HwEncSetParamNdkTest::SetUpTestCase()
 {
     cap = OH_AVCodec_GetCapabilityByCategory(OH_AVCODEC_MIMETYPE_VIDEO_AVC, true, HARDWARE);
-    const char *tmpCodecName = OH_AVCapability_GetName(cap);
+    const char* tmpCodecName = OH_AVCapability_GetName(cap);
     if (memcpy_s(g_codecName, sizeof(g_codecName), tmpCodecName, strlen(tmpCodecName)) != 0)
         cout << "memcpy failed" << endl;
     cout << "codecname: " << g_codecName << endl;
     cap_hevc = OH_AVCodec_GetCapabilityByCategory(OH_AVCODEC_MIMETYPE_VIDEO_HEVC, true, HARDWARE);
-    const char *tmpCodecNameHevc = OH_AVCapability_GetName(cap_hevc);
+    const char* tmpCodecNameHevc = OH_AVCapability_GetName(cap_hevc);
     if (memcpy_s(g_codecNameHEVC, sizeof(g_codecNameHEVC), tmpCodecNameHevc, strlen(tmpCodecNameHevc)) != 0)
         cout << "memcpy failed" << endl;
     cout << "codecname_hevc: " << g_codecNameHEVC << endl;
@@ -93,7 +93,7 @@ HWTEST_F(HwEncSetParamNdkTest, RESET_BITRATE_001, TestSize.Level1)
     ASSERT_EQ(AV_ERR_OK, vEncSample->SetVideoEncoderCallback());
     ASSERT_EQ(AV_ERR_OK, vEncSample->ConfigureVideoEncoder());
     ASSERT_EQ(AV_ERR_OK, vEncSample->StartVideoEncoder());
-    OH_AVFormat *format = OH_AVFormat_Create();
+    OH_AVFormat* format = OH_AVFormat_Create();
     (void)OH_AVFormat_SetLongValue(format, OH_MD_KEY_BITRATE, -1);
     EXPECT_EQ(AV_ERR_INVALID_VAL, vEncSample->SetParameter(format));
     (void)OH_AVFormat_SetLongValue(format, OH_MD_KEY_BITRATE, LONG_MAX);
@@ -122,7 +122,7 @@ HWTEST_F(HwEncSetParamNdkTest, RESET_BITRATE_002, TestSize.Level0)
         ASSERT_EQ(AV_ERR_OK, vEncSample->SetVideoEncoderCallback());
         ASSERT_EQ(AV_ERR_OK, vEncSample->ConfigureVideoEncoder());
         ASSERT_EQ(AV_ERR_OK, vEncSample->StartVideoEncoder());
-        OH_AVFormat *format = OH_AVFormat_Create();
+        OH_AVFormat* format = OH_AVFormat_Create();
         (void)OH_AVFormat_SetLongValue(format, OH_MD_KEY_BITRATE, DEFAULT_BITRATE >> 1);
         EXPECT_NE(AV_ERR_OK, vEncSample->SetParameter(format));
         OH_AVFormat_Destroy(format);
@@ -205,7 +205,6 @@ HWTEST_F(HwEncSetParamNdkTest, RESET_BITRATE_005, TestSize.Level0)
     ASSERT_EQ(AV_ERR_OK, vEncSample->errCount);
 }
 
-
 /**
  * @tc.number    : RESET_BITRATE_006
  * @tc.name      : reset bitrate in VBR mode
@@ -246,7 +245,7 @@ HWTEST_F(HwEncSetParamNdkTest, RESET_BITRATE_007, TestSize.Level1)
     ASSERT_EQ(AV_ERR_OK, vEncSample->SetVideoEncoderCallback());
     ASSERT_EQ(AV_ERR_OK, vEncSample->ConfigureVideoEncoder());
     ASSERT_EQ(AV_ERR_OK, vEncSample->StartVideoEncoder());
-    OH_AVFormat *format = OH_AVFormat_Create();
+    OH_AVFormat* format = OH_AVFormat_Create();
     (void)OH_AVFormat_SetLongValue(format, OH_MD_KEY_BITRATE, -1);
     EXPECT_EQ(AV_ERR_INVALID_VAL, vEncSample->SetParameter(format));
     (void)OH_AVFormat_SetLongValue(format, OH_MD_KEY_BITRATE, LONG_MAX);
@@ -275,7 +274,7 @@ HWTEST_F(HwEncSetParamNdkTest, RESET_BITRATE_008, TestSize.Level0)
         ASSERT_EQ(AV_ERR_OK, vEncSample->SetVideoEncoderCallback());
         ASSERT_EQ(AV_ERR_OK, vEncSample->ConfigureVideoEncoder());
         ASSERT_EQ(AV_ERR_OK, vEncSample->StartVideoEncoder());
-        OH_AVFormat *format = OH_AVFormat_Create();
+        OH_AVFormat* format = OH_AVFormat_Create();
         (void)OH_AVFormat_SetLongValue(format, OH_MD_KEY_BITRATE, DEFAULT_BITRATE >> 1);
         EXPECT_NE(AV_ERR_OK, vEncSample->SetParameter(format));
         OH_AVFormat_Destroy(format);
@@ -400,7 +399,7 @@ HWTEST_F(HwEncSetParamNdkTest, RESET_FRAMERATE_001, TestSize.Level0)
         ASSERT_EQ(AV_ERR_OK, vEncSample->SetVideoEncoderCallback());
         ASSERT_EQ(AV_ERR_OK, vEncSample->ConfigureVideoEncoder());
         ASSERT_EQ(AV_ERR_OK, vEncSample->StartVideoEncoder());
-        OH_AVFormat *format = OH_AVFormat_Create();
+        OH_AVFormat* format = OH_AVFormat_Create();
         (void)OH_AVFormat_SetDoubleValue(format, OH_MD_KEY_FRAME_RATE, -1.0);
         EXPECT_EQ(AV_ERR_INVALID_VAL, vEncSample->SetParameter(format));
         OH_AVFormat_Destroy(format);
@@ -426,7 +425,7 @@ HWTEST_F(HwEncSetParamNdkTest, RESET_FRAMERATE_012, TestSize.Level0)
         ASSERT_EQ(AV_ERR_OK, vEncSample->SetVideoEncoderCallback());
         ASSERT_EQ(AV_ERR_OK, vEncSample->ConfigureVideoEncoder());
         ASSERT_EQ(AV_ERR_OK, vEncSample->StartVideoEncoder());
-        OH_AVFormat *format = OH_AVFormat_Create();
+        OH_AVFormat* format = OH_AVFormat_Create();
         (void)OH_AVFormat_SetDoubleValue(format, OH_MD_KEY_FRAME_RATE, -1.0);
         EXPECT_EQ(AV_ERR_INVALID_VAL, vEncSample->SetParameter(format));
         OH_AVFormat_Destroy(format);
@@ -452,7 +451,7 @@ HWTEST_F(HwEncSetParamNdkTest, RESET_FRAMERATE_013, TestSize.Level0)
         ASSERT_EQ(AV_ERR_OK, vEncSample->SetVideoEncoderCallback());
         ASSERT_EQ(AV_ERR_OK, vEncSample->ConfigureVideoEncoder());
         ASSERT_EQ(AV_ERR_OK, vEncSample->StartVideoEncoder());
-        OH_AVFormat *format = OH_AVFormat_Create();
+        OH_AVFormat* format = OH_AVFormat_Create();
         (void)OH_AVFormat_SetDoubleValue(format, OH_MD_KEY_FRAME_RATE, DBL_MAX);
         EXPECT_EQ(AV_ERR_OK, vEncSample->SetParameter(format));
         OH_AVFormat_Destroy(format);
@@ -478,7 +477,7 @@ HWTEST_F(HwEncSetParamNdkTest, RESET_FRAMERATE_014, TestSize.Level0)
         ASSERT_EQ(AV_ERR_OK, vEncSample->SetVideoEncoderCallback());
         ASSERT_EQ(AV_ERR_OK, vEncSample->ConfigureVideoEncoder());
         ASSERT_EQ(AV_ERR_OK, vEncSample->StartVideoEncoder());
-        OH_AVFormat *format = OH_AVFormat_Create();
+        OH_AVFormat* format = OH_AVFormat_Create();
         (void)OH_AVFormat_SetDoubleValue(format, OH_MD_KEY_FRAME_RATE, DBL_MAX);
         EXPECT_EQ(AV_ERR_OK, vEncSample->SetParameter(format));
         OH_AVFormat_Destroy(format);
@@ -609,7 +608,6 @@ HWTEST_F(HwEncSetParamNdkTest, RESET_FRAMERATE_006, TestSize.Level1)
     vEncSample->WaitForEOS();
     ASSERT_EQ(AV_ERR_OK, vEncSample->errCount);
 }
-
 
 /**
  * @tc.number    : RESET_FRAMERATE_007
@@ -753,7 +751,7 @@ HWTEST_F(HwEncSetParamNdkTest, RESET_QP_001, TestSize.Level1)
         ASSERT_EQ(AV_ERR_OK, vEncSample->SetVideoEncoderCallback());
         ASSERT_EQ(AV_ERR_OK, vEncSample->ConfigureVideoEncoder());
         ASSERT_EQ(AV_ERR_OK, vEncSample->StartVideoEncoder());
-        OH_AVFormat *format = OH_AVFormat_Create();
+        OH_AVFormat* format = OH_AVFormat_Create();
         (void)OH_AVFormat_SetIntValue(format, OH_MD_KEY_VIDEO_ENCODER_QP_MAX, -1);
         (void)OH_AVFormat_SetIntValue(format, OH_MD_KEY_VIDEO_ENCODER_QP_MIN, -1);
         EXPECT_EQ(AV_ERR_INVALID_VAL, vEncSample->SetParameter(format));
@@ -785,7 +783,7 @@ HWTEST_F(HwEncSetParamNdkTest, RESET_QP_002, TestSize.Level1)
         ASSERT_EQ(AV_ERR_OK, vEncSample->SetVideoEncoderCallback());
         ASSERT_EQ(AV_ERR_OK, vEncSample->ConfigureVideoEncoder());
         ASSERT_EQ(AV_ERR_OK, vEncSample->StartVideoEncoder());
-        OH_AVFormat *format = OH_AVFormat_Create();
+        OH_AVFormat* format = OH_AVFormat_Create();
         (void)OH_AVFormat_SetIntValue(format, OH_MD_KEY_VIDEO_ENCODER_QP_MAX, -1);
         (void)OH_AVFormat_SetIntValue(format, OH_MD_KEY_VIDEO_ENCODER_QP_MIN, -1);
         EXPECT_EQ(AV_ERR_INVALID_VAL, vEncSample->SetParameter(format));
@@ -1536,4 +1534,4 @@ HWTEST_F(HwEncSetParamNdkTest, COLORSPACE_CONFIG_006, TestSize.Level1)
     vEncSample->WaitForEOS();
     ASSERT_EQ(AV_ERR_OK, vEncSample->errCount);
 }
-}
+} // namespace

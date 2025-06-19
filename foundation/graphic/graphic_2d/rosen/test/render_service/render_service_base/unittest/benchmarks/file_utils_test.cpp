@@ -63,7 +63,6 @@ HWTEST_F(FileUtilsTest, WriteStringToFileNoSuchFile, TestSize.Level1)
     EXPECT_EQ(ret, false);
 }
 
-
 /**
  * @tc.name: CreateFileTest
  * @tc.desc:
@@ -75,5 +74,5 @@ HWTEST_F(FileUtilsTest, CreateFileTest001, TestSize.Level1)
     bool res = Benchmarks::CreateFile(testFile1);
     EXPECT_FALSE(res);
 }
-}
+} // namespace OHOS::Rosen
 #endif // ENABLE_RECORDING_DCL

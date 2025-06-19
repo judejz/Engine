@@ -31,54 +31,54 @@ public:
     static void TearDownTestCase(void);
     void SetUp();
     void TearDown();
-    void QueryCheck1(std::shared_ptr<RdbStore> &store) const;
-    void QueryCheck2(std::shared_ptr<RdbStore> &store) const;
-    void DeleteCheck(std::shared_ptr<RdbStore> &store) const;
-    void UpdateCheck(std::shared_ptr<RdbStore> &store) const;
-    void InsertCheck(std::shared_ptr<RdbStore> &store) const;
+    void QueryCheck1(std::shared_ptr<RdbStore>& store) const;
+    void QueryCheck2(std::shared_ptr<RdbStore>& store) const;
+    void DeleteCheck(std::shared_ptr<RdbStore>& store) const;
+    void UpdateCheck(std::shared_ptr<RdbStore>& store) const;
+    void InsertCheck(std::shared_ptr<RdbStore>& store) const;
 
-    static constexpr const char *MAIN_DATABASE_NAME = "/data/test/main.db";
-    static constexpr const char *ATTACHED_DATABASE_NAME = "/data/test/attached.db";
-    static constexpr const char *ENCRYPT_ATTACHED_DATABASE_NAME = "/data/test/encrypt_attached.db";
+    static constexpr const char* MAIN_DATABASE_NAME = "/data/test/main.db";
+    static constexpr const char* ATTACHED_DATABASE_NAME = "/data/test/attached.db";
+    static constexpr const char* ENCRYPT_ATTACHED_DATABASE_NAME = "/data/test/encrypt_attached.db";
     static constexpr int BUSY_TIMEOUT = 2;
 };
 
 class MainOpenCallback : public RdbOpenCallback {
 public:
-    int OnCreate(RdbStore &store) override;
-    int OnUpgrade(RdbStore &store, int oldVersion, int newVersion) override;
+    int OnCreate(RdbStore& store) override;
+    int OnUpgrade(RdbStore& store, int oldVersion, int newVersion) override;
     static const std::string CREATE_TABLE_TEST;
 };
 
 std::string const MainOpenCallback::CREATE_TABLE_TEST = "CREATE TABLE IF NOT EXISTS test1(id INTEGER PRIMARY KEY "
                                                         "AUTOINCREMENT, name TEXT NOT NULL)";
 
-int MainOpenCallback::OnCreate(RdbStore &store)
+int MainOpenCallback::OnCreate(RdbStore& store)
 {
     return store.ExecuteSql(CREATE_TABLE_TEST);
 }
 
-int MainOpenCallback::OnUpgrade(RdbStore &store, int oldVersion, int newVersion)
+int MainOpenCallback::OnUpgrade(RdbStore& store, int oldVersion, int newVersion)
 {
     return E_OK;
 }
 
 class AttachedOpenCallback : public RdbOpenCallback {
 public:
-    int OnCreate(RdbStore &store) override;
-    int OnUpgrade(RdbStore &store, int oldVersion, int newVersion) override;
+    int OnCreate(RdbStore& store) override;
+    int OnUpgrade(RdbStore& store, int oldVersion, int newVersion) override;
     static const std::string CREATE_TABLE_TEST;
 };
 
 std::string const AttachedOpenCallback::CREATE_TABLE_TEST = "CREATE TABLE IF NOT EXISTS test2(id INTEGER PRIMARY KEY "
                                                             "AUTOINCREMENT, name TEXT NOT NULL)";
 
-int AttachedOpenCallback::OnCreate(RdbStore &store)
+int AttachedOpenCallback::OnCreate(RdbStore& store)
 {
     return store.ExecuteSql(CREATE_TABLE_TEST);
 }
 
-int AttachedOpenCallback::OnUpgrade(RdbStore &store, int oldVersion, int newVersion)
+int AttachedOpenCallback::OnUpgrade(RdbStore& store, int oldVersion, int newVersion)
 {
     return E_OK;
 }
@@ -98,9 +98,7 @@ void RdbAttachTest::TearDownTestCase(void)
     RdbHelper::DeleteRdbStore(ATTACHED_DATABASE_NAME);
 }
 
-void RdbAttachTest::SetUp(void)
-{
-}
+void RdbAttachTest::SetUp(void) {}
 
 void RdbAttachTest::TearDown(void)
 {
@@ -282,7 +280,7 @@ HWTEST_F(RdbAttachTest, RdbStore_Attach_006, TestSize.Level2)
     EXPECT_EQ(0, ret.second);
 }
 
-void RdbAttachTest::QueryCheck1(std::shared_ptr<RdbStore> &store) const
+void RdbAttachTest::QueryCheck1(std::shared_ptr<RdbStore>& store) const
 {
     std::shared_ptr<ResultSet> resultSet = store->QuerySql("SELECT * FROM test1");
     EXPECT_NE(resultSet, nullptr);
@@ -318,7 +316,7 @@ void RdbAttachTest::QueryCheck1(std::shared_ptr<RdbStore> &store) const
     EXPECT_EQ(strVal, "lisi");
 }
 
-void RdbAttachTest::QueryCheck2(std::shared_ptr<RdbStore> &store) const
+void RdbAttachTest::QueryCheck2(std::shared_ptr<RdbStore>& store) const
 {
     std::shared_ptr<ResultSet> resultSet = store->QuerySql("SELECT * FROM test1");
     EXPECT_NE(resultSet, nullptr);
@@ -343,7 +341,7 @@ void RdbAttachTest::QueryCheck2(std::shared_ptr<RdbStore> &store) const
     EXPECT_NE(resultSet, nullptr);
 }
 
-void RdbAttachTest::DeleteCheck(std::shared_ptr<RdbStore> &store) const
+void RdbAttachTest::DeleteCheck(std::shared_ptr<RdbStore>& store) const
 {
     int changedRows = 0;
     AbsRdbPredicates predicates("test1");
@@ -372,7 +370,7 @@ void RdbAttachTest::DeleteCheck(std::shared_ptr<RdbStore> &store) const
     EXPECT_EQ(0, count2);
 }
 
-void RdbAttachTest::UpdateCheck(std::shared_ptr<RdbStore> &store) const
+void RdbAttachTest::UpdateCheck(std::shared_ptr<RdbStore>& store) const
 {
     int changedRows = 0;
     ValuesBucket values;
@@ -405,7 +403,7 @@ void RdbAttachTest::UpdateCheck(std::shared_ptr<RdbStore> &store) const
     EXPECT_EQ(1, count2);
 }
 
-void RdbAttachTest::InsertCheck(std::shared_ptr<RdbStore> &store) const
+void RdbAttachTest::InsertCheck(std::shared_ptr<RdbStore>& store) const
 {
     int64_t id;
     ValuesBucket values;

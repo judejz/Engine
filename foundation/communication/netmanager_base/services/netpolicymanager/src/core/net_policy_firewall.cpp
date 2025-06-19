@@ -37,7 +37,7 @@ void NetPolicyFirewall::Init()
     powerSaveFirewallRule_->SetAllowedList(powerSaveAllowedList_);
 }
 
-int32_t NetPolicyFirewall::SetDeviceIdleTrustlist(const std::vector<uint32_t> &uids, bool isAllowed)
+int32_t NetPolicyFirewall::SetDeviceIdleTrustlist(const std::vector<uint32_t>& uids, bool isAllowed)
 {
     if (powerSaveAllowedList_.size() > MAX_LIST_SIZE) {
         NETMGR_LOG_E("Device idle allowed list's size is over the max size.");
@@ -54,7 +54,7 @@ int32_t NetPolicyFirewall::SetDeviceIdleTrustlist(const std::vector<uint32_t> &u
     return NETMANAGER_SUCCESS;
 }
 
-int32_t NetPolicyFirewall::SetPowerSaveTrustlist(const std::vector<uint32_t> &uids, bool isAllowed)
+int32_t NetPolicyFirewall::SetPowerSaveTrustlist(const std::vector<uint32_t>& uids, bool isAllowed)
 {
     if (powerSaveAllowedList_.size() > MAX_LIST_SIZE) {
         NETMGR_LOG_E("Power save allowed list's size is over the max size.");
@@ -75,9 +75,9 @@ int32_t NetPolicyFirewall::SetPowerSaveTrustlist(const std::vector<uint32_t> &ui
     return NETMANAGER_SUCCESS;
 }
 
-void NetPolicyFirewall::UpdateFirewallPolicyList(uint32_t chainType, const std::vector<uint32_t> &uids, bool isAllowed)
+void NetPolicyFirewall::UpdateFirewallPolicyList(uint32_t chainType, const std::vector<uint32_t>& uids, bool isAllowed)
 {
-    for (auto &uid : uids) {
+    for (auto& uid : uids) {
         if (chainType == FIREWALL_CHAIN_DEVICE_IDLE) {
             if (isAllowed) {
                 deviceIdleAllowedList_.emplace(uid);
@@ -96,7 +96,7 @@ void NetPolicyFirewall::UpdateFirewallPolicyList(uint32_t chainType, const std::
     }
 }
 
-int32_t NetPolicyFirewall::GetDeviceIdleTrustlist(std::vector<uint32_t> &uids)
+int32_t NetPolicyFirewall::GetDeviceIdleTrustlist(std::vector<uint32_t>& uids)
 {
     if (deviceIdleFirewallRule_ == nullptr) {
         NETMGR_LOG_E("deviceIdleFirewallRule_ is nullptr");
@@ -106,7 +106,7 @@ int32_t NetPolicyFirewall::GetDeviceIdleTrustlist(std::vector<uint32_t> &uids)
     return NETMANAGER_SUCCESS;
 }
 
-int32_t NetPolicyFirewall::GetPowerSaveTrustlist(std::vector<uint32_t> &uids)
+int32_t NetPolicyFirewall::GetPowerSaveTrustlist(std::vector<uint32_t>& uids)
 {
     if (powerSaveFirewallRule_ == nullptr) {
         NETMGR_LOG_E("deviceIdleFirewallRule_ is nullptr");
@@ -156,7 +156,7 @@ int32_t NetPolicyFirewall::UpdatePowerSavePolicy(bool enable)
     if (enable) {
         powerSaveFirewallRule_->SetAllowedList();
     } else {
-        powerSaveFirewallRule_->ClearFirewallAllRules();  // power save mode off, clear firewall all reules
+        powerSaveFirewallRule_->ClearFirewallAllRules(); // power save mode off, clear firewall all reules
     }
     NetmanagerHiTrace::NetmanagerStartSyncTrace("Update power save firewall status start");
     powerSaveFirewallRule_->EnableFirewall(enable);
@@ -176,14 +176,14 @@ void NetPolicyFirewall::ResetPolicies()
 {
     if (deviceIdleFirewallRule_ == nullptr) {
         NETMGR_LOG_E("deviceIdleFirewallRule_ is nullptr");
-        return ;
+        return;
     }
     deviceIdleFirewallRule_->ClearAllowedList();
     deviceIdleFirewallRule_->ClearDeniedList();
 
     if (powerSaveFirewallRule_ == nullptr) {
         NETMGR_LOG_E("powerSaveFirewallRule_ is nullptr");
-        return ;
+        return;
     }
     powerSaveFirewallRule_->ClearAllowedList();
     powerSaveFirewallRule_->ClearDeniedList();
@@ -202,15 +202,15 @@ void NetPolicyFirewall::ResetPolicies()
 
 void NetPolicyFirewall::DeleteUid(uint32_t uid)
 {
-    SetDeviceIdleTrustlist({uid}, false);
-    SetPowerSaveTrustlist({uid}, false);
+    SetDeviceIdleTrustlist({ uid }, false);
+    SetPowerSaveTrustlist({ uid }, false);
 
     deviceIdleFirewallRule_->RemoveFromAllowedList(uid);
     powerSaveFirewallRule_->RemoveFromAllowedList(uid);
     NETMGR_LOG_I("NetPolicyFirewall::DeleteUid End");
 }
 
-void NetPolicyFirewall::HandleEvent(int32_t eventId, const std::shared_ptr<PolicyEvent> &policyEvent)
+void NetPolicyFirewall::HandleEvent(int32_t eventId, const std::shared_ptr<PolicyEvent>& policyEvent)
 {
     switch (eventId) {
         case NetPolicyEventHandler::MSG_UID_REMOVED:

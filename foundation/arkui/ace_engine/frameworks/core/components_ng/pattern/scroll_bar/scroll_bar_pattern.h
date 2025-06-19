@@ -320,7 +320,7 @@ private:
     float lastOffset_ = 0.0f;
     float scrollableDistance_ = 0.0f;
     float controlDistance_ = 0.0f;
-    bool  controlDistanceChanged_ = false;
+    bool controlDistanceChanged_ = false;
     float scrollableNodeOffset_ = 0.0f;
     bool hasChild_ = false;
     bool preFrameChildState_ = false;
@@ -329,7 +329,7 @@ private:
     float dragStartPosition_ = 0.0f;
     float dragEndPosition_ = 0.0f;
 
-    float childOffset_ = 0.0f;  // main size of child
+    float childOffset_ = 0.0f; // main size of child
     RefPtr<ScrollBarOverlayModifier> scrollBarOverlayModifier_;
     RefPtr<ScrollBar> scrollBar_;
     RefPtr<PanRecognizer> panRecognizer_;

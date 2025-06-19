@@ -27,8 +27,8 @@ public:
     explicit AudioManagerListenerProxy(const sptr<IRemoteObject>& impl);
     virtual ~AudioManagerListenerProxy();
     DISALLOW_COPY_AND_MOVE(AudioManagerListenerProxy);
-    void OnAudioParameterChange(const std::string networkId, const AudioParamKey key,
-        const std::string& condition, const std::string& value) override;
+    void OnAudioParameterChange(const std::string networkId, const AudioParamKey key, const std::string& condition,
+        const std::string& value) override;
     void OnCapturerState(bool isActive) override;
     void OnWakeupClose() override;
 
@@ -43,11 +43,12 @@ public:
     AudioManagerListenerCallback(const sptr<IStandardAudioServerManagerListener>& listener);
     virtual ~AudioManagerListenerCallback();
     DISALLOW_COPY_AND_MOVE(AudioManagerListenerCallback);
-    void OnAudioParameterChange(const std::string networkId, const AudioParamKey key,
-        const std::string& condition, const std::string& value) override;
+    void OnAudioParameterChange(const std::string networkId, const AudioParamKey key, const std::string& condition,
+        const std::string& value) override;
     void OnCapturerState(bool isActive) override final;
     void OnWakeupClose() override;
     void TrigerFirstOnCapturerStateCallback(bool isActive);
+
 private:
     sptr<IStandardAudioServerManagerListener> listener_ = nullptr;
     std::atomic<bool> isFirstOnCapturerStateCallbackSent_ = false;

@@ -32,8 +32,8 @@ public:
     int Write(uint32_t column) override;
     int Write(uint32_t column, int64_t value) override;
     int Write(uint32_t column, double value) override;
-    int Write(uint32_t column, const uint8_t *value, size_t size) override;
-    int Write(uint32_t column, const char *value, size_t size) override;
+    int Write(uint32_t column, const uint8_t* value, size_t size) override;
+    int Write(uint32_t column, const char* value, size_t size) override;
     void SetAllocRowStatue(int status);
     Key GetKey() const;
     Key GetValue() const;
@@ -79,12 +79,12 @@ int BridgeWriter::Write(uint32_t column, double value)
     return E_OK;
 }
 
-int BridgeWriter::Write(uint32_t column, const uint8_t *value, size_t size)
+int BridgeWriter::Write(uint32_t column, const uint8_t* value, size_t size)
 {
     return E_OK;
 }
 
-int BridgeWriter::Write(uint32_t column, const char *value, size_t size)
+int BridgeWriter::Write(uint32_t column, const char* value, size_t size)
 {
     if (column < 0 || column > 1 || value == nullptr) {
         return E_ERROR;
@@ -112,18 +112,21 @@ protected:
 std::shared_ptr<SingleKvStore> KvstoreDatashareBridgeTest::singleKvStore = nullptr;
 DistributedKvDataManager KvstoreDatashareBridgeTest::manager;
 static constexpr int32_t INVALID_COUNT = -1;
-static constexpr const char *VALID_SCHEMA_STRICT_DEFINE = "{\"SCHEMA_VERSION\":\"1.0\","
-                                                           "\"SCHEMA_MODE\":\"STRICT\","
-                                                           "\"SCHEMA_SKIPSIZE\":0,"
-                                                           "\"SCHEMA_DEFINE\":{"
-                                                           "\"age\":\"INTEGER, NOT NULL\""
-                                                           "},"
-                                                           "\"SCHEMA_INDEXES\":[\"$.age\"]}";
+static constexpr const char* VALID_SCHEMA_STRICT_DEFINE = "{\"SCHEMA_VERSION\":\"1.0\","
+                                                          "\"SCHEMA_MODE\":\"STRICT\","
+                                                          "\"SCHEMA_SKIPSIZE\":0,"
+                                                          "\"SCHEMA_DEFINE\":{"
+                                                          "\"age\":\"INTEGER, NOT NULL\""
+                                                          "},"
+                                                          "\"SCHEMA_INDEXES\":[\"$.age\"]}";
 
 void KvstoreDatashareBridgeTest::SetUpTestCase(void)
 {
-    Options options = { .createIfMissing = true, .encrypt = false, .autoSync = false,
-                        .kvStoreType = KvStoreType::SINGLE_VERSION, .schema =  VALID_SCHEMA_STRICT_DEFINE };
+    Options options = { .createIfMissing = true,
+        .encrypt = false,
+        .autoSync = false,
+        .kvStoreType = KvStoreType::SINGLE_VERSION,
+        .schema = VALID_SCHEMA_STRICT_DEFINE };
     options.area = EL1;
     options.securityLevel = S1;
     options.baseDir = std::string("/data/service/el1/public/database/KvstoreDatashareBridgeTest");
@@ -141,20 +144,20 @@ void KvstoreDatashareBridgeTest::SetUpTestCase(void)
 
 void KvstoreDatashareBridgeTest::TearDownTestCase(void)
 {
-    manager.DeleteKvStore({"KvstoreDatashareBridgeTest"}, {"test_single"},
+    manager.DeleteKvStore({ "KvstoreDatashareBridgeTest" }, { "test_single" },
         "/data/service/el1/public/database/KvstoreDatashareBridgeTest");
-    (void) remove("/data/service/el1/public/database/KvstoreDatashareBridgeTest/key");
-    (void) remove("/data/service/el1/public/database/KvstoreDatashareBridgeTest/kvdb");
-    (void) remove("/data/service/el1/public/database/KvstoreDatashareBridgeTest");
+    (void)remove("/data/service/el1/public/database/KvstoreDatashareBridgeTest/key");
+    (void)remove("/data/service/el1/public/database/KvstoreDatashareBridgeTest/kvdb");
+    (void)remove("/data/service/el1/public/database/KvstoreDatashareBridgeTest");
 }
 
 /**
-* @tc.name:ToDataShareResult
-* @tc.desc: get row count, the kvStore resultSet is nullptr
-* @tc.type: FUNC
-* @tc.require:
-* @tc.author: zuojiangjiang
-*/
+ * @tc.name:ToDataShareResult
+ * @tc.desc: get row count, the kvStore resultSet is nullptr
+ * @tc.type: FUNC
+ * @tc.require:
+ * @tc.author: zuojiangjiang
+ */
 HWTEST_F(KvstoreDatashareBridgeTest, GetRowCountByInvalidBridge, TestSize.Level0)
 {
     auto bridge = std::make_shared<KvStoreDataShareBridge>(nullptr);
@@ -169,12 +172,12 @@ HWTEST_F(KvstoreDatashareBridgeTest, GetRowCountByInvalidBridge, TestSize.Level0
 }
 
 /**
-* @tc.name:ToDataShareResultSet
-* @tc.desc: kvStore resultSet to dataShare resultSet, the former has invalid predicate
-* @tc.type: FUNC
-* @tc.require:
-* @tc.author: zuojiangjiang
-*/
+ * @tc.name:ToDataShareResultSet
+ * @tc.desc: kvStore resultSet to dataShare resultSet, the former has invalid predicate
+ * @tc.type: FUNC
+ * @tc.require:
+ * @tc.author: zuojiangjiang
+ */
 HWTEST_F(KvstoreDatashareBridgeTest, KvStoreResultSetToDataShareResultSetAbnormal, TestSize.Level0)
 {
     std::shared_ptr<KvStoreResultSet> resultSet = nullptr;
@@ -190,12 +193,12 @@ HWTEST_F(KvstoreDatashareBridgeTest, KvStoreResultSetToDataShareResultSetAbnorma
 }
 
 /**
-* @tc.name:ToDataShareResultSet
-* @tc.desc: kvStore resultSet to dataShare resultSet, the former has valid predicate
-* @tc.type: FUNC
-* @tc.require:
-* @tc.author: zuojiangjiang
-*/
+ * @tc.name:ToDataShareResultSet
+ * @tc.desc: kvStore resultSet to dataShare resultSet, the former has valid predicate
+ * @tc.type: FUNC
+ * @tc.require:
+ * @tc.author: zuojiangjiang
+ */
 HWTEST_F(KvstoreDatashareBridgeTest, KvStoreResultSetToDataShareResultSetNormal, TestSize.Level0)
 {
     DataQuery query;
@@ -214,12 +217,12 @@ HWTEST_F(KvstoreDatashareBridgeTest, KvStoreResultSetToDataShareResultSetNormal,
 }
 
 /**
-* @tc.name:BridgeOnGo
-* @tc.desc: bridge on go, the input parameter is invalid
-* @tc.type: FUNC
-* @tc.require:
-* @tc.author: zuojiangjiang
-*/
+ * @tc.name:BridgeOnGo
+ * @tc.desc: bridge on go, the input parameter is invalid
+ * @tc.type: FUNC
+ * @tc.require:
+ * @tc.author: zuojiangjiang
+ */
 HWTEST_F(KvstoreDatashareBridgeTest, BridgeOnGoAbnormal, TestSize.Level0)
 {
     DataQuery query;
@@ -252,12 +255,12 @@ HWTEST_F(KvstoreDatashareBridgeTest, BridgeOnGoAbnormal, TestSize.Level0)
 }
 
 /**
-* @tc.name:BridgeOnGo
-* @tc.desc: bridge on go, the input parameter is valid
-* @tc.type: FUNC
-* @tc.require:
-* @tc.author: zuojiangjiang
-*/
+ * @tc.name:BridgeOnGo
+ * @tc.desc: bridge on go, the input parameter is valid
+ * @tc.type: FUNC
+ * @tc.require:
+ * @tc.author: zuojiangjiang
+ */
 HWTEST_F(KvstoreDatashareBridgeTest, BridgeOnGoNormal, TestSize.Level0)
 {
     DataQuery query;
@@ -275,8 +278,8 @@ HWTEST_F(KvstoreDatashareBridgeTest, BridgeOnGoNormal, TestSize.Level0)
     EXPECT_TRUE(writer.GetValue().Empty());
     writer.SetAllocRowStatue(E_OK);
     EXPECT_EQ(bridge->OnGo(start, target, writer), target);
-    size_t  keySize = 0;
-    size_t  valueSize = 0;
+    size_t keySize = 0;
+    size_t valueSize = 0;
     for (auto i = start; i <= target; i++) {
         resultSet->MoveToPosition(i);
         Entry entry;
@@ -288,4 +291,3 @@ HWTEST_F(KvstoreDatashareBridgeTest, BridgeOnGoNormal, TestSize.Level0)
     EXPECT_EQ(writer.GetValue().Size(), valueSize);
 }
 } // namespace
- 

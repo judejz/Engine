@@ -25,8 +25,8 @@ CanvasDrawFunction WebPaintMethod::GetForegroundDrawFunction(PaintWrapper* paint
     auto frameRect = geometryNode->GetFrameRect();
     int32_t componentWidth = frameRect.Width();
     int32_t componentHeight = frameRect.Height();
-    TAG_LOGD(AceLogTag::ACE_WEB, "web pattern geometryNode width: %{public}d, height: %{public}d.",
-             componentWidth, componentHeight);
+    TAG_LOGD(AceLogTag::ACE_WEB, "web pattern geometryNode width: %{public}d, height: %{public}d.", componentWidth,
+        componentHeight);
     return [weak = WeakClaim(this), width = componentWidth, height = componentHeight](RSCanvas& canvas) {
         auto painter = weak.Upgrade();
         CHECK_NULL_VOID(painter);

@@ -46,6 +46,7 @@ public:
             ParsePattern(themeConstants, theme);
             return theme;
         }
+
     private:
         void ParsePattern(const RefPtr<ThemeConstants>& themeConstants, const RefPtr<RefreshTheme>& theme) const
         {
@@ -64,8 +65,8 @@ public:
             theme->progressDistance_ = pattern->GetAttr<Dimension>("default_progress_distance", 16.0_vp);
             theme->progressDiameter_ = pattern->GetAttr<Dimension>("default_progress_diameter", 32.0_vp);
             theme->showTimeDistance_ = pattern->GetAttr<Dimension>("default_showtime_distance", 96.0_vp);
-            theme->textStyle_.SetFontWeight(FontWeight(pattern->GetAttr<int>("textfield_font_weight",
-                TEXT_FIELD_FONT_WEIGHT)));
+            theme->textStyle_.SetFontWeight(
+                FontWeight(pattern->GetAttr<int>("textfield_font_weight", TEXT_FIELD_FONT_WEIGHT)));
         }
     };
 

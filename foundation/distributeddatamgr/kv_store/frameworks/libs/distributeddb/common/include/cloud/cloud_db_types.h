@@ -49,8 +49,8 @@ struct CloudSyncData {
     bool isCloudVersionRecord = false;
     CloudWaterType mode;
     CloudSyncData() = default;
-    CloudSyncData(const std::string &_tableName) : tableName(_tableName) {};
-    CloudSyncData(const std::string &_tableName, CloudWaterType _mode) : tableName(_tableName), mode(_mode) {};
+    CloudSyncData(const std::string& _tableName) : tableName(_tableName) {};
+    CloudSyncData(const std::string& _tableName, CloudWaterType _mode) : tableName(_tableName), mode(_mode) {};
 };
 
 struct CloudTaskConfig {
@@ -78,10 +78,10 @@ struct variant_index_of {
 };
 
 template<typename... Types>
-static variant_size_of<Types...> variant_size_test(const std::variant<Types...> &);
+static variant_size_of<Types...> variant_size_test(const std::variant<Types...>&);
 
 template<typename T, typename... Types>
-static variant_index_of<T, Types...> variant_index_test(const T &, const std::variant<Types...> &);
+static variant_index_of<T, Types...> variant_index_test(const T&, const std::variant<Types...>&);
 
 template<typename T>
 inline constexpr static int32_t TYPE_INDEX =

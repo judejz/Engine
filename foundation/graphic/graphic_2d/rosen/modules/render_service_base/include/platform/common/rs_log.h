@@ -104,64 +104,44 @@ private:
 #undef LOG_TAG
 #define LOG_TAG "OHOS::RS"
 
-#define ROSEN_LOGI(format, ...) \
-    HILOG_INFO(LOG_CORE, format, ##__VA_ARGS__)
-#define ROSEN_LOGD(format, ...) \
-    HILOG_DEBUG(LOG_CORE, format, ##__VA_ARGS__)
-#define ROSEN_LOGE(format, ...) \
-    HILOG_ERROR(LOG_CORE, format, ##__VA_ARGS__)
-#define ROSEN_LOGW(format, ...) \
-    HILOG_WARN(LOG_CORE, format, ##__VA_ARGS__)
-#define ROSEN_LOGF(format, ...) \
-    HILOG_FATAL(LOG_CORE, format, ##__VA_ARGS__)
+#define ROSEN_LOGI(format, ...) HILOG_INFO(LOG_CORE, format, ##__VA_ARGS__)
+#define ROSEN_LOGD(format, ...) HILOG_DEBUG(LOG_CORE, format, ##__VA_ARGS__)
+#define ROSEN_LOGE(format, ...) HILOG_ERROR(LOG_CORE, format, ##__VA_ARGS__)
+#define ROSEN_LOGW(format, ...) HILOG_WARN(LOG_CORE, format, ##__VA_ARGS__)
+#define ROSEN_LOGF(format, ...) HILOG_FATAL(LOG_CORE, format, ##__VA_ARGS__)
 
-#define RS_LOGI(format, ...) \
-    HILOG_INFO(LOG_CORE, format, ##__VA_ARGS__)
-#define RS_LOGD(format, ...) \
-    HILOG_DEBUG(LOG_CORE, format, ##__VA_ARGS__)
-#define RS_LOGE(format, ...) \
-    HILOG_ERROR(LOG_CORE, format, ##__VA_ARGS__)
-#define RS_LOGW(format, ...) \
-    HILOG_WARN(LOG_CORE, format, ##__VA_ARGS__)
-#define RS_LOGF(format, ...) \
-    HILOG_FATAL(LOG_CORE, format, ##__VA_ARGS__)
+#define RS_LOGI(format, ...) HILOG_INFO(LOG_CORE, format, ##__VA_ARGS__)
+#define RS_LOGD(format, ...) HILOG_DEBUG(LOG_CORE, format, ##__VA_ARGS__)
+#define RS_LOGE(format, ...) HILOG_ERROR(LOG_CORE, format, ##__VA_ARGS__)
+#define RS_LOGW(format, ...) HILOG_WARN(LOG_CORE, format, ##__VA_ARGS__)
+#define RS_LOGF(format, ...) HILOG_FATAL(LOG_CORE, format, ##__VA_ARGS__)
 
 #ifdef NOT_BUILD_FOR_OHOS_SDK
-#define CONDITION(cond)     (__builtin_expect((cond) != 0, 0))
+#define CONDITION(cond) (__builtin_expect((cond) != 0, 0))
 
 #ifndef RS_LOGD_IF
 #define RS_LOGD_IF(cond, format, ...) \
-    ( (CONDITION(cond)) \
-    ? ((void)HILOG_DEBUG(LOG_CORE, format, ##__VA_ARGS__)) \
-    : (void)0)
+    ((CONDITION(cond)) ? ((void)HILOG_DEBUG(LOG_CORE, format, ##__VA_ARGS__)) : (void)0)
 #endif
 
 #ifndef RS_LOGI_IF
 #define RS_LOGI_IF(cond, format, ...) \
-    ( (CONDITION(cond)) \
-    ? ((void)HILOG_INFO(LOG_CORE, format, ##__VA_ARGS__)) \
-    : (void)0)
+    ((CONDITION(cond)) ? ((void)HILOG_INFO(LOG_CORE, format, ##__VA_ARGS__)) : (void)0)
 #endif
 
 #ifndef RS_LOGW_IF
 #define RS_LOGW_IF(cond, format, ...) \
-    ( (CONDITION(cond)) \
-    ? ((void)HILOG_WARN(LOG_CORE, format, ##__VA_ARGS__)) \
-    : (void)0)
+    ((CONDITION(cond)) ? ((void)HILOG_WARN(LOG_CORE, format, ##__VA_ARGS__)) : (void)0)
 #endif
 
 #ifndef RS_LOGE_IF
 #define RS_LOGE_IF(cond, format, ...) \
-    ( (CONDITION(cond)) \
-    ? ((void)HILOG_ERROR(LOG_CORE, format, ##__VA_ARGS__)) \
-    : (void)0)
+    ((CONDITION(cond)) ? ((void)HILOG_ERROR(LOG_CORE, format, ##__VA_ARGS__)) : (void)0)
 #endif
 
 #ifndef RS_LOGF_IF
 #define RS_LOGF_IF(cond, format, ...) \
-    ( (CONDITION(cond)) \
-    ? ((void)HILOG_FATAL(LOG_CORE, format, ##__VA_ARGS__)) \
-    : (void)0)
+    ((CONDITION(cond)) ? ((void)HILOG_FATAL(LOG_CORE, format, ##__VA_ARGS__)) : (void)0)
 #endif
 #else
 #define RS_LOGD_IF(cond, format, ...) ((void)0)

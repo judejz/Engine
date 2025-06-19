@@ -32,16 +32,15 @@ enum class EventType {
 };
 
 struct Caller {
-    std::string file_ {""};
-    int         line_ {0};
-    std::string func_ {""};
+    std::string file_ { "" };
+    int line_ { 0 };
+    std::string func_ { "" };
 #if __has_builtin(__builtin_FILE)
     Caller(std::string file = __builtin_FILE(), int line = __builtin_LINE(), std::string func = __builtin_FUNCTION())
-        : file_(file), line_(line), func_(func) {
-    }
+        : file_(file), line_(line), func_(func)
+    {}
 #else
-    Caller() {
-    }
+    Caller() {}
 #endif
     std::string ToString()
     {
@@ -71,7 +70,7 @@ public:
      *
      * @param runner The 'EventRunner'.
      */
-    explicit EventHandler(const std::shared_ptr<EventRunner> &runner = nullptr);
+    explicit EventHandler(const std::shared_ptr<EventRunner>& runner = nullptr);
     virtual ~EventHandler();
     DISALLOW_COPY_AND_MOVE(EventHandler);
 
@@ -90,7 +89,7 @@ public:
      * @param priority Priority of the event queue for this event.
      * @return Returns true if event has been sent successfully. If returns false, event should be released manually.
      */
-    bool SendEvent(InnerEvent::Pointer &event, int64_t delayTime = 0, Priority priority = Priority::LOW);
+    bool SendEvent(InnerEvent::Pointer& event, int64_t delayTime = 0, Priority priority = Priority::LOW);
 
     /**
      * Send an event.
@@ -100,7 +99,7 @@ public:
      * @param priority Priority of the event queue for this event.
      * @return Returns true if event has been sent successfully. If returns false, event should be released manually.
      */
-    bool SendTimingEvent(InnerEvent::Pointer &event, int64_t taskTime, Priority priority = Priority::LOW);
+    bool SendTimingEvent(InnerEvent::Pointer& event, int64_t taskTime, Priority priority = Priority::LOW);
 
     /**
      * Send an event.
@@ -109,7 +108,7 @@ public:
      * @param priority Priority of the event queue for this event.
      * @return Returns true if event has been sent successfully. If returns false, event should be released manually.
      */
-    inline bool SendEvent(InnerEvent::Pointer &event, Priority priority)
+    inline bool SendEvent(InnerEvent::Pointer& event, Priority priority)
     {
         return SendEvent(event, 0, priority);
     }
@@ -122,7 +121,7 @@ public:
      * @param priority Priority of the event queue for this event.
      * @return Returns true if event has been sent successfully.
      */
-    inline bool SendEvent(InnerEvent::Pointer &&event, int64_t delayTime = 0, Priority priority = Priority::LOW)
+    inline bool SendEvent(InnerEvent::Pointer&& event, int64_t delayTime = 0, Priority priority = Priority::LOW)
     {
         return SendEvent(event, delayTime, priority);
     }
@@ -174,7 +173,7 @@ public:
      * @return Returns true if event has been sent successfully.
      */
     template<typename T>
-    inline bool SendEvent(uint32_t innerEventId, const std::shared_ptr<T> &object, int64_t delayTime = 0)
+    inline bool SendEvent(uint32_t innerEventId, const std::shared_ptr<T>& object, int64_t delayTime = 0)
     {
         return SendEvent(InnerEvent::Get(innerEventId, object), delayTime);
     }
@@ -188,7 +187,7 @@ public:
      * @return Returns true if event has been sent successfully.
      */
     template<typename T>
-    inline bool SendEvent(uint32_t innerEventId, const std::weak_ptr<T> &object, int64_t delayTime = 0)
+    inline bool SendEvent(uint32_t innerEventId, const std::weak_ptr<T>& object, int64_t delayTime = 0)
     {
         return SendEvent(InnerEvent::Get(innerEventId, object), delayTime);
     }
@@ -202,7 +201,7 @@ public:
      * @return Returns true if event has been sent successfully.
      */
     template<typename T, typename D>
-    inline bool SendEvent(uint32_t innerEventId, std::unique_ptr<T, D> &object, int64_t delayTime = 0)
+    inline bool SendEvent(uint32_t innerEventId, std::unique_ptr<T, D>& object, int64_t delayTime = 0)
     {
         return SendEvent(InnerEvent::Get(innerEventId, object), delayTime);
     }
@@ -216,7 +215,7 @@ public:
      * @return Returns true if event has been sent successfully.
      */
     template<typename T, typename D>
-    inline bool SendEvent(uint32_t innerEventId, std::unique_ptr<T, D> &&object, int64_t delayTime = 0)
+    inline bool SendEvent(uint32_t innerEventId, std::unique_ptr<T, D>&& object, int64_t delayTime = 0)
     {
         return SendEvent(InnerEvent::Get(innerEventId, object), delayTime);
     }
@@ -227,7 +226,7 @@ public:
      * @param event Event which should be handled.
      * @return Returns true if event has been sent successfully.
      */
-    inline bool SendImmediateEvent(InnerEvent::Pointer &event)
+    inline bool SendImmediateEvent(InnerEvent::Pointer& event)
     {
         return SendEvent(event, 0, Priority::IMMEDIATE);
     }
@@ -238,7 +237,7 @@ public:
      * @param event Event which should be handled.
      * @return Returns true if event has been sent successfully.
      */
-    inline bool SendImmediateEvent(InnerEvent::Pointer &&event)
+    inline bool SendImmediateEvent(InnerEvent::Pointer&& event)
     {
         return SendImmediateEvent(event);
     }
@@ -263,7 +262,7 @@ public:
      * @return Returns true if event has been sent successfully.
      */
     template<typename T>
-    inline bool SendImmediateEvent(uint32_t innerEventId, const std::shared_ptr<T> &object)
+    inline bool SendImmediateEvent(uint32_t innerEventId, const std::shared_ptr<T>& object)
     {
         return SendImmediateEvent(InnerEvent::Get(innerEventId, object));
     }
@@ -276,7 +275,7 @@ public:
      * @return Returns true if event has been sent successfully.
      */
     template<typename T>
-    inline bool SendImmediateEvent(uint32_t innerEventId, const std::weak_ptr<T> &object)
+    inline bool SendImmediateEvent(uint32_t innerEventId, const std::weak_ptr<T>& object)
     {
         return SendImmediateEvent(InnerEvent::Get(innerEventId, object));
     }
@@ -289,7 +288,7 @@ public:
      * @return Returns true if event has been sent successfully.
      */
     template<typename T, typename D>
-    inline bool SendImmediateEvent(uint32_t innerEventId, std::unique_ptr<T, D> &object)
+    inline bool SendImmediateEvent(uint32_t innerEventId, std::unique_ptr<T, D>& object)
     {
         return SendImmediateEvent(InnerEvent::Get(innerEventId, object));
     }
@@ -302,7 +301,7 @@ public:
      * @return Returns true if event has been sent successfully.
      */
     template<typename T, typename D>
-    inline bool SendImmediateEvent(uint32_t innerEventId, std::unique_ptr<T, D> &&object)
+    inline bool SendImmediateEvent(uint32_t innerEventId, std::unique_ptr<T, D>&& object)
     {
         return SendImmediateEvent(InnerEvent::Get(innerEventId, object));
     }
@@ -314,7 +313,7 @@ public:
      * @param delayTime Process the event after 'delayTime' milliseconds.
      * @return Returns true if event has been sent successfully.
      */
-    inline bool SendHighPriorityEvent(InnerEvent::Pointer &event, int64_t delayTime = 0)
+    inline bool SendHighPriorityEvent(InnerEvent::Pointer& event, int64_t delayTime = 0)
     {
         return SendEvent(event, delayTime, Priority::HIGH);
     }
@@ -326,7 +325,7 @@ public:
      * @param delayTime Process the event after 'delayTime' milliseconds.
      * @return Returns true if event has been sent successfully.
      */
-    inline bool SendHighPriorityEvent(InnerEvent::Pointer &&event, int64_t delayTime = 0)
+    inline bool SendHighPriorityEvent(InnerEvent::Pointer&& event, int64_t delayTime = 0)
     {
         return SendHighPriorityEvent(event, delayTime);
     }
@@ -353,7 +352,7 @@ public:
      * @return Returns true if event has been sent successfully.
      */
     template<typename T>
-    inline bool SendHighPriorityEvent(uint32_t innerEventId, const std::shared_ptr<T> &object, int64_t delayTime = 0)
+    inline bool SendHighPriorityEvent(uint32_t innerEventId, const std::shared_ptr<T>& object, int64_t delayTime = 0)
     {
         return SendHighPriorityEvent(InnerEvent::Get(innerEventId, object), delayTime);
     }
@@ -367,7 +366,7 @@ public:
      * @return Returns true if event has been sent successfully.
      */
     template<typename T>
-    inline bool SendHighPriorityEvent(uint32_t innerEventId, const std::weak_ptr<T> &object, int64_t delayTime = 0)
+    inline bool SendHighPriorityEvent(uint32_t innerEventId, const std::weak_ptr<T>& object, int64_t delayTime = 0)
     {
         return SendHighPriorityEvent(InnerEvent::Get(innerEventId, object), delayTime);
     }
@@ -381,7 +380,7 @@ public:
      * @return Returns true if event has been sent successfully.
      */
     template<typename T, typename D>
-    inline bool SendHighPriorityEvent(uint32_t innerEventId, std::unique_ptr<T, D> &object, int64_t delayTime = 0)
+    inline bool SendHighPriorityEvent(uint32_t innerEventId, std::unique_ptr<T, D>& object, int64_t delayTime = 0)
     {
         return SendHighPriorityEvent(InnerEvent::Get(innerEventId, object), delayTime);
     }
@@ -395,7 +394,7 @@ public:
      * @return Returns true if event has been sent successfully.
      */
     template<typename T, typename D>
-    inline bool SendHighPriorityEvent(uint32_t innerEventId, std::unique_ptr<T, D> &&object, int64_t delayTime = 0)
+    inline bool SendHighPriorityEvent(uint32_t innerEventId, std::unique_ptr<T, D>&& object, int64_t delayTime = 0)
     {
         return SendHighPriorityEvent(InnerEvent::Get(innerEventId, object), delayTime);
     }
@@ -409,7 +408,7 @@ public:
      * @param priority Priority of the event queue for this event.
      * @return Returns true if task has been sent successfully.
      */
-    inline bool PostTask(const Callback &callback, const std::string &name = std::string(), int64_t delayTime = 0,
+    inline bool PostTask(const Callback& callback, const std::string& name = std::string(), int64_t delayTime = 0,
         Priority priority = Priority::LOW, Caller caller = {})
     {
         return SendEvent(InnerEvent::Get(callback, name.empty() ? caller.ToString() : name), delayTime, priority);
@@ -420,7 +419,7 @@ public:
      *
      * @param callback Delivery Time out callback.
      */
-    void SetDeliveryTimeoutCallback(const Callback &callback)
+    void SetDeliveryTimeoutCallback(const Callback& callback)
     {
         deliveryTimeoutCallback_ = callback;
     }
@@ -430,7 +429,7 @@ public:
      *
      * @param callback Distribute Time out callback.
      */
-    void SetDistributeTimeoutCallback(const Callback &callback)
+    void SetDistributeTimeoutCallback(const Callback& callback)
     {
         distributeTimeoutCallback_ = callback;
     }
@@ -442,7 +441,7 @@ public:
      * @param priority Priority of the event queue for this event.
      * @return Returns true if task has been sent successfully.
      */
-    inline bool PostTask(const Callback &callback, Priority priority, Caller caller = {})
+    inline bool PostTask(const Callback& callback, Priority priority, Caller caller = {})
     {
         return PostTask(callback, caller.ToString(), 0, priority);
     }
@@ -455,8 +454,8 @@ public:
      * @param priority Priority of the event queue for this event.
      * @return Returns true if task has been sent successfully.
      */
-    inline bool PostTask(const Callback &callback, int64_t delayTime, Priority priority = Priority::LOW,
-                         Caller caller = {})
+    inline bool PostTask(
+        const Callback& callback, int64_t delayTime, Priority priority = Priority::LOW, Caller caller = {})
     {
         return PostTask(callback, caller.ToString(), delayTime, priority);
     }
@@ -468,8 +467,7 @@ public:
      * @param name Remove events by name of the task.
      * @return Returns true if task has been sent successfully.
      */
-    inline bool PostImmediateTask(const Callback &callback, const std::string &name = std::string(),
-                                  Caller caller = {})
+    inline bool PostImmediateTask(const Callback& callback, const std::string& name = std::string(), Caller caller = {})
     {
         return SendEvent(InnerEvent::Get(callback, name.empty() ? caller.ToString() : name), 0, Priority::IMMEDIATE);
     }
@@ -482,8 +480,8 @@ public:
      * @param delayTime Process the event after 'delayTime' milliseconds.
      * @return Returns true if task has been sent successfully.
      */
-    inline bool PostHighPriorityTask(const Callback &callback, const std::string &name = std::string(),
-                                     int64_t delayTime = 0, Caller caller = {})
+    inline bool PostHighPriorityTask(
+        const Callback& callback, const std::string& name = std::string(), int64_t delayTime = 0, Caller caller = {})
     {
         return PostTask(callback, name.empty() ? caller.ToString() : name, delayTime, Priority::HIGH);
     }
@@ -495,7 +493,7 @@ public:
      * @param delayTime Process the event after 'delayTime' milliseconds.
      * @return Returns true if task has been sent successfully.
      */
-    inline bool PostHighPriorityTask(const Callback &callback, int64_t delayTime, Caller caller = {})
+    inline bool PostHighPriorityTask(const Callback& callback, int64_t delayTime, Caller caller = {})
     {
         return PostHighPriorityTask(callback, caller.ToString(), delayTime);
     }
@@ -508,8 +506,8 @@ public:
      * @param delayTime Process the event after 'delayTime' milliseconds.
      * @return Returns true if task has been sent successfully.
      */
-    inline bool PostIdleTask(const Callback &callback, const std::string &name = std::string(), int64_t delayTime = 0,
-                             Caller caller = {})
+    inline bool PostIdleTask(
+        const Callback& callback, const std::string& name = std::string(), int64_t delayTime = 0, Caller caller = {})
     {
         return PostTask(callback, name.empty() ? caller.ToString() : name, delayTime, Priority::IDLE);
     }
@@ -521,7 +519,7 @@ public:
      * @param delayTime Process the event after 'delayTime' milliseconds.
      * @return Returns true if task has been sent successfully.
      */
-    inline bool PostIdleTask(const Callback &callback, int64_t delayTime, Caller caller = {})
+    inline bool PostIdleTask(const Callback& callback, int64_t delayTime, Caller caller = {})
     {
         return PostIdleTask(callback, caller.ToString(), delayTime);
     }
@@ -533,7 +531,7 @@ public:
      * @param priority Priority of the event queue for this event, IDLE is not permitted for sync event.
      * @return Returns true if event has been sent successfully. If returns false, event should be released manually.
      */
-    bool SendSyncEvent(InnerEvent::Pointer &event, Priority priority = Priority::LOW);
+    bool SendSyncEvent(InnerEvent::Pointer& event, Priority priority = Priority::LOW);
 
     /**
      * Send an event.
@@ -543,7 +541,7 @@ public:
      * @param priority Priority of the event queue for this event, IDLE is not permitted for sync event.
      * @return Returns true if event has been sent successfully.
      */
-    inline bool SendSyncEvent(InnerEvent::Pointer &&event, Priority priority = Priority::LOW)
+    inline bool SendSyncEvent(InnerEvent::Pointer&& event, Priority priority = Priority::LOW)
     {
         return SendSyncEvent(event, priority);
     }
@@ -583,7 +581,7 @@ public:
      */
     template<typename T>
     inline bool SendSyncEvent(
-        uint32_t innerEventId, const std::shared_ptr<T> &object, Priority priority = Priority::LOW)
+        uint32_t innerEventId, const std::shared_ptr<T>& object, Priority priority = Priority::LOW)
     {
         return SendSyncEvent(InnerEvent::Get(innerEventId, object), priority);
     }
@@ -597,7 +595,7 @@ public:
      * @return Returns true if event has been sent successfully.
      */
     template<typename T>
-    inline bool SendSyncEvent(uint32_t innerEventId, const std::weak_ptr<T> &object, Priority priority = Priority::LOW)
+    inline bool SendSyncEvent(uint32_t innerEventId, const std::weak_ptr<T>& object, Priority priority = Priority::LOW)
     {
         return SendSyncEvent(InnerEvent::Get(innerEventId, object), priority);
     }
@@ -611,7 +609,7 @@ public:
      * @return Returns true if event has been sent successfully.
      */
     template<typename T, typename D>
-    inline bool SendSyncEvent(uint32_t innerEventId, std::unique_ptr<T, D> &object, Priority priority = Priority::LOW)
+    inline bool SendSyncEvent(uint32_t innerEventId, std::unique_ptr<T, D>& object, Priority priority = Priority::LOW)
     {
         return SendSyncEvent(InnerEvent::Get(innerEventId, object), priority);
     }
@@ -625,7 +623,7 @@ public:
      * @return Returns true if event has been sent successfully.
      */
     template<typename T, typename D>
-    inline bool SendSyncEvent(uint32_t innerEventId, std::unique_ptr<T, D> &&object, Priority priority = Priority::LOW)
+    inline bool SendSyncEvent(uint32_t innerEventId, std::unique_ptr<T, D>&& object, Priority priority = Priority::LOW)
     {
         return SendSyncEvent(InnerEvent::Get(innerEventId, object), priority);
     }
@@ -638,8 +636,8 @@ public:
      * @param priority Priority of the event queue for this event, IDLE is not permitted for sync event.
      * @return Returns true if task has been sent successfully.
      */
-    inline bool PostSyncTask(const Callback &callback, const std::string &name, Priority priority = Priority::LOW,
-                             Caller caller = {})
+    inline bool PostSyncTask(
+        const Callback& callback, const std::string& name, Priority priority = Priority::LOW, Caller caller = {})
     {
         return SendSyncEvent(InnerEvent::Get(callback, name.empty() ? caller.ToString() : name), priority);
     }
@@ -651,7 +649,7 @@ public:
      * @param priority Priority of the event queue for this event, IDLE is not permitted for sync event.
      * @return Returns true if task has been sent successfully.
      */
-    inline bool PostSyncTask(const Callback &callback, Priority priority = Priority::LOW, Caller caller = {})
+    inline bool PostSyncTask(const Callback& callback, Priority priority = Priority::LOW, Caller caller = {})
     {
         return PostSyncTask(callback, caller.ToString(), priority);
     }
@@ -664,7 +662,7 @@ public:
      * @param priority Priority of the event queue for this event.
      * @return Returns true if event has been sent successfully.
      */
-    inline bool SendTimingEvent(InnerEvent::Pointer &&event, int64_t taskTime, Priority priority)
+    inline bool SendTimingEvent(InnerEvent::Pointer&& event, int64_t taskTime, Priority priority)
     {
         return SendTimingEvent(event, taskTime, priority);
     }
@@ -676,7 +674,7 @@ public:
      * @param taskTime Process the event at taskTime.
      * @return Returns true if event has been sent successfully.
      */
-    inline bool SendTimingEvent(InnerEvent::Pointer &&event, int64_t taskTime)
+    inline bool SendTimingEvent(InnerEvent::Pointer&& event, int64_t taskTime)
     {
         return SendTimingEvent(event, taskTime, Priority::LOW);
     }
@@ -731,7 +729,7 @@ public:
      */
     template<typename T>
     inline bool SendTimingEvent(
-        uint32_t innerEventId, const std::shared_ptr<T> &object, int64_t taskTime, Priority priority = Priority::LOW)
+        uint32_t innerEventId, const std::shared_ptr<T>& object, int64_t taskTime, Priority priority = Priority::LOW)
     {
         return SendTimingEvent(InnerEvent::Get(innerEventId, object), taskTime, priority);
     }
@@ -747,7 +745,7 @@ public:
      */
     template<typename T>
     inline bool SendTimingEvent(
-        uint32_t innerEventId, const std::weak_ptr<T> &object, int64_t taskTime, Priority priority = Priority::LOW)
+        uint32_t innerEventId, const std::weak_ptr<T>& object, int64_t taskTime, Priority priority = Priority::LOW)
     {
         return SendTimingEvent(InnerEvent::Get(innerEventId, object), taskTime, priority);
     }
@@ -763,7 +761,7 @@ public:
      */
     template<typename T, typename D>
     inline bool SendTimingEvent(
-        uint32_t innerEventId, std::unique_ptr<T, D> &object, int64_t taskTime, Priority priority = Priority::LOW)
+        uint32_t innerEventId, std::unique_ptr<T, D>& object, int64_t taskTime, Priority priority = Priority::LOW)
     {
         return SendTimingEvent(InnerEvent::Get(innerEventId, object), taskTime, priority);
     }
@@ -779,7 +777,7 @@ public:
      */
     template<typename T, typename D>
     inline bool SendTimingEvent(
-        uint32_t innerEventId, std::unique_ptr<T, D> &&object, int64_t taskTime, Priority priority = Priority::LOW)
+        uint32_t innerEventId, std::unique_ptr<T, D>&& object, int64_t taskTime, Priority priority = Priority::LOW)
     {
         return SendTimingEvent(InnerEvent::Get(innerEventId, object), taskTime, priority);
     }
@@ -793,7 +791,7 @@ public:
      * @param priority Priority of the event queue for this event.
      * @return Returns true if task has been sent successfully.
      */
-    inline bool PostTimingTask(const Callback &callback, int64_t taskTime, const std::string &name = std::string(),
+    inline bool PostTimingTask(const Callback& callback, int64_t taskTime, const std::string& name = std::string(),
         Priority priority = Priority::LOW, Caller caller = {})
     {
         return SendTimingEvent(InnerEvent::Get(callback, name.empty() ? caller.ToString() : name), taskTime, priority);
@@ -807,8 +805,8 @@ public:
      * @param priority Priority of the event queue for this event.
      * @return Returns true if task has been sent successfully.
      */
-    inline bool PostTimingTask(const Callback &callback, int64_t taskTime, Priority priority = Priority::LOW,
-                               Caller caller = {})
+    inline bool PostTimingTask(
+        const Callback& callback, int64_t taskTime, Priority priority = Priority::LOW, Caller caller = {})
     {
         return PostTimingTask(callback, taskTime, caller.ToString(), priority);
     }
@@ -838,7 +836,7 @@ public:
      *
      * @param name Name of the task.
      */
-    void RemoveTask(const std::string &name);
+    void RemoveTask(const std::string& name);
 
     /**
      * Add file descriptor listener for a file descriptor.
@@ -849,7 +847,7 @@ public:
      * @return Return 'ERR_OK' on success.
      */
     ErrCode AddFileDescriptorListener(
-        int32_t fileDescriptor, uint32_t events, const std::shared_ptr<FileDescriptorListener> &listener);
+        int32_t fileDescriptor, uint32_t events, const std::shared_ptr<FileDescriptorListener>& listener);
 
     /**
      * Remove all file descriptor listeners.
@@ -868,14 +866,14 @@ public:
      *
      * @param runner The 'EventRunner'.
      */
-    void SetEventRunner(const std::shared_ptr<EventRunner> &runner);
+    void SetEventRunner(const std::shared_ptr<EventRunner>& runner);
 
     /**
      * Get the 'EventRunner' of the 'EventHandler'.
      *
      * @return Return the 'EventRunner'.
      */
-    inline const std::shared_ptr<EventRunner> &GetEventRunner() const
+    inline const std::shared_ptr<EventRunner>& GetEventRunner() const
     {
         return eventRunner_;
     }
@@ -885,7 +883,7 @@ public:
      *
      * @param event The event should be distributed.
      */
-    void DistributeEvent(const InnerEvent::Pointer &event);
+    void DistributeEvent(const InnerEvent::Pointer& event);
 
     /**
      * Distribute time out action.
@@ -893,7 +891,7 @@ public:
      * @param event The event should be distribute.
      * @param nowStart Dotting before distribution.
      */
-    void DistributeTimeAction(const InnerEvent::Pointer &event, InnerEvent::TimePoint nowStart);
+    void DistributeTimeAction(const InnerEvent::Pointer& event, InnerEvent::TimePoint nowStart);
 
     /**
      * Delivery time out action.
@@ -901,7 +899,7 @@ public:
      * @param event The event should be distribute.
      * @param nowStart Dotting before distribution.
      */
-    void DeliveryTimeAction(const InnerEvent::Pointer &event, InnerEvent::TimePoint nowStart);
+    void DeliveryTimeAction(const InnerEvent::Pointer& event, InnerEvent::TimePoint nowStart);
 
     /**
      * Print out the internal information about an object in the specified format,
@@ -909,7 +907,7 @@ public:
      *
      * @param dumpr The Dumper object you have implemented to process the output internal information.
      */
-    void Dump(Dumper &dumper);
+    void Dump(Dumper& dumper);
 
     /**
      * Check whether an event with the given ID can be found among the events that have been sent but not processed.
@@ -933,7 +931,7 @@ public:
      * @param event InnerEvent whose name is to be obtained.
      * @return Returns the task name if the given event contains a specific task; returns the event ID otherwise.
      */
-    std::string GetEventName(const InnerEvent::Pointer &event);
+    std::string GetEventName(const InnerEvent::Pointer& event);
 
     /**
      * Checks whether the current event handler is idle
@@ -947,7 +945,7 @@ protected:
      *
      * @param event The event should be processed.
      */
-    virtual void ProcessEvent(const InnerEvent::Pointer &event);
+    virtual void ProcessEvent(const InnerEvent::Pointer& event);
 
 private:
     std::shared_ptr<EventRunner> eventRunner_;
@@ -956,8 +954,8 @@ private:
 
     static thread_local std::weak_ptr<EventHandler> currentEventHandler;
 };
-}  // namespace AppExecFwk
+} // namespace AppExecFwk
 namespace EventHandling = AppExecFwk;
-}  // namespace OHOS
+} // namespace OHOS
 
-#endif  // #ifndef BASE_EVENTHANDLER_INTERFACES_INNER_API_EVENT_HANDLER_H
+#endif // #ifndef BASE_EVENTHANDLER_INTERFACES_INNER_API_EVENT_HANDLER_H

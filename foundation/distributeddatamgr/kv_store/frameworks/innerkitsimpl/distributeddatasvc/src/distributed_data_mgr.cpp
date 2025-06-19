@@ -19,8 +19,8 @@
 namespace OHOS::DistributedKv {
 DistributedDataMgr::DistributedDataMgr() = default;
 DistributedDataMgr::~DistributedDataMgr() = default;
-int32_t DistributedKv::DistributedDataMgr::ClearAppStorage(const std::string &bundleName, int32_t userId,
-    int32_t appIndex, int32_t tokenId)
+int32_t DistributedKv::DistributedDataMgr::ClearAppStorage(
+    const std::string& bundleName, int32_t userId, int32_t appIndex, int32_t tokenId)
 {
     return KvStoreDataServiceMgr::ClearAppStorage(bundleName, userId, appIndex, tokenId);
 }

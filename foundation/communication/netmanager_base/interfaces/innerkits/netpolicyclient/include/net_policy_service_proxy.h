@@ -26,39 +26,39 @@ namespace OHOS {
 namespace NetManagerStandard {
 class NetPolicyServiceProxy : public IRemoteProxy<INetPolicyService> {
 public:
-    explicit NetPolicyServiceProxy(const sptr<IRemoteObject> &impl);
+    explicit NetPolicyServiceProxy(const sptr<IRemoteObject>& impl);
     virtual ~NetPolicyServiceProxy();
     int32_t SetPolicyByUid(uint32_t uid, uint32_t policy) override;
-    int32_t GetPolicyByUid(uint32_t uid, uint32_t &policy) override;
-    int32_t GetUidsByPolicy(uint32_t policy, std::vector<uint32_t> &uids) override;
-    int32_t IsUidNetAllowed(uint32_t uid, bool metered, bool &isAllowed) override;
-    int32_t IsUidNetAllowed(uint32_t uid, const std::string &ifaceName, bool &isAllowed) override;
-    int32_t RegisterNetPolicyCallback(const sptr<INetPolicyCallback> &callback) override;
-    int32_t UnregisterNetPolicyCallback(const sptr<INetPolicyCallback> &callback) override;
-    int32_t SetNetQuotaPolicies(const std::vector<NetQuotaPolicy> &quotaPolicies) override;
-    int32_t GetNetQuotaPolicies(std::vector<NetQuotaPolicy> &quotaPolicies) override;
-    int32_t ResetPolicies(const std::string &simId) override;
+    int32_t GetPolicyByUid(uint32_t uid, uint32_t& policy) override;
+    int32_t GetUidsByPolicy(uint32_t policy, std::vector<uint32_t>& uids) override;
+    int32_t IsUidNetAllowed(uint32_t uid, bool metered, bool& isAllowed) override;
+    int32_t IsUidNetAllowed(uint32_t uid, const std::string& ifaceName, bool& isAllowed) override;
+    int32_t RegisterNetPolicyCallback(const sptr<INetPolicyCallback>& callback) override;
+    int32_t UnregisterNetPolicyCallback(const sptr<INetPolicyCallback>& callback) override;
+    int32_t SetNetQuotaPolicies(const std::vector<NetQuotaPolicy>& quotaPolicies) override;
+    int32_t GetNetQuotaPolicies(std::vector<NetQuotaPolicy>& quotaPolicies) override;
+    int32_t ResetPolicies(const std::string& simId) override;
     int32_t SetBackgroundPolicy(bool allowBackground) override;
-    int32_t GetBackgroundPolicy(bool &backgroundPolicy) override;
-    int32_t GetBackgroundPolicyByUid(uint32_t uid, uint32_t &backgroundPolicyOfUid) override;
-    int32_t UpdateRemindPolicy(int32_t netType, const std::string &simId, uint32_t remindType) override;
-    int32_t SetDeviceIdleTrustlist(const std::vector<uint32_t> &uids, bool isAllowed) override;
-    int32_t GetDeviceIdleTrustlist(std::vector<uint32_t> &uids) override;
+    int32_t GetBackgroundPolicy(bool& backgroundPolicy) override;
+    int32_t GetBackgroundPolicyByUid(uint32_t uid, uint32_t& backgroundPolicyOfUid) override;
+    int32_t UpdateRemindPolicy(int32_t netType, const std::string& simId, uint32_t remindType) override;
+    int32_t SetDeviceIdleTrustlist(const std::vector<uint32_t>& uids, bool isAllowed) override;
+    int32_t GetDeviceIdleTrustlist(std::vector<uint32_t>& uids) override;
     int32_t SetDeviceIdlePolicy(bool enable) override;
-    int32_t GetPowerSaveTrustlist(std::vector<uint32_t> &uids) override;
-    int32_t SetPowerSaveTrustlist(const std::vector<uint32_t> &uids, bool isAllowed) override;
+    int32_t GetPowerSaveTrustlist(std::vector<uint32_t>& uids) override;
+    int32_t SetPowerSaveTrustlist(const std::vector<uint32_t>& uids, bool isAllowed) override;
     int32_t SetPowerSavePolicy(bool enable) override;
     int32_t CheckPermission() override;
     int32_t FactoryResetPolicies() override;
     int32_t SetNetworkAccessPolicy(uint32_t uid, NetworkAccessPolicy policy, bool reconfirmFlag) override;
     int32_t GetNetworkAccessPolicy(AccessPolicyParameter parameter, AccessPolicySave& policy) override;
     int32_t NotifyNetAccessPolicyDiag(uint32_t uid) override;
-    int32_t SetNicTrafficAllowed(const std::vector<std::string> &ifaceNames, bool status) override;
+    int32_t SetNicTrafficAllowed(const std::vector<std::string>& ifaceNames, bool status) override;
 
 private:
-    bool WriteInterfaceToken(MessageParcel &data);
-    int32_t SendRequest(sptr<IRemoteObject> &remote, uint32_t code, MessageParcel &data, MessageParcel &reply,
-                        MessageOption &option);
+    bool WriteInterfaceToken(MessageParcel& data);
+    int32_t SendRequest(
+        sptr<IRemoteObject>& remote, uint32_t code, MessageParcel& data, MessageParcel& reply, MessageOption& option);
 
 private:
     static inline BrokerDelegator<NetPolicyServiceProxy> delegator_;

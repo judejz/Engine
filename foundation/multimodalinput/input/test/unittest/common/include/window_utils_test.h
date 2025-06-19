@@ -28,6 +28,7 @@ public:
     virtual ~WindowUtilsTest();
     DISALLOW_COPY_AND_MOVE(WindowUtilsTest);
     static std::shared_ptr<WindowUtilsTest> GetInstance();
+
 public:
     bool DrawTestWindow();
     void ClearTestWindow();
@@ -48,6 +49,7 @@ private:
     };
     void CreateSmoothWindow();
     sptr<Rosen::Window> CreateWindow(const TestWindowInfo& info);
+
 private:
     sptr<Rosen::Window> testWindow_ { nullptr };
     static inline std::shared_ptr<WindowUtilsTest> windowUtils_ { nullptr };

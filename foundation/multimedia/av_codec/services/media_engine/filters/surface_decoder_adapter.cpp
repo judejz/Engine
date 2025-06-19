@@ -23,7 +23,7 @@
 
 namespace {
 constexpr OHOS::HiviewDFX::HiLogLabel LABEL = { LOG_ONLY_PRERELEASE, LOG_DOMAIN_SYSTEM_PLAYER,
-                                                "SurfaceDecoderAdapter" };
+    "SurfaceDecoderAdapter" };
 }
 
 namespace OHOS {
@@ -33,9 +33,8 @@ class SurfaceDecoderAdapterCallback : public MediaAVCodec::MediaCodecCallback {
 public:
     explicit SurfaceDecoderAdapterCallback(std::shared_ptr<SurfaceDecoderAdapter> surfaceDecoderAdapter)
         : surfaceDecoderAdapter_(std::move(surfaceDecoderAdapter))
-    {
-    }
-    
+    {}
+
     void OnError(MediaAVCodec::AVCodecErrorType errorType, int32_t errorCode) override
     {
         if (auto surfaceDecoderAdapter = surfaceDecoderAdapter_.lock()) {
@@ -45,9 +44,7 @@ public:
         }
     }
 
-    void OnOutputFormatChanged(const MediaAVCodec::Format &format) override
-    {
-    }
+    void OnOutputFormatChanged(const MediaAVCodec::Format& format) override {}
 
     void OnInputBufferAvailable(uint32_t index, std::shared_ptr<AVBuffer> buffer) override
     {
@@ -61,7 +58,7 @@ public:
     void OnOutputBufferAvailable(uint32_t index, std::shared_ptr<AVBuffer> buffer) override
     {
         if (auto surfaceDecoderAdapter = surfaceDecoderAdapter_.lock()) {
-            MEDIA_LOG_D("OnOutputBuffer flag   "  PUBLIC_LOG_D32, buffer->flag_);
+            MEDIA_LOG_D("OnOutputBuffer flag   " PUBLIC_LOG_D32, buffer->flag_);
             surfaceDecoderAdapter->OnOutputBufferAvailable(index, buffer);
             if (buffer->flag_ == 1) {
                 MEDIA_LOG_I("lastBuffer PTS: " PUBLIC_LOG_D64, surfaceDecoderAdapter->lastBufferPts_);
@@ -80,8 +77,7 @@ class AVBufferAvailableListener : public OHOS::Media::IConsumerListener {
 public:
     explicit AVBufferAvailableListener(std::shared_ptr<SurfaceDecoderAdapter> surfaceDecoderAdapter)
         : surfaceDecoderAdapter_(std::move(surfaceDecoderAdapter))
-    {
-    }
+    {}
 
     void OnBufferAvailable() override
     {
@@ -91,6 +87,7 @@ public:
             MEDIA_LOG_I("invalid surfaceDecoderAdapter");
         }
     }
+
 private:
     std::weak_ptr<SurfaceDecoderAdapter> surfaceDecoderAdapter_;
 };
@@ -109,7 +106,7 @@ SurfaceDecoderAdapter::~SurfaceDecoderAdapter()
     codecServer_ = nullptr;
 }
 
-Status SurfaceDecoderAdapter::Init(const std::string &mime)
+Status SurfaceDecoderAdapter::Init(const std::string& mime)
 {
     MEDIA_LOG_I("Init mime: " PUBLIC_LOG_S, mime.c_str());
     codecServer_ = MediaAVCodec::VideoDecoderFactory::CreateByMime(mime);
@@ -127,7 +124,7 @@ Status SurfaceDecoderAdapter::Init(const std::string &mime)
     return Status::OK;
 }
 
-Status SurfaceDecoderAdapter::Configure(const Format &format)
+Status SurfaceDecoderAdapter::Configure(const Format& format)
 {
     MEDIA_LOG_I("Configure");
     if (!codecServer_) {
@@ -140,12 +137,11 @@ Status SurfaceDecoderAdapter::Configure(const Format &format)
 sptr<OHOS::Media::AVBufferQueueProducer> SurfaceDecoderAdapter::GetInputBufferQueue()
 {
     MEDIA_LOG_I("GetInputBufferQueue");
-    if (inputBufferQueue_ != nullptr && inputBufferQueue_-> GetQueueSize() > 0) {
+    if (inputBufferQueue_ != nullptr && inputBufferQueue_->GetQueueSize() > 0) {
         MEDIA_LOG_I("InputBufferQueue already create");
         return inputBufferQueueProducer_;
     }
-    inputBufferQueue_ = AVBufferQueue::Create(0,
-        MemoryType::UNKNOWN_MEMORY, "inputBufferQueue", true);
+    inputBufferQueue_ = AVBufferQueue::Create(0, MemoryType::UNKNOWN_MEMORY, "inputBufferQueue", true);
     inputBufferQueueProducer_ = inputBufferQueue_->GetProducer();
     inputBufferQueueConsumer_ = inputBufferQueue_->GetConsumer();
     sptr<IConsumerListener> listener = new AVBufferAvailableListener(shared_from_this());
@@ -154,7 +150,7 @@ sptr<OHOS::Media::AVBufferQueueProducer> SurfaceDecoderAdapter::GetInputBufferQu
 }
 
 Status SurfaceDecoderAdapter::SetDecoderAdapterCallback(
-    const std::shared_ptr<DecoderAdapterCallback> &decoderAdapterCallback)
+    const std::shared_ptr<DecoderAdapterCallback>& decoderAdapterCallback)
 {
     MEDIA_LOG_I("SetDecoderAdapterCallback");
     std::shared_ptr<MediaAVCodec::MediaCodecCallback> surfaceDecoderAdapterCallback =
@@ -275,8 +271,8 @@ Status SurfaceDecoderAdapter::Release()
         return Status::ERROR_UNKNOWN;
     }
 }
-    
-Status SurfaceDecoderAdapter::SetParameter(const Format &format)
+
+Status SurfaceDecoderAdapter::SetParameter(const Format& format)
 {
     MEDIA_LOG_I("SetParameter");
     if (!codecServer_) {
@@ -293,8 +289,9 @@ Status SurfaceDecoderAdapter::SetParameter(const Format &format)
 void SurfaceDecoderAdapter::OnInputBufferAvailable(uint32_t index, std::shared_ptr<AVBuffer> buffer)
 {
     FALSE_RETURN_MSG(buffer != nullptr && buffer->meta_ != nullptr, "meta_ is nullptr.");
-    MEDIA_LOG_D("OnInputBufferAvailable enter. index: %{public}u, bufferid: %{public}" PRIu64", pts: %{public}" PRIu64
-        ", flag: %{public}u", index, buffer->GetUniqueId(), buffer->pts_, buffer->flag_);
+    MEDIA_LOG_D("OnInputBufferAvailable enter. index: %{public}u, bufferid: %{public}" PRIu64 ", pts: %{public}" PRIu64
+                ", flag: %{public}u",
+        index, buffer->GetUniqueId(), buffer->pts_, buffer->flag_);
     buffer->meta_->SetData(Tag::REGULAR_TRACK_ID, index);
     if (inputBufferQueueConsumer_ == nullptr) {
         MEDIA_LOG_E("inputBufferQueueConsumer_ is null");
@@ -303,17 +300,17 @@ void SurfaceDecoderAdapter::OnInputBufferAvailable(uint32_t index, std::shared_p
     if (inputBufferQueueConsumer_->IsBufferInQueue(buffer)) {
         if (inputBufferQueueConsumer_->ReleaseBuffer(buffer) != Status::OK) {
             MEDIA_LOG_E("IsBufferInQueue ReleaseBuffer failed. index: %{public}u, bufferid: %{public}" PRIu64
-                ", pts: %{public}" PRIu64", flag: %{public}u", index, buffer->GetUniqueId(),
-                buffer->pts_, buffer->flag_);
+                        ", pts: %{public}" PRIu64 ", flag: %{public}u",
+                index, buffer->GetUniqueId(), buffer->pts_, buffer->flag_);
         } else {
             MEDIA_LOG_D("IsBufferInQueue ReleaseBuffer success. index: %{public}u, bufferid: %{public}" PRIu64
-                ", pts: %{public}" PRIu64", flag: %{public}u", index, buffer->GetUniqueId(),
-                buffer->pts_, buffer->flag_);
+                        ", pts: %{public}" PRIu64 ", flag: %{public}u",
+                index, buffer->GetUniqueId(), buffer->pts_, buffer->flag_);
         }
     } else {
         uint32_t size = inputBufferQueueConsumer_->GetQueueSize() + 1;
-        MEDIA_LOG_I("AttachBuffer enter. index: %{public}u,  size: %{public}u , bufferid: %{public}" PRIu64,
-            index, size, buffer->GetUniqueId());
+        MEDIA_LOG_I("AttachBuffer enter. index: %{public}u,  size: %{public}u , bufferid: %{public}" PRIu64, index,
+            size, buffer->GetUniqueId());
         inputBufferQueueConsumer_->SetQueueSize(size);
         inputBufferQueueConsumer_->AttachBuffer(buffer, false);
     }
@@ -350,13 +347,13 @@ void SurfaceDecoderAdapter::AcquireAvailableInputBuffer()
     FALSE_RETURN_MSG(filledInputBuffer->meta_->GetData(Tag::REGULAR_TRACK_ID, index), "get index failed.");
     FALSE_RETURN_MSG(codecServer_ != nullptr, "codecServer_ is nullptr.");
     if (codecServer_->QueueInputBuffer(index) != ERR_OK) {
-        MEDIA_LOG_E("QueueInputBuffer failed, index: %{public}u,  bufferid: %{public}" PRIu64
-            ", pts: %{public}" PRIu64", flag: %{public}u", index, filledInputBuffer->GetUniqueId(),
-            filledInputBuffer->pts_, filledInputBuffer->flag_);
+        MEDIA_LOG_E("QueueInputBuffer failed, index: %{public}u,  bufferid: %{public}" PRIu64 ", pts: %{public}" PRIu64
+                    ", flag: %{public}u",
+            index, filledInputBuffer->GetUniqueId(), filledInputBuffer->pts_, filledInputBuffer->flag_);
     } else {
-        MEDIA_LOG_D("QueueInputBuffer success, index: %{public}u,  bufferid: %{public}" PRIu64
-            ", pts: %{public}" PRIu64", flag: %{public}u", index, filledInputBuffer->GetUniqueId(),
-            filledInputBuffer->pts_, filledInputBuffer->flag_);
+        MEDIA_LOG_D("QueueInputBuffer success, index: %{public}u,  bufferid: %{public}" PRIu64 ", pts: %{public}" PRIu64
+                    ", flag: %{public}u",
+            index, filledInputBuffer->GetUniqueId(), filledInputBuffer->pts_, filledInputBuffer->flag_);
     }
 }
 
@@ -374,14 +371,14 @@ void SurfaceDecoderAdapter::ReleaseBuffer()
             dropIndexs = dropIndexs_;
             dropIndexs_.clear();
         }
-        for (auto &index : indexs) {
+        for (auto& index : indexs) {
             codecServer_->ReleaseOutputBuffer(index, true);
         }
-        for (auto &dropIndex : dropIndexs) {
+        for (auto& dropIndex : dropIndexs) {
             codecServer_->ReleaseOutputBuffer(dropIndex, false);
         }
     }
     MEDIA_LOG_I("ReleaseBuffer end");
 }
-} // namespace MEDIA
+} // namespace Media
 } // namespace OHOS

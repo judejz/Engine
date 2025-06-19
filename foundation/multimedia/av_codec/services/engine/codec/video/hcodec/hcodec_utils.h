@@ -26,10 +26,10 @@ inline constexpr double US_TO_S = 1000000.0;
 
 inline uint32_t GetYuv420Size(uint32_t w, uint32_t h)
 {
-    return w * h * 3 / 2;  // 3: nom of ratio, 2: denom of ratio
+    return w * h * 3 / 2; // 3: nom of ratio, 2: denom of ratio
 }
 
-inline bool IsSecureMode(const std::string &name)
+inline bool IsSecureMode(const std::string& name)
 {
     std::string prefix = ".secure";
     if (name.length() <= prefix.length()) {
@@ -38,7 +38,7 @@ inline bool IsSecureMode(const std::string &name)
     return (name.rfind(prefix) == (name.length() - prefix.length()));
 }
 
-template <typename T>
+template<typename T>
 void AppendToVector(std::vector<uint8_t>& vec, const T& param)
 {
     size_t beforeSize = vec.size();
@@ -73,5 +73,5 @@ private:
     size_t mCurrPos = 0;
 };
 
-}
+} // namespace OHOS::MediaAVCodec
 #endif // HCODEC_UTILS_H

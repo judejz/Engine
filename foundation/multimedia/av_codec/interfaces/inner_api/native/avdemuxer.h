@@ -13,7 +13,6 @@
  * limitations under the License.
  */
 
-
 #ifndef MEDIA_AVCODEC_AVDEMUXER_H
 #define MEDIA_AVCODEC_AVDEMUXER_H
 
@@ -58,8 +57,8 @@ public:
      * @return Returns {@link AVCS_ERR_OK} if success; returns an error code otherwise.
      * @since 4.0
      */
-    virtual int32_t ReadSample(uint32_t trackIndex, std::shared_ptr<AVSharedMemory> sample,
-        AVCodecBufferInfo &info, uint32_t &flag) = 0;
+    virtual int32_t ReadSample(
+        uint32_t trackIndex, std::shared_ptr<AVSharedMemory> sample, AVCodecBufferInfo& info, uint32_t& flag) = 0;
 
     /**
      * @brief Retrieve the sample in selected tracks and store it in buffer, and store buffer's info to attr.
@@ -70,10 +69,10 @@ public:
      * @return Returns {@link AVCS_ERR_OK} if success; returns an error code otherwise.
      * @since 4.0
      */
-    virtual int32_t ReadSample(uint32_t trackIndex, std::shared_ptr<AVSharedMemory> sample,
-        AVCodecBufferInfo &info, AVCodecBufferFlag &flag) = 0;
+    virtual int32_t ReadSample(uint32_t trackIndex, std::shared_ptr<AVSharedMemory> sample, AVCodecBufferInfo& info,
+        AVCodecBufferFlag& flag) = 0;
 
-     /**
+    /**
      * @brief Retrieve the sample in selected tracks and store it in buffer, and store buffer's info to attr.
      * @param trackIndex Get the sampleBuffer from this track.
      * @param sample The AVBuffer handle pointer to get buffer data.
@@ -99,12 +98,12 @@ public:
      * @since 4.1
      * @version 4.1
      */
-    virtual int32_t SetCallback(const std::shared_ptr<AVDemuxerCallback> &callback) = 0;
+    virtual int32_t SetCallback(const std::shared_ptr<AVDemuxerCallback>& callback) = 0;
 
-    virtual int32_t GetMediaKeySystemInfo(std::multimap<std::string, std::vector<uint8_t>> &infos) = 0;
+    virtual int32_t GetMediaKeySystemInfo(std::multimap<std::string, std::vector<uint8_t>>& infos) = 0;
     virtual int32_t StartReferenceParser(int64_t startTimeMs) = 0;
-    virtual int32_t GetFrameLayerInfo(std::shared_ptr<AVBuffer> videoSample, FrameLayerInfo &frameLayerInfo) = 0;
-    virtual int32_t GetGopLayerInfo(uint32_t gopId, GopLayerInfo &gopLayerInfo) = 0;
+    virtual int32_t GetFrameLayerInfo(std::shared_ptr<AVBuffer> videoSample, FrameLayerInfo& frameLayerInfo) = 0;
+    virtual int32_t GetGopLayerInfo(uint32_t gopId, GopLayerInfo& gopLayerInfo) = 0;
 
     /**
      * @brief Obtian index by relative pts.
@@ -114,8 +113,8 @@ public:
      * @return Returns {@link AVCS_ERR_OK} if success; returns an error code otherwise.
      * @since 5.0
      */
-    virtual int32_t GetIndexByRelativePresentationTimeUs(const uint32_t trackIndex,
-        const uint64_t relativePresentationTimeUs, uint32_t &index) = 0;
+    virtual int32_t GetIndexByRelativePresentationTimeUs(
+        const uint32_t trackIndex, const uint64_t relativePresentationTimeUs, uint32_t& index) = 0;
 
     /**
      * @brief Obtian relative pts by index.
@@ -125,8 +124,8 @@ public:
      * @return Returns {@link AVCS_ERR_OK} if success; returns an error code otherwise.
      * @since 5.0
      */
-    virtual int32_t GetRelativePresentationTimeUsByIndex(const uint32_t trackIndex,
-        const uint32_t index, uint64_t &relativePresentationTimeUs) = 0;
+    virtual int32_t GetRelativePresentationTimeUsByIndex(
+        const uint32_t trackIndex, const uint32_t index, uint64_t& relativePresentationTimeUs) = 0;
 };
 
 class __attribute__((visibility("default"))) AVDemuxerFactory {

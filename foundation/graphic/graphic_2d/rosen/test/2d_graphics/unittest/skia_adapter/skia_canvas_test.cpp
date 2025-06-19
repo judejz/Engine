@@ -789,7 +789,7 @@ HWTEST_F(SkiaCanvasTest, QuickReject001, TestSize.Level1)
 {
     auto skiaCanvas = std::make_shared<SkiaCanvas>();
     ASSERT_TRUE(skiaCanvas != nullptr);
-    Rect rect{0, 0, 1, 1};
+    Rect rect { 0, 0, 1, 1 };
     ASSERT_TRUE(skiaCanvas->QuickReject(rect));
     auto skiaCanvas2 = std::make_shared<SkiaCanvas>(nullptr);
     ASSERT_TRUE(skiaCanvas2 != nullptr);
@@ -864,9 +864,9 @@ HWTEST_F(SkiaCanvasTest, DrawSymbol001, TestSize.Level1)
     Path path;
     drawingHMSymbolData.path_ = path;
     DrawingRenderGroup group;
-    DrawingGroupInfo info{{1, 1}, {1, 1}};
-    group.groupInfos = {info};
-    drawingHMSymbolData.symbolInfo_.renderGroups = {group};
+    DrawingGroupInfo info { { 1, 1 }, { 1, 1 } };
+    group.groupInfos = { info };
+    drawingHMSymbolData.symbolInfo_.renderGroups = { group };
     Point locate;
     Paint paint;
     paint.SetStyle(Paint::PaintStyle::PAINT_FILL);
@@ -911,20 +911,17 @@ HWTEST_F(SkiaCanvasTest, DrawPatch001, TestSize.Level1)
     float segmentWidthTwo = width / 3.0 * 2.0;
     float segmentHeightOne = height / 3.0;
     float segmentHeightTwo = height / 3.0 * 2.0;
-    Point ctrlPoints[12] = {
-        // top edge control points
-        {0.0f, 0.0f}, {segmentWidthOne, 0.0f}, {segmentWidthTwo, 0.0f}, {width, 0.0f},
+    Point ctrlPoints[12] = { // top edge control points
+        { 0.0f, 0.0f }, { segmentWidthOne, 0.0f }, { segmentWidthTwo, 0.0f }, { width, 0.0f },
         // right edge control points
-        {width, segmentHeightOne}, {width, segmentHeightTwo},
+        { width, segmentHeightOne }, { width, segmentHeightTwo },
         // bottom edge control points
-        {width, height}, {segmentWidthTwo, height}, {segmentWidthOne, height}, {0.0f, height},
+        { width, height }, { segmentWidthTwo, height }, { segmentWidthOne, height }, { 0.0f, height },
         // left edge control points
-        {0.0f, segmentHeightTwo}, {0.0f, segmentHeightOne}
+        { 0.0f, segmentHeightTwo }, { 0.0f, segmentHeightOne }
     };
-    ColorQuad colors[4] = {0xFF000000, 0xFF000000, 0xFF000000, 0xFF000000};
-    Point texCoords[4] = {
-        {0.0f, 0.0f}, {width, 0.0f}, {width, height}, {0.0f, height}
-    };
+    ColorQuad colors[4] = { 0xFF000000, 0xFF000000, 0xFF000000, 0xFF000000 };
+    Point texCoords[4] = { { 0.0f, 0.0f }, { width, 0.0f }, { width, height }, { 0.0f, height } };
     Paint paint;
     paint.SetStyle(Paint::PaintStyle::PAINT_FILL);
     skiaCanvas->DrawPatch(ctrlPoints, colors, texCoords, BlendMode::COLOR_BURN, paint);

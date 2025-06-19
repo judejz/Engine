@@ -31,9 +31,9 @@ namespace Media {
 namespace Pipeline {
 using namespace Plugin;
 namespace {
-constexpr int REPORT_DURATION = 20 * HST_MSECOND; // 20 ms
+constexpr int REPORT_DURATION = 20 * HST_MSECOND;        // 20 ms
 constexpr int WAIT_PREROLLED_TIMEOUT = 80 * HST_MSECOND; // 80ms
-}
+} // namespace
 static AutoRegisterFilter<AudioSinkFilter> g_registerFilterHelper("builtin.player.audiosink");
 
 AudioSinkFilter::AudioSinkFilter(const std::string& name) : MediaSynchronousSink(name)
@@ -74,22 +74,22 @@ ErrorCode AudioSinkFilter::SetParameter(int32_t key, const Plugin::Any& value)
     switch (tag) {
         case Tag::APP_PID:
             FALSE_RETURN_V_MSG_E(Any::IsSameTypeWith<int32_t>(value), ErrorCode::ERROR_INVALID_PARAMETER_TYPE,
-                                 "APP_PID type should be int32_t");
+                "APP_PID type should be int32_t");
             appPid_ = Plugin::AnyCast<int32_t>(value);
             break;
         case Tag::APP_UID:
             FALSE_RETURN_V_MSG_E(Any::IsSameTypeWith<int32_t>(value), ErrorCode::ERROR_INVALID_PARAMETER_TYPE,
-                                 "APP_UID type should be int32_t");
+                "APP_UID type should be int32_t");
             appUid_ = Plugin::AnyCast<int32_t>(value);
             break;
         case Tag::AUDIO_RENDER_INFO:
             FALSE_RETURN_V_MSG_E(Any::IsSameTypeWith<AudioRenderInfo>(value), ErrorCode::ERROR_INVALID_PARAMETER_TYPE,
-                                 "AUDIO_RENDER_INFO type should be AudioRenderInfo");
+                "AUDIO_RENDER_INFO type should be AudioRenderInfo");
             audioRenderInfo_ = Plugin::AnyCast<AudioRenderInfo>(value);
             break;
         case Tag::AUDIO_INTERRUPT_MODE:
             FALSE_RETURN_V_MSG_E(Any::IsSameTypeWith<int32_t>(value), ErrorCode::ERROR_INVALID_PARAMETER_TYPE,
-                                 "AUDIO_INTERRUPT_MODE type should be int32_t");
+                "AUDIO_INTERRUPT_MODE type should be int32_t");
             audioInterruptMode_ = static_cast<AudioInterruptMode>(Plugin::AnyCast<int32_t>(value));
             if (plugin_) {
                 (void)plugin_->SetParameter(Tag::AUDIO_INTERRUPT_MODE, audioInterruptMode_);
@@ -115,11 +115,8 @@ ErrorCode AudioSinkFilter::GetParameter(int32_t key, Plugin::Any& value)
     return TranslatePluginStatus(plugin_->GetParameter(tag, value));
 }
 
-bool AudioSinkFilter::Negotiate(const std::string& inPort,
-                                const std::shared_ptr<const Plugin::Capability>& upstreamCap,
-                                Plugin::Capability& negotiatedCap,
-                                const Plugin::Meta& upstreamParams,
-                                Plugin::Meta& downstreamParams)
+bool AudioSinkFilter::Negotiate(const std::string& inPort, const std::shared_ptr<const Plugin::Capability>& upstreamCap,
+    Plugin::Capability& negotiatedCap, const Plugin::Meta& upstreamParams, Plugin::Meta& downstreamParams)
 {
     MEDIA_LOG_I("audio sink negotiate started");
     FALSE_LOG(const_cast<Plugin::Meta&>(upstreamParams).Get<Tag::MEDIA_SEEKABLE>(seekable_));
@@ -139,17 +136,17 @@ bool AudioSinkFilter::Negotiate(const std::string& inPort,
     }
     negotiatedCap = candidatePlugins[0].second;
     MEDIA_LOG_I("use plugin " PUBLIC_LOG_S " with negotiated " PUBLIC_LOG_S, selectedPluginInfo->name.c_str(),
-                Capability2String(negotiatedCap).c_str());
+        Capability2String(negotiatedCap).c_str());
     auto res = UpdateAndInitPluginByInfo<Plugin::AudioSink>(plugin_, pluginInfo_, selectedPluginInfo,
         [this](const std::string& name) -> std::shared_ptr<Plugin::AudioSink> {
-        auto plugin = Plugin::PluginManager::Instance().CreateAudioSinkPlugin(name);
-        (void)plugin->SetParameter(Tag::APP_PID, appPid_);
-        (void)plugin->SetParameter(Tag::APP_UID, appUid_);
-        (void)plugin->SetParameter(Tag::AUDIO_RENDER_INFO, audioRenderInfo_);
-        (void)plugin->SetParameter(Tag::AUDIO_INTERRUPT_MODE, audioInterruptMode_);
-        (void)plugin->SetCallback(this);
-        return plugin;
-    });
+            auto plugin = Plugin::PluginManager::Instance().CreateAudioSinkPlugin(name);
+            (void)plugin->SetParameter(Tag::APP_PID, appPid_);
+            (void)plugin->SetParameter(Tag::APP_UID, appUid_);
+            (void)plugin->SetParameter(Tag::AUDIO_RENDER_INFO, audioRenderInfo_);
+            (void)plugin->SetParameter(Tag::AUDIO_INTERRUPT_MODE, audioInterruptMode_);
+            (void)plugin->SetCallback(this);
+            return plugin;
+        });
     NOK_LOG(plugin_->SetParameter(Tag::MEDIA_SEEKABLE, seekable_));
     Plugin::ValueType pluginValue;
     if (plugin_->GetParameter(Tag::AUDIO_OUTPUT_CHANNELS, pluginValue) == Plugin::Status::OK) {
@@ -167,7 +164,7 @@ bool AudioSinkFilter::Negotiate(const std::string& inPort,
 }
 
 bool AudioSinkFilter::Configure(const std::string& inPort, const std::shared_ptr<const Plugin::Meta>& upstreamMeta,
-                                Plugin::Meta& upstreamParams, Plugin::Meta& downstreamParams)
+    Plugin::Meta& upstreamParams, Plugin::Meta& downstreamParams)
 {
     PROFILE_BEGIN("Audio sink configure begin");
     MEDIA_LOG_I("receive upstream meta " PUBLIC_LOG_S, Meta2String(*upstreamMeta).c_str());
@@ -179,12 +176,12 @@ bool AudioSinkFilter::Configure(const std::string& inPort, const std::shared_ptr
     auto err = ConfigureToPreparePlugin(upstreamMeta);
     if (err != ErrorCode::SUCCESS) {
         MEDIA_LOG_E("sink configure error");
-        FilterBase::OnEvent({name_, EventType::EVENT_ERROR, err});
+        FilterBase::OnEvent({ name_, EventType::EVENT_ERROR, err });
         return false;
     }
     UpdateMediaTimeRange(*upstreamMeta);
     state_ = FilterState::READY;
-    FilterBase::OnEvent({name_, EventType::EVENT_READY});
+    FilterBase::OnEvent({ name_, EventType::EVENT_READY });
     MEDIA_LOG_I("audio sink send EVENT_READY");
     PROFILE_END("Audio sink configure end");
     return true;
@@ -208,21 +205,20 @@ ErrorCode AudioSinkFilter::PushData(const std::string& inPort, const AVBufferPtr
         pushThreadIsBlocking = true;
         MEDIA_LOG_I("audio sink push data wait.");
         OSAL::ScopedLock lock(mutex_);
-        startWorkingCondition_.Wait(lock, [this] {
-            return state_ == FilterState::RUNNING || state_ == FilterState::INITIALIZED || isFlushing;
-        });
+        startWorkingCondition_.Wait(lock,
+            [this] { return state_ == FilterState::RUNNING || state_ == FilterState::INITIALIZED || isFlushing; });
         pushThreadIsBlocking = false;
     }
     if (isFlushing || state_.load() == FilterState::INITIALIZED) {
-        MEDIA_LOG_I("PushData return due to: isFlushing = " PUBLIC_LOG_D32 ", state = " PUBLIC_LOG_D32,
-                    isFlushing, static_cast<int>(state_.load()));
+        MEDIA_LOG_I("PushData return due to: isFlushing = " PUBLIC_LOG_D32 ", state = " PUBLIC_LOG_D32, isFlushing,
+            static_cast<int>(state_.load()));
         return ErrorCode::SUCCESS;
     }
     DUMP_BUFFER2LOG("AudioSink Write", buffer, offset);
     FAIL_RETURN_MSG(WriteToPluginRefTimeSync(buffer), "audio sink write failed");
     if ((buffer->flag & BUFFER_FLAG_EOS) != 0) {
         plugin_->Drain();
-        Event event{
+        Event event {
             .srcFilter = name_,
             .type = EventType::EVENT_COMPLETE,
         };
@@ -335,7 +331,7 @@ ErrorCode AudioSinkFilter::SetVolume(float volume)
     return SetVolumeToPlugin();
 }
 
-ErrorCode AudioSinkFilter::DoSyncWrite(const AVBufferPtr &buffer)
+ErrorCode AudioSinkFilter::DoSyncWrite(const AVBufferPtr& buffer)
 {
     bool render = true;
     if ((buffer->flag & BUFFER_FLAG_EOS) == 0) { // only need to update when not eos
@@ -378,7 +374,7 @@ void AudioSinkFilter::ResetSyncInfo()
 
 void AudioSinkFilter::OnEvent(const Plugin::PluginEvent& event)
 {
-    FilterBase::OnEvent(Event{name_, EventType::EVENT_PLUGIN_EVENT, event});
+    FilterBase::OnEvent(Event { name_, EventType::EVENT_PLUGIN_EVENT, event });
 }
 } // namespace Pipeline
 } // namespace Media

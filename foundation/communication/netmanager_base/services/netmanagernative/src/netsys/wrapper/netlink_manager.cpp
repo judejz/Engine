@@ -39,18 +39,17 @@ struct DistributorParam {
     bool flag;
 };
 
-const std::map<int32_t, DistributorParam> distributorParamList_ = {
-    {NETLINK_KOBJECT_UEVENT, {UEVENT_GROUP, NETLINK_FORMAT_ASCII, false}},
-    {NETLINK_ROUTE,
-     {RTMGRP_LINK | RTMGRP_IPV4_IFADDR | RTMGRP_IPV6_IFADDR | RTMGRP_IPV4_ROUTE | RTMGRP_IPV6_ROUTE |
-          (1 << (RTNLGRP_ND_USEROPT - 1)),
-      NETLINK_FORMAT_BINARY, false}},
-    {NETLINK_NFLOG, {NFLOG_QUOTA_GROUP, NETLINK_FORMAT_BINARY, false}},
-    {NETLINK_NETFILTER, {0, NETLINK_FORMAT_BINARY_UNICAST, true}}};
+const std::map<int32_t, DistributorParam> distributorParamList_ = { { NETLINK_KOBJECT_UEVENT,
+                                                                        { UEVENT_GROUP, NETLINK_FORMAT_ASCII, false } },
+    { NETLINK_ROUTE, { RTMGRP_LINK | RTMGRP_IPV4_IFADDR | RTMGRP_IPV6_IFADDR | RTMGRP_IPV4_ROUTE | RTMGRP_IPV6_ROUTE |
+                             (1 << (RTNLGRP_ND_USEROPT - 1)),
+                         NETLINK_FORMAT_BINARY, false } },
+    { NETLINK_NFLOG, { NFLOG_QUOTA_GROUP, NETLINK_FORMAT_BINARY, false } },
+    { NETLINK_NETFILTER, { 0, NETLINK_FORMAT_BINARY_UNICAST, true } } };
 
 std::map<int32_t, std::unique_ptr<WrapperDistributor>> distributorMap_;
 
-bool CreateNetlinkDistributor(int32_t netlinkType, const DistributorParam &param, std::mutex& externMutex)
+bool CreateNetlinkDistributor(int32_t netlinkType, const DistributorParam& param, std::mutex& externMutex)
 {
     sockaddr_nl sockAddr;
     int32_t size = BUFFER_SIZE;
@@ -63,28 +62,28 @@ bool CreateNetlinkDistributor(int32_t netlinkType, const DistributorParam &param
 
     if ((socketFd = socket(PF_NETLINK, SOCK_DGRAM | SOCK_CLOEXEC, netlinkType)) < 0) {
         NETNATIVE_LOGE("Creat socket for family failed NetLinkType is %{public}d: %{public}s = %{public}d", netlinkType,
-                       strerror(errno), errno);
+            strerror(errno), errno);
         return false;
     }
 
     if (setsockopt(socketFd, SOL_SOCKET, SO_RCVBUFFORCE, &size, sizeof(size)) < 0 &&
         setsockopt(socketFd, SOL_SOCKET, SO_RCVBUF, &size, sizeof(size)) < 0) {
-        NETNATIVE_LOGE("Set buffer for revieve msg failed the error is : %{public}d, EMSG: %{public}s", errno,
-                       strerror(errno));
+        NETNATIVE_LOGE(
+            "Set buffer for revieve msg failed the error is : %{public}d, EMSG: %{public}s", errno, strerror(errno));
         close(socketFd);
         return false;
     }
 
     if (setsockopt(socketFd, SOL_SOCKET, SO_PASSCRED, &on, sizeof(on)) < 0) {
-        NETNATIVE_LOGE("Uevent socket SO_PASSCRED set failed dump for this: %{public}d, EMSG: %{public}s", errno,
-                       strerror(errno));
+        NETNATIVE_LOGE(
+            "Uevent socket SO_PASSCRED set failed dump for this: %{public}d, EMSG: %{public}s", errno, strerror(errno));
         close(socketFd);
         return false;
     }
 
-    if (bind(socketFd, reinterpret_cast<sockaddr *>(&sockAddr), sizeof(sockAddr)) < 0) {
-        NETNATIVE_LOGE("Bind netlink socket failed dumps is this : %{public}d, EMSG: %{public}s", errno,
-                       strerror(errno));
+    if (bind(socketFd, reinterpret_cast<sockaddr*>(&sockAddr), sizeof(sockAddr)) < 0) {
+        NETNATIVE_LOGE(
+            "Bind netlink socket failed dumps is this : %{public}d, EMSG: %{public}s", errno, strerror(errno));
         close(socketFd);
         return false;
     }
@@ -96,7 +95,7 @@ bool CreateNetlinkDistributor(int32_t netlinkType, const DistributorParam &param
 
 NetlinkManager::NetlinkManager()
 {
-    for (const auto &it : distributorParamList_) {
+    for (const auto& it : distributorParamList_) {
         CreateNetlinkDistributor(it.first, it.second, linkCallbackMutex_);
     }
     if (callbacks_ == nullptr) {
@@ -114,7 +113,7 @@ NetlinkManager::~NetlinkManager()
 
 int32_t NetlinkManager::StartListener()
 {
-    for (auto &it : distributorMap_) {
+    for (auto& it : distributorMap_) {
         if (it.second == nullptr) {
             continue;
         }
@@ -129,7 +128,7 @@ int32_t NetlinkManager::StartListener()
 
 int32_t NetlinkManager::StopListener()
 {
-    for (auto &it : distributorMap_) {
+    for (auto& it : distributorMap_) {
         if (it.second == nullptr) {
             continue;
         }
@@ -148,7 +147,7 @@ int32_t NetlinkManager::RegisterNetlinkCallback(sptr<NetsysNative::INotifyCallba
         NETNATIVE_LOGE("callback is nullptr");
         return NetlinkResult::ERR_NULL_PTR;
     }
-    for (const auto &cb : *callbacks_) {
+    for (const auto& cb : *callbacks_) {
         if (cb == callback) {
             NETNATIVE_LOGI("callback is already registered");
             return NetlinkResult::OK;

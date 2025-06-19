@@ -30,30 +30,30 @@ namespace Rosen {
 namespace TextEngine {
 class Measurer {
 public:
-    static std::unique_ptr<Measurer> Create(const std::vector<uint16_t> &text, const FontCollection &fontCollection);
+    static std::unique_ptr<Measurer> Create(const std::vector<uint16_t>& text, const FontCollection& fontCollection);
 
-    Measurer(const std::vector<uint16_t> &text, const FontCollection &fontCollection);
+    Measurer(const std::vector<uint16_t>& text, const FontCollection& fontCollection);
     virtual ~Measurer() = default;
-    void SetFontStyle(const FontStyles &style);
-    void SetLocale(const std::string &locale);
+    void SetFontStyle(const FontStyles& style);
+    void SetLocale(const std::string& locale);
     void SetRTL(bool rtl);
     void SetSize(double size);
     void SetRange(size_t start, size_t end);
-    void SetFontFeatures(const FontFeatures &features);
+    void SetFontFeatures(const FontFeatures& features);
     void SetSpacing(double letterSpacing, double wordSpacing);
-    virtual const std::vector<Boundary> &GetWordBoundary() const = 0;
-    virtual int Measure(CharGroups &cgs) = 0;
+    virtual const std::vector<Boundary>& GetWordBoundary() const = 0;
+    virtual int Measure(CharGroups& cgs) = 0;
 
 protected:
-    const std::vector<uint16_t> &text_;
-    const FontCollection &fontCollection_;
+    const std::vector<uint16_t>& text_;
+    const FontCollection& fontCollection_;
     FontStyles style_;
     std::string locale_ = "";
     bool rtl_ = false;
     double size_ = 16.0; // default text_style fontSize_
     size_t startIndex_ = 0;
     size_t endIndex_ = 0;
-    const FontFeatures *fontFeatures_ = nullptr;
+    const FontFeatures* fontFeatures_ = nullptr;
     double letterSpacing_ = 0.0;
     double wordSpacing_ = 0.0;
 };

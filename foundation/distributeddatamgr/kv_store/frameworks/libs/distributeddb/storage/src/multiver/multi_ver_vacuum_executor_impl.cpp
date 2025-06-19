@@ -21,15 +21,14 @@
 
 namespace DistributedDB {
 namespace {
-    const uint64_t DEL_FLAG = 0x02; // Del type record flag in OperFlag
-    const uint64_t CLEAR_FLAG = 0x03; // Clear type record flag in OperFlag
-    const uint64_t MASK_FLAG = 0x07; // mask.
-}
+const uint64_t DEL_FLAG = 0x02;   // Del type record flag in OperFlag
+const uint64_t CLEAR_FLAG = 0x03; // Clear type record flag in OperFlag
+const uint64_t MASK_FLAG = 0x07;  // mask.
+} // namespace
 
-MultiVerVacuumExecutorImpl::MultiVerVacuumExecutorImpl(MultiVerNaturalStore *multiKvDB)
+MultiVerVacuumExecutorImpl::MultiVerVacuumExecutorImpl(MultiVerNaturalStore* multiKvDB)
     : multiKvDB_(multiKvDB), writeHandle_(nullptr)
-{
-}
+{}
 
 MultiVerVacuumExecutorImpl::~MultiVerVacuumExecutorImpl()
 {
@@ -40,8 +39,8 @@ MultiVerVacuumExecutorImpl::~MultiVerVacuumExecutorImpl()
 }
 
 // Call this always beyond transaction
-int MultiVerVacuumExecutorImpl::GetVacuumAbleCommits(std::list<MultiVerCommitInfo> &leftBranchCommits,
-    std::list<MultiVerCommitInfo> &rightBranchCommits) const
+int MultiVerVacuumExecutorImpl::GetVacuumAbleCommits(
+    std::list<MultiVerCommitInfo>& leftBranchCommits, std::list<MultiVerCommitInfo>& rightBranchCommits) const
 {
     if (multiKvDB_ == nullptr) {
         return -E_INVALID_DB;
@@ -55,7 +54,7 @@ int MultiVerVacuumExecutorImpl::GetVacuumAbleCommits(std::list<MultiVerCommitInf
     uint64_t maxVersionOfVacuumAbleLeftCommit = multiKvDB_->GetMaxTrimmableVersion();
 
     int errCode = E_OK;
-    MultiVerStorageExecutor *readHandle = multiKvDB_->GetHandle(false, errCode, true);
+    MultiVerStorageExecutor* readHandle = multiKvDB_->GetHandle(false, errCode, true);
     if (errCode != E_OK || readHandle == nullptr) {
         LOGE("[VacuumExec][GetCommit] GetHandle fail, errCode=%d", errCode);
         return errCode;
@@ -70,14 +69,14 @@ int MultiVerVacuumExecutorImpl::GetVacuumAbleCommits(std::list<MultiVerCommitInf
     }
 
     // As discussed and agreed, the commit in commitsInTree had already be sorted in descending order by version
-    for (auto &eachCommit : commitsInTree) {
+    for (auto& eachCommit : commitsInTree) {
         if (eachCommit.isLocal) {
             if (eachCommit.version > maxVersionOfVacuumAbleLeftCommit) {
                 continue;
             }
-            leftBranchCommits.emplace_back(MultiVerCommitInfo{eachCommit.version, eachCommit.commitId});
+            leftBranchCommits.emplace_back(MultiVerCommitInfo { eachCommit.version, eachCommit.commitId });
         } else {
-            rightBranchCommits.emplace_back(MultiVerCommitInfo{eachCommit.version, eachCommit.commitId});
+            rightBranchCommits.emplace_back(MultiVerCommitInfo { eachCommit.version, eachCommit.commitId });
         }
     }
 
@@ -86,13 +85,13 @@ int MultiVerVacuumExecutorImpl::GetVacuumAbleCommits(std::list<MultiVerCommitInf
 }
 
 // Call this within or beyond transaction
-int MultiVerVacuumExecutorImpl::GetVacuumNeedRecordsByVersion(uint64_t version,
-    std::list<MultiVerRecordInfo> &vacuumNeedRecords)
+int MultiVerVacuumExecutorImpl::GetVacuumNeedRecordsByVersion(
+    uint64_t version, std::list<MultiVerRecordInfo>& vacuumNeedRecords)
 {
     if (multiKvDB_ == nullptr) {
         return -E_INVALID_DB;
     }
-    MultiVerStorageExecutor *handle = GetCorrectHandleForUse();
+    MultiVerStorageExecutor* handle = GetCorrectHandleForUse();
     if (handle == nullptr) {
         return -E_NO_RESOURCE_FOR_USE;
     }
@@ -105,9 +104,9 @@ int MultiVerVacuumExecutorImpl::GetVacuumNeedRecordsByVersion(uint64_t version,
         return errCode;
     }
 
-    for (auto &eachRecord : recordsInCommit) {
-        vacuumNeedRecords.emplace_back(MultiVerRecordInfo{GetRecordType(eachRecord), eachRecord.version,
-            eachRecord.key});
+    for (auto& eachRecord : recordsInCommit) {
+        vacuumNeedRecords.emplace_back(
+            MultiVerRecordInfo { GetRecordType(eachRecord), eachRecord.version, eachRecord.key });
     }
 
     ReleaseHandleIfNeed(handle);
@@ -115,13 +114,13 @@ int MultiVerVacuumExecutorImpl::GetVacuumNeedRecordsByVersion(uint64_t version,
 }
 
 // Call this within or beyond transaction
-int MultiVerVacuumExecutorImpl::GetShadowRecordsOfClearTypeRecord(uint64_t version,
-    const std::vector<uint8_t> &hashKey, std::list<MultiVerRecordInfo> &shadowRecords)
+int MultiVerVacuumExecutorImpl::GetShadowRecordsOfClearTypeRecord(
+    uint64_t version, const std::vector<uint8_t>& hashKey, std::list<MultiVerRecordInfo>& shadowRecords)
 {
     if (multiKvDB_ == nullptr) {
         return -E_INVALID_DB;
     }
-    MultiVerStorageExecutor *handle = GetCorrectHandleForUse();
+    MultiVerStorageExecutor* handle = GetCorrectHandleForUse();
     if (handle == nullptr) {
         return -E_NO_RESOURCE_FOR_USE;
     }
@@ -134,8 +133,9 @@ int MultiVerVacuumExecutorImpl::GetShadowRecordsOfClearTypeRecord(uint64_t versi
         return errCode;
     }
 
-    for (auto &eachRecord : clearShadowRecords) {
-        shadowRecords.emplace_back(MultiVerRecordInfo{GetRecordType(eachRecord), eachRecord.version, eachRecord.key});
+    for (auto& eachRecord : clearShadowRecords) {
+        shadowRecords.emplace_back(
+            MultiVerRecordInfo { GetRecordType(eachRecord), eachRecord.version, eachRecord.key });
     }
 
     ReleaseHandleIfNeed(handle);
@@ -143,13 +143,13 @@ int MultiVerVacuumExecutorImpl::GetShadowRecordsOfClearTypeRecord(uint64_t versi
 }
 
 // Call this within or beyond transaction
-int MultiVerVacuumExecutorImpl::GetShadowRecordsOfNonClearTypeRecord(uint64_t version,
-    const std::vector<uint8_t> &hashKey, std::list<MultiVerRecordInfo> &shadowRecords)
+int MultiVerVacuumExecutorImpl::GetShadowRecordsOfNonClearTypeRecord(
+    uint64_t version, const std::vector<uint8_t>& hashKey, std::list<MultiVerRecordInfo>& shadowRecords)
 {
     if (multiKvDB_ == nullptr) {
         return -E_INVALID_DB;
     }
-    MultiVerStorageExecutor *handle = GetCorrectHandleForUse();
+    MultiVerStorageExecutor* handle = GetCorrectHandleForUse();
     if (handle == nullptr) {
         return -E_NO_RESOURCE_FOR_USE;
     }
@@ -162,8 +162,9 @@ int MultiVerVacuumExecutorImpl::GetShadowRecordsOfNonClearTypeRecord(uint64_t ve
         return errCode;
     }
 
-    for (auto &eachRecord : nonClearShadowRecords) {
-        shadowRecords.emplace_back(MultiVerRecordInfo{GetRecordType(eachRecord), eachRecord.version, eachRecord.key});
+    for (auto& eachRecord : nonClearShadowRecords) {
+        shadowRecords.emplace_back(
+            MultiVerRecordInfo { GetRecordType(eachRecord), eachRecord.version, eachRecord.key });
     }
 
     ReleaseHandleIfNeed(handle);
@@ -240,7 +241,7 @@ int MultiVerVacuumExecutorImpl::RollBackTransactionForVacuum()
 }
 
 // Call this always within transaction
-int MultiVerVacuumExecutorImpl::DeleteRecordTotally(uint64_t version, const std::vector<uint8_t> &hashKey)
+int MultiVerVacuumExecutorImpl::DeleteRecordTotally(uint64_t version, const std::vector<uint8_t>& hashKey)
 {
     if (multiKvDB_ == nullptr) {
         return -E_INVALID_DB;
@@ -258,7 +259,7 @@ int MultiVerVacuumExecutorImpl::DeleteRecordTotally(uint64_t version, const std:
 }
 
 // Call this always within transaction
-int MultiVerVacuumExecutorImpl::MarkRecordAsVacuumDone(uint64_t version, const std::vector<uint8_t> &hashKey)
+int MultiVerVacuumExecutorImpl::MarkRecordAsVacuumDone(uint64_t version, const std::vector<uint8_t>& hashKey)
 {
     if (multiKvDB_ == nullptr) {
         return -E_INVALID_DB;
@@ -276,7 +277,7 @@ int MultiVerVacuumExecutorImpl::MarkRecordAsVacuumDone(uint64_t version, const s
 }
 
 // Call this always within transaction
-int MultiVerVacuumExecutorImpl::MarkCommitAsVacuumDone(const std::vector<uint8_t> &commitId)
+int MultiVerVacuumExecutorImpl::MarkCommitAsVacuumDone(const std::vector<uint8_t>& commitId)
 {
     if (multiKvDB_ == nullptr) {
         return -E_INVALID_DB;
@@ -293,13 +294,13 @@ int MultiVerVacuumExecutorImpl::MarkCommitAsVacuumDone(const std::vector<uint8_t
     return errCode;
 }
 
-MultiVerStorageExecutor *MultiVerVacuumExecutorImpl::GetCorrectHandleForUse() const
+MultiVerStorageExecutor* MultiVerVacuumExecutorImpl::GetCorrectHandleForUse() const
 {
     if (writeHandle_ != nullptr) {
         return writeHandle_;
     }
     int errCode = E_OK;
-    MultiVerStorageExecutor *handle = multiKvDB_->GetHandle(false, errCode, true);
+    MultiVerStorageExecutor* handle = multiKvDB_->GetHandle(false, errCode, true);
     if (errCode != E_OK || handle == nullptr) {
         LOGE("[VacuumExec][GetHandle] GetHandle fail, errCode=%d", errCode);
         return nullptr;
@@ -307,14 +308,14 @@ MultiVerStorageExecutor *MultiVerVacuumExecutorImpl::GetCorrectHandleForUse() co
     return handle;
 }
 
-void MultiVerVacuumExecutorImpl::ReleaseHandleIfNeed(MultiVerStorageExecutor *inHandle)
+void MultiVerVacuumExecutorImpl::ReleaseHandleIfNeed(MultiVerStorageExecutor* inHandle)
 {
     if (inHandle != writeHandle_) {
         multiKvDB_->ReleaseHandle(inHandle, true);
     }
 }
 
-RecordType MultiVerVacuumExecutorImpl::GetRecordType(const MultiVerTrimedVersionData &inRecord) const
+RecordType MultiVerVacuumExecutorImpl::GetRecordType(const MultiVerTrimedVersionData& inRecord) const
 {
     if ((inRecord.operFlag & MASK_FLAG) == CLEAR_FLAG) {
         return RecordType::CLEAR;

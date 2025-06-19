@@ -39,7 +39,7 @@ public:
      * @param enabled the spatialization enabled state.
      * @since 11
      */
-    virtual void OnSpatializationEnabledChange(const bool &enabled) = 0;
+    virtual void OnSpatializationEnabledChange(const bool& enabled) = 0;
 
     /**
      * @brief AudioSpatializationEnabledChangeCallback will be executed when spatialization enabled state changes
@@ -48,8 +48,8 @@ public:
      * @param enabled the spatialization enabled state.
      * @since 12
      */
-    virtual void OnSpatializationEnabledChangeForAnyDevice(const sptr<AudioDeviceDescriptor> &deviceDescriptor,
-        const bool &enabled) = 0;
+    virtual void OnSpatializationEnabledChangeForAnyDevice(
+        const sptr<AudioDeviceDescriptor>& deviceDescriptor, const bool& enabled) = 0;
 };
 
 class AudioHeadTrackingEnabledChangeCallback {
@@ -61,7 +61,7 @@ public:
      * @param enabled the head tracking enabled state.
      * @since 11
      */
-    virtual void OnHeadTrackingEnabledChange(const bool &enabled) = 0;
+    virtual void OnHeadTrackingEnabledChange(const bool& enabled) = 0;
 
     /**
      * @brief AudioHeadTrackingEnabledChangeCallback will be executed when head tracking enabled state changes
@@ -70,8 +70,8 @@ public:
      * @param enabled the head tracking enabled state.
      * @since 12
      */
-    virtual void OnHeadTrackingEnabledChangeForAnyDevice(const sptr<AudioDeviceDescriptor> &deviceDescriptor,
-        const bool &enabled) = 0;
+    virtual void OnHeadTrackingEnabledChangeForAnyDevice(
+        const sptr<AudioDeviceDescriptor>& deviceDescriptor, const bool& enabled) = 0;
 };
 
 class AudioSpatializationStateChangeCallback {
@@ -83,7 +83,7 @@ public:
      * @param enabled the spatialization state.
      * @since 11
      */
-    virtual void OnSpatializationStateChange(const AudioSpatializationState &spatializationState) = 0;
+    virtual void OnSpatializationStateChange(const AudioSpatializationState& spatializationState) = 0;
 };
 
 class HeadTrackingDataRequestedChangeCallback {
@@ -106,7 +106,7 @@ public:
 
 class AudioSpatializationManager {
 public:
-    static AudioSpatializationManager *GetInstance();
+    static AudioSpatializationManager* GetInstance();
 
     /**
      * @brief Check whether the spatialization is enabled
@@ -122,7 +122,7 @@ public:
      * @return Returns <b>true</b> if the spatialization is successfully enabled; returns <b>false</b> otherwise.
      * @since 12
      */
-    bool IsSpatializationEnabled(const sptr<AudioDeviceDescriptor> &selectedAudioDevice);
+    bool IsSpatializationEnabled(const sptr<AudioDeviceDescriptor>& selectedAudioDevice);
 
     /**
      * @brief Set the spatialization enabled or disabled
@@ -138,7 +138,7 @@ public:
      * @return Returns success or not
      * @since 12
      */
-    int32_t SetSpatializationEnabled(const sptr<AudioDeviceDescriptor> &selectedAudioDevice, const bool enable);
+    int32_t SetSpatializationEnabled(const sptr<AudioDeviceDescriptor>& selectedAudioDevice, const bool enable);
 
     /**
      * @brief Check whether the head tracking is enabled
@@ -154,7 +154,7 @@ public:
      * @return Returns <b>true</b> if the head tracking is successfully enabled; returns <b>false</b> otherwise.
      * @since 12
      */
-    bool IsHeadTrackingEnabled(const sptr<AudioDeviceDescriptor> &selectedAudioDevice);
+    bool IsHeadTrackingEnabled(const sptr<AudioDeviceDescriptor>& selectedAudioDevice);
 
     /**
      * @brief Set the head tracking enabled or disabled
@@ -170,7 +170,7 @@ public:
      * @return Returns success or not
      * @since 12
      */
-    int32_t SetHeadTrackingEnabled(const sptr<AudioDeviceDescriptor> &selectedAudioDevice, const bool enable);
+    int32_t SetHeadTrackingEnabled(const sptr<AudioDeviceDescriptor>& selectedAudioDevice, const bool enable);
 
     /**
      * @brief Register the spatialization enabled change callback listener
@@ -180,7 +180,7 @@ public:
      * @since 11
      */
     int32_t RegisterSpatializationEnabledEventListener(
-        const std::shared_ptr<AudioSpatializationEnabledChangeCallback> &callback);
+        const std::shared_ptr<AudioSpatializationEnabledChangeCallback>& callback);
 
     /**
      * @brief Register the head tracking enabled change callback listener
@@ -190,7 +190,7 @@ public:
      * @since 11
      */
     int32_t RegisterHeadTrackingEnabledEventListener(
-        const std::shared_ptr<AudioHeadTrackingEnabledChangeCallback> &callback);
+        const std::shared_ptr<AudioHeadTrackingEnabledChangeCallback>& callback);
 
     /**
      * @brief Unregister the spatialization enabled change callback listener
@@ -209,7 +209,7 @@ public:
      * @since 11
      */
     int32_t UnregisterHeadTrackingEnabledEventListener();
-    
+
     /**
      * @brief Check whether the spatialization is supported
      *
@@ -224,7 +224,7 @@ public:
      * @return Returns <b>true</b> if the spatialization is supported; returns <b>false</b> otherwise.
      * @since 11
      */
-    bool IsSpatializationSupportedForDevice(const sptr<AudioDeviceDescriptor> &selectedAudioDevice);
+    bool IsSpatializationSupportedForDevice(const sptr<AudioDeviceDescriptor>& selectedAudioDevice);
 
     /**
      * @brief Check whether the Head Tracking is supported
@@ -240,7 +240,7 @@ public:
      * @return Returns <b>true</b> if the head tracking is supported; returns <b>false</b> otherwise.
      * @since 11
      */
-    bool IsHeadTrackingSupportedForDevice(const sptr<AudioDeviceDescriptor> &selectedAudioDevice);
+    bool IsHeadTrackingSupportedForDevice(const sptr<AudioDeviceDescriptor>& selectedAudioDevice);
 
     /**
      * @brief Update the state of the spatial Device
@@ -272,7 +272,7 @@ public:
      * @return Returns <b>true</b> if the head tracking data is requested; returns <b>false</b> otherwise.
      * @since 12
      */
-    bool IsHeadTrackingDataRequested(const std::string &macAddress);
+    bool IsHeadTrackingDataRequested(const std::string& macAddress);
 
     /**
      * @brief Register the head tracking data requested change callback listener for the specified device
@@ -281,8 +281,8 @@ public:
      * defined in {@link audio_errors.h} otherwise.
      * @since 12
      */
-    int32_t RegisterHeadTrackingDataRequestedEventListener(const std::string &macAddress,
-        const std::shared_ptr<HeadTrackingDataRequestedChangeCallback> &callback);
+    int32_t RegisterHeadTrackingDataRequestedEventListener(
+        const std::string& macAddress, const std::shared_ptr<HeadTrackingDataRequestedChangeCallback>& callback);
 
     /**
      * @brief Unregister the head tracking data requested change callback listener for the specified device
@@ -291,7 +291,8 @@ public:
      * defined in {@link audio_errors.h} otherwise.
      * @since 12
      */
-    int32_t UnregisterHeadTrackingDataRequestedEventListener(const std::string &macAddress);
+    int32_t UnregisterHeadTrackingDataRequestedEventListener(const std::string& macAddress);
+
 private:
     AudioSpatializationManager();
     virtual ~AudioSpatializationManager();

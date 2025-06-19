@@ -37,32 +37,32 @@ public:
     int32_t Drain() override;
     int32_t Stop() override;
     int32_t Release() override;
-    int32_t GetStreamFramesWritten(uint64_t &framesWritten) override;
-    int32_t GetCurrentTimeStamp(uint64_t &timestamp) override;
-    int32_t GetCurrentPosition(uint64_t &framePosition, uint64_t &timestamp) override;
-    int32_t GetLatency(uint64_t &latency) override;
+    int32_t GetStreamFramesWritten(uint64_t& framesWritten) override;
+    int32_t GetCurrentTimeStamp(uint64_t& timestamp) override;
+    int32_t GetCurrentPosition(uint64_t& framePosition, uint64_t& timestamp) override;
+    int32_t GetLatency(uint64_t& latency) override;
     int32_t SetRate(int32_t rate) override;
     int32_t SetLowPowerVolume(float volume) override;
-    int32_t GetLowPowerVolume(float &powerVolume) override;
+    int32_t GetLowPowerVolume(float& powerVolume) override;
     int32_t SetAudioEffectMode(int32_t effectMode) override;
-    int32_t GetAudioEffectMode(int32_t &effectMode) override;
+    int32_t GetAudioEffectMode(int32_t& effectMode) override;
     int32_t SetPrivacyType(int32_t privacyType) override;
-    int32_t GetPrivacyType(int32_t &privacyType) override;
+    int32_t GetPrivacyType(int32_t& privacyType) override;
 
-    void RegisterStatusCallback(const std::weak_ptr<IStatusCallback> &callback) override;
-    void RegisterWriteCallback(const std::weak_ptr<IWriteCallback> &callback) override;
+    void RegisterStatusCallback(const std::weak_ptr<IStatusCallback>& callback) override;
+    void RegisterWriteCallback(const std::weak_ptr<IWriteCallback>& callback) override;
     BufferDesc DequeueBuffer(size_t length) override;
-    int32_t EnqueueBuffer(const BufferDesc &bufferDesc) override;
-    int32_t GetMinimumBufferSize(size_t &minBufferSize) const override;
-    void GetByteSizePerFrame(size_t &byteSizePerFrame) const override;
-    void GetSpanSizePerFrame(size_t &spanSizeInFrame) const override;
+    int32_t EnqueueBuffer(const BufferDesc& bufferDesc) override;
+    int32_t GetMinimumBufferSize(size_t& minBufferSize) const override;
+    void GetByteSizePerFrame(size_t& byteSizePerFrame) const override;
+    void GetSpanSizePerFrame(size_t& spanSizeInFrame) const override;
     void SetStreamIndex(uint32_t index) override;
     uint32_t GetStreamIndex() override;
     // offload
     int32_t SetOffloadMode(int32_t state, bool isAppBack) override;
     int32_t UnsetOffloadMode() override;
-    int32_t GetOffloadApproximatelyCacheTime(uint64_t &timestamp, uint64_t &paWriteIndex, uint64_t &cacheTimeDsp,
-                                             uint64_t &cacheTimePa) override;
+    int32_t GetOffloadApproximatelyCacheTime(
+        uint64_t& timestamp, uint64_t& paWriteIndex, uint64_t& cacheTimeDsp, uint64_t& cacheTimePa) override;
     int32_t OffloadSetVolume(float volume) override;
     size_t GetWritableSize() override;
     // offload end
@@ -71,22 +71,22 @@ public:
     int32_t UpdateMaxLength(uint32_t maxLength) override;
 
     AudioProcessConfig GetAudioProcessConfig() const noexcept override;
-    int32_t Peek(std::vector<char> *audioBuffer, int32_t &index) override;
+    int32_t Peek(std::vector<char>* audioBuffer, int32_t& index) override;
     int32_t ReturnIndex(int32_t index) override;
     int32_t SetClientVolume(float clientVolume) override;
 
 private:
-    bool GetAudioTime(uint64_t &framePos, int64_t &sec, int64_t &nanoSec);
+    bool GetAudioTime(uint64_t& framePos, int64_t& sec, int64_t& nanoSec);
     AudioSamplingRate GetDirectSampleRate(AudioSamplingRate sampleRate) const noexcept;
     AudioSampleFormat GetDirectFormat(AudioSampleFormat format) const noexcept;
     uint32_t GetSamplePerFrame(AudioSampleFormat format) const noexcept;
-    void ConvertSrcToFloat(uint8_t *buffer, size_t bufLength, float volume);
+    void ConvertSrcToFloat(uint8_t* buffer, size_t bufLength, float volume);
     void ConvertFloatToDes(int32_t writeIndex);
     float GetStreamVolume();
-    void PopSinkBuffer(std::vector<char> *audioBuffer, int32_t &index);
+    void PopSinkBuffer(std::vector<char>* audioBuffer, int32_t& index);
     int32_t PopWriteBufferIndex();
     void SetOffloadDisable();
-    void InitBasicInfo(const AudioStreamInfo &streamInfo);
+    void InitBasicInfo(const AudioStreamInfo& streamInfo);
 
 private:
     bool isDirect_;
@@ -124,7 +124,7 @@ private:
     std::mutex peekMutex;
     std::condition_variable firstFrameSync_;
     std::condition_variable drainSync_;
-    FILE *dumpFile_;
+    FILE* dumpFile_;
 
     std::atomic<bool> isFirstNoUnderrunFrame_ = false;
 };

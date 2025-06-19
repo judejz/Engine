@@ -52,13 +52,15 @@ struct ListItemGroupCacheParam {
 // TextLayoutAlgorithm acts as the underlying text layout.
 class ACE_EXPORT ListItemGroupLayoutAlgorithm : public LayoutAlgorithm {
     DECLARE_ACE_TYPE(ListItemGroupLayoutAlgorithm, LayoutAlgorithm);
+
 public:
     using PositionMap = std::map<int32_t, ListItemGroupInfo>;
 
     static const int32_t LAST_ITEM = -1;
 
     ListItemGroupLayoutAlgorithm(int32_t headerIndex, int32_t footerIndex, int32_t itemStartIndex)
-        :headerIndex_(headerIndex), footerIndex_(footerIndex), itemStartIndex_(itemStartIndex) {}
+        : headerIndex_(headerIndex), footerIndex_(footerIndex), itemStartIndex_(itemStartIndex)
+    {}
 
     void Measure(LayoutWrapper* layoutWrapper) override;
 
@@ -306,34 +308,34 @@ private:
     void LayoutHeaderFooterRTL(LayoutWrapper* layoutWrapper, const OffsetF& paddingOffset, float crossSize);
     void LayoutHeaderFooterLTR(LayoutWrapper* layoutWrapper, const OffsetF& paddingOffset, float crossSize);
     void UpdateZIndex(const RefPtr<LayoutWrapper>& layoutWrapper);
-    void LayoutIndex(const RefPtr<LayoutWrapper>& wrapper, const OffsetF& paddingOffset,
-        float crossSize, float startPos);
+    void LayoutIndex(
+        const RefPtr<LayoutWrapper>& wrapper, const OffsetF& paddingOffset, float crossSize, float startPos);
     inline RefPtr<LayoutWrapper> GetListItem(LayoutWrapper* layoutWrapper, int32_t index) const
     {
         return layoutWrapper->GetOrCreateChildByIndex(index + itemStartIndex_);
     }
-    void CalculateLanes(const RefPtr<ListLayoutProperty>& layoutProperty,
-        const LayoutConstraintF& layoutConstraint, std::optional<float> crossSizeOptional, Axis axis);
+    void CalculateLanes(const RefPtr<ListLayoutProperty>& layoutProperty, const LayoutConstraintF& layoutConstraint,
+        std::optional<float> crossSizeOptional, Axis axis);
 
     void MeasureListItem(LayoutWrapper* layoutWrapper, const LayoutConstraintF& layoutConstraint);
     int32_t MeasureALineForward(LayoutWrapper* layoutWrapper, const LayoutConstraintF& layoutConstraint,
         int32_t& currentIndex, float startPos, float& endPos);
     int32_t MeasureALineBackward(LayoutWrapper* layoutWrapper, const LayoutConstraintF& layoutConstraint,
         int32_t& currentIndex, float endPos, float& startPos);
-    int32_t MeasureALineCenter(LayoutWrapper* layoutWrapper, const LayoutConstraintF& layoutConstraint,
-        int32_t currentIndex);
-    int32_t MeasureALineAuto(LayoutWrapper* layoutWrapper, const LayoutConstraintF& layoutConstraint,
-        int32_t currentIndex);
+    int32_t MeasureALineCenter(
+        LayoutWrapper* layoutWrapper, const LayoutConstraintF& layoutConstraint, int32_t currentIndex);
+    int32_t MeasureALineAuto(
+        LayoutWrapper* layoutWrapper, const LayoutConstraintF& layoutConstraint, int32_t currentIndex);
     void CheckJumpForwardForBigOffset(int32_t& startIndex, float& startPos);
     void CheckJumpBackwardForBigOffset(int32_t& endIndex, float& endPos);
-    void MeasureForward(LayoutWrapper* layoutWrapper, const LayoutConstraintF& layoutConstraint,
-        int32_t startIndex, float startPos);
-    void MeasureBackward(LayoutWrapper* layoutWrapper, const LayoutConstraintF& layoutConstraint,
-        int32_t endIndex, float endPos);
-    void MeasureJumpToItemForward(LayoutWrapper* layoutWrapper,
-        const LayoutConstraintF& layoutConstraint, int32_t startIndex, float startPos);
-    void MeasureJumpToItemBackward(LayoutWrapper* layoutWrapper,
-        const LayoutConstraintF& layoutConstraint, int32_t endIndex, float endPos);
+    void MeasureForward(
+        LayoutWrapper* layoutWrapper, const LayoutConstraintF& layoutConstraint, int32_t startIndex, float startPos);
+    void MeasureBackward(
+        LayoutWrapper* layoutWrapper, const LayoutConstraintF& layoutConstraint, int32_t endIndex, float endPos);
+    void MeasureJumpToItemForward(
+        LayoutWrapper* layoutWrapper, const LayoutConstraintF& layoutConstraint, int32_t startIndex, float startPos);
+    void MeasureJumpToItemBackward(
+        LayoutWrapper* layoutWrapper, const LayoutConstraintF& layoutConstraint, int32_t endIndex, float endPos);
     void MeasureCenter(LayoutWrapper* layoutWrapper, const LayoutConstraintF& layoutConstraint, int32_t startIndex);
     void MeasureStart(LayoutWrapper* layoutWrapper, const LayoutConstraintF& layoutConstraint, int32_t startIndex);
     void MeasureEnd(LayoutWrapper* layoutWrapper, const LayoutConstraintF& layoutConstraint, int32_t startIndex);
@@ -342,8 +344,8 @@ private:
     void SetActiveChildRange(LayoutWrapper* layoutWrapper, int32_t cacheCount);
     float UpdateReferencePos(RefPtr<LayoutProperty> layoutProperty, bool forwardLayout, float referencePos);
     bool NeedMeasureItem(LayoutWrapper* layoutWrapper);
-    static void SetListItemIndex(const LayoutWrapper* groupLayoutWrapper,
-        const RefPtr<LayoutWrapper>& itemLayoutWrapper, int32_t indexInGroup);
+    static void SetListItemIndex(
+        const LayoutWrapper* groupLayoutWrapper, const RefPtr<LayoutWrapper>& itemLayoutWrapper, int32_t indexInGroup);
     bool IsCardStyleForListItemGroup(const LayoutWrapper* groupLayoutWrapper);
     float GetListItemGroupMaxWidth(const OptionalSizeF& parentIdealSize, RefPtr<LayoutProperty> layoutProperty);
     void AdjustItemPosition();

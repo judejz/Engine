@@ -50,7 +50,7 @@ void MemoryStreamFuzzTest000(const uint8_t* data, size_t size)
     MemoryStream mem1 = MemoryStream(dataStr, str_size);
     MemoryStream mem2 = MemoryStream(dataStr, str_size, static_cast<bool>(copyData));
     if (dataStr != nullptr) {
-        delete [] dataStr;
+        delete[] dataStr;
         dataStr = nullptr;
     }
 }

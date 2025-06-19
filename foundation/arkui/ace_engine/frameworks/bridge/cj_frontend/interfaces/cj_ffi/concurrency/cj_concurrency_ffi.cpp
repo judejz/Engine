@@ -23,7 +23,7 @@ using namespace OHOS::Ace;
 using namespace OHOS::Ace::Framework;
 
 extern "C" {
-void FfiOHOSAceFrameworkPostTaskToMainThread(void(*callback)())
+void FfiOHOSAceFrameworkPostTaskToMainThread(void (*callback)())
 {
     auto currentObj = Container::CurrentSafely();
     if (!currentObj) {

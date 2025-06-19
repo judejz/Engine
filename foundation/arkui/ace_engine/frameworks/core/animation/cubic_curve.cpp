@@ -24,10 +24,8 @@ namespace {
 constexpr float FRACTION_PARAMETER_MAX = 1.0f;
 constexpr float FRACTION_PARAMETER_MIN = 0.0f;
 
-}   // namespace
-CubicCurve::CubicCurve(float x0, float y0, float x1, float y1)
-    : x0_(x0), y0_(y0), x1_(x1), y1_(y1)
-{}
+} // namespace
+CubicCurve::CubicCurve(float x0, float y0, float x1, float y1) : x0_(x0), y0_(y0), x1_(x1), y1_(y1) {}
 
 float CubicCurve::MoveInternal(float time)
 {
@@ -61,8 +59,8 @@ const std::string CubicCurve::ToString()
 {
     std::string curveString("cubic-bezier");
     std::string comma(",");
-    curveString.append(std::string("(") + std::to_string(x0_) + comma + std::to_string(y0_)
-        + comma + std::to_string(x1_) + comma + std::to_string(y1_) + std::string(")"));
+    curveString.append(std::string("(") + std::to_string(x0_) + comma + std::to_string(y0_) + comma +
+                       std::to_string(x1_) + comma + std::to_string(y1_) + std::string(")"));
     return curveString;
 }
 
@@ -72,8 +70,8 @@ bool CubicCurve::IsEqual(const RefPtr<Curve>& curve) const
     if (!other) {
         return false;
     }
-    return NearEqual(other->GetX0(), x0_) && NearEqual(other->GetY0(), y0_)
-        && NearEqual(other->GetX1(), x1_) && NearEqual(other->GetY1(), y1_);
+    return NearEqual(other->GetX0(), x0_) && NearEqual(other->GetY0(), y0_) && NearEqual(other->GetX1(), x1_) &&
+           NearEqual(other->GetY1(), y1_);
 }
 
 float CubicCurve::CalculateCubic(float a, float b, float m)

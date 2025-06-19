@@ -70,7 +70,7 @@ private:
     std::unordered_map<AnimationId, std::shared_ptr<RSRenderDisplaySync>> displaySyncs_;
     bool isDisplaySyncEnabled_ = false;
 
-    template <typename T>
+    template<typename T>
     friend class RSAnimatableProperty;
 };
 } // namespace Rosen

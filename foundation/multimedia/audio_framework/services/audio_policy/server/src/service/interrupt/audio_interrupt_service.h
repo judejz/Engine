@@ -30,7 +30,7 @@ namespace OHOS {
 namespace AudioStandard {
 
 typedef struct {
-    int32_t zoneId; // Zone ID value should 0 on local device.
+    int32_t zoneId;         // Zone ID value should 0 on local device.
     std::set<int32_t> pids; // When Zone ID is 0, there does not need to be a value.
     std::set<uint32_t> interruptCbSessionIdsMap;
     std::set<int32_t> audioPolicyClientProxyCBClientPidMap;
@@ -51,50 +51,49 @@ public:
     virtual ~AudioInterruptService();
 
     // callback run in handler thread
-    void DispatchInterruptEventWithSessionId(
-        uint32_t sessionId, const InterruptEventInternal &interruptEvent) override;
+    void DispatchInterruptEventWithSessionId(uint32_t sessionId, const InterruptEventInternal& interruptEvent) override;
 
     void Init(sptr<AudioPolicyServer> server);
-    void AddDumpInfo(std::unordered_map<int32_t, std::shared_ptr<AudioInterruptZone>> &audioInterruptZonesMapDump);
+    void AddDumpInfo(std::unordered_map<int32_t, std::shared_ptr<AudioInterruptZone>>& audioInterruptZonesMapDump);
     void SetCallbackHandler(std::shared_ptr<AudioPolicyServerHandler> handler);
 
     // interfaces of SessionTimeOutCallback
     void OnSessionTimeout(const int32_t pid) override;
 
     // interfaces for AudioSessionService
-    int32_t ActivateAudioSession(const int32_t callerPid, const AudioSessionStrategy &strategy);
+    int32_t ActivateAudioSession(const int32_t callerPid, const AudioSessionStrategy& strategy);
     int32_t DeactivateAudioSession(const int32_t callerPid);
     bool IsAudioSessionActivated(const int32_t callerPid);
 
     // deprecated interrupt interfaces
-    int32_t SetAudioManagerInterruptCallback(const sptr<IRemoteObject> &object);
+    int32_t SetAudioManagerInterruptCallback(const sptr<IRemoteObject>& object);
     int32_t UnsetAudioManagerInterruptCallback();
-    int32_t RequestAudioFocus(const int32_t clientId, const AudioInterrupt &audioInterrupt);
-    int32_t AbandonAudioFocus(const int32_t clientId, const AudioInterrupt &audioInterrupt);
+    int32_t RequestAudioFocus(const int32_t clientId, const AudioInterrupt& audioInterrupt);
+    int32_t AbandonAudioFocus(const int32_t clientId, const AudioInterrupt& audioInterrupt);
 
     // modern interrupt interfaces
-    int32_t SetAudioInterruptCallback(const int32_t zoneId, const uint32_t sessionId,
-        const sptr<IRemoteObject> &object);
+    int32_t SetAudioInterruptCallback(
+        const int32_t zoneId, const uint32_t sessionId, const sptr<IRemoteObject>& object);
     int32_t UnsetAudioInterruptCallback(const int32_t zoneId, const uint32_t sessionId);
     bool AudioInterruptIsActiveInFocusList(const int32_t zoneId, const uint32_t incomingSessionId);
-    int32_t ActivateAudioInterrupt(const int32_t zoneId, const AudioInterrupt &audioInterrupt);
-    int32_t DeactivateAudioInterrupt(const int32_t zoneId, const AudioInterrupt &audioInterrupt);
+    int32_t ActivateAudioInterrupt(const int32_t zoneId, const AudioInterrupt& audioInterrupt);
+    int32_t DeactivateAudioInterrupt(const int32_t zoneId, const AudioInterrupt& audioInterrupt);
 
     // zone debug interfaces
-    int32_t CreateAudioInterruptZone(const int32_t zoneId, const std::set<int32_t> &pids);
+    int32_t CreateAudioInterruptZone(const int32_t zoneId, const std::set<int32_t>& pids);
     int32_t ReleaseAudioInterruptZone(const int32_t zoneId);
-    int32_t AddAudioInterruptZonePids(const int32_t zoneId, const std::set<int32_t> &pids);
-    int32_t RemoveAudioInterruptZonePids(const int32_t zoneId, const std::set<int32_t> &pids);
+    int32_t AddAudioInterruptZonePids(const int32_t zoneId, const std::set<int32_t>& pids);
+    int32_t RemoveAudioInterruptZonePids(const int32_t zoneId, const std::set<int32_t>& pids);
 
-    int32_t GetAudioFocusInfoList(const int32_t zoneId,
-        std::list<std::pair<AudioInterrupt, AudioFocuState>> &focusInfoList);
-    int32_t SetAudioFocusInfoCallback(const int32_t zoneId, const sptr<IRemoteObject> &object);
+    int32_t GetAudioFocusInfoList(
+        const int32_t zoneId, std::list<std::pair<AudioInterrupt, AudioFocuState>>& focusInfoList);
+    int32_t SetAudioFocusInfoCallback(const int32_t zoneId, const sptr<IRemoteObject>& object);
     int32_t GetStreamTypePriority(AudioStreamType streamType);
     unordered_map<AudioStreamType, int> GetStreamPriorityMap() const;
     AudioStreamType GetStreamInFocus(const int32_t zoneId);
-    int32_t GetSessionInfoInFocus(AudioInterrupt &audioInterrupt, const int32_t zoneId);
-    void ClearAudioFocusInfoListOnAccountsChanged(const int &id);
-    void AudioInterruptZoneDump(std::string &dumpString);
+    int32_t GetSessionInfoInFocus(AudioInterrupt& audioInterrupt, const int32_t zoneId);
+    void ClearAudioFocusInfoListOnAccountsChanged(const int& id);
+    void AudioInterruptZoneDump(std::string& dumpString);
     AudioScene GetHighestPriorityAudioScene(const int32_t zoneId) const;
 
 private:
@@ -109,13 +108,12 @@ private:
     class AudioInterruptDeathRecipient : public IRemoteObject::DeathRecipient {
     public:
         explicit AudioInterruptDeathRecipient(
-            const std::shared_ptr<AudioInterruptService> &service,
-            uint32_t sessionId);
+            const std::shared_ptr<AudioInterruptService>& service, uint32_t sessionId);
         virtual ~AudioInterruptDeathRecipient() = default;
 
         DISALLOW_COPY_AND_MOVE(AudioInterruptDeathRecipient);
 
-        void OnRemoteDied(const wptr<IRemoteObject> &remote);
+        void OnRemoteDied(const wptr<IRemoteObject>& remote);
 
     private:
         const std::weak_ptr<AudioInterruptService> service_;
@@ -125,15 +123,13 @@ private:
     // Inner class for callback
     class AudioInterruptClient {
     public:
-        explicit AudioInterruptClient(
-            const std::shared_ptr<AudioInterruptCallback> &callback,
-            const sptr<IRemoteObject> &object,
-            const sptr<AudioInterruptDeathRecipient> &deathRecipient);
+        explicit AudioInterruptClient(const std::shared_ptr<AudioInterruptCallback>& callback,
+            const sptr<IRemoteObject>& object, const sptr<AudioInterruptDeathRecipient>& deathRecipient);
         virtual ~AudioInterruptClient();
 
         DISALLOW_COPY_AND_MOVE(AudioInterruptClient);
 
-        void OnInterrupt(const InterruptEventInternal &interruptEvent);
+        void OnInterrupt(const InterruptEventInternal& interruptEvent);
 
     private:
         const std::shared_ptr<AudioInterruptCallback> callback_;
@@ -142,71 +138,71 @@ private:
     };
 
     // deprecated interrupt interfaces
-    void NotifyFocusGranted(const int32_t clientId, const AudioInterrupt &audioInterrupt);
-    int32_t NotifyFocusAbandoned(const int32_t clientId, const AudioInterrupt &audioInterrupt);
-    int32_t AbandonAudioFocusInternal(const int32_t clientId, const AudioInterrupt &audioInterrupt);
+    void NotifyFocusGranted(const int32_t clientId, const AudioInterrupt& audioInterrupt);
+    int32_t NotifyFocusAbandoned(const int32_t clientId, const AudioInterrupt& audioInterrupt);
+    int32_t AbandonAudioFocusInternal(const int32_t clientId, const AudioInterrupt& audioInterrupt);
 
     // modern interrupt interfaces
-    void ProcessAudioScene(const AudioInterrupt &audioInterrupt, const uint32_t &incomingSessionId,
-        const int32_t &zoneId, bool &shouldReturnSuccess);
-    bool IsAudioSourceConcurrency(const SourceType &existSourceType, const SourceType &incomingSourceType,
-        const std::vector<SourceType> &existConcurrentSources,
-        const std::vector<SourceType> &incomingConcurrentSources);
-    int32_t ProcessFocusEntry(const int32_t zoneId, const AudioInterrupt &incomingInterrupt);
-    void AddToAudioFocusInfoList(std::shared_ptr<AudioInterruptZone> &audioInterruptZone,
-        const int32_t &zoneId, const AudioInterrupt &incomingInterrupt, const AudioFocuState &incomingState);
-    void HandleIncomingState(const int32_t &zoneId, const AudioFocuState &incomingState,
-        InterruptEventInternal &interruptEvent, const AudioInterrupt &incomingInterrupt);
-    void ProcessExistInterrupt(std::list<std::pair<AudioInterrupt, AudioFocuState>>::iterator
-        &iterActive, AudioFocusEntry &focusEntry, const AudioInterrupt &incomingInterrupt,
-        bool &removeFocusInfo, InterruptEventInternal &interruptEvent);
-    void ProcessActiveInterrupt(const int32_t zoneId, const AudioInterrupt &incomingInterrupt);
+    void ProcessAudioScene(const AudioInterrupt& audioInterrupt, const uint32_t& incomingSessionId,
+        const int32_t& zoneId, bool& shouldReturnSuccess);
+    bool IsAudioSourceConcurrency(const SourceType& existSourceType, const SourceType& incomingSourceType,
+        const std::vector<SourceType>& existConcurrentSources,
+        const std::vector<SourceType>& incomingConcurrentSources);
+    int32_t ProcessFocusEntry(const int32_t zoneId, const AudioInterrupt& incomingInterrupt);
+    void AddToAudioFocusInfoList(std::shared_ptr<AudioInterruptZone>& audioInterruptZone, const int32_t& zoneId,
+        const AudioInterrupt& incomingInterrupt, const AudioFocuState& incomingState);
+    void HandleIncomingState(const int32_t& zoneId, const AudioFocuState& incomingState,
+        InterruptEventInternal& interruptEvent, const AudioInterrupt& incomingInterrupt);
+    void ProcessExistInterrupt(std::list<std::pair<AudioInterrupt, AudioFocuState>>::iterator& iterActive,
+        AudioFocusEntry& focusEntry, const AudioInterrupt& incomingInterrupt, bool& removeFocusInfo,
+        InterruptEventInternal& interruptEvent);
+    void ProcessActiveInterrupt(const int32_t zoneId, const AudioInterrupt& incomingInterrupt);
     void ResumeAudioFocusList(const int32_t zoneId, bool isSessionTimeout = false);
-    bool EvaluateWhetherContinue(const AudioInterrupt &incoming, const AudioInterrupt
-        &inprocessing, AudioFocusEntry &focusEntry, bool bConcurrency);
+    bool EvaluateWhetherContinue(const AudioInterrupt& incoming, const AudioInterrupt& inprocessing,
+        AudioFocusEntry& focusEntry, bool bConcurrency);
     std::list<std::pair<AudioInterrupt, AudioFocuState>> SimulateFocusEntry(const int32_t zoneId);
-    void SendActiveInterruptEvent(const uint32_t activeSessionId, const InterruptEventInternal &interruptEvent,
-        const AudioInterrupt &incomingInterrupt);
-    void DeactivateAudioInterruptInternal(const int32_t zoneId, const AudioInterrupt &audioInterrupt,
-        bool isSessionTimeout = false);
+    void SendActiveInterruptEvent(const uint32_t activeSessionId, const InterruptEventInternal& interruptEvent,
+        const AudioInterrupt& incomingInterrupt);
+    void DeactivateAudioInterruptInternal(
+        const int32_t zoneId, const AudioInterrupt& audioInterrupt, bool isSessionTimeout = false);
     void SendInterruptEvent(AudioFocuState oldState, AudioFocuState newState,
-        std::list<std::pair<AudioInterrupt, AudioFocuState>>::iterator &iterActive, bool &removeFocusInfo);
+        std::list<std::pair<AudioInterrupt, AudioFocuState>>::iterator& iterActive, bool& removeFocusInfo);
     bool IsSameAppInShareMode(const AudioInterrupt incomingInterrupt, const AudioInterrupt activeInterrupt);
     void UpdateAudioSceneFromInterrupt(const AudioScene audioScene, AudioInterruptChangeType changeType);
-    void SendFocusChangeEvent(const int32_t zoneId, int32_t callbackCategory, const AudioInterrupt &audioInterrupt);
+    void SendFocusChangeEvent(const int32_t zoneId, int32_t callbackCategory, const AudioInterrupt& audioInterrupt);
     void RemoveClient(const int32_t zoneId, uint32_t sessionId);
 
     // zone debug interfaces
     bool CheckAudioInterruptZonePermission();
-    int32_t CreateAudioInterruptZoneInternal(const int32_t zoneId, const std::set<int32_t> &pids);
-    int32_t HitZoneId(const std::set<int32_t> &pids, const std::shared_ptr<AudioInterruptZone> &audioInterruptZone,
-        const int32_t &zoneId, int32_t &hitZoneId, bool &haveSamePids);
-    int32_t HitZoneIdHaveTheSamePidsZone(const std::set<int32_t> &pids, int32_t &hitZoneId);
+    int32_t CreateAudioInterruptZoneInternal(const int32_t zoneId, const std::set<int32_t>& pids);
+    int32_t HitZoneId(const std::set<int32_t>& pids, const std::shared_ptr<AudioInterruptZone>& audioInterruptZone,
+        const int32_t& zoneId, int32_t& hitZoneId, bool& haveSamePids);
+    int32_t HitZoneIdHaveTheSamePidsZone(const std::set<int32_t>& pids, int32_t& hitZoneId);
     int32_t DealAudioInterruptZoneData(const int32_t pid,
-        const std::shared_ptr<AudioInterruptZone> &audioInterruptZoneTmp,
-        std::shared_ptr<AudioInterruptZone> &audioInterruptZone);
-    int32_t NewAudioInterruptZoneByPids(std::shared_ptr<AudioInterruptZone> &audioInterruptZone,
-        const std::set<int32_t> &pids, const int32_t &zoneId);
-    int32_t ArchiveToNewAudioInterruptZone(const int32_t &fromZoneId, const int32_t &toZoneId);
-    void WriteFocusMigrateEvent(const int32_t &toZoneId);
+        const std::shared_ptr<AudioInterruptZone>& audioInterruptZoneTmp,
+        std::shared_ptr<AudioInterruptZone>& audioInterruptZone);
+    int32_t NewAudioInterruptZoneByPids(
+        std::shared_ptr<AudioInterruptZone>& audioInterruptZone, const std::set<int32_t>& pids, const int32_t& zoneId);
+    int32_t ArchiveToNewAudioInterruptZone(const int32_t& fromZoneId, const int32_t& toZoneId);
+    void WriteFocusMigrateEvent(const int32_t& toZoneId);
     void WriteServiceStartupError();
 
     // interfaces about audio session.
     void AddActiveInterruptToSession(const int32_t callerPid);
     void RemovePlaceholderInterruptForSession(const int32_t callerPid, bool isSessionTimeout = false);
-    bool CanMixForSession(const AudioInterrupt &incomingInterrupt, const AudioInterrupt &activeInterrupt,
-        const AudioFocusEntry &focusEntry);
-    bool CanMixForIncomingSession(const AudioInterrupt &incomingInterrupt, const AudioInterrupt &activeInterrupt,
-        const AudioFocusEntry &focusEntry);
-    bool CanMixForActiveSession(const AudioInterrupt &incomingInterrupt, const AudioInterrupt &activeInterrupt,
-        const AudioFocusEntry &focusEntry);
-    bool IsIncomingStreamLowPriority(const AudioFocusEntry &focusEntry);
-    bool IsActiveStreamLowPriority(const AudioFocusEntry &focusEntry);
-    void UpdateHintTypeForExistingSession(const AudioInterrupt &incomingInterrupt, AudioFocusEntry &focusEntry);
+    bool CanMixForSession(const AudioInterrupt& incomingInterrupt, const AudioInterrupt& activeInterrupt,
+        const AudioFocusEntry& focusEntry);
+    bool CanMixForIncomingSession(const AudioInterrupt& incomingInterrupt, const AudioInterrupt& activeInterrupt,
+        const AudioFocusEntry& focusEntry);
+    bool CanMixForActiveSession(const AudioInterrupt& incomingInterrupt, const AudioInterrupt& activeInterrupt,
+        const AudioFocusEntry& focusEntry);
+    bool IsIncomingStreamLowPriority(const AudioFocusEntry& focusEntry);
+    bool IsActiveStreamLowPriority(const AudioFocusEntry& focusEntry);
+    void UpdateHintTypeForExistingSession(const AudioInterrupt& incomingInterrupt, AudioFocusEntry& focusEntry);
     void HandleSessionTimeOutEvent(const int32_t pid);
     void HandleLowPriorityEvent(const int32_t pid, const uint32_t streamId);
-    void SendSessionTimeOutStopEvent(const int32_t zoneId, const AudioInterrupt &audioInterrupt,
-        const std::list<std::pair<AudioInterrupt, AudioFocuState>> &audioFocusInfoList);
+    void SendSessionTimeOutStopEvent(const int32_t zoneId, const AudioInterrupt& audioInterrupt,
+        const std::list<std::pair<AudioInterrupt, AudioFocuState>>& audioFocusInfoList);
 
     // interrupt members
     sptr<AudioPolicyServer> policyServer_;

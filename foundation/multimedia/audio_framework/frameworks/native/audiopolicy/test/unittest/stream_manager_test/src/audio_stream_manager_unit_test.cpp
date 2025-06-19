@@ -37,25 +37,27 @@ using namespace testing::ext;
 namespace OHOS {
 namespace AudioStandard {
 namespace {
-    AudioStreamManager *g_audioManagerInstance = nullptr;
-    int g_isCallbackReceived = false;
-    constexpr uint32_t MIN_DEVICE_ID = 1;
-    constexpr int32_t VALUE_NEGATIVE = -1;
-    constexpr int32_t RENDERER_FLAG = 0;
-    constexpr int32_t CAPTURER_FLAG = 0;
-    constexpr int32_t WAIT_TIME = 3;
-    constexpr int32_t VALUE_HUNDRED = 100;
-    std::string g_callbackName("");
-    std::mutex g_mutex;
-    std::condition_variable g_condVar;
-    vector<unique_ptr<AudioRendererChangeInfo>> g_audioRendererChangeInfosRcvd;
-    vector<unique_ptr<AudioCapturerChangeInfo>> g_audioCapturerChangeInfosRcvd;
-}
+AudioStreamManager* g_audioManagerInstance = nullptr;
+int g_isCallbackReceived = false;
+constexpr uint32_t MIN_DEVICE_ID = 1;
+constexpr int32_t VALUE_NEGATIVE = -1;
+constexpr int32_t RENDERER_FLAG = 0;
+constexpr int32_t CAPTURER_FLAG = 0;
+constexpr int32_t WAIT_TIME = 3;
+constexpr int32_t VALUE_HUNDRED = 100;
+std::string g_callbackName("");
+std::mutex g_mutex;
+std::condition_variable g_condVar;
+vector<unique_ptr<AudioRendererChangeInfo>> g_audioRendererChangeInfosRcvd;
+vector<unique_ptr<AudioCapturerChangeInfo>> g_audioCapturerChangeInfosRcvd;
+} // namespace
 
-AudioRendererStateChangeCallbackTest::AudioRendererStateChangeCallbackTest(const std::string &testCaseName)
-    : testCaseName_(testCaseName) {}
-AudioCapturerStateChangeCallbackTest::AudioCapturerStateChangeCallbackTest(const std::string &testCaseName)
-    : testCaseName_(testCaseName) {}
+AudioRendererStateChangeCallbackTest::AudioRendererStateChangeCallbackTest(const std::string& testCaseName)
+    : testCaseName_(testCaseName)
+{}
+AudioCapturerStateChangeCallbackTest::AudioCapturerStateChangeCallbackTest(const std::string& testCaseName)
+    : testCaseName_(testCaseName)
+{}
 
 void AudioStreamManagerUnitTest::SetUpTestCase(void)
 {
@@ -69,7 +71,7 @@ void AudioStreamManagerUnitTest::TearDownTestCase(void) {}
 void AudioStreamManagerUnitTest::SetUp(void) {}
 void AudioStreamManagerUnitTest::TearDown(void) {}
 
-void AudioStreamManagerUnitTest::InitializeRendererOptions(AudioRendererOptions &rendererOptions)
+void AudioStreamManagerUnitTest::InitializeRendererOptions(AudioRendererOptions& rendererOptions)
 {
     rendererOptions.streamInfo.samplingRate = AudioSamplingRate::SAMPLE_RATE_44100;
     rendererOptions.streamInfo.encoding = AudioEncodingType::ENCODING_PCM;
@@ -82,10 +84,10 @@ void AudioStreamManagerUnitTest::InitializeRendererOptions(AudioRendererOptions 
 }
 
 void AudioRendererStateChangeCallbackTest::OnRendererStateChange(
-    const std::vector<std::unique_ptr<AudioRendererChangeInfo>> &audioRendererChangeInfos)
+    const std::vector<std::unique_ptr<AudioRendererChangeInfo>>& audioRendererChangeInfos)
 {
     g_audioRendererChangeInfosRcvd.clear();
-    for (const auto &changeInfo : audioRendererChangeInfos) {
+    for (const auto& changeInfo : audioRendererChangeInfos) {
         g_audioRendererChangeInfosRcvd.push_back(std::make_unique<AudioRendererChangeInfo>(*changeInfo));
     }
 
@@ -99,7 +101,7 @@ void AudioStreamManagerUnitTest::WaitForCallback()
         []() { return g_isCallbackReceived == true; });
 }
 
-void AudioStreamManagerUnitTest::InitializeCapturerOptions(AudioCapturerOptions &capturerOptions)
+void AudioStreamManagerUnitTest::InitializeCapturerOptions(AudioCapturerOptions& capturerOptions)
 {
     capturerOptions.streamInfo.samplingRate = AudioSamplingRate::SAMPLE_RATE_96000;
     capturerOptions.streamInfo.encoding = AudioEncodingType::ENCODING_PCM;
@@ -111,20 +113,20 @@ void AudioStreamManagerUnitTest::InitializeCapturerOptions(AudioCapturerOptions 
 }
 
 void AudioCapturerStateChangeCallbackTest::OnCapturerStateChange(
-    const std::vector<std::unique_ptr<AudioCapturerChangeInfo>> &audioCapturerChangeInfos)
+    const std::vector<std::unique_ptr<AudioCapturerChangeInfo>>& audioCapturerChangeInfos)
 {
     g_audioCapturerChangeInfosRcvd.clear();
-    for (const auto &changeInfo : audioCapturerChangeInfos) {
+    for (const auto& changeInfo : audioCapturerChangeInfos) {
         g_audioCapturerChangeInfosRcvd.push_back(std::make_unique<AudioCapturerChangeInfo>(*changeInfo));
     }
     g_isCallbackReceived = true;
 }
 
 /**
-* @tc.name  : Test RegisterAudioRendererEventListener API
-* @tc.number: AudioStreamChangeListnerRegisterAudioRendererEventListener_001
-* @tc.desc  : Test RegisterAudioRendererEventListener interface with valid parameters
-*/
+ * @tc.name  : Test RegisterAudioRendererEventListener API
+ * @tc.number: AudioStreamChangeListnerRegisterAudioRendererEventListener_001
+ * @tc.desc  : Test RegisterAudioRendererEventListener interface with valid parameters
+ */
 HWTEST_F(AudioStreamManagerUnitTest, AudioStreamChangeListnerRegisterAudioRendererEventListener_001, TestSize.Level0)
 {
     int callBackSetResult = -1;
@@ -133,18 +135,18 @@ HWTEST_F(AudioStreamManagerUnitTest, AudioStreamChangeListnerRegisterAudioRender
     vector<unique_ptr<AudioRendererChangeInfo>> audioRendererChangeInfos;
 
     auto audioRendererStateChangeCallbackTest = make_shared<AudioRendererStateChangeCallbackTest>(testCaseName);
-    callBackSetResult = g_audioManagerInstance->RegisterAudioRendererEventListener(getpid(),
-        audioRendererStateChangeCallbackTest);
+    callBackSetResult =
+        g_audioManagerInstance->RegisterAudioRendererEventListener(getpid(), audioRendererStateChangeCallbackTest);
     EXPECT_EQ(SUCCESS, callBackSetResult);
 
     g_audioManagerInstance->UnregisterAudioRendererEventListener(getpid());
 }
 
 /**
-* @tc.name  : Test RegisterAudioRendererEventListener API
-* @tc.number: AudioStreamChangeListnerRegisterAudioRendererEventListener_002
-* @tc.desc  : Test RegisterAudioRendererEventListener interface after unregister event
-*/
+ * @tc.name  : Test RegisterAudioRendererEventListener API
+ * @tc.number: AudioStreamChangeListnerRegisterAudioRendererEventListener_002
+ * @tc.desc  : Test RegisterAudioRendererEventListener interface after unregister event
+ */
 HWTEST_F(AudioStreamManagerUnitTest, AudioStreamChangeListnerRegisterAudioRendererEventListener_002, TestSize.Level1)
 {
     int callBackSetResult = -1;
@@ -153,25 +155,25 @@ HWTEST_F(AudioStreamManagerUnitTest, AudioStreamChangeListnerRegisterAudioRender
     vector<unique_ptr<AudioRendererChangeInfo>> audioRendererChangeInfos;
 
     auto audioRendererStateChangeCallbackTest = make_shared<AudioRendererStateChangeCallbackTest>(testCaseName);
-    callBackSetResult = g_audioManagerInstance->RegisterAudioRendererEventListener(getpid(),
-        audioRendererStateChangeCallbackTest);
+    callBackSetResult =
+        g_audioManagerInstance->RegisterAudioRendererEventListener(getpid(), audioRendererStateChangeCallbackTest);
     EXPECT_EQ(SUCCESS, callBackSetResult);
 
     g_audioManagerInstance->UnregisterAudioRendererEventListener(getpid());
 
     auto audioRendererStateChangeCallbackTest2 = make_shared<AudioRendererStateChangeCallbackTest>(testCaseName);
-    callBackSetResult = g_audioManagerInstance->RegisterAudioRendererEventListener(getpid(),
-        audioRendererStateChangeCallbackTest2);
+    callBackSetResult =
+        g_audioManagerInstance->RegisterAudioRendererEventListener(getpid(), audioRendererStateChangeCallbackTest2);
     EXPECT_EQ(SUCCESS, callBackSetResult);
 
     g_audioManagerInstance->UnregisterAudioRendererEventListener(getpid());
 }
 
 /**
-* @tc.name  : Test RegisterAudioRendererEventListener API
-* @tc.number: AudioStreamChangeListnerRegisterAudioRendererEventListener_003
-* @tc.desc  : Test RegisterAudioRendererEventListener interface with null callback
-*/
+ * @tc.name  : Test RegisterAudioRendererEventListener API
+ * @tc.number: AudioStreamChangeListnerRegisterAudioRendererEventListener_003
+ * @tc.desc  : Test RegisterAudioRendererEventListener interface with null callback
+ */
 HWTEST_F(AudioStreamManagerUnitTest, AudioStreamChangeListnerRegisterAudioRendererEventListener_003, TestSize.Level1)
 {
     int callBackSetResult = -1;
@@ -181,10 +183,10 @@ HWTEST_F(AudioStreamManagerUnitTest, AudioStreamChangeListnerRegisterAudioRender
 }
 
 /**
-* @tc.name  : Test RegisterAudioRendererEventListener API
-* @tc.number: AudioStreamChangeListnerRegisterAudioRendererEventListener_004
-* @tc.desc  : Test RegisterAudioRendererEventListener interface with valid parameter after nullptr callback
-*/
+ * @tc.name  : Test RegisterAudioRendererEventListener API
+ * @tc.number: AudioStreamChangeListnerRegisterAudioRendererEventListener_004
+ * @tc.desc  : Test RegisterAudioRendererEventListener interface with valid parameter after nullptr callback
+ */
 HWTEST_F(AudioStreamManagerUnitTest, AudioStreamChangeListnerRegisterAudioRendererEventListener_004, TestSize.Level1)
 {
     int callBackSetResult = -1;
@@ -194,28 +196,28 @@ HWTEST_F(AudioStreamManagerUnitTest, AudioStreamChangeListnerRegisterAudioRender
     EXPECT_NE(SUCCESS, callBackSetResult);
 
     auto audioRendererStateChangeCallbackTest2 = make_shared<AudioRendererStateChangeCallbackTest>(testCaseName);
-    callBackSetResult = g_audioManagerInstance->RegisterAudioRendererEventListener(getpid(),
-        audioRendererStateChangeCallbackTest2);
+    callBackSetResult =
+        g_audioManagerInstance->RegisterAudioRendererEventListener(getpid(), audioRendererStateChangeCallbackTest2);
     EXPECT_EQ(SUCCESS, callBackSetResult);
 
     g_audioManagerInstance->UnregisterAudioRendererEventListener(getpid());
 }
 
 /**
-* @tc.name  : Test UnregisterAudioRendererEventListener API
-* @tc.number: Audio_Stream_Change_Listner_UnregisterAudioRendererEventListener_001
-* @tc.desc  : Test UnregisterAudioRendererEventListener interface with valid parameters
-*/
-HWTEST_F(AudioStreamManagerUnitTest, Audio_Stream_Change_Listner_UnregisterAudioRendererEventListener_001,
-    TestSize.Level0)
+ * @tc.name  : Test UnregisterAudioRendererEventListener API
+ * @tc.number: Audio_Stream_Change_Listner_UnregisterAudioRendererEventListener_001
+ * @tc.desc  : Test UnregisterAudioRendererEventListener interface with valid parameters
+ */
+HWTEST_F(
+    AudioStreamManagerUnitTest, Audio_Stream_Change_Listner_UnregisterAudioRendererEventListener_001, TestSize.Level0)
 {
     int callBackSetResult = -1;
     int callBackUnSetResult = -1;
     std::string testCaseName("Audio_Stream_Change_Listner_UnregisterAudioRendererEventListener_001");
 
     auto audioRendererStateChangeCallbackTest2 = make_shared<AudioRendererStateChangeCallbackTest>(testCaseName);
-    callBackSetResult = g_audioManagerInstance->RegisterAudioRendererEventListener(getpid(),
-        audioRendererStateChangeCallbackTest2);
+    callBackSetResult =
+        g_audioManagerInstance->RegisterAudioRendererEventListener(getpid(), audioRendererStateChangeCallbackTest2);
     EXPECT_EQ(SUCCESS, callBackSetResult);
 
     callBackUnSetResult = g_audioManagerInstance->UnregisterAudioRendererEventListener(getpid());
@@ -223,12 +225,12 @@ HWTEST_F(AudioStreamManagerUnitTest, Audio_Stream_Change_Listner_UnregisterAudio
 }
 
 /**
-* @tc.name  : Test UnregisterAudioRendererEventListener API
-* @tc.number: Audio_Stream_Change_Listner_UnregisterAudioRendererEventListener_002
-* @tc.desc  : Test UnregisterAudioRendererEventListener interface without Register event
-*/
-HWTEST_F(AudioStreamManagerUnitTest, Audio_Stream_Change_Listner_UnregisterAudioRendererEventListener_002,
-    TestSize.Level1)
+ * @tc.name  : Test UnregisterAudioRendererEventListener API
+ * @tc.number: Audio_Stream_Change_Listner_UnregisterAudioRendererEventListener_002
+ * @tc.desc  : Test UnregisterAudioRendererEventListener interface without Register event
+ */
+HWTEST_F(
+    AudioStreamManagerUnitTest, Audio_Stream_Change_Listner_UnregisterAudioRendererEventListener_002, TestSize.Level1)
 {
     int callBackUnSetResult = -1;
 
@@ -240,20 +242,20 @@ HWTEST_F(AudioStreamManagerUnitTest, Audio_Stream_Change_Listner_UnregisterAudio
 }
 
 /**
-* @tc.name  : Test UnregisterAudioRendererEventListener API
-* @tc.number: Audio_Stream_Change_Listner_UnregisterAudioRendererEventListener_003
-* @tc.desc  : Test UnregisterAudioRendererEventListener interface multiple register and unregister calls
-*/
-HWTEST_F(AudioStreamManagerUnitTest, Audio_Stream_Change_Listner_UnregisterAudioRendererEventListener_003,
-    TestSize.Level1)
+ * @tc.name  : Test UnregisterAudioRendererEventListener API
+ * @tc.number: Audio_Stream_Change_Listner_UnregisterAudioRendererEventListener_003
+ * @tc.desc  : Test UnregisterAudioRendererEventListener interface multiple register and unregister calls
+ */
+HWTEST_F(
+    AudioStreamManagerUnitTest, Audio_Stream_Change_Listner_UnregisterAudioRendererEventListener_003, TestSize.Level1)
 {
     int callBackSetResult = -1;
     int callBackUnSetResult = -1;
     std::string testCaseName("Audio_Stream_Change_Listner_UnregisterAudioRendererEventListener_003");
 
     auto audioRendererStateChangeCallbackTest = make_shared<AudioRendererStateChangeCallbackTest>(testCaseName);
-    callBackSetResult = g_audioManagerInstance->RegisterAudioRendererEventListener(getpid(),
-        audioRendererStateChangeCallbackTest);
+    callBackSetResult =
+        g_audioManagerInstance->RegisterAudioRendererEventListener(getpid(), audioRendererStateChangeCallbackTest);
     EXPECT_EQ(SUCCESS, callBackSetResult);
 
     callBackUnSetResult = g_audioManagerInstance->UnregisterAudioRendererEventListener(getpid());
@@ -263,8 +265,8 @@ HWTEST_F(AudioStreamManagerUnitTest, Audio_Stream_Change_Listner_UnregisterAudio
     EXPECT_NE(SUCCESS, callBackSetResult);
 
     auto audioRendererStateChangeCallbackTest2 = make_shared<AudioRendererStateChangeCallbackTest>(testCaseName);
-    callBackSetResult = g_audioManagerInstance->RegisterAudioRendererEventListener(getpid(),
-        audioRendererStateChangeCallbackTest2);
+    callBackSetResult =
+        g_audioManagerInstance->RegisterAudioRendererEventListener(getpid(), audioRendererStateChangeCallbackTest2);
     EXPECT_EQ(SUCCESS, callBackSetResult);
 
     callBackUnSetResult = g_audioManagerInstance->UnregisterAudioRendererEventListener(getpid());
@@ -275,11 +277,11 @@ HWTEST_F(AudioStreamManagerUnitTest, Audio_Stream_Change_Listner_UnregisterAudio
 }
 
 /**
-* @tc.name  : Test GetCurrentRendererChangeInfos API
-* @tc.number: Audio_Stream_Change_Listner_GetCurrentRendererChangeInfos_001
-* @tc.desc  : Test GetCurrentRendererChangeInfos interface for single active stream information in prepared state
-*             RENDERER_PREPARED:1, RENDERER_RUNNING:2, RENDERER_STOPPED:3, RENDERER_RELEASED:4, RENDERER_PAUSED:5
-*/
+ * @tc.name  : Test GetCurrentRendererChangeInfos API
+ * @tc.number: Audio_Stream_Change_Listner_GetCurrentRendererChangeInfos_001
+ * @tc.desc  : Test GetCurrentRendererChangeInfos interface for single active stream information in prepared state
+ *             RENDERER_PREPARED:1, RENDERER_RUNNING:2, RENDERER_STOPPED:3, RENDERER_RELEASED:4, RENDERER_PAUSED:5
+ */
 HWTEST_F(AudioStreamManagerUnitTest, Audio_Stream_Change_Listner_GetCurrentRendererChangeInfos_001, TestSize.Level0)
 {
     int32_t ret = -1;
@@ -305,11 +307,11 @@ HWTEST_F(AudioStreamManagerUnitTest, Audio_Stream_Change_Listner_GetCurrentRende
 }
 
 /**
-* @tc.name  : Test GetCurrentRendererChangeInfos API
-* @tc.number: Audio_Stream_Change_Listner_GetCurrentRendererChangeInfos_002
-* @tc.desc  : Test GetCurrentRendererChangeInfos interface while no streams active
-*             RENDERER_PREPARED:1, RENDERER_RUNNING:2, RENDERER_STOPPED:3, RENDERER_RELEASED:4, RENDERER_PAUSED:5
-*/
+ * @tc.name  : Test GetCurrentRendererChangeInfos API
+ * @tc.number: Audio_Stream_Change_Listner_GetCurrentRendererChangeInfos_002
+ * @tc.desc  : Test GetCurrentRendererChangeInfos interface while no streams active
+ *             RENDERER_PREPARED:1, RENDERER_RUNNING:2, RENDERER_STOPPED:3, RENDERER_RELEASED:4, RENDERER_PAUSED:5
+ */
 HWTEST_F(AudioStreamManagerUnitTest, Audio_Stream_Change_Listner_GetCurrentRendererChangeInfos_002, TestSize.Level1)
 {
     int32_t ret = -1;
@@ -321,11 +323,11 @@ HWTEST_F(AudioStreamManagerUnitTest, Audio_Stream_Change_Listner_GetCurrentRende
 }
 
 /**
-* @tc.name  : Test GetCurrentRendererChangeInfos API
-* @tc.number: Audio_Stream_Change_Listner_GetCurrentRendererChangeInfos_003
-* @tc.desc  : Test GetCurrentRendererChangeInfos interface for single active renderer stream in running state
-*             RENDERER_PREPARED:1, RENDERER_RUNNING:2, RENDERER_STOPPED:3, RENDERER_RELEASED:4, RENDERER_PAUSED:5
-*/
+ * @tc.name  : Test GetCurrentRendererChangeInfos API
+ * @tc.number: Audio_Stream_Change_Listner_GetCurrentRendererChangeInfos_003
+ * @tc.desc  : Test GetCurrentRendererChangeInfos interface for single active renderer stream in running state
+ *             RENDERER_PREPARED:1, RENDERER_RUNNING:2, RENDERER_STOPPED:3, RENDERER_RELEASED:4, RENDERER_PAUSED:5
+ */
 HWTEST_F(AudioStreamManagerUnitTest, Audio_Stream_Change_Listner_GetCurrentRendererChangeInfos_003, TestSize.Level1)
 {
     int32_t ret = -1;
@@ -357,11 +359,11 @@ HWTEST_F(AudioStreamManagerUnitTest, Audio_Stream_Change_Listner_GetCurrentRende
 }
 
 /**
-* @tc.name  : Test GetCurrentRendererChangeInfos API
-* @tc.number: Audio_Stream_Change_Listner_GetCurrentRendererChangeInfos_004
-* @tc.desc  : Test GetCurrentRendererChangeInfos interface for single active renderer stream in stopped state
-*             RENDERER_PREPARED:1, RENDERER_RUNNING:2, RENDERER_STOPPED:3, RENDERER_RELEASED:4, RENDERER_PAUSED:5
-*/
+ * @tc.name  : Test GetCurrentRendererChangeInfos API
+ * @tc.number: Audio_Stream_Change_Listner_GetCurrentRendererChangeInfos_004
+ * @tc.desc  : Test GetCurrentRendererChangeInfos interface for single active renderer stream in stopped state
+ *             RENDERER_PREPARED:1, RENDERER_RUNNING:2, RENDERER_STOPPED:3, RENDERER_RELEASED:4, RENDERER_PAUSED:5
+ */
 HWTEST_F(AudioStreamManagerUnitTest, Audio_Stream_Change_Listner_GetCurrentRendererChangeInfos_004, TestSize.Level1)
 {
     int32_t ret = -1;
@@ -392,11 +394,11 @@ HWTEST_F(AudioStreamManagerUnitTest, Audio_Stream_Change_Listner_GetCurrentRende
 }
 
 /**
-* @tc.name  : Test GetCurrentRendererChangeInfos API
-* @tc.number: Audio_Stream_Change_Listner_GetCurrentRendererChangeInfos_005
-* @tc.desc  : Test GetCurrentRendererChangeInfos interface for single active renderer stream in released state
-*             RENDERER_PREPARED:1, RENDERER_RUNNING:2, RENDERER_STOPPED:3, RENDERER_RELEASED:4, RENDERER_PAUSED:5
-*/
+ * @tc.name  : Test GetCurrentRendererChangeInfos API
+ * @tc.number: Audio_Stream_Change_Listner_GetCurrentRendererChangeInfos_005
+ * @tc.desc  : Test GetCurrentRendererChangeInfos interface for single active renderer stream in released state
+ *             RENDERER_PREPARED:1, RENDERER_RUNNING:2, RENDERER_STOPPED:3, RENDERER_RELEASED:4, RENDERER_PAUSED:5
+ */
 HWTEST_F(AudioStreamManagerUnitTest, Audio_Stream_Change_Listner_GetCurrentRendererChangeInfos_005, TestSize.Level1)
 {
     int32_t ret = -1;
@@ -422,11 +424,11 @@ HWTEST_F(AudioStreamManagerUnitTest, Audio_Stream_Change_Listner_GetCurrentRende
 }
 
 /**
-* @tc.name  : Test GetCurrentRendererChangeInfos API
-* @tc.number: Audio_Stream_Change_Listner_GetCurrentRendererChangeInfos_006
-* @tc.desc  : Test GetCurrentRendererChangeInfos interface for two active renderer stream information
-*             RENDERER_PREPARED:1, RENDERER_RUNNING:2, RENDERER_STOPPED:3, RENDERER_RELEASED:4, RENDERER_PAUSED:5
-*/
+ * @tc.name  : Test GetCurrentRendererChangeInfos API
+ * @tc.number: Audio_Stream_Change_Listner_GetCurrentRendererChangeInfos_006
+ * @tc.desc  : Test GetCurrentRendererChangeInfos interface for two active renderer stream information
+ *             RENDERER_PREPARED:1, RENDERER_RUNNING:2, RENDERER_STOPPED:3, RENDERER_RELEASED:4, RENDERER_PAUSED:5
+ */
 HWTEST_F(AudioStreamManagerUnitTest, Audio_Stream_Change_Listner_GetCurrentRendererChangeInfos_006, TestSize.Level1)
 {
     int32_t ret = -1;
@@ -480,11 +482,11 @@ HWTEST_F(AudioStreamManagerUnitTest, Audio_Stream_Change_Listner_GetCurrentRende
 }
 
 /**
-* @tc.name  : Test GetCurrentRendererChangeInfos API
-* @tc.number: Audio_Stream_Change_Listner_GetCurrentRendererChangeInfos_007
-* @tc.desc  : Test GetCurrentRendererChangeInfos interface to display streams details
-*             RENDERER_PREPARED:1, RENDERER_RUNNING:2, RENDERER_STOPPED:3, RENDERER_RELEASED:4, RENDERER_PAUSED:5
-*/
+ * @tc.name  : Test GetCurrentRendererChangeInfos API
+ * @tc.number: Audio_Stream_Change_Listner_GetCurrentRendererChangeInfos_007
+ * @tc.desc  : Test GetCurrentRendererChangeInfos interface to display streams details
+ *             RENDERER_PREPARED:1, RENDERER_RUNNING:2, RENDERER_STOPPED:3, RENDERER_RELEASED:4, RENDERER_PAUSED:5
+ */
 HWTEST_F(AudioStreamManagerUnitTest, Audio_Stream_Change_Listner_GetCurrentRendererChangeInfos_007, TestSize.Level1)
 {
     int32_t ret = -1;
@@ -495,7 +497,7 @@ HWTEST_F(AudioStreamManagerUnitTest, Audio_Stream_Change_Listner_GetCurrentRende
 
     if (audioRendererChangeInfos.size() > 0) {
         AUDIO_DEBUG_LOG("AudioStreamManagerTest: audioRendererChangeInfos Number of entries %{public}u",
-        static_cast<int32_t>(audioRendererChangeInfos.size()));
+            static_cast<int32_t>(audioRendererChangeInfos.size()));
         uint32_t index = 0;
         for (auto it = audioRendererChangeInfos.begin(); it != audioRendererChangeInfos.end(); it++) {
             AudioRendererChangeInfo audioRendererChangeInfo = **it;
@@ -510,11 +512,11 @@ HWTEST_F(AudioStreamManagerUnitTest, Audio_Stream_Change_Listner_GetCurrentRende
 }
 
 /**
-* @tc.name  : Test GetCurrentRendererChangeInfos API
-* @tc.number: Audio_Stream_Change_Listner_GetCurrentRendererChangeInfos_Stability_001
-* @tc.desc  : Test GetCurrentRendererChangeInfos interface for single active renderer stream in running state
-*             RENDERER_PREPARED:1, RENDERER_RUNNING:2, RENDERER_STOPPED:3, RENDERER_RELEASED:4, RENDERER_PAUSED:5
-*/
+ * @tc.name  : Test GetCurrentRendererChangeInfos API
+ * @tc.number: Audio_Stream_Change_Listner_GetCurrentRendererChangeInfos_Stability_001
+ * @tc.desc  : Test GetCurrentRendererChangeInfos interface for single active renderer stream in running state
+ *             RENDERER_PREPARED:1, RENDERER_RUNNING:2, RENDERER_STOPPED:3, RENDERER_RELEASED:4, RENDERER_PAUSED:5
+ */
 HWTEST_F(AudioStreamManagerUnitTest, Audio_Stream_Change_Listner_GetCurrentRendererChangeInfos_Stability_001,
     TestSize.Level1)
 {
@@ -550,12 +552,12 @@ HWTEST_F(AudioStreamManagerUnitTest, Audio_Stream_Change_Listner_GetCurrentRende
 }
 
 /**
-* @tc.name  : Test GetCurrentRendererChangeInfos API
-* @tc.number: Audio_Stream_Change_Listner_GetCurrentRendererChangeDeviceInfos_001
-* @tc.desc  : Test GetCurrentRendererChangeInfos interface for getting device information for current stream
-*/
-HWTEST_F(AudioStreamManagerUnitTest, Audio_Stream_Change_Listner_GetCurrentRendererChangeDeviceInfos_001,
-    TestSize.Level1)
+ * @tc.name  : Test GetCurrentRendererChangeInfos API
+ * @tc.number: Audio_Stream_Change_Listner_GetCurrentRendererChangeDeviceInfos_001
+ * @tc.desc  : Test GetCurrentRendererChangeInfos interface for getting device information for current stream
+ */
+HWTEST_F(
+    AudioStreamManagerUnitTest, Audio_Stream_Change_Listner_GetCurrentRendererChangeDeviceInfos_001, TestSize.Level1)
 {
     int32_t ret = -1;
     AudioRendererOptions rendererOptions;
@@ -576,14 +578,15 @@ HWTEST_F(AudioStreamManagerUnitTest, Audio_Stream_Change_Listner_GetCurrentRende
         EXPECT_EQ(audioRendererChangeInfos[0]->outputDeviceInfo.deviceRole, DeviceRole::OUTPUT_DEVICE);
         EXPECT_EQ(audioRendererChangeInfos[0]->outputDeviceInfo.deviceType, DeviceType::DEVICE_TYPE_SPEAKER);
         EXPECT_GE(audioRendererChangeInfos[0]->outputDeviceInfo.deviceId, MIN_DEVICE_ID);
-        EXPECT_EQ(true, (*audioRendererChangeInfos[0]->outputDeviceInfo.audioStreamInfo.samplingRate.rbegin()
-            >= SAMPLE_RATE_8000) ||
-            ((*audioRendererChangeInfos[0]->outputDeviceInfo.audioStreamInfo.samplingRate.begin()
-            <= SAMPLE_RATE_96000)));
-        EXPECT_EQ(audioRendererChangeInfos[0]->outputDeviceInfo.audioStreamInfo.encoding,
-            AudioEncodingType::ENCODING_PCM);
-        EXPECT_EQ(true, (*audioRendererChangeInfos[0]->outputDeviceInfo.audioStreamInfo.channels.rbegin() >= MONO)
-            && ((*audioRendererChangeInfos[0]->outputDeviceInfo.audioStreamInfo.channels.begin() <= CHANNEL_8)));
+        EXPECT_EQ(true, (*audioRendererChangeInfos[0]->outputDeviceInfo.audioStreamInfo.samplingRate.rbegin() >=
+                            SAMPLE_RATE_8000) ||
+                            ((*audioRendererChangeInfos[0]->outputDeviceInfo.audioStreamInfo.samplingRate.begin() <=
+                                SAMPLE_RATE_96000)));
+        EXPECT_EQ(
+            audioRendererChangeInfos[0]->outputDeviceInfo.audioStreamInfo.encoding, AudioEncodingType::ENCODING_PCM);
+        EXPECT_EQ(
+            true, (*audioRendererChangeInfos[0]->outputDeviceInfo.audioStreamInfo.channels.rbegin() >= MONO) &&
+                      ((*audioRendererChangeInfos[0]->outputDeviceInfo.audioStreamInfo.channels.begin() <= CHANNEL_8)));
         audioRendererChangeInfos.clear();
     }
 
@@ -600,11 +603,11 @@ HWTEST_F(AudioStreamManagerUnitTest, Audio_Stream_Change_Listner_GetCurrentRende
 }
 
 /**
-* @tc.name  : Test Feature RendererStateChangeCallback
-* @tc.number: Audio_Stream_Change_Listner_RendererStateChangeCallbackTest_001
-* @tc.desc  : Test RendererStateChangeCallback interface in prepared state
-*             RENDERER_PREPARED:1, RENDERER_RUNNING:2, RENDERER_STOPPED:3, RENDERER_RELEASED:4, RENDERER_PAUSED:5
-*/
+ * @tc.name  : Test Feature RendererStateChangeCallback
+ * @tc.number: Audio_Stream_Change_Listner_RendererStateChangeCallbackTest_001
+ * @tc.desc  : Test RendererStateChangeCallback interface in prepared state
+ *             RENDERER_PREPARED:1, RENDERER_RUNNING:2, RENDERER_STOPPED:3, RENDERER_RELEASED:4, RENDERER_PAUSED:5
+ */
 HWTEST_F(AudioStreamManagerUnitTest, Audio_Stream_Change_Listner_RendererStateChangeCallbackTest_001, TestSize.Level0)
 {
     int32_t ret = -1;
@@ -615,8 +618,8 @@ HWTEST_F(AudioStreamManagerUnitTest, Audio_Stream_Change_Listner_RendererStateCh
     g_callbackName = testCaseName;
 
     auto audioRendererStateChangeCallbackTest = make_shared<AudioRendererStateChangeCallbackTest>(testCaseName);
-    callBackSetResult = g_audioManagerInstance->RegisterAudioRendererEventListener(getpid(),
-        audioRendererStateChangeCallbackTest);
+    callBackSetResult =
+        g_audioManagerInstance->RegisterAudioRendererEventListener(getpid(), audioRendererStateChangeCallbackTest);
     EXPECT_EQ(SUCCESS, callBackSetResult);
 
     AudioRendererOptions rendererOptions;
@@ -652,11 +655,11 @@ HWTEST_F(AudioStreamManagerUnitTest, Audio_Stream_Change_Listner_RendererStateCh
 }
 
 /**
-* @tc.name  : Test Feature RendererStateChangeCallback
-* @tc.number: Audio_Stream_Change_Listner_RendererStateChangeCallbackTest_002
-* @tc.desc  : Test RendererStateChangeCallback interface in running state
-*             RENDERER_PREPARED:1, RENDERER_RUNNING:2, RENDERER_STOPPED:3, RENDERER_RELEASED:4, RENDERER_PAUSED:5
-*/
+ * @tc.name  : Test Feature RendererStateChangeCallback
+ * @tc.number: Audio_Stream_Change_Listner_RendererStateChangeCallbackTest_002
+ * @tc.desc  : Test RendererStateChangeCallback interface in running state
+ *             RENDERER_PREPARED:1, RENDERER_RUNNING:2, RENDERER_STOPPED:3, RENDERER_RELEASED:4, RENDERER_PAUSED:5
+ */
 HWTEST_F(AudioStreamManagerUnitTest, Audio_Stream_Change_Listner_RendererStateChangeCallbackTest_002, TestSize.Level1)
 {
     int32_t ret = -1;
@@ -667,8 +670,8 @@ HWTEST_F(AudioStreamManagerUnitTest, Audio_Stream_Change_Listner_RendererStateCh
     g_callbackName = testCaseName;
 
     auto audioRendererStateChangeCallbackTest = make_shared<AudioRendererStateChangeCallbackTest>(testCaseName);
-    callBackSetResult = g_audioManagerInstance->RegisterAudioRendererEventListener(getpid(),
-        audioRendererStateChangeCallbackTest);
+    callBackSetResult =
+        g_audioManagerInstance->RegisterAudioRendererEventListener(getpid(), audioRendererStateChangeCallbackTest);
     EXPECT_EQ(SUCCESS, callBackSetResult);
 
     AudioRendererOptions rendererOptions;
@@ -703,11 +706,11 @@ HWTEST_F(AudioStreamManagerUnitTest, Audio_Stream_Change_Listner_RendererStateCh
 }
 
 /**
-* @tc.name  : Test Feature RendererStateChangeCallback
-* @tc.number: Audio_Stream_Change_Listner_RendererStateChangeCallbackTest_003
-* @tc.desc  : Test RendererStateChangeCallback interface in stop state
-*             RENDERER_PREPARED:1, RENDERER_RUNNING:2, RENDERER_STOPPED:3, RENDERER_RELEASED:4, RENDERER_PAUSED:5
-*/
+ * @tc.name  : Test Feature RendererStateChangeCallback
+ * @tc.number: Audio_Stream_Change_Listner_RendererStateChangeCallbackTest_003
+ * @tc.desc  : Test RendererStateChangeCallback interface in stop state
+ *             RENDERER_PREPARED:1, RENDERER_RUNNING:2, RENDERER_STOPPED:3, RENDERER_RELEASED:4, RENDERER_PAUSED:5
+ */
 HWTEST_F(AudioStreamManagerUnitTest, Audio_Stream_Change_Listner_RendererStateChangeCallbackTest_003, TestSize.Level1)
 {
     int32_t ret = -1;
@@ -723,8 +726,8 @@ HWTEST_F(AudioStreamManagerUnitTest, Audio_Stream_Change_Listner_RendererStateCh
     ASSERT_NE(nullptr, audioRenderer);
 
     auto audioRendererStateChangeCallbackTest = make_shared<AudioRendererStateChangeCallbackTest>(testCaseName);
-    callBackSetResult = g_audioManagerInstance->RegisterAudioRendererEventListener(getpid(),
-        audioRendererStateChangeCallbackTest);
+    callBackSetResult =
+        g_audioManagerInstance->RegisterAudioRendererEventListener(getpid(), audioRendererStateChangeCallbackTest);
 
     bool isStarted = audioRenderer->Start();
     EXPECT_EQ(true, isStarted);
@@ -753,11 +756,11 @@ HWTEST_F(AudioStreamManagerUnitTest, Audio_Stream_Change_Listner_RendererStateCh
 }
 
 /**
-* @tc.name  : Test Feature RendererStateChangeCallback
-* @tc.number: Audio_Stream_Change_Listner_RendererStateChangeCallbackTest_001
-* @tc.desc  : Test RendererStateChangeCallback interface in release state
-*             RENDERER_PREPARED:1, RENDERER_RUNNING:2, RENDERER_STOPPED:3, RENDERER_RELEASED:4, RENDERER_PAUSED:5
-*/
+ * @tc.name  : Test Feature RendererStateChangeCallback
+ * @tc.number: Audio_Stream_Change_Listner_RendererStateChangeCallbackTest_001
+ * @tc.desc  : Test RendererStateChangeCallback interface in release state
+ *             RENDERER_PREPARED:1, RENDERER_RUNNING:2, RENDERER_STOPPED:3, RENDERER_RELEASED:4, RENDERER_PAUSED:5
+ */
 HWTEST_F(AudioStreamManagerUnitTest, Audio_Stream_Change_Listner_RendererStateChangeCallbackTest_004, TestSize.Level1)
 {
     int32_t ret = -1;
@@ -773,8 +776,8 @@ HWTEST_F(AudioStreamManagerUnitTest, Audio_Stream_Change_Listner_RendererStateCh
     ASSERT_NE(nullptr, audioRenderer);
 
     auto audioRendererStateChangeCallbackTest = make_shared<AudioRendererStateChangeCallbackTest>(testCaseName);
-    callBackSetResult = g_audioManagerInstance->RegisterAudioRendererEventListener(getpid(),
-        audioRendererStateChangeCallbackTest);
+    callBackSetResult =
+        g_audioManagerInstance->RegisterAudioRendererEventListener(getpid(), audioRendererStateChangeCallbackTest);
 
     bool isStarted = audioRenderer->Start();
     EXPECT_EQ(true, isStarted);
@@ -804,10 +807,10 @@ HWTEST_F(AudioStreamManagerUnitTest, Audio_Stream_Change_Listner_RendererStateCh
 
 // Capturer Listener Unit Cases
 /**
-* @tc.name  : Test RegisterAudioCapturerEventListener API
-* @tc.number: AudioStreamChangeListnerRegisterAudioCapturerEventListener_001
-* @tc.desc  : Test RegisterAudioCapturerEventListener interface with valid parameters
-*/
+ * @tc.name  : Test RegisterAudioCapturerEventListener API
+ * @tc.number: AudioStreamChangeListnerRegisterAudioCapturerEventListener_001
+ * @tc.desc  : Test RegisterAudioCapturerEventListener interface with valid parameters
+ */
 HWTEST_F(AudioStreamManagerUnitTest, AudioStreamChangeListnerRegisterAudioCapturerEventListener_001, TestSize.Level0)
 {
     int callBackSetResult = -1;
@@ -816,18 +819,18 @@ HWTEST_F(AudioStreamManagerUnitTest, AudioStreamChangeListnerRegisterAudioCaptur
     vector<unique_ptr<AudioCapturerChangeInfo>> audioCapturerChangeInfos;
 
     auto audioCapturerStateChangeCallbackTest = make_shared<AudioCapturerStateChangeCallbackTest>(testCaseName);
-    callBackSetResult = g_audioManagerInstance->RegisterAudioCapturerEventListener(getpid(),
-        audioCapturerStateChangeCallbackTest);
+    callBackSetResult =
+        g_audioManagerInstance->RegisterAudioCapturerEventListener(getpid(), audioCapturerStateChangeCallbackTest);
     EXPECT_EQ(SUCCESS, callBackSetResult);
 
     g_audioManagerInstance->UnregisterAudioCapturerEventListener(getpid());
 }
 
 /**
-* @tc.name  : Test RegisterAudioCapturerEventListener API
-* @tc.number: AudioStreamChangeListnerRegisterAudioCapturerEventListener_002
-* @tc.desc  : Test RegisterAudioCapturerEventListener interface after unregister
-*/
+ * @tc.name  : Test RegisterAudioCapturerEventListener API
+ * @tc.number: AudioStreamChangeListnerRegisterAudioCapturerEventListener_002
+ * @tc.desc  : Test RegisterAudioCapturerEventListener interface after unregister
+ */
 HWTEST_F(AudioStreamManagerUnitTest, AudioStreamChangeListnerRegisterAudioCapturerEventListener_002, TestSize.Level1)
 {
     int callBackSetResult = -1;
@@ -836,25 +839,25 @@ HWTEST_F(AudioStreamManagerUnitTest, AudioStreamChangeListnerRegisterAudioCaptur
     vector<unique_ptr<AudioCapturerChangeInfo>> audioCapturerChangeInfos;
 
     auto audioCapturerStateChangeCallbackTest = make_shared<AudioCapturerStateChangeCallbackTest>(testCaseName);
-    callBackSetResult = g_audioManagerInstance->RegisterAudioCapturerEventListener(getpid(),
-        audioCapturerStateChangeCallbackTest);
+    callBackSetResult =
+        g_audioManagerInstance->RegisterAudioCapturerEventListener(getpid(), audioCapturerStateChangeCallbackTest);
     EXPECT_EQ(SUCCESS, callBackSetResult);
 
     g_audioManagerInstance->UnregisterAudioCapturerEventListener(getpid());
 
     auto audioCapturerStateChangeCallbackTest2 = make_shared<AudioCapturerStateChangeCallbackTest>(testCaseName);
-    callBackSetResult = g_audioManagerInstance->RegisterAudioCapturerEventListener(getpid(),
-        audioCapturerStateChangeCallbackTest2);
+    callBackSetResult =
+        g_audioManagerInstance->RegisterAudioCapturerEventListener(getpid(), audioCapturerStateChangeCallbackTest2);
     EXPECT_EQ(SUCCESS, callBackSetResult);
 
     g_audioManagerInstance->UnregisterAudioCapturerEventListener(getpid());
 }
 
 /**
-* @tc.name  : Test RegisterAudioCapturerEventListener API
-* @tc.number: AudioStreamChangeListnerRegisterAudioCapturerEventListener_003
-* @tc.desc  : Test RegisterAudioCapturerEventListener interface with null callback
-*/
+ * @tc.name  : Test RegisterAudioCapturerEventListener API
+ * @tc.number: AudioStreamChangeListnerRegisterAudioCapturerEventListener_003
+ * @tc.desc  : Test RegisterAudioCapturerEventListener interface with null callback
+ */
 HWTEST_F(AudioStreamManagerUnitTest, AudioStreamChangeListnerRegisterAudioCapturerEventListener_003, TestSize.Level1)
 {
     int callBackSetResult = -1;
@@ -864,10 +867,10 @@ HWTEST_F(AudioStreamManagerUnitTest, AudioStreamChangeListnerRegisterAudioCaptur
 }
 
 /**
-* @tc.name  : Test RegisterAudioCapturerEventListener API
-* @tc.number: AudioStreamChangeListnerRegisterAudioCapturerEventListener_004
-* @tc.desc  : Test RegisterAudioCapturerEventListener interface with valid parameter after nullptr callback
-*/
+ * @tc.name  : Test RegisterAudioCapturerEventListener API
+ * @tc.number: AudioStreamChangeListnerRegisterAudioCapturerEventListener_004
+ * @tc.desc  : Test RegisterAudioCapturerEventListener interface with valid parameter after nullptr callback
+ */
 HWTEST_F(AudioStreamManagerUnitTest, AudioStreamChangeListnerRegisterAudioCapturerEventListener_004, TestSize.Level1)
 {
     int callBackSetResult = -1;
@@ -877,20 +880,20 @@ HWTEST_F(AudioStreamManagerUnitTest, AudioStreamChangeListnerRegisterAudioCaptur
     EXPECT_NE(SUCCESS, callBackSetResult);
 
     auto audioCapturerStateChangeCallbackTest2 = make_shared<AudioCapturerStateChangeCallbackTest>(testCaseName);
-    callBackSetResult = g_audioManagerInstance->RegisterAudioCapturerEventListener(getpid(),
-        audioCapturerStateChangeCallbackTest2);
+    callBackSetResult =
+        g_audioManagerInstance->RegisterAudioCapturerEventListener(getpid(), audioCapturerStateChangeCallbackTest2);
     EXPECT_EQ(SUCCESS, callBackSetResult);
 
     g_audioManagerInstance->UnregisterAudioCapturerEventListener(getpid());
 }
 
 /**
-* @tc.name  : Test UnregisterAudioCapturerEventListener API
-* @tc.number: Audio_Stream_Change_Listner_UnregisterAudioCapturerEventListener_001
-* @tc.desc  : Test UnregisterAudioCapturerEventListener interface with valid parameters
-*/
-HWTEST_F(AudioStreamManagerUnitTest, Audio_Stream_Change_Listner_UnregisterAudioCapturerEventListener_001,
-    TestSize.Level0)
+ * @tc.name  : Test UnregisterAudioCapturerEventListener API
+ * @tc.number: Audio_Stream_Change_Listner_UnregisterAudioCapturerEventListener_001
+ * @tc.desc  : Test UnregisterAudioCapturerEventListener interface with valid parameters
+ */
+HWTEST_F(
+    AudioStreamManagerUnitTest, Audio_Stream_Change_Listner_UnregisterAudioCapturerEventListener_001, TestSize.Level0)
 {
     int callBackSetResult = -1;
     int callBackUnSetResult = -1;
@@ -902,8 +905,8 @@ HWTEST_F(AudioStreamManagerUnitTest, Audio_Stream_Change_Listner_UnregisterAudio
     EXPECT_NE(SUCCESS, callBackSetResult);
 
     auto audioCapturerStateChangeCallbackTest2 = make_shared<AudioCapturerStateChangeCallbackTest>(testCaseName);
-    callBackSetResult = g_audioManagerInstance->RegisterAudioCapturerEventListener(getpid(),
-        audioCapturerStateChangeCallbackTest2);
+    callBackSetResult =
+        g_audioManagerInstance->RegisterAudioCapturerEventListener(getpid(), audioCapturerStateChangeCallbackTest2);
     EXPECT_EQ(SUCCESS, callBackSetResult);
 
     callBackUnSetResult = g_audioManagerInstance->UnregisterAudioCapturerEventListener(getpid());
@@ -911,12 +914,12 @@ HWTEST_F(AudioStreamManagerUnitTest, Audio_Stream_Change_Listner_UnregisterAudio
 }
 
 /**
-* @tc.name  : Test UnregisterAudioCapturerEventListener API
-* @tc.number: Audio_Stream_Change_Listner_UnregisterAudioCapturerEventListener_002
-* @tc.desc  : Test UnregisterAudioCapturerEventListener interface without register event
-*/
-HWTEST_F(AudioStreamManagerUnitTest, Audio_Stream_Change_Listner_UnregisterAudioCapturerEventListener_002,
-    TestSize.Level1)
+ * @tc.name  : Test UnregisterAudioCapturerEventListener API
+ * @tc.number: Audio_Stream_Change_Listner_UnregisterAudioCapturerEventListener_002
+ * @tc.desc  : Test UnregisterAudioCapturerEventListener interface without register event
+ */
+HWTEST_F(
+    AudioStreamManagerUnitTest, Audio_Stream_Change_Listner_UnregisterAudioCapturerEventListener_002, TestSize.Level1)
 {
     int callBackUnSetResult = -1;
 
@@ -928,20 +931,20 @@ HWTEST_F(AudioStreamManagerUnitTest, Audio_Stream_Change_Listner_UnregisterAudio
 }
 
 /**
-* @tc.name  : Test UnregisterAudioCapturerEventListener API
-* @tc.number: Audio_Stream_Change_Listner_UnregisterAudioCapturerEventListener_003
-* @tc.desc  : Test UnregisterAudioCapturerEventListener interface with multiple register and unregister
-*/
-HWTEST_F(AudioStreamManagerUnitTest, Audio_Stream_Change_Listner_UnregisterAudioCapturerEventListener_003,
-    TestSize.Level1)
+ * @tc.name  : Test UnregisterAudioCapturerEventListener API
+ * @tc.number: Audio_Stream_Change_Listner_UnregisterAudioCapturerEventListener_003
+ * @tc.desc  : Test UnregisterAudioCapturerEventListener interface with multiple register and unregister
+ */
+HWTEST_F(
+    AudioStreamManagerUnitTest, Audio_Stream_Change_Listner_UnregisterAudioCapturerEventListener_003, TestSize.Level1)
 {
     int callBackSetResult = -1;
     int callBackUnSetResult = -1;
     std::string testCaseName("Audio_Stream_Change_Listner_UnregisterAudioCapturerEventListener_003");
 
     auto audioCapturerStateChangeCallbackTest = make_shared<AudioCapturerStateChangeCallbackTest>(testCaseName);
-    callBackSetResult = g_audioManagerInstance->RegisterAudioCapturerEventListener(getpid(),
-        audioCapturerStateChangeCallbackTest);
+    callBackSetResult =
+        g_audioManagerInstance->RegisterAudioCapturerEventListener(getpid(), audioCapturerStateChangeCallbackTest);
     EXPECT_EQ(SUCCESS, callBackSetResult);
 
     callBackUnSetResult = g_audioManagerInstance->UnregisterAudioCapturerEventListener(getpid());
@@ -951,8 +954,8 @@ HWTEST_F(AudioStreamManagerUnitTest, Audio_Stream_Change_Listner_UnregisterAudio
     EXPECT_NE(SUCCESS, callBackSetResult);
 
     auto audioCapturerStateChangeCallbackTest2 = make_shared<AudioCapturerStateChangeCallbackTest>(testCaseName);
-    callBackSetResult = g_audioManagerInstance->RegisterAudioCapturerEventListener(getpid(),
-        audioCapturerStateChangeCallbackTest2);
+    callBackSetResult =
+        g_audioManagerInstance->RegisterAudioCapturerEventListener(getpid(), audioCapturerStateChangeCallbackTest2);
     EXPECT_EQ(SUCCESS, callBackSetResult);
 
     callBackUnSetResult = g_audioManagerInstance->UnregisterAudioCapturerEventListener(getpid());
@@ -963,11 +966,11 @@ HWTEST_F(AudioStreamManagerUnitTest, Audio_Stream_Change_Listner_UnregisterAudio
 }
 
 /**
-* @tc.name  : Test GetCurrentCapturerChangeInfos API
-* @tc.number: Audio_Stream_Change_Listner_GetCurrentCapturerChangeInfos_001
-* @tc.desc  : Test GetCurrentCapturerChangeInfos interface for single active stream in prepared state
-*             CAPTURER_PREPARED:1 CAPTURER_RUNNING:2 CAPTURER_STOPPED:3 CAPTURER_RELEASED:4 CAPTURER_PAUSED:5
-*/
+ * @tc.name  : Test GetCurrentCapturerChangeInfos API
+ * @tc.number: Audio_Stream_Change_Listner_GetCurrentCapturerChangeInfos_001
+ * @tc.desc  : Test GetCurrentCapturerChangeInfos interface for single active stream in prepared state
+ *             CAPTURER_PREPARED:1 CAPTURER_RUNNING:2 CAPTURER_STOPPED:3 CAPTURER_RELEASED:4 CAPTURER_PAUSED:5
+ */
 HWTEST_F(AudioStreamManagerUnitTest, Audio_Stream_Change_Listner_GetCurrentCapturerChangeInfos_001, TestSize.Level0)
 {
     int32_t ret = -1;
@@ -992,11 +995,11 @@ HWTEST_F(AudioStreamManagerUnitTest, Audio_Stream_Change_Listner_GetCurrentCaptu
 }
 
 /**
-* @tc.name  : Test GetCurrentCapturerChangeInfos API
-* @tc.number: Audio_Stream_Change_Listner_GetCurrentCapturerChangeInfos_002
-* @tc.desc  : Test GetCurrentCapturerChangeInfos interface while no stream active
-*             CAPTURER_PREPARED:1 CAPTURER_RUNNING:2 CAPTURER_STOPPED:3 CAPTURER_RELEASED:4 CAPTURER_PAUSED:5
-*/
+ * @tc.name  : Test GetCurrentCapturerChangeInfos API
+ * @tc.number: Audio_Stream_Change_Listner_GetCurrentCapturerChangeInfos_002
+ * @tc.desc  : Test GetCurrentCapturerChangeInfos interface while no stream active
+ *             CAPTURER_PREPARED:1 CAPTURER_RUNNING:2 CAPTURER_STOPPED:3 CAPTURER_RELEASED:4 CAPTURER_PAUSED:5
+ */
 HWTEST_F(AudioStreamManagerUnitTest, Audio_Stream_Change_Listner_GetCurrentCapturerChangeInfos_002, TestSize.Level1)
 {
     int32_t ret = -1;
@@ -1008,11 +1011,11 @@ HWTEST_F(AudioStreamManagerUnitTest, Audio_Stream_Change_Listner_GetCurrentCaptu
 }
 
 /**
-* @tc.name  : Test GetCurrentCapturerChangeInfos API
-* @tc.number: Audio_Stream_Change_Listner_GetCurrentCapturerChangeInfos_003
-* @tc.desc  : Test GetCurrentCapturerChangeInfos interface for single active stream in running state
-*             CAPTURER_PREPARED:1 CAPTURER_RUNNING:2 CAPTURER_STOPPED:3 CAPTURER_RELEASED:4 CAPTURER_PAUSED:5
-*/
+ * @tc.name  : Test GetCurrentCapturerChangeInfos API
+ * @tc.number: Audio_Stream_Change_Listner_GetCurrentCapturerChangeInfos_003
+ * @tc.desc  : Test GetCurrentCapturerChangeInfos interface for single active stream in running state
+ *             CAPTURER_PREPARED:1 CAPTURER_RUNNING:2 CAPTURER_STOPPED:3 CAPTURER_RELEASED:4 CAPTURER_PAUSED:5
+ */
 HWTEST_F(AudioStreamManagerUnitTest, Audio_Stream_Change_Listner_GetCurrentCapturerChangeInfos_003, TestSize.Level1)
 {
     int32_t ret = -1;
@@ -1043,11 +1046,11 @@ HWTEST_F(AudioStreamManagerUnitTest, Audio_Stream_Change_Listner_GetCurrentCaptu
 }
 
 /**
-* @tc.name  : Test GetCurrentCapturerChangeInfos API
-* @tc.number: Audio_Stream_Change_Listner_GetCurrentCapturerChangeInfos_004
-* @tc.desc  : Test GetCurrentCapturerChangeInfos interface for single active stream in pause state
-*             CAPTURER_PREPARED:1 CAPTURER_RUNNING:2 CAPTURER_STOPPED:3 CAPTURER_RELEASED:4 CAPTURER_PAUSED:5
-*/
+ * @tc.name  : Test GetCurrentCapturerChangeInfos API
+ * @tc.number: Audio_Stream_Change_Listner_GetCurrentCapturerChangeInfos_004
+ * @tc.desc  : Test GetCurrentCapturerChangeInfos interface for single active stream in pause state
+ *             CAPTURER_PREPARED:1 CAPTURER_RUNNING:2 CAPTURER_STOPPED:3 CAPTURER_RELEASED:4 CAPTURER_PAUSED:5
+ */
 HWTEST_F(AudioStreamManagerUnitTest, Audio_Stream_Change_Listner_GetCurrentCapturerChangeInfos_004, TestSize.Level1)
 {
     int32_t ret = -1;
@@ -1079,11 +1082,11 @@ HWTEST_F(AudioStreamManagerUnitTest, Audio_Stream_Change_Listner_GetCurrentCaptu
 }
 
 /**
-* @tc.name  : Test GetCurrentCapturerChangeInfos API
-* @tc.number: Audio_Stream_Change_Listner_GetCurrentCapturerChangeInfos_005
-* @tc.desc  : Test GetCurrentCapturerChangeInfos interface for single active stream in stop state
-*             CAPTURER_PREPARED:1 CAPTURER_RUNNING:2 CAPTURER_STOPPED:3 CAPTURER_RELEASED:4 CAPTURER_PAUSED:5
-*/
+ * @tc.name  : Test GetCurrentCapturerChangeInfos API
+ * @tc.number: Audio_Stream_Change_Listner_GetCurrentCapturerChangeInfos_005
+ * @tc.desc  : Test GetCurrentCapturerChangeInfos interface for single active stream in stop state
+ *             CAPTURER_PREPARED:1 CAPTURER_RUNNING:2 CAPTURER_STOPPED:3 CAPTURER_RELEASED:4 CAPTURER_PAUSED:5
+ */
 HWTEST_F(AudioStreamManagerUnitTest, Audio_Stream_Change_Listner_GetCurrentCapturerChangeInfos_005, TestSize.Level1)
 {
     int32_t ret = -1;
@@ -1113,11 +1116,11 @@ HWTEST_F(AudioStreamManagerUnitTest, Audio_Stream_Change_Listner_GetCurrentCaptu
 }
 
 /**
-* @tc.name  : Test GetCurrentCapturerChangeInfos API
-* @tc.number: Audio_Stream_Change_Listner_GetCurrentCapturerChangeInfos_006
-* @tc.desc  : Test GetCurrentCapturerChangeInfos interface for single active stream in stop state in release state
-*             CAPTURER_PREPARED:1 CAPTURER_RUNNING:2 CAPTURER_STOPPED:3 CAPTURER_RELEASED:4 CAPTURER_PAUSED:5
-*/
+ * @tc.name  : Test GetCurrentCapturerChangeInfos API
+ * @tc.number: Audio_Stream_Change_Listner_GetCurrentCapturerChangeInfos_006
+ * @tc.desc  : Test GetCurrentCapturerChangeInfos interface for single active stream in stop state in release state
+ *             CAPTURER_PREPARED:1 CAPTURER_RUNNING:2 CAPTURER_STOPPED:3 CAPTURER_RELEASED:4 CAPTURER_PAUSED:5
+ */
 HWTEST_F(AudioStreamManagerUnitTest, Audio_Stream_Change_Listner_GetCurrentCapturerChangeInfos_006, TestSize.Level1)
 {
     int32_t ret = -1;
@@ -1143,11 +1146,11 @@ HWTEST_F(AudioStreamManagerUnitTest, Audio_Stream_Change_Listner_GetCurrentCaptu
 }
 
 /**
-* @tc.name  : Test GetCurrentCapturerChangeInfos API
-* @tc.number: Audio_Stream_Change_Listner_GetCurrentCapturerChangeInfos_007
-* @tc.desc  : Test GetCurrentCapturerChangeInfos interface. Returns current two capturer stream information
-*             CAPTURER_PREPARED:1 CAPTURER_RUNNING:2 CAPTURER_STOPPED:3 CAPTURER_RELEASED:4 CAPTURER_PAUSED:5
-*/
+ * @tc.name  : Test GetCurrentCapturerChangeInfos API
+ * @tc.number: Audio_Stream_Change_Listner_GetCurrentCapturerChangeInfos_007
+ * @tc.desc  : Test GetCurrentCapturerChangeInfos interface. Returns current two capturer stream information
+ *             CAPTURER_PREPARED:1 CAPTURER_RUNNING:2 CAPTURER_STOPPED:3 CAPTURER_RELEASED:4 CAPTURER_PAUSED:5
+ */
 HWTEST_F(AudioStreamManagerUnitTest, Audio_Stream_Change_Listner_GetCurrentCapturerChangeInfos_007, TestSize.Level1)
 {
     int32_t ret = -1;
@@ -1191,11 +1194,11 @@ HWTEST_F(AudioStreamManagerUnitTest, Audio_Stream_Change_Listner_GetCurrentCaptu
 }
 
 /**
-* @tc.name  : TestGetCurrentCapturerChangeInfos API
-* @tc.number: Audio_Stream_Change_Listner_GetCurrentCapturerChangeInfos_008
-* @tc.desc  : Test GetCurrentRendererChangeInfos interface to display streams details
-*             CAPTURER_PREPARED:1 CAPTURER_RUNNING:2 CAPTURER_STOPPED:3 CAPTURER_RELEASED:4 CAPTURER_PAUSED:5
-*/
+ * @tc.name  : TestGetCurrentCapturerChangeInfos API
+ * @tc.number: Audio_Stream_Change_Listner_GetCurrentCapturerChangeInfos_008
+ * @tc.desc  : Test GetCurrentRendererChangeInfos interface to display streams details
+ *             CAPTURER_PREPARED:1 CAPTURER_RUNNING:2 CAPTURER_STOPPED:3 CAPTURER_RELEASED:4 CAPTURER_PAUSED:5
+ */
 HWTEST_F(AudioStreamManagerUnitTest, Audio_Stream_Change_Listner_GetCurrentCapturerChangeInfos_008, TestSize.Level1)
 {
     int32_t ret = -1;
@@ -1206,7 +1209,7 @@ HWTEST_F(AudioStreamManagerUnitTest, Audio_Stream_Change_Listner_GetCurrentCaptu
 
     if (audioCapturerChangeInfos.size() > 0) {
         AUDIO_DEBUG_LOG("AudioStreamManagerTest: audioCapturerChangeInfos Number of entries %{public}u",
-        static_cast<int32_t>(audioCapturerChangeInfos.size()));
+            static_cast<int32_t>(audioCapturerChangeInfos.size()));
         uint32_t index = 0;
         for (auto it = audioCapturerChangeInfos.begin(); it != audioCapturerChangeInfos.end(); it++) {
             AudioCapturerChangeInfo audioCapturerChangeInfo = **it;
@@ -1221,11 +1224,11 @@ HWTEST_F(AudioStreamManagerUnitTest, Audio_Stream_Change_Listner_GetCurrentCaptu
 }
 
 /**
-* @tc.name  : Test GetCurrentCapturerChangeInfos API
-* @tc.number: Audio_Audio_Stream_Change_Listner_GetCurrentCapturerChangeInfos__Stability_001
-* @tc.desc  : Test GetCurrentCapturerChangeInfos interface stability
-*             CAPTURER_PREPARED:1 CAPTURER_RUNNING:2 CAPTURER_STOPPED:3 CAPTURER_RELEASED:4 CAPTURER_PAUSED:5
-*/
+ * @tc.name  : Test GetCurrentCapturerChangeInfos API
+ * @tc.number: Audio_Audio_Stream_Change_Listner_GetCurrentCapturerChangeInfos__Stability_001
+ * @tc.desc  : Test GetCurrentCapturerChangeInfos interface stability
+ *             CAPTURER_PREPARED:1 CAPTURER_RUNNING:2 CAPTURER_STOPPED:3 CAPTURER_RELEASED:4 CAPTURER_PAUSED:5
+ */
 HWTEST_F(AudioStreamManagerUnitTest, Audio_Stream_Change_Listner_GetCurrentCapturerChangeInfos__Stability_001,
     TestSize.Level1)
 {
@@ -1261,10 +1264,10 @@ HWTEST_F(AudioStreamManagerUnitTest, Audio_Stream_Change_Listner_GetCurrentCaptu
 }
 
 /**
-* @tc.name  : Test GetCurrentCapturerChangeInfos API
-* @tc.number: AudioStreamChangeListnerGetCurrentCapturerChangeDeviceInfos_001
-* @tc.desc  : Test GetCurrentCapturerChangeInfos interface for getting device information for current stream
-*/
+ * @tc.name  : Test GetCurrentCapturerChangeInfos API
+ * @tc.number: AudioStreamChangeListnerGetCurrentCapturerChangeDeviceInfos_001
+ * @tc.desc  : Test GetCurrentCapturerChangeInfos interface for getting device information for current stream
+ */
 HWTEST_F(AudioStreamManagerUnitTest, AudioStreamChangeListnerGetCurrentCapturerChangeDeviceInfos_001, TestSize.Level1)
 {
     int32_t ret = -1;
@@ -1284,12 +1287,14 @@ HWTEST_F(AudioStreamManagerUnitTest, AudioStreamChangeListnerGetCurrentCapturerC
     EXPECT_EQ(audioCapturerChangeInfos[0]->inputDeviceInfo.deviceRole, DeviceRole::INPUT_DEVICE);
     EXPECT_EQ(audioCapturerChangeInfos[0]->inputDeviceInfo.deviceType, DeviceType::DEVICE_TYPE_MIC);
     EXPECT_GE(audioCapturerChangeInfos[0]->inputDeviceInfo.deviceId, MIN_DEVICE_ID);
-    EXPECT_EQ(true, (*audioCapturerChangeInfos[0]->inputDeviceInfo.audioStreamInfo.samplingRate.rbegin()
-        >= SAMPLE_RATE_8000)
-        || ((*audioCapturerChangeInfos[0]->inputDeviceInfo.audioStreamInfo.samplingRate.begin() <= SAMPLE_RATE_96000)));
+    EXPECT_EQ(true,
+        (*audioCapturerChangeInfos[0]->inputDeviceInfo.audioStreamInfo.samplingRate.rbegin() >= SAMPLE_RATE_8000) ||
+            ((*audioCapturerChangeInfos[0]->inputDeviceInfo.audioStreamInfo.samplingRate.begin() <=
+                SAMPLE_RATE_96000)));
     EXPECT_EQ(audioCapturerChangeInfos[0]->inputDeviceInfo.audioStreamInfo.encoding, AudioEncodingType::ENCODING_PCM);
-    EXPECT_EQ(true, (*audioCapturerChangeInfos[0]->inputDeviceInfo.audioStreamInfo.channels.rbegin() >= MONO)
-        && ((*audioCapturerChangeInfos[0]->inputDeviceInfo.audioStreamInfo.channels.begin() <= CHANNEL_8)));
+    EXPECT_EQ(
+        true, (*audioCapturerChangeInfos[0]->inputDeviceInfo.audioStreamInfo.channels.rbegin() >= MONO) &&
+                  ((*audioCapturerChangeInfos[0]->inputDeviceInfo.audioStreamInfo.channels.begin() <= CHANNEL_8)));
 
     bool isStopped = audioCapturer->Stop();
     EXPECT_EQ(true, isStopped);
@@ -1304,11 +1309,11 @@ HWTEST_F(AudioStreamManagerUnitTest, AudioStreamChangeListnerGetCurrentCapturerC
 }
 
 /**
-* @tc.name  : Test Feature CapturerStateChangeCallback
-* @tc.number: Audio_Stream_Change_Listner_CapturerStateChangeCallbackTest_001
-* @tc.desc  : Test CapturerStateChangeCallback interface in prepared state
-*             CAPTURER_PREPARED:1 CAPTURER_RUNNING:2 CAPTURER_STOPPED:3 CAPTURER_RELEASED:4 CAPTURER_PAUSED:5
-*/
+ * @tc.name  : Test Feature CapturerStateChangeCallback
+ * @tc.number: Audio_Stream_Change_Listner_CapturerStateChangeCallbackTest_001
+ * @tc.desc  : Test CapturerStateChangeCallback interface in prepared state
+ *             CAPTURER_PREPARED:1 CAPTURER_RUNNING:2 CAPTURER_STOPPED:3 CAPTURER_RELEASED:4 CAPTURER_PAUSED:5
+ */
 HWTEST_F(AudioStreamManagerUnitTest, Audio_Stream_Change_Listner_CapturerStateChangeCallbackTest_001, TestSize.Level0)
 {
     int32_t ret = -1;
@@ -1319,8 +1324,8 @@ HWTEST_F(AudioStreamManagerUnitTest, Audio_Stream_Change_Listner_CapturerStateCh
     g_callbackName = testCaseName;
 
     auto audioCapturerStateChangeCallbackTest = make_shared<AudioCapturerStateChangeCallbackTest>(testCaseName);
-    callBackSetResult = g_audioManagerInstance->RegisterAudioCapturerEventListener(getpid(),
-        audioCapturerStateChangeCallbackTest);
+    callBackSetResult =
+        g_audioManagerInstance->RegisterAudioCapturerEventListener(getpid(), audioCapturerStateChangeCallbackTest);
     EXPECT_EQ(SUCCESS, callBackSetResult);
 
     AudioCapturerOptions capturerOptions;
@@ -1359,11 +1364,11 @@ HWTEST_F(AudioStreamManagerUnitTest, Audio_Stream_Change_Listner_CapturerStateCh
 }
 
 /**
-* @tc.name  : Test Feature CapturerStateChangeCallback
-* @tc.number: Audio_Stream_Change_Listner_CapturerStateChangeCallbackTest_002
-* @tc.desc  : Test CapturerStateChangeCallbackT interface in running state
-*             CAPTURER_PREPARED:1 CAPTURER_RUNNING:2 CAPTURER_STOPPED:3 CAPTURER_RELEASED:4 CAPTURER_PAUSED:5
-*/
+ * @tc.name  : Test Feature CapturerStateChangeCallback
+ * @tc.number: Audio_Stream_Change_Listner_CapturerStateChangeCallbackTest_002
+ * @tc.desc  : Test CapturerStateChangeCallbackT interface in running state
+ *             CAPTURER_PREPARED:1 CAPTURER_RUNNING:2 CAPTURER_STOPPED:3 CAPTURER_RELEASED:4 CAPTURER_PAUSED:5
+ */
 HWTEST_F(AudioStreamManagerUnitTest, Audio_Stream_Change_Listner_CapturerStateChangeCallbackTest_002, TestSize.Level1)
 {
     int32_t ret = -1;
@@ -1374,8 +1379,8 @@ HWTEST_F(AudioStreamManagerUnitTest, Audio_Stream_Change_Listner_CapturerStateCh
     g_callbackName = testCaseName;
 
     auto audioCapturerStateChangeCallbackTest = make_shared<AudioCapturerStateChangeCallbackTest>(testCaseName);
-    callBackSetResult = g_audioManagerInstance->RegisterAudioCapturerEventListener(getpid(),
-        audioCapturerStateChangeCallbackTest);
+    callBackSetResult =
+        g_audioManagerInstance->RegisterAudioCapturerEventListener(getpid(), audioCapturerStateChangeCallbackTest);
     EXPECT_EQ(SUCCESS, callBackSetResult);
 
     AudioCapturerOptions capturerOptions;
@@ -1411,13 +1416,12 @@ HWTEST_F(AudioStreamManagerUnitTest, Audio_Stream_Change_Listner_CapturerStateCh
 }
 
 /**
-* @tc.name  : Test Feature CapturerStateChangeCallback
-* @tc.number: Audio_Stream_Change_Listner_CapturerStateChangeCallbackTest_003
-* @tc.desc  : Test CapturerStateChangeCallbackT interface in stop state
-*             CAPTURER_PREPARED:1 CAPTURER_RUNNING:2 CAPTURER_STOPPED:3 CAPTURER_RELEASED:4 CAPTURER_PAUSED:5
-*/
-HWTEST_F(AudioStreamManagerUnitTest, Audio_Stream_Change_Listner_CapturerStateChangeCallbackTest_003,
-    TestSize.Level1)
+ * @tc.name  : Test Feature CapturerStateChangeCallback
+ * @tc.number: Audio_Stream_Change_Listner_CapturerStateChangeCallbackTest_003
+ * @tc.desc  : Test CapturerStateChangeCallbackT interface in stop state
+ *             CAPTURER_PREPARED:1 CAPTURER_RUNNING:2 CAPTURER_STOPPED:3 CAPTURER_RELEASED:4 CAPTURER_PAUSED:5
+ */
+HWTEST_F(AudioStreamManagerUnitTest, Audio_Stream_Change_Listner_CapturerStateChangeCallbackTest_003, TestSize.Level1)
 {
     int32_t ret = -1;
     [[maybe_unused]] int callBackSetResult;
@@ -1432,8 +1436,8 @@ HWTEST_F(AudioStreamManagerUnitTest, Audio_Stream_Change_Listner_CapturerStateCh
     ASSERT_NE(nullptr, audioCapturer);
 
     auto audioCapturerStateChangeCallbackTest = make_shared<AudioCapturerStateChangeCallbackTest>(testCaseName);
-    callBackSetResult = g_audioManagerInstance->RegisterAudioCapturerEventListener(getpid(),
-        audioCapturerStateChangeCallbackTest);
+    callBackSetResult =
+        g_audioManagerInstance->RegisterAudioCapturerEventListener(getpid(), audioCapturerStateChangeCallbackTest);
 
     bool isStarted = audioCapturer->Start();
     EXPECT_EQ(true, isStarted);
@@ -1463,11 +1467,11 @@ HWTEST_F(AudioStreamManagerUnitTest, Audio_Stream_Change_Listner_CapturerStateCh
 }
 
 /**
-* @tc.name  : Test Feature CapturerStateChangeCallback
-* @tc.number: Audio_Stream_Change_Listner_CapturerStateChangeCallbackTest_004
-* @tc.desc  : Test CapturerStateChangeCallbackT interface in stop state
-*             CAPTURER_PREPARED:1 CAPTURER_RUNNING:2 CAPTURER_STOPPED:3 CAPTURER_RELEASED:4 CAPTURER_PAUSED:5
-*/
+ * @tc.name  : Test Feature CapturerStateChangeCallback
+ * @tc.number: Audio_Stream_Change_Listner_CapturerStateChangeCallbackTest_004
+ * @tc.desc  : Test CapturerStateChangeCallbackT interface in stop state
+ *             CAPTURER_PREPARED:1 CAPTURER_RUNNING:2 CAPTURER_STOPPED:3 CAPTURER_RELEASED:4 CAPTURER_PAUSED:5
+ */
 HWTEST_F(AudioStreamManagerUnitTest, Audio_Stream_Change_Listner_CapturerStateChangeCallbackTest_004, TestSize.Level1)
 {
     int32_t ret = -1;
@@ -1483,8 +1487,8 @@ HWTEST_F(AudioStreamManagerUnitTest, Audio_Stream_Change_Listner_CapturerStateCh
     ASSERT_NE(nullptr, audioCapturer);
 
     auto audioCapturerStateChangeCallbackTest = make_shared<AudioCapturerStateChangeCallbackTest>(testCaseName);
-    callBackSetResult = g_audioManagerInstance->RegisterAudioCapturerEventListener(getpid(),
-        audioCapturerStateChangeCallbackTest);
+    callBackSetResult =
+        g_audioManagerInstance->RegisterAudioCapturerEventListener(getpid(), audioCapturerStateChangeCallbackTest);
 
     bool isStarted = audioCapturer->Start();
     EXPECT_EQ(true, isStarted);
@@ -1515,10 +1519,10 @@ HWTEST_F(AudioStreamManagerUnitTest, Audio_Stream_Change_Listner_CapturerStateCh
 }
 
 /**
-* @tc.name  : Test IsAudioRendererLowLatencySupported API
-* @tc.number: Audio_Stream_IsAudioRendererLowLatencySupported_001
-* @tc.desc  : Test IsAudioRendererLowLatencySupported interface
-*/
+ * @tc.name  : Test IsAudioRendererLowLatencySupported API
+ * @tc.number: Audio_Stream_IsAudioRendererLowLatencySupported_001
+ * @tc.desc  : Test IsAudioRendererLowLatencySupported interface
+ */
 HWTEST_F(AudioStreamManagerUnitTest, Audio_Stream_IsAudioRendererLowLatencySupported_001, TestSize.Level1)
 {
     AudioCapturerOptions capturerOptions;

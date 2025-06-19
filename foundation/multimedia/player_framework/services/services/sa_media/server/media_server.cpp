@@ -23,7 +23,7 @@
 #include "mem_mgr_proxy.h"
 
 namespace {
-constexpr OHOS::HiviewDFX::HiLogLabel LABEL = {LOG_CORE, LOG_DOMAIN_PLAYER, "MediaServer"};
+constexpr OHOS::HiviewDFX::HiLogLabel LABEL = { LOG_CORE, LOG_DOMAIN_PLAYER, "MediaServer" };
 }
 
 namespace OHOS {
@@ -33,8 +33,7 @@ constexpr int32_t SYSTEM_STATUS_STOP = 0;
 constexpr int32_t SYSTEM_PROCESS_TYPE = 1;
 
 REGISTER_SYSTEM_ABILITY_BY_ID(MediaServer, PLAYER_DISTRIBUTED_SERVICE_ID, true)
-MediaServer::MediaServer(int32_t systemAbilityId, bool runOnCreate)
-    : SystemAbility(systemAbilityId, runOnCreate)
+MediaServer::MediaServer(int32_t systemAbilityId, bool runOnCreate) : SystemAbility(systemAbilityId, runOnCreate)
 {
     MEDIA_LOGD("0x%{public}06" PRIXPTR " Instances create", FAKE_POINTER(this));
 }
@@ -60,22 +59,22 @@ void MediaServer::OnStart()
 void MediaServer::OnStop()
 {
     MEDIA_LOGD("MediaServer OnStop");
-    Memory::MemMgrClient::GetInstance().NotifyProcessStatus(getpid(),
-        SYSTEM_PROCESS_TYPE, SYSTEM_STATUS_STOP, OHOS::PLAYER_DISTRIBUTED_SERVICE_ID);
+    Memory::MemMgrClient::GetInstance().NotifyProcessStatus(
+        getpid(), SYSTEM_PROCESS_TYPE, SYSTEM_STATUS_STOP, OHOS::PLAYER_DISTRIBUTED_SERVICE_ID);
 }
 
-void MediaServer::OnAddSystemAbility(int32_t systemAbilityId, const std::string &deviceId)
+void MediaServer::OnAddSystemAbility(int32_t systemAbilityId, const std::string& deviceId)
 {
     MEDIA_LOGD("OnAddSystemAbility systemAbilityId:%{public}d", systemAbilityId);
     if (systemAbilityId == MEMORY_MANAGER_SA_ID) {
-        Memory::MemMgrClient::GetInstance().NotifyProcessStatus(getpid(),
-            SYSTEM_PROCESS_TYPE, SYSTEM_STATUS_START, OHOS::PLAYER_DISTRIBUTED_SERVICE_ID);
+        Memory::MemMgrClient::GetInstance().NotifyProcessStatus(
+            getpid(), SYSTEM_PROCESS_TYPE, SYSTEM_STATUS_START, OHOS::PLAYER_DISTRIBUTED_SERVICE_ID);
         MediaServerManager::GetInstance().NotifyMemMgrLoaded();
     }
 }
 
-sptr<IRemoteObject> MediaServer::GetSubSystemAbility(IStandardMediaService::MediaSystemAbility subSystemId,
-    const sptr<IRemoteObject> &listener)
+sptr<IRemoteObject> MediaServer::GetSubSystemAbility(
+    IStandardMediaService::MediaSystemAbility subSystemId, const sptr<IRemoteObject>& listener)
 {
     int32_t ret = MediaServiceStub::SetDeathListener(listener);
     CHECK_AND_RETURN_RET_LOG(ret == MSERR_OK, nullptr, "failed set death listener");
@@ -121,13 +120,12 @@ sptr<IRemoteObject> MediaServer::GetSubSystemAbility(IStandardMediaService::Medi
     }
 }
 
-int32_t MediaServer::Dump(int32_t fd, const std::vector<std::u16string> &args)
+int32_t MediaServer::Dump(int32_t fd, const std::vector<std::u16string>& args)
 {
     CHECK_AND_RETURN_RET_LOG(fd > 0, OHOS::INVALID_OPERATION, "Failed to check fd.");
 
     auto ret = MediaServerManager::GetInstance().Dump(fd, args);
-    CHECK_AND_RETURN_RET_LOG(ret == NO_ERROR,
-        OHOS::INVALID_OPERATION, "Failed to call MediaServerManager::Dump.");
+    CHECK_AND_RETURN_RET_LOG(ret == NO_ERROR, OHOS::INVALID_OPERATION, "Failed to call MediaServerManager::Dump.");
     return OHOS::NO_ERROR;
 }
 } // namespace Media

@@ -88,8 +88,7 @@ VideoProcessing_ErrorCode OH_VideoProcessing_DeinitializeEnvironment(void);
  * @since 12
  */
 bool OH_VideoProcessing_IsColorSpaceConversionSupported(
-    const VideoProcessing_ColorSpaceInfo* sourceVideoInfo,
-    const VideoProcessing_ColorSpaceInfo* destinationVideoInfo);
+    const VideoProcessing_ColorSpaceInfo* sourceVideoInfo, const VideoProcessing_ColorSpaceInfo* destinationVideoInfo);
 
 /**
  * @brief Query if the video metadata generation is supported.
@@ -99,8 +98,7 @@ bool OH_VideoProcessing_IsColorSpaceConversionSupported(
  * <b>false</b> if the video metadata generation is not supported.
  * @since 12
  */
-bool OH_VideoProcessing_IsMetadataGenerationSupported(
-    const VideoProcessing_ColorSpaceInfo* sourceVideoInfo);
+bool OH_VideoProcessing_IsMetadataGenerationSupported(const VideoProcessing_ColorSpaceInfo* sourceVideoInfo);
 
 /**
  * @brief Create a video processing instance.
@@ -147,8 +145,8 @@ VideoProcessing_ErrorCode OH_VideoProcessing_Destroy(OH_VideoProcessing* videoPr
  * {@link VIDEO_PROCESSING_ERROR_OPERATION_NOT_PERMITTED} if video processing instance is running.
  * @since 12
  */
-VideoProcessing_ErrorCode OH_VideoProcessing_RegisterCallback(OH_VideoProcessing* videoProcessor,
-    const VideoProcessing_Callback* callback, void* userData);
+VideoProcessing_ErrorCode OH_VideoProcessing_RegisterCallback(
+    OH_VideoProcessing* videoProcessor, const VideoProcessing_Callback* callback, void* userData);
 
 /**
  * @brief Set the output surface for video processing.
@@ -162,8 +160,8 @@ VideoProcessing_ErrorCode OH_VideoProcessing_RegisterCallback(OH_VideoProcessing
  * {@link VIDEO_PROCESSING_ERROR_INVALID_PARAMETER} if window is null.
  * @since 12
  */
-VideoProcessing_ErrorCode OH_VideoProcessing_SetSurface(OH_VideoProcessing* videoProcessor,
-    const OHNativeWindow* window);
+VideoProcessing_ErrorCode OH_VideoProcessing_SetSurface(
+    OH_VideoProcessing* videoProcessor, const OHNativeWindow* window);
 
 /**
  * @brief Create an input surface.
@@ -197,8 +195,8 @@ VideoProcessing_ErrorCode OH_VideoProcessing_GetSurface(OH_VideoProcessing* vide
  * {@link VIDEO_PROCESSING_ERROR_NO_MEMORY} if memory allocation failed.
  * @since 12
  */
-VideoProcessing_ErrorCode OH_VideoProcessing_SetParameter(OH_VideoProcessing* videoProcessor,
-    const OH_AVFormat* parameter);
+VideoProcessing_ErrorCode OH_VideoProcessing_SetParameter(
+    OH_VideoProcessing* videoProcessor, const OH_AVFormat* parameter);
 
 /**
  * @brief Get parameter of video processing.
@@ -294,8 +292,8 @@ VideoProcessing_ErrorCode OH_VideoProcessingCallback_Destroy(VideoProcessing_Cal
  * {@link VIDEO_PROCESSING_ERROR_INVALID_PARAMETER} if the callback is null or onError is null.
  * @since 12
  */
-VideoProcessing_ErrorCode OH_VideoProcessingCallback_BindOnError(VideoProcessing_Callback* callback,
-    OH_VideoProcessingCallback_OnError onError);
+VideoProcessing_ErrorCode OH_VideoProcessingCallback_BindOnError(
+    VideoProcessing_Callback* callback, OH_VideoProcessingCallback_OnError onError);
 
 /**
  * @brief Bind the {@link OH_VideoProcessingCallback_OnState} callback function to callback object.
@@ -306,8 +304,8 @@ VideoProcessing_ErrorCode OH_VideoProcessingCallback_BindOnError(VideoProcessing
  * {@link VIDEO_PROCESSING_ERROR_INVALID_PARAMETER} if the callback is null or onState is null.
  * @since 12
  */
-VideoProcessing_ErrorCode OH_VideoProcessingCallback_BindOnState(VideoProcessing_Callback* callback,
-    OH_VideoProcessingCallback_OnState onState);
+VideoProcessing_ErrorCode OH_VideoProcessingCallback_BindOnState(
+    VideoProcessing_Callback* callback, OH_VideoProcessingCallback_OnState onState);
 
 /**
  * @brief Bind the {@link OH_VideoProcessingCallback_OnNewOutputBuffer} callback function to callback object.
@@ -318,8 +316,8 @@ VideoProcessing_ErrorCode OH_VideoProcessingCallback_BindOnState(VideoProcessing
  * {@link VIDEO_PROCESSING_ERROR_INVALID_PARAMETER} if the callback is null.
  * @since 12
  */
-VideoProcessing_ErrorCode OH_VideoProcessingCallback_BindOnNewOutputBuffer(VideoProcessing_Callback* callback,
-    OH_VideoProcessingCallback_OnNewOutputBuffer onNewOutputBuffer);
+VideoProcessing_ErrorCode OH_VideoProcessingCallback_BindOnNewOutputBuffer(
+    VideoProcessing_Callback* callback, OH_VideoProcessingCallback_OnNewOutputBuffer onNewOutputBuffer);
 
 #ifdef __cplusplus
 }

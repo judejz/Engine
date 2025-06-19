@@ -73,10 +73,10 @@ enum BitstreamType {
  *   +-----+-------+--------------+
  */
 enum CodecRunMode {
-    API10_SURFACE   = (0 << 1) | 0,
-    API10_BUFFER    = (0 << 1) | 1,
-    API11_SURFACE   = (1 << 1) | 0,
-    API11_BUFFER    = (1 << 1) | 1,
+    API10_SURFACE = (0 << 1) | 0,
+    API10_BUFFER = (0 << 1) | 1,
+    API11_SURFACE = (1 << 1) | 0,
+    API11_BUFFER = (1 << 1) | 1,
 };
 
 enum SampleState {
@@ -139,27 +139,27 @@ struct SampleInfo {
 
 struct CodecBufferInfo {
     uint32_t bufferIndex = 0;
-    uintptr_t *buffer = nullptr;
-    uint8_t *bufferAddr = nullptr;
-    OH_AVCodecBufferAttr attr = {0, 0, 0, AVCODEC_BUFFER_FLAGS_NONE};
+    uintptr_t* buffer = nullptr;
+    uint8_t* bufferAddr = nullptr;
+    OH_AVCodecBufferAttr attr = { 0, 0, 0, AVCODEC_BUFFER_FLAGS_NONE };
 
-    CodecBufferInfo(uint8_t *addr) : bufferAddr(addr) {};
+    CodecBufferInfo(uint8_t* addr) : bufferAddr(addr) {};
     CodecBufferInfo(OH_AVCodecBufferAttr bufferAttr) : attr(bufferAttr) {};
-    CodecBufferInfo(uint8_t *addr, int32_t bufferSize)
-        : bufferAddr(addr), attr({0, bufferSize, 0, AVCODEC_BUFFER_FLAGS_NONE}) {};
-    CodecBufferInfo(uint32_t argBufferIndex, OH_AVMemory *argBuffer, OH_AVCodecBufferAttr argAttr)
-        : bufferIndex(argBufferIndex), buffer(reinterpret_cast<uintptr_t *>(argBuffer)), attr(argAttr) {};
-    CodecBufferInfo(uint32_t argBufferIndex, OH_AVMemory *argBuffer)
-        : bufferIndex(argBufferIndex), buffer(reinterpret_cast<uintptr_t *>(argBuffer)) {};
-    CodecBufferInfo(uint32_t argBufferIndex, OH_AVBuffer *argBuffer)
-        : bufferIndex(argBufferIndex), buffer(reinterpret_cast<uintptr_t *>(argBuffer))
+    CodecBufferInfo(uint8_t* addr, int32_t bufferSize)
+        : bufferAddr(addr), attr({ 0, bufferSize, 0, AVCODEC_BUFFER_FLAGS_NONE }) {};
+    CodecBufferInfo(uint32_t argBufferIndex, OH_AVMemory* argBuffer, OH_AVCodecBufferAttr argAttr)
+        : bufferIndex(argBufferIndex), buffer(reinterpret_cast<uintptr_t*>(argBuffer)), attr(argAttr) {};
+    CodecBufferInfo(uint32_t argBufferIndex, OH_AVMemory* argBuffer)
+        : bufferIndex(argBufferIndex), buffer(reinterpret_cast<uintptr_t*>(argBuffer)) {};
+    CodecBufferInfo(uint32_t argBufferIndex, OH_AVBuffer* argBuffer)
+        : bufferIndex(argBufferIndex), buffer(reinterpret_cast<uintptr_t*>(argBuffer))
     {
         OH_AVBuffer_GetBufferAttr(argBuffer, &attr);
     };
 };
 static inline CodecBufferInfo eosBufferInfo =
-    CodecBufferInfo(OH_AVCodecBufferAttr({0, 0, 0, AVCODEC_BUFFER_FLAGS_EOS}));
-} // Sample
-} // MediaAVCodec
-} // OHOS
+    CodecBufferInfo(OH_AVCodecBufferAttr({ 0, 0, 0, AVCODEC_BUFFER_FLAGS_EOS }));
+} // namespace Sample
+} // namespace MediaAVCodec
+} // namespace OHOS
 #endif // AVCODEC_SAMPLE_SAMPLE_INFO_H

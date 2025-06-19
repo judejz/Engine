@@ -22,13 +22,10 @@
 
 namespace DistributedDB {
 DBStatusAdapter::DBStatusAdapter()
-    : dbInfoHandle_(nullptr),
-      localSendLabelExchange_(false),
-      cacheLocalSendLabelExchange_(false)
-{
-}
+    : dbInfoHandle_(nullptr), localSendLabelExchange_(false), cacheLocalSendLabelExchange_(false)
+{}
 
-void DBStatusAdapter::SetDBInfoHandle(const std::shared_ptr<DBInfoHandle> &dbInfoHandle)
+void DBStatusAdapter::SetDBInfoHandle(const std::shared_ptr<DBInfoHandle>& dbInfoHandle)
 {
     {
         std::lock_guard<std::mutex> autoLock(handleMutex_);
@@ -39,7 +36,7 @@ void DBStatusAdapter::SetDBInfoHandle(const std::shared_ptr<DBInfoHandle> &dbInf
     LOGI("[DBStatusAdapter] SetDBInfoHandle Finish");
 }
 
-bool DBStatusAdapter::IsSupport(const std::string &devInfo)
+bool DBStatusAdapter::IsSupport(const std::string& devInfo)
 {
     std::shared_ptr<DBInfoHandle> dbInfoHandle = GetDBInfoHandle();
     if (dbInfoHandle == nullptr) {
@@ -57,7 +54,7 @@ bool DBStatusAdapter::IsSupport(const std::string &devInfo)
     return true;
 }
 
-int DBStatusAdapter::GetLocalDBInfos(std::vector<DBInfo> &dbInfos)
+int DBStatusAdapter::GetLocalDBInfos(std::vector<DBInfo>& dbInfos)
 {
     std::shared_ptr<DBInfoHandle> dbInfoHandle = GetDBInfoHandle();
     if (dbInfoHandle == nullptr) {
@@ -68,7 +65,7 @@ int DBStatusAdapter::GetLocalDBInfos(std::vector<DBInfo> &dbInfos)
         return -E_NOT_SUPPORT;
     }
     std::lock_guard<std::mutex> autoLock(localInfoMutex_);
-    for (const auto &info: localDBInfos_) {
+    for (const auto& info : localDBInfos_) {
         if (info.isNeedSync) {
             dbInfos.push_back(info);
         }
@@ -76,8 +73,8 @@ int DBStatusAdapter::GetLocalDBInfos(std::vector<DBInfo> &dbInfos)
     return E_OK;
 }
 
-void DBStatusAdapter::SetDBStatusChangeCallback(const RemoteDBChangeCallback &remote,
-    const LocalDBChangeCallback &local, const RemoteSupportChangeCallback &supportCallback)
+void DBStatusAdapter::SetDBStatusChangeCallback(const RemoteDBChangeCallback& remote,
+    const LocalDBChangeCallback& local, const RemoteSupportChangeCallback& supportCallback)
 {
     {
         std::lock_guard<std::mutex> autoLock(callbackMutex_);
@@ -108,7 +105,7 @@ void DBStatusAdapter::SetDBStatusChangeCallback(const RemoteDBChangeCallback &re
         return;
     }
     int errCode = RuntimeContext::GetInstance()->ScheduleTask([triggerLocal, remoteDBInfos, remote, local]() {
-        for (const auto &[devInfo, dbInfos]: remoteDBInfos) {
+        for (const auto& [devInfo, dbInfos] : remoteDBInfos) {
             remote(devInfo, dbInfos);
         }
         if (triggerLocal) {
@@ -120,7 +117,7 @@ void DBStatusAdapter::SetDBStatusChangeCallback(const RemoteDBChangeCallback &re
     }
 }
 
-void DBStatusAdapter::NotifyDBInfos(const DeviceInfos &devInfos, const std::vector<DBInfo> &dbInfos)
+void DBStatusAdapter::NotifyDBInfos(const DeviceInfos& devInfos, const std::vector<DBInfo>& dbInfos)
 {
     int errCode = RuntimeContext::GetInstance()->ScheduleTask([this, devInfos, dbInfos]() {
         if (IsSendLabelExchange()) {
@@ -145,7 +142,7 @@ void DBStatusAdapter::NotifyDBInfos(const DeviceInfos &devInfos, const std::vect
     }
 }
 
-void DBStatusAdapter::TargetOffline(const std::string &device)
+void DBStatusAdapter::TargetOffline(const std::string& device)
 {
     std::shared_ptr<DBInfoHandle> dbInfoHandle = GetDBInfoHandle();
     if (dbInfoHandle == nullptr) {
@@ -161,8 +158,8 @@ void DBStatusAdapter::TargetOffline(const std::string &device)
     RuntimeContext::GetInstance()->RemoveRemoteSubscribe(device);
 }
 
-bool DBStatusAdapter::IsNeedAutoSync(const std::string &userId, const std::string &appId, const std::string &storeId,
-    const std::string &devInfo)
+bool DBStatusAdapter::IsNeedAutoSync(
+    const std::string& userId, const std::string& appId, const std::string& storeId, const std::string& devInfo)
 {
     std::shared_ptr<DBInfoHandle> dbInfoHandle = GetDBInfoHandle();
     if (dbInfoHandle == nullptr || IsSendLabelExchange()) {
@@ -171,7 +168,7 @@ bool DBStatusAdapter::IsNeedAutoSync(const std::string &userId, const std::strin
     return dbInfoHandle->IsNeedAutoSync(userId, appId, storeId, { devInfo });
 }
 
-void DBStatusAdapter::SetRemoteOptimizeCommunication(const std::string &dev, bool optimize)
+void DBStatusAdapter::SetRemoteOptimizeCommunication(const std::string& dev, bool optimize)
 {
     std::shared_ptr<DBInfoHandle> dbInfoHandle = GetDBInfoHandle();
     if (dbInfoHandle == nullptr) {
@@ -239,7 +236,7 @@ std::shared_ptr<DBInfoHandle> DBStatusAdapter::GetDBInfoHandle() const
     return dbInfoHandle_;
 }
 
-bool DBStatusAdapter::LoadIntoCache(bool isLocal, const DeviceInfos &devInfos, const std::vector<DBInfo> &dbInfos)
+bool DBStatusAdapter::LoadIntoCache(bool isLocal, const DeviceInfos& devInfos, const std::vector<DBInfo>& dbInfos)
 {
     if (isLocal) {
         std::lock_guard<std::mutex> autoLock(localInfoMutex_);
@@ -247,7 +244,7 @@ bool DBStatusAdapter::LoadIntoCache(bool isLocal, const DeviceInfos &devInfos, c
     }
     std::lock_guard<std::mutex> autoLock(remoteInfoMutex_);
     if (remoteDBInfos_.find(devInfos.identifier) == remoteDBInfos_.end()) {
-        remoteDBInfos_.insert({devInfos.identifier, {}});
+        remoteDBInfos_.insert({ devInfos.identifier, {} });
     }
     return MergeDBInfos(dbInfos, remoteDBInfos_[devInfos.identifier]);
 }
@@ -274,8 +271,8 @@ void DBStatusAdapter::NotifyRemoteOffline()
     std::map<std::string, std::vector<DBInfo>> remoteOnlineDBInfos;
     {
         std::lock_guard<std::mutex> autoLock(remoteInfoMutex_);
-        for (const auto &[dev, dbInfos]: remoteDBInfos_) {
-            for (const auto &dbInfo: dbInfos) {
+        for (const auto& [dev, dbInfos] : remoteDBInfos_) {
+            for (const auto& dbInfo : dbInfos) {
                 if (dbInfo.isNeedSync) {
                     DBInfo info = dbInfo;
                     info.isNeedSync = false;
@@ -293,22 +290,23 @@ void DBStatusAdapter::NotifyRemoteOffline()
         LOGD("[DBStatusAdapter] no need to notify offline when reset handle");
         return;
     }
-    for (const auto &[dev, dbInfos]: remoteOnlineDBInfos) {
+    for (const auto& [dev, dbInfos] : remoteOnlineDBInfos) {
         callback(dev, dbInfos);
     }
     LOGD("[DBStatusAdapter] Notify offline ok");
 }
 
-bool DBStatusAdapter::MergeDBInfos(const std::vector<DBInfo> &srcDbInfos, std::vector<DBInfo> &dstDbInfos)
+bool DBStatusAdapter::MergeDBInfos(const std::vector<DBInfo>& srcDbInfos, std::vector<DBInfo>& dstDbInfos)
 {
     bool isDbInfoChange = false;
-    for (const auto &srcInfo: srcDbInfos) {
-        if (!ParamCheckUtils::CheckStoreParameter({srcInfo.storeId, srcInfo.appId, srcInfo.userId}, false, "", true)) {
+    for (const auto& srcInfo : srcDbInfos) {
+        if (!ParamCheckUtils::CheckStoreParameter(
+                { srcInfo.storeId, srcInfo.appId, srcInfo.userId }, false, "", true)) {
             continue;
         }
-        auto res = std::find_if(dstDbInfos.begin(), dstDbInfos.end(), [&srcInfo](const DBInfo &dstInfo) {
+        auto res = std::find_if(dstDbInfos.begin(), dstDbInfos.end(), [&srcInfo](const DBInfo& dstInfo) {
             return srcInfo.appId == dstInfo.appId && srcInfo.userId == dstInfo.userId &&
-                srcInfo.storeId == dstInfo.storeId && srcInfo.syncDualTupleMode == dstInfo.syncDualTupleMode;
+                   srcInfo.storeId == dstInfo.storeId && srcInfo.syncDualTupleMode == dstInfo.syncDualTupleMode;
         });
         if (res == dstDbInfos.end()) {
             dstDbInfos.push_back(srcInfo);
@@ -321,9 +319,9 @@ bool DBStatusAdapter::MergeDBInfos(const std::vector<DBInfo> &srcDbInfos, std::v
     return isDbInfoChange;
 }
 
-int DBStatusAdapter::GetLocalDeviceId(std::string &deviceId)
+int DBStatusAdapter::GetLocalDeviceId(std::string& deviceId)
 {
-    ICommunicatorAggregator *communicatorAggregator = nullptr;
+    ICommunicatorAggregator* communicatorAggregator = nullptr;
     int errCode = RuntimeContext::GetInstance()->GetCommunicatorAggregator(communicatorAggregator);
     if (errCode != E_OK) {
         LOGE("[DBStatusAdapter][GetLocalDeviceId] Get ICommunicatorAggregator error: %d", errCode);
@@ -332,7 +330,7 @@ int DBStatusAdapter::GetLocalDeviceId(std::string &deviceId)
     return communicatorAggregator->GetLocalIdentity(deviceId);
 }
 
-bool DBStatusAdapter::IsLocalDeviceId(const std::string &deviceId)
+bool DBStatusAdapter::IsLocalDeviceId(const std::string& deviceId)
 {
     std::string localId;
     if (GetLocalDeviceId(localId) != E_OK) {
@@ -341,4 +339,4 @@ bool DBStatusAdapter::IsLocalDeviceId(const std::string &deviceId)
     }
     return deviceId == localId;
 }
-}
+} // namespace DistributedDB

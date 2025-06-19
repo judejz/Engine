@@ -36,15 +36,13 @@ HWTEST(HttpSourcePluginTest, test_download_request_save_header, TestSize.Level1)
     headerInfo->isChunked = true;
     headerInfo->isClosed = true;
 
-    DataSaveFunc dataSaveFunc = [](uint8_t*, uint32_t) {
-        return false;
-    };
+    DataSaveFunc dataSaveFunc = [](uint8_t*, uint32_t) { return false; };
 
     StatusCallbackFunc statusCallbackFunc = [](DownloadStatus, std::shared_ptr<Downloader>&,
-        std::shared_ptr<DownloadRequest>&) {};
+                                                std::shared_ptr<DownloadRequest>&) {};
 
     const std::string url = "http://test";
-    DownloadRequest downloadRequest{url, dataSaveFunc, statusCallbackFunc};
+    DownloadRequest downloadRequest { url, dataSaveFunc, statusCallbackFunc };
     downloadRequest.SaveHeader(headerInfo.get());
 
     EXPECT_EQ(fileContentLen, downloadRequest.GetFileContentLength());

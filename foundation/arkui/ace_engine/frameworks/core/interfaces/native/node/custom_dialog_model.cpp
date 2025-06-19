@@ -21,18 +21,18 @@
 
 namespace OHOS::Ace::NG::CustomDialog {
 namespace {
-    constexpr int32_t DEFAULT_DIALOG_ALIGNMENT = -1;
-    constexpr uint32_t DEFAULT_MASK_COLOR = 0x33000000;
-    constexpr uint32_t DEFAULT_DIALOG_BACKGROUND_COLOR = 0x00000000;
-    constexpr int32_t ARKUI_ALIGNMENT_TOP_START_INDEX = 0;
-    constexpr int32_t ARKUI_ALIGNMENT_TOP_INDEX = 1;
-    constexpr int32_t ARKUI_ALIGNMENT_TOP_END_INDEX = 2;
-    constexpr int32_t ARKUI_ALIGNMENT_START_INDEX = 3;
-    constexpr int32_t ARKUI_ALIGNMENT_CENTER_INDEX = 4;
-    constexpr int32_t ARKUI_ALIGNMENT_END_INDEX = 5;
-    constexpr int32_t ARKUI_ALIGNMENT_BOTTOM_START_INDEX = 6;
-    constexpr int32_t ARKUI_ALIGNMENT_BOTTOM_INDEX = 7;
-    constexpr int32_t ARKUI_ALIGNMENT_BOTTOM_END_INDEX = 8;
+constexpr int32_t DEFAULT_DIALOG_ALIGNMENT = -1;
+constexpr uint32_t DEFAULT_MASK_COLOR = 0x33000000;
+constexpr uint32_t DEFAULT_DIALOG_BACKGROUND_COLOR = 0x00000000;
+constexpr int32_t ARKUI_ALIGNMENT_TOP_START_INDEX = 0;
+constexpr int32_t ARKUI_ALIGNMENT_TOP_INDEX = 1;
+constexpr int32_t ARKUI_ALIGNMENT_TOP_END_INDEX = 2;
+constexpr int32_t ARKUI_ALIGNMENT_START_INDEX = 3;
+constexpr int32_t ARKUI_ALIGNMENT_CENTER_INDEX = 4;
+constexpr int32_t ARKUI_ALIGNMENT_END_INDEX = 5;
+constexpr int32_t ARKUI_ALIGNMENT_BOTTOM_START_INDEX = 6;
+constexpr int32_t ARKUI_ALIGNMENT_BOTTOM_INDEX = 7;
+constexpr int32_t ARKUI_ALIGNMENT_BOTTOM_END_INDEX = 8;
 } // namespace
 
 ArkUIDialogHandle CreateDialog()
@@ -53,7 +53,7 @@ ArkUIDialogHandle CreateDialog()
         .showInSubWindow = false,
         .enableCustomAnimation = false,
         .onWillDismissCall = nullptr,
-        .onWillDismissCallByNDK  = nullptr,
+        .onWillDismissCallByNDK = nullptr,
         .userData = nullptr });
 }
 
@@ -79,7 +79,7 @@ void DisposeDialog(ArkUIDialogHandle controllerHandler)
         delete cornerRadiusRect;
     }
     controllerHandler->onWillDismissCall = nullptr;
-    controllerHandler->onWillDismissCallByNDK  = nullptr;
+    controllerHandler->onWillDismissCallByNDK = nullptr;
     controllerHandler->userData = nullptr;
     delete controllerHandler;
 }
@@ -204,11 +204,11 @@ ArkUI_Int32 RemoveDialogContent(ArkUIDialogHandle controllerHandler)
     return ERROR_CODE_NO_ERROR;
 }
 
-ArkUI_Int32 SetDialogContentAlignment(ArkUIDialogHandle controllerHandler,
-    ArkUI_Int32 alignment, ArkUI_Float32 offsetX, ArkUI_Float32 offsetY)
+ArkUI_Int32 SetDialogContentAlignment(
+    ArkUIDialogHandle controllerHandler, ArkUI_Int32 alignment, ArkUI_Float32 offsetX, ArkUI_Float32 offsetY)
 {
     CHECK_NULL_RETURN(controllerHandler, ERROR_CODE_PARAM_INVALID);
-    if (alignment < DEFAULT_DIALOG_ALIGNMENT  || alignment > ARKUI_ALIGNMENT_BOTTOM_END_INDEX) {
+    if (alignment < DEFAULT_DIALOG_ALIGNMENT || alignment > ARKUI_ALIGNMENT_BOTTOM_END_INDEX) {
         return ERROR_CODE_PARAM_INVALID;
     }
     controllerHandler->alignment = alignment;
@@ -245,8 +245,8 @@ ArkUI_Int32 SetDialogMask(ArkUIDialogHandle controllerHandler, ArkUI_Uint32 mask
     CHECK_NULL_RETURN(controllerHandler, ERROR_CODE_PARAM_INVALID);
     controllerHandler->maskColor = maskColor;
     if (rect) {
-        controllerHandler->maskRect = new ArkUIRect({ .x = rect->x, .y = rect->y,
-            .width = rect->width, .height = rect->height });
+        controllerHandler->maskRect =
+            new ArkUIRect({ .x = rect->x, .y = rect->y, .width = rect->width, .height = rect->height });
     }
     return ERROR_CODE_NO_ERROR;
 }
@@ -258,12 +258,12 @@ ArkUI_Int32 SetDialogBackgroundColor(ArkUIDialogHandle controllerHandler, ArkUI_
     return ERROR_CODE_NO_ERROR;
 }
 
-ArkUI_Int32 SetDialogCornerRadius(ArkUIDialogHandle controllerHandler, ArkUI_Float32 topLeft,
-    ArkUI_Float32 topRight, ArkUI_Float32 bottomLeft, ArkUI_Float32 bottomRight)
+ArkUI_Int32 SetDialogCornerRadius(ArkUIDialogHandle controllerHandler, ArkUI_Float32 topLeft, ArkUI_Float32 topRight,
+    ArkUI_Float32 bottomLeft, ArkUI_Float32 bottomRight)
 {
     CHECK_NULL_RETURN(controllerHandler, ERROR_CODE_PARAM_INVALID);
-    controllerHandler->cornerRadiusRect = new ArkUICornerRadius({ .topLeft = topLeft, .topRight = topRight,
-    .bottomLeft = bottomLeft, .bottomRight = bottomRight });
+    controllerHandler->cornerRadiusRect = new ArkUICornerRadius(
+        { .topLeft = topLeft, .topRight = topRight, .bottomLeft = bottomLeft, .bottomRight = bottomRight });
     return ERROR_CODE_NO_ERROR;
 }
 
@@ -329,9 +329,9 @@ ArkUI_Int32 RegisterOnWillDialogDismissWithUserData(
     ArkUIDialogHandle controllerHandler, void* userData, void (*callback)(ArkUI_DialogDismissEvent* event))
 {
     CHECK_NULL_RETURN(controllerHandler, ERROR_CODE_PARAM_INVALID);
-    controllerHandler->onWillDismissCallByNDK  = callback;
+    controllerHandler->onWillDismissCallByNDK = callback;
     controllerHandler->userData = userData;
     return ERROR_CODE_NO_ERROR;
 }
 
-} // namespace OHOS::Ace::NG::ViewModel
+} // namespace OHOS::Ace::NG::CustomDialog

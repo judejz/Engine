@@ -22,34 +22,23 @@
 namespace OHOS::Ace {
 class AnimatedImageObject : public ImageObject {
     DECLARE_ACE_TYPE(AnimatedImageObject, ImageObject);
+
 public:
 #ifndef USE_ROSEN_DRAWING
-    AnimatedImageObject(
-        ImageSourceInfo source,
-        const Size& imageSize,
-        int32_t frameCount,
-        const sk_sp<SkData>& data)
+    AnimatedImageObject(ImageSourceInfo source, const Size& imageSize, int32_t frameCount, const sk_sp<SkData>& data)
         : ImageObject(source, imageSize, frameCount), skData_(data)
     {}
 #else
     AnimatedImageObject(
-        ImageSourceInfo source,
-        const Size& imageSize,
-        int32_t frameCount,
-        const std::shared_ptr<RSData>& data)
+        ImageSourceInfo source, const Size& imageSize, int32_t frameCount, const std::shared_ptr<RSData>& data)
         : ImageObject(source, imageSize, frameCount), drawingData_(data)
     {}
 #endif
 
     ~AnimatedImageObject() override = default;
 
-    void UploadToGpuForRender(
-        const WeakPtr<PipelineBase>& context,
-        const UploadSuccessCallback& successCallback,
-        const FailedCallback& failedCallback,
-        const Size& imageSize,
-        bool forceResize,
-        bool syncMode = false) override;
+    void UploadToGpuForRender(const WeakPtr<PipelineBase>& context, const UploadSuccessCallback& successCallback,
+        const FailedCallback& failedCallback, const Size& imageSize, bool forceResize, bool syncMode = false) override;
 
     void Pause() override
     {
@@ -94,13 +83,9 @@ private:
     RefPtr<AnimatedImagePlayer> animatedPlayer_;
 };
 
-void AnimatedImageObject::UploadToGpuForRender(
-    const WeakPtr<PipelineBase>& context,
-    const UploadSuccessCallback& successCallback,
-    const FailedCallback& failedCallback,
-    const Size& imageSize,
-    bool forceResize,
-    bool syncMode)
+void AnimatedImageObject::UploadToGpuForRender(const WeakPtr<PipelineBase>& context,
+    const UploadSuccessCallback& successCallback, const FailedCallback& failedCallback, const Size& imageSize,
+    bool forceResize, bool syncMode)
 {
     constexpr float SizeOffset = 0.5f;
 #ifndef USE_ROSEN_DRAWING
@@ -118,12 +103,7 @@ void AnimatedImageObject::UploadToGpuForRender(
             dstHeight = static_cast<int32_t>(imageSize.Height() + SizeOffset);
         }
         animatedPlayer_ = MakeRefPtr<AnimatedImagePlayer>(
-            imageSource_,
-            successCallback,
-            context,
-            std::move(codec),
-            dstWidth,
-            dstHeight);
+            imageSource_, successCallback, context, std::move(codec), dstWidth, dstHeight);
         ClearData();
     } else if (animatedPlayer_ && forceResize && imageSize.IsValid()) {
         LOGI("animated player has been constructed, forceResize: %{public}s", imageSize.ToString().c_str());
@@ -142,13 +122,13 @@ void AnimatedImageObject::UploadToGpuForRender(
 }
 
 #ifndef USE_ROSEN_DRAWING
-RefPtr<ImageObject> CreateAnimatedImageObject(ImageSourceInfo source, const Size& imageSize, int32_t frameCount,
-    const sk_sp<SkData>& data)
+RefPtr<ImageObject> CreateAnimatedImageObject(
+    ImageSourceInfo source, const Size& imageSize, int32_t frameCount, const sk_sp<SkData>& data)
 #else
-RefPtr<ImageObject> CreateAnimatedImageObject(ImageSourceInfo source, const Size& imageSize, int32_t frameCount,
-    const std::shared_ptr<RSData>& data)
+RefPtr<ImageObject> CreateAnimatedImageObject(
+    ImageSourceInfo source, const Size& imageSize, int32_t frameCount, const std::shared_ptr<RSData>& data)
 #endif
 {
     return Referenced::MakeRefPtr<AnimatedImageObject>(source, imageSize, frameCount, data);
 }
-}
+} // namespace OHOS::Ace

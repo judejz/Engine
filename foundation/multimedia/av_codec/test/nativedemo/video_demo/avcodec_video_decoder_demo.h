@@ -47,8 +47,8 @@ public:
     std::condition_variable outCond_;
     std::queue<uint32_t> inQueue_;
     std::queue<uint32_t> outQueue_;
-    std::queue<OH_AVMemory *> inBufferQueue_;
-    std::queue<OH_AVMemory *> outBufferQueue_;
+    std::queue<OH_AVMemory*> inBufferQueue_;
+    std::queue<OH_AVMemory*> outBufferQueue_;
     std::queue<OH_AVCodecBufferAttr> attrQueue_;
 };
 
@@ -56,14 +56,14 @@ class VDecDemo : public NoCopyable {
 public:
     VDecDemo();
     virtual ~VDecDemo();
-    void RunCase(std::string &mode);
+    void RunCase(std::string& mode);
     void RunDrmCase();
 
 private:
     int32_t CreateDec();
-    int32_t Configure(OH_AVFormat *format);
-    int32_t SetSurface(OHNativeWindow *window);
-    sptr<Surface> GetSurface(std::string &mode);
+    int32_t Configure(OH_AVFormat* format);
+    int32_t SetSurface(OHNativeWindow* window);
+    sptr<Surface> GetSurface(std::string& mode);
     int32_t Start();
     int32_t Stop();
     int32_t Flush();
@@ -78,8 +78,8 @@ private:
     std::unique_ptr<std::ofstream> outFile_ = nullptr;
     std::unique_ptr<std::thread> inputLoop_ = nullptr;
     std::unique_ptr<std::thread> outputLoop_ = nullptr;
-    OH_AVCodec *videoDec_ = nullptr;
-    VDecSignal *signal_ = nullptr;
+    OH_AVCodec* videoDec_ = nullptr;
+    VDecSignal* signal_ = nullptr;
     struct OH_AVCodecAsyncCallback cb_;
     bool isFirstFrame_ = true;
     int64_t timeStamp_ = 0;
@@ -87,13 +87,13 @@ private:
     // Extract packet
     static constexpr int32_t VIDEO_INBUF_SIZE = 10240;
     static constexpr int32_t VIDEO_REFILL_THRESH = 4096;
-    const AVCodec *codec_ = nullptr;
-    AVCodecParserContext *parser_ = nullptr;
-    AVCodecContext *codec_ctx_ = nullptr;
-    AVPacket *pkt_ = nullptr;
+    const AVCodec* codec_ = nullptr;
+    AVCodecParserContext* parser_ = nullptr;
+    AVCodecContext* codec_ctx_ = nullptr;
+    AVPacket* pkt_ = nullptr;
     size_t data_size_ = 0;
-    uint8_t *data_ = nullptr;
-    uint8_t inbuf_[VIDEO_INBUF_SIZE + AV_INPUT_BUFFER_PADDING_SIZE] = {0};
+    uint8_t* data_ = nullptr;
+    uint8_t inbuf_[VIDEO_INBUF_SIZE + AV_INPUT_BUFFER_PADDING_SIZE] = { 0 };
     bool file_end_ = false;
     std::string mode_ = "0";
 };

@@ -112,7 +112,7 @@ HWTEST_F(AttributeUnitTest, HexSequence, TestSize.Level1)
 HWTEST_F(AttributeUnitTest, HexSequenceInvalidInput, TestSize.Level1)
 {
     Attribute attr("name", "0x1G2H3I"); // Invalid hex characters
-    std::vector<uint8_t> expected {'\x1', '\x2', '\x3'};
+    std::vector<uint8_t> expected { '\x1', '\x2', '\x3' };
     EXPECT_EQ(attr.HexSequence(), expected);
 }
 
@@ -174,7 +174,7 @@ HWTEST_F(AttributeUnitTest, GetType, TestSize.Level1)
 HWTEST_F(AttributeUnitTest, GetValue, TestSize.Level1)
 {
     SingleValueTag testTag(HlsTag::EXTXVERSION, "3");
-    const Attribute &attr = testTag.GetValue();
+    const Attribute& attr = testTag.GetValue();
     EXPECT_EQ(attr.GetName(), "");
     EXPECT_EQ(attr.QuotedString(), "3");
 }
@@ -209,8 +209,8 @@ HWTEST_F(AttributeUnitTest, ParseAttributes, TestSize.Level1)
 HWTEST_F(AttributeUnitTest, CreateTagByName, TestSize.Level1)
 {
     auto extinfTag = TagFactory::CreateTagByName("EXTINF", "10,Segment Title");
-    auto extxkeyTag = TagFactory::CreateTagByName("EXT-X-KEY",
-        "METHOD=AES-128,URI=\"https://test.com/key\",IV=0x1234567890ABCDEF");
+    auto extxkeyTag =
+        TagFactory::CreateTagByName("EXT-X-KEY", "METHOD=AES-128,URI=\"https://test.com/key\",IV=0x1234567890ABCDEF");
     auto invalidTag = TagFactory::CreateTagByName("INVALID_TAG", "");
     EXPECT_NE(extinfTag, nullptr);
     EXPECT_EQ(extinfTag->GetType(), HlsTag::EXTINF);
@@ -218,4 +218,4 @@ HWTEST_F(AttributeUnitTest, CreateTagByName, TestSize.Level1)
     EXPECT_EQ(extxkeyTag->GetType(), HlsTag::EXTXKEY);
     EXPECT_EQ(invalidTag, nullptr);
 }
-}
+} // namespace OHOS::Media::Plugins::HttpPlugin

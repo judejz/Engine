@@ -27,7 +27,7 @@ using namespace std;
 static KvStoreConfig g_config;
 
 namespace OHOS {
-void SingerVerImport(const uint8_t *data, size_t size, const std::string &importFile)
+void SingerVerImport(const uint8_t* data, size_t size, const std::string& importFile)
 {
     static auto kvManager = KvStoreDelegateManager("APP_ID", "USER_ID");
     kvManager.SetKvStoreConfig(g_config);
@@ -35,11 +35,11 @@ void SingerVerImport(const uint8_t *data, size_t size, const std::string &import
     kvManager.SetProcessCommunicator(std::make_shared<ProcessCommunicatorTestStub>());
     CipherPassword passwd;
     passwd.SetValue(data, size);
-    KvStoreNbDelegate::Option option = {true, false, true, CipherType::DEFAULT, passwd};
+    KvStoreNbDelegate::Option option = { true, false, true, CipherType::DEFAULT, passwd };
 
-    KvStoreNbDelegate *kvNbDelegatePtr = nullptr;
-    kvManager.GetKvStore("distributed_import_single", option,
-        [&kvNbDelegatePtr](DBStatus status, KvStoreNbDelegate* kvNbDelegate) {
+    KvStoreNbDelegate* kvNbDelegatePtr = nullptr;
+    kvManager.GetKvStore(
+        "distributed_import_single", option, [&kvNbDelegatePtr](DBStatus status, KvStoreNbDelegate* kvNbDelegate) {
             if (status == DBStatus::OK) {
                 kvNbDelegatePtr = kvNbDelegate;
             }
@@ -53,17 +53,17 @@ void SingerVerImport(const uint8_t *data, size_t size, const std::string &import
     kvManager.DeleteKvStore("distributed_import_single");
 }
 
-bool MakeImportFile(const uint8_t *data, size_t size, const std::string &realPath)
+bool MakeImportFile(const uint8_t* data, size_t size, const std::string& realPath)
 {
     std::ofstream ofs(realPath, std::ofstream::out);
     if (!ofs.is_open()) {
         LOGE("the file open failed");
         return false;
     }
-    ofs.write(reinterpret_cast<const char *>(data), size);
+    ofs.write(reinterpret_cast<const char*>(data), size);
     return true;
 }
-}
+} // namespace OHOS
 
 /* Fuzzer entry point */
 extern "C" int LLVMFuzzerTestOneInput(const uint8_t* data, size_t size)
@@ -82,4 +82,3 @@ extern "C" int LLVMFuzzerTestOneInput(const uint8_t* data, size_t size)
     DistributedDBToolsTest::RemoveTestDbFiles(dataDir);
     return 0;
 }
-

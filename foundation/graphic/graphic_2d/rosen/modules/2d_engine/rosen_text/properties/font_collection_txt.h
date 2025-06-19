@@ -38,10 +38,9 @@ public:
 
     void RegisterTestFonts() override;
 
-    void LoadFontFromList(const uint8_t* font_data,
-                          int length,
-                          std::string family_name) override;
+    void LoadFontFromList(const uint8_t* font_data, int length, std::string family_name) override;
     void LoadSystemFont() override;
+
 private:
     std::shared_ptr<txt::FontCollection> txtCollection;
     std::shared_ptr<RSFontMgr> dynamicFontManager;

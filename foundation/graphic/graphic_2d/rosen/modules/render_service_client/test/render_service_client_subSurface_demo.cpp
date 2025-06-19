@@ -37,27 +37,27 @@ void Resize(std::shared_ptr<RSSurfaceNode> surfaceNode, int32_t width, int32_t h
     surfaceNode->SetBoundsHeight(height);
 }
 
-bool InitSurface(std::shared_ptr<RSSurfaceNode>& surfaceNode, const std::string& surfaceName,
-    int32_t width, int32_t height, uint32_t color)
+bool InitSurface(std::shared_ptr<RSSurfaceNode>& surfaceNode, const std::string& surfaceName, int32_t width,
+    int32_t height, uint32_t color)
 {
     std::cout << "InitSurface" << std::endl;
     RSSurfaceNodeConfig surfaceNodeConfig;
     surfaceNodeConfig.SurfaceNodeName = surfaceName;
     RSSurfaceNodeType surfaceNodeType = RSSurfaceNodeType::APP_WINDOW_NODE;
-    std::cout << "surface::Create" <<std::endl;
+    std::cout << "surface::Create" << std::endl;
     surfaceNode = RSSurfaceNode::Create(surfaceNodeConfig, surfaceNodeType);
     if (!surfaceNode) {
         return false;
     }
-    std::cout << "SetFrameGravity" <<std::endl;
+    std::cout << "SetFrameGravity" << std::endl;
     surfaceNode->SetFrameGravity(Gravity::RESIZE_ASPECT_FILL);
     float position_z;
     uint32_t left;
     uint32_t top;
     if (surfaceName.find("parentNode") != std::string::npos) {
         position_z = RSSurfaceNode::POINTER_WINDOW_POSITION_Z;
-        left = 100;  // 100 left
-        top = 300;   // 300 top
+        left = 100; // 100 left
+        top = 300;  // 300 top
     } else {
         position_z = RSSurfaceNode::POINTER_WINDOW_POSITION_Z + 1;
         left = 0;
@@ -107,7 +107,7 @@ int main()
 
     // Resize
     std::cout << "rs pointer window demo stage 4 Resize" << std::endl;
-    Resize(parentSurfaceNode, PARENT_WIDTH / 2, PARENT_HEIGHT / 2);  // 2 resize 1/2
+    Resize(parentSurfaceNode, PARENT_WIDTH / 2, PARENT_HEIGHT / 2); // 2 resize 1/2
     RSTransaction::FlushImplicitTransaction();
     sleep(SLEEP_TIME);
 

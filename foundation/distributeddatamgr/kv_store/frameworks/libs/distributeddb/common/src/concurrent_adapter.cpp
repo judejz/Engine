@@ -16,7 +16,7 @@
 #include "concurrent_adapter.h"
 
 namespace DistributedDB {
-int ConcurrentAdapter::ScheduleTask(const TaskAction &action, Dependence inDeps, Dependence outDeps)
+int ConcurrentAdapter::ScheduleTask(const TaskAction& action, Dependence inDeps, Dependence outDeps)
 {
 #ifdef USE_FFRT
     if (inDeps == nullptr && outDeps == nullptr) {
@@ -34,7 +34,7 @@ int ConcurrentAdapter::ScheduleTask(const TaskAction &action, Dependence inDeps,
 #endif
 }
 
-TaskHandle ConcurrentAdapter::ScheduleTaskH(const TaskAction &action, Dependence inDeps, Dependence outDeps)
+TaskHandle ConcurrentAdapter::ScheduleTaskH(const TaskAction& action, Dependence inDeps, Dependence outDeps)
 {
 #ifdef USE_FFRT
     if (inDeps == nullptr && outDeps == nullptr) {
@@ -51,4 +51,4 @@ TaskHandle ConcurrentAdapter::ScheduleTaskH(const TaskAction &action, Dependence
     return 0;
 #endif
 }
-}
+} // namespace DistributedDB

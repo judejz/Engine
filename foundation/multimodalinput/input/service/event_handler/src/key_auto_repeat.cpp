@@ -50,7 +50,7 @@ std::map<int32_t, DeviceConfig> KeyAutoRepeat::GetDeviceConfig() const
     return deviceConfig_;
 }
 
-int32_t KeyAutoRepeat::AddDeviceConfig(struct libinput_device *device)
+int32_t KeyAutoRepeat::AddDeviceConfig(struct libinput_device* device)
 {
     CALL_DEBUG_ENTER;
     CHKPR(device, ERROR_NULL_POINTER);
@@ -81,8 +81,8 @@ void KeyAutoRepeat::SelectAutoRepeat(const std::shared_ptr<KeyEvent>& keyEvent)
     keyEvent_ = keyEvent;
     if (keyEvent_->GetKeyAction() == KeyEvent::KEY_ACTION_DOWN) {
         if (TimerMgr->IsExist(timerId_)) {
-            MMI_HILOGI("Keyboard down but timer exists, timerId:%{public}d, keyCode:%{public}d",
-                timerId_, keyEvent_->GetKeyCode());
+            MMI_HILOGI("Keyboard down but timer exists, timerId:%{public}d, keyCode:%{public}d", timerId_,
+                keyEvent_->GetKeyCode());
             TimerMgr->RemoveTimer(timerId_);
             timerId_ = -1;
         }
@@ -127,7 +127,7 @@ void KeyAutoRepeat::AddHandleTimer(int32_t timeout)
     });
 }
 
-std::string KeyAutoRepeat::GetTomlFilePath(const std::string &fileName) const
+std::string KeyAutoRepeat::GetTomlFilePath(const std::string& fileName) const
 {
     return "/vendor/etc/keymap/" + fileName + ".TOML";
 }
@@ -167,7 +167,7 @@ DeviceConfig KeyAutoRepeat::GetAutoSwitch(int32_t deviceId)
     return iter->second;
 }
 
-void KeyAutoRepeat::RemoveDeviceConfig(struct libinput_device *device)
+void KeyAutoRepeat::RemoveDeviceConfig(struct libinput_device* device)
 {
     CALL_DEBUG_ENTER;
     CHKPV(device);
@@ -224,7 +224,7 @@ int32_t KeyAutoRepeat::SetKeyboardRepeatRate(int32_t rate)
     return RET_OK;
 }
 
-int32_t KeyAutoRepeat::GetKeyboardRepeatDelay(int32_t &delay)
+int32_t KeyAutoRepeat::GetKeyboardRepeatDelay(int32_t& delay)
 {
     CALL_DEBUG_ENTER;
     std::string name = "keyboardRepeatDelay";
@@ -242,7 +242,7 @@ int32_t KeyAutoRepeat::GetKeyboardRepeatDelay(int32_t &delay)
     return RET_OK;
 }
 
-int32_t KeyAutoRepeat::GetKeyboardRepeatRate(int32_t &rate)
+int32_t KeyAutoRepeat::GetKeyboardRepeatRate(int32_t& rate)
 {
     CALL_DEBUG_ENTER;
     std::string name = "keyboardRepeatRate";
@@ -260,12 +260,12 @@ int32_t KeyAutoRepeat::GetKeyboardRepeatRate(int32_t &rate)
     return RET_OK;
 }
 
-int32_t KeyAutoRepeat::PutConfigDataToDatabase(std::string &key, int32_t value)
+int32_t KeyAutoRepeat::PutConfigDataToDatabase(std::string& key, int32_t value)
 {
     return PREFERENCES_MGR->SetIntValue(key, KEYBOARD_FILE_NAME, value);
 }
 
-int32_t KeyAutoRepeat::GetConfigDataFromDatabase(std::string &key, int32_t &value)
+int32_t KeyAutoRepeat::GetConfigDataFromDatabase(std::string& key, int32_t& value)
 {
     value = PREFERENCES_MGR->GetIntValue(key, value);
     return RET_OK;

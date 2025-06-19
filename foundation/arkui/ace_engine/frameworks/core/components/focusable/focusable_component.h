@@ -181,10 +181,12 @@ public:
         return focusableController_;
     }
 
-    bool IsDeleteDisabled() {
+    bool IsDeleteDisabled()
+    {
         return deleteDisabled_;
     }
-    void SetDeleteDisabled(bool deleteDisabled) {
+    void SetDeleteDisabled(bool deleteDisabled)
+    {
         deleteDisabled_ = deleteDisabled;
     }
 

@@ -29,11 +29,11 @@ class NetSupplier;
 
 class Nat464Service {
 public:
-    Nat464Service(int32_t netId, const std::string &v6Iface);
+    Nat464Service(int32_t netId, const std::string& v6Iface);
 
     void UpdateService(Nat464UpdateFlag updateFlag);
 
-    void MaybeUpdateV6Iface(const std::string &v6Iface);
+    void MaybeUpdateV6Iface(const std::string& v6Iface);
 
 private:
     void UpdateServiceState(Nat464UpdateFlag updateFlag);
@@ -53,7 +53,7 @@ private:
     int32_t netId_;
     std::string v6Iface_;
     std::string v4TunIface_;
-    static inline ffrt::queue serviceUpdateQueue_{"Nat464ServiceUpdateState"};
+    static inline ffrt::queue serviceUpdateQueue_ { "Nat464ServiceUpdateState" };
 
     std::atomic<bool> tryStopDiscovery_;
     uint32_t discoveryCycleMs_;

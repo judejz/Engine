@@ -32,7 +32,7 @@ typedef struct GRD_DB GRD_DB;
 #define GRD_DB_CLOSE_IGNORE_ERROR 0x01
 
 typedef struct GRD_KVItem {
-    void *data;
+    void* data;
     uint32_t dataLen;
 } GRD_KVItemT;
 
@@ -42,7 +42,7 @@ typedef enum GRD_KvScanMode {
     KV_SCAN_EQUAL_OR_GREATER_KEY = 2,
     KV_SCAN_RANGE = 3,
     KV_SCAN_ALL = 4,
-    KV_SCAN_BUTT    // INVALID SCAN
+    KV_SCAN_BUTT // INVALID SCAN
 } GRD_KvScanModeE;
 
 typedef struct GRD_FilterOption {
@@ -53,25 +53,25 @@ typedef struct GRD_FilterOption {
 
 typedef struct GRD_ResultSet GRD_ResultSet;
 
-typedef int32_t (*DBOpen)(const char *dbPath, const char *configStr, uint32_t flags, GRD_DB **db);
-typedef int32_t (*DBClose)(GRD_DB *db, uint32_t flags);
-typedef int32_t (*DBCreateCollection)(GRD_DB *db, const char *tableName, const char *optionStr, uint32_t flags);
-typedef int32_t (*DBDropCollection)(GRD_DB *db, const char *collectionName, uint32_t flags);
-typedef int32_t (*DBIndexPreload)(GRD_DB *db, const char *tableName);
-typedef int32_t (*DBKvPut)(GRD_DB *db, const char *tableName, const GRD_KVItemT *key, const GRD_KVItemT *value);
-typedef int32_t (*DBKvGet)(GRD_DB *db, const char *tableName, const GRD_KVItemT *key, const GRD_KVItemT *value);
-typedef int32_t (*DBKvDel)(GRD_DB *db, const char *tableName, const GRD_KVItemT *key);
-typedef int32_t (*DBKvFilter)(GRD_DB *db, const char *tableName, const GRD_FilterOptionT *scanParams,
-    GRD_ResultSet **resultSet);
+typedef int32_t (*DBOpen)(const char* dbPath, const char* configStr, uint32_t flags, GRD_DB** db);
+typedef int32_t (*DBClose)(GRD_DB* db, uint32_t flags);
+typedef int32_t (*DBCreateCollection)(GRD_DB* db, const char* tableName, const char* optionStr, uint32_t flags);
+typedef int32_t (*DBDropCollection)(GRD_DB* db, const char* collectionName, uint32_t flags);
+typedef int32_t (*DBIndexPreload)(GRD_DB* db, const char* tableName);
+typedef int32_t (*DBKvPut)(GRD_DB* db, const char* tableName, const GRD_KVItemT* key, const GRD_KVItemT* value);
+typedef int32_t (*DBKvGet)(GRD_DB* db, const char* tableName, const GRD_KVItemT* key, const GRD_KVItemT* value);
+typedef int32_t (*DBKvDel)(GRD_DB* db, const char* tableName, const GRD_KVItemT* key);
+typedef int32_t (*DBKvFilter)(
+    GRD_DB* db, const char* tableName, const GRD_FilterOptionT* scanParams, GRD_ResultSet** resultSet);
 
-typedef int32_t (*ResultNext)(GRD_ResultSet *resultset);
-typedef int32_t (*GetValue)(GRD_ResultSet *resultSet, char **value);
-typedef int32_t (*GetItem)(GRD_ResultSet *resultSet, void *key, void *value);
-typedef int32_t (*GetItemSize)(GRD_ResultSet *resultSet, uint32_t *keySize, uint32_t *valueSize);
-typedef int32_t (*Fetch)(GRD_ResultSet *resultSet, GRD_KVItemT *key, GRD_KVItemT *value);
-typedef int32_t (*KVFreeItem)(GRD_KVItemT *item);
-typedef int32_t (*FreeResultSet)(GRD_ResultSet *resultSet);
-typedef int32_t (*DBRepair)(const char *dbFile, const char *configStr);
+typedef int32_t (*ResultNext)(GRD_ResultSet* resultset);
+typedef int32_t (*GetValue)(GRD_ResultSet* resultSet, char** value);
+typedef int32_t (*GetItem)(GRD_ResultSet* resultSet, void* key, void* value);
+typedef int32_t (*GetItemSize)(GRD_ResultSet* resultSet, uint32_t* keySize, uint32_t* valueSize);
+typedef int32_t (*Fetch)(GRD_ResultSet* resultSet, GRD_KVItemT* key, GRD_KVItemT* value);
+typedef int32_t (*KVFreeItem)(GRD_KVItemT* item);
+typedef int32_t (*FreeResultSet)(GRD_ResultSet* resultSet);
+typedef int32_t (*DBRepair)(const char* dbFile, const char* configStr);
 
 struct GRD_APIInfo {
     DBOpen DbOpenApi = nullptr;
@@ -99,7 +99,7 @@ public:
     static GRD_APIInfo& GetApiInstance();
     static void ApiInit();
 
-    static void *gLibrary_;
+    static void* gLibrary_;
     static std::mutex apiMutex_;
     static GRD_APIInfo api_;
     static std::atomic<bool> isInit_;
@@ -109,23 +109,24 @@ class PreferencesDb {
 public:
     PreferencesDb();
     ~PreferencesDb();
-    int Init(const std::string &dbPath, const std::string &bundleName);
-    int Put(const std::vector<uint8_t> &key, const std::vector<uint8_t> &value);
-    int Delete(const std::vector<uint8_t> &key);
-    int Get(const std::vector<uint8_t> &key, std::vector<uint8_t> &value);
-    int GetAll(std::list<std::pair<std::vector<uint8_t>, std::vector<uint8_t>>> &data);
+    int Init(const std::string& dbPath, const std::string& bundleName);
+    int Put(const std::vector<uint8_t>& key, const std::vector<uint8_t>& value);
+    int Delete(const std::vector<uint8_t>& key);
+    int Get(const std::vector<uint8_t>& key, std::vector<uint8_t>& value);
+    int GetAll(std::list<std::pair<std::vector<uint8_t>, std::vector<uint8_t>>>& data);
     int DropCollection();
     int CreateCollection();
-    int GetAllInner(std::list<std::pair<std::vector<uint8_t>, std::vector<uint8_t>>> &data, GRD_ResultSet *resultSet);
+    int GetAllInner(std::list<std::pair<std::vector<uint8_t>, std::vector<uint8_t>>>& data, GRD_ResultSet* resultSet);
     int OpenDb(bool isNeedRebuild);
     int CloseDb();
     int RepairDb();
     int TryRepairAndRebuild(int openCode);
+
 private:
-    GRD_KVItemT BlobToKvItem(const std::vector<uint8_t> &blob);
-    std::vector<uint8_t> KvItemToBlob(GRD_KVItemT &item);
-    ReportParam GetReportParam(const std::string &info, uint32_t errCode);
-    GRD_DB *db_ = nullptr;
+    GRD_KVItemT BlobToKvItem(const std::vector<uint8_t>& blob);
+    std::vector<uint8_t> KvItemToBlob(GRD_KVItemT& item);
+    ReportParam GetReportParam(const std::string& info, uint32_t errCode);
+    GRD_DB* db_ = nullptr;
     std::string dbPath_ = "";
     std::string bundleName_ = "";
 };

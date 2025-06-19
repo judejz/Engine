@@ -78,19 +78,19 @@ public:
         return 0;
     }
 
-    int32_t NetQuotaPolicyChange(const std::vector<NetQuotaPolicy> &quotaPolicies)
+    int32_t NetQuotaPolicyChange(const std::vector<NetQuotaPolicy>& quotaPolicies)
     {
         g_callbackQuotaPolicySize = quotaPolicies.size();
         g_cv.notify_all();
         return 0;
     }
 
-    int32_t NetStrategySwitch(const std::string &simId, bool enable)
+    int32_t NetStrategySwitch(const std::string& simId, bool enable)
     {
         return 0;
     }
 
-    int32_t NetMeteredIfacesChange(std::vector<std::string> &ifaces)
+    int32_t NetMeteredIfacesChange(std::vector<std::string>& ifaces)
     {
         g_callbackIfacesSize = ifaces.size();
         g_cv.notify_all();
@@ -130,7 +130,7 @@ void NetPolicyCallbackUTest::TearDown()
     g_netPolicyRuleCb->TransPolicyToRule(TEST_UID1, NetUidPolicy::NET_POLICY_NONE);
 }
 
-void SetFirstNetQuotaPolicy(std::vector<NetQuotaPolicy> &quotaPolicies)
+void SetFirstNetQuotaPolicy(std::vector<NetQuotaPolicy>& quotaPolicies)
 {
     NetQuotaPolicy quotaPolicy1;
     quotaPolicy1.networkmatchrule.simId = ICCID_1;
@@ -145,7 +145,7 @@ void SetFirstNetQuotaPolicy(std::vector<NetQuotaPolicy> &quotaPolicies)
     quotaPolicies.push_back(quotaPolicy1);
 }
 
-void SetSecondNetQuotaPolicy(std::vector<NetQuotaPolicy> &quotaPolicies)
+void SetSecondNetQuotaPolicy(std::vector<NetQuotaPolicy>& quotaPolicies)
 {
     NetQuotaPolicy quotaPolicy2;
     quotaPolicy2.networkmatchrule.simId = ICCID_2;

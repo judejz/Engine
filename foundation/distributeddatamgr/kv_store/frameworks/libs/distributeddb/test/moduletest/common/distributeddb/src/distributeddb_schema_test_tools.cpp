@@ -20,8 +20,8 @@ using namespace std;
 using namespace DistributedDB;
 using namespace DistributedDBDataGenerator;
 
-Entry DistributedDBSchemaTestTools::GenerateFixedLenJsonSchemaRecord(const unsigned long serialNo,
-    const EntrySize &entrySize, const uint8_t keyFilledChr, const uint8_t valueFilledChr)
+Entry DistributedDBSchemaTestTools::GenerateFixedLenJsonSchemaRecord(
+    const unsigned long serialNo, const EntrySize& entrySize, const uint8_t keyFilledChr, const uint8_t valueFilledChr)
 {
     Entry entry;
     std::string serialNoStr = std::to_string(serialNo);
@@ -35,8 +35,8 @@ Entry DistributedDBSchemaTestTools::GenerateFixedLenJsonSchemaRecord(const unsig
         if (fieldIndex == SIXTH_FIELD) {
             val += "\"field" + std::to_string(fieldIndex) + "\":" + to_string(static_cast<double>(serialNo)) + ",";
         } else {
-            val += "\"field" + std::to_string(fieldIndex) + "\":" +
-                "\"SchemaPerfTest" + std::to_string(fieldIndex) + "_" + std::to_string(serialNo) + "\",";
+            val += "\"field" + std::to_string(fieldIndex) + "\":" + "\"SchemaPerfTest" + std::to_string(fieldIndex) +
+                   "_" + std::to_string(serialNo) + "\",";
         }
     }
     val.back() = '}';
@@ -53,7 +53,7 @@ Entry DistributedDBSchemaTestTools::GenerateFixedLenJsonSchemaRecord(const unsig
 }
 
 vector<Entry> DistributedDBSchemaTestTools::GenerateFixedJsonSchemaRecords(const int recordNum,
-    const EntrySize &entrySize, const uint8_t keyFilledChr, const uint8_t valueFilledChr, vector<Key> &allKeys)
+    const EntrySize& entrySize, const uint8_t keyFilledChr, const uint8_t valueFilledChr, vector<Key>& allKeys)
 {
     vector<Entry> entries;
     for (int serialNo = TEST_START_CNT; serialNo <= recordNum; ++serialNo) {
@@ -64,9 +64,8 @@ vector<Entry> DistributedDBSchemaTestTools::GenerateFixedJsonSchemaRecords(const
     return entries;
 }
 
-Entry DistributedDBSchemaTestTools::GenerateFixedLenSchemaPerfRecord(
-    const uint64_t presetRecordsCnt, const uint64_t serialNo, const RecordInfo &recordInfo,
-    const string &valueSkipString)
+Entry DistributedDBSchemaTestTools::GenerateFixedLenSchemaPerfRecord(const uint64_t presetRecordsCnt,
+    const uint64_t serialNo, const RecordInfo& recordInfo, const string& valueSkipString)
 {
     Entry entry;
     std::string serialNoStr = std::to_string(serialNo);
@@ -78,21 +77,21 @@ Entry DistributedDBSchemaTestTools::GenerateFixedLenSchemaPerfRecord(
     string val = string("{") + "\"field" + std::to_string(FIRST_FIELD) + "\":" + std::to_string(serialNo) + ",";
     unsigned int fieldIndex;
     for (fieldIndex = SECOND_FIELD; fieldIndex <= THIRD_FIELD; fieldIndex++) {
-        val += "\"field" + std::to_string(fieldIndex) + "\":" +
-            "\"SchemaPerfTest" + std::to_string(fieldIndex) + "_" + serialNoStr + "\",";
+        val += "\"field" + std::to_string(fieldIndex) + "\":" + "\"SchemaPerfTest" + std::to_string(fieldIndex) + "_" +
+               serialNoStr + "\",";
     }
     if (serialNo <= static_cast<uint64_t>(presetRecordsCnt) / 2) { // 2 is an half of records.
         for (fieldIndex = FOURTH_FIELD; fieldIndex <= FIFTH_FIELD; fieldIndex++) {
-            val += "\"field" + std::to_string(fieldIndex) + "\":" +
-                "\"SchemaPerfTest" + std::to_string(fieldIndex) + "_" + serialNoStr + "\",";
+            val += "\"field" + std::to_string(fieldIndex) + "\":" + "\"SchemaPerfTest" + std::to_string(fieldIndex) +
+                   "_" + serialNoStr + "\",";
         }
     }
     for (; fieldIndex <= THIRTIETH_FIELD; fieldIndex++) {
         if (fieldIndex == SIXTH_FIELD) {
             val += "\"field" + std::to_string(fieldIndex) + "\":" + to_string(static_cast<double>(serialNo)) + ",";
         } else {
-            val += "\"field" + std::to_string(fieldIndex) + "\":" +
-                "\"SchemaPerfTest" + std::to_string(fieldIndex) + "\",";
+            val += "\"field" + std::to_string(fieldIndex) + "\":" + "\"SchemaPerfTest" + std::to_string(fieldIndex) +
+                   "\",";
         }
     }
     val.back() = '}';
@@ -103,8 +102,9 @@ Entry DistributedDBSchemaTestTools::GenerateFixedLenSchemaPerfRecord(
             insert += string(recordInfo.valueLength - val.length(), recordInfo.valueFilledChr);
             val.replace(found, strlen("PerfTest"), insert);
         } else {
-            MST_LOG("[GenerateFixedLenSchemaPerfRecord] recordInfo.valueLength(%u) is too short, " \
-                "it should be more than %zu.", recordInfo.valueLength, val.length());
+            MST_LOG("[GenerateFixedLenSchemaPerfRecord] recordInfo.valueLength(%u) is too short, "
+                    "it should be more than %zu.",
+                recordInfo.valueLength, val.length());
             return entry;
         }
     }
@@ -114,23 +114,23 @@ Entry DistributedDBSchemaTestTools::GenerateFixedLenSchemaPerfRecord(
     return entry;
 }
 
-bool DistributedDBSchemaTestTools::SchemaIndexQuery(const DBParameters &parameters,
-    const string &dbPath, const string &schemaIndex, const Option &option)
+bool DistributedDBSchemaTestTools::SchemaIndexQuery(
+    const DBParameters& parameters, const string& dbPath, const string& schemaIndex, const Option& option)
 {
     int count = 0;
     string identifier = parameters.userId + "-" + parameters.appId + "-" + parameters.storeId;
     string hashIdentifierRes = TransferStringToHashHexString(identifier);
     const string dbName = dbPath + hashIdentifierRes + DATABASE_INFOR_FILE;
-    EncrypteAttribute attribute = {option.isEncryptedDb, option.passwd};
+    EncrypteAttribute attribute = { option.isEncryptedDb, option.passwd };
 
-    const string SCHEMA_INDEX_QUERY_SQL = "select count(*) from sqlite_master where name= \'" +
-        schemaIndex + "\' and type = \'index\'";
+    const string SCHEMA_INDEX_QUERY_SQL =
+        "select count(*) from sqlite_master where name= \'" + schemaIndex + "\' and type = \'index\'";
 
     DistributedTestTools::QuerySpecifiedData(dbName, SCHEMA_INDEX_QUERY_SQL, attribute, count);
     return (count == 1);
 }
 
-vector<string> DistributedDBSchemaTestTools::GenerateCombinationSchemaValue(const vector<vector<string>> &fieldValue)
+vector<string> DistributedDBSchemaTestTools::GenerateCombinationSchemaValue(const vector<vector<string>>& fieldValue)
 {
     vector<string> schemasValue;
     int valueNum = fieldValue.size();
@@ -143,15 +143,16 @@ vector<string> DistributedDBSchemaTestTools::GenerateCombinationSchemaValue(cons
             valueStr = valueStr + "{\"field1\":" + field1Val;
         }
 
-        valueStr = valueStr + ",\"field2\":{\"field3\":" + fieldValue[index][INDEX_FIRST] + ",\"field4\":{\"field5\":" +
-        fieldValue[index][INDEX_SECOND] + ",\"field6\":{\"field7\":" + fieldValue[index][INDEX_THIRD] + ",\"field8\":" +
-        fieldValue[index][INDEX_FORTH] + "}}}}";
+        valueStr = valueStr + ",\"field2\":{\"field3\":" + fieldValue[index][INDEX_FIRST] +
+                   ",\"field4\":{\"field5\":" + fieldValue[index][INDEX_SECOND] +
+                   ",\"field6\":{\"field7\":" + fieldValue[index][INDEX_THIRD] +
+                   ",\"field8\":" + fieldValue[index][INDEX_FORTH] + "}}}}";
         schemasValue.push_back(valueStr);
     }
     return schemasValue;
 }
-void DistributedDBSchemaTestTools::GenerateCombineSchemaEntries(std::vector<DistributedDB::Entry> &entries,
-    const std::vector<vector<std::string>> &fieldValues, const std::vector<uint8_t> &keyPrefix, int startPoint)
+void DistributedDBSchemaTestTools::GenerateCombineSchemaEntries(std::vector<DistributedDB::Entry>& entries,
+    const std::vector<vector<std::string>>& fieldValues, const std::vector<uint8_t>& keyPrefix, int startPoint)
 {
     entries.clear();
     vector<Key> keys;
@@ -172,16 +173,16 @@ void DistributedDBSchemaTestTools::GenerateCombineSchemaEntries(std::vector<Dist
     }
 }
 
-bool DistributedDBSchemaTestTools::CombinationCheckQueryResult(KvStoreNbDelegate &delegate, const Query &query,
-    vector<Entry> &expectEntry, const DBStatus status, bool canGetCount)
+bool DistributedDBSchemaTestTools::CombinationCheckQueryResult(KvStoreNbDelegate& delegate, const Query& query,
+    vector<Entry>& expectEntry, const DBStatus status, bool canGetCount)
 {
     vector<Entry> entries;
     bool result = false;
     result = (delegate.GetEntries(query, entries) == status);
     if (!expectEntry.empty()) {
         if (entries.size() != expectEntry.size()) {
-            MST_LOG("The entries from query is %zd, The expectEntry is %zd, they are not equal",
-                entries.size(), expectEntry.size());
+            MST_LOG("The entries from query is %zd, The expectEntry is %zd, they are not equal", entries.size(),
+                expectEntry.size());
             return false;
         }
         for (vector<Entry>::size_type index = 0; index < entries.size(); index++) {
@@ -194,7 +195,7 @@ bool DistributedDBSchemaTestTools::CombinationCheckQueryResult(KvStoreNbDelegate
             }
         }
     }
-    KvStoreResultSet *resultSet = nullptr;
+    KvStoreResultSet* resultSet = nullptr;
     if (status != NOT_FOUND) {
         result = (delegate.GetEntries(query, resultSet) == status) && result;
     } else {
@@ -226,12 +227,12 @@ Value DistributedDBSchemaTestTools::GenSchemaValue(Value notSchemaValue)
     return valueSchema;
 }
 
-bool DistributedDBSchemaTestTools::PreInsertRecords(KvStoreNbDelegate *&delegate, vector<Key> &keys,
-    const std::vector<std::string> &values, int beginNumber)
+bool DistributedDBSchemaTestTools::PreInsertRecords(
+    KvStoreNbDelegate*& delegate, vector<Key>& keys, const std::vector<std::string>& values, int beginNumber)
 {
     bool result = true;
     for (vector<string>::size_type index = 0; index < values.size(); index++) {
-        keys.push_back({'k', static_cast<uint8_t>(index + 49 + beginNumber)}); // 49 is the ASCII number of 'a'
+        keys.push_back({ 'k', static_cast<uint8_t>(index + 49 + beginNumber) }); // 49 is the ASCII number of 'a'
     }
     for (vector<string>::size_type index = 0; index < values.size(); index++) {
         Value value(values[index].begin(), values[index].end());
@@ -241,7 +242,7 @@ bool DistributedDBSchemaTestTools::PreInsertRecords(KvStoreNbDelegate *&delegate
 }
 
 // insert query condition between brackets.
-static void SpliceQueryMethod(int flag, Query &query)
+static void SpliceQueryMethod(int flag, Query& query)
 {
     switch (flag) {
         case 0: // query condition 0
@@ -261,7 +262,7 @@ static void SpliceQueryMethod(int flag, Query &query)
     }
 }
 // Generate rand query by the number of brackets.
-void DistributedDBSchemaTestTools::GenerateRandQuery(Query &query, int beginNum, int endNum)
+void DistributedDBSchemaTestTools::GenerateRandQuery(Query& query, int beginNum, int endNum)
 {
     int left = 0;
     int right = 0;
@@ -290,8 +291,8 @@ void DistributedDBSchemaTestTools::GenerateRandQuery(Query &query, int beginNum,
     }
 }
 
-bool DistributedDBSchemaTestTools::TransformToSchemaEntry(std::vector<DistributedDB::Entry> &entries,
-    const std::vector<DistributedDB::Key> &keys, const std::vector<std::string> &schemasValue)
+bool DistributedDBSchemaTestTools::TransformToSchemaEntry(std::vector<DistributedDB::Entry>& entries,
+    const std::vector<DistributedDB::Key>& keys, const std::vector<std::string>& schemasValue)
 {
     if (keys.size() != schemasValue.size()) {
         MST_LOG("The number of keys is not equal to the value strings' number!");
@@ -299,13 +300,13 @@ bool DistributedDBSchemaTestTools::TransformToSchemaEntry(std::vector<Distribute
     }
     for (vector<string>::size_type index = 0; index < schemasValue.size(); index++) {
         Value value(schemasValue[index].begin(), schemasValue[index].end());
-        entries.push_back({keys[index], value});
+        entries.push_back({ keys[index], value });
     }
     return true;
 }
 
 void DistributedDBSchemaTestTools::GenerateSpecificSchemaEntries(const int startPoint, const int recordNumber,
-    std::vector<DistributedDB::Entry> &entries, const std::vector<std::vector<std::string>> &values)
+    std::vector<DistributedDB::Entry>& entries, const std::vector<std::vector<std::string>>& values)
 {
     entries.clear();
     int switchFactor;
@@ -319,7 +320,7 @@ void DistributedDBSchemaTestTools::GenerateSpecificSchemaEntries(const int start
         field5 = "\"field5\":" + indexNumStr;
         field7 = "\"field7\":" + indexNumStr;
         field8 = "\"field8\":" + indexNumStr + ".1234";
-        for (auto &iter : values) {
+        for (auto& iter : values) {
             switchFactorStr = iter[INDEX_ZEROTH];
             switchFactor = switchFactorStr.back() - '0';
             switch (switchFactor) {
@@ -343,8 +344,8 @@ void DistributedDBSchemaTestTools::GenerateSpecificSchemaEntries(const int start
                     break;
             }
         }
-        value = "{" + field1 + ",\"field2\":{" + field3 + ",\"field4\":{" + field5 + ",\"field6\":{"
-            + field7 + "," + field8 + "}}}}";
+        value = "{" + field1 + ",\"field2\":{" + field3 + ",\"field4\":{" + field5 + ",\"field6\":{" + field7 + "," +
+                field8 + "}}}}";
         indexNumStr = "k" + indexNumStr;
         Key key(indexNumStr.begin(), indexNumStr.end());
         keys.push_back(key);

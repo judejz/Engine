@@ -39,8 +39,8 @@ public:
     void Create(const std::optional<std::string>& id, XComponentType type,
         const std::optional<std::string>& libraryname,
         const std::shared_ptr<InnerXComponentController>& xcomponentController) override;
-    RefPtr<AceType> Create(int32_t nodeId, float width, float height,
-        const std::string& id, XComponentType type, const std::string& libraryname,
+    RefPtr<AceType> Create(int32_t nodeId, float width, float height, const std::string& id, XComponentType type,
+        const std::string& libraryname,
         const std::shared_ptr<InnerXComponentController>& xcomponentController) override;
     XComponentType GetType() override;
     std::optional<std::string> GetLibraryName() override;

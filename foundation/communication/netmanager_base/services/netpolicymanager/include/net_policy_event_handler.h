@@ -37,7 +37,7 @@ public:
     static constexpr int32_t MSG_UID_STATE_FOREGROUND = 6;
     static constexpr int32_t MSG_UID_STATE_BACKGROUND = 7;
 
-    NetPolicyEventHandler(const std::shared_ptr<NetPolicyCore> &core, ffrt::queue& ffrtQueue);
+    NetPolicyEventHandler(const std::shared_ptr<NetPolicyCore>& core, ffrt::queue& ffrtQueue);
     ~NetPolicyEventHandler() = default;
 
     /**
@@ -48,7 +48,7 @@ public:
      */
     void ProcessEvent(int32_t eventId, std::shared_ptr<PolicyEvent> eventData);
 
-    void SendEvent(const AppExecFwk::InnerEvent::Pointer &event, int64_t delayTime);
+    void SendEvent(const AppExecFwk::InnerEvent::Pointer& event, int64_t delayTime);
 
 private:
     std::shared_ptr<NetPolicyCore> core_;

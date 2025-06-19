@@ -24,18 +24,18 @@ namespace Media {
 class PlayerServiceProxyFuzzer : public IRemoteProxy<IStandardPlayerService> {
 public:
     static sptr<PlayerServiceProxyFuzzer> Create();
-    explicit PlayerServiceProxyFuzzer(const sptr<IRemoteObject> &impl);
+    explicit PlayerServiceProxyFuzzer(const sptr<IRemoteObject>& impl);
     virtual ~PlayerServiceProxyFuzzer() {}
-    void SendRequest(int32_t code, uint8_t *inputData, size_t size, bool isFuzz);
-    int32_t SetListenerObject(const sptr<IRemoteObject> &object) override
+    void SendRequest(int32_t code, uint8_t* inputData, size_t size, bool isFuzz);
+    int32_t SetListenerObject(const sptr<IRemoteObject>& object) override
     {
         return 0;
     }
-    int32_t SetSource(const std::string &url) override
+    int32_t SetSource(const std::string& url) override
     {
         return 0;
     }
-    int32_t SetSource(const sptr<IRemoteObject> &object) override
+    int32_t SetSource(const sptr<IRemoteObject>& object) override
     {
         return 0;
     }
@@ -43,11 +43,11 @@ public:
     {
         return 0;
     }
-    int32_t SetMediaSource(const std::shared_ptr<AVMediaSource> &mediaSource, AVPlayStrategy strategy) override
+    int32_t SetMediaSource(const std::shared_ptr<AVMediaSource>& mediaSource, AVPlayStrategy strategy) override
     {
         return 0;
     }
-    int32_t AddSubSource(const std::string &url) override
+    int32_t AddSubSource(const std::string& url) override
     {
         return 0;
     }
@@ -95,11 +95,11 @@ public:
     {
         return 0;
     }
-    int32_t GetCurrentTime(int32_t &currentTime) override
+    int32_t GetCurrentTime(int32_t& currentTime) override
     {
         return 0;
     }
-    int32_t GetVideoTrackInfo(std::vector<Format> &videoTrack) override
+    int32_t GetVideoTrackInfo(std::vector<Format>& videoTrack) override
     {
         return 0;
     }
@@ -107,11 +107,11 @@ public:
     {
         return 0;
     }
-    int32_t GetAudioTrackInfo(std::vector<Format> &audioTrack) override
+    int32_t GetAudioTrackInfo(std::vector<Format>& audioTrack) override
     {
         return 0;
     }
-    int32_t GetSubtitleTrackInfo(std::vector<Format> &subtitleTrack) override
+    int32_t GetSubtitleTrackInfo(std::vector<Format>& subtitleTrack) override
     {
         return 0;
     }
@@ -123,7 +123,7 @@ public:
     {
         return 0;
     }
-    int32_t GetDuration(int32_t &duration) override
+    int32_t GetDuration(int32_t& duration) override
     {
         return 0;
     }
@@ -131,7 +131,7 @@ public:
     {
         return 0;
     }
-    int32_t GetPlaybackSpeed(PlaybackRateMode &mode) override
+    int32_t GetPlaybackSpeed(PlaybackRateMode& mode) override
     {
         return 0;
     }
@@ -151,7 +151,7 @@ public:
     {
         return 0;
     }
-    int32_t SetParameter(const Format &param) override
+    int32_t SetParameter(const Format& param) override
     {
         return 0;
     }
@@ -175,12 +175,11 @@ public:
     {
         return 0;
     }
-    int32_t GetCurrentTrack(int32_t trackType, int32_t &index) override
+    int32_t GetCurrentTrack(int32_t trackType, int32_t& index) override
     {
         return 0;
     }
-    int32_t SetDecryptConfig(const sptr<DrmStandard::IMediaKeySessionService> &keySessionProxy,
-        bool svp) override
+    int32_t SetDecryptConfig(const sptr<DrmStandard::IMediaKeySessionService>& keySessionProxy, bool svp) override
     {
         return 0;
     }
@@ -190,49 +189,48 @@ public:
     }
 
 private:
-    int32_t SetListenerObject(uint8_t *inputData, size_t size, bool isFuzz);
-    int32_t SetSource(uint8_t *inputData, size_t size, bool isFuzz);
-    int32_t SetMediaDataSource(uint8_t *inputData, size_t size, bool isFuzz);
-    int32_t SetFdSource(uint8_t *inputData, size_t size, bool isFuzz);
-    int32_t AddSubSource(uint8_t *inputData, size_t size, bool isFuzz);
-    int32_t AddSubFdSource(uint8_t *inputData, size_t size, bool isFuzz);
-    int32_t Play(uint8_t *inputData, size_t size, bool isFuzz);
-    int32_t Prepare(uint8_t *inputData, size_t size, bool isFuzz);
-    int32_t PrepareAsync(uint8_t *inputData, size_t size, bool isFuzz);
-    int32_t Pause(uint8_t *inputData, size_t size, bool isFuzz);
-    int32_t Stop(uint8_t *inputData, size_t size, bool isFuzz);
-    int32_t Reset(uint8_t *inputData, size_t size, bool isFuzz);
-    int32_t Release(uint8_t *inputData, size_t size, bool isFuzz);
-    int32_t SetVolume(uint8_t *inputData, size_t size, bool isFuzz);
-    int32_t Seek(uint8_t *inputData, size_t size, bool isFuzz);
-    int32_t GetCurrentTime(uint8_t *inputData, size_t size, bool isFuzz);
-    int32_t GetDuration(uint8_t *inputData, size_t size, bool isFuzz);
-    int32_t SetPlaybackSpeed(uint8_t *inputData, size_t size, bool isFuzz);
-    int32_t GetPlaybackSpeed(uint8_t *inputData, size_t size, bool isFuzz);
-    int32_t SetVideoSurface(uint8_t *inputData, size_t size, bool isFuzz);
-    int32_t IsPlaying(uint8_t *inputData, size_t size, bool isFuzz);
-    int32_t IsLooping(uint8_t *inputData, size_t size, bool isFuzz);
-    int32_t SetLooping(uint8_t *inputData, size_t size, bool isFuzz);
-    int32_t SetParameter(uint8_t *inputData, size_t size, bool isFuzz);
-    int32_t DestroyStub(uint8_t *inputData, size_t size, bool isFuzz);
-    int32_t SetPlayerCallback(uint8_t *inputData, size_t size, bool isFuzz);
-    int32_t GetVideoTrackInfo(uint8_t *inputData, size_t size, bool isFuzz);
-    int32_t GetPlaybackInfo(uint8_t *inputData, size_t size, bool isFuzz);
-    int32_t GetAudioTrackInfo(uint8_t *inputData, size_t size, bool isFuzz);
-    int32_t GetSubtitleTrackInfo(uint8_t *inputData, size_t size, bool isFuzz);
-    int32_t GetVideoWidth(uint8_t *inputData, size_t size, bool isFuzz);
-    int32_t GetVideoHeight(uint8_t *inputData, size_t size, bool isFuzz);
-    int32_t SelectBitRate(uint8_t *inputData, size_t size, bool isFuzz);
-    int32_t SelectTrack(uint8_t *inputData, size_t size, bool isFuzz);
-    int32_t DeselectTrack(uint8_t *inputData, size_t size, bool isFuzz);
-    int32_t GetCurrentTrack(uint8_t *inputData, size_t size, bool isFuzz);
-    int32_t SendRequest(uint32_t code, MessageParcel &inputData, MessageParcel &reply, MessageOption &option);
+    int32_t SetListenerObject(uint8_t* inputData, size_t size, bool isFuzz);
+    int32_t SetSource(uint8_t* inputData, size_t size, bool isFuzz);
+    int32_t SetMediaDataSource(uint8_t* inputData, size_t size, bool isFuzz);
+    int32_t SetFdSource(uint8_t* inputData, size_t size, bool isFuzz);
+    int32_t AddSubSource(uint8_t* inputData, size_t size, bool isFuzz);
+    int32_t AddSubFdSource(uint8_t* inputData, size_t size, bool isFuzz);
+    int32_t Play(uint8_t* inputData, size_t size, bool isFuzz);
+    int32_t Prepare(uint8_t* inputData, size_t size, bool isFuzz);
+    int32_t PrepareAsync(uint8_t* inputData, size_t size, bool isFuzz);
+    int32_t Pause(uint8_t* inputData, size_t size, bool isFuzz);
+    int32_t Stop(uint8_t* inputData, size_t size, bool isFuzz);
+    int32_t Reset(uint8_t* inputData, size_t size, bool isFuzz);
+    int32_t Release(uint8_t* inputData, size_t size, bool isFuzz);
+    int32_t SetVolume(uint8_t* inputData, size_t size, bool isFuzz);
+    int32_t Seek(uint8_t* inputData, size_t size, bool isFuzz);
+    int32_t GetCurrentTime(uint8_t* inputData, size_t size, bool isFuzz);
+    int32_t GetDuration(uint8_t* inputData, size_t size, bool isFuzz);
+    int32_t SetPlaybackSpeed(uint8_t* inputData, size_t size, bool isFuzz);
+    int32_t GetPlaybackSpeed(uint8_t* inputData, size_t size, bool isFuzz);
+    int32_t SetVideoSurface(uint8_t* inputData, size_t size, bool isFuzz);
+    int32_t IsPlaying(uint8_t* inputData, size_t size, bool isFuzz);
+    int32_t IsLooping(uint8_t* inputData, size_t size, bool isFuzz);
+    int32_t SetLooping(uint8_t* inputData, size_t size, bool isFuzz);
+    int32_t SetParameter(uint8_t* inputData, size_t size, bool isFuzz);
+    int32_t DestroyStub(uint8_t* inputData, size_t size, bool isFuzz);
+    int32_t SetPlayerCallback(uint8_t* inputData, size_t size, bool isFuzz);
+    int32_t GetVideoTrackInfo(uint8_t* inputData, size_t size, bool isFuzz);
+    int32_t GetPlaybackInfo(uint8_t* inputData, size_t size, bool isFuzz);
+    int32_t GetAudioTrackInfo(uint8_t* inputData, size_t size, bool isFuzz);
+    int32_t GetSubtitleTrackInfo(uint8_t* inputData, size_t size, bool isFuzz);
+    int32_t GetVideoWidth(uint8_t* inputData, size_t size, bool isFuzz);
+    int32_t GetVideoHeight(uint8_t* inputData, size_t size, bool isFuzz);
+    int32_t SelectBitRate(uint8_t* inputData, size_t size, bool isFuzz);
+    int32_t SelectTrack(uint8_t* inputData, size_t size, bool isFuzz);
+    int32_t DeselectTrack(uint8_t* inputData, size_t size, bool isFuzz);
+    int32_t GetCurrentTrack(uint8_t* inputData, size_t size, bool isFuzz);
+    int32_t SendRequest(uint32_t code, MessageParcel& inputData, MessageParcel& reply, MessageOption& option);
     static inline BrokerDelegator<PlayerServiceProxyFuzzer> delegator_;
-    using PlayerStubFunc = int32_t(PlayerServiceProxyFuzzer::*)(uint8_t *inputData, size_t size, bool isFuzz);
+    using PlayerStubFunc = int32_t (PlayerServiceProxyFuzzer::*)(uint8_t* inputData, size_t size, bool isFuzz);
     std::map<uint32_t, PlayerStubFunc> playerFuncs_;
 };
-}
-}
+} // namespace Media
+} // namespace OHOS
 
 #endif // PLAYER_SERVICE_PROXY_FUZZER_H
-

@@ -158,7 +158,6 @@ HWTEST_F(RSInterfaceCodeAccessVerifierBaseTest, PermissionEnumToStringTest001, t
     ASSERT_TRUE(verifier->PermissionEnumToString(permission) != "unknown");
 }
 
-
 /**
  * @tc.name: AddPermissionTest
  * @tc.desc: test

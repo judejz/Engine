@@ -30,6 +30,6 @@ public:
     static bool SetThreadInfo(int32_t threadId);
 };
 
-}
+} // namespace OHOS::Ace::Platform
 
 #endif // FOUNDATION_ACE_ADAPTER_ANDROID_ENTRANCE_JAVA_JNI_ACE_ENV_JNI_H

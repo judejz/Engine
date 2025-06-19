@@ -29,8 +29,8 @@ void CalendarControllerModelNG::BackToToday(RefPtr<AceType>& controller)
     controllerNG->BackToToday();
 }
 
-void CalendarControllerModelNG::GoTo(const int32_t& year, const int32_t& month, const int32_t& day,
-    RefPtr<AceType>& controller)
+void CalendarControllerModelNG::GoTo(
+    const int32_t& year, const int32_t& month, const int32_t& day, RefPtr<AceType>& controller)
 {
     CHECK_NULL_VOID(controller);
     auto controllerNG = AceType::DynamicCast<NG::CalendarControllerNg>(controller);

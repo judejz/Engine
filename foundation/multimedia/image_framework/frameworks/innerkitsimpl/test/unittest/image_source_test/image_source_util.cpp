@@ -39,7 +39,7 @@ constexpr uint32_t NUM_1 = 1;
 constexpr uint32_t NUM_100 = 100;
 constexpr int64_t BUFFER_SIZE = 2 * 1024 * 1024;
 
-int64_t PackImage(const std::string &filePath, std::unique_ptr<PixelMap> pixelMap)
+int64_t PackImage(const std::string& filePath, std::unique_ptr<PixelMap> pixelMap)
 {
     ImagePacker imagePacker;
     PackOption option;
@@ -81,7 +81,7 @@ int64_t PackImage(std::unique_ptr<ImageSource> imageSource)
         return 0;
     }
     int64_t bufferSize = BUFFER_SIZE;
-    uint8_t *resultBuffer = reinterpret_cast<uint8_t *>(malloc(bufferSize));
+    uint8_t* resultBuffer = reinterpret_cast<uint8_t*>(malloc(bufferSize));
     if (resultBuffer == nullptr) {
         IMAGE_LOGE("image packer malloc buffer failed.");
         return 0;
@@ -93,8 +93,8 @@ int64_t PackImage(std::unique_ptr<ImageSource> imageSource)
     return static_cast<int64_t>(packedSize);
 }
 
-int64_t PackImage(const std::string &filePath,
-                  std::unique_ptr<std::vector<std::unique_ptr<OHOS::Media::PixelMap>>> pixelMaps)
+int64_t PackImage(
+    const std::string& filePath, std::unique_ptr<std::vector<std::unique_ptr<OHOS::Media::PixelMap>>> pixelMaps)
 {
     ImagePacker imagePacker;
     PackOption option;
@@ -112,7 +112,7 @@ int64_t PackImage(const std::string &filePath,
         return 0;
     }
     imagePacker.StartPacking(filePath, option);
-    for (auto &pixelMap : *pixelMaps.get()) {
+    for (auto& pixelMap : *pixelMaps.get()) {
         imagePacker.AddImage(*(pixelMap.get()));
     }
     int64_t packedSize = 0;
@@ -120,7 +120,7 @@ int64_t PackImage(const std::string &filePath,
     return static_cast<int64_t>(packedSize);
 }
 
-bool ReadFileToBuffer(const std::string &filePath, uint8_t *buffer, size_t bufferSize)
+bool ReadFileToBuffer(const std::string& filePath, uint8_t* buffer, size_t bufferSize)
 {
     std::string realPath;
     if (!OHOS::PathToRealPath(filePath, realPath)) {
@@ -133,7 +133,7 @@ bool ReadFileToBuffer(const std::string &filePath, uint8_t *buffer, size_t buffe
         return false;
     }
 
-    FILE *fp = fopen(realPath.c_str(), "rb");
+    FILE* fp = fopen(realPath.c_str(), "rb");
     if (fp == nullptr) {
         IMAGE_LOGE("open file failed, real path=%{public}s.", realPath.c_str());
         return false;

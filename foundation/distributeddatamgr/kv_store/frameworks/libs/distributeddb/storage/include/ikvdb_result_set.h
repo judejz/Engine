@@ -64,7 +64,7 @@ public:
     virtual bool IsAfterLast() const = 0;
 
     // Get the entry of current position.
-    virtual int GetEntry(Entry &entry) const = 0;
+    virtual int GetEntry(Entry& entry) const = 0;
 
     // Finalize logic
     virtual int Close() = 0;

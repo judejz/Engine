@@ -21,7 +21,7 @@ namespace OHOS {
 namespace AudioStandard {
 const std::string DIRECT_SINK_NAME = "direct";
 const std::string VOIP_SINK_NAME = "voip";
-const char *SINK_ADAPTER_NAME = "primary";
+const char* SINK_ADAPTER_NAME = "primary";
 class AudioDirectSinkUnitTest : public testing::Test {
 public:
     static void SetUpTestCase(void);
@@ -30,8 +30,8 @@ public:
     void TearDown();
 
 protected:
-    AudioRendererSink *sink;
-    AudioRendererSink *voipSink;
+    AudioRendererSink* sink;
+    AudioRendererSink* voipSink;
 };
 
 void AudioDirectSinkUnitTest::SetUpTestCase(void)

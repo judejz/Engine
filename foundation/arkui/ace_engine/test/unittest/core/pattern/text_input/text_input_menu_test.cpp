@@ -33,9 +33,7 @@ HWTEST_F(TextInputMenuTestNg, SelectTextShowMenu001, TestSize.Level1)
     /**
      * @tc.steps: step1. Initialize text input and get focus
      */
-    CreateTextField(DEFAULT_TEXT, "", [](TextFieldModelNG model) {
-        model.SetSelectionMenuHidden(false);
-    });
+    CreateTextField(DEFAULT_TEXT, "", [](TextFieldModelNG model) { model.SetSelectionMenuHidden(false); });
     GetFocus();
 
     /**
@@ -71,9 +69,7 @@ HWTEST_F(TextInputMenuTestNg, SelectTextShowMenu002, TestSize.Level1)
     /**
      * @tc.steps: step1. Initialize text input and get focus
      */
-    CreateTextField(DEFAULT_TEXT, "", [](TextFieldModelNG model) {
-        model.SetSelectionMenuHidden(false);
-    });
+    CreateTextField(DEFAULT_TEXT, "", [](TextFieldModelNG model) { model.SetSelectionMenuHidden(false); });
     GetFocus();
 
     /**
@@ -109,9 +105,7 @@ HWTEST_F(TextInputMenuTestNg, SelectTextShowMenu003, TestSize.Level1)
     /**
      * @tc.steps: step1. Initialize text input and get focus
      */
-    CreateTextField(DEFAULT_TEXT, "", [](TextFieldModelNG model) {
-        model.SetSelectionMenuHidden(false);
-    });
+    CreateTextField(DEFAULT_TEXT, "", [](TextFieldModelNG model) { model.SetSelectionMenuHidden(false); });
     GetFocus();
 
     /**
@@ -147,9 +141,7 @@ HWTEST_F(TextInputMenuTestNg, SelectTextShowMenu004, TestSize.Level1)
     /**
      * @tc.steps: step1. Initialize text input and get focus
      */
-    CreateTextField(DEFAULT_TEXT, "", [](TextFieldModelNG model) {
-        model.SetSelectionMenuHidden(true);
-    });
+    CreateTextField(DEFAULT_TEXT, "", [](TextFieldModelNG model) { model.SetSelectionMenuHidden(true); });
     GetFocus();
 
     /**
@@ -185,9 +177,7 @@ HWTEST_F(TextInputMenuTestNg, SelectTextShowMenu005, TestSize.Level1)
     /**
      * @tc.steps: step1. Initialize text input and get focus
      */
-    CreateTextField(DEFAULT_TEXT, "", [](TextFieldModelNG model) {
-        model.SetSelectionMenuHidden(true);
-    });
+    CreateTextField(DEFAULT_TEXT, "", [](TextFieldModelNG model) { model.SetSelectionMenuHidden(true); });
     GetFocus();
 
     /**
@@ -223,9 +213,7 @@ HWTEST_F(TextInputMenuTestNg, SelectTextShowMenu006, TestSize.Level1)
     /**
      * @tc.steps: step1. Initialize text input and get focus
      */
-    CreateTextField(DEFAULT_TEXT, "", [](TextFieldModelNG model) {
-        model.SetSelectionMenuHidden(true);
-    });
+    CreateTextField(DEFAULT_TEXT, "", [](TextFieldModelNG model) { model.SetSelectionMenuHidden(true); });
     GetFocus();
 
     /**
@@ -495,9 +483,7 @@ HWTEST_F(TextInputMenuTestNg, SetTextSelection001, TestSize.Level1)
     /**
      * @tc.steps: step1. Initialize text input and get focus
      */
-    CreateTextField(DEFAULT_TEXT, "", [](TextFieldModelNG model) {
-        model.SetSelectionMenuHidden(false);
-    });
+    CreateTextField(DEFAULT_TEXT, "", [](TextFieldModelNG model) { model.SetSelectionMenuHidden(false); });
     GetFocus();
 
     /**
@@ -523,9 +509,7 @@ HWTEST_F(TextInputMenuTestNg, SetTextSelection002, TestSize.Level1)
     /**
      * @tc.steps: step1. Initialize text input and get focus
      */
-    CreateTextField(DEFAULT_TEXT, "", [](TextFieldModelNG model) {
-        model.SetSelectionMenuHidden(false);
-    });
+    CreateTextField(DEFAULT_TEXT, "", [](TextFieldModelNG model) { model.SetSelectionMenuHidden(false); });
     GetFocus();
 
     /**
@@ -551,9 +535,7 @@ HWTEST_F(TextInputMenuTestNg, SetTextSelection003, TestSize.Level1)
     /**
      * @tc.steps: step1. Initialize text input and get focus
      */
-    CreateTextField(DEFAULT_TEXT, "", [](TextFieldModelNG model) {
-        model.SetSelectionMenuHidden(false);
-    });
+    CreateTextField(DEFAULT_TEXT, "", [](TextFieldModelNG model) { model.SetSelectionMenuHidden(false); });
     GetFocus();
 
     /**
@@ -579,9 +561,7 @@ HWTEST_F(TextInputMenuTestNg, SetTextSelection004, TestSize.Level1)
     /**
      * @tc.steps: step1. Initialize text input and get focus
      */
-    CreateTextField(DEFAULT_TEXT, "", [](TextFieldModelNG model) {
-        model.SetSelectionMenuHidden(false);
-    });
+    CreateTextField(DEFAULT_TEXT, "", [](TextFieldModelNG model) { model.SetSelectionMenuHidden(false); });
     GetFocus();
 
     /**
@@ -613,9 +593,7 @@ HWTEST_F(TextInputMenuTestNg, SetTextSelection005, TestSize.Level1)
     /**
      * @tc.steps: step1. Initialize text input and get focus
      */
-    CreateTextField(DEFAULT_TEXT, "", [](TextFieldModelNG model) {
-        model.SetSelectionMenuHidden(false);
-    });
+    CreateTextField(DEFAULT_TEXT, "", [](TextFieldModelNG model) { model.SetSelectionMenuHidden(false); });
     GetFocus();
 
     /**
@@ -647,9 +625,7 @@ HWTEST_F(TextInputMenuTestNg, SetTextSelection006, TestSize.Level1)
     /**
      * @tc.steps: step1. Initialize text input and get focus
      */
-    CreateTextField(DEFAULT_TEXT, "", [](TextFieldModelNG model) {
-        model.SetSelectionMenuHidden(false);
-    });
+    CreateTextField(DEFAULT_TEXT, "", [](TextFieldModelNG model) { model.SetSelectionMenuHidden(false); });
     GetFocus();
 
     /**
@@ -681,9 +657,7 @@ HWTEST_F(TextInputMenuTestNg, SetTextSelection007, TestSize.Level1)
     /**
      * @tc.steps: step1. Initialize text input and get focus
      */
-    CreateTextField(DEFAULT_TEXT, "", [](TextFieldModelNG model) {
-        model.SetSelectionMenuHidden(true);
-    });
+    CreateTextField(DEFAULT_TEXT, "", [](TextFieldModelNG model) { model.SetSelectionMenuHidden(true); });
     GetFocus();
 
     /**
@@ -715,9 +689,7 @@ HWTEST_F(TextInputMenuTestNg, SetTextSelection008, TestSize.Level1)
     /**
      * @tc.steps: step1. Initialize text input and get focus
      */
-    CreateTextField(DEFAULT_TEXT, "", [](TextFieldModelNG model) {
-        model.SetSelectionMenuHidden(true);
-    });
+    CreateTextField(DEFAULT_TEXT, "", [](TextFieldModelNG model) { model.SetSelectionMenuHidden(true); });
     GetFocus();
 
     /**
@@ -749,9 +721,7 @@ HWTEST_F(TextInputMenuTestNg, SetTextSelection009, TestSize.Level1)
     /**
      * @tc.steps: step1. Initialize text input and get focus
      */
-    CreateTextField(DEFAULT_TEXT, "", [](TextFieldModelNG model) {
-        model.SetSelectionMenuHidden(true);
-    });
+    CreateTextField(DEFAULT_TEXT, "", [](TextFieldModelNG model) { model.SetSelectionMenuHidden(true); });
     GetFocus();
 
     /**

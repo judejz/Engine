@@ -42,13 +42,9 @@ private:
     bool preTapSwitch_ { true };
 };
 
-void MouseEventNormalizeTest::SetUpTestCase(void)
-{
-}
+void MouseEventNormalizeTest::SetUpTestCase(void) {}
 
-void MouseEventNormalizeTest::TearDownTestCase(void)
-{
-}
+void MouseEventNormalizeTest::TearDownTestCase(void) {}
 
 void MouseEventNormalizeTest::SetUp()
 {
@@ -105,7 +101,7 @@ HWTEST_F(MouseEventNormalizeTest, MouseEventNormalizeTest_GetPointerEvent_002, T
  */
 HWTEST_F(MouseEventNormalizeTest, MouseEventNormalizeTest_OnEvent_003, TestSize.Level1)
 {
-    libinput_event *event = nullptr;
+    libinput_event* event = nullptr;
     int idNames = -1;
     ASSERT_EQ(MouseEventHdr->OnEvent(event), idNames);
 }
@@ -393,5 +389,5 @@ HWTEST_F(MouseEventNormalizeTest, MouseEventNormalizeTest_GetTouchpadRightClickT
     ASSERT_TRUE(MouseEventHdr->GetTouchpadRightClickType(newType) == RET_OK);
     ASSERT_TRUE(type == newType);
 }
-}
-}
+} // namespace MMI
+} // namespace OHOS

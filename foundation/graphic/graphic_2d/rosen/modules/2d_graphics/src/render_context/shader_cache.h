@@ -1,17 +1,17 @@
 /*
-* Copyright (c) 2022 Huawei Device Co., Ltd.
-* Licensed under the Apache License, Version 2.0 (the "License");
-* you may not use this file except in compliance with the License.
-* You may obtain a copy of the License at
-*
-*     http://www.apache.org/licenses/LICENSE-2.0
-*
-* Unless required by applicable law or agreed to in writing, software
-* distributed under the License is distributed on an "AS IS" BASIS,
-* WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
-* See the License for the specific language governing permissions and
-* limitations under the License.
-*/
+ * Copyright (c) 2022 Huawei Device Co., Ltd.
+ * Licensed under the Apache License, Version 2.0 (the "License");
+ * you may not use this file except in compliance with the License.
+ * You may obtain a copy of the License at
+ *
+ *     http://www.apache.org/licenses/LICENSE-2.0
+ *
+ * Unless required by applicable law or agreed to in writing, software
+ * distributed under the License is distributed on an "AS IS" BASIS,
+ * WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+ * See the License for the specific language governing permissions and
+ * limitations under the License.
+ */
 
 #ifndef OHOS_SHADER_CACHE_H
 #define OHOS_SHADER_CACHE_H
@@ -29,7 +29,7 @@ public:
     static ShaderCache& Instance();
 
     struct OptionalLockGuard {
-        explicit OptionalLockGuard(std::mutex& m): mtx(m), status(m.try_lock()) {}
+        explicit OptionalLockGuard(std::mutex& m) : mtx(m), status(m.try_lock()) {}
 
         ~OptionalLockGuard()
         {
@@ -45,7 +45,7 @@ public:
         bool status = false;
     };
 
-    virtual void InitShaderCache(const char *identity, const size_t size, bool isUni);
+    virtual void InitShaderCache(const char* identity, const size_t size, bool isUni);
     virtual void InitShaderCache()
     {
         InitShaderCache(nullptr, 0, false);
@@ -53,8 +53,8 @@ public:
 
     virtual void SetFilePath(const std::string& filename);
 
-    std::shared_ptr<Drawing::Data> Load(const Drawing::Data &key) override;
-    void Store(const Drawing::Data &key, const Drawing::Data &data) override;
+    std::shared_ptr<Drawing::Data> Load(const Drawing::Data& key) override;
+    void Store(const Drawing::Data& key, const Drawing::Data& data) override;
 
     bool IfInitialized() const
     {
@@ -70,8 +70,8 @@ public:
 private:
     ShaderCache() = default;
     ~ShaderCache();
-    ShaderCache(const ShaderCache &) = delete;
-    void operator=(const ShaderCache &) = delete;
+    ShaderCache(const ShaderCache&) = delete;
+    void operator=(const ShaderCache&) = delete;
 
     void WriteToDisk();
 
@@ -94,6 +94,6 @@ private:
     static constexpr size_t MAX_TOTAL_SIZE = MAX_VALUE_SIZE * 4;
     static constexpr size_t MAX_UNIRENDER_SIZE = MAX_VALUE_SIZE * 10;
 };
-}   // namespace Rosen
-}   // namespace OHOS
+} // namespace Rosen
+} // namespace OHOS
 #endif // OHOS_SHADER_CACHE_H

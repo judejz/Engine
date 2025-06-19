@@ -32,7 +32,7 @@ class MockMediaPlayer : public MediaPlayer {
     DECLARE_ACE_TYPE(MockMediaPlayer, MediaPlayer)
 public:
     ~MockMediaPlayer() override = default;
-    
+
     int32_t GetVideoWidth() override
     {
         return DEFAULT_WIDTH;

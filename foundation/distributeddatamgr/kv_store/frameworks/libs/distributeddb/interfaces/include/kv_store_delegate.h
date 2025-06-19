@@ -41,19 +41,19 @@ public:
 
     // Used to Put a k-v pair to the kvstore.
     // Return OK if operation is successful.
-    DB_API virtual DBStatus Put(const Key &key, const Value &value) = 0;
+    DB_API virtual DBStatus Put(const Key& key, const Value& value) = 0;
 
     // Used to Put a vector<Entry> contains k-v pairs to the kvstore.
     // Return OK if operation is successful..
-    DB_API virtual DBStatus PutBatch(const std::vector<Entry> &entries) = 0;
+    DB_API virtual DBStatus PutBatch(const std::vector<Entry>& entries) = 0;
 
     // Delete a record with the given key.
     // Return OK if operation is successful.
-    DB_API virtual DBStatus Delete(const Key &key) = 0;
+    DB_API virtual DBStatus Delete(const Key& key) = 0;
 
     // Batch delete records with the given keys.
     // Return OK if operation is successful.
-    DB_API virtual DBStatus DeleteBatch(const std::vector<Key> &keys) = 0;
+    DB_API virtual DBStatus DeleteBatch(const std::vector<Key>& keys) = 0;
 
     // Delete all record of the kvstore.
     // Return OK if operation is successful.
@@ -64,17 +64,17 @@ public:
 
     // Get a snapshot of the kvstore. The observer is used to notify data changed, it can be null.
     // Return value is DBStatus and KvStoreSnapshotDelegate*, these values will be passed to the callback.
-    DB_API virtual void GetKvStoreSnapshot(KvStoreObserver *observer,
-        const std::function<void(DBStatus, KvStoreSnapshotDelegate *)> &callback) = 0;
+    DB_API virtual void GetKvStoreSnapshot(
+        KvStoreObserver* observer, const std::function<void(DBStatus, KvStoreSnapshotDelegate*)>& callback) = 0;
 
     // Release a snapshot, it will return OK if operation is successful.
-    DB_API virtual DBStatus ReleaseKvStoreSnapshot(KvStoreSnapshotDelegate *&snapshotDelegate) = 0;
+    DB_API virtual DBStatus ReleaseKvStoreSnapshot(KvStoreSnapshotDelegate*& snapshotDelegate) = 0;
 
     // Register a data change observer
-    DB_API virtual DBStatus RegisterObserver(KvStoreObserver *observer) = 0;
+    DB_API virtual DBStatus RegisterObserver(KvStoreObserver* observer) = 0;
 
     // Unregister a data change observer
-    DB_API virtual DBStatus UnRegisterObserver(const KvStoreObserver *observer) = 0;
+    DB_API virtual DBStatus UnRegisterObserver(const KvStoreObserver* observer) = 0;
 
     // Start a transaction
     DB_API virtual DBStatus StartTransaction() = 0;
@@ -87,21 +87,21 @@ public:
 
     // Used to set the resolution policy for conflicts.
     // Return OK if operation is successful.
-    DB_API virtual DBStatus SetConflictResolutionPolicy(ResolutionPolicyType type,
-        const ConflictResolution &resolution) = 0;
+    DB_API virtual DBStatus SetConflictResolutionPolicy(
+        ResolutionPolicyType type, const ConflictResolution& resolution) = 0;
 
     // Used to rekey the database.
-    DB_API virtual DBStatus Rekey(const CipherPassword &password) = 0;
+    DB_API virtual DBStatus Rekey(const CipherPassword& password) = 0;
 
     // Special pragma interface, see PragmaCmd and PragmaData,
-    DB_API virtual DBStatus Pragma(PragmaCmd cmd, PragmaData &paramData) = 0;
+    DB_API virtual DBStatus Pragma(PragmaCmd cmd, PragmaData& paramData) = 0;
 
     // Empty passwords represent non-encrypted files.
     // Export existing database files to a specified database file in the specified directory.
-    DB_API virtual DBStatus Export(const std::string &filePath, const CipherPassword &passwd) = 0;
+    DB_API virtual DBStatus Export(const std::string& filePath, const CipherPassword& passwd) = 0;
 
     // Import the existing database files to the specified database file in the specified directory.
-    DB_API virtual DBStatus Import(const std::string &filePath, const CipherPassword &passwd) = 0;
+    DB_API virtual DBStatus Import(const std::string& filePath, const CipherPassword& passwd) = 0;
 };
 } // namespace DistributedDB
 

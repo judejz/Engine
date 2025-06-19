@@ -38,14 +38,11 @@ public:
 
     void FlushEnd() override;
 
-    bool Negotiate(const std::string& inPort,
-                   const std::shared_ptr<const Plugin::Capability>& upstreamCap,
-                   Plugin::Capability& negotiatedCap,
-                   const Plugin::Meta& upstreamParams,
-                   Plugin::Meta& downstreamParams) override;
+    bool Negotiate(const std::string& inPort, const std::shared_ptr<const Plugin::Capability>& upstreamCap,
+        Plugin::Capability& negotiatedCap, const Plugin::Meta& upstreamParams, Plugin::Meta& downstreamParams) override;
 
     bool Configure(const std::string& inPort, const std::shared_ptr<const Plugin::Meta>& upstreamMeta,
-                   Plugin::Meta& upstreamParams, Plugin::Meta& downstreamParams) override;
+        Plugin::Meta& upstreamParams, Plugin::Meta& downstreamParams) override;
 
     void OnInputBufferDone(const std::shared_ptr<Plugin::Buffer>& input) override;
 
@@ -62,8 +59,8 @@ private:
 
     void UpdateParams(const std::shared_ptr<const Plugin::Meta>& upMeta, std::shared_ptr<Plugin::Meta>& meta) override;
 };
-}
-}
-}
+} // namespace Pipeline
+} // namespace Media
+} // namespace OHOS
 #endif // VIDEO_SUPPORT
 #endif // HISTREAMER_PIPELINE_VIDEO_ASYNC_DECODER_FILTER_H

@@ -263,6 +263,5 @@ HWTEST_F(NapiTest, NapiTest0015, TestSize.Level3)
 
     GTEST_LOG_(INFO) << "NapiTest: NapiTest0015 end";
 }
-}
-}
-
+} // namespace Media
+} // namespace OHOS

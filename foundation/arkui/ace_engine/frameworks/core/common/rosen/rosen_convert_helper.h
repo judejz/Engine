@@ -24,4 +24,4 @@ namespace OHOS::Ace {
 MATERIAL_BLUR_STYLE GetRosenBlurStyleValue(const BlurStyleOption& option);
 std::optional<BlurParameter> GetBlurParameter(BlurStyle style, ThemeColorMode colorMode);
 } // namespace OHOS::Ace
-#endif  // FOUNDATION_ACE_FRAMEWORKS_CORE_COMMON_ROSEN_ROSEN_CONVERT_HELPER_H
+#endif // FOUNDATION_ACE_FRAMEWORKS_CORE_COMMON_ROSEN_ROSEN_CONVERT_HELPER_H

@@ -42,9 +42,7 @@ IndexAndAffinity::IndexAndAffinity(size_t charIndex, Affinity charAffinity)
 }
 
 namespace AdapterTxt {
-Typography::Typography(std::unique_ptr<SPText::Paragraph> paragraph): paragraph_(std::move(paragraph))
-{
-}
+Typography::Typography(std::unique_ptr<SPText::Paragraph> paragraph) : paragraph_(std::move(paragraph)) {}
 
 double Typography::GetMaxWidth() const
 {
@@ -183,13 +181,13 @@ void Typography::UpdateFontSize(size_t from, size_t to, float fontSize)
     paragraph_->UpdateFontSize(from, to, fontSize);
 }
 
-void Typography::Paint(SkCanvas *canvas, double x, double y)
+void Typography::Paint(SkCanvas* canvas, double x, double y)
 {
     std::unique_lock<std::shared_mutex> writeLock(mutex_);
     return paragraph_->Paint(canvas, x, y);
 }
 
-void Typography::Paint(Drawing::Canvas *drawCanvas, double x, double y)
+void Typography::Paint(Drawing::Canvas* drawCanvas, double x, double y)
 {
     std::unique_lock<std::shared_mutex> writeLock(mutex_);
     paragraph_->Paint(drawCanvas, x, y);
@@ -201,8 +199,8 @@ void Typography::Paint(Drawing::Canvas* drawCanvas, Drawing::Path* path, double 
     paragraph_->Paint(drawCanvas, path, hOffset, vOffset);
 }
 
-std::vector<TextRect> Typography::GetTextRectsByBoundary(size_t left, size_t right,
-    TextRectHeightStyle heightStyle, TextRectWidthStyle widthStyle)
+std::vector<TextRect> Typography::GetTextRectsByBoundary(
+    size_t left, size_t right, TextRectHeightStyle heightStyle, TextRectWidthStyle widthStyle)
 {
     std::shared_lock<std::shared_mutex> readLock(mutex_);
     auto txtRectHeightStyle = Convert(heightStyle);
@@ -210,7 +208,7 @@ std::vector<TextRect> Typography::GetTextRectsByBoundary(size_t left, size_t rig
     auto rects = paragraph_->GetRectsForRange(left, right, txtRectHeightStyle, txtRectWidthStyle);
 
     std::vector<TextRect> boxes;
-    for (const auto &rect : rects) {
+    for (const auto& rect : rects) {
         boxes.push_back(Convert(rect));
     }
     return boxes;
@@ -222,7 +220,7 @@ std::vector<TextRect> Typography::GetTextRectsOfPlaceholders()
     auto rects = paragraph_->GetRectsForPlaceholders();
 
     std::vector<TextRect> boxes;
-    for (const auto &rect : rects) {
+    for (const auto& rect : rects) {
         boxes.push_back(Convert(rect));
     }
     return boxes;
@@ -252,7 +250,7 @@ Boundary Typography::GetActualTextRange(int lineNumber, bool includeSpaces)
 double Typography::GetLineHeight(int lineNumber)
 {
     std::shared_lock<std::shared_mutex> readLock(mutex_);
-    const auto &lines = paragraph_->GetLineMetrics();
+    const auto& lines = paragraph_->GetLineMetrics();
     if (lineNumber < static_cast<int>(lines.size())) {
         return lines[lineNumber].fHeight;
     }
@@ -262,7 +260,7 @@ double Typography::GetLineHeight(int lineNumber)
 double Typography::GetLineWidth(int lineNumber)
 {
     std::shared_lock<std::shared_mutex> readLock(mutex_);
-    const auto &lines = paragraph_->GetLineMetrics();
+    const auto& lines = paragraph_->GetLineMetrics();
     if (lineNumber < static_cast<int>(lines.size())) {
         return lines[lineNumber].fWidth;
     }
@@ -270,8 +268,7 @@ double Typography::GetLineWidth(int lineNumber)
 }
 
 void Typography::SetAnimation(
-    std::function<bool(const std::shared_ptr<OHOS::Rosen::TextEngine::SymbolAnimationConfig>&)>& animationFunc
-)
+    std::function<bool(const std::shared_ptr<OHOS::Rosen::TextEngine::SymbolAnimationConfig>&)>& animationFunc)
 {
     std::unique_lock<std::shared_mutex> writeLock(mutex_);
     if (animationFunc != nullptr && paragraph_ != nullptr) {
@@ -303,7 +300,7 @@ bool Typography::GetLineInfo(int lineNumber, bool oneLine, bool includeWhitespac
     }
 
     if (!sklineMetrics.fLineMetrics.empty()) {
-        const auto &skFontMetrics = sklineMetrics.fLineMetrics.begin()->second.font_metrics;
+        const auto& skFontMetrics = sklineMetrics.fLineMetrics.begin()->second.font_metrics;
         lineMetrics->firstCharMetrics = skFontMetrics;
         if (oneLine) {
             lineMetrics->ascender = sklineMetrics.fAscent;
@@ -354,7 +351,7 @@ std::vector<LineMetrics> Typography::GetLineMetrics()
         for (const skt::LineMetrics& skLineMetrics : metrics) {
             LineMetrics& line = lineMetrics_->emplace_back();
             if (!skLineMetrics.fLineMetrics.empty()) {
-                const auto &skmFontMetrics = skLineMetrics.fLineMetrics.begin()->second.font_metrics;
+                const auto& skmFontMetrics = skLineMetrics.fLineMetrics.begin()->second.font_metrics;
                 line.firstCharMetrics = skmFontMetrics;
                 line.capHeight = skmFontMetrics.fCapHeight;
                 line.xHeight = skmFontMetrics.fXHeight;
@@ -410,8 +407,8 @@ Drawing::FontMetrics Typography::GetFontMetrics(const OHOS::Rosen::TextStyle& te
     return paragraph_->GetFontMetricsResult(spTextStyle);
 }
 
-bool Typography::GetLineFontMetrics(const size_t lineNumber,
-    size_t& charNumber, std::vector<Drawing::FontMetrics>& fontMetrics)
+bool Typography::GetLineFontMetrics(
+    const size_t lineNumber, size_t& charNumber, std::vector<Drawing::FontMetrics>& fontMetrics)
 {
     std::shared_lock<std::shared_mutex> readLock(mutex_);
     if (!paragraph_) {

@@ -73,14 +73,7 @@ struct DeadlineReply {
     bool setStatus;
 };
 
-enum GameStatus {
-    GAME_ENTRY_MSG = 0,
-    GAME_EXIT_MSG,
-    GAME_GTX_MSG,
-    CAMERA_ENTRY_MSG,
-    CAMERA_EXIT_MSG,
-    STATUS_MSG_MAX
-};
-}
-}
+enum GameStatus { GAME_ENTRY_MSG = 0, GAME_EXIT_MSG, GAME_GTX_MSG, CAMERA_ENTRY_MSG, CAMERA_EXIT_MSG, STATUS_MSG_MAX };
+} // namespace ConcurrentTask
+} // namespace OHOS
 #endif // CONCURRENT_TASK_SERVICES_CONCURRENTSEVICE_INCLUDE_CONCURRENT_TASK_TYPE_H

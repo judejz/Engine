@@ -29,14 +29,14 @@ using nlohmann::json;
 using std::string;
 json JsonHelper::nullJson_;
 
-uint32_t JsonHelper::CheckElementExistence(const json &jsonObject, const string &key)
+uint32_t JsonHelper::CheckElementExistence(const json& jsonObject, const string& key)
 {
     uint32_t errorCode;
     GetJsonElement(jsonObject, key, errorCode);
     return errorCode;
 }
 
-uint32_t JsonHelper::GetStringValue(const json &jsonString, string &value)
+uint32_t JsonHelper::GetStringValue(const json& jsonString, string& value)
 {
     if (!jsonString.is_string()) {
         IMAGE_LOGE("GetStringValue: not a string type value.");
@@ -47,10 +47,10 @@ uint32_t JsonHelper::GetStringValue(const json &jsonString, string &value)
     return SUCCESS;
 }
 
-uint32_t JsonHelper::GetStringValue(const json &jsonObject, const string &key, string &value)
+uint32_t JsonHelper::GetStringValue(const json& jsonObject, const string& key, string& value)
 {
     uint32_t result;
-    const json &jsonString = GetJsonElement(jsonObject, key, result);
+    const json& jsonString = GetJsonElement(jsonObject, key, result);
     if (result != SUCCESS) {
         PrintElementMissingLog("GetStringValue", key, result);
         return result;
@@ -59,7 +59,7 @@ uint32_t JsonHelper::GetStringValue(const json &jsonObject, const string &key, s
     return GetStringValue(jsonString, value);
 }
 
-uint32_t JsonHelper::GetUint32Value(const json &jsonNum, uint32_t &value)
+uint32_t JsonHelper::GetUint32Value(const json& jsonNum, uint32_t& value)
 {
     if (!jsonNum.is_number_integer()) {
         IMAGE_LOGE("GetUint32Value: not a integer type value.");
@@ -67,14 +67,13 @@ uint32_t JsonHelper::GetUint32Value(const json &jsonNum, uint32_t &value)
     }
 
     if (jsonNum < 0) {
-        IMAGE_LOGE("GetUint32Value: not a unsigned integer type value, num: %{public}lld.",
-            static_cast<long long>(jsonNum));
+        IMAGE_LOGE(
+            "GetUint32Value: not a unsigned integer type value, num: %{public}lld.", static_cast<long long>(jsonNum));
         return ERR_DATA_TYPE;
     }
 
     if (jsonNum > UINT32_MAX_VALUE) {
-        IMAGE_LOGE("GetUint32Value: out of range value, num: %{public}llu.",
-            static_cast<unsigned long long>(jsonNum));
+        IMAGE_LOGE("GetUint32Value: out of range value, num: %{public}llu.", static_cast<unsigned long long>(jsonNum));
         return ERR_DATA_TYPE;
     }
 
@@ -82,10 +81,10 @@ uint32_t JsonHelper::GetUint32Value(const json &jsonNum, uint32_t &value)
     return SUCCESS;
 }
 
-uint32_t JsonHelper::GetUint32Value(const json &jsonObject, const string &key, uint32_t &value)
+uint32_t JsonHelper::GetUint32Value(const json& jsonObject, const string& key, uint32_t& value)
 {
     uint32_t result;
-    const json &jsonNum = GetJsonElement(jsonObject, key, result);
+    const json& jsonNum = GetJsonElement(jsonObject, key, result);
     if (result != SUCCESS) {
         PrintElementMissingLog("GetUint32Value", key, result);
         return result;
@@ -94,10 +93,10 @@ uint32_t JsonHelper::GetUint32Value(const json &jsonObject, const string &key, u
     return GetUint32Value(jsonNum, value);
 }
 
-uint32_t JsonHelper::GetUint16Value(const json &jsonObject, const string &key, uint16_t &value)
+uint32_t JsonHelper::GetUint16Value(const json& jsonObject, const string& key, uint16_t& value)
 {
     uint32_t result;
-    const json &jsonNum = GetJsonElement(jsonObject, key, result);
+    const json& jsonNum = GetJsonElement(jsonObject, key, result);
     if (result != SUCCESS) {
         PrintElementMissingLog("GetUint16Value", key, result);
         return result;
@@ -124,10 +123,10 @@ uint32_t JsonHelper::GetUint16Value(const json &jsonObject, const string &key, u
     return SUCCESS;
 }
 
-uint32_t JsonHelper::GetArraySize(const json &jsonObject, const string &key, size_t &size)
+uint32_t JsonHelper::GetArraySize(const json& jsonObject, const string& key, size_t& size)
 {
     uint32_t result;
-    const json &jsonArray = GetJsonElement(jsonObject, key, result);
+    const json& jsonArray = GetJsonElement(jsonObject, key, result);
     if (result != SUCCESS) {
         PrintElementMissingLog("GetArraySize", key, result);
         return result;
@@ -143,7 +142,7 @@ uint32_t JsonHelper::GetArraySize(const json &jsonObject, const string &key, siz
 }
 
 // ------------------------------- private method -------------------------------
-const json &JsonHelper::GetJsonElement(const json &jsonObject, const string &key, uint32_t &errorCode)
+const json& JsonHelper::GetJsonElement(const json& jsonObject, const string& key, uint32_t& errorCode)
 {
     if (!jsonObject.is_object()) {
         IMAGE_LOGE("GetJsonElement: not an object type json for key %{public}s.", key.c_str());
@@ -163,15 +162,15 @@ const json &JsonHelper::GetJsonElement(const json &jsonObject, const string &key
     return *iter;
 }
 
-void JsonHelper::PrintElementMissingLog(const std::string &identifier, const std::string &key, uint32_t errorCode)
+void JsonHelper::PrintElementMissingLog(const std::string& identifier, const std::string& key, uint32_t errorCode)
 {
     if (errorCode == ERR_NO_TARGET) {
         // some elements are optional, it is normal to miss them, so do not use error level here.
-        IMAGE_LOGD("%{public}s: failed to find key %{public}s, ERRNO: %{public}u.", identifier.c_str(),
-            key.c_str(), errorCode);
+        IMAGE_LOGD("%{public}s: failed to find key %{public}s, ERRNO: %{public}u.", identifier.c_str(), key.c_str(),
+            errorCode);
     } else {
-        IMAGE_LOGE("%{public}s: failed to find key %{public}s, ERRNO: %{public}u.", identifier.c_str(),
-            key.c_str(), errorCode);
+        IMAGE_LOGE("%{public}s: failed to find key %{public}s, ERRNO: %{public}u.", identifier.c_str(), key.c_str(),
+            errorCode);
     }
 }
 } // namespace MultimediaPlugin

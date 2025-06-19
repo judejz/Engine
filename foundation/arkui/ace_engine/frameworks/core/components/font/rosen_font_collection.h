@@ -63,7 +63,7 @@ private:
 
     void InitializeFontCollection();
 
-    bool StdFilesystemExists(const std::string &path);
+    bool StdFilesystemExists(const std::string& path);
 
 #ifndef USE_GRAPHIC_TEXT_GINE
     std::shared_ptr<txt::FontCollection> fontCollection_;

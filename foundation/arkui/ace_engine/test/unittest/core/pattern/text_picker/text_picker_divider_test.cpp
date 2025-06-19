@@ -254,7 +254,7 @@ HWTEST_F(TextPickerDividerTestNg, TextPickerSetDivider001, TestSize.Level1)
     ASSERT_NE(textPickerLayoutProperty, nullptr);
     auto textPickerPattern = frameNode->GetPattern<TextPickerPattern>();
     ASSERT_NE(textPickerPattern, nullptr);
-    
+
     /**
      * @tc.steps: step2. test method setDivider
      * @tc.expected: divider is set as expected
@@ -293,7 +293,7 @@ HWTEST_F(TextPickerDividerTestNg, TextPickerSetDivider002, TestSize.Level1)
     ASSERT_NE(textPickerLayoutProperty, nullptr);
     auto textPickerPattern = frameNode->GetPattern<TextPickerPattern>();
     ASSERT_NE(textPickerPattern, nullptr);
-    
+
     /**
      * @tc.steps: step2. test method setDivider
      * @tc.expected: divider is set as expected
@@ -332,7 +332,7 @@ HWTEST_F(TextPickerDividerTestNg, TextPickerSetDivider003, TestSize.Level1)
     ASSERT_NE(textPickerLayoutProperty, nullptr);
     auto textPickerPattern = frameNode->GetPattern<TextPickerPattern>();
     ASSERT_NE(textPickerPattern, nullptr);
-    
+
     /**
      * @tc.steps: step2. test method setDivider
      * @tc.expected: divider is set as expected
@@ -371,7 +371,7 @@ HWTEST_F(TextPickerDividerTestNg, TextPickerSetDivider004, TestSize.Level1)
     ASSERT_NE(textPickerLayoutProperty, nullptr);
     auto textPickerPattern = frameNode->GetPattern<TextPickerPattern>();
     ASSERT_NE(textPickerPattern, nullptr);
-    
+
     /**
      * @tc.steps: step2. test method setDivider
      * @tc.expected: divider is set as expected
@@ -681,7 +681,7 @@ HWTEST_F(TextPickerDividerTestNg, SetStrokeWidth002, TestSize.Level1)
     itemDiv2.startMargin = TEST_STARTMARGIN_DEFAULT;
     itemDiv2.endMargin = TEST_ENDMARGIN_DEFAULT;
     itemDiv2.color = Color::RED;
-    
+
     /**
      * @tc.steps: step4. set stroke Width and get dividerInfo
      */
@@ -740,7 +740,7 @@ HWTEST_F(TextPickerDividerTestNg, SetStrokeWidth003, TestSize.Level1)
     itemDiv3.startMargin = TEST_STARTMARGIN_DEFAULT;
     itemDiv3.endMargin = TEST_ENDMARGIN_DEFAULT;
     itemDiv3.color = Color::RED;
-    
+
     /**
      * @tc.steps: step4. set stroke Width and get dividerInfo
      * @tc.expected: setStrokeWidth the result is true
@@ -797,7 +797,7 @@ HWTEST_F(TextPickerDividerTestNg, SetStrokeWidth004, TestSize.Level1)
     itemDiv4.color = Color::RED;
     itemDiv4.strokeWidth = TEST_STROKEWIDTH_DEFAULT;
     itemDiv4.isRtl = true;
-    
+
     /**
      * @tc.steps: step4. set stroke Width and get dividerInfo
      * @tc.expected: setStrokeWidth the result is true
@@ -852,7 +852,7 @@ HWTEST_F(TextPickerDividerTestNg, SetStrokeWidth005, TestSize.Level1)
     itemDiv5.color = Color::WHITE;
     itemDiv5.strokeWidth = TEST_STROKEWIDTH_10;
     itemDiv5.isRtl = false;
-    
+
     /**
      * @tc.steps: step4. set stroke Width and get dividerInfo
      * @tc.expected: setStrokeWidth the result is true
@@ -909,7 +909,7 @@ HWTEST_F(TextPickerDividerTestNg, SetStrokeWidth006, TestSize.Level1)
     itemDiv6.startMargin = TEST_STARTMARGIN_NEGATIVE;
     itemDiv6.endMargin = TEST_ENDMARGIN_NEGATIVE;
     itemDiv6.isRtl = false;
-    
+
     /**
      * @tc.steps: step4. set stroke Width and get dividerInfo
      * @tc.expected: setStrokeWidth the result is true
@@ -969,7 +969,7 @@ HWTEST_F(TextPickerDividerTestNg, SetStrokeWidth007, TestSize.Level1)
     itemDiv7.startMargin = TEST_STARTMARGIN_DEFAULT;
     itemDiv7.endMargin = TEST_ENDMARGIN_DEFAULT;
     itemDiv7.isRtl = false;
-    
+
     /**
      * @tc.steps: step4. set stroke Width and get dividerInfo
      * @tc.expected: setStrokeWidth the result is true
@@ -1029,7 +1029,7 @@ HWTEST_F(TextPickerDividerTestNg, SetStrokeWidth008, TestSize.Level1)
     itemDiv8.startMargin = TEST_STARTMARGIN_NEGATIVE;
     itemDiv8.endMargin = TEST_ENDMARGIN_NEGATIVE;
     itemDiv8.isRtl = false;
-    
+
     /**
      * @tc.steps: step4. set stroke Width and get dividerInfo
      * @tc.expected: setStrokeWidth the result is true
@@ -1089,7 +1089,7 @@ HWTEST_F(TextPickerDividerTestNg, SetStrokeWidth009, TestSize.Level1)
     itemDiv9.startMargin = TEST_STARTMARGIN_NEGATIVE;
     itemDiv9.endMargin = TEST_ENDMARGIN_NEGATIVE;
     itemDiv9.isRtl = true;
-    
+
     /**
      * @tc.steps: step4. set stroke Width and get dividerInfo
      * @tc.expected: setStrokeWidth the result is true
@@ -1149,7 +1149,7 @@ HWTEST_F(TextPickerDividerTestNg, SetStrokeWidth010, TestSize.Level1)
     itemDiv10.startMargin = TEST_STARTMARGIN_NEGATIVE;
     itemDiv10.endMargin = TEST_ENDMARGIN_NEGATIVE;
     itemDiv10.isRtl = true;
-    
+
     /**
      * @tc.steps: step4. set stroke Width and get dividerInfo
      * @tc.expected: setStrokeWidth the result is true

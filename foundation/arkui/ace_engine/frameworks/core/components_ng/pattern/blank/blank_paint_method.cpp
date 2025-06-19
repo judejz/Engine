@@ -38,8 +38,8 @@ void BlankPaintMethod::PaintRect(RSCanvas& canvas, PaintWrapper* paintWrapper)
     brush.SetColor(color.GetValue());
     canvas.AttachBrush(brush);
     // extra 1px for pixel round
-    canvas.DrawRect(RSRect(offset.GetX(), offset.GetY(), layoutSize.Width() + offset.GetX() + 1,
-        layoutSize.Height() + offset.GetY() + 1));
+    canvas.DrawRect(RSRect(
+        offset.GetX(), offset.GetY(), layoutSize.Width() + offset.GetX() + 1, layoutSize.Height() + offset.GetY() + 1));
     canvas.DetachBrush();
     canvas.Restore();
 }

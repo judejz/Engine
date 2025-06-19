@@ -28,14 +28,14 @@
 
 namespace DistributedDB {
 class GenericSyncer : public virtual ISyncer {
-using DataChangedFunc = std::function<void(const std::string &device)>;
+    using DataChangedFunc = std::function<void(const std::string& device)>;
 
 public:
     GenericSyncer();
     ~GenericSyncer() override;
 
     // Init the Syncer modules
-    int Initialize(ISyncInterface *syncInterface, bool isNeedActive) override;
+    int Initialize(ISyncInterface* syncInterface, bool isNeedActive) override;
 
     // Close
     int Close(bool isClosedOperation) override;
@@ -46,14 +46,14 @@ public:
     // param onComplete: The syncer finish callback. set by caller
     // param onFinalize: will be callback when this Sync Operation finalized.
     // return a Sync id. It will return a positive value if failed,
-    int Sync(const std::vector<std::string> &devices, int mode,
-        const std::function<void(const std::map<std::string, int> &)> &onComplete,
-        const std::function<void(void)> &onFinalize, bool wait) override;
+    int Sync(const std::vector<std::string>& devices, int mode,
+        const std::function<void(const std::map<std::string, int>&)>& onComplete,
+        const std::function<void(void)>& onFinalize, bool wait) override;
 
     // Sync function. use SyncParma to reduce parameter.
-    int Sync(const SyncParma &param);
+    int Sync(const SyncParma& param);
 
-    int Sync(const SyncParma &param, uint64_t connectionId) override;
+    int Sync(const SyncParma& param, uint64_t connectionId) override;
 
     // Remove the operation, with the given syncId, used to clean resource if sync finished or failed.
     int RemoveSyncOperation(int syncId) override;
@@ -64,13 +64,13 @@ public:
     uint64_t GetTimestamp() override;
 
     // Get manual sync queue size
-    int GetQueuedSyncSize(int *queuedSyncSize) const override;
+    int GetQueuedSyncSize(int* queuedSyncSize) const override;
 
     // Set manual sync queue limit
-    int SetQueuedSyncLimit(const int *queuedSyncLimit) override;
+    int SetQueuedSyncLimit(const int* queuedSyncLimit) override;
 
     // Get manual sync queue limit
-    int GetQueuedSyncLimit(int *queuedSyncLimit) const override;
+    int GetQueuedSyncLimit(int* queuedSyncLimit) const override;
 
     // Disable add new manual sync, for rekey
     int DisableManualSync(void) override;
@@ -79,34 +79,34 @@ public:
     int EnableManualSync(void) override;
 
     // Get local deviceId, is hashed
-    int GetLocalIdentity(std::string &outTarget) const override;
+    int GetLocalIdentity(std::string& outTarget) const override;
 
     // Set Manual Sync retry config
     int SetSyncRetry(bool isRetry) override;
 
     // Set an equal identifier for this database, After this called, send msg to the target will use this identifier
-    int SetEqualIdentifier(const std::string &identifier, const std::vector<std::string> &targets) override;
+    int SetEqualIdentifier(const std::string& identifier, const std::vector<std::string>& targets) override;
 
     // Inner function, Used for subscribe sync
-    int Sync(const InternalSyncParma &param);
+    int Sync(const InternalSyncParma& param);
 
     // Remote data changed callback
-    virtual void RemoteDataChanged(const std::string &device) = 0;
+    virtual void RemoteDataChanged(const std::string& device) = 0;
 
-    virtual void RemoteDeviceOffline(const std::string &device) = 0;
+    virtual void RemoteDeviceOffline(const std::string& device) = 0;
 
     void Dump(int fd) override;
 
     SyncerBasicInfo DumpSyncerBasicInfo() override;
 
-    int RemoteQuery(const std::string &device, const RemoteCondition &condition,
-        uint64_t timeout, uint64_t connectionId, std::shared_ptr<ResultSet> &result) override;
+    int RemoteQuery(const std::string& device, const RemoteCondition& condition, uint64_t timeout,
+        uint64_t connectionId, std::shared_ptr<ResultSet>& result) override;
 
-    int GetSyncDataSize(const std::string &device, size_t &size) const override;
+    int GetSyncDataSize(const std::string& device, size_t& size) const override;
 
-    int GetHashDeviceId(const std::string &clientId, std::string &hashDevId) const override;
+    int GetHashDeviceId(const std::string& clientId, std::string& hashDevId) const override;
 
-    int GetWatermarkInfo(const std::string &device, WatermarkInfo &info) override;
+    int GetWatermarkInfo(const std::string& device, WatermarkInfo& info) override;
 
     int UpgradeSchemaVerInMeta() override;
 
@@ -115,20 +115,20 @@ public:
     int64_t GetLocalTimeOffset() override;
 
     int32_t GetTaskCount() override;
-protected:
 
+protected:
     // trigger query auto sync or auto subscribe
     // trigger auto subscribe only when subscribe task is failed triggered by remote db opened
     // it won't be triggered again when subscribe task success
-    virtual void QueryAutoSync(const InternalSyncParma &param);
+    virtual void QueryAutoSync(const InternalSyncParma& param);
 
     // Create a sync engine, if has memory error, will return nullptr.
-    virtual ISyncEngine *CreateSyncEngine() = 0;
+    virtual ISyncEngine* CreateSyncEngine() = 0;
 
-    virtual int PrepareSync(const SyncParma &param, uint32_t syncId, uint64_t connectionId);
+    virtual int PrepareSync(const SyncParma& param, uint32_t syncId, uint64_t connectionId);
 
     // Add a Sync Operation, after call this function, the operation will be start
-    virtual void AddSyncOperation(ISyncEngine *engine, SyncOperation *operation);
+    virtual void AddSyncOperation(ISyncEngine* engine, SyncOperation* operation);
 
     // Used to set to the SyncOperation Onkill
     virtual void SyncOperationKillCallbackInner(int syncId);
@@ -137,15 +137,15 @@ protected:
     void SyncOperationKillCallback(int syncId);
 
     // Init the metadata
-    int InitMetaData(ISyncInterface *syncInterface);
+    int InitMetaData(ISyncInterface* syncInterface);
 
     // Init the TimeHelper
-    int InitTimeHelper(ISyncInterface *syncInterface);
+    int InitTimeHelper(ISyncInterface* syncInterface);
 
     // Init the Sync engine
-    virtual int InitSyncEngine(ISyncInterface *syncInterface);
+    virtual int InitSyncEngine(ISyncInterface* syncInterface);
 
-    int CheckSyncActive(ISyncInterface *syncInterface, bool isNeedActive);
+    int CheckSyncActive(ISyncInterface* syncInterface, bool isNeedActive);
 
     // Used to general a sync id, maybe it is currentSyncId++;
     // The return value is sync id.
@@ -154,10 +154,10 @@ protected:
     // Check if the mode arg is valid
     bool IsValidMode(int mode) const;
 
-    virtual int SyncConditionCheck(const SyncParma &param, const ISyncEngine *engine, ISyncInterface *storage) const;
+    virtual int SyncConditionCheck(const SyncParma& param, const ISyncEngine* engine, ISyncInterface* storage) const;
 
     // Check if the devices arg is valid
-    bool IsValidDevices(const std::vector<std::string> &devices) const;
+    bool IsValidDevices(const std::vector<std::string>& devices) const;
 
     // Used Clear all SyncOperations.
     // isClosedOperation is false while userChanged
@@ -165,7 +165,7 @@ protected:
 
     void ClearInnerResource(bool isClosedOperation);
 
-    void TriggerSyncFinished(SyncOperation *operation);
+    void TriggerSyncFinished(SyncOperation* operation);
 
     // Callback when the special sync finished.
     void OnSyncFinished(int syncId);
@@ -178,15 +178,15 @@ protected:
 
     void SubQueuedSyncSize(void);
 
-    void GetOnlineDevices(std::vector<std::string> &devices) const;
+    void GetOnlineDevices(std::vector<std::string>& devices) const;
 
-    std::string GetSyncDevicesStr(const std::vector<std::string> &devices) const;
+    std::string GetSyncDevicesStr(const std::vector<std::string>& devices) const;
 
-    void InitSyncOperation(SyncOperation *operation, const SyncParma &param);
+    void InitSyncOperation(SyncOperation* operation, const SyncParma& param);
 
     int StatusCheck() const;
 
-    int SyncPreCheck(const SyncParma &param) const;
+    int SyncPreCheck(const SyncParma& param) const;
 
     int BuildSyncEngine();
 
@@ -194,19 +194,19 @@ protected:
 
     void ReleaseInnerResource();
 
-    void RecordTimeChangeOffset(void *changedOffset);
+    void RecordTimeChangeOffset(void* changedOffset);
 
     int CloseInner(bool isClosedOperation);
 
-    int InitStorageResource(ISyncInterface *syncInterface);
+    int InitStorageResource(ISyncInterface* syncInterface);
 
-    void ResetTimeSyncMarkByTimeChange(std::shared_ptr<Metadata> &metadata, ISyncInterface &storage);
+    void ResetTimeSyncMarkByTimeChange(std::shared_ptr<Metadata>& metadata, ISyncInterface& storage);
 
     static int SyncModuleInit();
 
     static int SyncResourceInit();
 
-    static bool IsNeedActive(ISyncInterface *syncInterface);
+    static bool IsNeedActive(ISyncInterface* syncInterface);
 
     static const int MIN_VALID_SYNC_ID;
     static std::mutex moduleInitLock_;
@@ -218,13 +218,13 @@ protected:
     std::map<uint64_t, std::list<int>> connectionIdMap_;
     std::map<int, uint64_t> syncIdMap_;
 
-    ISyncEngine *syncEngine_;
-    ISyncInterface *syncInterface_;
+    ISyncEngine* syncEngine_;
+    ISyncInterface* syncInterface_;
     std::shared_ptr<TimeHelper> timeHelper_;
     std::shared_ptr<Metadata> metadata_;
     bool initialized_;
     std::mutex operationMapLock_;
-    std::map<int, SyncOperation *> syncOperationMap_;
+    std::map<int, SyncOperation*> syncOperationMap_;
     int queuedManualSyncSize_;
     int queuedManualSyncLimit_;
     bool manualSyncEnable_;
@@ -239,8 +239,8 @@ protected:
     std::mutex timeChangeListenerMutex_;
     bool timeChangeListenerFinalize_;
     std::condition_variable timeChangeCv_;
-    NotificationChain::Listener *timeChangedListener_;
+    NotificationChain::Listener* timeChangedListener_;
 };
 } // namespace DistributedDB
 
-#endif  // GENRIC_SYNCER_H
+#endif // GENRIC_SYNCER_H

@@ -453,10 +453,10 @@ void HtmlToSpan::InitTextShadow(
         }
         shadows.emplace_back(words);
     }
-    for (const auto &its : shadows) {
+    for (const auto& its : shadows) {
         std::vector<std::string> attribute(FOUR_PARAM);
         uint8_t num = 0;
-        for (const auto &it : its) {
+        for (const auto& it : its) {
             if (IsLength(it)) {
                 attribute[num] = it;
                 num++;
@@ -470,7 +470,7 @@ void HtmlToSpan::InitTextShadow(
     }
 }
 
-void HtmlToSpan::InitShadow(Shadow &textShadow, std::vector<std::string> &attribute)
+void HtmlToSpan::InitShadow(Shadow& textShadow, std::vector<std::string>& attribute)
 {
     if (!attribute[FIRST_PARAM].empty()) {
         textShadow.SetOffsetX(FromString(attribute[FIRST_PARAM]).Value());
@@ -488,8 +488,7 @@ void HtmlToSpan::InitShadow(Shadow &textShadow, std::vector<std::string> &attrib
 
 bool HtmlToSpan::IsLength(const std::string& str)
 {
-    return !str.empty() &&
-        (std::all_of(str.begin(), str.end(), ::isdigit) || str.find("px") != std::string::npos);
+    return !str.empty() && (std::all_of(str.begin(), str.end(), ::isdigit) || str.find("px") != std::string::npos);
 }
 
 bool HtmlToSpan::IsTextShadowAttr(const std::string& key)
@@ -706,8 +705,8 @@ void HtmlToSpan::HandleImagePixelMap(const std::string& src, ImageSpanOptions& o
     }
     if (option.imagePixelMap.has_value() && option.imagePixelMap.value() != nullptr) {
         auto pixel = option.imagePixelMap.value();
-        LOGI("img height: %{public}d, width: %{public}d, size:%{public}d", pixel->GetHeight(),
-            pixel->GetWidth(), pixel->GetByteCount());
+        LOGI("img height: %{public}d, width: %{public}d, size:%{public}d", pixel->GetHeight(), pixel->GetWidth(),
+            pixel->GetByteCount());
     }
 }
 
@@ -915,8 +914,8 @@ void HtmlToSpan::ToImageOptions(const std::map<std::string, std::string>& styles
     }
 }
 
-void HtmlToSpan::ToImage(xmlNodePtr node, size_t len, size_t& pos, std::vector<SpanInfo>& spanInfos,
-    bool isProcessImageOptions)
+void HtmlToSpan::ToImage(
+    xmlNodePtr node, size_t len, size_t& pos, std::vector<SpanInfo>& spanInfos, bool isProcessImageOptions)
 {
     std::map<std::string, std::string> styleMap;
     xmlAttrPtr curNode = node->properties;
@@ -942,8 +941,7 @@ void HtmlToSpan::ToImage(xmlNodePtr node, size_t len, size_t& pos, std::vector<S
 }
 
 void HtmlToSpan::ToSpan(
-    xmlNodePtr curNode, size_t& pos, std::string& allContent, std::vector<SpanInfo>& spanInfos,
-    bool isNeedLoadPixelMap)
+    xmlNodePtr curNode, size_t& pos, std::string& allContent, std::vector<SpanInfo>& spanInfos, bool isNeedLoadPixelMap)
 {
     size_t curNodeLen = 0;
     if (curNode->content) {

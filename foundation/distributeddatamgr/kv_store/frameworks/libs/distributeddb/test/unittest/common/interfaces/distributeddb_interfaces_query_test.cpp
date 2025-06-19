@@ -24,90 +24,90 @@ using namespace DistributedDB;
 using namespace std;
 
 namespace {
-    const std::string TEST_FIELD_NAME = "$.test";
+const std::string TEST_FIELD_NAME = "$.test";
 
-    bool CheckQueryContainer(Query &query, std::list<QueryObjNode> &checkList)
-    {
-        const std::list<QueryObjNode> queryList = GetQueryInfo::GetQueryExpression(query).GetQueryExpression();
-        if (queryList.size() != checkList.size()) {
+bool CheckQueryContainer(Query& query, std::list<QueryObjNode>& checkList)
+{
+    const std::list<QueryObjNode> queryList = GetQueryInfo::GetQueryExpression(query).GetQueryExpression();
+    if (queryList.size() != checkList.size()) {
+        return false;
+    }
+    auto queryIter = queryList.begin();
+
+    for (auto checkIter = checkList.begin(); checkIter != checkList.end(); checkIter++, queryIter++) {
+        EXPECT_EQ(checkIter->operFlag, queryIter->operFlag);
+        EXPECT_EQ(checkIter->type, queryIter->type);
+        EXPECT_EQ(checkIter->fieldName, queryIter->fieldName);
+        if (checkIter->fieldValue.size() != queryIter->fieldValue.size()) {
             return false;
         }
-        auto queryIter = queryList.begin();
-
-        for (auto checkIter = checkList.begin(); checkIter != checkList.end(); checkIter++, queryIter++) {
-            EXPECT_EQ(checkIter->operFlag, queryIter->operFlag);
-            EXPECT_EQ(checkIter->type, queryIter->type);
-            EXPECT_EQ(checkIter->fieldName, queryIter->fieldName);
-            if (checkIter->fieldValue.size() != queryIter->fieldValue.size()) {
-                return false;
-            }
-            for (size_t i = 0; i < checkIter->fieldValue.size(); i++) {
-                EXPECT_EQ(memcmp(&(checkIter->fieldValue[i]), &(queryIter->fieldValue[i]), 8), 0); // only need check 8
-                EXPECT_EQ(checkIter->fieldValue[i].stringValue, queryIter->fieldValue[i].stringValue);
-            }
-        }
-        return true;
-    }
-
-    template<typename T>
-    std::list<QueryObjNode> CreateCheckList(QueryObjType operFlag, const std::string &fieldName, const T &queryValue)
-    {
-        FieldValue fieldValue;
-        QueryValueType type = GetQueryValueType::GetFieldTypeAndValue(queryValue, fieldValue);
-        std::vector<FieldValue> values{fieldValue};
-        if (type == QueryValueType::VALUE_TYPE_BOOL) {
-            std::list<QueryObjNode> result{{operFlag, fieldName, QueryValueType::VALUE_TYPE_BOOL, values}};
-            return result;
-        } else if (type == QueryValueType::VALUE_TYPE_INTEGER) {
-            std::list<QueryObjNode> result{{operFlag, fieldName, QueryValueType::VALUE_TYPE_INTEGER, values}};
-            return result;
-        } else if (type == QueryValueType::VALUE_TYPE_LONG) {
-            std::list<QueryObjNode> result{{operFlag, fieldName, QueryValueType::VALUE_TYPE_LONG, values}};
-            return result;
-        } else if (type == QueryValueType::VALUE_TYPE_DOUBLE) {
-            std::list<QueryObjNode> result{{operFlag, fieldName, QueryValueType::VALUE_TYPE_DOUBLE, values}};
-            return result;
-        } else if (type == QueryValueType::VALUE_TYPE_STRING) {
-            std::list<QueryObjNode> result{{operFlag, fieldName, QueryValueType::VALUE_TYPE_STRING, values}};
-            return result;
-        } else {
-            std::list<QueryObjNode> result{{operFlag, fieldName, QueryValueType::VALUE_TYPE_INVALID, values}};
-            return result;
+        for (size_t i = 0; i < checkIter->fieldValue.size(); i++) {
+            EXPECT_EQ(memcmp(&(checkIter->fieldValue[i]), &(queryIter->fieldValue[i]), 8), 0); // only need check 8
+            EXPECT_EQ(checkIter->fieldValue[i].stringValue, queryIter->fieldValue[i].stringValue);
         }
     }
+    return true;
+}
 
-    void CheckQueryCompareOper()
-    {
-        Query query1 = Query::Select().NotEqualTo(TEST_FIELD_NAME, 123); // random test data
-        std::list<QueryObjNode> result = CreateCheckList(QueryObjType::NOT_EQUALTO, TEST_FIELD_NAME, 123); // random num
-        EXPECT_TRUE(CheckQueryContainer(query1, result));
-
-        Query query2 = Query::Select().EqualTo(TEST_FIELD_NAME, true);
-        result.clear();
-        result = CreateCheckList(QueryObjType::EQUALTO, TEST_FIELD_NAME, true);
-        EXPECT_TRUE(CheckQueryContainer(query2, result));
-
-        Query query3 = Query::Select().GreaterThan(TEST_FIELD_NAME, 0);
-        result.clear();
-        result = CreateCheckList(QueryObjType::GREATER_THAN, TEST_FIELD_NAME, 0);
-        EXPECT_TRUE(CheckQueryContainer(query3, result));
-
-        Query query4 = Query::Select().LessThan(TEST_FIELD_NAME, INT_MAX);
-        result.clear();
-        result = CreateCheckList(QueryObjType::LESS_THAN, TEST_FIELD_NAME, INT_MAX);
-        EXPECT_TRUE(CheckQueryContainer(query4, result));
-
-        Query query5 = Query::Select().GreaterThanOrEqualTo(TEST_FIELD_NAME, 1.56); // random test data
-        result.clear();
-        result = CreateCheckList(QueryObjType::GREATER_THAN_OR_EQUALTO, TEST_FIELD_NAME, 1.56); // random test data
-        EXPECT_TRUE(CheckQueryContainer(query5, result));
-
-        Query query6 = Query::Select().LessThanOrEqualTo(TEST_FIELD_NAME, 100); // random test data
-        result.clear();
-        result = CreateCheckList(QueryObjType::LESS_THAN_OR_EQUALTO, TEST_FIELD_NAME, 100); // random test data
-        EXPECT_TRUE(CheckQueryContainer(query6, result));
+template<typename T>
+std::list<QueryObjNode> CreateCheckList(QueryObjType operFlag, const std::string& fieldName, const T& queryValue)
+{
+    FieldValue fieldValue;
+    QueryValueType type = GetQueryValueType::GetFieldTypeAndValue(queryValue, fieldValue);
+    std::vector<FieldValue> values { fieldValue };
+    if (type == QueryValueType::VALUE_TYPE_BOOL) {
+        std::list<QueryObjNode> result { { operFlag, fieldName, QueryValueType::VALUE_TYPE_BOOL, values } };
+        return result;
+    } else if (type == QueryValueType::VALUE_TYPE_INTEGER) {
+        std::list<QueryObjNode> result { { operFlag, fieldName, QueryValueType::VALUE_TYPE_INTEGER, values } };
+        return result;
+    } else if (type == QueryValueType::VALUE_TYPE_LONG) {
+        std::list<QueryObjNode> result { { operFlag, fieldName, QueryValueType::VALUE_TYPE_LONG, values } };
+        return result;
+    } else if (type == QueryValueType::VALUE_TYPE_DOUBLE) {
+        std::list<QueryObjNode> result { { operFlag, fieldName, QueryValueType::VALUE_TYPE_DOUBLE, values } };
+        return result;
+    } else if (type == QueryValueType::VALUE_TYPE_STRING) {
+        std::list<QueryObjNode> result { { operFlag, fieldName, QueryValueType::VALUE_TYPE_STRING, values } };
+        return result;
+    } else {
+        std::list<QueryObjNode> result { { operFlag, fieldName, QueryValueType::VALUE_TYPE_INVALID, values } };
+        return result;
     }
 }
+
+void CheckQueryCompareOper()
+{
+    Query query1 = Query::Select().NotEqualTo(TEST_FIELD_NAME, 123); // random test data
+    std::list<QueryObjNode> result = CreateCheckList(QueryObjType::NOT_EQUALTO, TEST_FIELD_NAME, 123); // random num
+    EXPECT_TRUE(CheckQueryContainer(query1, result));
+
+    Query query2 = Query::Select().EqualTo(TEST_FIELD_NAME, true);
+    result.clear();
+    result = CreateCheckList(QueryObjType::EQUALTO, TEST_FIELD_NAME, true);
+    EXPECT_TRUE(CheckQueryContainer(query2, result));
+
+    Query query3 = Query::Select().GreaterThan(TEST_FIELD_NAME, 0);
+    result.clear();
+    result = CreateCheckList(QueryObjType::GREATER_THAN, TEST_FIELD_NAME, 0);
+    EXPECT_TRUE(CheckQueryContainer(query3, result));
+
+    Query query4 = Query::Select().LessThan(TEST_FIELD_NAME, INT_MAX);
+    result.clear();
+    result = CreateCheckList(QueryObjType::LESS_THAN, TEST_FIELD_NAME, INT_MAX);
+    EXPECT_TRUE(CheckQueryContainer(query4, result));
+
+    Query query5 = Query::Select().GreaterThanOrEqualTo(TEST_FIELD_NAME, 1.56); // random test data
+    result.clear();
+    result = CreateCheckList(QueryObjType::GREATER_THAN_OR_EQUALTO, TEST_FIELD_NAME, 1.56); // random test data
+    EXPECT_TRUE(CheckQueryContainer(query5, result));
+
+    Query query6 = Query::Select().LessThanOrEqualTo(TEST_FIELD_NAME, 100); // random test data
+    result.clear();
+    result = CreateCheckList(QueryObjType::LESS_THAN_OR_EQUALTO, TEST_FIELD_NAME, 100); // random test data
+    EXPECT_TRUE(CheckQueryContainer(query6, result));
+}
+} // namespace
 
 class DistributedDBInterfacesQueryTest : public testing::Test {
 public:
@@ -117,30 +117,24 @@ public:
     void TearDown();
 };
 
-void DistributedDBInterfacesQueryTest::SetUpTestCase(void)
-{
-}
+void DistributedDBInterfacesQueryTest::SetUpTestCase(void) {}
 
-void DistributedDBInterfacesQueryTest::TearDownTestCase(void)
-{
-}
+void DistributedDBInterfacesQueryTest::TearDownTestCase(void) {}
 
 void DistributedDBInterfacesQueryTest::SetUp(void)
 {
     DistributedDBUnitTest::DistributedDBToolsUnitTest::PrintTestCaseInfo();
 }
 
-void DistributedDBInterfacesQueryTest::TearDown(void)
-{
-}
+void DistributedDBInterfacesQueryTest::TearDown(void) {}
 
 /**
-  * @tc.name: Query001
-  * @tc.desc: Check the legal single query operation to see if the generated container is correct
-  * @tc.type: FUNC
-  * @tc.require: AR000DR9K6
-  * @tc.author: sunpeng
-  */
+ * @tc.name: Query001
+ * @tc.desc: Check the legal single query operation to see if the generated container is correct
+ * @tc.type: FUNC
+ * @tc.require: AR000DR9K6
+ * @tc.author: sunpeng
+ */
 HWTEST_F(DistributedDBInterfacesQueryTest, Query001, TestSize.Level1)
 {
     Query query = Query::Select();
@@ -159,17 +153,18 @@ HWTEST_F(DistributedDBInterfacesQueryTest, Query001, TestSize.Level1)
     result = CreateCheckList(QueryObjType::NOT_LIKE, TEST_FIELD_NAME, testValue);
     EXPECT_TRUE(CheckQueryContainer(query8, result));
 
-    vector<int> fieldValues{1, 1, 1};
+    vector<int> fieldValues { 1, 1, 1 };
     Query query9 = Query::Select().In(TEST_FIELD_NAME, fieldValues);
     FieldValue fieldValue;
     fieldValue.integerValue = 1;
-    std::vector<FieldValue> values{fieldValue, fieldValue, fieldValue};
-    std::list<QueryObjNode> result1{{QueryObjType::IN, TEST_FIELD_NAME, QueryValueType::VALUE_TYPE_INTEGER, values}};
+    std::vector<FieldValue> values { fieldValue, fieldValue, fieldValue };
+    std::list<QueryObjNode> result1 { { QueryObjType::IN, TEST_FIELD_NAME, QueryValueType::VALUE_TYPE_INTEGER,
+        values } };
     EXPECT_TRUE(CheckQueryContainer(query9, result1));
 
     Query query10 = Query::Select().NotIn(TEST_FIELD_NAME, fieldValues);
-    std::list<QueryObjNode> result2{{QueryObjType::NOT_IN, TEST_FIELD_NAME,
-        QueryValueType::VALUE_TYPE_INTEGER, values}};
+    std::list<QueryObjNode> result2 { { QueryObjType::NOT_IN, TEST_FIELD_NAME, QueryValueType::VALUE_TYPE_INTEGER,
+        values } };
     EXPECT_TRUE(CheckQueryContainer(query10, result2));
 
     Query query11 = Query::Select().OrderBy(TEST_FIELD_NAME, false);
@@ -180,22 +175,22 @@ HWTEST_F(DistributedDBInterfacesQueryTest, Query001, TestSize.Level1)
     Query query12 = Query::Select().Limit(1, 2);
     values.pop_back();
     values.back().integerValue = 2;
-    std::list<QueryObjNode> result3{{QueryObjType::LIMIT, string(), QueryValueType::VALUE_TYPE_INTEGER, values}};
+    std::list<QueryObjNode> result3 { { QueryObjType::LIMIT, string(), QueryValueType::VALUE_TYPE_INTEGER, values } };
     EXPECT_TRUE(CheckQueryContainer(query12, result3));
 
     Query query13 = Query::Select().IsNull(TEST_FIELD_NAME);
-    std::list<QueryObjNode> result4{{QueryObjType::IS_NULL, TEST_FIELD_NAME,
-        QueryValueType::VALUE_TYPE_NULL, std::vector<FieldValue>()}};
+    std::list<QueryObjNode> result4 { { QueryObjType::IS_NULL, TEST_FIELD_NAME, QueryValueType::VALUE_TYPE_NULL,
+        std::vector<FieldValue>() } };
     EXPECT_TRUE(CheckQueryContainer(query13, result4));
 }
 
 /**
-  * @tc.name: Query002
-  * @tc.desc: Check for illegal query conditions
-  * @tc.type: FUNC
-  * @tc.require: AR000DR9K6
-  * @tc.author: sunpeng
-  */
+ * @tc.name: Query002
+ * @tc.desc: Check for illegal query conditions
+ * @tc.type: FUNC
+ * @tc.require: AR000DR9K6
+ * @tc.author: sunpeng
+ */
 HWTEST_F(DistributedDBInterfacesQueryTest, Query002, TestSize.Level1)
 {
     float testValue = 1.1;
@@ -208,12 +203,12 @@ HWTEST_F(DistributedDBInterfacesQueryTest, Query002, TestSize.Level1)
 }
 
 /**
-  * @tc.name: Query003
-  * @tc.desc: Check combination condition
-  * @tc.type: FUNC
-  * @tc.require: AR000DR9K6
-  * @tc.author: sunpeng
-  */
+ * @tc.name: Query003
+ * @tc.desc: Check combination condition
+ * @tc.type: FUNC
+ * @tc.require: AR000DR9K6
+ * @tc.author: sunpeng
+ */
 HWTEST_F(DistributedDBInterfacesQueryTest, Query003, TestSize.Level1)
 {
     Query query = Query::Select().EqualTo(TEST_FIELD_NAME, true).And().GreaterThan(TEST_FIELD_NAME, 1);

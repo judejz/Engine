@@ -26,14 +26,14 @@
 
 namespace OHOS::Ace::NG {
 TabBarModifier::TabBarModifier()
-    :indicatorColor_(AceType::MakeRefPtr<AnimatablePropertyColor>(LinearColor::BLACK)),
-    indicatorLeft_(AceType::MakeRefPtr<AnimatablePropertyFloat>(-1)),
-    indicatorTop_(AceType::MakeRefPtr<AnimatablePropertyFloat>(-1)),
-    indicatorWidth_(AceType::MakeRefPtr<AnimatablePropertyFloat>(-1)),
-    indicatorHeight_(AceType::MakeRefPtr<AnimatablePropertyFloat>(-1)),
-    indicatorBorderRadius_(AceType::MakeRefPtr<AnimatablePropertyFloat>(-1)),
-    indicatorMarginTop_(AceType::MakeRefPtr<AnimatablePropertyFloat>(-1)),
-    hasIndicator_(AceType::MakeRefPtr<PropertyBool>(true))
+    : indicatorColor_(AceType::MakeRefPtr<AnimatablePropertyColor>(LinearColor::BLACK)),
+      indicatorLeft_(AceType::MakeRefPtr<AnimatablePropertyFloat>(-1)),
+      indicatorTop_(AceType::MakeRefPtr<AnimatablePropertyFloat>(-1)),
+      indicatorWidth_(AceType::MakeRefPtr<AnimatablePropertyFloat>(-1)),
+      indicatorHeight_(AceType::MakeRefPtr<AnimatablePropertyFloat>(-1)),
+      indicatorBorderRadius_(AceType::MakeRefPtr<AnimatablePropertyFloat>(-1)),
+      indicatorMarginTop_(AceType::MakeRefPtr<AnimatablePropertyFloat>(-1)),
+      hasIndicator_(AceType::MakeRefPtr<PropertyBool>(true))
 {
     AttachProperty(indicatorColor_);
     AttachProperty(indicatorLeft_);

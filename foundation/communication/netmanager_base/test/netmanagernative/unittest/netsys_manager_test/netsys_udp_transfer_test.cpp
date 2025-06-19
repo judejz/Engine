@@ -70,7 +70,7 @@ HWTEST_F(PollUdpDataTransferTest, PollUdpSendData002, TestSize.Level1)
 HWTEST_F(PollUdpDataTransferTest, PollUdpRecvData001, TestSize.Level1)
 {
     int32_t sock = 34343;
-    char requesData[MAX_REQUESTDATA_LEN] = {0};
+    char requesData[MAX_REQUESTDATA_LEN] = { 0 };
     AlignedSockAddr addr = {};
     addr.sin.sin_family = AF_INET;
     addr.sin.sin_port = htons(1212);
@@ -82,7 +82,7 @@ HWTEST_F(PollUdpDataTransferTest, PollUdpRecvData001, TestSize.Level1)
 HWTEST_F(PollUdpDataTransferTest, PollUdpRecvData002, TestSize.Level1)
 {
     int32_t sock = 34343;
-    char requesData[MAX_REQUESTDATA_LEN] = {0};
+    char requesData[MAX_REQUESTDATA_LEN] = { 0 };
     AlignedSockAddr addr = {};
     addr.sin6.sin6_family = AF_INET6;
     addr.sin6.sin6_port = htons(1212);

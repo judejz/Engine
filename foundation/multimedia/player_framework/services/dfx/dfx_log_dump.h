@@ -24,8 +24,8 @@ namespace OHOS {
 namespace Media {
 class __attribute__((visibility("default"))) DfxLogDump {
 public:
-    static DfxLogDump &GetInstance();
-    void SaveLog(const char *level, const OHOS::HiviewDFX::HiLogLabel &label, const char *fmt, ...);
+    static DfxLogDump& GetInstance();
+    void SaveLog(const char* level, const OHOS::HiviewDFX::HiLogLabel& label, const char* fmt, ...);
 
 private:
     DfxLogDump();

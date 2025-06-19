@@ -381,9 +381,8 @@ HWTEST_F(EventHubTestNg, EventHubDragEventsTest006, TestSize.Level1)
      * @tc.steps: step7. Set EventHub Customer OnDragEnd event and fire it.
      * @tc.expected: OnDragEnd is invoked and the temp values are assigned with correct values.
      */
-    auto OnDragEnd = [&dragEventType](const RefPtr<OHOS::Ace::DragEvent>& /* dragEvent */) {
-        dragEventType = DRAG_END_EVENT_TYPE;
-    };
+    auto OnDragEnd = [&dragEventType](
+                         const RefPtr<OHOS::Ace::DragEvent>& /* dragEvent */) { dragEventType = DRAG_END_EVENT_TYPE; };
     eventHub->SetCustomerOnDragFunc(DragFuncType::DRAG_END, OnDragEnd);
     eventHub->FireCustomerOnDragFunc(DragFuncType::DRAG_END, dragEvent);
     EXPECT_EQ(dragEventType, DRAG_END_EVENT_TYPE);

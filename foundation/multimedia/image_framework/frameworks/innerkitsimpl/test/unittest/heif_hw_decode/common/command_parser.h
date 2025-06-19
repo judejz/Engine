@@ -19,12 +19,7 @@
 #include <string>
 
 namespace OHOS::ImagePlugin {
-enum class UserPixelFormat {
-    NV12 = 0,
-    NV21 = 1,
-    NV12_10bit = 2,
-    NV21_10bit = 3
-};
+enum class UserPixelFormat { NV12 = 0, NV21 = 1, NV12_10bit = 2, NV21_10bit = 3 };
 
 struct CommandOpt {
     UserPixelFormat pixelFormat;
@@ -32,8 +27,8 @@ struct CommandOpt {
     void Print() const;
 };
 
-CommandOpt Parse(int argc, char *argv[]);
+CommandOpt Parse(int argc, char* argv[]);
 void ShowUsage();
-} // OHOS::ImagePlugin
+} // namespace OHOS::ImagePlugin
 
 #endif // HEIF_COMMAND_PARSER_H

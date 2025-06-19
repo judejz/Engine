@@ -25,7 +25,7 @@ AVFormatCapiMock::~AVFormatCapiMock()
     format_ = nullptr;
 }
 
-bool AVFormatCapiMock::PutIntValue(const std::string_view &key, int32_t value)
+bool AVFormatCapiMock::PutIntValue(const std::string_view& key, int32_t value)
 {
     if (format_ != nullptr) {
         return OH_AVFormat_SetIntValue(format_, key.data(), value);
@@ -33,7 +33,7 @@ bool AVFormatCapiMock::PutIntValue(const std::string_view &key, int32_t value)
     return false;
 }
 
-bool AVFormatCapiMock::GetIntValue(const std::string_view &key, int32_t &value)
+bool AVFormatCapiMock::GetIntValue(const std::string_view& key, int32_t& value)
 {
     if (format_ != nullptr) {
         return OH_AVFormat_GetIntValue(format_, key.data(), &value);
@@ -41,7 +41,7 @@ bool AVFormatCapiMock::GetIntValue(const std::string_view &key, int32_t &value)
     return false;
 }
 
-bool AVFormatCapiMock::PutStringValue(const std::string_view &key, const std::string_view &value)
+bool AVFormatCapiMock::PutStringValue(const std::string_view& key, const std::string_view& value)
 {
     if (format_ != nullptr) {
         return OH_AVFormat_SetStringValue(format_, key.data(), std::string(value).c_str());
@@ -49,10 +49,10 @@ bool AVFormatCapiMock::PutStringValue(const std::string_view &key, const std::st
     return false;
 }
 
-bool AVFormatCapiMock::GetStringValue(const std::string_view &key, std::string &value)
+bool AVFormatCapiMock::GetStringValue(const std::string_view& key, std::string& value)
 {
     if (format_ != nullptr) {
-        const char *out = nullptr;
+        const char* out = nullptr;
         if (OH_AVFormat_GetStringValue(format_, key.data(), &out)) {
             value = out;
             return true;
@@ -69,7 +69,7 @@ void AVFormatCapiMock::Destroy()
     }
 }
 
-OH_AVFormat *AVFormatCapiMock::GetFormat()
+OH_AVFormat* AVFormatCapiMock::GetFormat()
 {
     return format_;
 }
@@ -80,20 +80,20 @@ void AVFormatCapiMock::InitTrackFormat()
     format_ = OH_AVFormat_Create();
 }
 
-void AVFormatCapiMock::InitAudioTrackFormat(const std::string_view &mimeType, int32_t sampleRate, int32_t channelCount)
+void AVFormatCapiMock::InitAudioTrackFormat(const std::string_view& mimeType, int32_t sampleRate, int32_t channelCount)
 {
     Destroy();
     format_ = OH_AVFormat_CreateAudioFormat(mimeType.data(), sampleRate, channelCount);
 }
 
-void AVFormatCapiMock::InitVideoTrackFormat(const std::string_view &mimeType, int32_t width, int32_t height)
+void AVFormatCapiMock::InitVideoTrackFormat(const std::string_view& mimeType, int32_t width, int32_t height)
 {
     Destroy();
     format_ = OH_AVFormat_CreateVideoFormat(mimeType.data(), width, height);
 }
 
 void AVFormatCapiMock::InitMetadataTrackFormat(
-    const std::string_view &mimeType, const std::string_view &key, int32_t srcTrackID)
+    const std::string_view& mimeType, const std::string_view& key, int32_t srcTrackID)
 {
     static_cast<void>(mimeType);
     static_cast<void>(key);
@@ -101,12 +101,12 @@ void AVFormatCapiMock::InitMetadataTrackFormat(
     return;
 }
 
-bool AVFormatCapiMock::AVFormat_Copy(struct OH_AVFormat *to, struct OH_AVFormat *from)
+bool AVFormatCapiMock::AVFormat_Copy(struct OH_AVFormat* to, struct OH_AVFormat* from)
 {
     return OH_AVFormat_Copy(to, from);
 }
 
-bool AVFormatCapiMock::PutLongValue(const std::string_view &key, int64_t value)
+bool AVFormatCapiMock::PutLongValue(const std::string_view& key, int64_t value)
 {
     if (format_ != nullptr) {
         return OH_AVFormat_SetLongValue(format_, key.data(), value);
@@ -114,7 +114,7 @@ bool AVFormatCapiMock::PutLongValue(const std::string_view &key, int64_t value)
     return false;
 }
 
-bool AVFormatCapiMock::GetLongValue(const std::string_view &key, int64_t &value)
+bool AVFormatCapiMock::GetLongValue(const std::string_view& key, int64_t& value)
 {
     if (format_ != nullptr) {
         return OH_AVFormat_GetLongValue(format_, key.data(), &value);
@@ -122,7 +122,7 @@ bool AVFormatCapiMock::GetLongValue(const std::string_view &key, int64_t &value)
     return false;
 }
 
-bool AVFormatCapiMock::PutFloatValue(const std::string_view &key, float value)
+bool AVFormatCapiMock::PutFloatValue(const std::string_view& key, float value)
 {
     if (format_ != nullptr) {
         return OH_AVFormat_SetFloatValue(format_, key.data(), value);
@@ -130,7 +130,7 @@ bool AVFormatCapiMock::PutFloatValue(const std::string_view &key, float value)
     return false;
 }
 
-bool AVFormatCapiMock::GetFloatValue(const std::string_view &key, float &value)
+bool AVFormatCapiMock::GetFloatValue(const std::string_view& key, float& value)
 {
     if (format_ != nullptr) {
         return OH_AVFormat_GetFloatValue(format_, key.data(), &value);
@@ -138,7 +138,7 @@ bool AVFormatCapiMock::GetFloatValue(const std::string_view &key, float &value)
     return false;
 }
 
-bool AVFormatCapiMock::PutDoubleValue(const std::string_view &key, double value)
+bool AVFormatCapiMock::PutDoubleValue(const std::string_view& key, double value)
 {
     if (format_ != nullptr) {
         return OH_AVFormat_SetDoubleValue(format_, key.data(), value);
@@ -146,7 +146,7 @@ bool AVFormatCapiMock::PutDoubleValue(const std::string_view &key, double value)
     return false;
 }
 
-bool AVFormatCapiMock::GetDoubleValue(const std::string_view &key, double &value)
+bool AVFormatCapiMock::GetDoubleValue(const std::string_view& key, double& value)
 {
     if (format_ != nullptr) {
         return OH_AVFormat_GetDoubleValue(format_, key.data(), &value);
@@ -154,7 +154,7 @@ bool AVFormatCapiMock::GetDoubleValue(const std::string_view &key, double &value
     return false;
 }
 
-bool AVFormatCapiMock::GetBuffer(const std::string_view &key, uint8_t **addr, size_t &size)
+bool AVFormatCapiMock::GetBuffer(const std::string_view& key, uint8_t** addr, size_t& size)
 {
     if (format_ != nullptr) {
         return OH_AVFormat_GetBuffer(format_, key.data(), addr, &size);
@@ -162,7 +162,7 @@ bool AVFormatCapiMock::GetBuffer(const std::string_view &key, uint8_t **addr, si
     return false;
 }
 
-bool AVFormatCapiMock::PutBuffer(const std::string_view &key, const uint8_t *addr, size_t size)
+bool AVFormatCapiMock::PutBuffer(const std::string_view& key, const uint8_t* addr, size_t size)
 {
     if (format_ != nullptr) {
         return OH_AVFormat_SetBuffer(format_, key.data(), addr, size);
@@ -170,12 +170,12 @@ bool AVFormatCapiMock::PutBuffer(const std::string_view &key, const uint8_t *add
     return false;
 }
 
-const char *AVFormatCapiMock::DumpInfo()
+const char* AVFormatCapiMock::DumpInfo()
 {
     if (format_ != nullptr) {
         return OH_AVFormat_DumpInfo(format_);
     }
     return nullptr;
 }
-}  // namespace MediaAVCodec
-}  // namespace OHOS
+} // namespace MediaAVCodec
+} // namespace OHOS

@@ -353,11 +353,13 @@ void CalendarPaintMethod::SetDayTextStyle(
 #ifndef USE_GRAPHIC_TEXT_GINE
         dateTextStyle.color_ = nonCurrentMonthDayColor_;
         lunarTextStyle.color_ = day.markLunarDay ? RSColor(markLunarColor_.GetRed(), markLunarColor_.GetGreen(),
-            markLunarColor_.GetBlue(), WEEKEND_TRANSPARENT) : nonCurrentMonthLunarColor_;
+                                                       markLunarColor_.GetBlue(), WEEKEND_TRANSPARENT)
+                                                 : nonCurrentMonthLunarColor_;
 #else
         dateTextStyle.color = nonCurrentMonthDayColor_;
         lunarTextStyle.color = day.markLunarDay ? RSColor(markLunarColor_.GetRed(), markLunarColor_.GetGreen(),
-            markLunarColor_.GetBlue(), WEEKEND_TRANSPARENT) : nonCurrentMonthLunarColor_;
+                                                      markLunarColor_.GetBlue(), WEEKEND_TRANSPARENT)
+                                                : nonCurrentMonthLunarColor_;
 #endif
     } else {
 #ifndef USE_GRAPHIC_TEXT_GINE
@@ -371,9 +373,9 @@ void CalendarPaintMethod::SetDayTextStyle(
                            : (day.markLunarDay ? markLunarColor_ : (IsOffDay(day) ? weekendLunarColor_ : lunarColor_));
 #else
         dateTextStyle.color = (IsToday(day) && day.focused) ? focusedDayColor_
-                               : IsToday(day)                ? todayDayColor_
-                               : IsOffDay(day)               ? weekendDayColor_
-                                                             : dayColor_;
+                              : IsToday(day)                ? todayDayColor_
+                              : IsOffDay(day)               ? weekendDayColor_
+                                                            : dayColor_;
         lunarTextStyle.color =
             (IsToday(day) && day.focused) ? focusedLunarColor_
             : IsToday(day)                ? todayLunarColor_
@@ -641,8 +643,8 @@ void CalendarPaintMethod::SetCalendarTheme(const RefPtr<CalendarPaintProperty>& 
                             : paintProperty->GetDailySixRowSpaceValue({}).ConvertToPx();
 
     gregorianDayHeight_ = paintProperty->GetGregorianCalendarHeightValue({}).ConvertToPx() <= 0
-                                   ? theme->GetCalendarTheme().gregorianCalendarHeight.ConvertToPx()
-                                   : paintProperty->GetGregorianCalendarHeightValue({}).ConvertToPx();
+                              ? theme->GetCalendarTheme().gregorianCalendarHeight.ConvertToPx()
+                              : paintProperty->GetGregorianCalendarHeightValue({}).ConvertToPx();
 
     lunarDayHeight_ = paintProperty->GetLunarHeight().value_or(theme->GetCalendarTheme().lunarHeight).ConvertToPx();
 

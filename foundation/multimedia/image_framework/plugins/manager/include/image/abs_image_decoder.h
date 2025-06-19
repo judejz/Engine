@@ -41,7 +41,7 @@ const std::string ACTUAL_IMAGE_ENCODED_FORMAT = "actual_encoded_format";
 
 struct NinePatchContext {
     // png nine patch info
-    void *ninePatch = nullptr;
+    void* ninePatch = nullptr;
     // png nine patch info size;
     size_t patchSize = 0;
 };
@@ -131,7 +131,7 @@ public:
 
     // set image file source, start a new picture decoding process.
     // the InputDataStream points to the beginning of the image file.
-    virtual void SetSource(InputDataStream &sourceStream) = 0;
+    virtual void SetSource(InputDataStream& sourceStream) = 0;
 
     // reset the decoder, clear all the decoder's status data cache.
     virtual void Reset() = 0;
@@ -143,57 +143,56 @@ public:
     }
 
     // set decode options before decode and get target decoded image info.
-    virtual uint32_t SetDecodeOptions(uint32_t index, const PixelDecodeOptions &opts, PlImageInfo &info) = 0;
+    virtual uint32_t SetDecodeOptions(uint32_t index, const PixelDecodeOptions& opts, PlImageInfo& info) = 0;
 
     // One-time decoding.
-    virtual uint32_t Decode(uint32_t index, DecodeContext &context) = 0;
+    virtual uint32_t Decode(uint32_t index, DecodeContext& context) = 0;
 
     // incremental decoding.
-    virtual uint32_t PromoteIncrementalDecode(uint32_t index, ProgDecodeContext &context) = 0;
+    virtual uint32_t PromoteIncrementalDecode(uint32_t index, ProgDecodeContext& context) = 0;
 
     // get the number of top level images in the image file.
-    virtual uint32_t GetTopLevelImageNum(uint32_t &num)
+    virtual uint32_t GetTopLevelImageNum(uint32_t& num)
     {
         num = DEFAULT_IMAGE_NUM;
         return Media::SUCCESS;
     }
 
     // get image size without decoding image data.
-    virtual uint32_t GetImageSize(uint32_t index, OHOS::Media::Size &size) = 0;
+    virtual uint32_t GetImageSize(uint32_t index, OHOS::Media::Size& size) = 0;
 
     // get image property.
-    virtual uint32_t GetImagePropertyInt(uint32_t index, const std::string &key, int32_t &value)
+    virtual uint32_t GetImagePropertyInt(uint32_t index, const std::string& key, int32_t& value)
     {
         return Media::ERR_MEDIA_INVALID_OPERATION;
     }
 
     // get image property.
-    virtual uint32_t GetImagePropertyString(uint32_t index, const std::string &key, std::string &value)
+    virtual uint32_t GetImagePropertyString(uint32_t index, const std::string& key, std::string& value)
     {
         return Media::ERR_MEDIA_INVALID_OPERATION;
     }
 
     // modify image property.
-    virtual uint32_t ModifyImageProperty(uint32_t index, const std::string &key,
-        const std::string &value, const std::string &path)
+    virtual uint32_t ModifyImageProperty(
+        uint32_t index, const std::string& key, const std::string& value, const std::string& path)
     {
         return Media::ERR_MEDIA_INVALID_OPERATION;
     }
 
-    virtual uint32_t ModifyImageProperty(uint32_t index, const std::string &key,
-                                         const std::string &value, const int fd)
+    virtual uint32_t ModifyImageProperty(uint32_t index, const std::string& key, const std::string& value, const int fd)
     {
         return Media::ERR_MEDIA_INVALID_OPERATION;
     }
 
-    virtual uint32_t ModifyImageProperty(uint32_t index, const std::string &key,
-                                         const std::string &value, uint8_t *data, uint32_t size)
+    virtual uint32_t ModifyImageProperty(
+        uint32_t index, const std::string& key, const std::string& value, uint8_t* data, uint32_t size)
     {
         return Media::ERR_MEDIA_INVALID_OPERATION;
     }
 
     // get filter area.
-    virtual uint32_t GetFilterArea(const int &privacyType, std::vector<std::pair<uint32_t, uint32_t>> &ranges)
+    virtual uint32_t GetFilterArea(const int& privacyType, std::vector<std::pair<uint32_t, uint32_t>>& ranges)
     {
         return E_NO_EXIF;
     }
@@ -232,7 +231,7 @@ public:
         return false;
     }
 
-    virtual bool GetHeifHdrColorSpace(ColorManager::ColorSpaceName &gainmap, ColorManager::ColorSpaceName &hdr)
+    virtual bool GetHeifHdrColorSpace(ColorManager::ColorSpaceName& gainmap, ColorManager::ColorSpaceName& hdr)
     {
         return false;
     }

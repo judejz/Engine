@@ -28,8 +28,8 @@
 namespace OHOS {
 namespace MMI {
 struct PointerInfo {
-    int32_t x {0};
-    int32_t y {0};
+    int32_t x { 0 };
+    int32_t y { 0 };
 };
 
 class KnuckleDrawingManager {
@@ -38,6 +38,7 @@ public:
     void UpdateDisplayInfo(const DisplayInfo& displayInfo);
     KnuckleDrawingManager();
     ~KnuckleDrawingManager();
+
 private:
     bool IsValidAction(int32_t action);
     void CreateTouchWindow(int32_t displayId);

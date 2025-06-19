@@ -34,8 +34,8 @@ public:
     explicit EpollRequestHandler(int sleepTimeoutMs = 5000);
     ~EpollRequestHandler();
 
-    void Process(CURL *easyHandle, const TransferStartedCallback &startedCallback,
-                 const TransferDoneCallback &responseCallback, void *opaqueData = nullptr);
+    void Process(CURL* easyHandle, const TransferStartedCallback& startedCallback,
+        const TransferDoneCallback& responseCallback, void* opaqueData = nullptr);
 
 private:
     void WorkingThread();
@@ -43,7 +43,7 @@ private:
     std::once_flag init_;
     int sleepTimeoutMs_;
 
-    std::shared_ptr<HttpOverCurl::ThreadSafeStorage<RequestInfo *>> incomingQueue_;
+    std::shared_ptr<HttpOverCurl::ThreadSafeStorage<RequestInfo*>> incomingQueue_;
 };
 
 } // namespace OHOS::NetStack::HttpOverCurl

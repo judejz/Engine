@@ -95,8 +95,8 @@ void MemorySnapshot::EraseSnapshotInfoByPid(const std::set<pid_t>& exitedPidSet)
     }
 }
 
-void MemorySnapshot::InitMemoryLimit(MemoryOverflowCalllback callback,
-    uint64_t warning, uint64_t overflow, uint64_t totalSize)
+void MemorySnapshot::InitMemoryLimit(
+    MemoryOverflowCalllback callback, uint64_t warning, uint64_t overflow, uint64_t totalSize)
 {
     if (callback_ == nullptr) {
         callback_ = callback;
@@ -105,5 +105,5 @@ void MemorySnapshot::InitMemoryLimit(MemoryOverflowCalllback callback,
         totalMemoryLimit_ = totalSize;
     }
 }
-}
-} // namespace OHOS::Rosen
+} // namespace Rosen
+} // namespace OHOS

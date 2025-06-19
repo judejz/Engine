@@ -30,25 +30,25 @@ struct ClientChangedData {
     std::map<std::string, DistributedDB::ChangeProperties> tableData;
 };
 
-using ClientObserver = std::function<void(ClientChangedData &clientChangedData)>;
+using ClientObserver = std::function<void(ClientChangedData& clientChangedData)>;
 using StoreObserver = DistributedDB::StoreObserver;
 
-DB_API DistributedDB::DBStatus RegisterClientObserver(sqlite3 *db, const ClientObserver &clientObserver);
+DB_API DistributedDB::DBStatus RegisterClientObserver(sqlite3* db, const ClientObserver& clientObserver);
 
-DB_API DistributedDB::DBStatus UnRegisterClientObserver(sqlite3 *db);
+DB_API DistributedDB::DBStatus UnRegisterClientObserver(sqlite3* db);
 
-DB_API DistributedDB::DBStatus RegisterStoreObserver(sqlite3 *db, const std::shared_ptr<StoreObserver> &storeObserver);
+DB_API DistributedDB::DBStatus RegisterStoreObserver(sqlite3* db, const std::shared_ptr<StoreObserver>& storeObserver);
 
-DB_API DistributedDB::DBStatus UnregisterStoreObserver(sqlite3 *db,
-    const std::shared_ptr<StoreObserver> &storeObserver);
+DB_API DistributedDB::DBStatus UnregisterStoreObserver(
+    sqlite3* db, const std::shared_ptr<StoreObserver>& storeObserver);
 
-DB_API DistributedDB::DBStatus UnregisterStoreObserver(sqlite3 *db);
+DB_API DistributedDB::DBStatus UnregisterStoreObserver(sqlite3* db);
 
-DB_API DistributedDB::DBStatus DropLogicDeletedData(sqlite3 *db, const std::string &tableName, uint64_t cursor);
+DB_API DistributedDB::DBStatus DropLogicDeletedData(sqlite3* db, const std::string& tableName, uint64_t cursor);
 
-DB_API DistributedDB::DBStatus Lock(const std::string &tableName, const std::vector<std::vector<uint8_t>> &hashKey,
-    sqlite3 *db);
+DB_API DistributedDB::DBStatus Lock(
+    const std::string& tableName, const std::vector<std::vector<uint8_t>>& hashKey, sqlite3* db);
 
-DB_API DistributedDB::DBStatus UnLock(const std::string &tableName, const std::vector<std::vector<uint8_t>> &hashKey,
-    sqlite3 *db);
+DB_API DistributedDB::DBStatus UnLock(
+    const std::string& tableName, const std::vector<std::vector<uint8_t>>& hashKey, sqlite3* db);
 #endif // RELATIONAL_STORE_CLIENT_H

@@ -23,8 +23,7 @@
 #include "cloud/cloud_db_constant.h"
 
 namespace DistributedDB {
-int CloudStorageUtils::BindInt64(int index, const VBucket &vBucket, const Field &field,
-    sqlite3_stmt *upsertStmt)
+int CloudStorageUtils::BindInt64(int index, const VBucket& vBucket, const Field& field, sqlite3_stmt* upsertStmt)
 {
     int64_t val = 0;
     int errCode = GetValueFromVBucket<int64_t>(field.colName, vBucket, val);
@@ -44,8 +43,7 @@ int CloudStorageUtils::BindInt64(int index, const VBucket &vBucket, const Field 
     return errCode;
 }
 
-int CloudStorageUtils::BindBool(int index, const VBucket &vBucket, const Field &field,
-    sqlite3_stmt *upsertStmt)
+int CloudStorageUtils::BindBool(int index, const VBucket& vBucket, const Field& field, sqlite3_stmt* upsertStmt)
 {
     bool val = false;
     int errCode = GetValueFromVBucket<bool>(field.colName, vBucket, val);
@@ -65,8 +63,7 @@ int CloudStorageUtils::BindBool(int index, const VBucket &vBucket, const Field &
     return errCode;
 }
 
-int CloudStorageUtils::BindDouble(int index, const VBucket &vBucket, const Field &field,
-    sqlite3_stmt *upsertStmt)
+int CloudStorageUtils::BindDouble(int index, const VBucket& vBucket, const Field& field, sqlite3_stmt* upsertStmt)
 {
     double val = 0.0;
     int errCode = GetValueFromVBucket<double>(field.colName, vBucket, val);
@@ -86,8 +83,7 @@ int CloudStorageUtils::BindDouble(int index, const VBucket &vBucket, const Field
     return errCode;
 }
 
-int CloudStorageUtils::BindText(int index, const VBucket &vBucket, const Field &field,
-    sqlite3_stmt *upsertStmt)
+int CloudStorageUtils::BindText(int index, const VBucket& vBucket, const Field& field, sqlite3_stmt* upsertStmt)
 {
     std::string str;
     int errCode = GetValueFromVBucket<std::string>(field.colName, vBucket, str);
@@ -107,8 +103,7 @@ int CloudStorageUtils::BindText(int index, const VBucket &vBucket, const Field &
     return errCode;
 }
 
-int CloudStorageUtils::BindBlob(int index, const VBucket &vBucket, const Field &field,
-    sqlite3_stmt *upsertStmt)
+int CloudStorageUtils::BindBlob(int index, const VBucket& vBucket, const Field& field, sqlite3_stmt* upsertStmt)
 {
     int errCode = E_OK;
     Bytes val;
@@ -147,7 +142,7 @@ ERROR:
     return -E_CLOUD_ERROR;
 }
 
-int CloudStorageUtils::BindAsset(int index, const VBucket &vBucket, const Field &field, sqlite3_stmt *upsertStmt)
+int CloudStorageUtils::BindAsset(int index, const VBucket& vBucket, const Field& field, sqlite3_stmt* upsertStmt)
 {
     int errCode;
     Bytes val;
@@ -179,7 +174,7 @@ int CloudStorageUtils::BindAsset(int index, const VBucket &vBucket, const Field 
             return errCode;
         }
         if (!assets.empty()) {
-            for (auto &asset: assets) {
+            for (auto& asset : assets) {
                 asset.flag = static_cast<uint32_t>(AssetOpType::NO_CHANGE);
             }
             errCode = RuntimeContext::GetInstance()->AssetsToBlob(assets, val);
@@ -200,8 +195,8 @@ int CloudStorageUtils::BindAsset(int index, const VBucket &vBucket, const Field 
     return errCode;
 }
 
-int CloudStorageUtils::Int64ToVector(const VBucket &vBucket, const Field &field, CollateType collateType,
-    std::vector<uint8_t> &value)
+int CloudStorageUtils::Int64ToVector(
+    const VBucket& vBucket, const Field& field, CollateType collateType, std::vector<uint8_t>& value)
 {
     (void)collateType;
     int64_t val = 0;
@@ -212,8 +207,8 @@ int CloudStorageUtils::Int64ToVector(const VBucket &vBucket, const Field &field,
     return E_OK;
 }
 
-int CloudStorageUtils::BoolToVector(const VBucket &vBucket, const Field &field, CollateType collateType,
-    std::vector<uint8_t> &value)
+int CloudStorageUtils::BoolToVector(
+    const VBucket& vBucket, const Field& field, CollateType collateType, std::vector<uint8_t>& value)
 {
     (void)collateType;
     bool val = false;
@@ -224,8 +219,8 @@ int CloudStorageUtils::BoolToVector(const VBucket &vBucket, const Field &field, 
     return E_OK;
 }
 
-int CloudStorageUtils::DoubleToVector(const VBucket &vBucket, const Field &field, CollateType collateType,
-    std::vector<uint8_t> &value)
+int CloudStorageUtils::DoubleToVector(
+    const VBucket& vBucket, const Field& field, CollateType collateType, std::vector<uint8_t>& value)
 {
     (void)collateType;
     double val = 0.0;
@@ -238,8 +233,8 @@ int CloudStorageUtils::DoubleToVector(const VBucket &vBucket, const Field &field
     return E_OK;
 }
 
-int CloudStorageUtils::TextToVector(const VBucket &vBucket, const Field &field, CollateType collateType,
-    std::vector<uint8_t> &value)
+int CloudStorageUtils::TextToVector(
+    const VBucket& vBucket, const Field& field, CollateType collateType, std::vector<uint8_t>& value)
 {
     std::string val;
     if (CloudStorageUtils::GetValueFromVBucket(field.colName, vBucket, val) != E_OK) {
@@ -255,8 +250,8 @@ int CloudStorageUtils::TextToVector(const VBucket &vBucket, const Field &field, 
     return E_OK;
 }
 
-int CloudStorageUtils::BlobToVector(const VBucket &vBucket, const Field &field, CollateType collateType,
-    std::vector<uint8_t> &value)
+int CloudStorageUtils::BlobToVector(
+    const VBucket& vBucket, const Field& field, CollateType collateType, std::vector<uint8_t>& value)
 {
     (void)collateType;
     if (field.type == TYPE_INDEX<Bytes>) {
@@ -284,10 +279,10 @@ int CloudStorageUtils::BlobToVector(const VBucket &vBucket, const Field &field, 
     }
 }
 
-std::set<std::string> CloudStorageUtils::GetCloudPrimaryKey(const TableSchema &tableSchema)
+std::set<std::string> CloudStorageUtils::GetCloudPrimaryKey(const TableSchema& tableSchema)
 {
     std::set<std::string> pkSet;
-    for (const auto &field : tableSchema.fields) {
+    for (const auto& field : tableSchema.fields) {
         if (field.primary) {
             pkSet.insert(field.colName);
         }
@@ -295,10 +290,10 @@ std::set<std::string> CloudStorageUtils::GetCloudPrimaryKey(const TableSchema &t
     return pkSet;
 }
 
-std::vector<Field> CloudStorageUtils::GetCloudAsset(const TableSchema &tableSchema)
+std::vector<Field> CloudStorageUtils::GetCloudAsset(const TableSchema& tableSchema)
 {
     std::vector<Field> assetFields;
-    for (const auto &item: tableSchema.fields) {
+    for (const auto& item : tableSchema.fields) {
         if (item.type != TYPE_INDEX<Asset> && item.type != TYPE_INDEX<Assets>) {
             continue;
         }
@@ -307,27 +302,25 @@ std::vector<Field> CloudStorageUtils::GetCloudAsset(const TableSchema &tableSche
     return assetFields;
 }
 
-std::vector<Field> CloudStorageUtils::GetCloudPrimaryKeyField(const TableSchema &tableSchema, bool sortByName)
+std::vector<Field> CloudStorageUtils::GetCloudPrimaryKeyField(const TableSchema& tableSchema, bool sortByName)
 {
     std::vector<Field> pkVec;
-    for (const auto &field : tableSchema.fields) {
+    for (const auto& field : tableSchema.fields) {
         if (field.primary) {
             pkVec.push_back(field);
         }
     }
     if (sortByName) {
-        std::sort(pkVec.begin(), pkVec.end(), [](const Field &a, const Field &b) {
-           return a.colName < b.colName;
-        });
+        std::sort(pkVec.begin(), pkVec.end(), [](const Field& a, const Field& b) { return a.colName < b.colName; });
     }
     return pkVec;
 }
 
-std::map<std::string, Field> CloudStorageUtils::GetCloudPrimaryKeyFieldMap(const TableSchema &tableSchema,
-    bool sortByUpper)
+std::map<std::string, Field> CloudStorageUtils::GetCloudPrimaryKeyFieldMap(
+    const TableSchema& tableSchema, bool sortByUpper)
 {
     std::map<std::string, Field> pkMap;
-    for (const auto &field : tableSchema.fields) {
+    for (const auto& field : tableSchema.fields) {
         if (field.primary) {
             if (sortByUpper) {
                 pkMap[DBCommon::ToUpperCase(field.colName)] = field;
@@ -339,10 +332,10 @@ std::map<std::string, Field> CloudStorageUtils::GetCloudPrimaryKeyFieldMap(const
     return pkMap;
 }
 
-int CloudStorageUtils::GetAssetFieldsFromSchema(const TableSchema &tableSchema, const VBucket &vBucket,
-    std::vector<Field> &fields)
+int CloudStorageUtils::GetAssetFieldsFromSchema(
+    const TableSchema& tableSchema, const VBucket& vBucket, std::vector<Field>& fields)
 {
-    for (const auto &field: tableSchema.fields) {
+    for (const auto& field : tableSchema.fields) {
         Type type;
         bool isExisted = GetTypeCaseInsensitive(field.colName, vBucket, type);
         if (!isExisted) {
@@ -359,9 +352,9 @@ int CloudStorageUtils::GetAssetFieldsFromSchema(const TableSchema &tableSchema, 
     return E_OK;
 }
 
-bool CloudStorageUtils::IsContainsPrimaryKey(const TableSchema &tableSchema)
+bool CloudStorageUtils::IsContainsPrimaryKey(const TableSchema& tableSchema)
 {
-    for (const auto &field : tableSchema.fields) {
+    for (const auto& field : tableSchema.fields) {
         if (field.primary) {
             return true;
         }
@@ -369,9 +362,9 @@ bool CloudStorageUtils::IsContainsPrimaryKey(const TableSchema &tableSchema)
     return false;
 }
 
-void CloudStorageUtils::ObtainAssetFromVBucket(const VBucket &vBucket, VBucket &asset)
+void CloudStorageUtils::ObtainAssetFromVBucket(const VBucket& vBucket, VBucket& asset)
 {
-    for (const auto &item: vBucket) {
+    for (const auto& item : vBucket) {
         if (IsAsset(item.second)) {
             Asset data = std::get<Asset>(item.second);
             asset.insert_or_assign(item.first, data);
@@ -410,9 +403,9 @@ AssetStatus CloudStorageUtils::FlagToStatus(AssetOpType opType)
     }
 }
 
-void CloudStorageUtils::ChangeAssetsOnVBucketToAsset(VBucket &vBucket, std::vector<Field> &fields)
+void CloudStorageUtils::ChangeAssetsOnVBucketToAsset(VBucket& vBucket, std::vector<Field>& fields)
 {
-    for (const Field &field: fields) {
+    for (const Field& field : fields) {
         if (field.type == TYPE_INDEX<Asset>) {
             Type asset = GetAssetFromAssets(vBucket[field.colName]);
             vBucket[field.colName] = asset;
@@ -420,7 +413,7 @@ void CloudStorageUtils::ChangeAssetsOnVBucketToAsset(VBucket &vBucket, std::vect
     }
 }
 
-Type CloudStorageUtils::GetAssetFromAssets(Type &value)
+Type CloudStorageUtils::GetAssetFromAssets(Type& value)
 {
     Asset assetVal;
     int errCode = GetValueFromType(value, assetVal);
@@ -434,7 +427,7 @@ Type CloudStorageUtils::GetAssetFromAssets(Type &value)
         return Nil();
     }
 
-    for (Asset &asset: assets) {
+    for (Asset& asset : assets) {
         if (asset.flag != static_cast<uint32_t>(AssetOpType::DELETE)) {
             return std::move(asset);
         }
@@ -442,7 +435,7 @@ Type CloudStorageUtils::GetAssetFromAssets(Type &value)
     return Nil();
 }
 
-int CloudStorageUtils::FillAssetBeforeDownload(Asset &asset)
+int CloudStorageUtils::FillAssetBeforeDownload(Asset& asset)
 {
     AssetOpType flag = static_cast<AssetOpType>(asset.flag);
     AssetStatus status = static_cast<AssetStatus>(asset.status);
@@ -470,8 +463,8 @@ int CloudStorageUtils::FillAssetBeforeDownload(Asset &asset)
     return E_OK;
 }
 
-int CloudStorageUtils::FillAssetAfterDownload(Asset &asset, Asset &dbAsset,
-    AssetOperationUtils::AssetOpType assetOpType)
+int CloudStorageUtils::FillAssetAfterDownload(
+    Asset& asset, Asset& dbAsset, AssetOperationUtils::AssetOpType assetOpType)
 {
     if (assetOpType == AssetOperationUtils::AssetOpType::NOT_HANDLE) {
         return E_OK;
@@ -491,13 +484,13 @@ int CloudStorageUtils::FillAssetAfterDownload(Asset &asset, Asset &dbAsset,
     return E_OK;
 }
 
-void CloudStorageUtils::FillAssetsAfterDownload(Assets &assets, Assets &dbAssets,
-    const std::map<std::string, AssetOperationUtils::AssetOpType> &assetOpTypeMap)
+void CloudStorageUtils::FillAssetsAfterDownload(
+    Assets& assets, Assets& dbAssets, const std::map<std::string, AssetOperationUtils::AssetOpType>& assetOpTypeMap)
 {
     MergeAssetWithFillFunc(assets, dbAssets, assetOpTypeMap, FillAssetAfterDownload);
 }
 
-int CloudStorageUtils::FillAssetForUpload(Asset &asset, Asset &dbAsset, AssetOperationUtils::AssetOpType assetOpType)
+int CloudStorageUtils::FillAssetForUpload(Asset& asset, Asset& dbAsset, AssetOperationUtils::AssetOpType assetOpType)
 {
     if (assetOpType == AssetOperationUtils::AssetOpType::NOT_HANDLE) {
         // db assetId may be empty, need to be based on cache
@@ -527,13 +520,13 @@ int CloudStorageUtils::FillAssetForUpload(Asset &asset, Asset &dbAsset, AssetOpe
     return E_OK;
 }
 
-void CloudStorageUtils::FillAssetsForUpload(Assets &assets, Assets &dbAssets,
-    const std::map<std::string, AssetOperationUtils::AssetOpType> &assetOpTypeMap)
+void CloudStorageUtils::FillAssetsForUpload(
+    Assets& assets, Assets& dbAssets, const std::map<std::string, AssetOperationUtils::AssetOpType>& assetOpTypeMap)
 {
     MergeAssetWithFillFunc(assets, dbAssets, assetOpTypeMap, FillAssetForUpload);
 }
 
-int CloudStorageUtils::FillAssetBeforeUpload(Asset &asset, Asset &dbAsset, AssetOperationUtils::AssetOpType assetOpType)
+int CloudStorageUtils::FillAssetBeforeUpload(Asset& asset, Asset& dbAsset, AssetOperationUtils::AssetOpType assetOpType)
 {
     if (assetOpType == AssetOperationUtils::AssetOpType::NOT_HANDLE) {
         return E_OK;
@@ -553,15 +546,15 @@ int CloudStorageUtils::FillAssetBeforeUpload(Asset &asset, Asset &dbAsset, Asset
     return E_OK;
 }
 
-void CloudStorageUtils::FillAssetsBeforeUpload(Assets &assets, Assets &dbAssets, const std::map<std::string,
-    AssetOperationUtils::AssetOpType> &assetOpTypeMap)
+void CloudStorageUtils::FillAssetsBeforeUpload(
+    Assets& assets, Assets& dbAssets, const std::map<std::string, AssetOperationUtils::AssetOpType>& assetOpTypeMap)
 {
     MergeAssetWithFillFunc(assets, dbAssets, assetOpTypeMap, FillAssetBeforeUpload);
 }
 
-void CloudStorageUtils::PrepareToFillAssetFromVBucket(VBucket &vBucket, std::function<int(Asset &)> fillAsset)
+void CloudStorageUtils::PrepareToFillAssetFromVBucket(VBucket& vBucket, std::function<int(Asset&)> fillAsset)
 {
-    for (auto &item: vBucket) {
+    for (auto& item : vBucket) {
         if (IsAsset(item.second)) {
             Asset asset;
             GetValueFromType(item.second, asset);
@@ -578,13 +571,11 @@ void CloudStorageUtils::PrepareToFillAssetFromVBucket(VBucket &vBucket, std::fun
     }
 }
 
-void CloudStorageUtils::FillAssetFromVBucketFinish(const AssetOperationUtils::RecordAssetOpType &assetOpType,
-    VBucket &vBucket, VBucket &dbAssets,
-    std::function<int(Asset &, Asset &, AssetOperationUtils::AssetOpType)> fillAsset,
-    std::function<void(Assets &, Assets &,
-    const std::map<std::string, AssetOperationUtils::AssetOpType> &)> fillAssets)
+void CloudStorageUtils::FillAssetFromVBucketFinish(const AssetOperationUtils::RecordAssetOpType& assetOpType,
+    VBucket& vBucket, VBucket& dbAssets, std::function<int(Asset&, Asset&, AssetOperationUtils::AssetOpType)> fillAsset,
+    std::function<void(Assets&, Assets&, const std::map<std::string, AssetOperationUtils::AssetOpType>&)> fillAssets)
 {
-    for (auto &item: dbAssets) {
+    for (auto& item : dbAssets) {
         if (IsAsset(item.second)) {
             Asset cacheItem;
             GetValueFromType(vBucket[item.first], cacheItem);
@@ -623,34 +614,34 @@ void CloudStorageUtils::FillAssetFromVBucketFinish(const AssetOperationUtils::Re
     }
 }
 
-bool CloudStorageUtils::IsAsset(const Type &type)
+bool CloudStorageUtils::IsAsset(const Type& type)
 {
     return type.index() == TYPE_INDEX<Asset>;
 }
 
-bool CloudStorageUtils::IsAssets(const Type &type)
+bool CloudStorageUtils::IsAssets(const Type& type)
 {
     return type.index() == TYPE_INDEX<Assets>;
 }
 
-int CloudStorageUtils::CalculateHashKeyForOneField(const Field &field, const VBucket &vBucket, bool allowEmpty,
-    CollateType collateType, std::vector<uint8_t> &hashValue)
+int CloudStorageUtils::CalculateHashKeyForOneField(const Field& field, const VBucket& vBucket, bool allowEmpty,
+    CollateType collateType, std::vector<uint8_t>& hashValue)
 {
     Type type;
     bool isExisted = GetTypeCaseInsensitive(field.colName, vBucket, type);
     if (allowEmpty && !isExisted) {
         return E_OK; // if vBucket from cloud doesn't contain primary key and allowEmpty, no need to calculate hash
     }
-    static std::map<int32_t, std::function<int(const VBucket &, const Field &, CollateType,
-        std::vector<uint8_t> &)>> toVecFunc = {
-        { TYPE_INDEX<int64_t>, &CloudStorageUtils::Int64ToVector },
-        { TYPE_INDEX<bool>, &CloudStorageUtils::BoolToVector },
-        { TYPE_INDEX<double>, &CloudStorageUtils::DoubleToVector },
-        { TYPE_INDEX<std::string>, &CloudStorageUtils::TextToVector },
-        { TYPE_INDEX<Bytes>, &CloudStorageUtils::BlobToVector },
-        { TYPE_INDEX<Asset>, &CloudStorageUtils::BlobToVector },
-        { TYPE_INDEX<Assets>, &CloudStorageUtils::BlobToVector },
-    };
+    static std::map<int32_t, std::function<int(const VBucket&, const Field&, CollateType, std::vector<uint8_t>&)>>
+        toVecFunc = {
+            { TYPE_INDEX<int64_t>, &CloudStorageUtils::Int64ToVector },
+            { TYPE_INDEX<bool>, &CloudStorageUtils::BoolToVector },
+            { TYPE_INDEX<double>, &CloudStorageUtils::DoubleToVector },
+            { TYPE_INDEX<std::string>, &CloudStorageUtils::TextToVector },
+            { TYPE_INDEX<Bytes>, &CloudStorageUtils::BlobToVector },
+            { TYPE_INDEX<Asset>, &CloudStorageUtils::BlobToVector },
+            { TYPE_INDEX<Assets>, &CloudStorageUtils::BlobToVector },
+        };
     auto it = toVecFunc.find(field.type);
     if (it == toVecFunc.end()) {
         LOGE("unknown cloud type when convert field to vector.");
@@ -665,10 +656,10 @@ int CloudStorageUtils::CalculateHashKeyForOneField(const Field &field, const VBu
     return DBCommon::CalcValueHash(value, hashValue);
 }
 
-bool CloudStorageUtils::IsAssetsContainDuplicateAsset(Assets &assets)
+bool CloudStorageUtils::IsAssetsContainDuplicateAsset(Assets& assets)
 {
     std::set<std::string> set;
-    for (const auto &asset : assets) {
+    for (const auto& asset : assets) {
         if (set.find(asset.name) != set.end()) {
             LOGE("assets contain duplicate Asset");
             return true;
@@ -678,7 +669,7 @@ bool CloudStorageUtils::IsAssetsContainDuplicateAsset(Assets &assets)
     return false;
 }
 
-void CloudStorageUtils::EraseNoChangeAsset(std::map<std::string, Assets> &assetsMap)
+void CloudStorageUtils::EraseNoChangeAsset(std::map<std::string, Assets>& assetsMap)
 {
     for (auto items = assetsMap.begin(); items != assetsMap.end();) {
         for (auto item = items->second.begin(); item != items->second.end();) {
@@ -696,16 +687,16 @@ void CloudStorageUtils::EraseNoChangeAsset(std::map<std::string, Assets> &assets
     }
 }
 
-void CloudStorageUtils::MergeDownloadAsset(std::map<std::string, Assets> &downloadAssets,
-    std::map<std::string, Assets> &mergeAssets)
+void CloudStorageUtils::MergeDownloadAsset(
+    std::map<std::string, Assets>& downloadAssets, std::map<std::string, Assets>& mergeAssets)
 {
-    for (auto &items: mergeAssets) {
+    for (auto& items : mergeAssets) {
         auto downloadItem = downloadAssets.find(items.first);
         if (downloadItem == downloadAssets.end()) {
             continue;
         }
         std::map<std::string, size_t> beCoveredAssetsMap = GenAssetsIndexMap(items.second);
-        for (const Asset &asset: downloadItem->second) {
+        for (const Asset& asset : downloadItem->second) {
             auto it = beCoveredAssetsMap.find(asset.name);
             if (it == beCoveredAssetsMap.end()) {
                 continue;
@@ -715,7 +706,7 @@ void CloudStorageUtils::MergeDownloadAsset(std::map<std::string, Assets> &downlo
     }
 }
 
-std::map<std::string, size_t> CloudStorageUtils::GenAssetsIndexMap(Assets &assets)
+std::map<std::string, size_t> CloudStorageUtils::GenAssetsIndexMap(Assets& assets)
 {
     // key of assetsIndexMap is name of asset, the value of it is index.
     std::map<std::string, size_t> assetsIndexMap;
@@ -725,12 +716,12 @@ std::map<std::string, size_t> CloudStorageUtils::GenAssetsIndexMap(Assets &asset
     return assetsIndexMap;
 }
 
-bool CloudStorageUtils::IsVbucketContainsAllPK(const VBucket &vBucket, const std::set<std::string> &pkSet)
+bool CloudStorageUtils::IsVbucketContainsAllPK(const VBucket& vBucket, const std::set<std::string>& pkSet)
 {
     if (pkSet.empty()) {
         return false;
     }
-    for (const auto &pk : pkSet) {
+    for (const auto& pk : pkSet) {
         Type type;
         bool isExisted = GetTypeCaseInsensitive(pk, vBucket, type);
         if (!isExisted) {
@@ -740,14 +731,14 @@ bool CloudStorageUtils::IsVbucketContainsAllPK(const VBucket &vBucket, const std
     return true;
 }
 
-bool CloudStorageUtils::IsSharedTable(const TableSchema &tableSchema)
+bool CloudStorageUtils::IsSharedTable(const TableSchema& tableSchema)
 {
     return tableSchema.sharedTableName == tableSchema.name;
 }
 
-static bool IsViolationOfConstraints(const std::string &name, const std::vector<FieldInfo> &fieldInfos)
+static bool IsViolationOfConstraints(const std::string& name, const std::vector<FieldInfo>& fieldInfos)
 {
-    for (const auto &field : fieldInfos) {
+    for (const auto& field : fieldInfos) {
         if (name != field.GetFieldName()) {
             continue;
         }
@@ -764,16 +755,16 @@ static bool IsViolationOfConstraints(const std::string &name, const std::vector<
     return false;
 }
 
-int CloudStorageUtils::ConstraintsCheckForCloud(const TableInfo &table, const std::string &trimmedSql)
+int CloudStorageUtils::ConstraintsCheckForCloud(const TableInfo& table, const std::string& trimmedSql)
 {
     if (DBCommon::HasConstraint(trimmedSql, "UNIQUE", " ,", " ,)(")) {
         LOGE("[ConstraintsCheckForCloud] Not support create distributed table with 'UNIQUE' constraint.");
         return -E_NOT_SUPPORT;
     }
 
-    const std::map<int, FieldName> &primaryKeys = table.GetPrimaryKey();
-    const std::vector<FieldInfo> &fieldInfos = table.GetFieldInfos();
-    for (const auto &item : primaryKeys) {
+    const std::map<int, FieldName>& primaryKeys = table.GetPrimaryKey();
+    const std::vector<FieldInfo>& fieldInfos = table.GetFieldInfos();
+    for (const auto& item : primaryKeys) {
         if (IsViolationOfConstraints(item.second, fieldInfos)) {
             return -E_NOT_SUPPORT;
         }
@@ -781,9 +772,9 @@ int CloudStorageUtils::ConstraintsCheckForCloud(const TableInfo &table, const st
     return E_OK;
 }
 
-bool CloudStorageUtils::CheckAssetStatus(const Assets &assets)
+bool CloudStorageUtils::CheckAssetStatus(const Assets& assets)
 {
-    for (const Asset &asset: assets) {
+    for (const Asset& asset : assets) {
         if (AssetOperationUtils::EraseBitMask(asset.status) > static_cast<uint32_t>(AssetStatus::UPDATE)) {
             LOGE("assets contain invalid status:[%u]", asset.status);
             return false;
@@ -792,18 +783,18 @@ bool CloudStorageUtils::CheckAssetStatus(const Assets &assets)
     return true;
 }
 
-std::string CloudStorageUtils::GetTableRefUpdateSql(const TableInfo &table, OpType opType)
+std::string CloudStorageUtils::GetTableRefUpdateSql(const TableInfo& table, OpType opType)
 {
     std::string sql;
     std::string rowid = std::string(DBConstant::SQLITE_INNER_ROWID);
-    for (const auto &reference : table.GetTableReference()) {
+    for (const auto& reference : table.GetTableReference()) {
         if (reference.columns.empty()) {
             return "";
         }
         std::string sourceLogName = DBCommon::GetLogTableName(reference.sourceTableName);
         sql += " UPDATE " + sourceLogName + " SET timestamp=get_raw_sys_time(), flag=flag|0x02 WHERE ";
         int index = 0;
-        for (const auto &itCol : reference.columns) {
+        for (const auto& itCol : reference.columns) {
             if (opType != OpType::UPDATE) {
                 continue;
             }
@@ -816,10 +807,10 @@ std::string CloudStorageUtils::GetTableRefUpdateSql(const TableInfo &table, OpTy
             sql += " AND ";
         }
         sql += " (flag&0x08=0x00) AND data_key IN (SELECT " + sourceLogName + ".data_key FROM " + sourceLogName +
-            " LEFT JOIN " + reference.sourceTableName + " ON " + sourceLogName + ".data_key = " +
-            reference.sourceTableName + "." + rowid + " WHERE ";
+               " LEFT JOIN " + reference.sourceTableName + " ON " + sourceLogName +
+               ".data_key = " + reference.sourceTableName + "." + rowid + " WHERE ";
         index = 0;
-        for (const auto &itCol : reference.columns) {
+        for (const auto& itCol : reference.columns) {
             if (index++ != 0) {
                 sql += " OR ";
             }
@@ -836,15 +827,15 @@ std::string CloudStorageUtils::GetTableRefUpdateSql(const TableInfo &table, OpTy
     return sql;
 }
 
-std::string CloudStorageUtils::GetLeftJoinLogSql(const std::string &tableName, bool logAsTableA)
+std::string CloudStorageUtils::GetLeftJoinLogSql(const std::string& tableName, bool logAsTableA)
 {
     std::string sql;
     if (logAsTableA) {
         sql += " FROM '" + DBCommon::GetLogTableName(tableName) + "' AS a LEFT JOIN '" + tableName + "' AS b " +
-            " ON (a.data_key = b." + std::string(DBConstant::SQLITE_INNER_ROWID) + ")";
+               " ON (a.data_key = b." + std::string(DBConstant::SQLITE_INNER_ROWID) + ")";
     } else {
         sql += " FROM '" + DBCommon::GetLogTableName(tableName) + "' AS b LEFT JOIN '" + tableName + "' AS a " +
-            " ON (b.data_key = a." + std::string(DBConstant::SQLITE_INNER_ROWID) + ")";
+               " ON (b.data_key = a." + std::string(DBConstant::SQLITE_INNER_ROWID) + ")";
     }
     return sql;
 }
@@ -859,7 +850,7 @@ std::string CloudStorageUtils::GetDeleteLockChangedSql()
     return " status = CASE WHEN status == 2 or status == 3 THEN 1 ELSE status END";
 }
 
-bool CloudStorageUtils::ChkFillCloudAssetParam(const CloudSyncBatch &data, int errCode)
+bool CloudStorageUtils::ChkFillCloudAssetParam(const CloudSyncBatch& data, int errCode)
 {
     if (data.assets.empty()) {
         errCode = E_OK;
@@ -875,17 +866,17 @@ bool CloudStorageUtils::ChkFillCloudAssetParam(const CloudSyncBatch &data, int e
         data.assets.size() != data.hashKey.size() || data.assets.size() != data.extend.size()) {
         errCode = -E_INVALID_ARGS;
         LOGE("the num of param is invalid when fill cloud Asset. assetsN:%u, rowidN:%u, timeN:%u, "
-             "hashKeyN:%u, extendN:%u", data.assets.size(), data.rowid.size(), data.timestamp.size(),
-             data.hashKey.size(), data.extend.size());
+             "hashKeyN:%u, extendN:%u",
+            data.assets.size(), data.rowid.size(), data.timestamp.size(), data.hashKey.size(), data.extend.size());
         return true;
     }
     return false;
 }
 
-void CloudStorageUtils::GetToBeRemoveAssets(const VBucket &vBucket,
-    const AssetOperationUtils::RecordAssetOpType &assetOpType, std::vector<Asset> &removeAssets)
+void CloudStorageUtils::GetToBeRemoveAssets(
+    const VBucket& vBucket, const AssetOperationUtils::RecordAssetOpType& assetOpType, std::vector<Asset>& removeAssets)
 {
-    for (const auto &col: assetOpType) {
+    for (const auto& col : assetOpType) {
         Type itItem;
         bool isExisted = GetTypeCaseInsensitive(col.first, vBucket, itItem);
         if (!isExisted) {
@@ -905,7 +896,7 @@ void CloudStorageUtils::GetToBeRemoveAssets(const VBucket &vBucket,
         }
         Assets assets;
         GetValueFromType(itItem, assets);
-        for (const auto &asset: assets) {
+        for (const auto& asset : assets) {
             auto itOp = col.second.find(asset.name);
             if (itOp == col.second.end() || itOp->second == AssetOperationUtils::AssetOpType::HANDLE) {
                 continue;
@@ -915,22 +906,22 @@ void CloudStorageUtils::GetToBeRemoveAssets(const VBucket &vBucket,
     }
 }
 
-int CloudStorageUtils::FillAssetForUploadFailed(Asset &asset, Asset &dbAsset,
-    AssetOperationUtils::AssetOpType assetOpType)
+int CloudStorageUtils::FillAssetForUploadFailed(
+    Asset& asset, Asset& dbAsset, AssetOperationUtils::AssetOpType assetOpType)
 {
     dbAsset.assetId = asset.assetId;
     dbAsset.status &= ~AssetStatus::UPLOADING;
     return E_OK;
 }
 
-void CloudStorageUtils::FillAssetsForUploadFailed(Assets &assets, Assets &dbAssets,
-    const std::map<std::string, AssetOperationUtils::AssetOpType> &assetOpTypeMap)
+void CloudStorageUtils::FillAssetsForUploadFailed(
+    Assets& assets, Assets& dbAssets, const std::map<std::string, AssetOperationUtils::AssetOpType>& assetOpTypeMap)
 {
     MergeAssetWithFillFunc(assets, dbAssets, assetOpTypeMap, FillAssetForUploadFailed);
 }
 
-int CloudStorageUtils::FillAssetAfterDownloadFail(Asset &asset, Asset &dbAsset,
-    AssetOperationUtils::AssetOpType assetOpType)
+int CloudStorageUtils::FillAssetAfterDownloadFail(
+    Asset& asset, Asset& dbAsset, AssetOperationUtils::AssetOpType assetOpType)
 {
     AssetStatus status = static_cast<AssetStatus>(asset.status);
     if (assetOpType == AssetOperationUtils::AssetOpType::NOT_HANDLE) {
@@ -955,15 +946,15 @@ int CloudStorageUtils::FillAssetAfterDownloadFail(Asset &asset, Asset &dbAsset,
     return E_OK;
 }
 
-void CloudStorageUtils::FillAssetsAfterDownloadFail(Assets &assets, Assets &dbAssets,
-    const std::map<std::string, AssetOperationUtils::AssetOpType> &assetOpTypeMap)
+void CloudStorageUtils::FillAssetsAfterDownloadFail(
+    Assets& assets, Assets& dbAssets, const std::map<std::string, AssetOperationUtils::AssetOpType>& assetOpTypeMap)
 {
     MergeAssetWithFillFunc(assets, dbAssets, assetOpTypeMap, FillAssetAfterDownloadFail);
 }
 
-void CloudStorageUtils::MergeAssetWithFillFunc(Assets &assets, Assets &dbAssets, const std::map<std::string,
-    AssetOperationUtils::AssetOpType> &assetOpTypeMap,
-    std::function<int(Asset &, Asset &, AssetOperationUtils::AssetOpType)> fillAsset)
+void CloudStorageUtils::MergeAssetWithFillFunc(Assets& assets, Assets& dbAssets,
+    const std::map<std::string, AssetOperationUtils::AssetOpType>& assetOpTypeMap,
+    std::function<int(Asset&, Asset&, AssetOperationUtils::AssetOpType)> fillAsset)
 {
     std::map<std::string, size_t> indexMap = GenAssetsIndexMap(assets);
     for (auto dbAsset = dbAssets.begin(); dbAsset != dbAssets.end();) {
@@ -985,8 +976,8 @@ void CloudStorageUtils::MergeAssetWithFillFunc(Assets &assets, Assets &dbAssets,
     }
 }
 
-std::pair<int, std::vector<uint8_t>> CloudStorageUtils::GetHashValueWithPrimaryKeyMap(const VBucket &vBucket,
-    const TableSchema &tableSchema, const TableInfo &localTable, const std::map<std::string, Field> &pkMap,
+std::pair<int, std::vector<uint8_t>> CloudStorageUtils::GetHashValueWithPrimaryKeyMap(const VBucket& vBucket,
+    const TableSchema& tableSchema, const TableInfo& localTable, const std::map<std::string, Field>& pkMap,
     bool allowEmpty)
 {
     int errCode = E_OK;
@@ -1002,11 +993,11 @@ std::pair<int, std::vector<uint8_t>> CloudStorageUtils::GetHashValueWithPrimaryK
             return { -E_INTERNAL_ERROR, {} };
         }
         CollateType collateType = fieldInfos.at(pkMap.begin()->first).GetCollateType();
-        errCode = CloudStorageUtils::CalculateHashKeyForOneField(
-            pkVec.at(0), vBucket, allowEmpty, collateType, hashValue);
+        errCode =
+            CloudStorageUtils::CalculateHashKeyForOneField(pkVec.at(0), vBucket, allowEmpty, collateType, hashValue);
     } else {
         std::vector<uint8_t> tempRes;
-        for (const auto &item: pkMap) {
+        for (const auto& item : pkMap) {
             FieldInfoMap fieldInfos = localTable.GetFields();
             if (fieldInfos.find(item.first) == fieldInfos.end()) {
                 LOGE("localSchema doesn't contain primary key in multi pks.");
@@ -1014,8 +1005,8 @@ std::pair<int, std::vector<uint8_t>> CloudStorageUtils::GetHashValueWithPrimaryK
             }
             std::vector<uint8_t> temp;
             CollateType collateType = fieldInfos.at(item.first).GetCollateType();
-            errCode = CloudStorageUtils::CalculateHashKeyForOneField(
-                item.second, vBucket, allowEmpty, collateType, temp);
+            errCode =
+                CloudStorageUtils::CalculateHashKeyForOneField(item.second, vBucket, allowEmpty, collateType, temp);
             if (errCode != E_OK) {
                 LOGE("calc hash fail when there is more than one primary key. errCode = %d", errCode);
                 return { errCode, {} };
@@ -1027,16 +1018,14 @@ std::pair<int, std::vector<uint8_t>> CloudStorageUtils::GetHashValueWithPrimaryK
     return { errCode, hashValue };
 }
 
-bool CloudStorageUtils::CheckCloudSchemaFields(const TableSchema &tableSchema, const TableSchema &oldSchema)
+bool CloudStorageUtils::CheckCloudSchemaFields(const TableSchema& tableSchema, const TableSchema& oldSchema)
 {
     if (tableSchema.name != oldSchema.name) {
         return true;
     }
-    for (const auto &oldField : oldSchema.fields) {
+    for (const auto& oldField : oldSchema.fields) {
         auto it = std::find_if(tableSchema.fields.begin(), tableSchema.fields.end(),
-            [&oldField](const std::vector<Field>::value_type &field) {
-                return oldField == field;
-            });
+            [&oldField](const std::vector<Field>::value_type& field) { return oldField == field; });
         if (it == tableSchema.fields.end()) {
             return false;
         }
@@ -1044,7 +1033,7 @@ bool CloudStorageUtils::CheckCloudSchemaFields(const TableSchema &tableSchema, c
     return true;
 }
 
-void CloudStorageUtils::TransferFieldToLower(VBucket &vBucket)
+void CloudStorageUtils::TransferFieldToLower(VBucket& vBucket)
 {
     for (auto it = vBucket.begin(); it != vBucket.end();) {
         std::string lowerField(it->first.length(), ' ');
@@ -1058,7 +1047,7 @@ void CloudStorageUtils::TransferFieldToLower(VBucket &vBucket)
     }
 }
 
-bool CloudStorageUtils::GetTypeCaseInsensitive(const std::string &fieldName, const VBucket &vBucket, Type &data)
+bool CloudStorageUtils::GetTypeCaseInsensitive(const std::string& fieldName, const VBucket& vBucket, Type& data)
 {
     auto tmpFieldName = fieldName;
     auto tmpVBucket = vBucket;
@@ -1072,20 +1061,20 @@ bool CloudStorageUtils::GetTypeCaseInsensitive(const std::string &fieldName, con
     return true;
 }
 
-int CloudStorageUtils::BindUpdateLogStmtFromVBucket(const VBucket &vBucket, const TableSchema &tableSchema,
-    const std::vector<std::string> &colNames, sqlite3_stmt *updateLogStmt)
+int CloudStorageUtils::BindUpdateLogStmtFromVBucket(const VBucket& vBucket, const TableSchema& tableSchema,
+    const std::vector<std::string>& colNames, sqlite3_stmt* updateLogStmt)
 {
     int index = 0;
     int errCode = E_OK;
-    for (const auto &colName : colNames) {
+    for (const auto& colName : colNames) {
         index++;
         if (colName == CloudDbConstant::GID_FIELD) {
             if (vBucket.find(colName) == vBucket.end()) {
                 LOGE("cloud data doesn't contain gid field when bind update log stmt.");
                 return -E_CLOUD_ERROR;
             }
-            errCode = SQLiteUtils::BindTextToStatement(updateLogStmt, index,
-                std::get<std::string>(vBucket.at(colName)));
+            errCode =
+                SQLiteUtils::BindTextToStatement(updateLogStmt, index, std::get<std::string>(vBucket.at(colName)));
         } else if (colName == CloudDbConstant::MODIFY_FIELD) {
             if (vBucket.find(colName) == vBucket.end()) {
                 LOGE("cloud data doesn't contain modify field when bind update log stmt.");
@@ -1097,15 +1086,15 @@ int CloudStorageUtils::BindUpdateLogStmtFromVBucket(const VBucket &vBucket, cons
                 LOGW("cloud data doesn't contain version field when bind update log stmt.");
                 errCode = SQLiteUtils::BindTextToStatement(updateLogStmt, index, std::string(""));
             } else {
-                errCode = SQLiteUtils::BindTextToStatement(updateLogStmt, index,
-                    std::get<std::string>(vBucket.at(colName)));
+                errCode =
+                    SQLiteUtils::BindTextToStatement(updateLogStmt, index, std::get<std::string>(vBucket.at(colName)));
             }
         } else if (colName == CloudDbConstant::SHARING_RESOURCE_FIELD) {
             if (vBucket.find(colName) == vBucket.end()) {
                 errCode = SQLiteUtils::BindTextToStatement(updateLogStmt, index, std::string(""));
             } else {
-                errCode = SQLiteUtils::BindTextToStatement(updateLogStmt, index,
-                    std::get<std::string>(vBucket.at(colName)));
+                errCode =
+                    SQLiteUtils::BindTextToStatement(updateLogStmt, index, std::get<std::string>(vBucket.at(colName)));
             }
         } else {
             LOGE("invalid col name when bind value to update log statement.");
@@ -1119,8 +1108,8 @@ int CloudStorageUtils::BindUpdateLogStmtFromVBucket(const VBucket &vBucket, cons
     return E_OK;
 }
 
-std::string CloudStorageUtils::GetUpdateRecordFlagSql(const std::string &tableName, bool recordConflict,
-    const LogInfo &logInfo, const VBucket &uploadExtend, const CloudWaterType &type)
+std::string CloudStorageUtils::GetUpdateRecordFlagSql(const std::string& tableName, bool recordConflict,
+    const LogInfo& logInfo, const VBucket& uploadExtend, const CloudWaterType& type)
 {
     std::string compensatedBit = std::to_string(static_cast<uint32_t>(LogInfoFlag::FLAG_WAIT_COMPENSATED_SYNC));
     std::string consistentBit = std::to_string(static_cast<uint32_t>(LogInfoFlag::FLAG_DEVICE_CLOUD_CONSISTENCY));
@@ -1155,8 +1144,8 @@ std::string CloudStorageUtils::GetUpdateRecordFlagSql(const std::string &tableNa
     return sql;
 }
 
-int CloudStorageUtils::BindStepConsistentFlagStmt(sqlite3_stmt *stmt, const VBucket &data,
-    const std::set<std::string> &gidFilters)
+int CloudStorageUtils::BindStepConsistentFlagStmt(
+    sqlite3_stmt* stmt, const VBucket& data, const std::set<std::string>& gidFilters)
 {
     std::string gidStr;
     int errCode = CloudStorageUtils::GetValueFromVBucket(CloudDbConstant::GID_FIELD, data, gidStr);
@@ -1197,7 +1186,7 @@ int CloudStorageUtils::BindStepConsistentFlagStmt(sqlite3_stmt *stmt, const VBuc
     return errCode;
 }
 
-bool CloudStorageUtils::IsCloudGidMismatch(const std::string &downloadGid, const std::string &curGid)
+bool CloudStorageUtils::IsCloudGidMismatch(const std::string& downloadGid, const std::string& curGid)
 {
     return !downloadGid.empty() && !curGid.empty() && downloadGid != curGid;
 }
@@ -1213,11 +1202,11 @@ bool CloudStorageUtils::IsGetCloudDataContinue(uint32_t curNum, uint32_t curSize
     return false;
 }
 
-int CloudStorageUtils::IdentifyCloudType(const CloudUploadRecorder &recorder, CloudSyncData &cloudSyncData,
-    VBucket &data, VBucket &log, VBucket &flags)
+int CloudStorageUtils::IdentifyCloudType(
+    const CloudUploadRecorder& recorder, CloudSyncData& cloudSyncData, VBucket& data, VBucket& log, VBucket& flags)
 {
-    Bytes *hashKey = std::get_if<Bytes>(&flags[CloudDbConstant::HASH_KEY]);
-    int64_t *timeStamp = std::get_if<int64_t>(&flags[CloudDbConstant::TIMESTAMP]);
+    Bytes* hashKey = std::get_if<Bytes>(&flags[CloudDbConstant::HASH_KEY]);
+    int64_t* timeStamp = std::get_if<int64_t>(&flags[CloudDbConstant::TIMESTAMP]);
     if (timeStamp == nullptr || hashKey == nullptr) {
         return -E_INVALID_DATA;
     }
@@ -1228,13 +1217,13 @@ int CloudStorageUtils::IdentifyCloudType(const CloudUploadRecorder &recorder, Cl
     return IdentifyCloudTypeInner(cloudSyncData, data, log, flags);
 }
 
-int CloudStorageUtils::IdentifyCloudTypeInner(CloudSyncData &cloudSyncData, VBucket &data, VBucket &log, VBucket &flags)
+int CloudStorageUtils::IdentifyCloudTypeInner(CloudSyncData& cloudSyncData, VBucket& data, VBucket& log, VBucket& flags)
 {
-    int64_t *rowid = std::get_if<int64_t>(&flags[CloudDbConstant::ROWID]);
-    int64_t *flag = std::get_if<int64_t>(&flags[CloudDbConstant::FLAG]);
-    int64_t *timeStamp = std::get_if<int64_t>(&flags[CloudDbConstant::TIMESTAMP]);
-    Bytes *hashKey = std::get_if<Bytes>(&flags[CloudDbConstant::HASH_KEY]);
-    int64_t *status = std::get_if<int64_t>(&flags[CloudDbConstant::STATUS]);
+    int64_t* rowid = std::get_if<int64_t>(&flags[CloudDbConstant::ROWID]);
+    int64_t* flag = std::get_if<int64_t>(&flags[CloudDbConstant::FLAG]);
+    int64_t* timeStamp = std::get_if<int64_t>(&flags[CloudDbConstant::TIMESTAMP]);
+    Bytes* hashKey = std::get_if<Bytes>(&flags[CloudDbConstant::HASH_KEY]);
+    int64_t* status = std::get_if<int64_t>(&flags[CloudDbConstant::STATUS]);
     if (rowid == nullptr || flag == nullptr || timeStamp == nullptr || hashKey == nullptr) {
         return -E_INVALID_DATA;
     }
@@ -1264,7 +1253,7 @@ int CloudStorageUtils::IdentifyCloudTypeInner(CloudSyncData &cloudSyncData, VBuc
             cloudSyncData.ignoredCount++;
             return -E_IGNORE_DATA;
         }
-        CloudSyncBatch &opData = isInsert ? cloudSyncData.insData : cloudSyncData.updData;
+        CloudSyncBatch& opData = isInsert ? cloudSyncData.insData : cloudSyncData.updData;
         opData.record.push_back(data);
         opData.rowid.push_back(*rowid);
         VBucket asset;
@@ -1280,10 +1269,10 @@ int CloudStorageUtils::IdentifyCloudTypeInner(CloudSyncData &cloudSyncData, VBuc
     return E_OK;
 }
 
-bool CloudStorageUtils::IsAbnormalData(const VBucket &data)
+bool CloudStorageUtils::IsAbnormalData(const VBucket& data)
 {
-    for (const auto &item : data) {
-        const Asset *asset = std::get_if<TYPE_INDEX<Asset>>(&item.second);
+    for (const auto& item : data) {
+        const Asset* asset = std::get_if<TYPE_INDEX<Asset>>(&item.second);
         if (asset != nullptr) {
             if (asset->status == static_cast<uint32_t>(AssetStatus::ABNORMAL) ||
                 (asset->status & static_cast<uint32_t>(AssetStatus::DOWNLOAD_WITH_NULL)) != 0) {
@@ -1291,11 +1280,11 @@ bool CloudStorageUtils::IsAbnormalData(const VBucket &data)
             }
             continue;
         }
-        const Assets *assets = std::get_if<TYPE_INDEX<Assets>>(&item.second);
+        const Assets* assets = std::get_if<TYPE_INDEX<Assets>>(&item.second);
         if (assets == nullptr) {
             continue;
         }
-        for (const auto &oneAsset : *assets) {
+        for (const auto& oneAsset : *assets) {
             if (oneAsset.status == static_cast<uint32_t>(AssetStatus::ABNORMAL) ||
                 (oneAsset.status & static_cast<uint32_t>(AssetStatus::DOWNLOAD_WITH_NULL)) != 0) {
                 return true;
@@ -1305,10 +1294,10 @@ bool CloudStorageUtils::IsAbnormalData(const VBucket &data)
     return false;
 }
 
-std::pair<int, DataItem> CloudStorageUtils::GetDataItemFromCloudData(VBucket &data)
+std::pair<int, DataItem> CloudStorageUtils::GetDataItemFromCloudData(VBucket& data)
 {
     std::pair<int, DataItem> res;
-    auto &[errCode, dataItem] = res;
+    auto& [errCode, dataItem] = res;
     GetBytesFromCloudData(CloudDbConstant::CLOUD_KV_FIELD_KEY, data, dataItem.key);
     GetBytesFromCloudData(CloudDbConstant::CLOUD_KV_FIELD_VALUE, data, dataItem.value);
     GetStringFromCloudData(CloudDbConstant::GID_FIELD, data, dataItem.gid);
@@ -1329,17 +1318,17 @@ std::pair<int, DataItem> CloudStorageUtils::GetDataItemFromCloudData(VBucket &da
     return res;
 }
 
-std::pair<int, DataItem> CloudStorageUtils::GetDataItemFromCloudVersionData(VBucket &data)
+std::pair<int, DataItem> CloudStorageUtils::GetDataItemFromCloudVersionData(VBucket& data)
 {
     std::pair<int, DataItem> res;
-    auto &[errCode, dataItem] = res;
+    auto& [errCode, dataItem] = res;
     GetBytesFromCloudData(CloudDbConstant::CLOUD_KV_FIELD_KEY, data, dataItem.key);
     GetBytesFromCloudData(CloudDbConstant::CLOUD_KV_FIELD_VALUE, data, dataItem.value);
     errCode = GetStringFromCloudData(CloudDbConstant::CLOUD_KV_FIELD_DEVICE, data, dataItem.dev);
     return res;
 }
 
-int CloudStorageUtils::GetBytesFromCloudData(const std::string &field, VBucket &data, Bytes &bytes)
+int CloudStorageUtils::GetBytesFromCloudData(const std::string& field, VBucket& data, Bytes& bytes)
 {
     std::string blobStr;
     int errCode = GetValueFromVBucket(field, data, blobStr);
@@ -1351,7 +1340,7 @@ int CloudStorageUtils::GetBytesFromCloudData(const std::string &field, VBucket &
     return errCode;
 }
 
-int CloudStorageUtils::GetStringFromCloudData(const std::string &field, VBucket &data, std::string &str)
+int CloudStorageUtils::GetStringFromCloudData(const std::string& field, VBucket& data, std::string& str)
 {
     int errCode = GetValueFromVBucket(field, data, str);
     if (errCode != E_OK && errCode != -E_NOT_FOUND) {
@@ -1361,7 +1350,7 @@ int CloudStorageUtils::GetStringFromCloudData(const std::string &field, VBucket 
     return errCode;
 }
 
-int CloudStorageUtils::GetUInt64FromCloudData(const std::string &field, VBucket &data, uint64_t &number)
+int CloudStorageUtils::GetUInt64FromCloudData(const std::string& field, VBucket& data, uint64_t& number)
 {
     int64_t intNum;
     int errCode = GetValueFromVBucket(field, data, intNum);
@@ -1373,8 +1362,8 @@ int CloudStorageUtils::GetUInt64FromCloudData(const std::string &field, VBucket 
     return errCode;
 }
 
-void CloudStorageUtils::AddUpdateColForShare(const TableSchema &tableSchema, std::string &updateLogSql,
-    std::vector<std::string> &updateColName)
+void CloudStorageUtils::AddUpdateColForShare(
+    const TableSchema& tableSchema, std::string& updateLogSql, std::vector<std::string>& updateColName)
 {
     updateLogSql += ", version = ?";
     updateColName.push_back(CloudDbConstant::VERSION_FIELD);
@@ -1385,13 +1374,13 @@ void CloudStorageUtils::AddUpdateColForShare(const TableSchema &tableSchema, std
 bool CloudStorageUtils::IsDataLocked(uint32_t status)
 {
     return status == static_cast<uint32_t>(LockStatus::LOCK) ||
-        status == static_cast<uint32_t>(LockStatus::LOCK_CHANGE);
+           status == static_cast<uint32_t>(LockStatus::LOCK_CHANGE);
 }
 
-std::pair<int, DataItem> CloudStorageUtils::GetSystemRecordFromCloudData(VBucket &data)
+std::pair<int, DataItem> CloudStorageUtils::GetSystemRecordFromCloudData(VBucket& data)
 {
     auto res = CloudStorageUtils::GetDataItemFromCloudData(data); // only record first one
-    auto &[errCode, dataItem] = res;
+    auto& [errCode, dataItem] = res;
     if (errCode != E_OK) {
         LOGE("[SqliteCloudKvExecutorUtils] Get data item failed %d", errCode);
         return res;
@@ -1401,7 +1390,7 @@ std::pair<int, DataItem> CloudStorageUtils::GetSystemRecordFromCloudData(VBucket
     return res;
 }
 
-bool CloudStorageUtils::IsSystemRecord(const Key &key)
+bool CloudStorageUtils::IsSystemRecord(const Key& key)
 {
     std::string prefixKey = CloudDbConstant::CLOUD_VERSION_RECORD_PREFIX_KEY;
     if (key.size() < prefixKey.size()) {
@@ -1411,38 +1400,38 @@ bool CloudStorageUtils::IsSystemRecord(const Key &key)
     return keyStr.find(prefixKey) == 0;
 }
 
-std::string CloudStorageUtils::GetSelectIncCursorSql(const std::string &tableName)
+std::string CloudStorageUtils::GetSelectIncCursorSql(const std::string& tableName)
 {
     return "(SELECT value FROM " + DBCommon::GetMetaTableName() + " WHERE key=x'" +
-        DBCommon::TransferStringToHex(DBCommon::GetCursorKey(tableName)) + "')";
+           DBCommon::TransferStringToHex(DBCommon::GetCursorKey(tableName)) + "')";
 }
 
-std::string CloudStorageUtils::GetCursorIncSql(const std::string &tableName)
+std::string CloudStorageUtils::GetCursorIncSql(const std::string& tableName)
 {
     return "UPDATE " + DBCommon::GetMetaTableName() + " SET value=value+1 WHERE key=x'" +
-        DBCommon::TransferStringToHex(DBCommon::GetCursorKey(tableName)) + "';";
+           DBCommon::TransferStringToHex(DBCommon::GetCursorKey(tableName)) + "';";
 }
 
-std::string CloudStorageUtils::GetCursorUpgradeSql(const std::string &tableName)
+std::string CloudStorageUtils::GetCursorUpgradeSql(const std::string& tableName)
 {
     return "INSERT OR REPLACE INTO " + DBCommon::GetMetaTableName() + "(key,value) VALUES (x'" +
-        DBCommon::TransferStringToHex(DBCommon::GetCursorKey(tableName)) + "', (SELECT CASE WHEN MAX(cursor) IS" +
-        " NULL THEN 0 ELSE MAX(cursor) END FROM " + DBCommon::GetLogTableName(tableName) + "));";
+           DBCommon::TransferStringToHex(DBCommon::GetCursorKey(tableName)) + "', (SELECT CASE WHEN MAX(cursor) IS" +
+           " NULL THEN 0 ELSE MAX(cursor) END FROM " + DBCommon::GetLogTableName(tableName) + "));";
 }
 
-int CloudStorageUtils::GetSyncQueryByPk(const std::string &tableName, const std::vector<VBucket> &data, bool isKv,
-    QuerySyncObject &querySyncObject)
+int CloudStorageUtils::GetSyncQueryByPk(
+    const std::string& tableName, const std::vector<VBucket>& data, bool isKv, QuerySyncObject& querySyncObject)
 {
     std::map<std::string, size_t> dataIndex;
     std::map<std::string, std::vector<Type>> syncPk;
     int ignoreCount = 0;
-    for (const auto &oneRow : data) {
+    for (const auto& oneRow : data) {
         if (oneRow.size() >= 2u) { // mean this data has more than 2 pk
-            LOGW("compensated sync does not support composite PK, oneRow size: %zu, tableName: %s",
-                oneRow.size(), DBCommon::StringMiddleMasking(tableName).c_str());
+            LOGW("compensated sync does not support composite PK, oneRow size: %zu, tableName: %s", oneRow.size(),
+                DBCommon::StringMiddleMasking(tableName).c_str());
             return -E_NOT_SUPPORT;
         }
-        for (const auto &[col, value] : oneRow) {
+        for (const auto& [col, value] : oneRow) {
             bool isFind = dataIndex.find(col) != dataIndex.end();
             if (!isFind && value.index() == TYPE_INDEX<Nil>) {
                 ignoreCount++;
@@ -1465,7 +1454,7 @@ int CloudStorageUtils::GetSyncQueryByPk(const std::string &tableName, const std:
     if (isKv) {
         QueryUtils::FillQueryInKeys(syncPk, dataIndex, query);
     } else {
-        for (const auto &[col, pkList] : syncPk) {
+        for (const auto& [col, pkList] : syncPk) {
             QueryUtils::FillQueryIn(col, pkList, dataIndex[col], query);
         }
     }
@@ -1476,4 +1465,4 @@ int CloudStorageUtils::GetSyncQueryByPk(const std::string &tableName, const std:
     querySyncObject = objectList[0];
     return E_OK;
 }
-}
+} // namespace DistributedDB

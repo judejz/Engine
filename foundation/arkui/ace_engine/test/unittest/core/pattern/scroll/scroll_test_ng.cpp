@@ -49,7 +49,7 @@ void ScrollTestNg::TearDown()
     paintProperty_ = nullptr;
     accessibilityProperty_ = nullptr;
     scrollBar_ = nullptr;
-    ClearOldNodes();  // Each testcase will create new list at begin
+    ClearOldNodes(); // Each testcase will create new list at begin
     AceApplicationInfo::GetInstance().isRightToLeft_ = false;
 }
 
@@ -1868,7 +1868,7 @@ HWTEST_F(ScrollTestNg, InitialOffset001, TestSize.Level1)
     model.SetAxis(Axis::HORIZONTAL);
     CreateContent(TOTAL_ITEM_NUMBER);
     CreateDone(frameNode_);
-    EXPECT_EQ(pattern_->currentOffset_, - ITEM_WIDTH);
+    EXPECT_EQ(pattern_->currentOffset_, -ITEM_WIDTH);
 
     /**
      * @tc.steps: step4. Create scroll , set initialOffset 10%.
@@ -1880,7 +1880,7 @@ HWTEST_F(ScrollTestNg, InitialOffset001, TestSize.Level1)
     model.SetInitialOffset(OffsetT(CalcDimension(0.f), CalcDimension(offset)));
     CreateContent(TOTAL_ITEM_NUMBER);
     CreateDone(frameNode_);
-    EXPECT_EQ(pattern_->currentOffset_, - SCROLL_HEIGHT * 0.1f);
+    EXPECT_EQ(pattern_->currentOffset_, -SCROLL_HEIGHT * 0.1f);
 
     /**
      * @tc.steps: step5. Create scroll , set axis HORIZONTAL and set initialOffset 10%.
@@ -1892,7 +1892,7 @@ HWTEST_F(ScrollTestNg, InitialOffset001, TestSize.Level1)
     model.SetAxis(Axis::HORIZONTAL);
     CreateContent(TOTAL_ITEM_NUMBER);
     CreateDone(frameNode_);
-    EXPECT_EQ(pattern_->currentOffset_, - SCROLL_WIDTH * 0.1f);
+    EXPECT_EQ(pattern_->currentOffset_, -SCROLL_WIDTH * 0.1f);
 }
 
 /**
@@ -1910,7 +1910,7 @@ HWTEST_F(ScrollTestNg, InitialOffset002, TestSize.Level1)
     model.SetInitialOffset(OffsetT(CalcDimension(0.f), CalcDimension(2 * ITEM_HEIGHT)));
     CreateContent(TOTAL_ITEM_NUMBER);
     CreateDone(frameNode_);
-    EXPECT_EQ(pattern_->currentOffset_, - 2 * ITEM_HEIGHT);
+    EXPECT_EQ(pattern_->currentOffset_, -2 * ITEM_HEIGHT);
 
     /**
      * @tc.steps: step2. Create scroll and set initialOffset 3*ITEM_HEIGHT.
@@ -1921,7 +1921,7 @@ HWTEST_F(ScrollTestNg, InitialOffset002, TestSize.Level1)
     model.SetInitialOffset(OffsetT(CalcDimension(0.f), CalcDimension(3 * ITEM_HEIGHT)));
     CreateContent(TOTAL_ITEM_NUMBER);
     CreateDone(frameNode_);
-    EXPECT_EQ(pattern_->currentOffset_, - 2 * ITEM_HEIGHT);
+    EXPECT_EQ(pattern_->currentOffset_, -2 * ITEM_HEIGHT);
 
     /**
      * @tc.steps: step3. Create scroll and set initialOffset -ITEM_HEIGHT.
@@ -1929,7 +1929,7 @@ HWTEST_F(ScrollTestNg, InitialOffset002, TestSize.Level1)
      */
     ClearOldNodes();
     model = CreateScroll();
-    model.SetInitialOffset(OffsetT(CalcDimension(0.f), CalcDimension(- ITEM_HEIGHT)));
+    model.SetInitialOffset(OffsetT(CalcDimension(0.f), CalcDimension(-ITEM_HEIGHT)));
     CreateContent(TOTAL_ITEM_NUMBER);
     CreateDone(frameNode_);
     EXPECT_EQ(pattern_->currentOffset_, 0.f);
@@ -1944,7 +1944,7 @@ HWTEST_F(ScrollTestNg, InitialOffset002, TestSize.Level1)
     model.SetInitialOffset(OffsetT(CalcDimension(0.f), CalcDimension(offset)));
     CreateContent(TOTAL_ITEM_NUMBER);
     CreateDone(frameNode_);
-    EXPECT_EQ(pattern_->currentOffset_, - 2 * ITEM_HEIGHT);
+    EXPECT_EQ(pattern_->currentOffset_, -2 * ITEM_HEIGHT);
 }
 
 /**

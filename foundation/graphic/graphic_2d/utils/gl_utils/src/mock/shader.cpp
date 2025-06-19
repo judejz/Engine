@@ -15,42 +15,26 @@
 
 #include "shader.h"
 
-Shader::Shader(const std::string& vertexSource, const std::string& fragmentSource)
-{
-}
+Shader::Shader(const std::string& vertexSource, const std::string& fragmentSource) {}
 
-Shader::~Shader()
-{
-}
+Shader::~Shader() {}
 
 bool Shader::Available()
 {
     return false;
 }
 
-void Shader::Bind() const
-{
-}
+void Shader::Bind() const {}
 
-void Shader::Unbind() const
-{
-}
+void Shader::Unbind() const {}
 
-void Shader::SetUniform1i(const std::string& name, int32_t v)
-{
-}
+void Shader::SetUniform1i(const std::string& name, int32_t v) {}
 
-void Shader::SetUniform1f(const std::string& name, float v)
-{
-}
+void Shader::SetUniform1f(const std::string& name, float v) {}
 
-void Shader::SetUniform4f(const std::string& name, float v0, float v1, float v2, float v3)
-{
-}
+void Shader::SetUniform4f(const std::string& name, float v0, float v1, float v2, float v3) {}
 
-void Shader::SetUniformMat4f(const std::string& name, const Matrix<float>& matrix)
-{
-}
+void Shader::SetUniformMat4f(const std::string& name, const Matrix<float>& matrix) {}
 
 int32_t Shader::GetAttribLocation(const std::string& name)
 {

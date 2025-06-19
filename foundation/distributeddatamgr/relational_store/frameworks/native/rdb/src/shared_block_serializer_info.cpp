@@ -22,12 +22,11 @@ namespace OHOS {
 namespace NativeRdb {
 using namespace OHOS::Rdb;
 
-SharedBlockSerializerInfo::SharedBlockSerializerInfo(AppDataFwk::SharedBlock *sharedBlock, sqlite3_stmt *stat,
-    int numColumns, int startPos)
+SharedBlockSerializerInfo::SharedBlockSerializerInfo(
+    AppDataFwk::SharedBlock* sharedBlock, sqlite3_stmt* stat, int numColumns, int startPos)
     : sharedBlock_(sharedBlock), statement_(stat), anumColumns(numColumns), atotalRows(0), astartPos(startPos),
       raddedRows(0)
-{
-}
+{}
 
 SharedBlockSerializerInfo::~SharedBlockSerializerInfo() {}
 
@@ -86,10 +85,10 @@ int SharedBlockSerializerInfo::PutDouble(int row, int column, double value)
     return SQLITE_FULL;
 }
 
-int SharedBlockSerializerInfo::PutBlob(int row, int column, const void *blob, int len)
+int SharedBlockSerializerInfo::PutBlob(int row, int column, const void* blob, int len)
 {
     auto action = &AppDataFwk::SharedBlock::PutBlob;
-    auto *declType = sqlite3_column_decltype(statement_, column);
+    auto* declType = sqlite3_column_decltype(statement_, column);
     if (declType != nullptr) {
         std::string type(declType);
         std::transform(type.begin(), type.end(), type.begin(), [](auto ch) { return std::toupper(ch); });

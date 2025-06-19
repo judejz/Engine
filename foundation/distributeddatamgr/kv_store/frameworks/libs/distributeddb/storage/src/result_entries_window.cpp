@@ -24,11 +24,8 @@ using std::move;
 
 namespace DistributedDB {
 ResultEntriesWindow::ResultEntriesWindow()
-    : rawCursor_(nullptr),
-      windowSize_(0),
-      totalCount_(0),
-      begin_(0),
-      currentPosition_(0) {}
+    : rawCursor_(nullptr), windowSize_(0), totalCount_(0), begin_(0), currentPosition_(0)
+{}
 
 ResultEntriesWindow::~ResultEntriesWindow()
 {
@@ -38,10 +35,9 @@ ResultEntriesWindow::~ResultEntriesWindow()
     }
 }
 
-int ResultEntriesWindow::Init(IKvDBRawCursor *rawCursor, int64_t windowSize, double scale)
+int ResultEntriesWindow::Init(IKvDBRawCursor* rawCursor, int64_t windowSize, double scale)
 {
-    if (rawCursor == nullptr ||
-        (windowSize <= 0 || windowSize > MAX_WINDOW_SIZE) ||
+    if (rawCursor == nullptr || (windowSize <= 0 || windowSize > MAX_WINDOW_SIZE) ||
         (scale <= std::numeric_limits<double>::epsilon() || scale > 1)) {
         return -E_INVALID_ARGS;
     }
@@ -105,7 +101,7 @@ bool ResultEntriesWindow::MoveToPosition(int position)
     return true;
 }
 
-int ResultEntriesWindow::GetEntry(Entry &entry) const
+int ResultEntriesWindow::GetEntry(Entry& entry) const
 {
     if (rawCursor_ == nullptr && buffer_.empty()) {
         return -E_NOT_INIT;
@@ -183,4 +179,4 @@ int ResultEntriesWindow::LoadData(int begin, int target) const
     }
     return E_OK;
 }
-}
+} // namespace DistributedDB

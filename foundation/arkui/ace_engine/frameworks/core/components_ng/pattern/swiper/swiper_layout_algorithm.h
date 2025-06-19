@@ -310,8 +310,7 @@ public:
     }
 
 private:
-    void LayoutSwiperIndicator(
-        LayoutWrapper* layoutWrapper, const RefPtr<SwiperLayoutProperty>& swiperLayoutProperty,
+    void LayoutSwiperIndicator(LayoutWrapper* layoutWrapper, const RefPtr<SwiperLayoutProperty>& swiperLayoutProperty,
         const PaddingPropertyF& padding);
     void MeasureSwiper(LayoutWrapper* layoutWrapper, const LayoutConstraintF& layoutConstraint, Axis axis);
     void MeasureTabsCustomAnimation(LayoutWrapper* layoutWrapper);
@@ -333,8 +332,7 @@ private:
     void AdjustStartInfoOnSwipeByGroup(
         int32_t startIndex, const PositionMap& itemPosition, int32_t& startIndexInVisibleWindow, float& startPos);
     bool HasCustomIndicatorOffset(const RefPtr<LayoutWrapper>& indicatorWrapper);
-    const OffsetF CalculateCustomOffset(
-        const RefPtr<LayoutWrapper>& indicatorWrapper, const OffsetF& currentOffset);
+    const OffsetF CalculateCustomOffset(const RefPtr<LayoutWrapper>& indicatorWrapper, const OffsetF& currentOffset);
     void CaptureMeasure(LayoutWrapper* layoutWrapper, LayoutConstraintF& childLayoutConstraint);
     void CaptureLayout(LayoutWrapper* layoutWrapper);
     bool IsNormalItem(const RefPtr<LayoutWrapper>& wrapper) const;

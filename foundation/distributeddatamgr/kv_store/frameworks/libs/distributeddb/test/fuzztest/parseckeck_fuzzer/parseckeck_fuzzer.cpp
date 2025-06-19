@@ -28,13 +28,13 @@ void GetSchmaKvstore(const uint8_t* data, size_t size)
 {
     static auto kvManager = KvStoreDelegateManager("APP_ID", "USER_ID");
     kvManager.SetKvStoreConfig(g_config);
-    KvStoreNbDelegate::Option option = {true, false, false};
-    std::string schemaString(reinterpret_cast<const char *>(data), size);
+    KvStoreNbDelegate::Option option = { true, false, false };
+    std::string schemaString(reinterpret_cast<const char*>(data), size);
     option.schema = schemaString;
-    KvStoreNbDelegate *kvNbDelegatePtr = nullptr;
+    KvStoreNbDelegate* kvNbDelegatePtr = nullptr;
 
     kvManager.GetKvStore("distributed_nb_get_schemakvstore", option,
-        [&kvNbDelegatePtr] (DBStatus status, KvStoreNbDelegate* kvNbDelegate) {
+        [&kvNbDelegatePtr](DBStatus status, KvStoreNbDelegate* kvNbDelegate) {
             if (status == DBStatus::OK) {
                 kvNbDelegatePtr = kvNbDelegate;
             }
@@ -46,7 +46,7 @@ void GetSchmaKvstore(const uint8_t* data, size_t size)
 
 void ParseSchemaString(const uint8_t* data, size_t size)
 {
-    std::string schemaString(reinterpret_cast<const char *>(data), size);
+    std::string schemaString(reinterpret_cast<const char*>(data), size);
     SchemaObject schemaOri;
     schemaOri.ParseFromSchemaString(schemaString);
     schemaOri.CompareAgainstSchemaString(schemaString);
@@ -65,25 +65,25 @@ void CompareSchemaString(const uint8_t* data, size_t size)
 
 void CheckFieldName(const uint8_t* data, size_t size)
 {
-    std::string schemaAttrString(reinterpret_cast<const char *>(data), size);
+    std::string schemaAttrString(reinterpret_cast<const char*>(data), size);
     SchemaUtils::CheckFieldName(schemaAttrString);
 }
 
 void ParseFieldPath(const uint8_t* data, size_t size)
 {
-    std::string schemaAttrString(reinterpret_cast<const char *>(data), size);
+    std::string schemaAttrString(reinterpret_cast<const char*>(data), size);
     FieldPath outPath;
     SchemaUtils::ParseAndCheckFieldPath(schemaAttrString, outPath);
 }
 
 void CheckSchemaAttribute(const uint8_t* data, size_t size)
 {
-    std::string schemaAttrString(reinterpret_cast<const char *>(data), size);
+    std::string schemaAttrString(reinterpret_cast<const char*>(data), size);
     SchemaAttribute outAttr;
     SchemaUtils::ParseAndCheckSchemaAttribute(schemaAttrString, outAttr);
     SchemaUtils::ParseAndCheckSchemaAttribute(schemaAttrString, outAttr);
 }
-}
+} // namespace OHOS
 
 /* Fuzzer entry point */
 extern "C" int LLVMFuzzerTestOneInput(const uint8_t* data, size_t size)
@@ -99,4 +99,3 @@ extern "C" int LLVMFuzzerTestOneInput(const uint8_t* data, size_t size)
     DistributedDBToolsTest::RemoveTestDbFiles(g_config.dataDir);
     return 0;
 }
-

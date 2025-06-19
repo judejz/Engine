@@ -47,17 +47,17 @@ private:
     bool PreTopologicalLoopDetection();
     void TopologicalSort(std::list<std::string>& renderList);
 
-    void CalcHorizontalLayoutParam(AlignDirection alignDirection, const AlignRule& alignRule,
-        const std::string& nodeName);
-    void CalcVerticalLayoutParam(AlignDirection alignDirection, const AlignRule& alignRule,
-        const std::string& nodeName);
-    void CalcLayoutParam(const std::map<AlignDirection, AlignRule> alignRules, LayoutParam& itemLayout,
-        const std::string& nodeName);
+    void CalcHorizontalLayoutParam(
+        AlignDirection alignDirection, const AlignRule& alignRule, const std::string& nodeName);
+    void CalcVerticalLayoutParam(
+        AlignDirection alignDirection, const AlignRule& alignRule, const std::string& nodeName);
+    void CalcLayoutParam(
+        const std::map<AlignDirection, AlignRule> alignRules, LayoutParam& itemLayout, const std::string& nodeName);
 
-    double CalcHorizontalOffset(AlignDirection alignDirection, const AlignRule& alignRule,
-        double containerWidth, const std::string& nodeName);
-    double CalcVerticalOffset(AlignDirection alignDirection, const AlignRule& alignRule,
-        double containerHeight, const std::string& nodeName);
+    double CalcHorizontalOffset(
+        AlignDirection alignDirection, const AlignRule& alignRule, double containerWidth, const std::string& nodeName);
+    double CalcVerticalOffset(
+        AlignDirection alignDirection, const AlignRule& alignRule, double containerHeight, const std::string& nodeName);
 
     std::list<std::string> renderList_;
     std::map<std::string, RefPtr<RenderFlexItem>> idNodeMap_;

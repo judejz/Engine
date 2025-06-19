@@ -106,10 +106,10 @@ constexpr uint32_t TONEINFO_INF = 0xFFFFFFFF;
 class ToneSegment : public Parcelable {
 public:
     uint32_t duration;
-    uint16_t waveFreq[TONEINFO_MAX_WAVES+1];
+    uint16_t waveFreq[TONEINFO_MAX_WAVES + 1];
     uint16_t loopCnt;
     uint16_t loopIndx;
-    bool Marshalling(Parcel &parcel) const override
+    bool Marshalling(Parcel& parcel) const override
     {
         parcel.WriteUint32(duration);
         parcel.WriteUint16(loopCnt);
@@ -119,7 +119,7 @@ public:
         }
         return true;
     }
-    void Unmarshalling(Parcel &parcel)
+    void Unmarshalling(Parcel& parcel)
     {
         duration = parcel.ReadUint32();
         loopCnt = parcel.ReadUint16();
@@ -132,11 +132,11 @@ public:
 
 class ToneInfo : public Parcelable {
 public:
-    ToneSegment segments[TONEINFO_MAX_SEGMENTS+1];
+    ToneSegment segments[TONEINFO_MAX_SEGMENTS + 1];
     uint32_t segmentCnt;
     uint32_t repeatCnt;
     uint32_t repeatSegment;
-    bool Marshalling(Parcel &parcel) const override
+    bool Marshalling(Parcel& parcel) const override
     {
         parcel.WriteUint32(segmentCnt);
         parcel.WriteUint32(repeatCnt);
@@ -146,7 +146,7 @@ public:
         }
         return true;
     }
-    void Unmarshalling(Parcel &parcel)
+    void Unmarshalling(Parcel& parcel)
     {
         segmentCnt = parcel.ReadUint32();
         repeatCnt = parcel.ReadUint32();
@@ -239,38 +239,31 @@ enum AudioErrors {
      * Common errors.
      */
     ERROR_INVALID_PARAM = 6800101,
-    ERROR_NO_MEMORY     = 6800102,
+    ERROR_NO_MEMORY = 6800102,
     ERROR_ILLEGAL_STATE = 6800103,
-    ERROR_UNSUPPORTED   = 6800104,
-    ERROR_TIMEOUT       = 6800105,
+    ERROR_UNSUPPORTED = 6800104,
+    ERROR_TIMEOUT = 6800105,
     /**
      * Audio specific errors.
      */
-    ERROR_STREAM_LIMIT  = 6800201,
+    ERROR_STREAM_LIMIT = 6800201,
     /**
      * Default error.
      */
-    ERROR_SYSTEM        = 6800301
+    ERROR_SYSTEM = 6800301
 };
 
 // Ringer Mode
-enum AudioRingerMode {
-    RINGER_MODE_SILENT = 0,
-    RINGER_MODE_VIBRATE = 1,
-    RINGER_MODE_NORMAL = 2
-};
+enum AudioRingerMode { RINGER_MODE_SILENT = 0, RINGER_MODE_VIBRATE = 1, RINGER_MODE_NORMAL = 2 };
 
 /**
  * Enumerates audio stream privacy type for playback capture.
  */
-enum AudioPrivacyType {
-    PRIVACY_TYPE_PUBLIC = 0,
-    PRIVACY_TYPE_PRIVATE = 1
-};
+enum AudioPrivacyType { PRIVACY_TYPE_PUBLIC = 0, PRIVACY_TYPE_PRIVATE = 1 };
 
 /**
-* Enumerates the renderer playback speed.
-*/
+ * Enumerates the renderer playback speed.
+ */
 enum AudioRendererRate {
     RENDER_RATE_NORMAL = 0,
     RENDER_RATE_DOUBLE = 1,
@@ -278,8 +271,8 @@ enum AudioRendererRate {
 };
 
 /**
-* media safe volume status
-*/
+ * media safe volume status
+ */
 enum SafeStatus : int32_t {
     SAFE_UNKNOWN = -1,
     SAFE_INACTIVE = 0,
@@ -345,23 +338,17 @@ struct AudioRendererInfo {
     AudioSampleFormat format = SAMPLE_S16LE;
     bool isOffloadAllowed = true;
 
-    bool Marshalling(Parcel &parcel) const
+    bool Marshalling(Parcel& parcel) const
     {
-        return parcel.WriteInt32(static_cast<int32_t>(contentType))
-            && parcel.WriteInt32(static_cast<int32_t>(streamUsage))
-            && parcel.WriteInt32(rendererFlags)
-            && parcel.WriteInt32(originalFlag)
-            && parcel.WriteString(sceneType)
-            && parcel.WriteBool(spatializationEnabled)
-            && parcel.WriteBool(headTrackingEnabled)
-            && parcel.WriteInt32(static_cast<int32_t>(pipeType))
-            && parcel.WriteInt32(static_cast<int32_t>(samplingRate))
-            && parcel.WriteUint8(encodingType)
-            && parcel.WriteUint64(channelLayout)
-            && parcel.WriteInt32(format)
-            && parcel.WriteBool(isOffloadAllowed);
+        return parcel.WriteInt32(static_cast<int32_t>(contentType)) &&
+               parcel.WriteInt32(static_cast<int32_t>(streamUsage)) && parcel.WriteInt32(rendererFlags) &&
+               parcel.WriteInt32(originalFlag) && parcel.WriteString(sceneType) &&
+               parcel.WriteBool(spatializationEnabled) && parcel.WriteBool(headTrackingEnabled) &&
+               parcel.WriteInt32(static_cast<int32_t>(pipeType)) &&
+               parcel.WriteInt32(static_cast<int32_t>(samplingRate)) && parcel.WriteUint8(encodingType) &&
+               parcel.WriteUint64(channelLayout) && parcel.WriteInt32(format) && parcel.WriteBool(isOffloadAllowed);
     }
-    void Unmarshalling(Parcel &parcel)
+    void Unmarshalling(Parcel& parcel)
     {
         contentType = static_cast<ContentType>(parcel.ReadInt32());
         streamUsage = static_cast<StreamUsage>(parcel.ReadInt32());
@@ -390,26 +377,23 @@ public:
     uint64_t channelLayout = 0ULL;
     std::string sceneType = "";
 
-    AudioCapturerInfo(SourceType sourceType_, int32_t capturerFlags_) : sourceType(sourceType_),
-        capturerFlags(capturerFlags_) {}
-    AudioCapturerInfo(const AudioCapturerInfo &audioCapturerInfo)
+    AudioCapturerInfo(SourceType sourceType_, int32_t capturerFlags_)
+        : sourceType(sourceType_), capturerFlags(capturerFlags_)
+    {}
+    AudioCapturerInfo(const AudioCapturerInfo& audioCapturerInfo)
     {
         *this = audioCapturerInfo;
     }
     AudioCapturerInfo() = default;
-    ~AudioCapturerInfo()= default;
-    bool Marshalling(Parcel &parcel) const
+    ~AudioCapturerInfo() = default;
+    bool Marshalling(Parcel& parcel) const
     {
-        return parcel.WriteInt32(static_cast<int32_t>(sourceType)) &&
-            parcel.WriteInt32(capturerFlags) &&
-            parcel.WriteInt32(originalFlag) &&
-            parcel.WriteInt32(static_cast<int32_t>(pipeType)) &&
-            parcel.WriteInt32(static_cast<int32_t>(samplingRate)) &&
-            parcel.WriteUint8(encodingType) &&
-            parcel.WriteUint64(channelLayout) &&
-            parcel.WriteString(sceneType);
+        return parcel.WriteInt32(static_cast<int32_t>(sourceType)) && parcel.WriteInt32(capturerFlags) &&
+               parcel.WriteInt32(originalFlag) && parcel.WriteInt32(static_cast<int32_t>(pipeType)) &&
+               parcel.WriteInt32(static_cast<int32_t>(samplingRate)) && parcel.WriteUint8(encodingType) &&
+               parcel.WriteUint64(channelLayout) && parcel.WriteString(sceneType);
     }
-    void Unmarshalling(Parcel &parcel)
+    void Unmarshalling(Parcel& parcel)
     {
         sourceType = static_cast<SourceType>(parcel.ReadInt32());
         capturerFlags = parcel.ReadInt32();
@@ -531,11 +515,7 @@ enum AudioDeviceUsage : uint32_t {
     D_ALL_DEVICES = 15,
 };
 
-enum FilterMode : uint32_t {
-    INCLUDE = 0,
-    EXCLUDE,
-    MAX_FILTER_MODE
-};
+enum FilterMode : uint32_t { INCLUDE = 0, EXCLUDE, MAX_FILTER_MODE };
 
 // 1.If the size of usages or pids is 0, FilterMode will not work.
 // 2.Filters will only works with FileterMode INCLUDE or EXCLUDE while the vector size is not zero.
@@ -544,14 +524,14 @@ enum FilterMode : uint32_t {
 // 5.Default usages are MEDIA MUSIC MOVIE GAME and BOOK.
 struct CaptureFilterOptions {
     std::vector<StreamUsage> usages;
-    FilterMode usageFilterMode {FilterMode::INCLUDE};
+    FilterMode usageFilterMode { FilterMode::INCLUDE };
     std::vector<int32_t> pids;
-    FilterMode pidFilterMode {FilterMode::INCLUDE};
+    FilterMode pidFilterMode { FilterMode::INCLUDE };
 };
 
 struct AudioPlaybackCaptureConfig {
     CaptureFilterOptions filterOptions;
-    bool silentCapture {false}; // To be deprecated since 12
+    bool silentCapture { false }; // To be deprecated since 12
 };
 
 struct AudioCapturerOptions {
@@ -572,15 +552,9 @@ struct BufferQueueState {
     uint32_t currentIndex;
 };
 
-enum AudioRenderMode {
-    RENDER_MODE_NORMAL,
-    RENDER_MODE_CALLBACK
-};
+enum AudioRenderMode { RENDER_MODE_NORMAL, RENDER_MODE_CALLBACK };
 
-enum AudioCaptureMode {
-    CAPTURE_MODE_NORMAL,
-    CAPTURE_MODE_CALLBACK
-};
+enum AudioCaptureMode { CAPTURE_MODE_NORMAL, CAPTURE_MODE_CALLBACK };
 
 struct SinkInfo {
     uint32_t sinkId; // sink id
@@ -593,13 +567,13 @@ struct SinkInput {
     AudioStreamType streamType;
 
     // add for routing stream.
-    int32_t uid; // client uid
-    int32_t pid; // client pid
-    uint32_t paStreamId; // streamId
+    int32_t uid;           // client uid
+    int32_t pid;           // client pid
+    uint32_t paStreamId;   // streamId
     uint32_t deviceSinkId; // sink id
-    std::string sinkName; // sink name
-    int32_t statusMark; // mark the router status
-    uint64_t startTime; // when this router is created
+    std::string sinkName;  // sink name
+    int32_t statusMark;    // mark the router status
+    uint64_t startTime;    // when this router is created
 };
 
 struct SourceOutput {
@@ -607,12 +581,12 @@ struct SourceOutput {
     AudioStreamType streamType;
 
     // add for routing stream.
-    int32_t uid; // client uid
-    int32_t pid; // client pid
-    uint32_t paStreamId; // streamId
+    int32_t uid;             // client uid
+    int32_t pid;             // client pid
+    uint32_t paStreamId;     // streamId
     uint32_t deviceSourceId; // sink id
-    int32_t statusMark; // mark the router status
-    uint64_t startTime; // when this router is created
+    int32_t statusMark;      // mark the router status
+    uint64_t startTime;      // when this router is created
 };
 
 typedef uint32_t AudioIOHandle;
@@ -622,10 +596,7 @@ static inline bool FLOAT_COMPARE_EQ(const float& x, const float& y)
     return (std::abs((x) - (y)) <= (std::numeric_limits<float>::epsilon()));
 }
 
-enum AudioServiceIndex {
-    HDI_SERVICE_INDEX = 0,
-    AUDIO_SERVICE_INDEX
-};
+enum AudioServiceIndex { HDI_SERVICE_INDEX = 0, AUDIO_SERVICE_INDEX };
 
 /**
  * @brief Enumerates the rendering states of the current device.
@@ -696,25 +667,14 @@ struct AudioRegisterTrackerInfo {
     uint32_t appTokenId;
 };
 
-enum StateChangeCmdType {
-    CMD_FROM_CLIENT = 0,
-    CMD_FROM_SYSTEM = 1
-};
+enum StateChangeCmdType { CMD_FROM_CLIENT = 0, CMD_FROM_SYSTEM = 1 };
 
-enum AudioMode {
-    AUDIO_MODE_PLAYBACK,
-    AUDIO_MODE_RECORD
-};
+enum AudioMode { AUDIO_MODE_PLAYBACK, AUDIO_MODE_RECORD };
 
 // LEGACY_INNER_CAP: Called from hap build with api < 12, work normally.
 // LEGACY_MUTE_CAP: Called from hap build with api >= 12, will cap mute data.
 // MODERN_INNER_CAP: Called from SA with inner-cap right, work with filter.
-enum InnerCapMode : uint32_t {
-    LEGACY_INNER_CAP = 0,
-    LEGACY_MUTE_CAP,
-    MODERN_INNER_CAP,
-    INVALID_CAP_MODE
-};
+enum InnerCapMode : uint32_t { LEGACY_INNER_CAP = 0, LEGACY_MUTE_CAP, MODERN_INNER_CAP, INVALID_CAP_MODE };
 
 struct AudioProcessConfig {
     int32_t callerUid = INVALID_UID;
@@ -739,7 +699,7 @@ struct AudioProcessConfig {
 
     AudioPrivacyType privacyType = PRIVACY_TYPE_PUBLIC;
 
-    InnerCapMode innerCapMode {InnerCapMode::INVALID_CAP_MODE};
+    InnerCapMode innerCapMode { InnerCapMode::INVALID_CAP_MODE };
 };
 
 struct Volume {
@@ -748,10 +708,7 @@ struct Volume {
     uint32_t volumeInt = 0;
 };
 
-enum StreamSetState {
-    STREAM_PAUSE,
-    STREAM_RESUME
-};
+enum StreamSetState { STREAM_PAUSE, STREAM_RESUME };
 
 struct StreamSetStateEventInternal {
     StreamSetState streamSetState;
@@ -772,52 +729,37 @@ public:
     DeviceInfo outputDeviceInfo;
     bool prerunningState = false;
 
-    AudioRendererChangeInfo(const AudioRendererChangeInfo &audioRendererChangeInfo)
+    AudioRendererChangeInfo(const AudioRendererChangeInfo& audioRendererChangeInfo)
     {
         *this = audioRendererChangeInfo;
     }
     AudioRendererChangeInfo() = default;
     ~AudioRendererChangeInfo() = default;
-    bool Marshalling(Parcel &parcel) const
+    bool Marshalling(Parcel& parcel) const
     {
-        return parcel.WriteInt32(createrUID)
-            && parcel.WriteInt32(clientUID)
-            && parcel.WriteInt32(sessionId)
-            && parcel.WriteInt32(callerPid)
-            && parcel.WriteInt32(clientPid)
-            && parcel.WriteInt32(tokenId)
-            && parcel.WriteInt32(channelCount)
-            && parcel.WriteInt32(static_cast<int32_t>(rendererInfo.contentType))
-            && parcel.WriteInt32(static_cast<int32_t>(rendererInfo.streamUsage))
-            && parcel.WriteInt32(rendererInfo.rendererFlags)
-            && parcel.WriteInt32(rendererInfo.originalFlag)
-            && parcel.WriteInt32(rendererInfo.samplingRate)
-            && parcel.WriteInt32(rendererInfo.format)
-            && rendererInfo.Marshalling(parcel)
-            && parcel.WriteInt32(static_cast<int32_t>(rendererState))
-            && outputDeviceInfo.Marshalling(parcel);
+        return parcel.WriteInt32(createrUID) && parcel.WriteInt32(clientUID) && parcel.WriteInt32(sessionId) &&
+               parcel.WriteInt32(callerPid) && parcel.WriteInt32(clientPid) && parcel.WriteInt32(tokenId) &&
+               parcel.WriteInt32(channelCount) && parcel.WriteInt32(static_cast<int32_t>(rendererInfo.contentType)) &&
+               parcel.WriteInt32(static_cast<int32_t>(rendererInfo.streamUsage)) &&
+               parcel.WriteInt32(rendererInfo.rendererFlags) && parcel.WriteInt32(rendererInfo.originalFlag) &&
+               parcel.WriteInt32(rendererInfo.samplingRate) && parcel.WriteInt32(rendererInfo.format) &&
+               rendererInfo.Marshalling(parcel) && parcel.WriteInt32(static_cast<int32_t>(rendererState)) &&
+               outputDeviceInfo.Marshalling(parcel);
     }
-    bool Marshalling(Parcel &parcel, bool hasBTPermission, bool hasSystemPermission, int32_t apiVersion) const
+    bool Marshalling(Parcel& parcel, bool hasBTPermission, bool hasSystemPermission, int32_t apiVersion) const
     {
-        return parcel.WriteInt32(createrUID)
-            && parcel.WriteInt32(hasSystemPermission ? clientUID : EMPTY_UID)
-            && parcel.WriteInt32(sessionId)
-            && parcel.WriteInt32(callerPid)
-            && parcel.WriteInt32(clientPid)
-            && parcel.WriteInt32(tokenId)
-            && parcel.WriteInt32(channelCount)
-            && parcel.WriteInt32(static_cast<int32_t>(rendererInfo.contentType))
-            && parcel.WriteInt32(static_cast<int32_t>(rendererInfo.streamUsage))
-            && parcel.WriteInt32(rendererInfo.rendererFlags)
-            && parcel.WriteInt32(rendererInfo.originalFlag)
-            && parcel.WriteInt32(rendererInfo.samplingRate)
-            && parcel.WriteInt32(rendererInfo.format)
-            && rendererInfo.Marshalling(parcel)
-            && parcel.WriteInt32(hasSystemPermission ? static_cast<int32_t>(rendererState) :
-                RENDERER_INVALID)
-            && outputDeviceInfo.Marshalling(parcel, hasBTPermission, hasSystemPermission, apiVersion);
+        return parcel.WriteInt32(createrUID) && parcel.WriteInt32(hasSystemPermission ? clientUID : EMPTY_UID) &&
+               parcel.WriteInt32(sessionId) && parcel.WriteInt32(callerPid) && parcel.WriteInt32(clientPid) &&
+               parcel.WriteInt32(tokenId) && parcel.WriteInt32(channelCount) &&
+               parcel.WriteInt32(static_cast<int32_t>(rendererInfo.contentType)) &&
+               parcel.WriteInt32(static_cast<int32_t>(rendererInfo.streamUsage)) &&
+               parcel.WriteInt32(rendererInfo.rendererFlags) && parcel.WriteInt32(rendererInfo.originalFlag) &&
+               parcel.WriteInt32(rendererInfo.samplingRate) && parcel.WriteInt32(rendererInfo.format) &&
+               rendererInfo.Marshalling(parcel) &&
+               parcel.WriteInt32(hasSystemPermission ? static_cast<int32_t>(rendererState) : RENDERER_INVALID) &&
+               outputDeviceInfo.Marshalling(parcel, hasBTPermission, hasSystemPermission, apiVersion);
     }
-    void Unmarshalling(Parcel &parcel)
+    void Unmarshalling(Parcel& parcel)
     {
         createrUID = parcel.ReadInt32();
         clientUID = parcel.ReadInt32();
@@ -853,41 +795,31 @@ public:
     bool muted;
     uint32_t appTokenId;
 
-    AudioCapturerChangeInfo(const AudioCapturerChangeInfo &audioCapturerChangeInfo)
+    AudioCapturerChangeInfo(const AudioCapturerChangeInfo& audioCapturerChangeInfo)
     {
         *this = audioCapturerChangeInfo;
     }
     AudioCapturerChangeInfo() = default;
     ~AudioCapturerChangeInfo() = default;
-    bool Marshalling(Parcel &parcel) const
+    bool Marshalling(Parcel& parcel) const
     {
-        return parcel.WriteInt32(createrUID)
-            && parcel.WriteInt32(clientUID)
-            && parcel.WriteInt32(sessionId)
-            && parcel.WriteInt32(callerPid)
-            && parcel.WriteInt32(clientPid)
-            && capturerInfo.Marshalling(parcel)
-            && parcel.WriteInt32(static_cast<int32_t>(capturerState))
-            && inputDeviceInfo.Marshalling(parcel)
-            && parcel.WriteBool(muted)
-            && parcel.WriteUint32(appTokenId);
+        return parcel.WriteInt32(createrUID) && parcel.WriteInt32(clientUID) && parcel.WriteInt32(sessionId) &&
+               parcel.WriteInt32(callerPid) && parcel.WriteInt32(clientPid) && capturerInfo.Marshalling(parcel) &&
+               parcel.WriteInt32(static_cast<int32_t>(capturerState)) && inputDeviceInfo.Marshalling(parcel) &&
+               parcel.WriteBool(muted) && parcel.WriteUint32(appTokenId);
     }
 
-    bool Marshalling(Parcel &parcel, bool hasBTPermission, bool hasSystemPermission, int32_t apiVersion) const
+    bool Marshalling(Parcel& parcel, bool hasBTPermission, bool hasSystemPermission, int32_t apiVersion) const
     {
-        return parcel.WriteInt32(createrUID)
-            && parcel.WriteInt32(hasSystemPermission ? clientUID : EMPTY_UID)
-            && parcel.WriteInt32(sessionId)
-            && parcel.WriteInt32(callerPid)
-            && parcel.WriteInt32(clientPid)
-            && capturerInfo.Marshalling(parcel)
-            && parcel.WriteInt32(hasSystemPermission ? static_cast<int32_t>(capturerState) : CAPTURER_INVALID)
-            && inputDeviceInfo.Marshalling(parcel, hasBTPermission, hasSystemPermission, apiVersion)
-            && parcel.WriteBool(muted)
-            && parcel.WriteUint32(appTokenId);
+        return parcel.WriteInt32(createrUID) && parcel.WriteInt32(hasSystemPermission ? clientUID : EMPTY_UID) &&
+               parcel.WriteInt32(sessionId) && parcel.WriteInt32(callerPid) && parcel.WriteInt32(clientPid) &&
+               capturerInfo.Marshalling(parcel) &&
+               parcel.WriteInt32(hasSystemPermission ? static_cast<int32_t>(capturerState) : CAPTURER_INVALID) &&
+               inputDeviceInfo.Marshalling(parcel, hasBTPermission, hasSystemPermission, apiVersion) &&
+               parcel.WriteBool(muted) && parcel.WriteUint32(appTokenId);
     }
 
-    void Unmarshalling(Parcel &parcel)
+    void Unmarshalling(Parcel& parcel)
     {
         createrUID = parcel.ReadInt32();
         clientUID = parcel.ReadInt32();
@@ -908,25 +840,25 @@ struct AudioStreamChangeInfo {
 };
 
 enum AudioPin {
-    AUDIO_PIN_NONE = 0, // Invalid pin
-    AUDIO_PIN_OUT_SPEAKER = 1 << 0, // Speaker output pin
-    AUDIO_PIN_OUT_HEADSET = 1 << 1, // Wired headset pin for output
-    AUDIO_PIN_OUT_LINEOUT = 1 << 2, // Line-out pin
-    AUDIO_PIN_OUT_HDMI = 1 << 3, // HDMI output pin
-    AUDIO_PIN_OUT_USB = 1 << 4, // USB output pin
-    AUDIO_PIN_OUT_USB_EXT = 1 << 5, // Extended USB output pin
-    AUDIO_PIN_OUT_BLUETOOTH_SCO = 1 << 6, // Bluetooth SCO output pin
+    AUDIO_PIN_NONE = 0,                    // Invalid pin
+    AUDIO_PIN_OUT_SPEAKER = 1 << 0,        // Speaker output pin
+    AUDIO_PIN_OUT_HEADSET = 1 << 1,        // Wired headset pin for output
+    AUDIO_PIN_OUT_LINEOUT = 1 << 2,        // Line-out pin
+    AUDIO_PIN_OUT_HDMI = 1 << 3,           // HDMI output pin
+    AUDIO_PIN_OUT_USB = 1 << 4,            // USB output pin
+    AUDIO_PIN_OUT_USB_EXT = 1 << 5,        // Extended USB output pin
+    AUDIO_PIN_OUT_BLUETOOTH_SCO = 1 << 6,  // Bluetooth SCO output pin
     AUDIO_PIN_OUT_DAUDIO_DEFAULT = 1 << 7, // Daudio default output pin
-    AUDIO_PIN_OUT_HEADPHONE = 1 << 8, // Wired headphone output pin
-    AUDIO_PIN_OUT_USB_HEADSET = 1 << 9,  // Arm usb output pin
+    AUDIO_PIN_OUT_HEADPHONE = 1 << 8,      // Wired headphone output pin
+    AUDIO_PIN_OUT_USB_HEADSET = 1 << 9,    // Arm usb output pin
     AUDIO_PIN_OUT_DP = 1 << 11,
-    AUDIO_PIN_IN_MIC = 1 << 27 | 1 << 0, // Microphone input pin
-    AUDIO_PIN_IN_HS_MIC = 1 << 27 | 1 << 1, // Wired headset microphone pin for input
-    AUDIO_PIN_IN_LINEIN = 1 << 27 | 1 << 2, // Line-in pin
-    AUDIO_PIN_IN_USB_EXT = 1 << 27 | 1 << 3, // Extended USB input pin
+    AUDIO_PIN_IN_MIC = 1 << 27 | 1 << 0,                   // Microphone input pin
+    AUDIO_PIN_IN_HS_MIC = 1 << 27 | 1 << 1,                // Wired headset microphone pin for input
+    AUDIO_PIN_IN_LINEIN = 1 << 27 | 1 << 2,                // Line-in pin
+    AUDIO_PIN_IN_USB_EXT = 1 << 27 | 1 << 3,               // Extended USB input pin
     AUDIO_PIN_IN_BLUETOOTH_SCO_HEADSET = 1 << 27 | 1 << 4, // Bluetooth SCO headset input pin
-    AUDIO_PIN_IN_DAUDIO_DEFAULT = 1 << 27 | 1 << 5, // Daudio default input pin
-    AUDIO_PIN_IN_USB_HEADSET = 1 << 27 | 1 << 6,  // Arm usb input pin
+    AUDIO_PIN_IN_DAUDIO_DEFAULT = 1 << 27 | 1 << 5,        // Daudio default input pin
+    AUDIO_PIN_IN_USB_HEADSET = 1 << 27 | 1 << 6,           // Arm usb input pin
 };
 
 enum AudioParamKey {
@@ -934,12 +866,12 @@ enum AudioParamKey {
     VOLUME = 1,
     INTERRUPT = 2,
     PARAM_KEY_STATE = 5,
-    A2DP_SUSPEND_STATE = 6,  // for bluetooth sink
+    A2DP_SUSPEND_STATE = 6, // for bluetooth sink
     BT_HEADSET_NREC = 7,
     BT_WBS = 8,
-    A2DP_OFFLOAD_STATE = 9, // for a2dp offload
+    A2DP_OFFLOAD_STATE = 9,  // for a2dp offload
     GET_DP_DEVICE_INFO = 10, // for dp sink
-    USB_DEVICE = 101, // Check USB device type ARM or HIFI
+    USB_DEVICE = 101,        // Check USB device type ARM or HIFI
     PERF_INFO = 201,
     MMI = 301,
     PARAM_KEY_LOWPOWER = 1000,
@@ -960,7 +892,7 @@ struct DStatusInfo {
 };
 
 struct AudioRendererDataInfo {
-    uint8_t *buffer;
+    uint8_t* buffer;
     size_t flag;
 };
 
@@ -1035,7 +967,7 @@ enum CastType {
 class AudioPnpDeviceChangeCallback {
 public:
     virtual ~AudioPnpDeviceChangeCallback() = default;
-    virtual void OnPnpDeviceStatusChanged(const std::string &info) = 0;
+    virtual void OnPnpDeviceStatusChanged(const std::string& info) = 0;
 };
 
 struct SourceInfo {
@@ -1061,15 +993,15 @@ enum DeviceGroup {
 };
 
 static const std::map<DeviceType, DeviceGroup> DEVICE_GROUP_FOR_VOLUME = {
-    {DEVICE_TYPE_EARPIECE, DEVICE_GROUP_BUILT_IN},
-    {DEVICE_TYPE_SPEAKER, DEVICE_GROUP_BUILT_IN},
-    {DEVICE_TYPE_WIRED_HEADSET, DEVICE_GROUP_WIRED},
-    {DEVICE_TYPE_USB_HEADSET, DEVICE_GROUP_WIRED},
-    {DEVICE_TYPE_USB_ARM_HEADSET, DEVICE_GROUP_WIRED},
-    {DEVICE_TYPE_DP, DEVICE_GROUP_WIRED},
-    {DEVICE_TYPE_BLUETOOTH_A2DP, DEVICE_GROUP_WIRELESS},
-    {DEVICE_TYPE_BLUETOOTH_SCO, DEVICE_GROUP_WIRELESS},
-    {DEVICE_TYPE_REMOTE_CAST, DEVICE_GROUP_REMOTE_CAST},
+    { DEVICE_TYPE_EARPIECE, DEVICE_GROUP_BUILT_IN },
+    { DEVICE_TYPE_SPEAKER, DEVICE_GROUP_BUILT_IN },
+    { DEVICE_TYPE_WIRED_HEADSET, DEVICE_GROUP_WIRED },
+    { DEVICE_TYPE_USB_HEADSET, DEVICE_GROUP_WIRED },
+    { DEVICE_TYPE_USB_ARM_HEADSET, DEVICE_GROUP_WIRED },
+    { DEVICE_TYPE_DP, DEVICE_GROUP_WIRED },
+    { DEVICE_TYPE_BLUETOOTH_A2DP, DEVICE_GROUP_WIRELESS },
+    { DEVICE_TYPE_BLUETOOTH_SCO, DEVICE_GROUP_WIRELESS },
+    { DEVICE_TYPE_REMOTE_CAST, DEVICE_GROUP_REMOTE_CAST },
 };
 
 static inline DeviceGroup GetVolumeGroupForDevice(DeviceType deviceType)

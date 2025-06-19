@@ -30,15 +30,11 @@ using namespace RecorderTestParam;
 
 namespace OHOS {
 namespace Media {
-RecorderSetVideoFrameRateFuzzer::RecorderSetVideoFrameRateFuzzer()
-{
-}
+RecorderSetVideoFrameRateFuzzer::RecorderSetVideoFrameRateFuzzer() {}
 
-RecorderSetVideoFrameRateFuzzer::~RecorderSetVideoFrameRateFuzzer()
-{
-}
+RecorderSetVideoFrameRateFuzzer::~RecorderSetVideoFrameRateFuzzer() {}
 
-bool RecorderSetVideoFrameRateFuzzer::RecorderSetVideoFrameRateFuzz(uint8_t *data, size_t size)
+bool RecorderSetVideoFrameRateFuzzer::RecorderSetVideoFrameRateFuzz(uint8_t* data, size_t size)
 {
     constexpr uint32_t recorderTime = 5;
     RETURN_IF(TestRecorder::CreateRecorder(), false);
@@ -47,14 +43,14 @@ bool RecorderSetVideoFrameRateFuzzer::RecorderSetVideoFrameRateFuzz(uint8_t *dat
     g_videoRecorderConfig.vSource = VIDEO_SOURCE_SURFACE_YUV;
     g_videoRecorderConfig.videoFormat = MPEG4;
     g_videoRecorderConfig.outputFd = open("/data/test/media/recorder_SetVideoFrameRate.mp4", O_RDWR);
-    
+
     if (g_videoRecorderConfig.outputFd >= 0) {
         TestRecorder::SetVideoSource(g_videoRecorderConfig);
         TestRecorder::SetOutputFormat(g_videoRecorderConfig);
         TestRecorder::SetVideoEncoder(g_videoRecorderConfig);
         TestRecorder::SetVideoSize(g_videoRecorderConfig);
 
-        g_videoRecorderConfig.videoSourceId = *reinterpret_cast<int32_t *>(data);
+        g_videoRecorderConfig.videoSourceId = *reinterpret_cast<int32_t*>(data);
 
         TestRecorder::SetVideoFrameRate(g_videoRecorderConfig);
         TestRecorder::SetVideoEncodingBitRate(g_videoRecorderConfig);
@@ -72,9 +68,9 @@ bool RecorderSetVideoFrameRateFuzzer::RecorderSetVideoFrameRateFuzz(uint8_t *dat
     close(g_videoRecorderConfig.outputFd);
     return true;
 }
-}
+} // namespace Media
 
-bool FuzzTestRecorderSetVideoFrameRate(uint8_t *data, size_t size)
+bool FuzzTestRecorderSetVideoFrameRate(uint8_t* data, size_t size)
 {
     if (data == nullptr) {
         return true;
@@ -86,13 +82,12 @@ bool FuzzTestRecorderSetVideoFrameRate(uint8_t *data, size_t size)
     RecorderSetVideoFrameRateFuzzer testRecorder;
     return testRecorder.RecorderSetVideoFrameRateFuzz(data, size);
 }
-}
+} // namespace OHOS
 
 /* Fuzzer entry point */
-extern "C" int LLVMFuzzerTestOneInput(uint8_t *data, size_t size)
+extern "C" int LLVMFuzzerTestOneInput(uint8_t* data, size_t size)
 {
     /* Run your code on data */
     OHOS::FuzzTestRecorderSetVideoFrameRate(data, size);
     return 0;
 }
-

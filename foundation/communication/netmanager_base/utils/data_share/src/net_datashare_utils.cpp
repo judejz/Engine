@@ -25,11 +25,11 @@
 namespace OHOS {
 namespace NetManagerStandard {
 namespace {
-constexpr const char *SETTINGS_DATASHARE_URI =
+constexpr const char* SETTINGS_DATASHARE_URI =
     "datashare:///com.ohos.settingsdata/entry/settingsdata/SETTINGSDATA?Proxy=true";
-constexpr const char *SETTINGS_DATA_EXT_URI = "datashare:///com.ohos.settingsdata.DataAbility";
-constexpr const char *SETTINGS_DATA_COLUMN_KEYWORD = "KEYWORD";
-constexpr const char *SETTINGS_DATA_COLUMN_VALUE = "VALUE";
+constexpr const char* SETTINGS_DATA_EXT_URI = "datashare:///com.ohos.settingsdata.DataAbility";
+constexpr const char* SETTINGS_DATA_COLUMN_KEYWORD = "KEYWORD";
+constexpr const char* SETTINGS_DATA_COLUMN_VALUE = "VALUE";
 
 constexpr int INVALID_VALUE = -1;
 } // namespace
@@ -43,8 +43,8 @@ public:
             onChange_();
         }
     }
-    void OnChangeExt(const AAFwk::ChangeInfo &) override {}
-    void OnChangePreferences(const std::string &) override {}
+    void OnChangeExt(const AAFwk::ChangeInfo&) override {}
+    void OnChangePreferences(const std::string&) override {}
 
 private:
     std::function<void()> onChange_;
@@ -67,7 +67,7 @@ std::shared_ptr<DataShare::DataShareHelper> NetDataShareHelperUtils::CreateDataS
     return DataShare::DataShareHelper::Creator(remoteObj, SETTINGS_DATASHARE_URI, SETTINGS_DATA_EXT_URI);
 }
 
-int32_t NetDataShareHelperUtils::Query(Uri &uri, const std::string &key, std::string &value)
+int32_t NetDataShareHelperUtils::Query(Uri& uri, const std::string& key, std::string& value)
 {
     std::shared_ptr<DataShare::DataShareHelper> dataShareHelper = CreateDataShareHelper();
     if (dataShareHelper == nullptr) {
@@ -100,7 +100,7 @@ int32_t NetDataShareHelperUtils::Query(Uri &uri, const std::string &key, std::st
     return NETMANAGER_SUCCESS;
 }
 
-int32_t NetDataShareHelperUtils::Insert(Uri &uri, const std::string &key, const std::string &value)
+int32_t NetDataShareHelperUtils::Insert(Uri& uri, const std::string& key, const std::string& value)
 {
     std::shared_ptr<DataShare::DataShareHelper> dataShareHelper = CreateDataShareHelper();
     if (dataShareHelper == nullptr) {
@@ -124,7 +124,7 @@ int32_t NetDataShareHelperUtils::Insert(Uri &uri, const std::string &key, const 
     return NETMANAGER_SUCCESS;
 }
 
-int32_t NetDataShareHelperUtils::Update(Uri &uri, const std::string &key, const std::string &value)
+int32_t NetDataShareHelperUtils::Update(Uri& uri, const std::string& key, const std::string& value)
 {
     std::shared_ptr<DataShare::DataShareHelper> dataShareHelper = CreateDataShareHelper();
     if (dataShareHelper == nullptr) {
@@ -154,7 +154,7 @@ int32_t NetDataShareHelperUtils::Update(Uri &uri, const std::string &key, const 
     return NETMANAGER_SUCCESS;
 }
 
-int32_t NetDataShareHelperUtils::Delete(Uri &uri, const std::string &key)
+int32_t NetDataShareHelperUtils::Delete(Uri& uri, const std::string& key)
 {
     std::shared_ptr<DataShare::DataShareHelper> dataShareHelper = CreateDataShareHelper();
     if (dataShareHelper == nullptr) {
@@ -183,7 +183,7 @@ int32_t NetDataShareHelperUtils::Delete(Uri &uri, const std::string &key)
     return NETMANAGER_SUCCESS;
 }
 
-int32_t NetDataShareHelperUtils::RegisterObserver(const Uri &uri, const std::function<void()> &onChange)
+int32_t NetDataShareHelperUtils::RegisterObserver(const Uri& uri, const std::function<void()>& onChange)
 {
     static std::atomic<int32_t> callbackId;
     auto dataShareHelper = CreateDataShareHelper();
@@ -201,7 +201,7 @@ int32_t NetDataShareHelperUtils::RegisterObserver(const Uri &uri, const std::fun
     return id;
 }
 
-int32_t NetDataShareHelperUtils::UnregisterObserver(const Uri &uri, int32_t callbackId)
+int32_t NetDataShareHelperUtils::UnregisterObserver(const Uri& uri, int32_t callbackId)
 {
     auto dataShareHelper = CreateDataShareHelper();
     if (dataShareHelper == nullptr) {

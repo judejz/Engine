@@ -35,41 +35,41 @@ const std::string EVENT_STR_KEY_EXPIRED = "keyExpired";
 const std::string EVENT_STR_EXPIRATION_UPDATED = "expirationUpdate";
 const std::string EVENT_STR_KEY_CHANGED = "keysChange";
 const std::string EVENT_STR_VENDOR_DEFINED = "vendorDefined";
-}
+} // namespace MediaKeySessionEvent
 
 class MediaKeySessionImplCallback : public RefBase {
 public:
     MediaKeySessionImplCallback() = default;
     virtual ~MediaKeySessionImplCallback() = default;
-    virtual void SendEvent(const std::string &event, int32_t extra, const std::vector<uint8_t> &data) = 0;
-    virtual void SendEventKeyChanged(std::map<std::vector<uint8_t>, MediaKeySessionKeyStatus> statusTable,
-        bool hasNewGoodLicense) = 0;
+    virtual void SendEvent(const std::string& event, int32_t extra, const std::vector<uint8_t>& data) = 0;
+    virtual void SendEventKeyChanged(
+        std::map<std::vector<uint8_t>, MediaKeySessionKeyStatus> statusTable, bool hasNewGoodLicense) = 0;
 };
 
 class MediaKeySessionImpl : public RefBase {
 public:
-    explicit MediaKeySessionImpl(sptr<IMediaKeySessionService> &keySession);
+    explicit MediaKeySessionImpl(sptr<IMediaKeySessionService>& keySession);
     ~MediaKeySessionImpl();
     int32_t Release();
     int32_t Init();
 
-    int32_t GenerateMediaKeyRequest(IMediaKeySessionService::MediaKeyRequestInfo &licenseRequestInfo,
-        IMediaKeySessionService::MediaKeyRequest &licenseRequest);
-    int32_t ProcessMediaKeyResponse(std::vector<uint8_t> &licenseId, std::vector<uint8_t> &licenseResponse);
-    int32_t GenerateOfflineReleaseRequest(std::vector<uint8_t> &licenseId, std::vector<uint8_t> &releaseRequest);
-    int32_t ProcessOfflineReleaseResponse(std::vector<uint8_t> &licenseId, std::vector<uint8_t> &releaseReponse);
-    int32_t CheckMediaKeyStatus(std::map<std::string, std::string> &licenseStatus);
-    int32_t RestoreOfflineMediaKeys(std::vector<uint8_t> &licenseId);
+    int32_t GenerateMediaKeyRequest(IMediaKeySessionService::MediaKeyRequestInfo& licenseRequestInfo,
+        IMediaKeySessionService::MediaKeyRequest& licenseRequest);
+    int32_t ProcessMediaKeyResponse(std::vector<uint8_t>& licenseId, std::vector<uint8_t>& licenseResponse);
+    int32_t GenerateOfflineReleaseRequest(std::vector<uint8_t>& licenseId, std::vector<uint8_t>& releaseRequest);
+    int32_t ProcessOfflineReleaseResponse(std::vector<uint8_t>& licenseId, std::vector<uint8_t>& releaseReponse);
+    int32_t CheckMediaKeyStatus(std::map<std::string, std::string>& licenseStatus);
+    int32_t RestoreOfflineMediaKeys(std::vector<uint8_t>& licenseId);
 
     int32_t ClearMediaKeys();
 
-    int32_t GetContentProtectionLevel(IMediaKeySessionService::ContentProtectionLevel *securityLevel);
+    int32_t GetContentProtectionLevel(IMediaKeySessionService::ContentProtectionLevel* securityLevel);
 
     sptr<IMediaKeySessionService> GetMediaKeySessionServiceProxy();
     sptr<MediaKeySessionImplCallback> GetApplicationCallback();
-    int32_t SetCallback(const sptr<MediaKeySessionImplCallback> &callback);
+    int32_t SetCallback(const sptr<MediaKeySessionImplCallback>& callback);
 
-    int32_t RequireSecureDecoderModule(std::string &mimeType, bool *status);
+    int32_t RequireSecureDecoderModule(std::string& mimeType, bool* status);
 
 private:
     int32_t CreateListenerObject();
@@ -88,8 +88,7 @@ public:
     {
         InitEventMap();
     };
-    explicit MediaKeySessionServiceCallback(MediaKeySessionImpl *keySessionImpl)
-        : keySessionImpl_(keySessionImpl)
+    explicit MediaKeySessionServiceCallback(MediaKeySessionImpl* keySessionImpl) : keySessionImpl_(keySessionImpl)
     {
         InitEventMap();
     }
@@ -102,17 +101,16 @@ public:
 
     void InitEventMap();
     std::string GetEventName(DrmEventType event);
-    int32_t SendEvent(DrmEventType event, int32_t extra, const std::vector<uint8_t> &data) override;
-    int32_t SendEventKeyChanged(std::map<std::vector<uint8_t>, MediaKeySessionKeyStatus> statusTable,
-        bool hasNewGoodLicense) override;
+    int32_t SendEvent(DrmEventType event, int32_t extra, const std::vector<uint8_t>& data) override;
+    int32_t SendEventKeyChanged(
+        std::map<std::vector<uint8_t>, MediaKeySessionKeyStatus> statusTable, bool hasNewGoodLicense) override;
 
 private:
     std::recursive_mutex mutex_;
-    MediaKeySessionImpl *keySessionImpl_;
+    MediaKeySessionImpl* keySessionImpl_;
     std::unordered_map<int32_t, std::string> eventMap_;
 };
-} // DrmStandard
-} // OHOS
-
+} // namespace DrmStandard
+} // namespace OHOS
 
 #endif

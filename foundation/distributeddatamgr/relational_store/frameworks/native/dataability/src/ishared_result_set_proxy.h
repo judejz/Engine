@@ -24,10 +24,10 @@
 namespace OHOS::NativeRdb {
 class ISharedResultSetProxy : public IRemoteProxy<ISharedResultSet> {
 public:
-    static std::shared_ptr<AbsSharedResultSet> CreateProxy(MessageParcel &parcel);
-    explicit ISharedResultSetProxy(const sptr<IRemoteObject> &impl);
+    static std::shared_ptr<AbsSharedResultSet> CreateProxy(MessageParcel& parcel);
+    explicit ISharedResultSetProxy(const sptr<IRemoteObject>& impl);
     virtual ~ISharedResultSetProxy() = default;
-    int GetRowCount(int &count) override;
+    int GetRowCount(int& count) override;
     int OnGo(int oldRowIndex, int newRowIndex) override;
     int Close() override;
 
@@ -38,5 +38,5 @@ private:
     static BrokerDelegator<ISharedResultSetProxy> delegator_;
     int32_t rowCount_ = -1;
 };
-}
+} // namespace OHOS::NativeRdb
 #endif // DATAABILITY_I_SHARED_RESULT_SET_PROXY_H

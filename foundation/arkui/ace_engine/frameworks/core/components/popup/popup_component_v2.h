@@ -27,7 +27,8 @@ class ACE_EXPORT PopupComponentV2 : public PopupComponent {
 
 public:
     PopupComponentV2(const ComposeId& id, const std::string& name, const RefPtr<Component>& child)
-        : PopupComponent(id, name, child) {}
+        : PopupComponent(id, name, child)
+    {}
     PopupComponentV2(const ComposeId& id, const std::string& name) : PopupComponent(id, name) {}
     ~PopupComponentV2() override = default;
 
@@ -63,8 +64,7 @@ public:
         changeEvent_ = changeEvent;
     }
 
-    void Initialization(
-        const RefPtr<ThemeManager>& themeManager, const WeakPtr<PipelineContext>& context);
+    void Initialization(const RefPtr<ThemeManager>& themeManager, const WeakPtr<PipelineContext>& context);
 
     void SetPrimaryButtonProperties(const ButtonProperties& properties)
     {

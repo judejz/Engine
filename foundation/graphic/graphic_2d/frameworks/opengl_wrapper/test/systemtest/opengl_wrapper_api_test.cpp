@@ -38,9 +38,7 @@ class BufferProcTest : public IBufferConsumerListenerClazz {
     virtual void OnBufferAvailable() override;
 };
 
-void BufferProcTest::OnBufferAvailable()
-{
-}
+void BufferProcTest::OnBufferAvailable() {}
 
 class OpenglWrapperApiTest : public testing::Test {
 public:
@@ -53,7 +51,7 @@ public:
     static inline EGLSurface eglSurface_ = EGL_NO_SURFACE;
     static inline sptr<OHOS::IConsumerSurface> cSurface_ = nullptr;
     static inline sptr<OHOS::Surface> pSurface_ = nullptr;
-    static inline struct NativeWindow *gWindow_ = nullptr;
+    static inline struct NativeWindow* gWindow_ = nullptr;
 };
 
 void OpenglWrapperApiTest::SetUpTestCase()
@@ -67,12 +65,12 @@ void OpenglWrapperApiTest::TearDownTestCase()
 }
 
 /*
-* Function: eglGetDisplay
-* Type: Function
-* Rank: Important(2)
-* EnvConditions: N/A
-* CaseDescription: 1. call eglGetDisplay
-*                  2. check ret
+ * Function: eglGetDisplay
+ * Type: Function
+ * Rank: Important(2)
+ * EnvConditions: N/A
+ * CaseDescription: 1. call eglGetDisplay
+ *                  2. check ret
  */
 HWTEST_F(OpenglWrapperApiTest, eglGetDisplay, TestSize.Level0)
 {
@@ -92,12 +90,12 @@ HWTEST_F(OpenglWrapperApiTest, eglGetDisplay, TestSize.Level0)
 }
 
 /*
-* Function: eglInitialize
-* Type: Function
-* Rank: Important(2)
-* EnvConditions: N/A
-* CaseDescription: 1. call eglInitialize
-*                  2. check ret
+ * Function: eglInitialize
+ * Type: Function
+ * Rank: Important(2)
+ * EnvConditions: N/A
+ * CaseDescription: 1. call eglInitialize
+ *                  2. check ret
  */
 HWTEST_F(OpenglWrapperApiTest, eglInitialize, TestSize.Level0)
 {
@@ -120,12 +118,12 @@ HWTEST_F(OpenglWrapperApiTest, eglInitialize, TestSize.Level0)
 }
 
 /*
-* Function: eglBindAPI
-* Type: Function
-* Rank: Important(2)
-* EnvConditions: N/A
-* CaseDescription: 1. call eglBindAPI
-*                  2. check ret
+ * Function: eglBindAPI
+ * Type: Function
+ * Rank: Important(2)
+ * EnvConditions: N/A
+ * CaseDescription: 1. call eglBindAPI
+ *                  2. check ret
  */
 HWTEST_F(OpenglWrapperApiTest, eglBindAPI, TestSize.Level0)
 {
@@ -145,18 +143,17 @@ HWTEST_F(OpenglWrapperApiTest, eglBindAPI, TestSize.Level0)
 }
 
 /*
-* Function: eglChooseConfig
-* Type: Function
-* Rank: Important(2)
-* EnvConditions: N/A
-* CaseDescription: 1. call eglChooseConfig
-*                  2. check ret
+ * Function: eglChooseConfig
+ * Type: Function
+ * Rank: Important(2)
+ * EnvConditions: N/A
+ * CaseDescription: 1. call eglChooseConfig
+ *                  2. check ret
  */
 HWTEST_F(OpenglWrapperApiTest, eglChooseConfig, TestSize.Level0)
 {
     EGLint count;
-    EGLint configAttribs[] = { EGL_SURFACE_TYPE, EGL_WINDOW_BIT, EGL_RED_SIZE, 8,
-        EGL_GREEN_SIZE, 8, EGL_BLUE_SIZE, 8,
+    EGLint configAttribs[] = { EGL_SURFACE_TYPE, EGL_WINDOW_BIT, EGL_RED_SIZE, 8, EGL_GREEN_SIZE, 8, EGL_BLUE_SIZE, 8,
         EGL_ALPHA_SIZE, 8, EGL_RENDERABLE_TYPE, EGL_OPENGL_ES3_BIT, EGL_NONE };
     // abnormal
     EGLBoolean ret = eglChooseConfig(nullptr, configAttribs, &eglConfig_, 1, &count);
@@ -175,18 +172,17 @@ HWTEST_F(OpenglWrapperApiTest, eglChooseConfig, TestSize.Level0)
 }
 
 /*
-* Function: eglCreateContext
-* Type: Function
-* Rank: Important(2)
-* EnvConditions: N/A
-* CaseDescription: 1. call eglCreateContext
-*                  2. check ret
+ * Function: eglCreateContext
+ * Type: Function
+ * Rank: Important(2)
+ * EnvConditions: N/A
+ * CaseDescription: 1. call eglCreateContext
+ *                  2. check ret
  */
 HWTEST_F(OpenglWrapperApiTest, eglCreateContext, TestSize.Level0)
 {
-    const EGLint contextAttribs[] = { EGL_CONTEXT_CLIENT_VERSION,
-        EGL_CONTEXT_CLIENT_VERSION_NUM, EGL_NONE };
-    
+    const EGLint contextAttribs[] = { EGL_CONTEXT_CLIENT_VERSION, EGL_CONTEXT_CLIENT_VERSION_NUM, EGL_NONE };
+
     // abnormal
     eglContext_ = eglCreateContext(nullptr, eglConfig_, EGL_NO_CONTEXT, contextAttribs);
     EXPECT_EQ(eglContext_, EGL_NO_CONTEXT);
@@ -203,12 +199,12 @@ HWTEST_F(OpenglWrapperApiTest, eglCreateContext, TestSize.Level0)
 }
 
 /*
-* Function: eglCreateWindowSurface
-* Type: Function
-* Rank: Important(2)
-* EnvConditions: N/A
-* CaseDescription: 1. call eglCreateWindowSurface
-*                  2. check ret
+ * Function: eglCreateWindowSurface
+ * Type: Function
+ * Rank: Important(2)
+ * EnvConditions: N/A
+ * CaseDescription: 1. call eglCreateWindowSurface
+ *                  2. check ret
  */
 HWTEST_F(OpenglWrapperApiTest, eglCreateWindowSurface, TestSize.Level0)
 {
@@ -250,12 +246,12 @@ HWTEST_F(OpenglWrapperApiTest, eglCreateWindowSurface, TestSize.Level0)
 }
 
 /*
-* Function: eglMakeCurrent
-* Type: Function
-* Rank: Important(2)
-* EnvConditions: N/A
-* CaseDescription: 1. call eglMakeCurrent
-*                  2. check ret
+ * Function: eglMakeCurrent
+ * Type: Function
+ * Rank: Important(2)
+ * EnvConditions: N/A
+ * CaseDescription: 1. call eglMakeCurrent
+ *                  2. check ret
  */
 HWTEST_F(OpenglWrapperApiTest, eglMakeCurrent, TestSize.Level0)
 {
@@ -292,12 +288,12 @@ HWTEST_F(OpenglWrapperApiTest, eglMakeCurrent, TestSize.Level0)
 }
 
 /*
-* Function: eglQuerySurface
-* Type: Function
-* Rank: Important(2)
-* EnvConditions: N/A
-* CaseDescription: 1. call eglQuerySurface
-*                  2. check ret
+ * Function: eglQuerySurface
+ * Type: Function
+ * Rank: Important(2)
+ * EnvConditions: N/A
+ * CaseDescription: 1. call eglQuerySurface
+ *                  2. check ret
  */
 HWTEST_F(OpenglWrapperApiTest, eglQuerySurface, TestSize.Level0)
 {
@@ -324,11 +320,11 @@ HWTEST_F(OpenglWrapperApiTest, eglQuerySurface, TestSize.Level0)
 }
 
 /*
-* Function: glClearColor
-* Type: Function
-* Rank: Important(2)
-* EnvConditions: N/A
-* CaseDescription: 1. call glClearColor
+ * Function: glClearColor
+ * Type: Function
+ * Rank: Important(2)
+ * EnvConditions: N/A
+ * CaseDescription: 1. call glClearColor
  */
 HWTEST_F(OpenglWrapperApiTest, glClearColor, TestSize.Level0)
 {
@@ -343,11 +339,11 @@ HWTEST_F(OpenglWrapperApiTest, glClearColor, TestSize.Level0)
 }
 
 /*
-* Function: glClear
-* Type: Function
-* Rank: Important(2)
-* EnvConditions: N/A
-* CaseDescription: 1. call glClear
+ * Function: glClear
+ * Type: Function
+ * Rank: Important(2)
+ * EnvConditions: N/A
+ * CaseDescription: 1. call glClear
  */
 HWTEST_F(OpenglWrapperApiTest, glClear, TestSize.Level0)
 {
@@ -362,12 +358,12 @@ HWTEST_F(OpenglWrapperApiTest, glClear, TestSize.Level0)
 }
 
 /*
-* Function: eglSwapBuffers
-* Type: Function
-* Rank: Important(2)
-* EnvConditions: N/A
-* CaseDescription: 1. call eglSwapBuffers
-*                  2. check ret
+ * Function: eglSwapBuffers
+ * Type: Function
+ * Rank: Important(2)
+ * EnvConditions: N/A
+ * CaseDescription: 1. call eglSwapBuffers
+ *                  2. check ret
  */
 HWTEST_F(OpenglWrapperApiTest, eglSwapBuffers, TestSize.Level0)
 {
@@ -392,12 +388,12 @@ HWTEST_F(OpenglWrapperApiTest, eglSwapBuffers, TestSize.Level0)
 }
 
 /*
-* Function: eglDestroySurface
-* Type: Function
-* Rank: Important(2)
-* EnvConditions: N/A
-* CaseDescription: 1. call eglDestroySurface
-*                  2. check ret
+ * Function: eglDestroySurface
+ * Type: Function
+ * Rank: Important(2)
+ * EnvConditions: N/A
+ * CaseDescription: 1. call eglDestroySurface
+ *                  2. check ret
  */
 HWTEST_F(OpenglWrapperApiTest, eglDestroySurface, TestSize.Level0)
 {
@@ -423,12 +419,12 @@ HWTEST_F(OpenglWrapperApiTest, eglDestroySurface, TestSize.Level0)
 }
 
 /*
-* Function: eglDestroyContext
-* Type: Function
-* Rank: Important(2)
-* EnvConditions: N/A
-* CaseDescription: 1. call eglDestroyContext
-*                  2. check ret
+ * Function: eglDestroyContext
+ * Type: Function
+ * Rank: Important(2)
+ * EnvConditions: N/A
+ * CaseDescription: 1. call eglDestroyContext
+ *                  2. check ret
  */
 HWTEST_F(OpenglWrapperApiTest, eglDestroyContext, TestSize.Level0)
 {
@@ -454,12 +450,12 @@ HWTEST_F(OpenglWrapperApiTest, eglDestroyContext, TestSize.Level0)
 }
 
 /*
-* Function: eglTerminate
-* Type: Function
-* Rank: Important(2)
-* EnvConditions: N/A
-* CaseDescription: 1. call eglTerminate
-*                  2. check ret
+ * Function: eglTerminate
+ * Type: Function
+ * Rank: Important(2)
+ * EnvConditions: N/A
+ * CaseDescription: 1. call eglTerminate
+ *                  2. check ret
  */
 HWTEST_F(OpenglWrapperApiTest, eglTerminate, TestSize.Level0)
 {
@@ -479,12 +475,12 @@ HWTEST_F(OpenglWrapperApiTest, eglTerminate, TestSize.Level0)
 }
 
 /*
-* Function: eglReleaseThread
-* Type: Function
-* Rank: Important(2)
-* EnvConditions: N/A
-* CaseDescription: 1. call eglReleaseThread
-*                  2. check ret
+ * Function: eglReleaseThread
+ * Type: Function
+ * Rank: Important(2)
+ * EnvConditions: N/A
+ * CaseDescription: 1. call eglReleaseThread
+ *                  2. check ret
  */
 HWTEST_F(OpenglWrapperApiTest, eglReleaseThread, TestSize.Level0)
 {
@@ -495,4 +491,4 @@ HWTEST_F(OpenglWrapperApiTest, eglReleaseThread, TestSize.Level0)
     EGLint error = eglGetError();
     EXPECT_EQ(error, EGL_SUCCESS);
 }
-}
+} // namespace OHOS::Rosen

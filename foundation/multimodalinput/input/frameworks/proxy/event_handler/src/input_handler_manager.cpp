@@ -49,7 +49,7 @@ int32_t InputHandlerManager::AddHandler(InputHandlerType handlerType, std::share
             eventType |= HANDLE_EVENT_TYPE_KEY;
         }
         if ((deviceTags & (CapabilityToTags(InputDeviceCapability::INPUT_DEV_CAP_MAX) -
-            CapabilityToTags(InputDeviceCapability::INPUT_DEV_CAP_KEYBOARD))) != 0) {
+                              CapabilityToTags(InputDeviceCapability::INPUT_DEV_CAP_KEYBOARD))) != 0) {
             eventType |= HANDLE_EVENT_TYPE_POINTER;
         }
     }
@@ -113,7 +113,7 @@ void InputHandlerManager::RemoveHandler(int32_t handlerId, InputHandlerType hand
 int32_t InputHandlerManager::AddLocal(int32_t handlerId, InputHandlerType handlerType, HandleEventType eventType,
     int32_t priority, uint32_t deviceTags, std::shared_ptr<IInputEventConsumer> monitor)
 {
-    InputHandlerManager::Handler handler{
+    InputHandlerManager::Handler handler {
         .handlerId_ = handlerId,
         .handlerType_ = handlerType,
         .eventType_ = eventType,
@@ -144,8 +144,8 @@ int32_t InputHandlerManager::AddLocal(int32_t handlerId, InputHandlerType handle
     return RET_OK;
 }
 
-int32_t InputHandlerManager::AddToServer(InputHandlerType handlerType, HandleEventType eventType, int32_t priority,
-    uint32_t deviceTags)
+int32_t InputHandlerManager::AddToServer(
+    InputHandlerType handlerType, HandleEventType eventType, int32_t priority, uint32_t deviceTags)
 {
     int32_t ret = MULTIMODAL_INPUT_CONNECT_MGR->AddInputHandler(handlerType, eventType, priority, deviceTags);
     if (ret != RET_OK) {
@@ -154,7 +154,7 @@ int32_t InputHandlerManager::AddToServer(InputHandlerType handlerType, HandleEve
     return ret;
 }
 
-int32_t InputHandlerManager::RemoveLocal(int32_t handlerId, InputHandlerType handlerType, uint32_t &deviceTags)
+int32_t InputHandlerManager::RemoveLocal(int32_t handlerId, InputHandlerType handlerType, uint32_t& deviceTags)
 {
     if (handlerType == InputHandlerType::MONITOR) {
         auto iter = monitorHandlers_.find(handlerId);
@@ -182,8 +182,8 @@ int32_t InputHandlerManager::RemoveLocal(int32_t handlerId, InputHandlerType han
     return RET_OK;
 }
 
-void InputHandlerManager::RemoveFromServer(InputHandlerType handlerType, HandleEventType eventType, int32_t priority,
-    uint32_t deviceTags)
+void InputHandlerManager::RemoveFromServer(
+    InputHandlerType handlerType, HandleEventType eventType, int32_t priority, uint32_t deviceTags)
 {
     int32_t ret = MULTIMODAL_INPUT_CONNECT_MGR->RemoveInputHandler(handlerType, eventType, priority, deviceTags);
     if (ret != 0) {
@@ -209,7 +209,7 @@ std::shared_ptr<IInputEventConsumer> InputHandlerManager::FindHandler(int32_t ha
         }
     }
     if (GetHandlerType() == InputHandlerType::INTERCEPTOR) {
-        for (const auto &item : interHandlers_) {
+        for (const auto& item : interHandlers_) {
             if (item.handlerId_ == handlerId) {
                 return item.consumer_;
             }
@@ -226,7 +226,7 @@ void InputHandlerManager::OnInputEvent(std::shared_ptr<KeyEvent> keyEvent, uint3
     std::lock_guard<std::mutex> guard(mtxHandlers_);
     BytraceAdapter::StartBytrace(keyEvent, BytraceAdapter::TRACE_STOP, BytraceAdapter::KEY_INTERCEPT_EVENT);
     if (GetHandlerType() == InputHandlerType::MONITOR) {
-        for (const auto &item : monitorHandlers_) {
+        for (const auto& item : monitorHandlers_) {
             if ((item.second.eventType_ & HANDLE_EVENT_TYPE_KEY) != HANDLE_EVENT_TYPE_KEY) {
                 continue;
             }
@@ -238,7 +238,7 @@ void InputHandlerManager::OnInputEvent(std::shared_ptr<KeyEvent> keyEvent, uint3
         }
     }
     if (GetHandlerType() == InputHandlerType::INTERCEPTOR) {
-        for (const auto &item : interHandlers_) {
+        for (const auto& item : interHandlers_) {
             if ((item.eventType_ & HANDLE_EVENT_TYPE_KEY) != HANDLE_EVENT_TYPE_KEY) {
                 continue;
             }
@@ -259,20 +259,20 @@ bool InputHandlerManager::CheckInputDeviceSource(
 {
     if ((pointerEvent->GetSourceType() == PointerEvent::SOURCE_TYPE_TOUCHSCREEN) &&
         ((deviceTags & CapabilityToTags(InputDeviceCapability::INPUT_DEV_CAP_TOUCH)) ||
-        (deviceTags & CapabilityToTags(InputDeviceCapability::INPUT_DEV_CAP_TABLET_TOOL)))) {
+            (deviceTags & CapabilityToTags(InputDeviceCapability::INPUT_DEV_CAP_TABLET_TOOL)))) {
         return true;
     } else if ((pointerEvent->GetSourceType() == PointerEvent::SOURCE_TYPE_MOUSE) &&
-        (deviceTags & CapabilityToTags(InputDeviceCapability::INPUT_DEV_CAP_POINTER))) {
+               (deviceTags & CapabilityToTags(InputDeviceCapability::INPUT_DEV_CAP_POINTER))) {
         return true;
     } else if ((pointerEvent->GetSourceType() == PointerEvent::SOURCE_TYPE_TOUCHPAD) &&
-        (deviceTags & CapabilityToTags(InputDeviceCapability::INPUT_DEV_CAP_POINTER))) {
+               (deviceTags & CapabilityToTags(InputDeviceCapability::INPUT_DEV_CAP_POINTER))) {
         return true;
     }
     return false;
 }
 
 void InputHandlerManager::GetConsumerInfos(std::shared_ptr<PointerEvent> pointerEvent, uint32_t deviceTags,
-    std::map<int32_t, std::shared_ptr<IInputEventConsumer>> &consumerInfos)
+    std::map<int32_t, std::shared_ptr<IInputEventConsumer>>& consumerInfos)
 {
     std::lock_guard<std::mutex> guard(mtxHandlers_);
     int32_t consumerCount = 0;
@@ -280,7 +280,7 @@ void InputHandlerManager::GetConsumerInfos(std::shared_ptr<PointerEvent> pointer
         consumerCount = GetMonitorConsumerInfos(pointerEvent, consumerInfos);
     }
     if (GetHandlerType() == InputHandlerType::INTERCEPTOR) {
-        for (const auto &item : interHandlers_) {
+        for (const auto& item : interHandlers_) {
             if ((item.eventType_ & HANDLE_EVENT_TYPE_POINTER) != HANDLE_EVENT_TYPE_POINTER) {
                 continue;
             }
@@ -328,11 +328,11 @@ void InputHandlerManager::AddProcessedEventId(std::shared_ptr<PointerEvent> poin
     }
 }
 
-int32_t InputHandlerManager::GetMonitorConsumerInfos(std::shared_ptr<PointerEvent> pointerEvent,
-    std::map<int32_t, std::shared_ptr<IInputEventConsumer>> &consumerInfos)
+int32_t InputHandlerManager::GetMonitorConsumerInfos(
+    std::shared_ptr<PointerEvent> pointerEvent, std::map<int32_t, std::shared_ptr<IInputEventConsumer>>& consumerInfos)
 {
     int32_t consumerCount = 0;
-    for (const auto &item : monitorHandlers_) {
+    for (const auto& item : monitorHandlers_) {
         if ((item.second.eventType_ & HANDLE_EVENT_TYPE_POINTER) != HANDLE_EVENT_TYPE_POINTER) {
             continue;
         }
@@ -356,7 +356,7 @@ void InputHandlerManager::OnInputEvent(std::shared_ptr<PointerEvent> pointerEven
     BytraceAdapter::StartBytrace(pointerEvent, BytraceAdapter::TRACE_STOP, BytraceAdapter::POINT_INTERCEPT_EVENT);
     std::map<int32_t, std::shared_ptr<IInputEventConsumer>> consumerInfos;
     GetConsumerInfos(pointerEvent, deviceTags, consumerInfos);
-    for (const auto &iter : consumerInfos) {
+    for (const auto& iter : consumerInfos) {
         auto tempEvent = std::make_shared<PointerEvent>(*pointerEvent);
         tempEvent->SetProcessedCallback(monitorCallback_);
         CHKPV(iter.second);
@@ -388,7 +388,7 @@ bool InputHandlerManager::HasHandler(int32_t handlerId)
         return (iter != monitorHandlers_.end());
     }
     if (GetHandlerType() == InputHandlerType::INTERCEPTOR) {
-        for (const auto &item : interHandlers_) {
+        for (const auto& item : interHandlers_) {
             if (item.handlerId_ == handlerId) {
                 return true;
             }
@@ -399,13 +399,13 @@ bool InputHandlerManager::HasHandler(int32_t handlerId)
 
 HandleEventType InputHandlerManager::GetEventType() const
 {
-    uint32_t eventType{ HANDLE_EVENT_TYPE_NONE };
+    uint32_t eventType { HANDLE_EVENT_TYPE_NONE };
     if (GetHandlerType() == InputHandlerType::MONITOR) {
         if (monitorHandlers_.empty()) {
             MMI_HILOGD("monitorHandlers_ is empty");
             return HANDLE_EVENT_TYPE_NONE;
         }
-        for (const auto &inputHandler : monitorHandlers_) {
+        for (const auto& inputHandler : monitorHandlers_) {
             eventType |= inputHandler.second.eventType_;
         }
     }
@@ -415,7 +415,7 @@ HandleEventType InputHandlerManager::GetEventType() const
             MMI_HILOGD("interHandlers_ is empty");
             return HANDLE_EVENT_TYPE_NONE;
         }
-        for (const auto &interHandler : interHandlers_) {
+        for (const auto& interHandler : interHandlers_) {
             eventType |= interHandler.eventType_;
         }
     }
@@ -424,7 +424,7 @@ HandleEventType InputHandlerManager::GetEventType() const
 
 int32_t InputHandlerManager::GetPriority() const
 {
-    int32_t priority{ DEFUALT_INTERCEPTOR_PRIORITY };
+    int32_t priority { DEFUALT_INTERCEPTOR_PRIORITY };
     if (GetHandlerType() == InputHandlerType::INTERCEPTOR) {
         if (!interHandlers_.empty()) {
             priority = interHandlers_.front().priority_;
@@ -437,12 +437,12 @@ uint32_t InputHandlerManager::GetDeviceTags() const
 {
     uint32_t deviceTags = 0;
     if (GetHandlerType() == InputHandlerType::INTERCEPTOR) {
-        for (const auto &item : interHandlers_) {
+        for (const auto& item : interHandlers_) {
             deviceTags |= item.deviceTags_;
         }
     }
     if (GetHandlerType() == InputHandlerType::MONITOR) {
-        for (const auto &item : monitorHandlers_) {
+        for (const auto& item : monitorHandlers_) {
             deviceTags |= item.second.deviceTags_;
         }
     }

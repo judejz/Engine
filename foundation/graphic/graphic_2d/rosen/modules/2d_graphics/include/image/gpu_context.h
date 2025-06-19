@@ -29,25 +29,25 @@ namespace OHOS {
 namespace Rosen {
 namespace Drawing {
 enum class PathRenderers : uint32_t {
-    NONE              = 0,
-    DASHLINE          = 1 << 0,
-    STENCILANDCOVER   = 1 << 1,
-    COVERAGECOUNTING  = 1 << 2,
-    AAHAIRLINE        = 1 << 3,
-    AACONVEX          = 1 << 4,
-    AALINEARIZING     = 1 << 5,
-    SMALL             = 1 << 6,
-    TESSELLATING      = 1 << 7,
+    NONE = 0,
+    DASHLINE = 1 << 0,
+    STENCILANDCOVER = 1 << 1,
+    COVERAGECOUNTING = 1 << 2,
+    AAHAIRLINE = 1 << 3,
+    AACONVEX = 1 << 4,
+    AALINEARIZING = 1 << 5,
+    SMALL = 1 << 6,
+    TESSELLATING = 1 << 7,
 
-    ALL               = (TESSELLATING | (TESSELLATING - 1)),
-    DEFAULT           = ALL & ~COVERAGECOUNTING
+    ALL = (TESSELLATING | (TESSELLATING - 1)),
+    DEFAULT = ALL & ~COVERAGECOUNTING
 };
 
 struct GPUResourceTag {
-    GPUResourceTag()
-        : fPid(0), fTid(0), fWid(0), fFid(0) {}
+    GPUResourceTag() : fPid(0), fTid(0), fWid(0), fFid(0) {}
     GPUResourceTag(uint32_t pid, uint32_t tid, uint32_t wid, uint32_t fid, const std::string& name)
-        : fPid(pid), fTid(tid), fWid(wid), fFid(fid), fName(name) {}
+        : fPid(pid), fTid(tid), fWid(wid), fFid(fid), fName(name)
+    {}
     uint32_t fPid;
     uint32_t fTid;
     uint32_t fWid;
@@ -195,7 +195,7 @@ public:
      * @param scratchResourcesOnly    Whether to scratch the resources only or not.
      * @param tag                     GPU resource tag used to purge unlocked resources.
      */
-    void PurgeUnlockedResourcesByTag(bool scratchResourcesOnly, const GPUResourceTag &tag);
+    void PurgeUnlockedResourcesByTag(bool scratchResourcesOnly, const GPUResourceTag& tag);
 
     /**
      * @brief                         Purge unlocked resources by pid from the cache until
@@ -211,8 +211,8 @@ public:
      * @param exitedPidSet          GPU resource of exited PidSet used to purge unlocked resources.
      * @param protectedPidSet       GPU resource of protectedPidSet will not be purged.
      */
-    void PurgeCacheBetweenFrames(bool scratchResourcesOnly, const std::set<pid_t>& exitedPidSet,
-        const std::set<pid_t>& protectedPidSet);
+    void PurgeCacheBetweenFrames(
+        bool scratchResourcesOnly, const std::set<pid_t>& exitedPidSet, const std::set<pid_t>& protectedPidSet);
 
     /**
      * @brief                   Purge unlocked resources from the safe cache until
@@ -224,14 +224,14 @@ public:
      * @brief                   Releases GPUResource objects and removes them from the cache by tag.
      * @param tag               GPU resource tag used to release.
      */
-    void ReleaseByTag(const GPUResourceTag &tag);
+    void ReleaseByTag(const GPUResourceTag& tag);
 
     /**
      * @brief                   Enumerates all cached GPU resources and dumps their memory to traceMemoryDump.
      * @param traceMemoryDump   A trace to memory dump.
      * @param tag               GPU resource tag used to dump memory statistics.
      */
-    void DumpMemoryStatisticsByTag(TraceMemoryDump* traceMemoryDump, GPUResourceTag &tag) const;
+    void DumpMemoryStatisticsByTag(TraceMemoryDump* traceMemoryDump, GPUResourceTag& tag) const;
 
     /**
      * @brief                   Enumerates all cached GPU resources and dumps their memory to traceMemoryDump.
@@ -248,13 +248,13 @@ public:
      * @brief                   Set current resource tag for gpu cache recycle.
      * @param tag               GPU resource tag used to set current GPU resource tag.
      */
-    void SetCurrentGpuResourceTag(const GPUResourceTag &tag);
+    void SetCurrentGpuResourceTag(const GPUResourceTag& tag);
 
     /**
      * @brief                   Get updated memory map.
      * @param out               Updated memory map.
      */
-    void GetUpdatedMemoryMap(std::unordered_map<pid_t, size_t> &out);
+    void GetUpdatedMemoryMap(std::unordered_map<pid_t, size_t>& out);
 
     /**
      * @brief                   Init gpu memory limit.
@@ -287,6 +287,7 @@ public:
      * @brief                   Defragment or clear Vma Cache if needed
      */
     void VmaDefragment();
+
 private:
     std::shared_ptr<GPUContextImpl> impl_;
 };

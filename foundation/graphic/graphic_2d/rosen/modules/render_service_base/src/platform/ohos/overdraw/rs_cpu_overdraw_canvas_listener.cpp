@@ -21,10 +21,7 @@
 
 namespace OHOS {
 namespace Rosen {
-RSCPUOverdrawCanvasListener::RSCPUOverdrawCanvasListener(Drawing::Canvas &canvas)
-    : RSCanvasListener(canvas)
-{
-}
+RSCPUOverdrawCanvasListener::RSCPUOverdrawCanvasListener(Drawing::Canvas& canvas) : RSCanvasListener(canvas) {}
 
 void RSCPUOverdrawCanvasListener::Draw()
 {

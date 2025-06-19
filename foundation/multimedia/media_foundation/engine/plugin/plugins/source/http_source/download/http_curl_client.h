@@ -35,24 +35,26 @@ public:
 
     Status Open(const std::string& url) override;
 
-    Status RequestData(long startPos, int len, NetworkServerErrorCode& serverCode,
-                       NetworkClientErrorCode& clientCode) override;
+    Status RequestData(
+        long startPos, int len, NetworkServerErrorCode& serverCode, NetworkClientErrorCode& clientCode) override;
 
     Status Close() override;
 
     Status Deinit() override;
+
 private:
     void InitCurlEnvironment(const std::string& url);
     static std::string UrlParse(const std::string& url);
+
 private:
     RxHeader rxHeader_;
     RxBody rxBody_;
-    void *userParam_;
-    CURL* easyHandle_ {nullptr};
+    void* userParam_;
+    CURL* easyHandle_ { nullptr };
     mutable OSAL::Mutex mutex_;
 };
-}
-}
-}
-}
+} // namespace HttpPlugin
+} // namespace Plugin
+} // namespace Media
+} // namespace OHOS
 #endif

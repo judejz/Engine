@@ -42,9 +42,9 @@ public:
     TestingImageFilter() = default;
     ~TestingImageFilter() = default;
 
-    static std::shared_ptr<TestingImageFilter> CreateBlurImageFilter(
-        float sigmaX, float sigmaY, TileMode mode, std::shared_ptr<TestingImageFilter> input,
-        ImageBlurType imageBlurType = ImageBlurType::GAUSS, const TestingRect& filterRect = noCropRect)
+    static std::shared_ptr<TestingImageFilter> CreateBlurImageFilter(float sigmaX, float sigmaY, TileMode mode,
+        std::shared_ptr<TestingImageFilter> input, ImageBlurType imageBlurType = ImageBlurType::GAUSS,
+        const TestingRect& filterRect = noCropRect)
     {
         return std::make_shared<TestingImageFilter>();
     }

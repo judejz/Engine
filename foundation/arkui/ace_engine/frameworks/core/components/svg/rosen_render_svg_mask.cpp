@@ -56,10 +56,10 @@ void RosenRenderSvgMask::PaintMaskLayer(RenderContext& context, const Offset& of
 #else
     RSRect maskBounds = RSRect(static_cast<RSScalar>(paintRect.Left() + ParseUnitsAttr(x_, paintRect.Width())),
         static_cast<RSScalar>(paintRect.Top() + ParseUnitsAttr(y_, paintRect.Height())),
-        static_cast<RSScalar>(ParseUnitsAttr(width_, paintRect.Width()) +
-        paintRect.Left() + ParseUnitsAttr(x_, paintRect.Width())),
-        static_cast<RSScalar>(ParseUnitsAttr(height_, paintRect.Height()) +
-        paintRect.Top() + ParseUnitsAttr(y_, paintRect.Height())));
+        static_cast<RSScalar>(
+            ParseUnitsAttr(width_, paintRect.Width()) + paintRect.Left() + ParseUnitsAttr(x_, paintRect.Width())),
+        static_cast<RSScalar>(
+            ParseUnitsAttr(height_, paintRect.Height()) + paintRect.Top() + ParseUnitsAttr(y_, paintRect.Height())));
 
     // create mask layer
     RSSaveLayerOps slo(&maskBounds, nullptr);

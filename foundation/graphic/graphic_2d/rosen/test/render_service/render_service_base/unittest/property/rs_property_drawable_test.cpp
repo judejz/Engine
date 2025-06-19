@@ -48,28 +48,28 @@ HWTEST_F(RSPropertyDrawableTest, GenerateDirtySlots, TestSize.Level1)
 {
     RSProperties properties;
     std::bitset<static_cast<int>(RSModifierType::MAX_RS_MODIFIER_TYPE)> dirtyTypes;
-    dirtyTypes.set(16); //for test
-    dirtyTypes.set(3); //for test
-    dirtyTypes.set(4); //for test
-    dirtyTypes.set(5); //for test
-    dirtyTypes.set(6); //for test
+    dirtyTypes.set(16); // for test
+    dirtyTypes.set(3);  // for test
+    dirtyTypes.set(4);  // for test
+    dirtyTypes.set(5);  // for test
+    dirtyTypes.set(6);  // for test
     (void)RSPropertyDrawable::GenerateDirtySlots(properties, dirtyTypes);
     EXPECT_TRUE(properties.border_ == nullptr);
 
-    dirtyTypes.set(1); //for test
+    dirtyTypes.set(1); // for test
     (void)RSPropertyDrawable::GenerateDirtySlots(properties, dirtyTypes);
     EXPECT_TRUE(properties.border_ == nullptr);
 
-    Vector4f stretchSize(1e-6f, 1e-6f, 1e-6f, 1.0); //for test
+    Vector4f stretchSize(1e-6f, 1e-6f, 1e-6f, 1.0); // for test
     properties.SetPixelStretch(stretchSize);
-    Vector4f width = { 1.f, 1.f, 1.f, 1.f }; //for test
+    Vector4f width = { 1.f, 1.f, 1.f, 1.f }; // for test
     properties.SetBorderWidth(width);
-    Vector4f radius = { 1.f, 1.f, 1.f, 1.f }; //for test
+    Vector4f radius = { 1.f, 1.f, 1.f, 1.f }; // for test
     properties.SetOutlineRadius(radius);
     (void)RSPropertyDrawable::GenerateDirtySlots(properties, dirtyTypes);
     EXPECT_TRUE(properties.border_ != nullptr);
 
-    dirtyTypes.set(17); //for test
+    dirtyTypes.set(17); // for test
     (void)RSPropertyDrawable::GenerateDirtySlots(properties, dirtyTypes);
     EXPECT_TRUE(properties.border_ != nullptr);
 
@@ -78,8 +78,8 @@ HWTEST_F(RSPropertyDrawableTest, GenerateDirtySlots, TestSize.Level1)
     (void)RSPropertyDrawable::GenerateDirtySlots(properties, dirtyTypes);
     EXPECT_TRUE(properties.border_ == nullptr);
 
-    dirtyTypes.set(8); //for test
-    dirtyTypes.set(12); //for test
+    dirtyTypes.set(8);  // for test
+    dirtyTypes.set(12); // for test
     (void)RSPropertyDrawable::GenerateDirtySlots(properties, dirtyTypes);
     EXPECT_TRUE(properties.border_ == nullptr);
 }
@@ -98,29 +98,16 @@ HWTEST_F(RSPropertyDrawableTest, UpdateDrawableVec, TestSize.Level1)
     RSPropertyDrawable::UpdateDrawableVec(content, drawableVec, dirtySlots);
     EXPECT_EQ(dirtySlots.empty(), true);
 
-    std::vector<RSPropertyDrawableSlot> slots = {
-        RSPropertyDrawableSlot::INVALID,
-        RSPropertyDrawableSlot::SAVE_ALL,
-        RSPropertyDrawableSlot::BOUNDS_MATRIX,
-        RSPropertyDrawableSlot::ALPHA,
-        RSPropertyDrawableSlot::MASK,
-        RSPropertyDrawableSlot::TRANSITION,
-        RSPropertyDrawableSlot::ENV_FOREGROUND_COLOR,
-        RSPropertyDrawableSlot::SHADOW,
-        RSPropertyDrawableSlot::OUTLINE,
-        RSPropertyDrawableSlot::BG_SAVE_BOUNDS,
-        RSPropertyDrawableSlot::CLIP_TO_BOUNDS,
-        RSPropertyDrawableSlot::BLEND_MODE,
-        RSPropertyDrawableSlot::BACKGROUND_COLOR,
-        RSPropertyDrawableSlot::BACKGROUND_SHADER,
-        RSPropertyDrawableSlot::BACKGROUND_IMAGE,
-        RSPropertyDrawableSlot::BACKGROUND_FILTER,
-        RSPropertyDrawableSlot::USE_EFFECT,
-        RSPropertyDrawableSlot::BACKGROUND_STYLE,
-        RSPropertyDrawableSlot::DYNAMIC_LIGHT_UP,
-        RSPropertyDrawableSlot::ENV_FOREGROUND_COLOR_STRATEGY,
-        RSPropertyDrawableSlot::BG_RESTORE_BOUNDS
-    }; //for test
+    std::vector<RSPropertyDrawableSlot> slots = { RSPropertyDrawableSlot::INVALID, RSPropertyDrawableSlot::SAVE_ALL,
+        RSPropertyDrawableSlot::BOUNDS_MATRIX, RSPropertyDrawableSlot::ALPHA, RSPropertyDrawableSlot::MASK,
+        RSPropertyDrawableSlot::TRANSITION, RSPropertyDrawableSlot::ENV_FOREGROUND_COLOR,
+        RSPropertyDrawableSlot::SHADOW, RSPropertyDrawableSlot::OUTLINE, RSPropertyDrawableSlot::BG_SAVE_BOUNDS,
+        RSPropertyDrawableSlot::CLIP_TO_BOUNDS, RSPropertyDrawableSlot::BLEND_MODE,
+        RSPropertyDrawableSlot::BACKGROUND_COLOR, RSPropertyDrawableSlot::BACKGROUND_SHADER,
+        RSPropertyDrawableSlot::BACKGROUND_IMAGE, RSPropertyDrawableSlot::BACKGROUND_FILTER,
+        RSPropertyDrawableSlot::USE_EFFECT, RSPropertyDrawableSlot::BACKGROUND_STYLE,
+        RSPropertyDrawableSlot::DYNAMIC_LIGHT_UP, RSPropertyDrawableSlot::ENV_FOREGROUND_COLOR_STRATEGY,
+        RSPropertyDrawableSlot::BG_RESTORE_BOUNDS }; // for test
     for (const auto& slot : slots) {
         dirtySlots.emplace(slot);
     }

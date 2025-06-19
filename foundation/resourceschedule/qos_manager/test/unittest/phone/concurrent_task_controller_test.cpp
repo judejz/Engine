@@ -33,7 +33,6 @@ using namespace testing::ext;
 using namespace OHOS::ConcurrentTask;
 using namespace std;
 
-
 class ConcurrentTaskControllerTest : public testing::Test {
 public:
     static void SetUpTestCase();
@@ -42,21 +41,13 @@ public:
     void TearDown();
 };
 
-void ConcurrentTaskControllerTest::SetUpTestCase()
-{
-}
+void ConcurrentTaskControllerTest::SetUpTestCase() {}
 
-void ConcurrentTaskControllerTest::TearDownTestCase()
-{
-}
+void ConcurrentTaskControllerTest::TearDownTestCase() {}
 
-void ConcurrentTaskControllerTest::SetUp()
-{
-}
+void ConcurrentTaskControllerTest::SetUp() {}
 
-void ConcurrentTaskControllerTest::TearDown()
-{
-}
+void ConcurrentTaskControllerTest::TearDown() {}
 
 /**
  * @tc.name: ReportDataTest
@@ -81,7 +72,7 @@ HWTEST_F(ConcurrentTaskControllerTest, QueryIntervalTest, TestSize.Level1)
 {
     TaskController queInt;
     int queryItem = QUERY_UI;
-    IntervalReply queryRs = {87, 657, 357, 214};
+    IntervalReply queryRs = { 87, 657, 357, 214 };
     queInt.QueryInterval(queryItem, queryRs);
     queryItem = QUERY_RENDER;
     queInt.QueryInterval(queryItem, queryRs);
@@ -138,7 +129,7 @@ HWTEST_F(ConcurrentTaskControllerTest, TryCreateRSMainGrpTest, TestSize.Level1)
     TaskController::GetInstance().rtgEnabled_ = true;
     TaskController::GetInstance().TryCreateRSMainGrp();
 }
- 
+
 /**
  * @tc.name: PushTaskTest
  * @tc.desc: Test whether the PushTask interface are normal.
@@ -160,7 +151,7 @@ HWTEST_F(ConcurrentTaskControllerTest, TryCreateRSRenderGrpTest, TestSize.Level1
 HWTEST_F(ConcurrentTaskControllerTest, QueryRenderServiceTest, TestSize.Level1)
 {
     int uid = SYSTEM_UID;
-    IntervalReply queryRs = {87, 657, 357, 214};
+    IntervalReply queryRs = { 87, 657, 357, 214 };
     TaskController::GetInstance().QueryRenderService(uid, queryRs);
     int grpId = TaskController::GetInstance().renderServiceMainGrpId_;
     EXPECT_TRUE(grpId > 0);
@@ -175,7 +166,7 @@ HWTEST_F(ConcurrentTaskControllerTest, QueryRenderServiceMainTest, TestSize.Leve
 {
     int uid = SYSTEM_UID;
     int pid = getpid();
-    IntervalReply queryRs = {87, 657, 357, 214};
+    IntervalReply queryRs = { 87, 657, 357, 214 };
     TaskController::GetInstance().QueryRenderServiceMain(uid, pid, queryRs);
     int flag = TaskController::GetInstance().renderServiceMainGrpId_;
     TaskController::GetInstance().renderServiceMainGrpId_ = 1;
@@ -185,7 +176,7 @@ HWTEST_F(ConcurrentTaskControllerTest, QueryRenderServiceMainTest, TestSize.Leve
     TaskController::GetInstance().renderServiceMainGrpId_ = flag;
     TaskController::GetInstance().QueryRenderServiceMain(uid, pid, queryRs);
 }
- 
+
 /**
  * @tc.name: PushTaskTest
  * @tc.desc: Test whether the PushTask interface are normal.
@@ -195,7 +186,7 @@ HWTEST_F(ConcurrentTaskControllerTest, QueryRenderServiceRenderTest, TestSize.Le
 {
     int uid = SYSTEM_UID;
     int pid = getpid();
-    IntervalReply queryRs = {87, 657, 357, 214};
+    IntervalReply queryRs = { 87, 657, 357, 214 };
     TaskController::GetInstance().QueryRenderServiceRender(uid, pid, queryRs);
     int flag = TaskController::GetInstance().renderServiceRenderGrpId_;
     TaskController::GetInstance().renderServiceRenderGrpId_ = 1;
@@ -372,7 +363,6 @@ HWTEST_F(ConcurrentTaskControllerTest, PrintKeyThreadsTest, TestSize.Level1)
     EXPECT_NE(iter, foregroundapprecord.keyThreads_.end());
     foregroundapprecord.PrintKeyThreads();
 }
-
 
 /**
  * @tc.name: QueryDeadlineTest
@@ -599,5 +589,5 @@ HWTEST_F(ConcurrentTaskControllerTest, ModifyGameState, TestSize.Level1)
     TaskController::GetInstance().ModifyGameState(payload);
     EXPECT_EQ(TaskController::GetInstance().curGamePid_, -1);
 }
-}
-}
+} // namespace FFRT_TEST
+} // namespace OHOS

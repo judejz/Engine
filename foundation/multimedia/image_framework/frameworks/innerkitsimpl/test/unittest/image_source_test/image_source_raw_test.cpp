@@ -236,7 +236,7 @@ HWTEST_F(ImageSourceRawTest, RawImageDecode007, TestSize.Level3)
     size_t bufferSize = 0;
     bool ret = ImageUtils::GetFileSize(IMAGE_INPUT_DNG_PATH, bufferSize);
     ASSERT_EQ(ret, true);
-    auto *buffer = reinterpret_cast<uint8_t *>(malloc(bufferSize));
+    auto* buffer = reinterpret_cast<uint8_t*>(malloc(bufferSize));
     ASSERT_NE(buffer, nullptr);
     ret = OHOS::ImageSourceUtil::ReadFileToBuffer(IMAGE_INPUT_DNG_PATH, buffer, bufferSize);
     ASSERT_EQ(ret, true);
@@ -368,7 +368,7 @@ HWTEST_F(ImageSourceRawTest, RawImageDecode010, TestSize.Level3)
     size_t bufferSize = 0;
     bool ret = ImageUtils::GetFileSize(IMAGE_INPUT_DNG_PATH, bufferSize);
     ASSERT_EQ(ret, true);
-    auto *buffer = reinterpret_cast<uint8_t *>(malloc(bufferSize));
+    auto* buffer = reinterpret_cast<uint8_t*>(malloc(bufferSize));
     ASSERT_NE(buffer, nullptr);
     ret = OHOS::ImageSourceUtil::ReadFileToBuffer(IMAGE_INPUT_DNG_PATH, buffer, bufferSize);
     ASSERT_EQ(ret, true);
@@ -515,7 +515,7 @@ HWTEST_F(ImageSourceRawTest, RawImageDecode014, TestSize.Level3)
  */
 HWTEST_F(ImageSourceRawTest, RawGetEncodedFormat001, TestSize.Level3)
 {
-   /**
+    /**
      * @tc.steps: step1. create image source by correct raw file path and format hit.
      * @tc.expected: step1. create image source success.
      */

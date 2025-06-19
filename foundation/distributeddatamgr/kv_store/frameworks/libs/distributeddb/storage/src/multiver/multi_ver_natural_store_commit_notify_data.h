@@ -25,16 +25,16 @@
 namespace DistributedDB {
 class MultiVerNaturalStoreCommitNotifyData final : public KvDBCommitNotifyFilterAbleData {
 public:
-    MultiVerNaturalStoreCommitNotifyData(MultiVerNaturalStore *db, const CommitID &startCommitID,
-        const CommitID &endCommitID, Version curVersion);
+    MultiVerNaturalStoreCommitNotifyData(
+        MultiVerNaturalStore* db, const CommitID& startCommitID, const CommitID& endCommitID, Version curVersion);
     ~MultiVerNaturalStoreCommitNotifyData();
     DISABLE_COPY_ASSIGN_MOVE(MultiVerNaturalStoreCommitNotifyData);
 
-    const std::list<Entry> GetInsertedEntries(int &errCode) const override;
+    const std::list<Entry> GetInsertedEntries(int& errCode) const override;
 
-    const std::list<Entry> GetUpdatedEntries(int &errCode) const override;
+    const std::list<Entry> GetUpdatedEntries(int& errCode) const override;
 
-    const std::list<Entry> GetDeletedEntries(int &errCode) const override;
+    const std::list<Entry> GetDeletedEntries(int& errCode) const override;
 
     bool IsCleared() const override;
 
@@ -45,7 +45,7 @@ private:
 
     DECLARE_OBJECT_TAG(MultiVerNaturalStoreCommitNotifyData);
 
-    mutable MultiVerNaturalStore *db_;
+    mutable MultiVerNaturalStore* db_;
     CommitID startCommitID_;
     CommitID endCommitID_;
     mutable MultiVerDiffData diffData_;

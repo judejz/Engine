@@ -113,28 +113,28 @@ struct DecryptionStatistics {
 class DrmEvent {
 public:
     static DrmEvent& GetInstance();
-    int32_t WriteServiceEvent(std::string eventName, OHOS::HiviewDFX::HiSysEvent::EventType type, DrmServiveInfo &info);
-    int32_t WriteLicenseEvent(std::string eventName, OHOS::HiviewDFX::HiSysEvent::EventType type, DrmLicenseInfo &info);
-    int32_t WriteCertificateEvent(std::string eventName, OHOS::HiviewDFX::HiSysEvent::EventType type,
-        DrmCertificateInfo &info);
-    int32_t WriteFaultEvent(std::string eventName, OHOS::HiviewDFX::HiSysEvent::EventType type, DrmFaultInfo &info);
-    int32_t WriteDecryptionEvent(std::string eventName, OHOS::HiviewDFX::HiSysEvent::EventType type,
-        DrmDecryptionInfo &info);
+    int32_t WriteServiceEvent(std::string eventName, OHOS::HiviewDFX::HiSysEvent::EventType type, DrmServiveInfo& info);
+    int32_t WriteLicenseEvent(std::string eventName, OHOS::HiviewDFX::HiSysEvent::EventType type, DrmLicenseInfo& info);
+    int32_t WriteCertificateEvent(
+        std::string eventName, OHOS::HiviewDFX::HiSysEvent::EventType type, DrmCertificateInfo& info);
+    int32_t WriteFaultEvent(std::string eventName, OHOS::HiviewDFX::HiSysEvent::EventType type, DrmFaultInfo& info);
+    int32_t WriteDecryptionEvent(
+        std::string eventName, OHOS::HiviewDFX::HiSysEvent::EventType type, DrmDecryptionInfo& info);
 };
 
 __attribute__((visibility("default"))) int32_t ReportServiceBehaviorEvent(std::string serviceName, std::string action);
-__attribute__((visibility("default"))) int32_t ReportLicenseBehaviorEvent(StatisticsInfo statisticsInfo,
-    std::string licenseType, DownLoadInfo downLoadInfo);
+__attribute__((visibility("default"))) int32_t ReportLicenseBehaviorEvent(
+    StatisticsInfo statisticsInfo, std::string licenseType, DownLoadInfo downLoadInfo);
 __attribute__((visibility("default"))) int32_t ReportCertificateBehaviorEvent(StatisticsInfo statisticsInfo,
     DownLoadInfo downLoadInfo, uint32_t callServerTime, uint32_t serverCostDuration, std::string serverResult);
-__attribute__((visibility("default"))) int32_t ReportFaultEvent(uint32_t errorCode, std::string errorMesg,
-    std::string extraMesg);
-__attribute__((visibility("default"))) int32_t ReportDecryptionFaultEvent(int32_t errorCode, std::string errorMesg,
-    std::string decryptAlgo, std::string decryptKeyid, std::string decryptIv);
-__attribute__((visibility("default"))) DownLoadInfo InitDownLoadInfo(uint32_t generationDuration,
-    std::string generationResult, uint32_t processDuration, std::string processResult);
-__attribute__((visibility("default"))) void ReportDecryptionStatisticsEvent(uint64_t instanceId, std::string appName,
-    DecryptionStatistics &statistics);
+__attribute__((visibility("default"))) int32_t ReportFaultEvent(
+    uint32_t errorCode, std::string errorMesg, std::string extraMesg);
+__attribute__((visibility("default"))) int32_t ReportDecryptionFaultEvent(
+    int32_t errorCode, std::string errorMesg, std::string decryptAlgo, std::string decryptKeyid, std::string decryptIv);
+__attribute__((visibility("default"))) DownLoadInfo InitDownLoadInfo(
+    uint32_t generationDuration, std::string generationResult, uint32_t processDuration, std::string processResult);
+__attribute__((visibility("default"))) void ReportDecryptionStatisticsEvent(
+    uint64_t instanceId, std::string appName, DecryptionStatistics& statistics);
 } // namespace DrmStandard
 } // namespace OHOS
 #endif // DRM_DFX_H

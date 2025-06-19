@@ -19,7 +19,7 @@
 #include "parameters.h"
 
 namespace {
-constexpr OHOS::HiviewDFX::HiLogLabel LABEL = {LOG_CORE, LOG_DOMAIN_FOUNDATION, "MediaMonitorPolicy"};
+constexpr OHOS::HiviewDFX::HiLogLabel LABEL = { LOG_CORE, LOG_DOMAIN_FOUNDATION, "MediaMonitorPolicy" };
 }
 
 namespace OHOS {
@@ -28,8 +28,7 @@ namespace MediaMonitor {
 
 static constexpr int32_t INITIAL_VALUE = 1;
 
-MediaMonitorPolicy::MediaMonitorPolicy()
-    : mediaEventBaseWriter_(MediaEventBaseWriter::GetMediaEventBaseWriter())
+MediaMonitorPolicy::MediaMonitorPolicy() : mediaEventBaseWriter_(MediaEventBaseWriter::GetMediaEventBaseWriter())
 {
     MEDIA_LOG_D("MediaMonitorPolicy Constructor");
     ReadParameter();
@@ -45,10 +44,10 @@ MediaMonitorPolicy::~MediaMonitorPolicy()
 void MediaMonitorPolicy::ReadParameter()
 {
     const int32_t length = 6;
-    char aggregationFrequency[length] = {0};
-    char aggregationTime[length] = {0};
-    int32_t ret = GetParameter("persist.multimedia.mediafoundation.aggregationfrequency", "1000",
-        aggregationFrequency, sizeof(aggregationFrequency) - 1);
+    char aggregationFrequency[length] = { 0 };
+    char aggregationTime[length] = { 0 };
+    int32_t ret = GetParameter("persist.multimedia.mediafoundation.aggregationfrequency", "1000", aggregationFrequency,
+        sizeof(aggregationFrequency) - 1);
     if (ret > 0) {
         aggregationFrequency_ = atoi(aggregationFrequency);
         MEDIA_LOG_I("Get aggregationFrequency_ success %{public}d", aggregationFrequency_);
@@ -56,8 +55,8 @@ void MediaMonitorPolicy::ReadParameter()
         MEDIA_LOG_E("Get aggregationFrequency_ failed %{public}d", ret);
     }
 
-    ret = GetParameter("persist.multimedia.mediafoundation.aggregationtime", "1440",
-        aggregationTime, sizeof(aggregationTime) - 1);
+    ret = GetParameter(
+        "persist.multimedia.mediafoundation.aggregationtime", "1440", aggregationTime, sizeof(aggregationTime) - 1);
     if (ret > 0) {
         aggregationTime_ = atoi(aggregationTime);
         MEDIA_LOG_I("Get aggregationTime_ success %{public}d", aggregationTime_);
@@ -86,7 +85,7 @@ void MediaMonitorPolicy::StopTimeThread()
     startThread_.store(false, std::memory_order_release);
 }
 
-void MediaMonitorPolicy::WriteEvent(EventId eventId, std::shared_ptr<EventBean> &bean)
+void MediaMonitorPolicy::WriteEvent(EventId eventId, std::shared_ptr<EventBean>& bean)
 {
     MEDIA_LOG_D("Write event");
     if (bean == nullptr) {
@@ -102,7 +101,7 @@ void MediaMonitorPolicy::WriteEvent(EventId eventId, std::shared_ptr<EventBean> 
     }
 }
 
-void MediaMonitorPolicy::WriteBehaviorEvent(EventId eventId, std::shared_ptr<EventBean> &bean)
+void MediaMonitorPolicy::WriteBehaviorEvent(EventId eventId, std::shared_ptr<EventBean>& bean)
 {
     MEDIA_LOG_D("Write behavior event");
     switch (eventId) {
@@ -138,7 +137,7 @@ void MediaMonitorPolicy::WriteBehaviorEvent(EventId eventId, std::shared_ptr<Eve
     }
 }
 
-void MediaMonitorPolicy::WriteFaultEvent(EventId eventId, std::shared_ptr<EventBean> &bean)
+void MediaMonitorPolicy::WriteFaultEvent(EventId eventId, std::shared_ptr<EventBean>& bean)
 {
     MEDIA_LOG_D("Write fault event");
     switch (eventId) {
@@ -156,7 +155,7 @@ void MediaMonitorPolicy::WriteFaultEvent(EventId eventId, std::shared_ptr<EventB
     }
 }
 
-void MediaMonitorPolicy::WriteAggregationEvent(EventId eventId, std::shared_ptr<EventBean> &bean)
+void MediaMonitorPolicy::WriteAggregationEvent(EventId eventId, std::shared_ptr<EventBean>& bean)
 {
     MEDIA_LOG_D("Write aggregation event");
     switch (eventId) {
@@ -176,7 +175,7 @@ void MediaMonitorPolicy::WriteAggregationEvent(EventId eventId, std::shared_ptr<
             mediaEventBaseWriter_.WriteStreamPropertyStatistic(bean);
             break;
         case AUDIO_DEVICE_UTILIZATION_STATS:
-             mediaEventBaseWriter_.WriteDeviceStatistic(bean);
+            mediaEventBaseWriter_.WriteDeviceStatistic(bean);
             break;
         case BT_UTILIZATION_STATS:
             mediaEventBaseWriter_.WriteBtUsageStatistic(bean);
@@ -195,7 +194,7 @@ void MediaMonitorPolicy::WriteAggregationEvent(EventId eventId, std::shared_ptr<
     }
 }
 
-void MediaMonitorPolicy::HandDeviceUsageToEventVector(std::shared_ptr<EventBean> &deviceUsage)
+void MediaMonitorPolicy::HandDeviceUsageToEventVector(std::shared_ptr<EventBean>& deviceUsage)
 {
     MEDIA_LOG_I("Handle device usage to event vector");
     if (deviceUsage == nullptr) {
@@ -203,7 +202,7 @@ void MediaMonitorPolicy::HandDeviceUsageToEventVector(std::shared_ptr<EventBean>
         return;
     }
     bool isInEventMap = false;
-    auto isExist = [&deviceUsage](const std::shared_ptr<EventBean> &eventBean) {
+    auto isExist = [&deviceUsage](const std::shared_ptr<EventBean>& eventBean) {
         if (eventBean->GetEventId() == AUDIO_DEVICE_UTILIZATION_STATS &&
             deviceUsage->GetIntValue("IS_PLAYBACK") == eventBean->GetIntValue("IS_PLAYBACK") &&
             deviceUsage->GetIntValue("STREAM_TYPE") == eventBean->GetIntValue("STREAM_TYPE") &&
@@ -222,8 +221,8 @@ void MediaMonitorPolicy::HandDeviceUsageToEventVector(std::shared_ptr<EventBean>
     }
 
     if (!isInEventMap) {
-        std::shared_ptr<EventBean> eventBean = std::make_shared<EventBean>(ModuleId::AUDIO,
-            EventId::AUDIO_DEVICE_UTILIZATION_STATS, EventType::FREQUENCY_AGGREGATION_EVENT);
+        std::shared_ptr<EventBean> eventBean = std::make_shared<EventBean>(
+            ModuleId::AUDIO, EventId::AUDIO_DEVICE_UTILIZATION_STATS, EventType::FREQUENCY_AGGREGATION_EVENT);
         eventBean->Add("STREAM_TYPE", deviceUsage->GetIntValue("STREAM_TYPE"));
         eventBean->Add("DEVICE_TYPE", deviceUsage->GetIntValue("DEVICE_TYPE"));
         eventBean->Add("IS_PLAYBACK", deviceUsage->GetIntValue("IS_PLAYBACK"));
@@ -232,7 +231,7 @@ void MediaMonitorPolicy::HandDeviceUsageToEventVector(std::shared_ptr<EventBean>
     }
 }
 
-void MediaMonitorPolicy::HandBtUsageToEventVector(std::shared_ptr<EventBean> &btUsage)
+void MediaMonitorPolicy::HandBtUsageToEventVector(std::shared_ptr<EventBean>& btUsage)
 {
     MEDIA_LOG_I("Handle bt usage to event vector");
     if (btUsage == nullptr) {
@@ -240,7 +239,7 @@ void MediaMonitorPolicy::HandBtUsageToEventVector(std::shared_ptr<EventBean> &bt
         return;
     }
     bool isInEventMap = false;
-    auto isExist = [&btUsage](const std::shared_ptr<EventBean> &eventBean) {
+    auto isExist = [&btUsage](const std::shared_ptr<EventBean>& eventBean) {
         if (eventBean->GetEventId() == BT_UTILIZATION_STATS &&
             btUsage->GetIntValue("BT_TYPE") == eventBean->GetIntValue("BT_TYPE") &&
             btUsage->GetIntValue("STREAM_TYPE") == eventBean->GetIntValue("STREAM_TYPE") &&
@@ -259,8 +258,8 @@ void MediaMonitorPolicy::HandBtUsageToEventVector(std::shared_ptr<EventBean> &bt
     }
 
     if (!isInEventMap) {
-        std::shared_ptr<EventBean> eventBean = std::make_shared<EventBean>(ModuleId::AUDIO,
-            EventId::BT_UTILIZATION_STATS, EventType::FREQUENCY_AGGREGATION_EVENT);
+        std::shared_ptr<EventBean> eventBean = std::make_shared<EventBean>(
+            ModuleId::AUDIO, EventId::BT_UTILIZATION_STATS, EventType::FREQUENCY_AGGREGATION_EVENT);
         eventBean->Add("BT_TYPE", btUsage->GetIntValue("BT_TYPE"));
         eventBean->Add("IS_PLAYBACK", btUsage->GetIntValue("IS_PLAYBACK"));
         eventBean->Add("STREAM_TYPE", btUsage->GetIntValue("STREAM_TYPE"));
@@ -269,7 +268,7 @@ void MediaMonitorPolicy::HandBtUsageToEventVector(std::shared_ptr<EventBean> &bt
     }
 }
 
-void MediaMonitorPolicy::HandStreamUsageToEventVector(std::shared_ptr<EventBean> &streamUsage)
+void MediaMonitorPolicy::HandStreamUsageToEventVector(std::shared_ptr<EventBean>& streamUsage)
 {
     MEDIA_LOG_I("Handle stream usage to event vector");
     if (streamUsage == nullptr) {
@@ -277,7 +276,7 @@ void MediaMonitorPolicy::HandStreamUsageToEventVector(std::shared_ptr<EventBean>
         return;
     }
     bool isInEventMap = false;
-    auto isExist = [&streamUsage](const std::shared_ptr<EventBean> &eventBean) {
+    auto isExist = [&streamUsage](const std::shared_ptr<EventBean>& eventBean) {
         if (eventBean->GetEventId() == STREAM_UTILIZATION_STATS &&
             streamUsage->GetIntValue("PIPE_TYPE") == eventBean->GetIntValue("PIPE_TYPE") &&
             streamUsage->GetIntValue("STREAM_TYPE") == eventBean->GetIntValue("STREAM_TYPE") &&
@@ -297,8 +296,8 @@ void MediaMonitorPolicy::HandStreamUsageToEventVector(std::shared_ptr<EventBean>
         isInEventMap = true;
     }
     if (!isInEventMap) {
-        std::shared_ptr<EventBean> eventBean = std::make_shared<EventBean>(ModuleId::AUDIO,
-            EventId::STREAM_UTILIZATION_STATS, EventType::FREQUENCY_AGGREGATION_EVENT);
+        std::shared_ptr<EventBean> eventBean = std::make_shared<EventBean>(
+            ModuleId::AUDIO, EventId::STREAM_UTILIZATION_STATS, EventType::FREQUENCY_AGGREGATION_EVENT);
         eventBean->Add("PIPE_TYPE", streamUsage->GetIntValue("PIPE_TYPE"));
         eventBean->Add("IS_PLAYBACK", streamUsage->GetIntValue("IS_PLAYBACK"));
         eventBean->Add("STREAM_TYPE", streamUsage->GetIntValue("STREAM_TYPE"));
@@ -310,7 +309,7 @@ void MediaMonitorPolicy::HandStreamUsageToEventVector(std::shared_ptr<EventBean>
     }
 }
 
-void MediaMonitorPolicy::HandStreamPropertyToEventVector(std::shared_ptr<EventBean> &streamProperty)
+void MediaMonitorPolicy::HandStreamPropertyToEventVector(std::shared_ptr<EventBean>& streamProperty)
 {
     MEDIA_LOG_I("Handle stream property to event vector");
     if (streamProperty == nullptr) {
@@ -318,14 +317,14 @@ void MediaMonitorPolicy::HandStreamPropertyToEventVector(std::shared_ptr<EventBe
         return;
     }
     bool isInEventMap = false;
-    auto isExist = [&streamProperty](const std::shared_ptr<EventBean> &eventBean) {
+    auto isExist = [&streamProperty](const std::shared_ptr<EventBean>& eventBean) {
         if (eventBean->GetEventId() == STREAM_UTILIZATION_STATS &&
             streamProperty->GetIntValue("UID") == eventBean->GetIntValue("UID") &&
             streamProperty->GetIntValue("STREAM_TYPE") == eventBean->GetIntValue("STREAM_TYPE") &&
             streamProperty->GetIntValue("IS_PLAYBACK") == eventBean->GetIntValue("IS_PLAYBACK") &&
             streamProperty->GetStringValue("APP_NAME") == eventBean->GetStringValue("APP_NAME") &&
             streamProperty->GetIntValue("CHANNEL_LAYOUT") ==
-            static_cast<int64_t>(eventBean->GetUint64Value("CHANNEL_LAYOUT")) &&
+                static_cast<int64_t>(eventBean->GetUint64Value("CHANNEL_LAYOUT")) &&
             streamProperty->GetIntValue("ENCODING_TYPE") == eventBean->GetIntValue("ENCODING_TYPE")) {
             MEDIA_LOG_I("Find the existing stream property");
             return true;
@@ -341,9 +340,9 @@ void MediaMonitorPolicy::HandStreamPropertyToEventVector(std::shared_ptr<EventBe
     }
 
     if (!isInEventMap) {
-        std::shared_ptr<EventBean> eventBean = std::make_shared<EventBean>(ModuleId::AUDIO,
-            EventId::STREAM_PROPERTY_STATS, EventType::DURATION_AGGREGATION_EVENT);
-        
+        std::shared_ptr<EventBean> eventBean = std::make_shared<EventBean>(
+            ModuleId::AUDIO, EventId::STREAM_PROPERTY_STATS, EventType::DURATION_AGGREGATION_EVENT);
+
         eventBean->Add("IS_PLAYBACK", streamProperty->GetIntValue("IS_PLAYBACK"));
         eventBean->Add("STREAM_TYPE", streamProperty->GetIntValue("STREAM_TYPE"));
         eventBean->Add("APP_NAME", streamProperty->GetStringValue("APP_NAME"));
@@ -354,7 +353,7 @@ void MediaMonitorPolicy::HandStreamPropertyToEventVector(std::shared_ptr<EventBe
     }
 }
 
-void MediaMonitorPolicy::HandleVolumeToEventVector(std::shared_ptr<EventBean> &bean)
+void MediaMonitorPolicy::HandleVolumeToEventVector(std::shared_ptr<EventBean>& bean)
 {
     MEDIA_LOG_I("Handle volume to event vector");
     if (bean == nullptr) {
@@ -362,7 +361,7 @@ void MediaMonitorPolicy::HandleVolumeToEventVector(std::shared_ptr<EventBean> &b
         return;
     }
     bool isInEventMap = false;
-    auto isExist = [&bean](const std::shared_ptr<EventBean> &eventBean) {
+    auto isExist = [&bean](const std::shared_ptr<EventBean>& eventBean) {
         if (eventBean->GetEventId() == PLAYBACK_VOLUME_STATS &&
             bean->GetIntValue("STREAM_TYPE") == eventBean->GetIntValue("STREAM_TYPE") &&
             bean->GetIntValue("LEVEL") == eventBean->GetIntValue("LEVEL") &&
@@ -382,8 +381,8 @@ void MediaMonitorPolicy::HandleVolumeToEventVector(std::shared_ptr<EventBean> &b
     }
 
     if (!isInEventMap) {
-        std::shared_ptr<EventBean> eventBean = std::make_shared<EventBean>(ModuleId::AUDIO,
-            EventId::PLAYBACK_VOLUME_STATS, EventType::FREQUENCY_AGGREGATION_EVENT);
+        std::shared_ptr<EventBean> eventBean = std::make_shared<EventBean>(
+            ModuleId::AUDIO, EventId::PLAYBACK_VOLUME_STATS, EventType::FREQUENCY_AGGREGATION_EVENT);
         eventBean->Add("STREAM_TYPE", bean->GetIntValue("STREAM_TYPE"));
         eventBean->Add("LEVEL", bean->GetIntValue("LEVEL"));
         eventBean->Add("DEVICE_TYPE", bean->GetIntValue("DEVICE_TYPE"));
@@ -392,7 +391,7 @@ void MediaMonitorPolicy::HandleVolumeToEventVector(std::shared_ptr<EventBean> &b
     }
 }
 
-void MediaMonitorPolicy::HandleCaptureMutedToEventVector(std::shared_ptr<EventBean> &bean)
+void MediaMonitorPolicy::HandleCaptureMutedToEventVector(std::shared_ptr<EventBean>& bean)
 {
     MEDIA_LOG_I("Handle capture muted to event vector");
     if (bean == nullptr) {
@@ -400,7 +399,7 @@ void MediaMonitorPolicy::HandleCaptureMutedToEventVector(std::shared_ptr<EventBe
         return;
     }
     bool isInEventMap = false;
-    auto isExist = [&bean](const std::shared_ptr<EventBean> &eventBean) {
+    auto isExist = [&bean](const std::shared_ptr<EventBean>& eventBean) {
         if (eventBean->GetEventId() == MUTED_CAPTURE_STATS &&
             bean->GetIntValue("STREAM_TYPE") == eventBean->GetIntValue("STREAM_TYPE") &&
             bean->GetIntValue("DEVICE_TYPE") == eventBean->GetIntValue("DEVICE_TYPE")) {
@@ -418,8 +417,8 @@ void MediaMonitorPolicy::HandleCaptureMutedToEventVector(std::shared_ptr<EventBe
     }
 
     if (!isInEventMap) {
-        std::shared_ptr<EventBean> eventBean = std::make_shared<EventBean>(ModuleId::AUDIO,
-            EventId::MUTED_CAPTURE_STATS, EventType::FREQUENCY_AGGREGATION_EVENT);
+        std::shared_ptr<EventBean> eventBean = std::make_shared<EventBean>(
+            ModuleId::AUDIO, EventId::MUTED_CAPTURE_STATS, EventType::FREQUENCY_AGGREGATION_EVENT);
         eventBean->Add("STREAM_TYPE", bean->GetIntValue("STREAM_TYPE"));
         eventBean->Add("DEVICE_TYPE", bean->GetIntValue("DEVICE_TYPE"));
         eventBean->Add("DURATION", bean->GetUint64Value("DURATION"));
@@ -427,11 +426,11 @@ void MediaMonitorPolicy::HandleCaptureMutedToEventVector(std::shared_ptr<EventBe
     }
 }
 
-void MediaMonitorPolicy::HandleExhaustedToEventVector(const std::string &appName)
+void MediaMonitorPolicy::HandleExhaustedToEventVector(const std::string& appName)
 {
     MEDIA_LOG_I("Handle exhausted to event map");
     bool isInEventMap = false;
-    auto isExist = [&appName](const std::shared_ptr<EventBean> &eventBean) {
+    auto isExist = [&appName](const std::shared_ptr<EventBean>& eventBean) {
         if (eventBean->GetEventId() == AUDIO_STREAM_EXHAUSTED_STATS &&
             appName == eventBean->GetStringValue("DUBIOUS_APP")) {
             MEDIA_LOG_I("Find the existing DUBIOUS_APP");
@@ -447,19 +446,19 @@ void MediaMonitorPolicy::HandleExhaustedToEventVector(const std::string &appName
         isInEventMap = true;
     }
     if (!isInEventMap) {
-        std::shared_ptr<EventBean> eventBean = std::make_shared<EventBean>(ModuleId::AUDIO,
-            EventId::AUDIO_STREAM_EXHAUSTED_STATS, EventType::FREQUENCY_AGGREGATION_EVENT);
+        std::shared_ptr<EventBean> eventBean = std::make_shared<EventBean>(
+            ModuleId::AUDIO, EventId::AUDIO_STREAM_EXHAUSTED_STATS, EventType::FREQUENCY_AGGREGATION_EVENT);
         eventBean->Add("DUBIOUS_APP", appName);
         eventBean->Add("TIMES", INITIAL_VALUE);
         AddToEventVector(eventBean);
     }
 }
 
-void MediaMonitorPolicy::HandleCreateErrorToEventVector(std::shared_ptr<EventBean> &bean)
+void MediaMonitorPolicy::HandleCreateErrorToEventVector(std::shared_ptr<EventBean>& bean)
 {
     MEDIA_LOG_I("Handle create error to event vector");
     bool isInEventMap = false;
-    auto isExist = [&bean](const std::shared_ptr<EventBean> &eventBean) {
+    auto isExist = [&bean](const std::shared_ptr<EventBean>& eventBean) {
         if (eventBean->GetEventId() == AUDIO_STREAM_CREATE_ERROR_STATS &&
             bean->GetStringValue("APP_NAME") == eventBean->GetStringValue("APP_NAME") &&
             bean->GetIntValue("IS_PLAYBACK") == eventBean->GetIntValue("IS_PLAYBACK") &&
@@ -479,8 +478,8 @@ void MediaMonitorPolicy::HandleCreateErrorToEventVector(std::shared_ptr<EventBea
     }
 
     if (!isInEventMap) {
-        std::shared_ptr<EventBean> eventBean = std::make_shared<EventBean>(ModuleId::AUDIO,
-            EventId::AUDIO_STREAM_CREATE_ERROR_STATS, EventType::FREQUENCY_AGGREGATION_EVENT);
+        std::shared_ptr<EventBean> eventBean = std::make_shared<EventBean>(
+            ModuleId::AUDIO, EventId::AUDIO_STREAM_CREATE_ERROR_STATS, EventType::FREQUENCY_AGGREGATION_EVENT);
         eventBean->Add("APP_NAME", bean->GetStringValue("APP_NAME"));
         eventBean->Add("IS_PLAYBACK", bean->GetIntValue("IS_PLAYBACK"));
         eventBean->Add("STREAM_TYPE", bean->GetIntValue("STREAM_TYPE"));
@@ -490,11 +489,11 @@ void MediaMonitorPolicy::HandleCreateErrorToEventVector(std::shared_ptr<EventBea
     }
 }
 
-void MediaMonitorPolicy::HandleSilentPlaybackToEventVector(std::shared_ptr<EventBean> &bean)
+void MediaMonitorPolicy::HandleSilentPlaybackToEventVector(std::shared_ptr<EventBean>& bean)
 {
     MEDIA_LOG_I("Handle silent playback to event vector");
     bool isInEventMap = false;
-    auto isExist = [&bean](const std::shared_ptr<EventBean> &eventBean) {
+    auto isExist = [&bean](const std::shared_ptr<EventBean>& eventBean) {
         if (eventBean->GetEventId() == BACKGROUND_SILENT_PLAYBACK &&
             bean->GetStringValue("APP_NAME") == eventBean->GetStringValue("APP_NAME") &&
             bean->GetIntValue("APP_VERSION_CODE") == eventBean->GetIntValue("APP_VERSION_CODE")) {
@@ -511,8 +510,8 @@ void MediaMonitorPolicy::HandleSilentPlaybackToEventVector(std::shared_ptr<Event
         isInEventMap = true;
     }
     if (!isInEventMap) {
-        std::shared_ptr<EventBean> eventBean = std::make_shared<EventBean>(ModuleId::AUDIO,
-            EventId::BACKGROUND_SILENT_PLAYBACK, EventType::FREQUENCY_AGGREGATION_EVENT);
+        std::shared_ptr<EventBean> eventBean = std::make_shared<EventBean>(
+            ModuleId::AUDIO, EventId::BACKGROUND_SILENT_PLAYBACK, EventType::FREQUENCY_AGGREGATION_EVENT);
         eventBean->Add("APP_NAME", bean->GetStringValue("APP_NAME"));
         eventBean->Add("APP_VERSION_CODE", bean->GetIntValue("APP_VERSION_CODE"));
         eventBean->Add("TIMES", INITIAL_VALUE);
@@ -520,11 +519,11 @@ void MediaMonitorPolicy::HandleSilentPlaybackToEventVector(std::shared_ptr<Event
     }
 }
 
-void MediaMonitorPolicy::HandleUnderrunToEventVector(std::shared_ptr<EventBean> &bean)
+void MediaMonitorPolicy::HandleUnderrunToEventVector(std::shared_ptr<EventBean>& bean)
 {
     MEDIA_LOG_I("Handle underrun to event vector");
     bool isInEventMap = false;
-    auto isExist = [&bean](const std::shared_ptr<EventBean> &eventBean) {
+    auto isExist = [&bean](const std::shared_ptr<EventBean>& eventBean) {
         if (eventBean->GetEventId() == PERFORMANCE_UNDER_OVERRUN_STATS &&
             bean->GetStringValue("APP_NAME") == eventBean->GetStringValue("APP_NAME") &&
             bean->GetIntValue("IS_PLAYBACK") == eventBean->GetIntValue("IS_PLAYBACK") &&
@@ -543,8 +542,8 @@ void MediaMonitorPolicy::HandleUnderrunToEventVector(std::shared_ptr<EventBean> 
         isInEventMap = true;
     }
     if (!isInEventMap) {
-        std::shared_ptr<EventBean> eventBean = std::make_shared<EventBean>(ModuleId::AUDIO,
-            EventId::PERFORMANCE_UNDER_OVERRUN_STATS, EventType::FREQUENCY_AGGREGATION_EVENT);
+        std::shared_ptr<EventBean> eventBean = std::make_shared<EventBean>(
+            ModuleId::AUDIO, EventId::PERFORMANCE_UNDER_OVERRUN_STATS, EventType::FREQUENCY_AGGREGATION_EVENT);
         eventBean->Add("APP_NAME", bean->GetStringValue("APP_NAME"));
         eventBean->Add("IS_PLAYBACK", bean->GetIntValue("IS_PLAYBACK"));
         eventBean->Add("PIPE_TYPE", bean->GetIntValue("PIPE_TYPE"));
@@ -554,7 +553,7 @@ void MediaMonitorPolicy::HandleUnderrunToEventVector(std::shared_ptr<EventBean> 
     }
 }
 
-void MediaMonitorPolicy::AddToEventVector(std::shared_ptr<EventBean> &bean)
+void MediaMonitorPolicy::AddToEventVector(std::shared_ptr<EventBean>& bean)
 {
     MEDIA_LOG_D("Add to event vector");
     eventVector_.push_back(bean);
@@ -564,8 +563,8 @@ void MediaMonitorPolicy::WhetherToHiSysEvent()
 {
     MEDIA_LOG_D("eventVector size %{public}zu", eventVector_.size());
     if (eventVector_.size() >= static_cast<uint32_t>(aggregationFrequency_)) {
-        std::unique_ptr<std::thread>  writeEventThread = std::make_unique<std::thread>(
-            &MediaMonitorPolicy::HandleToHiSysEvent, this);
+        std::unique_ptr<std::thread> writeEventThread =
+            std::make_unique<std::thread>(&MediaMonitorPolicy::HandleToHiSysEvent, this);
         pthread_setname_np(writeEventThread->native_handle(), "ToHiSysEvent");
         writeEventThread->detach();
     }
@@ -580,7 +579,7 @@ void MediaMonitorPolicy::HandleToHiSysEvent()
         eventVector = eventVector_;
         eventVector_.clear();
     }
-    for (auto &desc : eventVector) {
+    for (auto& desc : eventVector) {
         if (desc == nullptr) {
             continue;
         }
@@ -588,7 +587,7 @@ void MediaMonitorPolicy::HandleToHiSysEvent()
     }
 }
 
-void MediaMonitorPolicy::WriteInfo(int32_t fd, std::string &dumpString)
+void MediaMonitorPolicy::WriteInfo(int32_t fd, std::string& dumpString)
 {
     if (fd != -1) {
         int32_t remainderSize = aggregationFrequency_ - static_cast<int32_t>(eventVector_.size());

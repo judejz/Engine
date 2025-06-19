@@ -33,7 +33,7 @@ class AudioCaptureModuleCallback {
 public:
     virtual ~AudioCaptureModuleCallback() = default;
 
-    virtual void OnInterrupt(const std::string &interruptInfo) = 0;
+    virtual void OnInterrupt(const std::string& interruptInfo) = 0;
 };
 
 class AudioCaptureModule {
@@ -46,19 +46,19 @@ public:
     Status Reset();
     Status Start();
     Status Stop();
-    Status GetParameter(std::shared_ptr<Meta> &meta);
-    Status SetParameter(const std::shared_ptr<Meta> &meta);
-    Status Read(std::shared_ptr<AVBuffer> &buffer, size_t expectedLen);
-    Status GetSize(uint64_t &size);
-    Status SetAudioInterruptListener(const std::shared_ptr<AudioCaptureModuleCallback> &callback);
+    Status GetParameter(std::shared_ptr<Meta>& meta);
+    Status SetParameter(const std::shared_ptr<Meta>& meta);
+    Status Read(std::shared_ptr<AVBuffer>& buffer, size_t expectedLen);
+    Status GetSize(uint64_t& size);
+    Status SetAudioInterruptListener(const std::shared_ptr<AudioCaptureModuleCallback>& callback);
     Status SetAudioCapturerInfoChangeCallback(
-        const std::shared_ptr<AudioStandard::AudioCapturerInfoChangeCallback> &callback);
-    Status GetCurrentCapturerChangeInfo(AudioStandard::AudioCapturerChangeInfo &changeInfo);
+        const std::shared_ptr<AudioStandard::AudioCapturerInfoChangeCallback>& callback);
+    Status GetCurrentCapturerChangeInfo(AudioStandard::AudioCapturerChangeInfo& changeInfo);
     int32_t GetMaxAmplitude();
     void SetAudioSource(AudioStandard::SourceType source);
-    void SetFaultEvent(const std::string &errMsg);
-    void SetFaultEvent(const std::string &errMsg, int32_t ret);
-    void SetCallingInfo(int32_t appUid, int32_t appPid, const std::string &bundleName, uint64_t instanceId);
+    void SetFaultEvent(const std::string& errMsg);
+    void SetFaultEvent(const std::string& errMsg, int32_t ret);
+    void SetCallingInfo(int32_t appUid, int32_t appPid, const std::string& bundleName, uint64_t instanceId);
 
 private:
     Status DoDeinit();
@@ -66,27 +66,26 @@ private:
     bool AssignChannelNumIfSupported(const int32_t value);
     bool AssignSampleFmtIfSupported(const Plugins::AudioSampleFormat value);
 
-    void TrackMaxAmplitude(int16_t *data, int32_t size);
+    void TrackMaxAmplitude(int16_t* data, int32_t size);
 
     Mutex captureMutex_ {};
-    std::unique_ptr<OHOS::AudioStandard::AudioCapturer> audioCapturer_ {nullptr};
-    std::shared_ptr<AudioStandard::AudioCapturerInfoChangeCallback> audioCapturerInfoChangeCallback_{nullptr};
-    AudioStandard::AudioCapturerOptions options_{};
-    std::shared_ptr<AudioCaptureModuleCallback> audioCaptureModuleCallback_ {nullptr};
-    std::shared_ptr<AudioStandard::AudioCapturerCallback> audioInterruptCallback_ {nullptr};
-    int64_t bitRate_ {0};
-    int32_t appTokenId_ {0};
-    int32_t appUid_ {0};
-    int32_t appPid_ {0};
-    int64_t appFullTokenId_ {0};
-    size_t bufferSize_ {0};
-    int32_t maxAmplitude_ {0};
-    bool isTrackMaxAmplitude {false};
+    std::unique_ptr<OHOS::AudioStandard::AudioCapturer> audioCapturer_ { nullptr };
+    std::shared_ptr<AudioStandard::AudioCapturerInfoChangeCallback> audioCapturerInfoChangeCallback_ { nullptr };
+    AudioStandard::AudioCapturerOptions options_ {};
+    std::shared_ptr<AudioCaptureModuleCallback> audioCaptureModuleCallback_ { nullptr };
+    std::shared_ptr<AudioStandard::AudioCapturerCallback> audioInterruptCallback_ { nullptr };
+    int64_t bitRate_ { 0 };
+    int32_t appTokenId_ { 0 };
+    int32_t appUid_ { 0 };
+    int32_t appPid_ { 0 };
+    int64_t appFullTokenId_ { 0 };
+    size_t bufferSize_ { 0 };
+    int32_t maxAmplitude_ { 0 };
+    bool isTrackMaxAmplitude { false };
     std::string bundleName_;
-    uint64_t instanceId_{0};
+    uint64_t instanceId_ { 0 };
 };
 } // namespace AudioCaptureModule
 } // namespace Media
 } // namespace OHOS
 #endif // HISTREAMER_AUDIO_CAPTURE_MODULE_H
-

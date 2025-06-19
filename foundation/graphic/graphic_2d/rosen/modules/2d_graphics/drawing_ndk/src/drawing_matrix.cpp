@@ -83,8 +83,8 @@ OH_Drawing_Matrix* OH_Drawing_MatrixCreateTranslation(float dx, float dy)
     return (OH_Drawing_Matrix*)matrix;
 }
 
-void OH_Drawing_MatrixSetMatrix(OH_Drawing_Matrix* cMatrix, float scaleX, float skewX, float transX,
-    float skewY, float scaleY, float transY, float persp0, float persp1, float persp2)
+void OH_Drawing_MatrixSetMatrix(OH_Drawing_Matrix* cMatrix, float scaleX, float skewX, float transX, float skewY,
+    float scaleY, float transY, float persp0, float persp1, float persp2)
 {
     Matrix* matrix = CastToMatrix(cMatrix);
     if (matrix == nullptr) {
@@ -94,8 +94,8 @@ void OH_Drawing_MatrixSetMatrix(OH_Drawing_Matrix* cMatrix, float scaleX, float 
     matrix->SetMatrix(scaleX, skewX, transX, skewY, scaleY, transY, persp0, persp1, persp2);
 }
 
-bool OH_Drawing_MatrixSetRectToRect(OH_Drawing_Matrix* cMatrix, const OH_Drawing_Rect* src,
-    const OH_Drawing_Rect* dst, OH_Drawing_ScaleToFit stf)
+bool OH_Drawing_MatrixSetRectToRect(
+    OH_Drawing_Matrix* cMatrix, const OH_Drawing_Rect* src, const OH_Drawing_Rect* dst, OH_Drawing_ScaleToFit stf)
 {
     Matrix* matrix = CastToMatrix(cMatrix);
     if (matrix == nullptr || src == nullptr || dst == nullptr) {
@@ -104,7 +104,6 @@ bool OH_Drawing_MatrixSetRectToRect(OH_Drawing_Matrix* cMatrix, const OH_Drawing
     }
     return matrix->SetRectToRect(CastToRect(*src), CastToRect(*dst), static_cast<ScaleToFit>(stf));
 }
-
 
 void OH_Drawing_MatrixPreScale(OH_Drawing_Matrix* cMatrix, float sx, float sy, float px, float py)
 {
@@ -125,7 +124,6 @@ void OH_Drawing_MatrixPreTranslate(OH_Drawing_Matrix* cMatrix, float dx, float d
     }
     matrix->PreTranslate(dx, dy);
 }
-
 
 void OH_Drawing_MatrixPreRotate(OH_Drawing_Matrix* cMatrix, float degree, float px, float py)
 {
@@ -177,8 +175,7 @@ void OH_Drawing_MatrixReset(OH_Drawing_Matrix* cMatrix)
     matrix->Reset();
 }
 
-void OH_Drawing_MatrixConcat(OH_Drawing_Matrix* cTotal, const OH_Drawing_Matrix* cA,
-    const OH_Drawing_Matrix* cB)
+void OH_Drawing_MatrixConcat(OH_Drawing_Matrix* cTotal, const OH_Drawing_Matrix* cA, const OH_Drawing_Matrix* cB)
 {
     if (cTotal == nullptr || cA == nullptr || cB == nullptr) {
         g_drawingErrorCode = OH_DRAWING_ERROR_INVALID_PARAMETER;
@@ -267,8 +264,8 @@ bool OH_Drawing_MatrixIsEqual(OH_Drawing_Matrix* cMatrix, OH_Drawing_Matrix* oth
     return (*matrix == *otherMatrix);
 }
 
-bool OH_Drawing_MatrixSetPolyToPoly(OH_Drawing_Matrix* cMatrix, const OH_Drawing_Point2D* src,
-    const OH_Drawing_Point2D* dst, uint32_t count)
+bool OH_Drawing_MatrixSetPolyToPoly(
+    OH_Drawing_Matrix* cMatrix, const OH_Drawing_Point2D* src, const OH_Drawing_Point2D* dst, uint32_t count)
 {
     Matrix* matrix = CastToMatrix(cMatrix);
     if (matrix == nullptr) {
@@ -282,8 +279,8 @@ bool OH_Drawing_MatrixSetPolyToPoly(OH_Drawing_Matrix* cMatrix, const OH_Drawing
     return matrix->SetPolyToPoly(CastToPoint(src), CastToPoint(dst), count);
 }
 
-void OH_Drawing_MatrixMapPoints(const OH_Drawing_Matrix* cMatrix, const OH_Drawing_Point2D* src,
-    OH_Drawing_Point2D* dst, int count)
+void OH_Drawing_MatrixMapPoints(
+    const OH_Drawing_Matrix* cMatrix, const OH_Drawing_Point2D* src, OH_Drawing_Point2D* dst, int count)
 {
     if (src == nullptr || dst == nullptr || count <= 0) {
         g_drawingErrorCode = OH_DRAWING_ERROR_INVALID_PARAMETER;

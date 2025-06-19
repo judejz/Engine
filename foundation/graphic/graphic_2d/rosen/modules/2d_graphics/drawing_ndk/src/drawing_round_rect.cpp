@@ -64,8 +64,8 @@ static RoundRect::CornerPos CCornerPosCastToCornerPos(OH_Drawing_CornerPos pos)
     return roundPos;
 }
 
-void OH_Drawing_RoundRectSetCorner(OH_Drawing_RoundRect* cRoundRect, OH_Drawing_CornerPos pos,
-    OH_Drawing_Corner_Radii radiusXY)
+void OH_Drawing_RoundRectSetCorner(
+    OH_Drawing_RoundRect* cRoundRect, OH_Drawing_CornerPos pos, OH_Drawing_Corner_Radii radiusXY)
 {
     RoundRect* rounRect = CastToRoundRect(cRoundRect);
     if (rounRect == nullptr) {
@@ -84,14 +84,14 @@ OH_Drawing_Corner_Radii OH_Drawing_RoundRectGetCorner(OH_Drawing_RoundRect* cRou
     RoundRect* rounRect = CastToRoundRect(cRoundRect);
     if (rounRect == nullptr) {
         g_drawingErrorCode = OH_DRAWING_ERROR_INVALID_PARAMETER;
-        return {0, 0};
+        return { 0, 0 };
     }
     if (pos < CORNER_POS_TOP_LEFT || pos > CORNER_POS_BOTTOM_LEFT) {
         g_drawingErrorCode = OH_DRAWING_ERROR_PARAMETER_OUT_OF_RANGE;
-        return {0, 0};
+        return { 0, 0 };
     }
     Point radiusXY = rounRect->GetCornerRadius(CCornerPosCastToCornerPos(pos));
-    return {radiusXY.GetX(), radiusXY.GetY()};
+    return { radiusXY.GetX(), radiusXY.GetY() };
 }
 
 void OH_Drawing_RoundRectDestroy(OH_Drawing_RoundRect* cRoundRect)

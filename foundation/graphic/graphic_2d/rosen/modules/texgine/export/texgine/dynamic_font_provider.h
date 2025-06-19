@@ -47,7 +47,7 @@ public:
      *                    1 if the arguments are invalid
      *                    2 if the call to the internal API fails
      */
-    int LoadFont(const std::string& familyName, const void *data, size_t datalen) noexcept(true);
+    int LoadFont(const std::string& familyName, const void* data, size_t datalen) noexcept(true);
 
     std::shared_ptr<VariantFontStyleSet> MatchFamily(const std::string& familyName) noexcept(true) override;
 

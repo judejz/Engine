@@ -35,8 +35,8 @@ public:
     void SetNetId(uint16_t netId);
     void SetTimeoutMsec(int32_t baseTimeoutMsec);
     void SetRetryCount(uint8_t retryCount);
-    void SetServers(const std::vector<std::string> &servers);
-    void SetDomains(const std::vector<std::string> &domains);
+    void SetServers(const std::vector<std::string>& servers);
+    void SetDomains(const std::vector<std::string>& domains);
 
     uint16_t GetNetId() const;
     uint16_t GetTimeoutMsec() const;
@@ -44,9 +44,9 @@ public:
     std::vector<std::string> GetDomains() const;
     uint8_t GetRetryCount() const;
 
-    NetManagerStandard::LRUCache<AddrInfo> &GetCache();
+    NetManagerStandard::LRUCache<AddrInfo>& GetCache();
 
-    void SetCacheDelayed(const std::string &hostName);
+    void SetCacheDelayed(const std::string& hostName);
 
     bool IsIpv6Enable();
 
@@ -55,16 +55,16 @@ public:
 private:
     class DelayedTaskWrapper {
     public:
-        DelayedTaskWrapper(std::string hostName, NetManagerStandard::LRUCache<AddrInfo> &cache);
+        DelayedTaskWrapper(std::string hostName, NetManagerStandard::LRUCache<AddrInfo>& cache);
 
         void Execute() const;
 
-        bool operator<(const DelayedTaskWrapper &other) const;
+        bool operator<(const DelayedTaskWrapper& other) const;
 
     private:
         std::string hostName_;
 
-        NetManagerStandard::LRUCache<AddrInfo> &cache_;
+        NetManagerStandard::LRUCache<AddrInfo>& cache_;
     };
 
     uint16_t netId_;

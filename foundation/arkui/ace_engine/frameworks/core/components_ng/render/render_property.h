@@ -136,10 +136,11 @@ struct BorderImageProperty {
             "width", propBorderImage.value_or(AceType::MakeRefPtr<BorderImage>())->WidthToString().c_str());
         jsonBorderImage->Put(
             "outset", propBorderImage.value_or(AceType::MakeRefPtr<BorderImage>())->OutsetToString().c_str());
-        jsonBorderImage->Put("repeat", REPEAT_MODE[static_cast<int>(
-            propBorderImage.value_or(AceType::MakeRefPtr<BorderImage>())->GetRepeatMode())]);
-        jsonBorderImage->Put("fill", propBorderImage.value_or(AceType::MakeRefPtr<BorderImage>())
-            ->GetNeedFillCenter() ? "true" : "false");
+        jsonBorderImage->Put(
+            "repeat", REPEAT_MODE[static_cast<int>(
+                          propBorderImage.value_or(AceType::MakeRefPtr<BorderImage>())->GetRepeatMode())]);
+        jsonBorderImage->Put("fill",
+            propBorderImage.value_or(AceType::MakeRefPtr<BorderImage>())->GetNeedFillCenter() ? "true" : "false");
         json->PutExtAttr("borderImage", jsonBorderImage->ToString().c_str(), filter);
     }
 };

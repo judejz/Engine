@@ -28,7 +28,7 @@
 #include "avcodec_trace.h"
 
 namespace {
-constexpr OHOS::HiviewDFX::HiLogLabel LABEL = {LOG_CORE, LOG_DOMAIN_TEST, "YuvViewer"};
+constexpr OHOS::HiviewDFX::HiLogLabel LABEL = { LOG_CORE, LOG_DOMAIN_TEST, "YuvViewer" };
 }
 
 namespace OHOS {
@@ -56,7 +56,7 @@ int32_t YuvViewer::Create(SampleInfo sampleInfo)
 
     ret = CreateWindow();
     CHECK_AND_RETURN_RET_LOG(ret == AVCODEC_SAMPLE_ERR_OK, ret, "Create window failed");
-    
+
     return AVCODEC_SAMPLE_ERR_OK;
 }
 
@@ -81,17 +81,18 @@ int32_t YuvViewer::CreateWindow()
     rosenWindow_->Show();
     surfaceProducer = rosenWindow_->GetSurfaceNode()->GetSurface();
 
-    window_ = std::shared_ptr<NativeWindow>(reinterpret_cast<NativeWindow *>(
-        CreateNativeWindowFromSurface(&surfaceProducer)), [](NativeWindow *window) -> void { (void)window; });
+    window_ =
+        std::shared_ptr<NativeWindow>(reinterpret_cast<NativeWindow*>(CreateNativeWindowFromSurface(&surfaceProducer)),
+            [](NativeWindow* window) -> void { (void)window; });
 
     (void)OH_NativeWindow_NativeWindowHandleOpt(window_.get(), SET_TRANSFORM, 1); // 1: rotation 90°
-    (void)OH_NativeWindow_NativeWindowHandleOpt(window_.get(), SET_BUFFER_GEOMETRY,
-        sampleInfo_->videoWidth, sampleInfo_->videoHeight);
+    (void)OH_NativeWindow_NativeWindowHandleOpt(
+        window_.get(), SET_BUFFER_GEOMETRY, sampleInfo_->videoWidth, sampleInfo_->videoHeight);
     (void)OH_NativeWindow_NativeWindowHandleOpt(window_.get(), SET_USAGE,
-        NATIVEBUFFER_USAGE_CPU_READ | NATIVEBUFFER_USAGE_CPU_WRITE |
-        NATIVEBUFFER_USAGE_MEM_DMA | NATIVEBUFFER_USAGE_HW_RENDER);
-    (void)OH_NativeWindow_NativeWindowHandleOpt(window_.get(), SET_FORMAT,
-        ToGraphicPixelFormat(sampleInfo_->pixelFormat, sampleInfo_->profile));
+        NATIVEBUFFER_USAGE_CPU_READ | NATIVEBUFFER_USAGE_CPU_WRITE | NATIVEBUFFER_USAGE_MEM_DMA |
+            NATIVEBUFFER_USAGE_HW_RENDER);
+    (void)OH_NativeWindow_NativeWindowHandleOpt(
+        window_.get(), SET_FORMAT, ToGraphicPixelFormat(sampleInfo_->pixelFormat, sampleInfo_->profile));
 
     return AVCODEC_SAMPLE_ERR_OK;
 }
@@ -102,14 +103,14 @@ void YuvViewer::InputThread()
     int32_t frameCount = 0;
     while (true) {
         int fenceFd = -1;
-        OHNativeWindowBuffer *buffer = nullptr;
+        OHNativeWindowBuffer* buffer = nullptr;
         int32_t ret = OH_NativeWindow_NativeWindowRequestBuffer(window_.get(), &buffer, &fenceFd);
         CHECK_AND_CONTINUE_LOG(ret == 0 && buffer != nullptr, "RequestBuffer failed, ret: %{public}d", ret);
-        
+
         BufferHandle* bufferHandle = OH_NativeWindow_GetBufferHandleFromNative(buffer);
         CHECK_AND_BREAK_LOG(bufferHandle != nullptr, "Get buffer handle failed, thread out");
-        uint8_t *bufferAddr = static_cast<uint8_t *>(mmap(bufferHandle->virAddr, bufferHandle->size,
-            PROT_READ | PROT_WRITE, MAP_SHARED, bufferHandle->fd, 0));
+        uint8_t* bufferAddr = static_cast<uint8_t*>(
+            mmap(bufferHandle->virAddr, bufferHandle->size, PROT_READ | PROT_WRITE, MAP_SHARED, bufferHandle->fd, 0));
         CHECK_AND_BREAK_LOG(bufferAddr != MAP_FAILED, "Map native window buffer failed, thread out");
 
         CodecBufferInfo bufferInfo(bufferAddr);
@@ -121,7 +122,7 @@ void YuvViewer::InputThread()
 
         ThreadSleep(sampleInfo_->threadSleepMode == THREAD_SLEEP_MODE_INPUT_SLEEP, sampleInfo_->frameInterval);
 
-        ret = OH_NativeWindow_NativeWindowFlushBuffer(window_.get(), buffer, fenceFd, {nullptr, 0});
+        ret = OH_NativeWindow_NativeWindowFlushBuffer(window_.get(), buffer, fenceFd, { nullptr, 0 });
         CHECK_AND_BREAK_LOG(ret == 0, "Read frame failed, thread out");
 
         frameCount++;
@@ -130,6 +131,6 @@ void YuvViewer::InputThread()
     doneCond_.notify_all();
     AVCODEC_LOGI("Exit, frame count: %{public}u", frameCount);
 }
-} // Sample
-} // MediaAVCodec
-} // OHOS
+} // namespace Sample
+} // namespace MediaAVCodec
+} // namespace OHOS

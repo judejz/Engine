@@ -22,7 +22,6 @@
 namespace OHOS {
 namespace NetManagerStandard {
 class NetsysDnsReportCallback : public RefBase {
-
 public:
     virtual ~NetsysDnsReportCallback() {};
     virtual int32_t OnDnsResultReport(uint32_t size, const std::list<OHOS::NetsysNative::NetDnsResultReport>) = 0;

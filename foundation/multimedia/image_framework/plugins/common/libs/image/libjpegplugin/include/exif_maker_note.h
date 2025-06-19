@@ -57,7 +57,7 @@ public:
     static constexpr uint16_t HW_MNOTE_TAG_PITCH_ANGLE = 0x0204;
     static constexpr uint16_t HW_MNOTE_TAG_SCENE_FOOD_CONF = 0x0002;
     static constexpr uint16_t HW_MNOTE_TAG_SCENE_STAGE_CONF = 0x0003;
-    static constexpr uint16_t HW_MNOTE_TAG_SCENE_BLUE_SKY_CONF = 0x0004 ;
+    static constexpr uint16_t HW_MNOTE_TAG_SCENE_BLUE_SKY_CONF = 0x0004;
     static constexpr uint16_t HW_MNOTE_TAG_SCENE_GREEN_PLANT_CONF = 0x0005;
     static constexpr uint16_t HW_MNOTE_TAG_SCENE_BEACH_CONF = 0x0006;
     static constexpr uint16_t HW_MNOTE_TAG_SCENE_SNOW_CONF = 0x0007;
@@ -69,41 +69,41 @@ public:
     static constexpr uint16_t HW_MNOTE_TAG_FOCUS_MODE = 0x020D;
     const std::string DEFAULT_EXIF_VALUE = "default_exif_value";
     std::map<std::string, std::string> makerTagValueMap = {
-        {"HwMnoteCaptureMode", DEFAULT_EXIF_VALUE},
-        {"HwMnotePhysicalAperture", DEFAULT_EXIF_VALUE},
-        {"HwMnoteRollAngle", DEFAULT_EXIF_VALUE},
-        {"HwMnotePitchAngle", DEFAULT_EXIF_VALUE},
-        {"HwMnoteSceneFoodConf", DEFAULT_EXIF_VALUE},
-        {"HwMnoteSceneStageConf", DEFAULT_EXIF_VALUE},
-        {"HwMnoteSceneBlueSkyConf", DEFAULT_EXIF_VALUE},
-        {"HwMnoteSceneGreenPlantConf", DEFAULT_EXIF_VALUE},
-        {"HwMnoteSceneBeachConf", DEFAULT_EXIF_VALUE},
-        {"HwMnoteSceneSnowConf", DEFAULT_EXIF_VALUE},
-        {"HwMnoteSceneSunsetConf", DEFAULT_EXIF_VALUE},
-        {"HwMnoteSceneFlowersConf", DEFAULT_EXIF_VALUE},
-        {"HwMnoteSceneNightConf", DEFAULT_EXIF_VALUE},
-        {"HwMnoteSceneTextConf", DEFAULT_EXIF_VALUE},
-        {"HwMnoteFaceCount", DEFAULT_EXIF_VALUE},
-        {"HwMnoteFocusMode", DEFAULT_EXIF_VALUE},
+        { "HwMnoteCaptureMode", DEFAULT_EXIF_VALUE },
+        { "HwMnotePhysicalAperture", DEFAULT_EXIF_VALUE },
+        { "HwMnoteRollAngle", DEFAULT_EXIF_VALUE },
+        { "HwMnotePitchAngle", DEFAULT_EXIF_VALUE },
+        { "HwMnoteSceneFoodConf", DEFAULT_EXIF_VALUE },
+        { "HwMnoteSceneStageConf", DEFAULT_EXIF_VALUE },
+        { "HwMnoteSceneBlueSkyConf", DEFAULT_EXIF_VALUE },
+        { "HwMnoteSceneGreenPlantConf", DEFAULT_EXIF_VALUE },
+        { "HwMnoteSceneBeachConf", DEFAULT_EXIF_VALUE },
+        { "HwMnoteSceneSnowConf", DEFAULT_EXIF_VALUE },
+        { "HwMnoteSceneSunsetConf", DEFAULT_EXIF_VALUE },
+        { "HwMnoteSceneFlowersConf", DEFAULT_EXIF_VALUE },
+        { "HwMnoteSceneNightConf", DEFAULT_EXIF_VALUE },
+        { "HwMnoteSceneTextConf", DEFAULT_EXIF_VALUE },
+        { "HwMnoteFaceCount", DEFAULT_EXIF_VALUE },
+        { "HwMnoteFocusMode", DEFAULT_EXIF_VALUE },
     };
 
-    uint32_t Parser(ExifData *exif, const unsigned char *data, uint32_t size);
+    uint32_t Parser(ExifData* exif, const unsigned char* data, uint32_t size);
     [[nodiscard]] bool IsParsed() const;
 
 private:
-    static bool FindExifLocation(const unsigned char *data, uint32_t size, const unsigned char *&newData,
-        uint32_t &newSize);
-    static bool FindJpegAPP1(const unsigned char *data, uint32_t size, const unsigned char *&newData,
-        uint32_t &newSize);
-    uint32_t ParserMakerNote(ExifData* exif, bool &moreCheck);
-    uint32_t ParserMakerNote(const unsigned char *data, uint32_t size);
+    static bool FindExifLocation(
+        const unsigned char* data, uint32_t size, const unsigned char*& newData, uint32_t& newSize);
+    static bool FindJpegAPP1(
+        const unsigned char* data, uint32_t size, const unsigned char*& newData, uint32_t& newSize);
+    uint32_t ParserMakerNote(ExifData* exif, bool& moreCheck);
+    uint32_t ParserMakerNote(const unsigned char* data, uint32_t size);
 
 private:
     struct ExifItem {
-        uint16_t ifd {0};
-        uint16_t tag {0};
-        uint16_t format {0};
-        uint32_t count {0};
+        uint16_t ifd { 0 };
+        uint16_t tag { 0 };
+        uint16_t format { 0 };
+        uint32_t count { 0 };
         std::vector<unsigned char> data;
 
     public:
@@ -112,48 +112,48 @@ private:
         ~ExifItem();
         ExifItem& operator=(const ExifItem& item);
 
-        bool GetValue(std::string &value, const ExifByteOrder &order, bool mock = false);
-        bool GetValue(std::string &value, ExifData *exifData, bool mock = false);
-        void Dump(const std::string &info, const ExifByteOrder &order);
+        bool GetValue(std::string& value, const ExifByteOrder& order, bool mock = false);
+        bool GetValue(std::string& value, ExifData* exifData, bool mock = false);
+        void Dump(const std::string& info, const ExifByteOrder& order);
 
-        static bool GetValue(std::string &value, const ExifByteOrder &order, ExifItem &item, bool mock = false);
-        static bool GetValue(std::string &value, ExifData *exifData, ExifItem &item, bool mock = false);
-        static void Dump(const std::string &info, const ExifItem &item, const ExifByteOrder &order);
+        static bool GetValue(std::string& value, const ExifByteOrder& order, ExifItem& item, bool mock = false);
+        static bool GetValue(std::string& value, ExifData* exifData, ExifItem& item, bool mock = false);
+        static void Dump(const std::string& info, const ExifItem& item, const ExifByteOrder& order);
 
     private:
         void CopyItem(const ExifItem& item);
 
-        static bool GetValue(std::string &value, ExifContent *exifContent, ExifItem &item, bool &mock);
-        static bool GetValue(std::string &value, ExifEntry *exifEntry, ExifItem &item, bool &mock);
+        static bool GetValue(std::string& value, ExifContent* exifContent, ExifItem& item, bool& mock);
+        static bool GetValue(std::string& value, ExifEntry* exifEntry, ExifItem& item, bool& mock);
     };
 
-    bool IsHwMakerNote(const unsigned char *data, uint32_t size);
+    bool IsHwMakerNote(const unsigned char* data, uint32_t size);
     bool ParserHwMakerNote();
     bool ParserIFD(uint32_t offset, uint32_t ifd, uint32_t deep = 0);
     bool ParserItem(uint32_t offset, uint32_t ifd, uint32_t deep = 0);
-    bool SetValue(const ExifItem &entry, const std::string &value);
+    bool SetValue(const ExifItem& entry, const std::string& value);
 
 private:
-    bool GetUInt16AndMove(uint32_t &offset, uint16_t &value);
-    bool GetUInt32AndMove(uint32_t &offset, uint32_t &value);
-    bool GetDataAndMove(size_t &offset, size_t count, std::vector<unsigned char> &value);
-    bool GetUInt16(uint32_t offset, uint16_t &value);
-    bool GetUInt32(uint32_t offset, uint32_t &value);
-    bool GetData(size_t offset, size_t count, std::vector<unsigned char> &value);
+    bool GetUInt16AndMove(uint32_t& offset, uint16_t& value);
+    bool GetUInt32AndMove(uint32_t& offset, uint32_t& value);
+    bool GetDataAndMove(size_t& offset, size_t count, std::vector<unsigned char>& value);
+    bool GetUInt16(uint32_t offset, uint16_t& value);
+    bool GetUInt32(uint32_t offset, uint32_t& value);
+    bool GetData(size_t offset, size_t count, std::vector<unsigned char>& value);
 
-    static bool GetUInt16(const std::vector<unsigned char> &buffer, ExifByteOrder order,
-        size_t offset, uint16_t &value);
-    static bool GetUInt32(const std::vector<unsigned char> &buffer, ExifByteOrder order,
-        size_t offset, uint32_t &value);
-    static bool GetData(const std::vector<unsigned char> &buffer, size_t offset, size_t count,
-        std::vector<unsigned char> &value);
+    static bool GetUInt16(
+        const std::vector<unsigned char>& buffer, ExifByteOrder order, size_t offset, uint16_t& value);
+    static bool GetUInt32(
+        const std::vector<unsigned char>& buffer, ExifByteOrder order, size_t offset, uint32_t& value);
+    static bool GetData(
+        const std::vector<unsigned char>& buffer, size_t offset, size_t count, std::vector<unsigned char>& value);
 
-    static std::string Dump(const std::vector<unsigned char> &data, uint32_t offset = 0, uint32_t sum = UINT32_MAX);
+    static std::string Dump(const std::vector<unsigned char>& data, uint32_t offset = 0, uint32_t sum = UINT32_MAX);
 
     std::vector<unsigned char> makerNote_;
-    ExifByteOrder order_ {ExifByteOrder::EXIF_BYTE_ORDER_INTEL};
-    uint32_t tiff_offset_ {0};
-    uint32_t ifd0_offset_ {0};
+    ExifByteOrder order_ { ExifByteOrder::EXIF_BYTE_ORDER_INTEL };
+    uint32_t tiff_offset_ { 0 };
+    uint32_t ifd0_offset_ { 0 };
 
     std::vector<ExifItem> items_;
 };

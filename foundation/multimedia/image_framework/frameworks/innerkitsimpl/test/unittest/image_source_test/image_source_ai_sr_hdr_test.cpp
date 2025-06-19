@@ -67,10 +67,11 @@ public:
     {
         return returnValue_;
     }
-    bool CheckFormat(const void *headerData, uint32_t dataSize) override
+    bool CheckFormat(const void* headerData, uint32_t dataSize) override
     {
         return returnBool_;
     }
+
 private:
     std::string returnString_ = "";
     uint32_t returnValue_ = 0;
@@ -86,6 +87,7 @@ public:
     {
         returnVoid_ = event;
     }
+
 private:
     int returnVoid_;
 };
@@ -100,8 +102,7 @@ HWTEST_F(ImageSourceAiTest, AisrTestLargerHigh, TestSize.Level3)
     GTEST_LOG_(INFO) << "ImageSourceAiTest: AisrTestLargerHigh start";
     uint32_t errorCode = 0;
     SourceOptions opts;
-    std::unique_ptr<ImageSource> imageSource =
-            ImageSource::CreateImageSource(IMAGE_INPUT_JPEG_PATH, opts, errorCode);
+    std::unique_ptr<ImageSource> imageSource = ImageSource::CreateImageSource(IMAGE_INPUT_JPEG_PATH, opts, errorCode);
     ASSERT_EQ(errorCode, SUCCESS);
     ASSERT_NE(imageSource.get(), nullptr);
 
@@ -140,8 +141,7 @@ HWTEST_F(ImageSourceAiTest, AisrTestLargerMiddle, TestSize.Level3)
     GTEST_LOG_(INFO) << "ImageSourceAiTest: AisrTestLargerMiddle start";
     uint32_t errorCode = 0;
     SourceOptions opts;
-    std::unique_ptr<ImageSource> imageSource =
-            ImageSource::CreateImageSource(IMAGE_INPUT_JPEG_PATH, opts, errorCode);
+    std::unique_ptr<ImageSource> imageSource = ImageSource::CreateImageSource(IMAGE_INPUT_JPEG_PATH, opts, errorCode);
     ASSERT_EQ(errorCode, SUCCESS);
     ASSERT_NE(imageSource.get(), nullptr);
 
@@ -180,8 +180,7 @@ HWTEST_F(ImageSourceAiTest, AisrTestLargerLow, TestSize.Level3)
     GTEST_LOG_(INFO) << "ImageSourceAiTest: AisrTestLargerLow start";
     uint32_t errorCode = 0;
     SourceOptions opts;
-    std::unique_ptr<ImageSource> imageSource =
-            ImageSource::CreateImageSource(IMAGE_INPUT_JPEG_PATH, opts, errorCode);
+    std::unique_ptr<ImageSource> imageSource = ImageSource::CreateImageSource(IMAGE_INPUT_JPEG_PATH, opts, errorCode);
     ASSERT_EQ(errorCode, SUCCESS);
     ASSERT_NE(imageSource.get(), nullptr);
 
@@ -219,7 +218,7 @@ HWTEST_F(ImageSourceAiTest, AisrTestSmallerHigh, TestSize.Level3)
     uint32_t errorCode = 0;
     SourceOptions opts;
     std::unique_ptr<ImageSource> imageSource =
-            ImageSource::CreateImageSource(IMAGE_INPUT_HDR_PIC1_PATH, opts, errorCode);
+        ImageSource::CreateImageSource(IMAGE_INPUT_HDR_PIC1_PATH, opts, errorCode);
     ASSERT_EQ(errorCode, SUCCESS);
     ASSERT_NE(imageSource.get(), nullptr);
 
@@ -257,7 +256,7 @@ HWTEST_F(ImageSourceAiTest, AisrTestSmallerMiddle, TestSize.Level3)
     uint32_t errorCode = 0;
     SourceOptions opts;
     std::unique_ptr<ImageSource> imageSource =
-            ImageSource::CreateImageSource(IMAGE_INPUT_HDR_PIC1_PATH, opts, errorCode);
+        ImageSource::CreateImageSource(IMAGE_INPUT_HDR_PIC1_PATH, opts, errorCode);
     ASSERT_EQ(errorCode, SUCCESS);
     ASSERT_NE(imageSource.get(), nullptr);
 
@@ -295,7 +294,7 @@ HWTEST_F(ImageSourceAiTest, AisrTestSmallerLow, TestSize.Level3)
     uint32_t errorCode = 0;
     SourceOptions opts;
     std::unique_ptr<ImageSource> imageSource =
-            ImageSource::CreateImageSource(IMAGE_INPUT_HDR_PIC1_PATH, opts, errorCode);
+        ImageSource::CreateImageSource(IMAGE_INPUT_HDR_PIC1_PATH, opts, errorCode);
     ASSERT_EQ(errorCode, SUCCESS);
     ASSERT_NE(imageSource.get(), nullptr);
 
@@ -332,8 +331,7 @@ HWTEST_F(ImageSourceAiTest, AisrTestEqual, TestSize.Level3)
 {
     uint32_t errorCode = 0;
     SourceOptions opts;
-    std::unique_ptr<ImageSource> imageSource =
-            ImageSource::CreateImageSource(IMAGE_INPUT_JPEG_PATH, opts, errorCode);
+    std::unique_ptr<ImageSource> imageSource = ImageSource::CreateImageSource(IMAGE_INPUT_JPEG_PATH, opts, errorCode);
     ASSERT_EQ(errorCode, SUCCESS);
     ASSERT_NE(imageSource.get(), nullptr);
 
@@ -371,7 +369,7 @@ HWTEST_F(ImageSourceAiTest, HdrTestBase, TestSize.Level3)
     uint32_t errorCode = 0;
     SourceOptions opts;
     std::unique_ptr<ImageSource> imageSource =
-            ImageSource::CreateImageSource(IMAGE_INPUT_HDR_PIC1_PATH, opts, errorCode);
+        ImageSource::CreateImageSource(IMAGE_INPUT_HDR_PIC1_PATH, opts, errorCode);
     ASSERT_EQ(errorCode, SUCCESS);
     ASSERT_NE(imageSource.get(), nullptr);
 
@@ -412,7 +410,7 @@ HWTEST_F(ImageSourceAiTest, HdrTest720p, TestSize.Level3)
     uint32_t errorCode = 0;
     SourceOptions opts;
     std::unique_ptr<ImageSource> imageSource =
-            ImageSource::CreateImageSource(IMAGE_INPUT_NON_HDR_PIC_PATH, opts, errorCode);
+        ImageSource::CreateImageSource(IMAGE_INPUT_NON_HDR_PIC_PATH, opts, errorCode);
     ASSERT_EQ(errorCode, SUCCESS);
     ASSERT_NE(imageSource.get(), nullptr);
 
@@ -451,7 +449,7 @@ HWTEST_F(ImageSourceAiTest, SrHdrTestLargerHigh, TestSize.Level3)
     uint32_t errorCode = 0;
     SourceOptions opts;
     std::unique_ptr<ImageSource> imageSource =
-            ImageSource::CreateImageSource(IMAGE_INPUT_HDR_PIC1_PATH, opts, errorCode);
+        ImageSource::CreateImageSource(IMAGE_INPUT_HDR_PIC1_PATH, opts, errorCode);
     ASSERT_EQ(errorCode, SUCCESS);
     ASSERT_NE(imageSource.get(), nullptr);
 
@@ -491,7 +489,7 @@ HWTEST_F(ImageSourceAiTest, SrHdrTestLargerMiddle, TestSize.Level3)
     uint32_t errorCode = 0;
     SourceOptions opts;
     std::unique_ptr<ImageSource> imageSource =
-            ImageSource::CreateImageSource(IMAGE_INPUT_HDR_PIC1_PATH, opts, errorCode);
+        ImageSource::CreateImageSource(IMAGE_INPUT_HDR_PIC1_PATH, opts, errorCode);
     ASSERT_EQ(errorCode, SUCCESS);
     ASSERT_NE(imageSource.get(), nullptr);
 
@@ -531,7 +529,7 @@ HWTEST_F(ImageSourceAiTest, SrHdrTestLargerLow, TestSize.Level3)
     uint32_t errorCode = 0;
     SourceOptions opts;
     std::unique_ptr<ImageSource> imageSource =
-            ImageSource::CreateImageSource(IMAGE_INPUT_HDR_PIC1_PATH, opts, errorCode);
+        ImageSource::CreateImageSource(IMAGE_INPUT_HDR_PIC1_PATH, opts, errorCode);
     ASSERT_EQ(errorCode, SUCCESS);
     ASSERT_NE(imageSource.get(), nullptr);
 
@@ -571,7 +569,7 @@ HWTEST_F(ImageSourceAiTest, SrHdrTestSmallerHigh, TestSize.Level3)
     uint32_t errorCode = 0;
     SourceOptions opts;
     std::unique_ptr<ImageSource> imageSource =
-            ImageSource::CreateImageSource(IMAGE_INPUT_HDR_PIC1_PATH, opts, errorCode);
+        ImageSource::CreateImageSource(IMAGE_INPUT_HDR_PIC1_PATH, opts, errorCode);
     ASSERT_EQ(errorCode, SUCCESS);
     ASSERT_NE(imageSource.get(), nullptr);
 
@@ -611,7 +609,7 @@ HWTEST_F(ImageSourceAiTest, SrHdrTestSmallerMiddle, TestSize.Level3)
     uint32_t errorCode = 0;
     SourceOptions opts;
     std::unique_ptr<ImageSource> imageSource =
-            ImageSource::CreateImageSource(IMAGE_INPUT_HDR_PIC1_PATH, opts, errorCode);
+        ImageSource::CreateImageSource(IMAGE_INPUT_HDR_PIC1_PATH, opts, errorCode);
     ASSERT_EQ(errorCode, SUCCESS);
     ASSERT_NE(imageSource.get(), nullptr);
 
@@ -651,7 +649,7 @@ HWTEST_F(ImageSourceAiTest, SrHdrTestSmallerLow, TestSize.Level3)
     uint32_t errorCode = 0;
     SourceOptions opts;
     std::unique_ptr<ImageSource> imageSource =
-            ImageSource::CreateImageSource(IMAGE_INPUT_HDR_PIC1_PATH, opts, errorCode);
+        ImageSource::CreateImageSource(IMAGE_INPUT_HDR_PIC1_PATH, opts, errorCode);
     ASSERT_EQ(errorCode, SUCCESS);
     ASSERT_NE(imageSource.get(), nullptr);
 
@@ -680,5 +678,5 @@ HWTEST_F(ImageSourceAiTest, SrHdrTestSmallerLow, TestSize.Level3)
     ASSERT_EQ(desiredWidth, pixelMap->GetWidth());
     ASSERT_EQ(desiredHeight, pixelMap->GetHeight());
 }
-} // namespace Multimedia
+} // namespace Media
 } // namespace OHOS

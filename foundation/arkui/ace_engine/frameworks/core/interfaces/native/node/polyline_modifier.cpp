@@ -50,16 +50,16 @@ void ResetPoints(ArkUINodeHandle node)
 namespace NodeModifier {
 const ArkUIPolylineModifier* GetPolylineModifier()
 {
-    static const ArkUIPolylineModifier modifier = {SetPoints, ResetPoints};
+    static const ArkUIPolylineModifier modifier = { SetPoints, ResetPoints };
 
     return &modifier;
 }
 
 const CJUIPolylineModifier* GetCJUIPolylineModifier()
 {
-    static const CJUIPolylineModifier modifier = {SetPoints, ResetPoints};
+    static const CJUIPolylineModifier modifier = { SetPoints, ResetPoints };
 
     return &modifier;
 }
-}
-}
+} // namespace NodeModifier
+} // namespace OHOS::Ace::NG

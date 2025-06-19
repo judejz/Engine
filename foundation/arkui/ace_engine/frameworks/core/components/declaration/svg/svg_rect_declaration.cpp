@@ -51,26 +51,18 @@ bool SvgRectDeclaration::SetSpecializedValue(const std::pair<std::string, std::s
             [](const std::string& val, SvgRectDeclaration& declaration) {
                 declaration.SetHeight(declaration.ParseDimension(val));
             } },
-        { DOM_SVG_RX,
-            [](const std::string& val, SvgRectDeclaration& declaration) {
-                declaration.SetRx(declaration.ParseDimension(val));
-            } },
-        { DOM_SVG_RY,
-            [](const std::string& val, SvgRectDeclaration& declaration) {
-                declaration.SetRy(declaration.ParseDimension(val));
-            } },
+        { DOM_SVG_RX, [](const std::string& val,
+                          SvgRectDeclaration& declaration) { declaration.SetRx(declaration.ParseDimension(val)); } },
+        { DOM_SVG_RY, [](const std::string& val,
+                          SvgRectDeclaration& declaration) { declaration.SetRy(declaration.ParseDimension(val)); } },
         { DOM_SVG_WIDTH,
             [](const std::string& val, SvgRectDeclaration& declaration) {
                 declaration.SetWidth(declaration.ParseDimension(val));
             } },
-        { DOM_SVG_X,
-            [](const std::string& val, SvgRectDeclaration& declaration) {
-                declaration.SetX(declaration.ParseDimension(val));
-            } },
-        { DOM_SVG_Y,
-            [](const std::string& val, SvgRectDeclaration& declaration) {
-                declaration.SetY(declaration.ParseDimension(val));
-            } },
+        { DOM_SVG_X, [](const std::string& val,
+                         SvgRectDeclaration& declaration) { declaration.SetX(declaration.ParseDimension(val)); } },
+        { DOM_SVG_Y, [](const std::string& val,
+                         SvgRectDeclaration& declaration) { declaration.SetY(declaration.ParseDimension(val)); } },
     };
     auto attrIter = BinarySearchFindIndex(attrs, ArraySize(attrs), attr.first.c_str());
     if (attrIter != -1) {

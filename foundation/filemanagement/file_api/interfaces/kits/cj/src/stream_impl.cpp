@@ -29,7 +29,7 @@ std::tuple<int, std::unique_ptr<char[]>, size_t> DecodeString(const std::string&
 {
     std::unique_ptr<char[]> buf = std::make_unique<char[]>(buffer.length() + 1);
     if (!buf) {
-        return { ENOMEM, nullptr, 0};
+        return { ENOMEM, nullptr, 0 };
     }
 
     for (size_t i = 0; i < buffer.length(); i++) {
@@ -39,7 +39,7 @@ std::tuple<int, std::unique_ptr<char[]>, size_t> DecodeString(const std::string&
     if (encode == "utf-8") {
         return make_tuple(SUCCESS_CODE, move(buf), buffer.length());
     } else {
-        return { EINVAL, nullptr, 0};
+        return { EINVAL, nullptr, 0 };
     }
 }
 
@@ -59,10 +59,10 @@ std::tuple<int, size_t> GetActualLen(size_t bufLen, size_t bufOff, int64_t offse
     return { SUCCESS_CODE, retLen };
 }
 
-tuple<int, unique_ptr<char[]>, void *, size_t, int64_t> GetWriteArg(const std::string& buffer, int64_t length,
-    int64_t offset, const std::string& encode)
+tuple<int, unique_ptr<char[]>, void*, size_t, int64_t> GetWriteArg(
+    const std::string& buffer, int64_t length, int64_t offset, const std::string& encode)
 {
-    void *buf = nullptr;
+    void* buf = nullptr;
 
     auto [decodeState, bufferGuard, bufLen] = DecodeString(buffer, encode);
     if (decodeState != SUCCESS_CODE) {
@@ -132,36 +132,36 @@ int StreamImpl::Flush()
     return SUCCESS_CODE;
 }
 
-tuple<int, int64_t> ReadImpl(std::unique_ptr<char[]> &buf, size_t len, FILE* filp, uint8_t* buffer)
+tuple<int, int64_t> ReadImpl(std::unique_ptr<char[]>& buf, size_t len, FILE* filp, uint8_t* buffer)
 {
     size_t actLen = fread(buf.get(), sizeof(char), len, filp);
     if ((actLen != static_cast<size_t>(len) && !feof(filp)) || ferror(filp)) {
         LOGE("Invalid buffer size and pointer, actlen: %{public}zu", actLen);
-        return {GetErrorCode(EIO), 0};
+        return { GetErrorCode(EIO), 0 };
     }
     if (actLen != 0) {
         int ret = memcpy_s(buffer, actLen, buf.get(), actLen);
         if (ret != 0) {
-            return {GetErrorCode(EIO), 0};
+            return { GetErrorCode(EIO), 0 };
         }
     }
-    return {SUCCESS_CODE, static_cast<int64_t>(actLen)};
+    return { SUCCESS_CODE, static_cast<int64_t>(actLen) };
 }
 
 tuple<int, int64_t> StreamImpl::ReadCur(uint8_t* buffer, size_t buLen, int64_t length)
 {
     if (!fp_) {
         LOGE("Stream may have been closed");
-        return {GetErrorCode(EIO), 0};
+        return { GetErrorCode(EIO), 0 };
     }
 
-    FILE *filp = nullptr;
+    FILE* filp = nullptr;
     filp = fp_.get();
 
     auto [state, buf, len, offsetResult] = GetReadArg(static_cast<size_t>(buLen), length, 0.0);
     if (state != SUCCESS_CODE) {
         LOGE("Failed to resolve buf and options");
-        return {GetErrorCode(state), 0};
+        return { GetErrorCode(state), 0 };
     }
 
     return ReadImpl(buf, len, filp, buffer);
@@ -171,23 +171,23 @@ tuple<int, int64_t> StreamImpl::Read(uint8_t* buffer, size_t buLen, int64_t leng
 {
     if (!fp_) {
         LOGE("Stream may have been closed");
-        return {GetErrorCode(EIO), 0};
+        return { GetErrorCode(EIO), 0 };
     }
 
-    FILE *filp = nullptr;
+    FILE* filp = nullptr;
     filp = fp_.get();
 
     auto [state, buf, len, offsetResult] = GetReadArg(static_cast<size_t>(buLen), length, offset);
     if (state != SUCCESS_CODE) {
         LOGE("Failed to resolve buf and options");
-        return {GetErrorCode(state), 0};
+        return { GetErrorCode(state), 0 };
     }
 
     if (offsetResult >= 0) {
         int result = fseek(filp, static_cast<long>(offsetResult), SEEK_SET);
         if (result < 0) {
             LOGE("Failed to set the offset location of the file stream pointer, ret: %{public}d", result);
-            return {GetErrorCode(errno), 0};
+            return { GetErrorCode(errno), 0 };
         }
     }
     return ReadImpl(buf, len, filp, buffer);
@@ -195,53 +195,51 @@ tuple<int, int64_t> StreamImpl::Read(uint8_t* buffer, size_t buLen, int64_t leng
 
 tuple<int, int64_t> StreamImpl::WriteCur(const std::string& buffer, int64_t length, const std::string& encode)
 {
-    FILE *filp = nullptr;
+    FILE* filp = nullptr;
     filp = fp_.get();
 
-    auto [state, bufGuard, buf, len, offsetResult] =
-        GetWriteArg(buffer, length, 0.0, encode);
+    auto [state, bufGuard, buf, len, offsetResult] = GetWriteArg(buffer, length, 0.0, encode);
     if (state != SUCCESS_CODE) {
         LOGE("Failed to resolve buf and options");
-        return {GetErrorCode(state), 0};
+        return { GetErrorCode(state), 0 };
     }
 
     size_t writeLen = fwrite(buf, 1, len, filp);
     if ((writeLen == 0) && (writeLen != len)) {
         LOGE("Failed to fwrite stream");
-        return {GetErrorCode(EIO), 0};
+        return { GetErrorCode(EIO), 0 };
     }
-    return {SUCCESS_CODE, static_cast<int64_t>(writeLen)};
+    return { SUCCESS_CODE, static_cast<int64_t>(writeLen) };
 }
 
-tuple<int, int64_t> StreamImpl::Write(const std::string& buffer, int64_t length, int64_t offset,
-    const std::string& encode)
+tuple<int, int64_t> StreamImpl::Write(
+    const std::string& buffer, int64_t length, int64_t offset, const std::string& encode)
 {
-    FILE *filp = nullptr;
+    FILE* filp = nullptr;
     filp = fp_.get();
 
-    auto [state, bufGuard, buf, len, offsetResult] =
-        GetWriteArg(buffer, length, offset, encode);
+    auto [state, bufGuard, buf, len, offsetResult] = GetWriteArg(buffer, length, offset, encode);
     if (state != SUCCESS_CODE) {
         LOGE("Failed to resolve buf and options");
-        return {GetErrorCode(state), 0};
+        return { GetErrorCode(state), 0 };
     }
 
     if (offsetResult >= 0) {
         int ret = fseek(filp, static_cast<long>(offsetResult), SEEK_SET);
         if (ret < 0) {
             LOGE("Failed to set the offset location of the file stream pointer, ret: %{public}d", ret);
-            return {GetErrorCode(errno), 0};
+            return { GetErrorCode(errno), 0 };
         }
     }
 
     size_t writeLen = fwrite(buf, 1, len, filp);
     if ((writeLen == 0) && (writeLen != len)) {
         LOGE("Failed to fwrite stream");
-        return {GetErrorCode(EIO), 0};
+        return { GetErrorCode(EIO), 0 };
     }
-    return {SUCCESS_CODE, static_cast<int64_t>(writeLen)};
+    return { SUCCESS_CODE, static_cast<int64_t>(writeLen) };
 }
 
-}
-}
-}
+} // namespace FileFs
+} // namespace CJSystemapi
+} // namespace OHOS

@@ -117,7 +117,7 @@ public:
      *
      * @since 9
      */
-    InputEvent(const InputEvent &other);
+    InputEvent(const InputEvent& other);
 
     /**
      * Virtual destructor of InputEvent
@@ -362,7 +362,7 @@ public:
      * @return void
      * @since 10
      */
-    void GetExtraData(std::shared_ptr<const uint8_t[]> &data, uint32_t &length) const;
+    void GetExtraData(std::shared_ptr<const uint8_t[]>& data, uint32_t& length) const;
 
     /**
      * @brief Checks whether the "Processed feedback" of this event is enabled or not.
@@ -387,7 +387,7 @@ public:
      * @return Returns <b>true</b> if the data is successfully written; returns <b>false</b> otherwise.
      * @since 9
      */
-    bool WriteToParcel(Parcel &out) const;
+    bool WriteToParcel(Parcel& out) const;
 
     /**
      * @brief Reads data from a <b>Parcel</b> object.
@@ -395,7 +395,7 @@ public:
      * @return Returns <b>true</b> if the data is successfully read; returns <b>false</b> otherwise.
      * @since 9
      */
-    bool ReadFromParcel(Parcel &in);
+    bool ReadFromParcel(Parcel& in);
 
 protected:
     /**

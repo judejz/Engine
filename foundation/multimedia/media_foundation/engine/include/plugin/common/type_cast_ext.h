@@ -19,7 +19,7 @@
 #include <string_view>
 #include <memory>
 #include <typeinfo>
-#include<string>
+#include <string>
 
 namespace OHOS {
 namespace Media {
@@ -62,8 +62,8 @@ inline std::shared_ptr<T> ReinterpretPointerCast(const std::shared_ptr<U>& ptr) 
 {
     return std::shared_ptr<T>(ptr, reinterpret_cast<T*>(ptr.get()));
 }
-} // Plugin
-} // Media
-} // OHOS
+} // namespace Plugin
+} // namespace Media
+} // namespace OHOS
 
 #endif // HISTREAMER_PLUGIN_TYPE_INFO_EXT_H

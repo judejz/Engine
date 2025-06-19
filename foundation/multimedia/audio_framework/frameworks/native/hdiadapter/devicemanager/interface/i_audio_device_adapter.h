@@ -37,8 +37,8 @@ public:
     IAudioDeviceAdapterCallback() = default;
     virtual ~IAudioDeviceAdapterCallback() = default;
 
-    virtual void OnAudioParamChange(const std::string &adapterName, const AudioParamKey key,
-        const std::string &condition, const std::string &value) = 0;
+    virtual void OnAudioParamChange(const std::string& adapterName, const AudioParamKey key,
+        const std::string& condition, const std::string& value) = 0;
 };
 
 class IAudioDeviceAdapter {
@@ -48,18 +48,17 @@ public:
 
     virtual int32_t Init() = 0;
     virtual int32_t RegExtraParamObserver() = 0;
-    virtual int32_t CreateRender(const AudioDeviceDescriptor &devDesc, const AudioSampleAttributes &attr,
-        sptr<IAudioRender> &audioRender, IAudioDeviceAdapterCallback *renderCb, uint32_t &renderId) = 0;
-    virtual void DestroyRender(sptr<IAudioRender> audioRender, uint32_t &renderId) = 0;
-    virtual int32_t CreateCapture(const AudioDeviceDescriptor &devDesc, const AudioSampleAttributes &attr,
-        sptr<IAudioCapture> &audioCapture, IAudioDeviceAdapterCallback *captureCb, uint32_t &captureId) = 0;
-    virtual void DestroyCapture(sptr<IAudioCapture> audioCapture, uint32_t &captureId) = 0;
-    virtual void SetAudioParameter(const AudioParamKey key, const std::string &condition,
-        const std::string &value) = 0;
-    virtual std::string GetAudioParameter(const AudioParamKey key, const std::string &condition) = 0;
-    virtual int32_t UpdateAudioRoute(const AudioRoute &route) = 0;
+    virtual int32_t CreateRender(const AudioDeviceDescriptor& devDesc, const AudioSampleAttributes& attr,
+        sptr<IAudioRender>& audioRender, IAudioDeviceAdapterCallback* renderCb, uint32_t& renderId) = 0;
+    virtual void DestroyRender(sptr<IAudioRender> audioRender, uint32_t& renderId) = 0;
+    virtual int32_t CreateCapture(const AudioDeviceDescriptor& devDesc, const AudioSampleAttributes& attr,
+        sptr<IAudioCapture>& audioCapture, IAudioDeviceAdapterCallback* captureCb, uint32_t& captureId) = 0;
+    virtual void DestroyCapture(sptr<IAudioCapture> audioCapture, uint32_t& captureId) = 0;
+    virtual void SetAudioParameter(const AudioParamKey key, const std::string& condition, const std::string& value) = 0;
+    virtual std::string GetAudioParameter(const AudioParamKey key, const std::string& condition) = 0;
+    virtual int32_t UpdateAudioRoute(const AudioRoute& route) = 0;
     virtual int32_t Release() = 0;
 };
-}  // namespace AudioStandard
-}  // namespace OHOS
+} // namespace AudioStandard
+} // namespace OHOS
 #endif // I_AUDIO_DEVICE_ADAPTER_H

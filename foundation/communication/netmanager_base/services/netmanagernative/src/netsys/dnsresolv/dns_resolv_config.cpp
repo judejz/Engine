@@ -16,26 +16,24 @@
 #include "dns_resolv_config.h"
 
 namespace OHOS::nmd {
-DnsResolvConfig::DelayedTaskWrapper::DelayedTaskWrapper(std::string hostName,
-                                                        NetManagerStandard::LRUCache<AddrInfo> &cache)
+DnsResolvConfig::DelayedTaskWrapper::DelayedTaskWrapper(
+    std::string hostName, NetManagerStandard::LRUCache<AddrInfo>& cache)
     : hostName_(std::move(hostName)), cache_(cache)
-{
-}
+{}
 
 void DnsResolvConfig::DelayedTaskWrapper::Execute() const
 {
     cache_.Delete(hostName_);
 }
 
-bool DnsResolvConfig::DelayedTaskWrapper::operator<(const DelayedTaskWrapper &other) const
+bool DnsResolvConfig::DelayedTaskWrapper::operator<(const DelayedTaskWrapper& other) const
 {
     return hostName_ < other.hostName_;
 }
 
 DnsResolvConfig::DnsResolvConfig()
     : netId_(0), netIdIsSet_(false), revisionId_(0), timeoutMsec_(0), retryCount_(0), isIpv6Enable_(false)
-{
-}
+{}
 
 void DnsResolvConfig::EnableIpv6()
 {
@@ -81,7 +79,7 @@ uint8_t DnsResolvConfig::GetRetryCount() const
     return retryCount_;
 }
 
-void DnsResolvConfig::SetServers(const std::vector<std::string> &servers)
+void DnsResolvConfig::SetServers(const std::vector<std::string>& servers)
 {
     nameServers_ = servers;
     revisionId_++;
@@ -92,7 +90,7 @@ std::vector<std::string> DnsResolvConfig::GetServers() const
     return nameServers_;
 }
 
-void DnsResolvConfig::SetDomains(const std::vector<std::string> &domains)
+void DnsResolvConfig::SetDomains(const std::vector<std::string>& domains)
 {
     searchDomains_ = domains;
 }
@@ -102,12 +100,12 @@ std::vector<std::string> DnsResolvConfig::GetDomains() const
     return searchDomains_;
 }
 
-NetManagerStandard::LRUCache<AddrInfo> &DnsResolvConfig::GetCache()
+NetManagerStandard::LRUCache<AddrInfo>& DnsResolvConfig::GetCache()
 {
     return cache_;
 }
 
-void DnsResolvConfig::SetCacheDelayed(const std::string &hostName)
+void DnsResolvConfig::SetCacheDelayed(const std::string& hostName)
 {
     auto wrapper = std::make_shared<DelayedTaskWrapper>(hostName, cache_);
     delayedTaskWrapperList_.push_back(wrapper);

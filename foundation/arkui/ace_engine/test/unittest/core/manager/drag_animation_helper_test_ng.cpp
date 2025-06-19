@@ -58,8 +58,8 @@ std::pair<RefPtr<FrameNode>, std::list<RefPtr<FrameNode>>> DragAnimationHelperTe
 {
     ViewStackProcessor::GetInstance()->StartGetAccessRecordingFor(GetElmtId());
     auto nodeId = ViewStackProcessor::GetInstance()->ClaimNodeId();
-    auto frameNode = FrameNode::GetOrCreateFrameNode(V2::GRID_ETS_TAG, nodeId,
-        []() {return AceType::MakeRefPtr<GridPattern>(); });
+    auto frameNode =
+        FrameNode::GetOrCreateFrameNode(V2::GRID_ETS_TAG, nodeId, []() { return AceType::MakeRefPtr<GridPattern>(); });
     ViewAbstract::SetWidth(frameNode.GetRawPtr(), CalcLength(GRID_WIDTH));
     ViewAbstract::SetHeight(frameNode.GetRawPtr(), CalcLength(GRID_HEIGHT));
     std::list<RefPtr<FrameNode>> childNodes;
@@ -103,11 +103,11 @@ HWTEST_F(DragAnimationHelperTestNg, PlayGatherAnimationBeforeLifting001, TestSiz
     GatherNodeChildInfo gatherNodeInfo;
     auto imageNodeId = GetElmtId();
     auto gatherNodeId = GetElmtId();
-    auto imageNode = FrameNode::GetOrCreateFrameNode(V2::IMAGE_ETS_TAG, imageNodeId,
-        []() { return AceType::MakeRefPtr<Pattern>(); });
-    auto gatherNode = FrameNode::GetOrCreateFrameNode("gatherNode", gatherNodeId,
-        []() { return AceType::MakeRefPtr<Pattern>(); });
-    gatherNodeInfo.imageNode =  AceType::WeakClaim(AceType::RawPtr(imageNode));
+    auto imageNode = FrameNode::GetOrCreateFrameNode(
+        V2::IMAGE_ETS_TAG, imageNodeId, []() { return AceType::MakeRefPtr<Pattern>(); });
+    auto gatherNode =
+        FrameNode::GetOrCreateFrameNode("gatherNode", gatherNodeId, []() { return AceType::MakeRefPtr<Pattern>(); });
+    gatherNodeInfo.imageNode = AceType::WeakClaim(AceType::RawPtr(imageNode));
     actuator->PushBackGatherNodeChild(gatherNodeInfo);
     actuator->SetGatherNode(gatherNode);
     ASSERT_TRUE(gridPattern != nullptr);
@@ -128,8 +128,8 @@ HWTEST_F(DragAnimationHelperTestNg, CalcOffsetToTarget001, TestSize.Level1)
     EXPECT_TRUE(IsEqual(offset, OffsetF(0.0f, 0.0f)));
 
     result.maxDistance = 10.0f;
-    result.minDistance =5.0f;
-    result.maxTranslation =1.0f;
+    result.minDistance = 5.0f;
+    result.maxTranslation = 1.0f;
     offset = DragAnimationHelper::CalcOffsetToTarget(OffsetF(), OffsetF(), result);
     EXPECT_TRUE(IsEqual(offset, OffsetF(0.0f, 0.0f)));
 
@@ -191,9 +191,9 @@ HWTEST_F(DragAnimationHelperTestNg, PlayGatherAnimation001, TestSize.Level1)
     std::vector<GatherNodeChildInfo> gatherNodeInfos;
     GatherNodeChildInfo gatherNodeInfo;
     auto imageNodeId = GetElmtId();
-    auto imageNode = FrameNode::GetOrCreateFrameNode(V2::IMAGE_ETS_TAG, imageNodeId,
-        []() { return AceType::MakeRefPtr<Pattern>(); });
-    gatherNodeInfo.imageNode =  AceType::WeakClaim(AceType::RawPtr(imageNode));
+    auto imageNode = FrameNode::GetOrCreateFrameNode(
+        V2::IMAGE_ETS_TAG, imageNodeId, []() { return AceType::MakeRefPtr<Pattern>(); });
+    gatherNodeInfo.imageNode = AceType::WeakClaim(AceType::RawPtr(imageNode));
     gatherNodeInfos.emplace_back(gatherNodeInfo);
     auto pipelineContext = MockPipelineContext::GetCurrent();
     ASSERT_TRUE(pipelineContext != nullptr);
@@ -217,8 +217,8 @@ HWTEST_F(DragAnimationHelperTestNg, PlayGatherAnimation001, TestSize.Level1)
 HWTEST_F(DragAnimationHelperTestNg, ShowBadgeAnimation001, TestSize.Level1)
 {
     auto textNodeId = GetElmtId();
-    auto textNode = FrameNode::GetOrCreateFrameNode(V2::TEXT_ETS_TAG, textNodeId,
-        []() { return AceType::MakeRefPtr<Pattern>(); });
+    auto textNode =
+        FrameNode::GetOrCreateFrameNode(V2::TEXT_ETS_TAG, textNodeId, []() { return AceType::MakeRefPtr<Pattern>(); });
 
     DragAnimationHelper::ShowBadgeAnimation(textNode);
     auto renderContext = textNode->GetRenderContext();
@@ -239,12 +239,12 @@ HWTEST_F(DragAnimationHelperTestNg, CalcBadgeTextPosition001, TestSize.Level1)
     auto imageNodeId = GetElmtId();
     auto textNodeId = GetElmtId();
     auto menuPattern = AceType::MakeRefPtr<MenuPattern>(-1, "Menu", MenuType::MENU);
-    auto textNode = FrameNode::GetOrCreateFrameNode(V2::TEXT_ETS_TAG, textNodeId,
-        []() { return AceType::MakeRefPtr<TextPattern>(); });
-    auto imageNode = FrameNode::GetOrCreateFrameNode(V2::IMAGE_ETS_TAG, imageNodeId,
-        []() { return AceType::MakeRefPtr<Pattern>(); });
+    auto textNode = FrameNode::GetOrCreateFrameNode(
+        V2::TEXT_ETS_TAG, textNodeId, []() { return AceType::MakeRefPtr<TextPattern>(); });
+    auto imageNode = FrameNode::GetOrCreateFrameNode(
+        V2::IMAGE_ETS_TAG, imageNodeId, []() { return AceType::MakeRefPtr<Pattern>(); });
 
-    gatherNodeInfo.imageNode =  AceType::WeakClaim(AceType::RawPtr(imageNode));
+    gatherNodeInfo.imageNode = AceType::WeakClaim(AceType::RawPtr(imageNode));
     gatherNodeInfos.emplace_back(gatherNodeInfo);
     auto pipelineContext = MockPipelineContext::GetCurrent();
     ASSERT_TRUE(pipelineContext != nullptr);

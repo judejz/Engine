@@ -49,8 +49,8 @@ RSProxyNode::SharedPtr RSProxyNode::Create(NodeId targetNodeId, std::string name
 
 RSProxyNode::~RSProxyNode()
 {
-    ROSEN_LOGD("RSProxyNode::~RSProxyNode, proxy id:%{public}" PRIu64 " target:%{public}" PRIu64,
-        proxyNodeId_, GetId());
+    ROSEN_LOGD(
+        "RSProxyNode::~RSProxyNode, proxy id:%{public}" PRIu64 " target:%{public}" PRIu64, proxyNodeId_, GetId());
 
     auto transactionProxy = RSTransactionProxy::GetInstance();
     if (transactionProxy == nullptr) {

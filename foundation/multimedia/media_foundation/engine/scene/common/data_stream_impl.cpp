@@ -89,7 +89,7 @@ VirtualDataBuffer::VirtualDataBuffer(size_t capacity) : capacity_(capacity)
 
 VirtualDataBuffer::~VirtualDataBuffer()
 {
-    delete [] address_;
+    delete[] address_;
 }
 
 bool VirtualDataBuffer::IsEos()
@@ -121,5 +121,5 @@ void VirtualDataBuffer::SetSize(size_t size)
 {
     size_ = size;
 }
-} // Media
-} // OHOS
+} // namespace Media
+} // namespace OHOS

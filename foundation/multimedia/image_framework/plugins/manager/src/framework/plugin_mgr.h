@@ -30,18 +30,18 @@ class Plugin;
 
 class PluginMgr final : public NoCopyable {
 public:
-    uint32_t Register(const std::vector<std::string> &canonicalPaths);
+    uint32_t Register(const std::vector<std::string>& canonicalPaths);
     DECLARE_DELAYED_REF_SINGLETON(PluginMgr);
 
 private:
-    uint32_t TraverseFiles(const std::string &canonicalPath);
-    bool CheckPluginMetaFile(const std::string &candidateFile, std::string &libraryPath);
-    bool CheckPluginMetaFile(const std::string &candidateFile, std::string &libraryPath,
-        const std::string &libraryFileSuffix);
-    uint32_t RegisterPlugin(const std::string &metadataPath, std::string &&libraryPath);
-    uint32_t RegisterPlugin(const std::string &metadataJson);
+    uint32_t TraverseFiles(const std::string& canonicalPath);
+    bool CheckPluginMetaFile(const std::string& candidateFile, std::string& libraryPath);
+    bool CheckPluginMetaFile(
+        const std::string& candidateFile, std::string& libraryPath, const std::string& libraryFileSuffix);
+    uint32_t RegisterPlugin(const std::string& metadataPath, std::string&& libraryPath);
+    uint32_t RegisterPlugin(const std::string& metadataJson);
 
-    static PlatformAdp &platformAdp_;
+    static PlatformAdp& platformAdp_;
     using PluginMap = PointerKeyMap<const std::string, std::shared_ptr<Plugin>>;
     PluginMap plugins_;
 };

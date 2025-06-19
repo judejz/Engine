@@ -158,7 +158,8 @@ void PluginElement::Prepare(const WeakPtr<Element>& parent)
                     if (plugin) {
                         plugin->HandleOnCompleteEvent();
                     }
-                }, "ArkUIPluginCompleteCallback");
+                },
+                "ArkUIPluginCompleteCallback");
         });
         pluginManagerBridge_->AddPluginUpdateCallback([weak = WeakClaim(this)](int64_t id, std::string data) {
             auto element = weak.Upgrade();
@@ -170,7 +171,8 @@ void PluginElement::Prepare(const WeakPtr<Element>& parent)
                     if (plugin) {
                         plugin->GetPluginSubContainer()->UpdatePlugin(data);
                     }
-                }, "ArkUIPluginUpdateCallback");
+                },
+                "ArkUIPluginUpdateCallback");
         });
         pluginManagerBridge_->AddPluginErrorCallback([weak = WeakClaim(this)](std::string code, std::string msg) {
             auto element = weak.Upgrade();
@@ -191,7 +193,8 @@ void PluginElement::Prepare(const WeakPtr<Element>& parent)
                     if (renderPlugin) {
                         renderPlugin->RemoveChildren();
                     }
-                }, "ArkUIPluginErrorCallback");
+                },
+                "ArkUIPluginErrorCallback");
         });
     }
 }

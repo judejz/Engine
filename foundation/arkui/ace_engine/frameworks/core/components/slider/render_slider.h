@@ -208,7 +208,7 @@ public:
     }
 
     std::string ProvideRestoreInfo() override;
-    
+
 protected:
     static TouchRegionPoint GetTopTouchRegion(const Vertex& center, double width, double height);
     static TouchRegionPoint GetBotTouchRegion(const Vertex& center, double width, double height);

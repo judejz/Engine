@@ -32,32 +32,32 @@ public:
     /*
      * @brief Draws line segment from (x0, y0) to (x1, y1) using clip, SkMatrix, and SkPaint paint.
      */
-    void DrawLine(double x0, double y0, double x1, double y1, const TexginePaint &paint);
+    void DrawLine(double x0, double y0, double x1, double y1, const TexginePaint& paint);
 
     /*
      * @brief Draws SkRect rect using clip, SkMatrix, and SkPaint paint.
      */
-    void DrawRect(const TexgineRect &rect, const TexginePaint &paint) const;
+    void DrawRect(const TexgineRect& rect, const TexginePaint& paint) const;
 
     /*
      * @brief Draws SkRRect rect using SkPaint paint.
      */
-    void DrawRRect(const TexgineRect &rect, const TexginePaint &paint) const;
+    void DrawRRect(const TexgineRect& rect, const TexginePaint& paint) const;
 
     /*
      * @brief Draws SkTextBlob blob at (x, y), using clip, SkMatrix, and SkPaint paint.
      */
-    void DrawTextBlob(const std::shared_ptr<TexgineTextBlob> &blob, float x, float y, const TexginePaint &paint);
+    void DrawTextBlob(const std::shared_ptr<TexgineTextBlob>& blob, float x, float y, const TexginePaint& paint);
 
     /*
      * @brief Draws symbol at point, using clip, SkMatrix, and paint.
      */
-    void DrawSymbol(const RSHMSymbolData &symbol, RSPoint locate, const TexginePaint &paint);
+    void DrawSymbol(const RSHMSymbolData& symbol, RSPoint locate, const TexginePaint& paint);
 
     /*
      * @brief Draws Path , using SkPath path and SkPaint paint.
      */
-    void DrawPath(const RSPath &path, const TexginePaint &paint);
+    void DrawPath(const RSPath& path, const TexginePaint& paint);
 
     /*
      * @brief Fills clip with color color using SkBlendMode::kSrc.
@@ -79,7 +79,7 @@ public:
     /*
      * @brief Returns the pointer of SkCanvas what user sets to TexgineCanvas
      */
-    RSCanvas *GetCanvas() const;
+    RSCanvas* GetCanvas() const;
 
     /*
      * @brief Removes changes to SkMatrix and clip since SkCanvas state was
@@ -90,10 +90,10 @@ public:
     /*
      * @brief Sets SkCanvas to TexgineCanvas what user want
      */
-    void SetCanvas(RSCanvas *canvas);
+    void SetCanvas(RSCanvas* canvas);
 
 private:
-    RSCanvas *canvas_ = nullptr;
+    RSCanvas* canvas_ = nullptr;
 };
 } // namespace TextEngine
 } // namespace Rosen

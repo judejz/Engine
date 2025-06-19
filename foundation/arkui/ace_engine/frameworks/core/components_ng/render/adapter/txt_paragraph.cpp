@@ -341,7 +341,7 @@ void TxtParagraph::Paint(RSCanvas& canvas, float x, float y)
             auto sizeRect = SizeF(size.Width().ConvertToPx(), size.Height().ConvertToPx());
             y += Alignment::GetAlignPosition(
                 SizeF(sizeRect.Width(), metrics.height), sizeRect, paraStyle_.leadingMarginAlign)
-                    .GetY();
+                     .GetY();
         }
         auto canvasImage = PixelMapImage::Create(paraStyle_.leadingMargin->pixmap);
         auto pixelMapImage = DynamicCast<PixelMapImage>(canvasImage);
@@ -656,20 +656,19 @@ void TxtParagraph::GetTightRectsForRange(int32_t start, int32_t end, std::vector
     GetRectsForRangeInner(adjustStart, adjustEnd, selectedRects, RectHeightPolicy::COVER_TEXT);
 }
 
-void TxtParagraph::GetRectsForRangeInner(int32_t start, int32_t end, std::vector<RectF>& selectedRects,
-    RectHeightPolicy rectHeightPolicy)
+void TxtParagraph::GetRectsForRangeInner(
+    int32_t start, int32_t end, std::vector<RectF>& selectedRects, RectHeightPolicy rectHeightPolicy)
 {
     auto paragrah = GetParagraph();
     CHECK_NULL_VOID(paragrah);
 #ifndef USE_GRAPHIC_TEXT_GINE
-    auto heightStyle = rectHeightPolicy == RectHeightPolicy::COVER_TEXT
-        ? txt::Paragraph::RectHeightStyle::kTight
-        : txt::Paragraph::RectHeightStyle::kMax;
+    auto heightStyle = rectHeightPolicy == RectHeightPolicy::COVER_TEXT ? txt::Paragraph::RectHeightStyle::kTight
+                                                                        : txt::Paragraph::RectHeightStyle::kMax;
     const auto& boxes = paragrah->GetRectsForRange(start, end, heightStyle, txt::Paragraph::RectWidthStyle::kTight);
 #else
     auto heightStyle = rectHeightPolicy == RectHeightPolicy::COVER_TEXT
-        ? Rosen::TextRectHeightStyle::TIGHT
-        : Rosen::TextRectHeightStyle::COVER_TOP_AND_BOTTOM;
+                           ? Rosen::TextRectHeightStyle::TIGHT
+                           : Rosen::TextRectHeightStyle::COVER_TOP_AND_BOTTOM;
     const auto& boxes = paragrah->GetTextRectsByBoundary(start, end, heightStyle, Rosen::TextRectWidthStyle::TIGHT);
 #endif
     if (boxes.empty()) {
@@ -846,11 +845,11 @@ bool TxtParagraph::HandleCaretWhenEmpty(CaretMetricsF& result)
 
     result.offset.Reset();
 #ifndef USE_GRAPHIC_TEXT_GINE
-    auto boxes = paragrah->GetRectsForRange(0, 1, txt::Paragraph::RectHeightStyle::kMax,
-        txt::Paragraph::RectWidthStyle::kTight);
+    auto boxes =
+        paragrah->GetRectsForRange(0, 1, txt::Paragraph::RectHeightStyle::kMax, txt::Paragraph::RectWidthStyle::kTight);
 #else
-    auto boxes = paragrah->GetTextRectsByBoundary(0, 1, Rosen::TextRectHeightStyle::TIGHT,
-        Rosen::TextRectWidthStyle::TIGHT);
+    auto boxes =
+        paragrah->GetTextRectsByBoundary(0, 1, Rosen::TextRectHeightStyle::TIGHT, Rosen::TextRectWidthStyle::TIGHT);
 #endif
     if (boxes.empty()) {
         result.height = paragrah->GetHeight();

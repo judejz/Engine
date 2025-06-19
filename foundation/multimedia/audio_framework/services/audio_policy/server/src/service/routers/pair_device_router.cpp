@@ -49,8 +49,8 @@ unique_ptr<AudioDeviceDescriptor> PairDeviceRouter::GetCallCaptureDevice(SourceT
     return make_unique<AudioDeviceDescriptor>();
 }
 
-vector<std::unique_ptr<AudioDeviceDescriptor>> PairDeviceRouter::GetRingRenderDevices(StreamUsage streamUsage,
-    int32_t clientUID)
+vector<std::unique_ptr<AudioDeviceDescriptor>> PairDeviceRouter::GetRingRenderDevices(
+    StreamUsage streamUsage, int32_t clientUID)
 {
     vector<unique_ptr<AudioDeviceDescriptor>> descs;
     return descs;

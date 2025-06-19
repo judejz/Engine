@@ -314,9 +314,9 @@ void RSProfiler::DumpNodePropertiesDecoration(const RSProperties& properties, Js
     }
     Decoration defaultDecoration;
     if ((!ROSEN_EQ(properties.GetBgImagePositionX(), defaultDecoration.bgImageRect_.left_) ||
-        !ROSEN_EQ(properties.GetBgImagePositionY(), defaultDecoration.bgImageRect_.top_) ||
-        !ROSEN_EQ(properties.GetBgImageWidth(), defaultDecoration.bgImageRect_.width_) ||
-        !ROSEN_EQ(properties.GetBgImageHeight(), defaultDecoration.bgImageRect_.height_))) {
+            !ROSEN_EQ(properties.GetBgImagePositionY(), defaultDecoration.bgImageRect_.top_) ||
+            !ROSEN_EQ(properties.GetBgImageWidth(), defaultDecoration.bgImageRect_.width_) ||
+            !ROSEN_EQ(properties.GetBgImageHeight(), defaultDecoration.bgImageRect_.height_))) {
         out["BgImage"] = { properties.GetBgImagePositionX(), properties.GetBgImagePositionY(),
             properties.GetBgImageWidth(), properties.GetBgImageHeight() };
     }

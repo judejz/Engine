@@ -29,14 +29,11 @@ class MediaStatStub {
 public:
     struct MediaStat {
         std::string reporter;
-        std::atomic<bool> completeEventReceived {false};
-        explicit MediaStat(std::string rep) : reporter(std::move(rep))
-        {
-        }
+        std::atomic<bool> completeEventReceived { false };
+        explicit MediaStat(std::string rep) : reporter(std::move(rep)) {}
         MediaStat(const MediaStat& other)
             : reporter(other.reporter), completeEventReceived(other.completeEventReceived.load())
-        {
-        }
+        {}
         MediaStat& operator=(const MediaStat& other)
         {
             reporter = other.reporter;
@@ -56,6 +53,6 @@ private:
     OSAL::Mutex mediaStatMutex_ {};
     std::vector<MediaStat> mediaStats_;
 };
-} // Media
-} // OHOS
+} // namespace Media
+} // namespace OHOS
 #endif // HISTREAMER_PIPELINE_COMMON_MEDIA_STAT_STUB_H

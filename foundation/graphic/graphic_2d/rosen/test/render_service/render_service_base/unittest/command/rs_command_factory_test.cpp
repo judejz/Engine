@@ -46,7 +46,7 @@ HWTEST_F(RSCommandFactoryTest, Register001, TestSize.Level1)
     factory.Register(0, 0, func);
     EXPECT_TRUE(func == nullptr);
 
-    uint16_t type = 65535; // for test
+    uint16_t type = 65535;    // for test
     uint16_t subtype = 65535; // for test
     func = factory.GetUnmarshallingFunc(type, subtype);
     factory.Register(type, subtype, func);
@@ -66,7 +66,7 @@ HWTEST_F(RSCommandFactoryTest, GetUnmarshallingFunc001, TestSize.Level1)
     EXPECT_TRUE(func != nullptr);
 
     factory.unmarshallingFuncLUT_.clear();
-    uint16_t type = 65535; // for test
+    uint16_t type = 65535;    // for test
     uint16_t subtype = 65535; // for test
     func = factory.GetUnmarshallingFunc(type, subtype);
     EXPECT_TRUE(func == nullptr);

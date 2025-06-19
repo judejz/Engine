@@ -27,12 +27,10 @@
 
 namespace OHOS {
 namespace Media {
-template <typename T>
+template<typename T>
 class BufferPool : public std::enable_shared_from_this<BufferPool<T>> {
 public:
-    explicit BufferPool<T>(size_t poolSize) : poolSize_(poolSize), isActive_(true), allocInProgress(false)
-    {
-    }
+    explicit BufferPool<T>(size_t poolSize) : poolSize_(poolSize), isActive_(true), allocInProgress(false) {}
 
     BufferPool<T>(const BufferPool<T>&) = delete;
 
@@ -54,7 +52,7 @@ public:
     }
 
     void Init(size_t msgSize = DEFAULT_FRAME_SIZE, Plugin::BufferMetaType type = Plugin::BufferMetaType::AUDIO,
-              size_t align = 0)
+        size_t align = 0)
     {
         if (msgSize_ == msgSize && align == align_) {
             return;
@@ -182,9 +180,9 @@ private:
     mutable OSAL::ConditionVariable cv_;
     mutable OSAL::ConditionVariable cvFinishAlloc_;
     mutable std::list<std::unique_ptr<T>> freeBuffers_;
-    size_t poolSize_ {0};
-    size_t msgSize_ {0};
-    size_t align_ {0}; // 0: use default alignment.
+    size_t poolSize_ { 0 };
+    size_t msgSize_ { 0 };
+    size_t align_ { 0 }; // 0: use default alignment.
     std::atomic<bool> isActive_;
     std::atomic<bool> allocInProgress;
     Plugin::BufferMetaType metaType_ = Plugin::BufferMetaType::AUDIO;

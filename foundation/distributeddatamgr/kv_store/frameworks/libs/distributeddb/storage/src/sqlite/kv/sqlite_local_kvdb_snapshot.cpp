@@ -18,16 +18,14 @@
 #include "sqlite_local_kvdb_connection.h"
 
 namespace DistributedDB {
-SQLiteLocalKvDBSnapshot::SQLiteLocalKvDBSnapshot(IKvDBConnection *connect)
-    : connect_(connect)
-{}
+SQLiteLocalKvDBSnapshot::SQLiteLocalKvDBSnapshot(IKvDBConnection* connect) : connect_(connect) {}
 
 SQLiteLocalKvDBSnapshot::~SQLiteLocalKvDBSnapshot()
 {
     connect_ = nullptr;
 }
 
-int SQLiteLocalKvDBSnapshot::Get(const Key &key, Value &value) const
+int SQLiteLocalKvDBSnapshot::Get(const Key& key, Value& value) const
 {
     if (connect_ == nullptr) {
         return -E_INVALID_DB;
@@ -36,7 +34,7 @@ int SQLiteLocalKvDBSnapshot::Get(const Key &key, Value &value) const
     return connect_->Get(option, key, value);
 }
 
-int SQLiteLocalKvDBSnapshot::GetEntries(const Key &keyPrefix, std::vector<Entry> &entries) const
+int SQLiteLocalKvDBSnapshot::GetEntries(const Key& keyPrefix, std::vector<Entry>& entries) const
 {
     if (connect_ == nullptr) {
         return -E_INVALID_DB;

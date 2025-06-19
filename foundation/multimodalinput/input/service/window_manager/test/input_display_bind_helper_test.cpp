@@ -40,7 +40,7 @@ class InputDisplayBindHelperTest : public testing::Test {
 public:
     static void SetUpTestCase(void) {}
     static void TearDownTestCase(void) {}
-    static bool WriteConfigFile(const std::string &content);
+    static bool WriteConfigFile(const std::string& content);
     static bool InitInputNode();
     static bool InitConfigFile();
     static inline const std::string bindCfgFile_ = "input_display_bind_helper.cfg";
@@ -50,9 +50,9 @@ public:
     }
 };
 
-bool InputDisplayBindHelperTest::WriteConfigFile(const std::string &content)
+bool InputDisplayBindHelperTest::WriteConfigFile(const std::string& content)
 {
-    const std::string &fileName = InputDisplayBindHelperTest::bindCfgFile_;
+    const std::string& fileName = InputDisplayBindHelperTest::bindCfgFile_;
     std::ofstream ofs(fileName.c_str());
     if (!ofs) {
         MMI_HILOGE("Open file fail.%s\n", fileName.c_str());

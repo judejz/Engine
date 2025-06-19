@@ -65,8 +65,7 @@ void ListPaintMethod::UpdateContentModifier(PaintWrapper* paintWrapper)
         return;
     }
     Axis axis = vertical_ ? Axis::HORIZONTAL : Axis::VERTICAL;
-    DividerInfo dividerInfo = {
-        .constrainStrokeWidth = divider_.strokeWidth.ConvertToPx(),
+    DividerInfo dividerInfo = { .constrainStrokeWidth = divider_.strokeWidth.ConvertToPx(),
         .crossSize = vertical_ ? frameSize.Height() : frameSize.Width(),
         .startMargin = std::max(0.0, divider_.startMargin.ConvertToPx()),
         .endMargin = std::max(0.0, divider_.endMargin.ConvertToPx()),
@@ -78,10 +77,10 @@ void ListPaintMethod::UpdateContentModifier(PaintWrapper* paintWrapper)
         .totalItemCount = totalItemCount_,
         .color = divider_.color,
         .laneGutter = laneGutter_,
-        .mainSize = size
-    };
+        .mainSize = size };
     float checkMargin = dividerInfo.crossSize / dividerInfo.lanes - dividerInfo.startMargin - dividerInfo.endMargin;
-    if (NearZero(checkMargin)) return;
+    if (NearZero(checkMargin))
+        return;
     if (LessNotEqual(checkMargin, 0.0f)) {
         dividerInfo.startMargin = 0.0f;
         dividerInfo.endMargin = 0.0f;
@@ -102,8 +101,7 @@ void ListPaintMethod::UpdateDividerList(const DividerInfo& dividerInfo)
     bool nextIsPressed = false;
     for (const auto& child : itemPosition_) {
         auto nextId = child.first - lanes;
-        nextIsPressed = nextId < 0 || lastIsItemGroup || child.second.isGroup ?
-            false : itemPosition_[nextId].isPressed;
+        nextIsPressed = nextId < 0 || lastIsItemGroup || child.second.isGroup ? false : itemPosition_[nextId].isPressed;
         if (!isFirstItem && !(child.second.isPressed || nextIsPressed)) {
             dividerMap[child.second.id] = HandleDividerList(child.first, lastIsItemGroup, laneIdx, dividerInfo);
         }
@@ -150,8 +148,7 @@ ListDivider ListPaintMethod::HandleDividerList(
         }
     }
     if (dividerInfo.lanes > 1 && !lastIsGroup && !itemPosition_.at(index).isGroup) {
-        crossPos +=
-            laneIdx * ((dividerInfo.crossSize - fSpacingTotal) / dividerInfo.lanes + dividerInfo.laneGutter);
+        crossPos += laneIdx * ((dividerInfo.crossSize - fSpacingTotal) / dividerInfo.lanes + dividerInfo.laneGutter);
         divider.length = laneLen;
     } else {
         divider.length = crossLen;
@@ -180,8 +177,7 @@ ListDivider ListPaintMethod::HandleLastLineIndex(int32_t index, int32_t laneIdx,
         }
     }
     if (dividerInfo.lanes > 1 && !itemPosition_.at(index).isGroup) {
-        crossPos +=
-            laneIdx * ((dividerInfo.crossSize - fSpacingTotal) / dividerInfo.lanes + dividerInfo.laneGutter);
+        crossPos += laneIdx * ((dividerInfo.crossSize - fSpacingTotal) / dividerInfo.lanes + dividerInfo.laneGutter);
         divider.length = laneLen;
     } else {
         divider.length = crossLen;

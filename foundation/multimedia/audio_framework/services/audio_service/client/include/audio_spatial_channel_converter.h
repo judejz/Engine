@@ -34,33 +34,33 @@ public:
     bool Init();
     uint32_t GetLatency();
     bool AddAlgoHandle(Library lib);
-    void SetIOBufferConfig(bool isInput, uint32_t sampleRate, uint8_t format, uint32_t channels,
-        uint64_t channelLayout);
-    int32_t ApplyAlgo(AudioBuffer &inputBuffer, AudioBuffer &outputBuffer);
+    void SetIOBufferConfig(
+        bool isInput, uint32_t sampleRate, uint8_t format, uint32_t channels, uint64_t channelLayout);
+    int32_t ApplyAlgo(AudioBuffer& inputBuffer, AudioBuffer& outputBuffer);
     bool FlushAlgo();
 
 private:
-    bool LoadLibrary(const std::string &relativePath) noexcept;
+    bool LoadLibrary(const std::string& relativePath) noexcept;
     std::unique_ptr<AudioEffectLibEntry> libEntry_;
     uint32_t latency_;
     AudioEffectHandle handle_;
     AudioEffectConfig ioBufferConfig_;
-    void *libHandle_;
+    void* libHandle_;
 };
 
 class AudioSpatialChannelConverter {
 public:
     AudioSpatialChannelConverter() = default;
     bool Init(const AudioStreamParams info, const ConverterConfig cfg);
-    bool GetInputBufferSize(size_t &bufferSize);
+    bool GetInputBufferSize(size_t& bufferSize);
     size_t GetMetaSize();
     bool CheckInputValid(const BufferDesc bufDesc);
     bool AllocateMem();
     bool Flush();
     uint32_t GetLatency();
     void Process(const BufferDesc bufDesc);
-    void ConverterChannels(uint8_t &channel, uint64_t &channelLayout);
-    void GetOutputBufferStream(uint8_t *&buffer, uint32_t &bufferLen);
+    void ConverterChannels(uint8_t& channel, uint64_t& channelLayout);
+    void GetOutputBufferStream(uint8_t*& buffer, uint32_t& bufferLen);
 
 private:
     size_t GetPcmLength(int32_t channels, int8_t bps);

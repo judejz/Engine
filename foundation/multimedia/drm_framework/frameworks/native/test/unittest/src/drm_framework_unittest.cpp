@@ -59,57 +59,42 @@
     } while (0)
 #define DRM_SAMPLE_INFO_LOG(fmt, ...) fprintf(stdout, "[INFO] " fmt "\n", ##__VA_ARGS__)
 #define DRM_SAMPLE_ERROR_LOG(fmt, ...) fprintf(stdout, "[ERROR] " fmt "\n", ##__VA_ARGS__)
-#define OFFRESPONSE                                                                                            \
-    {                                                                                                          \
-        0x31, 0x64, 0x6E, 0x5A, 0x32, 0x4E, 0x57, 0x74, 0x76, 0x4D, 0x47,                                      \
-            0x34, 0x34, 0x4E, 0x6A, 0x42, 0x30, 0x4D, 0x32, 0x77, 0x33,                                        \
-            0x4E, 0x67, 0x3D, 0x3D, 0x3A, 0x59, 0x7A, 0x56, 0x78, 0x63,                                        \
-            0x48, 0x64, 0x70, 0x61, 0x6D, 0x30, 0x34, 0x59, 0x57, 0x45,                                        \
-            0x34, 0x5A, 0x48, 0x6B, 0x79, 0x4D, 0x67, 0x3D, 0x3D                                               \
+#define OFFRESPONSE                                                                                                 \
+    {                                                                                                               \
+        0x31, 0x64, 0x6E, 0x5A, 0x32, 0x4E, 0x57, 0x74, 0x76, 0x4D, 0x47, 0x34, 0x34, 0x4E, 0x6A, 0x42, 0x30, 0x4D, \
+            0x32, 0x77, 0x33, 0x4E, 0x67, 0x3D, 0x3D, 0x3A, 0x59, 0x7A, 0x56, 0x78, 0x63, 0x48, 0x64, 0x70, 0x61,   \
+            0x6D, 0x30, 0x34, 0x59, 0x57, 0x45, 0x34, 0x5A, 0x48, 0x6B, 0x79, 0x4D, 0x67, 0x3D, 0x3D                \
     }
-#define REQUESTINFODATA                                                                                        \
-    {                                                                                                          \
-        0x00, 0x00, 0x00, 0x8B, 0x70, 0x73, 0x73, 0x68, 0x00, 0x00, 0x00,                                      \
-            0x00, 0x3D, 0x5E, 0x6D, 0x35, 0x9B, 0x9A, 0x41, 0xE8, 0xB8,                                        \
-            0x43, 0xDD, 0x3C, 0x6E, 0x72, 0xC4, 0x2C, 0x00, 0x00, 0x00,                                        \
-            0x6B, 0x7B, 0x22, 0x76, 0x65, 0x72, 0x73, 0x69, 0x6F, 0x6E,                                        \
-            0x22, 0x3A, 0x22, 0x56, 0x31, 0x2E, 0x30, 0x22, 0x2C, 0x22,                                        \
-            0x63, 0x6F, 0x6E, 0x74, 0x65, 0x6E, 0x74, 0x49, 0x44, 0x22,                                        \
-            0x3A, 0x22, 0x64, 0x48, 0x4D, 0x74, 0x4D, 0x6A, 0x59, 0x30,                                        \
-            0x4C, 0x54, 0x45, 0x77, 0x4F, 0x44, 0x41, 0x74, 0x59, 0x57,                                        \
-            0x56, 0x7A, 0x22, 0x2C, 0x22, 0x6B, 0x69, 0x64, 0x73, 0x22,                                        \
-            0x3A, 0x5B, 0x22, 0x47, 0x2B, 0x45, 0x6B, 0x2F, 0x2B, 0x58,                                        \
-            0x6D, 0x55, 0x6B, 0x70, 0x42, 0x48, 0x51, 0x67, 0x58, 0x59,                                        \
-            0x57, 0x51, 0x51, 0x49, 0x67, 0x3D, 0x3D, 0x22, 0x5D, 0x2C,                                        \
-            0x22, 0x65, 0x6E, 0x73, 0x63, 0x68, 0x65, 0x6D, 0x61, 0x22,                                        \
-            0x3A, 0x22, 0x63, 0x62, 0x63, 0x31, 0x22, 0x7D                                                     \
+#define REQUESTINFODATA                                                                                             \
+    {                                                                                                               \
+        0x00, 0x00, 0x00, 0x8B, 0x70, 0x73, 0x73, 0x68, 0x00, 0x00, 0x00, 0x00, 0x3D, 0x5E, 0x6D, 0x35, 0x9B, 0x9A, \
+            0x41, 0xE8, 0xB8, 0x43, 0xDD, 0x3C, 0x6E, 0x72, 0xC4, 0x2C, 0x00, 0x00, 0x00, 0x6B, 0x7B, 0x22, 0x76,   \
+            0x65, 0x72, 0x73, 0x69, 0x6F, 0x6E, 0x22, 0x3A, 0x22, 0x56, 0x31, 0x2E, 0x30, 0x22, 0x2C, 0x22, 0x63,   \
+            0x6F, 0x6E, 0x74, 0x65, 0x6E, 0x74, 0x49, 0x44, 0x22, 0x3A, 0x22, 0x64, 0x48, 0x4D, 0x74, 0x4D, 0x6A,   \
+            0x59, 0x30, 0x4C, 0x54, 0x45, 0x77, 0x4F, 0x44, 0x41, 0x74, 0x59, 0x57, 0x56, 0x7A, 0x22, 0x2C, 0x22,   \
+            0x6B, 0x69, 0x64, 0x73, 0x22, 0x3A, 0x5B, 0x22, 0x47, 0x2B, 0x45, 0x6B, 0x2F, 0x2B, 0x58, 0x6D, 0x55,   \
+            0x6B, 0x70, 0x42, 0x48, 0x51, 0x67, 0x58, 0x59, 0x57, 0x51, 0x51, 0x49, 0x67, 0x3D, 0x3D, 0x22, 0x5D,   \
+            0x2C, 0x22, 0x65, 0x6E, 0x73, 0x63, 0x68, 0x65, 0x6D, 0x61, 0x22, 0x3A, 0x22, 0x63, 0x62, 0x63, 0x31,   \
+            0x22, 0x7D                                                                                              \
     }
-#define OFFREQUESTINFODATA                                                                                     \
-    {                                                                                                          \
-        0x00, 0x00, 0x00, 0x8b, 0x70, 0x73, 0x73, 0x68, 0x00, 0x00, 0x00,                                      \
-            0x00, 0x3d, 0x5e, 0x6d, 0x35, 0x9b, 0x9a, 0x41, 0xe8, 0xb8,                                        \
-            0x43, 0xdd, 0x3c, 0x6e, 0x72, 0xc4, 0x2c, 0x00, 0x00, 0x00,                                        \
-            0x6b, 0x7b, 0x22, 0x76, 0x65, 0x72, 0x73, 0x69, 0x6f, 0x6e,                                        \
-            0x22, 0x3a, 0x22, 0x56, 0x31, 0x2e, 0x30, 0x22, 0x2c, 0x22,                                        \
-            0x63, 0x6f, 0x6e, 0x74, 0x65, 0x6e, 0x74, 0x49, 0x44, 0x22,                                        \
-            0x3a, 0x22, 0x64, 0x48, 0x4d, 0x74, 0x4d, 0x6a, 0x59, 0x30,                                        \
-            0x4c, 0x54, 0x45, 0x77, 0x4f, 0x44, 0x41, 0x74, 0x59, 0x57,                                        \
-            0x56, 0x7a, 0x22, 0x2c, 0x22, 0x6b, 0x69, 0x64, 0x73, 0x22,                                        \
-            0x3a, 0x5b, 0x22, 0x47, 0x2b, 0x45, 0x6b, 0x2f, 0x2b, 0x58,                                        \
-            0x6d, 0x55, 0x6b, 0x70, 0x42, 0x48, 0x51, 0x67, 0x58, 0x59,                                        \
-            0x57, 0x51, 0x51, 0x49, 0x67, 0x3d, 0x3d, 0x22, 0x5d, 0x2c,                                        \
-            0x22, 0x65, 0x6e, 0x73, 0x63, 0x68, 0x65, 0x6d, 0x61, 0x22,                                        \
-            0x3a, 0x22, 0x63, 0x62, 0x63, 0x31, 0x22, 0x7d                                                     \
+#define OFFREQUESTINFODATA                                                                                          \
+    {                                                                                                               \
+        0x00, 0x00, 0x00, 0x8b, 0x70, 0x73, 0x73, 0x68, 0x00, 0x00, 0x00, 0x00, 0x3d, 0x5e, 0x6d, 0x35, 0x9b, 0x9a, \
+            0x41, 0xe8, 0xb8, 0x43, 0xdd, 0x3c, 0x6e, 0x72, 0xc4, 0x2c, 0x00, 0x00, 0x00, 0x6b, 0x7b, 0x22, 0x76,   \
+            0x65, 0x72, 0x73, 0x69, 0x6f, 0x6e, 0x22, 0x3a, 0x22, 0x56, 0x31, 0x2e, 0x30, 0x22, 0x2c, 0x22, 0x63,   \
+            0x6f, 0x6e, 0x74, 0x65, 0x6e, 0x74, 0x49, 0x44, 0x22, 0x3a, 0x22, 0x64, 0x48, 0x4d, 0x74, 0x4d, 0x6a,   \
+            0x59, 0x30, 0x4c, 0x54, 0x45, 0x77, 0x4f, 0x44, 0x41, 0x74, 0x59, 0x57, 0x56, 0x7a, 0x22, 0x2c, 0x22,   \
+            0x6b, 0x69, 0x64, 0x73, 0x22, 0x3a, 0x5b, 0x22, 0x47, 0x2b, 0x45, 0x6b, 0x2f, 0x2b, 0x58, 0x6d, 0x55,   \
+            0x6b, 0x70, 0x42, 0x48, 0x51, 0x67, 0x58, 0x59, 0x57, 0x51, 0x51, 0x49, 0x67, 0x3d, 0x3d, 0x22, 0x5d,   \
+            0x2c, 0x22, 0x65, 0x6e, 0x73, 0x63, 0x68, 0x65, 0x6d, 0x61, 0x22, 0x3a, 0x22, 0x63, 0x62, 0x63, 0x31,   \
+            0x22, 0x7d                                                                                              \
     }
-#define ONRESPONSE                                                                                             \
-    {                                                                                                          \
-        0x30, 0x64, 0x6E, 0x5A, 0x32, 0x4E, 0x57, 0x74, 0x76, 0x4D, 0x47,                                      \
-            0x34, 0x34, 0x4E, 0x6A, 0x42, 0x30, 0x4D, 0x32, 0x77, 0x33,                                        \
-            0x4E, 0x67, 0x3D, 0x3D, 0x3A, 0x59, 0x7A, 0x56, 0x78, 0x63,                                        \
-            0x48, 0x64, 0x70, 0x61, 0x6D, 0x30, 0x34, 0x59, 0x57, 0x45,                                        \
-            0x34, 0x5A, 0x48, 0x6B, 0x79, 0x4D, 0x67, 0x3D, 0x3D                                               \
+#define ONRESPONSE                                                                                                  \
+    {                                                                                                               \
+        0x30, 0x64, 0x6E, 0x5A, 0x32, 0x4E, 0x57, 0x74, 0x76, 0x4D, 0x47, 0x34, 0x34, 0x4E, 0x6A, 0x42, 0x30, 0x4D, \
+            0x32, 0x77, 0x33, 0x4E, 0x67, 0x3D, 0x3D, 0x3A, 0x59, 0x7A, 0x56, 0x78, 0x63, 0x48, 0x64, 0x70, 0x61,   \
+            0x6D, 0x30, 0x34, 0x59, 0x57, 0x45, 0x34, 0x5A, 0x48, 0x6B, 0x79, 0x4D, 0x67, 0x3D, 0x3D                \
     }
-
 
 #define LICENSE_URL "http://license.dev.trustdta.com:8080/drmproxy/v3/getLicense"
 #define PROVISION_URL "https://wiseplay-prv.cloud.huawei.com/provision/v1/wiseplay"
@@ -121,7 +106,7 @@ const int32_t STEP_ONE = 1;
 const int32_t STEP_TWO = 2;
 const int32_t STEP_THREE = 3;
 const int32_t STEP_FOUR = 4;
-}
+} // namespace
 
 namespace OHOS {
 namespace DrmStandard {
@@ -131,7 +116,7 @@ void DrmFrameworkUnitTest::SetUpTestCase(void) {}
 
 void DrmFrameworkUnitTest::TearDownTestCase(void) {}
 
-static const char *GetUuid()
+static const char* GetUuid()
 {
     if (OH_MediaKeySystem_IsSupported("com.clearplay.drm")) {
         return "com.clearplay.drm";
@@ -148,20 +133,20 @@ void DrmFrameworkUnitTest::SetUp()
         g_isWisePlay = true;
     }
     Drm_ErrCode errNo = DRM_ERR_UNKNOWN;
-    MediaKeySystem *mediaKeySystem = nullptr;
+    MediaKeySystem* mediaKeySystem = nullptr;
     errNo = OH_MediaKeySystem_Create(GetUuid(), &mediaKeySystem);
     EXPECT_NE(mediaKeySystem, nullptr);
     EXPECT_EQ(errNo, DRM_ERR_OK);
     unsigned char request[12288] = { 0 }; // 12288:request len
-    int32_t requestLen = 12288; // 12288:request len
-    char defaultUrl[2048] = { 0 }; // 2048:url len
-    int32_t defaultUrlLen = 2048; // 2048:url len
+    int32_t requestLen = 12288;           // 12288:request len
+    char defaultUrl[2048] = { 0 };        // 2048:url len
+    int32_t defaultUrlLen = 2048;         // 2048:url len
     DRM_CertificateStatus certStatus = CERT_STATUS_INVALID;
     errNo = OH_MediaKeySystem_GetCertificateStatus(mediaKeySystem, &certStatus);
     EXPECT_EQ(errNo, DRM_ERR_OK);
     if (certStatus == CERT_STATUS_NOT_PROVISIONED) {
-        errNo = OH_MediaKeySystem_GenerateKeySystemRequest(mediaKeySystem, request, &requestLen, defaultUrl,
-            defaultUrlLen);
+        errNo =
+            OH_MediaKeySystem_GenerateKeySystemRequest(mediaKeySystem, request, &requestLen, defaultUrl, defaultUrlLen);
         unsigned char KeySystemResponse[12288] = OFFRESPONSE;
         int32_t KeySystemResponseLen = 12288;
         if (g_isWisePlay) {
@@ -181,7 +166,7 @@ void DrmFrameworkUnitTest::SetUp()
 
 void DrmFrameworkUnitTest::TearDown() {}
 
-static const char *GetDrmPlugin()
+static const char* GetDrmPlugin()
 {
     if (OH_MediaKeySystem_IsSupported("com.clearplay.drm")) {
         return "killall -9 clearplay_host";
@@ -192,28 +177,26 @@ static const char *GetDrmPlugin()
     }
 }
 
-Drm_ErrCode TestSystemEventCallBack(DRM_EventType eventType, unsigned char *info,
-    int32_t infoLen, char *extra)
+Drm_ErrCode TestSystemEventCallBack(DRM_EventType eventType, unsigned char* info, int32_t infoLen, char* extra)
 {
     DRM_SAMPLE_INFO_LOG("TestSystemEventCallBack ok");
     return DRM_ERR_OK;
 }
 
-Drm_ErrCode TestSessoinEventCallBack(DRM_EventType eventType, unsigned char *info,
-    int32_t infoLen, char *extra)
+Drm_ErrCode TestSessoinEventCallBack(DRM_EventType eventType, unsigned char* info, int32_t infoLen, char* extra)
 {
     DRM_SAMPLE_INFO_LOG("TestSessoinEventCallBack ok");
     return DRM_ERR_OK;
 }
 
-Drm_ErrCode TestSessoinKeyChangeCallBack(DRM_KeysInfo *keysInfo, bool hasNewGoodKeys)
+Drm_ErrCode TestSessoinKeyChangeCallBack(DRM_KeysInfo* keysInfo, bool hasNewGoodKeys)
 {
     DRM_SAMPLE_INFO_LOG("TestSessoinKeyChangeCallBack ok");
     return DRM_ERR_OK;
 }
 
-Drm_ErrCode TestSystemEventCallBackWithObj(MediaKeySystem *mediaKeySystem, DRM_EventType eventType,
-    uint8_t *info, int32_t infoLen, char *extra)
+Drm_ErrCode TestSystemEventCallBackWithObj(
+    MediaKeySystem* mediaKeySystem, DRM_EventType eventType, uint8_t* info, int32_t infoLen, char* extra)
 {
     DRM_SAMPLE_INFO_LOG("TestSystemEventCallBackWithObj ok");
     if (mediaKeySystem == nullptr) {
@@ -232,8 +215,8 @@ Drm_ErrCode TestSystemEventCallBackWithObj(MediaKeySystem *mediaKeySystem, DRM_E
     return DRM_ERR_OK;
 }
 
-Drm_ErrCode TestSessoinEventCallBackWithObj(MediaKeySession *mediaKeySessoin, DRM_EventType eventType,
-    uint8_t *info, int32_t infoLen, char *extra)
+Drm_ErrCode TestSessoinEventCallBackWithObj(
+    MediaKeySession* mediaKeySessoin, DRM_EventType eventType, uint8_t* info, int32_t infoLen, char* extra)
 {
     DRM_SAMPLE_INFO_LOG("TestSessoinEventCallBackWithObj ok");
     if (mediaKeySessoin == nullptr) {
@@ -252,8 +235,8 @@ Drm_ErrCode TestSessoinEventCallBackWithObj(MediaKeySession *mediaKeySessoin, DR
     return DRM_ERR_OK;
 }
 
-Drm_ErrCode TestSessoinKeyChangeCallBackWithObj(MediaKeySession *mediaKeySessoin, DRM_KeysInfo *keysInfo,
-    bool hasNewGoodKeys)
+Drm_ErrCode TestSessoinKeyChangeCallBackWithObj(
+    MediaKeySession* mediaKeySessoin, DRM_KeysInfo* keysInfo, bool hasNewGoodKeys)
 {
     DRM_SAMPLE_INFO_LOG("TestSessoinKeyChangeCallBackWithObj ok");
     if (mediaKeySessoin == nullptr) {
@@ -262,8 +245,7 @@ Drm_ErrCode TestSessoinKeyChangeCallBackWithObj(MediaKeySession *mediaKeySessoin
     for (uint32_t i = 0; i < keysInfo->keysInfoCount; i++) {
         for (uint32_t j = 0; j < MAX_KEY_ID_LEN; j += STEP_FOUR) {
             DRM_SAMPLE_INFO_LOG("KeyChangedEvent: keyid is: ");
-            DRM_SAMPLE_INFO_LOG("%x %x %x %x",
-                keysInfo->keyId[i][j], keysInfo->keyId[i][j + STEP_ONE],
+            DRM_SAMPLE_INFO_LOG("%x %x %x %x", keysInfo->keyId[i][j], keysInfo->keyId[i][j + STEP_ONE],
                 keysInfo->keyId[i][j + STEP_TWO], keysInfo->keyId[i][j + STEP_THREE]);
         }
         DRM_SAMPLE_INFO_LOG("KeyChangedEvent: statusValue %s", keysInfo->statusValue[i]);
@@ -391,11 +373,11 @@ HWTEST_F(DrmFrameworkUnitTest, Drm_unittest_MediaKeySystemIsSupported3AbNormal_0
     EXPECT_EQ(supported, false);
     supported = OH_MediaKeySystem_IsSupported3(GetUuid(), nullptr, CONTENT_PROTECTION_LEVEL_HW_CRYPTO);
     EXPECT_EQ(supported, false);
-    supported = OH_MediaKeySystem_IsSupported3(GetUuid(), "video/mp4",
-        (DRM_ContentProtectionLevel)(CONTENT_PROTECTION_LEVEL_UNKNOWN - 1));
+    supported = OH_MediaKeySystem_IsSupported3(
+        GetUuid(), "video/mp4", (DRM_ContentProtectionLevel)(CONTENT_PROTECTION_LEVEL_UNKNOWN - 1));
     EXPECT_EQ(supported, false);
-    supported = OH_MediaKeySystem_IsSupported3(GetUuid(), "video/mp4",
-        (DRM_ContentProtectionLevel)CONTENT_PROTECTION_LEVEL_MAX);
+    supported = OH_MediaKeySystem_IsSupported3(
+        GetUuid(), "video/mp4", (DRM_ContentProtectionLevel)CONTENT_PROTECTION_LEVEL_MAX);
     EXPECT_EQ(supported, false);
 }
 
@@ -410,7 +392,7 @@ HWTEST_F(DrmFrameworkUnitTest, Drm_unittest_MediaKeySystemIsSupported3AbNormal_0
 HWTEST_F(DrmFrameworkUnitTest, Drm_unittest_CreateMediaKeySystemNormal_007, TestSize.Level0)
 {
     Drm_ErrCode errNo = DRM_ERR_UNKNOWN;
-    MediaKeySystem *mediaKeySystem = nullptr;
+    MediaKeySystem* mediaKeySystem = nullptr;
     DRM_ContentProtectionLevel contentProtectionLevel = CONTENT_PROTECTION_LEVEL_UNKNOWN;
     errNo = OH_MediaKeySystem_Create(GetUuid(), &mediaKeySystem);
     EXPECT_NE(mediaKeySystem, nullptr);
@@ -435,7 +417,7 @@ HWTEST_F(DrmFrameworkUnitTest, Drm_unittest_CreateMediaKeySystemNormal_007, Test
 HWTEST_F(DrmFrameworkUnitTest, Drm_unittest_CreateMediaKeySystemAbNormal_008, TestSize.Level0)
 {
     Drm_ErrCode errNo = DRM_ERR_UNKNOWN;
-    MediaKeySystem *mediaKeySystem = nullptr;
+    MediaKeySystem* mediaKeySystem = nullptr;
     DRM_ContentProtectionLevel contentProtectionLevel = CONTENT_PROTECTION_LEVEL_UNKNOWN;
     errNo = OH_MediaKeySystem_Create("com.drm.clerpay", &mediaKeySystem);
     EXPECT_EQ(mediaKeySystem, nullptr);
@@ -455,7 +437,7 @@ HWTEST_F(DrmFrameworkUnitTest, Drm_unittest_CreateMediaKeySystemAbNormal_008, Te
 HWTEST_F(DrmFrameworkUnitTest, Drm_unittest_CreateMediaKeySystemAbNormal_009, TestSize.Level0)
 {
     Drm_ErrCode errNo = DRM_ERR_UNKNOWN;
-    MediaKeySystem *mediaKeySystem = nullptr;
+    MediaKeySystem* mediaKeySystem = nullptr;
     DRM_ContentProtectionLevel contentProtectionLevel = CONTENT_PROTECTION_LEVEL_UNKNOWN;
     errNo = OH_MediaKeySystem_Create("", &mediaKeySystem);
     EXPECT_EQ(mediaKeySystem, nullptr);
@@ -476,7 +458,7 @@ HWTEST_F(DrmFrameworkUnitTest, Drm_unittest_CreateMediaKeySystemAbNormal_009, Te
 HWTEST_F(DrmFrameworkUnitTest, Drm_unittest_CreateMediaKeySystemNormal_010, TestSize.Level0)
 {
     Drm_ErrCode errNo = DRM_ERR_UNKNOWN;
-    MediaKeySystem *mediaKeySystem = nullptr;
+    MediaKeySystem* mediaKeySystem = nullptr;
     DRM_ContentProtectionLevel contentProtectionLevel = CONTENT_PROTECTION_LEVEL_UNKNOWN;
     errNo = OH_MediaKeySystem_Create(GetUuid(), &mediaKeySystem);
     EXPECT_NE(mediaKeySystem, nullptr);
@@ -500,8 +482,8 @@ HWTEST_F(DrmFrameworkUnitTest, Drm_unittest_CreateMediaKeySystemNormal_010, Test
 HWTEST_F(DrmFrameworkUnitTest, Drm_unittest_CreateMediaKeySessionNormal_011, TestSize.Level0)
 {
     Drm_ErrCode errNo = DRM_ERR_UNKNOWN;
-    MediaKeySystem *mediaKeySystem = nullptr;
-    MediaKeySession *mediaKeySession = nullptr;
+    MediaKeySystem* mediaKeySystem = nullptr;
+    MediaKeySession* mediaKeySession = nullptr;
     DRM_ContentProtectionLevel contentProtectionLevel = CONTENT_PROTECTION_LEVEL_SW_CRYPTO;
     errNo = OH_MediaKeySystem_Create(GetUuid(), &mediaKeySystem);
     EXPECT_NE(mediaKeySystem, nullptr);
@@ -526,8 +508,8 @@ HWTEST_F(DrmFrameworkUnitTest, Drm_unittest_CreateMediaKeySessionNormal_011, Tes
 HWTEST_F(DrmFrameworkUnitTest, Drm_unittest_RequireSecureDecoderModuleNormal_012, TestSize.Level0)
 {
     Drm_ErrCode errNo = DRM_ERR_UNKNOWN;
-    MediaKeySystem *mediaKeySystem = nullptr;
-    MediaKeySession *mediaKeySession = nullptr;
+    MediaKeySystem* mediaKeySystem = nullptr;
+    MediaKeySession* mediaKeySession = nullptr;
     DRM_ContentProtectionLevel contentProtectionLevel = CONTENT_PROTECTION_LEVEL_SW_CRYPTO;
     errNo = OH_MediaKeySystem_Create(GetUuid(), &mediaKeySystem);
     EXPECT_NE(mediaKeySystem, nullptr);
@@ -556,8 +538,8 @@ HWTEST_F(DrmFrameworkUnitTest, Drm_unittest_RequireSecureDecoderModuleNormal_012
 HWTEST_F(DrmFrameworkUnitTest, Drm_unittest_RequireSecureDecoderModuleAbNormal_013, TestSize.Level0)
 {
     Drm_ErrCode errNo = DRM_ERR_UNKNOWN;
-    MediaKeySystem *mediaKeySystem = nullptr;
-    MediaKeySession *mediaKeySession = nullptr;
+    MediaKeySystem* mediaKeySystem = nullptr;
+    MediaKeySession* mediaKeySession = nullptr;
     DRM_ContentProtectionLevel contentProtectionLevel = CONTENT_PROTECTION_LEVEL_SW_CRYPTO;
     errNo = OH_MediaKeySystem_Create(GetUuid(), &mediaKeySystem);
     EXPECT_NE(mediaKeySystem, nullptr);
@@ -587,8 +569,8 @@ HWTEST_F(DrmFrameworkUnitTest, Drm_unittest_RequireSecureDecoderModuleAbNormal_0
 HWTEST_F(DrmFrameworkUnitTest, Drm_unittest_RequireSecureDecoderModuleAbNormal_014, TestSize.Level0)
 {
     Drm_ErrCode errNo = DRM_ERR_UNKNOWN;
-    MediaKeySystem *mediaKeySystem = nullptr;
-    MediaKeySession *mediaKeySession = nullptr;
+    MediaKeySystem* mediaKeySystem = nullptr;
+    MediaKeySession* mediaKeySession = nullptr;
     DRM_ContentProtectionLevel contentProtectionLevel = CONTENT_PROTECTION_LEVEL_SW_CRYPTO;
     errNo = OH_MediaKeySystem_Create(GetUuid(), &mediaKeySystem);
     EXPECT_NE(mediaKeySystem, nullptr);
@@ -618,8 +600,8 @@ HWTEST_F(DrmFrameworkUnitTest, Drm_unittest_RequireSecureDecoderModuleAbNormal_0
 HWTEST_F(DrmFrameworkUnitTest, Drm_unittest_RequireSecureDecoderModuleAbNormal_015, TestSize.Level0)
 {
     Drm_ErrCode errNo = DRM_ERR_UNKNOWN;
-    MediaKeySystem *mediaKeySystem = nullptr;
-    MediaKeySession *mediaKeySession = nullptr;
+    MediaKeySystem* mediaKeySystem = nullptr;
+    MediaKeySession* mediaKeySession = nullptr;
     DRM_ContentProtectionLevel contentProtectionLevel = CONTENT_PROTECTION_LEVEL_SW_CRYPTO;
     errNo = OH_MediaKeySystem_Create(GetUuid(), &mediaKeySystem);
     EXPECT_NE(mediaKeySystem, nullptr);
@@ -649,8 +631,8 @@ HWTEST_F(DrmFrameworkUnitTest, Drm_unittest_RequireSecureDecoderModuleAbNormal_0
 HWTEST_F(DrmFrameworkUnitTest, Drm_unittest_RequireSecureDecoderModuleAbNormal_016, TestSize.Level0)
 {
     Drm_ErrCode errNo = DRM_ERR_UNKNOWN;
-    MediaKeySystem *mediaKeySystem = nullptr;
-    MediaKeySession *mediaKeySession = nullptr;
+    MediaKeySystem* mediaKeySystem = nullptr;
+    MediaKeySession* mediaKeySession = nullptr;
     DRM_ContentProtectionLevel contentProtectionLevel = CONTENT_PROTECTION_LEVEL_SW_CRYPTO;
     errNo = OH_MediaKeySystem_Create(GetUuid(), &mediaKeySystem);
     EXPECT_NE(mediaKeySystem, nullptr);
@@ -679,8 +661,8 @@ HWTEST_F(DrmFrameworkUnitTest, Drm_unittest_RequireSecureDecoderModuleAbNormal_0
 HWTEST_F(DrmFrameworkUnitTest, Drm_unittest_RequireSecureDecoderModuleAbNormal_017, TestSize.Level0)
 {
     Drm_ErrCode errNo = DRM_ERR_UNKNOWN;
-    MediaKeySystem *mediaKeySystem = nullptr;
-    MediaKeySession *mediaKeySession = nullptr;
+    MediaKeySystem* mediaKeySystem = nullptr;
+    MediaKeySession* mediaKeySession = nullptr;
     DRM_ContentProtectionLevel contentProtectionLevel = CONTENT_PROTECTION_LEVEL_SW_CRYPTO;
     errNo = OH_MediaKeySystem_Create(GetUuid(), &mediaKeySystem);
     EXPECT_NE(mediaKeySystem, nullptr);
@@ -709,7 +691,7 @@ HWTEST_F(DrmFrameworkUnitTest, Drm_unittest_RequireSecureDecoderModuleAbNormal_0
 HWTEST_F(DrmFrameworkUnitTest, Drm_unittest_GenerateKeySystemRequestNormal_018, TestSize.Level0)
 {
     Drm_ErrCode errNo = DRM_ERR_UNKNOWN;
-    MediaKeySystem *mediaKeySystem = nullptr;
+    MediaKeySystem* mediaKeySystem = nullptr;
     errNo = OH_MediaKeySystem_Create(GetUuid(), &mediaKeySystem);
     EXPECT_NE(mediaKeySystem, nullptr);
     EXPECT_EQ(errNo, DRM_ERR_OK);
@@ -728,19 +710,18 @@ HWTEST_F(DrmFrameworkUnitTest, Drm_unittest_GenerateKeySystemRequestNormal_018, 
 HWTEST_F(DrmFrameworkUnitTest, Drm_unittest_GenerateKeySystemRequestAbNormal_019, TestSize.Level0)
 {
     Drm_ErrCode errNo = DRM_ERR_UNKNOWN;
-    MediaKeySystem *mediaKeySystem = nullptr;
+    MediaKeySystem* mediaKeySystem = nullptr;
     errNo = OH_MediaKeySystem_Create(GetUuid(), &mediaKeySystem);
     EXPECT_NE(mediaKeySystem, nullptr);
     EXPECT_EQ(errNo, DRM_ERR_OK);
     unsigned char request[12288] = { 0 }; // 12288:request len
-    int32_t requestLen = 12288; // 12288:request len
-    char defaultUrl[2048] = { 0 }; // 2048:url len
-    int32_t defaultUrlLen = 2048; // 2048:url len
+    int32_t requestLen = 12288;           // 12288:request len
+    char defaultUrl[2048] = { 0 };        // 2048:url len
+    int32_t defaultUrlLen = 2048;         // 2048:url len
     errNo = OH_MediaKeySystem_GenerateKeySystemRequest(nullptr, request, &requestLen, defaultUrl, defaultUrlLen);
     EXPECT_NE(errNo, DRM_ERR_OK);
     requestLen = 12288; // 12288:request len
-    errNo = OH_MediaKeySystem_GenerateKeySystemRequest(mediaKeySystem, nullptr, &requestLen, defaultUrl,
-        defaultUrlLen);
+    errNo = OH_MediaKeySystem_GenerateKeySystemRequest(mediaKeySystem, nullptr, &requestLen, defaultUrl, defaultUrlLen);
     EXPECT_NE(errNo, DRM_ERR_OK);
     errNo = OH_MediaKeySystem_GenerateKeySystemRequest(mediaKeySystem, request, nullptr, defaultUrl, defaultUrlLen);
     EXPECT_NE(errNo, DRM_ERR_OK);
@@ -765,8 +746,8 @@ HWTEST_F(DrmFrameworkUnitTest, Drm_unittest_GenerateKeySystemRequestAbNormal_019
 HWTEST_F(DrmFrameworkUnitTest, Drm_unittest_ProcessMediaKeyResponseNormal_020, TestSize.Level0)
 {
     Drm_ErrCode errNo = DRM_ERR_UNKNOWN;
-    MediaKeySystem *mediaKeySystem = nullptr;
-    MediaKeySession *mediaKeySession = nullptr;
+    MediaKeySystem* mediaKeySystem = nullptr;
+    MediaKeySession* mediaKeySession = nullptr;
     DRM_ContentProtectionLevel contentProtectionLevel = CONTENT_PROTECTION_LEVEL_SW_CRYPTO;
     errNo = OH_MediaKeySystem_Create(GetUuid(), &mediaKeySystem);
     EXPECT_NE(mediaKeySystem, nullptr);
@@ -780,7 +761,6 @@ HWTEST_F(DrmFrameworkUnitTest, Drm_unittest_ProcessMediaKeyResponseNormal_020, T
     EXPECT_EQ(errNo, DRM_ERR_OK);
 }
 
-
 /*
  * Feature: Framework
  * Function: Processing device certificate response testing
@@ -792,8 +772,8 @@ HWTEST_F(DrmFrameworkUnitTest, Drm_unittest_ProcessMediaKeyResponseNormal_020, T
 HWTEST_F(DrmFrameworkUnitTest, Drm_unittest_ProcessMediaKeyResponseAbNormal_021, TestSize.Level0)
 {
     Drm_ErrCode errNo = DRM_ERR_UNKNOWN;
-    MediaKeySystem *mediaKeySystem = nullptr;
-    MediaKeySession *mediaKeySession = nullptr;
+    MediaKeySystem* mediaKeySystem = nullptr;
+    MediaKeySession* mediaKeySession = nullptr;
     DRM_ContentProtectionLevel contentProtectionLevel = CONTENT_PROTECTION_LEVEL_SW_CRYPTO;
     errNo = OH_MediaKeySystem_Create(GetUuid(), &mediaKeySystem);
     EXPECT_NE(mediaKeySystem, nullptr);
@@ -822,8 +802,8 @@ HWTEST_F(DrmFrameworkUnitTest, Drm_unittest_ProcessMediaKeyResponseAbNormal_021,
 HWTEST_F(DrmFrameworkUnitTest, Drm_unittest_ProcessMediaKeyResponseAbNormal_022, TestSize.Level0)
 {
     Drm_ErrCode errNo = DRM_ERR_UNKNOWN;
-    MediaKeySystem *mediaKeySystem = nullptr;
-    MediaKeySession *mediaKeySession = nullptr;
+    MediaKeySystem* mediaKeySystem = nullptr;
+    MediaKeySession* mediaKeySession = nullptr;
     DRM_ContentProtectionLevel contentProtectionLevel = CONTENT_PROTECTION_LEVEL_SW_CRYPTO;
     errNo = OH_MediaKeySystem_Create(GetUuid(), &mediaKeySystem);
     EXPECT_NE(mediaKeySystem, nullptr);
@@ -851,7 +831,7 @@ HWTEST_F(DrmFrameworkUnitTest, Drm_unittest_ProcessMediaKeyResponseAbNormal_022,
 HWTEST_F(DrmFrameworkUnitTest, Drm_unittest_ProcessMediaKeyResponseAbNormal_023, TestSize.Level0)
 {
     Drm_ErrCode errNo = DRM_ERR_UNKNOWN;
-    MediaKeySystem *mediaKeySystem = nullptr;
+    MediaKeySystem* mediaKeySystem = nullptr;
     errNo = OH_MediaKeySystem_Create(GetUuid(), &mediaKeySystem);
     EXPECT_NE(mediaKeySystem, nullptr);
     EXPECT_EQ(errNo, DRM_ERR_OK);
@@ -870,8 +850,8 @@ HWTEST_F(DrmFrameworkUnitTest, Drm_unittest_ProcessMediaKeyResponseAbNormal_023,
 HWTEST_F(DrmFrameworkUnitTest, Drm_unittest_GenerateMediaKeyRequestNormal_024, TestSize.Level0)
 {
     Drm_ErrCode errNo = DRM_ERR_UNKNOWN;
-    MediaKeySystem *mediaKeySystem = nullptr;
-    MediaKeySession *mediaKeySession = nullptr;
+    MediaKeySystem* mediaKeySystem = nullptr;
+    MediaKeySession* mediaKeySession = nullptr;
     DRM_ContentProtectionLevel contentProtectionLevel = CONTENT_PROTECTION_LEVEL_SW_CRYPTO;
     errNo = OH_MediaKeySystem_Create(GetUuid(), &mediaKeySystem);
     EXPECT_NE(mediaKeySystem, nullptr);
@@ -886,10 +866,10 @@ HWTEST_F(DrmFrameworkUnitTest, Drm_unittest_GenerateMediaKeyRequestNormal_024, T
     memset_s(&info, sizeof(DRM_MediaKeyRequestInfo), 0, sizeof(DRM_MediaKeyRequestInfo));
     info.initDataLen = sizeof(testData);
     info.type = MEDIA_KEY_TYPE_ONLINE;
-    memcpy_s(info.mimeType, sizeof("video/mp4"), (char *)"video/mp4", sizeof("video/mp4"));
+    memcpy_s(info.mimeType, sizeof("video/mp4"), (char*)"video/mp4", sizeof("video/mp4"));
     memcpy_s(info.initData, sizeof(testData), testData, sizeof(testData));
-    memcpy_s(info.optionName[0], sizeof("optionalDataName"), (char *)"optionalDataName", sizeof("optionalDataName"));
-    memcpy_s(info.optionData[0], sizeof("optionalDataValue"), (char *)"optionalDataValue", sizeof("optionalDataValue"));
+    memcpy_s(info.optionName[0], sizeof("optionalDataName"), (char*)"optionalDataName", sizeof("optionalDataName"));
+    memcpy_s(info.optionData[0], sizeof("optionalDataValue"), (char*)"optionalDataValue", sizeof("optionalDataValue"));
     info.optionsCount = 1;
     errNo = OH_MediaKeySession_GenerateMediaKeyRequest(mediaKeySession, &info, &mediaKeyRequest);
     EXPECT_EQ(errNo, DRM_ERR_OK);
@@ -910,8 +890,8 @@ HWTEST_F(DrmFrameworkUnitTest, Drm_unittest_GenerateMediaKeyRequestNormal_024, T
 HWTEST_F(DrmFrameworkUnitTest, Drm_unittest_GenerateMediaKeyRequestAbNormal_025, TestSize.Level0)
 {
     Drm_ErrCode errNo = DRM_ERR_UNKNOWN;
-    MediaKeySystem *mediaKeySystem = nullptr;
-    MediaKeySession *mediaKeySession = nullptr;
+    MediaKeySystem* mediaKeySystem = nullptr;
+    MediaKeySession* mediaKeySession = nullptr;
     DRM_ContentProtectionLevel contentProtectionLevel = CONTENT_PROTECTION_LEVEL_SW_CRYPTO;
     errNo = OH_MediaKeySystem_Create(GetUuid(), &mediaKeySystem);
     EXPECT_NE(mediaKeySystem, nullptr);
@@ -926,10 +906,10 @@ HWTEST_F(DrmFrameworkUnitTest, Drm_unittest_GenerateMediaKeyRequestAbNormal_025,
     memset_s(&info, sizeof(DRM_MediaKeyRequestInfo), 0, sizeof(DRM_MediaKeyRequestInfo));
     info.initDataLen = sizeof(testData);
     info.type = MEDIA_KEY_TYPE_ONLINE;
-    memcpy_s(info.mimeType, sizeof("video/mp4"), (char *)"video/mp4", sizeof("video/mp4"));
+    memcpy_s(info.mimeType, sizeof("video/mp4"), (char*)"video/mp4", sizeof("video/mp4"));
     memcpy_s(info.initData, sizeof(testData), testData, sizeof(testData));
-    memcpy_s(info.optionName[0], sizeof("optionalDataName"), (char *)"optionalDataName", sizeof("optionalDataName"));
-    memcpy_s(info.optionData[0], sizeof("optionalDataValue"), (char *)"optionalDataValue", sizeof("optionalDataValue"));
+    memcpy_s(info.optionName[0], sizeof("optionalDataName"), (char*)"optionalDataName", sizeof("optionalDataName"));
+    memcpy_s(info.optionData[0], sizeof("optionalDataValue"), (char*)"optionalDataValue", sizeof("optionalDataValue"));
     info.optionsCount = 1;
     errNo = OH_MediaKeySession_GenerateMediaKeyRequest(nullptr, &info, &mediaKeyRequest);
     EXPECT_NE(errNo, DRM_ERR_OK);
@@ -950,8 +930,8 @@ HWTEST_F(DrmFrameworkUnitTest, Drm_unittest_GenerateMediaKeyRequestAbNormal_025,
 HWTEST_F(DrmFrameworkUnitTest, Drm_unittest_GenerateMediaKeyRequestAbNormal_026, TestSize.Level0)
 {
     Drm_ErrCode errNo = DRM_ERR_UNKNOWN;
-    MediaKeySystem *mediaKeySystem = nullptr;
-    MediaKeySession *mediaKeySession = nullptr;
+    MediaKeySystem* mediaKeySystem = nullptr;
+    MediaKeySession* mediaKeySession = nullptr;
     DRM_ContentProtectionLevel contentProtectionLevel = CONTENT_PROTECTION_LEVEL_SW_CRYPTO;
     errNo = OH_MediaKeySystem_Create(GetUuid(), &mediaKeySystem);
     EXPECT_NE(mediaKeySystem, nullptr);
@@ -966,10 +946,10 @@ HWTEST_F(DrmFrameworkUnitTest, Drm_unittest_GenerateMediaKeyRequestAbNormal_026,
     memset_s(&info, sizeof(DRM_MediaKeyRequestInfo), 0, sizeof(DRM_MediaKeyRequestInfo));
     info.initDataLen = sizeof(testData);
     info.type = MEDIA_KEY_TYPE_ONLINE;
-    memcpy_s(info.mimeType, sizeof("video/mp4"), (char *)"video/mp4", sizeof("video/mp4"));
+    memcpy_s(info.mimeType, sizeof("video/mp4"), (char*)"video/mp4", sizeof("video/mp4"));
     memcpy_s(info.initData, sizeof(testData), testData, sizeof(testData));
-    memcpy_s(info.optionName[0], sizeof("optionalDataName"), (char *)"optionalDataName", sizeof("optionalDataName"));
-    memcpy_s(info.optionData[0], sizeof("optionalDataValue"), (char *)"optionalDataValue", sizeof("optionalDataValue"));
+    memcpy_s(info.optionName[0], sizeof("optionalDataName"), (char*)"optionalDataName", sizeof("optionalDataName"));
+    memcpy_s(info.optionData[0], sizeof("optionalDataValue"), (char*)"optionalDataValue", sizeof("optionalDataValue"));
     info.optionsCount = 1;
     errNo = OH_MediaKeySession_GenerateMediaKeyRequest(mediaKeySession, nullptr, &mediaKeyRequest);
     EXPECT_NE(errNo, DRM_ERR_OK);
@@ -985,13 +965,13 @@ HWTEST_F(DrmFrameworkUnitTest, Drm_unittest_GenerateMediaKeyRequestAbNormal_026,
  * Sub function: NA
  * Function point: NA
  * Environmental conditions: NA
-  * Case Description: Processing Device Certificate Response Testing
+ * Case Description: Processing Device Certificate Response Testing
  */
 HWTEST_F(DrmFrameworkUnitTest, Drm_unittest_GenerateMediaKeyRequestAbNormal_027, TestSize.Level0)
 {
     Drm_ErrCode errNo = DRM_ERR_UNKNOWN;
-    MediaKeySystem *mediaKeySystem = nullptr;
-    MediaKeySession *mediaKeySession = nullptr;
+    MediaKeySystem* mediaKeySystem = nullptr;
+    MediaKeySession* mediaKeySession = nullptr;
     DRM_ContentProtectionLevel contentProtectionLevel = CONTENT_PROTECTION_LEVEL_SW_CRYPTO;
     errNo = OH_MediaKeySystem_Create(GetUuid(), &mediaKeySystem);
     EXPECT_NE(mediaKeySystem, nullptr);
@@ -1005,10 +985,10 @@ HWTEST_F(DrmFrameworkUnitTest, Drm_unittest_GenerateMediaKeyRequestAbNormal_027,
     memset_s(&info, sizeof(DRM_MediaKeyRequestInfo), 0, sizeof(DRM_MediaKeyRequestInfo));
     info.initDataLen = sizeof(testData);
     info.type = MEDIA_KEY_TYPE_ONLINE;
-    memcpy_s(info.mimeType, sizeof("video/mp4"), (char *)"video/mp4", sizeof("video/mp4"));
+    memcpy_s(info.mimeType, sizeof("video/mp4"), (char*)"video/mp4", sizeof("video/mp4"));
     memcpy_s(info.initData, sizeof(testData), testData, sizeof(testData));
-    memcpy_s(info.optionName[0], sizeof("optionalDataName"), (char *)"optionalDataName", sizeof("optionalDataName"));
-    memcpy_s(info.optionData[0], sizeof("optionalDataValue"), (char *)"optionalDataValue", sizeof("optionalDataValue"));
+    memcpy_s(info.optionName[0], sizeof("optionalDataName"), (char*)"optionalDataName", sizeof("optionalDataName"));
+    memcpy_s(info.optionData[0], sizeof("optionalDataValue"), (char*)"optionalDataValue", sizeof("optionalDataValue"));
     info.optionsCount = 1;
     errNo = OH_MediaKeySession_GenerateMediaKeyRequest(mediaKeySession, &info, nullptr);
     EXPECT_NE(errNo, DRM_ERR_OK);
@@ -1029,8 +1009,8 @@ HWTEST_F(DrmFrameworkUnitTest, Drm_unittest_GenerateMediaKeyRequestAbNormal_027,
 HWTEST_F(DrmFrameworkUnitTest, Drm_unittest_ProcessMediaKeyResponseNormal_028, TestSize.Level0)
 {
     Drm_ErrCode errNo = DRM_ERR_UNKNOWN;
-    MediaKeySystem *mediaKeySystem = nullptr;
-    MediaKeySession *mediaKeySession = nullptr;
+    MediaKeySystem* mediaKeySystem = nullptr;
+    MediaKeySession* mediaKeySession = nullptr;
     DRM_ContentProtectionLevel contentProtectionLevel = CONTENT_PROTECTION_LEVEL_SW_CRYPTO;
     errNo = OH_MediaKeySystem_Create(GetUuid(), &mediaKeySystem);
     EXPECT_NE(mediaKeySystem, nullptr);
@@ -1045,20 +1025,20 @@ HWTEST_F(DrmFrameworkUnitTest, Drm_unittest_ProcessMediaKeyResponseNormal_028, T
     memset_s(&info, sizeof(DRM_MediaKeyRequestInfo), 0, sizeof(DRM_MediaKeyRequestInfo));
     info.initDataLen = sizeof(testData);
     info.type = MEDIA_KEY_TYPE_ONLINE;
-    memcpy_s(info.mimeType, sizeof("video/mp4"), (char *)"video/mp4", sizeof("video/mp4"));
+    memcpy_s(info.mimeType, sizeof("video/mp4"), (char*)"video/mp4", sizeof("video/mp4"));
     memcpy_s(info.initData, sizeof(testData), testData, sizeof(testData));
-    memcpy_s(info.optionName[0], sizeof("optionalDataName"), (char *)"optionalDataName", sizeof("optionalDataName"));
-    memcpy_s(info.optionData[0], sizeof("optionalDataValue"), (char *)"optionalDataValue", sizeof("optionalDataValue"));
+    memcpy_s(info.optionName[0], sizeof("optionalDataName"), (char*)"optionalDataName", sizeof("optionalDataName"));
+    memcpy_s(info.optionData[0], sizeof("optionalDataValue"), (char*)"optionalDataValue", sizeof("optionalDataValue"));
     info.optionsCount = 1;
     errNo = OH_MediaKeySession_GenerateMediaKeyRequest(mediaKeySession, &info, &mediaKeyRequest);
     EXPECT_EQ(errNo, DRM_ERR_OK);
     unsigned char onlineMediaKeyId[128] = { 0 }; // 64:OFFLINE_MEDIA_KEY_ID_LEN
-    int32_t onlineMediaKeyIdLen = 128; // 64:OFFLINE_MEDIA_KEY_ID_LEN
+    int32_t onlineMediaKeyIdLen = 128;           // 64:OFFLINE_MEDIA_KEY_ID_LEN
     unsigned char testKeySessionResponse[12288] = OFFRESPONSE;
     int32_t testKeySessionResponseLen = 12288;
     if (g_isWisePlay) {
-        int rett = HttpPost(LICENSE_URL, mediaKeyRequest.data,
-            (uint32_t)mediaKeyRequest.dataLen, testKeySessionResponse, &testKeySessionResponseLen, 10);
+        int rett = HttpPost(LICENSE_URL, mediaKeyRequest.data, (uint32_t)mediaKeyRequest.dataLen,
+            testKeySessionResponse, &testKeySessionResponseLen, 10);
         EXPECT_EQ(rett, 0);
     } else {
         testKeySessionResponseLen = 50;
@@ -1083,8 +1063,8 @@ HWTEST_F(DrmFrameworkUnitTest, Drm_unittest_ProcessMediaKeyResponseNormal_028, T
 HWTEST_F(DrmFrameworkUnitTest, Drm_unittest_ProcessMediaKeyResponseAbNormal_029, TestSize.Level0)
 {
     Drm_ErrCode errNo = DRM_ERR_UNKNOWN;
-    MediaKeySystem *mediaKeySystem = nullptr;
-    MediaKeySession *mediaKeySession = nullptr;
+    MediaKeySystem* mediaKeySystem = nullptr;
+    MediaKeySession* mediaKeySession = nullptr;
     DRM_ContentProtectionLevel contentProtectionLevel = CONTENT_PROTECTION_LEVEL_SW_CRYPTO;
     errNo = OH_MediaKeySystem_Create(GetUuid(), &mediaKeySystem);
     EXPECT_NE(mediaKeySystem, nullptr);
@@ -1099,24 +1079,25 @@ HWTEST_F(DrmFrameworkUnitTest, Drm_unittest_ProcessMediaKeyResponseAbNormal_029,
     memset_s(&info, sizeof(DRM_MediaKeyRequestInfo), 0, sizeof(DRM_MediaKeyRequestInfo));
     info.initDataLen = sizeof(testData);
     info.type = MEDIA_KEY_TYPE_ONLINE;
-    memcpy_s(info.mimeType, sizeof("video/mp4"), (char *)"video/mp4", sizeof("video/mp4"));
+    memcpy_s(info.mimeType, sizeof("video/mp4"), (char*)"video/mp4", sizeof("video/mp4"));
     memcpy_s(info.initData, sizeof(testData), testData, sizeof(testData));
-    memcpy_s(info.optionName[0], sizeof("optionalDataName"), (char *)"optionalDataName", sizeof("optionalDataName"));
-    memcpy_s(info.optionData[0], sizeof("optionalDataValue"), (char *)"optionalDataValue", sizeof("optionalDataValue"));
+    memcpy_s(info.optionName[0], sizeof("optionalDataName"), (char*)"optionalDataName", sizeof("optionalDataName"));
+    memcpy_s(info.optionData[0], sizeof("optionalDataValue"), (char*)"optionalDataValue", sizeof("optionalDataValue"));
     info.optionsCount = 1;
     errNo = OH_MediaKeySession_GenerateMediaKeyRequest(mediaKeySession, &info, &mediaKeyRequest);
     unsigned char onlineMediaKeyId[128] = { 0 }; // 64:OFFLINE_MEDIA_KEY_ID_LEN
-    int32_t onlineMediaKeyIdLen = 128; // 64:OFFLINE_MEDIA_KEY_ID_LEN
+    int32_t onlineMediaKeyIdLen = 128;           // 64:OFFLINE_MEDIA_KEY_ID_LEN
     unsigned char testKeySessionResponse[12288] = OFFRESPONSE;
     int32_t testKeySessionResponseLen = 12288;
     if (g_isWisePlay) {
-        int rett = HttpPost(LICENSE_URL, mediaKeyRequest.data,
-            (uint32_t)mediaKeyRequest.dataLen, testKeySessionResponse, &testKeySessionResponseLen, 10);
+        int rett = HttpPost(LICENSE_URL, mediaKeyRequest.data, (uint32_t)mediaKeyRequest.dataLen,
+            testKeySessionResponse, &testKeySessionResponseLen, 10);
         EXPECT_EQ(rett, 0);
     } else {
         testKeySessionResponseLen = 50;
-    }errNo = OH_MediaKeySession_ProcessMediaKeyResponse(nullptr, testKeySessionResponse,
-        (int32_t)testKeySessionResponseLen, onlineMediaKeyId, &onlineMediaKeyIdLen);
+    }
+    errNo = OH_MediaKeySession_ProcessMediaKeyResponse(
+        nullptr, testKeySessionResponse, (int32_t)testKeySessionResponseLen, onlineMediaKeyId, &onlineMediaKeyIdLen);
     EXPECT_NE(errNo, DRM_ERR_OK);
     errNo = OH_MediaKeySession_Destroy(mediaKeySession);
     EXPECT_EQ(errNo, DRM_ERR_OK);
@@ -1135,8 +1116,8 @@ HWTEST_F(DrmFrameworkUnitTest, Drm_unittest_ProcessMediaKeyResponseAbNormal_029,
 HWTEST_F(DrmFrameworkUnitTest, Drm_unittest_ProcessMediaKeyResponseAbNormal_030, TestSize.Level0)
 {
     Drm_ErrCode errNo = DRM_ERR_UNKNOWN;
-    MediaKeySystem *mediaKeySystem = nullptr;
-    MediaKeySession *mediaKeySession = nullptr;
+    MediaKeySystem* mediaKeySystem = nullptr;
+    MediaKeySession* mediaKeySession = nullptr;
     DRM_ContentProtectionLevel contentProtectionLevel = CONTENT_PROTECTION_LEVEL_SW_CRYPTO;
     errNo = OH_MediaKeySystem_Create(GetUuid(), &mediaKeySystem);
     EXPECT_NE(mediaKeySystem, nullptr);
@@ -1151,16 +1132,16 @@ HWTEST_F(DrmFrameworkUnitTest, Drm_unittest_ProcessMediaKeyResponseAbNormal_030,
     memset_s(&info, sizeof(DRM_MediaKeyRequestInfo), 0, sizeof(DRM_MediaKeyRequestInfo));
     info.initDataLen = sizeof(testData);
     info.type = MEDIA_KEY_TYPE_ONLINE;
-    memcpy_s(info.mimeType, sizeof("video/mp4"), (char *)"video/mp4", sizeof("video/mp4"));
+    memcpy_s(info.mimeType, sizeof("video/mp4"), (char*)"video/mp4", sizeof("video/mp4"));
     memcpy_s(info.initData, sizeof(testData), testData, sizeof(testData));
-    memcpy_s(info.optionName[0], sizeof("optionalDataName"), (char *)"optionalDataName", sizeof("optionalDataName"));
-    memcpy_s(info.optionData[0], sizeof("optionalDataValue"), (char *)"optionalDataValue", sizeof("optionalDataValue"));
+    memcpy_s(info.optionName[0], sizeof("optionalDataName"), (char*)"optionalDataName", sizeof("optionalDataName"));
+    memcpy_s(info.optionData[0], sizeof("optionalDataValue"), (char*)"optionalDataValue", sizeof("optionalDataValue"));
     info.optionsCount = 1;
     errNo = OH_MediaKeySession_GenerateMediaKeyRequest(mediaKeySession, &info, &mediaKeyRequest);
     unsigned char onlineMediaKeyId[64] = { 0 }; // 64:OFFLINE_MEDIA_KEY_ID_LEN
-    int32_t onlineMediaKeyIdLen = 64; // 64:OFFLINE_MEDIA_KEY_ID_LEN
-    errNo = OH_MediaKeySession_ProcessMediaKeyResponse(mediaKeySession, nullptr, 0,
-        onlineMediaKeyId, &onlineMediaKeyIdLen);
+    int32_t onlineMediaKeyIdLen = 64;           // 64:OFFLINE_MEDIA_KEY_ID_LEN
+    errNo =
+        OH_MediaKeySession_ProcessMediaKeyResponse(mediaKeySession, nullptr, 0, onlineMediaKeyId, &onlineMediaKeyIdLen);
     EXPECT_NE(errNo, DRM_ERR_OK);
     errNo = OH_MediaKeySession_Destroy(mediaKeySession);
     EXPECT_EQ(errNo, DRM_ERR_OK);
@@ -1179,8 +1160,8 @@ HWTEST_F(DrmFrameworkUnitTest, Drm_unittest_ProcessMediaKeyResponseAbNormal_030,
 HWTEST_F(DrmFrameworkUnitTest, Drm_unittest_ProcessMediaKeyResponseAbNormal_031, TestSize.Level0)
 {
     Drm_ErrCode errNo = DRM_ERR_UNKNOWN;
-    MediaKeySystem *mediaKeySystem = nullptr;
-    MediaKeySession *mediaKeySession = nullptr;
+    MediaKeySystem* mediaKeySystem = nullptr;
+    MediaKeySession* mediaKeySession = nullptr;
     DRM_ContentProtectionLevel contentProtectionLevel = CONTENT_PROTECTION_LEVEL_SW_CRYPTO;
     errNo = OH_MediaKeySystem_Create(GetUuid(), &mediaKeySystem);
     EXPECT_NE(mediaKeySystem, nullptr);
@@ -1195,10 +1176,10 @@ HWTEST_F(DrmFrameworkUnitTest, Drm_unittest_ProcessMediaKeyResponseAbNormal_031,
     memset_s(&info, sizeof(DRM_MediaKeyRequestInfo), 0, sizeof(DRM_MediaKeyRequestInfo));
     info.initDataLen = sizeof(testData);
     info.type = MEDIA_KEY_TYPE_ONLINE;
-    memcpy_s(info.mimeType, sizeof("video/mp4"), (char *)"video/mp4", sizeof("video/mp4"));
+    memcpy_s(info.mimeType, sizeof("video/mp4"), (char*)"video/mp4", sizeof("video/mp4"));
     memcpy_s(info.initData, sizeof(testData), testData, sizeof(testData));
-    memcpy_s(info.optionName[0], sizeof("optionalDataName"), (char *)"optionalDataName", sizeof("optionalDataName"));
-    memcpy_s(info.optionData[0], sizeof("optionalDataValue"), (char *)"optionalDataValue", sizeof("optionalDataValue"));
+    memcpy_s(info.optionName[0], sizeof("optionalDataName"), (char*)"optionalDataName", sizeof("optionalDataName"));
+    memcpy_s(info.optionData[0], sizeof("optionalDataValue"), (char*)"optionalDataValue", sizeof("optionalDataValue"));
     info.optionsCount = 1;
     errNo = OH_MediaKeySession_GenerateMediaKeyRequest(mediaKeySession, &info, &mediaKeyRequest);
     EXPECT_EQ(errNo, DRM_ERR_OK);
@@ -1213,7 +1194,6 @@ HWTEST_F(DrmFrameworkUnitTest, Drm_unittest_ProcessMediaKeyResponseAbNormal_031,
     EXPECT_EQ(errNo, DRM_ERR_OK);
 }
 
-
 /*
  * Feature: Framework
  * Function: Processing device certificate response testing
@@ -1225,8 +1205,8 @@ HWTEST_F(DrmFrameworkUnitTest, Drm_unittest_ProcessMediaKeyResponseAbNormal_031,
 HWTEST_F(DrmFrameworkUnitTest, Drm_unittest_ProcessMediaKeyResponseAbNormal_032, TestSize.Level0)
 {
     Drm_ErrCode errNo = DRM_ERR_UNKNOWN;
-    MediaKeySystem *mediaKeySystem = nullptr;
-    MediaKeySession *mediaKeySession = nullptr;
+    MediaKeySystem* mediaKeySystem = nullptr;
+    MediaKeySession* mediaKeySession = nullptr;
     DRM_ContentProtectionLevel contentProtectionLevel = CONTENT_PROTECTION_LEVEL_SW_CRYPTO;
     errNo = OH_MediaKeySystem_Create(GetUuid(), &mediaKeySystem);
     EXPECT_NE(mediaKeySystem, nullptr);
@@ -1241,17 +1221,17 @@ HWTEST_F(DrmFrameworkUnitTest, Drm_unittest_ProcessMediaKeyResponseAbNormal_032,
     memset_s(&info, sizeof(DRM_MediaKeyRequestInfo), 0, sizeof(DRM_MediaKeyRequestInfo));
     info.initDataLen = sizeof(testData);
     info.type = MEDIA_KEY_TYPE_ONLINE;
-    memcpy_s(info.mimeType, sizeof("video/mp4"), (char *)"video/mp4", sizeof("video/mp4"));
+    memcpy_s(info.mimeType, sizeof("video/mp4"), (char*)"video/mp4", sizeof("video/mp4"));
     memcpy_s(info.initData, sizeof(testData), testData, sizeof(testData));
-    memcpy_s(info.optionName[0], sizeof("optionalDataName"), (char *)"optionalDataName", sizeof("optionalDataName"));
-    memcpy_s(info.optionData[0], sizeof("optionalDataValue"), (char *)"optionalDataValue", sizeof("optionalDataValue"));
+    memcpy_s(info.optionName[0], sizeof("optionalDataName"), (char*)"optionalDataName", sizeof("optionalDataName"));
+    memcpy_s(info.optionData[0], sizeof("optionalDataValue"), (char*)"optionalDataValue", sizeof("optionalDataValue"));
     info.optionsCount = 1;
     errNo = OH_MediaKeySession_GenerateMediaKeyRequest(mediaKeySession, &info, &mediaKeyRequest);
     EXPECT_EQ(errNo, DRM_ERR_OK);
     unsigned char onlineMediaKeyId[64] = { 0 }; // 64:OFFLINE_MEDIA_KEY_ID_LEN
     unsigned char testKeySessionResponse[50] = OFFRESPONSE;
-    errNo = OH_MediaKeySession_ProcessMediaKeyResponse(mediaKeySession, testKeySessionResponse,
-        (int32_t)(sizeof(testKeySessionResponse)), onlineMediaKeyId, nullptr);
+    errNo = OH_MediaKeySession_ProcessMediaKeyResponse(
+        mediaKeySession, testKeySessionResponse, (int32_t)(sizeof(testKeySessionResponse)), onlineMediaKeyId, nullptr);
     EXPECT_NE(errNo, DRM_ERR_OK);
     errNo = OH_MediaKeySession_Destroy(mediaKeySession);
     EXPECT_EQ(errNo, DRM_ERR_OK);
@@ -1270,8 +1250,8 @@ HWTEST_F(DrmFrameworkUnitTest, Drm_unittest_ProcessMediaKeyResponseAbNormal_032,
 HWTEST_F(DrmFrameworkUnitTest, Drm_unittest_CheckMediaKeyStatusNormal_033, TestSize.Level0)
 {
     Drm_ErrCode errNo = DRM_ERR_UNKNOWN;
-    MediaKeySystem *mediaKeySystem = nullptr;
-    MediaKeySession *mediaKeySession = nullptr;
+    MediaKeySystem* mediaKeySystem = nullptr;
+    MediaKeySession* mediaKeySession = nullptr;
     DRM_ContentProtectionLevel contentProtectionLevel = CONTENT_PROTECTION_LEVEL_SW_CRYPTO;
     errNo = OH_MediaKeySystem_Create(GetUuid(), &mediaKeySystem);
     EXPECT_NE(mediaKeySystem, nullptr);
@@ -1286,20 +1266,20 @@ HWTEST_F(DrmFrameworkUnitTest, Drm_unittest_CheckMediaKeyStatusNormal_033, TestS
     unsigned char testData[139] = REQUESTINFODATA;
     info.type = MEDIA_KEY_TYPE_ONLINE;
     info.initDataLen = sizeof(testData);
-    memcpy_s(info.mimeType, sizeof("video/mp4"), (char *)"video/mp4", sizeof("video/mp4"));
+    memcpy_s(info.mimeType, sizeof("video/mp4"), (char*)"video/mp4", sizeof("video/mp4"));
     memcpy_s(info.initData, sizeof(testData), testData, sizeof(testData));
-    memcpy_s(info.optionName[0], sizeof("optionalDataName"), (char *)"optionalDataName", sizeof("optionalDataName"));
-    memcpy_s(info.optionData[0], sizeof("optionalDataValue"), (char *)"optionalDataValue", sizeof("optionalDataValue"));
+    memcpy_s(info.optionName[0], sizeof("optionalDataName"), (char*)"optionalDataName", sizeof("optionalDataName"));
+    memcpy_s(info.optionData[0], sizeof("optionalDataValue"), (char*)"optionalDataValue", sizeof("optionalDataValue"));
     info.optionsCount = 1;
     errNo = OH_MediaKeySession_GenerateMediaKeyRequest(mediaKeySession, &info, &mediaKeyRequest);
     EXPECT_EQ(errNo, DRM_ERR_OK);
     unsigned char onlineMediaKeyId[128] = { 0 }; // 64:OFFLINE_MEDIA_KEY_ID_LEN
-    int32_t onlineMediaKeyIdLen = 128; // 64:OFFLINE_MEDIA_KEY_ID_LEN
+    int32_t onlineMediaKeyIdLen = 128;           // 64:OFFLINE_MEDIA_KEY_ID_LEN
     unsigned char testKeySessionResponse[12288] = OFFRESPONSE;
     int32_t testKeySessionResponseLen = 12288;
     if (g_isWisePlay) {
-        int rett = HttpPost(LICENSE_URL, mediaKeyRequest.data,
-            (uint32_t)mediaKeyRequest.dataLen, testKeySessionResponse, &testKeySessionResponseLen, 10);
+        int rett = HttpPost(LICENSE_URL, mediaKeyRequest.data, (uint32_t)mediaKeyRequest.dataLen,
+            testKeySessionResponse, &testKeySessionResponseLen, 10);
         EXPECT_EQ(rett, 0);
     } else {
         testKeySessionResponseLen = 50;
@@ -1328,8 +1308,8 @@ HWTEST_F(DrmFrameworkUnitTest, Drm_unittest_CheckMediaKeyStatusNormal_033, TestS
 HWTEST_F(DrmFrameworkUnitTest, Drm_unittest_CheckMediaKeyStatusAbNormal_034, TestSize.Level0)
 {
     Drm_ErrCode errNo = DRM_ERR_UNKNOWN;
-    MediaKeySystem *mediaKeySystem = nullptr;
-    MediaKeySession *mediaKeySession = nullptr;
+    MediaKeySystem* mediaKeySystem = nullptr;
+    MediaKeySession* mediaKeySession = nullptr;
     DRM_ContentProtectionLevel contentProtectionLevel = CONTENT_PROTECTION_LEVEL_SW_CRYPTO;
     errNo = OH_MediaKeySystem_Create(GetUuid(), &mediaKeySystem);
     EXPECT_NE(mediaKeySystem, nullptr);
@@ -1344,24 +1324,25 @@ HWTEST_F(DrmFrameworkUnitTest, Drm_unittest_CheckMediaKeyStatusAbNormal_034, Tes
     memset_s(&info, sizeof(DRM_MediaKeyRequestInfo), 0, sizeof(DRM_MediaKeyRequestInfo));
     info.initDataLen = sizeof(testData);
     info.type = MEDIA_KEY_TYPE_ONLINE;
-    memcpy_s(info.mimeType, sizeof("video/mp4"), (char *)"video/mp4", sizeof("video/mp4"));
+    memcpy_s(info.mimeType, sizeof("video/mp4"), (char*)"video/mp4", sizeof("video/mp4"));
     memcpy_s(info.initData, sizeof(testData), testData, sizeof(testData));
-    memcpy_s(info.optionName[0], sizeof("optionalDataName"), (char *)"optionalDataName", sizeof("optionalDataName"));
-    memcpy_s(info.optionData[0], sizeof("optionalDataValue"), (char *)"optionalDataValue", sizeof("optionalDataValue"));
+    memcpy_s(info.optionName[0], sizeof("optionalDataName"), (char*)"optionalDataName", sizeof("optionalDataName"));
+    memcpy_s(info.optionData[0], sizeof("optionalDataValue"), (char*)"optionalDataValue", sizeof("optionalDataValue"));
     info.optionsCount = 1;
     errNo = OH_MediaKeySession_GenerateMediaKeyRequest(mediaKeySession, &info, &mediaKeyRequest);
     EXPECT_EQ(errNo, DRM_ERR_OK);
     unsigned char onlineMediaKeyId[128] = { 0 }; // 64:OFFLINE_MEDIA_KEY_ID_LEN
-    int32_t onlineMediaKeyIdLen = 128; // 64:OFFLINE_MEDIA_KEY_ID_LEN
+    int32_t onlineMediaKeyIdLen = 128;           // 64:OFFLINE_MEDIA_KEY_ID_LEN
     unsigned char testKeySessionResponse[12288] = OFFRESPONSE;
     int32_t testKeySessionResponseLen = 12288;
     if (g_isWisePlay) {
-        int rett = HttpPost(LICENSE_URL, mediaKeyRequest.data,
-            (uint32_t)mediaKeyRequest.dataLen, testKeySessionResponse, &testKeySessionResponseLen, 10);
+        int rett = HttpPost(LICENSE_URL, mediaKeyRequest.data, (uint32_t)mediaKeyRequest.dataLen,
+            testKeySessionResponse, &testKeySessionResponseLen, 10);
         EXPECT_EQ(rett, 0);
     } else {
         testKeySessionResponseLen = 50;
-    }errNo = OH_MediaKeySession_ProcessMediaKeyResponse(mediaKeySession, testKeySessionResponse,
+    }
+    errNo = OH_MediaKeySession_ProcessMediaKeyResponse(mediaKeySession, testKeySessionResponse,
         (int32_t)testKeySessionResponseLen, onlineMediaKeyId, &onlineMediaKeyIdLen);
     EXPECT_EQ(errNo, DRM_ERR_OK);
     DRM_MediaKeyStatus mediaKeyStatus;
@@ -1384,8 +1365,8 @@ HWTEST_F(DrmFrameworkUnitTest, Drm_unittest_CheckMediaKeyStatusAbNormal_034, Tes
 HWTEST_F(DrmFrameworkUnitTest, Drm_unittest_CheckMediaKeyStatusAbNormal_035, TestSize.Level0)
 {
     Drm_ErrCode errNo = DRM_ERR_UNKNOWN;
-    MediaKeySystem *mediaKeySystem = nullptr;
-    MediaKeySession *mediaKeySession = nullptr;
+    MediaKeySystem* mediaKeySystem = nullptr;
+    MediaKeySession* mediaKeySession = nullptr;
     DRM_ContentProtectionLevel contentProtectionLevel = CONTENT_PROTECTION_LEVEL_SW_CRYPTO;
     errNo = OH_MediaKeySystem_Create(GetUuid(), &mediaKeySystem);
     EXPECT_NE(mediaKeySystem, nullptr);
@@ -1400,24 +1381,25 @@ HWTEST_F(DrmFrameworkUnitTest, Drm_unittest_CheckMediaKeyStatusAbNormal_035, Tes
     memset_s(&info, sizeof(DRM_MediaKeyRequestInfo), 0, sizeof(DRM_MediaKeyRequestInfo));
     info.initDataLen = sizeof(testData);
     info.type = MEDIA_KEY_TYPE_ONLINE;
-    memcpy_s(info.mimeType, sizeof("video/mp4"), (char *)"video/mp4", sizeof("video/mp4"));
+    memcpy_s(info.mimeType, sizeof("video/mp4"), (char*)"video/mp4", sizeof("video/mp4"));
     memcpy_s(info.initData, sizeof(testData), testData, sizeof(testData));
-    memcpy_s(info.optionName[0], sizeof("optionalDataName"), (char *)"optionalDataName", sizeof("optionalDataName"));
-    memcpy_s(info.optionData[0], sizeof("optionalDataValue"), (char *)"optionalDataValue", sizeof("optionalDataValue"));
+    memcpy_s(info.optionName[0], sizeof("optionalDataName"), (char*)"optionalDataName", sizeof("optionalDataName"));
+    memcpy_s(info.optionData[0], sizeof("optionalDataValue"), (char*)"optionalDataValue", sizeof("optionalDataValue"));
     info.optionsCount = 1;
     errNo = OH_MediaKeySession_GenerateMediaKeyRequest(mediaKeySession, &info, &mediaKeyRequest);
     EXPECT_EQ(errNo, DRM_ERR_OK);
     unsigned char onlineMediaKeyId[128] = { 0 }; // 64:OFFLINE_MEDIA_KEY_ID_LEN
-    int32_t onlineMediaKeyIdLen = 128; // 64:OFFLINE_MEDIA_KEY_ID_LEN
+    int32_t onlineMediaKeyIdLen = 128;           // 64:OFFLINE_MEDIA_KEY_ID_LEN
     unsigned char testKeySessionResponse[12288] = OFFRESPONSE;
     int32_t testKeySessionResponseLen = 12288;
     if (g_isWisePlay) {
-        int rett = HttpPost(LICENSE_URL, mediaKeyRequest.data,
-            (uint32_t)mediaKeyRequest.dataLen, testKeySessionResponse, &testKeySessionResponseLen, 10);
+        int rett = HttpPost(LICENSE_URL, mediaKeyRequest.data, (uint32_t)mediaKeyRequest.dataLen,
+            testKeySessionResponse, &testKeySessionResponseLen, 10);
         EXPECT_EQ(rett, 0);
     } else {
         testKeySessionResponseLen = 50;
-    }errNo = OH_MediaKeySession_ProcessMediaKeyResponse(mediaKeySession, testKeySessionResponse,
+    }
+    errNo = OH_MediaKeySession_ProcessMediaKeyResponse(mediaKeySession, testKeySessionResponse,
         (int32_t)testKeySessionResponseLen, onlineMediaKeyId, &onlineMediaKeyIdLen);
     EXPECT_EQ(errNo, DRM_ERR_OK);
     errNo = OH_MediaKeySession_CheckMediaKeyStatus(mediaKeySession, nullptr);
@@ -1439,8 +1421,8 @@ HWTEST_F(DrmFrameworkUnitTest, Drm_unittest_CheckMediaKeyStatusAbNormal_035, Tes
 HWTEST_F(DrmFrameworkUnitTest, Drm_unittest_ClearMediaKeysNormal_036, TestSize.Level0)
 {
     Drm_ErrCode errNo = DRM_ERR_UNKNOWN;
-    MediaKeySystem *mediaKeySystem = nullptr;
-    MediaKeySession *mediaKeySession = nullptr;
+    MediaKeySystem* mediaKeySystem = nullptr;
+    MediaKeySession* mediaKeySession = nullptr;
     DRM_ContentProtectionLevel contentProtectionLevel = CONTENT_PROTECTION_LEVEL_SW_CRYPTO;
     errNo = OH_MediaKeySystem_Create(GetUuid(), &mediaKeySystem);
     EXPECT_NE(mediaKeySystem, nullptr);
@@ -1455,24 +1437,25 @@ HWTEST_F(DrmFrameworkUnitTest, Drm_unittest_ClearMediaKeysNormal_036, TestSize.L
     memset_s(&info, sizeof(DRM_MediaKeyRequestInfo), 0, sizeof(DRM_MediaKeyRequestInfo));
     info.initDataLen = sizeof(testData);
     info.type = MEDIA_KEY_TYPE_ONLINE;
-    memcpy_s(info.mimeType, sizeof("video/mp4"), (char *)"video/mp4", sizeof("video/mp4"));
+    memcpy_s(info.mimeType, sizeof("video/mp4"), (char*)"video/mp4", sizeof("video/mp4"));
     memcpy_s(info.initData, sizeof(testData), testData, sizeof(testData));
-    memcpy_s(info.optionName[0], sizeof("optionalDataName"), (char *)"optionalDataName", sizeof("optionalDataName"));
-    memcpy_s(info.optionData[0], sizeof("optionalDataValue"), (char *)"optionalDataValue", sizeof("optionalDataValue"));
+    memcpy_s(info.optionName[0], sizeof("optionalDataName"), (char*)"optionalDataName", sizeof("optionalDataName"));
+    memcpy_s(info.optionData[0], sizeof("optionalDataValue"), (char*)"optionalDataValue", sizeof("optionalDataValue"));
     info.optionsCount = 1;
     errNo = OH_MediaKeySession_GenerateMediaKeyRequest(mediaKeySession, &info, &mediaKeyRequest);
     EXPECT_EQ(errNo, DRM_ERR_OK);
     unsigned char onlineMediaKeyId[128] = { 0 }; // 64:OFFLINE_MEDIA_KEY_ID_LEN
-    int32_t onlineMediaKeyIdLen = 128; // 64:OFFLINE_MEDIA_KEY_ID_LEN
+    int32_t onlineMediaKeyIdLen = 128;           // 64:OFFLINE_MEDIA_KEY_ID_LEN
     unsigned char testKeySessionResponse[12288] = OFFRESPONSE;
     int32_t testKeySessionResponseLen = 12288;
     if (g_isWisePlay) {
-        int rett = HttpPost(LICENSE_URL, mediaKeyRequest.data,
-            (uint32_t)mediaKeyRequest.dataLen, testKeySessionResponse, &testKeySessionResponseLen, 10);
+        int rett = HttpPost(LICENSE_URL, mediaKeyRequest.data, (uint32_t)mediaKeyRequest.dataLen,
+            testKeySessionResponse, &testKeySessionResponseLen, 10);
         EXPECT_EQ(rett, 0);
     } else {
         testKeySessionResponseLen = 50;
-    }errNo = OH_MediaKeySession_ProcessMediaKeyResponse(mediaKeySession, testKeySessionResponse,
+    }
+    errNo = OH_MediaKeySession_ProcessMediaKeyResponse(mediaKeySession, testKeySessionResponse,
         (int32_t)testKeySessionResponseLen, onlineMediaKeyId, &onlineMediaKeyIdLen);
     EXPECT_EQ(errNo, DRM_ERR_OK);
     DRM_MediaKeyStatus mediaKeyStatus;
@@ -1500,8 +1483,8 @@ HWTEST_F(DrmFrameworkUnitTest, Drm_unittest_ClearMediaKeysNormal_036, TestSize.L
 HWTEST_F(DrmFrameworkUnitTest, Drm_unittest_ClearMediaKeysAbNormal_037, TestSize.Level0)
 {
     Drm_ErrCode errNo = DRM_ERR_UNKNOWN;
-    MediaKeySystem *mediaKeySystem = nullptr;
-    MediaKeySession *mediaKeySession = nullptr;
+    MediaKeySystem* mediaKeySystem = nullptr;
+    MediaKeySession* mediaKeySession = nullptr;
     DRM_ContentProtectionLevel contentProtectionLevel = CONTENT_PROTECTION_LEVEL_SW_CRYPTO;
     errNo = OH_MediaKeySystem_Create(GetUuid(), &mediaKeySystem);
     EXPECT_NE(mediaKeySystem, nullptr);
@@ -1516,24 +1499,25 @@ HWTEST_F(DrmFrameworkUnitTest, Drm_unittest_ClearMediaKeysAbNormal_037, TestSize
     memset_s(&info, sizeof(DRM_MediaKeyRequestInfo), 0, sizeof(DRM_MediaKeyRequestInfo));
     info.initDataLen = sizeof(testData);
     info.type = MEDIA_KEY_TYPE_ONLINE;
-    memcpy_s(info.mimeType, sizeof("video/mp4"), (char *)"video/mp4", sizeof("video/mp4"));
+    memcpy_s(info.mimeType, sizeof("video/mp4"), (char*)"video/mp4", sizeof("video/mp4"));
     memcpy_s(info.initData, sizeof(testData), testData, sizeof(testData));
-    memcpy_s(info.optionName[0], sizeof("optionalDataName"), (char *)"optionalDataName", sizeof("optionalDataName"));
-    memcpy_s(info.optionData[0], sizeof("optionalDataValue"), (char *)"optionalDataValue", sizeof("optionalDataValue"));
+    memcpy_s(info.optionName[0], sizeof("optionalDataName"), (char*)"optionalDataName", sizeof("optionalDataName"));
+    memcpy_s(info.optionData[0], sizeof("optionalDataValue"), (char*)"optionalDataValue", sizeof("optionalDataValue"));
     info.optionsCount = 1;
     errNo = OH_MediaKeySession_GenerateMediaKeyRequest(mediaKeySession, &info, &mediaKeyRequest);
     EXPECT_EQ(errNo, DRM_ERR_OK);
     unsigned char onlineMediaKeyId[128] = { 0 }; // 64:OFFLINE_MEDIA_KEY_ID_LEN
-    int32_t onlineMediaKeyIdLen = 128; // 64:OFFLINE_MEDIA_KEY_ID_LEN
+    int32_t onlineMediaKeyIdLen = 128;           // 64:OFFLINE_MEDIA_KEY_ID_LEN
     unsigned char testKeySessionResponse[12288] = OFFRESPONSE;
     int32_t testKeySessionResponseLen = 12288;
     if (g_isWisePlay) {
-        int rett = HttpPost(LICENSE_URL, mediaKeyRequest.data,
-            (uint32_t)mediaKeyRequest.dataLen, testKeySessionResponse, &testKeySessionResponseLen, 10);
+        int rett = HttpPost(LICENSE_URL, mediaKeyRequest.data, (uint32_t)mediaKeyRequest.dataLen,
+            testKeySessionResponse, &testKeySessionResponseLen, 10);
         EXPECT_EQ(rett, 0);
     } else {
         testKeySessionResponseLen = 50;
-    }errNo = OH_MediaKeySession_ProcessMediaKeyResponse(mediaKeySession, testKeySessionResponse,
+    }
+    errNo = OH_MediaKeySession_ProcessMediaKeyResponse(mediaKeySession, testKeySessionResponse,
         (int32_t)testKeySessionResponseLen, onlineMediaKeyId, &onlineMediaKeyIdLen);
     EXPECT_EQ(errNo, DRM_ERR_OK);
     DRM_MediaKeyStatus mediaKeyStatus;
@@ -1557,8 +1541,8 @@ HWTEST_F(DrmFrameworkUnitTest, Drm_unittest_ClearMediaKeysAbNormal_037, TestSize
 HWTEST_F(DrmFrameworkUnitTest, Drm_unittest_GetOfflineMediaKeyStatusNormal_038, TestSize.Level0)
 {
     Drm_ErrCode errNo = DRM_ERR_UNKNOWN;
-    MediaKeySystem *mediaKeySystem = nullptr;
-    MediaKeySession *mediaKeySession = nullptr;
+    MediaKeySystem* mediaKeySystem = nullptr;
+    MediaKeySession* mediaKeySession = nullptr;
     DRM_ContentProtectionLevel contentProtectionLevel = CONTENT_PROTECTION_LEVEL_SW_CRYPTO;
     errNo = OH_MediaKeySystem_Create(GetUuid(), &mediaKeySystem);
     EXPECT_NE(mediaKeySystem, nullptr);
@@ -1573,30 +1557,31 @@ HWTEST_F(DrmFrameworkUnitTest, Drm_unittest_GetOfflineMediaKeyStatusNormal_038, 
     memset_s(&info, sizeof(DRM_MediaKeyRequestInfo), 0, sizeof(DRM_MediaKeyRequestInfo));
     info.initDataLen = testData[3];
     info.type = MEDIA_KEY_TYPE_OFFLINE;
-    memcpy_s(info.mimeType, sizeof("video/mp4"), (char *)"video/mp4", sizeof("video/mp4"));
+    memcpy_s(info.mimeType, sizeof("video/mp4"), (char*)"video/mp4", sizeof("video/mp4"));
     memcpy_s(info.initData, sizeof(testData), testData, info.initDataLen);
-    memcpy_s(info.optionName[0], sizeof("optionalDataName"), (char *)"optionalDataName", sizeof("optionalDataName"));
-    memcpy_s(info.optionData[0], sizeof("optionalDataValue"), (char *)"optionalDataValue", sizeof("optionalDataValue"));
+    memcpy_s(info.optionName[0], sizeof("optionalDataName"), (char*)"optionalDataName", sizeof("optionalDataName"));
+    memcpy_s(info.optionData[0], sizeof("optionalDataValue"), (char*)"optionalDataValue", sizeof("optionalDataValue"));
     info.optionsCount = 1;
     errNo = OH_MediaKeySession_GenerateMediaKeyRequest(mediaKeySession, &info, &mediaKeyRequest);
     EXPECT_EQ(errNo, DRM_ERR_OK);
     unsigned char onlineMediaKeyId[128] = { 0 }; // 64:OFFLINE_MEDIA_KEY_ID_LEN
-    int32_t onlineMediaKeyIdLen = 128; // 64:OFFLINE_MEDIA_KEY_ID_LEN
+    int32_t onlineMediaKeyIdLen = 128;           // 64:OFFLINE_MEDIA_KEY_ID_LEN
     unsigned char testKeySessionResponse[12288] = OFFRESPONSE;
     int32_t testKeySessionResponseLen = 12288;
     if (g_isWisePlay) {
-        int rett = HttpPost(LICENSE_URL, mediaKeyRequest.data,
-            (uint32_t)mediaKeyRequest.dataLen, testKeySessionResponse, &testKeySessionResponseLen, 10);
+        int rett = HttpPost(LICENSE_URL, mediaKeyRequest.data, (uint32_t)mediaKeyRequest.dataLen,
+            testKeySessionResponse, &testKeySessionResponseLen, 10);
         EXPECT_EQ(rett, 0);
     } else {
         testKeySessionResponseLen = 50;
-    }errNo = OH_MediaKeySession_ProcessMediaKeyResponse(mediaKeySession, testKeySessionResponse,
+    }
+    errNo = OH_MediaKeySession_ProcessMediaKeyResponse(mediaKeySession, testKeySessionResponse,
         (int32_t)testKeySessionResponseLen, onlineMediaKeyId, &onlineMediaKeyIdLen);
     DRM_MediaKeyStatus mediaKeyStatus;
     errNo = OH_MediaKeySession_CheckMediaKeyStatus(mediaKeySession, &mediaKeyStatus);
     DRM_OfflineMediaKeyStatus OfflineMediaKeyStatus = OFFLINE_MEDIA_KEY_STATUS_UNKNOWN;
-    errNo = OH_MediaKeySystem_GetOfflineMediaKeyStatus(mediaKeySystem, onlineMediaKeyId, onlineMediaKeyIdLen,
-        &OfflineMediaKeyStatus);
+    errNo = OH_MediaKeySystem_GetOfflineMediaKeyStatus(
+        mediaKeySystem, onlineMediaKeyId, onlineMediaKeyIdLen, &OfflineMediaKeyStatus);
     EXPECT_EQ(errNo, DRM_ERR_OK);
     errNo = OH_MediaKeySession_Destroy(mediaKeySession);
     EXPECT_EQ(errNo, DRM_ERR_OK);
@@ -1615,8 +1600,8 @@ HWTEST_F(DrmFrameworkUnitTest, Drm_unittest_GetOfflineMediaKeyStatusNormal_038, 
 HWTEST_F(DrmFrameworkUnitTest, Drm_unittest_GetOfflineMediaKeyStatusAbNormal_039, TestSize.Level0)
 {
     Drm_ErrCode errNo = DRM_ERR_UNKNOWN;
-    MediaKeySystem *mediaKeySystem = nullptr;
-    MediaKeySession *mediaKeySession = nullptr;
+    MediaKeySystem* mediaKeySystem = nullptr;
+    MediaKeySession* mediaKeySession = nullptr;
     DRM_ContentProtectionLevel contentProtectionLevel = CONTENT_PROTECTION_LEVEL_SW_CRYPTO;
     errNo = OH_MediaKeySystem_Create(GetUuid(), &mediaKeySystem);
     EXPECT_NE(mediaKeySystem, nullptr);
@@ -1631,32 +1616,33 @@ HWTEST_F(DrmFrameworkUnitTest, Drm_unittest_GetOfflineMediaKeyStatusAbNormal_039
     memset_s(&info, sizeof(DRM_MediaKeyRequestInfo), 0, sizeof(DRM_MediaKeyRequestInfo));
     info.initDataLen = sizeof(testData);
     info.type = MEDIA_KEY_TYPE_ONLINE;
-    memcpy_s(info.mimeType, sizeof("video/mp4"), (char *)"video/mp4", sizeof("video/mp4"));
+    memcpy_s(info.mimeType, sizeof("video/mp4"), (char*)"video/mp4", sizeof("video/mp4"));
     memcpy_s(info.initData, sizeof(testData), testData, sizeof(testData));
-    memcpy_s(info.optionName[0], sizeof("optionalDataName"), (char *)"optionalDataName", sizeof("optionalDataName"));
-    memcpy_s(info.optionData[0], sizeof("optionalDataValue"), (char *)"optionalDataValue", sizeof("optionalDataValue"));
+    memcpy_s(info.optionName[0], sizeof("optionalDataName"), (char*)"optionalDataName", sizeof("optionalDataName"));
+    memcpy_s(info.optionData[0], sizeof("optionalDataValue"), (char*)"optionalDataValue", sizeof("optionalDataValue"));
     info.optionsCount = 1;
     errNo = OH_MediaKeySession_GenerateMediaKeyRequest(mediaKeySession, &info, &mediaKeyRequest);
     EXPECT_EQ(errNo, DRM_ERR_OK);
     unsigned char onlineMediaKeyId[128] = { 0 }; // 64:OFFLINE_MEDIA_KEY_ID_LEN
-    int32_t onlineMediaKeyIdLen = 128; // 64:OFFLINE_MEDIA_KEY_ID_LEN
+    int32_t onlineMediaKeyIdLen = 128;           // 64:OFFLINE_MEDIA_KEY_ID_LEN
     unsigned char testKeySessionResponse[12288] = OFFRESPONSE;
     int32_t testKeySessionResponseLen = 12288;
     if (g_isWisePlay) {
-        int rett = HttpPost(LICENSE_URL, mediaKeyRequest.data,
-            (uint32_t)mediaKeyRequest.dataLen, testKeySessionResponse, &testKeySessionResponseLen, 10);
+        int rett = HttpPost(LICENSE_URL, mediaKeyRequest.data, (uint32_t)mediaKeyRequest.dataLen,
+            testKeySessionResponse, &testKeySessionResponseLen, 10);
         EXPECT_EQ(rett, 0);
     } else {
         testKeySessionResponseLen = 50;
-    }errNo = OH_MediaKeySession_ProcessMediaKeyResponse(mediaKeySession, testKeySessionResponse,
+    }
+    errNo = OH_MediaKeySession_ProcessMediaKeyResponse(mediaKeySession, testKeySessionResponse,
         (int32_t)testKeySessionResponseLen, onlineMediaKeyId, &onlineMediaKeyIdLen);
     EXPECT_EQ(errNo, DRM_ERR_OK);
     DRM_MediaKeyStatus mediaKeyStatus;
     errNo = OH_MediaKeySession_CheckMediaKeyStatus(mediaKeySession, &mediaKeyStatus);
 
     DRM_OfflineMediaKeyStatus OfflineMediaKeyStatus = OFFLINE_MEDIA_KEY_STATUS_UNKNOWN;
-    errNo = OH_MediaKeySystem_GetOfflineMediaKeyStatus(nullptr, onlineMediaKeyId, onlineMediaKeyIdLen,
-        &OfflineMediaKeyStatus);
+    errNo = OH_MediaKeySystem_GetOfflineMediaKeyStatus(
+        nullptr, onlineMediaKeyId, onlineMediaKeyIdLen, &OfflineMediaKeyStatus);
     EXPECT_NE(errNo, DRM_ERR_OK);
     errNo = OH_MediaKeySession_Destroy(mediaKeySession);
     EXPECT_EQ(errNo, DRM_ERR_OK);
@@ -1675,8 +1661,8 @@ HWTEST_F(DrmFrameworkUnitTest, Drm_unittest_GetOfflineMediaKeyStatusAbNormal_039
 HWTEST_F(DrmFrameworkUnitTest, Drm_unittest_GetOfflineMediaKeyStatusAbNormal_040, TestSize.Level0)
 {
     Drm_ErrCode errNo = DRM_ERR_UNKNOWN;
-    MediaKeySystem *mediaKeySystem = nullptr;
-    MediaKeySession *mediaKeySession = nullptr;
+    MediaKeySystem* mediaKeySystem = nullptr;
+    MediaKeySession* mediaKeySession = nullptr;
     DRM_ContentProtectionLevel contentProtectionLevel = CONTENT_PROTECTION_LEVEL_SW_CRYPTO;
     errNo = OH_MediaKeySystem_Create(GetUuid(), &mediaKeySystem);
     EXPECT_NE(mediaKeySystem, nullptr);
@@ -1691,32 +1677,33 @@ HWTEST_F(DrmFrameworkUnitTest, Drm_unittest_GetOfflineMediaKeyStatusAbNormal_040
     memset_s(&info, sizeof(DRM_MediaKeyRequestInfo), 0, sizeof(DRM_MediaKeyRequestInfo));
     info.initDataLen = sizeof(testData);
     info.type = MEDIA_KEY_TYPE_ONLINE;
-    memcpy_s(info.mimeType, sizeof("video/mp4"), (char *)"video/mp4", sizeof("video/mp4"));
+    memcpy_s(info.mimeType, sizeof("video/mp4"), (char*)"video/mp4", sizeof("video/mp4"));
     memcpy_s(info.initData, sizeof(testData), testData, sizeof(testData));
-    memcpy_s(info.optionName[0], sizeof("optionalDataName"), (char *)"optionalDataName", sizeof("optionalDataName"));
-    memcpy_s(info.optionData[0], sizeof("optionalDataValue"), (char *)"optionalDataValue", sizeof("optionalDataValue"));
+    memcpy_s(info.optionName[0], sizeof("optionalDataName"), (char*)"optionalDataName", sizeof("optionalDataName"));
+    memcpy_s(info.optionData[0], sizeof("optionalDataValue"), (char*)"optionalDataValue", sizeof("optionalDataValue"));
     info.optionsCount = 1;
     errNo = OH_MediaKeySession_GenerateMediaKeyRequest(mediaKeySession, &info, &mediaKeyRequest);
     EXPECT_EQ(errNo, DRM_ERR_OK);
     unsigned char onlineMediaKeyId[128] = { 0 }; // 64:OFFLINE_MEDIA_KEY_ID_LEN
-    int32_t onlineMediaKeyIdLen = 128; // 64:OFFLINE_MEDIA_KEY_ID_LEN
+    int32_t onlineMediaKeyIdLen = 128;           // 64:OFFLINE_MEDIA_KEY_ID_LEN
     unsigned char testKeySessionResponse[12288] = OFFRESPONSE;
     int32_t testKeySessionResponseLen = 12288;
     if (g_isWisePlay) {
-        int rett = HttpPost(LICENSE_URL, mediaKeyRequest.data,
-            (uint32_t)mediaKeyRequest.dataLen, testKeySessionResponse, &testKeySessionResponseLen, 10);
+        int rett = HttpPost(LICENSE_URL, mediaKeyRequest.data, (uint32_t)mediaKeyRequest.dataLen,
+            testKeySessionResponse, &testKeySessionResponseLen, 10);
         EXPECT_EQ(rett, 0);
     } else {
         testKeySessionResponseLen = 50;
-    }errNo = OH_MediaKeySession_ProcessMediaKeyResponse(mediaKeySession, testKeySessionResponse,
+    }
+    errNo = OH_MediaKeySession_ProcessMediaKeyResponse(mediaKeySession, testKeySessionResponse,
         (int32_t)testKeySessionResponseLen, onlineMediaKeyId, &onlineMediaKeyIdLen);
     EXPECT_EQ(errNo, DRM_ERR_OK);
     DRM_MediaKeyStatus mediaKeyStatus;
     errNo = OH_MediaKeySession_CheckMediaKeyStatus(mediaKeySession, &mediaKeyStatus);
-    
+
     DRM_OfflineMediaKeyStatus OfflineMediaKeyStatus = OFFLINE_MEDIA_KEY_STATUS_UNKNOWN;
-    errNo = OH_MediaKeySystem_GetOfflineMediaKeyStatus(mediaKeySystem, nullptr, onlineMediaKeyIdLen,
-        &OfflineMediaKeyStatus);
+    errNo = OH_MediaKeySystem_GetOfflineMediaKeyStatus(
+        mediaKeySystem, nullptr, onlineMediaKeyIdLen, &OfflineMediaKeyStatus);
     EXPECT_NE(errNo, DRM_ERR_OK);
     errNo = OH_MediaKeySession_Destroy(mediaKeySession);
     EXPECT_EQ(errNo, DRM_ERR_OK);
@@ -1735,8 +1722,8 @@ HWTEST_F(DrmFrameworkUnitTest, Drm_unittest_GetOfflineMediaKeyStatusAbNormal_040
 HWTEST_F(DrmFrameworkUnitTest, Drm_unittest_GetOfflineMediaKeyStatusAbNormal_041, TestSize.Level0)
 {
     Drm_ErrCode errNo = DRM_ERR_UNKNOWN;
-    MediaKeySystem *mediaKeySystem = nullptr;
-    MediaKeySession *mediaKeySession = nullptr;
+    MediaKeySystem* mediaKeySystem = nullptr;
+    MediaKeySession* mediaKeySession = nullptr;
     DRM_ContentProtectionLevel contentProtectionLevel = CONTENT_PROTECTION_LEVEL_SW_CRYPTO;
     errNo = OH_MediaKeySystem_Create(GetUuid(), &mediaKeySystem);
     EXPECT_NE(mediaKeySystem, nullptr);
@@ -1751,31 +1738,31 @@ HWTEST_F(DrmFrameworkUnitTest, Drm_unittest_GetOfflineMediaKeyStatusAbNormal_041
     memset_s(&info, sizeof(DRM_MediaKeyRequestInfo), 0, sizeof(DRM_MediaKeyRequestInfo));
     info.initDataLen = sizeof(testData);
     info.type = MEDIA_KEY_TYPE_ONLINE;
-    memcpy_s(info.mimeType, sizeof("video/mp4"), (char *)"video/mp4", sizeof("video/mp4"));
+    memcpy_s(info.mimeType, sizeof("video/mp4"), (char*)"video/mp4", sizeof("video/mp4"));
     memcpy_s(info.initData, sizeof(testData), testData, sizeof(testData));
-    memcpy_s(info.optionName[0], sizeof("optionalDataName"), (char *)"optionalDataName", sizeof("optionalDataName"));
-    memcpy_s(info.optionData[0], sizeof("optionalDataValue"), (char *)"optionalDataValue", sizeof("optionalDataValue"));
+    memcpy_s(info.optionName[0], sizeof("optionalDataName"), (char*)"optionalDataName", sizeof("optionalDataName"));
+    memcpy_s(info.optionData[0], sizeof("optionalDataValue"), (char*)"optionalDataValue", sizeof("optionalDataValue"));
     info.optionsCount = 1;
     errNo = OH_MediaKeySession_GenerateMediaKeyRequest(mediaKeySession, &info, &mediaKeyRequest);
     EXPECT_EQ(errNo, DRM_ERR_OK);
     unsigned char onlineMediaKeyId[128] = { 0 }; // 64:OFFLINE_MEDIA_KEY_ID_LEN
-    int32_t onlineMediaKeyIdLen = 128; // 64:OFFLINE_MEDIA_KEY_ID_LEN
+    int32_t onlineMediaKeyIdLen = 128;           // 64:OFFLINE_MEDIA_KEY_ID_LEN
     unsigned char testKeySessionResponse[12288] = OFFRESPONSE;
     int32_t testKeySessionResponseLen = 12288;
     if (g_isWisePlay) {
-        int rett = HttpPost(LICENSE_URL, mediaKeyRequest.data,
-            (uint32_t)mediaKeyRequest.dataLen, testKeySessionResponse, &testKeySessionResponseLen, 10);
+        int rett = HttpPost(LICENSE_URL, mediaKeyRequest.data, (uint32_t)mediaKeyRequest.dataLen,
+            testKeySessionResponse, &testKeySessionResponseLen, 10);
         EXPECT_EQ(rett, 0);
     } else {
         testKeySessionResponseLen = 50;
-    }errNo = OH_MediaKeySession_ProcessMediaKeyResponse(mediaKeySession, testKeySessionResponse,
+    }
+    errNo = OH_MediaKeySession_ProcessMediaKeyResponse(mediaKeySession, testKeySessionResponse,
         (int32_t)testKeySessionResponseLen, onlineMediaKeyId, &onlineMediaKeyIdLen);
     EXPECT_EQ(errNo, DRM_ERR_OK);
     DRM_MediaKeyStatus mediaKeyStatus;
     errNo = OH_MediaKeySession_CheckMediaKeyStatus(mediaKeySession, &mediaKeyStatus);
-    
-    errNo = OH_MediaKeySystem_GetOfflineMediaKeyStatus(mediaKeySystem, onlineMediaKeyId, onlineMediaKeyIdLen,
-        nullptr);
+
+    errNo = OH_MediaKeySystem_GetOfflineMediaKeyStatus(mediaKeySystem, onlineMediaKeyId, onlineMediaKeyIdLen, nullptr);
     EXPECT_NE(errNo, DRM_ERR_OK);
     errNo = OH_MediaKeySession_Destroy(mediaKeySession);
     EXPECT_EQ(errNo, DRM_ERR_OK);
@@ -1794,8 +1781,8 @@ HWTEST_F(DrmFrameworkUnitTest, Drm_unittest_GetOfflineMediaKeyStatusAbNormal_041
 HWTEST_F(DrmFrameworkUnitTest, Drm_unittest_GetOfflineMediaKeyIdsNormal_042, TestSize.Level0)
 {
     Drm_ErrCode errNo = DRM_ERR_UNKNOWN;
-    MediaKeySystem *mediaKeySystem = nullptr;
-    MediaKeySession *mediaKeySession = nullptr;
+    MediaKeySystem* mediaKeySystem = nullptr;
+    MediaKeySession* mediaKeySession = nullptr;
     DRM_ContentProtectionLevel contentProtectionLevel = CONTENT_PROTECTION_LEVEL_SW_CRYPTO;
     errNo = OH_MediaKeySystem_Create(GetUuid(), &mediaKeySystem);
     EXPECT_NE(mediaKeySystem, nullptr);
@@ -1810,24 +1797,25 @@ HWTEST_F(DrmFrameworkUnitTest, Drm_unittest_GetOfflineMediaKeyIdsNormal_042, Tes
     memset_s(&info, sizeof(DRM_MediaKeyRequestInfo), 0, sizeof(DRM_MediaKeyRequestInfo));
     info.initDataLen = testData[3];
     info.type = MEDIA_KEY_TYPE_OFFLINE;
-    memcpy_s(info.mimeType, sizeof("video/mp4"), (char *)"video/mp4", sizeof("video/mp4"));
+    memcpy_s(info.mimeType, sizeof("video/mp4"), (char*)"video/mp4", sizeof("video/mp4"));
     memcpy_s(info.initData, sizeof(testData), testData, sizeof(testData));
-    memcpy_s(info.optionName[0], sizeof("optionalDataName"), (char *)"optionalDataName", sizeof("optionalDataName"));
-    memcpy_s(info.optionData[0], sizeof("optionalDataValue"), (char *)"optionalDataValue", sizeof("optionalDataValue"));
+    memcpy_s(info.optionName[0], sizeof("optionalDataName"), (char*)"optionalDataName", sizeof("optionalDataName"));
+    memcpy_s(info.optionData[0], sizeof("optionalDataValue"), (char*)"optionalDataValue", sizeof("optionalDataValue"));
     info.optionsCount = 1;
     errNo = OH_MediaKeySession_GenerateMediaKeyRequest(mediaKeySession, &info, &mediaKeyRequest);
     EXPECT_EQ(errNo, DRM_ERR_OK);
     unsigned char onlineMediaKeyId[128] = { 0 }; // 64:OFFLINE_MEDIA_KEY_ID_LEN
-    int32_t onlineMediaKeyIdLen = 128; // 64:OFFLINE_MEDIA_KEY_ID_LEN
+    int32_t onlineMediaKeyIdLen = 128;           // 64:OFFLINE_MEDIA_KEY_ID_LEN
     unsigned char testKeySessionResponse[12288] = OFFRESPONSE;
     int32_t testKeySessionResponseLen = 12288;
     if (g_isWisePlay) {
-        int rett = HttpPost(LICENSE_URL, mediaKeyRequest.data,
-            (uint32_t)mediaKeyRequest.dataLen, testKeySessionResponse, &testKeySessionResponseLen, 10);
+        int rett = HttpPost(LICENSE_URL, mediaKeyRequest.data, (uint32_t)mediaKeyRequest.dataLen,
+            testKeySessionResponse, &testKeySessionResponseLen, 10);
         EXPECT_EQ(rett, 0);
     } else {
         testKeySessionResponseLen = 50;
-    }errNo = OH_MediaKeySession_ProcessMediaKeyResponse(mediaKeySession, testKeySessionResponse,
+    }
+    errNo = OH_MediaKeySession_ProcessMediaKeyResponse(mediaKeySession, testKeySessionResponse,
         (int32_t)testKeySessionResponseLen, onlineMediaKeyId, &onlineMediaKeyIdLen);
     EXPECT_EQ(errNo, DRM_ERR_OK);
     DRM_OfflineMediakeyIdArray offlineMediaKeyIds;
@@ -1850,8 +1838,8 @@ HWTEST_F(DrmFrameworkUnitTest, Drm_unittest_GetOfflineMediaKeyIdsNormal_042, Tes
 HWTEST_F(DrmFrameworkUnitTest, Drm_unittest_GetOfflineMediaKeyIdsAbNormal_043, TestSize.Level0)
 {
     Drm_ErrCode errNo = DRM_ERR_UNKNOWN;
-    MediaKeySystem *mediaKeySystem = nullptr;
-    MediaKeySession *mediaKeySession = nullptr;
+    MediaKeySystem* mediaKeySystem = nullptr;
+    MediaKeySession* mediaKeySession = nullptr;
     DRM_ContentProtectionLevel contentProtectionLevel = CONTENT_PROTECTION_LEVEL_SW_CRYPTO;
     errNo = OH_MediaKeySystem_Create(GetUuid(), &mediaKeySystem);
     EXPECT_NE(mediaKeySystem, nullptr);
@@ -1866,24 +1854,25 @@ HWTEST_F(DrmFrameworkUnitTest, Drm_unittest_GetOfflineMediaKeyIdsAbNormal_043, T
     memset_s(&info, sizeof(DRM_MediaKeyRequestInfo), 0, sizeof(DRM_MediaKeyRequestInfo));
     info.initDataLen = sizeof(testData);
     info.type = MEDIA_KEY_TYPE_ONLINE;
-    memcpy_s(info.mimeType, sizeof("video/mp4"), (char *)"video/mp4", sizeof("video/mp4"));
+    memcpy_s(info.mimeType, sizeof("video/mp4"), (char*)"video/mp4", sizeof("video/mp4"));
     memcpy_s(info.initData, sizeof(testData), testData, sizeof(testData));
-    memcpy_s(info.optionName[0], sizeof("optionalDataName"), (char *)"optionalDataName", sizeof("optionalDataName"));
-    memcpy_s(info.optionData[0], sizeof("optionalDataValue"), (char *)"optionalDataValue", sizeof("optionalDataValue"));
+    memcpy_s(info.optionName[0], sizeof("optionalDataName"), (char*)"optionalDataName", sizeof("optionalDataName"));
+    memcpy_s(info.optionData[0], sizeof("optionalDataValue"), (char*)"optionalDataValue", sizeof("optionalDataValue"));
     info.optionsCount = 1;
     errNo = OH_MediaKeySession_GenerateMediaKeyRequest(mediaKeySession, &info, &mediaKeyRequest);
     EXPECT_EQ(errNo, DRM_ERR_OK);
     unsigned char onlineMediaKeyId[128] = { 0 }; // 64:OFFLINE_MEDIA_KEY_ID_LEN
-    int32_t onlineMediaKeyIdLen = 128; // 64:OFFLINE_MEDIA_KEY_ID_LEN
+    int32_t onlineMediaKeyIdLen = 128;           // 64:OFFLINE_MEDIA_KEY_ID_LEN
     unsigned char testKeySessionResponse[12288] = OFFRESPONSE;
     int32_t testKeySessionResponseLen = 12288;
     if (g_isWisePlay) {
-        int rett = HttpPost(LICENSE_URL, mediaKeyRequest.data,
-            (uint32_t)mediaKeyRequest.dataLen, testKeySessionResponse, &testKeySessionResponseLen, 10);
+        int rett = HttpPost(LICENSE_URL, mediaKeyRequest.data, (uint32_t)mediaKeyRequest.dataLen,
+            testKeySessionResponse, &testKeySessionResponseLen, 10);
         EXPECT_EQ(rett, 0);
     } else {
         testKeySessionResponseLen = 50;
-    }errNo = OH_MediaKeySession_ProcessMediaKeyResponse(mediaKeySession, testKeySessionResponse,
+    }
+    errNo = OH_MediaKeySession_ProcessMediaKeyResponse(mediaKeySession, testKeySessionResponse,
         (int32_t)testKeySessionResponseLen, onlineMediaKeyId, &onlineMediaKeyIdLen);
     EXPECT_EQ(errNo, DRM_ERR_OK);
     DRM_OfflineMediakeyIdArray offlineMediaKeyIds;
@@ -1906,8 +1895,8 @@ HWTEST_F(DrmFrameworkUnitTest, Drm_unittest_GetOfflineMediaKeyIdsAbNormal_043, T
 HWTEST_F(DrmFrameworkUnitTest, Drm_unittest_GetOfflineMediaKeyIdsAbNormal_044, TestSize.Level0)
 {
     Drm_ErrCode errNo = DRM_ERR_UNKNOWN;
-    MediaKeySystem *mediaKeySystem = nullptr;
-    MediaKeySession *mediaKeySession = nullptr;
+    MediaKeySystem* mediaKeySystem = nullptr;
+    MediaKeySession* mediaKeySession = nullptr;
     DRM_ContentProtectionLevel contentProtectionLevel = CONTENT_PROTECTION_LEVEL_SW_CRYPTO;
     errNo = OH_MediaKeySystem_Create(GetUuid(), &mediaKeySystem);
     EXPECT_NE(mediaKeySystem, nullptr);
@@ -1922,24 +1911,25 @@ HWTEST_F(DrmFrameworkUnitTest, Drm_unittest_GetOfflineMediaKeyIdsAbNormal_044, T
     memset_s(&info, sizeof(DRM_MediaKeyRequestInfo), 0, sizeof(DRM_MediaKeyRequestInfo));
     info.initDataLen = sizeof(testData);
     info.type = MEDIA_KEY_TYPE_ONLINE;
-    memcpy_s(info.mimeType, sizeof("video/mp4"), (char *)"video/mp4", sizeof("video/mp4"));
+    memcpy_s(info.mimeType, sizeof("video/mp4"), (char*)"video/mp4", sizeof("video/mp4"));
     memcpy_s(info.initData, sizeof(testData), testData, sizeof(testData));
-    memcpy_s(info.optionName[0], sizeof("optionalDataName"), (char *)"optionalDataName", sizeof("optionalDataName"));
-    memcpy_s(info.optionData[0], sizeof("optionalDataValue"), (char *)"optionalDataValue", sizeof("optionalDataValue"));
+    memcpy_s(info.optionName[0], sizeof("optionalDataName"), (char*)"optionalDataName", sizeof("optionalDataName"));
+    memcpy_s(info.optionData[0], sizeof("optionalDataValue"), (char*)"optionalDataValue", sizeof("optionalDataValue"));
     info.optionsCount = 1;
     errNo = OH_MediaKeySession_GenerateMediaKeyRequest(mediaKeySession, &info, &mediaKeyRequest);
     EXPECT_EQ(errNo, DRM_ERR_OK);
     unsigned char onlineMediaKeyId[128] = { 0 }; // 64:OFFLINE_MEDIA_KEY_ID_LEN
-    int32_t onlineMediaKeyIdLen = 128; // 64:OFFLINE_MEDIA_KEY_ID_LEN
+    int32_t onlineMediaKeyIdLen = 128;           // 64:OFFLINE_MEDIA_KEY_ID_LEN
     unsigned char testKeySessionResponse[12288] = OFFRESPONSE;
     int32_t testKeySessionResponseLen = 12288;
     if (g_isWisePlay) {
-        int rett = HttpPost(LICENSE_URL, mediaKeyRequest.data,
-            (uint32_t)mediaKeyRequest.dataLen, testKeySessionResponse, &testKeySessionResponseLen, 10);
+        int rett = HttpPost(LICENSE_URL, mediaKeyRequest.data, (uint32_t)mediaKeyRequest.dataLen,
+            testKeySessionResponse, &testKeySessionResponseLen, 10);
         EXPECT_EQ(rett, 0);
     } else {
         testKeySessionResponseLen = 50;
-    }errNo = OH_MediaKeySession_ProcessMediaKeyResponse(mediaKeySession, testKeySessionResponse,
+    }
+    errNo = OH_MediaKeySession_ProcessMediaKeyResponse(mediaKeySession, testKeySessionResponse,
         (int32_t)testKeySessionResponseLen, onlineMediaKeyId, &onlineMediaKeyIdLen);
     EXPECT_EQ(errNo, DRM_ERR_OK);
     errNo = OH_MediaKeySystem_GetOfflineMediaKeyIds(mediaKeySystem, nullptr);
@@ -1961,8 +1951,8 @@ HWTEST_F(DrmFrameworkUnitTest, Drm_unittest_GetOfflineMediaKeyIdsAbNormal_044, T
 HWTEST_F(DrmFrameworkUnitTest, Drm_unittest_GenerateOfflineReleaseRequestNormal_045, TestSize.Level0)
 {
     Drm_ErrCode errNo = DRM_ERR_UNKNOWN;
-    MediaKeySystem *mediaKeySystem = nullptr;
-    MediaKeySession *mediaKeySession = nullptr;
+    MediaKeySystem* mediaKeySystem = nullptr;
+    MediaKeySession* mediaKeySession = nullptr;
     DRM_ContentProtectionLevel contentProtectionLevel = CONTENT_PROTECTION_LEVEL_SW_CRYPTO;
     errNo = OH_MediaKeySystem_Create(GetUuid(), &mediaKeySystem);
     EXPECT_NE(mediaKeySystem, nullptr);
@@ -1977,35 +1967,36 @@ HWTEST_F(DrmFrameworkUnitTest, Drm_unittest_GenerateOfflineReleaseRequestNormal_
     memset_s(&info, sizeof(DRM_MediaKeyRequestInfo), 0, sizeof(DRM_MediaKeyRequestInfo));
     info.initDataLen = testData[3];
     info.type = MEDIA_KEY_TYPE_OFFLINE;
-    memcpy_s(info.mimeType, sizeof("video/mp4"), (char *)"video/mp4", sizeof("video/mp4"));
+    memcpy_s(info.mimeType, sizeof("video/mp4"), (char*)"video/mp4", sizeof("video/mp4"));
     memcpy_s(info.initData, sizeof(testData), testData, sizeof(testData));
-    memcpy_s(info.optionName[0], sizeof("optionalDataName"), (char *)"optionalDataName", sizeof("optionalDataName"));
-    memcpy_s(info.optionData[0], sizeof("optionalDataValue"), (char *)"optionalDataValue", sizeof("optionalDataValue"));
+    memcpy_s(info.optionName[0], sizeof("optionalDataName"), (char*)"optionalDataName", sizeof("optionalDataName"));
+    memcpy_s(info.optionData[0], sizeof("optionalDataValue"), (char*)"optionalDataValue", sizeof("optionalDataValue"));
     info.optionsCount = 1;
     errNo = OH_MediaKeySession_GenerateMediaKeyRequest(mediaKeySession, &info, &mediaKeyRequest);
     EXPECT_EQ(errNo, DRM_ERR_OK);
     unsigned char onlineMediaKeyId[128] = { 0 }; // 64:OFFLINE_MEDIA_KEY_ID_LEN
-    int32_t onlineMediaKeyIdLen = 128; // 64:OFFLINE_MEDIA_KEY_ID_LEN
+    int32_t onlineMediaKeyIdLen = 128;           // 64:OFFLINE_MEDIA_KEY_ID_LEN
     unsigned char testKeySessionResponse[12288] = OFFRESPONSE;
     int32_t testKeySessionResponseLen = 12288;
     if (g_isWisePlay) {
-        int rett = HttpPost(LICENSE_URL, mediaKeyRequest.data,
-            (uint32_t)mediaKeyRequest.dataLen, testKeySessionResponse, &testKeySessionResponseLen, 10);
+        int rett = HttpPost(LICENSE_URL, mediaKeyRequest.data, (uint32_t)mediaKeyRequest.dataLen,
+            testKeySessionResponse, &testKeySessionResponseLen, 10);
         EXPECT_EQ(rett, 0);
     } else {
         testKeySessionResponseLen = 50;
-    }errNo = OH_MediaKeySession_ProcessMediaKeyResponse(mediaKeySession, testKeySessionResponse,
+    }
+    errNo = OH_MediaKeySession_ProcessMediaKeyResponse(mediaKeySession, testKeySessionResponse,
         (int32_t)testKeySessionResponseLen, onlineMediaKeyId, &onlineMediaKeyIdLen);
     EXPECT_EQ(errNo, DRM_ERR_OK);
     DRM_OfflineMediaKeyStatus OfflineMediaKeyStatus = OFFLINE_MEDIA_KEY_STATUS_UNKNOWN;
-    errNo = OH_MediaKeySystem_GetOfflineMediaKeyStatus(mediaKeySystem, onlineMediaKeyId, onlineMediaKeyIdLen,
-        &OfflineMediaKeyStatus);
+    errNo = OH_MediaKeySystem_GetOfflineMediaKeyStatus(
+        mediaKeySystem, onlineMediaKeyId, onlineMediaKeyIdLen, &OfflineMediaKeyStatus);
     EXPECT_EQ(errNo, DRM_ERR_OK);
     EXPECT_EQ(OfflineMediaKeyStatus, 1);
     unsigned char releaseRequest[12288] = { 0 }; // 12288:request len
-    int32_t releaseRequestLen = 12288; // 12288:request len
-    errNo = OH_MediaKeySession_GenerateOfflineReleaseRequest(mediaKeySession, onlineMediaKeyId, onlineMediaKeyIdLen,
-        releaseRequest, &releaseRequestLen);
+    int32_t releaseRequestLen = 12288;           // 12288:request len
+    errNo = OH_MediaKeySession_GenerateOfflineReleaseRequest(
+        mediaKeySession, onlineMediaKeyId, onlineMediaKeyIdLen, releaseRequest, &releaseRequestLen);
     EXPECT_EQ(errNo, DRM_ERR_OK);
     errNo = OH_MediaKeySession_Destroy(mediaKeySession);
     EXPECT_EQ(errNo, DRM_ERR_OK);
@@ -2024,8 +2015,8 @@ HWTEST_F(DrmFrameworkUnitTest, Drm_unittest_GenerateOfflineReleaseRequestNormal_
 HWTEST_F(DrmFrameworkUnitTest, Drm_unittest_GenerateOfflineReleaseRequestAbNormal_046, TestSize.Level0)
 {
     Drm_ErrCode errNo = DRM_ERR_UNKNOWN;
-    MediaKeySystem *mediaKeySystem = nullptr;
-    MediaKeySession *mediaKeySession = nullptr;
+    MediaKeySystem* mediaKeySystem = nullptr;
+    MediaKeySession* mediaKeySession = nullptr;
     DRM_ContentProtectionLevel contentProtectionLevel = CONTENT_PROTECTION_LEVEL_SW_CRYPTO;
     errNo = OH_MediaKeySystem_Create(GetUuid(), &mediaKeySystem);
     EXPECT_NE(mediaKeySystem, nullptr);
@@ -2040,46 +2031,47 @@ HWTEST_F(DrmFrameworkUnitTest, Drm_unittest_GenerateOfflineReleaseRequestAbNorma
     memset_s(&info, sizeof(DRM_MediaKeyRequestInfo), 0, sizeof(DRM_MediaKeyRequestInfo));
     info.initDataLen = testData[3];
     info.type = MEDIA_KEY_TYPE_OFFLINE;
-    memcpy_s(info.mimeType, sizeof("video/mp4"), (char *)"video/mp4", sizeof("video/mp4"));
+    memcpy_s(info.mimeType, sizeof("video/mp4"), (char*)"video/mp4", sizeof("video/mp4"));
     memcpy_s(info.initData, sizeof(testData), testData, sizeof(testData));
-    memcpy_s(info.optionName[0], sizeof("optionalDataName"), (char *)"optionalDataName", sizeof("optionalDataName"));
-    memcpy_s(info.optionData[0], sizeof("optionalDataValue"), (char *)"optionalDataValue", sizeof("optionalDataValue"));
+    memcpy_s(info.optionName[0], sizeof("optionalDataName"), (char*)"optionalDataName", sizeof("optionalDataName"));
+    memcpy_s(info.optionData[0], sizeof("optionalDataValue"), (char*)"optionalDataValue", sizeof("optionalDataValue"));
     info.optionsCount = 1;
     errNo = OH_MediaKeySession_GenerateMediaKeyRequest(mediaKeySession, &info, &mediaKeyRequest);
     EXPECT_EQ(errNo, DRM_ERR_OK);
     unsigned char onlineMediaKeyId[128] = { 0 }; // 64:OFFLINE_MEDIA_KEY_ID_LEN
-    int32_t onlineMediaKeyIdLen = 128; // 64:OFFLINE_MEDIA_KEY_ID_LEN
+    int32_t onlineMediaKeyIdLen = 128;           // 64:OFFLINE_MEDIA_KEY_ID_LEN
     unsigned char testKeySessionResponse[12288] = OFFRESPONSE;
     int32_t testKeySessionResponseLen = 12288;
     if (g_isWisePlay) {
-        int rett = HttpPost(LICENSE_URL, mediaKeyRequest.data,
-            (uint32_t)mediaKeyRequest.dataLen, testKeySessionResponse, &testKeySessionResponseLen, 10);
+        int rett = HttpPost(LICENSE_URL, mediaKeyRequest.data, (uint32_t)mediaKeyRequest.dataLen,
+            testKeySessionResponse, &testKeySessionResponseLen, 10);
         EXPECT_EQ(rett, 0);
     } else {
         testKeySessionResponseLen = 50;
-    }errNo = OH_MediaKeySession_ProcessMediaKeyResponse(mediaKeySession, testKeySessionResponse,
+    }
+    errNo = OH_MediaKeySession_ProcessMediaKeyResponse(mediaKeySession, testKeySessionResponse,
         (int32_t)testKeySessionResponseLen, onlineMediaKeyId, &onlineMediaKeyIdLen);
     EXPECT_EQ(errNo, DRM_ERR_OK);
     DRM_OfflineMediaKeyStatus OfflineMediaKeyStatus = OFFLINE_MEDIA_KEY_STATUS_UNKNOWN;
-    errNo = OH_MediaKeySystem_GetOfflineMediaKeyStatus(mediaKeySystem, onlineMediaKeyId, onlineMediaKeyIdLen,
-        &OfflineMediaKeyStatus);
+    errNo = OH_MediaKeySystem_GetOfflineMediaKeyStatus(
+        mediaKeySystem, onlineMediaKeyId, onlineMediaKeyIdLen, &OfflineMediaKeyStatus);
     EXPECT_EQ(errNo, DRM_ERR_OK);
     EXPECT_EQ(OfflineMediaKeyStatus, 1);
     unsigned char releaseRequest[12288] = { 0 }; // 12288:request len
-    int32_t releaseRequestLen = 12288; // 12288:request len
-    errNo = OH_MediaKeySession_GenerateOfflineReleaseRequest(nullptr, onlineMediaKeyId, onlineMediaKeyIdLen,
-        releaseRequest, &releaseRequestLen);
+    int32_t releaseRequestLen = 12288;           // 12288:request len
+    errNo = OH_MediaKeySession_GenerateOfflineReleaseRequest(
+        nullptr, onlineMediaKeyId, onlineMediaKeyIdLen, releaseRequest, &releaseRequestLen);
     EXPECT_NE(errNo, DRM_ERR_OK);
     releaseRequestLen = 12288; // 12288:request len
-    errNo = OH_MediaKeySession_GenerateOfflineReleaseRequest(mediaKeySession, nullptr, onlineMediaKeyIdLen,
-        releaseRequest, &releaseRequestLen);
+    errNo = OH_MediaKeySession_GenerateOfflineReleaseRequest(
+        mediaKeySession, nullptr, onlineMediaKeyIdLen, releaseRequest, &releaseRequestLen);
     EXPECT_NE(errNo, DRM_ERR_OK);
     releaseRequestLen = 12288; // 12288:request len
-    errNo = OH_MediaKeySession_GenerateOfflineReleaseRequest(mediaKeySession, onlineMediaKeyId, onlineMediaKeyIdLen,
-        nullptr, &releaseRequestLen);
+    errNo = OH_MediaKeySession_GenerateOfflineReleaseRequest(
+        mediaKeySession, onlineMediaKeyId, onlineMediaKeyIdLen, nullptr, &releaseRequestLen);
     EXPECT_NE(errNo, DRM_ERR_OK);
-    errNo = OH_MediaKeySession_GenerateOfflineReleaseRequest(mediaKeySession, onlineMediaKeyId, onlineMediaKeyIdLen,
-        releaseRequest, nullptr);
+    errNo = OH_MediaKeySession_GenerateOfflineReleaseRequest(
+        mediaKeySession, onlineMediaKeyId, onlineMediaKeyIdLen, releaseRequest, nullptr);
     EXPECT_NE(errNo, DRM_ERR_OK);
     errNo = OH_MediaKeySession_Destroy(mediaKeySession);
     EXPECT_EQ(errNo, DRM_ERR_OK);
@@ -2098,8 +2090,8 @@ HWTEST_F(DrmFrameworkUnitTest, Drm_unittest_GenerateOfflineReleaseRequestAbNorma
 HWTEST_F(DrmFrameworkUnitTest, Drm_unittest_ProcessOfflineReleaseResponseNormal_047, TestSize.Level0)
 {
     Drm_ErrCode errNo = DRM_ERR_UNKNOWN;
-    MediaKeySystem *mediaKeySystem = nullptr;
-    MediaKeySession *mediaKeySession = nullptr;
+    MediaKeySystem* mediaKeySystem = nullptr;
+    MediaKeySession* mediaKeySession = nullptr;
     DRM_ContentProtectionLevel contentProtectionLevel = CONTENT_PROTECTION_LEVEL_SW_CRYPTO;
     errNo = OH_MediaKeySystem_Create(GetUuid(), &mediaKeySystem);
     EXPECT_NE(mediaKeySystem, nullptr);
@@ -2114,43 +2106,44 @@ HWTEST_F(DrmFrameworkUnitTest, Drm_unittest_ProcessOfflineReleaseResponseNormal_
     memset_s(&info, sizeof(DRM_MediaKeyRequestInfo), 0, sizeof(DRM_MediaKeyRequestInfo));
     info.initDataLen = testData[3];
     info.type = MEDIA_KEY_TYPE_OFFLINE;
-    memcpy_s(info.mimeType, sizeof("video/mp4"), (char *)"video/mp4", sizeof("video/mp4"));
+    memcpy_s(info.mimeType, sizeof("video/mp4"), (char*)"video/mp4", sizeof("video/mp4"));
     memcpy_s(info.initData, sizeof(testData), testData, sizeof(testData));
-    memcpy_s(info.optionName[0], sizeof("optionalDataName"), (char *)"optionalDataName", sizeof("optionalDataName"));
-    memcpy_s(info.optionData[0], sizeof("optionalDataValue"), (char *)"optionalDataValue", sizeof("optionalDataValue"));
+    memcpy_s(info.optionName[0], sizeof("optionalDataName"), (char*)"optionalDataName", sizeof("optionalDataName"));
+    memcpy_s(info.optionData[0], sizeof("optionalDataValue"), (char*)"optionalDataValue", sizeof("optionalDataValue"));
     info.optionsCount = 1;
     errNo = OH_MediaKeySession_GenerateMediaKeyRequest(mediaKeySession, &info, &mediaKeyRequest);
     EXPECT_EQ(errNo, DRM_ERR_OK);
     unsigned char onlineMediaKeyId[128] = { 0 }; // 64:OFFLINE_MEDIA_KEY_ID_LEN
-    int32_t onlineMediaKeyIdLen = 128; // 64:OFFLINE_MEDIA_KEY_ID_LEN
+    int32_t onlineMediaKeyIdLen = 128;           // 64:OFFLINE_MEDIA_KEY_ID_LEN
     unsigned char testKeySessionResponse[12288] = OFFRESPONSE;
     int32_t testKeySessionResponseLen = 12288;
     if (g_isWisePlay) {
-        int rett = HttpPost(LICENSE_URL, mediaKeyRequest.data,
-            (uint32_t)mediaKeyRequest.dataLen, testKeySessionResponse, &testKeySessionResponseLen, 10);
+        int rett = HttpPost(LICENSE_URL, mediaKeyRequest.data, (uint32_t)mediaKeyRequest.dataLen,
+            testKeySessionResponse, &testKeySessionResponseLen, 10);
         EXPECT_EQ(rett, 0);
     } else {
         testKeySessionResponseLen = 50;
-    }errNo = OH_MediaKeySession_ProcessMediaKeyResponse(mediaKeySession, testKeySessionResponse,
+    }
+    errNo = OH_MediaKeySession_ProcessMediaKeyResponse(mediaKeySession, testKeySessionResponse,
         (int32_t)testKeySessionResponseLen, onlineMediaKeyId, &onlineMediaKeyIdLen);
     EXPECT_EQ(errNo, DRM_ERR_OK);
     DRM_OfflineMediaKeyStatus OfflineMediaKeyStatus = OFFLINE_MEDIA_KEY_STATUS_UNKNOWN;
-    errNo = OH_MediaKeySystem_GetOfflineMediaKeyStatus(mediaKeySystem, onlineMediaKeyId, onlineMediaKeyIdLen,
-        &OfflineMediaKeyStatus);
+    errNo = OH_MediaKeySystem_GetOfflineMediaKeyStatus(
+        mediaKeySystem, onlineMediaKeyId, onlineMediaKeyIdLen, &OfflineMediaKeyStatus);
     EXPECT_EQ(errNo, DRM_ERR_OK);
     EXPECT_EQ(OfflineMediaKeyStatus, 1);
     unsigned char releaseRequest[12288] = { 0 }; // 12288:request len
-    int32_t releaseRequestLen = 12288; // 12288:request len
-    errNo = OH_MediaKeySession_GenerateOfflineReleaseRequest(mediaKeySession, onlineMediaKeyId, onlineMediaKeyIdLen,
-        releaseRequest, &releaseRequestLen);
+    int32_t releaseRequestLen = 12288;           // 12288:request len
+    errNo = OH_MediaKeySession_GenerateOfflineReleaseRequest(
+        mediaKeySession, onlineMediaKeyId, onlineMediaKeyIdLen, releaseRequest, &releaseRequestLen);
     EXPECT_EQ(errNo, DRM_ERR_OK);
     unsigned char testKeyReleaseResponse[50] = OFFRESPONSE;
     if (!g_isWisePlay) {
         errNo = OH_MediaKeySession_ProcessOfflineReleaseResponse(mediaKeySession, onlineMediaKeyId, onlineMediaKeyIdLen,
-        testKeyReleaseResponse, (int32_t)(sizeof(testKeyReleaseResponse)));
+            testKeyReleaseResponse, (int32_t)(sizeof(testKeyReleaseResponse)));
         EXPECT_EQ(errNo, DRM_ERR_OK);
-        errNo = OH_MediaKeySystem_GetOfflineMediaKeyStatus(mediaKeySystem, onlineMediaKeyId, onlineMediaKeyIdLen,
-        &OfflineMediaKeyStatus);
+        errNo = OH_MediaKeySystem_GetOfflineMediaKeyStatus(
+            mediaKeySystem, onlineMediaKeyId, onlineMediaKeyIdLen, &OfflineMediaKeyStatus);
         EXPECT_EQ(OfflineMediaKeyStatus, 2);
         EXPECT_EQ(errNo, DRM_ERR_OK);
     }
@@ -2171,8 +2164,8 @@ HWTEST_F(DrmFrameworkUnitTest, Drm_unittest_ProcessOfflineReleaseResponseNormal_
 HWTEST_F(DrmFrameworkUnitTest, Drm_unittest_ProcessOfflineReleaseResponseAbNormal_048, TestSize.Level0)
 {
     Drm_ErrCode errNo = DRM_ERR_UNKNOWN;
-    MediaKeySystem *mediaKeySystem = nullptr;
-    MediaKeySession *mediaKeySession = nullptr;
+    MediaKeySystem* mediaKeySystem = nullptr;
+    MediaKeySession* mediaKeySession = nullptr;
     DRM_ContentProtectionLevel contentProtectionLevel = CONTENT_PROTECTION_LEVEL_SW_CRYPTO;
     errNo = OH_MediaKeySystem_Create(GetUuid(), &mediaKeySystem);
     EXPECT_NE(mediaKeySystem, nullptr);
@@ -2187,35 +2180,36 @@ HWTEST_F(DrmFrameworkUnitTest, Drm_unittest_ProcessOfflineReleaseResponseAbNorma
     memset_s(&info, sizeof(DRM_MediaKeyRequestInfo), 0, sizeof(DRM_MediaKeyRequestInfo));
     info.initDataLen = testData[3];
     info.type = MEDIA_KEY_TYPE_OFFLINE;
-    memcpy_s(info.mimeType, sizeof("video/mp4"), (char *)"video/mp4", sizeof("video/mp4"));
+    memcpy_s(info.mimeType, sizeof("video/mp4"), (char*)"video/mp4", sizeof("video/mp4"));
     memcpy_s(info.initData, sizeof(testData), testData, sizeof(testData));
-    memcpy_s(info.optionName[0], sizeof("optionalDataName"), (char *)"optionalDataName", sizeof("optionalDataName"));
-    memcpy_s(info.optionData[0], sizeof("optionalDataValue"), (char *)"optionalDataValue", sizeof("optionalDataValue"));
+    memcpy_s(info.optionName[0], sizeof("optionalDataName"), (char*)"optionalDataName", sizeof("optionalDataName"));
+    memcpy_s(info.optionData[0], sizeof("optionalDataValue"), (char*)"optionalDataValue", sizeof("optionalDataValue"));
     info.optionsCount = 1;
     errNo = OH_MediaKeySession_GenerateMediaKeyRequest(mediaKeySession, &info, &mediaKeyRequest);
     EXPECT_EQ(errNo, DRM_ERR_OK);
     unsigned char onlineMediaKeyId[128] = { 0 }; // 64:OFFLINE_MEDIA_KEY_ID_LEN
-    int32_t onlineMediaKeyIdLen = 128; // 64:OFFLINE_MEDIA_KEY_ID_LEN
+    int32_t onlineMediaKeyIdLen = 128;           // 64:OFFLINE_MEDIA_KEY_ID_LEN
     unsigned char testKeySessionResponse[12288] = OFFRESPONSE;
     int32_t testKeySessionResponseLen = 12288;
     if (g_isWisePlay) {
-        int rett = HttpPost(LICENSE_URL, mediaKeyRequest.data,
-            (uint32_t)mediaKeyRequest.dataLen, testKeySessionResponse, &testKeySessionResponseLen, 10);
+        int rett = HttpPost(LICENSE_URL, mediaKeyRequest.data, (uint32_t)mediaKeyRequest.dataLen,
+            testKeySessionResponse, &testKeySessionResponseLen, 10);
         EXPECT_EQ(rett, 0);
     } else {
         testKeySessionResponseLen = 50;
-    }errNo = OH_MediaKeySession_ProcessMediaKeyResponse(mediaKeySession, testKeySessionResponse,
+    }
+    errNo = OH_MediaKeySession_ProcessMediaKeyResponse(mediaKeySession, testKeySessionResponse,
         (int32_t)testKeySessionResponseLen, onlineMediaKeyId, &onlineMediaKeyIdLen);
     EXPECT_EQ(errNo, DRM_ERR_OK);
     DRM_OfflineMediaKeyStatus OfflineMediaKeyStatus = OFFLINE_MEDIA_KEY_STATUS_UNKNOWN;
-    errNo = OH_MediaKeySystem_GetOfflineMediaKeyStatus(mediaKeySystem, onlineMediaKeyId, onlineMediaKeyIdLen,
-        &OfflineMediaKeyStatus);
+    errNo = OH_MediaKeySystem_GetOfflineMediaKeyStatus(
+        mediaKeySystem, onlineMediaKeyId, onlineMediaKeyIdLen, &OfflineMediaKeyStatus);
     EXPECT_EQ(errNo, DRM_ERR_OK);
     EXPECT_EQ(OfflineMediaKeyStatus, 1);
     unsigned char releaseRequest[12288] = { 0 }; // 12288:request len
-    int32_t releaseRequestLen = 12288; // 12288:request len
-    errNo = OH_MediaKeySession_GenerateOfflineReleaseRequest(mediaKeySession, onlineMediaKeyId, onlineMediaKeyIdLen,
-        releaseRequest, &releaseRequestLen);
+    int32_t releaseRequestLen = 12288;           // 12288:request len
+    errNo = OH_MediaKeySession_GenerateOfflineReleaseRequest(
+        mediaKeySession, onlineMediaKeyId, onlineMediaKeyIdLen, releaseRequest, &releaseRequestLen);
     EXPECT_EQ(errNo, DRM_ERR_OK);
     unsigned char testKeyReleaseResponse[50] = OFFRESPONSE;
     errNo = OH_MediaKeySession_ProcessOfflineReleaseResponse(nullptr, onlineMediaKeyId, onlineMediaKeyIdLen,
@@ -2224,8 +2218,8 @@ HWTEST_F(DrmFrameworkUnitTest, Drm_unittest_ProcessOfflineReleaseResponseAbNorma
     errNo = OH_MediaKeySession_ProcessOfflineReleaseResponse(mediaKeySession, nullptr, onlineMediaKeyIdLen,
         testKeyReleaseResponse, (int32_t)(sizeof(testKeyReleaseResponse)));
     EXPECT_NE(errNo, DRM_ERR_OK);
-    errNo = OH_MediaKeySession_ProcessOfflineReleaseResponse(mediaKeySession, onlineMediaKeyId, onlineMediaKeyIdLen,
-        nullptr, (int32_t)(sizeof(testKeyReleaseResponse)));
+    errNo = OH_MediaKeySession_ProcessOfflineReleaseResponse(
+        mediaKeySession, onlineMediaKeyId, onlineMediaKeyIdLen, nullptr, (int32_t)(sizeof(testKeyReleaseResponse)));
     EXPECT_NE(errNo, DRM_ERR_OK);
     errNo = OH_MediaKeySession_Destroy(mediaKeySession);
     EXPECT_EQ(errNo, DRM_ERR_OK);
@@ -2244,8 +2238,8 @@ HWTEST_F(DrmFrameworkUnitTest, Drm_unittest_ProcessOfflineReleaseResponseAbNorma
 HWTEST_F(DrmFrameworkUnitTest, Drm_unittest_GetCertificateStatusNormal_049, TestSize.Level0)
 {
     Drm_ErrCode errNo = DRM_ERR_UNKNOWN;
-    MediaKeySystem *mediaKeySystem = nullptr;
-    MediaKeySession *mediaKeySession = nullptr;
+    MediaKeySystem* mediaKeySystem = nullptr;
+    MediaKeySession* mediaKeySession = nullptr;
     DRM_ContentProtectionLevel contentProtectionLevel = CONTENT_PROTECTION_LEVEL_SW_CRYPTO;
     errNo = OH_MediaKeySystem_Create(GetUuid(), &mediaKeySystem);
     EXPECT_NE(mediaKeySystem, nullptr);
@@ -2274,8 +2268,8 @@ HWTEST_F(DrmFrameworkUnitTest, Drm_unittest_GetCertificateStatusNormal_049, Test
 HWTEST_F(DrmFrameworkUnitTest, Drm_unittest_GetCertificateStatusAbNormal_050, TestSize.Level0)
 {
     Drm_ErrCode errNo = DRM_ERR_UNKNOWN;
-    MediaKeySystem *mediaKeySystem = nullptr;
-    MediaKeySession *mediaKeySession = nullptr;
+    MediaKeySystem* mediaKeySystem = nullptr;
+    MediaKeySession* mediaKeySession = nullptr;
     DRM_ContentProtectionLevel contentProtectionLevel = CONTENT_PROTECTION_LEVEL_SW_CRYPTO;
     errNo = OH_MediaKeySystem_Create(GetUuid(), &mediaKeySystem);
     EXPECT_NE(mediaKeySystem, nullptr);
@@ -2287,7 +2281,7 @@ HWTEST_F(DrmFrameworkUnitTest, Drm_unittest_GetCertificateStatusAbNormal_050, Te
     errNo = OH_MediaKeySystem_GetCertificateStatus(nullptr, &certStatus);
     EXPECT_NE(errNo, DRM_ERR_OK);
     errNo = OH_MediaKeySystem_GetCertificateStatus(mediaKeySystem, nullptr);
-        EXPECT_NE(errNo, DRM_ERR_OK);
+    EXPECT_NE(errNo, DRM_ERR_OK);
     errNo = OH_MediaKeySession_Destroy(mediaKeySession);
     EXPECT_EQ(errNo, DRM_ERR_OK);
     errNo = OH_MediaKeySystem_Destroy(mediaKeySystem);
@@ -2305,7 +2299,7 @@ HWTEST_F(DrmFrameworkUnitTest, Drm_unittest_GetCertificateStatusAbNormal_050, Te
 HWTEST_F(DrmFrameworkUnitTest, Drm_unittest_SetConfigurationStringNormal_051, TestSize.Level0)
 {
     Drm_ErrCode errNo = DRM_ERR_UNKNOWN;
-    MediaKeySystem *mediaKeySystem = nullptr;
+    MediaKeySystem* mediaKeySystem = nullptr;
     errNo = OH_MediaKeySystem_Create(GetUuid(), &mediaKeySystem);
     EXPECT_NE(mediaKeySystem, nullptr);
     EXPECT_EQ(errNo, DRM_ERR_OK);
@@ -2341,7 +2335,7 @@ HWTEST_F(DrmFrameworkUnitTest, Drm_unittest_SetConfigurationStringNormal_051, Te
 HWTEST_F(DrmFrameworkUnitTest, Drm_unittest_SetConfigurationStringAbNormal_052, TestSize.Level0)
 {
     Drm_ErrCode errNo = DRM_ERR_UNKNOWN;
-    MediaKeySystem *mediaKeySystem = nullptr;
+    MediaKeySystem* mediaKeySystem = nullptr;
     errNo = OH_MediaKeySystem_Create(GetUuid(), &mediaKeySystem);
     EXPECT_NE(mediaKeySystem, nullptr);
     EXPECT_EQ(errNo, DRM_ERR_OK);
@@ -2362,7 +2356,7 @@ HWTEST_F(DrmFrameworkUnitTest, Drm_unittest_SetConfigurationStringAbNormal_052, 
 HWTEST_F(DrmFrameworkUnitTest, Drm_unittest_GetConfigurationStringAbNormal_053, TestSize.Level0)
 {
     Drm_ErrCode errNo = DRM_ERR_UNKNOWN;
-    MediaKeySystem *mediaKeySystem = nullptr;
+    MediaKeySystem* mediaKeySystem = nullptr;
     errNo = OH_MediaKeySystem_Create(GetUuid(), &mediaKeySystem);
     EXPECT_NE(mediaKeySystem, nullptr);
     EXPECT_EQ(errNo, DRM_ERR_OK);
@@ -2399,13 +2393,13 @@ HWTEST_F(DrmFrameworkUnitTest, Drm_unittest_GetConfigurationStringAbNormal_053, 
 HWTEST_F(DrmFrameworkUnitTest, Drm_unittest_GetConfigurationByteArrayNormal_054, TestSize.Level0)
 {
     Drm_ErrCode errNo = DRM_ERR_UNKNOWN;
-    MediaKeySystem *mediaKeySystem = nullptr;
+    MediaKeySystem* mediaKeySystem = nullptr;
     errNo = OH_MediaKeySystem_Create(GetUuid(), &mediaKeySystem);
     EXPECT_NE(mediaKeySystem, nullptr);
     EXPECT_EQ(errNo, DRM_ERR_OK);
-    unsigned char testArray[5] = {1, 2, 3, 4, 5};
-    errNo = OH_MediaKeySystem_SetConfigurationByteArray(mediaKeySystem, "testConfigurationByteArray", testArray,
-        sizeof(testArray));
+    unsigned char testArray[5] = { 1, 2, 3, 4, 5 };
+    errNo = OH_MediaKeySystem_SetConfigurationByteArray(
+        mediaKeySystem, "testConfigurationByteArray", testArray, sizeof(testArray));
     if (g_isWisePlay) {
         EXPECT_NE(errNo, DRM_ERR_OK);
     } else {
@@ -2413,14 +2407,14 @@ HWTEST_F(DrmFrameworkUnitTest, Drm_unittest_GetConfigurationByteArrayNormal_054,
     }
     unsigned char configByteArray[128];
     int32_t byteArrayLen = 128;
-    errNo = OH_MediaKeySystem_GetConfigurationByteArray(mediaKeySystem, "deviceUniqueId", configByteArray,
-        &byteArrayLen);
+    errNo =
+        OH_MediaKeySystem_GetConfigurationByteArray(mediaKeySystem, "deviceUniqueId", configByteArray, &byteArrayLen);
     if (g_isWisePlay) {
         EXPECT_EQ(errNo, DRM_ERR_OK);
     } else {
         EXPECT_NE(errNo, DRM_ERR_OK);
     }
-    
+
     errNo = OH_MediaKeySystem_Destroy(mediaKeySystem);
     EXPECT_EQ(errNo, DRM_ERR_OK);
 }
@@ -2436,20 +2430,20 @@ HWTEST_F(DrmFrameworkUnitTest, Drm_unittest_GetConfigurationByteArrayNormal_054,
 HWTEST_F(DrmFrameworkUnitTest, Drm_unittest_SetConfigurationByteArrayAbNormal_055, TestSize.Level0)
 {
     Drm_ErrCode errNo = DRM_ERR_UNKNOWN;
-    MediaKeySystem *mediaKeySystem = nullptr;
+    MediaKeySystem* mediaKeySystem = nullptr;
     errNo = OH_MediaKeySystem_Create(GetUuid(), &mediaKeySystem);
     EXPECT_NE(mediaKeySystem, nullptr);
     EXPECT_EQ(errNo, DRM_ERR_OK);
-    unsigned char testArray[5] = {1, 2, 3, 4, 5};
-    errNo = OH_MediaKeySystem_SetConfigurationByteArray(nullptr, "testConfigurationByteArray", testArray,
-        sizeof(testArray));
+    unsigned char testArray[5] = { 1, 2, 3, 4, 5 };
+    errNo = OH_MediaKeySystem_SetConfigurationByteArray(
+        nullptr, "testConfigurationByteArray", testArray, sizeof(testArray));
     EXPECT_NE(errNo, DRM_ERR_OK);
     errNo = OH_MediaKeySystem_SetConfigurationByteArray(mediaKeySystem, "", testArray, sizeof(testArray));
     EXPECT_NE(errNo, DRM_ERR_OK);
     errNo = OH_MediaKeySystem_SetConfigurationByteArray(mediaKeySystem, nullptr, testArray, sizeof(testArray));
     EXPECT_NE(errNo, DRM_ERR_OK);
-    errNo = OH_MediaKeySystem_SetConfigurationByteArray(mediaKeySystem, "testConfigurationByteArray", nullptr,
-        sizeof(testArray));
+    errNo = OH_MediaKeySystem_SetConfigurationByteArray(
+        mediaKeySystem, "testConfigurationByteArray", nullptr, sizeof(testArray));
     EXPECT_NE(errNo, DRM_ERR_OK);
     errNo = OH_MediaKeySystem_SetConfigurationByteArray(mediaKeySystem, "testConfigurationByteArray", testArray, 0);
     EXPECT_NE(errNo, DRM_ERR_OK);
@@ -2468,27 +2462,27 @@ HWTEST_F(DrmFrameworkUnitTest, Drm_unittest_SetConfigurationByteArrayAbNormal_05
 HWTEST_F(DrmFrameworkUnitTest, Drm_unittest_GetConfigurationByteArrayAbNormal_056, TestSize.Level0)
 {
     Drm_ErrCode errNo = DRM_ERR_UNKNOWN;
-    MediaKeySystem *mediaKeySystem = nullptr;
+    MediaKeySystem* mediaKeySystem = nullptr;
     errNo = OH_MediaKeySystem_Create(GetUuid(), &mediaKeySystem);
     EXPECT_NE(mediaKeySystem, nullptr);
     EXPECT_EQ(errNo, DRM_ERR_OK);
-    unsigned char testArray[5] = {1, 2, 3, 4, 5};
-    errNo = OH_MediaKeySystem_SetConfigurationByteArray(mediaKeySystem, "testConfigurationByteArray", testArray,
-        sizeof(testArray));
+    unsigned char testArray[5] = { 1, 2, 3, 4, 5 };
+    errNo = OH_MediaKeySystem_SetConfigurationByteArray(
+        mediaKeySystem, "testConfigurationByteArray", testArray, sizeof(testArray));
     unsigned char configByteArray[32];
     int32_t byteArrayLen = 32;
-    errNo = OH_MediaKeySystem_GetConfigurationByteArray(nullptr, "testConfigurationByteArray", configByteArray,
-        &byteArrayLen);
+    errNo = OH_MediaKeySystem_GetConfigurationByteArray(
+        nullptr, "testConfigurationByteArray", configByteArray, &byteArrayLen);
     EXPECT_NE(errNo, DRM_ERR_OK);
     errNo = OH_MediaKeySystem_GetConfigurationByteArray(mediaKeySystem, "", configByteArray, &byteArrayLen);
     EXPECT_NE(errNo, DRM_ERR_OK);
     errNo = OH_MediaKeySystem_GetConfigurationByteArray(mediaKeySystem, nullptr, configByteArray, &byteArrayLen);
     EXPECT_NE(errNo, DRM_ERR_OK);
-    errNo = OH_MediaKeySystem_GetConfigurationByteArray(mediaKeySystem, "testConfigurationByteArray", nullptr,
-        &byteArrayLen);
+    errNo = OH_MediaKeySystem_GetConfigurationByteArray(
+        mediaKeySystem, "testConfigurationByteArray", nullptr, &byteArrayLen);
     EXPECT_NE(errNo, DRM_ERR_OK);
-    errNo = OH_MediaKeySystem_GetConfigurationByteArray(mediaKeySystem, "testConfigurationByteArray", configByteArray,
-        nullptr);
+    errNo = OH_MediaKeySystem_GetConfigurationByteArray(
+        mediaKeySystem, "testConfigurationByteArray", configByteArray, nullptr);
     EXPECT_NE(errNo, DRM_ERR_OK);
     errNo = OH_MediaKeySystem_Destroy(mediaKeySystem);
     EXPECT_EQ(errNo, DRM_ERR_OK);
@@ -2505,7 +2499,7 @@ HWTEST_F(DrmFrameworkUnitTest, Drm_unittest_GetConfigurationByteArrayAbNormal_05
 HWTEST_F(DrmFrameworkUnitTest, Drm_unittest_GetStatisticsNormal_057, TestSize.Level0)
 {
     Drm_ErrCode errNo = DRM_ERR_UNKNOWN;
-    MediaKeySystem *mediaKeySystem = nullptr;
+    MediaKeySystem* mediaKeySystem = nullptr;
     errNo = OH_MediaKeySystem_Create(GetUuid(), &mediaKeySystem);
     EXPECT_NE(mediaKeySystem, nullptr);
     EXPECT_EQ(errNo, DRM_ERR_OK);
@@ -2527,7 +2521,7 @@ HWTEST_F(DrmFrameworkUnitTest, Drm_unittest_GetStatisticsNormal_057, TestSize.Le
 HWTEST_F(DrmFrameworkUnitTest, Drm_unittest_GetStatisticsAbNormal_058, TestSize.Level0)
 {
     Drm_ErrCode errNo = DRM_ERR_UNKNOWN;
-    MediaKeySystem *mediaKeySystem = nullptr;
+    MediaKeySystem* mediaKeySystem = nullptr;
     errNo = OH_MediaKeySystem_Create(GetUuid(), &mediaKeySystem);
     EXPECT_NE(mediaKeySystem, nullptr);
     EXPECT_EQ(errNo, DRM_ERR_OK);
@@ -2551,7 +2545,7 @@ HWTEST_F(DrmFrameworkUnitTest, Drm_unittest_GetStatisticsAbNormal_058, TestSize.
 HWTEST_F(DrmFrameworkUnitTest, Drm_unittest_GetMaxContentProtectionLevelAbNormal_059, TestSize.Level0)
 {
     Drm_ErrCode errNo = DRM_ERR_UNKNOWN;
-    MediaKeySystem *mediaKeySystem = nullptr;
+    MediaKeySystem* mediaKeySystem = nullptr;
     DRM_ContentProtectionLevel contentProtectionLevel = CONTENT_PROTECTION_LEVEL_UNKNOWN;
     errNo = OH_MediaKeySystem_Create(GetUuid(), &mediaKeySystem);
     EXPECT_NE(mediaKeySystem, nullptr);
@@ -2576,8 +2570,8 @@ HWTEST_F(DrmFrameworkUnitTest, Drm_unittest_GetMaxContentProtectionLevelAbNormal
 HWTEST_F(DrmFrameworkUnitTest, Drm_unittest_ClearOfflineMediaKeysNormal_060, TestSize.Level0)
 {
     Drm_ErrCode errNo = DRM_ERR_UNKNOWN;
-    MediaKeySystem *mediaKeySystem = nullptr;
-    MediaKeySession *mediaKeySession = nullptr;
+    MediaKeySystem* mediaKeySystem = nullptr;
+    MediaKeySession* mediaKeySession = nullptr;
     DRM_ContentProtectionLevel contentProtectionLevel = CONTENT_PROTECTION_LEVEL_SW_CRYPTO;
     errNo = OH_MediaKeySystem_Create(GetUuid(), &mediaKeySystem);
     EXPECT_NE(mediaKeySystem, nullptr);
@@ -2592,48 +2586,49 @@ HWTEST_F(DrmFrameworkUnitTest, Drm_unittest_ClearOfflineMediaKeysNormal_060, Tes
     memset_s(&info, sizeof(DRM_MediaKeyRequestInfo), 0, sizeof(DRM_MediaKeyRequestInfo));
     info.initDataLen = testData[3];
     info.type = MEDIA_KEY_TYPE_OFFLINE;
-    memcpy_s(info.mimeType, sizeof("video/mp4"), (char *)"video/mp4", sizeof("video/mp4"));
+    memcpy_s(info.mimeType, sizeof("video/mp4"), (char*)"video/mp4", sizeof("video/mp4"));
     memcpy_s(info.initData, sizeof(testData), testData, sizeof(testData));
-    memcpy_s(info.optionName[0], sizeof("optionalDataName"), (char *)"optionalDataName", sizeof("optionalDataName"));
-    memcpy_s(info.optionData[0], sizeof("optionalDataValue"), (char *)"optionalDataValue", sizeof("optionalDataValue"));
+    memcpy_s(info.optionName[0], sizeof("optionalDataName"), (char*)"optionalDataName", sizeof("optionalDataName"));
+    memcpy_s(info.optionData[0], sizeof("optionalDataValue"), (char*)"optionalDataValue", sizeof("optionalDataValue"));
     info.optionsCount = 1;
     errNo = OH_MediaKeySession_GenerateMediaKeyRequest(mediaKeySession, &info, &mediaKeyRequest);
     EXPECT_EQ(errNo, DRM_ERR_OK);
     unsigned char onlineMediaKeyId[128] = { 0 }; // 64:OFFLINE_MEDIA_KEY_ID_LEN
-    int32_t onlineMediaKeyIdLen = 128; // 64:OFFLINE_MEDIA_KEY_ID_LEN
+    int32_t onlineMediaKeyIdLen = 128;           // 64:OFFLINE_MEDIA_KEY_ID_LEN
     unsigned char testKeySessionResponse[12288] = OFFRESPONSE;
     int32_t testKeySessionResponseLen = 12288;
     if (g_isWisePlay) {
-        int rett = HttpPost(LICENSE_URL, mediaKeyRequest.data,
-            (uint32_t)mediaKeyRequest.dataLen, testKeySessionResponse, &testKeySessionResponseLen, 10);
+        int rett = HttpPost(LICENSE_URL, mediaKeyRequest.data, (uint32_t)mediaKeyRequest.dataLen,
+            testKeySessionResponse, &testKeySessionResponseLen, 10);
         EXPECT_EQ(rett, 0);
     } else {
         testKeySessionResponseLen = 50;
-    }errNo = OH_MediaKeySession_ProcessMediaKeyResponse(mediaKeySession, testKeySessionResponse,
+    }
+    errNo = OH_MediaKeySession_ProcessMediaKeyResponse(mediaKeySession, testKeySessionResponse,
         (int32_t)testKeySessionResponseLen, onlineMediaKeyId, &onlineMediaKeyIdLen);
     EXPECT_EQ(errNo, DRM_ERR_OK);
     DRM_OfflineMediaKeyStatus OfflineMediaKeyStatus = OFFLINE_MEDIA_KEY_STATUS_UNKNOWN;
-    errNo = OH_MediaKeySystem_GetOfflineMediaKeyStatus(mediaKeySystem, onlineMediaKeyId, onlineMediaKeyIdLen,
-        &OfflineMediaKeyStatus);
+    errNo = OH_MediaKeySystem_GetOfflineMediaKeyStatus(
+        mediaKeySystem, onlineMediaKeyId, onlineMediaKeyIdLen, &OfflineMediaKeyStatus);
     EXPECT_EQ(OfflineMediaKeyStatus, 1);
     EXPECT_EQ(errNo, DRM_ERR_OK);
     unsigned char releaseRequest[12288] = { 0 }; // 12288:request len
-    int32_t releaseRequestLen = 12288; // 12288:request len
-    errNo = OH_MediaKeySession_GenerateOfflineReleaseRequest(mediaKeySession, onlineMediaKeyId, onlineMediaKeyIdLen,
-        releaseRequest, &releaseRequestLen);
+    int32_t releaseRequestLen = 12288;           // 12288:request len
+    errNo = OH_MediaKeySession_GenerateOfflineReleaseRequest(
+        mediaKeySession, onlineMediaKeyId, onlineMediaKeyIdLen, releaseRequest, &releaseRequestLen);
     EXPECT_EQ(errNo, DRM_ERR_OK);
     unsigned char testKeyReleaseResponse[50] = OFFRESPONSE;
     errNo = OH_MediaKeySession_ProcessOfflineReleaseResponse(mediaKeySession, onlineMediaKeyId, onlineMediaKeyIdLen,
         testKeyReleaseResponse, (int32_t)(sizeof(testKeyReleaseResponse)));
 
-    errNo = OH_MediaKeySystem_GetOfflineMediaKeyStatus(mediaKeySystem, onlineMediaKeyId, onlineMediaKeyIdLen,
-        &OfflineMediaKeyStatus);
+    errNo = OH_MediaKeySystem_GetOfflineMediaKeyStatus(
+        mediaKeySystem, onlineMediaKeyId, onlineMediaKeyIdLen, &OfflineMediaKeyStatus);
 
     EXPECT_EQ(errNo, DRM_ERR_OK);
     errNo = OH_MediaKeySystem_ClearOfflineMediaKeys(mediaKeySystem, onlineMediaKeyId, onlineMediaKeyIdLen);
     EXPECT_EQ(errNo, DRM_ERR_OK);
-    errNo = OH_MediaKeySystem_GetOfflineMediaKeyStatus(mediaKeySystem, onlineMediaKeyId, onlineMediaKeyIdLen,
-        &OfflineMediaKeyStatus);
+    errNo = OH_MediaKeySystem_GetOfflineMediaKeyStatus(
+        mediaKeySystem, onlineMediaKeyId, onlineMediaKeyIdLen, &OfflineMediaKeyStatus);
 
     errNo = OH_MediaKeySession_Destroy(mediaKeySession);
     EXPECT_EQ(errNo, DRM_ERR_OK);
@@ -2652,8 +2647,8 @@ HWTEST_F(DrmFrameworkUnitTest, Drm_unittest_ClearOfflineMediaKeysNormal_060, Tes
 HWTEST_F(DrmFrameworkUnitTest, Drm_unittest_ClearOfflineMediaKeysAbNormal_061, TestSize.Level0)
 {
     Drm_ErrCode errNo = DRM_ERR_UNKNOWN;
-    MediaKeySystem *mediaKeySystem = nullptr;
-    MediaKeySession *mediaKeySession = nullptr;
+    MediaKeySystem* mediaKeySystem = nullptr;
+    MediaKeySession* mediaKeySession = nullptr;
     DRM_ContentProtectionLevel contentProtectionLevel = CONTENT_PROTECTION_LEVEL_SW_CRYPTO;
     errNo = OH_MediaKeySystem_Create(GetUuid(), &mediaKeySystem);
     EXPECT_NE(mediaKeySystem, nullptr);
@@ -2668,51 +2663,52 @@ HWTEST_F(DrmFrameworkUnitTest, Drm_unittest_ClearOfflineMediaKeysAbNormal_061, T
     memset_s(&info, sizeof(DRM_MediaKeyRequestInfo), 0, sizeof(DRM_MediaKeyRequestInfo));
     info.initDataLen = testData[3];
     info.type = MEDIA_KEY_TYPE_OFFLINE;
-    memcpy_s(info.mimeType, sizeof("video/mp4"), (char *)"video/mp4", sizeof("video/mp4"));
+    memcpy_s(info.mimeType, sizeof("video/mp4"), (char*)"video/mp4", sizeof("video/mp4"));
     memcpy_s(info.initData, sizeof(testData), testData, sizeof(testData));
-    memcpy_s(info.optionName[0], sizeof("optionalDataName"), (char *)"optionalDataName", sizeof("optionalDataName"));
-    memcpy_s(info.optionData[0], sizeof("optionalDataValue"), (char *)"optionalDataValue", sizeof("optionalDataValue"));
+    memcpy_s(info.optionName[0], sizeof("optionalDataName"), (char*)"optionalDataName", sizeof("optionalDataName"));
+    memcpy_s(info.optionData[0], sizeof("optionalDataValue"), (char*)"optionalDataValue", sizeof("optionalDataValue"));
     info.optionsCount = 1;
     errNo = OH_MediaKeySession_GenerateMediaKeyRequest(mediaKeySession, &info, &mediaKeyRequest);
     EXPECT_EQ(errNo, DRM_ERR_OK);
     unsigned char onlineMediaKeyId[128] = { 0 }; // 64:OFFLINE_MEDIA_KEY_ID_LEN
-    int32_t onlineMediaKeyIdLen = 128; // 64:OFFLINE_MEDIA_KEY_ID_LEN
+    int32_t onlineMediaKeyIdLen = 128;           // 64:OFFLINE_MEDIA_KEY_ID_LEN
     unsigned char testKeySessionResponse[12288] = OFFRESPONSE;
     int32_t testKeySessionResponseLen = 12288;
     if (g_isWisePlay) {
-        int rett = HttpPost(LICENSE_URL, mediaKeyRequest.data,
-            (uint32_t)mediaKeyRequest.dataLen, testKeySessionResponse, &testKeySessionResponseLen, 10);
+        int rett = HttpPost(LICENSE_URL, mediaKeyRequest.data, (uint32_t)mediaKeyRequest.dataLen,
+            testKeySessionResponse, &testKeySessionResponseLen, 10);
         EXPECT_EQ(rett, 0);
     } else {
         testKeySessionResponseLen = 50;
-    }errNo = OH_MediaKeySession_ProcessMediaKeyResponse(mediaKeySession, testKeySessionResponse,
+    }
+    errNo = OH_MediaKeySession_ProcessMediaKeyResponse(mediaKeySession, testKeySessionResponse,
         (int32_t)testKeySessionResponseLen, onlineMediaKeyId, &onlineMediaKeyIdLen);
     EXPECT_EQ(errNo, DRM_ERR_OK);
     DRM_OfflineMediaKeyStatus OfflineMediaKeyStatus = OFFLINE_MEDIA_KEY_STATUS_UNKNOWN;
-    errNo = OH_MediaKeySystem_GetOfflineMediaKeyStatus(mediaKeySystem, onlineMediaKeyId, onlineMediaKeyIdLen,
-        &OfflineMediaKeyStatus);
+    errNo = OH_MediaKeySystem_GetOfflineMediaKeyStatus(
+        mediaKeySystem, onlineMediaKeyId, onlineMediaKeyIdLen, &OfflineMediaKeyStatus);
     EXPECT_EQ(OfflineMediaKeyStatus, 1);
     EXPECT_EQ(errNo, DRM_ERR_OK);
     unsigned char releaseRequest[12288] = { 0 }; // 12288:request len
-    int32_t releaseRequestLen = 12288; // 12288:request len
-    errNo = OH_MediaKeySession_GenerateOfflineReleaseRequest(mediaKeySession, onlineMediaKeyId, onlineMediaKeyIdLen,
-        releaseRequest, &releaseRequestLen);
+    int32_t releaseRequestLen = 12288;           // 12288:request len
+    errNo = OH_MediaKeySession_GenerateOfflineReleaseRequest(
+        mediaKeySession, onlineMediaKeyId, onlineMediaKeyIdLen, releaseRequest, &releaseRequestLen);
     EXPECT_EQ(errNo, DRM_ERR_OK);
     if (!g_isWisePlay) {
-            unsigned char testKeyReleaseResponse[50] = OFFRESPONSE;
+        unsigned char testKeyReleaseResponse[50] = OFFRESPONSE;
         errNo = OH_MediaKeySession_ProcessOfflineReleaseResponse(mediaKeySession, onlineMediaKeyId, onlineMediaKeyIdLen,
             testKeyReleaseResponse, (int32_t)(sizeof(testKeyReleaseResponse)));
         EXPECT_EQ(errNo, DRM_ERR_OK);
-        errNo = OH_MediaKeySystem_GetOfflineMediaKeyStatus(mediaKeySystem, onlineMediaKeyId, onlineMediaKeyIdLen,
-            &OfflineMediaKeyStatus);
+        errNo = OH_MediaKeySystem_GetOfflineMediaKeyStatus(
+            mediaKeySystem, onlineMediaKeyId, onlineMediaKeyIdLen, &OfflineMediaKeyStatus);
         EXPECT_EQ(OfflineMediaKeyStatus, 2);
         EXPECT_EQ(errNo, DRM_ERR_OK);
         errNo = OH_MediaKeySystem_ClearOfflineMediaKeys(nullptr, onlineMediaKeyId, onlineMediaKeyIdLen);
         EXPECT_NE(errNo, DRM_ERR_OK);
         errNo = OH_MediaKeySystem_ClearOfflineMediaKeys(mediaKeySystem, nullptr, onlineMediaKeyIdLen);
         EXPECT_NE(errNo, DRM_ERR_OK);
-        errNo = OH_MediaKeySystem_GetOfflineMediaKeyStatus(mediaKeySystem, onlineMediaKeyId, onlineMediaKeyIdLen,
-            &OfflineMediaKeyStatus);
+        errNo = OH_MediaKeySystem_GetOfflineMediaKeyStatus(
+            mediaKeySystem, onlineMediaKeyId, onlineMediaKeyIdLen, &OfflineMediaKeyStatus);
         EXPECT_EQ(OfflineMediaKeyStatus, 2);
         EXPECT_EQ(errNo, DRM_ERR_OK);
     }
@@ -2733,8 +2729,8 @@ HWTEST_F(DrmFrameworkUnitTest, Drm_unittest_ClearOfflineMediaKeysAbNormal_061, T
 HWTEST_F(DrmFrameworkUnitTest, Drm_unittest_RestoreOfflineMediaKeysNormal_062, TestSize.Level0)
 {
     Drm_ErrCode errNo = DRM_ERR_UNKNOWN;
-    MediaKeySystem *mediaKeySystem = nullptr;
-    MediaKeySession *mediaKeySession = nullptr;
+    MediaKeySystem* mediaKeySystem = nullptr;
+    MediaKeySession* mediaKeySession = nullptr;
     DRM_ContentProtectionLevel contentProtectionLevel = CONTENT_PROTECTION_LEVEL_SW_CRYPTO;
     errNo = OH_MediaKeySystem_Create(GetUuid(), &mediaKeySystem);
     EXPECT_NE(mediaKeySystem, nullptr);
@@ -2748,49 +2744,50 @@ HWTEST_F(DrmFrameworkUnitTest, Drm_unittest_RestoreOfflineMediaKeysNormal_062, T
     unsigned char testData[241] = OFFREQUESTINFODATA;
     info.initDataLen = testData[3];
     info.type = MEDIA_KEY_TYPE_OFFLINE;
-    memcpy_s(info.mimeType, sizeof("video/mp4"), (char *)"video/mp4", sizeof("video/mp4"));
+    memcpy_s(info.mimeType, sizeof("video/mp4"), (char*)"video/mp4", sizeof("video/mp4"));
     memcpy_s(info.initData, sizeof(testData), testData, sizeof(testData));
-    memcpy_s(info.optionName[0], sizeof("optionalDataName"), (char *)"optionalDataName", sizeof("optionalDataName"));
-    memcpy_s(info.optionData[0], sizeof("optionalDataValue"), (char *)"optionalDataValue", sizeof("optionalDataValue"));
+    memcpy_s(info.optionName[0], sizeof("optionalDataName"), (char*)"optionalDataName", sizeof("optionalDataName"));
+    memcpy_s(info.optionData[0], sizeof("optionalDataValue"), (char*)"optionalDataValue", sizeof("optionalDataValue"));
     info.optionsCount = 1;
     errNo = OH_MediaKeySession_GenerateMediaKeyRequest(mediaKeySession, &info, &mediaKeyRequest);
     EXPECT_EQ(errNo, DRM_ERR_OK);
     unsigned char onlineMediaKeyId[128] = { 0 }; // 64:OFFLINE_MEDIA_KEY_ID_LEN
-    int32_t onlineMediaKeyIdLen = 128; // 64:OFFLINE_MEDIA_KEY_ID_LEN
+    int32_t onlineMediaKeyIdLen = 128;           // 64:OFFLINE_MEDIA_KEY_ID_LEN
     unsigned char testKeySessionResponse[12288] = OFFRESPONSE;
     int32_t testKeySessionResponseLen = 12288;
     if (g_isWisePlay) {
-        int rett = HttpPost(LICENSE_URL, mediaKeyRequest.data,
-            (uint32_t)mediaKeyRequest.dataLen, testKeySessionResponse, &testKeySessionResponseLen, 10);
+        int rett = HttpPost(LICENSE_URL, mediaKeyRequest.data, (uint32_t)mediaKeyRequest.dataLen,
+            testKeySessionResponse, &testKeySessionResponseLen, 10);
         EXPECT_EQ(rett, 0);
     } else {
         testKeySessionResponseLen = 50;
-    }errNo = OH_MediaKeySession_ProcessMediaKeyResponse(mediaKeySession, testKeySessionResponse,
+    }
+    errNo = OH_MediaKeySession_ProcessMediaKeyResponse(mediaKeySession, testKeySessionResponse,
         (int32_t)testKeySessionResponseLen, onlineMediaKeyId, &onlineMediaKeyIdLen);
     EXPECT_EQ(errNo, DRM_ERR_OK);
     DRM_OfflineMediaKeyStatus OfflineMediaKeyStatus = OFFLINE_MEDIA_KEY_STATUS_UNKNOWN;
-    errNo = OH_MediaKeySystem_GetOfflineMediaKeyStatus(mediaKeySystem, onlineMediaKeyId, onlineMediaKeyIdLen,
-        &OfflineMediaKeyStatus);
+    errNo = OH_MediaKeySystem_GetOfflineMediaKeyStatus(
+        mediaKeySystem, onlineMediaKeyId, onlineMediaKeyIdLen, &OfflineMediaKeyStatus);
     EXPECT_EQ(OfflineMediaKeyStatus, 1);
     EXPECT_EQ(errNo, DRM_ERR_OK);
     unsigned char releaseRequest[12288] = { 0 }; // 12288:request len
-    int32_t releaseRequestLen = 12288; // 12288:request len
-    errNo = OH_MediaKeySession_GenerateOfflineReleaseRequest(mediaKeySession, onlineMediaKeyId, onlineMediaKeyIdLen,
-        releaseRequest, &releaseRequestLen);
+    int32_t releaseRequestLen = 12288;           // 12288:request len
+    errNo = OH_MediaKeySession_GenerateOfflineReleaseRequest(
+        mediaKeySession, onlineMediaKeyId, onlineMediaKeyIdLen, releaseRequest, &releaseRequestLen);
     EXPECT_EQ(errNo, DRM_ERR_OK);
     if (!g_isWisePlay) {
-            unsigned char testKeyReleaseResponse[50] = OFFRESPONSE;
+        unsigned char testKeyReleaseResponse[50] = OFFRESPONSE;
         errNo = OH_MediaKeySession_ProcessOfflineReleaseResponse(mediaKeySession, onlineMediaKeyId, onlineMediaKeyIdLen,
             testKeyReleaseResponse, (int32_t)(sizeof(testKeyReleaseResponse)));
         EXPECT_EQ(errNo, DRM_ERR_OK);
-        errNo = OH_MediaKeySystem_GetOfflineMediaKeyStatus(mediaKeySystem, onlineMediaKeyId, onlineMediaKeyIdLen,
-            &OfflineMediaKeyStatus);
+        errNo = OH_MediaKeySystem_GetOfflineMediaKeyStatus(
+            mediaKeySystem, onlineMediaKeyId, onlineMediaKeyIdLen, &OfflineMediaKeyStatus);
         EXPECT_EQ(OfflineMediaKeyStatus, 2);
         EXPECT_EQ(errNo, DRM_ERR_OK);
         errNo = OH_MediaKeySession_RestoreOfflineMediaKeys(mediaKeySession, onlineMediaKeyId, onlineMediaKeyIdLen);
         EXPECT_EQ(errNo, DRM_ERR_OK);
-        errNo = OH_MediaKeySystem_GetOfflineMediaKeyStatus(mediaKeySystem, onlineMediaKeyId, onlineMediaKeyIdLen,
-            &OfflineMediaKeyStatus);
+        errNo = OH_MediaKeySystem_GetOfflineMediaKeyStatus(
+            mediaKeySystem, onlineMediaKeyId, onlineMediaKeyIdLen, &OfflineMediaKeyStatus);
         EXPECT_EQ(OfflineMediaKeyStatus, 1);
         EXPECT_EQ(errNo, DRM_ERR_OK);
     }
@@ -2810,8 +2807,8 @@ HWTEST_F(DrmFrameworkUnitTest, Drm_unittest_RestoreOfflineMediaKeysNormal_062, T
 HWTEST_F(DrmFrameworkUnitTest, Drm_unittest_RestoreOfflineMediaKeysAbNormal_063, TestSize.Level0)
 {
     Drm_ErrCode errNo = DRM_ERR_UNKNOWN;
-    MediaKeySystem *mediaKeySystem = nullptr;
-    MediaKeySession *mediaKeySession = nullptr;
+    MediaKeySystem* mediaKeySystem = nullptr;
+    MediaKeySession* mediaKeySession = nullptr;
     DRM_ContentProtectionLevel contentProtectionLevel = CONTENT_PROTECTION_LEVEL_SW_CRYPTO;
     errNo = OH_MediaKeySystem_Create(GetUuid(), &mediaKeySystem);
     EXPECT_NE(mediaKeySystem, nullptr);
@@ -2826,43 +2823,44 @@ HWTEST_F(DrmFrameworkUnitTest, Drm_unittest_RestoreOfflineMediaKeysAbNormal_063,
     memset_s(&info, sizeof(DRM_MediaKeyRequestInfo), 0, sizeof(DRM_MediaKeyRequestInfo));
     info.initDataLen = 139;
     info.type = MEDIA_KEY_TYPE_OFFLINE;
-    memcpy_s(info.mimeType, sizeof("video/mp4"), (char *)"video/mp4", sizeof("video/mp4"));
+    memcpy_s(info.mimeType, sizeof("video/mp4"), (char*)"video/mp4", sizeof("video/mp4"));
     memcpy_s(info.initData, 139, testData, 139);
-    memcpy_s(info.optionName[0], sizeof("optionalDataName"), (char *)"optionalDataName", sizeof("optionalDataName"));
-    memcpy_s(info.optionData[0], sizeof("optionalDataValue"), (char *)"optionalDataValue", sizeof("optionalDataValue"));
+    memcpy_s(info.optionName[0], sizeof("optionalDataName"), (char*)"optionalDataName", sizeof("optionalDataName"));
+    memcpy_s(info.optionData[0], sizeof("optionalDataValue"), (char*)"optionalDataValue", sizeof("optionalDataValue"));
     info.optionsCount = 1;
     errNo = OH_MediaKeySession_GenerateMediaKeyRequest(mediaKeySession, &info, &mediaKeyRequest);
     EXPECT_EQ(errNo, DRM_ERR_OK);
     unsigned char onlineMediaKeyId[128] = { 0 }; // 64:OFFLINE_MEDIA_KEY_ID_LEN
-    int32_t onlineMediaKeyIdLen = 128; // 64:OFFLINE_MEDIA_KEY_ID_LEN
+    int32_t onlineMediaKeyIdLen = 128;           // 64:OFFLINE_MEDIA_KEY_ID_LEN
     unsigned char testKeySessionResponse[12288] = OFFRESPONSE;
     int32_t testKeySessionResponseLen = 12288;
     if (g_isWisePlay) {
-        int rett = HttpPost(LICENSE_URL, mediaKeyRequest.data,
-            (uint32_t)mediaKeyRequest.dataLen, testKeySessionResponse, &testKeySessionResponseLen, 10);
+        int rett = HttpPost(LICENSE_URL, mediaKeyRequest.data, (uint32_t)mediaKeyRequest.dataLen,
+            testKeySessionResponse, &testKeySessionResponseLen, 10);
         EXPECT_EQ(rett, 0);
     } else {
         testKeySessionResponseLen = 50;
-    }errNo = OH_MediaKeySession_ProcessMediaKeyResponse(mediaKeySession, testKeySessionResponse,
+    }
+    errNo = OH_MediaKeySession_ProcessMediaKeyResponse(mediaKeySession, testKeySessionResponse,
         (int32_t)testKeySessionResponseLen, onlineMediaKeyId, &onlineMediaKeyIdLen);
     EXPECT_EQ(errNo, DRM_ERR_OK);
     DRM_OfflineMediaKeyStatus OfflineMediaKeyStatus = OFFLINE_MEDIA_KEY_STATUS_UNKNOWN;
-    errNo = OH_MediaKeySystem_GetOfflineMediaKeyStatus(mediaKeySystem, onlineMediaKeyId, onlineMediaKeyIdLen,
-        &OfflineMediaKeyStatus);
+    errNo = OH_MediaKeySystem_GetOfflineMediaKeyStatus(
+        mediaKeySystem, onlineMediaKeyId, onlineMediaKeyIdLen, &OfflineMediaKeyStatus);
     EXPECT_EQ(OfflineMediaKeyStatus, 1);
     EXPECT_EQ(errNo, DRM_ERR_OK);
     unsigned char releaseRequest[12288] = { 0 }; // 12288:request len
-    int32_t releaseRequestLen = 12288; // 12288:request len
-    errNo = OH_MediaKeySession_GenerateOfflineReleaseRequest(mediaKeySession, onlineMediaKeyId, onlineMediaKeyIdLen,
-        releaseRequest, &releaseRequestLen);
+    int32_t releaseRequestLen = 12288;           // 12288:request len
+    errNo = OH_MediaKeySession_GenerateOfflineReleaseRequest(
+        mediaKeySession, onlineMediaKeyId, onlineMediaKeyIdLen, releaseRequest, &releaseRequestLen);
     EXPECT_EQ(errNo, DRM_ERR_OK);
     if (!g_isWisePlay) {
-            unsigned char testKeyReleaseResponse[50] = OFFRESPONSE;
+        unsigned char testKeyReleaseResponse[50] = OFFRESPONSE;
         errNo = OH_MediaKeySession_ProcessOfflineReleaseResponse(mediaKeySession, onlineMediaKeyId, onlineMediaKeyIdLen,
             testKeyReleaseResponse, (int32_t)(sizeof(testKeyReleaseResponse)));
         EXPECT_EQ(errNo, DRM_ERR_OK);
-        errNo = OH_MediaKeySystem_GetOfflineMediaKeyStatus(mediaKeySystem, onlineMediaKeyId, onlineMediaKeyIdLen,
-            &OfflineMediaKeyStatus);
+        errNo = OH_MediaKeySystem_GetOfflineMediaKeyStatus(
+            mediaKeySystem, onlineMediaKeyId, onlineMediaKeyIdLen, &OfflineMediaKeyStatus);
         EXPECT_EQ(OfflineMediaKeyStatus, 2);
         EXPECT_EQ(errNo, DRM_ERR_OK);
         errNo = OH_MediaKeySession_RestoreOfflineMediaKeys(nullptr, onlineMediaKeyId, onlineMediaKeyIdLen);
@@ -2871,8 +2869,8 @@ HWTEST_F(DrmFrameworkUnitTest, Drm_unittest_RestoreOfflineMediaKeysAbNormal_063,
         EXPECT_NE(errNo, DRM_ERR_OK);
         errNo = OH_MediaKeySession_RestoreOfflineMediaKeys(mediaKeySession, onlineMediaKeyId, 0);
         EXPECT_NE(errNo, DRM_ERR_OK);
-        errNo = OH_MediaKeySystem_GetOfflineMediaKeyStatus(mediaKeySystem, onlineMediaKeyId, onlineMediaKeyIdLen,
-            &OfflineMediaKeyStatus);
+        errNo = OH_MediaKeySystem_GetOfflineMediaKeyStatus(
+            mediaKeySystem, onlineMediaKeyId, onlineMediaKeyIdLen, &OfflineMediaKeyStatus);
         EXPECT_EQ(OfflineMediaKeyStatus, 2);
         EXPECT_EQ(errNo, DRM_ERR_OK);
     }
@@ -2883,52 +2881,50 @@ HWTEST_F(DrmFrameworkUnitTest, Drm_unittest_RestoreOfflineMediaKeysAbNormal_063,
 }
 
 #define MAX_BUFF 139
-static void filldata(DRM_MediaKeyRequestInfo *info)
+static void filldata(DRM_MediaKeyRequestInfo* info)
 {
     unsigned char testData[139] = REQUESTINFODATA;
     memset_s(info, sizeof(DRM_MediaKeyRequestInfo), 0, sizeof(DRM_MediaKeyRequestInfo));
     info->initDataLen = sizeof(testData);
     info->type = MEDIA_KEY_TYPE_ONLINE;
-    memcpy_s(info->mimeType, sizeof("video/mp4"), (char *)"video/mp4", sizeof("video/mp4"));
+    memcpy_s(info->mimeType, sizeof("video/mp4"), (char*)"video/mp4", sizeof("video/mp4"));
     memcpy_s(info->initData, sizeof(testData), testData, sizeof(testData));
-    memcpy_s(info->optionName[0], sizeof("optionalDataName"), (char *)"optionalDataName", sizeof("optionalDataName"));
-    memcpy_s(info->optionData[0], sizeof("optionalDataName"), (char *)"optionalDataName", sizeof("optionalDataName"));
+    memcpy_s(info->optionName[0], sizeof("optionalDataName"), (char*)"optionalDataName", sizeof("optionalDataName"));
+    memcpy_s(info->optionData[0], sizeof("optionalDataName"), (char*)"optionalDataName", sizeof("optionalDataName"));
     info->optionsCount = 1;
 }
 
-const unsigned char TESTKEYRELEASERESPONSE[50] = {0x31, 0x64, 0x6E, 0x5A, 0x32, 0x4E, 0x57, 0x74, 0x76, 0x4D, 0x47,
-                                                  0x34, 0x34, 0x4E, 0x6A, 0x42, 0x30, 0x4D, 0x32, 0x77, 0x33, 0x4E,
-                                                  0x67, 0x3D, 0x3D, 0x3A, 0x59, 0x7A, 0x56, 0x78, 0x63, 0x48, 0x64,
-                                                  0x70, 0x61, 0x6D, 0x30, 0x34, 0x59, 0x57, 0x45, 0x34, 0x5A, 0x48,
-                                                  0x6B, 0x79, 0x4D, 0x67, 0x3D, 0x3D};
-const unsigned char TESTKEYSESSIONRESPONSE[50] = {0x31, 0x64, 0x6E, 0x5A, 0x32, 0x4E, 0x57, 0x74, 0x76, 0x4D, 0x47,
-                                                  0x34, 0x34, 0x4E, 0x6A, 0x42, 0x30, 0x4D, 0x32, 0x77, 0x33, 0x4E,
-                                                  0x67, 0x3D, 0x3D, 0x3A, 0x59, 0x7A, 0x56, 0x78, 0x63, 0x48, 0x64,
-                                                  0x70, 0x61, 0x6D, 0x30, 0x34, 0x59, 0x57, 0x45, 0x34, 0x5A, 0x48,
-                                                  0x6B, 0x79, 0x4D, 0x67, 0x3D, 0x3D};
+const unsigned char TESTKEYRELEASERESPONSE[50] = { 0x31, 0x64, 0x6E, 0x5A, 0x32, 0x4E, 0x57, 0x74, 0x76, 0x4D, 0x47,
+    0x34, 0x34, 0x4E, 0x6A, 0x42, 0x30, 0x4D, 0x32, 0x77, 0x33, 0x4E, 0x67, 0x3D, 0x3D, 0x3A, 0x59, 0x7A, 0x56, 0x78,
+    0x63, 0x48, 0x64, 0x70, 0x61, 0x6D, 0x30, 0x34, 0x59, 0x57, 0x45, 0x34, 0x5A, 0x48, 0x6B, 0x79, 0x4D, 0x67, 0x3D,
+    0x3D };
+const unsigned char TESTKEYSESSIONRESPONSE[50] = { 0x31, 0x64, 0x6E, 0x5A, 0x32, 0x4E, 0x57, 0x74, 0x76, 0x4D, 0x47,
+    0x34, 0x34, 0x4E, 0x6A, 0x42, 0x30, 0x4D, 0x32, 0x77, 0x33, 0x4E, 0x67, 0x3D, 0x3D, 0x3A, 0x59, 0x7A, 0x56, 0x78,
+    0x63, 0x48, 0x64, 0x70, 0x61, 0x6D, 0x30, 0x34, 0x59, 0x57, 0x45, 0x34, 0x5A, 0x48, 0x6B, 0x79, 0x4D, 0x67, 0x3D,
+    0x3D };
 
-static void filltest3(MediaKeySystem *mediaKeySystem,
-    MediaKeySession *mediaKeySession, unsigned char *keySystemResponse, int32_t KeySystemResponseLen)
+static void filltest3(MediaKeySystem* mediaKeySystem, MediaKeySession* mediaKeySession,
+    unsigned char* keySystemResponse, int32_t KeySystemResponseLen)
 {
     Drm_ErrCode errNo = DRM_ERR_UNKNOWN;
     unsigned char onlineMediaKeyId[128] = { 0 }; // 64:OFFLINE_MEDIA_KEY_ID_LEN
-    int32_t onlineMediaKeyIdLen = 128; // 64:OFFLINE_MEDIA_KEY_ID_LEN
-    errNo = OH_MediaKeySession_ProcessMediaKeyResponse(mediaKeySession, keySystemResponse,
-        KeySystemResponseLen, onlineMediaKeyId, &onlineMediaKeyIdLen);
+    int32_t onlineMediaKeyIdLen = 128;           // 64:OFFLINE_MEDIA_KEY_ID_LEN
+    errNo = OH_MediaKeySession_ProcessMediaKeyResponse(
+        mediaKeySession, keySystemResponse, KeySystemResponseLen, onlineMediaKeyId, &onlineMediaKeyIdLen);
     EXPECT_EQ(errNo, DRM_ERR_OK);
     DRM_OfflineMediaKeyStatus OfflineMediaKeyStatus = OFFLINE_MEDIA_KEY_STATUS_UNKNOWN;
     if (!g_isWisePlay) {
-        errNo = OH_MediaKeySystem_GetOfflineMediaKeyStatus(mediaKeySystem, onlineMediaKeyId, onlineMediaKeyIdLen,
-            &OfflineMediaKeyStatus);
+        errNo = OH_MediaKeySystem_GetOfflineMediaKeyStatus(
+            mediaKeySystem, onlineMediaKeyId, onlineMediaKeyIdLen, &OfflineMediaKeyStatus);
         EXPECT_EQ(OfflineMediaKeyStatus, 1);
         EXPECT_EQ(errNo, DRM_ERR_OK);
         unsigned char releaseRequest[12288] = { 0 }; // 12288:request len
-        int32_t releaseRequestLen = 12288; // 12288:request len
-        errNo = OH_MediaKeySession_GenerateOfflineReleaseRequest(mediaKeySession, onlineMediaKeyId, onlineMediaKeyIdLen,
-            releaseRequest, &releaseRequestLen);
+        int32_t releaseRequestLen = 12288;           // 12288:request len
+        errNo = OH_MediaKeySession_GenerateOfflineReleaseRequest(
+            mediaKeySession, onlineMediaKeyId, onlineMediaKeyIdLen, releaseRequest, &releaseRequestLen);
         EXPECT_EQ(errNo, DRM_ERR_OK);
         errNo = OH_MediaKeySession_ProcessOfflineReleaseResponse(mediaKeySession, onlineMediaKeyId, onlineMediaKeyIdLen,
-            (uint8_t *)(TESTKEYRELEASERESPONSE), (int32_t)(sizeof(TESTKEYRELEASERESPONSE)));
+            (uint8_t*)(TESTKEYRELEASERESPONSE), (int32_t)(sizeof(TESTKEYRELEASERESPONSE)));
         EXPECT_EQ(errNo, DRM_ERR_OK);
     }
     DRM_ContentProtectionLevel sessionContentProtectionLevel = CONTENT_PROTECTION_LEVEL_UNKNOWN;
@@ -2942,8 +2938,8 @@ static void filltest3(MediaKeySystem *mediaKeySystem,
 
 HWTEST_F(DrmFrameworkUnitTest, Drm_unittest_GetContentProtectionLevelNormal_064, TestSize.Level0)
 {
-    MediaKeySystem *mediaKeySystem = nullptr;
-    MediaKeySession *mediaKeySession = nullptr;
+    MediaKeySystem* mediaKeySystem = nullptr;
+    MediaKeySession* mediaKeySession = nullptr;
     DRM_ContentProtectionLevel contentProtectionLevel = CONTENT_PROTECTION_LEVEL_SW_CRYPTO;
     Drm_ErrCode errNo = OH_MediaKeySystem_Create(GetUuid(), &mediaKeySystem);
     EXPECT_NE(mediaKeySystem, nullptr);
@@ -2959,8 +2955,8 @@ HWTEST_F(DrmFrameworkUnitTest, Drm_unittest_GetContentProtectionLevelNormal_064,
     int32_t KeySystemResponseLen = 12288;
     unsigned char KeySystemResponse[12288] = OFFRESPONSE;
     if (g_isWisePlay) {
-        int rett = HttpPost(LICENSE_URL, mediaKeyRequest.data,
-            (uint32_t)mediaKeyRequest.dataLen, KeySystemResponse, &KeySystemResponseLen, 10);
+        int rett = HttpPost(LICENSE_URL, mediaKeyRequest.data, (uint32_t)mediaKeyRequest.dataLen, KeySystemResponse,
+            &KeySystemResponseLen, 10);
         EXPECT_EQ(rett, 0);
     } else {
         KeySystemResponseLen = 50;
@@ -2981,8 +2977,8 @@ HWTEST_F(DrmFrameworkUnitTest, Drm_unittest_GetContentProtectionLevelNormal_064,
 HWTEST_F(DrmFrameworkUnitTest, Drm_unittest_GetContentProtectionLevelNormal_065, TestSize.Level0)
 {
     Drm_ErrCode errNo = DRM_ERR_UNKNOWN;
-    MediaKeySystem *mediaKeySystem = nullptr;
-    MediaKeySession *mediaKeySession = nullptr;
+    MediaKeySystem* mediaKeySystem = nullptr;
+    MediaKeySession* mediaKeySession = nullptr;
     DRM_ContentProtectionLevel contentProtectionLevel = CONTENT_PROTECTION_LEVEL_SW_CRYPTO;
     errNo = OH_MediaKeySystem_Create(GetUuid(), &mediaKeySystem);
     EXPECT_NE(mediaKeySystem, nullptr);
@@ -3004,8 +3000,8 @@ HWTEST_F(DrmFrameworkUnitTest, Drm_unittest_GetContentProtectionLevelNormal_065,
 HWTEST_F(DrmFrameworkUnitTest, Drm_unittest_DecryptModuleNormal_066, TestSize.Level0)
 {
     Drm_ErrCode errNo = DRM_ERR_UNKNOWN;
-    MediaKeySystem *mediaKeySystem = nullptr;
-    MediaKeySession *mediaKeySession = nullptr;
+    MediaKeySystem* mediaKeySystem = nullptr;
+    MediaKeySession* mediaKeySession = nullptr;
     DRM_ContentProtectionLevel contentProtectionLevel = CONTENT_PROTECTION_LEVEL_SW_CRYPTO;
     errNo = OH_MediaKeySystem_Create(GetUuid(), &mediaKeySystem);
     EXPECT_NE(mediaKeySystem, nullptr);
@@ -3020,12 +3016,12 @@ HWTEST_F(DrmFrameworkUnitTest, Drm_unittest_DecryptModuleNormal_066, TestSize.Le
     errNo = OH_MediaKeySession_GenerateMediaKeyRequest(mediaKeySession, &info, &mediaKeyRequest);
     EXPECT_EQ(errNo, DRM_ERR_OK);
     unsigned char onlineMediaKeyId[128] = { 0 }; // 64:OFFLINE_MEDIA_KEY_ID_LEN
-    int32_t onlineMediaKeyIdLen = 128; // 64:OFFLINE_MEDIA_KEY_ID_LEN
+    int32_t onlineMediaKeyIdLen = 128;           // 64:OFFLINE_MEDIA_KEY_ID_LEN
     unsigned char testKeySessionResponse[12288] = OFFRESPONSE;
     int32_t testKeySessionResponseLen = 12288;
     if (g_isWisePlay) {
-        int rett = HttpPost(LICENSE_URL, mediaKeyRequest.data,
-            (uint32_t)mediaKeyRequest.dataLen, testKeySessionResponse, &testKeySessionResponseLen, 10);
+        int rett = HttpPost(LICENSE_URL, mediaKeyRequest.data, (uint32_t)mediaKeyRequest.dataLen,
+            testKeySessionResponse, &testKeySessionResponseLen, 10);
         EXPECT_EQ(rett, 0);
     } else {
         testKeySessionResponseLen = 50;
@@ -3035,7 +3031,7 @@ HWTEST_F(DrmFrameworkUnitTest, Drm_unittest_DecryptModuleNormal_066, TestSize.Le
     errNo = OH_MediaKeySystem_SetMediaKeySystemCallback(mediaKeySystem, &TestSystemEventCallBack);
     EXPECT_EQ(errNo, DRM_ERR_OK);
     if (mediaKeySession) {
-        MediaKeySessionObject *sessionObject = reinterpret_cast<MediaKeySessionObject *>(mediaKeySession);
+        MediaKeySessionObject* sessionObject = reinterpret_cast<MediaKeySessionObject*>(mediaKeySession);
         sptr<IMediaKeySessionService> SessionServiceProxy =
             sessionObject->sessionImpl_->GetMediaKeySessionServiceProxy();
         sptr<IMediaDecryptModuleService> decryptModule;
@@ -3051,7 +3047,7 @@ HWTEST_F(DrmFrameworkUnitTest, Drm_unittest_DecryptModuleNormal_066, TestSize.Le
         callback->~MediaKeySessionImplCallback();
     }
     if (mediaKeySystem) {
-        MediaKeySystemObject *systemObject = reinterpret_cast<MediaKeySystemObject *>(mediaKeySystem);
+        MediaKeySystemObject* systemObject = reinterpret_cast<MediaKeySystemObject*>(mediaKeySystem);
         sptr<IMediaKeySystemServiceCallback> serviceCallback =
             new (std::nothrow) MediaKeySystemCallback(systemObject->systemImpl_);
         sptr<MediaKeySystemCallback> Callback = new (std::nothrow) MediaKeySystemCallback(systemObject->systemImpl_);
@@ -3059,12 +3055,12 @@ HWTEST_F(DrmFrameworkUnitTest, Drm_unittest_DecryptModuleNormal_066, TestSize.Le
         MessageParcel data1;
         MessageParcel reply;
         MessageOption option;
-        Callback->OnRemoteRequest(MEDIA_KEY_SYSTEM_SERVICE_CALLBACK_SEND_EVENT,  data1, reply, option);
-        serviceCallback->SendEvent(OHOS::DrmStandard::DrmEventType::DRM_EVENT_PROVISION_REQUIRED,  1, data);
+        Callback->OnRemoteRequest(MEDIA_KEY_SYSTEM_SERVICE_CALLBACK_SEND_EVENT, data1, reply, option);
+        serviceCallback->SendEvent(OHOS::DrmStandard::DrmEventType::DRM_EVENT_PROVISION_REQUIRED, 1, data);
         OHOS::sptr<OHOS::DrmStandard::MediaKeySystemCallbackCapi> SystemCallbackCapi =
             new (std::nothrow) MediaKeySystemCallbackCapi();
         SystemCallbackCapi->SetCallbackReference(&TestSystemEventCallBack);
-        SystemCallbackCapi->SendEvent("1",  1, data);
+        SystemCallbackCapi->SendEvent("1", 1, data);
         sptr<MediaKeySystemImplCallback> SystemImplCallba = systemObject->systemImpl_->GetApplicationCallback();
         SystemImplCallba->~MediaKeySystemImplCallback();
     }
@@ -3078,28 +3074,28 @@ HWTEST_F(DrmFrameworkUnitTest, Drm_unittest_DecryptModuleNormal_066, TestSize.Le
 HWTEST_F(DrmFrameworkUnitTest, Drm_unittest_DecryptModuleNormal_067, TestSize.Level0)
 {
     Drm_ErrCode errNo = DRM_ERR_UNKNOWN;
-    int32_t releaseRequestLen = 12288; // 12288:request len
+    int32_t releaseRequestLen = 12288;           // 12288:request len
     unsigned char releaseRequest[12288] = { 0 }; // 12288:request len
     uint8_t mediaKeyIdToRelease;
-    MediaKeySession *mediaKeySession = (MediaKeySession *)&mediaKeyIdToRelease;
+    MediaKeySession* mediaKeySession = (MediaKeySession*)&mediaKeyIdToRelease;
     errNo = OH_MediaKeySession_GenerateOfflineReleaseRequest(mediaKeySession, nullptr, 11, releaseRequest, // 11:len
         &releaseRequestLen);
     EXPECT_NE(errNo, DRM_ERR_OK);
-    errNo = OH_MediaKeySession_GenerateOfflineReleaseRequest(mediaKeySession, (uint8_t *)&releaseRequestLen, 0,
-        releaseRequest, &releaseRequestLen);
+    errNo = OH_MediaKeySession_GenerateOfflineReleaseRequest(
+        mediaKeySession, (uint8_t*)&releaseRequestLen, 0, releaseRequest, &releaseRequestLen);
     EXPECT_NE(errNo, DRM_ERR_OK);
     unsigned char testKeyReleaseResponse[50] = OFFRESPONSE;
-    errNo = OH_MediaKeySession_ProcessOfflineReleaseResponse(mediaKeySession, (uint8_t *)&releaseRequestLen, 0,
+    errNo = OH_MediaKeySession_ProcessOfflineReleaseResponse(mediaKeySession, (uint8_t*)&releaseRequestLen, 0,
         testKeyReleaseResponse, (int32_t)(sizeof(testKeyReleaseResponse)));
     EXPECT_NE(errNo, DRM_ERR_OK);
     errNo = OH_MediaKeySession_ProcessOfflineReleaseResponse(mediaKeySession, nullptr, 11, // 11:len
         testKeyReleaseResponse, (int32_t)(sizeof(testKeyReleaseResponse)));
     EXPECT_NE(errNo, DRM_ERR_OK);
-    errNo = OH_MediaKeySession_ProcessOfflineReleaseResponse(mediaKeySession, (uint8_t *)&releaseRequestLen,
-        11, nullptr, (int32_t)(sizeof(testKeyReleaseResponse))); // 11:len
+    errNo = OH_MediaKeySession_ProcessOfflineReleaseResponse(mediaKeySession, (uint8_t*)&releaseRequestLen, 11, nullptr,
+        (int32_t)(sizeof(testKeyReleaseResponse))); // 11:len
     EXPECT_NE(errNo, DRM_ERR_OK);
-    errNo = OH_MediaKeySession_ProcessOfflineReleaseResponse(mediaKeySession, (uint8_t *)&releaseRequestLen,
-        11, testKeyReleaseResponse, 0);
+    errNo = OH_MediaKeySession_ProcessOfflineReleaseResponse(
+        mediaKeySession, (uint8_t*)&releaseRequestLen, 11, testKeyReleaseResponse, 0);
     EXPECT_NE(errNo, DRM_ERR_OK);
 }
 
@@ -3107,8 +3103,8 @@ HWTEST_F(DrmFrameworkUnitTest, Drm_unittest_RestoreOfflineMediaKeysAbNormal_068,
 {
     Drm_ErrCode errNo = DRM_ERR_UNKNOWN;
     unsigned char onlineMediaKeyId[88]; // 88:keyId len
-    uint32_t onlineMediaKeyIdLen = 88; // 88:keyId len
-    MediaKeySession *mediaKeySession = (MediaKeySession *)&onlineMediaKeyId;
+    uint32_t onlineMediaKeyIdLen = 88;  // 88:keyId len
+    MediaKeySession* mediaKeySession = (MediaKeySession*)&onlineMediaKeyId;
     errNo = OH_MediaKeySession_RestoreOfflineMediaKeys(mediaKeySession, onlineMediaKeyId, 0);
     EXPECT_NE(errNo, DRM_ERR_OK);
     errNo = OH_MediaKeySession_RestoreOfflineMediaKeys(mediaKeySession, nullptr, onlineMediaKeyIdLen);
@@ -3118,8 +3114,8 @@ HWTEST_F(DrmFrameworkUnitTest, Drm_unittest_RestoreOfflineMediaKeysAbNormal_068,
 HWTEST_F(DrmFrameworkUnitTest, Drm_unittest_SetMediaKeySessionCallbackNormal_069, TestSize.Level0)
 {
     Drm_ErrCode errNo = DRM_ERR_UNKNOWN;
-    MediaKeySystem *mediaKeySystem = nullptr;
-    MediaKeySession *mediaKeySession = nullptr;
+    MediaKeySystem* mediaKeySystem = nullptr;
+    MediaKeySession* mediaKeySession = nullptr;
     DRM_ContentProtectionLevel contentProtectionLevel = CONTENT_PROTECTION_LEVEL_SW_CRYPTO;
     errNo = OH_MediaKeySystem_Create(GetUuid(), &mediaKeySystem);
     EXPECT_NE(mediaKeySystem, nullptr);
@@ -3146,8 +3142,8 @@ HWTEST_F(DrmFrameworkUnitTest, Drm_unittest_SetMediaKeySessionCallbackNormal_069
 HWTEST_F(DrmFrameworkUnitTest, Drm_unittest_CreateMediaKeySessionAbNormal_070, TestSize.Level0)
 {
     Drm_ErrCode errNo = DRM_ERR_UNKNOWN;
-    MediaKeySystem *mediaKeySystem = nullptr;
-    MediaKeySession *mediaKeySession = nullptr;
+    MediaKeySystem* mediaKeySystem = nullptr;
+    MediaKeySession* mediaKeySession = nullptr;
     DRM_ContentProtectionLevel contentProtectionLevel = CONTENT_PROTECTION_LEVEL_SW_CRYPTO;
     errNo = OH_MediaKeySystem_Create(nullptr, &mediaKeySystem);
     EXPECT_EQ(mediaKeySystem, nullptr);
@@ -3156,11 +3152,11 @@ HWTEST_F(DrmFrameworkUnitTest, Drm_unittest_CreateMediaKeySessionAbNormal_070, T
     errNo = OH_MediaKeySystem_CreateMediaKeySession(nullptr, &contentProtectionLevel, &mediaKeySession);
     EXPECT_EQ(mediaKeySession, nullptr);
     errNo = OH_MediaKeySystem_CreateMediaKeySession(mediaKeySystem, nullptr, &mediaKeySession);
-        EXPECT_EQ(mediaKeySession, nullptr);
+    EXPECT_EQ(mediaKeySession, nullptr);
     errNo = OH_MediaKeySystem_CreateMediaKeySession(mediaKeySystem, &contentProtectionLevel, nullptr);
     EXPECT_EQ(mediaKeySession, nullptr);
     uint8_t mediaKeyIdToClear;
-    errNo = OH_MediaKeySystem_ClearOfflineMediaKeys(mediaKeySystem, (uint8_t *)&mediaKeyIdToClear, 0);
+    errNo = OH_MediaKeySystem_ClearOfflineMediaKeys(mediaKeySystem, (uint8_t*)&mediaKeyIdToClear, 0);
     EXPECT_NE(errNo, DRM_ERR_OK);
     errNo = OH_MediaKeySystem_ClearOfflineMediaKeys(mediaKeySystem, nullptr, 11); // 11:len
     EXPECT_NE(errNo, DRM_ERR_OK);
@@ -3173,8 +3169,8 @@ HWTEST_F(DrmFrameworkUnitTest, Drm_unittest_CreateMediaKeySessionAbNormal_070, T
 HWTEST_F(DrmFrameworkUnitTest, Drm_unittest_MediaKeySystemDestroyAbNormal_071, TestSize.Level0)
 {
     Drm_ErrCode errNo = DRM_ERR_UNKNOWN;
-    MediaKeySystem *mediaKeySystem = nullptr;
-    MediaKeySession *mediaKeySession = nullptr;
+    MediaKeySystem* mediaKeySystem = nullptr;
+    MediaKeySession* mediaKeySession = nullptr;
     DRM_ContentProtectionLevel contentProtectionLevel = CONTENT_PROTECTION_LEVEL_SW_CRYPTO;
     errNo = OH_MediaKeySystem_Create(GetUuid(), &mediaKeySystem);
     EXPECT_NE(mediaKeySystem, nullptr);
@@ -3185,7 +3181,7 @@ HWTEST_F(DrmFrameworkUnitTest, Drm_unittest_MediaKeySystemDestroyAbNormal_071, T
     errNo = OH_MediaKeySession_Destroy(mediaKeySession);
     EXPECT_EQ(errNo, DRM_ERR_OK);
     if (mediaKeySystem) {
-        MediaKeySystemObject *systemObject = reinterpret_cast<MediaKeySystemObject *>(mediaKeySystem);
+        MediaKeySystemObject* systemObject = reinterpret_cast<MediaKeySystemObject*>(mediaKeySystem);
         systemObject->systemImpl_->~MediaKeySystemImpl();
     }
     errNo =
@@ -3194,14 +3190,14 @@ HWTEST_F(DrmFrameworkUnitTest, Drm_unittest_MediaKeySystemDestroyAbNormal_071, T
     char value[32];
     errNo = OH_MediaKeySystem_GetConfigurationString(mediaKeySystem, "testConfigurationString", value, 32);
     EXPECT_NE(errNo, DRM_ERR_OK);
-    unsigned char testArray[5] = {1, 2, 3, 4, 5};
-    errNo = OH_MediaKeySystem_SetConfigurationByteArray(mediaKeySystem, "testConfigurationByteArray", testArray,
-        sizeof(testArray));
+    unsigned char testArray[5] = { 1, 2, 3, 4, 5 };
+    errNo = OH_MediaKeySystem_SetConfigurationByteArray(
+        mediaKeySystem, "testConfigurationByteArray", testArray, sizeof(testArray));
     EXPECT_NE(errNo, DRM_ERR_OK);
     unsigned char configByteArray[32];
     int32_t byteArrayLen = 32;
-    errNo = OH_MediaKeySystem_GetConfigurationByteArray(mediaKeySystem, "testConfigurationByteArray", configByteArray,
-        &byteArrayLen);
+    errNo = OH_MediaKeySystem_GetConfigurationByteArray(
+        mediaKeySystem, "testConfigurationByteArray", configByteArray, &byteArrayLen);
     EXPECT_NE(errNo, DRM_ERR_OK);
     DRM_Statistics statistics;
     errNo = OH_MediaKeySystem_GetStatistics(mediaKeySystem, &statistics);
@@ -3213,8 +3209,8 @@ HWTEST_F(DrmFrameworkUnitTest, Drm_unittest_MediaKeySystemDestroyAbNormal_071, T
 HWTEST_F(DrmFrameworkUnitTest, Drm_unittest_OH_MediaKeySystemDestroyAbNormal2_072, TestSize.Level0)
 {
     Drm_ErrCode errNo = DRM_ERR_UNKNOWN;
-    MediaKeySystem *mediaKeySystem = nullptr;
-    MediaKeySession *mediaKeySession = nullptr;
+    MediaKeySystem* mediaKeySystem = nullptr;
+    MediaKeySession* mediaKeySession = nullptr;
     DRM_ContentProtectionLevel contentProtectionLevel = CONTENT_PROTECTION_LEVEL_SW_CRYPTO;
     errNo = OH_MediaKeySystem_Create(GetUuid(), &mediaKeySystem);
     EXPECT_NE(mediaKeySystem, nullptr);
@@ -3225,7 +3221,7 @@ HWTEST_F(DrmFrameworkUnitTest, Drm_unittest_OH_MediaKeySystemDestroyAbNormal2_07
     errNo = OH_MediaKeySession_Destroy(mediaKeySession);
     EXPECT_EQ(errNo, DRM_ERR_OK);
     if (mediaKeySystem) {
-        MediaKeySystemObject *systemObject = reinterpret_cast<MediaKeySystemObject *>(mediaKeySystem);
+        MediaKeySystemObject* systemObject = reinterpret_cast<MediaKeySystemObject*>(mediaKeySystem);
         systemObject->systemImpl_->~MediaKeySystemImpl();
     }
     DRM_CertificateStatus certStatus = CERT_STATUS_INVALID;
@@ -3233,24 +3229,24 @@ HWTEST_F(DrmFrameworkUnitTest, Drm_unittest_OH_MediaKeySystemDestroyAbNormal2_07
     errNo = OH_MediaKeySystem_SetMediaKeySystemCallback(mediaKeySystem, &TestSystemEventCallBack);
     EXPECT_EQ(errNo, DRM_ERR_OK);
     contentProtectionLevel = CONTENT_PROTECTION_LEVEL_UNKNOWN;
-    MediaKeySession *OH_MediaKeySession2 = nullptr;
+    MediaKeySession* OH_MediaKeySession2 = nullptr;
     errNo = OH_MediaKeySystem_CreateMediaKeySession(mediaKeySystem, &contentProtectionLevel, &OH_MediaKeySession2);
     EXPECT_EQ(OH_MediaKeySession2, nullptr);
     EXPECT_NE(errNo, DRM_ERR_OK);
     DRM_OfflineMediakeyIdArray offlineMediaKeyIds;
     errNo = OH_MediaKeySystem_GetOfflineMediaKeyIds(mediaKeySystem, &offlineMediaKeyIds);
     DRM_OfflineMediaKeyStatus OfflineMediaKeyStatus = OFFLINE_MEDIA_KEY_STATUS_UNKNOWN;
-    errNo = OH_MediaKeySystem_GetOfflineMediaKeyStatus(mediaKeySystem, (uint8_t *)&OfflineMediaKeyStatus, 1,
-        &OfflineMediaKeyStatus);
-    errNo = OH_MediaKeySystem_ClearOfflineMediaKeys(mediaKeySystem, (uint8_t *)&OfflineMediaKeyStatus, 1);
+    errNo = OH_MediaKeySystem_GetOfflineMediaKeyStatus(
+        mediaKeySystem, (uint8_t*)&OfflineMediaKeyStatus, 1, &OfflineMediaKeyStatus);
+    errNo = OH_MediaKeySystem_ClearOfflineMediaKeys(mediaKeySystem, (uint8_t*)&OfflineMediaKeyStatus, 1);
     errNo = OH_MediaKeySystem_Destroy(mediaKeySystem);
 }
 
 HWTEST_F(DrmFrameworkUnitTest, Drm_unittest_MediaKeySessionDestroyAbNormal_073, TestSize.Level0)
 {
     Drm_ErrCode errNo = DRM_ERR_UNKNOWN;
-    MediaKeySystem *mediaKeySystem = nullptr;
-    MediaKeySession *mediaKeySession = nullptr;
+    MediaKeySystem* mediaKeySystem = nullptr;
+    MediaKeySession* mediaKeySession = nullptr;
     DRM_ContentProtectionLevel contentProtectionLevel = CONTENT_PROTECTION_LEVEL_SW_CRYPTO;
     errNo = OH_MediaKeySystem_Create(GetUuid(), &mediaKeySystem);
     EXPECT_NE(mediaKeySystem, nullptr);
@@ -3259,7 +3255,7 @@ HWTEST_F(DrmFrameworkUnitTest, Drm_unittest_MediaKeySessionDestroyAbNormal_073, 
     EXPECT_NE(mediaKeySession, nullptr);
     EXPECT_EQ(errNo, DRM_ERR_OK);
     if (mediaKeySession) {
-        MediaKeySessionObject *sessionObject = reinterpret_cast<MediaKeySessionObject *>(mediaKeySession);
+        MediaKeySessionObject* sessionObject = reinterpret_cast<MediaKeySessionObject*>(mediaKeySession);
         sessionObject->sessionImpl_->~MediaKeySessionImpl();
     }
     DRM_MediaKeyRequest mediaKeyRequest;
@@ -3268,10 +3264,10 @@ HWTEST_F(DrmFrameworkUnitTest, Drm_unittest_MediaKeySessionDestroyAbNormal_073, 
     memset_s(&info, sizeof(DRM_MediaKeyRequestInfo), 0, sizeof(DRM_MediaKeyRequestInfo));
     info.initDataLen = sizeof(testData);
     info.type = MEDIA_KEY_TYPE_ONLINE;
-    memcpy_s(info.mimeType, sizeof("video/mp4"), (char *)"video/mp4", sizeof("video/mp4"));
+    memcpy_s(info.mimeType, sizeof("video/mp4"), (char*)"video/mp4", sizeof("video/mp4"));
     memcpy_s(info.initData, sizeof(testData), testData, sizeof(testData));
-    memcpy_s(info.optionName[0], sizeof("optionalDataName"), (char *)"optionalDataName", sizeof("optionalDataName"));
-    memcpy_s(info.optionData[0], sizeof("optionalDataValue"), (char *)"optionalDataValue", sizeof("optionalDataValue"));
+    memcpy_s(info.optionName[0], sizeof("optionalDataName"), (char*)"optionalDataName", sizeof("optionalDataName"));
+    memcpy_s(info.optionData[0], sizeof("optionalDataValue"), (char*)"optionalDataValue", sizeof("optionalDataValue"));
     info.optionsCount = 1;
     errNo = OH_MediaKeySession_GenerateMediaKeyRequest(mediaKeySession, &info, &mediaKeyRequest);
     EXPECT_NE(errNo, DRM_ERR_OK);
@@ -3282,8 +3278,8 @@ HWTEST_F(DrmFrameworkUnitTest, Drm_unittest_MediaKeySessionDestroyAbNormal_073, 
 HWTEST_F(DrmFrameworkUnitTest, Drm_unittest_MediaKeySessionDestroyAbNormal2_074, TestSize.Level0)
 {
     Drm_ErrCode errNo = DRM_ERR_UNKNOWN;
-    MediaKeySystem *mediaKeySystem = nullptr;
-    MediaKeySession *mediaKeySession = nullptr;
+    MediaKeySystem* mediaKeySystem = nullptr;
+    MediaKeySession* mediaKeySession = nullptr;
     DRM_ContentProtectionLevel contentProtectionLevel = CONTENT_PROTECTION_LEVEL_SW_CRYPTO;
     errNo = OH_MediaKeySystem_Create(GetUuid(), &mediaKeySystem);
     EXPECT_NE(mediaKeySystem, nullptr);
@@ -3292,11 +3288,11 @@ HWTEST_F(DrmFrameworkUnitTest, Drm_unittest_MediaKeySessionDestroyAbNormal2_074,
     EXPECT_NE(mediaKeySession, nullptr);
     EXPECT_EQ(errNo, DRM_ERR_OK);
     if (mediaKeySession) {
-        MediaKeySessionObject *sessionObject = reinterpret_cast<MediaKeySessionObject *>(mediaKeySession);
+        MediaKeySessionObject* sessionObject = reinterpret_cast<MediaKeySessionObject*>(mediaKeySession);
         sessionObject->sessionImpl_->~MediaKeySessionImpl();
     }
     unsigned char onlineMediaKeyId[128] = { 0 }; // 64:OFFLINE_MEDIA_KEY_ID_LEN
-    int32_t onlineMediaKeyIdLen = 128; // 64:OFFLINE_MEDIA_KEY_ID_LEN
+    int32_t onlineMediaKeyIdLen = 128;           // 64:OFFLINE_MEDIA_KEY_ID_LEN
     unsigned char testKeySessionResponse[12288] = { 0 };
     int32_t testKeySessionResponseLen = 12288;
     errNo = OH_MediaKeySession_ProcessMediaKeyResponse(mediaKeySession, testKeySessionResponse,
@@ -3309,8 +3305,8 @@ HWTEST_F(DrmFrameworkUnitTest, Drm_unittest_MediaKeySessionDestroyAbNormal2_074,
 HWTEST_F(DrmFrameworkUnitTest, Drm_unittest_MediaKeySession_DestroyAbNormal3_075, TestSize.Level0)
 {
     Drm_ErrCode errNo = DRM_ERR_UNKNOWN;
-    MediaKeySystem *mediaKeySystem = nullptr;
-    MediaKeySession *mediaKeySession = nullptr;
+    MediaKeySystem* mediaKeySystem = nullptr;
+    MediaKeySession* mediaKeySession = nullptr;
     DRM_ContentProtectionLevel contentProtectionLevel = CONTENT_PROTECTION_LEVEL_SW_CRYPTO;
     errNo = OH_MediaKeySystem_Create(GetUuid(), &mediaKeySystem);
     EXPECT_NE(mediaKeySystem, nullptr);
@@ -3319,7 +3315,7 @@ HWTEST_F(DrmFrameworkUnitTest, Drm_unittest_MediaKeySession_DestroyAbNormal3_075
     EXPECT_NE(mediaKeySession, nullptr);
     EXPECT_EQ(errNo, DRM_ERR_OK);
     if (mediaKeySession) {
-        MediaKeySessionObject *sessionObject = reinterpret_cast<MediaKeySessionObject *>(mediaKeySession);
+        MediaKeySessionObject* sessionObject = reinterpret_cast<MediaKeySessionObject*>(mediaKeySession);
         sessionObject->sessionImpl_->~MediaKeySessionImpl();
     }
     DRM_MediaKeyStatus mediaKeyStatus;
@@ -3328,9 +3324,9 @@ HWTEST_F(DrmFrameworkUnitTest, Drm_unittest_MediaKeySession_DestroyAbNormal3_075
     errNo = OH_MediaKeySession_ClearMediaKeys(mediaKeySession);
     EXPECT_NE(errNo, DRM_ERR_OK);
     unsigned char releaseRequest[12288] = { 0 }; // 12288:request len
-    int32_t releaseRequestLen = 12288; // 12288:request len
-    errNo = OH_MediaKeySession_GenerateOfflineReleaseRequest(mediaKeySession, (uint8_t *)GetUuid(),
-        11, releaseRequest, &releaseRequestLen); // 11:len
+    int32_t releaseRequestLen = 12288;           // 12288:request len
+    errNo = OH_MediaKeySession_GenerateOfflineReleaseRequest(
+        mediaKeySession, (uint8_t*)GetUuid(), 11, releaseRequest, &releaseRequestLen); // 11:len
     EXPECT_NE(errNo, DRM_ERR_OK);
     errNo = OH_MediaKeySystem_Destroy(mediaKeySystem);
     EXPECT_EQ(errNo, DRM_ERR_OK);
@@ -3339,8 +3335,8 @@ HWTEST_F(DrmFrameworkUnitTest, Drm_unittest_MediaKeySession_DestroyAbNormal3_075
 HWTEST_F(DrmFrameworkUnitTest, Drm_unittest_MediaKeySessionDestroyAbNormal4_076, TestSize.Level0)
 {
     Drm_ErrCode errNo = DRM_ERR_UNKNOWN;
-    MediaKeySystem *mediaKeySystem = nullptr;
-    MediaKeySession *mediaKeySession = nullptr;
+    MediaKeySystem* mediaKeySystem = nullptr;
+    MediaKeySession* mediaKeySession = nullptr;
     DRM_ContentProtectionLevel contentProtectionLevel = CONTENT_PROTECTION_LEVEL_SW_CRYPTO;
     errNo = OH_MediaKeySystem_Create(GetUuid(), &mediaKeySystem);
     EXPECT_NE(mediaKeySystem, nullptr);
@@ -3349,14 +3345,14 @@ HWTEST_F(DrmFrameworkUnitTest, Drm_unittest_MediaKeySessionDestroyAbNormal4_076,
     EXPECT_NE(mediaKeySession, nullptr);
     EXPECT_EQ(errNo, DRM_ERR_OK);
     if (mediaKeySession) {
-        MediaKeySessionObject *sessionObject = reinterpret_cast<MediaKeySessionObject *>(mediaKeySession);
+        MediaKeySessionObject* sessionObject = reinterpret_cast<MediaKeySessionObject*>(mediaKeySession);
         sessionObject->sessionImpl_->~MediaKeySessionImpl();
     }
     unsigned char testKeyReleaseResponse[50] = OFFRESPONSE;
-    errNo = OH_MediaKeySession_ProcessOfflineReleaseResponse(mediaKeySession, (uint8_t *)GetUuid(),
-        11, testKeyReleaseResponse, (int32_t)(sizeof(testKeyReleaseResponse))); // 11:len
+    errNo = OH_MediaKeySession_ProcessOfflineReleaseResponse(mediaKeySession, (uint8_t*)GetUuid(), 11,
+        testKeyReleaseResponse, (int32_t)(sizeof(testKeyReleaseResponse))); // 11:len
     EXPECT_NE(errNo, DRM_ERR_OK);
-    errNo = OH_MediaKeySession_RestoreOfflineMediaKeys(mediaKeySession, (unsigned char *)GetUuid(), 1);
+    errNo = OH_MediaKeySession_RestoreOfflineMediaKeys(mediaKeySession, (unsigned char*)GetUuid(), 1);
     EXPECT_NE(errNo, DRM_ERR_OK);
     DRM_ContentProtectionLevel sessionContentProtectionLevel = CONTENT_PROTECTION_LEVEL_UNKNOWN;
     errNo = OH_MediaKeySession_GetContentProtectionLevel(mediaKeySession, &sessionContentProtectionLevel);
@@ -3371,8 +3367,8 @@ HWTEST_F(DrmFrameworkUnitTest, Drm_unittest_MediaKeySessionDestroyAbNormal4_076,
 HWTEST_F(DrmFrameworkUnitTest, Drm_unittest_SetCallbackNormal_077, TestSize.Level0)
 {
     Drm_ErrCode errNo = DRM_ERR_UNKNOWN;
-    MediaKeySystem *mediaKeySystem = nullptr;
-    MediaKeySession *mediaKeySession = nullptr;
+    MediaKeySystem* mediaKeySystem = nullptr;
+    MediaKeySession* mediaKeySession = nullptr;
     DRM_ContentProtectionLevel contentProtectionLevel = CONTENT_PROTECTION_LEVEL_SW_CRYPTO;
     errNo = OH_MediaKeySystem_Create(GetUuid(), &mediaKeySystem);
     EXPECT_NE(mediaKeySystem, nullptr);
@@ -3391,15 +3387,17 @@ HWTEST_F(DrmFrameworkUnitTest, Drm_unittest_SetCallbackNormal_077, TestSize.Leve
     errNo = OH_MediaKeySession_GenerateMediaKeyRequest(mediaKeySession, &info, &mediaKeyRequest);
     EXPECT_EQ(errNo, DRM_ERR_OK);
     unsigned char onlineMediaKeyId[128] = { 0 }; // 64:OFFLINE_MEDIA_KEY_ID_LEN
-    int32_t onlineMediaKeyIdLen = 128; // 64:OFFLINE_MEDIA_KEY_ID_LEN
+    int32_t onlineMediaKeyIdLen = 128;           // 64:OFFLINE_MEDIA_KEY_ID_LEN
     unsigned char testKeySessionResponse[12288] = OFFRESPONSE;
     int32_t testKeySessionResponseLen = 12288;
     if (g_isWisePlay) {
         int rett = HttpPost(LICENSE_URL, mediaKeyRequest.data, (uint32_t)mediaKeyRequest.dataLen,
             testKeySessionResponse, &testKeySessionResponseLen, 10);
-        EXPECT_EQ(rett, 0);} else {
+        EXPECT_EQ(rett, 0);
+    } else {
         testKeySessionResponseLen = 50;
-    }errNo = OH_MediaKeySession_ProcessMediaKeyResponse(mediaKeySession, testKeySessionResponse,
+    }
+    errNo = OH_MediaKeySession_ProcessMediaKeyResponse(mediaKeySession, testKeySessionResponse,
         (int32_t)testKeySessionResponseLen, onlineMediaKeyId, &onlineMediaKeyIdLen);
     EXPECT_EQ(errNo, DRM_ERR_OK);
     errNo = OH_MediaKeySession_Destroy(mediaKeySession);
@@ -3411,8 +3409,8 @@ HWTEST_F(DrmFrameworkUnitTest, Drm_unittest_SetCallbackNormal_077, TestSize.Leve
 HWTEST_F(DrmFrameworkUnitTest, Drm_unittest_SetCallbackNormal2_078, TestSize.Level0)
 {
     Drm_ErrCode errNo = DRM_ERR_UNKNOWN;
-    MediaKeySystem *mediaKeySystem = nullptr;
-    MediaKeySession *mediaKeySession = nullptr;
+    MediaKeySystem* mediaKeySystem = nullptr;
+    MediaKeySession* mediaKeySession = nullptr;
     DRM_ContentProtectionLevel contentProtectionLevel = CONTENT_PROTECTION_LEVEL_SW_CRYPTO;
     errNo = OH_MediaKeySystem_Create(GetUuid(), &mediaKeySystem);
     EXPECT_NE(mediaKeySystem, nullptr);
@@ -3431,7 +3429,7 @@ HWTEST_F(DrmFrameworkUnitTest, Drm_unittest_SetCallbackNormal2_078, TestSize.Lev
     errNo = OH_MediaKeySession_GenerateMediaKeyRequest(mediaKeySession, &info, &mediaKeyRequest);
     EXPECT_EQ(errNo, DRM_ERR_OK);
     unsigned char onlineMediaKeyId[64] = { 0 }; // 64:OFFLINE_MEDIA_KEY_ID_LEN
-    unsigned char testKeySessionResponse[2] = {0x07, 0x22};
+    unsigned char testKeySessionResponse[2] = { 0x07, 0x22 };
     int32_t onlineMediaKeyIdLen = 64; // 64:OFFLINE_MEDIA_KEY_ID_LEN
     errNo = OH_MediaKeySession_ProcessMediaKeyResponse(mediaKeySession, testKeySessionResponse,
         (int32_t)(sizeof(testKeySessionResponse)), onlineMediaKeyId, &onlineMediaKeyIdLen);
@@ -3445,8 +3443,8 @@ HWTEST_F(DrmFrameworkUnitTest, Drm_unittest_SetCallbackNormal2_078, TestSize.Lev
 HWTEST_F(DrmFrameworkUnitTest, Drm_unittest_ProcessMediaKeyResponseAbNormal_079, TestSize.Level0)
 {
     Drm_ErrCode errNo = DRM_ERR_UNKNOWN;
-    MediaKeySystem *mediaKeySystem = nullptr;
-    MediaKeySession *mediaKeySession = nullptr;
+    MediaKeySystem* mediaKeySystem = nullptr;
+    MediaKeySession* mediaKeySession = nullptr;
     DRM_ContentProtectionLevel contentProtectionLevel = CONTENT_PROTECTION_LEVEL_SW_CRYPTO;
     errNo = OH_MediaKeySystem_Create(GetUuid(), &mediaKeySystem);
     EXPECT_NE(mediaKeySystem, nullptr);
@@ -3461,7 +3459,7 @@ HWTEST_F(DrmFrameworkUnitTest, Drm_unittest_ProcessMediaKeyResponseAbNormal_079,
     errNo = OH_MediaKeySession_GenerateMediaKeyRequest(mediaKeySession, &info, &mediaKeyRequest);
     EXPECT_EQ(errNo, DRM_ERR_OK);
     unsigned char onlineMediaKeyId[128] = { 0 }; // 64:OFFLINE_MEDIA_KEY_ID_LEN
-    int32_t onlineMediaKeyIdLen = 128; // 64:OFFLINE_MEDIA_KEY_ID_LEN
+    int32_t onlineMediaKeyIdLen = 128;           // 64:OFFLINE_MEDIA_KEY_ID_LEN
     unsigned char testKeySessionResponse[12288] = OFFRESPONSE;
     int32_t testKeySessionResponseLen = 12288;
     if (g_isWisePlay) {
@@ -3470,13 +3468,14 @@ HWTEST_F(DrmFrameworkUnitTest, Drm_unittest_ProcessMediaKeyResponseAbNormal_079,
         EXPECT_EQ(rett, 0);
     } else {
         testKeySessionResponseLen = 50;
-    }errNo = OH_MediaKeySession_ProcessMediaKeyResponse(mediaKeySession, testKeySessionResponse,
+    }
+    errNo = OH_MediaKeySession_ProcessMediaKeyResponse(mediaKeySession, testKeySessionResponse,
         (int32_t)testKeySessionResponseLen, onlineMediaKeyId, &onlineMediaKeyIdLen);
     EXPECT_EQ(errNo, DRM_ERR_OK);
     unsigned char releaseRequest[12288] = { 0 }; // 12288:request len
-    int32_t releaseRequestLen = 12288; // 12288:request len
-    errNo = OH_MediaKeySession_GenerateOfflineReleaseRequest(mediaKeySession, (uint8_t *)("onlineMediaKeyId"),
-        2, releaseRequest, &releaseRequestLen); // 2:len
+    int32_t releaseRequestLen = 12288;           // 12288:request len
+    errNo = OH_MediaKeySession_GenerateOfflineReleaseRequest(
+        mediaKeySession, (uint8_t*)("onlineMediaKeyId"), 2, releaseRequest, &releaseRequestLen); // 2:len
     EXPECT_EQ(errNo, DRM_ERR_OK);
     errNo = OH_MediaKeySession_Destroy(mediaKeySession);
     EXPECT_EQ(errNo, DRM_ERR_OK);
@@ -3487,8 +3486,8 @@ HWTEST_F(DrmFrameworkUnitTest, Drm_unittest_ProcessMediaKeyResponseAbNormal_079,
 HWTEST_F(DrmFrameworkUnitTest, Drm_unittest_ProcessOfflineReleaseResponseAbNormal_080, TestSize.Level0)
 {
     Drm_ErrCode errNo = DRM_ERR_UNKNOWN;
-    MediaKeySystem *mediaKeySystem = nullptr;
-    MediaKeySession *mediaKeySession = nullptr;
+    MediaKeySystem* mediaKeySystem = nullptr;
+    MediaKeySession* mediaKeySession = nullptr;
     DRM_ContentProtectionLevel contentProtectionLevel = CONTENT_PROTECTION_LEVEL_SW_CRYPTO;
     errNo = OH_MediaKeySystem_Create(GetUuid(), &mediaKeySystem);
     EXPECT_NE(mediaKeySystem, nullptr);
@@ -3500,25 +3499,25 @@ HWTEST_F(DrmFrameworkUnitTest, Drm_unittest_ProcessOfflineReleaseResponseAbNorma
     errNo = OH_MediaKeySession_GenerateMediaKeyRequest(mediaKeySession, &info, &mediaKeyRequest);
     EXPECT_EQ(errNo, DRM_ERR_OK);
     unsigned char onlineMediaKeyId[64] = { 0 }; // 64:OFFLINE_MEDIA_KEY_ID_LEN
-    int32_t onlineMediaKeyIdLen = 64; // 64:OFFLINE_MEDIA_KEY_ID_LEN
+    int32_t onlineMediaKeyIdLen = 64;           // 64:OFFLINE_MEDIA_KEY_ID_LEN
     int32_t KeySystemResponseLen = 12288;
     unsigned char KeySystemResponse[12288] = OFFRESPONSE;
     if (g_isWisePlay) {
-        int rett = HttpPost(LICENSE_URL, mediaKeyRequest.data,
-            (uint32_t)mediaKeyRequest.dataLen, KeySystemResponse, &KeySystemResponseLen, 10);
+        int rett = HttpPost(LICENSE_URL, mediaKeyRequest.data, (uint32_t)mediaKeyRequest.dataLen, KeySystemResponse,
+            &KeySystemResponseLen, 10);
         EXPECT_EQ(rett, 0);
     } else {
         KeySystemResponseLen = 50;
     }
-    errNo = OH_MediaKeySession_ProcessMediaKeyResponse(mediaKeySession, KeySystemResponse,
-        KeySystemResponseLen, onlineMediaKeyId, &onlineMediaKeyIdLen);
+    errNo = OH_MediaKeySession_ProcessMediaKeyResponse(
+        mediaKeySession, KeySystemResponse, KeySystemResponseLen, onlineMediaKeyId, &onlineMediaKeyIdLen);
     EXPECT_EQ(errNo, DRM_ERR_OK);
     unsigned char releaseRequest[12288] = { 0 }; // 12288:request len
-    int32_t releaseRequestLen = 12288; // 12288:request len
-    errNo = OH_MediaKeySession_GenerateOfflineReleaseRequest(mediaKeySession, onlineMediaKeyId, onlineMediaKeyIdLen,
-        releaseRequest, &releaseRequestLen);
+    int32_t releaseRequestLen = 12288;           // 12288:request len
+    errNo = OH_MediaKeySession_GenerateOfflineReleaseRequest(
+        mediaKeySession, onlineMediaKeyId, onlineMediaKeyIdLen, releaseRequest, &releaseRequestLen);
     EXPECT_EQ(errNo, DRM_ERR_OK);
-    unsigned char testKeyReleaseResponse[2] = {0x33, 0x22};
+    unsigned char testKeyReleaseResponse[2] = { 0x33, 0x22 };
     errNo = OH_MediaKeySession_ProcessOfflineReleaseResponse(mediaKeySession, onlineMediaKeyId, onlineMediaKeyIdLen,
         testKeyReleaseResponse, (int32_t)(sizeof(testKeyReleaseResponse)));
     EXPECT_EQ(errNo, DRM_ERR_OK);
@@ -3527,29 +3526,29 @@ HWTEST_F(DrmFrameworkUnitTest, Drm_unittest_ProcessOfflineReleaseResponseAbNorma
     errNo = OH_MediaKeySystem_Destroy(mediaKeySystem);
 }
 
-static void filltest(MediaKeySystem *mediaKeySystem, MediaKeySession *mediaKeySession)
+static void filltest(MediaKeySystem* mediaKeySystem, MediaKeySession* mediaKeySession)
 {
     Drm_ErrCode errNo = DRM_ERR_UNKNOWN;
     unsigned char onlineMediaKeyId[64] = { 0 }; // 64:OFFLINE_MEDIA_KEY_ID_LEN
-    int32_t onlineMediaKeyIdLen = 64; // 64:OFFLINE_MEDIA_KEY_ID_LEN
-    errNo = OH_MediaKeySession_ProcessMediaKeyResponse(mediaKeySession, (uint8_t *)TESTKEYSESSIONRESPONSE,
+    int32_t onlineMediaKeyIdLen = 64;           // 64:OFFLINE_MEDIA_KEY_ID_LEN
+    errNo = OH_MediaKeySession_ProcessMediaKeyResponse(mediaKeySession, (uint8_t*)TESTKEYSESSIONRESPONSE,
         (int32_t)(sizeof(TESTKEYSESSIONRESPONSE)), onlineMediaKeyId, &onlineMediaKeyIdLen);
     unsigned char releaseRequest[12288] = { 0 }; // 12288:request len
-    int32_t releaseRequestLen = 12288; // 12288:request len
-    errNo = OH_MediaKeySession_GenerateOfflineReleaseRequest(mediaKeySession, onlineMediaKeyId, onlineMediaKeyIdLen,
-        releaseRequest, &releaseRequestLen);
+    int32_t releaseRequestLen = 12288;           // 12288:request len
+    errNo = OH_MediaKeySession_GenerateOfflineReleaseRequest(
+        mediaKeySession, onlineMediaKeyId, onlineMediaKeyIdLen, releaseRequest, &releaseRequestLen);
     EXPECT_EQ(errNo, DRM_ERR_OK);
     errNo = OH_MediaKeySession_ProcessOfflineReleaseResponse(mediaKeySession, onlineMediaKeyId, onlineMediaKeyIdLen,
-        (uint8_t *)TESTKEYRELEASERESPONSE, (int32_t)(sizeof(TESTKEYRELEASERESPONSE)));
+        (uint8_t*)TESTKEYRELEASERESPONSE, (int32_t)(sizeof(TESTKEYRELEASERESPONSE)));
     EXPECT_EQ(errNo, DRM_ERR_OK);
-    errNo = OH_MediaKeySession_RestoreOfflineMediaKeys(mediaKeySession, (unsigned char *)"onlineMediaKeyId", 1);
+    errNo = OH_MediaKeySession_RestoreOfflineMediaKeys(mediaKeySession, (unsigned char*)"onlineMediaKeyId", 1);
     EXPECT_NE(errNo, DRM_ERR_OK);
 }
 HWTEST_F(DrmFrameworkUnitTest, Drm_unittest_ClearMediaKeysAbNormal_081, TestSize.Level0)
 {
     Drm_ErrCode errNo = DRM_ERR_UNKNOWN;
-    MediaKeySystem *mediaKeySystem = nullptr;
-    MediaKeySession *mediaKeySession = nullptr;
+    MediaKeySystem* mediaKeySystem = nullptr;
+    MediaKeySession* mediaKeySession = nullptr;
     DRM_ContentProtectionLevel contentProtectionLevel = CONTENT_PROTECTION_LEVEL_SW_CRYPTO;
     errNo = OH_MediaKeySystem_Create(GetUuid(), &mediaKeySystem);
     EXPECT_NE(mediaKeySystem, nullptr);
@@ -3575,19 +3574,19 @@ HWTEST_F(DrmFrameworkUnitTest, Drm_unittest_ClearMediaKeysAbNormal_081, TestSize
 
 HWTEST_F(DrmFrameworkUnitTest, Drm_unittest_CreateMediaKeySessionAbNormal_082, TestSize.Level0)
 {
-    MediaKeySystem *mediaKeySystem = nullptr;
+    MediaKeySystem* mediaKeySystem = nullptr;
     Drm_ErrCode errNo = OH_MediaKeySystem_Create(GetUuid(), &mediaKeySystem);
     EXPECT_NE(mediaKeySystem, nullptr);
     EXPECT_EQ(errNo, DRM_ERR_OK);
     if (mediaKeySystem) {
-        MediaKeySystemObject *systemObject = reinterpret_cast<MediaKeySystemObject *>(mediaKeySystem);
+        MediaKeySystemObject* systemObject = reinterpret_cast<MediaKeySystemObject*>(mediaKeySystem);
         IMediaKeySessionService::ContentProtectionLevel securityLevel =
             IMediaKeySessionService::CONTENT_PROTECTION_LEVEL_SW_CRYPTO;
         OHOS::sptr<MediaKeySessionImpl> keySessionImpl = nullptr;
         systemObject->systemImpl_->~MediaKeySystemImpl();
         systemObject->systemImpl_->CreateMediaKeySession(securityLevel, &keySessionImpl);
         keySessionImpl = nullptr;
-        MediaKeySystemCallback *allback = new MediaKeySystemCallback();
+        MediaKeySystemCallback* allback = new MediaKeySystemCallback();
         allback->~MediaKeySystemCallback();
         OHOS::sptr<MediaKeySystemFactoryImpl> fatory = MediaKeySystemFactoryImpl::GetInstance();
         fatory->Init();
@@ -3595,7 +3594,7 @@ HWTEST_F(DrmFrameworkUnitTest, Drm_unittest_CreateMediaKeySessionAbNormal_082, T
     errNo = OH_MediaKeySystem_Destroy(mediaKeySystem);
     mediaKeySystem = nullptr;
     EXPECT_NE(errNo, DRM_ERR_OK);
-    MediaKeySystem *mediaKeySystem2 = nullptr;
+    MediaKeySystem* mediaKeySystem2 = nullptr;
     errNo = OH_MediaKeySystem_Create(GetUuid(), &mediaKeySystem2);
     EXPECT_NE(mediaKeySystem2, nullptr);
     EXPECT_EQ(errNo, DRM_ERR_OK);
@@ -3607,8 +3606,8 @@ HWTEST_F(DrmFrameworkUnitTest, Drm_unittest_CreateMediaKeySessionAbNormal_082, T
 HWTEST_F(DrmFrameworkUnitTest, Drm_unittest_SessionImplAbNormal_083, TestSize.Level0)
 {
     Drm_ErrCode errNo = DRM_ERR_UNKNOWN;
-    MediaKeySystem *mediaKeySystem = nullptr;
-    MediaKeySession *mediaKeySession = nullptr;
+    MediaKeySystem* mediaKeySystem = nullptr;
+    MediaKeySession* mediaKeySession = nullptr;
     DRM_ContentProtectionLevel contentProtectionLevel = CONTENT_PROTECTION_LEVEL_SW_CRYPTO;
     errNo = OH_MediaKeySystem_Create(GetUuid(), &mediaKeySystem);
     EXPECT_NE(mediaKeySystem, nullptr);
@@ -3620,14 +3619,14 @@ HWTEST_F(DrmFrameworkUnitTest, Drm_unittest_SessionImplAbNormal_083, TestSize.Le
     errNo = OH_MediaKeySession_SetMediaKeySessionCallback(mediaKeySession, &sessionCallback);
     EXPECT_EQ(errNo, DRM_ERR_OK);
     unsigned char onlineMediaKeyId[128] = { 0 }; // 64:OFFLINE_MEDIA_KEY_ID_LEN
-    int32_t onlineMediaKeyIdLen = 128; // 64:OFFLINE_MEDIA_KEY_ID_LEN
+    int32_t onlineMediaKeyIdLen = 128;           // 64:OFFLINE_MEDIA_KEY_ID_LEN
     unsigned char testKeySessionResponse[12288] = OFFRESPONSE;
     int32_t testKeySessionResponseLen = 50;
     errNo = OH_MediaKeySession_ProcessMediaKeyResponse(mediaKeySession, testKeySessionResponse,
         (int32_t)testKeySessionResponseLen, onlineMediaKeyId, &onlineMediaKeyIdLen);
     if (mediaKeySession) {
-        MediaKeySessionObject *sessionObject = reinterpret_cast<MediaKeySessionObject *>(mediaKeySession);
-        MediaKeySessionServiceCallback *Object = new MediaKeySessionServiceCallback(sessionObject->sessionImpl_);
+        MediaKeySessionObject* sessionObject = reinterpret_cast<MediaKeySessionObject*>(mediaKeySession);
+        MediaKeySessionServiceCallback* Object = new MediaKeySessionServiceCallback(sessionObject->sessionImpl_);
         std::map<std::vector<uint8_t>, MediaKeySessionKeyStatus> statusTable = { { { 0x01 },
             MEDIA_KEY_SESSION_KEY_STATUS_USABLE } };
         bool hasNewGoodLicense = false;
@@ -3640,7 +3639,7 @@ HWTEST_F(DrmFrameworkUnitTest, Drm_unittest_SessionImplAbNormal_083, TestSize.Le
     EXPECT_EQ(errNo, DRM_ERR_OK);
 }
 
-static void killclearplay(MediaKeySystem *mediaKeySystem, MediaKeySession *mediaKeySession)
+static void killclearplay(MediaKeySystem* mediaKeySystem, MediaKeySession* mediaKeySession)
 {
     Drm_ErrCode errNo = DRM_ERR_UNKNOWN;
     std::vector<uint8_t> licenseIdVec = { 0x01 };
@@ -3648,7 +3647,7 @@ static void killclearplay(MediaKeySystem *mediaKeySystem, MediaKeySession *media
     IMediaKeySessionService::ContentProtectionLevel securityLevel;
     system(GetDrmPlugin());
     if (mediaKeySession) {
-        MediaKeySessionObject *sessionObject = reinterpret_cast<MediaKeySessionObject *>(mediaKeySession);
+        MediaKeySessionObject* sessionObject = reinterpret_cast<MediaKeySessionObject*>(mediaKeySession);
         uint32_t result = sessionObject->sessionImpl_->GenerateOfflineReleaseRequest(licenseIdVec, ReleaseRequest);
         EXPECT_NE(result, DRM_ERR_OK);
         result = sessionObject->sessionImpl_->ProcessOfflineReleaseResponse(licenseIdVec, ReleaseRequest);
@@ -3674,7 +3673,7 @@ static void killclearplay(MediaKeySystem *mediaKeySystem, MediaKeySession *media
     EXPECT_EQ(errNo, DRM_ERR_OK);
 }
 
-static void killclearplay2(MediaKeySystem *mediaKeySystem, MediaKeySession *mediaKeySession)
+static void killclearplay2(MediaKeySystem* mediaKeySystem, MediaKeySession* mediaKeySession)
 {
     Drm_ErrCode errNo = DRM_ERR_UNKNOWN;
     bool supported = true;
@@ -3690,14 +3689,14 @@ static void killclearplay2(MediaKeySystem *mediaKeySystem, MediaKeySession *medi
     int32_t valueLen = 32;
     errNo = OH_MediaKeySystem_GetConfigurationString(mediaKeySystem, "testConfigurationString", value, valueLen);
     EXPECT_NE(errNo, DRM_ERR_OK);
-    unsigned char testArray[5] = {1, 2, 3, 4, 5};
-    errNo = OH_MediaKeySystem_SetConfigurationByteArray(mediaKeySystem, "testConfigurationByteArray", testArray,
-        sizeof(testArray));
+    unsigned char testArray[5] = { 1, 2, 3, 4, 5 };
+    errNo = OH_MediaKeySystem_SetConfigurationByteArray(
+        mediaKeySystem, "testConfigurationByteArray", testArray, sizeof(testArray));
     EXPECT_NE(errNo, DRM_ERR_OK);
     unsigned char configByteArray[32];
     int32_t byteArrayLen = 32;
-    errNo = OH_MediaKeySystem_GetConfigurationByteArray(mediaKeySystem, "testConfigurationByteArray", configByteArray,
-        &byteArrayLen);
+    errNo = OH_MediaKeySystem_GetConfigurationByteArray(
+        mediaKeySystem, "testConfigurationByteArray", configByteArray, &byteArrayLen);
     EXPECT_NE(errNo, DRM_ERR_OK);
     DRM_Statistics statistics;
     errNo = OH_MediaKeySystem_GetStatistics(mediaKeySystem, &statistics);
@@ -3710,8 +3709,8 @@ static void killclearplay2(MediaKeySystem *mediaKeySystem, MediaKeySession *medi
 HWTEST_F(DrmFrameworkUnitTest, Drm_unittest_SetCallbackWithObject_084, TestSize.Level0)
 {
     Drm_ErrCode errNo = DRM_ERR_UNKNOWN;
-    MediaKeySystem *mediaKeySystem = nullptr;
-    MediaKeySession *mediaKeySession = nullptr;
+    MediaKeySystem* mediaKeySystem = nullptr;
+    MediaKeySession* mediaKeySession = nullptr;
     DRM_ContentProtectionLevel contentProtectionLevel = CONTENT_PROTECTION_LEVEL_SW_CRYPTO;
     errNo = OH_MediaKeySystem_Create(GetUuid(), &mediaKeySystem);
     EXPECT_NE(mediaKeySystem, nullptr);
@@ -3735,7 +3734,7 @@ HWTEST_F(DrmFrameworkUnitTest, Drm_unittest_SetCallbackWithObject_084, TestSize.
     errNo = OH_MediaKeySession_GenerateMediaKeyRequest(mediaKeySession, &info, &mediaKeyRequest);
     EXPECT_EQ(errNo, DRM_ERR_OK);
     unsigned char onlineMediaKeyId[64] = { 0 }; // 64:OFFLINE_MEDIA_KEY_ID_LEN
-    unsigned char testKeySessionResponse[2] = {0x07, 0x22};
+    unsigned char testKeySessionResponse[2] = { 0x07, 0x22 };
     int32_t onlineMediaKeyIdLen = 64; // 64:OFFLINE_MEDIA_KEY_ID_LEN
     errNo = OH_MediaKeySession_ProcessMediaKeyResponse(mediaKeySession, testKeySessionResponse,
         (int32_t)(sizeof(testKeySessionResponse)), onlineMediaKeyId, &onlineMediaKeyIdLen);
@@ -3750,18 +3749,17 @@ HWTEST_F(DrmFrameworkUnitTest, Drm_unittest_SetCallbackWithObject_084, TestSize.
 HWTEST_F(DrmFrameworkUnitTest, Drm_unittest_KillClearPlayHostAbNormal1, TestSize.Level0)
 {
     Drm_ErrCode errNo = DRM_ERR_UNKNOWN;
-    MediaKeySystem *mediaKeySystem = nullptr;
-    MediaKeySession *mediaKeySession = nullptr;
+    MediaKeySystem* mediaKeySystem = nullptr;
+    MediaKeySession* mediaKeySession = nullptr;
     DRM_ContentProtectionLevel contentProtectionLevel = CONTENT_PROTECTION_LEVEL_SW_CRYPTO;
     errNo = OH_MediaKeySystem_Create(GetUuid(), &mediaKeySystem);
     EXPECT_NE(mediaKeySystem, nullptr);
     EXPECT_EQ(errNo, DRM_ERR_OK);
     unsigned char request[12288] = { 0 }; // 12288:request len
-    int32_t requestLen = 12288; // 12288:request len
-    char defaultUrl[2048] = { 0 }; // 2048:url len
-    int32_t defaultUrlLen = 2048; // 2048:url len
-    errNo = OH_MediaKeySystem_GenerateKeySystemRequest(mediaKeySystem, request, &requestLen, defaultUrl,
-        defaultUrlLen);
+    int32_t requestLen = 12288;           // 12288:request len
+    char defaultUrl[2048] = { 0 };        // 2048:url len
+    int32_t defaultUrlLen = 2048;         // 2048:url len
+    errNo = OH_MediaKeySystem_GenerateKeySystemRequest(mediaKeySystem, request, &requestLen, defaultUrl, defaultUrlLen);
     unsigned char KeySystemResponse[12288] = OFFRESPONSE;
     int32_t KeySystemResponseLen = 12288;
     if (g_isWisePlay) {
@@ -3781,8 +3779,7 @@ HWTEST_F(DrmFrameworkUnitTest, Drm_unittest_KillClearPlayHostAbNormal1, TestSize
     sleep(5);
     killclearplay2(mediaKeySystem, mediaKeySession);
     requestLen = 12288; // 12288:request len
-    errNo = OH_MediaKeySystem_GenerateKeySystemRequest(mediaKeySystem, request, &requestLen, defaultUrl,
-        defaultUrlLen);
+    errNo = OH_MediaKeySystem_GenerateKeySystemRequest(mediaKeySystem, request, &requestLen, defaultUrl, defaultUrlLen);
     EXPECT_NE(errNo, DRM_ERR_OK);
     errNo = OH_MediaKeySystem_ProcessKeySystemResponse(mediaKeySystem, KeySystemResponse, KeySystemResponseLen);
     EXPECT_NE(errNo, DRM_ERR_OK);
@@ -3802,8 +3799,8 @@ HWTEST_F(DrmFrameworkUnitTest, Drm_unittest_KillClearPlayHostAbNormal1, TestSize
 HWTEST_F(DrmFrameworkUnitTest, Drm_unittest_Dump_01, TestSize.Level0)
 {
     Drm_ErrCode errNo = DRM_ERR_UNKNOWN;
-    MediaKeySystem *mediaKeySystem = nullptr;
-    MediaKeySession *mediaKeySession = nullptr;
+    MediaKeySystem* mediaKeySystem = nullptr;
+    MediaKeySession* mediaKeySession = nullptr;
     DRM_ContentProtectionLevel contentProtectionLevel = CONTENT_PROTECTION_LEVEL_SW_CRYPTO;
     errNo = OH_MediaKeySystem_Create(GetUuid(), &mediaKeySystem);
     EXPECT_NE(mediaKeySystem, nullptr);
@@ -3813,7 +3810,7 @@ HWTEST_F(DrmFrameworkUnitTest, Drm_unittest_Dump_01, TestSize.Level0)
     EXPECT_EQ(errNo, DRM_ERR_OK);
 
     if (mediaKeySession) {
-        MediaKeySessionObject *sessionObject = reinterpret_cast<MediaKeySessionObject *>(mediaKeySession);
+        MediaKeySessionObject* sessionObject = reinterpret_cast<MediaKeySessionObject*>(mediaKeySession);
         sptr<IMediaKeySessionService> SessionServiceProxy =
             sessionObject->sessionImpl_->GetMediaKeySessionServiceProxy();
         sptr<IMediaDecryptModuleService> decryptModule;
@@ -3839,15 +3836,15 @@ HWTEST_F(DrmFrameworkUnitTest, Drm_unittest_CreateMediaKeySystem_MAX_01, TestSiz
 {
     Drm_ErrCode errNo = DRM_ERR_UNKNOWN;
     const uint32_t maxNum = 64;
-    std::vector<MediaKeySystem *> systems(maxNum, nullptr);
-    const char *name = GetUuid();
+    std::vector<MediaKeySystem*> systems(maxNum, nullptr);
+    const char* name = GetUuid();
     for (uint i = 0; i < maxNum; i++) {
         errNo = OH_MediaKeySystem_Create(name, &systems[i]);
         EXPECT_EQ(errNo, DRM_ERR_OK);
         EXPECT_NE(systems[i], nullptr);
     }
 
-    MediaKeySystem *mediaKeySystem = nullptr;
+    MediaKeySystem* mediaKeySystem = nullptr;
     errNo = OH_MediaKeySystem_Create(name, &mediaKeySystem);
     EXPECT_EQ(errNo, DRM_ERR_MAX_SYSTEM_NUM_REACHED);
     EXPECT_EQ(mediaKeySystem, nullptr);
@@ -3863,9 +3860,9 @@ HWTEST_F(DrmFrameworkUnitTest, Drm_unittest_CreateMediaKeySession_MAX_01, TestSi
 {
     Drm_ErrCode errNo = DRM_ERR_UNKNOWN;
     const uint32_t maxNum = 64;
-    std::vector<MediaKeySession *> sessions(maxNum, nullptr);
+    std::vector<MediaKeySession*> sessions(maxNum, nullptr);
 
-    MediaKeySystem *mediaKeySystem = nullptr;
+    MediaKeySystem* mediaKeySystem = nullptr;
     errNo = OH_MediaKeySystem_Create(GetUuid(), &mediaKeySystem);
     EXPECT_NE(mediaKeySystem, nullptr);
     EXPECT_EQ(errNo, DRM_ERR_OK);
@@ -3877,7 +3874,7 @@ HWTEST_F(DrmFrameworkUnitTest, Drm_unittest_CreateMediaKeySession_MAX_01, TestSi
         EXPECT_NE(sessions[i], nullptr);
     }
 
-    MediaKeySession *mediaKeySession = nullptr;
+    MediaKeySession* mediaKeySession = nullptr;
     errNo = OH_MediaKeySystem_CreateMediaKeySession(mediaKeySystem, &contentProtectionLevel, &mediaKeySession);
     EXPECT_EQ(errNo, DRM_ERR_MAX_SESSION_NUM_REACHED);
     EXPECT_EQ(mediaKeySession, nullptr);
@@ -3892,5 +3889,5 @@ HWTEST_F(DrmFrameworkUnitTest, Drm_unittest_CreateMediaKeySession_MAX_01, TestSi
     EXPECT_EQ(errNo, DRM_ERR_OK);
 }
 
-} // DrmStandard
-} // OHOS
+} // namespace DrmStandard
+} // namespace OHOS

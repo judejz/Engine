@@ -22,12 +22,13 @@ using AfterBuildAction = std::function<int()>;
 using BeforeFinalize = std::function<void()>;
 class CloudLocker final {
 public:
-    static int BuildCloudLock(const AfterBuildAction &buildAction, const BeforeFinalize &finalize,
-        std::shared_ptr<CloudLocker> &locker);
+    static int BuildCloudLock(
+        const AfterBuildAction& buildAction, const BeforeFinalize& finalize, std::shared_ptr<CloudLocker>& locker);
     CloudLocker() = default;
     ~CloudLocker();
+
 private:
     BeforeFinalize finalize_;
 };
-}
+} // namespace DistributedDB
 #endif // CLOUD_LOCKER_H

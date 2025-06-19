@@ -28,22 +28,18 @@ public:
     static void TearDownTestCase();
 };
 
-void AcquireFenceTrackerTest::SetUpTestCase()
-{
-}
+void AcquireFenceTrackerTest::SetUpTestCase() {}
 
-void AcquireFenceTrackerTest::TearDownTestCase()
-{
-}
+void AcquireFenceTrackerTest::TearDownTestCase() {}
 
 /*
-* Function: TrackFence
-* Type: Function
-* Rank: Important(2)
-* EnvConditions: N/A
-* CaseDescription: 1. call TrackFence
-*                  2. check ret
-*/
+ * Function: TrackFence
+ * Type: Function
+ * Rank: Important(2)
+ * EnvConditions: N/A
+ * CaseDescription: 1. call TrackFence
+ *                  2. check ret
+ */
 HWTEST_F(AcquireFenceTrackerTest, TrackFence001, Function | MediumTest | Level2)
 {
     sptr<SyncTimeline> syncTimeline_ = new SyncTimeline();
@@ -54,13 +50,13 @@ HWTEST_F(AcquireFenceTrackerTest, TrackFence001, Function | MediumTest | Level2)
 }
 
 /*
-* Function: SetBlurSize
-* Type: Function
-* Rank: Important(2)
-* EnvConditions: N/A
-* CaseDescription: 1. call SetBlurSize
-*                  2. check ret
-*/
+ * Function: SetBlurSize
+ * Type: Function
+ * Rank: Important(2)
+ * EnvConditions: N/A
+ * CaseDescription: 1. call SetBlurSize
+ *                  2. check ret
+ */
 HWTEST_F(AcquireFenceTrackerTest, blurSize001, Function | MediumTest | Level2)
 {
     int32_t blurSize = 10;
@@ -68,16 +64,16 @@ HWTEST_F(AcquireFenceTrackerTest, blurSize001, Function | MediumTest | Level2)
 }
 
 /*
-* Function: SetContainerNodeNum
-* Type: Function
-* Rank: Important(2)
-* EnvConditions: N/A
-* CaseDescription: 1. call SetContainerNodeNum
-*                  2. check ret
-*/
+ * Function: SetContainerNodeNum
+ * Type: Function
+ * Rank: Important(2)
+ * EnvConditions: N/A
+ * CaseDescription: 1. call SetContainerNodeNum
+ *                  2. check ret
+ */
 HWTEST_F(AcquireFenceTrackerTest, SetContainerNodeNum001, Function | MediumTest | Level2)
 {
     int containerNodeNum = 1000;
     AcquireFenceTracker::SetContainerNodeNum(containerNodeNum);
 }
-}
+} // namespace OHOS

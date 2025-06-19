@@ -18,12 +18,12 @@
 
 namespace DistributedDB {
 namespace {
-void TagSingleAssetForDownload(AssetOpType flag, Asset &asset, Assets &res, int &errCode)
+void TagSingleAssetForDownload(AssetOpType flag, Asset& asset, Assets& res, int& errCode)
 {
     uint32_t newStatus = static_cast<uint32_t>(AssetStatus::DOWNLOADING);
     if (flag == AssetOpType::DELETE &&
         (AssetOperationUtils::EraseBitMask(asset.status) == AssetStatus::ABNORMAL ||
-         asset.status == (AssetStatus::DOWNLOADING | AssetStatus::DOWNLOAD_WITH_NULL))) {
+            asset.status == (AssetStatus::DOWNLOADING | AssetStatus::DOWNLOAD_WITH_NULL))) {
         asset.flag = static_cast<uint32_t>(AssetOpType::DELETE);
         res.push_back(asset);
         return;
@@ -46,12 +46,13 @@ void TagSingleAssetForDownload(AssetOpType flag, Asset &asset, Assets &res, int 
         return;
     }
     asset.timestamp = static_cast<int64_t>(timestamp / CloudDbConstant::TEN_THOUSAND);
-    asset.status = asset.flag == static_cast<uint32_t>(AssetOpType::NO_CHANGE) ?
-        static_cast<uint32_t>(AssetStatus::NORMAL) : asset.status;
+    asset.status = asset.flag == static_cast<uint32_t>(AssetOpType::NO_CHANGE)
+                       ? static_cast<uint32_t>(AssetStatus::NORMAL)
+                       : asset.status;
     res.push_back(asset);
 }
 
-void TagSingleAssetForUpload(AssetOpType flag, Asset &asset, Assets &res, int &errCode)
+void TagSingleAssetForUpload(AssetOpType flag, Asset& asset, Assets& res, int& errCode)
 {
     uint32_t lowBitStatus = AssetOperationUtils::EraseBitMask(asset.status);
     if (lowBitStatus == static_cast<uint32_t>(AssetStatus::DELETE)) {
@@ -83,8 +84,7 @@ void TagSingleAssetForUpload(AssetOpType flag, Asset &asset, Assets &res, int &e
     res.push_back(asset);
 }
 
-void TagAssetWithNormalStatus(const bool isNormalStatus, AssetOpType flag,
-    Asset &asset, Assets &res, int &errCode)
+void TagAssetWithNormalStatus(const bool isNormalStatus, AssetOpType flag, Asset& asset, Assets& res, int& errCode)
 {
     if (isNormalStatus) {
         TagSingleAssetForUpload(flag, asset, res, errCode);
@@ -93,10 +93,9 @@ void TagAssetWithNormalStatus(const bool isNormalStatus, AssetOpType flag,
     TagSingleAssetForDownload(flag, asset, res, errCode);
 }
 
-void TagAssetsWithNormalStatus(const bool isNormalStatus, AssetOpType flag,
-    Assets &assets, Assets &res, int &errCode)
+void TagAssetsWithNormalStatus(const bool isNormalStatus, AssetOpType flag, Assets& assets, Assets& res, int& errCode)
 {
-    for (Asset &asset : assets) {
+    for (Asset& asset : assets) {
         TagAssetWithNormalStatus(isNormalStatus, flag, asset, res, errCode);
         if (errCode != E_OK) {
             break;
@@ -105,7 +104,7 @@ void TagAssetsWithNormalStatus(const bool isNormalStatus, AssetOpType flag,
 }
 
 template<typename T>
-bool IsDataContainField(const std::string &assetFieldName, const VBucket &data)
+bool IsDataContainField(const std::string& assetFieldName, const VBucket& data)
 {
     Type type;
     bool isExisted = CloudStorageUtils::GetTypeCaseInsensitive(assetFieldName, data, type);
@@ -124,18 +123,20 @@ bool IsDataContainField(const std::string &assetFieldName, const VBucket &data)
     return true;
 }
 
-void TagAssetWithSameHash(const bool isNormalStatus, Asset &beCoveredAsset, Asset &coveredAsset, Assets &res,
-    int &errCode)
+void TagAssetWithSameHash(
+    const bool isNormalStatus, Asset& beCoveredAsset, Asset& coveredAsset, Assets& res, int& errCode)
 {
-    TagAssetWithNormalStatus(isNormalStatus, (
-        AssetOperationUtils::EraseBitMask(beCoveredAsset.status) == AssetStatus::DELETE ||
-        AssetOperationUtils::EraseBitMask(beCoveredAsset.status) == AssetStatus::ABNORMAL ||
-        beCoveredAsset.status == (AssetStatus::DOWNLOADING | DOWNLOAD_WITH_NULL)) ?
-        AssetOpType::INSERT : AssetOpType::NO_CHANGE, coveredAsset, res, errCode);
+    TagAssetWithNormalStatus(isNormalStatus,
+        (AssetOperationUtils::EraseBitMask(beCoveredAsset.status) == AssetStatus::DELETE ||
+            AssetOperationUtils::EraseBitMask(beCoveredAsset.status) == AssetStatus::ABNORMAL ||
+            beCoveredAsset.status == (AssetStatus::DOWNLOADING | DOWNLOAD_WITH_NULL))
+            ? AssetOpType::INSERT
+            : AssetOpType::NO_CHANGE,
+        coveredAsset, res, errCode);
 }
 
-std::pair<bool, Assets> TagForNotContainsAsset(const std::string &assetFieldName, VBucket &coveredData,
-    VBucket &beCoveredData, bool setNormalStatus, int &errCode)
+std::pair<bool, Assets> TagForNotContainsAsset(
+    const std::string& assetFieldName, VBucket& coveredData, VBucket& beCoveredData, bool setNormalStatus, int& errCode)
 {
     std::pair<bool, Assets> res = { true, {} };
     bool beCoveredHasAssets = IsDataContainField<Assets>(assetFieldName, beCoveredData);
@@ -160,26 +161,26 @@ std::pair<bool, Assets> TagForNotContainsAsset(const std::string &assetFieldName
 
 // AssetOpType and AssetStatus will be tagged, assets to be changed will be returned
 // use VBucket rather than Type because we need to check whether it is empty
-Assets TagAssets(const std::string &assetFieldName, VBucket &coveredData, VBucket &beCoveredData,
-    bool setNormalStatus, int &errCode)
+Assets TagAssets(
+    const std::string& assetFieldName, VBucket& coveredData, VBucket& beCoveredData, bool setNormalStatus, int& errCode)
 {
-    auto [isReturn, resAsset] = TagForNotContainsAsset(assetFieldName, coveredData, beCoveredData,
-        setNormalStatus, errCode);
+    auto [isReturn, resAsset] =
+        TagForNotContainsAsset(assetFieldName, coveredData, beCoveredData, setNormalStatus, errCode);
     if (isReturn) {
         return resAsset;
     }
     Assets res = {};
-    Assets &covered = std::get<Assets>(GetAssetsCaseInsensitive(assetFieldName, coveredData));
-    Assets &beCovered = std::get<Assets>(GetAssetsCaseInsensitive(assetFieldName, beCoveredData));
+    Assets& covered = std::get<Assets>(GetAssetsCaseInsensitive(assetFieldName, coveredData));
+    Assets& beCovered = std::get<Assets>(GetAssetsCaseInsensitive(assetFieldName, beCoveredData));
     std::map<std::string, size_t> coveredAssetsIndexMap = CloudStorageUtils::GenAssetsIndexMap(covered);
-    for (Asset &beCoveredAsset : beCovered) {
+    for (Asset& beCoveredAsset : beCovered) {
         auto it = coveredAssetsIndexMap.find(beCoveredAsset.name);
         if (it == coveredAssetsIndexMap.end()) {
             TagAssetWithNormalStatus(setNormalStatus, AssetOpType::DELETE, beCoveredAsset, res, errCode);
             covered.push_back(beCoveredAsset);
             continue;
         }
-        Asset &coveredAsset = covered[it->second];
+        Asset& coveredAsset = covered[it->second];
         if (setNormalStatus) {
             // fill asset id for upload data
             coveredAsset.assetId = beCoveredAsset.assetId;
@@ -196,9 +197,9 @@ Assets TagAssets(const std::string &assetFieldName, VBucket &coveredData, VBucke
             return {};
         }
     }
-    for (const auto &noHandledAssetKvPair : coveredAssetsIndexMap) {
-        TagAssetWithNormalStatus(setNormalStatus, AssetOpType::INSERT,
-            covered[noHandledAssetKvPair.second], res, errCode);
+    for (const auto& noHandledAssetKvPair : coveredAssetsIndexMap) {
+        TagAssetWithNormalStatus(
+            setNormalStatus, AssetOpType::INSERT, covered[noHandledAssetKvPair.second], res, errCode);
         if (errCode != E_OK) {
             LOGE("Tag assets INSERT fail!");
             return {};
@@ -208,12 +209,12 @@ Assets TagAssets(const std::string &assetFieldName, VBucket &coveredData, VBucke
 }
 
 // AssetOpType and AssetStatus will be tagged, assets to be changed will be returned
-Assets TagAsset(const std::string &assetFieldName, VBucket &coveredData, VBucket &beCoveredData,
-    bool setNormalStatus, int &errCode)
+Assets TagAsset(
+    const std::string& assetFieldName, VBucket& coveredData, VBucket& beCoveredData, bool setNormalStatus, int& errCode)
 {
     Assets res = {};
     bool beCoveredHasAsset = IsDataContainField<Asset>(assetFieldName, beCoveredData) ||
-        IsDataContainField<Assets>(assetFieldName, beCoveredData);
+                             IsDataContainField<Assets>(assetFieldName, beCoveredData);
     bool coveredHasAsset = IsDataContainField<Asset>(assetFieldName, coveredData);
     if (!beCoveredHasAsset) {
         if (!coveredHasAsset) {
@@ -234,7 +235,7 @@ Assets TagAsset(const std::string &assetFieldName, VBucket &coveredData, VBucket
         }
         return res;
     }
-    Asset &covered = std::get<Asset>(GetAssetsCaseInsensitive(assetFieldName, coveredData));
+    Asset& covered = std::get<Asset>(GetAssetsCaseInsensitive(assetFieldName, coveredData));
     Asset beCovered;
     if (GetAssetsCaseInsensitive(assetFieldName, beCoveredData).index() == TYPE_INDEX<Asset>) {
         // This indicates that asset in cloudData is stored as Asset
@@ -264,7 +265,7 @@ Assets TagAsset(const std::string &assetFieldName, VBucket &coveredData, VBucket
     return res;
 }
 
-void MarkAssetForUpload(Asset &asset, bool isInsert)
+void MarkAssetForUpload(Asset& asset, bool isInsert)
 {
     uint32_t newStatus = static_cast<uint32_t>(AssetStatus::NORMAL);
     uint32_t lowBitStatus = AssetOperationUtils::EraseBitMask(asset.status);
@@ -291,29 +292,29 @@ void MarkAssetForUpload(Asset &asset, bool isInsert)
     asset.timestamp = static_cast<int64_t>(timestamp / CloudDbConstant::TEN_THOUSAND);
 }
 
-void TagAssetsForUpload(const std::string &filedName, VBucket &coveredData, bool isInsert)
+void TagAssetsForUpload(const std::string& filedName, VBucket& coveredData, bool isInsert)
 {
     if (!IsDataContainField<Assets>(filedName, coveredData)) {
         return;
     }
-    Assets &covered = std::get<Assets>(GetAssetsCaseInsensitive(filedName, coveredData));
-    for (auto &asset: covered) {
+    Assets& covered = std::get<Assets>(GetAssetsCaseInsensitive(filedName, coveredData));
+    for (auto& asset : covered) {
         MarkAssetForUpload(asset, isInsert);
     }
 }
 
-void TagAssetForUpload(const std::string &filedName, VBucket &coveredData, bool isInsert)
+void TagAssetForUpload(const std::string& filedName, VBucket& coveredData, bool isInsert)
 {
     if (!IsDataContainField<Asset>(filedName, coveredData)) {
         return;
     }
-    Asset &asset = std::get<Asset>(GetAssetsCaseInsensitive(filedName, coveredData));
+    Asset& asset = std::get<Asset>(GetAssetsCaseInsensitive(filedName, coveredData));
     MarkAssetForUpload(asset, isInsert);
 }
 } // namespace
 
 Assets TagAssetsInSingleCol(
-    VBucket &coveredData, VBucket &beCoveredData, const Field &assetField, bool setNormalStatus, int &errCode)
+    VBucket& coveredData, VBucket& beCoveredData, const Field& assetField, bool setNormalStatus, int& errCode)
 {
     // Define a list to store the tagged result
     Assets assets = {};
@@ -333,9 +334,9 @@ Assets TagAssetsInSingleCol(
     return assets;
 }
 
-Type &GetAssetsCaseInsensitive(const std::string &assetFieldName, VBucket &vBucket)
+Type& GetAssetsCaseInsensitive(const std::string& assetFieldName, VBucket& vBucket)
 {
-    for (auto &item : vBucket) {
+    for (auto& item : vBucket) {
         if (DBCommon::CaseInsensitiveCompare(item.first, assetFieldName)) {
             return item.second;
         }
@@ -343,7 +344,7 @@ Type &GetAssetsCaseInsensitive(const std::string &assetFieldName, VBucket &vBuck
     return vBucket[assetFieldName];
 }
 
-void TagAssetsInSingleCol(const Field &assetField, VBucket &coveredData, bool isInsert)
+void TagAssetsInSingleCol(const Field& assetField, VBucket& coveredData, bool isInsert)
 {
     switch (assetField.type) {
         case TYPE_INDEX<Assets>: {

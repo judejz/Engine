@@ -129,7 +129,7 @@ HWTEST_F(ImageSourceHeifTest, TC030, TestSize.Level3)
     size_t bufferSize = 0;
     bool ret = ImageUtils::GetFileSize(IMAGE_INPUT_HEIF_PATH, bufferSize);
     ASSERT_EQ(ret, true);
-    uint8_t *buffer = static_cast<uint8_t *>(malloc(bufferSize));
+    uint8_t* buffer = static_cast<uint8_t*>(malloc(bufferSize));
     ASSERT_NE(buffer, nullptr);
     ret = OHOS::ImageSourceUtil::ReadFileToBuffer(IMAGE_INPUT_HEIF_PATH, buffer, bufferSize);
     ASSERT_EQ(ret, true);
@@ -309,15 +309,15 @@ HWTEST_F(ImageSourceHeifTest, TC038, TestSize.Level3)
  */
 HWTEST_F(ImageSourceHeifTest, TC055, TestSize.Level3)
 {
-GTEST_LOG_(INFO) << "ImageSourceHeifTest: TC055 start";
-/**
+    GTEST_LOG_(INFO) << "ImageSourceHeifTest: TC055 start";
+    /**
      * @tc.steps: step1. create image source by buffer source stream and default format hit
      * @tc.expected: step1. create image source success.
      */
     size_t bufferSize = 0;
     bool ret = ImageUtils::GetFileSize(IMAGE_INPUT_HEIF_PATH, bufferSize);
     ASSERT_EQ(ret, true);
-    uint8_t *buffer = static_cast<uint8_t *>(malloc(bufferSize));
+    uint8_t* buffer = static_cast<uint8_t*>(malloc(bufferSize));
     ASSERT_NE(buffer, nullptr);
     ret = OHOS::ImageSourceUtil::ReadFileToBuffer(IMAGE_INPUT_HEIF_PATH, buffer, bufferSize);
     ASSERT_EQ(ret, true);
@@ -365,7 +365,7 @@ GTEST_LOG_(INFO) << "ImageSourceHeifTest: TC055 start";
 HWTEST_F(ImageSourceHeifTest, TC056, TestSize.Level3)
 {
     GTEST_LOG_(INFO) << "ImageSourceHeifTest: TC056 start";
-/**
+    /**
      * @tc.steps: step1. create image source by correct heif file path and heif format hit.
      * @tc.expected: step1. create image source success.
      */
@@ -416,7 +416,7 @@ HWTEST_F(ImageSourceHeifTest, TC056, TestSize.Level3)
 HWTEST_F(ImageSourceHeifTest, TC057, TestSize.Level3)
 {
     GTEST_LOG_(INFO) << "ImageSourceHeifTest: TC057 start";
-   /**
+    /**
      * @tc.steps: step1. create image source by istream source stream and default format hit
      * @tc.expected: step1. create image source success.
      */
@@ -628,7 +628,7 @@ HWTEST_F(ImageSourceHeifTest, HeifImageDecode005, TestSize.Level3)
     size_t bufferSize = 0;
     bool ret = ImageUtils::GetFileSize(IMAGE_INPUT_HEIF_PATH, bufferSize);
     ASSERT_EQ(ret, true);
-    uint8_t *buffer = static_cast<uint8_t *>(malloc(bufferSize));
+    uint8_t* buffer = static_cast<uint8_t*>(malloc(bufferSize));
     ASSERT_NE(buffer, nullptr);
     ret = OHOS::ImageSourceUtil::ReadFileToBuffer(IMAGE_INPUT_HEIF_PATH, buffer, bufferSize);
     ASSERT_EQ(ret, true);
@@ -759,8 +759,7 @@ HWTEST_F(ImageSourceHeifTest, HeifImageDecode011, TestSize.Level3)
     uint32_t status = 0;
     SourceOptions opts;
     opts.formatHint = "image/heif";
-    std::unique_ptr<ImageSource> imageSource =
-        ImageSource::CreateImageSource(IMAGE_INPUT_HW_HEIF_PATH, opts, status);
+    std::unique_ptr<ImageSource> imageSource = ImageSource::CreateImageSource(IMAGE_INPUT_HW_HEIF_PATH, opts, status);
     ASSERT_EQ(status, SUCCESS);
     ASSERT_NE(imageSource.get(), nullptr);
 
@@ -786,7 +785,7 @@ HWTEST_F(ImageSourceHeifTest, HeifImageDecode011, TestSize.Level3)
      * @tc.steps: step4. decode the pixel map from buffer.
      * @tc.expected: step4. decode success and pack pixel map success and the heif compress file size not equals to 0.
      */
-    PixelMap *pixelMap2 = PixelMap::DecodeTlv(buff);
+    PixelMap* pixelMap2 = PixelMap::DecodeTlv(buff);
     std::unique_ptr<PixelMap> p(pixelMap2);
     int64_t packSize = OHOS::ImageSourceUtil::PackImage(IMAGE_OUTPUT_HW_HEIF_FILE_PATH, std::move(p));
     ASSERT_NE(packSize, 0);
@@ -954,8 +953,8 @@ HWTEST_F(ImageSourceHeifTest, GetEncodedFormat002, TestSize.Level3)
     SourceOptions opts;
     std::string IMAGE_ENCODEDFORMAT = "image/heif";
     opts.formatHint = "image/heif";
-    std::unique_ptr<ImageSource> imageSource = ImageSource::CreateImageSource(IMAGE_INPUT_HW_HEIF_PATH,
-        opts, errorCode);
+    std::unique_ptr<ImageSource> imageSource =
+        ImageSource::CreateImageSource(IMAGE_INPUT_HW_HEIF_PATH, opts, errorCode);
     ASSERT_EQ(errorCode, SUCCESS);
     ASSERT_NE(imageSource.get(), nullptr);
     /**
@@ -1000,8 +999,8 @@ HWTEST_F(ImageSourceHeifTest, GetEncodedFormat003, TestSize.Level3)
     uint32_t errorCode = 0;
     SourceOptions opts;
     std::string IMAGE_ENCODEDFORMAT = "image/heif";
-    std::unique_ptr<ImageSource> imageSource = ImageSource::CreateImageSource(IMAGE_INPUT_EXIF_HEIF_PATH,
-        opts, errorCode);
+    std::unique_ptr<ImageSource> imageSource =
+        ImageSource::CreateImageSource(IMAGE_INPUT_EXIF_HEIF_PATH, opts, errorCode);
     ASSERT_EQ(errorCode, SUCCESS);
     ASSERT_NE(imageSource.get(), nullptr);
     /**

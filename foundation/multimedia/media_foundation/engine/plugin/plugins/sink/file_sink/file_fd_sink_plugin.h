@@ -28,19 +28,20 @@ public:
     ~FileFdSinkPlugin() override;
     // file fd sink
     Status SetSink(const MediaSink& sink) override;
-    Seekable GetSeekable()  override;
-    Status SeekTo(uint64_t offset)  override;
+    Seekable GetSeekable() override;
+    Status SeekTo(uint64_t offset) override;
     Status Write(const std::shared_ptr<Buffer>& buffer) override;
     Status Flush() override;
     Status Reset() override;
     Status Stop() override;
+
 private:
     void CloseFd();
-    int32_t fd_ {-1};
+    int32_t fd_ { -1 };
     Seekable seekable_;
 };
-}
-}
-}
-}
+} // namespace FileSink
+} // namespace Plugin
+} // namespace Media
+} // namespace OHOS
 #endif // HISTREAMER_FILE_FD_SINK_PLUGIN_H

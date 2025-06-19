@@ -31,11 +31,9 @@ using namespace OHOS::Ace::Framework;
 namespace {
 const std::vector<BorderStyle> BORDER_STYLES = { BorderStyle::SOLID, BorderStyle::DASHED, BorderStyle::DOTTED };
 const std::vector<FontStyle> FONT_STYLES = { FontStyle::NORMAL, FontStyle::ITALIC };
-const std::vector<TextInputAction> TEXT_INPUT_ACTIONS = {
-    TextInputAction::UNSPECIFIED, TextInputAction::NONE, TextInputAction::GO,  TextInputAction::SEARCH,
-    TextInputAction::SEND, TextInputAction::NEXT, TextInputAction::DONE, TextInputAction::PREVIOUS,
-    TextInputAction::NEW_LINE
-};
+const std::vector<TextInputAction> TEXT_INPUT_ACTIONS = { TextInputAction::UNSPECIFIED, TextInputAction::NONE,
+    TextInputAction::GO, TextInputAction::SEARCH, TextInputAction::SEND, TextInputAction::NEXT, TextInputAction::DONE,
+    TextInputAction::PREVIOUS, TextInputAction::NEW_LINE };
 const std::vector<TextInputType> TEXT_INPUT_TYPES = { TextInputType::TEXT, TextInputType::NUMBER,
     TextInputType::EMAIL_ADDRESS, TextInputType::VISIBLE_PASSWORD };
 const std::vector<TextAlign> TEXT_ALIGNS = { TextAlign::START, TextAlign::CENTER, TextAlign::END };
@@ -263,8 +261,7 @@ void FfiOHOSAceFrameworkTextFieldSetInputFilter(const char* value, void (*callba
 void FfiOHOSAceFrameworkTextFieldOnSubmit(void (*callback)(int32_t value))
 {
     WeakPtr<NG::FrameNode> targetNode = AceType::WeakClaim(NG::ViewStackProcessor::GetInstance()->GetMainFrameNode());
-    auto task = [func = CJLambda::Create(callback), node = targetNode](int32_t key,
-                       NG::TextFieldCommonEvent& event) {
+    auto task = [func = CJLambda::Create(callback), node = targetNode](int32_t key, NG::TextFieldCommonEvent& event) {
         PipelineContext::SetCallBackNode(node);
         func(key);
     };
@@ -274,9 +271,7 @@ void FfiOHOSAceFrameworkTextFieldOnSubmit(void (*callback)(int32_t value))
 void FfiOHOSAceFrameworkTextFieldOnChange(void (*callback)(const char* value))
 {
     auto onChange = [func = FormatCharFunction(callback)](
-        const std::string& val, PreviewText& previewText) {
-        func(val);
-    };
+                        const std::string& val, PreviewText& previewText) { func(val); };
     TextFieldModel::GetInstance()->SetOnChange(onChange);
 }
 
@@ -293,9 +288,7 @@ void FfiOHOSAceFrameworkTextFieldOnCut(void (*callback)(const char* value))
 void FfiOHOSAceFrameworkTextFieldOnPaste(void (*callback)(const char* value))
 {
     auto onPaste = [func = FormatCharFunction(callback)](
-        const std::string& val, NG::TextCommonEvent& info) {
-        func(val);
-    };
+                       const std::string& val, NG::TextCommonEvent& info) { func(val); };
     TextFieldModel::GetInstance()->SetOnPasteWithEvent(std::move(onPaste));
 }
 

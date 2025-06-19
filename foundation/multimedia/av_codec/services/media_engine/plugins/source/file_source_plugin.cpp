@@ -39,7 +39,7 @@ size_t GetFileSize(const std::string& fileName)
     }
     return fileSize;
 }
-}
+} // namespace
 std::shared_ptr<SourcePlugin> FileSourcePluginCreator(const std::string& name)
 {
     return std::make_shared<FileSourcePlugin>(name);
@@ -52,7 +52,7 @@ Status FileSourceRegister(const std::shared_ptr<Register>& reg)
     definition.description = "File source";
     definition.rank = 100; // 100: max rank
     Capability capability;
-    capability.AppendFixedKey<std::vector<ProtocolType>>(Tag::MEDIA_PROTOCOL_TYPE, {ProtocolType::FILE});
+    capability.AppendFixedKey<std::vector<ProtocolType>>(Tag::MEDIA_PROTOCOL_TYPE, { ProtocolType::FILE });
     definition.AddInCaps(capability);
     auto func = [](const std::string& name) -> std::shared_ptr<SourcePlugin> {
         return std::make_shared<FileSourcePlugin>(name);
@@ -121,13 +121,13 @@ Status FileSourcePlugin::Reset()
     return Status::OK;
 }
 
-Status FileSourcePlugin::GetParameter(std::shared_ptr<Meta> &meta)
+Status FileSourcePlugin::GetParameter(std::shared_ptr<Meta>& meta)
 {
     MEDIA_LOG_D("IN");
     return Status::ERROR_UNIMPLEMENTED;
 }
 
-Status FileSourcePlugin::SetParameter(const std::shared_ptr<Meta> &meta)
+Status FileSourcePlugin::SetParameter(const std::shared_ptr<Meta>& meta)
 {
     MEDIA_LOG_D("IN");
     return Status::ERROR_UNIMPLEMENTED;
@@ -322,6 +322,6 @@ void FileSourcePlugin::CloseFile()
     }
 }
 } // namespace FileSource
-} // namespace Plugin
+} // namespace Plugins
 } // namespace Media
 } // namespace OHOS

@@ -30,15 +30,11 @@ using namespace RecorderTestParam;
 
 namespace OHOS {
 namespace Media {
-RecorderSetAudioSourceFuzzer::RecorderSetAudioSourceFuzzer()
-{
-}
+RecorderSetAudioSourceFuzzer::RecorderSetAudioSourceFuzzer() {}
 
-RecorderSetAudioSourceFuzzer::~RecorderSetAudioSourceFuzzer()
-{
-}
+RecorderSetAudioSourceFuzzer::~RecorderSetAudioSourceFuzzer() {}
 
-bool RecorderSetAudioSourceFuzzer::FuzzRecorderSetAudioSource(uint8_t *data, size_t size)
+bool RecorderSetAudioSourceFuzzer::FuzzRecorderSetAudioSource(uint8_t* data, size_t size)
 {
     constexpr int32_t audioSourceTypesList = 3;
     constexpr uint32_t recorderTime = 5;
@@ -53,10 +49,10 @@ bool RecorderSetAudioSourceFuzzer::FuzzRecorderSetAudioSource(uint8_t *data, siz
         AUDIO_MIC,
     };
 
-    int32_t sourcesubscript = *reinterpret_cast<int32_t *>(data) % (audioSourceTypesList);
+    int32_t sourcesubscript = *reinterpret_cast<int32_t*>(data) % (audioSourceTypesList);
 
     g_videoRecorderConfig.aSource = AudioSourceType[sourcesubscript];
-    
+
     if (g_videoRecorderConfig.outputFd > 0) {
         TestRecorder::SetAudioSource(g_videoRecorderConfig);
         TestRecorder::SetOutputFormat(g_videoRecorderConfig);
@@ -73,9 +69,9 @@ bool RecorderSetAudioSourceFuzzer::FuzzRecorderSetAudioSource(uint8_t *data, siz
     close(g_videoRecorderConfig.outputFd);
     return true;
 }
-}
+} // namespace Media
 
-bool FuzzTestRecorderSetAudioSource(uint8_t *data, size_t size)
+bool FuzzTestRecorderSetAudioSource(uint8_t* data, size_t size)
 {
     if (data == nullptr) {
         return true;
@@ -87,13 +83,12 @@ bool FuzzTestRecorderSetAudioSource(uint8_t *data, size_t size)
     RecorderSetAudioSourceFuzzer testRecorder;
     return testRecorder.FuzzRecorderSetAudioSource(data, size);
 }
-}
+} // namespace OHOS
 
 /* Fuzzer entry point */
-extern "C" int LLVMFuzzerTestOneInput(uint8_t *data, size_t size)
+extern "C" int LLVMFuzzerTestOneInput(uint8_t* data, size_t size)
 {
     /* Run your code on data */
     OHOS::FuzzTestRecorderSetAudioSource(data, size);
     return 0;
 }
-

@@ -32,16 +32,16 @@ public:
     DISABLE_COPY_ASSIGN_MOVE(MultiVerCommit);
 
     Version GetCommitVersion() const override;
-    void SetCommitVersion(const Version &versionInfo) override;
+    void SetCommitVersion(const Version& versionInfo) override;
 
     CommitID GetCommitId() const override;
-    void SetCommitId(const CommitID &id) override;
+    void SetCommitId(const CommitID& id) override;
 
     CommitID GetLeftParentId() const override;
-    void SetLeftParentId(const CommitID &id) override;
+    void SetLeftParentId(const CommitID& id) override;
 
     CommitID GetRightParentId() const override;
-    void SetRightParentId(const CommitID &id) override;
+    void SetRightParentId(const CommitID& id) override;
 
     Timestamp GetTimestamp() const override;
     void SetTimestamp(Timestamp timestamp) override;
@@ -50,7 +50,7 @@ public:
     void SetLocalFlag(bool localFlag) override;
 
     DeviceID GetDeviceInfo() const override;
-    void SetDeviceInfo(const DeviceID &deviceInfo) override;
+    void SetDeviceInfo(const DeviceID& deviceInfo) override;
 
     bool CheckCommit() const;
 
@@ -66,7 +66,7 @@ private:
     bool localFlag_;
     DeviceID deviceInfo_;
 };
-}
+} // namespace DistributedDB
 
 #endif
 #endif

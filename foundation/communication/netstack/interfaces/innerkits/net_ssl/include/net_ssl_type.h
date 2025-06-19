@@ -34,7 +34,7 @@ struct CertBlob {
     /** certificate size */
     uint32_t size;
     /** certificate data */
-    uint8_t *data;
+    uint8_t* data;
 };
 } // namespace Ssl
 } // namespace NetStack

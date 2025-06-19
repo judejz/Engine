@@ -82,7 +82,7 @@ constexpr int FAILED_GET_SEC_CLASSIFICATION = 0x55;
 constexpr uint8_t QUERY_SYNC_MODE_BASE = SyncModeType::QUERY_PUSH;
 constexpr int AUTO_RETRY_TIMES = 3;
 constexpr int MANUAL_RETRY_TIMES = 1;
-constexpr int TIME_SYNC_WAIT_TIME = 5000; // 5s
+constexpr int TIME_SYNC_WAIT_TIME = 5000;      // 5s
 constexpr uint64_t MAX_PACKETID = 10000000000; // max packetId
 constexpr int NOTIFY_MIN_MTU_SIZE = 30 * 1024; // 30k
 
@@ -94,11 +94,11 @@ constexpr size_t MAX_DEVICES_NUM = 32;
 // if ack reserve size is 1, reserve is {localWaterMark}
 // if ack reserve size is above 2, reserve is {localWaterMark, packetId, deletedWaterMark...}
 constexpr uint32_t REQUEST_PACKET_RESERVED_INDEX_PACKETID = 0;
-constexpr uint32_t ACK_PACKET_RESERVED_INDEX_PACKETID = 1; // index 1 for packetId
-constexpr uint32_t ACK_PACKET_RESERVED_INDEX_LOCAL_WATER_MARK = 0; // index 0 for localWaterMark
+constexpr uint32_t ACK_PACKET_RESERVED_INDEX_PACKETID = 1;          // index 1 for packetId
+constexpr uint32_t ACK_PACKET_RESERVED_INDEX_LOCAL_WATER_MARK = 0;  // index 0 for localWaterMark
 constexpr uint32_t ACK_PACKET_RESERVED_INDEX_DELETE_WATER_MARK = 2; // index 2 for deleteDataWaterMark
 constexpr uint64_t MAX_TIMESTAMP = INT64_MAX;
 constexpr uint8_t REMOVE_DEVICE_DATA_MARK = 1;
 constexpr uint8_t SUPPORT_MARK = 1; // used for set is support one ability
-}
+} // namespace DistributedDB
 #endif

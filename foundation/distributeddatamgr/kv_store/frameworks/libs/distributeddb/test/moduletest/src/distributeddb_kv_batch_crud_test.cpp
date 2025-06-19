@@ -40,20 +40,20 @@ public:
     static void TearDownTestCase(void);
     void SetUp();
     void TearDown();
+
 private:
 };
 
 const bool IS_LOCAL = false;
-KvStoreDelegate *g_kvStoreBatchDelegate = nullptr; // the delegate used in this suit.
-KvStoreDelegateManager *g_batchManager = nullptr;
+KvStoreDelegate* g_kvStoreBatchDelegate = nullptr; // the delegate used in this suit.
+KvStoreDelegateManager* g_batchManager = nullptr;
 void DistributeddbKvBatchCrudTest::SetUpTestCase(void)
 {
     MST_LOG("SetUpTestCase before all cases local[%d].", IS_LOCAL);
     RemoveDir(DIRECTOR);
     KvOption option = g_kvOption;
     option.localOnly = IS_LOCAL;
-    g_kvStoreBatchDelegate = DistributedTestTools::GetDelegateSuccess(g_batchManager,
-        g_kvdbParameter1, option);
+    g_kvStoreBatchDelegate = DistributedTestTools::GetDelegateSuccess(g_batchManager, g_kvdbParameter1, option);
     ASSERT_TRUE(g_batchManager != nullptr && g_kvStoreBatchDelegate != nullptr);
 }
 
@@ -72,21 +72,19 @@ void DistributeddbKvBatchCrudTest::TearDownTestCase(void)
 void DistributeddbKvBatchCrudTest::SetUp(void)
 {
     ASSERT_TRUE(g_kvStoreBatchDelegate != nullptr);
-    UnitTest *test = UnitTest::GetInstance();
+    UnitTest* test = UnitTest::GetInstance();
     ASSERT_NE(test, nullptr);
-    const TestInfo *testinfo = test->current_test_info();
+    const TestInfo* testinfo = test->current_test_info();
     ASSERT_NE(testinfo, nullptr);
     string testCaseName = string(testinfo->name());
     MST_LOG("[SetUp] test case %s is start to run", testCaseName.c_str());
 }
 
-void DistributeddbKvBatchCrudTest::TearDown(void)
-{
-}
+void DistributeddbKvBatchCrudTest::TearDown(void) {}
 
 class KvStoreObserverSnapImpl final : public KvStoreObserver {
 public:
-    void OnChange(const KvStoreChangedData &data)
+    void OnChange(const KvStoreChangedData& data)
     {
         changed_++;
         onChangeTime_ = std::chrono::time_point_cast<std::chrono::microseconds>(std::chrono::steady_clock::now());
@@ -150,8 +148,8 @@ private:
     list<Entry> deleteCrudList_ = {};
     list<Entry> updateCrudList_ = {};
     long changed_ = 0;
-    microClock_type onChangeTime_
-        = std::chrono::time_point_cast<std::chrono::microseconds>(std::chrono::steady_clock::now());
+    microClock_type onChangeTime_ =
+        std::chrono::time_point_cast<std::chrono::microseconds>(std::chrono::steady_clock::now());
 };
 
 /*
@@ -475,14 +473,13 @@ HWTEST_F(DistributeddbKvBatchCrudTest, SimpleData009, TestSize.Level1)
 HWTEST_F(DistributeddbKvBatchCrudTest, SimpleData010, TestSize.Level1)
 {
     DelegateCallback delegateCallback;
-    function<void(DBStatus, KvStoreSnapshotDelegate *)> function
-        = bind(&DelegateCallback::Callback, &delegateCallback, _1, _2);
+    function<void(DBStatus, KvStoreSnapshotDelegate*)> function =
+        bind(&DelegateCallback::Callback, &delegateCallback, _1, _2);
 
     g_kvStoreBatchDelegate->GetKvStoreSnapshot(nullptr, function);
     DBStatus status = delegateCallback.GetStatus();
     EXPECT_EQ(status, DBStatus::OK);
-    KvStoreSnapshotDelegate *snapshot
-        = const_cast<KvStoreSnapshotDelegate *>(delegateCallback.GetKvStoreSnapshot());
+    KvStoreSnapshotDelegate* snapshot = const_cast<KvStoreSnapshotDelegate*>(delegateCallback.GetKvStoreSnapshot());
     EXPECT_NE(snapshot, nullptr);
     /**
      * @tc.steps: step1. release snapshot.
@@ -491,7 +488,7 @@ HWTEST_F(DistributeddbKvBatchCrudTest, SimpleData010, TestSize.Level1)
     EXPECT_EQ(g_kvStoreBatchDelegate->ReleaseKvStoreSnapshot(snapshot), OK);
 }
 
-bool PutBatchTwoRecords(vector<Entry> &entries)
+bool PutBatchTwoRecords(vector<Entry>& entries)
 {
     bool result = true;
     DBStatus status = DistributedTestTools::PutBatch(*g_kvStoreBatchDelegate, entries);
@@ -670,8 +667,8 @@ HWTEST_F(DistributeddbKvBatchCrudTest, ComplexData002, TestSize.Level1)
     CheckBatchCrud(keys23);
 }
 
-vector<Entry> MultiSnapCheck1(vector<Entry> &entries1, vector<Entry> &entries2, DistributedDB::Key &keyPrefix,
-    KvStoreObserverSnapImpl &observer3, KvStoreObserverSnapImpl &observer4)
+vector<Entry> MultiSnapCheck1(vector<Entry>& entries1, vector<Entry>& entries2, DistributedDB::Key& keyPrefix,
+    KvStoreObserverSnapImpl& observer3, KvStoreObserverSnapImpl& observer4)
 {
     /**
      * @tc.steps: step3. Register snap2 then getEntries with keyPrefix="k".
@@ -679,9 +676,9 @@ vector<Entry> MultiSnapCheck1(vector<Entry> &entries1, vector<Entry> &entries2, 
      */
     KvStoreObserverSnapImpl observer2;
     KvStoreSnapshotCallback kvStoreSnapshotCallback2;
-    function<void(DBStatus, const std::vector<Entry>&)> function2
-        = bind(&KvStoreSnapshotCallback::Callback, &kvStoreSnapshotCallback2, _1, _2);
-    KvStoreSnapshotDelegate *snap2 = DistributedTestTools::RegisterSnapObserver(g_kvStoreBatchDelegate, &observer2);
+    function<void(DBStatus, const std::vector<Entry>&)> function2 =
+        bind(&KvStoreSnapshotCallback::Callback, &kvStoreSnapshotCallback2, _1, _2);
+    KvStoreSnapshotDelegate* snap2 = DistributedTestTools::RegisterSnapObserver(g_kvStoreBatchDelegate, &observer2);
     EXPECT_NE(snap2, nullptr);
     snap2->GetEntries(keyPrefix, function2);
     vector<Entry> resultEntries2 = kvStoreSnapshotCallback2.GetEntries();
@@ -698,9 +695,9 @@ vector<Entry> MultiSnapCheck1(vector<Entry> &entries1, vector<Entry> &entries2, 
         entriesInDB.push_back(eachEntry);
     }
     KvStoreSnapshotCallback kvStoreSnapshotCallback3;
-    function<void(DBStatus, const std::vector<Entry>&)> function3
-        = bind(&KvStoreSnapshotCallback::Callback, &kvStoreSnapshotCallback3, _1, _2);
-    KvStoreSnapshotDelegate *snap3 = DistributedTestTools::RegisterSnapObserver(g_kvStoreBatchDelegate, &observer3);
+    function<void(DBStatus, const std::vector<Entry>&)> function3 =
+        bind(&KvStoreSnapshotCallback::Callback, &kvStoreSnapshotCallback3, _1, _2);
+    KvStoreSnapshotDelegate* snap3 = DistributedTestTools::RegisterSnapObserver(g_kvStoreBatchDelegate, &observer3);
     EXPECT_NE(snap3, nullptr);
     snap3->GetEntries(keyPrefix, function3);
     vector<Entry> resultEntries3 = kvStoreSnapshotCallback3.GetEntries();
@@ -714,9 +711,9 @@ vector<Entry> MultiSnapCheck1(vector<Entry> &entries1, vector<Entry> &entries2, 
         PutUniqueKey(entriesInDB, eachEntry.key, eachEntry.value);
     }
     KvStoreSnapshotCallback kvStoreSnapshotCallback4;
-    function<void(DBStatus, const std::vector<Entry>&)> function4
-        = bind(&KvStoreSnapshotCallback::Callback, &kvStoreSnapshotCallback4, _1, _2);
-    KvStoreSnapshotDelegate *snap4 = DistributedTestTools::RegisterSnapObserver(g_kvStoreBatchDelegate, &observer4);
+    function<void(DBStatus, const std::vector<Entry>&)> function4 =
+        bind(&KvStoreSnapshotCallback::Callback, &kvStoreSnapshotCallback4, _1, _2);
+    KvStoreSnapshotDelegate* snap4 = DistributedTestTools::RegisterSnapObserver(g_kvStoreBatchDelegate, &observer4);
     EXPECT_NE(snap4, nullptr);
     snap4->GetEntries(keyPrefix, function4);
     vector<Entry> resultEntries4 = kvStoreSnapshotCallback4.GetEntries();
@@ -730,16 +727,16 @@ vector<Entry> MultiSnapCheck1(vector<Entry> &entries1, vector<Entry> &entries2, 
     return entriesInDB;
 }
 
-void SnapWithTransactionCheck(vector<Key> keys1, DistributedDB::Key keyPrefix,
-    KvStoreObserverSnapImpl observer5, vector<Entry> entriesInDB)
+void SnapWithTransactionCheck(
+    vector<Key> keys1, DistributedDB::Key keyPrefix, KvStoreObserverSnapImpl observer5, vector<Entry> entriesInDB)
 {
     /**
      * @tc.steps: step6. StartTransaction then deleteBatch (k1,v2)(k2,v3).
      * @tc.expected: step6. operate successfully to construct there is no data in db.
      */
     KvStoreSnapshotCallback kvStoreSnapshotCallback5;
-    function<void(DBStatus, const std::vector<Entry>&)> function5
-        = bind(&KvStoreSnapshotCallback::Callback, &kvStoreSnapshotCallback5, _1, _2);
+    function<void(DBStatus, const std::vector<Entry>&)> function5 =
+        bind(&KvStoreSnapshotCallback::Callback, &kvStoreSnapshotCallback5, _1, _2);
 
     DBStatus statusStart = g_kvStoreBatchDelegate->StartTransaction();
     EXPECT_TRUE(statusStart == DBStatus::OK);
@@ -777,7 +774,7 @@ void SnapWithTransactionCheck(vector<Key> keys1, DistributedDB::Key keyPrefix,
     }
     DBStatus statusCommit = g_kvStoreBatchDelegate->Commit();
     EXPECT_TRUE(statusCommit == DBStatus::OK);
-    KvStoreSnapshotDelegate *snap5 = DistributedTestTools::RegisterSnapObserver(g_kvStoreBatchDelegate, &observer5);
+    KvStoreSnapshotDelegate* snap5 = DistributedTestTools::RegisterSnapObserver(g_kvStoreBatchDelegate, &observer5);
     EXPECT_NE(snap5, nullptr);
     snap5->GetEntries(keyPrefix, function5);
     vector<Entry> resultEntries5 = kvStoreSnapshotCallback5.GetEntries();
@@ -813,13 +810,13 @@ HWTEST_F(DistributeddbKvBatchCrudTest, ComplexSnap001, TestSize.Level1)
     DBStatus status = DistributedTestTools::PutBatch(*g_kvStoreBatchDelegate, entries1);
     ASSERT_TRUE(status == DBStatus::OK);
     KvStoreSnapshotCallback kvStoreSnapshotCallback;
-    function<void(DBStatus, const std::vector<Entry>&)> function1
-        = bind(&KvStoreSnapshotCallback::Callback, &kvStoreSnapshotCallback, _1, _2);
+    function<void(DBStatus, const std::vector<Entry>&)> function1 =
+        bind(&KvStoreSnapshotCallback::Callback, &kvStoreSnapshotCallback, _1, _2);
     /**
      * @tc.steps: step2. Register snap1 then getEntries with keyPrefix="k" and then delete.
      * @tc.expected: step2. operate successfully and getEntries are (k1,v1)(k2,v2).
      */
-    KvStoreSnapshotDelegate *snap1 = DistributedTestTools::RegisterSnapObserver(g_kvStoreBatchDelegate, &observer1);
+    KvStoreSnapshotDelegate* snap1 = DistributedTestTools::RegisterSnapObserver(g_kvStoreBatchDelegate, &observer1);
     EXPECT_NE(snap1, nullptr);
     vector<Key> keys1;
     for (unsigned long time = 0; time < entries1.size(); ++time) {
@@ -839,8 +836,8 @@ HWTEST_F(DistributeddbKvBatchCrudTest, ComplexSnap001, TestSize.Level1)
     DistributedTestTools::Clear(*g_kvStoreBatchDelegate);
 }
 
-void RegisterSnapAgainAndCheck1(KvStoreObserverSnapImpl &observer1, KvStoreSnapshotDelegate *&snap1,
-    vector<Entry> &entries, DistributedDB::Key &keyPrefix)
+void RegisterSnapAgainAndCheck1(KvStoreObserverSnapImpl& observer1, KvStoreSnapshotDelegate*& snap1,
+    vector<Entry>& entries, DistributedDB::Key& keyPrefix)
 {
     DBStatus status = DistributedTestTools::PutBatch(*g_kvStoreBatchDelegate, entries);
     ASSERT_TRUE(status == DBStatus::OK);
@@ -853,16 +850,16 @@ void RegisterSnapAgainAndCheck1(KvStoreObserverSnapImpl &observer1, KvStoreSnaps
     snap1 = DistributedTestTools::RegisterSnapObserver(g_kvStoreBatchDelegate, &observer1);
     EXPECT_NE(snap1, nullptr);
     KvStoreSnapshotCallback kvStoreSnapshotCallback1;
-    function<void(DBStatus, const std::vector<Entry>&)> function1
-        = bind(&KvStoreSnapshotCallback::Callback, &kvStoreSnapshotCallback1, _1, _2);
+    function<void(DBStatus, const std::vector<Entry>&)> function1 =
+        bind(&KvStoreSnapshotCallback::Callback, &kvStoreSnapshotCallback1, _1, _2);
 
     snap1->GetEntries(keyPrefix, function1);
     vector<Entry> resultEntries = kvStoreSnapshotCallback1.GetEntries();
     EXPECT_TRUE(CompareEntriesVector(resultEntries, entries));
 }
 
-vector<Key> RegisterSnapAgainAndCheck2(KvStoreObserverSnapImpl &observer2, KvStoreSnapshotDelegate *&snap2,
-    vector<Entry> &entries, DistributedDB::Key &keyPrefix)
+vector<Key> RegisterSnapAgainAndCheck2(KvStoreObserverSnapImpl& observer2, KvStoreSnapshotDelegate*& snap2,
+    vector<Entry>& entries, DistributedDB::Key& keyPrefix)
 {
     /**
      * @tc.steps: step3. deleteBatch and RegisterSnapObserver snap2 then getEntries with keyPrefix="k".
@@ -879,8 +876,8 @@ vector<Key> RegisterSnapAgainAndCheck2(KvStoreObserverSnapImpl &observer2, KvSto
     snap2 = DistributedTestTools::RegisterSnapObserver(g_kvStoreBatchDelegate, &observer2);
     EXPECT_NE(snap2, nullptr);
     KvStoreSnapshotCallback kvStoreSnapshotCallback2;
-    function<void(DBStatus, const std::vector<Entry>&)> function2
-        = bind(&KvStoreSnapshotCallback::Callback, &kvStoreSnapshotCallback2, _1, _2);
+    function<void(DBStatus, const std::vector<Entry>&)> function2 =
+        bind(&KvStoreSnapshotCallback::Callback, &kvStoreSnapshotCallback2, _1, _2);
     snap2->GetEntries(keyPrefix, function2);
     vector<Entry> resultEntries2 = kvStoreSnapshotCallback2.GetEntries();
     vector<Entry> resultEmptyEntry;
@@ -888,8 +885,8 @@ vector<Key> RegisterSnapAgainAndCheck2(KvStoreObserverSnapImpl &observer2, KvSto
     return keys1;
 }
 
-vector<Entry> RegisterSnapAgainAndCheck3(KvStoreObserverSnapImpl &observer3, KvStoreSnapshotDelegate *&snap3,
-    vector<Entry> &entries, DistributedDB::Key &keyPrefix)
+vector<Entry> RegisterSnapAgainAndCheck3(KvStoreObserverSnapImpl& observer3, KvStoreSnapshotDelegate*& snap3,
+    vector<Entry>& entries, DistributedDB::Key& keyPrefix)
 {
     /**
      * @tc.steps: step4. putBatch (k1,v1)(k2,v2) again and RegisterSnapObserver snap3 then getEntries with keyPrefix="k"
@@ -906,16 +903,16 @@ vector<Entry> RegisterSnapAgainAndCheck3(KvStoreObserverSnapImpl &observer3, KvS
     snap3 = DistributedTestTools::RegisterSnapObserver(g_kvStoreBatchDelegate, &observer3);
     EXPECT_NE(snap3, nullptr);
     KvStoreSnapshotCallback kvStoreSnapshotCallback3;
-    function<void(DBStatus, const std::vector<Entry>&)> function3
-        = bind(&KvStoreSnapshotCallback::Callback, &kvStoreSnapshotCallback3, _1, _2);
+    function<void(DBStatus, const std::vector<Entry>&)> function3 =
+        bind(&KvStoreSnapshotCallback::Callback, &kvStoreSnapshotCallback3, _1, _2);
     snap3->GetEntries(keyPrefix, function3);
     vector<Entry> resultEntries3 = kvStoreSnapshotCallback3.GetEntries();
     EXPECT_TRUE(CompareEntriesVector(resultEntries3, entries));
     return entriesInDB;
 }
 
-void RegisterSnapAgainAndCheck4(KvStoreObserverSnapImpl &observer4, KvStoreSnapshotDelegate *&snap4,
-    vector<Entry> &entries, DistributedDB::Key &keyPrefix, vector<Entry> &entriesInDB)
+void RegisterSnapAgainAndCheck4(KvStoreObserverSnapImpl& observer4, KvStoreSnapshotDelegate*& snap4,
+    vector<Entry>& entries, DistributedDB::Key& keyPrefix, vector<Entry>& entriesInDB)
 {
     /**
      * @tc.steps: step5. putBatch (k1,v2)(k2,v3) again and RegisterSnapObserver snap4 then getEntries with keyPrefix="k"
@@ -931,22 +928,22 @@ void RegisterSnapAgainAndCheck4(KvStoreObserverSnapImpl &observer4, KvStoreSnaps
     snap4 = DistributedTestTools::RegisterSnapObserver(g_kvStoreBatchDelegate, &observer4);
     EXPECT_NE(snap4, nullptr);
     KvStoreSnapshotCallback kvStoreSnapshotCallback4;
-    function<void(DBStatus, const std::vector<Entry>&)> function4
-        = bind(&KvStoreSnapshotCallback::Callback, &kvStoreSnapshotCallback4, _1, _2);
+    function<void(DBStatus, const std::vector<Entry>&)> function4 =
+        bind(&KvStoreSnapshotCallback::Callback, &kvStoreSnapshotCallback4, _1, _2);
     snap4->GetEntries(keyPrefix, function4);
     vector<Entry> resultEntries4 = kvStoreSnapshotCallback4.GetEntries();
     EXPECT_TRUE(CompareEntriesVector(resultEntries4, entries));
 }
 
-void PutAndCheck(DistributedDB::Key KEY_1, DistributedDB::Value VALUE_1, vector<Entry> &entriesInDB)
+void PutAndCheck(DistributedDB::Key KEY_1, DistributedDB::Value VALUE_1, vector<Entry>& entriesInDB)
 {
     DBStatus status = DistributedTestTools::Put(*g_kvStoreBatchDelegate, KEY_1, VALUE_1);
     ASSERT_TRUE(status == DBStatus::OK);
     PutUniqueKey(entriesInDB, KEY_1, VALUE_1);
 }
 
-void RegisterSnapAgainAndCheck5(KvStoreObserverSnapImpl &observer5, KvStoreSnapshotDelegate *&snap5,
-    vector<Entry> &entries1, DistributedDB::Key &keyPrefix, vector<Entry> &entriesInDB)
+void RegisterSnapAgainAndCheck5(KvStoreObserverSnapImpl& observer5, KvStoreSnapshotDelegate*& snap5,
+    vector<Entry>& entries1, DistributedDB::Key& keyPrefix, vector<Entry>& entriesInDB)
 {
     vector<Key> keys1;
     for (unsigned long time = 0; time < entries1.size(); ++time) {
@@ -960,8 +957,8 @@ void RegisterSnapAgainAndCheck5(KvStoreObserverSnapImpl &observer5, KvStoreSnaps
     snap5 = DistributedTestTools::RegisterSnapObserver(g_kvStoreBatchDelegate, &observer5);
     EXPECT_NE(snap5, nullptr);
     KvStoreSnapshotCallback kvStoreSnapshotCallback5;
-    function<void(DBStatus, const std::vector<Entry>&)> function5
-        = bind(&KvStoreSnapshotCallback::Callback, &kvStoreSnapshotCallback5, _1, _2);
+    function<void(DBStatus, const std::vector<Entry>&)> function5 =
+        bind(&KvStoreSnapshotCallback::Callback, &kvStoreSnapshotCallback5, _1, _2);
     EXPECT_TRUE((g_kvStoreBatchDelegate->StartTransaction()) == OK);
     ASSERT_TRUE((DistributedTestTools::DeleteBatch(*g_kvStoreBatchDelegate, keys1)) == OK);
     for (unsigned long idxKey = 0; idxKey < keys1.size(); ++idxKey) {
@@ -994,36 +991,36 @@ void RegisterSnapAgainAndCheck5(KvStoreObserverSnapImpl &observer5, KvStoreSnaps
     EXPECT_TRUE(CompareEntriesVector(resultEntries5, entriesInDB));
 }
 
-void RegisterSnapAgainAndCheck6(KvStoreSnapshotDelegate *snap6, KvStoreSnapshotDelegate *snap7,
-    KvStoreSnapshotDelegate *snap8, DistributedDB::Key &keyPrefix)
+void RegisterSnapAgainAndCheck6(KvStoreSnapshotDelegate* snap6, KvStoreSnapshotDelegate* snap7,
+    KvStoreSnapshotDelegate* snap8, DistributedDB::Key& keyPrefix)
 {
     /**
      * @tc.steps: step8. RegisterSnapObserver snap6,snap7,snap8 to getEntries with prefix-key='k'.
      * @tc.expected: step8. getEntries are empty.
      */
     KvStoreSnapshotCallback kvStoreSnapshotCallback6;
-    function<void(DBStatus, const std::vector<Entry>&)> function6
-        = bind(&KvStoreSnapshotCallback::Callback, &kvStoreSnapshotCallback6, _1, _2);
+    function<void(DBStatus, const std::vector<Entry>&)> function6 =
+        bind(&KvStoreSnapshotCallback::Callback, &kvStoreSnapshotCallback6, _1, _2);
     snap6->GetEntries(keyPrefix, function6);
     vector<Entry> resultEntries6 = kvStoreSnapshotCallback6.GetEntries();
     vector<Entry> resultEmptyEntry;
     EXPECT_TRUE(CompareEntriesVector(resultEntries6, resultEmptyEntry));
     KvStoreSnapshotCallback kvStoreSnapshotCallback7;
-    function<void(DBStatus, const std::vector<Entry>&)> function7
-        = bind(&KvStoreSnapshotCallback::Callback, &kvStoreSnapshotCallback7, _1, _2);
+    function<void(DBStatus, const std::vector<Entry>&)> function7 =
+        bind(&KvStoreSnapshotCallback::Callback, &kvStoreSnapshotCallback7, _1, _2);
     snap7->GetEntries(keyPrefix, function7);
     vector<Entry> resultEntries7 = kvStoreSnapshotCallback7.GetEntries();
     EXPECT_TRUE(CompareEntriesVector(resultEntries7, resultEmptyEntry));
     KvStoreSnapshotCallback kvStoreSnapshotCallback8;
-    function<void(DBStatus, const std::vector<Entry>&)> function8
-        = bind(&KvStoreSnapshotCallback::Callback, &kvStoreSnapshotCallback8, _1, _2);
+    function<void(DBStatus, const std::vector<Entry>&)> function8 =
+        bind(&KvStoreSnapshotCallback::Callback, &kvStoreSnapshotCallback8, _1, _2);
     snap8->GetEntries(keyPrefix, function8);
     vector<Entry> resultEntries8 = kvStoreSnapshotCallback8.GetEntries();
     EXPECT_TRUE(CompareEntriesVector(resultEntries8, resultEmptyEntry));
 }
 
-void ReleaseSnap(KvStoreSnapshotDelegate *&snap1, KvStoreSnapshotDelegate *&snap2,
-    KvStoreSnapshotDelegate *&snap3, KvStoreSnapshotDelegate *&snap4)
+void ReleaseSnap(KvStoreSnapshotDelegate*& snap1, KvStoreSnapshotDelegate*& snap2, KvStoreSnapshotDelegate*& snap3,
+    KvStoreSnapshotDelegate*& snap4)
 {
     DBStatus status = g_kvStoreBatchDelegate->ReleaseKvStoreSnapshot(snap1);
     ASSERT_TRUE(status == DBStatus::OK);
@@ -1052,21 +1049,21 @@ HWTEST_F(DistributeddbKvBatchCrudTest, ComplexSnap002, TestSize.Level1)
     entries12.push_back(ENTRY_1_2);
     entries12.push_back(ENTRY_2_3);
     KvStoreObserverSnapImpl observer1, observer2, observer3, observer4, observer5, observer6, observer7, observer8;
-    KvStoreSnapshotDelegate *snap1 = DistributedTestTools::RegisterSnapObserver(g_kvStoreBatchDelegate, &observer1);
+    KvStoreSnapshotDelegate* snap1 = DistributedTestTools::RegisterSnapObserver(g_kvStoreBatchDelegate, &observer1);
     EXPECT_NE(snap1, nullptr);
-    KvStoreSnapshotDelegate *snap2 = DistributedTestTools::RegisterSnapObserver(g_kvStoreBatchDelegate, &observer2);
+    KvStoreSnapshotDelegate* snap2 = DistributedTestTools::RegisterSnapObserver(g_kvStoreBatchDelegate, &observer2);
     EXPECT_NE(snap2, nullptr);
-    KvStoreSnapshotDelegate *snap3 = DistributedTestTools::RegisterSnapObserver(g_kvStoreBatchDelegate, &observer3);
+    KvStoreSnapshotDelegate* snap3 = DistributedTestTools::RegisterSnapObserver(g_kvStoreBatchDelegate, &observer3);
     EXPECT_NE(snap3, nullptr);
-    KvStoreSnapshotDelegate *snap4 = DistributedTestTools::RegisterSnapObserver(g_kvStoreBatchDelegate, &observer4);
+    KvStoreSnapshotDelegate* snap4 = DistributedTestTools::RegisterSnapObserver(g_kvStoreBatchDelegate, &observer4);
     EXPECT_NE(snap4, nullptr);
-    KvStoreSnapshotDelegate *snap5 = DistributedTestTools::RegisterSnapObserver(g_kvStoreBatchDelegate, &observer5);
+    KvStoreSnapshotDelegate* snap5 = DistributedTestTools::RegisterSnapObserver(g_kvStoreBatchDelegate, &observer5);
     EXPECT_NE(snap5, nullptr);
-    KvStoreSnapshotDelegate *snap6 = DistributedTestTools::RegisterSnapObserver(g_kvStoreBatchDelegate, &observer6);
+    KvStoreSnapshotDelegate* snap6 = DistributedTestTools::RegisterSnapObserver(g_kvStoreBatchDelegate, &observer6);
     EXPECT_NE(snap6, nullptr);
-    KvStoreSnapshotDelegate *snap7 = DistributedTestTools::RegisterSnapObserver(g_kvStoreBatchDelegate, &observer7);
+    KvStoreSnapshotDelegate* snap7 = DistributedTestTools::RegisterSnapObserver(g_kvStoreBatchDelegate, &observer7);
     EXPECT_NE(snap7, nullptr);
-    KvStoreSnapshotDelegate *snap8 = DistributedTestTools::RegisterSnapObserver(g_kvStoreBatchDelegate, &observer8);
+    KvStoreSnapshotDelegate* snap8 = DistributedTestTools::RegisterSnapObserver(g_kvStoreBatchDelegate, &observer8);
     EXPECT_NE(snap8, nullptr);
     /**
      * @tc.steps: step1. putBatch (k1,v1)(k2,v2) to db.
@@ -1083,5 +1080,5 @@ HWTEST_F(DistributeddbKvBatchCrudTest, ComplexSnap002, TestSize.Level1)
     ReleaseSnap(snap5, snap6, snap7, snap8);
     DistributedTestTools::Clear(*g_kvStoreBatchDelegate);
 }
-}
+} // namespace DistributeddbKvBatchCrud
 #endif // OMIT_MULTI_VER

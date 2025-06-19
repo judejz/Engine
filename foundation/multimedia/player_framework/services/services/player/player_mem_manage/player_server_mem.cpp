@@ -26,7 +26,7 @@
 #include "av_common.h"
 
 namespace {
-    constexpr OHOS::HiviewDFX::HiLogLabel LABEL = {LOG_CORE, LOG_DOMAIN_PLAYER, "PlayerServerMem"};
+constexpr OHOS::HiviewDFX::HiLogLabel LABEL = { LOG_CORE, LOG_DOMAIN_PLAYER, "PlayerServerMem" };
 }
 
 namespace OHOS {
@@ -101,7 +101,7 @@ int32_t PlayerServerMem::SetSourceInternal()
         case static_cast<int32_t>(PlayerSourceType::SOURCE_TYPE_FD):
             ret = PlayerServer::SetSource(recoverConfig_.fd, recoverConfig_.offset, recoverConfig_.size);
             break;
-        
+
         default:
             ret = MSERR_INVALID_OPERATION;
             break;
@@ -112,13 +112,13 @@ int32_t PlayerServerMem::SetSourceInternal()
 int32_t PlayerServerMem::AddSubSourceInternal()
 {
     if (!recoverConfig_.subUrl.empty()) {
-        for (auto &url : recoverConfig_.subUrl) {
+        for (auto& url : recoverConfig_.subUrl) {
             (void)PlayerServer::AddSubSource(url);
         }
     }
 
     if (!recoverConfig_.subFdSrc.empty()) {
-        for (auto &fdSrc : recoverConfig_.subFdSrc) {
+        for (auto& fdSrc : recoverConfig_.subFdSrc) {
             (void)PlayerServer::AddSubSource(fdSrc.fd, fdSrc.offset, fdSrc.size);
         }
     }
@@ -176,8 +176,8 @@ int32_t PlayerServerMem::SetConfigInternal()
 int32_t PlayerServerMem::SetBehaviorInternal()
 {
     int ret = MSERR_OK;
-    MEDIA_LOGI("speedMode:%{public}d currentTime:%{public}d audioIndex:%{public}d",
-        recoverConfig_.speedMode, recoverConfig_.currentTime, recoverConfig_.audioIndex);
+    MEDIA_LOGI("speedMode:%{public}d currentTime:%{public}d audioIndex:%{public}d", recoverConfig_.speedMode,
+        recoverConfig_.currentTime, recoverConfig_.audioIndex);
     if (recoverConfig_.speedMode != SPEED_FORWARD_1_00_X) {
         ret = PlayerServer::SetPlaybackSpeed(recoverConfig_.speedMode);
         CHECK_AND_RETURN_RET_LOG(ret == MSERR_OK, MSERR_INVALID_OPERATION, "failed to SetPlaybackSpeed");
@@ -225,11 +225,11 @@ void PlayerServerMem::SetResourceTypeBySysParam()
     }
 }
 
-int32_t PlayerServerMem::SetSource(const std::string &url)
+int32_t PlayerServerMem::SetSource(const std::string& url)
 {
     std::unique_lock<std::mutex> lock(mutex_);
     CHECK_AND_RETURN_RET_LOG(RecoverMemByUser() == MSERR_OK, MSERR_INVALID_OPERATION, "RecoverMemByUser fail");
-    
+
     lastestUserSetTime_ = std::chrono::steady_clock::now();
     recoverConfig_.url = url;
     recoverConfig_.sourceType = static_cast<int32_t>(PlayerSourceType::SOURCE_TYPE_URL);
@@ -244,7 +244,7 @@ int32_t PlayerServerMem::SetSource(const std::string &url)
     return ret;
 }
 
-int32_t PlayerServerMem::SetSource(const std::shared_ptr<IMediaDataSource> &dataSrc)
+int32_t PlayerServerMem::SetSource(const std::shared_ptr<IMediaDataSource>& dataSrc)
 {
     std::unique_lock<std::mutex> lock(mutex_);
     CHECK_AND_RETURN_RET_LOG(RecoverMemByUser() == MSERR_OK, MSERR_INVALID_OPERATION, "RecoverMemByUser fail");
@@ -277,7 +277,7 @@ int32_t PlayerServerMem::SetSource(int32_t fd, int64_t offset, int64_t size)
     return ret;
 }
 
-int32_t PlayerServerMem::AddSubSource(const std::string &url)
+int32_t PlayerServerMem::AddSubSource(const std::string& url)
 {
     std::unique_lock<std::mutex> lock(mutex_);
     CHECK_AND_RETURN_RET_LOG(RecoverMemByUser() == MSERR_OK, MSERR_INVALID_OPERATION, "RecoverMemByUser fail");
@@ -293,7 +293,7 @@ int32_t PlayerServerMem::AddSubSource(int32_t fd, int64_t offset, int64_t size)
     CHECK_AND_RETURN_RET_LOG(RecoverMemByUser() == MSERR_OK, MSERR_INVALID_OPERATION, "RecoverMemByUser fail");
 
     lastestUserSetTime_ = std::chrono::steady_clock::now();
-    FdSrcInfo fdSrc {fd, offset, size};
+    FdSrcInfo fdSrc { fd, offset, size };
     recoverConfig_.subFdSrc.emplace_back(fdSrc);
     return PlayerServer::AddSubSource(fd, offset, size);
 }
@@ -344,9 +344,8 @@ int32_t PlayerServerMem::Stop()
     std::unique_lock<std::mutex> lock(mutex_);
     CHECK_AND_RETURN_RET_LOG(RecoverMemByUser() == MSERR_OK, MSERR_INVALID_OPERATION, "Stop:RecoverMemByUser fail");
 
-    recoverCond_.wait_for(lock, std::chrono::seconds(WAIT_RECOVER_TIME_SEC), [this] {
-        return isLocalResource_ ? (!isRecoverMemByUser_) : (!isSeekToCurrentTime_);
-    });
+    recoverCond_.wait_for(lock, std::chrono::seconds(WAIT_RECOVER_TIME_SEC),
+        [this] { return isLocalResource_ ? (!isRecoverMemByUser_) : (!isSeekToCurrentTime_); });
     lastestUserSetTime_ = std::chrono::steady_clock::now();
     return PlayerServer::Stop();
 }
@@ -356,9 +355,8 @@ int32_t PlayerServerMem::Reset()
     std::unique_lock<std::mutex> lock(mutex_);
     CHECK_AND_RETURN_RET_LOG(RecoverMemByUser() == MSERR_OK, MSERR_INVALID_OPERATION, "Reset:RecoverMemByUser fail");
 
-    recoverCond_.wait_for(lock, std::chrono::seconds(WAIT_RECOVER_TIME_SEC), [this] {
-        return isLocalResource_ ? (!isRecoverMemByUser_) : (!isSeekToCurrentTime_);
-    });
+    recoverCond_.wait_for(lock, std::chrono::seconds(WAIT_RECOVER_TIME_SEC),
+        [this] { return isLocalResource_ ? (!isRecoverMemByUser_) : (!isSeekToCurrentTime_); });
     lastestUserSetTime_ = std::chrono::steady_clock::now();
     return PlayerServer::Reset();
 }
@@ -368,9 +366,8 @@ int32_t PlayerServerMem::Release()
     std::unique_lock<std::mutex> lock(mutex_);
     CHECK_AND_RETURN_RET_LOG(RecoverMemByUser() == MSERR_OK, MSERR_INVALID_OPERATION, "Release:RecoverMemByUser fail");
 
-    recoverCond_.wait_for(lock, std::chrono::seconds(WAIT_RECOVER_TIME_SEC), [this] {
-        return isLocalResource_ ? (!isRecoverMemByUser_) : (!isSeekToCurrentTime_);
-    });
+    recoverCond_.wait_for(lock, std::chrono::seconds(WAIT_RECOVER_TIME_SEC),
+        [this] { return isLocalResource_ ? (!isRecoverMemByUser_) : (!isSeekToCurrentTime_); });
     lastestUserSetTime_ = std::chrono::steady_clock::now();
     return PlayerServer::Release();
 }
@@ -395,7 +392,7 @@ int32_t PlayerServerMem::Seek(int32_t mSeconds, PlayerSeekMode mode)
     return PlayerServer::Seek(mSeconds, mode);
 }
 
-int32_t PlayerServerMem::GetCurrentTime(int32_t &currentTime)
+int32_t PlayerServerMem::GetCurrentTime(int32_t& currentTime)
 {
     std::unique_lock<std::mutex> lock(mutex_);
     if (isLocalResource_ && isReleaseMemByManage_) {
@@ -406,7 +403,7 @@ int32_t PlayerServerMem::GetCurrentTime(int32_t &currentTime)
     return PlayerServer::GetCurrentTime(currentTime);
 }
 
-int32_t PlayerServerMem::GetVideoTrackInfo(std::vector<Format> &videoTrack)
+int32_t PlayerServerMem::GetVideoTrackInfo(std::vector<Format>& videoTrack)
 {
     std::unique_lock<std::mutex> lock(mutex_);
     if (isLocalResource_ && isReleaseMemByManage_) {
@@ -417,7 +414,7 @@ int32_t PlayerServerMem::GetVideoTrackInfo(std::vector<Format> &videoTrack)
     return PlayerServer::GetVideoTrackInfo(videoTrack);
 }
 
-int32_t PlayerServerMem::GetAudioTrackInfo(std::vector<Format> &audioTrack)
+int32_t PlayerServerMem::GetAudioTrackInfo(std::vector<Format>& audioTrack)
 {
     std::unique_lock<std::mutex> lock(mutex_);
     if (isLocalResource_ && isReleaseMemByManage_) {
@@ -448,7 +445,7 @@ int32_t PlayerServerMem::GetVideoHeight()
     return PlayerServer::GetVideoHeight();
 }
 
-int32_t PlayerServerMem::GetDuration(int32_t &duration)
+int32_t PlayerServerMem::GetDuration(int32_t& duration)
 {
     std::unique_lock<std::mutex> lock(mutex_);
     if (isLocalResource_ && isReleaseMemByManage_) {
@@ -469,7 +466,7 @@ int32_t PlayerServerMem::SetPlaybackSpeed(PlaybackRateMode mode)
     return PlayerServer::SetPlaybackSpeed(mode);
 }
 
-int32_t PlayerServerMem::GetPlaybackSpeed(PlaybackRateMode &mode)
+int32_t PlayerServerMem::GetPlaybackSpeed(PlaybackRateMode& mode)
 {
     std::unique_lock<std::mutex> lock(mutex_);
     if (isLocalResource_ && isReleaseMemByManage_) {
@@ -523,7 +520,7 @@ int32_t PlayerServerMem::SetLooping(bool loop)
     return PlayerServer::SetLooping(loop);
 }
 
-void PlayerServerMem::SaveParameter(const Format &param)
+void PlayerServerMem::SaveParameter(const Format& param)
 {
     if (param.ContainKey(PlayerKeys::VIDEO_SCALE_TYPE)) {
         param.GetIntValue(PlayerKeys::VIDEO_SCALE_TYPE, recoverConfig_.videoScaleType);
@@ -547,8 +544,8 @@ int32_t PlayerServerMem::SetSaveParameter()
         CHECK_AND_RETURN_RET_LOG(ret == MSERR_OK, MSERR_INVALID_OPERATION, "failed to SetVideoScaleType");
     }
     if (recoverConfig_.contentType != -1 && recoverConfig_.streamUsage != -1) {
-        ret = playerEngine_->SetAudioRendererInfo(recoverConfig_.contentType,
-            recoverConfig_.streamUsage, recoverConfig_.rendererFlag);
+        ret = playerEngine_->SetAudioRendererInfo(
+            recoverConfig_.contentType, recoverConfig_.streamUsage, recoverConfig_.rendererFlag);
         CHECK_AND_RETURN_RET_LOG(ret == MSERR_OK, MSERR_INVALID_OPERATION, "failed to SetAudioRendererInfo");
     }
     if (recoverConfig_.interruptMode != -1) {
@@ -559,7 +556,7 @@ int32_t PlayerServerMem::SetSaveParameter()
     return ret;
 }
 
-int32_t PlayerServerMem::SetParameter(const Format &param)
+int32_t PlayerServerMem::SetParameter(const Format& param)
 {
     std::unique_lock<std::mutex> lock(mutex_);
     CHECK_AND_RETURN_RET_LOG(RecoverMemByUser() == MSERR_OK, MSERR_INVALID_OPERATION, "RecoverMemByUser fail");
@@ -569,7 +566,7 @@ int32_t PlayerServerMem::SetParameter(const Format &param)
     return PlayerServer::SetParameter(param);
 }
 
-int32_t PlayerServerMem::SetPlayerCallback(const std::shared_ptr<PlayerCallback> &callback)
+int32_t PlayerServerMem::SetPlayerCallback(const std::shared_ptr<PlayerCallback>& callback)
 {
     std::unique_lock<std::mutex> lock(mutex_);
     CHECK_AND_RETURN_RET_LOG(RecoverMemByUser() == MSERR_OK, MSERR_INVALID_OPERATION, "RecoverMemByUser fail");
@@ -607,7 +604,7 @@ int32_t PlayerServerMem::DeselectTrack(int32_t index)
     return PlayerServer::DeselectTrack(index);
 }
 
-int32_t PlayerServerMem::GetCurrentTrack(int32_t trackType, int32_t &index)
+int32_t PlayerServerMem::GetCurrentTrack(int32_t trackType, int32_t& index)
 {
     std::unique_lock<std::mutex> lock(mutex_);
     if (isLocalResource_ && isReleaseMemByManage_) {
@@ -617,7 +614,7 @@ int32_t PlayerServerMem::GetCurrentTrack(int32_t trackType, int32_t &index)
             index = recoverConfig_.videoIndex;
         } else if (trackType == MediaType::MEDIA_TYPE_SUBTITLE) {
             index = recoverConfig_.textIndex;
-        }  else {
+        } else {
             MEDIA_LOGE("User call GetCurrentTrack, Invalid trackType %{public}d", trackType);
             return MSERR_INVALID_OPERATION;
         }
@@ -696,7 +693,7 @@ int32_t PlayerServerMem::SeekToCurrentTime(int32_t mSeconds, PlayerSeekMode mode
     return MSERR_OK;
 }
 
-void PlayerServerMem::OnInfo(PlayerOnInfoType type, int32_t extra, const Format &infoBody)
+void PlayerServerMem::OnInfo(PlayerOnInfoType type, int32_t extra, const Format& infoBody)
 {
     if (isLocalResource_) {
         std::unique_lock<std::mutex> lockCb(mutexCb_);
@@ -755,7 +752,7 @@ int32_t PlayerServerMem::LocalResourceRelease()
     recoverConfig_.currState = itSatetMap->second;
     auto ret = recoverConfig_.currState->MemStateRelease();
     CHECK_AND_RETURN_RET(ret != MSERR_INVALID_STATE, MSERR_OK);
-    
+
     playerCb_ = nullptr;
     ClearConfigInfo();
     ret = PlayerServer::Reset();
@@ -772,8 +769,8 @@ int32_t PlayerServerMem::NetworkResourceRelease()
         MediaTrace trace("PlayerServerMem::ReleaseMemByManage");
         MEDIA_LOGI("0x%{public}06" PRIXPTR " Instance NetworkResourceRelease enter", FAKE_POINTER(this));
         int32_t ret = HandleCodecBuffers(true);
-        CHECK_AND_RETURN_RET_LOG(ret == MSERR_OK, ret, "0x%{public}06" PRIXPTR " Instance FreeCodecBuffers Fail",
-            FAKE_POINTER(this));
+        CHECK_AND_RETURN_RET_LOG(
+            ret == MSERR_OK, ret, "0x%{public}06" PRIXPTR " Instance FreeCodecBuffers Fail", FAKE_POINTER(this));
         isReleaseMemByManage_ = true;
         MEDIA_LOGI("0x%{public}06" PRIXPTR " Instance NetworkResourceRelease success", FAKE_POINTER(this));
     }
@@ -805,7 +802,7 @@ int32_t PlayerServerMem::LocalResourceRecover()
         isRecoverMemByUser_ = false;
         return ret;
     }
-    
+
     MEDIA_LOGI("exit");
     return ret;
 }
@@ -904,8 +901,8 @@ void PlayerServerMem::ResetFrontGroundForMemManage()
     }
     continueReset = 0;
 
-    std::chrono::duration<double> lastSetToNow = std::chrono::duration_cast<
-        std::chrono::duration<double>>(std::chrono::steady_clock::now() - lastestUserSetTime_);
+    std::chrono::duration<double> lastSetToNow = std::chrono::duration_cast<std::chrono::duration<double>>(
+        std::chrono::steady_clock::now() - lastestUserSetTime_);
     if (lastSetToNow.count() > APP_FRONT_GROUND_DESTROY_MEMERY_LAST_SET_TIME) {
         ReleaseMemByManage();
     }
@@ -947,11 +944,11 @@ void PlayerServerMem::RecoverByMemManage()
 
 bool PlayerServerMem::NeedSelectAudioTrack()
 {
-    return (recoverConfig_.audioIndex >= 0 && defaultAudioIndex_ >= 0 &&
-        recoverConfig_.audioIndex != defaultAudioIndex_);
+    return (
+        recoverConfig_.audioIndex >= 0 && defaultAudioIndex_ >= 0 && recoverConfig_.audioIndex != defaultAudioIndex_);
 }
 
-void PlayerServerMem::GetDefaultTrack(PlayerOnInfoType type, int32_t extra, const Format &infoBody)
+void PlayerServerMem::GetDefaultTrack(PlayerOnInfoType type, int32_t extra, const Format& infoBody)
 {
     (void)extra;
     if (type == INFO_TYPE_DEFAULTTRACK) {
@@ -964,5 +961,5 @@ void PlayerServerMem::GetDefaultTrack(PlayerOnInfoType type, int32_t extra, cons
         return;
     }
 }
-}
-}
+} // namespace Media
+} // namespace OHOS

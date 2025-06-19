@@ -23,7 +23,7 @@ constexpr double DENSITY_320 = 320.0;
 constexpr double DENSITY_480 = 480.0;
 constexpr double DENSITY_640 = 640.0;
 constexpr double DPI_BASE = 160.0;
-}
+} // namespace
 
 namespace OHOS::Ace {
 Global::Resource::DeviceType ConvertDeviceTypeToGlobal(DeviceType type)
@@ -92,8 +92,8 @@ Global::Resource::ColorMode ConvertColorModeToGlobal(ColorMode colorMode)
 
 Global::Resource::InputDevice ConvertInputDevice(bool deviceAccess)
 {
-    return deviceAccess ? Global::Resource::InputDevice::INPUTDEVICE_POINTINGDEVICE :
-        Global::Resource::InputDevice::INPUTDEVICE_NOT_SET;
+    return deviceAccess ? Global::Resource::InputDevice::INPUTDEVICE_POINTINGDEVICE
+                        : Global::Resource::InputDevice::INPUTDEVICE_NOT_SET;
 }
 
 std::shared_ptr<Global::Resource::ResConfig> ConvertConfigToGlobal(const ResourceConfiguration& config)

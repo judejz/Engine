@@ -70,10 +70,10 @@ public:
     static void SleepInTask(unsigned ms);
 
     void SetEnableStateChangeLog(bool enable);
+
 private:
     std::shared_ptr<TaskInner> taskInner_;
 };
 } // namespace Media
 } // namespace OHOS
 #endif // HISTREAMER_FOUNDATION_OSAL_TASK_H
-

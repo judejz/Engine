@@ -24,12 +24,7 @@ namespace OpenSourceLibyuv {
 extern "C" {
 #endif
 
-typedef enum FilterMode {
-    kFilterNone = 0,
-    kFilterLinear = 1,
-    kFilterBilinear = 2,
-    kFilterBox = 3
-} FilterModeEnum;
+typedef enum FilterMode { kFilterNone = 0, kFilterLinear = 1, kFilterBilinear = 2, kFilterBox = 3 } FilterModeEnum;
 
 typedef enum RotationMode {
     kRotate0 = 0,
@@ -59,75 +54,72 @@ typedef enum ColorSpace {
 } ColorSpaceEnum;
 
 struct ImageYuvConverter {
-    int32_t (*NV12ToI420)(const uint8_t *src_y, int src_stride_y, const uint8_t *src_uv, int src_stride_uv,
-        uint8_t *dst_y, int dst_stride_y, uint8_t *dst_u, int dst_stride_u, uint8_t *dst_v, int dst_stride_v, int width,
+    int32_t (*NV12ToI420)(const uint8_t* src_y, int src_stride_y, const uint8_t* src_uv, int src_stride_uv,
+        uint8_t* dst_y, int dst_stride_y, uint8_t* dst_u, int dst_stride_u, uint8_t* dst_v, int dst_stride_v, int width,
         int height);
-    int32_t (*I420ToNV21)(const uint8_t *src_y, int src_stride_y, const uint8_t *src_u, int src_stride_u,
-        const uint8_t *src_v, int src_stride_v, uint8_t *dst_y, int dst_stride_y, uint8_t *dst_vu, int dst_stride_vu,
+    int32_t (*I420ToNV21)(const uint8_t* src_y, int src_stride_y, const uint8_t* src_u, int src_stride_u,
+        const uint8_t* src_v, int src_stride_v, uint8_t* dst_y, int dst_stride_y, uint8_t* dst_vu, int dst_stride_vu,
         int width, int height);
-    int32_t (*ARGBToNV12)(const uint8_t *src_argb, int src_stride_argb, uint8_t *dst_y, int dst_stride_y,
-        uint8_t *dst_uv, int dst_stride_uv, int width, int height);
-    int32_t (*ARGBToNV21)(const uint8_t *src_argb, int src_stride_argb, uint8_t *dst_y, int dst_stride_y,
-        uint8_t *dst_vu, int dst_stride_vu, int width, int height);
-    int32_t (*ScalePlane)(const uint8_t *src, int src_stride, int src_width, int src_height,
-        uint8_t *dst, int dst_stride, int dst_width, int dst_height, enum FilterMode filtering);
-    void (*SplitUVPlane)(const uint8_t *src_uv, int src_stride_uv, uint8_t *dst_u, int dst_stride_u, uint8_t *dst_v,
+    int32_t (*ARGBToNV12)(const uint8_t* src_argb, int src_stride_argb, uint8_t* dst_y, int dst_stride_y,
+        uint8_t* dst_uv, int dst_stride_uv, int width, int height);
+    int32_t (*ARGBToNV21)(const uint8_t* src_argb, int src_stride_argb, uint8_t* dst_y, int dst_stride_y,
+        uint8_t* dst_vu, int dst_stride_vu, int width, int height);
+    int32_t (*ScalePlane)(const uint8_t* src, int src_stride, int src_width, int src_height, uint8_t* dst,
+        int dst_stride, int dst_width, int dst_height, enum FilterMode filtering);
+    void (*SplitUVPlane)(const uint8_t* src_uv, int src_stride_uv, uint8_t* dst_u, int dst_stride_u, uint8_t* dst_v,
         int dst_stride_v, int width, int height);
-    void (*MergeUVPlane)(const uint8_t *src_u, int src_stride_u, const uint8_t *src_v, int src_stride_v,
-        uint8_t *dst_uv, int dst_stride_uv, int width, int height);
-    int32_t (*I420ToNV12)(const uint8_t *src_y, int src_stride_y, const uint8_t *src_u, int src_stride_u,
-        const uint8_t *src_v, int src_stride_v, uint8_t *dst_y, int dst_stride_y, uint8_t *dst_uv, int dst_stride_uv,
+    void (*MergeUVPlane)(const uint8_t* src_u, int src_stride_u, const uint8_t* src_v, int src_stride_v,
+        uint8_t* dst_uv, int dst_stride_uv, int width, int height);
+    int32_t (*I420ToNV12)(const uint8_t* src_y, int src_stride_y, const uint8_t* src_u, int src_stride_u,
+        const uint8_t* src_v, int src_stride_v, uint8_t* dst_y, int dst_stride_y, uint8_t* dst_uv, int dst_stride_uv,
         int width, int height);
-    int32_t (*I420Mirror)(const uint8_t *src_y, int src_stride_y, const uint8_t *src_u, int src_stride_u,
-        const uint8_t *src_v, int src_stride_v, uint8_t *dst_y, int dst_stride_y, uint8_t *dst_u, int dst_stride_u,
-        uint8_t *dst_v, int dst_stride_v, int width, int height);
-    int32_t (*NV12ToI420Rotate)(const uint8_t *src_y, int src_stride_y, const uint8_t *src_uv, int src_stride_uv,
-        uint8_t *dst_y, int dst_stride_y, uint8_t *dst_u, int dst_stride_u, uint8_t *dst_v, int dst_stride_v, int width,
+    int32_t (*I420Mirror)(const uint8_t* src_y, int src_stride_y, const uint8_t* src_u, int src_stride_u,
+        const uint8_t* src_v, int src_stride_v, uint8_t* dst_y, int dst_stride_y, uint8_t* dst_u, int dst_stride_u,
+        uint8_t* dst_v, int dst_stride_v, int width, int height);
+    int32_t (*NV12ToI420Rotate)(const uint8_t* src_y, int src_stride_y, const uint8_t* src_uv, int src_stride_uv,
+        uint8_t* dst_y, int dst_stride_y, uint8_t* dst_u, int dst_stride_u, uint8_t* dst_v, int dst_stride_v, int width,
         int height, enum RotationMode mode);
-    int32_t (*ABGRToI420)(const uint8_t *src_abgr, int src_stride_abgr, uint8_t *dst_y, int dst_stride_y,
-        uint8_t *dst_u, int dst_stride_u, uint8_t *dst_v, int dst_stride_v, int width, int height);
-    int32_t (*NV12ToARGB)(const uint8_t *src_y, int src_stride_y, const uint8_t *src_uv, int src_stride_uv,
-        uint8_t *dst_argb, int dst_stride_argb, int width, int height);
-    int32_t (*NV21ToARGB)(const uint8_t *src_y, int src_stride_y, const uint8_t *src_vu, int src_stride_vu,
-        uint8_t *dst_argb, int dst_stride_argb, int width, int height);
-    int32_t (*I420Copy)(const uint8_t *src_y, int src_stride_y, const uint8_t *src_u, int src_stride_u,
-        const uint8_t *src_v, int src_stride_v, uint8_t *dst_y, int dst_stride_y, uint8_t *dst_u, int dst_stride_u,
-        uint8_t *dst_v, int dst_stride_v, int width, int height);
+    int32_t (*ABGRToI420)(const uint8_t* src_abgr, int src_stride_abgr, uint8_t* dst_y, int dst_stride_y,
+        uint8_t* dst_u, int dst_stride_u, uint8_t* dst_v, int dst_stride_v, int width, int height);
+    int32_t (*NV12ToARGB)(const uint8_t* src_y, int src_stride_y, const uint8_t* src_uv, int src_stride_uv,
+        uint8_t* dst_argb, int dst_stride_argb, int width, int height);
+    int32_t (*NV21ToARGB)(const uint8_t* src_y, int src_stride_y, const uint8_t* src_vu, int src_stride_vu,
+        uint8_t* dst_argb, int dst_stride_argb, int width, int height);
+    int32_t (*I420Copy)(const uint8_t* src_y, int src_stride_y, const uint8_t* src_u, int src_stride_u,
+        const uint8_t* src_v, int src_stride_v, uint8_t* dst_y, int dst_stride_y, uint8_t* dst_u, int dst_stride_u,
+        uint8_t* dst_v, int dst_stride_v, int width, int height);
     int32_t (*NV12ToRGB565)(const uint8_t* src_y, int src_stride_y, const uint8_t* src_uv, int src_stride_uv,
         uint8_t* dst_rgb565, int dst_stride_rgb565, int width, int height);
     int32_t (*NV21ToNV12)(const uint8_t* src_y, int src_stride_y, const uint8_t* src_vu, int src_stride_vu,
         uint8_t* dst_y, int dst_stride_y, uint8_t* dst_uv, int dst_stride_uv, int width, int height);
     int32_t (*RGB565ToI420)(const uint8_t* src_rgb565, int src_stride_rgb565, uint8_t* dst_y, int dst_stride_y,
         uint8_t* dst_u, int dst_stride_u, uint8_t* dst_v, int dst_stride_v, int width, int height);
-    int32_t (*ARGBToBGRA)(const uint8_t* src_argb, int src_stride_argb, uint8_t* dst_bgra, int dst_stride_bgra,
-        int width, int height);
+    int32_t (*ARGBToBGRA)(
+        const uint8_t* src_argb, int src_stride_argb, uint8_t* dst_bgra, int dst_stride_bgra, int width, int height);
     int32_t (*RGB24ToI420)(const uint8_t* src_rgb24, int src_stride_rgb24, uint8_t* dst_y, int dst_stride_y,
         uint8_t* dst_u, int dst_stride_u, uint8_t* dst_v, int dst_stride_v, int width, int height);
     int32_t (*NV21ToI420)(const uint8_t* src_y, int src_stride_y, const uint8_t* src_vu, int src_stride_vu,
-        uint8_t* dst_y, int dst_stride_y, uint8_t* dst_u, int dst_stride_u, uint8_t* dst_v, int dst_stride_v,
-        int width, int height);
+        uint8_t* dst_y, int dst_stride_y, uint8_t* dst_u, int dst_stride_u, uint8_t* dst_v, int dst_stride_v, int width,
+        int height);
     int32_t (*I420ToRGB565Matrix)(const uint8_t* src_y, int src_stride_y, const uint8_t* src_u, int src_stride_u,
-        const uint8_t* src_v, int src_stride_v, uint8_t* dst_rgb565, int dst_stride_rgb565,
-        enum ColorSpace colorSpace, int width, int height);
+        const uint8_t* src_v, int src_stride_v, uint8_t* dst_rgb565, int dst_stride_rgb565, enum ColorSpace colorSpace,
+        int width, int height);
     int32_t (*I420ToABGR)(const uint8_t* src_y, int src_stride_y, const uint8_t* src_u, int src_stride_u,
-        const uint8_t* src_v, int src_stride_v, uint8_t* dst_abgr, int dst_stride_abgr,
-        int width, int height);
+        const uint8_t* src_v, int src_stride_v, uint8_t* dst_abgr, int dst_stride_abgr, int width, int height);
     int32_t (*NV21ToRAW)(const uint8_t* src_y, int src_stride_y, const uint8_t* src_vu, int src_stride_vu,
-        uint8_t* dst_raw, int dst_stride_raw,
-        int width, int height);
+        uint8_t* dst_raw, int dst_stride_raw, int width, int height);
     int32_t (*NV12ToRAW)(const uint8_t* src_y, int src_stride_y, const uint8_t* src_uv, int src_stride_uv,
-        uint8_t* dst_raw, int dst_stride_raw,
-        int width, int height);
+        uint8_t* dst_raw, int dst_stride_raw, int width, int height);
     int32_t (*I420ToI010)(const uint8_t* src_y, int src_stride_y, const uint8_t* src_u, int src_stride_u,
         const uint8_t* src_v, int src_stride_v, uint16_t* dst_y, int dst_stride_y, uint16_t* dst_u, int dst_stride_u,
         uint16_t* dst_v, int dst_stride_v, int width, int height);
     int32_t (*I010ToP010)(const uint16_t* src_y, int src_stride_y, const uint16_t* src_u, int src_stride_u,
-        const uint16_t* src_v, int src_stride_v, uint16_t* dst_y, int dst_stride_y, uint16_t* dst_uv,
-        int dst_stride_uv, int width, int height);
+        const uint16_t* src_v, int src_stride_v, uint16_t* dst_y, int dst_stride_y, uint16_t* dst_uv, int dst_stride_uv,
+        int width, int height);
     int32_t (*ARGBToI420)(const uint8_t* src_argb, int src_stride_argb, uint8_t* dst_y, int dst_stride_y,
         uint8_t* dst_u, int dst_stride_u, uint8_t* dst_v, int dst_stride_v, int width, int height);
-    int32_t (*AR30ToARGB)(const uint8_t* src_ar30, int src_stride_ar30, uint8_t* dst_argb, int dst_stride_argb,
-        int width, int height);
+    int32_t (*AR30ToARGB)(
+        const uint8_t* src_ar30, int src_stride_ar30, uint8_t* dst_argb, int dst_stride_argb, int width, int height);
     int32_t (*P010ToI010)(const uint16_t* src_y, int src_stride_y, const uint16_t* src_uv, int src_stride_uv,
         uint16_t* dst_y, int dst_stride_y, uint16_t* dst_u, int dst_stride_u, uint16_t* dst_v, int dst_stride_v,
         int width, int height);
@@ -150,11 +142,9 @@ struct ImageYuvConverter {
         uint16_t* dst_u, int dst_stride_u, uint16_t* dst_v, int dst_stride_v, int dst_width, int dst_height,
         enum FilterMode filtering);
     int32_t (*NV12Mirror)(const uint8_t* src_y, int src_stride_y, const uint8_t* src_uv, int src_stride_uv,
-        uint8_t* dst_y, int dst_stride_y, uint8_t* dst_uv, int dst_stride_uv,
-        int width, int height);
+        uint8_t* dst_y, int dst_stride_y, uint8_t* dst_uv, int dst_stride_uv, int width, int height);
     int32_t (*NV12Copy)(const uint8_t* src_y, int src_stride_y, const uint8_t* src_uv, int src_stride_uv,
-        uint8_t* dst_y, int dst_stride_y, uint8_t* dst_uv, int dst_stride_uv,
-        int width, int height);
+        uint8_t* dst_y, int dst_stride_y, uint8_t* dst_uv, int dst_stride_uv, int width, int height);
     int32_t (*NV12Scale)(const uint8_t* src_y, int src_stride_y, const uint8_t* src_uv, int src_stride_uv,
         int src_width, int src_height, uint8_t* dst_y, int dst_stride_y, uint8_t* dst_uv, int dst_stride_uv,
         int dst_width, int dst_height, enum FilterMode filtering);

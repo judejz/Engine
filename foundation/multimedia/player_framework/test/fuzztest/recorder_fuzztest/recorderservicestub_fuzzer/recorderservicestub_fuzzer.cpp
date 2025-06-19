@@ -30,26 +30,21 @@ using namespace Media;
 
 namespace OHOS {
 namespace Media {
-RecorderServiceStubFuzzer::RecorderServiceStubFuzzer()
-{
-}
+RecorderServiceStubFuzzer::RecorderServiceStubFuzzer() {}
 
-RecorderServiceStubFuzzer::~RecorderServiceStubFuzzer()
-{
-}
+RecorderServiceStubFuzzer::~RecorderServiceStubFuzzer() {}
 
 const int32_t SYSTEM_ABILITY_ID = 3002;
 const bool RUN_ON_CREATE = false;
-bool RecorderServiceStubFuzzer::FuzzRecorderOnRemoteRequest(uint8_t *data, size_t size)
+bool RecorderServiceStubFuzzer::FuzzRecorderOnRemoteRequest(uint8_t* data, size_t size)
 {
     if (data == nullptr || size < sizeof(int64_t)) {
         return true;
     }
-    std::shared_ptr<MediaServer> mediaServer =
-        std::make_shared<MediaServer>(SYSTEM_ABILITY_ID, RUN_ON_CREATE);
-    sptr<IRemoteObject> listener = new(std::nothrow) MediaListenerStubFuzzer();
-    sptr<IRemoteObject> recorder = mediaServer->GetSubSystemAbility(
-        IStandardMediaService::MediaSystemAbility::MEDIA_RECORDER, listener);
+    std::shared_ptr<MediaServer> mediaServer = std::make_shared<MediaServer>(SYSTEM_ABILITY_ID, RUN_ON_CREATE);
+    sptr<IRemoteObject> listener = new (std::nothrow) MediaListenerStubFuzzer();
+    sptr<IRemoteObject> recorder =
+        mediaServer->GetSubSystemAbility(IStandardMediaService::MediaSystemAbility::MEDIA_RECORDER, listener);
     if (recorder == nullptr) {
         return false;
     }
@@ -61,7 +56,7 @@ bool RecorderServiceStubFuzzer::FuzzRecorderOnRemoteRequest(uint8_t *data, size_
     }
 
     const int maxIpcNum = 50;
-    bool isWirteToken = size >0 && data[0] % 9 != 0;
+    bool isWirteToken = size > 0 && data[0] % 9 != 0;
     for (uint32_t code = 0; code <= maxIpcNum; code++) {
         MessageParcel msg;
         if (isWirteToken) {
@@ -76,9 +71,9 @@ bool RecorderServiceStubFuzzer::FuzzRecorderOnRemoteRequest(uint8_t *data, size_
 
     return true;
 }
-}
+} // namespace Media
 
-bool FuzzTestRecorderOnRemoteRequest(uint8_t *data, size_t size)
+bool FuzzTestRecorderOnRemoteRequest(uint8_t* data, size_t size)
 {
     if (data == nullptr) {
         return true;
@@ -90,10 +85,10 @@ bool FuzzTestRecorderOnRemoteRequest(uint8_t *data, size_t size)
     RecorderServiceStubFuzzer testRecorder;
     return testRecorder.FuzzRecorderOnRemoteRequest(data, size);
 }
-}
+} // namespace OHOS
 
 /* Fuzzer entry point */
-extern "C" int LLVMFuzzerTestOneInput(uint8_t *data, size_t size)
+extern "C" int LLVMFuzzerTestOneInput(uint8_t* data, size_t size)
 {
     /* Run your code on data */
     OHOS::FuzzTestRecorderOnRemoteRequest(data, size);

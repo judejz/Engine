@@ -48,9 +48,9 @@ struct FormatData {
         int64_t int64Val;
         float floatVal;
         double doubleVal;
-    } val = {0};
+    } val = { 0 };
     std::string stringVal = "";
-    uint8_t *addr = nullptr;
+    uint8_t* addr = nullptr;
     size_t size = 0;
 };
 
@@ -59,10 +59,10 @@ public:
     Format();
     ~Format();
 
-    Format(const Format &rhs);
-    Format(Format &&rhs) noexcept;
-    Format &operator=(const Format &rhs);
-    Format &operator=(Format &&rhs) noexcept;
+    Format(const Format& rhs);
+    Format(Format&& rhs) noexcept;
+    Format& operator=(const Format& rhs);
+    Format& operator=(Format&& rhs) noexcept;
 
     /**
      * @brief Sets metadata of the integer or boolean type.
@@ -73,7 +73,7 @@ public:
      * @since 10
      * @version 1.0
      */
-    bool PutIntValue(const std::string_view &key, int32_t value);
+    bool PutIntValue(const std::string_view& key, int32_t value);
 
     /**
      * @brief Sets metadata of the long integer type.
@@ -84,7 +84,7 @@ public:
      * @since 10
      * @version 1.0
      */
-    bool PutLongValue(const std::string_view &key, int64_t value);
+    bool PutLongValue(const std::string_view& key, int64_t value);
 
     /**
      * @brief Sets metadata of the single-precision floating-point type.
@@ -95,7 +95,7 @@ public:
      * @since 10
      * @version 1.0
      */
-    bool PutFloatValue(const std::string_view &key, float value);
+    bool PutFloatValue(const std::string_view& key, float value);
 
     /**
      * @brief Sets metadata of the double-precision floating-point type.
@@ -106,7 +106,7 @@ public:
      * @since 10
      * @version 1.0
      */
-    bool PutDoubleValue(const std::string_view &key, double value);
+    bool PutDoubleValue(const std::string_view& key, double value);
 
     /**
      * @brief Sets metadata of the string type.
@@ -117,7 +117,7 @@ public:
      * @since 10
      * @version 1.0
      */
-    bool PutStringValue(const std::string_view &key, const std::string_view &value);
+    bool PutStringValue(const std::string_view& key, const std::string_view& value);
 
     /**
      * @brief Sets metadata of the string type.
@@ -129,7 +129,7 @@ public:
      * @since 10
      * @version 1.0
      */
-    bool PutBuffer(const std::string_view &key, const uint8_t *addr, size_t size);
+    bool PutBuffer(const std::string_view& key, const uint8_t* addr, size_t size);
 
     /**
      * @brief Sets metadata of the format vector type.
@@ -140,7 +140,7 @@ public:
      * @since 10
      * @version 1.0
      */
-    bool PutFormatVector(const std::string_view &key, std::vector<Format> &value);
+    bool PutFormatVector(const std::string_view& key, std::vector<Format>& value);
 
     /**
      * @brief Obtains the metadata value of the integer or boolean type.
@@ -151,7 +151,7 @@ public:
      * @since 10
      * @version 1.0
      */
-    bool GetIntValue(const std::string_view &key, int32_t &value) const;
+    bool GetIntValue(const std::string_view& key, int32_t& value) const;
 
     /**
      * @brief Obtains the metadata value of the long integer type.
@@ -162,7 +162,7 @@ public:
      * @since 10
      * @version 1.0
      */
-    bool GetLongValue(const std::string_view &key, int64_t &value) const;
+    bool GetLongValue(const std::string_view& key, int64_t& value) const;
 
     /**
      * @brief Obtains the metadata value of the single-precision floating-point type.
@@ -174,7 +174,7 @@ public:
      * @since 10
      * @version 1.0
      */
-    bool GetFloatValue(const std::string_view &key, float &value) const;
+    bool GetFloatValue(const std::string_view& key, float& value) const;
 
     /**
      * @brief Obtains the metadata value of the double-precision floating-point type.
@@ -186,7 +186,7 @@ public:
      * @since 10
      * @version 1.0
      */
-    bool GetDoubleValue(const std::string_view &key, double &value) const;
+    bool GetDoubleValue(const std::string_view& key, double& value) const;
 
     /**
      * @brief Obtains the metadata value of the string type.
@@ -197,7 +197,7 @@ public:
      * @since 10
      * @version 1.0
      */
-    bool GetStringValue(const std::string_view &key, std::string &value) const;
+    bool GetStringValue(const std::string_view& key, std::string& value) const;
 
     /**
      * @brief Obtains the metadata value of the string type.
@@ -209,7 +209,7 @@ public:
      * @since 10
      * @version 1.0
      */
-    bool GetBuffer(const std::string_view &key, uint8_t **addr, size_t &size) const;
+    bool GetBuffer(const std::string_view& key, uint8_t** addr, size_t& size) const;
 
     /**
      * @brief Obtains the metadata value of the format vector type.
@@ -220,7 +220,7 @@ public:
      * @since 10
      * @version 1.0
      */
-    bool GetFormatVector(const std::string_view &key, std::vector<Format> &value) const;
+    bool GetFormatVector(const std::string_view& key, std::vector<Format>& value) const;
 
     /**
      * @brief Query whether the key exists in this Format.
@@ -229,7 +229,7 @@ public:
      * @return true
      * @return false
      */
-    bool ContainKey(const std::string_view &key) const;
+    bool ContainKey(const std::string_view& key) const;
 
     /**
      * @brief Get the value type for the key if the key exists in this Format.
@@ -237,14 +237,14 @@ public:
      * @param key Indicates the metadata key.
      * @return FormatDataType. If the key does not exists, return FORMAT_TYPE_NONE.
      */
-    FormatDataType GetValueType(const std::string_view &key) const;
+    FormatDataType GetValueType(const std::string_view& key) const;
 
     /**
      * @brief Remove the key from the Format
      *
      * @param keys the key will be removed.
      */
-    void RemoveKey(const std::string_view &key);
+    void RemoveKey(const std::string_view& key);
 
     /**
      * @brief A trick to enable the comparision between the std::string and std::string_view for
@@ -260,7 +260,7 @@ public:
      * @since 10
      * @version 1.0
      */
-    const FormatDataMap &GetFormatMap() const;
+    const FormatDataMap& GetFormatMap() const;
 
     /**
      * @brief A trick to enable the comparision between the std::string and std::string_view for
@@ -276,7 +276,7 @@ public:
      * @since 10
      * @version 1.0
      */
-    const FormatVectorMap &GetFormatVectorMap() const;
+    const FormatVectorMap& GetFormatVectorMap() const;
 
     /**
      * @brief Convert the metadata map to string.

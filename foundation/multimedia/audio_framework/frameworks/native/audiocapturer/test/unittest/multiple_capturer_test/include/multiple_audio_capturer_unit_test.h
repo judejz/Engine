@@ -23,18 +23,19 @@
 namespace OHOS {
 namespace AudioStandard {
 enum FOCUS_RULING {
-    START_NORMAL,  // start normal
-    START_FAIL,    // start fail
-    STOP_CAP1,     // current start ok, capture1 stop.
-    STOP_CAP2,     // current start ok, capture2 stop.
+    START_NORMAL, // start normal
+    START_FAIL,   // start fail
+    STOP_CAP1,    // current start ok, capture1 stop.
+    STOP_CAP2,    // current start ok, capture2 stop.
 };
 
 class MultipleAudioCapturerCallbackTest : public AudioCapturerCallback {
 public:
-    void OnInterrupt(const InterruptEvent &interruptEvent) override
+    void OnInterrupt(const InterruptEvent& interruptEvent) override
     {
         AUDIO_DEBUG_LOG("MultipleAudioCapturerCallbackTest: OnInterrupt Hint: %{public}d eventType: %{public}d,\
-            forceType: %{public}d", interruptEvent.hintType, interruptEvent.eventType, interruptEvent.forceType);
+            forceType: %{public}d",
+            interruptEvent.hintType, interruptEvent.eventType, interruptEvent.forceType);
         currInterruptEvent = interruptEvent;
     }
     void OnStateChange(const CapturerState state) override {}
@@ -58,8 +59,8 @@ public:
     // TearDown: Called after each test cases
     void TearDown(void);
 
-    static void AudioCapUnitTestFunc(std::unique_ptr<AudioCapturer> &audioCapturer,
-        std::shared_ptr<MultipleAudioCapturerCallbackTest> &cb, SourceType sourceType, bool isStarted = true);
+    static void AudioCapUnitTestFunc(std::unique_ptr<AudioCapturer>& audioCapturer,
+        std::shared_ptr<MultipleAudioCapturerCallbackTest>& cb, SourceType sourceType, bool isStarted = true);
     static void TestUnitFunc(SourceType s1, SourceType s2, FOCUS_RULING exp1, SourceType s3, FOCUS_RULING exp2);
 };
 } // namespace AudioStandard

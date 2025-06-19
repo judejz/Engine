@@ -44,48 +44,43 @@ using namespace DistributedDB;
 
 namespace DistributedDBUnitTest {
 namespace {
-    const std::string CREATE_LOCAL_TABLE_SQL =
-        "CREATE TABLE IF NOT EXISTS local_data(" \
-        "key BLOB PRIMARY KEY," \
-        "value BLOB," \
-        "timestamp INT," \
-        "hash_key BLOB);";
+const std::string CREATE_LOCAL_TABLE_SQL = "CREATE TABLE IF NOT EXISTS local_data("
+                                           "key BLOB PRIMARY KEY,"
+                                           "value BLOB,"
+                                           "timestamp INT,"
+                                           "hash_key BLOB);";
 
-    const std::string CREATE_META_TABLE_SQL =
-        "CREATE TABLE IF NOT EXISTS meta_data("  \
-        "key    BLOB PRIMARY KEY  NOT NULL," \
-        "value  BLOB);";
+const std::string CREATE_META_TABLE_SQL = "CREATE TABLE IF NOT EXISTS meta_data("
+                                          "key    BLOB PRIMARY KEY  NOT NULL,"
+                                          "value  BLOB);";
 
-    const std::string CREATE_SYNC_TABLE_SQL =
-        "CREATE TABLE IF NOT EXISTS sync_data(" \
-        "key         BLOB NOT NULL," \
-        "value       BLOB," \
-        "timestamp   INT  NOT NULL," \
-        "flag        INT  NOT NULL," \
-        "device      BLOB," \
-        "ori_device  BLOB," \
-        "hash_key    BLOB PRIMARY KEY NOT NULL," \
-        "w_timestamp INT);";
+const std::string CREATE_SYNC_TABLE_SQL = "CREATE TABLE IF NOT EXISTS sync_data("
+                                          "key         BLOB NOT NULL,"
+                                          "value       BLOB,"
+                                          "timestamp   INT  NOT NULL,"
+                                          "flag        INT  NOT NULL,"
+                                          "device      BLOB,"
+                                          "ori_device  BLOB,"
+                                          "hash_key    BLOB PRIMARY KEY NOT NULL,"
+                                          "w_timestamp INT);";
 
-    const std::string CREATE_SYNC_TABLE_INDEX_SQL =
-        "CREATE INDEX IF NOT EXISTS key_index ON sync_data (key);";
+const std::string CREATE_SYNC_TABLE_INDEX_SQL = "CREATE INDEX IF NOT EXISTS key_index ON sync_data (key);";
 
-    const std::string CREATE_TABLE_SQL =
-        "CREATE TABLE IF NOT EXISTS version_data(key BLOB, value BLOB, oper_flag INTEGER, version INTEGER, " \
-        "timestamp INTEGER, ori_timestamp INTEGER, hash_key BLOB, " \
-        "PRIMARY key(hash_key, version));";
+const std::string CREATE_TABLE_SQL =
+    "CREATE TABLE IF NOT EXISTS version_data(key BLOB, value BLOB, oper_flag INTEGER, version INTEGER, "
+    "timestamp INTEGER, ori_timestamp INTEGER, hash_key BLOB, "
+    "PRIMARY key(hash_key, version));";
 
-    const std::string CREATE_SQL =
-        "CREATE TABLE IF NOT EXISTS data(key BLOB PRIMARY key, value BLOB);";
+const std::string CREATE_SQL = "CREATE TABLE IF NOT EXISTS data(key BLOB PRIMARY key, value BLOB);";
 
-    bool CompareEntry(const DistributedDB::Entry &a, const DistributedDB::Entry &b)
-    {
-        return (a.key < b.key);
-    }
+bool CompareEntry(const DistributedDB::Entry& a, const DistributedDB::Entry& b)
+{
+    return (a.key < b.key);
 }
+} // namespace
 
 // OpenDbProperties.uri do not need
-int DistributedDBToolsUnitTest::CreateMockSingleDb(DatabaseInfo &dbInfo, OpenDbProperties &properties)
+int DistributedDBToolsUnitTest::CreateMockSingleDb(DatabaseInfo& dbInfo, OpenDbProperties& properties)
 {
     std::string identifier = dbInfo.userId + "-" + dbInfo.appId + "-" + dbInfo.storeId;
     std::string hashIdentifier = DBCommon::TransferHashString(identifier);
@@ -101,19 +96,15 @@ int DistributedDBToolsUnitTest::CreateMockSingleDb(DatabaseInfo &dbInfo, OpenDbP
         return errCode;
     }
 
-    properties.uri = dbInfo.dir + "/" + identifierName + "/" +
-        DBConstant::SINGLE_SUB_DIR + "/" + DBConstant::SINGLE_VER_DATA_STORE + DBConstant::DB_EXTENSION;
+    properties.uri = dbInfo.dir + "/" + identifierName + "/" + DBConstant::SINGLE_SUB_DIR + "/" +
+                     DBConstant::SINGLE_VER_DATA_STORE + DBConstant::DB_EXTENSION;
     if (properties.sqls.empty()) {
-        std::vector<std::string> defaultCreateTableSqls = {
-            CREATE_LOCAL_TABLE_SQL,
-            CREATE_META_TABLE_SQL,
-            CREATE_SYNC_TABLE_SQL,
-            CREATE_SYNC_TABLE_INDEX_SQL
-        };
+        std::vector<std::string> defaultCreateTableSqls = { CREATE_LOCAL_TABLE_SQL, CREATE_META_TABLE_SQL,
+            CREATE_SYNC_TABLE_SQL, CREATE_SYNC_TABLE_INDEX_SQL };
         properties.sqls = defaultCreateTableSqls;
     }
 
-    sqlite3 *db = nullptr;
+    sqlite3* db = nullptr;
     errCode = SQLiteUtils::OpenDatabase(properties, db);
     if (errCode != E_OK) {
         return errCode;
@@ -128,9 +119,9 @@ int DistributedDBToolsUnitTest::CreateMockSingleDb(DatabaseInfo &dbInfo, OpenDbP
     return errCode;
 }
 
-static int CreatMockMultiDb(OpenDbProperties &properties, DatabaseInfo &dbInfo)
+static int CreatMockMultiDb(OpenDbProperties& properties, DatabaseInfo& dbInfo)
 {
-    sqlite3 *db = nullptr;
+    sqlite3* db = nullptr;
     (void)SQLiteUtils::OpenDatabase(properties, db);
     int errCode = SQLiteUtils::SetUserVer(properties, dbInfo.dbUserVersion);
     (void)sqlite3_close_v2(db);
@@ -141,24 +132,24 @@ static int CreatMockMultiDb(OpenDbProperties &properties, DatabaseInfo &dbInfo)
     return errCode;
 }
 
-int DistributedDBToolsUnitTest::OpenMockMultiDb(DatabaseInfo &dbInfo, OpenDbProperties &properties)
+int DistributedDBToolsUnitTest::OpenMockMultiDb(DatabaseInfo& dbInfo, OpenDbProperties& properties)
 {
     std::string identifier = dbInfo.userId + "-" + dbInfo.appId + "-" + dbInfo.storeId;
     std::string hashIdentifier = DBCommon::TransferHashString(identifier);
     std::string identifierName = DBCommon::TransferStringToHex(hashIdentifier);
 
     OpenDbProperties commitProperties = properties;
-    commitProperties.uri = dbInfo.dir + "/" + identifierName + "/" + DBConstant::MULTI_SUB_DIR +
-        "/commit_logs" + DBConstant::DB_EXTENSION;
+    commitProperties.uri =
+        dbInfo.dir + "/" + identifierName + "/" + DBConstant::MULTI_SUB_DIR + "/commit_logs" + DBConstant::DB_EXTENSION;
 
-    commitProperties.sqls = {CREATE_SQL};
+    commitProperties.sqls = { CREATE_SQL };
 
     OpenDbProperties kvStorageProperties = commitProperties;
-    kvStorageProperties.uri = dbInfo.dir + "/" + identifierName + "/" +
-        DBConstant::MULTI_SUB_DIR + "/value_storage" + DBConstant::DB_EXTENSION;
+    kvStorageProperties.uri = dbInfo.dir + "/" + identifierName + "/" + DBConstant::MULTI_SUB_DIR + "/value_storage" +
+                              DBConstant::DB_EXTENSION;
     OpenDbProperties metaStorageProperties = commitProperties;
-    metaStorageProperties.uri = dbInfo.dir + "/" + identifierName + "/" +
-        DBConstant::MULTI_SUB_DIR + "/meta_storage" + DBConstant::DB_EXTENSION;
+    metaStorageProperties.uri = dbInfo.dir + "/" + identifierName + "/" + DBConstant::MULTI_SUB_DIR + "/meta_storage" +
+                                DBConstant::DB_EXTENSION;
 
     // test code, Don't needpay too much attention to exception handling
     int errCode = CreatMockMultiDb(properties, dbInfo);
@@ -180,7 +171,7 @@ int DistributedDBToolsUnitTest::OpenMockMultiDb(DatabaseInfo &dbInfo, OpenDbProp
 }
 
 // OpenDbProperties.uri do not need
-int DistributedDBToolsUnitTest::CreateMockMultiDb(DatabaseInfo &dbInfo, OpenDbProperties &properties)
+int DistributedDBToolsUnitTest::CreateMockMultiDb(DatabaseInfo& dbInfo, OpenDbProperties& properties)
 {
     std::string identifier = dbInfo.userId + "-" + dbInfo.appId + "-" + dbInfo.storeId;
     std::string hashIdentifier = DBCommon::TransferHashString(identifier);
@@ -196,11 +187,11 @@ int DistributedDBToolsUnitTest::CreateMockMultiDb(DatabaseInfo &dbInfo, OpenDbPr
         return errCode;
     }
 
-    properties.uri = dbInfo.dir + "/" + identifierName + "/" + DBConstant::MULTI_SUB_DIR +
-        "/" + DBConstant::MULTI_VER_DATA_STORE + DBConstant::DB_EXTENSION;
+    properties.uri = dbInfo.dir + "/" + identifierName + "/" + DBConstant::MULTI_SUB_DIR + "/" +
+                     DBConstant::MULTI_VER_DATA_STORE + DBConstant::DB_EXTENSION;
 
     if (properties.sqls.empty()) {
-        properties.sqls = {CREATE_TABLE_SQL};
+        properties.sqls = { CREATE_TABLE_SQL };
     }
 
     OpenMockMultiDb(dbInfo, properties);
@@ -220,11 +211,11 @@ int DistributedDBToolsUnitTest::GetResourceDir(std::string& dir)
     return E_OK;
 }
 
-int DistributedDBToolsUnitTest::GetCurrentDir(std::string &dir)
+int DistributedDBToolsUnitTest::GetCurrentDir(std::string& dir)
 {
     static const int maxFileLength = 1024;
     dir = "";
-    char buffer[maxFileLength] = {0};
+    char buffer[maxFileLength] = { 0 };
     int length = readlink("/proc/self/exe", buffer, maxFileLength);
     if (length < 0 || length >= maxFileLength) {
         LOGE("read directory err length:%d", length);
@@ -243,14 +234,14 @@ int DistributedDBToolsUnitTest::GetCurrentDir(std::string &dir)
     return E_OK;
 }
 
-void DistributedDBToolsUnitTest::TestDirInit(std::string &dir)
+void DistributedDBToolsUnitTest::TestDirInit(std::string& dir)
 {
     if (GetCurrentDir(dir) != E_OK) {
         dir = "/";
     }
 
     dir.append("testDbDir");
-    DIR *dirTmp = opendir(dir.c_str());
+    DIR* dirTmp = opendir(dir.c_str());
     if (dirTmp == nullptr) {
         if (OS::MakeDBDirectory(dir) != 0) {
             LOGI("MakeDirectory err!");
@@ -262,7 +253,7 @@ void DistributedDBToolsUnitTest::TestDirInit(std::string &dir)
     }
 }
 
-int DistributedDBToolsUnitTest::RemoveTestDbFiles(const std::string &dir)
+int DistributedDBToolsUnitTest::RemoveTestDbFiles(const std::string& dir)
 {
     bool isExisted = OS::CheckPathExistence(dir);
     if (!isExisted) {
@@ -271,8 +262,8 @@ int DistributedDBToolsUnitTest::RemoveTestDbFiles(const std::string &dir)
 
     int nFile = 0;
     std::string dirName;
-    struct dirent *direntPtr = nullptr;
-    DIR *dirPtr = opendir(dir.c_str());
+    struct dirent* direntPtr = nullptr;
+    DIR* dirPtr = opendir(dir.c_str());
     if (dirPtr == nullptr) {
         LOGE("opendir error!");
         return -E_INVALID_PATH;
@@ -306,14 +297,14 @@ int DistributedDBToolsUnitTest::RemoveTestDbFiles(const std::string &dir)
 
 #ifndef OMIT_MULTI_VER
 void DistributedDBToolsUnitTest::KvStoreDelegateCallback(
-    DBStatus statusSrc, KvStoreDelegate *kvStoreSrc, DBStatus &statusDst, KvStoreDelegate *&kvStoreDst)
+    DBStatus statusSrc, KvStoreDelegate* kvStoreSrc, DBStatus& statusDst, KvStoreDelegate*& kvStoreDst)
 {
     statusDst = statusSrc;
     kvStoreDst = kvStoreSrc;
 }
 
 void DistributedDBToolsUnitTest::SnapshotDelegateCallback(
-    DBStatus statusSrc, KvStoreSnapshotDelegate* snapshot, DBStatus &statusDst, KvStoreSnapshotDelegate *&snapshotDst)
+    DBStatus statusSrc, KvStoreSnapshotDelegate* snapshot, DBStatus& statusDst, KvStoreSnapshotDelegate*& snapshotDst)
 {
     statusDst = statusSrc;
     snapshotDst = snapshot;
@@ -321,21 +312,21 @@ void DistributedDBToolsUnitTest::SnapshotDelegateCallback(
 #endif
 
 void DistributedDBToolsUnitTest::KvStoreNbDelegateCallback(
-    DBStatus statusSrc, KvStoreNbDelegate* kvStoreSrc, DBStatus &statusDst, KvStoreNbDelegate *&kvStoreDst)
+    DBStatus statusSrc, KvStoreNbDelegate* kvStoreSrc, DBStatus& statusDst, KvStoreNbDelegate*& kvStoreDst)
 {
     statusDst = statusSrc;
     kvStoreDst = kvStoreSrc;
 }
 
 void DistributedDBToolsUnitTest::ValueCallback(
-    DBStatus statusSrc, const Value &valueSrc, DBStatus &statusDst, Value &valueDst)
+    DBStatus statusSrc, const Value& valueSrc, DBStatus& statusDst, Value& valueDst)
 {
     statusDst = statusSrc;
     valueDst = valueSrc;
 }
 
-void DistributedDBToolsUnitTest::EntryVectorCallback(DBStatus statusSrc, const std::vector<Entry> &entrySrc,
-    DBStatus &statusDst, unsigned long &matchSize, std::vector<Entry> &entryDst)
+void DistributedDBToolsUnitTest::EntryVectorCallback(DBStatus statusSrc, const std::vector<Entry>& entrySrc,
+    DBStatus& statusDst, unsigned long& matchSize, std::vector<Entry>& entryDst)
 {
     statusDst = statusSrc;
     matchSize = static_cast<unsigned long>(entrySrc.size());
@@ -343,7 +334,7 @@ void DistributedDBToolsUnitTest::EntryVectorCallback(DBStatus statusSrc, const s
 }
 
 // size need bigger than prefixkey length
-std::vector<uint8_t> DistributedDBToolsUnitTest::GetRandPrefixKey(const std::vector<uint8_t> &prefixKey, uint32_t size)
+std::vector<uint8_t> DistributedDBToolsUnitTest::GetRandPrefixKey(const std::vector<uint8_t>& prefixKey, uint32_t size)
 {
     std::vector<uint8_t> value;
     if (size <= prefixKey.size()) {
@@ -355,7 +346,7 @@ std::vector<uint8_t> DistributedDBToolsUnitTest::GetRandPrefixKey(const std::vec
     return res;
 }
 
-void DistributedDBToolsUnitTest::GetRandomKeyValue(std::vector<uint8_t> &value, uint32_t defaultSize)
+void DistributedDBToolsUnitTest::GetRandomKeyValue(std::vector<uint8_t>& value, uint32_t defaultSize)
 {
     uint32_t randSize = 0;
     if (defaultSize == 0) {
@@ -370,7 +361,7 @@ void DistributedDBToolsUnitTest::GetRandomKeyValue(std::vector<uint8_t> &value, 
     RAND_bytes(value.data(), randSize);
 }
 
-bool DistributedDBToolsUnitTest::IsValueEqual(const DistributedDB::Value &read, const DistributedDB::Value &origin)
+bool DistributedDBToolsUnitTest::IsValueEqual(const DistributedDB::Value& read, const DistributedDB::Value& origin)
 {
     if (read != origin) {
         DBCommon::PrintHexVector(read, __LINE__, "read");
@@ -381,8 +372,8 @@ bool DistributedDBToolsUnitTest::IsValueEqual(const DistributedDB::Value &read, 
     return true;
 }
 
-bool DistributedDBToolsUnitTest::IsEntryEqual(const DistributedDB::Entry &entryOrg,
-    const DistributedDB::Entry &entryRet)
+bool DistributedDBToolsUnitTest::IsEntryEqual(
+    const DistributedDB::Entry& entryOrg, const DistributedDB::Entry& entryRet)
 {
     if (entryOrg.key != entryRet.key) {
         LOGD("key not equal, entryOrg key size is [%zu], entryRet key size is [%zu]", entryOrg.key.size(),
@@ -399,11 +390,10 @@ bool DistributedDBToolsUnitTest::IsEntryEqual(const DistributedDB::Entry &entryO
     return true;
 }
 
-bool DistributedDBToolsUnitTest::IsEntriesEqual(const std::vector<DistributedDB::Entry> &entriesOrg,
-    const std::vector<DistributedDB::Entry> &entriesRet, bool needSort)
+bool DistributedDBToolsUnitTest::IsEntriesEqual(const std::vector<DistributedDB::Entry>& entriesOrg,
+    const std::vector<DistributedDB::Entry>& entriesRet, bool needSort)
 {
-    LOGD("entriesOrg size is [%zu], entriesRet size is [%zu]", entriesOrg.size(),
-        entriesRet.size());
+    LOGD("entriesOrg size is [%zu], entriesRet size is [%zu]", entriesOrg.size(), entriesRet.size());
 
     if (entriesOrg.size() != entriesRet.size()) {
         return false;
@@ -430,18 +420,17 @@ bool DistributedDBToolsUnitTest::IsEntriesEqual(const std::vector<DistributedDB:
     return true;
 }
 
-bool DistributedDBToolsUnitTest::CheckObserverResult(const std::vector<DistributedDB::Entry> &orgEntries,
-    const std::list<DistributedDB::Entry> &resultLst)
+bool DistributedDBToolsUnitTest::CheckObserverResult(
+    const std::vector<DistributedDB::Entry>& orgEntries, const std::list<DistributedDB::Entry>& resultLst)
 {
-    LOGD("orgEntries.size() is [%zu], resultLst.size() is [%zu]", orgEntries.size(),
-        resultLst.size());
+    LOGD("orgEntries.size() is [%zu], resultLst.size() is [%zu]", orgEntries.size(), resultLst.size());
 
     if (orgEntries.size() != resultLst.size()) {
         return false;
     }
 
     int index = 0;
-    for (const auto &entry : resultLst) {
+    for (const auto& entry : resultLst) {
         if (entry.key != orgEntries[index].key) {
             LOGE("CheckObserverResult failed, key of index[%d] not match", index);
             return false;
@@ -456,11 +445,11 @@ bool DistributedDBToolsUnitTest::CheckObserverResult(const std::vector<Distribut
     return true;
 }
 
-bool DistributedDBToolsUnitTest::IsEntryExist(const DistributedDB::Entry &entry,
-    const std::vector<DistributedDB::Entry> &entries)
+bool DistributedDBToolsUnitTest::IsEntryExist(
+    const DistributedDB::Entry& entry, const std::vector<DistributedDB::Entry>& entries)
 {
     std::set<std::vector<uint8_t>> sets;
-    for (const auto &iter : entries) {
+    for (const auto& iter : entries) {
         sets.insert(iter.key);
     }
 
@@ -469,7 +458,7 @@ bool DistributedDBToolsUnitTest::IsEntryExist(const DistributedDB::Entry &entry,
     }
     sets.clear();
     bool isFound = false;
-    for (const auto &iter : entries) {
+    for (const auto& iter : entries) {
         if (entry.key == iter.key) {
             if (entry.value == iter.value) {
                 isFound = true;
@@ -480,11 +469,11 @@ bool DistributedDBToolsUnitTest::IsEntryExist(const DistributedDB::Entry &entry,
     return isFound;
 }
 
-bool DistributedDBToolsUnitTest::IsItemValueExist(const DistributedDB::DataItem &item,
-    const std::vector<DistributedDB::DataItem> &items)
+bool DistributedDBToolsUnitTest::IsItemValueExist(
+    const DistributedDB::DataItem& item, const std::vector<DistributedDB::DataItem>& items)
 {
     std::set<Key> sets;
-    for (const auto &iter : items) {
+    for (const auto& iter : items) {
         sets.insert(iter.key);
     }
 
@@ -493,7 +482,7 @@ bool DistributedDBToolsUnitTest::IsItemValueExist(const DistributedDB::DataItem 
     }
     sets.clear();
     bool isFound = false;
-    for (const auto &iter : items) {
+    for (const auto& iter : items) {
         if (item.key == iter.key) {
             if (item.value == iter.value) {
                 isFound = true;
@@ -504,11 +493,11 @@ bool DistributedDBToolsUnitTest::IsItemValueExist(const DistributedDB::DataItem 
     return isFound;
 }
 
-bool DistributedDBToolsUnitTest::IsKvEntryExist(const DistributedDB::Entry &entry,
-    const std::vector<DistributedDB::Entry> &entries)
+bool DistributedDBToolsUnitTest::IsKvEntryExist(
+    const DistributedDB::Entry& entry, const std::vector<DistributedDB::Entry>& entries)
 {
     std::set<std::vector<uint8_t>> sets;
-    for (const auto &iter : entries) {
+    for (const auto& iter : entries) {
         sets.insert(iter.key);
     }
 
@@ -517,7 +506,7 @@ bool DistributedDBToolsUnitTest::IsKvEntryExist(const DistributedDB::Entry &entr
     }
     sets.clear();
     bool isFound = false;
-    for (const auto &iter : entries) {
+    for (const auto& iter : entries) {
         if (entry.key == iter.key) {
             if (entry.value == iter.value) {
                 isFound = true;
@@ -529,8 +518,8 @@ bool DistributedDBToolsUnitTest::IsKvEntryExist(const DistributedDB::Entry &entr
     return isFound;
 }
 
-int DistributedDBToolsUnitTest::ModifyDatabaseFile(const std::string &fileDir, uint64_t modifyPos,
-    uint32_t modifyCnt, uint32_t value)
+int DistributedDBToolsUnitTest::ModifyDatabaseFile(
+    const std::string& fileDir, uint64_t modifyPos, uint32_t modifyCnt, uint32_t value)
 {
     LOGI("Modify database file:%s", fileDir.c_str());
     std::fstream dataFile(fileDir, std::fstream::binary | std::fstream::out | std::fstream::in);
@@ -563,7 +552,7 @@ int DistributedDBToolsUnitTest::ModifyDatabaseFile(const std::string &fileDir, u
         return -E_UNEXPECTED_DATA;
     }
     for (uint32_t i = 0; i < modifyCnt; i++) {
-        if (!dataFile.write(reinterpret_cast<char *>(&value), sizeof(uint32_t))) {
+        if (!dataFile.write(reinterpret_cast<char*>(&value), sizeof(uint32_t))) {
             return -E_UNEXPECTED_DATA;
         }
     }
@@ -572,43 +561,43 @@ int DistributedDBToolsUnitTest::ModifyDatabaseFile(const std::string &fileDir, u
     return E_OK;
 }
 
-int DistributedDBToolsUnitTest::GetSyncDataTest(const SyncInputArg &syncInputArg, SQLiteSingleVerNaturalStore *store,
-    std::vector<DataItem> &dataItems, ContinueToken &continueStmtToken)
+int DistributedDBToolsUnitTest::GetSyncDataTest(const SyncInputArg& syncInputArg, SQLiteSingleVerNaturalStore* store,
+    std::vector<DataItem>& dataItems, ContinueToken& continueStmtToken)
 {
-    std::vector<SingleVerKvEntry *> entries;
-    DataSizeSpecInfo syncDataSizeInfo = {syncInputArg.blockSize_, DBConstant::MAX_HPMODE_PACK_ITEM_SIZE};
-    int errCode = store->GetSyncData(syncInputArg.begin_, syncInputArg.end_, entries,
-        continueStmtToken, syncDataSizeInfo);
+    std::vector<SingleVerKvEntry*> entries;
+    DataSizeSpecInfo syncDataSizeInfo = { syncInputArg.blockSize_, DBConstant::MAX_HPMODE_PACK_ITEM_SIZE };
+    int errCode =
+        store->GetSyncData(syncInputArg.begin_, syncInputArg.end_, entries, continueStmtToken, syncDataSizeInfo);
 
     ConvertSingleVerEntryToItems(entries, dataItems);
     return errCode;
 }
 
-int DistributedDBToolsUnitTest::GetSyncDataNextTest(SQLiteSingleVerNaturalStore *store, uint32_t blockSize,
-    std::vector<DataItem> &dataItems, ContinueToken &continueStmtToken)
+int DistributedDBToolsUnitTest::GetSyncDataNextTest(SQLiteSingleVerNaturalStore* store, uint32_t blockSize,
+    std::vector<DataItem>& dataItems, ContinueToken& continueStmtToken)
 {
-    std::vector<SingleVerKvEntry *> entries;
-    DataSizeSpecInfo syncDataSizeInfo = {blockSize, DBConstant::MAX_HPMODE_PACK_ITEM_SIZE};
+    std::vector<SingleVerKvEntry*> entries;
+    DataSizeSpecInfo syncDataSizeInfo = { blockSize, DBConstant::MAX_HPMODE_PACK_ITEM_SIZE };
     int errCode = store->GetSyncDataNext(entries, continueStmtToken, syncDataSizeInfo);
 
     ConvertSingleVerEntryToItems(entries, dataItems);
     return errCode;
 }
 
-int DistributedDBToolsUnitTest::PutSyncDataTest(SQLiteSingleVerNaturalStore *store,
-    const std::vector<DataItem> &dataItems, const std::string &deviceName)
+int DistributedDBToolsUnitTest::PutSyncDataTest(
+    SQLiteSingleVerNaturalStore* store, const std::vector<DataItem>& dataItems, const std::string& deviceName)
 {
     QueryObject query(Query::Select());
     return PutSyncDataTest(store, dataItems, deviceName, query);
 }
 
-int DistributedDBToolsUnitTest::PutSyncDataTest(SQLiteSingleVerNaturalStore *store,
-    const std::vector<DataItem> &dataItems, const std::string &deviceName, const QueryObject &query)
+int DistributedDBToolsUnitTest::PutSyncDataTest(SQLiteSingleVerNaturalStore* store,
+    const std::vector<DataItem>& dataItems, const std::string& deviceName, const QueryObject& query)
 {
-    std::vector<SingleVerKvEntry *> entries;
+    std::vector<SingleVerKvEntry*> entries;
     std::vector<DistributedDB::DataItem> items = dataItems;
-    for (auto &item : items) {
-        auto *entry = new (std::nothrow) GenericSingleVerKvEntry();
+    for (auto& item : items) {
+        auto* entry = new (std::nothrow) GenericSingleVerKvEntry();
         if (entry == nullptr) {
             ReleaseSingleVerEntry(entries);
             return -E_OUT_OF_MEMORY;
@@ -623,12 +612,12 @@ int DistributedDBToolsUnitTest::PutSyncDataTest(SQLiteSingleVerNaturalStore *sto
     return errCode;
 }
 
-int DistributedDBToolsUnitTest::ConvertItemsToSingleVerEntry(const std::vector<DistributedDB::DataItem> &dataItems,
-    std::vector<DistributedDB::SingleVerKvEntry *> &entries)
+int DistributedDBToolsUnitTest::ConvertItemsToSingleVerEntry(
+    const std::vector<DistributedDB::DataItem>& dataItems, std::vector<DistributedDB::SingleVerKvEntry*>& entries)
 {
     std::vector<DistributedDB::DataItem> items = dataItems;
-    for (auto &item : items) {
-        GenericSingleVerKvEntry *entry = new (std::nothrow) GenericSingleVerKvEntry();
+    for (auto& item : items) {
+        GenericSingleVerKvEntry* entry = new (std::nothrow) GenericSingleVerKvEntry();
         if (entry == nullptr) {
             ReleaseSingleVerEntry(entries);
             return -E_OUT_OF_MEMORY;
@@ -639,11 +628,11 @@ int DistributedDBToolsUnitTest::ConvertItemsToSingleVerEntry(const std::vector<D
     return E_OK;
 }
 
-void DistributedDBToolsUnitTest::ConvertSingleVerEntryToItems(std::vector<DistributedDB::SingleVerKvEntry *> &entries,
-    std::vector<DistributedDB::DataItem> &dataItems)
+void DistributedDBToolsUnitTest::ConvertSingleVerEntryToItems(
+    std::vector<DistributedDB::SingleVerKvEntry*>& entries, std::vector<DistributedDB::DataItem>& dataItems)
 {
-    for (auto &itemEntry : entries) {
-        GenericSingleVerKvEntry *entry = reinterpret_cast<GenericSingleVerKvEntry *>(itemEntry);
+    for (auto& itemEntry : entries) {
+        GenericSingleVerKvEntry* entry = reinterpret_cast<GenericSingleVerKvEntry*>(itemEntry);
         if (entry != nullptr) {
             DataItem item;
             item.origDev = entry->GetOrigDevice();
@@ -660,16 +649,16 @@ void DistributedDBToolsUnitTest::ConvertSingleVerEntryToItems(std::vector<Distri
     entries.clear();
 }
 
-void DistributedDBToolsUnitTest::ReleaseSingleVerEntry(std::vector<DistributedDB::SingleVerKvEntry *> &entries)
+void DistributedDBToolsUnitTest::ReleaseSingleVerEntry(std::vector<DistributedDB::SingleVerKvEntry*>& entries)
 {
-    for (auto &item : entries) {
+    for (auto& item : entries) {
         delete item;
         item = nullptr;
     }
     entries.clear();
 }
 
-void DistributedDBToolsUnitTest::CalcHash(const std::vector<uint8_t> &value, std::vector<uint8_t> &hashValue)
+void DistributedDBToolsUnitTest::CalcHash(const std::vector<uint8_t>& value, std::vector<uint8_t>& hashValue)
 {
     ValueHashCalc hashCalc;
     hashCalc.Initialize();
@@ -679,29 +668,25 @@ void DistributedDBToolsUnitTest::CalcHash(const std::vector<uint8_t> &value, std
 
 void DistributedDBToolsUnitTest::Dump()
 {
-    constexpr const char *rightDumpParam = "--database";
-    constexpr const char *ignoreDumpParam = "ignore-param";
+    constexpr const char* rightDumpParam = "--database";
+    constexpr const char* ignoreDumpParam = "ignore-param";
     const std::u16string u16DumpRightParam =
         std::wstring_convert<std::codecvt_utf8_utf16<char16_t>, char16_t> {}.from_bytes(rightDumpParam);
     const std::u16string u16DumpIgnoreParam =
         std::wstring_convert<std::codecvt_utf8_utf16<char16_t>, char16_t> {}.from_bytes(ignoreDumpParam);
-    std::vector<std::u16string> params = {
-        u16DumpRightParam,
-        u16DumpIgnoreParam
-    };
+    std::vector<std::u16string> params = { u16DumpRightParam, u16DumpIgnoreParam };
     // print to std::cout
     RuntimeConfig::Dump(0, params);
 }
 
-std::string DistributedDBToolsUnitTest::GetKvNbStoreDirectory(const std::string &identifier,
-    const std::string &dbFilePath, const std::string &dbDir)
+std::string DistributedDBToolsUnitTest::GetKvNbStoreDirectory(
+    const std::string& identifier, const std::string& dbFilePath, const std::string& dbDir)
 {
     std::string identifierName = DBCommon::TransferStringToHex(identifier);
     return dbDir + "/" + identifierName + "/" + dbFilePath;
 }
 
-KvStoreObserverUnitTest::KvStoreObserverUnitTest() : callCount_(0), isCleared_(false)
-{}
+KvStoreObserverUnitTest::KvStoreObserverUnitTest() : callCount_(0), isCleared_(false) {}
 
 void KvStoreObserverUnitTest::OnChange(const KvStoreChangedData& data)
 {
@@ -714,20 +699,20 @@ void KvStoreObserverUnitTest::OnChange(const KvStoreChangedData& data)
     LOGD("Onchange() called success!");
 }
 
-void KvStoreObserverUnitTest::OnChange(const DistributedDB::StoreChangedData &data)
+void KvStoreObserverUnitTest::OnChange(const DistributedDB::StoreChangedData& data)
 {
     (void)data;
     KvStoreObserver::OnChange(data);
 }
 
-void KvStoreObserverUnitTest::OnChange(DistributedDB::StoreObserver::StoreChangedInfo &&data)
+void KvStoreObserverUnitTest::OnChange(DistributedDB::StoreObserver::StoreChangedInfo&& data)
 {
     (void)data;
     KvStoreObserver::OnChange(std::move(data));
 }
 
-void KvStoreObserverUnitTest::OnChange(DistributedDB::Origin origin, const std::string &originalId,
-    DistributedDB::ChangedData &&data)
+void KvStoreObserverUnitTest::OnChange(
+    DistributedDB::Origin origin, const std::string& originalId, DistributedDB::ChangedData&& data)
 {
     (void)origin;
     (void)originalId;
@@ -749,17 +734,17 @@ unsigned long KvStoreObserverUnitTest::GetCallCount() const
     return callCount_;
 }
 
-const std::list<Entry> &KvStoreObserverUnitTest::GetEntriesInserted() const
+const std::list<Entry>& KvStoreObserverUnitTest::GetEntriesInserted() const
 {
     return inserted_;
 }
 
-const std::list<Entry> &KvStoreObserverUnitTest::GetEntriesUpdated() const
+const std::list<Entry>& KvStoreObserverUnitTest::GetEntriesUpdated() const
 {
     return updated_;
 }
 
-const std::list<Entry> &KvStoreObserverUnitTest::GetEntriesDeleted() const
+const std::list<Entry>& KvStoreObserverUnitTest::GetEntriesDeleted() const
 {
     return deleted_;
 }
@@ -769,9 +754,7 @@ bool KvStoreObserverUnitTest::IsCleared() const
     return isCleared_;
 }
 
-RelationalStoreObserverUnitTest::RelationalStoreObserverUnitTest() : callCount_(0)
-{
-}
+RelationalStoreObserverUnitTest::RelationalStoreObserverUnitTest() : callCount_(0) {}
 
 unsigned long RelationalStoreObserverUnitTest::GetCallCount() const
 {
@@ -783,7 +766,7 @@ unsigned long RelationalStoreObserverUnitTest::GetCloudCallCount() const
     return cloudCallCount_;
 }
 
-void RelationalStoreObserverUnitTest::OnChange(const StoreChangedData &data)
+void RelationalStoreObserverUnitTest::OnChange(const StoreChangedData& data)
 {
     callCount_++;
     changeDevice_ = data.GetDataChangeDevice();
@@ -793,7 +776,7 @@ void RelationalStoreObserverUnitTest::OnChange(const StoreChangedData &data)
 }
 
 void RelationalStoreObserverUnitTest::OnChange(
-    DistributedDB::Origin origin, const std::string &originalId, DistributedDB::ChangedData &&data)
+    DistributedDB::Origin origin, const std::string& originalId, DistributedDB::ChangedData&& data)
 {
     cloudCallCount_++;
     savedChangedData_[data.tableName] = data;
@@ -810,12 +793,12 @@ void RelationalStoreObserverUnitTest::SetCallbackDetailsType(uint32_t type)
     detailsType_ = type;
 }
 
-void RelationalStoreObserverUnitTest::SetExpectedResult(const DistributedDB::ChangedData &changedData)
+void RelationalStoreObserverUnitTest::SetExpectedResult(const DistributedDB::ChangedData& changedData)
 {
     expectedChangedData_[changedData.tableName] = changedData;
 }
 
-static bool IsPrimaryKeyEq(DistributedDB::Type &input, DistributedDB::Type &expected)
+static bool IsPrimaryKeyEq(DistributedDB::Type& input, DistributedDB::Type& expected)
 {
     if (input.index() != expected.index()) {
         return false;
@@ -849,8 +832,7 @@ static bool IsPrimaryKeyEq(DistributedDB::Type &input, DistributedDB::Type &expe
     return true;
 }
 
-static bool IsPrimaryDataEq(
-    uint64_t type, DistributedDB::ChangedData &input, DistributedDB::ChangedData &expected)
+static bool IsPrimaryDataEq(uint64_t type, DistributedDB::ChangedData& input, DistributedDB::ChangedData& expected)
 {
     for (size_t m = 0; m < input.primaryData[type].size(); m++) {
         if (m >= expected.primaryData[type].size()) {
@@ -870,7 +852,7 @@ static bool IsPrimaryDataEq(
     return true;
 }
 
-static bool IsAllTypePrimaryDataEq(DistributedDB::ChangedData &input, DistributedDB::ChangedData &expected)
+static bool IsAllTypePrimaryDataEq(DistributedDB::ChangedData& input, DistributedDB::ChangedData& expected)
 {
     for (uint64_t type = ChangeType::OP_INSERT; type < ChangeType::OP_BUTT; ++type) {
         if (!IsPrimaryDataEq(type, input, expected)) {
@@ -880,7 +862,7 @@ static bool IsAllTypePrimaryDataEq(DistributedDB::ChangedData &input, Distribute
     return true;
 }
 
-static bool isChangedDataEq(DistributedDB::ChangedData &input, DistributedDB::ChangedData &expected)
+static bool isChangedDataEq(DistributedDB::ChangedData& input, DistributedDB::ChangedData& expected)
 {
     if (input.tableName != expected.tableName) {
         return false;
@@ -942,56 +924,58 @@ DistributedDB::StoreProperty RelationalStoreObserverUnitTest::GetStoreProperty()
     return storeProperty_;
 }
 
-DBStatus DistributedDBToolsUnitTest::SyncTest(KvStoreNbDelegate* delegate,
-    const std::vector<std::string>& devices, SyncMode mode,
-    std::map<std::string, DBStatus>& statuses, const Query &query)
+DBStatus DistributedDBToolsUnitTest::SyncTest(KvStoreNbDelegate* delegate, const std::vector<std::string>& devices,
+    SyncMode mode, std::map<std::string, DBStatus>& statuses, const Query& query)
 {
     statuses.clear();
-    DBStatus callStatus = delegate->Sync(devices, mode,
+    DBStatus callStatus = delegate->Sync(
+        devices, mode,
         [&statuses, this](const std::map<std::string, DBStatus>& statusMap) {
             statuses = statusMap;
             std::unique_lock<std::mutex> innerlock(this->syncLock_);
             this->syncCondVar_.notify_one();
-        }, query, false);
+        },
+        query, false);
 
     std::unique_lock<std::mutex> lock(syncLock_);
     syncCondVar_.wait(lock, [callStatus, &statuses]() {
-            if (callStatus != OK) {
-                return true;
-            }
-            return !statuses.empty();
-        });
+        if (callStatus != OK) {
+            return true;
+        }
+        return !statuses.empty();
+    });
     return callStatus;
 }
 
-DBStatus DistributedDBToolsUnitTest::SyncTest(KvStoreNbDelegate* delegate,
-    const std::vector<std::string>& devices, SyncMode mode,
-    std::map<std::string, DBStatus>& statuses, bool wait)
+DBStatus DistributedDBToolsUnitTest::SyncTest(KvStoreNbDelegate* delegate, const std::vector<std::string>& devices,
+    SyncMode mode, std::map<std::string, DBStatus>& statuses, bool wait)
 {
     statuses.clear();
-    DBStatus callStatus = delegate->Sync(devices, mode,
+    DBStatus callStatus = delegate->Sync(
+        devices, mode,
         [&statuses, this](const std::map<std::string, DBStatus>& statusMap) {
             statuses = statusMap;
             std::unique_lock<std::mutex> innerlock(this->syncLock_);
             this->syncCondVar_.notify_one();
-        }, wait);
+        },
+        wait);
     if (!wait) {
         std::unique_lock<std::mutex> lock(syncLock_);
         syncCondVar_.wait(lock, [callStatus, &statuses]() {
-                if (callStatus != OK) {
-                    return true;
-                }
-                if (statuses.size() != 0) {
-                    return true;
-                }
-                return false;
-            });
-        }
+            if (callStatus != OK) {
+                return true;
+            }
+            if (statuses.size() != 0) {
+                return true;
+            }
+            return false;
+        });
+    }
     return callStatus;
 }
 
-void KvStoreCorruptInfo::CorruptCallBack(const std::string &appId, const std::string &userId,
-    const std::string &storeId)
+void KvStoreCorruptInfo::CorruptCallBack(
+    const std::string& appId, const std::string& userId, const std::string& storeId)
 {
     DatabaseInfo databaseInfo;
     databaseInfo.appId = appId;
@@ -1006,13 +990,11 @@ size_t KvStoreCorruptInfo::GetDatabaseInfoSize() const
     return databaseInfoVect_.size();
 }
 
-bool KvStoreCorruptInfo::IsDataBaseCorrupted(const std::string &appId, const std::string &userId,
-    const std::string &storeId) const
+bool KvStoreCorruptInfo::IsDataBaseCorrupted(
+    const std::string& appId, const std::string& userId, const std::string& storeId) const
 {
-    for (const auto &item : databaseInfoVect_) {
-        if (item.appId == appId &&
-            item.userId == userId &&
-            item.storeId == storeId) {
+    for (const auto& item : databaseInfoVect_) {
+        if (item.appId == appId && item.userId == userId && item.storeId == storeId) {
             return true;
         }
     }
@@ -1042,15 +1024,14 @@ int64_t DistributedDBToolsUnitTest::GetRandInt64(const int64_t randMin, const in
 
 void DistributedDBToolsUnitTest::PrintTestCaseInfo()
 {
-    testing::UnitTest *test = testing::UnitTest::GetInstance();
+    testing::UnitTest* test = testing::UnitTest::GetInstance();
     ASSERT_NE(test, nullptr);
-    const testing::TestInfo *testInfo = test->current_test_info();
+    const testing::TestInfo* testInfo = test->current_test_info();
     ASSERT_NE(testInfo, nullptr);
     LOGI("Start unit test: %s.%s", testInfo->test_case_name(), testInfo->name());
 }
 
-int DistributedDBToolsUnitTest::BuildMessage(const DataSyncMessageInfo &messageInfo,
-    DistributedDB::Message *&message)
+int DistributedDBToolsUnitTest::BuildMessage(const DataSyncMessageInfo& messageInfo, DistributedDB::Message*& message)
 {
     auto packet = new (std::nothrow) DataRequestPacket;
     if (packet == nullptr) {
@@ -1064,7 +1045,7 @@ int DistributedDBToolsUnitTest::BuildMessage(const DataSyncMessageInfo &messageI
     }
     packet->SetBasicInfo(messageInfo.sendCode_, messageInfo.version_, messageInfo.mode_);
     packet->SetWaterMark(messageInfo.localMark_, messageInfo.peerMark_, messageInfo.deleteMark_);
-    std::vector<uint64_t> reserved {messageInfo.packetId_};
+    std::vector<uint64_t> reserved { messageInfo.packetId_ };
     packet->SetReserved(reserved);
     message->SetMessageType(messageInfo.messageType_);
     message->SetSessionId(messageInfo.sessionId_);
@@ -1073,10 +1054,10 @@ int DistributedDBToolsUnitTest::BuildMessage(const DataSyncMessageInfo &messageI
     return E_OK;
 }
 
-sqlite3 *RelationalTestUtils::CreateDataBase(const std::string &dbUri)
+sqlite3* RelationalTestUtils::CreateDataBase(const std::string& dbUri)
 {
     LOGD("Create database: %s", dbUri.c_str());
-    sqlite3 *db = nullptr;
+    sqlite3* db = nullptr;
     if (int r = sqlite3_open_v2(dbUri.c_str(), &db, SQLITE_OPEN_READWRITE | SQLITE_OPEN_CREATE, nullptr) != SQLITE_OK) {
         LOGE("Open database [%s] failed. %d", dbUri.c_str(), r);
         if (db != nullptr) {
@@ -1087,12 +1068,12 @@ sqlite3 *RelationalTestUtils::CreateDataBase(const std::string &dbUri)
     return db;
 }
 
-int RelationalTestUtils::ExecSql(sqlite3 *db, const std::string &sql)
+int RelationalTestUtils::ExecSql(sqlite3* db, const std::string& sql)
 {
     if (db == nullptr || sql.empty()) {
         return -E_INVALID_ARGS;
     }
-    char *errMsg = nullptr;
+    char* errMsg = nullptr;
     int errCode = sqlite3_exec(db, sql.c_str(), nullptr, nullptr, &errMsg);
     if (errCode != SQLITE_OK && errMsg != nullptr) {
         LOGE("Execute sql failed. %d err: %s", errCode, errMsg);
@@ -1101,15 +1082,15 @@ int RelationalTestUtils::ExecSql(sqlite3 *db, const std::string &sql)
     return errCode;
 }
 
-int RelationalTestUtils::ExecSql(sqlite3 *db, const std::string &sql,
-    const std::function<int (sqlite3_stmt *)> &bindCallback, const std::function<int (sqlite3_stmt *)> &resultCallback)
+int RelationalTestUtils::ExecSql(sqlite3* db, const std::string& sql,
+    const std::function<int(sqlite3_stmt*)>& bindCallback, const std::function<int(sqlite3_stmt*)>& resultCallback)
 {
     if (db == nullptr || sql.empty()) {
         return -E_INVALID_ARGS;
     }
 
     bool bindFinish = true;
-    sqlite3_stmt *stmt = nullptr;
+    sqlite3_stmt* stmt = nullptr;
     int errCode = SQLiteUtils::GetStatement(db, sql, stmt);
     if (errCode != E_OK) {
         goto END;
@@ -1148,7 +1129,7 @@ END:
     return errCode;
 }
 
-void RelationalTestUtils::CreateDeviceTable(sqlite3 *db, const std::string &table, const std::string &device)
+void RelationalTestUtils::CreateDeviceTable(sqlite3* db, const std::string& table, const std::string& device)
 {
     ASSERT_NE(db, nullptr);
     std::string deviceTable = DBCommon::GetDistributedTableName(device, table);
@@ -1158,12 +1139,12 @@ void RelationalTestUtils::CreateDeviceTable(sqlite3 *db, const std::string &tabl
     EXPECT_EQ(SQLiteUtils::CloneIndexes(db, table, deviceTable), E_OK);
 }
 
-int RelationalTestUtils::CheckSqlResult(sqlite3 *db, const std::string &sql, bool &result)
+int RelationalTestUtils::CheckSqlResult(sqlite3* db, const std::string& sql, bool& result)
 {
     if (db == nullptr || sql.empty()) {
         return -E_INVALID_ARGS;
     }
-    sqlite3_stmt *stmt = nullptr;
+    sqlite3_stmt* stmt = nullptr;
     int errCode = SQLiteUtils::GetStatement(db, sql, stmt);
     if (errCode != E_OK) {
         goto END;
@@ -1182,7 +1163,7 @@ END:
     return errCode;
 }
 
-int RelationalTestUtils::CheckTableRecords(sqlite3 *db, const std::string &table)
+int RelationalTestUtils::CheckTableRecords(sqlite3* db, const std::string& table)
 {
     if (db == nullptr || table.empty()) {
         return -E_INVALID_ARGS;
@@ -1190,7 +1171,7 @@ int RelationalTestUtils::CheckTableRecords(sqlite3 *db, const std::string &table
     int count = -1;
     std::string sql = "select count(1) from " + table + ";";
 
-    sqlite3_stmt *stmt = nullptr;
+    sqlite3_stmt* stmt = nullptr;
     int errCode = SQLiteUtils::GetStatement(db, sql, stmt);
     if (errCode != E_OK) {
         goto END;
@@ -1205,14 +1186,14 @@ END:
     return count;
 }
 
-int RelationalTestUtils::GetMetaData(sqlite3 *db, const DistributedDB::Key &key, DistributedDB::Value &value)
+int RelationalTestUtils::GetMetaData(sqlite3* db, const DistributedDB::Key& key, DistributedDB::Value& value)
 {
     if (db == nullptr) {
         return -E_INVALID_ARGS;
     }
 
     std::string sql = "SELECT value FROM " + DBConstant::RELATIONAL_PREFIX + "metadata WHERE key = ?;";
-    sqlite3_stmt *stmt = nullptr;
+    sqlite3_stmt* stmt = nullptr;
     int errCode = SQLiteUtils::GetStatement(db, sql, stmt);
     if (errCode != E_OK) {
         goto END;
@@ -1231,14 +1212,14 @@ END:
     return errCode;
 }
 
-int RelationalTestUtils::SetMetaData(sqlite3 *db, const DistributedDB::Key &key, const DistributedDB::Value &value)
+int RelationalTestUtils::SetMetaData(sqlite3* db, const DistributedDB::Key& key, const DistributedDB::Value& value)
 {
     if (db == nullptr) {
         return -E_INVALID_ARGS;
     }
 
     std::string sql = "INSERT OR REPLACE INTO " + DBConstant::RELATIONAL_PREFIX + "metadata VALUES (?, ?);";
-    sqlite3_stmt *stmt = nullptr;
+    sqlite3_stmt* stmt = nullptr;
     int errCode = SQLiteUtils::GetStatement(db, sql, stmt);
     if (errCode != E_OK) {
         goto END;
@@ -1261,16 +1242,16 @@ END:
     return SQLiteUtils::MapSQLiteErrno(errCode);
 }
 
-void RelationalTestUtils::CloudBlockSync(const DistributedDB::Query &query,
-    DistributedDB::RelationalStoreDelegate *delegate, DistributedDB::DBStatus expect,
+void RelationalTestUtils::CloudBlockSync(const DistributedDB::Query& query,
+    DistributedDB::RelationalStoreDelegate* delegate, DistributedDB::DBStatus expect,
     DistributedDB::DBStatus callbackExpect)
 {
     ASSERT_NE(delegate, nullptr);
     std::mutex dataMutex;
     std::condition_variable cv;
     bool finish = false;
-    auto callback = [callbackExpect, &cv, &dataMutex, &finish](const std::map<std::string, SyncProcess> &process) {
-        for (const auto &item: process) {
+    auto callback = [callbackExpect, &cv, &dataMutex, &finish](const std::map<std::string, SyncProcess>& process) {
+        for (const auto& item : process) {
             if (item.second.process == DistributedDB::FINISHED) {
                 {
                     std::lock_guard<std::mutex> autoLock(dataMutex);
@@ -1286,23 +1267,21 @@ void RelationalTestUtils::CloudBlockSync(const DistributedDB::Query &query,
         return;
     }
     std::unique_lock<std::mutex> uniqueLock(dataMutex);
-    cv.wait(uniqueLock, [&finish]() {
-        return finish;
-    });
+    cv.wait(uniqueLock, [&finish]() { return finish; });
 }
 
-int RelationalTestUtils::SelectData(sqlite3 *db, const DistributedDB::TableSchema &schema,
-    std::vector<DistributedDB::VBucket> &data)
+int RelationalTestUtils::SelectData(
+    sqlite3* db, const DistributedDB::TableSchema& schema, std::vector<DistributedDB::VBucket>& data)
 {
     LOGD("[RelationalTestUtils] Begin select data");
     int errCode = E_OK;
     std::string selectSql = "SELECT ";
-    for (const auto &field : schema.fields) {
+    for (const auto& field : schema.fields) {
         selectSql += field.colName + ",";
     }
     selectSql.pop_back();
     selectSql += " FROM " + schema.name;
-    sqlite3_stmt *statement = nullptr;
+    sqlite3_stmt* statement = nullptr;
     errCode = SQLiteUtils::GetStatement(db, selectSql, statement);
     if (errCode != E_OK) {
         LOGE("[RelationalTestUtils] Prepare statement failed %d", errCode);
@@ -1310,8 +1289,7 @@ int RelationalTestUtils::SelectData(sqlite3 *db, const DistributedDB::TableSchem
     }
     do {
         errCode = SQLiteUtils::StepWithRetry(statement, false);
-        errCode = (errCode == -SQLITE_ROW) ? E_OK :
-            (errCode == -SQLITE_DONE) ? -E_FINISHED : errCode;
+        errCode = (errCode == -SQLITE_ROW) ? E_OK : (errCode == -SQLITE_DONE) ? -E_FINISHED : errCode;
         if (errCode != E_OK) {
             break;
         }
@@ -1336,8 +1314,8 @@ int RelationalTestUtils::SelectData(sqlite3 *db, const DistributedDB::TableSchem
     return errCode != E_OK ? errCode : err;
 }
 
-DistributedDB::Assets RelationalTestUtils::GetAssets(const DistributedDB::Type &value,
-    const std::shared_ptr<DistributedDB::ICloudDataTranslate> &translate, bool isAsset)
+DistributedDB::Assets RelationalTestUtils::GetAssets(const DistributedDB::Type& value,
+    const std::shared_ptr<DistributedDB::ICloudDataTranslate>& translate, bool isAsset)
 {
     DistributedDB::Assets assets;
     if (value.index() == TYPE_INDEX<Assets>) {
@@ -1358,7 +1336,7 @@ DistributedDB::Assets RelationalTestUtils::GetAssets(const DistributedDB::Type &
 }
 
 DistributedDB::DBStatus RelationalTestUtils::InsertCloudRecord(int64_t begin, int64_t count,
-    const std::string &tableName, const std::shared_ptr<DistributedDB::VirtualCloudDb> &cloudDbPtr, int32_t assetCount)
+    const std::string& tableName, const std::shared_ptr<DistributedDB::VirtualCloudDb>& cloudDbPtr, int32_t assetCount)
 {
     if (cloudDbPtr == nullptr) {
         LOGE("[RelationalTestUtils] Not support insert cloud with null");
@@ -1383,18 +1361,18 @@ DistributedDB::DBStatus RelationalTestUtils::InsertCloudRecord(int64_t begin, in
         data.insert_or_assign("assets", assets);
         record.push_back(data);
         VBucket log;
-        log.insert_or_assign(DistributedDB::CloudDbConstant::CREATE_FIELD, static_cast<int64_t>(
-            now / DistributedDB::CloudDbConstant::TEN_THOUSAND));
-        log.insert_or_assign(DistributedDB::CloudDbConstant::MODIFY_FIELD, static_cast<int64_t>(
-            now / DistributedDB::CloudDbConstant::TEN_THOUSAND));
+        log.insert_or_assign(DistributedDB::CloudDbConstant::CREATE_FIELD,
+            static_cast<int64_t>(now / DistributedDB::CloudDbConstant::TEN_THOUSAND));
+        log.insert_or_assign(DistributedDB::CloudDbConstant::MODIFY_FIELD,
+            static_cast<int64_t>(now / DistributedDB::CloudDbConstant::TEN_THOUSAND));
         log.insert_or_assign(DistributedDB::CloudDbConstant::DELETE_FIELD, false);
         extend.push_back(log);
     }
     return cloudDbPtr->BatchInsert(tableName, std::move(record), extend);
 }
 
-std::vector<DistributedDB::Assets> RelationalTestUtils::GetAllAssets(sqlite3 *db,
-    const DistributedDB::TableSchema &schema, const std::shared_ptr<DistributedDB::ICloudDataTranslate> &translate)
+std::vector<DistributedDB::Assets> RelationalTestUtils::GetAllAssets(sqlite3* db,
+    const DistributedDB::TableSchema& schema, const std::shared_ptr<DistributedDB::ICloudDataTranslate>& translate)
 {
     std::vector<DistributedDB::Assets> res;
     if (db == nullptr || translate == nullptr) {
@@ -1404,15 +1382,15 @@ std::vector<DistributedDB::Assets> RelationalTestUtils::GetAllAssets(sqlite3 *db
     std::vector<VBucket> allData;
     EXPECT_EQ(RelationalTestUtils::SelectData(db, schema, allData), E_OK);
     std::map<std::string, int32_t> assetFields;
-    for (const auto &field : schema.fields) {
+    for (const auto& field : schema.fields) {
         if (field.type != TYPE_INDEX<Asset> && field.type != TYPE_INDEX<Assets>) {
             continue;
         }
         assetFields[field.colName] = field.type;
     }
-    for (const auto &oneRow : allData) {
+    for (const auto& oneRow : allData) {
         Assets assets;
-        for (const auto &[col, data] : oneRow) {
+        for (const auto& [col, data] : oneRow) {
             if (assetFields.find(col) == assetFields.end()) {
                 continue;
             }
@@ -1424,8 +1402,8 @@ std::vector<DistributedDB::Assets> RelationalTestUtils::GetAllAssets(sqlite3 *db
     return res;
 }
 
-int RelationalTestUtils::GetRecordLog(sqlite3 *db, const std::string &tableName,
-    std::vector<DistributedDB::VBucket> &records)
+int RelationalTestUtils::GetRecordLog(
+    sqlite3* db, const std::string& tableName, std::vector<DistributedDB::VBucket>& records)
 {
     DistributedDB::TableSchema schema;
     schema.name = DBCommon::GetLogTableName(tableName);
@@ -1443,18 +1421,18 @@ int RelationalTestUtils::GetRecordLog(sqlite3 *db, const std::string &tableName,
     return SelectData(db, schema, records);
 }
 
-int RelationalTestUtils::DeleteRecord(sqlite3 *db, const std::string &tableName,
-    const std::vector<std::map<std::string, std::string>> &conditions)
+int RelationalTestUtils::DeleteRecord(
+    sqlite3* db, const std::string& tableName, const std::vector<std::map<std::string, std::string>>& conditions)
 {
     if (db == nullptr || tableName.empty()) {
         LOGE("[RelationalTestUtils] db is null or table is empty");
         return -E_INVALID_ARGS;
     }
     int errCode = E_OK;
-    for (const auto &condition : conditions) {
+    for (const auto& condition : conditions) {
         std::string deleteSql = "DELETE FROM " + tableName + " WHERE ";
         int count = 0;
-        for (const auto &[col, value] : condition) {
+        for (const auto& [col, value] : condition) {
             if (count > 0) {
                 deleteSql += " AND ";
             }
@@ -1476,8 +1454,8 @@ bool DBInfoHandleTest::IsSupport()
     return localIsSupport_;
 }
 
-bool DBInfoHandleTest::IsNeedAutoSync(const std::string &userId, const std::string &appId, const std::string &storeId,
-    const DeviceInfos &devInfo)
+bool DBInfoHandleTest::IsNeedAutoSync(
+    const std::string& userId, const std::string& appId, const std::string& storeId, const DeviceInfos& devInfo)
 {
     std::lock_guard<std::mutex> autoLock(autoSyncMutex_);
     return isNeedAutoSync_;

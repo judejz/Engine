@@ -40,13 +40,12 @@ RepeatVirtualScrollCaches::RepeatVirtualScrollCaches(
     const std::function<std::list<std::string>(uint32_t, uint32_t)>& onGetKeys4Range,
     const std::function<std::list<std::string>(uint32_t, uint32_t)>& onGetTypes4Range)
     : cacheCountL24ttype_(cacheCountL24ttype), // each ttype incl default has own L2 cache size
-      // request TS to create new sub-tree for given index or update existing
-      // update subtree cached for (old) index
-      // API might need to change to tell which old item to update
+                                               // request TS to create new sub-tree for given index or update existing
+                                               // update subtree cached for (old) index
+                                               // API might need to change to tell which old item to update
       onCreateNode_(onCreateNode), onUpdateNode_(onUpdateNode), onGetTypes4Range_(onGetTypes4Range),
       onGetKeys4Range_(onGetKeys4Range)
-{
-}
+{}
 
 std::optional<std::string> RepeatVirtualScrollCaches::GetKey4Index(uint32_t index, bool allowFetch)
 {
@@ -77,8 +76,8 @@ bool RepeatVirtualScrollCaches::FetchMoreKeysTTypes(uint32_t from, uint32_t to)
         to = (to < lastActiveRanges_[0].second) ? lastActiveRanges_[0].second : to;
     }
 
-    TAG_LOGD(AceLogTag::ACE_REPEAT, "from:%{public}d, to:%{public}d",
-        static_cast<int32_t>(from),  static_cast<int32_t>(to));
+    TAG_LOGD(
+        AceLogTag::ACE_REPEAT, "from:%{public}d, to:%{public}d", static_cast<int32_t>(from), static_cast<int32_t>(to));
 
     // always request the same range for keys and ttype
     // optimism by merging the two calls into one
@@ -88,13 +87,13 @@ bool RepeatVirtualScrollCaches::FetchMoreKeysTTypes(uint32_t from, uint32_t to)
         TAG_LOGE(AceLogTag::ACE_REPEAT,
             "fail to fetch keys and/or ttyypes: requested range %{public}d - %{public}d. "
             "Received number of keys: %{public}d, of ttypes: %{public}d",
-            static_cast<int32_t>(from), static_cast<int32_t>(to),
-            static_cast<int32_t>(keysFrom.size()), static_cast<int32_t>(ttypesFrom.size()));
-            return false;
+            static_cast<int32_t>(from), static_cast<int32_t>(to), static_cast<int32_t>(keysFrom.size()),
+            static_cast<int32_t>(ttypesFrom.size()));
+        return false;
     }
     TAG_LOGD(AceLogTag::ACE_REPEAT,
-        "Received number of keys: %{public}d, of ttypes: %{public}d:",
-        static_cast<int32_t>(keysFrom.size()), static_cast<int32_t>(ttypesFrom.size()));
+        "Received number of keys: %{public}d, of ttypes: %{public}d:", static_cast<int32_t>(keysFrom.size()),
+        static_cast<int32_t>(ttypesFrom.size()));
 
     // fill-in index <-> key maps
     auto from1 = from;
@@ -105,7 +104,7 @@ bool RepeatVirtualScrollCaches::FetchMoreKeysTTypes(uint32_t from, uint32_t to)
         const auto cacheItemIter = node4key_.find(key);
         if (cacheItemIter != node4key_.end()) {
             // TS onGetKeys4Range_ has made any needed updates for this key -> UINode
-            cacheItemIter->second.isValid=true;
+            cacheItemIter->second.isValid = true;
         }
         from1++;
     }
@@ -121,7 +120,7 @@ bool RepeatVirtualScrollCaches::FetchMoreKeysTTypes(uint32_t from, uint32_t to)
     if (isRebuildingKeyCaches) {
         // check for each L1 entry if its key is includes in newly received keys
         // only keep these in L1
-        RebuildL1WithKey([&](const std::string &key) { return index4Key_.find(key) != index4Key_.end(); });
+        RebuildL1WithKey([&](const std::string& key) { return index4Key_.find(key) != index4Key_.end(); });
     }
 
     // false when nothing was fetched
@@ -144,15 +143,14 @@ RefPtr<UINode> RepeatVirtualScrollCaches::GetCachedNode4Index(uint32_t index)
     auto uiNode = node4Key.value().item;
     const auto& node4Ttype = GetCachedNode4Key4Ttype(key, ttype);
     if (node4Ttype != uiNode) {
-    // STATE_MGMT_NOTE check if the node4Ttype is a nullptr instead
+        // STATE_MGMT_NOTE check if the node4Ttype is a nullptr instead
         // UINode for key exists, but the requested ttype is different from the ttype used
         // to render the returned UINode
         // STATE_MGMT_NOTE how to handle ?
         TAG_LOGD(AceLogTag::ACE_REPEAT,
             "index %{public}d -> %{public}s, templateId %{public}s, "
             "found UINode %{public}s that has been created from a different template.",
-            static_cast<int32_t>(index), key.value().c_str(),
-            ttype.value().c_str(), DumpUINode(uiNode).c_str());
+            static_cast<int32_t>(index), key.value().c_str(), ttype.value().c_str(), DumpUINode(uiNode).c_str());
         // mark as not valid, needs fresh render or update other UINode
         // what to do with existing item?
         // STATE_MGMT_NOTE: Can not just del like this?
@@ -216,17 +214,17 @@ void RepeatVirtualScrollCaches::InvalidateKeyAndTTypeCaches()
  */
 RefPtr<UINode> RepeatVirtualScrollCaches::UpdateFromL2(uint32_t forIndex)
 {
-    TAG_LOGD(AceLogTag::ACE_REPEAT, "forIndex:%{public}d",  static_cast<int32_t>(forIndex));
+    TAG_LOGD(AceLogTag::ACE_REPEAT, "forIndex:%{public}d", static_cast<int32_t>(forIndex));
 
     const auto iterTType = ttype4index_.find(forIndex);
     if (iterTType == ttype4index_.end()) {
-        TAG_LOGD(AceLogTag::ACE_REPEAT, "no ttype for index %{public}d",  static_cast<int32_t>(forIndex));
+        TAG_LOGD(AceLogTag::ACE_REPEAT, "no ttype for index %{public}d", static_cast<int32_t>(forIndex));
         return nullptr;
     }
     const auto& ttype = iterTType->second;
     const auto iterNewKey = key4index_.find(forIndex);
     if (iterNewKey == key4index_.end()) {
-        TAG_LOGD(AceLogTag::ACE_REPEAT, "no key for index %{public}d",  static_cast<int32_t>(forIndex));
+        TAG_LOGD(AceLogTag::ACE_REPEAT, "no key for index %{public}d", static_cast<int32_t>(forIndex));
         return nullptr;
     }
     const std::string& forKey = iterNewKey->second;
@@ -234,8 +232,7 @@ RefPtr<UINode> RepeatVirtualScrollCaches::UpdateFromL2(uint32_t forIndex)
     const auto& oldKey = GetL2KeyToUpdate(ttype);
     if (!oldKey) {
         // no key for this ttype available to update
-        TAG_LOGD(AceLogTag::ACE_REPEAT,
-            "for index %{public}d, ttype %{public}s, no UINode found to update",
+        TAG_LOGD(AceLogTag::ACE_REPEAT, "for index %{public}d, ttype %{public}s, no UINode found to update",
             static_cast<int32_t>(forIndex), ttype.c_str());
         return nullptr;
     }
@@ -262,18 +259,18 @@ void RepeatVirtualScrollCaches::UpdateSameKeyItem(const std::string& key, uint32
 
 RefPtr<UINode> RepeatVirtualScrollCaches::CreateNewNode(uint32_t forIndex)
 {
-    TAG_LOGD(AceLogTag::ACE_REPEAT, "forIndex: %{public}d",  static_cast<int32_t>(forIndex));
+    TAG_LOGD(AceLogTag::ACE_REPEAT, "forIndex: %{public}d", static_cast<int32_t>(forIndex));
 
     // get key
     const auto iter = key4index_.find(forIndex);
     if (iter == key4index_.end()) {
-        TAG_LOGE(AceLogTag::ACE_REPEAT, "fail to create node of %{public}d",  static_cast<int32_t>(forIndex));
+        TAG_LOGE(AceLogTag::ACE_REPEAT, "fail to create node of %{public}d", static_cast<int32_t>(forIndex));
         return nullptr;
     }
     const auto& forKey = iter->second;
 
-    ACE_SCOPED_TRACE("RepeatVirtualScrollCaches::CreateNewNode index[%d] -> key[%s]",
-        static_cast<int32_t>(forIndex), forKey.c_str());
+    ACE_SCOPED_TRACE("RepeatVirtualScrollCaches::CreateNewNode index[%d] -> key[%s]", static_cast<int32_t>(forIndex),
+        forKey.c_str());
 
     // see if node already created, just for safety
     const auto nodeIter = node4key_.find(forKey);
@@ -466,8 +463,7 @@ int32_t RepeatVirtualScrollCaches::GetFrameNodeIndex(const RefPtr<FrameNode>& fr
  * the given ttype must match the template type the UINode for this key
  * has been rendered for (this info is available from node4key4ttype_)
  */
-std::optional<std::string> RepeatVirtualScrollCaches::GetL2KeyToUpdate(
-    const std::optional<std::string>& ttype) const
+std::optional<std::string> RepeatVirtualScrollCaches::GetL2KeyToUpdate(const std::optional<std::string>& ttype) const
 {
     if (!ttype.has_value()) {
         return std::nullopt;
@@ -481,13 +477,11 @@ std::optional<std::string> RepeatVirtualScrollCaches::GetL2KeyToUpdate(
     std::set<std::string, KeySorterClass> l2Keys = GetSortedL2KeysForTType(keys2UINode);
     auto keyIter = l2Keys.rbegin();
     if (keyIter == l2Keys.rend()) {
-        TAG_LOGD(AceLogTag::ACE_REPEAT,
-            "for ttype %{public}s no key in L2 that could be updated. ",
-            ttype.value().c_str());
+        TAG_LOGD(
+            AceLogTag::ACE_REPEAT, "for ttype %{public}s no key in L2 that could be updated. ", ttype.value().c_str());
         return std::nullopt;
     }
-    TAG_LOGD(AceLogTag::ACE_REPEAT,
-        "for ttype %{public}s found key '%{public}s' from L2 to update. ",
+    TAG_LOGD(AceLogTag::ACE_REPEAT, "for ttype %{public}s found key '%{public}s' from L2 to update. ",
         ttype.value().c_str(), keyIter->c_str());
     return *keyIter;
 }
@@ -605,7 +599,7 @@ bool RepeatVirtualScrollCaches::Purge()
         uint32_t cacheCount = (cacheCountL24ttype_.find(ttype) == cacheCountL24ttype_.end())
                                   ? 0 // unknown ttype should never happen
                                   : cacheCountL24ttype_[ttype].second;
-        TAG_LOGD(AceLogTag::ACE_REPEAT, "Cache::Purge cacheCount %{public}d",  static_cast<int32_t>(cacheCount));
+        TAG_LOGD(AceLogTag::ACE_REPEAT, "Cache::Purge cacheCount %{public}d", static_cast<int32_t>(cacheCount));
         std::set<std::string, KeySorterClass> l2Keys = GetSortedL2KeysForTType(uiNode4Key);
 
         // l2_keys is sorted by increasing distance from lastActiveRange
@@ -620,8 +614,7 @@ bool RepeatVirtualScrollCaches::Purge()
             TAG_LOGD(AceLogTag::ACE_REPEAT,
                 "   ... purging spare node cache item old key '%{public}s' -> node %{public}s, ttype: '%{public}s', "
                 "permissable spare nodes count %{public}d",
-                itL2Key->c_str(), DumpUINodeWithKey(*itL2Key).c_str(), ttype.c_str(),
-                static_cast<int32_t>(cacheCount));
+                itL2Key->c_str(), DumpUINodeWithKey(*itL2Key).c_str(), ttype.c_str(), static_cast<int32_t>(cacheCount));
             uiNode4Key.erase(*itL2Key);
             node4key_.erase(*itL2Key);
             // check out transition case.
@@ -630,8 +623,8 @@ bool RepeatVirtualScrollCaches::Purge()
         }
     }
     if (deletedCount > 0) {
-        TAG_LOGD(AceLogTag::ACE_REPEAT, "Purged total %d items.",  static_cast<int32_t>(deletedCount));
-        ACE_SCOPED_TRACE("RepeatVirtualScrollCaches::Purge %d items",  static_cast<int32_t>(deletedCount));
+        TAG_LOGD(AceLogTag::ACE_REPEAT, "Purged total %d items.", static_cast<int32_t>(deletedCount));
+        ACE_SCOPED_TRACE("RepeatVirtualScrollCaches::Purge %d items", static_cast<int32_t>(deletedCount));
     }
     return (deletedCount > 0);
 }

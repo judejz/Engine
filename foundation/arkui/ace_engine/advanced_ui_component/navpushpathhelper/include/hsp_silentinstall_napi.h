@@ -23,36 +23,36 @@
 
 namespace OHOS::NavPushPathHelper {
 class HspSilentInstallNapi {
-    public:
-        static napi_value SilentInstall(napi_env env, napi_callback_info info);
-        static napi_value IsHspExist(napi_env env, napi_callback_info info);
+public:
+    static napi_value SilentInstall(napi_env env, napi_callback_info info);
+    static napi_value IsHspExist(napi_env env, napi_callback_info info);
 
-    private:
-        struct CallbackData {
-            napi_env env = nullptr;
-            int32_t errCode = 0;
-            std::string errorMessage;
-            napi_ref successCallback = nullptr;
-            napi_ref failCallback = nullptr;
+private:
+    struct CallbackData {
+        napi_env env = nullptr;
+        int32_t errCode = 0;
+        std::string errorMessage;
+        napi_ref successCallback = nullptr;
+        napi_ref failCallback = nullptr;
 
-            ~CallbackData()
-            {
-                if (this->successCallback != nullptr) {
-                    napi_delete_reference(this->env, this->successCallback);
-                    this->successCallback = nullptr;
-                }
-                if (this->failCallback != nullptr) {
-                    napi_delete_reference(this->env, this->failCallback);
-                    this->failCallback = nullptr;
-                }
+        ~CallbackData()
+        {
+            if (this->successCallback != nullptr) {
+                napi_delete_reference(this->env, this->successCallback);
+                this->successCallback = nullptr;
             }
-        };
+            if (this->failCallback != nullptr) {
+                napi_delete_reference(this->env, this->failCallback);
+                this->failCallback = nullptr;
+            }
+        }
+    };
 
-        static void SendSuccessBackWork(uv_work_t *work, int statusIn);
-        static void SendFailBackWork(uv_work_t *work, int statusIn);
-        static napi_value CreateResultMessage(CallbackData *callbackData);
-        static napi_value getModuleName(napi_env env, napi_value args, std::string& moduleName);
+    static void SendSuccessBackWork(uv_work_t* work, int statusIn);
+    static void SendFailBackWork(uv_work_t* work, int statusIn);
+    static napi_value CreateResultMessage(CallbackData* callbackData);
+    static napi_value getModuleName(napi_env env, napi_value args, std::string& moduleName);
 };
-}
+} // namespace OHOS::NavPushPathHelper
 
 #endif

@@ -34,21 +34,24 @@ class ApplicationStateObserver : public AppExecFwk::ApplicationStateObserverStub
 public:
     ApplicationStateObserver() {};
     ~ApplicationStateObserver() = default;
-    void OnProcessStateChanged(const AppExecFwk::ProcessData &processData) override;
+    void OnProcessStateChanged(const AppExecFwk::ProcessData& processData) override;
     std::vector<AppExecFwk::AppStateData> GetForegroundAppData();
+
 private:
     sptr<AppExecFwk::IAppMgr> appManager_ = nullptr;
     OHOS::sptr<OHOS::AppExecFwk::IAppMgr> GetAppMgr();
-    int32_t GetForegroundApplicationInfo(std::vector<AppExecFwk::AppStateData> &list);
+    int32_t GetForegroundApplicationInfo(std::vector<AppExecFwk::AppStateData>& list);
 };
 
 class AppObserverManager final {
     DECLARE_DELAYED_SINGLETON(AppObserverManager);
+
 public:
     DISALLOW_COPY_AND_MOVE(AppObserverManager);
     void InitAppStateObserver();
     void SetForegroundAppData(std::vector<AppExecFwk::AppStateData> list);
     std::vector<AppExecFwk::AppStateData> GetForegroundAppData();
+
 private:
     bool hasInit_ { false };
     std::vector<AppExecFwk::AppStateData> foregroundAppData_ {};

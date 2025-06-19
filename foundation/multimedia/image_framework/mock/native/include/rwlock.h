@@ -13,7 +13,6 @@
  * limitations under the License.
  */
 
-
 #ifndef MOCK_NATIVE_INCLUDE_RWLOCK_H
 #define MOCK_NATIVE_INCLUDE_RWLOCK_H
 
@@ -55,8 +54,7 @@ private:
 template<typename RWLockable>
 class UniqueWriteGuard : NoCopyable {
 public:
-    explicit UniqueWriteGuard(RWLockable &rwLockable)
-        : rwLockable_(rwLockable)
+    explicit UniqueWriteGuard(RWLockable& rwLockable) : rwLockable_(rwLockable)
     {
         rwLockable_.LockWrite();
     }
@@ -70,15 +68,13 @@ private:
     UniqueWriteGuard() = delete;
 
 private:
-    RWLockable &rwLockable_;
+    RWLockable& rwLockable_;
 };
-
 
 template<typename RWLockable>
 class UniqueReadGuard : NoCopyable {
 public:
-    explicit UniqueReadGuard(RWLockable &rwLockable)
-        : rwLockable_(rwLockable)
+    explicit UniqueReadGuard(RWLockable& rwLockable) : rwLockable_(rwLockable)
     {
         rwLockable_.LockRead();
     }
@@ -92,7 +88,7 @@ private:
     UniqueReadGuard() = delete;
 
 private:
-    RWLockable &rwLockable_;
+    RWLockable& rwLockable_;
 };
 } // namespace Utils
 } // namespace OHOS

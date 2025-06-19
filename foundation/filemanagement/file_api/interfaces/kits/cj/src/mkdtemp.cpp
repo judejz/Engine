@@ -24,7 +24,6 @@ using namespace OHOS::FFI;
 using namespace OHOS::CJSystemapi;
 using namespace OHOS::FileManagement::LibN;
 
-
 namespace OHOS {
 namespace CJSystemapi {
 
@@ -45,14 +44,14 @@ RetDataCString MkdtempImpl::Mkdtemp(const std::string& prefix)
 {
     LOGI("FS_TEST:: MkdtempImpl::Mkdtemp start");
     RetDataCString ret = { .code = ERR_INVALID_INSTANCE_CODE, .data = nullptr };
-    std::unique_ptr<uv_fs_t, decltype(CommonFunc::FsReqCleanup)*> mkdtemp_req = {
-        new (std::nothrow) uv_fs_t, CommonFunc::FsReqCleanup };
+    std::unique_ptr<uv_fs_t, decltype(CommonFunc::FsReqCleanup)*> mkdtemp_req = { new (std::nothrow) uv_fs_t,
+        CommonFunc::FsReqCleanup };
     if (!mkdtemp_req) {
         LOGE("Failed to request heap memory.");
         ret.code = ENOMEM;
         return ret;
     }
-    int code = uv_fs_mkdtemp(nullptr, mkdtemp_req.get(), const_cast<char *>(prefix.c_str()), nullptr);
+    int code = uv_fs_mkdtemp(nullptr, mkdtemp_req.get(), const_cast<char*>(prefix.c_str()), nullptr);
     ret.code = code;
     if (code < 0) {
         LOGE("Failed to create a temporary directory with path");
@@ -63,5 +62,5 @@ RetDataCString MkdtempImpl::Mkdtemp(const std::string& prefix)
     return ret;
 }
 
-}
-} // namespace OHOS::CJSystemapi
+} // namespace CJSystemapi
+} // namespace OHOS

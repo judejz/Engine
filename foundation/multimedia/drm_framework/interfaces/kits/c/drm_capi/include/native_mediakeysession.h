@@ -44,8 +44,7 @@
 #include "native_drm_common.h"
 
 #ifdef __cplusplus
-extern "C"
-{
+extern "C" {
 #endif
 
 /**
@@ -58,8 +57,8 @@ extern "C"
  * @since 11
  * @version 1.0
  */
-typedef  Drm_ErrCode (*MediaKeySession_EventCallback)(DRM_EventType eventType, uint8_t *info,
-    int32_t infoLen, char *extra);
+typedef Drm_ErrCode (*MediaKeySession_EventCallback)(
+    DRM_EventType eventType, uint8_t* info, int32_t infoLen, char* extra);
 
 /**
  * @brief Call back will be invoked when key changes.
@@ -69,7 +68,7 @@ typedef  Drm_ErrCode (*MediaKeySession_EventCallback)(DRM_EventType eventType, u
  * @since 11
  * @version 1.0
  */
-typedef  Drm_ErrCode (*MediaKeySession_KeyChangeCallback)(DRM_KeysInfo *keysInfo, bool newKeysAvailable);
+typedef Drm_ErrCode (*MediaKeySession_KeyChangeCallback)(DRM_KeysInfo* keysInfo, bool newKeysAvailable);
 
 /**
  * @brief MediaKeySession_Callback struct, used to listen event like key expired and key change etc..
@@ -98,8 +97,8 @@ typedef struct MediaKeySession_Callback {
  * @since 12
  * @version 1.0
  */
-typedef Drm_ErrCode (*OH_MediaKeySession_EventCallback)(MediaKeySession *mediaKeySessoin, DRM_EventType eventType,
-    uint8_t *info, int32_t infoLen, char *extra);
+typedef Drm_ErrCode (*OH_MediaKeySession_EventCallback)(
+    MediaKeySession* mediaKeySessoin, DRM_EventType eventType, uint8_t* info, int32_t infoLen, char* extra);
 
 /**
  * @brief Call back will be invoked when key changes.
@@ -110,8 +109,8 @@ typedef Drm_ErrCode (*OH_MediaKeySession_EventCallback)(MediaKeySession *mediaKe
  * @since 12
  * @version 1.0
  */
-typedef Drm_ErrCode (*OH_MediaKeySession_KeyChangeCallback)(MediaKeySession *mediaKeySessoin, DRM_KeysInfo *keysInfo,
-    bool newKeysAvailable);
+typedef Drm_ErrCode (*OH_MediaKeySession_KeyChangeCallback)(
+    MediaKeySession* mediaKeySessoin, DRM_KeysInfo* keysInfo, bool newKeysAvailable);
 
 /**
  * @brief MediaKeySession_Callback struct, used to listen event like key expired and key change etc..
@@ -141,8 +140,8 @@ typedef struct OH_MediaKeySession_Callback {
  * @since 11
  * @version 1.0
  */
-Drm_ErrCode OH_MediaKeySession_GenerateMediaKeyRequest(MediaKeySession *mediaKeySession,
-    DRM_MediaKeyRequestInfo *info, DRM_MediaKeyRequest *mediaKeyRequest);
+Drm_ErrCode OH_MediaKeySession_GenerateMediaKeyRequest(
+    MediaKeySession* mediaKeySession, DRM_MediaKeyRequestInfo* info, DRM_MediaKeyRequest* mediaKeyRequest);
 
 /**
  * @brief Process media key response.
@@ -158,8 +157,8 @@ Drm_ErrCode OH_MediaKeySession_GenerateMediaKeyRequest(MediaKeySession *mediaKey
  * @since 11
  * @version 1.0
  */
-Drm_ErrCode OH_MediaKeySession_ProcessMediaKeyResponse(MediaKeySession *mediaKeySession,
-    uint8_t *response, int32_t responseLen, uint8_t *offlineMediaKeyId, int32_t *offlineMediaKeyIdLen);
+Drm_ErrCode OH_MediaKeySession_ProcessMediaKeyResponse(MediaKeySession* mediaKeySession, uint8_t* response,
+    int32_t responseLen, uint8_t* offlineMediaKeyId, int32_t* offlineMediaKeyIdLen);
 
 /**
  * @brief Check media key status.
@@ -172,8 +171,8 @@ Drm_ErrCode OH_MediaKeySession_ProcessMediaKeyResponse(MediaKeySession *mediaKey
  * @since 11
  * @version 1.0
  */
-Drm_ErrCode OH_MediaKeySession_CheckMediaKeyStatus(MediaKeySession *mediaKeySessoin,
-    DRM_MediaKeyStatus *mediaKeyStatus);
+Drm_ErrCode OH_MediaKeySession_CheckMediaKeyStatus(
+    MediaKeySession* mediaKeySessoin, DRM_MediaKeyStatus* mediaKeyStatus);
 
 /**
  * @brief Clear media keys of the current session .
@@ -184,7 +183,7 @@ Drm_ErrCode OH_MediaKeySession_CheckMediaKeyStatus(MediaKeySession *mediaKeySess
  * @since 11
  * @version 1.0
  */
-Drm_ErrCode OH_MediaKeySession_ClearMediaKeys(MediaKeySession *mediaKeySessoin);
+Drm_ErrCode OH_MediaKeySession_ClearMediaKeys(MediaKeySession* mediaKeySessoin);
 
 /**
  * @brief Generate offline media key release request.
@@ -200,9 +199,8 @@ Drm_ErrCode OH_MediaKeySession_ClearMediaKeys(MediaKeySession *mediaKeySessoin);
  * @since 11
  * @version 1.0
  */
-Drm_ErrCode OH_MediaKeySession_GenerateOfflineReleaseRequest(MediaKeySession *mediaKeySessoin,
-    uint8_t *offlineMediaKeyId, int32_t offlineMediaKeyIdLen, uint8_t *releaseRequest,
-    int32_t *releaseRequestLen);
+Drm_ErrCode OH_MediaKeySession_GenerateOfflineReleaseRequest(MediaKeySession* mediaKeySessoin,
+    uint8_t* offlineMediaKeyId, int32_t offlineMediaKeyIdLen, uint8_t* releaseRequest, int32_t* releaseRequestLen);
 
 /**
  * @brief Process offline media key release response.
@@ -217,9 +215,8 @@ Drm_ErrCode OH_MediaKeySession_GenerateOfflineReleaseRequest(MediaKeySession *me
  * @since 11
  * @version 1.0
  */
-Drm_ErrCode OH_MediaKeySession_ProcessOfflineReleaseResponse(MediaKeySession *mediaKeySessoin,
-    uint8_t *offlineMediaKeyId, int32_t offlineMediaKeyIdLen, uint8_t *releaseReponse,
-    int32_t releaseReponseLen);
+Drm_ErrCode OH_MediaKeySession_ProcessOfflineReleaseResponse(MediaKeySession* mediaKeySessoin,
+    uint8_t* offlineMediaKeyId, int32_t offlineMediaKeyIdLen, uint8_t* releaseReponse, int32_t releaseReponseLen);
 
 /**
  * @brief Restore offline media keys by ID.
@@ -232,8 +229,8 @@ Drm_ErrCode OH_MediaKeySession_ProcessOfflineReleaseResponse(MediaKeySession *me
  * @since 11
  * @version 1.0
  */
-Drm_ErrCode OH_MediaKeySession_RestoreOfflineMediaKeys(MediaKeySession *mediaKeySessoin,
-    uint8_t *offlineMediaKeyId, int32_t offlineMediaKeyIdLen);
+Drm_ErrCode OH_MediaKeySession_RestoreOfflineMediaKeys(
+    MediaKeySession* mediaKeySessoin, uint8_t* offlineMediaKeyId, int32_t offlineMediaKeyIdLen);
 
 /**
  * @brief Get content protection level of the session.
@@ -245,8 +242,8 @@ Drm_ErrCode OH_MediaKeySession_RestoreOfflineMediaKeys(MediaKeySession *mediaKey
  * @since 11
  * @version 1.0
  */
-Drm_ErrCode OH_MediaKeySession_GetContentProtectionLevel(MediaKeySession *mediaKeySessoin,
-    DRM_ContentProtectionLevel *contentProtectionLevel);
+Drm_ErrCode OH_MediaKeySession_GetContentProtectionLevel(
+    MediaKeySession* mediaKeySessoin, DRM_ContentProtectionLevel* contentProtectionLevel);
 
 /**
  * @brief Whether the encrypted content require a secure decoder or not.
@@ -259,8 +256,8 @@ Drm_ErrCode OH_MediaKeySession_GetContentProtectionLevel(MediaKeySession *mediaK
  * @since 11
  * @version 1.0
  */
-Drm_ErrCode OH_MediaKeySession_RequireSecureDecoderModule(MediaKeySession *mediaKeySessoin,
-    const char *mimeType, bool *status);
+Drm_ErrCode OH_MediaKeySession_RequireSecureDecoderModule(
+    MediaKeySession* mediaKeySessoin, const char* mimeType, bool* status);
 
 /**
  * @brief Set media key session event callback.
@@ -271,8 +268,8 @@ Drm_ErrCode OH_MediaKeySession_RequireSecureDecoderModule(MediaKeySession *media
  * @since 11
  * @version 1.0
  */
-Drm_ErrCode OH_MediaKeySession_SetMediaKeySessionCallback(MediaKeySession *mediaKeySessoin,
-    MediaKeySession_Callback *callback);
+Drm_ErrCode OH_MediaKeySession_SetMediaKeySessionCallback(
+    MediaKeySession* mediaKeySessoin, MediaKeySession_Callback* callback);
 
 /**
  * @brief Set media key session event callback.
@@ -283,8 +280,7 @@ Drm_ErrCode OH_MediaKeySession_SetMediaKeySessionCallback(MediaKeySession *media
  * @since 12
  * @version 1.0
  */
-Drm_ErrCode OH_MediaKeySession_SetCallback(MediaKeySession *mediaKeySessoin,
-    OH_MediaKeySession_Callback *callback);
+Drm_ErrCode OH_MediaKeySession_SetCallback(MediaKeySession* mediaKeySessoin, OH_MediaKeySession_Callback* callback);
 
 /**
  * @brief Release the resource before the session gonna be unused.
@@ -295,7 +291,7 @@ Drm_ErrCode OH_MediaKeySession_SetCallback(MediaKeySession *mediaKeySessoin,
  * @since 11
  * @version 1.0
  */
-Drm_ErrCode OH_MediaKeySession_Destroy(MediaKeySession *mediaKeySessoin);
+Drm_ErrCode OH_MediaKeySession_Destroy(MediaKeySession* mediaKeySessoin);
 
 #ifdef __cplusplus
 }

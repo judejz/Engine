@@ -20,11 +20,11 @@
 #include "sound_parser.h"
 
 namespace {
-    constexpr OHOS::HiviewDFX::HiLogLabel LABEL = {LOG_CORE, LOG_DOMAIN_SOUNDPOOL, "SoundParser"};
-    static constexpr int32_t MAX_SOUND_BUFFER_SIZE = 1 * 1024 * 1024;
-    static const std::string AUDIO_RAW_MIMETYPE_INFO = "audio/raw";
-    static const std::string AUDIO_MPEG_MIMETYPE_INFO = "audio/mpeg";
-}
+constexpr OHOS::HiviewDFX::HiLogLabel LABEL = { LOG_CORE, LOG_DOMAIN_SOUNDPOOL, "SoundParser" };
+static constexpr int32_t MAX_SOUND_BUFFER_SIZE = 1 * 1024 * 1024;
+static const std::string AUDIO_RAW_MIMETYPE_INFO = "audio/raw";
+static const std::string AUDIO_MPEG_MIMETYPE_INFO = "audio/mpeg";
+} // namespace
 
 namespace OHOS {
 namespace Media {
@@ -83,7 +83,7 @@ int32_t SoundParser::DoParser()
     return MSERR_OK;
 }
 
-int32_t SoundParser::DoDemuxer(MediaAVCodec::Format *trackFormat)
+int32_t SoundParser::DoDemuxer(MediaAVCodec::Format* trackFormat)
 {
     MediaAVCodec::Format sourceFormat;
     int32_t sourceTrackCountInfo = 0;
@@ -114,12 +114,12 @@ int32_t SoundParser::DoDemuxer(MediaAVCodec::Format *trackFormat)
             trackFormat->GetStringValue(MediaAVCodec::MediaDescriptionKey::MD_KEY_CODEC_MIME, trackMimeTypeInfo);
             if (AUDIO_RAW_MIMETYPE_INFO.compare(trackMimeTypeInfo) != 0) {
                 // resample format
-                trackFormat->PutIntValue(MediaAVCodec::MediaDescriptionKey::MD_KEY_AUDIO_SAMPLE_FORMAT,
-                    MediaAVCodec::SAMPLE_S16LE);
+                trackFormat->PutIntValue(
+                    MediaAVCodec::MediaDescriptionKey::MD_KEY_AUDIO_SAMPLE_FORMAT, MediaAVCodec::SAMPLE_S16LE);
             } else {
                 isRawFile_ = true;
-                trackFormat->PutStringValue(MediaAVCodec::MediaDescriptionKey::MD_KEY_CODEC_MIME,
-                    AUDIO_MPEG_MIMETYPE_INFO);
+                trackFormat->PutStringValue(
+                    MediaAVCodec::MediaDescriptionKey::MD_KEY_CODEC_MIME, AUDIO_MPEG_MIMETYPE_INFO);
             }
             break;
         }
@@ -146,7 +146,8 @@ int32_t SoundParser::DoDecode(MediaAVCodec::Format trackFormat)
         soundParserListener_ = std::make_shared<SoundParserListener>(weak_from_this());
         CHECK_AND_RETURN_RET_LOG(soundParserListener_ != nullptr, MSERR_INVALID_VAL, "Invalid sound parser listener");
         audioDecCb_->SetDecodeCallback(soundParserListener_);
-        if (callback_ != nullptr) audioDecCb_->SetCallback(callback_);
+        if (callback_ != nullptr)
+            audioDecCb_->SetCallback(callback_);
         ret = audioDec_->Start();
         MEDIA_LOGI("SoundParser::DoDecode, audioDec_ started");
         CHECK_AND_RETURN_RET_LOG(ret == 0, MSERR_INVALID_VAL, "Failed to Start audioDecorder.");
@@ -154,7 +155,7 @@ int32_t SoundParser::DoDecode(MediaAVCodec::Format trackFormat)
     return MSERR_OK;
 }
 
-int32_t SoundParser::GetSoundData(std::deque<std::shared_ptr<AudioBufferEntry>> &soundData) const
+int32_t SoundParser::GetSoundData(std::deque<std::shared_ptr<AudioBufferEntry>>& soundData) const
 {
     CHECK_AND_RETURN_RET_LOG(soundParserListener_ != nullptr, MSERR_INVALID_VAL, "Invalid sound parser listener");
     return soundParserListener_->GetSoundData(soundData);
@@ -172,7 +173,7 @@ bool SoundParser::IsSoundParserCompleted() const
     return soundParserListener_->IsSoundParserCompleted();
 }
 
-int32_t SoundParser::SetCallback(const std::shared_ptr<ISoundPoolCallback> &callback)
+int32_t SoundParser::SetCallback(const std::shared_ptr<ISoundPoolCallback>& callback)
 {
     callback_ = callback;
     return MSERR_OK;
@@ -184,7 +185,8 @@ int32_t SoundParser::Release()
     std::unique_lock<ffrt::mutex> lock(soundParserLock_);
     isParsing_.store(false);
     int32_t ret = MSERR_OK;
-    if (soundParserListener_ != nullptr) soundParserListener_.reset();
+    if (soundParserListener_ != nullptr)
+        soundParserListener_.reset();
     if (audioDecCb_ != nullptr) {
         ret = audioDecCb_->Release();
         audioDecCb_.reset();
@@ -193,9 +195,12 @@ int32_t SoundParser::Release()
         ret = audioDec_->Release();
         audioDec_.reset();
     }
-    if (demuxer_ != nullptr) demuxer_.reset();
-    if (source_ != nullptr) source_.reset();
-    if (callback_ != nullptr) callback_.reset();
+    if (demuxer_ != nullptr)
+        demuxer_.reset();
+    if (source_ != nullptr)
+        source_.reset();
+    if (callback_ != nullptr)
+        callback_.reset();
     if (fdSource_ > 0) {
         MEDIA_LOGI("SoundParser::Release() fdSource_:%{public}d", fdSource_);
         (void)close(fdSource_);
@@ -205,11 +210,10 @@ int32_t SoundParser::Release()
 }
 
 SoundDecoderCallback::SoundDecoderCallback(const int32_t soundID,
-    const std::shared_ptr<MediaAVCodec::AVCodecAudioDecoder> &audioDec,
-    const std::shared_ptr<MediaAVCodec::AVDemuxer> &demuxer,
-    const bool isRawFile) : soundID_(soundID), audioDec_(audioDec),
-    demuxer_(demuxer), isRawFile_(isRawFile), eosFlag_(false),
-    decodeShouldCompleted_(false), currentSoundBufferSize_(0)
+    const std::shared_ptr<MediaAVCodec::AVCodecAudioDecoder>& audioDec,
+    const std::shared_ptr<MediaAVCodec::AVDemuxer>& demuxer, const bool isRawFile)
+    : soundID_(soundID), audioDec_(audioDec), demuxer_(demuxer), isRawFile_(isRawFile), eosFlag_(false),
+      decodeShouldCompleted_(false), currentSoundBufferSize_(0)
 {
     MEDIA_LOGI("Construction SoundDecoderCallback");
 }
@@ -226,7 +230,7 @@ void SoundDecoderCallback::OnError(AVCodecErrorType errorType, int32_t errorCode
     }
 }
 
-void SoundDecoderCallback::OnOutputFormatChanged(const Format &format)
+void SoundDecoderCallback::OnOutputFormatChanged(const Format& format)
 {
     (void)format;
 }
@@ -244,8 +248,8 @@ void SoundDecoderCallback::OnInputBufferAvailable(uint32_t index, std::shared_pt
             MEDIA_LOGE("SoundDecoderCallback demuxer error.");
             return;
         }
-        if (!decodeShouldCompleted_ && (currentSoundBufferSize_ > MAX_SOUND_BUFFER_SIZE ||
-                bufferFlag == AVCODEC_BUFFER_FLAG_EOS)) {
+        if (!decodeShouldCompleted_ &&
+            (currentSoundBufferSize_ > MAX_SOUND_BUFFER_SIZE || bufferFlag == AVCODEC_BUFFER_FLAG_EOS)) {
             decodeShouldCompleted_ = true;
             CHECK_AND_RETURN_LOG(listener_ != nullptr, "sound decode listener invalid.");
             listener_->OnSoundDecodeCompleted(availableAudioBuffers_);
@@ -255,7 +259,7 @@ void SoundDecoderCallback::OnInputBufferAvailable(uint32_t index, std::shared_pt
             return;
         }
         int32_t size = sampleInfo.size;
-        uint8_t *buf = new(std::nothrow) uint8_t[size];
+        uint8_t* buf = new (std::nothrow) uint8_t[size];
         if (buf != nullptr) {
             if (memcpy_s(buf, size, buffer->GetBase(), size) != EOK) {
                 MEDIA_LOGI("audio buffer copy failed:%{public}s", strerror(errno));
@@ -281,8 +285,8 @@ void SoundDecoderCallback::OnInputBufferAvailable(uint32_t index, std::shared_pt
     }
 }
 
-void SoundDecoderCallback::OnOutputBufferAvailable(uint32_t index, AVCodecBufferInfo info, AVCodecBufferFlag flag,
-    std::shared_ptr<AVSharedMemory> buffer)
+void SoundDecoderCallback::OnOutputBufferAvailable(
+    uint32_t index, AVCodecBufferInfo info, AVCodecBufferFlag flag, std::shared_ptr<AVSharedMemory> buffer)
 {
     std::unique_lock<std::mutex> lock(amutex_);
     if (isRawFile_) {
@@ -302,7 +306,7 @@ void SoundDecoderCallback::OnOutputBufferAvailable(uint32_t index, AVCodecBuffer
             return;
         }
         int32_t size = info.size;
-        uint8_t *buf = new(std::nothrow) uint8_t[size];
+        uint8_t* buf = new (std::nothrow) uint8_t[size];
         if (buf != nullptr) {
             if (memcpy_s(buf, size, buffer->GetBase(), info.size) != EOK) {
                 MEDIA_LOGI("audio buffer copy failed:%{public}s", strerror(errno));
@@ -317,7 +321,7 @@ void SoundDecoderCallback::OnOutputBufferAvailable(uint32_t index, AVCodecBuffer
     audioDec_->ReleaseOutputBuffer(index);
 }
 
-int32_t SoundDecoderCallback::SetCallback(const std::shared_ptr<ISoundPoolCallback> &callback)
+int32_t SoundDecoderCallback::SetCallback(const std::shared_ptr<ISoundPoolCallback>& callback)
 {
     MEDIA_LOGI("SoundDecoderCallback::SetCallback");
     callback_ = callback;
@@ -332,10 +336,14 @@ int32_t SoundDecoderCallback::Release()
         ret = audioDec_->Release();
         audioDec_.reset();
     }
-    if (demuxer_ != nullptr) demuxer_.reset();
-    if (listener_ != nullptr) listener_.reset();
-    if (!availableAudioBuffers_.empty()) availableAudioBuffers_.clear();
-    if (callback_ != nullptr) callback_.reset();
+    if (demuxer_ != nullptr)
+        demuxer_.reset();
+    if (listener_ != nullptr)
+        listener_.reset();
+    if (!availableAudioBuffers_.empty())
+        availableAudioBuffers_.clear();
+    if (callback_ != nullptr)
+        callback_.reset();
     return ret;
 }
 } // namespace Media

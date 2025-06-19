@@ -19,4 +19,3 @@
 #define FUZZ_PROJECT_NAME "TypesUtil_fuzzer"
 
 #endif // TYPESUTIL_FUZZER_H
-

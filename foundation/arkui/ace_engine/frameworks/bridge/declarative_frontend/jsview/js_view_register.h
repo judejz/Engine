@@ -20,7 +20,6 @@
 #include "frameworks/bridge/declarative_frontend/engine/js_object_template.h"
 #include "frameworks/bridge/declarative_frontend/jsview/js_view.h"
 
-
 namespace OHOS::Ace::Framework {
 
 /**

@@ -25,8 +25,7 @@ namespace OHOS {
 namespace NetManagerStandard {
 class DnsBaseService : public virtual RefBase {
 public:
-    virtual int32_t GetAddressesByName(const std::string &hostName, int32_t netId,
-                                       std::vector<INetAddr> &addrInfo) = 0;
+    virtual int32_t GetAddressesByName(const std::string& hostName, int32_t netId, std::vector<INetAddr>& addrInfo) = 0;
 };
 } // namespace NetManagerStandard
 } // namespace OHOS

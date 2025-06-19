@@ -18,7 +18,7 @@
 namespace OHOS {
 namespace Rosen {
 namespace TextEngine {
-TexgineFontStyleSet::TexgineFontStyleSet(RSFontStyleSet *set)
+TexgineFontStyleSet::TexgineFontStyleSet(RSFontStyleSet* set)
 {
     set_ = set;
 }
@@ -38,8 +38,8 @@ int TexgineFontStyleSet::Count() const
     return set_->Count();
 }
 
-void TexgineFontStyleSet::GetStyle(const int index, std::shared_ptr<TexgineFontStyle> style,
-    std::shared_ptr<TexgineString> name) const
+void TexgineFontStyleSet::GetStyle(
+    const int index, std::shared_ptr<TexgineFontStyle> style, std::shared_ptr<TexgineString> name) const
 {
     if (set_ == nullptr || style == nullptr || name == nullptr) {
         return;

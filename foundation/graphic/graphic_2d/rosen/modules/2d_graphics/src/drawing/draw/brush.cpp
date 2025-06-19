@@ -21,41 +21,23 @@ namespace OHOS {
 namespace Rosen {
 namespace Drawing {
 Brush::Brush() noexcept
-    : color_(),
-      blendMode_(BlendMode::SRC_OVER),
-      filter_(),
-      colorSpace_(nullptr),
-      shaderEffect_(nullptr),
-      blender_(nullptr),
-      blurDrawLooper_(nullptr),
-      antiAlias_(false)
+    : color_(), blendMode_(BlendMode::SRC_OVER), filter_(), colorSpace_(nullptr), shaderEffect_(nullptr),
+      blender_(nullptr), blurDrawLooper_(nullptr), antiAlias_(false)
 {}
 
 Brush::Brush(const Color& c) noexcept
-    : color_(c),
-      blendMode_(BlendMode::SRC_OVER),
-      filter_(),
-      colorSpace_(nullptr),
-      shaderEffect_(nullptr),
-      blender_(nullptr),
-      blurDrawLooper_(nullptr),
-      antiAlias_(false)
+    : color_(c), blendMode_(BlendMode::SRC_OVER), filter_(), colorSpace_(nullptr), shaderEffect_(nullptr),
+      blender_(nullptr), blurDrawLooper_(nullptr), antiAlias_(false)
 {}
 
 Brush::Brush(int rgba) noexcept
-    : color_(rgba),
-      blendMode_(BlendMode::SRC_OVER),
-      filter_(),
-      colorSpace_(nullptr),
-      shaderEffect_(nullptr),
-      blender_(nullptr),
-      blurDrawLooper_(nullptr),
-      antiAlias_(false)
+    : color_(rgba), blendMode_(BlendMode::SRC_OVER), filter_(), colorSpace_(nullptr), shaderEffect_(nullptr),
+      blender_(nullptr), blurDrawLooper_(nullptr), antiAlias_(false)
 {}
 
 Brush::Brush(std::shared_ptr<ShaderEffect> e) noexcept
     : color_(), blendMode_(BlendMode::SRC_OVER), filter_(), colorSpace_(nullptr), shaderEffect_(e), blender_(nullptr),
-    blurDrawLooper_(nullptr), antiAlias_(false)
+      blurDrawLooper_(nullptr), antiAlias_(false)
 {}
 
 const Color& Brush::GetColor() const
@@ -169,7 +151,7 @@ bool Brush::AsBlendMode()
  * In these cases, disable HDR paintfilter by setting forceBrightnessDisable_ as true:
  * 1. Filter(effect): HDR paintfilter is already applied when take snapshot.
  * 2. UIFirst: Disable main thread since sub thread is already applied.
-*/
+ */
 void Brush::SetForceBrightnessDisable(bool forceBrightnessDisable)
 {
     forceBrightnessDisable_ = forceBrightnessDisable;
@@ -188,9 +170,9 @@ void Brush::SetHdr(bool isHdr)
 bool operator==(const Brush& b1, const Brush& b2)
 {
     return b1.color_ == b2.color_ && b1.blendMode_ == b2.blendMode_ && b1.shaderEffect_ == b2.shaderEffect_ &&
-        b1.blender_ == b2.blender_ && b1.blenderEnabled_ == b2.blenderEnabled_ && b1.colorSpace_ == b2.colorSpace_ &&
-        b1.filter_ == b2.filter_ && b1.antiAlias_ == b2.antiAlias_ && b1.blurDrawLooper_ == b2.blurDrawLooper_ &&
-        b1.isHdr_ == b2.isHdr_;
+           b1.blender_ == b2.blender_ && b1.blenderEnabled_ == b2.blenderEnabled_ && b1.colorSpace_ == b2.colorSpace_ &&
+           b1.filter_ == b2.filter_ && b1.antiAlias_ == b2.antiAlias_ && b1.blurDrawLooper_ == b2.blurDrawLooper_ &&
+           b1.isHdr_ == b2.isHdr_;
 }
 
 bool operator!=(const Brush& b1, const Brush& b2)

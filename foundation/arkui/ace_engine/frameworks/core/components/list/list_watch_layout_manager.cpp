@@ -26,8 +26,7 @@ const double HALF_SIZE = 0.5;
 
 } // namespace
 
-ListWatchLayoutManager::ListWatchLayoutManager(RenderList& renderList)
-    : ListLayoutManager(renderList) {}
+ListWatchLayoutManager::ListWatchLayoutManager(RenderList& renderList) : ListLayoutManager(renderList) {}
 
 void ListWatchLayoutManager::PerformLayout()
 {

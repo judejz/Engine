@@ -73,8 +73,8 @@ public:
     void OnAccessibilityEvent(const Accessibility::AccessibilityEventInfo& info, int64_t offset) override;
 
     // The interface about the accessibility
-    void TransferAccessibilityHoverEvent(float pointX, float pointY, int32_t sourceType, int32_t eventType,
-        int64_t timeMs) override;
+    void TransferAccessibilityHoverEvent(
+        float pointX, float pointY, int32_t sourceType, int32_t eventType, int64_t timeMs) override;
     void TransferAccessibilityChildTreeRegister(uint32_t windowId, int32_t treeId, int64_t accessibilityId) override;
     void TransferAccessibilityChildTreeDeregister() override;
     void TransferAccessibilityDumpChildInfo(

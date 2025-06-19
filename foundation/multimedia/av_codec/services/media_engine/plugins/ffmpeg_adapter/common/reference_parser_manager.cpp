@@ -22,13 +22,13 @@
 
 namespace {
 const std::string REFERENCE_LIB_PATH = "libav_codec_reference_parser.z.so";
-constexpr OHOS::HiviewDFX::HiLogLabel LABEL = {LOG_CORE, LOG_DOMAIN_DEMUXER, "HiStreamer"};
-}
+constexpr OHOS::HiviewDFX::HiLogLabel LABEL = { LOG_CORE, LOG_DOMAIN_DEMUXER, "HiStreamer" };
+} // namespace
 
 namespace OHOS {
 namespace Media {
 namespace Plugins {
-void *ReferenceParserManager::handler_ = nullptr;
+void* ReferenceParserManager::handler_ = nullptr;
 ReferenceParserManager::CreateFunc ReferenceParserManager::createFunc_ = nullptr;
 ReferenceParserManager::DestroyFunc ReferenceParserManager::destroyFunc_ = nullptr;
 std::mutex ReferenceParserManager::mtx_;
@@ -53,8 +53,8 @@ bool ReferenceParserManager::Init()
     return true;
 }
 
-std::shared_ptr<ReferenceParserManager> ReferenceParserManager::Create(CodecType codecType,
-                                                                       std::vector<uint32_t> &IFramePos)
+std::shared_ptr<ReferenceParserManager> ReferenceParserManager::Create(
+    CodecType codecType, std::vector<uint32_t>& IFramePos)
 {
     std::shared_ptr<ReferenceParserManager> loader = std::make_shared<ReferenceParserManager>();
     if (!loader->Init()) {
@@ -68,43 +68,43 @@ std::shared_ptr<ReferenceParserManager> ReferenceParserManager::Create(CodecType
     return loader;
 }
 
-Status ReferenceParserManager::ParserNalUnits(uint8_t *nalData, int32_t nalDataSize, uint32_t frameId, int64_t dts)
+Status ReferenceParserManager::ParserNalUnits(uint8_t* nalData, int32_t nalDataSize, uint32_t frameId, int64_t dts)
 {
     FALSE_RETURN_V_MSG_E(referenceParser_ != nullptr, Status::ERROR_NULL_POINTER, "reference parser is null!");
     return referenceParser_->ParserNalUnits(nalData, nalDataSize, frameId, dts);
 }
 
-Status ReferenceParserManager::ParserExtraData(uint8_t *extraData, int32_t extraDataSize)
+Status ReferenceParserManager::ParserExtraData(uint8_t* extraData, int32_t extraDataSize)
 {
     FALSE_RETURN_V_MSG_E(referenceParser_ != nullptr, Status::ERROR_NULL_POINTER, "reference parser is null!");
     return referenceParser_->ParserExtraData(extraData, extraDataSize);
 }
 
-Status ReferenceParserManager::ParserSdtpData(uint8_t *sdtpData, int32_t sdtpDataSize)
+Status ReferenceParserManager::ParserSdtpData(uint8_t* sdtpData, int32_t sdtpDataSize)
 {
     FALSE_RETURN_V_MSG_E(referenceParser_ != nullptr, Status::ERROR_NULL_POINTER, "reference parser is null!");
     return referenceParser_->ParserSdtpData(sdtpData, sdtpDataSize);
 }
 
-Status ReferenceParserManager::GetFrameLayerInfo(uint32_t frameId, FrameLayerInfo &frameLayerInfo)
+Status ReferenceParserManager::GetFrameLayerInfo(uint32_t frameId, FrameLayerInfo& frameLayerInfo)
 {
     FALSE_RETURN_V_MSG_E(referenceParser_ != nullptr, Status::ERROR_NULL_POINTER, "reference parser is null!");
     return referenceParser_->GetFrameLayerInfo(frameId, frameLayerInfo);
 }
 
-Status ReferenceParserManager::GetFrameLayerInfo(int64_t dts, FrameLayerInfo &frameLayerInfo)
+Status ReferenceParserManager::GetFrameLayerInfo(int64_t dts, FrameLayerInfo& frameLayerInfo)
 {
     FALSE_RETURN_V_MSG_E(referenceParser_ != nullptr, Status::ERROR_NULL_POINTER, "reference parser is null!");
     return referenceParser_->GetFrameLayerInfo(dts, frameLayerInfo);
 }
 
-Status ReferenceParserManager::GetGopLayerInfo(uint32_t gopId, GopLayerInfo &gopLayerInfo)
+Status ReferenceParserManager::GetGopLayerInfo(uint32_t gopId, GopLayerInfo& gopLayerInfo)
 {
     FALSE_RETURN_V_MSG_E(referenceParser_ != nullptr, Status::ERROR_NULL_POINTER, "reference parser is null!");
     return referenceParser_->GetGopLayerInfo(gopId, gopLayerInfo);
 }
 
-void *ReferenceParserManager::LoadPluginFile(const std::string &path)
+void* ReferenceParserManager::LoadPluginFile(const std::string& path)
 {
     FALSE_RETURN_V_MSG_E(path.length() > 0, nullptr, "path is invalid.");
     auto ptr = ::dlopen(path.c_str(), RTLD_NOW | RTLD_LOCAL);
@@ -115,7 +115,7 @@ void *ReferenceParserManager::LoadPluginFile(const std::string &path)
     return ptr;
 }
 
-bool ReferenceParserManager::CheckSymbol(void *handler)
+bool ReferenceParserManager::CheckSymbol(void* handler)
 {
     if (handler) {
         std::string createFuncName = "CreateRefParser";

@@ -37,6 +37,7 @@ public:
     void SetEnable(bool enabled);
     bool IsEnable();
     static std::shared_ptr<RSFrameRateLinker> Create();
+
 private:
     void InitUniRenderEnabled();
     static FrameRateLinkerId GenerateId();

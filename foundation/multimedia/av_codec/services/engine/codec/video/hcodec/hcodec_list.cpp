@@ -35,7 +35,7 @@ static sptr<ICodecComponentManager> g_compMgrPassthru;
 
 class Listener : public ServStatListenerStub {
 public:
-    void OnReceive(const ServiceStatus &status) override
+    void OnReceive(const ServiceStatus& status) override
     {
         if (status.serviceName == "codec_component_manager_service" && status.status == SERVIE_STATUS_STOP) {
             LOGW("codec_component_manager_service died");
@@ -124,7 +124,7 @@ int32_t HCodecList::GetCapabilityList(std::vector<CapabilityData>& caps)
     return AVCS_ERR_OK;
 }
 
-bool HCodecList::IsSupportedVideoCodec(const CodecCompCapability &hdiCap)
+bool HCodecList::IsSupportedVideoCodec(const CodecCompCapability& hdiCap)
 {
     if (hdiCap.role == MEDIA_ROLETYPE_VIDEO_AVC || hdiCap.role == MEDIA_ROLETYPE_VIDEO_HEVC ||
         hdiCap.role == MEDIA_ROLETYPE_VIDEO_VVC) {
@@ -133,7 +133,7 @@ bool HCodecList::IsSupportedVideoCodec(const CodecCompCapability &hdiCap)
     return false;
 }
 
-CapabilityData HCodecList::HdiCapToUserCap(const CodecCompCapability &hdiCap)
+CapabilityData HCodecList::HdiCapToUserCap(const CodecCompCapability& hdiCap)
 {
     constexpr int32_t MAX_ENCODE_QUALITY = 100;
     const CodecVideoPortCap& hdiVideoCap = hdiCap.port.video;
@@ -143,33 +143,32 @@ CapabilityData HCodecList::HdiCapToUserCap(const CodecCompCapability &hdiCap)
     userCap.mimeType = TypeConverter::HdiRoleToMime(hdiCap.role);
     userCap.isVendor = true;
     userCap.maxInstance = hdiCap.maxInst;
-    userCap.bitrate = {hdiCap.bitRate.min, hdiCap.bitRate.max};
-    userCap.alignment = {hdiVideoCap.whAlignment.widthAlignment, hdiVideoCap.whAlignment.heightAlignment};
-    userCap.width = {hdiVideoCap.minSize.width, hdiVideoCap.maxSize.width};
-    userCap.height = {hdiVideoCap.minSize.height, hdiVideoCap.maxSize.height};
-    userCap.frameRate = {hdiVideoCap.frameRate.min, hdiVideoCap.frameRate.max};
-    userCap.blockPerFrame = {hdiVideoCap.blockCount.min, hdiVideoCap.blockCount.max};
-    userCap.blockPerSecond = {hdiVideoCap.blocksPerSecond.min, hdiVideoCap.blocksPerSecond.max};
-    userCap.blockSize = {hdiVideoCap.blockSize.width, hdiVideoCap.blockSize.height};
+    userCap.bitrate = { hdiCap.bitRate.min, hdiCap.bitRate.max };
+    userCap.alignment = { hdiVideoCap.whAlignment.widthAlignment, hdiVideoCap.whAlignment.heightAlignment };
+    userCap.width = { hdiVideoCap.minSize.width, hdiVideoCap.maxSize.width };
+    userCap.height = { hdiVideoCap.minSize.height, hdiVideoCap.maxSize.height };
+    userCap.frameRate = { hdiVideoCap.frameRate.min, hdiVideoCap.frameRate.max };
+    userCap.blockPerFrame = { hdiVideoCap.blockCount.min, hdiVideoCap.blockCount.max };
+    userCap.blockPerSecond = { hdiVideoCap.blocksPerSecond.min, hdiVideoCap.blocksPerSecond.max };
+    userCap.blockSize = { hdiVideoCap.blockSize.width, hdiVideoCap.blockSize.height };
     userCap.pixFormat = GetSupportedFormat(hdiVideoCap);
     userCap.bitrateMode = GetSupportedBitrateMode(hdiVideoCap);
     GetCodecProfileLevels(hdiCap, userCap);
     userCap.measuredFrameRate = GetMeasuredFrameRate(hdiVideoCap);
     userCap.supportSwapWidthHeight = hdiCap.canSwapWidthHeight;
-    userCap.encodeQuality = {0, MAX_ENCODE_QUALITY};
+    userCap.encodeQuality = { 0, MAX_ENCODE_QUALITY };
     GetSupportedFeatureParam(hdiVideoCap, userCap);
     LOGI("----- codecName: %s -----", userCap.codecName.c_str());
-    LOGI("codecType: %d, mimeType: %s, maxInstance %d",
-        userCap.codecType, userCap.mimeType.c_str(), userCap.maxInstance);
-    LOGI("bitrate: [%d, %d], alignment: [%d x %d]",
-        userCap.bitrate.minVal, userCap.bitrate.maxVal, userCap.alignment.width, userCap.alignment.height);
-    LOGI("width: [%d, %d], height: [%d, %d]",
-        userCap.width.minVal, userCap.width.maxVal, userCap.height.minVal, userCap.height.maxVal);
-    LOGI("frameRate: [%d, %d], blockSize: [%d x %d]",
-        userCap.frameRate.minVal, userCap.frameRate.maxVal, userCap.blockSize.width, userCap.blockSize.height);
-    LOGI("blockPerFrame: [%d, %d], blockPerSecond: [%d, %d]",
-        userCap.blockPerFrame.minVal, userCap.blockPerFrame.maxVal,
-        userCap.blockPerSecond.minVal, userCap.blockPerSecond.maxVal);
+    LOGI("codecType: %d, mimeType: %s, maxInstance %d", userCap.codecType, userCap.mimeType.c_str(),
+        userCap.maxInstance);
+    LOGI("bitrate: [%d, %d], alignment: [%d x %d]", userCap.bitrate.minVal, userCap.bitrate.maxVal,
+        userCap.alignment.width, userCap.alignment.height);
+    LOGI("width: [%d, %d], height: [%d, %d]", userCap.width.minVal, userCap.width.maxVal, userCap.height.minVal,
+        userCap.height.maxVal);
+    LOGI("frameRate: [%d, %d], blockSize: [%d x %d]", userCap.frameRate.minVal, userCap.frameRate.maxVal,
+        userCap.blockSize.width, userCap.blockSize.height);
+    LOGI("blockPerFrame: [%d, %d], blockPerSecond: [%d, %d]", userCap.blockPerFrame.minVal,
+        userCap.blockPerFrame.maxVal, userCap.blockPerSecond.minVal, userCap.blockPerSecond.maxVal);
     LOGI("isSupportPassthrough: %d", hdiVideoCap.isSupportPassthrough);
     LOGI("isSupportWaterMark: %d, isSupportLowLatency: %d, isSupportTSVC: %d, isSupportLTR %d and maxLTRFrameNum %d",
         hdiVideoCap.isSupportWaterMark, hdiVideoCap.isSupportLowLatency, hdiVideoCap.isSupportTSVC,
@@ -193,8 +192,7 @@ vector<int32_t> HCodecList::GetSupportedFormat(const CodecVideoPortCap& hdiVideo
 {
     vector<int32_t> vec;
     for (int32_t fmt : hdiVideoCap.supportPixFmts) {
-        optional<VideoPixelFormat> innerFmt =
-            TypeConverter::DisplayFmtToInnerFmt(static_cast<GraphicPixelFormat>(fmt));
+        optional<VideoPixelFormat> innerFmt = TypeConverter::DisplayFmtToInnerFmt(static_cast<GraphicPixelFormat>(fmt));
         if (innerFmt.has_value()) {
             vec.push_back(static_cast<int32_t>(innerFmt.value()));
         }
@@ -204,13 +202,7 @@ vector<int32_t> HCodecList::GetSupportedFormat(const CodecVideoPortCap& hdiVideo
 
 map<ImgSize, Range> HCodecList::GetMeasuredFrameRate(const CodecVideoPortCap& hdiVideoCap)
 {
-    enum MeasureStep {
-        WIDTH = 0,
-        HEIGHT = 1,
-        MIN_RATE = 2,
-        MAX_RATE = 3,
-        STEP_BUTT = 4
-    };
+    enum MeasureStep { WIDTH = 0, HEIGHT = 1, MIN_RATE = 2, MAX_RATE = 3, STEP_BUTT = 4 };
     map<ImgSize, Range> userRateMap;
     for (size_t index = 0; index < hdiVideoCap.measuredFrameRate.size(); index += STEP_BUTT) {
         if (hdiVideoCap.measuredFrameRate[index] <= 0) {
@@ -242,14 +234,13 @@ void HCodecList::GetCodecProfileLevels(const CodecCompCapability& hdiCap, Capabi
             vector<int32_t> allLevel(innerLevel.value() + 1);
             std::iota(allLevel.begin(), allLevel.end(), 0);
             userCap.profileLevelsMap[innerProfile.value()] = allLevel;
-            LOGI("role %d support (inner) profile %d and level up to %d",
-                hdiCap.role, innerProfile.value(), innerLevel.value());
+            LOGI("role %d support (inner) profile %d and level up to %d", hdiCap.role, innerProfile.value(),
+                innerLevel.value());
         }
     }
 }
 
-void HCodecList::GetSupportedFeatureParam(const CodecVideoPortCap& hdiVideoCap,
-                                          CapabilityData& userCap)
+void HCodecList::GetSupportedFeatureParam(const CodecVideoPortCap& hdiVideoCap, CapabilityData& userCap)
 {
     if (hdiVideoCap.isSupportLowLatency) {
         userCap.featuresMap[static_cast<int32_t>(AVCapabilityFeature::VIDEO_LOW_LATENCY)] = Format();

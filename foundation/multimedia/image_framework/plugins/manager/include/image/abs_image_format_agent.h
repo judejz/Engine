@@ -33,7 +33,7 @@ public:
     virtual uint32_t GetHeaderSize() = 0;
 
     // check if the image is in this encoded format, if it returns true.
-    virtual bool CheckFormat(const void *headerData, uint32_t dataSize) = 0;
+    virtual bool CheckFormat(const void* headerData, uint32_t dataSize) = 0;
 
     // define multiple subservices for this interface.
     static constexpr uint16_t SERVICE_DEFAULT = 0;

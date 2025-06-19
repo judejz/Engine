@@ -32,7 +32,7 @@ constexpr int32_t WAIT_TIME_FOR_EVENTS { 10 };
 constexpr size_t DEFAULT_BUF_SIZE { 4096 };
 } // namespace
 
-#define ARRAY_LENGTH(arr)   (sizeof(arr) / sizeof((arr)[0]))
+#define ARRAY_LENGTH(arr) (sizeof(arr) / sizeof((arr)[0]))
 
 class Context {
 public:
@@ -46,8 +46,7 @@ private:
     int fd_ { -1 };
 };
 
-Context::Context(const std::string& node)
-    : node_(node)
+Context::Context(const std::string& node) : node_(node)
 {
     MMI_HILOGD("Open device node: \'%{public}s\'.", node_.c_str());
     fd_ = open(node_.c_str(), O_RDWR);
@@ -87,7 +86,7 @@ public:
 
 private:
     static VirtualPen virtualPen_;
-    static std::string  devNode_;
+    static std::string devNode_;
 };
 
 VirtualPen TransformPointTest::virtualPen_;
@@ -180,7 +179,7 @@ void TransformPointTest::GetInputDeviceNodes(std::map<std::string, std::string>&
     const std::string kname { "Name=\"" };
     const std::string kevent { "event" };
     std::string name;
-    for (const auto &item : results) {
+    for (const auto& item : results) {
         MMI_HILOGD("item:%{public}s.", item.c_str());
         if (item[0] == 'N') {
             std::string::size_type spos = item.find(kname);
@@ -242,34 +241,34 @@ bool TransformPointTest::IsVirtualStylusOn()
 }
 
 static struct input_event inputEvents1[] {
-    { .input_event_sec = 0, .input_event_usec = 0, EV_ABS, ABS_X,               7950   },
-    { .input_event_sec = 0, .input_event_usec = 0, EV_ABS, ABS_Y,               6400   },
-    { .input_event_sec = 0, .input_event_usec = 0, EV_ABS, ABS_TILT_X,          10     },
-    { .input_event_sec = 0, .input_event_usec = 0, EV_ABS, ABS_TILT_Y,          -10    },
-    { .input_event_sec = 0, .input_event_usec = 0, EV_ABS, ABS_PRESSURE,        30     },
-    { .input_event_sec = 0, .input_event_usec = 0, EV_SYN, SYN_REPORT,          0      },
-    { .input_event_sec = 0, .input_event_usec = 0, EV_ABS, ABS_X,               8000   },
-    { .input_event_sec = 0, .input_event_usec = 0, EV_ABS, ABS_PRESSURE,        30     },
-    { .input_event_sec = 0, .input_event_usec = 0, EV_SYN, SYN_REPORT,          0      },
-    { .input_event_sec = 0, .input_event_usec = 0, EV_ABS, ABS_X,               8050   },
-    { .input_event_sec = 0, .input_event_usec = 0, EV_ABS, ABS_Y,               6450   },
-    { .input_event_sec = 0, .input_event_usec = 0, EV_ABS, ABS_PRESSURE,        35     },
-    { .input_event_sec = 0, .input_event_usec = 0, EV_SYN, SYN_REPORT,          0      },
-    { .input_event_sec = 0, .input_event_usec = 0, EV_ABS, ABS_X,               8100   },
-    { .input_event_sec = 0, .input_event_usec = 0, EV_ABS, ABS_Y,               6500   },
-    { .input_event_sec = 0, .input_event_usec = 0, EV_ABS, ABS_PRESSURE,        1510   },
-    { .input_event_sec = 0, .input_event_usec = 0, EV_SYN, SYN_REPORT,          0      },
-    { .input_event_sec = 0, .input_event_usec = 0, EV_ABS, ABS_X,               8150   },
-    { .input_event_sec = 0, .input_event_usec = 0, EV_ABS, ABS_PRESSURE,        1520   },
-    { .input_event_sec = 0, .input_event_usec = 0, EV_SYN, SYN_REPORT,          0      },
-    { .input_event_sec = 0, .input_event_usec = 0, EV_ABS, ABS_X,               8200   },
-    { .input_event_sec = 0, .input_event_usec = 0, EV_ABS, ABS_Y,               6550   },
-    { .input_event_sec = 0, .input_event_usec = 0, EV_ABS, ABS_PRESSURE,        1530   },
-    { .input_event_sec = 0, .input_event_usec = 0, EV_SYN, SYN_REPORT,          0      },
-    { .input_event_sec = 0, .input_event_usec = 0, EV_ABS, ABS_X,               8200   },
-    { .input_event_sec = 0, .input_event_usec = 0, EV_ABS, ABS_Y,               6550   },
-    { .input_event_sec = 0, .input_event_usec = 0, EV_ABS, ABS_PRESSURE,        0      },
-    { .input_event_sec = 0, .input_event_usec = 0, EV_SYN, SYN_REPORT,          0      },
+    { .input_event_sec = 0, .input_event_usec = 0, EV_ABS, ABS_X, 7950 },
+        { .input_event_sec = 0, .input_event_usec = 0, EV_ABS, ABS_Y, 6400 },
+        { .input_event_sec = 0, .input_event_usec = 0, EV_ABS, ABS_TILT_X, 10 },
+        { .input_event_sec = 0, .input_event_usec = 0, EV_ABS, ABS_TILT_Y, -10 },
+        { .input_event_sec = 0, .input_event_usec = 0, EV_ABS, ABS_PRESSURE, 30 },
+        { .input_event_sec = 0, .input_event_usec = 0, EV_SYN, SYN_REPORT, 0 },
+        { .input_event_sec = 0, .input_event_usec = 0, EV_ABS, ABS_X, 8000 },
+        { .input_event_sec = 0, .input_event_usec = 0, EV_ABS, ABS_PRESSURE, 30 },
+        { .input_event_sec = 0, .input_event_usec = 0, EV_SYN, SYN_REPORT, 0 },
+        { .input_event_sec = 0, .input_event_usec = 0, EV_ABS, ABS_X, 8050 },
+        { .input_event_sec = 0, .input_event_usec = 0, EV_ABS, ABS_Y, 6450 },
+        { .input_event_sec = 0, .input_event_usec = 0, EV_ABS, ABS_PRESSURE, 35 },
+        { .input_event_sec = 0, .input_event_usec = 0, EV_SYN, SYN_REPORT, 0 },
+        { .input_event_sec = 0, .input_event_usec = 0, EV_ABS, ABS_X, 8100 },
+        { .input_event_sec = 0, .input_event_usec = 0, EV_ABS, ABS_Y, 6500 },
+        { .input_event_sec = 0, .input_event_usec = 0, EV_ABS, ABS_PRESSURE, 1510 },
+        { .input_event_sec = 0, .input_event_usec = 0, EV_SYN, SYN_REPORT, 0 },
+        { .input_event_sec = 0, .input_event_usec = 0, EV_ABS, ABS_X, 8150 },
+        { .input_event_sec = 0, .input_event_usec = 0, EV_ABS, ABS_PRESSURE, 1520 },
+        { .input_event_sec = 0, .input_event_usec = 0, EV_SYN, SYN_REPORT, 0 },
+        { .input_event_sec = 0, .input_event_usec = 0, EV_ABS, ABS_X, 8200 },
+        { .input_event_sec = 0, .input_event_usec = 0, EV_ABS, ABS_Y, 6550 },
+        { .input_event_sec = 0, .input_event_usec = 0, EV_ABS, ABS_PRESSURE, 1530 },
+        { .input_event_sec = 0, .input_event_usec = 0, EV_SYN, SYN_REPORT, 0 },
+        { .input_event_sec = 0, .input_event_usec = 0, EV_ABS, ABS_X, 8200 },
+        { .input_event_sec = 0, .input_event_usec = 0, EV_ABS, ABS_Y, 6550 },
+        { .input_event_sec = 0, .input_event_usec = 0, EV_ABS, ABS_PRESSURE, 0 },
+        { .input_event_sec = 0, .input_event_usec = 0, EV_SYN, SYN_REPORT, 0 },
 };
 
 /**
@@ -287,35 +286,35 @@ HWTEST_F(TransformPointTest, TabletTransformPointProcesser1, TestSize.Level1)
 }
 
 static struct input_event inputEvents2[] {
-    { .input_event_sec = 0, .input_event_usec = 0, EV_ABS, ABS_X,               10752  },
-    { .input_event_sec = 0, .input_event_usec = 0, EV_ABS, ABS_Y,               22176  },
-    { .input_event_sec = 0, .input_event_usec = 0, EV_ABS, ABS_TILT_X,          90     },
-    { .input_event_sec = 0, .input_event_usec = 0, EV_ABS, ABS_TILT_Y,          90     },
-    { .input_event_sec = 0, .input_event_usec = 0, EV_ABS, ABS_PRESSURE,        0      },
-    { .input_event_sec = 0, .input_event_usec = 0, EV_SYN, SYN_REPORT,          0      },
-    { .input_event_sec = 0, .input_event_usec = 0, EV_ABS, ABS_X,               10753  },
-    { .input_event_sec = 0, .input_event_usec = 0, EV_ABS, ABS_TILT_X,          -90    },
-    { .input_event_sec = 0, .input_event_usec = 0, EV_SYN, SYN_REPORT,          0      },
-    { .input_event_sec = 0, .input_event_usec = 0, EV_ABS, ABS_Y,               22177  },
-    { .input_event_sec = 0, .input_event_usec = 0, EV_ABS, ABS_TILT_Y,          -90    },
-    { .input_event_sec = 0, .input_event_usec = 0, EV_ABS, ABS_PRESSURE,        50     },
-    { .input_event_sec = 0, .input_event_usec = 0, EV_SYN, SYN_REPORT,          0      },
-    { .input_event_sec = 0, .input_event_usec = 0, EV_ABS, ABS_TILT_X,          90     },
-    { .input_event_sec = 0, .input_event_usec = 0, EV_ABS, ABS_PRESSURE,        1510   },
-    { .input_event_sec = 0, .input_event_usec = 0, EV_SYN, SYN_REPORT,          0      },
-    { .input_event_sec = 0, .input_event_usec = 0, EV_ABS, ABS_X,               40000  },
-    { .input_event_sec = 0, .input_event_usec = 0, EV_ABS, ABS_TILT_X,          180    },
-    { .input_event_sec = 0, .input_event_usec = 0, EV_ABS, ABS_PRESSURE,        4096   },
-    { .input_event_sec = 0, .input_event_usec = 0, EV_SYN, SYN_REPORT,          0      },
-    { .input_event_sec = 0, .input_event_usec = 0, EV_ABS, ABS_X,               50000  },
-    { .input_event_sec = 0, .input_event_usec = 0, EV_ABS, ABS_TILT_X,          270    },
-    { .input_event_sec = 0, .input_event_usec = 0, EV_ABS, ABS_PRESSURE,        100000 },
-    { .input_event_sec = 0, .input_event_usec = 0, EV_SYN, SYN_REPORT,          0      },
-    { .input_event_sec = 0, .input_event_usec = 0, EV_ABS, ABS_X,               60000  },
-    { .input_event_sec = 0, .input_event_usec = 0, EV_ABS, ABS_Y,               6550   },
-    { .input_event_sec = 0, .input_event_usec = 0, EV_ABS, ABS_TILT_X,          360    },
-    { .input_event_sec = 0, .input_event_usec = 0, EV_ABS, ABS_PRESSURE,        0      },
-    { .input_event_sec = 0, .input_event_usec = 0, EV_SYN, SYN_REPORT,          0      },
+    { .input_event_sec = 0, .input_event_usec = 0, EV_ABS, ABS_X, 10752 },
+        { .input_event_sec = 0, .input_event_usec = 0, EV_ABS, ABS_Y, 22176 },
+        { .input_event_sec = 0, .input_event_usec = 0, EV_ABS, ABS_TILT_X, 90 },
+        { .input_event_sec = 0, .input_event_usec = 0, EV_ABS, ABS_TILT_Y, 90 },
+        { .input_event_sec = 0, .input_event_usec = 0, EV_ABS, ABS_PRESSURE, 0 },
+        { .input_event_sec = 0, .input_event_usec = 0, EV_SYN, SYN_REPORT, 0 },
+        { .input_event_sec = 0, .input_event_usec = 0, EV_ABS, ABS_X, 10753 },
+        { .input_event_sec = 0, .input_event_usec = 0, EV_ABS, ABS_TILT_X, -90 },
+        { .input_event_sec = 0, .input_event_usec = 0, EV_SYN, SYN_REPORT, 0 },
+        { .input_event_sec = 0, .input_event_usec = 0, EV_ABS, ABS_Y, 22177 },
+        { .input_event_sec = 0, .input_event_usec = 0, EV_ABS, ABS_TILT_Y, -90 },
+        { .input_event_sec = 0, .input_event_usec = 0, EV_ABS, ABS_PRESSURE, 50 },
+        { .input_event_sec = 0, .input_event_usec = 0, EV_SYN, SYN_REPORT, 0 },
+        { .input_event_sec = 0, .input_event_usec = 0, EV_ABS, ABS_TILT_X, 90 },
+        { .input_event_sec = 0, .input_event_usec = 0, EV_ABS, ABS_PRESSURE, 1510 },
+        { .input_event_sec = 0, .input_event_usec = 0, EV_SYN, SYN_REPORT, 0 },
+        { .input_event_sec = 0, .input_event_usec = 0, EV_ABS, ABS_X, 40000 },
+        { .input_event_sec = 0, .input_event_usec = 0, EV_ABS, ABS_TILT_X, 180 },
+        { .input_event_sec = 0, .input_event_usec = 0, EV_ABS, ABS_PRESSURE, 4096 },
+        { .input_event_sec = 0, .input_event_usec = 0, EV_SYN, SYN_REPORT, 0 },
+        { .input_event_sec = 0, .input_event_usec = 0, EV_ABS, ABS_X, 50000 },
+        { .input_event_sec = 0, .input_event_usec = 0, EV_ABS, ABS_TILT_X, 270 },
+        { .input_event_sec = 0, .input_event_usec = 0, EV_ABS, ABS_PRESSURE, 100000 },
+        { .input_event_sec = 0, .input_event_usec = 0, EV_SYN, SYN_REPORT, 0 },
+        { .input_event_sec = 0, .input_event_usec = 0, EV_ABS, ABS_X, 60000 },
+        { .input_event_sec = 0, .input_event_usec = 0, EV_ABS, ABS_Y, 6550 },
+        { .input_event_sec = 0, .input_event_usec = 0, EV_ABS, ABS_TILT_X, 360 },
+        { .input_event_sec = 0, .input_event_usec = 0, EV_ABS, ABS_PRESSURE, 0 },
+        { .input_event_sec = 0, .input_event_usec = 0, EV_SYN, SYN_REPORT, 0 },
 };
 
 HWTEST_F(TransformPointTest, TabletTransformPointProcesser2, TestSize.Level1)

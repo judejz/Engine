@@ -33,9 +33,9 @@ class ScreenCaptureAcquireVideoBufferFuzzer : public TestScreenCapture {
 public:
     ScreenCaptureAcquireVideoBufferFuzzer();
     ~ScreenCaptureAcquireVideoBufferFuzzer();
-    bool FuzzScreenCaptureAcquireVideoBuffer(uint8_t *data, size_t size);
+    bool FuzzScreenCaptureAcquireVideoBuffer(uint8_t* data, size_t size);
 };
 } // namespace Media
-bool FuzzTestScreenCaptureAcquireVideoBuffer(uint8_t *data, size_t size);
+bool FuzzTestScreenCaptureAcquireVideoBuffer(uint8_t* data, size_t size);
 } // namespace OHOS
 #endif

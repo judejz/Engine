@@ -47,10 +47,10 @@ public:
     virtual ~AEnDemoCallback() = default;
 
     void OnError(AVCodecErrorType errorType, int32_t errorCode) override;
-    void OnOutputFormatChanged(const Format &format) override;
+    void OnOutputFormatChanged(const Format& format) override;
     void OnInputBufferAvailable(uint32_t index, std::shared_ptr<AVSharedMemory> buffer) override;
     void OnOutputBufferAvailable(uint32_t index, AVCodecBufferInfo info, AVCodecBufferFlag flag,
-                                 std::shared_ptr<AVSharedMemory> buffer) override;
+        std::shared_ptr<AVSharedMemory> buffer) override;
 
 private:
     std::shared_ptr<AEnSignal> signal_;
@@ -64,7 +64,7 @@ public:
 
 private:
     int32_t CreateDec();
-    int32_t Configure(const Format &format);
+    int32_t Configure(const Format& format);
     int32_t Start();
     int32_t Stop();
     int32_t Flush();

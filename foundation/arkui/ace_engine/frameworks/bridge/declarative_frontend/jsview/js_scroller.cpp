@@ -299,8 +299,7 @@ void JSScroller::ScrollBy(const JSCallbackInfo& args)
 
     Dimension xOffset;
     Dimension yOffset;
-    if (!ConvertFromJSValue(args[0], xOffset) ||
-        !ConvertFromJSValue(args[1], yOffset)) {
+    if (!ConvertFromJSValue(args[0], xOffset) || !ConvertFromJSValue(args[1], yOffset)) {
         return;
     }
     auto scrollController = controllerWeak_.Upgrade();

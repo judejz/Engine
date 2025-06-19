@@ -33,7 +33,7 @@ std::shared_ptr<StartCodeDetector> StartCodeDetector::Create(CodeType type)
     }
 }
 
-size_t StartCodeDetector::SetSource(const std::string &path)
+size_t StartCodeDetector::SetSource(const std::string& path)
 {
     ifstream ifs(path, ios::binary);
     if (!ifs.is_open()) {
@@ -42,7 +42,7 @@ size_t StartCodeDetector::SetSource(const std::string &path)
     }
     size_t fileSize = GetFileSizeInBytes(ifs);
     unique_ptr<uint8_t[]> buf = make_unique<uint8_t[]>(fileSize);
-    ifs.read(reinterpret_cast<char *>(buf.get()), static_cast<std::streamsize>(fileSize));
+    ifs.read(reinterpret_cast<char*>(buf.get()), static_cast<std::streamsize>(fileSize));
     return SetSource(buf.get(), fileSize);
 }
 
@@ -76,12 +76,12 @@ size_t StartCodeDetector::SetSource(const uint8_t* pStart, size_t bufSize)
     return samples_.size();
 }
 
-void StartCodeDetector::SaveVivid(NALUInfo& nal, const uint8_t *pStart)
+void StartCodeDetector::SaveVivid(NALUInfo& nal, const uint8_t* pStart)
 {
     if (!IsPrefixSEI(nal.nalType)) {
         return;
     }
-    const uint8_t *nalStart = pStart + nal.startPos;
+    const uint8_t* nalStart = pStart + nal.startPos;
     if (*(nalStart + 5) == 0x04 &&  // 5: offset of last_payload_type_byte, 0x04: itu_t_t35
         *(nalStart + 7) == 0x26 &&  // 7: offset of itu_t_t35_country_code, 0x26: value in spec
         *(nalStart + 8) == 0x00 &&  // 8: offset of terminal_provide_code, 0x00: value in spec
@@ -114,7 +114,7 @@ void StartCodeDetector::BuildSampleList()
         bool isPPS = IsPPS(nal.nalType);
         bool isVCL = IsVCL(nal.nalType);
         bool isIDR = IsIDR(nal.nalType);
-        if (isPPS || isVCL) {  // should cut here and build one sample
+        if (isPPS || isVCL) { // should cut here and build one sample
             if (isPPS) {
                 sample->isCsd = true;
                 csdIdxList_.push_back(samples_.size());
@@ -130,7 +130,7 @@ void StartCodeDetector::BuildSampleList()
     }
 }
 
-size_t StartCodeDetector::GetFileSizeInBytes(ifstream &ifs)
+size_t StartCodeDetector::GetFileSizeInBytes(ifstream& ifs)
 {
     ifs.seekg(0, ifstream::end);
     auto len = ifs.tellg();
@@ -144,17 +144,15 @@ bool StartCodeDetector::SeekTo(size_t sampleIdx)
         return false;
     }
 
-    auto idrIter = find_if(idrIdxList_.rbegin(), idrIdxList_.rend(), [sampleIdx](size_t idrIdx) {
-        return idrIdx <= sampleIdx;
-    });
+    auto idrIter =
+        find_if(idrIdxList_.rbegin(), idrIdxList_.rend(), [sampleIdx](size_t idrIdx) { return idrIdx <= sampleIdx; });
     if (idrIter == idrIdxList_.rend()) {
         return false;
     }
     size_t idrIdx = *idrIter;
 
-    auto csdIter = find_if(csdIdxList_.rbegin(), csdIdxList_.rend(), [idrIdx](size_t csdIdx) {
-        return csdIdx < idrIdx;
-    });
+    auto csdIter =
+        find_if(csdIdxList_.rbegin(), csdIdxList_.rend(), [idrIdx](size_t csdIdx) { return csdIdx < idrIdx; });
     if (csdIter == csdIdxList_.rend()) {
         return false;
     }
@@ -222,8 +220,7 @@ bool StartCodeDetectorH265::IsVCL(uint8_t nalType)
 
 bool StartCodeDetectorH265::IsIDR(uint8_t nalType)
 {
-    return nalType == H265NalType::HEVC_IDR_W_RADL ||
-           nalType == H265NalType::HEVC_IDR_N_LP ||
+    return nalType == H265NalType::HEVC_IDR_W_RADL || nalType == H265NalType::HEVC_IDR_N_LP ||
            nalType == H265NalType::HEVC_CRA_NUT;
 }
 
@@ -249,10 +246,9 @@ bool StartCodeDetectorH266::IsVCL(uint8_t nalType)
 
 bool StartCodeDetectorH266::IsIDR(uint8_t nalType)
 {
-    return nalType == H266NalType::VVC_IDR_W_RADL ||
-           nalType == H266NalType::VVC_IDR_N_LP ||
+    return nalType == H266NalType::VVC_IDR_W_RADL || nalType == H266NalType::VVC_IDR_N_LP ||
            nalType == H266NalType::VVC_CRA_NUT;
-;
+    ;
 }
 
 bool StartCodeDetectorH266::IsPrefixSEI(uint8_t nalType)

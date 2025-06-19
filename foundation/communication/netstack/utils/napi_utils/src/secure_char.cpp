@@ -26,7 +26,7 @@ SecureChar::~SecureChar()
     (void)memset_s(data_.get(), length_, 0, length_);
 }
 
-SecureChar::SecureChar(const std::string &SecureChar)
+SecureChar::SecureChar(const std::string& SecureChar)
     : length_(SecureChar.length()), data_(std::make_unique<char[]>(length_ + 1))
 {
     if (length_ == 0) {
@@ -39,7 +39,7 @@ SecureChar::SecureChar(const std::string &SecureChar)
     }
 }
 
-SecureChar::SecureChar(const uint8_t *SecureChar, size_t length)
+SecureChar::SecureChar(const uint8_t* SecureChar, size_t length)
 {
     data_ = std::make_unique<char[]>(length + 1);
     length_ = length;
@@ -49,12 +49,12 @@ SecureChar::SecureChar(const uint8_t *SecureChar, size_t length)
     }
 }
 
-SecureChar::SecureChar(const SecureChar &SecureChar)
+SecureChar::SecureChar(const SecureChar& SecureChar)
 {
     *this = SecureChar;
 }
 
-SecureChar &SecureChar::operator=(const SecureChar &SecureChar)
+SecureChar& SecureChar::operator=(const SecureChar& SecureChar)
 {
     if (this != &SecureChar) {
         if (SecureChar.Length() == 0) {
@@ -70,7 +70,7 @@ SecureChar &SecureChar::operator=(const SecureChar &SecureChar)
     return *this;
 }
 
-const char *SecureChar::Data() const
+const char* SecureChar::Data() const
 {
     return data_.get();
 }

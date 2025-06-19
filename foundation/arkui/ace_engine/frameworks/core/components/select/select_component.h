@@ -378,7 +378,8 @@ public:
 
     void SetLeftPadding(const Dimension& padding)
     {
-        innerPadding_.SetLeft(padding);;
+        innerPadding_.SetLeft(padding);
+        ;
     }
 
     void SetRightPadding(const Dimension& padding)

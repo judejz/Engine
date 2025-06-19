@@ -34,7 +34,7 @@ public:
      * @since 1.0
      * @version 1.0
      */
-    virtual int32_t SetSource(const std::string &url) = 0;
+    virtual int32_t SetSource(const std::string& url) = 0;
     /**
      * @brief Sets the playback media data source for the player.
      *
@@ -44,7 +44,7 @@ public:
      * @since 1.0
      * @version 1.0
      */
-    virtual int32_t SetSource(const std::shared_ptr<IMediaDataSource> &dataSrc) = 0;
+    virtual int32_t SetSource(const std::shared_ptr<IMediaDataSource>& dataSrc) = 0;
     /**
      * @brief Sets the playback media file descriptor source for the player.
      *
@@ -66,7 +66,7 @@ public:
      * @since 1.0
      * @version 1.0
      */
-    virtual int32_t AddSubSource(const std::string &url) = 0;
+    virtual int32_t AddSubSource(const std::string& url) = 0;
     /**
      * @brief Add a playback subtitle file descriptor source for the player.
      *
@@ -251,7 +251,7 @@ public:
      * in {@link media_errors.h} otherwise.
      * @since 1.0
      * @version 1.0
-    */
+     */
     virtual int32_t Seek(int32_t mSeconds, PlayerSeekMode mode) = 0;
 
     /**
@@ -263,7 +263,7 @@ public:
      * @since 1.0
      * @version 1.0
      */
-    virtual int32_t GetCurrentTime(int32_t &currentTime) = 0;
+    virtual int32_t GetCurrentTime(int32_t& currentTime) = 0;
 
     /**
      * @brief Obtains the video track info, contains mimeType, bitRate, width, height, frameRata.
@@ -274,7 +274,7 @@ public:
      * @since 1.0
      * @version 1.0
      */
-    virtual int32_t GetVideoTrackInfo(std::vector<Format> &videoTrack) = 0;
+    virtual int32_t GetVideoTrackInfo(std::vector<Format>& videoTrack) = 0;
 
     /**
      * @brief Obtains playbackInfo, contains server_ip_address, average_download_rate,
@@ -286,7 +286,7 @@ public:
      * @since 1.0
      * @version 1.0
      */
-    virtual int32_t GetPlaybackInfo(Format &playbackInfo) = 0;
+    virtual int32_t GetPlaybackInfo(Format& playbackInfo) = 0;
 
     /**
      * @brief Obtains the audio track info, contains mimeType, bitRate, sampleRate, channels, language.
@@ -297,7 +297,7 @@ public:
      * @since 1.0
      * @version 1.0
      */
-    virtual int32_t GetAudioTrackInfo(std::vector<Format> &audioTrack) = 0;
+    virtual int32_t GetAudioTrackInfo(std::vector<Format>& audioTrack) = 0;
 
     /**
      * @brief get the video width.
@@ -326,7 +326,7 @@ public:
      * @since 1.0
      * @version 1.0
      */
-    virtual int32_t GetDuration(int32_t &duration) = 0;
+    virtual int32_t GetDuration(int32_t& duration) = 0;
 
     /**
      * @brief set the player playback rate
@@ -339,7 +339,7 @@ public:
      */
     virtual int32_t SetPlaybackSpeed(PlaybackRateMode mode) = 0;
 
-    virtual int32_t SetMediaSource(const std::shared_ptr<AVMediaSource> &mediaSource, AVPlayStrategy strategy) = 0;
+    virtual int32_t SetMediaSource(const std::shared_ptr<AVMediaSource>& mediaSource, AVPlayStrategy strategy) = 0;
     /**
      * @brief set the bit rate use for hls player
      *
@@ -350,7 +350,7 @@ public:
      * @version 1.0
      */
     virtual int32_t SelectBitRate(uint32_t bitRate) = 0;
-    
+
     /**
      * @brief get the current player playback rate
      *
@@ -360,7 +360,7 @@ public:
      * @since 1.0
      * @version 1.0
      */
-    virtual int32_t GetPlaybackSpeed(PlaybackRateMode &mode) = 0;
+    virtual int32_t GetPlaybackSpeed(PlaybackRateMode& mode) = 0;
 
     /**
      * @brief add for drm, set decrypt module
@@ -372,8 +372,7 @@ public:
      * @since
      * @version
      */
-    virtual int32_t SetDecryptConfig(const sptr<DrmStandard::IMediaKeySessionService> &keySessionProxy,
-        bool svp) = 0;
+    virtual int32_t SetDecryptConfig(const sptr<DrmStandard::IMediaKeySessionService>& keySessionProxy, bool svp) = 0;
 
 #ifdef SUPPORT_VIDEO
     /**
@@ -424,7 +423,7 @@ public:
      * @since 1.0
      * @version 1.0
      */
-    virtual int32_t SetParameter(const Format &param) = 0;
+    virtual int32_t SetParameter(const Format& param) = 0;
 
     /**
      * @brief Method to set player callback.
@@ -435,7 +434,7 @@ public:
      * @since 1.0
      * @version 1.0
      */
-    virtual int32_t SetPlayerCallback(const std::shared_ptr<PlayerCallback> &callback) = 0;
+    virtual int32_t SetPlayerCallback(const std::shared_ptr<PlayerCallback>& callback) = 0;
 
     /**
      * @brief Select audio or subtitle track.
@@ -448,7 +447,7 @@ public:
      * in {@link media_errors.h} otherwise.
      * @since 1.0
      * @version 1.0
-    */
+     */
     virtual int32_t SelectTrack(int32_t index, PlayerSwitchMode mode = PlayerSwitchMode::SWITCH_SMOOTH) = 0;
 
     /**
@@ -461,7 +460,7 @@ public:
      * in {@link media_errors.h} otherwise.
      * @since 1.0
      * @version 1.0
-    */
+     */
     virtual int32_t DeselectTrack(int32_t index) = 0;
 
     /**
@@ -474,7 +473,7 @@ public:
      * @since 1.0
      * @version 1.0
      */
-    virtual int32_t GetCurrentTrack(int32_t trackType, int32_t &index) = 0;
+    virtual int32_t GetCurrentTrack(int32_t trackType, int32_t& index) = 0;
 
     /**
      * @brief Obtains the subtitle track info, contains mimeType, type, language.
@@ -485,7 +484,7 @@ public:
      * @since 1.0
      * @version 1.0
      */
-    virtual int32_t GetSubtitleTrackInfo(std::vector<Format> &subtitleTrack) = 0;
+    virtual int32_t GetSubtitleTrackInfo(std::vector<Format>& subtitleTrack) = 0;
 
     /**
      * @brief set the playback strategy

@@ -13,7 +13,6 @@
  * limitations under the License.
  */
 
-
 #ifndef RAW_FORMAT_AGENT_H
 #define RAW_FORMAT_AGENT_H
 
@@ -28,7 +27,7 @@ class RawFormatAgent : public AbsImageFormatAgent, public OHOS::MultimediaPlugin
 public:
     std::string GetFormatType() override;
     uint32_t GetHeaderSize() override;
-    bool CheckFormat(const void *headerData, uint32_t dataSize) override;
+    bool CheckFormat(const void* headerData, uint32_t dataSize) override;
 };
 } // namespace ImagePlugin
 } // namespace OHOS

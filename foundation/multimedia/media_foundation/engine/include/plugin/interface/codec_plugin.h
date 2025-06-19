@@ -62,7 +62,7 @@ struct DataCallback {
  */
 struct CodecPlugin : public PluginBase {
     /// constructor
-    explicit CodecPlugin(std::string name): PluginBase(std::move(name)) {}
+    explicit CodecPlugin(std::string name) : PluginBase(std::move(name)) {}
 
     /**
      * @brief Queues input data
@@ -134,10 +134,10 @@ struct CodecPlugin : public PluginBase {
  * @version 1.0
  */
 struct CodecPluginDef : public PluginDefBase {
-    CodecMode codecMode {CodecMode::SOFTWARE};
-    CapabilitySet inCaps {};                   ///< Plug-in input capability, For details, @see Capability.
-    CapabilitySet outCaps {};                  ///< Plug-in output capability, For details, @see Capability.
-    PluginCreatorFunc<CodecPlugin> creator {nullptr}; ///< Codec plugin create function.
+    CodecMode codecMode { CodecMode::SOFTWARE };
+    CapabilitySet inCaps {};                            ///< Plug-in input capability, For details, @see Capability.
+    CapabilitySet outCaps {};                           ///< Plug-in output capability, For details, @see Capability.
+    PluginCreatorFunc<CodecPlugin> creator { nullptr }; ///< Codec plugin create function.
     CodecPluginDef()
     {
         apiVersion = CODEC_API_VERSION; ///< Codec plugin version

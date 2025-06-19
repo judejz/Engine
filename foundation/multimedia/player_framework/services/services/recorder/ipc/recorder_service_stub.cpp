@@ -25,14 +25,14 @@
 #include "media_dfx.h"
 
 namespace {
-constexpr OHOS::HiviewDFX::HiLogLabel LABEL = {LOG_CORE, LOG_DOMAIN_RECORDER, "RecorderServiceStub"};
+constexpr OHOS::HiviewDFX::HiLogLabel LABEL = { LOG_CORE, LOG_DOMAIN_RECORDER, "RecorderServiceStub" };
 }
 
 namespace OHOS {
 namespace Media {
 sptr<RecorderServiceStub> RecorderServiceStub::Create()
 {
-    sptr<RecorderServiceStub> recorderStub = new(std::nothrow) RecorderServiceStub();
+    sptr<RecorderServiceStub> recorderStub = new (std::nothrow) RecorderServiceStub();
     CHECK_AND_RETURN_RET_LOG(recorderStub != nullptr, nullptr, "failed to new RecorderServiceStub");
 
     int32_t ret = recorderStub->Init();
@@ -66,94 +66,106 @@ int32_t RecorderServiceStub::Init()
 
 void RecorderServiceStub::FillRecFuncPart1()
 {
-    recFuncs_[SET_LISTENER_OBJ] =
-        [this](MessageParcel &data, MessageParcel &reply) { return SetListenerObject(data, reply); };
-    recFuncs_[SET_VIDEO_SOURCE] =
-        [this](MessageParcel &data, MessageParcel &reply) { return SetVideoSource(data, reply); };
-    recFuncs_[SET_VIDEO_ENCODER] =
-        [this](MessageParcel &data, MessageParcel &reply) { return SetVideoEncoder(data, reply); };
-    recFuncs_[SET_VIDEO_SIZE] =
-        [this](MessageParcel &data, MessageParcel &reply) { return SetVideoSize(data, reply); };
-    recFuncs_[SET_VIDEO_FARAME_RATE] =
-        [this](MessageParcel &data, MessageParcel &reply) { return SetVideoFrameRate(data, reply); };
-    recFuncs_[SET_VIDEO_ENCODING_BIT_RATE] =
-        [this](MessageParcel &data, MessageParcel &reply) { return SetVideoEncodingBitRate(data, reply); };
-    recFuncs_[GET_SURFACE] =
-        [this](MessageParcel &data, MessageParcel &reply) { return GetSurface(data, reply); };
-    recFuncs_[SET_AUDIO_SOURCE] =
-        [this](MessageParcel &data, MessageParcel &reply) { return SetAudioSource(data, reply); };
-    recFuncs_[SET_AUDIO_ENCODER] =
-        [this](MessageParcel &data, MessageParcel &reply) { return SetAudioEncoder(data, reply); };
-    recFuncs_[SET_AUDIO_SAMPLE_RATE] =
-        [this](MessageParcel &data, MessageParcel &reply) { return SetAudioSampleRate(data, reply); };
-    recFuncs_[SET_AUDIO_CHANNELS] =
-        [this](MessageParcel &data, MessageParcel &reply) { return SetAudioChannels(data, reply); };
-    recFuncs_[SET_AUDIO_ENCODING_BIT_RATE] =
-        [this](MessageParcel &data, MessageParcel &reply) { return SetAudioEncodingBitRate(data, reply); };
-    recFuncs_[SET_DATA_SOURCE] =
-        [this](MessageParcel &data, MessageParcel &reply) { return SetDataSource(data, reply); };
-    recFuncs_[SET_MAX_DURATION] =
-        [this](MessageParcel &data, MessageParcel &reply) { return SetMaxDuration(data, reply); };
-    recFuncs_[SET_OUTPUT_FORMAT] =
-        [this](MessageParcel &data, MessageParcel &reply) { return SetOutputFormat(data, reply); };
-    recFuncs_[SET_OUTPUT_FILE] =
-        [this](MessageParcel &data, MessageParcel &reply) { return SetOutputFile(data, reply); };
-    recFuncs_[SET_FILE_GENERATION_MODE] =
-        [this](MessageParcel &data, MessageParcel &reply) { return SetFileGenerationMode(data, reply); };
-    recFuncs_[SET_LOCATION] =
-        [this](MessageParcel &data, MessageParcel &reply) { return SetLocation(data, reply); };
-    recFuncs_[SET_ORIENTATION_HINT] =
-        [this](MessageParcel &data, MessageParcel &reply) { return SetOrientationHint(data, reply); };
-    recFuncs_[SET_USER_CUSTOM_INFO] =
-        [this](MessageParcel &data, MessageParcel &reply) { return SetUserCustomInfo(data, reply); };
-    recFuncs_[SET_GENRE] =
-        [this](MessageParcel &data, MessageParcel &reply) { return SetGenre(data, reply); };
-    recFuncs_[PREPARE] =
-        [this](MessageParcel &data, MessageParcel &reply) { return Prepare(data, reply); };
+    recFuncs_[SET_LISTENER_OBJ] = [this](MessageParcel& data, MessageParcel& reply) {
+        return SetListenerObject(data, reply);
+    };
+    recFuncs_[SET_VIDEO_SOURCE] = [this](MessageParcel& data, MessageParcel& reply) {
+        return SetVideoSource(data, reply);
+    };
+    recFuncs_[SET_VIDEO_ENCODER] = [this](MessageParcel& data, MessageParcel& reply) {
+        return SetVideoEncoder(data, reply);
+    };
+    recFuncs_[SET_VIDEO_SIZE] = [this](MessageParcel& data, MessageParcel& reply) { return SetVideoSize(data, reply); };
+    recFuncs_[SET_VIDEO_FARAME_RATE] = [this](MessageParcel& data, MessageParcel& reply) {
+        return SetVideoFrameRate(data, reply);
+    };
+    recFuncs_[SET_VIDEO_ENCODING_BIT_RATE] = [this](MessageParcel& data, MessageParcel& reply) {
+        return SetVideoEncodingBitRate(data, reply);
+    };
+    recFuncs_[GET_SURFACE] = [this](MessageParcel& data, MessageParcel& reply) { return GetSurface(data, reply); };
+    recFuncs_[SET_AUDIO_SOURCE] = [this](MessageParcel& data, MessageParcel& reply) {
+        return SetAudioSource(data, reply);
+    };
+    recFuncs_[SET_AUDIO_ENCODER] = [this](MessageParcel& data, MessageParcel& reply) {
+        return SetAudioEncoder(data, reply);
+    };
+    recFuncs_[SET_AUDIO_SAMPLE_RATE] = [this](MessageParcel& data, MessageParcel& reply) {
+        return SetAudioSampleRate(data, reply);
+    };
+    recFuncs_[SET_AUDIO_CHANNELS] = [this](MessageParcel& data, MessageParcel& reply) {
+        return SetAudioChannels(data, reply);
+    };
+    recFuncs_[SET_AUDIO_ENCODING_BIT_RATE] = [this](MessageParcel& data, MessageParcel& reply) {
+        return SetAudioEncodingBitRate(data, reply);
+    };
+    recFuncs_[SET_DATA_SOURCE] = [this](
+                                     MessageParcel& data, MessageParcel& reply) { return SetDataSource(data, reply); };
+    recFuncs_[SET_MAX_DURATION] = [this](MessageParcel& data, MessageParcel& reply) {
+        return SetMaxDuration(data, reply);
+    };
+    recFuncs_[SET_OUTPUT_FORMAT] = [this](MessageParcel& data, MessageParcel& reply) {
+        return SetOutputFormat(data, reply);
+    };
+    recFuncs_[SET_OUTPUT_FILE] = [this](
+                                     MessageParcel& data, MessageParcel& reply) { return SetOutputFile(data, reply); };
+    recFuncs_[SET_FILE_GENERATION_MODE] = [this](MessageParcel& data, MessageParcel& reply) {
+        return SetFileGenerationMode(data, reply);
+    };
+    recFuncs_[SET_LOCATION] = [this](MessageParcel& data, MessageParcel& reply) { return SetLocation(data, reply); };
+    recFuncs_[SET_ORIENTATION_HINT] = [this](MessageParcel& data, MessageParcel& reply) {
+        return SetOrientationHint(data, reply);
+    };
+    recFuncs_[SET_USER_CUSTOM_INFO] = [this](MessageParcel& data, MessageParcel& reply) {
+        return SetUserCustomInfo(data, reply);
+    };
+    recFuncs_[SET_GENRE] = [this](MessageParcel& data, MessageParcel& reply) { return SetGenre(data, reply); };
+    recFuncs_[PREPARE] = [this](MessageParcel& data, MessageParcel& reply) { return Prepare(data, reply); };
 }
 
 void RecorderServiceStub::FillRecFuncPart2()
 {
-    recFuncs_[START] =
-        [this](MessageParcel &data, MessageParcel &reply) { return Start(data, reply); };
-    recFuncs_[PAUSE] =
-        [this](MessageParcel &data, MessageParcel &reply) { return Pause(data, reply); };
-    recFuncs_[RESUME] =
-        [this](MessageParcel &data, MessageParcel &reply) { return Resume(data, reply); };
-    recFuncs_[STOP] =
-        [this](MessageParcel &data, MessageParcel &reply) { return Stop(data, reply); };
-    recFuncs_[RESET] =
-        [this](MessageParcel &data, MessageParcel &reply) { return Reset(data, reply); };
-    recFuncs_[RELEASE] =
-        [this](MessageParcel &data, MessageParcel &reply) { return Release(data, reply); };
-    recFuncs_[DESTROY] =
-        [this](MessageParcel &data, MessageParcel &reply) { return DestroyStub(data, reply); };
-    recFuncs_[GET_AV_RECORDER_CONFIG] =
-        [this](MessageParcel &data, MessageParcel &reply) { return GetAVRecorderConfig(data, reply); };
-    recFuncs_[GET_LOCATION] =
-        [this](MessageParcel &data, MessageParcel &reply) { return GetLocation(data, reply); };
-    recFuncs_[SET_VIDEO_IS_HDR] =
-        [this](MessageParcel &data, MessageParcel &reply) { return SetVideoIsHdr(data, reply); };
-    recFuncs_[SET_VIDEO_ENABLE_TEMPORAL_SCALE] =
-        [this](MessageParcel &data, MessageParcel &reply) { return SetVideoEnableTemporalScale(data, reply); };
-    recFuncs_[GET_AUDIO_CAPTURER_CHANGE_INFO] =
-        [this](MessageParcel &data, MessageParcel &reply) { return GetCurrentCapturerChangeInfo(data, reply); };
-    recFuncs_[GET_AVAILABLE_ENCODER] =
-        [this](MessageParcel &data, MessageParcel &reply) { return GetAvailableEncoder(data, reply); };
-    recFuncs_[GET_MAX_AMPLITUDE] =
-        [this](MessageParcel &data, MessageParcel &reply) { return GetMaxAmplitude(data, reply); };
-    recFuncs_[SET_META_CONFIGS] =
-        [this](MessageParcel &data, MessageParcel &reply) { return SetMetaConfigs(data, reply); };
-    recFuncs_[SET_META_SOURCE] =
-        [this](MessageParcel &data, MessageParcel &reply) { return SetMetaSource(data, reply); };
-    recFuncs_[SET_META_MIME_TYPE] =
-        [this](MessageParcel &data, MessageParcel &reply) { return SetMetaMimeType(data, reply); };
-    recFuncs_[SET_META_TIMED_KEY] =
-        [this](MessageParcel &data, MessageParcel &reply) { return SetMetaTimedKey(data, reply); };
-    recFuncs_[SET_META_TRACK_SRC_MIME_TYPE] =
-        [this](MessageParcel &data, MessageParcel &reply) { return SetMetaSourceTrackMime(data, reply); };
-    recFuncs_[GET_META_SURFACE] =
-        [this](MessageParcel &data, MessageParcel &reply) { return GetMetaSurface(data, reply); };
+    recFuncs_[START] = [this](MessageParcel& data, MessageParcel& reply) { return Start(data, reply); };
+    recFuncs_[PAUSE] = [this](MessageParcel& data, MessageParcel& reply) { return Pause(data, reply); };
+    recFuncs_[RESUME] = [this](MessageParcel& data, MessageParcel& reply) { return Resume(data, reply); };
+    recFuncs_[STOP] = [this](MessageParcel& data, MessageParcel& reply) { return Stop(data, reply); };
+    recFuncs_[RESET] = [this](MessageParcel& data, MessageParcel& reply) { return Reset(data, reply); };
+    recFuncs_[RELEASE] = [this](MessageParcel& data, MessageParcel& reply) { return Release(data, reply); };
+    recFuncs_[DESTROY] = [this](MessageParcel& data, MessageParcel& reply) { return DestroyStub(data, reply); };
+    recFuncs_[GET_AV_RECORDER_CONFIG] = [this](MessageParcel& data, MessageParcel& reply) {
+        return GetAVRecorderConfig(data, reply);
+    };
+    recFuncs_[GET_LOCATION] = [this](MessageParcel& data, MessageParcel& reply) { return GetLocation(data, reply); };
+    recFuncs_[SET_VIDEO_IS_HDR] = [this](
+                                      MessageParcel& data, MessageParcel& reply) { return SetVideoIsHdr(data, reply); };
+    recFuncs_[SET_VIDEO_ENABLE_TEMPORAL_SCALE] = [this](MessageParcel& data, MessageParcel& reply) {
+        return SetVideoEnableTemporalScale(data, reply);
+    };
+    recFuncs_[GET_AUDIO_CAPTURER_CHANGE_INFO] = [this](MessageParcel& data, MessageParcel& reply) {
+        return GetCurrentCapturerChangeInfo(data, reply);
+    };
+    recFuncs_[GET_AVAILABLE_ENCODER] = [this](MessageParcel& data, MessageParcel& reply) {
+        return GetAvailableEncoder(data, reply);
+    };
+    recFuncs_[GET_MAX_AMPLITUDE] = [this](MessageParcel& data, MessageParcel& reply) {
+        return GetMaxAmplitude(data, reply);
+    };
+    recFuncs_[SET_META_CONFIGS] = [this](MessageParcel& data, MessageParcel& reply) {
+        return SetMetaConfigs(data, reply);
+    };
+    recFuncs_[SET_META_SOURCE] = [this](
+                                     MessageParcel& data, MessageParcel& reply) { return SetMetaSource(data, reply); };
+    recFuncs_[SET_META_MIME_TYPE] = [this](MessageParcel& data, MessageParcel& reply) {
+        return SetMetaMimeType(data, reply);
+    };
+    recFuncs_[SET_META_TIMED_KEY] = [this](MessageParcel& data, MessageParcel& reply) {
+        return SetMetaTimedKey(data, reply);
+    };
+    recFuncs_[SET_META_TRACK_SRC_MIME_TYPE] = [this](MessageParcel& data, MessageParcel& reply) {
+        return SetMetaSourceTrackMime(data, reply);
+    };
+    recFuncs_[GET_META_SURFACE] = [this](MessageParcel& data, MessageParcel& reply) {
+        return GetMetaSurface(data, reply);
+    };
 }
 
 int32_t RecorderServiceStub::DestroyStub()
@@ -163,22 +175,22 @@ int32_t RecorderServiceStub::DestroyStub()
     return MSERR_OK;
 }
 
-int RecorderServiceStub::OnRemoteRequest(uint32_t code, MessageParcel &data, MessageParcel &reply,
-    MessageOption &option)
+int RecorderServiceStub::OnRemoteRequest(
+    uint32_t code, MessageParcel& data, MessageParcel& reply, MessageOption& option)
 {
     MEDIA_LOGI("Stub: OnRemoteRequest of code: %{public}d is received", code);
     int32_t permissionResult;
 
     auto remoteDescriptor = data.ReadInterfaceToken();
-    CHECK_AND_RETURN_RET_LOG(RecorderServiceStub::GetDescriptor() == remoteDescriptor,
-        MSERR_INVALID_OPERATION, "Invalid descriptor");
+    CHECK_AND_RETURN_RET_LOG(
+        RecorderServiceStub::GetDescriptor() == remoteDescriptor, MSERR_INVALID_OPERATION, "Invalid descriptor");
 
     {
         if (code == SET_AUDIO_SOURCE) {
             std::lock_guard<std::mutex> lock(stmutex_);
             int32_t type = data.ReadInt32();
-            CHECK_AND_RETURN_RET_LOG(audioSourceType_ == AUDIO_SOURCE_INVALID,
-                MSERR_EXT_API9_OPERATE_NOT_PERMIT, "unsupport parameter or repeated operation");
+            CHECK_AND_RETURN_RET_LOG(audioSourceType_ == AUDIO_SOURCE_INVALID, MSERR_EXT_API9_OPERATE_NOT_PERMIT,
+                "unsupport parameter or repeated operation");
             audioSourceType_ = static_cast<AudioSourceType>(type);
         }
     }
@@ -221,7 +233,7 @@ int RecorderServiceStub::OnRemoteRequest(uint32_t code, MessageParcel &data, Mes
     return IPCObjectStub::OnRemoteRequest(code, data, reply, option);
 }
 
-int32_t RecorderServiceStub::SetListenerObject(const sptr<IRemoteObject> &object)
+int32_t RecorderServiceStub::SetListenerObject(const sptr<IRemoteObject>& object)
 {
     CHECK_AND_RETURN_RET_LOG(object != nullptr, MSERR_NO_MEMORY, "set listener object is nullptr");
 
@@ -236,7 +248,7 @@ int32_t RecorderServiceStub::SetListenerObject(const sptr<IRemoteObject> &object
     return MSERR_OK;
 }
 
-int32_t RecorderServiceStub::SetVideoSource(VideoSourceType source, int32_t &sourceId)
+int32_t RecorderServiceStub::SetVideoSource(VideoSourceType source, int32_t& sourceId)
 {
     CHECK_AND_RETURN_RET_LOG(recorderServer_ != nullptr, MSERR_NO_MEMORY, "recorder server is nullptr");
     return recorderServer_->SetVideoSource(source, sourceId);
@@ -284,25 +296,25 @@ int32_t RecorderServiceStub::SetMetaConfigs(int32_t sourceId)
     return recorderServer_->SetMetaConfigs(sourceId);
 }
 
-int32_t RecorderServiceStub::SetMetaSource(MetaSourceType source, int32_t &sourceId)
+int32_t RecorderServiceStub::SetMetaSource(MetaSourceType source, int32_t& sourceId)
 {
     CHECK_AND_RETURN_RET_LOG(recorderServer_ != nullptr, MSERR_NO_MEMORY, "recorder server is nullptr");
     return recorderServer_->SetMetaSource(source, sourceId);
 }
 
-int32_t RecorderServiceStub::SetMetaMimeType(int32_t sourceId, const std::string_view &type)
+int32_t RecorderServiceStub::SetMetaMimeType(int32_t sourceId, const std::string_view& type)
 {
     CHECK_AND_RETURN_RET_LOG(recorderServer_ != nullptr, MSERR_NO_MEMORY, "recorder server is nullptr");
     return recorderServer_->SetMetaMimeType(sourceId, type);
 }
 
-int32_t RecorderServiceStub::SetMetaTimedKey(int32_t sourceId, const std::string_view &timedKey)
+int32_t RecorderServiceStub::SetMetaTimedKey(int32_t sourceId, const std::string_view& timedKey)
 {
     CHECK_AND_RETURN_RET_LOG(recorderServer_ != nullptr, MSERR_NO_MEMORY, "recorder server is nullptr");
     return recorderServer_->SetMetaTimedKey(sourceId, timedKey);
 }
 
-int32_t RecorderServiceStub::SetMetaSourceTrackMime(int32_t sourceId, const std::string_view &srcTrackMime)
+int32_t RecorderServiceStub::SetMetaSourceTrackMime(int32_t sourceId, const std::string_view& srcTrackMime)
 {
     CHECK_AND_RETURN_RET_LOG(recorderServer_ != nullptr, MSERR_NO_MEMORY, "recorder server is nullptr");
     return recorderServer_->SetMetaSourceTrackMime(sourceId, srcTrackMime);
@@ -320,7 +332,7 @@ sptr<OHOS::Surface> RecorderServiceStub::GetMetaSurface(int32_t sourceId)
     return recorderServer_->GetMetaSurface(sourceId);
 }
 
-int32_t RecorderServiceStub::SetAudioSource(AudioSourceType source, int32_t &sourceId)
+int32_t RecorderServiceStub::SetAudioSource(AudioSourceType source, int32_t& sourceId)
 {
     CHECK_AND_RETURN_RET_LOG(recorderServer_ != nullptr, MSERR_NO_MEMORY, "recorder server is nullptr");
     return recorderServer_->SetAudioSource(source, sourceId);
@@ -350,19 +362,19 @@ int32_t RecorderServiceStub::SetAudioEncodingBitRate(int32_t sourceId, int32_t b
     return recorderServer_->SetAudioEncodingBitRate(sourceId, bitRate);
 }
 
-int32_t RecorderServiceStub::SetDataSource(DataSourceType dataType, int32_t &sourceId)
+int32_t RecorderServiceStub::SetDataSource(DataSourceType dataType, int32_t& sourceId)
 {
     CHECK_AND_RETURN_RET_LOG(recorderServer_ != nullptr, MSERR_NO_MEMORY, "recorder server is nullptr");
     return recorderServer_->SetDataSource(dataType, sourceId);
 }
 
-int32_t RecorderServiceStub::SetUserCustomInfo(Meta &userCustomInfo)
+int32_t RecorderServiceStub::SetUserCustomInfo(Meta& userCustomInfo)
 {
     CHECK_AND_RETURN_RET_LOG(recorderServer_ != nullptr, MSERR_NO_MEMORY, "recorder server is nullptr");
     return recorderServer_->SetUserCustomInfo(userCustomInfo);
 }
 
-int32_t RecorderServiceStub::SetGenre(std::string &genre)
+int32_t RecorderServiceStub::SetGenre(std::string& genre)
 {
     CHECK_AND_RETURN_RET_LOG(recorderServer_ != nullptr, MSERR_NO_MEMORY, "recorder server is nullptr");
     return recorderServer_->SetGenre(genre);
@@ -392,7 +404,7 @@ int32_t RecorderServiceStub::SetFileGenerationMode(FileGenerationMode mode)
     return recorderServer_->SetFileGenerationMode(mode);
 }
 
-int32_t RecorderServiceStub::SetFileGenerationMode(MessageParcel &data, MessageParcel &reply)
+int32_t RecorderServiceStub::SetFileGenerationMode(MessageParcel& data, MessageParcel& reply)
 {
     int32_t mode = data.ReadInt32();
     reply.WriteInt32(SetFileGenerationMode(static_cast<FileGenerationMode>(mode)));
@@ -461,25 +473,25 @@ int32_t RecorderServiceStub::DumpInfo(int32_t fd)
     return std::static_pointer_cast<RecorderServer>(recorderServer_)->DumpInfo(fd);
 }
 
-int32_t RecorderServiceStub::GetAVRecorderConfig(ConfigMap &configMap)
+int32_t RecorderServiceStub::GetAVRecorderConfig(ConfigMap& configMap)
 {
     CHECK_AND_RETURN_RET_LOG(recorderServer_ != nullptr, MSERR_NO_MEMORY, "recorder server is nullptr");
     return recorderServer_->GetAVRecorderConfig(configMap);
 }
 
-int32_t RecorderServiceStub::GetLocation(Location &location)
+int32_t RecorderServiceStub::GetLocation(Location& location)
 {
     CHECK_AND_RETURN_RET_LOG(recorderServer_ != nullptr, MSERR_NO_MEMORY, "recorder server is nullptr");
     return recorderServer_->GetLocation(location);
 }
 
-int32_t RecorderServiceStub::GetCurrentCapturerChangeInfo(AudioRecorderChangeInfo &changeInfo)
+int32_t RecorderServiceStub::GetCurrentCapturerChangeInfo(AudioRecorderChangeInfo& changeInfo)
 {
     CHECK_AND_RETURN_RET_LOG(recorderServer_ != nullptr, MSERR_NO_MEMORY, "recorder server is nullptr");
     return recorderServer_->GetCurrentCapturerChangeInfo(changeInfo);
 }
 
-int32_t RecorderServiceStub::GetAvailableEncoder(std::vector<EncoderCapabilityData> &encoderInfo)
+int32_t RecorderServiceStub::GetAvailableEncoder(std::vector<EncoderCapabilityData>& encoderInfo)
 {
     CHECK_AND_RETURN_RET_LOG(recorderServer_ != nullptr, MSERR_NO_MEMORY, "recorder server is nullptr");
     return recorderServer_->GetAvailableEncoder(encoderInfo);
@@ -505,14 +517,14 @@ int32_t RecorderServiceStub::DoIpcRecovery(bool fromMonitor)
     return MSERR_OK;
 }
 
-int32_t RecorderServiceStub::SetListenerObject(MessageParcel &data, MessageParcel &reply)
+int32_t RecorderServiceStub::SetListenerObject(MessageParcel& data, MessageParcel& reply)
 {
     sptr<IRemoteObject> object = data.ReadRemoteObject();
     reply.WriteInt32(SetListenerObject(object));
     return MSERR_OK;
 }
 
-int32_t RecorderServiceStub::SetVideoSource(MessageParcel &data, MessageParcel &reply)
+int32_t RecorderServiceStub::SetVideoSource(MessageParcel& data, MessageParcel& reply)
 {
     int32_t source = data.ReadInt32();
     VideoSourceType sourceType = static_cast<VideoSourceType>(source);
@@ -523,7 +535,7 @@ int32_t RecorderServiceStub::SetVideoSource(MessageParcel &data, MessageParcel &
     return MSERR_OK;
 }
 
-int32_t RecorderServiceStub::SetVideoEncoder(MessageParcel &data, MessageParcel &reply)
+int32_t RecorderServiceStub::SetVideoEncoder(MessageParcel& data, MessageParcel& reply)
 {
     int32_t sourceId = data.ReadInt32();
     int32_t encoder = data.ReadInt32();
@@ -532,7 +544,7 @@ int32_t RecorderServiceStub::SetVideoEncoder(MessageParcel &data, MessageParcel 
     return MSERR_OK;
 }
 
-int32_t RecorderServiceStub::SetVideoSize(MessageParcel &data, MessageParcel &reply)
+int32_t RecorderServiceStub::SetVideoSize(MessageParcel& data, MessageParcel& reply)
 {
     int32_t sourceId = data.ReadInt32();
     int32_t width = data.ReadInt32();
@@ -541,7 +553,7 @@ int32_t RecorderServiceStub::SetVideoSize(MessageParcel &data, MessageParcel &re
     return MSERR_OK;
 }
 
-int32_t RecorderServiceStub::SetVideoFrameRate(MessageParcel &data, MessageParcel &reply)
+int32_t RecorderServiceStub::SetVideoFrameRate(MessageParcel& data, MessageParcel& reply)
 {
     int32_t sourceId = data.ReadInt32();
     int32_t frameRate = data.ReadInt32();
@@ -549,7 +561,7 @@ int32_t RecorderServiceStub::SetVideoFrameRate(MessageParcel &data, MessageParce
     return MSERR_OK;
 }
 
-int32_t RecorderServiceStub::SetVideoEncodingBitRate(MessageParcel &data, MessageParcel &reply)
+int32_t RecorderServiceStub::SetVideoEncodingBitRate(MessageParcel& data, MessageParcel& reply)
 {
     int32_t sourceId = data.ReadInt32();
     int32_t rate = data.ReadInt32();
@@ -557,7 +569,7 @@ int32_t RecorderServiceStub::SetVideoEncodingBitRate(MessageParcel &data, Messag
     return MSERR_OK;
 }
 
-int32_t RecorderServiceStub::SetVideoIsHdr(MessageParcel &data, MessageParcel &reply)
+int32_t RecorderServiceStub::SetVideoIsHdr(MessageParcel& data, MessageParcel& reply)
 {
     int32_t sourceId = data.ReadInt32();
     bool isHdr = data.ReadBool();
@@ -565,7 +577,7 @@ int32_t RecorderServiceStub::SetVideoIsHdr(MessageParcel &data, MessageParcel &r
     return MSERR_OK;
 }
 
-int32_t RecorderServiceStub::SetVideoEnableTemporalScale(MessageParcel &data, MessageParcel &reply)
+int32_t RecorderServiceStub::SetVideoEnableTemporalScale(MessageParcel& data, MessageParcel& reply)
 {
     int32_t sourceId = data.ReadInt32();
     bool enableTemporalScale = data.ReadBool();
@@ -573,7 +585,7 @@ int32_t RecorderServiceStub::SetVideoEnableTemporalScale(MessageParcel &data, Me
     return MSERR_OK;
 }
 
-int32_t RecorderServiceStub::SetMetaConfigs(MessageParcel &data, MessageParcel &reply)
+int32_t RecorderServiceStub::SetMetaConfigs(MessageParcel& data, MessageParcel& reply)
 {
     int32_t sourceId = data.ReadInt32();
     int32_t ret = SetMetaConfigs(sourceId);
@@ -581,7 +593,7 @@ int32_t RecorderServiceStub::SetMetaConfigs(MessageParcel &data, MessageParcel &
     return MSERR_OK;
 }
 
-int32_t RecorderServiceStub::SetMetaSource(MessageParcel &data, MessageParcel &reply)
+int32_t RecorderServiceStub::SetMetaSource(MessageParcel& data, MessageParcel& reply)
 {
     int32_t source = data.ReadInt32();
     MetaSourceType sourceType = static_cast<MetaSourceType>(source);
@@ -592,7 +604,7 @@ int32_t RecorderServiceStub::SetMetaSource(MessageParcel &data, MessageParcel &r
     return MSERR_OK;
 }
 
-int32_t RecorderServiceStub::SetMetaMimeType(MessageParcel &data, MessageParcel &reply)
+int32_t RecorderServiceStub::SetMetaMimeType(MessageParcel& data, MessageParcel& reply)
 {
     int32_t sourceId = data.ReadInt32();
     std::string_view mimetype(data.ReadCString());
@@ -600,7 +612,7 @@ int32_t RecorderServiceStub::SetMetaMimeType(MessageParcel &data, MessageParcel 
     return MSERR_OK;
 }
 
-int32_t RecorderServiceStub::SetMetaTimedKey(MessageParcel &data, MessageParcel &reply)
+int32_t RecorderServiceStub::SetMetaTimedKey(MessageParcel& data, MessageParcel& reply)
 {
     int32_t sourceId = data.ReadInt32();
     std::string_view timedKey(data.ReadCString());
@@ -608,7 +620,7 @@ int32_t RecorderServiceStub::SetMetaTimedKey(MessageParcel &data, MessageParcel 
     return MSERR_OK;
 }
 
-int32_t RecorderServiceStub::SetMetaSourceTrackMime(MessageParcel &data, MessageParcel &reply)
+int32_t RecorderServiceStub::SetMetaSourceTrackMime(MessageParcel& data, MessageParcel& reply)
 {
     int32_t sourceId = data.ReadInt32();
     std::string_view srcTrackMime(data.ReadCString());
@@ -616,7 +628,7 @@ int32_t RecorderServiceStub::SetMetaSourceTrackMime(MessageParcel &data, Message
     return MSERR_OK;
 }
 
-int32_t RecorderServiceStub::GetSurface(MessageParcel &data, MessageParcel &reply)
+int32_t RecorderServiceStub::GetSurface(MessageParcel& data, MessageParcel& reply)
 {
     int32_t sourceId = data.ReadInt32();
     sptr<OHOS::Surface> surface = GetSurface(sourceId);
@@ -627,7 +639,7 @@ int32_t RecorderServiceStub::GetSurface(MessageParcel &data, MessageParcel &repl
     return MSERR_OK;
 }
 
-int32_t RecorderServiceStub::GetMetaSurface(MessageParcel &data, MessageParcel &reply)
+int32_t RecorderServiceStub::GetMetaSurface(MessageParcel& data, MessageParcel& reply)
 {
     int32_t sourceId = data.ReadInt32();
     sptr<OHOS::Surface> surface = GetMetaSurface(sourceId);
@@ -638,7 +650,7 @@ int32_t RecorderServiceStub::GetMetaSurface(MessageParcel &data, MessageParcel &
     return MSERR_OK;
 }
 
-int32_t RecorderServiceStub::SetAudioSource(MessageParcel &data, MessageParcel &reply)
+int32_t RecorderServiceStub::SetAudioSource(MessageParcel& data, MessageParcel& reply)
 {
     int32_t sourceId = 0;
     int32_t ret = SetAudioSource(audioSourceType_, sourceId);
@@ -647,7 +659,7 @@ int32_t RecorderServiceStub::SetAudioSource(MessageParcel &data, MessageParcel &
     return MSERR_OK;
 }
 
-int32_t RecorderServiceStub::SetAudioEncoder(MessageParcel &data, MessageParcel &reply)
+int32_t RecorderServiceStub::SetAudioEncoder(MessageParcel& data, MessageParcel& reply)
 {
     int32_t sourceId = data.ReadInt32();
     int32_t format = data.ReadInt32();
@@ -656,7 +668,7 @@ int32_t RecorderServiceStub::SetAudioEncoder(MessageParcel &data, MessageParcel 
     return MSERR_OK;
 }
 
-int32_t RecorderServiceStub::SetAudioSampleRate(MessageParcel &data, MessageParcel &reply)
+int32_t RecorderServiceStub::SetAudioSampleRate(MessageParcel& data, MessageParcel& reply)
 {
     int32_t sourceId = data.ReadInt32();
     int32_t rate = data.ReadInt32();
@@ -664,7 +676,7 @@ int32_t RecorderServiceStub::SetAudioSampleRate(MessageParcel &data, MessageParc
     return MSERR_OK;
 }
 
-int32_t RecorderServiceStub::SetAudioChannels(MessageParcel &data, MessageParcel &reply)
+int32_t RecorderServiceStub::SetAudioChannels(MessageParcel& data, MessageParcel& reply)
 {
     int32_t sourceId = data.ReadInt32();
     int32_t num = data.ReadInt32();
@@ -672,7 +684,7 @@ int32_t RecorderServiceStub::SetAudioChannels(MessageParcel &data, MessageParcel
     return MSERR_OK;
 }
 
-int32_t RecorderServiceStub::SetAudioEncodingBitRate(MessageParcel &data, MessageParcel &reply)
+int32_t RecorderServiceStub::SetAudioEncodingBitRate(MessageParcel& data, MessageParcel& reply)
 {
     int32_t sourceId = data.ReadInt32();
     int32_t bitRate = data.ReadInt32();
@@ -680,7 +692,7 @@ int32_t RecorderServiceStub::SetAudioEncodingBitRate(MessageParcel &data, Messag
     return MSERR_OK;
 }
 
-int32_t RecorderServiceStub::SetDataSource(MessageParcel &data, MessageParcel &reply)
+int32_t RecorderServiceStub::SetDataSource(MessageParcel& data, MessageParcel& reply)
 {
     int32_t type = data.ReadInt32();
     int32_t sourceId = 0;
@@ -691,14 +703,14 @@ int32_t RecorderServiceStub::SetDataSource(MessageParcel &data, MessageParcel &r
     return MSERR_OK;
 }
 
-int32_t RecorderServiceStub::SetMaxDuration(MessageParcel &data, MessageParcel &reply)
+int32_t RecorderServiceStub::SetMaxDuration(MessageParcel& data, MessageParcel& reply)
 {
     int32_t duration = data.ReadInt32();
     reply.WriteInt32(SetMaxDuration(duration));
     return MSERR_OK;
 }
 
-int32_t RecorderServiceStub::SetOutputFormat(MessageParcel &data, MessageParcel &reply)
+int32_t RecorderServiceStub::SetOutputFormat(MessageParcel& data, MessageParcel& reply)
 {
     int32_t type = data.ReadInt32();
     OutputFormatType formatType = static_cast<OutputFormatType>(type);
@@ -706,7 +718,7 @@ int32_t RecorderServiceStub::SetOutputFormat(MessageParcel &data, MessageParcel 
     return MSERR_OK;
 }
 
-int32_t RecorderServiceStub::SetOutputFile(MessageParcel &data, MessageParcel &reply)
+int32_t RecorderServiceStub::SetOutputFile(MessageParcel& data, MessageParcel& reply)
 {
     int32_t fd = data.ReadFileDescriptor();
     reply.WriteInt32(SetOutputFile(fd));
@@ -714,7 +726,7 @@ int32_t RecorderServiceStub::SetOutputFile(MessageParcel &data, MessageParcel &r
     return MSERR_OK;
 }
 
-int32_t RecorderServiceStub::SetLocation(MessageParcel &data, MessageParcel &reply)
+int32_t RecorderServiceStub::SetLocation(MessageParcel& data, MessageParcel& reply)
 {
     (void)reply;
     float latitude = data.ReadFloat();
@@ -723,14 +735,14 @@ int32_t RecorderServiceStub::SetLocation(MessageParcel &data, MessageParcel &rep
     return MSERR_OK;
 }
 
-int32_t RecorderServiceStub::SetOrientationHint(MessageParcel &data, MessageParcel &reply)
+int32_t RecorderServiceStub::SetOrientationHint(MessageParcel& data, MessageParcel& reply)
 {
     (void)reply;
     int32_t rotation = data.ReadInt32();
     return SetOrientationHint(rotation);
 }
 
-int32_t RecorderServiceStub::SetUserCustomInfo(MessageParcel &data, MessageParcel &reply)
+int32_t RecorderServiceStub::SetUserCustomInfo(MessageParcel& data, MessageParcel& reply)
 {
     (void)reply;
     Meta userCustomInfo;
@@ -742,7 +754,7 @@ int32_t RecorderServiceStub::SetUserCustomInfo(MessageParcel &data, MessageParce
     return MSERR_OK;
 }
 
-int32_t RecorderServiceStub::SetGenre(MessageParcel &data, MessageParcel &reply)
+int32_t RecorderServiceStub::SetGenre(MessageParcel& data, MessageParcel& reply)
 {
     (void)reply;
     std::string genre = data.ReadString();
@@ -750,35 +762,35 @@ int32_t RecorderServiceStub::SetGenre(MessageParcel &data, MessageParcel &reply)
     return MSERR_OK;
 }
 
-int32_t RecorderServiceStub::Prepare(MessageParcel &data, MessageParcel &reply)
+int32_t RecorderServiceStub::Prepare(MessageParcel& data, MessageParcel& reply)
 {
     (void)data;
     reply.WriteInt32(Prepare());
     return MSERR_OK;
 }
 
-int32_t RecorderServiceStub::Start(MessageParcel &data, MessageParcel &reply)
+int32_t RecorderServiceStub::Start(MessageParcel& data, MessageParcel& reply)
 {
     (void)data;
     reply.WriteInt32(Start());
     return MSERR_OK;
 }
 
-int32_t RecorderServiceStub::Pause(MessageParcel &data, MessageParcel &reply)
+int32_t RecorderServiceStub::Pause(MessageParcel& data, MessageParcel& reply)
 {
     (void)data;
     reply.WriteInt32(Pause());
     return MSERR_OK;
 }
 
-int32_t RecorderServiceStub::Resume(MessageParcel &data, MessageParcel &reply)
+int32_t RecorderServiceStub::Resume(MessageParcel& data, MessageParcel& reply)
 {
     (void)data;
     reply.WriteInt32(Resume());
     return MSERR_OK;
 }
 
-int32_t RecorderServiceStub::Stop(MessageParcel &data, MessageParcel &reply)
+int32_t RecorderServiceStub::Stop(MessageParcel& data, MessageParcel& reply)
 {
     bool block = data.ReadBool();
     reply.WriteInt32(Stop(block));
@@ -786,7 +798,7 @@ int32_t RecorderServiceStub::Stop(MessageParcel &data, MessageParcel &reply)
     return MSERR_OK;
 }
 
-int32_t RecorderServiceStub::Reset(MessageParcel &data, MessageParcel &reply)
+int32_t RecorderServiceStub::Reset(MessageParcel& data, MessageParcel& reply)
 {
     (void)data;
     reply.WriteInt32(Reset());
@@ -795,7 +807,7 @@ int32_t RecorderServiceStub::Reset(MessageParcel &data, MessageParcel &reply)
     return MSERR_OK;
 }
 
-int32_t RecorderServiceStub::Release(MessageParcel &data, MessageParcel &reply)
+int32_t RecorderServiceStub::Release(MessageParcel& data, MessageParcel& reply)
 {
     (void)data;
     reply.WriteInt32(Release());
@@ -804,7 +816,7 @@ int32_t RecorderServiceStub::Release(MessageParcel &data, MessageParcel &reply)
     return MSERR_OK;
 }
 
-int32_t RecorderServiceStub::DestroyStub(MessageParcel &data, MessageParcel &reply)
+int32_t RecorderServiceStub::DestroyStub(MessageParcel& data, MessageParcel& reply)
 {
     (void)data;
     reply.WriteInt32(DestroyStub());
@@ -813,7 +825,7 @@ int32_t RecorderServiceStub::DestroyStub(MessageParcel &data, MessageParcel &rep
     return MSERR_OK;
 }
 
-int32_t RecorderServiceStub::GetAVRecorderConfig(MessageParcel &data, MessageParcel &reply)
+int32_t RecorderServiceStub::GetAVRecorderConfig(MessageParcel& data, MessageParcel& reply)
 {
     ConfigMap configMap;
     GetAVRecorderConfig(configMap);
@@ -839,7 +851,7 @@ int32_t RecorderServiceStub::GetAVRecorderConfig(MessageParcel &data, MessagePar
     return MSERR_OK;
 }
 
-int32_t RecorderServiceStub::GetLocation(MessageParcel &data, MessageParcel &reply)
+int32_t RecorderServiceStub::GetLocation(MessageParcel& data, MessageParcel& reply)
 {
     Location location;
     GetLocation(location);
@@ -854,16 +866,15 @@ int32_t RecorderServiceStub::CheckPermission()
 
     switch (audioSourceType_) {
         case AUDIO_SOURCE_VOICE_CALL:
-            return Security::AccessToken::AccessTokenKit::VerifyAccessToken(tokenCaller,
-                "ohos.permission.RECORD_VOICE_CALL");
+            return Security::AccessToken::AccessTokenKit::VerifyAccessToken(
+                tokenCaller, "ohos.permission.RECORD_VOICE_CALL");
         case AUDIO_MIC:
         case AUDIO_SOURCE_DEFAULT:
         case AUDIO_SOURCE_VOICE_RECOGNITION:
         case AUDIO_SOURCE_VOICE_COMMUNICATION:
         case AUDIO_SOURCE_VOICE_MESSAGE:
         case AUDIO_SOURCE_CAMCORDER:
-            return Security::AccessToken::AccessTokenKit::VerifyAccessToken(tokenCaller,
-                "ohos.permission.MICROPHONE");
+            return Security::AccessToken::AccessTokenKit::VerifyAccessToken(tokenCaller, "ohos.permission.MICROPHONE");
         case AUDIO_INNER:
             MEDIA_LOGE("not supported audio source. Permission denied");
             return Security::AccessToken::PERMISSION_DENIED;
@@ -872,7 +883,7 @@ int32_t RecorderServiceStub::CheckPermission()
     }
 }
 
-int32_t RecorderServiceStub::GetCurrentCapturerChangeInfo(MessageParcel &data, MessageParcel &reply)
+int32_t RecorderServiceStub::GetCurrentCapturerChangeInfo(MessageParcel& data, MessageParcel& reply)
 {
     AudioRecorderChangeInfo changeInfo;
     int32_t ret = GetCurrentCapturerChangeInfo(changeInfo);
@@ -882,7 +893,7 @@ int32_t RecorderServiceStub::GetCurrentCapturerChangeInfo(MessageParcel &data, M
     return MSERR_OK;
 }
 
-int32_t RecorderServiceStub::GetAvailableEncoder(MessageParcel &data, MessageParcel &reply)
+int32_t RecorderServiceStub::GetAvailableEncoder(MessageParcel& data, MessageParcel& reply)
 {
     (void)data;
     std::vector<EncoderCapabilityData> encoderInfo;
@@ -896,7 +907,7 @@ int32_t RecorderServiceStub::GetAvailableEncoder(MessageParcel &data, MessagePar
     return MSERR_OK;
 }
 
-int32_t RecorderServiceStub::GetMaxAmplitude(MessageParcel &data, MessageParcel &reply)
+int32_t RecorderServiceStub::GetMaxAmplitude(MessageParcel& data, MessageParcel& reply)
 {
     (void)data;
     reply.WriteInt32(GetMaxAmplitude());

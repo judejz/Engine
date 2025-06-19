@@ -50,11 +50,10 @@ HWTEST_F(DragEventTestNg, DragEventActuatorRestartDragTaskTest001, TestSize.Leve
     /**
      * @tc.steps: step3. Execute RestartDragTask when actionStart_ is not null.
      */
-    
+
     int unknownPropertyValue = UNKNOWN;
-    dragEventActuator->actionStart_ = [&unknownPropertyValue](GestureEvent& gestureInfo) mutable {
-        unknownPropertyValue++;
-    };
+    dragEventActuator->actionStart_ = [&unknownPropertyValue](
+                                          GestureEvent& gestureInfo) mutable { unknownPropertyValue++; };
     dragEventActuator->RestartDragTask(info);
     ASSERT_NE(unknownPropertyValue, UNKNOWN);
 }
@@ -164,8 +163,8 @@ HWTEST_F(DragEventTestNg, DragEventActuatorHandleDragDampingMoveTest001, TestSiz
     auto dragDropManager = pipeline->GetDragDropManager();
     CHECK_NULL_VOID(dragDropManager);
     TouchEventInfo info(TOUCH_EVENT_INFO_TYPE);
-    auto point = Point(info.GetTouches().front().GetGlobalLocation().GetX(),
-                       info.GetTouches().front().GetGlobalLocation().GetY());
+    auto point = Point(
+        info.GetTouches().front().GetGlobalLocation().GetX(), info.GetTouches().front().GetGlobalLocation().GetY());
     dragDropManager->SetDraggingPointer(info.GetTouches().front().GetFingerId());
     dragDropManager->ResetDragging(DragDropMgrState::IDLE);
     dragEventActuator->HandleDragDampingMove(point, info.GetTouches().front().GetFingerId());
@@ -1001,4 +1000,4 @@ HWTEST_F(DragEventTestNg, DragEventActuatorMountGatherNodeTest009, TestSize.Leve
     dragEventActuator->GetFrameNodePreviewPixelMap(framenode);
     SUCCEED();
 }
-}
+} // namespace OHOS::Ace::NG

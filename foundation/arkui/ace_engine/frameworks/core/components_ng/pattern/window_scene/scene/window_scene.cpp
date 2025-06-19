@@ -25,12 +25,12 @@
 namespace OHOS::Ace::NG {
 namespace {
 const std::map<std::string, RefPtr<Curve>> curveMap {
-    { "default",            Curves::EASE_IN_OUT },
-    { "linear",             Curves::LINEAR      },
-    { "ease",               Curves::EASE        },
-    { "easeIn",             Curves::EASE_IN     },
-    { "easeOut",            Curves::EASE_OUT    },
-    { "easeInOut",          Curves::EASE_IN_OUT },
+    { "default", Curves::EASE_IN_OUT },
+    { "linear", Curves::LINEAR },
+    { "ease", Curves::EASE },
+    { "easeIn", Curves::EASE_IN },
+    { "easeOut", Curves::EASE_OUT },
+    { "easeInOut", Curves::EASE_IN_OUT },
 };
 const uint32_t CLEAN_WINDOW_DELAY_TIME = 3000;
 const int32_t ANIMATION_DURATION = 200;
@@ -96,8 +96,8 @@ void WindowScene::OnAttachToFrameNode()
     CHECK_NULL_VOID(host);
     CHECK_NULL_VOID(session_);
     auto windowName = IsMainWindow() ? session_->GetSessionInfo().bundleName_ : session_->GetWindowName();
-    ACE_SCOPED_TRACE("OnAttachToFrameNode[id:%d][self:%d][type:%d][name:%s]",
-        session_->GetPersistentId(), host->GetId(), session_->GetWindowType(), windowName.c_str());
+    ACE_SCOPED_TRACE("OnAttachToFrameNode[id:%d][self:%d][type:%d][name:%s]", session_->GetPersistentId(),
+        host->GetId(), session_->GetWindowType(), windowName.c_str());
     session_->SetAttachState(true, initWindowMode_);
     session_->SetUINodeId(host->GetAccessibilityId());
     RegisterResponseRegionCallback();
@@ -135,8 +135,8 @@ void WindowScene::OnDetachFromFrameNode(FrameNode* frameNode)
     session_->SetAttachState(false, initWindowMode_);
     CHECK_NULL_VOID(frameNode);
     auto windowName = IsMainWindow() ? session_->GetSessionInfo().bundleName_ : session_->GetWindowName();
-    ACE_SCOPED_TRACE("OnDetachFromFrameNode[id:%d][self:%d][type:%d][name:%s]",
-        session_->GetPersistentId(), frameNode->GetId(), session_->GetWindowType(), windowName.c_str());
+    ACE_SCOPED_TRACE("OnDetachFromFrameNode[id:%d][self:%d][type:%d][name:%s]", session_->GetPersistentId(),
+        frameNode->GetId(), session_->GetWindowType(), windowName.c_str());
     TAG_LOGI(AceLogTag::ACE_WINDOW_SCENE,
         "OnDetachFromFrameNode id: %{public}d, node id: %{public}d, type: %{public}d, name: %{public}s",
         session_->GetPersistentId(), frameNode->GetId(), session_->GetWindowType(), windowName.c_str());
@@ -152,7 +152,7 @@ void WindowScene::OnMountToParentDone()
 void WindowScene::RegisterResponseRegionCallback()
 {
     auto responseRegionCallback = [weakThis = WeakClaim(this), weakSession = wptr(session_)](
-        const std::vector<DimensionRect>& responseRegion) {
+                                      const std::vector<DimensionRect>& responseRegion) {
         auto self = weakThis.Upgrade();
         CHECK_NULL_VOID(self);
         auto session = weakSession.promote();
@@ -241,8 +241,7 @@ void WindowScene::OnBoundsChanged(const Rosen::Vector4f& bounds)
     windowRect.posY_ = std::round(bounds.y_ + session_->GetOffsetY());
     auto transactionController = Rosen::RSSyncTransactionController::GetInstance();
     if (transactionController && (session_->GetSessionRect() != windowRect)) {
-        session_->UpdateRect(windowRect, Rosen::SizeChangeReason::UNDEFINED,
-            transactionController->GetRSTransaction());
+        session_->UpdateRect(windowRect, Rosen::SizeChangeReason::UNDEFINED, transactionController->GetRSTransaction());
     } else {
         session_->UpdateRect(windowRect, Rosen::SizeChangeReason::UNDEFINED);
     }
@@ -272,9 +271,7 @@ void WindowScene::BufferAvailableCallback()
             effect->SetAnimationOption(std::make_shared<AnimationOption>(curve, config.duration_));
             context->UpdateChainedTransition(effect);
             AceAsyncTraceBegin(0, "StartingWindowExitAnimation");
-            context->SetTransitionUserCallback([](bool) {
-                AceAsyncTraceEnd(0, "StartingWindowExitAnimation");
-            });
+            context->SetTransitionUserCallback([](bool) { AceAsyncTraceEnd(0, "StartingWindowExitAnimation"); });
         }
 
         auto host = self->GetHost();
@@ -376,8 +373,8 @@ void WindowScene::OnActivation()
             self->blankWindow_.Reset();
             self->OnAttachToFrameNode();
             host->MarkDirtyNode(PROPERTY_UPDATE_MEASURE);
-        } else if (showingInRecents &&
-            self->session_->GetSessionState() == Rosen::SessionState::STATE_DISCONNECT && self->snapshotWindow_) {
+        } else if (showingInRecents && self->session_->GetSessionState() == Rosen::SessionState::STATE_DISCONNECT &&
+                   self->snapshotWindow_) {
             self->RemoveChild(host, self->snapshotWindow_, self->snapshotWindowName_);
             self->snapshotWindow_.Reset();
             self->session_->SetNeedSnapshot(true);
@@ -385,7 +382,7 @@ void WindowScene::OnActivation()
             self->AddChild(host, self->startingWindow_, self->startingWindowName_);
             host->MarkDirtyNode(PROPERTY_UPDATE_MEASURE);
         } else if (self->startingWindow_ &&
-            self->session_->GetSessionState() != Rosen::SessionState::STATE_DISCONNECT) {
+                   self->session_->GetSessionState() != Rosen::SessionState::STATE_DISCONNECT) {
             auto surfaceNode = self->session_->GetSurfaceNode();
             CHECK_NULL_VOID(surfaceNode);
             self->AddChild(host, self->appWindow_, self->appWindowName_, 0);
@@ -502,8 +499,8 @@ void WindowScene::OnLayoutFinished()
         CHECK_EQUAL_VOID(self->session_->IsAnco(), true);
         auto host = self->GetHost();
         CHECK_NULL_VOID(host);
-        ACE_SCOPED_TRACE("WindowScene::OnLayoutFinished[id:%d][self:%d][enabled:%d]",
-            self->session_->GetPersistentId(), host->GetId(), self->session_->GetBufferAvailableCallbackEnable());
+        ACE_SCOPED_TRACE("WindowScene::OnLayoutFinished[id:%d][self:%d][enabled:%d]", self->session_->GetPersistentId(),
+            host->GetId(), self->session_->GetBufferAvailableCallbackEnable());
         if (self->session_->GetBufferAvailableCallbackEnable()) {
             TAG_LOGI(AceLogTag::ACE_WINDOW_SCENE, "buffer available callback enable is true, no need remove blank.");
             return;
@@ -554,9 +551,8 @@ bool WindowScene::IsWindowSizeEqual()
     auto geometryNode = host->GetGeometryNode();
     CHECK_NULL_RETURN(geometryNode, false);
     auto frameSize = geometryNode->GetFrameSize();
-    ACE_SCOPED_TRACE("WindowScene::IsWindowSizeEqual[id:%d][self:%d][%s][%s]",
-        session_->GetPersistentId(), host->GetId(),
-        frameSize.ToString().c_str(), session_->GetLayoutRect().ToString().c_str());
+    ACE_SCOPED_TRACE("WindowScene::IsWindowSizeEqual[id:%d][self:%d][%s][%s]", session_->GetPersistentId(),
+        host->GetId(), frameSize.ToString().c_str(), session_->GetLayoutRect().ToString().c_str());
     if (NearEqual(frameSize.Width(), session_->GetLayoutRect().width_, 1.0f) &&
         NearEqual(frameSize.Height(), session_->GetLayoutRect().height_, 1.0f)) {
         return true;

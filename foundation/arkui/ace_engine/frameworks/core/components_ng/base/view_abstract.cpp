@@ -327,7 +327,7 @@ void ViewAbstract::SetForegroundEffect(float radius)
     }
 }
 
-void ViewAbstract::SetMotionBlur(const MotionBlurOption &motionBlurOption)
+void ViewAbstract::SetMotionBlur(const MotionBlurOption& motionBlurOption)
 {
     if (!ViewStackProcessor::GetInstance()->IsCurrentVisualStateProcess()) {
         return;
@@ -637,7 +637,7 @@ void ViewAbstract::SetDashGap(const Dimension& value)
     ACE_UPDATE_RENDER_CONTEXT(DashGap, dashGap);
 }
 
-void ViewAbstract::SetDashGap(FrameNode *frameNode, const Dimension& value)
+void ViewAbstract::SetDashGap(FrameNode* frameNode, const Dimension& value)
 {
     BorderWidthProperty dashGap;
     dashGap.SetBorderWidth(value);
@@ -653,7 +653,7 @@ void ViewAbstract::SetDashGap(const BorderWidthProperty& value)
     ACE_UPDATE_RENDER_CONTEXT(DashGap, value);
 }
 
-void ViewAbstract::SetDashGap(FrameNode *frameNode, const BorderWidthProperty& value)
+void ViewAbstract::SetDashGap(FrameNode* frameNode, const BorderWidthProperty& value)
 {
     ACE_UPDATE_NODE_RENDER_CONTEXT(DashGap, value, frameNode);
 }
@@ -669,7 +669,7 @@ void ViewAbstract::SetDashWidth(const Dimension& value)
     ACE_UPDATE_RENDER_CONTEXT(DashWidth, dashWidth);
 }
 
-void ViewAbstract::SetDashWidth(FrameNode *frameNode, const Dimension& value)
+void ViewAbstract::SetDashWidth(FrameNode* frameNode, const Dimension& value)
 {
     BorderWidthProperty dashWidth;
     dashWidth.SetBorderWidth(value);
@@ -685,7 +685,7 @@ void ViewAbstract::SetDashWidth(const BorderWidthProperty& value)
     ACE_UPDATE_RENDER_CONTEXT(DashWidth, value);
 }
 
-void ViewAbstract::SetDashWidth(FrameNode *frameNode, const BorderWidthProperty& value)
+void ViewAbstract::SetDashWidth(FrameNode* frameNode, const BorderWidthProperty& value)
 {
     ACE_UPDATE_NODE_RENDER_CONTEXT(DashWidth, value, frameNode);
 }
@@ -1059,7 +1059,7 @@ void ViewAbstract::SetOnHover(OnHoverFunc&& onHoverEventFunc)
     eventHub->SetHoverEvent(std::move(onHoverEventFunc));
 }
 
-void ViewAbstract::SetOnAccessibilityHover(OnAccessibilityHoverFunc &&onAccessibilityHoverEventFunc)
+void ViewAbstract::SetOnAccessibilityHover(OnAccessibilityHoverFunc&& onAccessibilityHoverEventFunc)
 {
     auto eventHub = ViewStackProcessor::GetInstance()->GetMainFrameNodeInputEventHub();
     CHECK_NULL_VOID(eventHub);
@@ -1173,14 +1173,14 @@ void ViewAbstract::SetOnDisappear(std::function<void()>&& onDisappear)
     eventHub->SetOnDisappear(std::move(onDisappear));
 }
 
-void ViewAbstract::SetOnAttach(std::function<void()> &&onAttach)
+void ViewAbstract::SetOnAttach(std::function<void()>&& onAttach)
 {
     auto eventHub = ViewStackProcessor::GetInstance()->GetMainFrameNodeEventHub<EventHub>();
     CHECK_NULL_VOID(eventHub);
     eventHub->SetOnAttach(std::move(onAttach));
 }
 
-void ViewAbstract::SetOnDetach(std::function<void()> &&onDetach)
+void ViewAbstract::SetOnDetach(std::function<void()>&& onDetach)
 {
     auto eventHub = ViewStackProcessor::GetInstance()->GetMainFrameNodeEventHub<EventHub>();
     CHECK_NULL_VOID(eventHub);
@@ -1199,7 +1199,7 @@ void ViewAbstract::SetOnAreaChanged(
     pipeline->AddOnAreaChangeNode(frameNode->GetId());
 }
 
-void ViewAbstract::SetOnSizeChanged(std::function<void(const RectF &oldRect, const RectF &rect)> &&onSizeChanged)
+void ViewAbstract::SetOnSizeChanged(std::function<void(const RectF& oldRect, const RectF& rect)>&& onSizeChanged)
 {
     auto pipeline = PipelineContext::GetCurrentContext();
     CHECK_NULL_VOID(pipeline);
@@ -1208,8 +1208,8 @@ void ViewAbstract::SetOnSizeChanged(std::function<void(const RectF &oldRect, con
     frameNode->SetOnSizeChangeCallback(std::move(onSizeChanged));
 }
 
-void ViewAbstract::SetOnVisibleChange(std::function<void(bool, double)> &&onVisibleChange,
-    const std::vector<double> &ratioList)
+void ViewAbstract::SetOnVisibleChange(
+    std::function<void(bool, double)>&& onVisibleChange, const std::vector<double>& ratioList)
 {
     auto pipeline = PipelineContext::GetCurrentContext();
     CHECK_NULL_VOID(pipeline);
@@ -1219,8 +1219,8 @@ void ViewAbstract::SetOnVisibleChange(std::function<void(bool, double)> &&onVisi
     pipeline->AddVisibleAreaChangeNode(frameNode, ratioList, onVisibleChange);
 }
 
-void ViewAbstract::SetOnVisibleChange(FrameNode* frameNode, std::function<void(bool, double)> &&onVisibleChange,
-    const std::vector<double> &ratioList)
+void ViewAbstract::SetOnVisibleChange(
+    FrameNode* frameNode, std::function<void(bool, double)>&& onVisibleChange, const std::vector<double>& ratioList)
 {
     auto pipeline = PipelineContext::GetCurrentContextSafely();
     CHECK_NULL_VOID(pipeline);
@@ -1369,8 +1369,8 @@ void ViewAbstract::SetOnDragStart(FrameNode* frameNode,
     eventHub->SetOnDragStart(std::move(onDragStart));
 }
 
-void ViewAbstract::SetOnDragEnter(FrameNode* frameNode,
-    std::function<void(const RefPtr<OHOS::Ace::DragEvent>&, const std::string&)>&& onDragEnter)
+void ViewAbstract::SetOnDragEnter(
+    FrameNode* frameNode, std::function<void(const RefPtr<OHOS::Ace::DragEvent>&, const std::string&)>&& onDragEnter)
 {
     CHECK_NULL_VOID(frameNode);
     auto eventHub = frameNode->GetEventHub<EventHub>();
@@ -1380,8 +1380,8 @@ void ViewAbstract::SetOnDragEnter(FrameNode* frameNode,
     AddDragFrameNodeToManager(frameNode);
 }
 
-void ViewAbstract::SetOnDragMove(FrameNode* frameNode,
-    std::function<void(const RefPtr<OHOS::Ace::DragEvent>&, const std::string&)>&& onDragMove)
+void ViewAbstract::SetOnDragMove(
+    FrameNode* frameNode, std::function<void(const RefPtr<OHOS::Ace::DragEvent>&, const std::string&)>&& onDragMove)
 {
     CHECK_NULL_VOID(frameNode);
     auto eventHub = frameNode->GetEventHub<EventHub>();
@@ -1391,8 +1391,8 @@ void ViewAbstract::SetOnDragMove(FrameNode* frameNode,
     AddDragFrameNodeToManager(frameNode);
 }
 
-void ViewAbstract::SetOnDragLeave(FrameNode* frameNode,
-    std::function<void(const RefPtr<OHOS::Ace::DragEvent>&, const std::string&)>&& onDragLeave)
+void ViewAbstract::SetOnDragLeave(
+    FrameNode* frameNode, std::function<void(const RefPtr<OHOS::Ace::DragEvent>&, const std::string&)>&& onDragLeave)
 {
     CHECK_NULL_VOID(frameNode);
     auto eventHub = frameNode->GetEventHub<EventHub>();
@@ -1519,8 +1519,8 @@ void ViewAbstract::SetVisibility(VisibleType visible)
     }
 }
 
-void ViewAbstract::SetGeometryTransition(const std::string& id,
-    bool followWithoutTransition, bool doRegisterSharedTransition)
+void ViewAbstract::SetGeometryTransition(
+    const std::string& id, bool followWithoutTransition, bool doRegisterSharedTransition)
 {
     auto frameNode = ViewStackProcessor::GetInstance()->GetMainFrameNode();
     CHECK_NULL_VOID(frameNode);
@@ -1530,8 +1530,8 @@ void ViewAbstract::SetGeometryTransition(const std::string& id,
     }
 }
 
-void ViewAbstract::SetGeometryTransition(FrameNode *frameNode, const std::string& id,
-    bool followWithoutTransition, bool doRegisterSharedTransition)
+void ViewAbstract::SetGeometryTransition(
+    FrameNode* frameNode, const std::string& id, bool followWithoutTransition, bool doRegisterSharedTransition)
 {
     CHECK_NULL_VOID(frameNode);
     auto layoutProperty = frameNode->GetLayoutProperty();
@@ -1540,8 +1540,8 @@ void ViewAbstract::SetGeometryTransition(FrameNode *frameNode, const std::string
     }
 }
 
-const std::string ViewAbstract::GetGeometryTransition(FrameNode* frameNode,
-    bool* followWithoutTransition, bool* doRegisterSharedTransition)
+const std::string ViewAbstract::GetGeometryTransition(
+    FrameNode* frameNode, bool* followWithoutTransition, bool* doRegisterSharedTransition)
 {
     CHECK_NULL_RETURN(frameNode, "");
     auto layoutProperty = frameNode->GetLayoutProperty();
@@ -2003,7 +2003,7 @@ void ViewAbstract::SetBackdropBlur(const Dimension& radius, const BlurOption& bl
     }
 }
 
-void ViewAbstract::SetBackdropBlur(FrameNode *frameNode, const Dimension &radius, const BlurOption &blurOption)
+void ViewAbstract::SetBackdropBlur(FrameNode* frameNode, const Dimension& radius, const BlurOption& blurOption)
 {
     CHECK_NULL_VOID(frameNode);
     auto target = frameNode->GetRenderContext();
@@ -2075,7 +2075,7 @@ void ViewAbstract::SetDynamicDim(float DimDegree)
     ACE_UPDATE_RENDER_CONTEXT(DynamicDimDegree, DimDegree);
 }
 
-void ViewAbstract::SetFrontBlur(FrameNode *frameNode, const Dimension &radius, const BlurOption &blurOption)
+void ViewAbstract::SetFrontBlur(FrameNode* frameNode, const Dimension& radius, const BlurOption& blurOption)
 {
     CHECK_NULL_VOID(frameNode);
     auto target = frameNode->GetRenderContext();
@@ -2408,7 +2408,7 @@ void ViewAbstract::SetSystemBarEffect(bool systemBarEffect)
     ACE_UPDATE_RENDER_CONTEXT(SystemBarEffect, systemBarEffect);
 }
 
-void ViewAbstract::SetSystemBarEffect(FrameNode *frameNode, bool enable)
+void ViewAbstract::SetSystemBarEffect(FrameNode* frameNode, bool enable)
 {
     ACE_UPDATE_NODE_RENDER_CONTEXT(SystemBarEffect, enable, frameNode);
 }
@@ -2538,9 +2538,8 @@ void ViewAbstract::SetOverlay(const OverlayOptions& overlay)
     ACE_UPDATE_RENDER_CONTEXT(OverlayText, overlay);
 }
 
-void ViewAbstract::SetOverlayBuilder(std::function<void()>&& buildFunc,
-    const std::optional<Alignment>& align, const std::optional<Dimension>& offsetX,
-    const std::optional<Dimension>& offsetY)
+void ViewAbstract::SetOverlayBuilder(std::function<void()>&& buildFunc, const std::optional<Alignment>& align,
+    const std::optional<Dimension>& offsetX, const std::optional<Dimension>& offsetY)
 {
     if (!ViewStackProcessor::GetInstance()->IsCurrentVisualStateProcess()) {
         return;
@@ -3003,7 +3002,7 @@ void ViewAbstract::SetForegroundBlurStyle(FrameNode* frameNode, const BlurStyleO
     }
 }
 
-void ViewAbstract::SetLinearGradientBlur(FrameNode *frameNode, const NG::LinearGradientBlurPara& blurPara)
+void ViewAbstract::SetLinearGradientBlur(FrameNode* frameNode, const NG::LinearGradientBlurPara& blurPara)
 {
     ACE_UPDATE_NODE_RENDER_CONTEXT(LinearGradientBlur, blurPara, frameNode);
 }
@@ -3018,7 +3017,7 @@ void ViewAbstract::ReSetMagnifier(FrameNode* frameNode)
     ACE_RESET_NODE_RENDER_CONTEXT(RenderContext, Magnifier, frameNode);
 }
 
-void ViewAbstract::SetBackgroundBlurStyle(FrameNode *frameNode, const BlurStyleOption& bgBlurStyle)
+void ViewAbstract::SetBackgroundBlurStyle(FrameNode* frameNode, const BlurStyleOption& bgBlurStyle)
 {
     auto target = frameNode->GetRenderContext();
     if (target) {
@@ -3508,12 +3507,12 @@ void ViewAbstract::SetForegroundEffect(FrameNode* frameNode, float radius)
     }
 }
 
-void ViewAbstract::SetMotionBlur(FrameNode* frameNode, const MotionBlurOption &motionBlurOption)
+void ViewAbstract::SetMotionBlur(FrameNode* frameNode, const MotionBlurOption& motionBlurOption)
 {
     ACE_UPDATE_NODE_RENDER_CONTEXT(MotionBlur, motionBlurOption, frameNode);
 }
 
-void ViewAbstract::SetBackgroundEffect(FrameNode* frameNode, const EffectOption &effectOption)
+void ViewAbstract::SetBackgroundEffect(FrameNode* frameNode, const EffectOption& effectOption)
 {
     CHECK_NULL_VOID(frameNode);
     auto target = frameNode->GetRenderContext();
@@ -3703,7 +3702,7 @@ void ViewAbstract::SetKeyboardShortcut(FrameNode* frameNode, const std::string& 
     eventManager->AddKeyboardShortcutNode(WeakPtr<NG::FrameNode>(frameNodeRef));
 }
 
-void ViewAbstract::SetOnAppear(FrameNode* frameNode, std::function<void()> &&onAppear)
+void ViewAbstract::SetOnAppear(FrameNode* frameNode, std::function<void()>&& onAppear)
 {
     CHECK_NULL_VOID(frameNode);
     auto eventHub = frameNode->GetEventHub<EventHub>();
@@ -3711,7 +3710,7 @@ void ViewAbstract::SetOnAppear(FrameNode* frameNode, std::function<void()> &&onA
     eventHub->SetOnAppear(std::move(onAppear));
 }
 
-void ViewAbstract::SetOnDisappear(FrameNode* frameNode, std::function<void()> &&onDisappear)
+void ViewAbstract::SetOnDisappear(FrameNode* frameNode, std::function<void()>&& onDisappear)
 {
     CHECK_NULL_VOID(frameNode);
     auto eventHub = frameNode->GetEventHub<EventHub>();
@@ -3719,7 +3718,7 @@ void ViewAbstract::SetOnDisappear(FrameNode* frameNode, std::function<void()> &&
     eventHub->SetOnDisappear(std::move(onDisappear));
 }
 
-void ViewAbstract::SetOnAttach(FrameNode* frameNode, std::function<void()> &&onAttach)
+void ViewAbstract::SetOnAttach(FrameNode* frameNode, std::function<void()>&& onAttach)
 {
     CHECK_NULL_VOID(frameNode);
     auto eventHub = frameNode->GetEventHub<EventHub>();
@@ -3727,7 +3726,7 @@ void ViewAbstract::SetOnAttach(FrameNode* frameNode, std::function<void()> &&onA
     eventHub->SetOnAttach(std::move(onAttach));
 }
 
-void ViewAbstract::SetOnDetach(FrameNode* frameNode, std::function<void()> &&onDetach)
+void ViewAbstract::SetOnDetach(FrameNode* frameNode, std::function<void()>&& onDetach)
 {
     CHECK_NULL_VOID(frameNode);
     auto eventHub = frameNode->GetEventHub<EventHub>();
@@ -3735,8 +3734,9 @@ void ViewAbstract::SetOnDetach(FrameNode* frameNode, std::function<void()> &&onD
     eventHub->SetOnDetach(std::move(onDetach));
 }
 
-void ViewAbstract::SetOnAreaChanged(FrameNode* frameNode, std::function<void(const RectF &oldRect,
-    const OffsetF &oldOrigin, const RectF &rect, const OffsetF &origin)> &&onAreaChanged)
+void ViewAbstract::SetOnAreaChanged(FrameNode* frameNode,
+    std::function<void(const RectF& oldRect, const OffsetF& oldOrigin, const RectF& rect, const OffsetF& origin)>&&
+        onAreaChanged)
 {
     CHECK_NULL_VOID(frameNode);
     auto pipeline = frameNode->GetContext();
@@ -3745,14 +3745,14 @@ void ViewAbstract::SetOnAreaChanged(FrameNode* frameNode, std::function<void(con
     pipeline->AddOnAreaChangeNode(frameNode->GetId());
 }
 
-void ViewAbstract::SetOnFocus(FrameNode* frameNode, OnFocusFunc &&onFocusCallback)
+void ViewAbstract::SetOnFocus(FrameNode* frameNode, OnFocusFunc&& onFocusCallback)
 {
     CHECK_NULL_VOID(frameNode);
     auto focusHub = frameNode->GetOrCreateFocusHub();
     focusHub->SetOnFocusCallback(std::move(onFocusCallback));
 }
 
-void ViewAbstract::SetOnBlur(FrameNode* frameNode, OnBlurFunc &&onBlurCallback)
+void ViewAbstract::SetOnBlur(FrameNode* frameNode, OnBlurFunc&& onBlurCallback)
 {
     CHECK_NULL_VOID(frameNode);
     auto focusHub = frameNode->GetOrCreateFocusHub();
@@ -3770,28 +3770,28 @@ void ViewAbstract::SetOnClick(FrameNode* frameNode, GestureEventFunc&& clickEven
     focusHub->SetFocusable(true, false);
 }
 
-void ViewAbstract::SetOnTouch(FrameNode* frameNode, TouchEventFunc &&touchEventFunc)
+void ViewAbstract::SetOnTouch(FrameNode* frameNode, TouchEventFunc&& touchEventFunc)
 {
     auto gestureHub = frameNode->GetOrCreateGestureEventHub();
     CHECK_NULL_VOID(gestureHub);
     gestureHub->SetTouchEvent(std::move(touchEventFunc));
 }
 
-void ViewAbstract::SetOnMouse(FrameNode* frameNode, OnMouseEventFunc &&onMouseEventFunc)
+void ViewAbstract::SetOnMouse(FrameNode* frameNode, OnMouseEventFunc&& onMouseEventFunc)
 {
     auto eventHub = frameNode->GetOrCreateInputEventHub();
     CHECK_NULL_VOID(eventHub);
     eventHub->SetMouseEvent(std::move(onMouseEventFunc));
 }
 
-void ViewAbstract::SetOnHover(FrameNode* frameNode, OnHoverFunc &&onHoverEventFunc)
+void ViewAbstract::SetOnHover(FrameNode* frameNode, OnHoverFunc&& onHoverEventFunc)
 {
     auto eventHub = frameNode->GetOrCreateInputEventHub();
     CHECK_NULL_VOID(eventHub);
     eventHub->SetHoverEvent(std::move(onHoverEventFunc));
 }
 
-void ViewAbstract::SetOnKeyEvent(FrameNode* frameNode, OnKeyCallbackFunc &&onKeyCallback)
+void ViewAbstract::SetOnKeyEvent(FrameNode* frameNode, OnKeyCallbackFunc&& onKeyCallback)
 {
     auto focusHub = frameNode->GetOrCreateFocusHub();
     CHECK_NULL_VOID(focusHub);
@@ -4251,7 +4251,7 @@ Dimension ViewAbstract::GetFrontBlur(FrameNode* frameNode)
     return value;
 }
 
-NG::Gradient ViewAbstract::GetLinearGradient(FrameNode *frameNode)
+NG::Gradient ViewAbstract::GetLinearGradient(FrameNode* frameNode)
 {
     NG::Gradient value;
     value.CreateGradientWithType(NG::GradientType::LINEAR);
@@ -4260,7 +4260,7 @@ NG::Gradient ViewAbstract::GetLinearGradient(FrameNode *frameNode)
     return target->GetLinearGradientValue(value);
 }
 
-Alignment ViewAbstract::GetAlign(FrameNode *frameNode)
+Alignment ViewAbstract::GetAlign(FrameNode* frameNode)
 {
     Alignment value = Alignment::CENTER;
     const auto& layoutProperty = frameNode->GetLayoutProperty();
@@ -4588,8 +4588,7 @@ void ViewAbstract::ClearJSFrameNodeOnSizeChange(FrameNode* frameNode)
 }
 
 void ViewAbstract::SetJSFrameNodeOnVisibleAreaApproximateChange(FrameNode* frameNode,
-    const std::function<void(bool, double)>&& jsCallback, const std::vector<double>& ratioList,
-    int32_t interval)
+    const std::function<void(bool, double)>&& jsCallback, const std::vector<double>& ratioList, int32_t interval)
 {
     CHECK_NULL_VOID(frameNode);
     auto pipeline = frameNode->GetContext();
@@ -4842,8 +4841,8 @@ void ViewAbstract::SetFocusScopeId(FrameNode* frameNode, const std::string& focu
     focusHub->SetFocusScopeId(focusScopeId, isGroup);
 }
 
-void ViewAbstract::SetFocusScopePriority(FrameNode* frameNode, const std::string& focusScopeId,
-    const uint32_t focusPriority)
+void ViewAbstract::SetFocusScopePriority(
+    FrameNode* frameNode, const std::string& focusScopeId, const uint32_t focusPriority)
 {
     CHECK_NULL_VOID(frameNode);
     auto focusHub = frameNode->GetOrCreateFocusHub();
@@ -4906,8 +4905,7 @@ void ViewAbstract::SetOffsetLocalizedEdges(bool needLocalized)
     layoutProperty->UpdateNeedOffsetLocalizedEdges(needLocalized);
 }
 
-void ViewAbstract::SetSystemColorModeChangeEvent(
-    FrameNode* frameNode, std::function<void(int32_t)>&& onColorModeChange)
+void ViewAbstract::SetSystemColorModeChangeEvent(FrameNode* frameNode, std::function<void(int32_t)>&& onColorModeChange)
 {
     CHECK_NULL_VOID(frameNode);
     frameNode->SetNDKColorModeUpdateCallback(std::move(onColorModeChange));

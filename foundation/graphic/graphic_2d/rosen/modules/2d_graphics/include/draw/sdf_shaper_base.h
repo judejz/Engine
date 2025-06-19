@@ -24,8 +24,7 @@ namespace OHOS {
 namespace Rosen {
 namespace Drawing {
 
-class DRAWING_API SDFShapeBase
-{
+class DRAWING_API SDFShapeBase {
 public:
     SDFShapeBase() {};
     virtual ~SDFShapeBase() {};
@@ -48,7 +47,6 @@ public:
     virtual void BuildShader() = 0;
 
 private:
-
 };
 } // namespace Drawing
 } // namespace Rosen

@@ -28,19 +28,19 @@ public:
     PlayerListenerStub();
     virtual ~PlayerListenerStub();
     // IStandardPlayerListener override
-    int OnRemoteRequest(uint32_t code, MessageParcel &data, MessageParcel &reply, MessageOption &option) override;
+    int OnRemoteRequest(uint32_t code, MessageParcel& data, MessageParcel& reply, MessageOption& option) override;
     void OnError(PlayerErrorType errorType, int32_t errorCode) override;
-    void OnError(int32_t errorCode, const std::string &errorMsg) override;
-    __attribute__((no_sanitize("cfi"))) void OnInfo(PlayerOnInfoType type, int32_t extra,
-        const Format &infoBody = {}) override;
+    void OnError(int32_t errorCode, const std::string& errorMsg) override;
+    __attribute__((no_sanitize("cfi"))) void OnInfo(
+        PlayerOnInfoType type, int32_t extra, const Format& infoBody = {}) override;
 
     // PlayerListenerStub
-    void SetPlayerCallback(const std::weak_ptr<PlayerCallback> &callback);
+    void SetPlayerCallback(const std::weak_ptr<PlayerCallback>& callback);
 
-    void SetMonitor(const std::weak_ptr<MonitorClientObject> &monitor);
+    void SetMonitor(const std::weak_ptr<MonitorClientObject>& monitor);
 
 private:
-    void OnMonitor(PlayerOnInfoType type, int32_t extra, const Format &infoBody);
+    void OnMonitor(PlayerOnInfoType type, int32_t extra, const Format& infoBody);
     std::weak_ptr<PlayerCallback> callback_;
     std::weak_ptr<MonitorClientObject> monitor_;
     int32_t lastStateExtra_ = -1;

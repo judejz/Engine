@@ -16,8 +16,10 @@
 #include "relational_remote_query_continue_token.h"
 
 namespace DistributedDB {
-RelationalRemoteQueryContinueToken::RelationalRemoteQueryContinueToken(std::vector<std::string> &&colNames,
-    std::vector<RelationalRowData *> &&data) : colNames_(std::move(colNames)), data_(std::move(data)) {}
+RelationalRemoteQueryContinueToken::RelationalRemoteQueryContinueToken(
+    std::vector<std::string>&& colNames, std::vector<RelationalRowData*>&& data)
+    : colNames_(std::move(colNames)), data_(std::move(data))
+{}
 
 RelationalRemoteQueryContinueToken::~RelationalRemoteQueryContinueToken()
 {
@@ -35,7 +37,7 @@ bool RelationalRemoteQueryContinueToken::CheckValid() const
 }
 
 // if succeed, return E_UNFINISHED, E_OK; if error happened, return other errCode
-int RelationalRemoteQueryContinueToken::GetData(int packetSize, RelationalRowDataSet &dataSet)
+int RelationalRemoteQueryContinueToken::GetData(int packetSize, RelationalRowDataSet& dataSet)
 {
     bool isEmpty = true;
     if (!colNames_.empty()) {
@@ -43,7 +45,7 @@ int RelationalRemoteQueryContinueToken::GetData(int packetSize, RelationalRowDat
         isEmpty = false;
     }
     while (!data_.empty()) {
-        if (isEmpty) {  // at least get one data
+        if (isEmpty) { // at least get one data
             dataSet.Insert(data_.at(0));
             data_.erase(data_.begin());
             isEmpty = false;
@@ -57,5 +59,5 @@ int RelationalRemoteQueryContinueToken::GetData(int packetSize, RelationalRowDat
     }
     return E_OK;
 }
-}
+} // namespace DistributedDB
 #endif

@@ -35,7 +35,7 @@ class OHHmSymbolRunTest : public testing::Test {};
 HWTEST_F(OHHmSymbolRunTest, DrawSymbol001, TestSize.Level1)
 {
     std::shared_ptr<RSCanvas> rsCanvas = std::make_shared<RSCanvas>();
-    RSPoint paint_ = {100, 100}; // 1, 1 is the offset
+    RSPoint paint_ = { 100, 100 }; // 1, 1 is the offset
     const char* str = "A";
     Drawing::Font font;
     auto textblob = Drawing::TextBlob::MakeFromText(str, strlen(str), font, Drawing::TextEncoding::UTF8);
@@ -58,7 +58,7 @@ HWTEST_F(OHHmSymbolRunTest, DrawSymbol001, TestSize.Level1)
 HWTEST_F(OHHmSymbolRunTest, DrawSymbol002, TestSize.Level1)
 {
     std::shared_ptr<RSCanvas> rsCanvas = std::make_shared<RSCanvas>();
-    RSPoint paint_ = {100, 100}; // 1, 1 is the offset
+    RSPoint paint_ = { 100, 100 }; // 1, 1 is the offset
     const char* str = "Test multiple glyphs";
     Drawing::Font font;
     auto textblob = Drawing::TextBlob::MakeFromText(str, strlen(str), font, Drawing::TextEncoding::UTF8);
@@ -75,9 +75,9 @@ HWTEST_F(OHHmSymbolRunTest, DrawSymbol002, TestSize.Level1)
 HWTEST_F(OHHmSymbolRunTest, SetSymbolRenderColor001, TestSize.Level1)
 {
     // step 1: Simulation input
-    RSSColor color1 = {1.0, 255, 0, 0}; // the 1.0 is alpha, 255, 0, 0 is RGB
-    RSSColor color2 = {1.0, 0, 255, 0}; // the 1.0 is alpha, 255, 0, 0 is RGB
-    std::vector<RSSColor> colors = {color1, color2};
+    RSSColor color1 = { 1.0, 255, 0, 0 }; // the 1.0 is alpha, 255, 0, 0 is RGB
+    RSSColor color2 = { 1.0, 0, 255, 0 }; // the 1.0 is alpha, 255, 0, 0 is RGB
+    std::vector<RSSColor> colors = { color1, color2 };
     RSRenderGroup group1;
     RSRenderGroup group2;
     RSSymbolLayers symbolInfo;
@@ -89,8 +89,7 @@ HWTEST_F(OHHmSymbolRunTest, SetSymbolRenderColor001, TestSize.Level1)
     RSSymbolRenderingStrategy renderMode = RSSymbolRenderingStrategy::SINGLE;
     hmSymbolRun.SetSymbolRenderColor(renderMode, colors, symbolInfo);
     bool check = false;
-    if (color1.r == symbolInfo.renderGroups[0].color.r &&
-        color1.g == symbolInfo.renderGroups[0].color.g &&
+    if (color1.r == symbolInfo.renderGroups[0].color.r && color1.g == symbolInfo.renderGroups[0].color.g &&
         color1.b == symbolInfo.renderGroups[0].color.b) {
         check = true;
     }
@@ -99,8 +98,7 @@ HWTEST_F(OHHmSymbolRunTest, SetSymbolRenderColor001, TestSize.Level1)
     renderMode = RSSymbolRenderingStrategy::MULTIPLE_OPACITY;
     hmSymbolRun.SetSymbolRenderColor(renderMode, colors, symbolInfo);
     bool check1 = false;
-    if (color1.r == symbolInfo.renderGroups[0].color.r &&
-        color1.g == symbolInfo.renderGroups[0].color.g &&
+    if (color1.r == symbolInfo.renderGroups[0].color.r && color1.g == symbolInfo.renderGroups[0].color.g &&
         color1.b == symbolInfo.renderGroups[0].color.b) {
         check1 = true;
     }
@@ -109,8 +107,7 @@ HWTEST_F(OHHmSymbolRunTest, SetSymbolRenderColor001, TestSize.Level1)
     renderMode = RSSymbolRenderingStrategy::MULTIPLE_COLOR;
     hmSymbolRun.SetSymbolRenderColor(renderMode, colors, symbolInfo);
     bool check2 = false;
-    if (color2.r == symbolInfo.renderGroups[1].color.r &&
-        color2.g == symbolInfo.renderGroups[1].color.g &&
+    if (color2.r == symbolInfo.renderGroups[1].color.r && color2.g == symbolInfo.renderGroups[1].color.g &&
         color2.b == symbolInfo.renderGroups[1].color.b) {
         check2 = true;
     }
@@ -125,7 +122,7 @@ HWTEST_F(OHHmSymbolRunTest, SetSymbolRenderColor001, TestSize.Level1)
 HWTEST_F(OHHmSymbolRunTest, SetSymbolRenderColor002, TestSize.Level1)
 {
     std::vector<RSSColor> colors = {};
-    RSSColor color = {1.0, 0, 255, 0}; // the 1.0 is alpha, 255, 0, 0 is RGB
+    RSSColor color = { 1.0, 0, 255, 0 }; // the 1.0 is alpha, 255, 0, 0 is RGB
     RSRenderGroup group1;
     group1.color = color;
     RSSymbolLayers symbolInfo;
@@ -137,8 +134,7 @@ HWTEST_F(OHHmSymbolRunTest, SetSymbolRenderColor002, TestSize.Level1)
     hmSymbolRun.SetSymbolRenderColor(renderMode, colors, symbolInfo);
     bool check = false;
     if (abs(color.a - symbolInfo.renderGroups[0].color.a) < MIN_VALUE &&
-        color.r == symbolInfo.renderGroups[0].color.r &&
-        color.g == symbolInfo.renderGroups[0].color.g &&
+        color.r == symbolInfo.renderGroups[0].color.r && color.g == symbolInfo.renderGroups[0].color.g &&
         color.b == symbolInfo.renderGroups[0].color.b) {
         check = true;
     }
@@ -152,8 +148,8 @@ HWTEST_F(OHHmSymbolRunTest, SetSymbolRenderColor002, TestSize.Level1)
  */
 HWTEST_F(OHHmSymbolRunTest, SymbolAnimation001, TestSize.Level1)
 {
-    uint16_t glyphid = 3; // 3 is an existing GlyphID
-    std::pair<float, float> offset = {100, 100}; // 100, 100 is the offset
+    uint16_t glyphid = 3;                          // 3 is an existing GlyphID
+    std::pair<float, float> offset = { 100, 100 }; // 100, 100 is the offset
     HMSymbolTxt symbolTxt;
     RSHMSymbolData symbol;
     HMSymbolRun hmSymbolRun = HMSymbolRun();
@@ -178,7 +174,7 @@ HWTEST_F(OHHmSymbolRunTest, SymbolAnimation001, TestSize.Level1)
  */
 HWTEST_F(OHHmSymbolRunTest, ClearSymbolAnimation001, TestSize.Level1)
 {
-    std::pair<float, float> offset = {100, 100}; // 100, 100 is the offset
+    std::pair<float, float> offset = { 100, 100 }; // 100, 100 is the offset
     RSHMSymbolData symbol;
     HMSymbolRun hmSymbolRun = HMSymbolRun();
     hmSymbolRun.ClearSymbolAnimation(symbol, offset);

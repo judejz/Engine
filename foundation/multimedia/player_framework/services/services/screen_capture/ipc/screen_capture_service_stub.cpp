@@ -23,14 +23,14 @@
 namespace {
 constexpr int MAX_WINDOWS_LEN = 1000;
 constexpr int MAX_FILTER_CONTENTS_COUNT = 1000;
-constexpr OHOS::HiviewDFX::HiLogLabel LABEL = {LOG_CORE, LOG_DOMAIN_SCREENCAPTURE, "ScreenCaptureServiceStub"};
-}
+constexpr OHOS::HiviewDFX::HiLogLabel LABEL = { LOG_CORE, LOG_DOMAIN_SCREENCAPTURE, "ScreenCaptureServiceStub" };
+} // namespace
 
 namespace OHOS {
 namespace Media {
 sptr<ScreenCaptureServiceStub> ScreenCaptureServiceStub::Create()
 {
-    sptr<ScreenCaptureServiceStub> screenCaptureStub = new(std::nothrow) ScreenCaptureServiceStub();
+    sptr<ScreenCaptureServiceStub> screenCaptureStub = new (std::nothrow) ScreenCaptureServiceStub();
     CHECK_AND_RETURN_RET_LOG(screenCaptureStub != nullptr, nullptr, "failed to new ScreenCaptureServiceStub");
 
     int32_t ret = screenCaptureStub->Init();
@@ -51,8 +51,8 @@ ScreenCaptureServiceStub::~ScreenCaptureServiceStub()
 int32_t ScreenCaptureServiceStub::Init()
 {
     screenCaptureServer_ = ScreenCaptureServer::Create();
-    CHECK_AND_RETURN_RET_LOG(screenCaptureServer_ != nullptr, MSERR_NO_MEMORY,
-        "failed to create ScreenCaptureServer Service");
+    CHECK_AND_RETURN_RET_LOG(
+        screenCaptureServer_ != nullptr, MSERR_NO_MEMORY, "failed to create ScreenCaptureServer Service");
     screenCaptureStubFuncs_[SET_LISTENER_OBJ] = &ScreenCaptureServiceStub::SetListenerObject;
     screenCaptureStubFuncs_[RELEASE] = &ScreenCaptureServiceStub::Release;
     screenCaptureStubFuncs_[SET_MIC_ENABLE] = &ScreenCaptureServiceStub::SetMicrophoneEnabled;
@@ -88,8 +88,8 @@ int32_t ScreenCaptureServiceStub::DestroyStub()
     return MSERR_OK;
 }
 
-int ScreenCaptureServiceStub::OnRemoteRequest(uint32_t code, MessageParcel &data, MessageParcel &reply,
-    MessageOption &option)
+int ScreenCaptureServiceStub::OnRemoteRequest(
+    uint32_t code, MessageParcel& data, MessageParcel& reply, MessageOption& option)
 {
     MEDIA_LOGD("Stub: OnRemoteRequest of code: %{public}u is received", code);
 
@@ -117,83 +117,72 @@ int ScreenCaptureServiceStub::OnRemoteRequest(uint32_t code, MessageParcel &data
 
 int32_t ScreenCaptureServiceStub::SetCaptureMode(CaptureMode captureMode)
 {
-    CHECK_AND_RETURN_RET_LOG(screenCaptureServer_ != nullptr, false,
-        "screen capture server is nullptr");
+    CHECK_AND_RETURN_RET_LOG(screenCaptureServer_ != nullptr, false, "screen capture server is nullptr");
     return screenCaptureServer_->SetCaptureMode(captureMode);
 }
 
 int32_t ScreenCaptureServiceStub::SetDataType(DataType dataType)
 {
-    CHECK_AND_RETURN_RET_LOG(screenCaptureServer_ != nullptr, false,
-        "screen capture server is nullptr");
+    CHECK_AND_RETURN_RET_LOG(screenCaptureServer_ != nullptr, false, "screen capture server is nullptr");
     return screenCaptureServer_->SetDataType(dataType);
 }
 
 int32_t ScreenCaptureServiceStub::SetRecorderInfo(RecorderInfo recorderInfo)
 {
-    CHECK_AND_RETURN_RET_LOG(screenCaptureServer_ != nullptr, false,
-        "screen capture server is nullptr");
+    CHECK_AND_RETURN_RET_LOG(screenCaptureServer_ != nullptr, false, "screen capture server is nullptr");
     return screenCaptureServer_->SetRecorderInfo(recorderInfo);
 }
 
 int32_t ScreenCaptureServiceStub::SetOutputFile(int32_t fd)
 {
-    CHECK_AND_RETURN_RET_LOG(screenCaptureServer_ != nullptr, false,
-        "screen capture server is nullptr");
+    CHECK_AND_RETURN_RET_LOG(screenCaptureServer_ != nullptr, false, "screen capture server is nullptr");
     return screenCaptureServer_->SetOutputFile(fd);
 }
 
 int32_t ScreenCaptureServiceStub::InitAudioEncInfo(AudioEncInfo audioEncInfo)
 {
-    CHECK_AND_RETURN_RET_LOG(screenCaptureServer_ != nullptr, false,
-        "screen capture server is nullptr");
+    CHECK_AND_RETURN_RET_LOG(screenCaptureServer_ != nullptr, false, "screen capture server is nullptr");
     return screenCaptureServer_->InitAudioEncInfo(audioEncInfo);
 }
 
 int32_t ScreenCaptureServiceStub::InitAudioCap(AudioCaptureInfo audioInfo)
 {
-    CHECK_AND_RETURN_RET_LOG(screenCaptureServer_ != nullptr, false,
-        "screen capture server is nullptr");
+    CHECK_AND_RETURN_RET_LOG(screenCaptureServer_ != nullptr, false, "screen capture server is nullptr");
     return screenCaptureServer_->InitAudioCap(audioInfo);
 }
 
 int32_t ScreenCaptureServiceStub::InitVideoEncInfo(VideoEncInfo videoEncInfo)
 {
-    CHECK_AND_RETURN_RET_LOG(screenCaptureServer_ != nullptr, false,
-        "screen capture server is nullptr");
+    CHECK_AND_RETURN_RET_LOG(screenCaptureServer_ != nullptr, false, "screen capture server is nullptr");
     return screenCaptureServer_->InitVideoEncInfo(videoEncInfo);
 }
 
 int32_t ScreenCaptureServiceStub::InitVideoCap(VideoCaptureInfo videoInfo)
 {
-    CHECK_AND_RETURN_RET_LOG(screenCaptureServer_ != nullptr, false,
-        "screen capture server is nullptr");
+    CHECK_AND_RETURN_RET_LOG(screenCaptureServer_ != nullptr, false, "screen capture server is nullptr");
     return screenCaptureServer_->InitVideoCap(videoInfo);
 }
 
 int32_t ScreenCaptureServiceStub::StartScreenCapture(bool isPrivacyAuthorityEnabled)
 {
-    CHECK_AND_RETURN_RET_LOG(screenCaptureServer_ != nullptr, false,
-        "screen capture server is nullptr");
+    CHECK_AND_RETURN_RET_LOG(screenCaptureServer_ != nullptr, false, "screen capture server is nullptr");
     return screenCaptureServer_->StartScreenCapture(isPrivacyAuthorityEnabled);
 }
 
 int32_t ScreenCaptureServiceStub::StartScreenCaptureWithSurface(sptr<Surface> surface, bool isPrivacyAuthorityEnabled)
 {
-    CHECK_AND_RETURN_RET_LOG(screenCaptureServer_ != nullptr, false,
-        "screen capture server is nullptr");
+    CHECK_AND_RETURN_RET_LOG(screenCaptureServer_ != nullptr, false, "screen capture server is nullptr");
 
     return screenCaptureServer_->StartScreenCaptureWithSurface(surface, isPrivacyAuthorityEnabled);
 }
 
 int32_t ScreenCaptureServiceStub::StopScreenCapture()
 {
-    CHECK_AND_RETURN_RET_LOG(screenCaptureServer_ != nullptr, false,
-        "screen capture server is nullptr");
+    CHECK_AND_RETURN_RET_LOG(screenCaptureServer_ != nullptr, false, "screen capture server is nullptr");
     return screenCaptureServer_->StopScreenCapture();
 }
 
-int32_t ScreenCaptureServiceStub::SetListenerObject(const sptr<IRemoteObject> &object)
+int32_t ScreenCaptureServiceStub::SetListenerObject(const sptr<IRemoteObject>& object)
 {
     CHECK_AND_RETURN_RET_LOG(object != nullptr, MSERR_NO_MEMORY, "set listener object is nullptr");
 
@@ -208,86 +197,76 @@ int32_t ScreenCaptureServiceStub::SetListenerObject(const sptr<IRemoteObject> &o
     return MSERR_OK;
 }
 
-int32_t ScreenCaptureServiceStub::ExcludeContent(ScreenCaptureContentFilter &contentFilter)
+int32_t ScreenCaptureServiceStub::ExcludeContent(ScreenCaptureContentFilter& contentFilter)
 {
-    CHECK_AND_RETURN_RET_LOG(screenCaptureServer_ != nullptr, false,
-        "screen capture server is nullptr");
+    CHECK_AND_RETURN_RET_LOG(screenCaptureServer_ != nullptr, false, "screen capture server is nullptr");
     return screenCaptureServer_->ExcludeContent(contentFilter);
 }
 
 int32_t ScreenCaptureServiceStub::SetMicrophoneEnabled(bool isMicrophone)
 {
-    CHECK_AND_RETURN_RET_LOG(screenCaptureServer_ != nullptr, false,
-        "screen capture server is nullptr");
+    CHECK_AND_RETURN_RET_LOG(screenCaptureServer_ != nullptr, false, "screen capture server is nullptr");
     return screenCaptureServer_->SetMicrophoneEnabled(isMicrophone);
 }
 
 int32_t ScreenCaptureServiceStub::SetCanvasRotation(bool canvasRotation)
 {
-    CHECK_AND_RETURN_RET_LOG(screenCaptureServer_ != nullptr, false,
-                             "screen capture server is nullptr");
+    CHECK_AND_RETURN_RET_LOG(screenCaptureServer_ != nullptr, false, "screen capture server is nullptr");
     return screenCaptureServer_->SetCanvasRotation(canvasRotation);
 }
 
 int32_t ScreenCaptureServiceStub::ResizeCanvas(int32_t width, int32_t height)
 {
-    CHECK_AND_RETURN_RET_LOG(screenCaptureServer_ != nullptr, false,
-                             "screen capture server is nullptr");
+    CHECK_AND_RETURN_RET_LOG(screenCaptureServer_ != nullptr, false, "screen capture server is nullptr");
     return screenCaptureServer_->ResizeCanvas(width, height);
 }
 
-int32_t ScreenCaptureServiceStub::SkipPrivacyMode(std::vector<uint64_t> &windowIDsVec)
+int32_t ScreenCaptureServiceStub::SkipPrivacyMode(std::vector<uint64_t>& windowIDsVec)
 {
-    CHECK_AND_RETURN_RET_LOG(screenCaptureServer_ != nullptr, false,
-                             "screen capture server is nullptr");
+    CHECK_AND_RETURN_RET_LOG(screenCaptureServer_ != nullptr, false, "screen capture server is nullptr");
     return screenCaptureServer_->SkipPrivacyMode(windowIDsVec);
 }
 
-int32_t ScreenCaptureServiceStub::AcquireAudioBuffer(std::shared_ptr<AudioBuffer> &audioBuffer,
-                                                     AudioCaptureSourceType type)
+int32_t ScreenCaptureServiceStub::AcquireAudioBuffer(
+    std::shared_ptr<AudioBuffer>& audioBuffer, AudioCaptureSourceType type)
 {
-    CHECK_AND_RETURN_RET_LOG(screenCaptureServer_ != nullptr, false,
-        "screen capture server is nullptr");
+    CHECK_AND_RETURN_RET_LOG(screenCaptureServer_ != nullptr, false, "screen capture server is nullptr");
     return screenCaptureServer_->AcquireAudioBuffer(audioBuffer, type);
 }
 
-int32_t ScreenCaptureServiceStub::AcquireVideoBuffer(sptr<OHOS::SurfaceBuffer> &surfaceBuffer, int32_t &fence,
-                                                     int64_t &timestamp, OHOS::Rect &damage)
+int32_t ScreenCaptureServiceStub::AcquireVideoBuffer(
+    sptr<OHOS::SurfaceBuffer>& surfaceBuffer, int32_t& fence, int64_t& timestamp, OHOS::Rect& damage)
 {
-    CHECK_AND_RETURN_RET_LOG(screenCaptureServer_ != nullptr, false,
-        "screen capture server is nullptr");
+    CHECK_AND_RETURN_RET_LOG(screenCaptureServer_ != nullptr, false, "screen capture server is nullptr");
     return screenCaptureServer_->AcquireVideoBuffer(surfaceBuffer, fence, timestamp, damage);
 }
 
 int32_t ScreenCaptureServiceStub::ReleaseAudioBuffer(AudioCaptureSourceType type)
 {
-    CHECK_AND_RETURN_RET_LOG(screenCaptureServer_ != nullptr, false,
-        "screen capture server is nullptr");
+    CHECK_AND_RETURN_RET_LOG(screenCaptureServer_ != nullptr, false, "screen capture server is nullptr");
     return screenCaptureServer_->ReleaseAudioBuffer(type);
 }
 
 int32_t ScreenCaptureServiceStub::ReleaseVideoBuffer()
 {
-    CHECK_AND_RETURN_RET_LOG(screenCaptureServer_ != nullptr, false,
-        "screen capture server is nullptr");
+    CHECK_AND_RETURN_RET_LOG(screenCaptureServer_ != nullptr, false, "screen capture server is nullptr");
     return screenCaptureServer_->ReleaseVideoBuffer();
 }
 
-int32_t ScreenCaptureServiceStub::ExcludeContent(MessageParcel &data, MessageParcel &reply)
+int32_t ScreenCaptureServiceStub::ExcludeContent(MessageParcel& data, MessageParcel& reply)
 {
-    CHECK_AND_RETURN_RET_LOG(screenCaptureServer_ != nullptr, MSERR_INVALID_STATE,
-        "screen capture server is nullptr");
+    CHECK_AND_RETURN_RET_LOG(screenCaptureServer_ != nullptr, MSERR_INVALID_STATE, "screen capture server is nullptr");
     ScreenCaptureContentFilter contentFilter;
     int32_t size = data.ReadInt32();
-    CHECK_AND_RETURN_RET_LOG(size < MAX_FILTER_CONTENTS_COUNT, MSERR_INVALID_STATE,
-                             "content filter size is exceed max range");
+    CHECK_AND_RETURN_RET_LOG(
+        size < MAX_FILTER_CONTENTS_COUNT, MSERR_INVALID_STATE, "content filter size is exceed max range");
     for (int32_t i = 0; i < size; i++) {
         contentFilter.filteredAudioContents.insert(
             static_cast<AVScreenCaptureFilterableAudioContent>(data.ReadInt32()));
     }
     int32_t windowIdSize = data.ReadInt32();
-    CHECK_AND_RETURN_RET_LOG(windowIdSize < MAX_FILTER_CONTENTS_COUNT, MSERR_INVALID_STATE,
-                             "windowID size is exceed max range");
+    CHECK_AND_RETURN_RET_LOG(
+        windowIdSize < MAX_FILTER_CONTENTS_COUNT, MSERR_INVALID_STATE, "windowID size is exceed max range");
     if (windowIdSize > 0) {
         std::vector<uint64_t> vec;
         for (int32_t i = 0; i < windowIdSize; i++) {
@@ -300,30 +279,27 @@ int32_t ScreenCaptureServiceStub::ExcludeContent(MessageParcel &data, MessagePar
     return MSERR_OK;
 }
 
-int32_t ScreenCaptureServiceStub::SetMicrophoneEnabled(MessageParcel &data, MessageParcel &reply)
+int32_t ScreenCaptureServiceStub::SetMicrophoneEnabled(MessageParcel& data, MessageParcel& reply)
 {
-    CHECK_AND_RETURN_RET_LOG(screenCaptureServer_ != nullptr, MSERR_INVALID_STATE,
-        "screen capture server is nullptr");
+    CHECK_AND_RETURN_RET_LOG(screenCaptureServer_ != nullptr, MSERR_INVALID_STATE, "screen capture server is nullptr");
     bool setMicEnable = data.ReadBool();
     int32_t ret = SetMicrophoneEnabled(setMicEnable);
     reply.WriteInt32(ret);
     return MSERR_OK;
 }
 
-int32_t ScreenCaptureServiceStub::SetCanvasRotation(MessageParcel &data, MessageParcel &reply)
+int32_t ScreenCaptureServiceStub::SetCanvasRotation(MessageParcel& data, MessageParcel& reply)
 {
-    CHECK_AND_RETURN_RET_LOG(screenCaptureServer_ != nullptr, MSERR_INVALID_STATE,
-                             "screen capture server is nullptr");
+    CHECK_AND_RETURN_RET_LOG(screenCaptureServer_ != nullptr, MSERR_INVALID_STATE, "screen capture server is nullptr");
     bool canvasRotation = data.ReadBool();
     int32_t ret = SetCanvasRotation(canvasRotation);
     reply.WriteInt32(ret);
     return MSERR_OK;
 }
 
-int32_t ScreenCaptureServiceStub::ResizeCanvas(MessageParcel &data, MessageParcel &reply)
+int32_t ScreenCaptureServiceStub::ResizeCanvas(MessageParcel& data, MessageParcel& reply)
 {
-    CHECK_AND_RETURN_RET_LOG(screenCaptureServer_ != nullptr, MSERR_INVALID_STATE,
-                             "screen capture server is nullptr");
+    CHECK_AND_RETURN_RET_LOG(screenCaptureServer_ != nullptr, MSERR_INVALID_STATE, "screen capture server is nullptr");
     int32_t width = data.ReadInt32();
     int32_t height = data.ReadInt32();
     int32_t ret = ResizeCanvas(width, height);
@@ -331,13 +307,12 @@ int32_t ScreenCaptureServiceStub::ResizeCanvas(MessageParcel &data, MessageParce
     return MSERR_OK;
 }
 
-int32_t ScreenCaptureServiceStub::SkipPrivacyMode(MessageParcel &data, MessageParcel &reply)
+int32_t ScreenCaptureServiceStub::SkipPrivacyMode(MessageParcel& data, MessageParcel& reply)
 {
-    CHECK_AND_RETURN_RET_LOG(screenCaptureServer_ != nullptr, MSERR_INVALID_STATE,
-                             "screen capture server is nullptr");
+    CHECK_AND_RETURN_RET_LOG(screenCaptureServer_ != nullptr, MSERR_INVALID_STATE, "screen capture server is nullptr");
     int32_t windowIdSize = data.ReadInt32();
-    CHECK_AND_RETURN_RET_LOG(windowIdSize < MAX_FILTER_CONTENTS_COUNT, MSERR_INVALID_STATE,
-                             "windowID size is exceed max range");
+    CHECK_AND_RETURN_RET_LOG(
+        windowIdSize < MAX_FILTER_CONTENTS_COUNT, MSERR_INVALID_STATE, "windowID size is exceed max range");
     if (windowIdSize >= 0) {
         std::vector<uint64_t> vec;
         for (int32_t i = 0; i < windowIdSize; i++) {
@@ -349,30 +324,27 @@ int32_t ScreenCaptureServiceStub::SkipPrivacyMode(MessageParcel &data, MessagePa
     return MSERR_OK;
 }
 
-int32_t ScreenCaptureServiceStub::SetCaptureMode(MessageParcel &data, MessageParcel &reply)
+int32_t ScreenCaptureServiceStub::SetCaptureMode(MessageParcel& data, MessageParcel& reply)
 {
-    CHECK_AND_RETURN_RET_LOG(screenCaptureServer_ != nullptr, MSERR_INVALID_STATE,
-        "screen capture server is nullptr");
+    CHECK_AND_RETURN_RET_LOG(screenCaptureServer_ != nullptr, MSERR_INVALID_STATE, "screen capture server is nullptr");
     CaptureMode mode = static_cast<CaptureMode>(data.ReadInt32());
     int32_t ret = SetCaptureMode(mode);
     reply.WriteInt32(ret);
     return MSERR_OK;
 }
 
-int32_t ScreenCaptureServiceStub::SetDataType(MessageParcel &data, MessageParcel &reply)
+int32_t ScreenCaptureServiceStub::SetDataType(MessageParcel& data, MessageParcel& reply)
 {
-    CHECK_AND_RETURN_RET_LOG(screenCaptureServer_ != nullptr, MSERR_INVALID_STATE,
-        "screen capture server is nullptr");
+    CHECK_AND_RETURN_RET_LOG(screenCaptureServer_ != nullptr, MSERR_INVALID_STATE, "screen capture server is nullptr");
     DataType dataType = static_cast<DataType>(data.ReadInt32());
     int32_t ret = SetDataType(dataType);
     reply.WriteInt32(ret);
     return MSERR_OK;
 }
 
-int32_t ScreenCaptureServiceStub::SetRecorderInfo(MessageParcel &data, MessageParcel &reply)
+int32_t ScreenCaptureServiceStub::SetRecorderInfo(MessageParcel& data, MessageParcel& reply)
 {
-    CHECK_AND_RETURN_RET_LOG(screenCaptureServer_ != nullptr, MSERR_INVALID_STATE,
-        "screen capture server is nullptr");
+    CHECK_AND_RETURN_RET_LOG(screenCaptureServer_ != nullptr, MSERR_INVALID_STATE, "screen capture server is nullptr");
     RecorderInfo recorderInfo;
     recorderInfo.url = data.ReadString();
     recorderInfo.fileFormat = data.ReadString();
@@ -381,10 +353,9 @@ int32_t ScreenCaptureServiceStub::SetRecorderInfo(MessageParcel &data, MessagePa
     return MSERR_OK;
 }
 
-int32_t ScreenCaptureServiceStub::SetOutputFile(MessageParcel &data, MessageParcel &reply)
+int32_t ScreenCaptureServiceStub::SetOutputFile(MessageParcel& data, MessageParcel& reply)
 {
-    CHECK_AND_RETURN_RET_LOG(screenCaptureServer_ != nullptr, MSERR_INVALID_STATE,
-        "screen capture server is nullptr");
+    CHECK_AND_RETURN_RET_LOG(screenCaptureServer_ != nullptr, MSERR_INVALID_STATE, "screen capture server is nullptr");
     int32_t fd = data.ReadFileDescriptor();
     int32_t ret = SetOutputFile(fd);
     reply.WriteInt32(ret);
@@ -392,10 +363,9 @@ int32_t ScreenCaptureServiceStub::SetOutputFile(MessageParcel &data, MessageParc
     return MSERR_OK;
 }
 
-int32_t ScreenCaptureServiceStub::InitAudioEncInfo(MessageParcel &data, MessageParcel &reply)
+int32_t ScreenCaptureServiceStub::InitAudioEncInfo(MessageParcel& data, MessageParcel& reply)
 {
-    CHECK_AND_RETURN_RET_LOG(screenCaptureServer_ != nullptr, MSERR_INVALID_STATE,
-        "screen capture server is nullptr");
+    CHECK_AND_RETURN_RET_LOG(screenCaptureServer_ != nullptr, MSERR_INVALID_STATE, "screen capture server is nullptr");
     AudioEncInfo audioEncInfo;
     audioEncInfo.audioBitrate = data.ReadInt32();
     audioEncInfo.audioCodecformat = static_cast<AudioCodecFormat>(data.ReadInt32());
@@ -404,10 +374,9 @@ int32_t ScreenCaptureServiceStub::InitAudioEncInfo(MessageParcel &data, MessageP
     return MSERR_OK;
 }
 
-int32_t ScreenCaptureServiceStub::InitAudioCap(MessageParcel &data, MessageParcel &reply)
+int32_t ScreenCaptureServiceStub::InitAudioCap(MessageParcel& data, MessageParcel& reply)
 {
-    CHECK_AND_RETURN_RET_LOG(screenCaptureServer_ != nullptr, MSERR_INVALID_STATE,
-        "screen capture server is nullptr");
+    CHECK_AND_RETURN_RET_LOG(screenCaptureServer_ != nullptr, MSERR_INVALID_STATE, "screen capture server is nullptr");
     AudioCaptureInfo audioInfo;
     audioInfo.audioSampleRate = data.ReadInt32();
     audioInfo.audioChannels = data.ReadInt32();
@@ -417,10 +386,9 @@ int32_t ScreenCaptureServiceStub::InitAudioCap(MessageParcel &data, MessageParce
     return MSERR_OK;
 }
 
-int32_t ScreenCaptureServiceStub::InitVideoEncInfo(MessageParcel &data, MessageParcel &reply)
+int32_t ScreenCaptureServiceStub::InitVideoEncInfo(MessageParcel& data, MessageParcel& reply)
 {
-    CHECK_AND_RETURN_RET_LOG(screenCaptureServer_ != nullptr, MSERR_INVALID_STATE,
-        "screen capture server is nullptr");
+    CHECK_AND_RETURN_RET_LOG(screenCaptureServer_ != nullptr, MSERR_INVALID_STATE, "screen capture server is nullptr");
     VideoEncInfo videoEncInfo;
     videoEncInfo.videoCodec = static_cast<VideoCodecFormat>(data.ReadInt32());
     videoEncInfo.videoBitrate = data.ReadInt32();
@@ -430,10 +398,9 @@ int32_t ScreenCaptureServiceStub::InitVideoEncInfo(MessageParcel &data, MessageP
     return MSERR_OK;
 }
 
-int32_t ScreenCaptureServiceStub::InitVideoCap(MessageParcel &data, MessageParcel &reply)
+int32_t ScreenCaptureServiceStub::InitVideoCap(MessageParcel& data, MessageParcel& reply)
 {
-    CHECK_AND_RETURN_RET_LOG(screenCaptureServer_ != nullptr, MSERR_INVALID_STATE,
-        "screen capture server is nullptr");
+    CHECK_AND_RETURN_RET_LOG(screenCaptureServer_ != nullptr, MSERR_INVALID_STATE, "screen capture server is nullptr");
     VideoCaptureInfo videoInfo;
     videoInfo.displayId = data.ReadUint64();
     int32_t size = data.ReadInt32();
@@ -451,25 +418,23 @@ int32_t ScreenCaptureServiceStub::InitVideoCap(MessageParcel &data, MessageParce
     return MSERR_OK;
 }
 
-int32_t ScreenCaptureServiceStub::StartScreenCapture(MessageParcel &data, MessageParcel &reply)
+int32_t ScreenCaptureServiceStub::StartScreenCapture(MessageParcel& data, MessageParcel& reply)
 {
-    CHECK_AND_RETURN_RET_LOG(screenCaptureServer_ != nullptr, MSERR_INVALID_STATE,
-        "screen capture server is nullptr");
+    CHECK_AND_RETURN_RET_LOG(screenCaptureServer_ != nullptr, MSERR_INVALID_STATE, "screen capture server is nullptr");
     bool isPrivacyAuthorityEnabled = data.ReadBool();
     int32_t ret = StartScreenCapture(isPrivacyAuthorityEnabled);
     reply.WriteInt32(ret);
     return MSERR_OK;
 }
 
-int32_t ScreenCaptureServiceStub::StartScreenCaptureWithSurface(MessageParcel &data, MessageParcel &reply)
+int32_t ScreenCaptureServiceStub::StartScreenCaptureWithSurface(MessageParcel& data, MessageParcel& reply)
 {
-    CHECK_AND_RETURN_RET_LOG(screenCaptureServer_ != nullptr, MSERR_INVALID_STATE,
-        "screen capture server is nullptr");
+    CHECK_AND_RETURN_RET_LOG(screenCaptureServer_ != nullptr, MSERR_INVALID_STATE, "screen capture server is nullptr");
 
     sptr<IRemoteObject> object = data.ReadRemoteObject();
     CHECK_AND_RETURN_RET_LOG(object != nullptr, MSERR_NO_MEMORY,
         "ScreenCaptureServiceProxy StartScreenCaptureWithSurface object is nullptr");
-    
+
     sptr<IBufferProducer> producer = iface_cast<IBufferProducer>(object);
     CHECK_AND_RETURN_RET_LOG(producer != nullptr, MSERR_NO_MEMORY, "failed to convert object to producer");
 
@@ -482,27 +447,25 @@ int32_t ScreenCaptureServiceStub::StartScreenCaptureWithSurface(MessageParcel &d
     return MSERR_OK;
 }
 
-int32_t ScreenCaptureServiceStub::StopScreenCapture(MessageParcel &data, MessageParcel &reply)
+int32_t ScreenCaptureServiceStub::StopScreenCapture(MessageParcel& data, MessageParcel& reply)
 {
-    CHECK_AND_RETURN_RET_LOG(screenCaptureServer_ != nullptr, MSERR_INVALID_STATE,
-        "screen capture server is nullptr");
+    CHECK_AND_RETURN_RET_LOG(screenCaptureServer_ != nullptr, MSERR_INVALID_STATE, "screen capture server is nullptr");
     (void)data;
     int32_t ret = StopScreenCapture();
     reply.WriteInt32(ret);
     return MSERR_OK;
 }
 
-int32_t ScreenCaptureServiceStub::AcquireAudioBuffer(MessageParcel &data, MessageParcel &reply)
+int32_t ScreenCaptureServiceStub::AcquireAudioBuffer(MessageParcel& data, MessageParcel& reply)
 {
-    CHECK_AND_RETURN_RET_LOG(screenCaptureServer_ != nullptr, MSERR_INVALID_STATE,
-        "screen capture server is nullptr");
+    CHECK_AND_RETURN_RET_LOG(screenCaptureServer_ != nullptr, MSERR_INVALID_STATE, "screen capture server is nullptr");
     std::shared_ptr<AudioBuffer> audioBuffer;
     AudioCaptureSourceType type = static_cast<AudioCaptureSourceType>(data.ReadInt32());
     int32_t ret = AcquireAudioBuffer(audioBuffer, type);
     reply.WriteInt32(ret);
     if (ret == MSERR_OK) {
         reply.WriteInt32(audioBuffer->length);
-        if ((audioBuffer->buffer != nullptr)&&(audioBuffer->length > 0)) {
+        if ((audioBuffer->buffer != nullptr) && (audioBuffer->length > 0)) {
             reply.WriteBuffer(audioBuffer->buffer, audioBuffer->length);
         }
         reply.WriteInt32(audioBuffer->sourcetype);
@@ -511,10 +474,9 @@ int32_t ScreenCaptureServiceStub::AcquireAudioBuffer(MessageParcel &data, Messag
     return MSERR_OK;
 }
 
-int32_t ScreenCaptureServiceStub::AcquireVideoBuffer(MessageParcel &data, MessageParcel &reply)
+int32_t ScreenCaptureServiceStub::AcquireVideoBuffer(MessageParcel& data, MessageParcel& reply)
 {
-    CHECK_AND_RETURN_RET_LOG(screenCaptureServer_ != nullptr, MSERR_INVALID_STATE,
-        "screen capture server is nullptr");
+    CHECK_AND_RETURN_RET_LOG(screenCaptureServer_ != nullptr, MSERR_INVALID_STATE, "screen capture server is nullptr");
     (void)data;
     int32_t fence = 0;
     int64_t timestamp = 0;
@@ -536,26 +498,24 @@ int32_t ScreenCaptureServiceStub::AcquireVideoBuffer(MessageParcel &data, Messag
     return MSERR_OK;
 }
 
-int32_t ScreenCaptureServiceStub::ReleaseAudioBuffer(MessageParcel &data, MessageParcel &reply)
+int32_t ScreenCaptureServiceStub::ReleaseAudioBuffer(MessageParcel& data, MessageParcel& reply)
 {
-    CHECK_AND_RETURN_RET_LOG(screenCaptureServer_ != nullptr, MSERR_INVALID_STATE,
-        "screen capture server is nullptr");
+    CHECK_AND_RETURN_RET_LOG(screenCaptureServer_ != nullptr, MSERR_INVALID_STATE, "screen capture server is nullptr");
     AudioCaptureSourceType type = static_cast<AudioCaptureSourceType>(data.ReadInt32());
     int32_t ret = ReleaseAudioBuffer(type);
     reply.WriteInt32(ret);
     return MSERR_OK;
 }
 
-int32_t ScreenCaptureServiceStub::ReleaseVideoBuffer(MessageParcel &data, MessageParcel &reply)
+int32_t ScreenCaptureServiceStub::ReleaseVideoBuffer(MessageParcel& data, MessageParcel& reply)
 {
-    CHECK_AND_RETURN_RET_LOG(screenCaptureServer_ != nullptr, MSERR_INVALID_STATE,
-        "screen capture server is nullptr");
+    CHECK_AND_RETURN_RET_LOG(screenCaptureServer_ != nullptr, MSERR_INVALID_STATE, "screen capture server is nullptr");
     (void)data;
     int32_t ret = ReleaseVideoBuffer();
     reply.WriteInt32(ret);
     return MSERR_OK;
 }
-int32_t ScreenCaptureServiceStub::SetListenerObject(MessageParcel &data, MessageParcel &reply)
+int32_t ScreenCaptureServiceStub::SetListenerObject(MessageParcel& data, MessageParcel& reply)
 {
     sptr<IRemoteObject> object = data.ReadRemoteObject();
     reply.WriteInt32(SetListenerObject(object));
@@ -568,7 +528,7 @@ void ScreenCaptureServiceStub::Release()
     return screenCaptureServer_->Release();
 }
 
-int32_t ScreenCaptureServiceStub::Release(MessageParcel &data, MessageParcel &reply)
+int32_t ScreenCaptureServiceStub::Release(MessageParcel& data, MessageParcel& reply)
 {
     (void)data;
     (void)reply;
@@ -576,7 +536,7 @@ int32_t ScreenCaptureServiceStub::Release(MessageParcel &data, MessageParcel &re
     return MSERR_OK;
 }
 
-int32_t ScreenCaptureServiceStub::DestroyStub(MessageParcel &data, MessageParcel &reply)
+int32_t ScreenCaptureServiceStub::DestroyStub(MessageParcel& data, MessageParcel& reply)
 {
     (void)data;
     reply.WriteInt32(DestroyStub());

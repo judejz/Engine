@@ -19,15 +19,18 @@
 namespace OHOS {
 namespace Media {
 namespace CppExt {
-template<class T> struct _unique_ptr_if {
+template<class T>
+struct _unique_ptr_if {
     typedef std::unique_ptr<T> _single_object;
 };
 
-template<class T> struct _unique_ptr_if<T[]> {
+template<class T>
+struct _unique_ptr_if<T[]> {
     typedef std::unique_ptr<T[]> _unknown_bound_array;
 };
 
-template<class T, size_t N> struct _unique_ptr_if<T[N]> {
+template<class T, size_t N>
+struct _unique_ptr_if<T[N]> {
     typedef void _known_bound_array; // not supported
 };
 
@@ -46,7 +49,7 @@ typename _unique_ptr_if<T>::_unknown_bound_array make_unique(size_t n)
 
 template<class T, class... Args>
 typename _unique_ptr_if<T>::_known_bound_array make_unique(Args&&...) = delete;
-} // CppExt
-} // Media
-} // OHOS
+} // namespace CppExt
+} // namespace Media
+} // namespace OHOS
 #endif // HISTREAMER_FOUNDATION_CPP_EXT_MEMORY_EXT_H

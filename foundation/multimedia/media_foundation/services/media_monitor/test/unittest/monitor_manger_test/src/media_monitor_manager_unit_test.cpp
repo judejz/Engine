@@ -30,19 +30,17 @@ void MediaMonitorManagerUnitTest::TearDownTestCase(void) {}
 void MediaMonitorManagerUnitTest::SetUp(void) {}
 void MediaMonitorManagerUnitTest::TearDown(void) {}
 
-
 HWTEST(MediaMonitorManagerUnitTest, Monitor_Manager_WriteLogMsg_001, TestSize.Level0)
 {
     int32_t isHasMic = 1;
     int32_t isConnected = 1;
     int32_t deviceType = 2;
     uint64_t duration = TimeUtils::GetCurSec();
-    std::shared_ptr<EventBean> bean = std::make_shared<EventBean>(
-        AUDIO, HEADSET_CHANGE, BEHAVIOR_EVENT);
-        bean->Add("HASMIC", isHasMic);
-        bean->Add("ISCONNECT", isConnected);
-        bean->Add("DEVICETYPE", deviceType);
-        bean->Add("START_TIME", duration);
+    std::shared_ptr<EventBean> bean = std::make_shared<EventBean>(AUDIO, HEADSET_CHANGE, BEHAVIOR_EVENT);
+    bean->Add("HASMIC", isHasMic);
+    bean->Add("ISCONNECT", isConnected);
+    bean->Add("DEVICETYPE", deviceType);
+    bean->Add("START_TIME", duration);
     MediaMonitorManager::GetInstance().WriteLogMsg(bean);
 
     EXPECT_EQ(bean->GetIntValue("HASMIC"), isHasMic);
@@ -60,11 +58,10 @@ HWTEST(MediaMonitorManagerUnitTest, Monitor_Manager_WriteLogMsg_002, TestSize.Le
     int32_t isHasMic = 1;
     int32_t isConnected = 1;
     int32_t deviceType = 2;
-    std::shared_ptr<EventBean> bean = std::make_shared<EventBean>(
-        AUDIO, eventId, eventType);
-        bean->Add("HASMIC", isHasMic);
-        bean->Add("ISCONNECT", isConnected);
-        bean->Add("DEVICETYPE", deviceType);
+    std::shared_ptr<EventBean> bean = std::make_shared<EventBean>(AUDIO, eventId, eventType);
+    bean->Add("HASMIC", isHasMic);
+    bean->Add("ISCONNECT", isConnected);
+    bean->Add("DEVICETYPE", deviceType);
     MediaMonitorManager::GetInstance().WriteLogMsg(bean);
 
     EXPECT_EQ(bean->GetModuleId(), moduleId);
@@ -85,8 +82,7 @@ HWTEST(MediaMonitorManagerUnitTest, Monitor_Manager_WriteLogMsg_003, TestSize.Le
     int32_t isHasMic2 = 1;
     int32_t isConnected2 = 1;
     int32_t deviceType2 = 2;
-    std::shared_ptr<EventBean> bean = std::make_shared<EventBean>(
-        moduleId, eventId, eventType);
+    std::shared_ptr<EventBean> bean = std::make_shared<EventBean>(moduleId, eventId, eventType);
     bean->Add("HASMIC", isHasMic1);
     bean->Add("ISCONNECT", isConnected1);
     bean->Add("DEVICETYPE", deviceType1);

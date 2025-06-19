@@ -99,18 +99,16 @@ void ConsumerSurfaceTest::TearDown()
 
 class TestConsumerListenerClazz : public IBufferConsumerListenerClazz {
 public:
-    void OnBufferAvailable() override
-    {
-    }
+    void OnBufferAvailable() override {}
 };
 
 /*
-* Function: GetProducer
-* Type: Function
-* Rank: Important(2)
-* EnvConditions: N/A
-* CaseDescription: 1. get ConsumerSurface and GetProducer
-*                  2. check ret
+ * Function: GetProducer
+ * Type: Function
+ * Rank: Important(2)
+ * EnvConditions: N/A
+ * CaseDescription: 1. get ConsumerSurface and GetProducer
+ *                  2. check ret
  */
 HWTEST_F(ConsumerSurfaceTest, ConsumerSurface001, Function | MediumTest | Level2)
 {
@@ -122,12 +120,12 @@ HWTEST_F(ConsumerSurfaceTest, ConsumerSurface001, Function | MediumTest | Level2
 }
 
 /*
-* Function: ConsumerSurface dtor
-* Type: Function
-* Rank: Important(2)
-* EnvConditions: N/A
-* CaseDescription: 1. new ConsumerSurface, only one nullptr for consumer_ and producer_
-*                  2. dtor and check ret
+ * Function: ConsumerSurface dtor
+ * Type: Function
+ * Rank: Important(2)
+ * EnvConditions: N/A
+ * CaseDescription: 1. new ConsumerSurface, only one nullptr for consumer_ and producer_
+ *                  2. dtor and check ret
  */
 HWTEST_F(ConsumerSurfaceTest, ConsumerSurfaceDtor001, Function | MediumTest | Level2)
 {
@@ -138,12 +136,12 @@ HWTEST_F(ConsumerSurfaceTest, ConsumerSurfaceDtor001, Function | MediumTest | Le
 }
 
 /*
-* Function: ConsumerSurface dtor
-* Type: Function
-* Rank: Important(2)
-* EnvConditions: N/A
-* CaseDescription: 1. new ConsumerSurface, only one nullptr for consumer_ and producer_
-*                  2. dtor and check ret
+ * Function: ConsumerSurface dtor
+ * Type: Function
+ * Rank: Important(2)
+ * EnvConditions: N/A
+ * CaseDescription: 1. new ConsumerSurface, only one nullptr for consumer_ and producer_
+ *                  2. dtor and check ret
  */
 HWTEST_F(ConsumerSurfaceTest, ConsumerSurfaceDtor002, Function | MediumTest | Level2)
 {
@@ -153,15 +151,15 @@ HWTEST_F(ConsumerSurfaceTest, ConsumerSurfaceDtor002, Function | MediumTest | Le
 }
 
 /*
-* Function: SetQueueSize and GetQueueSize
-* Type: Function
-* Rank: Important(2)
-* EnvConditions: N/A
-* CaseDescription: 1. call GetQueueSize and get default value
-*                  2. call SetQueueSize
-*                  3. call SetQueueSize again with abnormal value
-*                  4. call GetQueueSize for BufferQueueProducer and BufferQueue
-*                  5. check ret
+ * Function: SetQueueSize and GetQueueSize
+ * Type: Function
+ * Rank: Important(2)
+ * EnvConditions: N/A
+ * CaseDescription: 1. call GetQueueSize and get default value
+ *                  2. call SetQueueSize
+ *                  3. call SetQueueSize again with abnormal value
+ *                  4. call GetQueueSize for BufferQueueProducer and BufferQueue
+ *                  5. check ret
  */
 HWTEST_F(ConsumerSurfaceTest, QueueSize001, Function | MediumTest | Level2)
 {
@@ -176,13 +174,13 @@ HWTEST_F(ConsumerSurfaceTest, QueueSize001, Function | MediumTest | Level2)
 }
 
 /*
-* Function: SetQueueSize and GetQueueSize
-* Type: Function
-* Rank: Important(2)
-* EnvConditions: N/A
-* CaseDescription: 1. call GetQueueSize
-*                  2. call SetQueueSize 2 times
-*                  3. check ret
+ * Function: SetQueueSize and GetQueueSize
+ * Type: Function
+ * Rank: Important(2)
+ * EnvConditions: N/A
+ * CaseDescription: 1. call GetQueueSize
+ *                  2. call SetQueueSize 2 times
+ *                  3. check ret
  */
 HWTEST_F(ConsumerSurfaceTest, QueueSize002, Function | MediumTest | Level2)
 {
@@ -198,13 +196,13 @@ HWTEST_F(ConsumerSurfaceTest, QueueSize002, Function | MediumTest | Level2)
 }
 
 /*
-* Function: SetQueueSize and GetQueueSize
-* Type: Function
-* Rank: Important(2)
-* EnvConditions: N/A
-* CaseDescription: 1. call GetQueueSize with producer_ is nullptr
-*                  2. call SetQueueSize with producer_ is nullptr
-*                  3. check ret
+ * Function: SetQueueSize and GetQueueSize
+ * Type: Function
+ * Rank: Important(2)
+ * EnvConditions: N/A
+ * CaseDescription: 1. call GetQueueSize with producer_ is nullptr
+ *                  2. call SetQueueSize with producer_ is nullptr
+ *                  3. check ret
  */
 HWTEST_F(ConsumerSurfaceTest, QueueSize003, Function | MediumTest | Level2)
 {
@@ -215,14 +213,14 @@ HWTEST_F(ConsumerSurfaceTest, QueueSize003, Function | MediumTest | Level2)
 }
 
 /*
-* Function: SetDefaultWidthAndHeight, GetDefaultWidth and GetDefaultHeight
-* Type: Function
-* Rank: Important(2)
-* EnvConditions: N/A
-* CaseDescription: 1. call SetDefaultWidthAndHeight with consumer_ is nullptr
-*                  2. call GetDefaultWidth with producer_ is nullptr
-*                  3. call GetDefaultHeight with producer_ is nullptr
-*                  4. check ret
+ * Function: SetDefaultWidthAndHeight, GetDefaultWidth and GetDefaultHeight
+ * Type: Function
+ * Rank: Important(2)
+ * EnvConditions: N/A
+ * CaseDescription: 1. call SetDefaultWidthAndHeight with consumer_ is nullptr
+ *                  2. call GetDefaultWidth with producer_ is nullptr
+ *                  3. call GetDefaultHeight with producer_ is nullptr
+ *                  4. check ret
  */
 HWTEST_F(ConsumerSurfaceTest, DefaultWidthAndHeight001, Function | MediumTest | Level2)
 {
@@ -237,20 +235,20 @@ HWTEST_F(ConsumerSurfaceTest, DefaultWidthAndHeight001, Function | MediumTest | 
 }
 
 /*
-* Function: SetDefaultWidthAndHeight, GetDefaultWidth and GetDefaultHeight
-* Type: Function
-* Rank: Important(2)
-* EnvConditions: N/A
-* CaseDescription: 1. call SetDefaultWidthAndHeight with noraml value
-*                  2. call GetDefaultWidth
-*                  3. call GetDefaultHeight
-*                  4. check ret
+ * Function: SetDefaultWidthAndHeight, GetDefaultWidth and GetDefaultHeight
+ * Type: Function
+ * Rank: Important(2)
+ * EnvConditions: N/A
+ * CaseDescription: 1. call SetDefaultWidthAndHeight with noraml value
+ *                  2. call GetDefaultWidth
+ *                  3. call GetDefaultHeight
+ *                  4. check ret
  */
 HWTEST_F(ConsumerSurfaceTest, DefaultWidthAndHeight002, Function | MediumTest | Level2)
 {
     ASSERT_NE(cs, nullptr);
     int32_t width = 100;  // 100 test value for width
-    int32_t height = 100;  // 100 test value for height
+    int32_t height = 100; // 100 test value for height
     GSError ret = cs->SetDefaultWidthAndHeight(width, height);
     ASSERT_EQ(ret, OHOS::GSERROR_OK);
     int32_t value = cs->GetDefaultWidth();
@@ -260,13 +258,13 @@ HWTEST_F(ConsumerSurfaceTest, DefaultWidthAndHeight002, Function | MediumTest | 
 }
 
 /*
-* Function: SetDefaultUsage and GetDefaultUsage
-* Type: Function
-* Rank: Important(2)
-* EnvConditions: N/A
-* CaseDescription: 1. call SetDefaultUsage with consumer_ is nullptr
-*                  2. call GetDefaultUsage with producer_ is nullptr
-*                  3. check ret
+ * Function: SetDefaultUsage and GetDefaultUsage
+ * Type: Function
+ * Rank: Important(2)
+ * EnvConditions: N/A
+ * CaseDescription: 1. call SetDefaultUsage with consumer_ is nullptr
+ *                  2. call GetDefaultUsage with producer_ is nullptr
+ *                  3. check ret
  */
 HWTEST_F(ConsumerSurfaceTest, DefaultUsage001, Function | MediumTest | Level2)
 {
@@ -277,14 +275,14 @@ HWTEST_F(ConsumerSurfaceTest, DefaultUsage001, Function | MediumTest | Level2)
 }
 
 /*
-* Function: SetDefaultUsage and GetDefaultUsage
-* Type: Function
-* Rank: Important(2)
-* EnvConditions: N/A
-* CaseDescription: 1. call GetDefaultUsage with normal
-*                  2. call SetDefaultUsage with normal
-*                  3. call GetDefaultUsage agagin
-*                  4. check ret
+ * Function: SetDefaultUsage and GetDefaultUsage
+ * Type: Function
+ * Rank: Important(2)
+ * EnvConditions: N/A
+ * CaseDescription: 1. call GetDefaultUsage with normal
+ *                  2. call SetDefaultUsage with normal
+ *                  3. call GetDefaultUsage agagin
+ *                  4. check ret
  */
 HWTEST_F(ConsumerSurfaceTest, DefaultUsage002, Function | MediumTest | Level2)
 {
@@ -299,12 +297,12 @@ HWTEST_F(ConsumerSurfaceTest, DefaultUsage002, Function | MediumTest | Level2)
 }
 
 /*
-* Function: AcquireBuffer
-* Type: Function
-* Rank: Important(2)
-* EnvConditions: N/A
-* CaseDescription: 1. call AcquireBuffer with consumer_ is nullptr
-*                  2. check ret
+ * Function: AcquireBuffer
+ * Type: Function
+ * Rank: Important(2)
+ * EnvConditions: N/A
+ * CaseDescription: 1. call AcquireBuffer with consumer_ is nullptr
+ *                  2. check ret
  */
 HWTEST_F(ConsumerSurfaceTest, AcquireBuffer001, Function | MediumTest | Level2)
 {
@@ -315,12 +313,12 @@ HWTEST_F(ConsumerSurfaceTest, AcquireBuffer001, Function | MediumTest | Level2)
 }
 
 /*
-* Function: AcquireBuffer
-* Type: Function
-* Rank: Important(2)
-* EnvConditions: N/A
-* CaseDescription: 1. call AcquireBuffer with nullptr params
-*                  2. check ret
+ * Function: AcquireBuffer
+ * Type: Function
+ * Rank: Important(2)
+ * EnvConditions: N/A
+ * CaseDescription: 1. call AcquireBuffer with nullptr params
+ *                  2. check ret
  */
 HWTEST_F(ConsumerSurfaceTest, AcquireBuffer002, Function | MediumTest | Level2)
 {
@@ -335,12 +333,12 @@ HWTEST_F(ConsumerSurfaceTest, AcquireBuffer002, Function | MediumTest | Level2)
 }
 
 /*
-* Function: ReleaseBuffer
-* Type: Function
-* Rank: Important(2)
-* EnvConditions: N/A
-* CaseDescription: 1. call ReleaseBuffer with consumer_ is nullptr
-*                  2. check ret
+ * Function: ReleaseBuffer
+ * Type: Function
+ * Rank: Important(2)
+ * EnvConditions: N/A
+ * CaseDescription: 1. call ReleaseBuffer with consumer_ is nullptr
+ *                  2. check ret
  */
 HWTEST_F(ConsumerSurfaceTest, ReleaseBuffer001, Function | MediumTest | Level2)
 {
@@ -351,12 +349,12 @@ HWTEST_F(ConsumerSurfaceTest, ReleaseBuffer001, Function | MediumTest | Level2)
 }
 
 /*
-* Function: ReleaseBuffer
-* Type: Function
-* Rank: Important(2)
-* EnvConditions: N/A
-* CaseDescription: 1. call ReleaseBuffer with nullptr params
-*                  2. check ret
+ * Function: ReleaseBuffer
+ * Type: Function
+ * Rank: Important(2)
+ * EnvConditions: N/A
+ * CaseDescription: 1. call ReleaseBuffer with nullptr params
+ *                  2. check ret
  */
 HWTEST_F(ConsumerSurfaceTest, ReleaseBuffer002, Function | MediumTest | Level2)
 {
@@ -367,12 +365,12 @@ HWTEST_F(ConsumerSurfaceTest, ReleaseBuffer002, Function | MediumTest | Level2)
 }
 
 /*
-* Function: DetachBuffer
-* Type: Function
-* Rank: Important(2)
-* EnvConditions: N/A
-* CaseDescription: 1. call DetachBuffer with consumer_ is nullptr
-*                  2. check ret
+ * Function: DetachBuffer
+ * Type: Function
+ * Rank: Important(2)
+ * EnvConditions: N/A
+ * CaseDescription: 1. call DetachBuffer with consumer_ is nullptr
+ *                  2. check ret
  */
 HWTEST_F(ConsumerSurfaceTest, DetachBuffer001, Function | MediumTest | Level2)
 {
@@ -382,12 +380,12 @@ HWTEST_F(ConsumerSurfaceTest, DetachBuffer001, Function | MediumTest | Level2)
 }
 
 /*
-* Function: DetachBuffer
-* Type: Function
-* Rank: Important(2)
-* EnvConditions: N/A
-* CaseDescription: 1. call DetachBuffer with nullptr params
-*                  2. check ret
+ * Function: DetachBuffer
+ * Type: Function
+ * Rank: Important(2)
+ * EnvConditions: N/A
+ * CaseDescription: 1. call DetachBuffer with nullptr params
+ *                  2. check ret
  */
 HWTEST_F(ConsumerSurfaceTest, DetachBuffer002, Function | MediumTest | Level2)
 {
@@ -397,12 +395,12 @@ HWTEST_F(ConsumerSurfaceTest, DetachBuffer002, Function | MediumTest | Level2)
 }
 
 /*
-* Function: QueryIfBufferAvailable
-* Type: Function
-* Rank: Important(2)
-* EnvConditions: N/A
-* CaseDescription: 1. call QueryIfBufferAvailable with consumer_ is nullptr
-*                  2. check ret
+ * Function: QueryIfBufferAvailable
+ * Type: Function
+ * Rank: Important(2)
+ * EnvConditions: N/A
+ * CaseDescription: 1. call QueryIfBufferAvailable with consumer_ is nullptr
+ *                  2. check ret
  */
 HWTEST_F(ConsumerSurfaceTest, QueryIfBufferAvailable001, Function | MediumTest | Level2)
 {
@@ -411,12 +409,12 @@ HWTEST_F(ConsumerSurfaceTest, QueryIfBufferAvailable001, Function | MediumTest |
 }
 
 /*
-* Function: QueryIfBufferAvailable
-* Type: Function
-* Rank: Important(2)
-* EnvConditions: N/A
-* CaseDescription: 1. call QueryIfBufferAvailable with normal
-*                  2. check ret
+ * Function: QueryIfBufferAvailable
+ * Type: Function
+ * Rank: Important(2)
+ * EnvConditions: N/A
+ * CaseDescription: 1. call QueryIfBufferAvailable with normal
+ *                  2. check ret
  */
 HWTEST_F(ConsumerSurfaceTest, QueryIfBufferAvailable002, Function | MediumTest | Level2)
 {
@@ -426,13 +424,13 @@ HWTEST_F(ConsumerSurfaceTest, QueryIfBufferAvailable002, Function | MediumTest |
 }
 
 /*
-* Function: RequestBuffer and FlushBuffer
-* Type: Function
-* Rank: Important(2)
-* EnvConditions: N/A
-* CaseDescription: 1. call RequestBuffer by cs and ps
-*                  2. call FlushBuffer both
-*                  3. check ret
+ * Function: RequestBuffer and FlushBuffer
+ * Type: Function
+ * Rank: Important(2)
+ * EnvConditions: N/A
+ * CaseDescription: 1. call RequestBuffer by cs and ps
+ *                  2. call FlushBuffer both
+ *                  3. check ret
  */
 HWTEST_F(ConsumerSurfaceTest, ReqCanFluAcqRel001, Function | MediumTest | Level2)
 {
@@ -454,13 +452,13 @@ HWTEST_F(ConsumerSurfaceTest, ReqCanFluAcqRel001, Function | MediumTest | Level2
 }
 
 /*
-* Function: AcquireBuffer and ReleaseBuffer
-* Type: Function
-* Rank: Important(2)
-* EnvConditions: N/A
-* CaseDescription: 1. call AcquireBuffer
-*                  2. call ReleaseBuffer
-*                  3. check ret
+ * Function: AcquireBuffer and ReleaseBuffer
+ * Type: Function
+ * Rank: Important(2)
+ * EnvConditions: N/A
+ * CaseDescription: 1. call AcquireBuffer
+ *                  2. call ReleaseBuffer
+ *                  3. check ret
  */
 HWTEST_F(ConsumerSurfaceTest, ReqCanFluAcqRel002, Function | MediumTest | Level2)
 {
@@ -476,13 +474,13 @@ HWTEST_F(ConsumerSurfaceTest, ReqCanFluAcqRel002, Function | MediumTest | Level2
 }
 
 /*
-* Function: AcquireBuffer and ReleaseBuffer
-* Type: Function
-* Rank: Important(2)
-* EnvConditions: N/A
-* CaseDescription: 1. call AcquireBuffer
-*                  2. call ReleaseBuffer 2 times
-*                  3. check ret
+ * Function: AcquireBuffer and ReleaseBuffer
+ * Type: Function
+ * Rank: Important(2)
+ * EnvConditions: N/A
+ * CaseDescription: 1. call AcquireBuffer
+ *                  2. call ReleaseBuffer 2 times
+ *                  3. check ret
  */
 HWTEST_F(ConsumerSurfaceTest, ReqCanFluAcqRel003, Function | MediumTest | Level2)
 {
@@ -501,13 +499,13 @@ HWTEST_F(ConsumerSurfaceTest, ReqCanFluAcqRel003, Function | MediumTest | Level2
 }
 
 /*
-* Function: RequestBuffer and CancelBuffer
-* Type: Function
-* Rank: Important(2)
-* EnvConditions: N/A
-* CaseDescription: 1. call RequestBuffer by cs and ps
-*                  2. call CancelBuffer both
-*                  3. check ret
+ * Function: RequestBuffer and CancelBuffer
+ * Type: Function
+ * Rank: Important(2)
+ * EnvConditions: N/A
+ * CaseDescription: 1. call RequestBuffer by cs and ps
+ *                  2. call CancelBuffer both
+ *                  3. check ret
  */
 HWTEST_F(ConsumerSurfaceTest, ReqCanFluAcqRel004, Function | MediumTest | Level2)
 {
@@ -522,12 +520,12 @@ HWTEST_F(ConsumerSurfaceTest, ReqCanFluAcqRel004, Function | MediumTest | Level2
 }
 
 /*
-* Function: SetUserData
-* Type: Function
-* Rank: Important(2)
-* EnvConditions: N/A
-* CaseDescription: 1. call SetUserData many times
-*                  2. check ret
+ * Function: SetUserData
+ * Type: Function
+ * Rank: Important(2)
+ * EnvConditions: N/A
+ * CaseDescription: 1. call SetUserData many times
+ *                  2. check ret
  */
 HWTEST_F(ConsumerSurfaceTest, UserData001, Function | MediumTest | Level2)
 {
@@ -556,25 +554,21 @@ HWTEST_F(ConsumerSurfaceTest, UserData001, Function | MediumTest | Level2)
 }
 
 /*
-* Function: UserDataChangeListen
-* Type: Function
-* Rank: Important(2)
-* EnvConditions: N/A
-* CaseDescription: 1. RegisterUserDataChangeListen
-*                  2. SetUserData
-*                  3. check ret
+ * Function: UserDataChangeListen
+ * Type: Function
+ * Rank: Important(2)
+ * EnvConditions: N/A
+ * CaseDescription: 1. RegisterUserDataChangeListen
+ *                  2. SetUserData
+ *                  3. check ret
  */
 HWTEST_F(ConsumerSurfaceTest, UserDataChangeListen001, Function | MediumTest | Level2)
 {
     sptr<IConsumerSurface> csTestUserData = IConsumerSurface::Create();
     GSError ret1 = OHOS::GSERROR_INVALID_ARGUMENTS;
     GSError ret2 = OHOS::GSERROR_INVALID_ARGUMENTS;
-    auto func1 = [&ret1](const std::string& key, const std::string& value) {
-        ret1 = OHOS::GSERROR_OK;
-    };
-    auto func2 = [&ret2](const std::string& key, const std::string& value) {
-        ret2 = OHOS::GSERROR_OK;
-    };
+    auto func1 = [&ret1](const std::string& key, const std::string& value) { ret1 = OHOS::GSERROR_OK; };
+    auto func2 = [&ret2](const std::string& key, const std::string& value) { ret2 = OHOS::GSERROR_OK; };
     csTestUserData->RegisterUserDataChangeListener("func1", func1);
     csTestUserData->RegisterUserDataChangeListener("func2", func2);
     csTestUserData->RegisterUserDataChangeListener("func3", nullptr);
@@ -606,13 +600,13 @@ HWTEST_F(ConsumerSurfaceTest, UserDataChangeListen001, Function | MediumTest | L
 }
 
 /*
-* Function: UserDataChangeListen
-* Type: Function
-* Rank: Important(2)
-* EnvConditions: N/A
-* CaseDescription: 1. RegisterUserDataChangeListen
-*                  2. SetUserData
-*                  3. check ret
+ * Function: UserDataChangeListen
+ * Type: Function
+ * Rank: Important(2)
+ * EnvConditions: N/A
+ * CaseDescription: 1. RegisterUserDataChangeListen
+ *                  2. SetUserData
+ *                  3. check ret
  */
 HWTEST_F(ConsumerSurfaceTest, UserDataChangeListen002, Function | MediumTest | Level2)
 {
@@ -628,10 +622,9 @@ HWTEST_F(ConsumerSurfaceTest, UserDataChangeListen002, Function | MediumTest | L
             auto secRet = snprintf_s(str, sizeof(str), sizeof(str) - 1, "%s%d", FuncName.c_str(), i);
             ASSERT_GT(secRet, 0);
             strs[i] = str;
-            ASSERT_EQ(csTestUserData->RegisterUserDataChangeListener(strs[i], [i, &ret]
-            (const std::string& key, const std::string& value) {
-                ret[i] = OHOS::GSERROR_OK;
-            }), OHOS::GSERROR_OK);
+            ASSERT_EQ(csTestUserData->RegisterUserDataChangeListener(strs[i],
+                          [i, &ret](const std::string& key, const std::string& value) { ret[i] = OHOS::GSERROR_OK; }),
+                OHOS::GSERROR_OK);
         }
 
         if (csTestUserData->SetUserData("Regist", FuncName) == OHOS::GSERROR_OK) {
@@ -652,12 +645,12 @@ HWTEST_F(ConsumerSurfaceTest, UserDataChangeListen002, Function | MediumTest | L
 }
 
 /*
-* Function: SetUserData
-* Type: Function
-* Rank: Important(2)
-* EnvConditions: N/A
-* CaseDescription: 1. call SetUserData many times
-*                  2. check ret
+ * Function: SetUserData
+ * Type: Function
+ * Rank: Important(2)
+ * EnvConditions: N/A
+ * CaseDescription: 1. call SetUserData many times
+ *                  2. check ret
  */
 HWTEST_F(ConsumerSurfaceTest, RegisterConsumerListener001, Function | MediumTest | Level2)
 {
@@ -669,7 +662,7 @@ HWTEST_F(ConsumerSurfaceTest, RegisterConsumerListener001, Function | MediumTest
             int32_t flushFence;
 
             cs->AcquireBuffer(buffer, flushFence, timestamp, damage);
-            int32_t *p = (int32_t*)buffer->GetVirAddr();
+            int32_t* p = (int32_t*)buffer->GetVirAddr();
             if (p != nullptr) {
                 for (int32_t i = 0; i < 128; i++) {
                     ASSERT_EQ(p[i], i);
@@ -690,7 +683,7 @@ HWTEST_F(ConsumerSurfaceTest, RegisterConsumerListener001, Function | MediumTest
     ASSERT_EQ(ret, OHOS::GSERROR_OK);
     ASSERT_NE(buffer, nullptr);
 
-    int32_t *p = (int32_t*)buffer->GetVirAddr();
+    int32_t* p = (int32_t*)buffer->GetVirAddr();
     if (p != nullptr) {
         for (int32_t i = 0; i < 128; i++) {
             p[i] = i;
@@ -719,14 +712,14 @@ HWTEST_F(ConsumerSurfaceTest, RegisterConsumerListener001, Function | MediumTest
 }
 
 /*
-* Function: RegisterConsumerListener, RequestBuffer and FlushBuffer
-* Type: Function
-* Rank: Important(2)
-* EnvConditions: N/A
-* CaseDescription: 1. call RegisterConsumerListener
-*                  2. call RequestBuffer
-*                  3. call FlushBuffer
-*                  4. check ret
+ * Function: RegisterConsumerListener, RequestBuffer and FlushBuffer
+ * Type: Function
+ * Rank: Important(2)
+ * EnvConditions: N/A
+ * CaseDescription: 1. call RegisterConsumerListener
+ *                  2. call RequestBuffer
+ *                  3. call FlushBuffer
+ *                  4. check ret
  */
 HWTEST_F(ConsumerSurfaceTest, RegisterConsumerListener002, Function | MediumTest | Level2)
 {
@@ -740,7 +733,7 @@ HWTEST_F(ConsumerSurfaceTest, RegisterConsumerListener002, Function | MediumTest
     ASSERT_EQ(ret, OHOS::GSERROR_OK);
     ASSERT_NE(buffer, nullptr);
 
-    int32_t *p = (int32_t*)buffer->GetVirAddr();
+    int32_t* p = (int32_t*)buffer->GetVirAddr();
     if (p != nullptr) {
         for (int32_t i = 0; i < requestConfig.width * requestConfig.height; i++) {
             p[i] = i;
@@ -765,12 +758,12 @@ HWTEST_F(ConsumerSurfaceTest, RegisterConsumerListener002, Function | MediumTest
 }
 
 /*
-* Function: RegisterConsumerListener
-* Type: Function
-* Rank: Important(2)
-* EnvConditions: N/A
-* CaseDescription: 1. call RegisterConsumerListener with nullptr params
-*                  2. check ret
+ * Function: RegisterConsumerListener
+ * Type: Function
+ * Rank: Important(2)
+ * EnvConditions: N/A
+ * CaseDescription: 1. call RegisterConsumerListener with nullptr params
+ *                  2. check ret
  */
 HWTEST_F(ConsumerSurfaceTest, RegisterConsumerListener003, Function | MediumTest | Level2)
 {
@@ -782,12 +775,12 @@ HWTEST_F(ConsumerSurfaceTest, RegisterConsumerListener003, Function | MediumTest
 }
 
 /*
-* Function: RegisterConsumerListener
-* Type: Function
-* Rank: Important(2)
-* EnvConditions: N/A
-* CaseDescription: 1. call RegisterConsumerListener with nullptr params
-*                  2. check ret
+ * Function: RegisterConsumerListener
+ * Type: Function
+ * Rank: Important(2)
+ * EnvConditions: N/A
+ * CaseDescription: 1. call RegisterConsumerListener with nullptr params
+ *                  2. check ret
  */
 HWTEST_F(ConsumerSurfaceTest, RegisterConsumerListener004, Function | MediumTest | Level2)
 {
@@ -800,12 +793,12 @@ HWTEST_F(ConsumerSurfaceTest, RegisterConsumerListener004, Function | MediumTest
 }
 
 /*
-* Function: RegisterReleaseListener
-* Type: Function
-* Rank: Important(2)
-* EnvConditions: N/A
-* CaseDescription: 1. call RegisterReleaseListener with nullptr param
-*                  2. check ret
+ * Function: RegisterReleaseListener
+ * Type: Function
+ * Rank: Important(2)
+ * EnvConditions: N/A
+ * CaseDescription: 1. call RegisterReleaseListener with nullptr param
+ *                  2. check ret
  */
 HWTEST_F(ConsumerSurfaceTest, RegisterReleaseListener001, Function | MediumTest | Level2)
 {
@@ -815,12 +808,12 @@ HWTEST_F(ConsumerSurfaceTest, RegisterReleaseListener001, Function | MediumTest 
 }
 
 /*
-* Function: RegisterReleaseListener
-* Type: Function
-* Rank: Important(2)
-* EnvConditions: N/A
-* CaseDescription: 1. call RegisterReleaseListener with consumer_ is normal
-*                  2. check ret
+ * Function: RegisterReleaseListener
+ * Type: Function
+ * Rank: Important(2)
+ * EnvConditions: N/A
+ * CaseDescription: 1. call RegisterReleaseListener with consumer_ is normal
+ *                  2. check ret
  */
 HWTEST_F(ConsumerSurfaceTest, RegisterReleaseListener002, Function | MediumTest | Level2)
 {
@@ -833,12 +826,12 @@ HWTEST_F(ConsumerSurfaceTest, RegisterReleaseListener002, Function | MediumTest 
 }
 
 /*
-* Function: RegisterReleaseListener
-* Type: Function
-* Rank: Important(2)
-* EnvConditions: N/A
-* CaseDescription: 1. call RegisterReleaseListener
-*                  2. check ret
+ * Function: RegisterReleaseListener
+ * Type: Function
+ * Rank: Important(2)
+ * EnvConditions: N/A
+ * CaseDescription: 1. call RegisterReleaseListener
+ *                  2. check ret
  */
 HWTEST_F(ConsumerSurfaceTest, RegisterReleaseListener003, Function | MediumTest | Level2)
 {
@@ -848,12 +841,12 @@ HWTEST_F(ConsumerSurfaceTest, RegisterReleaseListener003, Function | MediumTest 
 }
 
 /*
-* Function: UnRegisterReleaseListener
-* Type: Function
-* Rank: Important(2)
-* EnvConditions: N/A
-* CaseDescription: 1. call UnRegisterReleaseListener
-*                  2. check ret
+ * Function: UnRegisterReleaseListener
+ * Type: Function
+ * Rank: Important(2)
+ * EnvConditions: N/A
+ * CaseDescription: 1. call UnRegisterReleaseListener
+ *                  2. check ret
  */
 HWTEST_F(ConsumerSurfaceTest, UnRegisterReleaseListener001, Function | MediumTest | Level2)
 {
@@ -862,12 +855,12 @@ HWTEST_F(ConsumerSurfaceTest, UnRegisterReleaseListener001, Function | MediumTes
 }
 
 /*
-* Function: RegisterDeleteBufferListener
-* Type: Function
-* Rank: Important(2)
-* EnvConditions: N/A
-* CaseDescription: 1. call RegisterDeleteBufferListener with consumer_ is nullptr
-*                  2. check ret
+ * Function: RegisterDeleteBufferListener
+ * Type: Function
+ * Rank: Important(2)
+ * EnvConditions: N/A
+ * CaseDescription: 1. call RegisterDeleteBufferListener with consumer_ is nullptr
+ *                  2. check ret
  */
 HWTEST_F(ConsumerSurfaceTest, RegisterDeleteBufferListener001, Function | MediumTest | Level2)
 {
@@ -877,12 +870,12 @@ HWTEST_F(ConsumerSurfaceTest, RegisterDeleteBufferListener001, Function | Medium
 }
 
 /*
-* Function: RegisterDeleteBufferListener
-* Type: Function
-* Rank: Important(2)
-* EnvConditions: N/A
-* CaseDescription: 1. call RegisterDeleteBufferListener with consumer_ is normal
-*                  2. check ret
+ * Function: RegisterDeleteBufferListener
+ * Type: Function
+ * Rank: Important(2)
+ * EnvConditions: N/A
+ * CaseDescription: 1. call RegisterDeleteBufferListener with consumer_ is normal
+ *                  2. check ret
  */
 HWTEST_F(ConsumerSurfaceTest, RegisterDeleteBufferListener002, Function | MediumTest | Level2)
 {
@@ -897,12 +890,12 @@ HWTEST_F(ConsumerSurfaceTest, RegisterDeleteBufferListener002, Function | Medium
 }
 
 /*
-* Function: UnregisterConsumerListener
-* Type: Function
-* Rank: Important(2)
-* EnvConditions: N/A
-* CaseDescription: 1. call UnregisterConsumerListener with consumer_ is nullptr
-*                  2. check ret
+ * Function: UnregisterConsumerListener
+ * Type: Function
+ * Rank: Important(2)
+ * EnvConditions: N/A
+ * CaseDescription: 1. call UnregisterConsumerListener with consumer_ is nullptr
+ *                  2. check ret
  */
 HWTEST_F(ConsumerSurfaceTest, UnregisterConsumerListener001, Function | MediumTest | Level2)
 {
@@ -911,12 +904,12 @@ HWTEST_F(ConsumerSurfaceTest, UnregisterConsumerListener001, Function | MediumTe
 }
 
 /*
-* Function: UnregisterConsumerListener
-* Type: Function
-* Rank: Important(2)
-* EnvConditions: N/A
-* CaseDescription: 1. call UnregisterConsumerListener with consumer_ is normal
-*                  2. check ret
+ * Function: UnregisterConsumerListener
+ * Type: Function
+ * Rank: Important(2)
+ * EnvConditions: N/A
+ * CaseDescription: 1. call UnregisterConsumerListener with consumer_ is normal
+ *                  2. check ret
  */
 HWTEST_F(ConsumerSurfaceTest, UnregisterConsumerListener002, Function | MediumTest | Level2)
 {
@@ -928,12 +921,12 @@ HWTEST_F(ConsumerSurfaceTest, UnregisterConsumerListener002, Function | MediumTe
 }
 
 /*
-* Function: RegisterUserDataChangeListener
-* Type: Function
-* Rank: Important(2)
-* EnvConditions: N/A
-* CaseDescription: 1. call RegisterUserDataChangeListener with nullptr param
-*                  2. check ret
+ * Function: RegisterUserDataChangeListener
+ * Type: Function
+ * Rank: Important(2)
+ * EnvConditions: N/A
+ * CaseDescription: 1. call RegisterUserDataChangeListener with nullptr param
+ *                  2. check ret
  */
 HWTEST_F(ConsumerSurfaceTest, RegisterUserDataChangeListener001, Function | MediumTest | Level2)
 {
@@ -942,12 +935,12 @@ HWTEST_F(ConsumerSurfaceTest, RegisterUserDataChangeListener001, Function | Medi
 }
 
 /*
-* Function: GoBackground
-* Type: Function
-* Rank: Important(2)
-* EnvConditions: N/A
-* CaseDescription: 1. call GoBackground with consumer_ is nullptr
-*                  2. check ret
+ * Function: GoBackground
+ * Type: Function
+ * Rank: Important(2)
+ * EnvConditions: N/A
+ * CaseDescription: 1. call GoBackground with consumer_ is nullptr
+ *                  2. check ret
  */
 HWTEST_F(ConsumerSurfaceTest, GoBackground001, Function | MediumTest | Level2)
 {
@@ -956,12 +949,12 @@ HWTEST_F(ConsumerSurfaceTest, GoBackground001, Function | MediumTest | Level2)
 }
 
 /*
-* Function: GoBackground
-* Type: Function
-* Rank: Important(2)
-* EnvConditions: N/A
-* CaseDescription: 1. call GoBackground with consumer_ is normal
-*                  2. check ret
+ * Function: GoBackground
+ * Type: Function
+ * Rank: Important(2)
+ * EnvConditions: N/A
+ * CaseDescription: 1. call GoBackground with consumer_ is normal
+ *                  2. check ret
  */
 HWTEST_F(ConsumerSurfaceTest, GoBackground002, Function | MediumTest | Level2)
 {
@@ -977,12 +970,12 @@ HWTEST_F(ConsumerSurfaceTest, GoBackground002, Function | MediumTest | Level2)
 }
 
 /*
-* Function: GetUniqueId
-* Type: Function
-* Rank: Important(2)
-* EnvConditions: N/A
-* CaseDescription: 1. call GetUniqueId with producer_ is nullptr
-*                  2. check ret
+ * Function: GetUniqueId
+ * Type: Function
+ * Rank: Important(2)
+ * EnvConditions: N/A
+ * CaseDescription: 1. call GetUniqueId with producer_ is nullptr
+ *                  2. check ret
  */
 HWTEST_F(ConsumerSurfaceTest, GetUniqueId001, Function | MediumTest | Level2)
 {
@@ -991,12 +984,12 @@ HWTEST_F(ConsumerSurfaceTest, GetUniqueId001, Function | MediumTest | Level2)
 }
 
 /*
-* Function: Dump
-* Type: Function
-* Rank: Important(2)
-* EnvConditions: N/A
-* CaseDescription: 1. call Dump
-*                  2. check ret
+ * Function: Dump
+ * Type: Function
+ * Rank: Important(2)
+ * EnvConditions: N/A
+ * CaseDescription: 1. call Dump
+ *                  2. check ret
  */
 HWTEST_F(ConsumerSurfaceTest, Dump001, Function | MediumTest | Level2)
 {
@@ -1009,11 +1002,11 @@ HWTEST_F(ConsumerSurfaceTest, Dump001, Function | MediumTest | Level2)
 }
 
 /*
-* Function: SetTransform and GetTransform
-* Type: Function
-* Rank: Important(2)
-* EnvConditions: N/A
-* CaseDescription: 1. call GetTransform by default
+ * Function: SetTransform and GetTransform
+ * Type: Function
+ * Rank: Important(2)
+ * EnvConditions: N/A
+ * CaseDescription: 1. call GetTransform by default
  */
 HWTEST_F(ConsumerSurfaceTest, transform001, Function | MediumTest | Level2)
 {
@@ -1021,12 +1014,12 @@ HWTEST_F(ConsumerSurfaceTest, transform001, Function | MediumTest | Level2)
 }
 
 /*
-* Function: SetTransform and GetTransform
-* Type: Function
-* Rank: Important(1)
-* EnvConditions: N/A
-* CaseDescription: 1. call SetTransform with different paramaters and call GetTransform
-*                  2. check ret
+ * Function: SetTransform and GetTransform
+ * Type: Function
+ * Rank: Important(1)
+ * EnvConditions: N/A
+ * CaseDescription: 1. call SetTransform with different paramaters and call GetTransform
+ *                  2. check ret
  */
 HWTEST_F(ConsumerSurfaceTest, transform002, Function | MediumTest | Level1)
 {
@@ -1037,12 +1030,12 @@ HWTEST_F(ConsumerSurfaceTest, transform002, Function | MediumTest | Level1)
 }
 
 /*
-* Function: SetTransform and GetTransform
-* Type: Function
-* Rank: Important(1)
-* EnvConditions: N/A
-* CaseDescription: 1. call SetTransform with different paramaters and call GetTransform
-*                  2. check ret
+ * Function: SetTransform and GetTransform
+ * Type: Function
+ * Rank: Important(1)
+ * EnvConditions: N/A
+ * CaseDescription: 1. call SetTransform with different paramaters and call GetTransform
+ *                  2. check ret
  */
 HWTEST_F(ConsumerSurfaceTest, transform003, Function | MediumTest | Level1)
 {
@@ -1053,12 +1046,12 @@ HWTEST_F(ConsumerSurfaceTest, transform003, Function | MediumTest | Level1)
 }
 
 /*
-* Function: SetTransform and GetTransform
-* Type: Function
-* Rank: Important(1)
-* EnvConditions: N/A
-* CaseDescription: 1. call SetTransform with different paramaters and call GetTransform
-*                  2. check ret
+ * Function: SetTransform and GetTransform
+ * Type: Function
+ * Rank: Important(1)
+ * EnvConditions: N/A
+ * CaseDescription: 1. call SetTransform with different paramaters and call GetTransform
+ *                  2. check ret
  */
 HWTEST_F(ConsumerSurfaceTest, transform004, Function | MediumTest | Level1)
 {
@@ -1069,12 +1062,12 @@ HWTEST_F(ConsumerSurfaceTest, transform004, Function | MediumTest | Level1)
 }
 
 /*
-* Function: SetTransform and GetTransform
-* Type: Function
-* Rank: Important(1)
-* EnvConditions: N/A
-* CaseDescription: 1. call SetTransform with different paramaters and call GetTransform
-*                  2. check ret
+ * Function: SetTransform and GetTransform
+ * Type: Function
+ * Rank: Important(1)
+ * EnvConditions: N/A
+ * CaseDescription: 1. call SetTransform with different paramaters and call GetTransform
+ *                  2. check ret
  */
 HWTEST_F(ConsumerSurfaceTest, transform005, Function | MediumTest | Level1)
 {
@@ -1085,12 +1078,12 @@ HWTEST_F(ConsumerSurfaceTest, transform005, Function | MediumTest | Level1)
 }
 
 /*
-* Function: SetTransform and GetTransform
-* Type: Function
-* Rank: Important(1)
-* EnvConditions: N/A
-* CaseDescription: 1. call SetTransform GetTransform with nullptr
-*                  2. check ret
+ * Function: SetTransform and GetTransform
+ * Type: Function
+ * Rank: Important(1)
+ * EnvConditions: N/A
+ * CaseDescription: 1. call SetTransform GetTransform with nullptr
+ *                  2. check ret
  */
 HWTEST_F(ConsumerSurfaceTest, transform006, Function | MediumTest | Level1)
 {
@@ -1101,11 +1094,11 @@ HWTEST_F(ConsumerSurfaceTest, transform006, Function | MediumTest | Level1)
 }
 
 /*
-* Function: SetScalingMode and GetScalingMode
-* Type: Function
-* Rank: Important(2)
-* EnvConditions: N/A
-* CaseDescription: 1. call SetScalingMode with abnormal parameters and check ret
+ * Function: SetScalingMode and GetScalingMode
+ * Type: Function
+ * Rank: Important(2)
+ * EnvConditions: N/A
+ * CaseDescription: 1. call SetScalingMode with abnormal parameters and check ret
  */
 HWTEST_F(ConsumerSurfaceTest, scalingMode001, Function | MediumTest | Level2)
 {
@@ -1117,12 +1110,12 @@ HWTEST_F(ConsumerSurfaceTest, scalingMode001, Function | MediumTest | Level2)
 }
 
 /*
-* Function: SetScalingMode and GetScalingMode
-* Type: Function
-* Rank: Important(1)
-* EnvConditions: N/A
-* CaseDescription: 1. call SetScalingMode with normal parameters and check ret
-*                  2. call GetScalingMode and check ret
+ * Function: SetScalingMode and GetScalingMode
+ * Type: Function
+ * Rank: Important(1)
+ * EnvConditions: N/A
+ * CaseDescription: 1. call SetScalingMode with normal parameters and check ret
+ *                  2. call GetScalingMode and check ret
  */
 HWTEST_F(ConsumerSurfaceTest, scalingMode002, Function | MediumTest | Level1)
 {
@@ -1147,11 +1140,11 @@ HWTEST_F(ConsumerSurfaceTest, scalingMode002, Function | MediumTest | Level1)
 }
 
 /*
-* Function: SetScalingMode003
-* Type: Function
-* Rank: Important(2)
-* EnvConditions: N/A
-* CaseDescription: 1. call SetScalingMode with abnormal parameters and check ret
+ * Function: SetScalingMode003
+ * Type: Function
+ * Rank: Important(2)
+ * EnvConditions: N/A
+ * CaseDescription: 1. call SetScalingMode with abnormal parameters and check ret
  */
 HWTEST_F(ConsumerSurfaceTest, scalingMode003, Function | MediumTest | Level2)
 {
@@ -1161,12 +1154,12 @@ HWTEST_F(ConsumerSurfaceTest, scalingMode003, Function | MediumTest | Level2)
 }
 
 /*
-* Function: SetScalingMode and GetScalingMode
-* Type: Function
-* Rank: Important(1)
-* EnvConditions: N/A
-* CaseDescription: 1. call SetScalingMode with nullptr and check ret
-*                  2. call GetScalingMode with nullptr and check ret
+ * Function: SetScalingMode and GetScalingMode
+ * Type: Function
+ * Rank: Important(1)
+ * EnvConditions: N/A
+ * CaseDescription: 1. call SetScalingMode with nullptr and check ret
+ *                  2. call GetScalingMode with nullptr and check ret
  */
 HWTEST_F(ConsumerSurfaceTest, scalingMode004, Function | MediumTest | Level1)
 {
@@ -1180,11 +1173,11 @@ HWTEST_F(ConsumerSurfaceTest, scalingMode004, Function | MediumTest | Level1)
 }
 
 /*
-* Function: QueryMetaDataType
-* Type: Function
-* Rank: Important(1)
-* EnvConditions: N/A
-* CaseDescription: 1. call QueryMetaDataType and check ret
+ * Function: QueryMetaDataType
+ * Type: Function
+ * Rank: Important(1)
+ * EnvConditions: N/A
+ * CaseDescription: 1. call QueryMetaDataType and check ret
  */
 HWTEST_F(ConsumerSurfaceTest, QueryMetaDataType001, Function | MediumTest | Level1)
 {
@@ -1195,12 +1188,12 @@ HWTEST_F(ConsumerSurfaceTest, QueryMetaDataType001, Function | MediumTest | Leve
 }
 
 /*
-* Function: QueryMetaDataType
-* Type: Function
-* Rank: Important(1)
-* EnvConditions: N/A
-* CaseDescription: 1. call SetMetaData with normal parameters and check ret
-*                  2. call QueryMetaDataType and check ret
+ * Function: QueryMetaDataType
+ * Type: Function
+ * Rank: Important(1)
+ * EnvConditions: N/A
+ * CaseDescription: 1. call SetMetaData with normal parameters and check ret
+ *                  2. call QueryMetaDataType and check ret
  */
 HWTEST_F(ConsumerSurfaceTest, QueryMetaDataType002, Function | MediumTest | Level1)
 {
@@ -1220,12 +1213,12 @@ HWTEST_F(ConsumerSurfaceTest, QueryMetaDataType002, Function | MediumTest | Leve
 }
 
 /*
-* Function: QueryMetaDataType
-* Type: Function
-* Rank: Important(1)
-* EnvConditions: N/A
-* CaseDescription: 1. call SetMetaDataSet with normal parameters and check ret
-*                  2. call QueryMetaDataType and check ret
+ * Function: QueryMetaDataType
+ * Type: Function
+ * Rank: Important(1)
+ * EnvConditions: N/A
+ * CaseDescription: 1. call SetMetaDataSet with normal parameters and check ret
+ *                  2. call QueryMetaDataType and check ret
  */
 HWTEST_F(ConsumerSurfaceTest, QueryMetaDataType003, Function | MediumTest | Level1)
 {
@@ -1243,11 +1236,11 @@ HWTEST_F(ConsumerSurfaceTest, QueryMetaDataType003, Function | MediumTest | Leve
 }
 
 /*
-* Function: QueryMetaDataType
-* Type: Function
-* Rank: Important(1)
-* EnvConditions: N/A
-* CaseDescription: 1. call QueryMetaDataType with nullptr and check ret
+ * Function: QueryMetaDataType
+ * Type: Function
+ * Rank: Important(1)
+ * EnvConditions: N/A
+ * CaseDescription: 1. call QueryMetaDataType with nullptr and check ret
  */
 HWTEST_F(ConsumerSurfaceTest, QueryMetaDataType004, Function | MediumTest | Level1)
 {
@@ -1257,11 +1250,11 @@ HWTEST_F(ConsumerSurfaceTest, QueryMetaDataType004, Function | MediumTest | Leve
 }
 
 /*
-* Function: SetMetaData and GetMetaData
-* Type: Function
-* Rank: Important(2)
-* EnvConditions: N/A
-* CaseDescription: 1. call SetMetaData with abnormal parameters and check ret
+ * Function: SetMetaData and GetMetaData
+ * Type: Function
+ * Rank: Important(2)
+ * EnvConditions: N/A
+ * CaseDescription: 1. call SetMetaData with abnormal parameters and check ret
  */
 HWTEST_F(ConsumerSurfaceTest, metaData001, Function | MediumTest | Level2)
 {
@@ -1271,18 +1264,18 @@ HWTEST_F(ConsumerSurfaceTest, metaData001, Function | MediumTest | Level2)
 }
 
 /*
-* Function: SetMetaData and GetMetaData
-* Type: Function
-* Rank: Important(1)
-* EnvConditions: N/A
-* CaseDescription: 1. call SetMetaData with normal parameters and check ret
+ * Function: SetMetaData and GetMetaData
+ * Type: Function
+ * Rank: Important(1)
+ * EnvConditions: N/A
+ * CaseDescription: 1. call SetMetaData with normal parameters and check ret
  */
 HWTEST_F(ConsumerSurfaceTest, metaData002, Function | MediumTest | Level1)
 {
     std::vector<GraphicHDRMetaData> metaData;
     GraphicHDRMetaData data = {
         .key = GraphicHDRMetadataKey::GRAPHIC_MATAKEY_RED_PRIMARY_X,
-        .value = 100,  // for test
+        .value = 100, // for test
     };
     metaData.push_back(data);
     GSError ret = cs->SetMetaData(firstSeqnum, metaData);
@@ -1290,19 +1283,19 @@ HWTEST_F(ConsumerSurfaceTest, metaData002, Function | MediumTest | Level1)
 }
 
 /*
-* Function: SetMetaData and GetMetaData
-* Type: Function
-* Rank: Important(1)
-* EnvConditions: N/A
-* CaseDescription: 1. call SetMetaData with normal parameters and check ret
-*                  2. call GetMetaData and check ret
+ * Function: SetMetaData and GetMetaData
+ * Type: Function
+ * Rank: Important(1)
+ * EnvConditions: N/A
+ * CaseDescription: 1. call SetMetaData with normal parameters and check ret
+ *                  2. call GetMetaData and check ret
  */
 HWTEST_F(ConsumerSurfaceTest, metaData003, Function | MediumTest | Level1)
 {
     std::vector<GraphicHDRMetaData> metaData;
     GraphicHDRMetaData data = {
         .key = GraphicHDRMetadataKey::GRAPHIC_MATAKEY_RED_PRIMARY_X,
-        .value = 100,  // for test
+        .value = 100, // for test
     };
     metaData.push_back(data);
 
@@ -1330,11 +1323,11 @@ HWTEST_F(ConsumerSurfaceTest, metaData003, Function | MediumTest | Level1)
 }
 
 /*
-* Function: SetMetaData and GetMetaData
-* Type: Function
-* Rank: Important(2)
-* EnvConditions: N/A
-* CaseDescription: 1. call SetMetaData and GetMetaData with nullptr and check ret
+ * Function: SetMetaData and GetMetaData
+ * Type: Function
+ * Rank: Important(2)
+ * EnvConditions: N/A
+ * CaseDescription: 1. call SetMetaData and GetMetaData with nullptr and check ret
  */
 HWTEST_F(ConsumerSurfaceTest, metaData004, Function | MediumTest | Level2)
 {
@@ -1346,11 +1339,11 @@ HWTEST_F(ConsumerSurfaceTest, metaData004, Function | MediumTest | Level2)
 }
 
 /*
-* Function: SetMetaDataSet and GetMetaDataSet
-* Type: Function
-* Rank: Important(2)
-* EnvConditions: N/A
-* CaseDescription: 1. call SetMetaDataSet with abnormal parameters and check ret
+ * Function: SetMetaDataSet and GetMetaDataSet
+ * Type: Function
+ * Rank: Important(2)
+ * EnvConditions: N/A
+ * CaseDescription: 1. call SetMetaDataSet with abnormal parameters and check ret
  */
 HWTEST_F(ConsumerSurfaceTest, metaDataSet001, Function | MediumTest | Level2)
 {
@@ -1361,35 +1354,35 @@ HWTEST_F(ConsumerSurfaceTest, metaDataSet001, Function | MediumTest | Level2)
 }
 
 /*
-* Function: SetMetaDataSet and GetMetaDataSet
-* Type: Function
-* Rank: Important(1)
-* EnvConditions: N/A
-* CaseDescription: 1. call SetMetaDataSet with normal parameters and check ret
+ * Function: SetMetaDataSet and GetMetaDataSet
+ * Type: Function
+ * Rank: Important(1)
+ * EnvConditions: N/A
+ * CaseDescription: 1. call SetMetaDataSet with normal parameters and check ret
  */
 HWTEST_F(ConsumerSurfaceTest, metaDataSet002, Function | MediumTest | Level1)
 {
     GraphicHDRMetadataKey key = GraphicHDRMetadataKey::GRAPHIC_MATAKEY_HDR10_PLUS;
     std::vector<uint8_t> metaData;
-    uint8_t data = 10;  // for test
+    uint8_t data = 10; // for test
     metaData.push_back(data);
     GSError ret = cs->SetMetaDataSet(firstSeqnum, key, metaData);
     ASSERT_EQ(ret, OHOS::GSERROR_OK);
 }
 
 /*
-* Function: SetMetaDataSet and GetMetaDataSet
-* Type: Function
-* Rank: Important(1)
-* EnvConditions: N/A
-* CaseDescription: 1. call SetMetaDataSet with normal parameters and check ret
-*                  2. call GetMetaDataSet and check ret
+ * Function: SetMetaDataSet and GetMetaDataSet
+ * Type: Function
+ * Rank: Important(1)
+ * EnvConditions: N/A
+ * CaseDescription: 1. call SetMetaDataSet with normal parameters and check ret
+ *                  2. call GetMetaDataSet and check ret
  */
 HWTEST_F(ConsumerSurfaceTest, metaDataSet003, Function | MediumTest | Level1)
 {
     GraphicHDRMetadataKey key = GraphicHDRMetadataKey::GRAPHIC_MATAKEY_HDR10_PLUS;
     std::vector<uint8_t> metaData;
-    uint8_t data = 10;  // for test
+    uint8_t data = 10; // for test
     metaData.push_back(data);
 
     sptr<SurfaceBuffer> buffer;
@@ -1417,11 +1410,11 @@ HWTEST_F(ConsumerSurfaceTest, metaDataSet003, Function | MediumTest | Level1)
 }
 
 /*
-* Function: SetMetaDataSet and GetMetaDataSet
-* Type: Function
-* Rank: Important(2)
-* EnvConditions: N/A
-* CaseDescription: 1. call SetMetaDataSet and GetMetaDataSet with nullptr and check ret
+ * Function: SetMetaDataSet and GetMetaDataSet
+ * Type: Function
+ * Rank: Important(2)
+ * EnvConditions: N/A
+ * CaseDescription: 1. call SetMetaDataSet and GetMetaDataSet with nullptr and check ret
  */
 HWTEST_F(ConsumerSurfaceTest, metaDataSet004, Function | MediumTest | Level2)
 {
@@ -1434,29 +1427,29 @@ HWTEST_F(ConsumerSurfaceTest, metaDataSet004, Function | MediumTest | Level2)
 }
 
 /*
-* Function: SetTunnelHandle and GetTunnelHandle
-* Type: Function
-* Rank: Important(2)
-* EnvConditions: N/A
-* CaseDescription: 1. call SetTunnelHandle with abnormal parameters and check ret
+ * Function: SetTunnelHandle and GetTunnelHandle
+ * Type: Function
+ * Rank: Important(2)
+ * EnvConditions: N/A
+ * CaseDescription: 1. call SetTunnelHandle with abnormal parameters and check ret
  */
 HWTEST_F(ConsumerSurfaceTest, TunnelHandle001, Function | MediumTest | Level2)
 {
-    GraphicExtDataHandle *handle = nullptr;
+    GraphicExtDataHandle* handle = nullptr;
     GSError ret = cs->SetTunnelHandle(handle);
     ASSERT_EQ(ret, OHOS::GSERROR_INVALID_ARGUMENTS);
 }
 
 /*
-* Function: SetTunnelHandle and GetTunnelHandle
-* Type: Function
-* Rank: Important(2)
-* EnvConditions: N/A
-* CaseDescription: 1. call SetTunnelHandle with abnormal parameters and check ret
+ * Function: SetTunnelHandle and GetTunnelHandle
+ * Type: Function
+ * Rank: Important(2)
+ * EnvConditions: N/A
+ * CaseDescription: 1. call SetTunnelHandle with abnormal parameters and check ret
  */
 HWTEST_F(ConsumerSurfaceTest, TunnelHandle002, Function | MediumTest | Level2)
 {
-    GraphicExtDataHandle *handle = nullptr;
+    GraphicExtDataHandle* handle = nullptr;
     handle = new GraphicExtDataHandle();
     handle->fd = -1;
     handle->reserveInts = 0;
@@ -1465,18 +1458,18 @@ HWTEST_F(ConsumerSurfaceTest, TunnelHandle002, Function | MediumTest | Level2)
 }
 
 /*
-* Function: SetTunnelHandle and GetTunnelHandle
-* Type: Function
-* Rank: Important(1)
-* EnvConditions: N/A
-* CaseDescription: 1. call SetTunnelHandle with normal parameters and check ret
-*                  2. call GetTunnelHandle and check ret
-* @tc.require: issueI5GMZN issueI5IWHW
+ * Function: SetTunnelHandle and GetTunnelHandle
+ * Type: Function
+ * Rank: Important(1)
+ * EnvConditions: N/A
+ * CaseDescription: 1. call SetTunnelHandle with normal parameters and check ret
+ *                  2. call GetTunnelHandle and check ret
+ * @tc.require: issueI5GMZN issueI5IWHW
  */
 HWTEST_F(ConsumerSurfaceTest, TunnelHandle003, Function | MediumTest | Level1)
 {
-    GraphicExtDataHandle *handle = static_cast<GraphicExtDataHandle *>(
-        malloc(sizeof(GraphicExtDataHandle) + sizeof(int32_t)));
+    GraphicExtDataHandle* handle =
+        static_cast<GraphicExtDataHandle*>(malloc(sizeof(GraphicExtDataHandle) + sizeof(int32_t)));
     handle->fd = -1;
     handle->reserveInts = 1;
     handle->reserve[0] = 0;
@@ -1496,15 +1489,15 @@ HWTEST_F(ConsumerSurfaceTest, TunnelHandle003, Function | MediumTest | Level1)
 }
 
 /*
-* Function: SetTunnelHandle and GetTunnelHandle
-* Type: Function
-* Rank: Important(2)
-* EnvConditions: N/A
-* CaseDescription: 1. call SetTunnelHandle and GetTunnelHandle with nullptr and check ret
+ * Function: SetTunnelHandle and GetTunnelHandle
+ * Type: Function
+ * Rank: Important(2)
+ * EnvConditions: N/A
+ * CaseDescription: 1. call SetTunnelHandle and GetTunnelHandle with nullptr and check ret
  */
 HWTEST_F(ConsumerSurfaceTest, TunnelHandle004, Function | MediumTest | Level2)
 {
-    GraphicExtDataHandle *handle = nullptr;
+    GraphicExtDataHandle* handle = nullptr;
     GSError ret = surface_->SetTunnelHandle(handle);
     ASSERT_EQ(ret, OHOS::GSERROR_INVALID_ARGUMENTS);
     sptr<SurfaceTunnelHandle> tunnelHandle = surface_->GetTunnelHandle();
@@ -1512,75 +1505,75 @@ HWTEST_F(ConsumerSurfaceTest, TunnelHandle004, Function | MediumTest | Level2)
 }
 
 /*
-* Function: SetPresentTimestamp and GetPresentTimestamp
-* Type: Function
-* Rank: Important(2)
-* EnvConditions: N/A
-* CaseDescription: 1. call SetPresentTimestamp with abnormal parameters and check ret
-* @tc.require: issueI5I57K
+ * Function: SetPresentTimestamp and GetPresentTimestamp
+ * Type: Function
+ * Rank: Important(2)
+ * EnvConditions: N/A
+ * CaseDescription: 1. call SetPresentTimestamp with abnormal parameters and check ret
+ * @tc.require: issueI5I57K
  */
 HWTEST_F(ConsumerSurfaceTest, presentTimestamp002, Function | MediumTest | Level2)
 {
-    GraphicPresentTimestamp timestamp = {GRAPHIC_DISPLAY_PTS_UNSUPPORTED, 0};
+    GraphicPresentTimestamp timestamp = { GRAPHIC_DISPLAY_PTS_UNSUPPORTED, 0 };
     GSError ret = cs->SetPresentTimestamp(-1, timestamp);
     ASSERT_EQ(ret, OHOS::GSERROR_INVALID_ARGUMENTS);
 }
 
 /*
-* Function: SetPresentTimestamp and GetPresentTimestamp
-* Type: Function
-* Rank: Important(2)
-* EnvConditions: N/A
-* CaseDescription: 1. call SetPresentTimestamp with abnormal parameters and check ret
-* @tc.require: issueI5I57K
+ * Function: SetPresentTimestamp and GetPresentTimestamp
+ * Type: Function
+ * Rank: Important(2)
+ * EnvConditions: N/A
+ * CaseDescription: 1. call SetPresentTimestamp with abnormal parameters and check ret
+ * @tc.require: issueI5I57K
  */
 HWTEST_F(ConsumerSurfaceTest, presentTimestamp003, Function | MediumTest | Level2)
 {
-    GraphicPresentTimestamp timestamp = {GRAPHIC_DISPLAY_PTS_DELAY, 0};
+    GraphicPresentTimestamp timestamp = { GRAPHIC_DISPLAY_PTS_DELAY, 0 };
     GSError ret = cs->SetPresentTimestamp(-1, timestamp);
     ASSERT_EQ(ret, OHOS::GSERROR_NO_ENTRY);
 }
 
 /*
-* Function: SetPresentTimestamp and GetPresentTimestamp
-* Type: Function
-* Rank: Important(1)
-* EnvConditions: N/A
-* CaseDescription: 1. call SetPresentTimestamp with normal parameters and check ret
-* @tc.require: issueI5I57K
+ * Function: SetPresentTimestamp and GetPresentTimestamp
+ * Type: Function
+ * Rank: Important(1)
+ * EnvConditions: N/A
+ * CaseDescription: 1. call SetPresentTimestamp with normal parameters and check ret
+ * @tc.require: issueI5I57K
  */
 HWTEST_F(ConsumerSurfaceTest, presentTimestamp004, Function | MediumTest | Level1)
 {
-    GraphicPresentTimestamp timestamp = {GRAPHIC_DISPLAY_PTS_DELAY, 0};
+    GraphicPresentTimestamp timestamp = { GRAPHIC_DISPLAY_PTS_DELAY, 0 };
     GSError ret = cs->SetPresentTimestamp(firstSeqnum, timestamp);
     ASSERT_EQ(ret, OHOS::GSERROR_OK);
 }
 
 /*
-* Function: SetPresentTimestamp and GetPresentTimestamp
-* Type: Function
-* Rank: Important(1)
-* EnvConditions: N/A
-* CaseDescription: 1. call SetPresentTimestamp with normal parameters and check ret
-* @tc.require: issueI5I57K
+ * Function: SetPresentTimestamp and GetPresentTimestamp
+ * Type: Function
+ * Rank: Important(1)
+ * EnvConditions: N/A
+ * CaseDescription: 1. call SetPresentTimestamp with normal parameters and check ret
+ * @tc.require: issueI5I57K
  */
 HWTEST_F(ConsumerSurfaceTest, presentTimestamp005, Function | MediumTest | Level1)
 {
-    GraphicPresentTimestamp timestamp = {GRAPHIC_DISPLAY_PTS_TIMESTAMP, 0};
+    GraphicPresentTimestamp timestamp = { GRAPHIC_DISPLAY_PTS_TIMESTAMP, 0 };
     GSError ret = cs->SetPresentTimestamp(firstSeqnum, timestamp);
     ASSERT_EQ(ret, OHOS::GSERROR_OK);
 }
 
 /*
-* Function: SetPresentTimestamp and GetPresentTimestamp
-* Type: Function
-* Rank: Important(1)
-* EnvConditions: N/A
-* CaseDescription: 1. call SetPresentTimestamp with nullptr and check ret
+ * Function: SetPresentTimestamp and GetPresentTimestamp
+ * Type: Function
+ * Rank: Important(1)
+ * EnvConditions: N/A
+ * CaseDescription: 1. call SetPresentTimestamp with nullptr and check ret
  */
 HWTEST_F(ConsumerSurfaceTest, presentTimestamp006, Function | MediumTest | Level1)
 {
-    GraphicPresentTimestamp timestamp = {GRAPHIC_DISPLAY_PTS_TIMESTAMP, 0};
+    GraphicPresentTimestamp timestamp = { GRAPHIC_DISPLAY_PTS_TIMESTAMP, 0 };
     GSError ret = surface_->SetPresentTimestamp(firstSeqnum, timestamp);
     ASSERT_EQ(ret, OHOS::GSERROR_INVALID_ARGUMENTS);
     int64_t time = 0;
@@ -1589,13 +1582,13 @@ HWTEST_F(ConsumerSurfaceTest, presentTimestamp006, Function | MediumTest | Level
 }
 
 /*
-* Function: AcquireBuffer and ReleaseBuffer
-* Type: Function
-* Rank: Important(2)
-* EnvConditions: N/A
-* CaseDescription: 1. call RequestBuffer and FlushBuffer
-*                  2. call AcquireBuffer and ReleaseBuffer
-*                  3. check ret
+ * Function: AcquireBuffer and ReleaseBuffer
+ * Type: Function
+ * Rank: Important(2)
+ * EnvConditions: N/A
+ * CaseDescription: 1. call RequestBuffer and FlushBuffer
+ *                  2. call AcquireBuffer and ReleaseBuffer
+ *                  3. check ret
  */
 HWTEST_F(ConsumerSurfaceTest, ReqCanFluAcqRel005, Function | MediumTest | Level2)
 {
@@ -1627,12 +1620,12 @@ HWTEST_F(ConsumerSurfaceTest, ReqCanFluAcqRel005, Function | MediumTest | Level2
 }
 
 /*
-* Function: AttachBuffer001
-* Type: Function
-* Rank: Important(2)
-* EnvConditions: N/A
-* CaseDescription: 1. call AttachBuffer
-*                  2. check ret
+ * Function: AttachBuffer001
+ * Type: Function
+ * Rank: Important(2)
+ * EnvConditions: N/A
+ * CaseDescription: 1. call AttachBuffer
+ *                  2. check ret
  */
 HWTEST_F(ConsumerSurfaceTest, AttachBuffer001, Function | MediumTest | Level2)
 {
@@ -1643,12 +1636,12 @@ HWTEST_F(ConsumerSurfaceTest, AttachBuffer001, Function | MediumTest | Level2)
 }
 
 /*
-* Function: AttachBuffer002
-* Type: Function
-* Rank: Important(2)
-* EnvConditions: N/A
-* CaseDescription: 1. call AttachBuffer
-*                  2. check ret
+ * Function: AttachBuffer002
+ * Type: Function
+ * Rank: Important(2)
+ * EnvConditions: N/A
+ * CaseDescription: 1. call AttachBuffer
+ *                  2. check ret
  */
 HWTEST_F(ConsumerSurfaceTest, AttachBuffer002, Function | MediumTest | Level2)
 {
@@ -1660,12 +1653,12 @@ HWTEST_F(ConsumerSurfaceTest, AttachBuffer002, Function | MediumTest | Level2)
 }
 
 /*
-* Function: AttachBuffer003
-* Type: Function
-* Rank: Important(2)
-* EnvConditions: N/A
-* CaseDescription: 1. call AttachBuffer
-*                  2. check ret
+ * Function: AttachBuffer003
+ * Type: Function
+ * Rank: Important(2)
+ * EnvConditions: N/A
+ * CaseDescription: 1. call AttachBuffer
+ *                  2. check ret
  */
 HWTEST_F(ConsumerSurfaceTest, AttachBuffer003, Function | MediumTest | Level2)
 {
@@ -1677,12 +1670,12 @@ HWTEST_F(ConsumerSurfaceTest, AttachBuffer003, Function | MediumTest | Level2)
 }
 
 /*
-* Function: AttachBuffer
-* Type: Function
-* Rank: Important(2)
-* EnvConditions: N/A
-* CaseDescription: 1. call AttachBuffer with nullptr params
-*                  2. check ret
+ * Function: AttachBuffer
+ * Type: Function
+ * Rank: Important(2)
+ * EnvConditions: N/A
+ * CaseDescription: 1. call AttachBuffer with nullptr params
+ *                  2. check ret
  */
 HWTEST_F(ConsumerSurfaceTest, AttachBuffer004, Function | MediumTest | Level2)
 {
@@ -1692,12 +1685,12 @@ HWTEST_F(ConsumerSurfaceTest, AttachBuffer004, Function | MediumTest | Level2)
 }
 
 /*
-* Function: AttachBuffer
-* Type: Function
-* Rank: Important(2)
-* EnvConditions: N/A
-* CaseDescription: 1. call AttachBuffer with nullptr params
-*                  2. check ret
+ * Function: AttachBuffer
+ * Type: Function
+ * Rank: Important(2)
+ * EnvConditions: N/A
+ * CaseDescription: 1. call AttachBuffer with nullptr params
+ *                  2. check ret
  */
 HWTEST_F(ConsumerSurfaceTest, AttachBuffer005, Function | MediumTest | Level2)
 {
@@ -1708,12 +1701,12 @@ HWTEST_F(ConsumerSurfaceTest, AttachBuffer005, Function | MediumTest | Level2)
 }
 
 /*
-* Function: RegisterSurfaceDelegator
-* Type: Function
-* Rank: Important(2)
-* EnvConditions: N/A
-* CaseDescription: 1. call RegisterSurfaceDelegator
-*                  2. check ret
+ * Function: RegisterSurfaceDelegator
+ * Type: Function
+ * Rank: Important(2)
+ * EnvConditions: N/A
+ * CaseDescription: 1. call RegisterSurfaceDelegator
+ *                  2. check ret
  */
 HWTEST_F(ConsumerSurfaceTest, RegisterSurfaceDelegator001, Function | MediumTest | Level2)
 {
@@ -1722,12 +1715,12 @@ HWTEST_F(ConsumerSurfaceTest, RegisterSurfaceDelegator001, Function | MediumTest
 }
 
 /*
-* Function: RegisterSurfaceDelegator
-* Type: Function
-* Rank: Important(2)
-* EnvConditions: N/A
-* CaseDescription: 1. call RegisterSurfaceDelegator with nullptr params
-*                  2. check ret
+ * Function: RegisterSurfaceDelegator
+ * Type: Function
+ * Rank: Important(2)
+ * EnvConditions: N/A
+ * CaseDescription: 1. call RegisterSurfaceDelegator with nullptr params
+ *                  2. check ret
  */
 HWTEST_F(ConsumerSurfaceTest, RegisterSurfaceDelegator002, Function | MediumTest | Level2)
 {
@@ -1741,13 +1734,13 @@ HWTEST_F(ConsumerSurfaceTest, RegisterSurfaceDelegator002, Function | MediumTest
 }
 
 /*
-* Function: ConsumerRequestCpuAccess
-* Type: Function
-* Rank: Important(2)
-* EnvConditions: N/A
-* CaseDescription: 1. usage does not contain BUFFER_USAGE_CPU_HW_BOTH
-*                  2. call ConsumerRequestCpuAccess(fasle/true)
-*                  3. check ret
+ * Function: ConsumerRequestCpuAccess
+ * Type: Function
+ * Rank: Important(2)
+ * EnvConditions: N/A
+ * CaseDescription: 1. usage does not contain BUFFER_USAGE_CPU_HW_BOTH
+ *                  2. call ConsumerRequestCpuAccess(fasle/true)
+ *                  3. check ret
  */
 HWTEST_F(ConsumerSurfaceTest, ConsumerRequestCpuAccess001, Function | MediumTest | Level2)
 {
@@ -1776,7 +1769,7 @@ HWTEST_F(ConsumerSurfaceTest, ConsumerRequestCpuAccess001, Function | MediumTest
     std::vector<uint8_t> values;
     buffer->GetMetadata(V1_1::BufferHandleAttrKey::ATTRKEY_REQUEST_ACCESS_TYPE, values);
     ASSERT_EQ(values.size(), 0);
-    
+
     ret = pSurface->CancelBuffer(buffer);
     ASSERT_EQ(ret, GSERROR_OK);
 
@@ -1789,7 +1782,7 @@ HWTEST_F(ConsumerSurfaceTest, ConsumerRequestCpuAccess001, Function | MediumTest
     values.clear();
     buffer->GetMetadata(V1_1::BufferHandleAttrKey::ATTRKEY_REQUEST_ACCESS_TYPE, values);
     ASSERT_EQ(values.size(), 0);
-    
+
     ret = pSurface->CancelBuffer(buffer);
     ASSERT_EQ(ret, GSERROR_OK);
 
@@ -1802,19 +1795,19 @@ HWTEST_F(ConsumerSurfaceTest, ConsumerRequestCpuAccess001, Function | MediumTest
     values.clear();
     buffer->GetMetadata(V1_1::BufferHandleAttrKey::ATTRKEY_REQUEST_ACCESS_TYPE, values);
     ASSERT_EQ(values.size(), 0);
-    
+
     ret = pSurface->CancelBuffer(buffer);
     ASSERT_EQ(ret, GSERROR_OK);
 }
 
 /*
-* Function: ConsumerRequestCpuAccess
-* Type: Function
-* Rank: Important(2)
-* EnvConditions: N/A
-* CaseDescription: 1. usage contain BUFFER_USAGE_CPU_HW_BOTH
-*                  2. call ConsumerRequestCpuAccess(true)
-*                  3. check ret
+ * Function: ConsumerRequestCpuAccess
+ * Type: Function
+ * Rank: Important(2)
+ * EnvConditions: N/A
+ * CaseDescription: 1. usage contain BUFFER_USAGE_CPU_HW_BOTH
+ *                  2. call ConsumerRequestCpuAccess(true)
+ *                  3. check ret
  */
 HWTEST_F(ConsumerSurfaceTest, ConsumerRequestCpuAccess002, Function | MediumTest | Level2)
 {
@@ -1845,7 +1838,7 @@ HWTEST_F(ConsumerSurfaceTest, ConsumerRequestCpuAccess002, Function | MediumTest
     if (values.size() == 1) {
         ASSERT_EQ(values[0], V1_1::HebcAccessType::HEBC_ACCESS_HW_ONLY);
     }
-    
+
     ret = pSurface->CancelBuffer(buffer);
     ASSERT_EQ(ret, GSERROR_OK);
 
@@ -1881,12 +1874,12 @@ HWTEST_F(ConsumerSurfaceTest, ConsumerRequestCpuAccess002, Function | MediumTest
 }
 
 /*
-* Function: ConsumerRequestCpuAccess
-* Type: Function
-* Rank: Important(2)
-* EnvConditions: N/A
-* CaseDescription: 1. call ConsumerRequestCpuAccess with nullptr
-*                  2. check ret
+ * Function: ConsumerRequestCpuAccess
+ * Type: Function
+ * Rank: Important(2)
+ * EnvConditions: N/A
+ * CaseDescription: 1. call ConsumerRequestCpuAccess with nullptr
+ *                  2. check ret
  */
 HWTEST_F(ConsumerSurfaceTest, ConsumerRequestCpuAccess003, Function | MediumTest | Level2)
 {
@@ -1895,12 +1888,12 @@ HWTEST_F(ConsumerSurfaceTest, ConsumerRequestCpuAccess003, Function | MediumTest
 }
 
 /*
-* Function: SetTransformHint and GetTransformHint
-* Type: Function
-* Rank: Important(1)
-* EnvConditions: N/A
-* CaseDescription: 1. call SetTransformHint with nullptr and check ret
-*                  2. call GetTransformHint with nullptr and check ret
+ * Function: SetTransformHint and GetTransformHint
+ * Type: Function
+ * Rank: Important(1)
+ * EnvConditions: N/A
+ * CaseDescription: 1. call SetTransformHint with nullptr and check ret
+ *                  2. call GetTransformHint with nullptr and check ret
  */
 HWTEST_F(ConsumerSurfaceTest, transformHint001, Function | MediumTest | Level1)
 {
@@ -1912,13 +1905,13 @@ HWTEST_F(ConsumerSurfaceTest, transformHint001, Function | MediumTest | Level1)
 }
 
 /*
-* Function: SetSurfaceSourceType and GetSurfaceSourceType
-* Type: Function
-* Rank: Important(2)
-* EnvConditions: N/A
-* CaseDescription: 1. call SetSurfaceSourceType and check ret
-*                  2. call GetSurfaceSourceType and check ret
-*/
+ * Function: SetSurfaceSourceType and GetSurfaceSourceType
+ * Type: Function
+ * Rank: Important(2)
+ * EnvConditions: N/A
+ * CaseDescription: 1. call SetSurfaceSourceType and check ret
+ *                  2. call GetSurfaceSourceType and check ret
+ */
 HWTEST_F(ConsumerSurfaceTest, SurfaceSourceType001, Function | MediumTest | Level2)
 {
     OHSurfaceSource sourceType = OHSurfaceSource::OH_SURFACE_SOURCE_VIDEO;
@@ -1928,13 +1921,13 @@ HWTEST_F(ConsumerSurfaceTest, SurfaceSourceType001, Function | MediumTest | Leve
 }
 
 /*
-* Function: SetSurfaceSourceType and GetSurfaceSourceType
-* Type: Function
-* Rank: Important(2)
-* EnvConditions: N/A
-* CaseDescription: 1. call SetSurfaceSourceType with nullptr and check ret
-*                  2. call GetSurfaceSourceType with nullptr and check ret
-*/
+ * Function: SetSurfaceSourceType and GetSurfaceSourceType
+ * Type: Function
+ * Rank: Important(2)
+ * EnvConditions: N/A
+ * CaseDescription: 1. call SetSurfaceSourceType with nullptr and check ret
+ *                  2. call GetSurfaceSourceType with nullptr and check ret
+ */
 HWTEST_F(ConsumerSurfaceTest, SurfaceSourceType002, Function | MediumTest | Level2)
 {
     OHSurfaceSource sourceTypeSet = OHSurfaceSource::OH_SURFACE_SOURCE_VIDEO;
@@ -1945,13 +1938,13 @@ HWTEST_F(ConsumerSurfaceTest, SurfaceSourceType002, Function | MediumTest | Leve
 }
 
 /*
-* Function: SetSurfaceAppFrameworkType and GetSurfaceAppFrameworkType
-* Type: Function
-* Rank: Important(2)
-* EnvConditions: N/A
-* CaseDescription: 1. call SetSurfaceAppFrameworkType and check ret
-*                  2. call GetSurfaceAppFrameworkType and check ret
-*/
+ * Function: SetSurfaceAppFrameworkType and GetSurfaceAppFrameworkType
+ * Type: Function
+ * Rank: Important(2)
+ * EnvConditions: N/A
+ * CaseDescription: 1. call SetSurfaceAppFrameworkType and check ret
+ *                  2. call GetSurfaceAppFrameworkType and check ret
+ */
 HWTEST_F(ConsumerSurfaceTest, SurfaceAppFrameworkType001, Function | MediumTest | Level2)
 {
     std::string type = "test";
@@ -1961,13 +1954,13 @@ HWTEST_F(ConsumerSurfaceTest, SurfaceAppFrameworkType001, Function | MediumTest 
 }
 
 /*
-* Function: SetSurfaceAppFrameworkType and GetSurfaceAppFrameworkType
-* Type: Function
-* Rank: Important(2)
-* EnvConditions: N/A
-* CaseDescription: 1. call SetSurfaceAppFrameworkType with nullptr and check ret
-*                  2. call GetSurfaceAppFrameworkType with nullptr and check ret
-*/
+ * Function: SetSurfaceAppFrameworkType and GetSurfaceAppFrameworkType
+ * Type: Function
+ * Rank: Important(2)
+ * EnvConditions: N/A
+ * CaseDescription: 1. call SetSurfaceAppFrameworkType with nullptr and check ret
+ *                  2. call GetSurfaceAppFrameworkType with nullptr and check ret
+ */
 HWTEST_F(ConsumerSurfaceTest, SurfaceAppFrameworkType002, Function | MediumTest | Level2)
 {
     std::string type = "test";
@@ -1977,13 +1970,13 @@ HWTEST_F(ConsumerSurfaceTest, SurfaceAppFrameworkType002, Function | MediumTest 
 }
 
 /*
-* Function: GetHdrWhitePointBrightness and GetSdrWhitePointBrightness
-* Type: Function
-* Rank: Important(2)
-* EnvConditions: N/A
-* CaseDescription: 1. call GetHdrWhitePointBrightness with nullptr and check ret
-*                  2. call GetSdrWhitePointBrightness with nullptr and check ret
-*/
+ * Function: GetHdrWhitePointBrightness and GetSdrWhitePointBrightness
+ * Type: Function
+ * Rank: Important(2)
+ * EnvConditions: N/A
+ * CaseDescription: 1. call GetHdrWhitePointBrightness with nullptr and check ret
+ *                  2. call GetSdrWhitePointBrightness with nullptr and check ret
+ */
 HWTEST_F(ConsumerSurfaceTest, WhitePointBrightness001, Function | MediumTest | Level2)
 {
     float ret = surface_->GetHdrWhitePointBrightness();
@@ -1991,4 +1984,4 @@ HWTEST_F(ConsumerSurfaceTest, WhitePointBrightness001, Function | MediumTest | L
     ret = surface_->GetSdrWhitePointBrightness();
     ASSERT_EQ(static_cast<int32_t>(ret), 0);
 }
-}
+} // namespace OHOS::Rosen

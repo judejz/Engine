@@ -26,14 +26,14 @@
 #include "core/components_ng/base/ui_node.h"
 #include "core/event/touch_event.h"
 
-#define CHECK_NULL_BREAK(ptr)                                       \
-    if (!(ptr)) {                                                   \
-        break;                                                      \
+#define CHECK_NULL_BREAK(ptr) \
+    if (!(ptr)) {             \
+        break;                \
     }
 
-#define CHECK_NULL_CONTINUE(ptr)                                    \
-    if (!(ptr)) {                                                   \
-        continue;                                                   \
+#define CHECK_NULL_CONTINUE(ptr) \
+    if (!(ptr)) {                \
+        continue;                \
     }
 
 namespace OHOS::Ace::NG {

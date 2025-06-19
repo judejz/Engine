@@ -30,7 +30,7 @@ namespace {
 using namespace OHOS::Media::Plugin;
 using namespace VideoCapture;
 
-Status VideoCaptureRegister(const std::shared_ptr<Register> &reg)
+Status VideoCaptureRegister(const std::shared_ptr<Register>& reg)
 {
     SourcePluginDef definition;
     definition.name = "VideoCapture";
@@ -41,14 +41,13 @@ Status VideoCaptureRegister(const std::shared_ptr<Register> &reg)
         return std::make_shared<VideoCapturePlugin>(name);
     };
     Capability outCaps(OHOS::Media::MEDIA_MIME_VIDEO_RAW);
-    outCaps.AppendDiscreteKeys<VideoPixelFormat>(
-        Capability::Key::VIDEO_PIXEL_FORMAT, {VideoPixelFormat::NV21});
+    outCaps.AppendDiscreteKeys<VideoPixelFormat>(Capability::Key::VIDEO_PIXEL_FORMAT, { VideoPixelFormat::NV21 });
     definition.outCaps.push_back(outCaps);
     // add es outCaps later
     return reg->AddPlugin(definition);
 }
 PLUGIN_DEFINITION(StdVideoCapture, LicenseType::APACHE_V2, VideoCaptureRegister, [] {});
-}
+} // namespace
 
 namespace OHOS {
 namespace Media {
@@ -61,9 +60,7 @@ constexpr int32_t DEFAULT_VIDEO_HEIGHT = 1080;
 constexpr int32_t DEFAULT_STRIDE_ALIGN = 16;
 
 VideoCapturePlugin::VideoCapturePlugin(std::string name)
-    : SourcePlugin(std::move(name)),
-      width_(DEFAULT_VIDEO_WIDTH),
-      height_(DEFAULT_VIDEO_HEIGHT)
+    : SourcePlugin(std::move(name)), width_(DEFAULT_VIDEO_WIDTH), height_(DEFAULT_VIDEO_HEIGHT)
 {
     MEDIA_LOG_D("IN");
 }
@@ -276,10 +273,10 @@ void VideoCapturePlugin::SetVideoBufferMeta(std::shared_ptr<BufferMeta>& bufferM
     videoMeta->height = height_;
     videoMeta->videoPixelFormat = VideoPixelFormat::NV21;
     size_t lineSize = AlignUp(width_, DEFAULT_STRIDE_ALIGN);
-    if ((lineSize / 2) % DEFAULT_STRIDE_ALIGN) { // 2
+    if ((lineSize / 2) % DEFAULT_STRIDE_ALIGN) {              // 2
         lineSize = AlignUp(width_, DEFAULT_STRIDE_ALIGN * 2); // 2
     }
-    videoMeta->stride.emplace_back(lineSize); // lineSize[0]
+    videoMeta->stride.emplace_back(lineSize);     // lineSize[0]
     videoMeta->stride.emplace_back(lineSize / 2); // lineSize[1], 2
     videoMeta->stride.emplace_back(lineSize / 2); // lineSize[2], 2
     videoMeta->planes = videoMeta->stride.size();
@@ -319,7 +316,7 @@ Status VideoCapturePlugin::Read(std::shared_ptr<Buffer>& buffer, size_t expected
         MEDIA_LOG_E("write buffer data fail");
         return Status::ERROR_UNKNOWN;
     }
-    Ns2HstTime(curTimestampNs_ - totalPauseTimeNs_, reinterpret_cast<int64_t &>(buffer->pts));
+    Ns2HstTime(curTimestampNs_ - totalPauseTimeNs_, reinterpret_cast<int64_t&>(buffer->pts));
     SetVideoBufferMeta(bufferMeta);
     bufferCnt_--;
     return Status::OK;

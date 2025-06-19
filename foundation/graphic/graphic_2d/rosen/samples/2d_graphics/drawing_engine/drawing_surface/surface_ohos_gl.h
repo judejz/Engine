@@ -40,6 +40,7 @@ public:
     bool NativeFlushFrame(std::unique_ptr<SurfaceFrame>& frame) override;
     SkCanvas* GetSkCanvas(std::unique_ptr<SurfaceFrame>& frame) override;
     Drawing::Canvas* GetCanvas(std::unique_ptr<SurfaceFrame>& frame) override;
+
 private:
     std::unique_ptr<SurfaceFrameOhosGl> frame_;
 };

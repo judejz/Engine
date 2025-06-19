@@ -47,84 +47,84 @@ public:
     SystemSoundManagerImpl();
     ~SystemSoundManagerImpl();
 
-    int32_t SetRingerMode(const AudioStandard::AudioRingerMode &ringerMode);
+    int32_t SetRingerMode(const AudioStandard::AudioRingerMode& ringerMode);
     AudioStandard::AudioRingerMode GetRingerMode() const;
     std::string GetDefaultRingtoneUri(RingtoneType ringtoneType);
     std::string GetDefaultSystemToneUri(SystemToneType systemToneType);
 
     // SystemSoundManager override
-    int32_t SetRingtoneUri(const std::shared_ptr<AbilityRuntime::Context> &context, const std::string &uri,
+    int32_t SetRingtoneUri(const std::shared_ptr<AbilityRuntime::Context>& context, const std::string& uri,
         RingtoneType ringtoneType) override;
-    std::string GetRingtoneUri(const std::shared_ptr<AbilityRuntime::Context> &context,
-        RingtoneType ringtoneType) override;
-    std::shared_ptr<RingtonePlayer> GetRingtonePlayer(const std::shared_ptr<AbilityRuntime::Context> &context,
-        RingtoneType ringtoneType) override;
+    std::string GetRingtoneUri(
+        const std::shared_ptr<AbilityRuntime::Context>& context, RingtoneType ringtoneType) override;
+    std::shared_ptr<RingtonePlayer> GetRingtonePlayer(
+        const std::shared_ptr<AbilityRuntime::Context>& context, RingtoneType ringtoneType) override;
 
-    int32_t SetSystemToneUri(const std::shared_ptr<AbilityRuntime::Context> &context, const std::string &uri,
+    int32_t SetSystemToneUri(const std::shared_ptr<AbilityRuntime::Context>& context, const std::string& uri,
         SystemToneType systemToneType) override;
-    std::string GetSystemToneUri(const std::shared_ptr<AbilityRuntime::Context> &context,
-        SystemToneType systemToneType) override;
-    std::shared_ptr<SystemTonePlayer> GetSystemTonePlayer(const std::shared_ptr<AbilityRuntime::Context> &context,
-        SystemToneType systemToneType) override;
-    
-    std::shared_ptr<ToneAttrs> GetDefaultRingtoneAttrs(const std::shared_ptr<AbilityRuntime::Context> &context,
-        RingtoneType ringtoneType) override;
-    std::vector<std::shared_ptr<ToneAttrs>> GetRingtoneAttrList(const std::shared_ptr<AbilityRuntime::Context> &context,
-        RingtoneType ringtoneType) override;
-    std::shared_ptr<ToneAttrs> GetDefaultSystemToneAttrs(const std::shared_ptr<AbilityRuntime::Context> &context,
-        SystemToneType systemToneType) override;
+    std::string GetSystemToneUri(
+        const std::shared_ptr<AbilityRuntime::Context>& context, SystemToneType systemToneType) override;
+    std::shared_ptr<SystemTonePlayer> GetSystemTonePlayer(
+        const std::shared_ptr<AbilityRuntime::Context>& context, SystemToneType systemToneType) override;
+
+    std::shared_ptr<ToneAttrs> GetDefaultRingtoneAttrs(
+        const std::shared_ptr<AbilityRuntime::Context>& context, RingtoneType ringtoneType) override;
+    std::vector<std::shared_ptr<ToneAttrs>> GetRingtoneAttrList(
+        const std::shared_ptr<AbilityRuntime::Context>& context, RingtoneType ringtoneType) override;
+    std::shared_ptr<ToneAttrs> GetDefaultSystemToneAttrs(
+        const std::shared_ptr<AbilityRuntime::Context>& context, SystemToneType systemToneType) override;
     std::vector<std::shared_ptr<ToneAttrs>> GetSystemToneAttrList(
-        const std::shared_ptr<AbilityRuntime::Context> &context, SystemToneType systemToneType) override;
+        const std::shared_ptr<AbilityRuntime::Context>& context, SystemToneType systemToneType) override;
     std::shared_ptr<ToneAttrs> GetDefaultAlarmToneAttrs(
-        const std::shared_ptr<AbilityRuntime::Context> &context) override;
+        const std::shared_ptr<AbilityRuntime::Context>& context) override;
     std::vector<std::shared_ptr<ToneAttrs>> GetAlarmToneAttrList(
-        const std::shared_ptr<AbilityRuntime::Context> &context) override;
-    std::string GetAlarmToneUri(const std::shared_ptr<AbilityRuntime::Context> &context) override;
-    int32_t SetAlarmToneUri(const std::shared_ptr<AbilityRuntime::Context> &context, const std::string &uri) override;
-    int32_t OpenAlarmTone(const std::shared_ptr<AbilityRuntime::Context> &context, const std::string &uri) override;
-    int32_t Close(const int32_t &fd) override;
-    std::string AddCustomizedToneByExternalUri(const std::shared_ptr<AbilityRuntime::Context> &context,
-        const std::shared_ptr<ToneAttrs> &toneAttrs, const std::string &externalUri) override;
-    std::string AddCustomizedToneByFd(const std::shared_ptr<AbilityRuntime::Context> &context,
-        const std::shared_ptr<ToneAttrs> &toneAttrs, const int32_t &fd) override;
-    std::string AddCustomizedToneByFdAndOffset(const std::shared_ptr<AbilityRuntime::Context> &context,
-        const std::shared_ptr<ToneAttrs> &toneAttrs, const int32_t &fd, const int32_t &offset,
-        const int32_t &length) override;
-    int32_t RemoveCustomizedTone(const std::shared_ptr<AbilityRuntime::Context> &context,
-        const std::string &uri) override;
-    std::string GetRingtoneTitle(const std::string &ringtoneUri);
+        const std::shared_ptr<AbilityRuntime::Context>& context) override;
+    std::string GetAlarmToneUri(const std::shared_ptr<AbilityRuntime::Context>& context) override;
+    int32_t SetAlarmToneUri(const std::shared_ptr<AbilityRuntime::Context>& context, const std::string& uri) override;
+    int32_t OpenAlarmTone(const std::shared_ptr<AbilityRuntime::Context>& context, const std::string& uri) override;
+    int32_t Close(const int32_t& fd) override;
+    std::string AddCustomizedToneByExternalUri(const std::shared_ptr<AbilityRuntime::Context>& context,
+        const std::shared_ptr<ToneAttrs>& toneAttrs, const std::string& externalUri) override;
+    std::string AddCustomizedToneByFd(const std::shared_ptr<AbilityRuntime::Context>& context,
+        const std::shared_ptr<ToneAttrs>& toneAttrs, const int32_t& fd) override;
+    std::string AddCustomizedToneByFdAndOffset(const std::shared_ptr<AbilityRuntime::Context>& context,
+        const std::shared_ptr<ToneAttrs>& toneAttrs, const int32_t& fd, const int32_t& offset,
+        const int32_t& length) override;
+    int32_t RemoveCustomizedTone(
+        const std::shared_ptr<AbilityRuntime::Context>& context, const std::string& uri) override;
+    std::string GetRingtoneTitle(const std::string& ringtoneUri);
 
 private:
     void InitDefaultUriMap();
-    void InitDefaultRingtoneUriMap(const std::string &ringtoneJsonPath);
-    void InitDefaultSystemToneUriMap(const std::string &systemToneJsonPath);
-    std::string GetFullPath(const std::string &originalUri);
-    std::string GetJsonValue(const std::string &jsonPath);
+    void InitDefaultRingtoneUriMap(const std::string& ringtoneJsonPath);
+    void InitDefaultSystemToneUriMap(const std::string& systemToneJsonPath);
+    std::string GetFullPath(const std::string& originalUri);
+    std::string GetJsonValue(const std::string& jsonPath);
 
-    int32_t AddCustomizedTone(const std::shared_ptr<DataShare::DataShareHelper> &dataShareHelper,
-        const std::shared_ptr<ToneAttrs> &toneAttrs);
-    int32_t WriteUriToDatabase(const std::string &key, const std::string &uri);
-    std::string GetUriFromDatabase(const std::string &key);
-    std::string GetKeyForDatabase(const std::string &systemSoundType, int32_t type);
+    int32_t AddCustomizedTone(const std::shared_ptr<DataShare::DataShareHelper>& dataShareHelper,
+        const std::shared_ptr<ToneAttrs>& toneAttrs);
+    int32_t WriteUriToDatabase(const std::string& key, const std::string& uri);
+    std::string GetUriFromDatabase(const std::string& key);
+    std::string GetKeyForDatabase(const std::string& systemSoundType, int32_t type);
     void InitRingerMode(void);
-    void GetCustomizedTone(const std::shared_ptr<ToneAttrs> &toneAttrs);
+    void GetCustomizedTone(const std::shared_ptr<ToneAttrs>& toneAttrs);
     void InitMap();
-    std::string GetRingtoneUriByType(std::shared_ptr<DataShare::DataShareHelper> dataShareHelper,
-        const std::string &type);
-    int32_t UpdateRingtoneUri(std::shared_ptr<DataShare::DataShareHelper> dataShareHelper, const int32_t &toneId,
-        RingtoneType ringtoneType, const int32_t &num);
-    std::string GetShotToneUriByType(std::shared_ptr<DataShare::DataShareHelper> dataShareHelper,
-        const std::string &type);
+    std::string GetRingtoneUriByType(
+        std::shared_ptr<DataShare::DataShareHelper> dataShareHelper, const std::string& type);
+    int32_t UpdateRingtoneUri(std::shared_ptr<DataShare::DataShareHelper> dataShareHelper, const int32_t& toneId,
+        RingtoneType ringtoneType, const int32_t& num);
+    std::string GetShotToneUriByType(
+        std::shared_ptr<DataShare::DataShareHelper> dataShareHelper, const std::string& type);
     std::string GetNotificationToneUriByType(std::shared_ptr<DataShare::DataShareHelper> dataShareHelper);
-    std::string GetPresetShotToneUriByType(std::shared_ptr<DataShare::DataShareHelper> dataShareHelper,
-        const std::string &type);
+    std::string GetPresetShotToneUriByType(
+        std::shared_ptr<DataShare::DataShareHelper> dataShareHelper, const std::string& type);
     std::string GetPresetNotificationToneUri(std::shared_ptr<DataShare::DataShareHelper> dataShareHelper);
-    int32_t UpdateShotToneUri(std::shared_ptr<DataShare::DataShareHelper> dataShareHelper, const int32_t &toneId,
-        SystemToneType systemToneType, const int32_t &num);
-    int32_t UpdateNotificatioToneUri(std::shared_ptr<DataShare::DataShareHelper> dataShareHelper,
-        const int32_t &toneId);
-    int32_t SetNoSystemToneUri(std::shared_ptr<DataShare::DataShareHelper> dataShareHelper,
-        SystemToneType systemToneType);
+    int32_t UpdateShotToneUri(std::shared_ptr<DataShare::DataShareHelper> dataShareHelper, const int32_t& toneId,
+        SystemToneType systemToneType, const int32_t& num);
+    int32_t UpdateNotificatioToneUri(
+        std::shared_ptr<DataShare::DataShareHelper> dataShareHelper, const int32_t& toneId);
+    int32_t SetNoSystemToneUri(
+        std::shared_ptr<DataShare::DataShareHelper> dataShareHelper, SystemToneType systemToneType);
     int32_t RemoveSourceTypeForSystemTone(std::shared_ptr<DataShare::DataShareHelper> dataShareHelper,
         SystemToneType systemToneType, SourceType sourceType);
 
@@ -152,12 +152,12 @@ private:
 
 class RingerModeCallbackImpl : public AudioStandard::AudioRingerModeCallback {
 public:
-    explicit RingerModeCallbackImpl(SystemSoundManagerImpl &systemSoundManagerImpl);
+    explicit RingerModeCallbackImpl(SystemSoundManagerImpl& systemSoundManagerImpl);
     virtual ~RingerModeCallbackImpl() = default;
-    void OnRingerModeUpdated(const AudioStandard::AudioRingerMode &ringerMode) override;
+    void OnRingerModeUpdated(const AudioStandard::AudioRingerMode& ringerMode) override;
 
 private:
-    SystemSoundManagerImpl &sysSoundMgr_;
+    SystemSoundManagerImpl& sysSoundMgr_;
     AudioStandard::AudioRingerMode ringerMode_ { AudioStandard::AudioRingerMode::RINGER_MODE_NORMAL };
 };
 } // namespace Media

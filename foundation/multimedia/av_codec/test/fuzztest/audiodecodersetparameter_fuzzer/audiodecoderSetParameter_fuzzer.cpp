@@ -23,22 +23,22 @@
 #include "avcodec_audio_encoder.h"
 #define FUZZ_PROJECT_NAME "audiodecoderSetParameter_fuzzer"
 namespace OHOS {
-bool AudioAACSetParameterFuzzTest(const uint8_t *data, size_t size)
+bool AudioAACSetParameterFuzzTest(const uint8_t* data, size_t size)
 {
     if (size < sizeof(int64_t)) {
         return false;
     }
-    OH_AVCodec *source =  OH_AudioCodec_CreateByMime(OH_AVCODEC_MIMETYPE_AUDIO_AAC, true);
-    OH_AVFormat *format = OH_AVFormat_Create();
-    int32_t intData = *reinterpret_cast<const int32_t *>(data);
-    int64_t longData = *reinterpret_cast<const int64_t *>(data);
+    OH_AVCodec* source = OH_AudioCodec_CreateByMime(OH_AVCODEC_MIMETYPE_AUDIO_AAC, true);
+    OH_AVFormat* format = OH_AVFormat_Create();
+    int32_t intData = *reinterpret_cast<const int32_t*>(data);
+    int64_t longData = *reinterpret_cast<const int64_t*>(data);
     OH_AVFormat_SetIntValue(format, OH_MD_KEY_AUD_CHANNEL_COUNT, intData);
     OH_AVFormat_SetIntValue(format, OH_MD_KEY_AUD_SAMPLE_RATE, intData);
     OH_AVFormat_SetLongValue(format, OH_MD_KEY_BITRATE, longData);
     OH_AVFormat_SetIntValue(format, OH_MD_KEY_AUDIO_SAMPLE_FORMAT, intData);
     OH_AVFormat_SetIntValue(format, OH_MD_KEY_BITS_PER_CODED_SAMPLE, intData);
     OH_AVFormat_SetIntValue(format, OH_MD_KEY_COMPLIANCE_LEVEL, intData);
-    OH_AVFormat_SetIntValue(format, OH_MD_KEY_AAC_IS_ADTS, 1); //aactest
+    OH_AVFormat_SetIntValue(format, OH_MD_KEY_AAC_IS_ADTS, 1); // aactest
 
     OH_AudioCodec_SetParameter(source, format);
     if (source) {
@@ -49,7 +49,7 @@ bool AudioAACSetParameterFuzzTest(const uint8_t *data, size_t size)
         format = nullptr;
     }
 
-    OH_AVCodec *encodersource =  OH_AudioCodec_CreateByMime(OH_AVCODEC_MIMETYPE_AUDIO_AAC, false);
+    OH_AVCodec* encodersource = OH_AudioCodec_CreateByMime(OH_AVCODEC_MIMETYPE_AUDIO_AAC, false);
     if (encodersource == nullptr) {
         return false;
     }
@@ -73,18 +73,18 @@ bool AudioAACSetParameterFuzzTest(const uint8_t *data, size_t size)
     return true;
 }
 
-bool AudioFlacSetParameterFuzzTest(const uint8_t *data, size_t size)
+bool AudioFlacSetParameterFuzzTest(const uint8_t* data, size_t size)
 {
     if (size < sizeof(int64_t)) {
         return false;
     }
-    OH_AVCodec *decodersource =  OH_AudioCodec_CreateByMime(OH_AVCODEC_MIMETYPE_AUDIO_FLAC, true);
+    OH_AVCodec* decodersource = OH_AudioCodec_CreateByMime(OH_AVCODEC_MIMETYPE_AUDIO_FLAC, true);
     if (decodersource == nullptr) {
         return false;
     }
-    int32_t intData = *reinterpret_cast<const int32_t *>(data);
-    int64_t longData = *reinterpret_cast<const int64_t *>(data);
-    OH_AVFormat *format = OH_AVFormat_Create();
+    int32_t intData = *reinterpret_cast<const int32_t*>(data);
+    int64_t longData = *reinterpret_cast<const int64_t*>(data);
+    OH_AVFormat* format = OH_AVFormat_Create();
     OH_AVFormat_SetIntValue(format, OH_MD_KEY_AUD_CHANNEL_COUNT, intData);
     OH_AVFormat_SetIntValue(format, OH_MD_KEY_AUD_SAMPLE_RATE, intData);
     OH_AVFormat_SetLongValue(format, OH_MD_KEY_BITRATE, longData);
@@ -101,7 +101,7 @@ bool AudioFlacSetParameterFuzzTest(const uint8_t *data, size_t size)
         format = nullptr;
     }
 
-    OH_AVCodec *encodersource =  OH_AudioCodec_CreateByMime(OH_AVCODEC_MIMETYPE_AUDIO_FLAC, false);
+    OH_AVCodec* encodersource = OH_AudioCodec_CreateByMime(OH_AVCODEC_MIMETYPE_AUDIO_FLAC, false);
     if (encodersource == nullptr) {
         return false;
     }
@@ -125,18 +125,18 @@ bool AudioFlacSetParameterFuzzTest(const uint8_t *data, size_t size)
     return true;
 }
 
-bool AudioMP3SetParameterFuzzTest(const uint8_t *data, size_t size)
+bool AudioMP3SetParameterFuzzTest(const uint8_t* data, size_t size)
 {
     if (size < sizeof(int64_t)) {
         return false;
     }
-    OH_AVCodec *decodersource =  OH_AudioCodec_CreateByMime(OH_AVCODEC_MIMETYPE_AUDIO_MPEG, true);
+    OH_AVCodec* decodersource = OH_AudioCodec_CreateByMime(OH_AVCODEC_MIMETYPE_AUDIO_MPEG, true);
     if (decodersource == nullptr) {
         return false;
     }
-    int32_t intData = *reinterpret_cast<const int32_t *>(data);
-    int64_t longData = *reinterpret_cast<const int64_t *>(data);
-    OH_AVFormat *format = OH_AVFormat_Create();
+    int32_t intData = *reinterpret_cast<const int32_t*>(data);
+    int64_t longData = *reinterpret_cast<const int64_t*>(data);
+    OH_AVFormat* format = OH_AVFormat_Create();
     OH_AVFormat_SetIntValue(format, OH_MD_KEY_AUD_CHANNEL_COUNT, intData);
     OH_AVFormat_SetIntValue(format, OH_MD_KEY_AUD_SAMPLE_RATE, intData);
     OH_AVFormat_SetLongValue(format, OH_MD_KEY_BITRATE, longData);
@@ -155,18 +155,18 @@ bool AudioMP3SetParameterFuzzTest(const uint8_t *data, size_t size)
     return true;
 }
 
-bool AudioVorbisSetParameterFuzzTest(const uint8_t *data, size_t size)
+bool AudioVorbisSetParameterFuzzTest(const uint8_t* data, size_t size)
 {
     if (size < sizeof(int64_t)) {
         return false;
     }
-    OH_AVCodec *decodersource =  OH_AudioCodec_CreateByMime(OH_AVCODEC_MIMETYPE_AUDIO_VORBIS, true);
+    OH_AVCodec* decodersource = OH_AudioCodec_CreateByMime(OH_AVCODEC_MIMETYPE_AUDIO_VORBIS, true);
     if (decodersource == nullptr) {
         return false;
     }
-    int32_t intData = *reinterpret_cast<const int32_t *>(data);
-    int64_t longData = *reinterpret_cast<const int64_t *>(data);
-    OH_AVFormat *format = OH_AVFormat_Create();
+    int32_t intData = *reinterpret_cast<const int32_t*>(data);
+    int64_t longData = *reinterpret_cast<const int64_t*>(data);
+    OH_AVFormat* format = OH_AVFormat_Create();
     OH_AVFormat_SetIntValue(format, OH_MD_KEY_AUD_CHANNEL_COUNT, intData);
     OH_AVFormat_SetIntValue(format, OH_MD_KEY_AUD_SAMPLE_RATE, intData);
     OH_AVFormat_SetLongValue(format, OH_MD_KEY_BITRATE, longData);
@@ -185,18 +185,18 @@ bool AudioVorbisSetParameterFuzzTest(const uint8_t *data, size_t size)
     return true;
 }
 
-bool AudioLBVCSetParameterFuzzTest(const uint8_t *data, size_t size)
+bool AudioLBVCSetParameterFuzzTest(const uint8_t* data, size_t size)
 {
     if (size < sizeof(int64_t)) {
         return false;
     }
-    OH_AVCodec *decodersource =  OH_AudioCodec_CreateByMime(OH_AVCODEC_MIMETYPE_AUDIO_LBVC, true);
+    OH_AVCodec* decodersource = OH_AudioCodec_CreateByMime(OH_AVCODEC_MIMETYPE_AUDIO_LBVC, true);
     if (decodersource == nullptr) {
         return false;
     }
-    int32_t intData = *reinterpret_cast<const int32_t *>(data);
-    int64_t longData = *reinterpret_cast<const int64_t *>(data);
-    OH_AVFormat *format = OH_AVFormat_Create();
+    int32_t intData = *reinterpret_cast<const int32_t*>(data);
+    int64_t longData = *reinterpret_cast<const int64_t*>(data);
+    OH_AVFormat* format = OH_AVFormat_Create();
     OH_AVFormat_SetIntValue(format, OH_MD_KEY_AUD_CHANNEL_COUNT, intData);
     OH_AVFormat_SetIntValue(format, OH_MD_KEY_AUD_SAMPLE_RATE, intData);
     OH_AVFormat_SetLongValue(format, OH_MD_KEY_BITRATE, longData);
@@ -213,7 +213,7 @@ bool AudioLBVCSetParameterFuzzTest(const uint8_t *data, size_t size)
         format = nullptr;
     }
 
-    OH_AVCodec *encodersource =  OH_AudioCodec_CreateByMime(OH_AVCODEC_MIMETYPE_AUDIO_LBVC, false);
+    OH_AVCodec* encodersource = OH_AudioCodec_CreateByMime(OH_AVCODEC_MIMETYPE_AUDIO_LBVC, false);
     if (encodersource == nullptr) {
         return false;
     }
@@ -237,18 +237,18 @@ bool AudioLBVCSetParameterFuzzTest(const uint8_t *data, size_t size)
     return true;
 }
 
-bool AudioAMRNBSetParameterFuzzTest(const uint8_t *data, size_t size)
+bool AudioAMRNBSetParameterFuzzTest(const uint8_t* data, size_t size)
 {
     if (size < sizeof(int64_t)) {
         return false;
     }
-    OH_AVCodec *decodersource =  OH_AudioCodec_CreateByMime(OH_AVCODEC_MIMETYPE_AUDIO_AMR_NB, true);
+    OH_AVCodec* decodersource = OH_AudioCodec_CreateByMime(OH_AVCODEC_MIMETYPE_AUDIO_AMR_NB, true);
     if (decodersource == nullptr) {
         return false;
     }
-    int32_t intData = *reinterpret_cast<const int32_t *>(data);
-    int64_t longData = *reinterpret_cast<const int64_t *>(data);
-    OH_AVFormat *format = OH_AVFormat_Create();
+    int32_t intData = *reinterpret_cast<const int32_t*>(data);
+    int64_t longData = *reinterpret_cast<const int64_t*>(data);
+    OH_AVFormat* format = OH_AVFormat_Create();
     OH_AVFormat_SetIntValue(format, OH_MD_KEY_AUD_CHANNEL_COUNT, intData);
     OH_AVFormat_SetIntValue(format, OH_MD_KEY_AUD_SAMPLE_RATE, intData);
     OH_AVFormat_SetLongValue(format, OH_MD_KEY_BITRATE, longData);
@@ -265,7 +265,7 @@ bool AudioAMRNBSetParameterFuzzTest(const uint8_t *data, size_t size)
         format = nullptr;
     }
 
-    OH_AVCodec *encodersource =  OH_AudioCodec_CreateByMime(OH_AVCODEC_MIMETYPE_AUDIO_AMR_NB, false);
+    OH_AVCodec* encodersource = OH_AudioCodec_CreateByMime(OH_AVCODEC_MIMETYPE_AUDIO_AMR_NB, false);
     if (encodersource == nullptr) {
         return false;
     }
@@ -289,18 +289,18 @@ bool AudioAMRNBSetParameterFuzzTest(const uint8_t *data, size_t size)
     return true;
 }
 
-bool AudioAMRWBSetParameterFuzzTest(const uint8_t *data, size_t size)
+bool AudioAMRWBSetParameterFuzzTest(const uint8_t* data, size_t size)
 {
     if (size < sizeof(int64_t)) {
         return false;
     }
-    OH_AVCodec *decodersource =  OH_AudioCodec_CreateByMime(OH_AVCODEC_MIMETYPE_AUDIO_AMR_WB, true);
+    OH_AVCodec* decodersource = OH_AudioCodec_CreateByMime(OH_AVCODEC_MIMETYPE_AUDIO_AMR_WB, true);
     if (decodersource == nullptr) {
         return false;
     }
-    int32_t intData = *reinterpret_cast<const int32_t *>(data);
-    int64_t longData = *reinterpret_cast<const int64_t *>(data);
-    OH_AVFormat *format = OH_AVFormat_Create();
+    int32_t intData = *reinterpret_cast<const int32_t*>(data);
+    int64_t longData = *reinterpret_cast<const int64_t*>(data);
+    OH_AVFormat* format = OH_AVFormat_Create();
     OH_AVFormat_SetIntValue(format, OH_MD_KEY_AUD_CHANNEL_COUNT, intData);
     OH_AVFormat_SetIntValue(format, OH_MD_KEY_AUD_SAMPLE_RATE, intData);
     OH_AVFormat_SetLongValue(format, OH_MD_KEY_BITRATE, longData);
@@ -317,7 +317,7 @@ bool AudioAMRWBSetParameterFuzzTest(const uint8_t *data, size_t size)
         format = nullptr;
     }
 
-    OH_AVCodec *encodersource =  OH_AudioCodec_CreateByMime(OH_AVCODEC_MIMETYPE_AUDIO_AMR_WB, false);
+    OH_AVCodec* encodersource = OH_AudioCodec_CreateByMime(OH_AVCODEC_MIMETYPE_AUDIO_AMR_WB, false);
     if (encodersource == nullptr) {
         return false;
     }
@@ -341,18 +341,18 @@ bool AudioAMRWBSetParameterFuzzTest(const uint8_t *data, size_t size)
     return true;
 }
 
-bool AudioAPESetParameterFuzzTest(const uint8_t *data, size_t size)
+bool AudioAPESetParameterFuzzTest(const uint8_t* data, size_t size)
 {
     if (size < sizeof(int64_t)) {
         return false;
     }
-    OH_AVCodec *decodersource =  OH_AudioCodec_CreateByMime(OH_AVCODEC_MIMETYPE_AUDIO_APE, true);
+    OH_AVCodec* decodersource = OH_AudioCodec_CreateByMime(OH_AVCODEC_MIMETYPE_AUDIO_APE, true);
     if (decodersource == nullptr) {
         return false;
     }
-    int32_t intData = *reinterpret_cast<const int32_t *>(data);
-    int64_t longData = *reinterpret_cast<const int64_t *>(data);
-    OH_AVFormat *format = OH_AVFormat_Create();
+    int32_t intData = *reinterpret_cast<const int32_t*>(data);
+    int64_t longData = *reinterpret_cast<const int64_t*>(data);
+    OH_AVFormat* format = OH_AVFormat_Create();
     OH_AVFormat_SetIntValue(format, OH_MD_KEY_AUD_CHANNEL_COUNT, intData);
     OH_AVFormat_SetIntValue(format, OH_MD_KEY_AUD_SAMPLE_RATE, intData);
     OH_AVFormat_SetLongValue(format, OH_MD_KEY_BITRATE, longData);
@@ -369,7 +369,7 @@ bool AudioAPESetParameterFuzzTest(const uint8_t *data, size_t size)
         format = nullptr;
     }
 
-    OH_AVCodec *encodersource =  OH_AudioCodec_CreateByMime(OH_AVCODEC_MIMETYPE_AUDIO_APE, false);
+    OH_AVCodec* encodersource = OH_AudioCodec_CreateByMime(OH_AVCODEC_MIMETYPE_AUDIO_APE, false);
     if (encodersource == nullptr) {
         return false;
     }
@@ -393,18 +393,18 @@ bool AudioAPESetParameterFuzzTest(const uint8_t *data, size_t size)
     return true;
 }
 
-bool AudioOPUSSetParameterFuzzTest(const uint8_t *data, size_t size)
+bool AudioOPUSSetParameterFuzzTest(const uint8_t* data, size_t size)
 {
     if (size < sizeof(int64_t)) {
         return false;
     }
-    OH_AVCodec *decodersource =  OH_AudioCodec_CreateByMime(OH_AVCODEC_MIMETYPE_AUDIO_OPUS, true);
+    OH_AVCodec* decodersource = OH_AudioCodec_CreateByMime(OH_AVCODEC_MIMETYPE_AUDIO_OPUS, true);
     if (decodersource == nullptr) {
         return false;
     }
-    int32_t intData = *reinterpret_cast<const int32_t *>(data);
-    int64_t longData = *reinterpret_cast<const int64_t *>(data);
-    OH_AVFormat *format = OH_AVFormat_Create();
+    int32_t intData = *reinterpret_cast<const int32_t*>(data);
+    int64_t longData = *reinterpret_cast<const int64_t*>(data);
+    OH_AVFormat* format = OH_AVFormat_Create();
     OH_AVFormat_SetIntValue(format, OH_MD_KEY_AUD_CHANNEL_COUNT, intData);
     OH_AVFormat_SetIntValue(format, OH_MD_KEY_AUD_SAMPLE_RATE, intData);
     OH_AVFormat_SetLongValue(format, OH_MD_KEY_BITRATE, longData);
@@ -421,7 +421,7 @@ bool AudioOPUSSetParameterFuzzTest(const uint8_t *data, size_t size)
         format = nullptr;
     }
 
-    OH_AVCodec *encodersource =  OH_AudioCodec_CreateByMime(OH_AVCODEC_MIMETYPE_AUDIO_OPUS, false);
+    OH_AVCodec* encodersource = OH_AudioCodec_CreateByMime(OH_AVCODEC_MIMETYPE_AUDIO_OPUS, false);
     if (encodersource == nullptr) {
         return false;
     }
@@ -445,18 +445,18 @@ bool AudioOPUSSetParameterFuzzTest(const uint8_t *data, size_t size)
     return true;
 }
 
-bool AudioG711SetParameterFuzzTest(const uint8_t *data, size_t size)
+bool AudioG711SetParameterFuzzTest(const uint8_t* data, size_t size)
 {
     if (size < sizeof(int64_t)) {
         return false;
     }
-    OH_AVCodec *decodersource =  OH_AudioCodec_CreateByMime(OH_AVCODEC_MIMETYPE_AUDIO_G711MU, true);
+    OH_AVCodec* decodersource = OH_AudioCodec_CreateByMime(OH_AVCODEC_MIMETYPE_AUDIO_G711MU, true);
     if (decodersource == nullptr) {
         return false;
     }
-    int32_t intData = *reinterpret_cast<const int32_t *>(data);
-    int64_t longData = *reinterpret_cast<const int64_t *>(data);
-    OH_AVFormat *format = OH_AVFormat_Create();
+    int32_t intData = *reinterpret_cast<const int32_t*>(data);
+    int64_t longData = *reinterpret_cast<const int64_t*>(data);
+    OH_AVFormat* format = OH_AVFormat_Create();
     OH_AVFormat_SetIntValue(format, OH_MD_KEY_AUD_CHANNEL_COUNT, intData);
     OH_AVFormat_SetIntValue(format, OH_MD_KEY_AUD_SAMPLE_RATE, intData);
     OH_AVFormat_SetLongValue(format, OH_MD_KEY_BITRATE, longData);
@@ -473,7 +473,7 @@ bool AudioG711SetParameterFuzzTest(const uint8_t *data, size_t size)
         format = nullptr;
     }
 
-    OH_AVCodec *encodersource =  OH_AudioCodec_CreateByMime(OH_AVCODEC_MIMETYPE_AUDIO_G711MU, false);
+    OH_AVCodec* encodersource = OH_AudioCodec_CreateByMime(OH_AVCODEC_MIMETYPE_AUDIO_G711MU, false);
     if (encodersource == nullptr) {
         return false;
     }
@@ -497,18 +497,18 @@ bool AudioG711SetParameterFuzzTest(const uint8_t *data, size_t size)
     return true;
 }
 
-bool AudioVividSetParameterFuzzTest(const uint8_t *data, size_t size)
+bool AudioVividSetParameterFuzzTest(const uint8_t* data, size_t size)
 {
     if (size < sizeof(int64_t)) {
         return false;
     }
-    OH_AVCodec *decodersource =  OH_AudioCodec_CreateByMime(OH_AVCODEC_MIMETYPE_AUDIO_VIVID, true);
+    OH_AVCodec* decodersource = OH_AudioCodec_CreateByMime(OH_AVCODEC_MIMETYPE_AUDIO_VIVID, true);
     if (decodersource == nullptr) {
         return false;
     }
-    int32_t intData = *reinterpret_cast<const int32_t *>(data);
-    int64_t longData = *reinterpret_cast<const int64_t *>(data);
-    OH_AVFormat *format = OH_AVFormat_Create();
+    int32_t intData = *reinterpret_cast<const int32_t*>(data);
+    int64_t longData = *reinterpret_cast<const int64_t*>(data);
+    OH_AVFormat* format = OH_AVFormat_Create();
     OH_AVFormat_SetIntValue(format, OH_MD_KEY_AUD_CHANNEL_COUNT, intData);
     OH_AVFormat_SetIntValue(format, OH_MD_KEY_AUD_SAMPLE_RATE, intData);
     OH_AVFormat_SetLongValue(format, OH_MD_KEY_BITRATE, longData);
@@ -530,7 +530,7 @@ bool AudioVividSetParameterFuzzTest(const uint8_t *data, size_t size)
 } // namespace OHOS
 
 /* Fuzzer entry point */
-extern "C" int LLVMFuzzerTestOneInput(const uint8_t *data, size_t size)
+extern "C" int LLVMFuzzerTestOneInput(const uint8_t* data, size_t size)
 {
     /* Run your code on data */
     OHOS::AudioAACSetParameterFuzzTest(data, size);

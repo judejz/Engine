@@ -39,12 +39,12 @@ using std::size_t;
 using std::string;
 using std::vector;
 using std::weak_ptr;
-PlatformAdp &PluginMgr::platformAdp_ = DelayedRefSingleton<PlatformAdp>::GetInstance();
+PlatformAdp& PluginMgr::platformAdp_ = DelayedRefSingleton<PlatformAdp>::GetInstance();
 
-uint32_t PluginMgr::Register(const vector<string> &canonicalPaths)
+uint32_t PluginMgr::Register(const vector<string>& canonicalPaths)
 {
     if (canonicalPaths.empty()) {
-        const vector<string> &metadata = OHOS::MultimediaPlugin::META_DATA;
+        const vector<string>& metadata = OHOS::MultimediaPlugin::META_DATA;
         for (size_t i = 0; i < metadata.size(); i++) {
             uint32_t errorCode = RegisterPlugin(metadata[i]);
             if (errorCode != SUCCESS) {
@@ -56,7 +56,7 @@ uint32_t PluginMgr::Register(const vector<string> &canonicalPaths)
 
     bool pathTraversed = false;
     uint32_t errorCode = SUCCESS;
-    for (const string &path : canonicalPaths) {
+    for (const string& path : canonicalPaths) {
         uint32_t result = TraverseFiles(path);
         if (result == SUCCESS) {
             pathTraversed = true;
@@ -76,13 +76,11 @@ uint32_t PluginMgr::Register(const vector<string> &canonicalPaths)
 }
 
 // ------------------------------- private method -------------------------------
-PluginMgr::PluginMgr()
-{}
+PluginMgr::PluginMgr() {}
 
-PluginMgr::~PluginMgr()
-{}
+PluginMgr::~PluginMgr() {}
 
-uint32_t PluginMgr::TraverseFiles(const string &canonicalPath)
+uint32_t PluginMgr::TraverseFiles(const string& canonicalPath)
 {
     bool noTarget = true;
     vector<string> strFiles;
@@ -93,7 +91,7 @@ uint32_t PluginMgr::TraverseFiles(const string &canonicalPath)
     }
 
     string libraryPath;
-    for (const auto &file : strFiles) {
+    for (const auto& file : strFiles) {
         if (!CheckPluginMetaFile(file, libraryPath)) {
             continue;
         }
@@ -111,7 +109,7 @@ uint32_t PluginMgr::TraverseFiles(const string &canonicalPath)
     return SUCCESS;
 }
 
-bool PluginMgr::CheckPluginMetaFile(const string &candidateFile, string &libraryPath)
+bool PluginMgr::CheckPluginMetaFile(const string& candidateFile, string& libraryPath)
 {
 #ifdef _WIN32
     const string libraryFileSuffix = "dll";
@@ -123,7 +121,7 @@ bool PluginMgr::CheckPluginMetaFile(const string &candidateFile, string &library
     return CheckPluginMetaFile(candidateFile, libraryPath, libraryFileSuffix);
 }
 
-bool PluginMgr::CheckPluginMetaFile(const string &candidateFile, string &libraryPath, const string &libraryFileSuffix)
+bool PluginMgr::CheckPluginMetaFile(const string& candidateFile, string& libraryPath, const string& libraryFileSuffix)
 {
     const string meatedataFileSuffix = "pluginmeta";
     string fileExt = ExtractFileExt(candidateFile);
@@ -177,7 +175,7 @@ bool PluginMgr::CheckPluginMetaFile(const string &candidateFile, string &library
     return true;
 }
 
-uint32_t PluginMgr::RegisterPlugin(const string &metadataPath, string &&libraryPath)
+uint32_t PluginMgr::RegisterPlugin(const string& metadataPath, string&& libraryPath)
 {
     auto iter = plugins_.find(&libraryPath);
     if (iter != plugins_.end()) {
@@ -208,7 +206,7 @@ uint32_t PluginMgr::RegisterPlugin(const string &metadataPath, string &&libraryP
     }
     metadata.close();
 
-    const std::string &key = plugin->GetLibraryPath();
+    const std::string& key = plugin->GetLibraryPath();
     if (key.empty()) {
         IMAGE_LOGE("get empty libraryPath.");
         return ERR_INTERNAL;
@@ -223,7 +221,7 @@ uint32_t PluginMgr::RegisterPlugin(const string &metadataPath, string &&libraryP
     return SUCCESS;
 }
 
-uint32_t PluginMgr::RegisterPlugin(const string &metadataJson)
+uint32_t PluginMgr::RegisterPlugin(const string& metadataJson)
 {
     if (metadataJson.empty() || !nlohmann::json::accept(metadataJson)) {
         IMAGE_LOGE("metadataJson not match, %{public}s", metadataJson.c_str());
@@ -261,7 +259,7 @@ uint32_t PluginMgr::RegisterPlugin(const string &metadataJson)
         return regRet;
     }
 
-    const std::string &key = crossPlugin->GetLibraryPath();
+    const std::string& key = crossPlugin->GetLibraryPath();
     if (key.empty()) {
         IMAGE_LOGE("get empty libraryPath.");
         return ERR_INTERNAL;

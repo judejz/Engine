@@ -23,7 +23,7 @@
  *
  * @since 12
  */
- 
+
 /**
  * @file qos.h
  *
@@ -107,8 +107,8 @@ int OH_QoS_ResetThreadQoS();
  * @see QoS_Level
  * @since 12
  */
-int OH_QoS_GetThreadQoS(QoS_Level *level);
+int OH_QoS_GetThreadQoS(QoS_Level* level);
 #ifdef __cplusplus
 };
 #endif
-#endif //QOS_H
+#endif // QOS_H

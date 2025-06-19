@@ -26,13 +26,13 @@ bool IsSpecialType(int32_t keyCode, SpecialType type)
     return (it->second == SpecialType::SPECIAL_ALL || it->second == type);
 }
 
-bool GetBusinessId(const cJSON* jsonData, std::string &businessIdValue, std::vector<std::string> &businessIds)
+bool GetBusinessId(const cJSON* jsonData, std::string& businessIdValue, std::vector<std::string>& businessIds)
 {
     if (!cJSON_IsObject(jsonData)) {
         MMI_HILOGE("jsonData is not object");
         return false;
     }
-    cJSON *businessId = cJSON_GetObjectItemCaseSensitive(jsonData, "businessId");
+    cJSON* businessId = cJSON_GetObjectItemCaseSensitive(jsonData, "businessId");
     if (!cJSON_IsString(businessId)) {
         MMI_HILOGE("businessId is not string");
         return false;
@@ -42,7 +42,7 @@ bool GetBusinessId(const cJSON* jsonData, std::string &businessIdValue, std::vec
     return true;
 }
 
-bool GetPreKeys(const cJSON* jsonData, ShortcutKey &shortcutKey)
+bool GetPreKeys(const cJSON* jsonData, ShortcutKey& shortcutKey)
 {
     if (!cJSON_IsObject(jsonData)) {
         MMI_HILOGE("jsonData is not object");
@@ -59,7 +59,7 @@ bool GetPreKeys(const cJSON* jsonData, ShortcutKey &shortcutKey)
         return false;
     }
     for (int32_t i = 0; i < preKeySize; ++i) {
-        cJSON *preKeyJson = cJSON_GetArrayItem(preKey, i);
+        cJSON* preKeyJson = cJSON_GetArrayItem(preKey, i);
         if (!cJSON_IsNumber(preKeyJson)) {
             MMI_HILOGE("preKeyJson is not number");
             return false;
@@ -76,19 +76,18 @@ bool GetPreKeys(const cJSON* jsonData, ShortcutKey &shortcutKey)
     return true;
 }
 
-bool GetTrigger(const cJSON* jsonData, int32_t &triggerType)
+bool GetTrigger(const cJSON* jsonData, int32_t& triggerType)
 {
     if (!cJSON_IsObject(jsonData)) {
         MMI_HILOGE("jsonData is not object");
         return false;
     }
-    cJSON *trigger = cJSON_GetObjectItemCaseSensitive(jsonData, "trigger");
+    cJSON* trigger = cJSON_GetObjectItemCaseSensitive(jsonData, "trigger");
     if (!cJSON_IsString(trigger)) {
         MMI_HILOGE("trigger is not string");
         return false;
     }
-    if (((std::strcmp(trigger->valuestring, "key_up") != 0)
-        && (std::strcmp(trigger->valuestring, "key_down") != 0))) {
+    if (((std::strcmp(trigger->valuestring, "key_up") != 0) && (std::strcmp(trigger->valuestring, "key_down") != 0))) {
         MMI_HILOGE("trigger must be one of [key_up, key_down]");
         return false;
     }
@@ -100,13 +99,13 @@ bool GetTrigger(const cJSON* jsonData, int32_t &triggerType)
     return true;
 }
 
-bool GetKeyDownDuration(const cJSON* jsonData, int32_t &keyDownDurationInt)
+bool GetKeyDownDuration(const cJSON* jsonData, int32_t& keyDownDurationInt)
 {
     if (!cJSON_IsObject(jsonData)) {
         MMI_HILOGE("jsonData is not object");
         return false;
     }
-    cJSON *keyDownDuration = cJSON_GetObjectItemCaseSensitive(jsonData, "keyDownDuration");
+    cJSON* keyDownDuration = cJSON_GetObjectItemCaseSensitive(jsonData, "keyDownDuration");
     if (!cJSON_IsNumber(keyDownDuration)) {
         MMI_HILOGE("keyDownDuration is not number");
         return false;
@@ -119,13 +118,13 @@ bool GetKeyDownDuration(const cJSON* jsonData, int32_t &keyDownDurationInt)
     return true;
 }
 
-bool GetKeyFinalKey(const cJSON* jsonData, int32_t &finalKeyInt)
+bool GetKeyFinalKey(const cJSON* jsonData, int32_t& finalKeyInt)
 {
     if (!cJSON_IsObject(jsonData)) {
         MMI_HILOGE("jsonData is not object");
         return false;
     }
-    cJSON *finalKey = cJSON_GetObjectItemCaseSensitive(jsonData, "finalKey");
+    cJSON* finalKey = cJSON_GetObjectItemCaseSensitive(jsonData, "finalKey");
     if (!cJSON_IsNumber(finalKey)) {
         MMI_HILOGE("finalKey must be number");
         return false;
@@ -134,25 +133,25 @@ bool GetKeyFinalKey(const cJSON* jsonData, int32_t &finalKeyInt)
     return true;
 }
 
-void GetKeyVal(const cJSON* json, const std::string &key, std::string &value)
+void GetKeyVal(const cJSON* json, const std::string& key, std::string& value)
 {
     if (!cJSON_IsObject(json)) {
         MMI_HILOGE("json is not object");
         return;
     }
-    cJSON *valueJson = cJSON_GetObjectItemCaseSensitive(json, key.c_str());
+    cJSON* valueJson = cJSON_GetObjectItemCaseSensitive(json, key.c_str());
     if (cJSON_IsString(valueJson)) {
         value = valueJson->valuestring;
     }
 }
 
-bool GetEntities(const cJSON* jsonAbility, Ability &ability)
+bool GetEntities(const cJSON* jsonAbility, Ability& ability)
 {
     if (!cJSON_IsObject(jsonAbility)) {
         MMI_HILOGE("jsonAbility is not object");
         return false;
     }
-    cJSON *entities = cJSON_GetObjectItemCaseSensitive(jsonAbility, "entities");
+    cJSON* entities = cJSON_GetObjectItemCaseSensitive(jsonAbility, "entities");
     if (entities == nullptr) {
         return true;
     }
@@ -172,13 +171,13 @@ bool GetEntities(const cJSON* jsonAbility, Ability &ability)
     return true;
 }
 
-bool GetParams(const cJSON* jsonAbility, Ability &ability)
+bool GetParams(const cJSON* jsonAbility, Ability& ability)
 {
     if (!cJSON_IsObject(jsonAbility)) {
         MMI_HILOGE("jsonAbility is not object");
         return false;
     }
-    cJSON *params = cJSON_GetObjectItemCaseSensitive(jsonAbility, "params");
+    cJSON* params = cJSON_GetObjectItemCaseSensitive(jsonAbility, "params");
     if (params == nullptr) {
         return true;
     }
@@ -211,7 +210,7 @@ bool GetParams(const cJSON* jsonAbility, Ability &ability)
     return true;
 }
 
-bool PackageAbility(const cJSON* jsonAbility, Ability &ability)
+bool PackageAbility(const cJSON* jsonAbility, Ability& ability)
 {
     if (!cJSON_IsObject(jsonAbility)) {
         MMI_HILOGE("JsonAbility is not object");
@@ -235,7 +234,7 @@ bool PackageAbility(const cJSON* jsonAbility, Ability &ability)
     return true;
 }
 
-bool ConvertToShortcutKey(const cJSON* jsonData, ShortcutKey &shortcutKey, std::vector<std::string> &businessIds)
+bool ConvertToShortcutKey(const cJSON* jsonData, ShortcutKey& shortcutKey, std::vector<std::string>& businessIds)
 {
     if (!cJSON_IsObject(jsonData)) {
         MMI_HILOGE("jsonData is not object");
@@ -263,7 +262,7 @@ bool ConvertToShortcutKey(const cJSON* jsonData, ShortcutKey &shortcutKey, std::
 
     GetKeyVal(jsonData, "statusConfig", shortcutKey.statusConfig);
 
-    cJSON *ability = cJSON_GetObjectItemCaseSensitive(jsonData, "ability");
+    cJSON* ability = cJSON_GetObjectItemCaseSensitive(jsonData, "ability");
     if (!cJSON_IsObject(ability)) {
         MMI_HILOGE("ability is not object");
         return false;
@@ -275,13 +274,13 @@ bool ConvertToShortcutKey(const cJSON* jsonData, ShortcutKey &shortcutKey, std::
     return true;
 }
 
-bool GetKeyCode(const cJSON* jsonData, int32_t &keyCodeInt)
+bool GetKeyCode(const cJSON* jsonData, int32_t& keyCodeInt)
 {
     if (!cJSON_IsObject(jsonData)) {
         MMI_HILOGE("jsonData is not object");
         return false;
     }
-    cJSON *keyCode = cJSON_GetObjectItemCaseSensitive(jsonData, "keyCode");
+    cJSON* keyCode = cJSON_GetObjectItemCaseSensitive(jsonData, "keyCode");
     if (!cJSON_IsNumber(keyCode)) {
         MMI_HILOGE("keyCode is not number");
         return false;
@@ -294,13 +293,13 @@ bool GetKeyCode(const cJSON* jsonData, int32_t &keyCodeInt)
     return true;
 }
 
-bool GetKeyAction(const cJSON* jsonData, int32_t &keyActionInt)
+bool GetKeyAction(const cJSON* jsonData, int32_t& keyActionInt)
 {
     if (!cJSON_IsObject(jsonData)) {
         MMI_HILOGE("jsonData is not object");
         return false;
     }
-    cJSON *keyAction = cJSON_GetObjectItemCaseSensitive(jsonData, "keyAction");
+    cJSON* keyAction = cJSON_GetObjectItemCaseSensitive(jsonData, "keyAction");
     if (!cJSON_IsNumber(keyAction)) {
         MMI_HILOGE("keyAction is not number");
         return false;
@@ -313,13 +312,13 @@ bool GetKeyAction(const cJSON* jsonData, int32_t &keyActionInt)
     return true;
 }
 
-bool GetDelay(const cJSON* jsonData, int64_t &delayInt)
+bool GetDelay(const cJSON* jsonData, int64_t& delayInt)
 {
     if (!cJSON_IsObject(jsonData)) {
         MMI_HILOGE("jsonData is not object");
         return false;
     }
-    cJSON *delay = cJSON_GetObjectItemCaseSensitive(jsonData, "delay");
+    cJSON* delay = cJSON_GetObjectItemCaseSensitive(jsonData, "delay");
     if (!cJSON_IsNumber(delay)) {
         MMI_HILOGE("delay is not number");
         return false;
@@ -332,13 +331,13 @@ bool GetDelay(const cJSON* jsonData, int64_t &delayInt)
     return true;
 }
 
-bool GetRepeatTimes(const cJSON* jsonData, int32_t &repeatTimesInt)
+bool GetRepeatTimes(const cJSON* jsonData, int32_t& repeatTimesInt)
 {
     if (!cJSON_IsObject(jsonData)) {
         MMI_HILOGE("GetRepeatTimes jsonData is not object");
         return false;
     }
-    cJSON *repeatTimes = cJSON_GetObjectItemCaseSensitive(jsonData, "times");
+    cJSON* repeatTimes = cJSON_GetObjectItemCaseSensitive(jsonData, "times");
     if (!cJSON_IsNumber(repeatTimes)) {
         MMI_HILOGE("repeatTimes is not number");
         return false;
@@ -351,13 +350,13 @@ bool GetRepeatTimes(const cJSON* jsonData, int32_t &repeatTimesInt)
     return true;
 }
 
-bool GetAbilityStartDelay(const cJSON* jsonData, int64_t &abilityStartDelayInt)
+bool GetAbilityStartDelay(const cJSON* jsonData, int64_t& abilityStartDelayInt)
 {
     if (!cJSON_IsObject(jsonData)) {
         MMI_HILOGE("jsonData is not object");
         return false;
     }
-    cJSON *abilityStartDelay = cJSON_GetObjectItemCaseSensitive(jsonData, "abilityStartDelay");
+    cJSON* abilityStartDelay = cJSON_GetObjectItemCaseSensitive(jsonData, "abilityStartDelay");
     if (!cJSON_IsNumber(abilityStartDelay)) {
         MMI_HILOGE("abilityStartDelay is not number");
         return false;
@@ -370,7 +369,7 @@ bool GetAbilityStartDelay(const cJSON* jsonData, int64_t &abilityStartDelayInt)
     return true;
 }
 
-bool PackageSequenceKey(const cJSON* sequenceKeysJson, SequenceKey &sequenceKey)
+bool PackageSequenceKey(const cJSON* sequenceKeysJson, SequenceKey& sequenceKey)
 {
     if (!cJSON_IsObject(sequenceKeysJson)) {
         MMI_HILOGE("sequenceKeysJson is not object");
@@ -391,7 +390,7 @@ bool PackageSequenceKey(const cJSON* sequenceKeysJson, SequenceKey &sequenceKey)
     return true;
 }
 
-bool GetSequenceKeys(const cJSON* jsonData, Sequence &sequence)
+bool GetSequenceKeys(const cJSON* jsonData, Sequence& sequence)
 {
     if (!cJSON_IsObject(jsonData)) {
         MMI_HILOGE("jsonData is not object");
@@ -408,7 +407,7 @@ bool GetSequenceKeys(const cJSON* jsonData, Sequence &sequence)
         return false;
     }
     for (int32_t i = 0; i < sequenceKeysSize; ++i) {
-        cJSON *sequenceKeysJson = cJSON_GetArrayItem(sequenceKeys, i);
+        cJSON* sequenceKeysJson = cJSON_GetArrayItem(sequenceKeys, i);
         if (!cJSON_IsObject(sequenceKeysJson)) {
             MMI_HILOGE("sequenceKeysJson is not object");
             return false;
@@ -423,7 +422,7 @@ bool GetSequenceKeys(const cJSON* jsonData, Sequence &sequence)
     return true;
 }
 
-bool IsSequenceKeysValid(const Sequence &sequence)
+bool IsSequenceKeysValid(const Sequence& sequence)
 {
     if (sequence.sequenceKeys.empty()) {
         MMI_HILOGE("sequenceKeys can not be empty");
@@ -455,7 +454,7 @@ bool IsSequenceKeysValid(const Sequence &sequence)
     return true;
 }
 
-bool ConvertToKeySequence(const cJSON* jsonData, Sequence &sequence)
+bool ConvertToKeySequence(const cJSON* jsonData, Sequence& sequence)
 {
     if (!cJSON_IsObject(jsonData)) {
         MMI_HILOGE("jsonData is not object");
@@ -476,7 +475,7 @@ bool ConvertToKeySequence(const cJSON* jsonData, Sequence &sequence)
 
     GetKeyVal(jsonData, "statusConfig", sequence.statusConfig);
 
-    cJSON *ability = cJSON_GetObjectItemCaseSensitive(jsonData, "ability");
+    cJSON* ability = cJSON_GetObjectItemCaseSensitive(jsonData, "ability");
     if (!cJSON_IsObject(ability)) {
         MMI_HILOGE("ability is not object");
         return false;
@@ -488,23 +487,23 @@ bool ConvertToKeySequence(const cJSON* jsonData, Sequence &sequence)
     return true;
 }
 
-bool ConvertToExcludeKey(const cJSON* jsonData, ExcludeKey &exKey)
+bool ConvertToExcludeKey(const cJSON* jsonData, ExcludeKey& exKey)
 {
-    cJSON *keyCodeJson = cJSON_GetObjectItemCaseSensitive(jsonData, "keyCode");
+    cJSON* keyCodeJson = cJSON_GetObjectItemCaseSensitive(jsonData, "keyCode");
     if (!cJSON_IsNumber(keyCodeJson)) {
         MMI_HILOGE("keyCodeJson is not number");
         return false;
     }
     exKey.keyCode = keyCodeJson->valueint;
 
-    cJSON *keyActionJson = cJSON_GetObjectItemCaseSensitive(jsonData, "keyAction");
+    cJSON* keyActionJson = cJSON_GetObjectItemCaseSensitive(jsonData, "keyAction");
     if (!cJSON_IsNumber(keyActionJson)) {
         MMI_HILOGE("keyActionJson is not number");
         return false;
     }
     exKey.keyAction = keyActionJson->valueint;
 
-    cJSON *delayJson = cJSON_GetObjectItemCaseSensitive(jsonData, "delay");
+    cJSON* delayJson = cJSON_GetObjectItemCaseSensitive(jsonData, "delay");
     if (!cJSON_IsNumber(delayJson)) {
         MMI_HILOGE("delayJson is not number");
         return false;
@@ -514,7 +513,7 @@ bool ConvertToExcludeKey(const cJSON* jsonData, ExcludeKey &exKey)
     return true;
 }
 
-bool ConvertToKeyRepeat(const cJSON* jsonData, RepeatKey &repeatKey)
+bool ConvertToKeyRepeat(const cJSON* jsonData, RepeatKey& repeatKey)
 {
     if (!cJSON_IsObject(jsonData)) {
         MMI_HILOGE("jsonData is not object");
@@ -538,7 +537,7 @@ bool ConvertToKeyRepeat(const cJSON* jsonData, RepeatKey &repeatKey)
 
     GetKeyVal(jsonData, "statusConfig", repeatKey.statusConfig);
 
-    cJSON *ability = cJSON_GetObjectItemCaseSensitive(jsonData, "ability");
+    cJSON* ability = cJSON_GetObjectItemCaseSensitive(jsonData, "ability");
     if (!cJSON_IsObject(ability)) {
         MMI_HILOGE("ability is not object");
         return false;
@@ -563,8 +562,8 @@ std::string GenerateKey(const ShortcutKey& key)
     return std::string(ss.str());
 }
 
-bool ParseShortcutKeys(const JsonParser& parser, std::map<std::string, ShortcutKey>& shortcutKeyMap,
-    std::vector<std::string>& businessIds)
+bool ParseShortcutKeys(
+    const JsonParser& parser, std::map<std::string, ShortcutKey>& shortcutKeyMap, std::vector<std::string>& businessIds)
 {
     cJSON* shortkeys = cJSON_GetObjectItemCaseSensitive(parser.json_, "Shortkeys");
     if (!cJSON_IsArray(shortkeys)) {
@@ -574,7 +573,7 @@ bool ParseShortcutKeys(const JsonParser& parser, std::map<std::string, ShortcutK
     int32_t shortkeysSize = cJSON_GetArraySize(shortkeys);
     for (int32_t i = 0; i < shortkeysSize; ++i) {
         ShortcutKey shortcutKey;
-        cJSON *shortkey = cJSON_GetArrayItem(shortkeys, i);
+        cJSON* shortkey = cJSON_GetArrayItem(shortkeys, i);
         if (!cJSON_IsObject(shortkey)) {
             continue;
         }
@@ -601,7 +600,7 @@ bool ParseSequences(const JsonParser& parser, std::vector<Sequence>& sequenceVec
     int32_t sequencesSize = cJSON_GetArraySize(sequences);
     for (int32_t i = 0; i < sequencesSize; ++i) {
         Sequence seq;
-        cJSON *sequence = cJSON_GetArrayItem(sequences, i);
+        cJSON* sequence = cJSON_GetArrayItem(sequences, i);
         if (!cJSON_IsObject(sequence)) {
             continue;
         }
@@ -623,7 +622,7 @@ bool ParseExcludeKeys(const JsonParser& parser, std::vector<ExcludeKey>& exclude
     int32_t excludeKeysSize = cJSON_GetArraySize(excludeKeys);
     for (int32_t i = 0; i < excludeKeysSize; ++i) {
         ExcludeKey exKey;
-        cJSON *keyJson = cJSON_GetArrayItem(excludeKeys, i);
+        cJSON* keyJson = cJSON_GetArrayItem(excludeKeys, i);
         if (!cJSON_IsObject(keyJson)) {
             continue;
         }
@@ -644,7 +643,7 @@ bool ParseRepeatKeys(const JsonParser& parser, std::vector<RepeatKey>& repeatKey
     }
     int32_t repeatKeysSize = cJSON_GetArraySize(repeatKeys);
     for (int32_t i = 0; i < repeatKeysSize; i++) {
-        cJSON *repeatKey = cJSON_GetArrayItem(repeatKeys, i);
+        cJSON* repeatKey = cJSON_GetArrayItem(repeatKeys, i);
         if (!cJSON_IsObject(repeatKey)) {
             continue;
         }
@@ -660,7 +659,7 @@ bool ParseRepeatKeys(const JsonParser& parser, std::vector<RepeatKey>& repeatKey
 
 bool ParseTwoFingerGesture(const JsonParser& parser, TwoFingerGesture& gesture)
 {
-    cJSON *jsonData = cJSON_GetObjectItemCaseSensitive(parser.json_, "TwoFingerGesture");
+    cJSON* jsonData = cJSON_GetObjectItemCaseSensitive(parser.json_, "TwoFingerGesture");
     if (!cJSON_IsObject(jsonData)) {
         MMI_HILOGE("TwoFingerGesture is not object");
         return false;
@@ -669,7 +668,7 @@ bool ParseTwoFingerGesture(const JsonParser& parser, TwoFingerGesture& gesture)
         MMI_HILOGE("Get abilityStartDelay failed");
         return false;
     }
-    cJSON *ability = cJSON_GetObjectItemCaseSensitive(jsonData, "ability");
+    cJSON* ability = cJSON_GetObjectItemCaseSensitive(jsonData, "ability");
     if (!cJSON_IsObject(ability)) {
         MMI_HILOGE("ability is not object");
         return false;
@@ -682,14 +681,14 @@ bool ParseTwoFingerGesture(const JsonParser& parser, TwoFingerGesture& gesture)
     return true;
 }
 
-bool IsPackageKnuckleGesture(const cJSON* jsonData, const std::string knuckleGesture, Ability &launchAbility)
+bool IsPackageKnuckleGesture(const cJSON* jsonData, const std::string knuckleGesture, Ability& launchAbility)
 {
-    cJSON *knuckleGestureData = cJSON_GetObjectItemCaseSensitive(jsonData, knuckleGesture.c_str());
+    cJSON* knuckleGestureData = cJSON_GetObjectItemCaseSensitive(jsonData, knuckleGesture.c_str());
     if (!cJSON_IsObject(knuckleGestureData)) {
         MMI_HILOGE("KnuckleGestureData is not object");
         return false;
     }
-    cJSON *ability = cJSON_GetObjectItemCaseSensitive(knuckleGestureData, "ability");
+    cJSON* ability = cJSON_GetObjectItemCaseSensitive(knuckleGestureData, "ability");
     if (!cJSON_IsObject(ability)) {
         MMI_HILOGE("Ability is not object");
         return false;
@@ -701,9 +700,9 @@ bool IsPackageKnuckleGesture(const cJSON* jsonData, const std::string knuckleGes
     return true;
 }
 
-bool IsParseKnuckleGesture(const JsonParser &parser, const std::string ability, KnuckleGesture &knuckleGesture)
+bool IsParseKnuckleGesture(const JsonParser& parser, const std::string ability, KnuckleGesture& knuckleGesture)
 {
-    cJSON *jsonData = cJSON_GetObjectItemCaseSensitive(parser.json_, "KnuckleGesture");
+    cJSON* jsonData = cJSON_GetObjectItemCaseSensitive(parser.json_, "KnuckleGesture");
     if (!cJSON_IsObject(jsonData)) {
         MMI_HILOGE("KnuckleGesture is not object");
         return false;
@@ -722,7 +721,7 @@ float AbsDiff(KnuckleGesture knuckleGesture, const std::shared_ptr<PointerEvent>
     PointerEvent::PointerItem item;
     pointerEvent->GetPointerItem(id, item);
     return static_cast<float>(sqrt(pow(knuckleGesture.lastDownPointer.x - item.GetDisplayX(), POW_SQUARE) +
-        pow(knuckleGesture.lastDownPointer.y  - item.GetDisplayY(), POW_SQUARE)));
+                                   pow(knuckleGesture.lastDownPointer.y - item.GetDisplayY(), POW_SQUARE)));
 }
 
 bool IsEqual(float f1, float f2)
@@ -730,9 +729,9 @@ bool IsEqual(float f1, float f2)
     return (std::fabs(f1 - f2) <= std::numeric_limits<double>::epsilon());
 }
 
-bool ParseMultiFingersTap(const JsonParser &parser, const std::string ability, MultiFingersTap &mulFingersTap)
+bool ParseMultiFingersTap(const JsonParser& parser, const std::string ability, MultiFingersTap& mulFingersTap)
 {
-    cJSON *jsonData = cJSON_GetObjectItemCaseSensitive(parser.json_, "TouchPadMultiFingersTap");
+    cJSON* jsonData = cJSON_GetObjectItemCaseSensitive(parser.json_, "TouchPadMultiFingersTap");
     if (!cJSON_IsObject(jsonData)) {
         MMI_HILOGE("MultiFingersTap is not object");
         return false;

@@ -18,12 +18,9 @@
 namespace OHOS ::NativeRdb {
 BaseTransaction::BaseTransaction(int id)
     : allBeforeSuccessful(true), markedSuccessful(false), childFailure(false), type(ROLLBACK_SELF), id(id)
-{
-}
+{}
 
-BaseTransaction::~BaseTransaction()
-{
-}
+BaseTransaction::~BaseTransaction() {}
 
 bool BaseTransaction::IsAllBeforeSuccessful() const
 {

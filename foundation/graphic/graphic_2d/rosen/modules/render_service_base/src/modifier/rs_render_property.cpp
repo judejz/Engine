@@ -381,8 +381,7 @@ void RSRenderProperty<Vector4f>::Dump(std::string& out) const
 
 template<>
 void RSRenderProperty<Quaternion>::Dump(std::string& out) const
-{
-}
+{}
 
 template<>
 void RSRenderProperty<Vector2f>::Dump(std::string& out) const
@@ -394,8 +393,7 @@ void RSRenderProperty<Vector2f>::Dump(std::string& out) const
 
 template<>
 void RSRenderProperty<Matrix3f>::Dump(std::string& out) const
-{
-}
+{}
 
 template<>
 void RSRenderProperty<Color>::Dump(std::string& out) const
@@ -409,18 +407,15 @@ void RSRenderProperty<Color>::Dump(std::string& out) const
 
 template<>
 void RSRenderProperty<std::shared_ptr<RSFilter>>::Dump(std::string& out) const
-{
-}
+{}
 
 template<>
 void RSRenderProperty<Vector4<Color>>::Dump(std::string& out) const
-{
-}
+{}
 
 template<>
 void RSRenderProperty<RRect>::Dump(std::string& out) const
-{
-}
+{}
 
 template<>
 void RSRenderProperty<Drawing::DrawCmdListPtr>::Dump(std::string& out) const
@@ -535,7 +530,7 @@ bool RSRenderAnimatableProperty<std::shared_ptr<RSFilter>>::IsNearEqual(
         return filter->IsNearEqual(otherFilter, zeroThreshold);
     } else if ((filter == nullptr) && (otherFilter == nullptr)) {
         ROSEN_LOGE("RSRenderAnimatableProperty<std::shared_ptr<RSFilter>>::IsNearEqual: "
-            "both values compared are null Pointers!");
+                   "both values compared are null Pointers!");
         return true;
     } else if (filter == nullptr) {
         ROSEN_LOGE(
@@ -543,7 +538,7 @@ bool RSRenderAnimatableProperty<std::shared_ptr<RSFilter>>::IsNearEqual(
         return otherFilter->IsNearZero(zeroThreshold);
     } else {
         ROSEN_LOGE("RSRenderAnimatableProperty<std::shared_ptr<RSFilter>>::IsNearEqual: "
-            "the value of the comparison is a null pointer!");
+                   "the value of the comparison is a null pointer!");
         return filter->IsNearZero(zeroThreshold);
     }
 }
@@ -594,7 +589,7 @@ bool RSRenderAnimatableProperty<std::shared_ptr<RSFilter>>::IsEqual(
         return filter->IsEqual(otherFilter);
     } else if ((filter == nullptr) && (otherFilter == nullptr)) {
         ROSEN_LOGE("RSRenderAnimatableProperty<std::shared_ptr<RSFilter>>::IsEqual: "
-            "both values compared are null Pointers!");
+                   "both values compared are null Pointers!");
         return true;
     } else if (filter == nullptr) {
         ROSEN_LOGE(
@@ -602,7 +597,7 @@ bool RSRenderAnimatableProperty<std::shared_ptr<RSFilter>>::IsEqual(
         return otherFilter->IsEqualZero();
     } else {
         ROSEN_LOGE("RSRenderAnimatableProperty<std::shared_ptr<RSFilter>>::IsEqual: "
-            "the value of the comparison is a null pointer!");
+                   "the value of the comparison is a null pointer!");
         return filter->IsEqualZero();
     }
 }

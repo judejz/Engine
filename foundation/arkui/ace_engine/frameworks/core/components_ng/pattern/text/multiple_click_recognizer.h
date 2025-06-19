@@ -82,5 +82,5 @@ private:
     Offset beginLocalLocation_;
     Offset beginGlobalLocation_;
 };
-}
+} // namespace OHOS::Ace::NG
 #endif // FOUNDATION_ACE_FRAMEWORKS_CORE_COMPONENTS_NG_PATTERN_TEXT_MULTIPLE_CLICK_RECOGNIZER_H

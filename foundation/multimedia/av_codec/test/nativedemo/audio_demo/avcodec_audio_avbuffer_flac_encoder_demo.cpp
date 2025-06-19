@@ -42,15 +42,14 @@ constexpr uint64_t CHANNEL_LAYOUT = AudioChannelLayout::STEREO;
 constexpr int32_t SAMPLE_FORMAT = AudioSampleFormat::SAMPLE_S16LE;
 constexpr int32_t COMPLIANCE_LEVEL = 0;
 constexpr int32_t DEFAULT_FRAME_BYTES = 1152;
-static std::map<uint32_t, uint32_t> FRAME_BYTES_MAP = {{8000, 576}, {16000, 1152}, {22050, 2304}, {24000, 2304},
-                                                       {32000, 2304}, {44100, 4608}, {48000, 4608}, {88200, 8192},
-                                                       {96000, 8192}};
+static std::map<uint32_t, uint32_t> FRAME_BYTES_MAP = { { 8000, 576 }, { 16000, 1152 }, { 22050, 2304 },
+    { 24000, 2304 }, { 32000, 2304 }, { 44100, 4608 }, { 48000, 4608 }, { 88200, 8192 }, { 96000, 8192 } };
 
 constexpr string_view INPUT_FILE_PATH = "/data/test/media/flac_2c_44100hz_261k.pcm";
 constexpr string_view OUTPUT_FILE_PATH = "/data/test/media/flac_encoder_test.flac";
 } // namespace
 
-static void OnError(OH_AVCodec *codec, int32_t errorCode, void *userData)
+static void OnError(OH_AVCodec* codec, int32_t errorCode, void* userData)
 {
     (void)codec;
     (void)errorCode;
@@ -58,7 +57,7 @@ static void OnError(OH_AVCodec *codec, int32_t errorCode, void *userData)
     cout << "Error received, errorCode:" << errorCode << endl;
 }
 
-static void OnOutputFormatChanged(OH_AVCodec *codec, OH_AVFormat *format, void *userData)
+static void OnOutputFormatChanged(OH_AVCodec* codec, OH_AVFormat* format, void* userData)
 {
     (void)codec;
     (void)format;
@@ -66,20 +65,20 @@ static void OnOutputFormatChanged(OH_AVCodec *codec, OH_AVFormat *format, void *
     cout << "OnOutputFormatChanged received" << endl;
 }
 
-static void OnInputBufferAvailable(OH_AVCodec *codec, uint32_t index, OH_AVBuffer *data, void *userData)
+static void OnInputBufferAvailable(OH_AVCodec* codec, uint32_t index, OH_AVBuffer* data, void* userData)
 {
     (void)codec;
-    AEncBufferSignal *signal = static_cast<AEncBufferSignal *>(userData);
+    AEncBufferSignal* signal = static_cast<AEncBufferSignal*>(userData);
     unique_lock<mutex> lock(signal->inMutex_);
     signal->inQueue_.push(index);
     signal->inBufferQueue_.push(data);
     signal->inCond_.notify_all();
 }
 
-static void OnOutputBufferAvailable(OH_AVCodec *codec, uint32_t index, OH_AVBuffer *data, void *userData)
+static void OnOutputBufferAvailable(OH_AVCodec* codec, uint32_t index, OH_AVBuffer* data, void* userData)
 {
     (void)codec;
-    AEncBufferSignal *signal = static_cast<AEncBufferSignal *>(userData);
+    AEncBufferSignal* signal = static_cast<AEncBufferSignal*>(userData);
     unique_lock<mutex> lock(signal->outMutex_);
     signal->outQueue_.push(index);
     signal->outBufferQueue_.push(data);
@@ -102,7 +101,7 @@ void AudioBufferFlacEncDemo::RunCase()
 
     DEMO_CHECK_AND_RETURN_LOG(CreateEnc() == AVCS_ERR_OK, "Fatal: CreateEnc fail");
 
-    OH_AVFormat *format = OH_AVFormat_Create();
+    OH_AVFormat* format = OH_AVFormat_Create();
     OH_AVFormat_SetIntValue(format, MediaDescriptionKey::MD_KEY_CHANNEL_COUNT.data(), CHANNEL_COUNT);
     OH_AVFormat_SetIntValue(format, MediaDescriptionKey::MD_KEY_SAMPLE_RATE.data(), SAMPLE_RATE);
     OH_AVFormat_SetLongValue(format, MediaDescriptionKey::MD_KEY_BITRATE.data(), BITS_RATE);
@@ -148,14 +147,14 @@ int32_t AudioBufferFlacEncDemo::CreateEnc()
     signal_ = new AEncBufferSignal();
     DEMO_CHECK_AND_RETURN_RET_LOG(signal_ != nullptr, AVCS_ERR_UNKNOWN, "Fatal: No memory");
 
-    cb_ = {&OnError, &OnOutputFormatChanged, &OnInputBufferAvailable, &OnOutputBufferAvailable};
+    cb_ = { &OnError, &OnOutputFormatChanged, &OnInputBufferAvailable, &OnOutputBufferAvailable };
     int32_t ret = OH_AudioCodec_RegisterCallback(audioEnc_, cb_, signal_);
     DEMO_CHECK_AND_RETURN_RET_LOG(ret == AVCS_ERR_OK, AVCS_ERR_UNKNOWN, "Fatal: SetCallback fail");
 
     return AVCS_ERR_OK;
 }
 
-int32_t AudioBufferFlacEncDemo::Configure(OH_AVFormat *format)
+int32_t AudioBufferFlacEncDemo::Configure(OH_AVFormat* format)
 {
     return OH_AudioCodec_Configure(audioEnc_, format);
 }
@@ -261,7 +260,7 @@ int32_t AudioBufferFlacEncDemo::Release()
     return OH_AudioCodec_Destroy(audioEnc_);
 }
 
-void AudioBufferFlacEncDemo::HandleEOS(const uint32_t &index)
+void AudioBufferFlacEncDemo::HandleEOS(const uint32_t& index)
 {
     OH_AudioCodec_PushInputBuffer(audioEnc_, index);
     signal_->inQueue_.pop();
@@ -294,20 +293,20 @@ void AudioBufferFlacEncDemo::InputFunc()
         uint32_t index = signal_->inQueue_.front();
         auto buffer = signal_->inBufferQueue_.front();
         DEMO_CHECK_AND_BREAK_LOG(buffer != nullptr, "Fatal: GetInputBuffer fail");
-        OH_AVCodecBufferAttr attr = {0, 0, 0, 0};
+        OH_AVCodecBufferAttr attr = { 0, 0, 0, 0 };
         if (!inputFile_.eof()) {
-            inputFile_.read(reinterpret_cast<char *>(OH_AVBuffer_GetAddr(buffer)), frameBytes);
+            inputFile_.read(reinterpret_cast<char*>(OH_AVBuffer_GetAddr(buffer)), frameBytes);
             attr.size = frameBytes;
             OH_AVBuffer_SetBufferAttr(buffer, &attr);
         } else {
             attr.size = 0;
             attr.flags = AVCODEC_BUFFER_FLAGS_EOS;
             OH_AVBuffer_SetBufferAttr(buffer, &attr);
-            std::cout << "EOS "  << std::endl;
+            std::cout << "EOS " << std::endl;
             HandleEOS(index);
             break;
         }
-        
+
         int32_t ret = AVCS_ERR_OK;
         if (isFirstFrame_) {
             buffer->buffer_->flag_ = AVCODEC_BUFFER_FLAGS_CODEC_DATA;
@@ -343,9 +342,9 @@ void AudioBufferFlacEncDemo::OutputFunc()
 
         uint32_t index = signal_->outQueue_.front();
 
-        OH_AVBuffer *data = signal_->outBufferQueue_.front();
+        OH_AVBuffer* data = signal_->outBufferQueue_.front();
         if (data != nullptr) {
-            outputFile_.write(reinterpret_cast<char *>(OH_AVBuffer_GetAddr(data)), data->buffer_->memory_->GetSize());
+            outputFile_.write(reinterpret_cast<char*>(OH_AVBuffer_GetAddr(data)), data->buffer_->memory_->GetSize());
         } else {
             cout << "OutputFunc OH_AVBuffer is nullptr" << endl;
             continue;

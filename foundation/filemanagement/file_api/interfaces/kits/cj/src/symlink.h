@@ -20,7 +20,7 @@
 
 namespace OHOS {
 namespace CJSystemapi {
-    
+
 class SymlinkImpl {
 public:
     static int Symlink(const std::string& target, const std::string& srcPath);

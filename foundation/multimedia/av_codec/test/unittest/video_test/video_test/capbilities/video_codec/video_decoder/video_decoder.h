@@ -24,25 +24,25 @@ namespace MediaAVCodec {
 namespace Sample {
 class VideoDecoder : public VideoCodecBase {
 public:
-    int32_t Create(const std::string &codecMime, bool isSoftware = false) override;
-    int32_t Config(SampleInfo &sampleInfo, uintptr_t * const sampleContext) override;
+    int32_t Create(const std::string& codecMime, bool isSoftware = false) override;
+    int32_t Config(SampleInfo& sampleInfo, uintptr_t* const sampleContext) override;
     int32_t Start() override;
     int32_t Flush() override;
     int32_t Stop() override;
     int32_t Reset() override;
-    OH_AVFormat *GetFormat() override;
-    
+    OH_AVFormat* GetFormat() override;
+
 protected:
-    int32_t Configure(const SampleInfo &sampleInfo) override;
+    int32_t Configure(const SampleInfo& sampleInfo) override;
 };
 
 /********************* API10 *********************/
 class VideoDecoderAPI10 : public VideoDecoder {
 public:
-    int32_t PushInput(CodecBufferInfo &info) override;
+    int32_t PushInput(CodecBufferInfo& info) override;
 
 protected:
-    int32_t SetCallback(uintptr_t * const sampleContext) override;
+    int32_t SetCallback(uintptr_t* const sampleContext) override;
 };
 
 class VideoDecoderAPI10Buffer : public VideoDecoderAPI10 {
@@ -58,10 +58,10 @@ public:
 /********************* API11 *********************/
 class VideoDecoderAPI11 : public VideoDecoder {
 public:
-    int32_t PushInput(CodecBufferInfo &info) override;
+    int32_t PushInput(CodecBufferInfo& info) override;
 
 private:
-    int32_t SetCallback(uintptr_t * const sampleContext) override;
+    int32_t SetCallback(uintptr_t* const sampleContext) override;
 };
 
 class VideoDecoderAPI11Buffer : public VideoDecoderAPI11 {
@@ -73,7 +73,7 @@ class VideoDecoderAPI11Surface : public VideoDecoderAPI11 {
 public:
     int32_t FreeOutput(uint32_t bufferIndex) override;
 };
-} // Sample
-} // MediaAVCodec
-} // OHOS
+} // namespace Sample
+} // namespace MediaAVCodec
+} // namespace OHOS
 #endif // AVCODEC_SAMPLE_VIDEO_DECODER_H

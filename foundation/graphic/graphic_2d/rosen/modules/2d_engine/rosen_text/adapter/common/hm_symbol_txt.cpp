@@ -24,14 +24,10 @@ namespace Rosen {
 
 // the symbol animation type mapping table
 static const std::map<uint32_t, Drawing::DrawingEffectStrategy> EFFECT_TYPES = {
-    {0, Drawing::DrawingEffectStrategy::NONE},
-    {1, Drawing::DrawingEffectStrategy::SCALE},
-    {2, Drawing::DrawingEffectStrategy::VARIABLE_COLOR},
-    {3, Drawing::DrawingEffectStrategy::APPEAR},
-    {4, Drawing::DrawingEffectStrategy::DISAPPEAR},
-    {5, Drawing::DrawingEffectStrategy::BOUNCE},
-    {6, Drawing::DrawingEffectStrategy::PULSE},
-    {7, Drawing::DrawingEffectStrategy::REPLACE_APPEAR}
+    { 0, Drawing::DrawingEffectStrategy::NONE }, { 1, Drawing::DrawingEffectStrategy::SCALE },
+    { 2, Drawing::DrawingEffectStrategy::VARIABLE_COLOR }, { 3, Drawing::DrawingEffectStrategy::APPEAR },
+    { 4, Drawing::DrawingEffectStrategy::DISAPPEAR }, { 5, Drawing::DrawingEffectStrategy::BOUNCE },
+    { 6, Drawing::DrawingEffectStrategy::PULSE }, { 7, Drawing::DrawingEffectStrategy::REPLACE_APPEAR }
 };
 
 void HMSymbolTxt::SetRenderColor(const std::vector<Drawing::DrawingSColor>& colorList)
@@ -43,8 +39,8 @@ void HMSymbolTxt::SetRenderColor(const std::vector<Drawing::DrawingSColor>& colo
 void HMSymbolTxt::SetRenderColor(const std::vector<Drawing::Color>& colorList)
 {
     colorList_.clear();
-    for (auto color: colorList) {
-        Drawing::DrawingSColor colorIt = {color.GetAlphaF(), color.GetRed(), color.GetGreen(), color.GetBlue()};
+    for (auto color : colorList) {
+        Drawing::DrawingSColor colorIt = { color.GetAlphaF(), color.GetRed(), color.GetGreen(), color.GetBlue() };
         colorList_.push_back(colorIt);
     }
 }
@@ -52,14 +48,14 @@ void HMSymbolTxt::SetRenderColor(const std::vector<Drawing::Color>& colorList)
 void HMSymbolTxt::SetRenderColor(const Drawing::Color& color)
 {
     colorList_.clear();
-    Drawing::DrawingSColor colorIt = {color.GetAlphaF(), color.GetRed(), color.GetGreen(), color.GetBlue()};
-    colorList_ = {colorIt};
+    Drawing::DrawingSColor colorIt = { color.GetAlphaF(), color.GetRed(), color.GetGreen(), color.GetBlue() };
+    colorList_ = { colorIt };
 }
 
 void HMSymbolTxt::SetRenderColor(const Drawing::DrawingSColor& colorList)
 {
     colorList_.clear();
-    colorList_ = {colorList};
+    colorList_ = { colorList };
 }
 
 void HMSymbolTxt::SetRenderMode(const uint32_t& renderMode)

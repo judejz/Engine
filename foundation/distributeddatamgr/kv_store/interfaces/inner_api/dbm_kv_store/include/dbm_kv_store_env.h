@@ -30,4 +30,4 @@ __attribute__((weak)) int DBM_UserInit(void);
 #endif
 #endif /* __cplusplus */
 
-#endif  // DBM_KV_STORE_ENV_H
+#endif // DBM_KV_STORE_ENV_H

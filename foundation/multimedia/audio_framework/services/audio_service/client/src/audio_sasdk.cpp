@@ -34,7 +34,7 @@ AudioSaSdk::~AudioSaSdk()
     AUDIO_DEBUG_LOG("Destruct AudioSaSdk");
 }
 
-AudioSaSdk *AudioSaSdk::GetInstance()
+AudioSaSdk* AudioSaSdk::GetInstance()
 {
     static AudioSaSdk audioSaSdk;
     return &audioSaSdk;

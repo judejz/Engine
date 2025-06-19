@@ -21,8 +21,8 @@
 using namespace OHOS::HDI::Display::Graphic::Common::V1_0;
 
 namespace OHOS {
-GSError MetadataHelper::ConvertColorSpaceTypeToInfo(const CM_ColorSpaceType& colorSpaceType,
-    CM_ColorSpaceInfo& colorSpaceInfo)
+GSError MetadataHelper::ConvertColorSpaceTypeToInfo(
+    const CM_ColorSpaceType& colorSpaceType, CM_ColorSpaceInfo& colorSpaceInfo)
 {
     uint32_t colorSpace = static_cast<uint32_t>(colorSpaceType);
     colorSpaceInfo.primaries = static_cast<CM_ColorPrimaries>(colorSpace & PRIMARIES_MASK);
@@ -32,15 +32,15 @@ GSError MetadataHelper::ConvertColorSpaceTypeToInfo(const CM_ColorSpaceType& col
     return GSERROR_OK;
 }
 
-GSError MetadataHelper::ConvertColorSpaceInfoToType(const CM_ColorSpaceInfo& colorSpaceInfo,
-    CM_ColorSpaceType& colorSpaceType)
+GSError MetadataHelper::ConvertColorSpaceInfoToType(
+    const CM_ColorSpaceInfo& colorSpaceInfo, CM_ColorSpaceType& colorSpaceType)
 {
     uint32_t primaries = static_cast<uint32_t>(colorSpaceInfo.primaries);
     uint32_t transfunc = static_cast<uint32_t>(colorSpaceInfo.transfunc);
     uint32_t matrix = static_cast<uint32_t>(colorSpaceInfo.matrix);
     uint32_t range = static_cast<uint32_t>(colorSpaceInfo.range);
-    colorSpaceType = static_cast<CM_ColorSpaceType>(primaries | (transfunc << TRANSFUNC_OFFSET) |
-        (matrix << MATRIX_OFFSET) | (range << RANGE_OFFSET));
+    colorSpaceType = static_cast<CM_ColorSpaceType>(
+        primaries | (transfunc << TRANSFUNC_OFFSET) | (matrix << MATRIX_OFFSET) | (range << RANGE_OFFSET));
 
     return GSERROR_OK;
 }
@@ -129,8 +129,7 @@ GSError MetadataHelper::GetHDRMetadataType(const sptr<SurfaceBuffer>& buffer, CM
     return ConvertVecToMetadata(hdrMetadataTypeVec, hdrMetadataType);
 }
 
-GSError MetadataHelper::SetHDRStaticMetadata(sptr<SurfaceBuffer>& buffer,
-    const HdrStaticMetadata& hdrStaticMetadata)
+GSError MetadataHelper::SetHDRStaticMetadata(sptr<SurfaceBuffer>& buffer, const HdrStaticMetadata& hdrStaticMetadata)
 {
     if (buffer == nullptr) {
         return GSERROR_NO_BUFFER;
@@ -144,8 +143,7 @@ GSError MetadataHelper::SetHDRStaticMetadata(sptr<SurfaceBuffer>& buffer,
     return buffer->SetMetadata(ATTRKEY_HDR_STATIC_METADATA, hdrStaticMetadataVec);
 }
 
-GSError MetadataHelper::GetHDRStaticMetadata(const sptr<SurfaceBuffer>& buffer,
-    HdrStaticMetadata& hdrStaticMetadata)
+GSError MetadataHelper::GetHDRStaticMetadata(const sptr<SurfaceBuffer>& buffer, HdrStaticMetadata& hdrStaticMetadata)
 {
     if (buffer == nullptr) {
         return GSERROR_NO_BUFFER;
@@ -159,8 +157,8 @@ GSError MetadataHelper::GetHDRStaticMetadata(const sptr<SurfaceBuffer>& buffer,
     return ConvertVecToMetadata(hdrStaticMetadataVec, hdrStaticMetadata);
 }
 
-GSError MetadataHelper::SetHDRDynamicMetadata(sptr<SurfaceBuffer>& buffer,
-    const std::vector<uint8_t>& hdrDynamicMetadata)
+GSError MetadataHelper::SetHDRDynamicMetadata(
+    sptr<SurfaceBuffer>& buffer, const std::vector<uint8_t>& hdrDynamicMetadata)
 {
     if (buffer == nullptr) {
         return GSERROR_NO_BUFFER;
@@ -169,8 +167,8 @@ GSError MetadataHelper::SetHDRDynamicMetadata(sptr<SurfaceBuffer>& buffer,
     return buffer->SetMetadata(ATTRKEY_HDR_DYNAMIC_METADATA, hdrDynamicMetadata);
 }
 
-GSError MetadataHelper::GetHDRDynamicMetadata(const sptr<SurfaceBuffer>& buffer,
-    std::vector<uint8_t>& hdrDynamicMetadata)
+GSError MetadataHelper::GetHDRDynamicMetadata(
+    const sptr<SurfaceBuffer>& buffer, std::vector<uint8_t>& hdrDynamicMetadata)
 {
     if (buffer == nullptr) {
         return GSERROR_NO_BUFFER;
@@ -179,8 +177,7 @@ GSError MetadataHelper::GetHDRDynamicMetadata(const sptr<SurfaceBuffer>& buffer,
     return buffer->GetMetadata(ATTRKEY_HDR_DYNAMIC_METADATA, hdrDynamicMetadata);
 }
 
-GSError MetadataHelper::SetHDRStaticMetadata(sptr<SurfaceBuffer>& buffer,
-    const std::vector<uint8_t>& hdrStaticMetadata)
+GSError MetadataHelper::SetHDRStaticMetadata(sptr<SurfaceBuffer>& buffer, const std::vector<uint8_t>& hdrStaticMetadata)
 {
     if (buffer == nullptr) {
         return GSERROR_NO_BUFFER;
@@ -189,8 +186,7 @@ GSError MetadataHelper::SetHDRStaticMetadata(sptr<SurfaceBuffer>& buffer,
     return buffer->SetMetadata(ATTRKEY_HDR_STATIC_METADATA, hdrStaticMetadata);
 }
 
-GSError MetadataHelper::GetHDRStaticMetadata(const sptr<SurfaceBuffer>& buffer,
-    std::vector<uint8_t>& hdrStaticMetadata)
+GSError MetadataHelper::GetHDRStaticMetadata(const sptr<SurfaceBuffer>& buffer, std::vector<uint8_t>& hdrStaticMetadata)
 {
     if (buffer == nullptr) {
         return GSERROR_NO_BUFFER;

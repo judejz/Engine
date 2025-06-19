@@ -32,7 +32,7 @@ private:
     void SurfaceInputThread();
     void OutputThread();
 };
-} // Sample
-} // MediaAVCodec
-} // OHOS
+} // namespace Sample
+} // namespace MediaAVCodec
+} // namespace OHOS
 #endif // AVCODEC_SAMPLE_VIDEO_ENCODER_SAMPLE_H

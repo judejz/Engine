@@ -63,10 +63,10 @@ const uint16_t GET_MAX_AMPLITUDE_FRAMES_THRESHOLD = 10;
 constexpr int32_t RUNNINGLOCK_LOCK_TIMEOUTMS_LASTING = -1;
 #endif
 const int32_t SLEEP_TIME_FOR_RENDER_EMPTY = 120;
-}
+} // namespace
 class MultiChannelRendererSinkInner : public MultiChannelRendererSink {
 public:
-    int32_t Init(const IAudioSinkAttr &attr) override;
+    int32_t Init(const IAudioSinkAttr& attr) override;
     bool IsInited(void) override;
     void DeInit(void) override;
 
@@ -80,26 +80,26 @@ public:
     int32_t SuspendRenderSink(void) override;
     int32_t RestoreRenderSink(void) override;
 
-    int32_t RenderFrame(char &data, uint64_t len, uint64_t &writeLen) override;
+    int32_t RenderFrame(char& data, uint64_t len, uint64_t& writeLen) override;
     int32_t SetVolume(float left, float right) override;
-    int32_t GetVolume(float &left, float &right) override;
+    int32_t GetVolume(float& left, float& right) override;
     int32_t SetVoiceVolume(float volume) override;
-    int32_t GetLatency(uint32_t *latency) override;
-    int32_t GetTransactionId(uint64_t *transactionId) override;
-    int32_t SetAudioScene(AudioScene audioScene, std::vector<DeviceType> &activeDevices) override;
+    int32_t GetLatency(uint32_t* latency) override;
+    int32_t GetTransactionId(uint64_t* transactionId) override;
+    int32_t SetAudioScene(AudioScene audioScene, std::vector<DeviceType>& activeDevices) override;
 
-    void SetAudioParameter(const AudioParamKey key, const std::string &condition, const std::string &value) override;
-    std::string GetAudioParameter(const AudioParamKey key, const std::string &condition) override;
+    void SetAudioParameter(const AudioParamKey key, const std::string& condition, const std::string& value) override;
+    std::string GetAudioParameter(const AudioParamKey key, const std::string& condition) override;
     void RegisterParameterCallback(IAudioSinkCallback* callback) override;
     int32_t GetPresentationPosition(uint64_t& frames, int64_t& timeSec, int64_t& timeNanoSec) override;
 
     void SetAudioMonoState(bool audioMono) override;
     void SetAudioBalanceValue(float audioBalance) override;
 
-    int32_t SetOutputRoutes(std::vector<DeviceType> &outputDevices) override;
-    int32_t SetOutputRoute(DeviceType outputDevice, AudioPortPin &outputPortPin);
+    int32_t SetOutputRoutes(std::vector<DeviceType>& outputDevices) override;
+    int32_t SetOutputRoute(DeviceType outputDevice, AudioPortPin& outputPortPin);
 
-    int32_t Preload(const std::string &usbInfoStr) override;
+    int32_t Preload(const std::string& usbInfoStr) override;
     float GetMaxAmplitude() override;
 
     void ResetOutputRouteForDisconnect(DeviceType device) override;
@@ -107,10 +107,11 @@ public:
     int32_t SetPriPaPower() override;
 
     int32_t UpdateAppsUid(const int32_t appsUid[MAX_MIX_CHANNELS], const size_t size) final;
-    int32_t UpdateAppsUid(const std::vector<int32_t> &appsUid) final;
+    int32_t UpdateAppsUid(const std::vector<int32_t>& appsUid) final;
 
-    explicit MultiChannelRendererSinkInner(const std::string &halName = "multichannel");
+    explicit MultiChannelRendererSinkInner(const std::string& halName = "multichannel");
     ~MultiChannelRendererSinkInner();
+
 private:
     IAudioSinkAttr attr_ = {};
     bool sinkInited_ = false;
@@ -125,9 +126,9 @@ private:
     uint32_t openSpeaker_ = 0;
     uint32_t renderId_ = 0;
     std::string adapterNameCase_ = "";
-    struct IAudioManager *audioManager_ = nullptr;
-    struct IAudioAdapter *audioAdapter_ = nullptr;
-    struct IAudioRender *audioRender_ = nullptr;
+    struct IAudioManager* audioManager_ = nullptr;
+    struct IAudioAdapter* audioAdapter_ = nullptr;
+    struct IAudioRender* audioRender_ = nullptr;
     std::string halName_;
     struct AudioAdapterDescriptor adapterDesc_ = {};
     struct AudioPort audioPort_ = {};
@@ -151,27 +152,27 @@ private:
     std::condition_variable switchCV_;
 
 private:
-    int32_t CreateRender(const struct AudioPort &renderPort);
+    int32_t CreateRender(const struct AudioPort& renderPort);
     int32_t InitAudioManager();
     AudioFormat ConvertToHdiFormat(HdiAdapterFormat format);
-    void AdjustStereoToMono(char *data, uint64_t len);
-    void AdjustAudioBalance(char *data, uint64_t len);
+    void AdjustStereoToMono(char* data, uint64_t len);
+    void AdjustAudioBalance(char* data, uint64_t len);
 
-    int32_t UpdateUsbAttrs(const std::string &usbInfoStr);
+    int32_t UpdateUsbAttrs(const std::string& usbInfoStr);
     int32_t InitAdapter();
     int32_t InitRender();
 
-    void CheckUpdateState(char *frame, uint64_t replyBytes);
+    void CheckUpdateState(char* frame, uint64_t replyBytes);
 
-    FILE *dumpFile_ = nullptr;
+    FILE* dumpFile_ = nullptr;
     DeviceType currentActiveDevice_ = DEVICE_TYPE_NONE;
     AudioScene currentAudioScene_ = AudioScene::AUDIO_SCENE_INVALID;
 };
 
-MultiChannelRendererSinkInner::MultiChannelRendererSinkInner(const std::string &halName)
+MultiChannelRendererSinkInner::MultiChannelRendererSinkInner(const std::string& halName)
     : sinkInited_(false), adapterInited_(false), renderInited_(false), started_(false), paused_(false),
-      leftVolume_(DEFAULT_VOLUME_LEVEL), rightVolume_(DEFAULT_VOLUME_LEVEL), openSpeaker_(0),
-      audioManager_(nullptr), audioAdapter_(nullptr), audioRender_(nullptr), halName_(halName)
+      leftVolume_(DEFAULT_VOLUME_LEVEL), rightVolume_(DEFAULT_VOLUME_LEVEL), openSpeaker_(0), audioManager_(nullptr),
+      audioAdapter_(nullptr), audioRender_(nullptr), halName_(halName)
 {
     AUDIO_INFO_LOG("MultiChannelRendererSinkInner");
 }
@@ -181,21 +182,21 @@ MultiChannelRendererSinkInner::~MultiChannelRendererSinkInner()
     AUDIO_INFO_LOG("~MultiChannelRendererSinkInner");
 }
 
-MultiChannelRendererSink *MultiChannelRendererSink::GetInstance(const std::string &halName)
+MultiChannelRendererSink* MultiChannelRendererSink::GetInstance(const std::string& halName)
 {
     static MultiChannelRendererSinkInner audioRenderer;
     return &audioRenderer;
 }
 
 // LCOV_EXCL_START
-static int32_t SwitchAdapterRender(struct AudioAdapterDescriptor *descs, const string &adapterNameCase,
-    enum AudioPortDirection portFlag, struct AudioPort &renderPort, uint32_t size)
+static int32_t SwitchAdapterRender(struct AudioAdapterDescriptor* descs, const string& adapterNameCase,
+    enum AudioPortDirection portFlag, struct AudioPort& renderPort, uint32_t size)
 {
     if (descs == nullptr) {
         return ERROR;
     }
     for (uint32_t index = 0; index < size; index++) {
-        struct AudioAdapterDescriptor *desc = &descs[index];
+        struct AudioAdapterDescriptor* desc = &descs[index];
         if (desc == nullptr || desc->adapterName == nullptr) {
             continue;
         }
@@ -215,9 +216,8 @@ static int32_t SwitchAdapterRender(struct AudioAdapterDescriptor *descs, const s
     return ERR_INVALID_INDEX;
 }
 
-
-void MultiChannelRendererSinkInner::SetAudioParameter(const AudioParamKey key, const std::string &condition,
-    const std::string &value)
+void MultiChannelRendererSinkInner::SetAudioParameter(
+    const AudioParamKey key, const std::string& condition, const std::string& value)
 {
     AUDIO_INFO_LOG("SetAudioParameter: key %{public}d, condition: %{public}s, value: %{public}s", key,
         condition.c_str(), value.c_str());
@@ -232,10 +232,9 @@ void MultiChannelRendererSinkInner::SetAudioParameter(const AudioParamKey key, c
     }
 }
 
-std::string MultiChannelRendererSinkInner::GetAudioParameter(const AudioParamKey key, const std::string &condition)
+std::string MultiChannelRendererSinkInner::GetAudioParameter(const AudioParamKey key, const std::string& condition)
 {
-    AUDIO_INFO_LOG("GetAudioParameter: key %{public}d, condition: %{public}s", key,
-        condition.c_str());
+    AUDIO_INFO_LOG("GetAudioParameter: key %{public}d, condition: %{public}s", key, condition.c_str());
     if (condition == "get_usb_info") {
         // Init adapter to get parameter before load sink module (need fix)
         adapterNameCase_ = "usb";
@@ -283,7 +282,7 @@ void MultiChannelRendererSinkInner::SetAudioBalanceValue(float audioBalance)
     }
 }
 
-void MultiChannelRendererSinkInner::AdjustStereoToMono(char *data, uint64_t len)
+void MultiChannelRendererSinkInner::AdjustStereoToMono(char* data, uint64_t len)
 {
     if (attr_.channel != STEREO_CHANNEL_COUNT) {
         // only stereo is surpported now (stereo channel count is 2)
@@ -294,20 +293,20 @@ void MultiChannelRendererSinkInner::AdjustStereoToMono(char *data, uint64_t len)
     switch (attr_.format) {
         case SAMPLE_U8: {
             // this function needs to be further tested for usability
-            AdjustStereoToMonoForPCM8Bit(reinterpret_cast<int8_t *>(data), len);
+            AdjustStereoToMonoForPCM8Bit(reinterpret_cast<int8_t*>(data), len);
             break;
         }
         case SAMPLE_S16: {
-            AdjustStereoToMonoForPCM16Bit(reinterpret_cast<int16_t *>(data), len);
+            AdjustStereoToMonoForPCM16Bit(reinterpret_cast<int16_t*>(data), len);
             break;
         }
         case SAMPLE_S24: {
             // this function needs to be further tested for usability
-            AdjustStereoToMonoForPCM24Bit(reinterpret_cast<uint8_t *>(data), len);
+            AdjustStereoToMonoForPCM24Bit(reinterpret_cast<uint8_t*>(data), len);
             break;
         }
         case SAMPLE_S32: {
-            AdjustStereoToMonoForPCM32Bit(reinterpret_cast<int32_t *>(data), len);
+            AdjustStereoToMonoForPCM32Bit(reinterpret_cast<int32_t*>(data), len);
             break;
         }
         default: {
@@ -318,7 +317,7 @@ void MultiChannelRendererSinkInner::AdjustStereoToMono(char *data, uint64_t len)
     }
 }
 
-void MultiChannelRendererSinkInner::AdjustAudioBalance(char *data, uint64_t len)
+void MultiChannelRendererSinkInner::AdjustAudioBalance(char* data, uint64_t len)
 {
     if (attr_.channel != STEREO_CHANNEL_COUNT) {
         // only stereo is surpported now (stereo channel count is 2)
@@ -329,20 +328,20 @@ void MultiChannelRendererSinkInner::AdjustAudioBalance(char *data, uint64_t len)
     switch (attr_.format) {
         case SAMPLE_U8: {
             // this function needs to be further tested for usability
-            AdjustAudioBalanceForPCM8Bit(reinterpret_cast<int8_t *>(data), len, leftBalanceCoef_, rightBalanceCoef_);
+            AdjustAudioBalanceForPCM8Bit(reinterpret_cast<int8_t*>(data), len, leftBalanceCoef_, rightBalanceCoef_);
             break;
         }
         case SAMPLE_S16LE: {
-            AdjustAudioBalanceForPCM16Bit(reinterpret_cast<int16_t *>(data), len, leftBalanceCoef_, rightBalanceCoef_);
+            AdjustAudioBalanceForPCM16Bit(reinterpret_cast<int16_t*>(data), len, leftBalanceCoef_, rightBalanceCoef_);
             break;
         }
         case SAMPLE_S24LE: {
             // this function needs to be further tested for usability
-            AdjustAudioBalanceForPCM24Bit(reinterpret_cast<uint8_t *>(data), len, leftBalanceCoef_, rightBalanceCoef_);
+            AdjustAudioBalanceForPCM24Bit(reinterpret_cast<uint8_t*>(data), len, leftBalanceCoef_, rightBalanceCoef_);
             break;
         }
         case SAMPLE_S32LE: {
-            AdjustAudioBalanceForPCM32Bit(reinterpret_cast<int32_t *>(data), len, leftBalanceCoef_, rightBalanceCoef_);
+            AdjustAudioBalanceForPCM32Bit(reinterpret_cast<int32_t*>(data), len, leftBalanceCoef_, rightBalanceCoef_);
             break;
         }
         default: {
@@ -387,7 +386,7 @@ void MultiChannelRendererSinkInner::DeInit()
     DumpFileUtil::CloseDumpFile(&dumpFile_);
 }
 
-void InitAttrs(struct AudioSampleAttributes &attrs)
+void InitAttrs(struct AudioSampleAttributes& attrs)
 {
     /* Initialization of audio parameters for playback */
     attrs.channelCount = CHANNEL_6;
@@ -455,7 +454,7 @@ AudioFormat MultiChannelRendererSinkInner::ConvertToHdiFormat(HdiAdapterFormat f
     return hdiFormat;
 }
 
-int32_t MultiChannelRendererSinkInner::CreateRender(const struct AudioPort &renderPort)
+int32_t MultiChannelRendererSinkInner::CreateRender(const struct AudioPort& renderPort)
 {
     int32_t ret;
     struct AudioSampleAttributes param;
@@ -468,7 +467,7 @@ int32_t MultiChannelRendererSinkInner::CreateRender(const struct AudioPort &rend
     param.frameSize = PcmFormatToBits(param.format) * param.channelCount / PCM_8_BIT;
     param.startThreshold = DEEP_BUFFER_RENDER_PERIOD_SIZE / (param.frameSize);
     deviceDesc.portId = renderPort.portId;
-    deviceDesc.desc = const_cast<char *>("");
+    deviceDesc.desc = const_cast<char*>("");
     deviceDesc.pins = PIN_OUT_SPEAKER;
     if (halName_ == "usb") {
         deviceDesc.pins = PIN_OUT_USB_HEADSET;
@@ -485,7 +484,7 @@ int32_t MultiChannelRendererSinkInner::CreateRender(const struct AudioPort &rend
     return 0;
 }
 
-int32_t MultiChannelRendererSinkInner::Init(const IAudioSinkAttr &attr)
+int32_t MultiChannelRendererSinkInner::Init(const IAudioSinkAttr& attr)
 {
     attr_ = attr;
     adapterNameCase_ = attr_.adapterName;
@@ -502,7 +501,7 @@ int32_t MultiChannelRendererSinkInner::Init(const IAudioSinkAttr &attr)
     return SUCCESS;
 }
 
-int32_t MultiChannelRendererSinkInner::RenderFrame(char &data, uint64_t len, uint64_t &writeLen)
+int32_t MultiChannelRendererSinkInner::RenderFrame(char& data, uint64_t len, uint64_t& writeLen)
 {
     int64_t stamp = ClockTime::GetCurNano();
     int32_t ret;
@@ -519,7 +518,7 @@ int32_t MultiChannelRendererSinkInner::RenderFrame(char &data, uint64_t len, uin
         AdjustAudioBalance(&data, len);
     }
 
-    DumpFileUtil::WriteDumpFile(dumpFile_, static_cast<void *>(&data), len);
+    DumpFileUtil::WriteDumpFile(dumpFile_, static_cast<void*>(&data), len);
     CheckUpdateState(&data, len);
 
     if (inSwitch_) {
@@ -529,8 +528,7 @@ int32_t MultiChannelRendererSinkInner::RenderFrame(char &data, uint64_t len, uin
     }
     if (renderEmptyFrameCount_ > 0) {
         Trace traceEmpty("MchSinkInner::RenderFrame::renderEmpty");
-        if (memset_s(reinterpret_cast<void*>(&data), static_cast<size_t>(len), 0,
-            static_cast<size_t>(len)) != EOK) {
+        if (memset_s(reinterpret_cast<void*>(&data), static_cast<size_t>(len), 0, static_cast<size_t>(len)) != EOK) {
             AUDIO_WARNING_LOG("call memset_s failed");
         }
         renderEmptyFrameCount_--;
@@ -541,8 +539,8 @@ int32_t MultiChannelRendererSinkInner::RenderFrame(char &data, uint64_t len, uin
     Trace::CountVolume("MultiChannelRendererSinkInner::RenderFrame", static_cast<uint8_t>(data));
     Trace trace("MchSinkInner::RenderFrame");
 
-    ret = audioRender_->RenderFrame(audioRender_, reinterpret_cast<int8_t*>(&data), static_cast<uint32_t>(len),
-        &writeLen);
+    ret = audioRender_->RenderFrame(
+        audioRender_, reinterpret_cast<int8_t*>(&data), static_cast<uint32_t>(len), &writeLen);
     if (ret != 0) {
         AUDIO_ERR_LOG("RenderFrame failed ret: %{public}x", ret);
         return ERR_WRITE_FAILED;
@@ -554,7 +552,7 @@ int32_t MultiChannelRendererSinkInner::RenderFrame(char &data, uint64_t len, uin
     return SUCCESS;
 }
 
-void MultiChannelRendererSinkInner::CheckUpdateState(char *frame, uint64_t replyBytes)
+void MultiChannelRendererSinkInner::CheckUpdateState(char* frame, uint64_t replyBytes)
 {
     if (startUpdate_) {
         if (renderFrameNum_ == 0) {
@@ -585,10 +583,10 @@ int32_t MultiChannelRendererSinkInner::Start(void)
 #ifdef FEATURE_POWER_MANAGER
     std::shared_ptr<PowerMgr::RunningLock> keepRunningLock;
     if (runningLockManager_ == nullptr) {
-        keepRunningLock = PowerMgr::PowerMgrClient::GetInstance().CreateRunningLock("AudioMultiChannelBackgroundPlay",
-            PowerMgr::RunningLockType::RUNNINGLOCK_BACKGROUND_AUDIO);
+        keepRunningLock = PowerMgr::PowerMgrClient::GetInstance().CreateRunningLock(
+            "AudioMultiChannelBackgroundPlay", PowerMgr::RunningLockType::RUNNINGLOCK_BACKGROUND_AUDIO);
         if (keepRunningLock) {
-            runningLockManager_ = std::make_shared<AudioRunningLockManager<PowerMgr::RunningLock>> (keepRunningLock);
+            runningLockManager_ = std::make_shared<AudioRunningLockManager<PowerMgr::RunningLock>>(keepRunningLock);
         }
     }
 
@@ -658,7 +656,7 @@ int32_t MultiChannelRendererSinkInner::SetVolume(float left, float right)
     return ret;
 }
 
-int32_t MultiChannelRendererSinkInner::GetVolume(float &left, float &right)
+int32_t MultiChannelRendererSinkInner::GetVolume(float& left, float& right)
 {
     left = leftVolume_;
     right = rightVolume_;
@@ -676,7 +674,7 @@ int32_t MultiChannelRendererSinkInner::SetVoiceVolume(float volume)
     return audioAdapter_->SetVoiceVolume(audioAdapter_, volume);
 }
 
-int32_t MultiChannelRendererSinkInner::GetLatency(uint32_t *latency)
+int32_t MultiChannelRendererSinkInner::GetLatency(uint32_t* latency)
 {
     Trace trace("MultiChannelRendererSinkInner::GetLatency");
     if (audioRender_ == nullptr) {
@@ -724,37 +722,37 @@ static AudioCategory GetAudioCategory(AudioScene audioScene)
     return audioCategory;
 }
 
-static int32_t SetOutputPortPin(DeviceType outputDevice, AudioRouteNode &sink)
+static int32_t SetOutputPortPin(DeviceType outputDevice, AudioRouteNode& sink)
 {
     int32_t ret = SUCCESS;
     switch (outputDevice) {
         case DEVICE_TYPE_EARPIECE:
             sink.ext.device.type = PIN_OUT_EARPIECE;
-            sink.ext.device.desc = (char *)"pin_out_earpiece";
+            sink.ext.device.desc = (char*)"pin_out_earpiece";
             break;
         case DEVICE_TYPE_SPEAKER:
             sink.ext.device.type = PIN_OUT_SPEAKER;
-            sink.ext.device.desc = (char *)"pin_out_speaker";
+            sink.ext.device.desc = (char*)"pin_out_speaker";
             break;
         case DEVICE_TYPE_WIRED_HEADSET:
             sink.ext.device.type = PIN_OUT_HEADSET;
-            sink.ext.device.desc = (char *)"pin_out_headset";
+            sink.ext.device.desc = (char*)"pin_out_headset";
             break;
         case DEVICE_TYPE_USB_ARM_HEADSET:
             sink.ext.device.type = PIN_OUT_USB_HEADSET;
-            sink.ext.device.desc = (char *)"pin_out_usb_headset";
+            sink.ext.device.desc = (char*)"pin_out_usb_headset";
             break;
         case DEVICE_TYPE_USB_HEADSET:
             sink.ext.device.type = PIN_OUT_USB_EXT;
-            sink.ext.device.desc = (char *)"pin_out_usb_ext";
+            sink.ext.device.desc = (char*)"pin_out_usb_ext";
             break;
         case DEVICE_TYPE_BLUETOOTH_SCO:
             sink.ext.device.type = PIN_OUT_BLUETOOTH_SCO;
-            sink.ext.device.desc = (char *)"pin_out_bluetooth_sco";
+            sink.ext.device.desc = (char*)"pin_out_bluetooth_sco";
             break;
         case DEVICE_TYPE_BLUETOOTH_A2DP:
             sink.ext.device.type = PIN_OUT_BLUETOOTH_A2DP;
-            sink.ext.device.desc = (char *)"pin_out_bluetooth_a2dp";
+            sink.ext.device.desc = (char*)"pin_out_bluetooth_a2dp";
             break;
         default:
             ret = ERR_NOT_SUPPORTED;
@@ -764,7 +762,7 @@ static int32_t SetOutputPortPin(DeviceType outputDevice, AudioRouteNode &sink)
     return ret;
 }
 
-int32_t MultiChannelRendererSinkInner::SetOutputRoutes(std::vector<DeviceType> &outputDevices)
+int32_t MultiChannelRendererSinkInner::SetOutputRoutes(std::vector<DeviceType>& outputDevices)
 {
     CHECK_AND_RETURN_RET_LOG(!outputDevices.empty() && outputDevices.size() <= AUDIO_CONCURRENT_ACTIVE_DEVICES_LIMIT,
         ERR_INVALID_PARAM, "Invalid audio devices.");
@@ -773,7 +771,7 @@ int32_t MultiChannelRendererSinkInner::SetOutputRoutes(std::vector<DeviceType> &
     return SetOutputRoute(outputDevice, outputPortPin);
 }
 
-int32_t MultiChannelRendererSinkInner::SetOutputRoute(DeviceType outputDevice, AudioPortPin &outputPortPin)
+int32_t MultiChannelRendererSinkInner::SetOutputRoute(DeviceType outputDevice, AudioPortPin& outputPortPin)
 {
     if (outputDevice == currentActiveDevice_) {
         AUDIO_INFO_LOG("SetOutputRoute output device not change");
@@ -794,13 +792,13 @@ int32_t MultiChannelRendererSinkInner::SetOutputRoute(DeviceType outputDevice, A
     source.type = AUDIO_PORT_MIX_TYPE;
     source.ext.mix.moduleId = 0;
     source.ext.mix.streamId = MULTICHANNEL_OUTPUT_STREAM_ID;
-    source.ext.device.desc = (char *)"";
+    source.ext.device.desc = (char*)"";
 
     sink.portId = static_cast<int32_t>(audioPort_.portId);
     sink.role = AUDIO_PORT_SINK_ROLE;
     sink.type = AUDIO_PORT_DEVICE_TYPE;
     sink.ext.device.moduleId = 0;
-    sink.ext.device.desc = (char *)"";
+    sink.ext.device.desc = (char*)"";
 
     AudioRoute route = {
         .sources = &source,
@@ -832,14 +830,14 @@ int32_t MultiChannelRendererSinkInner::SetOutputRoute(DeviceType outputDevice, A
     return SUCCESS;
 }
 
-int32_t MultiChannelRendererSinkInner::SetAudioScene(AudioScene audioScene, std::vector<DeviceType> &activeDevices)
+int32_t MultiChannelRendererSinkInner::SetAudioScene(AudioScene audioScene, std::vector<DeviceType>& activeDevices)
 {
     CHECK_AND_RETURN_RET_LOG(!activeDevices.empty() && activeDevices.size() <= AUDIO_CONCURRENT_ACTIVE_DEVICES_LIMIT,
         ERR_INVALID_PARAM, "Invalid audio devices.");
     DeviceType activeDevice = activeDevices.front();
     AUDIO_INFO_LOG("SetAudioScene scene: %{public}d, device: %{public}d", audioScene, activeDevice);
-    CHECK_AND_RETURN_RET_LOG(audioScene >= AUDIO_SCENE_DEFAULT && audioScene < AUDIO_SCENE_MAX,
-        ERR_INVALID_PARAM, "invalid audioScene");
+    CHECK_AND_RETURN_RET_LOG(
+        audioScene >= AUDIO_SCENE_DEFAULT && audioScene < AUDIO_SCENE_MAX, ERR_INVALID_PARAM, "invalid audioScene");
     if (audioRender_ == nullptr) {
         AUDIO_ERR_LOG("SetAudioScene failed audio render handle is null!");
         return ERR_INVALID_HANDLE;
@@ -856,7 +854,7 @@ int32_t MultiChannelRendererSinkInner::SetAudioScene(AudioScene audioScene, std:
             struct AudioSceneDescriptor scene;
             scene.scene.id = GetAudioCategory(audioScene);
             scene.desc.pins = audioSceneOutPort;
-            scene.desc.desc = (char *)"";
+            scene.desc.desc = (char*)"";
 
             ret = audioRender_->SelectScene(audioRender_, &scene);
             if (ret < 0) {
@@ -874,7 +872,7 @@ int32_t MultiChannelRendererSinkInner::SetAudioScene(AudioScene audioScene, std:
     return SUCCESS;
 }
 
-int32_t MultiChannelRendererSinkInner::GetTransactionId(uint64_t *transactionId)
+int32_t MultiChannelRendererSinkInner::GetTransactionId(uint64_t* transactionId)
 {
     AUDIO_INFO_LOG("MultiChannelRendererSinkInner::GetTransactionId");
 
@@ -1018,7 +1016,7 @@ int32_t MultiChannelRendererSinkInner::RestoreRenderSink(void)
     return SUCCESS;
 }
 
-int32_t MultiChannelRendererSinkInner::Preload(const std::string &usbInfoStr)
+int32_t MultiChannelRendererSinkInner::Preload(const std::string& usbInfoStr)
 {
     CHECK_AND_RETURN_RET_LOG(halName_ == "usb", ERR_INVALID_OPERATION, "Preload only supported for usb");
 
@@ -1034,7 +1032,7 @@ int32_t MultiChannelRendererSinkInner::Preload(const std::string &usbInfoStr)
     return SUCCESS;
 }
 
-static HdiAdapterFormat ParseAudioFormat(const std::string &format)
+static HdiAdapterFormat ParseAudioFormat(const std::string& format)
 {
     if (format == "AUDIO_FORMAT_PCM_16_BIT") {
         return HdiAdapterFormat::SAMPLE_S16;
@@ -1047,14 +1045,14 @@ static HdiAdapterFormat ParseAudioFormat(const std::string &format)
     }
 }
 
-int32_t MultiChannelRendererSinkInner::UpdateUsbAttrs(const std::string &usbInfoStr)
+int32_t MultiChannelRendererSinkInner::UpdateUsbAttrs(const std::string& usbInfoStr)
 {
     CHECK_AND_RETURN_RET_LOG(usbInfoStr != "", ERR_INVALID_PARAM, "usb info string error");
 
     auto sinkRate_begin = usbInfoStr.find("sink_rate:");
     auto sinkRate_end = usbInfoStr.find_first_of(";", sinkRate_begin);
-    std::string sampleRateStr = usbInfoStr.substr(sinkRate_begin + std::strlen("sink_rate:"),
-        sinkRate_end - sinkRate_begin - std::strlen("sink_rate:"));
+    std::string sampleRateStr = usbInfoStr.substr(
+        sinkRate_begin + std::strlen("sink_rate:"), sinkRate_end - sinkRate_begin - std::strlen("sink_rate:"));
     auto sinkFormat_begin = usbInfoStr.find("sink_format:");
     auto sinkFormat_end = usbInfoStr.find_first_of(";", sinkFormat_begin);
     std::string formatStr = usbInfoStr.substr(sinkFormat_begin + std::strlen("sink_format:"),
@@ -1091,15 +1089,14 @@ int32_t MultiChannelRendererSinkInner::InitAdapter()
         AUDIO_ERR_LOG("The audioManager is nullptr.");
         return ERROR;
     }
-    int32_t ret = audioManager_->GetAllAdapters(audioManager_, (struct AudioAdapterDescriptor *)&descs, &size);
+    int32_t ret = audioManager_->GetAllAdapters(audioManager_, (struct AudioAdapterDescriptor*)&descs, &size);
     if (size > MAX_AUDIO_ADAPTER_NUM || size == 0 || ret != 0) {
         AUDIO_ERR_LOG("Get adapters failed");
         return ERR_NOT_STARTED;
     }
 
     enum AudioPortDirection port = PORT_OUT;
-    int32_t index =
-        SwitchAdapterRender((struct AudioAdapterDescriptor *)&descs, "primary", port, audioPort_, size);
+    int32_t index = SwitchAdapterRender((struct AudioAdapterDescriptor*)&descs, "primary", port, audioPort_, size);
     CHECK_AND_RETURN_RET_LOG((index >= 0), ERR_NOT_STARTED, "Switch Adapter failed");
 
     adapterDesc_ = descs[index];
@@ -1123,8 +1120,8 @@ int32_t MultiChannelRendererSinkInner::InitRender()
     CHECK_AND_RETURN_RET_LOG((audioAdapter_ != nullptr), ERR_NOT_STARTED, "Audio device not loaded");
 
     // Initialization port information, can fill through mode and other parameters
-    CHECK_AND_RETURN_RET_LOG((audioAdapter_->InitAllPorts(audioAdapter_) == SUCCESS),
-        ERR_NOT_STARTED, "Init ports failed");
+    CHECK_AND_RETURN_RET_LOG(
+        (audioAdapter_->InitAllPorts(audioAdapter_) == SUCCESS), ERR_NOT_STARTED, "Init ports failed");
 
     if (CreateRender(audioPort_) != 0) {
         AUDIO_ERR_LOG("Create render failed, Audio Port: %{public}d", audioPort_.portId);
@@ -1167,7 +1164,7 @@ int32_t MultiChannelRendererSinkInner::UpdateAppsUid(const int32_t appsUid[MAX_M
     return SUCCESS;
 }
 
-int32_t MultiChannelRendererSinkInner::UpdateAppsUid(const std::vector<int32_t> &appsUid)
+int32_t MultiChannelRendererSinkInner::UpdateAppsUid(const std::vector<int32_t>& appsUid)
 {
     AUDIO_WARNING_LOG("not supported.");
     return SUCCESS;

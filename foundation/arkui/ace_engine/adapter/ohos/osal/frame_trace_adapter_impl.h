@@ -43,6 +43,5 @@ public:
     bool EnableFrameTrace(const std::string& traceTag) override;
     bool IsEnabled() override;
 };
-}
+} // namespace OHOS::Ace
 #endif
-

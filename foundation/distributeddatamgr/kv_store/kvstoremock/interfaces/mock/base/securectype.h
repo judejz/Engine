@@ -56,9 +56,9 @@
 #endif
 #endif
 
-#if defined(__VXWORKS__) || defined(__vxworks) || defined(__VXWORKS) || defined(_VXWORKS_PLATFORM_)  || \
+#if defined(__VXWORKS__) || defined(__vxworks) || defined(__VXWORKS) || defined(_VXWORKS_PLATFORM_) || \
     defined(SECUREC_VXWORKS_VERSION_5_4)
-#if  !defined(SECUREC_VXWORKS_PLATFORM)
+#if !defined(SECUREC_VXWORKS_PLATFORM)
 #define SECUREC_VXWORKS_PLATFORM
 #endif
 #endif
@@ -81,15 +81,13 @@
 
 /* SECUREC_PCLINT for tool do not recognize __attribute__  just for pclint */
 #if SECUREC_SUPPORT_FORMAT_WARNING && !defined(SECUREC_PCLINT)
-#define SECUREC_ATTRIBUTE(x, y)  __attribute__((format(printf, (x), (y))))
+#define SECUREC_ATTRIBUTE(x, y) __attribute__((format(printf, (x), (y))))
 #else
 #define SECUREC_ATTRIBUTE(x, y)
 #endif
 
 /* SECUREC_PCLINT for tool do not recognize __builtin_expect ,just for pclint */
-#if defined(__GNUC__) && \
-    ((__GNUC__ > 3 || (__GNUC__ == 3 && __GNUC_MINOR__ > 3))) && \
-    !defined(SECUREC_PCLINT)
+#if defined(__GNUC__) && ((__GNUC__ > 3 || (__GNUC__ == 3 && __GNUC_MINOR__ > 3))) && !defined(SECUREC_PCLINT)
 /* This is a built-in function that can be used without a declaration, if you encounter an undeclared compilation alarm,
  * you can add -DSECUREC_NEED_BUILTIN_EXPECT_DECLARE to compiler options
  */
@@ -115,7 +113,7 @@ long __builtin_expect(long exp, long c);
 #error "max string is 2G"
 #endif
 
-#if (defined(__GNUC__ ) && defined(__SIZEOF_POINTER__ ))
+#if (defined(__GNUC__) && defined(__SIZEOF_POINTER__))
 #if (__SIZEOF_POINTER__ != 4) && (__SIZEOF_POINTER__ != 8)
 #error "unsupported system"
 #endif
@@ -125,7 +123,7 @@ long __builtin_expect(long exp, long c);
 #define SECUREC_ON_64BITS
 #endif
 
-#if (!defined(SECUREC_ON_64BITS) && defined(__GNUC__ ) && defined(__SIZEOF_POINTER__ ))
+#if (!defined(SECUREC_ON_64BITS) && defined(__GNUC__) && defined(__SIZEOF_POINTER__))
 #if __SIZEOF_POINTER__ == 8
 #define SECUREC_ON_64BITS
 #endif
@@ -148,17 +146,15 @@ long __builtin_expect(long exp, long c);
 #ifndef SECUREC_SUPPORT_STRTOLD
 #define SECUREC_SUPPORT_STRTOLD 0
 #if (defined(SECUREC_COMPATIBLE_LINUX_FORMAT))
-#if defined(__USE_ISOC99)  || \
-    (defined(_AIX) && defined(_ISOC99_SOURCE)) || \
-    (defined(__hpux) && defined(__ia64)) || \
-    (defined(SECUREC_ON_SOLARIS) &&  (!defined(_STRICT_STDC) && !defined(__XOPEN_OR_POSIX)) || \
-     defined(_STDC_C99) || defined(__EXTENSIONS__))
-#undef  SECUREC_SUPPORT_STRTOLD
+#if defined(__USE_ISOC99) || (defined(_AIX) && defined(_ISOC99_SOURCE)) || (defined(__hpux) && defined(__ia64)) ||  \
+    (defined(SECUREC_ON_SOLARIS) && (!defined(_STRICT_STDC) && !defined(__XOPEN_OR_POSIX)) || defined(_STDC_C99) || \
+        defined(__EXTENSIONS__))
+#undef SECUREC_SUPPORT_STRTOLD
 #define SECUREC_SUPPORT_STRTOLD 1
 #endif
 #endif
 #if ((defined(SECUREC_WRLINUX_BELOW4) || defined(_WRLINUX_BELOW4_)))
-#undef  SECUREC_SUPPORT_STRTOLD
+#undef SECUREC_SUPPORT_STRTOLD
 #define SECUREC_SUPPORT_STRTOLD 0
 #endif
 #endif
@@ -170,47 +166,49 @@ long __builtin_expect(long exp, long c);
 #endif
 
 /* for strncpy_s performance optimization */
-#define SECUREC_STRNCPY_SM(dest, destMax, src, count) \
-    (((void *)dest != NULL && (void *)src != NULL  && (size_t)destMax >0 && \
-        (((unsigned long long)(destMax) & (unsigned long long)(-2)) < SECUREC_STRING_MAX_LEN) && \
-        (SECUREC_TWO_MIN(count, strlen(src)) + 1) <= (size_t)destMax ) ? \
-        ((count < strlen(src))? (memcpy(dest, src, count), *((char *)dest + count) = '\0', EOK): \
-        (memcpy(dest, src, strlen(src) + 1), EOK)) : (strncpy_error(dest, destMax, src, count)))
+#define SECUREC_STRNCPY_SM(dest, destMax, src, count)                                                 \
+    (((void*)dest != NULL && (void*)src != NULL && (size_t)destMax > 0 &&                             \
+         (((unsigned long long)(destMax) & (unsigned long long)(-2)) < SECUREC_STRING_MAX_LEN) &&     \
+         (SECUREC_TWO_MIN(count, strlen(src)) + 1) <= (size_t)destMax)                                \
+            ? ((count < strlen(src)) ? (memcpy(dest, src, count), *((char*)dest + count) = '\0', EOK) \
+                                     : (memcpy(dest, src, strlen(src) + 1), EOK))                     \
+            : (strncpy_error(dest, destMax, src, count)))
 
-#define SECUREC_STRCPY_SM(dest, destMax, src) \
-    (((void *)dest != NULL && (void *)src != NULL && (size_t)destMax >0 && \
-        (((unsigned long long)(destMax) & (unsigned long long)(-2)) < SECUREC_STRING_MAX_LEN) && \
-        (strlen(src) + 1) <= (size_t)destMax) ? (memcpy(dest, src, strlen(src) + 1), EOK): \
-        (strcpy_error(dest, destMax, src)))
+#define SECUREC_STRCPY_SM(dest, destMax, src)                                                     \
+    (((void*)dest != NULL && (void*)src != NULL && (size_t)destMax > 0 &&                         \
+         (((unsigned long long)(destMax) & (unsigned long long)(-2)) < SECUREC_STRING_MAX_LEN) && \
+         (strlen(src) + 1) <= (size_t)destMax)                                                    \
+            ? (memcpy(dest, src, strlen(src) + 1), EOK)                                           \
+            : (strcpy_error(dest, destMax, src)))
 
 /* for strcat_s performance optimization */
 #if defined(__GNUC__)
-#define SECUREC_STRCAT_SM(dest, destMax, src) \
-    ( { \
-        int catRet = EOK; \
-        if ((void *)dest != NULL && (void *)src != NULL && (size_t)(destMax) >0 && \
+#define SECUREC_STRCAT_SM(dest, destMax, src)                                                        \
+    ({                                                                                               \
+        int catRet = EOK;                                                                            \
+        if ((void*)dest != NULL && (void*)src != NULL && (size_t)(destMax) > 0 &&                    \
             (((unsigned long long)(destMax) & (unsigned long long)(-2)) < SECUREC_STRING_MAX_LEN)) { \
-            char *catTmpDst = (dest); \
-            size_t catRestSize = (destMax); \
-            while (catRestSize > 0 && *catTmpDst) { \
-                ++catTmpDst; \
-                --catRestSize; \
-            } \
-            if (catRestSize == 0) { \
-                catRet = EINVAL; \
-            } else if ((strlen(src) + 1) <= catRestSize) { \
-                memcpy(catTmpDst, (src), strlen(src) + 1); \
-                catRet = EOK; \
-            } else { \
-                catRet = ERANGE; \
-            } \
-            if (catRet != EOK) { \
-                catRet = strcat_s((dest), (destMax), (src)); \
-            } \
-        } else { \
-            catRet = strcat_s((dest), (destMax), (src)); \
-        } \
-        catRet; \
+            char* catTmpDst = (dest);                                                                \
+            size_t catRestSize = (destMax);                                                          \
+            while (catRestSize > 0 && *catTmpDst) {                                                  \
+                ++catTmpDst;                                                                         \
+                --catRestSize;                                                                       \
+            }                                                                                        \
+            if (catRestSize == 0) {                                                                  \
+                catRet = EINVAL;                                                                     \
+            } else if ((strlen(src) + 1) <= catRestSize) {                                           \
+                memcpy(catTmpDst, (src), strlen(src) + 1);                                           \
+                catRet = EOK;                                                                        \
+            } else {                                                                                 \
+                catRet = ERANGE;                                                                     \
+            }                                                                                        \
+            if (catRet != EOK) {                                                                     \
+                catRet = strcat_s((dest), (destMax), (src));                                         \
+            }                                                                                        \
+        } else {                                                                                     \
+            catRet = strcat_s((dest), (destMax), (src));                                             \
+        }                                                                                            \
+        catRet;                                                                                      \
     })
 #else
 #define SECUREC_STRCAT_SM(dest, destMax, src) strcat_s(dest, destMax, src)
@@ -218,56 +216,54 @@ long __builtin_expect(long exp, long c);
 
 /* for strncat_s performance optimization */
 #if defined(__GNUC__)
-#define SECUREC_STRNCAT_SM(dest, destMax, src, count) \
-    ({ \
-        int ncatRet = EOK; \
-        if ((void *)dest != NULL && (void *)src != NULL && (size_t)destMax > 0 && \
-            (((unsigned long long)(destMax) & (unsigned long long)(-2)) < SECUREC_STRING_MAX_LEN)  && \
-            (((unsigned long long)(count) & (unsigned long long)(-2)) < SECUREC_STRING_MAX_LEN)) { \
-            char *ncatTmpDest = (dest); \
-            size_t ncatRestSize = (destMax); \
-            while (ncatRestSize > 0 && *ncatTmpDest) { \
-                ++ncatTmpDest; \
-                --ncatRestSize; \
-            } \
-            if (ncatRestSize == 0) { \
-                ncatRet = EINVAL; \
-            } else if ((SECUREC_TWO_MIN((count), strlen(src)) + 1) <= ncatRestSize ) { \
-                if ((count) < strlen(src)) { \
-                    memcpy(ncatTmpDest, (src), (count)); \
-                    *(ncatTmpDest + (count)) = '\0'; \
-                } else { \
-                    memcpy(ncatTmpDest, (src), strlen(src) + 1); \
-                } \
-            } else { \
-                ncatRet = ERANGE; \
-            } \
-            if (ncatRet != EOK) { \
-                ncatRet = strncat_s((dest), (destMax), (src), (count)); \
-            } \
-        } else { \
-            ncatRet = strncat_s((dest), (destMax), (src), (count)); \
-        } \
-        ncatRet; \
+#define SECUREC_STRNCAT_SM(dest, destMax, src, count)                                                \
+    ({                                                                                               \
+        int ncatRet = EOK;                                                                           \
+        if ((void*)dest != NULL && (void*)src != NULL && (size_t)destMax > 0 &&                      \
+            (((unsigned long long)(destMax) & (unsigned long long)(-2)) < SECUREC_STRING_MAX_LEN) && \
+            (((unsigned long long)(count) & (unsigned long long)(-2)) < SECUREC_STRING_MAX_LEN)) {   \
+            char* ncatTmpDest = (dest);                                                              \
+            size_t ncatRestSize = (destMax);                                                         \
+            while (ncatRestSize > 0 && *ncatTmpDest) {                                               \
+                ++ncatTmpDest;                                                                       \
+                --ncatRestSize;                                                                      \
+            }                                                                                        \
+            if (ncatRestSize == 0) {                                                                 \
+                ncatRet = EINVAL;                                                                    \
+            } else if ((SECUREC_TWO_MIN((count), strlen(src)) + 1) <= ncatRestSize) {                \
+                if ((count) < strlen(src)) {                                                         \
+                    memcpy(ncatTmpDest, (src), (count));                                             \
+                    *(ncatTmpDest + (count)) = '\0';                                                 \
+                } else {                                                                             \
+                    memcpy(ncatTmpDest, (src), strlen(src) + 1);                                     \
+                }                                                                                    \
+            } else {                                                                                 \
+                ncatRet = ERANGE;                                                                    \
+            }                                                                                        \
+            if (ncatRet != EOK) {                                                                    \
+                ncatRet = strncat_s((dest), (destMax), (src), (count));                              \
+            }                                                                                        \
+        } else {                                                                                     \
+            ncatRet = strncat_s((dest), (destMax), (src), (count));                                  \
+        }                                                                                            \
+        ncatRet;                                                                                     \
     })
 #else
 #define SECUREC_STRNCAT_SM(dest, destMax, src, count) strncat_s(dest, destMax, src, count)
 #endif
 
 /* SECUREC_MEMCPY_SM do NOT check buffer overlap by default */
-#define  SECUREC_MEMCPY_SM(dest, destMax, src, count) \
-    (!(((size_t)destMax == 0 ) || (((unsigned long long)(destMax) & \
-      (unsigned long long)(-2)) > SECUREC_MEM_MAX_LEN) || \
-        ((size_t)count > (size_t)destMax) || ((void *)dest) == NULL || ((void *)src == NULL))? \
-        (memcpy(dest, src, count), EOK) : \
-        (memcpy_s(dest, destMax, src, count)))
+#define SECUREC_MEMCPY_SM(dest, destMax, src, count)                                                                   \
+    (!(((size_t)destMax == 0) || (((unsigned long long)(destMax) & (unsigned long long)(-2)) > SECUREC_MEM_MAX_LEN) || \
+         ((size_t)count > (size_t)destMax) || ((void*)dest) == NULL || ((void*)src == NULL))                           \
+            ? (memcpy(dest, src, count), EOK)                                                                          \
+            : (memcpy_s(dest, destMax, src, count)))
 
-#define  SECUREC_MEMSET_SM(dest, destMax, c, count) \
-    (!(((size_t)destMax == 0 ) || (((unsigned long long)(destMax) & \
-       (unsigned long long)(-2)) > SECUREC_MEM_MAX_LEN) || \
-        ((void *)dest == NULL) || ((size_t)count > (size_t)destMax)) ? \
-        (memset(dest, c, count), EOK) : \
-        (memset_s(dest, destMax, c, count)))
+#define SECUREC_MEMSET_SM(dest, destMax, c, count)                                                                     \
+    (!(((size_t)destMax == 0) || (((unsigned long long)(destMax) & (unsigned long long)(-2)) > SECUREC_MEM_MAX_LEN) || \
+         ((void*)dest == NULL) || ((size_t)count > (size_t)destMax))                                                   \
+            ? (memset(dest, c, count), EOK)                                                                            \
+            : (memset_s(dest, destMax, c, count)))
 
 #endif
 #endif /* __SECURECTYPE_H__A7BBB686_AADA_451B_B9F9_44DACDAE18A7 */

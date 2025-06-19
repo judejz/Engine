@@ -36,7 +36,7 @@ std::shared_ptr<SystemFontProvider> SystemFontProvider::GetInstance() noexcept(t
     return sfp;
 }
 
-std::shared_ptr<VariantFontStyleSet> SystemFontProvider::MatchFamily(const std::string &familyName) noexcept(true)
+std::shared_ptr<VariantFontStyleSet> SystemFontProvider::MatchFamily(const std::string& familyName) noexcept(true)
 {
     auto fontMgr = TexgineFontManager::RefDefault();
     if (fontMgr == nullptr || fontMgr->GetFontMgr() == nullptr) {

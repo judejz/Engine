@@ -33,9 +33,9 @@ class DataCallback {
 public:
     virtual ~DataCallback() = default;
 
-    virtual void OnInputBufferDone(const std::shared_ptr<AVBuffer> &inputBuffer) = 0;
+    virtual void OnInputBufferDone(const std::shared_ptr<AVBuffer>& inputBuffer) = 0;
 
-    virtual void OnOutputBufferDone(const std::shared_ptr<AVBuffer> &outputBuffer) = 0;
+    virtual void OnOutputBufferDone(const std::shared_ptr<AVBuffer>& outputBuffer) = 0;
 
     virtual void OnEvent(const std::shared_ptr<Plugins::PluginEvent> event) = 0;
 };
@@ -43,17 +43,17 @@ public:
 class CodecPlugin : public Plugins::PluginBase {
 public:
     explicit CodecPlugin(std::string name) : PluginBase(std::move(name)) {}
-    virtual Status GetInputBuffers(std::vector<std::shared_ptr<AVBuffer>> &inputBuffers) = 0;
+    virtual Status GetInputBuffers(std::vector<std::shared_ptr<AVBuffer>>& inputBuffers) = 0;
 
-    virtual Status GetOutputBuffers(std::vector<std::shared_ptr<AVBuffer>> &outputBuffers) = 0;
+    virtual Status GetOutputBuffers(std::vector<std::shared_ptr<AVBuffer>>& outputBuffers) = 0;
 
-    virtual Status QueueInputBuffer(const std::shared_ptr<AVBuffer> &inputBuffer) = 0;
+    virtual Status QueueInputBuffer(const std::shared_ptr<AVBuffer>& inputBuffer) = 0;
 
-    virtual Status QueueOutputBuffer(std::shared_ptr<AVBuffer> &outputBuffer) = 0;
+    virtual Status QueueOutputBuffer(std::shared_ptr<AVBuffer>& outputBuffer) = 0;
 
-    virtual Status SetParameter(const std::shared_ptr<Meta> &parameter) = 0;
+    virtual Status SetParameter(const std::shared_ptr<Meta>& parameter) = 0;
 
-    virtual Status GetParameter(std::shared_ptr<Meta> &parameter) = 0;
+    virtual Status GetParameter(std::shared_ptr<Meta>& parameter) = 0;
 
     virtual Status Start() = 0;
 
@@ -65,7 +65,7 @@ public:
 
     virtual Status Release() = 0;
 
-    virtual Status SetDataCallback(DataCallback *dataCallback) = 0;
+    virtual Status SetDataCallback(DataCallback* dataCallback) = 0;
 };
 
 /// Codec plugin api major number.

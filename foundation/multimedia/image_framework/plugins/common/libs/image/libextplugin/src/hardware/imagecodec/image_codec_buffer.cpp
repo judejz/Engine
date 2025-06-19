@@ -31,7 +31,7 @@ std::shared_ptr<ImageCodecBuffer> ImageCodecBuffer::CreateDmaBuffer(int fd, int3
     return make_shared<ImageDmaBuffer>(dup(fd), capacity, stride);
 }
 
-std::shared_ptr<ImageCodecBuffer> ImageCodecBuffer::CreateSurfaceBuffer(const BufferRequestConfig &config)
+std::shared_ptr<ImageCodecBuffer> ImageCodecBuffer::CreateSurfaceBuffer(const BufferRequestConfig& config)
 {
     std::shared_ptr<ImageCodecBuffer> buf = make_shared<ImageSurfaceBuffer>(config);
     if (buf != nullptr && buf->Init()) {
@@ -47,7 +47,7 @@ std::shared_ptr<ImageCodecBuffer> ImageCodecBuffer::CreateSurfaceBuffer(sptr<Sur
 }
 
 /*============================ ImageDmaBuffer ====================================*/
-ImageDmaBuffer::ImageDmaBuffer(int fd, int32_t capacity, int32_t stride): fd_(fd)
+ImageDmaBuffer::ImageDmaBuffer(int fd, int32_t capacity, int32_t stride) : fd_(fd)
 {
     capacity_ = capacity;
     stride_ = stride;
@@ -71,7 +71,7 @@ uint8_t* ImageDmaBuffer::GetAddr()
     if (addr_ == nullptr) {
         IF_TRUE_RETURN_VAL_WITH_MSG(fd_ < 0, nullptr, "invalid fd=%{public}d", fd_);
         unsigned int prot = PROT_READ | PROT_WRITE;
-        void *addr = ::mmap(nullptr, static_cast<size_t>(capacity_), static_cast<int>(prot), MAP_SHARED, fd_, 0);
+        void* addr = ::mmap(nullptr, static_cast<size_t>(capacity_), static_cast<int>(prot), MAP_SHARED, fd_, 0);
         IF_TRUE_RETURN_VAL_WITH_MSG(addr == MAP_FAILED, nullptr, "mmap failed for fd=%{public}d", fd_);
         addr_ = reinterpret_cast<uint8_t*>(addr);
     }
@@ -79,8 +79,7 @@ uint8_t* ImageDmaBuffer::GetAddr()
 }
 
 /*============================ ImageSurfaceBuffer ====================================*/
-ImageSurfaceBuffer::ImageSurfaceBuffer(const BufferRequestConfig &config): config_(config)
-{}
+ImageSurfaceBuffer::ImageSurfaceBuffer(const BufferRequestConfig& config) : config_(config) {}
 
 ImageSurfaceBuffer::ImageSurfaceBuffer(sptr<SurfaceBuffer> surface)
 {
@@ -119,8 +118,7 @@ uint8_t* ImageSurfaceBuffer::GetAddr()
 {
     if (addr_ == nullptr) {
         GSError ret = surfaceBuffer_->Map();
-        IF_TRUE_RETURN_VAL_WITH_MSG(ret != GSERROR_OK, nullptr,
-                                    "mmap failed, err=%{public}s", GSErrorStr(ret).c_str());
+        IF_TRUE_RETURN_VAL_WITH_MSG(ret != GSERROR_OK, nullptr, "mmap failed, err=%{public}s", GSErrorStr(ret).c_str());
         addr_ = reinterpret_cast<uint8_t*>(surfaceBuffer_->GetVirAddr());
         if (surfaceBuffer_->GetUsage() & BUFFER_USAGE_MEM_MMZ_CACHE) {
             ret = surfaceBuffer_->InvalidateCache();

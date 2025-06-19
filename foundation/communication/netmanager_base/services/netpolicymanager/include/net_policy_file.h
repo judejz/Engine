@@ -68,7 +68,7 @@ public:
      *
      * @return const std::vector<UidPolicy>&
      */
-    const std::vector<UidPolicy> &ReadUidPolicies();
+    const std::vector<UidPolicy>& ReadUidPolicies();
 
     /**
      * Used by net_policy_rule.cpp to write policy to file.
@@ -84,7 +84,7 @@ public:
      *
      * @param quotaPolicies The list of network quota policy, {@link NetQuotaPolicy}.
      */
-    void ReadQuotaPolicies(std::vector<NetQuotaPolicy> &quotaPolicies);
+    void ReadQuotaPolicies(std::vector<NetQuotaPolicy>& quotaPolicies);
 
     /**
      * Used by net_policy_rule.cpp to write quota policy to file.
@@ -93,7 +93,7 @@ public:
      * @return true Return true means successful.
      * @return false Return false means failed.
      */
-    bool WriteQuotaPolicies(const std::vector<NetQuotaPolicy> &quotaPolicies);
+    bool WriteQuotaPolicies(const std::vector<NetQuotaPolicy>& quotaPolicies);
 
     /**
      * Used by net_policy_rule.cpp to get background policy from file.
@@ -117,7 +117,7 @@ public:
      * @param allowedList Firewall's allowed list.
      * @param deniedList Firewall's denied list.
      */
-    int32_t ReadFirewallRules(uint32_t chainType, std::set<uint32_t> &allowedList, std::set<uint32_t> &deniedList);
+    int32_t ReadFirewallRules(uint32_t chainType, std::set<uint32_t>& allowedList, std::set<uint32_t>& deniedList);
 
     /**
      * Used by net_policy_firewall.cpp to write firewall policy from file.
@@ -126,8 +126,8 @@ public:
      * @param allowedList Firewall's allowed list.
      * @param deniedList Firewall's denied list.
      */
-    void WriteFirewallRules(uint32_t chainType, const std::set<uint32_t> &allowedList,
-                            const std::set<uint32_t> &deniedList);
+    void WriteFirewallRules(
+        uint32_t chainType, const std::set<uint32_t>& allowedList, const std::set<uint32_t>& deniedList);
 
     /**
      * Used by net_policy_rule.cpp, when an app is removed from system,
@@ -138,28 +138,28 @@ public:
     void RemoveInexistentUid(uint32_t uid);
 
 private:
-    bool Json2Obj(const std::string &content, NetPolicy &netPolicy);
-    bool Obj2Json(const NetPolicy &netPolicy, std::string &content);
+    bool Json2Obj(const std::string& content, NetPolicy& netPolicy);
+    bool Obj2Json(const NetPolicy& netPolicy, std::string& content);
 
-    bool ReadFile(const std::string &filePath);
+    bool ReadFile(const std::string& filePath);
     bool ReadFile();
     bool WriteFile();
 
-    void AddUidPolicy(cJSON *root);
-    void AddBackgroundPolicy(cJSON *root);
-    void AddQuotaPolicy(cJSON *root);
-    void AddFirewallRule(cJSON *root);
+    void AddUidPolicy(cJSON* root);
+    void AddBackgroundPolicy(cJSON* root);
+    void AddQuotaPolicy(cJSON* root);
+    void AddFirewallRule(cJSON* root);
 
-    void ParseUidPolicy(const cJSON* const root, NetPolicy &netPolicy);
-    void ParseBackgroundPolicy(const cJSON* const root, NetPolicy &netPolicy);
-    void ParseQuotaPolicy(const cJSON* const root, NetPolicy &netPolicy);
-    void ParseFirewallRule(const cJSON* const root, NetPolicy &netPolicy);
+    void ParseUidPolicy(const cJSON* const root, NetPolicy& netPolicy);
+    void ParseBackgroundPolicy(const cJSON* const root, NetPolicy& netPolicy);
+    void ParseQuotaPolicy(const cJSON* const root, NetPolicy& netPolicy);
+    void ParseFirewallRule(const cJSON* const root, NetPolicy& netPolicy);
 
-    bool UpdateQuotaPolicyExist(const NetQuotaPolicy &quotaPolicy);
+    bool UpdateQuotaPolicyExist(const NetQuotaPolicy& quotaPolicy);
     uint32_t ArbitrationWritePolicyToFile(uint32_t uid, uint32_t policy);
     void WritePolicyByUid(uint32_t netUidPolicyOpType, uint32_t uid, uint32_t policy);
 
-    inline void ToQuotaPolicy(const NetPolicyQuota& netPolicyQuota, NetQuotaPolicy &quotaPolicy)
+    inline void ToQuotaPolicy(const NetPolicyQuota& netPolicyQuota, NetQuotaPolicy& quotaPolicy)
     {
         quotaPolicy.quotapolicy.lastLimitRemind = CommonUtils::StrToLong(netPolicyQuota.lastLimitSnooze, REMIND_NEVER);
         quotaPolicy.quotapolicy.limitBytes = CommonUtils::StrToLong(netPolicyQuota.limitBytes, DATA_USAGE_UNKNOWN);

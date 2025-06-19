@@ -42,19 +42,20 @@ class DecoderAdapterCallback {
 public:
     virtual ~DecoderAdapterCallback() = default;
     virtual void OnError(MediaAVCodec::AVCodecErrorType type, int32_t errorCode) = 0;
-    virtual void OnOutputFormatChanged(const std::shared_ptr<Meta> &format) = 0;
+    virtual void OnOutputFormatChanged(const std::shared_ptr<Meta>& format) = 0;
     virtual void OnBufferEos(int64_t pts) = 0;
 };
 
-class SurfaceDecoderAdapter : public std::enable_shared_from_this<SurfaceDecoderAdapter>  {
+class SurfaceDecoderAdapter : public std::enable_shared_from_this<SurfaceDecoderAdapter> {
 public:
     explicit SurfaceDecoderAdapter();
     ~SurfaceDecoderAdapter();
+
 public:
-    Status Init(const std::string &mime);
-    Status Configure(const Format &format);
+    Status Init(const std::string& mime);
+    Status Configure(const Format& format);
     sptr<OHOS::Media::AVBufferQueueProducer> GetInputBufferQueue();
-    Status SetDecoderAdapterCallback(const std::shared_ptr<DecoderAdapterCallback> &decoderAdapterCallback);
+    Status SetDecoderAdapterCallback(const std::shared_ptr<DecoderAdapterCallback>& decoderAdapterCallback);
     Status SetOutputSurface(sptr<Surface> surface);
     sptr<Surface> GetInputSurface();
     Status Start();
@@ -63,7 +64,7 @@ public:
     Status Resume();
     Status Flush();
     Status Release();
-    Status SetParameter(const Format &format);
+    Status SetParameter(const Format& format);
     void OnInputBufferAvailable(uint32_t index, std::shared_ptr<AVBuffer> buffer);
     void OnOutputBufferAvailable(uint32_t index, std::shared_ptr<AVBuffer> buffer);
     void AcquireAvailableInputBuffer();
@@ -79,13 +80,13 @@ private:
     sptr<Media::AVBufferQueueProducer> inputBufferQueueProducer_;
     sptr<Media::AVBufferQueueConsumer> inputBufferQueueConsumer_;
 
-    std::shared_ptr<Task> releaseBufferTask_{nullptr};
+    std::shared_ptr<Task> releaseBufferTask_ { nullptr };
     std::mutex releaseBufferMutex_;
     std::condition_variable releaseBufferCondition_;
     std::vector<uint32_t> indexs_;
     std::vector<uint32_t> dropIndexs_;
     std::atomic<bool> isThreadExit_ = true;
 };
-} // namespace MediaAVCodec
+} // namespace Media
 } // namespace OHOS
 #endif // FILTERS_SURFACE_ENCODER_ADAPTER_H

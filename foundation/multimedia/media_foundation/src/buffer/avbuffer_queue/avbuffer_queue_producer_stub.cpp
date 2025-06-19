@@ -49,8 +49,7 @@ int AVBufferQueueProducerStub::OnRemoteRequest(
     return (this->*(it->second))(arguments, reply, option);
 }
 
-int32_t AVBufferQueueProducerStub::OnGetQueueSize(
-    MessageParcel& arguments, MessageParcel& reply, MessageOption& option)
+int32_t AVBufferQueueProducerStub::OnGetQueueSize(MessageParcel& arguments, MessageParcel& reply, MessageOption& option)
 {
     auto size = GetQueueSize();
 
@@ -60,8 +59,7 @@ int32_t AVBufferQueueProducerStub::OnGetQueueSize(
     return 0;
 }
 
-int32_t AVBufferQueueProducerStub::OnSetQueueSize(
-    MessageParcel& arguments, MessageParcel& reply, MessageOption& option)
+int32_t AVBufferQueueProducerStub::OnSetQueueSize(MessageParcel& arguments, MessageParcel& reply, MessageOption& option)
 {
     auto size = arguments.ReadUint32();
     auto ret = SetQueueSize(size);
@@ -89,8 +87,7 @@ int32_t AVBufferQueueProducerStub::OnRequestBuffer(
     return 0;
 }
 
-int32_t AVBufferQueueProducerStub::OnPushBuffer(
-    MessageParcel& arguments, MessageParcel& reply, MessageOption& option)
+int32_t AVBufferQueueProducerStub::OnPushBuffer(MessageParcel& arguments, MessageParcel& reply, MessageOption& option)
 {
     auto uniqueId = arguments.ReadUint64();
     auto available = arguments.ReadBool();
@@ -101,8 +98,7 @@ int32_t AVBufferQueueProducerStub::OnPushBuffer(
     return 0;
 }
 
-int32_t AVBufferQueueProducerStub::OnReturnBuffer(
-    MessageParcel& arguments, MessageParcel& reply, MessageOption& option)
+int32_t AVBufferQueueProducerStub::OnReturnBuffer(MessageParcel& arguments, MessageParcel& reply, MessageOption& option)
 {
     auto uniqueId = arguments.ReadUint64();
     auto available = arguments.ReadBool();
@@ -113,8 +109,7 @@ int32_t AVBufferQueueProducerStub::OnReturnBuffer(
     return 0;
 }
 
-int32_t AVBufferQueueProducerStub::OnAttachBuffer(
-    MessageParcel& arguments, MessageParcel& reply, MessageOption& option)
+int32_t AVBufferQueueProducerStub::OnAttachBuffer(MessageParcel& arguments, MessageParcel& reply, MessageOption& option)
 {
     auto buffer = AVBuffer::CreateAVBuffer();
     if (buffer == nullptr) {
@@ -130,8 +125,7 @@ int32_t AVBufferQueueProducerStub::OnAttachBuffer(
     return 0;
 }
 
-int32_t AVBufferQueueProducerStub::OnDetachBuffer(
-    MessageParcel& arguments, MessageParcel& reply, MessageOption& option)
+int32_t AVBufferQueueProducerStub::OnDetachBuffer(MessageParcel& arguments, MessageParcel& reply, MessageOption& option)
 {
     auto uniqueId = arguments.ReadUint64();
 
@@ -160,10 +154,10 @@ int32_t AVBufferQueueProducerStub::OnRemoveBufferFilledListener(
     auto listenerObject = arguments.ReadRemoteObject();
     sptr<IBrokerListener> listener = iface_cast<IBrokerListener>(listenerObject);
     FALSE_RETURN_V_MSG_E(listener != nullptr, IPC_STUB_ERR, "listener is nullptr!");
- 
+
     auto ret = RemoveBufferFilledListener(listener);
     reply.WriteInt32(static_cast<int32_t>(ret));
- 
+
     return 0;
 }
 

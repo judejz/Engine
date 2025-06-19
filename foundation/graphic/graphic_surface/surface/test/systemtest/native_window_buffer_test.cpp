@@ -29,12 +29,12 @@ using namespace testing;
 using namespace testing::ext;
 
 namespace OHOS::Rosen {
-class NativeWindowBufferTest : public testing::Test,  public IBufferConsumerListenerClazz {
+class NativeWindowBufferTest : public testing::Test, public IBufferConsumerListenerClazz {
 public:
     static void SetUpTestCase();
     void OnBufferAvailable() override;
-    int32_t SetData(NativeWindowBuffer *nativeWindowBuffer, NativeWindow *nativeWindow);
-    bool GetData(sptr<SurfaceBuffer> &buffer);
+    int32_t SetData(NativeWindowBuffer* nativeWindowBuffer, NativeWindow* nativeWindow);
+    bool GetData(sptr<SurfaceBuffer>& buffer);
     pid_t ChildProcessMain();
     int32_t InitNativeWindowAndBuffer(sptr<IRemoteObject> robj);
 
@@ -47,7 +47,7 @@ void NativeWindowBufferTest::SetUpTestCase() {}
 
 void NativeWindowBufferTest::OnBufferAvailable() {}
 
-int32_t NativeWindowBufferTest::SetData(NativeWindowBuffer *nativeWindowBuffer, NativeWindow *nativeWindow)
+int32_t NativeWindowBufferTest::SetData(NativeWindowBuffer* nativeWindowBuffer, NativeWindow* nativeWindow)
 {
     nativeWindowBuffer->sfbuffer->GetExtraData()->ExtraSet("123", 0x123);
     nativeWindowBuffer->sfbuffer->GetExtraData()->ExtraSet("345", (int64_t)0x345);
@@ -56,7 +56,7 @@ int32_t NativeWindowBufferTest::SetData(NativeWindowBuffer *nativeWindowBuffer, 
     // alloc OHExtDataHandle
     uint32_t reserveInts = 1;
     size_t handleSize = sizeof(OHExtDataHandle) + (sizeof(int32_t) * reserveInts);
-    OHExtDataHandle *handle = static_cast<OHExtDataHandle *>(malloc(handleSize));
+    OHExtDataHandle* handle = static_cast<OHExtDataHandle*>(malloc(handleSize));
     if (handle == nullptr) {
         return -1;
     }
@@ -81,7 +81,7 @@ int32_t NativeWindowBufferTest::SetData(NativeWindowBuffer *nativeWindowBuffer, 
     return ret;
 }
 
-bool NativeWindowBufferTest::GetData(sptr<SurfaceBuffer> &buffer)
+bool NativeWindowBufferTest::GetData(sptr<SurfaceBuffer>& buffer)
 {
     int32_t int32;
     int64_t int64;
@@ -95,9 +95,9 @@ bool NativeWindowBufferTest::GetData(sptr<SurfaceBuffer> &buffer)
 
     sptr<SurfaceTunnelHandle> handleGet = nullptr;
     handleGet = cSurface->GetTunnelHandle();
-    if ((handleGet == nullptr) || (handleGet->GetHandle()->fd != -1) ||
-        (handleGet->GetHandle()->reserveInts != 1) || (handleGet->GetHandle()->reserve[0] != 1)) {
-            return false;
+    if ((handleGet == nullptr) || (handleGet->GetHandle()->fd != -1) || (handleGet->GetHandle()->reserveInts != 1) ||
+        (handleGet->GetHandle()->reserve[0] != 1)) {
+        return false;
     }
     return true;
 }
@@ -107,8 +107,8 @@ int32_t NativeWindowBufferTest::InitNativeWindowAndBuffer(sptr<IRemoteObject> ro
     auto producer = iface_cast<IBufferProducer>(robj);
     sptr<Surface> pSurface = Surface::CreateSurfaceAsProducer(producer);
 
-    struct NativeWindow *nativeWindow = OH_NativeWindow_CreateNativeWindow(&pSurface);
-    struct NativeWindowBuffer *nativeWindowBuffer = nullptr;
+    struct NativeWindow* nativeWindow = OH_NativeWindow_CreateNativeWindow(&pSurface);
+    struct NativeWindowBuffer* nativeWindowBuffer = nullptr;
 
     int code = SET_USAGE;
     uint64_t usage = BUFFER_USAGE_CPU_READ | BUFFER_USAGE_CPU_WRITE | BUFFER_USAGE_MEM_DMA;
@@ -137,8 +137,8 @@ int32_t NativeWindowBufferTest::InitNativeWindowAndBuffer(sptr<IRemoteObject> ro
         return ret;
     }
 
-    struct Region *region = new Region();
-    struct Region::Rect *rect = new Region::Rect();
+    struct Region* region = new Region();
+    struct Region::Rect* rect = new Region::Rect();
     rect->w = 0x100;
     rect->h = 0x100;
     region->rects = rect;
@@ -193,13 +193,13 @@ pid_t NativeWindowBufferTest::ChildProcessMain()
 }
 
 /*
-* Function: produce and consumer surface of nativewindow
-* Type: Function
-* Rank: Important(2)
-* EnvConditions: N/A
-* CaseDescription: 1. produce surface by nativewindow interface, fill buffer
-*                  2. consume surface and check buffer
-* @tc.require: issueI5GMZN issueI5IWHW
+ * Function: produce and consumer surface of nativewindow
+ * Type: Function
+ * Rank: Important(2)
+ * EnvConditions: N/A
+ * CaseDescription: 1. produce surface by nativewindow interface, fill buffer
+ *                  2. consume surface and check buffer
+ * @tc.require: issueI5GMZN issueI5IWHW
  */
 HWTEST_F(NativeWindowBufferTest, Surface001, Function | MediumTest | Level2)
 {
@@ -207,7 +207,7 @@ HWTEST_F(NativeWindowBufferTest, Surface001, Function | MediumTest | Level2)
     ASSERT_GE(pid, 0);
 
     uint64_t tokenId;
-    const char *perms[2];
+    const char* perms[2];
     perms[0] = "ohos.permission.DISTRIBUTED_DATASYNC";
     perms[1] = "ohos.permission.CAMERA";
     NativeTokenInfoParams infoInstance = {
@@ -255,4 +255,4 @@ HWTEST_F(NativeWindowBufferTest, Surface001, Function | MediumTest | Level2)
     sam->RemoveSystemAbility(ipcSystemAbilityID);
     waitpid(pid, nullptr, 0);
 }
-}
+} // namespace OHOS::Rosen

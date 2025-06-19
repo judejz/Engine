@@ -82,7 +82,7 @@ void NestableScrollContainer::SetParentScrollable()
     auto parent = parent_.Upgrade();
     CHECK_NULL_VOID(parent);
     if (!isFixedNestedScrollMode_) {
-        auto && childNestedMode = parent->GetNestedModeForChildren();
+        auto&& childNestedMode = parent->GetNestedModeForChildren();
         auto selfNestedScrollMode = nestedScroll_;
         if (childNestedMode) {
             SetNestedScroll(*childNestedMode, true);

@@ -54,14 +54,13 @@ void NativeDrawingMemoryStreamTest(const uint8_t* data, size_t size)
     OH_Drawing_MemoryStreamCreate(nullptr, 0, copyData);
 
     if (str != nullptr) {
-        delete [] str;
+        delete[] str;
         str = nullptr;
     }
 
     OH_Drawing_MemoryStreamDestroy(memoryStream);
     OH_Drawing_MemoryStreamDestroy(nullptr);
 }
-
 
 } // namespace Drawing
 } // namespace Rosen

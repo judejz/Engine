@@ -26,115 +26,116 @@ using namespace DistributedDB;
 using namespace DistributedDBUnitTest;
 
 namespace {
-    const std::string APP_ID = "SCHEMA";
-    const std::string USER_ID = "UPGRADE";
-    std::string g_testDir;
-    KvStoreDelegateManager g_manager(APP_ID, USER_ID);
+const std::string APP_ID = "SCHEMA";
+const std::string USER_ID = "UPGRADE";
+std::string g_testDir;
+KvStoreDelegateManager g_manager(APP_ID, USER_ID);
 
-    DBStatus g_kvDelegateStatus = INVALID_ARGS;
-    KvStoreNbDelegate *g_kvDelegatePtr = nullptr;
-    auto g_kvDelegateCallback = bind(&DistributedDBToolsUnitTest::KvStoreNbDelegateCallback,
-        std::placeholders::_1, std::placeholders::_2, std::ref(g_kvDelegateStatus), std::ref(g_kvDelegatePtr));
+DBStatus g_kvDelegateStatus = INVALID_ARGS;
+KvStoreNbDelegate* g_kvDelegatePtr = nullptr;
+auto g_kvDelegateCallback = bind(&DistributedDBToolsUnitTest::KvStoreNbDelegateCallback, std::placeholders::_1,
+    std::placeholders::_2, std::ref(g_kvDelegateStatus), std::ref(g_kvDelegatePtr));
 
-    std::string g_baseSchema;
-    DBStatus g_expectError = SCHEMA_VIOLATE_VALUE;
+std::string g_baseSchema;
+DBStatus g_expectError = SCHEMA_VIOLATE_VALUE;
 
-    std::string StringEraser(const std::string &oriString, const std::string &toErase)
-    {
-        std::string resStr = oriString;
-        auto iter = std::search(resStr.begin(), resStr.end(), toErase.begin(), toErase.end());
-        resStr.erase(iter, iter + toErase.size());
+std::string StringEraser(const std::string& oriString, const std::string& toErase)
+{
+    std::string resStr = oriString;
+    auto iter = std::search(resStr.begin(), resStr.end(), toErase.begin(), toErase.end());
+    resStr.erase(iter, iter + toErase.size());
+    return resStr;
+}
+std::string StringReplacer(const std::string& oriString, const std::string& toErase, const std::string& toRepalce)
+{
+    std::string resStr = oriString;
+    auto iter = std::search(resStr.begin(), resStr.end(), toErase.begin(), toErase.end());
+    resStr.replace(iter, iter + toErase.size(), toRepalce);
+    return resStr;
+}
+
+const std::string SCHEMA_INC_FIELD = "{\"SCHEMA_VERSION\":\"1.0\","
+                                     "\"SCHEMA_MODE\":\"COMPATIBLE\","
+                                     "\"SCHEMA_DEFINE\":{"
+                                     "\"field_1\":\"LONG, NOT NULL, DEFAULT 100\","
+                                     "\"field_2\":{"
+                                     "\"field_3\":\"STRING, DEFAULT 'OpenHarmony'\","
+                                     "\"field_4\":\"INTEGER\""
+                                     "}"
+                                     "},"
+                                     "\"SCHEMA_INDEXES\":[\"field_1\", [\"field_2.field_3\", \"field_2.field_4\"]]}";
+const std::string SCHEMA_BASE = StringReplacer(StringEraser(SCHEMA_INC_FIELD, ",\"field_4\":\"INTEGER\""),
+    "[\"field_2.field_3\", \"field_2.field_4\"]", "\"field_2.field_3\"");
+const std::string SCHEMA_INC_FIELD_NOTNULL = StringReplacer(SCHEMA_INC_FIELD, "\"INTEGER\"", "\"INTEGER, NOT NULL\"");
+const std::string SCHEMA_INC_FIELD_DEFAULT = StringReplacer(SCHEMA_INC_FIELD, "\"INTEGER\"", "\"INTEGER, DEFAULT 88\"");
+const std::string SCHEMA_INC_FIELD_NOTNULL_DEFAULT =
+    StringReplacer(SCHEMA_INC_FIELD, "\"INTEGER\"", "\"INTEGER, NOT NULL, DEFAULT 88\"");
+
+const std::string VALUE_BASE_LACK = "{\"field_1\":LONG_VAL}";
+const std::string VALUE_BASE = "{\"field_1\":LONG_VAL,\"field_2\":{\"field_3\":STR_VAL}}";
+const std::string VALUE_FIELD_FULL = "{\"field_1\":LONG_VAL,\"field_2\":{\"field_3\":STR_VAL,\"field_4\":INT_VAL}}";
+
+std::string SchemaSwitchMode(const std::string& oriSchemaStr)
+{
+    std::string resStr = oriSchemaStr;
+    auto iterStrict = std::search(resStr.begin(), resStr.end(), SchemaConstant::KEYWORD_MODE_STRICT.begin(),
+        SchemaConstant::KEYWORD_MODE_STRICT.end());
+    auto iterCompatible = std::search(resStr.begin(), resStr.end(), SchemaConstant::KEYWORD_MODE_COMPATIBLE.begin(),
+        SchemaConstant::KEYWORD_MODE_COMPATIBLE.end());
+    if (iterStrict != resStr.end()) {
+        resStr.replace(iterStrict, iterStrict + SchemaConstant::KEYWORD_MODE_STRICT.size(),
+            SchemaConstant::KEYWORD_MODE_COMPATIBLE.begin(), SchemaConstant::KEYWORD_MODE_COMPATIBLE.end());
         return resStr;
     }
-    std::string StringReplacer(const std::string &oriString, const std::string &toErase, const std::string &toRepalce)
-    {
-        std::string resStr = oriString;
-        auto iter = std::search(resStr.begin(), resStr.end(), toErase.begin(), toErase.end());
-        resStr.replace(iter, iter + toErase.size(), toRepalce);
+    if (iterCompatible != resStr.end()) {
+        resStr.replace(iterCompatible, iterCompatible + SchemaConstant::KEYWORD_MODE_COMPATIBLE.size(),
+            SchemaConstant::KEYWORD_MODE_STRICT.begin(), SchemaConstant::KEYWORD_MODE_STRICT.end());
         return resStr;
     }
+    return oriSchemaStr;
+}
+bool SchemaChecker(const std::string& schema)
+{
+    SchemaObject schemaObj;
+    return (schemaObj.ParseFromSchemaString(schema) == E_OK);
+}
+std::vector<uint8_t> ToVec(const std::string& inStr)
+{
+    std::vector<uint8_t> outVec(inStr.begin(), inStr.end());
+    return outVec;
+}
+std::string ToStr(const std::vector<uint8_t>& inVec)
+{
+    std::string outStr(inVec.begin(), inVec.end());
+    return outStr;
+}
 
-    const std::string SCHEMA_INC_FIELD = "{\"SCHEMA_VERSION\":\"1.0\","
-        "\"SCHEMA_MODE\":\"COMPATIBLE\","
-        "\"SCHEMA_DEFINE\":{"
-            "\"field_1\":\"LONG, NOT NULL, DEFAULT 100\","
-            "\"field_2\":{"
-                "\"field_3\":\"STRING, DEFAULT 'OpenHarmony'\","
-                "\"field_4\":\"INTEGER\""
-            "}"
-        "},"
-        "\"SCHEMA_INDEXES\":[\"field_1\", [\"field_2.field_3\", \"field_2.field_4\"]]}";
-    const std::string SCHEMA_BASE = StringReplacer(StringEraser(SCHEMA_INC_FIELD, ",\"field_4\":\"INTEGER\""),
-        "[\"field_2.field_3\", \"field_2.field_4\"]", "\"field_2.field_3\"");
-    const std::string SCHEMA_INC_FIELD_NOTNULL = StringReplacer(SCHEMA_INC_FIELD, "\"INTEGER\"",
-        "\"INTEGER, NOT NULL\"");
-    const std::string SCHEMA_INC_FIELD_DEFAULT = StringReplacer(SCHEMA_INC_FIELD, "\"INTEGER\"",
-        "\"INTEGER, DEFAULT 88\"");
-    const std::string SCHEMA_INC_FIELD_NOTNULL_DEFAULT = StringReplacer(SCHEMA_INC_FIELD, "\"INTEGER\"",
-        "\"INTEGER, NOT NULL, DEFAULT 88\"");
+const std::map<std::string, std::vector<uint8_t>> VALUE_MAP {
+    { "LACK", ToVec(StringReplacer(VALUE_BASE_LACK, "LONG_VAL", "1")) },
+    { "BASE", ToVec(StringReplacer(StringReplacer(VALUE_BASE, "LONG_VAL", "2"), "STR_VAL", "\"OS\"")) },
+    { "FULL",
+        ToVec(StringReplacer(StringReplacer(StringReplacer(VALUE_FIELD_FULL, "LONG_VAL", "3"), "STR_VAL", "\"TEST\""),
+            "INT_VAL", "33")) },
+    { "BASE_WRONG_TYPE", ToVec(StringReplacer(StringReplacer(VALUE_BASE, "LONG_VAL", "2"), "STR_VAL", "10086")) },
+    { "FULL_NULL",
+        ToVec(StringReplacer(StringReplacer(StringReplacer(VALUE_FIELD_FULL, "LONG_VAL", "3"), "STR_VAL", "\"TEST\""),
+            "INT_VAL", "null")) },
+    { "FULL_WRONG_TYPE",
+        ToVec(StringReplacer(StringReplacer(StringReplacer(VALUE_FIELD_FULL, "LONG_VAL", "3"), "STR_VAL", "\"TEST\""),
+            "INT_VAL", "\"UT\"")) },
+};
 
-    const std::string VALUE_BASE_LACK = "{\"field_1\":LONG_VAL}";
-    const std::string VALUE_BASE = "{\"field_1\":LONG_VAL,\"field_2\":{\"field_3\":STR_VAL}}";
-    const std::string VALUE_FIELD_FULL = "{\"field_1\":LONG_VAL,\"field_2\":{\"field_3\":STR_VAL,\"field_4\":INT_VAL}}";
-
-    std::string SchemaSwitchMode(const std::string &oriSchemaStr)
-    {
-        std::string resStr = oriSchemaStr;
-        auto iterStrict = std::search(resStr.begin(), resStr.end(), SchemaConstant::KEYWORD_MODE_STRICT.begin(),
-            SchemaConstant::KEYWORD_MODE_STRICT.end());
-        auto iterCompatible = std::search(resStr.begin(), resStr.end(), SchemaConstant::KEYWORD_MODE_COMPATIBLE.begin(),
-            SchemaConstant::KEYWORD_MODE_COMPATIBLE.end());
-        if (iterStrict != resStr.end()) {
-            resStr.replace(iterStrict, iterStrict + SchemaConstant::KEYWORD_MODE_STRICT.size(),
-                SchemaConstant::KEYWORD_MODE_COMPATIBLE.begin(), SchemaConstant::KEYWORD_MODE_COMPATIBLE.end());
-            return resStr;
-        }
-        if (iterCompatible != resStr.end()) {
-            resStr.replace(iterCompatible, iterCompatible + SchemaConstant::KEYWORD_MODE_COMPATIBLE.size(),
-                SchemaConstant::KEYWORD_MODE_STRICT.begin(), SchemaConstant::KEYWORD_MODE_STRICT.end());
-            return resStr;
-        }
-        return oriSchemaStr;
-    }
-    bool SchemaChecker(const std::string &schema)
-    {
-        SchemaObject schemaObj;
-        return (schemaObj.ParseFromSchemaString(schema) == E_OK);
-    }
-    std::vector<uint8_t> ToVec(const std::string &inStr)
-    {
-        std::vector<uint8_t> outVec(inStr.begin(), inStr.end());
-        return outVec;
-    }
-    std::string ToStr(const std::vector<uint8_t> &inVec)
-    {
-        std::string outStr(inVec.begin(), inVec.end());
-        return outStr;
-    }
-
-    const std::map<std::string, std::vector<uint8_t>> VALUE_MAP {
-        {"LACK", ToVec(StringReplacer(VALUE_BASE_LACK, "LONG_VAL", "1"))},
-        {"BASE", ToVec(StringReplacer(StringReplacer(VALUE_BASE, "LONG_VAL", "2"), "STR_VAL", "\"OS\""))},
-        {"FULL", ToVec(StringReplacer(StringReplacer(StringReplacer(VALUE_FIELD_FULL, "LONG_VAL", "3"), "STR_VAL",
-            "\"TEST\""), "INT_VAL", "33"))},
-        {"BASE_WRONG_TYPE", ToVec(StringReplacer(StringReplacer(VALUE_BASE, "LONG_VAL", "2"), "STR_VAL", "10086"))},
-        {"FULL_NULL", ToVec(StringReplacer(StringReplacer(StringReplacer(VALUE_FIELD_FULL, "LONG_VAL", "3"),
-            "STR_VAL", "\"TEST\""), "INT_VAL", "null"))},
-        {"FULL_WRONG_TYPE", ToVec(StringReplacer(StringReplacer(StringReplacer(VALUE_FIELD_FULL, "LONG_VAL", "3"),
-            "STR_VAL", "\"TEST\""), "INT_VAL", "\"UT\""))},
-    };
-
-    // Key begin from "KEY_1"
-    void InsertPresetEntry(KvStoreNbDelegate &delegate, const std::vector<std::string> &selection)
-    {
-        int count = 0;
-        for (const auto &eachSel : selection) {
-            ASSERT_NE(VALUE_MAP.count(eachSel), 0ul);
-            DBStatus ret = delegate.Put(ToVec(std::string("KEY_") + std::to_string(++count)), VALUE_MAP.at(eachSel));
-            ASSERT_EQ(ret, OK);
-        }
+// Key begin from "KEY_1"
+void InsertPresetEntry(KvStoreNbDelegate& delegate, const std::vector<std::string>& selection)
+{
+    int count = 0;
+    for (const auto& eachSel : selection) {
+        ASSERT_NE(VALUE_MAP.count(eachSel), 0ul);
+        DBStatus ret = delegate.Put(ToVec(std::string("KEY_") + std::to_string(++count)), VALUE_MAP.at(eachSel));
+        ASSERT_EQ(ret, OK);
     }
 }
+} // namespace
 
 class DistributedDBInterfacesSchemaDatabaseUpgradeTest : public testing::Test {
 public:
@@ -147,7 +148,7 @@ public:
 void DistributedDBInterfacesSchemaDatabaseUpgradeTest::SetUpTestCase(void)
 {
     DistributedDBToolsUnitTest::TestDirInit(g_testDir);
-    KvStoreConfig config{g_testDir};
+    KvStoreConfig config { g_testDir };
     g_manager.SetKvStoreConfig(config);
     ASSERT_EQ(SchemaChecker(SCHEMA_BASE), true);
     ASSERT_EQ(SchemaChecker(SCHEMA_INC_FIELD), true);
@@ -179,12 +180,12 @@ void DistributedDBInterfacesSchemaDatabaseUpgradeTest::TearDown(void)
 }
 
 /**
-  * @tc.name: UpgradeFromKv001
-  * @tc.desc: Schema database upgrade from kv database, exist value match compatible schema(mismatch strict schema)
-  * @tc.type: FUNC
-  * @tc.require: AR000F3OPD
-  * @tc.author: xiaozhenjian
-  */
+ * @tc.name: UpgradeFromKv001
+ * @tc.desc: Schema database upgrade from kv database, exist value match compatible schema(mismatch strict schema)
+ * @tc.type: FUNC
+ * @tc.require: AR000F3OPD
+ * @tc.author: xiaozhenjian
+ */
 HWTEST_F(DistributedDBInterfacesSchemaDatabaseUpgradeTest, UpgradeFromKv001, TestSize.Level1)
 {
     /**
@@ -197,7 +198,7 @@ HWTEST_F(DistributedDBInterfacesSchemaDatabaseUpgradeTest, UpgradeFromKv001, Tes
     ASSERT_TRUE(g_kvDelegatePtr != nullptr);
     ASSERT_EQ(g_kvDelegateStatus, OK);
 
-    InsertPresetEntry(*g_kvDelegatePtr, std::vector<std::string>{"LACK", "BASE", "LACK", "BASE", "FULL"});
+    InsertPresetEntry(*g_kvDelegatePtr, std::vector<std::string> { "LACK", "BASE", "LACK", "BASE", "FULL" });
     DBStatus ret = g_kvDelegatePtr->Delete(ToVec("KEY_4"));
     ASSERT_EQ(ret, OK);
     ASSERT_EQ(g_manager.CloseKvStore(g_kvDelegatePtr), OK);
@@ -238,12 +239,12 @@ HWTEST_F(DistributedDBInterfacesSchemaDatabaseUpgradeTest, UpgradeFromKv001, Tes
 }
 
 /**
-  * @tc.name: UpgradeFromKv002
-  * @tc.desc: Schema database upgrade from kv database, exist value mismatch compatible schema
-  * @tc.type: FUNC
-  * @tc.require: AR000F3OPD
-  * @tc.author: xiaozhenjian
-  */
+ * @tc.name: UpgradeFromKv002
+ * @tc.desc: Schema database upgrade from kv database, exist value mismatch compatible schema
+ * @tc.type: FUNC
+ * @tc.require: AR000F3OPD
+ * @tc.author: xiaozhenjian
+ */
 HWTEST_F(DistributedDBInterfacesSchemaDatabaseUpgradeTest, UpgradeFromKv002, TestSize.Level1)
 {
     /**
@@ -256,7 +257,7 @@ HWTEST_F(DistributedDBInterfacesSchemaDatabaseUpgradeTest, UpgradeFromKv002, Tes
     ASSERT_TRUE(g_kvDelegatePtr != nullptr);
     ASSERT_EQ(g_kvDelegateStatus, OK);
 
-    InsertPresetEntry(*g_kvDelegatePtr, std::vector<std::string>{"BASE_WRONG_TYPE"});
+    InsertPresetEntry(*g_kvDelegatePtr, std::vector<std::string> { "BASE_WRONG_TYPE" });
     ASSERT_EQ(g_manager.CloseKvStore(g_kvDelegatePtr), OK);
     g_kvDelegatePtr = nullptr;
 
@@ -271,8 +272,8 @@ HWTEST_F(DistributedDBInterfacesSchemaDatabaseUpgradeTest, UpgradeFromKv002, Tes
 }
 
 namespace {
-void TestUpgradeFromSchema(const std::string &storeId, const std::vector<std::string> &selection,
-    const std::string &newSchema, bool expectMatch, uint32_t expectCount)
+void TestUpgradeFromSchema(const std::string& storeId, const std::vector<std::string>& selection,
+    const std::string& newSchema, bool expectMatch, uint32_t expectCount)
 {
     LOGI("[TestUpgradeFromSchema] StoreId=%s", storeId.c_str());
     /**
@@ -320,63 +321,63 @@ void TestUpgradeFromSchema(const std::string &storeId, const std::vector<std::st
         g_kvDelegatePtr = nullptr;
     }
 }
-}
+} // namespace
 
 /**
-  * @tc.name: UpgradeFromSchema001
-  * @tc.desc: Schema database upgrade from kv database, exist value match new schema
-  * @tc.type: FUNC
-  * @tc.require: AR000F3OPD
-  * @tc.author: xiaozhenjian
-  */
+ * @tc.name: UpgradeFromSchema001
+ * @tc.desc: Schema database upgrade from kv database, exist value match new schema
+ * @tc.type: FUNC
+ * @tc.require: AR000F3OPD
+ * @tc.author: xiaozhenjian
+ */
 HWTEST_F(DistributedDBInterfacesSchemaDatabaseUpgradeTest, UpgradeFromSchema001, TestSize.Level1)
 {
     g_baseSchema = SCHEMA_BASE;
     g_expectError = SCHEMA_VIOLATE_VALUE;
-    TestUpgradeFromSchema("UpgradeFromSchema001_1", std::vector<std::string>{"LACK", "BASE", "FULL", "FULL_NULL"},
+    TestUpgradeFromSchema("UpgradeFromSchema001_1", std::vector<std::string> { "LACK", "BASE", "FULL", "FULL_NULL" },
         SCHEMA_INC_FIELD, true, 0);
-    TestUpgradeFromSchema("UpgradeFromSchema001_2", std::vector<std::string>{"LACK", "BASE", "FULL", "FULL_NULL"},
+    TestUpgradeFromSchema("UpgradeFromSchema001_2", std::vector<std::string> { "LACK", "BASE", "FULL", "FULL_NULL" },
         SCHEMA_INC_FIELD_DEFAULT, true, 2);
-    TestUpgradeFromSchema("UpgradeFromSchema001_3", std::vector<std::string>{"LACK", "BASE", "FULL"},
+    TestUpgradeFromSchema("UpgradeFromSchema001_3", std::vector<std::string> { "LACK", "BASE", "FULL" },
         SCHEMA_INC_FIELD_NOTNULL_DEFAULT, true, 2);
 }
 
 /**
-  * @tc.name: UpgradeFromSchema002
-  * @tc.desc: Schema database upgrade from kv database, exist value mismatch new schema
-  * @tc.type: FUNC
-  * @tc.require: AR000F3OPD
-  * @tc.author: xiaozhenjian
-  */
+ * @tc.name: UpgradeFromSchema002
+ * @tc.desc: Schema database upgrade from kv database, exist value mismatch new schema
+ * @tc.type: FUNC
+ * @tc.require: AR000F3OPD
+ * @tc.author: xiaozhenjian
+ */
 HWTEST_F(DistributedDBInterfacesSchemaDatabaseUpgradeTest, UpgradeFromSchema002, TestSize.Level1)
 {
     g_baseSchema = SCHEMA_BASE;
     g_expectError = SCHEMA_VIOLATE_VALUE;
-    TestUpgradeFromSchema("UpgradeFromSchema002_1", std::vector<std::string>{"LACK", "BASE", "FULL", "FULL_WRONG_TYPE"},
-        SCHEMA_INC_FIELD, false, 0);
-    TestUpgradeFromSchema("UpgradeFromSchema002_2", std::vector<std::string>{"LACK", "BASE", "FULL", "FULL_WRONG_TYPE"},
-        SCHEMA_INC_FIELD_DEFAULT, false, 0);
-    TestUpgradeFromSchema("UpgradeFromSchema002_3", std::vector<std::string>{"LACK", "BASE", "FULL", "FULL_NULL"},
+    TestUpgradeFromSchema("UpgradeFromSchema002_1",
+        std::vector<std::string> { "LACK", "BASE", "FULL", "FULL_WRONG_TYPE" }, SCHEMA_INC_FIELD, false, 0);
+    TestUpgradeFromSchema("UpgradeFromSchema002_2",
+        std::vector<std::string> { "LACK", "BASE", "FULL", "FULL_WRONG_TYPE" }, SCHEMA_INC_FIELD_DEFAULT, false, 0);
+    TestUpgradeFromSchema("UpgradeFromSchema002_3", std::vector<std::string> { "LACK", "BASE", "FULL", "FULL_NULL" },
         SCHEMA_INC_FIELD_NOTNULL_DEFAULT, false, 0);
 }
 
 /**
-  * @tc.name: UpgradeFromSchema003
-  * @tc.desc: Schema database upgrade from kv database, new schema incompatible with old schema
-  * @tc.type: FUNC
-  * @tc.require: AR000F3OPD
-  * @tc.author: xiaozhenjian
-  */
+ * @tc.name: UpgradeFromSchema003
+ * @tc.desc: Schema database upgrade from kv database, new schema incompatible with old schema
+ * @tc.type: FUNC
+ * @tc.require: AR000F3OPD
+ * @tc.author: xiaozhenjian
+ */
 HWTEST_F(DistributedDBInterfacesSchemaDatabaseUpgradeTest, UpgradeFromSchema003, TestSize.Level1)
 {
     // Compatible schema can increase field, but must not be null without default.
     g_baseSchema = SCHEMA_BASE;
     g_expectError = SCHEMA_MISMATCH;
-    TestUpgradeFromSchema("UpgradeFromSchema003_1", std::vector<std::string>{"LACK", "BASE", "FULL", "FULL_NULL"},
+    TestUpgradeFromSchema("UpgradeFromSchema003_1", std::vector<std::string> { "LACK", "BASE", "FULL", "FULL_NULL" },
         SCHEMA_INC_FIELD_NOTNULL, false, 0);
     // Strict schema can not incrase field
     g_baseSchema = SchemaSwitchMode(SCHEMA_BASE);
-    TestUpgradeFromSchema("UpgradeFromSchema003_2", std::vector<std::string>{"LACK", "BASE"},
+    TestUpgradeFromSchema("UpgradeFromSchema003_2", std::vector<std::string> { "LACK", "BASE" },
         SchemaSwitchMode(SCHEMA_INC_FIELD), false, 0);
 }
 #endif

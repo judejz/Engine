@@ -46,21 +46,21 @@ class IncrementalPixelMap : public PixelMap, public PeerListener {
 public:
     IncrementalPixelMap() = delete;
     ~IncrementalPixelMap() override;
-    uint32_t PromoteDecoding(uint8_t &decodeProgress);
+    uint32_t PromoteDecoding(uint8_t& decodeProgress);
     void DetachFromDecoding();
-    const IncrementalDecodingStatus &GetDecodingStatus();
+    const IncrementalDecodingStatus& GetDecodingStatus();
 
 private:
     // declare friend class, only ImageSource can create IncrementalPixelMap object.
     friend class ImageSource;
     DISALLOW_COPY_AND_MOVE(IncrementalPixelMap);
-    IncrementalPixelMap(uint32_t index, const DecodeOptions opts, ImageSource *imageSource);
+    IncrementalPixelMap(uint32_t index, const DecodeOptions opts, ImageSource* imageSource);
     void OnPeerDestory() override;
     void DetachSource();
     IncrementalDecodingStatus decodingStatus_;
     uint32_t index_ = 0;
     DecodeOptions opts_;
-    ImageSource *imageSource_ = nullptr;
+    ImageSource* imageSource_ = nullptr;
 };
 } // namespace Media
 } // namespace OHOS

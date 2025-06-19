@@ -93,7 +93,6 @@ const char DOM_DIV_EVENT_REACH_BOTTOM[] = "reachbottom";
 const char DOM_DIV_EVENT_REACH_START[] = "reachstart";
 const char DOM_DIV_EVENT_REACH_END[] = "reachend";
 
-
 // // objectPosition
 // const char DOM_IMAGE_POSITION[] = "objectPosition";
 // const char DOM_IMAGE_POSITION_LEFT[] = "left";

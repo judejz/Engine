@@ -84,9 +84,7 @@ void FfiOHOSAceFrameworkMarqueeSetFontFamily(const char* fontFamily)
 void FfiOHOSAceFrameworkMarqueeOnStart(void (*callback)())
 {
 #ifdef MARQUEE_SUPPORTED
-    auto onStart = [lambda = CJLambda::Create(callback)]() {
-        lambda();
-    };
+    auto onStart = [lambda = CJLambda::Create(callback)]() { lambda(); };
     MarqueeModel::GetInstance()->SetOnStart(std::move(onStart));
 #endif
 }
@@ -94,9 +92,7 @@ void FfiOHOSAceFrameworkMarqueeOnStart(void (*callback)())
 void FfiOHOSAceFrameworkMarqueeOnBounce(void (*callback)())
 {
 #ifdef MARQUEE_SUPPORTED
-    auto onBounce = [lambda = CJLambda::Create(callback)]() {
-        lambda();
-    };
+    auto onBounce = [lambda = CJLambda::Create(callback)]() { lambda(); };
     MarqueeModel::GetInstance()->SetOnBounce(std::move(onBounce));
 #endif
 }
@@ -104,9 +100,7 @@ void FfiOHOSAceFrameworkMarqueeOnBounce(void (*callback)())
 void FfiOHOSAceFrameworkMarqueeOnFinish(void (*callback)())
 {
 #ifdef MARQUEE_SUPPORTED
-    auto onFinish = [lambda = CJLambda::Create(callback)]() {
-        lambda();
-    };
+    auto onFinish = [lambda = CJLambda::Create(callback)]() { lambda(); };
     MarqueeModel::GetInstance()->SetOnFinish(std::move(onFinish));
 #endif
 }

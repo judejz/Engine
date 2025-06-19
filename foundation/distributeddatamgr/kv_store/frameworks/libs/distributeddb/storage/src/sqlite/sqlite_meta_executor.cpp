@@ -18,10 +18,10 @@
 #include "db_common.h"
 #include "db_constant.h"
 namespace DistributedDB {
-int SqliteMetaExecutor::GetMetaKeysByKeyPrefix(const std::string &keyPre, sqlite3 *dbHandle, MetaMode metaMode,
-    bool isMemDb, std::set<std::string> &outKeys)
+int SqliteMetaExecutor::GetMetaKeysByKeyPrefix(
+    const std::string& keyPre, sqlite3* dbHandle, MetaMode metaMode, bool isMemDb, std::set<std::string>& outKeys)
 {
-    sqlite3_stmt *statement = nullptr;
+    sqlite3_stmt* statement = nullptr;
     std::string sqlStr;
     switch (metaMode) {
         case MetaMode::KV:
@@ -54,9 +54,9 @@ int SqliteMetaExecutor::GetMetaKeysByKeyPrefix(const std::string &keyPre, sqlite
     std::vector<Key> keys;
     errCode = GetAllKeys(statement, isMemDb, keys);
     SQLiteUtils::ResetStatement(statement, true, errCode);
-    for (const auto &it : keys) {
+    for (const auto& it : keys) {
         if (it.size() >= keyPre.size() + DBConstant::HASH_KEY_SIZE) {
-            outKeys.insert({it.begin() + keyPre.size(), it.begin() + keyPre.size() + DBConstant::HASH_KEY_SIZE});
+            outKeys.insert({ it.begin() + keyPre.size(), it.begin() + keyPre.size() + DBConstant::HASH_KEY_SIZE });
         } else {
             LOGW("[SqliteMetaExecutor] Get invalid key, size=%zu", it.size());
         }
@@ -64,7 +64,7 @@ int SqliteMetaExecutor::GetMetaKeysByKeyPrefix(const std::string &keyPre, sqlite
     return errCode;
 }
 
-int SqliteMetaExecutor::GetAllKeys(sqlite3_stmt *statement, bool isMemDb, std::vector<Key> &keys)
+int SqliteMetaExecutor::GetAllKeys(sqlite3_stmt* statement, bool isMemDb, std::vector<Key>& keys)
 {
     if (statement == nullptr) {
         return -E_INVALID_DB;
@@ -91,8 +91,8 @@ int SqliteMetaExecutor::GetAllKeys(sqlite3_stmt *statement, bool isMemDb, std::v
     return errCode;
 }
 
-int SqliteMetaExecutor::GetExistsDevicesFromMeta(sqlite3 *dbHandle, MetaMode metaMode,
-    bool isMemDb, std::set<std::string> &devices)
+int SqliteMetaExecutor::GetExistsDevicesFromMeta(
+    sqlite3* dbHandle, MetaMode metaMode, bool isMemDb, std::set<std::string>& devices)
 {
     int errCode = GetMetaKeysByKeyPrefix(DBConstant::DEVICEID_PREFIX_KEY, dbHandle, metaMode, isMemDb, devices);
     if (errCode != E_OK) {
@@ -110,4 +110,4 @@ int SqliteMetaExecutor::GetExistsDevicesFromMeta(sqlite3 *dbHandle, MetaMode met
     }
     return errCode;
 }
-}
+} // namespace DistributedDB

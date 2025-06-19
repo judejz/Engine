@@ -38,8 +38,8 @@ using namespace DistributedDB;
 using namespace DistributedDBDataGenerator;
 
 namespace DistributeddbNbPredicateQuery {
-KvStoreNbDelegate *g_nbQueryDelegate = nullptr;
-KvStoreDelegateManager *g_manager = nullptr;
+KvStoreNbDelegate* g_nbQueryDelegate = nullptr;
+KvStoreDelegateManager* g_manager = nullptr;
 Option g_predicateOption;
 const int IN_AND_NOTIN_MAX_LENGTH = 128;
 const int LIKE_AND_NOTLIKE_MAX_LENGTH = 50000;
@@ -63,6 +63,7 @@ public:
     static void TearDownTestCase(void);
     void SetUp();
     void TearDown();
+
 private:
 };
 
@@ -71,17 +72,15 @@ void DistributeddbNbPredicateQueryTest::SetUpTestCase(void)
     (void)g_passwd1.SetValue(PASSWD_VECTOR_1.data(), PASSWD_VECTOR_1.size());
 }
 
-void DistributeddbNbPredicateQueryTest::TearDownTestCase(void)
-{
-}
+void DistributeddbNbPredicateQueryTest::TearDownTestCase(void) {}
 
 void DistributeddbNbPredicateQueryTest::SetUp(void)
 {
     RemoveDir(DistributedDBConstant::NB_DIRECTOR);
 
-    UnitTest *test = UnitTest::GetInstance();
+    UnitTest* test = UnitTest::GetInstance();
     ASSERT_NE(test, nullptr);
-    const TestInfo *testinfo = test->current_test_info();
+    const TestInfo* testinfo = test->current_test_info();
     ASSERT_NE(testinfo, nullptr);
     string testCaseName = string(testinfo->name());
     MST_LOG("[SetUp] test case %s is start to run", testCaseName.c_str());
@@ -92,8 +91,8 @@ void DistributeddbNbPredicateQueryTest::TearDown(void)
     RemoveDir(DistributedDBConstant::NB_DIRECTOR);
 }
 
-void PrepareSchemaDBAndData(KvStoreNbDelegate *&delegate, KvStoreDelegateManager *&manager,
-    const vector<string> &schemasValue, vector<Entry> &entries, const std::string schemaDefine)
+void PrepareSchemaDBAndData(KvStoreNbDelegate*& delegate, KvStoreDelegateManager*& manager,
+    const vector<string>& schemasValue, vector<Entry>& entries, const std::string schemaDefine)
 {
     string validSchema = SpliceToSchema(VALID_VERSION_1, VALID_MODE_1, schemaDefine, VALID_INDEX_1);
 
@@ -105,15 +104,15 @@ void PrepareSchemaDBAndData(KvStoreNbDelegate *&delegate, KvStoreDelegateManager
 
     vector<Key> keys;
     if (schemasValue.size() == 5) { // 5 elements
-        keys = {KEY_1, KEY_2, KEY_3, KEY_4, KEY_5};
+        keys = { KEY_1, KEY_2, KEY_3, KEY_4, KEY_5 };
     } else if (schemasValue.size() == 7) { // 7 elements
-        keys = {KEY_1, KEY_2, KEY_3, KEY_4, KEY_5, KEY_6, KEY_7};
+        keys = { KEY_1, KEY_2, KEY_3, KEY_4, KEY_5, KEY_6, KEY_7 };
     } else if (schemasValue.size() == 10) { // 10 elements
-        keys = {KEY_1, KEY_2, KEY_3, KEY_4, KEY_5, KEY_6, KEY_7, KEY_8, KEY_9, KEY_10};
+        keys = { KEY_1, KEY_2, KEY_3, KEY_4, KEY_5, KEY_6, KEY_7, KEY_8, KEY_9, KEY_10 };
     }
     for (unsigned long index = 0; index < schemasValue.size(); index++) {
         Value value(schemasValue[index].begin(), schemasValue[index].end());
-        entries.push_back({keys[index], value});
+        entries.push_back({ keys[index], value });
     }
 
     for (unsigned long index = 0; index < schemasValue.size(); index++) {
@@ -121,8 +120,8 @@ void PrepareSchemaDBAndData(KvStoreNbDelegate *&delegate, KvStoreDelegateManager
     }
 }
 
-bool CheckSchemaQuery(KvStoreNbDelegate *&delegate, Query &queryNeedCheck, vector<Entry> &expectEntry,
-    const int &expectCount, DBStatus status)
+bool CheckSchemaQuery(KvStoreNbDelegate*& delegate, Query& queryNeedCheck, vector<Entry>& expectEntry,
+    const int& expectCount, DBStatus status)
 {
     bool result = true;
     vector<Entry> entries;
@@ -145,7 +144,7 @@ bool CheckSchemaQuery(KvStoreNbDelegate *&delegate, Query &queryNeedCheck, vecto
     MST_LOG("GetCount result: %d, statusGot: %d", result, statusGot);
     result = (count == expectCount) && result;
     MST_LOG("Is GotCount equal to Expect result: %d", result);
-    KvStoreResultSet *resultSet = nullptr;
+    KvStoreResultSet* resultSet = nullptr;
     if (status != DBStatus::NOT_FOUND) {
         statusGot = delegate->GetEntries(queryNeedCheck, resultSet);
         result = (statusGot == status) && result;
@@ -163,8 +162,8 @@ bool CheckSchemaQuery(KvStoreNbDelegate *&delegate, Query &queryNeedCheck, vecto
     return result;
 }
 
-bool CheckSchemaQueryForOrderBy(KvStoreNbDelegate *&delegate, Query &queryNeedCheck, vector<Entry> &expectEntry,
-    const int &expectCount, DBStatus status)
+bool CheckSchemaQueryForOrderBy(KvStoreNbDelegate*& delegate, Query& queryNeedCheck, vector<Entry>& expectEntry,
+    const int& expectCount, DBStatus status)
 {
     bool result = true;
     vector<Entry> entries;
@@ -180,7 +179,7 @@ bool CheckSchemaQueryForOrderBy(KvStoreNbDelegate *&delegate, Query &queryNeedCh
             MST_LOG("expect value is empty, but Got: %zu entries", entries.size());
         }
     }
-    KvStoreResultSet *resultSet = nullptr;
+    KvStoreResultSet* resultSet = nullptr;
     if (status != DBStatus::NOT_FOUND) {
         statusGot = delegate->GetEntries(queryNeedCheck, resultSet);
         result = (statusGot == status) && result;
@@ -198,27 +197,27 @@ bool CheckSchemaQueryForOrderBy(KvStoreNbDelegate *&delegate, Query &queryNeedCh
     return result;
 }
 
-bool CheckSchemaNotExist(KvStoreNbDelegate *&delegate)
+bool CheckSchemaNotExist(KvStoreNbDelegate*& delegate)
 {
     bool result = true;
     vector<Entry> entries;
-    bool valueBool = true; // boolean true
-    int valueInt = 10; // int value 10
-    int64_t valueLong = 15; // long value 15
+    bool valueBool = true;     // boolean true
+    int valueInt = 10;         // int value 10
+    int64_t valueLong = 15;    // long value 15
     double valueDouble = 10.5; // double value 10.5
 
     string fieldStr = "$.field1";
     vector<Query> queries1, queries2, queries3;
-    bool functionChoiceComp1[INTERFACE_QTY_6] = {true, false, false, false, false, false};
+    bool functionChoiceComp1[INTERFACE_QTY_6] = { true, false, false, false, false, false };
     QueryGenerate<bool>::Instance().GenerateQueryComp(queries1, functionChoiceComp1, fieldStr, valueBool);
-    bool functionChoiceComp2[INTERFACE_QTY_6] = {false, true, false, false, false, false};
+    bool functionChoiceComp2[INTERFACE_QTY_6] = { false, true, false, false, false, false };
     QueryGenerate<bool>::Instance().GenerateQueryComp(queries2, functionChoiceComp2, fieldStr, valueBool);
-    bool functionChoiceComp3[INTERFACE_QTY_6] = {false, false, true, true, true, true};
+    bool functionChoiceComp3[INTERFACE_QTY_6] = { false, false, true, true, true, true };
     QueryGenerate<bool>::Instance().GenerateQueryComp(queries3, functionChoiceComp3, fieldStr, valueBool);
 
-    bool functionChoiceComp4[INTERFACE_QTY_6] = {true, false, false, false, true, true};
+    bool functionChoiceComp4[INTERFACE_QTY_6] = { true, false, false, false, true, true };
     QueryGenerate<int>::Instance().GenerateQueryComp(queries1, functionChoiceComp4, fieldStr, valueInt);
-    bool functionChoiceComp5[INTERFACE_QTY_6] = {false, true, true, true, false, false};
+    bool functionChoiceComp5[INTERFACE_QTY_6] = { false, true, true, true, false, false };
     QueryGenerate<int>::Instance().GenerateQueryComp(queries2, functionChoiceComp5, fieldStr, valueInt);
 
     QueryGenerate<int64_t>::Instance().GenerateQueryComp(queries1, functionChoiceComp4, fieldStr, valueLong);
@@ -227,14 +226,14 @@ bool CheckSchemaNotExist(KvStoreNbDelegate *&delegate)
     QueryGenerate<double>::Instance().GenerateQueryComp(queries1, functionChoiceComp4, fieldStr, valueDouble);
     QueryGenerate<double>::Instance().GenerateQueryComp(queries2, functionChoiceComp5, fieldStr, valueDouble);
 
-    vector<bool> valuesBool = {true};
-    vector<int> valuesInt = {10, 11};
-    vector<int64_t> valuesLong = {15, 16};
-    vector<double> valuesDouble = {10.5, 11.5};
+    vector<bool> valuesBool = { true };
+    vector<int> valuesInt = { 10, 11 };
+    vector<int64_t> valuesLong = { 15, 16 };
+    vector<double> valuesDouble = { 10.5, 11.5 };
 
-    bool functionChoiceIn1[INTERFACE_QTY_2] = {true, false};
+    bool functionChoiceIn1[INTERFACE_QTY_2] = { true, false };
     QueryGenerate<bool>::Instance().GenerateQueryIn(queries1, functionChoiceIn1, fieldStr, valuesBool);
-    bool functionChoiceIn2[INTERFACE_QTY_2] = {false, true};
+    bool functionChoiceIn2[INTERFACE_QTY_2] = { false, true };
     QueryGenerate<bool>::Instance().GenerateQueryIn(queries2, functionChoiceIn2, fieldStr, valuesBool);
 
     QueryGenerate<int>::Instance().GenerateQueryIn(queries1, functionChoiceIn1, fieldStr, valuesInt);
@@ -246,14 +245,14 @@ bool CheckSchemaNotExist(KvStoreNbDelegate *&delegate)
     QueryGenerate<double>::Instance().GenerateQueryIn(queries1, functionChoiceIn1, fieldStr, valuesDouble);
     QueryGenerate<double>::Instance().GenerateQueryIn(queries2, functionChoiceIn2, fieldStr, valuesDouble);
 
-    for (auto const &it : queries1) {
+    for (auto const& it : queries1) {
         result = (delegate->GetEntries(it, entries) == NOT_FOUND) && result;
     }
-    for (auto const &it : queries2) {
+    for (auto const& it : queries2) {
         result = (delegate->GetEntries(it, entries) == OK) && result;
         result = (entries.size() == SCHEMA_GOT_COUNT_4) && result;
     }
-    for (auto const &it : queries3) {
+    for (auto const& it : queries3) {
         result = (delegate->GetEntries(it, entries) == INVALID_QUERY_FORMAT) && result;
     }
     return result;
@@ -268,8 +267,8 @@ bool CheckSchemaNotExist(KvStoreNbDelegate *&delegate)
  */
 HWTEST_F(DistributeddbNbPredicateQueryTest, Query001, TestSize.Level0)
 {
-    KvStoreNbDelegate *delegate = nullptr;
-    KvStoreDelegateManager *manager = nullptr;
+    KvStoreNbDelegate* delegate = nullptr;
+    KvStoreDelegateManager* manager = nullptr;
     vector<Entry> entries;
     /**
      * @tc.steps: step1. create schema db and put 5 entries which has valid schema constructor
@@ -284,26 +283,26 @@ HWTEST_F(DistributeddbNbPredicateQueryTest, Query001, TestSize.Level0)
      * @tc.expected: step2. each interface called ok and GetEntries return right result.
      */
     Query query1 = Query::Select().EqualTo("$.field1", "bxz");
-    vector<Entry> expectEntry = {entries[INDEX_ZEROTH], entries[INDEX_THIRD]};
+    vector<Entry> expectEntry = { entries[INDEX_ZEROTH], entries[INDEX_THIRD] };
     EXPECT_TRUE(CheckSchemaQuery(delegate, query1, expectEntry, SCHEMA_GOT_COUNT_2, DBStatus::OK));
     Query query5 = Query::Select().GreaterThan("$.field1", "abc");
     EXPECT_TRUE(CheckSchemaQuery(delegate, query5, expectEntry, SCHEMA_GOT_COUNT_2, DBStatus::OK));
 
     Query query2 = Query::Select().NotEqualTo("$.field1", "bxz");
-    expectEntry = {entries[INDEX_FIRST], entries[INDEX_FORTH]};
+    expectEntry = { entries[INDEX_FIRST], entries[INDEX_FORTH] };
     EXPECT_TRUE(CheckSchemaQuery(delegate, query2, expectEntry, SCHEMA_GOT_COUNT_2, DBStatus::OK));
     Query query8 = Query::Select().LessThanOrEqualTo("$.field1", "abc");
     EXPECT_TRUE(CheckSchemaQuery(delegate, query8, expectEntry, SCHEMA_GOT_COUNT_2, DBStatus::OK));
 
-    vector<string> scope = {"bxz", "abc"};
+    vector<string> scope = { "bxz", "abc" };
     Query query3 = Query::Select().In("$.field1", scope);
-    expectEntry = {entries[INDEX_ZEROTH], entries[INDEX_FIRST], entries[INDEX_THIRD]};
+    expectEntry = { entries[INDEX_ZEROTH], entries[INDEX_FIRST], entries[INDEX_THIRD] };
     EXPECT_TRUE(CheckSchemaQuery(delegate, query3, expectEntry, SCHEMA_GOT_COUNT_3, DBStatus::OK));
     Query query7 = Query::Select().GreaterThanOrEqualTo("$.field1", "abc");
     EXPECT_TRUE(CheckSchemaQuery(delegate, query7, expectEntry, SCHEMA_GOT_COUNT_3, DBStatus::OK));
 
     Query query4 = Query::Select().NotIn("$.field1", scope);
-    expectEntry = {entries[INDEX_FORTH]};
+    expectEntry = { entries[INDEX_FORTH] };
     EXPECT_TRUE(CheckSchemaQuery(delegate, query4, expectEntry, SCHEMA_GOT_COUNT_1, DBStatus::OK));
 
     Query query6 = Query::Select().LessThan("$.field1", "abc");
@@ -316,7 +315,7 @@ HWTEST_F(DistributeddbNbPredicateQueryTest, Query001, TestSize.Level0)
      * @tc.expected: step3. check the result rightly.
      */
     Query query10 = Query::Select().Like("$.field2.field3", "fx_");
-    expectEntry = {entries[INDEX_ZEROTH], entries[INDEX_FIRST], entries[INDEX_SECOND]};
+    expectEntry = { entries[INDEX_ZEROTH], entries[INDEX_FIRST], entries[INDEX_SECOND] };
     EXPECT_TRUE(CheckSchemaQuery(delegate, query10, expectEntry, SCHEMA_GOT_COUNT_3, DBStatus::OK));
     Query query11 = Query::Select().NotLike("$.field2.field3", "fx_");
     expectEntry = {};
@@ -327,21 +326,21 @@ HWTEST_F(DistributeddbNbPredicateQueryTest, Query001, TestSize.Level0)
      * @tc.expected: step4. check the result rightly.
      */
     Query query12 = Query::Select().IsNull("$.field2.field3");
-    expectEntry = {entries[INDEX_THIRD], entries[INDEX_FORTH]};
+    expectEntry = { entries[INDEX_THIRD], entries[INDEX_FORTH] };
     EXPECT_TRUE(CheckSchemaQuery(delegate, query12, expectEntry, SCHEMA_GOT_COUNT_2, DBStatus::OK));
     /**
      * @tc.steps: step5. test OrderBy interface where field = field1.
      * @tc.expected: step5. check the result rightly.
      */
     Query query13 = Query::Select().OrderBy("$.field2.field3");
-    expectEntry = {entries[INDEX_THIRD], entries[INDEX_FORTH], entries[INDEX_SECOND], entries[INDEX_ZEROTH],
-        entries[INDEX_FIRST]};
+    expectEntry = { entries[INDEX_THIRD], entries[INDEX_FORTH], entries[INDEX_SECOND], entries[INDEX_ZEROTH],
+        entries[INDEX_FIRST] };
     EXPECT_TRUE(CheckSchemaQueryForOrderBy(delegate, query13, expectEntry, SCHEMA_GOT_COUNT_5, DBStatus::OK));
 
     EXPECT_TRUE(EndCaseDeleteDB(manager, delegate, STORE_ID_2, g_predicateOption.isMemoryDb));
 }
 
-bool InvalidFieldCheck(KvStoreNbDelegate *&delegate, string field, DBStatus status)
+bool InvalidFieldCheck(KvStoreNbDelegate*& delegate, string field, DBStatus status)
 {
     bool result = true;
     Query query1 = Query::Select().EqualTo(field, "bxz");
@@ -352,7 +351,7 @@ bool InvalidFieldCheck(KvStoreNbDelegate *&delegate, string field, DBStatus stat
     result = (CheckSchemaQuery(delegate, query2, expectEntry, 0, status)) && result;
     MST_LOG("NotEqualTo result: %d", result);
 
-    vector<string> scope = {"bxz", "abc"};
+    vector<string> scope = { "bxz", "abc" };
     Query query3 = Query::Select().In(field, scope);
     result = (CheckSchemaQuery(delegate, query3, expectEntry, 0, status)) && result;
     MST_LOG("In result: %d", result);
@@ -388,8 +387,8 @@ bool InvalidFieldCheck(KvStoreNbDelegate *&delegate, string field, DBStatus stat
  */
 HWTEST_F(DistributeddbNbPredicateQueryTest, Query002, TestSize.Level0)
 {
-    KvStoreNbDelegate *delegate = nullptr;
-    KvStoreDelegateManager *manager = nullptr;
+    KvStoreNbDelegate* delegate = nullptr;
+    KvStoreDelegateManager* manager = nullptr;
     vector<Entry> entries;
     /**
      * @tc.steps: step1. create schema db and put 5 entries which has valid schema constructor
@@ -424,14 +423,14 @@ HWTEST_F(DistributeddbNbPredicateQueryTest, Query002, TestSize.Level0)
     EXPECT_TRUE(EndCaseDeleteDB(manager, delegate, STORE_ID_2, g_predicateOption.isMemoryDb));
 }
 
-bool CheckSchemaBoolNotExist(KvStoreNbDelegate *&delegate, vector<Entry> &entries)
+bool CheckSchemaBoolNotExist(KvStoreNbDelegate*& delegate, vector<Entry>& entries)
 {
     bool result = true;
     string valueStringTrue = "true";
     string valueString = "abc";
-    int64_t valueLong = 15; // long value 15
+    int64_t valueLong = 15;    // long value 15
     double valueDouble = 10.5; // double value 10.5
-    float valueFloat = 5.0; // float value 5.0
+    float valueFloat = 5.0;    // float value 5.0
 
     vector<Query> queries1, queries2;
     queries1.push_back(Query::Select().EqualTo("$.field1", valueStringTrue));
@@ -446,11 +445,11 @@ bool CheckSchemaBoolNotExist(KvStoreNbDelegate *&delegate, vector<Entry> &entrie
     queries2.push_back(Query::Select().NotEqualTo("$.field1", valueDouble));
     queries2.push_back(Query::Select().NotEqualTo("$.field1", valueFloat));
 
-    vector<string> valuesStringTrue = {"true"};
-    vector<string> valuesString = {"abc"};
-    vector<int64_t> valuesLong = {15};
-    vector<double> valuesDouble = {10.5};
-    vector<float> valuesFloat = {5.0};
+    vector<string> valuesStringTrue = { "true" };
+    vector<string> valuesString = { "abc" };
+    vector<int64_t> valuesLong = { 15 };
+    vector<double> valuesDouble = { 10.5 };
+    vector<float> valuesFloat = { 5.0 };
 
     queries1.push_back(Query::Select().In("$.field1", valuesStringTrue));
     queries1.push_back(Query::Select().In("$.field1", valuesString));
@@ -465,47 +464,47 @@ bool CheckSchemaBoolNotExist(KvStoreNbDelegate *&delegate, vector<Entry> &entrie
     queries2.push_back(Query::Select().NotIn("$.field1", valuesFloat));
 
     vector<Entry> entries1;
-    for (auto const &it : queries1) {
+    for (auto const& it : queries1) {
         result = (delegate->GetEntries(it, entries1) == NOT_FOUND) && result;
     }
-    vector<Entry> expectEntry
-        = {entries[INDEX_ZEROTH], entries[INDEX_FIRST], entries[INDEX_THIRD], entries[INDEX_FORTH]};
-    for (auto &it : queries2) {
+    vector<Entry> expectEntry = { entries[INDEX_ZEROTH], entries[INDEX_FIRST], entries[INDEX_THIRD],
+        entries[INDEX_FORTH] };
+    for (auto& it : queries2) {
         result = CheckSchemaQuery(delegate, it, expectEntry, SCHEMA_GOT_COUNT_4, DBStatus::OK) && result;
     }
     return result;
 }
 
-bool CheckSchemaBoolExist(KvStoreNbDelegate *&delegate, vector<Entry> &entries)
+bool CheckSchemaBoolExist(KvStoreNbDelegate*& delegate, vector<Entry>& entries)
 {
     bool result = true;
     string valueStringZero = "0";
     int valueInt = 1; // int value 1
     Query query = Query::Select().EqualTo("$.field1", valueStringZero);
-    vector<Entry> expectEntry = {entries[INDEX_FIRST]};
+    vector<Entry> expectEntry = { entries[INDEX_FIRST] };
     result = (CheckSchemaQuery(delegate, query, expectEntry, SCHEMA_GOT_COUNT_1, DBStatus::OK)) && result;
     query = Query::Select().EqualTo("$.field1", valueInt);
-    expectEntry = {entries[INDEX_ZEROTH], entries[INDEX_THIRD], entries[INDEX_FORTH]};
+    expectEntry = { entries[INDEX_ZEROTH], entries[INDEX_THIRD], entries[INDEX_FORTH] };
     result = (CheckSchemaQuery(delegate, query, expectEntry, SCHEMA_GOT_COUNT_3, DBStatus::OK)) && result;
     query = Query::Select().NotEqualTo("$.field1", valueStringZero);
     result = (CheckSchemaQuery(delegate, query, expectEntry, SCHEMA_GOT_COUNT_3, DBStatus::OK)) && result;
     query = Query::Select().NotEqualTo("$.field1", valueInt);
-    expectEntry = {entries[INDEX_FIRST]};
+    expectEntry = { entries[INDEX_FIRST] };
     result = (CheckSchemaQuery(delegate, query, expectEntry, SCHEMA_GOT_COUNT_1, DBStatus::OK)) && result;
 
-    vector<string> valuesStringZero = {"0"};
-    vector<int> valuesInt = {1};
+    vector<string> valuesStringZero = { "0" };
+    vector<int> valuesInt = { 1 };
     query = Query::Select().In("$.field1", valuesStringZero);
-    expectEntry = {entries[INDEX_FIRST]};
+    expectEntry = { entries[INDEX_FIRST] };
     result = (CheckSchemaQuery(delegate, query, expectEntry, SCHEMA_GOT_COUNT_1, DBStatus::OK)) && result;
     query = Query::Select().In("$.field1", valuesInt);
-    expectEntry = {entries[INDEX_ZEROTH], entries[INDEX_THIRD], entries[INDEX_FORTH]};
+    expectEntry = { entries[INDEX_ZEROTH], entries[INDEX_THIRD], entries[INDEX_FORTH] };
     result = (CheckSchemaQuery(delegate, query, expectEntry, SCHEMA_GOT_COUNT_3, DBStatus::OK)) && result;
 
     query = Query::Select().NotIn("$.field1", valuesStringZero);
     result = (CheckSchemaQuery(delegate, query, expectEntry, SCHEMA_GOT_COUNT_3, DBStatus::OK)) && result;
     query = Query::Select().NotIn("$.field1", valuesInt);
-    expectEntry = {entries[INDEX_FIRST]};
+    expectEntry = { entries[INDEX_FIRST] };
     result = (CheckSchemaQuery(delegate, query, expectEntry, SCHEMA_GOT_COUNT_1, DBStatus::OK)) && result;
 
     return result;
@@ -520,8 +519,8 @@ bool CheckSchemaBoolExist(KvStoreNbDelegate *&delegate, vector<Entry> &entries)
  */
 HWTEST_F(DistributeddbNbPredicateQueryTest, Query003, TestSize.Level0)
 {
-    KvStoreNbDelegate *delegate = nullptr;
-    KvStoreDelegateManager *manager = nullptr;
+    KvStoreNbDelegate* delegate = nullptr;
+    KvStoreDelegateManager* manager = nullptr;
     vector<Entry> entries;
     /**
      * @tc.steps: step1. create schema db and put 5 entries which has valid schema constructor
@@ -536,20 +535,20 @@ HWTEST_F(DistributeddbNbPredicateQueryTest, Query003, TestSize.Level0)
      * @tc.expected: step2. each interface called ok and GetEntries return right result.
      */
     Query query = Query::Select().EqualTo("$.field1", true);
-    vector<Entry> expectEntry = {entries[INDEX_ZEROTH], entries[INDEX_THIRD], entries[INDEX_FORTH]};
+    vector<Entry> expectEntry = { entries[INDEX_ZEROTH], entries[INDEX_THIRD], entries[INDEX_FORTH] };
     EXPECT_TRUE(CheckSchemaQuery(delegate, query, expectEntry, SCHEMA_GOT_COUNT_3, DBStatus::OK));
 
     query = Query::Select().NotEqualTo("$.field1", true);
-    expectEntry = {entries[INDEX_FIRST]};
+    expectEntry = { entries[INDEX_FIRST] };
     EXPECT_TRUE(CheckSchemaQuery(delegate, query, expectEntry, SCHEMA_GOT_COUNT_1, DBStatus::OK));
 
-    vector<bool> scope = {true};
+    vector<bool> scope = { true };
     query = Query::Select().In("$.field1", scope);
-    expectEntry = {entries[INDEX_ZEROTH], entries[INDEX_THIRD], entries[INDEX_FORTH]};
+    expectEntry = { entries[INDEX_ZEROTH], entries[INDEX_THIRD], entries[INDEX_FORTH] };
     EXPECT_TRUE(CheckSchemaQuery(delegate, query, expectEntry, SCHEMA_GOT_COUNT_3, DBStatus::OK));
 
     query = Query::Select().NotIn("$.field1", scope);
-    expectEntry = {entries[INDEX_FIRST]};
+    expectEntry = { entries[INDEX_FIRST] };
     EXPECT_TRUE(CheckSchemaQuery(delegate, query, expectEntry, SCHEMA_GOT_COUNT_1, DBStatus::OK));
     /**
      * @tc.steps: step3. query the illegal value of field and check with the GetEntries.
@@ -564,13 +563,13 @@ HWTEST_F(DistributeddbNbPredicateQueryTest, Query003, TestSize.Level0)
      * @tc.expected: step4. there are entries[0], entries[3], entries[4] in the query.
      */
     query = Query::Select().IsNull("$.field2.field3");
-    expectEntry = {entries[INDEX_ZEROTH], entries[INDEX_THIRD], entries[INDEX_FORTH]};
+    expectEntry = { entries[INDEX_ZEROTH], entries[INDEX_THIRD], entries[INDEX_FORTH] };
     EXPECT_TRUE(CheckSchemaQuery(delegate, query, expectEntry, SCHEMA_GOT_COUNT_3, DBStatus::OK));
 
     EXPECT_TRUE(EndCaseDeleteDB(manager, delegate, STORE_ID_2, g_predicateOption.isMemoryDb));
 }
 
-bool InvalidBoolFieldCheck(KvStoreNbDelegate *&delegate, string field, DBStatus status)
+bool InvalidBoolFieldCheck(KvStoreNbDelegate*& delegate, string field, DBStatus status)
 {
     bool result = true;
     Query query1 = Query::Select().EqualTo(field, true);
@@ -582,7 +581,7 @@ bool InvalidBoolFieldCheck(KvStoreNbDelegate *&delegate, string field, DBStatus 
     result = (CheckSchemaQuery(delegate, query2, expectEntry, 0, status)) && result;
     MST_LOG("NotEqual To result: %d", result);
 
-    vector<bool> scope = {true};
+    vector<bool> scope = { true };
     Query query3 = Query::Select().In(field, scope);
     result = (CheckSchemaQuery(delegate, query3, expectEntry, 0, status)) && result;
     MST_LOG("In result: %d", result);
@@ -603,8 +602,8 @@ bool InvalidBoolFieldCheck(KvStoreNbDelegate *&delegate, string field, DBStatus 
  */
 HWTEST_F(DistributeddbNbPredicateQueryTest, Query004, TestSize.Level0)
 {
-    KvStoreNbDelegate *delegate = nullptr;
-    KvStoreDelegateManager *manager = nullptr;
+    KvStoreNbDelegate* delegate = nullptr;
+    KvStoreDelegateManager* manager = nullptr;
     vector<Entry> entries;
     /**
      * @tc.steps: step1. create schema db and put 5 entries which has valid schema constructor
@@ -652,13 +651,13 @@ HWTEST_F(DistributeddbNbPredicateQueryTest, Query004, TestSize.Level0)
     EXPECT_TRUE(EndCaseDeleteDB(manager, delegate, STORE_ID_2, g_predicateOption.isMemoryDb));
 }
 
-bool CheckSchemaExceptionValue(KvStoreNbDelegate *&delegate, vector<Entry> &entries)
+bool CheckSchemaExceptionValue(KvStoreNbDelegate*& delegate, vector<Entry>& entries)
 {
     bool result = true;
     string valueStringTen = "10"; // string 10
     string valueString = "abc";
     float valueFloat = 10.0; // float 10.0
-    bool valueBool = false; // boolean false
+    bool valueBool = false;  // boolean false
     vector<Query> queries1, queries2, queries3;
     queries1.push_back(Query::Select().EqualTo("$.field1", valueString));
     queries1.push_back(Query::Select().EqualTo("$.field1", valueBool));
@@ -666,9 +665,9 @@ bool CheckSchemaExceptionValue(KvStoreNbDelegate *&delegate, vector<Entry> &entr
     queries2.push_back(Query::Select().NotEqualTo("$.field1", valueString));
     queries2.push_back(Query::Select().NotEqualTo("$.field1", valueBool));
 
-    vector<string> valuesString = {"abc"};
-    vector<bool> valuesBool = {false};
-    vector<double> valuesDouble = {10.5};
+    vector<string> valuesString = { "abc" };
+    vector<bool> valuesBool = { false };
+    vector<double> valuesDouble = { 10.5 };
     queries1.push_back(Query::Select().In("$.field1", valuesString));
     queries1.push_back(Query::Select().In("$.field1", valuesBool));
     queries1.push_back(Query::Select().In("$.field1", valuesDouble));
@@ -698,28 +697,28 @@ bool CheckSchemaExceptionValue(KvStoreNbDelegate *&delegate, vector<Entry> &entr
     queries3.push_back(Query::Select().LessThanOrEqualTo("$.field1", valueBool));
 
     vector<Entry> entries1;
-    for (auto const &it : queries1) {
+    for (auto const& it : queries1) {
         result = (delegate->GetEntries(it, entries1) == NOT_FOUND) && result;
     }
-    vector<Entry> expectEntry2 =
-        {entries[INDEX_ZEROTH], entries[INDEX_SECOND], entries[INDEX_THIRD], entries[INDEX_FORTH]};
-    for (auto &it : queries2) {
+    vector<Entry> expectEntry2 = { entries[INDEX_ZEROTH], entries[INDEX_SECOND], entries[INDEX_THIRD],
+        entries[INDEX_FORTH] };
+    for (auto& it : queries2) {
         result = CheckSchemaQuery(delegate, it, expectEntry2, SCHEMA_GOT_COUNT_4, DBStatus::OK) && result;
     }
-    for (auto &it : queries3) {
+    for (auto& it : queries3) {
         result = CheckSchemaQuery(delegate, it, expectEntry3, 0, DBStatus::INVALID_QUERY_FORMAT) && result;
     }
     return result;
 }
 
-bool CheckSchemaIntValue(KvStoreNbDelegate *&delegate, vector<Entry> &entries)
+bool CheckSchemaIntValue(KvStoreNbDelegate*& delegate, vector<Entry>& entries)
 {
     bool result = true;
     string valueStringTen = "10"; // string 10
-    float valueFloat = 10.0; // float 10.0
-    double valueDouble = 10.5; // double value 10.5
+    float valueFloat = 10.0;      // float 10.0
+    double valueDouble = 10.5;    // double value 10.5
     Query query = Query::Select().EqualTo("$.field1", valueStringTen);
-    vector<Entry> expectEntry1 = {entries[INDEX_ZEROTH], entries[INDEX_THIRD]};
+    vector<Entry> expectEntry1 = { entries[INDEX_ZEROTH], entries[INDEX_THIRD] };
     result = CheckSchemaQuery(delegate, query, expectEntry1, SCHEMA_GOT_COUNT_2, DBStatus::OK) && result;
     query = Query::Select().EqualTo("$.field1", valueFloat);
     result = CheckSchemaQuery(delegate, query, expectEntry1, SCHEMA_GOT_COUNT_2, DBStatus::OK) && result;
@@ -728,7 +727,7 @@ bool CheckSchemaIntValue(KvStoreNbDelegate *&delegate, vector<Entry> &entries)
     result = (delegate->GetEntries(query, entries1) == NOT_FOUND) && result;
 
     query = Query::Select().NotEqualTo("$.field1", valueStringTen);
-    vector<Entry> expectEntry2 = {entries[INDEX_SECOND], entries[INDEX_FORTH]};
+    vector<Entry> expectEntry2 = { entries[INDEX_SECOND], entries[INDEX_FORTH] };
     result = CheckSchemaQuery(delegate, query, expectEntry2, SCHEMA_GOT_COUNT_2, DBStatus::OK) && result;
     query = Query::Select().NotEqualTo("$.field1", valueFloat);
     result = CheckSchemaQuery(delegate, query, expectEntry2, SCHEMA_GOT_COUNT_2, DBStatus::OK) && result;
@@ -743,8 +742,8 @@ bool CheckSchemaIntValue(KvStoreNbDelegate *&delegate, vector<Entry> &entries)
     query = Query::Select().LessThanOrEqualTo("$.field1", valueFloat);
     result = CheckSchemaQuery(delegate, query, expectEntry1, SCHEMA_GOT_COUNT_2, DBStatus::OK) && result;
 
-    vector<string> valuesStringTen = {"10"};
-    vector<float> valuesFloat = {10.0};
+    vector<string> valuesStringTen = { "10" };
+    vector<float> valuesFloat = { 10.0 };
     query = Query::Select().In("$.field1", valuesStringTen);
     result = CheckSchemaQuery(delegate, query, expectEntry1, SCHEMA_GOT_COUNT_2, DBStatus::OK) && result;
     query = Query::Select().In("$.field1", valuesFloat);
@@ -766,7 +765,7 @@ bool CheckSchemaIntValue(KvStoreNbDelegate *&delegate, vector<Entry> &entries)
     result = CheckSchemaQuery(delegate, query, expectEntry1, SCHEMA_GOT_COUNT_2, DBStatus::OK) && result;
 
     query = Query::Select().NotEqualTo("$.field1", valueDouble);
-    expectEntry2 = {entries[INDEX_ZEROTH], entries[INDEX_SECOND], entries[INDEX_THIRD], entries[INDEX_FORTH]};
+    expectEntry2 = { entries[INDEX_ZEROTH], entries[INDEX_SECOND], entries[INDEX_THIRD], entries[INDEX_FORTH] };
     result = CheckSchemaQuery(delegate, query, expectEntry2, SCHEMA_GOT_COUNT_4, DBStatus::OK) && result;
 
     return result;
@@ -781,8 +780,8 @@ bool CheckSchemaIntValue(KvStoreNbDelegate *&delegate, vector<Entry> &entries)
  */
 HWTEST_F(DistributeddbNbPredicateQueryTest, Query005, TestSize.Level0)
 {
-    KvStoreNbDelegate *delegate = nullptr;
-    KvStoreDelegateManager *manager = nullptr;
+    KvStoreNbDelegate* delegate = nullptr;
+    KvStoreDelegateManager* manager = nullptr;
     vector<Entry> entries;
     /**
      * @tc.steps: step1. create schema db and put 5 entries which has valid schema constructor
@@ -797,20 +796,20 @@ HWTEST_F(DistributeddbNbPredicateQueryTest, Query005, TestSize.Level0)
      * @tc.expected: step2. each interface called ok and GetEntries return right result.
      */
     Query query1 = Query::Select().EqualTo("$.field1", 10);
-    vector<Entry> expectEntry = {entries[INDEX_ZEROTH], entries[INDEX_THIRD]};
+    vector<Entry> expectEntry = { entries[INDEX_ZEROTH], entries[INDEX_THIRD] };
     EXPECT_TRUE(CheckSchemaQuery(delegate, query1, expectEntry, SCHEMA_GOT_COUNT_2, DBStatus::OK));
 
     Query query2 = Query::Select().NotEqualTo("$.field1", 10);
-    expectEntry = {entries[INDEX_SECOND], entries[INDEX_FORTH]};
+    expectEntry = { entries[INDEX_SECOND], entries[INDEX_FORTH] };
     EXPECT_TRUE(CheckSchemaQuery(delegate, query2, expectEntry, SCHEMA_GOT_COUNT_2, DBStatus::OK));
 
-    vector<int> scope = {10};
+    vector<int> scope = { 10 };
     Query query3 = Query::Select().In("$.field1", scope);
-    expectEntry = {entries[INDEX_ZEROTH], entries[INDEX_THIRD]};
+    expectEntry = { entries[INDEX_ZEROTH], entries[INDEX_THIRD] };
     EXPECT_TRUE(CheckSchemaQuery(delegate, query3, expectEntry, SCHEMA_GOT_COUNT_2, DBStatus::OK));
 
     Query query4 = Query::Select().NotIn("$.field1", scope);
-    expectEntry = {entries[INDEX_SECOND], entries[INDEX_FORTH]};
+    expectEntry = { entries[INDEX_SECOND], entries[INDEX_FORTH] };
     EXPECT_TRUE(CheckSchemaQuery(delegate, query4, expectEntry, SCHEMA_GOT_COUNT_2, DBStatus::OK));
 
     Query query5 = Query::Select().GreaterThan("$.field1", 10);
@@ -821,11 +820,11 @@ HWTEST_F(DistributeddbNbPredicateQueryTest, Query005, TestSize.Level0)
     EXPECT_TRUE(CheckSchemaQuery(delegate, query6, expectEntry, 0, DBStatus::NOT_FOUND));
 
     Query query7 = Query::Select().GreaterThanOrEqualTo("$.field1", 10);
-    expectEntry = {entries[INDEX_ZEROTH], entries[INDEX_SECOND], entries[INDEX_THIRD], entries[INDEX_FORTH]};
+    expectEntry = { entries[INDEX_ZEROTH], entries[INDEX_SECOND], entries[INDEX_THIRD], entries[INDEX_FORTH] };
     EXPECT_TRUE(CheckSchemaQuery(delegate, query7, expectEntry, SCHEMA_GOT_COUNT_4, DBStatus::OK));
 
     Query query8 = Query::Select().LessThanOrEqualTo("$.field1", 10);
-    expectEntry = {entries[INDEX_ZEROTH], entries[INDEX_THIRD]};
+    expectEntry = { entries[INDEX_ZEROTH], entries[INDEX_THIRD] };
     EXPECT_TRUE(CheckSchemaQuery(delegate, query8, expectEntry, SCHEMA_GOT_COUNT_2, DBStatus::OK));
     /**
      * @tc.steps: step3. query the illegal value of field and check with the GetEntries.
@@ -840,14 +839,14 @@ HWTEST_F(DistributeddbNbPredicateQueryTest, Query005, TestSize.Level0)
      * @tc.expected: step4. create and put successfully.
      */
     Query query9 = Query::Select().IsNull("$.field2.field3");
-    expectEntry = {entries[INDEX_ZEROTH], entries[INDEX_SECOND], entries[INDEX_FORTH]};
+    expectEntry = { entries[INDEX_ZEROTH], entries[INDEX_SECOND], entries[INDEX_FORTH] };
     EXPECT_TRUE(CheckSchemaQuery(delegate, query9, expectEntry, SCHEMA_GOT_COUNT_3, DBStatus::OK));
 
     EXPECT_TRUE(EndCaseDeleteDB(manager, delegate, STORE_ID_2, g_predicateOption.isMemoryDb));
 }
 
 template<typename T>
-bool InvalidFieldCheck(KvStoreNbDelegate *&delegate, string field, T value, DBStatus status)
+bool InvalidFieldCheck(KvStoreNbDelegate*& delegate, string field, T value, DBStatus status)
 {
     bool result = true;
     Query query1 = Query::Select().EqualTo(field, value);
@@ -859,7 +858,7 @@ bool InvalidFieldCheck(KvStoreNbDelegate *&delegate, string field, T value, DBSt
     result = (CheckSchemaQuery(delegate, query2, expectEntry, 0, status)) && result;
     MST_LOG("NotEqual to result: %d", result);
 
-    vector<T> scope = {value};
+    vector<T> scope = { value };
     Query query3 = Query::Select().In(field, scope);
     result = (CheckSchemaQuery(delegate, query3, expectEntry, 0, status)) && result;
     MST_LOG("In result: %d", result);
@@ -899,8 +898,8 @@ bool InvalidFieldCheck(KvStoreNbDelegate *&delegate, string field, T value, DBSt
  */
 HWTEST_F(DistributeddbNbPredicateQueryTest, Query006, TestSize.Level0)
 {
-    KvStoreNbDelegate *delegate = nullptr;
-    KvStoreDelegateManager *manager = nullptr;
+    KvStoreNbDelegate* delegate = nullptr;
+    KvStoreDelegateManager* manager = nullptr;
     vector<Entry> entries;
     /**
      * @tc.steps: step1. create schema db and put 5 entries which has valid schema constructor
@@ -945,8 +944,8 @@ HWTEST_F(DistributeddbNbPredicateQueryTest, Query006, TestSize.Level0)
  */
 HWTEST_F(DistributeddbNbPredicateQueryTest, Query007, TestSize.Level0)
 {
-    KvStoreNbDelegate *delegate = nullptr;
-    KvStoreDelegateManager *manager = nullptr;
+    KvStoreNbDelegate* delegate = nullptr;
+    KvStoreDelegateManager* manager = nullptr;
     vector<Entry> entries;
     /**
      * @tc.steps: step1. create schema db and put 5 entries which has valid schema constructor
@@ -961,20 +960,20 @@ HWTEST_F(DistributeddbNbPredicateQueryTest, Query007, TestSize.Level0)
      * @tc.expected: step2. each interface called ok and GetEntries return right result.
      */
     Query query1 = Query::Select().EqualTo("$.field1", 10);
-    vector<Entry> expectEntry = {entries[INDEX_ZEROTH], entries[INDEX_THIRD]};
+    vector<Entry> expectEntry = { entries[INDEX_ZEROTH], entries[INDEX_THIRD] };
     EXPECT_TRUE(CheckSchemaQuery(delegate, query1, expectEntry, SCHEMA_GOT_COUNT_2, DBStatus::OK));
 
     Query query2 = Query::Select().NotEqualTo("$.field1", 10);
-    expectEntry = {entries[INDEX_SECOND], entries[INDEX_FORTH]};
+    expectEntry = { entries[INDEX_SECOND], entries[INDEX_FORTH] };
     EXPECT_TRUE(CheckSchemaQuery(delegate, query2, expectEntry, SCHEMA_GOT_COUNT_2, DBStatus::OK));
 
-    vector<int> scope = {10, -10};
+    vector<int> scope = { 10, -10 };
     Query query3 = Query::Select().In("$.field1", scope);
-    expectEntry = {entries[INDEX_ZEROTH], entries[INDEX_THIRD]};
+    expectEntry = { entries[INDEX_ZEROTH], entries[INDEX_THIRD] };
     EXPECT_TRUE(CheckSchemaQuery(delegate, query3, expectEntry, SCHEMA_GOT_COUNT_2, DBStatus::OK));
 
     Query query4 = Query::Select().NotIn("$.field1", scope);
-    expectEntry = {entries[INDEX_SECOND], entries[INDEX_FORTH]};
+    expectEntry = { entries[INDEX_SECOND], entries[INDEX_FORTH] };
     EXPECT_TRUE(CheckSchemaQuery(delegate, query4, expectEntry, SCHEMA_GOT_COUNT_2, DBStatus::OK));
 
     Query query5 = Query::Select().GreaterThan("$.field1", 10);
@@ -985,11 +984,11 @@ HWTEST_F(DistributeddbNbPredicateQueryTest, Query007, TestSize.Level0)
     EXPECT_TRUE(CheckSchemaQuery(delegate, query6, expectEntry, 0, DBStatus::NOT_FOUND));
 
     Query query7 = Query::Select().GreaterThanOrEqualTo("$.field1", 10);
-    expectEntry = {entries[INDEX_ZEROTH], entries[INDEX_SECOND], entries[INDEX_THIRD], entries[INDEX_FORTH]};
+    expectEntry = { entries[INDEX_ZEROTH], entries[INDEX_SECOND], entries[INDEX_THIRD], entries[INDEX_FORTH] };
     EXPECT_TRUE(CheckSchemaQuery(delegate, query7, expectEntry, SCHEMA_GOT_COUNT_4, DBStatus::OK));
 
     Query query8 = Query::Select().LessThanOrEqualTo("$.field1", 10);
-    expectEntry = {entries[INDEX_ZEROTH], entries[INDEX_THIRD]};
+    expectEntry = { entries[INDEX_ZEROTH], entries[INDEX_THIRD] };
     EXPECT_TRUE(CheckSchemaQuery(delegate, query8, expectEntry, SCHEMA_GOT_COUNT_2, DBStatus::OK));
     /**
      * @tc.steps: step3. query the exception value of field and check with the GetEntries.
@@ -1004,7 +1003,7 @@ HWTEST_F(DistributeddbNbPredicateQueryTest, Query007, TestSize.Level0)
      * @tc.expected: step4. create and put successfully.
      */
     Query query9 = Query::Select().IsNull("$.field2.field3");
-    expectEntry = {entries[INDEX_ZEROTH], entries[INDEX_SECOND], entries[INDEX_FORTH]};
+    expectEntry = { entries[INDEX_ZEROTH], entries[INDEX_SECOND], entries[INDEX_FORTH] };
     EXPECT_TRUE(CheckSchemaQuery(delegate, query9, expectEntry, SCHEMA_GOT_COUNT_3, DBStatus::OK));
 
     EXPECT_TRUE(EndCaseDeleteDB(manager, delegate, STORE_ID_2, g_predicateOption.isMemoryDb));
@@ -1019,8 +1018,8 @@ HWTEST_F(DistributeddbNbPredicateQueryTest, Query007, TestSize.Level0)
  */
 HWTEST_F(DistributeddbNbPredicateQueryTest, Query008, TestSize.Level0)
 {
-    KvStoreNbDelegate *delegate = nullptr;
-    KvStoreDelegateManager *manager = nullptr;
+    KvStoreNbDelegate* delegate = nullptr;
+    KvStoreDelegateManager* manager = nullptr;
     vector<Entry> entries;
     /**
      * @tc.steps: step1. create schema db and put 5 entries which has valid schema constructor
@@ -1055,7 +1054,7 @@ HWTEST_F(DistributeddbNbPredicateQueryTest, Query008, TestSize.Level0)
     EXPECT_TRUE(EndCaseDeleteDB(manager, delegate, STORE_ID_2, g_predicateOption.isMemoryDb));
 }
 
-bool CheckSchemaDoubleExceptionValue(KvStoreNbDelegate *&delegate, vector<Entry> &entries)
+bool CheckSchemaDoubleExceptionValue(KvStoreNbDelegate*& delegate, vector<Entry>& entries)
 {
     bool result = true;
     string valueString = "abc";
@@ -1067,12 +1066,12 @@ bool CheckSchemaDoubleExceptionValue(KvStoreNbDelegate *&delegate, vector<Entry>
     queries2.push_back(Query::Select().NotEqualTo("$.field1", valueString));
     queries2.push_back(Query::Select().NotEqualTo("$.field1", valueLong));
 
-    vector<string> valuesStringZeroPoint = {"0.0"};
-    vector<bool> valuesBool = {false};
-    vector<string> valuesString = {"abc"};
-    vector<int64_t> valuesLong = {15};
+    vector<string> valuesStringZeroPoint = { "0.0" };
+    vector<bool> valuesBool = { false };
+    vector<string> valuesString = { "abc" };
+    vector<int64_t> valuesLong = { 15 };
     Query query = Query::Select().In("$.field1", valuesStringZeroPoint);
-    vector<Entry> expectEntry1 = {entries[INDEX_FORTH]};
+    vector<Entry> expectEntry1 = { entries[INDEX_FORTH] };
     result = CheckSchemaQuery(delegate, query, expectEntry1, SCHEMA_GOT_COUNT_1, DBStatus::OK) && result;
     query = Query::Select().In("$.field1", valuesBool);
     result = CheckSchemaQuery(delegate, query, expectEntry1, SCHEMA_GOT_COUNT_1, DBStatus::OK) && result;
@@ -1080,7 +1079,7 @@ bool CheckSchemaDoubleExceptionValue(KvStoreNbDelegate *&delegate, vector<Entry>
     queries1.push_back(Query::Select().In("$.field1", valuesLong));
 
     query = Query::Select().NotIn("$.field1", valuesStringZeroPoint);
-    vector<Entry> expectEntry2 = {entries[INDEX_FIRST], entries[INDEX_SECOND], entries[INDEX_THIRD]};
+    vector<Entry> expectEntry2 = { entries[INDEX_FIRST], entries[INDEX_SECOND], entries[INDEX_THIRD] };
     result = CheckSchemaQuery(delegate, query, expectEntry2, SCHEMA_GOT_COUNT_3, DBStatus::OK) && result;
     query = Query::Select().NotIn("$.field1", valuesBool);
     result = CheckSchemaQuery(delegate, query, expectEntry2, SCHEMA_GOT_COUNT_3, DBStatus::OK) && result;
@@ -1100,54 +1099,54 @@ bool CheckSchemaDoubleExceptionValue(KvStoreNbDelegate *&delegate, vector<Entry>
     queries2.push_back(Query::Select().LessThanOrEqualTo("$.field1", valueLong));
 
     vector<Entry> entries1;
-    for (auto const &it : queries1) {
+    for (auto const& it : queries1) {
         result = (delegate->GetEntries(it, entries1) == NOT_FOUND) && result;
     }
-    expectEntry2 = {entries[INDEX_FIRST], entries[INDEX_SECOND], entries[INDEX_THIRD], entries[INDEX_FORTH]};
-    for (auto &it : queries2) {
+    expectEntry2 = { entries[INDEX_FIRST], entries[INDEX_SECOND], entries[INDEX_THIRD], entries[INDEX_FORTH] };
+    for (auto& it : queries2) {
         result = CheckSchemaQuery(delegate, it, expectEntry2, SCHEMA_GOT_COUNT_4, DBStatus::OK) && result;
     }
     return result;
 }
 
-bool CheckSchemaDoubleValue(KvStoreNbDelegate *&delegate, vector<Entry> &entries)
+bool CheckSchemaDoubleValue(KvStoreNbDelegate*& delegate, vector<Entry>& entries)
 {
     bool result = true;
     string valueStringZeroPoint = "0.0"; // string 0.0
-    bool valueBool = false; // boolean false
+    bool valueBool = false;              // boolean false
     Query query = Query::Select().EqualTo("$.field1", valueStringZeroPoint);
-    vector<Entry> expectEntry1 = {entries[INDEX_FORTH]};
+    vector<Entry> expectEntry1 = { entries[INDEX_FORTH] };
     result = CheckSchemaQuery(delegate, query, expectEntry1, SCHEMA_GOT_COUNT_1, DBStatus::OK) && result;
     query = Query::Select().EqualTo("$.field1", valueBool);
     result = CheckSchemaQuery(delegate, query, expectEntry1, SCHEMA_GOT_COUNT_1, DBStatus::OK) && result;
 
     query = Query::Select().NotEqualTo("$.field1", valueStringZeroPoint);
-    vector<Entry> expectEntry2 = {entries[INDEX_FIRST], entries[INDEX_SECOND], entries[INDEX_THIRD]};
+    vector<Entry> expectEntry2 = { entries[INDEX_FIRST], entries[INDEX_SECOND], entries[INDEX_THIRD] };
     result = CheckSchemaQuery(delegate, query, expectEntry2, SCHEMA_GOT_COUNT_3, DBStatus::OK) && result;
     query = Query::Select().NotEqualTo("$.field1", valueBool);
     result = CheckSchemaQuery(delegate, query, expectEntry2, SCHEMA_GOT_COUNT_3, DBStatus::OK) && result;
 
     query = Query::Select().GreaterThan("$.field1", valueStringZeroPoint);
-    vector<Entry> expectEntry3 = {entries[INDEX_FIRST], entries[INDEX_THIRD]};
+    vector<Entry> expectEntry3 = { entries[INDEX_FIRST], entries[INDEX_THIRD] };
     result = CheckSchemaQuery(delegate, query, expectEntry3, SCHEMA_GOT_COUNT_2, DBStatus::OK) && result;
     query = Query::Select().GreaterThan("$.field1", valueBool);
     expectEntry3 = {};
     result = CheckSchemaQuery(delegate, query, expectEntry3, 0, DBStatus::INVALID_QUERY_FORMAT) && result;
 
     query = Query::Select().GreaterThanOrEqualTo("$.field1", valueStringZeroPoint);
-    expectEntry2 = {entries[INDEX_FIRST], entries[INDEX_THIRD], entries[INDEX_FORTH]};
+    expectEntry2 = { entries[INDEX_FIRST], entries[INDEX_THIRD], entries[INDEX_FORTH] };
     result = CheckSchemaQuery(delegate, query, expectEntry2, SCHEMA_GOT_COUNT_3, DBStatus::OK) && result;
     query = Query::Select().GreaterThanOrEqualTo("$.field1", valueBool);
     result = CheckSchemaQuery(delegate, query, expectEntry3, 0, DBStatus::INVALID_QUERY_FORMAT) && result;
 
     query = Query::Select().LessThan("$.field1", valueStringZeroPoint);
-    expectEntry2 = {entries[INDEX_SECOND]};
+    expectEntry2 = { entries[INDEX_SECOND] };
     result = CheckSchemaQuery(delegate, query, expectEntry2, SCHEMA_GOT_COUNT_1, DBStatus::OK) && result;
     query = Query::Select().LessThan("$.field1", valueBool);
     result = CheckSchemaQuery(delegate, query, expectEntry3, 0, DBStatus::INVALID_QUERY_FORMAT) && result;
 
     query = Query::Select().LessThanOrEqualTo("$.field1", valueStringZeroPoint);
-    expectEntry1 = {entries[INDEX_SECOND], entries[INDEX_FORTH]};
+    expectEntry1 = { entries[INDEX_SECOND], entries[INDEX_FORTH] };
     result = CheckSchemaQuery(delegate, query, expectEntry1, SCHEMA_GOT_COUNT_2, DBStatus::OK) && result;
     query = Query::Select().LessThanOrEqualTo("$.field1", valueBool);
     result = CheckSchemaQuery(delegate, query, expectEntry3, 0, DBStatus::INVALID_QUERY_FORMAT) && result;
@@ -1163,8 +1162,8 @@ bool CheckSchemaDoubleValue(KvStoreNbDelegate *&delegate, vector<Entry> &entries
  */
 HWTEST_F(DistributeddbNbPredicateQueryTest, Query009, TestSize.Level0)
 {
-    KvStoreNbDelegate *delegate = nullptr;
-    KvStoreDelegateManager *manager = nullptr;
+    KvStoreNbDelegate* delegate = nullptr;
+    KvStoreDelegateManager* manager = nullptr;
     vector<Entry> entries;
     /**
      * @tc.steps: step1. create schema db and put 5 entries which has valid schema constructor
@@ -1179,36 +1178,36 @@ HWTEST_F(DistributeddbNbPredicateQueryTest, Query009, TestSize.Level0)
      * @tc.expected: step2. each interface called ok and GetEntries return right result.
      */
     Query query1 = Query::Select().EqualTo("$.field1", 10);
-    vector<Entry> expectEntry = {entries[INDEX_FIRST]};
+    vector<Entry> expectEntry = { entries[INDEX_FIRST] };
     EXPECT_TRUE(CheckSchemaQuery(delegate, query1, expectEntry, SCHEMA_GOT_COUNT_1, DBStatus::OK));
 
     Query query2 = Query::Select().NotEqualTo("$.field1", 10);
-    expectEntry = {entries[INDEX_SECOND], entries[INDEX_THIRD], entries[INDEX_FORTH]};
+    expectEntry = { entries[INDEX_SECOND], entries[INDEX_THIRD], entries[INDEX_FORTH] };
     EXPECT_TRUE(CheckSchemaQuery(delegate, query2, expectEntry, SCHEMA_GOT_COUNT_3, DBStatus::OK));
 
-    vector<int> scope = {10, -10};
+    vector<int> scope = { 10, -10 };
     Query query3 = Query::Select().In("$.field1", scope);
-    expectEntry = {entries[INDEX_FIRST], entries[INDEX_SECOND]};
+    expectEntry = { entries[INDEX_FIRST], entries[INDEX_SECOND] };
     EXPECT_TRUE(CheckSchemaQuery(delegate, query3, expectEntry, SCHEMA_GOT_COUNT_2, DBStatus::OK));
 
     Query query4 = Query::Select().NotIn("$.field1", scope);
-    expectEntry = {entries[INDEX_THIRD], entries[INDEX_FORTH]};
+    expectEntry = { entries[INDEX_THIRD], entries[INDEX_FORTH] };
     EXPECT_TRUE(CheckSchemaQuery(delegate, query4, expectEntry, SCHEMA_GOT_COUNT_2, DBStatus::OK));
 
     Query query5 = Query::Select().GreaterThan("$.field1", 10);
-    expectEntry = {entries[INDEX_THIRD]};
+    expectEntry = { entries[INDEX_THIRD] };
     EXPECT_TRUE(CheckSchemaQuery(delegate, query5, expectEntry, SCHEMA_GOT_COUNT_1, DBStatus::OK));
 
     Query query6 = Query::Select().LessThan("$.field1", 10);
-    expectEntry = {entries[INDEX_SECOND], entries[INDEX_FORTH]};
+    expectEntry = { entries[INDEX_SECOND], entries[INDEX_FORTH] };
     EXPECT_TRUE(CheckSchemaQuery(delegate, query6, expectEntry, SCHEMA_GOT_COUNT_2, DBStatus::OK));
 
     Query query7 = Query::Select().GreaterThanOrEqualTo("$.field1", 10);
-    expectEntry = {entries[INDEX_FIRST], entries[INDEX_THIRD]};
+    expectEntry = { entries[INDEX_FIRST], entries[INDEX_THIRD] };
     EXPECT_TRUE(CheckSchemaQuery(delegate, query7, expectEntry, SCHEMA_GOT_COUNT_2, DBStatus::OK));
 
     Query query8 = Query::Select().LessThanOrEqualTo("$.field1", 10);
-    expectEntry = {entries[INDEX_FIRST], entries[INDEX_SECOND], entries[INDEX_FORTH]};
+    expectEntry = { entries[INDEX_FIRST], entries[INDEX_SECOND], entries[INDEX_FORTH] };
     EXPECT_TRUE(CheckSchemaQuery(delegate, query8, expectEntry, SCHEMA_GOT_COUNT_3, DBStatus::OK));
     /**
      * @tc.steps: step3. query the exception value of field and check with the GetEntries.
@@ -1223,7 +1222,7 @@ HWTEST_F(DistributeddbNbPredicateQueryTest, Query009, TestSize.Level0)
      * @tc.expected: step4. create and put successfully.
      */
     Query query9 = Query::Select().IsNull("$.field2.field3");
-    expectEntry = {entries[INDEX_FIRST], entries[INDEX_THIRD]};
+    expectEntry = { entries[INDEX_FIRST], entries[INDEX_THIRD] };
     EXPECT_TRUE(CheckSchemaQuery(delegate, query9, expectEntry, SCHEMA_GOT_COUNT_2, DBStatus::OK));
 
     EXPECT_TRUE(EndCaseDeleteDB(manager, delegate, STORE_ID_2, g_predicateOption.isMemoryDb));
@@ -1238,8 +1237,8 @@ HWTEST_F(DistributeddbNbPredicateQueryTest, Query009, TestSize.Level0)
  */
 HWTEST_F(DistributeddbNbPredicateQueryTest, Query010, TestSize.Level0)
 {
-    KvStoreNbDelegate *delegate = nullptr;
-    KvStoreDelegateManager *manager = nullptr;
+    KvStoreNbDelegate* delegate = nullptr;
+    KvStoreDelegateManager* manager = nullptr;
     vector<Entry> entries;
     /**
      * @tc.steps: step1. create schema db and put 5 entries which has valid schema constructor
@@ -1283,8 +1282,8 @@ HWTEST_F(DistributeddbNbPredicateQueryTest, Query010, TestSize.Level0)
  */
 HWTEST_F(DistributeddbNbPredicateQueryTest, Query011, TestSize.Level0)
 {
-    KvStoreNbDelegate *delegate = nullptr;
-    KvStoreDelegateManager *manager = nullptr;
+    KvStoreNbDelegate* delegate = nullptr;
+    KvStoreDelegateManager* manager = nullptr;
     /**
      * @tc.steps: step1. create common db and close it, and then open it with schema mode and put some schema data to
      *    the new mode db;
@@ -1305,8 +1304,12 @@ HWTEST_F(DistributeddbNbPredicateQueryTest, Query011, TestSize.Level0)
      *    and NotEqualTo on field7 = -100 and NotLike on field1 = "%c".
      * @tc.expected: step2. construct successfully.
      */
-    Query query1 = Query::Select().LessThan("$.field2.field4.field5", 100).And().
-        NotEqualTo("$.field2.field4.field6.field7", -100).And().NotLike("$.field1", "%c");
+    Query query1 = Query::Select()
+                       .LessThan("$.field2.field4.field5", 100)
+                       .And()
+                       .NotEqualTo("$.field2.field4.field6.field7", -100)
+                       .And()
+                       .NotLike("$.field1", "%c");
 
     /**
      * @tc.steps: step3. use GetCount interface to check the count of records in the query object.
@@ -1321,8 +1324,12 @@ HWTEST_F(DistributeddbNbPredicateQueryTest, Query011, TestSize.Level0)
      *    and NotEqualTo on field7 = -100 or NotLike on field1 = "%c".
      * @tc.expected: step4. construct successfully.
      */
-    Query query2 = Query::Select().LessThan("$.field2.field4.field5", 100).And().
-        NotEqualTo("$.field2.field4.field6.field7", -100).Or().NotLike("$.field1", "%c");
+    Query query2 = Query::Select()
+                       .LessThan("$.field2.field4.field5", 100)
+                       .And()
+                       .NotEqualTo("$.field2.field4.field6.field7", -100)
+                       .Or()
+                       .NotLike("$.field1", "%c");
 
     /**
      * @tc.steps: step5. use GetCount interface to check the count of records in the query object.
@@ -1344,8 +1351,8 @@ HWTEST_F(DistributeddbNbPredicateQueryTest, Query011, TestSize.Level0)
  */
 HWTEST_F(DistributeddbNbPredicateQueryTest, Query012, TestSize.Level0)
 {
-    KvStoreNbDelegate *delegate = nullptr;
-    KvStoreDelegateManager *manager = nullptr;
+    KvStoreNbDelegate* delegate = nullptr;
+    KvStoreDelegateManager* manager = nullptr;
     /**
      * @tc.steps: step1. create db of schema mode and put some schema data the db;
      * @tc.expected: step1. create and put successfully.
@@ -1358,14 +1365,18 @@ HWTEST_F(DistributeddbNbPredicateQueryTest, Query012, TestSize.Level0)
      *    field7 = 0, and EqualTo on field3 = true and then OrderBy on field5 by asec when get 3 records begin from 1.
      * @tc.expected: step2. construct successfully.
      */
-    Query query = Query::Select().GreaterThanOrEqualTo("$.field2.field4.field6.field7", 0).And().
-        EqualTo("$.field2.field3", true).OrderBy("$.field2.field4.field5", false).Limit(3, 1);
+    Query query = Query::Select()
+                      .GreaterThanOrEqualTo("$.field2.field4.field6.field7", 0)
+                      .And()
+                      .EqualTo("$.field2.field3", true)
+                      .OrderBy("$.field2.field4.field5", false)
+                      .Limit(3, 1);
 
     /**
      * @tc.steps: step3. use GetEntries interface to get the resultSet in the query object.
      * @tc.expected: step3. the count is 4.
      */
-    KvStoreResultSet *resultSet = nullptr;
+    KvStoreResultSet* resultSet = nullptr;
     Entry entry;
     EXPECT_EQ(delegate->GetEntries(query, resultSet), DBStatus::OK);
     EXPECT_EQ(resultSet->GetCount(), SCHEMA_GOT_COUNT_3);
@@ -1392,7 +1403,7 @@ HWTEST_F(DistributeddbNbPredicateQueryTest, Query012, TestSize.Level0)
      */
     vector<Entry> entriesGot, entriesExpect;
     EXPECT_TRUE(delegate->GetEntries(query, entriesGot) == DBStatus::OK);
-    entriesExpect = {entries[INDEX_SIXTH], entries[INDEX_FIFTH], entries[INDEX_SECOND]};
+    entriesExpect = { entries[INDEX_SIXTH], entries[INDEX_FIFTH], entries[INDEX_SECOND] };
     EXPECT_TRUE(CompareEntriesVector(entriesGot, entriesExpect));
 
     EXPECT_TRUE(EndCaseDeleteDB(manager, delegate, STORE_ID_2, g_predicateOption.isMemoryDb));
@@ -1408,8 +1419,8 @@ HWTEST_F(DistributeddbNbPredicateQueryTest, Query012, TestSize.Level0)
  */
 HWTEST_F(DistributeddbNbPredicateQueryTest, Query013, TestSize.Level0)
 {
-    KvStoreNbDelegate *delegate = nullptr;
-    KvStoreDelegateManager *manager = nullptr;
+    KvStoreNbDelegate* delegate = nullptr;
+    KvStoreDelegateManager* manager = nullptr;
     /**
      * @tc.steps: step1. create db of schema mode and put some schema data the db;
      * @tc.expected: step1. create and put successfully.
@@ -1422,14 +1433,18 @@ HWTEST_F(DistributeddbNbPredicateQueryTest, Query013, TestSize.Level0)
      *    field7 = 0, and EqualTo on field3 = true and then OrderBy on field5 by asec when get 5 records begin from 1.
      * @tc.expected: step2. construct successfully.
      */
-    Query query = Query::Select().GreaterThanOrEqualTo("$.field2.field4.field6.field7", 0).And().
-        EqualTo("$.field2.field3", true).OrderBy("$.field2.field4.field5", false).Limit(5, 1);
+    Query query = Query::Select()
+                      .GreaterThanOrEqualTo("$.field2.field4.field6.field7", 0)
+                      .And()
+                      .EqualTo("$.field2.field3", true)
+                      .OrderBy("$.field2.field4.field5", false)
+                      .Limit(5, 1);
 
     /**
      * @tc.steps: step3. use GetEntries interface to get the resultSet in the query object.
      * @tc.expected: step3. the count is 4.
      */
-    KvStoreResultSet *resultSet = nullptr;
+    KvStoreResultSet* resultSet = nullptr;
     Entry entry;
     EXPECT_EQ(delegate->GetEntries(query, resultSet), DBStatus::OK);
     EXPECT_EQ(resultSet->GetCount(), FOUR_RECORDS);
@@ -1458,7 +1473,7 @@ HWTEST_F(DistributeddbNbPredicateQueryTest, Query013, TestSize.Level0)
      */
     vector<Entry> entriesGot, entriesExpect;
     EXPECT_TRUE(delegate->GetEntries(query, entriesGot) == DBStatus::OK);
-    entriesExpect = {entries[INDEX_SIXTH], entries[INDEX_FIFTH], entries[INDEX_SECOND], entries[INDEX_ZEROTH]};
+    entriesExpect = { entries[INDEX_SIXTH], entries[INDEX_FIFTH], entries[INDEX_SECOND], entries[INDEX_ZEROTH] };
     EXPECT_TRUE(CompareEntriesVector(entriesGot, entriesExpect));
 
     EXPECT_TRUE(EndCaseDeleteDB(manager, delegate, STORE_ID_2, g_predicateOption.isMemoryDb));
@@ -1474,8 +1489,8 @@ HWTEST_F(DistributeddbNbPredicateQueryTest, Query013, TestSize.Level0)
  */
 HWTEST_F(DistributeddbNbPredicateQueryTest, Query014, TestSize.Level0)
 {
-    KvStoreNbDelegate *delegate = nullptr;
-    KvStoreDelegateManager *manager = nullptr;
+    KvStoreNbDelegate* delegate = nullptr;
+    KvStoreDelegateManager* manager = nullptr;
     /**
      * @tc.steps: step1. create db of schema mode and put some schema data the db;
      * @tc.expected: step1. create and put successfully.
@@ -1489,15 +1504,20 @@ HWTEST_F(DistributeddbNbPredicateQueryTest, Query014, TestSize.Level0)
      *    when get 10 records begin from -1.
      * @tc.expected: step2. construct successfully.
      */
-    Query query = Query::Select().LessThanOrEqualTo("$.field2.field4.field6.field7", 1000).Or().
-        EqualTo("$.field2.field3", true).And().Like("$.field1", "ab%").
-        OrderBy("$.field2.field4.field6.field8", true).Limit(10, -1);
+    Query query = Query::Select()
+                      .LessThanOrEqualTo("$.field2.field4.field6.field7", 1000)
+                      .Or()
+                      .EqualTo("$.field2.field3", true)
+                      .And()
+                      .Like("$.field1", "ab%")
+                      .OrderBy("$.field2.field4.field6.field8", true)
+                      .Limit(10, -1);
 
     /**
      * @tc.steps: step3. use GetEntries interface to get the resultSet in the query object.
      * @tc.expected: step3. the count is 6.
      */
-    KvStoreResultSet *resultSet = nullptr;
+    KvStoreResultSet* resultSet = nullptr;
     Entry entry;
     EXPECT_EQ(delegate->GetEntries(query, resultSet), DBStatus::OK);
     EXPECT_EQ(resultSet->GetCount(), 7); // 7 records
@@ -1535,8 +1555,8 @@ HWTEST_F(DistributeddbNbPredicateQueryTest, Query014, TestSize.Level0)
      */
     vector<Entry> entriesGot, entriesExpect;
     EXPECT_TRUE(delegate->GetEntries(query, entriesGot) == OK);
-    entriesExpect = {entries[INDEX_FIRST], entries[INDEX_FIFTH], entries[INDEX_ZEROTH], entries[INDEX_THIRD],
-        entries[INDEX_SECOND], entries[INDEX_FORTH], entries[INDEX_SIXTH]};
+    entriesExpect = { entries[INDEX_FIRST], entries[INDEX_FIFTH], entries[INDEX_ZEROTH], entries[INDEX_THIRD],
+        entries[INDEX_SECOND], entries[INDEX_FORTH], entries[INDEX_SIXTH] };
     EXPECT_TRUE(CompareEntriesVector(entriesGot, entriesExpect));
 
     EXPECT_TRUE(EndCaseDeleteDB(manager, delegate, STORE_ID_2, g_predicateOption.isMemoryDb));
@@ -1552,8 +1572,8 @@ HWTEST_F(DistributeddbNbPredicateQueryTest, Query014, TestSize.Level0)
  */
 HWTEST_F(DistributeddbNbPredicateQueryTest, Query015, TestSize.Level0)
 {
-    KvStoreNbDelegate *delegate = nullptr;
-    KvStoreDelegateManager *manager = nullptr;
+    KvStoreNbDelegate* delegate = nullptr;
+    KvStoreDelegateManager* manager = nullptr;
     /**
      * @tc.steps: step1. create db of schema mode and put some schema data the db;
      * @tc.expected: step1. create and put successfully.
@@ -1567,15 +1587,20 @@ HWTEST_F(DistributeddbNbPredicateQueryTest, Query015, TestSize.Level0)
      *    when get 10 records begin from 6.
      * @tc.expected: step2. construct successfully.
      */
-    vector<double> doubleRange = {150.999};
-    Query query = Query::Select().GreaterThanOrEqualTo("$.field2.field4.field5", 10).And().EqualTo("$.field2.field3",
-        true).And().NotIn("$.field2.field4.field6.field8", doubleRange).Limit(10, 6);
+    vector<double> doubleRange = { 150.999 };
+    Query query = Query::Select()
+                      .GreaterThanOrEqualTo("$.field2.field4.field5", 10)
+                      .And()
+                      .EqualTo("$.field2.field3", true)
+                      .And()
+                      .NotIn("$.field2.field4.field6.field8", doubleRange)
+                      .Limit(10, 6);
 
     /**
      * @tc.steps: step3. use GetEntries interface to get the resultSet in the query object.
      * @tc.expected: step3. the count is 0.
      */
-    KvStoreResultSet *resultSet = nullptr;
+    KvStoreResultSet* resultSet = nullptr;
     Entry entry;
     EXPECT_EQ(delegate->GetEntries(query, resultSet), DBStatus::OK);
     EXPECT_EQ(resultSet->GetCount(), NO_RECORD);
@@ -1604,8 +1629,8 @@ HWTEST_F(DistributeddbNbPredicateQueryTest, Query015, TestSize.Level0)
  */
 HWTEST_F(DistributeddbNbPredicateQueryTest, Query016, TestSize.Level0)
 {
-    KvStoreNbDelegate *delegate = nullptr;
-    KvStoreDelegateManager *manager = nullptr;
+    KvStoreNbDelegate* delegate = nullptr;
+    KvStoreDelegateManager* manager = nullptr;
     /**
      * @tc.steps: step1. create db of schema mode and put some schema data the db;
      * @tc.expected: step1. create and put successfully.
@@ -1619,16 +1644,23 @@ HWTEST_F(DistributeddbNbPredicateQueryTest, Query016, TestSize.Level0)
      *    then OrderBy on field8 by asec when get 10 records begin from -2.
      * @tc.expected: step2. construct successfully.
      */
-    vector<int64_t> longRange = {0, 30, 50, 120, 1000};
-    Query query = Query::Select().Like("$.field1", "abc").Or().GreaterThan("$.field2.field4.field5", 10).And().
-        EqualTo("$.field2.field3", true).And().In("$.field2.field4.field6.field7", longRange).
-        OrderBy("$.field2.field4.field6.field8", true).Limit(10, -2);
+    vector<int64_t> longRange = { 0, 30, 50, 120, 1000 };
+    Query query = Query::Select()
+                      .Like("$.field1", "abc")
+                      .Or()
+                      .GreaterThan("$.field2.field4.field5", 10)
+                      .And()
+                      .EqualTo("$.field2.field3", true)
+                      .And()
+                      .In("$.field2.field4.field6.field7", longRange)
+                      .OrderBy("$.field2.field4.field6.field8", true)
+                      .Limit(10, -2);
 
     /**
      * @tc.steps: step3. use GetEntries interface to get the resultSet in the query object.
      * @tc.expected: step3. the count is 3.
      */
-    KvStoreResultSet *resultSet = nullptr;
+    KvStoreResultSet* resultSet = nullptr;
     Entry entry;
     EXPECT_EQ(delegate->GetEntries(query, resultSet), DBStatus::OK);
     EXPECT_EQ(resultSet->GetCount(), SCHEMA_GOT_COUNT_3);
@@ -1658,7 +1690,7 @@ HWTEST_F(DistributeddbNbPredicateQueryTest, Query016, TestSize.Level0)
      */
     vector<Entry> entriesGot, entriesExpect;
     EXPECT_TRUE(delegate->GetEntries(query, entriesGot) == OK);
-    entriesExpect = {entries[INDEX_FIFTH], entries[INDEX_ZEROTH], entries[INDEX_FORTH]};
+    entriesExpect = { entries[INDEX_FIFTH], entries[INDEX_ZEROTH], entries[INDEX_FORTH] };
     EXPECT_TRUE(CompareEntriesVector(entriesGot, entriesExpect));
 
     EXPECT_TRUE(EndCaseDeleteDB(manager, delegate, STORE_ID_2, g_predicateOption.isMemoryDb));
@@ -1673,8 +1705,8 @@ HWTEST_F(DistributeddbNbPredicateQueryTest, Query016, TestSize.Level0)
  */
 HWTEST_F(DistributeddbNbPredicateQueryTest, Query017, TestSize.Level0)
 {
-    KvStoreNbDelegate *delegate = nullptr;
-    KvStoreDelegateManager *manager = nullptr;
+    KvStoreNbDelegate* delegate = nullptr;
+    KvStoreDelegateManager* manager = nullptr;
     /**
      * @tc.steps: step1. create db of schema mode and put some schema data the db;
      * @tc.expected: step1. create and put successfully.
@@ -1685,10 +1717,10 @@ HWTEST_F(DistributeddbNbPredicateQueryTest, Query017, TestSize.Level0)
     delegate = DistributedDBNbTestTools::GetNbDelegateSuccess(manager, g_dbParameter2, option);
     ASSERT_TRUE(manager != nullptr && delegate != nullptr);
 
-    vector<Key> keys = {KEY_1, KEY_2, KEY_3, KEY_4, KEY_5, KEY_6, KEY_7};
+    vector<Key> keys = { KEY_1, KEY_2, KEY_3, KEY_4, KEY_5, KEY_6, KEY_7 };
     for (unsigned long index = 0; index < COMBINE_SCHEMA_VALUE.size(); index++) {
         Value value(COMBINE_SCHEMA_VALUE[index].begin(), COMBINE_SCHEMA_VALUE[index].end());
-        entries.push_back({keys[index], value});
+        entries.push_back({ keys[index], value });
     }
 
     for (unsigned long index = 0; index < COMBINE_SCHEMA_VALUE.size(); index++) {
@@ -1702,18 +1734,31 @@ HWTEST_F(DistributeddbNbPredicateQueryTest, Query017, TestSize.Level0)
      *    construct query2 object the same as query1 but has not OrderBy and Limit.
      * @tc.expected: step2. construct successfully.
      */
-    vector<int64_t> longRange = {0, 30, 50, 120, 1000};
-    Query query1 = Query::Select().Like("$.field1", "ab*").Or().GreaterThan("$.field2.field4.field5", 10).And().
-        EqualTo("$.field2.field3", true).And().In("$.field2.field4.field6.field7", longRange).
-        OrderBy("$.field2.field4.field6.field8", true).Limit(10, -2);
-    Query query2 = Query::Select().Like("$.field1", "ab*").Or().GreaterThan("$.field2.field4.field5", 10).And().
-        EqualTo("$.field2.field3", true).And().In("$.field2.field4.field6.field7", longRange);
+    vector<int64_t> longRange = { 0, 30, 50, 120, 1000 };
+    Query query1 = Query::Select()
+                       .Like("$.field1", "ab*")
+                       .Or()
+                       .GreaterThan("$.field2.field4.field5", 10)
+                       .And()
+                       .EqualTo("$.field2.field3", true)
+                       .And()
+                       .In("$.field2.field4.field6.field7", longRange)
+                       .OrderBy("$.field2.field4.field6.field8", true)
+                       .Limit(10, -2);
+    Query query2 = Query::Select()
+                       .Like("$.field1", "ab*")
+                       .Or()
+                       .GreaterThan("$.field2.field4.field5", 10)
+                       .And()
+                       .EqualTo("$.field2.field3", true)
+                       .And()
+                       .In("$.field2.field4.field6.field7", longRange);
 
     /**
      * @tc.steps: step3. use GetEntries interface to get the resultSet in the query1 and query2 objects.
      * @tc.expected: step3. both of them returns NOT_SUPPORT.
      */
-    KvStoreResultSet *resultSet = nullptr;
+    KvStoreResultSet* resultSet = nullptr;
     EXPECT_EQ(delegate->GetEntries(query1, resultSet), DBStatus::NOT_SUPPORT);
     EXPECT_EQ(delegate->GetEntries(query2, resultSet), DBStatus::NOT_SUPPORT);
 
@@ -1737,8 +1782,8 @@ HWTEST_F(DistributeddbNbPredicateQueryTest, Query017, TestSize.Level0)
  */
 HWTEST_F(DistributeddbNbPredicateQueryTest, Query018, TestSize.Level0)
 {
-    KvStoreNbDelegate *delegate = nullptr;
-    KvStoreDelegateManager *manager = nullptr;
+    KvStoreNbDelegate* delegate = nullptr;
+    KvStoreDelegateManager* manager = nullptr;
     /**
      * @tc.steps: step1. create db of schema mode and put some schema data the db;
      * @tc.expected: step1. create and put successfully.
@@ -1756,21 +1801,33 @@ HWTEST_F(DistributeddbNbPredicateQueryTest, Query018, TestSize.Level0)
      */
     // LessThan on where field8 = 100
     Query query1 = Query::Select().LessThan("$.field2.field4.field6.field8", 100).NotLike("$.field1", "%c");
-    Query query2 = Query::Select().GreaterThanOrEqualTo("$.field2.field4.field6.field7", 0).
-        OrderBy("$.field2.field4.field5", true).And().EqualTo("$.field2.field3", true);
-    vector<double> doubleRange = {150.999};
+    Query query2 = Query::Select()
+                       .GreaterThanOrEqualTo("$.field2.field4.field6.field7", 0)
+                       .OrderBy("$.field2.field4.field5", true)
+                       .And()
+                       .EqualTo("$.field2.field3", true);
+    vector<double> doubleRange = { 150.999 };
     // field5 = 10, get 10 records begin from 6th.
-    Query query3 = Query::Select().GreaterThanOrEqualTo("$.field2.field4.field5", 10).And().EqualTo("$.field2.field3",
-        true).Limit(10, 6).And().NotIn("$.field2.field4.field6.field8", doubleRange);
+    Query query3 = Query::Select()
+                       .GreaterThanOrEqualTo("$.field2.field4.field5", 10)
+                       .And()
+                       .EqualTo("$.field2.field3", true)
+                       .Limit(10, 6)
+                       .And()
+                       .NotIn("$.field2.field4.field6.field8", doubleRange);
     // field7 = 0, get 3 records begin from 1
-    Query query4 = Query::Select().GreaterThanOrEqualTo("$.field2.field4.field6.field7", 0).And().
-        EqualTo("$.field2.field3", true).Limit(3, 1).OrderBy("$.field2.field4.field5", true);
+    Query query4 = Query::Select()
+                       .GreaterThanOrEqualTo("$.field2.field4.field6.field7", 0)
+                       .And()
+                       .EqualTo("$.field2.field3", true)
+                       .Limit(3, 1)
+                       .OrderBy("$.field2.field4.field5", true);
 
     /**
      * @tc.steps: step3. use GetEntries interface to to get the resultSet in the 4 query objects.
      * @tc.expected: step3. all of them return INVALID_QUERY_FORMAT.
      */
-    KvStoreResultSet *resultSet = nullptr;
+    KvStoreResultSet* resultSet = nullptr;
     EXPECT_EQ(delegate->GetEntries(query1, resultSet), DBStatus::INVALID_QUERY_FORMAT);
     EXPECT_EQ(delegate->GetEntries(query2, resultSet), DBStatus::INVALID_QUERY_FORMAT);
     EXPECT_EQ(delegate->GetEntries(query3, resultSet), DBStatus::INVALID_QUERY_FORMAT);
@@ -1798,8 +1855,8 @@ HWTEST_F(DistributeddbNbPredicateQueryTest, Query018, TestSize.Level0)
  */
 HWTEST_F(DistributeddbNbPredicateQueryTest, Query019, TestSize.Level0)
 {
-    KvStoreNbDelegate *delegate = nullptr;
-    KvStoreDelegateManager *manager = nullptr;
+    KvStoreNbDelegate* delegate = nullptr;
+    KvStoreDelegateManager* manager = nullptr;
     /**
      * @tc.steps: step1. create db of schema mode and put some schema data the db;
      * @tc.expected: step1. create and put successfully.
@@ -1835,8 +1892,8 @@ HWTEST_F(DistributeddbNbPredicateQueryTest, Query019, TestSize.Level0)
  */
 HWTEST_F(DistributeddbNbPredicateQueryTest, Query020, TestSize.Level1)
 {
-    KvStoreNbDelegate *delegate = nullptr;
-    KvStoreDelegateManager *manager = nullptr;
+    KvStoreNbDelegate* delegate = nullptr;
+    KvStoreDelegateManager* manager = nullptr;
     vector<Entry> entries;
     /**
      * @tc.steps: step1. create schema db and put 5 entries which has valid schema constructor
@@ -1876,7 +1933,7 @@ HWTEST_F(DistributeddbNbPredicateQueryTest, Query020, TestSize.Level1)
     queryOvermaxStr.push_back(queryInvalidStr1);
     string queryInvalidStr2(FOUR_M_LONG_STRING, 'c');
     queryOvermaxStr.push_back(queryInvalidStr2);
-    for (auto const &it : queryOvermaxStr) {
+    for (auto const& it : queryOvermaxStr) {
         Query queryLikeOverMax = Query::Select().Like("$.field2.field3", it);
         EXPECT_EQ(delegate->GetEntries(queryLikeOverMax, entriesResult), OVER_MAX_LIMITS);
         Query queryNotLikeOverMax = Query::Select().NotLike("$.field2.field3", it);
@@ -1905,11 +1962,11 @@ HWTEST_F(DistributeddbNbPredicateQueryTest, Query020, TestSize.Level1)
     EXPECT_TRUE(EndCaseDeleteDB(manager, delegate, STORE_ID_2, g_predicateOption.isMemoryDb));
 }
 
-void MakeTenSchemaValues(vector<string> &schemasValue)
+void MakeTenSchemaValues(vector<string>& schemasValue)
 {
     for (int recordIndex = 0; recordIndex < TEN_RECORDS; ++recordIndex) {
         string val = "{\"field1\":" + string("\"") + string(1, 'a' + recordIndex) + "\"" +
-            ",\"field2\":{\"field3\":\"fxy\",\"field4\":[]}}";
+                     ",\"field2\":{\"field3\":\"fxy\",\"field4\":[]}}";
         schemasValue.push_back(val);
     }
 }
@@ -1922,8 +1979,8 @@ void MakeTenSchemaValues(vector<string> &schemasValue)
  */
 HWTEST_F(DistributeddbNbPredicateQueryTest, Query021, TestSize.Level0)
 {
-    KvStoreNbDelegate *delegate = nullptr;
-    KvStoreDelegateManager *manager = nullptr;
+    KvStoreNbDelegate* delegate = nullptr;
+    KvStoreDelegateManager* manager = nullptr;
     vector<Entry> entries;
     vector<string> schemasValue;
     MakeTenSchemaValues(schemasValue);
@@ -1944,7 +2001,7 @@ HWTEST_F(DistributeddbNbPredicateQueryTest, Query021, TestSize.Level0)
         entries.pop_back();
     }
     vector<Entry> entriesResult;
-    KvStoreResultSet *resultSet = nullptr;
+    KvStoreResultSet* resultSet = nullptr;
     Query query = Query::Select().GreaterThanOrEqualTo("$.field1", "f").Or().EqualTo("$.field2.field3", "fxy");
     EXPECT_EQ(delegate->GetEntries(query, entriesResult), OK);
     EXPECT_EQ(delegate->GetEntries(query, resultSet), OK);
@@ -1952,5 +2009,5 @@ HWTEST_F(DistributeddbNbPredicateQueryTest, Query021, TestSize.Level0)
     EXPECT_EQ(delegate->CloseResultSet(resultSet), OK);
     EXPECT_TRUE(EndCaseDeleteDB(manager, delegate, STORE_ID_2, g_predicateOption.isMemoryDb));
 }
-}
+} // namespace DistributeddbNbPredicateQuery
 #endif

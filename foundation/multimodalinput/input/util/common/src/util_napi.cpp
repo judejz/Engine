@@ -31,4 +31,4 @@ bool TypeOf(napi_env env, napi_value value, napi_valuetype type)
 }
 } // namespace UtilNapi
 } // namespace MMI
-} // namespace OHO
+} // namespace OHOS

@@ -26,7 +26,7 @@ namespace AudioStandard {
 class IStandardSpatializationStateChangeListener : public IRemoteBroker {
 public:
     virtual ~IStandardSpatializationStateChangeListener() = default;
-    virtual void OnSpatializationStateChange(const AudioSpatializationState &spatializationState) = 0;
+    virtual void OnSpatializationStateChange(const AudioSpatializationState& spatializationState) = 0;
 
     enum AudioSpatializationStateChangeListenerMsg {
         ON_ERROR = 0,

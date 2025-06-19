@@ -32,17 +32,13 @@ class RdUtilsTest : public testing::Test {
 public:
     static void SetUpTestCase(void);
     static void TearDownTestCase(void);
-    void SetUp(void){};
-    void TearDown(void){};
+    void SetUp(void) {};
+    void TearDown(void) {};
 };
 
-void RdUtilsTest::SetUpTestCase(void)
-{
-}
+void RdUtilsTest::SetUpTestCase(void) {}
 
-void RdUtilsTest::TearDownTestCase(void)
-{
-}
+void RdUtilsTest::TearDownTestCase(void) {}
 
 /**
  * @tc.name: RdUtils_Test_001

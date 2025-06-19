@@ -23,7 +23,7 @@
 namespace DistributedDB {
 class SqliteRelationalDatabaseUpgrader : public DatabaseUpgrader {
 public:
-    explicit SqliteRelationalDatabaseUpgrader(sqlite3 *db);
+    explicit SqliteRelationalDatabaseUpgrader(sqlite3* db);
     ~SqliteRelationalDatabaseUpgrader() override;
     int Upgrade() override;
 
@@ -32,14 +32,14 @@ private:
     int ExecuteUpgrade();
     int EndUpgrade(bool isSuccess);
 
-    bool IsNewestVersion(const std::string &logTableVersion);
-    int UpgradeTrigger(const std::string &logTableVersion, const RelationalSchemaObject &schemaObj,
-        const RelationalSchemaObject &trackerSchemaObj);
-    int UpgradeLogTable(const std::string &logTableVersion, const RelationalSchemaObject &schemaObj,
-        const RelationalSchemaObject &trackerSchemaObj);
-    int UpgradeLogBaseOnVersion(const std::string &oldVersion, const std::string &tableName);
-    int GetParseSchema(RelationalSchemaObject &schemaObj, RelationalSchemaObject &trackerSchemaObj);
-    sqlite3 *db_;
+    bool IsNewestVersion(const std::string& logTableVersion);
+    int UpgradeTrigger(const std::string& logTableVersion, const RelationalSchemaObject& schemaObj,
+        const RelationalSchemaObject& trackerSchemaObj);
+    int UpgradeLogTable(const std::string& logTableVersion, const RelationalSchemaObject& schemaObj,
+        const RelationalSchemaObject& trackerSchemaObj);
+    int UpgradeLogBaseOnVersion(const std::string& oldVersion, const std::string& tableName);
+    int GetParseSchema(RelationalSchemaObject& schemaObj, RelationalSchemaObject& trackerSchemaObj);
+    sqlite3* db_;
 };
 } // namespace DistributedDB
 #endif // SQLITE_RELATIONAL_DATABASE_UPGRADER_H

@@ -50,13 +50,11 @@
 #include "interfaces/inner_api/ace/ai/image_analyzer.h"
 
 namespace {
-    const std::vector<float> DEFAULT_COLORFILTER_MATRIX = {
-        1, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 1, 0
-    };
-    constexpr float CEIL_SMOOTHEDGE_VALUE = 1.333f;
-    constexpr float FLOOR_SMOOTHEDGE_VALUE = 0.334f;
-    constexpr float DEFAULT_SMOOTHEDGE_VALUE = 0.0f;
-}
+const std::vector<float> DEFAULT_COLORFILTER_MATRIX = { 1, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 1, 0 };
+constexpr float CEIL_SMOOTHEDGE_VALUE = 1.333f;
+constexpr float FLOOR_SMOOTHEDGE_VALUE = 0.334f;
+constexpr float DEFAULT_SMOOTHEDGE_VALUE = 0.0f;
+} // namespace
 
 namespace OHOS::Ace {
 
@@ -331,8 +329,7 @@ void JSImage::CreateImage(const JSCallbackInfo& info, bool isImageSpan)
 #endif
     }
     ImageInfoConfig imageInfoConfig(
-        std::make_shared<std::string>(src), bundleName, moduleName, (resId == -1), isImageSpan
-    );
+        std::make_shared<std::string>(src), bundleName, moduleName, (resId == -1), isImageSpan);
     ImageModel::GetInstance()->Create(imageInfoConfig, pixmap);
 
     if (info.Length() > 1) {
@@ -431,9 +428,9 @@ void JSImage::JsImageResizable(const JSCallbackInfo& info)
 void JSImage::UpdateSliceResult(const JSRef<JSObject>& sliceObj, ImageResizableSlice& sliceResult)
 {
     // creatge a array has 4 elements for paresing sliceSize
-    static std::array<int32_t, 4> keys = {
-        static_cast<int32_t>(ArkUIIndex::LEFT), static_cast<int32_t>(ArkUIIndex::RIGHT),
-        static_cast<int32_t>(ArkUIIndex::TOP), static_cast<int32_t>(ArkUIIndex::BOTTOM)};
+    static std::array<int32_t, 4> keys = { static_cast<int32_t>(ArkUIIndex::LEFT),
+        static_cast<int32_t>(ArkUIIndex::RIGHT), static_cast<int32_t>(ArkUIIndex::TOP),
+        static_cast<int32_t>(ArkUIIndex::BOTTOM) };
     for (uint32_t i = 0; i < keys.size(); i++) {
         auto sliceSize = sliceObj->GetProperty(keys.at(i));
         CalcDimension sliceDimension;
@@ -727,11 +724,10 @@ void JSImage::SetEnhancedImageQuality(const JSCallbackInfo& info)
     }
     int32_t parseRes = static_cast<int32_t>(AIImageQuality::LOW);
     ParseJsInteger(info[0], parseRes);
-    if (parseRes < static_cast<int32_t>(AIImageQuality::LOW) ||
-        parseRes > static_cast<int32_t>(AIImageQuality::HIGH)) {
+    if (parseRes < static_cast<int32_t>(AIImageQuality::LOW) || parseRes > static_cast<int32_t>(AIImageQuality::HIGH)) {
         parseRes = static_cast<int32_t>(AIImageQuality::LOW);
     }
-    AIImageQuality resolutionQuality  = static_cast<AIImageQuality>(parseRes);
+    AIImageQuality resolutionQuality = static_cast<AIImageQuality>(parseRes);
     ImageModel::GetInstance()->SetEnhancedImageQuality(resolutionQuality);
 }
 
@@ -863,7 +859,7 @@ void JSImage::EnableAnalyzer(bool isEnableAnalyzer)
     ImageModel::GetInstance()->EnableAnalyzer(isEnableAnalyzer);
 }
 
-void JSImage::AnalyzerConfig(const JSCallbackInfo &info)
+void JSImage::AnalyzerConfig(const JSCallbackInfo& info)
 {
     auto configParams = info[0];
     if (configParams->IsNull() || !configParams->IsObject()) {

@@ -534,7 +534,7 @@ HWTEST_F(AVBufferFrameworkUnitTest, AVBuffer_Capi_SetAndGetParameter_001, TestSi
     int64_t getLongValue = 0;
     float getFloatValue = 0.0;
     double getDoubleValue = 0.0;
-    const char *getStringValue = nullptr;
+    const char* getStringValue = nullptr;
 
     auto getFormat = OH_AVBuffer_GetParameter(buffer);
     ASSERT_NE(getFormat, nullptr);
@@ -732,7 +732,7 @@ HWTEST_F(AVBufferFrameworkUnitTest, AVBuffer_Capi_GetNativeBuffer_001, TestSize.
     ASSERT_NE(nullptr, surfaceAVBuffer);
     ASSERT_NE(nullptr, surfaceAVBuffer->memory_->GetAddr());
 
-    struct OH_AVBuffer *buf = new (std::nothrow) OH_AVBuffer(surfaceAVBuffer);
+    struct OH_AVBuffer* buf = new (std::nothrow) OH_AVBuffer(surfaceAVBuffer);
     auto nativeBuffer = OH_AVBuffer_GetNativeBuffer(buf);
     EXPECT_NE(nullptr, nativeBuffer);
     EXPECT_EQ(0, OH_NativeBuffer_Unreference(nativeBuffer));
@@ -752,7 +752,7 @@ HWTEST_F(AVBufferFrameworkUnitTest, AVBuffer_Capi_GetNativeBuffer_002, TestSize.
     ASSERT_NE(nullptr, surfaceAVBuffer);
     ASSERT_NE(nullptr, surfaceAVBuffer->memory_->GetAddr());
 
-    struct OH_AVBuffer *buf = new (std::nothrow) OH_AVBuffer(surfaceAVBuffer);
+    struct OH_AVBuffer* buf = new (std::nothrow) OH_AVBuffer(surfaceAVBuffer);
     for (int32_t i = 0; i < TEST_LOOP_DEPTH; ++i) {
         auto nativeBuffer = OH_AVBuffer_GetNativeBuffer(buf);
         EXPECT_NE(nullptr, nativeBuffer);

@@ -23,7 +23,7 @@ class IDataAbilityObserver : public RefBase {
 public:
     virtual void OnChange() = 0;
 
-    virtual void OnChangePreferences(const std::string &key) {}
+    virtual void OnChangePreferences(const std::string& key) {}
 };
 } // namespace AAFwk
 } // namespace OHOS

@@ -29,7 +29,7 @@ enum class VibrationType {
 class SystemSoundVibrator {
 public:
     static int32_t StartVibrator(VibrationType type);
-    static int32_t StartVibratorForSystemTone(const std::string &hapticUri);
+    static int32_t StartVibratorForSystemTone(const std::string& hapticUri);
     static int32_t StopVibrator();
 
 private:

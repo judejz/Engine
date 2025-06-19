@@ -24,12 +24,10 @@ BufferQueueConsumer::BufferQueueConsumer(sptr<BufferQueue>& bufferQueue)
     }
 }
 
-BufferQueueConsumer::~BufferQueueConsumer()
-{
-}
+BufferQueueConsumer::~BufferQueueConsumer() {}
 
-GSError BufferQueueConsumer::AcquireBuffer(sptr<SurfaceBuffer>& buffer, sptr<SyncFence>& fence,
-    int64_t &timestamp, std::vector<Rect> &damages)
+GSError BufferQueueConsumer::AcquireBuffer(
+    sptr<SurfaceBuffer>& buffer, sptr<SyncFence>& fence, int64_t& timestamp, std::vector<Rect>& damages)
 {
     if (bufferQueue_ == nullptr) {
         return SURFACE_ERROR_UNKOWN;
@@ -106,7 +104,7 @@ GSError BufferQueueConsumer::RegisterConsumerListener(sptr<IBufferConsumerListen
     return bufferQueue_->RegisterConsumerListener(listener);
 }
 
-GSError BufferQueueConsumer::RegisterConsumerListener(IBufferConsumerListenerClazz *listener)
+GSError BufferQueueConsumer::RegisterConsumerListener(IBufferConsumerListenerClazz* listener)
 {
     if (bufferQueue_ == nullptr) {
         return GSERROR_INVALID_ARGUMENTS;
@@ -154,7 +152,7 @@ GSError BufferQueueConsumer::SetDefaultUsage(uint64_t usage)
     return bufferQueue_->SetDefaultUsage(usage);
 }
 
-void BufferQueueConsumer::Dump(std::string &result) const
+void BufferQueueConsumer::Dump(std::string& result) const
 {
     if (bufferQueue_ == nullptr) {
         return;
@@ -170,7 +168,7 @@ GraphicTransformType BufferQueueConsumer::GetTransform() const
     return bufferQueue_->GetTransform();
 }
 
-GSError BufferQueueConsumer::GetScalingMode(uint32_t sequence, ScalingMode &scalingMode) const
+GSError BufferQueueConsumer::GetScalingMode(uint32_t sequence, ScalingMode& scalingMode) const
 {
     if (bufferQueue_ == nullptr) {
         return GSERROR_INVALID_ARGUMENTS;
@@ -178,7 +176,7 @@ GSError BufferQueueConsumer::GetScalingMode(uint32_t sequence, ScalingMode &scal
     return bufferQueue_->GetScalingMode(sequence, scalingMode);
 }
 
-GSError BufferQueueConsumer::QueryMetaDataType(uint32_t sequence, HDRMetaDataType &type) const
+GSError BufferQueueConsumer::QueryMetaDataType(uint32_t sequence, HDRMetaDataType& type) const
 {
     if (bufferQueue_ == nullptr) {
         return GSERROR_INVALID_ARGUMENTS;
@@ -186,7 +184,7 @@ GSError BufferQueueConsumer::QueryMetaDataType(uint32_t sequence, HDRMetaDataTyp
     return bufferQueue_->QueryMetaDataType(sequence, type);
 }
 
-GSError BufferQueueConsumer::GetMetaData(uint32_t sequence, std::vector<GraphicHDRMetaData> &metaData) const
+GSError BufferQueueConsumer::GetMetaData(uint32_t sequence, std::vector<GraphicHDRMetaData>& metaData) const
 {
     if (bufferQueue_ == nullptr) {
         return GSERROR_INVALID_ARGUMENTS;
@@ -194,8 +192,8 @@ GSError BufferQueueConsumer::GetMetaData(uint32_t sequence, std::vector<GraphicH
     return bufferQueue_->GetMetaData(sequence, metaData);
 }
 
-GSError BufferQueueConsumer::GetMetaDataSet(uint32_t sequence, GraphicHDRMetadataKey &key,
-                                            std::vector<uint8_t> &metaData) const
+GSError BufferQueueConsumer::GetMetaDataSet(
+    uint32_t sequence, GraphicHDRMetadataKey& key, std::vector<uint8_t>& metaData) const
 {
     if (bufferQueue_ == nullptr) {
         return GSERROR_INVALID_ARGUMENTS;
@@ -211,7 +209,7 @@ sptr<SurfaceTunnelHandle> BufferQueueConsumer::GetTunnelHandle() const
     return bufferQueue_->GetTunnelHandle();
 }
 
-GSError BufferQueueConsumer::SetPresentTimestamp(uint32_t sequence, const GraphicPresentTimestamp &timestamp)
+GSError BufferQueueConsumer::SetPresentTimestamp(uint32_t sequence, const GraphicPresentTimestamp& timestamp)
 {
     if (bufferQueue_ == nullptr) {
         return GSERROR_INVALID_ARGUMENTS;
@@ -269,7 +267,7 @@ float BufferQueueConsumer::GetSdrWhitePointBrightness() const
     return bufferQueue_->GetSdrWhitePointBrightness();
 }
 
-GSError BufferQueueConsumer::IsSurfaceBufferInCache(uint32_t seqNum, bool &isInCache)
+GSError BufferQueueConsumer::IsSurfaceBufferInCache(uint32_t seqNum, bool& isInCache)
 {
     if (bufferQueue_ == nullptr) {
         return SURFACE_ERROR_UNKOWN;

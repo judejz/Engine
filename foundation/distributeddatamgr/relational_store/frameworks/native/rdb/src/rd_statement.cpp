@@ -31,9 +31,7 @@
 namespace OHOS {
 namespace NativeRdb {
 using namespace OHOS::Rdb;
-RdStatement::RdStatement()
-{
-}
+RdStatement::RdStatement() {}
 
 RdStatement::~RdStatement()
 {
@@ -42,7 +40,7 @@ RdStatement::~RdStatement()
 
 constexpr size_t PRAGMA_VERSION_SQL_LEN = __builtin_strlen(GlobalExpr::PRAGMA_VERSION);
 
-static bool TryEatSymbol(const std::string &str, char symbol, size_t &curIdx)
+static bool TryEatSymbol(const std::string& str, char symbol, size_t& curIdx)
 {
     size_t idx = curIdx;
     while (idx < str.length()) {
@@ -59,7 +57,7 @@ static bool TryEatSymbol(const std::string &str, char symbol, size_t &curIdx)
     return false;
 }
 
-static int TryEatNumber(const std::string &str, int &outNumber, size_t &curIdx)
+static int TryEatNumber(const std::string& str, int& outNumber, size_t& curIdx)
 {
     size_t idx = curIdx;
     uint32_t numSpace = 0;
@@ -86,7 +84,7 @@ static int TryEatNumber(const std::string &str, int &outNumber, size_t &curIdx)
     return true;
 }
 
-static int EndWithNull(const std::string &str, size_t curIdx)
+static int EndWithNull(const std::string& str, size_t curIdx)
 {
     size_t idx = curIdx;
     while (idx < str.length()) {
@@ -99,7 +97,7 @@ static int EndWithNull(const std::string &str, size_t curIdx)
     return true;
 }
 
-int RdStatement::Prepare(GRD_DB *db, const std::string &newSql)
+int RdStatement::Prepare(GRD_DB* db, const std::string& newSql)
 {
     if (newSql.find(GlobalExpr::PRAGMA_VERSION) == 0) {
         // Indicates that sql is start with pragma version
@@ -115,7 +113,7 @@ int RdStatement::Prepare(GRD_DB *db, const std::string &newSql)
             (!EndWithNull(newSql, curIdx) && !TryEatSymbol(newSql, ';', curIdx))) {
             return E_INCORRECT_SQL;
         }
-        
+
         readOnly_ = false;
         sql_ = newSql;
         return setPragmas_["user_version"](version);
@@ -123,7 +121,7 @@ int RdStatement::Prepare(GRD_DB *db, const std::string &newSql)
     if (sql_.compare(newSql) == 0) {
         return E_OK;
     }
-    GRD_SqlStmt *tmpStmt = nullptr;
+    GRD_SqlStmt* tmpStmt = nullptr;
     int ret = RdUtils::RdSqlPrepare(db, newSql.c_str(), newSql.length(), &tmpStmt, nullptr);
     if (ret != E_OK) {
         if (ret == E_SQLITE_CORRUPT) {
@@ -172,15 +170,15 @@ int RdStatement::Finalize()
     return E_OK;
 }
 
-int RdStatement::InnerBindBlobTypeArgs(const ValueObject &arg, uint32_t index) const
+int RdStatement::InnerBindBlobTypeArgs(const ValueObject& arg, uint32_t index) const
 {
     int ret = E_OK;
     switch (arg.GetType()) {
         case ValueObjectType::TYPE_BLOB: {
             std::vector<uint8_t> blob;
             arg.GetBlob(blob);
-            ret = RdUtils::RdSqlBindBlob(stmtHandle_, index, static_cast<const void *>(blob.data()), blob.size(),
-                nullptr);
+            ret =
+                RdUtils::RdSqlBindBlob(stmtHandle_, index, static_cast<const void*>(blob.data()), blob.size(), nullptr);
             break;
         }
         case ValueObjectType::TYPE_BOOL: {
@@ -193,23 +191,23 @@ int RdStatement::InnerBindBlobTypeArgs(const ValueObject &arg, uint32_t index) c
             ValueObject::Asset asset;
             arg.GetAsset(asset);
             auto rawData = RawDataParser::PackageRawData(asset);
-            ret = RdUtils::RdSqlBindBlob(stmtHandle_, index, static_cast<const void *>(rawData.data()),
-                rawData.size(), nullptr);
+            ret = RdUtils::RdSqlBindBlob(
+                stmtHandle_, index, static_cast<const void*>(rawData.data()), rawData.size(), nullptr);
             break;
         }
         case ValueObjectType::TYPE_ASSETS: {
             ValueObject::Assets assets;
             arg.GetAssets(assets);
             auto rawData = RawDataParser::PackageRawData(assets);
-            ret = RdUtils::RdSqlBindBlob(stmtHandle_, index, static_cast<const void *>(rawData.data()),
-                rawData.size(), nullptr);
+            ret = RdUtils::RdSqlBindBlob(
+                stmtHandle_, index, static_cast<const void*>(rawData.data()), rawData.size(), nullptr);
             break;
         }
         case ValueObjectType::TYPE_VECS: {
             ValueObject::FloatVector vectors;
             arg.GetVecs(vectors);
-            ret = RdUtils::RdSqlBindFloatVector(stmtHandle_, index,
-                static_cast<float *>(vectors.data()), vectors.size(), nullptr);
+            ret = RdUtils::RdSqlBindFloatVector(
+                stmtHandle_, index, static_cast<float*>(vectors.data()), vectors.size(), nullptr);
             break;
         }
         default: {
@@ -247,7 +245,7 @@ int32_t RdStatement::Bind(const std::vector<ValueObject>& args)
 {
     uint32_t index = 1;
     int ret = E_OK;
-    for (auto &arg : args) {
+    for (auto& arg : args) {
         switch (arg.GetType()) {
             case ValueObjectType::TYPE_NULL: {
                 ret = RdUtils::RdSqlBindNull(stmtHandle_, index);
@@ -427,14 +425,13 @@ std::pair<int32_t, ValueObject> RdStatement::GetColumn(int32_t index) const
             object = static_cast<int64_t>(RdUtils::RdSqlColInt64(stmtHandle_, index));
             break;
         case ColumnType::TYPE_STRING:
-            object = reinterpret_cast<const char *>(RdUtils::RdSqlColText(stmtHandle_, index));
+            object = reinterpret_cast<const char*>(RdUtils::RdSqlColText(stmtHandle_, index));
             break;
         case ColumnType::TYPE_NULL:
             break;
         case ColumnType::TYPE_FLOAT32_ARRAY: {
             uint32_t dim = 0;
-            auto vectors =
-                reinterpret_cast<const float *>(RdUtils::RdSqlColumnFloatVector(stmtHandle_, index, &dim));
+            auto vectors = reinterpret_cast<const float*>(RdUtils::RdSqlColumnFloatVector(stmtHandle_, index, &dim));
             std::vector<float> vecData;
             if (dim > 0 || vectors != nullptr) {
                 vecData.resize(dim);
@@ -445,7 +442,7 @@ std::pair<int32_t, ValueObject> RdStatement::GetColumn(int32_t index) const
         }
         case ColumnType::TYPE_BLOB: {
             int size = RdUtils::RdSqlColBytes(stmtHandle_, index);
-            auto blob = static_cast<const uint8_t *>(RdUtils::RdSqlColBlob(stmtHandle_, index));
+            auto blob = static_cast<const uint8_t*>(RdUtils::RdSqlColBlob(stmtHandle_, index));
             std::vector<uint8_t> rawData;
             if (size > 0 || blob != nullptr) {
                 rawData.resize(size);

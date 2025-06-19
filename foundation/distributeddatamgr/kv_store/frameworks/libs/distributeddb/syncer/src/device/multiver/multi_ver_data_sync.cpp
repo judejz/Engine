@@ -36,12 +36,12 @@ uint32_t MultiVerRequestPacket::CalculateLen() const
     return len;
 }
 
-void MultiVerRequestPacket::SetCommit(MultiVerCommitNode &commit)
+void MultiVerRequestPacket::SetCommit(MultiVerCommitNode& commit)
 {
     commit_ = std::move(commit);
 }
 
-void MultiVerRequestPacket::GetCommit(MultiVerCommitNode &commit) const
+void MultiVerRequestPacket::GetCommit(MultiVerCommitNode& commit) const
 {
     commit = commit_;
 }
@@ -61,7 +61,7 @@ uint32_t MultiVerAckPacket::CalculateLen() const
 {
     uint64_t len = Parcel::GetIntLen();
     len = Parcel::GetEightByteAlign(len);
-    for (const auto &iter : entries_) {
+    for (const auto& iter : entries_) {
         len += Parcel::GetVectorCharLen(iter);
         if (len > INT32_MAX) {
             return 0;
@@ -70,12 +70,12 @@ uint32_t MultiVerAckPacket::CalculateLen() const
     return len;
 }
 
-void MultiVerAckPacket::SetData(std::vector<std::vector<uint8_t>> &data)
+void MultiVerAckPacket::SetData(std::vector<std::vector<uint8_t>>& data)
 {
     entries_ = std::move(data);
 }
 
-void MultiVerAckPacket::GetData(std::vector<std::vector<uint8_t>> &data) const
+void MultiVerAckPacket::GetData(std::vector<std::vector<uint8_t>>& data) const
 {
     data = entries_;
 }
@@ -85,7 +85,7 @@ void MultiVerAckPacket::SetErrorCode(int32_t errCode)
     errorCode_ = errCode;
 }
 
-void MultiVerAckPacket::GetErrorCode(int32_t &errCode) const
+void MultiVerAckPacket::GetErrorCode(int32_t& errCode) const
 {
     errCode = errorCode_;
 }
@@ -97,7 +97,7 @@ MultiVerDataSync::~MultiVerDataSync()
     communicateHandle_ = nullptr;
 }
 
-int MultiVerDataSync::Serialization(uint8_t *buffer, uint32_t length, const Message *inMsg)
+int MultiVerDataSync::Serialization(uint8_t* buffer, uint32_t length, const Message* inMsg)
 {
     if ((buffer == nullptr) || !(IsPacketValid(inMsg, TYPE_RESPONSE) || IsPacketValid(inMsg, TYPE_REQUEST))) {
         return -E_INVALID_ARGS;
@@ -113,7 +113,7 @@ int MultiVerDataSync::Serialization(uint8_t *buffer, uint32_t length, const Mess
     }
 }
 
-int MultiVerDataSync::DeSerialization(const uint8_t *buffer, uint32_t length, Message *inMsg)
+int MultiVerDataSync::DeSerialization(const uint8_t* buffer, uint32_t length, Message* inMsg)
 {
     if ((buffer == nullptr) || !(IsPacketValid(inMsg, TYPE_RESPONSE) || IsPacketValid(inMsg, TYPE_REQUEST))) {
         return -E_MESSAGE_ID_ERROR;
@@ -129,7 +129,7 @@ int MultiVerDataSync::DeSerialization(const uint8_t *buffer, uint32_t length, Me
     }
 }
 
-uint32_t MultiVerDataSync::CalculateLen(const Message *inMsg)
+uint32_t MultiVerDataSync::CalculateLen(const Message* inMsg)
 {
     if (!(IsPacketValid(inMsg, TYPE_RESPONSE) || IsPacketValid(inMsg, TYPE_REQUEST))) {
         return 0;
@@ -156,17 +156,17 @@ uint32_t MultiVerDataSync::CalculateLen(const Message *inMsg)
 int MultiVerDataSync::RegisterTransformFunc()
 {
     TransformFunc func;
-    func.computeFunc = [](const Message *inMsg) { return CalculateLen(inMsg); };
-    func.serializeFunc = [](uint8_t *buffer, uint32_t length, const Message *inMsg) {
+    func.computeFunc = [](const Message* inMsg) { return CalculateLen(inMsg); };
+    func.serializeFunc = [](uint8_t* buffer, uint32_t length, const Message* inMsg) {
         return Serialization(buffer, length, inMsg);
     };
-    func.deserializeFunc = [](const uint8_t *buffer, uint32_t length, Message *inMsg) {
+    func.deserializeFunc = [](const uint8_t* buffer, uint32_t length, Message* inMsg) {
         return DeSerialization(buffer, length, inMsg);
     };
     return MessageTransform::RegTransformFunction(MULTI_VER_DATA_SYNC_MESSAGE, func);
 }
 
-int MultiVerDataSync::Initialize(MultiVerKvDBSyncInterface *storagePtr, ICommunicator *communicateHandle)
+int MultiVerDataSync::Initialize(MultiVerKvDBSyncInterface* storagePtr, ICommunicator* communicateHandle)
 {
     if ((storagePtr == nullptr) || (communicateHandle == nullptr)) {
         return -E_INVALID_ARGS;
@@ -176,18 +176,18 @@ int MultiVerDataSync::Initialize(MultiVerKvDBSyncInterface *storagePtr, ICommuni
     return E_OK;
 }
 
-void MultiVerDataSync::TimeOutCallback(MultiVerSyncTaskContext *context, const Message *message) const
+void MultiVerDataSync::TimeOutCallback(MultiVerSyncTaskContext* context, const Message* message) const
 {
     return;
 }
 
-int MultiVerDataSync::SyncStart(MultiVerSyncTaskContext *context)
+int MultiVerDataSync::SyncStart(MultiVerSyncTaskContext* context)
 {
     if (context == nullptr) {
         return -E_INVALID_ARGS;
     }
     LOGD("MultiVerDataSync::SyncStart dst=%s{private}, begin", context->GetDeviceId().c_str());
-    PerformanceAnalysis *performance = PerformanceAnalysis::GetInstance();
+    PerformanceAnalysis* performance = PerformanceAnalysis::GetInstance();
     if (performance != nullptr) {
         performance->StepTimeRecordStart(MV_TEST_RECORDS::RECORD_DATA_GET_VALID_COMMIT);
     }
@@ -207,7 +207,7 @@ int MultiVerDataSync::SyncStart(MultiVerSyncTaskContext *context)
     return errCode;
 }
 
-int MultiVerDataSync::RequestRecvCallback(const MultiVerSyncTaskContext *context, const Message *message)
+int MultiVerDataSync::RequestRecvCallback(const MultiVerSyncTaskContext* context, const Message* message)
 {
     if (message == nullptr || context == nullptr) {
         return -E_INVALID_ARGS;
@@ -217,7 +217,7 @@ int MultiVerDataSync::RequestRecvCallback(const MultiVerSyncTaskContext *context
         return -E_INVALID_ARGS;
     }
 
-    const MultiVerRequestPacket *packet = message->GetObject<MultiVerRequestPacket>();
+    const MultiVerRequestPacket* packet = message->GetObject<MultiVerRequestPacket>();
     if (packet == nullptr) {
         return -E_INVALID_ARGS;
     }
@@ -226,11 +226,11 @@ int MultiVerDataSync::RequestRecvCallback(const MultiVerSyncTaskContext *context
     }
     MultiVerCommitNode commit;
     packet->GetCommit(commit);
-    PerformanceAnalysis *performance = PerformanceAnalysis::GetInstance();
+    PerformanceAnalysis* performance = PerformanceAnalysis::GetInstance();
     if (performance != nullptr) {
         performance->StepTimeRecordStart(MV_TEST_RECORDS::RECORD_GET_COMMIT_DATA);
     }
-    std::vector<MultiVerKvEntry *> dataEntries;
+    std::vector<MultiVerKvEntry*> dataEntries;
     int errCode = GetCommitData(commit, dataEntries);
     if (performance != nullptr) {
         performance->StepTimeRecordEnd(MV_TEST_RECORDS::RECORD_GET_COMMIT_DATA);
@@ -240,16 +240,16 @@ int MultiVerDataSync::RequestRecvCallback(const MultiVerSyncTaskContext *context
     }
 
     errCode = SendAckPacket(context, dataEntries, errCode, message);
-    for (auto &iter : dataEntries) {
+    for (auto& iter : dataEntries) {
         ReleaseKvEntry(iter);
         iter = nullptr;
     }
-    LOGD("MultiVerDataSync::RequestRecvCallback : SendAckPacket, errno = %d, dst = %s{private}",
-         errCode, context->GetDeviceId().c_str());
+    LOGD("MultiVerDataSync::RequestRecvCallback : SendAckPacket, errno = %d, dst = %s{private}", errCode,
+        context->GetDeviceId().c_str());
     return errCode;
 }
 
-int MultiVerDataSync::AckRecvCallback(MultiVerSyncTaskContext *context, const Message *message)
+int MultiVerDataSync::AckRecvCallback(MultiVerSyncTaskContext* context, const Message* message)
 {
     if (message == nullptr) {
         return -E_INVALID_ARGS;
@@ -258,7 +258,7 @@ int MultiVerDataSync::AckRecvCallback(MultiVerSyncTaskContext *context, const Me
         return -E_INVALID_ARGS;
     }
 
-    const MultiVerAckPacket *packet = message->GetObject<MultiVerAckPacket>();
+    const MultiVerAckPacket* packet = message->GetObject<MultiVerAckPacket>();
     if (packet == nullptr) {
         return -E_INVALID_ARGS;
     }
@@ -268,21 +268,21 @@ int MultiVerDataSync::AckRecvCallback(MultiVerSyncTaskContext *context, const Me
         return errCode;
     }
     std::vector<std::vector<uint8_t>> dataEntries;
-    std::vector<MultiVerKvEntry *> entries;
+    std::vector<MultiVerKvEntry*> entries;
     std::vector<ValueSliceHash> valueHashes;
-    MultiVerKvEntry *entry = nullptr;
+    MultiVerKvEntry* entry = nullptr;
 
     packet->GetData(dataEntries);
-    for (const auto &iter : dataEntries) {
-        MultiVerKvEntry *item = CreateKvEntry(iter);
+    for (const auto& iter : dataEntries) {
+        MultiVerKvEntry* item = CreateKvEntry(iter);
         entries.push_back(item);
     }
     context->ReleaseEntries();
     context->SetEntries(entries);
     context->SetEntriesIndex(0);
     context->SetEntriesSize(static_cast<int>(entries.size()));
-    LOGD("MultiVerDataSync::AckRecvCallback src=%s{private}, entries num = %zu",
-        context->GetDeviceId().c_str(), entries.size());
+    LOGD("MultiVerDataSync::AckRecvCallback src=%s{private}, entries num = %zu", context->GetDeviceId().c_str(),
+        entries.size());
 
     if (entries.size() > 0) {
         entry = entries[0];
@@ -294,39 +294,39 @@ int MultiVerDataSync::AckRecvCallback(MultiVerSyncTaskContext *context, const Me
     context->SetValueSliceHashNodes(valueHashes);
     context->SetValueSlicesIndex(0);
     context->SetValueSlicesSize(valueHashes.size());
-    LOGD("MultiVerDataSync::AckRecvCallback src=%s{private}, ValueSlicesSize num = %zu",
-        context->GetDeviceId().c_str(), valueHashes.size());
+    LOGD("MultiVerDataSync::AckRecvCallback src=%s{private}, ValueSlicesSize num = %zu", context->GetDeviceId().c_str(),
+        valueHashes.size());
     return errCode;
 }
 
-int MultiVerDataSync::PutCommitData(const MultiVerCommitNode &commit, const std::vector<MultiVerKvEntry *> &entries,
-    const std::string &deviceName)
+int MultiVerDataSync::PutCommitData(
+    const MultiVerCommitNode& commit, const std::vector<MultiVerKvEntry*>& entries, const std::string& deviceName)
 {
     return storagePtr_->PutCommitData(commit, entries, deviceName);
 }
 
-int MultiVerDataSync::MergeSyncCommit(const MultiVerCommitNode &commit, const std::vector<MultiVerCommitNode> &commits)
+int MultiVerDataSync::MergeSyncCommit(const MultiVerCommitNode& commit, const std::vector<MultiVerCommitNode>& commits)
 {
     return storagePtr_->MergeSyncCommit(commit, commits);
 }
 
-void MultiVerDataSync::ReleaseKvEntry(const MultiVerKvEntry *entry)
+void MultiVerDataSync::ReleaseKvEntry(const MultiVerKvEntry* entry)
 {
     return storagePtr_->ReleaseKvEntry(entry);
 }
 
-void MultiVerDataSync::SendFinishedRequest(const MultiVerSyncTaskContext *context)
+void MultiVerDataSync::SendFinishedRequest(const MultiVerSyncTaskContext* context)
 {
     if (context == nullptr) {
         return;
     }
-    MultiVerRequestPacket *packet = new (std::nothrow) MultiVerRequestPacket();
+    MultiVerRequestPacket* packet = new (std::nothrow) MultiVerRequestPacket();
     if (packet == nullptr) {
         LOGE("MultiVerRequestPacket::SendRequestPacket : new packet error");
         return;
     }
     packet->SetErrCode(-E_LAST_SYNC_FRAME);
-    Message *message = new (std::nothrow) Message(MULTI_VER_DATA_SYNC_MESSAGE);
+    Message* message = new (std::nothrow) Message(MULTI_VER_DATA_SYNC_MESSAGE);
     if (message == nullptr) {
         delete packet;
         packet = nullptr;
@@ -356,12 +356,12 @@ void MultiVerDataSync::SendFinishedRequest(const MultiVerSyncTaskContext *contex
     LOGI("[MultiVerDataSync][SendFinishedRequest] SendFinishedRequest dst=%s{private}", context->GetDeviceId().c_str());
 }
 
-int MultiVerDataSync::RequestPacketCalculateLen(const Message *inMsg, uint32_t &len)
+int MultiVerDataSync::RequestPacketCalculateLen(const Message* inMsg, uint32_t& len)
 {
     if ((inMsg == nullptr) || !IsPacketValid(inMsg, TYPE_REQUEST)) {
         return -E_INVALID_ARGS;
     }
-    const MultiVerRequestPacket *packet = inMsg->GetObject<MultiVerRequestPacket>();
+    const MultiVerRequestPacket* packet = inMsg->GetObject<MultiVerRequestPacket>();
     if (packet == nullptr) {
         return -E_INVALID_ARGS;
     }
@@ -370,12 +370,12 @@ int MultiVerDataSync::RequestPacketCalculateLen(const Message *inMsg, uint32_t &
     return E_OK;
 }
 
-int MultiVerDataSync::RequestPacketSerialization(uint8_t *buffer, uint32_t length, const Message *inMsg)
+int MultiVerDataSync::RequestPacketSerialization(uint8_t* buffer, uint32_t length, const Message* inMsg)
 {
     if ((buffer == nullptr) || !IsPacketValid(inMsg, TYPE_REQUEST)) {
         return -E_INVALID_ARGS;
     }
-    const MultiVerRequestPacket *packet = inMsg->GetObject<MultiVerRequestPacket>();
+    const MultiVerRequestPacket* packet = inMsg->GetObject<MultiVerRequestPacket>();
     if ((packet == nullptr) || (length != packet->CalculateLen())) {
         return -E_INVALID_ARGS;
     }
@@ -400,14 +400,14 @@ int MultiVerDataSync::RequestPacketSerialization(uint8_t *buffer, uint32_t lengt
     return errCode;
 }
 
-int MultiVerDataSync::RequestPacketDeSerialization(const uint8_t *buffer, uint32_t length, Message *inMsg)
+int MultiVerDataSync::RequestPacketDeSerialization(const uint8_t* buffer, uint32_t length, Message* inMsg)
 {
     if ((buffer == nullptr) || !IsPacketValid(inMsg, TYPE_REQUEST)) {
         return -E_INVALID_ARGS;
     }
 
     MultiVerCommitNode commit;
-    Parcel parcel(const_cast<uint8_t *>(buffer), length);
+    Parcel parcel(const_cast<uint8_t*>(buffer), length);
     int32_t pktErrCode;
     uint64_t packLen = parcel.ReadInt(pktErrCode);
     parcel.EightByteAlign();
@@ -420,7 +420,7 @@ int MultiVerDataSync::RequestPacketDeSerialization(const uint8_t *buffer, uint32
     if (packLen != length || parcel.IsError()) {
         return -E_INVALID_ARGS;
     }
-    MultiVerRequestPacket *packet = new (std::nothrow) MultiVerRequestPacket();
+    MultiVerRequestPacket* packet = new (std::nothrow) MultiVerRequestPacket();
     if (packet == nullptr) {
         LOGE("MultiVerDataSync::RequestPacketDeSerialization : new packet error");
         return -E_OUT_OF_MEMORY;
@@ -435,13 +435,13 @@ int MultiVerDataSync::RequestPacketDeSerialization(const uint8_t *buffer, uint32
     return errCode;
 }
 
-int MultiVerDataSync::AckPacketCalculateLen(const Message *inMsg, uint32_t &len)
+int MultiVerDataSync::AckPacketCalculateLen(const Message* inMsg, uint32_t& len)
 {
     if (!IsPacketValid(inMsg, TYPE_RESPONSE)) {
         return -E_INVALID_ARGS;
     }
 
-    const MultiVerAckPacket *packet = inMsg->GetObject<MultiVerAckPacket>();
+    const MultiVerAckPacket* packet = inMsg->GetObject<MultiVerAckPacket>();
     if (packet == nullptr) {
         return -E_INVALID_ARGS;
     }
@@ -449,12 +449,12 @@ int MultiVerDataSync::AckPacketCalculateLen(const Message *inMsg, uint32_t &len)
     return E_OK;
 }
 
-int MultiVerDataSync::AckPacketSerialization(uint8_t *buffer, uint32_t length, const Message *inMsg)
+int MultiVerDataSync::AckPacketSerialization(uint8_t* buffer, uint32_t length, const Message* inMsg)
 {
     if ((buffer == nullptr) || !IsPacketValid(inMsg, TYPE_RESPONSE)) {
         return -E_INVALID_ARGS;
     }
-    const MultiVerAckPacket *packet = inMsg->GetObject<MultiVerAckPacket>();
+    const MultiVerAckPacket* packet = inMsg->GetObject<MultiVerAckPacket>();
     if ((packet == nullptr) || (length != packet->CalculateLen())) {
         return -E_INVALID_ARGS;
     }
@@ -473,7 +473,7 @@ int MultiVerDataSync::AckPacketSerialization(uint8_t *buffer, uint32_t length, c
     parcel.EightByteAlign();
 
     // commits vector Serialization
-    for (const auto &iter : entries) {
+    for (const auto& iter : entries) {
         errCode = parcel.WriteVectorChar(iter);
         if (errCode != E_OK) {
             return -E_SECUREC_ERROR;
@@ -483,13 +483,13 @@ int MultiVerDataSync::AckPacketSerialization(uint8_t *buffer, uint32_t length, c
     return errCode;
 }
 
-int MultiVerDataSync::AckPacketDeSerialization(const uint8_t *buffer, uint32_t length, Message *inMsg)
+int MultiVerDataSync::AckPacketDeSerialization(const uint8_t* buffer, uint32_t length, Message* inMsg)
 {
     if ((buffer == nullptr) || !IsPacketValid(inMsg, TYPE_RESPONSE)) {
         return -E_INVALID_ARGS;
     }
 
-    Parcel parcel(const_cast<uint8_t *>(buffer), length);
+    Parcel parcel(const_cast<uint8_t*>(buffer), length);
     int32_t pktErrCode;
 
     // errCode DeSerialization
@@ -511,7 +511,7 @@ int MultiVerDataSync::AckPacketDeSerialization(const uint8_t *buffer, uint32_t l
             return -E_INVALID_ARGS;
         }
     }
-    MultiVerAckPacket *packet = new (std::nothrow) MultiVerAckPacket();
+    MultiVerAckPacket* packet = new (std::nothrow) MultiVerAckPacket();
     if (packet == nullptr) {
         LOGE("MultiVerDataSync::AckPacketDeSerialization : new packet error");
         return -E_OUT_OF_MEMORY;
@@ -526,7 +526,7 @@ int MultiVerDataSync::AckPacketDeSerialization(const uint8_t *buffer, uint32_t l
     return errCode;
 }
 
-bool MultiVerDataSync::IsPacketValid(const Message *inMsg, uint16_t messageType)
+bool MultiVerDataSync::IsPacketValid(const Message* inMsg, uint16_t messageType)
 {
     if ((inMsg == nullptr) || (inMsg->GetMessageId() != MULTI_VER_DATA_SYNC_MESSAGE)) {
         return false;
@@ -537,7 +537,7 @@ bool MultiVerDataSync::IsPacketValid(const Message *inMsg, uint16_t messageType)
     return true;
 }
 
-int MultiVerDataSync::GetValidCommit(MultiVerSyncTaskContext *context, MultiVerCommitNode &commit)
+int MultiVerDataSync::GetValidCommit(MultiVerSyncTaskContext* context, MultiVerCommitNode& commit)
 {
     int commitsSize = context->GetCommitsSize();
     if (commitsSize > DBConstant::MAX_COMMIT_SIZE) {
@@ -563,22 +563,22 @@ int MultiVerDataSync::GetValidCommit(MultiVerSyncTaskContext *context, MultiVerC
             continue;
         }
         commit = commitItem;
-        LOGD("MultiVerDataSync::GetValidCommit ok, dst=%s{private}, commit index = %d",
-             context->GetDeviceId().c_str(), index);
+        LOGD("MultiVerDataSync::GetValidCommit ok, dst=%s{private}, commit index = %d", context->GetDeviceId().c_str(),
+            index);
         return E_OK;
     }
     LOGD("MultiVerDataSync::GetValidCommit not found, dst=%s{private}", context->GetDeviceId().c_str());
     return -E_NOT_FOUND;
 }
 
-bool MultiVerDataSync::IsCommitExisted(const MultiVerCommitNode &commit)
+bool MultiVerDataSync::IsCommitExisted(const MultiVerCommitNode& commit)
 {
     return storagePtr_->IsCommitExisted(commit);
 }
 
-int MultiVerDataSync::Send(const DeviceID &deviceId, const Message *inMsg)
+int MultiVerDataSync::Send(const DeviceID& deviceId, const Message* inMsg)
 {
-    SendConfig conf = {false, false, SEND_TIME_OUT, {}};
+    SendConfig conf = { false, false, SEND_TIME_OUT, {} };
     int errCode = communicateHandle_->SendMessage(deviceId, inMsg, conf);
     if (errCode != E_OK) {
         LOGE("MultiVerDataSync::Send ERR! ERR = %d", errCode);
@@ -586,15 +586,15 @@ int MultiVerDataSync::Send(const DeviceID &deviceId, const Message *inMsg)
     return errCode;
 }
 
-int MultiVerDataSync::SendRequestPacket(const MultiVerSyncTaskContext *context, MultiVerCommitNode &commit)
+int MultiVerDataSync::SendRequestPacket(const MultiVerSyncTaskContext* context, MultiVerCommitNode& commit)
 {
-    MultiVerRequestPacket *packet = new (std::nothrow) MultiVerRequestPacket();
+    MultiVerRequestPacket* packet = new (std::nothrow) MultiVerRequestPacket();
     if (packet == nullptr) {
         LOGE("MultiVerRequestPacket::SendRequestPacket : new packet error");
         return -E_OUT_OF_MEMORY;
     }
     packet->SetCommit(commit);
-    Message *message = new (std::nothrow) Message(MULTI_VER_DATA_SYNC_MESSAGE);
+    Message* message = new (std::nothrow) Message(MULTI_VER_DATA_SYNC_MESSAGE);
     if (message == nullptr) {
         delete packet;
         packet = nullptr;
@@ -615,7 +615,7 @@ int MultiVerDataSync::SendRequestPacket(const MultiVerSyncTaskContext *context, 
     message->SetSessionId(context->GetRequestSessionId());
     message->SetSequenceId(context->GetSequenceId());
 
-    PerformanceAnalysis *performance = PerformanceAnalysis::GetInstance();
+    PerformanceAnalysis* performance = PerformanceAnalysis::GetInstance();
     if (performance != nullptr) {
         performance->StepTimeRecordStart(MV_TEST_RECORDS::RECORD_DATA_ENTRY_SEND_REQUEST_TO_ACK_RECV);
     }
@@ -628,20 +628,20 @@ int MultiVerDataSync::SendRequestPacket(const MultiVerSyncTaskContext *context, 
     return errCode;
 }
 
-int MultiVerDataSync::SendAckPacket(const MultiVerSyncTaskContext *context,
-    const std::vector<MultiVerKvEntry *> &dataItems, int retCode, const Message *message)
+int MultiVerDataSync::SendAckPacket(const MultiVerSyncTaskContext* context,
+    const std::vector<MultiVerKvEntry*>& dataItems, int retCode, const Message* message)
 {
     if (message == nullptr) {
         LOGE("MultiVerDataSync::SendAckPacket : message is nullptr");
         return -E_INVALID_ARGS;
     }
 
-    MultiVerAckPacket *packet = new (std::nothrow) MultiVerAckPacket();
+    MultiVerAckPacket* packet = new (std::nothrow) MultiVerAckPacket();
     if (packet == nullptr) {
         LOGE("MultiVerDataSync::SendAckPack et : packet is nullptr");
         return -E_OUT_OF_MEMORY;
     }
-    Message *ackMessage = new (std::nothrow) Message(MULTI_VER_DATA_SYNC_MESSAGE);
+    Message* ackMessage = new (std::nothrow) Message(MULTI_VER_DATA_SYNC_MESSAGE);
     if (ackMessage == nullptr) {
         delete packet;
         packet = nullptr;
@@ -650,7 +650,7 @@ int MultiVerDataSync::SendAckPacket(const MultiVerSyncTaskContext *context,
     }
 
     std::vector<std::vector<uint8_t>> entries;
-    for (const auto &iter : dataItems) {
+    for (const auto& iter : dataItems) {
         std::vector<uint8_t> item;
         iter->GetSerialData(item);
         entries.push_back(item);
@@ -680,14 +680,14 @@ int MultiVerDataSync::SendAckPacket(const MultiVerSyncTaskContext *context,
     return errCode;
 }
 
-int MultiVerDataSync::GetCommitData(const MultiVerCommitNode &commit, std::vector<MultiVerKvEntry *> &entries)
+int MultiVerDataSync::GetCommitData(const MultiVerCommitNode& commit, std::vector<MultiVerKvEntry*>& entries)
 {
     return storagePtr_->GetCommitData(commit, entries);
 }
 
-MultiVerKvEntry *MultiVerDataSync::CreateKvEntry(const std::vector<uint8_t> &entry)
+MultiVerKvEntry* MultiVerDataSync::CreateKvEntry(const std::vector<uint8_t>& entry)
 {
     return storagePtr_->CreateKvEntry(entry);
 }
-}
+} // namespace DistributedDB
 #endif

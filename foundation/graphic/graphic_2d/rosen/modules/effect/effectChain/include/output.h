@@ -51,4 +51,3 @@ private:
 } // namespace Rosen
 } // namespace OHOS
 #endif // OUTPUT_H
-

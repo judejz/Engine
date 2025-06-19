@@ -26,8 +26,8 @@
 namespace DistributedDB {
 class SQLiteSingleVerForwardCursor : public IKvDBRawCursor {
 public:
-    SQLiteSingleVerForwardCursor(SQLiteSingleVerNaturalStore *kvDB, const Key &keyPrefix);
-    SQLiteSingleVerForwardCursor(SQLiteSingleVerNaturalStore *kvDB, const QueryObject &queryObj);
+    SQLiteSingleVerForwardCursor(SQLiteSingleVerNaturalStore* kvDB, const Key& keyPrefix);
+    SQLiteSingleVerForwardCursor(SQLiteSingleVerNaturalStore* kvDB, const QueryObject& queryObj);
     ~SQLiteSingleVerForwardCursor() override;
 
     // Delete the copy and assign constructors
@@ -46,13 +46,13 @@ public:
     int GetCount() const override;
 
     // Get next entry, return errCode if it fails.
-    int GetNext(Entry &entry, bool isCopy) const override;
+    int GetNext(Entry& entry, bool isCopy) const override;
 
 private:
-    SQLiteSingleVerNaturalStore *kvDB_;
+    SQLiteSingleVerNaturalStore* kvDB_;
     Key keyPrefix_;
     QueryObject queryObj_;
-    mutable SQLiteSingleVerStorageExecutor *handle_;
+    mutable SQLiteSingleVerStorageExecutor* handle_;
     int count_;
     mutable bool isOpen_;
     bool isQueryMode_;

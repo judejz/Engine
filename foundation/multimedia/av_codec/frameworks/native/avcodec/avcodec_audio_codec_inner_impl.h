@@ -26,11 +26,11 @@ public:
     AVCodecAudioCodecInnerImpl();
     ~AVCodecAudioCodecInnerImpl();
 
-    int32_t Init(AVCodecType type, bool isMimeType, const std::string &name);
+    int32_t Init(AVCodecType type, bool isMimeType, const std::string& name);
 
-    int32_t Configure(const std::shared_ptr<Media::Meta> &meta) override;
+    int32_t Configure(const std::shared_ptr<Media::Meta>& meta) override;
 
-    int32_t SetOutputBufferQueue(const sptr<Media::AVBufferQueueProducer> &bufferQueueProducer) override;
+    int32_t SetOutputBufferQueue(const sptr<Media::AVBufferQueueProducer>& bufferQueueProducer) override;
 
     int32_t Prepare() override;
 
@@ -48,9 +48,9 @@ public:
 
     int32_t NotifyEos() override;
 
-    int32_t SetParameter(const std::shared_ptr<Media::Meta> &parameter) override;
+    int32_t SetParameter(const std::shared_ptr<Media::Meta>& parameter) override;
 
-    int32_t GetOutputFormat(std::shared_ptr<Media::Meta> &parameter) override;
+    int32_t GetOutputFormat(std::shared_ptr<Media::Meta>& parameter) override;
 
     void ProcessInputBuffer() override;
 

@@ -38,7 +38,7 @@ constexpr float FHALF = 0.5f;
 constexpr float NO_SCALE = 1.0f;
 } // namespace
 
-static void ScaleDivRange(int32_t *divs, int32_t count, float scale, int32_t maxValue)
+static void ScaleDivRange(int32_t* divs, int32_t count, float scale, int32_t maxValue)
 {
     for (int i = 0; i < count; i++) {
         divs[i] = static_cast<int32_t>(divs[i] * scale + FHALF);
@@ -60,21 +60,21 @@ static void ScaleDivRange(int32_t *divs, int32_t count, float scale, int32_t max
     }
 }
 
-bool NinePatchListener::ReadChunk(const std::string &tag, void *data, size_t length)
+bool NinePatchListener::ReadChunk(const std::string& tag, void* data, size_t length)
 {
     if (tag == CHUNK_NAME && length >= sizeof(PngNinePatchRes)) {
         if (data == nullptr) {
             IMAGE_LOGE("data is null");
             return false;
         }
-        PngNinePatchRes *patch = static_cast<PngNinePatchRes *>(data);
+        PngNinePatchRes* patch = static_cast<PngNinePatchRes*>(data);
         size_t patchSize = patch->SerializedSize();
         if (length != patchSize) {
             IMAGE_LOGE("length(%{public}zu) not equals patchSize(%{public}zu)", length, patchSize);
             return false;
         }
         // copy the data because it is owned by the png reader
-        PngNinePatchRes *patchNew = static_cast<PngNinePatchRes *>(malloc(patchSize));
+        PngNinePatchRes* patchNew = static_cast<PngNinePatchRes*>(malloc(patchSize));
         if (patchNew == nullptr) {
             IMAGE_LOGE("malloc failed");
             return false;

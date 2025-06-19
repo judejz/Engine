@@ -157,8 +157,7 @@ void GestureModelImpl::SetOnGestureEvent(const GestureEventNoParameter& gestureE
     });
 }
 
-void GestureModelImpl::SetOnActionFunc(const GestureEventFunc& gestureEventFunc,
-    const Ace::GestureEventAction& action)
+void GestureModelImpl::SetOnActionFunc(const GestureEventFunc& gestureEventFunc, const Ace::GestureEventAction& action)
 {
     RefPtr<GestureProcessor> gestureProcessor;
     gestureProcessor = ViewStackProcessor::GetInstance()->GetGestureComponent();

@@ -25,7 +25,7 @@
 #include <vector>
 
 #ifndef API_EXPORT
-#define API_EXPORT __attribute__((visibility ("default")))
+#define API_EXPORT __attribute__((visibility("default")))
 #endif
 #ifndef KVSTORE_API
 #define KVSTORE_API API_EXPORT
@@ -37,14 +37,14 @@ class KvStoreMetaRow {
 public:
     KVSTORE_API static const std::string KEY_PREFIX;
 
-    KVSTORE_API static std::vector<uint8_t> GetKeyFor(const std::string &key);
+    KVSTORE_API static std::vector<uint8_t> GetKeyFor(const std::string& key);
 };
 
 class SecretMetaRow {
 public:
     KVSTORE_API static const std::string KEY_PREFIX;
 
-    KVSTORE_API static std::vector<uint8_t> GetKeyFor(const std::string &key);
+    KVSTORE_API static std::vector<uint8_t> GetKeyFor(const std::string& key);
 };
 
 class Constant {
@@ -54,15 +54,15 @@ public:
 
     // delete left bland in s by reference.
     template<typename T>
-    static void LeftTrim(T &s);
+    static void LeftTrim(T& s);
 
     // delete right bland in s by reference.
     template<typename T>
-    static void RightTrim(T &s);
+    static void RightTrim(T& s);
 
     // delete both left and right bland in s by reference.
     template<typename T>
-    static void Trim(T &s);
+    static void Trim(T& s);
 
     // delete left bland in s by reference, not change raw string.
     template<typename T>
@@ -142,21 +142,21 @@ public:
 
 // trim from start (in place)
 template<typename T>
-void Constant::LeftTrim(T &s)
+void Constant::LeftTrim(T& s)
 {
     s.erase(s.begin(), std::find_if(s.begin(), s.end(), [](int ch) { return !std::isspace(ch); }));
 }
 
 // trim from end (in place)
 template<typename T>
-void Constant::RightTrim(T &s)
+void Constant::RightTrim(T& s)
 {
     s.erase(std::find_if(s.rbegin(), s.rend(), [](int ch) { return !std::isspace(ch); }).base(), s.end());
 }
 
 // trim from both ends (in place)
 template<typename T>
-void Constant::Trim(T &s)
+void Constant::Trim(T& s)
 {
     LeftTrim(s);
     RightTrim(s);
@@ -185,6 +185,6 @@ T Constant::TrimCopy(T s)
     Trim(s);
     return s;
 }
-}  // namespace DistributedKv
-}  // namespace OHOS
+} // namespace DistributedKv
+} // namespace OHOS
 #endif // KV_DATASERVICE_CONSTANT_H

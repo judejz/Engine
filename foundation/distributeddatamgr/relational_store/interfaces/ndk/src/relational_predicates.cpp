@@ -26,7 +26,7 @@
 using namespace OHOS::NativeRdb;
 namespace OHOS {
 namespace RdbNdk {
-OH_Predicates *RelationalPredicate::EqualTo(OH_Predicates *predicates, const char *field, OH_VObject *valueObject)
+OH_Predicates* RelationalPredicate::EqualTo(OH_Predicates* predicates, const char* field, OH_VObject* valueObject)
 {
     auto self = GetSelf(predicates);
     auto selfObjects = RelationalPredicatesObjects::GetSelf(valueObject);
@@ -40,8 +40,7 @@ OH_Predicates *RelationalPredicate::EqualTo(OH_Predicates *predicates, const cha
     return self;
 }
 
-OH_Predicates *RelationalPredicate::NotEqualTo(OH_Predicates *predicates, const char *field,
-    OH_VObject *valueObject)
+OH_Predicates* RelationalPredicate::NotEqualTo(OH_Predicates* predicates, const char* field, OH_VObject* valueObject)
 {
     auto self = GetSelf(predicates);
     auto selfObjects = RelationalPredicatesObjects::GetSelf(valueObject);
@@ -55,7 +54,7 @@ OH_Predicates *RelationalPredicate::NotEqualTo(OH_Predicates *predicates, const 
     return self;
 }
 
-OH_Predicates *RelationalPredicate::BeginWrap(OH_Predicates *predicates)
+OH_Predicates* RelationalPredicate::BeginWrap(OH_Predicates* predicates)
 {
     auto self = GetSelf(predicates);
     if (self == nullptr) {
@@ -65,7 +64,7 @@ OH_Predicates *RelationalPredicate::BeginWrap(OH_Predicates *predicates)
     return self;
 }
 
-OH_Predicates *RelationalPredicate::EndWrap(OH_Predicates *predicates)
+OH_Predicates* RelationalPredicate::EndWrap(OH_Predicates* predicates)
 {
     auto self = GetSelf(predicates);
     if (self == nullptr) {
@@ -75,7 +74,7 @@ OH_Predicates *RelationalPredicate::EndWrap(OH_Predicates *predicates)
     return self;
 }
 
-OH_Predicates *RelationalPredicate::Or(OH_Predicates *predicates)
+OH_Predicates* RelationalPredicate::Or(OH_Predicates* predicates)
 {
     auto self = GetSelf(predicates);
     if (self == nullptr) {
@@ -85,7 +84,7 @@ OH_Predicates *RelationalPredicate::Or(OH_Predicates *predicates)
     return self;
 }
 
-OH_Predicates *RelationalPredicate::And(OH_Predicates *predicates)
+OH_Predicates* RelationalPredicate::And(OH_Predicates* predicates)
 {
     auto self = GetSelf(predicates);
     if (self == nullptr) {
@@ -95,7 +94,7 @@ OH_Predicates *RelationalPredicate::And(OH_Predicates *predicates)
     return self;
 }
 
-OH_Predicates *RelationalPredicate::IsNull(OH_Predicates *predicates, const char *field)
+OH_Predicates* RelationalPredicate::IsNull(OH_Predicates* predicates, const char* field)
 {
     auto self = GetSelf(predicates);
     if (self == nullptr || field == nullptr) {
@@ -105,7 +104,7 @@ OH_Predicates *RelationalPredicate::IsNull(OH_Predicates *predicates, const char
     return self;
 }
 
-OH_Predicates *RelationalPredicate::IsNotNull(OH_Predicates *predicates, const char *field)
+OH_Predicates* RelationalPredicate::IsNotNull(OH_Predicates* predicates, const char* field)
 {
     auto self = GetSelf(predicates);
     if (self == nullptr || field == nullptr) {
@@ -115,7 +114,7 @@ OH_Predicates *RelationalPredicate::IsNotNull(OH_Predicates *predicates, const c
     return self;
 }
 
-OH_Predicates *RelationalPredicate::Like(OH_Predicates *predicates, const char *field, OH_VObject *valueObject)
+OH_Predicates* RelationalPredicate::Like(OH_Predicates* predicates, const char* field, OH_VObject* valueObject)
 {
     auto self = GetSelf(predicates);
     auto selfObjects = RelationalPredicatesObjects::GetSelf(valueObject);
@@ -131,7 +130,7 @@ OH_Predicates *RelationalPredicate::Like(OH_Predicates *predicates, const char *
     return self;
 }
 
-OH_Predicates *RelationalPredicate::Between(OH_Predicates *predicates, const char *field, OH_VObject *valueObject)
+OH_Predicates* RelationalPredicate::Between(OH_Predicates* predicates, const char* field, OH_VObject* valueObject)
 {
     auto self = GetSelf(predicates);
     auto selfObjects = RelationalPredicatesObjects::GetSelf(valueObject);
@@ -149,8 +148,7 @@ OH_Predicates *RelationalPredicate::Between(OH_Predicates *predicates, const cha
     return self;
 }
 
-OH_Predicates *RelationalPredicate::NotBetween(OH_Predicates *predicates, const char *field,
-    OH_VObject *valueObject)
+OH_Predicates* RelationalPredicate::NotBetween(OH_Predicates* predicates, const char* field, OH_VObject* valueObject)
 {
     auto self = GetSelf(predicates);
     auto selfObjects = RelationalPredicatesObjects::GetSelf(valueObject);
@@ -167,8 +165,7 @@ OH_Predicates *RelationalPredicate::NotBetween(OH_Predicates *predicates, const 
     return self;
 }
 
-OH_Predicates *RelationalPredicate::GreaterThan(OH_Predicates *predicates, const char *field,
-    OH_VObject *valueObject)
+OH_Predicates* RelationalPredicate::GreaterThan(OH_Predicates* predicates, const char* field, OH_VObject* valueObject)
 {
     auto self = GetSelf(predicates);
     auto selfObjects = RelationalPredicatesObjects::GetSelf(valueObject);
@@ -182,8 +179,7 @@ OH_Predicates *RelationalPredicate::GreaterThan(OH_Predicates *predicates, const
     return self;
 }
 
-OH_Predicates *RelationalPredicate::LessThan(OH_Predicates *predicates, const char *field,
-    OH_VObject *valueObject)
+OH_Predicates* RelationalPredicate::LessThan(OH_Predicates* predicates, const char* field, OH_VObject* valueObject)
 {
     auto self = GetSelf(predicates);
     auto selfObjects = RelationalPredicatesObjects::GetSelf(valueObject);
@@ -197,8 +193,8 @@ OH_Predicates *RelationalPredicate::LessThan(OH_Predicates *predicates, const ch
     return self;
 }
 
-OH_Predicates *RelationalPredicate::GreaterThanOrEqualTo(OH_Predicates *predicates, const char *field,
-    OH_VObject *valueObject)
+OH_Predicates* RelationalPredicate::GreaterThanOrEqualTo(
+    OH_Predicates* predicates, const char* field, OH_VObject* valueObject)
 {
     auto self = GetSelf(predicates);
     auto selfObjects = RelationalPredicatesObjects::GetSelf(valueObject);
@@ -211,8 +207,8 @@ OH_Predicates *RelationalPredicate::GreaterThanOrEqualTo(OH_Predicates *predicat
     }
     return self;
 }
-OH_Predicates *RelationalPredicate::LessThanOrEqualTo(OH_Predicates *predicates, const char *field,
-    OH_VObject *valueObject)
+OH_Predicates* RelationalPredicate::LessThanOrEqualTo(
+    OH_Predicates* predicates, const char* field, OH_VObject* valueObject)
 {
     auto self = GetSelf(predicates);
     auto selfObjects = RelationalPredicatesObjects::GetSelf(valueObject);
@@ -226,7 +222,7 @@ OH_Predicates *RelationalPredicate::LessThanOrEqualTo(OH_Predicates *predicates,
     return self;
 }
 
-OH_Predicates *RelationalPredicate::OrderBy(OH_Predicates *predicates, const char *field, OH_OrderType type)
+OH_Predicates* RelationalPredicate::OrderBy(OH_Predicates* predicates, const char* field, OH_OrderType type)
 {
     auto self = GetSelf(predicates);
     if (self == nullptr || field == nullptr) {
@@ -240,7 +236,7 @@ OH_Predicates *RelationalPredicate::OrderBy(OH_Predicates *predicates, const cha
     return self;
 }
 
-OH_Predicates *RelationalPredicate::Distinct(OH_Predicates *predicates)
+OH_Predicates* RelationalPredicate::Distinct(OH_Predicates* predicates)
 {
     auto self = GetSelf(predicates);
     if (self == nullptr) {
@@ -250,7 +246,7 @@ OH_Predicates *RelationalPredicate::Distinct(OH_Predicates *predicates)
     return self;
 }
 
-OH_Predicates *RelationalPredicate::Limit(OH_Predicates *predicates, unsigned int value)
+OH_Predicates* RelationalPredicate::Limit(OH_Predicates* predicates, unsigned int value)
 {
     auto self = GetSelf(predicates);
     if (self == nullptr) {
@@ -260,7 +256,7 @@ OH_Predicates *RelationalPredicate::Limit(OH_Predicates *predicates, unsigned in
     return self;
 }
 
-OH_Predicates *RelationalPredicate::Offset(OH_Predicates *predicates, unsigned int rowOffset)
+OH_Predicates* RelationalPredicate::Offset(OH_Predicates* predicates, unsigned int rowOffset)
 {
     auto self = GetSelf(predicates);
     if (self == nullptr) {
@@ -270,7 +266,7 @@ OH_Predicates *RelationalPredicate::Offset(OH_Predicates *predicates, unsigned i
     return self;
 }
 
-OH_Predicates *RelationalPredicate::GroupBy(OH_Predicates *predicates, char const *const *fields, int length)
+OH_Predicates* RelationalPredicate::GroupBy(OH_Predicates* predicates, char const* const* fields, int length)
 {
     auto self = GetSelf(predicates);
     if (self == nullptr || fields == nullptr || length <= 0) {
@@ -285,7 +281,7 @@ OH_Predicates *RelationalPredicate::GroupBy(OH_Predicates *predicates, char cons
     return self;
 }
 
-OH_Predicates *RelationalPredicate::In(OH_Predicates *predicates, const char *field, OH_VObject *valueObject)
+OH_Predicates* RelationalPredicate::In(OH_Predicates* predicates, const char* field, OH_VObject* valueObject)
 {
     auto self = GetSelf(predicates);
     auto selfObjects = RelationalPredicatesObjects::GetSelf(valueObject);
@@ -301,7 +297,7 @@ OH_Predicates *RelationalPredicate::In(OH_Predicates *predicates, const char *fi
     return self;
 }
 
-OH_Predicates *RelationalPredicate::NotIn(OH_Predicates *predicates, const char *field, OH_VObject *valueObject)
+OH_Predicates* RelationalPredicate::NotIn(OH_Predicates* predicates, const char* field, OH_VObject* valueObject)
 {
     auto self = GetSelf(predicates);
     auto selfObjects = RelationalPredicatesObjects::GetSelf(valueObject);
@@ -317,7 +313,7 @@ OH_Predicates *RelationalPredicate::NotIn(OH_Predicates *predicates, const char 
     return self;
 }
 
-OH_Predicates *RelationalPredicate::Clear(OH_Predicates *predicates)
+OH_Predicates* RelationalPredicate::Clear(OH_Predicates* predicates)
 {
     auto self = GetSelf(predicates);
     if (self == nullptr) {
@@ -327,7 +323,7 @@ OH_Predicates *RelationalPredicate::Clear(OH_Predicates *predicates)
     return self;
 }
 
-int RelationalPredicate::Destroy(OH_Predicates *predicates)
+int RelationalPredicate::Destroy(OH_Predicates* predicates)
 {
     auto self = GetSelf(predicates);
     if (self == nullptr) {
@@ -337,7 +333,7 @@ int RelationalPredicate::Destroy(OH_Predicates *predicates)
     return OH_Rdb_ErrCode::RDB_OK;
 }
 
-RelationalPredicate::RelationalPredicate(const char *table) : predicates_(table)
+RelationalPredicate::RelationalPredicate(const char* table) : predicates_(table)
 {
     id = RDB_PREDICATES_CID;
     equalTo = EqualTo;
@@ -366,18 +362,18 @@ RelationalPredicate::RelationalPredicate(const char *table) : predicates_(table)
     destroy = Destroy;
 }
 
-OHOS::NativeRdb::RdbPredicates &RelationalPredicate::Get()
+OHOS::NativeRdb::RdbPredicates& RelationalPredicate::Get()
 {
     return predicates_;
 }
 
-RelationalPredicate* RelationalPredicate::GetSelf(OH_Predicates *predicates)
+RelationalPredicate* RelationalPredicate::GetSelf(OH_Predicates* predicates)
 {
     if (predicates == nullptr || predicates->id != OHOS::RdbNdk::RDB_PREDICATES_CID) {
         LOG_ERROR("cursor invalid. is null %{public}d", (predicates == nullptr));
         return nullptr;
     }
-    return static_cast<OHOS::RdbNdk::RelationalPredicate *>(predicates);
+    return static_cast<OHOS::RdbNdk::RelationalPredicate*>(predicates);
 }
 } // namespace RdbNdk
 } // namespace OHOS

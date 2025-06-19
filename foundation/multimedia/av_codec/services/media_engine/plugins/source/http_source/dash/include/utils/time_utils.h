@@ -43,8 +43,8 @@ constexpr int64_t MS_2_NS = MS_2_US * US_2_NS;
 constexpr int64_t S_2_NS = S_2_MS * MS_2_NS;
 
 constexpr int64_t MEDIA_PTS_UNSET = INT64_MIN + 1;
-} // namespace HttpPluginLite
-} // namespace Plugin
+} // namespace HttpPlugin
+} // namespace Plugins
 } // namespace Media
 } // namespace OHOS
 

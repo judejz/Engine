@@ -20,8 +20,8 @@
 
 namespace OHOS {
 namespace MediaAVCodec {
-const std::vector<int32_t> AUDIO_SAMPLE_RATE = {8000, 11025, 12000, 16000, 22050, 24000,
-                                                32000, 44100, 48000, 64000, 88200, 96000};
+const std::vector<int32_t> AUDIO_SAMPLE_RATE = { 8000, 11025, 12000, 16000, 22050, 24000, 32000, 44100, 48000, 64000,
+    88200, 96000 };
 constexpr int MAX_AUDIO_CHANNEL_COUNT = 8;
 constexpr int MAX_SUPPORT_AUDIO_INSTANCE = 16;
 
@@ -34,19 +34,19 @@ constexpr int MAX_CHANNEL_COUNT_APE = 2;
 
 constexpr int MIN_BIT_RATE_AAC = 8000;
 constexpr int MAX_BIT_RATE_AAC = 960000;
-const std::vector<int32_t> AUDIO_VORBIS_SAMPLE_RATE = {8000, 11025, 12000, 16000, 22050, 24000,
-                                                       32000, 44100, 48000, 64000, 88200, 96000};
-const std::vector<int32_t> AUDIO_AMRNB_SAMPLE_RATE = {8000};
+const std::vector<int32_t> AUDIO_VORBIS_SAMPLE_RATE = { 8000, 11025, 12000, 16000, 22050, 24000, 32000, 44100, 48000,
+    64000, 88200, 96000 };
+const std::vector<int32_t> AUDIO_AMRNB_SAMPLE_RATE = { 8000 };
 
-const std::vector<int32_t> AUDIO_AMRWB_SAMPLE_RATE = {16000};
+const std::vector<int32_t> AUDIO_AMRWB_SAMPLE_RATE = { 16000 };
 
-const std::vector<int32_t> AUDIO_G711MU_SAMPLE_RATE = {8000};
+const std::vector<int32_t> AUDIO_G711MU_SAMPLE_RATE = { 8000 };
 
-const std::vector<int32_t> AUDIO_FLAC_SAMPLE_RATE = {8000, 11025, 12000, 16000, 22050, 24000, 32000,
-                                                     44100, 48000, 64000, 88200, 96000, 192000};
+const std::vector<int32_t> AUDIO_FLAC_SAMPLE_RATE = { 8000, 11025, 12000, 16000, 22050, 24000, 32000, 44100, 48000,
+    64000, 88200, 96000, 192000 };
 
-const std::vector<int32_t> AUDIO_MP3_EN_SAMPLE_RATE = {8000, 11025, 12000, 16000, 22050, 24000, 32000, 44100, 48000};
-const std::vector<int32_t> AUDIO_LBVC_SAMPLE_RATE = {16000};
+const std::vector<int32_t> AUDIO_MP3_EN_SAMPLE_RATE = { 8000, 11025, 12000, 16000, 22050, 24000, 32000, 44100, 48000 };
+const std::vector<int32_t> AUDIO_LBVC_SAMPLE_RATE = { 16000 };
 
 constexpr int MAX_BIT_RATE_FLAC = 2100000;
 constexpr int MAX_BIT_RATE_APE = 2100000;
@@ -61,7 +61,7 @@ constexpr int MAX_BIT_RATE_AAC_ENCODER = 448000;
 
 #ifdef AV_CODEC_AUDIO_VIVID_CAPACITY
 constexpr int MAX_BIT_RATE_LBVC = 6000;
-const std::vector<int32_t> AUDIO_VIVID_SAMPLE_RATE = {32000, 44100, 48000, 96000, 192000};
+const std::vector<int32_t> AUDIO_VIVID_SAMPLE_RATE = { 32000, 44100, 48000, 96000, 192000 };
 constexpr int MIN_BIT_RATE_VIVID_DECODER = 16000;
 constexpr int MAX_BIT_RATE_VIVID_DECODER = 3075000;
 constexpr int MAX_CHANNEL_COUNT_VIVID = 16;
@@ -252,7 +252,7 @@ CapabilityData AudioCodeclistInfo::GetLbvcDecoderCapability()
         audioLbvcCapability.isVendor = false;
         audioLbvcCapability.bitrate = Range(0, 0);
         audioLbvcCapability.channels = Range(0, 0);
-        audioLbvcCapability.sampleRate = {0};
+        audioLbvcCapability.sampleRate = { 0 };
         return audioLbvcCapability;
     }
     audioLbvcCapability.codecName = AVCodecCodecName::AUDIO_DECODER_LBVC_NAME;
@@ -280,7 +280,7 @@ CapabilityData AudioCodeclistInfo::GetLbvcEncoderCapability()
         audioLbvcCapability.isVendor = false;
         audioLbvcCapability.bitrate = Range(0, 0);
         audioLbvcCapability.channels = Range(0, 0);
-        audioLbvcCapability.sampleRate = {0};
+        audioLbvcCapability.sampleRate = { 0 };
         return audioLbvcCapability;
     }
     audioLbvcCapability.codecName = AVCodecCodecName::AUDIO_ENCODER_LBVC_NAME;
@@ -368,14 +368,27 @@ CapabilityData AudioCodeclistInfo::GetG711muEncoderCapability()
 
 AudioCodeclistInfo::AudioCodeclistInfo()
 {
-    audioCapabilities_ = {GetMP3DecoderCapability(),   GetAacDecoderCapability(),    GetFlacDecoderCapability(),
-                          GetOpusDecoderCapability(),  GetVorbisDecoderCapability(), GetAmrnbDecoderCapability(),
-                          GetAmrwbDecoderCapability(), GetG711muDecoderCapability(), GetAacEncoderCapability(),
-                          GetFlacEncoderCapability(),  GetOpusEncoderCapability(),   GetG711muEncoderCapability(),
-                          GetAPEDecoderCapability(),   GetMP3EncoderCapability(),
+    audioCapabilities_ = {
+        GetMP3DecoderCapability(),
+        GetAacDecoderCapability(),
+        GetFlacDecoderCapability(),
+        GetOpusDecoderCapability(),
+        GetVorbisDecoderCapability(),
+        GetAmrnbDecoderCapability(),
+        GetAmrwbDecoderCapability(),
+        GetG711muDecoderCapability(),
+        GetAacEncoderCapability(),
+        GetFlacEncoderCapability(),
+        GetOpusEncoderCapability(),
+        GetG711muEncoderCapability(),
+        GetAPEDecoderCapability(),
+        GetMP3EncoderCapability(),
 #ifdef AV_CODEC_AUDIO_VIVID_CAPACITY
-                          GetVividDecoderCapability(), GetAmrnbEncoderCapability(), GetAmrwbEncoderCapability(),
-                          GetLbvcDecoderCapability(),  GetLbvcEncoderCapability(),
+        GetVividDecoderCapability(),
+        GetAmrnbEncoderCapability(),
+        GetAmrwbEncoderCapability(),
+        GetLbvcDecoderCapability(),
+        GetLbvcEncoderCapability(),
 #endif
     };
 }
@@ -385,7 +398,7 @@ AudioCodeclistInfo::~AudioCodeclistInfo()
     audioCapabilities_.clear();
 }
 
-AudioCodeclistInfo &AudioCodeclistInfo::GetInstance()
+AudioCodeclistInfo& AudioCodeclistInfo::GetInstance()
 {
     static AudioCodeclistInfo audioCodecList;
     return audioCodecList;

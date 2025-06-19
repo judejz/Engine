@@ -21,7 +21,7 @@
 #include "native_avcodec_base.h"
 
 namespace {
-constexpr OHOS::HiviewDFX::HiLogLabel LABEL = {LOG_CORE, LOG_DOMAIN_TEST, "SampleUtils"};
+constexpr OHOS::HiviewDFX::HiLogLabel LABEL = { LOG_CORE, LOG_DOMAIN_TEST, "SampleUtils" };
 }
 
 namespace OHOS {
@@ -52,10 +52,10 @@ int32_t ToGraphicPixelFormat(int32_t avPixelFormat, int32_t profile)
             return GRAPHIC_PIXEL_FMT_YCBCR_420_P;
         case AV_PIXEL_FORMAT_NV21:
             return GRAPHIC_PIXEL_FMT_YCRCB_420_SP;
-        default:    // NV12 and others
+        default: // NV12 and others
             return GRAPHIC_PIXEL_FMT_YCBCR_420_SP;
     }
 }
-} // Sample
-} // MediaAVCodec
-} // OHOS
+} // namespace Sample
+} // namespace MediaAVCodec
+} // namespace OHOS

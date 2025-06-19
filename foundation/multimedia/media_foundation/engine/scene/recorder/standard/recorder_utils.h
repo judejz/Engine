@@ -27,14 +27,14 @@ namespace OHOS {
 namespace Media {
 namespace Record {
 /**
-* @brief Max number of sources supported for multi-source concurrent recording.
-*/
+ * @brief Max number of sources supported for multi-source concurrent recording.
+ */
 constexpr uint8_t VIDEO_SOURCE_MAX_COUNT = 1;
 constexpr uint8_t AUDIO_SOURCE_MAX_COUNT = 1;
 
 /**
-* @brief Invalid source id, represent that the source set fail result
-*/
+ * @brief Invalid source id, represent that the source set fail result
+ */
 constexpr int32_t INVALID_SOURCE_ID = -1;
 
 struct SourceIdGenerator {
@@ -59,21 +59,19 @@ struct SourceIdGenerator {
 
     static int32_t IsAudio(int32_t sourceId)
     {
-        return ((sourceId > 0) &&
-                ((static_cast<uint32_t>(sourceId) & SOURCE_MASK) == AUDIO_MASK));
+        return ((sourceId > 0) && ((static_cast<uint32_t>(sourceId) & SOURCE_MASK) == AUDIO_MASK));
     }
 
     static int32_t IsVideo(int32_t sourceId)
     {
-        return ((sourceId > 0) &&
-                ((static_cast<uint32_t>(sourceId) & SOURCE_MASK) == VIDEO_MASK));
+        return ((sourceId > 0) && ((static_cast<uint32_t>(sourceId) & SOURCE_MASK) == VIDEO_MASK));
     }
 };
 
 const std::map<OutputFormatType, std::string> g_outputFormatToMimeMap = {
-    {OutputFormatType::FORMAT_DEFAULT, MEDIA_MIME_CONTAINER_MP4},
-    {OutputFormatType::FORMAT_MPEG_4, MEDIA_MIME_CONTAINER_MP4},
-    {OutputFormatType::FORMAT_M4A, MEDIA_MIME_CONTAINER_MP4},
+    { OutputFormatType::FORMAT_DEFAULT, MEDIA_MIME_CONTAINER_MP4 },
+    { OutputFormatType::FORMAT_MPEG_4, MEDIA_MIME_CONTAINER_MP4 },
+    { OutputFormatType::FORMAT_M4A, MEDIA_MIME_CONTAINER_MP4 },
 };
 
 int TransErrorCode(ErrorCode errorCode);
@@ -83,8 +81,8 @@ bool TransAudioEncoderFmt(OHOS::Media::AudioCodecFormat aFormat, Plugin::Meta& e
 bool TransVideoEncoderFmt(OHOS::Media::VideoCodecFormat vFormat, Plugin::Meta& encoderMeta);
 bool GenerateFilePath(const std::string& dirPath, OutputFormatType outputFormatType, std::string& filePath);
 bool CastRecorderParam(int32_t sourceId, const RecorderParam& param, HstRecParam& out);
-}  // namespace Record
-}  // namespace Media
-}  // namespace OHOS
+} // namespace Record
+} // namespace Media
+} // namespace OHOS
 
-#endif  // HISTREAMER_SCENE_RECORDER_STD_REC_UTILS_H
+#endif // HISTREAMER_SCENE_RECORDER_STD_REC_UTILS_H

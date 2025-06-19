@@ -24,9 +24,9 @@ namespace OHOS {
 namespace MediaAVCodec {
 class CodecFactory {
 public:
-    static CodecFactory &Instance();
-    std::vector<std::string> GetCodecNameArrayByMime(const std::string &mime, const bool isEncoder);
-    std::shared_ptr<CodecBase> CreateCodecByName(const std::string &name, API_VERSION apiVersion);
+    static CodecFactory& Instance();
+    std::vector<std::string> GetCodecNameArrayByMime(const std::string& mime, const bool isEncoder);
+    std::shared_ptr<CodecBase> CreateCodecByName(const std::string& name, API_VERSION apiVersion);
 
 private:
     CodecFactory() = default;

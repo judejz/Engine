@@ -42,13 +42,10 @@ public:
     ~RSInterfacesTestUtils();
     bool CreateSurface();
     void RootNodeInit(std::shared_ptr<RSUIDirector> rsUiDirector, int width, int height);
-    sptr<Window> CreateWindowByDisplayParam(DisplayId displayId, std::string name,
-        Rect rect);
+    sptr<Window> CreateWindowByDisplayParam(DisplayId displayId, std::string name, Rect rect);
     class BufferListener : public IBufferConsumerListener {
     public:
-        explicit BufferListener(RSInterfacesTestUtils &rsInterfacesTestUtils): utils_(rsInterfacesTestUtils)
-        {
-        }
+        explicit BufferListener(RSInterfacesTestUtils& rsInterfacesTestUtils) : utils_(rsInterfacesTestUtils) {}
         ~BufferListener() noexcept override = default;
         void OnBufferAvailable() override
         {
@@ -56,10 +53,10 @@ public:
         }
 
     private:
-        RSInterfacesTestUtils &utils_;
+        RSInterfacesTestUtils& utils_;
     };
     friend class BufferListener;
-    
+
     void OnVsync();
     uint32_t successCount_ = 0;
     uint32_t failCount_ = 0;
@@ -67,14 +64,14 @@ public:
     uint32_t defaultHeight_ = 0;
     sptr<IBufferConsumerListener> listener_ = nullptr;
     sptr<IConsumerSurface> cSurface_ = nullptr; // consumer surface
-    sptr<Surface> pSurface_ = nullptr; // producer surface
+    sptr<Surface> pSurface_ = nullptr;          // producer surface
     sptr<SurfaceBuffer> prevBuffer_ = nullptr;
-    BufferHandle *bufferHandle_ = nullptr;
+    BufferHandle* bufferHandle_ = nullptr;
     std::shared_ptr<RSNode> rootNode_ = nullptr;
 
 private:
     std::mutex mutex_;
 };
-} // namespace ROSEN
+} // namespace Rosen
 } // namespace OHOS
 #endif // FRAMEWORKS_RS_TEST_ST_RS_INTERFACES_TEST_UTILS_H

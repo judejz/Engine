@@ -50,7 +50,7 @@ bool PictureFuzzTest(const uint8_t* data, size_t size)
     picture.Deserialize(dataVal);
     picture.Serialize();
     if (dataText != nullptr) {
-        delete [] dataText;
+        delete[] dataText;
         dataText = nullptr;
     }
     return true;

@@ -72,7 +72,7 @@ int32_t ApplicationContextAdapter::StartAbility(const AAFwk::Want& want)
     auto abilityName = want.GetAbilityName();
     LOGI("AbilityDelegator:bundleName: %{public}s, moduleName: %{public}s, abilityName: %{public}s", bundleName.c_str(),
         moduleName.c_str(), abilityName.c_str());
-    
+
     if (!moduleName.empty()) {
         moduleName[0] = std::toupper(moduleName[0]);
     }
@@ -91,7 +91,7 @@ int32_t ApplicationContextAdapter::StartAbility(const AAFwk::Want& want)
     auto result = env->CallIntMethod(object_.get(), startActivityMethod, jBundleName, jActivityName, jParams);
     env->DeleteLocalRef(jBundleName);
     env->DeleteLocalRef(jActivityName);
-    
+
     if (result != ERR_OK) {
         return AAFwk::RESOLVE_ABILITY_ERR;
     }
@@ -119,8 +119,7 @@ void ApplicationContextAdapter::SetStageApplicationDelegate(jobject stageApplica
         return;
     }
 
-    getRunningProcessInfoMethod_ =
-        env->GetMethodID(objClass, "getRunningProcessInfo", "()Ljava/lang/Object;");
+    getRunningProcessInfoMethod_ = env->GetMethodID(objClass, "getRunningProcessInfo", "()Ljava/lang/Object;");
     if (getRunningProcessInfoMethod_ == nullptr) {
         LOGE("fail to get the method StartActivity id");
         return;
@@ -192,7 +191,7 @@ std::string ApplicationContextAdapter::GetTopAbility()
 
     env->DeleteLocalRef(objClass);
 
-    jstring result = (jstring) env->CallObjectMethod(object_.get(), getTopActivityMethod);
+    jstring result = (jstring)env->CallObjectMethod(object_.get(), getTopActivityMethod);
     const char* topAbility = env->GetStringUTFChars(result, NULL);
     return topAbility;
 }

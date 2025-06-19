@@ -21,32 +21,30 @@
 namespace OHOS {
 namespace MediaAVCodec {
 
-CodecDrmDecryptorMock::CodecDrmDecryptorMock() : decryptor_(std::make_shared<MediaAVCodec::CodecDrmDecrypt>())
-{
-}
+CodecDrmDecryptorMock::CodecDrmDecryptorMock() : decryptor_(std::make_shared<MediaAVCodec::CodecDrmDecrypt>()) {}
 
-int32_t CodecDrmDecryptorMock::DrmVideoCencDecrypt(std::shared_ptr<AVBuffer> &inBuf, std::shared_ptr<AVBuffer> &outBuf,
-    uint32_t &dataSize)
+int32_t CodecDrmDecryptorMock::DrmVideoCencDecrypt(
+    std::shared_ptr<AVBuffer>& inBuf, std::shared_ptr<AVBuffer>& outBuf, uint32_t& dataSize)
 {
     UNITTEST_CHECK_AND_RETURN_RET_LOG(decryptor_ != nullptr, AVCS_ERR_UNKNOWN, "mock object is nullptr");
     return decryptor_->DrmVideoCencDecrypt(inBuf, outBuf, dataSize);
 }
 
-int32_t CodecDrmDecryptorMock::DrmAudioCencDecrypt(std::shared_ptr<AVBuffer> &inBuf, std::shared_ptr<AVBuffer> &outBuf,
-    uint32_t &dataSize)
+int32_t CodecDrmDecryptorMock::DrmAudioCencDecrypt(
+    std::shared_ptr<AVBuffer>& inBuf, std::shared_ptr<AVBuffer>& outBuf, uint32_t& dataSize)
 {
     UNITTEST_CHECK_AND_RETURN_RET_LOG(decryptor_ != nullptr, AVCS_ERR_UNKNOWN, "mock object is nullptr");
     return decryptor_->DrmAudioCencDecrypt(inBuf, outBuf, dataSize);
 }
 
-void CodecDrmDecryptorMock::SetCodecName(const std::string &codecName)
+void CodecDrmDecryptorMock::SetCodecName(const std::string& codecName)
 {
     UNITTEST_CHECK_AND_RETURN_LOG(decryptor_ != nullptr, "mock object is nullptr");
     return decryptor_->SetCodecName(codecName);
 }
 
-void CodecDrmDecryptorMock::SetDecryptionConfig(const sptr<DrmStandard::IMediaKeySessionService> &keySession,
-    const bool svpFlag)
+void CodecDrmDecryptorMock::SetDecryptionConfig(
+    const sptr<DrmStandard::IMediaKeySessionService>& keySession, const bool svpFlag)
 {
     UNITTEST_CHECK_AND_RETURN_LOG(decryptor_ != nullptr, "mock object is nullptr");
     return decryptor_->SetDecryptionConfig(keySession, svpFlag);

@@ -24,7 +24,7 @@ namespace OHOS {
 namespace NetManagerStandard {
 namespace {
 using namespace testing::ext;
-constexpr const char *TEST_IFACE = "TEST_IFACE";
+constexpr const char* TEST_IFACE = "TEST_IFACE";
 constexpr uint32_t TEST_UID = 4454;
 
 class NetStatsCallbackNotifyTest {
@@ -32,7 +32,7 @@ public:
     NetStatsCallbackNotifyTest() = default;
     ~NetStatsCallbackNotifyTest() = default;
 
-    void RegisterNetStatsCbChanged(sptr<NetStatsCallbackStub> &callback)
+    void RegisterNetStatsCbChanged(sptr<NetStatsCallbackStub>& callback)
     {
         netStatsCb_ = callback;
     }
@@ -51,7 +51,7 @@ public:
         return ret;
     }
 
-    int32_t NotifyNetIfaceStatsChanged(const std::string &iface)
+    int32_t NotifyNetIfaceStatsChanged(const std::string& iface)
     {
         MessageParcel data;
         if (!data.WriteInterfaceToken(NetStatsCallbackStub::GetDescriptor())) {
@@ -82,7 +82,7 @@ public:
         return ret;
     }
 
-    int32_t NotifyNetUidStatsChangedNoInt(const std::string &iface)
+    int32_t NotifyNetUidStatsChangedNoInt(const std::string& iface)
     {
         MessageParcel dataNoInt;
         if (!dataNoInt.WriteInterfaceToken(NetStatsCallbackStub::GetDescriptor())) {
@@ -99,7 +99,7 @@ public:
         return ret;
     }
 
-    int32_t NotifyNetUidStatsChanged(const std::string &iface, uint32_t uid)
+    int32_t NotifyNetUidStatsChanged(const std::string& iface, uint32_t uid)
     {
         MessageParcel data;
         if (!data.WriteInterfaceToken(NetStatsCallbackStub::GetDescriptor())) {

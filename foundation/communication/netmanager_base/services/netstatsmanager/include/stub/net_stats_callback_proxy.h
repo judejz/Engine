@@ -24,13 +24,13 @@ namespace OHOS {
 namespace NetManagerStandard {
 class NetStatsCallbackProxy : public IRemoteProxy<INetStatsCallback> {
 public:
-    explicit NetStatsCallbackProxy(const sptr<IRemoteObject> &impl);
+    explicit NetStatsCallbackProxy(const sptr<IRemoteObject>& impl);
     virtual ~NetStatsCallbackProxy();
-    int32_t NetIfaceStatsChanged(const std::string &iface) override;
-    int32_t NetUidStatsChanged(const std::string &iface, uint32_t uid) override;
+    int32_t NetIfaceStatsChanged(const std::string& iface) override;
+    int32_t NetUidStatsChanged(const std::string& iface, uint32_t uid) override;
 
 private:
-    bool WriteInterfaceToken(MessageParcel &data);
+    bool WriteInterfaceToken(MessageParcel& data);
     static inline BrokerDelegator<NetStatsCallbackProxy> delegator_;
 };
 } // namespace NetManagerStandard

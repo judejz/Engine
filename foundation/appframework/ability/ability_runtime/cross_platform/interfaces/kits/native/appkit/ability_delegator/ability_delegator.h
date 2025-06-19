@@ -75,7 +75,7 @@ public:
     /**
      * Definition of cleanup function.
      */
-    using ClearFunc = std::function<void(const std::shared_ptr<ADelegatorAbilityProperty> &)>;
+    using ClearFunc = std::function<void(const std::shared_ptr<ADelegatorAbilityProperty>&)>;
 
 public:
     /**
@@ -85,8 +85,8 @@ public:
      * @param runner Indicates the TestRunner object.
      * @param observer Indicates the TestObserver object.
      */
-    AbilityDelegator(const std::shared_ptr<AbilityRuntime::Platform::Context> &context,
-        std::unique_ptr<TestRunner> runnerr);
+    AbilityDelegator(
+        const std::shared_ptr<AbilityRuntime::Platform::Context>& context, std::unique_ptr<TestRunner> runnerr);
 
     /**
      * Default deconstructor used to deconstruct.
@@ -98,28 +98,28 @@ public:
      *
      * @param monitor, Indicates the monitor object.
      */
-    void AddAbilityMonitor(const std::shared_ptr<IAbilityMonitor> &monitor);
+    void AddAbilityMonitor(const std::shared_ptr<IAbilityMonitor>& monitor);
 
     /**
      * Adds monitor for monitoring the lifecycle state changes of the abilityStage.
      *
      * @param monitor, Indicates the stage monitor object.
      */
-    void AddAbilityStageMonitor(const std::shared_ptr<IAbilityStageMonitor> &monitor);
+    void AddAbilityStageMonitor(const std::shared_ptr<IAbilityStageMonitor>& monitor);
 
     /**
      * Removes ability monitor.
      *
      * @param monitor, Indicates the specified monitor object.
      */
-    void RemoveAbilityMonitor(const std::shared_ptr<IAbilityMonitor> &monitor);
+    void RemoveAbilityMonitor(const std::shared_ptr<IAbilityMonitor>& monitor);
 
     /**
      * Removes abilityStage monitor.
      *
      * @param monitor, Indicates the specified stage monitor object.
      */
-    void RemoveAbilityStageMonitor(const std::shared_ptr<IAbilityStageMonitor> &monitor);
+    void RemoveAbilityStageMonitor(const std::shared_ptr<IAbilityStageMonitor>& monitor);
 
     /**
      * Clears all monitors.
@@ -146,7 +146,7 @@ public:
      * @param monitor, Indicates the specified monitor object.
      * @return the obtained ability.
      */
-    std::shared_ptr<ADelegatorAbilityProperty> WaitAbilityMonitor(const std::shared_ptr<IAbilityMonitor> &monitor);
+    std::shared_ptr<ADelegatorAbilityProperty> WaitAbilityMonitor(const std::shared_ptr<IAbilityMonitor>& monitor);
 
     /**
      * Waits for the specified monitor and return the obtained abilityStage.
@@ -155,7 +155,7 @@ public:
      * @return the obtained abilityStage.
      */
     std::shared_ptr<DelegatorAbilityStageProperty> WaitAbilityStageMonitor(
-        const std::shared_ptr<IAbilityStageMonitor> &monitor);
+        const std::shared_ptr<IAbilityStageMonitor>& monitor);
 
     /**
      * Waits for the specified monitor within the timeout time and return the obtained ability.
@@ -165,7 +165,7 @@ public:
      * @return the obtained ability.
      */
     std::shared_ptr<ADelegatorAbilityProperty> WaitAbilityMonitor(
-        const std::shared_ptr<IAbilityMonitor> &monitor, const int64_t timeoutMs);
+        const std::shared_ptr<IAbilityMonitor>& monitor, const int64_t timeoutMs);
 
     /**
      * Waits for the specified monitor within the timeout time and return the obtained abilityStage.
@@ -175,7 +175,7 @@ public:
      * @return the obtained abilityStage.
      */
     std::shared_ptr<DelegatorAbilityStageProperty> WaitAbilityStageMonitor(
-        const std::shared_ptr<IAbilityStageMonitor> &monitor, const int64_t timeoutMs);
+        const std::shared_ptr<IAbilityStageMonitor>& monitor, const int64_t timeoutMs);
 
     /**
      * Obtains the application context.
@@ -190,7 +190,7 @@ public:
      * @param token, Indicates the specified ability.
      * @return the lifecycle state of the specified ability.
      */
-    AbilityDelegator::AbilityState GetAbilityState(const std::string &fullName);
+    AbilityDelegator::AbilityState GetAbilityState(const std::string& fullName);
 
     /**
      * Obtains the ability that is currently being displayed.
@@ -222,7 +222,7 @@ public:
      * @param want, Indicates the Want for starting the ability.
      * @return the result code.
      */
-    ErrCode StartAbility(const AAFwk::Want &want);
+    ErrCode StartAbility(const AAFwk::Want& want);
 
     /**
      * Transits the specified ability to foreground.
@@ -230,7 +230,7 @@ public:
      * @param token, Indicates the specified ability.
      * @return true if succeed; returns false otherwise.
      */
-    bool DoAbilityForeground(const std::string &fullName);
+    bool DoAbilityForeground(const std::string& fullName);
 
     /**
      * Transits the specified ability to background.
@@ -238,7 +238,7 @@ public:
      * @param token, Indicates the specified ability.
      * @return true if succeed; returns false otherwise.
      */
-    bool DoAbilityBackground(const std::string &fullName);
+    bool DoAbilityBackground(const std::string& fullName);
 
     /**
      * Prints log information to the console.
@@ -246,63 +246,63 @@ public:
      *
      * @param msg, Indicates the log information to print.
      */
-    void Print(const std::string &msg);
+    void Print(const std::string& msg);
 
     /**
      * Saves ability properties when ability is started and notify monitors of state changes.
      *
      * @param ability, Indicates the ability properties.
      */
-    void PostPerformStart(const std::shared_ptr<ADelegatorAbilityProperty> &ability);
+    void PostPerformStart(const std::shared_ptr<ADelegatorAbilityProperty>& ability);
 
     /**
      * Saves abilityStage properties when abilityStage is started and notify monitors.
      *
      * @param abilityStage , Indicates the abilityStage properties.
      */
-    void PostPerformStageStart(const std::shared_ptr<DelegatorAbilityStageProperty> &abilityStage);
+    void PostPerformStageStart(const std::shared_ptr<DelegatorAbilityStageProperty>& abilityStage);
 
     /**
      * Saves ability properties when scence is created and notify monitors of state changes.
      *
      * @param ability, Indicates the ability properties.
      */
-    void PostPerformScenceCreated(const std::shared_ptr<ADelegatorAbilityProperty> &ability);
+    void PostPerformScenceCreated(const std::shared_ptr<ADelegatorAbilityProperty>& ability);
 
     /**
      * Saves ability properties when scence is restored and notify monitors of state changes.
      *
      * @param ability, Indicates the ability properties.
      */
-    void PostPerformScenceRestored(const std::shared_ptr<ADelegatorAbilityProperty> &ability);
+    void PostPerformScenceRestored(const std::shared_ptr<ADelegatorAbilityProperty>& ability);
 
     /**
      * Saves ability properties when scence is destroyed and notify monitors of state changes.
      *
      * @param ability, Indicates the ability properties.
      */
-    void PostPerformScenceDestroyed(const std::shared_ptr<ADelegatorAbilityProperty> &ability);
+    void PostPerformScenceDestroyed(const std::shared_ptr<ADelegatorAbilityProperty>& ability);
 
     /**
      * Saves ability properties when ability is in the foreground and notify monitors of state changes.
      *
      * @param ability, Indicates the ability properties.
      */
-    void PostPerformForeground(const std::shared_ptr<ADelegatorAbilityProperty> &ability);
+    void PostPerformForeground(const std::shared_ptr<ADelegatorAbilityProperty>& ability);
 
     /**
      * Saves ability properties when ability is in the background and notify monitors of state changes.
      *
      * @param ability, Indicates the ability properties.
      */
-    void PostPerformBackground(const std::shared_ptr<ADelegatorAbilityProperty> &ability);
+    void PostPerformBackground(const std::shared_ptr<ADelegatorAbilityProperty>& ability);
 
     /**
      * Saves ability properties when ability is stopped and notify monitors of state changes.
      *
      * @param ability, Indicates the ability properties.
      */
-    void PostPerformStop(const std::shared_ptr<ADelegatorAbilityProperty> &ability);
+    void PostPerformStop(const std::shared_ptr<ADelegatorAbilityProperty>& ability);
 
     /**
      * Finishes user test.
@@ -311,7 +311,7 @@ public:
      * exceed 1000 characters.
      * @param resultCode, Indicates the result code.
      */
-    void FinishUserTest(const std::string &msg, const int64_t resultCode);
+    void FinishUserTest(const std::string& msg, const int64_t resultCode);
 
     /**
      * Registers a function for cleanup.
@@ -346,13 +346,13 @@ public:
 
 private:
     AbilityDelegator::AbilityState ConvertAbilityState(const AbilityLifecycleExecutor::LifecycleState lifecycleState);
-    void ProcessAbilityProperties(const std::shared_ptr<ADelegatorAbilityProperty> &ability);
-    void RemoveAbilityProperty(const std::shared_ptr<ADelegatorAbilityProperty> &ability);
-    std::shared_ptr<ADelegatorAbilityProperty> FindPropertyByName(const std::string &name);
-    inline void CallClearFunc(const std::shared_ptr<ADelegatorAbilityProperty> &ability);
+    void ProcessAbilityProperties(const std::shared_ptr<ADelegatorAbilityProperty>& ability);
+    void RemoveAbilityProperty(const std::shared_ptr<ADelegatorAbilityProperty>& ability);
+    std::shared_ptr<ADelegatorAbilityProperty> FindPropertyByName(const std::string& name);
+    inline void CallClearFunc(const std::shared_ptr<ADelegatorAbilityProperty>& ability);
 
 private:
-    static constexpr size_t INFORMATION_MAX_LENGTH {1000};
+    static constexpr size_t INFORMATION_MAX_LENGTH { 1000 };
     const std::string IS_DELEGATOR_CALL = "isDelegatorCall";
 
 private:
@@ -373,7 +373,7 @@ private:
     std::unordered_map<int32_t, OHOS::Ace::Platform::UIContent*> contentMap_;
     std::shared_mutex mutex_;
 };
-}  // namespace AppExecFwk
-}  // namespace OHOS
+} // namespace AppExecFwk
+} // namespace OHOS
 
-#endif  // OHOS_ABILITY_RUNTIME_ABILITY_DELEGATOR_H
+#endif // OHOS_ABILITY_RUNTIME_ABILITY_DELEGATOR_H

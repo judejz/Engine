@@ -24,7 +24,8 @@
 using namespace OHOS::Media::Plugin;
 
 Base::Base(uint32_t pkgVer, uint32_t apiVer, std::shared_ptr<PluginBase> plugin)
-    : pkgVersion_(pkgVer), apiVersion_(apiVer), plugin_(std::move(plugin)) {}
+    : pkgVersion_(pkgVer), apiVersion_(apiVer), plugin_(std::move(plugin))
+{}
 
 Status Base::Init()
 {
@@ -49,8 +50,8 @@ Status Base::Deinit()
     MEDIA_LOG_D(PUBLIC_LOG_S " Enter.", __FUNCTION__);
     OSAL::ScopedLock lock(stateChangeMutex_);
     if (pluginState_ == State::DESTROYED) {
-        MEDIA_LOG_I("plugin " PUBLIC_LOG_S " already deinited, no need to destroy any more",
-                    plugin_->GetName().c_str());
+        MEDIA_LOG_I(
+            "plugin " PUBLIC_LOG_S " already deinited, no need to destroy any more", plugin_->GetName().c_str());
         return Status::OK;
     }
     auto ret = plugin_->Deinit();
@@ -64,8 +65,8 @@ Status Base::Prepare()
 {
     MEDIA_LOG_D(PUBLIC_LOG_S " Enter.", __FUNCTION__);
     OSAL::ScopedLock lock(stateChangeMutex_);
-    RETURN_WRONG_STATE_IF_CON_TRUE(pluginState_ != State::PREPARED && pluginState_ != State::INITIALIZED,
-        plugin_, pluginState_.load());
+    RETURN_WRONG_STATE_IF_CON_TRUE(
+        pluginState_ != State::PREPARED && pluginState_ != State::INITIALIZED, plugin_, pluginState_.load());
     if (pluginState_ == State::PREPARED) {
         MEDIA_LOG_I("plugin " PUBLIC_LOG_S " already prepared, ignore this prepare", plugin_->GetName().c_str());
         return Status::OK;
@@ -83,11 +84,12 @@ Status Base::Reset()
 {
     MEDIA_LOG_D(PUBLIC_LOG_S " Enter.", __FUNCTION__);
     OSAL::ScopedLock lock(stateChangeMutex_);
-    RETURN_WRONG_STATE_IF_CON_TRUE(pluginState_ == State::RUNNING || pluginState_ == State::PAUSED ||
-        pluginState_ == State::DESTROYED, plugin_, pluginState_.load());
+    RETURN_WRONG_STATE_IF_CON_TRUE(
+        pluginState_ == State::RUNNING || pluginState_ == State::PAUSED || pluginState_ == State::DESTROYED, plugin_,
+        pluginState_.load());
     if (pluginState_ == State::CREATED || pluginState_ == State::INITIALIZED) {
-        MEDIA_LOG_I("plugin " PUBLIC_LOG_S " no need to reset in state " PUBLIC_LOG_S,
-                    plugin_->GetName().c_str(), GetStateString(pluginState_.load()));
+        MEDIA_LOG_I("plugin " PUBLIC_LOG_S " no need to reset in state " PUBLIC_LOG_S, plugin_->GetName().c_str(),
+            GetStateString(pluginState_.load()));
         return Status::OK;
     }
     auto ret = plugin_->Reset();
@@ -101,8 +103,8 @@ Status Base::Start()
 {
     MEDIA_LOG_D(PUBLIC_LOG_S " Enter.", __FUNCTION__);
     OSAL::ScopedLock lock(stateChangeMutex_);
-    RETURN_WRONG_STATE_IF_CON_TRUE(pluginState_ != State::PREPARED && pluginState_ != State::RUNNING, plugin_,
-        pluginState_.load());
+    RETURN_WRONG_STATE_IF_CON_TRUE(
+        pluginState_ != State::PREPARED && pluginState_ != State::RUNNING, plugin_, pluginState_.load());
     if (pluginState_ == State::RUNNING) {
         MEDIA_LOG_I("plugin " PUBLIC_LOG_S " already in running state, ignore start", plugin_->GetName().c_str());
         return Status::OK;
@@ -143,7 +145,7 @@ Status Base::SetParameter(Tag tag, const ValueType& value)
     return plugin_->SetParameter(tag, value);
 }
 
-Status Base::GetState(State &state)
+Status Base::GetState(State& state)
 {
     state = pluginState_;
     return Status::OK;

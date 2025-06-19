@@ -21,89 +21,86 @@
 #include "gtest/gtest.h"
 #include "AudioEncoderDemoCommon.h"
 
-
 using namespace std;
 using namespace testing::ext;
 using namespace OHOS;
 using namespace OHOS::MediaAVCodec;
 
-
 namespace {
-    class NativeFuzzTest : public testing::Test {
-    public:
-        static void SetUpTestCase();
-        static void TearDownTestCase();
-        void SetUp() override;
-        void TearDown() override;
-    };
+class NativeFuzzTest : public testing::Test {
+public:
+    static void SetUpTestCase();
+    static void TearDownTestCase();
+    void SetUp() override;
+    void TearDown() override;
+};
 
-    void NativeFuzzTest::SetUpTestCase() {}
-    void NativeFuzzTest::TearDownTestCase() {}
-    void NativeFuzzTest::SetUp() {}
-    void NativeFuzzTest::TearDown() {}
+void NativeFuzzTest::SetUpTestCase() {}
+void NativeFuzzTest::TearDownTestCase() {}
+void NativeFuzzTest::SetUp() {}
+void NativeFuzzTest::TearDown() {}
 
-    constexpr int FUZZ_TEST_NUM = 1000;
-    std::atomic<bool> runningFlag = true;
+constexpr int FUZZ_TEST_NUM = 1000;
+std::atomic<bool> runningFlag = true;
 
-    string rand_str(const int len)
-    {
-        string str;
-        char c;
-        int idx;
-        constexpr uint32_t CONSTASNTS = 256;
-        for (idx = 0; idx < len; idx++) {
-            c = rand() % CONSTASNTS;
-            str.push_back(c);
-        }
-        return str;
+string rand_str(const int len)
+{
+    string str;
+    char c;
+    int idx;
+    constexpr uint32_t CONSTASNTS = 256;
+    for (idx = 0; idx < len; idx++) {
+        c = rand() % CONSTASNTS;
+        str.push_back(c);
     }
-
-    int32_t getIntRand()
-    {
-        int32_t data = -10000 + rand() % 20001;
-        return data;
-    }
-
-    void inputFunc(AudioEncoderDemo* encoderDemo, OH_AVCodec* handle)
-    {
-        OH_AVCodecBufferAttr info;
-        constexpr uint32_t INFO_SIZE = 100;
-        info.size = INFO_SIZE;
-        info.offset = 0;
-        info.pts = 0;
-        info.flags = AVCODEC_BUFFER_FLAGS_NONE;
-
-        for (int i = 0; i < FUZZ_TEST_NUM; i++) {
-            cout << "current run time is " << i << endl;
-            int32_t inputIndex = encoderDemo->NativeGetInputIndex();
-            uint8_t* data = encoderDemo->NativeGetInputBuf();
-
-            uint8_t* inputData = (uint8_t*)malloc(info.size);
-            if (inputData == nullptr) {
-                cout << "null pointer" << endl;
-                return;
-            }
-
-            memcpy_s(data, info.size, inputData, info.size);
-            cout << "index is: " << inputIndex << endl;
-
-            OH_AVErrCode ret = encoderDemo->NativePushInputData(handle, inputIndex, info);
-            cout << "PushInputData return: " << ret << endl;
-            free(inputData);
-        }
-        runningFlag.store(false);
-    }
-
-    void outputFunc(AudioEncoderDemo* encoderDemo, OH_AVCodec* handle)
-    {
-        while (runningFlag.load()) {
-            int32_t outputIndex = encoderDemo->NativeGetOutputIndex();
-            OH_AVErrCode ret = encoderDemo->NativeFreeOutputData(handle, outputIndex);
-            cout << "FreeOutputData return: " << ret << endl;
-        }
-    }
+    return str;
 }
 
+int32_t getIntRand()
+{
+    int32_t data = -10000 + rand() % 20001;
+    return data;
+}
+
+void inputFunc(AudioEncoderDemo* encoderDemo, OH_AVCodec* handle)
+{
+    OH_AVCodecBufferAttr info;
+    constexpr uint32_t INFO_SIZE = 100;
+    info.size = INFO_SIZE;
+    info.offset = 0;
+    info.pts = 0;
+    info.flags = AVCODEC_BUFFER_FLAGS_NONE;
+
+    for (int i = 0; i < FUZZ_TEST_NUM; i++) {
+        cout << "current run time is " << i << endl;
+        int32_t inputIndex = encoderDemo->NativeGetInputIndex();
+        uint8_t* data = encoderDemo->NativeGetInputBuf();
+
+        uint8_t* inputData = (uint8_t*)malloc(info.size);
+        if (inputData == nullptr) {
+            cout << "null pointer" << endl;
+            return;
+        }
+
+        memcpy_s(data, info.size, inputData, info.size);
+        cout << "index is: " << inputIndex << endl;
+
+        OH_AVErrCode ret = encoderDemo->NativePushInputData(handle, inputIndex, info);
+        cout << "PushInputData return: " << ret << endl;
+        free(inputData);
+    }
+    runningFlag.store(false);
+}
+
+void outputFunc(AudioEncoderDemo* encoderDemo, OH_AVCodec* handle)
+{
+    while (runningFlag.load()) {
+        int32_t outputIndex = encoderDemo->NativeGetOutputIndex();
+        OH_AVErrCode ret = encoderDemo->NativeFreeOutputData(handle, outputIndex);
+        cout << "FreeOutputData return: " << ret << endl;
+    }
+}
+} // namespace
 
 /**
  * @tc.number    : SUB_MULTIMEDIA_AUDIO_ENCODER_FUZZ_001
@@ -130,7 +127,6 @@ HWTEST_F(NativeFuzzTest, SUB_MULTIMEDIA_AUDIO_ENCODER_FUZZ_001, TestSize.Level2)
     delete encoderDemo;
 }
 
-
 /**
  * @tc.number    : SUB_MULTIMEDIA_AUDIO_ENCODER_FUZZ_002
  * @tc.name      : OH_AudioEncoder_CreateByName
@@ -155,7 +151,6 @@ HWTEST_F(NativeFuzzTest, SUB_MULTIMEDIA_AUDIO_ENCODER_FUZZ_002, TestSize.Level2)
     }
     delete encoderDemo;
 }
-
 
 /**
  * @tc.number    : SUB_MULTIMEDIA_AUDIO_ENCODER_FUZZ_003
@@ -190,8 +185,8 @@ HWTEST_F(NativeFuzzTest, SUB_MULTIMEDIA_AUDIO_ENCODER_FUZZ_003, TestSize.Level2)
         OH_AVFormat_SetIntValue(format, OH_MD_KEY_AAC_IS_ADTS, 1);
         OH_AVFormat_SetLongValue(format, OH_MD_KEY_BITRATE, bitrate);
 
-        cout << "OH_MD_KEY_AUD_CHANNEL_COUNT is: " << channel << ", OH_MD_KEY_AUD_SAMPLE_RATE is: " <<
-        sampleRate << endl;
+        cout << "OH_MD_KEY_AUD_CHANNEL_COUNT is: " << channel << ", OH_MD_KEY_AUD_SAMPLE_RATE is: " << sampleRate
+             << endl;
         cout << "bits_per_coded_sample is: " << codedSample << ", OH_MD_KEY_BITRATE is: " << bitrate << endl;
 
         OH_AVErrCode ret = encoderDemo->NativeConfigure(handle, format);
@@ -203,7 +198,6 @@ HWTEST_F(NativeFuzzTest, SUB_MULTIMEDIA_AUDIO_ENCODER_FUZZ_003, TestSize.Level2)
     encoderDemo->NativeDestroy(handle);
     delete encoderDemo;
 }
-
 
 /**
  * @tc.number    : SUB_MULTIMEDIA_AUDIO_ENCODER_FUZZ_004
@@ -217,7 +211,7 @@ HWTEST_F(NativeFuzzTest, SUB_MULTIMEDIA_AUDIO_ENCODER_FUZZ_004, TestSize.Level2)
 
     OH_AVCodec* handle = encoderDemo->NativeCreateByName("OH.Media.Codec.Encoder.Audio.AAC");
     struct OH_AVCodecAsyncCallback cb = { &OnError, &OnOutputFormatChanged, &OnInputBufferAvailable,
-        &OnOutputBufferAvailable};
+        &OnOutputBufferAvailable };
     encoderDemo->NativeSetCallback(handle, cb);
 
     OH_AVFormat* format = OH_AVFormat_Create();
@@ -257,8 +251,8 @@ HWTEST_F(NativeFuzzTest, SUB_MULTIMEDIA_AUDIO_ENCODER_FUZZ_004, TestSize.Level2)
         OH_AVFormat_SetIntValue(format, OH_MD_KEY_AAC_IS_ADTS, 1);
         OH_AVFormat_SetLongValue(format, OH_MD_KEY_BITRATE, bitrate);
 
-        cout << "OH_MD_KEY_AUD_CHANNEL_COUNT is: " << channel << ", OH_MD_KEY_AUD_SAMPLE_RATE is: " <<
-        sampleRate << endl;
+        cout << "OH_MD_KEY_AUD_CHANNEL_COUNT is: " << channel << ", OH_MD_KEY_AUD_SAMPLE_RATE is: " << sampleRate
+             << endl;
         cout << "bits_per_coded_sample is: " << codedSample << ", OH_MD_KEY_BITRATE is: " << bitrate << endl;
 
         ret = encoderDemo->NativeSetParameter(handle, format);
@@ -269,7 +263,6 @@ HWTEST_F(NativeFuzzTest, SUB_MULTIMEDIA_AUDIO_ENCODER_FUZZ_004, TestSize.Level2)
     encoderDemo->NativeDestroy(handle);
     delete encoderDemo;
 }
-
 
 /**
  * @tc.number    : SUB_MULTIMEDIA_AUDIO_ENCODER_FUZZ_005
@@ -283,7 +276,7 @@ HWTEST_F(NativeFuzzTest, SUB_MULTIMEDIA_AUDIO_ENCODER_FUZZ_005, TestSize.Level2)
 
     OH_AVCodec* handle = encoderDemo->NativeCreateByName("OH.Media.Codec.Encoder.Audio.AAC");
     struct OH_AVCodecAsyncCallback cb = { &OnError, &OnOutputFormatChanged, &OnInputBufferAvailable,
-        &OnOutputBufferAvailable};
+        &OnOutputBufferAvailable };
     encoderDemo->NativeSetCallback(handle, cb);
 
     OH_AVFormat* format = OH_AVFormat_Create();
@@ -325,7 +318,6 @@ HWTEST_F(NativeFuzzTest, SUB_MULTIMEDIA_AUDIO_ENCODER_FUZZ_005, TestSize.Level2)
     delete encoderDemo;
 }
 
-
 /**
  * @tc.number    : SUB_MULTIMEDIA_AUDIO_ENCODER_FUZZ_006
  * @tc.name      : OH_AudioEncoder_FreeOutputData
@@ -338,7 +330,7 @@ HWTEST_F(NativeFuzzTest, SUB_MULTIMEDIA_AUDIO_ENCODER_FUZZ_006, TestSize.Level2)
 
     OH_AVCodec* handle = encoderDemo->NativeCreateByName("OH.Media.Codec.Encoder.Audio.AAC");
     struct OH_AVCodecAsyncCallback cb = { &OnError, &OnOutputFormatChanged, &OnInputBufferAvailable,
-        &OnOutputBufferAvailable};
+        &OnOutputBufferAvailable };
     encoderDemo->NativeSetCallback(handle, cb);
 
     OH_AVFormat* format = OH_AVFormat_Create();
@@ -384,7 +376,6 @@ HWTEST_F(NativeFuzzTest, SUB_MULTIMEDIA_AUDIO_ENCODER_FUZZ_006, TestSize.Level2)
     delete encoderDemo;
 }
 
-
 /**
  * @tc.number    : SUB_MULTIMEDIA_AUDIO_ENCODER_FUZZ_007
  * @tc.name      : input file fuzz
@@ -397,7 +388,7 @@ HWTEST_F(NativeFuzzTest, SUB_MULTIMEDIA_AUDIO_ENCODER_FUZZ_007, TestSize.Level2)
 
     OH_AVCodec* handle = encoderDemo->NativeCreateByName("OH.Media.Codec.Encoder.Audio.AAC");
     struct OH_AVCodecAsyncCallback cb = { &OnError, &OnOutputFormatChanged, &OnInputBufferAvailable,
-    &OnOutputBufferAvailable};
+        &OnOutputBufferAvailable };
     encoderDemo->NativeSetCallback(handle, cb);
 
     OH_AVFormat* format = OH_AVFormat_Create();
@@ -422,8 +413,7 @@ HWTEST_F(NativeFuzzTest, SUB_MULTIMEDIA_AUDIO_ENCODER_FUZZ_007, TestSize.Level2)
     vector<thread> threadVec;
     threadVec.push_back(thread(inputFunc, encoderDemo, handle));
     threadVec.push_back(thread(outputFunc, encoderDemo, handle));
-    for (uint32_t i = 0; i < threadVec.size(); i++)
-    {
+    for (uint32_t i = 0; i < threadVec.size(); i++) {
         threadVec[i].join();
     }
 

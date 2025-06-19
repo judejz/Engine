@@ -19,12 +19,11 @@
 #include "securec.h"
 #include "traits.h"
 namespace OHOS::RdbNdk {
-ModifyTimeCursor::ModifyTimeCursor(ModifyTimeCursor::ModifyTime &&modifyTime)
+ModifyTimeCursor::ModifyTimeCursor(ModifyTimeCursor::ModifyTime&& modifyTime)
     : RelationalCursor(modifyTime), modifyTime_(std::move(modifyTime))
-{
-}
+{}
 
-int ModifyTimeCursor::GetSize(int32_t columnIndex, size_t *size)
+int ModifyTimeCursor::GetSize(int32_t columnIndex, size_t* size)
 {
     if (size == nullptr) {
         return OH_Rdb_ErrCode::RDB_E_INVALID_ARGS;
@@ -36,14 +35,14 @@ int ModifyTimeCursor::GetSize(int32_t columnIndex, size_t *size)
     return RelationalCursor::GetSize(columnIndex, size);
 }
 
-int ModifyTimeCursor::GetText(int32_t columnIndex, char *value, int length)
+int ModifyTimeCursor::GetText(int32_t columnIndex, char* value, int length)
 {
     if (value == nullptr || length <= 0) {
         return OH_Rdb_ErrCode::RDB_E_INVALID_ARGS;
     }
     if (columnIndex == 0 && modifyTime_.NeedConvert()) {
         auto priKey = ConvertPRIKey();
-        auto *val = Traits::get_if<std::string>(&priKey);
+        auto* val = Traits::get_if<std::string>(&priKey);
         if (val == nullptr) {
             return OH_Rdb_ErrCode::RDB_ERR;
         }
@@ -57,14 +56,14 @@ int ModifyTimeCursor::GetText(int32_t columnIndex, char *value, int length)
     return RelationalCursor::GetText(columnIndex, value, length);
 }
 
-int ModifyTimeCursor::GetInt64(int32_t columnIndex, int64_t *value)
+int ModifyTimeCursor::GetInt64(int32_t columnIndex, int64_t* value)
 {
     if (value == nullptr) {
         return OH_Rdb_ErrCode::RDB_E_INVALID_ARGS;
     }
     if (columnIndex == 0 && modifyTime_.NeedConvert()) {
         auto priKey = ConvertPRIKey();
-        auto *val = Traits::get_if<int64_t>(&priKey);
+        auto* val = Traits::get_if<int64_t>(&priKey);
         if (val == nullptr) {
             return OH_Rdb_ErrCode::RDB_ERR;
         }
@@ -74,11 +73,11 @@ int ModifyTimeCursor::GetInt64(int32_t columnIndex, int64_t *value)
     return RelationalCursor::GetInt64(columnIndex, value);
 }
 
-int ModifyTimeCursor::GetReal(int32_t columnIndex, double *value)
+int ModifyTimeCursor::GetReal(int32_t columnIndex, double* value)
 {
     if (columnIndex == 0 && modifyTime_.NeedConvert()) {
         auto priKey = ConvertPRIKey();
-        auto *val = Traits::get_if<double>(&priKey);
+        auto* val = Traits::get_if<double>(&priKey);
         if (val == nullptr) {
             return OH_Rdb_ErrCode::RDB_ERR;
         }

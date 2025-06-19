@@ -143,7 +143,7 @@ void HeifImage::SetThumbnailImage(heif_item_id id)
     thumbnailMasterItemId_ = id;
 }
 
-void HeifImage::AddThumbnailImage(const std::shared_ptr<HeifImage> &img)
+void HeifImage::AddThumbnailImage(const std::shared_ptr<HeifImage>& img)
 {
     m_thumbnails.push_back(img);
 }
@@ -153,7 +153,7 @@ bool HeifImage::IsThumbnailImage() const
     return thumbnailMasterItemId_ != 0;
 }
 
-const std::vector<std::shared_ptr<HeifImage>> &HeifImage::GetThumbnailImages() const
+const std::vector<std::shared_ptr<HeifImage>>& HeifImage::GetThumbnailImages() const
 {
     return m_thumbnails;
 }
@@ -163,7 +163,7 @@ bool HeifImage::IsAuxImage() const
     return auxMasterItemId_ != 0;
 }
 
-const std::string &HeifImage::GetAuxImageType() const
+const std::string& HeifImage::GetAuxImageType() const
 {
     return auxType_;
 }
@@ -175,7 +175,7 @@ std::vector<std::shared_ptr<HeifImage>> HeifImage::GetAuxImages() const
 
 std::shared_ptr<HeifImage> HeifImage::GetAlphaImage() const
 {
-    for (std::shared_ptr<HeifImage> auxImage: auxImages_) {
+    for (std::shared_ptr<HeifImage> auxImage : auxImages_) {
         if (auxImage != nullptr && auxImage->IsAuxImage() && auxImage->GetAuxImageType() == HEVC_ALPHA_AUX_TYPE) {
             return auxImage;
         }
@@ -183,7 +183,7 @@ std::shared_ptr<HeifImage> HeifImage::GetAlphaImage() const
     return nullptr;
 }
 
-void HeifImage::SetAuxImage(heif_item_id id, const std::string &aux_type)
+void HeifImage::SetAuxImage(heif_item_id id, const std::string& aux_type)
 {
     auxMasterItemId_ = id;
     auxType_ = aux_type;
@@ -194,7 +194,7 @@ void HeifImage::AddAuxImage(std::shared_ptr<HeifImage> img)
     auxImages_.push_back(std::move(img));
 }
 
-const std::vector<std::shared_ptr<HeifMetadata>> &HeifImage::GetAllMetadata() const
+const std::vector<std::shared_ptr<HeifMetadata>>& HeifImage::GetAllMetadata() const
 {
     return allMetadata_;
 }
@@ -204,17 +204,17 @@ void HeifImage::AddMetadata(std::shared_ptr<HeifMetadata> metadata)
     allMetadata_.push_back(std::move(metadata));
 }
 
-const std::shared_ptr<const HeifNclxColorProfile> &HeifImage::GetNclxColorProfile() const
+const std::shared_ptr<const HeifNclxColorProfile>& HeifImage::GetNclxColorProfile() const
 {
     return nclxColorProfile_;
 }
 
-const std::shared_ptr<const HeifRawColorProfile> &HeifImage::GetRawColorProfile() const
+const std::shared_ptr<const HeifRawColorProfile>& HeifImage::GetRawColorProfile() const
 {
     return rawColorProfile_;
 }
 
-void HeifImage::SetColorProfile(const std::shared_ptr<const HeifColorProfile> &profile)
+void HeifImage::SetColorProfile(const std::shared_ptr<const HeifColorProfile>& profile)
 {
     auto icc = std::dynamic_pointer_cast<const HeifRawColorProfile>(profile);
     if (icc) {

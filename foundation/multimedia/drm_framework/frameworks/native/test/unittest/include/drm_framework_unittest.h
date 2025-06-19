@@ -35,6 +35,6 @@ public:
     /* TearDown:Execute after each test case */
     void TearDown();
 };
-} // DrmStandard
-} // OHOS
+} // namespace DrmStandard
+} // namespace OHOS
 #endif // DRM_FRAMEWORK_UNITTEST_H

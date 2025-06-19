@@ -54,7 +54,7 @@ enum ModeOfMoveDir {
 struct FileStruct {
     bool isFd = false;
     int fd;
-    FileFs::FileEntity *fileEntity;
+    FileFs::FileEntity* fileEntity;
 };
 namespace FileFs {
 class FileFsImpl {
@@ -64,10 +64,10 @@ public:
     static std::tuple<int32_t, sptr<StreamImpl>> CreateStream(std::string path, std::string mode);
     static std::tuple<int32_t, sptr<StreamImpl>> FdopenStream(int32_t, std::string mode);
     static std::tuple<int32_t, sptr<StatImpl>> Lstat(std::string path);
-    static std::tuple<int32_t, sptr<RandomAccessFileImpl>> CreateRandomAccessFileSync(std::string file,
-            unsigned int mode);
-    static std::tuple<int32_t, sptr<RandomAccessFileImpl>> CreateRandomAccessFileSync(sptr<FileEntity> entity,
-            unsigned int mode);
+    static std::tuple<int32_t, sptr<RandomAccessFileImpl>> CreateRandomAccessFileSync(
+        std::string file, unsigned int mode);
+    static std::tuple<int32_t, sptr<RandomAccessFileImpl>> CreateRandomAccessFileSync(
+        sptr<FileEntity> entity, unsigned int mode);
     static int Mkdir(std::string path, bool recursion, bool isTwoArgs);
     static int Rmdir(std::string path);
     static int Rename(std::string oldPath, std::string newPath);
@@ -85,11 +85,11 @@ public:
     static std::tuple<int32_t, sptr<ReadIteratorImpl>> ReadLines(char* file, std::string encoding);
     static RetDataCString ReadText(char* path, int64_t offset, bool hasLen, int64_t len, char* encoding);
     static int Utimes(std::string path, double mtime);
-    static std::tuple<int32_t, sptr<WatcherImpl>> CreateWatcher(std::string path, uint32_t events,
-            void (*callback)(CWatchEvent));
+    static std::tuple<int32_t, sptr<WatcherImpl>> CreateWatcher(
+        std::string path, uint32_t events, void (*callback)(CWatchEvent));
 };
-} // OHOS::FileManagement::ModuleFileIO
-}
-}
+} // namespace FileFs
+} // namespace CJSystemapi
+} // namespace OHOS
 
 #endif // OHOS_FILE_FS_IMPL_H

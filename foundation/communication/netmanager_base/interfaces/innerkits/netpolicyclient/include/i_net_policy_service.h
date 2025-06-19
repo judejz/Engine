@@ -49,7 +49,7 @@ public:
      *      For details, see {@link NetUidPolicy}.
      * int32_t Returns 0 success. Otherwise fail, {@link NetPolicyResultCode}.
      */
-    virtual int32_t GetPolicyByUid(uint32_t uid, uint32_t &policy) = 0;
+    virtual int32_t GetPolicyByUid(uint32_t uid, uint32_t& policy) = 0;
 
     /**
      * Get the application UIDs of the specified policy.
@@ -59,7 +59,7 @@ public:
      * @param uids The list of UIDs
      * @return int32_t Returns 0 success. Otherwise fail, {@link NetPolicyResultCode}.
      */
-    virtual int32_t GetUidsByPolicy(uint32_t policy, std::vector<uint32_t> &uids) = 0;
+    virtual int32_t GetUidsByPolicy(uint32_t policy, std::vector<uint32_t>& uids) = 0;
 
     /**
      * Get the status whether the specified uid app can access the metered network or non-metered network.
@@ -70,7 +70,7 @@ public:
      *      False means it's not allowed to access the network.
      * @return Returns it's allowed or not to access the network.
      */
-    virtual int32_t IsUidNetAllowed(uint32_t uid, bool metered, bool &isAllowed) = 0;
+    virtual int32_t IsUidNetAllowed(uint32_t uid, bool metered, bool& isAllowed) = 0;
 
     /**
      * Get the status whether the specified uid app can access the specified iface network.
@@ -81,7 +81,7 @@ public:
      *      False means it's not allowed to access the network.
      * @return int32_t Returns 0 success. Otherwise fail, {@link NetPolicyResultCode}.
      */
-    virtual int32_t IsUidNetAllowed(uint32_t uid, const std::string &ifaceName, bool &isAllowed) = 0;
+    virtual int32_t IsUidNetAllowed(uint32_t uid, const std::string& ifaceName, bool& isAllowed) = 0;
 
     /**
      * Register network policy change callback.
@@ -89,7 +89,7 @@ public:
      * @param callback The callback of INetPolicyCallback interface.
      * @return Returns 0 success. Otherwise fail, {@link NetPolicyResultCode}.
      */
-    virtual int32_t RegisterNetPolicyCallback(const sptr<INetPolicyCallback> &callback) = 0;
+    virtual int32_t RegisterNetPolicyCallback(const sptr<INetPolicyCallback>& callback) = 0;
 
     /**
      * Unregister network policy change callback.
@@ -97,7 +97,7 @@ public:
      * @param callback The callback of INetPolicyCallback interface.
      * @return Returns 0 success. Otherwise fail, {@link NetPolicyResultCode}.
      */
-    virtual int32_t UnregisterNetPolicyCallback(const sptr<INetPolicyCallback> &callback) = 0;
+    virtual int32_t UnregisterNetPolicyCallback(const sptr<INetPolicyCallback>& callback) = 0;
 
     /**
      * Set network policies.
@@ -105,7 +105,7 @@ public:
      * @param quotaPolicies The list of network quota policy, {@link NetQuotaPolicy}.
      * @return Returns 0 success. Otherwise fail, {@link NetPolicyResultCode}.
      */
-    virtual int32_t SetNetQuotaPolicies(const std::vector<NetQuotaPolicy> &quotaPolicies) = 0;
+    virtual int32_t SetNetQuotaPolicies(const std::vector<NetQuotaPolicy>& quotaPolicies) = 0;
 
     /**
      * Get network policies.
@@ -113,7 +113,7 @@ public:
      * @param quotaPolicies The list of network quota policy, {@link NetQuotaPolicy}.
      * @return Returns 0 success. Otherwise fail, {@link NetPolicyResultCode}.
      */
-    virtual int32_t GetNetQuotaPolicies(std::vector<NetQuotaPolicy> &quotaPolicies) = 0;
+    virtual int32_t GetNetQuotaPolicies(std::vector<NetQuotaPolicy>& quotaPolicies) = 0;
 
     /**
      * Update the limit or warning remind time of quota policy.
@@ -123,7 +123,7 @@ public:
      * @param remindType {@link RemindType}.
      * @return Returns 0 success. Otherwise fail, {@link NetPolicyResultCode}.
      */
-    virtual int32_t UpdateRemindPolicy(int32_t netType, const std::string &simId, uint32_t remindType) = 0;
+    virtual int32_t UpdateRemindPolicy(int32_t netType, const std::string& simId, uint32_t remindType) = 0;
 
     /**
      * Set the UID into device idle allow list.
@@ -132,7 +132,7 @@ public:
      * @param isAllowed The UID is into allow list or not.
      * @return Returns 0 success. Otherwise fail, {@link NetPolicyResultCode}.
      */
-    virtual int32_t SetDeviceIdleTrustlist(const std::vector<uint32_t> &uids, bool isAllowed) = 0;
+    virtual int32_t SetDeviceIdleTrustlist(const std::vector<uint32_t>& uids, bool isAllowed) = 0;
 
     /**
      * Get the allow list of UID in device idle mode.
@@ -140,7 +140,7 @@ public:
      * @param uids The list of UIDs
      * @return Returns 0 success. Otherwise fail, {@link NetPolicyResultCode}.
      */
-    virtual int32_t GetDeviceIdleTrustlist(std::vector<uint32_t> &uids) = 0;
+    virtual int32_t GetDeviceIdleTrustlist(std::vector<uint32_t>& uids) = 0;
 
     /**
      * Process network policy in device idle mode.
@@ -156,7 +156,7 @@ public:
      * @param simId Specify the matched simId of quota policy.
      * @return Returns 0 success. Otherwise fail, {@link NetPolicyResultCode}.
      */
-    virtual int32_t ResetPolicies(const std::string &simId) = 0;
+    virtual int32_t ResetPolicies(const std::string& simId) = 0;
 
     /**
      * Control if apps can use data on background.
@@ -173,7 +173,7 @@ public:
      *      False is not allowed to use data on background.
      * @return int32_t Returns 0 success. Otherwise fail, {@link NetPolicyResultCode}.
      */
-    virtual int32_t GetBackgroundPolicy(bool &backgroundPolicy) = 0;
+    virtual int32_t GetBackgroundPolicy(bool& backgroundPolicy) = 0;
 
     /**
      * Get the background network restriction policy for the specified uid.
@@ -183,7 +183,7 @@ public:
      *      For details, see {@link NetBackgroundPolicy}.
      * @return uint32_t Returns 0 success. Otherwise fail, {@link NetPolicyResultCode}.
      */
-    virtual int32_t GetBackgroundPolicyByUid(uint32_t uid, uint32_t &backgroundPolicyOfUid) = 0;
+    virtual int32_t GetBackgroundPolicyByUid(uint32_t uid, uint32_t& backgroundPolicyOfUid) = 0;
 
     /**
      * Get the Power Save Allowed List object
@@ -191,7 +191,7 @@ public:
      * @param uids The list of UIDs
      * @return Returns 0 success. Otherwise fail, {@link NetPolicyResultCode}.
      */
-    virtual int32_t GetPowerSaveTrustlist(std::vector<uint32_t> &uids) = 0;
+    virtual int32_t GetPowerSaveTrustlist(std::vector<uint32_t>& uids) = 0;
 
     /**
      * Set the Power Save Allowed List object
@@ -200,7 +200,7 @@ public:
      * @param isAllowed The UID is into allow list or not.
      * @return Returns 0 success. Otherwise fail, {@link NetPolicyResultCode}.
      */
-    virtual int32_t SetPowerSaveTrustlist(const std::vector<uint32_t> &uids, bool isAllowed) = 0;
+    virtual int32_t SetPowerSaveTrustlist(const std::vector<uint32_t>& uids, bool isAllowed) = 0;
 
     /**
      * Set the Power Save Policy object
@@ -252,7 +252,7 @@ public:
      * @param status true for allowed, false for disallowed
      * @return Returns 0 success. Otherwise fail, {@link NetPolicyResultCode}.
      */
-    virtual int32_t SetNicTrafficAllowed(const std::vector<std::string> &ifaceNames, bool status) = 0;
+    virtual int32_t SetNicTrafficAllowed(const std::vector<std::string>& ifaceNames, bool status) = 0;
 };
 } // namespace NetManagerStandard
 } // namespace OHOS

@@ -60,8 +60,9 @@ struct VideoEnc : public TransCoderParam {
 };
 
 struct VideoRectangle : public TransCoderParam {
-    VideoRectangle(int32_t w, int32_t h) : TransCoderParam(TransCoderPublicParamType::VIDEO_RECTANGLE),
-        width(w), height(h) {}
+    VideoRectangle(int32_t w, int32_t h)
+        : TransCoderParam(TransCoderPublicParamType::VIDEO_RECTANGLE), width(w), height(h)
+    {}
     int32_t width;
     int32_t height;
 };
@@ -82,8 +83,9 @@ struct AudioBitRate : public TransCoderParam {
 };
 
 struct InputFilePath : public TransCoderParam {
-    explicit InputFilePath(const std::string &filePath) : TransCoderParam(TransCoderPublicParamType::INPUT_PATH),
-        path(filePath) {}
+    explicit InputFilePath(const std::string& filePath)
+        : TransCoderParam(TransCoderPublicParamType::INPUT_PATH), path(filePath)
+    {}
     std::string path;
 };
 
@@ -94,15 +96,17 @@ struct InputUrl : public TransCoderParam {
 
 struct InputFd : public TransCoderParam {
     explicit InputFd(int32_t inputFd, int64_t inputOffset, int64_t inputSize)
-        : TransCoderParam(TransCoderPublicParamType::INPUT_FD), fd(inputFd), offset(inputOffset), size(inputSize) {}
+        : TransCoderParam(TransCoderPublicParamType::INPUT_FD), fd(inputFd), offset(inputOffset), size(inputSize)
+    {}
     int32_t fd;
     int64_t offset;
     int64_t size;
 };
 
 struct OutputFilePath : public TransCoderParam {
-    explicit OutputFilePath(const std::string &filePath)
-        : TransCoderParam(TransCoderPublicParamType::OUTPUT_PATH), path(filePath) {}
+    explicit OutputFilePath(const std::string& filePath)
+        : TransCoderParam(TransCoderPublicParamType::OUTPUT_PATH), path(filePath)
+    {}
     std::string path;
 };
 

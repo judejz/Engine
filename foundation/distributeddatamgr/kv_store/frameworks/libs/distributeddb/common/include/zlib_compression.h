@@ -24,14 +24,14 @@ public:
     ZlibCompression();
     ~ZlibCompression() = default;
 
-    int Compress(const std::vector<uint8_t> &srcData, std::vector<uint8_t> &destData) const override;
-    int Uncompress(const std::vector<uint8_t> &srcData, std::vector<uint8_t> &destData, uint32_t destLen) const
-        override;
+    int Compress(const std::vector<uint8_t>& srcData, std::vector<uint8_t>& destData) const override;
+    int Uncompress(
+        const std::vector<uint8_t>& srcData, std::vector<uint8_t>& destData, uint32_t destLen) const override;
 
 protected:
     ZlibCompression(const ZlibCompression& compression) = delete;
-    ZlibCompression& operator= (const ZlibCompression& compression) = delete;
+    ZlibCompression& operator=(const ZlibCompression& compression) = delete;
 };
-}  // namespace DistributedDB
+} // namespace DistributedDB
 #endif // OMIT_ZLIB
 #endif // ZLIB_COMPRESSION_H

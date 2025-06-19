@@ -30,7 +30,7 @@ protected:
     ~MultiVerSyncEngine() override {};
 
     // Create a context
-    ISyncTaskContext *CreateSyncTaskContext() override;
+    ISyncTaskContext* CreateSyncTaskContext() override;
 
 private:
     DECLARE_OBJECT_TAG(MultiVerSyncEngine);

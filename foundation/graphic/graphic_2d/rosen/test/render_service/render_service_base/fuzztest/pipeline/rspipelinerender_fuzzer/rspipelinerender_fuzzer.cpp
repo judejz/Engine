@@ -68,7 +68,6 @@ bool RSPaintFilterCanvasFuzzTest(const uint8_t* data, size_t size)
     return true;
 }
 
-
 bool RSRecordingCanvasFuzzTest(const uint8_t* data, size_t size)
 {
     return true;

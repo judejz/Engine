@@ -24,11 +24,11 @@ namespace OHOS {
 namespace MediaAVCodec {
 class CodecListenerCallback : public MediaCodecCallback, public NoCopyable {
 public:
-    explicit CodecListenerCallback(const sptr<IStandardCodecListener> &listener);
+    explicit CodecListenerCallback(const sptr<IStandardCodecListener>& listener);
     virtual ~CodecListenerCallback();
 
     void OnError(AVCodecErrorType errorType, int32_t errorCode) override;
-    void OnOutputFormatChanged(const Format &format) override;
+    void OnOutputFormatChanged(const Format& format) override;
     void OnInputBufferAvailable(uint32_t index, std::shared_ptr<AVBuffer> buffer) override;
     void OnOutputBufferAvailable(uint32_t index, std::shared_ptr<AVBuffer> buffer) override;
 
@@ -38,18 +38,19 @@ private:
 
 class CodecListenerProxy : public IRemoteProxy<IStandardCodecListener>, public NoCopyable {
 public:
-    explicit CodecListenerProxy(const sptr<IRemoteObject> &impl);
+    explicit CodecListenerProxy(const sptr<IRemoteObject>& impl);
     virtual ~CodecListenerProxy();
 
     void OnError(AVCodecErrorType errorType, int32_t errorCode) override;
-    void OnOutputFormatChanged(const Format &format) override;
+    void OnOutputFormatChanged(const Format& format) override;
     void OnInputBufferAvailable(uint32_t index, std::shared_ptr<AVBuffer> buffer) override;
     void OnOutputBufferAvailable(uint32_t index, std::shared_ptr<AVBuffer> buffer) override;
 
-    bool InputBufferInfoFromParcel(uint32_t index, AVCodecBufferInfo &info, AVCodecBufferFlag &flag,
-                                   MessageParcel &data);
+    bool InputBufferInfoFromParcel(
+        uint32_t index, AVCodecBufferInfo& info, AVCodecBufferFlag& flag, MessageParcel& data);
     bool SetOutputBufferRenderTimestamp(uint32_t index, int64_t renderTimestampNs);
     void ClearListenerCache();
+
 private:
     static inline BrokerDelegator<CodecListenerProxy> delegator_;
     class CodecBufferCache;

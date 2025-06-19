@@ -39,7 +39,7 @@ public:
 class AVMemoryMock : public NoCopyable {
 public:
     virtual ~AVMemoryMock() = default;
-    virtual uint8_t *GetAddr() const = 0;
+    virtual uint8_t* GetAddr() const = 0;
     virtual int32_t GetSize() const = 0;
     virtual uint32_t GetFlags() const = 0;
     virtual int32_t Destory() = 0;
@@ -48,7 +48,7 @@ public:
 class __attribute__((visibility("default"))) SurfaceMockFactory {
 public:
     static std::shared_ptr<SurfaceMock> CreateSurface();
-    static std::shared_ptr<SurfaceMock> CreateSurface(sptr<Surface> &surface);
+    static std::shared_ptr<SurfaceMock> CreateSurface(sptr<Surface>& surface);
 
 private:
     SurfaceMockFactory() = delete;
@@ -58,6 +58,7 @@ private:
 class __attribute__((visibility("default"))) AVMemoryMockFactory {
 public:
     static std::shared_ptr<AVMemoryMock> CreateAVMemoryMock(int32_t size);
+
 private:
     AVMemoryMockFactory() = delete;
     ~AVMemoryMockFactory() = delete;

@@ -53,19 +53,9 @@ enum class ImageAnalyzerHolder {
     OTHERS,
 };
 
-enum class ImageAnalyzerState {
-    UNSUPPORTED = 0,
-    ONGOING,
-    STOPPED,
-    FINISHED
-};
+enum class ImageAnalyzerState { UNSUPPORTED = 0, ONGOING, STOPPED, FINISHED };
 
-enum class Status {
-    SELECTED = 0,
-    UNSELECTED,
-    MENU_SHOW,
-    MENU_HIDE
-};
+enum class Status { SELECTED = 0, UNSELECTED, MENU_SHOW, MENU_HIDE };
 
 struct TouchInfo {
     TouchPoint touchPoint;
@@ -79,7 +69,7 @@ struct PixelMapInfo {
 };
 
 struct AIButtonConfig {
-    std::vector<float> buttonOffset = {0.0f, 0.0f, 0.0f, 0.0f};
+    std::vector<float> buttonOffset = { 0.0f, 0.0f, 0.0f, 0.0f };
     bool isShow = true;
 };
 

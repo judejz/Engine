@@ -20,7 +20,7 @@
 #include "avsharedmemory_ipc.h"
 
 namespace {
-constexpr OHOS::HiviewDFX::HiLogLabel LABEL = {LOG_CORE, LOG_DOMAIN_SCREENCAPTURE, "ScreenCaptureControllerStub"};
+constexpr OHOS::HiviewDFX::HiLogLabel LABEL = { LOG_CORE, LOG_DOMAIN_SCREENCAPTURE, "ScreenCaptureControllerStub" };
 }
 
 namespace OHOS {
@@ -29,9 +29,9 @@ namespace Media {
 sptr<ScreenCaptureControllerStub> ScreenCaptureControllerStub::Create()
 {
     MEDIA_LOGI("ScreenCaptureControllerStub::Create() start");
-    sptr<ScreenCaptureControllerStub> screenCaptureControllerStub = new(std::nothrow) ScreenCaptureControllerStub();
-    CHECK_AND_RETURN_RET_LOG(screenCaptureControllerStub != nullptr, nullptr,
-        "failed to new ScreenCaptureControllerStub");
+    sptr<ScreenCaptureControllerStub> screenCaptureControllerStub = new (std::nothrow) ScreenCaptureControllerStub();
+    CHECK_AND_RETURN_RET_LOG(
+        screenCaptureControllerStub != nullptr, nullptr, "failed to new ScreenCaptureControllerStub");
 
     int32_t ret = screenCaptureControllerStub->Init();
     CHECK_AND_RETURN_RET_LOG(ret == MSERR_OK, nullptr, "failed to screenCapture controller stub init");
@@ -61,8 +61,8 @@ int32_t ScreenCaptureControllerStub::Init()
     return MSERR_OK;
 }
 
-int ScreenCaptureControllerStub::OnRemoteRequest(uint32_t code, MessageParcel &data, MessageParcel &reply,
-    MessageOption &option)
+int ScreenCaptureControllerStub::OnRemoteRequest(
+    uint32_t code, MessageParcel& data, MessageParcel& reply, MessageOption& option)
 {
     MEDIA_LOGD("ScreenCaptureControllerStub: OnRemoteRequest of code: %{public}u is received", code);
 
@@ -95,7 +95,7 @@ int32_t ScreenCaptureControllerStub::DestroyStub()
     return MSERR_OK;
 }
 
-int32_t ScreenCaptureControllerStub::DestroyStub(MessageParcel &data, MessageParcel &reply)
+int32_t ScreenCaptureControllerStub::DestroyStub(MessageParcel& data, MessageParcel& reply)
 {
     (void)data;
     reply.WriteInt32(DestroyStub());
@@ -105,16 +105,16 @@ int32_t ScreenCaptureControllerStub::DestroyStub(MessageParcel &data, MessagePar
 int32_t ScreenCaptureControllerStub::ReportAVScreenCaptureUserChoice(int32_t sessionId, std::string choice)
 {
     MEDIA_LOGI("ScreenCaptureControllerStub::ReportAVScreenCaptureUserChoice start 2");
-    CHECK_AND_RETURN_RET_LOG(screenCaptureControllerServer_ != nullptr, false,
-        "screen capture controller server is nullptr");
+    CHECK_AND_RETURN_RET_LOG(
+        screenCaptureControllerServer_ != nullptr, false, "screen capture controller server is nullptr");
     return screenCaptureControllerServer_->ReportAVScreenCaptureUserChoice(sessionId, choice);
 }
 
-int32_t ScreenCaptureControllerStub::ReportAVScreenCaptureUserChoice(MessageParcel &data, MessageParcel &reply)
+int32_t ScreenCaptureControllerStub::ReportAVScreenCaptureUserChoice(MessageParcel& data, MessageParcel& reply)
 {
     MEDIA_LOGI("ScreenCaptureControllerStub::ReportAVScreenCaptureUserChoice start 1");
-    CHECK_AND_RETURN_RET_LOG(screenCaptureControllerServer_ != nullptr, MSERR_INVALID_STATE,
-        "screen capture controller server is nullptr");
+    CHECK_AND_RETURN_RET_LOG(
+        screenCaptureControllerServer_ != nullptr, MSERR_INVALID_STATE, "screen capture controller server is nullptr");
     (void)data;
     int32_t sessionId = data.ReadInt32();
     std::string choice = data.ReadString();
@@ -122,7 +122,6 @@ int32_t ScreenCaptureControllerStub::ReportAVScreenCaptureUserChoice(MessageParc
     reply.WriteInt32(ret);
     return MSERR_OK;
 }
-
 
 } // namespace Media
 } // namespace OHOS

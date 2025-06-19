@@ -34,20 +34,21 @@ namespace MediaAVCodec {
 class AVBufferMock : public NoCopyable {
 public:
     virtual ~AVBufferMock() = default;
-    virtual uint8_t *GetAddr() = 0;
+    virtual uint8_t* GetAddr() = 0;
     virtual int32_t GetCapacity() = 0;
-    virtual int32_t GetBufferAttr(OH_AVCodecBufferAttr &attr) = 0;
-    virtual int32_t SetBufferAttr(const OH_AVCodecBufferAttr &attr) = 0;
+    virtual int32_t GetBufferAttr(OH_AVCodecBufferAttr& attr) = 0;
+    virtual int32_t SetBufferAttr(const OH_AVCodecBufferAttr& attr) = 0;
     virtual std::shared_ptr<FormatMock> GetParameter() = 0;
-    virtual int32_t SetParameter(const std::shared_ptr<FormatMock> &format) = 0;
+    virtual int32_t SetParameter(const std::shared_ptr<FormatMock>& format) = 0;
     virtual sptr<SurfaceBuffer> GetNativeBuffer() = 0;
     virtual int32_t Destroy() = 0;
 };
 
 class __attribute__((visibility("default"))) AVBufferMockFactory {
 public:
-    static std::shared_ptr<AVBufferMock> CreateAVBuffer(const int32_t &capacity);
+    static std::shared_ptr<AVBufferMock> CreateAVBuffer(const int32_t& capacity);
     static std::shared_ptr<AVBufferMock> CreateAVBuffer(std::shared_ptr<AVBuffer> buffer);
+
 private:
     AVBufferMockFactory() = delete;
     ~AVBufferMockFactory() = delete;

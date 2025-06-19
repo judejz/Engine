@@ -21,14 +21,14 @@
 #include "monitor_error.h"
 
 namespace {
-constexpr OHOS::HiviewDFX::HiLogLabel LABEL = {LOG_CORE, LOG_DOMAIN_FOUNDATION, "AudioMemo"};
+constexpr OHOS::HiviewDFX::HiLogLabel LABEL = { LOG_CORE, LOG_DOMAIN_FOUNDATION, "AudioMemo" };
 }
 
 namespace OHOS {
 namespace Media {
 namespace MediaMonitor {
 
-void AudioMemo::UpdataRouteInfo(std::shared_ptr<EventBean> &bean)
+void AudioMemo::UpdataRouteInfo(std::shared_ptr<EventBean>& bean)
 {
     MEDIA_LOG_D("Begin updata perferred device");
     if (bean == nullptr) {
@@ -60,7 +60,7 @@ void AudioMemo::UpdataRouteInfo(std::shared_ptr<EventBean> &bean)
     }
 }
 
-int32_t AudioMemo::GetAudioRouteMsg(std::map<PerferredType, std::shared_ptr<MonitorDeviceInfo>> &perferredDevices)
+int32_t AudioMemo::GetAudioRouteMsg(std::map<PerferredType, std::shared_ptr<MonitorDeviceInfo>>& perferredDevices)
 {
     MEDIA_LOG_D("Begin get perferred device");
     std::lock_guard<std::mutex> lockEventMap(perferredDeviceMutex_);
@@ -68,7 +68,7 @@ int32_t AudioMemo::GetAudioRouteMsg(std::map<PerferredType, std::shared_ptr<Moni
     return SUCCESS;
 }
 
-PerferredType AudioMemo::GetPerferredType(std::shared_ptr<EventBean> &bean)
+PerferredType AudioMemo::GetPerferredType(std::shared_ptr<EventBean>& bean)
 {
     if (bean->GetIntValue("IS_PLAYBACK")) {
         return GetPerferredRenderType(bean->GetIntValue("STREAM_TYPE"));
@@ -90,8 +90,7 @@ PerferredType AudioMemo::GetPerferredRenderType(int32_t streamUsage)
 
 PerferredType AudioMemo::GetPerferredCaptureType(int32_t audioScene)
 {
-    if (audioScene == AudioStandard::AUDIO_SCENE_PHONE_CALL ||
-        audioScene == AudioStandard::AUDIO_SCENE_PHONE_CHAT ||
+    if (audioScene == AudioStandard::AUDIO_SCENE_PHONE_CALL || audioScene == AudioStandard::AUDIO_SCENE_PHONE_CHAT ||
         audioScene == AudioStandard::SOURCE_TYPE_VOICE_COMMUNICATION) {
         return CALL_CAPTURE;
     } else {
@@ -99,7 +98,7 @@ PerferredType AudioMemo::GetPerferredCaptureType(int32_t audioScene)
     }
 }
 
-void AudioMemo::WriteInfo(int32_t fd, std::string &dumpString)
+void AudioMemo::WriteInfo(int32_t fd, std::string& dumpString)
 {
     if (fd != -1) {
         std::lock_guard<std::mutex> lockEventMap(perferredDeviceMutex_);
@@ -108,7 +107,7 @@ void AudioMemo::WriteInfo(int32_t fd, std::string &dumpString)
             return;
         }
         dumpString += "Perferred Device\n";
-        for (auto &it : perferredDevices_) {
+        for (auto& it : perferredDevices_) {
             dumpString += "    perferred type: " + GetPerferredNameFromType(it.first) + "\n";
             dumpString += "    device type: " + std::to_string(it.second->deviceType_) + "\n";
             dumpString += "\n";
@@ -116,7 +115,7 @@ void AudioMemo::WriteInfo(int32_t fd, std::string &dumpString)
     }
 }
 
-std::string AudioMemo::GetPerferredNameFromType(const PerferredType &type)
+std::string AudioMemo::GetPerferredNameFromType(const PerferredType& type)
 {
     std::string perferredName = "";
     switch (type) {

@@ -805,7 +805,6 @@ private:
 
 struct ParticleOption {
 public:
-
     const EmitterOption& GetEmitterOption() const
     {
         return emitter_;

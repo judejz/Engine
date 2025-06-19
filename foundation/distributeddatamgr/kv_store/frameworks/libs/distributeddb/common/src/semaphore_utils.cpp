@@ -23,18 +23,14 @@ using std::lock_guard;
 using std::mutex;
 using std::condition_variable;
 
-SemaphoreUtils::SemaphoreUtils(int count)
-    : count_(count)
-{}
+SemaphoreUtils::SemaphoreUtils(int count) : count_(count) {}
 
-SemaphoreUtils::~SemaphoreUtils()
-{}
+SemaphoreUtils::~SemaphoreUtils() {}
 
 bool SemaphoreUtils::WaitSemaphore(int waitSecond)
 {
     unique_lock<mutex> lock(lockMutex_);
-    bool result = cv_.wait_for(lock, std::chrono::seconds(waitSecond),
-        [this] { return CompareCount(); });
+    bool result = cv_.wait_for(lock, std::chrono::seconds(waitSecond), [this] { return CompareCount(); });
     if (result == true) {
         --count_;
     }

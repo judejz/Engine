@@ -35,7 +35,7 @@ public:
      * @return The shared pointer of AVBuffer.
      * @since 4.1
      */
-    static std::shared_ptr<AVBuffer> CreateAVBuffer(const AVBufferConfig &config);
+    static std::shared_ptr<AVBuffer> CreateAVBuffer(const AVBufferConfig& config);
 
     /**
      * @brief Create the AVBuffer by allocator.
@@ -45,8 +45,8 @@ public:
      * @return The shared pointer of AVBuffer.
      * @since 4.1
      */
-    static std::shared_ptr<AVBuffer> CreateAVBuffer(std::shared_ptr<AVAllocator> allocator, int32_t capacity = 0,
-                                                    int32_t align = 0);
+    static std::shared_ptr<AVBuffer> CreateAVBuffer(
+        std::shared_ptr<AVAllocator> allocator, int32_t capacity = 0, int32_t align = 0);
 
     /**
      * @brief Create the AVBuffer by alloced memory.
@@ -56,7 +56,7 @@ public:
      * @return The shared pointer of AVBuffer.
      * @since 4.1
      */
-    static std::shared_ptr<AVBuffer> CreateAVBuffer(uint8_t *ptr, int32_t capacity, int32_t size = 0);
+    static std::shared_ptr<AVBuffer> CreateAVBuffer(uint8_t* ptr, int32_t capacity, int32_t size = 0);
 
     /**
      * @brief Create the AVBuffer by surface buffer.
@@ -78,7 +78,7 @@ public:
      * @return The config struct of AVBuffer.
      * @since 4.1
      */
-    const AVBufferConfig &GetConfig();
+    const AVBufferConfig& GetConfig();
 
     /**
      * @brief Get the unique identifier of buffer.
@@ -93,7 +93,7 @@ public:
      * @return Whether the writing was successful.
      * @since 4.1
      */
-    bool WriteToMessageParcel(MessageParcel &parcel);
+    bool WriteToMessageParcel(MessageParcel& parcel);
 
     /**
      * @brief Read buffer info from MessageParcel.
@@ -103,7 +103,7 @@ public:
      * @return Whether the reading was successful.
      * @since 4.1
      */
-    bool ReadFromMessageParcel(MessageParcel &parcel, bool isSurfaceBuffer = false);
+    bool ReadFromMessageParcel(MessageParcel& parcel, bool isSurfaceBuffer = false);
 
     using MetaData = std::vector<uint8_t>;
 
@@ -117,7 +117,7 @@ public:
 private:
     AVBuffer();
     Status Init(std::shared_ptr<AVAllocator> allocator, int32_t capacity = 0, int32_t align = 0);
-    Status Init(uint8_t *ptr, int32_t capacity, int32_t size = 0);
+    Status Init(uint8_t* ptr, int32_t capacity, int32_t size = 0);
     Status Init(sptr<SurfaceBuffer> surfaceBuffer);
     AVBufferConfig config_;
 };
@@ -196,7 +196,7 @@ public:
      * @return The pointer of memory's address.
      * @since 4.1
      */
-    virtual uint8_t *GetAddr();
+    virtual uint8_t* GetAddr();
 
     /**
      * @brief Writing data to memory.
@@ -207,7 +207,7 @@ public:
      * @return The length of the actual written data.
      * @since 4.1
      */
-    virtual int32_t Write(const uint8_t *in, int32_t writeSize, int32_t position = INVALID_POSITION);
+    virtual int32_t Write(const uint8_t* in, int32_t writeSize, int32_t position = INVALID_POSITION);
 
     /**
      * @brief Reading data from memory.
@@ -217,7 +217,7 @@ public:
      * @return The length of the actual read data.
      * @since 4.1
      */
-    virtual int32_t Read(uint8_t *out, int32_t readSize, int32_t position = INVALID_POSITION);
+    virtual int32_t Read(uint8_t* out, int32_t readSize, int32_t position = INVALID_POSITION);
 
     /**
      * @brief Set the memory's used size to zero.
@@ -236,30 +236,30 @@ public:
 protected:
     AVMemory();
     virtual Status Init();
-    virtual Status Init(MessageParcel &parcel);
-    virtual Status InitSurfaceBuffer(MessageParcel &parcel);
+    virtual Status Init(MessageParcel& parcel);
+    virtual Status InitSurfaceBuffer(MessageParcel& parcel);
     virtual Status InitSurfaceBuffer(sptr<SurfaceBuffer> surfaceBuffer);
-    virtual bool WriteToMessageParcel(MessageParcel &parcel);
-    virtual bool ReadFromMessageParcel(MessageParcel &parcel);
+    virtual bool WriteToMessageParcel(MessageParcel& parcel);
+    virtual bool ReadFromMessageParcel(MessageParcel& parcel);
 
-    bool ReadCommonFromMessageParcel(MessageParcel &parcel);
-    bool SkipCommonFromMessageParcel(MessageParcel &parcel);
-    bool WriteCommonToMessageParcel(MessageParcel &parcel);
+    bool ReadCommonFromMessageParcel(MessageParcel& parcel);
+    bool SkipCommonFromMessageParcel(MessageParcel& parcel);
+    bool WriteCommonToMessageParcel(MessageParcel& parcel);
 
     int32_t capacity_ = 0;
     int32_t align_;
 
     int32_t offset_;
     int32_t size_;
-    uint8_t *base_;
+    uint8_t* base_;
     uint64_t uid_;
     std::shared_ptr<AVAllocator> allocator_;
 
 private:
-    static std::shared_ptr<AVMemory> CreateAVMemory(std::shared_ptr<AVAllocator> allocator,
-                                                    int32_t capacity = 0, int32_t align = 0);
-    static std::shared_ptr<AVMemory> CreateAVMemory(uint8_t *ptr, int32_t capacity, int32_t size);
-    static std::shared_ptr<AVMemory> CreateAVMemory(MessageParcel &parcel, bool isSurfaceBuffer = false);
+    static std::shared_ptr<AVMemory> CreateAVMemory(
+        std::shared_ptr<AVAllocator> allocator, int32_t capacity = 0, int32_t align = 0);
+    static std::shared_ptr<AVMemory> CreateAVMemory(uint8_t* ptr, int32_t capacity, int32_t size);
+    static std::shared_ptr<AVMemory> CreateAVMemory(MessageParcel& parcel, bool isSurfaceBuffer = false);
     static std::shared_ptr<AVMemory> CreateAVMemory(sptr<SurfaceBuffer> surfaceBuffer);
 };
 } // namespace Media

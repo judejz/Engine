@@ -28,54 +28,53 @@ using namespace OHOS::MediaAVCodec;
 using namespace std;
 
 namespace OHOS {
-    namespace MediaAVCodec {
-        void OnError(OH_AVCodec* codec, int32_t errorCode, void* userData)
-        {
-            (void)codec;
-            (void)errorCode;
-            (void)userData;
-            cout << "Error received, errorCode:" << errorCode << endl;
-        }
-
-        void OnOutputFormatChanged(OH_AVCodec* codec, OH_AVFormat* format, void* userData)
-        {
-            (void)codec;
-            (void)format;
-            (void)userData;
-            cout << "OnOutputFormatChanged received" << endl;
-        }
-
-        void OnInputBufferAvailable(OH_AVCodec* codec, uint32_t index, OH_AVMemory* data, void* userData)
-        {
-            (void)codec;
-            AEncSignal* signal_ = static_cast<AEncSignal*>(userData);
-            cout << "OnInputBufferAvailable received, index:" << index << endl;
-            unique_lock<mutex> lock(signal_->inMutex_);
-            signal_->inQueue_.push(index);
-            signal_->inBufferQueue_.push(data);
-            signal_->inCond_.notify_all();
-        }
-
-        void OnOutputBufferAvailable(OH_AVCodec* codec, uint32_t index,
-            OH_AVMemory* data, OH_AVCodecBufferAttr* attr, void* userData)
-        {
-            (void)codec;
-            AEncSignal* signal_ = static_cast<AEncSignal*>(userData);
-            cout << "OnOutputBufferAvailable received, index:" << index << endl;
-            unique_lock<mutex> lock(signal_->outMutex_);
-            signal_->outQueue_.push(index);
-            signal_->outBufferQueue_.push(data);
-            if (attr) {
-                cout << "OnOutputBufferAvailable received, index:" << index <<
-                    ", attr->size:" << attr->size << endl;
-                signal_->attrQueue_.push(*attr);
-            } else {
-                cout << "OnOutputBufferAvailable error, attr is nullptr!" << endl;
-            }
-            signal_->outCond_.notify_all();
-        }
-    }
+namespace MediaAVCodec {
+void OnError(OH_AVCodec* codec, int32_t errorCode, void* userData)
+{
+    (void)codec;
+    (void)errorCode;
+    (void)userData;
+    cout << "Error received, errorCode:" << errorCode << endl;
 }
+
+void OnOutputFormatChanged(OH_AVCodec* codec, OH_AVFormat* format, void* userData)
+{
+    (void)codec;
+    (void)format;
+    (void)userData;
+    cout << "OnOutputFormatChanged received" << endl;
+}
+
+void OnInputBufferAvailable(OH_AVCodec* codec, uint32_t index, OH_AVMemory* data, void* userData)
+{
+    (void)codec;
+    AEncSignal* signal_ = static_cast<AEncSignal*>(userData);
+    cout << "OnInputBufferAvailable received, index:" << index << endl;
+    unique_lock<mutex> lock(signal_->inMutex_);
+    signal_->inQueue_.push(index);
+    signal_->inBufferQueue_.push(data);
+    signal_->inCond_.notify_all();
+}
+
+void OnOutputBufferAvailable(
+    OH_AVCodec* codec, uint32_t index, OH_AVMemory* data, OH_AVCodecBufferAttr* attr, void* userData)
+{
+    (void)codec;
+    AEncSignal* signal_ = static_cast<AEncSignal*>(userData);
+    cout << "OnOutputBufferAvailable received, index:" << index << endl;
+    unique_lock<mutex> lock(signal_->outMutex_);
+    signal_->outQueue_.push(index);
+    signal_->outBufferQueue_.push(data);
+    if (attr) {
+        cout << "OnOutputBufferAvailable received, index:" << index << ", attr->size:" << attr->size << endl;
+        signal_->attrQueue_.push(*attr);
+    } else {
+        cout << "OnOutputBufferAvailable error, attr is nullptr!" << endl;
+    }
+    signal_->outCond_.notify_all();
+}
+} // namespace MediaAVCodec
+} // namespace OHOS
 
 AudioEncoderDemo::AudioEncoderDemo()
 {
@@ -101,7 +100,7 @@ OH_AVCodec* AudioEncoderDemo::NativeCreateByName(const char* name)
     return OH_AudioEncoder_CreateByName(name);
 }
 
-OH_AVErrCode AudioEncoderDemo::NativeDestroy(OH_AVCodec *codec)
+OH_AVErrCode AudioEncoderDemo::NativeDestroy(OH_AVCodec* codec)
 {
     stopThread();
     return OH_AudioEncoder_Destroy(codec);
@@ -163,8 +162,7 @@ OH_AVErrCode AudioEncoderDemo::NativeSetParameter(OH_AVCodec* codec, OH_AVFormat
     return OH_AudioEncoder_SetParameter(codec, format);
 }
 
-OH_AVErrCode AudioEncoderDemo::NativePushInputData(OH_AVCodec* codec, uint32_t index,
-    OH_AVCodecBufferAttr attr)
+OH_AVErrCode AudioEncoderDemo::NativePushInputData(OH_AVCodec* codec, uint32_t index, OH_AVCodecBufferAttr attr)
 {
     return OH_AudioEncoder_PushInputData(codec, index, attr);
 }
@@ -198,33 +196,38 @@ void AudioEncoderDemo::stopThread()
         outputLoop_ = nullptr;
     }
 
-    while (!signal_->inQueue_.empty()) signal_->inQueue_.pop();
-    while (!signal_->outQueue_.empty()) signal_->outQueue_.pop();
-    while (!signal_->inBufferQueue_.empty()) signal_->inBufferQueue_.pop();
-    while (!signal_->outBufferQueue_.empty()) signal_->outBufferQueue_.pop();
-    while (!signal_->attrQueue_.empty()) signal_->attrQueue_.pop();
+    while (!signal_->inQueue_.empty())
+        signal_->inQueue_.pop();
+    while (!signal_->outQueue_.empty())
+        signal_->outQueue_.pop();
+    while (!signal_->inBufferQueue_.empty())
+        signal_->inBufferQueue_.pop();
+    while (!signal_->outBufferQueue_.empty())
+        signal_->outBufferQueue_.pop();
+    while (!signal_->attrQueue_.empty())
+        signal_->attrQueue_.pop();
 
-    while (!inIndexQueue_.empty()) inIndexQueue_.pop();
-    while (!inBufQueue_.empty()) inBufQueue_.pop();
-    while (!outIndexQueue_.empty()) outIndexQueue_.pop();
+    while (!inIndexQueue_.empty())
+        inIndexQueue_.pop();
+    while (!inBufQueue_.empty())
+        inBufQueue_.pop();
+    while (!outIndexQueue_.empty())
+        outIndexQueue_.pop();
 }
-
 
 void AudioEncoderDemo::updateInputData()
 {
     while (isRunning_.load()) {
         unique_lock<mutex> lock(signal_->inMutex_);
-        signal_->inCond_.wait(lock, [this]() {
-            return (signal_->inQueue_.size() > 0 || !isRunning_.load());
-            });
+        signal_->inCond_.wait(lock, [this]() { return (signal_->inQueue_.size() > 0 || !isRunning_.load()); });
 
         if (!isRunning_.load()) {
             cout << "input wait to stop, exit" << endl;
             break;
         }
 
-        cout << "inQueue_ size is " << signal_->inQueue_.size() <<
-            ", inputBuf size is " << signal_->inBufferQueue_.size() << endl;
+        cout << "inQueue_ size is " << signal_->inQueue_.size() << ", inputBuf size is "
+             << signal_->inBufferQueue_.size() << endl;
         uint32_t inputIndex = signal_->inQueue_.front();
         inIndexQueue_.push(inputIndex);
         signal_->inQueue_.pop();
@@ -240,16 +243,14 @@ void AudioEncoderDemo::updateOutputData()
 {
     while (isRunning_.load()) {
         unique_lock<mutex> lock(signal_->outMutex_);
-        signal_->outCond_.wait(lock, [this]() {
-            return (signal_->outQueue_.size() > 0 || !isRunning_.load());
-            });
+        signal_->outCond_.wait(lock, [this]() { return (signal_->outQueue_.size() > 0 || !isRunning_.load()); });
 
         if (!isRunning_.load()) {
             cout << "output wait to stop, exit" << endl;
             break;
         }
-        cout << "outQueue_ size is " << signal_->outQueue_.size() << ", outBufferQueue_ size is " <<
-            signal_->outBufferQueue_.size() << ", attrQueue_ size is " << signal_->attrQueue_.size() << endl;
+        cout << "outQueue_ size is " << signal_->outQueue_.size() << ", outBufferQueue_ size is "
+             << signal_->outBufferQueue_.size() << ", attrQueue_ size is " << signal_->attrQueue_.size() << endl;
         uint32_t outputIndex = signal_->outQueue_.front();
         outIndexQueue_.push(outputIndex);
         signal_->outBufferQueue_.pop();
@@ -261,7 +262,8 @@ void AudioEncoderDemo::updateOutputData()
 
 uint32_t AudioEncoderDemo::NativeGetInputIndex()
 {
-    while (inIndexQueue_.empty()) sleep(1);
+    while (inIndexQueue_.empty())
+        sleep(1);
     uint32_t inputIndex = inIndexQueue_.front();
     inIndexQueue_.pop();
     return inputIndex;
@@ -269,7 +271,8 @@ uint32_t AudioEncoderDemo::NativeGetInputIndex()
 
 uint8_t* AudioEncoderDemo::NativeGetInputBuf()
 {
-    while (inBufQueue_.empty()) sleep(1);
+    while (inBufQueue_.empty())
+        sleep(1);
     uint8_t* inputBuf = inBufQueue_.front();
     inBufQueue_.pop();
     return inputBuf;
@@ -337,9 +340,7 @@ void AudioEncoderDemo::NativeInputFunc()
         int32_t ret = AVCS_ERR_OK;
         unique_lock<mutex> lock(signal_->inMutex_);
         cout << "input wait !!!" << endl;
-        signal_->inCond_.wait(lock, [this]() {
-            return (signal_->inQueue_.size() > 0 || !isRunning_.load());
-            });
+        signal_->inCond_.wait(lock, [this]() { return (signal_->inQueue_.size() > 0 || !isRunning_.load()); });
 
         if (!isRunning_.load()) {
             break;
@@ -359,8 +360,7 @@ void AudioEncoderDemo::NativeInputFunc()
             break;
         }
         gettimeofday(&inputEnd, NULL);
-        otherTime += (inputEnd.tv_sec - inputStart.tv_sec) +
-            (inputEnd.tv_usec - inputStart.tv_usec) / DEFAULT_TIME_NUM;
+        otherTime += (inputEnd.tv_sec - inputStart.tv_sec) + (inputEnd.tv_usec - inputStart.tv_usec) / DEFAULT_TIME_NUM;
 
         NativePushInput(index);
 
@@ -394,8 +394,8 @@ void AudioEncoderDemo::NativeGetDescription()
     }
 }
 
-void AudioEncoderDemo::NativeWriteOutput(std::ofstream &outputFile, uint32_t index,
-    OH_AVCodecBufferAttr attr, OH_AVMemory* data)
+void AudioEncoderDemo::NativeWriteOutput(
+    std::ofstream& outputFile, uint32_t index, OH_AVCodecBufferAttr attr, OH_AVMemory* data)
 {
     gettimeofday(&outputStart, NULL);
     if (data != nullptr) {
@@ -403,8 +403,7 @@ void AudioEncoderDemo::NativeWriteOutput(std::ofstream &outputFile, uint32_t ind
         outputFile.write(reinterpret_cast<char*>(OH_AVMemory_GetAddr(data)), attr.size);
     }
     gettimeofday(&outputEnd, NULL);
-    otherTime += (outputEnd.tv_sec - outputStart.tv_sec) +
-        (outputEnd.tv_usec - outputStart.tv_usec) / DEFAULT_TIME_NUM;
+    otherTime += (outputEnd.tv_sec - outputStart.tv_sec) + (outputEnd.tv_usec - outputStart.tv_usec) / DEFAULT_TIME_NUM;
 
     cout << "attr.flags: " << attr.flags << endl;
     if (attr.flags == AVCODEC_BUFFER_FLAGS_EOS || attr.size == 0) {
@@ -412,7 +411,6 @@ void AudioEncoderDemo::NativeWriteOutput(std::ofstream &outputFile, uint32_t ind
         isRunning_.store(false);
     }
 }
-
 
 void AudioEncoderDemo::NativeOutputFunc()
 {
@@ -424,9 +422,7 @@ void AudioEncoderDemo::NativeOutputFunc()
     while (isRunning_.load()) {
         unique_lock<mutex> lock(signal_->outMutex_);
         cout << "output wait !!!" << endl;
-        signal_->outCond_.wait(lock, [this]() {
-            return (signal_->outQueue_.size() > 0 || !isRunning_.load());
-            });
+        signal_->outCond_.wait(lock, [this]() { return (signal_->outQueue_.size() > 0 || !isRunning_.load()); });
 
         if (!isRunning_.load()) {
             cout << "wait to stop, exit" << endl;
@@ -529,15 +525,20 @@ void AudioEncoderDemo::NativeStopAndClear()
     result = OH_AudioEncoder_Stop(audioEnc_);
     cout << "Stop ret is: " << result << endl;
 
-    while (!signal_->inQueue_.empty()) signal_->inQueue_.pop();
-    while (!signal_->outQueue_.empty()) signal_->outQueue_.pop();
-    while (!signal_->inBufferQueue_.empty()) signal_->inBufferQueue_.pop();
-    while (!signal_->outBufferQueue_.empty()) signal_->outBufferQueue_.pop();
-    while (!signal_->attrQueue_.empty()) signal_->attrQueue_.pop();
+    while (!signal_->inQueue_.empty())
+        signal_->inQueue_.pop();
+    while (!signal_->outQueue_.empty())
+        signal_->outQueue_.pop();
+    while (!signal_->inBufferQueue_.empty())
+        signal_->inBufferQueue_.pop();
+    while (!signal_->outBufferQueue_.empty())
+        signal_->outBufferQueue_.pop();
+    while (!signal_->attrQueue_.empty())
+        signal_->attrQueue_.pop();
 }
 
-void AudioEncoderDemo::NativeRunCase(std::string inputFile, std::string outputFile,
-    const char* name, OH_AVFormat* format)
+void AudioEncoderDemo::NativeRunCase(
+    std::string inputFile, std::string outputFile, const char* name, OH_AVFormat* format)
 {
     inputFilePath = inputFile;
     outputFilePath = outputFile;
@@ -557,9 +558,8 @@ void AudioEncoderDemo::NativeRunCase(std::string inputFile, std::string outputFi
     }
 }
 
-
-void AudioEncoderDemo::NativeRunCaseWithoutCreate(OH_AVCodec* handle, std::string inputFile,
-    std::string outputFile, OH_AVFormat* format, const char* name, bool needConfig)
+void AudioEncoderDemo::NativeRunCaseWithoutCreate(OH_AVCodec* handle, std::string inputFile, std::string outputFile,
+    OH_AVFormat* format, const char* name, bool needConfig)
 {
     inputFilePath = inputFile;
     outputFilePath = outputFile;
@@ -615,9 +615,8 @@ void AudioEncoderDemo::NativeRunCaseWithoutCreate(OH_AVCodec* handle, std::strin
     }
 }
 
-
-void AudioEncoderDemo::NativeRunCasePerformance(std::string inputFile, std::string outputFile,
-    const char* name, OH_AVFormat* format)
+void AudioEncoderDemo::NativeRunCasePerformance(
+    std::string inputFile, std::string outputFile, const char* name, OH_AVFormat* format)
 {
     inputFilePath = inputFile;
     outputFilePath = outputFile;
@@ -636,12 +635,11 @@ void AudioEncoderDemo::NativeRunCasePerformance(std::string inputFile, std::stri
     cout << "Destroy ret is: " << result << endl;
 
     gettimeofday(&endTime, NULL);
-    totalTime = (endTime.tv_sec - startTime.tv_sec) +
-        (endTime.tv_usec - startTime.tv_usec) / DEFAULT_TIME_NUM - otherTime;
+    totalTime =
+        (endTime.tv_sec - startTime.tv_sec) + (endTime.tv_usec - startTime.tv_usec) / DEFAULT_TIME_NUM - otherTime;
 
     cout << "cur decoder is " << name << ", total time is " << totalTime << endl;
 }
-
 
 void AudioEncoderDemo::NativeRunCaseFlush(std::string inputFile, std::string outputFileFirst,
     std::string outputFileSecond, const char* name, OH_AVFormat* format)
@@ -725,9 +723,8 @@ void AudioEncoderDemo::NativeRunCaseReset(std::string inputFile, std::string out
     cout << "Destroy ret is: " << result << endl;
 }
 
-
-OH_AVFormat* AudioEncoderDemo::NativeRunCaseGetOutputDescription(std::string inputFile,
-    std::string outputFile, const char* name, OH_AVFormat* format)
+OH_AVFormat* AudioEncoderDemo::NativeRunCaseGetOutputDescription(
+    std::string inputFile, std::string outputFile, const char* name, OH_AVFormat* format)
 {
     inputFilePath = inputFile;
     outputFilePath = outputFile;
@@ -760,9 +757,7 @@ void AudioEncoderDemo::TestOutputFunc()
     while (isRunning_.load()) {
         unique_lock<mutex> lock(signal_->outMutex_);
         cout << "output wait !!!" << endl;
-        signal_->outCond_.wait(lock, [this]() {
-            return (signal_->outQueue_.size() > 0 || !isRunning_.load());
-            });
+        signal_->outCond_.wait(lock, [this]() { return (signal_->outQueue_.size() > 0 || !isRunning_.load()); });
 
         if (!isRunning_.load()) {
             cout << "wait to stop, exit" << endl;
@@ -801,8 +796,7 @@ void AudioEncoderDemo::TestOutputFunc()
     outputFile.close();
 }
 
-void AudioEncoderDemo::TestRunCase(std::string inputFile, std::string outputFile,
-    const char* name, OH_AVFormat* format)
+void AudioEncoderDemo::TestRunCase(std::string inputFile, std::string outputFile, const char* name, OH_AVFormat* format)
 {
     inputFilePath = inputFile;
     outputFilePath = outputFile;
@@ -854,7 +848,6 @@ void AudioEncoderDemo::TestRunCase(std::string inputFile, std::string outputFile
     result = OH_AudioEncoder_Destroy(audioEnc_);
     cout << "Destroy ret is: " << result << endl;
 }
-
 
 // inner
 int32_t AudioEncoderDemo::InnerCreateByMime(const std::string& mime)
@@ -1010,8 +1003,7 @@ int32_t AudioEncoderDemo::InnerDestroy()
     return ret;
 }
 
-int32_t AudioEncoderDemo::InnerQueueInputBuffer(uint32_t index, AVCodecBufferInfo info,
-    AVCodecBufferFlag flag)
+int32_t AudioEncoderDemo::InnerQueueInputBuffer(uint32_t index, AVCodecBufferInfo info, AVCodecBufferFlag flag)
 {
     cout << "InnerQueueInputBuffer" << endl;
     return inneraudioEnc_->QueueInputBuffer(index, info, flag);
@@ -1048,12 +1040,18 @@ void AudioEncoderDemo::InnerStopThread()
         outputLoop_ = nullptr;
     }
 
-    while (!innersignal_->inQueue_.empty()) innersignal_->inQueue_.pop();
-    while (!innersignal_->outQueue_.empty()) innersignal_->outQueue_.pop();
-    while (!innersignal_->infoQueue_.empty()) innersignal_->infoQueue_.pop();
-    while (!innersignal_->flagQueue_.empty()) innersignal_->flagQueue_.pop();
-    while (!innersignal_->inInnerBufQueue_.empty()) innersignal_->inInnerBufQueue_.pop();
-    while (!innersignal_->outInnerBufQueue_.empty()) innersignal_->outInnerBufQueue_.pop();
+    while (!innersignal_->inQueue_.empty())
+        innersignal_->inQueue_.pop();
+    while (!innersignal_->outQueue_.empty())
+        innersignal_->outQueue_.pop();
+    while (!innersignal_->infoQueue_.empty())
+        innersignal_->infoQueue_.pop();
+    while (!innersignal_->flagQueue_.empty())
+        innersignal_->flagQueue_.pop();
+    while (!innersignal_->inInnerBufQueue_.empty())
+        innersignal_->inInnerBufQueue_.pop();
+    while (!innersignal_->outInnerBufQueue_.empty())
+        innersignal_->outInnerBufQueue_.pop();
 }
 
 void AudioEncoderDemo::InnerHandleEOS(const uint32_t& index)
@@ -1079,9 +1077,8 @@ void AudioEncoderDemo::InnerInputFunc()
     }
     while (isRunning_.load()) {
         std::unique_lock<std::mutex> lock(innersignal_->inMutex_);
-        innersignal_->inCond_.wait(lock, [this]() {
-            return (innersignal_->inQueue_.size() > 0 || !isRunning_.load());
-            });
+        innersignal_->inCond_.wait(
+            lock, [this]() { return (innersignal_->inQueue_.size() > 0 || !isRunning_.load()); });
         if (!isRunning_.load()) {
             break;
         }
@@ -1133,9 +1130,8 @@ void AudioEncoderDemo::InnerOutputFunc()
     }
     while (isRunning_.load()) {
         unique_lock<mutex> lock(innersignal_->outMutex_);
-        innersignal_->outCond_.wait(lock, [this]() {
-            return (innersignal_->outQueue_.size() > 0 || !isRunning_.load());
-            });
+        innersignal_->outCond_.wait(
+            lock, [this]() { return (innersignal_->outQueue_.size() > 0 || !isRunning_.load()); });
 
         if (!isRunning_.load()) {
             cout << "wait to stop, exit" << endl;
@@ -1146,7 +1142,8 @@ void AudioEncoderDemo::InnerOutputFunc()
         auto flag = innersignal_->flagQueue_.front();
         auto buffer = innersignal_->outInnerBufQueue_.front();
         if (buffer == nullptr) {
-            cout << "get output buffer is nullptr" << ", index:" << index << endl;
+            cout << "get output buffer is nullptr"
+                 << ", index:" << index << endl;
         }
         if (buffer != nullptr) {
             auto info = innersignal_->infoQueue_.front();
@@ -1175,7 +1172,7 @@ void AudioEncoderDemo::InnerOutputFunc()
 void AudioEncoderDemo::InnerCreateToStart(const std::string& name, Format& format)
 {
     int32_t result;
-    
+
     cout << "create name is " << name << endl;
     InnerCreateByName(name);
     if (inneraudioEnc_ == nullptr) {
@@ -1236,8 +1233,8 @@ void AudioEncoderDemo::InnerStopAndClear()
     cout << "Stop ret is: " << result << endl;
 }
 
-void AudioEncoderDemo::InnerRunCase(std::string inputFile, std::string outputFile,
-    const std::string& name, Format& format)
+void AudioEncoderDemo::InnerRunCase(
+    std::string inputFile, std::string outputFile, const std::string& name, Format& format)
 {
     inputFilePath = inputFile;
     outputFilePath = outputFile;
@@ -1255,7 +1252,6 @@ void AudioEncoderDemo::InnerRunCase(std::string inputFile, std::string outputFil
     result = InnerDestroy();
     cout << "Destroy ret is: " << result << endl;
 }
-
 
 void AudioEncoderDemo::InnerRunCaseFlush(std::string inputFile, std::string outputFileFirst,
     std::string outputFileSecond, const std::string& name, Format& format)
@@ -1346,7 +1342,6 @@ std::shared_ptr<AEncSignal> AudioEncoderDemo::getSignal()
     return innersignal_;
 }
 
-
 InnerAEnDemoCallback::InnerAEnDemoCallback(shared_ptr<AEncSignal> signal) : innersignal_(signal) {}
 
 void InnerAEnDemoCallback::OnError(AVCodecErrorType errorType, int32_t errorCode)
@@ -1372,8 +1367,8 @@ void InnerAEnDemoCallback::OnInputBufferAvailable(uint32_t index, std::shared_pt
     innersignal_->inCond_.notify_all();
 }
 
-void InnerAEnDemoCallback::OnOutputBufferAvailable(uint32_t index, AVCodecBufferInfo info,
-    AVCodecBufferFlag flag, std::shared_ptr<AVSharedMemory> buffer)
+void InnerAEnDemoCallback::OnOutputBufferAvailable(
+    uint32_t index, AVCodecBufferInfo info, AVCodecBufferFlag flag, std::shared_ptr<AVSharedMemory> buffer)
 {
     (void)info;
     (void)flag;
@@ -1389,7 +1384,8 @@ void InnerAEnDemoCallback::OnOutputBufferAvailable(uint32_t index, AVCodecBuffer
 
 uint32_t AudioEncoderDemo::InnerGetInputIndex()
 {
-    while (inIndexQueue_.empty()) sleep(1);
+    while (inIndexQueue_.empty())
+        sleep(1);
     uint32_t inputIndex = inIndexQueue_.front();
     inIndexQueue_.pop();
     return inputIndex;
@@ -1409,8 +1405,8 @@ void AudioEncoderDemo::InnerUpdateInputData()
 {
     while (isRunning_.load()) {
         unique_lock<mutex> lock(innersignal_->inMutex_);
-        innersignal_->inCond_.wait(lock,
-                                   [this]() { return (innersignal_->inQueue_.size() > 0 || !isRunning_.load()); });
+        innersignal_->inCond_.wait(
+            lock, [this]() { return (innersignal_->inQueue_.size() > 0 || !isRunning_.load()); });
 
         if (!isRunning_.load()) {
             cout << "input wait to stop, exit" << endl;
@@ -1428,8 +1424,8 @@ void AudioEncoderDemo::InnerUpdateOutputData()
 {
     while (isRunning_.load()) {
         unique_lock<mutex> lock(innersignal_->outMutex_);
-        innersignal_->outCond_.wait(lock,
-                                    [this]() { return (innersignal_->outQueue_.size() > 0 || !isRunning_.load()); });
+        innersignal_->outCond_.wait(
+            lock, [this]() { return (innersignal_->outQueue_.size() > 0 || !isRunning_.load()); });
 
         if (!isRunning_.load()) {
             cout << "output wait to stop, exit" << endl;

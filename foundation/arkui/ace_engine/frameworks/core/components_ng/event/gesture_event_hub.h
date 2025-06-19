@@ -39,7 +39,7 @@
 namespace OHOS::Ace {
 struct DragNotifyMsg;
 class UnifiedData;
-}
+} // namespace OHOS::Ace
 
 enum class MenuPreviewMode {
     NONE,
@@ -86,11 +86,7 @@ using TouchInterceptFunc = std::function<NG::HitTestMode(TouchEventInfo&)>;
 using ShouldBuiltInRecognizerParallelWithFunc = std::function<RefPtr<NGGestureRecognizer>(
     const RefPtr<NGGestureRecognizer>&, const std::vector<RefPtr<NGGestureRecognizer>>&)>;
 
-enum class TouchTestStrategy {
-    DEFAULT = 0,
-    FORWARD_COMPETITION,
-    FORWARD
-};
+enum class TouchTestStrategy { DEFAULT = 0, FORWARD_COMPETITION, FORWARD };
 
 struct TouchTestInfo {
     PointF windowPoint;
@@ -282,10 +278,10 @@ public:
 
     void CheckClickActuator();
     // Set by user define, which will replace old one.
-    void SetUserOnClick(GestureEventFunc&& clickEvent,
-        double distanceThreshold = std::numeric_limits<double>::infinity());
+    void SetUserOnClick(
+        GestureEventFunc&& clickEvent, double distanceThreshold = std::numeric_limits<double>::infinity());
 
-     // Set by JS FrameNode.
+    // Set by JS FrameNode.
     void SetJSFrameNodeOnClick(GestureEventFunc&& clickEvent);
 
     void SetOnGestureJudgeBegin(GestureJudgeFunc&& gestureJudgeFunc);
@@ -317,7 +313,6 @@ public:
     // When the event param is undefined, it will clear the callback.
     void ClearUserOnClick();
     void ClearUserOnTouch();
-
 
     void ClearJSFrameNodeOnClick();
     void ClearJSFrameNodeOnTouch();
@@ -637,8 +632,8 @@ public:
     bool GetMonopolizeEvents() const;
 
     void SetMonopolizeEvents(bool monopolizeEvents);
-    virtual RefPtr<NGGestureRecognizer> PackInnerRecognizer(
-        const Offset& offset, std::list<RefPtr<NGGestureRecognizer>>& innerRecognizers, int32_t touchId,
+    virtual RefPtr<NGGestureRecognizer> PackInnerRecognizer(const Offset& offset,
+        std::list<RefPtr<NGGestureRecognizer>>& innerRecognizers, int32_t touchId,
         const RefPtr<TargetComponent>& targetComponent);
 
     void CleanExternalRecognizers()
@@ -672,8 +667,8 @@ public:
     DragDropInfo GetDragDropInfo(const GestureEvent& info, const RefPtr<FrameNode> frameNode,
         DragDropInfo& dragPreviewInfo, const RefPtr<OHOS::Ace::DragEvent>& dragEvent);
 
-    RefPtr<UnifiedData> GetUnifiedData(const std::string& frameTag, DragDropInfo& dragDropInfo,
-        const RefPtr<OHOS::Ace::DragEvent>& dragEvent);
+    RefPtr<UnifiedData> GetUnifiedData(
+        const std::string& frameTag, DragDropInfo& dragDropInfo, const RefPtr<OHOS::Ace::DragEvent>& dragEvent);
     int32_t GetSelectItemSize();
 
     bool IsNeedSwitchToSubWindow() const;
@@ -693,7 +688,7 @@ public:
     static void CheckImageDecode(std::list<RefPtr<FrameNode>>& imageNodes);
     void StartDragForCustomBuilder(const GestureEvent& info, const RefPtr<PipelineBase>& pipeline,
         const RefPtr<FrameNode> frameNode, DragDropInfo dragDropInfo, const RefPtr<OHOS::Ace::DragEvent>& event);
- 
+
 #endif
 
     void SetMenuPreviewScale(float menuPreviewScale)
@@ -722,8 +717,7 @@ private:
 
     void OnDragStart(const GestureEvent& info, const RefPtr<PipelineBase>& context, const RefPtr<FrameNode> frameNode,
         DragDropInfo dragDropInfo, const RefPtr<OHOS::Ace::DragEvent>& dragEvent);
-    void UpdateExtraInfo(const RefPtr<FrameNode>& frameNode, std::unique_ptr<JsonValue>& arkExtraInfoJson,
-        float scale);
+    void UpdateExtraInfo(const RefPtr<FrameNode>& frameNode, std::unique_ptr<JsonValue>& arkExtraInfoJson, float scale);
 
     template<typename T>
     const RefPtr<T> GetAccessibilityRecognizer();
@@ -775,7 +769,7 @@ private:
     bool isReceivedDragGestureInfo_ = false;
     OnChildTouchTestFunc onChildTouchTestFunc_;
     OnReponseRegionFunc responseRegionFunc_;
-    bool redirectClick_  = false;
+    bool redirectClick_ = false;
 
     GestureJudgeFunc gestureJudgeFunc_;
     GestureJudgeFunc gestureJudgeNativeFunc_;
@@ -787,7 +781,7 @@ private:
 
     MenuPreviewMode previewMode_ = MenuPreviewMode::NONE;
     // the value from show parameter of context menu, which is controlled by caller manually
-    bool contextMenuShowStatus_  = false;
+    bool contextMenuShowStatus_ = false;
     bool isDragForbidden_ = false;
     bool textDraggable_ = false;
     bool isTextDraggable_ = false;

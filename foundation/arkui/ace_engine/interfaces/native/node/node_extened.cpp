@@ -30,7 +30,7 @@
 
 namespace OHOS::Ace::NodeModel {
 
-struct InnerCustomExtraParam  {
+struct InnerCustomExtraParam {
     int32_t targetId;
     void* userData;
 };
@@ -57,7 +57,8 @@ void NodeAddExtraData(ArkUI_NodeHandle node, ArkUI_NodeCustomEventType eventType
     }
 }
 
-int32_t RegisterNodeCustomEvent(ArkUI_NodeHandle node, ArkUI_NodeCustomEventType eventType, int32_t targetId, void* userData)
+int32_t RegisterNodeCustomEvent(
+    ArkUI_NodeHandle node, ArkUI_NodeCustomEventType eventType, int32_t targetId, void* userData)
 {
     if (!node) {
         return ERROR_CODE_PARAM_INVALID;
@@ -127,7 +128,7 @@ void UnregisterNodeCustomEvent(ArkUI_NodeHandle node, ArkUI_NodeCustomEventType 
         return;
     }
     auto* impl = GetFullImpl();
-    
+
     auto resultValue = impl->getExtendedAPI()->unregisterCustomNodeAsyncEvent(node->uiNodeHandle, eventType);
     if (resultValue == -1) {
         TAG_LOGE(AceLogTag::ACE_NATIVE_NODE, "Custom event Unregister error %{public}d", eventType);
@@ -197,8 +198,8 @@ void HandleCustomEvent(ArkUI_NodeCustomEvent* event)
         return;
     }
     if (event->node && event->node->customEventListeners) {
-        auto eventListenersSet = reinterpret_cast<std::set<void (*)(ArkUI_NodeCustomEvent*)>*>(
-            event->node->customEventListeners);
+        auto eventListenersSet =
+            reinterpret_cast<std::set<void (*)(ArkUI_NodeCustomEvent*)>*>(event->node->customEventListeners);
         if (eventListenersSet) {
             for (const auto& eventlistener : *eventListenersSet) {
                 (*eventlistener)(event);
@@ -218,8 +219,8 @@ int32_t AddNodeCustomEventReceiver(ArkUI_NodeHandle nodePtr, void (*eventReceive
     if (!nodePtr->customEventListeners) {
         nodePtr->customEventListeners = new std::set<void (*)(ArkUI_NodeCustomEvent*)>();
     }
-    auto eventListenersSet = reinterpret_cast<std::set<void (*)(ArkUI_NodeCustomEvent*)>*>(
-        nodePtr->customEventListeners);
+    auto eventListenersSet =
+        reinterpret_cast<std::set<void (*)(ArkUI_NodeCustomEvent*)>*>(nodePtr->customEventListeners);
     if (!eventListenersSet) {
         return ERROR_CODE_PARAM_INVALID;
     }
@@ -227,14 +228,13 @@ int32_t AddNodeCustomEventReceiver(ArkUI_NodeHandle nodePtr, void (*eventReceive
     return ERROR_CODE_NO_ERROR;
 }
 
-int32_t RemoveNodeCustomEventReceiver(ArkUI_NodeHandle nodePtr,
-    void (*eventReceiver)(ArkUI_NodeCustomEvent* event))
+int32_t RemoveNodeCustomEventReceiver(ArkUI_NodeHandle nodePtr, void (*eventReceiver)(ArkUI_NodeCustomEvent* event))
 {
     if (!nodePtr || !eventReceiver || !nodePtr->customEventListeners) {
         return ERROR_CODE_PARAM_INVALID;
     }
-    auto eventListenersSet = reinterpret_cast<std::set<void (*)(ArkUI_NodeCustomEvent*)>*>(
-        nodePtr->customEventListeners);
+    auto eventListenersSet =
+        reinterpret_cast<std::set<void (*)(ArkUI_NodeCustomEvent*)>*>(nodePtr->customEventListeners);
     if (!eventListenersSet) {
         return ERROR_CODE_PARAM_INVALID;
     }
@@ -277,17 +277,17 @@ int32_t GetLayoutConstraint(ArkUI_NodeHandle node, ArkUI_LayoutConstraint* layou
     // data size
     ArkUI_Int32 data[6];
     impl->getExtendedAPI()->getLayoutConstraint(node->uiNodeHandle, data);
-    //minWidth
+    // minWidth
     layoutConstraint->minWidth = data[0];
-    //minHeight
+    // minHeight
     layoutConstraint->minHeight = data[1];
-    //maxWidth
+    // maxWidth
     layoutConstraint->maxWidth = data[2];
-    //maxHeight
+    // maxHeight
     layoutConstraint->maxHeight = data[3];
-    //percentReferWidth
+    // percentReferWidth
     layoutConstraint->percentReferWidth = data[4];
-    //percentReferHeight
+    // percentReferHeight
     layoutConstraint->percentReferHeight = data[5];
     return ERROR_CODE_NO_ERROR;
 }
@@ -324,17 +324,17 @@ int32_t MeasureNode(ArkUI_NodeHandle node, ArkUI_LayoutConstraint* constraint)
     auto* impl = GetFullImpl();
     // data size
     ArkUI_Float32 data[6];
-    //minWidth
+    // minWidth
     data[0] = static_cast<ArkUI_Float32>(constraint->minWidth);
-    //minHeight
+    // minHeight
     data[1] = static_cast<ArkUI_Float32>(constraint->minHeight);
-    //maxWidth
+    // maxWidth
     data[2] = static_cast<ArkUI_Float32>(constraint->maxWidth);
-    //maxHeight
+    // maxHeight
     data[3] = static_cast<ArkUI_Float32>(constraint->maxHeight);
-    //percentReferWidth
+    // percentReferWidth
     data[4] = static_cast<ArkUI_Float32>(constraint->percentReferWidth);
-    //percentReferHeight
+    // percentReferHeight
     data[5] = static_cast<ArkUI_Float32>(constraint->percentReferHeight);
     impl->getExtendedAPI()->measureNode(nullptr, node->uiNodeHandle, data);
     return ERROR_CODE_NO_ERROR;
@@ -346,11 +346,11 @@ int32_t LayoutNode(ArkUI_NodeHandle node, int32_t positionX, int32_t positionY)
         return ERROR_CODE_PARAM_INVALID;
     }
     auto* impl = GetFullImpl();
-    //layout data size
+    // layout data size
     float data[2];
-    //positionX
+    // positionX
     data[0] = positionX;
-    //positionY
+    // positionY
     data[1] = positionY;
     impl->getExtendedAPI()->layoutNode(nullptr, node->uiNodeHandle, &data);
     return ERROR_CODE_NO_ERROR;

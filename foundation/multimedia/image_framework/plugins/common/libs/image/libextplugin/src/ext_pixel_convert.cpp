@@ -16,10 +16,10 @@
 #include "media_errors.h"
 
 namespace {
-    constexpr uint32_t NUM_0 = 0;
-    constexpr uint32_t NUM_3 = 3;
-    constexpr uint32_t NUM_4 = 4;
-}
+constexpr uint32_t NUM_0 = 0;
+constexpr uint32_t NUM_3 = 3;
+constexpr uint32_t NUM_4 = 4;
+} // namespace
 
 namespace OHOS {
 namespace ImagePlugin {
@@ -60,7 +60,7 @@ void PixelCopy(RGBxPixel* src, RGBPixel* dst)
     dst->b = src->b;
 }
 
-uint32_t ExtPixelConvert::RGBxToRGB(const ExtPixels &src, ExtPixels &dst)
+uint32_t ExtPixelConvert::RGBxToRGB(const ExtPixels& src, ExtPixels& dst)
 {
     if (src.byteCount % NUM_4 != NUM_0) {
         return ERR_IMAGE_INVALID_PARAMETER;
@@ -71,13 +71,13 @@ uint32_t ExtPixelConvert::RGBxToRGB(const ExtPixels &src, ExtPixels &dst)
     }
     RGBxPixel* srcPixel = Cast<RGBxPixel>(src.data);
     RGBPixel* dstPixel = Cast<RGBPixel>(dst.data);
-    for (uint32_t i = NUM_0 ; i < srcPixelCount; i++) {
+    for (uint32_t i = NUM_0; i < srcPixelCount; i++) {
         PixelCopy(&srcPixel[i], &dstPixel[i]);
     }
     return SUCCESS;
 }
 
-uint32_t ExtPixelConvert::RGBToRGBx(const ExtPixels &src, ExtPixels &dst)
+uint32_t ExtPixelConvert::RGBToRGBx(const ExtPixels& src, ExtPixels& dst)
 {
     if (src.byteCount % NUM_3 != NUM_0) {
         return ERR_IMAGE_INVALID_PARAMETER;
@@ -88,7 +88,7 @@ uint32_t ExtPixelConvert::RGBToRGBx(const ExtPixels &src, ExtPixels &dst)
     }
     RGBPixel* srcPixel = Cast<RGBPixel>(src.data);
     RGBxPixel* dstPixel = Cast<RGBxPixel>(dst.data);
-    for (uint32_t i = NUM_0 ; i < srcPixelCount; i++) {
+    for (uint32_t i = NUM_0; i < srcPixelCount; i++) {
         PixelCopy(&srcPixel[i], &dstPixel[i]);
     }
     return SUCCESS;

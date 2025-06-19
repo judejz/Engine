@@ -57,7 +57,7 @@ SelectionRangeInfo RichEditorStyledStringController::GetSelection()
     return value;
 }
 
-void RichEditorStyledStringController::SetOnWillChange(std::function<bool(const StyledStringChangeValue&)> && func)
+void RichEditorStyledStringController::SetOnWillChange(std::function<bool(const StyledStringChangeValue&)>&& func)
 {
     auto richEditorPattern = pattern_.Upgrade();
     CHECK_NULL_VOID(richEditorPattern);
@@ -66,7 +66,7 @@ void RichEditorStyledStringController::SetOnWillChange(std::function<bool(const 
     eventHub->SetOnStyledStringWillChange(std::move(func));
 }
 
-void RichEditorStyledStringController::SetOnDidChange(std::function<void(const StyledStringChangeValue&)> && func)
+void RichEditorStyledStringController::SetOnDidChange(std::function<void(const StyledStringChangeValue&)>&& func)
 {
     auto richEditorPattern = pattern_.Upgrade();
     CHECK_NULL_VOID(richEditorPattern);
@@ -74,4 +74,4 @@ void RichEditorStyledStringController::SetOnDidChange(std::function<void(const S
     CHECK_NULL_VOID(eventHub);
     eventHub->SetOnStyledStringDidChange(std::move(func));
 }
-}
+} // namespace OHOS::Ace::NG

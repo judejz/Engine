@@ -22,7 +22,7 @@
 
 namespace OHOS {
 namespace AudioStandard {
-AudioSession::AudioSession(const int32_t callerPid, const AudioSessionStrategy &strategy,
+AudioSession::AudioSession(const int32_t callerPid, const AudioSessionStrategy& strategy,
     const std::shared_ptr<AudioSessionTimer> sessionTimer)
 {
     AUDIO_INFO_LOG("AudioSession()");
@@ -41,8 +41,8 @@ int32_t AudioSession::Activate()
 {
     std::lock_guard<std::mutex> lock(sessionMutex_);
     state_ = AudioSessionState::SESSION_ACTIVE;
-    AUDIO_INFO_LOG("Audio session state change: pid %{public}d, state %{public}d",
-        callerPid_, static_cast<int32_t>(state_));
+    AUDIO_INFO_LOG(
+        "Audio session state change: pid %{public}d, state %{public}d", callerPid_, static_cast<int32_t>(state_));
     return SUCCESS;
 }
 
@@ -51,8 +51,8 @@ int32_t AudioSession::Deactivate()
     std::lock_guard<std::mutex> lock(sessionMutex_);
     state_ = AudioSessionState::SESSION_DEACTIVE;
     interruptMap_.clear();
-    AUDIO_INFO_LOG("Audio session state change: pid %{public}d, state %{public}d",
-        callerPid_, static_cast<int32_t>(state_));
+    AUDIO_INFO_LOG(
+        "Audio session state change: pid %{public}d, state %{public}d", callerPid_, static_cast<int32_t>(state_));
     return SUCCESS;
 }
 
@@ -72,8 +72,8 @@ void AudioSession::SetSessionStrategy(const AudioSessionStrategy strategy)
 AudioSessionStrategy AudioSession::GetSessionStrategy()
 {
     std::lock_guard<std::mutex> lock(sessionMutex_);
-    AUDIO_INFO_LOG("GetSessionStrategy: pid %{public}d, strategy_.concurrencyMode %{public}d",
-        callerPid_, static_cast<int32_t>(strategy_.concurrencyMode));
+    AUDIO_INFO_LOG("GetSessionStrategy: pid %{public}d, strategy_.concurrencyMode %{public}d", callerPid_,
+        static_cast<int32_t>(strategy_.concurrencyMode));
     return strategy_;
 }
 
@@ -110,7 +110,7 @@ int32_t AudioSession::RemoveAudioInterrpt(const std::pair<AudioInterrupt, AudioF
     return SUCCESS;
 }
 
-int32_t AudioSession::RemoveAudioInterrptByStreamId(const uint32_t &streamId)
+int32_t AudioSession::RemoveAudioInterrptByStreamId(const uint32_t& streamId)
 {
     AUDIO_INFO_LOG("RemoveAudioInterrptByStreamId: streamId %{public}u", streamId);
 

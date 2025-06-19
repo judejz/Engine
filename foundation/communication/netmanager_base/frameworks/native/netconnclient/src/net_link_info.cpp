@@ -27,7 +27,7 @@ namespace NetManagerStandard {
 static constexpr uint32_t MAX_ADDR_SIZE = 16;
 static constexpr uint32_t MAX_ROUTE_SIZE = 32;
 
-NetLinkInfo::NetLinkInfo(const NetLinkInfo &linkInfo)
+NetLinkInfo::NetLinkInfo(const NetLinkInfo& linkInfo)
 {
     ifaceName_ = linkInfo.ifaceName_;
     domain_ = linkInfo.domain_;
@@ -40,7 +40,7 @@ NetLinkInfo::NetLinkInfo(const NetLinkInfo &linkInfo)
     httpProxy_ = linkInfo.httpProxy_;
 }
 
-NetLinkInfo &NetLinkInfo::operator=(const NetLinkInfo &linkInfo)
+NetLinkInfo& NetLinkInfo::operator=(const NetLinkInfo& linkInfo)
 {
     ifaceName_ = linkInfo.ifaceName_;
     domain_ = linkInfo.domain_;
@@ -54,7 +54,7 @@ NetLinkInfo &NetLinkInfo::operator=(const NetLinkInfo &linkInfo)
     return *this;
 }
 
-bool NetLinkInfo::Marshalling(Parcel &parcel) const
+bool NetLinkInfo::Marshalling(Parcel& parcel) const
 {
     if (!parcel.WriteString(ifaceName_)) {
         return false;
@@ -102,7 +102,7 @@ bool NetLinkInfo::Marshalling(Parcel &parcel) const
     return true;
 }
 
-sptr<NetLinkInfo> NetLinkInfo::Unmarshalling(Parcel &parcel)
+sptr<NetLinkInfo> NetLinkInfo::Unmarshalling(Parcel& parcel)
 {
     sptr<NetLinkInfo> ptr = new (std::nothrow) NetLinkInfo();
     if (ptr == nullptr) {
@@ -154,7 +154,7 @@ sptr<NetLinkInfo> NetLinkInfo::Unmarshalling(Parcel &parcel)
     return ptr;
 }
 
-bool NetLinkInfo::Marshalling(Parcel &parcel, const sptr<NetLinkInfo> &object)
+bool NetLinkInfo::Marshalling(Parcel& parcel, const sptr<NetLinkInfo>& object)
 {
     if (object == nullptr) {
         NETMGR_LOG_E("NetLinkInfo object ptr is nullptr");
@@ -216,17 +216,17 @@ void NetLinkInfo::Initialize()
     ident_ = "";
 }
 
-bool NetLinkInfo::HasNetAddr(const INetAddr &netAddr) const
+bool NetLinkInfo::HasNetAddr(const INetAddr& netAddr) const
 {
     return std::find(netAddrList_.begin(), netAddrList_.end(), netAddr) != netAddrList_.end();
 }
 
-bool NetLinkInfo::HasRoute(const Route &route) const
+bool NetLinkInfo::HasRoute(const Route& route) const
 {
     return std::find(routeList_.begin(), routeList_.end(), route) != routeList_.end();
 }
 
-std::string NetLinkInfo::ToString(const std::string &tab) const
+std::string NetLinkInfo::ToString(const std::string& tab) const
 {
     std::string str;
     str.append(tab);
@@ -268,7 +268,7 @@ std::string NetLinkInfo::ToString(const std::string &tab) const
     return str;
 }
 
-std::string NetLinkInfo::ToStringAddr(const std::string &tab) const
+std::string NetLinkInfo::ToStringAddr(const std::string& tab) const
 {
     std::string str;
     str.append(tab);
@@ -277,14 +277,14 @@ std::string NetLinkInfo::ToStringAddr(const std::string &tab) const
         str.append("null");
         str.append(tab);
     } else {
-        for (const auto &it : netAddrList_) {
+        for (const auto& it : netAddrList_) {
             str.append(it.ToString(tab));
         }
     }
     return str;
 }
 
-std::string NetLinkInfo::ToStringDns(const std::string &tab) const
+std::string NetLinkInfo::ToStringDns(const std::string& tab) const
 {
     std::string str;
     str.append(tab);
@@ -293,14 +293,14 @@ std::string NetLinkInfo::ToStringDns(const std::string &tab) const
         str.append("null");
         str.append(tab);
     } else {
-        for (const auto &it : dnsList_) {
+        for (const auto& it : dnsList_) {
             str.append(it.ToString(tab));
         }
     }
     return str;
 }
 
-std::string NetLinkInfo::ToStringRoute(const std::string &tab) const
+std::string NetLinkInfo::ToStringRoute(const std::string& tab) const
 {
     std::string str;
     str.append(tab);
@@ -309,7 +309,7 @@ std::string NetLinkInfo::ToStringRoute(const std::string &tab) const
         str.append("null");
         str.append(tab);
     } else {
-        for (const auto &it : routeList_) {
+        for (const auto& it : routeList_) {
             str.append(it.ToString(tab));
         }
     }

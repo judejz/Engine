@@ -73,16 +73,16 @@ HWTEST_F(AvsharedmemorybaseUnitTest, Read, TestSize.Level0)
     ASSERT_TRUE(ret == static_cast<int32_t>(Status::OK));
 
     // 2. Call the function to be tested
-    uint8_t buffer[SIZE] = {0};
+    uint8_t buffer[SIZE] = { 0 };
     ret = memory->Write(buffer, SIZE);
     ASSERT_TRUE(ret == SIZE);
 
     // 3. Verify the result
-    uint8_t readBuffer[SIZE] = {0};
+    uint8_t readBuffer[SIZE] = { 0 };
     ret = memory->Read(readBuffer, SIZE);
     ASSERT_TRUE(ret == SIZE);
     ASSERT_TRUE(memcmp(buffer, readBuffer, SIZE) == 0);
 }
-}  // namespace AvsharedmemorybaseUnitTest
-}  // namespace Media
-}  // namespace OHOS
+} // namespace AvsharedmemorybaseUnitTest
+} // namespace Media
+} // namespace OHOS

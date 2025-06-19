@@ -92,8 +92,8 @@ public:
 
     void OnStateChanged(StateId state) override;
 
-    ErrorCode OnCallback(const Pipeline::FilterCallbackType& type, Pipeline::Filter* filter,
-                         const Plugin::Any& parameter) override;
+    ErrorCode OnCallback(
+        const Pipeline::FilterCallbackType& type, Pipeline::Filter* filter, const Plugin::Any& parameter) override;
 
     // interface from PlayExecutor
     bool IsSingleLoop() override;
@@ -137,9 +137,9 @@ private:
     std::atomic<StateId> curFsmState_;
 
     std::shared_ptr<Pipeline::PipelineCore> pipeline_;
-    std::atomic<PlayerStates> pipelineStates_ {PlayerStates::PLAYER_IDLE}; // only update in UpdateStateNoLock()
+    std::atomic<PlayerStates> pipelineStates_ { PlayerStates::PLAYER_IDLE }; // only update in UpdateStateNoLock()
     std::queue<PlayerStates> pendingStates_ {};
-    std::atomic<bool> initialized_ {false};
+    std::atomic<bool> initialized_ { false };
 
     std::shared_ptr<Pipeline::MediaSourceFilter> audioSource_;
 
@@ -155,8 +155,8 @@ private:
 
     std::weak_ptr<Plugin::Meta> sourceMeta_;
     std::vector<std::weak_ptr<Plugin::Meta>> streamMeta_;
-    int64_t duration_ {-1};
-    std::atomic<bool> singleLoop_ {false};
+    int64_t duration_ { -1 };
+    std::atomic<bool> singleLoop_ { false };
 
     std::weak_ptr<PlayerCallback> callback_;
     float volume_;

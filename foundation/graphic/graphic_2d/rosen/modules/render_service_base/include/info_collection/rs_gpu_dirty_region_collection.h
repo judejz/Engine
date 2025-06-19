@@ -30,24 +30,24 @@ struct ActiveDirtyRegionInfo {
     int32_t activeFramesNumber = 0;
     int32_t pidOfBelongsApp = 0;
     std::string windowName;
-    ActiveDirtyRegionInfo()
-        : activeDirtyRegionArea(), activeFramesNumber(), pidOfBelongsApp(), windowName() {}
-    ActiveDirtyRegionInfo(int64_t activeDirtyRegionArea_, int32_t activeFramesNumber_, int32_t pidOfBelongsApp_,
-        std::string windowName_)
+    ActiveDirtyRegionInfo() : activeDirtyRegionArea(), activeFramesNumber(), pidOfBelongsApp(), windowName() {}
+    ActiveDirtyRegionInfo(
+        int64_t activeDirtyRegionArea_, int32_t activeFramesNumber_, int32_t pidOfBelongsApp_, std::string windowName_)
         : activeDirtyRegionArea(activeDirtyRegionArea_), activeFramesNumber(activeFramesNumber_),
-          pidOfBelongsApp(pidOfBelongsApp_), windowName(windowName_) {}
+          pidOfBelongsApp(pidOfBelongsApp_), windowName(windowName_)
+    {}
 };
 
 struct GlobalDirtyRegionInfo {
     int64_t globalDirtyRegionAreas = 0;
     int32_t globalFramesNumber = 0;
     int32_t skipProcessFramesNumber = 0;
-    GlobalDirtyRegionInfo()
-        : globalDirtyRegionAreas(), globalFramesNumber(), skipProcessFramesNumber() {}
-    GlobalDirtyRegionInfo(int64_t globalDirtyRegionAreas_, int32_t globalFramesNumber_,
-        int32_t skipProcessFramesNumber_)
+    GlobalDirtyRegionInfo() : globalDirtyRegionAreas(), globalFramesNumber(), skipProcessFramesNumber() {}
+    GlobalDirtyRegionInfo(
+        int64_t globalDirtyRegionAreas_, int32_t globalFramesNumber_, int32_t skipProcessFramesNumber_)
         : globalDirtyRegionAreas(globalDirtyRegionAreas_), globalFramesNumber(globalFramesNumber_),
-          skipProcessFramesNumber(skipProcessFramesNumber_) {}
+          skipProcessFramesNumber(skipProcessFramesNumber_)
+    {}
 };
 
 class RSB_EXPORT GpuDirtyRegionCollection {

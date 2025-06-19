@@ -38,7 +38,7 @@ typedef enum DrmEventType : int32_t {
     DRM_EVENT_KEY_CHANGED,
     DRM_EVENT_KEYSESSION_LOST,
 } DrmEventType;
-} // DrmStandard
-} // OHOS
+} // namespace DrmStandard
+} // namespace OHOS
 
 #endif // OHOS_DRM_TYPES_H

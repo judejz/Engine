@@ -36,7 +36,7 @@ public:
     static inline sptr<IBufferProducer> producer2 = nullptr;
     static inline sptr<Surface> psurface2 = nullptr;
 
-    static inline SurfaceUtils *utils = nullptr;
+    static inline SurfaceUtils* utils = nullptr;
 };
 
 void SurfaceUtilsTest::SetUpTestCase()
@@ -67,12 +67,12 @@ void SurfaceUtilsTest::TearDownTestCase()
 }
 
 /*
-* Function: GetInstance
-* Type: Function
-* Rank: Important(2)
-* EnvConditions: N/A
-* CaseDescription: 1. call GetInstance
-*                  2. check ret
+ * Function: GetInstance
+ * Type: Function
+ * Rank: Important(2)
+ * EnvConditions: N/A
+ * CaseDescription: 1. call GetInstance
+ *                  2. check ret
  */
 HWTEST_F(SurfaceUtilsTest, GetInstance001, Function | MediumTest | Level2)
 {
@@ -81,12 +81,12 @@ HWTEST_F(SurfaceUtilsTest, GetInstance001, Function | MediumTest | Level2)
 }
 
 /*
-* Function: GetInstance
-* Type: Function
-* Rank: Important(2)
-* EnvConditions: N/A
-* CaseDescription: 1. call Add
-*                  2. check ret
+ * Function: GetInstance
+ * Type: Function
+ * Rank: Important(2)
+ * EnvConditions: N/A
+ * CaseDescription: 1. call Add
+ *                  2. check ret
  */
 HWTEST_F(SurfaceUtilsTest, Add001, Function | MediumTest | Level2)
 {
@@ -95,12 +95,12 @@ HWTEST_F(SurfaceUtilsTest, Add001, Function | MediumTest | Level2)
 }
 
 /*
-* Function: GetInstance
-* Type: Function
-* Rank: Important(2)
-* EnvConditions: N/A
-* CaseDescription: 1. call Add 2 times
-*                  2. check ret
+ * Function: GetInstance
+ * Type: Function
+ * Rank: Important(2)
+ * EnvConditions: N/A
+ * CaseDescription: 1. call Add 2 times
+ *                  2. check ret
  */
 HWTEST_F(SurfaceUtilsTest, Add002, Function | MediumTest | Level2)
 {
@@ -112,12 +112,12 @@ HWTEST_F(SurfaceUtilsTest, Add002, Function | MediumTest | Level2)
 }
 
 /*
-* Function: GetSurface
-* Type: Function
-* Rank: Important(2)
-* EnvConditions: N/A
-* CaseDescription: 1. call GetSurface by abnormal uniqueId
-*                  2. check ret
+ * Function: GetSurface
+ * Type: Function
+ * Rank: Important(2)
+ * EnvConditions: N/A
+ * CaseDescription: 1. call GetSurface by abnormal uniqueId
+ *                  2. check ret
  */
 HWTEST_F(SurfaceUtilsTest, GetSurface001, Function | MediumTest | Level2)
 {
@@ -126,12 +126,12 @@ HWTEST_F(SurfaceUtilsTest, GetSurface001, Function | MediumTest | Level2)
 }
 
 /*
-* Function: GetSurface
-* Type: Function
-* Rank: Important(2)
-* EnvConditions: N/A
-* CaseDescription: 1. call GetSurface
-*                  2. check ret
+ * Function: GetSurface
+ * Type: Function
+ * Rank: Important(2)
+ * EnvConditions: N/A
+ * CaseDescription: 1. call GetSurface
+ *                  2. check ret
  */
 HWTEST_F(SurfaceUtilsTest, GetSurface002, Function | MediumTest | Level2)
 {
@@ -140,14 +140,14 @@ HWTEST_F(SurfaceUtilsTest, GetSurface002, Function | MediumTest | Level2)
 }
 
 /*
-* Function: GetSurface
-* Type: Function
-* Rank: Important(2)
-* EnvConditions: N/A
-* CaseDescription: 1. call GetSurface
-*                  2. call Add
-*                  3. call GetSurface again
-*                  4. check ret
+ * Function: GetSurface
+ * Type: Function
+ * Rank: Important(2)
+ * EnvConditions: N/A
+ * CaseDescription: 1. call GetSurface
+ *                  2. call Add
+ *                  3. call GetSurface again
+ *                  4. check ret
  */
 HWTEST_F(SurfaceUtilsTest, GetSurface003, Function | MediumTest | Level2)
 {
@@ -162,12 +162,12 @@ HWTEST_F(SurfaceUtilsTest, GetSurface003, Function | MediumTest | Level2)
 }
 
 /*
-* Function: Remove
-* Type: Function
-* Rank: Important(2)
-* EnvConditions: N/A
-* CaseDescription: 1. call Remove
-*                  2. check ret
+ * Function: Remove
+ * Type: Function
+ * Rank: Important(2)
+ * EnvConditions: N/A
+ * CaseDescription: 1. call Remove
+ *                  2. check ret
  */
 HWTEST_F(SurfaceUtilsTest, Remove001, Function | MediumTest | Level2)
 {
@@ -176,12 +176,12 @@ HWTEST_F(SurfaceUtilsTest, Remove001, Function | MediumTest | Level2)
 }
 
 /*
-* Function: Remove
-* Type: Function
-* Rank: Important(2)
-* EnvConditions: N/A
-* CaseDescription: 1. call Remove 2 times
-*                  2. check ret
+ * Function: Remove
+ * Type: Function
+ * Rank: Important(2)
+ * EnvConditions: N/A
+ * CaseDescription: 1. call Remove 2 times
+ *                  2. check ret
  */
 HWTEST_F(SurfaceUtilsTest, Remove002, Function | MediumTest | Level2)
 {
@@ -191,4 +191,4 @@ HWTEST_F(SurfaceUtilsTest, Remove002, Function | MediumTest | Level2)
     ret = utils->Remove(psurface1->GetUniqueId());
     ASSERT_EQ(ret, SURFACE_ERROR_INVALID_OPERATING);
 }
-}
+} // namespace OHOS::Rosen

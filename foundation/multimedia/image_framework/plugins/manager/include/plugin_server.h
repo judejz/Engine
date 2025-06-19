@@ -36,24 +36,21 @@ class PlatformAdp;
 class PluginFw;
 class GstPluginFw;
 
-enum class PluginFWType : int32_t {
-    PLUGIN_FW_GENERAL = 0,
-    PLUGIN_FW_GSTREAMER
-};
+enum class PluginFWType : int32_t { PLUGIN_FW_GENERAL = 0, PLUGIN_FW_GSTREAMER };
 
 class PluginServer final : public NoCopyable {
 public:
-    uint32_t Register(std::vector<std::string> &&pluginPaths);
+    uint32_t Register(std::vector<std::string>&& pluginPaths);
 
     template<typename T>
-    inline T *CreateObject(const std::string &className, uint32_t &errorCode)
+    inline T* CreateObject(const std::string& className, uint32_t& errorCode)
     {
         uint16_t interfaceID = GetInterfaceId<T>();
         return ConvertToServiceInterface<T>(CreateObject(interfaceID, className, errorCode));
     }
 
     template<typename T>
-    inline T *CreateObject(const std::string &className)
+    inline T* CreateObject(const std::string& className)
     {
         uint16_t interfaceID = GetInterfaceId<T>();
         uint32_t errorCode = 0;
@@ -61,86 +58,86 @@ public:
     }
 
     template<typename T>
-    inline T *CreateObject(uint16_t serviceType, uint32_t &errorCode)
+    inline T* CreateObject(uint16_t serviceType, uint32_t& errorCode)
     {
         uint16_t interfaceID = GetInterfaceId<T>();
         std::map<std::string, AttrData> emptyCapabilities;
         PriorityScheme emptyPriScheme;
-        return ConvertToServiceInterface<T>(CreateObject(interfaceID, serviceType, emptyCapabilities,
-                                                         emptyPriScheme, errorCode));
+        return ConvertToServiceInterface<T>(
+            CreateObject(interfaceID, serviceType, emptyCapabilities, emptyPriScheme, errorCode));
     }
 
     template<typename T>
-    inline T *CreateObject(uint16_t serviceType)
+    inline T* CreateObject(uint16_t serviceType)
     {
         uint16_t interfaceID = GetInterfaceId<T>();
         std::map<std::string, AttrData> emptyCapabilities;
         PriorityScheme emptyPriScheme;
         uint32_t errorCode = 0;
-        return ConvertToServiceInterface<T>(CreateObject(interfaceID, serviceType, emptyCapabilities,
-                                                         emptyPriScheme, errorCode));
+        return ConvertToServiceInterface<T>(
+            CreateObject(interfaceID, serviceType, emptyCapabilities, emptyPriScheme, errorCode));
     }
 
     template<typename T>
-    inline T *CreateObject(uint16_t serviceType, const PriorityScheme &priorityScheme, uint32_t &errorCode)
+    inline T* CreateObject(uint16_t serviceType, const PriorityScheme& priorityScheme, uint32_t& errorCode)
     {
         uint16_t interfaceID = GetInterfaceId<T>();
         std::map<std::string, AttrData> emptyCapabilities;
-        return ConvertToServiceInterface<T>(CreateObject(interfaceID, serviceType, emptyCapabilities,
-                                                         priorityScheme, errorCode));
+        return ConvertToServiceInterface<T>(
+            CreateObject(interfaceID, serviceType, emptyCapabilities, priorityScheme, errorCode));
     }
 
     template<typename T>
-    inline T *CreateObject(uint16_t serviceType, const PriorityScheme &priorityScheme)
+    inline T* CreateObject(uint16_t serviceType, const PriorityScheme& priorityScheme)
     {
         uint16_t interfaceID = GetInterfaceId<T>();
         std::map<std::string, AttrData> emptyCapabilities;
         uint32_t errorCode = 0;
-        return ConvertToServiceInterface<T>(CreateObject(interfaceID, serviceType, emptyCapabilities,
-                                                         priorityScheme, errorCode));
+        return ConvertToServiceInterface<T>(
+            CreateObject(interfaceID, serviceType, emptyCapabilities, priorityScheme, errorCode));
     }
 
     template<typename T>
-    inline T *CreateObject(uint16_t serviceType, const std::map<std::string, AttrData> &capabilities,
-                           uint32_t &errorCode)
+    inline T* CreateObject(
+        uint16_t serviceType, const std::map<std::string, AttrData>& capabilities, uint32_t& errorCode)
     {
         uint16_t interfaceID = GetInterfaceId<T>();
         PriorityScheme emptyPriScheme;
-        return ConvertToServiceInterface<T>(CreateObject(interfaceID, serviceType, capabilities,
-                                                         emptyPriScheme, errorCode));
+        return ConvertToServiceInterface<T>(
+            CreateObject(interfaceID, serviceType, capabilities, emptyPriScheme, errorCode));
     }
 
     template<typename T>
-    inline T *CreateObject(uint16_t serviceType, const std::map<std::string, AttrData> &capabilities)
+    inline T* CreateObject(uint16_t serviceType, const std::map<std::string, AttrData>& capabilities)
     {
         uint16_t interfaceID = GetInterfaceId<T>();
         PriorityScheme emptyPriScheme;
         uint32_t errorCode = 0;
-        return ConvertToServiceInterface<T>(CreateObject(interfaceID, serviceType, capabilities,
-                                                         emptyPriScheme, errorCode));
+        return ConvertToServiceInterface<T>(
+            CreateObject(interfaceID, serviceType, capabilities, emptyPriScheme, errorCode));
     }
 
     template<typename T>
-    inline T *CreateObject(uint16_t serviceType, const std::map<std::string, AttrData> &capabilities,
-                           const PriorityScheme &priorityScheme, uint32_t &errorCode)
+    inline T* CreateObject(uint16_t serviceType, const std::map<std::string, AttrData>& capabilities,
+        const PriorityScheme& priorityScheme, uint32_t& errorCode)
     {
         uint16_t interfaceID = GetInterfaceId<T>();
-        return ConvertToServiceInterface<T>(CreateObject(interfaceID, serviceType, capabilities,
-                                                         priorityScheme, errorCode));
+        return ConvertToServiceInterface<T>(
+            CreateObject(interfaceID, serviceType, capabilities, priorityScheme, errorCode));
     }
 
     template<typename T>
-    inline T *CreateObject(uint16_t serviceType, const std::map<std::string, AttrData> &capabilities,
-                           const PriorityScheme &priorityScheme)
+    inline T* CreateObject(
+        uint16_t serviceType, const std::map<std::string, AttrData>& capabilities, const PriorityScheme& priorityScheme)
     {
         uint16_t interfaceID = GetInterfaceId<T>();
         uint32_t errorCode = 0;
-        return ConvertToServiceInterface<T>(CreateObject(interfaceID, serviceType, capabilities,
-                                                         priorityScheme, errorCode));
+        return ConvertToServiceInterface<T>(
+            CreateObject(interfaceID, serviceType, capabilities, priorityScheme, errorCode));
     }
 
     template<typename T>
-    inline uint32_t PluginServerGetClassInfo(uint16_t serviceType, std::vector<ClassInfo> &classesInfo)
+    inline uint32_t PluginServerGetClassInfo(uint16_t serviceType, std::vector<ClassInfo>& classesInfo)
     {
         uint16_t interfaceID = GetInterfaceId<T>();
         std::map<std::string, AttrData> emptyCapabilities;
@@ -148,8 +145,8 @@ public:
     }
 
     template<typename T>
-    inline uint32_t PluginServerGetClassInfo(uint16_t serviceType, const std::map<std::string, AttrData> &capabilities,
-                                 std::vector<ClassInfo> &classesInfo)
+    inline uint32_t PluginServerGetClassInfo(
+        uint16_t serviceType, const std::map<std::string, AttrData>& capabilities, std::vector<ClassInfo>& classesInfo)
     {
         uint16_t interfaceID = GetInterfaceId<T>();
         return PluginServerGetClassInfo(interfaceID, serviceType, capabilities, classesInfo);
@@ -159,38 +156,36 @@ public:
 
 private:
     template<typename T>
-    inline T *ConvertToServiceInterface(PluginClassBase *pluginBase)
+    inline T* ConvertToServiceInterface(PluginClassBase* pluginBase)
     {
 #ifdef PLUGIN_FLAG_RTTI_ENABLE
         // when -frtti is enabled, we use dynamic cast directly
         // to achieve the correct base class side-to-side conversion.
-        T *serviceObj = dynamic_cast<T *>(pluginBase);
+        T* serviceObj = dynamic_cast<T*>(pluginBase);
         if (serviceObj == nullptr && pluginBase != nullptr) {
             // type mismatch.
             delete pluginBase;
         }
 #else
         // adjust pointer position when multiple inheritance.
-        void *obj = dynamic_cast<void *>(pluginBase);
+        void* obj = dynamic_cast<void*>(pluginBase);
         // when -frtti is not enable, we use static cast.
         // static cast is not safe enough, but we have checked before we get here.
-        T *serviceObj = static_cast<T *>(obj);
+        T* serviceObj = static_cast<T*>(obj);
 #endif
         return serviceObj;
     }
 
-    PluginClassBase *CreateObject(uint16_t interfaceID, const std::string &className, uint32_t &errorCode);
-    PluginClassBase *CreateObject(uint16_t interfaceID, uint16_t serviceType,
-                                  const std::map<std::string, AttrData> &capabilities,
-                                  const PriorityScheme &priorityScheme, uint32_t &errorCode);
+    PluginClassBase* CreateObject(uint16_t interfaceID, const std::string& className, uint32_t& errorCode);
+    PluginClassBase* CreateObject(uint16_t interfaceID, uint16_t serviceType,
+        const std::map<std::string, AttrData>& capabilities, const PriorityScheme& priorityScheme, uint32_t& errorCode);
     uint32_t PluginServerGetClassInfo(uint16_t interfaceID, uint16_t serviceType,
-                          const std::map<std::string, AttrData> &capabilities,
-                          std::vector<ClassInfo> &classesInfo);
-    PluginFWType AnalyzeFWType(const std::string &canonicalPath);
+        const std::map<std::string, AttrData>& capabilities, std::vector<ClassInfo>& classesInfo);
+    PluginFWType AnalyzeFWType(const std::string& canonicalPath);
 
-    PlatformAdp &platformAdp_;
-    PluginFw &pluginFw_;
-    GstPluginFw &gstPluginFw_;
+    PlatformAdp& platformAdp_;
+    PluginFw& pluginFw_;
+    GstPluginFw& gstPluginFw_;
 };
 } // namespace MultimediaPlugin
 } // namespace OHOS

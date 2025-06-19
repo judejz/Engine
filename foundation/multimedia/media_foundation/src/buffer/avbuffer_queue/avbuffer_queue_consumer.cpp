@@ -19,8 +19,8 @@ namespace OHOS {
 namespace Media {
 
 AVBufferQueueConsumerImpl::AVBufferQueueConsumerImpl(std::shared_ptr<AVBufferQueueImpl>& bufferQueue)
-    : AVBufferQueueConsumer(), bufferQueue_(bufferQueue) {
-}
+    : AVBufferQueueConsumer(), bufferQueue_(bufferQueue)
+{}
 
 uint32_t AVBufferQueueConsumerImpl::GetQueueSize()
 {

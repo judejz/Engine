@@ -26,8 +26,8 @@ namespace Plugin {
 struct OutputSinkPlugin;
 class OutputSink : public Base {
 public:
-    OutputSink(const OutputSink &) = delete;
-    OutputSink operator = (const OutputSink &) = delete;
+    OutputSink(const OutputSink&) = delete;
+    OutputSink operator=(const OutputSink&) = delete;
     ~OutputSink() override = default;
 
     Status SetSink(const MediaSink& sink);
@@ -35,6 +35,7 @@ public:
     Status SeekTo(uint64_t offset);
     Status Write(const std::shared_ptr<Buffer>& buffer);
     Status Flush();
+
 private:
     friend class PluginManager;
 

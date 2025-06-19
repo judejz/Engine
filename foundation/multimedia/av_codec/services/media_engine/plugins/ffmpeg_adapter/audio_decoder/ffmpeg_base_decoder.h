@@ -41,9 +41,9 @@ public:
 
     ~FfmpegBaseDecoder();
 
-    Status ProcessSendData(const std::shared_ptr<AVBuffer> &inputBuffer);
+    Status ProcessSendData(const std::shared_ptr<AVBuffer>& inputBuffer);
 
-    Status ProcessReceiveData(std::shared_ptr<AVBuffer> &outBuffer);
+    Status ProcessReceiveData(std::shared_ptr<AVBuffer>& outBuffer);
 
     Status Reset();
 
@@ -51,9 +51,9 @@ public:
 
     Status Flush();
 
-    Status AllocateContext(const std::string &name);
+    Status AllocateContext(const std::string& name);
 
-    Status InitContext(const std::shared_ptr<Meta> &format);
+    Status InitContext(const std::shared_ptr<Meta>& format);
 
     Status OpenContext();
 
@@ -71,9 +71,9 @@ public:
 
     bool HasExtraData() const noexcept;
 
-    void SetCallback(DataCallback *callback);
+    void SetCallback(DataCallback* callback);
 
-    bool CheckSampleFormat(const std::shared_ptr<Meta> &format, int32_t channels);
+    bool CheckSampleFormat(const std::shared_ptr<Meta>& format, int32_t channels);
 
 private:
     bool isFirst;
@@ -96,17 +96,17 @@ private:
     bool needResample_;
     AVSampleFormat destFmt_;
     std::shared_ptr<AVFrame> convertedFrame_;
-    DataCallback *dataCallback_{nullptr};
+    DataCallback* dataCallback_ { nullptr };
     std::vector<uint8_t> config_data;
 
 private:
-    Status SendBuffer(const std::shared_ptr<AVBuffer> &inputBuffer);
-    Status ReceiveBuffer(std::shared_ptr<AVBuffer> &outBuffer);
-    Status ReceiveFrameSucc(std::shared_ptr<AVBuffer> &outBuffer);
+    Status SendBuffer(const std::shared_ptr<AVBuffer>& inputBuffer);
+    Status ReceiveBuffer(std::shared_ptr<AVBuffer>& outBuffer);
+    Status ReceiveFrameSucc(std::shared_ptr<AVBuffer>& outBuffer);
     Status InitResample();
-    Status ConvertPlanarFrame(std::shared_ptr<AVBuffer> &outBuffer);
+    Status ConvertPlanarFrame(std::shared_ptr<AVBuffer>& outBuffer);
     void EnableResample(AVSampleFormat destFmt);
-    Status SetCodecExtradata(const std::shared_ptr<Meta> &format);
+    Status SetCodecExtradata(const std::shared_ptr<Meta>& format);
 };
 } // namespace Ffmpeg
 } // namespace Plugins

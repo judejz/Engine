@@ -420,8 +420,8 @@ void ListModelNG::SetOnItemDragStart(OnItemDragStartFunc&& onItemDragStart)
     CHECK_NULL_VOID(frameNode);
     auto eventHub = frameNode->GetEventHub<ListEventHub>();
     CHECK_NULL_VOID(eventHub);
-    auto onDragStart =
-        [func = std::move(onItemDragStart)](const ItemDragInfo& dragInfo, int32_t index) -> RefPtr<AceType> {
+    auto onDragStart = [func = std::move(onItemDragStart)](
+                           const ItemDragInfo& dragInfo, int32_t index) -> RefPtr<AceType> {
         ScopedViewStackProcessor builderViewStackProcessor;
         {
             return func(dragInfo, index);
@@ -533,8 +533,8 @@ void ListModelNG::SetScrollEnabled(FrameNode* frameNode, bool enableScrollIntera
 
 void ListModelNG::SetSticky(FrameNode* frameNode, int32_t stickyStyle)
 {
-    ACE_UPDATE_NODE_LAYOUT_PROPERTY(ListLayoutProperty, StickyStyle,
-        static_cast<V2::StickyStyle>(stickyStyle), frameNode);
+    ACE_UPDATE_NODE_LAYOUT_PROPERTY(
+        ListLayoutProperty, StickyStyle, static_cast<V2::StickyStyle>(stickyStyle), frameNode);
 }
 
 void ListModelNG::SetEdgeEffect(FrameNode* frameNode, int32_t edgeEffect, bool alwaysEnabled)
@@ -815,8 +815,7 @@ RefPtr<ListChildrenMainSize> ListModelNG::GetOrCreateListChildrenMainSize()
     return pattern->GetOrCreateListChildrenMainSize();
 }
 
-void ListModelNG::SetListChildrenMainSize(
-    FrameNode* frameNode, float defaultSize, const std::vector<float>& mainSize)
+void ListModelNG::SetListChildrenMainSize(FrameNode* frameNode, float defaultSize, const std::vector<float>& mainSize)
 {
     CHECK_NULL_VOID(frameNode);
     auto pattern = frameNode->GetPattern<ListPattern>();

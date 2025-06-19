@@ -48,18 +48,19 @@ void ScrollBar::SetBarRegion(const Offset& offset, const Size& size)
         if (positionMode_ == PositionMode::LEFT) {
             barRect_ = Rect(0.0, 0.0, normalWidth, height) + offset;
         } else if (positionMode_ == PositionMode::RIGHT) {
-            barRect_ = Rect(size.Width() - normalWidth - NormalizeToPx(padding_.Right()), 0.0,
-                normalWidth, height) + offset;
+            barRect_ =
+                Rect(size.Width() - normalWidth - NormalizeToPx(padding_.Right()), 0.0, normalWidth, height) + offset;
         } else if (positionMode_ == PositionMode::BOTTOM) {
             auto scrollBarWidth = std::max(size.Width() - NormalizeToPx(reservedHeight_), 0.0);
-            barRect_ = Rect(0.0, size.Height() - normalWidth - NormalizeToPx(padding_.Bottom()),
-                scrollBarWidth, normalWidth) + offset;
+            barRect_ =
+                Rect(0.0, size.Height() - normalWidth - NormalizeToPx(padding_.Bottom()), scrollBarWidth, normalWidth) +
+                offset;
         }
     }
 }
 
-void ScrollBar::SetRectTrickRegion(const Offset& offset, const Size& size,
-    const Offset& lastOffset, double estimatedHeight)
+void ScrollBar::SetRectTrickRegion(
+    const Offset& offset, const Size& size, const Offset& lastOffset, double estimatedHeight)
 {
     double mainSize = (positionMode_ == PositionMode::BOTTOM ? size.Width() : size.Height());
     double barRegionSize = std::max(mainSize - NormalizeToPx(reservedHeight_), 0.0);
@@ -85,24 +86,22 @@ void ScrollBar::SetRectTrickRegion(const Offset& offset, const Size& size,
             // Update the hot region
             touchRegion_ =
                 activeRect_ -
-                Offset(NormalizeToPx(touchWidth_) - NormalizeToPx(normalWidth_) - NormalizeToPx(padding_.Right()),
-                    0.0) +
+                Offset(
+                    NormalizeToPx(touchWidth_) - NormalizeToPx(normalWidth_) - NormalizeToPx(padding_.Right()), 0.0) +
                 Size(NormalizeToPx(touchWidth_) - NormalizeToPx(normalWidth_), 0);
         } else if (positionMode_ == PositionMode::BOTTOM) {
-            auto positionY =
-                size.Height() - normalWidth - NormalizeToPx(padding_.Bottom()) + NormalizeToPx(position_);
+            auto positionY = size.Height() - normalWidth - NormalizeToPx(padding_.Bottom()) + NormalizeToPx(position_);
             activeRect_ = Rect(activeMainOffset, positionY, activeSize, normalWidth) + offset;
-            auto hotRegionOffset =
-                Offset(0.0, NormalizeToPx(touchWidth_) - NormalizeToPx(normalWidth_)
-                    - NormalizeToPx(padding_.Bottom()));
+            auto hotRegionOffset = Offset(
+                0.0, NormalizeToPx(touchWidth_) - NormalizeToPx(normalWidth_) - NormalizeToPx(padding_.Bottom()));
             auto hotRegionSize = Size(0, NormalizeToPx(touchWidth_) - NormalizeToPx(normalWidth_));
             touchRegion_ = activeRect_ - hotRegionOffset + hotRegionSize;
         }
     }
 }
 
-void ScrollBar::SetRoundTrickRegion(const Offset& offset, const Size& size,
-    const Offset& lastOffset, double estimatedHeight)
+void ScrollBar::SetRoundTrickRegion(
+    const Offset& offset, const Size& size, const Offset& lastOffset, double estimatedHeight)
 {
     double diameter = std::min(size.Width(), size.Height());
     if (!NearEqual(estimatedHeight, diameter)) {

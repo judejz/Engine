@@ -32,7 +32,7 @@ namespace OHOS {
 namespace NativePreferences {
 class PreferencesImpl : public PreferencesBase, public std::enable_shared_from_this<PreferencesImpl> {
 public:
-    static std::shared_ptr<PreferencesImpl> GetPreferences(const Options &options)
+    static std::shared_ptr<PreferencesImpl> GetPreferences(const Options& options)
     {
         return std::shared_ptr<PreferencesImpl>(new PreferencesImpl(options));
     }
@@ -40,32 +40,33 @@ public:
 
     int Init();
 
-    PreferencesValue Get(const std::string &key, const PreferencesValue &defValue) override;
+    PreferencesValue Get(const std::string& key, const PreferencesValue& defValue) override;
 
-    int Put(const std::string &key, const PreferencesValue &value) override;
+    int Put(const std::string& key, const PreferencesValue& value) override;
 
-    bool HasKey(const std::string &key) override;
+    bool HasKey(const std::string& key) override;
 
     std::map<std::string, PreferencesValue> GetAll() override;
 
-    int Delete(const std::string &key) override;
+    int Delete(const std::string& key) override;
 
     int Clear() override;
 
     void Flush() override;
 
     int FlushSync() override;
+
 private:
-    explicit PreferencesImpl(const Options &options);
-    
-    void NotifyPreferencesObserver(const std::list<std::string> &keysModified,
-        const std::map<std::string, PreferencesValue> &writeToDiskMap);
+    explicit PreferencesImpl(const Options& options);
+
+    void NotifyPreferencesObserver(
+        const std::list<std::string>& keysModified, const std::map<std::string, PreferencesValue>& writeToDiskMap);
     bool StartLoadFromDisk();
 
     /* thread function */
     static void LoadFromDisk(std::shared_ptr<PreferencesImpl> pref);
     void AwaitLoadFile();
-    bool WriteSettingXml(const Options &options, const std::map<std::string, PreferencesValue> &writeToDiskMap);
+    bool WriteSettingXml(const Options& options, const std::map<std::string, PreferencesValue>& writeToDiskMap);
     static int WriteToDiskFile(std::shared_ptr<PreferencesImpl> pref);
     static bool ReadSettingXml(std::shared_ptr<PreferencesImpl> pref);
 

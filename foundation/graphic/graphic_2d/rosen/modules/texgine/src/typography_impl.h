@@ -41,8 +41,7 @@ struct CalcResult {
 
 class TypographyImpl : public Typography {
 public:
-    TypographyImpl(TypographyStyle &ys, std::vector<VariantSpan> &spans,
-        std::shared_ptr<FontProviders> providers);
+    TypographyImpl(TypographyStyle& ys, std::vector<VariantSpan>& spans, std::shared_ptr<FontProviders> providers);
 
     double GetMaxWidth() const override;
     double GetHeight() const override;
@@ -53,14 +52,13 @@ public:
     double GetIdeographicBaseline() const override;
     bool DidExceedMaxLines() const override;
     int GetLineCount() const override;
-    void SetIndents(const std::vector<float> &indents) override;
+    void SetIndents(const std::vector<float>& indents) override;
     void Layout(double maxWidth) override;
 
-    void Paint(TexgineCanvas &canvas, double offsetX, double offsetY) override;
+    void Paint(TexgineCanvas& canvas, double offsetX, double offsetY) override;
 
-    std::vector<TextRect> GetTextRectsByBoundary(Boundary boundary,
-                                                 TextRectHeightStyle heightStyle,
-                                                 TextRectWidthStyle widthStyle) const override;
+    std::vector<TextRect> GetTextRectsByBoundary(
+        Boundary boundary, TextRectHeightStyle heightStyle, TextRectWidthStyle widthStyle) const override;
     std::vector<TextRect> GetTextRectsOfPlaceholders() const override;
     IndexAndAffinity GetGlyphIndexByCoordinate(double x, double y) const override;
     Boundary GetWordBoundaryByIndex(size_t index) const override;
@@ -69,37 +67,36 @@ public:
     double GetLineWidth(int lineNumber);
 
     void SetAnimation(
-        std::function<bool(
-            const std::shared_ptr<TextEngine::SymbolAnimationConfig>&)>& animationFunc) override
+        std::function<bool(const std::shared_ptr<TextEngine::SymbolAnimationConfig>&)>& animationFunc) override
     {
         if (animationFunc) {
             animationFunc_ = animationFunc;
         }
     }
-private:
 
+private:
     std::function<bool(const std::shared_ptr<SymbolAnimationConfig>&)> animationFunc_ = nullptr;
 
-    void ReportMemoryUsage(const std::string &member, bool needThis) const override;
+    void ReportMemoryUsage(const std::string& member, bool needThis) const override;
 
     int ComputeStrut();
     void DoLayout();
     int UpdateMetrics();
-    int UpdateSpanMetrics(VariantSpan &span, double &coveredAscent);
-    int DoUpdateSpanMetrics(const VariantSpan &span, const std::shared_ptr<TexgineFontMetrics> metrics,
-        const TextStyle &style, double &coveredAscent);
-    void UpadateAnySpanMetrics(std::shared_ptr<AnySpan> &span, double &coveredAscent, double &coveredDescent);
+    int UpdateSpanMetrics(VariantSpan& span, double& coveredAscent);
+    int DoUpdateSpanMetrics(const VariantSpan& span, const std::shared_ptr<TexgineFontMetrics> metrics,
+        const TextStyle& style, double& coveredAscent);
+    void UpadateAnySpanMetrics(std::shared_ptr<AnySpan>& span, double& coveredAscent, double& coveredDescent);
     void ApplyAlignment();
     size_t FindGlyphTargetLine(double y) const;
-    size_t FindGlyphTargetIndex(size_t line, double x, double &offsetX, std::vector<double> &widths) const;
-    std::vector<TextRect> MergeRects(const std::vector<TextRect> &boxes, Boundary boundary) const;
+    size_t FindGlyphTargetIndex(size_t line, double x, double& offsetX, std::vector<double>& widths) const;
+    std::vector<TextRect> MergeRects(const std::vector<TextRect>& boxes, Boundary boundary) const;
     void ComputeWordBoundary() const;
-    void ComputeSpans(int lineIndex, double baseline, const CalcResult &calcResult,
-        std::vector<TextRect> &lineBoxes) const;
-    std::vector<TextRect> GenTextRects(std::shared_ptr<TextSpan> &ts, double offsetX, double offsetY,
-        double spanGapWidth) const;
-    void ComputeRoundRect(VariantSpan& span, int& index, int& preIndex, LineMetrics& metric,
-        std::vector<VariantSpan>& groupSpans);
+    void ComputeSpans(
+        int lineIndex, double baseline, const CalcResult& calcResult, std::vector<TextRect>& lineBoxes) const;
+    std::vector<TextRect> GenTextRects(
+        std::shared_ptr<TextSpan>& ts, double offsetX, double offsetY, double spanGapWidth) const;
+    void ComputeRoundRect(
+        VariantSpan& span, int& index, int& preIndex, LineMetrics& metric, std::vector<VariantSpan>& groupSpans);
     TypographyStyle typographyStyle_;
     std::vector<VariantSpan> spans_;
     std::shared_ptr<FontProviders> fontProviders_;

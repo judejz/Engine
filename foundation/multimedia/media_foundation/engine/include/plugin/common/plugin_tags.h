@@ -18,7 +18,7 @@
 
 #include <map> // NOLINT
 #include <string>
-#include <vector> // NOLINT
+#include <vector>              // NOLINT
 #include "plugin/common/any.h" // NOLINT
 
 namespace OHOS {
@@ -47,12 +47,12 @@ enum struct VideoFormat : uint8_t {
 };
 
 enum class MediaType : uint32_t {
-    UNKNOWN = 0,    ///< Usually treated as DATA
+    UNKNOWN = 0, ///< Usually treated as DATA
     AUDIO,
     VIDEO,
     SUBTITLE,
-    ATTACHMENT,     ///< Opaque data information usually sparse
-    DATA            ///< Opaque data information usually continuous
+    ATTACHMENT, ///< Opaque data information usually sparse
+    DATA        ///< Opaque data information usually continuous
 };
 
 #define MAKE_AUDIO_SPECIFIC_START(format) (SECTION_AUDIO_SPECIFIC_START | (static_cast<uint8_t>(format) << 8U))
@@ -167,19 +167,19 @@ enum struct Tag : uint32_t {
 
     /* -------------------- video specific tag -------------------- */
     VIDEO_SPECIFIC_H264_START = MAKE_VIDEO_SPECIFIC_START(VideoFormat::H264),
-    VIDEO_H264_PROFILE,      ///< @see VideoH264Profile
-    VIDEO_H264_LEVEL,        ///< uint32_t, h264 level
+    VIDEO_H264_PROFILE, ///< @see VideoH264Profile
+    VIDEO_H264_LEVEL,   ///< uint32_t, h264 level
 
     /* -------------------- user specific tag -------------------- */
-    USER_FRAME_NUMBER = SECTION_USER_SPECIFIC_START + 1,       ///< uint32_t : The user frame number
-    USER_FRAME_PTS,                                            ///< int64_t : The user frame pts
-    USER_TIME_SYNC_RESULT,                                     ///< std::string : The time sync result
-    USER_AV_SYNC_GROUP_INFO,                                   ///< std::string : The av sync group info
-    USER_SHARED_MEMORY_FD,                                     ///< std::string : The shared memory fd
-    USER_PUSH_DATA_TIME,                                        ///< int64_t : The user push data time
+    USER_FRAME_NUMBER = SECTION_USER_SPECIFIC_START + 1, ///< uint32_t : The user frame number
+    USER_FRAME_PTS,                                      ///< int64_t : The user frame pts
+    USER_TIME_SYNC_RESULT,                               ///< std::string : The time sync result
+    USER_AV_SYNC_GROUP_INFO,                             ///< std::string : The av sync group info
+    USER_SHARED_MEMORY_FD,                               ///< std::string : The shared memory fd
+    USER_PUSH_DATA_TIME,                                 ///< int64_t : The user push data time
 
     /* -------------------- subtitle universal tag ----------------*/
-    SUBTITLE_TEXT,                                             ///< std::string : The text of subtitle
+    SUBTITLE_TEXT, ///< std::string : The text of subtitle
     SUBTITLE_PTS,
     SUBTITLE_DURATION,
 };

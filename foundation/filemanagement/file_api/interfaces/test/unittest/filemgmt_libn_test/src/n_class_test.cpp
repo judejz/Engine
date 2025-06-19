@@ -29,7 +29,7 @@ void FilemangementLibnTest::TearDownTestCase(void) {}
 void FilemangementLibnTest::SetUp() {}
 
 void FilemangementLibnTest::TearDown() {}
-    
+
 HWTEST_F(FilemangementLibnTest, NClassTest_DefineClass_001, TestSize.Level1)
 {
     string className = "TestClassAB";

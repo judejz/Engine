@@ -57,10 +57,10 @@ HWTEST_F(RSFrameRateLinkerTest, UpdateFrameRateRange001, TestSize.Level1)
 {
     std::shared_ptr<RSFrameRateLinker> frameRateLinker = RSFrameRateLinker::Create();
     ASSERT_NE(frameRateLinker, nullptr);
-    FrameRateRange initialRange = {30, 144, 60};
-    FrameRateRange newRange = {60, 144, 120};
+    FrameRateRange initialRange = { 30, 144, 60 };
+    FrameRateRange newRange = { 60, 144, 120 };
     frameRateLinker->UpdateFrameRateRange(initialRange, -1);
-    frameRateLinker->UpdateFrameRateRange({30, 144, 60}, -1);
+    frameRateLinker->UpdateFrameRateRange({ 30, 144, 60 }, -1);
     frameRateLinker->UpdateFrameRateRange(newRange, -1);
 }
 
@@ -73,14 +73,14 @@ HWTEST_F(RSFrameRateLinkerTest, UpdateFrameRateRange002, TestSize.Level1)
 {
     std::shared_ptr<RSFrameRateLinker> frameRateLinker = RSFrameRateLinker::Create();
     ASSERT_NE(frameRateLinker, nullptr);
-    FrameRateRange initial = {0, 0, 0};
+    FrameRateRange initial = { 0, 0, 0 };
     frameRateLinker->UpdateFrameRateRange(initial, -1);
     EXPECT_EQ(frameRateLinker->currAnimatorExpectedFrameRate_, -1);
 
     frameRateLinker->UpdateFrameRateRange(initial, 0);
     EXPECT_EQ(frameRateLinker->currAnimatorExpectedFrameRate_, 0);
 
-    FrameRateRange initialRange = {30, 144, 60};
+    FrameRateRange initialRange = { 30, 144, 60 };
     frameRateLinker->UpdateFrameRateRange(initialRange, -1);
     EXPECT_EQ(frameRateLinker->currAnimatorExpectedFrameRate_, -1);
 
@@ -104,10 +104,10 @@ HWTEST_F(RSFrameRateLinkerTest, UpdateFrameRateRangeImme001, TestSize.Level1)
 {
     std::shared_ptr<RSFrameRateLinker> frameRateLinker = RSFrameRateLinker::Create();
     ASSERT_NE(frameRateLinker, nullptr);
-    FrameRateRange initialRange = {30, 144, 60};
-    FrameRateRange newRange = {60, 144, 120};
+    FrameRateRange initialRange = { 30, 144, 60 };
+    FrameRateRange newRange = { 60, 144, 120 };
     frameRateLinker->UpdateFrameRateRangeImme(initialRange, 0);
-    frameRateLinker->UpdateFrameRateRangeImme({30, 144, 60}, 0);
+    frameRateLinker->UpdateFrameRateRangeImme({ 30, 144, 60 }, 0);
     frameRateLinker->UpdateFrameRateRangeImme(newRange, 0);
 }
 
@@ -120,14 +120,14 @@ HWTEST_F(RSFrameRateLinkerTest, UpdateFrameRateRangeImme002, TestSize.Level1)
 {
     std::shared_ptr<RSFrameRateLinker> frameRateLinker = RSFrameRateLinker::Create();
     ASSERT_NE(frameRateLinker, nullptr);
-    FrameRateRange initial = {0, 0, 0};
+    FrameRateRange initial = { 0, 0, 0 };
     frameRateLinker->UpdateFrameRateRangeImme(initial, -1);
     EXPECT_EQ(frameRateLinker->currAnimatorExpectedFrameRate_, -1);
 
     frameRateLinker->UpdateFrameRateRangeImme(initial, 0);
     EXPECT_EQ(frameRateLinker->currAnimatorExpectedFrameRate_, 0);
 
-    FrameRateRange initialRange = {30, 144, 60};
+    FrameRateRange initialRange = { 30, 144, 60 };
     frameRateLinker->UpdateFrameRateRangeImme(initialRange, -1);
     EXPECT_EQ(frameRateLinker->currAnimatorExpectedFrameRate_, -1);
 

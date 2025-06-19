@@ -41,12 +41,10 @@ public:
     };
 
     static inline BufferFlushConfigWithDamages flushConfig = {
-        .damages = {
-            {
-                .w = 0x100,
-                .h = 0x100,
-            }
-        },
+        .damages = { {
+            .w = 0x100,
+            .h = 0x100,
+        } },
     };
     static inline int64_t timestamp = 0;
     static inline std::vector<Rect> damages = {};
@@ -97,7 +95,7 @@ HWTEST_F(BufferQueueConsumerTest, AcqRel001, Function | MediumTest | Level2)
     ASSERT_GE(retval.sequence, 0);
     ASSERT_NE(retval.buffer, nullptr);
 
-    uint8_t *addr1 = reinterpret_cast<uint8_t*>(retval.buffer->GetVirAddr());
+    uint8_t* addr1 = reinterpret_cast<uint8_t*>(retval.buffer->GetVirAddr());
     ASSERT_NE(addr1, nullptr);
 
     sptr<SyncFence> acquireFence = SyncFence::INVALID_FENCE;
@@ -161,7 +159,7 @@ HWTEST_F(BufferQueueConsumerTest, AttachBuffer001, Function | MediumTest | Level
 {
     int32_t timeOut = 0;
     IBufferProducer::RequestBufferReturnValue retval;
-    sptr<SurfaceBuffer> &buffer = retval.buffer;
+    sptr<SurfaceBuffer>& buffer = retval.buffer;
 
     sptr<BufferQueue> bufferqueue = nullptr;
     auto bqcTmp = new BufferQueueConsumer(bufferqueue);
@@ -212,7 +210,7 @@ HWTEST_F(BufferQueueConsumerTest, AddBranchCoverage001, Function | MediumTest | 
     sptr<IRemoteObject> client = nullptr;
     sptr<Surface> cSurface = nullptr;
     sptr<IBufferConsumerListener> listener = nullptr;
-    IBufferConsumerListenerClazz *listenerClass = nullptr;
+    IBufferConsumerListenerClazz* listenerClass = nullptr;
     OnReleaseFunc func;
     OnDeleteBufferFunc deleteFunc;
     bool isForUniRedraw = false;
@@ -254,4 +252,4 @@ HWTEST_F(BufferQueueConsumerTest, AddBranchCoverage001, Function | MediumTest | 
     ASSERT_EQ(consumer->GetSdrWhitePointBrightness(), OHOS::SURFACE_ERROR_UNKOWN);
     ASSERT_EQ(consumer->IsSurfaceBufferInCache(0, isInCache), OHOS::SURFACE_ERROR_UNKOWN);
 }
-}
+} // namespace OHOS::Rosen

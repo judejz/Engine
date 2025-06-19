@@ -29,11 +29,11 @@ namespace NetStack {
 namespace TlsSocket {
 namespace {
 using namespace testing::ext;
-constexpr const char *PROTOCOL13 = "TLSv1.3";
-constexpr const char *PROTOCOL12 = "TLSv1.2";
-constexpr const char *PROTOCOL11 = "TLSv1.1";
-constexpr const char *CIPHER_SUITE = "AES256-SHA256";
-constexpr const char *SIGNATURE_ALGORITHMS = "rsa_pss_rsae_sha256:ECDSA+SHA256";
+constexpr const char* PROTOCOL13 = "TLSv1.3";
+constexpr const char* PROTOCOL12 = "TLSv1.2";
+constexpr const char* PROTOCOL11 = "TLSv1.1";
+constexpr const char* CIPHER_SUITE = "AES256-SHA256";
+constexpr const char* SIGNATURE_ALGORITHMS = "rsa_pss_rsae_sha256:ECDSA+SHA256";
 } // namespace
 
 class TlsContextTest : public testing::Test {
@@ -65,7 +65,7 @@ HWTEST_F(TlsContextTest, ContextTest2, TestSize.Level2)
     protocol.push_back(PROTOCOL12);
     protocol.push_back(PROTOCOL11);
     TLSConfiguration configuration;
-    std::vector<std::string> caVec = {CA_CRT_FILE};
+    std::vector<std::string> caVec = { CA_CRT_FILE };
     configuration.SetCaCertificate(caVec);
     configuration.SetProtocol(protocol);
     configuration.SetCipherSuite(CIPHER_SUITE);
@@ -89,7 +89,7 @@ HWTEST_F(TlsContextTest, ContextTest2, TestSize.Level2)
     bool setKeyAndCheck = TLSContext::SetKeyAndCheck(tlsContext.get(), configuration);
     EXPECT_FALSE(setKeyAndCheck);
     TLSContext::SetVerify(tlsContext.get());
-    SSL *ssl = tlsContext->CreateSsl();
+    SSL* ssl = tlsContext->CreateSsl();
     EXPECT_NE(ssl, nullptr);
     SSL_free(ssl);
     ssl = nullptr;
@@ -138,7 +138,7 @@ HWTEST_F(TlsContextTest, ContextNullTest, TestSize.Level2)
     protocol.push_back(PROTOCOL12);
     protocol.push_back(PROTOCOL11);
     TLSConfiguration configuration;
-    std::vector<std::string> caVec = {CA_CRT_FILE};
+    std::vector<std::string> caVec = { CA_CRT_FILE };
     configuration.SetCaCertificate(caVec);
     configuration.SetProtocol(protocol);
     configuration.SetCipherSuite(CIPHER_SUITE);
@@ -170,7 +170,7 @@ HWTEST_F(TlsContextTest, ContextFailTest1, TestSize.Level2)
     protocol.push_back("1.3");
     protocol.push_back("1.2");
     TLSConfiguration configuration;
-    std::vector<std::string> caVec = {CA_CRT_FILE};
+    std::vector<std::string> caVec = { CA_CRT_FILE };
     configuration.SetCaCertificate(caVec);
     configuration.SetProtocol(protocol);
     configuration.SetCipherSuite(CIPHER_SUITE);

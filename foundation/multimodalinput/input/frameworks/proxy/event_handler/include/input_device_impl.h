@@ -42,8 +42,8 @@ public:
     using FunKeyboardTypes = std::function<void(int32_t)>;
     using InputDevListenerPtr = std::shared_ptr<IInputDeviceListener>;
 
-    int32_t RegisterDevListener(const std::string &type, InputDevListenerPtr listener);
-    int32_t UnregisterDevListener(const std::string &type, InputDevListenerPtr listener = nullptr);
+    int32_t RegisterDevListener(const std::string& type, InputDevListenerPtr listener);
+    int32_t UnregisterDevListener(const std::string& type, InputDevListenerPtr listener = nullptr);
     int32_t GetInputDeviceIds(FunInputDevIds callback);
     int32_t GetInputDevice(int32_t deviceId, FunInputDevInfo callback);
     int32_t SupportKeys(int32_t deviceId, std::vector<int32_t> keyCodes, FunInputDevKeys callback);
@@ -53,9 +53,9 @@ public:
     int32_t GetKeyboardRepeatDelay(std::function<void(int32_t)> callback);
     int32_t GetKeyboardRepeatRate(std::function<void(int32_t)> callback);
     void OnInputDevice(int32_t userData, std::shared_ptr<InputDevice> devData);
-    void OnInputDeviceIds(int32_t userData, std::vector<int32_t> &ids);
-    void OnSupportKeys(int32_t userData, std::vector<bool> &keystrokeAbility);
-    void OnDevListener(int32_t deviceId, const std::string &type);
+    void OnInputDeviceIds(int32_t userData, std::vector<int32_t>& ids);
+    void OnSupportKeys(int32_t userData, std::vector<bool>& keystrokeAbility);
+    void OnDevListener(int32_t deviceId, const std::string& type);
     void OnKeyboardType(int32_t userData, int32_t keyboardType);
     int32_t GetUserData();
 

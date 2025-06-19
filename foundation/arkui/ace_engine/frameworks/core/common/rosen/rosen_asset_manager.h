@@ -28,10 +28,7 @@ namespace OHOS::Ace {
 
 class RSAsset final : public Asset {
 public:
-    RSAsset(std::unique_ptr<char[]> data, size_t size)
-        : data_(std::move(data)), size_(size)
-    {
-    }
+    RSAsset(std::unique_ptr<char[]> data, size_t size) : data_(std::move(data)), size_(size) {}
 
     size_t GetSize() const override
     {
@@ -40,7 +37,7 @@ public:
 
     const uint8_t* GetData() const override
     {
-        return reinterpret_cast<uint8_t *>(data_.get());
+        return reinterpret_cast<uint8_t*>(data_.get());
     }
 
 private:
@@ -52,7 +49,7 @@ class RSAssetProvider : public AssetProvider {
     DECLARE_ACE_TYPE(RSAssetProvider, AssetProvider);
 
 public:
-    virtual RefPtr<Asset> GetAsset(const std::string &assetName) const = 0;
+    virtual RefPtr<Asset> GetAsset(const std::string& assetName) const = 0;
 };
 
 class ACE_EXPORT RSAssetManager final : public AssetManager {

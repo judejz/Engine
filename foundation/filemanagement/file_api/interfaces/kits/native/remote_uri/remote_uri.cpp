@@ -28,7 +28,7 @@ namespace ModuleRemoteUri {
 
 using namespace std;
 
-bool RemoteUri::IsMediaUri(const string &uriString)
+bool RemoteUri::IsMediaUri(const string& uriString)
 {
     if (uriString.find(MEDIALIBRARY_FILE_URI_PREFIX) != string::npos) {
         return true;
@@ -44,7 +44,7 @@ bool RemoteUri::IsMediaUri(const string &uriString)
     return false;
 }
 
-bool RemoteUri::IsFileUri(const string &uriString)
+bool RemoteUri::IsFileUri(const string& uriString)
 {
     return RemoteUri(uriString).GetScheme() == SCHEME_FILE;
 }
@@ -75,16 +75,15 @@ void RemoteUri::RemoveFd(int fd)
     }
 }
 
-bool RemoteUri::IsRemoteUri(const string& path, int &fd, const int& flags)
+bool RemoteUri::IsRemoteUri(const string& path, int& fd, const int& flags)
 {
     string::size_type posDatashare = path.find(SCHEME_TAG);
     string::size_type posFragment = path.find(FRAGMENT_TAG);
     string::size_type posFd = path.find(FD_TAG);
-    if (posDatashare == string::npos || posFragment == string::npos ||
-        posFd == string::npos) {
+    if (posDatashare == string::npos || posFragment == string::npos || posFd == string::npos) {
         return false;
     }
-   
+
     string scheme = path.substr(0, posDatashare);
     if (scheme != SCHEME) {
         return false;
@@ -107,7 +106,7 @@ bool RemoteUri::IsRemoteUri(const string& path, int &fd, const int& flags)
     return false;
 }
 
-int RemoteUri::ConvertUri(const int &fd, string &remoteUri)
+int RemoteUri::ConvertUri(const int& fd, string& remoteUri)
 {
     if (fd < 0) {
         return -EINVAL;
@@ -118,18 +117,17 @@ int RemoteUri::ConvertUri(const int &fd, string &remoteUri)
         fdFromBinder.erase(fdFromBinder.begin());
     }
     fdFromBinder.emplace(fd);
-    
+
     string pkgName = GetCallingPkgName();
-    remoteUri = SCHEME + ":///" + pkgName + "/" + FRAGMENT_TAG +
-                            REMOTE_URI_TAG + FD_TAG + to_string(fd);
+    remoteUri = SCHEME + ":///" + pkgName + "/" + FRAGMENT_TAG + REMOTE_URI_TAG + FD_TAG + to_string(fd);
     return 0;
 }
 
-int RemoteUri::OpenRemoteUri(const string &remoteUri)
+int RemoteUri::OpenRemoteUri(const string& remoteUri)
 {
     int fd = -1;
     (void)IsRemoteUri(remoteUri, fd);
-    
+
     return fd;
 }
 } // namespace ModuleRemoteUri

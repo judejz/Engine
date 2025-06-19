@@ -81,8 +81,8 @@ HWTEST_F(FormRenderDelegateImplTest, FormRenderDelegateImplTest_001, TestSize.Le
 
     std::string onSurfaceCreateKey;
     auto onSurfaceCreate = [&onSurfaceCreateKey](const std::shared_ptr<Rosen::RSSurfaceNode>& /* surfaceNode */,
-        const OHOS::AppExecFwk::FormJsInfo& /* info */,
-        const AAFwk::Want& /* want */) { onSurfaceCreateKey = CHECK_KEY; };
+                               const OHOS::AppExecFwk::FormJsInfo& /* info */,
+                               const AAFwk::Want& /* want */) { onSurfaceCreateKey = CHECK_KEY; };
     renderDelegate->SetSurfaceCreateEventHandler(std::move(onSurfaceCreate));
     EXPECT_EQ(renderDelegate->OnSurfaceCreate(rsNode, formJsInfo, want), ERR_OK);
     GTEST_LOG_(INFO) << "FormRenderDelegateImplTest_001 end";
@@ -119,7 +119,7 @@ HWTEST_F(FormRenderDelegateImplTest, FormRenderDelegateImplTest_003, TestSize.Le
 
     std::string onErrorEventKey;
     auto onError = [&onErrorEventKey](
-        const std::string& /* code */, const std::string& /* msg */) { onErrorEventKey = CHECK_KEY; };
+                       const std::string& /* code */, const std::string& /* msg */) { onErrorEventKey = CHECK_KEY; };
     renderDelegate->SetErrorEventHandler(std::move(onError));
     EXPECT_EQ(renderDelegate->OnError("", ""), ERR_OK);
     GTEST_LOG_(INFO) << "FormRenderDelegateImplTest_003 end";
@@ -137,8 +137,9 @@ HWTEST_F(FormRenderDelegateImplTest, FormRenderDelegateImplTest_004, TestSize.Le
     EXPECT_EQ(renderDelegate->OnSurfaceChange(FORM_WIDTH, FORM_HEIGHT, FORM_BORDER_WIDTH), ERR_INVALID_DATA);
 
     std::string onSurfaceChangeEventKey;
-    auto onSurfaceChange = [&onSurfaceChangeEventKey](float /* width */,
-        float /* height */, float /* borderWidth */) { onSurfaceChangeEventKey = CHECK_KEY; };
+    auto onSurfaceChange = [&onSurfaceChangeEventKey](float /* width */, float /* height */, float /* borderWidth */) {
+        onSurfaceChangeEventKey = CHECK_KEY;
+    };
     renderDelegate->SetSurfaceChangeEventHandler(std::move(onSurfaceChange));
     EXPECT_EQ(renderDelegate->OnSurfaceChange(FORM_WIDTH, FORM_HEIGHT, FORM_BORDER_WIDTH), ERR_OK);
     GTEST_LOG_(INFO) << "FormRenderDelegateImplTest_004 end";
@@ -153,7 +154,7 @@ HWTEST_F(FormRenderDelegateImplTest, FormRenderDelegateImplTest_005, TestSize.Le
 {
     GTEST_LOG_(INFO) << "FormRenderDelegateImplTest_005 start";
     sptr<FormRendererDelegateImpl> renderDelegate = new FormRendererDelegateImpl();
-    uint16_t surfaceId= 11111;
+    uint16_t surfaceId = 11111;
     EXPECT_EQ(renderDelegate->OnSurfaceDetach(surfaceId), ERR_INVALID_DATA);
 
     std::string onSurfaceDetachEventKey;
@@ -176,8 +177,9 @@ HWTEST_F(FormRenderDelegateImplTest, FormRenderDelegateImplTest_006, TestSize.Le
     EXPECT_EQ(renderDelegate->OnFormLinkInfoUpdate(info), ERR_INVALID_DATA);
 
     std::string onFormLinkInfoUpdateEventKey;
-    auto onFormLinkInfoUpdate = [&onFormLinkInfoUpdateEventKey](
-        const std::vector<std::string>& /* formLinkInfos */) { onFormLinkInfoUpdateEventKey = CHECK_KEY; };
+    auto onFormLinkInfoUpdate = [&onFormLinkInfoUpdateEventKey](const std::vector<std::string>& /* formLinkInfos */) {
+        onFormLinkInfoUpdateEventKey = CHECK_KEY;
+    };
     renderDelegate->SetFormLinkInfoUpdateHandler(std::move(onFormLinkInfoUpdate));
     EXPECT_EQ(renderDelegate->OnFormLinkInfoUpdate(info), ERR_OK);
     GTEST_LOG_(INFO) << "FormRenderDelegateImplTest_006 end";
@@ -197,8 +199,9 @@ HWTEST_F(FormRenderDelegateImplTest, FormRenderDelegateImplTest_007, TestSize.Le
     EXPECT_EQ(renderDelegate->OnGetRectRelativeToWindow(top, left), ERR_INVALID_DATA);
 
     std::string OnGetRectRelativeToWindowEventKey;
-    auto onGetRectRelativeToWindow = [&OnGetRectRelativeToWindowEventKey](
-        int32_t& /* top */, int32_t& /* left */) { OnGetRectRelativeToWindowEventKey = CHECK_KEY; };
+    auto onGetRectRelativeToWindow = [&OnGetRectRelativeToWindowEventKey](int32_t& /* top */, int32_t& /* left */) {
+        OnGetRectRelativeToWindowEventKey = CHECK_KEY;
+    };
     renderDelegate->SetGetRectRelativeToWindowHandler(std::move(onGetRectRelativeToWindow));
     EXPECT_EQ(renderDelegate->OnGetRectRelativeToWindow(top, left), ERR_OK);
     GTEST_LOG_(INFO) << "FormRenderDelegateImplTest_007 end";
@@ -529,4 +532,4 @@ HWTEST_F(FormRenderDelegateImplTest, FormRenderDelegateImplTest_022, TestSize.Le
     EXPECT_EQ(reUseAns, ERR_OK);
 }
 
-}
+} // namespace OHOS::Ace

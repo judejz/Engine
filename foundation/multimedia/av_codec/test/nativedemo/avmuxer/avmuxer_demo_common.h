@@ -20,16 +20,16 @@ extern "C" {
 #endif
 // only for demo
 struct AudioTrackParam {
-    const char *fileName;
-    const char *mimeType;
+    const char* fileName;
+    const char* mimeType;
     int sampleRate;
     int channels;
     int frameSize;
 };
 
 struct VideoTrackParam {
-    const char *fileName;
-    const char *mimeType;
+    const char* fileName;
+    const char* mimeType;
     int width;
     int height;
     double frameRate;
@@ -62,8 +62,8 @@ extern struct VideoTrackParam g_videoHdrPar;
 extern struct VideoTrackParam g_jpegCoverPar;
 extern struct VideoTrackParam g_pngCoverPar;
 extern struct VideoTrackParam g_bmpCoverPar;
-extern const char *RUN_NORMAL;
-extern const char *RUN_MUL_THREAD;
+extern const char* RUN_NORMAL;
+extern const char* RUN_MUL_THREAD;
 
 long long GetTimestamp(void);
 #ifdef __cplusplus

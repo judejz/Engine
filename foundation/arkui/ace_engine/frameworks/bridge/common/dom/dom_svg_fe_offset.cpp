@@ -47,5 +47,4 @@ void DOMSvgFeOffset::PrepareSpecializedComponent()
     }
 }
 
-
 } // namespace OHOS::Ace::Framework

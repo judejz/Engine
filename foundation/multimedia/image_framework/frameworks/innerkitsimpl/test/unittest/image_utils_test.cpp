@@ -31,9 +31,8 @@ constexpr int32_t RGB565_BYTES = 2;
 constexpr int32_t RGB888_BYTES = 3;
 constexpr int32_t ARGB8888_BYTES = 4;
 constexpr int32_t RGBA_F16_BYTES = 8;
-constexpr int32_t NV21_BYTES = 2;  // Each pixel is sorted on 3/2 bytes.
+constexpr int32_t NV21_BYTES = 2; // Each pixel is sorted on 3/2 bytes.
 constexpr int32_t ASTC_4X4_BYTES = 1;
-
 
 using namespace testing::ext;
 using namespace OHOS::Media;
@@ -73,7 +72,7 @@ HWTEST_F(ImageUtilsTest, ImageTraceTest001, TestSize.Level3)
 HWTEST_F(ImageUtilsTest, ImageTraceTest002, TestSize.Level3)
 {
     GTEST_LOG_(INFO) << "ImageUtilsTest: ImageTraceTest002 start";
-    const char *fmt = nullptr;
+    const char* fmt = nullptr;
     ImageTrace imagetrace(fmt);
     ASSERT_NE(&imagetrace, nullptr);
     GTEST_LOG_(INFO) << "ImageUtilsTest: ImageTraceTest002 end";
@@ -87,7 +86,7 @@ HWTEST_F(ImageUtilsTest, ImageTraceTest002, TestSize.Level3)
 HWTEST_F(ImageUtilsTest, ImageTraceTest003, TestSize.Level3)
 {
     GTEST_LOG_(INFO) << "ImageUtilsTest: ImageTraceTest003 start";
-    const char *fmt = "mytrace";
+    const char* fmt = "mytrace";
     ImageTrace imagetrace(fmt);
     ASSERT_NE(&imagetrace, nullptr);
     GTEST_LOG_(INFO) << "ImageUtilsTest: ImageTraceTest003 end";
@@ -228,7 +227,7 @@ HWTEST_F(ImageUtilsTest, PathToRealPath001, TestSize.Level3)
 HWTEST_F(ImageUtilsTest, PathToRealPath002, TestSize.Level3)
 {
     GTEST_LOG_(INFO) << "ImageUtilsTest: PathToRealPath002 start";
-    char buffer[PATH_MAX+1] = {'\0'};
+    char buffer[PATH_MAX + 1] = { '\0' };
     for (int i = 0; i <= PATH_MAX; i++) {
         buffer[i] = i;
     }
@@ -285,23 +284,23 @@ HWTEST_F(ImageUtilsTest, CheckMulOverflow001, TestSize.Level3)
 HWTEST_F(ImageUtilsTest, BGRAToARGB001, TestSize.Level3)
 {
     GTEST_LOG_(INFO) << "ImageUtilsTest: BGRAToARGB001 start";
-    uint8_t src[LENGTH] = {0x00, 0x01, 0x02, 0x03, 0x04, 0x05, 0x06, 0x07};
-    uint8_t dst[LENGTH] = {0};
+    uint8_t src[LENGTH] = { 0x00, 0x01, 0x02, 0x03, 0x04, 0x05, 0x06, 0x07 };
+    uint8_t dst[LENGTH] = { 0 };
     ImageUtils::BGRAToARGB(src, dst, LENGTH);
     for (int i = 0; i < LENGTH; i++) {
-        GTEST_LOG_(INFO) << "BGRAToARGB" << "i:" << i << " " \
-            << static_cast<int>(src[i]) << "," << static_cast<int>(dst[i]);
+        GTEST_LOG_(INFO) << "BGRAToARGB"
+                         << "i:" << i << " " << static_cast<int>(src[i]) << "," << static_cast<int>(dst[i]);
     }
 
-    uint8_t src2[LENGTH] = {0x07, 0x06, 0x05, 0x04, 0x03, 0x02, 0x01, 0x00};
-    uint8_t dst2[LENGTH] = {0};
+    uint8_t src2[LENGTH] = { 0x07, 0x06, 0x05, 0x04, 0x03, 0x02, 0x01, 0x00 };
+    uint8_t dst2[LENGTH] = { 0 };
     ImageUtils::ARGBToBGRA(src2, dst2, LENGTH);
     for (int i = 0; i < LENGTH; i++) {
-        GTEST_LOG_(INFO) << "ARGBToBGRA" << "i:" << i << " " \
-            << static_cast<int>(src2[i]) << "," << static_cast<int>(dst2[i]);
+        GTEST_LOG_(INFO) << "ARGBToBGRA"
+                         << "i:" << i << " " << static_cast<int>(src2[i]) << "," << static_cast<int>(dst2[i]);
     }
     EXPECT_NE(dst2, nullptr);
-    uint8_t src3[] = {0x01, 0x02};
+    uint8_t src3[] = { 0x01, 0x02 };
     ImageUtils::ARGBToBGRA(src3, dst2, LENGTH);
     ImageUtils::BGRAToARGB(src3, dst, LENGTH);
     GTEST_LOG_(INFO) << "ImageUtilsTest: BGRAToARGB001 end";
@@ -380,7 +379,7 @@ HWTEST_F(ImageUtilsTest, GetValidAlphaTypeByFormat, TestSize.Level3)
     PixelFormat format = PixelFormat::RGBA_8888;
     auto ret = imageutils.GetValidAlphaTypeByFormat(dsType, format);
     ASSERT_EQ(ret, AlphaType::IMAGE_ALPHA_TYPE_UNKNOWN);
-    
+
     format = PixelFormat::ALPHA_8;
     ret = imageutils.GetValidAlphaTypeByFormat(dsType, format);
     ASSERT_EQ(ret, AlphaType::IMAGE_ALPHA_TYPE_PREMUL);
@@ -404,7 +403,7 @@ HWTEST_F(ImageUtilsTest, SaveDataToFile001, TestSize.Level3)
 {
     GTEST_LOG_(INFO) << "ImageUtilsTest: SaveDataToFile001 start";
     std::string fileName;
-    char *data;
+    char* data;
     size_t totalSize = 0;
     uint32_t res = ImageUtils::SaveDataToFile(fileName, data, totalSize);
     ASSERT_EQ(res, IMAGE_RESULT_SAVE_DATA_TO_FILE_FAILED);
@@ -422,7 +421,7 @@ HWTEST_F(ImageUtilsTest, SaveDataToFile001, TestSize.Level3)
 HWTEST_F(ImageUtilsTest, GetPixelMapName001, TestSize.Level3)
 {
     GTEST_LOG_(INFO) << "ImageUtilsTest: GetPixelMapName001 start";
-    PixelMap *pixelMap = nullptr;
+    PixelMap* pixelMap = nullptr;
     auto res = ImageUtils::GetPixelMapName(pixelMap);
     ASSERT_EQ(res, "");
     GTEST_LOG_(INFO) << "ImageUtilsTest: GetPixelMapName001 end";
@@ -511,7 +510,7 @@ HWTEST_F(ImageUtilsTest, ImageUtilsTest001, TestSize.Level3)
     GTEST_LOG_(INFO) << "ImageUtilsTest: ImageUtilsTest001 start";
     uint32_t offset = 0;
     uint8_t* nullBytes = nullptr;
-    uint8_t bytes[NUM_2] = {0x01, 0x02};
+    uint8_t bytes[NUM_2] = { 0x01, 0x02 };
     std::vector<uint8_t> byte(128);
     bool isBigEndian = true;
     ImageUtils::BytesToUint16(nullBytes, offset, isBigEndian);
@@ -534,5 +533,5 @@ HWTEST_F(ImageUtilsTest, ImageUtilsTest001, TestSize.Level3)
     ImageUtils::Uint32ToBytes(0, byte, offset, isBigEndian);
     GTEST_LOG_(INFO) << "ImageUtilsTest: ImageUtilsTest001 end";
 }
-}
-}
+} // namespace Multimedia
+} // namespace OHOS

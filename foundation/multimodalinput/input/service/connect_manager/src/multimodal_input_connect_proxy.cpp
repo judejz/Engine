@@ -36,7 +36,7 @@ constexpr int32_t SPECIAL_ARRAY_INDEX0 = 0;
 constexpr int32_t SPECIAL_ARRAY_INDEX1 = 1;
 constexpr int32_t SPECIAL_ARRAY_INDEX2 = 2;
 
-int32_t ParseInputDevice(MessageParcel &reply, std::shared_ptr<InputDevice> &inputDevice)
+int32_t ParseInputDevice(MessageParcel& reply, std::shared_ptr<InputDevice>& inputDevice)
 {
     int32_t value;
     READINT32(reply, value, IPC_PROXY_DEAD_OBJECT_ERR);
@@ -87,7 +87,7 @@ int32_t ParseInputDevice(MessageParcel &reply, std::shared_ptr<InputDevice> &inp
 }
 } // namespace
 
-MultimodalInputConnectProxy::MultimodalInputConnectProxy(const sptr<IRemoteObject> &impl)
+MultimodalInputConnectProxy::MultimodalInputConnectProxy(const sptr<IRemoteObject>& impl)
     : IRemoteProxy<IMultimodalInputConnect>(impl)
 {
     MMI_HILOGI("Construct MMI proxy");
@@ -98,8 +98,8 @@ MultimodalInputConnectProxy::~MultimodalInputConnectProxy()
     MMI_HILOGI("Destruct MMI proxy");
 }
 
-int32_t MultimodalInputConnectProxy::AllocSocketFd(const std::string &programName,
-    const int32_t moduleType, int32_t &socketFd, int32_t &tokenType)
+int32_t MultimodalInputConnectProxy::AllocSocketFd(
+    const std::string& programName, const int32_t moduleType, int32_t& socketFd, int32_t& tokenType)
 {
     CALL_DEBUG_ENTER;
     MessageParcel data;
@@ -120,8 +120,8 @@ int32_t MultimodalInputConnectProxy::AllocSocketFd(const std::string &programNam
     MessageOption option;
     sptr<IRemoteObject> remote = Remote();
     CHKPR(remote, RET_ERR);
-    int32_t ret = remote->SendRequest(static_cast<uint32_t>(MultimodalinputConnectInterfaceCode::ALLOC_SOCKET_FD),
-        data, reply, option);
+    int32_t ret = remote->SendRequest(
+        static_cast<uint32_t>(MultimodalinputConnectInterfaceCode::ALLOC_SOCKET_FD), data, reply, option);
     if (ret != RET_OK) {
         MMI_HILOGE("Send request failed, ret:%{public}d", ret);
         return RET_ERR;
@@ -136,8 +136,8 @@ int32_t MultimodalInputConnectProxy::AllocSocketFd(const std::string &programNam
     return RET_OK;
 }
 
-int32_t MultimodalInputConnectProxy::AddInputEventFilter(sptr<IEventFilter> filter, int32_t filterId, int32_t priority,
-    uint32_t deviceTags)
+int32_t MultimodalInputConnectProxy::AddInputEventFilter(
+    sptr<IEventFilter> filter, int32_t filterId, int32_t priority, uint32_t deviceTags)
 {
     CALL_DEBUG_ENTER;
     MessageParcel data;
@@ -156,8 +156,8 @@ int32_t MultimodalInputConnectProxy::AddInputEventFilter(sptr<IEventFilter> filt
     MessageOption option;
     sptr<IRemoteObject> remote = Remote();
     CHKPR(remote, RET_ERR);
-    int32_t ret = remote->SendRequest(static_cast<uint32_t>(MultimodalinputConnectInterfaceCode::
-        ADD_INPUT_EVENT_FILTER), data, reply, option);
+    int32_t ret = remote->SendRequest(
+        static_cast<uint32_t>(MultimodalinputConnectInterfaceCode::ADD_INPUT_EVENT_FILTER), data, reply, option);
     if (ret != RET_OK) {
         MMI_HILOGE("Send request message failed, ret:%{public}d", ret);
         return ret;
@@ -178,8 +178,8 @@ int32_t MultimodalInputConnectProxy::RemoveInputEventFilter(int32_t filterId)
     MessageOption option;
     sptr<IRemoteObject> remote = Remote();
     CHKPR(remote, RET_ERR);
-    int32_t ret = remote->SendRequest(static_cast<uint32_t>(MultimodalinputConnectInterfaceCode::
-        RMV_INPUT_EVENT_FILTER), data, reply, option);
+    int32_t ret = remote->SendRequest(
+        static_cast<uint32_t>(MultimodalinputConnectInterfaceCode::RMV_INPUT_EVENT_FILTER), data, reply, option);
     if (ret != RET_OK) {
         MMI_HILOGE("Send request message failed, ret:%{public}d", ret);
         return ret;
@@ -202,8 +202,8 @@ int32_t MultimodalInputConnectProxy::SetMouseScrollRows(int32_t rows)
     MessageOption option;
     sptr<IRemoteObject> remote = Remote();
     CHKPR(remote, RET_ERR);
-    int32_t ret = remote->SendRequest(static_cast<uint32_t>(MultimodalinputConnectInterfaceCode::SET_MOUSE_SCROLL_ROWS),
-        data, reply, option);
+    int32_t ret = remote->SendRequest(
+        static_cast<uint32_t>(MultimodalinputConnectInterfaceCode::SET_MOUSE_SCROLL_ROWS), data, reply, option);
     if (ret != RET_OK) {
         MMI_HILOGE("Send request failed, ret:%{public}d", ret);
         return ret;
@@ -211,8 +211,8 @@ int32_t MultimodalInputConnectProxy::SetMouseScrollRows(int32_t rows)
     return RET_OK;
 }
 
-int32_t MultimodalInputConnectProxy::SetCustomCursor(int32_t pid, int32_t windowId, int32_t focusX, int32_t focusY,
-    void* pixelMap)
+int32_t MultimodalInputConnectProxy::SetCustomCursor(
+    int32_t pid, int32_t windowId, int32_t focusX, int32_t focusY, void* pixelMap)
 {
     CALL_DEBUG_ENTER;
     if (pixelMap == nullptr) {
@@ -239,8 +239,8 @@ int32_t MultimodalInputConnectProxy::SetCustomCursor(int32_t pid, int32_t window
     MessageOption option;
     sptr<IRemoteObject> remote = Remote();
     CHKPR(remote, RET_ERR);
-    int32_t ret = remote->SendRequest(static_cast<uint32_t>(MultimodalinputConnectInterfaceCode::SET_CUSTOM_CURSOR),
-        data, reply, option);
+    int32_t ret = remote->SendRequest(
+        static_cast<uint32_t>(MultimodalinputConnectInterfaceCode::SET_CUSTOM_CURSOR), data, reply, option);
     if (ret != RET_OK) {
         MMI_HILOGE("Send request failed, ret:%{public}d", ret);
         return ret;
@@ -270,8 +270,8 @@ int32_t MultimodalInputConnectProxy::SetMouseIcon(int32_t pid, int32_t windowId,
     MessageOption option;
     sptr<IRemoteObject> remote = Remote();
     CHKPR(remote, RET_ERR);
-    int32_t ret = remote->SendRequest(static_cast<uint32_t>(MultimodalinputConnectInterfaceCode::SET_MOUSE_ICON),
-        data, reply, option);
+    int32_t ret = remote->SendRequest(
+        static_cast<uint32_t>(MultimodalinputConnectInterfaceCode::SET_MOUSE_ICON), data, reply, option);
     if (ret != RET_OK) {
         MMI_HILOGE("Send request failed, ret:%{public}d", ret);
         return ret;
@@ -295,15 +295,15 @@ int32_t MultimodalInputConnectProxy::SetMouseHotSpot(int32_t pid, int32_t window
     MessageOption option;
     sptr<IRemoteObject> remote = Remote();
     CHKPR(remote, RET_ERR);
-    int32_t ret = remote->SendRequest(static_cast<uint32_t>(MultimodalinputConnectInterfaceCode::SET_MOUSE_HOT_SPOT),
-        data, reply, option);
+    int32_t ret = remote->SendRequest(
+        static_cast<uint32_t>(MultimodalinputConnectInterfaceCode::SET_MOUSE_HOT_SPOT), data, reply, option);
     if (ret != RET_OK) {
         MMI_HILOGE("Send request failed, ret:%{public}d", ret);
     }
     return ret;
 }
 
-int32_t MultimodalInputConnectProxy::GetMouseScrollRows(int32_t &rows)
+int32_t MultimodalInputConnectProxy::GetMouseScrollRows(int32_t& rows)
 {
     CALL_DEBUG_ENTER;
     MessageParcel data;
@@ -315,8 +315,8 @@ int32_t MultimodalInputConnectProxy::GetMouseScrollRows(int32_t &rows)
     MessageOption option;
     sptr<IRemoteObject> remote = Remote();
     CHKPR(remote, RET_ERR);
-    int32_t ret = remote->SendRequest(static_cast<uint32_t>(MultimodalinputConnectInterfaceCode::GET_MOUSE_SCROLL_ROWS),
-        data, reply, option);
+    int32_t ret = remote->SendRequest(
+        static_cast<uint32_t>(MultimodalinputConnectInterfaceCode::GET_MOUSE_SCROLL_ROWS), data, reply, option);
     if (ret != RET_OK) {
         MMI_HILOGE("Send request failed, ret:%{public}d", ret);
         return ret;
@@ -340,8 +340,8 @@ int32_t MultimodalInputConnectProxy::SetPointerSize(int32_t size)
     MessageOption option;
     sptr<IRemoteObject> remote = Remote();
     CHKPR(remote, RET_ERR);
-    int32_t ret = remote->SendRequest(static_cast<uint32_t>(MultimodalinputConnectInterfaceCode::SET_POINTER_SIZE),
-        data, reply, option);
+    int32_t ret = remote->SendRequest(
+        static_cast<uint32_t>(MultimodalinputConnectInterfaceCode::SET_POINTER_SIZE), data, reply, option);
     if (ret != RET_OK) {
         MMI_HILOGE("Send request failed, ret:%{public}d", ret);
         return ret;
@@ -367,8 +367,8 @@ int32_t MultimodalInputConnectProxy::SetNapStatus(int32_t pid, int32_t uid, std:
     MessageOption option;
     sptr<IRemoteObject> remote = Remote();
     CHKPR(remote, RET_ERR);
-    int32_t ret = remote->SendRequest(static_cast<uint32_t>(MultimodalinputConnectInterfaceCode::
-        SET_NAP_STATUS), data, reply, option);
+    int32_t ret = remote->SendRequest(
+        static_cast<uint32_t>(MultimodalinputConnectInterfaceCode::SET_NAP_STATUS), data, reply, option);
     if (ret != RET_OK) {
         MMI_HILOGE("Send request failed, ret:%{public}d", ret);
         return ret;
@@ -376,7 +376,7 @@ int32_t MultimodalInputConnectProxy::SetNapStatus(int32_t pid, int32_t uid, std:
     return RET_OK;
 }
 
-int32_t MultimodalInputConnectProxy::GetPointerSize(int32_t &size)
+int32_t MultimodalInputConnectProxy::GetPointerSize(int32_t& size)
 {
     CALL_DEBUG_ENTER;
     MessageParcel data;
@@ -388,8 +388,8 @@ int32_t MultimodalInputConnectProxy::GetPointerSize(int32_t &size)
     MessageOption option;
     sptr<IRemoteObject> remote = Remote();
     CHKPR(remote, RET_ERR);
-    int32_t ret = remote->SendRequest(static_cast<uint32_t>(MultimodalinputConnectInterfaceCode::GET_POINTER_SIZE),
-        data, reply, option);
+    int32_t ret = remote->SendRequest(
+        static_cast<uint32_t>(MultimodalinputConnectInterfaceCode::GET_POINTER_SIZE), data, reply, option);
     if (ret != RET_OK) {
         MMI_HILOGE("Send request failed, ret:%{public}d", ret);
         return ret;
@@ -413,8 +413,8 @@ int32_t MultimodalInputConnectProxy::SetMousePrimaryButton(int32_t primaryButton
     MessageOption option;
     sptr<IRemoteObject> remote = Remote();
     CHKPR(remote, RET_ERR);
-    int32_t ret = remote->SendRequest(static_cast<uint32_t>(MultimodalinputConnectInterfaceCode::
-        SET_MOUSE_PRIMARY_BUTTON), data, reply, option);
+    int32_t ret = remote->SendRequest(
+        static_cast<uint32_t>(MultimodalinputConnectInterfaceCode::SET_MOUSE_PRIMARY_BUTTON), data, reply, option);
     if (ret != RET_OK) {
         MMI_HILOGE("Send request failed, ret:%{public}d", ret);
         return ret;
@@ -422,7 +422,7 @@ int32_t MultimodalInputConnectProxy::SetMousePrimaryButton(int32_t primaryButton
     return RET_OK;
 }
 
-int32_t MultimodalInputConnectProxy::GetMousePrimaryButton(int32_t &primaryButton)
+int32_t MultimodalInputConnectProxy::GetMousePrimaryButton(int32_t& primaryButton)
 {
     CALL_DEBUG_ENTER;
     MessageParcel data;
@@ -434,8 +434,8 @@ int32_t MultimodalInputConnectProxy::GetMousePrimaryButton(int32_t &primaryButto
     MessageOption option;
     sptr<IRemoteObject> remote = Remote();
     CHKPR(remote, RET_ERR);
-    int32_t ret = remote->SendRequest(static_cast<uint32_t>(MultimodalinputConnectInterfaceCode::
-        GET_MOUSE_PRIMARY_BUTTON), data, reply, option);
+    int32_t ret = remote->SendRequest(
+        static_cast<uint32_t>(MultimodalinputConnectInterfaceCode::GET_MOUSE_PRIMARY_BUTTON), data, reply, option);
     if (ret != RET_OK) {
         MMI_HILOGE("Send request failed, ret:%{public}d", ret);
         return ret;
@@ -459,8 +459,8 @@ int32_t MultimodalInputConnectProxy::SetHoverScrollState(bool state)
     MessageOption option;
     sptr<IRemoteObject> remote = Remote();
     CHKPR(remote, RET_ERR);
-    int32_t ret = remote->SendRequest(static_cast<uint32_t>(MultimodalinputConnectInterfaceCode::
-        SET_HOVER_SCROLL_STATE), data, reply, option);
+    int32_t ret = remote->SendRequest(
+        static_cast<uint32_t>(MultimodalinputConnectInterfaceCode::SET_HOVER_SCROLL_STATE), data, reply, option);
     if (ret != RET_OK) {
         MMI_HILOGE("Send request failed, ret:%{public}d", ret);
         return ret;
@@ -468,7 +468,7 @@ int32_t MultimodalInputConnectProxy::SetHoverScrollState(bool state)
     return RET_OK;
 }
 
-int32_t MultimodalInputConnectProxy::GetHoverScrollState(bool &state)
+int32_t MultimodalInputConnectProxy::GetHoverScrollState(bool& state)
 {
     CALL_DEBUG_ENTER;
     MessageParcel data;
@@ -480,8 +480,8 @@ int32_t MultimodalInputConnectProxy::GetHoverScrollState(bool &state)
     MessageOption option;
     sptr<IRemoteObject> remote = Remote();
     CHKPR(remote, RET_ERR);
-    int32_t ret = remote->SendRequest(static_cast<uint32_t>(MultimodalinputConnectInterfaceCode::
-        GET_HOVER_SCROLL_STATE), data, reply, option);
+    int32_t ret = remote->SendRequest(
+        static_cast<uint32_t>(MultimodalinputConnectInterfaceCode::GET_HOVER_SCROLL_STATE), data, reply, option);
     if (ret != RET_OK) {
         MMI_HILOGE("Send request failed, ret:%{public}d", ret);
         return ret;
@@ -506,8 +506,8 @@ int32_t MultimodalInputConnectProxy::SetPointerVisible(bool visible, int32_t pri
     MessageOption option;
     sptr<IRemoteObject> remote = Remote();
     CHKPR(remote, RET_ERR);
-    int32_t ret = remote->SendRequest(static_cast<uint32_t>(MultimodalinputConnectInterfaceCode::SET_POINTER_VISIBLE),
-        data, reply, option);
+    int32_t ret = remote->SendRequest(
+        static_cast<uint32_t>(MultimodalinputConnectInterfaceCode::SET_POINTER_VISIBLE), data, reply, option);
     if (ret != RET_OK) {
         MMI_HILOGE("Send request failed, ret:%{public}d", ret);
         return ret;
@@ -515,7 +515,7 @@ int32_t MultimodalInputConnectProxy::SetPointerVisible(bool visible, int32_t pri
     return RET_OK;
 }
 
-int32_t MultimodalInputConnectProxy::IsPointerVisible(bool &visible)
+int32_t MultimodalInputConnectProxy::IsPointerVisible(bool& visible)
 {
     CALL_DEBUG_ENTER;
     MessageParcel data;
@@ -528,8 +528,8 @@ int32_t MultimodalInputConnectProxy::IsPointerVisible(bool &visible)
     MessageOption option;
     sptr<IRemoteObject> remote = Remote();
     CHKPR(remote, RET_ERR);
-    int32_t ret = remote->SendRequest(static_cast<uint32_t>(MultimodalinputConnectInterfaceCode::IS_POINTER_VISIBLE),
-        data, reply, option);
+    int32_t ret = remote->SendRequest(
+        static_cast<uint32_t>(MultimodalinputConnectInterfaceCode::IS_POINTER_VISIBLE), data, reply, option);
     if (ret != RET_OK) {
         MMI_HILOGE("Send request failed, ret:%{public}d", ret);
         return ret;
@@ -553,8 +553,8 @@ int32_t MultimodalInputConnectProxy::MarkProcessed(int32_t eventType, int32_t ev
     MessageOption option;
     sptr<IRemoteObject> remote = Remote();
     CHKPR(remote, RET_ERR);
-    int32_t ret = remote->SendRequest(static_cast<uint32_t>(MultimodalinputConnectInterfaceCode::MARK_PROCESSED),
-        data, reply, option);
+    int32_t ret = remote->SendRequest(
+        static_cast<uint32_t>(MultimodalinputConnectInterfaceCode::MARK_PROCESSED), data, reply, option);
     if (ret != RET_OK) {
         MMI_HILOGD("Send request fail, ret:%{public}d", ret);
         return ret;
@@ -577,8 +577,8 @@ int32_t MultimodalInputConnectProxy::SetPointerColor(int32_t color)
     MessageOption option;
     sptr<IRemoteObject> remote = Remote();
     CHKPR(remote, RET_ERR);
-    int32_t ret = remote->SendRequest(static_cast<uint32_t>(MultimodalinputConnectInterfaceCode::SET_POINTER_COLOR),
-        data, reply, option);
+    int32_t ret = remote->SendRequest(
+        static_cast<uint32_t>(MultimodalinputConnectInterfaceCode::SET_POINTER_COLOR), data, reply, option);
     if (ret != RET_OK) {
         MMI_HILOGE("Send request failed, ret:%{public}d", ret);
         return ret;
@@ -586,7 +586,7 @@ int32_t MultimodalInputConnectProxy::SetPointerColor(int32_t color)
     return RET_OK;
 }
 
-int32_t MultimodalInputConnectProxy::GetPointerColor(int32_t &color)
+int32_t MultimodalInputConnectProxy::GetPointerColor(int32_t& color)
 {
     CALL_DEBUG_ENTER;
     MessageParcel data;
@@ -598,8 +598,8 @@ int32_t MultimodalInputConnectProxy::GetPointerColor(int32_t &color)
     MessageOption option;
     sptr<IRemoteObject> remote = Remote();
     CHKPR(remote, RET_ERR);
-    int32_t ret = remote->SendRequest(static_cast<uint32_t>(MultimodalinputConnectInterfaceCode::GET_POINTER_COLOR),
-        data, reply, option);
+    int32_t ret = remote->SendRequest(
+        static_cast<uint32_t>(MultimodalinputConnectInterfaceCode::GET_POINTER_COLOR), data, reply, option);
     if (ret != RET_OK) {
         MMI_HILOGE("Send request failed, ret:%{public}d", ret);
         return ret;
@@ -621,8 +621,8 @@ int32_t MultimodalInputConnectProxy::SetPointerSpeed(int32_t speed)
     MessageOption option;
     sptr<IRemoteObject> remote = Remote();
     CHKPR(remote, RET_ERR);
-    int32_t ret = remote->SendRequest(static_cast<uint32_t>(MultimodalinputConnectInterfaceCode::SET_POINTER_SPEED),
-        data, reply, option);
+    int32_t ret = remote->SendRequest(
+        static_cast<uint32_t>(MultimodalinputConnectInterfaceCode::SET_POINTER_SPEED), data, reply, option);
     if (ret != RET_OK) {
         MMI_HILOGE("Send request failed, ret:%{public}d", ret);
         return RET_ERR;
@@ -630,7 +630,7 @@ int32_t MultimodalInputConnectProxy::SetPointerSpeed(int32_t speed)
     return RET_OK;
 }
 
-int32_t MultimodalInputConnectProxy::GetPointerSpeed(int32_t &speed)
+int32_t MultimodalInputConnectProxy::GetPointerSpeed(int32_t& speed)
 {
     CALL_DEBUG_ENTER;
     MessageParcel data;
@@ -642,8 +642,8 @@ int32_t MultimodalInputConnectProxy::GetPointerSpeed(int32_t &speed)
     MessageOption option;
     sptr<IRemoteObject> remote = Remote();
     CHKPR(remote, RET_ERR);
-    int32_t ret = remote->SendRequest(static_cast<uint32_t>(MultimodalinputConnectInterfaceCode::GET_POINTER_SPEED),
-        data, reply, option);
+    int32_t ret = remote->SendRequest(
+        static_cast<uint32_t>(MultimodalinputConnectInterfaceCode::GET_POINTER_SPEED), data, reply, option);
     if (ret != RET_OK) {
         MMI_HILOGE("Send request failed, ret:%{public}d", ret);
         return RET_ERR;
@@ -663,8 +663,8 @@ int32_t MultimodalInputConnectProxy::NotifyNapOnline()
     MessageParcel reply;
     MessageOption option;
     sptr<IRemoteObject> remote = Remote();
-    int32_t ret = remote->SendRequest(static_cast<uint32_t>(MultimodalinputConnectInterfaceCode::NOTIFY_NAP_ONLINE),
-        data, reply, option);
+    int32_t ret = remote->SendRequest(
+        static_cast<uint32_t>(MultimodalinputConnectInterfaceCode::NOTIFY_NAP_ONLINE), data, reply, option);
     if (ret != RET_OK) {
         MMI_HILOGE("Send request fail, ret:%{public}d", ret);
         return ret;
@@ -683,8 +683,8 @@ int32_t MultimodalInputConnectProxy::RemoveInputEventObserver()
     MessageParcel reply;
     MessageOption option;
     sptr<IRemoteObject> remote = Remote();
-    int32_t ret = remote->SendRequest(static_cast<uint32_t>(MultimodalinputConnectInterfaceCode::
-        RMV_INPUT_EVENT_OBSERVER), data, reply, option);
+    int32_t ret = remote->SendRequest(
+        static_cast<uint32_t>(MultimodalinputConnectInterfaceCode::RMV_INPUT_EVENT_OBSERVER), data, reply, option);
     if (ret != RET_OK) {
         MMI_HILOGE("Send request fail, ret:%{public}d", ret);
         return ret;
@@ -711,8 +711,8 @@ int32_t MultimodalInputConnectProxy::SetPointerStyle(int32_t windowId, PointerSt
     MessageOption option;
     sptr<IRemoteObject> remote = Remote();
     CHKPR(remote, RET_ERR);
-    int32_t ret = remote->SendRequest(static_cast<uint32_t>(MultimodalinputConnectInterfaceCode::SET_POINTER_STYLE),
-        data, reply, option);
+    int32_t ret = remote->SendRequest(
+        static_cast<uint32_t>(MultimodalinputConnectInterfaceCode::SET_POINTER_STYLE), data, reply, option);
     if (ret != RET_OK) {
         MMI_HILOGE("Send request fail, ret:%{public}d", ret);
         return ret;
@@ -736,8 +736,8 @@ int32_t MultimodalInputConnectProxy::ClearWindowPointerStyle(int32_t pid, int32_
     MessageOption option;
     sptr<IRemoteObject> remote = Remote();
     CHKPR(remote, RET_ERR);
-    int32_t ret = remote->SendRequest(static_cast<uint32_t>(MultimodalinputConnectInterfaceCode::CLEAN_WIDNOW_STYLE),
-        data, reply, option);
+    int32_t ret = remote->SendRequest(
+        static_cast<uint32_t>(MultimodalinputConnectInterfaceCode::CLEAN_WIDNOW_STYLE), data, reply, option);
     if (ret != RET_OK) {
         MMI_HILOGE("Send request fail, ret:%{public}d", ret);
         return ret;
@@ -745,7 +745,7 @@ int32_t MultimodalInputConnectProxy::ClearWindowPointerStyle(int32_t pid, int32_
     return RET_OK;
 }
 
-int32_t MultimodalInputConnectProxy::GetPointerStyle(int32_t windowId, PointerStyle &pointerStyle, bool isUiExtension)
+int32_t MultimodalInputConnectProxy::GetPointerStyle(int32_t windowId, PointerStyle& pointerStyle, bool isUiExtension)
 {
     CALL_DEBUG_ENTER;
     MessageParcel data;
@@ -759,8 +759,8 @@ int32_t MultimodalInputConnectProxy::GetPointerStyle(int32_t windowId, PointerSt
     MessageOption option;
     sptr<IRemoteObject> remote = Remote();
     CHKPR(remote, RET_ERR);
-    int32_t ret = remote->SendRequest(static_cast<uint32_t>(MultimodalinputConnectInterfaceCode::GET_POINTER_STYLE),
-        data, reply, option);
+    int32_t ret = remote->SendRequest(
+        static_cast<uint32_t>(MultimodalinputConnectInterfaceCode::GET_POINTER_STYLE), data, reply, option);
     if (ret != RET_OK) {
         MMI_HILOGE("Send request fail, ret:%{public}d", ret);
         return ret;
@@ -783,8 +783,8 @@ int32_t MultimodalInputConnectProxy::RegisterDevListener()
     MessageOption option;
     sptr<IRemoteObject> remote = Remote();
     CHKPR(remote, RET_ERR);
-    int32_t ret = remote->SendRequest(static_cast<uint32_t>(MultimodalinputConnectInterfaceCode::REGISTER_DEV_MONITOR),
-        data, reply, option);
+    int32_t ret = remote->SendRequest(
+        static_cast<uint32_t>(MultimodalinputConnectInterfaceCode::REGISTER_DEV_MONITOR), data, reply, option);
     if (ret != RET_OK) {
         MMI_HILOGE("Send request failed, ret:%{public}d", ret);
         return ret;
@@ -804,8 +804,8 @@ int32_t MultimodalInputConnectProxy::UnregisterDevListener()
     MessageOption option;
     sptr<IRemoteObject> remote = Remote();
     CHKPR(remote, RET_ERR);
-    int32_t ret = remote->SendRequest(static_cast<uint32_t>(MultimodalinputConnectInterfaceCode::
-        UNREGISTER_DEV_MONITOR), data, reply, option);
+    int32_t ret = remote->SendRequest(
+        static_cast<uint32_t>(MultimodalinputConnectInterfaceCode::UNREGISTER_DEV_MONITOR), data, reply, option);
     if (ret != RET_OK) {
         MMI_HILOGE("Send request failed, ret:%{public}d", ret);
         return ret;
@@ -813,8 +813,8 @@ int32_t MultimodalInputConnectProxy::UnregisterDevListener()
     return RET_OK;
 }
 
-int32_t MultimodalInputConnectProxy::SupportKeys(int32_t deviceId, std::vector<int32_t> &keys,
-    std::vector<bool> &keystroke)
+int32_t MultimodalInputConnectProxy::SupportKeys(
+    int32_t deviceId, std::vector<int32_t>& keys, std::vector<bool>& keystroke)
 {
     CALL_DEBUG_ENTER;
     MessageParcel data;
@@ -824,7 +824,7 @@ int32_t MultimodalInputConnectProxy::SupportKeys(int32_t deviceId, std::vector<i
     }
     WRITEINT32(data, deviceId);
     WRITEINT32(data, static_cast<int32_t>(keys.size()));
-    for (const auto &item : keys) {
+    for (const auto& item : keys) {
         WRITEINT32(data, item);
     }
 
@@ -832,8 +832,8 @@ int32_t MultimodalInputConnectProxy::SupportKeys(int32_t deviceId, std::vector<i
     MessageOption option;
     sptr<IRemoteObject> remote = Remote();
     CHKPR(remote, RET_ERR);
-    int32_t ret = remote->SendRequest(static_cast<uint32_t>(MultimodalinputConnectInterfaceCode::SUPPORT_KEYS),
-        data, reply, option);
+    int32_t ret = remote->SendRequest(
+        static_cast<uint32_t>(MultimodalinputConnectInterfaceCode::SUPPORT_KEYS), data, reply, option);
     if (ret != RET_OK) {
         MMI_HILOGE("Send request failed, ret:%{public}d", ret);
         return ret;
@@ -846,7 +846,7 @@ int32_t MultimodalInputConnectProxy::SupportKeys(int32_t deviceId, std::vector<i
     return RET_OK;
 }
 
-int32_t MultimodalInputConnectProxy::GetDeviceIds(std::vector<int32_t> &ids)
+int32_t MultimodalInputConnectProxy::GetDeviceIds(std::vector<int32_t>& ids)
 {
     CALL_DEBUG_ENTER;
     MessageParcel data;
@@ -858,8 +858,8 @@ int32_t MultimodalInputConnectProxy::GetDeviceIds(std::vector<int32_t> &ids)
     MessageOption option;
     sptr<IRemoteObject> remote = Remote();
     CHKPR(remote, RET_ERR);
-    int32_t ret = remote->SendRequest(static_cast<uint32_t>(MultimodalinputConnectInterfaceCode::GET_DEVICE_IDS),
-        data, reply, option);
+    int32_t ret = remote->SendRequest(
+        static_cast<uint32_t>(MultimodalinputConnectInterfaceCode::GET_DEVICE_IDS), data, reply, option);
     if (ret != RET_OK) {
         MMI_HILOGE("Send request failed, ret:%{public}d", ret);
         return ret;
@@ -872,7 +872,7 @@ int32_t MultimodalInputConnectProxy::GetDeviceIds(std::vector<int32_t> &ids)
     return RET_OK;
 }
 
-int32_t MultimodalInputConnectProxy::GetDevice(int32_t deviceId, std::shared_ptr<InputDevice> &inputDevice)
+int32_t MultimodalInputConnectProxy::GetDevice(int32_t deviceId, std::shared_ptr<InputDevice>& inputDevice)
 {
     CALL_DEBUG_ENTER;
     MessageParcel data;
@@ -885,8 +885,8 @@ int32_t MultimodalInputConnectProxy::GetDevice(int32_t deviceId, std::shared_ptr
     MessageOption option;
     sptr<IRemoteObject> remote = Remote();
     CHKPR(remote, RET_ERR);
-    int32_t ret = remote->SendRequest(static_cast<uint32_t>(MultimodalinputConnectInterfaceCode::GET_DEVICE),
-        data, reply, option);
+    int32_t ret = remote->SendRequest(
+        static_cast<uint32_t>(MultimodalinputConnectInterfaceCode::GET_DEVICE), data, reply, option);
     if (ret != RET_OK) {
         MMI_HILOGE("Send request failed, ret:%{public}d", ret);
         return ret;
@@ -899,7 +899,7 @@ int32_t MultimodalInputConnectProxy::GetDevice(int32_t deviceId, std::shared_ptr
     return RET_OK;
 }
 
-int32_t MultimodalInputConnectProxy::GetKeyboardType(int32_t deviceId, int32_t &keyboardType)
+int32_t MultimodalInputConnectProxy::GetKeyboardType(int32_t deviceId, int32_t& keyboardType)
 {
     CALL_DEBUG_ENTER;
     MessageParcel data;
@@ -912,8 +912,8 @@ int32_t MultimodalInputConnectProxy::GetKeyboardType(int32_t deviceId, int32_t &
     MessageOption option;
     sptr<IRemoteObject> remote = Remote();
     CHKPR(remote, RET_ERR);
-    int32_t ret = remote->SendRequest(static_cast<uint32_t>(MultimodalinputConnectInterfaceCode::GET_KEYBOARD_TYPE),
-        data, reply, option);
+    int32_t ret = remote->SendRequest(
+        static_cast<uint32_t>(MultimodalinputConnectInterfaceCode::GET_KEYBOARD_TYPE), data, reply, option);
     if (ret != RET_OK) {
         MMI_HILOGE("Send request failed, ret:%{public}d", ret);
         return ret;
@@ -935,8 +935,8 @@ int32_t MultimodalInputConnectProxy::SetKeyboardRepeatDelay(int32_t delay)
     MessageOption option;
     sptr<IRemoteObject> remote = Remote();
     CHKPR(remote, RET_ERR);
-    int32_t ret = remote->SendRequest(static_cast<uint32_t>(MultimodalinputConnectInterfaceCode::
-        SET_KEYBOARD_REPEAT_DELAY), data, reply, option);
+    int32_t ret = remote->SendRequest(
+        static_cast<uint32_t>(MultimodalinputConnectInterfaceCode::SET_KEYBOARD_REPEAT_DELAY), data, reply, option);
     if (ret != RET_OK) {
         MMI_HILOGE("Send request failed, ret:%{public}d", ret);
         return RET_ERR;
@@ -957,8 +957,8 @@ int32_t MultimodalInputConnectProxy::SetKeyboardRepeatRate(int32_t rate)
     MessageOption option;
     sptr<IRemoteObject> remote = Remote();
     CHKPR(remote, RET_ERR);
-    int32_t ret = remote->SendRequest(static_cast<uint32_t>(MultimodalinputConnectInterfaceCode::
-        SET_KEYBOARD_REPEAT_RATE), data, reply, option);
+    int32_t ret = remote->SendRequest(
+        static_cast<uint32_t>(MultimodalinputConnectInterfaceCode::SET_KEYBOARD_REPEAT_RATE), data, reply, option);
     if (ret != RET_OK) {
         MMI_HILOGE("Send request failed, ret:%{public}d", ret);
         return RET_ERR;
@@ -966,7 +966,7 @@ int32_t MultimodalInputConnectProxy::SetKeyboardRepeatRate(int32_t rate)
     return RET_OK;
 }
 
-int32_t MultimodalInputConnectProxy::GetKeyboardRepeatDelay(int32_t &delay)
+int32_t MultimodalInputConnectProxy::GetKeyboardRepeatDelay(int32_t& delay)
 {
     CALL_DEBUG_ENTER;
     MessageParcel data;
@@ -978,8 +978,8 @@ int32_t MultimodalInputConnectProxy::GetKeyboardRepeatDelay(int32_t &delay)
     MessageOption option;
     sptr<IRemoteObject> remote = Remote();
     CHKPR(remote, RET_ERR);
-    int32_t ret = remote->SendRequest(static_cast<uint32_t>(MultimodalinputConnectInterfaceCode::
-        GET_KEYBOARD_REPEAT_DELAY), data, reply, option);
+    int32_t ret = remote->SendRequest(
+        static_cast<uint32_t>(MultimodalinputConnectInterfaceCode::GET_KEYBOARD_REPEAT_DELAY), data, reply, option);
     if (ret != RET_OK) {
         MMI_HILOGE("Send request failed, ret:%{public}d", ret);
         return RET_ERR;
@@ -988,7 +988,7 @@ int32_t MultimodalInputConnectProxy::GetKeyboardRepeatDelay(int32_t &delay)
     return RET_OK;
 }
 
-int32_t MultimodalInputConnectProxy::GetKeyboardRepeatRate(int32_t &rate)
+int32_t MultimodalInputConnectProxy::GetKeyboardRepeatRate(int32_t& rate)
 {
     CALL_DEBUG_ENTER;
     MessageParcel data;
@@ -1000,8 +1000,8 @@ int32_t MultimodalInputConnectProxy::GetKeyboardRepeatRate(int32_t &rate)
     MessageOption option;
     sptr<IRemoteObject> remote = Remote();
     CHKPR(remote, RET_ERR);
-    int32_t ret = remote->SendRequest(static_cast<uint32_t>(MultimodalinputConnectInterfaceCode::
-        GET_KEYBOARD_REPEAT_RATE), data, reply, option);
+    int32_t ret = remote->SendRequest(
+        static_cast<uint32_t>(MultimodalinputConnectInterfaceCode::GET_KEYBOARD_REPEAT_RATE), data, reply, option);
     if (ret != RET_OK) {
         MMI_HILOGE("Send request failed, ret:%{public}d", ret);
         return RET_ERR;
@@ -1010,8 +1010,8 @@ int32_t MultimodalInputConnectProxy::GetKeyboardRepeatRate(int32_t &rate)
     return RET_OK;
 }
 
-int32_t MultimodalInputConnectProxy::AddInputHandler(InputHandlerType handlerType,
-    HandleEventType eventType, int32_t priority, uint32_t deviceTags)
+int32_t MultimodalInputConnectProxy::AddInputHandler(
+    InputHandlerType handlerType, HandleEventType eventType, int32_t priority, uint32_t deviceTags)
 {
     CALL_DEBUG_ENTER;
     MessageParcel data;
@@ -1027,8 +1027,8 @@ int32_t MultimodalInputConnectProxy::AddInputHandler(InputHandlerType handlerTyp
     MessageOption option;
     sptr<IRemoteObject> remote = Remote();
     CHKPR(remote, RET_ERR);
-    int32_t ret = remote->SendRequest(static_cast<uint32_t>(MultimodalinputConnectInterfaceCode::ADD_INPUT_HANDLER),
-        data, reply, option);
+    int32_t ret = remote->SendRequest(
+        static_cast<uint32_t>(MultimodalinputConnectInterfaceCode::ADD_INPUT_HANDLER), data, reply, option);
     if (ret != RET_OK) {
         MMI_HILOGE("Send request failed, ret:%{public}d", ret);
         return ret;
@@ -1036,8 +1036,8 @@ int32_t MultimodalInputConnectProxy::AddInputHandler(InputHandlerType handlerTyp
     return RET_OK;
 }
 
-int32_t MultimodalInputConnectProxy::RemoveInputHandler(InputHandlerType handlerType,
-    HandleEventType eventType, int32_t priority, uint32_t deviceTags)
+int32_t MultimodalInputConnectProxy::RemoveInputHandler(
+    InputHandlerType handlerType, HandleEventType eventType, int32_t priority, uint32_t deviceTags)
 {
     CALL_DEBUG_ENTER;
     MessageParcel data;
@@ -1053,8 +1053,8 @@ int32_t MultimodalInputConnectProxy::RemoveInputHandler(InputHandlerType handler
     MessageOption option;
     sptr<IRemoteObject> remote = Remote();
     CHKPR(remote, RET_ERR);
-    int32_t ret = remote->SendRequest(static_cast<uint32_t>(MultimodalinputConnectInterfaceCode::REMOVE_INPUT_HANDLER),
-        data, reply, option);
+    int32_t ret = remote->SendRequest(
+        static_cast<uint32_t>(MultimodalinputConnectInterfaceCode::REMOVE_INPUT_HANDLER), data, reply, option);
     if (ret != RET_OK) {
         MMI_HILOGE("Send request failed, ret:%{public}d", ret);
         return ret;
@@ -1075,8 +1075,8 @@ int32_t MultimodalInputConnectProxy::MarkEventConsumed(int32_t eventId)
     MessageOption option;
     sptr<IRemoteObject> remote = Remote();
     CHKPR(remote, RET_ERR);
-    int32_t ret = remote->SendRequest(static_cast<uint32_t>(MultimodalinputConnectInterfaceCode::MARK_EVENT_CONSUMED),
-        data, reply, option);
+    int32_t ret = remote->SendRequest(
+        static_cast<uint32_t>(MultimodalinputConnectInterfaceCode::MARK_EVENT_CONSUMED), data, reply, option);
     if (ret != RET_OK) {
         MMI_HILOGE("Send request failed, ret:%{public}d", ret);
         return ret;
@@ -1099,8 +1099,8 @@ int32_t MultimodalInputConnectProxy::MoveMouseEvent(int32_t offsetX, int32_t off
     MessageOption option;
     sptr<IRemoteObject> remote = Remote();
     CHKPR(remote, RET_ERR);
-    int32_t ret = remote->SendRequest(static_cast<uint32_t>(MultimodalinputConnectInterfaceCode::MOVE_MOUSE),
-        data, reply, option);
+    int32_t ret = remote->SendRequest(
+        static_cast<uint32_t>(MultimodalinputConnectInterfaceCode::MOVE_MOUSE), data, reply, option);
     if (ret != RET_OK) {
         MMI_HILOGE("Send request failed, ret:%{public}d", ret);
         return ret;
@@ -1126,8 +1126,8 @@ int32_t MultimodalInputConnectProxy::InjectKeyEvent(const std::shared_ptr<KeyEve
     MessageOption option;
     sptr<IRemoteObject> remote = Remote();
     CHKPR(remote, RET_ERR);
-    int32_t ret = remote->SendRequest(static_cast<uint32_t>(MultimodalinputConnectInterfaceCode::INJECT_KEY_EVENT),
-        data, reply, option);
+    int32_t ret = remote->SendRequest(
+        static_cast<uint32_t>(MultimodalinputConnectInterfaceCode::INJECT_KEY_EVENT), data, reply, option);
     if (ret != RET_OK) {
         MMI_HILOGE("Send request failed, ret:%{public}d", ret);
         return ret;
@@ -1155,8 +1155,8 @@ int32_t MultimodalInputConnectProxy::SubscribeKeyEvent(int32_t subscribeId, cons
     MessageOption option;
     sptr<IRemoteObject> remote = Remote();
     CHKPR(remote, RET_ERR);
-    int32_t ret = remote->SendRequest(static_cast<uint32_t>(MultimodalinputConnectInterfaceCode::SUBSCRIBE_KEY_EVENT),
-        data, reply, option);
+    int32_t ret = remote->SendRequest(
+        static_cast<uint32_t>(MultimodalinputConnectInterfaceCode::SUBSCRIBE_KEY_EVENT), data, reply, option);
     if (ret != RET_OK) {
         MMI_HILOGE("Send request failed, result:%{public}d", ret);
         return ret;
@@ -1178,8 +1178,8 @@ int32_t MultimodalInputConnectProxy::UnsubscribeKeyEvent(int32_t subscribeId)
     MessageOption option;
     sptr<IRemoteObject> remote = Remote();
     CHKPR(remote, RET_ERR);
-    int32_t ret = remote->SendRequest(static_cast<uint32_t>(MultimodalinputConnectInterfaceCode::UNSUBSCRIBE_KEY_EVENT),
-        data, reply, option);
+    int32_t ret = remote->SendRequest(
+        static_cast<uint32_t>(MultimodalinputConnectInterfaceCode::UNSUBSCRIBE_KEY_EVENT), data, reply, option);
     if (ret != RET_OK) {
         MMI_HILOGE("Send request failed, result:%{public}d", ret);
         return ret;
@@ -1201,8 +1201,8 @@ int32_t MultimodalInputConnectProxy::SubscribeSwitchEvent(int32_t subscribeId)
     MessageOption option;
     sptr<IRemoteObject> remote = Remote();
     CHKPR(remote, RET_ERR);
-    int32_t ret = remote->SendRequest(static_cast<uint32_t>(MultimodalinputConnectInterfaceCode::
-        SUBSCRIBE_SWITCH_EVENT), data, reply, option);
+    int32_t ret = remote->SendRequest(
+        static_cast<uint32_t>(MultimodalinputConnectInterfaceCode::SUBSCRIBE_SWITCH_EVENT), data, reply, option);
     if (ret != RET_OK) {
         MMI_HILOGE("Send request failed, result:%{public}d", ret);
     }
@@ -1223,16 +1223,16 @@ int32_t MultimodalInputConnectProxy::UnsubscribeSwitchEvent(int32_t subscribeId)
     MessageOption option;
     sptr<IRemoteObject> remote = Remote();
     CHKPR(remote, RET_ERR);
-    int32_t ret = remote->SendRequest(static_cast<uint32_t>(MultimodalinputConnectInterfaceCode::
-        UNSUBSCRIBE_SWITCH_EVENT), data, reply, option);
+    int32_t ret = remote->SendRequest(
+        static_cast<uint32_t>(MultimodalinputConnectInterfaceCode::UNSUBSCRIBE_SWITCH_EVENT), data, reply, option);
     if (ret != RET_OK) {
         MMI_HILOGE("Send request failed, result:%{public}d", ret);
     }
     return ret;
 }
 
-int32_t MultimodalInputConnectProxy::InjectPointerEvent(const std::shared_ptr<PointerEvent> pointerEvent,
-    bool isNativeInject)
+int32_t MultimodalInputConnectProxy::InjectPointerEvent(
+    const std::shared_ptr<PointerEvent> pointerEvent, bool isNativeInject)
 {
     CHKPR(pointerEvent, ERR_INVALID_VALUE);
     MessageParcel data;
@@ -1249,8 +1249,8 @@ int32_t MultimodalInputConnectProxy::InjectPointerEvent(const std::shared_ptr<Po
     MessageOption option;
     sptr<IRemoteObject> remote = Remote();
     CHKPR(remote, RET_ERR);
-    int32_t ret = remote->SendRequest(static_cast<uint32_t>(MultimodalinputConnectInterfaceCode::INJECT_POINTER_EVENT),
-        data, reply, option);
+    int32_t ret = remote->SendRequest(
+        static_cast<uint32_t>(MultimodalinputConnectInterfaceCode::INJECT_POINTER_EVENT), data, reply, option);
     if (ret != RET_OK) {
         MMI_HILOGE("Send request failed, ret:%{public}d", ret);
         return ret;
@@ -1270,8 +1270,8 @@ int32_t MultimodalInputConnectProxy::SetAnrObserver()
     MessageOption option;
     sptr<IRemoteObject> remote = Remote();
     CHKPR(remote, RET_ERR);
-    int32_t ret = remote->SendRequest(static_cast<uint32_t>(MultimodalinputConnectInterfaceCode::SET_ANR_OBSERVER),
-        data, reply, option);
+    int32_t ret = remote->SendRequest(
+        static_cast<uint32_t>(MultimodalinputConnectInterfaceCode::SET_ANR_OBSERVER), data, reply, option);
     if (ret != RET_OK) {
         MMI_HILOGE("Send request failed, ret:%{public}d", ret);
         return ret;
@@ -1279,7 +1279,7 @@ int32_t MultimodalInputConnectProxy::SetAnrObserver()
     return RET_OK;
 }
 
-int32_t MultimodalInputConnectProxy::GetDisplayBindInfo(DisplayBindInfos &infos)
+int32_t MultimodalInputConnectProxy::GetDisplayBindInfo(DisplayBindInfos& infos)
 {
     CALL_DEBUG_ENTER;
     MessageParcel data;
@@ -1291,8 +1291,8 @@ int32_t MultimodalInputConnectProxy::GetDisplayBindInfo(DisplayBindInfos &infos)
     MessageOption option;
     sptr<IRemoteObject> remote = Remote();
     CHKPR(remote, RET_ERR);
-    int32_t ret = remote->SendRequest(static_cast<uint32_t>(MultimodalinputConnectInterfaceCode::GET_DISPLAY_BIND_INFO),
-        data, reply, option);
+    int32_t ret = remote->SendRequest(
+        static_cast<uint32_t>(MultimodalinputConnectInterfaceCode::GET_DISPLAY_BIND_INFO), data, reply, option);
     if (ret != RET_OK) {
         MMI_HILOGE("Send request failed, ret:%{public}d", ret);
         return ret;
@@ -1311,8 +1311,8 @@ int32_t MultimodalInputConnectProxy::GetDisplayBindInfo(DisplayBindInfos &infos)
     return RET_OK;
 }
 
-int32_t MultimodalInputConnectProxy::GetAllMmiSubscribedEvents(std::map<std::tuple<int32_t, int32_t, std::string>,
-    int32_t> &datas)
+int32_t MultimodalInputConnectProxy::GetAllMmiSubscribedEvents(
+    std::map<std::tuple<int32_t, int32_t, std::string>, int32_t>& datas)
 {
     CALL_DEBUG_ENTER;
     MessageParcel data;
@@ -1324,8 +1324,8 @@ int32_t MultimodalInputConnectProxy::GetAllMmiSubscribedEvents(std::map<std::tup
     MessageOption option;
     sptr<IRemoteObject> remote = Remote();
     CHKPR(remote, RET_ERR);
-    int32_t ret = remote->SendRequest(static_cast<uint32_t>(MultimodalinputConnectInterfaceCode::
-        GET_ALL_NAPSTATUS_DATA), data, reply, option);
+    int32_t ret = remote->SendRequest(
+        static_cast<uint32_t>(MultimodalinputConnectInterfaceCode::GET_ALL_NAPSTATUS_DATA), data, reply, option);
     if (ret != RET_OK) {
         MMI_HILOGE("Send request failed, ret:%{public}d", ret);
         return ret;
@@ -1345,7 +1345,7 @@ int32_t MultimodalInputConnectProxy::GetAllMmiSubscribedEvents(std::map<std::tup
     return RET_OK;
 }
 
-int32_t MultimodalInputConnectProxy::SetDisplayBind(int32_t deviceId, int32_t displayId, std::string &msg)
+int32_t MultimodalInputConnectProxy::SetDisplayBind(int32_t deviceId, int32_t displayId, std::string& msg)
 {
     CALL_DEBUG_ENTER;
     MessageParcel data;
@@ -1361,8 +1361,8 @@ int32_t MultimodalInputConnectProxy::SetDisplayBind(int32_t deviceId, int32_t di
     MessageOption option;
     sptr<IRemoteObject> remote = Remote();
     CHKPR(remote, RET_ERR);
-    int32_t ret = remote->SendRequest(static_cast<uint32_t>(MultimodalinputConnectInterfaceCode::SET_DISPLAY_BIND),
-        data, reply, option);
+    int32_t ret = remote->SendRequest(
+        static_cast<uint32_t>(MultimodalinputConnectInterfaceCode::SET_DISPLAY_BIND), data, reply, option);
     if (ret != RET_OK) {
         MMI_HILOGE("Send request fail, result:%{public}d", ret);
         return ret;
@@ -1385,8 +1385,8 @@ int32_t MultimodalInputConnectProxy::GetWindowPid(int32_t windowId)
     MessageOption option;
     sptr<IRemoteObject> remote = Remote();
     CHKPR(remote, RET_ERR);
-    int32_t ret = remote->SendRequest(static_cast<uint32_t>(MultimodalinputConnectInterfaceCode::GET_WINDOW_PID),
-        data, reply, option);
+    int32_t ret = remote->SendRequest(
+        static_cast<uint32_t>(MultimodalinputConnectInterfaceCode::GET_WINDOW_PID), data, reply, option);
     if (ret != RET_OK) {
         MMI_HILOGE("Send request fail, result:%{public}d", ret);
         return ret;
@@ -1396,7 +1396,7 @@ int32_t MultimodalInputConnectProxy::GetWindowPid(int32_t windowId)
     return windowPid;
 }
 
-int32_t MultimodalInputConnectProxy::GetFunctionKeyState(int32_t funcKey, bool &state)
+int32_t MultimodalInputConnectProxy::GetFunctionKeyState(int32_t funcKey, bool& state)
 {
     CALL_DEBUG_ENTER;
     MessageParcel data;
@@ -1409,8 +1409,8 @@ int32_t MultimodalInputConnectProxy::GetFunctionKeyState(int32_t funcKey, bool &
     WRITEINT32(data, funcKey, ERR_INVALID_VALUE);
     sptr<IRemoteObject> remote = Remote();
     CHKPR(remote, RET_ERR);
-    int32_t ret = remote->SendRequest(static_cast<uint32_t>(MultimodalinputConnectInterfaceCode::
-        GET_FUNCTION_KEY_STATE), data, reply, option);
+    int32_t ret = remote->SendRequest(
+        static_cast<uint32_t>(MultimodalinputConnectInterfaceCode::GET_FUNCTION_KEY_STATE), data, reply, option);
     if (ret != RET_OK) {
         MMI_HILOGE("Send request failed, ret:%{public}d", ret);
         return ret;
@@ -1433,8 +1433,8 @@ int32_t MultimodalInputConnectProxy::SetFunctionKeyState(int32_t funcKey, bool e
     WRITEBOOL(data, enable, ERR_INVALID_VALUE);
     sptr<IRemoteObject> remote = Remote();
     CHKPR(remote, RET_ERR);
-    int32_t ret = remote->SendRequest(static_cast<uint32_t>(MultimodalinputConnectInterfaceCode::
-        SET_FUNCTION_KEY_STATE), data, reply, option);
+    int32_t ret = remote->SendRequest(
+        static_cast<uint32_t>(MultimodalinputConnectInterfaceCode::SET_FUNCTION_KEY_STATE), data, reply, option);
     if (ret != RET_OK) {
         MMI_HILOGE("Send request failed, ret:%{public}d", ret);
     }
@@ -1455,8 +1455,8 @@ int32_t MultimodalInputConnectProxy::SetPointerLocation(int32_t x, int32_t y)
     WRITEINT32(data, y, ERR_INVALID_VALUE);
     sptr<IRemoteObject> remote = Remote();
     CHKPR(remote, RET_ERR);
-    int32_t ret = remote->SendRequest(static_cast<uint32_t>(MultimodalinputConnectInterfaceCode::SET_POINTER_LOCATION),
-        data, reply, option);
+    int32_t ret = remote->SendRequest(
+        static_cast<uint32_t>(MultimodalinputConnectInterfaceCode::SET_POINTER_LOCATION), data, reply, option);
     if (ret != RET_OK) {
         MMI_HILOGE("Send request failed, ret:%{public}d", ret);
     }
@@ -1477,8 +1477,8 @@ int32_t MultimodalInputConnectProxy::SetMouseCaptureMode(int32_t windowId, bool 
     MessageOption option;
     sptr<IRemoteObject> remote = Remote();
     CHKPR(remote, RET_ERR);
-    int32_t ret = remote->SendRequest(static_cast<uint32_t>(MultimodalinputConnectInterfaceCode::SET_CAPTURE_MODE),
-        data, reply, option);
+    int32_t ret = remote->SendRequest(
+        static_cast<uint32_t>(MultimodalinputConnectInterfaceCode::SET_CAPTURE_MODE), data, reply, option);
     if (ret != RET_OK) {
         MMI_HILOGE("Send request fail, ret:%{public}d", ret);
     }
@@ -1495,7 +1495,7 @@ int32_t MultimodalInputConnectProxy::AppendExtraData(const ExtraData& extraData)
     }
     WRITEBOOL(data, extraData.appended, ERR_INVALID_VALUE);
     WRITEINT32(data, static_cast<int32_t>(extraData.buffer.size()));
-    for (const auto &item : extraData.buffer) {
+    for (const auto& item : extraData.buffer) {
         WRITEUINT8(data, item);
     }
     WRITEINT32(data, extraData.sourceType, ERR_INVALID_VALUE);
@@ -1504,8 +1504,8 @@ int32_t MultimodalInputConnectProxy::AppendExtraData(const ExtraData& extraData)
     MessageOption option;
     sptr<IRemoteObject> remote = Remote();
     CHKPR(remote, RET_ERR);
-    int32_t ret = remote->SendRequest(static_cast<uint32_t>(MultimodalinputConnectInterfaceCode::APPEND_EXTRA_DATA),
-        data, reply, option);
+    int32_t ret = remote->SendRequest(
+        static_cast<uint32_t>(MultimodalinputConnectInterfaceCode::APPEND_EXTRA_DATA), data, reply, option);
     if (ret != RET_OK) {
         MMI_HILOGE("Send request fail, ret:%{public}d", ret);
     }
@@ -1525,8 +1525,8 @@ int32_t MultimodalInputConnectProxy::EnableCombineKey(bool enable)
     MessageOption option;
     sptr<IRemoteObject> remote = Remote();
     CHKPR(remote, RET_ERR);
-    int32_t ret = remote->SendRequest(static_cast<uint32_t>(MultimodalinputConnectInterfaceCode::ENABLE_COMBINE_KEY),
-        data, reply, option);
+    int32_t ret = remote->SendRequest(
+        static_cast<uint32_t>(MultimodalinputConnectInterfaceCode::ENABLE_COMBINE_KEY), data, reply, option);
     if (ret != RET_OK) {
         MMI_HILOGE("Send request fail, ret:%{public}d", ret);
     }
@@ -1546,15 +1546,15 @@ int32_t MultimodalInputConnectProxy::EnableInputDevice(bool enable)
     MessageOption option;
     sptr<IRemoteObject> remote = Remote();
     CHKPR(remote, RET_ERR);
-    int32_t ret = remote->SendRequest(static_cast<uint32_t>(MultimodalinputConnectInterfaceCode::ENABLE_INPUT_DEVICE),
-        data, reply, option);
+    int32_t ret = remote->SendRequest(
+        static_cast<uint32_t>(MultimodalinputConnectInterfaceCode::ENABLE_INPUT_DEVICE), data, reply, option);
     if (ret != RET_OK) {
         MMI_HILOGE("Send request fail, ret:%{public}d", ret);
     }
     return ret;
 }
 
-int32_t MultimodalInputConnectProxy::SetKeyDownDuration(const std::string &businessId, int32_t delay)
+int32_t MultimodalInputConnectProxy::SetKeyDownDuration(const std::string& businessId, int32_t delay)
 {
     CALL_DEBUG_ENTER;
     MessageParcel data;
@@ -1568,8 +1568,8 @@ int32_t MultimodalInputConnectProxy::SetKeyDownDuration(const std::string &busin
     MessageOption option;
     sptr<IRemoteObject> remote = Remote();
     CHKPR(remote, RET_ERR);
-    int32_t ret = remote->SendRequest(static_cast<uint32_t>(MultimodalinputConnectInterfaceCode::SET_KEY_DOWN_DURATION),
-        data, reply, option);
+    int32_t ret = remote->SendRequest(
+        static_cast<uint32_t>(MultimodalinputConnectInterfaceCode::SET_KEY_DOWN_DURATION), data, reply, option);
     if (ret != RET_OK) {
         MMI_HILOGE("Send request failed, ret:%{public}d", ret);
         return ret;
@@ -1600,7 +1600,7 @@ int32_t MultimodalInputConnectProxy::SetTouchpadBoolData(bool switchFlag, int32_
     return RET_OK;
 }
 
-int32_t MultimodalInputConnectProxy::GetTouchpadBoolData(bool &switchFlag, int32_t type)
+int32_t MultimodalInputConnectProxy::GetTouchpadBoolData(bool& switchFlag, int32_t type)
 {
     CALL_DEBUG_ENTER;
     MessageParcel data;
@@ -1644,7 +1644,7 @@ int32_t MultimodalInputConnectProxy::SetTouchpadInt32Data(int32_t value, int32_t
     return RET_OK;
 }
 
-int32_t MultimodalInputConnectProxy::GetTouchpadInt32Data(int32_t &value, int32_t type)
+int32_t MultimodalInputConnectProxy::GetTouchpadInt32Data(int32_t& value, int32_t type)
 {
     CALL_DEBUG_ENTER;
     MessageParcel data;
@@ -1667,98 +1667,98 @@ int32_t MultimodalInputConnectProxy::GetTouchpadInt32Data(int32_t &value, int32_
 
 int32_t MultimodalInputConnectProxy::SetTouchpadScrollSwitch(bool switchFlag)
 {
-    return SetTouchpadBoolData(switchFlag, static_cast<uint32_t>(MultimodalinputConnectInterfaceCode::
-        SET_TP_SCROLL_SWITCH));
+    return SetTouchpadBoolData(
+        switchFlag, static_cast<uint32_t>(MultimodalinputConnectInterfaceCode::SET_TP_SCROLL_SWITCH));
 }
 
-int32_t MultimodalInputConnectProxy::GetTouchpadScrollSwitch(bool &switchFlag)
+int32_t MultimodalInputConnectProxy::GetTouchpadScrollSwitch(bool& switchFlag)
 {
-    return GetTouchpadBoolData(switchFlag, static_cast<uint32_t>(MultimodalinputConnectInterfaceCode::
-        GET_TP_SCROLL_SWITCH));
+    return GetTouchpadBoolData(
+        switchFlag, static_cast<uint32_t>(MultimodalinputConnectInterfaceCode::GET_TP_SCROLL_SWITCH));
 }
 
 int32_t MultimodalInputConnectProxy::SetTouchpadScrollDirection(bool state)
 {
-    return SetTouchpadBoolData(state, static_cast<uint32_t>(MultimodalinputConnectInterfaceCode::
-        SET_TP_SCROLL_DIRECT_SWITCH));
+    return SetTouchpadBoolData(
+        state, static_cast<uint32_t>(MultimodalinputConnectInterfaceCode::SET_TP_SCROLL_DIRECT_SWITCH));
 }
 
-int32_t MultimodalInputConnectProxy::GetTouchpadScrollDirection(bool &switchFlag)
+int32_t MultimodalInputConnectProxy::GetTouchpadScrollDirection(bool& switchFlag)
 {
-    return GetTouchpadBoolData(switchFlag, static_cast<uint32_t>(MultimodalinputConnectInterfaceCode::
-        GET_TP_SCROLL_DIRECT_SWITCH));
+    return GetTouchpadBoolData(
+        switchFlag, static_cast<uint32_t>(MultimodalinputConnectInterfaceCode::GET_TP_SCROLL_DIRECT_SWITCH));
 }
 
 int32_t MultimodalInputConnectProxy::SetTouchpadTapSwitch(bool switchFlag)
 {
-    return SetTouchpadBoolData(switchFlag, static_cast<uint32_t>(MultimodalinputConnectInterfaceCode::
-        SET_TP_TAP_SWITCH));
+    return SetTouchpadBoolData(
+        switchFlag, static_cast<uint32_t>(MultimodalinputConnectInterfaceCode::SET_TP_TAP_SWITCH));
 }
 
-int32_t MultimodalInputConnectProxy::GetTouchpadTapSwitch(bool &switchFlag)
+int32_t MultimodalInputConnectProxy::GetTouchpadTapSwitch(bool& switchFlag)
 {
-    return GetTouchpadBoolData(switchFlag, static_cast<uint32_t>(MultimodalinputConnectInterfaceCode::
-        GET_TP_TAP_SWITCH));
+    return GetTouchpadBoolData(
+        switchFlag, static_cast<uint32_t>(MultimodalinputConnectInterfaceCode::GET_TP_TAP_SWITCH));
 }
 
 int32_t MultimodalInputConnectProxy::SetTouchpadPointerSpeed(int32_t speed)
 {
-    return SetTouchpadInt32Data(speed, static_cast<uint32_t>(MultimodalinputConnectInterfaceCode::
-        SET_TP_POINTER_SPEED));
+    return SetTouchpadInt32Data(
+        speed, static_cast<uint32_t>(MultimodalinputConnectInterfaceCode::SET_TP_POINTER_SPEED));
 }
 
-int32_t MultimodalInputConnectProxy::GetTouchpadPointerSpeed(int32_t &speed)
+int32_t MultimodalInputConnectProxy::GetTouchpadPointerSpeed(int32_t& speed)
 {
-    return GetTouchpadInt32Data(speed, static_cast<uint32_t>(MultimodalinputConnectInterfaceCode::
-        GET_TP_POINTER_SPEED));
+    return GetTouchpadInt32Data(
+        speed, static_cast<uint32_t>(MultimodalinputConnectInterfaceCode::GET_TP_POINTER_SPEED));
 }
 
 int32_t MultimodalInputConnectProxy::SetTouchpadPinchSwitch(bool switchFlag)
 {
-    return SetTouchpadBoolData(switchFlag, static_cast<uint32_t>(MultimodalinputConnectInterfaceCode::
-        SET_TP_PINCH_SWITCH));
+    return SetTouchpadBoolData(
+        switchFlag, static_cast<uint32_t>(MultimodalinputConnectInterfaceCode::SET_TP_PINCH_SWITCH));
 }
 
-int32_t MultimodalInputConnectProxy::GetTouchpadPinchSwitch(bool &switchFlag)
+int32_t MultimodalInputConnectProxy::GetTouchpadPinchSwitch(bool& switchFlag)
 {
-    return GetTouchpadBoolData(switchFlag, static_cast<uint32_t>(MultimodalinputConnectInterfaceCode::
-        GET_TP_PINCH_SWITCH));
+    return GetTouchpadBoolData(
+        switchFlag, static_cast<uint32_t>(MultimodalinputConnectInterfaceCode::GET_TP_PINCH_SWITCH));
 }
 
 int32_t MultimodalInputConnectProxy::SetTouchpadSwipeSwitch(bool switchFlag)
 {
-    return SetTouchpadBoolData(switchFlag, static_cast<uint32_t>(MultimodalinputConnectInterfaceCode::
-        SET_TP_SWIPE_SWITCH));
+    return SetTouchpadBoolData(
+        switchFlag, static_cast<uint32_t>(MultimodalinputConnectInterfaceCode::SET_TP_SWIPE_SWITCH));
 }
 
-int32_t MultimodalInputConnectProxy::GetTouchpadSwipeSwitch(bool &switchFlag)
+int32_t MultimodalInputConnectProxy::GetTouchpadSwipeSwitch(bool& switchFlag)
 {
-    return GetTouchpadBoolData(switchFlag, static_cast<uint32_t>(MultimodalinputConnectInterfaceCode::
-        GET_TP_SWIPE_SWITCH));
+    return GetTouchpadBoolData(
+        switchFlag, static_cast<uint32_t>(MultimodalinputConnectInterfaceCode::GET_TP_SWIPE_SWITCH));
 }
 
 int32_t MultimodalInputConnectProxy::SetTouchpadRightClickType(int32_t type)
 {
-    return SetTouchpadInt32Data(type, static_cast<uint32_t>(MultimodalinputConnectInterfaceCode::
-        SET_TP_RIGHT_CLICK_TYPE));
+    return SetTouchpadInt32Data(
+        type, static_cast<uint32_t>(MultimodalinputConnectInterfaceCode::SET_TP_RIGHT_CLICK_TYPE));
 }
 
-int32_t MultimodalInputConnectProxy::GetTouchpadRightClickType(int32_t &type)
+int32_t MultimodalInputConnectProxy::GetTouchpadRightClickType(int32_t& type)
 {
-    return GetTouchpadInt32Data(type, static_cast<uint32_t>(MultimodalinputConnectInterfaceCode::
-        GET_TP_RIGHT_CLICK_TYPE));
+    return GetTouchpadInt32Data(
+        type, static_cast<uint32_t>(MultimodalinputConnectInterfaceCode::GET_TP_RIGHT_CLICK_TYPE));
 }
 
 int32_t MultimodalInputConnectProxy::SetTouchpadRotateSwitch(bool rotateSwitch)
 {
-    return SetTouchpadBoolData(rotateSwitch, static_cast<uint32_t>(MultimodalinputConnectInterfaceCode::
-        SET_TP_ROTATE_SWITCH));
+    return SetTouchpadBoolData(
+        rotateSwitch, static_cast<uint32_t>(MultimodalinputConnectInterfaceCode::SET_TP_ROTATE_SWITCH));
 }
 
-int32_t MultimodalInputConnectProxy::GetTouchpadRotateSwitch(bool &rotateSwitch)
+int32_t MultimodalInputConnectProxy::GetTouchpadRotateSwitch(bool& rotateSwitch)
 {
-    return GetTouchpadBoolData(rotateSwitch, static_cast<uint32_t>(MultimodalinputConnectInterfaceCode::
-        GET_TP_ROTATE_SWITCH));
+    return GetTouchpadBoolData(
+        rotateSwitch, static_cast<uint32_t>(MultimodalinputConnectInterfaceCode::GET_TP_ROTATE_SWITCH));
 }
 
 int32_t MultimodalInputConnectProxy::SetShieldStatus(int32_t shieldMode, bool isShield)
@@ -1777,8 +1777,8 @@ int32_t MultimodalInputConnectProxy::SetShieldStatus(int32_t shieldMode, bool is
     MessageOption option;
     sptr<IRemoteObject> remote = Remote();
     CHKPR(remote, RET_ERR);
-    int32_t ret = remote->SendRequest(static_cast<uint32_t>(MultimodalinputConnectInterfaceCode::SET_SHIELD_STATUS),
-        data, reply, option);
+    int32_t ret = remote->SendRequest(
+        static_cast<uint32_t>(MultimodalinputConnectInterfaceCode::SET_SHIELD_STATUS), data, reply, option);
     if (ret != RET_OK) {
         MMI_HILOGE("Send request failed, ret:%{public}d", ret);
         return ret;
@@ -1786,7 +1786,7 @@ int32_t MultimodalInputConnectProxy::SetShieldStatus(int32_t shieldMode, bool is
     return RET_OK;
 }
 
-int32_t MultimodalInputConnectProxy::GetShieldStatus(int32_t shieldMode, bool &isShield)
+int32_t MultimodalInputConnectProxy::GetShieldStatus(int32_t shieldMode, bool& isShield)
 {
     CALL_DEBUG_ENTER;
     MessageParcel data;
@@ -1799,8 +1799,8 @@ int32_t MultimodalInputConnectProxy::GetShieldStatus(int32_t shieldMode, bool &i
     WRITEINT32(data, shieldMode, ERR_INVALID_VALUE);
     sptr<IRemoteObject> remote = Remote();
     CHKPR(remote, RET_ERR);
-    int32_t ret = remote->SendRequest(static_cast<uint32_t>(MultimodalinputConnectInterfaceCode::
-        GET_SHIELD_STATUS), data, reply, option);
+    int32_t ret = remote->SendRequest(
+        static_cast<uint32_t>(MultimodalinputConnectInterfaceCode::GET_SHIELD_STATUS), data, reply, option);
     if (ret != RET_OK) {
         MMI_HILOGE("Send request failed, ret:%{public}d", ret);
         return ret;
@@ -1809,8 +1809,8 @@ int32_t MultimodalInputConnectProxy::GetShieldStatus(int32_t shieldMode, bool &i
     return RET_OK;
 }
 
-int32_t MultimodalInputConnectProxy::GetKeyState(std::vector<int32_t> &pressedKeys,
-    std::map<int32_t, int32_t> &specialKeysState)
+int32_t MultimodalInputConnectProxy::GetKeyState(
+    std::vector<int32_t>& pressedKeys, std::map<int32_t, int32_t>& specialKeysState)
 {
     CALL_DEBUG_ENTER;
     MessageParcel data;
@@ -1822,8 +1822,8 @@ int32_t MultimodalInputConnectProxy::GetKeyState(std::vector<int32_t> &pressedKe
     MessageOption option;
     sptr<IRemoteObject> remote = Remote();
     CHKPR(remote, RET_ERR);
-    int32_t ret = remote->SendRequest(static_cast<uint32_t>(MultimodalinputConnectInterfaceCode::GET_KEY_STATE),
-        data, reply, option);
+    int32_t ret = remote->SendRequest(
+        static_cast<uint32_t>(MultimodalinputConnectInterfaceCode::GET_KEY_STATE), data, reply, option);
     if (ret != RET_OK) {
         MMI_HILOGE("Send request failed, ret:%{public}d", ret);
         return ret;
@@ -1861,8 +1861,8 @@ int32_t MultimodalInputConnectProxy::Authorize(bool isAuthorize)
     MessageOption option;
     sptr<IRemoteObject> remote = Remote();
     CHKPR(remote, RET_ERR);
-    int32_t ret = remote->SendRequest(static_cast<uint32_t>(MultimodalinputConnectInterfaceCode::NATIVE_AUTHORIZE),
-        data, reply, option);
+    int32_t ret = remote->SendRequest(
+        static_cast<uint32_t>(MultimodalinputConnectInterfaceCode::NATIVE_AUTHORIZE), data, reply, option);
     if (ret != RET_OK) {
         MMI_HILOGE("Send request failed, ret:%{public}d", ret);
         return ret;
@@ -1891,7 +1891,7 @@ int32_t MultimodalInputConnectProxy::CancelInjection()
     return RET_OK;
 }
 
-int32_t MultimodalInputConnectProxy::HasIrEmitter(bool &hasIrEmitter)
+int32_t MultimodalInputConnectProxy::HasIrEmitter(bool& hasIrEmitter)
 {
     CALL_DEBUG_ENTER;
     MessageParcel data;
@@ -1903,8 +1903,8 @@ int32_t MultimodalInputConnectProxy::HasIrEmitter(bool &hasIrEmitter)
     MessageOption option;
     sptr<IRemoteObject> remote = Remote();
     CHKPR(remote, RET_ERR);
-    int32_t ret = remote->SendRequest(static_cast<uint32_t>(MultimodalinputConnectInterfaceCode::NATIVE_INFRARED_OWN),
-        data, reply, option);
+    int32_t ret = remote->SendRequest(
+        static_cast<uint32_t>(MultimodalinputConnectInterfaceCode::NATIVE_INFRARED_OWN), data, reply, option);
     READBOOL(reply, hasIrEmitter, IPC_PROXY_DEAD_OBJECT_ERR);
     if (ret != RET_OK) {
         MMI_HILOGE("MultimodalInputConnectProxy::HasIrEmitter Send request fail, ret:%{public}d", ret);
@@ -1925,9 +1925,8 @@ int32_t MultimodalInputConnectProxy::GetInfraredFrequencies(std::vector<Infrared
     MessageOption option;
     sptr<IRemoteObject> remote = Remote();
     CHKPR(remote, RET_ERR);
-    int32_t ret = remote->SendRequest(static_cast<uint32_t>(
-                                      MultimodalinputConnectInterfaceCode::NATIVE_INFRARED_FREQUENCY),
-                                      data, reply, option);
+    int32_t ret = remote->SendRequest(
+        static_cast<uint32_t>(MultimodalinputConnectInterfaceCode::NATIVE_INFRARED_FREQUENCY), data, reply, option);
     if (ret != RET_OK) {
         MMI_HILOGE("MultimodalInputConnectProxy::GetInfraredFrequencies Send request fail, ret:%{public}d", ret);
         return ret;
@@ -1957,16 +1956,15 @@ int32_t MultimodalInputConnectProxy::TransmitInfrared(int64_t number, std::vecto
     }
     WRITEINT64(data, number, ERR_INVALID_VALUE);
     WRITEINT32(data, static_cast<int64_t>(pattern.size()), ERR_INVALID_VALUE);
-    for (const auto &item : pattern) {
+    for (const auto& item : pattern) {
         WRITEINT64(data, item);
     }
     MessageParcel reply;
     MessageOption option;
     sptr<IRemoteObject> remote = Remote();
     CHKPR(remote, RET_ERR);
-    int32_t ret = remote->SendRequest(static_cast<uint32_t>(
-                                      MultimodalinputConnectInterfaceCode::NATIVE_CANCEL_TRANSMIT),
-                                      data, reply, option);
+    int32_t ret = remote->SendRequest(
+        static_cast<uint32_t>(MultimodalinputConnectInterfaceCode::NATIVE_CANCEL_TRANSMIT), data, reply, option);
     if (ret != RET_OK) {
         MMI_HILOGE("MultimodalInputConnectProxy::TransmitInfrared Send request fail, ret:%{public}d", ret);
         return ret;
@@ -1986,8 +1984,8 @@ int32_t MultimodalInputConnectProxy::SetPixelMapData(int32_t infoId, void* pixel
         MMI_HILOGE("pixelMap is empty");
         return RET_ERR;
     }
-    MMI_HILOGD("byteCount:%{public}d, width:%{public}d, height:%{public}d",
-        pixelMapPtr->GetByteCount(), pixelMapPtr->GetWidth(), pixelMapPtr->GetHeight());
+    MMI_HILOGD("byteCount:%{public}d, width:%{public}d, height:%{public}d", pixelMapPtr->GetByteCount(),
+        pixelMapPtr->GetWidth(), pixelMapPtr->GetHeight());
 
     MessageParcel data;
     if (!data.WriteInterfaceToken(MultimodalInputConnectProxy::GetDescriptor())) {
@@ -2008,7 +2006,6 @@ int32_t MultimodalInputConnectProxy::SetPixelMapData(int32_t infoId, void* pixel
     }
     return ret;
 }
-
 
 int32_t MultimodalInputConnectProxy::SetCurrentUser(int32_t userId)
 {

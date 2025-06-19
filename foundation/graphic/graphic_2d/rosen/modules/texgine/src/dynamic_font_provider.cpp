@@ -36,7 +36,7 @@ std::shared_ptr<DynamicFontProvider> DynamicFontProvider::Create() noexcept(true
     return std::make_shared<DynamicFontProvider>();
 }
 
-int DynamicFontProvider::LoadFont(const std::string &familyName, const void *data, size_t datalen) noexcept(true)
+int DynamicFontProvider::LoadFont(const std::string& familyName, const void* data, size_t datalen) noexcept(true)
 {
     if (data == nullptr) {
         LOGEX_FUNC_LINE(ERROR) << "data is nullptr!";
@@ -67,9 +67,9 @@ int DynamicFontProvider::LoadFont(const std::string &familyName, const void *dat
     return 0;
 }
 
-std::shared_ptr<VariantFontStyleSet> DynamicFontProvider::MatchFamily(const std::string &familyName) noexcept(true)
+std::shared_ptr<VariantFontStyleSet> DynamicFontProvider::MatchFamily(const std::string& familyName) noexcept(true)
 {
-    for (auto &[name, fss] : fontStyleSetMap_) {
+    for (auto& [name, fss] : fontStyleSetMap_) {
         if (familyName == name) {
             return fss;
         }

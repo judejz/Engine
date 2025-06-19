@@ -128,7 +128,7 @@ RefPtr<FrameNode> ImageBases::CreateSyncWebImageNode()
 std::vector<RefPtr<UINode>> PopUINodes()
 {
     std::vector<RefPtr<UINode>> vec;
-    auto *stack = ViewStackProcessor::GetInstance();
+    auto* stack = ViewStackProcessor::GetInstance();
     for (auto uiNode = stack->Finish(); uiNode != nullptr;) {
         vec.push_back(uiNode);
         uiNode = stack->Finish();
@@ -136,7 +136,7 @@ std::vector<RefPtr<UINode>> PopUINodes()
     return vec;
 }
 
-void PushUINodes(std::vector<RefPtr<UINode>> &vec)
+void PushUINodes(std::vector<RefPtr<UINode>>& vec)
 {
     for (auto it = vec.rbegin(); it != vec.rend(); ++it) {
         ViewStackProcessor::GetInstance()->Push(*it);

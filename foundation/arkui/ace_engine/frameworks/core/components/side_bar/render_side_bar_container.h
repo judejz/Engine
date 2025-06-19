@@ -31,9 +31,9 @@ constexpr Dimension DEFAUTL_MAX_SIDEBAR_WIDTH = 280.0_vp;
 constexpr Dimension DEFAUTL_MIN_SIDEBAR_WIDTH = 200.0_vp;
 constexpr Dimension DEFAUTL_SIDEBAR_WIDTH = 200.0_vp;
 
-
 class RenderSideBarContainer : public RenderStack {
     DECLARE_ACE_TYPE(RenderSideBarContainer, RenderStack);
+
 public:
     static RefPtr<RenderNode> Create();
     void Update(const RefPtr<Component>& component) override;
@@ -41,11 +41,11 @@ public:
     void UpdateElementPosition(double offset);
     double GetSidebarWidth() const;
     double GetSlidePosition() const;
-    bool TouchTest(const Point& globalPoint, const Point& parentLocalPoint,
-        const TouchRestrict& touchRestrict, TouchTestResult& result) override;
+    bool TouchTest(const Point& globalPoint, const Point& parentLocalPoint, const TouchRestrict& touchRestrict,
+        TouchTestResult& result) override;
 
     void PerformLayout() override;
-    
+
     bool GetShowSideBarContainer() const
     {
         return showSideBar_;
@@ -172,4 +172,4 @@ private:
 
 } // namespace OHOS::Ace
 
-#endif  // FOUNDATION_ACE_FRAMEWORKS_CORE_COMPONENTS_RENDER_SIDE_BAR_CONTAINER_H
+#endif // FOUNDATION_ACE_FRAMEWORKS_CORE_COMPONENTS_RENDER_SIDE_BAR_CONTAINER_H

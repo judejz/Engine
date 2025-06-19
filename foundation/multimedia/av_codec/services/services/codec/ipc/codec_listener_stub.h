@@ -32,32 +32,32 @@ class CodecListenerStub : public IRemoteStub<IStandardCodecListener> {
 public:
     CodecListenerStub();
     virtual ~CodecListenerStub();
-    int OnRemoteRequest(uint32_t code, MessageParcel &data, MessageParcel &reply, MessageOption &option) override;
+    int OnRemoteRequest(uint32_t code, MessageParcel& data, MessageParcel& reply, MessageOption& option) override;
     void OnError(AVCodecErrorType errorType, int32_t errorCode) override;
-    void OnOutputFormatChanged(const Format &format) override;
+    void OnOutputFormatChanged(const Format& format) override;
     void OnInputBufferAvailable(uint32_t index, std::shared_ptr<AVBuffer> buffer) override;
     void OnOutputBufferAvailable(uint32_t index, std::shared_ptr<AVBuffer> buffer) override;
 
-    void SetCallback(const std::shared_ptr<AVCodecCallback> &callback);
-    void SetCallback(const std::shared_ptr<MediaCodecCallback> &callback);
-    void SetCallback(const std::shared_ptr<MediaCodecParameterCallback> &callback);
-    void SetCallback(const std::shared_ptr<MediaCodecParameterWithAttrCallback> &callback);
+    void SetCallback(const std::shared_ptr<AVCodecCallback>& callback);
+    void SetCallback(const std::shared_ptr<MediaCodecCallback>& callback);
+    void SetCallback(const std::shared_ptr<MediaCodecParameterCallback>& callback);
+    void SetCallback(const std::shared_ptr<MediaCodecParameterWithAttrCallback>& callback);
 
     void ClearListenerCache();
     void FlushListenerCache();
-    bool WriteInputParameterToParcel(uint32_t index, MessageParcel &data);
-    bool WriteInputBufferToParcel(uint32_t index, MessageParcel &data);
-    bool WriteInputMemoryToParcel(uint32_t index, AVCodecBufferInfo info, AVCodecBufferFlag flag, MessageParcel &data);
-    bool WriteOutputBufferToParcel(uint32_t index, MessageParcel &data);
+    bool WriteInputParameterToParcel(uint32_t index, MessageParcel& data);
+    bool WriteInputBufferToParcel(uint32_t index, MessageParcel& data);
+    bool WriteInputMemoryToParcel(uint32_t index, AVCodecBufferInfo info, AVCodecBufferFlag flag, MessageParcel& data);
+    bool WriteOutputBufferToParcel(uint32_t index, MessageParcel& data);
 
-    void SetMutex(std::shared_ptr<std::recursive_mutex> &mutex);
-    void SetConverter(std::shared_ptr<BufferConverter> &converter);
+    void SetMutex(std::shared_ptr<std::recursive_mutex>& mutex);
+    void SetConverter(std::shared_ptr<BufferConverter>& converter);
     void SetNeedListen(const bool needListen);
     void InitLabel(const uint64_t uid);
 
 private:
-    void OnInputBufferAvailable(uint32_t index, MessageParcel &data);
-    void OnOutputBufferAvailable(uint32_t index, MessageParcel &data);
+    void OnInputBufferAvailable(uint32_t index, MessageParcel& data);
+    void OnOutputBufferAvailable(uint32_t index, MessageParcel& data);
     bool CheckGeneration(uint64_t messageGeneration) const;
 
     class CodecBufferCache;
@@ -71,7 +71,7 @@ private:
     std::shared_ptr<std::recursive_mutex> syncMutex_;
     std::shared_ptr<BufferConverter> converter_ = nullptr;
 
-    const OHOS::HiviewDFX::HiLogLabel LABEL = {LOG_CORE, LOG_DOMAIN_FRAMEWORK, "CodecListenerStub"};
+    const OHOS::HiviewDFX::HiLogLabel LABEL = { LOG_CORE, LOG_DOMAIN_FRAMEWORK, "CodecListenerStub" };
     std::string tag_ = "";
 };
 } // namespace MediaAVCodec

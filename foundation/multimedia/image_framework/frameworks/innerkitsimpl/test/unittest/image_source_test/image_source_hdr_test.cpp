@@ -35,9 +35,7 @@ using namespace OHOS::ImageSourceUtil;
 
 namespace OHOS {
 namespace Multimedia {
-static constexpr OHOS::HiviewDFX::HiLogLabel LABEL_TEST = {
-    LOG_CORE, LOG_TAG_DOMAIN_ID_IMAGE, "ImageSourceHdrTest"
-};
+static constexpr OHOS::HiviewDFX::HiLogLabel LABEL_TEST = { LOG_CORE, LOG_TAG_DOMAIN_ID_IMAGE, "ImageSourceHdrTest" };
 
 static const std::string IMAGE_INPUT_JPEG_SDR_PATH = "/data/local/tmp/image/test.jpg";
 static const std::string IMAGE_INPUT_HEIF_SDR_PATH = "/data/local/tmp/image/test.heic";
@@ -368,5 +366,5 @@ HWTEST_F(ImageSourceHdrTest, ToSdr002, TestSize.Level3)
     uint32_t errCode = pixelMap->ToSdr();
     ASSERT_NE(errCode, SUCCESS);
 }
-}
-}
+} // namespace Multimedia
+} // namespace OHOS

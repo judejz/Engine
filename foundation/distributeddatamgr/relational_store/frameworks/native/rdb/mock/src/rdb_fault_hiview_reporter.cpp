@@ -16,12 +16,12 @@
 
 namespace OHOS::NativeRdb {
 
-void RdbFaultHiViewReporter::ReportRdbCorruptedFault(RdbCorruptedEvent &eventInfo)
+void RdbFaultHiViewReporter::ReportRdbCorruptedFault(RdbCorruptedEvent& eventInfo)
 {
     (void)eventInfo;
 }
 
-std::string RdbFaultHiViewReporter::GetFileStatInfo(const struct stat &fileStat)
+std::string RdbFaultHiViewReporter::GetFileStatInfo(const struct stat& fileStat)
 {
     (void)fileStat;
     return "";

@@ -33,7 +33,7 @@ namespace Media {
 namespace Pipeline {
 class CodecFilterBase : public FilterBase, public Plugin::DataCallbackHelper {
 public:
-    explicit CodecFilterBase(const std::string &name);
+    explicit CodecFilterBase(const std::string& name);
     ~CodecFilterBase() override;
 
     ErrorCode Start() override;
@@ -46,14 +46,11 @@ public:
 
     ErrorCode GetParameter(int32_t key, Plugin::Any& outVal) override;
 
-    bool Negotiate(const std::string& inPort,
-                   const std::shared_ptr<const Plugin::Capability>& upstreamCap,
-                   Plugin::Capability& negotiatedCap,
-                   const Plugin::Meta& upstreamParams,
-                   Plugin::Meta& downstreamParams) override;
+    bool Negotiate(const std::string& inPort, const std::shared_ptr<const Plugin::Capability>& upstreamCap,
+        Plugin::Capability& negotiatedCap, const Plugin::Meta& upstreamParams, Plugin::Meta& downstreamParams) override;
 
     bool Configure(const std::string& inPort, const std::shared_ptr<const Plugin::Meta>& upstreamMeta,
-                   Plugin::Meta& upstreamParams, Plugin::Meta& downstreamParams) override;
+        Plugin::Meta& upstreamParams, Plugin::Meta& downstreamParams) override;
 
     void FlushStart() override;
 
@@ -78,8 +75,7 @@ protected:
 
     ErrorCode SetPluginParameterLocked(Tag tag, const Plugin::ValueType& value);
 
-    virtual void UpdateParams(const std::shared_ptr<const Plugin::Meta>& upMeta,
-                              std::shared_ptr<Plugin::Meta>& meta);
+    virtual void UpdateParams(const std::shared_ptr<const Plugin::Meta>& upMeta, std::shared_ptr<Plugin::Meta>& meta);
 
     template<typename T>
     ErrorCode GetPluginParameterLocked(Tag tag, T& value)
@@ -95,11 +91,12 @@ protected:
     Plugin::Meta sinkParams_ {};
     std::shared_ptr<Plugin::Codec> plugin_ {};
     Plugin::BufferMetaType bufferMetaType_ = {};
-    std::shared_ptr<CodecMode> codecMode_ {nullptr};
+    std::shared_ptr<CodecMode> codecMode_ { nullptr };
     Plugin::PluginType pluginType_ {};
-    Plugin::CodecMode preferredCodecMode_ {Plugin::CodecMode::HARDWARE};
+    Plugin::CodecMode preferredCodecMode_ { Plugin::CodecMode::HARDWARE };
+
 private:
-    std::atomic<bool> isFlushing_ {false};
+    std::atomic<bool> isFlushing_ { false };
     virtual std::shared_ptr<Allocator> GetAllocator();
     Capability capNegWithDownstream_ {};
 };

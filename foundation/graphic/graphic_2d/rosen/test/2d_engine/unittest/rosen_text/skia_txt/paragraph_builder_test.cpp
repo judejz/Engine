@@ -45,9 +45,7 @@ void ParagraphBuilderTest::SetUpTestCase()
     }
 }
 
-void ParagraphBuilderTest::TearDownTestCase()
-{
-}
+void ParagraphBuilderTest::TearDownTestCase() {}
 
 /*
  * @tc.name: ParagraphBuilderTest001
@@ -94,8 +92,7 @@ HWTEST_F(ParagraphBuilderTest, ParagraphBuilderTest005, TestSize.Level1)
     EXPECT_EQ(paragraphBuilder_ != nullptr, true);
     PlaceholderRun placeholderRunDefault;
     // 50 just for test
-    PlaceholderRun placeholderRun(50, 50, PlaceholderAlignment::BASELINE,
-        TextBaseline::ALPHABETIC, 0.0);
+    PlaceholderRun placeholderRun(50, 50, PlaceholderAlignment::BASELINE, TextBaseline::ALPHABETIC, 0.0);
     paragraphBuilder_->AddPlaceholder(placeholderRunDefault);
     paragraphBuilder_->AddPlaceholder(placeholderRun);
 }

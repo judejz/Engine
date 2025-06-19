@@ -16,7 +16,6 @@
 #define LOG_TAG "AudioPolicyManagerListenerStub"
 #endif
 
-
 #include "audio_policy_log.h"
 #include "audio_policy_manager_listener_stub.h"
 #include "audio_utils.h"
@@ -26,16 +25,12 @@ namespace AudioStandard {
 
 static const int32_t DEVICE_CHANGE_VALID_SIZE = 128;
 
-AudioPolicyManagerListenerStub::AudioPolicyManagerListenerStub()
-{
-}
+AudioPolicyManagerListenerStub::AudioPolicyManagerListenerStub() {}
 
-AudioPolicyManagerListenerStub::~AudioPolicyManagerListenerStub()
-{
-}
+AudioPolicyManagerListenerStub::~AudioPolicyManagerListenerStub() {}
 
-void AudioPolicyManagerListenerStub::ReadInterruptEventParams(MessageParcel &data,
-                                                              InterruptEventInternal &interruptEvent)
+void AudioPolicyManagerListenerStub::ReadInterruptEventParams(
+    MessageParcel& data, InterruptEventInternal& interruptEvent)
 {
     interruptEvent.eventType = static_cast<InterruptType>(data.ReadInt32());
     interruptEvent.forceType = static_cast<InterruptForceType>(data.ReadInt32());
@@ -43,7 +38,7 @@ void AudioPolicyManagerListenerStub::ReadInterruptEventParams(MessageParcel &dat
     interruptEvent.duckVolume = data.ReadFloat();
 }
 
-void AudioPolicyManagerListenerStub::ReadAudioDeviceChangeData(MessageParcel &data, DeviceChangeAction &devChange)
+void AudioPolicyManagerListenerStub::ReadAudioDeviceChangeData(MessageParcel& data, DeviceChangeAction& devChange)
 {
     std::vector<sptr<AudioDeviceDescriptor>> deviceChangeDesc = {};
 
@@ -62,10 +57,10 @@ void AudioPolicyManagerListenerStub::ReadAudioDeviceChangeData(MessageParcel &da
 }
 
 int AudioPolicyManagerListenerStub::OnRemoteRequest(
-    uint32_t code, MessageParcel &data, MessageParcel &reply, MessageOption &option)
+    uint32_t code, MessageParcel& data, MessageParcel& reply, MessageOption& option)
 {
-    CHECK_AND_RETURN_RET_LOG(data.ReadInterfaceToken() == GetDescriptor(), AUDIO_INVALID_PARAM,
-        "ReadInterfaceToken failed");
+    CHECK_AND_RETURN_RET_LOG(
+        data.ReadInterfaceToken() == GetDescriptor(), AUDIO_INVALID_PARAM, "ReadInterfaceToken failed");
     Trace trace("AudioPolicyManagerListenerStub::OnRemoteRequest:" + std::to_string(code));
     switch (code) {
         case ON_INTERRUPT: {
@@ -89,7 +84,7 @@ int AudioPolicyManagerListenerStub::OnRemoteRequest(
     }
 }
 
-void AudioPolicyManagerListenerStub::OnInterrupt(const InterruptEventInternal &interruptEvent)
+void AudioPolicyManagerListenerStub::OnInterrupt(const InterruptEventInternal& interruptEvent)
 {
     std::shared_ptr<AudioInterruptCallback> cb = callback_.lock();
     if (cb != nullptr) {
@@ -99,8 +94,8 @@ void AudioPolicyManagerListenerStub::OnInterrupt(const InterruptEventInternal &i
     }
 }
 
-void AudioPolicyManagerListenerStub::OnAvailableDeviceChange(const AudioDeviceUsage usage,
-    const DeviceChangeAction &deviceChangeAction)
+void AudioPolicyManagerListenerStub::OnAvailableDeviceChange(
+    const AudioDeviceUsage usage, const DeviceChangeAction& deviceChangeAction)
 {
     std::shared_ptr<AudioManagerAvailableDeviceChangeCallback> availabledeviceChangedCallback =
         audioAvailableDeviceChangeCallback_.lock();
@@ -111,13 +106,13 @@ void AudioPolicyManagerListenerStub::OnAvailableDeviceChange(const AudioDeviceUs
     availabledeviceChangedCallback->OnAvailableDeviceChange(usage, deviceChangeAction);
 }
 
-void AudioPolicyManagerListenerStub::SetInterruptCallback(const std::weak_ptr<AudioInterruptCallback> &callback)
+void AudioPolicyManagerListenerStub::SetInterruptCallback(const std::weak_ptr<AudioInterruptCallback>& callback)
 {
     callback_ = callback;
 }
 
 void AudioPolicyManagerListenerStub::SetAvailableDeviceChangeCallback(
-    const std::weak_ptr<AudioManagerAvailableDeviceChangeCallback> &cb)
+    const std::weak_ptr<AudioManagerAvailableDeviceChangeCallback>& cb)
 {
     audioAvailableDeviceChangeCallback_ = cb;
 }

@@ -44,7 +44,7 @@ public:
 
     virtual ErrorCode Configure();
 
-    virtual ErrorCode PushData(const std::string &inPort, const AVBufferPtr& buffer, int64_t offset) = 0;
+    virtual ErrorCode PushData(const std::string& inPort, const AVBufferPtr& buffer, int64_t offset) = 0;
 
     virtual ErrorCode Stop() = 0;
 
@@ -60,21 +60,21 @@ public:
 
     void SetBufferPoolSize(uint32_t inBufPoolSize, uint32_t outBufPoolSize);
 
-    void CreateOutBufferPool(std::shared_ptr<Allocator>& outAllocator,
-                             uint32_t bufferCnt, uint32_t bufferSize, Plugin::BufferMetaType bufferMetaType);
+    void CreateOutBufferPool(std::shared_ptr<Allocator>& outAllocator, uint32_t bufferCnt, uint32_t bufferSize,
+        Plugin::BufferMetaType bufferMetaType);
 
 protected:
     uint32_t GetInBufferPoolSize() const;
     uint32_t GetOutBufferPoolSize() const;
 
-    std::shared_ptr<Plugin::Codec> plugin_ {nullptr};
+    std::shared_ptr<Plugin::Codec> plugin_ { nullptr };
     std::vector<POutPort> outPorts_ {};
-    std::shared_ptr<BufferPool<AVBuffer>> outBufPool_ {nullptr};
+    std::shared_ptr<BufferPool<AVBuffer>> outBufPool_ { nullptr };
     std::string codecName_ {};
 
 private:
-    uint32_t inBufPoolSize_ {0};
-    uint32_t outBufPoolSize_ {0};
+    uint32_t inBufPoolSize_ { 0 };
+    uint32_t outBufPoolSize_ { 0 };
 };
 } // namespace Pipeline
 } // namespace Media

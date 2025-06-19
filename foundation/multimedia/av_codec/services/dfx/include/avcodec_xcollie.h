@@ -24,16 +24,17 @@ namespace OHOS {
 namespace MediaAVCodec {
 class __attribute__((visibility("default"))) AVCodecXCollie {
 public:
-    static AVCodecXCollie &GetInstance();
-    uint64_t SetTimer(const std::string &name, bool isService, bool recovery, uint32_t timeout);
+    static AVCodecXCollie& GetInstance();
+    uint64_t SetTimer(const std::string& name, bool isService, bool recovery, uint32_t timeout);
     void CancelTimer(uint64_t index);
     int32_t Dump(int32_t fd);
     constexpr static uint32_t timerTimeout = 10;
+
 private:
     AVCodecXCollie() = default;
     ~AVCodecXCollie() = default;
-    void ServiceTimerCallback(void *data);
-    void ClientTimerCallback(void *data);
+    void ServiceTimerCallback(void* data);
+    void ClientTimerCallback(void* data);
 
     std::mutex mutex_;
     uint64_t dumperIndex_ = 1;
@@ -43,8 +44,7 @@ private:
 
 class __attribute__((visibility("hidden"))) AVCodecXcollieTimer {
 public:
-    AVCodecXcollieTimer(const std::string &name, bool isService = true,
-        bool recovery = false, uint32_t timeout = 30)
+    AVCodecXcollieTimer(const std::string& name, bool isService = true, bool recovery = false, uint32_t timeout = 30)
     {
         index_ = AVCodecXCollie::GetInstance().SetTimer(name, isService, recovery, timeout);
     };
@@ -53,12 +53,21 @@ public:
     {
         AVCodecXCollie::GetInstance().CancelTimer(index_);
     }
+
 private:
     uint64_t index_ = 0;
 };
 
-#define COLLIE_LISTEN(statement, args...) { AVCodecXcollieTimer xCollie(args); statement; }
-#define CLIENT_COLLIE_LISTEN(statement, name) { AVCodecXcollieTimer xCollie(name, false, false, 30); statement; }
+#define COLLIE_LISTEN(statement, args...)  \
+    {                                      \
+        AVCodecXcollieTimer xCollie(args); \
+        statement;                         \
+    }
+#define CLIENT_COLLIE_LISTEN(statement, name)                \
+    {                                                        \
+        AVCodecXcollieTimer xCollie(name, false, false, 30); \
+        statement;                                           \
+    }
 } // namespace MediaAVCodec
 } // namespace OHOS
 #endif // AVCODEC_XCOLLIE_H

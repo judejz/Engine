@@ -23,7 +23,7 @@ template<typename T>
 class ObjectHolderTyped : public ObjectHolder {
 public:
     // Accept a heap object
-    explicit ObjectHolderTyped(T *inObject)
+    explicit ObjectHolderTyped(T* inObject)
     {
         objectPtr_ = inObject;
     }
@@ -36,12 +36,13 @@ public:
         }
     }
 
-    const T *GetObject() const
+    const T* GetObject() const
     {
         return objectPtr_;
     }
+
 private:
-    T *objectPtr_ = nullptr;
+    T* objectPtr_ = nullptr;
 };
 } // namespace DistributedDB
 

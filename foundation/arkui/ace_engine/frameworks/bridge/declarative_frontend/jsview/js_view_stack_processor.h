@@ -83,12 +83,12 @@ public:
 
     /**
      * return the API version specified in the manifest.json
-    */
+     */
     static int32_t JsGetApiVersion();
 
     /**
      * Gets framenode and pushes to VSP.
-    */
+     */
     static void JsGetAndPushFrameNode(const JSCallbackInfo& info);
 
     /*

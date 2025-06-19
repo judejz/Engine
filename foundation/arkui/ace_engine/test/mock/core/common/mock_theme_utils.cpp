@@ -23,8 +23,7 @@ IdParseResult ThemeUtils::ParseThemeIdReference(const std::string& str, const Re
     return result;
 }
 
-ResValueWrapper ThemeUtils::ParseStyleValue(
-    uint32_t styleId, const ResValueWrapper& model, const std::string& value)
+ResValueWrapper ThemeUtils::ParseStyleValue(uint32_t styleId, const ResValueWrapper& model, const std::string& value)
 {
     return model;
 }

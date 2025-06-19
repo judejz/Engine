@@ -29,7 +29,7 @@ ThreadPoolTestStub::~ThreadPoolTestStub()
     }
 }
 
-TaskId ThreadPoolTestStub::Execute(const Task &task)
+TaskId ThreadPoolTestStub::Execute(const Task& task)
 {
     StartThreadIfNeed();
     std::lock_guard<std::mutex> autoLock(taskPoolLock_);
@@ -65,7 +65,7 @@ void ThreadPoolTestStub::StartThreadIfNeed()
     }
 }
 
-TaskId ThreadPoolTestStub::Execute(const Task &task, Duration delay)
+TaskId ThreadPoolTestStub::Execute(const Task& task, Duration delay)
 {
     return Execute([task, delay]() {
         std::this_thread::sleep_for(delay);
@@ -73,28 +73,28 @@ TaskId ThreadPoolTestStub::Execute(const Task &task, Duration delay)
     });
 }
 
-TaskId ThreadPoolTestStub::Schedule(const Task &task, Duration interval)
+TaskId ThreadPoolTestStub::Schedule(const Task& task, Duration interval)
 {
     return INVALID_ID;
 }
 
-TaskId ThreadPoolTestStub::Schedule(const Task &task, Duration delay, Duration interval)
+TaskId ThreadPoolTestStub::Schedule(const Task& task, Duration delay, Duration interval)
 {
     return INVALID_ID;
 }
 
-TaskId ThreadPoolTestStub::Schedule(const Task &task, Duration delay, Duration interval, uint64_t times)
+TaskId ThreadPoolTestStub::Schedule(const Task& task, Duration delay, Duration interval, uint64_t times)
 {
     return INVALID_ID;
 }
 
-bool ThreadPoolTestStub::Remove(const TaskId &taskId, bool wait)
+bool ThreadPoolTestStub::Remove(const TaskId& taskId, bool wait)
 {
     return true;
 }
 
-TaskId ThreadPoolTestStub::Reset(const TaskId &taskId, Duration interval)
+TaskId ThreadPoolTestStub::Reset(const TaskId& taskId, Duration interval)
 {
     return INVALID_ID;
 }
-}
+} // namespace DistributedDB

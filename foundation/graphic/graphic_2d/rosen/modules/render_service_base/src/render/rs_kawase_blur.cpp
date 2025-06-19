@@ -145,7 +145,7 @@ void KawaseBlurFilter::SetupSimpleFilter()
             return imageInput.eval(xy);
         }
     )");
- 
+
     auto simpleFilter = Drawing::RuntimeEffect::CreateForShader(simpleShader);
     if (!simpleFilter) {
         ROSEN_LOGE("KawaseBlurFilter::RuntimeShader Failed to create simple filter");
@@ -164,20 +164,18 @@ static void getNormalizedOffset(SkV2* offsets, const uint32_t offsetCount, const
         ROSEN_LOGE("%s: Invalid width or height.", __func__);
         return;
     }
-    SkV2 normalizedOffsets[BLUR_SAMPLE_COUNT] = {
-        SkV2{0.0f, 0.0f},
-        SkV2{offsetInfo.offsetX / offsetInfo.width, offsetInfo.offsetY / offsetInfo.height},
-        SkV2{-offsetInfo.offsetX / offsetInfo.width, offsetInfo.offsetY / offsetInfo.height},
-        SkV2{offsetInfo.offsetX / offsetInfo.width, -offsetInfo.offsetY / offsetInfo.height},
-        SkV2{-offsetInfo.offsetX / offsetInfo.width, -offsetInfo.offsetY / offsetInfo.height}
-    };
+    SkV2 normalizedOffsets[BLUR_SAMPLE_COUNT] = { SkV2 { 0.0f, 0.0f },
+        SkV2 { offsetInfo.offsetX / offsetInfo.width, offsetInfo.offsetY / offsetInfo.height },
+        SkV2 { -offsetInfo.offsetX / offsetInfo.width, offsetInfo.offsetY / offsetInfo.height },
+        SkV2 { offsetInfo.offsetX / offsetInfo.width, -offsetInfo.offsetY / offsetInfo.height },
+        SkV2 { -offsetInfo.offsetX / offsetInfo.width, -offsetInfo.offsetY / offsetInfo.height } };
     for (uint32_t i = 0; i < BLUR_SAMPLE_COUNT; ++i) {
         offsets[i] = normalizedOffsets[i];
     }
 }
 
-Drawing::Matrix KawaseBlurFilter::GetShaderTransform(const Drawing::Canvas* canvas, const Drawing::Rect& blurRect,
-    float scaleW, float scaleH)
+Drawing::Matrix KawaseBlurFilter::GetShaderTransform(
+    const Drawing::Canvas* canvas, const Drawing::Rect& blurRect, float scaleW, float scaleH)
 {
     Drawing::Matrix matrix;
     matrix.SetScale(scaleW, scaleH);
@@ -208,8 +206,8 @@ void KawaseBlurFilter::CheckInputImage(Drawing::Canvas& canvas, const std::share
     }
 }
 
-void KawaseBlurFilter::OutputOriginalImage(Drawing::Canvas& canvas, const std::shared_ptr<Drawing::Image>& image,
-    const KawaseParameter& param)
+void KawaseBlurFilter::OutputOriginalImage(
+    Drawing::Canvas& canvas, const std::shared_ptr<Drawing::Image>& image, const KawaseParameter& param)
 {
     auto src = param.src;
     auto dst = param.dst;
@@ -228,8 +226,8 @@ void KawaseBlurFilter::OutputOriginalImage(Drawing::Canvas& canvas, const std::s
     matrix.Translate(dst.GetLeft(), dst.GetTop());
     inputMatrix.PostConcat(matrix);
     Drawing::SamplingOptions linear(Drawing::FilterMode::LINEAR, Drawing::MipmapMode::NONE);
-    const auto inputShader = Drawing::ShaderEffect::CreateImageShader(*image, Drawing::TileMode::CLAMP,
-        Drawing::TileMode::CLAMP, linear, inputMatrix);
+    const auto inputShader = Drawing::ShaderEffect::CreateImageShader(
+        *image, Drawing::TileMode::CLAMP, Drawing::TileMode::CLAMP, linear, inputMatrix);
     brush.SetShaderEffect(inputShader);
     canvas.AttachBrush(brush);
     canvas.DrawRect(dst);
@@ -242,15 +240,15 @@ std::shared_ptr<Drawing::ShaderEffect> KawaseBlurFilter::ApplySimpleFilter(Drawi
 {
     Drawing::RuntimeShaderBuilder simpleBlurBuilder(simpleFilter_);
     simpleBlurBuilder.SetChild("imageInput", Drawing::ShaderEffect::CreateImageShader(*input, Drawing::TileMode::CLAMP,
-        Drawing::TileMode::CLAMP, linear, blurMatrix));
-    std::shared_ptr<Drawing::Image> tmpSimpleBlur(simpleBlurBuilder.MakeImage(
-        canvas.GetGPUContext().get(), nullptr, scaledInfo, false));
-    return Drawing::ShaderEffect::CreateImageShader(*tmpSimpleBlur, Drawing::TileMode::CLAMP, Drawing::TileMode::CLAMP,
-        linear, Drawing::Matrix());
+                                                 Drawing::TileMode::CLAMP, linear, blurMatrix));
+    std::shared_ptr<Drawing::Image> tmpSimpleBlur(
+        simpleBlurBuilder.MakeImage(canvas.GetGPUContext().get(), nullptr, scaledInfo, false));
+    return Drawing::ShaderEffect::CreateImageShader(
+        *tmpSimpleBlur, Drawing::TileMode::CLAMP, Drawing::TileMode::CLAMP, linear, Drawing::Matrix());
 }
 
-bool KawaseBlurFilter::ApplyKawaseBlur(Drawing::Canvas& canvas, const std::shared_ptr<Drawing::Image>& image,
-    const KawaseParameter& param)
+bool KawaseBlurFilter::ApplyKawaseBlur(
+    Drawing::Canvas& canvas, const std::shared_ptr<Drawing::Image>& image, const KawaseParameter& param)
 {
     if (!blurEffect_ || !mixEffect_ || !image) {
         ROSEN_LOGE("KawaseBlurFilter::shader error, use Gauss instead");
@@ -274,11 +272,11 @@ bool KawaseBlurFilter::ApplyKawaseBlur(Drawing::Canvas& canvas, const std::share
     float tmpRadius = static_cast<float>(blurRadius_) / dilatedConvolutionFactor;
     int numberOfPasses = std::min(maxPasses, std::max(static_cast<int>(ceil(tmpRadius)), 1)); // 1 : min pass num
     float radiusByPasses = tmpRadius / numberOfPasses;
-    ROSEN_LOGD("KawaseBlurFilter::kawase radius : %{public}f, scale : %{public}f, pass num : %{public}d",
-        blurRadius_, blurScale_, numberOfPasses);
+    ROSEN_LOGD("KawaseBlurFilter::kawase radius : %{public}f, scale : %{public}f, pass num : %{public}d", blurRadius_,
+        blurScale_, numberOfPasses);
     int width = std::max(static_cast<int>(std::ceil(param.dst.GetWidth())), input->GetWidth());
     int height = std::max(static_cast<int>(std::ceil(param.dst.GetHeight())), input->GetHeight());
-    auto blurParams = BlurParams{numberOfPasses, width, height, radiusByPasses};
+    auto blurParams = BlurParams { numberOfPasses, width, height, radiusByPasses };
     auto blurImage = ExecutePingPongBlur(canvas, input, param, blurParams);
     RS_OPTIONAL_TRACE_END();
     if (!blurImage) {
@@ -307,13 +305,13 @@ std::shared_ptr<Drawing::Image> KawaseBlurFilter::ExecutePingPongBlur(Drawing::C
         blurBuilder.SetChild("imageInput", ApplySimpleFilter(canvas, input, blurMatrix, scaledInfo, linear));
     } else {
         blurBuilder.SetChild("imageInput", Drawing::ShaderEffect::CreateImageShader(*input, Drawing::TileMode::CLAMP,
-            Drawing::TileMode::CLAMP, linear, blurMatrix));
+                                               Drawing::TileMode::CLAMP, linear, blurMatrix));
     }
 
     if (isUsingAF) {
         SkV2 firstPassOffsets[BLUR_SAMPLE_COUNT];
-        OffsetInfo firstPassOffsetInfo = {blur.radiusByPass * blurScale_, blur.radiusByPass * blurScale_,
-            scaledInfo.GetWidth(), scaledInfo.GetHeight()};
+        OffsetInfo firstPassOffsetInfo = { blur.radiusByPass * blurScale_, blur.radiusByPass * blurScale_,
+            scaledInfo.GetWidth(), scaledInfo.GetHeight() };
         getNormalizedOffset(firstPassOffsets, BLUR_SAMPLE_COUNT, firstPassOffsetInfo);
         blurBuilder.SetUniform("in_blurOffset", firstPassOffsetInfo.offsetX, firstPassOffsetInfo.offsetY,
             firstPassOffsetInfo.width, firstPassOffsetInfo.height);
@@ -322,22 +320,22 @@ std::shared_ptr<Drawing::Image> KawaseBlurFilter::ExecutePingPongBlur(Drawing::C
         blurBuilder.SetUniform("in_maxSizeXY", blur.width * blurScale_, blur.height * blurScale_);
     }
 
-    std::shared_ptr<Drawing::Image> tmpBlur(blurBuilder.MakeImage(
-        canvas.GetGPUContext().get(), nullptr, scaledInfo, false));
+    std::shared_ptr<Drawing::Image> tmpBlur(
+        blurBuilder.MakeImage(canvas.GetGPUContext().get(), nullptr, scaledInfo, false));
     // And now we'll build our chain of scaled blur stages
     for (auto i = 1; i < blur.numberOfPasses; i++) {
         const float stepScale = static_cast<float>(i) * blurScale_;
         blurBuilder.SetChild("imageInput", Drawing::ShaderEffect::CreateImageShader(*tmpBlur, Drawing::TileMode::CLAMP,
-            Drawing::TileMode::CLAMP, linear, Drawing::Matrix()));
+                                               Drawing::TileMode::CLAMP, linear, Drawing::Matrix()));
 
         // Advanced Filter
         if (isUsingAF) {
             SkV2 offsets[BLUR_SAMPLE_COUNT];
-            OffsetInfo offsetInfo = {blur.radiusByPass * stepScale, blur.radiusByPass * stepScale,
-                scaledInfo.GetWidth(), scaledInfo.GetHeight()};
+            OffsetInfo offsetInfo = { blur.radiusByPass * stepScale, blur.radiusByPass * stepScale,
+                scaledInfo.GetWidth(), scaledInfo.GetHeight() };
             getNormalizedOffset(offsets, BLUR_SAMPLE_COUNT, offsetInfo);
-            blurBuilder.SetUniform("in_blurOffset", offsetInfo.offsetX, offsetInfo.offsetY, offsetInfo.width,
-                offsetInfo.height);
+            blurBuilder.SetUniform(
+                "in_blurOffset", offsetInfo.offsetX, offsetInfo.offsetY, offsetInfo.width, offsetInfo.height);
         } else {
             blurBuilder.SetUniform("in_blurOffset", blur.radiusByPass * stepScale, blur.radiusByPass * stepScale);
             blurBuilder.SetUniform("in_maxSizeXY", blur.width * blurScale_, blur.height * blurScale_);
@@ -353,10 +351,10 @@ bool KawaseBlurFilter::ApplyBlur(Drawing::Canvas& canvas, const std::shared_ptr<
     auto src = param.src;
     auto dst = param.dst;
     Drawing::SamplingOptions linear(Drawing::FilterMode::LINEAR, Drawing::MipmapMode::NONE);
-    const auto blurMatrix = GetShaderTransform(&canvas, dst, dst.GetWidth() / blurImage->GetWidth(),
-        dst.GetHeight() / blurImage->GetHeight());
-    const auto blurShader = Drawing::ShaderEffect::CreateImageShader(*blurImage, Drawing::TileMode::CLAMP,
-        Drawing::TileMode::CLAMP, linear, blurMatrix);
+    const auto blurMatrix = GetShaderTransform(
+        &canvas, dst, dst.GetWidth() / blurImage->GetWidth(), dst.GetHeight() / blurImage->GetHeight());
+    const auto blurShader = Drawing::ShaderEffect::CreateImageShader(
+        *blurImage, Drawing::TileMode::CLAMP, Drawing::TileMode::CLAMP, linear, blurMatrix);
     Drawing::Brush brush;
     brush.SetAlphaF(param.alpha);
     if (param.colorFilter) {
@@ -375,7 +373,7 @@ bool KawaseBlurFilter::ApplyBlur(Drawing::Canvas& canvas, const std::shared_ptr<
         Drawing::RuntimeShaderBuilder mixBuilder(mixEffect_);
         mixBuilder.SetChild("blurredInput", blurShader);
         mixBuilder.SetChild("originalInput", Drawing::ShaderEffect::CreateImageShader(*image, Drawing::TileMode::CLAMP,
-            Drawing::TileMode::CLAMP, linear, inputMatrix));
+                                                 Drawing::TileMode::CLAMP, linear, inputMatrix));
         float mixFactor = (abs(kMaxCrossFadeRadius) <= 1e-6) ? 1.f : (blurRadius_ / kMaxCrossFadeRadius);
         mixBuilder.SetUniform("mixFactor", std::min(1.0f, mixFactor));
         static auto factor = RSSystemProperties::GetKawaseRandomColorFactor();
@@ -399,11 +397,11 @@ void KawaseBlurFilter::ComputeRadiusAndScale(int radius)
 
 void KawaseBlurFilter::AdjustRadiusAndScale()
 {
-    static constexpr int radiusStep1 = 50; // 50 : radius step1
-    static constexpr int radiusStep2 = 150; // 150 : radius step2
-    static constexpr int radiusStep3 = 400; // 400 : radius step3
-    static constexpr float scaleFactor1 = 0.25f; // 0.25 : downSample scale for step1
-    static constexpr float scaleFactor2 = 0.125f; // 0.125 : downSample scale for step2
+    static constexpr int radiusStep1 = 50;         // 50 : radius step1
+    static constexpr int radiusStep2 = 150;        // 150 : radius step2
+    static constexpr int radiusStep3 = 400;        // 400 : radius step3
+    static constexpr float scaleFactor1 = 0.25f;   // 0.25 : downSample scale for step1
+    static constexpr float scaleFactor2 = 0.125f;  // 0.125 : downSample scale for step2
     static constexpr float scaleFactor3 = 0.0625f; // 0.0625 : downSample scale for step3
     auto radius = static_cast<int>(blurRadius_);
     if (radius > radiusStep3) {

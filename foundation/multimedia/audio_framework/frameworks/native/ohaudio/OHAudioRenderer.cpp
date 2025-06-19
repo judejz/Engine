@@ -23,9 +23,9 @@ using OHOS::AudioStandard::Timestamp;
 
 static const int64_t SECOND_TO_NANOSECOND = 1000000000;
 
-static OHOS::AudioStandard::OHAudioRenderer *convertRenderer(OH_AudioRenderer *renderer)
+static OHOS::AudioStandard::OHAudioRenderer* convertRenderer(OH_AudioRenderer* renderer)
 {
-    return (OHOS::AudioStandard::OHAudioRenderer*) renderer;
+    return (OHOS::AudioStandard::OHAudioRenderer*)renderer;
 }
 
 static OH_AudioStream_Result ConvertError(int32_t err)
@@ -40,9 +40,9 @@ static OH_AudioStream_Result ConvertError(int32_t err)
     return AUDIOSTREAM_ERROR_SYSTEM;
 }
 
-OH_AudioStream_Result OH_AudioRenderer_Start(OH_AudioRenderer *renderer)
+OH_AudioStream_Result OH_AudioRenderer_Start(OH_AudioRenderer* renderer)
 {
-    OHOS::AudioStandard::OHAudioRenderer *audioRenderer = convertRenderer(renderer);
+    OHOS::AudioStandard::OHAudioRenderer* audioRenderer = convertRenderer(renderer);
     CHECK_AND_RETURN_RET_LOG(audioRenderer != nullptr, AUDIOSTREAM_ERROR_INVALID_PARAM, "convert renderer failed");
     if (audioRenderer->Start()) {
         return AUDIOSTREAM_SUCCESS;
@@ -51,9 +51,9 @@ OH_AudioStream_Result OH_AudioRenderer_Start(OH_AudioRenderer *renderer)
     }
 }
 
-OH_AudioStream_Result OH_AudioRenderer_Pause(OH_AudioRenderer *renderer)
+OH_AudioStream_Result OH_AudioRenderer_Pause(OH_AudioRenderer* renderer)
 {
-    OHOS::AudioStandard::OHAudioRenderer *audioRenderer = convertRenderer(renderer);
+    OHOS::AudioStandard::OHAudioRenderer* audioRenderer = convertRenderer(renderer);
     CHECK_AND_RETURN_RET_LOG(audioRenderer != nullptr, AUDIOSTREAM_ERROR_INVALID_PARAM, "convert renderer failed");
 
     if (audioRenderer->Pause()) {
@@ -63,9 +63,9 @@ OH_AudioStream_Result OH_AudioRenderer_Pause(OH_AudioRenderer *renderer)
     }
 }
 
-OH_AudioStream_Result OH_AudioRenderer_Stop(OH_AudioRenderer *renderer)
+OH_AudioStream_Result OH_AudioRenderer_Stop(OH_AudioRenderer* renderer)
 {
-    OHOS::AudioStandard::OHAudioRenderer *audioRenderer = convertRenderer(renderer);
+    OHOS::AudioStandard::OHAudioRenderer* audioRenderer = convertRenderer(renderer);
     CHECK_AND_RETURN_RET_LOG(audioRenderer != nullptr, AUDIOSTREAM_ERROR_INVALID_PARAM, "convert renderer failed");
 
     if (audioRenderer->Stop()) {
@@ -75,9 +75,9 @@ OH_AudioStream_Result OH_AudioRenderer_Stop(OH_AudioRenderer *renderer)
     }
 }
 
-OH_AudioStream_Result OH_AudioRenderer_Flush(OH_AudioRenderer *renderer)
+OH_AudioStream_Result OH_AudioRenderer_Flush(OH_AudioRenderer* renderer)
 {
-    OHOS::AudioStandard::OHAudioRenderer *audioRenderer = convertRenderer(renderer);
+    OHOS::AudioStandard::OHAudioRenderer* audioRenderer = convertRenderer(renderer);
     CHECK_AND_RETURN_RET_LOG(audioRenderer != nullptr, AUDIOSTREAM_ERROR_INVALID_PARAM, "convert renderer failed");
 
     if (audioRenderer->Flush()) {
@@ -87,9 +87,9 @@ OH_AudioStream_Result OH_AudioRenderer_Flush(OH_AudioRenderer *renderer)
     }
 }
 
-OH_AudioStream_Result OH_AudioRenderer_Release(OH_AudioRenderer *renderer)
+OH_AudioStream_Result OH_AudioRenderer_Release(OH_AudioRenderer* renderer)
 {
-    OHOS::AudioStandard::OHAudioRenderer *audioRenderer = convertRenderer(renderer);
+    OHOS::AudioStandard::OHAudioRenderer* audioRenderer = convertRenderer(renderer);
     CHECK_AND_RETURN_RET_LOG(audioRenderer != nullptr, AUDIOSTREAM_ERROR_INVALID_PARAM, "convert renderer failed");
 
     if (audioRenderer->Release()) {
@@ -101,9 +101,9 @@ OH_AudioStream_Result OH_AudioRenderer_Release(OH_AudioRenderer *renderer)
     }
 }
 
-OH_AudioStream_Result OH_AudioRenderer_GetCurrentState(OH_AudioRenderer *renderer, OH_AudioStream_State *state)
+OH_AudioStream_Result OH_AudioRenderer_GetCurrentState(OH_AudioRenderer* renderer, OH_AudioStream_State* state)
 {
-    OHOS::AudioStandard::OHAudioRenderer *audioRenderer = convertRenderer(renderer);
+    OHOS::AudioStandard::OHAudioRenderer* audioRenderer = convertRenderer(renderer);
     CHECK_AND_RETURN_RET_LOG(audioRenderer != nullptr, AUDIOSTREAM_ERROR_INVALID_PARAM, "convert renderer failed");
 
     OHOS::AudioStandard::RendererState rendererState = audioRenderer->GetCurrentState();
@@ -111,44 +111,44 @@ OH_AudioStream_Result OH_AudioRenderer_GetCurrentState(OH_AudioRenderer *rendere
     return AUDIOSTREAM_SUCCESS;
 }
 
-OH_AudioStream_Result OH_AudioRenderer_GetSamplingRate(OH_AudioRenderer *renderer, int32_t *rate)
+OH_AudioStream_Result OH_AudioRenderer_GetSamplingRate(OH_AudioRenderer* renderer, int32_t* rate)
 {
-    OHOS::AudioStandard::OHAudioRenderer *audioRenderer = convertRenderer(renderer);
+    OHOS::AudioStandard::OHAudioRenderer* audioRenderer = convertRenderer(renderer);
     CHECK_AND_RETURN_RET_LOG(audioRenderer != nullptr, AUDIOSTREAM_ERROR_INVALID_PARAM, "convert renderer failed");
 
     *rate = audioRenderer->GetSamplingRate();
     return AUDIOSTREAM_SUCCESS;
 }
 
-OH_AudioStream_Result OH_AudioRenderer_GetStreamId(OH_AudioRenderer *renderer, uint32_t *streamId)
+OH_AudioStream_Result OH_AudioRenderer_GetStreamId(OH_AudioRenderer* renderer, uint32_t* streamId)
 {
-    OHOS::AudioStandard::OHAudioRenderer *audioRenderer = convertRenderer(renderer);
+    OHOS::AudioStandard::OHAudioRenderer* audioRenderer = convertRenderer(renderer);
     CHECK_AND_RETURN_RET_LOG(audioRenderer != nullptr, AUDIOSTREAM_ERROR_INVALID_PARAM, "convert renderer failed");
     audioRenderer->GetStreamId(*streamId);
     return AUDIOSTREAM_SUCCESS;
 }
 
-OH_AudioStream_Result OH_AudioRenderer_GetChannelCount(OH_AudioRenderer *renderer, int32_t *channelCount)
+OH_AudioStream_Result OH_AudioRenderer_GetChannelCount(OH_AudioRenderer* renderer, int32_t* channelCount)
 {
-    OHOS::AudioStandard::OHAudioRenderer *audioRenderer = convertRenderer(renderer);
+    OHOS::AudioStandard::OHAudioRenderer* audioRenderer = convertRenderer(renderer);
     CHECK_AND_RETURN_RET_LOG(audioRenderer != nullptr, AUDIOSTREAM_ERROR_INVALID_PARAM, "convert renderer failed");
     *channelCount = audioRenderer->GetChannelCount();
     return AUDIOSTREAM_SUCCESS;
 }
 
-OH_AudioStream_Result OH_AudioRenderer_GetSampleFormat(OH_AudioRenderer *renderer,
-    OH_AudioStream_SampleFormat *sampleFormat)
+OH_AudioStream_Result OH_AudioRenderer_GetSampleFormat(
+    OH_AudioRenderer* renderer, OH_AudioStream_SampleFormat* sampleFormat)
 {
-    OHOS::AudioStandard::OHAudioRenderer *audioRenderer = convertRenderer(renderer);
+    OHOS::AudioStandard::OHAudioRenderer* audioRenderer = convertRenderer(renderer);
     CHECK_AND_RETURN_RET_LOG(audioRenderer != nullptr, AUDIOSTREAM_ERROR_INVALID_PARAM, "convert renderer failed");
     *sampleFormat = (OH_AudioStream_SampleFormat)audioRenderer->GetSampleFormat();
     return AUDIOSTREAM_SUCCESS;
 }
 
-OH_AudioStream_Result OH_AudioRenderer_GetLatencyMode(OH_AudioRenderer *renderer,
-    OH_AudioStream_LatencyMode *latencyMode)
+OH_AudioStream_Result OH_AudioRenderer_GetLatencyMode(
+    OH_AudioRenderer* renderer, OH_AudioStream_LatencyMode* latencyMode)
 {
-    OHOS::AudioStandard::OHAudioRenderer *audioRenderer = convertRenderer(renderer);
+    OHOS::AudioStandard::OHAudioRenderer* audioRenderer = convertRenderer(renderer);
     CHECK_AND_RETURN_RET_LOG(audioRenderer != nullptr, AUDIOSTREAM_ERROR_INVALID_PARAM, "convert renderer failed");
     OHOS::AudioStandard::AudioRendererInfo rendererInfo;
     audioRenderer->GetRendererInfo(rendererInfo);
@@ -157,10 +157,9 @@ OH_AudioStream_Result OH_AudioRenderer_GetLatencyMode(OH_AudioRenderer *renderer
     return AUDIOSTREAM_SUCCESS;
 }
 
-OH_AudioStream_Result OH_AudioRenderer_GetRendererInfo(OH_AudioRenderer *renderer,
-    OH_AudioStream_Usage *usage)
+OH_AudioStream_Result OH_AudioRenderer_GetRendererInfo(OH_AudioRenderer* renderer, OH_AudioStream_Usage* usage)
 {
-    OHOS::AudioStandard::OHAudioRenderer *audioRenderer = convertRenderer(renderer);
+    OHOS::AudioStandard::OHAudioRenderer* audioRenderer = convertRenderer(renderer);
     CHECK_AND_RETURN_RET_LOG(audioRenderer != nullptr, AUDIOSTREAM_ERROR_INVALID_PARAM, "convert renderer failed");
 
     OHOS::AudioStandard::AudioRendererInfo rendererInfo;
@@ -169,37 +168,37 @@ OH_AudioStream_Result OH_AudioRenderer_GetRendererInfo(OH_AudioRenderer *rendere
     return AUDIOSTREAM_SUCCESS;
 }
 
-OH_AudioStream_Result OH_AudioRenderer_GetRendererPrivacy(OH_AudioRenderer* renderer,
-    OH_AudioStream_PrivacyType* privacy)
+OH_AudioStream_Result OH_AudioRenderer_GetRendererPrivacy(
+    OH_AudioRenderer* renderer, OH_AudioStream_PrivacyType* privacy)
 {
-    OHOS::AudioStandard::OHAudioRenderer *audioRenderer = convertRenderer(renderer);
+    OHOS::AudioStandard::OHAudioRenderer* audioRenderer = convertRenderer(renderer);
     CHECK_AND_RETURN_RET_LOG(audioRenderer != nullptr, AUDIOSTREAM_ERROR_INVALID_PARAM, "convert renderer failed");
 
     *privacy = (OH_AudioStream_PrivacyType)audioRenderer->GetRendererPrivacy();
     return AUDIOSTREAM_SUCCESS;
 }
 
-OH_AudioStream_Result OH_AudioRenderer_GetEncodingType(OH_AudioRenderer *renderer,
-    OH_AudioStream_EncodingType *encodingType)
+OH_AudioStream_Result OH_AudioRenderer_GetEncodingType(
+    OH_AudioRenderer* renderer, OH_AudioStream_EncodingType* encodingType)
 {
-    OHOS::AudioStandard::OHAudioRenderer *audioRenderer = convertRenderer(renderer);
+    OHOS::AudioStandard::OHAudioRenderer* audioRenderer = convertRenderer(renderer);
     CHECK_AND_RETURN_RET_LOG(audioRenderer != nullptr, AUDIOSTREAM_ERROR_INVALID_PARAM, "convert renderer failed");
     *encodingType = (OH_AudioStream_EncodingType)audioRenderer->GetEncodingType();
     return AUDIOSTREAM_SUCCESS;
 }
 
-OH_AudioStream_Result OH_AudioRenderer_GetFramesWritten(OH_AudioRenderer *renderer, int64_t *frames)
+OH_AudioStream_Result OH_AudioRenderer_GetFramesWritten(OH_AudioRenderer* renderer, int64_t* frames)
 {
-    OHOS::AudioStandard::OHAudioRenderer *audioRenderer = convertRenderer(renderer);
+    OHOS::AudioStandard::OHAudioRenderer* audioRenderer = convertRenderer(renderer);
     CHECK_AND_RETURN_RET_LOG(audioRenderer != nullptr, AUDIOSTREAM_ERROR_INVALID_PARAM, "convert renderer failed");
     *frames = audioRenderer->GetFramesWritten();
     return AUDIOSTREAM_SUCCESS;
 }
 
-OH_AudioStream_Result OH_AudioRenderer_GetTimestamp(OH_AudioRenderer *renderer,
-    clockid_t clockId, int64_t *framePosition, int64_t *timestamp)
+OH_AudioStream_Result OH_AudioRenderer_GetTimestamp(
+    OH_AudioRenderer* renderer, clockid_t clockId, int64_t* framePosition, int64_t* timestamp)
 {
-    OHOS::AudioStandard::OHAudioRenderer *audioRenderer = convertRenderer(renderer);
+    OHOS::AudioStandard::OHAudioRenderer* audioRenderer = convertRenderer(renderer);
     CHECK_AND_RETURN_RET_LOG(audioRenderer != nullptr, AUDIOSTREAM_ERROR_INVALID_PARAM, "convert renderer failed");
     CHECK_AND_RETURN_RET_LOG(clockId == CLOCK_MONOTONIC, AUDIOSTREAM_ERROR_INVALID_PARAM, "error clockId value");
     Timestamp stamp;
@@ -214,97 +213,97 @@ OH_AudioStream_Result OH_AudioRenderer_GetTimestamp(OH_AudioRenderer *renderer,
     return AUDIOSTREAM_SUCCESS;
 }
 
-OH_AudioStream_Result OH_AudioRenderer_GetFrameSizeInCallback(OH_AudioRenderer *renderer, int32_t *frameSize)
+OH_AudioStream_Result OH_AudioRenderer_GetFrameSizeInCallback(OH_AudioRenderer* renderer, int32_t* frameSize)
 {
-    OHOS::AudioStandard::OHAudioRenderer *audioRenderer = convertRenderer(renderer);
+    OHOS::AudioStandard::OHAudioRenderer* audioRenderer = convertRenderer(renderer);
     CHECK_AND_RETURN_RET_LOG(audioRenderer != nullptr, AUDIOSTREAM_ERROR_INVALID_PARAM, "convert renderer failed");
     *frameSize = audioRenderer->GetFrameSizeInCallback();
     return AUDIOSTREAM_SUCCESS;
 }
 
-OH_AudioStream_Result OH_AudioRenderer_GetSpeed(OH_AudioRenderer *renderer, float *speed)
+OH_AudioStream_Result OH_AudioRenderer_GetSpeed(OH_AudioRenderer* renderer, float* speed)
 {
-    OHOS::AudioStandard::OHAudioRenderer *audioRenderer = convertRenderer(renderer);
+    OHOS::AudioStandard::OHAudioRenderer* audioRenderer = convertRenderer(renderer);
     CHECK_AND_RETURN_RET_LOG(audioRenderer != nullptr, AUDIOSTREAM_ERROR_INVALID_PARAM, "convert renderer failed");
     *speed = audioRenderer->GetSpeed();
     return AUDIOSTREAM_SUCCESS;
 }
 
-OH_AudioStream_Result OH_AudioRenderer_SetSpeed(OH_AudioRenderer *renderer, float speed)
+OH_AudioStream_Result OH_AudioRenderer_SetSpeed(OH_AudioRenderer* renderer, float speed)
 {
-    OHOS::AudioStandard::OHAudioRenderer *audioRenderer = convertRenderer(renderer);
+    OHOS::AudioStandard::OHAudioRenderer* audioRenderer = convertRenderer(renderer);
     CHECK_AND_RETURN_RET_LOG(audioRenderer != nullptr, AUDIOSTREAM_ERROR_INVALID_PARAM, "convert renderer failed");
     audioRenderer->SetSpeed(speed);
     return AUDIOSTREAM_SUCCESS;
 }
 
-OH_AudioStream_Result OH_AudioRenderer_SetVolume(OH_AudioRenderer *renderer, float volume)
+OH_AudioStream_Result OH_AudioRenderer_SetVolume(OH_AudioRenderer* renderer, float volume)
 {
-    OHOS::AudioStandard::OHAudioRenderer *audioRenderer = convertRenderer(renderer);
+    OHOS::AudioStandard::OHAudioRenderer* audioRenderer = convertRenderer(renderer);
     CHECK_AND_RETURN_RET_LOG(audioRenderer != nullptr, AUDIOSTREAM_ERROR_INVALID_PARAM, "convert renderer failed");
     CHECK_AND_RETURN_RET_LOG(((volume >= 0) && (volume <= 1)), AUDIOSTREAM_ERROR_INVALID_PARAM, "volume set invalid");
     int32_t err = audioRenderer->SetVolume(volume);
     return ConvertError(err);
 }
 
-OH_AudioStream_Result OH_AudioRenderer_SetVolumeWithRamp(OH_AudioRenderer *renderer, float volume, int32_t durationMs)
+OH_AudioStream_Result OH_AudioRenderer_SetVolumeWithRamp(OH_AudioRenderer* renderer, float volume, int32_t durationMs)
 {
-    OHOS::AudioStandard::OHAudioRenderer *audioRenderer = convertRenderer(renderer);
+    OHOS::AudioStandard::OHAudioRenderer* audioRenderer = convertRenderer(renderer);
     CHECK_AND_RETURN_RET_LOG(audioRenderer != nullptr, AUDIOSTREAM_ERROR_INVALID_PARAM, "convert renderer failed");
     CHECK_AND_RETURN_RET_LOG(((volume >= 0) && (volume <= 1)), AUDIOSTREAM_ERROR_INVALID_PARAM, "volume set invalid");
     int32_t err = audioRenderer->SetVolumeWithRamp(volume, durationMs);
     return ConvertError(err);
 }
 
-OH_AudioStream_Result OH_AudioRenderer_GetVolume(OH_AudioRenderer *renderer, float *volume)
+OH_AudioStream_Result OH_AudioRenderer_GetVolume(OH_AudioRenderer* renderer, float* volume)
 {
-    OHOS::AudioStandard::OHAudioRenderer *audioRenderer = convertRenderer(renderer);
+    OHOS::AudioStandard::OHAudioRenderer* audioRenderer = convertRenderer(renderer);
     CHECK_AND_RETURN_RET_LOG(audioRenderer != nullptr, AUDIOSTREAM_ERROR_INVALID_PARAM, "convert renderer failed");
     CHECK_AND_RETURN_RET_LOG(volume != nullptr, AUDIOSTREAM_ERROR_INVALID_PARAM, "volume is nullptr");
     *volume = audioRenderer->GetVolume();
     return AUDIOSTREAM_SUCCESS;
 }
 
-OH_AudioStream_Result OH_AudioRenderer_SetMarkPosition(OH_AudioRenderer *renderer, uint32_t samplePos,
-    OH_AudioRenderer_OnMarkReachedCallback callback, void *userData)
+OH_AudioStream_Result OH_AudioRenderer_SetMarkPosition(
+    OH_AudioRenderer* renderer, uint32_t samplePos, OH_AudioRenderer_OnMarkReachedCallback callback, void* userData)
 {
-    OHOS::AudioStandard::OHAudioRenderer *audioRenderer = convertRenderer(renderer);
+    OHOS::AudioStandard::OHAudioRenderer* audioRenderer = convertRenderer(renderer);
     CHECK_AND_RETURN_RET_LOG(audioRenderer != nullptr, AUDIOSTREAM_ERROR_INVALID_PARAM, "convert renderer failed");
     CHECK_AND_RETURN_RET_LOG(samplePos > 0, AUDIOSTREAM_ERROR_INVALID_PARAM, "framePos set invalid");
     int32_t err = audioRenderer->SetRendererPositionCallback(callback, samplePos, userData);
     return ConvertError(err);
 }
 
-OH_AudioStream_Result OH_AudioRenderer_CancelMark(OH_AudioRenderer *renderer)
+OH_AudioStream_Result OH_AudioRenderer_CancelMark(OH_AudioRenderer* renderer)
 {
-    OHOS::AudioStandard::OHAudioRenderer *audioRenderer = convertRenderer(renderer);
+    OHOS::AudioStandard::OHAudioRenderer* audioRenderer = convertRenderer(renderer);
     CHECK_AND_RETURN_RET_LOG(audioRenderer != nullptr, AUDIOSTREAM_ERROR_INVALID_PARAM, "convert renderer failed");
     audioRenderer->UnsetRendererPositionCallback();
     return AUDIOSTREAM_SUCCESS;
 }
 
-OH_AudioStream_Result OH_AudioRenderer_GetChannelLayout(OH_AudioRenderer *renderer,
-    OH_AudioChannelLayout *channelLayout)
+OH_AudioStream_Result OH_AudioRenderer_GetChannelLayout(
+    OH_AudioRenderer* renderer, OH_AudioChannelLayout* channelLayout)
 {
-    OHOS::AudioStandard::OHAudioRenderer *audioRenderer = convertRenderer(renderer);
+    OHOS::AudioStandard::OHAudioRenderer* audioRenderer = convertRenderer(renderer);
     CHECK_AND_RETURN_RET_LOG(audioRenderer != nullptr, AUDIOSTREAM_ERROR_INVALID_PARAM, "convert renderer failed");
     *channelLayout = (OH_AudioChannelLayout)audioRenderer->GetChannelLayout();
     return AUDIOSTREAM_SUCCESS;
 }
 
-OH_AudioStream_Result OH_AudioRenderer_GetEffectMode(OH_AudioRenderer *renderer,
-    OH_AudioStream_AudioEffectMode *effectMode)
+OH_AudioStream_Result OH_AudioRenderer_GetEffectMode(
+    OH_AudioRenderer* renderer, OH_AudioStream_AudioEffectMode* effectMode)
 {
-    OHOS::AudioStandard::OHAudioRenderer *audioRenderer = convertRenderer(renderer);
+    OHOS::AudioStandard::OHAudioRenderer* audioRenderer = convertRenderer(renderer);
     CHECK_AND_RETURN_RET_LOG(audioRenderer != nullptr, AUDIOSTREAM_ERROR_INVALID_PARAM, "convert renderer failed");
     *effectMode = (OH_AudioStream_AudioEffectMode)audioRenderer->GetEffectMode();
     return AUDIOSTREAM_SUCCESS;
 }
 
-OH_AudioStream_Result OH_AudioRenderer_SetEffectMode(OH_AudioRenderer *renderer,
-    OH_AudioStream_AudioEffectMode effectMode)
+OH_AudioStream_Result OH_AudioRenderer_SetEffectMode(
+    OH_AudioRenderer* renderer, OH_AudioStream_AudioEffectMode effectMode)
 {
-    OHOS::AudioStandard::OHAudioRenderer *audioRenderer = convertRenderer(renderer);
+    OHOS::AudioStandard::OHAudioRenderer* audioRenderer = convertRenderer(renderer);
     CHECK_AND_RETURN_RET_LOG(audioRenderer != nullptr, AUDIOSTREAM_ERROR_INVALID_PARAM, "convert renderer failed");
     audioRenderer->SetEffectMode((OHOS::AudioStandard::AudioEffectMode)effectMode);
     return AUDIOSTREAM_SUCCESS;
@@ -312,26 +311,24 @@ OH_AudioStream_Result OH_AudioRenderer_SetEffectMode(OH_AudioRenderer *renderer,
 
 OH_AudioStream_Result OH_AudioRenderer_GetUnderflowCount(OH_AudioRenderer* renderer, uint32_t* count)
 {
-    OHOS::AudioStandard::OHAudioRenderer *audioRenderer = convertRenderer(renderer);
+    OHOS::AudioStandard::OHAudioRenderer* audioRenderer = convertRenderer(renderer);
     CHECK_AND_RETURN_RET_LOG(audioRenderer != nullptr, AUDIOSTREAM_ERROR_INVALID_PARAM, "convert renderer failed");
     CHECK_AND_RETURN_RET_LOG(count != nullptr, AUDIOSTREAM_ERROR_INVALID_PARAM, "count is nullptr");
     *count = audioRenderer->GetUnderflowCount();
     return AUDIOSTREAM_SUCCESS;
 }
 
-OH_AudioStream_Result OH_AudioRenderer_SetSilentModeAndMixWithOthers(
-    OH_AudioRenderer* renderer, bool on)
+OH_AudioStream_Result OH_AudioRenderer_SetSilentModeAndMixWithOthers(OH_AudioRenderer* renderer, bool on)
 {
-    OHOS::AudioStandard::OHAudioRenderer *audioRenderer = convertRenderer(renderer);
+    OHOS::AudioStandard::OHAudioRenderer* audioRenderer = convertRenderer(renderer);
     CHECK_AND_RETURN_RET_LOG(audioRenderer != nullptr, AUDIOSTREAM_ERROR_INVALID_PARAM, "convert renderer failed");
     audioRenderer->SetSilentModeAndMixWithOthers(on);
     return AUDIOSTREAM_SUCCESS;
 }
 
-OH_AudioStream_Result OH_AudioRenderer_GetSilentModeAndMixWithOthers(
-    OH_AudioRenderer* renderer, bool* on)
+OH_AudioStream_Result OH_AudioRenderer_GetSilentModeAndMixWithOthers(OH_AudioRenderer* renderer, bool* on)
 {
-    OHOS::AudioStandard::OHAudioRenderer *audioRenderer = convertRenderer(renderer);
+    OHOS::AudioStandard::OHAudioRenderer* audioRenderer = convertRenderer(renderer);
     CHECK_AND_RETURN_RET_LOG(audioRenderer != nullptr, AUDIOSTREAM_ERROR_INVALID_PARAM, "convert renderer failed");
     *on = audioRenderer->GetSilentModeAndMixWithOthers();
     return AUDIOSTREAM_SUCCESS;
@@ -340,10 +337,12 @@ OH_AudioStream_Result OH_AudioRenderer_GetSilentModeAndMixWithOthers(
 OH_AudioStream_Result OH_AudioRenderer_SetDefaultOutputDevice(
     OH_AudioRenderer* renderer, OH_AudioDevice_Type deviceType)
 {
-    OHOS::AudioStandard::OHAudioRenderer *audioRenderer = convertRenderer(renderer);
+    OHOS::AudioStandard::OHAudioRenderer* audioRenderer = convertRenderer(renderer);
     CHECK_AND_RETURN_RET_LOG(audioRenderer != nullptr, AUDIOSTREAM_ERROR_INVALID_PARAM, "convert renderer failed");
     bool result = (deviceType == AUDIO_DEVICE_TYPE_EARPIECE || deviceType == AUDIO_DEVICE_TYPE_SPEAKER ||
-        deviceType == AUDIO_DEVICE_TYPE_DEFAULT) ? true : false;
+                      deviceType == AUDIO_DEVICE_TYPE_DEFAULT)
+                      ? true
+                      : false;
     CHECK_AND_RETURN_RET_LOG(result != false, AUDIOSTREAM_ERROR_INVALID_PARAM, "deviceType is not valid");
     int32_t ret = audioRenderer->SetDefaultOutputDevice((OHOS::AudioStandard::DeviceType)deviceType);
     if (ret == OHOS::AudioStandard::ERR_NOT_SUPPORTED) {
@@ -368,7 +367,7 @@ OHAudioRenderer::~OHAudioRenderer()
     AUDIO_INFO_LOG("OHAudioRenderer destroyed!");
 }
 
-bool OHAudioRenderer::Initialize(AudioRendererOptions &rendererOptions)
+bool OHAudioRenderer::Initialize(AudioRendererOptions& rendererOptions)
 {
     bool offloadAllowed = true;
 
@@ -445,7 +444,7 @@ RendererState OHAudioRenderer::GetCurrentState()
     return audioRenderer_->GetStatus();
 }
 
-void OHAudioRenderer::GetStreamId(uint32_t &streamId)
+void OHAudioRenderer::GetStreamId(uint32_t& streamId)
 {
     CHECK_AND_RETURN_LOG(audioRenderer_ != nullptr, "renderer client is nullptr");
     audioRenderer_->GetAudioStreamId(streamId);
@@ -495,7 +494,7 @@ int64_t OHAudioRenderer::GetFramesWritten()
     return audioRenderer_->GetFramesWritten();
 }
 
-bool OHAudioRenderer::GetAudioTime(Timestamp &timestamp, Timestamp::Timestampbase base)
+bool OHAudioRenderer::GetAudioTime(Timestamp& timestamp, Timestamp::Timestampbase base)
 {
     CHECK_AND_RETURN_RET_LOG(audioRenderer_ != nullptr, false, "renderer client is nullptr");
     return audioRenderer_->GetAudioPosition(timestamp, base);
@@ -509,13 +508,13 @@ int32_t OHAudioRenderer::GetFrameSizeInCallback()
     return static_cast<int32_t>(frameSize);
 }
 
-int32_t OHAudioRenderer::GetBufferDesc(BufferDesc &bufDesc) const
+int32_t OHAudioRenderer::GetBufferDesc(BufferDesc& bufDesc) const
 {
     CHECK_AND_RETURN_RET_LOG(audioRenderer_ != nullptr, ERROR, "renderer client is nullptr");
     return audioRenderer_->GetBufferDesc(bufDesc);
 }
 
-int32_t OHAudioRenderer::Enqueue(const BufferDesc &bufDesc) const
+int32_t OHAudioRenderer::Enqueue(const BufferDesc& bufDesc) const
 {
     CHECK_AND_RETURN_RET_LOG(audioRenderer_ != nullptr, ERROR, "renderer client is nullptr");
     return audioRenderer_->Enqueue(bufDesc);
@@ -551,13 +550,13 @@ int32_t OHAudioRenderer::SetVolumeWithRamp(float volume, int32_t duration)
     return audioRenderer_->SetVolumeWithRamp(volume, duration);
 }
 
-int32_t OHAudioRenderer::SetRendererPositionCallback(OH_AudioRenderer_OnMarkReachedCallback callback,
-    uint32_t markPosition, void *userData)
+int32_t OHAudioRenderer::SetRendererPositionCallback(
+    OH_AudioRenderer_OnMarkReachedCallback callback, uint32_t markPosition, void* userData)
 {
     CHECK_AND_RETURN_RET_LOG(audioRenderer_ != nullptr, ERROR, "renderer client is nullptr");
     CHECK_AND_RETURN_RET_LOG(callback != nullptr, ERROR, "callback is nullptr");
-    rendererPositionCallback_ = std::make_shared<OHRendererPositionCallback>(callback,
-        reinterpret_cast<OH_AudioRenderer*>(this), userData);
+    rendererPositionCallback_ =
+        std::make_shared<OHRendererPositionCallback>(callback, reinterpret_cast<OH_AudioRenderer*>(this), userData);
     return audioRenderer_->SetRendererPositionCallback(markPosition, rendererPositionCallback_);
 }
 
@@ -567,7 +566,7 @@ void OHAudioRenderer::UnsetRendererPositionCallback()
     audioRenderer_->UnsetRendererPositionCallback();
 }
 
-void OHRendererPositionCallback::OnMarkReached(const int64_t &framePosition)
+void OHRendererPositionCallback::OnMarkReached(const int64_t& framePosition)
 {
     CHECK_AND_RETURN_LOG(ohAudioRenderer_ != nullptr, "renderer client is nullptr");
     CHECK_AND_RETURN_LOG(callback_ != nullptr, "pointer to the function is nullptr");
@@ -600,8 +599,8 @@ int32_t OHAudioRenderer::SetEffectMode(AudioEffectMode effectMode)
     return audioRenderer_->SetAudioEffectMode(effectMode);
 }
 
-void OHAudioRenderer::SetWriteDataCallback(RendererCallback rendererCallbacks, void *userData,
-    void *metadataUserData, AudioEncodingType encodingType)
+void OHAudioRenderer::SetWriteDataCallback(
+    RendererCallback rendererCallbacks, void* userData, void* metadataUserData, AudioEncodingType encodingType)
 {
     if (encodingType == ENCODING_AUDIOVIVID && rendererCallbacks.writeDataWithMetadataCallback != nullptr) {
         std::shared_ptr<AudioRendererWriteCallback> callback = std::make_shared<OHAudioRendererModeCallback>(
@@ -629,18 +628,18 @@ void OHAudioRenderer::SetWriteDataCallback(RendererCallback rendererCallbacks, v
     }
 }
 
-void OHAudioRenderer::SetInterruptCallback(RendererCallback rendererCallbacks, void *userData)
+void OHAudioRenderer::SetInterruptCallback(RendererCallback rendererCallbacks, void* userData)
 {
     if (rendererCallbacks.callbacks.OH_AudioRenderer_OnInterruptEvent != nullptr) {
-        audioRendererCallback_ = std::make_shared<OHAudioRendererCallback>(rendererCallbacks.callbacks,
-            (OH_AudioRenderer*)this, userData);
+        audioRendererCallback_ =
+            std::make_shared<OHAudioRendererCallback>(rendererCallbacks.callbacks, (OH_AudioRenderer*)this, userData);
         audioRenderer_->SetRendererCallback(audioRendererCallback_);
     } else {
         AUDIO_WARNING_LOG("The audio renderer interrupt callback function is not set");
     }
 }
 
-void OHAudioRenderer::SetErrorCallback(RendererCallback rendererCallbacks, void *userData)
+void OHAudioRenderer::SetErrorCallback(RendererCallback rendererCallbacks, void* userData)
 {
     if (rendererCallbacks.callbacks.OH_AudioRenderer_OnError != nullptr) {
         std::shared_ptr<AudioRendererPolicyServiceDiedCallback> callback =
@@ -656,7 +655,7 @@ void OHAudioRenderer::SetErrorCallback(RendererCallback rendererCallbacks, void 
     }
 }
 
-void OHAudioRenderer::SetRendererCallback(RendererCallback rendererCallbacks, void *userData, void *metadataUserData)
+void OHAudioRenderer::SetRendererCallback(RendererCallback rendererCallbacks, void* userData, void* metadataUserData)
 {
     CHECK_AND_RETURN_LOG(audioRenderer_ != nullptr, "renderer client is nullptr");
     audioRenderer_->SetRenderMode(RENDER_MODE_CALLBACK);
@@ -667,14 +666,13 @@ void OHAudioRenderer::SetRendererCallback(RendererCallback rendererCallbacks, vo
     SetErrorCallback(rendererCallbacks, userData);
 }
 
-void OHAudioRenderer::SetRendererOutputDeviceChangeCallback(OH_AudioRenderer_OutputDeviceChangeCallback callback,
-    void *userData)
+void OHAudioRenderer::SetRendererOutputDeviceChangeCallback(
+    OH_AudioRenderer_OutputDeviceChangeCallback callback, void* userData)
 {
     CHECK_AND_RETURN_LOG(audioRenderer_ != nullptr, "renderer client is nullptr");
     CHECK_AND_RETURN_LOG(callback != nullptr, "callback is nullptr");
-    audioRendererDeviceChangeCallbackWithInfo_ =
-        std::make_shared<OHAudioRendererDeviceChangeCallbackWithInfo> (callback,
-        reinterpret_cast<OH_AudioRenderer*>(this), userData);
+    audioRendererDeviceChangeCallbackWithInfo_ = std::make_shared<OHAudioRendererDeviceChangeCallbackWithInfo>(
+        callback, reinterpret_cast<OH_AudioRenderer*>(this), userData);
     audioRenderer_->RegisterOutputDeviceChangeWithInfoCallback(audioRendererDeviceChangeCallbackWithInfo_);
 }
 
@@ -696,11 +694,11 @@ uint32_t OHAudioRenderer::GetUnderflowCount()
 
 void OHAudioRendererModeCallback::OnWriteData(size_t length)
 {
-    OHAudioRenderer *audioRenderer = (OHAudioRenderer*)ohAudioRenderer_;
+    OHAudioRenderer* audioRenderer = (OHAudioRenderer*)ohAudioRenderer_;
     CHECK_AND_RETURN_LOG(audioRenderer != nullptr, "renderer client is nullptr");
     CHECK_AND_RETURN_LOG(((encodingType_ == ENCODING_PCM) && (callbacks_.OH_AudioRenderer_OnWriteData != nullptr)) ||
-        ((encodingType_ == ENCODING_PCM) && (onWriteDataCallback_ != nullptr)) ||
-        ((encodingType_ == ENCODING_AUDIOVIVID) && (writeDataWithMetadataCallback_ != nullptr)),
+                             ((encodingType_ == ENCODING_PCM) && (onWriteDataCallback_ != nullptr)) ||
+                             ((encodingType_ == ENCODING_AUDIOVIVID) && (writeDataWithMetadataCallback_ != nullptr)),
         "pointer to the function is nullptr");
     BufferDesc bufDesc;
     audioRenderer->GetBufferDesc(bufDesc);
@@ -710,13 +708,13 @@ void OHAudioRendererModeCallback::OnWriteData(size_t length)
     } else {
         if (audioRenderer->GetRendererCallbackType() == WRITE_DATA_CALLBACK_WITHOUT_RESULT &&
             callbacks_.OH_AudioRenderer_OnWriteData != nullptr) {
-            callbacks_.OH_AudioRenderer_OnWriteData(ohAudioRenderer_, userData_,
-                (void*)bufDesc.buffer, bufDesc.bufLength);
+            callbacks_.OH_AudioRenderer_OnWriteData(
+                ohAudioRenderer_, userData_, (void*)bufDesc.buffer, bufDesc.bufLength);
         }
         if (audioRenderer->GetRendererCallbackType() == WRITE_DATA_CALLBACK_WITH_RESULT &&
             onWriteDataCallback_ != nullptr) {
-            OH_AudioData_Callback_Result result = onWriteDataCallback_(ohAudioRenderer_, userData_,
-                (void*)bufDesc.buffer, bufDesc.bufLength);
+            OH_AudioData_Callback_Result result =
+                onWriteDataCallback_(ohAudioRenderer_, userData_, (void*)bufDesc.buffer, bufDesc.bufLength);
             if (result == AUDIO_DATA_CALLBACK_RESULT_INVALID) {
                 AUDIO_DEBUG_LOG("Data callback returned invalid, data will not be used.");
                 bufDesc.dataLength = 0; // Ensure that the invalid data is not used.
@@ -726,17 +724,17 @@ void OHAudioRendererModeCallback::OnWriteData(size_t length)
     audioRenderer->Enqueue(bufDesc);
 }
 
-void OHAudioRendererDeviceChangeCallback::OnOutputDeviceChange(const DeviceInfo &deviceInfo,
-    const AudioStreamDeviceChangeReason reason)
+void OHAudioRendererDeviceChangeCallback::OnOutputDeviceChange(
+    const DeviceInfo& deviceInfo, const AudioStreamDeviceChangeReason reason)
 {
     CHECK_AND_RETURN_LOG(ohAudioRenderer_ != nullptr, "renderer client is nullptr");
     CHECK_AND_RETURN_LOG(callbacks_.OH_AudioRenderer_OnStreamEvent != nullptr, "pointer to the function is nullptr");
 
-    OH_AudioStream_Event event =  AUDIOSTREAM_EVENT_ROUTING_CHANGED;
+    OH_AudioStream_Event event = AUDIOSTREAM_EVENT_ROUTING_CHANGED;
     callbacks_.OH_AudioRenderer_OnStreamEvent(ohAudioRenderer_, userData_, event);
 }
 
-void OHAudioRendererCallback::OnInterrupt(const InterruptEvent &interruptEvent)
+void OHAudioRendererCallback::OnInterrupt(const InterruptEvent& interruptEvent)
 {
     CHECK_AND_RETURN_LOG(ohAudioRenderer_ != nullptr, "renderer client is nullptr");
     CHECK_AND_RETURN_LOG(callbacks_.OH_AudioRenderer_OnInterruptEvent != nullptr, "pointer to the function is nullptr");
@@ -775,8 +773,8 @@ void OHAudioRendererErrorCallback::OnError(AudioErrors errorCode)
     callbacks_.OH_AudioRenderer_OnError(ohAudioRenderer_, userData_, error);
 }
 
-void OHAudioRendererDeviceChangeCallbackWithInfo::OnOutputDeviceChange(const DeviceInfo &deviceInfo,
-    const AudioStreamDeviceChangeReason reason)
+void OHAudioRendererDeviceChangeCallbackWithInfo::OnOutputDeviceChange(
+    const DeviceInfo& deviceInfo, const AudioStreamDeviceChangeReason reason)
 {
     CHECK_AND_RETURN_LOG(ohAudioRenderer_ != nullptr, "renderer client is nullptr");
     CHECK_AND_RETURN_LOG(callback_ != nullptr, "pointer to the function is nullptr");
@@ -817,5 +815,5 @@ WriteDataCallbackType OHAudioRenderer::GetRendererCallbackType()
 {
     return writeDataCallbackType_;
 }
-}  // namespace AudioStandard
-}  // namespace OHOS
+} // namespace AudioStandard
+} // namespace OHOS

@@ -39,9 +39,9 @@
 using namespace OHOS::QOS;
 
 namespace {
-    constexpr OHOS::HiviewDFX::HiLogLabel LABEL = {LOG_CORE, LOG_DOMAIN_PLAYER, "PlayerServer"};
-    constexpr int32_t MAX_SUBTITLE_TRACK_NUN = 8;
-}
+constexpr OHOS::HiviewDFX::HiLogLabel LABEL = { LOG_CORE, LOG_DOMAIN_PLAYER, "PlayerServer" };
+constexpr int32_t MAX_SUBTITLE_TRACK_NUN = 8;
+} // namespace
 
 namespace OHOS {
 namespace Media {
@@ -50,15 +50,15 @@ using namespace OHOS::Media::Plugins;
 const std::string START_TAG = "PlayerCreate->Start";
 const std::string STOP_TAG = "PlayerStop->Destroy";
 static const std::unordered_map<int32_t, std::string> STATUS_TO_STATUS_DESCRIPTION_TABLE = {
-    {PLAYER_STATE_ERROR, "PLAYER_STATE_ERROR"},
-    {PLAYER_IDLE, "PLAYER_IDLE"},
-    {PLAYER_INITIALIZED, "PLAYER_INITIALIZED"},
-    {PLAYER_PREPARING, "PLAYER_PREPARING"},
-    {PLAYER_PREPARED, "PLAYER_PREPARED"},
-    {PLAYER_STARTED, "PLAYER_STARTED"},
-    {PLAYER_PAUSED, "PLAYER_PAUSED"},
-    {PLAYER_STOPPED, "PLAYER_STOPPED"},
-    {PLAYER_PLAYBACK_COMPLETE, "PLAYER_PLAYBACK_COMPLETE"},
+    { PLAYER_STATE_ERROR, "PLAYER_STATE_ERROR" },
+    { PLAYER_IDLE, "PLAYER_IDLE" },
+    { PLAYER_INITIALIZED, "PLAYER_INITIALIZED" },
+    { PLAYER_PREPARING, "PLAYER_PREPARING" },
+    { PLAYER_PREPARED, "PLAYER_PREPARED" },
+    { PLAYER_STARTED, "PLAYER_STARTED" },
+    { PLAYER_PAUSED, "PLAYER_PAUSED" },
+    { PLAYER_STOPPED, "PLAYER_STOPPED" },
+    { PLAYER_PLAYBACK_COMPLETE, "PLAYER_PLAYBACK_COMPLETE" },
 };
 std::shared_ptr<IPlayerService> PlayerServer::Create()
 {
@@ -108,14 +108,14 @@ int32_t PlayerServer::Init()
         commonEventReceiver_ = std::make_shared<PlayerServerCommonEventReceiver>(server);
     }
     MEDIA_LOGI("0x%{public}06" PRIXPTR "Dump Info: lastOpStatus: %{public}s, lastErrMsg: %{public}s, "
-        "speedMode: %{public}d, looping: %{public}s, effectMode: %{public}d, leftVolume: %{public}f, "
-        "rightVolume: %{public}f", FAKE_POINTER(this), lastOpStatus_?"true":"false",
-        lastErrMsg_.c_str(), config_.speedMode, config_.looping?"true":"false", config_.effectMode,
-        config_.leftVolume, config_.rightVolume);
+               "speedMode: %{public}d, looping: %{public}s, effectMode: %{public}d, leftVolume: %{public}f, "
+               "rightVolume: %{public}f",
+        FAKE_POINTER(this), lastOpStatus_ ? "true" : "false", lastErrMsg_.c_str(), config_.speedMode,
+        config_.looping ? "true" : "false", config_.effectMode, config_.leftVolume, config_.rightVolume);
     return MSERR_OK;
 }
 
-int32_t PlayerServer::SetSource(const std::string &url)
+int32_t PlayerServer::SetSource(const std::string& url)
 {
     std::lock_guard<std::mutex> lock(mutex_);
     MediaTrace trace("PlayerServer::SetSource url");
@@ -130,8 +130,8 @@ int32_t PlayerServer::SetSource(const std::string &url)
             MEDIA_LOGE("user do not have the right to access INTERNET");
             OnErrorMessage(MSERR_USER_NO_PERMISSION, "user do not have the right to access INTERNET");
             errmasg = "user do not have the right to access INTERNET";
-            FaultSourceEventWrite(appName, instanceId_, callerType, static_cast<int8_t>(SourceType::SOURCE_TYPE_URI),
-                url, errmasg);
+            FaultSourceEventWrite(
+                appName, instanceId_, callerType, static_cast<int8_t>(SourceType::SOURCE_TYPE_URI), url, errmasg);
             return MSERR_INVALID_OPERATION;
         }
     }
@@ -139,14 +139,14 @@ int32_t PlayerServer::SetSource(const std::string &url)
     int32_t ret = InitPlayEngine(url);
     if (ret != MSERR_OK) {
         errmasg = "SetSource Failed!";
-        FaultSourceEventWrite(appName, instanceId_, callerType, static_cast<int8_t>(SourceType::SOURCE_TYPE_URI), url,
-            errmasg);
+        FaultSourceEventWrite(
+            appName, instanceId_, callerType, static_cast<int8_t>(SourceType::SOURCE_TYPE_URI), url, errmasg);
     }
     CHECK_AND_RETURN_RET_LOG(ret == MSERR_OK, MSERR_INVALID_OPERATION, "SetSource Failed!");
     return ret;
 }
 
-int32_t PlayerServer::SetSource(const std::shared_ptr<IMediaDataSource> &dataSrc)
+int32_t PlayerServer::SetSource(const std::shared_ptr<IMediaDataSource>& dataSrc)
 {
     std::lock_guard<std::mutex> lock(mutex_);
     MediaTrace trace("PlayerServer::SetSource dataSrc");
@@ -161,8 +161,8 @@ int32_t PlayerServer::SetSource(const std::shared_ptr<IMediaDataSource> &dataSrc
     int32_t ret = InitPlayEngine(url);
     if (ret != MSERR_OK) {
         errmasg = "SetSource Failed!";
-        FaultSourceEventWrite(appName, instanceId_, callerType, static_cast<int8_t>(SourceType::SOURCE_TYPE_STREAM),
-            url, errmasg);
+        FaultSourceEventWrite(
+            appName, instanceId_, callerType, static_cast<int8_t>(SourceType::SOURCE_TYPE_STREAM), url, errmasg);
     }
     CHECK_AND_RETURN_RET_LOG(ret == MSERR_OK, MSERR_INVALID_OPERATION, "InitPlayEngine Failed!");
     int64_t size = 0;
@@ -180,7 +180,8 @@ int32_t PlayerServer::SetSource(int32_t fd, int64_t offset, int64_t size)
     std::lock_guard<std::mutex> lock(mutex_);
     MediaTrace trace("PlayerServer::SetSource fd");
     MEDIA_LOGW("KPI-TRACE: PlayerServer SetSource in(fd), fd: %{public}d, offset: %{public}" PRId64
-        ", size: %{public}" PRId64, fd, offset, size);
+               ", size: %{public}" PRId64,
+        fd, offset, size);
     int32_t ret;
     std::string appName = GetClientBundleName(appUid_);
     std::string callerType = "player_framework";
@@ -191,15 +192,15 @@ int32_t PlayerServer::SetSource(int32_t fd, int64_t offset, int64_t size)
         ret = InitPlayEngine(uri);
         if (ret != MSERR_OK) {
             errmasg = "SetSource Failed!";
-            FaultSourceEventWrite(appName, instanceId_, callerType, static_cast<int8_t>(SourceType::SOURCE_TYPE_FD),
-                uri, errmasg);
+            FaultSourceEventWrite(
+                appName, instanceId_, callerType, static_cast<int8_t>(SourceType::SOURCE_TYPE_FD), uri, errmasg);
         }
         CHECK_AND_RETURN_RET_LOG(ret == MSERR_OK, MSERR_INVALID_OPERATION, "SetSource Failed!");
     } else {
         MEDIA_LOGI("UriHelper is nullptr, create a new instance.");
         auto uriHelper = std::make_unique<UriHelper>(fd, offset, size);
-        CHECK_AND_RETURN_RET_LOG(uriHelper->AccessCheck(UriHelper::URI_READ),
-            MSERR_INVALID_VAL, "Failed to read the fd");
+        CHECK_AND_RETURN_RET_LOG(
+            uriHelper->AccessCheck(UriHelper::URI_READ), MSERR_INVALID_VAL, "Failed to read the fd");
         ret = InitPlayEngine(uriHelper->FormattedUri());
         if (ret != MSERR_OK) {
             errmasg = "SetSource Failed!";
@@ -214,12 +215,11 @@ int32_t PlayerServer::SetSource(int32_t fd, int64_t offset, int64_t size)
     return ret;
 }
 
-int32_t PlayerServer::InitPlayEngine(const std::string &url)
+int32_t PlayerServer::InitPlayEngine(const std::string& url)
 {
     MEDIA_LOGI("PlayEngine Init");
     if (lastOpStatus_ != PLAYER_IDLE) {
-        MEDIA_LOGE("current state is: %{public}s, not support SetSource",
-            GetStatusDescription(lastOpStatus_).c_str());
+        MEDIA_LOGE("current state is: %{public}s, not support SetSource", GetStatusDescription(lastOpStatus_).c_str());
         return MSERR_INVALID_OPERATION;
     }
 
@@ -227,13 +227,13 @@ int32_t PlayerServer::InitPlayEngine(const std::string &url)
 
     int32_t ret = taskMgr_.Init();
     CHECK_AND_RETURN_RET_LOG(ret == MSERR_OK, ret, "task mgr init failed");
-    auto engineFactory = EngineFactoryRepo::Instance().GetEngineFactory(
-        IEngineFactory::Scene::SCENE_PLAYBACK, appUid_, url);
-    CHECK_AND_RETURN_RET_LOG(engineFactory != nullptr, MSERR_CREATE_PLAYER_ENGINE_FAILED,
-        "failed to get engine factory");
+    auto engineFactory =
+        EngineFactoryRepo::Instance().GetEngineFactory(IEngineFactory::Scene::SCENE_PLAYBACK, appUid_, url);
+    CHECK_AND_RETURN_RET_LOG(
+        engineFactory != nullptr, MSERR_CREATE_PLAYER_ENGINE_FAILED, "failed to get engine factory");
     playerEngine_ = engineFactory->CreatePlayerEngine(appUid_, appPid_, appTokenId_);
-    CHECK_AND_RETURN_RET_LOG(playerEngine_ != nullptr, MSERR_CREATE_PLAYER_ENGINE_FAILED,
-        "failed to create player engine");
+    CHECK_AND_RETURN_RET_LOG(
+        playerEngine_ != nullptr, MSERR_CREATE_PLAYER_ENGINE_FAILED, "failed to create player engine");
     playerEngine_->SetInstancdId(instanceId_);
     MEDIA_LOGI("InitPlayEngine::Setted InstanceId");
     if (dataSrc_ != nullptr) {
@@ -258,7 +258,7 @@ int32_t PlayerServer::InitPlayEngine(const std::string &url)
     return MSERR_OK;
 }
 
-int32_t PlayerServer::AddSubSource(const std::string &url)
+int32_t PlayerServer::AddSubSource(const std::string& url)
 {
     std::lock_guard<std::mutex> lock(mutex_);
     CHECK_AND_RETURN_RET_LOG(playerEngine_ != nullptr, MSERR_NO_MEMORY, "playerEngine_ is nullptr!");
@@ -336,11 +336,9 @@ int32_t PlayerServer::SetRenderFirstFrame(bool display)
 int32_t PlayerServer::SetPlayRange(int64_t start, int64_t end)
 {
     std::lock_guard<std::mutex> lock(mutex_);
-    if (lastOpStatus_ != PLAYER_INITIALIZED
-        && lastOpStatus_ != PLAYER_PAUSED
-        && lastOpStatus_ != PLAYER_PLAYBACK_COMPLETE) {
-        MEDIA_LOGE("Can not SetPlayRange, currentState is %{public}s",
-            GetStatusDescription(lastOpStatus_).c_str());
+    if (lastOpStatus_ != PLAYER_INITIALIZED && lastOpStatus_ != PLAYER_PAUSED &&
+        lastOpStatus_ != PLAYER_PLAYBACK_COMPLETE) {
+        MEDIA_LOGE("Can not SetPlayRange, currentState is %{public}s", GetStatusDescription(lastOpStatus_).c_str());
         return MSERR_INVALID_OPERATION;
     }
 
@@ -359,13 +357,10 @@ int32_t PlayerServer::SetPlayRange(int64_t start, int64_t end)
 int32_t PlayerServer::SetPlayRangeWithMode(int64_t start, int64_t end, PlayerSeekMode mode)
 {
     std::lock_guard<std::mutex> lock(mutex_);
-    if (lastOpStatus_ != PLAYER_INITIALIZED
-        && lastOpStatus_ != PLAYER_PREPARED
-        && lastOpStatus_ != PLAYER_PAUSED
-        && lastOpStatus_ != PLAYER_STOPPED
-        && lastOpStatus_ != PLAYER_PLAYBACK_COMPLETE) {
-        MEDIA_LOGE("Can not SetPlayRangeWithMode, currentState is %{public}s",
-            GetStatusDescription(lastOpStatus_).c_str());
+    if (lastOpStatus_ != PLAYER_INITIALIZED && lastOpStatus_ != PLAYER_PREPARED && lastOpStatus_ != PLAYER_PAUSED &&
+        lastOpStatus_ != PLAYER_STOPPED && lastOpStatus_ != PLAYER_PLAYBACK_COMPLETE) {
+        MEDIA_LOGE(
+            "Can not SetPlayRangeWithMode, currentState is %{public}s", GetStatusDescription(lastOpStatus_).c_str());
         return MSERR_INVALID_OPERATION;
     }
     if (isLiveStream_) {
@@ -422,8 +417,8 @@ int32_t PlayerServer::OnPrepare(bool sync)
 #ifdef SUPPORT_VIDEO
         if (surface_ != nullptr) {
             int32_t res = playerEngine_->SetVideoSurface(surface_);
-            CHECK_AND_RETURN_RET_LOG(res == MSERR_OK,
-                static_cast<int32_t>(MSERR_INVALID_OPERATION), "Engine SetVideoSurface Failed!");
+            CHECK_AND_RETURN_RET_LOG(
+                res == MSERR_OK, static_cast<int32_t>(MSERR_INVALID_OPERATION), "Engine SetVideoSurface Failed!");
         }
 #endif
         auto currState = std::static_pointer_cast<BaseState>(GetCurrState());
@@ -476,7 +471,7 @@ int32_t PlayerServer::HandlePrepare()
         });
         (void)taskMgr_.LaunchTask(effectTask, PlayerServerTaskType::STATE_CHANGE, "SetAudioEffectMode", nullptr);
     }
-    
+
     return MSERR_OK;
 }
 
@@ -675,9 +670,7 @@ int32_t PlayerServer::OnReset()
 
     MEDIA_LOGD("PlayerServer OnReset in");
     taskMgr_.ClearAllTask();
-    auto idleTask = std::make_shared<TaskHandler<void>>([this]() {
-        ChangeState(idleState_);
-    });
+    auto idleTask = std::make_shared<TaskHandler<void>>([this]() { ChangeState(idleState_); });
     (void)taskMgr_.LaunchTask(idleTask, PlayerServerTaskType::STATE_CHANGE, "reset");
     (void)idleTask->GetResult();
     (void)taskMgr_.Reset();
@@ -768,8 +761,8 @@ int32_t PlayerServer::SetVolume(float leftVolume, float rightVolume)
 bool PlayerServer::IsEngineStarted()
 {
     if (playerEngine_ != nullptr) {
-        if (GetCurrState() == preparedState_ || GetCurrState() == playingState_ ||
-            GetCurrState() == pausedState_ || GetCurrState() == playbackCompletedState_) {
+        if (GetCurrState() == preparedState_ || GetCurrState() == playingState_ || GetCurrState() == pausedState_ ||
+            GetCurrState() == playbackCompletedState_) {
             return true;
         }
     }
@@ -829,7 +822,8 @@ int32_t PlayerServer::Seek(int32_t mSeconds, PlayerSeekMode mode)
 int32_t PlayerServer::HandleSeek(int32_t mSeconds, PlayerSeekMode mode)
 {
     MEDIA_LOGI("KPI-TRACE: PlayerServer HandleSeek in, mSeconds: %{public}d, mSeconds: %{public}d, "
-        "instanceId: %{public}" PRIu64 "", mSeconds, mode, instanceId_);
+               "instanceId: %{public}" PRIu64 "",
+        mSeconds, mode, instanceId_);
     ExitSeekContinous(false);
     int32_t ret = playerEngine_->Seek(mSeconds, mode);
     CHECK_AND_RETURN_RET_LOG(ret == MSERR_OK, MSERR_INVALID_OPERATION, "Engine Seek Failed!");
@@ -837,7 +831,7 @@ int32_t PlayerServer::HandleSeek(int32_t mSeconds, PlayerSeekMode mode)
     return MSERR_OK;
 }
 
-int32_t PlayerServer::GetCurrentTime(int32_t &currentTime)
+int32_t PlayerServer::GetCurrentTime(int32_t& currentTime)
 {
     // delete lock, cannot be called concurrently with Reset or Release
     currentTime = -1;
@@ -850,8 +844,8 @@ int32_t PlayerServer::GetCurrentTime(int32_t &currentTime)
         return MSERR_OK;
     }
 
-    MEDIA_LOGD("PlayerServer GetCurrentTime in, currentState is %{public}s",
-        GetStatusDescription(lastOpStatus_).c_str());
+    MEDIA_LOGD(
+        "PlayerServer GetCurrentTime in, currentState is %{public}s", GetStatusDescription(lastOpStatus_).c_str());
     if (lastOpStatus_ != PLAYER_PREPARED && lastOpStatus_ != PLAYER_STARTED && lastOpStatus_ != PLAYER_PAUSED &&
         lastOpStatus_ != PLAYER_PLAYBACK_COMPLETE) {
         currentTime = 0;
@@ -866,13 +860,13 @@ int32_t PlayerServer::GetCurrentTime(int32_t &currentTime)
     return MSERR_OK;
 }
 
-int32_t PlayerServer::GetVideoTrackInfo(std::vector<Format> &videoTrack)
+int32_t PlayerServer::GetVideoTrackInfo(std::vector<Format>& videoTrack)
 {
     std::lock_guard<std::mutex> lock(mutex_);
     CHECK_AND_RETURN_RET_LOG(playerEngine_ != nullptr, MSERR_NO_MEMORY, "playerEngine_ is nullptr");
 
-    if (lastOpStatus_ != PLAYER_PREPARED && lastOpStatus_ != PLAYER_PAUSED &&
-        lastOpStatus_ != PLAYER_STARTED && lastOpStatus_ != PLAYER_PLAYBACK_COMPLETE) {
+    if (lastOpStatus_ != PLAYER_PREPARED && lastOpStatus_ != PLAYER_PAUSED && lastOpStatus_ != PLAYER_STARTED &&
+        lastOpStatus_ != PLAYER_PLAYBACK_COMPLETE) {
         MEDIA_LOGE("Can not get track info, currentState is %{public}s", GetStatusDescription(lastOpStatus_).c_str());
         return MSERR_INVALID_OPERATION;
     }
@@ -882,13 +876,13 @@ int32_t PlayerServer::GetVideoTrackInfo(std::vector<Format> &videoTrack)
     return MSERR_OK;
 }
 
-int32_t PlayerServer::GetPlaybackInfo(Format &playbackInfo)
+int32_t PlayerServer::GetPlaybackInfo(Format& playbackInfo)
 {
     std::lock_guard<std::mutex> lock(mutex_);
     CHECK_AND_RETURN_RET_LOG(playerEngine_ != nullptr, MSERR_NO_MEMORY, "playerEngine_ is nullptr");
 
-    if (lastOpStatus_ != PLAYER_PREPARED && lastOpStatus_ != PLAYER_PAUSED &&
-        lastOpStatus_ != PLAYER_STARTED && lastOpStatus_ != PLAYER_PLAYBACK_COMPLETE) {
+    if (lastOpStatus_ != PLAYER_PREPARED && lastOpStatus_ != PLAYER_PAUSED && lastOpStatus_ != PLAYER_STARTED &&
+        lastOpStatus_ != PLAYER_PLAYBACK_COMPLETE) {
         MEDIA_LOGE("Can not get track info, currentState is %{public}s", GetStatusDescription(lastOpStatus_).c_str());
         return MSERR_INVALID_OPERATION;
     }
@@ -898,13 +892,13 @@ int32_t PlayerServer::GetPlaybackInfo(Format &playbackInfo)
     return MSERR_OK;
 }
 
-int32_t PlayerServer::GetAudioTrackInfo(std::vector<Format> &audioTrack)
+int32_t PlayerServer::GetAudioTrackInfo(std::vector<Format>& audioTrack)
 {
     std::lock_guard<std::mutex> lock(mutex_);
     CHECK_AND_RETURN_RET_LOG(playerEngine_ != nullptr, MSERR_NO_MEMORY, "playerEngine_ is nullptr");
 
-    if (lastOpStatus_ != PLAYER_PREPARED && lastOpStatus_ != PLAYER_PAUSED &&
-        lastOpStatus_ != PLAYER_STARTED && lastOpStatus_ != PLAYER_PLAYBACK_COMPLETE) {
+    if (lastOpStatus_ != PLAYER_PREPARED && lastOpStatus_ != PLAYER_PAUSED && lastOpStatus_ != PLAYER_STARTED &&
+        lastOpStatus_ != PLAYER_PLAYBACK_COMPLETE) {
         MEDIA_LOGE("Can not get track info, currentState is %{public}s", GetStatusDescription(lastOpStatus_).c_str());
         return MSERR_INVALID_OPERATION;
     }
@@ -914,13 +908,13 @@ int32_t PlayerServer::GetAudioTrackInfo(std::vector<Format> &audioTrack)
     return MSERR_OK;
 }
 
-int32_t PlayerServer::GetSubtitleTrackInfo(std::vector<Format> &subtitleTrack)
+int32_t PlayerServer::GetSubtitleTrackInfo(std::vector<Format>& subtitleTrack)
 {
     std::lock_guard<std::mutex> lock(mutex_);
     CHECK_AND_RETURN_RET_LOG(playerEngine_ != nullptr, MSERR_NO_MEMORY, "playerEngine_ is nullptr");
 
-    if (lastOpStatus_ != PLAYER_PREPARED && lastOpStatus_ != PLAYER_PAUSED &&
-        lastOpStatus_ != PLAYER_STARTED && lastOpStatus_ != PLAYER_PLAYBACK_COMPLETE) {
+    if (lastOpStatus_ != PLAYER_PREPARED && lastOpStatus_ != PLAYER_PAUSED && lastOpStatus_ != PLAYER_STARTED &&
+        lastOpStatus_ != PLAYER_PLAYBACK_COMPLETE) {
         MEDIA_LOGE("Can not get track info, currentState is %{public}s", GetStatusDescription(lastOpStatus_).c_str());
         return MSERR_INVALID_OPERATION;
     }
@@ -935,9 +929,8 @@ int32_t PlayerServer::GetVideoWidth()
     std::lock_guard<std::mutex> lock(mutex_);
     CHECK_AND_RETURN_RET_LOG(playerEngine_ != nullptr, MSERR_NO_MEMORY, "playerEngine_ is nullptr");
 
-    if (lastOpStatus_ != PLAYER_PREPARED && lastOpStatus_ != PLAYER_PAUSED &&
-        lastOpStatus_ != PLAYER_STARTED && lastOpStatus_ != PLAYER_STOPPED &&
-        lastOpStatus_ != PLAYER_PLAYBACK_COMPLETE) {
+    if (lastOpStatus_ != PLAYER_PREPARED && lastOpStatus_ != PLAYER_PAUSED && lastOpStatus_ != PLAYER_STARTED &&
+        lastOpStatus_ != PLAYER_STOPPED && lastOpStatus_ != PLAYER_PLAYBACK_COMPLETE) {
         MEDIA_LOGE("Can not get track info, currentState is %{public}s", GetStatusDescription(lastOpStatus_).c_str());
         return MSERR_INVALID_OPERATION;
     }
@@ -950,9 +943,8 @@ int32_t PlayerServer::GetVideoHeight()
     std::lock_guard<std::mutex> lock(mutex_);
     CHECK_AND_RETURN_RET_LOG(playerEngine_ != nullptr, MSERR_NO_MEMORY, "playerEngine_ is nullptr");
 
-    if (lastOpStatus_ != PLAYER_PREPARED && lastOpStatus_ != PLAYER_PAUSED &&
-        lastOpStatus_ != PLAYER_STARTED && lastOpStatus_ != PLAYER_STOPPED &&
-        lastOpStatus_ != PLAYER_PLAYBACK_COMPLETE) {
+    if (lastOpStatus_ != PLAYER_PREPARED && lastOpStatus_ != PLAYER_PAUSED && lastOpStatus_ != PLAYER_STARTED &&
+        lastOpStatus_ != PLAYER_STOPPED && lastOpStatus_ != PLAYER_PLAYBACK_COMPLETE) {
         MEDIA_LOGE("Can not get track info, currentState is %{public}s", GetStatusDescription(lastOpStatus_).c_str());
         return MSERR_INVALID_OPERATION;
     }
@@ -960,7 +952,7 @@ int32_t PlayerServer::GetVideoHeight()
     return playerEngine_->GetVideoHeight();
 }
 
-int32_t PlayerServer::GetDuration(int32_t &duration)
+int32_t PlayerServer::GetDuration(int32_t& duration)
 {
     // delete lock, cannot be called concurrently with Reset or Release
     if (lastOpStatus_ == PLAYER_IDLE || lastOpStatus_ == PLAYER_INITIALIZED || lastOpStatus_ == PLAYER_STATE_ERROR) {
@@ -994,10 +986,9 @@ int32_t PlayerServer::SetPlaybackSpeed(PlaybackRateMode mode)
     std::lock_guard<std::mutex> lock(mutex_);
     MEDIA_LOGD("PlayerServer::SetPlaybackSpeed in");
 
-    if ((lastOpStatus_ != PLAYER_STARTED) && (lastOpStatus_ != PLAYER_PREPARED) &&
-        (lastOpStatus_ != PLAYER_PAUSED) && (lastOpStatus_ != PLAYER_PLAYBACK_COMPLETE)) {
-        MEDIA_LOGE("Can not SetPlaybackSpeed, currentState is %{public}s",
-            GetStatusDescription(lastOpStatus_).c_str());
+    if ((lastOpStatus_ != PLAYER_STARTED) && (lastOpStatus_ != PLAYER_PREPARED) && (lastOpStatus_ != PLAYER_PAUSED) &&
+        (lastOpStatus_ != PLAYER_PLAYBACK_COMPLETE)) {
+        MEDIA_LOGE("Can not SetPlaybackSpeed, currentState is %{public}s", GetStatusDescription(lastOpStatus_).c_str());
         return MSERR_INVALID_OPERATION;
     }
     MEDIA_LOGD("PlayerServer SetPlaybackSpeed in, mode %{public}d", mode);
@@ -1045,7 +1036,7 @@ int32_t PlayerServer::HandleSetPlaybackSpeed(PlaybackRateMode mode)
     return MSERR_OK;
 }
 
-int32_t PlayerServer::SetMediaSource(const std::shared_ptr<AVMediaSource> &mediaSource, AVPlayStrategy strategy)
+int32_t PlayerServer::SetMediaSource(const std::shared_ptr<AVMediaSource>& mediaSource, AVPlayStrategy strategy)
 {
     std::lock_guard<std::mutex> lock(mutex_);
     MediaTrace trace("PlayerServer::SetMediaSource");
@@ -1123,7 +1114,7 @@ void PlayerServer::PreparedHandleEos()
     }
 }
 
-void PlayerServer::HandleInterruptEvent(const Format &infoBody)
+void PlayerServer::HandleInterruptEvent(const Format& infoBody)
 {
     MEDIA_LOGI("0x%{public}06" PRIXPTR " HandleInterruptEvent in ", FAKE_POINTER(this));
     int32_t hintType = -1;
@@ -1140,7 +1131,7 @@ void PlayerServer::HandleInterruptEvent(const Format &infoBody)
     }
 }
 
-int32_t PlayerServer::GetPlaybackSpeed(PlaybackRateMode &mode)
+int32_t PlayerServer::GetPlaybackSpeed(PlaybackRateMode& mode)
 {
     std::lock_guard<std::mutex> lock(mutex_);
 
@@ -1171,12 +1162,10 @@ int32_t PlayerServer::SetVideoSurface(sptr<Surface> surface)
     CHECK_AND_RETURN_RET_LOG(surface != nullptr, MSERR_INVALID_VAL, "surface is nullptr");
 
     bool setSurfaceFirst = lastOpStatus_ == PLAYER_INITIALIZED;
-    bool switchSurface = lastOpStatus_ == PLAYER_PREPARED ||
-        lastOpStatus_ == PLAYER_STARTED ||
-        lastOpStatus_ == PLAYER_PAUSED ||
-        lastOpStatus_ == PLAYER_STOPPED ||
-        lastOpStatus_ == PLAYER_PLAYBACK_COMPLETE;
-    
+    bool switchSurface = lastOpStatus_ == PLAYER_PREPARED || lastOpStatus_ == PLAYER_STARTED ||
+                         lastOpStatus_ == PLAYER_PAUSED || lastOpStatus_ == PLAYER_STOPPED ||
+                         lastOpStatus_ == PLAYER_PLAYBACK_COMPLETE;
+
     if (setSurfaceFirst) {
         MEDIA_LOGI("set surface first in %{public}s state", GetStatusDescription(lastOpStatus_).c_str());
     } else if (switchSurface) {
@@ -1193,15 +1182,14 @@ int32_t PlayerServer::SetVideoSurface(sptr<Surface> surface)
     surface_ = surface;
     if (switchSurface && playerEngine_ != nullptr) {
         int32_t res = playerEngine_->SetVideoSurface(surface_);
-        CHECK_AND_RETURN_RET_LOG(res == MSERR_OK,
-            static_cast<int32_t>(MSERR_INVALID_OPERATION), "Engine switch surface failed!");
+        CHECK_AND_RETURN_RET_LOG(
+            res == MSERR_OK, static_cast<int32_t>(MSERR_INVALID_OPERATION), "Engine switch surface failed!");
     }
     return MSERR_OK;
 }
 #endif
 
-int32_t PlayerServer::SetDecryptConfig(const sptr<DrmStandard::IMediaKeySessionService> &keySessionProxy,
-    bool svp)
+int32_t PlayerServer::SetDecryptConfig(const sptr<DrmStandard::IMediaKeySessionService>& keySessionProxy, bool svp)
 {
     MEDIA_LOGI("PlayerServer SetDecryptConfig");
 #ifdef SUPPORT_DRM
@@ -1210,8 +1198,8 @@ int32_t PlayerServer::SetDecryptConfig(const sptr<DrmStandard::IMediaKeySessionS
 
     CHECK_AND_RETURN_RET_LOG(playerEngine_ != nullptr, MSERR_INVALID_VAL, "playerEngine_ is nullptr");
     int32_t res = playerEngine_->SetDecryptConfig(keySessionProxy, svp);
-    CHECK_AND_RETURN_RET_LOG(res == MSERR_OK,
-        static_cast<int32_t>(MSERR_INVALID_OPERATION), "Engine SetDecryptConfig Failed!");
+    CHECK_AND_RETURN_RET_LOG(
+        res == MSERR_OK, static_cast<int32_t>(MSERR_INVALID_OPERATION), "Engine SetDecryptConfig Failed!");
     MEDIA_LOGI("PlayerServer SetDecryptConfig out");
     return MSERR_OK;
 #else
@@ -1225,8 +1213,8 @@ bool PlayerServer::IsPlaying()
 {
     std::lock_guard<std::mutex> lock(mutex_);
     if (lastOpStatus_ == PLAYER_STATE_ERROR) {
-        MEDIA_LOGE("0x%{public}06" PRIXPTR " Can not judge IsPlaying, currentState is PLAYER_STATE_ERROR",
-            FAKE_POINTER(this));
+        MEDIA_LOGE(
+            "0x%{public}06" PRIXPTR " Can not judge IsPlaying, currentState is PLAYER_STATE_ERROR", FAKE_POINTER(this));
         return false;
     }
 
@@ -1295,7 +1283,7 @@ int32_t PlayerServer::SetLooping(bool loop)
     return MSERR_OK;
 }
 
-int32_t PlayerServer::SetParameter(const Format &param)
+int32_t PlayerServer::SetParameter(const Format& param)
 {
     std::lock_guard<std::mutex> lock(mutex_);
     if (lastOpStatus_ == PLAYER_STATE_ERROR) {
@@ -1325,11 +1313,12 @@ int32_t PlayerServer::SetAudioEffectMode(const int32_t effectMode)
 {
     MEDIA_LOGD("SetAudioEffectMode in");
     CHECK_AND_RETURN_RET(lastOpStatus_ == PLAYER_PREPARED || lastOpStatus_ == PLAYER_STARTED ||
-        lastOpStatus_ == PLAYER_PLAYBACK_COMPLETE || lastOpStatus_ == PLAYER_PAUSED, MSERR_INVALID_OPERATION);
+                             lastOpStatus_ == PLAYER_PLAYBACK_COMPLETE || lastOpStatus_ == PLAYER_PAUSED,
+        MSERR_INVALID_OPERATION);
     CHECK_AND_RETURN_RET_LOG(playerEngine_ != nullptr, MSERR_NO_MEMORY, "playerEngine_ is nullptr");
     CHECK_AND_RETURN_RET_LOG(effectMode <= OHOS::AudioStandard::AudioEffectMode::EFFECT_DEFAULT &&
-        effectMode >= OHOS::AudioStandard::AudioEffectMode::EFFECT_NONE, MSERR_INVALID_VAL,
-        "Invalid effectMode parameter");
+                                 effectMode >= OHOS::AudioStandard::AudioEffectMode::EFFECT_NONE,
+        MSERR_INVALID_VAL, "Invalid effectMode parameter");
     int32_t ret = playerEngine_->SetAudioEffectMode(effectMode);
     if (ret == MSERR_OK) {
         config_.effectMode = effectMode;
@@ -1338,14 +1327,14 @@ int32_t PlayerServer::SetAudioEffectMode(const int32_t effectMode)
     return ret;
 }
 
-int32_t PlayerServer::SetPlayerCallback(const std::shared_ptr<PlayerCallback> &callback)
+int32_t PlayerServer::SetPlayerCallback(const std::shared_ptr<PlayerCallback>& callback)
 {
     std::lock_guard<std::mutex> lock(mutex_);
     CHECK_AND_RETURN_RET_LOG(callback != nullptr, MSERR_INVALID_VAL, "callback is nullptr");
 
     if (lastOpStatus_ != PLAYER_IDLE && lastOpStatus_ != PLAYER_INITIALIZED) {
-        MEDIA_LOGE("Can not SetPlayerCallback, currentState is %{public}s",
-            GetStatusDescription(lastOpStatus_).c_str());
+        MEDIA_LOGE(
+            "Can not SetPlayerCallback, currentState is %{public}s", GetStatusDescription(lastOpStatus_).c_str());
         return MSERR_INVALID_OPERATION;
     }
 
@@ -1361,8 +1350,8 @@ int32_t PlayerServer::SelectTrack(int32_t index, PlayerSwitchMode mode)
     std::lock_guard<std::mutex> lock(mutex_);
 
     CHECK_AND_RETURN_RET_LOG(lastOpStatus_ == PLAYER_PREPARED || lastOpStatus_ == PLAYER_STARTED ||
-        lastOpStatus_ == PLAYER_PAUSED || lastOpStatus_ == PLAYER_PLAYBACK_COMPLETE, MSERR_INVALID_OPERATION,
-        "invalid state %{public}s", GetStatusDescription(lastOpStatus_).c_str());
+                                 lastOpStatus_ == PLAYER_PAUSED || lastOpStatus_ == PLAYER_PLAYBACK_COMPLETE,
+        MSERR_INVALID_OPERATION, "invalid state %{public}s", GetStatusDescription(lastOpStatus_).c_str());
     CHECK_AND_RETURN_RET_LOG(playerEngine_ != nullptr, MSERR_NO_MEMORY, "playerEngine_ is nullptr");
 
     auto task = std::make_shared<TaskHandler<void>>([this, index, mode]() {
@@ -1382,8 +1371,8 @@ int32_t PlayerServer::DeselectTrack(int32_t index)
 {
     std::lock_guard<std::mutex> lock(mutex_);
     CHECK_AND_RETURN_RET_LOG(lastOpStatus_ == PLAYER_PREPARED || lastOpStatus_ == PLAYER_STARTED ||
-        lastOpStatus_ == PLAYER_PAUSED || lastOpStatus_ == PLAYER_PLAYBACK_COMPLETE, MSERR_INVALID_OPERATION,
-        "invalid state %{public}s", GetStatusDescription(lastOpStatus_).c_str());
+                                 lastOpStatus_ == PLAYER_PAUSED || lastOpStatus_ == PLAYER_PLAYBACK_COMPLETE,
+        MSERR_INVALID_OPERATION, "invalid state %{public}s", GetStatusDescription(lastOpStatus_).c_str());
     CHECK_AND_RETURN_RET_LOG(playerEngine_ != nullptr, MSERR_NO_MEMORY, "playerEngine_ is nullptr");
 
     auto task = std::make_shared<TaskHandler<void>>([this, index]() {
@@ -1399,22 +1388,22 @@ int32_t PlayerServer::DeselectTrack(int32_t index)
     return MSERR_OK;
 }
 
-int32_t PlayerServer::GetCurrentTrack(int32_t trackType, int32_t &index)
+int32_t PlayerServer::GetCurrentTrack(int32_t trackType, int32_t& index)
 {
-    CHECK_AND_RETURN_RET_LOG(trackType >= Media::MediaType::MEDIA_TYPE_AUD &&
-        trackType <= Media::MediaType::MEDIA_TYPE_SUBTITLE, MSERR_INVALID_VAL,
-        "Invalid trackType %{public}d", trackType);
+    CHECK_AND_RETURN_RET_LOG(
+        trackType >= Media::MediaType::MEDIA_TYPE_AUD && trackType <= Media::MediaType::MEDIA_TYPE_SUBTITLE,
+        MSERR_INVALID_VAL, "Invalid trackType %{public}d", trackType);
 
     std::lock_guard<std::mutex> lock(mutex_);
     CHECK_AND_RETURN_RET_LOG(lastOpStatus_ == PLAYER_PREPARED || lastOpStatus_ == PLAYER_STARTED ||
-        lastOpStatus_ == PLAYER_PAUSED || lastOpStatus_ == PLAYER_PLAYBACK_COMPLETE, MSERR_INVALID_OPERATION,
-        "invalid state %{public}s", GetStatusDescription(lastOpStatus_).c_str());
+                                 lastOpStatus_ == PLAYER_PAUSED || lastOpStatus_ == PLAYER_PLAYBACK_COMPLETE,
+        MSERR_INVALID_OPERATION, "invalid state %{public}s", GetStatusDescription(lastOpStatus_).c_str());
     CHECK_AND_RETURN_RET_LOG(playerEngine_ != nullptr, MSERR_NO_MEMORY, "playerEngine_ is nullptr");
 
     return playerEngine_->GetCurrentTrack(trackType, index);
 }
 
-void PlayerServer::FormatToString(std::string &dumpString, std::vector<Format> &videoTrack)
+void PlayerServer::FormatToString(std::string& dumpString, std::vector<Format>& videoTrack)
 {
     for (auto iter = videoTrack.begin(); iter != videoTrack.end(); iter++) {
         dumpString += iter->Stringify();
@@ -1426,8 +1415,7 @@ int32_t PlayerServer::DumpInfo(int32_t fd)
 {
     std::string dumpString;
     if (playerEngine_ == nullptr) {
-        dumpString +=
-            "The engine is not created, note: engine can't be created until set source.\n";
+        dumpString += "The engine is not created, note: engine can't be created until set source.\n";
     }
     dumpString += "PlayerServer current state is: " + GetStatusDescription(lastOpStatus_) + "\n";
     if (lastErrMsg_.size() != 0) {
@@ -1437,8 +1425,8 @@ int32_t PlayerServer::DumpInfo(int32_t fd)
     dumpString += "PlayerServer play back speed is: " + std::to_string(config_.speedMode) + "\n";
     std::string loopflag = config_.looping ? "" : "not ";
     dumpString += "PlayerServer current " + loopflag + "in looping mode\n";
-    dumpString += "PlayerServer left volume and right volume is: " +
-        std::to_string(config_.leftVolume) + ", " + std::to_string(config_.rightVolume) + "\n";
+    dumpString += "PlayerServer left volume and right volume is: " + std::to_string(config_.leftVolume) + ", " +
+                  std::to_string(config_.rightVolume) + "\n";
     dumpString += "PlayerServer audio effect mode is: " + std::to_string(config_.effectMode) + "\n";
     if (playerEngine_ != nullptr) {
         dumpString += "PlayerServer enable HEBC: " + std::to_string(playerEngine_->GetHEBCMode()) + "\n";
@@ -1450,12 +1438,12 @@ int32_t PlayerServer::DumpInfo(int32_t fd)
     (void)GetVideoTrackInfo(videoTrack);
     dumpString += "PlayerServer video tracks info: \n";
     FormatToString(dumpString, videoTrack);
-    
+
     std::vector<Format> audioTrack;
     (void)GetAudioTrackInfo(audioTrack);
     dumpString += "PlayerServer audio tracks info: \n";
     FormatToString(dumpString, audioTrack);
-    
+
     int32_t currentTime = -1;
     (void)GetCurrentTime(currentTime);
     dumpString += "PlayerServer current time is: " + std::to_string(currentTime) + "\n";
@@ -1471,7 +1459,7 @@ void PlayerServer::OnError(PlayerErrorType errorType, int32_t errorCode)
     return OnErrorMessage(errorCode, errorMsg);
 }
 
-void PlayerServer::OnErrorMessage(int32_t errorCode, const std::string &errorMsg)
+void PlayerServer::OnErrorMessage(int32_t errorCode, const std::string& errorMsg)
 {
     if (static_cast<MediaServiceExtErrCodeAPI9>(errorCode) == MSERR_EXT_API9_IO ||
         static_cast<MediaServiceExtErrCodeAPI9>(errorCode) == MSERR_EXT_API9_NO_MEMORY) {
@@ -1491,7 +1479,7 @@ void PlayerServer::OnErrorMessage(int32_t errorCode, const std::string &errorMsg
     OnErrorCb(errorCode, errorMsg);
 }
 
-void PlayerServer::OnErrorCb(int32_t errorCode, const std::string &errorMsg)
+void PlayerServer::OnErrorCb(int32_t errorCode, const std::string& errorMsg)
 {
     std::lock_guard<std::mutex> lockCb(mutexCb_);
     lastErrMsg_ = errorMsg;
@@ -1502,14 +1490,14 @@ void PlayerServer::OnErrorCb(int32_t errorCode, const std::string &errorMsg)
     }
 }
 
-void PlayerServer::OnInfo(PlayerOnInfoType type, int32_t extra, const Format &infoBody)
+void PlayerServer::OnInfo(PlayerOnInfoType type, int32_t extra, const Format& infoBody)
 {
     std::lock_guard<std::mutex> lockCb(mutexCb_);
     int32_t ret = HandleMessage(type, extra, infoBody);
     InnerOnInfo(type, extra, infoBody, ret);
 }
 
-void PlayerServer::InnerOnInfo(PlayerOnInfoType type, int32_t extra, const Format &infoBody, const int32_t ret)
+void PlayerServer::InnerOnInfo(PlayerOnInfoType type, int32_t extra, const Format& infoBody, const int32_t ret)
 {
     if (type == INFO_TYPE_IS_LIVE_STREAM) {
         isLiveStream_ = true;
@@ -1520,8 +1508,8 @@ void PlayerServer::InnerOnInfo(PlayerOnInfoType type, int32_t extra, const Forma
     auto currState = std::static_pointer_cast<BaseState>(GetCurrState());
     bool isCompletedInfo = type == INFO_TYPE_STATE_CHANGE && extra == PlayerStates::PLAYER_PLAYBACK_COMPLETE;
     bool isEosInfo = type == INFO_TYPE_EOS;
-    CHECK_AND_RETURN_LOG(!(currState == stoppedState_ && (isCompletedInfo || isEosInfo)),
-        "completed or eos in stopped state");
+    CHECK_AND_RETURN_LOG(
+        !(currState == stoppedState_ && (isCompletedInfo || isEosInfo)), "completed or eos in stopped state");
     bool isErrorInfo = type == INFO_TYPE_STATE_CHANGE && extra == PlayerStates::PLAYER_STATE_ERROR;
     CHECK_AND_RETURN_LOG(!(lastOpStatus_ == PLAYER_IDLE && isErrorInfo), "do not report error in idle state");
     if (type == INFO_TYPE_DEFAULTTRACK || type == INFO_TYPE_TRACK_DONE || type == INFO_TYPE_ADD_SUBTITLE_DONE) {
@@ -1555,12 +1543,12 @@ void PlayerServer::InnerOnInfo(PlayerOnInfoType type, int32_t extra, const Forma
             playerCb_->OnInfo(type, extra, infoBody);
         }
     } else {
-        MEDIA_LOGD("0x%{public}06" PRIXPTR " playerCb_ != nullptr %{public}d, ret %{public}d",
-            FAKE_POINTER(this), playerCb_ != nullptr, ret);
+        MEDIA_LOGD("0x%{public}06" PRIXPTR " playerCb_ != nullptr %{public}d, ret %{public}d", FAKE_POINTER(this),
+            playerCb_ != nullptr, ret);
     }
 }
 
-void PlayerServer::OnBufferingUpdate(PlayerOnInfoType type, int32_t extra, const Format &infoBody)
+void PlayerServer::OnBufferingUpdate(PlayerOnInfoType type, int32_t extra, const Format& infoBody)
 {
     Format newInfo = infoBody;
     int info = -1;
@@ -1606,8 +1594,7 @@ void PlayerServer::OnNotifyBufferingEnd()
     return;
 }
 
-
-void PlayerServer::OnInfoNoChangeStatus(PlayerOnInfoType type, int32_t extra, const Format &infoBody)
+void PlayerServer::OnInfoNoChangeStatus(PlayerOnInfoType type, int32_t extra, const Format& infoBody)
 {
     std::lock_guard<std::mutex> lockCb(mutexCb_);
 
@@ -1616,7 +1603,7 @@ void PlayerServer::OnInfoNoChangeStatus(PlayerOnInfoType type, int32_t extra, co
     }
 }
 
-const std::string &PlayerServer::GetStatusDescription(int32_t status)
+const std::string& PlayerServer::GetStatusDescription(int32_t status)
 {
     static const std::string ILLEGAL_STATE = "PLAYER_STATUS_ILLEGAL";
     if (status < PLAYER_STATE_ERROR || status > PLAYER_PLAYBACK_COMPLETE) {
@@ -1631,7 +1618,7 @@ std::string PlayerServerState::GetStateName() const
     return name_;
 }
 
-int32_t PlayerServerStateMachine::HandleMessage(PlayerOnInfoType type, int32_t extra, const Format &infoBody)
+int32_t PlayerServerStateMachine::HandleMessage(PlayerOnInfoType type, int32_t extra, const Format& infoBody)
 {
     if (currState_ != nullptr) {
         return currState_->OnMessageReceived(type, extra, infoBody);
@@ -1639,12 +1626,12 @@ int32_t PlayerServerStateMachine::HandleMessage(PlayerOnInfoType type, int32_t e
     return MSERR_OK;
 }
 
-void PlayerServerStateMachine::Init(const std::shared_ptr<PlayerServerState> &state)
+void PlayerServerStateMachine::Init(const std::shared_ptr<PlayerServerState>& state)
 {
     currState_ = state;
 }
 
-void PlayerServerStateMachine::ChangeState(const std::shared_ptr<PlayerServerState> &state)
+void PlayerServerStateMachine::ChangeState(const std::shared_ptr<PlayerServerState>& state)
 {
     {
         // Resolve the deadlock between reset and state callback
@@ -1658,8 +1645,8 @@ void PlayerServerStateMachine::ChangeState(const std::shared_ptr<PlayerServerSta
             MEDIA_LOGD("exit state %{public}s", currState_->name_.c_str());
             currState_->StateExit();
         }
-        MEDIA_LOGI("instance: 0x%{public}06" PRIXPTR " change state to %{public}s",
-            FAKE_POINTER(this), state->name_.c_str());
+        MEDIA_LOGI(
+            "instance: 0x%{public}06" PRIXPTR " change state to %{public}s", FAKE_POINTER(this), state->name_.c_str());
         currState_ = state;
     }
     state->StateEnter();
@@ -1671,10 +1658,9 @@ std::shared_ptr<PlayerServerState> PlayerServerStateMachine::GetCurrState()
     return currState_;
 }
 
-void PlayerServer::OnCommonEventReceived(const std::string &event)
+void PlayerServer::OnCommonEventReceived(const std::string& event)
 {
-    MEDIA_LOGI("instance: 0x%{public}06" PRIXPTR " receive event %{public}s",
-            FAKE_POINTER(this), event.c_str());
+    MEDIA_LOGI("instance: 0x%{public}06" PRIXPTR " receive event %{public}s", FAKE_POINTER(this), event.c_str());
     if (event == EventFwk::CommonEventSupport::COMMON_EVENT_USER_BACKGROUND) {
         std::weak_ptr<PlayerServer> server = std::static_pointer_cast<PlayerServer>(shared_from_this());
         auto pauseTask = std::make_shared<TaskHandler<void>>([server]() {
@@ -1708,8 +1694,8 @@ int32_t PlayerServer::CheckSeek(int32_t mSeconds, PlayerSeekMode mode)
     CHECK_AND_RETURN_RET_LOG(playerEngine_ != nullptr, MSERR_NO_MEMORY, "playerEngine_ is nullptr");
 
     MEDIA_LOGD("KPI-TRACE: PlayerServer Seek in");
-    if (lastOpStatus_ != PLAYER_PREPARED && lastOpStatus_ != PLAYER_PAUSED &&
-        lastOpStatus_ != PLAYER_STARTED && lastOpStatus_ != PLAYER_PLAYBACK_COMPLETE) {
+    if (lastOpStatus_ != PLAYER_PREPARED && lastOpStatus_ != PLAYER_PAUSED && lastOpStatus_ != PLAYER_STARTED &&
+        lastOpStatus_ != PLAYER_PLAYBACK_COMPLETE) {
         MEDIA_LOGE("Can not Seek, currentState is %{public}s", GetStatusDescription(lastOpStatus_).c_str());
         return MSERR_INVALID_OPERATION;
     }
@@ -1760,7 +1746,8 @@ int32_t PlayerServer::SeekContinous(int32_t mSeconds)
 int32_t PlayerServer::HandleSeekContinous(int32_t mSeconds, int64_t batchNo)
 {
     MEDIA_LOGD("KPI-TRACE: PlayerServer HandleSeek in, mSeconds: %{public}d, "
-        "instanceId: %{public}" PRIu64 "", mSeconds, instanceId_);
+               "instanceId: %{public}" PRIu64 "",
+        mSeconds, instanceId_);
     int32_t ret = playerEngine_->SeekContinous(mSeconds, batchNo);
     CHECK_AND_RETURN_RET_LOG(ret == MSERR_OK, MSERR_INVALID_OPERATION, "Engine Seek Failed!");
     MEDIA_LOGI("HandleSeek end");
@@ -1793,7 +1780,7 @@ int32_t PlayerServer::SetMediaMuted(OHOS::Media::MediaType mediaType, bool isMut
     CHECK_AND_RETURN_RET(lastOpStatus_ == PLAYER_INITIALIZED || lastOpStatus_ == PLAYER_PREPARED ||
                              lastOpStatus_ == PLAYER_STARTED || lastOpStatus_ == PLAYER_PLAYBACK_COMPLETE ||
                              lastOpStatus_ == PLAYER_PAUSED || lastOpStatus_ == PLAYER_STOPPED,
-                         MSERR_INVALID_STATE);
+        MSERR_INVALID_STATE);
     CHECK_AND_RETURN_RET_LOG(playerEngine_ != nullptr, MSERR_NO_MEMORY, "engine is nullptr");
     return playerEngine_->SetMediaMuted(mediaType, isMuted);
 }

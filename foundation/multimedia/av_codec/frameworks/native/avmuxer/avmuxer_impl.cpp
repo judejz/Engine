@@ -22,7 +22,7 @@
 #include "avcodec_errors.h"
 
 namespace {
-constexpr OHOS::HiviewDFX::HiLogLabel LABEL = {LOG_CORE, LOG_DOMAIN_MUXER, "AVMuxerImpl"};
+constexpr OHOS::HiviewDFX::HiLogLabel LABEL = { LOG_CORE, LOG_DOMAIN_MUXER, "AVMuxerImpl" };
 }
 
 namespace OHOS {
@@ -32,8 +32,8 @@ std::shared_ptr<AVMuxer> AVMuxerFactory::CreateAVMuxer(int32_t fd, Plugins::Outp
     AVCODEC_SYNC_TRACE;
     CHECK_AND_RETURN_RET_LOG(fd >= 0, nullptr, "fd %{public}d is error!", fd);
     uint32_t fdPermission = static_cast<uint32_t>(fcntl(fd, F_GETFL, 0));
-    CHECK_AND_RETURN_RET_LOG((fdPermission & O_WRONLY) == O_WRONLY || (fdPermission & O_RDWR) == O_RDWR,
-        nullptr, "No permission to write fd.");
+    CHECK_AND_RETURN_RET_LOG((fdPermission & O_WRONLY) == O_WRONLY || (fdPermission & O_RDWR) == O_RDWR, nullptr,
+        "No permission to write fd.");
     CHECK_AND_RETURN_RET_LOG(lseek(fd, 0, SEEK_CUR) != -1, nullptr, "The fd is not seekable");
 
     std::shared_ptr<AVMuxerImpl> impl = std::make_shared<AVMuxerImpl>();
@@ -61,7 +61,7 @@ int32_t AVMuxerImpl::Init(int32_t fd, Plugins::OutputFormat format)
     return StatusConvert(muxerEngine_->Init(fd, format));
 }
 
-int32_t AVMuxerImpl::SetParameter(const std::shared_ptr<Meta> &param)
+int32_t AVMuxerImpl::SetParameter(const std::shared_ptr<Meta>& param)
 {
     AVCODEC_SYNC_TRACE;
     CHECK_AND_RETURN_RET_LOG(muxerEngine_ != nullptr, AVCS_ERR_INVALID_OPERATION, "AVMuxer Engine does not exist");
@@ -69,7 +69,7 @@ int32_t AVMuxerImpl::SetParameter(const std::shared_ptr<Meta> &param)
     return StatusConvert(muxerEngine_->SetParameter(param));
 }
 
-int32_t AVMuxerImpl::SetUserMeta(const std::shared_ptr<Meta> &userMeta)
+int32_t AVMuxerImpl::SetUserMeta(const std::shared_ptr<Meta>& userMeta)
 {
     AVCODEC_SYNC_TRACE;
     CHECK_AND_RETURN_RET_LOG(muxerEngine_ != nullptr, AVCS_ERR_INVALID_OPERATION, "AVMuxer Engine does not exist");
@@ -77,7 +77,7 @@ int32_t AVMuxerImpl::SetUserMeta(const std::shared_ptr<Meta> &userMeta)
     return StatusConvert(muxerEngine_->SetUserMeta(userMeta));
 }
 
-int32_t AVMuxerImpl::AddTrack(int32_t &trackIndex, const std::shared_ptr<Meta> &trackDesc)
+int32_t AVMuxerImpl::AddTrack(int32_t& trackIndex, const std::shared_ptr<Meta>& trackDesc)
 {
     AVCODEC_SYNC_TRACE;
     CHECK_AND_RETURN_RET_LOG(muxerEngine_ != nullptr, AVCS_ERR_INVALID_OPERATION, "AVMuxer Engine does not exist");
@@ -99,12 +99,12 @@ int32_t AVMuxerImpl::Start()
     return StatusConvert(muxerEngine_->Start());
 }
 
-int32_t AVMuxerImpl::WriteSample(uint32_t trackIndex, const std::shared_ptr<AVBuffer> &sample)
+int32_t AVMuxerImpl::WriteSample(uint32_t trackIndex, const std::shared_ptr<AVBuffer>& sample)
 {
     AVCODEC_SYNC_TRACE;
     CHECK_AND_RETURN_RET_LOG(muxerEngine_ != nullptr, AVCS_ERR_INVALID_OPERATION, "AVMuxer Engine does not exist");
-    CHECK_AND_RETURN_RET_LOG(sample != nullptr && sample->memory_ != nullptr &&
-        sample->memory_->GetSize() >= 0, AVCS_ERR_INVALID_VAL, "Invalid memory");
+    CHECK_AND_RETURN_RET_LOG(sample != nullptr && sample->memory_ != nullptr && sample->memory_->GetSize() >= 0,
+        AVCS_ERR_INVALID_VAL, "Invalid memory");
     return StatusConvert(muxerEngine_->WriteSample(trackIndex, sample));
 }
 
@@ -118,30 +118,30 @@ int32_t AVMuxerImpl::Stop()
 int32_t AVMuxerImpl::StatusConvert(Media::Status status)
 {
     const static std::unordered_map<Media::Status, int32_t> table = {
-        {Status::END_OF_STREAM, AVCodecServiceErrCode::AVCS_ERR_OK},
-        {Status::OK, AVCodecServiceErrCode::AVCS_ERR_OK},
-        {Status::NO_ERROR, AVCodecServiceErrCode::AVCS_ERR_OK},
-        {Status::ERROR_UNKNOWN, AVCodecServiceErrCode::AVCS_ERR_UNKNOWN},
-        {Status::ERROR_PLUGIN_ALREADY_EXISTS, AVCodecServiceErrCode::AVCS_ERR_UNKNOWN},
-        {Status::ERROR_INCOMPATIBLE_VERSION, AVCodecServiceErrCode::AVCS_ERR_UNKNOWN},
-        {Status::ERROR_NO_MEMORY, AVCodecServiceErrCode::AVCS_ERR_NO_MEMORY},
-        {Status::ERROR_WRONG_STATE, AVCodecServiceErrCode::AVCS_ERR_INVALID_OPERATION},
-        {Status::ERROR_UNIMPLEMENTED, AVCodecServiceErrCode::AVCS_ERR_UNSUPPORT},
-        {Status::ERROR_INVALID_PARAMETER, AVCodecServiceErrCode::AVCS_ERR_INVALID_VAL},
-        {Status::ERROR_INVALID_DATA, AVCodecServiceErrCode::AVCS_ERR_INVALID_VAL},
-        {Status::ERROR_MISMATCHED_TYPE, AVCodecServiceErrCode::AVCS_ERR_INVALID_VAL},
-        {Status::ERROR_TIMED_OUT, AVCodecServiceErrCode::AVCS_ERR_UNKNOWN},
-        {Status::ERROR_UNSUPPORTED_FORMAT, AVCodecServiceErrCode::AVCS_ERR_UNSUPPORT_FILE_TYPE},
-        {Status::ERROR_NOT_ENOUGH_DATA, AVCodecServiceErrCode::AVCS_ERR_UNKNOWN},
-        {Status::ERROR_NOT_EXISTED, AVCodecServiceErrCode::AVCS_ERR_OPEN_FILE_FAILED},
-        {Status::ERROR_AGAIN, AVCodecServiceErrCode::AVCS_ERR_UNKNOWN},
-        {Status::ERROR_PERMISSION_DENIED, AVCodecServiceErrCode::AVCS_ERR_UNKNOWN},
-        {Status::ERROR_NULL_POINTER, AVCodecServiceErrCode::AVCS_ERR_INVALID_VAL},
-        {Status::ERROR_INVALID_OPERATION, AVCodecServiceErrCode::AVCS_ERR_INVALID_OPERATION},
-        {Status::ERROR_CLIENT, AVCodecServiceErrCode::AVCS_ERR_UNKNOWN},
-        {Status::ERROR_SERVER, AVCodecServiceErrCode::AVCS_ERR_UNKNOWN},
-        {Status::ERROR_DELAY_READY, AVCodecServiceErrCode::AVCS_ERR_OK},
-        {Status::ERROR_INVALID_BUFFER_SIZE, AVCodecServiceErrCode::AVCS_ERR_INVALID_VAL},
+        { Status::END_OF_STREAM, AVCodecServiceErrCode::AVCS_ERR_OK },
+        { Status::OK, AVCodecServiceErrCode::AVCS_ERR_OK },
+        { Status::NO_ERROR, AVCodecServiceErrCode::AVCS_ERR_OK },
+        { Status::ERROR_UNKNOWN, AVCodecServiceErrCode::AVCS_ERR_UNKNOWN },
+        { Status::ERROR_PLUGIN_ALREADY_EXISTS, AVCodecServiceErrCode::AVCS_ERR_UNKNOWN },
+        { Status::ERROR_INCOMPATIBLE_VERSION, AVCodecServiceErrCode::AVCS_ERR_UNKNOWN },
+        { Status::ERROR_NO_MEMORY, AVCodecServiceErrCode::AVCS_ERR_NO_MEMORY },
+        { Status::ERROR_WRONG_STATE, AVCodecServiceErrCode::AVCS_ERR_INVALID_OPERATION },
+        { Status::ERROR_UNIMPLEMENTED, AVCodecServiceErrCode::AVCS_ERR_UNSUPPORT },
+        { Status::ERROR_INVALID_PARAMETER, AVCodecServiceErrCode::AVCS_ERR_INVALID_VAL },
+        { Status::ERROR_INVALID_DATA, AVCodecServiceErrCode::AVCS_ERR_INVALID_VAL },
+        { Status::ERROR_MISMATCHED_TYPE, AVCodecServiceErrCode::AVCS_ERR_INVALID_VAL },
+        { Status::ERROR_TIMED_OUT, AVCodecServiceErrCode::AVCS_ERR_UNKNOWN },
+        { Status::ERROR_UNSUPPORTED_FORMAT, AVCodecServiceErrCode::AVCS_ERR_UNSUPPORT_FILE_TYPE },
+        { Status::ERROR_NOT_ENOUGH_DATA, AVCodecServiceErrCode::AVCS_ERR_UNKNOWN },
+        { Status::ERROR_NOT_EXISTED, AVCodecServiceErrCode::AVCS_ERR_OPEN_FILE_FAILED },
+        { Status::ERROR_AGAIN, AVCodecServiceErrCode::AVCS_ERR_UNKNOWN },
+        { Status::ERROR_PERMISSION_DENIED, AVCodecServiceErrCode::AVCS_ERR_UNKNOWN },
+        { Status::ERROR_NULL_POINTER, AVCodecServiceErrCode::AVCS_ERR_INVALID_VAL },
+        { Status::ERROR_INVALID_OPERATION, AVCodecServiceErrCode::AVCS_ERR_INVALID_OPERATION },
+        { Status::ERROR_CLIENT, AVCodecServiceErrCode::AVCS_ERR_UNKNOWN },
+        { Status::ERROR_SERVER, AVCodecServiceErrCode::AVCS_ERR_UNKNOWN },
+        { Status::ERROR_DELAY_READY, AVCodecServiceErrCode::AVCS_ERR_OK },
+        { Status::ERROR_INVALID_BUFFER_SIZE, AVCodecServiceErrCode::AVCS_ERR_INVALID_VAL },
     };
     auto ite = table.find(status);
     if (ite == table.end()) {

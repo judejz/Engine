@@ -36,10 +36,11 @@ struct TouchType {
 
 class FingersenseManager final {
     DECLARE_DELAYED_SINGLETON(FingersenseManager);
+
 public:
     DISALLOW_COPY_AND_MOVE(FingersenseManager);
     void Init();
-    void KnuckleClassifyTouch(TouchType *rawTouch);
+    void KnuckleClassifyTouch(TouchType* rawTouch);
 };
 } // namespace MMI
 } // namespace OHOS

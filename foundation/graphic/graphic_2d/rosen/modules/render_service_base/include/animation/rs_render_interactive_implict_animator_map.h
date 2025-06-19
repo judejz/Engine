@@ -27,8 +27,7 @@ class RSB_EXPORT RSRenderInteractiveImplictAnimatorMap final {
 public:
     bool RegisterInteractiveImplictAnimator(const std::shared_ptr<RSRenderInteractiveImplictAnimator>& animatorPtr);
     void UnregisterInteractiveImplictAnimator(InteractiveImplictAnimatorId id);
-    std::shared_ptr<RSRenderInteractiveImplictAnimator> GetInteractiveImplictAnimator(
-        InteractiveImplictAnimatorId id);
+    std::shared_ptr<RSRenderInteractiveImplictAnimator> GetInteractiveImplictAnimator(InteractiveImplictAnimatorId id);
 
 private:
     explicit RSRenderInteractiveImplictAnimatorMap();
@@ -39,8 +38,8 @@ private:
     RSRenderInteractiveImplictAnimatorMap& operator=(const RSRenderInteractiveImplictAnimatorMap&&) = delete;
 
 private:
-    std::unordered_map<InteractiveImplictAnimatorId,
-        std::shared_ptr<RSRenderInteractiveImplictAnimator>> interactiveImplictAnimatorMap_;
+    std::unordered_map<InteractiveImplictAnimatorId, std::shared_ptr<RSRenderInteractiveImplictAnimator>>
+        interactiveImplictAnimatorMap_;
 
     friend class RSContext;
     friend class RSMainThread;

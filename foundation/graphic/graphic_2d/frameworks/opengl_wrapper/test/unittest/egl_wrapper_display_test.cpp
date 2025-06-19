@@ -65,7 +65,6 @@ HWTEST_F(EglWrapperDisplayTest, GetEglNativeDisplayEXT001, Level1)
     ASSERT_EQ(EGL_NO_DISPLAY, result);
 }
 
-
 /**
  * @tc.name: MakeCurrent001
  * @tc.desc:
@@ -341,7 +340,6 @@ HWTEST_F(EglWrapperDisplayTest, SurfaceAttrib002, Level1)
     gWrapperHook.isLoad = temp;
 }
 
-
 /**
  * @tc.name: CreatePbufferFromClientBuffer001
  * @tc.desc:
@@ -508,7 +506,6 @@ HWTEST_F(EglWrapperDisplayTest, LockSurfaceKHR002, Level1)
     ASSERT_EQ(EGL_FALSE, result);
     gWrapperHook.isLoad = temp;
 }
-
 
 /**
  * @tc.name: UnlockSurfaceKHR001
@@ -828,8 +825,8 @@ HWTEST_F(EglWrapperDisplayTest, SwapBuffersWithDamageEXT002, Level1)
 {
     auto eglWrapperDisplay = EglWrapperDisplay::GetWrapperDisplay((EGLDisplay)&EglWrapperDisplay::wrapperDisp_);
 
-    auto result = eglWrapperDisplay->SetDamageRegionKHR(nullptr, nullptr,   -1);
+    auto result = eglWrapperDisplay->SetDamageRegionKHR(nullptr, nullptr, -1);
     ASSERT_EQ(EGL_FALSE, result);
 }
 
-} // OHOS::Rosen
+} // namespace OHOS::Rosen

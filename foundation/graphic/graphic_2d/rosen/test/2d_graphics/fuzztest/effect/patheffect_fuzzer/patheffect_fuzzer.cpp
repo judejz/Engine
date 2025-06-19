@@ -27,7 +27,7 @@ namespace OHOS {
 namespace Rosen {
 namespace Drawing {
 namespace {
-    constexpr uint32_t MAX_ARRAY_SIZE = 5000;
+constexpr uint32_t MAX_ARRAY_SIZE = 5000;
 } // namespace
 bool PathEffectFuzzTest(const uint8_t* data, size_t size)
 {
@@ -73,7 +73,7 @@ bool PathEffectFuzzTest(const uint8_t* data, size_t size)
     PathEffect(type, segLength, dev, seedAssist);
     PathEffect(type, pathEffect, pathEffectTWO);
     if (intervals != nullptr) {
-        delete [] intervals;
+        delete[] intervals;
         intervals = nullptr;
     }
     return true;

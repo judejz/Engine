@@ -43,13 +43,13 @@ enum class DragPreviewMode : int32_t {
 };
 
 struct BlurBackGroundInfo {
-    EffectOption  backGroundEffect;
+    EffectOption backGroundEffect;
     void ToJsonValue(const std::unique_ptr<JsonValue>& json)
     {
         json->Put("blur_radius", backGroundEffect.radius.Value());
         json->Put("blur_staturation", backGroundEffect.saturation);
         json->Put("blur_brightness", backGroundEffect.brightness);
-        int32_t blurColor = static_cast<int32_t> (backGroundEffect.color.GetValue());
+        int32_t blurColor = static_cast<int32_t>(backGroundEffect.color.GetValue());
         json->Put("blur_color", blurColor);
         json->Put("blur_style", static_cast<int32_t>(backGroundEffect.adaptiveColor));
         constexpr int32_t GRAYSCALE_MAX_VALUE = 2;
@@ -200,7 +200,7 @@ public:
         buff += sizeof(int32_t);
         return buff;
     }
-    
+
     void SetUserData(void* userData)
     {
         userData_ = userData;

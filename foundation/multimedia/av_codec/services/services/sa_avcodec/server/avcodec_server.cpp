@@ -23,7 +23,7 @@
 #include "system_ability_definition.h"
 
 namespace {
-constexpr OHOS::HiviewDFX::HiLogLabel LABEL = {LOG_CORE, LOG_DOMAIN_FRAMEWORK, "AVCodecServer"};
+constexpr OHOS::HiviewDFX::HiLogLabel LABEL = { LOG_CORE, LOG_DOMAIN_FRAMEWORK, "AVCodecServer" };
 constexpr uint32_t SERVER_MAX_IPC_THREAD_NUM = 64;
 } // namespace
 
@@ -68,10 +68,10 @@ void AVCodecServer::OnStop()
     AVCodecServerManager::GetInstance().NotifyProcessStatus(0);
 }
 
-void AVCodecServer::OnAddSystemAbility(int32_t systemAbilityId, const std::string &deviceId)
+void AVCodecServer::OnAddSystemAbility(int32_t systemAbilityId, const std::string& deviceId)
 {
-    AVCODEC_LOGI("AVCodecServer OnAddSystemAbility, systemAbilityId:%{public}d, deviceId:%s", systemAbilityId,
-                 deviceId.c_str());
+    AVCODEC_LOGI(
+        "AVCodecServer OnAddSystemAbility, systemAbilityId:%{public}d, deviceId:%s", systemAbilityId, deviceId.c_str());
     if (systemAbilityId == MEMORY_MANAGER_SA_ID) {
         AVCodecServerManager::GetInstance().NotifyProcessStatus(1);
     }
@@ -99,7 +99,7 @@ std::optional<AVCodecServerManager::StubType> AVCodecServer::SwitchSystemId(
 }
 
 int32_t AVCodecServer::GetSubSystemAbility(IStandardAVCodecService::AVCodecSystemAbility subSystemId,
-                                           const sptr<IRemoteObject> &listener, sptr<IRemoteObject> &stubObject)
+    const sptr<IRemoteObject>& listener, sptr<IRemoteObject>& stubObject)
 {
     std::optional<AVCodecServerManager::StubType> stubType = SwitchSystemId(subSystemId);
     CHECK_AND_RETURN_RET_LOG(stubType != std::nullopt, AVCS_ERR_INVALID_OPERATION, "Get sub system type failed");
@@ -118,7 +118,7 @@ int32_t AVCodecServer::GetSubSystemAbility(IStandardAVCodecService::AVCodecSyste
     return AVCS_ERR_OK;
 }
 
-int32_t AVCodecServer::Dump(int32_t fd, const std::vector<std::u16string> &args)
+int32_t AVCodecServer::Dump(int32_t fd, const std::vector<std::u16string>& args)
 {
     if (fd <= 0) {
         AVCODEC_LOGW("Failed to check fd");

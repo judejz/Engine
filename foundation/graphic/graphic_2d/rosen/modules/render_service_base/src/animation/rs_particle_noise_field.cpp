@@ -29,8 +29,9 @@ bool ParticleNoiseField::IsPointInField(
     } else {
         double normX = (point.x_ - fieldCenter_.x_) * (point.x_ - fieldCenter_.x_);
         double normY = (point.y_ - fieldCenter_.y_) * (point.y_ - fieldCenter_.y_);
-        return ROSEN_EQ(width, 0.f) || ROSEN_EQ(height, 0.f) ? false :
-               (normX / (width * HALF * width * HALF) + normY / (height * HALF * height * HALF) <= 1.0);
+        return ROSEN_EQ(width, 0.f) || ROSEN_EQ(height, 0.f)
+                   ? false
+                   : (normX / (width * HALF * width * HALF) + normY / (height * HALF * height * HALF) <= 1.0);
     }
     return false;
 }
@@ -72,7 +73,7 @@ float ParticleNoiseField::CalculateDistanceToRectangleEdge(
     }
     // The smallest value of t, which is the first time the particle will reach the boundary.
     float tEdge = *std::min_element(times.begin(), times.end());
-    
+
     // Calculates the distance to the border.
     float distance = std::sqrt(std::pow(tEdge * direction.x_, 2) + std::pow(tEdge * direction.y_, 2));
     return distance;

@@ -37,7 +37,7 @@ public:
 
     sptr<Network> GetNetwork();
     sptr<NetLinkInfo> GetNetLinkInfo() const;
-    void HandleNetMonitorResult(NetDetectionStatus netDetectionState, const std::string &urlRedirect);
+    void HandleNetMonitorResult(NetDetectionStatus netDetectionState, const std::string& urlRedirect);
     void HandleDetectionResult(uint32_t supplierId, NetDetectionStatus netState);
 };
 
@@ -53,11 +53,11 @@ sptr<Network> NetConnHiEventTest::GetNetwork()
 {
     int32_t netId = 100;
     int32_t supplierId = 1001;
-    sptr<Network> network = (std::make_unique<Network>(netId, supplierId,
-                                                       std::bind(&NetConnHiEventTest::HandleDetectionResult, this,
-                                                                 std::placeholders::_1, std::placeholders::_2),
-                                                       BEARER_CELLULAR, nullptr))
-                                .release();
+    sptr<Network> network =
+        (std::make_unique<Network>(netId, supplierId,
+             std::bind(&NetConnHiEventTest::HandleDetectionResult, this, std::placeholders::_1, std::placeholders::_2),
+             BEARER_CELLULAR, nullptr))
+            .release();
     return network;
 }
 
@@ -96,7 +96,7 @@ sptr<NetLinkInfo> NetConnHiEventTest::GetNetLinkInfo() const
     return netLinkInfo;
 }
 
-void NetConnHiEventTest::HandleNetMonitorResult(NetDetectionStatus netDetectionState, const std::string &urlRedirect) {}
+void NetConnHiEventTest::HandleNetMonitorResult(NetDetectionStatus netDetectionState, const std::string& urlRedirect) {}
 void NetConnHiEventTest::HandleDetectionResult(uint32_t supplierId, NetDetectionStatus netState) {}
 
 /**

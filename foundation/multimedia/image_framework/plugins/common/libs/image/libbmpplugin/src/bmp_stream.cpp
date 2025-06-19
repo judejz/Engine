@@ -25,9 +25,9 @@
 
 namespace OHOS {
 namespace ImagePlugin {
-BmpStream::BmpStream(InputDataStream *stream) : inputStream_(stream) {}
+BmpStream::BmpStream(InputDataStream* stream) : inputStream_(stream) {}
 
-size_t BmpStream::read(void *buffer, size_t size)
+size_t BmpStream::read(void* buffer, size_t size)
 {
     if (inputStream_ == nullptr) {
         IMAGE_LOGE("read failed, inputStream_ is null");
@@ -44,14 +44,14 @@ size_t BmpStream::read(void *buffer, size_t size)
     uint32_t desireSize = static_cast<uint32_t>(size);
     uint32_t bufferSize = desireSize;
     uint32_t readSize = desireSize;
-    if (!inputStream_->Read(desireSize, static_cast<uint8_t *>(buffer), bufferSize, readSize)) {
+    if (!inputStream_->Read(desireSize, static_cast<uint8_t*>(buffer), bufferSize, readSize)) {
         IMAGE_LOGE("read failed, desire read size=%{public}u", desireSize);
         return 0;
     }
     return readSize;
 }
 
-size_t BmpStream::peek(void *buffer, size_t size) const
+size_t BmpStream::peek(void* buffer, size_t size) const
 {
     if (inputStream_ == nullptr) {
         IMAGE_LOGE("peek failed, inputStream_ is null");
@@ -64,7 +64,7 @@ size_t BmpStream::peek(void *buffer, size_t size) const
     uint32_t desireSize = static_cast<uint32_t>(size);
     uint32_t bufferSize = desireSize;
     uint32_t readSize = desireSize;
-    if (!inputStream_->Peek(desireSize, static_cast<uint8_t *>(buffer), bufferSize, readSize)) {
+    if (!inputStream_->Peek(desireSize, static_cast<uint8_t*>(buffer), bufferSize, readSize)) {
         IMAGE_LOGE("peek failed, desire peek size=%{public}u", desireSize);
         return 0;
     }

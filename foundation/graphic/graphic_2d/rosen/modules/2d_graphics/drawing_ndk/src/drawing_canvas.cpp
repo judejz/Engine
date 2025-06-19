@@ -194,8 +194,8 @@ void OH_Drawing_CanvasSave(OH_Drawing_Canvas* cCanvas)
     canvas->Save();
 }
 
-void OH_Drawing_CanvasSaveLayer(OH_Drawing_Canvas* cCanvas,
-    const OH_Drawing_Rect* cRect, const OH_Drawing_Brush* cBrush)
+void OH_Drawing_CanvasSaveLayer(
+    OH_Drawing_Canvas* cCanvas, const OH_Drawing_Rect* cRect, const OH_Drawing_Brush* cBrush)
 {
     Canvas* canvas = CastToCanvas(cCanvas);
     if (canvas == nullptr) {
@@ -203,8 +203,8 @@ void OH_Drawing_CanvasSaveLayer(OH_Drawing_Canvas* cCanvas,
         return;
     }
 
-    SaveLayerOps slr = SaveLayerOps(reinterpret_cast<const Drawing::Rect*>(cRect),
-        reinterpret_cast<const Drawing::Brush*>(cBrush));
+    SaveLayerOps slr =
+        SaveLayerOps(reinterpret_cast<const Drawing::Rect*>(cRect), reinterpret_cast<const Drawing::Brush*>(cBrush));
     canvas->SaveLayer(slr);
 }
 
@@ -264,8 +264,8 @@ void OH_Drawing_CanvasDrawPath(OH_Drawing_Canvas* cCanvas, const OH_Drawing_Path
     canvas->DrawPath(CastToPath(*cPath));
 }
 
-void OH_Drawing_CanvasDrawPoints(OH_Drawing_Canvas* cCanvas, OH_Drawing_PointMode mode,
-    uint32_t count, const OH_Drawing_Point2D* pts)
+void OH_Drawing_CanvasDrawPoints(
+    OH_Drawing_Canvas* cCanvas, OH_Drawing_PointMode mode, uint32_t count, const OH_Drawing_Point2D* pts)
 {
     if (pts == nullptr || count == 0) {
         g_drawingErrorCode = OH_DRAWING_ERROR_INVALID_PARAMETER;
@@ -285,9 +285,9 @@ void OH_Drawing_CanvasDrawPoints(OH_Drawing_Canvas* cCanvas, OH_Drawing_PointMod
     canvas->DrawPoints(static_cast<PointMode>(mode), count, points);
 }
 
-void OH_Drawing_CanvasDrawVertices(OH_Drawing_Canvas* cCanvas, OH_Drawing_VertexMode vertexMode,
-    int32_t vertexCount, const OH_Drawing_Point2D* positions, const OH_Drawing_Point2D* texs,
-    const uint32_t* colors, int32_t indexCount, const uint16_t* indices, OH_Drawing_BlendMode mode)
+void OH_Drawing_CanvasDrawVertices(OH_Drawing_Canvas* cCanvas, OH_Drawing_VertexMode vertexMode, int32_t vertexCount,
+    const OH_Drawing_Point2D* positions, const OH_Drawing_Point2D* texs, const uint32_t* colors, int32_t indexCount,
+    const uint16_t* indices, OH_Drawing_BlendMode mode)
 {
     // 3 means the minimum number of vertices required for a triangle
     if (positions == nullptr || vertexCount < 3 || (indexCount < 3 && indexCount != 0)) {
@@ -311,7 +311,7 @@ void OH_Drawing_CanvasDrawVertices(OH_Drawing_Canvas* cCanvas, OH_Drawing_Vertex
         return;
     }
 
-    Point* positionsPoint = new(std::nothrow) Point[vertexCount];
+    Point* positionsPoint = new (std::nothrow) Point[vertexCount];
     if (positionsPoint == nullptr) {
         LOGE("OH_Drawing_CanvasDrawVertices: new position point failed.");
         return;
@@ -322,9 +322,9 @@ void OH_Drawing_CanvasDrawVertices(OH_Drawing_Canvas* cCanvas, OH_Drawing_Vertex
 
     Point* texsPoint = nullptr;
     if (texs != nullptr) {
-        texsPoint = new(std::nothrow) Point[vertexCount];
+        texsPoint = new (std::nothrow) Point[vertexCount];
         if (texsPoint == nullptr) {
-            delete [] positionsPoint;
+            delete[] positionsPoint;
             LOGE("OH_Drawing_CanvasDrawVertices: new texs point failed.");
             return;
         }
@@ -334,14 +334,14 @@ void OH_Drawing_CanvasDrawVertices(OH_Drawing_Canvas* cCanvas, OH_Drawing_Vertex
     }
 
     Vertices* vertices = new Vertices();
-    bool result = vertices->MakeCopy(static_cast<VertexMode>(vertexMode), vertexCount, positionsPoint,
-        texsPoint, colors, indices ? indexCount : 0, indices);
+    bool result = vertices->MakeCopy(static_cast<VertexMode>(vertexMode), vertexCount, positionsPoint, texsPoint,
+        colors, indices ? indexCount : 0, indices);
     if (result) {
         canvas->DrawVertices(*vertices, static_cast<BlendMode>(mode));
     }
     delete vertices;
-    delete [] positionsPoint;
-    delete [] texsPoint;
+    delete[] positionsPoint;
+    delete[] texsPoint;
 }
 
 void OH_Drawing_CanvasDrawBackground(OH_Drawing_Canvas* cCanvas, const OH_Drawing_Brush* cBrush)
@@ -403,8 +403,8 @@ void OH_Drawing_CanvasDrawPixelMapRect(OH_Drawing_Canvas* cCanvas, OH_Drawing_Pi
         default:
             break;
     }
-    DrawingCanvasUtils::DrawPixelMapRect(CastToCanvas(cCanvas), p,
-        reinterpret_cast<const Drawing::Rect*>(src), reinterpret_cast<const Drawing::Rect*>(dst),
+    DrawingCanvasUtils::DrawPixelMapRect(CastToCanvas(cCanvas), p, reinterpret_cast<const Drawing::Rect*>(src),
+        reinterpret_cast<const Drawing::Rect*>(dst),
         reinterpret_cast<const Drawing::SamplingOptions*>(cSampingOptions));
 #endif
 }
@@ -423,11 +423,11 @@ void OH_Drawing_CanvasDrawBitmapRect(OH_Drawing_Canvas* cCanvas, const OH_Drawin
         return;
     }
     if (src == nullptr) {
-        canvas->DrawImageRect(*image, CastToRect(*dst),
-            cSampling ? CastToSamplingOptions(*cSampling) : Drawing::SamplingOptions());
+        canvas->DrawImageRect(
+            *image, CastToRect(*dst), cSampling ? CastToSamplingOptions(*cSampling) : Drawing::SamplingOptions());
     } else {
-        canvas->DrawImageRect(*image, CastToRect(*src),
-            CastToRect(*dst), cSampling ? CastToSamplingOptions(*cSampling) : Drawing::SamplingOptions());
+        canvas->DrawImageRect(*image, CastToRect(*src), CastToRect(*dst),
+            cSampling ? CastToSamplingOptions(*cSampling) : Drawing::SamplingOptions());
     }
 }
 
@@ -477,8 +477,8 @@ void OH_Drawing_CanvasDrawOval(OH_Drawing_Canvas* cCanvas, const OH_Drawing_Rect
     canvas->DrawOval(CastToRect(*cRect));
 }
 
-void OH_Drawing_CanvasDrawArc(OH_Drawing_Canvas* cCanvas, const OH_Drawing_Rect* cRect,
-    float startAngle, float sweepAngle)
+void OH_Drawing_CanvasDrawArc(
+    OH_Drawing_Canvas* cCanvas, const OH_Drawing_Rect* cRect, float startAngle, float sweepAngle)
 {
     if (cRect == nullptr) {
         g_drawingErrorCode = OH_DRAWING_ERROR_INVALID_PARAMETER;
@@ -506,8 +506,8 @@ void OH_Drawing_CanvasDrawRoundRect(OH_Drawing_Canvas* cCanvas, const OH_Drawing
     canvas->DrawRoundRect(CastToRoundRect(*cRoundRect));
 }
 
-OH_Drawing_ErrorCode OH_Drawing_CanvasDrawSingleCharacter(OH_Drawing_Canvas* cCanvas, const char* str,
-    const OH_Drawing_Font* cFont, float x, float y)
+OH_Drawing_ErrorCode OH_Drawing_CanvasDrawSingleCharacter(
+    OH_Drawing_Canvas* cCanvas, const char* str, const OH_Drawing_Font* cFont, float x, float y)
 {
     if (str == nullptr || cFont == nullptr) {
         return OH_DRAWING_ERROR_INVALID_PARAMETER;
@@ -540,8 +540,8 @@ void OH_Drawing_CanvasDrawTextBlob(OH_Drawing_Canvas* cCanvas, const OH_Drawing_
     canvas->DrawTextBlob(CastToTextBlob(cTextBlob), x, y);
 }
 
-void OH_Drawing_CanvasClipRect(OH_Drawing_Canvas* cCanvas, const OH_Drawing_Rect* cRect,
-    OH_Drawing_CanvasClipOp cClipOp, bool doAntiAlias)
+void OH_Drawing_CanvasClipRect(
+    OH_Drawing_Canvas* cCanvas, const OH_Drawing_Rect* cRect, OH_Drawing_CanvasClipOp cClipOp, bool doAntiAlias)
 {
     if (cRect == nullptr) {
         g_drawingErrorCode = OH_DRAWING_ERROR_INVALID_PARAMETER;
@@ -580,8 +580,8 @@ void OH_Drawing_CanvasClipRoundRect(OH_Drawing_Canvas* cCanvas, const OH_Drawing
     canvas->ClipRoundRect(CastToRoundRect(*cRoundRect), static_cast<ClipOp>(cClipOp), doAntiAlias);
 }
 
-void OH_Drawing_CanvasClipPath(OH_Drawing_Canvas* cCanvas, const OH_Drawing_Path* cPath,
-    OH_Drawing_CanvasClipOp cClipOp, bool doAntiAlias)
+void OH_Drawing_CanvasClipPath(
+    OH_Drawing_Canvas* cCanvas, const OH_Drawing_Path* cPath, OH_Drawing_CanvasClipOp cClipOp, bool doAntiAlias)
 {
     if (cPath == nullptr) {
         g_drawingErrorCode = OH_DRAWING_ERROR_INVALID_PARAMETER;
@@ -721,9 +721,8 @@ void OH_Drawing_CanvasDrawShadow(OH_Drawing_Canvas* cCanvas, OH_Drawing_Path* cP
         g_drawingErrorCode = OH_DRAWING_ERROR_PARAMETER_OUT_OF_RANGE;
         return;
     }
-    canvas->DrawShadow(*reinterpret_cast<Path*>(cPath), CastToPoint3(cPlaneParams),
-        CastToPoint3(cDevLightPos), lightRadius, Color(ambientColor), Color(spotColor),
-        static_cast<ShadowFlags>(flag));
+    canvas->DrawShadow(*reinterpret_cast<Path*>(cPath), CastToPoint3(cPlaneParams), CastToPoint3(cDevLightPos),
+        lightRadius, Color(ambientColor), Color(spotColor), static_cast<ShadowFlags>(flag));
 }
 
 void OH_Drawing_CanvasSetMatrix(OH_Drawing_Canvas* cCanvas, OH_Drawing_Matrix* matrix)
@@ -755,12 +754,13 @@ void OH_Drawing_CanvasDrawImageRectWithSrc(OH_Drawing_Canvas* cCanvas, const OH_
         g_drawingErrorCode = OH_DRAWING_ERROR_INVALID_PARAMETER;
         return;
     }
-    canvas->DrawImageRect(CastToImage(*cImage), CastToRect(*src), CastToRect(*dst), cSampling
-        ? CastToSamplingOptions(*cSampling) : Drawing::SamplingOptions(), static_cast<SrcRectConstraint>(constraint));
+    canvas->DrawImageRect(CastToImage(*cImage), CastToRect(*src), CastToRect(*dst),
+        cSampling ? CastToSamplingOptions(*cSampling) : Drawing::SamplingOptions(),
+        static_cast<SrcRectConstraint>(constraint));
 }
 
-void OH_Drawing_CanvasDrawImageRect(OH_Drawing_Canvas* cCanvas, OH_Drawing_Image* cImage, OH_Drawing_Rect* dst,
-    OH_Drawing_SamplingOptions* cSampling)
+void OH_Drawing_CanvasDrawImageRect(
+    OH_Drawing_Canvas* cCanvas, OH_Drawing_Image* cImage, OH_Drawing_Rect* dst, OH_Drawing_SamplingOptions* cSampling)
 {
     Canvas* canvas = CastToCanvas(cCanvas);
     if (canvas == nullptr || cImage == nullptr || dst == nullptr) {
@@ -771,21 +771,21 @@ void OH_Drawing_CanvasDrawImageRect(OH_Drawing_Canvas* cCanvas, OH_Drawing_Image
         cSampling ? CastToSamplingOptions(*cSampling) : Drawing::SamplingOptions());
 }
 
-bool OH_Drawing_CanvasReadPixels(OH_Drawing_Canvas* cCanvas, OH_Drawing_Image_Info* cImageInfo,
-    void* dstPixels, uint32_t dstRowBytes, int32_t srcX, int32_t srcY)
+bool OH_Drawing_CanvasReadPixels(OH_Drawing_Canvas* cCanvas, OH_Drawing_Image_Info* cImageInfo, void* dstPixels,
+    uint32_t dstRowBytes, int32_t srcX, int32_t srcY)
 {
     Canvas* canvas = CastToCanvas(cCanvas);
     if (canvas == nullptr || cImageInfo == nullptr || dstPixels == nullptr) {
         g_drawingErrorCode = OH_DRAWING_ERROR_INVALID_PARAMETER;
         return false;
     }
-    ImageInfo imageInfo(cImageInfo->width, cImageInfo->height,
-        static_cast<ColorType>(cImageInfo->colorType), static_cast<AlphaType>(cImageInfo->alphaType));
+    ImageInfo imageInfo(cImageInfo->width, cImageInfo->height, static_cast<ColorType>(cImageInfo->colorType),
+        static_cast<AlphaType>(cImageInfo->alphaType));
     return canvas->ReadPixels(imageInfo, dstPixels, dstRowBytes, srcX, srcY);
 }
 
-bool OH_Drawing_CanvasReadPixelsToBitmap(OH_Drawing_Canvas* cCanvas, OH_Drawing_Bitmap* cBitmap,
-    int32_t srcX, int32_t srcY)
+bool OH_Drawing_CanvasReadPixelsToBitmap(
+    OH_Drawing_Canvas* cCanvas, OH_Drawing_Bitmap* cBitmap, int32_t srcX, int32_t srcY)
 {
     Canvas* canvas = CastToCanvas(cCanvas);
     if (canvas == nullptr || cBitmap == nullptr) {
@@ -822,8 +822,8 @@ OH_Drawing_ErrorCode OH_Drawing_CanvasGetImageInfo(OH_Drawing_Canvas* cCanvas, O
     return OH_DRAWING_SUCCESS;
 }
 
-OH_Drawing_ErrorCode OH_Drawing_CanvasClipRegion(OH_Drawing_Canvas* cCanvas, const OH_Drawing_Region* cRegion,
-    OH_Drawing_CanvasClipOp op)
+OH_Drawing_ErrorCode OH_Drawing_CanvasClipRegion(
+    OH_Drawing_Canvas* cCanvas, const OH_Drawing_Region* cRegion, OH_Drawing_CanvasClipOp op)
 {
     if (cRegion == nullptr) {
         return OH_DRAWING_ERROR_INVALID_PARAMETER;
@@ -853,8 +853,8 @@ OH_Drawing_ErrorCode OH_Drawing_CanvasDrawPoint(OH_Drawing_Canvas* cCanvas, cons
     return OH_DRAWING_SUCCESS;
 }
 
-OH_Drawing_ErrorCode OH_Drawing_CanvasDrawColor(OH_Drawing_Canvas* cCanvas, uint32_t color,
-    OH_Drawing_BlendMode cBlendMode)
+OH_Drawing_ErrorCode OH_Drawing_CanvasDrawColor(
+    OH_Drawing_Canvas* cCanvas, uint32_t color, OH_Drawing_BlendMode cBlendMode)
 {
     Canvas* canvas = CastToCanvas(cCanvas);
     if (canvas == nullptr) {

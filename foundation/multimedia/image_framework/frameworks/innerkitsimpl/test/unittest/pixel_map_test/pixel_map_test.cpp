@@ -53,11 +53,11 @@ std::unique_ptr<PixelMap> ConstructPixmap(AllocatorType type)
     if (bufferSize <= 0) {
         return nullptr;
     }
-    void *buffer = malloc(bufferSize);
+    void* buffer = malloc(bufferSize);
     if (buffer == nullptr) {
         return nullptr;
     }
-    char *ch = static_cast<char *>(buffer);
+    char* ch = static_cast<char*>(buffer);
     for (unsigned int i = 0; i < bufferSize; i++) {
         *(ch++) = (char)i;
     }
@@ -67,8 +67,8 @@ std::unique_ptr<PixelMap> ConstructPixmap(AllocatorType type)
     return pixelMap;
 }
 
-std::unique_ptr<PixelMap> ConstructPixmap(int32_t width, int32_t height, PixelFormat format,
-    AlphaType alphaType, AllocatorType type)
+std::unique_ptr<PixelMap> ConstructPixmap(
+    int32_t width, int32_t height, PixelFormat format, AlphaType alphaType, AllocatorType type)
 {
     std::unique_ptr<PixelMap> pixelMap = std::make_unique<PixelMap>();
     ImageInfo info;
@@ -85,11 +85,11 @@ std::unique_ptr<PixelMap> ConstructPixmap(int32_t width, int32_t height, PixelFo
     if (bufferSize <= 0) {
         return nullptr;
     }
-    void *buffer = malloc(bufferSize);
+    void* buffer = malloc(bufferSize);
     if (buffer == nullptr) {
         return nullptr;
     }
-    char *ch = static_cast<char *>(buffer);
+    char* ch = static_cast<char*>(buffer);
     for (unsigned int i = 0; i < bufferSize; i++) {
         *(ch++) = (char)i;
     }
@@ -113,32 +113,25 @@ std::unique_ptr<PixelMap> ConstructPixmap(PixelFormat format, AlphaType alphaTyp
     return pixelMap;
 }
 
-std::map<PixelFormat, std::string> gPixelFormat = {
-    { PixelFormat::ARGB_8888, "PixelFormat::ARGB_8888" },
-    { PixelFormat::RGB_565,   "PixelFormat::RGB_565" },
-    { PixelFormat::RGBA_8888, "PixelFormat::RGBA_8888" },
-    { PixelFormat::BGRA_8888, "PixelFormat::BGRA_8888" },
-    { PixelFormat::RGB_888,   "PixelFormat::RGB_888" },
-    { PixelFormat::ALPHA_8,   "PixelFormat::ALPHA_8" },
-    { PixelFormat::RGBA_F16,  "PixelFormat::RGBA_F16" },
-    { PixelFormat::NV21,      "PixelFormat::NV21" },
-    { PixelFormat::NV12,      "PixelFormat::NV12" }
-};
+std::map<PixelFormat, std::string> gPixelFormat = { { PixelFormat::ARGB_8888, "PixelFormat::ARGB_8888" },
+    { PixelFormat::RGB_565, "PixelFormat::RGB_565" }, { PixelFormat::RGBA_8888, "PixelFormat::RGBA_8888" },
+    { PixelFormat::BGRA_8888, "PixelFormat::BGRA_8888" }, { PixelFormat::RGB_888, "PixelFormat::RGB_888" },
+    { PixelFormat::ALPHA_8, "PixelFormat::ALPHA_8" }, { PixelFormat::RGBA_F16, "PixelFormat::RGBA_F16" },
+    { PixelFormat::NV21, "PixelFormat::NV21" }, { PixelFormat::NV12, "PixelFormat::NV12" } };
 
-void CreateBuffer(const uint32_t width, const uint32_t height, const uint32_t pixelByte,
-    uint8_t buffer[])
+void CreateBuffer(const uint32_t width, const uint32_t height, const uint32_t pixelByte, uint8_t buffer[])
 {
     uint32_t colorLength = width * height * pixelByte;
     for (int i = 0; i < colorLength; i += pixelByte) {
-        buffer[i] = blue;       // i blue index
-        buffer[i + 1] = green;  // i + 1: green index
-        buffer[i + 2] = red;    // i + 2: red index
-        buffer[i + 3] = alpha;  // i + 3: alpha index
+        buffer[i] = blue;      // i blue index
+        buffer[i + 1] = green; // i + 1: green index
+        buffer[i + 2] = red;   // i + 2: red index
+        buffer[i + 3] = alpha; // i + 3: alpha index
     }
 }
 
-void InitOption(struct InitializationOptions& opts, const uint32_t width, const uint32_t height,
-    PixelFormat format, AlphaType alphaType)
+void InitOption(struct InitializationOptions& opts, const uint32_t width, const uint32_t height, PixelFormat format,
+    AlphaType alphaType)
 {
     opts.size.width = width;
     opts.size.height = height;
@@ -169,15 +162,15 @@ HWTEST_F(PixelMapTest, PixelMapCreateTest001, TestSize.Level3)
     // ARGB_8888 to others
     options.srcPixelFormat = PixelFormat::ARGB_8888;
     for (iter = gPixelFormat.begin(); iter != gPixelFormat.end(); ++iter) {
-        uint32_t colorlength = 24;    // w:2 * h:3 * pixelByte:4
-        uint8_t buffer[24] = { 0 };    // w:2 * h:3 * pixelByte:4
+        uint32_t colorlength = 24;  // w:2 * h:3 * pixelByte:4
+        uint8_t buffer[24] = { 0 }; // w:2 * h:3 * pixelByte:4
         for (int i = 0; i < colorlength; i += 4) {
             buffer[i] = 0x78;
             buffer[i + 1] = 0x83;
             buffer[i + 2] = 0xDF;
             buffer[i + 3] = 0x52;
         }
-        uint32_t *color = reinterpret_cast<uint32_t *>(buffer);
+        uint32_t* color = reinterpret_cast<uint32_t*>(buffer);
         options.pixelFormat = iter->first;
         std::unique_ptr<PixelMap> pixelMap1 = PixelMap::Create(color, colorlength, offset, width, options);
         EXPECT_NE(pixelMap1, nullptr);
@@ -209,8 +202,8 @@ HWTEST_F(PixelMapTest, PixelMapCreateTest002, TestSize.Level3)
     // RGB_565 to others
     options.srcPixelFormat = PixelFormat::RGB_565;
     for (iter = gPixelFormat.begin(); iter != gPixelFormat.end(); ++iter) {
-        uint32_t colorlength = 12;    // w:2 * h:3 * pixelByte:2
-        uint8_t buffer[12] = { 0 };    // w:2 * h:3 * pixelByte:2
+        uint32_t colorlength = 12;  // w:2 * h:3 * pixelByte:2
+        uint8_t buffer[12] = { 0 }; // w:2 * h:3 * pixelByte:2
         for (int i = 0; i < colorlength; i += 6) {
             buffer[i] = 0xEA;
             buffer[i + 1] = 0x8E;
@@ -219,7 +212,7 @@ HWTEST_F(PixelMapTest, PixelMapCreateTest002, TestSize.Level3)
             buffer[i + 4] = 0x0B;
             buffer[i + 5] = 0x87;
         }
-        uint32_t *color = reinterpret_cast<uint32_t *>(buffer);
+        uint32_t* color = reinterpret_cast<uint32_t*>(buffer);
         options.pixelFormat = iter->first;
         std::unique_ptr<PixelMap> pixelMap1 = PixelMap::Create(color, colorlength, offset, width, options);
         EXPECT_NE(pixelMap1, nullptr);
@@ -251,15 +244,15 @@ HWTEST_F(PixelMapTest, PixelMapCreateTest003, TestSize.Level3)
     // RGBA_8888 to others
     options.srcPixelFormat = PixelFormat::RGBA_8888;
     for (iter = gPixelFormat.begin(); iter != gPixelFormat.end(); ++iter) {
-        uint32_t colorlength = 24;    // w:2 * h:3 * pixelByte:4
-        uint8_t buffer[24] = { 0 };    // w:2 * h:3 * pixelByte:4
+        uint32_t colorlength = 24;  // w:2 * h:3 * pixelByte:4
+        uint8_t buffer[24] = { 0 }; // w:2 * h:3 * pixelByte:4
         for (int i = 0; i < colorlength; i += 4) {
             buffer[i] = 0x83;
             buffer[i + 1] = 0xDF;
             buffer[i + 2] = 0x52;
             buffer[i + 3] = 0x78;
         }
-        uint32_t *color = reinterpret_cast<uint32_t *>(buffer);
+        uint32_t* color = reinterpret_cast<uint32_t*>(buffer);
         options.pixelFormat = iter->first;
         std::unique_ptr<PixelMap> pixelMap1 = PixelMap::Create(color, colorlength, offset, width, options);
         EXPECT_NE(pixelMap1, nullptr);
@@ -291,15 +284,15 @@ HWTEST_F(PixelMapTest, PixelMapCreateTest004, TestSize.Level3)
     // BGRA_8888 to others
     options.srcPixelFormat = PixelFormat::BGRA_8888;
     for (iter = gPixelFormat.begin(); iter != gPixelFormat.end(); ++iter) {
-        uint32_t colorlength = 24;    // w:2 * h:3 * pixelByte:4
-        uint8_t buffer[24] = { 0 };    // w:2 * h:3 * pixelByte:4
+        uint32_t colorlength = 24;  // w:2 * h:3 * pixelByte:4
+        uint8_t buffer[24] = { 0 }; // w:2 * h:3 * pixelByte:4
         for (int i = 0; i < colorlength; i += 4) {
             buffer[i] = 0x52;
             buffer[i + 1] = 0xDF;
             buffer[i + 2] = 0x83;
             buffer[i + 3] = 0x78;
         }
-        uint32_t *color = reinterpret_cast<uint32_t *>(buffer);
+        uint32_t* color = reinterpret_cast<uint32_t*>(buffer);
         options.pixelFormat = iter->first;
         std::unique_ptr<PixelMap> pixelMap1 = PixelMap::Create(color, colorlength, offset, width, options);
         EXPECT_NE(pixelMap1, nullptr);
@@ -331,14 +324,14 @@ HWTEST_F(PixelMapTest, PixelMapCreateTest005, TestSize.Level3)
     // RGB_888 to others
     options.srcPixelFormat = PixelFormat::RGB_888;
     for (iter = gPixelFormat.begin(); iter != gPixelFormat.end(); ++iter) {
-        uint32_t colorlength = 18;    // w:2 * h:3 * pixelByte:3
-        uint8_t buffer[20] = { 0 };    // w:2 * h:3 * pixelByte:3 and add 2 for uint32_t
+        uint32_t colorlength = 18;  // w:2 * h:3 * pixelByte:3
+        uint8_t buffer[20] = { 0 }; // w:2 * h:3 * pixelByte:3 and add 2 for uint32_t
         for (int i = 0; i < colorlength; i += 3) {
             buffer[i] = 0x83;
             buffer[i + 1] = 0xDF;
             buffer[i + 2] = 0x52;
         }
-        uint32_t *color = reinterpret_cast<uint32_t *>(buffer);
+        uint32_t* color = reinterpret_cast<uint32_t*>(buffer);
         options.pixelFormat = iter->first;
         std::unique_ptr<PixelMap> pixelMap1 = PixelMap::Create(color, colorlength, offset, width, options);
         EXPECT_NE(pixelMap1, nullptr);
@@ -370,12 +363,12 @@ HWTEST_F(PixelMapTest, PixelMapCreateTest006, TestSize.Level3)
     // ALPHA_8 to others
     options.srcPixelFormat = PixelFormat::ALPHA_8;
     for (iter = gPixelFormat.begin(); iter != gPixelFormat.end(); ++iter) {
-        uint32_t colorlength = 6;    // w:2 * h:3 * pixelByte:1
-        uint8_t buffer[8] = { 0 };    // w:2 * h:3 * pixelByte:1 and add 2 for uint32_t
+        uint32_t colorlength = 6;  // w:2 * h:3 * pixelByte:1
+        uint8_t buffer[8] = { 0 }; // w:2 * h:3 * pixelByte:1 and add 2 for uint32_t
         for (int i = 0; i < colorlength; i++) {
             buffer[i] = 0x78;
         }
-        uint32_t *color = reinterpret_cast<uint32_t *>(buffer);
+        uint32_t* color = reinterpret_cast<uint32_t*>(buffer);
         options.pixelFormat = iter->first;
         std::unique_ptr<PixelMap> pixelMap1 = PixelMap::Create(color, colorlength, offset, width, options);
         EXPECT_NE(pixelMap1, nullptr);
@@ -407,8 +400,8 @@ HWTEST_F(PixelMapTest, PixelMapCreateTest007, TestSize.Level3)
     // RGBA_F16 to others
     options.srcPixelFormat = PixelFormat::RGBA_F16;
     for (iter = gPixelFormat.begin(); iter != gPixelFormat.end(); ++iter) {
-        uint32_t colorlength = 48;    // w:2 * h:3 * pixelByte:8
-        uint8_t buffer[48] = { 0 };    // w:2 * h:3 * pixelByte:8
+        uint32_t colorlength = 48;  // w:2 * h:3 * pixelByte:8
+        uint8_t buffer[48] = { 0 }; // w:2 * h:3 * pixelByte:8
         for (int i = 0; i < colorlength; i += 8) {
             buffer[i] = 0xEF;
             buffer[i + 1] = 0x82;
@@ -419,7 +412,7 @@ HWTEST_F(PixelMapTest, PixelMapCreateTest007, TestSize.Level3)
             buffer[i + 6] = 0x78;
             buffer[i + 7] = 0x78;
         }
-        uint32_t *color = reinterpret_cast<uint32_t *>(buffer);
+        uint32_t* color = reinterpret_cast<uint32_t*>(buffer);
         options.pixelFormat = iter->first;
         std::unique_ptr<PixelMap> pixelMap1 = PixelMap::Create(color, colorlength, offset, width, options);
         EXPECT_NE(pixelMap1, nullptr);
@@ -451,11 +444,11 @@ HWTEST_F(PixelMapTest, PixelMapCreateTest008, TestSize.Level3)
     // NV21 to others
     options.srcPixelFormat = PixelFormat::NV21;
     for (iter = gPixelFormat.begin(); iter != gPixelFormat.end(); ++iter) {
-        uint8_t buffer[12] = { 0 };    // w:2 * h:3 * pixelByte:2
-        int yLen = options.size.width * options.size.height;  // yLen is 6
+        uint8_t buffer[12] = { 0 };                          // w:2 * h:3 * pixelByte:2
+        int yLen = options.size.width * options.size.height; // yLen is 6
         int w = (options.size.width % 2 == 0) ? (options.size.width) : (options.size.width + 1);
         int h = (options.size.height % 2 == 0) ? (options.size.height) : (options.size.height + 1);
-        int uvLen = w * h / 2;    // uvLen is 4
+        int uvLen = w * h / 2; // uvLen is 4
         for (int i = 0; i < yLen; i++) {
             buffer[i] = 0xAA;
         }
@@ -463,7 +456,7 @@ HWTEST_F(PixelMapTest, PixelMapCreateTest008, TestSize.Level3)
             buffer[i] = 0x62;
             buffer[i + 1] = 0x50;
         }
-        uint32_t *color = reinterpret_cast<uint32_t *>(buffer);
+        uint32_t* color = reinterpret_cast<uint32_t*>(buffer);
         uint32_t colorlength = yLen + uvLen;
         options.pixelFormat = iter->first;
         std::unique_ptr<PixelMap> pixelMap1 = PixelMap::Create(color, colorlength, offset, width, options);
@@ -496,11 +489,11 @@ HWTEST_F(PixelMapTest, PixelMapCreateTest009, TestSize.Level3)
     // NV12 to others
     options.srcPixelFormat = PixelFormat::NV12;
     for (iter = gPixelFormat.begin(); iter != gPixelFormat.end(); ++iter) {
-        uint8_t buffer[12] = { 0 };    // w:2 * h:3 * pixelByte:2
-        int yLen = options.size.width * options.size.height;  // yLen is 6
+        uint8_t buffer[12] = { 0 };                          // w:2 * h:3 * pixelByte:2
+        int yLen = options.size.width * options.size.height; // yLen is 6
         int w = (options.size.width % 2 == 0) ? (options.size.width) : (options.size.width + 1);
         int h = (options.size.height % 2 == 0) ? (options.size.height) : (options.size.height + 1);
-        int uvLen = w * h / 2;    // uvLen is 4
+        int uvLen = w * h / 2; // uvLen is 4
         for (int i = 0; i < yLen; i++) {
             buffer[i] = 0xAA;
         }
@@ -508,7 +501,7 @@ HWTEST_F(PixelMapTest, PixelMapCreateTest009, TestSize.Level3)
             buffer[i] = 0x50;
             buffer[i + 1] = 0x62;
         }
-        uint32_t *color = reinterpret_cast<uint32_t *>(buffer);
+        uint32_t* color = reinterpret_cast<uint32_t*>(buffer);
         uint32_t colorlength = yLen + uvLen;
         options.pixelFormat = iter->first;
         std::unique_ptr<PixelMap> pixelMap1 = PixelMap::Create(color, colorlength, offset, width, options);
@@ -541,14 +534,14 @@ HWTEST_F(PixelMapTest, PixelMapCreateTest010, TestSize.Level3)
     // CMYK to others
     options.srcPixelFormat = PixelFormat::CMYK;
     for (iter = gPixelFormat.begin(); iter != gPixelFormat.end(); ++iter) {
-        uint32_t colorlength = 18;    // w:2 * h:3 * pixelByte:3
-        uint8_t buffer[20] = { 0 };    // w:2 * h:3 * pixelByte:3 and add 2 for uint32_t
+        uint32_t colorlength = 18;  // w:2 * h:3 * pixelByte:3
+        uint8_t buffer[20] = { 0 }; // w:2 * h:3 * pixelByte:3 and add 2 for uint32_t
         for (int i = 0; i < 6; i++) {
             buffer[i] = 0xDF;
             buffer[i + 6] = 0x52;
             buffer[i + 12] = 0x83;
         }
-        uint32_t *color = reinterpret_cast<uint32_t *>(buffer);
+        uint32_t* color = reinterpret_cast<uint32_t*>(buffer);
         options.pixelFormat = iter->first;
         std::unique_ptr<PixelMap> pixelMap1 = PixelMap::Create(color, colorlength, offset, width, options);
         EXPECT_EQ(pixelMap1, nullptr);
@@ -611,10 +604,10 @@ HWTEST_F(PixelMapTest, PixelMapTest002, TestSize.Level3)
     std::unique_ptr<PixelMap> pixelMap3 = PixelMap::Create(color, colorlength, -1, width, opts);
     EXPECT_NE(pixelMap3, nullptr);
     // 100 means offset
-    std::unique_ptr<PixelMap> pixelMap4= PixelMap::Create(color, colorlength, 100, width, opts);
+    std::unique_ptr<PixelMap> pixelMap4 = PixelMap::Create(color, colorlength, 100, width, opts);
     EXPECT_NE(pixelMap4, nullptr);
 
-    std::unique_ptr<PixelMap> pixelMap5= PixelMap::Create(color, colorlength, offset, width, opts);
+    std::unique_ptr<PixelMap> pixelMap5 = PixelMap::Create(color, colorlength, offset, width, opts);
     EXPECT_TRUE(pixelMap5 != nullptr);
 
     GTEST_LOG_(INFO) << "PixelMapTest: PixelMapTest002 end";
@@ -781,8 +774,8 @@ HWTEST_F(PixelMapTest, PixelMapTest006, TestSize.Level3)
 {
     GTEST_LOG_(INFO) << "PixelMapTest: PixelMapTest006 start";
     std::unique_ptr<PixelMap> pixelMap1 = std::make_unique<PixelMap>();
-    void *dstPixels = nullptr;
-    void *fdBuffer = nullptr;
+    void* dstPixels = nullptr;
+    void* fdBuffer = nullptr;
     uint32_t bufferSize = pixelMap1->GetByteCount();
     pixelMap1->SetPixelsAddr(dstPixels, fdBuffer, bufferSize, AllocatorType::HEAP_ALLOC, nullptr);
     ImageInfo info1;
@@ -806,24 +799,24 @@ HWTEST_F(PixelMapTest, PixelMapTest007, TestSize.Level3)
     GTEST_LOG_(INFO) << "PixelMapTest: PixelMapTest007 start";
 
     // 200 means width, 300 means height
-    auto pixelMap1 = ConstructPixmap(200, 300, PixelFormat::RGBA_F16, AlphaType::IMAGE_ALPHA_TYPE_OPAQUE,
-        AllocatorType::HEAP_ALLOC);
+    auto pixelMap1 =
+        ConstructPixmap(200, 300, PixelFormat::RGBA_F16, AlphaType::IMAGE_ALPHA_TYPE_OPAQUE, AllocatorType::HEAP_ALLOC);
     EXPECT_TRUE(pixelMap1 != nullptr);
     // 100 means pixel x, 200 means pixel y
     auto ret1 = pixelMap1->GetPixel8(100, 200);
     EXPECT_TRUE(ret1 == nullptr);
 
     // 200 means width, 300 means height
-    auto pixelMap2 = ConstructPixmap(200, 300, PixelFormat::RGBA_F16, AlphaType::IMAGE_ALPHA_TYPE_OPAQUE,
-        AllocatorType::HEAP_ALLOC);
+    auto pixelMap2 =
+        ConstructPixmap(200, 300, PixelFormat::RGBA_F16, AlphaType::IMAGE_ALPHA_TYPE_OPAQUE, AllocatorType::HEAP_ALLOC);
     EXPECT_TRUE(pixelMap2 != nullptr);
     // 100 means pixel x, 200 means pixel y
     auto ret2 = pixelMap2->GetPixel16(100, 200);
     EXPECT_TRUE(ret2 == nullptr);
 
     // 200 means width, 300 means height
-    auto pixelMap3 = ConstructPixmap(200, 300, PixelFormat::RGBA_F16, AlphaType::IMAGE_ALPHA_TYPE_OPAQUE,
-        AllocatorType::HEAP_ALLOC);
+    auto pixelMap3 =
+        ConstructPixmap(200, 300, PixelFormat::RGBA_F16, AlphaType::IMAGE_ALPHA_TYPE_OPAQUE, AllocatorType::HEAP_ALLOC);
     EXPECT_TRUE(pixelMap3 != nullptr);
     // 100 means pixel x, 200 means pixel y
     auto ret3 = pixelMap3->GetPixel32(100, 200);
@@ -852,36 +845,36 @@ HWTEST_F(PixelMapTest, PixelMapTest008, TestSize.Level3)
     pixelMap->SetImageInfo(info);
 
     // 200 means width, 300 means height
-    auto pixelMap1 = ConstructPixmap(200, 300, PixelFormat::RGBA_F16, AlphaType::IMAGE_ALPHA_TYPE_OPAQUE,
-        AllocatorType::HEAP_ALLOC);
+    auto pixelMap1 =
+        ConstructPixmap(200, 300, PixelFormat::RGBA_F16, AlphaType::IMAGE_ALPHA_TYPE_OPAQUE, AllocatorType::HEAP_ALLOC);
     EXPECT_TRUE(pixelMap1 != nullptr);
     auto ret = pixelMap1->IsSameImage(*pixelMap);
     EXPECT_FALSE(ret);
 
     // 200 means width, 300 means height
-    auto pixelMap2 = ConstructPixmap(300, 300, PixelFormat::RGBA_F16, AlphaType::IMAGE_ALPHA_TYPE_OPAQUE,
-        AllocatorType::HEAP_ALLOC);
+    auto pixelMap2 =
+        ConstructPixmap(300, 300, PixelFormat::RGBA_F16, AlphaType::IMAGE_ALPHA_TYPE_OPAQUE, AllocatorType::HEAP_ALLOC);
     EXPECT_TRUE(pixelMap2 != nullptr);
     ret = pixelMap1->IsSameImage(*pixelMap2);
     EXPECT_FALSE(ret);
 
     // 200 means width, 200 means height
-    auto pixelMap3 = ConstructPixmap(200, 200, PixelFormat::RGBA_F16, AlphaType::IMAGE_ALPHA_TYPE_OPAQUE,
-        AllocatorType::HEAP_ALLOC);
+    auto pixelMap3 =
+        ConstructPixmap(200, 200, PixelFormat::RGBA_F16, AlphaType::IMAGE_ALPHA_TYPE_OPAQUE, AllocatorType::HEAP_ALLOC);
     EXPECT_TRUE(pixelMap3 != nullptr);
     ret = pixelMap1->IsSameImage(*pixelMap3);
     EXPECT_FALSE(ret);
 
     // 200 means width, 300 means height
-    auto pixelMap4 = ConstructPixmap(200, 300, PixelFormat::RGB_888, AlphaType::IMAGE_ALPHA_TYPE_OPAQUE,
-        AllocatorType::HEAP_ALLOC);
+    auto pixelMap4 =
+        ConstructPixmap(200, 300, PixelFormat::RGB_888, AlphaType::IMAGE_ALPHA_TYPE_OPAQUE, AllocatorType::HEAP_ALLOC);
     EXPECT_TRUE(pixelMap4 != nullptr);
     ret = pixelMap1->IsSameImage(*pixelMap4);
     EXPECT_FALSE(ret);
 
     // 200 means width, 300 means height
-    auto pixelMap5 = ConstructPixmap(200, 300, PixelFormat::RGBA_F16, AlphaType::IMAGE_ALPHA_TYPE_PREMUL,
-        AllocatorType::HEAP_ALLOC);
+    auto pixelMap5 =
+        ConstructPixmap(200, 300, PixelFormat::RGBA_F16, AlphaType::IMAGE_ALPHA_TYPE_PREMUL, AllocatorType::HEAP_ALLOC);
     EXPECT_TRUE(pixelMap5 != nullptr);
     ret = pixelMap1->IsSameImage(*pixelMap5);
     EXPECT_FALSE(ret);
@@ -909,18 +902,18 @@ HWTEST_F(PixelMapTest, PixelMapTest009, TestSize.Level3)
     pixelMap1->SetImageInfo(info);
     // 96 means buffferSize
     uint64_t bufferSize1 = 96;
-    uint8_t *dst1 = new uint8_t(0);
+    uint8_t* dst1 = new uint8_t(0);
     EXPECT_TRUE(dst1 != nullptr);
     auto ret = pixelMap1->ReadPixels(bufferSize1, dst1);
     EXPECT_TRUE(ret != SUCCESS);
 
     // 200 means width, 300 means height
-    auto pixelMap2 = ConstructPixmap(200, 300, PixelFormat::RGBA_F16, AlphaType::IMAGE_ALPHA_TYPE_OPAQUE,
-        AllocatorType::HEAP_ALLOC);
+    auto pixelMap2 =
+        ConstructPixmap(200, 300, PixelFormat::RGBA_F16, AlphaType::IMAGE_ALPHA_TYPE_OPAQUE, AllocatorType::HEAP_ALLOC);
     EXPECT_TRUE(pixelMap2 != nullptr);
     // 96 means buffferSize
     uint64_t bufferSize2 = 96;
-    uint8_t *dst2 = new uint8_t(0);
+    uint8_t* dst2 = new uint8_t(0);
     EXPECT_TRUE(dst2 != nullptr);
     ret = pixelMap2->ReadPixels(bufferSize2, dst2);
     EXPECT_TRUE(ret != SUCCESS);
@@ -937,12 +930,12 @@ HWTEST_F(PixelMapTest, PixelMapTest010, TestSize.Level3)
 {
     GTEST_LOG_(INFO) << "PixelMapTest: PixelMapTest010 start";
     // 200 means width, 300 means height
-    auto pixelMap1 = ConstructPixmap(200, 300, PixelFormat::RGBA_F16, AlphaType::IMAGE_ALPHA_TYPE_OPAQUE,
-        AllocatorType::HEAP_ALLOC);
+    auto pixelMap1 =
+        ConstructPixmap(200, 300, PixelFormat::RGBA_F16, AlphaType::IMAGE_ALPHA_TYPE_OPAQUE, AllocatorType::HEAP_ALLOC);
     EXPECT_TRUE(pixelMap1 != nullptr);
     // 96 means buffferSize
     uint64_t bufferSize1 = 96;
-    uint8_t *dst1 = new uint8_t(0);
+    uint8_t* dst1 = new uint8_t(0);
     // 0 means offset
     uint32_t offset1 = 0;
     // 8 means stride
@@ -959,14 +952,14 @@ HWTEST_F(PixelMapTest, PixelMapTest010, TestSize.Level3)
 
     // 0 means buffferSize
     uint64_t bufferSize2 = 0;
-    uint8_t *dst2 = new uint8_t(0);
+    uint8_t* dst2 = new uint8_t(0);
     EXPECT_TRUE(dst2 != nullptr);
     ret = pixelMap1->ReadPixels(bufferSize2, offset1, stride1, rect1, dst2);
     EXPECT_TRUE(ret != SUCCESS);
 
     // 96 means buffferSize
     uint64_t bufferSize3 = 96;
-    uint8_t *dst3 = new uint8_t(0);
+    uint8_t* dst3 = new uint8_t(0);
     // 0 means offset
     uint32_t offset3 = 0;
     // 8 means stride
@@ -982,7 +975,7 @@ HWTEST_F(PixelMapTest, PixelMapTest010, TestSize.Level3)
 
     // 96 means buffferSize
     uint64_t bufferSize4 = 96;
-    uint8_t *dst4 = new uint8_t(0);
+    uint8_t* dst4 = new uint8_t(0);
     Rect rect4;
     // 0, -1, 1, 2 means rect
     rect4.left = 0;
@@ -1004,13 +997,13 @@ HWTEST_F(PixelMapTest, PixelMapTest011, TestSize.Level3)
 {
     GTEST_LOG_(INFO) << "PixelMapTest: PixelMapTest011 start";
     // 200 means width, 300 means height
-    auto pixelMap1 = ConstructPixmap(200, 300, PixelFormat::RGBA_F16, AlphaType::IMAGE_ALPHA_TYPE_OPAQUE,
-        AllocatorType::HEAP_ALLOC);
+    auto pixelMap1 =
+        ConstructPixmap(200, 300, PixelFormat::RGBA_F16, AlphaType::IMAGE_ALPHA_TYPE_OPAQUE, AllocatorType::HEAP_ALLOC);
     EXPECT_TRUE(pixelMap1 != nullptr);
-    
+
     // 96 means buffferSize
     uint64_t bufferSize1 = 96;
-    uint8_t *dst1 = new uint8_t(0);
+    uint8_t* dst1 = new uint8_t(0);
     // 0 means offset
     uint32_t offset1 = 0;
     // 8 means stride
@@ -1063,13 +1056,13 @@ HWTEST_F(PixelMapTest, PixelMapTest012, TestSize.Level3)
 {
     GTEST_LOG_(INFO) << "PixelMapTest: PixelMapTest012 start";
     // 200 means width, 300 means height
-    auto pixelMap1 = ConstructPixmap(200, 300, PixelFormat::RGBA_F16, AlphaType::IMAGE_ALPHA_TYPE_OPAQUE,
-        AllocatorType::HEAP_ALLOC);
+    auto pixelMap1 =
+        ConstructPixmap(200, 300, PixelFormat::RGBA_F16, AlphaType::IMAGE_ALPHA_TYPE_OPAQUE, AllocatorType::HEAP_ALLOC);
     EXPECT_TRUE(pixelMap1 != nullptr);
 
     // 96 means buffferSize
     uint64_t bufferSize1 = 96;
-    uint8_t *dst1 = new uint8_t(0);
+    uint8_t* dst1 = new uint8_t(0);
     // 0 means offset
     uint32_t offset1 = 0;
     // 8 means stride
@@ -1118,13 +1111,13 @@ HWTEST_F(PixelMapTest, PixelMapTest012, TestSize.Level3)
 HWTEST_F(PixelMapTest, PixelMapTest013, TestSize.Level3)
 {
     GTEST_LOG_(INFO) << "PixelMapTest: PixelMapTest013 start";
-    auto pixelMap1 = ConstructPixmap(200, 300, PixelFormat::RGBA_F16, AlphaType::IMAGE_ALPHA_TYPE_OPAQUE,
-        AllocatorType::HEAP_ALLOC);
+    auto pixelMap1 =
+        ConstructPixmap(200, 300, PixelFormat::RGBA_F16, AlphaType::IMAGE_ALPHA_TYPE_OPAQUE, AllocatorType::HEAP_ALLOC);
     EXPECT_TRUE(pixelMap1 != nullptr);
 
     // 96 means buffferSize
     uint64_t bufferSize1 = 96;
-    uint8_t *dst1 = new uint8_t(0);
+    uint8_t* dst1 = new uint8_t(0);
     // 500 means offset
     uint32_t offset1 = 500;
     // 8 means stride
@@ -1150,7 +1143,7 @@ HWTEST_F(PixelMapTest, PixelMapTest013, TestSize.Level3)
 
     // 96 means buffferSize
     uint64_t bufferSize2 = 96;
-    uint8_t *dst2 = new uint8_t(0);
+    uint8_t* dst2 = new uint8_t(0);
     uint32_t offset2 = 0;
     // 8 means stride
     uint32_t stride2 = 8;
@@ -1174,8 +1167,8 @@ HWTEST_F(PixelMapTest, PixelMapTest013, TestSize.Level3)
 HWTEST_F(PixelMapTest, PixelMapTest014, TestSize.Level3)
 {
     GTEST_LOG_(INFO) << "PixelMapTest: PixelMapTest014 start";
-    auto pixelMap1 = ConstructPixmap(200, 300, PixelFormat::RGBA_F16, AlphaType::IMAGE_ALPHA_TYPE_OPAQUE,
-        AllocatorType::HEAP_ALLOC);
+    auto pixelMap1 =
+        ConstructPixmap(200, 300, PixelFormat::RGBA_F16, AlphaType::IMAGE_ALPHA_TYPE_OPAQUE, AllocatorType::HEAP_ALLOC);
     EXPECT_TRUE(pixelMap1 != nullptr);
 
     Position position;
@@ -1225,8 +1218,8 @@ HWTEST_F(PixelMapTest, PixelMapTest014, TestSize.Level3)
 HWTEST_F(PixelMapTest, PixelMapTest015, TestSize.Level3)
 {
     GTEST_LOG_(INFO) << "PixelMapTest: PixelMapTest015 start";
-    auto pixelMap1 = ConstructPixmap(3, 3, PixelFormat::ALPHA_8, AlphaType::IMAGE_ALPHA_TYPE_OPAQUE,
-        AllocatorType::HEAP_ALLOC);
+    auto pixelMap1 =
+        ConstructPixmap(3, 3, PixelFormat::ALPHA_8, AlphaType::IMAGE_ALPHA_TYPE_OPAQUE, AllocatorType::HEAP_ALLOC);
     EXPECT_TRUE(pixelMap1 != nullptr);
     Size size1;
     // 6, 6 means size
@@ -1256,8 +1249,8 @@ HWTEST_F(PixelMapTest, PixelMapTest016, TestSize.Level3)
 {
     GTEST_LOG_(INFO) << "PixelMapTest: PixelMapTest016 start";
     // 3, 3 means size
-    auto pixelMap1 = ConstructPixmap(3, 3, PixelFormat::ALPHA_8, AlphaType::IMAGE_ALPHA_TYPE_OPAQUE,
-        AllocatorType::HEAP_ALLOC);
+    auto pixelMap1 =
+        ConstructPixmap(3, 3, PixelFormat::ALPHA_8, AlphaType::IMAGE_ALPHA_TYPE_OPAQUE, AllocatorType::HEAP_ALLOC);
     EXPECT_TRUE(pixelMap1 != nullptr);
     Size size1;
     // 6, 6 means size
@@ -1287,8 +1280,8 @@ HWTEST_F(PixelMapTest, PixelMapTest017, TestSize.Level3)
 {
     GTEST_LOG_(INFO) << "PixelMapTest: PixelMapTest017 start";
     // 3, 3 means size
-    auto pixelMap1 = ConstructPixmap(3, 3, PixelFormat::ALPHA_8, AlphaType::IMAGE_ALPHA_TYPE_OPAQUE,
-        AllocatorType::HEAP_ALLOC);
+    auto pixelMap1 =
+        ConstructPixmap(3, 3, PixelFormat::ALPHA_8, AlphaType::IMAGE_ALPHA_TYPE_OPAQUE, AllocatorType::HEAP_ALLOC);
     EXPECT_TRUE(pixelMap1 != nullptr);
     auto ret = pixelMap1->SetAlphaType(AlphaType::IMAGE_ALPHA_TYPE_UNKNOWN);
     EXPECT_TRUE(ret);
@@ -1348,7 +1341,7 @@ HWTEST_F(PixelMapTest, PixelMapTest020, TestSize.Level3)
 
     // 96 means bufferSize
     uint64_t bufferSize1 = 96;
-    uint8_t *dst1 = new uint8_t(0);
+    uint8_t* dst1 = new uint8_t(0);
     auto ret = pixelMap->WritePixels(dst1, bufferSize1);
     EXPECT_TRUE(ret);
 
@@ -1403,7 +1396,7 @@ HWTEST_F(PixelMapTest, PixelMapTest022, TestSize.Level3)
     Parcel data;
     auto ret = pixelMap1->Marshalling(data);
     EXPECT_TRUE(ret);
-    PixelMap *pixelMap2 = PixelMap::Unmarshalling(data);
+    PixelMap* pixelMap2 = PixelMap::Unmarshalling(data);
     EXPECT_EQ(pixelMap1->GetHeight(), pixelMap2->GetHeight());
 
     GTEST_LOG_(INFO) << "PixelMapTest: PixelMapTest022 end";
@@ -1470,16 +1463,16 @@ HWTEST_F(PixelMapTest, PixelMapTest024, TestSize.Level3)
     int32_t rowDataSize = 200;
     // 300 means height
     uint32_t bufferSize = rowDataSize * 300;
-    void *buffer = malloc(bufferSize);
-    char *ch = static_cast<char *>(buffer);
+    void* buffer = malloc(bufferSize);
+    char* ch = static_cast<char*>(buffer);
     for (unsigned int i = 0; i < bufferSize; i++) {
         *(ch++) = (char)i;
     }
     // 10 means contextSize
     uint32_t contextSize = 10;
-    void *context = malloc(contextSize);
+    void* context = malloc(contextSize);
     EXPECT_TRUE(context != nullptr);
-    char *contextChar = static_cast<char *>(context);
+    char* contextChar = static_cast<char*>(context);
     for (int32_t i = 0; i < contextSize; i++) {
         *(contextChar++) = (char)i;
     }
@@ -1519,10 +1512,10 @@ HWTEST_F(PixelMapTest, PixelMapTest025, TestSize.Level3)
     std::unique_ptr<PixelMap> pixelMap2 = PixelMap::Create(color, colorlength, offset, INT32_MAX, opts);
     EXPECT_NE(pixelMap2, nullptr);
 
-    std::unique_ptr<PixelMap> pixelMap3= PixelMap::Create(color, colorlength, offset, width, opts);
+    std::unique_ptr<PixelMap> pixelMap3 = PixelMap::Create(color, colorlength, offset, width, opts);
     EXPECT_NE(pixelMap3, nullptr);
 
-    std::unique_ptr<PixelMap> pixelMap4= PixelMap::Create(color, colorlength, 0, width, opts);
+    std::unique_ptr<PixelMap> pixelMap4 = PixelMap::Create(color, colorlength, 0, width, opts);
     EXPECT_TRUE(pixelMap4 != nullptr);
 
     GTEST_LOG_(INFO) << "PixelMapTest: PixelMapTest025 end";
@@ -1545,8 +1538,8 @@ HWTEST_F(PixelMapTest, PixelMapTest026, TestSize.Level3)
     srcPixelMap.SetImageInfo(imageInfo);
     int32_t rowDataSize = 200;
     uint32_t bufferSize = rowDataSize * 300;
-    void *buffer = malloc(bufferSize);
-    char *ch = static_cast<char *>(buffer);
+    void* buffer = malloc(bufferSize);
+    char* ch = static_cast<char*>(buffer);
     for (unsigned int i = 0; i < bufferSize; i++) {
         *(ch++) = (char)i;
     }
@@ -1596,8 +1589,8 @@ HWTEST_F(PixelMapTest, PixelMapTest027, TestSize.Level3)
     srcPixelMap.SetImageInfo(imageInfo);
     int32_t rowDataSize = 200;
     uint32_t bufferSize = rowDataSize * 300;
-    void *buffer = malloc(bufferSize);
-    char *ch = static_cast<char *>(buffer);
+    void* buffer = malloc(bufferSize);
+    char* ch = static_cast<char*>(buffer);
     for (unsigned int i = 0; i < bufferSize; i++) {
         *(ch++) = (char)i;
     }
@@ -1641,20 +1634,20 @@ HWTEST_F(PixelMapTest, PixelMapTest027, TestSize.Level3)
 HWTEST_F(PixelMapTest, PixelMapTest028, TestSize.Level3)
 {
     GTEST_LOG_(INFO) << "PixelMapTest: PixelMapTest028 start";
-    auto pixelMap1 = ConstructPixmap(200, 300, PixelFormat::ALPHA_8, AlphaType::IMAGE_ALPHA_TYPE_OPAQUE,
-        AllocatorType::HEAP_ALLOC);
+    auto pixelMap1 =
+        ConstructPixmap(200, 300, PixelFormat::ALPHA_8, AlphaType::IMAGE_ALPHA_TYPE_OPAQUE, AllocatorType::HEAP_ALLOC);
     EXPECT_TRUE(pixelMap1 != nullptr);
     auto ret1 = pixelMap1->GetPixel8(100, 200);
     EXPECT_TRUE(ret1 != nullptr);
 
-    auto pixelMap2 = ConstructPixmap(200, 300, PixelFormat::RGB_565, AlphaType::IMAGE_ALPHA_TYPE_OPAQUE,
-        AllocatorType::HEAP_ALLOC);
+    auto pixelMap2 =
+        ConstructPixmap(200, 300, PixelFormat::RGB_565, AlphaType::IMAGE_ALPHA_TYPE_OPAQUE, AllocatorType::HEAP_ALLOC);
     EXPECT_TRUE(pixelMap2 != nullptr);
     auto ret2 = pixelMap2->GetPixel16(100, 200);
     EXPECT_TRUE(ret2 != nullptr);
 
-    auto pixelMap3 = ConstructPixmap(200, 300, PixelFormat::RGBA_8888, AlphaType::IMAGE_ALPHA_TYPE_OPAQUE,
-        AllocatorType::HEAP_ALLOC);
+    auto pixelMap3 = ConstructPixmap(
+        200, 300, PixelFormat::RGBA_8888, AlphaType::IMAGE_ALPHA_TYPE_OPAQUE, AllocatorType::HEAP_ALLOC);
     EXPECT_TRUE(pixelMap3 != nullptr);
     auto ret3 = pixelMap3->GetPixel32(100, 200);
     EXPECT_TRUE(ret3 == nullptr);
@@ -1672,20 +1665,20 @@ HWTEST_F(PixelMapTest, PixelMapTest029, TestSize.Level3)
     GTEST_LOG_(INFO) << "PixelMapTest: PixelMapTest029 start";
     std::unique_ptr<PixelMap> pixelMap = std::make_unique<PixelMap>();
 
-    auto pixelMap1 = ConstructPixmap(200, 300, PixelFormat::RGBA_F16, AlphaType::IMAGE_ALPHA_TYPE_OPAQUE,
-        AllocatorType::HEAP_ALLOC);
+    auto pixelMap1 =
+        ConstructPixmap(200, 300, PixelFormat::RGBA_F16, AlphaType::IMAGE_ALPHA_TYPE_OPAQUE, AllocatorType::HEAP_ALLOC);
     EXPECT_TRUE(pixelMap1 != nullptr);
     auto ret = pixelMap1->IsSameImage(*pixelMap);
     EXPECT_FALSE(ret);
 
-    auto pixelMap2 = ConstructPixmap(500, 600, PixelFormat::RGB_888, AlphaType::IMAGE_ALPHA_TYPE_PREMUL,
-        AllocatorType::HEAP_ALLOC);
+    auto pixelMap2 =
+        ConstructPixmap(500, 600, PixelFormat::RGB_888, AlphaType::IMAGE_ALPHA_TYPE_PREMUL, AllocatorType::HEAP_ALLOC);
     EXPECT_TRUE(pixelMap2 != nullptr);
     ret = pixelMap1->IsSameImage(*pixelMap2);
     EXPECT_FALSE(ret);
 
-    auto pixelMap3 = ConstructPixmap(200, 300, PixelFormat::RGBA_F16, AlphaType::IMAGE_ALPHA_TYPE_OPAQUE,
-        AllocatorType::HEAP_ALLOC);
+    auto pixelMap3 =
+        ConstructPixmap(200, 300, PixelFormat::RGBA_F16, AlphaType::IMAGE_ALPHA_TYPE_OPAQUE, AllocatorType::HEAP_ALLOC);
     EXPECT_TRUE(pixelMap3 != nullptr);
     ret = pixelMap1->IsSameImage(*pixelMap3);
     EXPECT_FALSE(ret);
@@ -1867,7 +1860,7 @@ HWTEST_F(PixelMapTest, GetPixelFormatDetail, TestSize.Level3)
     format = PixelFormat::BGRA_8888;
     ret = pixelmap.GetPixelFormatDetail(format);
     ASSERT_EQ(ret, true);
-    format = PixelFormat::ARGB_8888 ;
+    format = PixelFormat::ARGB_8888;
     ret = pixelmap.GetPixelFormatDetail(format);
     ASSERT_EQ(ret, true);
     format = PixelFormat::ALPHA_8;
@@ -1879,10 +1872,10 @@ HWTEST_F(PixelMapTest, GetPixelFormatDetail, TestSize.Level3)
     format = PixelFormat::RGB_565;
     ret = pixelmap.GetPixelFormatDetail(format);
     ASSERT_EQ(ret, true);
-    format =PixelFormat::RGB_888;
+    format = PixelFormat::RGB_888;
     ret = pixelmap.GetPixelFormatDetail(format);
     ASSERT_EQ(ret, true);
-    format =PixelFormat::NV12;
+    format = PixelFormat::NV12;
     ret = pixelmap.GetPixelFormatDetail(format);
     ASSERT_EQ(ret, true);
     format = PixelFormat::CMYK;
@@ -1987,9 +1980,9 @@ HWTEST_F(PixelMapTest, ConvertAlphaFormatTest001, TestSize.Level3)
     /* for test */
     const uint32_t pixelByte = 4;
     constexpr uint32_t colorLength = width * height * pixelByte;
-    uint8_t buffer[colorLength] = {0};
+    uint8_t buffer[colorLength] = { 0 };
     CreateBuffer(width, height, pixelByte, buffer);
-    uint32_t *color = (uint32_t *)buffer;
+    uint32_t* color = (uint32_t*)buffer;
     InitializationOptions opts1;
     InitOption(opts1, width, height, PixelFormat::RGB_565, AlphaType::IMAGE_ALPHA_TYPE_UNPREMUL);
     std::unique_ptr<PixelMap> pixelMap1 = PixelMap::Create(color, colorLength, offset, width, opts1);
@@ -2024,9 +2017,9 @@ HWTEST_F(PixelMapTest, ConvertAlphaFormatTest002, TestSize.Level3)
     /* for test */
     const uint32_t pixelByte = 4;
     constexpr uint32_t colorLength = width * height * pixelByte;
-    uint8_t buffer[colorLength] = {0};
+    uint8_t buffer[colorLength] = { 0 };
     CreateBuffer(width, height, pixelByte, buffer);
-    uint32_t *color = (uint32_t *)buffer;
+    uint32_t* color = (uint32_t*)buffer;
     InitializationOptions opts1;
     InitOption(opts1, width, height, PixelFormat::RGBA_8888, AlphaType::IMAGE_ALPHA_TYPE_UNPREMUL);
     std::unique_ptr<PixelMap> pixelMap1 = PixelMap::Create(color, colorLength, offset, width, opts1);
@@ -2038,13 +2031,12 @@ HWTEST_F(PixelMapTest, ConvertAlphaFormatTest002, TestSize.Level3)
     std::unique_ptr<PixelMap> pixelMap2 = PixelMap::Create(opts2);
     EXPECT_TRUE(pixelMap2 != nullptr);
 
-    void *pixelMapData = pixelMap2->GetWritablePixels();
-    uint8_t *wpixel = static_cast<uint8_t *>(pixelMapData);
+    void* pixelMapData = pixelMap2->GetWritablePixels();
+    uint8_t* wpixel = static_cast<uint8_t*>(pixelMapData);
     uint32_t ret = pixelMap1->ConvertAlphaFormat(*pixelMap2.get(), true);
     ASSERT_EQ(ret, SUCCESS);
     float percent = static_cast<float>(alpha) / UINT8_MAX;
-    for (int i = 0; i < colorLength; i += 4)
-    {
+    for (int i = 0; i < colorLength; i += 4) {
         EXPECT_TRUE(std::abs(wpixel[i] - percent * red) <= 1);       // 1: Floating point to integer error
         EXPECT_TRUE(std::abs(wpixel[i + 1] - percent * green) <= 1); // 1: Floating point to integer error
         EXPECT_TRUE(std::abs(wpixel[i + 2] - percent * blue) <= 1);  // 1: Floating point to integer error
@@ -2061,43 +2053,41 @@ HWTEST_F(PixelMapTest, ConvertAlphaFormatTest002, TestSize.Level3)
 HWTEST_F(PixelMapTest, ConvertAlphaFormatTest003, TestSize.Level3)
 {
     GTEST_LOG_(INFO) << "ImagePixelMapTest: ConvertAlphaFormatTest003 start";
-    const int32_t offset = 0;       //for test
-    const int32_t width = 2;        //for test
-    const int32_t height = 2;       //for test
-    const uint32_t pixelByte = 4;   //for test
+    const int32_t offset = 0;     // for test
+    const int32_t width = 2;      // for test
+    const int32_t height = 2;     // for test
+    const uint32_t pixelByte = 4; // for test
     constexpr uint32_t colorLength = width * height * pixelByte;
-    uint8_t buffer[colorLength] = {0};
+    uint8_t buffer[colorLength] = { 0 };
     CreateBuffer(width, height, pixelByte, buffer);
-    uint32_t *color = (uint32_t *)buffer;
+    uint32_t* color = (uint32_t*)buffer;
     InitializationOptions opts1;
     InitOption(opts1, width, height, PixelFormat::RGBA_8888, AlphaType::IMAGE_ALPHA_TYPE_UNPREMUL);
     std::unique_ptr<PixelMap> pixelMap1 = PixelMap::Create(color, colorLength, offset, width, opts1);
     EXPECT_TRUE(pixelMap1 != nullptr);
     std::unique_ptr<PixelMap> pixelMap2 = PixelMap::Create(opts1);
     EXPECT_TRUE(pixelMap2 != nullptr);
-    void *pixelMapData = pixelMap2->GetWritablePixels();
-    uint8_t *wpixel = static_cast<uint8_t *>(pixelMapData);
+    void* pixelMapData = pixelMap2->GetWritablePixels();
+    uint8_t* wpixel = static_cast<uint8_t*>(pixelMapData);
     uint32_t ret = pixelMap1->ConvertAlphaFormat(*pixelMap2.get(), true);
     ASSERT_EQ(ret, SUCCESS);
     float percent = static_cast<float>(alpha) / UINT8_MAX;
-    for (int i = 0; i < colorLength; i += 4)
-    {
-        EXPECT_TRUE(std::abs(wpixel[i] - percent * red) <= 1);      // 1: Floating point to integer error
+    for (int i = 0; i < colorLength; i += 4) {
+        EXPECT_TRUE(std::abs(wpixel[i] - percent * red) <= 1);       // 1: Floating point to integer error
         EXPECT_TRUE(std::abs(wpixel[i + 1] - percent * green) <= 1); // 1: Floating point to integer error
-        EXPECT_TRUE(std::abs(wpixel[i + 2] - percent * blue) <= 1);   // 1: Floating point to integer error
+        EXPECT_TRUE(std::abs(wpixel[i + 2] - percent * blue) <= 1);  // 1: Floating point to integer error
         EXPECT_TRUE(wpixel[i + 3] == alpha);
     }
     std::unique_ptr<PixelMap> pixelMap3 = PixelMap::Create(opts1);
     EXPECT_TRUE(pixelMap3 != nullptr);
-    void *pixelMapData3 = pixelMap3->GetWritablePixels();
-    uint8_t *wpixel3 = static_cast<uint8_t *>(pixelMapData3);
+    void* pixelMapData3 = pixelMap3->GetWritablePixels();
+    uint8_t* wpixel3 = static_cast<uint8_t*>(pixelMapData3);
     ret = pixelMap2->ConvertAlphaFormat(*pixelMap3.get(), false);
     ASSERT_EQ(ret, SUCCESS);
-    for (int i = 0; i < colorLength; i += 4)
-    {
-        EXPECT_TRUE(std::abs(wpixel3[i] - red) <= 1);      // 1: Floating point to integer error
+    for (int i = 0; i < colorLength; i += 4) {
+        EXPECT_TRUE(std::abs(wpixel3[i] - red) <= 1);       // 1: Floating point to integer error
         EXPECT_TRUE(std::abs(wpixel3[i + 1] - green) <= 1); // 1: Floating point to integer error
-        EXPECT_TRUE(std::abs(wpixel3[i + 2] - blue) <= 1);   // 1: Floating point to integer error
+        EXPECT_TRUE(std::abs(wpixel3[i + 2] - blue) <= 1);  // 1: Floating point to integer error
         EXPECT_TRUE(wpixel3[i + 3] == alpha);
     }
     GTEST_LOG_(INFO) << "ImagePixelMapTest: ConvertAlphaFormatTest003 end";
@@ -2111,14 +2101,14 @@ HWTEST_F(PixelMapTest, ConvertAlphaFormatTest003, TestSize.Level3)
 HWTEST_F(PixelMapTest, ConvertAlphaFormatTest004, TestSize.Level3)
 {
     GTEST_LOG_(INFO) << "ImagePixelMapTest: ConvertAlphaFormatTest004 start";
-    const int32_t offset = 0; //for test
-    const int32_t width = 2; //for test
-    const int32_t height = 2; //for test
-    const uint32_t pixelByte = 4; //for test
+    const int32_t offset = 0;     // for test
+    const int32_t width = 2;      // for test
+    const int32_t height = 2;     // for test
+    const uint32_t pixelByte = 4; // for test
     constexpr uint32_t colorLength = width * height * pixelByte;
-    uint8_t buffer[colorLength] = {0};
+    uint8_t buffer[colorLength] = { 0 };
     CreateBuffer(width, height, pixelByte, buffer);
-    uint32_t *color = (uint32_t *)buffer;
+    uint32_t* color = (uint32_t*)buffer;
     InitializationOptions opts1;
     InitOption(opts1, width, height, PixelFormat::RGB_888, AlphaType::IMAGE_ALPHA_TYPE_UNPREMUL);
     std::unique_ptr<PixelMap> pixelMap1 = PixelMap::Create(color, colorLength, offset, width, opts1);
@@ -2142,31 +2132,30 @@ HWTEST_F(PixelMapTest, ConvertAlphaFormatTest004, TestSize.Level3)
 HWTEST_F(PixelMapTest, ConvertAlphaFormatTest005, TestSize.Level3)
 {
     GTEST_LOG_(INFO) << "ImagePixelMapTest: ConvertAlphaFormatTest005 start";
-    const int32_t offset = 0; //for test
-    const int32_t width = 2; //for test
-    const int32_t height = 2; //for test
-    const uint32_t pixelByte = 4; //for test
+    const int32_t offset = 0;     // for test
+    const int32_t width = 2;      // for test
+    const int32_t height = 2;     // for test
+    const uint32_t pixelByte = 4; // for test
     constexpr uint32_t colorLength = width * height * pixelByte;
-    uint8_t buffer[colorLength] = {0};
+    uint8_t buffer[colorLength] = { 0 };
     CreateBuffer(width, height, pixelByte, buffer);
-    uint32_t *color = (uint32_t *)buffer;
+    uint32_t* color = (uint32_t*)buffer;
     InitializationOptions opts1;
     InitOption(opts1, width, height, PixelFormat::ALPHA_8, AlphaType::IMAGE_ALPHA_TYPE_UNPREMUL);
     std::unique_ptr<PixelMap> pixelMap1 = PixelMap::Create(color, colorLength, offset, width, opts1);
     EXPECT_TRUE(pixelMap1 != nullptr);
     std::unique_ptr<PixelMap> pixelMap2 = PixelMap::Create(opts1);
     EXPECT_TRUE(pixelMap2 != nullptr);
-    uint8_t *spixel = static_cast<uint8_t *>(pixelMap1->GetWritablePixels());
+    uint8_t* spixel = static_cast<uint8_t*>(pixelMap1->GetWritablePixels());
     uint32_t ret = pixelMap1->ConvertAlphaFormat(*pixelMap2.get(), true);
     ASSERT_NE(ret, SUCCESS);
     std::unique_ptr<PixelMap> pixelMap3 = PixelMap::Create(opts1);
     EXPECT_TRUE(pixelMap3 != nullptr);
-    void *pixelMapData3 = pixelMap3->GetWritablePixels();
-    uint8_t *wpixel3 = static_cast<uint8_t *>(pixelMapData3);
+    void* pixelMapData3 = pixelMap3->GetWritablePixels();
+    uint8_t* wpixel3 = static_cast<uint8_t*>(pixelMapData3);
     ret = pixelMap1->ConvertAlphaFormat(*pixelMap3.get(), false);
     ASSERT_EQ(ret, SUCCESS);
-    for (int i = 0; i < colorLength; i += 4)
-    {
+    for (int i = 0; i < colorLength; i += 4) {
         EXPECT_TRUE(std::abs(wpixel3[i] - spixel[i]) <= 1);         // 1: Floating point to integer error
         EXPECT_TRUE(std::abs(wpixel3[i + 1] - spixel[i + 1]) <= 1); // 1: Floating point to integer error
         EXPECT_TRUE(std::abs(wpixel3[i + 2] - spixel[i + 2]) <= 1); // 1: Floating point to integer error
@@ -2191,9 +2180,9 @@ HWTEST_F(PixelMapTest, ConvertAlphaFormatTest006, TestSize.Level3)
     /* for test */
     const uint32_t pixelByte = 4;
     constexpr uint32_t colorLength = width * height * pixelByte;
-    uint8_t buffer[colorLength] = {0};
+    uint8_t buffer[colorLength] = { 0 };
     CreateBuffer(width, height, pixelByte, buffer);
-    uint32_t *color = (uint32_t *)buffer;
+    uint32_t* color = (uint32_t*)buffer;
     InitializationOptions opts1;
     InitOption(opts1, width, height, PixelFormat::BGRA_8888, AlphaType::IMAGE_ALPHA_TYPE_UNPREMUL);
     std::unique_ptr<PixelMap> pixelMap1 = PixelMap::Create(color, colorLength, offset, width, opts1);
@@ -2219,7 +2208,7 @@ HWTEST_F(PixelMapTest, ConvertAlphaFormatTest006, TestSize.Level3)
 HWTEST_F(PixelMapTest, ConvertAlphaFormatTest007, TestSize.Level3)
 {
     GTEST_LOG_(INFO) << "ImagePixelMapTest: ConvertAlphaFormatTest007 start";
-        const int32_t offset = 0;
+    const int32_t offset = 0;
     /* for test */
     const int32_t width = 2;
     /* for test */
@@ -2227,9 +2216,9 @@ HWTEST_F(PixelMapTest, ConvertAlphaFormatTest007, TestSize.Level3)
     /* for test */
     const uint32_t pixelByte = 4;
     constexpr uint32_t colorLength = width * height * pixelByte;
-    uint8_t buffer[colorLength] = {0};
+    uint8_t buffer[colorLength] = { 0 };
     CreateBuffer(width, height, pixelByte, buffer);
-    uint32_t *color = (uint32_t *)buffer;
+    uint32_t* color = (uint32_t*)buffer;
     InitializationOptions opts1;
     InitOption(opts1, width, height, PixelFormat::BGRA_8888, AlphaType::IMAGE_ALPHA_TYPE_UNPREMUL);
     std::unique_ptr<PixelMap> pixelMap1 = PixelMap::Create(color, colorLength, offset, width, opts1);
@@ -2263,9 +2252,9 @@ HWTEST_F(PixelMapTest, ConvertAlphaFormatTest008, TestSize.Level3)
     /* for test */
     const uint32_t pixelByte = 4;
     constexpr uint32_t colorLength = width * height * pixelByte;
-    uint8_t buffer[colorLength] = {0};
+    uint8_t buffer[colorLength] = { 0 };
     CreateBuffer(width, height, pixelByte, buffer);
-    uint32_t *color = (uint32_t *)buffer;
+    uint32_t* color = (uint32_t*)buffer;
     InitializationOptions opts1;
     InitOption(opts1, width, height, PixelFormat::BGRA_8888, AlphaType::IMAGE_ALPHA_TYPE_UNPREMUL);
     std::unique_ptr<PixelMap> pixelMap1 = PixelMap::Create(color, colorLength, offset, width, opts1);
@@ -2282,5 +2271,5 @@ HWTEST_F(PixelMapTest, ConvertAlphaFormatTest008, TestSize.Level3)
     ASSERT_NE(ret, SUCCESS);
     GTEST_LOG_(INFO) << "ImagePixelMapTest: ConvertAlphaFormatTest008 end";
 }
-}
-}
+} // namespace Multimedia
+} // namespace OHOS

@@ -47,18 +47,12 @@ bool SvgCircleDeclaration::SetSpecializedStyle(const std::pair<std::string, std:
 bool SvgCircleDeclaration::SetSpecializedValue(const std::pair<std::string, std::string>& attr)
 {
     static const LinearMapNode<void (*)(const std::string&, SvgCircleDeclaration&)> attrs[] = {
-        { DOM_SVG_CX,
-            [](const std::string& val, SvgCircleDeclaration& declaration) {
-                declaration.SetCx(declaration.ParseDimension(val));
-            } },
-        { DOM_SVG_CY,
-            [](const std::string& val, SvgCircleDeclaration& declaration) {
-                declaration.SetCy(declaration.ParseDimension(val));
-            } },
-        { DOM_SVG_R,
-            [](const std::string& val, SvgCircleDeclaration& declaration) {
-                declaration.SetR(declaration.ParseDimension(val));
-            } },
+        { DOM_SVG_CX, [](const std::string& val,
+                          SvgCircleDeclaration& declaration) { declaration.SetCx(declaration.ParseDimension(val)); } },
+        { DOM_SVG_CY, [](const std::string& val,
+                          SvgCircleDeclaration& declaration) { declaration.SetCy(declaration.ParseDimension(val)); } },
+        { DOM_SVG_R, [](const std::string& val,
+                         SvgCircleDeclaration& declaration) { declaration.SetR(declaration.ParseDimension(val)); } },
     };
     auto attrIter = BinarySearchFindIndex(attrs, ArraySize(attrs), attr.first.c_str());
     if (attrIter != -1) {

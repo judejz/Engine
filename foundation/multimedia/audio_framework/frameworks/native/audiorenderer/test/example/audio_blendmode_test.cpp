@@ -28,11 +28,11 @@ using namespace OHOS::AudioStandard;
 using namespace std;
 
 namespace {
-    constexpr uint8_t SLEEP_TIME = 2;
-    constexpr int32_t SAMPLE_FORMAT_U8 = 8;
-    constexpr int32_t SAMPLE_FORMAT_S16LE = 16;
-    constexpr int32_t SAMPLE_FORMAT_S24LE = 24;
-    constexpr int32_t SAMPLE_FORMAT_S32LE = 32;
+constexpr uint8_t SLEEP_TIME = 2;
+constexpr int32_t SAMPLE_FORMAT_U8 = 8;
+constexpr int32_t SAMPLE_FORMAT_S16LE = 16;
+constexpr int32_t SAMPLE_FORMAT_S24LE = 24;
+constexpr int32_t SAMPLE_FORMAT_S32LE = 32;
 } // namespace
 
 static AudioSampleFormat GetSampleFormat(int32_t wavSampleFormat)
@@ -51,7 +51,7 @@ static AudioSampleFormat GetSampleFormat(int32_t wavSampleFormat)
     }
 }
 
-static unique_ptr<AudioRenderer> CreateAudioRenderer(wav_hdr &wavHeader)
+static unique_ptr<AudioRenderer> CreateAudioRenderer(wav_hdr& wavHeader)
 {
     AudioRendererOptions rendererOptions;
     rendererOptions.streamInfo.samplingRate = AudioSamplingRate::SAMPLE_RATE_44100;
@@ -64,7 +64,7 @@ static unique_ptr<AudioRenderer> CreateAudioRenderer(wav_hdr &wavHeader)
     return AudioRenderer::Create(rendererOptions);
 }
 
-static int32_t StartRendererPlayback(char *inputPath, int mode)
+static int32_t StartRendererPlayback(char* inputPath, int mode)
 {
     AUDIO_INFO_LOG("================PLAYBACK STARTED==================");
     wav_hdr wavHeader;
@@ -90,7 +90,7 @@ static int32_t StartRendererPlayback(char *inputPath, int mode)
     size_t bufferLen;
     audioRenderer->GetBufferSize(bufferLen);
 
-    uint8_t *buffer = (uint8_t *) malloc(bufferLen);
+    uint8_t* buffer = (uint8_t*)malloc(bufferLen);
 
     size_t minBytes = 4;
 
@@ -98,9 +98,9 @@ static int32_t StartRendererPlayback(char *inputPath, int mode)
         size_t bytesRead = fread(buffer, 1, bufferLen, wavFile);
         int32_t bytesWritten = 0;
         while ((static_cast<size_t>(bytesWritten) < bytesRead) &&
-            ((static_cast<size_t>(bytesRead) - bytesWritten) > minBytes)) {
-            bytesWritten += audioRenderer->Write(buffer + static_cast<size_t>(bytesWritten),
-                bytesRead - static_cast<size_t>(bytesWritten));
+               ((static_cast<size_t>(bytesRead) - bytesWritten) > minBytes)) {
+            bytesWritten += audioRenderer->Write(
+                buffer + static_cast<size_t>(bytesWritten), bytesRead - static_cast<size_t>(bytesWritten));
             if (bytesWritten < 0) {
                 break;
             }
@@ -122,7 +122,7 @@ static void PrintUsage()
 {
     cout << "[Audio BlendMode Test App]" << endl << endl;
     cout << "Supported Functionalities:" << endl;
-    cout << "  a) Plays an input audio file with blend mode"<< endl;
+    cout << "  a) Plays an input audio file with blend mode" << endl;
     cout << "================================Usage=======================================" << endl << endl;
     cout << "-p\n\tPlays an input audio file with blend mode" << endl;
     cout << "\tUsage : ./audio_blendmode_test -p <audio file path> <blendmode>" << endl;

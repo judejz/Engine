@@ -43,8 +43,7 @@ private:
 
 std::shared_ptr<Drawing::Image> CreateSkImage()
 {
-    const Drawing::ImageInfo info =
-    Drawing::ImageInfo{200, 200, Drawing::COLORTYPE_N32, Drawing::ALPHATYPE_OPAQUE };
+    const Drawing::ImageInfo info = Drawing::ImageInfo { 200, 200, Drawing::COLORTYPE_N32, Drawing::ALPHATYPE_OPAQUE };
     auto surface = Drawing::Surface::MakeRaster(info);
     auto canvas = surface->GetCanvas();
     canvas->Clear(Drawing::Color::COLOR_YELLOW);
@@ -66,7 +65,7 @@ void RSUniRenderUtilTest::TearDown() {}
  * @tc.desc: default value
  * @tc.type: FUNC
  * @tc.require:
-*/
+ */
 HWTEST_F(RSUniRenderUtilTest, MergeDirtyHistory, Function | SmallTest | Level2)
 {
     NodeId id = 0;
@@ -84,7 +83,7 @@ HWTEST_F(RSUniRenderUtilTest, MergeDirtyHistory, Function | SmallTest | Level2)
  * @tc.desc: Verify function MergeDirtyHistoryInVirtual while displayNode has no param
  * @tc.type: FUNC
  * @tc.require: issueIAE6P0
-*/
+ */
 HWTEST_F(RSUniRenderUtilTest, MergeDirtyHistoryInVirtual001, Function | SmallTest | Level2)
 {
     NodeId nodeId = 1;
@@ -99,7 +98,7 @@ HWTEST_F(RSUniRenderUtilTest, MergeDirtyHistoryInVirtual001, Function | SmallTes
  * @tc.desc: Verify function MergeDirtyHistoryInVirtual while drawable is App Window
  * @tc.type: FUNC
  * @tc.require: issueIAE6P0
-*/
+ */
 HWTEST_F(RSUniRenderUtilTest, MergeDirtyHistoryInVirtual002, Function | SmallTest | Level2)
 {
     NodeId nodeId = 1;
@@ -123,7 +122,7 @@ HWTEST_F(RSUniRenderUtilTest, MergeDirtyHistoryInVirtual002, Function | SmallTes
  * @tc.desc: Verify function MergeDirtyHistoryInVirtual while drawable is not App Window
  * @tc.type: FUNC
  * @tc.require: issueIAE6P0
-*/
+ */
 HWTEST_F(RSUniRenderUtilTest, MergeDirtyHistoryInVirtual003, Function | SmallTest | Level2)
 {
     NodeId nodeId = 1;
@@ -146,7 +145,7 @@ HWTEST_F(RSUniRenderUtilTest, MergeDirtyHistoryInVirtual003, Function | SmallTes
  * @tc.desc: Verify function MergeVisibleDirtyRegionInVirtual while drawable is not App Window
  * @tc.type: FUNC
  * @tc.require: issueIAE6P0
-*/
+ */
 HWTEST_F(RSUniRenderUtilTest, MergeVisibleDirtyRegionInVirtualTest001, Function | SmallTest | Level2)
 {
     NodeId nodeId = 1;
@@ -168,7 +167,7 @@ HWTEST_F(RSUniRenderUtilTest, MergeVisibleDirtyRegionInVirtualTest001, Function 
  * @tc.desc: Verify function MergeVisibleDirtyRegionInVirtual while drawable is not App Window
  * @tc.type: FUNC
  * @tc.require: issueIAE6P0
-*/
+ */
 HWTEST_F(RSUniRenderUtilTest, MergeVisibleDirtyRegionInVirtualTest002, Function | SmallTest | Level2)
 {
     NodeId nodeId = 1;
@@ -189,7 +188,7 @@ HWTEST_F(RSUniRenderUtilTest, MergeVisibleDirtyRegionInVirtualTest002, Function 
  * @tc.desc: Verify function MergeVisibleDirtyRegionInVirtual while drawable has no param
  * @tc.type: FUNC
  * @tc.require: issueIAE6P0
-*/
+ */
 HWTEST_F(RSUniRenderUtilTest, MergeVisibleDirtyRegionInVirtualTest003, Function | SmallTest | Level2)
 {
     NodeId nodeId = 1;
@@ -207,7 +206,7 @@ HWTEST_F(RSUniRenderUtilTest, MergeVisibleDirtyRegionInVirtualTest003, Function 
  * @tc.desc: Verify function SetAllSurfaceDrawableGlobalDityRegion while drawable is not Main Window
  * @tc.type: FUNC
  * @tc.require: issueIAE6P0
-*/
+ */
 HWTEST_F(RSUniRenderUtilTest, SetAllSurfaceDrawableGlobalDityRegionTest001, Function | SmallTest | Level2)
 {
     NodeId nodeId = 1;
@@ -228,7 +227,7 @@ HWTEST_F(RSUniRenderUtilTest, SetAllSurfaceDrawableGlobalDityRegionTest001, Func
  * @tc.desc: Verify function SetAllSurfaceDrawableGlobalDityRegion while drawable is Main Window
  * @tc.type: FUNC
  * @tc.require: issueIAE6P0
-*/
+ */
 HWTEST_F(RSUniRenderUtilTest, SetAllSurfaceDrawableGlobalDityRegionTest002, Function | SmallTest | Level2)
 {
     NodeId nodeId = 1;
@@ -250,7 +249,7 @@ HWTEST_F(RSUniRenderUtilTest, SetAllSurfaceDrawableGlobalDityRegionTest002, Func
  * @tc.desc: Verify function SetAllSurfaceDrawableGlobalDityRegion while drawable has no param
  * @tc.type: FUNC
  * @tc.require: issueIAE6P0
-*/
+ */
 HWTEST_F(RSUniRenderUtilTest, SetAllSurfaceDrawableGlobalDityRegionTest003, Function | SmallTest | Level2)
 {
     NodeId nodeId = 1;
@@ -268,7 +267,7 @@ HWTEST_F(RSUniRenderUtilTest, SetAllSurfaceDrawableGlobalDityRegionTest003, Func
  * @tc.desc: default value
  * @tc.type: FUNC
  * @tc.require:
-*/
+ */
 HWTEST_F(RSUniRenderUtilTest, SrcRectScaleDown_001, Function | SmallTest | Level2)
 {
     auto rsSurfaceRenderNode = RSTestUtil::CreateSurfaceNode();
@@ -285,7 +284,7 @@ HWTEST_F(RSUniRenderUtilTest, SrcRectScaleDown_001, Function | SmallTest | Level
  * @tc.desc: default value
  * @tc.type: FUNC
  * @tc.require:
-*/
+ */
 HWTEST_F(RSUniRenderUtilTest, SrcRectScaleDown_002, Function | SmallTest | Level2)
 {
     auto rsSurfaceRenderNode = RSTestUtil::CreateSurfaceNodeWithBuffer();
@@ -302,7 +301,7 @@ HWTEST_F(RSUniRenderUtilTest, SrcRectScaleDown_002, Function | SmallTest | Level
  * @tc.desc: default value
  * @tc.type: FUNC
  * @tc.require:
-*/
+ */
 HWTEST_F(RSUniRenderUtilTest, SrcRectScaleFit_001, Function | SmallTest | Level2)
 {
     auto rsSurfaceRenderNode = RSTestUtil::CreateSurfaceNode();
@@ -319,7 +318,7 @@ HWTEST_F(RSUniRenderUtilTest, SrcRectScaleFit_001, Function | SmallTest | Level2
  * @tc.desc: default value
  * @tc.type: FUNC
  * @tc.require:
-*/
+ */
 HWTEST_F(RSUniRenderUtilTest, SrcRectScaleFit_002, Function | SmallTest | Level2)
 {
     auto rsSurfaceRenderNode = RSTestUtil::CreateSurfaceNodeWithBuffer();
@@ -371,8 +370,7 @@ HWTEST_F(RSUniRenderUtilTest, CreateBufferDrawParam_002, Function | SmallTest | 
     bool forceCPU = false;
     RSDisplayNodeConfig config;
     auto node = std::make_shared<RSDisplayRenderNode>(id, config);
-    auto displayDrawable =
-        static_cast<RSDisplayRenderNodeDrawable*>(RSDisplayRenderNodeDrawable::OnGenerate(node));
+    auto displayDrawable = static_cast<RSDisplayRenderNodeDrawable*>(RSDisplayRenderNodeDrawable::OnGenerate(node));
     ASSERT_NE(displayDrawable, nullptr);
     auto surfaceHandler = displayDrawable->GetRSSurfaceHandlerOnDraw();
     ASSERT_NE(surfaceHandler, nullptr);
@@ -568,11 +566,11 @@ HWTEST_F(RSUniRenderUtilTest, ClearNodeCacheSurface, Function | SmallTest | Leve
     auto node = std::make_shared<RSDisplayRenderNode>(id, config);
     threadIndex = UNI_MAIN_THREAD_INDEX;
     auto cacheSurface = node->GetCacheSurface(threadIndex, false);
-    auto completedSurface= node->GetCompletedCacheSurface(0, true);
+    auto completedSurface = node->GetCompletedCacheSurface(0, true);
     RSUniRenderUtil::ClearNodeCacheSurface(std::move(cacheSurface), std::move(completedSurface), threadIndex, 0);
     threadIndex = 1;
     auto cacheSurface1 = node->GetCacheSurface(threadIndex, false);
-    auto completedSurface1= node->GetCompletedCacheSurface(0, true);
+    auto completedSurface1 = node->GetCompletedCacheSurface(0, true);
     RSUniRenderUtil::ClearNodeCacheSurface(std::move(cacheSurface1), std::move(completedSurface1), threadIndex, 0);
 }
 
@@ -662,7 +660,7 @@ HWTEST_F(RSUniRenderUtilTest, IsNodeAssignSubThread002, Function | SmallTest | L
     ASSERT_NE(surfaceNode, nullptr);
     displayNode->AddChild(surfaceNode);
     surfaceNode->SetHasSharedTransitionNode(true);
-    
+
     auto mainThread = RSMainThread::Instance();
     std::string str = "";
     mainThread->SetFocusAppInfo(-1, -1, str, str, surfaceNode->GetId());
@@ -687,7 +685,7 @@ HWTEST_F(RSUniRenderUtilTest, IsNodeAssignSubThread003, Function | SmallTest | L
     ASSERT_NE(surfaceNode, nullptr);
     displayNode->AddChild(surfaceNode);
     surfaceNode->SetHasSharedTransitionNode(false);
-    
+
     auto mainThread = RSMainThread::Instance();
     std::string str = "";
     mainThread->SetFocusAppInfo(-1, -1, str, str, surfaceNode->GetId());
@@ -717,7 +715,7 @@ HWTEST_F(RSUniRenderUtilTest, IsNodeAssignSubThread004, Function | SmallTest | L
     displayNode->AddChild(selfDrawingWindowNode);
     selfDrawingNode->SetSurfaceNodeType(RSSurfaceNodeType::SELF_DRAWING_NODE);
     selfDrawingWindowNode->SetSurfaceNodeType(RSSurfaceNodeType::SELF_DRAWING_WINDOW_NODE);
-    
+
     ASSERT_EQ(RSUniRenderUtil::IsNodeAssignSubThread(selfDrawingNode, displayNode->IsRotationChanged()), false);
     ASSERT_EQ(RSUniRenderUtil::IsNodeAssignSubThread(selfDrawingWindowNode, displayNode->IsRotationChanged()), false);
 }
@@ -738,7 +736,7 @@ HWTEST_F(RSUniRenderUtilTest, IsNodeAssignSubThread005, Function | SmallTest | L
     ASSERT_NE(surfaceNode, nullptr);
     displayNode->AddChild(surfaceNode);
     surfaceNode->SetCacheSurfaceProcessedStatus(CacheProcessStatus::WAITING);
-    
+
     ASSERT_EQ(RSUniRenderUtil::IsNodeAssignSubThread(surfaceNode, displayNode->IsRotationChanged()), false);
 }
 
@@ -1282,7 +1280,7 @@ HWTEST_F(RSUniRenderUtilTest, UIExtensionFindAndTraverseAncestor_002, TestSize.L
     // hostnode is surface node
     auto hostNode = std::make_shared<RSSurfaceRenderNode>(hostNodeId);
     RSSurfaceRenderNodeConfig config = { .id = uiExtensionNodeId,
-                                         .nodeType = RSSurfaceNodeType::UI_EXTENSION_SECURE_NODE };
+        .nodeType = RSSurfaceNodeType::UI_EXTENSION_SECURE_NODE };
     auto uiExtensionNode = std::make_shared<RSSurfaceRenderNode>(config);
     hostNode->AddChild(uiExtensionNode);
     hostNode->GenerateFullChildrenList();
@@ -1352,7 +1350,7 @@ HWTEST_F(RSUniRenderUtilTest, TraverseAndCollectUIExtensionInfo_003, TestSize.Le
     // hostnode is surface node
     auto hostNode = std::make_shared<RSSurfaceRenderNode>(hostNodeId);
     RSSurfaceRenderNodeConfig config = { .id = uiExtensionNodeId,
-                                         .nodeType = RSSurfaceNodeType::UI_EXTENSION_SECURE_NODE };
+        .nodeType = RSSurfaceNodeType::UI_EXTENSION_SECURE_NODE };
     auto uiExtensionNode = std::make_shared<RSSurfaceRenderNode>(config);
     hostNode->AddChild(uiExtensionNode);
     NodeId canvasNodeId = 2;

@@ -33,6 +33,7 @@ public:
         static AudioPolicyParser policyParser(observer);
         return policyParser;
     }
+
 private:
     AudioPolicyParserFactory(AudioPolicyParserFactory&) = delete;
     AudioPolicyParserFactory() {}

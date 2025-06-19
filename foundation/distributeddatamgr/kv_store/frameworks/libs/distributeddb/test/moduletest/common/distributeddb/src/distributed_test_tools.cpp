@@ -50,15 +50,15 @@ using namespace DistributedDBDataGenerator;
 
 namespace {
 #ifndef USE_SQLITE_CODEC_CIPHER
-    const std::string CIPHER_CONFIG_SQL = "PRAGMA cipher='aes-256-gcm';";
-    const std::string KDF_ITER_CONFIG_SQL = "PRAGMA kdf_iter=5000;";
+const std::string CIPHER_CONFIG_SQL = "PRAGMA cipher='aes-256-gcm';";
+const std::string KDF_ITER_CONFIG_SQL = "PRAGMA kdf_iter=5000;";
 #else
-    const std::string CIPHER_CONFIG_SQL = "PRAGMA codec_cipher='aes-256-gcm';";
-    const std::string KDF_ITER_CONFIG_SQL = "PRAGMA codec_kdf_iter=5000;";
+const std::string CIPHER_CONFIG_SQL = "PRAGMA codec_cipher='aes-256-gcm';";
+const std::string KDF_ITER_CONFIG_SQL = "PRAGMA codec_kdf_iter=5000;";
 #endif
-    const int RAND_BOOL_MIN = 0;
-    const int RAND_BOOL_MAX = 1;
-}
+const int RAND_BOOL_MIN = 0;
+const int RAND_BOOL_MAX = 1;
+} // namespace
 
 bool CompareVector(const std::vector<uint8_t>& first, const std::vector<uint8_t>& second)
 {
@@ -69,8 +69,7 @@ bool CompareVector(const std::vector<uint8_t>& first, const std::vector<uint8_t>
     return first == second;
 }
 
-bool CompareEntriesVector(std::vector<DistributedDB::Entry>& retVec,
-    std::vector<DistributedDB::Entry>& expectVec)
+bool CompareEntriesVector(std::vector<DistributedDB::Entry>& retVec, std::vector<DistributedDB::Entry>& expectVec)
 {
     if (retVec.size() != expectVec.size()) {
         MST_LOG("retVec.size() = %zd, expectVec.size() = %zd", retVec.size(), expectVec.size());
@@ -85,7 +84,7 @@ bool CompareEntriesVector(std::vector<DistributedDB::Entry>& retVec,
     bool result = true;
     for (uint64_t at = 0; at < retVector.size(); at++) {
         result = ((retVector[at].get().key == expVec[at].get().key) &&
-            (retVector[at].get().value == expVec[at].get().value));
+                  (retVector[at].get().value == expVec[at].get().value));
         if (!result) {
             MST_LOG("[CompareEntriesVector] compare list failed at the position: %llu", ULL(at));
             string retKey(retVector[at].get().key.begin(), retVector[at].get().key.end());
@@ -112,7 +111,7 @@ bool CompareEntriesVector(std::vector<DistributedDB::Entry>& retVec,
     return true;
 }
 
-void PutUniqueKey(vector<Entry> &entryVec, const Key &putKey, const Value &putValue)
+void PutUniqueKey(vector<Entry>& entryVec, const Key& putKey, const Value& putValue)
 {
     bool findEachEntry = false;
     for (unsigned int idxEntry = 0; idxEntry < entryVec.size(); ++idxEntry) {
@@ -128,7 +127,7 @@ void PutUniqueKey(vector<Entry> &entryVec, const Key &putKey, const Value &putVa
     }
 }
 
-int Uint8VecToString(std::vector<uint8_t> &vec, std::string &str)
+int Uint8VecToString(std::vector<uint8_t>& vec, std::string& str)
 {
     int len = 0;
     str.clear();
@@ -172,9 +171,9 @@ bool GetRandBool()
     return disRand(genRand);
 }
 
-bool PutEntries(KvStoreNbDelegate *&delegate, vector<Entry> &entries)
+bool PutEntries(KvStoreNbDelegate*& delegate, vector<Entry>& entries)
 {
-    for (const auto &entry : entries) {
+    for (const auto& entry : entries) {
         if (delegate->Put(entry.key, entry.value) != OK) {
             return false;
         }
@@ -182,7 +181,7 @@ bool PutEntries(KvStoreNbDelegate *&delegate, vector<Entry> &entries)
     return true;
 }
 
-vector<Key> GetKeysFromEntries(std::vector < DistributedDB::Entry > entries, bool random)
+vector<Key> GetKeysFromEntries(std::vector<DistributedDB::Entry> entries, bool random)
 {
     vector<Key> result;
     vector<Entry> old;
@@ -201,7 +200,7 @@ vector<Key> GetKeysFromEntries(std::vector < DistributedDB::Entry > entries, boo
     return result;
 }
 
-int GetIntValue(Value &value)
+int GetIntValue(Value& value)
 {
     if (value.size() == 0) {
         return 0;
@@ -223,9 +222,9 @@ Value GetValueWithInt(int val)
     return result;
 }
 
-vector< vector<Entry> > GetGroupEntries(vector<Entry> entries, int pageSize, int valueLength, uint8_t c)
+vector<vector<Entry>> GetGroupEntries(vector<Entry> entries, int pageSize, int valueLength, uint8_t c)
 {
-    vector< vector<Entry> > result;
+    vector<vector<Entry>> result;
     if (pageSize <= 0) {
         MST_LOG("pageSize can't be zero or negative number!");
     } else {
@@ -257,18 +256,18 @@ public:
     ~KvCallback() {}
 
     // Delete the copy and assign constructors
-    KvCallback(const KvCallback &callback) = delete;
-    KvCallback& operator=(const KvCallback &callback) = delete;
-    KvCallback(KvCallback &&callback) = delete;
-    KvCallback& operator=(KvCallback &&callback) = delete;
+    KvCallback(const KvCallback& callback) = delete;
+    KvCallback& operator=(const KvCallback& callback) = delete;
+    KvCallback(KvCallback&& callback) = delete;
+    KvCallback& operator=(KvCallback&& callback) = delete;
 
-    void Callback(DBStatus status, const Value &value)
+    void Callback(DBStatus status, const Value& value)
     {
         this->status_ = status;
         this->value_ = value;
     }
 
-    void CallbackPrefix(DBStatus status, const vector<Entry> &entries)
+    void CallbackPrefix(DBStatus status, const vector<Entry>& entries)
     {
         this->status_ = status;
         this->entries_ = entries;
@@ -279,38 +278,38 @@ public:
         return status_;
     }
 
-    const Value &GetValue()
+    const Value& GetValue()
     {
         return value_;
     }
 
-    const vector<Entry> &GetValueVector()
+    const vector<Entry>& GetValueVector()
     {
         return entries_;
     }
 
 private:
     DBStatus status_ = DBStatus::INVALID_ARGS;
-    Value value_ = { };
+    Value value_ = {};
     vector<Entry> entries_ = {};
 };
 
 // delete dir(directory) recursively
-int RemoveDir(const std::string &dirSrc)
+int RemoveDir(const std::string& dirSrc)
 {
     string directory = dirSrc;
     char curDir[] = ".";
     char upDir[] = "..";
     char dirName[MAX_DIR_LENGTH] = { 0 };
-    DIR *dirp = nullptr;
-    struct dirent *dp = nullptr;
+    DIR* dirp = nullptr;
+    struct dirent* dp = nullptr;
     struct stat dirStat;
 
     while (directory.at(directory.length() - 1) == '/') {
         directory.pop_back();
     }
 
-    const char *dir = directory.c_str();
+    const char* dir = directory.c_str();
     // if dir is not existed
     if (access(dir, F_OK) != 0) {
         return 0;
@@ -352,7 +351,7 @@ int RemoveDir(const std::string &dirSrc)
 }
 
 // If the test cases' related dir in system is not exist, create it.
-int SetDir(const std::string &directory, const int authRight)
+int SetDir(const std::string& directory, const int authRight)
 {
     MST_LOG("create directory: %s", directory.c_str());
     char dir[MAX_DIR_LENGTH] = { 0 };
@@ -400,18 +399,18 @@ int SetDir(const std::string &directory, const int authRight)
     return 0;
 }
 
-void CopyFile(const string &srcFile, const string &destFile)
+void CopyFile(const string& srcFile, const string& destFile)
 {
     int len = 0;
     char buff[BUF_LEN] = { 0 };
 
-    FILE *pIn = fopen(srcFile.c_str(), "r");
+    FILE* pIn = fopen(srcFile.c_str(), "r");
     if (pIn == nullptr) {
         perror("pIn");
         return;
     }
 
-    FILE *pOut = fopen(destFile.c_str(), "w");
+    FILE* pOut = fopen(destFile.c_str(), "w");
     if (pOut == nullptr) {
         perror("pOut");
         fclose(pIn);
@@ -425,12 +424,12 @@ void CopyFile(const string &srcFile, const string &destFile)
     fclose(pIn);
 }
 
-void CopyDir(const string &srcDir, const string &destDir, const int authRight)
+void CopyDir(const string& srcDir, const string& destDir, const int authRight)
 {
     string srcFullDir = srcDir;
     string destFullDir = destDir;
-    struct dirent *filename = nullptr;
-    DIR *dpDest = opendir(destFullDir.c_str());
+    struct dirent* filename = nullptr;
+    DIR* dpDest = opendir(destFullDir.c_str());
     if (dpDest == nullptr) {
         if (SetDir(destFullDir.c_str(), authRight)) {
             MST_LOG("[CopyDir] SetDir(%s) failed(%d)!", destFullDir.c_str(), errno);
@@ -447,7 +446,7 @@ void CopyDir(const string &srcDir, const string &destDir, const int authRight)
         destFullDir += "/";
     }
 
-    DIR *dpSrc = opendir(path.c_str());
+    DIR* dpSrc = opendir(path.c_str());
     if (dpSrc == nullptr) {
         MST_LOG("[CopyDir] please make sure srcDir(%s) is valid.", srcDir.c_str());
         return;
@@ -471,10 +470,10 @@ void CopyDir(const string &srcDir, const string &destDir, const int authRight)
     MST_LOG("[CopyDir] copy file from %s to %s successfully.", srcDir.c_str(), destDir.c_str());
 }
 
-void CheckFileNumber(const string &filePath, int &fileCount)
+void CheckFileNumber(const string& filePath, int& fileCount)
 {
     std::string cmd = "cd " + filePath + ";ls -l |grep " + "^-" + "|wc -l";
-    FILE *pipe = popen(cmd.c_str(), "r");
+    FILE* pipe = popen(cmd.c_str(), "r");
     if (pipe == nullptr) {
         MST_LOG("Check file number filed.");
         return;
@@ -493,7 +492,7 @@ void CheckFileNumber(const string &filePath, int &fileCount)
 }
 
 // this static method is to compare if the two Value has the same data.
-bool DistributedTestTools::IsValueEquals(const DistributedDB::Value &v1, const DistributedDB::Value &v2)
+bool DistributedTestTools::IsValueEquals(const DistributedDB::Value& v1, const DistributedDB::Value& v2)
 {
     // just return false if the sizes are not the same.
     if (v1.size() != v2.size()) {
@@ -505,8 +504,8 @@ bool DistributedTestTools::IsValueEquals(const DistributedDB::Value &v1, const D
 }
 
 // This static method is for moduleTest of distributed to get KvStoreDelegate with valid ids.
-KvStoreDelegate* DistributedTestTools::GetDelegateSuccess(KvStoreDelegateManager *&outManager,
-    const KvDBParameters &param, const KvOption &optionParam)
+KvStoreDelegate* DistributedTestTools::GetDelegateSuccess(
+    KvStoreDelegateManager*& outManager, const KvDBParameters& param, const KvOption& optionParam)
 {
     MST_LOG("GetDelegateSuccess isEncryptedDb= %d", optionParam.isEncryptedDb);
     SetDir(DIRECTOR);
@@ -516,15 +515,15 @@ KvStoreDelegate* DistributedTestTools::GetDelegateSuccess(KvStoreDelegateManager
 
     // define a Callback to hold the kvStoreDelegate and status.
     DelegateKvMgrCallback delegateKvMgrCallback;
-    function<void(DBStatus, KvStoreDelegate*)> callFunction
-        = bind(&DelegateKvMgrCallback::Callback, &delegateKvMgrCallback, _1, _2);
+    function<void(DBStatus, KvStoreDelegate*)> callFunction =
+        bind(&DelegateKvMgrCallback::Callback, &delegateKvMgrCallback, _1, _2);
 
     // use appid and userid to initialize a kvStoreDelegateManager, and set the default cfg.
     if (outManager != nullptr) {
         delete outManager;
         outManager = nullptr;
     }
-    KvStoreDelegateManager *manager = new (std::nothrow) KvStoreDelegateManager(param.appId, param.userId);
+    KvStoreDelegateManager* manager = new (std::nothrow) KvStoreDelegateManager(param.appId, param.userId);
     if (manager == nullptr) {
         MST_LOG("new delegate failed nullptr.");
         return nullptr;
@@ -555,14 +554,14 @@ KvStoreDelegate* DistributedTestTools::GetDelegateSuccess(KvStoreDelegateManager
         return nullptr;
     }
 
-    MST_LOG("%s GetKvStore success: %s %s %s %d %d", TAG.c_str(),
-        param.storeId.c_str(), param.appId.c_str(), param.userId.c_str(), option.createIfNecessary, option.localOnly);
+    MST_LOG("%s GetKvStore success: %s %s %s %d %d", TAG.c_str(), param.storeId.c_str(), param.appId.c_str(),
+        param.userId.c_str(), option.createIfNecessary, option.localOnly);
     outManager = manager;
     return const_cast<KvStoreDelegate*>(delegate);
 }
 
-KvStoreDelegate* DistributedTestTools::GetDelegateStatus(KvStoreDelegateManager *&outManager, DBStatus &statusReturn,
-    const KvDBParameters &param, const KvOption &optionParam)
+KvStoreDelegate* DistributedTestTools::GetDelegateStatus(KvStoreDelegateManager*& outManager, DBStatus& statusReturn,
+    const KvDBParameters& param, const KvOption& optionParam)
 {
     MST_LOG("Delegate isEncryptedDb : %s", (optionParam.isEncryptedDb ? "true" : "false"));
     SetDir(DIRECTOR);
@@ -572,15 +571,15 @@ KvStoreDelegate* DistributedTestTools::GetDelegateStatus(KvStoreDelegateManager 
 
     // define a Callback to hold the kvStoreDelegate and status.
     DelegateKvMgrCallback delegateKvMgrCallback;
-    function<void(DBStatus, KvStoreDelegate*)> functionCallback
-        = bind(&DelegateKvMgrCallback::Callback, &delegateKvMgrCallback, _1, _2);
+    function<void(DBStatus, KvStoreDelegate*)> functionCallback =
+        bind(&DelegateKvMgrCallback::Callback, &delegateKvMgrCallback, _1, _2);
 
     // use appid and userid to initialize a kvStoreDelegateManager, and set the default cfg.
     if (outManager != nullptr) {
         delete outManager;
         outManager = nullptr;
     }
-    KvStoreDelegateManager *manager = new (std::nothrow) KvStoreDelegateManager(param.appId, param.userId);
+    KvStoreDelegateManager* manager = new (std::nothrow) KvStoreDelegateManager(param.appId, param.userId);
     if (manager == nullptr) {
         MST_LOG("new delegate failed nullptr.");
         return nullptr;
@@ -618,15 +617,15 @@ KvStoreDelegate* DistributedTestTools::GetDelegateStatus(KvStoreDelegateManager 
 }
 
 // This static method is for moduleTest of distributed to try-get KvStoreDelegate with invalid params.
-DBStatus DistributedTestTools::GetDelegateNotGood(KvStoreDelegateManager *&manager, KvStoreDelegate *&outDelegate,
-    const string &storeId, const string &appId, const string &userId, const KvOption &optionParam)
+DBStatus DistributedTestTools::GetDelegateNotGood(KvStoreDelegateManager*& manager, KvStoreDelegate*& outDelegate,
+    const string& storeId, const string& appId, const string& userId, const KvOption& optionParam)
 {
     SetDir(DIRECTOR);
 
     // define a Callback to hold the kvStoreDelegate and status.
     DelegateKvMgrCallback delegateKvMgrCallback;
-    function<void(DBStatus, KvStoreDelegate*)> callFunction
-        = bind(&DelegateKvMgrCallback::Callback, &delegateKvMgrCallback, _1, _2);
+    function<void(DBStatus, KvStoreDelegate*)> callFunction =
+        bind(&DelegateKvMgrCallback::Callback, &delegateKvMgrCallback, _1, _2);
 
     // use appid and userid to initialize a kvStoreDelegateManager, and set the default cfg.
     manager = new (std::nothrow) KvStoreDelegateManager(appId, userId);
@@ -666,21 +665,21 @@ DBStatus DistributedTestTools::GetDelegateNotGood(KvStoreDelegateManager *&manag
 }
 
 // This static method is for moduleTest to put value with kvStoreDelegate.
-DBStatus DistributedTestTools::Put(KvStoreDelegate &kvStoreDelegate, const Key &key, const Value &value)
+DBStatus DistributedTestTools::Put(KvStoreDelegate& kvStoreDelegate, const Key& key, const Value& value)
 {
     return kvStoreDelegate.Put(key, value);
 }
 
 // This static method is for moduleTest to putBatch value with kvStoreDelegate.
-DBStatus DistributedTestTools::PutBatch(KvStoreDelegate &kvStoreDelegate, const vector<Entry> &entries)
+DBStatus DistributedTestTools::PutBatch(KvStoreDelegate& kvStoreDelegate, const vector<Entry>& entries)
 {
     DistributedDB::DBStatus status;
     unsigned int cnt = entries.size();
     int index = 0;
     while (cnt > BATCH_RECORDS) {
         cnt -= BATCH_RECORDS;
-        std::vector<DistributedDB::Entry> entriesBatch(entries.begin() + index * BATCH_RECORDS,
-            entries.begin() + (index + 1) * BATCH_RECORDS);
+        std::vector<DistributedDB::Entry> entriesBatch(
+            entries.begin() + index * BATCH_RECORDS, entries.begin() + (index + 1) * BATCH_RECORDS);
         status = kvStoreDelegate.PutBatch(entriesBatch);
         index++;
         if (status != DBStatus::OK) {
@@ -694,19 +693,19 @@ DBStatus DistributedTestTools::PutBatch(KvStoreDelegate &kvStoreDelegate, const 
 }
 
 // This static method is for moduleTest to delete value with kvStoreDelegate.
-DBStatus DistributedTestTools::Delete(KvStoreDelegate &kvStoreDelegate, const Key &key)
+DBStatus DistributedTestTools::Delete(KvStoreDelegate& kvStoreDelegate, const Key& key)
 {
     return kvStoreDelegate.Delete(key);
 }
 
 // This static method is for moduleTest to deleteBatch value with kvStoreDelegate.
-DBStatus DistributedTestTools::DeleteBatch(KvStoreDelegate &kvStoreDelegate, const vector<Key> &keys)
+DBStatus DistributedTestTools::DeleteBatch(KvStoreDelegate& kvStoreDelegate, const vector<Key>& keys)
 {
     if (keys.size() > BATCH_RECORDS) {
         int cnt = 0;
         std::vector<DistributedDB::Key> keyBatch;
         DistributedDB::DBStatus status;
-        for (const auto &iter : keys) {
+        for (const auto& iter : keys) {
             keyBatch.push_back(iter);
             cnt++;
             if (cnt % BATCH_RECORDS == 0 || cnt == static_cast<int>(keys.size())) {
@@ -724,17 +723,17 @@ DBStatus DistributedTestTools::DeleteBatch(KvStoreDelegate &kvStoreDelegate, con
 }
 
 // This static method is for moduleTest to clear value with kvStoreDelegate.
-DBStatus DistributedTestTools::Clear(KvStoreDelegate &kvStoreDelegate)
+DBStatus DistributedTestTools::Clear(KvStoreDelegate& kvStoreDelegate)
 {
     return kvStoreDelegate.Clear();
 }
 
 // This static method is for moduleTest to try-get snapshot with kvStoreDelegate.
-KvStoreSnapshotDelegate *DistributedTestTools::GetKvStoreSnapshot(KvStoreDelegate &kvStoreDelegate)
+KvStoreSnapshotDelegate* DistributedTestTools::GetKvStoreSnapshot(KvStoreDelegate& kvStoreDelegate)
 {
     DelegateCallback delegateCallback;
-    function<void(DBStatus, KvStoreSnapshotDelegate *)> callFunction
-        = bind(&DelegateCallback::Callback, &delegateCallback, _1, _2);
+    function<void(DBStatus, KvStoreSnapshotDelegate*)> callFunction =
+        bind(&DelegateCallback::Callback, &delegateCallback, _1, _2);
 
     // no need to use obsever, so param1 is nullptr;
     kvStoreDelegate.GetKvStoreSnapshot(nullptr, callFunction);
@@ -743,8 +742,7 @@ KvStoreSnapshotDelegate *DistributedTestTools::GetKvStoreSnapshot(KvStoreDelegat
         MST_LOG("%s Get Callback failed! Status= %d", TAG.c_str(), status);
         return nullptr;
     }
-    KvStoreSnapshotDelegate *snapshot
-        = const_cast<KvStoreSnapshotDelegate *>(delegateCallback.GetKvStoreSnapshot());
+    KvStoreSnapshotDelegate* snapshot = const_cast<KvStoreSnapshotDelegate*>(delegateCallback.GetKvStoreSnapshot());
     if (snapshot == nullptr) {
         MST_LOG("%s Get KvStoreSnapshot null! Status= %d", TAG.c_str(), status);
         return nullptr;
@@ -753,13 +751,13 @@ KvStoreSnapshotDelegate *DistributedTestTools::GetKvStoreSnapshot(KvStoreDelegat
 }
 
 // This static method is for moduleTest to get value with kvStoreDelegate.
-Value DistributedTestTools::Get(KvStoreDelegate &kvStoreDelegate, const Key &key)
+Value DistributedTestTools::Get(KvStoreDelegate& kvStoreDelegate, const Key& key)
 {
     // initialize the result value.
-    Value result = { };
+    Value result = {};
     DelegateCallback delegateCallback;
-    function<void(DBStatus, KvStoreSnapshotDelegate *)> callFunction
-        = bind(&DelegateCallback::Callback, &delegateCallback, _1, _2);
+    function<void(DBStatus, KvStoreSnapshotDelegate*)> callFunction =
+        bind(&DelegateCallback::Callback, &delegateCallback, _1, _2);
     kvStoreDelegate.GetKvStoreSnapshot(nullptr, callFunction);
     DBStatus status = delegateCallback.GetStatus();
     if (status != DBStatus::OK) {
@@ -768,8 +766,7 @@ Value DistributedTestTools::Get(KvStoreDelegate &kvStoreDelegate, const Key &key
     }
 
     // the first Callback's kvStoreDelegate is used to get snapshot.
-    KvStoreSnapshotDelegate *snapshot
-        = const_cast<KvStoreSnapshotDelegate*>(delegateCallback.GetKvStoreSnapshot());
+    KvStoreSnapshotDelegate* snapshot = const_cast<KvStoreSnapshotDelegate*>(delegateCallback.GetKvStoreSnapshot());
     if (snapshot == nullptr) {
         MST_LOG("%s Get snapshot null! Status= %d", TAG.c_str(), status);
         return result;
@@ -777,8 +774,7 @@ Value DistributedTestTools::Get(KvStoreDelegate &kvStoreDelegate, const Key &key
 
     // the second Callback is used in Snapshot.
     KvCallback kvCallback;
-    function < void(DBStatus, Value) > function2
-        = bind(&KvCallback::Callback, &kvCallback, _1, _2);
+    function<void(DBStatus, Value)> function2 = bind(&KvCallback::Callback, &kvCallback, _1, _2);
     snapshot->Get(key, function2);
     status = kvCallback.GetStatus();
     if (status != DBStatus::OK) {
@@ -793,30 +789,28 @@ Value DistributedTestTools::Get(KvStoreDelegate &kvStoreDelegate, const Key &key
     return result;
 }
 
-Value DistributedTestTools::Get(KvStoreSnapshotDelegate &kvStoreSnapshotDelegate, const Key &key)
+Value DistributedTestTools::Get(KvStoreSnapshotDelegate& kvStoreSnapshotDelegate, const Key& key)
 {
     KvCallback kvCallback;
-    function < void(DBStatus, Value) > function2
-        = bind(&KvCallback::Callback, &kvCallback, _1, _2);
+    function<void(DBStatus, Value)> function2 = bind(&KvCallback::Callback, &kvCallback, _1, _2);
     kvStoreSnapshotDelegate.Get(key, function2);
     return kvCallback.GetValue();
 }
 
-vector<Entry> DistributedTestTools::GetEntries(KvStoreSnapshotDelegate &kvStoreSnapshotDelegate, const Key &key)
+vector<Entry> DistributedTestTools::GetEntries(KvStoreSnapshotDelegate& kvStoreSnapshotDelegate, const Key& key)
 {
     KvCallback kvCallback;
-    function<void(DBStatus, vector<Entry>)> function2
-        = bind(&KvCallback::CallbackPrefix, &kvCallback, _1, _2);
+    function<void(DBStatus, vector<Entry>)> function2 = bind(&KvCallback::CallbackPrefix, &kvCallback, _1, _2);
     kvStoreSnapshotDelegate.GetEntries(key, function2);
     return kvCallback.GetValueVector();
 }
 
 // This static method is for moduleTest to get values with kvStoreDelegate and keyPrefix.
-vector<Entry> DistributedTestTools::GetEntries(KvStoreDelegate &kvStoreDelegate, const Key &keyPrefix)
+vector<Entry> DistributedTestTools::GetEntries(KvStoreDelegate& kvStoreDelegate, const Key& keyPrefix)
 {
     DelegateCallback delegateCallback;
-    function<void(DBStatus, KvStoreSnapshotDelegate *)> callFunction
-        = bind(&DelegateCallback::Callback, &delegateCallback, _1, _2);
+    function<void(DBStatus, KvStoreSnapshotDelegate*)> callFunction =
+        bind(&DelegateCallback::Callback, &delegateCallback, _1, _2);
     kvStoreDelegate.GetKvStoreSnapshot(nullptr, callFunction);
     DBStatus status = delegateCallback.GetStatus();
     if (status != DBStatus::OK) {
@@ -824,8 +818,7 @@ vector<Entry> DistributedTestTools::GetEntries(KvStoreDelegate &kvStoreDelegate,
         return {};
     }
 
-    KvStoreSnapshotDelegate *snapshot
-        = const_cast<KvStoreSnapshotDelegate*>(delegateCallback.GetKvStoreSnapshot());
+    KvStoreSnapshotDelegate* snapshot = const_cast<KvStoreSnapshotDelegate*>(delegateCallback.GetKvStoreSnapshot());
     if (snapshot == nullptr) {
         MST_LOG("%s Get snapshot null! Status= %d", TAG.c_str(), status);
         return {};
@@ -846,7 +839,7 @@ vector<Entry> DistributedTestTools::GetEntries(KvStoreDelegate &kvStoreDelegate,
     return kvCallback.GetValueVector();
 }
 
-void TickTock(steady_clock::time_point &tick, double &duration)
+void TickTock(steady_clock::time_point& tick, double& duration)
 {
     steady_clock::time_point tock = steady_clock::now();
     auto durate = duration_cast<microseconds>(tock - tick);
@@ -854,7 +847,7 @@ void TickTock(steady_clock::time_point &tick, double &duration)
     duration = static_cast<double>(durate.count());
 }
 
-bool TickTock1(steady_clock::time_point &tick, int putGetTimes, double &duration)
+bool TickTock1(steady_clock::time_point& tick, int putGetTimes, double& duration)
 {
     if (putGetTimes <= 0) {
         MST_LOG("putGetTimes is 0!");
@@ -865,15 +858,15 @@ bool TickTock1(steady_clock::time_point &tick, int putGetTimes, double &duration
     return true;
 }
 
-void GetSysInfo(DistributedTestSysInfo &si, SeqNo seqNo)
+void GetSysInfo(DistributedTestSysInfo& si, SeqNo seqNo)
 {
     si.GetSysMemOccpy(seqNo);
     si.GetSysCpuUsage(seqNo, DEFAULT_INTEVAL);
     si.GetSysCurrentPower(seqNo, DEFAULT_COUNT, DEFAULT_INTEVAL);
 }
 
-void CheckBeforeOpenDB(bool getSysInfo, steady_clock::time_point &tick,
-    vector<Entry> data1, vector<Key> keys, DistributedTestSysInfo &si)
+void CheckBeforeOpenDB(
+    bool getSysInfo, steady_clock::time_point& tick, vector<Entry> data1, vector<Key> keys, DistributedTestSysInfo& si)
 {
     if (!getSysInfo) {
         MST_LOG("[gen data]:%zu, %zu.", data1.size(), keys.size());
@@ -884,8 +877,7 @@ void CheckBeforeOpenDB(bool getSysInfo, steady_clock::time_point &tick,
     }
 }
 
-void CheckAfterOperateDB(bool getSysInfo, steady_clock::time_point &tick,
-    double &duration, DistributedTestSysInfo &si)
+void CheckAfterOperateDB(bool getSysInfo, steady_clock::time_point& tick, double& duration, DistributedTestSysInfo& si)
 {
     if (!getSysInfo) {
         TickTock(tick, duration);
@@ -897,8 +889,8 @@ void CheckAfterOperateDB(bool getSysInfo, steady_clock::time_point &tick,
     }
 }
 
-void PutDuration(steady_clock::time_point &tick, PerformanceData &performanceData,
-    int keyLength, DistributedTestSysInfo &si)
+void PutDuration(
+    steady_clock::time_point& tick, PerformanceData& performanceData, int keyLength, DistributedTestSysInfo& si)
 {
     bool getSysInfo = performanceData.getSysInfo;
     int putGetTimes = performanceData.putGetTimes;
@@ -906,8 +898,8 @@ void PutDuration(steady_clock::time_point &tick, PerformanceData &performanceDat
     if (!getSysInfo) {
         TickTock(tick, duration);
         performanceData.putDuration = duration / putGetTimes;
-        MST_LOG("[time calculator]put first [%d]keys,\tvalue[%dB-length],\tcost[%fus],\tper[%fus].",
-            putGetTimes, keyLength, duration, performanceData.putDuration);
+        MST_LOG("[time calculator]put first [%d]keys,\tvalue[%dB-length],\tcost[%fus],\tper[%fus].", putGetTimes,
+            keyLength, duration, performanceData.putDuration);
         TickTock(tick, duration);
     } else {
         MST_LOG("System info after inserting records, or before querying records:");
@@ -916,8 +908,8 @@ void PutDuration(steady_clock::time_point &tick, PerformanceData &performanceDat
     }
 }
 
-void ReadDuration(steady_clock::time_point &tick, PerformanceData &performanceData,
-    int keyLength, DistributedTestSysInfo &si)
+void ReadDuration(
+    steady_clock::time_point& tick, PerformanceData& performanceData, int keyLength, DistributedTestSysInfo& si)
 {
     bool getSysInfo = performanceData.getSysInfo;
     int putGetTimes = performanceData.putGetTimes;
@@ -925,8 +917,8 @@ void ReadDuration(steady_clock::time_point &tick, PerformanceData &performanceDa
     if (!getSysInfo) {
         TickTock(tick, duration);
         performanceData.readPutDuration = duration / putGetTimes;
-        MST_LOG("[time calculator]get first [%d]keys,\tvalue[%dB-length],\tcost[%fus],\tper[%fus].",
-            putGetTimes, keyLength, duration, performanceData.readPutDuration);
+        MST_LOG("[time calculator]get first [%d]keys,\tvalue[%dB-length],\tcost[%fus],\tper[%fus].", putGetTimes,
+            keyLength, duration, performanceData.readPutDuration);
         TickTock(tick, duration);
     } else {
         MST_LOG("System info after querying records, or before updating records:");
@@ -935,8 +927,8 @@ void ReadDuration(steady_clock::time_point &tick, PerformanceData &performanceDa
     }
 }
 
-void UpdateDuration(steady_clock::time_point &tick, PerformanceData &performanceData,
-    int keyLength, DistributedTestSysInfo &si)
+void UpdateDuration(
+    steady_clock::time_point& tick, PerformanceData& performanceData, int keyLength, DistributedTestSysInfo& si)
 {
     bool getSysInfo = performanceData.getSysInfo;
     int putGetTimes = performanceData.putGetTimes;
@@ -944,8 +936,8 @@ void UpdateDuration(steady_clock::time_point &tick, PerformanceData &performance
     if (!getSysInfo) {
         TickTock(tick, duration);
         performanceData.updateDuration = duration / putGetTimes;
-        MST_LOG("[time calculator]put second [%d]keys,\tvalue[%dB-length],\tcost[%fus],\tper[%fus].",
-            putGetTimes, keyLength, duration, performanceData.updateDuration);
+        MST_LOG("[time calculator]put second [%d]keys,\tvalue[%dB-length],\tcost[%fus],\tper[%fus].", putGetTimes,
+            keyLength, duration, performanceData.updateDuration);
         TickTock(tick, duration);
     } else {
         MST_LOG("System info after updating records, or before querying records one by one:");
@@ -954,8 +946,8 @@ void UpdateDuration(steady_clock::time_point &tick, PerformanceData &performance
     }
 }
 
-void ReadUpdateDuration(steady_clock::time_point &tick, PerformanceData &performanceData,
-    int keyLength, DistributedTestSysInfo &si)
+void ReadUpdateDuration(
+    steady_clock::time_point& tick, PerformanceData& performanceData, int keyLength, DistributedTestSysInfo& si)
 {
     bool getSysInfo = performanceData.getSysInfo;
     int putGetTimes = performanceData.putGetTimes;
@@ -963,8 +955,8 @@ void ReadUpdateDuration(steady_clock::time_point &tick, PerformanceData &perform
     if (!getSysInfo) {
         TickTock(tick, duration);
         performanceData.readUpdateDuration = duration / putGetTimes;
-        MST_LOG("[time calculator]get second [%d]keys,\tvalue[%dB-length],\tcost[%fus],\tper[%fus].",
-            putGetTimes, keyLength, duration, performanceData.readUpdateDuration);
+        MST_LOG("[time calculator]get second [%d]keys,\tvalue[%dB-length],\tcost[%fus],\tper[%fus].", putGetTimes,
+            keyLength, duration, performanceData.readUpdateDuration);
         TickTock(tick, duration);
     } else {
         MST_LOG("System info after querying records one by one, or before deleting records one by one:");
@@ -973,8 +965,8 @@ void ReadUpdateDuration(steady_clock::time_point &tick, PerformanceData &perform
     }
 }
 
-void ClearDuration(steady_clock::time_point &tick, PerformanceData &performanceData,
-    int keyLength, DistributedTestSysInfo &si)
+void ClearDuration(
+    steady_clock::time_point& tick, PerformanceData& performanceData, int keyLength, DistributedTestSysInfo& si)
 {
     bool getSysInfo = performanceData.getSysInfo;
     int putGetTimes = performanceData.putGetTimes;
@@ -982,8 +974,8 @@ void ClearDuration(steady_clock::time_point &tick, PerformanceData &performanceD
     if (!getSysInfo) {
         TickTock(tick, duration);
         performanceData.deleteDuration = duration / putGetTimes;
-        MST_LOG("[time calculator]delete [%d]keys,\tvalue[%dB-length],\tcost[%fus],\tper[%fus].",
-            putGetTimes, keyLength, duration, performanceData.deleteDuration);
+        MST_LOG("[time calculator]delete [%d]keys,\tvalue[%dB-length],\tcost[%fus],\tper[%fus].", putGetTimes,
+            keyLength, duration, performanceData.deleteDuration);
         TickTock(tick, duration);
     } else {
         MST_LOG("System info after deleting records one by one, or before closing a db:");
@@ -992,7 +984,7 @@ void ClearDuration(steady_clock::time_point &tick, PerformanceData &performanceD
     }
 }
 
-bool DistributedTestTools::CalculateOpenPerformance(PerformanceData &performanceData)
+bool DistributedTestTools::CalculateOpenPerformance(PerformanceData& performanceData)
 {
     int putGetTimes = performanceData.putGetTimes;
     int keyLength = performanceData.keyLength;
@@ -1006,8 +998,8 @@ bool DistributedTestTools::CalculateOpenPerformance(PerformanceData &performance
 
     CheckBeforeOpenDB(getSysInfo, tick, data1, keys, si);
     // print the opened time.
-    KvStoreDelegate *store1 = nullptr;
-    KvStoreDelegateManager *manager = nullptr;
+    KvStoreDelegate* store1 = nullptr;
+    KvStoreDelegateManager* manager = nullptr;
 
     KvOption option = g_kvOption;
     option.localOnly = performanceData.isLocal;
@@ -1032,7 +1024,7 @@ bool DistributedTestTools::CalculateOpenPerformance(PerformanceData &performance
     return true;
 }
 
-bool DistributedTestTools::CalculateInsertPerformance(PerformanceData &performanceData)
+bool DistributedTestTools::CalculateInsertPerformance(PerformanceData& performanceData)
 {
     int putGetTimes = performanceData.putGetTimes;
     int keyLength = performanceData.keyLength;
@@ -1044,11 +1036,11 @@ bool DistributedTestTools::CalculateInsertPerformance(PerformanceData &performan
 
     vector<Entry> data1 = GenRanKeyVal(putGetTimes, keyLength, valueLength, 'a');
     vector<Key> keys = GetKeysFromEntries(data1, false);
-    vector< vector<Entry> > groupEntries = GetGroupEntries(data1, BATCH_RECORDS, valueLength, 'a');
+    vector<vector<Entry>> groupEntries = GetGroupEntries(data1, BATCH_RECORDS, valueLength, 'a');
     CheckBeforeOpenDB(getSysInfo, tick, data1, keys, si);
 
-    KvStoreDelegate *store1 = nullptr;
-    KvStoreDelegateManager *manager = nullptr;
+    KvStoreDelegate* store1 = nullptr;
+    KvStoreDelegateManager* manager = nullptr;
 
     KvOption option = g_kvOption;
     option.localOnly = performanceData.isLocal;
@@ -1084,7 +1076,7 @@ bool DistributedTestTools::CalculateInsertPerformance(PerformanceData &performan
     return true;
 }
 
-bool DistributedTestTools::CalculateGetPutPerformance(PerformanceData &performanceData)
+bool DistributedTestTools::CalculateGetPutPerformance(PerformanceData& performanceData)
 {
     int putGetTimes = performanceData.putGetTimes;
     int keyLength = performanceData.keyLength;
@@ -1100,8 +1092,8 @@ bool DistributedTestTools::CalculateGetPutPerformance(PerformanceData &performan
     CheckBeforeOpenDB(getSysInfo, tick, data1, keys, si);
 
     // print the get put time.
-    KvStoreDelegate *store1 = nullptr;
-    KvStoreDelegateManager *manager = nullptr;
+    KvStoreDelegate* store1 = nullptr;
+    KvStoreDelegateManager* manager = nullptr;
 
     KvOption option = g_kvOption;
     option.localOnly = performanceData.isLocal;
@@ -1109,8 +1101,8 @@ bool DistributedTestTools::CalculateGetPutPerformance(PerformanceData &performan
     if (store1 == nullptr) {
         return false;
     }
-    KvStoreSnapshotDelegate *snapShot = DistributedTestTools::GetKvStoreSnapshot(*store1);
-    if (snapShot == nullptr)  {
+    KvStoreSnapshotDelegate* snapShot = DistributedTestTools::GetKvStoreSnapshot(*store1);
+    if (snapShot == nullptr) {
         return false;
     }
     if (getBatch) {
@@ -1139,7 +1131,7 @@ bool DistributedTestTools::CalculateGetPutPerformance(PerformanceData &performan
     return true;
 }
 
-bool DistributedTestTools::CalculateUpdatePerformance(PerformanceData &performanceData)
+bool DistributedTestTools::CalculateUpdatePerformance(PerformanceData& performanceData)
 {
     int putGetTimes = performanceData.putGetTimes;
     int keyLength = performanceData.keyLength;
@@ -1153,12 +1145,12 @@ bool DistributedTestTools::CalculateUpdatePerformance(PerformanceData &performan
     vector<Key> keys = GetKeysFromEntries(data1, false);
     Value updateVal;
     updateVal.assign(valueLength, 'b');
-    vector< vector<Entry> > groupEntriesUp = GetGroupEntries(data1, BATCH_RECORDS, valueLength, 'b');
+    vector<vector<Entry>> groupEntriesUp = GetGroupEntries(data1, BATCH_RECORDS, valueLength, 'b');
     CheckBeforeOpenDB(getSysInfo, tick, data1, keys, si);
 
     // print the update time.
-    KvStoreDelegate *store1 = nullptr;
-    KvStoreDelegateManager *manager = nullptr;
+    KvStoreDelegate* store1 = nullptr;
+    KvStoreDelegateManager* manager = nullptr;
 
     KvOption option = g_kvOption;
     option.localOnly = performanceData.isLocal;
@@ -1192,7 +1184,7 @@ bool DistributedTestTools::CalculateUpdatePerformance(PerformanceData &performan
     return true;
 }
 
-bool DistributedTestTools::CalculateGetUpdatePerformance(PerformanceData &performanceData)
+bool DistributedTestTools::CalculateGetUpdatePerformance(PerformanceData& performanceData)
 {
     int putGetTimes = performanceData.putGetTimes;
     int keyLength = performanceData.keyLength;
@@ -1207,8 +1199,8 @@ bool DistributedTestTools::CalculateGetUpdatePerformance(PerformanceData &perfor
     CheckBeforeOpenDB(getSysInfo, tick, data1, keys, si);
 
     // print the get update time.
-    KvStoreDelegate *store1 = nullptr;
-    KvStoreDelegateManager *manager = nullptr;
+    KvStoreDelegate* store1 = nullptr;
+    KvStoreDelegateManager* manager = nullptr;
 
     KvOption option = g_kvOption;
     option.localOnly = performanceData.isLocal;
@@ -1216,8 +1208,8 @@ bool DistributedTestTools::CalculateGetUpdatePerformance(PerformanceData &perfor
     if (store1 == nullptr) {
         return false;
     }
-    KvStoreSnapshotDelegate *snapShot = DistributedTestTools::GetKvStoreSnapshot(*store1);
-    if (snapShot == nullptr)  {
+    KvStoreSnapshotDelegate* snapShot = DistributedTestTools::GetKvStoreSnapshot(*store1);
+    if (snapShot == nullptr) {
         return false;
     }
     for (auto key = keys.begin(); key != keys.end(); ++key) {
@@ -1241,7 +1233,7 @@ bool DistributedTestTools::CalculateGetUpdatePerformance(PerformanceData &perfor
     return true;
 }
 
-bool DistributedTestTools::CalculateUseClearPerformance(PerformanceData &performanceData)
+bool DistributedTestTools::CalculateUseClearPerformance(PerformanceData& performanceData)
 {
     int putGetTimes = performanceData.putGetTimes;
     int keyLength = performanceData.keyLength;
@@ -1257,8 +1249,8 @@ bool DistributedTestTools::CalculateUseClearPerformance(PerformanceData &perform
     CheckBeforeOpenDB(getSysInfo, tick, data1, keys, si);
 
     // print the get update time.
-    KvStoreDelegate *store1 = nullptr;
-    KvStoreDelegateManager *manager = nullptr;
+    KvStoreDelegate* store1 = nullptr;
+    KvStoreDelegateManager* manager = nullptr;
 
     KvOption option = g_kvOption;
     option.localOnly = performanceData.isLocal;
@@ -1289,7 +1281,7 @@ bool DistributedTestTools::CalculateUseClearPerformance(PerformanceData &perform
     return true;
 }
 
-bool DistributedTestTools::CloseAndRelease(KvStoreDelegateManager *&manager, KvStoreDelegate *&delegate)
+bool DistributedTestTools::CloseAndRelease(KvStoreDelegateManager*& manager, KvStoreDelegate*& delegate)
 {
     bool result = true;
     DBStatus status;
@@ -1307,7 +1299,7 @@ bool DistributedTestTools::CloseAndRelease(KvStoreDelegateManager *&manager, KvS
     return result;
 }
 
-bool DistributedTestTools::CloseAndRelease(KvStoreDelegateManager *&manager, KvStoreNbDelegate *&delegate)
+bool DistributedTestTools::CloseAndRelease(KvStoreDelegateManager*& manager, KvStoreNbDelegate*& delegate)
 {
     bool result = true;
     if (delegate != nullptr && manager != nullptr) {
@@ -1322,7 +1314,7 @@ bool DistributedTestTools::CloseAndRelease(KvStoreDelegateManager *&manager, KvS
     return result;
 }
 
-bool DistributedTestTools::VerifyDbRecordCnt(KvStoreNbDelegate *&delegate, unsigned int recordCnt, bool isLocal)
+bool DistributedTestTools::VerifyDbRecordCnt(KvStoreNbDelegate*& delegate, unsigned int recordCnt, bool isLocal)
 {
     if (delegate == nullptr) {
         MST_LOG("The delegate is nullptr!");
@@ -1346,8 +1338,8 @@ bool DistributedTestTools::VerifyDbRecordCnt(KvStoreNbDelegate *&delegate, unsig
     }
 }
 
-bool DistributedTestTools::VerifyRecordsInDb(DistributedDB::KvStoreNbDelegate *&delegate,
-    std::vector<DistributedDB::Entry> &entriesExpected, const std::vector<uint8_t> &keyPrefix, bool isLocal)
+bool DistributedTestTools::VerifyRecordsInDb(DistributedDB::KvStoreNbDelegate*& delegate,
+    std::vector<DistributedDB::Entry>& entriesExpected, const std::vector<uint8_t>& keyPrefix, bool isLocal)
 {
     DBStatus status = OK;
     vector<Entry> entries;
@@ -1365,14 +1357,14 @@ bool DistributedTestTools::VerifyRecordsInDb(DistributedDB::KvStoreNbDelegate *&
     return false;
 }
 
-void ReleaseSqliteResource(sqlite3_stmt *&statement, sqlite3 *&db)
+void ReleaseSqliteResource(sqlite3_stmt*& statement, sqlite3*& db)
 {
     sqlite3_finalize(statement);
     statement = nullptr;
     sqlite3_close(db);
 }
 
-bool SqliteBindToStatement(sqlite3_stmt *&statement, sqlite3 *&db, std::vector<DistributedDB::Key> &sqlParam)
+bool SqliteBindToStatement(sqlite3_stmt*& statement, sqlite3*& db, std::vector<DistributedDB::Key>& sqlParam)
 {
     int errCode = 0;
     for (unsigned int index = 0; index < sqlParam.size(); index++) {
@@ -1391,15 +1383,14 @@ bool SqliteBindToStatement(sqlite3_stmt *&statement, sqlite3 *&db, std::vector<D
     return true;
 }
 
-static bool SetSQLiteKey(sqlite3 *db, const std::vector<uint8_t> &passwd)
+static bool SetSQLiteKey(sqlite3* db, const std::vector<uint8_t>& passwd)
 {
-    int errCode = sqlite3_key(db, static_cast<const void *>(passwd.data()),
-                              static_cast<int>(passwd.size()));
+    int errCode = sqlite3_key(db, static_cast<const void*>(passwd.data()), static_cast<int>(passwd.size()));
     if (errCode != SQLITE_OK) {
         MST_LOG("[DistributedTestTools::SetSQLiteKey] sqlite3_key failed: %d", errCode);
         return false;
     }
-    char *errMsg = nullptr;
+    char* errMsg = nullptr;
     bool result = false;
     errCode = sqlite3_exec(db, CIPHER_CONFIG_SQL.c_str(), nullptr, nullptr, &errMsg);
     if (errCode != SQLITE_OK) {
@@ -1421,10 +1412,10 @@ END:
     return result;
 }
 
-bool DistributedTestTools::GetRecordCntByKey(const std::string &dbName,
-    const std::string &strSql, std::vector<DistributedDB::Key> &sqlParam, KvOption &option, int &count)
+bool DistributedTestTools::GetRecordCntByKey(const std::string& dbName, const std::string& strSql,
+    std::vector<DistributedDB::Key>& sqlParam, KvOption& option, int& count)
 {
-    sqlite3 *db = nullptr;
+    sqlite3* db = nullptr;
     std::string dbOpenName = dbName;
     uint64_t flag = SQLITE_OPEN_URI | SQLITE_OPEN_READWRITE;
     int errCode = sqlite3_open_v2(dbOpenName.c_str(), &db, flag, nullptr);
@@ -1441,7 +1432,7 @@ bool DistributedTestTools::GetRecordCntByKey(const std::string &dbName,
         }
     }
 
-    sqlite3_stmt *statement = nullptr;
+    sqlite3_stmt* statement = nullptr;
     errCode = sqlite3_prepare(db, strSql.c_str(), -1, &statement, nullptr);
     if (errCode != SQLITE_OK) {
         MST_LOG("[DistributedTestTools::GetRecordCntByKey] sqlite3_prepare failed: %d", errCode);
@@ -1465,10 +1456,10 @@ bool DistributedTestTools::GetRecordCntByKey(const std::string &dbName,
     return true;
 }
 
-bool DistributedTestTools::QuerySpecifiedData(const std::string &dbName,
-    const std::string &strSql, EncrypteAttribute &attribute, int &count)
+bool DistributedTestTools::QuerySpecifiedData(
+    const std::string& dbName, const std::string& strSql, EncrypteAttribute& attribute, int& count)
 {
-    sqlite3 *db = nullptr;
+    sqlite3* db = nullptr;
     std::string dbOpenName = dbName;
     uint64_t flag = SQLITE_OPEN_URI | SQLITE_OPEN_READWRITE;
     int nResult = sqlite3_open_v2(dbOpenName.c_str(), &db, flag, nullptr);
@@ -1485,7 +1476,7 @@ bool DistributedTestTools::QuerySpecifiedData(const std::string &dbName,
         }
     }
 
-    sqlite3_stmt *statement = nullptr;
+    sqlite3_stmt* statement = nullptr;
     nResult = sqlite3_prepare(db, strSql.c_str(), -1, &statement, nullptr);
     if (nResult != SQLITE_OK) {
         MST_LOG("[sqlite3_prepare] failed %d.", nResult);
@@ -1510,8 +1501,8 @@ bool DistributedTestTools::QuerySpecifiedData(const std::string &dbName,
     return true;
 }
 
-bool DistributedTestTools::RepeatCheckAsyncResult(const std::function<bool(void)> &inPred, int repeatLimit,
-    uint32_t repeatInterval)
+bool DistributedTestTools::RepeatCheckAsyncResult(
+    const std::function<bool(void)>& inPred, int repeatLimit, uint32_t repeatInterval)
 {
     int limit = repeatLimit;
     while (limit != 0) {
@@ -1527,21 +1518,21 @@ bool DistributedTestTools::RepeatCheckAsyncResult(const std::function<bool(void)
     return false;
 }
 
-bool DistributedTestTools::CompareKey(const Entry &entry1, const Entry &entry2)
+bool DistributedTestTools::CompareKey(const Entry& entry1, const Entry& entry2)
 {
     return entry1.key < entry2.key;
 }
-void DistributedTestTools::CopyFile(const string &srcFile, const string &destFile)
+void DistributedTestTools::CopyFile(const string& srcFile, const string& destFile)
 {
     int len = 0;
     char buff[BUF_LEN] = { 0 };
 
-    FILE *pIn = fopen(srcFile.c_str(), "r");
+    FILE* pIn = fopen(srcFile.c_str(), "r");
     if (pIn == nullptr) {
         MST_LOG("Open srcFile failed!");
         return;
     }
-    FILE *pOut = fopen(destFile.c_str(), "w");
+    FILE* pOut = fopen(destFile.c_str(), "w");
     if (pOut == nullptr) {
         MST_LOG("Open destFile failed!");
         fclose(pIn);
@@ -1555,8 +1546,8 @@ void DistributedTestTools::CopyFile(const string &srcFile, const string &destFil
     fclose(pIn);
 }
 
-void TransactionBeforOpenDB(bool getSysInfo, steady_clock::time_point &tick,
-    vector<Entry> &data1, vector<Key> &keys, DistributedTestSysInfo &si)
+void TransactionBeforOpenDB(bool getSysInfo, steady_clock::time_point& tick, vector<Entry>& data1, vector<Key>& keys,
+    DistributedTestSysInfo& si)
 {
     if (!getSysInfo) {
         MST_LOG("[gen data]:%zu, %zu.", data1.size(), keys.size());
@@ -1567,8 +1558,8 @@ void TransactionBeforOpenDB(bool getSysInfo, steady_clock::time_point &tick,
     }
 }
 
-void TransactionAfterOpenDB(bool getSysInfo, steady_clock::time_point &tick,
-    PerformanceData &performanceData, DistributedTestSysInfo &si)
+void TransactionAfterOpenDB(
+    bool getSysInfo, steady_clock::time_point& tick, PerformanceData& performanceData, DistributedTestSysInfo& si)
 {
     if (!getSysInfo) {
         TickTock(tick, performanceData.openDuration);
@@ -1580,16 +1571,15 @@ void TransactionAfterOpenDB(bool getSysInfo, steady_clock::time_point &tick,
     }
 }
 
-void TransactionAfterPutData(steady_clock::time_point &tick, PerformanceData &performanceData,
-    int keyLength, DistributedTestSysInfo &si)
+void TransactionAfterPutData(
+    steady_clock::time_point& tick, PerformanceData& performanceData, int keyLength, DistributedTestSysInfo& si)
 {
     bool getSysInfo = performanceData.getSysInfo;
     int putGetTimes = performanceData.putGetTimes;
     if (!getSysInfo) {
         if (!TickTock1(tick, putGetTimes, performanceData.putDuration)) {
-            MST_LOG("[time calculator]put first [%d]keys,\tvalue[%dB-length],\tcost[%fus],\tper[%fus].",
-                putGetTimes, keyLength, (performanceData.putDuration) * putGetTimes,
-                performanceData.putDuration);
+            MST_LOG("[time calculator]put first [%d]keys,\tvalue[%dB-length],\tcost[%fus],\tper[%fus].", putGetTimes,
+                keyLength, (performanceData.putDuration) * putGetTimes, performanceData.putDuration);
         }
     } else {
         MST_LOG("System info after inserting records of a transaction, or before querying records one by one:");
@@ -1598,16 +1588,15 @@ void TransactionAfterPutData(steady_clock::time_point &tick, PerformanceData &pe
     }
 }
 
-void TransactionAfterQueryPutData(steady_clock::time_point &tick, PerformanceData &performanceData,
-    int keyLength, DistributedTestSysInfo &si)
+void TransactionAfterQueryPutData(
+    steady_clock::time_point& tick, PerformanceData& performanceData, int keyLength, DistributedTestSysInfo& si)
 {
     bool getSysInfo = performanceData.getSysInfo;
     int putGetTimes = performanceData.putGetTimes;
     if (!getSysInfo) {
         if (!TickTock1(tick, putGetTimes, performanceData.readPutDuration)) {
-            MST_LOG("[time calculator]get first [%d]keys,\tvalue[%dB-length],\tcost[%fus],\tper[%fus].",
-                putGetTimes, keyLength, (performanceData.readPutDuration) * putGetTimes,
-                performanceData.readPutDuration);
+            MST_LOG("[time calculator]get first [%d]keys,\tvalue[%dB-length],\tcost[%fus],\tper[%fus].", putGetTimes,
+                keyLength, (performanceData.readPutDuration) * putGetTimes, performanceData.readPutDuration);
         }
     } else {
         MST_LOG("System info after querying records one by one, or before updating records in a transaction:");
@@ -1616,16 +1605,15 @@ void TransactionAfterQueryPutData(steady_clock::time_point &tick, PerformanceDat
     }
 }
 
-void TransactionAfterUpdateData(steady_clock::time_point &tick, PerformanceData &performanceData,
-    int keyLength, DistributedTestSysInfo &si)
+void TransactionAfterUpdateData(
+    steady_clock::time_point& tick, PerformanceData& performanceData, int keyLength, DistributedTestSysInfo& si)
 {
     bool getSysInfo = performanceData.getSysInfo;
     int putGetTimes = performanceData.putGetTimes;
     if (!getSysInfo) {
         if (!TickTock1(tick, putGetTimes, performanceData.updateDuration)) {
-            MST_LOG("[time calculator]put second [%d]keys,\tvalue[%dB-length],\tcost[%fus],\tper[%fus].",
-                putGetTimes, keyLength, (performanceData.updateDuration) * putGetTimes,
-                performanceData.updateDuration);
+            MST_LOG("[time calculator]put second [%d]keys,\tvalue[%dB-length],\tcost[%fus],\tper[%fus].", putGetTimes,
+                keyLength, (performanceData.updateDuration) * putGetTimes, performanceData.updateDuration);
         }
     } else {
         MST_LOG("System info after updating records in a transaction, or before updating records one by one:");
@@ -1634,16 +1622,15 @@ void TransactionAfterUpdateData(steady_clock::time_point &tick, PerformanceData 
     }
 }
 
-void TransactionAfterQueryUpdateData(steady_clock::time_point &tick, PerformanceData &performanceData,
-    int keyLength, DistributedTestSysInfo &si)
+void TransactionAfterQueryUpdateData(
+    steady_clock::time_point& tick, PerformanceData& performanceData, int keyLength, DistributedTestSysInfo& si)
 {
     bool getSysInfo = performanceData.getSysInfo;
     int putGetTimes = performanceData.putGetTimes;
     if (!getSysInfo) {
         if (!TickTock1(tick, putGetTimes, performanceData.readUpdateDuration)) {
-            MST_LOG("[time calculator]get second [%d]keys,\tvalue[%dB-length],\tcost[%fus],\tper[%fus].",
-                putGetTimes, keyLength, (performanceData.readUpdateDuration) * putGetTimes,
-                performanceData.readUpdateDuration);
+            MST_LOG("[time calculator]get second [%d]keys,\tvalue[%dB-length],\tcost[%fus],\tper[%fus].", putGetTimes,
+                keyLength, (performanceData.readUpdateDuration) * putGetTimes, performanceData.readUpdateDuration);
         }
     } else {
         MST_LOG("System info after updating records one by one, or before deleting records in a transaction:");
@@ -1652,16 +1639,15 @@ void TransactionAfterQueryUpdateData(steady_clock::time_point &tick, Performance
     }
 }
 
-void TransactionAfterDeleteData(steady_clock::time_point &tick, PerformanceData &performanceData,
-    int keyLength, DistributedTestSysInfo &si)
+void TransactionAfterDeleteData(
+    steady_clock::time_point& tick, PerformanceData& performanceData, int keyLength, DistributedTestSysInfo& si)
 {
     bool getSysInfo = performanceData.getSysInfo;
     int putGetTimes = performanceData.putGetTimes;
     if (!getSysInfo) {
         if (!TickTock1(tick, putGetTimes, performanceData.deleteDuration)) {
-            MST_LOG("[time calculator]delete [%d]keys,\tvalue[%dB-length],\tcost[%fus],\tper[%fus].",
-                putGetTimes, keyLength, (performanceData.deleteDuration) * putGetTimes,
-                performanceData.deleteDuration);
+            MST_LOG("[time calculator]delete [%d]keys,\tvalue[%dB-length],\tcost[%fus],\tper[%fus].", putGetTimes,
+                keyLength, (performanceData.deleteDuration) * putGetTimes, performanceData.deleteDuration);
         }
     } else {
         MST_LOG("System info after deleting records in a transaction, or before closing a db:");
@@ -1670,8 +1656,8 @@ void TransactionAfterDeleteData(steady_clock::time_point &tick, PerformanceData 
     }
 }
 
-void TransactionAfterCloseDB(steady_clock::time_point &tick, PerformanceData &performanceData,
-    DistributedTestSysInfo &si)
+void TransactionAfterCloseDB(
+    steady_clock::time_point& tick, PerformanceData& performanceData, DistributedTestSysInfo& si)
 {
     bool getSysInfo = performanceData.getSysInfo;
     int putGetTimes = performanceData.putGetTimes;
@@ -1686,7 +1672,7 @@ void TransactionAfterCloseDB(steady_clock::time_point &tick, PerformanceData &pe
     }
 }
 
-bool BeginTransaction1(vector<Entry> &data1, KvStoreDelegate *store1)
+bool BeginTransaction1(vector<Entry>& data1, KvStoreDelegate* store1)
 {
     bool result = true;
     result = result && (store1->StartTransaction() == DBStatus::OK);
@@ -1697,7 +1683,7 @@ bool BeginTransaction1(vector<Entry> &data1, KvStoreDelegate *store1)
     return result;
 }
 
-bool BeginTransaction2(vector<Entry> &data1, KvStoreDelegate *store1, Value updateVal)
+bool BeginTransaction2(vector<Entry>& data1, KvStoreDelegate* store1, Value updateVal)
 {
     bool result = true;
     result = result && (store1->StartTransaction() == DBStatus::OK);
@@ -1708,7 +1694,7 @@ bool BeginTransaction2(vector<Entry> &data1, KvStoreDelegate *store1, Value upda
     return result;
 }
 
-bool BeginTransaction3(KvStoreDelegate *store1, vector<Key> &keys)
+bool BeginTransaction3(KvStoreDelegate* store1, vector<Key>& keys)
 {
     bool result = true;
     result = result && (store1->StartTransaction() == DBStatus::OK);
@@ -1719,7 +1705,7 @@ bool BeginTransaction3(KvStoreDelegate *store1, vector<Key> &keys)
     return result;
 }
 
-bool CheckSnapShot1(KvStoreSnapshotDelegate *snapShot, KvStoreDelegate *store1, vector<Key> &keys)
+bool CheckSnapShot1(KvStoreSnapshotDelegate* snapShot, KvStoreDelegate* store1, vector<Key>& keys)
 {
     if (snapShot == nullptr) {
         return false;
@@ -1732,10 +1718,10 @@ bool CheckSnapShot1(KvStoreSnapshotDelegate *snapShot, KvStoreDelegate *store1, 
     return true;
 }
 
-bool CheckSnapShot2(KvStoreSnapshotDelegate *snapShot, KvStoreDelegate *store1, vector<Key> &keys)
+bool CheckSnapShot2(KvStoreSnapshotDelegate* snapShot, KvStoreDelegate* store1, vector<Key>& keys)
 {
     snapShot = DistributedTestTools::GetKvStoreSnapshot(*store1);
-    if (snapShot == nullptr)  {
+    if (snapShot == nullptr) {
         return false;
     }
     for (auto key = keys.begin(); key != keys.end(); ++key) {
@@ -1746,7 +1732,7 @@ bool CheckSnapShot2(KvStoreSnapshotDelegate *snapShot, KvStoreDelegate *store1, 
     return true;
 }
 
-bool CloseDB(KvStoreDelegateManager *manager, KvStoreDelegate *store1)
+bool CloseDB(KvStoreDelegateManager* manager, KvStoreDelegate* store1)
 {
     DBStatus status = manager->CloseKvStore(store1);
     if (status != DistributedDB::DBStatus::OK) {
@@ -1762,7 +1748,7 @@ bool CloseDB(KvStoreDelegateManager *manager, KvStoreDelegate *store1)
     return true;
 }
 
-bool DistributedTestTools::CalculateTransactionPerformance(PerformanceData &performanceData)
+bool DistributedTestTools::CalculateTransactionPerformance(PerformanceData& performanceData)
 {
     int putGetTimes = performanceData.putGetTimes;
     int keyLength = performanceData.keyLength;
@@ -1776,8 +1762,8 @@ bool DistributedTestTools::CalculateTransactionPerformance(PerformanceData &perf
     updateVal.assign(valueLength, 'b');
     TransactionBeforOpenDB(getSysInfo, tick, data1, keys, si);
     // print the opened time.
-    KvStoreDelegate *store1 = nullptr;
-    KvStoreDelegateManager *manager = nullptr;
+    KvStoreDelegate* store1 = nullptr;
+    KvStoreDelegateManager* manager = nullptr;
     KvOption option = g_kvOption;
     option.localOnly = performanceData.isLocal;
     store1 = GetDelegateSuccess(manager, KVDB_PARAMETER_PERFORM, option);
@@ -1789,7 +1775,7 @@ bool DistributedTestTools::CalculateTransactionPerformance(PerformanceData &perf
     BeginTransaction1(data1, store1);
     TransactionAfterPutData(tick, performanceData, keyLength, si);
     // print the get time.
-    KvStoreSnapshotDelegate *snapShot;
+    KvStoreSnapshotDelegate* snapShot;
     snapShot = DistributedTestTools::GetKvStoreSnapshot(*store1);
     if (!(CheckSnapShot1(snapShot, store1, keys))) {
         return false;
@@ -1813,12 +1799,12 @@ bool DistributedTestTools::CalculateTransactionPerformance(PerformanceData &perf
     return true;
 }
 
-KvStoreSnapshotDelegate *DistributedTestTools::RegisterSnapObserver(KvStoreDelegate *delegate,
-    KvStoreObserver *observer)
+KvStoreSnapshotDelegate* DistributedTestTools::RegisterSnapObserver(
+    KvStoreDelegate* delegate, KvStoreObserver* observer)
 {
     DelegateCallback delegateCallback;
-    function<void(DBStatus, KvStoreSnapshotDelegate *)> callFunction
-        = bind(&DelegateCallback::Callback, &delegateCallback, _1, _2);
+    function<void(DBStatus, KvStoreSnapshotDelegate*)> callFunction =
+        bind(&DelegateCallback::Callback, &delegateCallback, _1, _2);
 
     delegate->GetKvStoreSnapshot(observer, callFunction);
     DBStatus status = delegateCallback.GetStatus();
@@ -1827,8 +1813,7 @@ KvStoreSnapshotDelegate *DistributedTestTools::RegisterSnapObserver(KvStoreDeleg
         return nullptr;
     }
 
-    KvStoreSnapshotDelegate *snapshot
-        = const_cast<KvStoreSnapshotDelegate *>(delegateCallback.GetKvStoreSnapshot());
+    KvStoreSnapshotDelegate* snapshot = const_cast<KvStoreSnapshotDelegate*>(delegateCallback.GetKvStoreSnapshot());
     if (snapshot == nullptr) {
         MST_LOG("%s Get snapshot null! Status= %d", TAG.c_str(), status);
         return nullptr;
@@ -1836,17 +1821,17 @@ KvStoreSnapshotDelegate *DistributedTestTools::RegisterSnapObserver(KvStoreDeleg
     return snapshot;
 }
 
-DBStatus DistributedTestTools::RegisterObserver(KvStoreDelegate *delegate, KvStoreObserver *observer)
+DBStatus DistributedTestTools::RegisterObserver(KvStoreDelegate* delegate, KvStoreObserver* observer)
 {
     return delegate->RegisterObserver(observer);
 }
 
-DBStatus DistributedTestTools::UnRegisterObserver(KvStoreDelegate *delegate, KvStoreObserver *observer)
+DBStatus DistributedTestTools::UnRegisterObserver(KvStoreDelegate* delegate, KvStoreObserver* observer)
 {
     return delegate->UnRegisterObserver(observer);
 }
 
-KvStoreDelegate::Option DistributedTestTools::TransferKvOptionType(const KvOption &optionParam)
+KvStoreDelegate::Option DistributedTestTools::TransferKvOptionType(const KvOption& optionParam)
 {
     KvStoreDelegate::Option option;
     option.createIfNecessary = optionParam.createIfNecessary;
@@ -1857,7 +1842,7 @@ KvStoreDelegate::Option DistributedTestTools::TransferKvOptionType(const KvOptio
     return option;
 }
 
-std::string TransferStringToHashHexString(const std::string &origStr)
+std::string TransferStringToHashHexString(const std::string& origStr)
 {
     SHA256_CTX context;
     SHA256_Init(&context);
@@ -1865,17 +1850,17 @@ std::string TransferStringToHashHexString(const std::string &origStr)
     std::vector<uint8_t> hashVect(SHA256_DIGEST_LENGTH, 0);
     SHA256_Final(hashVect.data(), &context);
 
-    const char *hex = "0123456789abcdef";
+    const char* hex = "0123456789abcdef";
     std::string tmp;
     for (size_t i = 0; i < SHA256_DIGEST_LENGTH; i++) {
-        tmp.push_back(hex[hashVect[i] >> 4]); // high 4 bit to one hex.
+        tmp.push_back(hex[hashVect[i] >> 4]);   // high 4 bit to one hex.
         tmp.push_back(hex[hashVect[i] & 0x0F]); // low 4 bit to one hex.
     }
     return tmp;
 }
 
 #if defined(RUNNING_ON_LINUX)
-int RemoveDatabaseDirectory(const std::string &directory)
+int RemoveDatabaseDirectory(const std::string& directory)
 {
 #ifdef DB_DEBUG_ENV
     MST_LOG("---> remove db directory: %s", directory.c_str());
@@ -1883,14 +1868,14 @@ int RemoveDatabaseDirectory(const std::string &directory)
     return remove(directory.c_str());
 }
 #else
-int RemoveDatabaseDirectory(const std::string &directory)
+int RemoveDatabaseDirectory(const std::string& directory)
 {
     return rmdir(directory.c_str());
 }
 #endif
 
-bool VerifyObserverResult(const KvStoreObserverImpl &pObserver,
-    int changedTimes, ListType type, const list<Entry> &lst, uint32_t timeout)
+bool VerifyObserverResult(
+    const KvStoreObserverImpl& pObserver, int changedTimes, ListType type, const list<Entry>& lst, uint32_t timeout)
 {
     MST_LOG("[VerifyObserverResult] pObserver.GetCumulatedFlag() = %d, pObserver.GetChanged() = %d, type = %d",
         pObserver.GetCumulatedFlag(), pObserver.GetChanged(), type);
@@ -1934,15 +1919,15 @@ bool VerifyObserverResult(const KvStoreObserverImpl &pObserver,
     return result;
 }
 
-bool VerifyObserverResult(const KvStoreObserverImpl &pObserver, int changedTimes, ListType type,
-    const vector<Entry> &vec, uint32_t timeout)
+bool VerifyObserverResult(
+    const KvStoreObserverImpl& pObserver, int changedTimes, ListType type, const vector<Entry>& vec, uint32_t timeout)
 {
     list<Entry> entriesList(vec.begin(), vec.end());
     return VerifyObserverResult(pObserver, changedTimes, type, entriesList, timeout);
 }
 
-bool VerifyObserverForSchema(const KvStoreObserverImpl &pObserver,
-    int changedTimes, ListType type, const vector<Entry> &expectEntry, uint32_t timeout)
+bool VerifyObserverForSchema(const KvStoreObserverImpl& pObserver, int changedTimes, ListType type,
+    const vector<Entry>& expectEntry, uint32_t timeout)
 {
     MST_LOG("[VerifyObserverForSchema] pObserver.GetCumulatedFlag() = %d, pObserver.GetChanged() = %d, type = %d",
         pObserver.GetCumulatedFlag(), pObserver.GetChanged(), type);
@@ -1985,8 +1970,8 @@ bool VerifyObserverForSchema(const KvStoreObserverImpl &pObserver,
     }
 
     for (uint64_t index = 0; index < expectEntry.size(); index++) {
-        bool result = ((retVec[index].key == expectEntry[index].key) &&
-            (retVec[index].value == expectEntry[index].value));
+        bool result =
+            ((retVec[index].key == expectEntry[index].key) && (retVec[index].value == expectEntry[index].value));
         if (!result) {
             MST_LOG("[VerifyObserverForSchema] compare list failed at the position: %llu", ULL(index));
             return false;

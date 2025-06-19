@@ -59,7 +59,7 @@ void CanvasDrawBitmapRect::OnTestPerformance(OH_Drawing_Canvas* canvas)
     OH_Drawing_CanvasBind(bitmapCanvas, bm);
     OH_Drawing_CanvasClear(bitmapCanvas, OH_Drawing_ColorSetArgb(0xff, 0x00, 0xff, 0x00));
 
-    OH_Drawing_Rect* rect = OH_Drawing_RectCreate(0, 0, 256, 256); // 0, 0, 256, 256 创建矩形
+    OH_Drawing_Rect* rect = OH_Drawing_RectCreate(0, 0, 256, 256);    // 0, 0, 256, 256 创建矩形
     OH_Drawing_Rect* dst = OH_Drawing_RectCreate(100, 100, 256, 256); // 指定区域
     OH_Drawing_SamplingOptions* sampling = OH_Drawing_SamplingOptionsCreate(
         OH_Drawing_FilterMode::FILTER_MODE_LINEAR, OH_Drawing_MipmapMode::MIPMAP_MODE_NEAREST);
@@ -177,7 +177,7 @@ void CanvasScale::OnTestPerformance(OH_Drawing_Canvas* canvas)
 
 void CanvasConcatMatrix::OnTestPerformance(OH_Drawing_Canvas* canvas)
 {
-    OH_Drawing_Rect* rect = OH_Drawing_RectCreate(0, 0, 100, 100); // 0, 0, 100, 100 创建矩形
+    OH_Drawing_Rect* rect = OH_Drawing_RectCreate(0, 0, 100, 100);            // 0, 0, 100, 100 创建矩形
     OH_Drawing_Matrix* matrix = OH_Drawing_MatrixCreateTranslation(100, 100); // 100, 100 平移
     for (int i = 0; i < testCount_; i++) {
         OH_Drawing_CanvasConcatMatrix(canvas, matrix);
@@ -201,7 +201,7 @@ void CanvasClear::OnTestPerformance(OH_Drawing_Canvas* canvas)
 void CanvasSetMatrix::OnTestPerformance(OH_Drawing_Canvas* canvas)
 {
     OH_Drawing_Matrix* matRix = OH_Drawing_MatrixCreateRotation(45, 100, 100); // 45 矩阵旋转角度，100,100 矩阵偏移量
-    OH_Drawing_Rect* rect = OH_Drawing_RectCreate(0, 0, 100, 100); // 0, 0, 100, 100 创建矩形
+    OH_Drawing_Rect* rect = OH_Drawing_RectCreate(0, 0, 100, 100);             // 0, 0, 100, 100 创建矩形
     for (int i = 0; i < testCount_; i++) {
         OH_Drawing_CanvasSetMatrix(canvas, matRix);
     }
@@ -233,7 +233,7 @@ void CanvasDrawImageRectWithSrc::OnTestPerformance(OH_Drawing_Canvas* canvas)
     OH_Drawing_FilterMode filterMode = FILTER_MODE_LINEAR;
     OH_Drawing_MipmapMode mipmapMode = MIPMAP_MODE_NEAREST;
     OH_Drawing_SamplingOptions* samplingOptions = OH_Drawing_SamplingOptionsCreate(filterMode, mipmapMode);
-    OH_Drawing_Rect* recty = OH_Drawing_RectCreate(0, 0, 256, 256); // 0, 0, 256, 256 创建矩形
+    OH_Drawing_Rect* recty = OH_Drawing_RectCreate(0, 0, 256, 256);     // 0, 0, 256, 256 创建矩形
     OH_Drawing_Rect* rectm = OH_Drawing_RectCreate(100, 100, 256, 256); // 100, 100, 256, 256 创建矩形
     for (int i = 0; i < testCount_; i++) {
         OH_Drawing_CanvasDrawImageRectWithSrc(canvas, Image, recty, rectm, samplingOptions, FAST_SRC_RECT_CONSTRAINT);
@@ -339,7 +339,7 @@ void CanvasReadPixelsToBitmap::OnTestPerformance(OH_Drawing_Canvas* canvas)
     OH_Drawing_Bitmap* bm = OH_Drawing_BitmapCreate();
     OH_Drawing_BitmapFormat cFormat { OH_Drawing_ColorFormat::COLOR_FORMAT_RGBA_8888,
         OH_Drawing_AlphaFormat::ALPHA_FORMAT_OPAQUE };
-    OH_Drawing_BitmapBuild(bm, 100, 100, &cFormat); // 100, 100 矩形宽高
+    OH_Drawing_BitmapBuild(bm, 100, 100, &cFormat);                // 100, 100 矩形宽高
     OH_Drawing_Rect* rect = OH_Drawing_RectCreate(0, 0, 100, 100); // 0, 0, 100, 100 创建矩形
     OH_Drawing_CanvasDrawRect(canvas, rect);
     for (int i = 0; i < testCount_; i++) {
@@ -367,7 +367,7 @@ void CanvasRestoreToCount::OnTestPerformance(OH_Drawing_Canvas* canvas)
     fSave_Count = OH_Drawing_CanvasGetSaveCount(canvas);
     OH_Drawing_CanvasSave(canvas);
     OH_Drawing_Rect* rect = OH_Drawing_RectCreate(0, 0, 100, 100); // 0, 0, 100, 100 创建矩形
-    OH_Drawing_CanvasTranslate(canvas, 100, 100); // 100, 100 平移
+    OH_Drawing_CanvasTranslate(canvas, 100, 100);                  // 100, 100 平移
     for (int i = 0; i < testCount_; i++) {
         OH_Drawing_CanvasRestoreToCount(canvas, fSave_Count);
     }
@@ -378,10 +378,10 @@ void CanvasRestoreToCount::OnTestPerformance(OH_Drawing_Canvas* canvas)
 void CanvasDrawPoints::OnTestPerformance(OH_Drawing_Canvas* canvas)
 {
     OH_Drawing_Point2D pts[2]; // 2 点个数
-    pts[0].x = 50; // 50 点位置
-    pts[0].y = 50; // 50 点位置
-    pts[1].x = 100; // 100 点位置
-    pts[1].y = 100; // 100 点位置
+    pts[0].x = 50;             // 50 点位置
+    pts[0].y = 50;             // 50 点位置
+    pts[1].x = 100;            // 100 点位置
+    pts[1].y = 100;            // 100 点位置
     for (int i = 0; i < testCount_; i++) {
         OH_Drawing_CanvasDrawPoints(canvas, OH_Drawing_PointMode::POINT_MODE_POINTS, 2, pts); // 2 点个数
     }
@@ -528,7 +528,7 @@ void CanvasGetSaveCount::OnTestPerformance(OH_Drawing_Canvas* canvas)
 {
     OH_Drawing_CanvasSave(canvas);
     OH_Drawing_Rect* rect = OH_Drawing_RectCreate(0, 0, 100, 100); // 0, 0, 100, 100 创建矩形 // 0, 0, 100, 100 创建矩形
-    OH_Drawing_CanvasScale(canvas, 2, 2); // 2, 2 缩放因子
+    OH_Drawing_CanvasScale(canvas, 2, 2);                          // 2, 2 缩放因子
     OH_Drawing_CanvasSave(canvas);
     OH_Drawing_CanvasScale(canvas, 0.5, 0.5); // 0.5, 0.5 缩放因子
     OH_Drawing_CanvasSave(canvas);

@@ -96,14 +96,12 @@ HWTEST_F(HeifParserBoxTest, GetPropertyTest001, TestSize.Level3)
     heif_item_id itemId = 1;
     uint32_t boxType = 0;
     struct PropertyAssociation rec {
-        .essential = false,
-        .propertyIndex = 0,
+        .essential = false, .propertyIndex = 0,
     };
     std::vector<PropertyAssociation> proPerty;
     proPerty.push_back(rec);
     struct PropertyEntry ref {
-        .itemId = 0,
-        .associations = proPerty,
+        .itemId = 0, .associations = proPerty,
     };
     heifIpmaBox->entries_.push_back(ref);
     EXPECT_EQ(heifIpcoBox->GetProperty(itemId, heifIpmaBox, boxType), nullptr);
@@ -135,14 +133,12 @@ HWTEST_F(HeifParserBoxTest, GetPropertiesTest001, TestSize.Level3)
     std::shared_ptr<HeifIpmaBox> ipma = std::make_shared<HeifIpmaBox>();
     std::vector<std::shared_ptr<HeifBox>> outProperties;
     struct PropertyAssociation rec {
-        .essential = false,
-        .propertyIndex = 16,
+        .essential = false, .propertyIndex = 16,
     };
     std::vector<PropertyAssociation> proPerty;
     proPerty.push_back(rec);
     struct PropertyEntry ref {
-        .itemId = 0,
-        .associations = proPerty,
+        .itemId = 0, .associations = proPerty,
     };
     ipma->entries_.push_back(ref);
     EXPECT_EQ(heifIpcoBox->GetProperties(itemId, ipma, outProperties), heif_error_property_not_found);
@@ -161,7 +157,9 @@ HWTEST_F(HeifParserBoxTest, GetPropertiesTest002, TestSize.Level3)
     GTEST_LOG_(INFO) << "HeifParserBoxTest: GetPropertiesTest002 start";
     auto heifIpmaBox = std::make_shared<HeifIpmaBox>();
     uint32_t itemId = 1;
-    struct PropertyEntry ref {.itemId = 0};
+    struct PropertyEntry ref {
+        .itemId = 0
+    };
     heifIpmaBox->entries_.push_back(ref);
     EXPECT_EQ(heifIpmaBox->GetProperties(itemId), nullptr);
     GTEST_LOG_(INFO) << "HeifParserBoxTest: GetPropertiesTest002 end";
@@ -176,13 +174,14 @@ HWTEST_F(HeifParserBoxTest, InferFullBoxVersionTest001, TestSize.Level3)
 {
     GTEST_LOG_(INFO) << "HeifParserBoxTest: InferFullBoxVersionTest001 start";
     auto heifIpmaBox = std::make_shared<HeifIpmaBox>();
-    struct PropertyEntry ref {.itemId = 0xFFFFFFFF};
+    struct PropertyEntry ref {
+        .itemId = 0xFFFFFFFF
+    };
     heifIpmaBox->entries_.push_back(ref);
     heifIpmaBox->InferFullBoxVersion();
     heifIpmaBox->entries_.clear();
     struct PropertyAssociation rec {
-        .essential = false,
-        .propertyIndex = 0x8F,
+        .essential = false, .propertyIndex = 0x8F,
     };
     std::vector<PropertyAssociation> proPerty;
     proPerty.push_back(rec);
@@ -219,7 +218,9 @@ HWTEST_F(HeifParserBoxTest, InferFullBoxVersionTest002, TestSize.Level3)
 {
     GTEST_LOG_(INFO) << "HeifParserBoxTest: InferFullBoxVersionTest002 start";
     auto heifIrefBox = std::make_shared<HeifIrefBox>();
-    struct HeifIrefBox::Reference ref {.fromItemId = 0xFFFFFFFF};
+    struct HeifIrefBox::Reference ref {
+        .fromItemId = 0xFFFFFFFF
+    };
     heifIrefBox->references_.push_back(ref);
     EXPECT_TRUE((0xFFFFFFFF >> TWO_BYTES_SHIFT) > 0);
     heifIrefBox->InferFullBoxVersion();
@@ -242,7 +243,9 @@ HWTEST_F(HeifParserBoxTest, HasReferencesTest001, TestSize.Level3)
     GTEST_LOG_(INFO) << "HeifParserBoxTest: HasReferencesTest001 start";
     auto heifIrefBox = std::make_shared<HeifIrefBox>();
     heif_item_id itemId = 0;
-    struct HeifIrefBox::Reference ref {.fromItemId = 0};
+    struct HeifIrefBox::Reference ref {
+        .fromItemId = 0
+    };
     heifIrefBox->references_.push_back(ref);
     EXPECT_EQ(heifIrefBox->HasReferences(itemId), true);
     heifIrefBox->references_.clear();
@@ -323,7 +326,7 @@ HWTEST_F(HeifParserBoxTest, InferHeaderSizeTest001, TestSize.Level3)
 {
     GTEST_LOG_(INFO) << "HeifParserBoxTest: InferHeaderSizeTest001 start";
     HeifBox heifBox;
-    heifBox. boxType_ = BOX_TYPE_UUID;
+    heifBox.boxType_ = BOX_TYPE_UUID;
     ASSERT_EQ(heifBox.InferHeaderSize(), 24);
     GTEST_LOG_(INFO) << "HeifParserBoxTest: InferHeaderSizeTest001 end";
 }
@@ -337,7 +340,7 @@ HWTEST_F(HeifParserBoxTest, AppendNalDataTest001, TestSize.Level3)
 {
     GTEST_LOG_(INFO) << "HeifParserBoxTest: AppendNalDataTest001 start";
     HeifHvccBox heifHvccBox;
-    std::vector<uint8_t> nalData = {0x01, 0x02, 0x03, 0x04};
+    std::vector<uint8_t> nalData = { 0x01, 0x02, 0x03, 0x04 };
     heifHvccBox.AppendNalData(nalData);
     GTEST_LOG_(INFO) << "HeifParserBoxTest: AppendNalDataTest001 end";
 }
@@ -392,7 +395,9 @@ HWTEST_F(HeifParserBoxTest, ReadToExtentDataTest001, TestSize.Level3)
     GTEST_LOG_(INFO) << "HeifParserBoxTest: ReadToExtentDataTest001 start";
     HeifIlocBox heifIlocBox;
     HeifIlocBox::Item item;
-    struct HeifIlocBox::Extent ref {.offset = 1};
+    struct HeifIlocBox::Extent ref {
+        .offset = 1
+    };
     item.extents.push_back(ref);
     item.baseOffset = 1;
     std::shared_ptr<HeifBufferInputStream> stream = std::make_shared<HeifBufferInputStream>(nullptr, 0, true);
@@ -413,7 +418,7 @@ HWTEST_F(HeifParserBoxTest, WriteTest004, TestSize.Level3)
     GTEST_LOG_(INFO) << "HeifParserBoxTest: WriteTest004 start";
     HeifIdatBox heifIdatBox;
     HeifStreamWriter writer;
-    heifIdatBox.dataForWriting_ = {0xff};
+    heifIdatBox.dataForWriting_ = { 0xff };
     ASSERT_EQ(heifIdatBox.dataForWriting_.empty(), false);
     ASSERT_EQ(heifIdatBox.Write(writer), heif_error_ok);
     GTEST_LOG_(INFO) << "HeifParserBoxTest: WriteTest004 end";
@@ -435,5 +440,5 @@ HWTEST_F(HeifParserBoxTest, ReadDataTest001, TestSize.Level3)
     ASSERT_EQ(heifIdatBox.ReadData(stream, 0, 16, outData), heif_error_eof);
     GTEST_LOG_(INFO) << "HeifParserBoxTest: ReadDataTest001 end";
 }
-}
-}
+} // namespace ImagePlugin
+} // namespace OHOS

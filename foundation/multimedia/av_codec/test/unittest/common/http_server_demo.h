@@ -57,13 +57,13 @@ private:
     void ServerLoopFunc();
     static void FileReadFunc(int32_t connFd);
 
-    static void CloseFd(int32_t &connFd, int32_t &fileFd, bool connCond, bool fileCond);
-    static void GetRange(const std::string &recvStr, int32_t &startPos, int32_t &endPos);
-    static void GetKeepAlive(const std::string &recvStr, int32_t &keep);
-    static void GetFilePath(const std::string &recvStr, std::string &path);
+    static void CloseFd(int32_t& connFd, int32_t& fileFd, bool connCond, bool fileCond);
+    static void GetRange(const std::string& recvStr, int32_t& startPos, int32_t& endPos);
+    static void GetKeepAlive(const std::string& recvStr, int32_t& keep);
+    static void GetFilePath(const std::string& recvStr, std::string& path);
 
-    static int32_t SendRequestSize(int32_t &connFd, int32_t &fileFd, const std::string &recvStr);
-    static int32_t SetKeepAlive(int32_t &connFd, int32_t &keepAlive, int32_t &keepIdle);
+    static int32_t SendRequestSize(int32_t& connFd, int32_t& fileFd, const std::string& recvStr);
+    static int32_t SetKeepAlive(int32_t& connFd, int32_t& keepAlive, int32_t& keepIdle);
 
     std::atomic<bool> isRunning_ = false;
     std::unique_ptr<std::thread> serverLoop_ = nullptr;

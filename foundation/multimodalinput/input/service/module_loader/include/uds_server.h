@@ -40,8 +40,8 @@ enum EpollEventType {
 };
 
 struct mmi_epoll_event {
-    int32_t fd{ 0 };
-    EpollEventType event_type{ EPOLL_EVENT_BEGIN };
+    int32_t fd { 0 };
+    EpollEventType event_type { EPOLL_EVENT_BEGIN };
 };
 
 using MsgServerFunCallback = std::function<void(SessionPtr, NetPacket&)>;
@@ -53,7 +53,7 @@ public:
     void UdsStop();
     bool SendMsg(int32_t fd, NetPacket& pkt);
     void Multicast(const std::vector<int32_t>& fdList, NetPacket& pkt);
-    void Dump(int32_t fd, const std::vector<std::string> &args);
+    void Dump(int32_t fd, const std::vector<std::string>& args);
     int32_t GetClientFd(int32_t pid) const;
     int32_t GetClientPid(int32_t fd) const;
     void AddSessionDeletedCallback(std::function<void(SessionPtr)> callback);

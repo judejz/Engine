@@ -56,16 +56,16 @@ const std::string RdbMultiThreadConnectionRdTest::databaseName = RDB_TEST_PATH +
 
 class Callback : public RdbOpenCallback {
 public:
-    int OnCreate(RdbStore &store) override;
-    int OnUpgrade(RdbStore &store, int oldVersion, int newVersion) override;
+    int OnCreate(RdbStore& store) override;
+    int OnUpgrade(RdbStore& store, int oldVersion, int newVersion) override;
 };
 
-int Callback::OnCreate(RdbStore &store)
+int Callback::OnCreate(RdbStore& store)
 {
     return E_OK;
 }
 
-int Callback::OnUpgrade(RdbStore &store, int oldVersion, int newVersion)
+int Callback::OnUpgrade(RdbStore& store, int oldVersion, int newVersion)
 {
     return E_OK;
 }
@@ -85,17 +85,11 @@ RdbMultiThreadConnectionRdTest::RdbMultiThreadConnectionRdTest()
     EXPECT_EQ(errCode, E_OK);
 }
 
-void RdbMultiThreadConnectionRdTest::SetUpTestCase(void)
-{
-}
+void RdbMultiThreadConnectionRdTest::SetUpTestCase(void) {}
 
-void RdbMultiThreadConnectionRdTest::TearDownTestCase(void)
-{
-}
+void RdbMultiThreadConnectionRdTest::TearDownTestCase(void) {}
 
-void RdbMultiThreadConnectionRdTest::SetUp(void)
-{
-}
+void RdbMultiThreadConnectionRdTest::SetUp(void) {}
 
 void RdbMultiThreadConnectionRdTest::TearDown(void)
 {

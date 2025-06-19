@@ -26,7 +26,7 @@
 #include "media_log.h"
 
 namespace {
-constexpr OHOS::HiviewDFX::HiLogLabel LABEL = {LOG_CORE, LOG_DOMAIN_AUDIO_NAPI, "SystemSoundVibrator"};
+constexpr OHOS::HiviewDFX::HiLogLabel LABEL = { LOG_CORE, LOG_DOMAIN_AUDIO_NAPI, "SystemSoundVibrator" };
 }
 
 namespace OHOS {
@@ -35,20 +35,20 @@ const std::string PREFIX = "fd://";
 
 #ifdef SUPPORT_VIBRATOR
 const std::unordered_map<VibrationType, VibratorUsage> VIBRATOR_USAGE_MAP = {
-    {VibrationType::VIBRATION_RINGTONE, USAGE_RING},
-    {VibrationType::VIBRATION_SYSTEM_TONE, USAGE_NOTIFICATION},
+    { VibrationType::VIBRATION_RINGTONE, USAGE_RING },
+    { VibrationType::VIBRATION_SYSTEM_TONE, USAGE_NOTIFICATION },
 };
 
 const std::unordered_map<VibrationType, int32_t> LOOP_COUNT_MAP = {
     // Default loop count. Ringtone need be repeated.
-    {VibrationType::VIBRATION_RINGTONE, 10},
-    {VibrationType::VIBRATION_SYSTEM_TONE, 1},
+    { VibrationType::VIBRATION_RINGTONE, 10 },
+    { VibrationType::VIBRATION_SYSTEM_TONE, 1 },
 };
 
 const std::unordered_map<VibrationType, std::string> EFFECT_ID_MAP = {
     // Default effectId
-    {VibrationType::VIBRATION_RINGTONE, "haptic.ringtone.Dream_It_Possible"},
-    {VibrationType::VIBRATION_SYSTEM_TONE, "haptic.pattern.type4"},
+    { VibrationType::VIBRATION_RINGTONE, "haptic.ringtone.Dream_It_Possible" },
+    { VibrationType::VIBRATION_SYSTEM_TONE, "haptic.pattern.type4" },
 };
 #endif
 
@@ -60,13 +60,13 @@ int32_t SystemSoundVibrator::StartVibrator(VibrationType type)
     bool setUsageRet = Sensors::SetUsage(VIBRATOR_USAGE_MAP.at(type));
     bool setLoopRet = Sensors::SetLoopCount(LOOP_COUNT_MAP.at(type));
     result = Sensors::StartVibrator(EFFECT_ID_MAP.at(type).c_str());
-    MEDIA_LOGI("StartVibrator: setUsageRet %{public}d, setLoopRet %{public}d, startRet %{public}d",
-        setUsageRet, setLoopRet, result);
+    MEDIA_LOGI("StartVibrator: setUsageRet %{public}d, setLoopRet %{public}d, startRet %{public}d", setUsageRet,
+        setLoopRet, result);
 #endif
     return result;
 }
 
-int32_t SystemSoundVibrator::StartVibratorForSystemTone(const std::string &hapticUri)
+int32_t SystemSoundVibrator::StartVibratorForSystemTone(const std::string& hapticUri)
 {
     MEDIA_LOGI("Start vibrator with hapticUri %{public}s", hapticUri.c_str());
     int32_t result = MSERR_OK;
@@ -123,5 +123,5 @@ int32_t SystemSoundVibrator::StopVibrator()
 #endif
     return result;
 }
-} // namesapce AudioStandard
+} // namespace Media
 } // namespace OHOS

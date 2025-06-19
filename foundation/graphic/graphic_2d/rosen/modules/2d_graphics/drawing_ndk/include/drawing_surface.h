@@ -54,8 +54,7 @@ extern "C" {
  * @since 12
  * @version 1.0
  */
-OH_Drawing_Surface* OH_Drawing_SurfaceCreateFromGpuContext(
-    OH_Drawing_GpuContext*, bool, OH_Drawing_Image_Info);
+OH_Drawing_Surface* OH_Drawing_SurfaceCreateFromGpuContext(OH_Drawing_GpuContext*, bool, OH_Drawing_Image_Info);
 
 /**
  * @brief Gets the canvas that draws into surface.

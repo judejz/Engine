@@ -45,7 +45,7 @@ constexpr uint8_t GLOBAL_WH_NUM_CL = 2;
 constexpr size_t MAX_MALLOC_BYTES = 10000000; // max 10MB
 constexpr size_t WORK_GROUP_SIZE = 8;
 
-const char *g_programSource = R"(
+const char* g_programSource = R"(
 // Notice: the code from line 42 to line 1266 is openCL language
 // openCL cound only support C language style and could not support constexpr and static_cast in same platform
 #define DIM (4)
@@ -1274,8 +1274,9 @@ public:
     OpenCLSoManager();
     ~OpenCLSoManager();
     bool LoadOpenCLSo();
+
 private:
-    void *clSoHandle = nullptr;
+    void* clSoHandle = nullptr;
     bool loadSuccess = false;
 };
 
@@ -1310,7 +1311,7 @@ bool OpenCLSoManager::LoadOpenCLSo()
     return loadSuccess;
 }
 
-CL_ASTC_SHARE_LIB_API CL_ASTC_STATUS AstcClClose(ClAstcHandle *clAstcHandle)
+CL_ASTC_SHARE_LIB_API CL_ASTC_STATUS AstcClClose(ClAstcHandle* clAstcHandle)
 {
     if (clAstcHandle == nullptr) {
         IMAGE_LOGE("astc AstcClClose clAstcHandle is nullptr!");
@@ -1351,12 +1352,12 @@ CL_ASTC_SHARE_LIB_API CL_ASTC_STATUS AstcClClose(ClAstcHandle *clAstcHandle)
     return CL_ASTC_ENC_SUCCESS;
 }
 
-static bool CheckClBinIsExist(const std::string &name)
+static bool CheckClBinIsExist(const std::string& name)
 {
     return (access(name.c_str(), F_OK) != -1); // -1 means that the file is  not exist
 }
 
-static CL_ASTC_STATUS SaveClBin(cl_program program, const std::string &clBinPath)
+static CL_ASTC_STATUS SaveClBin(cl_program program, const std::string& clBinPath)
 {
     size_t programBinarySizes;
     cl_int clRet = clGetProgramInfo(program, CL_PROGRAM_BINARY_SIZES, sizeof(size_t), &programBinarySizes, NULL);
@@ -1368,7 +1369,7 @@ static CL_ASTC_STATUS SaveClBin(cl_program program, const std::string &clBinPath
         IMAGE_LOGE("astc clGetProgramInfo programBinarySizes %{public}zu too big!", programBinarySizes);
         return CL_ASTC_ENC_FAILED;
     }
-    uint8_t *programBinaries = static_cast<uint8_t *>(malloc(programBinarySizes));
+    uint8_t* programBinaries = static_cast<uint8_t*>(malloc(programBinarySizes));
     if (programBinaries == nullptr) {
         IMAGE_LOGE("astc programBinaries malloc failed!");
         return CL_ASTC_ENC_FAILED;
@@ -1379,7 +1380,7 @@ static CL_ASTC_STATUS SaveClBin(cl_program program, const std::string &clBinPath
         free(programBinaries);
         return CL_ASTC_ENC_FAILED;
     }
-    FILE *fp = fopen(clBinPath.c_str(), "wb");
+    FILE* fp = fopen(clBinPath.c_str(), "wb");
     if (fp == nullptr) {
         IMAGE_LOGE("astc create file: %{public}s failed!", clBinPath.c_str());
         free(programBinaries);
@@ -1399,7 +1400,7 @@ static CL_ASTC_STATUS SaveClBin(cl_program program, const std::string &clBinPath
     return ret;
 }
 
-static CL_ASTC_STATUS BuildProgramAndCreateKernel(cl_program program, ClAstcHandle *clAstcHandle)
+static CL_ASTC_STATUS BuildProgramAndCreateKernel(cl_program program, ClAstcHandle* clAstcHandle)
 {
     cl_int clRet = clBuildProgram(program, 1, &clAstcHandle->deviceID, "-cl-std=CL3.0", nullptr, nullptr);
     if (clRet != CL_SUCCESS) {
@@ -1414,7 +1415,7 @@ static CL_ASTC_STATUS BuildProgramAndCreateKernel(cl_program program, ClAstcHand
     return CL_ASTC_ENC_SUCCESS;
 }
 
-static CL_ASTC_STATUS AstcClBuildProgram(ClAstcHandle *clAstcHandle, const std::string &clBinPath)
+static CL_ASTC_STATUS AstcClBuildProgram(ClAstcHandle* clAstcHandle, const std::string& clBinPath)
 {
     cl_int clRet;
     cl_program program = nullptr;
@@ -1434,16 +1435,16 @@ static CL_ASTC_STATUS AstcClBuildProgram(ClAstcHandle *clAstcHandle, const std::
             IMAGE_LOGI("astc SaveClBin failed!");
         }
     } else {
-        std::ifstream contents{clBinPath};
-        std::string binaryContent{std::istreambuf_iterator<char>{contents}, {}};
+        std::ifstream contents { clBinPath };
+        std::string binaryContent { std::istreambuf_iterator<char> { contents }, {} };
         size_t binSize = binaryContent.length();
         if ((binSize == 0) || (binSize > MAX_MALLOC_BYTES)) {
             IMAGE_LOGE("astc AstcClBuildProgram read CLbin file lenth error %{public}zu!", binSize);
             return CL_ASTC_ENC_FAILED;
         }
-        const char *binary = static_cast<const char *>(binaryContent.c_str());
+        const char* binary = static_cast<const char*>(binaryContent.c_str());
         program = clCreateProgramWithBinary(clAstcHandle->context, 1, &clAstcHandle->deviceID, &binSize,
-            (const unsigned char **)&binary, nullptr, &clRet);
+            (const unsigned char**)&binary, nullptr, &clRet);
         if (clRet != CL_SUCCESS) {
             IMAGE_LOGE("astc clCreateProgramWithBinary failed ret %{public}d!", clRet);
             return CL_ASTC_ENC_FAILED;
@@ -1462,7 +1463,7 @@ static CL_ASTC_STATUS AstcClBuildProgram(ClAstcHandle *clAstcHandle, const std::
     return CL_ASTC_ENC_SUCCESS;
 }
 
-static CL_ASTC_STATUS AstcCreateClKernel(ClAstcHandle *clAstcHandle, const std::string &clBinPath)
+static CL_ASTC_STATUS AstcCreateClKernel(ClAstcHandle* clAstcHandle, const std::string& clBinPath)
 {
     if (!g_clSoManager.LoadOpenCLSo()) {
         IMAGE_LOGE("astc InitOpenCL error!");
@@ -1485,9 +1486,9 @@ static CL_ASTC_STATUS AstcCreateClKernel(ClAstcHandle *clAstcHandle, const std::
         IMAGE_LOGE("astc clCreateContext failed ret %{public}d!", clRet);
         return CL_ASTC_ENC_FAILED;
     }
-    cl_queue_properties props[] = {CL_QUEUE_PRIORITY_KHR, CL_QUEUE_PRIORITY_HIGH_KHR, 0};
-    clAstcHandle->queue = clCreateCommandQueueWithProperties(clAstcHandle->context,
-        clAstcHandle->deviceID, props, &clRet);
+    cl_queue_properties props[] = { CL_QUEUE_PRIORITY_KHR, CL_QUEUE_PRIORITY_HIGH_KHR, 0 };
+    clAstcHandle->queue =
+        clCreateCommandQueueWithProperties(clAstcHandle->context, clAstcHandle->deviceID, props, &clRet);
     if (clRet != CL_SUCCESS) {
         IMAGE_LOGE("astc clCreateCommandQueueWithProperties failed ret %{public}d!", clRet);
         return CL_ASTC_ENC_FAILED;
@@ -1499,17 +1500,16 @@ static CL_ASTC_STATUS AstcCreateClKernel(ClAstcHandle *clAstcHandle, const std::
     return CL_ASTC_ENC_SUCCESS;
 }
 
-CL_ASTC_SHARE_LIB_API CL_ASTC_STATUS AstcClCreate(ClAstcHandle **handle, const std::string &clBinPath)
+CL_ASTC_SHARE_LIB_API CL_ASTC_STATUS AstcClCreate(ClAstcHandle** handle, const std::string& clBinPath)
 {
-    ClAstcHandle *clAstcHandle = static_cast<ClAstcHandle *>(calloc(1, sizeof(ClAstcHandle)));
+    ClAstcHandle* clAstcHandle = static_cast<ClAstcHandle*>(calloc(1, sizeof(ClAstcHandle)));
     if (clAstcHandle == nullptr) {
         IMAGE_LOGE("astc AstcClCreate handle calloc failed!");
         return CL_ASTC_ENC_FAILED;
     }
     *handle = clAstcHandle;
     size_t numMaxBlocks = static_cast<size_t>(((MAX_WIDTH + DIM - 1) / DIM) * ((MAX_HEIGHT + DIM - 1) / DIM));
-    clAstcHandle->encObj.blockErrs_ =
-        static_cast<uint32_t *>(malloc((numMaxBlocks * sizeof(uint32_t)))); // 8MB mem Max
+    clAstcHandle->encObj.blockErrs_ = static_cast<uint32_t*>(malloc((numMaxBlocks * sizeof(uint32_t)))); // 8MB mem Max
     if (clAstcHandle->encObj.blockErrs_ == nullptr) {
         IMAGE_LOGE("astc blockErrs_ malloc failed!");
         AstcClClose(*handle);
@@ -1523,7 +1523,7 @@ CL_ASTC_SHARE_LIB_API CL_ASTC_STATUS AstcClCreate(ClAstcHandle **handle, const s
     return CL_ASTC_ENC_SUCCESS;
 }
 
-static CL_ASTC_STATUS AstcClEncImageCheckImageOption(const ClAstcImageOption *imageIn)
+static CL_ASTC_STATUS AstcClEncImageCheckImageOption(const ClAstcImageOption* imageIn)
 {
     if ((imageIn->width <= 0) || (imageIn->height <= 0) || (imageIn->stride < imageIn->width)) {
         IMAGE_LOGE("astc AstcClEncImage width <= 0 or height <= 0 or stride < width!");
@@ -1531,15 +1531,15 @@ static CL_ASTC_STATUS AstcClEncImageCheckImageOption(const ClAstcImageOption *im
     }
     if ((imageIn->width > MAX_WIDTH) || (imageIn->height > MAX_HEIGHT)) {
         IMAGE_LOGE("astc AstcClEncImage width[%{public}d] \
-            need be [1, %{public}d] and height[%{public}d] need be [1, %{public}d]", \
+            need be [1, %{public}d] and height[%{public}d] need be [1, %{public}d]",
             imageIn->width, MAX_WIDTH, imageIn->height, MAX_HEIGHT);
         return CL_ASTC_ENC_FAILED;
     }
     return CL_ASTC_ENC_SUCCESS;
 }
 
-CL_ASTC_SHARE_LIB_API CL_ASTC_STATUS AstcClFillImage(ClAstcImageOption *imageIn, uint8_t *data, int32_t stride,
-    int32_t width, int32_t height)
+CL_ASTC_SHARE_LIB_API CL_ASTC_STATUS AstcClFillImage(
+    ClAstcImageOption* imageIn, uint8_t* data, int32_t stride, int32_t width, int32_t height)
 {
     if (imageIn == nullptr) {
         IMAGE_LOGE("astc AstcClFillImage imageIn is  nullptr!");
@@ -1556,9 +1556,9 @@ CL_ASTC_SHARE_LIB_API CL_ASTC_STATUS AstcClFillImage(ClAstcImageOption *imageIn,
     return CL_ASTC_ENC_SUCCESS;
 }
 
-static void GenAstcHeader(uint8_t *buffer, uint8_t blockX, uint8_t blockY, uint32_t dimX, uint32_t dimY)
+static void GenAstcHeader(uint8_t* buffer, uint8_t blockX, uint8_t blockY, uint32_t dimX, uint32_t dimY)
 {
-    uint8_t *headInfo = buffer;
+    uint8_t* headInfo = buffer;
     *headInfo++ = MAGIC_FILE_CONSTANT & BYTES_MASK;
     *headInfo++ = (MAGIC_FILE_CONSTANT >> BIT_SHIFT_8BITS) & BYTES_MASK;
     *headInfo++ = (MAGIC_FILE_CONSTANT >> BIT_SHIFT_16BITS) & BYTES_MASK;
@@ -1577,7 +1577,7 @@ static void GenAstcHeader(uint8_t *buffer, uint8_t blockX, uint8_t blockY, uint3
     *headInfo++ = 0;
 }
 
-static void ReleaseClAstcObj(ClAstcObjEnc *obj)
+static void ReleaseClAstcObj(ClAstcObjEnc* obj)
 {
     cl_int clRet;
     if (obj != nullptr) {
@@ -1605,7 +1605,7 @@ static void ReleaseClAstcObj(ClAstcObjEnc *obj)
     }
 }
 
-static void GetMaxAndSumVal(size_t numBlocks, uint32_t *blockErrs, uint32_t &maxVal, uint32_t &sumVal)
+static void GetMaxAndSumVal(size_t numBlocks, uint32_t* blockErrs, uint32_t& maxVal, uint32_t& sumVal)
 {
     sumVal = 0;
     for (size_t i = 0; i < numBlocks; i++) {
@@ -1614,15 +1614,15 @@ static void GetMaxAndSumVal(size_t numBlocks, uint32_t *blockErrs, uint32_t &max
     }
 }
 
-static CL_ASTC_STATUS ClCreateBufferAndImage(const ClAstcImageOption *imageIn,
-    ClAstcHandle *clAstcHandle, ClAstcObjEnc *encObj)
+static CL_ASTC_STATUS ClCreateBufferAndImage(
+    const ClAstcImageOption* imageIn, ClAstcHandle* clAstcHandle, ClAstcObjEnc* encObj)
 {
-    uint8_t *data = imageIn->data;
+    uint8_t* data = imageIn->data;
     int32_t stride = imageIn->stride;
     int32_t width = imageIn->width;
     int32_t height = imageIn->height;
     size_t numBlocks = static_cast<size_t>(((width + DIM - 1) / DIM) * ((height + DIM - 1) / DIM));
-    uint32_t *blockErrs = encObj->blockErrs_;
+    uint32_t* blockErrs = encObj->blockErrs_;
     size_t blockErrBytes = sizeof(uint32_t) * numBlocks;
     encObj->astcSize = numBlocks * TEXTURE_BLOCK_BYTES;
     if ((blockErrs == nullptr) || (memset_s(blockErrs, blockErrBytes, 0, blockErrBytes))) {
@@ -1632,14 +1632,13 @@ static CL_ASTC_STATUS ClCreateBufferAndImage(const ClAstcImageOption *imageIn,
     cl_image_format imageFormat = { CL_RGBA, CL_UNORM_INT8 };
     cl_image_desc desc = { CL_MEM_OBJECT_IMAGE2D, stride, height };
     cl_int clRet;
-    encObj->inputImage = clCreateImage(clAstcHandle->context, CL_MEM_READ_ONLY | CL_MEM_COPY_HOST_PTR, &imageFormat,
-        &desc, data, &clRet);
+    encObj->inputImage = clCreateImage(
+        clAstcHandle->context, CL_MEM_READ_ONLY | CL_MEM_COPY_HOST_PTR, &imageFormat, &desc, data, &clRet);
     if (clRet != CL_SUCCESS) {
         IMAGE_LOGE("astc clCreateImage failed ret %{public}d!", clRet);
         return CL_ASTC_ENC_FAILED;
     }
-    encObj->astcResult = clCreateBuffer(clAstcHandle->context,
-        CL_MEM_ALLOC_HOST_PTR, encObj->astcSize, NULL, &clRet);
+    encObj->astcResult = clCreateBuffer(clAstcHandle->context, CL_MEM_ALLOC_HOST_PTR, encObj->astcSize, NULL, &clRet);
     if (clRet != CL_SUCCESS) {
         IMAGE_LOGE("astc clCreateBuffer astcResult failed ret %{public}d!", clRet);
         return CL_ASTC_ENC_FAILED;
@@ -1652,7 +1651,7 @@ static CL_ASTC_STATUS ClCreateBufferAndImage(const ClAstcImageOption *imageIn,
     return CL_ASTC_ENC_SUCCESS;
 }
 
-static CL_ASTC_STATUS ClKernelArgSet(ClAstcHandle *clAstcHandle, ClAstcObjEnc *encObj, int width, int height)
+static CL_ASTC_STATUS ClKernelArgSet(ClAstcHandle* clAstcHandle, ClAstcObjEnc* encObj, int width, int height)
 {
     int32_t kernelId = 0;
     cl_int clRet = clSetKernelArg(clAstcHandle->kernel, kernelId++, sizeof(cl_mem), &encObj->inputImage);
@@ -1683,19 +1682,19 @@ static CL_ASTC_STATUS ClKernelArgSet(ClAstcHandle *clAstcHandle, ClAstcObjEnc *e
     return CL_ASTC_ENC_SUCCESS;
 }
 
-static CL_ASTC_STATUS ClKernelArgSetAndRun(ClAstcHandle *clAstcHandle, ClAstcObjEnc *encObj, int width, int height)
+static CL_ASTC_STATUS ClKernelArgSetAndRun(ClAstcHandle* clAstcHandle, ClAstcObjEnc* encObj, int width, int height)
 {
     if (ClKernelArgSet(clAstcHandle, encObj, width, height) != CL_ASTC_ENC_SUCCESS) {
         IMAGE_LOGE("astc ClKernelArgSet failed!");
         return CL_ASTC_ENC_FAILED;
     }
-    size_t local[] = {WORK_GROUP_SIZE, WORK_GROUP_SIZE};
+    size_t local[] = { WORK_GROUP_SIZE, WORK_GROUP_SIZE };
     size_t global[GLOBAL_WH_NUM_CL];
     global[0] = static_cast<size_t>((width + DIM - 1) / DIM);
     global[1] = static_cast<size_t>((height + DIM - 1) / DIM);
     size_t localMax;
-    cl_int clRet = clGetKernelWorkGroupInfo(clAstcHandle->kernel, clAstcHandle->deviceID, CL_KERNEL_WORK_GROUP_SIZE,
-        sizeof(size_t), &localMax, nullptr);
+    cl_int clRet = clGetKernelWorkGroupInfo(
+        clAstcHandle->kernel, clAstcHandle->deviceID, CL_KERNEL_WORK_GROUP_SIZE, sizeof(size_t), &localMax, nullptr);
     if (clRet != CL_SUCCESS) {
         IMAGE_LOGE("astc clGetKernelWorkGroupInfo failed ret %{public}d!", clRet);
         return CL_ASTC_ENC_FAILED;
@@ -1708,8 +1707,8 @@ static CL_ASTC_STATUS ClKernelArgSetAndRun(ClAstcHandle *clAstcHandle, ClAstcObj
         IMAGE_LOGE("astc ClKernelArgSetAndRun local set failed!");
         return CL_ASTC_ENC_FAILED;
     }
-    clRet = clEnqueueNDRangeKernel(clAstcHandle->queue, clAstcHandle->kernel, GLOBAL_WH_NUM_CL, nullptr, global, local,
-        0, nullptr, nullptr);
+    clRet = clEnqueueNDRangeKernel(
+        clAstcHandle->queue, clAstcHandle->kernel, GLOBAL_WH_NUM_CL, nullptr, global, local, 0, nullptr, nullptr);
     if (clRet != CL_SUCCESS) {
         IMAGE_LOGE("astc clEnqueueNDRangeKernel failed ret %{public}d!", clRet);
         return CL_ASTC_ENC_FAILED;
@@ -1722,11 +1721,11 @@ static CL_ASTC_STATUS ClKernelArgSetAndRun(ClAstcHandle *clAstcHandle, ClAstcObj
     return CL_ASTC_ENC_SUCCESS;
 }
 
-static CL_ASTC_STATUS ClReadAstcBufAndBlockError(ClAstcHandle *clAstcHandle, ClAstcObjEnc *encObj,
-    const ClAstcImageOption *imageIn, uint8_t *buffer)
+static CL_ASTC_STATUS ClReadAstcBufAndBlockError(
+    ClAstcHandle* clAstcHandle, ClAstcObjEnc* encObj, const ClAstcImageOption* imageIn, uint8_t* buffer)
 {
-    cl_int clRet = clEnqueueReadBuffer(clAstcHandle->queue, encObj->astcResult, CL_TRUE,
-        0, encObj->astcSize, buffer + TEXTURE_HEAD_BYTES, 0, NULL, NULL);
+    cl_int clRet = clEnqueueReadBuffer(clAstcHandle->queue, encObj->astcResult, CL_TRUE, 0, encObj->astcSize,
+        buffer + TEXTURE_HEAD_BYTES, 0, NULL, NULL);
     if (clRet != CL_SUCCESS) {
         IMAGE_LOGE("astc clEnqueueReadBuffer astcResult failed ret %{public}d!", clRet);
         return CL_ASTC_ENC_FAILED;
@@ -1734,8 +1733,8 @@ static CL_ASTC_STATUS ClReadAstcBufAndBlockError(ClAstcHandle *clAstcHandle, ClA
     uint32_t maxVal = 0;
     uint32_t sumVal = 0;
     size_t numBlocks = ((imageIn->width + DIM - 1) / DIM) * ((imageIn->height + DIM - 1) / DIM);
-    clRet = clEnqueueReadBuffer(clAstcHandle->queue, encObj->errBuffer, CL_TRUE,
-        0, sizeof(uint32_t) * numBlocks, encObj->blockErrs_, 0, NULL, NULL);
+    clRet = clEnqueueReadBuffer(clAstcHandle->queue, encObj->errBuffer, CL_TRUE, 0, sizeof(uint32_t) * numBlocks,
+        encObj->blockErrs_, 0, NULL, NULL);
     if (clRet != CL_SUCCESS) {
         IMAGE_LOGE("astc clEnqueueReadBuffer blockErrs failed ret %{public}d!", clRet);
         return CL_ASTC_ENC_FAILED;
@@ -1744,8 +1743,8 @@ static CL_ASTC_STATUS ClReadAstcBufAndBlockError(ClAstcHandle *clAstcHandle, ClA
     return CL_ASTC_ENC_SUCCESS;
 }
 
-CL_ASTC_SHARE_LIB_API CL_ASTC_STATUS AstcClEncImage(ClAstcHandle *clAstcHandle,
-    const ClAstcImageOption *imageIn, uint8_t *buffer)
+CL_ASTC_SHARE_LIB_API CL_ASTC_STATUS AstcClEncImage(
+    ClAstcHandle* clAstcHandle, const ClAstcImageOption* imageIn, uint8_t* buffer)
 {
     if ((clAstcHandle == nullptr) || (imageIn == nullptr) || (buffer == nullptr)) {
         IMAGE_LOGE("astc AstcClEncImage clAstcHandle or imageIn or buffer is nullptr!");
@@ -1756,7 +1755,7 @@ CL_ASTC_SHARE_LIB_API CL_ASTC_STATUS AstcClEncImage(ClAstcHandle *clAstcHandle,
         return CL_ASTC_ENC_FAILED;
     }
     GenAstcHeader(buffer, DIM, DIM, imageIn->width, imageIn->height);
-    ClAstcObjEnc *encObj = &clAstcHandle->encObj;
+    ClAstcObjEnc* encObj = &clAstcHandle->encObj;
     if (ClCreateBufferAndImage(imageIn, clAstcHandle, encObj) != CL_ASTC_ENC_SUCCESS) {
         ReleaseClAstcObj(encObj);
         IMAGE_LOGE("astc ClCreateBufferAndImage failed!");
@@ -1775,6 +1774,6 @@ CL_ASTC_SHARE_LIB_API CL_ASTC_STATUS AstcClEncImage(ClAstcHandle *clAstcHandle,
     ReleaseClAstcObj(encObj);
     return CL_ASTC_ENC_SUCCESS;
 }
-}
-}
-}
+} // namespace AstcEncBasedCl
+} // namespace ImagePlugin
+} // namespace OHOS

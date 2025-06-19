@@ -44,10 +44,11 @@ public:
     void TearDown() override;
     std::pair<RefPtr<FrameNode>, std::list<RefPtr<FrameNode>>> CreateGridNodeWithChild(
         size_t childCount, const GridItemStyle& gridItemStyle = GridItemStyle::NONE);
+
 private:
     RefPtr<FrameNode> parentNode_;
     std::list<RefPtr<FrameNode>> childNodes_;
 };
 } // namespace OHOS::Ace::NG
 
-#endif //TEST_UNITTEST_CORE_MANAGER_DRAG_ANIMATION_HELPER_TEST_NG_H
+#endif // TEST_UNITTEST_CORE_MANAGER_DRAG_ANIMATION_HELPER_TEST_NG_H

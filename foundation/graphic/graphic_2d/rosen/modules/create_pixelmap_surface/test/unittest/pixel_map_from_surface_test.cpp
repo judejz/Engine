@@ -45,22 +45,22 @@ namespace {
     4. call CreatePixelMapFromSurface with incorrect rect.width and should return nullptr
     5. call CreatePixelMapFromSurface with incorrect rect.height and should return nullptr
  */
-HWTEST_F(PixelMapFromSurfaceTest, CreatePixelMapFromSurface001, Function | MediumTest| Level3)
+HWTEST_F(PixelMapFromSurfaceTest, CreatePixelMapFromSurface001, Function | MediumTest | Level3)
 {
-    OHOS::Media::Rect srcRect = {0, 0, 100, 100};
+    OHOS::Media::Rect srcRect = { 0, 0, 100, 100 };
     ASSERT_EQ(OHOS::Rosen::CreatePixelMapFromSurface(nullptr, srcRect), nullptr);
     auto cSurface = IConsumerSurface::Create();
     ASSERT_NE(cSurface, nullptr);
     auto producer = cSurface->GetProducer();
     auto pSurface = Surface::CreateSurfaceAsProducer(producer);
     ASSERT_NE(pSurface, nullptr);
-    srcRect = {-1, 0, 100, 100};
+    srcRect = { -1, 0, 100, 100 };
     ASSERT_EQ(OHOS::Rosen::CreatePixelMapFromSurface(pSurface, srcRect), nullptr);
-    srcRect = {0, -1, 100, 100};
+    srcRect = { 0, -1, 100, 100 };
     ASSERT_EQ(OHOS::Rosen::CreatePixelMapFromSurface(pSurface, srcRect), nullptr);
-    srcRect = {0, 0, 0, 100};
+    srcRect = { 0, 0, 0, 100 };
     ASSERT_EQ(OHOS::Rosen::CreatePixelMapFromSurface(pSurface, srcRect), nullptr);
-    srcRect = {0, 0, 100, 0};
+    srcRect = { 0, 0, 100, 0 };
     ASSERT_EQ(OHOS::Rosen::CreatePixelMapFromSurface(pSurface, srcRect), nullptr);
 }
 } // namespace

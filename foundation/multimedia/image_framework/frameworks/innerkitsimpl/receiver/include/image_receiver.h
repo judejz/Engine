@@ -37,8 +37,8 @@ class IBufferProcessor;
 class NativeImage;
 class SurfaceBufferAvaliableListener {
 public:
-    SurfaceBufferAvaliableListener()= default;
-    virtual ~SurfaceBufferAvaliableListener()= default;
+    SurfaceBufferAvaliableListener() = default;
+    virtual ~SurfaceBufferAvaliableListener() = default;
     virtual void OnSurfaceBufferAvaliable() = 0;
 };
 class ImageReceiver {
@@ -54,23 +54,19 @@ public:
     static inline std::string OPTION_FORMAT = "image/jpeg";
     static inline std::int32_t OPTION_QUALITY = 100;
     static inline std::int32_t OPTION_NUMBERHINT = 1;
-    static std::shared_ptr<ImageReceiver> CreateImageReceiver(int32_t width,
-                                                              int32_t height,
-                                                              int32_t format,
-                                                              int32_t capicity);
+    static std::shared_ptr<ImageReceiver> CreateImageReceiver(
+        int32_t width, int32_t height, int32_t format, int32_t capicity);
     sptr<Surface> GetReceiverSurface();
     OHOS::sptr<OHOS::SurfaceBuffer> ReadNextImage();
     OHOS::sptr<OHOS::SurfaceBuffer> ReadLastImage();
-    OHOS::sptr<OHOS::SurfaceBuffer> ReadNextImage(int64_t &timestamp);
-    OHOS::sptr<OHOS::SurfaceBuffer> ReadLastImage(int64_t &timestamp);
-    int32_t SaveBufferAsImage(int &fd,
-                              OHOS::sptr<OHOS::SurfaceBuffer> buffer,
-                              InitializationOptions initializationOpts);
-    int32_t SaveBufferAsImage(int &fd, InitializationOptions initializationOpts);
-    void ReleaseBuffer(OHOS::sptr<OHOS::SurfaceBuffer> &buffer);
+    OHOS::sptr<OHOS::SurfaceBuffer> ReadNextImage(int64_t& timestamp);
+    OHOS::sptr<OHOS::SurfaceBuffer> ReadLastImage(int64_t& timestamp);
+    int32_t SaveBufferAsImage(
+        int& fd, OHOS::sptr<OHOS::SurfaceBuffer> buffer, InitializationOptions initializationOpts);
+    int32_t SaveBufferAsImage(int& fd, InitializationOptions initializationOpts);
+    void ReleaseBuffer(OHOS::sptr<OHOS::SurfaceBuffer>& buffer);
     std::unique_ptr<PixelMap> getSurfacePixelMap(InitializationOptions initializationOpts);
-    void RegisterBufferAvaliableListener(
-        std::shared_ptr<SurfaceBufferAvaliableListener> surfaceBufferAvaliableListener)
+    void RegisterBufferAvaliableListener(std::shared_ptr<SurfaceBufferAvaliableListener> surfaceBufferAvaliableListener)
     {
         surfaceBufferAvaliableListener_ = surfaceBufferAvaliableListener;
     }
@@ -84,6 +80,7 @@ public:
     std::shared_ptr<IBufferProcessor> GetBufferProcessor();
     std::shared_ptr<NativeImage> NextNativeImage();
     std::shared_ptr<NativeImage> LastNativeImage();
+
 private:
     std::shared_ptr<IBufferProcessor> bufferProcessor_;
 };

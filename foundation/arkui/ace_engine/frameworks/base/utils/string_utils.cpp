@@ -24,7 +24,6 @@ namespace {
 constexpr size_t MAX_STRING_SIZE = 256;
 } // namespace
 
-
 const std::string FormatString(const char* fmt, ...)
 {
     va_list args;

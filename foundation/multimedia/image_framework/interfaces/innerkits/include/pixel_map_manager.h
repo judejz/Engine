@@ -22,8 +22,7 @@ namespace OHOS {
 namespace Media {
 class PixelMapManager {
 public:
-    explicit PixelMapManager(PixelMap *pixelMap) : pixelMap_(pixelMap)
-    {}
+    explicit PixelMapManager(PixelMap* pixelMap) : pixelMap_(pixelMap) {}
 
     void FreePixels()
     {
@@ -35,7 +34,7 @@ public:
         return pixelMap_ == nullptr;
     }
 
-    PixelMap &GetPixelMap()
+    PixelMap& GetPixelMap()
     {
         return *pixelMap_;
     }
@@ -64,8 +63,7 @@ public:
         pixelMap_->DecStrongRef(nullptr);
     }
 
-    ~PixelMapManager()
-    {}
+    ~PixelMapManager() {}
 
 private:
     ::OHOS::sptr<PixelMap> pixelMap_ = nullptr;

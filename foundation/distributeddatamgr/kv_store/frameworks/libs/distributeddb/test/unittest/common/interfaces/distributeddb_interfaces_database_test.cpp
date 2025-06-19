@@ -33,287 +33,284 @@ using namespace DistributedDBUnitTest;
 using namespace std;
 
 namespace {
-    enum {
-        SCHEMA_TYPE1 = 1,
-        SCHEMA_TYPE2
-    };
-    static int g_conflictCount = 0;
-    // define some variables to init a KvStoreDelegateManager object.
-    KvStoreDelegateManager g_mgr(APP_ID, USER_ID);
-    string g_testDir;
-    KvStoreConfig g_config;
+enum { SCHEMA_TYPE1 = 1, SCHEMA_TYPE2 };
+static int g_conflictCount = 0;
+// define some variables to init a KvStoreDelegateManager object.
+KvStoreDelegateManager g_mgr(APP_ID, USER_ID);
+string g_testDir;
+KvStoreConfig g_config;
 
-    DBStatus g_kvDelegateStatus = INVALID_ARGS;
+DBStatus g_kvDelegateStatus = INVALID_ARGS;
 #ifndef OMIT_MULTI_VER
-    // define the g_kvDelegateCallback, used to get some information when open a kv store.
-    KvStoreDelegate *g_kvDelegatePtr = nullptr;
-    // the type of g_kvDelegateCallback is function<void(DBStatus, KvStoreDelegate*)>
-    auto g_kvDelegateCallback = bind(&DistributedDBToolsUnitTest::KvStoreDelegateCallback, placeholders::_1,
-        placeholders::_2, std::ref(g_kvDelegateStatus), std::ref(g_kvDelegatePtr));
+// define the g_kvDelegateCallback, used to get some information when open a kv store.
+KvStoreDelegate* g_kvDelegatePtr = nullptr;
+// the type of g_kvDelegateCallback is function<void(DBStatus, KvStoreDelegate*)>
+auto g_kvDelegateCallback = bind(&DistributedDBToolsUnitTest::KvStoreDelegateCallback, placeholders::_1,
+    placeholders::_2, std::ref(g_kvDelegateStatus), std::ref(g_kvDelegatePtr));
 #endif // OMIT_MULTI_VER
 
-    KvStoreNbDelegate *g_kvNbDelegatePtr = nullptr;
-    auto g_kvNbDelegateCallback = bind(&DistributedDBToolsUnitTest::KvStoreNbDelegateCallback,
-        placeholders::_1, placeholders::_2, std::ref(g_kvDelegateStatus), std::ref(g_kvNbDelegatePtr));
+KvStoreNbDelegate* g_kvNbDelegatePtr = nullptr;
+auto g_kvNbDelegateCallback = bind(&DistributedDBToolsUnitTest::KvStoreNbDelegateCallback, placeholders::_1,
+    placeholders::_2, std::ref(g_kvDelegateStatus), std::ref(g_kvNbDelegatePtr));
 #ifndef OMIT_JSON
-    const int PASSWD_LEN = 10;
-    const int PASSWD_VAL = 45;
-    void GenerateValidSchemaString(std::string &string, int num = SCHEMA_TYPE1)
-    {
-        switch (num) {
-            case SCHEMA_TYPE1:
-                string = "{\"SCHEMA_VERSION\":\"1.0\","
-                    "\"SCHEMA_MODE\":\"STRICT\","
-                    "\"SCHEMA_DEFINE\":{"
-                        "\"field_name1\":\"BOOL\","
-                        "\"field_name2\":{"
-                            "\"field_name3\":\"INTEGER, NOT NULL\","
-                            "\"field_name4\":\"LONG, DEFAULT 100\","
-                            "\"field_name5\":\"DOUBLE, NOT NULL, DEFAULT 3.14\","
-                            "\"field_name6\":\"STRING, NOT NULL, DEFAULT '3.1415'\","
-                            "\"field_name7\":[],"
-                            "\"field_name8\":{}"
-                        "}"
-                    "},"
-                    "\"SCHEMA_INDEXES\":[\"$.field_name1\", \"$.field_name2.field_name6\"]}";
-                break;
-            case SCHEMA_TYPE2:
-                string = "{\"SCHEMA_VERSION\":\"1.0\","
-                    "\"SCHEMA_MODE\":\"STRICT\","
-                    "\"SCHEMA_DEFINE\":{"
-                        "\"field_name1\":\"LONG, DEFAULT 100\","
-                        "\"field_name2\":{"
-                            "\"field_name3\":\"INTEGER, NOT NULL\","
-                            "\"field_name4\":\"LONG, DEFAULT 100\","
-                            "\"field_name5\":\"DOUBLE, NOT NULL, DEFAULT 3.14\","
-                            "\"field_name6\":\"STRING, NOT NULL, DEFAULT '3.1415'\""
-                        "}"
-                    "},"
-                    "\"SCHEMA_INDEXES\":[\"$.field_name1\", \"$.field_name2.field_name6\"]}";
-                break;
-            default:
-                return;
-        }
+const int PASSWD_LEN = 10;
+const int PASSWD_VAL = 45;
+void GenerateValidSchemaString(std::string& string, int num = SCHEMA_TYPE1)
+{
+    switch (num) {
+        case SCHEMA_TYPE1:
+            string = "{\"SCHEMA_VERSION\":\"1.0\","
+                     "\"SCHEMA_MODE\":\"STRICT\","
+                     "\"SCHEMA_DEFINE\":{"
+                     "\"field_name1\":\"BOOL\","
+                     "\"field_name2\":{"
+                     "\"field_name3\":\"INTEGER, NOT NULL\","
+                     "\"field_name4\":\"LONG, DEFAULT 100\","
+                     "\"field_name5\":\"DOUBLE, NOT NULL, DEFAULT 3.14\","
+                     "\"field_name6\":\"STRING, NOT NULL, DEFAULT '3.1415'\","
+                     "\"field_name7\":[],"
+                     "\"field_name8\":{}"
+                     "}"
+                     "},"
+                     "\"SCHEMA_INDEXES\":[\"$.field_name1\", \"$.field_name2.field_name6\"]}";
+            break;
+        case SCHEMA_TYPE2:
+            string = "{\"SCHEMA_VERSION\":\"1.0\","
+                     "\"SCHEMA_MODE\":\"STRICT\","
+                     "\"SCHEMA_DEFINE\":{"
+                     "\"field_name1\":\"LONG, DEFAULT 100\","
+                     "\"field_name2\":{"
+                     "\"field_name3\":\"INTEGER, NOT NULL\","
+                     "\"field_name4\":\"LONG, DEFAULT 100\","
+                     "\"field_name5\":\"DOUBLE, NOT NULL, DEFAULT 3.14\","
+                     "\"field_name6\":\"STRING, NOT NULL, DEFAULT '3.1415'\""
+                     "}"
+                     "},"
+                     "\"SCHEMA_INDEXES\":[\"$.field_name1\", \"$.field_name2.field_name6\"]}";
+            break;
+        default:
+            return;
     }
-
-    void GenerateInvalidSchemaString(std::string &string)
-    {
-        string = "123";
-    }
-
-    void GenerateEmptySchemaString(std::string &string)
-    {
-        string.clear();
-    }
-
-    int WriteValidDataIntoKvStore()
-    {
-        return OK;
-    }
-
-    void OpenOpenedKvstoreWithSchema(const std::string &storeId, bool isEncrypt)
-    {
-        /**
-         * @tc.steps: step1. create a new db(non-memory, encrypt), with schema;
-         * @tc.expected: step1. Returns a non-null kvstore and error code is OK.
-         */
-        KvStoreNbDelegate::Option option = {true, false, isEncrypt};
-        if (isEncrypt) {
-            CipherPassword passwd;
-            vector<uint8_t> passwdBuffer(PASSWD_LEN, PASSWD_VAL);
-            passwd.SetValue(passwdBuffer.data(), passwdBuffer.size());
-            option.passwd = passwd;
-        }
-        GenerateValidSchemaString(option.schema);
-        g_mgr.GetKvStore(storeId, option, g_kvNbDelegateCallback);
-        ASSERT_TRUE(g_kvNbDelegatePtr != nullptr);
-        EXPECT_TRUE(g_kvDelegateStatus == OK);
-        KvStoreNbDelegate *kvNbDelegatePtr1 = g_kvNbDelegatePtr;
-        /**
-         * @tc.steps: step2. open an opened db, with same schema;
-         * @tc.expected: step2. Returns a non-null kvstore and error code is OK.
-         */
-        g_mgr.GetKvStore(storeId, option, g_kvNbDelegateCallback);
-        ASSERT_TRUE(g_kvNbDelegatePtr != nullptr);
-        EXPECT_TRUE(g_kvDelegateStatus == OK);
-        KvStoreNbDelegate *kvNbDelegatePtr2 = g_kvNbDelegatePtr;
-        /**
-         * @tc.steps: step3. open an opened db, with valid but different schema;
-         * @tc.expected: step3. Returns a null kvstore and error code is SCHEMA_MISMATCH.
-         */
-        GenerateValidSchemaString(option.schema, SCHEMA_TYPE2);
-        g_mgr.GetKvStore(storeId, option, g_kvNbDelegateCallback);
-        ASSERT_TRUE(g_kvNbDelegatePtr == nullptr);
-        EXPECT_TRUE(g_kvDelegateStatus == SCHEMA_MISMATCH);
-
-        /**
-         * @tc.steps: step4. open an opened db, with invalid schema;
-         * @tc.expected: step4. Returns a null kvstore and error code is INVALID_SCHEMA.
-         */
-        GenerateInvalidSchemaString(option.schema);
-        g_mgr.GetKvStore(storeId, option, g_kvNbDelegateCallback);
-        ASSERT_TRUE(g_kvNbDelegatePtr == nullptr);
-        EXPECT_TRUE(g_kvDelegateStatus == INVALID_SCHEMA);
-
-        /**
-         * @tc.steps: step5. open an opened db, with empty schema;
-         * @tc.expected: step5. Returns a null kvstore and error code is INVALID_SCHEMA.
-         */
-        std::string emptySchema;
-        option.schema = emptySchema;
-        g_mgr.GetKvStore(storeId, option, g_kvNbDelegateCallback);
-        ASSERT_TRUE(g_kvNbDelegatePtr == nullptr);
-        EXPECT_TRUE(g_kvDelegateStatus == SCHEMA_MISMATCH);
-
-        EXPECT_EQ(g_mgr.CloseKvStore(kvNbDelegatePtr1), OK);
-        EXPECT_EQ(g_mgr.CloseKvStore(kvNbDelegatePtr2), OK);
-        g_kvNbDelegatePtr = nullptr;
-        EXPECT_TRUE(g_mgr.DeleteKvStore(storeId) == OK);
-    }
-
-    void OpenClosedSchemaKvStore(const std::string &storeId, bool isEncrypt, const std::string &inSchema)
-    {
-        /**
-         * @tc.steps: step1. create a new db(non-memory), with input schema;
-         * @tc.expected: step1. Returns a non-null kvstore and error code is OK.
-         */
-        KvStoreNbDelegate::Option option = {true, false, isEncrypt};
-        option.schema = inSchema;
-        if (isEncrypt) {
-            CipherPassword passwd;
-            vector<uint8_t> passwdBuffer(PASSWD_LEN, PASSWD_VAL);
-            passwd.SetValue(passwdBuffer.data(), passwdBuffer.size());
-            option.passwd = passwd;
-        }
-        g_mgr.GetKvStore(storeId, option, g_kvNbDelegateCallback);
-        ASSERT_TRUE(g_kvNbDelegatePtr != nullptr);
-        EXPECT_TRUE(g_kvDelegateStatus == OK);
-        EXPECT_TRUE(WriteValidDataIntoKvStore() == OK);
-        /**
-         * @tc.steps: step2. close the created kvstore;
-         * @tc.expected: step2. Return OK.
-         */
-        EXPECT_EQ(g_mgr.CloseKvStore(g_kvNbDelegatePtr), OK);
-        g_kvNbDelegatePtr = nullptr;
-
-        /**
-         * @tc.steps: step3. reopen the kvstore with same schema;
-         * @tc.expected: step3. Return OK.
-         */
-        g_mgr.GetKvStore(storeId, option, g_kvNbDelegateCallback);
-        ASSERT_TRUE(g_kvNbDelegatePtr != nullptr);
-        EXPECT_TRUE(g_kvDelegateStatus == OK);
-        EXPECT_TRUE(WriteValidDataIntoKvStore() == OK);
-        EXPECT_EQ(g_mgr.CloseKvStore(g_kvNbDelegatePtr), OK);
-        g_kvNbDelegatePtr = nullptr;
-
-        /**
-         * @tc.steps: step4. reopen the kvstore with valid schema, but the schema is not equal to inSchema;
-         * @tc.expected: step4. Return a null kvstore and retCode is SCHEMA_MISMATCH.
-         */
-        GenerateValidSchemaString(option.schema, SCHEMA_TYPE2);
-        g_mgr.GetKvStore(storeId, option, g_kvNbDelegateCallback);
-        ASSERT_TRUE(g_kvNbDelegatePtr == nullptr);
-        EXPECT_TRUE(g_kvDelegateStatus == SCHEMA_MISMATCH);
-        /**
-         * @tc.steps: step5. reopen the kvstore with invalid schema;
-         * @tc.expected: step5. Return a null kvstore and retCode is INVALID_SCHEMA.
-         */
-        GenerateInvalidSchemaString(option.schema);
-        g_mgr.GetKvStore(storeId, option, g_kvNbDelegateCallback);
-        ASSERT_TRUE(g_kvNbDelegatePtr == nullptr);
-        EXPECT_TRUE(g_kvDelegateStatus == INVALID_SCHEMA);
-        /**
-         * @tc.steps: step6. reopen the kvstore with empty schema;
-         * @tc.expected: step6. Return a read-only kvstore and retCode is READ_ONLY.
-         */
-        GenerateEmptySchemaString(option.schema);
-        g_mgr.GetKvStore(storeId, option, g_kvNbDelegateCallback);
-        ASSERT_TRUE(g_kvNbDelegatePtr != nullptr);
-        EXPECT_TRUE(g_kvDelegateStatus == OK);
-        // here should return READ_ONLY
-        EXPECT_TRUE(WriteValidDataIntoKvStore() == OK);
-        KvStoreNbDelegate *kvNbDelegatePtr1 = g_kvNbDelegatePtr;
-
-        // Open another kvstore with empty schema
-        GenerateEmptySchemaString(option.schema);
-        g_mgr.GetKvStore(storeId, option, g_kvNbDelegateCallback);
-        ASSERT_TRUE(g_kvNbDelegatePtr != nullptr);
-        EXPECT_TRUE(g_kvDelegateStatus == OK);
-        KvStoreNbDelegate *kvNbDelegatePtr2 = g_kvNbDelegatePtr;
-        // here should return READ_ONLY
-        EXPECT_TRUE(WriteValidDataIntoKvStore() == OK);
-
-        // Open another kvstore with origin schema
-        option.schema = inSchema;
-        g_mgr.GetKvStore(storeId, option, g_kvNbDelegateCallback);
-        ASSERT_TRUE(g_kvNbDelegatePtr == nullptr);
-        EXPECT_TRUE(g_kvDelegateStatus == SCHEMA_MISMATCH);
-
-        EXPECT_EQ(g_mgr.CloseKvStore(kvNbDelegatePtr1), OK);
-        EXPECT_EQ(g_mgr.CloseKvStore(kvNbDelegatePtr2), OK);
-        EXPECT_TRUE(g_mgr.DeleteKvStore(storeId) == OK);
-    }
-
-    void OpenClosedNormalKvStore(const std::string &storeId, bool isEncrypt)
-    {
-        /**
-         * @tc.steps: step1. create a new db(non-memory), without schema;
-         * @tc.expected: step1. Returns a non-null kvstore and error code is OK.
-         */
-        KvStoreNbDelegate::Option option = {true, false, isEncrypt};
-        if (isEncrypt) {
-            CipherPassword passwd;
-            vector<uint8_t> passwdBuffer(PASSWD_LEN, PASSWD_VAL);
-            passwd.SetValue(passwdBuffer.data(), passwdBuffer.size());
-            option.passwd = passwd;
-        }
-        g_mgr.GetKvStore(storeId, option, g_kvNbDelegateCallback);
-        ASSERT_TRUE(g_kvNbDelegatePtr != nullptr);
-        EXPECT_TRUE(g_kvDelegateStatus == OK);
-        EXPECT_TRUE(WriteValidDataIntoKvStore() == OK);
-        /**
-         * @tc.steps: step2. close the created kvstore;
-         * @tc.expected: step2. Return OK.
-         */
-        EXPECT_EQ(g_mgr.CloseKvStore(g_kvNbDelegatePtr), OK);
-        g_kvNbDelegatePtr = nullptr;
-
-        /**
-         * @tc.steps: step3. reopen the kvstore with empty schema;
-         * @tc.expected: step3. Return a kvstore and retCode is OK.
-         */
-        GenerateEmptySchemaString(option.schema);
-        g_mgr.GetKvStore(storeId, option, g_kvNbDelegateCallback);
-        ASSERT_TRUE(g_kvNbDelegatePtr != nullptr);
-        EXPECT_TRUE(g_kvDelegateStatus == OK);
-        EXPECT_TRUE(WriteValidDataIntoKvStore() == OK);
-        EXPECT_EQ(g_mgr.CloseKvStore(g_kvNbDelegatePtr), OK);
-        g_kvNbDelegatePtr = nullptr;
-        /**
-         * @tc.steps: step4. reopen the kvstore with valid schema;
-         * @tc.expected: step4. Return OK.
-         */
-        GenerateValidSchemaString(option.schema);
-        g_mgr.GetKvStore(storeId, option, g_kvNbDelegateCallback);
-        ASSERT_TRUE(g_kvNbDelegatePtr != nullptr);
-        EXPECT_TRUE(g_kvDelegateStatus == OK);
-        EXPECT_TRUE(WriteValidDataIntoKvStore() == OK);
-        EXPECT_EQ(g_mgr.CloseKvStore(g_kvNbDelegatePtr), OK);
-        g_kvNbDelegatePtr = nullptr;
-
-        /**
-         * @tc.steps: step5. reopen the kvstore with invalid schema;
-         * @tc.expected: step5. Return a null kvstore and retCode is SCHEMA_MISMATCH.
-         */
-        GenerateInvalidSchemaString(option.schema);
-        g_mgr.GetKvStore(storeId, option, g_kvNbDelegateCallback);
-        ASSERT_TRUE(g_kvNbDelegatePtr == nullptr);
-        EXPECT_TRUE(g_kvDelegateStatus == INVALID_SCHEMA);
-        EXPECT_TRUE(g_mgr.DeleteKvStore(storeId) == OK);
-    }
-#endif
 }
+
+void GenerateInvalidSchemaString(std::string& string)
+{
+    string = "123";
+}
+
+void GenerateEmptySchemaString(std::string& string)
+{
+    string.clear();
+}
+
+int WriteValidDataIntoKvStore()
+{
+    return OK;
+}
+
+void OpenOpenedKvstoreWithSchema(const std::string& storeId, bool isEncrypt)
+{
+    /**
+     * @tc.steps: step1. create a new db(non-memory, encrypt), with schema;
+     * @tc.expected: step1. Returns a non-null kvstore and error code is OK.
+     */
+    KvStoreNbDelegate::Option option = { true, false, isEncrypt };
+    if (isEncrypt) {
+        CipherPassword passwd;
+        vector<uint8_t> passwdBuffer(PASSWD_LEN, PASSWD_VAL);
+        passwd.SetValue(passwdBuffer.data(), passwdBuffer.size());
+        option.passwd = passwd;
+    }
+    GenerateValidSchemaString(option.schema);
+    g_mgr.GetKvStore(storeId, option, g_kvNbDelegateCallback);
+    ASSERT_TRUE(g_kvNbDelegatePtr != nullptr);
+    EXPECT_TRUE(g_kvDelegateStatus == OK);
+    KvStoreNbDelegate* kvNbDelegatePtr1 = g_kvNbDelegatePtr;
+    /**
+     * @tc.steps: step2. open an opened db, with same schema;
+     * @tc.expected: step2. Returns a non-null kvstore and error code is OK.
+     */
+    g_mgr.GetKvStore(storeId, option, g_kvNbDelegateCallback);
+    ASSERT_TRUE(g_kvNbDelegatePtr != nullptr);
+    EXPECT_TRUE(g_kvDelegateStatus == OK);
+    KvStoreNbDelegate* kvNbDelegatePtr2 = g_kvNbDelegatePtr;
+    /**
+     * @tc.steps: step3. open an opened db, with valid but different schema;
+     * @tc.expected: step3. Returns a null kvstore and error code is SCHEMA_MISMATCH.
+     */
+    GenerateValidSchemaString(option.schema, SCHEMA_TYPE2);
+    g_mgr.GetKvStore(storeId, option, g_kvNbDelegateCallback);
+    ASSERT_TRUE(g_kvNbDelegatePtr == nullptr);
+    EXPECT_TRUE(g_kvDelegateStatus == SCHEMA_MISMATCH);
+
+    /**
+     * @tc.steps: step4. open an opened db, with invalid schema;
+     * @tc.expected: step4. Returns a null kvstore and error code is INVALID_SCHEMA.
+     */
+    GenerateInvalidSchemaString(option.schema);
+    g_mgr.GetKvStore(storeId, option, g_kvNbDelegateCallback);
+    ASSERT_TRUE(g_kvNbDelegatePtr == nullptr);
+    EXPECT_TRUE(g_kvDelegateStatus == INVALID_SCHEMA);
+
+    /**
+     * @tc.steps: step5. open an opened db, with empty schema;
+     * @tc.expected: step5. Returns a null kvstore and error code is INVALID_SCHEMA.
+     */
+    std::string emptySchema;
+    option.schema = emptySchema;
+    g_mgr.GetKvStore(storeId, option, g_kvNbDelegateCallback);
+    ASSERT_TRUE(g_kvNbDelegatePtr == nullptr);
+    EXPECT_TRUE(g_kvDelegateStatus == SCHEMA_MISMATCH);
+
+    EXPECT_EQ(g_mgr.CloseKvStore(kvNbDelegatePtr1), OK);
+    EXPECT_EQ(g_mgr.CloseKvStore(kvNbDelegatePtr2), OK);
+    g_kvNbDelegatePtr = nullptr;
+    EXPECT_TRUE(g_mgr.DeleteKvStore(storeId) == OK);
+}
+
+void OpenClosedSchemaKvStore(const std::string& storeId, bool isEncrypt, const std::string& inSchema)
+{
+    /**
+     * @tc.steps: step1. create a new db(non-memory), with input schema;
+     * @tc.expected: step1. Returns a non-null kvstore and error code is OK.
+     */
+    KvStoreNbDelegate::Option option = { true, false, isEncrypt };
+    option.schema = inSchema;
+    if (isEncrypt) {
+        CipherPassword passwd;
+        vector<uint8_t> passwdBuffer(PASSWD_LEN, PASSWD_VAL);
+        passwd.SetValue(passwdBuffer.data(), passwdBuffer.size());
+        option.passwd = passwd;
+    }
+    g_mgr.GetKvStore(storeId, option, g_kvNbDelegateCallback);
+    ASSERT_TRUE(g_kvNbDelegatePtr != nullptr);
+    EXPECT_TRUE(g_kvDelegateStatus == OK);
+    EXPECT_TRUE(WriteValidDataIntoKvStore() == OK);
+    /**
+     * @tc.steps: step2. close the created kvstore;
+     * @tc.expected: step2. Return OK.
+     */
+    EXPECT_EQ(g_mgr.CloseKvStore(g_kvNbDelegatePtr), OK);
+    g_kvNbDelegatePtr = nullptr;
+
+    /**
+     * @tc.steps: step3. reopen the kvstore with same schema;
+     * @tc.expected: step3. Return OK.
+     */
+    g_mgr.GetKvStore(storeId, option, g_kvNbDelegateCallback);
+    ASSERT_TRUE(g_kvNbDelegatePtr != nullptr);
+    EXPECT_TRUE(g_kvDelegateStatus == OK);
+    EXPECT_TRUE(WriteValidDataIntoKvStore() == OK);
+    EXPECT_EQ(g_mgr.CloseKvStore(g_kvNbDelegatePtr), OK);
+    g_kvNbDelegatePtr = nullptr;
+
+    /**
+     * @tc.steps: step4. reopen the kvstore with valid schema, but the schema is not equal to inSchema;
+     * @tc.expected: step4. Return a null kvstore and retCode is SCHEMA_MISMATCH.
+     */
+    GenerateValidSchemaString(option.schema, SCHEMA_TYPE2);
+    g_mgr.GetKvStore(storeId, option, g_kvNbDelegateCallback);
+    ASSERT_TRUE(g_kvNbDelegatePtr == nullptr);
+    EXPECT_TRUE(g_kvDelegateStatus == SCHEMA_MISMATCH);
+    /**
+     * @tc.steps: step5. reopen the kvstore with invalid schema;
+     * @tc.expected: step5. Return a null kvstore and retCode is INVALID_SCHEMA.
+     */
+    GenerateInvalidSchemaString(option.schema);
+    g_mgr.GetKvStore(storeId, option, g_kvNbDelegateCallback);
+    ASSERT_TRUE(g_kvNbDelegatePtr == nullptr);
+    EXPECT_TRUE(g_kvDelegateStatus == INVALID_SCHEMA);
+    /**
+     * @tc.steps: step6. reopen the kvstore with empty schema;
+     * @tc.expected: step6. Return a read-only kvstore and retCode is READ_ONLY.
+     */
+    GenerateEmptySchemaString(option.schema);
+    g_mgr.GetKvStore(storeId, option, g_kvNbDelegateCallback);
+    ASSERT_TRUE(g_kvNbDelegatePtr != nullptr);
+    EXPECT_TRUE(g_kvDelegateStatus == OK);
+    // here should return READ_ONLY
+    EXPECT_TRUE(WriteValidDataIntoKvStore() == OK);
+    KvStoreNbDelegate* kvNbDelegatePtr1 = g_kvNbDelegatePtr;
+
+    // Open another kvstore with empty schema
+    GenerateEmptySchemaString(option.schema);
+    g_mgr.GetKvStore(storeId, option, g_kvNbDelegateCallback);
+    ASSERT_TRUE(g_kvNbDelegatePtr != nullptr);
+    EXPECT_TRUE(g_kvDelegateStatus == OK);
+    KvStoreNbDelegate* kvNbDelegatePtr2 = g_kvNbDelegatePtr;
+    // here should return READ_ONLY
+    EXPECT_TRUE(WriteValidDataIntoKvStore() == OK);
+
+    // Open another kvstore with origin schema
+    option.schema = inSchema;
+    g_mgr.GetKvStore(storeId, option, g_kvNbDelegateCallback);
+    ASSERT_TRUE(g_kvNbDelegatePtr == nullptr);
+    EXPECT_TRUE(g_kvDelegateStatus == SCHEMA_MISMATCH);
+
+    EXPECT_EQ(g_mgr.CloseKvStore(kvNbDelegatePtr1), OK);
+    EXPECT_EQ(g_mgr.CloseKvStore(kvNbDelegatePtr2), OK);
+    EXPECT_TRUE(g_mgr.DeleteKvStore(storeId) == OK);
+}
+
+void OpenClosedNormalKvStore(const std::string& storeId, bool isEncrypt)
+{
+    /**
+     * @tc.steps: step1. create a new db(non-memory), without schema;
+     * @tc.expected: step1. Returns a non-null kvstore and error code is OK.
+     */
+    KvStoreNbDelegate::Option option = { true, false, isEncrypt };
+    if (isEncrypt) {
+        CipherPassword passwd;
+        vector<uint8_t> passwdBuffer(PASSWD_LEN, PASSWD_VAL);
+        passwd.SetValue(passwdBuffer.data(), passwdBuffer.size());
+        option.passwd = passwd;
+    }
+    g_mgr.GetKvStore(storeId, option, g_kvNbDelegateCallback);
+    ASSERT_TRUE(g_kvNbDelegatePtr != nullptr);
+    EXPECT_TRUE(g_kvDelegateStatus == OK);
+    EXPECT_TRUE(WriteValidDataIntoKvStore() == OK);
+    /**
+     * @tc.steps: step2. close the created kvstore;
+     * @tc.expected: step2. Return OK.
+     */
+    EXPECT_EQ(g_mgr.CloseKvStore(g_kvNbDelegatePtr), OK);
+    g_kvNbDelegatePtr = nullptr;
+
+    /**
+     * @tc.steps: step3. reopen the kvstore with empty schema;
+     * @tc.expected: step3. Return a kvstore and retCode is OK.
+     */
+    GenerateEmptySchemaString(option.schema);
+    g_mgr.GetKvStore(storeId, option, g_kvNbDelegateCallback);
+    ASSERT_TRUE(g_kvNbDelegatePtr != nullptr);
+    EXPECT_TRUE(g_kvDelegateStatus == OK);
+    EXPECT_TRUE(WriteValidDataIntoKvStore() == OK);
+    EXPECT_EQ(g_mgr.CloseKvStore(g_kvNbDelegatePtr), OK);
+    g_kvNbDelegatePtr = nullptr;
+    /**
+     * @tc.steps: step4. reopen the kvstore with valid schema;
+     * @tc.expected: step4. Return OK.
+     */
+    GenerateValidSchemaString(option.schema);
+    g_mgr.GetKvStore(storeId, option, g_kvNbDelegateCallback);
+    ASSERT_TRUE(g_kvNbDelegatePtr != nullptr);
+    EXPECT_TRUE(g_kvDelegateStatus == OK);
+    EXPECT_TRUE(WriteValidDataIntoKvStore() == OK);
+    EXPECT_EQ(g_mgr.CloseKvStore(g_kvNbDelegatePtr), OK);
+    g_kvNbDelegatePtr = nullptr;
+
+    /**
+     * @tc.steps: step5. reopen the kvstore with invalid schema;
+     * @tc.expected: step5. Return a null kvstore and retCode is SCHEMA_MISMATCH.
+     */
+    GenerateInvalidSchemaString(option.schema);
+    g_mgr.GetKvStore(storeId, option, g_kvNbDelegateCallback);
+    ASSERT_TRUE(g_kvNbDelegatePtr == nullptr);
+    EXPECT_TRUE(g_kvDelegateStatus == INVALID_SCHEMA);
+    EXPECT_TRUE(g_mgr.DeleteKvStore(storeId) == OK);
+}
+#endif
+} // namespace
 
 class DistributedDBInterfacesDatabaseTest : public testing::Test {
 public:
@@ -354,12 +351,12 @@ void DistributedDBInterfacesDatabaseTest::TearDown(void)
 
 #ifndef OMIT_MULTI_VER
 /**
-  * @tc.name: GetKvStore001
-  * @tc.desc: Get kv store through different parameters.
-  * @tc.type: FUNC
-  * @tc.require: AR000CQDV4 AR000CQS3P
-  * @tc.author: huangnaigu
-  */
+ * @tc.name: GetKvStore001
+ * @tc.desc: Get kv store through different parameters.
+ * @tc.type: FUNC
+ * @tc.require: AR000CQDV4 AR000CQS3P
+ * @tc.author: huangnaigu
+ */
 HWTEST_F(DistributedDBInterfacesDatabaseTest, GetKvStore001, TestSize.Level1)
 {
     /**
@@ -369,7 +366,7 @@ HWTEST_F(DistributedDBInterfacesDatabaseTest, GetKvStore001, TestSize.Level1)
      * @tc.expected: step1. Returns a non-null kvstore.
      * @tc.expected: step2. Returns OK.
      */
-    KvStoreDelegate::Option option = {true, true, false};
+    KvStoreDelegate::Option option = { true, true, false };
     g_mgr.GetKvStore("distributed_db_test1", option, g_kvDelegateCallback);
     ASSERT_TRUE(g_kvDelegatePtr != nullptr);
     EXPECT_TRUE(g_kvDelegateStatus == OK);
@@ -382,7 +379,7 @@ HWTEST_F(DistributedDBInterfacesDatabaseTest, GetKvStore001, TestSize.Level1)
      * @tc.expected: step3. Returns a non-null kvstore.
      * @tc.expected: step4. Returns OK.
      */
-    option = {true, false, false};
+    option = { true, false, false };
     g_mgr.GetKvStore("distributed_db_test2", option, g_kvDelegateCallback);
     ASSERT_TRUE(g_kvDelegatePtr != nullptr);
     EXPECT_TRUE(g_kvDelegateStatus == OK);
@@ -393,7 +390,7 @@ HWTEST_F(DistributedDBInterfacesDatabaseTest, GetKvStore001, TestSize.Level1)
      *  using the parameter the normal storId, createIfNecessary(false) and isLocal(true).
      * @tc.expected: step5. Returns a non-null kvstore and error code is ERROR.
      */
-    option = {false, true, false};
+    option = { false, true, false };
     g_mgr.GetKvStore("distributed_db_test3", option, g_kvDelegateCallback);
     ASSERT_TRUE(g_kvDelegatePtr == nullptr);
     EXPECT_NE(g_kvDelegateStatus, OK);
@@ -403,7 +400,7 @@ HWTEST_F(DistributedDBInterfacesDatabaseTest, GetKvStore001, TestSize.Level1)
      *  using the parameter the normal storId, createIfNecessary(false) and isLocal(false).
      * @tc.expected: step6. Returns a non-null kvstore and error code is ERROR.
      */
-    option = {false, false, false};
+    option = { false, false, false };
     g_mgr.GetKvStore("distributed_db_test4", option, g_kvDelegateCallback);
     ASSERT_TRUE(g_kvDelegatePtr == nullptr);
     EXPECT_NE(g_kvDelegateStatus, OK);
@@ -415,7 +412,7 @@ HWTEST_F(DistributedDBInterfacesDatabaseTest, GetKvStore001, TestSize.Level1)
      */
     KvStoreDelegateManager invalidMgrFirst("", USER_ID);
     invalidMgrFirst.SetKvStoreConfig(g_config);
-    option = {true, true, false};
+    option = { true, true, false };
     invalidMgrFirst.GetKvStore("distributed_db_test5", option, g_kvDelegateCallback);
     ASSERT_TRUE(g_kvDelegatePtr == nullptr);
     EXPECT_TRUE(g_kvDelegateStatus == INVALID_ARGS);
@@ -481,12 +478,12 @@ HWTEST_F(DistributedDBInterfacesDatabaseTest, GetKvStore001, TestSize.Level1)
 }
 
 /**
-  * @tc.name: GetKvStore002
-  * @tc.desc: Get kv store through different parameters for the same storeID.
-  * @tc.type: FUNC
-  * @tc.require: AR000CQDV5 AR000CQS3P
-  * @tc.author: huangnaigu
-  */
+ * @tc.name: GetKvStore002
+ * @tc.desc: Get kv store through different parameters for the same storeID.
+ * @tc.type: FUNC
+ * @tc.require: AR000CQDV5 AR000CQS3P
+ * @tc.author: huangnaigu
+ */
 HWTEST_F(DistributedDBInterfacesDatabaseTest, GetKvStore002, TestSize.Level1)
 {
     /**
@@ -495,7 +492,7 @@ HWTEST_F(DistributedDBInterfacesDatabaseTest, GetKvStore002, TestSize.Level1)
      * @tc.expected: step1. Returns a non-null kvstore and error code is OK.
      */
     CipherPassword passwd;
-    KvStoreDelegate::Option option = {true, true, false};
+    KvStoreDelegate::Option option = { true, true, false };
     g_mgr.GetKvStore("distributed_getkvstore_002", option, g_kvDelegateCallback);
     ASSERT_TRUE(g_kvDelegatePtr != nullptr);
     EXPECT_TRUE(g_kvDelegateStatus == OK);
@@ -517,7 +514,7 @@ HWTEST_F(DistributedDBInterfacesDatabaseTest, GetKvStore002, TestSize.Level1)
      *  using the parameter createIfNecessary(false) and isLocal(true).
      * @tc.expected: step3. Returns a non-null kvstore and error code is OK.
      */
-    option = {false, true, false};
+    option = { false, true, false };
     g_mgr.GetKvStore("distributed_getkvstore_002", option, g_kvDelegateCallback);
     ASSERT_TRUE(g_kvDelegatePtr != nullptr);
     EXPECT_TRUE(g_kvDelegateStatus == OK);
@@ -528,7 +525,7 @@ HWTEST_F(DistributedDBInterfacesDatabaseTest, GetKvStore002, TestSize.Level1)
      *  using the parameter createIfNecessary(false) and isLocal(false).
      * @tc.expected: step4. Returns a non-null kvstore and error code is OK.
      */
-    option = {false, false, false};
+    option = { false, false, false };
     g_mgr.GetKvStore("distributed_getkvstore_002", option, g_kvDelegateCallback);
     ASSERT_TRUE(g_kvDelegatePtr != nullptr);
     EXPECT_TRUE(g_kvDelegateStatus == OK);
@@ -539,7 +536,7 @@ HWTEST_F(DistributedDBInterfacesDatabaseTest, GetKvStore002, TestSize.Level1)
      *  using the parameter createIfNecessary(false) and isLocal(false).
      * @tc.expected: step5. Returns a non-null kvstore and error code is OK.
      */
-    option = {true, true, false};
+    option = { true, true, false };
     g_mgr.GetKvStore("distributed_getkvstore_002", option, g_kvDelegateCallback);
     ASSERT_TRUE(g_kvDelegatePtr != nullptr);
     EXPECT_TRUE(g_kvDelegateStatus == OK);
@@ -550,12 +547,12 @@ HWTEST_F(DistributedDBInterfacesDatabaseTest, GetKvStore002, TestSize.Level1)
 #endif // OMIT_MULTI_VER
 
 /**
-  * @tc.name: GetKvStore003
-  * @tc.desc: Get kv store through different SecurityOption, abnormal or normal.
-  * @tc.type: FUNC
-  * @tc.require: AR000EV1G2
-  * @tc.author: liuwenkai
-  */
+ * @tc.name: GetKvStore003
+ * @tc.desc: Get kv store through different SecurityOption, abnormal or normal.
+ * @tc.type: FUNC
+ * @tc.require: AR000EV1G2
+ * @tc.author: liuwenkai
+ */
 HWTEST_F(DistributedDBInterfacesDatabaseTest, GetKvStore003, TestSize.Level1)
 {
     /**
@@ -565,7 +562,7 @@ HWTEST_F(DistributedDBInterfacesDatabaseTest, GetKvStore003, TestSize.Level1)
      */
     std::shared_ptr<IProcessSystemApiAdapter> g_adapter = std::make_shared<ProcessSystemApiAdapterImpl>();
     RuntimeContext::GetInstance()->SetProcessSystemApiAdapter(g_adapter);
-    KvStoreNbDelegate::Option option = {true, false, false};
+    KvStoreNbDelegate::Option option = { true, false, false };
     int abnormalNum = -100;
     option.secOption.securityLabel = abnormalNum;
     option.secOption.securityFlag = abnormalNum;
@@ -583,7 +580,7 @@ HWTEST_F(DistributedDBInterfacesDatabaseTest, GetKvStore003, TestSize.Level1)
     g_mgr.GetKvStore("distributed_getkvstore_003", option, g_kvNbDelegateCallback);
     ASSERT_TRUE(g_kvNbDelegatePtr != nullptr);
     EXPECT_TRUE(g_kvDelegateStatus == OK);
-    KvStoreNbDelegate *kvNbDelegatePtr1 = g_kvNbDelegatePtr;
+    KvStoreNbDelegate* kvNbDelegatePtr1 = g_kvNbDelegatePtr;
 
     /**
      * @tc.steps: step3. Obtain the kvStore through the GetKvStore interface of the delegate manager
@@ -597,10 +594,10 @@ HWTEST_F(DistributedDBInterfacesDatabaseTest, GetKvStore003, TestSize.Level1)
     EXPECT_TRUE(g_kvDelegateStatus != OK);
 
     /**
-    * @tc.steps: step4. Obtain the kvStore through the GetKvStore interface of the delegate manager
-    *  using the parameter secOption(normal and same as last).
-    * @tc.expected: step4. Returns a non-null kvstore and error code is OK.
-    */
+     * @tc.steps: step4. Obtain the kvStore through the GetKvStore interface of the delegate manager
+     *  using the parameter secOption(normal and same as last).
+     * @tc.expected: step4. Returns a non-null kvstore and error code is OK.
+     */
     option.secOption.securityLabel = S3;
     option.secOption.securityFlag = 0;
     g_mgr.GetKvStore("distributed_getkvstore_003", option, g_kvNbDelegateCallback);
@@ -613,19 +610,19 @@ HWTEST_F(DistributedDBInterfacesDatabaseTest, GetKvStore003, TestSize.Level1)
     EXPECT_TRUE(g_mgr.DeleteKvStore("distributed_getkvstore_003") == OK);
 }
 
-static void NotifierCallback(const KvStoreNbConflictData &data)
+static void NotifierCallback(const KvStoreNbConflictData& data)
 {
     LOGE("Trigger conflict callback!");
     g_conflictCount++;
 }
 
 /**
-  * @tc.name: GetKvStore004
-  * @tc.desc: Get kv store parameters with Observer and Notifier, then trigger callback.
-  * @tc.type: FUNC
-  * @tc.require: AR000EV1G2
-  * @tc.author: liuwenkai
-  */
+ * @tc.name: GetKvStore004
+ * @tc.desc: Get kv store parameters with Observer and Notifier, then trigger callback.
+ * @tc.type: FUNC
+ * @tc.require: AR000EV1G2
+ * @tc.author: liuwenkai
+ */
 HWTEST_F(DistributedDBInterfacesDatabaseTest, GetKvStore004, TestSize.Level1)
 {
     /**
@@ -633,8 +630,8 @@ HWTEST_F(DistributedDBInterfacesDatabaseTest, GetKvStore004, TestSize.Level1)
      *  using the parameter observer, notifier, key.
      * @tc.expected: step1. Returns a non-null kvstore and error code is OK.
      */
-    KvStoreNbDelegate::Option option = {true, false, false};
-    KvStoreObserverUnitTest *observer = new (std::nothrow) KvStoreObserverUnitTest;
+    KvStoreNbDelegate::Option option = { true, false, false };
+    KvStoreObserverUnitTest* observer = new (std::nothrow) KvStoreObserverUnitTest;
     ASSERT_NE(observer, nullptr);
     Key key;
     Value value1;
@@ -682,12 +679,12 @@ HWTEST_F(DistributedDBInterfacesDatabaseTest, GetKvStore004, TestSize.Level1)
 
 #ifndef OMIT_MULTI_VER
 /**
-  * @tc.name: CloseKvStore001
-  * @tc.desc: Test the CloseKvStore Interface and check whether the database file can be closed.
-  * @tc.type: FUNC
-  * @tc.require: AR000CQDV6 AR000CQS3P
-  * @tc.author: huangnaigu
-  */
+ * @tc.name: CloseKvStore001
+ * @tc.desc: Test the CloseKvStore Interface and check whether the database file can be closed.
+ * @tc.type: FUNC
+ * @tc.require: AR000CQDV6 AR000CQS3P
+ * @tc.author: huangnaigu
+ */
 HWTEST_F(DistributedDBInterfacesDatabaseTest, CloseKvStore001, TestSize.Level1)
 {
     /**
@@ -698,7 +695,7 @@ HWTEST_F(DistributedDBInterfacesDatabaseTest, CloseKvStore001, TestSize.Level1)
      * @tc.expected: step2. Returns OK.
      */
     CipherPassword passwd;
-    KvStoreDelegate::Option option = {true, true, false};
+    KvStoreDelegate::Option option = { true, true, false };
     g_mgr.GetKvStore("CloseKvStore_001", option, g_kvDelegateCallback);
     ASSERT_TRUE(g_kvDelegatePtr != nullptr);
     EXPECT_TRUE(g_kvDelegateStatus == OK);
@@ -712,7 +709,7 @@ HWTEST_F(DistributedDBInterfacesDatabaseTest, CloseKvStore001, TestSize.Level1)
      * @tc.expected: step3. Returns a non-null kvstore and error code is OK.
      * @tc.expected: step4. Returns OK.
      */
-    option = {false, true, false};
+    option = { false, true, false };
     g_mgr.GetKvStore("CloseKvStore_001", option, g_kvDelegateCallback);
     ASSERT_TRUE(g_kvDelegatePtr != nullptr);
     EXPECT_TRUE(g_kvDelegateStatus == OK);
@@ -723,17 +720,17 @@ HWTEST_F(DistributedDBInterfacesDatabaseTest, CloseKvStore001, TestSize.Level1)
      * @tc.steps: step5. Close the invalid kvStore which is nullptr.
      * @tc.expected: step5. Returns INVALID_ARGS.
      */
-    KvStoreDelegate *storeDelegate = nullptr;
+    KvStoreDelegate* storeDelegate = nullptr;
     EXPECT_EQ(g_mgr.CloseKvStore(storeDelegate), INVALID_ARGS);
 }
 
 /**
-  * @tc.name: DeleteKvStore001
-  * @tc.desc: Test the DeleteKvStore Interface and check whether the database files can be removed.
-  * @tc.type: FUNC
-  * @tc.require: AR000C2F0C AR000CQDV7
-  * @tc.author: huangnaigu
-  */
+ * @tc.name: DeleteKvStore001
+ * @tc.desc: Test the DeleteKvStore Interface and check whether the database files can be removed.
+ * @tc.type: FUNC
+ * @tc.require: AR000C2F0C AR000CQDV7
+ * @tc.author: huangnaigu
+ */
 HWTEST_F(DistributedDBInterfacesDatabaseTest, DeleteKvStore001, TestSize.Level1)
 {
     /**
@@ -744,7 +741,7 @@ HWTEST_F(DistributedDBInterfacesDatabaseTest, DeleteKvStore001, TestSize.Level1)
      * @tc.expected: step2. Returns OK.
      */
     CipherPassword passwd;
-    KvStoreDelegate::Option option = {true, true, false};
+    KvStoreDelegate::Option option = { true, true, false };
     const std::string storeId("DeleteKvStore_001");
     g_mgr.GetKvStore(storeId, option, g_kvDelegateCallback);
     std::string origIdentifierName = USER_ID + "-" + APP_ID + "-" + storeId;
@@ -805,12 +802,12 @@ HWTEST_F(DistributedDBInterfacesDatabaseTest, DeleteKvStore001, TestSize.Level1)
 #endif // OMIT_MULTI_VER
 
 /**
-  * @tc.name: RepeatCloseKvStore001
-  * @tc.desc: Close the kv store repeatedly and check the database.
-  * @tc.type: FUNC
-  * @tc.require: AR000C2F0C AR000CQDV7
-  * @tc.author: wangbingquan
-  */
+ * @tc.name: RepeatCloseKvStore001
+ * @tc.desc: Close the kv store repeatedly and check the database.
+ * @tc.type: FUNC
+ * @tc.require: AR000C2F0C AR000CQDV7
+ * @tc.author: wangbingquan
+ */
 HWTEST_F(DistributedDBInterfacesDatabaseTest, RepeatCloseKvStore001, TestSize.Level2)
 {
     /**
@@ -819,7 +816,7 @@ HWTEST_F(DistributedDBInterfacesDatabaseTest, RepeatCloseKvStore001, TestSize.Le
      * @tc.expected: step1. Returns a non-null kvstore and error code is OK.
      */
     CipherPassword passwd;
-    KvStoreNbDelegate::Option option = {true, false, false};
+    KvStoreNbDelegate::Option option = { true, false, false };
     g_mgr.GetKvStore("RepeatCloseKvStore_001", option, g_kvNbDelegateCallback);
     ASSERT_TRUE(g_kvNbDelegatePtr != nullptr);
     EXPECT_TRUE(g_kvDelegateStatus == OK);
@@ -860,19 +857,19 @@ HWTEST_F(DistributedDBInterfacesDatabaseTest, RepeatCloseKvStore001, TestSize.Le
 }
 #ifndef OMIT_JSON
 /**
-  * @tc.name: CreatKvStoreWithSchema001
-  * @tc.desc: Create non-memory KvStore with schema, check if create success.
-  * @tc.type: FUNC
-  * @tc.require: AR000DR9K2
-  * @tc.author: weifeng
-  */
+ * @tc.name: CreatKvStoreWithSchema001
+ * @tc.desc: Create non-memory KvStore with schema, check if create success.
+ * @tc.type: FUNC
+ * @tc.require: AR000DR9K2
+ * @tc.author: weifeng
+ */
 HWTEST_F(DistributedDBInterfacesDatabaseTest, CreatKvStoreWithSchema001, TestSize.Level1)
 {
     /**
      * @tc.steps: step1. create a new db(non-memory, non-encrypt), with valid schema;
      * @tc.expected: step1. Returns a non-null kvstore and error code is OK.
      */
-    KvStoreNbDelegate::Option option = {true, false, false};
+    KvStoreNbDelegate::Option option = { true, false, false };
     GenerateValidSchemaString(option.schema);
     g_mgr.GetKvStore("CreatKvStoreWithSchema_001", option, g_kvNbDelegateCallback);
     ASSERT_TRUE(g_kvNbDelegatePtr != nullptr);
@@ -884,7 +881,7 @@ HWTEST_F(DistributedDBInterfacesDatabaseTest, CreatKvStoreWithSchema001, TestSiz
      * @tc.steps: step2. create a new db(non-memory, non-encrypt), with invalid schema;
      * @tc.expected: step2. Returns null kvstore and error code is INVALID_SCHEMA.
      */
-    option = {true, false, false};
+    option = { true, false, false };
     GenerateInvalidSchemaString(option.schema);
     g_mgr.GetKvStore("CreatKvStoreWithSchema_001_invalid_schema", option, g_kvNbDelegateCallback);
     ASSERT_TRUE(g_kvNbDelegatePtr == nullptr);
@@ -898,7 +895,7 @@ HWTEST_F(DistributedDBInterfacesDatabaseTest, CreatKvStoreWithSchema001, TestSiz
     CipherPassword passwd;
     vector<uint8_t> passwdBuffer(10, 45);
     passwd.SetValue(passwdBuffer.data(), passwdBuffer.size());
-    option = {true, false, true};
+    option = { true, false, true };
     GenerateValidSchemaString(option.schema);
     option.passwd = passwd;
     g_mgr.GetKvStore("CreatKvStoreWithSchema_001_002", option, g_kvNbDelegateCallback);
@@ -912,7 +909,7 @@ HWTEST_F(DistributedDBInterfacesDatabaseTest, CreatKvStoreWithSchema001, TestSiz
      * @tc.steps: step4. create a new db(non-memory, non-encrypt), with invalid schema;
      * @tc.expected: step2. Returns null kvstore and error code is INVALID_SCHEMA.
      */
-    option = {true, false, false};
+    option = { true, false, false };
     GenerateInvalidSchemaString(option.schema);
     g_mgr.GetKvStore("CreatKvStoreWithSchema_002_invalid_schema", option, g_kvNbDelegateCallback);
     ASSERT_TRUE(g_kvNbDelegatePtr == nullptr);
@@ -922,19 +919,19 @@ HWTEST_F(DistributedDBInterfacesDatabaseTest, CreatKvStoreWithSchema001, TestSiz
 }
 
 /**
-  * @tc.name: CreatKvStoreWithSchema002
-  * @tc.desc: Create memory KvStore with schema, check if create success.
-  * @tc.type: FUNC
-  * @tc.require: AR000DR9K2
-  * @tc.author: weifeng
-  */
+ * @tc.name: CreatKvStoreWithSchema002
+ * @tc.desc: Create memory KvStore with schema, check if create success.
+ * @tc.type: FUNC
+ * @tc.require: AR000DR9K2
+ * @tc.author: weifeng
+ */
 HWTEST_F(DistributedDBInterfacesDatabaseTest, CreatKvStoreWithSchema002, TestSize.Level1)
 {
     /**
      * @tc.steps: step1. create a new db(memory, non-encrypt), with valid schema;
      * @tc.expected: step1. Returns a null kvstore and error code is NOT_SUPPORT.
      */
-    KvStoreNbDelegate::Option option = {true, true, false};
+    KvStoreNbDelegate::Option option = { true, true, false };
     GenerateValidSchemaString(option.schema);
     g_mgr.GetKvStore("CreatKvStoreWithSchema_002", option, g_kvNbDelegateCallback);
     ASSERT_TRUE(g_kvNbDelegatePtr == nullptr);
@@ -944,7 +941,7 @@ HWTEST_F(DistributedDBInterfacesDatabaseTest, CreatKvStoreWithSchema002, TestSiz
      * @tc.steps: step2. create a new db(memory, non-encrypt), with invalid schema;
      * @tc.expected: step2. Returns null kvstore and error code is NOT_SUPPORT.
      */
-    option = {true, true, false};
+    option = { true, true, false };
     GenerateInvalidSchemaString(option.schema);
     g_mgr.GetKvStore("CreatKvStoreWithSchema_002_invalid", option, g_kvNbDelegateCallback);
     ASSERT_TRUE(g_kvNbDelegatePtr == nullptr);
@@ -952,23 +949,23 @@ HWTEST_F(DistributedDBInterfacesDatabaseTest, CreatKvStoreWithSchema002, TestSiz
 }
 #ifndef OMIT_ENCRYPT
 /**
-  * @tc.name: OpenKvStoreWithSchema001
-  * @tc.desc: open an opened kvstore(non-memory, no-schema) with schema, check if open success.
-  * @tc.type: FUNC
-  * @tc.require: AR000DR9K2
-  * @tc.author: weifeng
-  */
+ * @tc.name: OpenKvStoreWithSchema001
+ * @tc.desc: open an opened kvstore(non-memory, no-schema) with schema, check if open success.
+ * @tc.type: FUNC
+ * @tc.require: AR000DR9K2
+ * @tc.author: weifeng
+ */
 HWTEST_F(DistributedDBInterfacesDatabaseTest, OpenKvStoreWithSchema001, TestSize.Level1)
 {
     /**
      * @tc.steps: step1. create a new db(non-memory, non-encrypt), without schema;
      * @tc.expected: step1. Returns a non-null kvstore and error code is OK.
      */
-    KvStoreNbDelegate::Option option = {true, false, false};
+    KvStoreNbDelegate::Option option = { true, false, false };
     g_mgr.GetKvStore("OpenKvStoreWithSchema_001", option, g_kvNbDelegateCallback);
     ASSERT_TRUE(g_kvNbDelegatePtr != nullptr);
     EXPECT_TRUE(g_kvDelegateStatus == OK);
-    KvStoreNbDelegate *kvNbDelegatePtr = g_kvNbDelegatePtr;
+    KvStoreNbDelegate* kvNbDelegatePtr = g_kvNbDelegatePtr;
     /**
      * @tc.steps: step2. open the db with valid schema;
      * @tc.expected: step2. Returns a null kvstore and error code is SCHEMA_MISMATCH.
@@ -994,7 +991,7 @@ HWTEST_F(DistributedDBInterfacesDatabaseTest, OpenKvStoreWithSchema001, TestSize
      * @tc.steps: step4. create a new db(non-memory, encrypt), without schema;
      * @tc.expected: step4. Returns a non-null kvstore and error code is OK.
      */
-    option = {true, false, true};
+    option = { true, false, true };
     CipherPassword passwd;
     vector<uint8_t> passwdBuffer(10, 45);
     passwd.SetValue(passwdBuffer.data(), passwdBuffer.size());
@@ -1027,12 +1024,12 @@ HWTEST_F(DistributedDBInterfacesDatabaseTest, OpenKvStoreWithSchema001, TestSize
 }
 #endif
 /**
-  * @tc.name: OpenKvStoreWithSchema002
-  * @tc.desc: open an opened kvstore(non-memory, schema) with schema, check if open success.
-  * @tc.type: FUNC
-  * @tc.require: AR000DR9K2
-  * @tc.author: weifeng
-  */
+ * @tc.name: OpenKvStoreWithSchema002
+ * @tc.desc: open an opened kvstore(non-memory, schema) with schema, check if open success.
+ * @tc.type: FUNC
+ * @tc.require: AR000DR9K2
+ * @tc.author: weifeng
+ */
 HWTEST_F(DistributedDBInterfacesDatabaseTest, OpenKvStoreWithSchema002, TestSize.Level1)
 {
 #ifndef OMIT_ENCRYPT
@@ -1048,23 +1045,23 @@ HWTEST_F(DistributedDBInterfacesDatabaseTest, OpenKvStoreWithSchema002, TestSize
 }
 
 /**
-  * @tc.name: OpenKvStoreWithSchema003
-  * @tc.desc: open an opened kvstore(memory) with different schemas, check if open success.
-  * @tc.type: FUNC
-  * @tc.require: AR000DR9K2
-  * @tc.author: weifeng
-  */
+ * @tc.name: OpenKvStoreWithSchema003
+ * @tc.desc: open an opened kvstore(memory) with different schemas, check if open success.
+ * @tc.type: FUNC
+ * @tc.require: AR000DR9K2
+ * @tc.author: weifeng
+ */
 HWTEST_F(DistributedDBInterfacesDatabaseTest, OpenKvStoreWithSchema003, TestSize.Level1)
 {
     /**
      * @tc.steps: step1. create a new db(memory, non-encrypt), without schema;
      * @tc.expected: step1. Returns a non-null kvstore and error code is OK.
      */
-    KvStoreNbDelegate::Option option = {true, true, false};
+    KvStoreNbDelegate::Option option = { true, true, false };
     g_mgr.GetKvStore("OpenKvStoreWithSchema_003", option, g_kvNbDelegateCallback);
     ASSERT_TRUE(g_kvNbDelegatePtr != nullptr);
     EXPECT_TRUE(g_kvDelegateStatus == OK);
-    KvStoreNbDelegate *kvNbDelegatePtr1 = g_kvNbDelegatePtr;
+    KvStoreNbDelegate* kvNbDelegatePtr1 = g_kvNbDelegatePtr;
     /**
      * @tc.steps: step2. open a new db(memory, non-encrypt), without schema;
      * @tc.expected: step2. Returns a non-null kvstore and error code is OK.
@@ -1072,7 +1069,7 @@ HWTEST_F(DistributedDBInterfacesDatabaseTest, OpenKvStoreWithSchema003, TestSize
     g_mgr.GetKvStore("OpenKvStoreWithSchema_003", option, g_kvNbDelegateCallback);
     ASSERT_TRUE(g_kvNbDelegatePtr != nullptr);
     EXPECT_TRUE(g_kvDelegateStatus == OK);
-    KvStoreNbDelegate *kvNbDelegatePtr2 = g_kvNbDelegatePtr;
+    KvStoreNbDelegate* kvNbDelegatePtr2 = g_kvNbDelegatePtr;
     /**
      * @tc.steps: step3. open a new db(memory, non-encrypt), with valid schema;
      * @tc.expected: step3. Returns a null kvstore and error code is NOT_SUPPORT.
@@ -1095,12 +1092,12 @@ HWTEST_F(DistributedDBInterfacesDatabaseTest, OpenKvStoreWithSchema003, TestSize
 }
 
 /**
-  * @tc.name: OpenKvStoreWithSchema004
-  * @tc.desc: open a totally closed schema-kvstore(non-memory) with different schemas, check if open success.
-  * @tc.type: FUNC
-  * @tc.require: AR000DR9K2
-  * @tc.author: weifeng
-  */
+ * @tc.name: OpenKvStoreWithSchema004
+ * @tc.desc: open a totally closed schema-kvstore(non-memory) with different schemas, check if open success.
+ * @tc.type: FUNC
+ * @tc.require: AR000DR9K2
+ * @tc.author: weifeng
+ */
 HWTEST_F(DistributedDBInterfacesDatabaseTest, OpenKvStoreWithSchema004, TestSize.Level1)
 {
     /**
@@ -1120,12 +1117,12 @@ HWTEST_F(DistributedDBInterfacesDatabaseTest, OpenKvStoreWithSchema004, TestSize
 }
 
 /**
-  * @tc.name: OpenKvStoreWithSchema005
-  * @tc.desc: open a totally closed non-schema-kvstore(non-memory) with different schemas, check if open success.
-  * @tc.type: FUNC
-  * @tc.require: AR000DR9K2
-  * @tc.author: weifeng
-  */
+ * @tc.name: OpenKvStoreWithSchema005
+ * @tc.desc: open a totally closed non-schema-kvstore(non-memory) with different schemas, check if open success.
+ * @tc.type: FUNC
+ * @tc.require: AR000DR9K2
+ * @tc.author: weifeng
+ */
 HWTEST_F(DistributedDBInterfacesDatabaseTest, OpenKvStoreWithSchema005, TestSize.Level1)
 {
     /**
@@ -1143,19 +1140,19 @@ HWTEST_F(DistributedDBInterfacesDatabaseTest, OpenKvStoreWithSchema005, TestSize
 }
 
 /**
-  * @tc.name: OpenKvStoreWithSchema006
-  * @tc.desc: open a memory non-schema-kvstore with different schemas, check if open success.
-  * @tc.type: FUNC
-  * @tc.require: AR000DR9K2
-  * @tc.author: weifeng
-  */
+ * @tc.name: OpenKvStoreWithSchema006
+ * @tc.desc: open a memory non-schema-kvstore with different schemas, check if open success.
+ * @tc.type: FUNC
+ * @tc.require: AR000DR9K2
+ * @tc.author: weifeng
+ */
 HWTEST_F(DistributedDBInterfacesDatabaseTest, OpenKvStoreWithSchema006, TestSize.Level1)
 {
     /**
      * @tc.steps: step1. open a new db(memory, non-encrypt, non-schema), without schema;
      * @tc.expected: step1. Returns OK.
      */
-    KvStoreNbDelegate::Option option = {true, true, false};
+    KvStoreNbDelegate::Option option = { true, true, false };
     g_mgr.GetKvStore("OpenKvStoreWithSchema_006", option, g_kvNbDelegateCallback);
     ASSERT_TRUE(g_kvNbDelegatePtr != nullptr);
     EXPECT_TRUE(g_kvDelegateStatus == OK);
@@ -1197,12 +1194,12 @@ HWTEST_F(DistributedDBInterfacesDatabaseTest, OpenKvStoreWithSchema006, TestSize
 }
 #endif
 /**
-  * @tc.name: OpenKvStoreWithStoreOnly001
-  * @tc.desc: open the kv store with the option that createDirByStoreIdOnly is true.
-  * @tc.type: FUNC
-  * @tc.require: AR000DR9K2
-  * @tc.author: wangbingquan
-  */
+ * @tc.name: OpenKvStoreWithStoreOnly001
+ * @tc.desc: open the kv store with the option that createDirByStoreIdOnly is true.
+ * @tc.type: FUNC
+ * @tc.require: AR000DR9K2
+ * @tc.author: wangbingquan
+ */
 HWTEST_F(DistributedDBInterfacesDatabaseTest, OpenKvStoreWithStoreOnly001, TestSize.Level1)
 {
     /**
@@ -1233,12 +1230,12 @@ HWTEST_F(DistributedDBInterfacesDatabaseTest, OpenKvStoreWithStoreOnly001, TestS
 }
 
 /**
-  * @tc.name: GetDBWhileOpened001
-  * @tc.desc: open the kv store with the option that createDirByStoreIdOnly is true.
-  * @tc.type: FUNC
-  * @tc.require: AR000E8S2V
-  * @tc.author: wangbingquan
-  */
+ * @tc.name: GetDBWhileOpened001
+ * @tc.desc: open the kv store with the option that createDirByStoreIdOnly is true.
+ * @tc.type: FUNC
+ * @tc.require: AR000E8S2V
+ * @tc.author: wangbingquan
+ */
 HWTEST_F(DistributedDBInterfacesDatabaseTest, GetDBWhileOpened001, TestSize.Level1)
 {
     /**
@@ -1286,87 +1283,87 @@ HWTEST_F(DistributedDBInterfacesDatabaseTest, GetDBWhileOpened001, TestSize.Leve
     EXPECT_EQ(g_mgr.DeleteKvStore(storeId), OK);
 }
 namespace {
-    void OpenCloseDatabase(const std::string &storeId)
-    {
-        KvStoreNbDelegate::Option option;
-        DBStatus status;
-        KvStoreNbDelegate *delegate = nullptr;
-        auto nbDelegateCallback = bind(&DistributedDBToolsUnitTest::KvStoreNbDelegateCallback,
-            placeholders::_1, placeholders::_2, std::ref(status), std::ref(delegate));
-        int totalNum = 0;
-        for (size_t i = 0; i < 100; i++) { // cycle 100 times.
-            g_mgr.GetKvStore(storeId, option, nbDelegateCallback);
-            if (delegate != nullptr) {
-                totalNum++;
-            }
-            g_mgr.CloseKvStore(delegate);
-            delegate = nullptr;
-            std::this_thread::sleep_for(std::chrono::milliseconds(1));
+void OpenCloseDatabase(const std::string& storeId)
+{
+    KvStoreNbDelegate::Option option;
+    DBStatus status;
+    KvStoreNbDelegate* delegate = nullptr;
+    auto nbDelegateCallback = bind(&DistributedDBToolsUnitTest::KvStoreNbDelegateCallback, placeholders::_1,
+        placeholders::_2, std::ref(status), std::ref(delegate));
+    int totalNum = 0;
+    for (size_t i = 0; i < 100; i++) { // cycle 100 times.
+        g_mgr.GetKvStore(storeId, option, nbDelegateCallback);
+        if (delegate != nullptr) {
+            totalNum++;
         }
-        LOGD("Succeed %d times", totalNum);
+        g_mgr.CloseKvStore(delegate);
+        delegate = nullptr;
+        std::this_thread::sleep_for(std::chrono::milliseconds(1));
     }
-
-    void FreqOpenClose001()
-    {
-        std::string storeId = "FrqOpenClose001";
-        std::thread t1(OpenCloseDatabase, storeId);
-        std::thread t2(OpenCloseDatabase, storeId);
-        std::thread t3(OpenCloseDatabase, storeId);
-        std::thread t4(OpenCloseDatabase, storeId);
-        t1.join();
-        t2.join();
-        t3.join();
-        t4.join();
-        EXPECT_EQ(g_mgr.DeleteKvStore(storeId), OK);
-    }
-
-    void FreqOpenCloseDel001()
-    {
-        std::string storeId = "FrqOpenCloseDelete001";
-        std::thread t1(OpenCloseDatabase, storeId);
-        std::thread t2([&]() {
-            for (int i = 0; i < 10000; i++) { // loop 10000 times
-                DBStatus status = g_mgr.DeleteKvStore(storeId);
-                LOGI("delete res %d", status);
-                EXPECT_TRUE(status == OK || status == BUSY || status == NOT_FOUND);
-            }
-        });
-        t1.join();
-        t2.join();
-    }
+    LOGD("Succeed %d times", totalNum);
 }
 
+void FreqOpenClose001()
+{
+    std::string storeId = "FrqOpenClose001";
+    std::thread t1(OpenCloseDatabase, storeId);
+    std::thread t2(OpenCloseDatabase, storeId);
+    std::thread t3(OpenCloseDatabase, storeId);
+    std::thread t4(OpenCloseDatabase, storeId);
+    t1.join();
+    t2.join();
+    t3.join();
+    t4.join();
+    EXPECT_EQ(g_mgr.DeleteKvStore(storeId), OK);
+}
+
+void FreqOpenCloseDel001()
+{
+    std::string storeId = "FrqOpenCloseDelete001";
+    std::thread t1(OpenCloseDatabase, storeId);
+    std::thread t2([&]() {
+        for (int i = 0; i < 10000; i++) { // loop 10000 times
+            DBStatus status = g_mgr.DeleteKvStore(storeId);
+            LOGI("delete res %d", status);
+            EXPECT_TRUE(status == OK || status == BUSY || status == NOT_FOUND);
+        }
+    });
+    t1.join();
+    t2.join();
+}
+} // namespace
+
 /**
-  * @tc.name: FreqOpenCloseDel001
-  * @tc.desc: Open/close/delete the kv store concurrently.
-  * @tc.type: FUNC
-  * @tc.require: AR000DR9K2
-  * @tc.author: wangbingquan
-  */
+ * @tc.name: FreqOpenCloseDel001
+ * @tc.desc: Open/close/delete the kv store concurrently.
+ * @tc.type: FUNC
+ * @tc.require: AR000DR9K2
+ * @tc.author: wangbingquan
+ */
 HWTEST_F(DistributedDBInterfacesDatabaseTest, FreqOpenCloseDel001, TestSize.Level2)
 {
     ASSERT_NO_FATAL_FAILURE(FreqOpenCloseDel001());
 }
 
 /**
-  * @tc.name: FreqOpenClose001
-  * @tc.desc: Open and close the kv store concurrently.
-  * @tc.type: FUNC
-  * @tc.require: AR000DR9K2
-  * @tc.author: wangbingquan
-  */
+ * @tc.name: FreqOpenClose001
+ * @tc.desc: Open and close the kv store concurrently.
+ * @tc.type: FUNC
+ * @tc.require: AR000DR9K2
+ * @tc.author: wangbingquan
+ */
 HWTEST_F(DistributedDBInterfacesDatabaseTest, FreqOpenClose001, TestSize.Level2)
 {
     ASSERT_NO_FATAL_FAILURE(FreqOpenClose001());
 }
 
 /**
-  * @tc.name: CheckKvStoreDir001
-  * @tc.desc: Delete the kv store with the option that createDirByStoreIdOnly is true.
-  * @tc.type: FUNC
-  * @tc.require: AR000CQDV7
-  * @tc.author: wangbingquan
-  */
+ * @tc.name: CheckKvStoreDir001
+ * @tc.desc: Delete the kv store with the option that createDirByStoreIdOnly is true.
+ * @tc.type: FUNC
+ * @tc.require: AR000CQDV7
+ * @tc.author: wangbingquan
+ */
 HWTEST_F(DistributedDBInterfacesDatabaseTest, CheckKvStoreDir001, TestSize.Level1)
 {
     /**
@@ -1447,9 +1444,9 @@ HWTEST_F(DistributedDBInterfacesDatabaseTest, CompressionRate2, TestSize.Level1)
      * @tc.expected: step2. Open kv store failed. Returns INVALID_ARGS.
      */
     DBStatus status;
-    KvStoreNbDelegate *delegate = nullptr;
-    auto callback = bind(&DistributedDBToolsUnitTest::KvStoreNbDelegateCallback,
-        placeholders::_1, placeholders::_2, std::ref(status), std::ref(delegate));
+    KvStoreNbDelegate* delegate = nullptr;
+    auto callback = bind(&DistributedDBToolsUnitTest::KvStoreNbDelegateCallback, placeholders::_1, placeholders::_2,
+        std::ref(status), std::ref(delegate));
 
     option.compressionRate = 80; // 80 compression rate.
     g_mgr.GetKvStore(storeId, option, callback);
@@ -1484,7 +1481,7 @@ HWTEST_F(DistributedDBInterfacesDatabaseTest, DataInterceptor1, TestSize.Level1)
     EXPECT_TRUE(g_kvDelegateStatus == OK);
 
     g_kvNbDelegatePtr->SetPushDataInterceptor(
-        [](InterceptedData &data, const std::string &sourceID, const std::string &targetID) {
+        [](InterceptedData& data, const std::string& sourceID, const std::string& targetID) {
             int errCode = OK;
             auto entries = data.GetEntries();
             for (size_t i = 0; i < entries.size(); i++) {
@@ -1499,8 +1496,7 @@ HWTEST_F(DistributedDBInterfacesDatabaseTest, DataInterceptor1, TestSize.Level1)
                 }
             }
             return errCode;
-        }
-    );
+        });
 
     g_mgr.CloseKvStore(g_kvNbDelegatePtr);
     g_kvNbDelegatePtr = nullptr;

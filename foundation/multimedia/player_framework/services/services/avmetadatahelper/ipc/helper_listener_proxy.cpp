@@ -19,15 +19,18 @@
 #include "media_parcel.h"
 
 namespace {
-constexpr OHOS::HiviewDFX::HiLogLabel LABEL = {LOG_CORE, LOG_DOMAIN_METADATA, "HelperListenerProxy"};
+constexpr OHOS::HiviewDFX::HiLogLabel LABEL = { LOG_CORE, LOG_DOMAIN_METADATA, "HelperListenerProxy" };
 }
 
 namespace OHOS {
 namespace Media {
-#define LISTENER(statement, args...) { OHOS::Media::XcollieTimer xCollie(args); statement; }
+#define LISTENER(statement, args...)             \
+    {                                            \
+        OHOS::Media::XcollieTimer xCollie(args); \
+        statement;                               \
+    }
 
-HelperListenerProxy::HelperListenerProxy(const sptr<IRemoteObject> &impl)
-    : IRemoteProxy<IStandardHelperListener>(impl)
+HelperListenerProxy::HelperListenerProxy(const sptr<IRemoteObject>& impl) : IRemoteProxy<IStandardHelperListener>(impl)
 {
     MEDIA_LOGD("0x%{public}06" PRIXPTR " Instances create", FAKE_POINTER(this));
 }
@@ -37,7 +40,7 @@ HelperListenerProxy::~HelperListenerProxy()
     MEDIA_LOGD("0x%{public}06" PRIXPTR " Instances destroy", FAKE_POINTER(this));
 }
 
-void HelperListenerProxy::OnError(int32_t errorCode, const std::string &errorMsg)
+void HelperListenerProxy::OnError(int32_t errorCode, const std::string& errorMsg)
 {
     MessageParcel data;
     MessageParcel reply;
@@ -52,7 +55,7 @@ void HelperListenerProxy::OnError(int32_t errorCode, const std::string &errorMsg
     CHECK_AND_RETURN_LOG(error == MSERR_OK, "on error failed, error: %{public}d", error);
 }
 
-void HelperListenerProxy::OnInfo(HelperOnInfoType type, int32_t extra, const Format &infoBody)
+void HelperListenerProxy::OnInfo(HelperOnInfoType type, int32_t extra, const Format& infoBody)
 {
     MessageParcel data;
     MessageParcel reply;
@@ -68,7 +71,7 @@ void HelperListenerProxy::OnInfo(HelperOnInfoType type, int32_t extra, const For
     CHECK_AND_RETURN_LOG(error == MSERR_OK, "on info failed, error: %{public}d", error);
 }
 
-HelperListenerCallback::HelperListenerCallback(const sptr<IStandardHelperListener> &listener) : listener_(listener)
+HelperListenerCallback::HelperListenerCallback(const sptr<IStandardHelperListener>& listener) : listener_(listener)
 {
     MEDIA_LOGD("0x%{public}06" PRIXPTR " Instances create", FAKE_POINTER(this));
 }
@@ -78,25 +81,25 @@ HelperListenerCallback::~HelperListenerCallback()
     MEDIA_LOGD("0x%{public}06" PRIXPTR " Instances destroy", FAKE_POINTER(this));
 }
 
-void HelperListenerCallback::OnError(int32_t errorCode, const std::string &errorMsg)
+void HelperListenerCallback::OnError(int32_t errorCode, const std::string& errorMsg)
 {
     MEDIA_LOGE("Helper callback onError, errorCode: %{public}d, errorMsg: %{public}s", errorCode, errorMsg.c_str());
     CHECK_AND_RETURN(listener_ != nullptr);
     listener_->OnError(errorCode, errorMsg);
 }
 
-void HelperListenerCallback::OnInfo(HelperOnInfoType type, int32_t extra, const Format &infoBody)
+void HelperListenerCallback::OnInfo(HelperOnInfoType type, int32_t extra, const Format& infoBody)
 {
     CHECK_AND_RETURN(listener_ != nullptr);
     listener_->OnInfo(type, extra, infoBody);
 }
 
-int32_t HelperListenerProxy::SendRequest(uint32_t code, MessageParcel &data,
-    MessageParcel &reply, MessageOption &option)
+int32_t HelperListenerProxy::SendRequest(
+    uint32_t code, MessageParcel& data, MessageParcel& reply, MessageOption& option)
 {
     int32_t error = Remote()->SendRequest(code, data, reply, option);
-    CHECK_AND_RETURN_RET_LOG(error == MSERR_OK, MSERR_INVALID_OPERATION,
-        "SendRequest failed, error: %{public}d", error);
+    CHECK_AND_RETURN_RET_LOG(
+        error == MSERR_OK, MSERR_INVALID_OPERATION, "SendRequest failed, error: %{public}d", error);
     return error;
 }
 } // namespace Media

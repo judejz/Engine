@@ -28,35 +28,21 @@ using namespace Media;
 
 namespace OHOS {
 namespace Media {
-ScreenCaptureCaptureModeNdkFuzzer::ScreenCaptureCaptureModeNdkFuzzer()
-{
-}
+ScreenCaptureCaptureModeNdkFuzzer::ScreenCaptureCaptureModeNdkFuzzer() {}
 
-ScreenCaptureCaptureModeNdkFuzzer::~ScreenCaptureCaptureModeNdkFuzzer()
-{
-}
+ScreenCaptureCaptureModeNdkFuzzer::~ScreenCaptureCaptureModeNdkFuzzer() {}
 
-void SetConfig(OH_AVScreenCaptureConfig &config)
+void SetConfig(OH_AVScreenCaptureConfig& config)
 {
-    OH_AudioCaptureInfo miccapinfo = {
-        .audioSampleRate = 48000,
-        .audioChannels = 2,
-        .audioSource = OH_SOURCE_DEFAULT
-    };
+    OH_AudioCaptureInfo miccapinfo = { .audioSampleRate = 48000, .audioChannels = 2, .audioSource = OH_SOURCE_DEFAULT };
 
     OH_VideoCaptureInfo videocapinfo = {
-        .videoFrameWidth = 720,
-        .videoFrameHeight = 1280,
-        .videoSource = OH_VIDEO_SOURCE_SURFACE_RGBA
+        .videoFrameWidth = 720, .videoFrameHeight = 1280, .videoSource = OH_VIDEO_SOURCE_SURFACE_RGBA
     };
 
-    OH_AudioInfo audioinfo = {
-        .micCapInfo = miccapinfo
-    };
+    OH_AudioInfo audioinfo = { .micCapInfo = miccapinfo };
 
-    OH_VideoInfo videoinfo = {
-        .videoCapInfo = videocapinfo
-    };
+    OH_VideoInfo videoinfo = { .videoCapInfo = videocapinfo };
 
     config = {
         .captureMode = OH_CAPTURE_HOME_SCREEN,
@@ -66,7 +52,7 @@ void SetConfig(OH_AVScreenCaptureConfig &config)
     };
 }
 
-bool ScreenCaptureCaptureModeNdkFuzzer::FuzzScreenCaptureCaptureModeNdk(uint8_t *data, size_t size)
+bool ScreenCaptureCaptureModeNdkFuzzer::FuzzScreenCaptureCaptureModeNdk(uint8_t* data, size_t size)
 {
     if (data == nullptr || size < sizeof(OH_CaptureMode)) {
         return false;
@@ -77,13 +63,9 @@ bool ScreenCaptureCaptureModeNdkFuzzer::FuzzScreenCaptureCaptureModeNdk(uint8_t 
     SetConfig(config);
     constexpr int32_t captureModeList = 4;
     constexpr uint32_t recorderTime = 3;
-    const OH_CaptureMode captureMode_[captureModeList] {
-        OH_CAPTURE_HOME_SCREEN,
-        OH_CAPTURE_SPECIFIED_SCREEN,
-        OH_CAPTURE_SPECIFIED_WINDOW,
-        OH_CAPTURE_INVAILD
-    };
-    int32_t capturemodesubscript = abs(*reinterpret_cast<int32_t *>(data) % (captureModeList));
+    const OH_CaptureMode captureMode_[captureModeList] { OH_CAPTURE_HOME_SCREEN, OH_CAPTURE_SPECIFIED_SCREEN,
+        OH_CAPTURE_SPECIFIED_WINDOW, OH_CAPTURE_INVAILD };
+    int32_t capturemodesubscript = abs(*reinterpret_cast<int32_t*>(data) % (captureModeList));
     config.captureMode = captureMode_[capturemodesubscript];
 
     OH_AVScreenCapture_SetMicrophoneEnabled(screenCapture, true);
@@ -102,7 +84,7 @@ bool ScreenCaptureCaptureModeNdkFuzzer::FuzzScreenCaptureCaptureModeNdk(uint8_t 
 }
 } // namespace Media
 
-bool FuzzTestScreenCaptureCaptureModeNdk(uint8_t *data, size_t size)
+bool FuzzTestScreenCaptureCaptureModeNdk(uint8_t* data, size_t size)
 {
     if (data == nullptr) {
         return true;
@@ -117,7 +99,7 @@ bool FuzzTestScreenCaptureCaptureModeNdk(uint8_t *data, size_t size)
 } // namespace OHOS
 
 /* Fuzzer entry point */
-extern "C" int LLVMFuzzerTestOneInput(uint8_t *data, size_t size)
+extern "C" int LLVMFuzzerTestOneInput(uint8_t* data, size_t size)
 {
     /* Run your code on data */
     OHOS::FuzzTestScreenCaptureCaptureModeNdk(data, size);

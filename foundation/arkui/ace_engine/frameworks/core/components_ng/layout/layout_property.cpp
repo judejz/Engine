@@ -127,27 +127,25 @@ void LayoutProperty::ToJsonValue(std::unique_ptr<JsonValue>& json, const Inspect
     PaddingToJsonValue(json, filter);
     MarginToJsonValue(json, filter);
 
-    json->PutExtAttr("visibility",
-        VisibleTypeToString(propVisibility_.value_or(VisibleType::VISIBLE)).c_str(), filter);
+    json->PutExtAttr("visibility", VisibleTypeToString(propVisibility_.value_or(VisibleType::VISIBLE)).c_str(), filter);
     json->PutExtAttr("direction", TextDirectionToString(GetLayoutDirection()).c_str(), filter);
     json->PutExtAttr("pixelRound", PixelRoundToJsonValue().c_str(), filter);
 }
 
-void LayoutProperty::PaddingToJsonValue(std::unique_ptr<JsonValue>& json,
-    const InspectorFilter& filter) const
+void LayoutProperty::PaddingToJsonValue(std::unique_ptr<JsonValue>& json, const InspectorFilter& filter) const
 {
     if (padding_) {
-        if (!padding_->top.has_value() || !padding_->right.has_value()
-            || !padding_->left.has_value() || !padding_->bottom.has_value()) {
+        if (!padding_->top.has_value() || !padding_->right.has_value() || !padding_->left.has_value() ||
+            !padding_->bottom.has_value()) {
             auto paddingJsonValue = JsonUtil::Create(true);
-            paddingJsonValue->Put("top", padding_->top.has_value()
-                ? padding_->top.value().ToString().c_str() : "0.00vp");
-            paddingJsonValue->Put("right", padding_->right.has_value()
-                ? padding_->right.value().ToString().c_str() : "0.00vp");
-            paddingJsonValue->Put("bottom", padding_->bottom.has_value()
-                ? padding_->bottom.value().ToString().c_str() : "0.00vp");
-            paddingJsonValue->Put("left", padding_->left.has_value()
-                ? padding_->left.value().ToString().c_str() : "0.00vp");
+            paddingJsonValue->Put(
+                "top", padding_->top.has_value() ? padding_->top.value().ToString().c_str() : "0.00vp");
+            paddingJsonValue->Put(
+                "right", padding_->right.has_value() ? padding_->right.value().ToString().c_str() : "0.00vp");
+            paddingJsonValue->Put(
+                "bottom", padding_->bottom.has_value() ? padding_->bottom.value().ToString().c_str() : "0.00vp");
+            paddingJsonValue->Put(
+                "left", padding_->left.has_value() ? padding_->left.value().ToString().c_str() : "0.00vp");
             json->PutExtAttr("padding", paddingJsonValue->ToString().c_str(), filter);
         } else {
             json->PutExtAttr("padding", padding_->ToJsonString().c_str(), filter);
@@ -157,21 +155,19 @@ void LayoutProperty::PaddingToJsonValue(std::unique_ptr<JsonValue>& json,
     }
 }
 
-void LayoutProperty::MarginToJsonValue(std::unique_ptr<JsonValue>& json,
-    const InspectorFilter& filter) const
+void LayoutProperty::MarginToJsonValue(std::unique_ptr<JsonValue>& json, const InspectorFilter& filter) const
 {
     if (margin_) {
-        if (!margin_->top.has_value() || !margin_->right.has_value()
-            || !margin_->left.has_value() || !margin_->bottom.has_value()) {
+        if (!margin_->top.has_value() || !margin_->right.has_value() || !margin_->left.has_value() ||
+            !margin_->bottom.has_value()) {
             auto marginJsonValue = JsonUtil::Create(true);
-            marginJsonValue->Put("top", margin_->top.has_value()
-                ? margin_->top.value().ToString().c_str() : "0.00vp");
-            marginJsonValue->Put("right", margin_->right.has_value()
-                ? margin_->right.value().ToString().c_str() : "0.00vp");
-            marginJsonValue->Put("bottom", margin_->bottom.has_value()
-                ? margin_->bottom.value().ToString().c_str() : "0.00vp");
-            marginJsonValue->Put("left", margin_->left.has_value()
-                ? margin_->left.value().ToString().c_str() : "0.00vp");
+            marginJsonValue->Put("top", margin_->top.has_value() ? margin_->top.value().ToString().c_str() : "0.00vp");
+            marginJsonValue->Put(
+                "right", margin_->right.has_value() ? margin_->right.value().ToString().c_str() : "0.00vp");
+            marginJsonValue->Put(
+                "bottom", margin_->bottom.has_value() ? margin_->bottom.value().ToString().c_str() : "0.00vp");
+            marginJsonValue->Put(
+                "left", margin_->left.has_value() ? margin_->left.value().ToString().c_str() : "0.00vp");
             json->PutExtAttr("margin", marginJsonValue->ToString().c_str(), filter);
         } else {
             json->PutExtAttr("margin", margin_->ToJsonString().c_str(), filter);
@@ -792,16 +788,15 @@ void LayoutProperty::ResetAspectRatio()
     }
 }
 
-void LayoutProperty::UpdateGeometryTransition(const std::string& id,
-    bool followWithoutTransition, bool doRegisterSharedTransition)
+void LayoutProperty::UpdateGeometryTransition(
+    const std::string& id, bool followWithoutTransition, bool doRegisterSharedTransition)
 {
     auto host = GetHost();
     CHECK_NULL_VOID(host);
 
     auto geometryTransitionOld = GetGeometryTransition();
-    auto geometryTransitionNew =
-        ElementRegister::GetInstance()->GetOrCreateGeometryTransition(id,
-            followWithoutTransition, doRegisterSharedTransition);
+    auto geometryTransitionNew = ElementRegister::GetInstance()->GetOrCreateGeometryTransition(
+        id, followWithoutTransition, doRegisterSharedTransition);
     CHECK_NULL_VOID(geometryTransitionOld != geometryTransitionNew);
     if (geometryTransitionOld) {
         if (geometryTransitionOld->Update(host_, host_)) {
@@ -1304,11 +1299,11 @@ bool LayoutProperty::ConstraintEqual(const std::optional<LayoutConstraintF>& pre
     const auto& content = contentConstraint_.value();
     if (!isNeedPercent && GreaterOrEqualToInfinity(layout.maxSize.Width()) && !widthPercentSensitive_) {
         return (layout.EqualWithoutPercentWidth(preLayoutConstraint.value()) &&
-            content.EqualWithoutPercentWidth(preContentConstraint.value()));
+                content.EqualWithoutPercentWidth(preContentConstraint.value()));
     }
     if (!isNeedPercent && GreaterOrEqualToInfinity(layout.maxSize.Height()) && !heightPercentSensitive_) {
         return (layout.EqualWithoutPercentHeight(preLayoutConstraint.value()) &&
-            content.EqualWithoutPercentHeight(preContentConstraint.value()));
+                content.EqualWithoutPercentHeight(preContentConstraint.value()));
     }
     return (preLayoutConstraint == layoutConstraint_ && preContentConstraint == contentConstraint_);
 }

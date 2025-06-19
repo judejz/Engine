@@ -29,12 +29,13 @@ namespace OHOS {
 namespace MMI {
 class MouseEventNormalize final : public std::enable_shared_from_this<MouseEventNormalize> {
     DECLARE_DELAYED_SINGLETON(MouseEventNormalize);
+
 public:
     DISALLOW_COPY_AND_MOVE(MouseEventNormalize);
     std::shared_ptr<PointerEvent> GetPointerEvent();
-    int32_t OnEvent(struct libinput_event *event);
-    void Dump(int32_t fd, const std::vector<std::string> &args);
-    int32_t NormalizeRotateEvent(struct libinput_event *event, int32_t type, double angle);
+    int32_t OnEvent(struct libinput_event* event);
+    void Dump(int32_t fd, const std::vector<std::string>& args);
+    int32_t NormalizeRotateEvent(struct libinput_event* event, int32_t type, double angle);
 #ifdef OHOS_BUILD_ENABLE_POINTER_DRAWING
     bool NormalizeMoveMouse(int32_t offsetX, int32_t offsetY);
 #endif // OHOS_BUILD_ENABLE_POINTER_DRAWING
@@ -48,15 +49,15 @@ public:
     int32_t GetDisplayId() const;
     int32_t SetPointerLocation(int32_t x, int32_t y);
     int32_t SetTouchpadScrollSwitch(bool switchFlag) const;
-    int32_t GetTouchpadScrollSwitch(bool &switchFlag) const;
+    int32_t GetTouchpadScrollSwitch(bool& switchFlag) const;
     int32_t SetTouchpadScrollDirection(bool state) const;
-    int32_t GetTouchpadScrollDirection(bool &state) const;
+    int32_t GetTouchpadScrollDirection(bool& state) const;
     int32_t SetTouchpadTapSwitch(bool switchFlag) const;
-    int32_t GetTouchpadTapSwitch(bool &switchFlag) const;
+    int32_t GetTouchpadTapSwitch(bool& switchFlag) const;
     int32_t SetTouchpadRightClickType(int32_t type) const;
-    int32_t GetTouchpadRightClickType(int32_t &type) const;
+    int32_t GetTouchpadRightClickType(int32_t& type) const;
     int32_t SetTouchpadPointerSpeed(int32_t speed) const;
-    int32_t GetTouchpadPointerSpeed(int32_t &speed) const;
+    int32_t GetTouchpadPointerSpeed(int32_t& speed) const;
 
 private:
     std::shared_ptr<MouseTransformProcessor> GetProcessor(int32_t deviceId) const;

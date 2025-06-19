@@ -133,7 +133,7 @@ void SetTextPickerTextStyle(ArkUINodeHandle node, ArkUI_Uint32 color, ArkUI_Char
     CHECK_NULL_VOID(themeManager);
     auto theme = themeManager->GetTheme<PickerTheme>();
     CHECK_NULL_VOID(theme);
- 
+
     NG::PickerTextStyle textStyle;
     std::vector<std::string> res;
     std::string fontValues = std::string(fontInfo);
@@ -354,7 +354,7 @@ ArkUI_CharPtr GetTextPickerSelectedTextStyle(ArkUINodeHandle node)
     if (fontFamilies.size() == 0) {
         fontFamilies.emplace_back("HarmonyOS Sans");
     }
-    //set index start
+    // set index start
     int index = 0;
     for (auto& family : fontFamilies) {
         families += family;
@@ -382,7 +382,7 @@ ArkUI_CharPtr GetTextPickerTextStyle(ArkUINodeHandle node)
     if (fontFamilies.size() == 0) {
         fontFamilies.emplace_back("HarmonyOS Sans");
     }
-    //set index start
+    // set index start
     int index = 0;
     for (auto& family : fontFamilies) {
         families += family;
@@ -410,7 +410,7 @@ ArkUI_CharPtr GetTextPickerDisappearTextStyle(ArkUINodeHandle node)
     if (fontFamilies.size() == 0) {
         fontFamilies.emplace_back("HarmonyOS Sans");
     }
-    //set index start
+    // set index start
     int index = 0;
     for (auto& family : fontFamilies) {
         families += family;

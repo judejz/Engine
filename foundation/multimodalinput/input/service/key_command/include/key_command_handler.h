@@ -69,7 +69,7 @@ struct SequenceKey {
     int32_t keyAction { 0 };
     int64_t actionTime { 0 };
     int64_t delay { 0 };
-    bool operator!=(const SequenceKey &sequenceKey)
+    bool operator!=(const SequenceKey& sequenceKey)
     {
         return (keyCode != sequenceKey.keyCode) || (keyAction != sequenceKey.keyAction);
     }
@@ -138,7 +138,7 @@ public:
     KeyCommandHandler() = default;
     DISALLOW_COPY_AND_MOVE(KeyCommandHandler);
     ~KeyCommandHandler() override = default;
-    int32_t UpdateSettingsXml(const std::string &businessId, int32_t delay);
+    int32_t UpdateSettingsXml(const std::string& businessId, int32_t delay);
     int32_t EnableCombineKey(bool enable);
     KnuckleGesture GetSingleKnuckleGesture();
     KnuckleGesture GetDoubleKnuckleGesture();
@@ -169,28 +169,28 @@ private:
     void PrintExcludeKeys();
     bool ParseConfig();
     bool ParseExcludeConfig();
-    bool ParseJson(const std::string &configFile);
-    bool ParseExcludeJson(const std::string &configFile);
+    bool ParseJson(const std::string& configFile);
+    bool ParseExcludeJson(const std::string& configFile);
     void ParseRepeatKeyMaxCount();
     void ParseStatusConfigObserver();
-    void LaunchAbility(const Ability &ability);
-    void LaunchAbility(const Ability &ability, int64_t delay);
-    void LaunchAbility(const ShortcutKey &key);
-    void LaunchAbility(const Sequence &sequence);
-    bool IsKeyMatch(const ShortcutKey &shortcutKey, const std::shared_ptr<KeyEvent> &key);
-    bool IsRepeatKeyEvent(const SequenceKey &sequenceKey);
-    bool HandleKeyUp(const std::shared_ptr<KeyEvent> &keyEvent, const ShortcutKey &shortcutKey);
-    bool HandleKeyDown(ShortcutKey &shortcutKey);
-    bool HandleKeyCancel(ShortcutKey &shortcutKey);
+    void LaunchAbility(const Ability& ability);
+    void LaunchAbility(const Ability& ability, int64_t delay);
+    void LaunchAbility(const ShortcutKey& key);
+    void LaunchAbility(const Sequence& sequence);
+    bool IsKeyMatch(const ShortcutKey& shortcutKey, const std::shared_ptr<KeyEvent>& key);
+    bool IsRepeatKeyEvent(const SequenceKey& sequenceKey);
+    bool HandleKeyUp(const std::shared_ptr<KeyEvent>& keyEvent, const ShortcutKey& shortcutKey);
+    bool HandleKeyDown(ShortcutKey& shortcutKey);
+    bool HandleKeyCancel(ShortcutKey& shortcutKey);
     bool PreHandleEvent(const std::shared_ptr<KeyEvent> key);
     bool HandleEvent(const std::shared_ptr<KeyEvent> key);
-    bool HandleKeyUpCancel(const RepeatKey &item, const std::shared_ptr<KeyEvent> keyEvent);
-    bool HandleRepeatKeyCount(const RepeatKey &item, const std::shared_ptr<KeyEvent> keyEvent);
-    bool HandleRepeatKey(const RepeatKey& item, bool &isLaunchAbility, const std::shared_ptr<KeyEvent> keyEvent);
+    bool HandleKeyUpCancel(const RepeatKey& item, const std::shared_ptr<KeyEvent> keyEvent);
+    bool HandleRepeatKeyCount(const RepeatKey& item, const std::shared_ptr<KeyEvent> keyEvent);
+    bool HandleRepeatKey(const RepeatKey& item, bool& isLaunchAbility, const std::shared_ptr<KeyEvent> keyEvent);
     bool HandleRepeatKeys(const std::shared_ptr<KeyEvent> keyEvent);
-    bool HandleSequence(Sequence& sequence, bool &isLaunchAbility);
-    bool HandleNormalSequence(Sequence& sequence, bool &isLaunchAbility);
-    bool HandleScreenLocked(Sequence& sequence, bool &isLaunchAbility);
+    bool HandleSequence(Sequence& sequence, bool& isLaunchAbility);
+    bool HandleNormalSequence(Sequence& sequence, bool& isLaunchAbility);
+    bool HandleScreenLocked(Sequence& sequence, bool& isLaunchAbility);
     bool HandleSequences(const std::shared_ptr<KeyEvent> keyEvent);
     bool HandleShortKeys(const std::shared_ptr<KeyEvent> keyEvent);
     bool HandleConsumedKeyEvent(const std::shared_ptr<KeyEvent> keyEvent);
@@ -202,9 +202,9 @@ private:
     void RemoveSubscribedTimer(int32_t keyCode);
     void HandleSpecialKeys(int32_t keyCode, int32_t keyAction);
     void InterruptTimers();
-    int32_t GetKeyDownDurationFromXml(const std::string &businessId);
+    int32_t GetKeyDownDurationFromXml(const std::string& businessId);
     void SendKeyEvent();
-    template <class T>
+    template<class T>
     void CreateStatusConfigObserver(T& item);
     void ResetLastMatchedKey()
     {
@@ -226,7 +226,7 @@ private:
         keys_.clear();
         filterSequences_.clear();
     }
-    bool SkipFinalKey(const int32_t keyCode, const std::shared_ptr<KeyEvent> &key);
+    bool SkipFinalKey(const int32_t keyCode, const std::shared_ptr<KeyEvent>& key);
     void OnHandleTouchEvent(const std::shared_ptr<PointerEvent> touchEvent);
     void StartTwoFingerGesture();
     void StopTwoFingerGesture();
@@ -238,10 +238,10 @@ private:
     void HandleKnuckleGestureUpEvent(const std::shared_ptr<PointerEvent> touchEvent);
     void SingleKnuckleGestureProcesser(const std::shared_ptr<PointerEvent> touchEvent);
     void DoubleKnuckleGestureProcesser(const std::shared_ptr<PointerEvent> touchEvent);
-    void ReportKnuckleDoubleClickEvent(const std::shared_ptr<PointerEvent> touchEvent, KnuckleGesture &knuckleGesture);
+    void ReportKnuckleDoubleClickEvent(const std::shared_ptr<PointerEvent> touchEvent, KnuckleGesture& knuckleGesture);
     void ReportKnuckleScreenCapture(const std::shared_ptr<PointerEvent> touchEvent);
-    void KnuckleGestureProcessor(const std::shared_ptr<PointerEvent> touchEvent, KnuckleGesture &knuckleGesture);
-    void UpdateKnuckleGestureInfo(const std::shared_ptr<PointerEvent> touchEvent, KnuckleGesture &knuckleGesture);
+    void KnuckleGestureProcessor(const std::shared_ptr<PointerEvent> touchEvent, KnuckleGesture& knuckleGesture);
+    void UpdateKnuckleGestureInfo(const std::shared_ptr<PointerEvent> touchEvent, KnuckleGesture& knuckleGesture);
     void AdjustTimeIntervalConfigIfNeed(int64_t intervalTime);
     void AdjustDistanceConfigIfNeed(float distance);
     int32_t ConvertVPToPX(int32_t vp) const;

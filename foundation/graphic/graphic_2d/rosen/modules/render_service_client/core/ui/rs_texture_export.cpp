@@ -27,12 +27,10 @@ RSTextureExport::RSTextureExport(std::shared_ptr<RSNode> rootNode, SurfaceId sur
     rsUiDirector_ = RSUIDirector::Create();
     rootNode_ = rootNode;
     surfaceId_ = surfaceId;
-    RSSurfaceNodeConfig config = {
-        .SurfaceNodeName = "textureExportSurfaceNode",
+    RSSurfaceNodeConfig config = { .SurfaceNodeName = "textureExportSurfaceNode",
         .additionalData = nullptr,
         .isTextureExportNode = true,
-        .surfaceId = surfaceId_
-    };
+        .surfaceId = surfaceId_ };
     virtualSurfaceNode_ = RSSurfaceNode::Create(config, false);
     rootNode_->SyncTextureExport(true);
 }
@@ -51,9 +49,9 @@ bool RSTextureExport::DoTextureExport()
     if (rootNode_->GetType() != RSUINodeType::ROOT_NODE) {
         virtualRootNode_ = RSRootNode::Create(false, true);
         auto bounds = rootNode_->GetStagingProperties().GetBounds();
-        virtualRootNode_->SetBounds({-bounds.x_, -bounds.y_, bounds.z_, bounds.w_});
+        virtualRootNode_->SetBounds({ -bounds.x_, -bounds.y_, bounds.z_, bounds.w_ });
         auto frame = rootNode_->GetStagingProperties().GetFrame();
-        virtualRootNode_->SetFrame({-frame.x_, -frame.y_, frame.z_, frame.w_});
+        virtualRootNode_->SetFrame({ -frame.x_, -frame.y_, frame.z_, frame.w_ });
     }
     if (!virtualSurfaceNode_) {
         ROSEN_LOGE("RSTextureExport::DoTextureExport create surfaceNode failed");
@@ -72,8 +70,8 @@ bool RSTextureExport::DoTextureExport()
 
 void RSTextureExport::UpdateBufferInfo(float x, float y, float width, float height)
 {
-    virtualRootNode_->SetBounds({-x, -y, width, height});
-    virtualRootNode_->SetFrame({-x, -y, width, height});
+    virtualRootNode_->SetBounds({ -x, -y, width, height });
+    virtualRootNode_->SetFrame({ -x, -y, width, height });
 }
 
 void RSTextureExport::StopTextureExport()

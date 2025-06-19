@@ -40,20 +40,17 @@ __attribute__((destructor)) void JpgYuvDeinitLibyuv()
 
 #define AVERAGE_FACTOR 2
 
-static const std::map<int, ConverterPair> CONVERTER_MAP = {
-    {TJSAMP_444, {&I444ToI420_wrapper, &I444ToNV21_wrapper}},
-    {TJSAMP_422, {&I422ToI420_wrapper, &I422ToNV21_wrapper}},
-    {TJSAMP_420, {&I420ToI420_wrapper, &I420ToNV21_wrapper}},
-    {TJSAMP_440, {&I440ToI420_wrapper, &I440ToNV21_wrapper}},
-    {TJSAMP_411, {&I411ToI420_wrapper, &I411ToNV21_wrapper}}
-};
+static const std::map<int, ConverterPair> CONVERTER_MAP = { { TJSAMP_444,
+                                                                { &I444ToI420_wrapper, &I444ToNV21_wrapper } },
+    { TJSAMP_422, { &I422ToI420_wrapper, &I422ToNV21_wrapper } },
+    { TJSAMP_420, { &I420ToI420_wrapper, &I420ToNV21_wrapper } },
+    { TJSAMP_440, { &I440ToI420_wrapper, &I440ToNV21_wrapper } },
+    { TJSAMP_411, { &I411ToI420_wrapper, &I411ToNV21_wrapper } } };
 
 JpegDecoderYuv::JpegDecoderYuv()
 {
     static std::once_flag flag;
-    std::function<void()> func = []() {
-        JpegDecoderYuv::LoadLibYuv();
-    };
+    std::function<void()> func = []() { JpegDecoderYuv::LoadLibYuv(); };
     std::call_once(flag, func);
 }
 
@@ -106,7 +103,7 @@ bool JpegDecoderYuv::IsSupportedSubSample(int jpegSubsamp)
 
 tjscalingfactor JpegDecoderYuv::GetScaledFactor(uint32_t jpgwidth, uint32_t jpgheight, uint32_t width, uint32_t height)
 {
-    tjscalingfactor factor = { 1, 1};
+    tjscalingfactor factor = { 1, 1 };
     if (jpgwidth == 0 || jpgheight == 0) {
         return factor;
     }
@@ -131,7 +128,7 @@ tjscalingfactor JpegDecoderYuv::GetScaledFactor(uint32_t jpgwidth, uint32_t jpgh
     return factor;
 }
 
-bool JpegDecoderYuv::GetScaledSize(uint32_t jpgwidth, uint32_t jpgheight, int32_t &width, int32_t &height)
+bool JpegDecoderYuv::GetScaledSize(uint32_t jpgwidth, uint32_t jpgheight, int32_t& width, int32_t& height)
 {
     if (jpgwidth == 0 || jpgheight == 0) {
         return false;
@@ -158,7 +155,7 @@ void JpegDecoderYuv::JpegCalculateOutputSize(uint32_t jpgwidth, uint32_t jpgheig
     dinfo.global_state = DSTATE_READY;
     dinfo.num_components = 0;
     dinfo.scale_num = static_cast<unsigned int>(factor.num);
-    dinfo.scale_denom = static_cast<unsigned int>(factor.denom) ;
+    dinfo.scale_denom = static_cast<unsigned int>(factor.denom);
     jpeg_calc_output_dimensions(&dinfo);
     width = dinfo.output_width;
     height = dinfo.output_height;
@@ -231,7 +228,7 @@ uint32_t JpegDecoderYuv::GetJpegDecompressedYuvSize(uint32_t width, uint32_t hei
     return totalSizeForDecodeData;
 }
 
-void JpegDecoderYuv::InitYuvDataOutInfoTo420(uint32_t width, uint32_t height, YUVDataInfo &info, JpegYuvFmt fmt)
+void JpegDecoderYuv::InitYuvDataOutInfoTo420(uint32_t width, uint32_t height, YUVDataInfo& info, JpegYuvFmt fmt)
 {
     if (width == 0 || height == 0) {
         return;
@@ -255,7 +252,7 @@ void JpegDecoderYuv::InitYuvDataOutInfoTo420(uint32_t width, uint32_t height, YU
     }
 }
 
-void JpegDecoderYuv::InitYuvDataOutInfoTo420NV(uint32_t width, uint32_t height, YUVDataInfo &info)
+void JpegDecoderYuv::InitYuvDataOutInfoTo420NV(uint32_t width, uint32_t height, YUVDataInfo& info)
 {
     if (width == 0 || height == 0) {
         return;
@@ -272,14 +269,14 @@ void JpegDecoderYuv::InitYuvDataOutInfoTo420NV(uint32_t width, uint32_t height, 
     info.uvOffset = info.yHeight * info.yStride;
 }
 
-void JpegDecoderYuv::InitYuvDataOutInfo(uint32_t width, uint32_t height, YUVDataInfo &info)
+void JpegDecoderYuv::InitYuvDataOutInfo(uint32_t width, uint32_t height, YUVDataInfo& info)
 {
     memset_s(&info, sizeof(info), 0, sizeof(info));
     info.imageSize.width = static_cast<int32_t>(width);
     info.imageSize.height = static_cast<int32_t>(height);
 }
 
-void JpegDecoderYuv::InitPlaneOutInfoTo420(uint32_t width, uint32_t height, YuvPlaneInfo &info)
+void JpegDecoderYuv::InitPlaneOutInfoTo420(uint32_t width, uint32_t height, YuvPlaneInfo& info)
 {
     if (width == 0 || height == 0) {
         return;
@@ -297,7 +294,7 @@ void JpegDecoderYuv::InitPlaneOutInfoTo420(uint32_t width, uint32_t height, YuvP
     info.planeHeight[VCOM] = Get420OutPlaneHeight(VCOM, height);
 }
 
-void JpegDecoderYuv::InitPlaneOutInfoTo420NV(uint32_t width, uint32_t height, YuvPlaneInfo &info)
+void JpegDecoderYuv::InitPlaneOutInfoTo420NV(uint32_t width, uint32_t height, YuvPlaneInfo& info)
 {
     if (width == 0 || height == 0) {
         return;
@@ -314,8 +311,7 @@ void JpegDecoderYuv::InitPlaneOutInfoTo420NV(uint32_t width, uint32_t height, Yu
 
 bool JpegDecoderYuv::IsYU12YV12Format(JpegYuvFmt fmt)
 {
-    if (fmt == JpegYuvFmt::OutFmt_YU12 ||
-        fmt == JpegYuvFmt::OutFmt_YV12) {
+    if (fmt == JpegYuvFmt::OutFmt_YU12 || fmt == JpegYuvFmt::OutFmt_YV12) {
         return true;
     } else {
         return false;
@@ -323,7 +319,7 @@ bool JpegDecoderYuv::IsYU12YV12Format(JpegYuvFmt fmt)
 }
 
 // LCOV_EXCL_START
-int JpegDecoderYuv::DoDecode(DecodeContext &context, JpegDecoderYuvParameter &decodeParameter)
+int JpegDecoderYuv::DoDecode(DecodeContext& context, JpegDecoderYuvParameter& decodeParameter)
 {
     decodeParameter_ = decodeParameter;
     uint32_t outwidth = decodeParameter.outwidth_;
@@ -410,9 +406,7 @@ int JpegDecoderYuv::DecodeHeader(tjhandle dehandle, int& retSubsamp)
     int height = 0;
     int jpegSubsamp = 0;
     int jpegColorSpace = 0;
-    int ret = tjDecompressHeader3(dehandle,
-        decodeParameter_.jpegBuffer_,
-        decodeParameter_.jpegBufferSize_, &width,
+    int ret = tjDecompressHeader3(dehandle, decodeParameter_.jpegBuffer_, decodeParameter_.jpegBufferSize_, &width,
         &height, &jpegSubsamp, &jpegColorSpace);
     retSubsamp = jpegSubsamp;
     decodeParameter_.jpgwidth_ = static_cast<uint32_t>(width);
@@ -432,7 +426,7 @@ int JpegDecoderYuv::DecodeHeader(tjhandle dehandle, int& retSubsamp)
     return JpegYuvDecodeError_Success;
 }
 
-int JpegDecoderYuv::DoDecodeToYuvPlane(DecodeContext &context, tjhandle dehandle, uint32_t outw, uint32_t outh)
+int JpegDecoderYuv::DoDecodeToYuvPlane(DecodeContext& context, tjhandle dehandle, uint32_t outw, uint32_t outh)
 {
     int jpegSubsamp = 0;
     int ret = DecodeHeader(dehandle, jpegSubsamp);
@@ -463,7 +457,7 @@ int JpegDecoderYuv::DoDecodeToYuvPlane(DecodeContext &context, tjhandle dehandle
     if (jpegSubsamp == TJSAMP_GRAY) {
         return ConvertFromGray(jpegOutYuvInfo);
     }
-    ConverterPair convertFunc = { nullptr, nullptr};
+    ConverterPair convertFunc = { nullptr, nullptr };
     auto iter = CONVERTER_MAP.find(jpegSubsamp);
     if (iter != CONVERTER_MAP.end()) {
         convertFunc = iter->second;
@@ -471,7 +465,7 @@ int JpegDecoderYuv::DoDecodeToYuvPlane(DecodeContext &context, tjhandle dehandle
     return ConvertFrom4xx(jpegOutYuvInfo, convertFunc);
 }
 
-int JpegDecoderYuv::DecodeFrom420To420(DecodeContext &context, tjhandle dehandle, uint32_t width, uint32_t height)
+int JpegDecoderYuv::DecodeFrom420To420(DecodeContext& context, tjhandle dehandle, uint32_t width, uint32_t height)
 {
     uint32_t outSize = JpegDecoderYuv::GetJpegDecompressedYuvSize(width, height, TJSAMP_420);
     if (outSize != decodeParameter_.yuvBufferSize_) {
@@ -490,11 +484,8 @@ int JpegDecoderYuv::DecodeFrom420To420(DecodeContext &context, tjhandle dehandle
         dstPlanes[UCOM] = dstPlanes[VCOM] + tjPlaneSizeYUV(VCOM, width, 0, height, TJSAMP_420);
     }
     IMAGE_LOGD("JpegDecoderYuv DecodeFrom420ToYuv decode to 420 directly");
-    int ret = tjDecompressToYUVPlanes(dehandle,
-        decodeParameter_.jpegBuffer_,
-        decodeParameter_.jpegBufferSize_,
-        dstPlanes, width,
-        nullptr, height, 0);
+    int ret = tjDecompressToYUVPlanes(
+        dehandle, decodeParameter_.jpegBuffer_, decodeParameter_.jpegBufferSize_, dstPlanes, width, nullptr, height, 0);
     if (ret != 0) {
         IMAGE_LOGE("JpegDecoderYuv DecodeFrom420ToYuv tjDecompressToYUVPlanes failed, ret %{public}d", ret);
     }
@@ -502,12 +493,12 @@ int JpegDecoderYuv::DecodeFrom420To420(DecodeContext &context, tjhandle dehandle
 }
 // LCOV_EXCL_STOP
 
-bool JpegDecoderYuv::ValidateParameter(YuvPlaneInfo &srcPlaneInfo, ConverterPair &converter)
+bool JpegDecoderYuv::ValidateParameter(YuvPlaneInfo& srcPlaneInfo, ConverterPair& converter)
 {
     uint32_t width = srcPlaneInfo.imageWidth;
     uint32_t height = srcPlaneInfo.imageHeight;
     if (srcPlaneInfo.planes[YCOM] == nullptr || srcPlaneInfo.planes[UCOM] == nullptr ||
-            srcPlaneInfo.planes[VCOM] == nullptr) {
+        srcPlaneInfo.planes[VCOM] == nullptr) {
         return false;
     }
     if (width == 0 || height == 0) {
@@ -517,11 +508,11 @@ bool JpegDecoderYuv::ValidateParameter(YuvPlaneInfo &srcPlaneInfo, ConverterPair
         return false;
     }
     if (srcPlaneInfo.planeWidth[YCOM] == 0 || srcPlaneInfo.planeWidth[UCOM] == 0 ||
-            srcPlaneInfo.planeWidth[VCOM] == 0) {
+        srcPlaneInfo.planeWidth[VCOM] == 0) {
         return false;
     }
     if (srcPlaneInfo.planeHeight[YCOM] == 0 || srcPlaneInfo.planeHeight[UCOM] == 0 ||
-            srcPlaneInfo.planeHeight[VCOM] == 0) {
+        srcPlaneInfo.planeHeight[VCOM] == 0) {
         return false;
     }
 
@@ -534,7 +525,7 @@ bool JpegDecoderYuv::ValidateParameter(YuvPlaneInfo &srcPlaneInfo, ConverterPair
     return true;
 }
 
-int JpegDecoderYuv::ConvertFrom4xx(YuvPlaneInfo &srcPlaneInfo, ConverterPair &converter)
+int JpegDecoderYuv::ConvertFrom4xx(YuvPlaneInfo& srcPlaneInfo, ConverterPair& converter)
 {
     if (!ValidateParameter(srcPlaneInfo, converter)) {
         return JpegYuvDecodeError_ConvertError;
@@ -583,7 +574,7 @@ int JpegDecoderYuv::ConvertFrom4xx(YuvPlaneInfo &srcPlaneInfo, ConverterPair &co
     return ret == 0 ? JpegYuvDecodeError_Success : JpegYuvDecodeError_ConvertError;
 }
 
-int JpegDecoderYuv::ConvertFromGray(YuvPlaneInfo &srcPlaneInfo)
+int JpegDecoderYuv::ConvertFromGray(YuvPlaneInfo& srcPlaneInfo)
 {
     uint32_t width = srcPlaneInfo.imageWidth;
     uint32_t height = srcPlaneInfo.imageHeight;
@@ -614,6 +605,5 @@ int JpegDecoderYuv::ConvertFromGray(YuvPlaneInfo &srcPlaneInfo)
     return ret == 0 ? JpegYuvDecodeError_Success : JpegYuvDecodeError_ConvertError;
 }
 
-}
-}
-
+} // namespace ImagePlugin
+} // namespace OHOS

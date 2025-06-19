@@ -17,14 +17,12 @@
 #include "sqlite_local_storage_executor.h"
 
 namespace DistributedDB {
-SQLiteLocalStorageEngine::SQLiteLocalStorageEngine()
-{}
+SQLiteLocalStorageEngine::SQLiteLocalStorageEngine() {}
 
-SQLiteLocalStorageEngine::~SQLiteLocalStorageEngine()
-{}
+SQLiteLocalStorageEngine::~SQLiteLocalStorageEngine() {}
 
-StorageExecutor *SQLiteLocalStorageEngine::NewSQLiteStorageExecutor(sqlite3 *dbHandle, bool isWrite, bool isMemDb)
+StorageExecutor* SQLiteLocalStorageEngine::NewSQLiteStorageExecutor(sqlite3* dbHandle, bool isWrite, bool isMemDb)
 {
     return new (std::nothrow) SQLiteLocalStorageExecutor(dbHandle, isWrite, isMemDb);
 }
-}
+} // namespace DistributedDB

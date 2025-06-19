@@ -174,8 +174,7 @@ bool ListPattern::OnDirtyLayoutWrapperSwap(const RefPtr<LayoutWrapper>& dirty, c
     if (predictSnapEndPos.has_value() && predictSnapEndPos_.has_value() &&
         !NearEqual(predictSnapEndPos.value(), predictSnapEndPos_.value())) {
         if (scrollable_) {
-            scrollable_->UpdateScrollSnapEndWithOffset(
-                predictSnapEndPos.value() - predictSnapEndPos_.value());
+            scrollable_->UpdateScrollSnapEndWithOffset(predictSnapEndPos.value() - predictSnapEndPos_.value());
         }
         predictSnapEndPos_.reset();
     }
@@ -431,10 +430,10 @@ void ListPattern::ProcessEvent(
 
     auto onReachStart = listEventHub->GetOnReachStart();
     if (onReachStart && (startIndex_ == 0)) {
-        bool scrollUpToStart = GreatNotEqual(prevStartOffset, contentStartOffset_) &&
-            LessOrEqual(startMainPos_, contentStartOffset_);
+        bool scrollUpToStart =
+            GreatNotEqual(prevStartOffset, contentStartOffset_) && LessOrEqual(startMainPos_, contentStartOffset_);
         bool scrollDownToStart = (LessNotEqual(prevStartOffset, contentStartOffset_) || !isInitialized_) &&
-            GreatOrEqual(startMainPos_, contentStartOffset_);
+                                 GreatOrEqual(startMainPos_, contentStartOffset_);
         if (scrollUpToStart || scrollDownToStart) {
             onReachStart();
             AddEventsFiredInfo(ScrollableEventType::ON_REACH_START);
@@ -507,7 +506,7 @@ void ListPattern::CheckScrollable()
         if ((itemPosition_.begin()->first == 0) && (itemPosition_.rbegin()->first == maxListItemIndex_) &&
             !IsScrollSnapAlignCenter()) {
             isScrollable_ = GetAlwaysEnabled() || GreatNotEqual(endMainPos_ - startMainPos_,
-                contentMainSize_ - contentStartOffset_ - contentEndOffset_);
+                                                      contentMainSize_ - contentStartOffset_ - contentEndOffset_);
         } else {
             isScrollable_ = true;
         }
@@ -881,14 +880,14 @@ bool ListPattern::IsOutOfBoundary(bool useCurrentDelta)
         endPos += GetChainDelta(endIndex_);
     }
     auto contentEndPos = contentMainSize_ - contentEndOffset_;
-    bool outOfStart = (startIndex_ == 0) && GreatNotEqual(startPos, contentStartOffset_) &&
-        GreatNotEqual(endPos, contentEndPos);
+    bool outOfStart =
+        (startIndex_ == 0) && GreatNotEqual(startPos, contentStartOffset_) && GreatNotEqual(endPos, contentEndPos);
     if (GetAlwaysEnabled()) {
         outOfStart = (startIndex_ == 0) && GreatNotEqual(startPos, contentStartOffset_);
     }
 
     bool outOfEnd = (endIndex_ == maxListItemIndex_) && LessNotEqual(endPos, contentEndPos) &&
-        LessNotEqual(startPos, contentStartOffset_);
+                    LessNotEqual(startPos, contentStartOffset_);
     return outOfStart || outOfEnd;
 }
 
@@ -1226,8 +1225,8 @@ WeakPtr<FocusHub> ListPattern::ScrollAndFindFocusNode(int32_t nextIndex, int32_t
     int32_t curIndexInGroup, int32_t moveStep, FocusStep step)
 {
     auto isScrollIndex = ScrollListForFocus(nextIndex, curIndex, nextIndexInGroup);
-    auto groupIndexInGroup = ScrollListItemGroupForFocus(nextIndex, nextIndexInGroup,
-        curIndexInGroup, moveStep, step, isScrollIndex);
+    auto groupIndexInGroup =
+        ScrollListItemGroupForFocus(nextIndex, nextIndexInGroup, curIndexInGroup, moveStep, step, isScrollIndex);
 
     return groupIndexInGroup ? GetChildFocusNodeByIndex(nextIndex, nextIndexInGroup) : nullptr;
 }
@@ -1537,13 +1536,13 @@ bool ListPattern::AnimateToTarget(int32_t index, std::optional<int32_t> indexInG
     float targetPos = 0.0f;
     if (iter->second.isGroup) {
         if (indexInGroup.has_value()) {
-            if (!GetListItemGroupAnimatePosWithIndexInGroup(index, indexInGroup.value(), iter->second.startPos,
-                align, targetPos)) {
+            if (!GetListItemGroupAnimatePosWithIndexInGroup(
+                    index, indexInGroup.value(), iter->second.startPos, align, targetPos)) {
                 return false;
             }
         } else {
-            if (!GetListItemGroupAnimatePosWithoutIndexInGroup(index, iter->second.startPos, iter->second.endPos,
-                align, targetPos)) {
+            if (!GetListItemGroupAnimatePosWithoutIndexInGroup(
+                    index, iter->second.startPos, iter->second.endPos, align, targetPos)) {
                 return false;
             }
         }
@@ -1684,8 +1683,9 @@ float ListPattern::UpdateTotalOffset(const RefPtr<ListLayoutAlgorithm>& listLayo
     float prevOffset = currentOffset_;
     if (childrenSize_) {
         listTotalHeight_ = posMap_->GetTotalHeight();
-        currentOffset_ = itemPosition_.empty() ? 0.0f :
-            posMap_->GetPos(itemPosition_.begin()->first, itemPosition_.begin()->second.startPos);
+        currentOffset_ = itemPosition_.empty()
+                             ? 0.0f
+                             : posMap_->GetPos(itemPosition_.begin()->first, itemPosition_.begin()->second.startPos);
     } else {
         if (isJump || needReEstimateOffset_) {
             auto calculate = ListHeightOffsetCalculator(itemPosition_, spaceWidth_, lanes_, GetAxis());
@@ -2401,7 +2401,7 @@ void ListPattern::NotifyDataChange(int32_t index, int32_t count)
         mod = -count % lanes_;
     }
     auto prevPosMap = std::move(itemPosition_);
-    for (auto &pos : prevPosMap) {
+    for (auto& pos : prevPosMap) {
         if (mod > 0) {
             mod--;
         } else {

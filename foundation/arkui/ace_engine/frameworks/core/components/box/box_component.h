@@ -255,7 +255,7 @@ public:
         }
         return stateAttributeList_;
     }
- 
+
     bool HasStateAttributes()
     {
         return stateAttributeList_ != nullptr;
@@ -390,6 +390,7 @@ public:
     {
         return needMaterial_;
     }
+
 private:
     RefPtr<Decoration> backDecoration_;
     RefPtr<Decoration> frontDecoration_;

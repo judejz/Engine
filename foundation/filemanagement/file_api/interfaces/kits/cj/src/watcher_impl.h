@@ -54,19 +54,23 @@ public:
     WatcherImpl();
     int32_t GetNotifyId();
     bool InitNotify();
-    bool AddWatcherInfo(const std::string &fileName, std::shared_ptr<WatcherInfoArg> arg);
-    bool CheckEventValid(const uint32_t &event);
+    bool AddWatcherInfo(const std::string& fileName, std::shared_ptr<WatcherInfoArg> arg);
+    bool CheckEventValid(const uint32_t& event);
     int32_t StartNotify();
     void GetNotifyEvent();
     int32_t StopNotify();
 
-    OHOS::FFI::RuntimeType* GetRuntimeType() override { return GetClassType(); }
+    OHOS::FFI::RuntimeType* GetRuntimeType() override
+    {
+        return GetClassType();
+    }
+
 private:
     uint32_t RemoveWatcherInfo(std::shared_ptr<WatcherInfoArg> arg);
-    std::tuple<bool, int> CheckEventWatched(const std::string &fileName, const uint32_t &event);
-    void NotifyEvent(const struct inotify_event *event);
+    std::tuple<bool, int> CheckEventWatched(const std::string& fileName, const uint32_t& event);
+    void NotifyEvent(const struct inotify_event* event);
     int CloseNotifyFd();
-    int NotifyToWatchNewEvents(const std::string &fileName, const int &wd, const uint32_t &watchEvents);
+    int NotifyToWatchNewEvents(const std::string& fileName, const int& wd, const uint32_t& watchEvents);
 
 private:
     static std::mutex watchMutex_;
@@ -83,7 +87,7 @@ private:
         return &runtimeType;
     }
 };
-} // OHOS::FileManagement::ModuleFileIO
-}
+} // namespace CJSystemapi
+} // namespace OHOS
 
 #endif // OHOS_FILE_FS_IMPL_H

@@ -38,8 +38,7 @@ public:
     static RefPtr<FormNode> GetOrCreateFormNode(
         const std::string& tag, int32_t nodeId, const std::function<RefPtr<Pattern>(void)>& patternCreator);
 
-    void DispatchPointerEvent(const TouchEvent& touchEvent,
-        SerializedGesture& serializedGesture);
+    void DispatchPointerEvent(const TouchEvent& touchEvent, SerializedGesture& serializedGesture);
 
     void OnDetachFromMainTree(bool) override;
 
@@ -66,6 +65,7 @@ public:
     }
 
     void ClearAccessibilityChildTreeRegisterFlag();
+
 private:
     std::optional<int32_t> imageId_;
     std::shared_ptr<AccessibilityChildTreeCallback> accessibilityChildTreeCallback_;

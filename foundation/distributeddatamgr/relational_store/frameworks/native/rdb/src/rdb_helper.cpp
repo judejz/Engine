@@ -32,7 +32,7 @@ namespace NativeRdb {
 using namespace OHOS::Rdb;
 
 std::shared_ptr<RdbStore> RdbHelper::GetRdbStore(
-    const RdbStoreConfig &config, int version, RdbOpenCallback &openCallback, int &errCode)
+    const RdbStoreConfig& config, int version, RdbOpenCallback& openCallback, int& errCode)
 {
     DISTRIBUTED_DATA_HITRACE(std::string(__FUNCTION__));
     SqliteGlobalConfig::InitSqliteGlobalConfig();
@@ -55,10 +55,10 @@ static std::vector<std::string> rdPostFixes = {
     ".map",
 };
 
-int DeleteRdFiles(const std::string &dbFileName)
+int DeleteRdFiles(const std::string& dbFileName)
 {
     int errCode = E_OK;
-    for (std::string &postFix : rdPostFixes) {
+    for (std::string& postFix : rdPostFixes) {
         std::string shmFileName = dbFileName + postFix;
         if (access(shmFileName.c_str(), F_OK) == 0) {
             int result = remove(shmFileName.c_str());
@@ -71,7 +71,7 @@ int DeleteRdFiles(const std::string &dbFileName)
     return errCode;
 }
 
-int RdbHelper::DeleteRdbStore(const std::string &dbFileName)
+int RdbHelper::DeleteRdbStore(const std::string& dbFileName)
 {
     DISTRIBUTED_DATA_HITRACE(std::string(__FUNCTION__));
     if (dbFileName.empty()) {
@@ -120,7 +120,7 @@ int RdbHelper::DeleteRdbStore(const std::string &dbFileName)
     DeleteRdbStore(SqliteUtils::GetSlavePath(dbFileName));
     return errCode;
 }
-int RdbHelper::DeleteRdbStore(const RdbStoreConfig &config)
+int RdbHelper::DeleteRdbStore(const RdbStoreConfig& config)
 {
     DISTRIBUTED_DATA_HITRACE(std::string(__FUNCTION__));
     auto dbFile = config.GetPath();

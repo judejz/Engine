@@ -47,7 +47,7 @@ static const int32_t TEST_FILE_MULTI_FRAME_GIF_LOOP_COUNT_1 = 1;
 static const int32_t TEST_FILE_MULTI_FRAME_GIF_LOOP_COUNT_5 = 5;
 static const int32_t TEST_FILE_MULTI_FRAME_GIF_LOOP_COUNT_INF = 0;
 static const std::string OUTPUT_PATH_REPACK = "/data/local/tmp/image/output_repack.gif";
-}
+} // namespace
 
 class ImageSourceGifExTest : public testing::Test {
 public:
@@ -79,7 +79,7 @@ HWTEST_F(ImageSourceGifExTest, CreatePixelMapList001, TestSize.Level3)
     ASSERT_EQ(pixelMaps->size(), TEST_FILE_SINGLE_FRAME_GIF_FRAME_COUNT);
 
     int32_t index = 0;
-    for (auto &pixelMap : *pixelMaps) {
+    for (auto& pixelMap : *pixelMaps) {
         ASSERT_NE(pixelMap, nullptr);
         const std::string outputName = OUTPUT_PATH + testName + "." + std::to_string(index) + OUTPUT_EXT;
         int64_t packSize = PackImage(outputName, std::move(pixelMap));
@@ -114,7 +114,7 @@ HWTEST_F(ImageSourceGifExTest, CreatePixelMapList002, TestSize.Level3)
     ASSERT_EQ(pixelMaps->size(), TEST_FILE_MULTI_FRAME_GIF_FRAME_COUNT);
 
     int32_t index = 0;
-    for (auto &pixelMap : *pixelMaps) {
+    for (auto& pixelMap : *pixelMaps) {
         ASSERT_NE(pixelMap, nullptr);
         const std::string outputName = OUTPUT_PATH + testName + "." + std::to_string(index) + OUTPUT_EXT;
         int64_t packSize = PackImage(outputName, std::move(pixelMap));
@@ -149,7 +149,7 @@ HWTEST_F(ImageSourceGifExTest, CreatePixelMapList003, TestSize.Level3)
     ASSERT_EQ(pixelMaps->size(), TEST_FILE_JPG_FRAME_COUNT);
 
     int32_t index = 0;
-    for (auto &pixelMap : *pixelMaps) {
+    for (auto& pixelMap : *pixelMaps) {
         ASSERT_NE(pixelMap, nullptr);
         const std::string outputName = OUTPUT_PATH + testName + "." + std::to_string(index) + OUTPUT_EXT;
         int64_t packSize = PackImage(outputName, std::move(pixelMap));
@@ -572,5 +572,5 @@ HWTEST_F(ImageSourceGifExTest, GetLoopCount005, TestSize.Level3)
 
     GTEST_LOG_(INFO) << "ImageSourceGifExTest: GetLoopCount005 end";
 }
-} // namespace Multimedia
+} // namespace Media
 } // namespace OHOS

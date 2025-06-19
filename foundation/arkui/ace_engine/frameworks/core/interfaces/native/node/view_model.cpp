@@ -739,25 +739,25 @@ ArkUI_Int32 MeasureNode(ArkUIVMContext context, ArkUINodeHandle nodePtr, ArkUI_F
     auto* frameNode = AceType::DynamicCast<FrameNode>(reinterpret_cast<UINode*>(nodePtr));
     if (frameNode) {
         std::optional<LayoutConstraintF> constraint = std::make_optional<LayoutConstraintF>();
-        //minWidth
+        // minWidth
         constraint->minSize.SetWidth(data[0]);
-        //minHeight
+        // minHeight
         constraint->minSize.SetHeight(data[1]);
-        //maxWidth
+        // maxWidth
         constraint->maxSize.SetWidth(data[2]);
-        //maxHeight
+        // maxHeight
         constraint->maxSize.SetHeight(data[3]);
-        //minWidth == maxWidth
+        // minWidth == maxWidth
         if (data[0] == data[2]) {
             constraint->selfIdealSize.SetWidth(data[0]);
         }
-        //minHeight == maxHeight
+        // minHeight == maxHeight
         if (data[1] == data[3]) {
             constraint->selfIdealSize.SetHeight(data[1]);
         }
-        //percentReferenceWidth
+        // percentReferenceWidth
         constraint->percentReference.SetWidth(data[4]);
-        //percentReferenceHeight
+        // percentReferenceHeight
         constraint->percentReference.SetHeight(data[5]);
         frameNode->SetActive(true);
         frameNode->Measure(constraint);
@@ -765,7 +765,7 @@ ArkUI_Int32 MeasureNode(ArkUIVMContext context, ArkUINodeHandle nodePtr, ArkUI_F
     return 0;
 }
 
-ArkUI_Int32 LayoutNode(ArkUIVMContext context, ArkUINodeHandle nodePtr, ArkUI_Float32  (*data)[2])
+ArkUI_Int32 LayoutNode(ArkUIVMContext context, ArkUINodeHandle nodePtr, ArkUI_Float32 (*data)[2])
 {
     // call frameNode layout.
     auto* frameNode = AceType::DynamicCast<FrameNode>(reinterpret_cast<UINode*>(nodePtr));
@@ -811,6 +811,6 @@ ArkUI_Bool IsBuilderNode(void* nodePtr)
 {
     CHECK_NULL_RETURN(nodePtr, false);
     auto* node = reinterpret_cast<UINode*>(nodePtr);
-    return static_cast<ArkUI_Int32>(node->GetNodeStatus()) != 0 ;
+    return static_cast<ArkUI_Int32>(node->GetNodeStatus()) != 0;
 }
 } // namespace OHOS::Ace::NG::ViewModel

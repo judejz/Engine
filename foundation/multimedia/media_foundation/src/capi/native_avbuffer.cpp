@@ -27,7 +27,7 @@ constexpr OHOS::HiviewDFX::HiLogLabel LABEL = { LOG_CORE, LOG_DOMAIN_FOUNDATION,
 using namespace OHOS;
 using namespace OHOS::Media;
 
-OH_AVBuffer *OH_AVBuffer_Create(int32_t capacity)
+OH_AVBuffer* OH_AVBuffer_Create(int32_t capacity)
 {
     FALSE_RETURN_V_MSG_E(capacity > 0, nullptr, "capacity %{public}d is error!", capacity);
     auto allocator = AVAllocatorFactory::CreateSharedAllocator(MemoryFlag::MEMORY_READ_WRITE);
@@ -38,13 +38,13 @@ OH_AVBuffer *OH_AVBuffer_Create(int32_t capacity)
     FALSE_RETURN_V_MSG_E(buffer->memory_ != nullptr, nullptr, "memory is nullptr");
     FALSE_RETURN_V_MSG_E(buffer->memory_->GetAddr() != nullptr, nullptr, "memory's addr is nullptr");
 
-    struct OH_AVBuffer *buf = new (std::nothrow) OH_AVBuffer(buffer);
+    struct OH_AVBuffer* buf = new (std::nothrow) OH_AVBuffer(buffer);
     FALSE_RETURN_V_MSG_E(buffer != nullptr, nullptr, "failed to new OH_AVBuffer");
     buf->isUserCreated = true;
     return buf;
 }
 
-OH_AVErrCode OH_AVBuffer_Destroy(struct OH_AVBuffer *buffer)
+OH_AVErrCode OH_AVBuffer_Destroy(struct OH_AVBuffer* buffer)
 {
     FALSE_RETURN_V_MSG_E(buffer != nullptr, AV_ERR_INVALID_VAL, "input buffer is nullptr!");
     FALSE_RETURN_V_MSG_E(buffer->magic_ == MFMagic::MFMAGIC_AVBUFFER, AV_ERR_INVALID_VAL, "magic error!");
@@ -53,7 +53,7 @@ OH_AVErrCode OH_AVBuffer_Destroy(struct OH_AVBuffer *buffer)
     return AV_ERR_OK;
 }
 
-OH_AVErrCode OH_AVBuffer_GetBufferAttr(OH_AVBuffer *buffer, OH_AVCodecBufferAttr *attr)
+OH_AVErrCode OH_AVBuffer_GetBufferAttr(OH_AVBuffer* buffer, OH_AVCodecBufferAttr* attr)
 {
     FALSE_RETURN_V_MSG_E(buffer != nullptr, AV_ERR_INVALID_VAL, "input buffer is nullptr!");
     FALSE_RETURN_V_MSG_E(buffer->magic_ == MFMagic::MFMAGIC_AVBUFFER, AV_ERR_INVALID_VAL, "magic error!");
@@ -71,7 +71,7 @@ OH_AVErrCode OH_AVBuffer_GetBufferAttr(OH_AVBuffer *buffer, OH_AVCodecBufferAttr
     return AV_ERR_OK;
 }
 
-OH_AVErrCode OH_AVBuffer_SetBufferAttr(OH_AVBuffer *buffer, const OH_AVCodecBufferAttr *attr)
+OH_AVErrCode OH_AVBuffer_SetBufferAttr(OH_AVBuffer* buffer, const OH_AVCodecBufferAttr* attr)
 {
     FALSE_RETURN_V_MSG_E(buffer != nullptr, AV_ERR_INVALID_VAL, "input buffer is nullptr!");
     FALSE_RETURN_V_MSG_E(buffer->magic_ == MFMagic::MFMAGIC_AVBUFFER, AV_ERR_INVALID_VAL, "magic error!");
@@ -90,14 +90,14 @@ OH_AVErrCode OH_AVBuffer_SetBufferAttr(OH_AVBuffer *buffer, const OH_AVCodecBuff
     return AV_ERR_OK;
 }
 
-OH_AVFormat *OH_AVBuffer_GetParameter(OH_AVBuffer *buffer)
+OH_AVFormat* OH_AVBuffer_GetParameter(OH_AVBuffer* buffer)
 {
     FALSE_RETURN_V_MSG_E(buffer != nullptr, nullptr, "input buffer is nullptr!");
     FALSE_RETURN_V_MSG_E(buffer->magic_ == MFMagic::MFMAGIC_AVBUFFER, nullptr, "magic error!");
     FALSE_RETURN_V_MSG_E(buffer->buffer_ != nullptr, nullptr, "buffer is nullptr!");
     FALSE_RETURN_V_MSG_E(buffer->buffer_->meta_ != nullptr, nullptr, "buffer's meta is nullptr!");
 
-    OH_AVFormat *avFormat = OH_AVFormat_Create();
+    OH_AVFormat* avFormat = OH_AVFormat_Create();
     if (!avFormat->format_.SetMeta(buffer->buffer_->meta_)) {
         MEDIA_LOG_E("set meta failed!");
         OH_AVFormat_Destroy(avFormat);
@@ -106,7 +106,7 @@ OH_AVFormat *OH_AVBuffer_GetParameter(OH_AVBuffer *buffer)
     return avFormat;
 }
 
-OH_AVErrCode OH_AVBuffer_SetParameter(OH_AVBuffer *buffer, const OH_AVFormat *format)
+OH_AVErrCode OH_AVBuffer_SetParameter(OH_AVBuffer* buffer, const OH_AVFormat* format)
 {
     FALSE_RETURN_V_MSG_E(buffer != nullptr, AV_ERR_INVALID_VAL, "input buffer is nullptr!");
     FALSE_RETURN_V_MSG_E(buffer->magic_ == MFMagic::MFMAGIC_AVBUFFER, AV_ERR_INVALID_VAL, "magic error!");
@@ -114,7 +114,7 @@ OH_AVErrCode OH_AVBuffer_SetParameter(OH_AVBuffer *buffer, const OH_AVFormat *fo
     FALSE_RETURN_V_MSG_E(format != nullptr, AV_ERR_INVALID_VAL, "input format is nullptr!");
     FALSE_RETURN_V_MSG_E(format->magic_ == MFMagic::MFMAGIC_FORMAT, AV_ERR_INVALID_VAL, "magic error!");
 
-    auto formatRef = const_cast<OH_AVFormat *>(format);
+    auto formatRef = const_cast<OH_AVFormat*>(format);
     std::shared_ptr<Meta> meta = formatRef->format_.GetMeta();
     FALSE_RETURN_V_MSG_E(meta != nullptr, AV_ERR_INVALID_VAL, "input meta is nullptr!!");
 
@@ -122,7 +122,7 @@ OH_AVErrCode OH_AVBuffer_SetParameter(OH_AVBuffer *buffer, const OH_AVFormat *fo
     return AV_ERR_OK;
 }
 
-uint8_t *OH_AVBuffer_GetAddr(OH_AVBuffer *buffer)
+uint8_t* OH_AVBuffer_GetAddr(OH_AVBuffer* buffer)
 {
     FALSE_RETURN_V_MSG_E(buffer != nullptr, nullptr, "input buffer is nullptr!");
     FALSE_RETURN_V_MSG_E(buffer->magic_ == MFMagic::MFMAGIC_AVBUFFER, nullptr, "magic error!");
@@ -131,7 +131,7 @@ uint8_t *OH_AVBuffer_GetAddr(OH_AVBuffer *buffer)
     return buffer->buffer_->memory_->GetAddr();
 }
 
-int32_t OH_AVBuffer_GetCapacity(OH_AVBuffer *buffer)
+int32_t OH_AVBuffer_GetCapacity(OH_AVBuffer* buffer)
 {
     FALSE_RETURN_V_MSG_E(buffer != nullptr, -1, "input buffer is nullptr!");
     FALSE_RETURN_V_MSG_E(buffer->magic_ == MFMagic::MFMAGIC_AVBUFFER, -1, "magic error!");
@@ -140,7 +140,7 @@ int32_t OH_AVBuffer_GetCapacity(OH_AVBuffer *buffer)
     return buffer->buffer_->memory_->GetCapacity();
 }
 
-OH_NativeBuffer *OH_AVBuffer_GetNativeBuffer(OH_AVBuffer *buffer)
+OH_NativeBuffer* OH_AVBuffer_GetNativeBuffer(OH_AVBuffer* buffer)
 {
     FALSE_RETURN_V_MSG_E(buffer != nullptr, nullptr, "input buffer is nullptr!");
     FALSE_RETURN_V_MSG_E(buffer->magic_ == MFMagic::MFMAGIC_AVBUFFER, nullptr, "magic error!");

@@ -161,5 +161,5 @@ HWTEST_F(GifEncoderTest, Write001, TestSize.Level3)
     GTEST_LOG_(INFO) << "GifEncoderTest: Write001 end";
 }
 
-}
-}
+} // namespace ImagePlugin
+} // namespace OHOS

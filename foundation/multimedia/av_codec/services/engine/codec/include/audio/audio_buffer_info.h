@@ -29,7 +29,7 @@ namespace OHOS {
 namespace MediaAVCodec {
 class AudioBufferInfo : public NoCopyable {
 public:
-    AudioBufferInfo(const uint32_t bufferSize, const std::string_view &name, const uint32_t metaSize = 0);
+    AudioBufferInfo(const uint32_t bufferSize, const std::string_view& name, const uint32_t metaSize = 0);
 
     ~AudioBufferInfo();
 
@@ -51,7 +51,7 @@ public:
 
     void SetEos(bool eos);
 
-    void SetBufferAttr(const AVCodecBufferInfo &attr);
+    void SetBufferAttr(const AVCodecBufferInfo& attr);
 
     AVCodecBufferInfo GetBufferAttr() const noexcept;
 

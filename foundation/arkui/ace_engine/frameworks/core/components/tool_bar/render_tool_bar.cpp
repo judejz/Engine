@@ -78,8 +78,7 @@ LayoutParam RenderToolBar::MakeInnerLayoutParam() const
     return innerLayout;
 }
 
-double RenderToolBar::GetMaxWidthBasedOnGridType(
-    const RefPtr<GridColumnInfo>& info, GridSizeType type) const
+double RenderToolBar::GetMaxWidthBasedOnGridType(const RefPtr<GridColumnInfo>& info, GridSizeType type) const
 {
     double margin = NormalizeToPx(info->GetParent()->GetMarginLeft());
     if (type == GridSizeType::SM || type == GridSizeType::XS) {

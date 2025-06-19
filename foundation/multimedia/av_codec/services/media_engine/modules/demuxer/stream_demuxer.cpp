@@ -42,7 +42,7 @@ constexpr OHOS::HiviewDFX::HiLogLabel LABEL = { LOG_CORE, LOG_DOMAIN_SYSTEM_PLAY
 namespace OHOS {
 namespace Media {
 
-const int32_t TRY_READ_SLEEP_TIME = 10;  //ms
+const int32_t TRY_READ_SLEEP_TIME = 10; // ms
 const int32_t TRY_READ_TIMES = 10;
 constexpr uint64_t LIVE_CONTENT_LENGTH = 2147483646;
 StreamDemuxer::StreamDemuxer() : position_(0)
@@ -56,8 +56,7 @@ StreamDemuxer::~StreamDemuxer()
     ResetAllCache();
 }
 
-Status StreamDemuxer::ReadFrameData(int32_t streamID, uint64_t offset, size_t size,
-    std::shared_ptr<Buffer>& bufferPtr)
+Status StreamDemuxer::ReadFrameData(int32_t streamID, uint64_t offset, size_t size, std::shared_ptr<Buffer>& bufferPtr)
 {
     if (IsDash()) {
         MEDIA_LOG_D("GetPeekRange read cache, offset: " PUBLIC_LOG_U64, offset);
@@ -73,8 +72,7 @@ Status StreamDemuxer::ReadFrameData(int32_t streamID, uint64_t offset, size_t si
     return PullData(streamID, offset, size, bufferPtr);
 }
 
-Status StreamDemuxer::ReadHeaderData(int32_t streamID, uint64_t offset, size_t size,
-    std::shared_ptr<Buffer>& bufferPtr)
+Status StreamDemuxer::ReadHeaderData(int32_t streamID, uint64_t offset, size_t size, std::shared_ptr<Buffer>& bufferPtr)
 {
     if (cacheDataMap_.find(streamID) != cacheDataMap_.end() && cacheDataMap_[streamID].CheckCacheExist(offset)) {
         MEDIA_LOG_D("GetPeekRange read cache, offset: " PUBLIC_LOG_U64, offset);
@@ -106,9 +104,7 @@ Status StreamDemuxer::Init(const std::string& uri)
 {
     MediaAVCodec::AVCodecTrace trace("StreamDemuxer::Init");
     MEDIA_LOG_I("StreamDemuxer::Init called");
-    checkRange_ = [](int32_t streamID, uint64_t offset, uint32_t size) {
-        return Status::OK;
-    };
+    checkRange_ = [](int32_t streamID, uint64_t offset, uint32_t size) { return Status::OK; };
     peekRange_ = [this](int32_t streamID, uint64_t offset, size_t size, std::shared_ptr<Buffer>& bufferPtr) -> Status {
         return GetPeekRange(streamID, offset, size, bufferPtr);
     };
@@ -117,8 +113,8 @@ Status StreamDemuxer::Init(const std::string& uri)
     return Status::OK;
 }
 
-Status StreamDemuxer::PullDataWithCache(int32_t streamID, uint64_t offset, size_t size,
-    std::shared_ptr<Buffer>& bufferPtr)
+Status StreamDemuxer::PullDataWithCache(
+    int32_t streamID, uint64_t offset, size_t size, std::shared_ptr<Buffer>& bufferPtr)
 {
     FALSE_RETURN_V_MSG_E(bufferPtr->GetMemory() != nullptr, Status::ERROR_UNKNOWN, "bufferPtr invalid");
     auto memory = cacheDataMap_[streamID].GetData()->GetMemory();
@@ -140,30 +136,31 @@ Status StreamDemuxer::PullDataWithCache(int32_t streamID, uint64_t offset, size_
     Status ret = PullData(streamID, remainOffset, remainSize, tempBuffer);
     if (ret == Status::OK) {
         FALSE_RETURN_V_MSG_E(tempBuffer->GetMemory() != nullptr, Status::ERROR_UNKNOWN, "tempBuffer invalid");
-        bufferPtr->GetMemory()->Write(tempBuffer->GetMemory()->GetReadOnlyData(),
-            tempBuffer->GetMemory()->GetSize(), memory->GetSize() - offsetInCache);
+        bufferPtr->GetMemory()->Write(tempBuffer->GetMemory()->GetReadOnlyData(), tempBuffer->GetMemory()->GetSize(),
+            memory->GetSize() - offsetInCache);
         if (pluginStateMap_[streamID] == DemuxerState::DEMUXER_STATE_PARSE_FRAME) {
             MEDIA_LOG_W("PullDataWithCache, not cache begin.");
             return ret;
         }
-        std::shared_ptr<Buffer> mergedBuffer = Buffer::CreateDefaultBuffer(
-            tempBuffer->GetMemory()->GetSize() + memory->GetSize());
+        std::shared_ptr<Buffer> mergedBuffer =
+            Buffer::CreateDefaultBuffer(tempBuffer->GetMemory()->GetSize() + memory->GetSize());
         FALSE_RETURN_V_MSG_E(mergedBuffer != nullptr, Status::ERROR_UNKNOWN, "mergedBuffer invalid");
-        FALSE_RETURN_V_MSG_E(mergedBuffer->GetMemory() != nullptr, Status::ERROR_UNKNOWN,
-            "mergedBuffer->GetMemory invalid");
+        FALSE_RETURN_V_MSG_E(
+            mergedBuffer->GetMemory() != nullptr, Status::ERROR_UNKNOWN, "mergedBuffer->GetMemory invalid");
         mergedBuffer->GetMemory()->Write(memory->GetReadOnlyData(), memory->GetSize(), 0);
-        mergedBuffer->GetMemory()->Write(tempBuffer->GetMemory()->GetReadOnlyData(),
-            tempBuffer->GetMemory()->GetSize(), memory->GetSize());
+        mergedBuffer->GetMemory()->Write(
+            tempBuffer->GetMemory()->GetReadOnlyData(), tempBuffer->GetMemory()->GetSize(), memory->GetSize());
         cacheDataMap_[streamID].SetData(mergedBuffer);
         memory = cacheDataMap_[streamID].GetData()->GetMemory();
         FALSE_RETURN_V_MSG_E(memory != nullptr, Status::ERROR_UNKNOWN, "memory invalid");
         MEDIA_LOG_I("PullDataWithCache, offset: " PUBLIC_LOG_U64 ", cache offset: " PUBLIC_LOG_U64
-            ", cache size: " PUBLIC_LOG_ZU, offset, cacheDataMap_[streamID].GetOffset(), memory->GetSize());
+                    ", cache size: " PUBLIC_LOG_ZU,
+            offset, cacheDataMap_[streamID].GetOffset(), memory->GetSize());
     }
     return ret;
 }
 
-Status StreamDemuxer::ProcInnerDash(int32_t streamID,  uint64_t offset, std::shared_ptr<Buffer>& bufferPtr)
+Status StreamDemuxer::ProcInnerDash(int32_t streamID, uint64_t offset, std::shared_ptr<Buffer>& bufferPtr)
 {
     FALSE_RETURN_V_MSG_E(bufferPtr != nullptr, Status::ERROR_UNKNOWN, "bufferPtr invalid");
     if (IsDash()) {
@@ -173,24 +170,25 @@ Status StreamDemuxer::ProcInnerDash(int32_t streamID,  uint64_t offset, std::sha
         auto bufferMemory = bufferPtr->GetMemory();
         FALSE_RETURN_V_MSG_E(bufferMemory != nullptr, Status::ERROR_UNKNOWN, "bufferPtr invalid");
         FALSE_RETURN_V_MSG_E(cacheMemory != nullptr, Status::ERROR_UNKNOWN, "cacheMemory invalid");
-        std::shared_ptr<Buffer> mergedBuffer = Buffer::CreateDefaultBuffer(
-            bufferMemory->GetSize() + cacheMemory->GetSize());
+        std::shared_ptr<Buffer> mergedBuffer =
+            Buffer::CreateDefaultBuffer(bufferMemory->GetSize() + cacheMemory->GetSize());
         FALSE_RETURN_V_MSG_E(mergedBuffer != nullptr, Status::ERROR_UNKNOWN, "mergedBuffer invalid");
         auto mergeMemory = mergedBuffer->GetMemory();
         FALSE_RETURN_V_MSG_E(mergeMemory != nullptr, Status::ERROR_UNKNOWN, "mergeMemory invalid");
         MEDIA_LOG_I("dash PullDataWithoutCache merge before: cache offset: " PUBLIC_LOG_U64
-            ", cache size: " PUBLIC_LOG_ZU, cacheDataMap_[streamID].GetOffset(), cacheMemory->GetSize());
+                    ", cache size: " PUBLIC_LOG_ZU,
+            cacheDataMap_[streamID].GetOffset(), cacheMemory->GetSize());
         mergeMemory->Write(cacheMemory->GetReadOnlyData(), cacheMemory->GetSize(), 0);
         mergeMemory->Write(bufferMemory->GetReadOnlyData(), bufferMemory->GetSize(), cacheMemory->GetSize());
         cacheDataMap_[streamID].SetData(mergedBuffer);
-        MEDIA_LOG_I("dash PullDataWithoutCache merge after: " PUBLIC_LOG_U64 ", cache offset: " PUBLIC_LOG_U64,
-            offset, cacheDataMap_[streamID].GetOffset());
+        MEDIA_LOG_I("dash PullDataWithoutCache merge after: " PUBLIC_LOG_U64 ", cache offset: " PUBLIC_LOG_U64, offset,
+            cacheDataMap_[streamID].GetOffset());
     }
     return Status::OK;
 }
 
-Status StreamDemuxer::PullDataWithoutCache(int32_t streamID, uint64_t offset, size_t size,
-    std::shared_ptr<Buffer>& bufferPtr)
+Status StreamDemuxer::PullDataWithoutCache(
+    int32_t streamID, uint64_t offset, size_t size, std::shared_ptr<Buffer>& bufferPtr)
 {
     Status ret = PullData(streamID, offset, size, bufferPtr);
     if (ret != Status::OK) {
@@ -215,8 +213,8 @@ Status StreamDemuxer::PullDataWithoutCache(int32_t streamID, uint64_t offset, si
         } else {
             auto buffer = Buffer::CreateDefaultBuffer(bufferPtr->GetMemory()->GetSize());
             if (buffer != nullptr && buffer->GetMemory() != nullptr) {
-                buffer->GetMemory()->Write(bufferPtr->GetMemory()->GetReadOnlyData(),
-                    bufferPtr->GetMemory()->GetSize(), 0);
+                buffer->GetMemory()->Write(
+                    bufferPtr->GetMemory()->GetReadOnlyData(), bufferPtr->GetMemory()->GetSize(), 0);
                 cacheDataMap_[streamID].Init(buffer, offset);
                 MEDIA_LOG_D("PullDataWithoutCache, write cache data success. offset=" PUBLIC_LOG_U64, offset);
             } else {
@@ -227,8 +225,7 @@ Status StreamDemuxer::PullDataWithoutCache(int32_t streamID, uint64_t offset, si
     return ret;
 }
 
-Status StreamDemuxer::ReadRetry(int32_t streamID, uint64_t offset, size_t size,
-    std::shared_ptr<Plugins::Buffer>& data)
+Status StreamDemuxer::ReadRetry(int32_t streamID, uint64_t offset, size_t size, std::shared_ptr<Plugins::Buffer>& data)
 {
     FALSE_RETURN_V_MSG_E(data->GetMemory() != nullptr, Status::ERROR_UNKNOWN, "getmemory invalid");
     Status err = Status::OK;
@@ -249,11 +246,10 @@ Status StreamDemuxer::ReadRetry(int32_t streamID, uint64_t offset, size_t size,
     return err;
 }
 
-Status StreamDemuxer::PullData(int32_t streamID, uint64_t offset, size_t size,
-    std::shared_ptr<Plugins::Buffer>& data)
+Status StreamDemuxer::PullData(int32_t streamID, uint64_t offset, size_t size, std::shared_ptr<Plugins::Buffer>& data)
 {
-    MEDIA_LOG_DD("IN, offset: " PUBLIC_LOG_U64 ", size: " PUBLIC_LOG_ZU
-        ", position: " PUBLIC_LOG_U64, offset, size, position_);
+    MEDIA_LOG_DD(
+        "IN, offset: " PUBLIC_LOG_U64 ", size: " PUBLIC_LOG_ZU ", position: " PUBLIC_LOG_U64, offset, size, position_);
     if (!source_) {
         return Status::ERROR_INVALID_OPERATION;
     }
@@ -317,18 +313,15 @@ Status StreamDemuxer::Start()
     return Status::OK;
 }
 
-
 Status StreamDemuxer::Stop()
 {
     return Status::OK;
 }
 
-
 Status StreamDemuxer::Resume()
 {
     return Status::OK;
 }
-
 
 Status StreamDemuxer::Pause()
 {
@@ -340,11 +333,11 @@ Status StreamDemuxer::Flush()
     return Status::OK;
 }
 
-Status StreamDemuxer::HandleReadHeader(int32_t streamID, int64_t offset, std::shared_ptr<Buffer>& buffer,
-    size_t expectedLen)
+Status StreamDemuxer::HandleReadHeader(
+    int32_t streamID, int64_t offset, std::shared_ptr<Buffer>& buffer, size_t expectedLen)
 {
-    MEDIA_LOG_D("Demuxer parse DEMUXER_STATE_PARSE_HEADER, offset: " PUBLIC_LOG_D64
-        ", expectedLen: " PUBLIC_LOG_ZU, offset, expectedLen);
+    MEDIA_LOG_D("Demuxer parse DEMUXER_STATE_PARSE_HEADER, offset: " PUBLIC_LOG_D64 ", expectedLen: " PUBLIC_LOG_ZU,
+        offset, expectedLen);
     if (expectedLen == 0) {
         return Status::END_OF_STREAM;
     }
@@ -372,17 +365,18 @@ Status StreamDemuxer::CheckChangeStreamID(int32_t streamID, std::shared_ptr<Buff
                 SetNewAudioStreamID(buffer->streamID);
             } else if (GetNewSubtitleStreamID() == streamID) {
                 SetNewSubtitleStreamID(buffer->streamID);
-            } else {}
-            MEDIA_LOG_I("Demuxer parse dash change, oldStreamID = " PUBLIC_LOG_D32
-                ", newStreamID = " PUBLIC_LOG_D32, streamID, buffer->streamID);
+            } else {
+            }
+            MEDIA_LOG_I("Demuxer parse dash change, oldStreamID = " PUBLIC_LOG_D32 ", newStreamID = " PUBLIC_LOG_D32,
+                streamID, buffer->streamID);
             return Status::END_OF_STREAM;
         }
     }
     return Status::OK;
 }
 
-Status StreamDemuxer::HandleReadPacket(int32_t streamID, int64_t offset, std::shared_ptr<Buffer>& buffer,
-    size_t expectedLen)
+Status StreamDemuxer::HandleReadPacket(
+    int32_t streamID, int64_t offset, std::shared_ptr<Buffer>& buffer, size_t expectedLen)
 {
     MEDIA_LOG_D("Demuxer parse DEMUXER_STATE_PARSE_FRAME");
     Status ret = getRange_(streamID, static_cast<uint64_t>(offset), expectedLen, buffer);
@@ -391,8 +385,7 @@ Status StreamDemuxer::HandleReadPacket(int32_t streamID, int64_t offset, std::sh
         FALSE_RETURN_V(result == Status::OK, result);
         DUMP_BUFFER2LOG("Demuxer GetRange", buffer, offset);
         DUMP_BUFFER2FILE(DEMUXER_INPUT_GET, buffer);
-        if (buffer != nullptr && buffer->GetMemory() != nullptr &&
-            buffer->GetMemory()->GetSize() == 0) {
+        if (buffer != nullptr && buffer->GetMemory() != nullptr && buffer->GetMemory()->GetSize() == 0) {
             MEDIA_LOG_I("Demuxer parse DEMUXER_STATE_PARSE_FRAME in pausing(isIgnoreParse),"
                         " Read fail and try again");
             return Status::ERROR_AGAIN;
@@ -403,8 +396,8 @@ Status StreamDemuxer::HandleReadPacket(int32_t streamID, int64_t offset, std::sh
     return ret;
 }
 
-Status StreamDemuxer::CallbackReadAt(int32_t streamID, int64_t offset, std::shared_ptr<Buffer>& buffer,
-    size_t expectedLen)
+Status StreamDemuxer::CallbackReadAt(
+    int32_t streamID, int64_t offset, std::shared_ptr<Buffer>& buffer, size_t expectedLen)
 {
     FALSE_RETURN_V(!isInterruptNeeded_.load(), Status::ERROR_WRONG_STATE);
     switch (pluginStateMap_[streamID]) {

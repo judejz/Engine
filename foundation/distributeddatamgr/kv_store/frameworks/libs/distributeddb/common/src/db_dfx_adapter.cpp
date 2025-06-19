@@ -36,9 +36,9 @@ namespace {
 #ifdef USE_DFX_ABILITY
 constexpr uint64_t HITRACE_LABEL = HITRACE_TAG_DISTRIBUTEDDATA;
 #endif
-constexpr const char *DUMP_LONG_PARAM = "--database";
-constexpr const char *DUMP_SHORT_PARAM = "-d";
-}
+constexpr const char* DUMP_LONG_PARAM = "--database";
+constexpr const char* DUMP_SHORT_PARAM = "-d";
+} // namespace
 
 const std::string DBDfxAdapter::ORG_PKG = "ORG_PKG";
 const std::string DBDfxAdapter::FUNC = "FUNC";
@@ -53,16 +53,15 @@ const std::string DBDfxAdapter::SQLITE_EXECUTE = "SQLITE_EXECUTE";
 const std::string DBDfxAdapter::SYNC_ACTION = "SYNC_ACTION";
 const std::string DBDfxAdapter::EVENT_OPEN_DATABASE_FAILED = "OPEN_DATABASE_FAILED";
 
-void DBDfxAdapter::Dump(int fd, const std::vector<std::u16string> &args)
+void DBDfxAdapter::Dump(int fd, const std::vector<std::u16string>& args)
 {
     if (!args.empty()) {
         const std::u16string longParam =
             std::wstring_convert<std::codecvt_utf8_utf16<char16_t>, char16_t> {}.from_bytes(DUMP_LONG_PARAM);
         const std::u16string shortParam =
             std::wstring_convert<std::codecvt_utf8_utf16<char16_t>, char16_t> {}.from_bytes(DUMP_SHORT_PARAM);
-        auto find = std::any_of(args.begin(), args.end(), [&longParam, &shortParam](const std::u16string &arg) {
-            return arg == longParam || arg == shortParam;
-        });
+        auto find = std::any_of(args.begin(), args.end(),
+            [&longParam, &shortParam](const std::u16string& arg) { return arg == longParam || arg == shortParam; });
         if (!find) {
             return;
         }
@@ -81,25 +80,20 @@ void DBDfxAdapter::Dump(int fd, const std::vector<std::u16string> &args)
 }
 
 #ifdef USE_DFX_ABILITY
-void DBDfxAdapter::ReportBehavior(const ReportTask &reportTask)
+void DBDfxAdapter::ReportBehavior(const ReportTask& reportTask)
 {
     int dbDfxErrCode = -(reportTask.errCode - E_BASE) + E_DB_DFX_BASE;
     RuntimeContext::GetInstance()->ScheduleTask([=]() {
         // call hievent here
-        HiSysEventWrite(OHOS::HiviewDFX::HiSysEvent::Domain::DISTRIBUTED_DATAMGR,
-            DISTRIBUTED_DB_BEHAVIOR,
-            OHOS::HiviewDFX::HiSysEvent::EventType::BEHAVIOR,
-            ORG_PKG, ORG_PKG_NAME,
-            FUNC, reportTask.funcName,
-            BIZ_SCENE, static_cast<int>(reportTask.scene),
-            BIZ_STATE, static_cast<int>(reportTask.state),
-            BIZ_STAGE, static_cast<int>(reportTask.stage),
-            STAGE_RES, static_cast<int>(reportTask.result),
-            ERROR_CODE, dbDfxErrCode);
+        HiSysEventWrite(OHOS::HiviewDFX::HiSysEvent::Domain::DISTRIBUTED_DATAMGR, DISTRIBUTED_DB_BEHAVIOR,
+            OHOS::HiviewDFX::HiSysEvent::EventType::BEHAVIOR, ORG_PKG, ORG_PKG_NAME, FUNC, reportTask.funcName,
+            BIZ_SCENE, static_cast<int>(reportTask.scene), BIZ_STATE, static_cast<int>(reportTask.state), BIZ_STAGE,
+            static_cast<int>(reportTask.stage), STAGE_RES, static_cast<int>(reportTask.result), ERROR_CODE,
+            dbDfxErrCode);
     });
 }
 
-void DBDfxAdapter::StartTrace(const std::string &action)
+void DBDfxAdapter::StartTrace(const std::string& action)
 {
     ::StartTrace(HITRACE_LABEL, action);
 }
@@ -123,52 +117,46 @@ void DBDfxAdapter::FinishTracing()
 #endif
 }
 
-void DBDfxAdapter::StartAsyncTrace(const std::string &action, int32_t taskId)
+void DBDfxAdapter::StartAsyncTrace(const std::string& action, int32_t taskId)
 {
     // call hitrace here
     // need include bytrace.h
     ::StartAsyncTrace(HITRACE_LABEL, action, taskId);
 }
 
-void DBDfxAdapter::FinishAsyncTrace(const std::string &action, int32_t taskId)
+void DBDfxAdapter::FinishAsyncTrace(const std::string& action, int32_t taskId)
 {
     // call hitrace here
     ::FinishAsyncTrace(HITRACE_LABEL, action, taskId);
 }
 
 #else
-void DBDfxAdapter::ReportBehavior(const ReportTask &reportTask)
+void DBDfxAdapter::ReportBehavior(const ReportTask& reportTask)
 {
-    (void) reportTask;
+    (void)reportTask;
 }
 
-void DBDfxAdapter::StartTrace(const std::string &action)
+void DBDfxAdapter::StartTrace(const std::string& action)
 {
-    (void) action;
+    (void)action;
 }
 
-void DBDfxAdapter::FinishTrace()
+void DBDfxAdapter::FinishTrace() {}
+
+void DBDfxAdapter::StartAsyncTrace(const std::string& action, int32_t taskId)
 {
+    (void)action;
+    (void)taskId;
 }
 
-void DBDfxAdapter::StartAsyncTrace(const std::string &action, int32_t taskId)
+void DBDfxAdapter::FinishAsyncTrace(const std::string& action, int32_t taskId)
 {
-    (void) action;
-    (void) taskId;
+    (void)action;
+    (void)taskId;
 }
 
-void DBDfxAdapter::FinishAsyncTrace(const std::string &action, int32_t taskId)
-{
-    (void) action;
-    (void) taskId;
-}
+void DBDfxAdapter::StartTracing() {}
 
-void DBDfxAdapter::StartTracing()
-{
-}
-
-void DBDfxAdapter::FinishTracing()
-{
-}
+void DBDfxAdapter::FinishTracing() {}
 #endif
 } // namespace DistributedDB

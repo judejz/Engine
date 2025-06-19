@@ -28,7 +28,7 @@ namespace OHOS {
 namespace NetManagerStandard {
 using namespace NetStatsDatabaseDefines;
 namespace {
-NetStatsDatabaseHelper::SqlCallback sqlCallback = [](void *notUsed, int argc, char **argv, char **colName) {
+NetStatsDatabaseHelper::SqlCallback sqlCallback = [](void* notUsed, int argc, char** argv, char** colName) {
     std::string data;
     for (int i = 0; i < argc; i++) {
         data.append(colName[i]).append(" = ").append(argv[i] ? argv[i] : "nullptr\n");
@@ -37,9 +37,9 @@ NetStatsDatabaseHelper::SqlCallback sqlCallback = [](void *notUsed, int argc, ch
     return 0;
 };
 
-bool CheckFilePath(const std::string &fileName)
+bool CheckFilePath(const std::string& fileName)
 {
-    char tmpPath[PATH_MAX] = {0};
+    char tmpPath[PATH_MAX] = { 0 };
     const auto pos = fileName.find_last_of('/');
     const auto dir = fileName.substr(0, pos);
     if (!realpath(dir.c_str(), tmpPath)) {
@@ -54,7 +54,7 @@ bool CheckFilePath(const std::string &fileName)
 }
 } // namespace
 
-NetStatsDatabaseHelper::NetStatsDatabaseHelper(const std::string &path)
+NetStatsDatabaseHelper::NetStatsDatabaseHelper(const std::string& path)
 {
     if (!CheckFilePath(path)) {
         return;
@@ -68,9 +68,9 @@ NetStatsDatabaseHelper::~NetStatsDatabaseHelper()
     sqlite_ = nullptr;
 }
 
-int32_t NetStatsDatabaseHelper::ExecSql(const std::string &sql, void *recv, SqlCallback callback)
+int32_t NetStatsDatabaseHelper::ExecSql(const std::string& sql, void* recv, SqlCallback callback)
 {
-    char *errMsg = nullptr;
+    char* errMsg = nullptr;
     int32_t ret = sqlite3_exec(sqlite_, sql.c_str(), callback, recv, &errMsg);
     NETMGR_LOG_D("EXEC SQL : %{public}s", sql.c_str());
     if (errMsg != nullptr) {
@@ -80,7 +80,7 @@ int32_t NetStatsDatabaseHelper::ExecSql(const std::string &sql, void *recv, SqlC
     return ret == SQLITE_OK ? NETMANAGER_SUCCESS : NETMANAGER_ERROR;
 }
 
-int32_t NetStatsDatabaseHelper::CreateTable(const std::string &tableName, const std::string &tableInfo)
+int32_t NetStatsDatabaseHelper::CreateTable(const std::string& tableName, const std::string& tableInfo)
 {
     std::string sql = "CREATE TABLE IF NOT EXISTS " + tableName + "(" + tableInfo + ");";
     int32_t ret = ExecSql(sql, nullptr, sqlCallback);
@@ -90,15 +90,15 @@ int32_t NetStatsDatabaseHelper::CreateTable(const std::string &tableName, const 
     return NETMANAGER_SUCCESS;
 }
 
-int32_t NetStatsDatabaseHelper::Open(const std::string &path)
+int32_t NetStatsDatabaseHelper::Open(const std::string& path)
 {
-    int32_t ret = sqlite3_open_v2(path.c_str(), &sqlite_,
-                                  SQLITE_OPEN_READWRITE | SQLITE_OPEN_CREATE | SQLITE_OPEN_FULLMUTEX, nullptr);
+    int32_t ret = sqlite3_open_v2(
+        path.c_str(), &sqlite_, SQLITE_OPEN_READWRITE | SQLITE_OPEN_CREATE | SQLITE_OPEN_FULLMUTEX, nullptr);
     return ret == SQLITE_OK ? NETMANAGER_SUCCESS : NETMANAGER_ERROR;
 }
 
-int32_t NetStatsDatabaseHelper::InsertData(const std::string &tableName, const std::string &paramList,
-                                           const NetStatsInfo &info)
+int32_t NetStatsDatabaseHelper::InsertData(
+    const std::string& tableName, const std::string& paramList, const NetStatsInfo& info)
 {
     std::string params;
     int32_t paramCount = count(paramList.begin(), paramList.end(), ',') + 1;
@@ -137,8 +137,8 @@ int32_t NetStatsDatabaseHelper::InsertData(const std::string &tableName, const s
     return NETMANAGER_SUCCESS;
 }
 
-int32_t NetStatsDatabaseHelper::SelectData(std::vector<NetStatsInfo> &infos, const std::string &tableName,
-                                           uint64_t start, uint64_t end)
+int32_t NetStatsDatabaseHelper::SelectData(
+    std::vector<NetStatsInfo>& infos, const std::string& tableName, uint64_t start, uint64_t end)
 {
     infos.clear();
     std::string sql = "SELECT * FROM " + tableName + " t WHERE 1=1 AND t.Date >= ?" + " AND t.Date <= ?";
@@ -161,8 +161,8 @@ int32_t NetStatsDatabaseHelper::SelectData(std::vector<NetStatsInfo> &infos, con
     return Step(infos);
 }
 
-int32_t NetStatsDatabaseHelper::SelectData(const uint32_t uid, uint64_t start, uint64_t end,
-                                           std::vector<NetStatsInfo> &infos)
+int32_t NetStatsDatabaseHelper::SelectData(
+    const uint32_t uid, uint64_t start, uint64_t end, std::vector<NetStatsInfo>& infos)
 {
     infos.clear();
     std::string sql = "SELECT * FROM " + std::string(UID_TABLE) + " t WHERE 1=1 AND t.UID == ?" + " AND t.Date >= ?" +
@@ -185,8 +185,8 @@ int32_t NetStatsDatabaseHelper::SelectData(const uint32_t uid, uint64_t start, u
     return Step(infos);
 }
 
-int32_t NetStatsDatabaseHelper::SelectData(const std::string &iface, uint64_t start, uint64_t end,
-                                           std::vector<NetStatsInfo> &infos)
+int32_t NetStatsDatabaseHelper::SelectData(
+    const std::string& iface, uint64_t start, uint64_t end, std::vector<NetStatsInfo>& infos)
 {
     infos.clear();
     std::string sql = "SELECT * FROM " + std::string(IFACE_TABLE) + " t WHERE 1=1 AND t.IFace = ?" +
@@ -209,8 +209,8 @@ int32_t NetStatsDatabaseHelper::SelectData(const std::string &iface, uint64_t st
     return Step(infos);
 }
 
-int32_t NetStatsDatabaseHelper::SelectData(const std::string &iface, const uint32_t uid, uint64_t start, uint64_t end,
-                                           std::vector<NetStatsInfo> &infos)
+int32_t NetStatsDatabaseHelper::SelectData(
+    const std::string& iface, const uint32_t uid, uint64_t start, uint64_t end, std::vector<NetStatsInfo>& infos)
 {
     infos.clear();
     std::string sql = "SELECT * FROM " + std::string(UID_TABLE) + " t WHERE 1=1 AND t.UID = ?" + " AND t.IFace = ?" +
@@ -238,8 +238,8 @@ int32_t NetStatsDatabaseHelper::SelectData(const std::string &iface, const uint3
     return Step(infos);
 }
 
-int32_t NetStatsDatabaseHelper::QueryData(const std::string &tableName, const std::string &ident, uint64_t start,
-                                          uint64_t end, std::vector<NetStatsInfo> &infos)
+int32_t NetStatsDatabaseHelper::QueryData(const std::string& tableName, const std::string& ident, uint64_t start,
+    uint64_t end, std::vector<NetStatsInfo>& infos)
 {
     infos.clear();
     std::string sql =
@@ -262,8 +262,8 @@ int32_t NetStatsDatabaseHelper::QueryData(const std::string &tableName, const st
     return Step(infos);
 }
 
-int32_t NetStatsDatabaseHelper::QueryData(const std::string &tableName, const uint32_t uid, const std::string &ident,
-                                          uint64_t start, uint64_t end, std::vector<NetStatsInfo> &infos)
+int32_t NetStatsDatabaseHelper::QueryData(const std::string& tableName, const uint32_t uid, const std::string& ident,
+    uint64_t start, uint64_t end, std::vector<NetStatsInfo>& infos)
 {
     infos.clear();
     std::string sql = "SELECT * FROM " + tableName + " t WHERE 1=1 AND T.UID = ? AND t.Ident = ?" + " AND t.Date >= ?" +
@@ -291,14 +291,14 @@ int32_t NetStatsDatabaseHelper::QueryData(const std::string &tableName, const ui
     return Step(infos);
 }
 
-int32_t NetStatsDatabaseHelper::DeleteData(const std::string &tableName, uint64_t start, uint64_t end)
+int32_t NetStatsDatabaseHelper::DeleteData(const std::string& tableName, uint64_t start, uint64_t end)
 {
     std::string sql =
         "DELETE FROM " + tableName + " WHERE Date >= " + std::to_string(start) + " AND Date <= " + std::to_string(end);
     return ExecSql(sql, nullptr, sqlCallback);
 }
 
-int32_t NetStatsDatabaseHelper::DeleteData(const std::string &tableName, uint64_t uid)
+int32_t NetStatsDatabaseHelper::DeleteData(const std::string& tableName, uint64_t uid)
 {
     std::string sql = "DELETE FROM " + tableName + " WHERE UID = ?";
     int32_t ret = statement_.Prepare(sqlite_, sql);
@@ -323,7 +323,7 @@ int32_t NetStatsDatabaseHelper::Close()
     return ret == SQLITE_OK ? NETMANAGER_SUCCESS : NETMANAGER_ERROR;
 }
 
-int32_t NetStatsDatabaseHelper::ClearData(const std::string &tableName)
+int32_t NetStatsDatabaseHelper::ClearData(const std::string& tableName)
 {
     std::string sql = "DELETE FROM " + tableName;
     std::string shrinkMemSql = "PRAGMA shrink_memory";
@@ -346,7 +346,7 @@ int32_t NetStatsDatabaseHelper::ClearData(const std::string &tableName)
     return ExecSql(shrinkMemSql, nullptr, sqlCallback);
 }
 
-int32_t NetStatsDatabaseHelper::Step(std::vector<NetStatsInfo> &infos)
+int32_t NetStatsDatabaseHelper::Step(std::vector<NetStatsInfo>& infos)
 {
     int32_t rc = statement_.Step();
     NETMGR_LOG_I("Step result:%{public}d", rc);
@@ -408,7 +408,7 @@ int32_t NetStatsDatabaseHelper::Upgrade()
     return ret;
 }
 
-int32_t NetStatsDatabaseHelper::ExecTableUpgrade(const std::string &tableName, TableVersion newVersion)
+int32_t NetStatsDatabaseHelper::ExecTableUpgrade(const std::string& tableName, TableVersion newVersion)
 {
     TableVersion oldVersion;
     auto ret = GetTableVersion(oldVersion, tableName);
@@ -420,7 +420,7 @@ int32_t NetStatsDatabaseHelper::ExecTableUpgrade(const std::string &tableName, T
         return NETMANAGER_SUCCESS;
     }
     NETMGR_LOG_I("ExecTableUpgrade tableName = %{public}s, oldVersion = %{public}d, newVersion = %{public}d",
-                 tableName.c_str(), oldVersion, newVersion);
+        tableName.c_str(), oldVersion, newVersion);
     if (oldVersion < Version_1 && newVersion >= Version_1) {
         std::string sql = "ALTER TABLE " + tableName + " ADD COLUMN Ident CHAR(100) NOT NULL DEFAULT '';";
         ret = ExecSql(sql, nullptr, sqlCallback);
@@ -437,8 +437,8 @@ int32_t NetStatsDatabaseHelper::ExecTableUpgrade(const std::string &tableName, T
         oldVersion = Version_2;
     }
     if (oldVersion != newVersion) {
-        NETMGR_LOG_E("ExecTableUpgrade error. oldVersion = %{public}d, newVersion = %{public}d",
-                     oldVersion, newVersion);
+        NETMGR_LOG_E(
+            "ExecTableUpgrade error. oldVersion = %{public}d, newVersion = %{public}d", oldVersion, newVersion);
         return NETMANAGER_ERROR;
     }
     ret = UpdateTableVersion(oldVersion, tableName);
@@ -449,7 +449,7 @@ int32_t NetStatsDatabaseHelper::ExecTableUpgrade(const std::string &tableName, T
     return NETMANAGER_SUCCESS;
 }
 
-int32_t NetStatsDatabaseHelper::GetTableVersion(TableVersion &version, const std::string &tableName)
+int32_t NetStatsDatabaseHelper::GetTableVersion(TableVersion& version, const std::string& tableName)
 {
     std::string sql = "SELECT * FROM " + std::string(VERSION_TABLE) + " WHERE Name = ?;";
     int32_t ret = statement_.Prepare(sqlite_, sql);
@@ -475,10 +475,10 @@ int32_t NetStatsDatabaseHelper::GetTableVersion(TableVersion &version, const std
     return NETMANAGER_SUCCESS;
 }
 
-int32_t NetStatsDatabaseHelper::UpdateTableVersion(TableVersion version, const std::string &tableName)
+int32_t NetStatsDatabaseHelper::UpdateTableVersion(TableVersion version, const std::string& tableName)
 {
-    std::string sql = "INSERT OR REPLACE INTO "+ std::string(VERSION_TABLE) + "(Name, Version) VALUES('" +
-                      tableName + "', " + std::to_string(version) + ");";
+    std::string sql = "INSERT OR REPLACE INTO " + std::string(VERSION_TABLE) + "(Name, Version) VALUES('" + tableName +
+                      "', " + std::to_string(version) + ");";
     return ExecSql(sql, nullptr, sqlCallback);
 }
 } // namespace NetManagerStandard

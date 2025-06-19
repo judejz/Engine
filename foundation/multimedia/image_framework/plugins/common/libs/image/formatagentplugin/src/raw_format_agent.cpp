@@ -56,7 +56,7 @@ uint32_t RawFormatAgent::GetHeaderSize()
     return HEADER_SIZE;
 }
 
-bool RawFormatAgent::CheckFormat(const void *headerData, uint32_t dataSize)
+bool RawFormatAgent::CheckFormat(const void* headerData, uint32_t dataSize)
 {
     IMAGE_LOGI("RawFormatAgent now pass all image format. dataSize = [%{public}d]", dataSize);
     return true;

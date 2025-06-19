@@ -56,10 +56,10 @@ auto netsysServiceK_ = GetProxyK();
 } // namespace
 
 namespace {
-void FreeNetsysAddrInfo(struct addrinfo *aihead)
+void FreeNetsysAddrInfo(struct addrinfo* aihead)
 {
-    struct addrinfo *ai;
-    struct addrinfo *ainext;
+    struct addrinfo* ai;
+    struct addrinfo* ainext;
     for (ai = aihead; ai != nullptr; ai = ainext) {
         if (ai->ai_addr != nullptr) {
             free(ai->ai_addr);
@@ -93,7 +93,7 @@ void TestGetResolverConfig()
         int32_t ret = netsysServiceK_->GetResolverConfig(i, servers, domains, baseTimeoutMsec, retryCount);
         NETNATIVE_LOGE("NETSYS: getResolverConfig   ret=%{public}d, iii=%{public}d", ret, i);
         NETNATIVE_LOGE("NETSYS:  server size %{public}d, domains  size %{public}d",
-                       static_cast<int32_t>(servers.size()), static_cast<int32_t>(domains.size()));
+            static_cast<int32_t>(servers.size()), static_cast<int32_t>(domains.size()));
     }
 }
 

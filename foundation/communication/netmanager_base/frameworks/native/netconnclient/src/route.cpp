@@ -19,7 +19,7 @@
 
 namespace OHOS {
 namespace NetManagerStandard {
-bool Route::operator==(const Route &obj) const
+bool Route::operator==(const Route& obj) const
 {
     bool out = true;
     out = out && (iface_ == obj.iface_);
@@ -28,7 +28,7 @@ bool Route::operator==(const Route &obj) const
     return out;
 }
 
-bool Route::Marshalling(Parcel &parcel) const
+bool Route::Marshalling(Parcel& parcel) const
 {
     if (!parcel.WriteString(iface_)) {
         return false;
@@ -59,7 +59,7 @@ bool Route::Marshalling(Parcel &parcel) const
     return true;
 }
 
-sptr<Route> Route::Unmarshalling(Parcel &parcel)
+sptr<Route> Route::Unmarshalling(Parcel& parcel)
 {
     sptr<Route> ptr = new (std::nothrow) Route();
     if (ptr == nullptr) {
@@ -99,7 +99,7 @@ sptr<Route> Route::Unmarshalling(Parcel &parcel)
     return ptr;
 }
 
-bool Route::Marshalling(Parcel &parcel, const sptr<Route> &object)
+bool Route::Marshalling(Parcel& parcel, const sptr<Route>& object)
 {
     if (object == nullptr) {
         NETMGR_LOG_E("Route object ptr is nullptr");
@@ -134,7 +134,7 @@ bool Route::Marshalling(Parcel &parcel, const sptr<Route> &object)
     return true;
 }
 
-std::string Route::ToString(const std::string &tab) const
+std::string Route::ToString(const std::string& tab) const
 {
     std::string str;
     str.append(tab);

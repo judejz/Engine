@@ -50,13 +50,12 @@ public:
     int32_t MyCallbackFunction(OH_AudioSession_DeactivatedEvent event);
     OH_AudioRenderer* StartPlay();
     void StopPlay(OH_AudioRenderer* audioRenderer);
-    OH_AudioRenderer* PlayMusic(OH_AudioSession_DeactivatedCallback callback,
-        OH_AudioSession_ConcurrencyMode mode);
+    OH_AudioRenderer* PlayMusic(OH_AudioSession_DeactivatedCallback callback, OH_AudioSession_ConcurrencyMode mode);
     void LogicPathCheck(int operate, OH_AudioSession_DeactivatedCallback callback);
     void PlayCheck(int operate, OH_AudioSession_DeactivatedCallback callback);
 };
 
-OH_AudioSessionManager *audioSessionManager;
+OH_AudioSessionManager* audioSessionManager;
 
 OH_AudioSession_DeactivatedEvent event;
 
@@ -100,10 +99,7 @@ int32_t g_sampleFormat = 1;
 int32_t g_frameSize = 240;
 float g_speed = 1.0f;
 
-static int32_t AudioRendererOnWriteData(OH_AudioRenderer* capturer,
-    void* userData,
-    void* buffer,
-    int32_t bufferLen)
+static int32_t AudioRendererOnWriteData(OH_AudioRenderer* capturer, void* userData, void* buffer, int32_t bufferLen)
 {
     size_t readCount = fread(buffer, bufferLen, 1, g_file);
     if (!readCount) {
@@ -117,8 +113,8 @@ static int32_t AudioRendererOnWriteData(OH_AudioRenderer* capturer,
     return 0;
 }
 
-static void AudioRendererDeviceChangeCb(OH_AudioRenderer* renderer, void* userData,
-    OH_AudioStream_DeviceChangeReason reason)
+static void AudioRendererDeviceChangeCb(
+    OH_AudioRenderer* renderer, void* userData, OH_AudioStream_DeviceChangeReason reason)
 {
     std::cout << "AudioRendererDeviceChangeCb reason: " << reason << std::endl;
 }
@@ -172,8 +168,7 @@ void SessionNdkTest::UnRegisterCallback(OH_AudioSession_DeactivatedCallback call
 void SessionNdkTest::ActivateAudioSession(OH_AudioSession_Strategy strategy)
 {
     std::cout << "Start Activate AudioSession" << std::endl;
-    OH_AudioCommon_Result result =
-        OH_AudioSessionManager_ActivateAudioSession(audioSessionManager, &strategy);
+    OH_AudioCommon_Result result = OH_AudioSessionManager_ActivateAudioSession(audioSessionManager, &strategy);
     if (result == AUDIOCOMMON_RESULT_SUCCESS) {
         std::cout << "Activate AudioSession SUCCESS" << std::endl;
     } else {
@@ -202,9 +197,8 @@ void SessionNdkTest::IsAudioSessionActivated()
         std::cout << "Is Activate AudioSession FAILED" << std::endl;
     }
 }
- 
-void SessionNdkTest::RegisterAndActive(OH_AudioSession_DeactivatedCallback callback,
-    OH_AudioSession_Strategy strategy)
+
+void SessionNdkTest::RegisterAndActive(OH_AudioSession_DeactivatedCallback callback, OH_AudioSession_Strategy strategy)
 {
     RegisterCallback(callback);
     ActivateAudioSession(strategy);
@@ -246,7 +240,7 @@ OH_AudioRenderer* SessionNdkTest::StartPlay()
     // 4. setspeed
     ret = OH_AudioRenderer_SetSpeed(audioRenderer, g_speed);
     std::cout << "[Renderer] speed ret: " << ret << std::endl;
-    
+
     // 5. start
     ret = OH_AudioRenderer_Start(audioRenderer);
     std::cout << "[Renderer] start ret: " << ret << std::endl;
@@ -266,8 +260,8 @@ void SessionNdkTest::StopPlay(OH_AudioRenderer* audioRenderer)
     std::cout << "[Renderer] release ret: " << ret << std::endl;
 }
 
-OH_AudioRenderer* SessionNdkTest::PlayMusic(OH_AudioSession_DeactivatedCallback callback,
-    OH_AudioSession_ConcurrencyMode mode)
+OH_AudioRenderer* SessionNdkTest::PlayMusic(
+    OH_AudioSession_DeactivatedCallback callback, OH_AudioSession_ConcurrencyMode mode)
 {
     event.reason = DEACTIVATED_LOWER_PRIORITY;
     callback(event);
@@ -368,13 +362,12 @@ int32_t MyCallbackFunction(OH_AudioSession_DeactivatedEvent event)
 } // namespace AudioStandard
 } // namespace OHOS
 
-
 using namespace OHOS::AudioStandard;
 int main()
 {
     // Init Get AudioSessionManager
     g_sessionNdkTest = std::make_shared<SessionNdkTest>();
-    
+
     g_sessionNdkTest->Init();
 
     std::cout << "Init Completed, Start Test" << std::endl;
@@ -400,7 +393,7 @@ int main()
             operate != CASE_DEACTIVE && operate != CASE_IS_ACTIVE && operate != CASE_REGISTER_ACTIVE &&
             operate != CASE_PAUSE_PLAY && operate != CASE_MIX_PLAY && operate != CASE_DUCK_PLAY &&
             operate != CASE_DEFAULT_PLAY && operate != CASE_STOP_PLAY) {
-                std::cout << "Input Valid, RE Input";
+            std::cout << "Input Valid, RE Input";
         }
     }
     std::cout << "End Test" << std::endl;

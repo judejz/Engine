@@ -63,31 +63,32 @@ constexpr int32_t NET_MASK_MAX_LENGTH = 32;
 constexpr int32_t NET_MASK_GROUP_COUNT = 4;
 constexpr int32_t MAX_IPV6_PREFIX_LENGTH = 128;
 const std::string IPADDR_DELIMITER = ".";
-constexpr const char *CMD_SEP = " ";
-constexpr const char *DOMAIN_DELIMITER = ".";
-constexpr const char *TLDS_SPLIT_SYMBOL = "|";
-constexpr const char *HOST_DOMAIN_PATTERN_HEADER = "^(https?://)?[a-zA-Z0-9-]+(\\.[a-zA-Z0-9-]+)*\\.(";
-constexpr const char *HOST_DOMAIN_PATTERN_TAIL = ")$";
-constexpr const char *DEFAULT_IPV6_ANY_INIT_ADDR = "::";
-const std::regex IP_PATTERN{
-    "((2([0-4]\\d|5[0-5])|1\\d\\d|[1-9]\\d|\\d)\\.){3}(2([0-4]\\d|5[0-5])|1\\d\\d|[1-9]\\d|\\d)"};
+constexpr const char* CMD_SEP = " ";
+constexpr const char* DOMAIN_DELIMITER = ".";
+constexpr const char* TLDS_SPLIT_SYMBOL = "|";
+constexpr const char* HOST_DOMAIN_PATTERN_HEADER = "^(https?://)?[a-zA-Z0-9-]+(\\.[a-zA-Z0-9-]+)*\\.(";
+constexpr const char* HOST_DOMAIN_PATTERN_TAIL = ")$";
+constexpr const char* DEFAULT_IPV6_ANY_INIT_ADDR = "::";
+const std::regex IP_PATTERN {
+    "((2([0-4]\\d|5[0-5])|1\\d\\d|[1-9]\\d|\\d)\\.){3}(2([0-4]\\d|5[0-5])|1\\d\\d|[1-9]\\d|\\d)"
+};
 
-const std::regex IP_MASK_PATTERN{
+const std::regex IP_MASK_PATTERN {
     "((2([0-4]\\d|5[0-5])|1\\d\\d|[1-9]\\d|\\d)\\.){3}(2([0-4]\\d|5[0-5])|1\\d\\d|[1-9]\\d|\\d)/"
-    "(3[0-2]|[1-2]\\d|\\d)"};
+    "(3[0-2]|[1-2]\\d|\\d)"
+};
 
-const std::regex IPV6_PATTERN{"([\\da-fA-F]{0,4}:){2,7}([\\da-fA-F]{0,4})"};
+const std::regex IPV6_PATTERN { "([\\da-fA-F]{0,4}:){2,7}([\\da-fA-F]{0,4})" };
 
-const std::regex IPV6_MASK_PATTERN{"([\\da-fA-F]{0,4}:){2,7}([\\da-fA-F]{0,4})/(1[0-2][0-8]|[1-9]\\d|[1-9])"};
+const std::regex IPV6_MASK_PATTERN { "([\\da-fA-F]{0,4}:){2,7}([\\da-fA-F]{0,4})/(1[0-2][0-8]|[1-9]\\d|[1-9])" };
 
-std::vector<std::string> HOST_DOMAIN_TLDS{"com",  "net",     "org",    "edu",  "gov", "mil",  "cn",   "hk",  "tw",
-                                          "jp",   "de",      "uk",     "fr",   "au",  "ca",   "br",   "ru",  "it",
-                                          "es",   "in",      "online", "shop", "vip", "club", "xyz",  "top", "icu",
-                                          "work", "website", "tech",   "asia", "xin", "co",   "mobi", "info"};
+std::vector<std::string> HOST_DOMAIN_TLDS { "com", "net", "org", "edu", "gov", "mil", "cn", "hk", "tw", "jp", "de",
+    "uk", "fr", "au", "ca", "br", "ru", "it", "es", "in", "online", "shop", "vip", "club", "xyz", "top", "icu", "work",
+    "website", "tech", "asia", "xin", "co", "mobi", "info" };
 std::mutex g_commonUtilsMutex;
 std::mutex g_forkExecMutex;
 
-std::string Strip(const std::string &str, char ch)
+std::string Strip(const std::string& str, char ch)
 {
     auto size = static_cast<int64_t>(str.size());
     int64_t i = 0;
@@ -104,32 +105,32 @@ std::string Strip(const std::string &str, char ch)
     return "";
 }
 
-std::string ToLower(const std::string &s)
+std::string ToLower(const std::string& s)
 {
     std::string res = s;
     std::transform(res.begin(), res.end(), res.begin(), tolower);
     return res;
 }
 
-bool IsValidIPV4(const std::string &ip)
+bool IsValidIPV4(const std::string& ip)
 {
     if (ip.empty()) {
         return false;
     }
     struct in_addr s;
-    return inet_pton(AF_INET, ip.c_str(), reinterpret_cast<void *>(&s)) == INET_OPTION_SUC;
+    return inet_pton(AF_INET, ip.c_str(), reinterpret_cast<void*>(&s)) == INET_OPTION_SUC;
 }
 
-bool IsValidIPV6(const std::string &ip)
+bool IsValidIPV6(const std::string& ip)
 {
     if (ip.empty()) {
         return false;
     }
     struct in6_addr s;
-    return inet_pton(AF_INET6, ip.c_str(), reinterpret_cast<void *>(&s)) == INET_OPTION_SUC;
+    return inet_pton(AF_INET6, ip.c_str(), reinterpret_cast<void*>(&s)) == INET_OPTION_SUC;
 }
 
-int8_t GetAddrFamily(const std::string &ip)
+int8_t GetAddrFamily(const std::string& ip)
 {
     if (IsValidIPV4(ip)) {
         return AF_INET;
@@ -140,7 +141,7 @@ int8_t GetAddrFamily(const std::string &ip)
     return 0;
 }
 
-int GetMaskLength(const std::string &mask)
+int GetMaskLength(const std::string& mask)
 {
     int netMask = 0;
     unsigned int maskTmp = ntohl(static_cast<int>(inet_addr(mask.c_str())));
@@ -167,7 +168,7 @@ std::string GetMaskByLength(uint32_t length)
     return sMask;
 }
 
-std::string GetIpv6Prefix(const std::string &ipv6Addr, uint8_t prefixLen)
+std::string GetIpv6Prefix(const std::string& ipv6Addr, uint8_t prefixLen)
 {
     if (prefixLen >= MAX_IPV6_PREFIX_LENGTH) {
         return ipv6Addr;
@@ -176,7 +177,7 @@ std::string GetIpv6Prefix(const std::string &ipv6Addr, uint8_t prefixLen)
     in6_addr ipv6AddrBuf = IN6ADDR_ANY_INIT;
     inet_pton(AF_INET6, ipv6Addr.c_str(), &ipv6AddrBuf);
 
-    char buf[INET6_ADDRSTRLEN] = {0};
+    char buf[INET6_ADDRSTRLEN] = { 0 };
     if (inet_ntop(AF_INET6, &ipv6AddrBuf, buf, INET6_ADDRSTRLEN) == nullptr) {
         return ipv6Addr;
     }
@@ -191,7 +192,7 @@ std::string GetIpv6Prefix(const std::string &ipv6Addr, uint8_t prefixLen)
     if ((bitOffset != 0) && (byteIndex < INET_ADDRSTRLEN)) {
         ipv6Prefix.s6_addr[byteIndex] = ipv6AddrBuf.s6_addr[byteIndex] & (0xff00 >> bitOffset);
     }
-    char ipv6PrefixBuf[INET6_ADDRSTRLEN] = {0};
+    char ipv6PrefixBuf[INET6_ADDRSTRLEN] = { 0 };
     inet_ntop(AF_INET6, &ipv6Prefix, ipv6PrefixBuf, INET6_ADDRSTRLEN);
     return ipv6PrefixBuf;
 }
@@ -208,7 +209,7 @@ std::string ConvertIpv4Address(uint32_t addressIpv4)
     return stream.str();
 }
 
-uint32_t ConvertIpv4Address(const std::string &address)
+uint32_t ConvertIpv4Address(const std::string& address)
 {
     std::string tmpAddress = address;
     uint32_t addrInt = 0;
@@ -218,7 +219,7 @@ uint32_t ConvertIpv4Address(const std::string &address)
         if (npos == std::string::npos) {
             break;
         }
-        const auto &value = tmpAddress.substr(0, npos);
+        const auto& value = tmpAddress.substr(0, npos);
         int32_t itmp = std::atoi(value.c_str());
         if ((itmp < MIN_BYTE) || (itmp > MAX_BYTE)) {
             break;
@@ -241,7 +242,7 @@ uint32_t ConvertIpv4Address(const std::string &address)
     return addrInt;
 }
 
-int32_t Ipv4PrefixLen(const std::string &ip)
+int32_t Ipv4PrefixLen(const std::string& ip)
 {
     if (ip.empty()) {
         return 0;
@@ -281,7 +282,7 @@ int32_t Ipv4PrefixLen(const std::string &ip)
     return cnt;
 }
 
-int32_t Ipv6PrefixLen(const std::string &ip)
+int32_t Ipv6PrefixLen(const std::string& ip)
 {
     constexpr int32_t LENGTH_8 = 8;
     constexpr int32_t LENGTH_7 = 7;
@@ -294,7 +295,7 @@ int32_t Ipv6PrefixLen(const std::string &ip)
     if (ip.empty()) {
         return 0;
     }
-    in6_addr addr{};
+    in6_addr addr {};
     inet_pton(AF_INET6, ip.c_str(), &addr);
     int32_t prefixLen = 0;
     for (int32_t i = 0; i < BYTE_16; ++i) {
@@ -328,9 +329,9 @@ int32_t Ipv6PrefixLen(const std::string &ip)
     return prefixLen;
 }
 
-bool ParseInt(const std::string &str, int32_t *value)
+bool ParseInt(const std::string& str, int32_t* value)
 {
-    char *end;
+    char* end;
     long long v = strtoll(str.c_str(), &end, 10);
     if (std::string(end) == str || *end != '\0' || v < INT_MIN || v > INT_MAX) {
         return false;
@@ -339,15 +340,15 @@ bool ParseInt(const std::string &str, int32_t *value)
     return true;
 }
 
-int64_t ConvertToInt64(const std::string &str)
+int64_t ConvertToInt64(const std::string& str)
 {
     return strtoll(str.c_str(), nullptr, DECIMAL_SYSTEM);
 }
 
-std::string MaskIpv4(std::string &maskedResult)
+std::string MaskIpv4(std::string& maskedResult)
 {
     int maxDisplayNum = MAX_DISPLAY_NUM;
-    for (char &i : maskedResult) {
+    for (char& i : maskedResult) {
         if (i == '/') {
             break;
         }
@@ -364,10 +365,10 @@ std::string MaskIpv4(std::string &maskedResult)
     return maskedResult;
 }
 
-std::string MaskIpv6(std::string &maskedResult)
+std::string MaskIpv6(std::string& maskedResult)
 {
     size_t colonCount = 0;
-    for (char &i : maskedResult) {
+    for (char& i : maskedResult) {
         if (i == '/') {
             break;
         }
@@ -384,10 +385,10 @@ std::string MaskIpv6(std::string &maskedResult)
     return maskedResult;
 }
 
-std::string ToAnonymousIp(const std::string &input)
+std::string ToAnonymousIp(const std::string& input)
 {
     std::lock_guard<std::mutex> lock(g_commonUtilsMutex);
-    std::string maskedResult{input};
+    std::string maskedResult { input };
     // Mask ipv4 address.
     if (std::regex_match(maskedResult, IP_PATTERN) || std::regex_match(maskedResult, IP_MASK_PATTERN)) {
         return MaskIpv4(maskedResult);
@@ -399,10 +400,10 @@ std::string ToAnonymousIp(const std::string &input)
     return input;
 }
 
-int32_t StrToInt(const std::string &value, int32_t defaultErr)
+int32_t StrToInt(const std::string& value, int32_t defaultErr)
 {
     errno = 0;
-    char *pEnd = nullptr;
+    char* pEnd = nullptr;
     int64_t result = std::strtol(value.c_str(), &pEnd, 0);
     if (pEnd == value.c_str() || (result < INT_MIN || result > LONG_MAX) || errno == ERANGE) {
         return defaultErr;
@@ -410,10 +411,10 @@ int32_t StrToInt(const std::string &value, int32_t defaultErr)
     return result;
 }
 
-uint32_t StrToUint(const std::string &value, uint32_t defaultErr)
+uint32_t StrToUint(const std::string& value, uint32_t defaultErr)
 {
     errno = 0;
-    char *pEnd = nullptr;
+    char* pEnd = nullptr;
     uint64_t result = std::strtoul(value.c_str(), &pEnd, 0);
     if (pEnd == value.c_str() || result > UINT32_MAX || errno == ERANGE) {
         return defaultErr;
@@ -421,10 +422,10 @@ uint32_t StrToUint(const std::string &value, uint32_t defaultErr)
     return result;
 }
 
-bool StrToBool(const std::string &value, bool defaultErr)
+bool StrToBool(const std::string& value, bool defaultErr)
 {
     errno = 0;
-    char *pEnd = nullptr;
+    char* pEnd = nullptr;
     uint64_t result = std::strtoul(value.c_str(), &pEnd, 0);
     if (pEnd == value.c_str() || result > UINT32_MAX || errno == ERANGE) {
         return defaultErr;
@@ -432,10 +433,10 @@ bool StrToBool(const std::string &value, bool defaultErr)
     return static_cast<bool>(result);
 }
 
-int64_t StrToLong(const std::string &value, int64_t defaultErr)
+int64_t StrToLong(const std::string& value, int64_t defaultErr)
 {
     errno = 0;
-    char *pEnd = nullptr;
+    char* pEnd = nullptr;
     int64_t result = std::strtoll(value.c_str(), &pEnd, 0);
     if (pEnd == value.c_str() || errno == ERANGE) {
         return defaultErr;
@@ -443,10 +444,10 @@ int64_t StrToLong(const std::string &value, int64_t defaultErr)
     return result;
 }
 
-uint64_t StrToUint64(const std::string &value, uint64_t defaultErr)
+uint64_t StrToUint64(const std::string& value, uint64_t defaultErr)
 {
     errno = 0;
-    char *pEnd = nullptr;
+    char* pEnd = nullptr;
     uint64_t result = std::strtoull(value.c_str(), &pEnd, 0);
     if (pEnd == value.c_str() || errno == ERANGE) {
         return defaultErr;
@@ -454,7 +455,7 @@ uint64_t StrToUint64(const std::string &value, uint64_t defaultErr)
     return result;
 }
 
-bool CheckIfaceName(const std::string &name)
+bool CheckIfaceName(const std::string& name)
 {
     uint32_t index = 0;
     if (name.empty()) {
@@ -477,18 +478,18 @@ bool CheckIfaceName(const std::string &name)
     return true;
 }
 
-std::vector<const char *> FormatCmd(const std::vector<std::string> &cmd)
+std::vector<const char*> FormatCmd(const std::vector<std::string>& cmd)
 {
-    std::vector<const char *> res;
+    std::vector<const char*> res;
     res.reserve(cmd.size() + 1);
 
     // string is converted to char * and the result is saved in res
-    std::transform(cmd.begin(), cmd.end(), std::back_inserter(res), [](const std::string &str) { return str.c_str(); });
+    std::transform(cmd.begin(), cmd.end(), std::back_inserter(res), [](const std::string& str) { return str.c_str(); });
     res.emplace_back(nullptr);
     return res;
 }
 
-int32_t ForkExecChildProcess(const int32_t *pipeFd, int32_t count, const std::vector<const char *> &args)
+int32_t ForkExecChildProcess(const int32_t* pipeFd, int32_t count, const std::vector<const char*>& args)
 {
     if (count != PIPE_FD_NUM) {
         NETMGR_LOG_E("fork exec parent process failed");
@@ -502,7 +503,7 @@ int32_t ForkExecChildProcess(const int32_t *pipeFd, int32_t count, const std::ve
         NETMGR_LOG_E("dup2 failed, errorno:%{public}d, errormsg:%{public}s", errno, strerror(errno));
         _exit(-1);
     }
-    if (execv(args[0], const_cast<char *const *>(&args[0])) == -1) {
+    if (execv(args[0], const_cast<char* const*>(&args[0])) == -1) {
         NETMGR_LOG_E("execv command failed, errorno:%{public}d, errormsg:%{public}s", errno, strerror(errno));
     }
     if (close(pipeFd[PIPE_IN]) != 0) {
@@ -512,7 +513,7 @@ int32_t ForkExecChildProcess(const int32_t *pipeFd, int32_t count, const std::ve
     _exit(-1);
 }
 
-int32_t ForkExecParentProcess(const int32_t *pipeFd, int32_t count, pid_t childPid, std::string *out)
+int32_t ForkExecParentProcess(const int32_t* pipeFd, int32_t count, pid_t childPid, std::string* out)
 {
     if (count != PIPE_FD_NUM) {
         NETMGR_LOG_E("fork exec parent process failed");
@@ -522,7 +523,7 @@ int32_t ForkExecParentProcess(const int32_t *pipeFd, int32_t count, pid_t childP
         NETMGR_LOG_E("close failed, errorno:%{public}d, errormsg:%{public}s", errno, strerror(errno));
     }
     if (out != nullptr) {
-        char buf[CHAR_ARRAY_SIZE_MAX] = {0};
+        char buf[CHAR_ARRAY_SIZE_MAX] = { 0 };
         out->clear();
         while (read(pipeFd[PIPE_OUT], buf, CHAR_ARRAY_SIZE_MAX - 1) > 0) {
             out->append(buf);
@@ -539,7 +540,7 @@ int32_t ForkExecParentProcess(const int32_t *pipeFd, int32_t count, pid_t childP
         auto ret = waitpid(childPid, nullptr, 0);
         NETMGR_LOG_I("waitpid %{public}d done", childPid);
         return ret;
-        });
+    });
     const int32_t waitTime = 10;
     if (waitHandle.wait_for(std::chrono::seconds(waitTime)) != std::future_status::ready) {
         NETMGR_LOG_E("waitpid[%{public}d] timeout", childPid);
@@ -553,12 +554,12 @@ int32_t ForkExecParentProcess(const int32_t *pipeFd, int32_t count, pid_t childP
     return NETMANAGER_SUCCESS;
 }
 
-int32_t ForkExec(const std::string &command, std::string *out)
+int32_t ForkExec(const std::string& command, std::string* out)
 {
     std::unique_lock<std::mutex> lock(g_forkExecMutex);
     const std::vector<std::string> cmd = Split(command, CMD_SEP);
-    std::vector<const char *> args = FormatCmd(cmd);
-    int32_t pipeFd[PIPE_FD_NUM] = {0};
+    std::vector<const char*> args = FormatCmd(cmd);
+    int32_t pipeFd[PIPE_FD_NUM] = { 0 };
     if (pipe(pipeFd) < 0) {
         NETMGR_LOG_E("creat pipe failed, errorno:%{public}d, errormsg:%{public}s", errno, strerror(errno));
         return NETMANAGER_ERROR;
@@ -576,7 +577,7 @@ int32_t ForkExec(const std::string &command, std::string *out)
     }
 }
 
-bool IsValidDomain(const std::string &domain)
+bool IsValidDomain(const std::string& domain)
 {
     if (domain.empty()) {
         return false;
@@ -584,7 +585,7 @@ bool IsValidDomain(const std::string &domain)
 
     std::string pattern = HOST_DOMAIN_PATTERN_HEADER;
     pattern = std::accumulate(HOST_DOMAIN_TLDS.begin(), HOST_DOMAIN_TLDS.end(), pattern,
-        [](const std::string &pattern, const std::string &tlds) { return pattern + tlds + TLDS_SPLIT_SYMBOL; });
+        [](const std::string& pattern, const std::string& tlds) { return pattern + tlds + TLDS_SPLIT_SYMBOL; });
     pattern = pattern.replace(pattern.size() - 1, 1, "") + HOST_DOMAIN_PATTERN_TAIL;
     std::regex reg(pattern);
     if (!std::regex_match(domain, reg)) {
@@ -599,7 +600,7 @@ bool IsValidDomain(const std::string &domain)
     }
 
     std::set<std::string> tldsList;
-    for (const auto &item : parts) {
+    for (const auto& item : parts) {
         if (std::find(HOST_DOMAIN_TLDS.begin(), HOST_DOMAIN_TLDS.end(), item) == HOST_DOMAIN_TLDS.end()) {
             continue;
         }
@@ -612,12 +613,12 @@ bool IsValidDomain(const std::string &domain)
     return true;
 }
 
-bool WriteFile(const std::string &filePath, const std::string &fileContent)
+bool WriteFile(const std::string& filePath, const std::string& fileContent)
 {
     std::ofstream file(filePath, std::ios::out | std::ios::trunc);
     if (!file.is_open()) {
-        NETMGR_LOG_E("write file=%{public}s fstream failed. err %{public}d %{public}s",
-            filePath.c_str(), errno, strerror(errno));
+        NETMGR_LOG_E("write file=%{public}s fstream failed. err %{public}d %{public}s", filePath.c_str(), errno,
+            strerror(errno));
         return false;
     }
     file << fileContent;
@@ -638,7 +639,7 @@ bool HasInternetPermission()
     return true;
 }
 
-std::string Trim(const std::string &str)
+std::string Trim(const std::string& str)
 {
     size_t start = str.find_first_not_of(" \t\n\r");
     size_t end = str.find_last_not_of(" \t\n\r");
@@ -648,7 +649,7 @@ std::string Trim(const std::string &str)
     return str.substr(start, end - start + 1);
 }
 
-bool IsUrlRegexValid(const std::string &regex)
+bool IsUrlRegexValid(const std::string& regex)
 {
     if (Trim(regex).empty()) {
         return false;
@@ -656,7 +657,7 @@ bool IsUrlRegexValid(const std::string &regex)
     return regex_match(regex, std::regex("^[a-zA-Z0-9\\-_\\.*]+$"));
 }
 
-std::string InsertCharBefore(const std::string &input, const char from, const char preChar, const char nextChar)
+std::string InsertCharBefore(const std::string& input, const char from, const char preChar, const char nextChar)
 {
     std::ostringstream output;
     for (size_t i = 0; i < input.size(); ++i) {
@@ -668,14 +669,14 @@ std::string InsertCharBefore(const std::string &input, const char from, const ch
     return output.str();
 }
 
-std::string ReplaceCharacters(const std::string &input)
+std::string ReplaceCharacters(const std::string& input)
 {
     std::string output = InsertCharBefore(input, '*', '.', '\0');
     output = InsertCharBefore(output, '.', '\\', '*');
     return output;
 }
 
-bool UrlRegexParse(const std::string &str, const std::string &patternStr)
+bool UrlRegexParse(const std::string& str, const std::string& patternStr)
 {
     if (patternStr.empty()) {
         return false;

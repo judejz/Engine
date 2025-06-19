@@ -31,8 +31,7 @@ class ACE_EXPORT LinePaintMethod : public ShapePaintMethod {
 public:
     LinePaintMethod() = default;
     LinePaintMethod(
-        const RefPtr<ShapePaintProperty>& shapePaintProperty,
-        const RefPtr<ShapeOverlayModifier>& shapeOverlayModifier)
+        const RefPtr<ShapePaintProperty>& shapePaintProperty, const RefPtr<ShapeOverlayModifier>& shapeOverlayModifier)
         : ShapePaintMethod(shapePaintProperty, shapeOverlayModifier)
     {}
     ~LinePaintMethod() override = default;
@@ -55,11 +54,11 @@ public:
         }
         auto offset = paintWrapper->GetContentOffset();
         return [linePaintProperty, offset, paintWrapper](RSCanvas& canvas) {
-                    LinePainter::DrawLine(canvas, *linePaintProperty, offset);
-                    if (paintWrapper) {
-                        paintWrapper->FlushOverlayModifier();
-                    }
-                };
+            LinePainter::DrawLine(canvas, *linePaintProperty, offset);
+            if (paintWrapper) {
+                paintWrapper->FlushOverlayModifier();
+            }
+        };
     }
 
     ACE_DISALLOW_COPY_AND_MOVE(LinePaintMethod);

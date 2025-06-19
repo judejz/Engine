@@ -59,8 +59,8 @@ public:
             auto dividerShadowEnable = sideBarPattern->GetAttr<std::string>("divider_shadow_enable", "0");
             theme->dividerShadowEnable_ = StringUtils::StringToInt(dividerShadowEnable);
 
-            auto sideBarUnfocusEffectEnable
-                = sideBarPattern->GetAttr<std::string>("section_unfocus_effect_enable", "0");
+            auto sideBarUnfocusEffectEnable =
+                sideBarPattern->GetAttr<std::string>("section_unfocus_effect_enable", "0");
             theme->sideBarUnfocusEffectEnable_ = StringUtils::StringToInt(sideBarUnfocusEffectEnable);
             theme->sideBarUnfocusColor_ = sideBarPattern->GetAttr<Color>("color_panel_bg", Color::TRANSPARENT);
         }

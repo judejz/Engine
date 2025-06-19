@@ -135,4 +135,4 @@ HWTEST(HDecoderBufferUnitTest, decode_buffer_264_capi_old, TestSize.Level1)
     bool ret = TesterCommon::Run(opt);
     ASSERT_TRUE(ret);
 }
-} // OHOS::MediaAVCodec
+} // namespace OHOS::MediaAVCodec

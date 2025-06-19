@@ -41,6 +41,7 @@ public:
     {
         return producer_;
     }
+
 protected:
     sptr<Surface> producer_;
     GraphicColorGamut colorSpace_ = GraphicColorGamut::GRAPHIC_COLOR_GAMUT_SRGB;

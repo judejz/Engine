@@ -282,8 +282,8 @@ public:
     }
 
     void SetExportTextureSurfaceId(const std::string& surfaceId);
-    void FireExternalEvent(RefPtr<NG::PipelineContext> context,
-        const std::string& componentId, const uint32_t nodeId, const bool isDestroy);
+    void FireExternalEvent(RefPtr<NG::PipelineContext> context, const std::string& componentId, const uint32_t nodeId,
+        const bool isDestroy);
     void ConfigSurface(uint32_t surfaceWidth, uint32_t surfaceHeight);
 
     void SetIdealSurfaceWidth(float surfaceWidth);
@@ -323,8 +323,8 @@ private:
     void OnModifyDone() override;
     void DumpInfo() override;
     void DumpAdvanceInfo() override;
-    void OnAttachContext(PipelineContext *context) override;
-    void OnDetachContext(PipelineContext *context) override;
+    void OnAttachContext(PipelineContext* context) override;
+    void OnDetachContext(PipelineContext* context) override;
 
     void NativeXComponentOffset(double x, double y);
 
@@ -441,7 +441,7 @@ private:
 #ifdef OHOS_PLATFORM
     int64_t startIncreaseTime_ = 0;
     OH_NativeXComponent_TouchEvent lastTouchInfo_ {};
-    int32_t slideCount_  = 0;
+    int32_t slideCount_ = 0;
     double physicalCoeff_ = 0.0;
 #endif
     bool isTypedNode_ = false;

@@ -17,8 +17,7 @@
 
 namespace OHOS::Ace::NG {
 
-namespace {
-} // namespace
+namespace {} // namespace
 
 class ListScrollVisibleContentChangeTestNg : public ListTestNg {
 public:
@@ -559,7 +558,7 @@ HWTEST_F(ListScrollVisibleContentChangeTestNg, OnScrollVisibleContentChange008, 
     EXPECT_TRUE(IsEqual(startInfo, startExpect));
     EXPECT_TRUE(IsEqual(endInfo, endExpect));
 
-    startExpect = { 0, 1, 0};
+    startExpect = { 0, 1, 0 };
     endExpect = { 1, 1, 1 };
     ScrollTo(ITEM_HEIGHT);
     EXPECT_TRUE(IsEqual(startInfo, startExpect));
@@ -570,7 +569,7 @@ HWTEST_F(ListScrollVisibleContentChangeTestNg, OnScrollVisibleContentChange008, 
      * @tc.cases: startChanged == endChanged == true and indexChanged == false
      * @tc.expected: startExpect.index = 0
      */
-    startExpect = { 0, 2, -1};
+    startExpect = { 0, 2, -1 };
     endExpect = { 1, 1, 0 };
     pattern_->ScrollTo(20);
     FlushLayoutTask(frameNode_);
@@ -594,7 +593,7 @@ HWTEST_F(ListScrollVisibleContentChangeTestNg, OnScrollVisibleContentChange008, 
      * @tc.cases: startChanged == true and indexChanged == endChanged == false
      * @tc.expected: endExpect.indexInGroup = 0
      */
-    startExpect = { 0, 1, 0};
+    startExpect = { 0, 1, 0 };
     pattern_->ScrollTo(60);
     FlushLayoutTask(frameNode_);
     EXPECT_EQ(pattern_->GetTotalOffset(), 60);
@@ -798,7 +797,7 @@ HWTEST_F(ListScrollVisibleContentChangeTestNg, OnScrollVisibleContentChange011, 
     EXPECT_TRUE(IsEqual(startInfo, startExpect));
     EXPECT_TRUE(IsEqual(endInfo, endExpect));
 
-    startExpect = { 0, 1, 0};
+    startExpect = { 0, 1, 0 };
     endExpect = { 1, 1, 1 };
     ScrollTo(ITEM_HEIGHT);
     EXPECT_TRUE(IsEqual(startInfo, startExpect));
@@ -877,7 +876,7 @@ HWTEST_F(ListScrollVisibleContentChangeTestNg, OnScrollVisibleContentChange012, 
     EXPECT_TRUE(IsEqual(startInfo, startExpect));
     EXPECT_TRUE(IsEqual(endInfo, endExpect));
 
-    startExpect = { 0, 1, 0};
+    startExpect = { 0, 1, 0 };
     endExpect = { 1, 1, 1 };
     ScrollTo(ITEM_HEIGHT);
     EXPECT_TRUE(IsEqual(startInfo, startExpect));

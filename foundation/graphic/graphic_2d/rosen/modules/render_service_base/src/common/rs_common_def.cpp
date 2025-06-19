@@ -46,7 +46,7 @@ private:
     static constexpr unsigned sizeStep_ = 64;
 };
 static MemAllocater allocater;
-}
+} // namespace
 
 MemAllocater& MemAllocater::GetInstance()
 {

@@ -38,9 +38,10 @@ public:
     void HandleTouchEvent(const std::shared_ptr<PointerEvent> pointerEvent) override;
 #endif // OHOS_BUILD_ENABLE_TOUCH
     int32_t AddHandleTimer(int32_t timeout = 300);
+
 private:
-    int32_t OnEventDeviceAdded(libinput_event *event);
-    int32_t OnEventDeviceRemoved(libinput_event *event);
+    int32_t OnEventDeviceAdded(libinput_event* event);
+    int32_t OnEventDeviceRemoved(libinput_event* event);
     int32_t HandleKeyboardEvent(libinput_event* event);
     void Repeat(const std::shared_ptr<KeyEvent> keyEvent);
     int32_t HandleTouchPadEvent(libinput_event* event);
@@ -59,8 +60,8 @@ private:
     int32_t timerId_ { -1 };
     bool isShield_ { false };
     std::set<int32_t> buttonIds_ {};
-    void ResetTouchUpEvent(std::shared_ptr<PointerEvent> pointerEvent, struct libinput_event *event);
-    bool ProcessNullEvent(libinput_event *event, int64_t frameTime);
+    void ResetTouchUpEvent(std::shared_ptr<PointerEvent> pointerEvent, struct libinput_event* event);
+    bool ProcessNullEvent(libinput_event* event, int64_t frameTime);
 };
 } // namespace MMI
 } // namespace OHOS

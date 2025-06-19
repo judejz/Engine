@@ -52,7 +52,8 @@ sk_sp<SkTypeface> RosenSvgPainter::fontTypeNormal_;
 #if !defined(PREVIEW)
 std::shared_ptr<RSTypeface> RosenSvgPainter::fontTypeChinese_ = nullptr;
 std::shared_ptr<RSTypeface> RosenSvgPainter::fontTypeNormal_ = nullptr;
-void RosenSvgPainterInitFontType() {
+void RosenSvgPainterInitFontType()
+{
     const char FONT_TYPE_HWCHINESE[] = "/system/fonts/HwChinese-Medium.ttf";
     const char FONT_TYPE_DROIDSANS[] = "/system/fonts/DroidSans.ttf";
     RosenSvgPainter::fontTypeChinese_ = RSTypeface::MakeFromFile(FONT_TYPE_HWCHINESE);
@@ -103,8 +104,7 @@ void RosenSvgPainter::SetFillStyle(SkPaint& skPaint, const FillState& fillState,
     }
 }
 #else
-void RosenSvgPainter::SetFillStyle(RSBrush& brush,
-    const FillState& fillState, uint8_t opacity, bool antiAlias)
+void RosenSvgPainter::SetFillStyle(RSBrush& brush, const FillState& fillState, uint8_t opacity, bool antiAlias)
 {
     double curOpacity = fillState.GetOpacity().GetValue() * opacity * (1.0f / UINT8_MAX);
     brush.SetAntiAlias(antiAlias);
@@ -128,8 +128,8 @@ void RosenSvgPainter::SetFillStyle(
     skCanvas->drawPath(skPath, paint);
 }
 #else
-void RosenSvgPainter::SetFillStyle(RSCanvas* canvas, const RSPath& path,
-    const FillState& fillState, uint8_t opacity, bool antiAlias)
+void RosenSvgPainter::SetFillStyle(
+    RSCanvas* canvas, const RSPath& path, const FillState& fillState, uint8_t opacity, bool antiAlias)
 {
     if (fillState.GetColor() == Color::TRANSPARENT && !fillState.GetGradient()) {
         return;
@@ -174,10 +174,10 @@ void RosenSvgPainter::SetGradientStyle(SkPaint& skPaint, const FillState& fillSt
 
         return center == focal
                    ? skPaint.setShader(SkGradientShader::MakeRadial(center, info.r, &colors[0], &pos[0],
-                        gradientColors.size(), static_cast<SkTileMode>(gradient->GetSpreadMethod()), 0, nullptr))
+                         gradientColors.size(), static_cast<SkTileMode>(gradient->GetSpreadMethod()), 0, nullptr))
                    : skPaint.setShader(
-                        SkGradientShader::MakeTwoPointConical(focal, 0, center, info.r, &colors[0], &pos[0],
-                            gradientColors.size(), static_cast<SkTileMode>(gradient->GetSpreadMethod()), 0, nullptr));
+                         SkGradientShader::MakeTwoPointConical(focal, 0, center, info.r, &colors[0], &pos[0],
+                             gradientColors.size(), static_cast<SkTileMode>(gradient->GetSpreadMethod()), 0, nullptr));
     }
 }
 #else
@@ -210,10 +210,11 @@ void RosenSvgPainter::SetGradientStyle(RSBrush& brush, const FillState& fillStat
         auto center = RSPoint(info.cx, info.cy);
         auto focal = RSPoint(info.fx, info.fx);
         RSMatrix matrix;
-        return center == focal ? brush.SetShaderEffect(RSRecordingShaderEffect::CreateRadialGradient(center,
-            info.r, colors, pos, static_cast<RSTileMode>(gradient->GetSpreadMethod())))
-            : brush.SetShaderEffect(RSRecordingShaderEffect::CreateTwoPointConical(focal, 0, center,
-            info.r, colors, pos, static_cast<RSTileMode>(gradient->GetSpreadMethod()), &matrix));
+        return center == focal
+                   ? brush.SetShaderEffect(RSRecordingShaderEffect::CreateRadialGradient(
+                         center, info.r, colors, pos, static_cast<RSTileMode>(gradient->GetSpreadMethod())))
+                   : brush.SetShaderEffect(RSRecordingShaderEffect::CreateTwoPointConical(focal, 0, center, info.r,
+                         colors, pos, static_cast<RSTileMode>(gradient->GetSpreadMethod()), &matrix));
     }
 }
 #endif
@@ -241,8 +242,8 @@ void RosenSvgPainter::SetFillStyle(
     canvas->drawPath(skPath, skPaint);
 }
 #else
-void RosenSvgPainter::SetFillStyle(RSCanvas* canvas,
-    const RSPath& path, const FillState& fillState, RenderInfo& renderInfo)
+void RosenSvgPainter::SetFillStyle(
+    RSCanvas* canvas, const RSPath& path, const FillState& fillState, RenderInfo& renderInfo)
 {
     const auto& fillHref = fillState.GetHref();
     if (fillHref.empty() || fillState.GetGradient() || !renderInfo.node) {
@@ -292,8 +293,7 @@ void RosenSvgPainter::SetStrokeStyle(SkPaint& skPaint, const StrokeState& stroke
     UpdateLineDash(skPaint, strokeState);
 }
 #else
-void RosenSvgPainter::SetStrokeStyle(RSPen& pen,
-    const StrokeState& strokeState, uint8_t opacity, bool antiAlias)
+void RosenSvgPainter::SetStrokeStyle(RSPen& pen, const StrokeState& strokeState, uint8_t opacity, bool antiAlias)
 {
     double curOpacity = strokeState.GetOpacity().GetValue() * opacity * (1.0f / UINT8_MAX);
     pen.SetColor(strokeState.GetColor().BlendOpacity(curOpacity).GetValue());
@@ -332,8 +332,8 @@ void RosenSvgPainter::SetStrokeStyle(
     }
 }
 #else
-void RosenSvgPainter::SetStrokeStyle(RSCanvas* canvas,
-    const RSPath& path, const StrokeState& strokeState, uint8_t opacity, bool antiAlias)
+void RosenSvgPainter::SetStrokeStyle(
+    RSCanvas* canvas, const RSPath& path, const StrokeState& strokeState, uint8_t opacity, bool antiAlias)
 {
     if (strokeState.GetColor() == Color::TRANSPARENT) {
         return;
@@ -371,8 +371,8 @@ void RosenSvgPainter::SetStrokeStyle(
     }
 }
 #else
-void RosenSvgPainter::SetStrokeStyle(RSCanvas* canvas,
-    const RSPath& path, const StrokeState& strokeState, RenderInfo& renderInfo)
+void RosenSvgPainter::SetStrokeStyle(
+    RSCanvas* canvas, const RSPath& path, const StrokeState& strokeState, RenderInfo& renderInfo)
 {
     const auto& strokeHref = strokeState.GetHref();
     if (strokeHref.empty() || !renderInfo.node) {

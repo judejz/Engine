@@ -24,16 +24,16 @@ namespace AudioStandard {
 std::atomic<bool> AudioDialogAbilityConnection::isDialogDestroy_(true);
 std::condition_variable AudioDialogAbilityConnection::dialogCondition_;
 
-void AudioDialogAbilityConnection::OnAbilityConnectDone(const AppExecFwk::ElementName &element,
-    const sptr<IRemoteObject> &remoteObject, int resultCode)
+void AudioDialogAbilityConnection::OnAbilityConnectDone(
+    const AppExecFwk::ElementName& element, const sptr<IRemoteObject>& remoteObject, int resultCode)
 {
     AUDIO_INFO_LOG("element: %{public}s", element.GetURI().c_str());
     std::unique_lock<std::mutex> lock(mutex_);
     CHECK_AND_RETURN_LOG(remoteObject != nullptr, "remoteObject is nullptr");
 
     if (!isDialogDestroy_.load()) {
-        auto status = dialogCondition_.wait_for(lock, std::chrono::seconds(WAIT_DIALOG_CLOSE_TIME_S),
-            [] () { return isDialogDestroy_.load(); });
+        auto status = dialogCondition_.wait_for(
+            lock, std::chrono::seconds(WAIT_DIALOG_CLOSE_TIME_S), []() { return isDialogDestroy_.load(); });
         if (status) {
             AUDIO_INFO_LOG("wait safe dialog close failed.");
             return;
@@ -58,7 +58,7 @@ void AudioDialogAbilityConnection::OnAbilityConnectDone(const AppExecFwk::Elemen
     isDialogDestroy_.store(false);
 }
 
-void AudioDialogAbilityConnection::OnAbilityDisconnectDone(const AppExecFwk::ElementName &element, int resultCode)
+void AudioDialogAbilityConnection::OnAbilityDisconnectDone(const AppExecFwk::ElementName& element, int resultCode)
 {
     AUDIO_INFO_LOG("element: %{public}s, resultCode:%{public}d", element.GetURI().c_str(), resultCode);
     {

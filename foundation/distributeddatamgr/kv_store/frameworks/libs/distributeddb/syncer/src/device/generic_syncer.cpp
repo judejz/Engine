@@ -35,27 +35,17 @@
 
 namespace DistributedDB {
 namespace {
-    constexpr uint32_t DEFAULT_MTU_SIZE = 1024u * 1024u; // 1M
+constexpr uint32_t DEFAULT_MTU_SIZE = 1024u * 1024u; // 1M
 }
 const int GenericSyncer::MIN_VALID_SYNC_ID = 1;
 std::mutex GenericSyncer::moduleInitLock_;
 int GenericSyncer::currentSyncId_ = 0;
 std::mutex GenericSyncer::syncIdLock_;
 GenericSyncer::GenericSyncer()
-    : syncEngine_(nullptr),
-      syncInterface_(nullptr),
-      timeHelper_(nullptr),
-      metadata_(nullptr),
-      initialized_(false),
-      queuedManualSyncSize_(0),
-      queuedManualSyncLimit_(DBConstant::QUEUED_SYNC_LIMIT_DEFAULT),
-      manualSyncEnable_(true),
-      closing_(false),
-      engineFinalize_(false),
-      timeChangeListenerFinalize_(true),
-      timeChangedListener_(nullptr)
-{
-}
+    : syncEngine_(nullptr), syncInterface_(nullptr), timeHelper_(nullptr), metadata_(nullptr), initialized_(false),
+      queuedManualSyncSize_(0), queuedManualSyncLimit_(DBConstant::QUEUED_SYNC_LIMIT_DEFAULT), manualSyncEnable_(true),
+      closing_(false), engineFinalize_(false), timeChangeListenerFinalize_(true), timeChangedListener_(nullptr)
+{}
 
 GenericSyncer::~GenericSyncer()
 {
@@ -65,8 +55,8 @@ GenericSyncer::~GenericSyncer()
         RefObject::KillAndDecObjRef(syncEngine_);
         // waiting all thread exist
         std::unique_lock<std::mutex> cvLock(engineMutex_);
-        bool engineFinalize = engineFinalizeCv_.wait_for(cvLock, std::chrono::milliseconds(DBConstant::MIN_TIMEOUT),
-            [this]() { return engineFinalize_; });
+        bool engineFinalize = engineFinalizeCv_.wait_for(
+            cvLock, std::chrono::milliseconds(DBConstant::MIN_TIMEOUT), [this]() { return engineFinalize_; });
         if (!engineFinalize) {
             LOGW("syncer finalize before engine finalize!");
         }
@@ -77,7 +67,7 @@ GenericSyncer::~GenericSyncer()
     syncInterface_ = nullptr;
 }
 
-int GenericSyncer::Initialize(ISyncInterface *syncInterface, bool isNeedActive)
+int GenericSyncer::Initialize(ISyncInterface* syncInterface, bool isNeedActive)
 {
     if (syncInterface == nullptr) {
         LOGE("[Syncer] Init failed, the syncInterface is null!");
@@ -146,9 +136,9 @@ int GenericSyncer::Close(bool isClosedOperation)
     return errCode;
 }
 
-int GenericSyncer::Sync(const std::vector<std::string> &devices, int mode,
-    const std::function<void(const std::map<std::string, int> &)> &onComplete,
-    const std::function<void(void)> &onFinalize, bool wait = false)
+int GenericSyncer::Sync(const std::vector<std::string>& devices, int mode,
+    const std::function<void(const std::map<std::string, int>&)>& onComplete,
+    const std::function<void(void)>& onFinalize, bool wait = false)
 {
     SyncParma param;
     param.devices = devices;
@@ -159,7 +149,7 @@ int GenericSyncer::Sync(const std::vector<std::string> &devices, int mode,
     return Sync(param);
 }
 
-int GenericSyncer::Sync(const InternalSyncParma &param)
+int GenericSyncer::Sync(const InternalSyncParma& param)
 {
     SyncParma syncParam;
     syncParam.devices = param.devices;
@@ -169,12 +159,12 @@ int GenericSyncer::Sync(const InternalSyncParma &param)
     return Sync(syncParam);
 }
 
-int GenericSyncer::Sync(const SyncParma &param)
+int GenericSyncer::Sync(const SyncParma& param)
 {
     return Sync(param, DBConstant::IGNORE_CONNECTION_ID);
 }
 
-int GenericSyncer::Sync(const SyncParma &param, uint64_t connectionId)
+int GenericSyncer::Sync(const SyncParma& param, uint64_t connectionId)
 {
     int errCode = SyncPreCheck(param);
     if (errCode != E_OK) {
@@ -195,15 +185,14 @@ int GenericSyncer::Sync(const SyncParma &param, uint64_t connectionId)
     return E_OK;
 }
 
-int GenericSyncer::PrepareSync(const SyncParma &param, uint32_t syncId, uint64_t connectionId)
+int GenericSyncer::PrepareSync(const SyncParma& param, uint32_t syncId, uint64_t connectionId)
 {
-    auto *operation =
-        new (std::nothrow) SyncOperation(syncId, param.devices, param.mode, param.onComplete, param.wait);
+    auto* operation = new (std::nothrow) SyncOperation(syncId, param.devices, param.mode, param.onComplete, param.wait);
     if (operation == nullptr) {
         SubQueuedSyncSize();
         return -E_OUT_OF_MEMORY;
     }
-    ISyncEngine *engine = nullptr;
+    ISyncEngine* engine = nullptr;
     {
         std::lock_guard<std::mutex> autoLock(syncerLock_);
         PerformanceAnalysis::GetInstance()->StepTimeRecordStart(PT_TEST_RECORDS::RECORD_SYNC_TOTAL);
@@ -233,7 +222,7 @@ int GenericSyncer::PrepareSync(const SyncParma &param, uint32_t syncId, uint64_t
 
 int GenericSyncer::RemoveSyncOperation(int syncId)
 {
-    SyncOperation *operation = nullptr;
+    SyncOperation* operation = nullptr;
     std::unique_lock<std::mutex> lock(operationMapLock_);
     auto iter = syncOperationMap_.find(syncId);
     if (iter != syncOperationMap_.end()) {
@@ -287,7 +276,7 @@ int GenericSyncer::StopSync(uint64_t connectionId)
 uint64_t GenericSyncer::GetTimestamp()
 {
     std::shared_ptr<TimeHelper> timeHelper = nullptr;
-    ISyncInterface *storage = nullptr;
+    ISyncInterface* storage = nullptr;
     {
         std::lock_guard<std::mutex> lock(syncerLock_);
         timeHelper = timeHelper_;
@@ -308,15 +297,15 @@ uint64_t GenericSyncer::GetTimestamp()
     return timestamp;
 }
 
-void GenericSyncer::QueryAutoSync(const InternalSyncParma &param)
+void GenericSyncer::QueryAutoSync(const InternalSyncParma& param)
 {
     if (!initialized_) {
         LOGW("[Syncer] Syncer has not Init");
         return;
     }
     LOGI("[GenericSyncer] trigger query syncmode=%u,dev=%s", param.mode, GetSyncDevicesStr(param.devices).c_str());
-    ISyncInterface *syncInterface = nullptr;
-    ISyncEngine *engine = nullptr;
+    ISyncInterface* syncInterface = nullptr;
+    ISyncEngine* engine = nullptr;
     {
         std::lock_guard<std::mutex> lock(syncerLock_);
         if (syncInterface_ == nullptr || syncEngine_ == nullptr) {
@@ -343,7 +332,7 @@ void GenericSyncer::QueryAutoSync(const InternalSyncParma &param)
     }
 }
 
-void GenericSyncer::AddSyncOperation(ISyncEngine *engine, SyncOperation *operation)
+void GenericSyncer::AddSyncOperation(ISyncEngine* engine, SyncOperation* operation)
 {
     if (operation == nullptr) {
         return;
@@ -357,7 +346,7 @@ void GenericSyncer::AddSyncOperation(ISyncEngine *engine, SyncOperation *operati
     }
 
     std::lock_guard<std::mutex> lock(operationMapLock_);
-    syncOperationMap_.insert(std::pair<int, SyncOperation *>(operation->GetSyncId(), operation));
+    syncOperationMap_.insert(std::pair<int, SyncOperation*>(operation->GetSyncId(), operation));
     // To make sure operation alive before WaitIfNeed out
     RefObject::IncObjRef(operation);
 }
@@ -375,7 +364,7 @@ void GenericSyncer::SyncOperationKillCallback(int syncId)
     SyncOperationKillCallbackInner(syncId);
 }
 
-int GenericSyncer::InitMetaData(ISyncInterface *syncInterface)
+int GenericSyncer::InitMetaData(ISyncInterface* syncInterface)
 {
     if (metadata_ != nullptr) {
         return E_OK;
@@ -395,7 +384,7 @@ int GenericSyncer::InitMetaData(ISyncInterface *syncInterface)
     return errCode;
 }
 
-int GenericSyncer::InitTimeHelper(ISyncInterface *syncInterface)
+int GenericSyncer::InitTimeHelper(ISyncInterface* syncInterface)
 {
     if (timeHelper_ != nullptr) {
         return E_OK;
@@ -413,7 +402,7 @@ int GenericSyncer::InitTimeHelper(ISyncInterface *syncInterface)
     return errCode;
 }
 
-int GenericSyncer::InitSyncEngine(ISyncInterface *syncInterface)
+int GenericSyncer::InitSyncEngine(ISyncInterface* syncInterface)
 {
     if (syncEngine_ != nullptr && syncEngine_->IsEngineActive()) {
         LOGI("[Syncer] syncEngine is active");
@@ -423,14 +412,13 @@ int GenericSyncer::InitSyncEngine(ISyncInterface *syncInterface)
     if (errCode != E_OK) {
         return errCode;
     }
-    const std::function<void(std::string)> onlineFunc = [this](const std::string &device) {
-        RemoteDataChanged(device);
-    };
-    const std::function<void(std::string)> offlineFunc = [this](const std::string &device) {
+    const std::function<void(std::string)> onlineFunc = [this](
+                                                            const std::string& device) { RemoteDataChanged(device); };
+    const std::function<void(std::string)> offlineFunc = [this](const std::string& device) {
         RemoteDeviceOffline(device);
     };
-    const std::function<void(const InternalSyncParma &param)> queryAutoSyncFunc =
-        [this](const InternalSyncParma &syncParam) { QueryAutoSync(syncParam); };
+    const std::function<void(const InternalSyncParma& param)> queryAutoSyncFunc =
+        [this](const InternalSyncParma& syncParam) { QueryAutoSync(syncParam); };
     const ISyncEngine::InitCallbackParam param = { onlineFunc, offlineFunc, queryAutoSyncFunc };
     errCode = syncEngine_->Initialize(syncInterface, metadata_, param);
     if (errCode == E_OK) {
@@ -445,10 +433,9 @@ int GenericSyncer::InitSyncEngine(ISyncInterface *syncInterface)
     }
 }
 
-int GenericSyncer::CheckSyncActive(ISyncInterface *syncInterface, bool isNeedActive)
+int GenericSyncer::CheckSyncActive(ISyncInterface* syncInterface, bool isNeedActive)
 {
-    bool isSyncDualTupleMode = syncInterface->GetDbProperties().GetBoolProp(DBProperties::SYNC_DUAL_TUPLE_MODE,
-        false);
+    bool isSyncDualTupleMode = syncInterface->GetDbProperties().GetBoolProp(DBProperties::SYNC_DUAL_TUPLE_MODE, false);
     if (!isSyncDualTupleMode || isNeedActive) {
         return E_OK;
     }
@@ -480,7 +467,7 @@ bool GenericSyncer::IsValidMode(int mode) const
     return true;
 }
 
-int GenericSyncer::SyncConditionCheck(const SyncParma &param, const ISyncEngine *engine, ISyncInterface *storage) const
+int GenericSyncer::SyncConditionCheck(const SyncParma& param, const ISyncEngine* engine, ISyncInterface* storage) const
 {
     (void)param;
     (void)engine;
@@ -488,7 +475,7 @@ int GenericSyncer::SyncConditionCheck(const SyncParma &param, const ISyncEngine 
     return E_OK;
 }
 
-bool GenericSyncer::IsValidDevices(const std::vector<std::string> &devices) const
+bool GenericSyncer::IsValidDevices(const std::vector<std::string>& devices) const
 {
     if (devices.empty()) {
         LOGE("[Syncer] devices is empty!");
@@ -499,10 +486,10 @@ bool GenericSyncer::IsValidDevices(const std::vector<std::string> &devices) cons
 
 void GenericSyncer::ClearSyncOperations(bool isClosedOperation)
 {
-    std::vector<SyncOperation *> syncOperation;
+    std::vector<SyncOperation*> syncOperation;
     {
         std::lock_guard<std::mutex> lock(operationMapLock_);
-        for (auto &item : syncOperationMap_) {
+        for (auto& item : syncOperationMap_) {
             bool isBlockSync = item.second->IsBlockSync();
             if (isBlockSync || !isClosedOperation) {
                 int status = (!isClosedOperation) ? SyncOperation::OP_USER_CHANGED : SyncOperation::OP_FAILED;
@@ -517,7 +504,7 @@ void GenericSyncer::ClearSyncOperations(bool isClosedOperation)
         syncEngine_->NotifyUserChange();
     }
 
-    for (auto &operation : syncOperation) {
+    for (auto& operation : syncOperation) {
         // block sync operation or userChange will trigger remove sync operation
         // caller won't blocked for block sync
         // caller won't blocked for userChange operation no mater it is block or non-block sync
@@ -531,7 +518,7 @@ void GenericSyncer::ClearInnerResource(bool isClosedOperation)
 {
     {
         std::lock_guard<std::mutex> lock(operationMapLock_);
-        for (auto &iter : syncOperationMap_) {
+        for (auto& iter : syncOperationMap_) {
             RefObject::KillAndDecObjRef(iter.second);
             iter.second = nullptr;
         }
@@ -542,7 +529,7 @@ void GenericSyncer::ClearInnerResource(bool isClosedOperation)
         if (isClosedOperation) {
             connectionIdMap_.clear();
         } else { // only need to clear syncid when user change
-            for (auto &item : connectionIdMap_) {
+            for (auto& item : connectionIdMap_) {
                 item.second.clear();
             }
         }
@@ -550,7 +537,7 @@ void GenericSyncer::ClearInnerResource(bool isClosedOperation)
     }
 }
 
-void GenericSyncer::TriggerSyncFinished(SyncOperation *operation)
+void GenericSyncer::TriggerSyncFinished(SyncOperation* operation)
 {
     if (operation != nullptr && operation->CheckIsAllFinished()) {
         operation->Finished();
@@ -619,7 +606,7 @@ int GenericSyncer::SyncResourceInit()
     return E_OK;
 }
 
-int GenericSyncer::GetQueuedSyncSize(int *queuedSyncSize) const
+int GenericSyncer::GetQueuedSyncSize(int* queuedSyncSize) const
 {
     if (queuedSyncSize == nullptr) {
         return -E_INVALID_ARGS;
@@ -630,7 +617,7 @@ int GenericSyncer::GetQueuedSyncSize(int *queuedSyncSize) const
     return E_OK;
 }
 
-int GenericSyncer::SetQueuedSyncLimit(const int *queuedSyncLimit)
+int GenericSyncer::SetQueuedSyncLimit(const int* queuedSyncLimit)
 {
     if (queuedSyncLimit == nullptr) {
         return -E_INVALID_ARGS;
@@ -641,7 +628,7 @@ int GenericSyncer::SetQueuedSyncLimit(const int *queuedSyncLimit)
     return E_OK;
 }
 
-int GenericSyncer::GetQueuedSyncLimit(int *queuedSyncLimit) const
+int GenericSyncer::GetQueuedSyncLimit(int* queuedSyncLimit) const
 {
     if (queuedSyncLimit == nullptr) {
         return -E_INVALID_ARGS;
@@ -725,10 +712,10 @@ int GenericSyncer::EnableManualSync(void)
     return E_OK;
 }
 
-int GenericSyncer::GetLocalIdentity(std::string &outTarget) const
+int GenericSyncer::GetLocalIdentity(std::string& outTarget) const
 {
     std::string deviceId;
-    int errCode =  RuntimeContext::GetInstance()->GetLocalIdentity(deviceId);
+    int errCode = RuntimeContext::GetInstance()->GetLocalIdentity(deviceId);
     if (errCode != E_OK) {
         LOGE("[GenericSyncer] GetLocalIdentity fail errCode:%d", errCode);
         return errCode;
@@ -737,7 +724,7 @@ int GenericSyncer::GetLocalIdentity(std::string &outTarget) const
     return E_OK;
 }
 
-void GenericSyncer::GetOnlineDevices(std::vector<std::string> &devices) const
+void GenericSyncer::GetOnlineDevices(std::vector<std::string>& devices) const
 {
     std::string identifier;
     {
@@ -747,11 +734,11 @@ void GenericSyncer::GetOnlineDevices(std::vector<std::string> &devices) const
             LOGI("[Syncer] GetOnlineDevices syncInterface_ is nullptr");
             return;
         }
-        bool isSyncDualTupleMode = syncInterface_->GetDbProperties().GetBoolProp(KvDBProperties::SYNC_DUAL_TUPLE_MODE,
-            false);
+        bool isSyncDualTupleMode =
+            syncInterface_->GetDbProperties().GetBoolProp(KvDBProperties::SYNC_DUAL_TUPLE_MODE, false);
         if (isSyncDualTupleMode) {
-            identifier = syncInterface_->GetDbProperties().GetStringProp(KvDBProperties::DUAL_TUPLE_IDENTIFIER_DATA,
-                "");
+            identifier =
+                syncInterface_->GetDbProperties().GetStringProp(KvDBProperties::DUAL_TUPLE_IDENTIFIER_DATA, "");
         } else {
             identifier = syncInterface_->GetDbProperties().GetStringProp(KvDBProperties::IDENTIFIER_DATA, "");
         }
@@ -779,7 +766,7 @@ int GenericSyncer::SetSyncRetry(bool isRetry)
     return E_OK;
 }
 
-int GenericSyncer::SetEqualIdentifier(const std::string &identifier, const std::vector<std::string> &targets)
+int GenericSyncer::SetEqualIdentifier(const std::string& identifier, const std::vector<std::string>& targets)
 {
     std::lock_guard<std::mutex> lock(syncerLock_);
     if (syncEngine_ == nullptr) {
@@ -792,10 +779,10 @@ int GenericSyncer::SetEqualIdentifier(const std::string &identifier, const std::
     return errCode;
 }
 
-std::string GenericSyncer::GetSyncDevicesStr(const std::vector<std::string> &devices) const
+std::string GenericSyncer::GetSyncDevicesStr(const std::vector<std::string>& devices) const
 {
     std::string syncDevices;
-    for (const auto &dev:devices) {
+    for (const auto& dev : devices) {
         syncDevices += DBCommon::StringMasking(dev);
         syncDevices += ",";
     }
@@ -818,10 +805,10 @@ int GenericSyncer::StatusCheck() const
     return E_OK;
 }
 
-int GenericSyncer::SyncPreCheck(const SyncParma &param) const
+int GenericSyncer::SyncPreCheck(const SyncParma& param) const
 {
-    ISyncEngine *engine = nullptr;
-    ISyncInterface *storage = nullptr;
+    ISyncEngine* engine = nullptr;
+    ISyncInterface* storage = nullptr;
     int errCode = E_OK;
     {
         std::lock_guard<std::mutex> lock(syncerLock_);
@@ -850,7 +837,7 @@ int GenericSyncer::SyncPreCheck(const SyncParma &param) const
     return errCode;
 }
 
-void GenericSyncer::InitSyncOperation(SyncOperation *operation, const SyncParma &param)
+void GenericSyncer::InitSyncOperation(SyncOperation* operation, const SyncParma& param)
 {
     operation->SetIdentifier(syncInterface_->GetIdentifier());
     operation->Initialize();
@@ -905,10 +892,10 @@ SyncerBasicInfo GenericSyncer::DumpSyncerBasicInfo()
     return baseInfo;
 }
 
-int GenericSyncer::RemoteQuery(const std::string &device, const RemoteCondition &condition,
-    uint64_t timeout, uint64_t connectionId, std::shared_ptr<ResultSet> &result)
+int GenericSyncer::RemoteQuery(const std::string& device, const RemoteCondition& condition, uint64_t timeout,
+    uint64_t connectionId, std::shared_ptr<ResultSet>& result)
 {
-    ISyncEngine *syncEngine = nullptr;
+    ISyncEngine* syncEngine = nullptr;
     {
         std::lock_guard<std::mutex> lock(syncerLock_);
         int errCode = StatusCheck();
@@ -933,16 +920,15 @@ int GenericSyncer::InitTimeChangedListener()
         return errCode;
     }
     timeChangedListener_ = RuntimeContext::GetInstance()->RegisterTimeChangedLister(
-        [this](void *changedOffset) {
-            RecordTimeChangeOffset(changedOffset);
-        },
+        [this](void* changedOffset) { RecordTimeChangeOffset(changedOffset); },
         [this]() {
             {
                 std::lock_guard<std::mutex> autoLock(timeChangeListenerMutex_);
                 timeChangeListenerFinalize_ = true;
             }
             timeChangeCv_.notify_all();
-        }, errCode);
+        },
+        errCode);
     if (timeChangedListener_ == nullptr) {
         LOGE("[GenericSyncer] Init RegisterTimeChangedLister failed");
         return errCode;
@@ -956,7 +942,7 @@ int GenericSyncer::InitTimeChangedListener()
 
 void GenericSyncer::ReleaseInnerResource()
 {
-    NotificationChain::Listener *timeChangedListener = nullptr;
+    NotificationChain::Listener* timeChangedListener = nullptr;
     {
         std::lock_guard<std::mutex> lock(syncerLock_);
         if (timeChangedListener_ != nullptr) {
@@ -972,16 +958,14 @@ void GenericSyncer::ReleaseInnerResource()
     }
     std::unique_lock<std::mutex> uniqueLock(timeChangeListenerMutex_);
     LOGD("[GenericSyncer] Begin wait time change listener finalize");
-    timeChangeCv_.wait(uniqueLock, [this]() {
-        return timeChangeListenerFinalize_;
-    });
+    timeChangeCv_.wait(uniqueLock, [this]() { return timeChangeListenerFinalize_; });
     LOGD("[GenericSyncer] End wait time change listener finalize");
 }
 
-void GenericSyncer::RecordTimeChangeOffset(void *changedOffset)
+void GenericSyncer::RecordTimeChangeOffset(void* changedOffset)
 {
     std::shared_ptr<Metadata> metadata = nullptr;
-    ISyncInterface *storage = nullptr;
+    ISyncInterface* storage = nullptr;
     {
         std::lock_guard<std::mutex> lock(syncerLock_);
         if (changedOffset == nullptr || metadata_ == nullptr || syncInterface_ == nullptr) {
@@ -991,19 +975,18 @@ void GenericSyncer::RecordTimeChangeOffset(void *changedOffset)
         metadata = metadata_;
         storage->IncRefCount();
     }
-    TimeOffset changedTimeOffset = *(reinterpret_cast<TimeOffset *>(changedOffset)) *
-        static_cast<TimeOffset>(TimeHelper::TO_100_NS);
+    TimeOffset changedTimeOffset =
+        *(reinterpret_cast<TimeOffset*>(changedOffset)) * static_cast<TimeOffset>(TimeHelper::TO_100_NS);
     TimeOffset orgOffset = metadata->GetLocalTimeOffset() - changedTimeOffset;
     TimeOffset currentSysTime = static_cast<TimeOffset>(TimeHelper::GetSysCurrentTime());
     Timestamp maxItemTime = 0;
     storage->GetMaxTimestamp(maxItemTime);
     if ((orgOffset + currentSysTime) > TimeHelper::BUFFER_VALID_TIME) {
-        orgOffset = TimeHelper::BUFFER_VALID_TIME -
-            currentSysTime + static_cast<TimeOffset>(TimeHelper::MS_TO_100_NS);
+        orgOffset = TimeHelper::BUFFER_VALID_TIME - currentSysTime + static_cast<TimeOffset>(TimeHelper::MS_TO_100_NS);
     }
     if ((currentSysTime + orgOffset) <= static_cast<TimeOffset>(maxItemTime)) {
         orgOffset = static_cast<TimeOffset>(maxItemTime) - currentSysTime +
-            static_cast<TimeOffset>(TimeHelper::MS_TO_100_NS); // 1ms
+                    static_cast<TimeOffset>(TimeHelper::MS_TO_100_NS); // 1ms
     }
     metadata->SaveLocalTimeOffset(orgOffset);
     ResetTimeSyncMarkByTimeChange(metadata, *storage);
@@ -1035,7 +1018,7 @@ int GenericSyncer::CloseInner(bool isClosedOperation)
     return E_OK;
 }
 
-int GenericSyncer::GetSyncDataSize(const std::string &device, size_t &size) const
+int GenericSyncer::GetSyncDataSize(const std::string& device, size_t& size) const
 {
     uint64_t localWaterMark = 0;
     std::shared_ptr<Metadata> metadata = nullptr;
@@ -1048,7 +1031,7 @@ int GenericSyncer::GetSyncDataSize(const std::string &device, size_t &size) cons
             LOGE("[Syncer] Syncer is closing, return!");
             return -E_BUSY;
         }
-        int errCode = static_cast<SyncGenericInterface *>(syncInterface_)->TryHandle();
+        int errCode = static_cast<SyncGenericInterface*>(syncInterface_)->TryHandle();
         if (errCode != E_OK) {
             LOGE("[Syncer] syncer is restarting, return!");
             return errCode;
@@ -1058,13 +1041,13 @@ int GenericSyncer::GetSyncDataSize(const std::string &device, size_t &size) cons
     }
     metadata->GetLocalWaterMark(device, localWaterMark);
     uint32_t expectedMtuSize = DEFAULT_MTU_SIZE;
-    DataSizeSpecInfo syncDataSizeInfo = {expectedMtuSize, static_cast<size_t>(MAX_TIMESTAMP)};
+    DataSizeSpecInfo syncDataSizeInfo = { expectedMtuSize, static_cast<size_t>(MAX_TIMESTAMP) };
     std::vector<SendDataItem> outData;
     ContinueToken token = nullptr;
-    int errCode = static_cast<SyncGenericInterface *>(syncInterface_)->GetSyncData(localWaterMark, MAX_TIMESTAMP,
-        outData, token, syncDataSizeInfo);
+    int errCode = static_cast<SyncGenericInterface*>(syncInterface_)
+                      ->GetSyncData(localWaterMark, MAX_TIMESTAMP, outData, token, syncDataSizeInfo);
     if (token != nullptr) {
-        static_cast<SyncGenericInterface *>(syncInterface_)->ReleaseContinueToken(token);
+        static_cast<SyncGenericInterface*>(syncInterface_)->ReleaseContinueToken(token);
         token = nullptr;
     }
     if ((errCode != E_OK) && (errCode != -E_UNFINISHED)) {
@@ -1078,7 +1061,7 @@ int GenericSyncer::GetSyncDataSize(const std::string &device, size_t &size) cons
     } else {
         totalLen = GenericSingleVerKvEntry::CalculateLens(outData, SOFTWARE_VERSION_CURRENT);
     }
-    for (auto &entry : outData) {
+    for (auto& entry : outData) {
         delete entry;
         entry = nullptr;
     }
@@ -1088,7 +1071,7 @@ int GenericSyncer::GetSyncDataSize(const std::string &device, size_t &size) cons
     return E_OK;
 }
 
-bool GenericSyncer::IsNeedActive(ISyncInterface *syncInterface)
+bool GenericSyncer::IsNeedActive(ISyncInterface* syncInterface)
 {
     bool localOnly = syncInterface->GetDbProperties().GetBoolProp(KvDBProperties::LOCAL_ONLY, false);
     if (localOnly) {
@@ -1098,14 +1081,14 @@ bool GenericSyncer::IsNeedActive(ISyncInterface *syncInterface)
     return true;
 }
 
-int GenericSyncer::GetHashDeviceId(const std::string &clientId, std::string &hashDevId) const
+int GenericSyncer::GetHashDeviceId(const std::string& clientId, std::string& hashDevId) const
 {
     (void)clientId;
     (void)hashDevId;
     return -E_NOT_SUPPORT;
 }
 
-int GenericSyncer::InitStorageResource(ISyncInterface *syncInterface)
+int GenericSyncer::InitStorageResource(ISyncInterface* syncInterface)
 {
     // As metadata_ will be used in EraseDeviceWaterMark, it should not be clear even if engine init failed.
     // It will be clear in destructor.
@@ -1127,7 +1110,7 @@ int GenericSyncer::InitStorageResource(ISyncInterface *syncInterface)
     return errCode;
 }
 
-int GenericSyncer::GetWatermarkInfo(const std::string &device, WatermarkInfo &info)
+int GenericSyncer::GetWatermarkInfo(const std::string& device, WatermarkInfo& info)
 {
     std::shared_ptr<Metadata> metadata = nullptr;
     {
@@ -1180,7 +1163,7 @@ int GenericSyncer::UpgradeSchemaVerInMeta()
     return errCode;
 }
 
-void GenericSyncer::ResetTimeSyncMarkByTimeChange(std::shared_ptr<Metadata> &metadata, ISyncInterface &storage)
+void GenericSyncer::ResetTimeSyncMarkByTimeChange(std::shared_ptr<Metadata>& metadata, ISyncInterface& storage)
 {
     if (syncEngine_ != nullptr) {
         syncEngine_->TimeChange();
@@ -1227,7 +1210,7 @@ int32_t GenericSyncer::GetTaskCount()
         std::lock_guard<std::mutex> autoLock(operationMapLock_);
         count += static_cast<int32_t>(syncOperationMap_.size());
     }
-    ISyncEngine *syncEngine = nullptr;
+    ISyncEngine* syncEngine = nullptr;
     {
         std::lock_guard<std::mutex> lock(syncerLock_);
         if (syncEngine_ == nullptr) {

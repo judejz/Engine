@@ -36,7 +36,7 @@ struct Dumper {
 
 class MediaServerManager : public NoCopyable {
 public:
-    static MediaServerManager &GetInstance();
+    static MediaServerManager& GetInstance();
     ~MediaServerManager();
 
     enum StubType {
@@ -55,7 +55,7 @@ public:
     sptr<IRemoteObject> CreateStubObject(StubType type);
     void DestroyStubObject(StubType type, sptr<IRemoteObject> object);
     void DestroyStubObjectForPid(pid_t pid);
-    int32_t Dump(int32_t fd, const std::vector<std::u16string> &args);
+    int32_t Dump(int32_t fd, const std::vector<std::u16string>& args);
     void DestroyDumper(StubType type, sptr<IRemoteObject> object);
     void DestroyDumperForPid(pid_t pid);
     void NotifyMemMgrLoaded();
@@ -92,7 +92,7 @@ private:
     void DestroyAVRecorderStubForPid(pid_t pid);
     void DestroyAVTranscoderStubForPid(pid_t pid);
 
-    std::atomic<bool> isMemMgrLoaded_ {false};
+    std::atomic<bool> isMemMgrLoaded_ { false };
 
     class AsyncExecutor {
     public:
@@ -100,6 +100,7 @@ private:
         virtual ~AsyncExecutor() = default;
         void Commit(sptr<IRemoteObject> obj);
         void Clear();
+
     private:
         void HandleAsyncExecution();
         std::list<sptr<IRemoteObject>> freeList_;

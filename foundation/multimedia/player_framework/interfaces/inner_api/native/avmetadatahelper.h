@@ -68,30 +68,30 @@ enum HelperStates : int32_t {
  * The meta data mappings from meta data enum keys to the string key.
  */
 static const std::map<int32_t, const char*> g_MetadataCodeMap = {
-    {0,     "album"},
-    {1,     "albumArtist"},
-    {2,     "artist"},
-    {3,     "author"},
-    {4,     "dateTime"},
-    {5,     "dateTimeFormat"},
-    {12,    "composer"},
-    {15,    "duration"},
-    {18,    "genre"},
-    {19,    "hasAudio"},
-    {21,    "hasVideo"},
-    {29,    "mimeType"},
-    {30,    "trackCount"},
-    {31,    "sampleRate"},
-    {33,    "title"},
-    {35,    "videoHeight"},
-    {37,    "videoWidth"},
-    {38,    "videoOrientation"},
-    {39,    "hdrType"},
+    { 0, "album" },
+    { 1, "albumArtist" },
+    { 2, "artist" },
+    { 3, "author" },
+    { 4, "dateTime" },
+    { 5, "dateTimeFormat" },
+    { 12, "composer" },
+    { 15, "duration" },
+    { 18, "genre" },
+    { 19, "hasAudio" },
+    { 21, "hasVideo" },
+    { 29, "mimeType" },
+    { 30, "trackCount" },
+    { 31, "sampleRate" },
+    { 33, "title" },
+    { 35, "videoHeight" },
+    { 37, "videoWidth" },
+    { 38, "videoOrientation" },
+    { 39, "hdrType" },
 };
 
 /**
  * support metadata parameters
-*/
+ */
 static const std::vector<std::string> g_Metadata = {
     "album",
     "albumArtist",
@@ -255,17 +255,17 @@ enum AVMetadataCode : int32_t {
 
     /**
      * The metadata key to retrieve the information about the location longitude
-    */
+     */
     AV_KEY_LOCATION_LONGITUDE = 40,
 
     /**
      * The metadata key to retrieve the information about the location latitude
-    */
+     */
     AV_KEY_LOCATION_LATITUDE = 41,
 
     /**
      * Custom parameter key-value map
-    */
+     */
     AV_KEY_CUSTOMINFO = 42,
 };
 
@@ -329,7 +329,7 @@ public:
      * @param extra Indicates other information, for example, the current state in metadata helper server.
      * @param infoBody According to the info type, the information carrier passed. Is an optional parameter.
      */
-    virtual void OnInfo(HelperOnInfoType type, int32_t extra, const Format &infoBody = {}) = 0;
+    virtual void OnInfo(HelperOnInfoType type, int32_t extra, const Format& infoBody = {}) = 0;
 
     /**
      * Called when an error occurred
@@ -337,7 +337,7 @@ public:
      * @param errorCode Error code.
      * @param errorMsg Error message.
      */
-    virtual void OnError(int32_t errorCode, const std::string &errorMsg) = 0;
+    virtual void OnError(int32_t errorCode, const std::string& errorMsg) = 0;
 };
 
 /**
@@ -358,7 +358,7 @@ public:
      * @return Returns {@link MSERR_OK} if the setting is successful; returns
      * an error code otherwise.
      */
-    virtual int32_t SetSource(const std::string &uri, int32_t usage = AVMetadataUsage::AV_META_USAGE_PIXEL_MAP) = 0;
+    virtual int32_t SetSource(const std::string& uri, int32_t usage = AVMetadataUsage::AV_META_USAGE_PIXEL_MAP) = 0;
 
     /**
      * @brief Sets the media file descriptor source to resolve. Calling this method
@@ -372,8 +372,8 @@ public:
      * @return Returns {@link MSERR_OK} if the setting is successful; returns
      * an error code otherwise.
      */
-    virtual int32_t SetSource(int32_t fd, int64_t offset = 0, int64_t size = 0,
-        int32_t usage = AVMetadataUsage::AV_META_USAGE_PIXEL_MAP) = 0;
+    virtual int32_t SetSource(
+        int32_t fd, int64_t offset = 0, int64_t size = 0, int32_t usage = AVMetadataUsage::AV_META_USAGE_PIXEL_MAP) = 0;
 
     /**
      * @brief Sets the playback media data source for the meta data helper.
@@ -382,7 +382,7 @@ public:
      * @return Returns {@link MSERR_OK} if the mediadatasource is set successfully; returns an error code defined
      * in {@link media_errors.h} otherwise.
      */
-    virtual int32_t SetSource(const std::shared_ptr<IMediaDataSource> &dataSrc) = 0;
+    virtual int32_t SetSource(const std::shared_ptr<IMediaDataSource>& dataSrc) = 0;
 
     /**
      * Retrieve the meta data associated with the specified key. This method must be
@@ -422,7 +422,7 @@ public:
      * @return Returns a pixelmap containing a scaled video frame, which can be null, if such a
      * frame cannot be fetched.
      */
-    virtual std::shared_ptr<PixelMap> FetchFrameAtTime(int64_t timeUs, int32_t option, const PixelMapParams &param) = 0;
+    virtual std::shared_ptr<PixelMap> FetchFrameAtTime(int64_t timeUs, int32_t option, const PixelMapParams& param) = 0;
 
     /**
      * Fetch a representative video frame near a given timestamp by considering the given
@@ -438,7 +438,7 @@ public:
      * @return Returns a pixelmap containing a scaled video frame, which can be null, if such a
      * frame cannot be fetched.
      */
-    virtual std::shared_ptr<PixelMap> FetchFrameYuv(int64_t timeUs, int32_t option, const PixelMapParams &param) = 0;
+    virtual std::shared_ptr<PixelMap> FetchFrameYuv(int64_t timeUs, int32_t option, const PixelMapParams& param) = 0;
 
     /**
      * all meta data.
@@ -460,7 +460,7 @@ public:
      * @return Returns {@link MSERR_OK} if the meta data helper callback is set; returns an error code defined
      * in {@link media_errors.h} otherwise.
      */
-    virtual int32_t SetHelperCallback(const std::shared_ptr<HelperCallback> &callback) = 0;
+    virtual int32_t SetHelperCallback(const std::shared_ptr<HelperCallback>& callback) = 0;
 
     /**
      * Set the media source uri to resolve. Calling this method before the reset
@@ -475,14 +475,14 @@ public:
      * @param timeUs : Index of the frame.
      * @returns returns time
      */
-    virtual int32_t GetTimeByFrameIndex(uint32_t index, uint64_t &time) = 0;
+    virtual int32_t GetTimeByFrameIndex(uint32_t index, uint64_t& time) = 0;
 
     /**
      * Get frame index according to the given timestamp.
      * @param timeUs : Timestamp of the frame, in microseconds.
      * @returns Returns frame
      */
-    virtual int32_t GetFrameIndexByTime(uint64_t time, uint32_t &index) = 0;
+    virtual int32_t GetFrameIndexByTime(uint64_t time, uint32_t& index) = 0;
 };
 
 class __attribute__((visibility("default"))) AVMetadataHelperFactory {

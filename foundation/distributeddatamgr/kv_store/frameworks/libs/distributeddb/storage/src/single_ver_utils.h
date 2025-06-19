@@ -24,11 +24,7 @@ namespace DistributedDB {
 
 const uint64_t CACHE_RECORD_DEFAULT_VERSION = 1;
 
-enum class DbType : int32_t {
-    MAIN,
-    META,
-    CACHE
-};
+enum class DbType : int32_t { MAIN, META, CACHE };
 
 struct OpenDbProperties {
     std::string uri {};
@@ -51,22 +47,22 @@ struct OpenDbProperties {
     bool isHashTable = false;
 };
 
-int GetPathSecurityOption(const std::string &filePath, SecurityOption &secOpt);
+int GetPathSecurityOption(const std::string& filePath, SecurityOption& secOpt);
 
-std::string GetDbDir(const std::string &subDir, DbType type);
+std::string GetDbDir(const std::string& subDir, DbType type);
 
-std::string GetDatabasePath(const KvDBProperties &kvDBProp);
+std::string GetDatabasePath(const KvDBProperties& kvDBProp);
 
-std::string GetSubDirPath(const KvDBProperties &kvDBProp);
+std::string GetSubDirPath(const KvDBProperties& kvDBProp);
 
-int ClearIncompleteDatabase(const KvDBProperties &kvDBPro);
+int ClearIncompleteDatabase(const KvDBProperties& kvDBPro);
 
-int CreateNewDirsAndSetSecOption(const OpenDbProperties &option);
+int CreateNewDirsAndSetSecOption(const OpenDbProperties& option);
 
-int GetExistedSecOpt(const OpenDbProperties &option, SecurityOption &secOption);
+int GetExistedSecOpt(const OpenDbProperties& option, SecurityOption& secOption);
 
-void InitCommitNotifyDataKeyStatus(SingleVerNaturalStoreCommitNotifyData *committedData, const Key &hashKey,
-    const DataOperStatus &dataStatus);
+void InitCommitNotifyDataKeyStatus(
+    SingleVerNaturalStoreCommitNotifyData* committedData, const Key& hashKey, const DataOperStatus& dataStatus);
 } // namespace DistributedDB
 
 #endif // SINGLE_VER_UTILS_H

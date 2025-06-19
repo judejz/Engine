@@ -19,14 +19,14 @@
 #include <linux/dma-buf.h>
 #include "utils/hdf_base.h"
 #include "codec_omx_ext.h"
-#include "media_description.h"  // foundation/multimedia/av_codec/interfaces/inner_api/native/
-#include "sync_fence.h"  // foundation/graphic/graphic_2d/utils/sync_fence/export/
+#include "media_description.h" // foundation/multimedia/av_codec/interfaces/inner_api/native/
+#include "sync_fence.h"        // foundation/graphic/graphic_2d/utils/sync_fence/export/
 #include "OMX_VideoExt.h"
 #include "hcodec_log.h"
 #include "hcodec_dfx.h"
 #include "type_converter.h"
 #include "surface_buffer.h"
-#include "buffer_extra_data_impl.h"  // foundation/graphic/graphic_surface/surface/include/
+#include "buffer_extra_data_impl.h" // foundation/graphic/graphic_surface/surface/include/
 
 namespace OHOS::MediaAVCodec {
 using namespace std;
@@ -37,7 +37,7 @@ HDecoder::~HDecoder()
     MsgHandleLoop::Stop();
 }
 
-int32_t HDecoder::OnConfigure(const Format &format)
+int32_t HDecoder::OnConfigure(const Format& format)
 {
     configFormat_ = make_shared<Format>(format);
 
@@ -52,7 +52,7 @@ int32_t HDecoder::OnConfigure(const Format &format)
     return SetupPort(format);
 }
 
-int32_t HDecoder::SetupPort(const Format &format)
+int32_t HDecoder::SetupPort(const Format& format)
 {
     int32_t width;
     if (!format.GetIntValue(MediaDescriptionKey::MD_KEY_WIDTH, width) || width <= 0) {
@@ -74,11 +74,11 @@ int32_t HDecoder::SetupPort(const Format &format)
         codecRate_ = frameRate.value();
     } else {
         HLOGI("user don't set valid frame rate, use default 60.0");
-        frameRate = 60.0;  // default frame rate 60.0
+        frameRate = 60.0; // default frame rate 60.0
     }
 
-    PortInfo inputPortInfo {static_cast<uint32_t>(width), static_cast<uint32_t>(height),
-                            codingType_, std::nullopt, frameRate.value()};
+    PortInfo inputPortInfo { static_cast<uint32_t>(width), static_cast<uint32_t>(height), codingType_, std::nullopt,
+        frameRate.value() };
     int32_t maxInputSize = 0;
     (void)format.GetIntValue(MediaDescriptionKey::MD_KEY_MAX_INPUT_SIZE, maxInputSize);
     if (maxInputSize > 0) {
@@ -89,8 +89,8 @@ int32_t HDecoder::SetupPort(const Format &format)
         return ret;
     }
 
-    PortInfo outputPortInfo = {static_cast<uint32_t>(width), static_cast<uint32_t>(height),
-                               OMX_VIDEO_CodingUnused, configuredFmt_, frameRate.value()};
+    PortInfo outputPortInfo = { static_cast<uint32_t>(width), static_cast<uint32_t>(height), OMX_VIDEO_CodingUnused,
+        configuredFmt_, frameRate.value() };
     ret = SetVideoPortInfo(OMX_DirOutput, outputPortInfo);
     if (ret != AVCS_ERR_OK) {
         return ret;
@@ -125,8 +125,8 @@ bool HDecoder::UpdateConfiguredFmt(OMX_COLOR_FORMATTYPE portFmt)
         if (!fmt.has_value()) {
             return false;
         }
-        HLOGI("GraphicPixelFormat need update: configured(%s) -> portdefinition(%s)",
-            configuredFmt_.strFmt.c_str(), fmt->strFmt.c_str());
+        HLOGI("GraphicPixelFormat need update: configured(%s) -> portdefinition(%s)", configuredFmt_.strFmt.c_str(),
+            fmt->strFmt.c_str());
         configuredFmt_ = fmt.value();
     }
     return true;
@@ -152,7 +152,7 @@ int32_t HDecoder::UpdateOutPortFormat()
     uint32_t h = def.format.video.nFrameHeight;
 
     // save into member variable
-    OHOS::Rect damage{};
+    OHOS::Rect damage {};
     GetCropFromOmx(w, h, damage);
     outBufferCnt_ = def.nBufferCountActual;
     requestCfg_.timeout = 0;
@@ -176,8 +176,7 @@ int32_t HDecoder::UpdateOutPortFormat()
     outputFormat_->PutIntValue(OHOS::Media::Tag::VIDEO_DISPLAY_HEIGHT, damage.h);
     outputFormat_->PutIntValue(OHOS::Media::Tag::VIDEO_PIC_WIDTH, damage.w);
     outputFormat_->PutIntValue(OHOS::Media::Tag::VIDEO_PIC_HEIGHT, damage.h);
-    outputFormat_->PutIntValue(MediaDescriptionKey::MD_KEY_PIXEL_FORMAT,
-        static_cast<int32_t>(configuredFmt_.innerFmt));
+    outputFormat_->PutIntValue(MediaDescriptionKey::MD_KEY_PIXEL_FORMAT, static_cast<int32_t>(configuredFmt_.innerFmt));
     HLOGI("output format: %s", outputFormat_->Stringify().c_str());
     return AVCS_ERR_OK;
 }
@@ -190,8 +189,8 @@ void HDecoder::UpdateColorAspects()
     if (!GetParameter(OMX_IndexColorAspects, param, true)) {
         return;
     }
-    HLOGI("range:%d, primary:%d, transfer:%d, matrix:%d)",
-        param.aspects.range, param.aspects.primaries, param.aspects.transfer, param.aspects.matrixCoeffs);
+    HLOGI("range:%d, primary:%d, transfer:%d, matrix:%d)", param.aspects.range, param.aspects.primaries,
+        param.aspects.transfer, param.aspects.matrixCoeffs);
     if (outputFormat_) {
         outputFormat_->PutIntValue(MediaDescriptionKey::MD_KEY_RANGE_FLAG, param.aspects.range);
         outputFormat_->PutIntValue(MediaDescriptionKey::MD_KEY_COLOR_PRIMARIES, param.aspects.primaries);
@@ -216,16 +215,15 @@ void HDecoder::GetCropFromOmx(uint32_t w, uint32_t h, OHOS::Rect& damage)
         HLOGW("get crop failed, use default");
         return;
     }
-    if (rect.nLeft < 0 || rect.nTop < 0 ||
-        rect.nWidth == 0 || rect.nHeight == 0 ||
+    if (rect.nLeft < 0 || rect.nTop < 0 || rect.nWidth == 0 || rect.nHeight == 0 ||
         rect.nLeft + static_cast<int32_t>(rect.nWidth) > static_cast<int32_t>(w) ||
         rect.nTop + static_cast<int32_t>(rect.nHeight) > static_cast<int32_t>(h)) {
-        HLOGW("wrong crop rect (%d, %d, %u, %u) vs. frame (%u," \
-              "%u), use default", rect.nLeft, rect.nTop, rect.nWidth, rect.nHeight, w, h);
+        HLOGW("wrong crop rect (%d, %d, %u, %u) vs. frame (%u,"
+              "%u), use default",
+            rect.nLeft, rect.nTop, rect.nWidth, rect.nHeight, w, h);
         return;
     }
-    HLOGI("crop rect (%d, %d, %u, %u)",
-          rect.nLeft, rect.nTop, rect.nWidth, rect.nHeight);
+    HLOGI("crop rect (%d, %d, %u, %u)", rect.nLeft, rect.nTop, rect.nWidth, rect.nHeight);
     damage.x = rect.nLeft;
     damage.y = rect.nTop;
     damage.w = static_cast<int32_t>(rect.nWidth);
@@ -233,19 +231,19 @@ void HDecoder::GetCropFromOmx(uint32_t w, uint32_t h, OHOS::Rect& damage)
     if (outputFormat_) {
         outputFormat_->PutIntValue(OHOS::Media::Tag::VIDEO_CROP_LEFT, rect.nLeft);
         outputFormat_->PutIntValue(OHOS::Media::Tag::VIDEO_CROP_TOP, rect.nTop);
-        outputFormat_->PutIntValue(OHOS::Media::Tag::VIDEO_CROP_RIGHT,
-            static_cast<int32_t>(rect.nLeft + rect.nWidth) - 1);
-        outputFormat_->PutIntValue(OHOS::Media::Tag::VIDEO_CROP_BOTTOM,
-            static_cast<int32_t>(rect.nTop + rect.nHeight) - 1);
+        outputFormat_->PutIntValue(
+            OHOS::Media::Tag::VIDEO_CROP_RIGHT, static_cast<int32_t>(rect.nLeft + rect.nWidth) - 1);
+        outputFormat_->PutIntValue(
+            OHOS::Media::Tag::VIDEO_CROP_BOTTOM, static_cast<int32_t>(rect.nTop + rect.nHeight) - 1);
     }
 }
 
-int32_t HDecoder::OnSetOutputSurface(const sptr<Surface> &surface, bool cfg)
+int32_t HDecoder::OnSetOutputSurface(const sptr<Surface>& surface, bool cfg)
 {
     return cfg ? OnSetOutputSurfaceWhenCfg(surface) : OnSetOutputSurfaceWhenRunning(surface);
 }
 
-int32_t HDecoder::OnSetOutputSurfaceWhenCfg(const sptr<Surface> &surface)
+int32_t HDecoder::OnSetOutputSurfaceWhenCfg(const sptr<Surface>& surface)
 {
     SCOPED_TRACE();
     HLOGI(">>");
@@ -266,7 +264,7 @@ int32_t HDecoder::OnSetOutputSurfaceWhenCfg(const sptr<Surface> &surface)
     return AVCS_ERR_OK;
 }
 
-int32_t HDecoder::OnSetParameters(const Format &format)
+int32_t HDecoder::OnSetParameters(const Format& format)
 {
     int32_t ret = SaveTransform(format, true);
     if (ret != AVCS_ERR_OK) {
@@ -292,7 +290,7 @@ int32_t HDecoder::OnSetParameters(const Format &format)
     return AVCS_ERR_OK;
 }
 
-int32_t HDecoder::SaveTransform(const Format &format, bool set)
+int32_t HDecoder::SaveTransform(const Format& format, bool set)
 {
     int32_t orientation = 0;
     if (format.GetIntValue(OHOS::Media::Tag::VIDEO_ORIENTATION_TYPE, orientation)) {
@@ -307,8 +305,8 @@ int32_t HDecoder::SaveTransform(const Format &format, bool set)
     if (!format.GetIntValue(MediaDescriptionKey::MD_KEY_ROTATION_ANGLE, rotate)) {
         return AVCS_ERR_OK;
     }
-    optional<GraphicTransformType> transform = TypeConverter::InnerRotateToDisplayRotate(
-        static_cast<VideoRotation>(rotate));
+    optional<GraphicTransformType> transform =
+        TypeConverter::InnerRotateToDisplayRotate(static_cast<VideoRotation>(rotate));
     if (!transform.has_value()) {
         return AVCS_ERR_INVALID_VAL;
     }
@@ -334,7 +332,7 @@ int32_t HDecoder::SetTransform()
     return AVCS_ERR_OK;
 }
 
-int32_t HDecoder::SaveScaleMode(const Format &format, bool set)
+int32_t HDecoder::SaveScaleMode(const Format& format, bool set)
 {
     int scaleType;
     if (!format.GetIntValue(MediaDescriptionKey::MD_KEY_SCALE_TYPE, scaleType)) {
@@ -380,9 +378,8 @@ int32_t HDecoder::SubmitOutputBuffersToOmxNode()
             }
         }
     }
-    auto inCnt = std::count_if(inputBufferPool_.begin(), inputBufferPool_.end(), [](const BufferInfo& info) {
-        return info.owner == BufferOwner::OWNED_BY_OMX;
-    });
+    auto inCnt = std::count_if(inputBufferPool_.begin(), inputBufferPool_.end(),
+        [](const BufferInfo& info) { return info.owner == BufferOwner::OWNED_BY_OMX; });
     inCnt++; // at least submit one out buffer to omx
     while (inCnt > 0) {
         SubmitDynamicBufferIfPossible();
@@ -417,8 +414,7 @@ bool HDecoder::ReadyToStart()
     SupportBufferType type;
     InitOMXParamExt(type);
     type.portIndex = OMX_DirOutput;
-    if (GetParameter(OMX_IndexParamSupportBufferType, type) &&
-        (type.bufferTypes & CODEC_BUFFER_TYPE_DYNAMIC_HANDLE) &&
+    if (GetParameter(OMX_IndexParamSupportBufferType, type) && (type.bufferTypes & CODEC_BUFFER_TYPE_DYNAMIC_HANDLE) &&
         UseHandleOnOutputPort(true)) {
         HLOGI("surface dynamic mode");
         isDynamic_ = true;
@@ -487,15 +483,15 @@ void HDecoder::UpdateFormatFromSurfaceBuffer()
     outputFormat_->PutIntValue(OHOS::Media::Tag::VIDEO_STRIDE, stride);
     outputFormat_->PutIntValue(MediaDescriptionKey::MD_KEY_WIDTH, stride); // deprecated
 
-    OH_NativeBuffer_Planes *planes = nullptr;
+    OH_NativeBuffer_Planes* planes = nullptr;
     GSError err = surfaceBuffer->GetPlanesInfo(reinterpret_cast<void**>(&planes));
     if (err != GSERROR_OK || planes == nullptr) {
         HLOGW("get plane info failed, GSError=%d", err);
         return;
     }
     for (uint32_t i = 0; i < planes->planeCount; i++) {
-        HLOGI("plane[%u]: offset=%" PRIu64 ", rowStride=%u, columnStride=%u",
-              i, planes->planes[i].offset, planes->planes[i].rowStride, planes->planes[i].columnStride);
+        HLOGI("plane[%u]: offset=%" PRIu64 ", rowStride=%u, columnStride=%u", i, planes->planes[i].offset,
+            planes->planes[i].rowStride, planes->planes[i].columnStride);
     }
     int32_t sliceHeight = static_cast<int32_t>(static_cast<int64_t>(planes->planes[1].offset) / stride);
     HLOGI("[%dx%d][%dx%d]", surfaceBuffer->GetWidth(), surfaceBuffer->GetHeight(), stride, sliceHeight);
@@ -570,17 +566,16 @@ void HDecoder::CombineConsumerUsage()
 {
     uint32_t consumerUsage = currSurface_.surface_->GetDefaultUsage();
     uint64_t finalUsage = requestCfg_.usage | consumerUsage;
-    HLOGI("producer usage 0x%" PRIx64 " | consumer usage 0x%x -> 0x%" PRIx64 "",
-        requestCfg_.usage, consumerUsage, finalUsage);
+    HLOGI("producer usage 0x%" PRIx64 " | consumer usage 0x%x -> 0x%" PRIx64 "", requestCfg_.usage, consumerUsage,
+        finalUsage);
     requestCfg_.usage = finalUsage;
 }
 
-int32_t HDecoder::SetQueueSize(const sptr<Surface> &surface, uint32_t targetSize)
+int32_t HDecoder::SetQueueSize(const sptr<Surface>& surface, uint32_t targetSize)
 {
     GSError err = surface->SetQueueSize(targetSize);
     if (err != GSERROR_OK) {
-        HLOGE("surface(%" PRIu64 "), SetQueueSize to %u failed, GSError=%d",
-              surface->GetUniqueId(), targetSize, err);
+        HLOGE("surface(%" PRIu64 "), SetQueueSize to %u failed, GSError=%d", surface->GetUniqueId(), targetSize, err);
         return AVCS_ERR_UNKNOWN;
     }
     HLOGI("surface(%" PRIu64 "), SetQueueSize to %u succ", surface->GetUniqueId(), targetSize);
@@ -668,17 +663,17 @@ void HDecoder::CancelBufferToSurface(BufferInfo& info)
     if (currSurface_.surface_ && info.surfaceBuffer) {
         GSError err = currSurface_.surface_->CancelBuffer(info.surfaceBuffer);
         if (err != GSERROR_OK) {
-            HLOGW("surface(%" PRIu64 "), CancelBuffer(seq=%u) failed, GSError=%d",
-                  currSurface_.surface_->GetUniqueId(), info.surfaceBuffer->GetSeqNum(), err);
+            HLOGW("surface(%" PRIu64 "), CancelBuffer(seq=%u) failed, GSError=%d", currSurface_.surface_->GetUniqueId(),
+                info.surfaceBuffer->GetSeqNum(), err);
         } else {
-            HLOGI("surface(%" PRIu64 "), CancelBuffer(seq=%u) succ",
-                  currSurface_.surface_->GetUniqueId(), info.surfaceBuffer->GetSeqNum());
+            HLOGI("surface(%" PRIu64 "), CancelBuffer(seq=%u) succ", currSurface_.surface_->GetUniqueId(),
+                info.surfaceBuffer->GetSeqNum());
         }
     }
     ChangeOwner(info, BufferOwner::OWNED_BY_SURFACE); // change owner even if cancel failed
 }
 
-int32_t HDecoder::RegisterListenerToSurface(const sptr<Surface> &surface)
+int32_t HDecoder::RegisterListenerToSurface(const sptr<Surface>& surface)
 {
     uint64_t surfaceId = surface->GetUniqueId();
     std::weak_ptr<HCodec> weakThis = weak_from_this();
@@ -716,8 +711,8 @@ bool HDecoder::RequestAndFindBelongTo(
     }
     BufferHandle* handle = buffer->GetBufferHandle();
     iter = std::find_if(outputBufferPool_.begin(), outputBufferPool_.end(), [handle](const BufferInfo& info) {
-        return (info.owner == BufferOwner::OWNED_BY_SURFACE) &&
-               info.surfaceBuffer && (info.surfaceBuffer->GetBufferHandle() == handle);
+        return (info.owner == BufferOwner::OWNED_BY_SURFACE) && info.surfaceBuffer &&
+               (info.surfaceBuffer->GetBufferHandle() == handle);
     });
     return true;
 }
@@ -750,9 +745,8 @@ void HDecoder::SubmitDynamicBufferIfPossible()
     if (!currSurface_.surface_ || !isDynamic_) {
         return;
     }
-    auto idleIter = std::find_if(outputBufferPool_.begin(), outputBufferPool_.end(), [](const BufferInfo& info) {
-        return info.surfaceBuffer == nullptr;
-    });
+    auto idleIter = std::find_if(outputBufferPool_.begin(), outputBufferPool_.end(),
+        [](const BufferInfo& info) { return info.surfaceBuffer == nullptr; });
     if (idleIter == outputBufferPool_.end()) {
         return;
     }
@@ -780,7 +774,7 @@ void HDecoder::SubmitDynamicBufferIfPossible()
     }
 }
 
-int32_t HDecoder::NotifySurfaceToRenderOutputBuffer(BufferInfo &info)
+int32_t HDecoder::NotifySurfaceToRenderOutputBuffer(BufferInfo& info)
 {
     SCOPED_TRACE_WITH_ID(info.bufferId);
     info.lastFlushTime = chrono::steady_clock::now();
@@ -792,13 +786,13 @@ int32_t HDecoder::NotifySurfaceToRenderOutputBuffer(BufferInfo &info)
         HLOGI("flush video rate(%d)", static_cast<int32_t>(codecRate_));
     }
     BufferFlushConfig cfg {
-        .damage = {.x = 0, .y = 0, .w = info.surfaceBuffer->GetWidth(), .h = info.surfaceBuffer->GetHeight() },
+        .damage = { .x = 0, .y = 0, .w = info.surfaceBuffer->GetWidth(), .h = info.surfaceBuffer->GetHeight() },
         .timestamp = info.omxBuffer->pts,
     };
     GSError ret = currSurface_.surface_->FlushBuffer(info.surfaceBuffer, -1, cfg);
     if (ret != GSERROR_OK) {
-        HLOGW("surface(%" PRIu64 "), FlushBuffer(seq=%u) failed, GSError=%d",
-              currSurface_.surface_->GetUniqueId(), info.surfaceBuffer->GetSeqNum(), ret);
+        HLOGW("surface(%" PRIu64 "), FlushBuffer(seq=%u) failed, GSError=%d", currSurface_.surface_->GetUniqueId(),
+            info.surfaceBuffer->GetSeqNum(), ret);
         return AVCS_ERR_UNKNOWN;
     }
     ChangeOwner(info, BufferOwner::OWNED_BY_SURFACE);
@@ -808,7 +802,7 @@ int32_t HDecoder::NotifySurfaceToRenderOutputBuffer(BufferInfo &info)
 void HDecoder::OnOMXEmptyBufferDone(uint32_t bufferId, BufferOperationMode mode)
 {
     SCOPED_TRACE_WITH_ID(bufferId);
-    BufferInfo *info = FindBufferInfoByID(OMX_DirInput, bufferId);
+    BufferInfo* info = FindBufferInfoByID(OMX_DirInput, bufferId);
     if (info == nullptr) {
         HLOGE("unknown buffer id %u", bufferId);
         return;
@@ -835,14 +829,14 @@ void HDecoder::OnOMXEmptyBufferDone(uint32_t bufferId, BufferOperationMode mode)
     }
 }
 
-void HDecoder::OnReleaseOutputBuffer(const BufferInfo &info)
+void HDecoder::OnReleaseOutputBuffer(const BufferInfo& info)
 {
     if (currSurface_.surface_) {
         HLOGI("outBufId = %u, discard by user, pts = %" PRId64, info.bufferId, info.omxBuffer->pts);
     }
 }
 
-void HDecoder::OnRenderOutputBuffer(const MsgInfo &msg, BufferOperationMode mode)
+void HDecoder::OnRenderOutputBuffer(const MsgInfo& msg, BufferOperationMode mode)
 {
     if (currSurface_.surface_ == nullptr) {
         HLOGE("can only render in surface mode");
@@ -880,14 +874,14 @@ void HDecoder::OnEnterUninitializedState()
     currSurface_.Release();
 }
 
-HDecoder::SurfaceItem::SurfaceItem(const sptr<Surface> &surface)
-    : surface_(surface), originalTransform_(surface->GetTransform()) {}
+HDecoder::SurfaceItem::SurfaceItem(const sptr<Surface>& surface)
+    : surface_(surface), originalTransform_(surface->GetTransform())
+{}
 
 void HDecoder::SurfaceItem::Release()
 {
     if (surface_) {
-        LOGI("before release surface(%" PRIu64 "), refCnt=%d",
-             surface_->GetUniqueId(), surface_->GetSptrRefCount());
+        LOGI("before release surface(%" PRIu64 "), refCnt=%d", surface_->GetUniqueId(), surface_->GetSptrRefCount());
         if (originalTransform_.has_value()) {
             surface_->SetTransform(originalTransform_.value());
             originalTransform_ = std::nullopt;
@@ -896,7 +890,7 @@ void HDecoder::SurfaceItem::Release()
     }
 }
 
-int32_t HDecoder::OnSetOutputSurfaceWhenRunning(const sptr<Surface> &newSurface)
+int32_t HDecoder::OnSetOutputSurfaceWhenRunning(const sptr<Surface>& newSurface)
 {
     SCOPED_TRACE();
     if (currSurface_.surface_ == nullptr) {
@@ -927,8 +921,8 @@ int32_t HDecoder::OnSetOutputSurfaceWhenRunning(const sptr<Surface> &newSurface)
         return ret;
     }
     currSurface_.surface_->CleanCache(true); // make sure old surface is empty and go black
-    newSurface->Connect(); // cleancache will work only if the surface is connected by us
-    newSurface->CleanCache(); // make sure new surface is empty
+    newSurface->Connect();                   // cleancache will work only if the surface is connected by us
+    newSurface->CleanCache();                // make sure new surface is empty
     ret = AttachToNewSurface(newSurface);
     if (ret != AVCS_ERR_OK) {
         return ret;
@@ -942,7 +936,7 @@ int32_t HDecoder::OnSetOutputSurfaceWhenRunning(const sptr<Surface> &newSurface)
     return AVCS_ERR_OK;
 }
 
-int32_t HDecoder::AttachToNewSurface(const sptr<Surface> &newSurface)
+int32_t HDecoder::AttachToNewSurface(const sptr<Surface>& newSurface)
 {
     uint64_t newId = newSurface->GetUniqueId();
     for (BufferInfo& info : outputBufferPool_) {
@@ -951,8 +945,8 @@ int32_t HDecoder::AttachToNewSurface(const sptr<Surface> &newSurface)
         }
         GSError err = newSurface->AttachBufferToQueue(info.surfaceBuffer);
         if (err != GSERROR_OK) {
-            HLOGE("surface(%" PRIu64 "), AttachBufferToQueue(seq=%u) failed, GSError=%d",
-                  newId, info.surfaceBuffer->GetSeqNum(), err);
+            HLOGE("surface(%" PRIu64 "), AttachBufferToQueue(seq=%u) failed, GSError=%d", newId,
+                info.surfaceBuffer->GetSeqNum(), err);
             return AVCS_ERR_UNKNOWN;
         }
         if (info.owner == OWNED_BY_SURFACE) {
@@ -980,8 +974,7 @@ int32_t HDecoder::PushBlankBufferToCurrSurface()
     int32_t fence = -1;
     GSError err = currSurface_.surface_->RequestBuffer(buffer, fence, reqCfg);
     if (err != GSERROR_OK) {
-        HLOGW("surface(%" PRIu64 "), RequestBuffer failed, GSError=%d",
-                currSurface_.surface_->GetUniqueId(), err);
+        HLOGW("surface(%" PRIu64 "), RequestBuffer failed, GSError=%d", currSurface_.surface_->GetUniqueId(), err);
         return AVCS_ERR_UNKNOWN;
     }
     BufferFlushConfig flushCfg {
@@ -990,8 +983,7 @@ int32_t HDecoder::PushBlankBufferToCurrSurface()
     };
     err = currSurface_.surface_->FlushBuffer(buffer, fence, flushCfg);
     if (err != GSERROR_OK) {
-        HLOGW("surface(%" PRIu64 "), FlushBuffer failed, GSError=%d",
-                currSurface_.surface_->GetUniqueId(), err);
+        HLOGW("surface(%" PRIu64 "), FlushBuffer failed, GSError=%d", currSurface_.surface_->GetUniqueId(), err);
         return AVCS_ERR_UNKNOWN;
     }
 

@@ -21,7 +21,7 @@
 #include "os_account_manager.h"
 
 namespace {
-    constexpr OHOS::HiviewDFX::HiLogLabel LABEL = {LOG_CORE, LOG_DOMAIN_PLAYER, "PlayerServerState"};
+constexpr OHOS::HiviewDFX::HiLogLabel LABEL = { LOG_CORE, LOG_DOMAIN_PLAYER, "PlayerServerState" };
 }
 
 namespace OHOS {
@@ -146,8 +146,8 @@ int32_t PlayerServer::BaseState::MessageStateChange(int32_t extra)
     } else {
         HandleStateChange(extra);
         BehaviorEventWrite(server_.GetStatusDescription(extra).c_str(), "Player");
-        MEDIA_LOGI("0x%{public}06" PRIXPTR " > %{public}s",
-            FAKE_POINTER(this), server_.GetStatusDescription(extra).c_str());
+        MEDIA_LOGI(
+            "0x%{public}06" PRIXPTR " > %{public}s", FAKE_POINTER(this), server_.GetStatusDescription(extra).c_str());
     }
 
     if (extra == PLAYER_STOPPED && server_.disableStoppedCb_) {
@@ -158,7 +158,7 @@ int32_t PlayerServer::BaseState::MessageStateChange(int32_t extra)
     return MSERR_OK;
 }
 
-int32_t PlayerServer::BaseState::OnMessageReceived(PlayerOnInfoType type, int32_t extra, const Format &infoBody)
+int32_t PlayerServer::BaseState::OnMessageReceived(PlayerOnInfoType type, int32_t extra, const Format& infoBody)
 {
     MEDIA_LOGD("message received, type = %{public}d, extra = %{public}d", type, extra);
     (void)infoBody;
@@ -192,7 +192,7 @@ int32_t PlayerServer::BaseState::OnMessageReceived(PlayerOnInfoType type, int32_
         case INFO_TYPE_TRACK_INFO_UPDATE:
             ret = MessageTrackInfoUpdate();
             break;
-        
+
         case INFO_TYPE_INTERRUPT_EVENT:
             HandleInterruptEvent(infoBody);
             break;
@@ -377,7 +377,7 @@ void PlayerServer::PlayingState::HandleEos()
     server_.HandleEos();
 }
 
-void PlayerServer::PlayingState::HandleInterruptEvent(const Format &infoBody)
+void PlayerServer::PlayingState::HandleInterruptEvent(const Format& infoBody)
 {
     server_.HandleInterruptEvent(infoBody);
 }
@@ -393,8 +393,8 @@ void PlayerServer::PlayingState::StateEnter()
 
     bool isForeground = true;
     AccountSA::OsAccountManager::IsOsAccountForeground(userId, isForeground);
-    MEDIA_LOGI("PlayingState userId %{public}d isForeground %{public}d isBootCompleted %{public}d",
-        userId, isForeground, isBootCompleted);
+    MEDIA_LOGI("PlayingState userId %{public}d isForeground %{public}d isBootCompleted %{public}d", userId,
+        isForeground, isBootCompleted);
     if (!isForeground) {
         server_.Pause();
         return;
@@ -532,5 +532,5 @@ int32_t PlayerServer::PlaybackCompletedState::SetPlaybackSpeed(PlaybackRateMode 
 {
     return server_.HandleSetPlaybackSpeed(mode);
 }
-}
-}
+} // namespace Media
+} // namespace OHOS

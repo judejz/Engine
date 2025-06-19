@@ -98,11 +98,11 @@ void RosenRenderCheckbox::Paint(RenderContext& context, const Offset& offset)
 }
 
 #ifndef USE_ROSEN_DRAWING
-void RosenRenderCheckbox::SetUIStatus(SkCanvas* canvas,
-    const Offset& paintOffset, SkPaint& strokePaint, SkPaint& shadowPaint)
+void RosenRenderCheckbox::SetUIStatus(
+    SkCanvas* canvas, const Offset& paintOffset, SkPaint& strokePaint, SkPaint& shadowPaint)
 #else
-void RosenRenderCheckbox::SetUIStatus(RSCanvas* canvas,
-    const Offset& paintOffset, RSPen& strokePaint, RSPen& shadowPaint)
+void RosenRenderCheckbox::SetUIStatus(
+    RSCanvas* canvas, const Offset& paintOffset, RSPen& strokePaint, RSPen& shadowPaint)
 #endif
 {
     switch (uiStatus_) {
@@ -169,8 +169,7 @@ void RosenRenderCheckbox::DrawActiveBorder(SkCanvas* canvas, const Offset& paint
     strokePaint.setStrokeCap(SkPaint::kRound_Cap);
 }
 #else
-void RosenRenderCheckbox::DrawActiveBorder(
-    RSCanvas* canvas, const Offset& paintOffset, RSPen& strokePen) const
+void RosenRenderCheckbox::DrawActiveBorder(RSCanvas* canvas, const Offset& paintOffset, RSPen& strokePen) const
 {
     RSBrush brush;
     brush.SetAntiAlias(true);
@@ -203,8 +202,8 @@ void RosenRenderCheckbox::DrawPartSelect(
     canvas->drawPath(path, paint);
 }
 #else
-void RosenRenderCheckbox::DrawPartSelect(RSCanvas* canvas, const Offset& origin,
-    RSPen& pen, const RSPen& shadowPen) const
+void RosenRenderCheckbox::DrawPartSelect(
+    RSCanvas* canvas, const Offset& origin, RSPen& pen, const RSPen& shadowPen) const
 {
     RSRecordingPath path;
     double originX = origin.GetX();
@@ -230,8 +229,7 @@ void RosenRenderCheckbox::DrawPartSelect(RSCanvas* canvas, const Offset& origin,
 void RosenRenderCheckbox::DrawUnselected(
     SkCanvas* canvas, const Offset& origin, uint32_t paintColor, SkPaint& paint) const
 #else
-void RosenRenderCheckbox::DrawUnselected(
-    RSCanvas* canvas, const Offset& origin, uint32_t paintColor, RSPen& pen) const
+void RosenRenderCheckbox::DrawUnselected(RSCanvas* canvas, const Offset& origin, uint32_t paintColor, RSPen& pen) const
 #endif
 {
     Offset paintOffset = origin;
@@ -296,8 +294,8 @@ void RosenRenderCheckbox::DrawCheck(
     canvas->drawPath(path, paint);
 }
 #else
-void RosenRenderCheckbox::DrawCheck(RSCanvas* canvas, const Offset& origin,
-    const RSPen& pen, const RSPen& shadowPen) const
+void RosenRenderCheckbox::DrawCheck(
+    RSCanvas* canvas, const Offset& origin, const RSPen& pen, const RSPen& shadowPen) const
 {
     RSRecordingPath path;
     double originX = origin.GetX();
@@ -351,9 +349,8 @@ void RosenRenderCheckbox::DrawBorder(RSCanvas* canvas, const Offset& origin, con
     double originX = origin.GetX();
     double originY = origin.GetY();
     double borderRadius = NormalizeToPx(borderRadius_);
-    RSRoundRect rrect(
-        RSRect(originX, originY, paintSize.Width() + originX, paintSize.Height() + originY),
-        borderRadius, borderRadius);
+    RSRoundRect rrect(RSRect(originX, originY, paintSize.Width() + originX, paintSize.Height() + originY), borderRadius,
+        borderRadius);
     canvas->DrawRoundRect(rrect);
 }
 #endif
@@ -362,8 +359,8 @@ void RosenRenderCheckbox::DrawBorder(RSCanvas* canvas, const Offset& origin, con
 void RosenRenderCheckbox::DrawAnimationOffToOn(
     SkCanvas* canvas, const Offset& origin, const SkPaint& paint, const SkPaint& shadowPaint) const
 #else
-void RosenRenderCheckbox::DrawAnimationOffToOn(RSCanvas* canvas, const Offset& origin,
-    const RSPen& pen, const RSPen& shadowPen) const
+void RosenRenderCheckbox::DrawAnimationOffToOn(
+    RSCanvas* canvas, const Offset& origin, const RSPen& pen, const RSPen& shadowPen) const
 #endif
 {
 #ifndef USE_ROSEN_DRAWING
@@ -448,8 +445,8 @@ void RosenRenderCheckbox::DrawAnimationOffToOn(RSCanvas* canvas, const Offset& o
 void RosenRenderCheckbox::DrawAnimationOnToOff(
     SkCanvas* canvas, const Offset& origin, const SkPaint& paint, const SkPaint& shadowPaint) const
 #else
-void RosenRenderCheckbox::DrawAnimationOnToOff(RSCanvas* canvas, const Offset& origin,
-    const RSPen& pen, const RSPen& shadowPen) const
+void RosenRenderCheckbox::DrawAnimationOnToOff(
+    RSCanvas* canvas, const Offset& origin, const RSPen& pen, const RSPen& shadowPen) const
 #endif
 {
     if (shapeScale_ == DEFAULT_MIN_CHECKBOX_SHAPE_SCALE) {
@@ -542,8 +539,7 @@ void RosenRenderCheckbox::DrawFocusBorder(RenderContext& context, const Offset& 
     pen.SetColor(FOCUS_BORDER_COLOR);
     pen.SetWidth(NormalizeToPx(FOCUS_BORDER_WIDTH));
     pen.SetAntiAlias(true);
-    RSRoundRect rRect(
-        RSRect(0, 0, focusBorderWidth, focusBorderHeight), focusRadius, focusRadius);
+    RSRoundRect rRect(RSRect(0, 0, focusBorderWidth, focusBorderHeight), focusRadius, focusRadius);
     rRect.Offset(offset.GetX() - NormalizeToPx(FOCUS_PADDING + FOCUS_BORDER_WIDTH / 2),
         offset.GetY() - NormalizeToPx(FOCUS_PADDING + FOCUS_BORDER_WIDTH / 2));
     canvas->AttachPen(pen);
@@ -564,8 +560,10 @@ void RosenRenderCheckbox::DrawTouchBoard(const Offset& offset, RenderContext& co
     if (pipelineContext) {
         dipScale = pipelineContext->GetDipScale();
     }
-    RosenUniversalPainter::DrawRRectBackground(canvas, RRect::MakeRRect(Rect(offset.GetX(), offset.GetY(),
-        width_, height_), Radius(NormalizeToPx(PRESS_BORDER_RADIUS))), PRESS_COLOR, dipScale);
+    RosenUniversalPainter::DrawRRectBackground(canvas,
+        RRect::MakeRRect(
+            Rect(offset.GetX(), offset.GetY(), width_, height_), Radius(NormalizeToPx(PRESS_BORDER_RADIUS))),
+        PRESS_COLOR, dipScale);
 }
 
 void RosenRenderCheckbox::DrawHoverBoard(const Offset& offset, RenderContext& context)
@@ -576,8 +574,8 @@ void RosenRenderCheckbox::DrawHoverBoard(const Offset& offset, RenderContext& co
         return;
     }
     Size hoverSize = Size(width_, height_);
-    RosenUniversalPainter::DrawHoverBackground(canvas, Rect(offset, hoverSize), HOVER_COLOR,
-        NormalizeToPx(HOVER_BORDER_RADIUS));
+    RosenUniversalPainter::DrawHoverBackground(
+        canvas, Rect(offset, hoverSize), HOVER_COLOR, NormalizeToPx(HOVER_BORDER_RADIUS));
 }
 
 } // namespace OHOS::Ace

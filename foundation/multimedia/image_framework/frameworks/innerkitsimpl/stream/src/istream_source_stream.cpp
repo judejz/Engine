@@ -40,8 +40,7 @@ IstreamSourceStream::~IstreamSourceStream()
 
 std::unique_ptr<IstreamSourceStream> IstreamSourceStream::CreateSourceStream(unique_ptr<istream> inputStream)
 {
-    if ((inputStream == nullptr) || (inputStream->rdbuf() == nullptr) ||
-        inputStream.get() == nullptr) {
+    if ((inputStream == nullptr) || (inputStream->rdbuf() == nullptr) || inputStream.get() == nullptr) {
         IMAGE_LOGE("[IstreamSourceStream]input parameter exception.");
         return nullptr;
     }
@@ -59,7 +58,7 @@ std::unique_ptr<IstreamSourceStream> IstreamSourceStream::CreateSourceStream(uni
     return make_unique<IstreamSourceStream>(move(inputStream), streamSize, original, offset);
 }
 
-bool IstreamSourceStream::Read(uint32_t desiredSize, DataStreamBuffer &outData)
+bool IstreamSourceStream::Read(uint32_t desiredSize, DataStreamBuffer& outData)
 {
     if (desiredSize == 0) {
         IMAGE_LOGE("[IstreamSourceStream]read stream input parameter exception.");
@@ -73,7 +72,7 @@ bool IstreamSourceStream::Read(uint32_t desiredSize, DataStreamBuffer &outData)
     return true;
 }
 
-bool IstreamSourceStream::Peek(uint32_t desiredSize, DataStreamBuffer &outData)
+bool IstreamSourceStream::Peek(uint32_t desiredSize, DataStreamBuffer& outData)
 {
     if (desiredSize == 0) {
         IMAGE_LOGE("[IstreamSourceStream]peek stream input parameter exception.");
@@ -87,11 +86,12 @@ bool IstreamSourceStream::Peek(uint32_t desiredSize, DataStreamBuffer &outData)
     return true;
 }
 
-bool IstreamSourceStream::Read(uint32_t desiredSize, uint8_t *outBuffer, uint32_t bufferSize, uint32_t &readSize)
+bool IstreamSourceStream::Read(uint32_t desiredSize, uint8_t* outBuffer, uint32_t bufferSize, uint32_t& readSize)
 {
     if (desiredSize == 0 || outBuffer == nullptr || desiredSize > bufferSize) {
         IMAGE_LOGE("[IstreamSourceStream]input the parameter exception, desiredSize:%{public}u,"
-            "bufferSize:%{public}u.", desiredSize, bufferSize);
+                   "bufferSize:%{public}u.",
+            desiredSize, bufferSize);
         return false;
     }
     if (!GetData(desiredSize, outBuffer, bufferSize, readSize)) {
@@ -102,11 +102,12 @@ bool IstreamSourceStream::Read(uint32_t desiredSize, uint8_t *outBuffer, uint32_
     return true;
 }
 
-bool IstreamSourceStream::Peek(uint32_t desiredSize, uint8_t *outBuffer, uint32_t bufferSize, uint32_t &readSize)
+bool IstreamSourceStream::Peek(uint32_t desiredSize, uint8_t* outBuffer, uint32_t bufferSize, uint32_t& readSize)
 {
     if (desiredSize == 0 || outBuffer == nullptr || desiredSize > bufferSize) {
         IMAGE_LOGE("[IstreamSourceStream]input the parameter exception, desiredSize:%{public}u,"
-            "bufferSize:%{public}u.", desiredSize, bufferSize);
+                   "bufferSize:%{public}u.",
+            desiredSize, bufferSize);
         return false;
     }
     if (!GetData(desiredSize, outBuffer, bufferSize, readSize)) {
@@ -121,7 +122,8 @@ bool IstreamSourceStream::Seek(uint32_t position)
 {
     if (position > streamSize_) {
         IMAGE_LOGE("[IstreamSourceStream]Seek the position error, position:%{public}u,"
-            "streamSize_:%{public}zu.", position, streamSize_);
+                   "streamSize_:%{public}zu.",
+            position, streamSize_);
         return false;
     }
     size_t targetPosition = position + streamOriginalOffset_;
@@ -135,17 +137,18 @@ uint32_t IstreamSourceStream::Tell()
     return streamOffset_;
 }
 
-bool IstreamSourceStream::GetData(uint32_t desiredSize, uint8_t *outBuffer, uint32_t bufferSize, uint32_t &readSize)
+bool IstreamSourceStream::GetData(uint32_t desiredSize, uint8_t* outBuffer, uint32_t bufferSize, uint32_t& readSize)
 {
     if (streamSize_ == 0 || streamOffset_ >= streamSize_) {
         IMAGE_LOGE("[IstreamSourceStream]get source data fail. streamSize:%{public}zu,"
-            "streamOffset:%{public}zu.", streamSize_, streamOffset_);
+                   "streamOffset:%{public}zu.",
+            streamSize_, streamOffset_);
         return false;
     }
     if (desiredSize > (streamSize_ - streamOffset_)) {
         desiredSize = (streamSize_ - streamOffset_);
     }
-    if (!inputStream_->read(reinterpret_cast<char *>(outBuffer), desiredSize)) {
+    if (!inputStream_->read(reinterpret_cast<char*>(outBuffer), desiredSize)) {
         IMAGE_LOGE("[IstreamSourceStream]read the inputstream fail.");
         return false;
     }
@@ -153,11 +156,12 @@ bool IstreamSourceStream::GetData(uint32_t desiredSize, uint8_t *outBuffer, uint
     return true;
 }
 
-bool IstreamSourceStream::GetData(uint32_t desiredSize, DataStreamBuffer &outData)
+bool IstreamSourceStream::GetData(uint32_t desiredSize, DataStreamBuffer& outData)
 {
     if (streamSize_ == 0 || streamOffset_ >= streamSize_) {
         IMAGE_LOGE("[IstreamSourceStream]get source data fail. streamSize:%{public}zu,"
-            "streamOffset:%{public}zu.", streamSize_, streamOffset_);
+                   "streamOffset:%{public}zu.",
+            streamSize_, streamOffset_);
         return false;
     }
 
@@ -166,7 +170,7 @@ bool IstreamSourceStream::GetData(uint32_t desiredSize, DataStreamBuffer &outDat
         return false;
     }
     ResetReadBuffer();
-    databuffer_ = static_cast<uint8_t *>(malloc(desiredSize));
+    databuffer_ = static_cast<uint8_t*>(malloc(desiredSize));
     if (databuffer_ == nullptr) {
         IMAGE_LOGE("[IstreamSourceStream]malloc the output data buffer fail.");
         return false;
@@ -176,7 +180,7 @@ bool IstreamSourceStream::GetData(uint32_t desiredSize, DataStreamBuffer &outDat
         desiredSize = (streamSize_ - streamOffset_);
     }
     inputStream_->seekg(streamOffset_);
-    if (!inputStream_->read(reinterpret_cast<char *>(databuffer_), desiredSize)) {
+    if (!inputStream_->read(reinterpret_cast<char*>(databuffer_), desiredSize)) {
         IMAGE_LOGE("[IstreamSourceStream]read the inputstream fail.");
         free(databuffer_);
         databuffer_ = nullptr;
@@ -192,7 +196,7 @@ size_t IstreamSourceStream::GetStreamSize()
     return streamSize_;
 }
 
-uint8_t *IstreamSourceStream::GetDataPtr()
+uint8_t* IstreamSourceStream::GetDataPtr()
 {
     return nullptr;
 }

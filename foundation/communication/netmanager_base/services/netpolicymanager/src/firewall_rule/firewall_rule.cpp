@@ -42,14 +42,14 @@ FirewallRule::FirewallRule(uint32_t chainType)
 
 FirewallRule::~FirewallRule() = default;
 
-const std::vector<uint32_t> &FirewallRule::GetAllowedList() const
+const std::vector<uint32_t>& FirewallRule::GetAllowedList() const
 {
     return allowedList_;
 }
 
-void FirewallRule::SetAllowedList(const std::vector<uint32_t> &uids, uint32_t rule)
+void FirewallRule::SetAllowedList(const std::vector<uint32_t>& uids, uint32_t rule)
 {
-    for (auto &uid : uids) {
+    for (auto& uid : uids) {
         SetAllowedList(uid, rule);
     }
     netsys_->FirewallSetUidRule(chainType_, uids, rule);
@@ -71,9 +71,9 @@ void FirewallRule::SetAllowedList(uint32_t uid, uint32_t rule)
     }
 }
 
-void FirewallRule::SetAllowedList(const std::set<uint32_t> &uids)
+void FirewallRule::SetAllowedList(const std::set<uint32_t>& uids)
 {
-    for (const auto &it : uids) {
+    for (const auto& it : uids) {
         if (std::find(allowedList_.begin(), allowedList_.end(), it) == allowedList_.end()) {
             allowedList_.push_back(it);
         }
@@ -95,7 +95,7 @@ void FirewallRule::ClearAllowedList()
     netsys_->FirewallSetUidsAllowedListChain(chainType_, allowedList_);
 }
 
-const std::vector<uint32_t> &FirewallRule::GetDeniedList() const
+const std::vector<uint32_t>& FirewallRule::GetDeniedList() const
 {
     return deniedList_;
 }
@@ -113,12 +113,12 @@ void FirewallRule::SetDeniedList(uint32_t uid, uint32_t rule)
             }
         }
     }
-    netsys_->FirewallSetUidRule(chainType_, {uid}, rule);
+    netsys_->FirewallSetUidRule(chainType_, { uid }, rule);
 }
 
-void FirewallRule::SetDeniedList(const std::vector<uint32_t> &uids)
+void FirewallRule::SetDeniedList(const std::vector<uint32_t>& uids)
 {
-    for (const auto &it : uids) {
+    for (const auto& it : uids) {
         if (std::find(deniedList_.begin(), deniedList_.end(), it) == deniedList_.end()) {
             deniedList_.push_back(it);
         }
@@ -140,7 +140,7 @@ void FirewallRule::ClearDeniedList()
 
 void FirewallRule::SetUidFirewallRule(uint uid, bool isAllowed)
 {
-    netsys_->FirewallSetUidRule(chainType_, {uid}, isAllowed ? FIREWALL_RULE_ALLOW : FIREWALL_RULE_DENY);
+    netsys_->FirewallSetUidRule(chainType_, { uid }, isAllowed ? FIREWALL_RULE_ALLOW : FIREWALL_RULE_DENY);
 }
 
 void FirewallRule::EnableFirewall(bool enable)

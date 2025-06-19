@@ -28,20 +28,20 @@ class PluginManager {
 public:
     ~PluginManager();
 
-    static PluginManager *GetInstance()
+    static PluginManager* GetInstance()
     {
         return &PluginManager::pluginmanager_;
     }
 
-    void SetNativeXComponent(std::string &id, OH_NativeXComponent *nativeXComponent);
-    PluginRender *GetRender(std::string &id);
+    void SetNativeXComponent(std::string& id, OH_NativeXComponent* nativeXComponent);
+    PluginRender* GetRender(std::string& id);
     void Export(napi_env env, napi_value exports);
 
 private:
     static PluginManager pluginmanager_;
 
-    std::unordered_map<std::string, OH_NativeXComponent *> nativeXComponentMap_;
-    std::unordered_map<std::string, PluginRender *> pluginrendermap_;
+    std::unordered_map<std::string, OH_NativeXComponent*> nativeXComponentMap_;
+    std::unordered_map<std::string, PluginRender*> pluginrendermap_;
 };
 } // namespace OHOS
 #endif // PLUGIN_MANAGER_H

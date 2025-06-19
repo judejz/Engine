@@ -24,13 +24,12 @@
 
 namespace OHOS {
 namespace DistributedKv {
-DataMgrServiceProxy::DataMgrServiceProxy(const sptr<IRemoteObject> &impl)
-    : IRemoteProxy<IKvStoreDataService>(impl)
+DataMgrServiceProxy::DataMgrServiceProxy(const sptr<IRemoteObject>& impl) : IRemoteProxy<IKvStoreDataService>(impl)
 {
     ZLOGI("init data service proxy.");
 }
 
-sptr<IRemoteObject> DataMgrServiceProxy::GetFeatureInterface(const std::string &name)
+sptr<IRemoteObject> DataMgrServiceProxy::GetFeatureInterface(const std::string& name)
 {
     ZLOGI("%s", name.c_str());
     MessageParcel data;
@@ -61,7 +60,7 @@ sptr<IRemoteObject> DataMgrServiceProxy::GetFeatureInterface(const std::string &
     return remoteObject;
 }
 
-Status DataMgrServiceProxy::RegisterClientDeathObserver(const AppId &appId, sptr<IRemoteObject> observer)
+Status DataMgrServiceProxy::RegisterClientDeathObserver(const AppId& appId, sptr<IRemoteObject> observer)
 {
     MessageParcel data;
     MessageParcel reply;
@@ -93,8 +92,8 @@ Status DataMgrServiceProxy::RegisterClientDeathObserver(const AppId &appId, sptr
     return static_cast<Status>(reply.ReadInt32());
 }
 
-int32_t DataMgrServiceProxy::ClearAppStorage(const std::string &bundleName, int32_t userId, int32_t appIndex,
-    int32_t tokenId)
+int32_t DataMgrServiceProxy::ClearAppStorage(
+    const std::string& bundleName, int32_t userId, int32_t appIndex, int32_t tokenId)
 {
     MessageParcel data;
     MessageParcel reply;
@@ -117,5 +116,5 @@ int32_t DataMgrServiceProxy::ClearAppStorage(const std::string &bundleName, int3
     }
     return static_cast<Status>(reply.ReadInt32());
 }
-}  // namespace DistributedKv
-}  // namespace OHOS
+} // namespace DistributedKv
+} // namespace OHOS

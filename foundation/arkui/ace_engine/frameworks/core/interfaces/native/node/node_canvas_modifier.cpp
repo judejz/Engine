@@ -22,7 +22,7 @@ namespace OHOS::Ace::NG::NodeModifier {
 
 void SetCanvasOnReady(ArkUINodeHandle node, void* extraParam)
 {
-    auto *frameNode = reinterpret_cast<FrameNode *>(node);
+    auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_VOID(frameNode);
     auto onChange = []() {
         ArkUINodeEvent event;

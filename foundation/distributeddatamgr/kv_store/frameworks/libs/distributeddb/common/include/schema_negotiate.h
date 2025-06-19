@@ -39,29 +39,30 @@ using RelationalSyncStrategy = std::map<std::string, SyncStrategy, CaseInsensiti
 class SchemaNegotiate {
 public:
     // The remoteSchemaType may beyond local SchemaType definition
-    static SyncOpinion MakeLocalSyncOpinion(const SchemaObject &localSchema, const std::string &remoteSchema,
-        uint8_t remoteSchemaType);
+    static SyncOpinion MakeLocalSyncOpinion(
+        const SchemaObject& localSchema, const std::string& remoteSchema, uint8_t remoteSchemaType);
 
     // The remoteOpinion.checkOnReceive is ignored
-    static SyncStrategy ConcludeSyncStrategy(const SyncOpinion &localOpinion, const SyncOpinion &remoteOpinion);
+    static SyncStrategy ConcludeSyncStrategy(const SyncOpinion& localOpinion, const SyncOpinion& remoteOpinion);
 
-    static RelationalSyncOpinion MakeLocalSyncOpinion(const RelationalSchemaObject &localSchema,
-        const std::string &remoteSchema, uint8_t remoteSchemaType);
+    static RelationalSyncOpinion MakeLocalSyncOpinion(
+        const RelationalSchemaObject& localSchema, const std::string& remoteSchema, uint8_t remoteSchemaType);
 
     // The remoteOpinion.checkOnReceive is ignored
-    static RelationalSyncStrategy ConcludeSyncStrategy(const RelationalSyncOpinion &localOpinion,
-        const RelationalSyncOpinion &remoteOpinion);
+    static RelationalSyncStrategy ConcludeSyncStrategy(
+        const RelationalSyncOpinion& localOpinion, const RelationalSyncOpinion& remoteOpinion);
 
-    static uint32_t CalculateParcelLen(const RelationalSyncOpinion &opinions);
-    static int SerializeData(const RelationalSyncOpinion &opinions, Parcel &parcel);
-    static int DeserializeData(Parcel &parcel, RelationalSyncOpinion &opinion);
+    static uint32_t CalculateParcelLen(const RelationalSyncOpinion& opinions);
+    static int SerializeData(const RelationalSyncOpinion& opinions, Parcel& parcel);
+    static int DeserializeData(Parcel& parcel, RelationalSyncOpinion& opinion);
+
 private:
     SchemaNegotiate() = default;
     ~SchemaNegotiate() = default;
 
-    static RelationalSyncOpinion MakeOpinionEachTable(const RelationalSchemaObject &localSchema,
-        const RelationalSchemaObject &remoteSchema);
+    static RelationalSyncOpinion MakeOpinionEachTable(
+        const RelationalSchemaObject& localSchema, const RelationalSchemaObject& remoteSchema);
 };
-}
+} // namespace DistributedDB
 
 #endif // SCHEMA_NEGOTIATE_H

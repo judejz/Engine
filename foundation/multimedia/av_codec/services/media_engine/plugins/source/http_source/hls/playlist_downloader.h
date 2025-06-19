@@ -28,7 +28,7 @@ namespace HttpPlugin {
 struct PlayInfo {
     std::string url_;
     double duration_;
-    int64_t startTimePos_ {0};
+    int64_t startTimePos_ { 0 };
 };
 struct PlayListChangeCallback {
     virtual ~PlayListChangeCallback() = default;
@@ -75,8 +75,8 @@ public:
 
 protected:
     bool SaveData(uint8_t* data, uint32_t len);
-    static void OnDownloadStatus(DownloadStatus status, std::shared_ptr<Downloader>&,
-                          std::shared_ptr<DownloadRequest>& request);
+    static void OnDownloadStatus(
+        DownloadStatus status, std::shared_ptr<Downloader>&, std::shared_ptr<DownloadRequest>& request);
     void DoOpen(const std::string& url);
     void DoOpenNative(const std::string& url);
     void SaveHttpHeader(const std::map<std::string, std::string>& httpHeader);
@@ -91,18 +91,18 @@ protected:
     DataSaveFunc dataSave_;
     StatusCallbackFunc statusCallback_;
     std::string playList_;
-    bool startedDownloadStatus_ {false};
+    bool startedDownloadStatus_ { false };
     std::map<std::string, std::string> httpHeader_ {};
-    int32_t fd_ {-1};
-    int64_t offset_ {0};
-    uint64_t size_ {0};
-    uint64_t fileSize_ {0};
-    Seekable seekable_ {Seekable::SEEKABLE};
-    uint64_t position_ {0};
-    std::atomic<bool> isInterruptNeeded_{false};
+    int32_t fd_ { -1 };
+    int64_t offset_ { 0 };
+    uint64_t size_ { 0 };
+    uint64_t fileSize_ { 0 };
+    Seekable seekable_ { Seekable::SEEKABLE };
+    uint64_t position_ { 0 };
+    std::atomic<bool> isInterruptNeeded_ { false };
 };
-}
-}
-}
-}
+} // namespace HttpPlugin
+} // namespace Plugins
+} // namespace Media
+} // namespace OHOS
 #endif

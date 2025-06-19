@@ -15,10 +15,10 @@
 #include "graph.h"
 namespace OHOS {
 namespace UDMF {
-Graph::Graph(uint32_t vertexNum):vertexNum_(vertexNum)
+Graph::Graph(uint32_t vertexNum) : vertexNum_(vertexNum)
 {
     for (uint32_t node = 0; node < vertexNum_; node++) {
-        adjList_.push_back({node, nullptr});
+        adjList_.push_back({ node, nullptr });
     }
     visited_.resize(vertexNum_);
     fill(visited_.begin(), visited_.end(), 0);
@@ -26,7 +26,7 @@ Graph::Graph(uint32_t vertexNum):vertexNum_(vertexNum)
 
 void Graph::AddEdge(uint32_t start, uint32_t end)
 {
-    EdgeNode *edge = new EdgeNode;  // add new edge
+    EdgeNode* edge = new EdgeNode; // add new edge
     edge->adjIndex = end;
     edge->next = adjList_[start].firstEdge;
     adjList_[start].firstEdge = edge;
@@ -39,7 +39,7 @@ bool Graph::Dfs(uint32_t startNode, Action action, bool isInit)
         fill(visited_.begin(), visited_.end(), 0);
     }
     std::stack<uint32_t> nodes;
-    EdgeNode *edge = nullptr;
+    EdgeNode* edge = nullptr;
     visited_[startNode] = 1;
     nodes.push(startNode);
     if (action(adjList_[startNode].value)) {
@@ -61,7 +61,7 @@ bool Graph::Dfs(uint32_t startNode, Action action, bool isInit)
                 edge = edge->next;
             }
         }
-        visited_[nodes.top()] = 2;  // 2: all edge of the adj is visited.
+        visited_[nodes.top()] = 2; // 2: all edge of the adj is visited.
         nodes.pop();
     }
     return true;

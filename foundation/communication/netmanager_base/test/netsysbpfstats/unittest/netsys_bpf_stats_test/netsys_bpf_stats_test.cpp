@@ -45,11 +45,11 @@ static constexpr uint32_t TEST_BYTES0 = 11;
 static constexpr uint32_t STATS_TYPE_INVALID_VALUE = 4;
 static constexpr uint64_t TEST_COOKIE1 = 1;
 static constexpr uint64_t TEST_NET_NS = 1;
-static constexpr const char *TEST_IFACE_NAME_WLAN0 = "wlan0";
-static constexpr const char *TEST_IFACE_NAME_LO = "lo";
-static constexpr const char *TEST_IFACE_NAME_DUMMY0 = "dummy0";
-static constexpr const char *BFP_NAME_NETSYS_PATH = "/system/etc/bpf/netsys.o";
-static constexpr const char *TEST_BFP_NAME_NETSYS_PATH = "/data/netsys.o";
+static constexpr const char* TEST_IFACE_NAME_WLAN0 = "wlan0";
+static constexpr const char* TEST_IFACE_NAME_LO = "lo";
+static constexpr const char* TEST_IFACE_NAME_DUMMY0 = "dummy0";
+static constexpr const char* BFP_NAME_NETSYS_PATH = "/system/etc/bpf/netsys.o";
+static constexpr const char* TEST_BFP_NAME_NETSYS_PATH = "/data/netsys.o";
 
 using namespace testing::ext;
 
@@ -205,7 +205,7 @@ HWTEST_F(NetsysBpfStatsTest, LoadAndIfaceStats, TestSize.Level1)
     auto r = ifaceStatsMap.Clear(keys);
     EXPECT_EQ(r, NETSYS_SUCCESS);
 
-    iface_stats_value ifaceStats = {0};
+    iface_stats_value ifaceStats = { 0 };
     ifaceStats.rxBytes = TEST_BYTES0;
     ifaceStats.rxPackets = TEST_BYTES0;
     ifaceStats.txBytes = TEST_BYTES0;
@@ -243,18 +243,18 @@ HWTEST_F(NetsysBpfStatsTest, LoadAndUidIfaceStats, TestSize.Level1)
     BpfMapper<app_uid_if_stats_key, app_uid_if_stats_value> uidIfaceStatsMap(APP_UID_IF_STATS_MAP_PATH, BPF_ANY);
     EXPECT_TRUE(uidIfaceStatsMap.IsValid());
 
-    app_uid_if_stats_value value = {0};
+    app_uid_if_stats_value value = { 0 };
     value.rxBytes = TEST_BYTES0;
     value.rxPackets = TEST_BYTES0;
     value.txBytes = TEST_BYTES0;
     value.txPackets = TEST_BYTES0;
-    app_uid_if_stats_key key1 = {0};
+    app_uid_if_stats_key key1 = { 0 };
     key1.ifIndex = TEST_UID_IF1;
     key1.uId = TEST_UID1;
     auto ret = uidIfaceStatsMap.Write(key1, value, BPF_ANY);
     EXPECT_EQ(ret, NETSYS_SUCCESS);
 
-    app_uid_if_stats_key key2 = {0};
+    app_uid_if_stats_key key2 = { 0 };
     key2.ifIndex = TEST_UID_IF2;
     key2.uId = TEST_UID2;
     ret = uidIfaceStatsMap.Write(key2, value, BPF_ANY);
@@ -302,12 +302,12 @@ HWTEST_F(NetsysBpfStatsTest, DeleteStatsInfoTest001, TestSize.Level1)
     BpfMapper<app_uid_if_stats_key, app_uid_if_stats_value> uidIfStatsMap(APP_UID_IF_STATS_MAP_PATH, BPF_ANY);
     EXPECT_TRUE(uidIfStatsMap.IsValid());
 
-    app_uid_if_stats_value value = {0};
+    app_uid_if_stats_value value = { 0 };
     value.rxBytes = TEST_BYTES0;
     value.rxPackets = TEST_BYTES0;
     value.txBytes = TEST_BYTES0;
     value.txPackets = TEST_BYTES0;
-    app_uid_if_stats_key key1 = {0};
+    app_uid_if_stats_key key1 = { 0 };
     key1.ifIndex = TEST_UID_IF1;
     key1.uId = TEST_UID1;
     auto ret = uidIfStatsMap.Write(key1, value, BPF_ANY);
@@ -322,18 +322,18 @@ HWTEST_F(NetsysBpfStatsTest, GetAllStatsInfoTest001, TestSize.Level1)
     BpfMapper<app_uid_if_stats_key, app_uid_if_stats_value> uidIfStatsMap(APP_UID_IF_STATS_MAP_PATH, BPF_ANY);
     EXPECT_TRUE(uidIfStatsMap.IsValid());
 
-    app_uid_if_stats_value value = {0};
+    app_uid_if_stats_value value = { 0 };
     value.rxBytes = TEST_BYTES0;
     value.rxPackets = TEST_BYTES0;
     value.txBytes = TEST_BYTES0;
     value.txPackets = TEST_BYTES0;
-    app_uid_if_stats_key key1 = {0};
+    app_uid_if_stats_key key1 = { 0 };
     key1.ifIndex = TEST_UID_IF1;
     key1.uId = TEST_UID1;
     auto ret = uidIfStatsMap.Write(key1, value, BPF_ANY);
     EXPECT_EQ(ret, NETSYS_SUCCESS);
 
-    app_uid_if_stats_key key2 = {0};
+    app_uid_if_stats_key key2 = { 0 };
     key2.ifIndex = TEST_UID_IF2;
     key2.uId = TEST_UID2;
     ret = uidIfStatsMap.Write(key2, value, BPF_ANY);
@@ -349,18 +349,18 @@ HWTEST_F(NetsysBpfStatsTest, GetAllSimStatsInfo001, TestSize.Level1)
     BpfMapper<app_uid_sim_stats_key, app_uid_sim_stats_value> uidSimStatsMap(APP_UID_SIM_STATS_MAP_PATH, BPF_ANY);
     EXPECT_TRUE(uidSimStatsMap.IsValid());
 
-    app_uid_sim_stats_value value = {0};
+    app_uid_sim_stats_value value = { 0 };
     value.rxBytes = TEST_BYTES0;
     value.rxPackets = TEST_BYTES0;
     value.txBytes = TEST_BYTES0;
     value.txPackets = TEST_BYTES0;
-    app_uid_sim_stats_key key1 = {0};
+    app_uid_sim_stats_key key1 = { 0 };
     key1.ifIndex = TEST_UID_IF1;
     key1.uId = TEST_UID1;
     auto ret = uidSimStatsMap.Write(key1, value, BPF_ANY);
     EXPECT_EQ(ret, NETSYS_SUCCESS);
 
-    app_uid_sim_stats_key key2 = {0};
+    app_uid_sim_stats_key key2 = { 0 };
     key2.ifIndex = TEST_UID_IF2;
     key2.uId = TEST_UID2;
     ret = uidSimStatsMap.Write(key2, value, BPF_ANY);
@@ -378,7 +378,7 @@ HWTEST_F(NetsysBpfStatsTest, SockNetnsMapTest001, TestSize.Level1)
     EXPECT_TRUE(sockNetnsMap.IsValid());
 
     auto keys = sockNetnsMap.GetAllKeys();
-    for (const auto &k : keys) {
+    for (const auto& k : keys) {
         sock_netns_value v = {};
         EXPECT_EQ(sockNetnsMap.Read(k, v), NETSYS_SUCCESS);
     }

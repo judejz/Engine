@@ -17,9 +17,9 @@
 #include "avcodec_log.h"
 
 namespace {
-    constexpr OHOS::HiviewDFX::HiLogLabel LABEL = {LOG_CORE, LOG_DOMAIN_FRAMEWORK, "TaskThread"};
-    constexpr uint8_t LOGD_FREQUENCY = 100;
-}
+constexpr OHOS::HiviewDFX::HiLogLabel LABEL = { LOG_CORE, LOG_DOMAIN_FRAMEWORK, "TaskThread" };
+constexpr uint8_t LOGD_FREQUENCY = 100;
+} // namespace
 namespace OHOS {
 namespace MediaAVCodec {
 TaskThread::TaskThread(std::string_view name) : name_(name), runningState_(RunningState::STOPPED), loop_(nullptr)
@@ -153,8 +153,8 @@ void TaskThread::Run()
         AVCODEC_LOGE("task %{public}s set name failed", name_.data());
     }
     for (;;) {
-        AVCODEC_LOGD_LIMIT(LOGD_FREQUENCY, "task %{public}s is running on state : %{public}d",
-            name_.data(), runningState_.load());
+        AVCODEC_LOGD_LIMIT(
+            LOGD_FREQUENCY, "task %{public}s is running on state : %{public}d", name_.data(), runningState_.load());
         if (runningState_.load() == RunningState::STARTED) {
             handler_();
         }
@@ -164,7 +164,7 @@ void TaskThread::Run()
             syncCond_.notify_all();
             constexpr int timeoutMs = 500;
             syncCond_.wait_for(lock, std::chrono::milliseconds(timeoutMs),
-                               [this] { return runningState_.load() != RunningState::PAUSED; });
+                [this] { return runningState_.load() != RunningState::PAUSED; });
         }
         if (runningState_.load() == RunningState::STOPPING || runningState_.load() == RunningState::STOPPED) {
             runningState_ = RunningState::STOPPED;

@@ -47,7 +47,7 @@ class NetPolicyRule : public NetPolicyBase {
 public:
     NetPolicyRule();
     void Init();
-    void HandleEvent(int32_t eventId, const std::shared_ptr<PolicyEvent> &policyEvent);
+    void HandleEvent(int32_t eventId, const std::shared_ptr<PolicyEvent>& policyEvent);
 
     /**
      * Transform policy to rule and netsys-control.
@@ -71,7 +71,7 @@ public:
      * @permission ohos.permission.CONNECTIVITY_INTERNAL
      * @systemapi Hide this for inner system use.
      */
-    int32_t IsUidNetAllowed(uint32_t uid, bool metered, bool &isAllowed);
+    int32_t IsUidNetAllowed(uint32_t uid, bool metered, bool& isAllowed);
 
     /**
      * Get the network policy of the specified UID.
@@ -83,7 +83,7 @@ public:
      * @permission ohos.permission.CONNECTIVITY_INTERNAL
      * @systemapi Hide this for inner system use.
      */
-    int32_t GetPolicyByUid(uint32_t uid, uint32_t &policy);
+    int32_t GetPolicyByUid(uint32_t uid, uint32_t& policy);
 
     /**
      * Get the application UIDs of the specified policy.
@@ -95,7 +95,7 @@ public:
      * @permission ohos.permission.CONNECTIVITY_INTERNAL
      * @systemapi Hide this for inner system use.
      */
-    int32_t GetUidsByPolicy(uint32_t policy, std::vector<uint32_t> &uids);
+    int32_t GetUidsByPolicy(uint32_t policy, std::vector<uint32_t>& uids);
 
     /**
      * Reset network policies and rules.
@@ -126,7 +126,7 @@ public:
      * @permission ohos.permission.CONNECTIVITY_INTERNAL
      * @systemapi Hide this for inner system use.
      */
-    int32_t GetBackgroundPolicyByUid(uint32_t uid, uint32_t &backgroundPolicyOfUid);
+    int32_t GetBackgroundPolicyByUid(uint32_t uid, uint32_t& backgroundPolicyOfUid);
 
     /**
      * Get the status if apps can use data on background.
@@ -136,12 +136,12 @@ public:
      * @permission ohos.permission.CONNECTIVITY_INTERNAL
      * @systemapi Hide this for inner system use.
      */
-    int32_t GetBackgroundPolicy(bool &backgroundPolicy);
+    int32_t GetBackgroundPolicy(bool& backgroundPolicy);
 
     /**
      * Get the Dump Message object.
      */
-    void GetDumpMessage(std::string &message);
+    void GetDumpMessage(std::string& message);
 
     // When system's mode status is changed, do this function.
     void TransPolicyToRule();
@@ -176,7 +176,7 @@ public:
      * @param status true for allowed, false for disallowed
      * @return Returns 0 success. Otherwise fail, {@link NetPolicyResultCode}.
      */
-    int32_t PolicySetNicTrafficAllowed(const std::vector<std::string> &ifaceNames, bool status);
+    int32_t PolicySetNicTrafficAllowed(const std::vector<std::string>& ifaceNames, bool status);
 
 private:
     void NetsysCtrl(uint32_t uid, uint32_t netsysCtrl);
@@ -233,9 +233,18 @@ private:
      *      4. Process the corresponding operations.
      */
     static inline const std::vector<uint32_t> POLICY_TRANS_MAP = {
-        0b00011000000100000000, 0b10000000000000100010, 0b00010000001000000000, 0b00000010100000010100,
-        0b00000011000000001100, 0b00000010010000001100, 0b01000000001000000000, 0b00000100100000010100,
-        0b00000100010000100010, 0b00000000010000000001, 0b00000001000000100010, 0b00000000000000000001,
+        0b00011000000100000000,
+        0b10000000000000100010,
+        0b00010000001000000000,
+        0b00000010100000010100,
+        0b00000011000000001100,
+        0b00000010010000001100,
+        0b01000000001000000000,
+        0b00000100100000010100,
+        0b00000100010000100010,
+        0b00000000010000000001,
+        0b00000001000000100010,
+        0b00000000000000000001,
     };
 };
 } // namespace NetManagerStandard

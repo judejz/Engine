@@ -27,7 +27,7 @@
 using namespace OHOS::Media::VideoProcessingEngine;
 
 namespace {
-template <typename T>
+template<typename T>
 std::shared_ptr<VideoProcessingNative> Create(OH_VideoProcessing* context)
 {
     return std::make_shared<T>(context);
@@ -38,7 +38,7 @@ const std::unordered_map<int, std::function<std::shared_ptr<VideoProcessingNativ
     { VIDEO_PROCESSING_TYPE_DETAIL_ENHANCER, Create<DetailEnhancerVideoNative> },
 };
 // VPE features end
-}
+} // namespace
 
 VideoProcessing_ErrorCode OH_VideoProcessing::Create(OH_VideoProcessing** instance, int type)
 {
@@ -52,7 +52,7 @@ VideoProcessing_ErrorCode OH_VideoProcessing::Create(OH_VideoProcessing** instan
         return VIDEO_PROCESSING_ERROR_INVALID_PARAMETER;
     }
 
-    OH_VideoProcessing* videoProcessor = new(std::nothrow) OH_VideoProcessing(type);
+    OH_VideoProcessing* videoProcessor = new (std::nothrow) OH_VideoProcessing(type);
     if (videoProcessor == nullptr) {
         VPE_LOGE("Out of memory!");
         return VIDEO_PROCESSING_ERROR_NO_MEMORY;

@@ -65,10 +65,10 @@ RSRoundRect GraphicModifier::MakeRRect(const RSDrawingContext& context) const
     RSRect rect(0, 0, context.width, context.height);
     std::vector<RSPoint> radii(4);
     if (radius_) {
-        radii[RSRoundRect::TOP_LEFT_POS] = {radius_->Get().x_, radius_->Get().x_};
-        radii[RSRoundRect::TOP_RIGHT_POS] = {radius_->Get().y_, radius_->Get().y_};
-        radii[RSRoundRect::BOTTOM_RIGHT_POS] = {radius_->Get().z_, radius_->Get().z_};
-        radii[RSRoundRect::BOTTOM_LEFT_POS] = {radius_->Get().w_, radius_->Get().w_};
+        radii[RSRoundRect::TOP_LEFT_POS] = { radius_->Get().x_, radius_->Get().x_ };
+        radii[RSRoundRect::TOP_RIGHT_POS] = { radius_->Get().y_, radius_->Get().y_ };
+        radii[RSRoundRect::BOTTOM_RIGHT_POS] = { radius_->Get().z_, radius_->Get().z_ };
+        radii[RSRoundRect::BOTTOM_LEFT_POS] = { radius_->Get().w_, radius_->Get().w_ };
     }
     return RSRoundRect(rect, radii);
 }

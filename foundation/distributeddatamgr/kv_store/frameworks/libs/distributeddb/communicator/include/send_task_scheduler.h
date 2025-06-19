@@ -34,7 +34,7 @@ enum class TargetPolicy {
 class SerialBuffer; // Forward Declaration
 
 struct SendTask {
-    SerialBuffer *buffer = nullptr;
+    SerialBuffer* buffer = nullptr;
     std::string dstTarget;
     OnSendEnd onEnd;
     uint32_t frameId = 0u;
@@ -61,27 +61,27 @@ public:
     void Finalize();
 
     // This method for producer, support multiple thread
-    int AddSendTaskIntoSchedule(const SendTask &inTask, Priority inPrio);
+    int AddSendTaskIntoSchedule(const SendTask& inTask, Priority inPrio);
 
     // This method for consumer, not recommend for multiple thread
-    int ScheduleOutSendTask(SendTask &outTask, uint32_t &totalLength);
-    int ScheduleOutSendTask(SendTask &outTask, SendTaskInfo &outTaskInfo, uint32_t &totalLength);
+    int ScheduleOutSendTask(SendTask& outTask, uint32_t& totalLength);
+    int ScheduleOutSendTask(SendTask& outTask, SendTaskInfo& outTaskInfo, uint32_t& totalLength);
 
     // This method for consumer, call ScheduleOutSendTask at least one time before each calling this
     int FinalizeLastScheduleTask();
 
     // These two mothods influence the task that will be schedule out next time
-    int DelayTaskByTarget(const std::string &inTarget);
-    int NoDelayTaskByTarget(const std::string &inTarget);
+    int DelayTaskByTarget(const std::string& inTarget);
+    int NoDelayTaskByTarget(const std::string& inTarget);
 
     uint32_t GetTotalTaskCount() const;
     uint32_t GetNoDelayTaskCount() const;
 
-    void InvalidSendTask(const std::string &target);
+    void InvalidSendTask(const std::string& target);
 
 private:
-    int ScheduleDelayTask(SendTask &outTask, SendTaskInfo &outTaskInfo);
-    int ScheduleNoDelayTask(SendTask &outTask, SendTaskInfo &outTaskInfo);
+    int ScheduleDelayTask(SendTask& outTask, SendTaskInfo& outTaskInfo);
+    int ScheduleNoDelayTask(SendTask& outTask, SendTaskInfo& outTaskInfo);
 
     mutable std::mutex overallMutex_;
     uint32_t curTotalSizeByByte_ = 0;
@@ -102,6 +102,6 @@ private:
     std::string lastScheduleTarget_;
     Priority lastSchedulePriority_ = Priority::LOW;
 };
-}
+} // namespace DistributedDB
 
 #endif

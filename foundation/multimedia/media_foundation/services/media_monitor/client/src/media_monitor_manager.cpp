@@ -24,7 +24,7 @@
 #include "media_monitor_death_recipient.h"
 
 namespace {
-constexpr OHOS::HiviewDFX::HiLogLabel LABEL = {LOG_CORE, LOG_DOMAIN_FOUNDATION, "MediaMonitorManager"};
+constexpr OHOS::HiviewDFX::HiLogLabel LABEL = { LOG_CORE, LOG_DOMAIN_FOUNDATION, "MediaMonitorManager" };
 }
 
 namespace OHOS {
@@ -66,10 +66,9 @@ static const sptr<IMediaMonitor> GetMediaMonitorProxy()
 
         MEDIA_LOG_I("Init g_mmProxy is assigned.");
         pid_t pid = 0;
-        sptr<MediaMonitorDeathRecipient> deathRecipient = new(std::nothrow) MediaMonitorDeathRecipient(pid);
+        sptr<MediaMonitorDeathRecipient> deathRecipient = new (std::nothrow) MediaMonitorDeathRecipient(pid);
         if (deathRecipient != nullptr) {
-            deathRecipient->SetNotifyCb(std::bind(&MediaMonitorManager::MediaMonitorDied,
-                std::placeholders::_1));
+            deathRecipient->SetNotifyCb(std::bind(&MediaMonitorManager::MediaMonitorDied, std::placeholders::_1));
             MEDIA_LOG_I("Register media monitor death recipient");
             bool result = object->AddDeathRecipient(deathRecipient);
             if (!result) {
@@ -91,7 +90,7 @@ void MediaMonitorManager::MediaMonitorDied(pid_t pid)
     g_mmProxy = nullptr;
 }
 
-void MediaMonitorManager::WriteLogMsg(std::shared_ptr<EventBean> &bean)
+void MediaMonitorManager::WriteLogMsg(std::shared_ptr<EventBean>& bean)
 {
     MEDIA_LOG_D("Write event to media monitor");
     sptr<IMediaMonitor> gamp = GetMediaMonitorProxy();
@@ -102,7 +101,7 @@ void MediaMonitorManager::WriteLogMsg(std::shared_ptr<EventBean> &bean)
     gamp->WriteLogMsg(bean);
 }
 
-void MediaMonitorManager::GetAudioRouteMsg(std::map<PerferredType, shared_ptr<MonitorDeviceInfo>> &perferredDevices)
+void MediaMonitorManager::GetAudioRouteMsg(std::map<PerferredType, shared_ptr<MonitorDeviceInfo>>& perferredDevices)
 {
     MEDIA_LOG_D("Get audio route devices");
     sptr<IMediaMonitor> gamp = GetMediaMonitorProxy();
@@ -113,7 +112,7 @@ void MediaMonitorManager::GetAudioRouteMsg(std::map<PerferredType, shared_ptr<Mo
     gamp->GetAudioRouteMsg(perferredDevices);
 }
 
-void MediaMonitorManager::WriteAudioBuffer(const std::string &fileName, void *ptr, size_t size)
+void MediaMonitorManager::WriteAudioBuffer(const std::string& fileName, void* ptr, size_t size)
 {
     if (!dumpEnable_) {
         MEDIA_LOG_D("dump status error return");

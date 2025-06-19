@@ -31,92 +31,92 @@
 namespace DistributedDB {
 class KvStoreDelegateManager final {
 public:
-    DB_API KvStoreDelegateManager(const std::string &appId, const std::string &userId, int32_t instanceId = 0);
-    DB_API KvStoreDelegateManager(const std::string &appId, const std::string &userId, const std::string &subUser,
-        int32_t instanceId = 0);
+    DB_API KvStoreDelegateManager(const std::string& appId, const std::string& userId, int32_t instanceId = 0);
+    DB_API KvStoreDelegateManager(
+        const std::string& appId, const std::string& userId, const std::string& subUser, int32_t instanceId = 0);
     DB_API ~KvStoreDelegateManager();
 
-    KvStoreDelegateManager(const KvStoreDelegateManager &) = delete;
-    KvStoreDelegateManager(KvStoreDelegateManager &&) = delete;
-    KvStoreDelegateManager &operator=(const KvStoreDelegateManager &) = delete;
-    KvStoreDelegateManager &operator=(KvStoreDelegateManager &&) = delete;
+    KvStoreDelegateManager(const KvStoreDelegateManager&) = delete;
+    KvStoreDelegateManager(KvStoreDelegateManager&&) = delete;
+    KvStoreDelegateManager& operator=(const KvStoreDelegateManager&) = delete;
+    KvStoreDelegateManager& operator=(KvStoreDelegateManager&&) = delete;
 
     // Used to set global config of the KvStores, such dataDir, return OK if set config success.
-    DB_API DBStatus SetKvStoreConfig(const KvStoreConfig &kvStoreConfig);
+    DB_API DBStatus SetKvStoreConfig(const KvStoreConfig& kvStoreConfig);
 
     // Used to open or create a KvStore.
     // Return OK and a KvStoreDelegate* if there is no error. else return ERROR and nullptr;
-    DB_API void GetKvStore(const std::string &storeId, const KvStoreDelegate::Option &option,
-        const std::function<void(DBStatus, KvStoreDelegate *)> &callback);
+    DB_API void GetKvStore(const std::string& storeId, const KvStoreDelegate::Option& option,
+        const std::function<void(DBStatus, KvStoreDelegate*)>& callback);
 
     // Used to open or create a KvStore(Natural store).
     // Suggest: Not to use encrypted database in S3 SECE access controlled;
     // Warning: Access controlled prevents access to files so cannot verify passwords,
     // So that a cacheDb with incorrect passwd will be created or opened and lose these data.
-    DB_API void GetKvStore(const std::string &storeId, const KvStoreNbDelegate::Option &option,
-        const std::function<void(DBStatus, KvStoreNbDelegate *)> &callback);
+    DB_API void GetKvStore(const std::string& storeId, const KvStoreNbDelegate::Option& option,
+        const std::function<void(DBStatus, KvStoreNbDelegate*)>& callback);
 
     // Close a KvStore, return OK if close success.
-    DB_API DBStatus CloseKvStore(KvStoreDelegate *kvStore);
+    DB_API DBStatus CloseKvStore(KvStoreDelegate* kvStore);
 
-    DB_API DBStatus CloseKvStore(KvStoreNbDelegate *kvStore);
+    DB_API DBStatus CloseKvStore(KvStoreNbDelegate* kvStore);
 
     // Used to delete a KvStore, return OK if delete success.
-    DB_API DBStatus DeleteKvStore(const std::string &storeId);
+    DB_API DBStatus DeleteKvStore(const std::string& storeId);
 
     // Get the database size.
-    DB_API DBStatus GetKvStoreDiskSize(const std::string &storeId, uint64_t &size);
+    DB_API DBStatus GetKvStoreDiskSize(const std::string& storeId, uint64_t& size);
 
     // Used to set the process userid and appId
-    DB_API static DBStatus SetProcessLabel(const std::string &appId, const std::string &userId);
+    DB_API static DBStatus SetProcessLabel(const std::string& appId, const std::string& userId);
 
     // Set process communicator.
-    DB_API static DBStatus SetProcessCommunicator(const std::shared_ptr<IProcessCommunicator> &inCommunicator);
+    DB_API static DBStatus SetProcessCommunicator(const std::shared_ptr<IProcessCommunicator>& inCommunicator);
 
-    DB_API static void SetKvStoreCorruptionHandler(const KvStoreCorruptionHandler &handler);
+    DB_API static void SetKvStoreCorruptionHandler(const KvStoreCorruptionHandler& handler);
 
     // Get database directory by storeId + appId + userId
-    DB_API static DBStatus GetDatabaseDir(const std::string &storeId, const std::string &appId,
-        const std::string &userId, std::string &directory);
+    DB_API static DBStatus GetDatabaseDir(
+        const std::string& storeId, const std::string& appId, const std::string& userId, std::string& directory);
 
     // Get database directory by storeId
-    DB_API static DBStatus GetDatabaseDir(const std::string &storeId, std::string &directory);
+    DB_API static DBStatus GetDatabaseDir(const std::string& storeId, std::string& directory);
 
-    DB_API static DBStatus SetPermissionCheckCallback(const PermissionCheckCallback &callback);
+    DB_API static DBStatus SetPermissionCheckCallback(const PermissionCheckCallback& callback);
 
-    DB_API static DBStatus SetPermissionCheckCallback(const PermissionCheckCallbackV2 &callback);
+    DB_API static DBStatus SetPermissionCheckCallback(const PermissionCheckCallbackV2& callback);
 
-    DB_API static DBStatus EnableKvStoreAutoLaunch(const std::string &userId, const std::string &appId,
-        const std::string &storeId, const AutoLaunchOption &option, const AutoLaunchNotifier &notifier);
+    DB_API static DBStatus EnableKvStoreAutoLaunch(const std::string& userId, const std::string& appId,
+        const std::string& storeId, const AutoLaunchOption& option, const AutoLaunchNotifier& notifier);
 
-    DB_API static DBStatus DisableKvStoreAutoLaunch(const std::string &userId, const std::string &appId,
-        const std::string &storeId);
-
-    // deprecated
-    DB_API static void SetAutoLaunchRequestCallback(const AutoLaunchRequestCallback &callback);
+    DB_API static DBStatus DisableKvStoreAutoLaunch(
+        const std::string& userId, const std::string& appId, const std::string& storeId);
 
     // deprecated
-    DB_API static std::string GetKvStoreIdentifier(const std::string &userId, const std::string &appId,
-        const std::string &storeId, bool syncDualTupleMode = false);
+    DB_API static void SetAutoLaunchRequestCallback(const AutoLaunchRequestCallback& callback);
 
-    DB_API static DBStatus SetProcessSystemAPIAdapter(const std::shared_ptr<IProcessSystemApiAdapter> &adapter);
+    // deprecated
+    DB_API static std::string GetKvStoreIdentifier(const std::string& userId, const std::string& appId,
+        const std::string& storeId, bool syncDualTupleMode = false);
+
+    DB_API static DBStatus SetProcessSystemAPIAdapter(const std::shared_ptr<IProcessSystemApiAdapter>& adapter);
 
     DB_API static bool IsProcessSystemApiAdapterValid();
 
-    DB_API static void SetStoreStatusNotifier(const StoreStatusNotifier &notifier);
+    DB_API static void SetStoreStatusNotifier(const StoreStatusNotifier& notifier);
 
-    DB_API static DBStatus SetSyncActivationCheckCallback(const SyncActivationCheckCallback &callback);
+    DB_API static DBStatus SetSyncActivationCheckCallback(const SyncActivationCheckCallback& callback);
 
     DB_API static DBStatus NotifyUserChanged();
+
 private:
-
     // Check if the dataDir is safe arg.
-    bool IsDataDirSafe(const std::string &dataDir, std::string &canonicalDir) const;
-    bool GetKvStoreParamCheck(const std::string &storeId, const KvStoreNbDelegate::Option &option,
-        const std::function<void(DBStatus, KvStoreNbDelegate *)> &callback) const;
-    DBStatus SetObserverNotifier(KvStoreNbDelegate *kvStore, const KvStoreNbDelegate::Option &option);
+    bool IsDataDirSafe(const std::string& dataDir, std::string& canonicalDir) const;
+    bool GetKvStoreParamCheck(const std::string& storeId, const KvStoreNbDelegate::Option& option,
+        const std::function<void(DBStatus, KvStoreNbDelegate*)>& callback) const;
+    DBStatus SetObserverNotifier(KvStoreNbDelegate* kvStore, const KvStoreNbDelegate::Option& option);
 
-    const std::string &GetKvStorePath() const;
+    const std::string& GetKvStorePath() const;
     static const std::string DEFAULT_PROCESS_APP_ID;
     static std::mutex communicatorMutex_;
     static std::shared_ptr<IProcessCommunicator> processCommunicator_;

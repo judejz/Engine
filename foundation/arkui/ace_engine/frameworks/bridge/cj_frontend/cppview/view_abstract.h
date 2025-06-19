@@ -108,7 +108,7 @@ enum class CJResponseType : int32_t {
 };
 
 class ACE_EXPORT ViewAbstract : public OHOS::FFI::FFIData {
-DECL_TYPE(ViewAbstract, OHOS::FFI::FFIData)
+    DECL_TYPE(ViewAbstract, OHOS::FFI::FFIData)
 public:
     ViewAbstract() : FFIData() {}
 

@@ -22,7 +22,7 @@
 
 namespace OHOS {
 namespace AudioStandard {
-bool PolicyProviderStub::CheckInterfaceToken(MessageParcel &data)
+bool PolicyProviderStub::CheckInterfaceToken(MessageParcel& data)
 {
     static auto localDescriptor = IPolicyProviderIpc::GetDescriptor();
     auto remoteDescriptor = data.ReadInterfaceToken();
@@ -30,8 +30,7 @@ bool PolicyProviderStub::CheckInterfaceToken(MessageParcel &data)
     return true;
 }
 
-int PolicyProviderStub::OnRemoteRequest(uint32_t code, MessageParcel &data, MessageParcel &reply,
-    MessageOption &option)
+int PolicyProviderStub::OnRemoteRequest(uint32_t code, MessageParcel& data, MessageParcel& reply, MessageOption& option)
 {
     bool ret = CheckInterfaceToken(data);
     CHECK_AND_RETURN_RET(ret, AUDIO_ERR);
@@ -58,7 +57,7 @@ int PolicyProviderStub::OnRemoteRequest(uint32_t code, MessageParcel &data, Mess
     }
 }
 
-int32_t PolicyProviderStub::HandleGetProcessDeviceInfo(MessageParcel &data, MessageParcel &reply)
+int32_t PolicyProviderStub::HandleGetProcessDeviceInfo(MessageParcel& data, MessageParcel& reply)
 {
     AudioProcessConfig config;
     int32_t ret = ProcessConfig::ReadConfigFromParcel(config, data);
@@ -70,7 +69,7 @@ int32_t PolicyProviderStub::HandleGetProcessDeviceInfo(MessageParcel &data, Mess
     return AUDIO_OK;
 }
 
-int32_t PolicyProviderStub::HandleInitSharedVolume(MessageParcel &data, MessageParcel &reply)
+int32_t PolicyProviderStub::HandleInitSharedVolume(MessageParcel& data, MessageParcel& reply)
 {
     (void)data;
     std::shared_ptr<AudioSharedMemory> buffer = nullptr;
@@ -84,7 +83,7 @@ int32_t PolicyProviderStub::HandleInitSharedVolume(MessageParcel &data, MessageP
     return ret;
 }
 
-int32_t PolicyProviderStub::HandleSetWakeupCapturer(MessageParcel &data, MessageParcel &reply)
+int32_t PolicyProviderStub::HandleSetWakeupCapturer(MessageParcel& data, MessageParcel& reply)
 {
     AudioProcessConfig config;
     int32_t ret = ProcessConfig::ReadConfigFromParcel(config, data);
@@ -94,7 +93,7 @@ int32_t PolicyProviderStub::HandleSetWakeupCapturer(MessageParcel &data, Message
     return AUDIO_OK;
 }
 
-int32_t PolicyProviderStub::HandleSetCapturer(MessageParcel &data, MessageParcel &reply)
+int32_t PolicyProviderStub::HandleSetCapturer(MessageParcel& data, MessageParcel& reply)
 {
     AudioCapturerInfo capturerInfo;
     AudioStreamInfo streamInfo;
@@ -107,14 +106,14 @@ int32_t PolicyProviderStub::HandleSetCapturer(MessageParcel &data, MessageParcel
     return AUDIO_OK;
 }
 
-int32_t PolicyProviderStub::HandleWakeupCapturerRemoved(MessageParcel &data, MessageParcel &reply)
+int32_t PolicyProviderStub::HandleWakeupCapturerRemoved(MessageParcel& data, MessageParcel& reply)
 {
     int32_t ret = NotifyWakeUpCapturerRemoved();
     reply.WriteInt32(ret);
     return AUDIO_OK;
 }
 
-int32_t PolicyProviderStub::HandleIsAbsVolumeSupported(MessageParcel &data, MessageParcel &reply)
+int32_t PolicyProviderStub::HandleIsAbsVolumeSupported(MessageParcel& data, MessageParcel& reply)
 {
     bool ret = IsAbsVolumeSupported();
     reply.WriteBool(ret);
@@ -126,30 +125,28 @@ PolicyProviderWrapper::~PolicyProviderWrapper()
     policyWorker_ = nullptr;
 }
 
-PolicyProviderWrapper::PolicyProviderWrapper(IPolicyProvider *policyWorker) : policyWorker_(policyWorker)
-{
-}
+PolicyProviderWrapper::PolicyProviderWrapper(IPolicyProvider* policyWorker) : policyWorker_(policyWorker) {}
 
-int32_t PolicyProviderWrapper::GetProcessDeviceInfo(const AudioProcessConfig &config, DeviceInfo &deviceInfo)
+int32_t PolicyProviderWrapper::GetProcessDeviceInfo(const AudioProcessConfig& config, DeviceInfo& deviceInfo)
 {
     CHECK_AND_RETURN_RET_LOG(policyWorker_ != nullptr, AUDIO_INIT_FAIL, "policyWorker_ is null");
     return policyWorker_->GetProcessDeviceInfo(config, deviceInfo);
 }
 
-int32_t PolicyProviderWrapper::InitSharedVolume(std::shared_ptr<AudioSharedMemory> &buffer)
+int32_t PolicyProviderWrapper::InitSharedVolume(std::shared_ptr<AudioSharedMemory>& buffer)
 {
     CHECK_AND_RETURN_RET_LOG(policyWorker_ != nullptr, AUDIO_INIT_FAIL, "policyWorker_ is null");
     return policyWorker_->InitSharedVolume(buffer);
 }
 
-int32_t PolicyProviderWrapper::SetWakeUpAudioCapturerFromAudioServer(const AudioProcessConfig &config)
+int32_t PolicyProviderWrapper::SetWakeUpAudioCapturerFromAudioServer(const AudioProcessConfig& config)
 {
     CHECK_AND_RETURN_RET_LOG(policyWorker_ != nullptr, AUDIO_INIT_FAIL, "policyWorker_ is null");
     return policyWorker_->SetWakeUpAudioCapturerFromAudioServer(config);
 }
 
-int32_t PolicyProviderWrapper::NotifyCapturerAdded(AudioCapturerInfo capturerInfo, AudioStreamInfo streamInfo,
-    uint32_t sessionId)
+int32_t PolicyProviderWrapper::NotifyCapturerAdded(
+    AudioCapturerInfo capturerInfo, AudioStreamInfo streamInfo, uint32_t sessionId)
 {
     CHECK_AND_RETURN_RET_LOG(policyWorker_ != nullptr, AUDIO_INIT_FAIL, "policyWorker_ is null");
     return policyWorker_->NotifyCapturerAdded(capturerInfo, streamInfo, sessionId);

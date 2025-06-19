@@ -111,13 +111,13 @@ void UINode::DetachContext(bool recursive)
     }
 }
 
-void UINode::AddChild(const RefPtr<UINode>& child, int32_t slot,
-    bool silently, bool addDefaultTransition, bool addModalUiextension)
+void UINode::AddChild(
+    const RefPtr<UINode>& child, int32_t slot, bool silently, bool addDefaultTransition, bool addModalUiextension)
 {
     CHECK_NULL_VOID(child);
     if (!addModalUiextension && modalUiextensionCount_ > 0) {
         LOGW("Current Node(id: %{public}d) is prohibited add child(tag %{public}s, id: %{public}d), "
-            "Current modalUiextension count is : %{public}d",
+             "Current modalUiextension count is : %{public}d",
             GetId(), child->GetTag().c_str(), child->GetId(), modalUiextensionCount_);
         return;
     }
@@ -185,7 +185,8 @@ void UINode::TraversingCheck(RefPtr<UINode> node, bool withAbort)
     if (isTraversing_) {
         if (node) {
             LOGF("Try to remove the child([%{public}s][%{public}d]) of node [%{public}s][%{public}d] when its children "
-                "is traversing", node->GetTag().c_str(), node->GetId(), GetTag().c_str(), GetId());
+                 "is traversing",
+                node->GetTag().c_str(), node->GetId(), GetTag().c_str(), GetId());
         } else {
             LOGF("Try to remove all the children of node [%{public}s][%{public}d] when its children is traversing",
                 GetTag().c_str(), GetId());
@@ -313,8 +314,8 @@ void UINode::Clean(bool cleanDirectly, bool allowTransition, int32_t branchId)
     MarkNeedSyncRenderTree(true);
 }
 
-void UINode::MountToParent(const RefPtr<UINode>& parent,
-    int32_t slot, bool silently, bool addDefaultTransition, bool addModalUiextension)
+void UINode::MountToParent(
+    const RefPtr<UINode>& parent, int32_t slot, bool silently, bool addDefaultTransition, bool addModalUiextension)
 {
     CHECK_NULL_VOID(parent);
     parent->AddChild(AceType::Claim(this), slot, silently, addDefaultTransition, addModalUiextension);
@@ -361,8 +362,8 @@ void UINode::ResetParent()
 namespace {
 std::ostream& operator<<(std::ostream& ss, const RefPtr<UINode>& node)
 {
-    return ss << node->GetId() << "(" << node->GetTag() << "," << node->GetDepth()
-        << "," << node->GetChildren().size() << ")";
+    return ss << node->GetId() << "(" << node->GetTag() << "," << node->GetDepth() << "," << node->GetChildren().size()
+              << ")";
 }
 
 std::string ToString(const RefPtr<UINode>& node)
@@ -385,8 +386,8 @@ void LoopDetected(const RefPtr<UINode>& child, const RefPtr<UINode>& current)
     static_assert(totalLengthLimit > childLengthLimit, "totalLengthLimit too small");
     constexpr size_t currentLengthLimit = totalLengthLimit - childLengthLimit;
 
-    LOGF("Detected loop: child[%{public}.*s] vs current[%{public}.*s]",
-        (int)childLengthLimit, childNode.c_str(), (int)currentLengthLimit, currentNode.c_str());
+    LOGF("Detected loop: child[%{public}.*s] vs current[%{public}.*s]", (int)childLengthLimit, childNode.c_str(),
+        (int)currentLengthLimit, currentNode.c_str());
 
     // log full childNode info in case of hilog length limit reached
     if (childNode.length() > childLengthLimit) {
@@ -423,7 +424,7 @@ bool DetectLoop(const RefPtr<UINode>& child, const RefPtr<UINode>& current)
     }
     return false;
 }
-}
+} // namespace
 
 void UINode::DoAddChild(
     std::list<RefPtr<UINode>>::iterator& it, const RefPtr<UINode>& child, bool silently, bool addDefaultTransition)
@@ -796,7 +797,7 @@ void UINode::OnAttachToMainTree(bool)
 void UINode::UpdateGeometryTransition()
 {
     auto children = GetChildren();
-    for (const auto& child: children) {
+    for (const auto& child : children) {
         child->UpdateGeometryTransition();
     }
 }
@@ -938,8 +939,7 @@ void UINode::GenerateOneDepthVisibleFrameWithTransition(std::list<RefPtr<FrameNo
     }
 }
 
-void UINode::GenerateOneDepthVisibleFrameWithOffset(
-    std::list<RefPtr<FrameNode>>& visibleList, OffsetF& offset)
+void UINode::GenerateOneDepthVisibleFrameWithOffset(std::list<RefPtr<FrameNode>>& visibleList, OffsetF& offset)
 {
     if (disappearingChildren_.empty()) {
         // normal child
@@ -987,7 +987,7 @@ PipelineContext* UINode::GetContext() const
 
     if (context && context->IsDestroyed()) {
         LOGW("Get context from node when the context is destroyed. The context_ of node is%{public}s nullptr",
-            context_? " not" : "");
+            context_ ? " not" : "");
     }
 
     return context;
@@ -1310,8 +1310,7 @@ void UINode::OnGenerateOneDepthVisibleFrameWithTransition(std::list<RefPtr<Frame
     GenerateOneDepthVisibleFrameWithTransition(visibleList);
 }
 
-void UINode::OnGenerateOneDepthVisibleFrameWithOffset(
-    std::list<RefPtr<FrameNode>>& visibleList, OffsetF& offset)
+void UINode::OnGenerateOneDepthVisibleFrameWithOffset(std::list<RefPtr<FrameNode>>& visibleList, OffsetF& offset)
 {
     GenerateOneDepthVisibleFrameWithOffset(visibleList, offset);
 }
@@ -1523,8 +1522,8 @@ bool UINode::GetIsRootBuilderNode() const
 
 // Collects  all the child elements of "children" in a recursive manner
 // Fills the "removedElmtId" list with the collected child elements
-void UINode::CollectRemovedChildren(const std::list<RefPtr<UINode>>& children,
-    std::list<int32_t>& removedElmtId, bool isEntry)
+void UINode::CollectRemovedChildren(
+    const std::list<RefPtr<UINode>>& children, std::list<int32_t>& removedElmtId, bool isEntry)
 {
     for (auto const& child : children) {
         if (!child->IsDisappearing() && child->GetTag() != V2::RECYCLE_VIEW_ETS_TAG && !child->GetIsRootBuilderNode()) {

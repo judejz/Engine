@@ -48,10 +48,10 @@ constexpr auto CHUNK_FLAG_COMPRESS_NO = 0;
 constexpr auto CHUNK_FLAG_COMPRESS_YES = 1;
 constexpr auto NULL_CHAR_AMOUNT = 2;
 constexpr auto HEX_STRING_UNIT_SIZE = 2;
-}
+} // namespace
 
-int PngImageChunkUtils::ParseTextChunk(const DataBuf &chunkData, TextChunkType chunkType,
-    DataBuf &tiffData, bool &isCompressed)
+int PngImageChunkUtils::ParseTextChunk(
+    const DataBuf& chunkData, TextChunkType chunkType, DataBuf& tiffData, bool& isCompressed)
 {
     DataBuf keyword = GetKeywordFromChunk(chunkData);
     if (keyword.Empty()) {
@@ -73,11 +73,11 @@ int PngImageChunkUtils::ParseTextChunk(const DataBuf &chunkData, TextChunkType c
     return GetTiffDataFromRawText(rawText, tiffData);
 }
 
-DataBuf PngImageChunkUtils::GetKeywordFromChunk(const DataBuf &chunkData)
+DataBuf PngImageChunkUtils::GetKeywordFromChunk(const DataBuf& chunkData)
 {
     if (chunkData.Size() <= 0) {
         IMAGE_LOGE("Data size check failed: offset is larger than data size. "
-            "Data size: %{public}zu",
+                   "Data size: %{public}zu",
             chunkData.Size());
         return {};
     }
@@ -85,7 +85,7 @@ DataBuf PngImageChunkUtils::GetKeywordFromChunk(const DataBuf &chunkData)
     auto keyword = std::find(chunkData.CBegin(), chunkData.CEnd(), 0);
     if (keyword == chunkData.CEnd()) {
         IMAGE_LOGE("Keyword lookup failed: keyword not found in chunk data. "
-            "Chunk data size: %{public}zu",
+                   "Chunk data size: %{public}zu",
             chunkData.Size());
         return {};
     }
@@ -93,8 +93,8 @@ DataBuf PngImageChunkUtils::GetKeywordFromChunk(const DataBuf &chunkData)
     return { chunkData.CData(), keywordLength };
 }
 
-DataBuf PngImageChunkUtils::GetRawTextFromZtxtChunk(const DataBuf &chunkData, size_t keySize,
-    DataBuf &rawText, bool &isCompressed)
+DataBuf PngImageChunkUtils::GetRawTextFromZtxtChunk(
+    const DataBuf& chunkData, size_t keySize, DataBuf& rawText, bool& isCompressed)
 {
     if (chunkData.Empty() || chunkData.CData() == nullptr) {
         IMAGE_LOGE("Failed to get raw text from ztxt: chunkData is null. ");
@@ -102,14 +102,14 @@ DataBuf PngImageChunkUtils::GetRawTextFromZtxtChunk(const DataBuf &chunkData, si
     }
     if (*(chunkData.CData(keySize + 1)) != CHUNK_COMPRESS_METHOD_VALID) {
         IMAGE_LOGE("Metadata corruption detected: Invalid compression method. "
-            "Expected: %{public}d, Found: %{public}d",
+                   "Expected: %{public}d, Found: %{public}d",
             CHUNK_COMPRESS_METHOD_VALID, *(chunkData.CData(keySize + 1)));
         return {};
     }
 
     size_t compressedTextSize = chunkData.Size() - keySize - NULL_CHAR_AMOUNT;
     if (compressedTextSize > 0) {
-        const byte *compressedText = chunkData.CData(keySize + NULL_CHAR_AMOUNT);
+        const byte* compressedText = chunkData.CData(keySize + NULL_CHAR_AMOUNT);
         int ret = DecompressText(compressedText, static_cast<uint32_t>(compressedTextSize), rawText);
         if (ret != 0) {
             IMAGE_LOGE("Failed to decompress text. Return code: %{public}d", ret);
@@ -120,17 +120,17 @@ DataBuf PngImageChunkUtils::GetRawTextFromZtxtChunk(const DataBuf &chunkData, si
     return rawText;
 }
 
-DataBuf PngImageChunkUtils::GetRawTextFromTextChunk(const DataBuf &chunkData, size_t keySize, DataBuf &rawText)
+DataBuf PngImageChunkUtils::GetRawTextFromTextChunk(const DataBuf& chunkData, size_t keySize, DataBuf& rawText)
 {
     size_t rawTextsize = chunkData.Size() - keySize - 1;
     if (rawTextsize) {
-        const byte *textPosition = chunkData.CData(keySize + 1);
+        const byte* textPosition = chunkData.CData(keySize + 1);
         rawText = DataBuf(textPosition, rawTextsize);
     }
     return rawText;
 }
 
-std::string FetchString(const char *chunkData, size_t dataLength)
+std::string FetchString(const char* chunkData, size_t dataLength)
 {
     if (chunkData == nullptr) {
         IMAGE_LOGE("ChunkData is null. Cannot fetch string.");
@@ -144,14 +144,14 @@ std::string FetchString(const char *chunkData, size_t dataLength)
     return { chunkData, stringLength };
 }
 
-DataBuf PngImageChunkUtils::GetRawTextFromItxtChunk(const DataBuf &chunkData, size_t keySize,
-    DataBuf &rawText, bool &isCompressed)
+DataBuf PngImageChunkUtils::GetRawTextFromItxtChunk(
+    const DataBuf& chunkData, size_t keySize, DataBuf& rawText, bool& isCompressed)
 {
-    const size_t nullCount = static_cast<size_t>(std::count(chunkData.CData(keySize + 3),
-                                                            chunkData.CData(chunkData.Size() - 1), '\0'));
+    const size_t nullCount =
+        static_cast<size_t>(std::count(chunkData.CData(keySize + 3), chunkData.CData(chunkData.Size() - 1), '\0'));
     if (nullCount < NULL_CHAR_AMOUNT) {
         IMAGE_LOGE("Metadata corruption detected: Null character count after "
-            "Language tag is less than 2. Found: %{public}zu",
+                   "Language tag is less than 2. Found: %{public}zu",
             nullCount);
         return {};
     }
@@ -160,14 +160,14 @@ DataBuf PngImageChunkUtils::GetRawTextFromItxtChunk(const DataBuf &chunkData, si
     const byte compressionMethod = chunkData.ReadUInt8(keySize + 2);
     if ((compressionFlag != CHUNK_FLAG_COMPRESS_NO) && (compressionFlag != CHUNK_FLAG_COMPRESS_YES)) {
         IMAGE_LOGE("Metadata corruption detected: Invalid compression flag. "
-            "Expected: %{public}d or %{public}d, Found: %{public}d",
+                   "Expected: %{public}d or %{public}d, Found: %{public}d",
             CHUNK_FLAG_COMPRESS_NO, CHUNK_FLAG_COMPRESS_YES, compressionFlag);
         return {};
     }
 
     if ((compressionFlag == CHUNK_FLAG_COMPRESS_YES) && (compressionMethod != CHUNK_COMPRESS_METHOD_VALID)) {
         IMAGE_LOGE("Metadata corruption detected: Invalid compression method. "
-            "Expected: %{public}d, Found: %{public}d",
+                   "Expected: %{public}d, Found: %{public}d",
             CHUNK_COMPRESS_METHOD_VALID, compressionMethod);
         return {};
     }
@@ -175,12 +175,12 @@ DataBuf PngImageChunkUtils::GetRawTextFromItxtChunk(const DataBuf &chunkData, si
     const size_t languageTextPos = keySize + 3;
     const size_t languageTextMaxLen = chunkData.Size() - keySize - 3;
     std::string languageText =
-        FetchString(reinterpret_cast<const char *>(chunkData.CData(languageTextPos)), languageTextMaxLen);
+        FetchString(reinterpret_cast<const char*>(chunkData.CData(languageTextPos)), languageTextMaxLen);
     const size_t languageTextLen = languageText.size();
 
     const size_t translatedKeyPos = languageTextPos + languageTextLen + 1;
-    std::string translatedKeyText = FetchString(reinterpret_cast<const char *>(chunkData.CData(translatedKeyPos)),
-        chunkData.Size() - translatedKeyPos);
+    std::string translatedKeyText = FetchString(
+        reinterpret_cast<const char*>(chunkData.CData(translatedKeyPos)), chunkData.Size() - translatedKeyPos);
     const size_t translatedKeyTextLen = translatedKeyText.size();
 
     const size_t textLen = chunkData.Size() - (keySize + 3 + languageTextLen + 1 + translatedKeyTextLen + 1);
@@ -189,7 +189,7 @@ DataBuf PngImageChunkUtils::GetRawTextFromItxtChunk(const DataBuf &chunkData, si
     }
 
     const size_t textPosition = translatedKeyPos + translatedKeyTextLen + 1;
-    const byte *textPtr = chunkData.CData(textPosition);
+    const byte* textPtr = chunkData.CData(textPosition);
     if (compressionFlag == CHUNK_FLAG_COMPRESS_NO) {
         rawText = DataBuf(textPtr, textLen);
     } else {
@@ -203,8 +203,8 @@ DataBuf PngImageChunkUtils::GetRawTextFromItxtChunk(const DataBuf &chunkData, si
     return rawText;
 }
 
-DataBuf PngImageChunkUtils::GetRawTextFromChunk(const DataBuf &chunkData, size_t keySize,
-    TextChunkType chunkType, bool &isCompressed)
+DataBuf PngImageChunkUtils::GetRawTextFromChunk(
+    const DataBuf& chunkData, size_t keySize, TextChunkType chunkType, bool& isCompressed)
 {
     DataBuf rawText;
     isCompressed = false;
@@ -221,7 +221,7 @@ DataBuf PngImageChunkUtils::GetRawTextFromChunk(const DataBuf &chunkData, size_t
     return rawText;
 }
 
-bool PngImageChunkUtils::FindExifKeyword(const byte *keyword, size_t size)
+bool PngImageChunkUtils::FindExifKeyword(const byte* keyword, size_t size)
 {
     if ((keyword == nullptr) || (size < PNG_CHUNK_KEYWORD_EXIF_APP1_SIZE)) {
         return false;
@@ -233,7 +233,7 @@ bool PngImageChunkUtils::FindExifKeyword(const byte *keyword, size_t size)
     return false;
 }
 
-bool PngImageChunkUtils::FindExifFromTxt(DataBuf &chunkData)
+bool PngImageChunkUtils::FindExifFromTxt(DataBuf& chunkData)
 {
     DataBuf keyword = GetKeywordFromChunk(chunkData);
     if (keyword.Empty()) {
@@ -249,7 +249,7 @@ bool PngImageChunkUtils::FindExifFromTxt(DataBuf &chunkData)
     return true;
 }
 
-size_t PngImageChunkUtils::VerifyExifIdCode(DataBuf &exifInfo, size_t exifInfoLength)
+size_t PngImageChunkUtils::VerifyExifIdCode(DataBuf& exifInfo, size_t exifInfoLength)
 {
     static const std::array<byte, EXIF_HEADER_SIZE> exifIdCode { 0x45, 0x78, 0x69, 0x66, 0x00, 0x00 };
     size_t exifIdPos = std::numeric_limits<size_t>::max();
@@ -263,7 +263,7 @@ size_t PngImageChunkUtils::VerifyExifIdCode(DataBuf &exifInfo, size_t exifInfoLe
     return exifIdPos;
 }
 
-int PngImageChunkUtils::GetTiffDataFromRawText(const DataBuf &rawText, DataBuf &tiffData)
+int PngImageChunkUtils::GetTiffDataFromRawText(const DataBuf& rawText, DataBuf& tiffData)
 {
     DataBuf exifInfo = ConvertRawTextToExifInfo(rawText);
     if (exifInfo.Empty()) {
@@ -274,7 +274,7 @@ int PngImageChunkUtils::GetTiffDataFromRawText(const DataBuf &rawText, DataBuf &
     size_t exifInfoLength = exifInfo.Size();
     if (exifInfoLength < EXIF_HEADER_SIZE) {
         IMAGE_LOGE("Unable to parse Exif metadata: data length insufficient. "
-            "Actual: %{public}zu, Expected: %{public}d",
+                   "Actual: %{public}zu, Expected: %{public}d",
             exifInfoLength, EXIF_HEADER_SIZE);
         return ERR_IMAGE_SOURCE_DATA_INCOMPLETE;
     }
@@ -289,18 +289,18 @@ int PngImageChunkUtils::GetTiffDataFromRawText(const DataBuf &rawText, DataBuf &
     tiffData = DataBuf(exifInfo.CData(tiffOffset), exifInfoLength - tiffOffset);
     if (tiffData.Empty()) {
         IMAGE_LOGE("Unable to extract Tiff data: data length insufficient. "
-            "Actual: %{public}zu, Expected: %{public}zu",
+                   "Actual: %{public}zu, Expected: %{public}zu",
             tiffData.Size(), exifInfoLength - tiffOffset);
         return ERR_IMAGE_SOURCE_DATA_INCOMPLETE;
     }
     return SUCCESS;
 }
 
-int PngImageChunkUtils::DecompressText(const byte *sourceData, unsigned int sourceDataLen, DataBuf &textOut)
+int PngImageChunkUtils::DecompressText(const byte* sourceData, unsigned int sourceDataLen, DataBuf& textOut)
 {
     if (sourceDataLen > IMAGE_SEG_MAX_SIZE) {
         IMAGE_LOGE("Decompression failed: data size exceeds limit. "
-            "Data size: %{public}u, Limit: %{public}d",
+                   "Data size: %{public}u, Limit: %{public}d",
             sourceDataLen, IMAGE_SEG_MAX_SIZE);
         return ERR_IMAGE_SOURCE_DATA_INCOMPLETE;
     }
@@ -316,7 +316,7 @@ int PngImageChunkUtils::DecompressText(const byte *sourceData, unsigned int sour
     return SUCCESS;
 }
 
-const char *PngImageChunkUtils::StepOverNewLine(const char *sourcePtr, const char *endPtr)
+const char* PngImageChunkUtils::StepOverNewLine(const char* sourcePtr, const char* endPtr)
 {
     while (*sourcePtr != '\n') {
         sourcePtr++;
@@ -331,7 +331,7 @@ const char *PngImageChunkUtils::StepOverNewLine(const char *sourcePtr, const cha
     return sourcePtr;
 }
 
-const char *PngImageChunkUtils::GetExifInfoLen(const char *sourcePtr, size_t *lengthOut, const char *endPtr)
+const char* PngImageChunkUtils::GetExifInfoLen(const char* sourcePtr, size_t* lengthOut, const char* endPtr)
 {
     while ((*sourcePtr == '\0') || (*sourcePtr == ' ') || (*sourcePtr == '\n')) {
         sourcePtr++;
@@ -360,15 +360,112 @@ const char *PngImageChunkUtils::GetExifInfoLen(const char *sourcePtr, size_t *le
     return sourcePtr;
 }
 
-int PngImageChunkUtils::ConvertAsciiToInt(const char *sourcePtr, size_t exifInfoLength, unsigned char *destPtr)
+int PngImageChunkUtils::ConvertAsciiToInt(const char* sourcePtr, size_t exifInfoLength, unsigned char* destPtr)
 {
     static const unsigned char hexAsciiToInt[ASCII_TO_HEX_MAP_SIZE] = {
-        0, 0, 0, 0, 0,    0, 0, 0, 0, 0,    0, 0, 0, 0, 0,    0, 0, 0, 0, 0,
-        0, 0, 0, 0, 0,    0, 0, 0, 0, 0,    0, 0, 0, 0, 0,    0, 0, 0, 0, 0,
-        0, 0, 0, 0, 0,    0, 0, 0, 0, 1,    2, 3, 4, 5, 6,    7, 8, 9, 0, 0,
-        0, 0, 0, 0, 0,    0, 0, 0, 0, 0,    0, 0, 0, 0, 0,    0, 0, 0, 0, 0,
-        0, 0, 0, 0, 0,    0, 0, 0, 0, 0,    0, 0, 0, 0, 0,    0, 0, 10, 11, 12,
-        13, 14, 15,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
     };
 
     size_t sourceLength = exifInfoLength * 2;
@@ -376,7 +473,7 @@ int PngImageChunkUtils::ConvertAsciiToInt(const char *sourcePtr, size_t exifInfo
         while ((*sourcePtr < '0') || ((*sourcePtr > '9') && (*sourcePtr < 'a')) || (*sourcePtr > 'f')) {
             if (*sourcePtr == '\0') {
                 IMAGE_LOGE("Unexpected null character encountered while converting Exif ASCII string. "
-                    "Position: %{public}zu, Expected length: %{public}zu",
+                           "Position: %{public}zu, Expected length: %{public}zu",
                     i, sourceLength);
                 return ERR_IMAGE_SOURCE_DATA_INCOMPLETE;
             }
@@ -392,14 +489,14 @@ int PngImageChunkUtils::ConvertAsciiToInt(const char *sourcePtr, size_t exifInfo
     return SUCCESS;
 }
 
-DataBuf PngImageChunkUtils::ConvertRawTextToExifInfo(const DataBuf &rawText)
+DataBuf PngImageChunkUtils::ConvertRawTextToExifInfo(const DataBuf& rawText)
 {
     if (rawText.Size() <= 1) {
         IMAGE_LOGE("The size of the raw profile text is too small.");
         return {};
     }
-    const char *sourcePtr = reinterpret_cast<const char *>(rawText.CData(1));
-    const char *endPtr = reinterpret_cast<const char *>(rawText.CData(rawText.Size() - 1));
+    const char* sourcePtr = reinterpret_cast<const char*>(rawText.CData(1));
+    const char* endPtr = reinterpret_cast<const char*>(rawText.CData(rawText.Size() - 1));
 
     if (sourcePtr >= endPtr) {
         IMAGE_LOGE("The source pointer is not valid.");
@@ -432,7 +529,7 @@ DataBuf PngImageChunkUtils::ConvertRawTextToExifInfo(const DataBuf &rawText)
     if (exifInfo.Empty()) {
         return exifInfo;
     }
-    unsigned char *destPtr = exifInfo.Data();
+    unsigned char* destPtr = exifInfo.Data();
     int ret = ConvertAsciiToInt(sourcePtr, exifInfoLength, destPtr);
     if (ret != 0) {
         IMAGE_LOGE("Error encountered when converting Exif string ASCII to integer.");

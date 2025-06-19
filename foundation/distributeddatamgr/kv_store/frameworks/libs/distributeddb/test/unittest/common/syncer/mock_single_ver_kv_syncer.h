@@ -21,27 +21,27 @@
 namespace DistributedDB {
 class MockSingleVerKVSyncer : public SingleVerKVSyncer {
 public:
-    void CallRecordTimeChangeOffset(void *changedOffset)
+    void CallRecordTimeChangeOffset(void* changedOffset)
     {
         RecordTimeChangeOffset(changedOffset);
     }
 
-    void CallTriggerAddSubscribeAsync(ISyncInterface *syncInterface)
+    void CallTriggerAddSubscribeAsync(ISyncInterface* syncInterface)
     {
         SingleVerKVSyncer::TriggerAddSubscribeAsync(syncInterface);
     }
 
-    void SetSyncEngine(ISyncEngine *engine)
+    void SetSyncEngine(ISyncEngine* engine)
     {
         syncEngine_ = engine;
     }
 
-    void CallQueryAutoSync(const InternalSyncParma &param)
+    void CallQueryAutoSync(const InternalSyncParma& param)
     {
         SingleVerKVSyncer::QueryAutoSync(param);
     }
 
-    void Init(ISyncEngine *engine, ISyncInterface *storage, bool init)
+    void Init(ISyncEngine* engine, ISyncInterface* storage, bool init)
     {
         syncEngine_ = engine;
         syncInterface_ = storage;
@@ -53,7 +53,7 @@ public:
         return SingleVerKVSyncer::StatusCheck();
     }
 
-    void SetMetadata(const std::shared_ptr<Metadata> &metadata)
+    void SetMetadata(const std::shared_ptr<Metadata>& metadata)
     {
         metadata_ = metadata;
     }
@@ -65,5 +65,5 @@ public:
         LOGD("get lock success");
     }
 };
-}
+} // namespace DistributedDB
 #endif // MOCK_SINGLE_VER_KV_SYNCER_H

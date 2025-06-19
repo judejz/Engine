@@ -32,9 +32,9 @@ namespace AudioStandard {
 namespace {
 const int32_t WAIT_TRY_COUNT = 50;
 const int64_t SEC_TO_NANOSEC = 1000000000;
-}
+} // namespace
 // FUTEX_WAIT using relative timeout value.
-void TimeoutToRelativeTime(int64_t timeout, struct timespec &realtime)
+void TimeoutToRelativeTime(int64_t timeout, struct timespec& realtime)
 {
     int64_t timeoutNanoSec = timeout % SEC_TO_NANOSEC;
     int64_t timeoutSec = timeout / SEC_TO_NANOSEC;
@@ -43,7 +43,7 @@ void TimeoutToRelativeTime(int64_t timeout, struct timespec &realtime)
     realtime.tv_sec = timeoutSec;
 }
 
-FutexCode FutexTool::FutexWait(std::atomic<uint32_t> *futexPtr, int64_t timeout)
+FutexCode FutexTool::FutexWait(std::atomic<uint32_t>* futexPtr, int64_t timeout)
 {
     CHECK_AND_RETURN_RET_LOG(futexPtr != nullptr, FUTEX_INVALID_PARAMS, "futexPtr is null");
     Trace trace("FutexTool::FutexWait");
@@ -77,7 +77,7 @@ FutexCode FutexTool::FutexWait(std::atomic<uint32_t> *futexPtr, int64_t timeout)
             return FUTEX_SUCCESS; // return success here
         }
         if (errno == ETIMEDOUT) {
-            AUDIO_WARNING_LOG("wait:%{public}" PRId64"ns timeout, result:%{public}ld errno[%{public}d]:%{public}s",
+            AUDIO_WARNING_LOG("wait:%{public}" PRId64 "ns timeout, result:%{public}ld errno[%{public}d]:%{public}s",
                 timeout, res, errno, strerror(errno));
             return FUTEX_TIMEOUT;
         }
@@ -93,7 +93,7 @@ FutexCode FutexTool::FutexWait(std::atomic<uint32_t> *futexPtr, int64_t timeout)
     return FUTEX_OPERATION_FAILED;
 }
 
-FutexCode FutexTool::FutexWake(std::atomic<uint32_t> *futexPtr, uint32_t wakeVal)
+FutexCode FutexTool::FutexWake(std::atomic<uint32_t>* futexPtr, uint32_t wakeVal)
 {
     CHECK_AND_RETURN_RET_LOG(futexPtr != nullptr, FUTEX_INVALID_PARAMS, "futexPtr is null");
     Trace trace("FutexTool::FutexWake");

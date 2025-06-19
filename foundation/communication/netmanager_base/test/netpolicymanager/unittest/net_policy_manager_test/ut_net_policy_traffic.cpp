@@ -164,7 +164,7 @@ HWTEST_F(UtNetPolicyTraffic, UpdateRemindPolicy001, TestSize.Level1)
     std::vector<NetQuotaPolicy> quotaPolicies;
     result = g_netPolicyTraffic->GetNetQuotaPolicies(quotaPolicies);
     ASSERT_EQ(result, NETMANAGER_SUCCESS);
-    for (auto &quotaPolicy : quotaPolicies) {
+    for (auto& quotaPolicy : quotaPolicies) {
         if (quotaPolicy.networkmatchrule.netType == NetBearType::BEARER_CELLULAR &&
             quotaPolicy.networkmatchrule.simId == ICCID_1) {
             if (quotaPolicy.quotapolicy.lastLimitRemind < 0) {
@@ -191,7 +191,7 @@ HWTEST_F(UtNetPolicyTraffic, UpdateRemindPolicy002, TestSize.Level1)
     std::vector<NetQuotaPolicy> quotaPolicies;
     result = g_netPolicyTraffic->GetNetQuotaPolicies(quotaPolicies);
     ASSERT_EQ(result, NETMANAGER_SUCCESS);
-    for (auto &quotaPolicy : quotaPolicies) {
+    for (auto& quotaPolicy : quotaPolicies) {
         if (quotaPolicy.networkmatchrule.netType == NetBearType::BEARER_CELLULAR &&
             quotaPolicy.networkmatchrule.simId == ICCID_2) {
             if (quotaPolicy.quotapolicy.lastWarningRemind < 0) {
@@ -218,7 +218,7 @@ HWTEST_F(UtNetPolicyTraffic, UpdateRemindPolicy003, TestSize.Level1)
     std::vector<NetQuotaPolicy> quotaPolicies;
     result = g_netPolicyTraffic->GetNetQuotaPolicies(quotaPolicies);
     ASSERT_EQ(result, NETMANAGER_SUCCESS);
-    for (auto &quotaPolicy : quotaPolicies) {
+    for (auto& quotaPolicy : quotaPolicies) {
         if (quotaPolicy.networkmatchrule.netType == NetBearType::BEARER_CELLULAR &&
             quotaPolicy.networkmatchrule.simId == ICCID_2) {
             if (quotaPolicy.quotapolicy.lastWarningRemind < 0) {
@@ -244,7 +244,7 @@ HWTEST_F(UtNetPolicyTraffic, HandleEvent001, TestSize.Level1)
     g_netPolicyTraffic->HandleEvent(eventId, policyEvent);
 
     // Test NetPolicyTraffic GetMeteredIfaces
-    auto &ifaces = g_netPolicyTraffic->GetMeteredIfaces();
+    auto& ifaces = g_netPolicyTraffic->GetMeteredIfaces();
     ASSERT_GE(ifaces.size(), NO_DATA_SIZE);
 }
 
@@ -273,7 +273,6 @@ HWTEST_F(UtNetPolicyTraffic, ResetPolicies001, TestSize.Level1)
     }
     FAIL();
 }
-
 
 /**
  * @tc.name: ResetPolicies002
@@ -504,9 +503,9 @@ HWTEST_F(UtNetPolicyTraffic, GetMatchIfaces003, TestSize.Level1)
  */
 HWTEST_F(UtNetPolicyTraffic, IsValidNetType001, TestSize.Level1)
 {
-    const std::vector<NetBearType> list = {BEARER_CELLULAR, BEARER_WIFI, BEARER_BLUETOOTH,
-                                           BEARER_ETHERNET, BEARER_VPN,  BEARER_WIFI_AWARE};
-    std::for_each(list.begin(), list.end(), [](const auto &it) {
+    const std::vector<NetBearType> list = { BEARER_CELLULAR, BEARER_WIFI, BEARER_BLUETOOTH, BEARER_ETHERNET, BEARER_VPN,
+        BEARER_WIFI_AWARE };
+    std::for_each(list.begin(), list.end(), [](const auto& it) {
         auto ret = g_netPolicyTraffic->IsValidNetType(it);
         EXPECT_TRUE(ret);
     });

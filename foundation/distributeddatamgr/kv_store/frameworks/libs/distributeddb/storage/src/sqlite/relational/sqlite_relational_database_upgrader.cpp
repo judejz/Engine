@@ -25,9 +25,7 @@
 #include "sqlite_relational_utils.h"
 
 namespace DistributedDB {
-SqliteRelationalDatabaseUpgrader::SqliteRelationalDatabaseUpgrader(sqlite3 *db)
-    : db_(db)
-{}
+SqliteRelationalDatabaseUpgrader::SqliteRelationalDatabaseUpgrader(sqlite3* db) : db_(db) {}
 
 SqliteRelationalDatabaseUpgrader::~SqliteRelationalDatabaseUpgrader() {}
 
@@ -108,17 +106,17 @@ int SqliteRelationalDatabaseUpgrader::EndUpgrade(bool isSuccess)
     return SQLiteUtils::RollbackTransaction(db_);
 }
 
-bool SqliteRelationalDatabaseUpgrader::IsNewestVersion(const std::string &logTableVersion)
+bool SqliteRelationalDatabaseUpgrader::IsNewestVersion(const std::string& logTableVersion)
 {
     return logTableVersion == DBConstant::LOG_TABLE_VERSION_CURRENT;
 }
 
-int SqliteRelationalDatabaseUpgrader::UpgradeTrigger(const std::string &logTableVersion,
-    const RelationalSchemaObject &schemaObj, const RelationalSchemaObject &trackerSchemaObj)
+int SqliteRelationalDatabaseUpgrader::UpgradeTrigger(const std::string& logTableVersion,
+    const RelationalSchemaObject& schemaObj, const RelationalSchemaObject& trackerSchemaObj)
 {
     DistributedTableMode mode = schemaObj.GetTableMode();
     TableInfoMap trackerTables = trackerSchemaObj.GetTrackerTables();
-    for (const auto &table : schemaObj.GetTables()) {
+    for (const auto& table : schemaObj.GetTables()) {
         bool isExists = false;
         int errCode = SQLiteUtils::CheckTableExists(db_, table.first, isExists);
         if (errCode == E_OK && !isExists) {
@@ -137,7 +135,7 @@ int SqliteRelationalDatabaseUpgrader::UpgradeTrigger(const std::string &logTable
     }
     // Need to upgrade non-distributed trigger
     auto manager = std::make_unique<SimpleTrackerLogTableManager>();
-    for (const auto &table: trackerTables) {
+    for (const auto& table : trackerTables) {
         TableInfo tableInfo;
         int ret = SQLiteRelationalUtils::AnalysisTrackerTable(db_, table.second.GetTrackerTable(), tableInfo);
         if (ret == -E_NOT_FOUND) {
@@ -159,11 +157,11 @@ int SqliteRelationalDatabaseUpgrader::UpgradeTrigger(const std::string &logTable
     return E_OK;
 }
 
-int SqliteRelationalDatabaseUpgrader::UpgradeLogTable(const std::string &logTableVersion,
-    const RelationalSchemaObject &schemaObj, const RelationalSchemaObject &trackerSchemaObj)
+int SqliteRelationalDatabaseUpgrader::UpgradeLogTable(const std::string& logTableVersion,
+    const RelationalSchemaObject& schemaObj, const RelationalSchemaObject& trackerSchemaObj)
 {
     TableInfoMap trackerTables = trackerSchemaObj.GetTrackerTables();
-    for (const auto &table : schemaObj.GetTables()) {
+    for (const auto& table : schemaObj.GetTables()) {
         int errCode = UpgradeLogBaseOnVersion(logTableVersion, table.first);
         if (errCode != E_OK) {
             LOGE("[Relational][UpgradeLogTable] upgrade distributed log table failed. err:%d", errCode);
@@ -172,7 +170,7 @@ int SqliteRelationalDatabaseUpgrader::UpgradeLogTable(const std::string &logTabl
         trackerTables.erase(table.first);
     }
     // Need to upgrade non-distributed log table
-    for (const auto &table: trackerTables) {
+    for (const auto& table : trackerTables) {
         int errCode = UpgradeLogBaseOnVersion(logTableVersion, table.first);
         if (errCode != E_OK) {
             LOGE("[Relational][UpgradeLogTable] upgrade tracker log table failed. err:%d", errCode);
@@ -184,8 +182,8 @@ int SqliteRelationalDatabaseUpgrader::UpgradeLogTable(const std::string &logTabl
     return E_OK;
 }
 
-int SqliteRelationalDatabaseUpgrader::UpgradeLogBaseOnVersion(const std::string &oldVersion,
-    const std::string &tableName)
+int SqliteRelationalDatabaseUpgrader::UpgradeLogBaseOnVersion(
+    const std::string& oldVersion, const std::string& tableName)
 {
     std::string logName = DBCommon::GetLogTableName(tableName);
     TableInfo tableInfo;
@@ -203,8 +201,8 @@ int SqliteRelationalDatabaseUpgrader::UpgradeLogBaseOnVersion(const std::string 
         SQLiteRelationalUtils::AddUpgradeSqlToList(tableInfo, { { "cloud_gid", "text" } }, addColSqlVec);
     }
     if (oldVersion < DBConstant::LOG_TABLE_VERSION_5_1) {
-        SQLiteRelationalUtils::AddUpgradeSqlToList(tableInfo, { { "extend_field", "blob" },
-            { "cursor", "int" }, { "version", "text" } }, addColSqlVec);
+        SQLiteRelationalUtils::AddUpgradeSqlToList(
+            tableInfo, { { "extend_field", "blob" }, { "cursor", "int" }, { "version", "text" } }, addColSqlVec);
     }
     if (oldVersion < DBConstant::LOG_TABLE_VERSION_5_3) {
         SQLiteRelationalUtils::AddUpgradeSqlToList(tableInfo, { { "sharing_resource", "text" } }, addColSqlVec);
@@ -218,16 +216,16 @@ int SqliteRelationalDatabaseUpgrader::UpgradeLogBaseOnVersion(const std::string 
     for (size_t i = 0; i < addColSqlVec.size(); ++i) {
         errCode = SQLiteUtils::ExecuteRawSQL(db_, addColSqlVec[i]);
         if (errCode != E_OK) {
-            LOGE("[Relational][UpgradeLogTable] add column failed. err:%d, index:%zu, curVer:%s, maxVer:%s", errCode,
-                 i, oldVersion.c_str(), DBConstant::LOG_TABLE_VERSION_CURRENT.c_str());
+            LOGE("[Relational][UpgradeLogTable] add column failed. err:%d, index:%zu, curVer:%s, maxVer:%s", errCode, i,
+                oldVersion.c_str(), DBConstant::LOG_TABLE_VERSION_CURRENT.c_str());
             return errCode;
         }
     }
     return errCode;
 }
 
-int SqliteRelationalDatabaseUpgrader::GetParseSchema(RelationalSchemaObject &schemaObj,
-    RelationalSchemaObject &trackerSchemaObj)
+int SqliteRelationalDatabaseUpgrader::GetParseSchema(
+    RelationalSchemaObject& schemaObj, RelationalSchemaObject& trackerSchemaObj)
 {
     // get schema from meta
     std::string schemaDefine;

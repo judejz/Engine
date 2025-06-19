@@ -26,12 +26,12 @@ void NetPolicyRule::Init()
 {
     // Init uid、policy and background allow status from file,and save uid、policy into uidPolicyRules_.
     NETMGR_LOG_I("Start init uid and policy.");
-    const auto &uidsPolicies = GetFileInst()->ReadUidPolicies();
+    const auto& uidsPolicies = GetFileInst()->ReadUidPolicies();
     backgroundAllow_ = GetFileInst()->ReadBackgroundPolicy();
-    for (const auto &i : uidsPolicies) {
+    for (const auto& i : uidsPolicies) {
         auto uid = CommonUtils::StrToUint(i.uid.c_str());
         auto policy = CommonUtils::StrToUint(i.policy.c_str());
-        uidPolicyRules_[uid] = {.policy_ = policy};
+        uidPolicyRules_[uid] = { .policy_ = policy };
         TransPolicyToRule(uid, policy);
     }
 }
@@ -39,7 +39,7 @@ void NetPolicyRule::Init()
 void NetPolicyRule::TransPolicyToRule()
 {
     // When system status is changed,traverse uidPolicyRules_ to calculate the rule and netsys.
-    for (const auto &[uid, policy] : uidPolicyRules_) {
+    for (const auto& [uid, policy] : uidPolicyRules_) {
         TransPolicyToRule(uid, policy.policy_);
     }
 }
@@ -47,7 +47,7 @@ void NetPolicyRule::TransPolicyToRule()
 void NetPolicyRule::TransPolicyToRule(uint32_t uid)
 {
     uint32_t policy = 0;
-    const auto &itr = uidPolicyRules_.find(uid);
+    const auto& itr = uidPolicyRules_.find(uid);
     if (itr == uidPolicyRules_.end()) {
         policy = NET_POLICY_NONE;
     } else {
@@ -68,7 +68,7 @@ int32_t NetPolicyRule::TransPolicyToRule(uint32_t uid, uint32_t policy)
     auto policyRule = uidPolicyRules_.find(uid);
     if (policyRule == uidPolicyRules_.end()) {
         NETMGR_LOG_D("Don't find this uid, need to add uid:[%{public}u] policy[%{public}u].", uid, policy);
-        uidPolicyRules_[uid] = {.policy_ = policy};
+        uidPolicyRules_[uid] = { .policy_ = policy };
         GetCbInst()->NotifyNetUidPolicyChangeAsync(uid, policy);
     } else {
         if (policyRule->second.policy_ != policy) {
@@ -121,7 +121,7 @@ void NetPolicyRule::TransConditionToRuleAndNetsys(uint32_t policyCondition, uint
 
     auto rule = MoveToRuleBit(conditionValue & POLICY_TRANS_RULE_MASK);
     NETMGR_LOG_D("NetPolicyRule->uid:[%{public}u] policy:[%{public}u] rule:[%{public}u] policyCondition[%{public}u]",
-                 uid, policy, rule, policyCondition);
+        uid, policy, rule, policyCondition);
     auto policyRuleNetsys = uidPolicyRules_.find(uid)->second;
     auto netsys = conditionValue & POLICY_TRANS_NET_CTRL_MASK;
 
@@ -145,7 +145,7 @@ void NetPolicyRule::TransConditionToRuleAndNetsys(uint32_t policyCondition, uint
 
 uint32_t NetPolicyRule::GetMatchTransCondition(uint32_t policyCondition)
 {
-    for (const auto &i : POLICY_TRANS_MAP) {
+    for (const auto& i : POLICY_TRANS_MAP) {
         auto condition = MoveToConditionBit(i & POLICY_TRANS_CONDITION_MASK);
         if ((policyCondition & condition) == condition) {
             NETMGR_LOG_D("GetMatchTransCondition condition: %{public}d.", i);
@@ -215,7 +215,7 @@ uint32_t NetPolicyRule::ChangePolicyToPolicyTransitionCondition(uint32_t policy)
     return policy << 1;
 }
 
-int32_t NetPolicyRule::GetPolicyByUid(uint32_t uid, uint32_t &policy)
+int32_t NetPolicyRule::GetPolicyByUid(uint32_t uid, uint32_t& policy)
 {
     auto policyRule = uidPolicyRules_.find(uid);
     if (policyRule == uidPolicyRules_.end()) {
@@ -227,13 +227,13 @@ int32_t NetPolicyRule::GetPolicyByUid(uint32_t uid, uint32_t &policy)
     return NETMANAGER_SUCCESS;
 }
 
-int32_t NetPolicyRule::GetUidsByPolicy(uint32_t policy, std::vector<uint32_t> &uids)
+int32_t NetPolicyRule::GetUidsByPolicy(uint32_t policy, std::vector<uint32_t>& uids)
 {
     if (!IsValidNetPolicy(policy)) {
         return POLICY_ERR_INVALID_POLICY;
     }
     NETMGR_LOG_I("GetUidsByPolicy:policy:[%{public}u]", policy);
-    for (auto &iter : uidPolicyRules_) {
+    for (auto& iter : uidPolicyRules_) {
         if (iter.second.policy_ == policy) {
             uids.push_back(iter.first);
         }
@@ -241,7 +241,7 @@ int32_t NetPolicyRule::GetUidsByPolicy(uint32_t policy, std::vector<uint32_t> &u
     return NETMANAGER_SUCCESS;
 }
 
-int32_t NetPolicyRule::IsUidNetAllowed(uint32_t uid, bool metered, bool &isAllowed)
+int32_t NetPolicyRule::IsUidNetAllowed(uint32_t uid, bool metered, bool& isAllowed)
 {
     NETMGR_LOG_D("IsUidNetAllowed:uid[%{public}u] metered:[%{public}d]", uid, metered);
     uint32_t rule = NetUidRule::NET_RULE_NONE;
@@ -300,7 +300,7 @@ int32_t NetPolicyRule::SetBackgroundPolicy(bool allow)
     return NETMANAGER_ERR_PARAMETER_ERROR;
 }
 
-int32_t NetPolicyRule::GetBackgroundPolicyByUid(uint32_t uid, uint32_t &backgroundPolicyOfUid)
+int32_t NetPolicyRule::GetBackgroundPolicyByUid(uint32_t uid, uint32_t& backgroundPolicyOfUid)
 {
     uint32_t policy = 0;
     GetPolicyByUid(uid, policy);
@@ -332,7 +332,7 @@ int32_t NetPolicyRule::ResetPolicies()
     return SetBackgroundPolicy(true);
 }
 
-int32_t NetPolicyRule::GetBackgroundPolicy(bool &backgroundPolicy)
+int32_t NetPolicyRule::GetBackgroundPolicy(bool& backgroundPolicy)
 {
     NETMGR_LOG_I("GetBackgroundPolicy:backgroundAllow_[%{public}d", backgroundAllow_);
     backgroundPolicy = backgroundAllow_;
@@ -384,8 +384,8 @@ void NetPolicyRule::DeleteUid(uint32_t uid)
 {
     NETMGR_LOG_D("DeleteUid:uid[%{public}u]", uid);
 
-    const auto &it = std::find_if(uidPolicyRules_.begin(), uidPolicyRules_.end(),
-                                  [&uid](const auto &pair) { return pair.first == uid; });
+    const auto& it = std::find_if(
+        uidPolicyRules_.begin(), uidPolicyRules_.end(), [&uid](const auto& pair) { return pair.first == uid; });
     if (it != uidPolicyRules_.end()) {
         uidPolicyRules_.erase(it);
     }
@@ -394,7 +394,7 @@ void NetPolicyRule::DeleteUid(uint32_t uid)
     GetNetsysInst()->BandwidthRemoveAllowedList(uid);
 }
 
-void NetPolicyRule::HandleEvent(int32_t eventId, const std::shared_ptr<PolicyEvent> &policyEvent)
+void NetPolicyRule::HandleEvent(int32_t eventId, const std::shared_ptr<PolicyEvent>& policyEvent)
 {
     switch (eventId) {
         case NetPolicyEventHandler::MSG_DEVICE_IDLE_LIST_UPDATED:
@@ -452,29 +452,29 @@ bool NetPolicyRule::IsValidNetPolicy(uint32_t policy)
     }
 }
 
-void NetPolicyRule::GetDumpMessage(std::string &message)
+void NetPolicyRule::GetDumpMessage(std::string& message)
 {
     static const std::string TAB = "    ";
     message.append(TAB + "UidPolicy:\n");
-    std::for_each(uidPolicyRules_.begin(), uidPolicyRules_.end(), [&message](const auto &pair) {
+    std::for_each(uidPolicyRules_.begin(), uidPolicyRules_.end(), [&message](const auto& pair) {
         message.append(TAB + TAB + "Uid: " + std::to_string(pair.first) + TAB + "Rule: " +
                        std::to_string(pair.second.rule_) + TAB + "Policy:" + std::to_string(pair.second.policy_) + TAB +
                        "NetSys: " + std::to_string(pair.second.netsys_) + "\n");
     });
     message.append(TAB + "DeviceIdleAllowedList: {");
     std::for_each(deviceIdleAllowedList_.begin(), deviceIdleAllowedList_.end(),
-                  [&message](const auto &item) { message.append(std::to_string(item) + ", "); });
+        [&message](const auto& item) { message.append(std::to_string(item) + ", "); });
     message.append("}\n");
     message.append(TAB + "DeviceIdleMode: " + std::to_string(deviceIdleMode_) + "\n");
     message.append(TAB + "PowerSaveAllowedList: {");
     std::for_each(powerSaveAllowedList_.begin(), powerSaveAllowedList_.end(),
-                  [&message](const auto &item) { message.append(std::to_string(item) + ", "); });
+        [&message](const auto& item) { message.append(std::to_string(item) + ", "); });
     message.append(TAB + "PowerSaveMode: " + std::to_string(powerSaveMode_) + "\n");
     message.append(TAB + "BackgroundPolicy: " + std::to_string(backgroundAllow_) + "\n");
 }
 
-int32_t NetPolicyRule::SetNetworkAccessPolicy(uint32_t uid, NetworkAccessPolicy policy, bool reconfirmFlag,
-                                              bool isBroker)
+int32_t NetPolicyRule::SetNetworkAccessPolicy(
+    uint32_t uid, NetworkAccessPolicy policy, bool reconfirmFlag, bool isBroker)
 {
     return GetNetsysInst()->SetNetworkAccessPolicy(uid, policy, reconfirmFlag, isBroker);
 }
@@ -484,7 +484,7 @@ int32_t NetPolicyRule::DeleteNetworkAccessPolicy(uint32_t uid)
     return GetNetsysInst()->DeleteNetworkAccessPolicy(uid);
 }
 
-int32_t NetPolicyRule::PolicySetNicTrafficAllowed(const std::vector<std::string> &ifaceNames, bool status)
+int32_t NetPolicyRule::PolicySetNicTrafficAllowed(const std::vector<std::string>& ifaceNames, bool status)
 {
     return GetNetsysInst()->SetNicTrafficAllowed(ifaceNames, status);
 }

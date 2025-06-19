@@ -46,7 +46,7 @@ constexpr double VIDEO_FRAME_RATE = 2000.0;
 
 class ThumnGeneratorCodecCallback : public OHOS::MediaAVCodec::MediaCodecCallback {
 public:
-    explicit ThumnGeneratorCodecCallback(AVThumbnailGenerator *generator) : generator_(generator) {}
+    explicit ThumnGeneratorCodecCallback(AVThumbnailGenerator* generator) : generator_(generator) {}
 
     ~ThumnGeneratorCodecCallback() = default;
 
@@ -55,7 +55,7 @@ public:
         generator_->OnError(errorType, errorCode);
     }
 
-    void OnOutputFormatChanged(const MediaAVCodec::Format &format) override
+    void OnOutputFormatChanged(const MediaAVCodec::Format& format) override
     {
         generator_->OnOutputFormatChanged(format);
     }
@@ -71,10 +71,10 @@ public:
     }
 
 private:
-    AVThumbnailGenerator *generator_;
+    AVThumbnailGenerator* generator_;
 };
 
-AVThumbnailGenerator::AVThumbnailGenerator(std::shared_ptr<MediaDemuxer> &mediaDemuxer) : mediaDemuxer_(mediaDemuxer)
+AVThumbnailGenerator::AVThumbnailGenerator(std::shared_ptr<MediaDemuxer>& mediaDemuxer) : mediaDemuxer_(mediaDemuxer)
 {
     MEDIA_LOGI("Constructor, instance: 0x%{public}06" PRIXPTR "", FAKE_POINTER(this));
 }
@@ -101,14 +101,14 @@ Status AVThumbnailGenerator::InitDecoder()
     }
     videoDecoder_ = MediaAVCodec::VideoDecoderFactory::CreateByMime(trackMime_);
     CHECK_AND_RETURN_RET_LOG(videoDecoder_ != nullptr, Status::ERROR_NO_MEMORY, "Create videoDecoder_ is nullptr");
-    Format trackFormat{};
+    Format trackFormat {};
     trackFormat.SetMeta(GetVideoTrackInfo());
     trackFormat.GetIntValue(MediaDescriptionKey::MD_KEY_WIDTH, width_);
     trackFormat.GetIntValue(MediaDescriptionKey::MD_KEY_HEIGHT, height_);
     MEDIA_LOGI("0x%{public}06" PRIXPTR " Init decoder trackFormat width:%{public}d, height:%{public}d",
-               FAKE_POINTER(this), width_, height_);
-    trackFormat.PutIntValue(MediaDescriptionKey::MD_KEY_PIXEL_FORMAT,
-                            static_cast<int32_t>(Plugins::VideoPixelFormat::NV12));
+        FAKE_POINTER(this), width_, height_);
+    trackFormat.PutIntValue(
+        MediaDescriptionKey::MD_KEY_PIXEL_FORMAT, static_cast<int32_t>(Plugins::VideoPixelFormat::NV12));
     trackFormat.PutDoubleValue(MediaDescriptionKey::MD_KEY_FRAME_RATE, VIDEO_FRAME_RATE);
     videoDecoder_->Configure(trackFormat);
     std::shared_ptr<MediaAVCodec::MediaCodecCallback> mediaCodecCallback =
@@ -135,14 +135,13 @@ std::shared_ptr<Meta> AVThumbnailGenerator::GetVideoTrackInfo()
         if (trackMime_.find("video/") == 0) {
             Plugins::MediaType mediaType;
             CHECK_AND_RETURN_RET_LOG(trackInfos[index]->GetData(Tag::MEDIA_TYPE, mediaType), nullptr,
-                                     "GetTargetTrackInfo failed to get mediaType, index:%{public}d", index);
-            CHECK_AND_RETURN_RET_LOG(
-                mediaType == Plugins::MediaType::VIDEO, nullptr,
+                "GetTargetTrackInfo failed to get mediaType, index:%{public}d", index);
+            CHECK_AND_RETURN_RET_LOG(mediaType == Plugins::MediaType::VIDEO, nullptr,
                 "GetTargetTrackInfo mediaType is not video, index:%{public}d, mediaType:%{public}d", index,
                 static_cast<int32_t>(mediaType));
             trackIndex_ = index;
             MEDIA_LOGI("0x%{public}06" PRIXPTR " GetTrackInfo success trackIndex_:%{public}d, trackMime_:%{public}s",
-                       FAKE_POINTER(this), trackIndex_, trackMime_.c_str());
+                FAKE_POINTER(this), trackIndex_, trackMime_.c_str());
             if (trackInfos[index]->Get<Tag::VIDEO_ROTATION>(rotation_)) {
                 MEDIA_LOGD("rotation %{public}d", static_cast<int32_t>(rotation_));
             } else {
@@ -155,7 +154,7 @@ std::shared_ptr<Meta> AVThumbnailGenerator::GetVideoTrackInfo()
     return nullptr;
 }
 
-void AVThumbnailGenerator::OnOutputFormatChanged(const MediaAVCodec::Format &format)
+void AVThumbnailGenerator::OnOutputFormatChanged(const MediaAVCodec::Format& format)
 {
     MEDIA_LOGD("OnOutputFormatChanged");
     outputFormat_ = format;
@@ -179,7 +178,7 @@ void AVThumbnailGenerator::OnOutputBufferAvailable(uint32_t index, std::shared_p
     MEDIA_LOGD("OnOutputBufferAvailable index:%{public}u , pts %{public}ld", index, buffer->pts_);
     CHECK_AND_RETURN_LOG(videoDecoder_ != nullptr, "Video decoder not exist");
     bool isValidBuffer = buffer != nullptr && buffer->memory_ != nullptr &&
-         (buffer->memory_->GetSize() != 0 || buffer->memory_->GetSurfaceBuffer() != nullptr);
+                         (buffer->memory_->GetSize() != 0 || buffer->memory_->GetSurfaceBuffer() != nullptr);
     bool isValidState = !hasFetchedFrame_.load() && !stopProcessing_.load();
     if (!isValidBuffer || !isValidState) {
         MEDIA_LOGW("isValidBuffer %{public}d isValidState %{public}d", isValidBuffer, isValidState);
@@ -187,8 +186,7 @@ void AVThumbnailGenerator::OnOutputBufferAvailable(uint32_t index, std::shared_p
         return;
     }
     bool isClosest = seekMode_ == Plugins::SeekMode::SEEK_CLOSEST;
-    bool isAvailableFrame = !isClosest || buffer->pts_ >= seekTime_ ||
-         (buffer->flag_ & (uint32_t)(AVBufferFlag::EOS));
+    bool isAvailableFrame = !isClosest || buffer->pts_ >= seekTime_ || (buffer->flag_ & (uint32_t)(AVBufferFlag::EOS));
     if (!isAvailableFrame) {
         videoDecoder_->ReleaseOutputBuffer(bufferIndex_, false);
         bufferIndex_ = index;
@@ -219,13 +217,12 @@ void AVThumbnailGenerator::OnOutputBufferAvailable(uint32_t index, std::shared_p
     videoDecoder_->ReleaseOutputBuffer(index, false);
 }
 
-std::shared_ptr<AVSharedMemory> AVThumbnailGenerator::FetchFrameAtTime(int64_t timeUs, int32_t option,
-                                                                       const OutputConfiguration &param)
+std::shared_ptr<AVSharedMemory> AVThumbnailGenerator::FetchFrameAtTime(
+    int64_t timeUs, int32_t option, const OutputConfiguration& param)
 {
     MEDIA_LOGI("Fetch frame 0x%{public}06" PRIXPTR " timeUs:%{public}" PRId64 ", option:%{public}d,"
                "dstWidth:%{public}d, dstHeight:%{public}d, colorFormat:%{public}d",
-               FAKE_POINTER(this), timeUs, option, param.dstWidth, param.dstHeight,
-               static_cast<int32_t>(param.colorFormat));
+        FAKE_POINTER(this), timeUs, option, param.dstWidth, param.dstHeight, static_cast<int32_t>(param.colorFormat));
     CHECK_AND_RETURN_RET_LOG(mediaDemuxer_ != nullptr, nullptr, "FetchFrameAtTime demuxer is nullptr");
 
     hasFetchedFrame_ = false;
@@ -245,7 +242,7 @@ std::shared_ptr<AVSharedMemory> AVThumbnailGenerator::FetchFrameAtTime(int64_t t
         // wait up to 3s to fetch frame AVSharedMemory at time.
         if (cond_.wait_for(lock, std::chrono::seconds(3), [this] { return hasFetchedFrame_.load(); })) {
             MEDIA_LOGI("0x%{public}06" PRIXPTR " Fetch frame OK width:%{public}d, height:%{public}d",
-                       FAKE_POINTER(this), outputConfig_.dstWidth, outputConfig_.dstHeight);
+                FAKE_POINTER(this), outputConfig_.dstWidth, outputConfig_.dstHeight);
             ConvertToAVSharedMemory();
             videoDecoder_->ReleaseOutputBuffer(bufferIndex_, false);
         } else {
@@ -255,13 +252,12 @@ std::shared_ptr<AVSharedMemory> AVThumbnailGenerator::FetchFrameAtTime(int64_t t
     return fetchedFrameAtTime_;
 }
 
-std::shared_ptr<AVBuffer> AVThumbnailGenerator::FetchFrameYuv(int64_t timeUs, int32_t option,
-                                                              const OutputConfiguration &param)
+std::shared_ptr<AVBuffer> AVThumbnailGenerator::FetchFrameYuv(
+    int64_t timeUs, int32_t option, const OutputConfiguration& param)
 {
     MEDIA_LOGI("Fetch frame 0x%{public}06" PRIXPTR " timeUs:%{public}" PRId64 ", option:%{public}d,"
                "dstWidth:%{public}d, dstHeight:%{public}d, colorFormat:%{public}d",
-               FAKE_POINTER(this), timeUs, option, param.dstWidth, param.dstHeight,
-               static_cast<int32_t>(param.colorFormat));
+        FAKE_POINTER(this), timeUs, option, param.dstWidth, param.dstHeight, static_cast<int32_t>(param.colorFormat));
     CHECK_AND_RETURN_RET_LOG(mediaDemuxer_ != nullptr, nullptr, "FetchFrameAtTime demuxer is nullptr");
     avBuffer_ = nullptr;
     hasFetchedFrame_ = false;
@@ -280,7 +276,7 @@ std::shared_ptr<AVBuffer> AVThumbnailGenerator::FetchFrameYuv(int64_t timeUs, in
         // wait up to 3s to fetch frame AVSharedMemory at time.
         if (cond_.wait_for(lock, std::chrono::seconds(3), [this] { return hasFetchedFrame_.load(); })) {
             MEDIA_LOGI("0x%{public}06" PRIXPTR " Fetch frame OK width:%{public}d, height:%{public}d",
-                       FAKE_POINTER(this), outputConfig_.dstWidth, outputConfig_.dstHeight);
+                FAKE_POINTER(this), outputConfig_.dstWidth, outputConfig_.dstHeight);
             avBuffer_ = GenerateAlignmentAvBuffer();
             if (avBuffer_ != nullptr) {
                 avBuffer_->meta_->Set<Tag::VIDEO_WIDTH>(width_);
@@ -318,7 +314,7 @@ void AVThumbnailGenerator::ConvertToAVSharedMemory()
     if (surfaceBuffer != nullptr) {
         auto ret = GetYuvDataAlignStride(surfaceBuffer);
         CHECK_AND_RETURN_LOG(ret == MSERR_OK, "Copy frame failed");
-        OutputFrame *frame = reinterpret_cast<OutputFrame *>(fetchedFrameAtTime_->GetBase());
+        OutputFrame* frame = reinterpret_cast<OutputFrame*>(fetchedFrameAtTime_->GetBase());
         frame->width_ = surfaceBuffer->GetWidth();
         frame->height_ = surfaceBuffer->GetHeight();
         frame->stride_ = frame->width_ * RATE_UV;
@@ -341,7 +337,7 @@ void AVThumbnailGenerator::ConvertToAVSharedMemory()
         AVSharedMemory::Flags::FLAGS_READ_WRITE, "FetchedFrameMemory");
     int32_t ret = fetchedFrameAtTime_->Init();
     CHECK_AND_RETURN_LOG(ret == static_cast<int32_t>(Status::OK), "Create AVSharedmemory failed, ret:%{public}d", ret);
-    OutputFrame *frame = reinterpret_cast<OutputFrame *>(fetchedFrameAtTime_->GetBase());
+    OutputFrame* frame = reinterpret_cast<OutputFrame*>(fetchedFrameAtTime_->GetBase());
     frame->width_ = width;
     frame->height_ = height;
     frame->stride_ = width * RATE_UV;
@@ -351,17 +347,17 @@ void AVThumbnailGenerator::ConvertToAVSharedMemory()
     fetchedFrameAtTime_->Write(avBuffer_->memory_->GetAddr(), frame->size_, sizeof(OutputFrame));
 }
 
-void AVThumbnailGenerator::ConvertP010ToNV12(const sptr<SurfaceBuffer> &surfaceBuffer, uint8_t *dstNV12,
-                                             int32_t strideWidth, int32_t strideHeight)
+void AVThumbnailGenerator::ConvertP010ToNV12(
+    const sptr<SurfaceBuffer>& surfaceBuffer, uint8_t* dstNV12, int32_t strideWidth, int32_t strideHeight)
 {
     int32_t width = surfaceBuffer->GetWidth();
     int32_t height = surfaceBuffer->GetHeight();
-    uint8_t *srcP010 = static_cast<uint8_t *>(surfaceBuffer->GetVirAddr());
+    uint8_t* srcP010 = static_cast<uint8_t*>(surfaceBuffer->GetVirAddr());
 
     // copy src Y component to dst
     for (int32_t i = 0; i < height; i++) {
-        uint16_t *srcY = reinterpret_cast<uint16_t *>(srcP010 + strideWidth * i);
-        uint8_t *dstY = dstNV12 + width * i;
+        uint16_t* srcY = reinterpret_cast<uint16_t*>(srcP010 + strideWidth * i);
+        uint8_t* dstY = dstNV12 + width * i;
         for (int32_t j = 0; j < width; j++) {
             *dstY = static_cast<uint8_t>(*srcY >> SHIFT_BITS_P010_2_NV12);
             srcY++;
@@ -369,22 +365,22 @@ void AVThumbnailGenerator::ConvertP010ToNV12(const sptr<SurfaceBuffer> &surfaceB
         }
     }
 
-    uint8_t *maxDstAddr = dstNV12 + width * height + width * height / RATE_UV;
-    uint8_t *originSrcAddr = srcP010;
-    uint16_t *maxSrcAddr = reinterpret_cast<uint16_t *>(originSrcAddr) + surfaceBuffer->GetSize();
+    uint8_t* maxDstAddr = dstNV12 + width * height + width * height / RATE_UV;
+    uint8_t* originSrcAddr = srcP010;
+    uint16_t* maxSrcAddr = reinterpret_cast<uint16_t*>(originSrcAddr) + surfaceBuffer->GetSize();
 
-    srcP010 = static_cast<uint8_t *>(surfaceBuffer->GetVirAddr()) + strideWidth * strideHeight;
+    srcP010 = static_cast<uint8_t*>(surfaceBuffer->GetVirAddr()) + strideWidth * strideHeight;
     dstNV12 = dstNV12 + width * height;
 
     // copy src UV component to dst, height(UV) = height(Y) / 2;
     for (int32_t i = 0; i < height / 2; i++) {
-        uint16_t *srcUV = reinterpret_cast<uint16_t *>(srcP010 + strideWidth * i);
-        uint8_t *dstUV = dstNV12 + width * i;
+        uint16_t* srcUV = reinterpret_cast<uint16_t*>(srcP010 + strideWidth * i);
+        uint8_t* dstUV = dstNV12 + width * i;
         for (int32_t j = 0; j < width && srcUV < maxSrcAddr && dstUV < maxDstAddr; j++) {
             *dstUV = static_cast<uint8_t>(*srcUV >> SHIFT_BITS_P010_2_NV12);
             *(dstUV + 1) = static_cast<uint8_t>(*(srcUV + 1) >> SHIFT_BITS_P010_2_NV12);
-            srcUV += 2;  // srcUV move by 2 to process U and V component
-            dstUV += 2;  // dstUV move by 2 to process U and V component
+            srcUV += 2; // srcUV move by 2 to process U and V component
+            dstUV += 2; // dstUV move by 2 to process U and V component
         }
     }
 }
@@ -401,15 +397,15 @@ std::shared_ptr<AVBuffer> AVThumbnailGenerator::GenerateAlignmentAvBuffer()
     auto srcSurfaceBuffer = avBuffer_->memory_->GetSurfaceBuffer();
     auto width = srcSurfaceBuffer->GetWidth();
     auto height = srcSurfaceBuffer->GetHeight();
-    bool isHdr = srcSurfaceBuffer->GetFormat() ==
-                 static_cast<int32_t>(GraphicPixelFormat::GRAPHIC_PIXEL_FMT_YCBCR_P010);
+    bool isHdr =
+        srcSurfaceBuffer->GetFormat() == static_cast<int32_t>(GraphicPixelFormat::GRAPHIC_PIXEL_FMT_YCBCR_P010);
     if (isHdr) {
         sptr<SurfaceBuffer> dstSurfaceBuffer = SurfaceBuffer::Create();
         BufferRequestConfig requestConfig = {
             .width = width,
             .height = height,
             .strideAlignment = 0x2,
-            .format = srcSurfaceBuffer->GetFormat(),  // always yuv
+            .format = srcSurfaceBuffer->GetFormat(), // always yuv
             .usage = BUFFER_USAGE_CPU_READ | BUFFER_USAGE_CPU_WRITE | BUFFER_USAGE_MEM_DMA | BUFFER_USAGE_MEM_MMZ_CACHE,
             .timeout = 0,
         };
@@ -448,7 +444,7 @@ std::shared_ptr<AVBuffer> AVThumbnailGenerator::GenerateAvBufferFromFCodec()
     return targetAvBuffer;
 }
 
-int32_t AVThumbnailGenerator::GetYuvDataAlignStride(const sptr<SurfaceBuffer> &surfaceBuffer)
+int32_t AVThumbnailGenerator::GetYuvDataAlignStride(const sptr<SurfaceBuffer>& surfaceBuffer)
 {
     int32_t width = surfaceBuffer->GetWidth();
     int32_t height = surfaceBuffer->GetHeight();
@@ -459,15 +455,15 @@ int32_t AVThumbnailGenerator::GetYuvDataAlignStride(const sptr<SurfaceBuffer> &s
         outputHeight = height;
     }
     MEDIA_LOGD("GetYuvDataAlignStride stride:%{public}d, strideWidth:%{public}d, outputHeight:%{public}d", stride,
-               stride, outputHeight);
+        stride, outputHeight);
 
     fetchedFrameAtTime_ =
         std::make_shared<AVSharedMemoryBase>(sizeof(OutputFrame) + width * height * BYTES_PER_PIXEL_YUV,
             AVSharedMemory::Flags::FLAGS_READ_WRITE, "FetchedFrameMemory");
     auto ret = fetchedFrameAtTime_->Init();
     CHECK_AND_RETURN_RET_LOG(ret == MSERR_OK, ret, "Create AVSharedmemory failed, ret:%{public}d");
-    uint8_t *dstPtr = static_cast<uint8_t *>(sizeof(OutputFrame) + fetchedFrameAtTime_->GetBase());
-    uint8_t *srcPtr = static_cast<uint8_t *>(surfaceBuffer->GetVirAddr());
+    uint8_t* dstPtr = static_cast<uint8_t*>(sizeof(OutputFrame) + fetchedFrameAtTime_->GetBase());
+    uint8_t* srcPtr = static_cast<uint8_t*>(surfaceBuffer->GetVirAddr());
     int32_t format = surfaceBuffer->GetFormat();
     if (format == static_cast<int32_t>(GraphicPixelFormat::GRAPHIC_PIXEL_FMT_YCBCR_P010)) {
         ConvertP010ToNV12(surfaceBuffer, dstPtr, stride, outputHeight);
@@ -484,7 +480,7 @@ int32_t AVThumbnailGenerator::GetYuvDataAlignStride(const sptr<SurfaceBuffer> &s
         dstPtr += width;
     }
 
-    srcPtr = static_cast<uint8_t *>(surfaceBuffer->GetVirAddr()) + stride * outputHeight;
+    srcPtr = static_cast<uint8_t*>(surfaceBuffer->GetVirAddr()) + stride * outputHeight;
 
     // copy src UV component to dst, height(UV) = height(Y) / 2
     for (int32_t uv = 0; uv < height / 2; uv++) {
@@ -498,11 +494,11 @@ int32_t AVThumbnailGenerator::GetYuvDataAlignStride(const sptr<SurfaceBuffer> &s
     return MSERR_OK;
 }
 
-int32_t AVThumbnailGenerator::CopySurfaceBufferPixels(const sptr<SurfaceBuffer> &surfaceBuffer,
-                                                      std::shared_ptr<AVBuffer> &avBuffer)
+int32_t AVThumbnailGenerator::CopySurfaceBufferPixels(
+    const sptr<SurfaceBuffer>& surfaceBuffer, std::shared_ptr<AVBuffer>& avBuffer)
 {
-    CHECK_AND_RETURN_RET(surfaceBuffer != nullptr && avBuffer != nullptr && avBuffer->memory_ != nullptr,
-                         MSERR_INVALID_VAL);
+    CHECK_AND_RETURN_RET(
+        surfaceBuffer != nullptr && avBuffer != nullptr && avBuffer->memory_ != nullptr, MSERR_INVALID_VAL);
     int32_t width = surfaceBuffer->GetWidth();
     int32_t height = surfaceBuffer->GetHeight();
     int32_t stride = surfaceBuffer->GetStride();
@@ -517,10 +513,10 @@ int32_t AVThumbnailGenerator::CopySurfaceBufferPixels(const sptr<SurfaceBuffer> 
     }
     MEDIA_LOGI("width %{public}d stride %{public}d outputHeight %{public}d", width, stride, outputHeight);
 
-    uint8_t *srcPtr = static_cast<uint8_t *>(surfaceBuffer->GetVirAddr());
-    uint8_t *dstPtr = nullptr;
+    uint8_t* srcPtr = static_cast<uint8_t*>(surfaceBuffer->GetVirAddr());
+    uint8_t* dstPtr = nullptr;
     if (avBuffer->memory_->GetSurfaceBuffer() != nullptr) {
-        dstPtr = static_cast<uint8_t *>(avBuffer->memory_->GetSurfaceBuffer()->GetVirAddr());
+        dstPtr = static_cast<uint8_t*>(avBuffer->memory_->GetSurfaceBuffer()->GetVirAddr());
     } else {
         dstPtr = avBuffer->memory_->GetAddr();
     }
@@ -534,7 +530,7 @@ int32_t AVThumbnailGenerator::CopySurfaceBufferPixels(const sptr<SurfaceBuffer> 
         dstPtr += lineByteCount;
     }
 
-    srcPtr = static_cast<uint8_t *>(surfaceBuffer->GetVirAddr()) + stride * outputHeight;
+    srcPtr = static_cast<uint8_t*>(surfaceBuffer->GetVirAddr()) + stride * outputHeight;
 
     // copy src UV component to dst, height(UV) = height(Y) / 2
     for (int32_t uv = 0; uv < height / RATE_UV; uv++) {
@@ -560,7 +556,7 @@ void AVThumbnailGenerator::Reset()
     trackInfo_ = nullptr;
 }
 
-void AVThumbnailGenerator::CopySurfaceBufferInfo(sptr<SurfaceBuffer> &source, sptr<SurfaceBuffer> &dst)
+void AVThumbnailGenerator::CopySurfaceBufferInfo(sptr<SurfaceBuffer>& source, sptr<SurfaceBuffer>& dst)
 {
     if (source == nullptr || dst == nullptr) {
         MEDIA_LOGI("CopySurfaceBufferInfo failed, source or dst is nullptr");
@@ -585,24 +581,24 @@ void AVThumbnailGenerator::CopySurfaceBufferInfo(sptr<SurfaceBuffer> &source, sp
     }
 }
 
-bool AVThumbnailGenerator::GetSbStaticMetadata(const sptr<SurfaceBuffer> &buffer, std::vector<uint8_t> &staticMetadata)
+bool AVThumbnailGenerator::GetSbStaticMetadata(const sptr<SurfaceBuffer>& buffer, std::vector<uint8_t>& staticMetadata)
 {
     return buffer->GetMetadata(ATTRKEY_HDR_STATIC_METADATA, staticMetadata) == GSERROR_OK;
 }
 
-bool AVThumbnailGenerator::GetSbDynamicMetadata(const sptr<SurfaceBuffer> &buffer,
-                                                std::vector<uint8_t> &dynamicMetadata)
+bool AVThumbnailGenerator::GetSbDynamicMetadata(
+    const sptr<SurfaceBuffer>& buffer, std::vector<uint8_t>& dynamicMetadata)
 {
     return buffer->GetMetadata(ATTRKEY_HDR_DYNAMIC_METADATA, dynamicMetadata) == GSERROR_OK;
 }
 
-bool AVThumbnailGenerator::SetSbStaticMetadata(sptr<SurfaceBuffer> &buffer, const std::vector<uint8_t> &staticMetadata)
+bool AVThumbnailGenerator::SetSbStaticMetadata(sptr<SurfaceBuffer>& buffer, const std::vector<uint8_t>& staticMetadata)
 {
     return buffer->SetMetadata(ATTRKEY_HDR_STATIC_METADATA, staticMetadata) == GSERROR_OK;
 }
 
-bool AVThumbnailGenerator::SetSbDynamicMetadata(sptr<SurfaceBuffer> &buffer,
-                                                const std::vector<uint8_t> &dynamicMetadata)
+bool AVThumbnailGenerator::SetSbDynamicMetadata(
+    sptr<SurfaceBuffer>& buffer, const std::vector<uint8_t>& dynamicMetadata)
 {
     return buffer->SetMetadata(ATTRKEY_HDR_DYNAMIC_METADATA, dynamicMetadata) == GSERROR_OK;
 }
@@ -626,5 +622,5 @@ void AVThumbnailGenerator::PauseFetchFrame()
     mediaDemuxer_->Flush();
     videoDecoder_->Flush();
 }
-}  // namespace Media
-}  // namespace OHOS
+} // namespace Media
+} // namespace OHOS

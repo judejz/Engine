@@ -30,7 +30,7 @@ namespace OHOS {
 namespace MediaAVCodec {
 namespace AudioAvbufferG711muDemo {
 class AEncSignal {
-   public:
+public:
     std::mutex inMutex_;
     std::mutex outMutex_;
     std::mutex startMutex_;
@@ -44,12 +44,12 @@ class AEncSignal {
 };
 
 class AEncAvbufferG711muDemo : public NoCopyable {
-   public:
+public:
     AEncAvbufferG711muDemo();
     virtual ~AEncAvbufferG711muDemo();
     void RunCase();
 
-   private:
+private:
     int32_t CreateEnc();
     int32_t Configure(OH_AVFormat* format);
     int32_t Start();
@@ -75,7 +75,7 @@ class AEncAvbufferG711muDemo : public NoCopyable {
     int32_t fileSize_ = 0;
     uint32_t frameCount_ = 0;
 };
-}  // namespace AudioAvbufferG711muDemo
-}  // namespace MediaAVCodec
-}  // namespace OHOS
-#endif  // AVCODEC_AUDIO_AVBUFFER_G711MU_ENCODER_DEMO_H
+} // namespace AudioAvbufferG711muDemo
+} // namespace MediaAVCodec
+} // namespace OHOS
+#endif // AVCODEC_AUDIO_AVBUFFER_G711MU_ENCODER_DEMO_H

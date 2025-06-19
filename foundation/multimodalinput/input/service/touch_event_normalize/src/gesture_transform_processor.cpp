@@ -23,10 +23,9 @@
 
 namespace OHOS {
 namespace MMI {
-GestureTransformProcessor::GestureTransformProcessor(int32_t deviceId)
-    : deviceId_(deviceId) {}
+GestureTransformProcessor::GestureTransformProcessor(int32_t deviceId) : deviceId_(deviceId) {}
 
-void GestureTransformProcessor::OnEventTouchPadPinchBegin(libinput_event_gesture *gesture)
+void GestureTransformProcessor::OnEventTouchPadPinchBegin(libinput_event_gesture* gesture)
 {
     CALL_DEBUG_ENTER;
     CHKPV(gesture);
@@ -49,7 +48,7 @@ void GestureTransformProcessor::OnEventTouchPadPinchBegin(libinput_event_gesture
     pointerEvent_->ClearButtonPressed();
     std::vector<int32_t> pressedButtons;
     MouseState->GetPressedButtons(pressedButtons);
-    for (const auto &item : pressedButtons) {
+    for (const auto& item : pressedButtons) {
         pointerEvent_->SetButtonPressed(item);
     }
 
@@ -59,7 +58,7 @@ void GestureTransformProcessor::OnEventTouchPadPinchBegin(libinput_event_gesture
     pointerEvent_->SetAxisValue(PointerEvent::AXIS_TYPE_PINCH, scale);
 }
 
-void GestureTransformProcessor::OnEventTouchPadPinchUpdate(libinput_event_gesture *gesture)
+void GestureTransformProcessor::OnEventTouchPadPinchUpdate(libinput_event_gesture* gesture)
 {
     CALL_DEBUG_ENTER;
     CHKPV(gesture);
@@ -78,13 +77,13 @@ void GestureTransformProcessor::OnEventTouchPadPinchUpdate(libinput_event_gestur
     pointerEvent_->ClearButtonPressed();
     std::vector<int32_t> pressedButtons;
     MouseState->GetPressedButtons(pressedButtons);
-    for (const auto &item : pressedButtons) {
+    for (const auto& item : pressedButtons) {
         pointerEvent_->SetButtonPressed(item);
     }
     pointerEvent_->SetAxisValue(PointerEvent::AXIS_TYPE_PINCH, scale);
 }
 
-void GestureTransformProcessor::OnEventTouchPadPinchEnd(libinput_event_gesture *gesture)
+void GestureTransformProcessor::OnEventTouchPadPinchEnd(libinput_event_gesture* gesture)
 {
     CALL_DEBUG_ENTER;
     CHKPV(gesture);
@@ -103,13 +102,13 @@ void GestureTransformProcessor::OnEventTouchPadPinchEnd(libinput_event_gesture *
     pointerEvent_->ClearButtonPressed();
     std::vector<int32_t> pressedButtons;
     MouseState->GetPressedButtons(pressedButtons);
-    for (const auto &item : pressedButtons) {
+    for (const auto& item : pressedButtons) {
         pointerEvent_->SetButtonPressed(item);
     }
     pointerEvent_->SetAxisValue(PointerEvent::AXIS_TYPE_PINCH, scale);
 }
 
-std::shared_ptr<PointerEvent> GestureTransformProcessor::OnEvent(struct libinput_event *event)
+std::shared_ptr<PointerEvent> GestureTransformProcessor::OnEvent(struct libinput_event* event)
 {
     CALL_DEBUG_ENTER;
     CHKPP(event);

@@ -22,7 +22,7 @@
 
 namespace OHOS {
 namespace AudioStandard {
-bool IpcStreamListenerStub::CheckInterfaceToken(MessageParcel &data)
+bool IpcStreamListenerStub::CheckInterfaceToken(MessageParcel& data)
 {
     static auto localDescriptor = IpcStreamListener::GetDescriptor();
     auto remoteDescriptor = data.ReadInterfaceToken();
@@ -33,8 +33,8 @@ bool IpcStreamListenerStub::CheckInterfaceToken(MessageParcel &data)
     return true;
 }
 
-int IpcStreamListenerStub::OnRemoteRequest(uint32_t code, MessageParcel &data, MessageParcel &reply,
-    MessageOption &option)
+int IpcStreamListenerStub::OnRemoteRequest(
+    uint32_t code, MessageParcel& data, MessageParcel& reply, MessageOption& option)
 {
     if (!CheckInterfaceToken(data)) {
         return AUDIO_ERR;
@@ -52,7 +52,7 @@ int IpcStreamListenerStub::OnRemoteRequest(uint32_t code, MessageParcel &data, M
     }
 }
 
-int32_t IpcStreamListenerStub::HandleOnOperationHandled(MessageParcel &data, MessageParcel &reply)
+int32_t IpcStreamListenerStub::HandleOnOperationHandled(MessageParcel& data, MessageParcel& reply)
 {
     int32_t temp = data.ReadInt32();
     if (temp < 0 || temp >= MAX_OPERATION_CODE) {

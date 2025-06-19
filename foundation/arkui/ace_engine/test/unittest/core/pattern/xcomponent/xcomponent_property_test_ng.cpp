@@ -595,8 +595,7 @@ HWTEST_F(XComponentPropertyTestNg, XComponentPaintMethodTest015, TestSize.Level1
         .WillOnce(Return(true))
         .WillOnce(Return(true))
         .WillRepeatedly(Return(false));
-    EXPECT_CALL(*AceType::DynamicCast<MockRenderSurface>(pattern->renderSurface_),
-        AdjustNativeWindowSize(_, _))
+    EXPECT_CALL(*AceType::DynamicCast<MockRenderSurface>(pattern->renderSurface_), AdjustNativeWindowSize(_, _))
         .WillOnce(Return());
     // goto other branch
     XComponentModelNG::SetXComponentType(Referenced::RawPtr(frameNode), XCOMPONENT_COMPONENT_TYPE_VALUE);
@@ -609,7 +608,6 @@ HWTEST_F(XComponentPropertyTestNg, XComponentPaintMethodTest015, TestSize.Level1
     paintMethodNode = pattern->CreateNodePaintMethod();
     EXPECT_EQ(paintMethodNode, nullptr);
 }
-
 
 /**
  * @tc.name: XComponentGetSizeTest016
@@ -1623,8 +1621,7 @@ HWTEST_F(XComponentPropertyTestNg, XComponentModelNGLifeCycleCallbackTest042, Te
     XComponentModelNG xComponent;
     auto* stack = ViewStackProcessor::GetInstance();
     auto nodeId = stack->ClaimNodeId();
-    auto frameNode =
-        xComponent.CreateFrameNode(nodeId, XCOMPONENT_ID, XCOMPONENT_SURFACE_TYPE_VALUE, std::nullopt);
+    auto frameNode = xComponent.CreateFrameNode(nodeId, XCOMPONENT_ID, XCOMPONENT_SURFACE_TYPE_VALUE, std::nullopt);
     EXPECT_TRUE(frameNode != nullptr && frameNode->GetTag() == V2::XCOMPONENT_ETS_TAG);
 
     /**

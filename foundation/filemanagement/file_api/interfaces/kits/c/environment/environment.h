@@ -22,9 +22,9 @@
 #ifdef __cplusplus
 extern "C" {
 #endif /* End of #ifdef __cplusplus */
-int OH_Environment_GetUserDownloadDir(char **result);
-int OH_Environment_GetUserDesktopDir(char **result);
-int OH_Environment_GetUserDocumentDir(char **result);
+int OH_Environment_GetUserDownloadDir(char** result);
+int OH_Environment_GetUserDesktopDir(char** result);
+int OH_Environment_GetUserDocumentDir(char** result);
 #ifdef __cplusplus
 }
 #endif /* End of #ifdef __cplusplus */

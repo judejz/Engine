@@ -38,7 +38,6 @@ void RosenRenderToolBarItem::Update(const RefPtr<Component>& component)
     rsNode->SetClipToFrame(true);
 }
 
-
 void RosenRenderToolBarItem::Paint(RenderContext& context, const Offset& offset)
 {
     auto renderContext = AceType::DynamicCast<RosenRenderContext>(&context);
@@ -80,8 +79,7 @@ void RosenRenderToolBarItem::DrawFocus()
 }
 
 #ifndef USE_ROSEN_DRAWING
-void RosenRenderToolBarItem::DrawShape(
-    SkCanvas& canvas, const Rect& paintRect, const Color& color, double radius)
+void RosenRenderToolBarItem::DrawShape(SkCanvas& canvas, const Rect& paintRect, const Color& color, double radius)
 {
     SkPaint paint;
     SkRRect rRect;
@@ -92,8 +90,7 @@ void RosenRenderToolBarItem::DrawShape(
     canvas.drawRRect(rRect, paint);
 }
 #else
-void RosenRenderToolBarItem::DrawShape(
-    RSCanvas& canvas, const Rect& paintRect, const Color& color, double radius)
+void RosenRenderToolBarItem::DrawShape(RSCanvas& canvas, const Rect& paintRect, const Color& color, double radius)
 {
     RSPen pen;
 

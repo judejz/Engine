@@ -26,7 +26,7 @@ constexpr uint32_t MEM_WID_STRING_LEN = 20;
 constexpr uint32_t MEM_SURNODE_STRING_LEN = 40;
 constexpr uint32_t MEM_FRAME_STRING_LEN = 35;
 constexpr uint32_t MEM_NODEID_STRING_LEN = 20;
-}
+} // namespace
 
 MemoryNodeOfPid::MemoryNodeOfPid(size_t size, NodeId id) : nodeSize_(size), nodeId_(id) {}
 
@@ -73,7 +73,7 @@ void MemoryTrack::RemoveNodeOfPidFromMap(const pid_t pid, const size_t size, con
         RS_LOGW("MemoryTrack::RemoveNodeOfPidFromMap no this nodeId = %{public}" PRIu64, id);
         return;
     }
-    MemoryNodeOfPid nodeInfoOfPid = {size, id};
+    MemoryNodeOfPid nodeInfoOfPid = { size, id };
     auto itr = std::find(memNodeOfPidMap_[pid].begin(), memNodeOfPidMap_[pid].end(), nodeInfoOfPid);
     if (itr != memNodeOfPidMap_[pid].end()) {
         memNodeOfPidMap_[pid].erase(itr);
@@ -102,8 +102,8 @@ float MemoryTrack::GetAppMemorySizeInMB()
     return total / BYTE_CONVERT / BYTE_CONVERT / 2; // app mem account for 50%
 }
 
-void MemoryTrack::DumpMemoryStatistics(DfxString& log,
-    std::function<std::tuple<uint64_t, std::string, RectI> (uint64_t)> func)
+void MemoryTrack::DumpMemoryStatistics(
+    DfxString& log, std::function<std::tuple<uint64_t, std::string, RectI>(uint64_t)> func)
 {
     std::lock_guard<std::mutex> lock(mutex_);
     DumpMemoryPicStatistics(log, func);
@@ -116,9 +116,9 @@ void MemoryTrack::DumpMemoryNodeStatistics(DfxString& log)
 
     int totalSize = 0;
     int count = 0;
-    //calculate by byte
+    // calculate by byte
     for (auto& [nodeId, info] : memNodeMap_) {
-        //total of all
+        // total of all
         totalSize += static_cast<int>(info.size);
         count++;
     }
@@ -138,13 +138,13 @@ void MemoryTrack::UpdatePictureInfo(const void* addr, NodeId nodeId, pid_t pid)
 const char* MemoryTrack::MemoryType2String(MEMORY_TYPE type)
 {
     switch (type) {
-        case MEM_PIXELMAP : {
+        case MEM_PIXELMAP: {
             return "pixelmap";
         }
-        case MEM_SKIMAGE : {
+        case MEM_SKIMAGE: {
             return "skimage";
         }
-        default : {
+        default: {
             return "";
         }
     }
@@ -168,8 +168,8 @@ std::string MemoryTrack::GenerateDumpTitle()
     std::string surfaceNode_title = Data2String("SurfaceName", MEM_SURNODE_STRING_LEN);
     std::string frame_title = Data2String("Frame", MEM_FRAME_STRING_LEN);
     std::string nid_title = Data2String("NodeId", MEM_NODEID_STRING_LEN);
-    return size_title + "\t" + type_title + "\t" + pid_title + "\t" + wid_title + "\t" +
-        surfaceNode_title + "\t" + frame_title + nid_title;
+    return size_title + "\t" + type_title + "\t" + pid_title + "\t" + wid_title + "\t" + surfaceNode_title + "\t" +
+           frame_title + nid_title;
 }
 
 std::string MemoryTrack::GenerateDetail(MemoryInfo info, uint64_t wId, std::string& wName, RectI& nFrame)
@@ -184,24 +184,24 @@ std::string MemoryTrack::GenerateDetail(MemoryInfo info, uint64_t wId, std::stri
     return size_str + "\t" + type_str + "\t" + pid_str + "\t" + wid_str + "\t" + wname_str + "\t" + frame_str + nid_str;
 }
 
-void MemoryTrack::DumpMemoryPicStatistics(DfxString& log,
-    std::function<std::tuple<uint64_t, std::string, RectI> (uint64_t)> func)
+void MemoryTrack::DumpMemoryPicStatistics(
+    DfxString& log, std::function<std::tuple<uint64_t, std::string, RectI>(uint64_t)> func)
 {
     log.AppendFormat("RSImageCache:\n");
     log.AppendFormat("%s:\n", GenerateDumpTitle().c_str());
 
-    int arrTotal[MEM_MAX_SIZE] = {0};
-    int arrCount[MEM_MAX_SIZE] = {0};
+    int arrTotal[MEM_MAX_SIZE] = { 0 };
+    int arrCount[MEM_MAX_SIZE] = { 0 };
     int totalSize = 0;
     int count = 0;
-    //calculate by byte
+    // calculate by byte
     for (auto& [addr, info] : memPicRecord_) {
         int size = static_cast<int>(info.size / BYTE_CONVERT); // k
-        //total of type
+        // total of type
         arrTotal[info.type] += size;
         arrCount[info.type]++;
 
-        //total of all
+        // total of all
         totalSize += size;
         count++;
         auto [windowId, windowName, nodeFrameRect] = func(info.nid);
@@ -227,5 +227,5 @@ void MemoryTrack::RemovePictureRecord(const void* addr)
     memPicRecord_.erase(addr);
 }
 
-}
-}
+} // namespace Rosen
+} // namespace OHOS

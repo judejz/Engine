@@ -25,7 +25,7 @@
 
 namespace OHOS {
 namespace NetManagerStandard {
-int32_t NetHandle::GetAddressesByName(const std::string &host, std::vector<INetAddr> &addrList)
+int32_t NetHandle::GetAddressesByName(const std::string& host, std::vector<INetAddr>& addrList)
 {
     if (host.empty()) {
         NETMGR_LOG_E("host is empty");
@@ -34,7 +34,7 @@ int32_t NetHandle::GetAddressesByName(const std::string &host, std::vector<INetA
     return NetConnClient::GetInstance().GetAddressesByName(host, netId_, addrList);
 }
 
-int32_t NetHandle::GetAddressByName(const std::string &host, INetAddr &addr)
+int32_t NetHandle::GetAddressByName(const std::string& host, INetAddr& addr)
 {
     if (host.empty()) {
         NETMGR_LOG_E("host is empty");

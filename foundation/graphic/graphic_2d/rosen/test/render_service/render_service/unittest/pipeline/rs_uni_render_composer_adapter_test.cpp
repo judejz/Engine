@@ -25,11 +25,11 @@ using namespace testing;
 using namespace testing::ext;
 
 namespace {
-    constexpr uint32_t DEFAULT_CANVAS_WIDTH = 800;
-    constexpr uint32_t DEFAULT_CANVAS_HEIGHT = 600;
-    constexpr uint32_t DEFAULT_CANVAS_WIDTH_1K = 1920;
-    constexpr uint32_t DEFAULT_CANVAS_HEIGHT_1K = 1080;
-}
+constexpr uint32_t DEFAULT_CANVAS_WIDTH = 800;
+constexpr uint32_t DEFAULT_CANVAS_HEIGHT = 600;
+constexpr uint32_t DEFAULT_CANVAS_WIDTH_1K = 1920;
+constexpr uint32_t DEFAULT_CANVAS_HEIGHT_1K = 1080;
+} // namespace
 
 namespace OHOS::Rosen {
 class RSUniRenderComposerAdapterTest : public testing::Test {
@@ -98,14 +98,14 @@ HWTEST_F(RSUniRenderComposerAdapterTest, Start001, TestSize.Level1)
     SetUp();
     auto surfaceNode = RSTestUtil::CreateSurfaceNodeWithBuffer();
     ASSERT_NE(surfaceNode, nullptr);
-    RectI dstRect{0, 0, 400, 600};
+    RectI dstRect { 0, 0, 400, 600 };
     surfaceNode->SetSrcRect(dstRect);
     surfaceNode->SetDstRect(dstRect);
     auto surfaceDrawable = DrawableV2::RSRenderNodeDrawableAdapter::OnGenerate(surfaceNode);
     auto& params = surfaceDrawable->GetRenderParams();
     auto surfaceParams = static_cast<RSSurfaceRenderParams*>(params.get());
-    surfaceParams->SetBuffer(surfaceNode->GetRSSurfaceHandler()->GetBuffer(),
-        surfaceNode->GetRSSurfaceHandler()->GetDamageRegion());
+    surfaceParams->SetBuffer(
+        surfaceNode->GetRSSurfaceHandler()->GetBuffer(), surfaceNode->GetRSSurfaceHandler()->GetDamageRegion());
     RSLayerInfo layerInfo;
     layerInfo.srcRect.w = 1;
     layerInfo.srcRect.h = 1;
@@ -142,8 +142,8 @@ HWTEST_F(RSUniRenderComposerAdapterTest, BuildComposeInfo001, TestSize.Level1)
     ASSERT_NE(drawable, nullptr);
     auto& params = drawable->GetRenderParams();
     auto surfaceParams = static_cast<RSSurfaceRenderParams*>(params.get());
-    surfaceParams->SetBuffer(surfaceNode->GetRSSurfaceHandler()->GetBuffer(),
-        surfaceNode->GetRSSurfaceHandler()->GetDamageRegion());
+    surfaceParams->SetBuffer(
+        surfaceNode->GetRSSurfaceHandler()->GetBuffer(), surfaceNode->GetRSSurfaceHandler()->GetDamageRegion());
     composerAdapter_->BuildComposeInfo(static_cast<DrawableV2::RSSurfaceRenderNodeDrawable&>(*drawable));
 }
 
@@ -168,7 +168,7 @@ HWTEST_F(RSUniRenderComposerAdapterTest, BuildComposeInfo002, TestSize.Level1)
     surfaceNode->GetRSSurfaceHandler()->SetConsumer(csurf);
     srcRect = composerAdapter_->SrcRectRotateTransform(*surfaceNode);
     ASSERT_EQ(srcRect.IsEmpty(), true);
-    RectI dstRect{0, 0, 400, 600};
+    RectI dstRect { 0, 0, 400, 600 };
     surfaceNode->SetSrcRect(dstRect);
     srcRect = composerAdapter_->SrcRectRotateTransform(*surfaceNode);
     ASSERT_EQ(srcRect.IsEmpty(), false);
@@ -195,7 +195,7 @@ HWTEST_F(RSUniRenderComposerAdapterTest, GetComposerInfoSrcRect001, TestSize.Lev
     auto surfaceNode = RSTestUtil::CreateSurfaceNodeWithBuffer();
     surfaceNode->GetRSSurfaceHandler()->GetConsumer()->SetTransform(GraphicTransformType::GRAPHIC_FLIP_V_ROT90);
     ASSERT_NE(surfaceNode, nullptr);
-    RectI dstRect{0, 0, DEFAULT_CANVAS_WIDTH, DEFAULT_CANVAS_HEIGHT};
+    RectI dstRect { 0, 0, DEFAULT_CANVAS_WIDTH, DEFAULT_CANVAS_HEIGHT };
     surfaceNode->SetSrcRect(dstRect);
     surfaceNode->SetDstRect(dstRect);
     ComposeInfo info = composerAdapter_->BuildComposeInfo(*surfaceNode);
@@ -219,7 +219,7 @@ HWTEST_F(RSUniRenderComposerAdapterTest, GetComposerInfoSrcRect002, TestSize.Lev
     auto surfaceNode = RSTestUtil::CreateSurfaceNodeWithBuffer();
     surfaceNode->GetRSSurfaceHandler()->GetConsumer()->SetTransform(GraphicTransformType::GRAPHIC_FLIP_H_ROT180);
     ASSERT_NE(surfaceNode, nullptr);
-    RectI dstRect{0, 0, DEFAULT_CANVAS_WIDTH, DEFAULT_CANVAS_HEIGHT};
+    RectI dstRect { 0, 0, DEFAULT_CANVAS_WIDTH, DEFAULT_CANVAS_HEIGHT };
     surfaceNode->SetSrcRect(dstRect);
     surfaceNode->SetDstRect(dstRect);
     ComposeInfo info = composerAdapter_->BuildComposeInfo(*surfaceNode);
@@ -237,7 +237,7 @@ HWTEST_F(RSUniRenderComposerAdapterTest, GetComposerInfoSrcRect003, TestSize.Lev
     auto surfaceNode = RSTestUtil::CreateSurfaceNodeWithBuffer();
     surfaceNode->GetRSSurfaceHandler()->GetConsumer()->SetTransform(GraphicTransformType::GRAPHIC_FLIP_H_ROT270);
     ASSERT_NE(surfaceNode, nullptr);
-    RectI dstRect{0, 0, DEFAULT_CANVAS_WIDTH, DEFAULT_CANVAS_HEIGHT};
+    RectI dstRect { 0, 0, DEFAULT_CANVAS_WIDTH, DEFAULT_CANVAS_HEIGHT };
     surfaceNode->SetSrcRect(dstRect);
     surfaceNode->SetDstRect(dstRect);
     ComposeInfo info = composerAdapter_->BuildComposeInfo(*surfaceNode);
@@ -256,7 +256,7 @@ HWTEST_F(RSUniRenderComposerAdapterTest, GetComposerInfoSrcRect004, TestSize.Lev
     ASSERT_NE(surfaceNode, nullptr);
     surfaceNode->GetMutableRenderProperties().SetBoundsWidth(DEFAULT_CANVAS_WIDTH);
     surfaceNode->GetMutableRenderProperties().SetBoundsHeight(DEFAULT_CANVAS_HEIGHT);
-    RectI dstRect{0, 0, DEFAULT_CANVAS_WIDTH, DEFAULT_CANVAS_HEIGHT};
+    RectI dstRect { 0, 0, DEFAULT_CANVAS_WIDTH, DEFAULT_CANVAS_HEIGHT };
     surfaceNode->SetSrcRect(dstRect);
     surfaceNode->SetDstRect(dstRect);
     ComposeInfo info = composerAdapter_->BuildComposeInfo(*surfaceNode);
@@ -284,7 +284,7 @@ HWTEST_F(RSUniRenderComposerAdapterTest, GetComposerInfoSrcRect005, TestSize.Lev
     surfaceNode->GetMutableRenderProperties().SetFrameGravity(Gravity::TOP_RIGHT);
     surfaceNode->GetMutableRenderProperties().SetBoundsWidth(DEFAULT_CANVAS_WIDTH_1K);
     surfaceNode->GetMutableRenderProperties().SetBoundsHeight(DEFAULT_CANVAS_HEIGHT_1K);
-    RectI dstRect{0, 0, DEFAULT_CANVAS_WIDTH, DEFAULT_CANVAS_HEIGHT};
+    RectI dstRect { 0, 0, DEFAULT_CANVAS_WIDTH, DEFAULT_CANVAS_HEIGHT };
     surfaceNode->SetSrcRect(dstRect);
     surfaceNode->SetDstRect(dstRect);
     ComposeInfo info = composerAdapter_->BuildComposeInfo(*surfaceNode);
@@ -307,7 +307,7 @@ HWTEST_F(RSUniRenderComposerAdapterTest, GetComposerInfoSrcRect006, TestSize.Lev
     surfaceNode->GetMutableRenderProperties().SetFrameGravity(Gravity::TOP_RIGHT);
     surfaceNode->GetMutableRenderProperties().SetBoundsWidth(DEFAULT_CANVAS_WIDTH_1K);
     surfaceNode->GetMutableRenderProperties().SetBoundsHeight(DEFAULT_CANVAS_HEIGHT_1K);
-    RectI dstRect{0, 0, DEFAULT_CANVAS_WIDTH, DEFAULT_CANVAS_HEIGHT};
+    RectI dstRect { 0, 0, DEFAULT_CANVAS_WIDTH, DEFAULT_CANVAS_HEIGHT };
     surfaceNode->SetSrcRect(dstRect);
     surfaceNode->SetDstRect(dstRect);
     ComposeInfo info = composerAdapter_->BuildComposeInfo(*surfaceNode);
@@ -332,7 +332,7 @@ HWTEST_F(RSUniRenderComposerAdapterTest, DealWithNodeGravity001, TestSize.Level1
     surfaceNode->GetMutableRenderProperties().SetBoundsWidth(DEFAULT_CANVAS_WIDTH);
     surfaceNode->GetMutableRenderProperties().SetBoundsHeight(DEFAULT_CANVAS_HEIGHT);
     ASSERT_NE(surfaceNode, nullptr);
-    RectI dstRect{0, 0, DEFAULT_CANVAS_WIDTH, DEFAULT_CANVAS_HEIGHT};
+    RectI dstRect { 0, 0, DEFAULT_CANVAS_WIDTH, DEFAULT_CANVAS_HEIGHT };
     surfaceNode->SetSrcRect(dstRect);
     surfaceNode->SetDstRect(dstRect);
     ComposeInfo info = composerAdapter_->BuildComposeInfo(*surfaceNode);
@@ -362,7 +362,7 @@ HWTEST_F(RSUniRenderComposerAdapterTest, DealWithNodeGravity002, TestSize.Level1
     surfaceNode->GetMutableRenderProperties().SetBoundsWidth(DEFAULT_CANVAS_WIDTH);
     surfaceNode->GetMutableRenderProperties().SetBoundsHeight(DEFAULT_CANVAS_HEIGHT);
     ASSERT_NE(surfaceNode, nullptr);
-    RectI dstRect{0, 0, DEFAULT_CANVAS_WIDTH, DEFAULT_CANVAS_HEIGHT};
+    RectI dstRect { 0, 0, DEFAULT_CANVAS_WIDTH, DEFAULT_CANVAS_HEIGHT };
     surfaceNode->SetSrcRect(dstRect);
     surfaceNode->SetDstRect(dstRect);
     ComposeInfo info = composerAdapter_->BuildComposeInfo(*surfaceNode);
@@ -391,7 +391,7 @@ HWTEST_F(RSUniRenderComposerAdapterTest, DealWithNodeGravity003, TestSize.Level1
     surfaceNode->GetMutableRenderProperties().SetBoundsWidth(DEFAULT_CANVAS_WIDTH);
     surfaceNode->GetMutableRenderProperties().SetBoundsHeight(DEFAULT_CANVAS_HEIGHT);
     ASSERT_NE(surfaceNode, nullptr);
-    RectI dstRect{0, 0, DEFAULT_CANVAS_WIDTH, DEFAULT_CANVAS_HEIGHT};
+    RectI dstRect { 0, 0, DEFAULT_CANVAS_WIDTH, DEFAULT_CANVAS_HEIGHT };
     surfaceNode->SetSrcRect(dstRect);
     surfaceNode->SetDstRect(dstRect);
     ComposeInfo info = composerAdapter_->BuildComposeInfo(*surfaceNode);
@@ -418,7 +418,7 @@ HWTEST_F(RSUniRenderComposerAdapterTest, DealWithNodeGravity004, TestSize.Level1
     surfaceNode->GetMutableRenderProperties().SetBoundsWidth(DEFAULT_CANVAS_WIDTH);
     surfaceNode->GetMutableRenderProperties().SetBoundsHeight(DEFAULT_CANVAS_HEIGHT);
     ASSERT_NE(surfaceNode, nullptr);
-    RectI dstRect{0, 0, DEFAULT_CANVAS_WIDTH, DEFAULT_CANVAS_HEIGHT};
+    RectI dstRect { 0, 0, DEFAULT_CANVAS_WIDTH, DEFAULT_CANVAS_HEIGHT };
     surfaceNode->SetSrcRect(dstRect);
     surfaceNode->SetDstRect(dstRect);
     ComposeInfo info = composerAdapter_->BuildComposeInfo(*surfaceNode);
@@ -445,7 +445,7 @@ HWTEST_F(RSUniRenderComposerAdapterTest, DealWithNodeGravity005, TestSize.Level1
     surfaceNode->GetMutableRenderProperties().SetBoundsWidth(DEFAULT_CANVAS_WIDTH);
     surfaceNode->GetMutableRenderProperties().SetBoundsHeight(DEFAULT_CANVAS_HEIGHT);
     ASSERT_NE(surfaceNode, nullptr);
-    RectI dstRect{0, 0, DEFAULT_CANVAS_WIDTH, DEFAULT_CANVAS_HEIGHT};
+    RectI dstRect { 0, 0, DEFAULT_CANVAS_WIDTH, DEFAULT_CANVAS_HEIGHT };
     surfaceNode->SetSrcRect(dstRect);
     surfaceNode->SetDstRect(dstRect);
     ComposeInfo info = composerAdapter_->BuildComposeInfo(*surfaceNode);
@@ -472,7 +472,7 @@ HWTEST_F(RSUniRenderComposerAdapterTest, DealWithNodeGravity006, TestSize.Level1
     auto surfaceNode = RSTestUtil::CreateSurfaceNodeWithBuffer();
     ASSERT_NE(surfaceNode, nullptr);
 
-    RectI dstRect{0, 0, 400, 600};
+    RectI dstRect { 0, 0, 400, 600 };
     surfaceNode->SetSrcRect(dstRect);
     surfaceNode->SetDstRect(dstRect);
 
@@ -496,7 +496,7 @@ HWTEST_F(RSUniRenderComposerAdapterTest, SrcRectRotateTransform001, TestSize.Lev
     auto surfaceNode = RSTestUtil::CreateSurfaceNodeWithBuffer();
     surfaceNode->GetRSSurfaceHandler()->GetConsumer()->SetTransform(GraphicTransformType::GRAPHIC_FLIP_H_ROT90);
     ASSERT_NE(surfaceNode, nullptr);
-    RectI dstRect{0, 0, DEFAULT_CANVAS_WIDTH, DEFAULT_CANVAS_HEIGHT};
+    RectI dstRect { 0, 0, DEFAULT_CANVAS_WIDTH, DEFAULT_CANVAS_HEIGHT };
     surfaceNode->SetSrcRect(dstRect);
     surfaceNode->SetDstRect(dstRect);
     auto rect = composerAdapter_->SrcRectRotateTransform(*surfaceNode);
@@ -515,7 +515,7 @@ HWTEST_F(RSUniRenderComposerAdapterTest, SrcRectRotateTransform002, TestSize.Lev
     auto surfaceNode = RSTestUtil::CreateSurfaceNodeWithBuffer();
     surfaceNode->GetRSSurfaceHandler()->GetConsumer()->SetTransform(GraphicTransformType::GRAPHIC_FLIP_H_ROT180);
     ASSERT_NE(surfaceNode, nullptr);
-    RectI dstRect{0, 0, DEFAULT_CANVAS_WIDTH, DEFAULT_CANVAS_HEIGHT};
+    RectI dstRect { 0, 0, DEFAULT_CANVAS_WIDTH, DEFAULT_CANVAS_HEIGHT };
     surfaceNode->SetSrcRect(dstRect);
     surfaceNode->SetDstRect(dstRect);
     auto rect = composerAdapter_->SrcRectRotateTransform(*surfaceNode);
@@ -534,7 +534,7 @@ HWTEST_F(RSUniRenderComposerAdapterTest, SrcRectRotateTransform003, TestSize.Lev
     auto surfaceNode = RSTestUtil::CreateSurfaceNodeWithBuffer();
     surfaceNode->GetRSSurfaceHandler()->GetConsumer()->SetTransform(GraphicTransformType::GRAPHIC_FLIP_H_ROT270);
     ASSERT_NE(surfaceNode, nullptr);
-    RectI dstRect{0, 0, DEFAULT_CANVAS_WIDTH, DEFAULT_CANVAS_HEIGHT};
+    RectI dstRect { 0, 0, DEFAULT_CANVAS_WIDTH, DEFAULT_CANVAS_HEIGHT };
     surfaceNode->SetSrcRect(dstRect);
     surfaceNode->SetDstRect(dstRect);
     auto rect = composerAdapter_->SrcRectRotateTransform(*surfaceNode);
@@ -553,7 +553,7 @@ HWTEST_F(RSUniRenderComposerAdapterTest, SrcRectRotateTransform004, TestSize.Lev
     auto surfaceNode = RSTestUtil::CreateSurfaceNodeWithBuffer();
     surfaceNode->GetRSSurfaceHandler()->GetConsumer()->SetTransform(GraphicTransformType::GRAPHIC_ROTATE_NONE);
     ASSERT_NE(surfaceNode, nullptr);
-    RectI dstRect{0, 0, DEFAULT_CANVAS_WIDTH, DEFAULT_CANVAS_HEIGHT};
+    RectI dstRect { 0, 0, DEFAULT_CANVAS_WIDTH, DEFAULT_CANVAS_HEIGHT };
     surfaceNode->SetSrcRect(dstRect);
     surfaceNode->SetDstRect(dstRect);
     auto rect = composerAdapter_->SrcRectRotateTransform(*surfaceNode);
@@ -601,7 +601,7 @@ HWTEST_F(RSUniRenderComposerAdapterTest, CheckStatusBeforeCreateLayer003, TestSi
 {
     auto surfaceNode = RSTestUtil::CreateSurfaceNodeWithBuffer();
     ASSERT_NE(surfaceNode, nullptr);
-    RectI dstRect{0, 0, DEFAULT_CANVAS_WIDTH, DEFAULT_CANVAS_HEIGHT};
+    RectI dstRect { 0, 0, DEFAULT_CANVAS_WIDTH, DEFAULT_CANVAS_HEIGHT };
     surfaceNode->SetSrcRect(dstRect);
     surfaceNode->SetDstRect(dstRect);
     surfaceNode->dstRect_.width_ = 0;
@@ -618,7 +618,7 @@ HWTEST_F(RSUniRenderComposerAdapterTest, CheckStatusBeforeCreateLayer004, TestSi
 {
     auto surfaceNode = RSTestUtil::CreateSurfaceNodeWithBuffer();
     ASSERT_NE(surfaceNode, nullptr);
-    RectI dstRect{0, 0, DEFAULT_CANVAS_WIDTH, DEFAULT_CANVAS_HEIGHT};
+    RectI dstRect { 0, 0, DEFAULT_CANVAS_WIDTH, DEFAULT_CANVAS_HEIGHT };
     surfaceNode->SetSrcRect(dstRect);
     surfaceNode->SetDstRect(dstRect);
     surfaceNode->dstRect_.height_ = 0;
@@ -635,7 +635,7 @@ HWTEST_F(RSUniRenderComposerAdapterTest, CheckStatusBeforeCreateLayer005, TestSi
 {
     auto surfaceNode = RSTestUtil::CreateSurfaceNodeWithBuffer();
     ASSERT_NE(surfaceNode, nullptr);
-    RectI dstRect{0, 0, DEFAULT_CANVAS_WIDTH, DEFAULT_CANVAS_HEIGHT};
+    RectI dstRect { 0, 0, DEFAULT_CANVAS_WIDTH, DEFAULT_CANVAS_HEIGHT };
     surfaceNode->SetSrcRect(dstRect);
     surfaceNode->SetDstRect(dstRect);
     surfaceNode->srcRect_.width_ = 0;
@@ -652,7 +652,7 @@ HWTEST_F(RSUniRenderComposerAdapterTest, CheckStatusBeforeCreateLayer006, TestSi
 {
     auto surfaceNode = RSTestUtil::CreateSurfaceNodeWithBuffer();
     ASSERT_NE(surfaceNode, nullptr);
-    RectI dstRect{0, 0, DEFAULT_CANVAS_WIDTH, DEFAULT_CANVAS_HEIGHT};
+    RectI dstRect { 0, 0, DEFAULT_CANVAS_WIDTH, DEFAULT_CANVAS_HEIGHT };
     surfaceNode->SetSrcRect(dstRect);
     surfaceNode->SetDstRect(dstRect);
     surfaceNode->srcRect_.height_ = 0;
@@ -669,7 +669,7 @@ HWTEST_F(RSUniRenderComposerAdapterTest, CheckStatusBeforeCreateLayer007, TestSi
 {
     auto surfaceNode = RSTestUtil::CreateSurfaceNodeWithBuffer();
     ASSERT_NE(surfaceNode, nullptr);
-    RectI dstRect{0, 0, DEFAULT_CANVAS_WIDTH, DEFAULT_CANVAS_HEIGHT};
+    RectI dstRect { 0, 0, DEFAULT_CANVAS_WIDTH, DEFAULT_CANVAS_HEIGHT };
     surfaceNode->SetSrcRect(dstRect);
     surfaceNode->SetDstRect(dstRect);
     ASSERT_EQ(true, composerAdapter_->CheckStatusBeforeCreateLayer(*surfaceNode));
@@ -685,7 +685,7 @@ HWTEST_F(RSUniRenderComposerAdapterTest, LayerCrop001, TestSize.Level1)
 {
     auto surfaceNode = RSTestUtil::CreateSurfaceNodeWithBuffer();
     ASSERT_NE(surfaceNode, nullptr);
-    RectI dstRect{0, 0, DEFAULT_CANVAS_WIDTH, DEFAULT_CANVAS_HEIGHT};
+    RectI dstRect { 0, 0, DEFAULT_CANVAS_WIDTH, DEFAULT_CANVAS_HEIGHT };
     surfaceNode->SetSrcRect(dstRect);
     surfaceNode->SetDstRect(dstRect);
     LayerInfoPtr layer = composerAdapter_->CreateLayer(*surfaceNode);
@@ -705,7 +705,7 @@ HWTEST_F(RSUniRenderComposerAdapterTest, LayerCrop002, TestSize.Level1)
 {
     auto surfaceNode = RSTestUtil::CreateSurfaceNodeWithBuffer();
     ASSERT_NE(surfaceNode, nullptr);
-    RectI dstRect{0, 0, DEFAULT_CANVAS_WIDTH, DEFAULT_CANVAS_HEIGHT};
+    RectI dstRect { 0, 0, DEFAULT_CANVAS_WIDTH, DEFAULT_CANVAS_HEIGHT };
     surfaceNode->SetSrcRect(dstRect);
     surfaceNode->SetDstRect(dstRect);
     auto layer = composerAdapter_->CreateLayer(*surfaceNode);
@@ -725,7 +725,7 @@ HWTEST_F(RSUniRenderComposerAdapterTest, LayerScaleDown001, TestSize.Level1)
 {
     auto surfaceNode = RSTestUtil::CreateSurfaceNodeWithBuffer();
     ASSERT_NE(surfaceNode, nullptr);
-    RectI dstRect{0, 0, DEFAULT_CANVAS_WIDTH, DEFAULT_CANVAS_HEIGHT};
+    RectI dstRect { 0, 0, DEFAULT_CANVAS_WIDTH, DEFAULT_CANVAS_HEIGHT };
     surfaceNode->SetSrcRect(dstRect);
     surfaceNode->SetDstRect(dstRect);
     auto layer = composerAdapter_->CreateLayer(*surfaceNode);
@@ -744,7 +744,7 @@ HWTEST_F(RSUniRenderComposerAdapterTest, LayerScaleDown002, TestSize.Level1)
 {
     auto surfaceNode = RSTestUtil::CreateSurfaceNodeWithBuffer();
     ASSERT_NE(surfaceNode, nullptr);
-    RectI dstRect{0, 0, DEFAULT_CANVAS_WIDTH, DEFAULT_CANVAS_HEIGHT};
+    RectI dstRect { 0, 0, DEFAULT_CANVAS_WIDTH, DEFAULT_CANVAS_HEIGHT };
     surfaceNode->SetSrcRect(dstRect);
     surfaceNode->SetDstRect(dstRect);
     auto layer = composerAdapter_->CreateLayer(*surfaceNode);
@@ -766,7 +766,7 @@ HWTEST_F(RSUniRenderComposerAdapterTest, LayerScaleDown003, TestSize.Level1)
     auto surfaceNode = RSTestUtil::CreateSurfaceNodeWithBuffer();
     ASSERT_NE(surfaceNode, nullptr);
 
-    RectI dstRect{0, 0, 400, 600};
+    RectI dstRect { 0, 0, 400, 600 };
     surfaceNode->SetSrcRect(dstRect);
     surfaceNode->SetDstRect(dstRect);
 
@@ -807,7 +807,7 @@ HWTEST_F(RSUniRenderComposerAdapterTest, LayerScaleFit001, TestSize.Level1)
 {
     auto surfaceNode = RSTestUtil::CreateSurfaceNodeWithBuffer();
     ASSERT_NE(surfaceNode, nullptr);
-    RectI dstRect{0, 0, DEFAULT_CANVAS_WIDTH, DEFAULT_CANVAS_HEIGHT};
+    RectI dstRect { 0, 0, DEFAULT_CANVAS_WIDTH, DEFAULT_CANVAS_HEIGHT };
     surfaceNode->SetSrcRect(dstRect);
     surfaceNode->SetDstRect(dstRect);
     auto layer = composerAdapter_->CreateLayer(*surfaceNode);
@@ -826,7 +826,7 @@ HWTEST_F(RSUniRenderComposerAdapterTest, LayerScaleFit002, TestSize.Level1)
 {
     auto surfaceNode = RSTestUtil::CreateSurfaceNodeWithBuffer();
     ASSERT_NE(surfaceNode, nullptr);
-    RectI dstRect{0, 0, DEFAULT_CANVAS_WIDTH, DEFAULT_CANVAS_HEIGHT};
+    RectI dstRect { 0, 0, DEFAULT_CANVAS_WIDTH, DEFAULT_CANVAS_HEIGHT };
     surfaceNode->SetSrcRect(dstRect);
     surfaceNode->SetDstRect(dstRect);
     auto layer = composerAdapter_->CreateLayer(*surfaceNode);
@@ -848,7 +848,7 @@ HWTEST_F(RSUniRenderComposerAdapterTest, LayerScaleFit003, TestSize.Level1)
     auto surfaceNode = RSTestUtil::CreateSurfaceNodeWithBuffer();
     ASSERT_NE(surfaceNode, nullptr);
 
-    RectI dstRect{0, 0, 400, 600};
+    RectI dstRect { 0, 0, 400, 600 };
     surfaceNode->SetSrcRect(dstRect);
     surfaceNode->SetDstRect(dstRect);
 
@@ -961,7 +961,7 @@ HWTEST_F(RSUniRenderComposerAdapterTest, CreateBufferLayer001, TestSize.Level1)
 {
     auto surfaceNode = RSTestUtil::CreateSurfaceNodeWithBuffer();
     ASSERT_NE(surfaceNode, nullptr);
-    RectI dstRect{0, 0, DEFAULT_CANVAS_WIDTH_1K, DEFAULT_CANVAS_HEIGHT_1K};
+    RectI dstRect { 0, 0, DEFAULT_CANVAS_WIDTH_1K, DEFAULT_CANVAS_HEIGHT_1K };
     surfaceNode->SetSrcRect(dstRect);
     surfaceNode->SetDstRect(dstRect);
     composerAdapter_->screenInfo_.phyWidth = DEFAULT_CANVAS_WIDTH;
@@ -979,7 +979,7 @@ HWTEST_F(RSUniRenderComposerAdapterTest, CreateBufferLayer002, TestSize.Level1)
 {
     auto surfaceNode = RSTestUtil::CreateSurfaceNodeWithBuffer();
     ASSERT_NE(surfaceNode, nullptr);
-    RectI dstRect{0, 0, DEFAULT_CANVAS_WIDTH, DEFAULT_CANVAS_HEIGHT};
+    RectI dstRect { 0, 0, DEFAULT_CANVAS_WIDTH, DEFAULT_CANVAS_HEIGHT };
     surfaceNode->SetSrcRect(dstRect);
     surfaceNode->SetDstRect(dstRect);
     composerAdapter_->screenInfo_.phyWidth = DEFAULT_CANVAS_WIDTH_1K;
@@ -998,7 +998,7 @@ HWTEST_F(RSUniRenderComposerAdapterTest, CreateBufferLayer003, TestSize.Level1)
 {
     auto surfaceNode = RSTestUtil::CreateSurfaceNodeWithBuffer();
     ASSERT_NE(surfaceNode, nullptr);
-    RectI dstRect{0, 0, DEFAULT_CANVAS_WIDTH, DEFAULT_CANVAS_HEIGHT};
+    RectI dstRect { 0, 0, DEFAULT_CANVAS_WIDTH, DEFAULT_CANVAS_HEIGHT };
     surfaceNode->SetSrcRect(dstRect);
     surfaceNode->SetDstRect(dstRect);
     composerAdapter_->screenInfo_.phyWidth = DEFAULT_CANVAS_WIDTH_1K;
@@ -1016,7 +1016,7 @@ HWTEST_F(RSUniRenderComposerAdapterTest, CreateLayer001, TestSize.Level1)
 {
     auto surfaceNode = RSTestUtil::CreateSurfaceNodeWithBuffer();
     ASSERT_NE(surfaceNode, nullptr);
-    RectI dstRect{0, 0, DEFAULT_CANVAS_WIDTH, DEFAULT_CANVAS_HEIGHT};
+    RectI dstRect { 0, 0, DEFAULT_CANVAS_WIDTH, DEFAULT_CANVAS_HEIGHT };
     surfaceNode->SetSrcRect(dstRect);
     surfaceNode->SetDstRect(dstRect);
     composerAdapter_->screenInfo_.phyWidth = DEFAULT_CANVAS_WIDTH_1K;
@@ -1035,7 +1035,7 @@ HWTEST_F(RSUniRenderComposerAdapterTest, SetLayerSize001, TestSize.Level1)
 {
     auto surfaceNode = RSTestUtil::CreateSurfaceNodeWithBuffer();
     ASSERT_NE(surfaceNode, nullptr);
-    RectI dstRect{0, 0, DEFAULT_CANVAS_WIDTH, DEFAULT_CANVAS_HEIGHT};
+    RectI dstRect { 0, 0, DEFAULT_CANVAS_WIDTH, DEFAULT_CANVAS_HEIGHT };
     surfaceNode->SetSrcRect(dstRect);
     surfaceNode->SetDstRect(dstRect);
     composerAdapter_->screenInfo_.phyWidth = DEFAULT_CANVAS_WIDTH_1K;
@@ -1069,7 +1069,7 @@ HWTEST_F(RSUniRenderComposerAdapterTest, GetComposerInfoNeedClient001, TestSize.
     ASSERT_NE(surfaceNode, nullptr);
     ComposeInfo info = composerAdapter_->BuildComposeInfo(*surfaceNode);
     ASSERT_NE(info.buffer, nullptr);
-    
+
     info.buffer->SetSurfaceBufferColorGamut(GraphicColorGamut::GRAPHIC_COLOR_GAMUT_SRGB);
     composerAdapter_->screenInfo_.colorGamut = ScreenColorGamut::COLOR_GAMUT_DISPLAY_BT2020;
     ASSERT_TRUE(composerAdapter_->GetComposerInfoNeedClient(info, *surfaceNode->GetStagingRenderParams()));
@@ -1087,7 +1087,7 @@ HWTEST_F(RSUniRenderComposerAdapterTest, GetComposerInfoNeedClient002, TestSize.
     ASSERT_NE(surfaceNode, nullptr);
     ComposeInfo info = composerAdapter_->BuildComposeInfo(*surfaceNode);
     ASSERT_NE(info.buffer, nullptr);
-    
+
     auto node = surfaceNode->ReinterpretCastTo<RSRenderNode>();
     info.buffer->SetSurfaceBufferColorGamut(GraphicColorGamut::GRAPHIC_COLOR_GAMUT_SRGB);
     composerAdapter_->screenInfo_.colorGamut = ScreenColorGamut::COLOR_GAMUT_DISPLAY_BT2020;
@@ -1104,8 +1104,8 @@ HWTEST_F(RSUniRenderComposerAdapterTest, SrcRectRotateTransform005, TestSize.Lev
 {
     auto surfaceNode = RSTestUtil::CreateSurfaceNodeWithBuffer();
     ASSERT_NE(surfaceNode, nullptr);
-    //let the left value of node's rect not equal to zero and the result of the founction isn't empty
-    RectI rect{DEFAULT_CANVAS_WIDTH * 0.5, DEFAULT_CANVAS_HEIGHT * 0.5, DEFAULT_CANVAS_WIDTH, DEFAULT_CANVAS_HEIGHT};
+    // let the left value of node's rect not equal to zero and the result of the founction isn't empty
+    RectI rect { DEFAULT_CANVAS_WIDTH * 0.5, DEFAULT_CANVAS_HEIGHT * 0.5, DEFAULT_CANVAS_WIDTH, DEFAULT_CANVAS_HEIGHT };
     surfaceNode->SetSrcRect(rect);
     surfaceNode->SetDstRect(rect);
     surfaceNode->GetMutableRenderProperties().SetBoundsWidth(DEFAULT_CANVAS_WIDTH * 1.5);
@@ -1128,17 +1128,17 @@ HWTEST_F(RSUniRenderComposerAdapterTest, LayerCrop003, TestSize.Level2)
 {
     auto surfaceNode = RSTestUtil::CreateSurfaceNodeWithBuffer();
     ASSERT_NE(surfaceNode, nullptr);
-    RectI rect{0, 0, DEFAULT_CANVAS_WIDTH, DEFAULT_CANVAS_HEIGHT};
+    RectI rect { 0, 0, DEFAULT_CANVAS_WIDTH, DEFAULT_CANVAS_HEIGHT };
     surfaceNode->SetSrcRect(rect);
     surfaceNode->SetDstRect(rect);
     LayerInfoPtr layer = composerAdapter_->CreateLayer(*surfaceNode);
     ASSERT_NE(layer, nullptr);
 
-    layer->layerRect_ = {0, 0, DEFAULT_CANVAS_WIDTH, DEFAULT_CANVAS_HEIGHT};
-    layer->cropRect_ = {0, 0, DEFAULT_CANVAS_WIDTH, DEFAULT_CANVAS_HEIGHT};
+    layer->layerRect_ = { 0, 0, DEFAULT_CANVAS_WIDTH, DEFAULT_CANVAS_HEIGHT };
+    layer->cropRect_ = { 0, 0, DEFAULT_CANVAS_WIDTH, DEFAULT_CANVAS_HEIGHT };
     composerAdapter_->screenInfo_.phyWidth = DEFAULT_CANVAS_WIDTH * 0.5;
     composerAdapter_->screenInfo_.phyHeight = DEFAULT_CANVAS_HEIGHT * 0.5;
-    
+
     composerAdapter_->LayerCrop(layer);
     ASSERT_EQ(layer->layerRect_.w, DEFAULT_CANVAS_WIDTH * 0.5);
 }
@@ -1154,7 +1154,7 @@ HWTEST_F(RSUniRenderComposerAdapterTest, SrcRectRotateTransform006, TestSize.Lev
 {
     auto surfaceNode = RSTestUtil::CreateSurfaceNodeWithBuffer();
     ASSERT_NE(surfaceNode, nullptr);
-    RectI rect{0, 0, DEFAULT_CANVAS_WIDTH, DEFAULT_CANVAS_HEIGHT};
+    RectI rect { 0, 0, DEFAULT_CANVAS_WIDTH, DEFAULT_CANVAS_HEIGHT };
     surfaceNode->SetSrcRect(rect);
     surfaceNode->GetRSSurfaceHandler()->consumer_ = nullptr;
     ASSERT_EQ(composerAdapter_->SrcRectRotateTransform(*surfaceNode), rect);
@@ -1172,7 +1172,7 @@ HWTEST_F(RSUniRenderComposerAdapterTest, CheckStatusBeforeCreateLayer008, TestSi
     auto surfaceNode = RSTestUtil::CreateSurfaceNodeWithBuffer();
     ASSERT_NE(surfaceNode, nullptr);
     surfaceNode->GetMutableRenderProperties().boundsGeo_ = nullptr;
-    RectI dstRect{0, 0, DEFAULT_CANVAS_WIDTH, DEFAULT_CANVAS_HEIGHT};
+    RectI dstRect { 0, 0, DEFAULT_CANVAS_WIDTH, DEFAULT_CANVAS_HEIGHT };
     surfaceNode->SetSrcRect(dstRect);
     surfaceNode->SetDstRect(dstRect);
     ASSERT_FALSE(composerAdapter_->CheckStatusBeforeCreateLayer(*surfaceNode));
@@ -1189,13 +1189,13 @@ HWTEST_F(RSUniRenderComposerAdapterTest, LayerScaleDown004, TestSize.Level2)
 {
     auto surfaceNode = RSTestUtil::CreateSurfaceNodeWithBuffer();
     ASSERT_NE(surfaceNode, nullptr);
-    RectI rect{0, 0, DEFAULT_CANVAS_WIDTH, DEFAULT_CANVAS_HEIGHT};
+    RectI rect { 0, 0, DEFAULT_CANVAS_WIDTH, DEFAULT_CANVAS_HEIGHT };
     surfaceNode->SetSrcRect(rect);
     surfaceNode->SetDstRect(rect);
 
     LayerInfoPtr layer = composerAdapter_->CreateLayer(*surfaceNode);
     ASSERT_NE(layer, nullptr);
-    GraphicIRect gRect = {0, 0, DEFAULT_CANVAS_WIDTH, DEFAULT_CANVAS_HEIGHT};
+    GraphicIRect gRect = { 0, 0, DEFAULT_CANVAS_WIDTH, DEFAULT_CANVAS_HEIGHT };
     layer->SetCropRect(gRect);
     layer->SetLayerSize(gRect);
     std::vector<GraphicIRect> dirtyRegions;
@@ -1205,7 +1205,7 @@ HWTEST_F(RSUniRenderComposerAdapterTest, LayerScaleDown004, TestSize.Level2)
     ScalingMode scalingMode = ScalingMode::SCALING_MODE_SCALE_CROP;
     surfaceNode->GetRSSurfaceHandler()->GetConsumer()->AttachBuffer(layer->sbuffer_);
     surfaceNode->GetRSSurfaceHandler()->GetConsumer()->SetScalingMode(layer->GetBuffer()->GetSeqNum(), scalingMode);
-    
+
     composerAdapter_->LayerScaleDown(layer, *surfaceNode);
     ASSERT_TRUE(layer->GetDirtyRegions()[0].w == DEFAULT_CANVAS_WIDTH);
 }
@@ -1221,13 +1221,13 @@ HWTEST_F(RSUniRenderComposerAdapterTest, LayerScaleDown005, TestSize.Level2)
 {
     auto surfaceNode = RSTestUtil::CreateSurfaceNodeWithBuffer();
     ASSERT_NE(surfaceNode, nullptr);
-    RectI rect{0, 0, DEFAULT_CANVAS_WIDTH, DEFAULT_CANVAS_HEIGHT};
+    RectI rect { 0, 0, DEFAULT_CANVAS_WIDTH, DEFAULT_CANVAS_HEIGHT };
     surfaceNode->SetSrcRect(rect);
     surfaceNode->SetDstRect(rect);
 
     LayerInfoPtr layer = composerAdapter_->CreateLayer(*surfaceNode);
     ASSERT_NE(layer, nullptr);
-    GraphicIRect gRect = {0, 0, DEFAULT_CANVAS_WIDTH, DEFAULT_CANVAS_HEIGHT};
+    GraphicIRect gRect = { 0, 0, DEFAULT_CANVAS_WIDTH, DEFAULT_CANVAS_HEIGHT };
     layer->SetCropRect(gRect);
     layer->SetLayerSize(gRect);
     std::vector<GraphicIRect> dirtyRegions;
@@ -1255,13 +1255,13 @@ HWTEST_F(RSUniRenderComposerAdapterTest, LayerScaleDown006, TestSize.Level2)
 {
     auto surfaceNode = RSTestUtil::CreateSurfaceNodeWithBuffer();
     ASSERT_NE(surfaceNode, nullptr);
-    RectI rect{0, 0, DEFAULT_CANVAS_HEIGHT, DEFAULT_CANVAS_WIDTH};
+    RectI rect { 0, 0, DEFAULT_CANVAS_HEIGHT, DEFAULT_CANVAS_WIDTH };
     surfaceNode->SetSrcRect(rect);
     surfaceNode->SetDstRect(rect);
-    
+
     LayerInfoPtr layer = composerAdapter_->CreateLayer(*surfaceNode);
     ASSERT_NE(layer, nullptr);
-    GraphicIRect gRect = {0, 0, DEFAULT_CANVAS_WIDTH, DEFAULT_CANVAS_HEIGHT};
+    GraphicIRect gRect = { 0, 0, DEFAULT_CANVAS_WIDTH, DEFAULT_CANVAS_HEIGHT };
     layer->SetCropRect(gRect);
     layer->SetLayerSize(gRect);
     std::vector<GraphicIRect> dirtyRegions;
@@ -1282,7 +1282,7 @@ HWTEST_F(RSUniRenderComposerAdapterTest, LayerScaleDown006, TestSize.Level2)
  * @tc.desc: Test RSUniRenderComposerAdapterTest.SetBufferColorSpace
  * @tc.type: FUNC
  * @tc.require: issuesI8C4I9
-*/
+ */
 HWTEST_F(RSUniRenderComposerAdapterTest, SetBufferColorSpace001, TestSize.Level2)
 {
     SetUp();
@@ -1291,7 +1291,7 @@ HWTEST_F(RSUniRenderComposerAdapterTest, SetBufferColorSpace001, TestSize.Level2
 
     RSDisplayNodeConfig config;
     RSDisplayRenderNode::SharedPtr nodePtr = std::make_shared<RSDisplayRenderNode>(1, config);
-    auto displayDrawable =std::static_pointer_cast<DrawableV2::RSDisplayRenderNodeDrawable>(
+    auto displayDrawable = std::static_pointer_cast<DrawableV2::RSDisplayRenderNodeDrawable>(
         DrawableV2::RSRenderNodeDrawableAdapter::OnGenerate(nodePtr));
     auto surfaceHandler = displayDrawable->GetRSSurfaceHandlerOnDraw();
     sptr<IBufferConsumerListener> listener = new RSUniRenderListener(surfaceHandler);
@@ -1340,7 +1340,7 @@ HWTEST_F(RSUniRenderComposerAdapterTest, SetBufferColorSpace001, TestSize.Level2
  * @tc.desc: Test RSUniRenderComposerAdapterTest.SetBufferColorSpace
  * @tc.type: FUNC
  * @tc.require: issuesI8C4I9
-*/
+ */
 HWTEST_F(RSUniRenderComposerAdapterTest, SetBufferColorSpace002, TestSize.Level2)
 {
     SetUp();
@@ -1359,7 +1359,7 @@ HWTEST_F(RSUniRenderComposerAdapterTest, SetBufferColorSpace002, TestSize.Level2
  * @tc.desc: Test RSUniRenderComposerAdapterTest.SetBufferColorSpace
  * @tc.type: FUNC
  * @tc.require: issuesI8C4I9
-*/
+ */
 HWTEST_F(RSUniRenderComposerAdapterTest, SetBufferColorSpace003, TestSize.Level2)
 {
     SetUp();
@@ -1379,4 +1379,4 @@ HWTEST_F(RSUniRenderComposerAdapterTest, SetBufferColorSpace003, TestSize.Level2
     surfaceHandler->SetBuffer(buffer, acquireFence, damage, timestamp);
     composerAdapter_->SetBufferColorSpace(*displayDrawable);
 }
-} // namespace
+} // namespace OHOS::Rosen

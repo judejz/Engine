@@ -24,15 +24,14 @@ namespace OHOS {
 namespace Media {
 class ImageReceiverContext {
 public:
-    ImageReceiverContext() {
-    }
+    ImageReceiverContext() {}
     ~ImageReceiverContext()
     {
         currentBuffer_ = nullptr;
     };
     OHOS::sptr<OHOS::SurfaceBuffer> currentBuffer_;
     static std::shared_ptr<ImageReceiverContext> CreateImageReceiverContext();
-    void SetReceiverBufferConsumer(sptr<IConsumerSurface> &consumer)
+    void SetReceiverBufferConsumer(sptr<IConsumerSurface>& consumer)
     {
         receiverConsumerSurface_ = consumer;
     }
@@ -40,7 +39,7 @@ public:
     {
         return receiverConsumerSurface_;
     }
-    void SetReceiverBufferProducer(sptr<Surface> &producer)
+    void SetReceiverBufferProducer(sptr<Surface>& producer)
     {
         receiverProducerSurface_ = producer;
     }

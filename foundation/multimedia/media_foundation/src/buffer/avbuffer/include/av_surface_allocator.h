@@ -29,8 +29,8 @@ public:
     friend class AVAllocatorFactory;
     ~AVSurfaceAllocator() override = default;
 
-    void *Alloc(int32_t capacity) override;
-    bool Free(void *ptr) override;
+    void* Alloc(int32_t capacity) override;
+    bool Free(void* ptr) override;
     MemoryType GetMemoryType() override;
 
 private:

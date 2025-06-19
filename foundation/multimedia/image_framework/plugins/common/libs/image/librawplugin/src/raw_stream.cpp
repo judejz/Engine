@@ -24,7 +24,7 @@
 namespace OHOS {
 namespace ImagePlugin {
 
-RawStream::RawStream(InputDataStream &sourceStream)
+RawStream::RawStream(InputDataStream& sourceStream)
 {
     IMAGE_LOGD("create IN");
 

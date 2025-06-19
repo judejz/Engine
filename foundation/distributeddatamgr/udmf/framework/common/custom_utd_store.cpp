@@ -25,21 +25,17 @@ namespace OHOS {
 namespace UDMF {
 constexpr const char* UTD_CFG_FILE = "utd-adt.json";
 
-CustomUtdStore::CustomUtdStore()
-{
-}
+CustomUtdStore::CustomUtdStore() {}
 
-CustomUtdStore::~CustomUtdStore()
-{
-}
+CustomUtdStore::~CustomUtdStore() {}
 
-CustomUtdStore &CustomUtdStore::GetInstance()
+CustomUtdStore& CustomUtdStore::GetInstance()
 {
     static CustomUtdStore utdCustomPersistence;
     return utdCustomPersistence;
 }
 
-std::vector<TypeDescriptorCfg> CustomUtdStore::GetTypeCfgs(const std::string &cfgFilePath)
+std::vector<TypeDescriptorCfg> CustomUtdStore::GetTypeCfgs(const std::string& cfgFilePath)
 {
     LOG_DEBUG(UDMF_CLIENT, "get utdcustom from cfg, Path:%{public}s.", cfgFilePath.c_str());
     std::string jsonStr;
@@ -55,8 +51,8 @@ std::vector<TypeDescriptorCfg> CustomUtdStore::GetTypeCfgs(const std::string &cf
     return customUtdTypes;
 }
 
-int32_t CustomUtdStore::SaveTypeCfgs(const std::vector<TypeDescriptorCfg> &customUtdTypes,
-                                     const std::string &cfgFilePath)
+int32_t CustomUtdStore::SaveTypeCfgs(
+    const std::vector<TypeDescriptorCfg>& customUtdTypes, const std::string& cfgFilePath)
 {
     std::string jsonData;
     std::string cfgFileName = UTD_CFG_FILE;
@@ -67,7 +63,7 @@ int32_t CustomUtdStore::SaveTypeCfgs(const std::vector<TypeDescriptorCfg> &custo
     return 0;
 }
 
-int32_t CustomUtdStore::SavaCfgFile(const std::string &jsonData, const std::string &cfgFilePath)
+int32_t CustomUtdStore::SavaCfgFile(const std::string& jsonData, const std::string& cfgFilePath)
 {
     std::ofstream ofs;
     LOG_DEBUG(UDMF_CLIENT, "set cfg start, path:%{public}s ", cfgFilePath.c_str());
@@ -79,7 +75,7 @@ int32_t CustomUtdStore::SavaCfgFile(const std::string &jsonData, const std::stri
     return 0;
 }
 
-bool CustomUtdStore::CreateDirectory(const std::string &path) const
+bool CustomUtdStore::CreateDirectory(const std::string& path) const
 {
     LOG_DEBUG(UDMF_CLIENT, "CreateDirectory start, path:%{public}s ", path.c_str());
     if (access(path.c_str(), F_OK) == 0) {
@@ -98,8 +94,8 @@ bool CustomUtdStore::CreateDirectory(const std::string &path) const
 
         if (access(subPath.c_str(), F_OK) != 0) {
             if (mkdir(subPath.c_str(), (S_IRWXU | S_IRWXG | S_IROTH | S_IXOTH)) != 0) {
-                LOG_WARN(UDMF_CLIENT, "CreateDirectory, fail. path:%{public}s, subPath:%{public}s.",
-                         path.c_str(), subPath.c_str());
+                LOG_WARN(UDMF_CLIENT, "CreateDirectory, fail. path:%{public}s, subPath:%{public}s.", path.c_str(),
+                    subPath.c_str());
                 return false;
             }
         }

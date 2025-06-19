@@ -116,27 +116,33 @@ public:
         return iteration_;
     }
 
-    bool IsReverse() {
+    bool IsReverse()
+    {
         return isReverse_;
     }
 
-    int32_t GetDuration() {
+    int32_t GetDuration()
+    {
         return animator_->GetDuration();
     }
 
-    Animator::Status GetStatus() {
+    Animator::Status GetStatus()
+    {
         return status_;
     }
 
-    bool IsFixedSize() {
+    bool IsFixedSize()
+    {
         return fixedSize_;
     }
 
-    FillMode GetFillMode() {
+    FillMode GetFillMode()
+    {
         return animator_->GetFillMode();
     }
 
-    int32_t GetImagesSize() {
+    int32_t GetImagesSize()
+    {
         return static_cast<int32_t>(images_.size());
     }
 

@@ -33,7 +33,7 @@
 
 namespace OHOS::NetManagerStandard {
 // Only used for unittest code currently
-static constexpr const char *FIREWALL_BPF_PATH = "/system/etc/bpf/netsys.o";
+static constexpr const char* FIREWALL_BPF_PATH = "/system/etc/bpf/netsys.o";
 
 static constexpr const int CONNTRACK_GC_INTTERVAL_MS = 60000;
 static constexpr const int RING_BUFFER_POLL_TIME_OUT_MS = -1;
@@ -73,7 +73,7 @@ public:
      * @param systemAbilityId id of SA which was loaded
      * @param remoteObject poniter of IRemoteObject
      */
-    void OnLoadSystemAbilitySuccess(int32_t systemAbilityId, const sptr<IRemoteObject> &remoteObject) override;
+    void OnLoadSystemAbilitySuccess(int32_t systemAbilityId, const sptr<IRemoteObject>& remoteObject) override;
 
     /**
      * called when load SA fail
@@ -111,7 +111,7 @@ public:
      * @param isFinish transmit finish or not
      * @return 0 if success or -1 if an error occurred
      */
-    int32_t SetFirewallRules(const std::vector<sptr<NetFirewallBaseRule>> &ruleList, bool isFinish);
+    int32_t SetFirewallRules(const std::vector<sptr<NetFirewallBaseRule>>& ruleList, bool isFinish);
 
     /**
      * Set firewall default action
@@ -143,7 +143,7 @@ public:
      * @param callback implement of INetFirewallCallback
      * @return 0 if success or -1 if an error occurred
      */
-    int32_t RegisterCallback(const sptr<NetsysNative::INetFirewallCallback> &callback);
+    int32_t RegisterCallback(const sptr<NetsysNative::INetFirewallCallback>& callback);
 
     /**
      * Unregister callback for recevie intercept event
@@ -151,7 +151,7 @@ public:
      * @param callback register callback for recevie intercept event
      * @return 0 if success or -1 if an error occurred
      */
-    int32_t UnregisterCallback(const sptr<NetsysNative::INetFirewallCallback> &callback);
+    int32_t UnregisterCallback(const sptr<NetsysNative::INetFirewallCallback>& callback);
 
     /**
      * Load SA on demand
@@ -177,7 +177,8 @@ public:
     }
 
 private:
-    template <typename Key, typename Value> int ClearBpfMap(const char *path, const Key &key, Value &val)
+    template<typename Key, typename Value>
+    int ClearBpfMap(const char* path, const Key& key, Value& val)
     {
         (void)key;
         (void)val;
@@ -203,7 +204,8 @@ private:
         return 0;
     }
 
-    template <typename Key, typename Value> int WriteBpfMap(const char *path, const Key &key, Value &val)
+    template<typename Key, typename Value>
+    int WriteBpfMap(const char* path, const Key& key, Value& val)
     {
         BpfMapper<Key, Value> map(path, BPF_F_WRONLY);
         if (!map.IsValid()) {
@@ -227,46 +229,46 @@ private:
 
     void StopConntrackGc();
 
-    static int HandleEvent(void *ctx, void *data, size_t len);
+    static int HandleEvent(void* ctx, void* data, size_t len);
 
-    static void HandleTupleEvent(TupleEvent *ev);
+    static void HandleTupleEvent(TupleEvent* ev);
 
-    static void HandleInterceptEvent(InterceptEvent *ev);
+    static void HandleInterceptEvent(InterceptEvent* ev);
 
-    static void HandleDebugEvent(DebugEvent *ev);
+    static void HandleDebugEvent(DebugEvent* ev);
 
     bool ShouldSkipNotify(sptr<InterceptRecord> record);
 
-    void NotifyInterceptEvent(InterceptEvent *info);
+    void NotifyInterceptEvent(InterceptEvent* info);
 
     static void ConntrackGcTask();
 
     void ClearBpfFirewallRules(NetFirewallRuleDirection direction);
 
-    void WriteSrcIpv4BpfMap(BitmapManager &manager, NetFirewallRuleDirection direction);
+    void WriteSrcIpv4BpfMap(BitmapManager& manager, NetFirewallRuleDirection direction);
 
-    void WriteSrcIpv6BpfMap(BitmapManager &manager, NetFirewallRuleDirection direction);
+    void WriteSrcIpv6BpfMap(BitmapManager& manager, NetFirewallRuleDirection direction);
 
-    void WriteDstIpv4BpfMap(BitmapManager &manager, NetFirewallRuleDirection direction);
+    void WriteDstIpv4BpfMap(BitmapManager& manager, NetFirewallRuleDirection direction);
 
-    void WriteDstIpv6BpfMap(BitmapManager &manager, NetFirewallRuleDirection direction);
+    void WriteDstIpv6BpfMap(BitmapManager& manager, NetFirewallRuleDirection direction);
 
-    void WriteSrcPortBpfMap(BitmapManager &manager, NetFirewallRuleDirection direction);
+    void WriteSrcPortBpfMap(BitmapManager& manager, NetFirewallRuleDirection direction);
 
-    void WriteDstPortBpfMap(BitmapManager &manager, NetFirewallRuleDirection direction);
+    void WriteDstPortBpfMap(BitmapManager& manager, NetFirewallRuleDirection direction);
 
-    void WriteProtoBpfMap(BitmapManager &manager, NetFirewallRuleDirection direction);
+    void WriteProtoBpfMap(BitmapManager& manager, NetFirewallRuleDirection direction);
 
-    void WriteAppUidBpfMap(BitmapManager &manager, NetFirewallRuleDirection direction);
+    void WriteAppUidBpfMap(BitmapManager& manager, NetFirewallRuleDirection direction);
 
-    void WriteUidBpfMap(BitmapManager &manager, NetFirewallRuleDirection direction);
+    void WriteUidBpfMap(BitmapManager& manager, NetFirewallRuleDirection direction);
 
-    void WriteActionBpfMap(BitmapManager &manager, NetFirewallRuleDirection direction);
+    void WriteActionBpfMap(BitmapManager& manager, NetFirewallRuleDirection direction);
 
-    int32_t SetBpfFirewallRules(const std::vector<sptr<NetFirewallIpRule>> &ruleList,
-        NetFirewallRuleDirection direction);
+    int32_t SetBpfFirewallRules(
+        const std::vector<sptr<NetFirewallIpRule>>& ruleList, NetFirewallRuleDirection direction);
 
-    int32_t SetFirewallIpRules(const std::vector<sptr<NetFirewallIpRule>> &ruleList);
+    int32_t SetFirewallIpRules(const std::vector<sptr<NetFirewallIpRule>>& ruleList);
 
     static std::shared_ptr<NetsysBpfNetFirewall> instance_;
     static bool isBpfLoaded_;

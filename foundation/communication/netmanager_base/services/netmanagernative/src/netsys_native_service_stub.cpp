@@ -53,8 +53,8 @@ NetsysNativeServiceStub::NetsysNativeServiceStub()
     InitNetDnsDiagOpToInterfaceMap();
     InitStaticArpToInterfaceMap();
     InitNetVnicInterfaceMap();
-    uids_ = {UID_ROOT, UID_SHELL, UID_NET_MANAGER, UID_WIFI, UID_RADIO, UID_HIDUMPER_SERVICE,
-        UID_SAMGR, UID_PARAM_WATCHER, UID_EDM, UID_SECURITY_COLLECTOR};
+    uids_ = { UID_ROOT, UID_SHELL, UID_NET_MANAGER, UID_WIFI, UID_RADIO, UID_HIDUMPER_SERVICE, UID_SAMGR,
+        UID_PARAM_WATCHER, UID_EDM, UID_SECURITY_COLLECTOR };
 }
 
 void NetsysNativeServiceStub::InitNetInfoOpToInterfaceMap()
@@ -291,8 +291,8 @@ void NetsysNativeServiceStub::InitNetVnicInterfaceMap()
         &NetsysNativeServiceStub::CmdDestroyVnic;
 }
 
-int32_t NetsysNativeServiceStub::OnRemoteRequest(uint32_t code, MessageParcel &data, MessageParcel &reply,
-                                                 MessageOption &option)
+int32_t NetsysNativeServiceStub::OnRemoteRequest(
+    uint32_t code, MessageParcel& data, MessageParcel& reply, MessageOption& option)
 {
     NETNATIVE_LOG_D("Begin to call procedure with code %{public}u", code);
     auto interfaceIndex = opToInterfaceMap_.find(code);
@@ -338,7 +338,7 @@ int32_t NetsysNativeServiceStub::OnRemoteRequest(uint32_t code, MessageParcel &d
     return (this->*(interfaceIndex->second))(data, reply);
 }
 
-int32_t NetsysNativeServiceStub::CmdSetResolverConfig(MessageParcel &data, MessageParcel &reply)
+int32_t NetsysNativeServiceStub::CmdSetResolverConfig(MessageParcel& data, MessageParcel& reply)
 {
     uint16_t netId = 0;
     uint16_t baseTimeoutMsec = 0;
@@ -387,7 +387,7 @@ int32_t NetsysNativeServiceStub::CmdSetResolverConfig(MessageParcel &data, Messa
     return ERR_NONE;
 }
 
-int32_t NetsysNativeServiceStub::CmdGetResolverConfig(MessageParcel &data, MessageParcel &reply)
+int32_t NetsysNativeServiceStub::CmdGetResolverConfig(MessageParcel& data, MessageParcel& reply)
 {
     uint16_t baseTimeoutMsec;
     uint8_t retryCount;
@@ -404,7 +404,7 @@ int32_t NetsysNativeServiceStub::CmdGetResolverConfig(MessageParcel &data, Messa
     vServerSize = (vServerSize > MAX_DNS_CONFIG_SIZE) ? MAX_DNS_CONFIG_SIZE : vServerSize;
     reply.WriteInt32(vServerSize);
     int32_t index = 0;
-    for (auto &server : servers) {
+    for (auto& server : servers) {
         if (++index > MAX_DNS_CONFIG_SIZE) {
             break;
         }
@@ -425,7 +425,7 @@ int32_t NetsysNativeServiceStub::CmdGetResolverConfig(MessageParcel &data, Messa
     return ERR_NONE;
 }
 
-int32_t NetsysNativeServiceStub::CmdCreateNetworkCache(MessageParcel &data, MessageParcel &reply)
+int32_t NetsysNativeServiceStub::CmdCreateNetworkCache(MessageParcel& data, MessageParcel& reply)
 {
     uint16_t netid = data.ReadUint16();
     NETNATIVE_LOGI("CreateNetworkCache  netid %{public}d", netid);
@@ -436,7 +436,7 @@ int32_t NetsysNativeServiceStub::CmdCreateNetworkCache(MessageParcel &data, Mess
     return ERR_NONE;
 }
 
-int32_t NetsysNativeServiceStub::CmdDestroyNetworkCache(MessageParcel &data, MessageParcel &reply)
+int32_t NetsysNativeServiceStub::CmdDestroyNetworkCache(MessageParcel& data, MessageParcel& reply)
 {
     uint16_t netId = data.ReadUint16();
     int32_t result = DestroyNetworkCache(netId);
@@ -446,10 +446,10 @@ int32_t NetsysNativeServiceStub::CmdDestroyNetworkCache(MessageParcel &data, Mes
     return ERR_NONE;
 }
 
-int32_t NetsysNativeServiceStub::NetsysFreeAddrinfo(struct addrinfo *aihead)
+int32_t NetsysNativeServiceStub::NetsysFreeAddrinfo(struct addrinfo* aihead)
 {
-    struct addrinfo *ai;
-    struct addrinfo *ainext;
+    struct addrinfo* ai;
+    struct addrinfo* ainext;
     for (ai = aihead; ai != nullptr; ai = ainext) {
         if (ai->ai_addr != nullptr)
             free(ai->ai_addr);
@@ -461,7 +461,7 @@ int32_t NetsysNativeServiceStub::NetsysFreeAddrinfo(struct addrinfo *aihead)
     return ERR_NONE;
 }
 
-int32_t NetsysNativeServiceStub::CmdGetAddrInfo(MessageParcel &data, MessageParcel &reply)
+int32_t NetsysNativeServiceStub::CmdGetAddrInfo(MessageParcel& data, MessageParcel& reply)
 {
     std::string hostName;
     std::string serverName;
@@ -505,7 +505,7 @@ int32_t NetsysNativeServiceStub::CmdGetAddrInfo(MessageParcel &data, MessageParc
         return IPC_STUB_WRITE_PARCEL_ERR;
     }
 
-    for (const auto &info : retInfo) {
+    for (const auto& info : retInfo) {
         if (!reply.WriteRawData(&info, sizeof(AddrInfo))) {
             return IPC_STUB_WRITE_PARCEL_ERR;
         }
@@ -513,7 +513,7 @@ int32_t NetsysNativeServiceStub::CmdGetAddrInfo(MessageParcel &data, MessageParc
     return ERR_NONE;
 }
 
-int32_t NetsysNativeServiceStub::CmdSetInterfaceMtu(MessageParcel &data, MessageParcel &reply)
+int32_t NetsysNativeServiceStub::CmdSetInterfaceMtu(MessageParcel& data, MessageParcel& reply)
 {
     std::string ifName = data.ReadString();
     int32_t mtu = data.ReadInt32();
@@ -524,7 +524,7 @@ int32_t NetsysNativeServiceStub::CmdSetInterfaceMtu(MessageParcel &data, Message
     return ERR_NONE;
 }
 
-int32_t NetsysNativeServiceStub::CmdGetInterfaceMtu(MessageParcel &data, MessageParcel &reply)
+int32_t NetsysNativeServiceStub::CmdGetInterfaceMtu(MessageParcel& data, MessageParcel& reply)
 {
     std::string ifName = data.ReadString();
     int32_t result = GetInterfaceMtu(ifName);
@@ -534,7 +534,7 @@ int32_t NetsysNativeServiceStub::CmdGetInterfaceMtu(MessageParcel &data, Message
     return ERR_NONE;
 }
 
-int32_t NetsysNativeServiceStub::CmdSetTcpBufferSizes(MessageParcel &data, MessageParcel &reply)
+int32_t NetsysNativeServiceStub::CmdSetTcpBufferSizes(MessageParcel& data, MessageParcel& reply)
 {
     std::string tcpBufferSizes = data.ReadString();
     int32_t result = SetTcpBufferSizes(tcpBufferSizes);
@@ -544,7 +544,7 @@ int32_t NetsysNativeServiceStub::CmdSetTcpBufferSizes(MessageParcel &data, Messa
     return ERR_NONE;
 }
 
-int32_t NetsysNativeServiceStub::CmdRegisterNotifyCallback(MessageParcel &data, MessageParcel &reply)
+int32_t NetsysNativeServiceStub::CmdRegisterNotifyCallback(MessageParcel& data, MessageParcel& reply)
 {
     NETNATIVE_LOG_D("Begin to dispatch cmd RegisterNotifyCallback");
     sptr<IRemoteObject> remote = data.ReadRemoteObject();
@@ -559,7 +559,7 @@ int32_t NetsysNativeServiceStub::CmdRegisterNotifyCallback(MessageParcel &data, 
     return ERR_NONE;
 }
 
-int32_t NetsysNativeServiceStub::CmdUnRegisterNotifyCallback(MessageParcel &data, MessageParcel &reply)
+int32_t NetsysNativeServiceStub::CmdUnRegisterNotifyCallback(MessageParcel& data, MessageParcel& reply)
 {
     NETNATIVE_LOG_D("Begin to dispatch cmd UnRegisterNotifyCallback");
     sptr<IRemoteObject> remote = data.ReadRemoteObject();
@@ -574,7 +574,7 @@ int32_t NetsysNativeServiceStub::CmdUnRegisterNotifyCallback(MessageParcel &data
     return ERR_NONE;
 }
 
-int32_t NetsysNativeServiceStub::CmdNetworkAddRoute(MessageParcel &data, MessageParcel &reply)
+int32_t NetsysNativeServiceStub::CmdNetworkAddRoute(MessageParcel& data, MessageParcel& reply)
 {
     int32_t netId = data.ReadInt32();
     std::string ifName = data.ReadString();
@@ -582,14 +582,14 @@ int32_t NetsysNativeServiceStub::CmdNetworkAddRoute(MessageParcel &data, Message
     std::string nextHop = data.ReadString();
 
     NETNATIVE_LOGI("netId[%{public}d}, ifName[%{public}s], destination[%{public}s}, nextHop[%{public}s]", netId,
-                   ifName.c_str(), ToAnonymousIp(destination).c_str(), ToAnonymousIp(nextHop).c_str());
+        ifName.c_str(), ToAnonymousIp(destination).c_str(), ToAnonymousIp(nextHop).c_str());
     int32_t result = NetworkAddRoute(netId, ifName, destination, nextHop);
     reply.WriteInt32(result);
     NETNATIVE_LOG_D("NetworkAddRoute has recved result %{public}d", result);
     return result;
 }
 
-int32_t NetsysNativeServiceStub::CmdNetworkRemoveRoute(MessageParcel &data, MessageParcel &reply)
+int32_t NetsysNativeServiceStub::CmdNetworkRemoveRoute(MessageParcel& data, MessageParcel& reply)
 {
     int32_t netId = data.ReadInt32();
     std::string interfaceName = data.ReadString();
@@ -597,7 +597,7 @@ int32_t NetsysNativeServiceStub::CmdNetworkRemoveRoute(MessageParcel &data, Mess
     std::string nextHop = data.ReadString();
 
     NETNATIVE_LOGI("netId[%{public}d}, ifName[%{public}s], destination[%{public}s}, nextHop[%{public}s]", netId,
-                   interfaceName.c_str(), ToAnonymousIp(destination).c_str(), ToAnonymousIp(nextHop).c_str());
+        interfaceName.c_str(), ToAnonymousIp(destination).c_str(), ToAnonymousIp(nextHop).c_str());
     int32_t result = NetworkRemoveRoute(netId, interfaceName, destination, nextHop);
     reply.WriteInt32(result);
     NETNATIVE_LOG_D("NetworkRemoveRoute has recved result %{public}d", result);
@@ -605,7 +605,7 @@ int32_t NetsysNativeServiceStub::CmdNetworkRemoveRoute(MessageParcel &data, Mess
     return result;
 }
 
-int32_t NetsysNativeServiceStub::CmdNetworkAddRouteParcel(MessageParcel &data, MessageParcel &reply)
+int32_t NetsysNativeServiceStub::CmdNetworkAddRouteParcel(MessageParcel& data, MessageParcel& reply)
 {
     RouteInfoParcel routeInfo = {};
     int32_t netId = data.ReadInt32();
@@ -619,7 +619,7 @@ int32_t NetsysNativeServiceStub::CmdNetworkAddRouteParcel(MessageParcel &data, M
     return result;
 }
 
-int32_t NetsysNativeServiceStub::CmdNetworkRemoveRouteParcel(MessageParcel &data, MessageParcel &reply)
+int32_t NetsysNativeServiceStub::CmdNetworkRemoveRouteParcel(MessageParcel& data, MessageParcel& reply)
 {
     RouteInfoParcel routeInfo = {};
     int32_t netId = data.ReadInt32();
@@ -634,7 +634,7 @@ int32_t NetsysNativeServiceStub::CmdNetworkRemoveRouteParcel(MessageParcel &data
     return result;
 }
 
-int32_t NetsysNativeServiceStub::CmdNetworkSetDefault(MessageParcel &data, MessageParcel &reply)
+int32_t NetsysNativeServiceStub::CmdNetworkSetDefault(MessageParcel& data, MessageParcel& reply)
 {
     int32_t netId = data.ReadInt32();
 
@@ -645,7 +645,7 @@ int32_t NetsysNativeServiceStub::CmdNetworkSetDefault(MessageParcel &data, Messa
     return result;
 }
 
-int32_t NetsysNativeServiceStub::CmdNetworkGetDefault(MessageParcel &data, MessageParcel &reply)
+int32_t NetsysNativeServiceStub::CmdNetworkGetDefault(MessageParcel& data, MessageParcel& reply)
 {
     int32_t result = NetworkGetDefault();
     reply.WriteInt32(result);
@@ -654,7 +654,7 @@ int32_t NetsysNativeServiceStub::CmdNetworkGetDefault(MessageParcel &data, Messa
     return result;
 }
 
-int32_t NetsysNativeServiceStub::CmdNetworkClearDefault(MessageParcel &data, MessageParcel &reply)
+int32_t NetsysNativeServiceStub::CmdNetworkClearDefault(MessageParcel& data, MessageParcel& reply)
 {
     int32_t result = NetworkClearDefault();
     reply.WriteInt32(result);
@@ -663,7 +663,7 @@ int32_t NetsysNativeServiceStub::CmdNetworkClearDefault(MessageParcel &data, Mes
     return result;
 }
 
-int32_t NetsysNativeServiceStub::CmdGetProcSysNet(MessageParcel &data, MessageParcel &reply)
+int32_t NetsysNativeServiceStub::CmdGetProcSysNet(MessageParcel& data, MessageParcel& reply)
 {
     NETNATIVE_LOG_D("Begin to dispatch cmd GetProcSysNet");
     int32_t family = data.ReadInt32();
@@ -678,7 +678,7 @@ int32_t NetsysNativeServiceStub::CmdGetProcSysNet(MessageParcel &data, MessagePa
     return result;
 }
 
-int32_t NetsysNativeServiceStub::CmdSetProcSysNet(MessageParcel &data, MessageParcel &reply)
+int32_t NetsysNativeServiceStub::CmdSetProcSysNet(MessageParcel& data, MessageParcel& reply)
 {
     int32_t family = data.ReadInt32();
     int32_t which = data.ReadInt32();
@@ -692,7 +692,7 @@ int32_t NetsysNativeServiceStub::CmdSetProcSysNet(MessageParcel &data, MessagePa
     return result;
 }
 
-int32_t NetsysNativeServiceStub::CmdSetInternetPermission(MessageParcel &data, MessageParcel &reply)
+int32_t NetsysNativeServiceStub::CmdSetInternetPermission(MessageParcel& data, MessageParcel& reply)
 {
     uint32_t uid = data.ReadUint32();
     uint8_t allow = data.ReadUint8();
@@ -703,7 +703,7 @@ int32_t NetsysNativeServiceStub::CmdSetInternetPermission(MessageParcel &data, M
     return result;
 }
 
-int32_t NetsysNativeServiceStub::CmdNetworkCreatePhysical(MessageParcel &data, MessageParcel &reply)
+int32_t NetsysNativeServiceStub::CmdNetworkCreatePhysical(MessageParcel& data, MessageParcel& reply)
 {
     int32_t netId = data.ReadInt32();
     int32_t permission = data.ReadInt32();
@@ -715,7 +715,7 @@ int32_t NetsysNativeServiceStub::CmdNetworkCreatePhysical(MessageParcel &data, M
     return result;
 }
 
-int32_t NetsysNativeServiceStub::CmdNetworkCreateVirtual(MessageParcel &data, MessageParcel &reply)
+int32_t NetsysNativeServiceStub::CmdNetworkCreateVirtual(MessageParcel& data, MessageParcel& reply)
 {
     int32_t netId = 0;
     bool hasDns = false;
@@ -732,7 +732,7 @@ int32_t NetsysNativeServiceStub::CmdNetworkCreateVirtual(MessageParcel &data, Me
     return ERR_NONE;
 }
 
-int32_t NetsysNativeServiceStub::CmdNetworkAddUids(MessageParcel &data, MessageParcel &reply)
+int32_t NetsysNativeServiceStub::CmdNetworkAddUids(MessageParcel& data, MessageParcel& reply)
 {
     int32_t netId = 0;
     int32_t size = 0;
@@ -760,7 +760,7 @@ int32_t NetsysNativeServiceStub::CmdNetworkAddUids(MessageParcel &data, MessageP
     return ERR_NONE;
 }
 
-int32_t NetsysNativeServiceStub::CmdNetworkDelUids(MessageParcel &data, MessageParcel &reply)
+int32_t NetsysNativeServiceStub::CmdNetworkDelUids(MessageParcel& data, MessageParcel& reply)
 {
     int32_t netId = 0;
     int32_t size = 0;
@@ -789,7 +789,7 @@ int32_t NetsysNativeServiceStub::CmdNetworkDelUids(MessageParcel &data, MessageP
     return ERR_NONE;
 }
 
-int32_t NetsysNativeServiceStub::CmdAddInterfaceAddress(MessageParcel &data, MessageParcel &reply)
+int32_t NetsysNativeServiceStub::CmdAddInterfaceAddress(MessageParcel& data, MessageParcel& reply)
 {
     std::string interfaceName = data.ReadString();
     std::string ipAddr = data.ReadString();
@@ -802,7 +802,7 @@ int32_t NetsysNativeServiceStub::CmdAddInterfaceAddress(MessageParcel &data, Mes
     return result;
 }
 
-int32_t NetsysNativeServiceStub::CmdDelInterfaceAddress(MessageParcel &data, MessageParcel &reply)
+int32_t NetsysNativeServiceStub::CmdDelInterfaceAddress(MessageParcel& data, MessageParcel& reply)
 {
     std::string interfaceName = data.ReadString();
     std::string ipAddr = data.ReadString();
@@ -822,7 +822,7 @@ int32_t NetsysNativeServiceStub::CmdDelInterfaceAddress(MessageParcel &data, Mes
     return result;
 }
 
-int32_t NetsysNativeServiceStub::CmdInterfaceSetIpAddress(MessageParcel &data, MessageParcel &reply)
+int32_t NetsysNativeServiceStub::CmdInterfaceSetIpAddress(MessageParcel& data, MessageParcel& reply)
 {
     std::string ifaceName = data.ReadString();
     std::string ipAddress = data.ReadString();
@@ -834,7 +834,7 @@ int32_t NetsysNativeServiceStub::CmdInterfaceSetIpAddress(MessageParcel &data, M
     return result;
 }
 
-int32_t NetsysNativeServiceStub::CmdInterfaceSetIffUp(MessageParcel &data, MessageParcel &reply)
+int32_t NetsysNativeServiceStub::CmdInterfaceSetIffUp(MessageParcel& data, MessageParcel& reply)
 {
     std::string ifaceName = data.ReadString();
 
@@ -845,7 +845,7 @@ int32_t NetsysNativeServiceStub::CmdInterfaceSetIffUp(MessageParcel &data, Messa
     return result;
 }
 
-int32_t NetsysNativeServiceStub::CmdNetworkAddInterface(MessageParcel &data, MessageParcel &reply)
+int32_t NetsysNativeServiceStub::CmdNetworkAddInterface(MessageParcel& data, MessageParcel& reply)
 {
     int32_t netId = data.ReadInt32();
     std::string iface = data.ReadString();
@@ -858,7 +858,7 @@ int32_t NetsysNativeServiceStub::CmdNetworkAddInterface(MessageParcel &data, Mes
     return result;
 }
 
-int32_t NetsysNativeServiceStub::CmdNetworkRemoveInterface(MessageParcel &data, MessageParcel &reply)
+int32_t NetsysNativeServiceStub::CmdNetworkRemoveInterface(MessageParcel& data, MessageParcel& reply)
 {
     int32_t netId = data.ReadInt32();
     std::string iface = data.ReadString();
@@ -869,7 +869,7 @@ int32_t NetsysNativeServiceStub::CmdNetworkRemoveInterface(MessageParcel &data, 
     return result;
 }
 
-int32_t NetsysNativeServiceStub::CmdNetworkDestroy(MessageParcel &data, MessageParcel &reply)
+int32_t NetsysNativeServiceStub::CmdNetworkDestroy(MessageParcel& data, MessageParcel& reply)
 {
     int32_t netId = data.ReadInt32();
     int32_t result = NetworkDestroy(netId);
@@ -879,7 +879,7 @@ int32_t NetsysNativeServiceStub::CmdNetworkDestroy(MessageParcel &data, MessageP
     return result;
 }
 
-int32_t NetsysNativeServiceStub::CmdCreateVnic(MessageParcel &data, MessageParcel &reply)
+int32_t NetsysNativeServiceStub::CmdCreateVnic(MessageParcel& data, MessageParcel& reply)
 {
     uint16_t mtu = data.ReadUint16();
     std::string tunAddr = data.ReadString();
@@ -909,7 +909,7 @@ int32_t NetsysNativeServiceStub::CmdCreateVnic(MessageParcel &data, MessageParce
     return result;
 }
 
-int32_t NetsysNativeServiceStub::CmdDestroyVnic(MessageParcel &data, MessageParcel &reply)
+int32_t NetsysNativeServiceStub::CmdDestroyVnic(MessageParcel& data, MessageParcel& reply)
 {
     int32_t result = DestroyVnic();
     reply.WriteInt32(result);
@@ -918,7 +918,7 @@ int32_t NetsysNativeServiceStub::CmdDestroyVnic(MessageParcel &data, MessageParc
     return result;
 }
 
-int32_t NetsysNativeServiceStub::CmdGetFwmarkForNetwork(MessageParcel &data, MessageParcel &reply)
+int32_t NetsysNativeServiceStub::CmdGetFwmarkForNetwork(MessageParcel& data, MessageParcel& reply)
 {
     MarkMaskParcel markMaskParcel = {};
     int32_t netId = data.ReadInt32();
@@ -931,7 +931,7 @@ int32_t NetsysNativeServiceStub::CmdGetFwmarkForNetwork(MessageParcel &data, Mes
     return result;
 }
 
-int32_t NetsysNativeServiceStub::CmdSetInterfaceConfig(MessageParcel &data, MessageParcel &reply)
+int32_t NetsysNativeServiceStub::CmdSetInterfaceConfig(MessageParcel& data, MessageParcel& reply)
 {
     InterfaceConfigurationParcel cfg = {};
     cfg.ifName = data.ReadString();
@@ -952,7 +952,7 @@ int32_t NetsysNativeServiceStub::CmdSetInterfaceConfig(MessageParcel &data, Mess
     return result;
 }
 
-int32_t NetsysNativeServiceStub::CmdGetInterfaceConfig(MessageParcel &data, MessageParcel &reply)
+int32_t NetsysNativeServiceStub::CmdGetInterfaceConfig(MessageParcel& data, MessageParcel& reply)
 {
     NETNATIVE_LOG_D("Begin to dispatch cmd GetInterfaceConfig");
     InterfaceConfigurationParcel cfg = {};
@@ -977,7 +977,7 @@ int32_t NetsysNativeServiceStub::CmdGetInterfaceConfig(MessageParcel &data, Mess
     return result;
 }
 
-int32_t NetsysNativeServiceStub::CmdInterfaceGetList(MessageParcel &data, MessageParcel &reply)
+int32_t NetsysNativeServiceStub::CmdInterfaceGetList(MessageParcel& data, MessageParcel& reply)
 {
     NETNATIVE_LOG_D("Begin to dispatch cmd InterfaceGetList");
     std::vector<std::string> ifaces;
@@ -992,7 +992,7 @@ int32_t NetsysNativeServiceStub::CmdInterfaceGetList(MessageParcel &data, Messag
     return result;
 }
 
-int32_t NetsysNativeServiceStub::CmdStartDhcpClient(MessageParcel &data, MessageParcel &reply)
+int32_t NetsysNativeServiceStub::CmdStartDhcpClient(MessageParcel& data, MessageParcel& reply)
 {
     NETNATIVE_LOG_D("Begin to dispatch cmd CmdStartDhcpClient");
     std::string iface = data.ReadString();
@@ -1002,7 +1002,7 @@ int32_t NetsysNativeServiceStub::CmdStartDhcpClient(MessageParcel &data, Message
     return result;
 }
 
-int32_t NetsysNativeServiceStub::CmdStopDhcpClient(MessageParcel &data, MessageParcel &reply)
+int32_t NetsysNativeServiceStub::CmdStopDhcpClient(MessageParcel& data, MessageParcel& reply)
 {
     NETNATIVE_LOG_D("Begin to dispatch cmd CmdStopDhcpClient");
     std::string iface = data.ReadString();
@@ -1012,7 +1012,7 @@ int32_t NetsysNativeServiceStub::CmdStopDhcpClient(MessageParcel &data, MessageP
     return result;
 }
 
-int32_t NetsysNativeServiceStub::CmdStartDhcpService(MessageParcel &data, MessageParcel &reply)
+int32_t NetsysNativeServiceStub::CmdStartDhcpService(MessageParcel& data, MessageParcel& reply)
 {
     NETNATIVE_LOG_D("Begin to dispatch cmd CmdStartDhcpService");
     std::string iface = data.ReadString();
@@ -1022,7 +1022,7 @@ int32_t NetsysNativeServiceStub::CmdStartDhcpService(MessageParcel &data, Messag
     return result;
 }
 
-int32_t NetsysNativeServiceStub::CmdStopDhcpService(MessageParcel &data, MessageParcel &reply)
+int32_t NetsysNativeServiceStub::CmdStopDhcpService(MessageParcel& data, MessageParcel& reply)
 {
     NETNATIVE_LOG_D("Begin to dispatch cmd CmdStopDhcpService");
     std::string iface = data.ReadString();
@@ -1031,45 +1031,45 @@ int32_t NetsysNativeServiceStub::CmdStopDhcpService(MessageParcel &data, Message
     return result;
 }
 
-int32_t NetsysNativeServiceStub::CmdIpEnableForwarding(MessageParcel &data, MessageParcel &reply)
+int32_t NetsysNativeServiceStub::CmdIpEnableForwarding(MessageParcel& data, MessageParcel& reply)
 {
     NETNATIVE_LOG_D("Begin to dispatch cmd CmdIpEnableForwarding");
-    const auto &requester = data.ReadString();
+    const auto& requester = data.ReadString();
     int32_t result = IpEnableForwarding(requester);
     reply.WriteInt32(result);
     return result;
 }
 
-int32_t NetsysNativeServiceStub::CmdIpDisableForwarding(MessageParcel &data, MessageParcel &reply)
+int32_t NetsysNativeServiceStub::CmdIpDisableForwarding(MessageParcel& data, MessageParcel& reply)
 {
     NETNATIVE_LOG_D("Begin to dispatch cmd CmdIpDisableForwarding");
-    const auto &requester = data.ReadString();
+    const auto& requester = data.ReadString();
     int32_t result = IpDisableForwarding(requester);
     reply.WriteInt32(result);
     return result;
 }
 
-int32_t NetsysNativeServiceStub::CmdEnableNat(MessageParcel &data, MessageParcel &reply)
+int32_t NetsysNativeServiceStub::CmdEnableNat(MessageParcel& data, MessageParcel& reply)
 {
     NETNATIVE_LOG_D("Begin to dispatch cmd CmdEnableNat");
-    const auto &downstreamIface = data.ReadString();
-    const auto &upstreamIface = data.ReadString();
+    const auto& downstreamIface = data.ReadString();
+    const auto& upstreamIface = data.ReadString();
     int32_t result = EnableNat(downstreamIface, upstreamIface);
     reply.WriteInt32(result);
     return result;
 }
 
-int32_t NetsysNativeServiceStub::CmdDisableNat(MessageParcel &data, MessageParcel &reply)
+int32_t NetsysNativeServiceStub::CmdDisableNat(MessageParcel& data, MessageParcel& reply)
 {
     NETNATIVE_LOG_D("Begin to dispatch cmd CmdDisableNat");
-    const auto &downstreamIface = data.ReadString();
-    const auto &upstreamIface = data.ReadString();
+    const auto& downstreamIface = data.ReadString();
+    const auto& upstreamIface = data.ReadString();
     int32_t result = DisableNat(downstreamIface, upstreamIface);
     reply.WriteInt32(result);
     return result;
 }
 
-int32_t NetsysNativeServiceStub::CmdIpfwdAddInterfaceForward(MessageParcel &data, MessageParcel &reply)
+int32_t NetsysNativeServiceStub::CmdIpfwdAddInterfaceForward(MessageParcel& data, MessageParcel& reply)
 {
     NETNATIVE_LOG_D("Begin to dispatch cmd CmdIpfwdAddInterfaceForward");
     std::string fromIface = data.ReadString();
@@ -1079,17 +1079,17 @@ int32_t NetsysNativeServiceStub::CmdIpfwdAddInterfaceForward(MessageParcel &data
     return result;
 }
 
-int32_t NetsysNativeServiceStub::CmdIpfwdRemoveInterfaceForward(MessageParcel &data, MessageParcel &reply)
+int32_t NetsysNativeServiceStub::CmdIpfwdRemoveInterfaceForward(MessageParcel& data, MessageParcel& reply)
 {
     NETNATIVE_LOG_D("Begin to dispatch cmd CmdIpfwdRemoveInterfaceForward");
-    const auto &fromIface = data.ReadString();
-    const auto &toIface = data.ReadString();
+    const auto& fromIface = data.ReadString();
+    const auto& toIface = data.ReadString();
     int32_t result = IpfwdRemoveInterfaceForward(fromIface, toIface);
     reply.WriteInt32(result);
     return result;
 }
 
-int32_t NetsysNativeServiceStub::CmdBandwidthEnableDataSaver(MessageParcel &data, MessageParcel &reply)
+int32_t NetsysNativeServiceStub::CmdBandwidthEnableDataSaver(MessageParcel& data, MessageParcel& reply)
 {
     NETNATIVE_LOG_D("Begin to dispatch cmd CmdBandwidthEnableDataSaver");
     bool enable = data.ReadBool();
@@ -1098,7 +1098,7 @@ int32_t NetsysNativeServiceStub::CmdBandwidthEnableDataSaver(MessageParcel &data
     return result;
 }
 
-int32_t NetsysNativeServiceStub::CmdBandwidthSetIfaceQuota(MessageParcel &data, MessageParcel &reply)
+int32_t NetsysNativeServiceStub::CmdBandwidthSetIfaceQuota(MessageParcel& data, MessageParcel& reply)
 {
     NETNATIVE_LOG_D("Begin to dispatch cmd CmdBandwidthSetIfaceQuota");
     std::string ifName = data.ReadString();
@@ -1108,7 +1108,7 @@ int32_t NetsysNativeServiceStub::CmdBandwidthSetIfaceQuota(MessageParcel &data, 
     return result;
 }
 
-int32_t NetsysNativeServiceStub::CmdBandwidthRemoveIfaceQuota(MessageParcel &data, MessageParcel &reply)
+int32_t NetsysNativeServiceStub::CmdBandwidthRemoveIfaceQuota(MessageParcel& data, MessageParcel& reply)
 {
     NETNATIVE_LOG_D("Begin to dispatch cmd CmdBandwidthRemoveIfaceQuota");
     std::string ifName = data.ReadString();
@@ -1117,7 +1117,7 @@ int32_t NetsysNativeServiceStub::CmdBandwidthRemoveIfaceQuota(MessageParcel &dat
     return result;
 }
 
-int32_t NetsysNativeServiceStub::CmdBandwidthAddDeniedList(MessageParcel &data, MessageParcel &reply)
+int32_t NetsysNativeServiceStub::CmdBandwidthAddDeniedList(MessageParcel& data, MessageParcel& reply)
 {
     NETNATIVE_LOG_D("Begin to dispatch cmd CmdBandwidthAddDeniedList");
     uint32_t uid = data.ReadUint32();
@@ -1125,7 +1125,7 @@ int32_t NetsysNativeServiceStub::CmdBandwidthAddDeniedList(MessageParcel &data, 
     reply.WriteInt32(result);
     return result;
 }
-int32_t NetsysNativeServiceStub::CmdBandwidthRemoveDeniedList(MessageParcel &data, MessageParcel &reply)
+int32_t NetsysNativeServiceStub::CmdBandwidthRemoveDeniedList(MessageParcel& data, MessageParcel& reply)
 {
     NETNATIVE_LOG_D("Begin to dispatch cmd CmdBandwidthRemoveDeniedList");
     uint32_t uid = data.ReadUint32();
@@ -1134,7 +1134,7 @@ int32_t NetsysNativeServiceStub::CmdBandwidthRemoveDeniedList(MessageParcel &dat
     return result;
 }
 
-int32_t NetsysNativeServiceStub::CmdBandwidthAddAllowedList(MessageParcel &data, MessageParcel &reply)
+int32_t NetsysNativeServiceStub::CmdBandwidthAddAllowedList(MessageParcel& data, MessageParcel& reply)
 {
     NETNATIVE_LOG_D("Begin to dispatch cmd CmdBandwidthAddAllowedList");
     uint32_t uid = data.ReadUint32();
@@ -1143,7 +1143,7 @@ int32_t NetsysNativeServiceStub::CmdBandwidthAddAllowedList(MessageParcel &data,
     return result;
 }
 
-int32_t NetsysNativeServiceStub::CmdBandwidthRemoveAllowedList(MessageParcel &data, MessageParcel &reply)
+int32_t NetsysNativeServiceStub::CmdBandwidthRemoveAllowedList(MessageParcel& data, MessageParcel& reply)
 {
     NETNATIVE_LOG_D("Begin to dispatch cmd CmdBandwidthRemoveAllowedList");
     uint32_t uid = data.ReadUint32();
@@ -1152,7 +1152,7 @@ int32_t NetsysNativeServiceStub::CmdBandwidthRemoveAllowedList(MessageParcel &da
     return result;
 }
 
-int32_t NetsysNativeServiceStub::CmdFirewallSetUidsAllowedListChain(MessageParcel &data, MessageParcel &reply)
+int32_t NetsysNativeServiceStub::CmdFirewallSetUidsAllowedListChain(MessageParcel& data, MessageParcel& reply)
 {
     NETNATIVE_LOG_D("Begin to dispatch cmd CmdFirewallSetUidsAllowedListChain");
     uint32_t chain = data.ReadUint32();
@@ -1168,7 +1168,7 @@ int32_t NetsysNativeServiceStub::CmdFirewallSetUidsAllowedListChain(MessageParce
     return result;
 }
 
-int32_t NetsysNativeServiceStub::CmdFirewallSetUidsDeniedListChain(MessageParcel &data, MessageParcel &reply)
+int32_t NetsysNativeServiceStub::CmdFirewallSetUidsDeniedListChain(MessageParcel& data, MessageParcel& reply)
 {
     NETNATIVE_LOG_D("Begin to dispatch cmd CmdFirewallSetUidsDeniedListChain");
     uint32_t chain = data.ReadUint32();
@@ -1184,7 +1184,7 @@ int32_t NetsysNativeServiceStub::CmdFirewallSetUidsDeniedListChain(MessageParcel
     return result;
 }
 
-int32_t NetsysNativeServiceStub::CmdFirewallEnableChain(MessageParcel &data, MessageParcel &reply)
+int32_t NetsysNativeServiceStub::CmdFirewallEnableChain(MessageParcel& data, MessageParcel& reply)
 {
     NETNATIVE_LOG_D("Begin to dispatch cmd CmdFirewallEnableChain");
     uint32_t chain = data.ReadUint32();
@@ -1194,7 +1194,7 @@ int32_t NetsysNativeServiceStub::CmdFirewallEnableChain(MessageParcel &data, Mes
     return result;
 }
 
-int32_t NetsysNativeServiceStub::CmdFirewallSetUidRule(MessageParcel &data, MessageParcel &reply)
+int32_t NetsysNativeServiceStub::CmdFirewallSetUidRule(MessageParcel& data, MessageParcel& reply)
 {
     NETNATIVE_LOG_D("Begin to dispatch cmd CmdFirewallSetUidRule");
     uint32_t chain = (unsigned)data.ReadUint32();
@@ -1206,7 +1206,7 @@ int32_t NetsysNativeServiceStub::CmdFirewallSetUidRule(MessageParcel &data, Mess
     return result;
 }
 
-int32_t NetsysNativeServiceStub::CmdShareDnsSet(MessageParcel &data, MessageParcel &reply)
+int32_t NetsysNativeServiceStub::CmdShareDnsSet(MessageParcel& data, MessageParcel& reply)
 {
     uint16_t netId = 0;
     data.ReadUint16(netId);
@@ -1217,7 +1217,7 @@ int32_t NetsysNativeServiceStub::CmdShareDnsSet(MessageParcel &data, MessageParc
     return result;
 }
 
-int32_t NetsysNativeServiceStub::CmdStartDnsProxyListen(MessageParcel &data, MessageParcel &reply)
+int32_t NetsysNativeServiceStub::CmdStartDnsProxyListen(MessageParcel& data, MessageParcel& reply)
 {
     int32_t result = StartDnsProxyListen();
     reply.WriteInt32(result);
@@ -1226,7 +1226,7 @@ int32_t NetsysNativeServiceStub::CmdStartDnsProxyListen(MessageParcel &data, Mes
     return result;
 }
 
-int32_t NetsysNativeServiceStub::CmdStopDnsProxyListen(MessageParcel &data, MessageParcel &reply)
+int32_t NetsysNativeServiceStub::CmdStopDnsProxyListen(MessageParcel& data, MessageParcel& reply)
 {
     int32_t result = StopDnsProxyListen();
     reply.WriteInt32(result);
@@ -1235,7 +1235,7 @@ int32_t NetsysNativeServiceStub::CmdStopDnsProxyListen(MessageParcel &data, Mess
     return result;
 }
 
-int32_t NetsysNativeServiceStub::CmdGetNetworkSharingTraffic(MessageParcel &data, MessageParcel &reply)
+int32_t NetsysNativeServiceStub::CmdGetNetworkSharingTraffic(MessageParcel& data, MessageParcel& reply)
 {
     NETNATIVE_LOG_D("Begin to dispatch cmd GetNetworkSharingTraffic");
     std::string downIface = data.ReadString();
@@ -1250,7 +1250,7 @@ int32_t NetsysNativeServiceStub::CmdGetNetworkSharingTraffic(MessageParcel &data
     return result;
 }
 
-int32_t NetsysNativeServiceStub::CmdGetTotalStats(MessageParcel &data, MessageParcel &reply)
+int32_t NetsysNativeServiceStub::CmdGetTotalStats(MessageParcel& data, MessageParcel& reply)
 {
     uint32_t type = data.ReadUint32();
     uint64_t stats = 0;
@@ -1266,7 +1266,7 @@ int32_t NetsysNativeServiceStub::CmdGetTotalStats(MessageParcel &data, MessagePa
     return result;
 }
 
-int32_t NetsysNativeServiceStub::CmdGetUidStats(MessageParcel &data, MessageParcel &reply)
+int32_t NetsysNativeServiceStub::CmdGetUidStats(MessageParcel& data, MessageParcel& reply)
 {
     uint32_t type = data.ReadUint32();
     uint32_t uId = data.ReadUint32();
@@ -1283,7 +1283,7 @@ int32_t NetsysNativeServiceStub::CmdGetUidStats(MessageParcel &data, MessageParc
     return result;
 }
 
-int32_t NetsysNativeServiceStub::CmdGetIfaceStats(MessageParcel &data, MessageParcel &reply)
+int32_t NetsysNativeServiceStub::CmdGetIfaceStats(MessageParcel& data, MessageParcel& reply)
 {
     uint32_t type = data.ReadUint32();
     std::string interfaceName = data.ReadString();
@@ -1300,7 +1300,7 @@ int32_t NetsysNativeServiceStub::CmdGetIfaceStats(MessageParcel &data, MessagePa
     return result;
 }
 
-int32_t NetsysNativeServiceStub::CmdGetAllSimStatsInfo(MessageParcel &data, MessageParcel &reply)
+int32_t NetsysNativeServiceStub::CmdGetAllSimStatsInfo(MessageParcel& data, MessageParcel& reply)
 {
     std::vector<OHOS::NetManagerStandard::NetStatsInfo> stats;
     int32_t result = GetAllSimStatsInfo(stats);
@@ -1315,7 +1315,7 @@ int32_t NetsysNativeServiceStub::CmdGetAllSimStatsInfo(MessageParcel &data, Mess
     return result;
 }
 
-int32_t NetsysNativeServiceStub::CmdDeleteSimStatsInfo(MessageParcel &data, MessageParcel &reply)
+int32_t NetsysNativeServiceStub::CmdDeleteSimStatsInfo(MessageParcel& data, MessageParcel& reply)
 {
     uint32_t uid = data.ReadUint32();
     int32_t ret = DeleteSimStatsInfo(uid);
@@ -1327,7 +1327,7 @@ int32_t NetsysNativeServiceStub::CmdDeleteSimStatsInfo(MessageParcel &data, Mess
     return NetManagerStandard::NETMANAGER_SUCCESS;
 }
 
-int32_t NetsysNativeServiceStub::CmdGetAllStatsInfo(MessageParcel &data, MessageParcel &reply)
+int32_t NetsysNativeServiceStub::CmdGetAllStatsInfo(MessageParcel& data, MessageParcel& reply)
 {
     std::vector<OHOS::NetManagerStandard::NetStatsInfo> stats;
     int32_t result = GetAllStatsInfo(stats);
@@ -1342,7 +1342,7 @@ int32_t NetsysNativeServiceStub::CmdGetAllStatsInfo(MessageParcel &data, Message
     return result;
 }
 
-int32_t NetsysNativeServiceStub::CmdDeleteStatsInfo(MessageParcel &data, MessageParcel &reply)
+int32_t NetsysNativeServiceStub::CmdDeleteStatsInfo(MessageParcel& data, MessageParcel& reply)
 {
     uint32_t uid = data.ReadUint32();
     int32_t ret = DeleteStatsInfo(uid);
@@ -1354,10 +1354,10 @@ int32_t NetsysNativeServiceStub::CmdDeleteStatsInfo(MessageParcel &data, Message
     return NetManagerStandard::NETMANAGER_SUCCESS;
 }
 
-int32_t NetsysNativeServiceStub::CmdSetIptablesCommandForRes(MessageParcel &data, MessageParcel &reply)
+int32_t NetsysNativeServiceStub::CmdSetIptablesCommandForRes(MessageParcel& data, MessageParcel& reply)
 {
     if (!NetManagerStandard::NetManagerPermission::CheckNetSysInternalPermission(
-        NetManagerStandard::Permission::NETSYS_INTERNAL)) {
+            NetManagerStandard::Permission::NETSYS_INTERNAL)) {
         NETNATIVE_LOGE("CmdSetIptablesCommandForRes CheckNetSysInternalPermission failed");
         return NETMANAGER_ERR_PERMISSION_DENIED;
     }
@@ -1376,7 +1376,7 @@ int32_t NetsysNativeServiceStub::CmdSetIptablesCommandForRes(MessageParcel &data
     return NetManagerStandard::NETMANAGER_SUCCESS;
 }
 
-int32_t NetsysNativeServiceStub::CmdNetDiagPingHost(MessageParcel &data, MessageParcel &reply)
+int32_t NetsysNativeServiceStub::CmdNetDiagPingHost(MessageParcel& data, MessageParcel& reply)
 {
     NetDiagPingOption pingOption;
     if (!NetDiagPingOption::Unmarshalling(data, pingOption)) {
@@ -1399,7 +1399,7 @@ int32_t NetsysNativeServiceStub::CmdNetDiagPingHost(MessageParcel &data, Message
     return result;
 }
 
-int32_t NetsysNativeServiceStub::CmdNetDiagGetRouteTable(MessageParcel &data, MessageParcel &reply)
+int32_t NetsysNativeServiceStub::CmdNetDiagGetRouteTable(MessageParcel& data, MessageParcel& reply)
 {
     std::list<NetDiagRouteTable> routeTables;
     int32_t result = NetDiagGetRouteTable(routeTables);
@@ -1409,12 +1409,12 @@ int32_t NetsysNativeServiceStub::CmdNetDiagGetRouteTable(MessageParcel &data, Me
     }
     if (result == NetManagerStandard::NETMANAGER_SUCCESS) {
         if (!reply.WriteUint32(
-            static_cast<uint32_t>(std::min(MAX_ROUTE_TABLE_SIZE, static_cast<uint32_t>(routeTables.size()))))) {
+                static_cast<uint32_t>(std::min(MAX_ROUTE_TABLE_SIZE, static_cast<uint32_t>(routeTables.size()))))) {
             NETNATIVE_LOGE("Write uint32 failed");
             return ERR_FLATTEN_OBJECT;
         }
         uint32_t count = 0;
-        for (const auto &routeTable : routeTables) {
+        for (const auto& routeTable : routeTables) {
             if (!routeTable.Marshalling(reply)) {
                 NETNATIVE_LOGE("NetDiagRouteTable marshalling failed");
                 return ERR_FLATTEN_OBJECT;
@@ -1428,7 +1428,7 @@ int32_t NetsysNativeServiceStub::CmdNetDiagGetRouteTable(MessageParcel &data, Me
     return result;
 }
 
-int32_t NetsysNativeServiceStub::CmdNetDiagGetSocketsInfo(MessageParcel &data, MessageParcel &reply)
+int32_t NetsysNativeServiceStub::CmdNetDiagGetSocketsInfo(MessageParcel& data, MessageParcel& reply)
 {
     uint8_t socketType = 0;
     if (!data.ReadUint8(socketType)) {
@@ -1450,7 +1450,7 @@ int32_t NetsysNativeServiceStub::CmdNetDiagGetSocketsInfo(MessageParcel &data, M
     return result;
 }
 
-int32_t NetsysNativeServiceStub::CmdNetDiagGetInterfaceConfig(MessageParcel &data, MessageParcel &reply)
+int32_t NetsysNativeServiceStub::CmdNetDiagGetInterfaceConfig(MessageParcel& data, MessageParcel& reply)
 {
     std::string ifaceName;
     if (!data.ReadString(ifaceName)) {
@@ -1465,12 +1465,12 @@ int32_t NetsysNativeServiceStub::CmdNetDiagGetInterfaceConfig(MessageParcel &dat
     }
     if (result == NetManagerStandard::NETMANAGER_SUCCESS) {
         if (!reply.WriteUint32(
-            static_cast<uint32_t>(std::min(MAX_CONFIG_LIST_SIZE, static_cast<uint32_t>(configList.size()))))) {
+                static_cast<uint32_t>(std::min(MAX_CONFIG_LIST_SIZE, static_cast<uint32_t>(configList.size()))))) {
             NETNATIVE_LOGE("Write uint32 failed");
             return ERR_FLATTEN_OBJECT;
         }
         uint32_t count = 0;
-        for (const auto &config : configList) {
+        for (const auto& config : configList) {
             if (!config.Marshalling(reply)) {
                 NETNATIVE_LOGE("NetDiagIfaceConfig marshalling failed");
                 return ERR_FLATTEN_OBJECT;
@@ -1484,7 +1484,7 @@ int32_t NetsysNativeServiceStub::CmdNetDiagGetInterfaceConfig(MessageParcel &dat
     return result;
 }
 
-int32_t NetsysNativeServiceStub::CmdNetDiagUpdateInterfaceConfig(MessageParcel &data, MessageParcel &reply)
+int32_t NetsysNativeServiceStub::CmdNetDiagUpdateInterfaceConfig(MessageParcel& data, MessageParcel& reply)
 {
     NetDiagIfaceConfig config;
     if (!NetDiagIfaceConfig::Unmarshalling(data, config)) {
@@ -1512,7 +1512,7 @@ int32_t NetsysNativeServiceStub::CmdNetDiagUpdateInterfaceConfig(MessageParcel &
     return result;
 }
 
-int32_t NetsysNativeServiceStub::CmdNetDiagSetInterfaceActiveState(MessageParcel &data, MessageParcel &reply)
+int32_t NetsysNativeServiceStub::CmdNetDiagSetInterfaceActiveState(MessageParcel& data, MessageParcel& reply)
 {
     std::string ifaceName;
     if (!data.ReadString(ifaceName)) {
@@ -1534,7 +1534,7 @@ int32_t NetsysNativeServiceStub::CmdNetDiagSetInterfaceActiveState(MessageParcel
     return result;
 }
 
-int32_t NetsysNativeServiceStub::CmdAddStaticArp(MessageParcel &data, MessageParcel &reply)
+int32_t NetsysNativeServiceStub::CmdAddStaticArp(MessageParcel& data, MessageParcel& reply)
 {
     std::string ipAddr = "";
     if (!data.ReadString(ipAddr)) {
@@ -1564,7 +1564,7 @@ int32_t NetsysNativeServiceStub::CmdAddStaticArp(MessageParcel &data, MessagePar
     return result;
 }
 
-int32_t NetsysNativeServiceStub::CmdDelStaticArp(MessageParcel &data, MessageParcel &reply)
+int32_t NetsysNativeServiceStub::CmdDelStaticArp(MessageParcel& data, MessageParcel& reply)
 {
     std::string ipAddr = "";
     if (!data.ReadString(ipAddr)) {
@@ -1594,7 +1594,7 @@ int32_t NetsysNativeServiceStub::CmdDelStaticArp(MessageParcel &data, MessagePar
     return result;
 }
 
-int32_t NetsysNativeServiceStub::CmdRegisterDnsResultListener(MessageParcel &data, MessageParcel &reply)
+int32_t NetsysNativeServiceStub::CmdRegisterDnsResultListener(MessageParcel& data, MessageParcel& reply)
 {
     int32_t result = NETMANAGER_SUCCESS;
     sptr<IRemoteObject> remote = data.ReadRemoteObject();
@@ -1623,7 +1623,7 @@ int32_t NetsysNativeServiceStub::CmdRegisterDnsResultListener(MessageParcel &dat
     return result;
 }
 
-int32_t NetsysNativeServiceStub::CmdUnregisterDnsResultListener(MessageParcel &data, MessageParcel &reply)
+int32_t NetsysNativeServiceStub::CmdUnregisterDnsResultListener(MessageParcel& data, MessageParcel& reply)
 {
     int32_t result = NETMANAGER_SUCCESS;
     sptr<IRemoteObject> remote = data.ReadRemoteObject();
@@ -1646,7 +1646,7 @@ int32_t NetsysNativeServiceStub::CmdUnregisterDnsResultListener(MessageParcel &d
     return result;
 }
 
-int32_t NetsysNativeServiceStub::CmdRegisterDnsHealthListener(MessageParcel &data, MessageParcel &reply)
+int32_t NetsysNativeServiceStub::CmdRegisterDnsHealthListener(MessageParcel& data, MessageParcel& reply)
 {
     int32_t result = NETMANAGER_SUCCESS;
     sptr<IRemoteObject> remote = data.ReadRemoteObject();
@@ -1669,7 +1669,7 @@ int32_t NetsysNativeServiceStub::CmdRegisterDnsHealthListener(MessageParcel &dat
     return result;
 }
 
-int32_t NetsysNativeServiceStub::CmdUnregisterDnsHealthListener(MessageParcel &data, MessageParcel &reply)
+int32_t NetsysNativeServiceStub::CmdUnregisterDnsHealthListener(MessageParcel& data, MessageParcel& reply)
 {
     int32_t result = NETMANAGER_SUCCESS;
     sptr<IRemoteObject> remote = data.ReadRemoteObject();
@@ -1692,7 +1692,7 @@ int32_t NetsysNativeServiceStub::CmdUnregisterDnsHealthListener(MessageParcel &d
     return result;
 }
 
-int32_t NetsysNativeServiceStub::CmdGetCookieStats(MessageParcel &data, MessageParcel &reply)
+int32_t NetsysNativeServiceStub::CmdGetCookieStats(MessageParcel& data, MessageParcel& reply)
 {
     uint32_t type = 0;
     if (!data.ReadUint32(type)) {
@@ -1719,7 +1719,7 @@ int32_t NetsysNativeServiceStub::CmdGetCookieStats(MessageParcel &data, MessageP
     return result;
 }
 
-int32_t NetsysNativeServiceStub::CmdGetNetworkSharingType(MessageParcel &data, MessageParcel &reply)
+int32_t NetsysNativeServiceStub::CmdGetNetworkSharingType(MessageParcel& data, MessageParcel& reply)
 {
     std::set<uint32_t> sharingTypeIsOn;
     int32_t ret = GetNetworkSharingType(sharingTypeIsOn);
@@ -1728,8 +1728,8 @@ int32_t NetsysNativeServiceStub::CmdGetNetworkSharingType(MessageParcel &data, M
         return ERR_FLATTEN_OBJECT;
     }
     if (!reply.WriteUint32(sharingTypeIsOn.size())) {
-            NETNATIVE_LOGE("Write parcel failed");
-            return ERR_FLATTEN_OBJECT;
+        NETNATIVE_LOGE("Write parcel failed");
+        return ERR_FLATTEN_OBJECT;
     }
     for (auto mem : sharingTypeIsOn) {
         if (!reply.WriteUint32(mem)) {
@@ -1737,11 +1737,11 @@ int32_t NetsysNativeServiceStub::CmdGetNetworkSharingType(MessageParcel &data, M
             return ERR_FLATTEN_OBJECT;
         }
     }
-    
+
     return ret;
 }
 
-int32_t NetsysNativeServiceStub::CmdUpdateNetworkSharingType(MessageParcel &data, MessageParcel &reply)
+int32_t NetsysNativeServiceStub::CmdUpdateNetworkSharingType(MessageParcel& data, MessageParcel& reply)
 {
     uint32_t type = ERR_NONE;
     if (!data.ReadUint32(type)) {
@@ -1769,7 +1769,7 @@ int32_t NetsysNativeServiceStub::CmdUpdateNetworkSharingType(MessageParcel &data
 }
 
 #ifdef FEATURE_NET_FIREWALL_ENABLE
-int32_t NetsysNativeServiceStub::CmdSetFirewallRules(MessageParcel &data, MessageParcel &reply)
+int32_t NetsysNativeServiceStub::CmdSetFirewallRules(MessageParcel& data, MessageParcel& reply)
 {
     int32_t type = 0;
     if (!data.ReadInt32(type)) {
@@ -1810,7 +1810,7 @@ int32_t NetsysNativeServiceStub::CmdSetFirewallRules(MessageParcel &data, Messag
     return SetFirewallRules(ruleType, ruleList, isFinish);
 }
 
-int32_t NetsysNativeServiceStub::CmdSetFirewallDefaultAction(MessageParcel &data, MessageParcel &reply)
+int32_t NetsysNativeServiceStub::CmdSetFirewallDefaultAction(MessageParcel& data, MessageParcel& reply)
 {
     NETNATIVE_LOGI("NetsysNativeServiceStub::CmdSetFirewallDefaultAction");
     int32_t inDefault = 0;
@@ -1823,11 +1823,11 @@ int32_t NetsysNativeServiceStub::CmdSetFirewallDefaultAction(MessageParcel &data
         NETNATIVE_LOGE("Read outDefault failed");
         return ERR_FLATTEN_OBJECT;
     }
-    return SetFirewallDefaultAction(static_cast<FirewallRuleAction>(inDefault),
-                                    static_cast<FirewallRuleAction>(outDefault));
+    return SetFirewallDefaultAction(
+        static_cast<FirewallRuleAction>(inDefault), static_cast<FirewallRuleAction>(outDefault));
 }
 
-int32_t NetsysNativeServiceStub::CmdSetFirewallCurrentUserId(MessageParcel &data, MessageParcel &reply)
+int32_t NetsysNativeServiceStub::CmdSetFirewallCurrentUserId(MessageParcel& data, MessageParcel& reply)
 {
     NETNATIVE_LOGI("NetsysNativeServiceStub::CmdSetFirewallCurrentUserId");
     int32_t userId = 0;
@@ -1838,7 +1838,7 @@ int32_t NetsysNativeServiceStub::CmdSetFirewallCurrentUserId(MessageParcel &data
     return SetFirewallCurrentUserId(userId);
 }
 
-int32_t NetsysNativeServiceStub::CmdClearFirewallRules(MessageParcel &data, MessageParcel &reply)
+int32_t NetsysNativeServiceStub::CmdClearFirewallRules(MessageParcel& data, MessageParcel& reply)
 {
     NETNATIVE_LOGI("NetsysNativeServiceStub::CmdClearFirewallRules");
     int32_t type = 0;
@@ -1851,7 +1851,7 @@ int32_t NetsysNativeServiceStub::CmdClearFirewallRules(MessageParcel &data, Mess
     return ClearFirewallRules(clearType);
 }
 
-int32_t NetsysNativeServiceStub::CmdRegisterNetFirewallCallback(MessageParcel &data, MessageParcel &reply)
+int32_t NetsysNativeServiceStub::CmdRegisterNetFirewallCallback(MessageParcel& data, MessageParcel& reply)
 {
     int32_t result = NETMANAGER_SUCCESS;
     sptr<IRemoteObject> remote = data.ReadRemoteObject();
@@ -1870,7 +1870,7 @@ int32_t NetsysNativeServiceStub::CmdRegisterNetFirewallCallback(MessageParcel &d
     return RegisterNetFirewallCallback(callback);
 }
 
-int32_t NetsysNativeServiceStub::CmdUnRegisterNetFirewallCallback(MessageParcel &data, MessageParcel &reply)
+int32_t NetsysNativeServiceStub::CmdUnRegisterNetFirewallCallback(MessageParcel& data, MessageParcel& reply)
 {
     int32_t result = NETMANAGER_SUCCESS;
     sptr<IRemoteObject> remote = data.ReadRemoteObject();
@@ -1890,7 +1890,7 @@ int32_t NetsysNativeServiceStub::CmdUnRegisterNetFirewallCallback(MessageParcel 
 }
 #endif
 
-int32_t NetsysNativeServiceStub::CmdSetIpv6PrivacyExtensions(MessageParcel &data, MessageParcel &reply)
+int32_t NetsysNativeServiceStub::CmdSetIpv6PrivacyExtensions(MessageParcel& data, MessageParcel& reply)
 {
     std::string interfaceName = data.ReadString();
     int32_t on = data.ReadInt32();
@@ -1902,7 +1902,7 @@ int32_t NetsysNativeServiceStub::CmdSetIpv6PrivacyExtensions(MessageParcel &data
     return result;
 }
 
-int32_t NetsysNativeServiceStub::CmdSetIpv6Enable(MessageParcel &data, MessageParcel &reply)
+int32_t NetsysNativeServiceStub::CmdSetIpv6Enable(MessageParcel& data, MessageParcel& reply)
 {
     std::string interfaceName = data.ReadString();
     int32_t on = data.ReadInt32();
@@ -1914,7 +1914,7 @@ int32_t NetsysNativeServiceStub::CmdSetIpv6Enable(MessageParcel &data, MessagePa
     return result;
 }
 
-int32_t NetsysNativeServiceStub::CmdSetNetworkAccessPolicy(MessageParcel &data, MessageParcel &reply)
+int32_t NetsysNativeServiceStub::CmdSetNetworkAccessPolicy(MessageParcel& data, MessageParcel& reply)
 {
     uint32_t uid = 0;
     if (!data.ReadUint32(uid)) {
@@ -1950,7 +1950,7 @@ int32_t NetsysNativeServiceStub::CmdSetNetworkAccessPolicy(MessageParcel &data, 
     return result;
 }
 
-int32_t NetsysNativeServiceStub::CmdDelNetworkAccessPolicy(MessageParcel &data, MessageParcel &reply)
+int32_t NetsysNativeServiceStub::CmdDelNetworkAccessPolicy(MessageParcel& data, MessageParcel& reply)
 {
     uint32_t uid = 0;
     if (!data.ReadUint32(uid)) {
@@ -1963,7 +1963,7 @@ int32_t NetsysNativeServiceStub::CmdDelNetworkAccessPolicy(MessageParcel &data, 
     return result;
 }
 
-int32_t NetsysNativeServiceStub::CmdNotifyNetBearerTypeChange(MessageParcel &data, MessageParcel &reply)
+int32_t NetsysNativeServiceStub::CmdNotifyNetBearerTypeChange(MessageParcel& data, MessageParcel& reply)
 {
     std::set<NetBearType> bearerTypes;
 
@@ -1987,10 +1987,10 @@ int32_t NetsysNativeServiceStub::CmdNotifyNetBearerTypeChange(MessageParcel &dat
     return result;
 }
 
-int32_t NetsysNativeServiceStub::CmdStartClat(MessageParcel &data, MessageParcel &reply)
+int32_t NetsysNativeServiceStub::CmdStartClat(MessageParcel& data, MessageParcel& reply)
 {
     if (!NetManagerStandard::NetManagerPermission::CheckNetSysInternalPermission(
-        NetManagerStandard::Permission::NETSYS_INTERNAL)) {
+            NetManagerStandard::Permission::NETSYS_INTERNAL)) {
         NETNATIVE_LOGE("CmdStartClat CheckNetSysInternalPermission failed");
         return NETMANAGER_ERR_PERMISSION_DENIED;
     }
@@ -2021,10 +2021,10 @@ int32_t NetsysNativeServiceStub::CmdStartClat(MessageParcel &data, MessageParcel
     return result;
 }
 
-int32_t NetsysNativeServiceStub::CmdStopClat(MessageParcel &data, MessageParcel &reply)
+int32_t NetsysNativeServiceStub::CmdStopClat(MessageParcel& data, MessageParcel& reply)
 {
     if (!NetManagerStandard::NetManagerPermission::CheckNetSysInternalPermission(
-        NetManagerStandard::Permission::NETSYS_INTERNAL)) {
+            NetManagerStandard::Permission::NETSYS_INTERNAL)) {
         NETNATIVE_LOGE("CmdStopClat CheckNetSysInternalPermission failed");
         return NETMANAGER_ERR_PERMISSION_DENIED;
     }
@@ -2043,7 +2043,7 @@ int32_t NetsysNativeServiceStub::CmdStopClat(MessageParcel &data, MessageParcel 
     return result;
 }
 
-int32_t NetsysNativeServiceStub::CmdClearFirewallAllRules(MessageParcel &data, MessageParcel &reply)
+int32_t NetsysNativeServiceStub::CmdClearFirewallAllRules(MessageParcel& data, MessageParcel& reply)
 {
     NETNATIVE_LOG_D("Begin to dispatch cmd CmdClearFirewallAllRules");
     int32_t result = ClearFirewallAllRules();
@@ -2051,10 +2051,10 @@ int32_t NetsysNativeServiceStub::CmdClearFirewallAllRules(MessageParcel &data, M
     return result;
 }
 
-int32_t NetsysNativeServiceStub::CmdSetNicTrafficAllowed(MessageParcel &data, MessageParcel &reply)
+int32_t NetsysNativeServiceStub::CmdSetNicTrafficAllowed(MessageParcel& data, MessageParcel& reply)
 {
     if (!NetManagerStandard::NetManagerPermission::CheckNetSysInternalPermission(
-        NetManagerStandard::Permission::NETSYS_INTERNAL)) {
+            NetManagerStandard::Permission::NETSYS_INTERNAL)) {
         NETNATIVE_LOGE("CmdSetNicTrafficAllowed CheckNetSysInternalPermission failed");
         return NETMANAGER_ERR_PERMISSION_DENIED;
     }

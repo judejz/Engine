@@ -22,88 +22,88 @@
 
 namespace OHOS {
 namespace MMI {
-#define CHKRV(state, desc) \
-    do { \
-        if ((state) != napi_ok) { \
+#define CHKRV(state, desc)                                              \
+    do {                                                                \
+        if ((state) != napi_ok) {                                       \
             MMI_HILOGE("%{public}s failed", std::string(desc).c_str()); \
-            return; \
-        } \
+            return;                                                     \
+        }                                                               \
     } while (0)
 
-#define CHKRP(state, desc) \
-    do { \
-        if ((state) != napi_ok) { \
+#define CHKRP(state, desc)                                              \
+    do {                                                                \
+        if ((state) != napi_ok) {                                       \
             MMI_HILOGE("%{public}s failed", std::string(desc).c_str()); \
-            return nullptr; \
-        } \
+            return nullptr;                                             \
+        }                                                               \
     } while (0)
 
-#define CHKRF(state, desc) \
-    do { \
-        if ((state) != napi_ok) { \
+#define CHKRF(state, desc)                                              \
+    do {                                                                \
+        if ((state) != napi_ok) {                                       \
             MMI_HILOGE("%{public}s failed", std::string(desc).c_str()); \
-            return false; \
-        } \
+            return false;                                               \
+        }                                                               \
     } while (0)
 
-#define CHKRR(state, desc, ret) \
-    do { \
-        if ((state) != napi_ok) { \
+#define CHKRR(state, desc, ret)                                         \
+    do {                                                                \
+        if ((state) != napi_ok) {                                       \
             MMI_HILOGE("%{public}s failed", std::string(desc).c_str()); \
-            return ret; \
-        } \
+            return ret;                                                 \
+        }                                                               \
     } while (0)
 
-#define CHECK_RETURN(condition, desc, retVal) \
-    do { \
-        if (!(condition)) { \
+#define CHECK_RETURN(condition, desc, retVal)                           \
+    do {                                                                \
+        if (!(condition)) {                                             \
             MMI_HILOGE("%{public}s failed", std::string(desc).c_str()); \
-            return retVal; \
-        } \
+            return retVal;                                              \
+        }                                                               \
     } while (0)
 
-#define CHKRV_SCOPE(env, state, desc, scope) \
-    do { \
-        if ((state) != napi_ok) { \
+#define CHKRV_SCOPE(env, state, desc, scope)                            \
+    do {                                                                \
+        if ((state) != napi_ok) {                                       \
             MMI_HILOGE("%{public}s failed", std::string(desc).c_str()); \
-            napi_close_handle_scope(env, scope); \
-            return; \
-        } \
+            napi_close_handle_scope(env, scope);                        \
+            return;                                                     \
+        }                                                               \
     } while (0)
 
-#define CHKRV_SCOPE_DEL(env, state, desc, scope) \
-    do { \
-        if ((state) != napi_ok) { \
+#define CHKRV_SCOPE_DEL(env, state, desc, scope)                        \
+    do {                                                                \
+        if ((state) != napi_ok) {                                       \
             MMI_HILOGE("%{public}s failed", std::string(desc).c_str()); \
-            napi_close_handle_scope(env, scope); \
-            return; \
-        } \
+            napi_close_handle_scope(env, scope);                        \
+            return;                                                     \
+        }                                                               \
     } while (0)
 
 #define CHECK_SCOPE_BEFORE_BREAK(env, state, desc, scope, pointerEvent) \
-    do { \
-        if ((state) != napi_ok) { \
+    do {                                                                \
+        if ((state) != napi_ok) {                                       \
             MMI_HILOGE("%{public}s failed", std::string(desc).c_str()); \
-            (pointerEvent)->MarkProcessed(); \
-            napi_close_handle_scope(env, scope); \
-            break; \
-        } \
+            (pointerEvent)->MarkProcessed();                            \
+            napi_close_handle_scope(env, scope);                        \
+            break;                                                      \
+        }                                                               \
     } while (0)
 
-#define CHKNRV_SCOPE(env, cond, desc, scope) \
-    do { \
-        if ((cond) == nullptr) { \
+#define CHKNRV_SCOPE(env, cond, desc, scope)                                        \
+    do {                                                                            \
+        if ((cond) == nullptr) {                                                    \
             MMI_HILOGE("%{public}s is nullptr, failed", std::string(desc).c_str()); \
-            napi_close_handle_scope(env, scope); \
-            return; \
-        } \
+            napi_close_handle_scope(env, scope);                                    \
+            return;                                                                 \
+        }                                                                           \
     } while (0)
 
-#define THROWERR(env, desc) \
-    do { \
-        MMI_HILOGE("%{public}s", (#desc)); \
-        auto infoTemp = std::string(__FUNCTION__)+ ": " + #desc; \
-        napi_throw_error(env, nullptr, infoTemp.c_str()); \
+#define THROWERR(env, desc)                                       \
+    do {                                                          \
+        MMI_HILOGE("%{public}s", (#desc));                        \
+        auto infoTemp = std::string(__FUNCTION__) + ": " + #desc; \
+        napi_throw_error(env, nullptr, infoTemp.c_str());         \
     } while (0)
 
 namespace UtilNapi {

@@ -52,7 +52,8 @@ public:
         }
     }
     FileEntity(std::unique_ptr<DistributedFS::FDGuard> fd, const std::string& path, const std::string& uri)
-        : fd_(std::move(fd)), path_(path), uri_(uri) {}
+        : fd_(std::move(fd)), path_(path), uri_(uri)
+    {}
     FileEntity() {};
     static std::tuple<int32_t, sptr<FileEntity>> Open(const char* path, int64_t mode);
     static std::tuple<int32_t, sptr<FileEntity>> Dup(int32_t fd);
@@ -63,7 +64,10 @@ public:
     int UnLock(int64_t id);
     RetDataCString GetParent();
 
-    OHOS::FFI::RuntimeType* GetRuntimeType() override { return GetClassType(); }
+    OHOS::FFI::RuntimeType* GetRuntimeType() override
+    {
+        return GetClassType();
+    }
 
 private:
     friend class OHOS::FFI::RuntimeType;
@@ -75,7 +79,7 @@ private:
     }
 };
 
-}
-}
-}
+} // namespace FileFs
+} // namespace CJSystemapi
+} // namespace OHOS
 #endif // OHOS_FILE_FS_FILE_IMPL_H

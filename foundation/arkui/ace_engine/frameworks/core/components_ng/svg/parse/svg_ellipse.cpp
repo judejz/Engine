@@ -68,22 +68,14 @@ RSRecordingPath SvgEllipse::AsPath(const Size& viewPort) const
 bool SvgEllipse::ParseAndSetSpecializedAttr(const std::string& name, const std::string& value)
 {
     static const LinearMapNode<void (*)(const std::string&, SvgEllipseAttribute&)> attrs[] = {
-        { DOM_SVG_CX,
-            [](const std::string& val, SvgEllipseAttribute& attr) {
-                attr.cx = SvgAttributesParser::ParseDimension(val);
-            } },
-        { DOM_SVG_CY,
-            [](const std::string& val, SvgEllipseAttribute& attr) {
-                attr.cy = SvgAttributesParser::ParseDimension(val);
-            } },
-        { DOM_SVG_RX,
-            [](const std::string& val, SvgEllipseAttribute& attr) {
-                attr.rx = SvgAttributesParser::ParseDimension(val);
-            } },
-        { DOM_SVG_RY,
-            [](const std::string& val, SvgEllipseAttribute& attr) {
-                attr.ry = SvgAttributesParser::ParseDimension(val);
-            } },
+        { DOM_SVG_CX, [](const std::string& val,
+                          SvgEllipseAttribute& attr) { attr.cx = SvgAttributesParser::ParseDimension(val); } },
+        { DOM_SVG_CY, [](const std::string& val,
+                          SvgEllipseAttribute& attr) { attr.cy = SvgAttributesParser::ParseDimension(val); } },
+        { DOM_SVG_RX, [](const std::string& val,
+                          SvgEllipseAttribute& attr) { attr.rx = SvgAttributesParser::ParseDimension(val); } },
+        { DOM_SVG_RY, [](const std::string& val,
+                          SvgEllipseAttribute& attr) { attr.ry = SvgAttributesParser::ParseDimension(val); } },
     };
     auto attrIter = BinarySearchFindIndex(attrs, ArraySize(attrs), name.c_str());
     if (attrIter != -1) {

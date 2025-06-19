@@ -27,8 +27,8 @@ namespace NativePreferences {
 struct Object {
     std::string valueStr;
     Object() = default;
-    Object(const std::string &str) : valueStr(str) {};
-    bool operator==(const Object &other) const
+    Object(const std::string& str) : valueStr(str) {};
+    bool operator==(const Object& other) const
     {
         return valueStr == other.valueStr;
     }
@@ -37,11 +37,9 @@ struct Object {
 struct BigInt {
 public:
     BigInt() = default;
-    BigInt(const std::vector<uint64_t> &words, int sign) : words_(std::move(words)), sign_(sign)
-    {
-    }
+    BigInt(const std::vector<uint64_t>& words, int sign) : words_(std::move(words)), sign_(sign) {}
     ~BigInt() = default;
-    bool operator==(const BigInt &value) const
+    bool operator==(const BigInt& value) const
     {
         return sign_ == value.sign_ && words_ == value.words_;
     }
@@ -59,19 +57,17 @@ public:
         value_ = std::monostate();
     }
 
-    PREF_API_EXPORT ~PreferencesValue()
-    {
-    }
+    PREF_API_EXPORT ~PreferencesValue() {}
 
     /**
      * @brief Move constructor.
      */
-    PREF_API_EXPORT PreferencesValue(PreferencesValue &&preferencesValue) noexcept;
+    PREF_API_EXPORT PreferencesValue(PreferencesValue&& preferencesValue) noexcept;
 
     /**
      * @brief Copy constructor.
      */
-    PREF_API_EXPORT PreferencesValue(const PreferencesValue &preferencesValue);
+    PREF_API_EXPORT PreferencesValue(const PreferencesValue& preferencesValue);
 
     /**
      * @brief Constructor.
@@ -134,7 +130,7 @@ public:
      *
      * @param value Indicates a char input parameter.
      */
-    PREF_API_EXPORT PreferencesValue(const char *value);
+    PREF_API_EXPORT PreferencesValue(const char* value);
 
     /**
      * @brief Constructor.
@@ -186,12 +182,12 @@ public:
     /**
      * @brief Move assignment operator overloaded function.
      */
-    PREF_API_EXPORT PreferencesValue &operator=(PreferencesValue &&preferencesValue) noexcept;
+    PREF_API_EXPORT PreferencesValue& operator=(PreferencesValue&& preferencesValue) noexcept;
 
     /**
      * @brief Copy assignment operator overloaded function.
      */
-    PreferencesValue &operator=(const PreferencesValue &preferencesValue);
+    PreferencesValue& operator=(const PreferencesValue& preferencesValue);
 
     /**
      * @brief Determines whether the int type PreferencesValue is currently used.
@@ -360,10 +356,11 @@ public:
      *
      * @return Returning true means the input value is equal to the current PreferencesValue, false means it isn't.
      */
-    PREF_API_EXPORT bool operator==(const PreferencesValue &value);
+    PREF_API_EXPORT bool operator==(const PreferencesValue& value);
 
     std::variant<std::monostate, int, int64_t, float, double, bool, std::string, std::vector<std::string>,
-        std::vector<bool>, std::vector<double>, std::vector<uint8_t>, Object, BigInt> value_;
+        std::vector<bool>, std::vector<double>, std::vector<uint8_t>, Object, BigInt>
+        value_;
 };
 } // End of namespace NativePreferences
 } // End of namespace OHOS

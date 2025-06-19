@@ -30,7 +30,7 @@
     do {                                                                                                     \
         CURLcode result = curl_easy_setopt(handle, opt, data);                                               \
         if (result != CURLE_OK) {                                                                            \
-            const char *err = curl_easy_strerror(result);                                                    \
+            const char* err = curl_easy_strerror(result);                                                    \
             NETMGR_LOG_E("Failed to set curl option: %{public}s, %{public}s %{public}d", #opt, err, result); \
             return false;                                                                                    \
         }                                                                                                    \
@@ -45,8 +45,8 @@ constexpr int CURL_OPERATE_TIME_OUT_MS = 10000;
 constexpr int32_t DOMAIN_IP_ADDR_LEN_MAX = 128;
 constexpr int32_t DEFAULT_HTTP_PORT = 80;
 constexpr int32_t DEFAULT_HTTPS_PORT = 443;
-constexpr const char *ADDR_SEPARATOR = ",";
-constexpr const char *SYMBOL_COLON = ":";
+constexpr const char* ADDR_SEPARATOR = ",";
+constexpr const char* SYMBOL_COLON = ":";
 } // namespace
 
 std::mutex NetHttpProbe::initCurlMutex_;
@@ -79,7 +79,7 @@ void NetHttpProbe::CurlGlobalCleanup()
     }
 }
 
-NetHttpProbe::NetHttpProbe(uint32_t netId, NetBearType bearType, const NetLinkInfo &netLinkInfo)
+NetHttpProbe::NetHttpProbe(uint32_t netId, NetBearType bearType, const NetLinkInfo& netLinkInfo)
     : netId_(netId), netBearType_(bearType), netLinkInfo_(netLinkInfo)
 {
     isCurlInit_ = NetHttpProbe::CurlGlobalInit();
@@ -91,12 +91,11 @@ NetHttpProbe::~NetHttpProbe()
     isCurlInit_ = false;
 }
 
-int32_t NetHttpProbe::SendProbe(ProbeType probeType, const std::string &httpUrl, const std::string &httpsUrl)
+int32_t NetHttpProbe::SendProbe(ProbeType probeType, const std::string& httpUrl, const std::string& httpsUrl)
 {
     NETMGR_LOG_I("Send net:[%{public}d] %{public}s probe in", netId_,
-                 ((probeType == ProbeType::PROBE_HTTP_HTTPS)
-                      ? "HTTP&HTTPS"
-                      : ((probeType == ProbeType::PROBE_HTTPS) ? "https" : "http")));
+        ((probeType == ProbeType::PROBE_HTTP_HTTPS) ? "HTTP&HTTPS"
+                                                    : ((probeType == ProbeType::PROBE_HTTPS) ? "https" : "http")));
     ClearProbeResult();
     if (!CheckCurlGlobalInitState()) {
         return NETMANAGER_ERR_INTERNAL;
@@ -132,12 +131,12 @@ NetHttpProbeResult NetHttpProbe::GetHttpsProbeResult() const
     return httpsProbeResult_;
 }
 
-void NetHttpProbe::UpdateNetLinkInfo(const NetLinkInfo &netLinkInfo)
+void NetHttpProbe::UpdateNetLinkInfo(const NetLinkInfo& netLinkInfo)
 {
     netLinkInfo_ = netLinkInfo;
 }
 
-void NetHttpProbe::UpdateGlobalHttpProxy(const HttpProxy &httpProxy)
+void NetHttpProbe::UpdateGlobalHttpProxy(const HttpProxy& httpProxy)
 {
     std::lock_guard<std::mutex> locker(proxyMtx_);
     globalHttpProxy_ = httpProxy;
@@ -192,7 +191,7 @@ void NetHttpProbe::ClearProbeResult()
     httpsProbeResult_ = {};
 }
 
-std::string NetHttpProbe::ExtractDomainFormUrl(const std::string &url)
+std::string NetHttpProbe::ExtractDomainFormUrl(const std::string& url)
 {
     if (url.empty()) {
         return std::string();
@@ -214,7 +213,7 @@ std::string NetHttpProbe::ExtractDomainFormUrl(const std::string &url)
     return domain;
 }
 
-std::string NetHttpProbe::GetAddrInfo(const std::string &domain)
+std::string NetHttpProbe::GetAddrInfo(const std::string& domain)
 {
     if (domain.empty()) {
         NETMGR_LOG_E("domain is empty");
@@ -225,8 +224,8 @@ std::string NetHttpProbe::GetAddrInfo(const std::string &domain)
     AddrInfo hints = {};
     std::string serverName;
     if (NetsysController::GetInstance().GetAddrInfo(domain, serverName, hints, netId_, result) < 0) {
-        NETMGR_LOG_E("Get net[%{public}d] address info failed,errno[%{public}d]:%{public}s", netId_, errno,
-                     strerror(errno));
+        NETMGR_LOG_E(
+            "Get net[%{public}d] address info failed,errno[%{public}d]:%{public}s", netId_, errno, strerror(errno));
         return std::string();
     }
     if (result.empty()) {
@@ -235,8 +234,8 @@ std::string NetHttpProbe::GetAddrInfo(const std::string &domain)
     }
 
     std::string ipAddress;
-    char ip[DOMAIN_IP_ADDR_LEN_MAX] = {0};
-    for (auto &node : result) {
+    char ip[DOMAIN_IP_ADDR_LEN_MAX] = { 0 };
+    for (auto& node : result) {
         errno_t err = memset_s(&ip, sizeof(ip), 0, sizeof(ip));
         if (err != EOK) {
             NETMGR_LOG_E("memset_s failed,err:%{public}d", err);
@@ -291,7 +290,7 @@ bool NetHttpProbe::InitHttpCurl(ProbeType probeType)
     return true;
 }
 
-bool NetHttpProbe::SetCurlOptions(ProbeType probeType, const std::string &httpUrl, const std::string &httpsUrl)
+bool NetHttpProbe::SetCurlOptions(ProbeType probeType, const std::string& httpUrl, const std::string& httpsUrl)
 {
     bool useProxy = false;
     if (!SetProxyOption(probeType, useProxy)) {
@@ -318,7 +317,7 @@ bool NetHttpProbe::SetCurlOptions(ProbeType probeType, const std::string &httpUr
     return true;
 }
 
-bool NetHttpProbe::SetHttpOptions(ProbeType probeType, CURL *curl, const std::string &url)
+bool NetHttpProbe::SetHttpOptions(ProbeType probeType, CURL* curl, const std::string& url)
 {
     if (!curl) {
         NETMGR_LOG_E("curl is nullptr");
@@ -354,7 +353,7 @@ bool NetHttpProbe::SetHttpOptions(ProbeType probeType, CURL *curl, const std::st
     return true;
 }
 
-bool NetHttpProbe::SetProxyOption(ProbeType probeType, bool &useHttpProxy)
+bool NetHttpProbe::SetProxyOption(ProbeType probeType, bool& useHttpProxy)
 {
     useHttpProxy = false;
     /* WIFI or Ethernet require the use of proxy for network detection */
@@ -397,7 +396,7 @@ bool NetHttpProbe::SetProxyOption(ProbeType probeType, bool &useHttpProxy)
     return ret;
 }
 
-bool NetHttpProbe::SetProxyInfo(CURL *curlHandler, const std::string &proxyHost, int32_t proxyPort)
+bool NetHttpProbe::SetProxyInfo(CURL* curlHandler, const std::string& proxyHost, int32_t proxyPort)
 {
     auto proxyType = (proxyHost.find("https://") != std::string::npos) ? CURLPROXY_HTTPS : CURLPROXY_HTTP;
     if (curlHandler == nullptr) {
@@ -414,7 +413,7 @@ bool NetHttpProbe::SetProxyInfo(CURL *curlHandler, const std::string &proxyHost,
     return true;
 }
 
-bool NetHttpProbe::SetUserInfo(CURL *curlHandler)
+bool NetHttpProbe::SetUserInfo(CURL* curlHandler)
 {
     HttpProxy tempProxy;
     auto userInfoHelp = NetProxyUserinfo::GetInstance();
@@ -431,8 +430,8 @@ bool NetHttpProbe::SetUserInfo(CURL *curlHandler)
     return true;
 }
 
-bool NetHttpProbe::SetResolveOption(ProbeType probeType, const std::string &domain, const std::string &ipAddress,
-                                    int32_t port)
+bool NetHttpProbe::SetResolveOption(
+    ProbeType probeType, const std::string& domain, const std::string& ipAddress, int32_t port)
 {
     if (domain.empty()) {
         NETMGR_LOG_E("domain is empty");
@@ -457,8 +456,8 @@ bool NetHttpProbe::SetResolveOption(ProbeType probeType, const std::string &doma
     return true;
 }
 
-bool NetHttpProbe::SendDnsProbe(ProbeType probeType, const std::string &httpUrl, const std::string &httpsUrl,
-                                const bool useProxy)
+bool NetHttpProbe::SendDnsProbe(
+    ProbeType probeType, const std::string& httpUrl, const std::string& httpsUrl, const bool useProxy)
 {
     if (useProxy) {
         NETMGR_LOG_W("Net[%{public}d] probe use http proxy,no DNS detection required.", netId_);
@@ -531,7 +530,7 @@ void NetHttpProbe::RecvHttpProbeResponse()
         NETMGR_LOG_E("curlMulti_ is nullptr");
         return;
     }
-    CURLMsg *curlMsg = nullptr;
+    CURLMsg* curlMsg = nullptr;
     int32_t msgQueue = 0;
     while ((curlMsg = curl_multi_info_read(curlMulti_, &msgQueue)) != nullptr) {
         if (curlMsg->msg != CURLMSG_DONE) {
@@ -558,19 +557,19 @@ void NetHttpProbe::RecvHttpProbeResponse()
         }
 
         if (curlMsg->easy_handle == httpCurl_) {
-            httpProbeResult_ = {responseCode, redirectUrl};
-            NETMGR_LOG_I("Recv net[%{public}d] http probe response, code:[%{public}d]", netId_,
-                         httpProbeResult_.GetCode());
+            httpProbeResult_ = { responseCode, redirectUrl };
+            NETMGR_LOG_I(
+                "Recv net[%{public}d] http probe response, code:[%{public}d]", netId_, httpProbeResult_.GetCode());
         } else if (curlMsg->easy_handle == httpsCurl_) {
-            httpsProbeResult_ = {responseCode, redirectUrl};
-            NETMGR_LOG_I("Recv net[%{public}d] https probe response, code:[%{public}d]", netId_,
-                         httpsProbeResult_.GetCode());
+            httpsProbeResult_ = { responseCode, redirectUrl };
+            NETMGR_LOG_I(
+                "Recv net[%{public}d] https probe response, code:[%{public}d]", netId_, httpsProbeResult_.GetCode());
         } else {
             NETMGR_LOG_E("Unknown curl handle.");
         }
     }
 }
-int32_t NetHttpProbe::LoadProxy(std::string &proxyHost, int32_t &proxyPort)
+int32_t NetHttpProbe::LoadProxy(std::string& proxyHost, int32_t& proxyPort)
 {
     std::lock_guard<std::mutex> locker(proxyMtx_);
     if (!globalHttpProxy_.GetHost().empty() && defaultUseGlobalHttpProxy_) {

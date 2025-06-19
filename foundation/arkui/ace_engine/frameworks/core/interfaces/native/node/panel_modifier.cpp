@@ -178,24 +178,22 @@ void ResetShow(ArkUINodeHandle node)
 namespace NodeModifier {
 const ArkUIPanelModifier* GetPanelModifier()
 {
-    static const ArkUIPanelModifier modifier = { SetPanelMode, ResetPanelMode, SetPanelFullHeight,
-        ResetPanelFullHeight, SetPanelHalfHeight, ResetPanelHalfHeight, SetPanelMiniHeight, ResetPanelMiniHeight,
-        SetPanelBackgroundMask, ResetPanelBackgroundMask, SetPanelType, ResetPanelType, SetPanelCustomHeight,
-        SetPanelCustomHeightByString, ResetPanelCustomHeight, SetShowCloseIcon, ResetShowCloseIcon, SetDragBar,
-        ResetDragBar, SetShow, ResetShow };
+    static const ArkUIPanelModifier modifier = { SetPanelMode, ResetPanelMode, SetPanelFullHeight, ResetPanelFullHeight,
+        SetPanelHalfHeight, ResetPanelHalfHeight, SetPanelMiniHeight, ResetPanelMiniHeight, SetPanelBackgroundMask,
+        ResetPanelBackgroundMask, SetPanelType, ResetPanelType, SetPanelCustomHeight, SetPanelCustomHeightByString,
+        ResetPanelCustomHeight, SetShowCloseIcon, ResetShowCloseIcon, SetDragBar, ResetDragBar, SetShow, ResetShow };
 
     return &modifier;
 }
 
 const CJUIPanelModifier* GetCJUIPanelModifier()
 {
-    static const CJUIPanelModifier modifier = { SetPanelMode, ResetPanelMode, SetPanelFullHeight,
-        ResetPanelFullHeight, SetPanelHalfHeight, ResetPanelHalfHeight, SetPanelMiniHeight, ResetPanelMiniHeight,
-        SetPanelBackgroundMask, ResetPanelBackgroundMask, SetPanelType, ResetPanelType, SetPanelCustomHeight,
-        SetPanelCustomHeightByString, ResetPanelCustomHeight, SetShowCloseIcon, ResetShowCloseIcon, SetDragBar,
-        ResetDragBar, SetShow, ResetShow };
+    static const CJUIPanelModifier modifier = { SetPanelMode, ResetPanelMode, SetPanelFullHeight, ResetPanelFullHeight,
+        SetPanelHalfHeight, ResetPanelHalfHeight, SetPanelMiniHeight, ResetPanelMiniHeight, SetPanelBackgroundMask,
+        ResetPanelBackgroundMask, SetPanelType, ResetPanelType, SetPanelCustomHeight, SetPanelCustomHeightByString,
+        ResetPanelCustomHeight, SetShowCloseIcon, ResetShowCloseIcon, SetDragBar, ResetDragBar, SetShow, ResetShow };
 
     return &modifier;
 }
-}
+} // namespace NodeModifier
 } // namespace OHOS::Ace::NG

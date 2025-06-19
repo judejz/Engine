@@ -72,34 +72,34 @@ class ObjectRefMap {
 public:
     static std::mutex allObjLock;
     static std::map<T*, uint32_t> refMap;
-    static void Insert(T *obj);
-    static void Erase(T *obj);
-    static T *IncreaseRef(T *obj);
-    static void DecreaseRef(T *obj);
+    static void Insert(T* obj);
+    static void Erase(T* obj);
+    static T* IncreaseRef(T* obj);
+    static void DecreaseRef(T* obj);
 
-    ObjectRefMap(T *obj);
+    ObjectRefMap(T* obj);
     ~ObjectRefMap();
-    T *GetPtr();
+    T* GetPtr();
 
 private:
-    T *obj_ = nullptr;
+    T* obj_ = nullptr;
 };
 
-template <typename T>
+template<typename T>
 std::mutex ObjectRefMap<T>::allObjLock;
 
-template <typename T>
-std::map<T *, uint32_t> ObjectRefMap<T>::refMap;
+template<typename T>
+std::map<T*, uint32_t> ObjectRefMap<T>::refMap;
 
-template <typename T>
-void ObjectRefMap<T>::Insert(T *obj)
+template<typename T>
+void ObjectRefMap<T>::Insert(T* obj)
 {
     std::lock_guard<std::mutex> lock(allObjLock);
     refMap[obj] = 1;
 }
 
-template <typename T>
-void ObjectRefMap<T>::Erase(T *obj)
+template<typename T>
+void ObjectRefMap<T>::Erase(T* obj)
 {
     std::lock_guard<std::mutex> lock(allObjLock);
     auto it = refMap.find(obj);
@@ -108,8 +108,8 @@ void ObjectRefMap<T>::Erase(T *obj)
     }
 }
 
-template <typename T>
-T *ObjectRefMap<T>::IncreaseRef(T *obj)
+template<typename T>
+T* ObjectRefMap<T>::IncreaseRef(T* obj)
 {
     std::lock_guard<std::mutex> lock(allObjLock);
     if (refMap.count(obj)) {
@@ -120,8 +120,8 @@ T *ObjectRefMap<T>::IncreaseRef(T *obj)
     }
 }
 
-template <typename T>
-void ObjectRefMap<T>::DecreaseRef(T *obj)
+template<typename T>
+void ObjectRefMap<T>::DecreaseRef(T* obj)
 {
     std::lock_guard<std::mutex> lock(allObjLock);
     if (refMap.count(obj) && --refMap[obj] == 0) {
@@ -131,15 +131,15 @@ void ObjectRefMap<T>::DecreaseRef(T *obj)
     }
 }
 
-template <typename T>
-ObjectRefMap<T>::ObjectRefMap(T *obj)
+template<typename T>
+ObjectRefMap<T>::ObjectRefMap(T* obj)
 {
     if (obj != nullptr) {
         obj_ = ObjectRefMap::IncreaseRef(obj);
     }
 }
 
-template <typename T>
+template<typename T>
 ObjectRefMap<T>::~ObjectRefMap()
 {
     if (obj_ != nullptr) {
@@ -147,107 +147,103 @@ ObjectRefMap<T>::~ObjectRefMap()
     }
 }
 
-template <typename T>
-T *ObjectRefMap<T>::GetPtr()
+template<typename T>
+T* ObjectRefMap<T>::GetPtr()
 {
     return obj_;
 }
 
 #define DRM_NAPI_GET_JS_ARGS(env, info, argc, argv, thisVar)           \
     do {                                                               \
-        void *data;                                                    \
+        void* data;                                                    \
         napi_get_cb_info(env, info, &(argc), argv, &(thisVar), &data); \
     } while (0)
 
 #define DRM_NAPI_GET_JS_OBJ_WITH_ZERO_ARGS(env, info, status, thisVar)             \
     do {                                                                           \
-        void *data;                                                                \
+        void* data;                                                                \
         status = napi_get_cb_info(env, info, nullptr, nullptr, &(thisVar), &data); \
     } while (0)
 
 #define DRM_NAPI_CHECK_AND_RETURN_VOID_LOG(cond, fmt, ...) \
-    do {                                              \
-        if (!(cond)) {                                \
-            DRM_ERR_LOG(fmt, ##__VA_ARGS__);          \
-            return;                                   \
-        }                                             \
+    do {                                                   \
+        if (!(cond)) {                                     \
+            DRM_ERR_LOG(fmt, ##__VA_ARGS__);               \
+            return;                                        \
+        }                                                  \
     } while (0)
 
 #define DRM_NAPI_CHECK_AND_CLOSE_RETURN_VOID_LOG(cond, fmt, ...) \
-    do {                                              \
-        if (!(cond)) {                                \
-            DRM_ERR_LOG(fmt, ##__VA_ARGS__);          \
-            napi_close_handle_scope(env, scope);      \
-            return;                                   \
-        }                                             \
+    do {                                                         \
+        if (!(cond)) {                                           \
+            DRM_ERR_LOG(fmt, ##__VA_ARGS__);                     \
+            napi_close_handle_scope(env, scope);                 \
+            return;                                              \
+        }                                                        \
     } while (0)
 
 #define DRM_NAPI_CHECK_AND_RETURN_LOG(cond, status, fmt, ...) \
-    do {                                              \
-        if (!(cond)) {                                \
-            DRM_ERR_LOG(fmt, ##__VA_ARGS__);          \
-            return status;                                   \
-        }                                             \
+    do {                                                      \
+        if (!(cond)) {                                        \
+            DRM_ERR_LOG(fmt, ##__VA_ARGS__);                  \
+            return status;                                    \
+        }                                                     \
     } while (0)
-
 
 /* check condition related to argc/argv, return and logging. */
-#define NAPI_CHECK_ARGS_RETURN_VOID(context, condition, message, code)               \
+#define NAPI_CHECK_ARGS_RETURN_VOID(context, condition, message, code) \
     do {                                                               \
         if (!(condition)) {                                            \
-            (context)->status = napi_invalid_arg;                         \
-            (context)->errMessage = std::string(message);                      \
-            (context)->errCode = code;                      \
-            DRM_ERR_LOG("test (" #condition ") failed: " message);           \
+            (context)->status = napi_invalid_arg;                      \
+            (context)->errMessage = std::string(message);              \
+            (context)->errCode = code;                                 \
+            DRM_ERR_LOG("test (" #condition ") failed: " message);     \
             return;                                                    \
         }                                                              \
     } while (0)
 
-#define NAPI_CHECK_STATUS_RETURN_VOID(context, message, code)                        \
-    do {                                                               \
-        if ((context)->status != napi_ok) {                               \
+#define NAPI_CHECK_STATUS_RETURN_VOID(context, message, code)                  \
+    do {                                                                       \
+        if ((context)->status != napi_ok) {                                    \
             (context)->errMessage = std::string(message);                      \
-            (context)->errCode = code;                      \
-            DRM_ERR_LOG("test (context->status == napi_ok) failed: " message);  \
-            return;                                                    \
-        }                                                              \
+            (context)->errCode = code;                                         \
+            DRM_ERR_LOG("test (context->status == napi_ok) failed: " message); \
+            return;                                                            \
+        }                                                                      \
     } while (0)
 
 class NapiParamUtils {
 public:
-    static napi_status GetValueInt32(const napi_env &env, int32_t &value, napi_value in);
-    static napi_status SetValueInt32(const napi_env &env, const int32_t &value, napi_value &result);
-    static napi_status GetValueInt32(const napi_env &env, const std::string &fieldStr, int32_t &value, napi_value in);
-    static napi_status SetValueInt32(const napi_env &env, const std::string &fieldStr,
-        const int32_t value, napi_value &result);
+    static napi_status GetValueInt32(const napi_env& env, int32_t& value, napi_value in);
+    static napi_status SetValueInt32(const napi_env& env, const int32_t& value, napi_value& result);
+    static napi_status GetValueInt32(const napi_env& env, const std::string& fieldStr, int32_t& value, napi_value in);
+    static napi_status SetValueInt32(
+        const napi_env& env, const std::string& fieldStr, const int32_t value, napi_value& result);
 
     static std::string GetStringArgument(napi_env env, napi_value value);
-    static napi_status SetValueString(const napi_env &env, const std::string &stringValue, napi_value &result);
-    static napi_status SetValueString(const napi_env &env, const std::string &fieldStr, const std::string &stringValue,
-        napi_value &result);
+    static napi_status SetValueString(const napi_env& env, const std::string& stringValue, napi_value& result);
+    static napi_status SetValueString(
+        const napi_env& env, const std::string& fieldStr, const std::string& stringValue, napi_value& result);
 
     static napi_value GetUndefinedValue(napi_env env);
 
-    static napi_status SetValueUint8Array(const napi_env &env, const std::vector<uint8_t> &value,
-        napi_value &result);
-    static napi_status SetValueUint8Array(const napi_env &env, const std::string &fieldStr,
-        const std::vector<uint8_t> &value, napi_value &result);
-    static napi_status GetValueUint8Array(const napi_env &env, std::vector<uint8_t> &value,
-        napi_value in);
-    static napi_status SetValueBoolean(const napi_env &env, const bool boolValue, napi_value &result);
-    static napi_status SetValueMap(const napi_env &env,
-    std::map<std::vector<uint8_t>, MediaKeySessionKeyStatus> statusTable, napi_value &result);
+    static napi_status SetValueUint8Array(const napi_env& env, const std::vector<uint8_t>& value, napi_value& result);
+    static napi_status SetValueUint8Array(
+        const napi_env& env, const std::string& fieldStr, const std::vector<uint8_t>& value, napi_value& result);
+    static napi_status GetValueUint8Array(const napi_env& env, std::vector<uint8_t>& value, napi_value in);
+    static napi_status SetValueBoolean(const napi_env& env, const bool boolValue, napi_value& result);
+    static napi_status SetValueMap(
+        const napi_env& env, std::map<std::vector<uint8_t>, MediaKeySessionKeyStatus> statusTable, napi_value& result);
 
-    static napi_status GetValueOptionsData(const napi_env &env, std::map<std::string, std::string> &valueMap,
-        napi_value in);
-    static napi_status SetProvisionRequest(const napi_env &env, const NapiProvisionRequest &provisionRequest,
-        napi_value &result);
-    static napi_status SetMediaKeyRequest(const napi_env &env,
-        const IMediaKeySessionService::MediaKeyRequest &mediaKeyRequest, napi_value &result);
-    static napi_status SetDrmEventInfo(const napi_env &env, DrmEventParame &eventParame,
-        napi_value &result);
-    static napi_status SetDrmKeysChangeEventInfo(const napi_env &env, DrmKeysChangeEventParame &eventParame,
-        napi_value &statusTable, napi_value &hasNewGoodLicense);
+    static napi_status GetValueOptionsData(
+        const napi_env& env, std::map<std::string, std::string>& valueMap, napi_value in);
+    static napi_status SetProvisionRequest(
+        const napi_env& env, const NapiProvisionRequest& provisionRequest, napi_value& result);
+    static napi_status SetMediaKeyRequest(
+        const napi_env& env, const IMediaKeySessionService::MediaKeyRequest& mediaKeyRequest, napi_value& result);
+    static napi_status SetDrmEventInfo(const napi_env& env, DrmEventParame& eventParame, napi_value& result);
+    static napi_status SetDrmKeysChangeEventInfo(const napi_env& env, DrmKeysChangeEventParame& eventParame,
+        napi_value& statusTable, napi_value& hasNewGoodLicense);
 };
 } // namespace DrmStandard
 } // namespace OHOS

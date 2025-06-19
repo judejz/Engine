@@ -31,28 +31,17 @@ void XComponentDeclaration::InitSpecialized()
 bool XComponentDeclaration::SetSpecializedAttr(const std::pair<std::string, std::string>& attr)
 {
     static const LinearMapNode<void (*)(XComponentDeclaration&, const std::string&)> xComponentAttrOperators[] = {
-        {
-            DOM_XCOMPONENT_LIBRARYNAME,
+        { DOM_XCOMPONENT_LIBRARYNAME,
             [](XComponentDeclaration& declaration, const std::string& libraryName) {
                 declaration.SetXComponentLibraryName(libraryName);
-            }
-        },
-        {
-            DOM_XCOMPONENT_NAME,
-            [](XComponentDeclaration& declaration, const std::string& name) {
-                declaration.SetXComponentName(name);
-            }
-        },
-        {
-            DOM_XCOMPONENT_TYPE,
-            [](XComponentDeclaration& declaration, const std::string& type) {
-                declaration.SetXComponentType(type);
-            }
-        },
+            } },
+        { DOM_XCOMPONENT_NAME,
+            [](XComponentDeclaration& declaration, const std::string& name) { declaration.SetXComponentName(name); } },
+        { DOM_XCOMPONENT_TYPE,
+            [](XComponentDeclaration& declaration, const std::string& type) { declaration.SetXComponentType(type); } },
     };
-    auto operatorIter = BinarySearchFindIndex(xComponentAttrOperators,
-                                              ArraySize(xComponentAttrOperators),
-                                              attr.first.c_str());
+    auto operatorIter =
+        BinarySearchFindIndex(xComponentAttrOperators, ArraySize(xComponentAttrOperators), attr.first.c_str());
     if (operatorIter != -1) {
         xComponentAttrOperators[operatorIter].value(*this, attr.second);
         return true;
@@ -60,28 +49,23 @@ bool XComponentDeclaration::SetSpecializedAttr(const std::pair<std::string, std:
     return false;
 }
 
-
 bool XComponentDeclaration::SetSpecializedEvent(int32_t pageId, const std::string& eventId, const std::string& event)
 {
     static const LinearMapNode<void (*)(XComponentDeclaration&, const EventMarker&)> eventOperators[] = {
-        {
-            DOM_XCOMPONENT_DESTROY,
+        { DOM_XCOMPONENT_DESTROY,
             [](XComponentDeclaration& declaration, const EventMarker& event) {
                 auto& xComponentEvent = declaration.MaybeResetEvent<XComponentEvent>(EventTag::SPECIALIZED_EVENT);
                 if (xComponentEvent.IsValid()) {
                     xComponentEvent.xComponentDestroyEventId = event;
                 }
-            }
-        },
-        {
-            DOM_XCOMPONENT_INIT,
+            } },
+        { DOM_XCOMPONENT_INIT,
             [](XComponentDeclaration& declaration, const EventMarker& event) {
                 auto& xComponentEvent = declaration.MaybeResetEvent<XComponentEvent>(EventTag::SPECIALIZED_EVENT);
                 if (xComponentEvent.IsValid()) {
                     xComponentEvent.xComponentInitEventId = event;
                 }
-            }
-        },
+            } },
     };
     auto operatorIter = BinarySearchFindIndex(eventOperators, ArraySize(eventOperators), event.c_str());
     if (operatorIter != -1) {

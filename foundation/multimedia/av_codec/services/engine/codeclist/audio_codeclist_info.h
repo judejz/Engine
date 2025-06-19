@@ -22,7 +22,7 @@ namespace MediaAVCodec {
 class AudioCodeclistInfo {
 public:
     ~AudioCodeclistInfo();
-    static AudioCodeclistInfo &GetInstance();
+    static AudioCodeclistInfo& GetInstance();
     std::vector<CapabilityData> GetAudioCapabilities() const noexcept;
     CapabilityData GetMP3DecoderCapability();
     CapabilityData GetAacDecoderCapability();

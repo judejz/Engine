@@ -33,10 +33,10 @@
 namespace OHOS {
 namespace Media {
 
-ScanlineFilter::ScanlineFilter(const PixelFormat &srcPixelFormat) : srcBpp_(ImageUtils::GetPixelBytes(srcPixelFormat))
+ScanlineFilter::ScanlineFilter(const PixelFormat& srcPixelFormat) : srcBpp_(ImageUtils::GetPixelBytes(srcPixelFormat))
 {}
 
-void ScanlineFilter::SetSrcPixelFormat(const PixelFormat &srcPixelFormat)
+void ScanlineFilter::SetSrcPixelFormat(const PixelFormat& srcPixelFormat)
 {
     srcBpp_ = ImageUtils::GetPixelBytes(srcPixelFormat);
 }
@@ -54,25 +54,25 @@ FilterRowType ScanlineFilter::GetFilterRowType(const int32_t rowNum)
     return FilterRowType::NORMAL_REFERENCE_ROW;
 }
 
-void ScanlineFilter::SetSrcRegion(const Rect &region)
+void ScanlineFilter::SetSrcRegion(const Rect& region)
 {
     srcRegion_ = region;
 }
 
 // outer need judgement the src and dst imageInfo pixelFormat and alphaType
-void ScanlineFilter::SetPixelConvert(const ImageInfo &srcImageInfo, const ImageInfo &dstImageInfo)
+void ScanlineFilter::SetPixelConvert(const ImageInfo& srcImageInfo, const ImageInfo& dstImageInfo)
 {
     needPixelConvert_ = true;
     pixelConverter_ = PixelConvert::Create(srcImageInfo, dstImageInfo);
 }
 
-uint32_t ScanlineFilter::FilterLine(void *destRowPixels, uint32_t destRowBytes, const void *srcRowPixels)
+uint32_t ScanlineFilter::FilterLine(void* destRowPixels, uint32_t destRowBytes, const void* srcRowPixels)
 {
     if (destRowPixels == nullptr || srcRowPixels == nullptr) {
         IMAGE_LOGE("[ScanlineFilter]the src or dest pixel point is null.");
         return ERR_IMAGE_CROP;
     }
-    auto startPixel = static_cast<const uint8_t *>(srcRowPixels) + srcRegion_.left * srcBpp_;
+    auto startPixel = static_cast<const uint8_t*>(srcRowPixels) + srcRegion_.left * srcBpp_;
     if (startPixel == nullptr) {
         IMAGE_LOGE("[ScanlineFilter]the shift src pixel point is null.");
         return ERR_IMAGE_CROP;
@@ -92,7 +92,7 @@ uint32_t ScanlineFilter::FilterLine(void *destRowPixels, uint32_t destRowBytes, 
     return SUCCESS;
 }
 
-bool ScanlineFilter::ConvertPixels(void *destRowPixels, const uint8_t *startPixel, uint32_t reqPixelNum)
+bool ScanlineFilter::ConvertPixels(void* destRowPixels, const uint8_t* startPixel, uint32_t reqPixelNum)
 {
     if (destRowPixels == nullptr || startPixel == nullptr) {
         IMAGE_LOGE("[ScanlineFilter]convert color failed, the destRowPixels or startPixel is null.");

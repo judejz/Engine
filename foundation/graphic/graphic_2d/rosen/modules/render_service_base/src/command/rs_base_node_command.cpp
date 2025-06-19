@@ -76,8 +76,8 @@ void BaseNodeCommandHelper::AddCrossParentChild(RSContext& context, NodeId id, N
     }
 }
 
-void BaseNodeCommandHelper::RemoveCrossParentChild(RSContext& context, NodeId nodeId, NodeId childNodeId,
-    NodeId newParentId)
+void BaseNodeCommandHelper::RemoveCrossParentChild(
+    RSContext& context, NodeId nodeId, NodeId childNodeId, NodeId newParentId)
 {
     auto& nodeMap = context.GetNodeMap();
     auto node = nodeMap.GetRenderNode(nodeId);

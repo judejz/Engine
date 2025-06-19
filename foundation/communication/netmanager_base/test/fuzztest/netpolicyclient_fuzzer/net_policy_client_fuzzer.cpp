@@ -29,7 +29,7 @@
 namespace OHOS {
 namespace NetManagerStandard {
 namespace {
-const uint8_t *g_baseFuzzData = nullptr;
+const uint8_t* g_baseFuzzData = nullptr;
 static constexpr uint32_t CREATE_LIMIT_ACTION_VALUE = 2;
 static constexpr uint32_t CREATE_NET_TYPE_VALUE = 7;
 static constexpr uint32_t CONVERT_NUMBER_TO_BOOL = 2;
@@ -77,17 +77,17 @@ public:
         return 0;
     }
 
-    int32_t NetQuotaPolicyChange(const std::vector<NetQuotaPolicy> &quotaPolicies)
+    int32_t NetQuotaPolicyChange(const std::vector<NetQuotaPolicy>& quotaPolicies)
     {
         return 0;
     }
 
-    int32_t NetStrategySwitch(const std::string &simId, bool enable)
+    int32_t NetStrategySwitch(const std::string& simId, bool enable)
     {
         return 0;
     }
 
-    int32_t NetMeteredIfacesChange(std::vector<std::string> &ifaces)
+    int32_t NetMeteredIfacesChange(std::vector<std::string>& ifaces)
     {
         return 0;
     }
@@ -108,7 +108,7 @@ void Init()
     }
 }
 
-int32_t OnRemoteRequest(uint32_t code, MessageParcel &data)
+int32_t OnRemoteRequest(uint32_t code, MessageParcel& data)
 {
     if (!g_isInited) {
         Init();
@@ -120,7 +120,7 @@ int32_t OnRemoteRequest(uint32_t code, MessageParcel &data)
     return DelayedSingleton<NetPolicyService>::GetInstance()->OnRemoteRequest(code, data, reply, option);
 }
 
-bool WriteInterfaceToken(MessageParcel &data)
+bool WriteInterfaceToken(MessageParcel& data)
 {
     if (!data.WriteInterfaceToken(NetPolicyServiceStub::GetDescriptor())) {
         return false;
@@ -128,7 +128,7 @@ bool WriteInterfaceToken(MessageParcel &data)
     return true;
 }
 
-bool IsValidPolicyFuzzData(const uint8_t *data, size_t size, MessageParcel &dataParcel)
+bool IsValidPolicyFuzzData(const uint8_t* data, size_t size, MessageParcel& dataParcel)
 {
     if ((data == nullptr) || (size == 0)) {
         return false;
@@ -144,7 +144,7 @@ bool IsValidPolicyFuzzData(const uint8_t *data, size_t size, MessageParcel &data
     return true;
 }
 
-void SetPolicyByUidFuzzTest(const uint8_t *data, size_t size)
+void SetPolicyByUidFuzzTest(const uint8_t* data, size_t size)
 {
     NetManagerBaseAccessToken token;
     MessageParcel dataParcel;
@@ -160,7 +160,7 @@ void SetPolicyByUidFuzzTest(const uint8_t *data, size_t size)
     OnRemoteRequest(static_cast<uint32_t>(PolicyInterfaceCode::CMD_NPS_SET_POLICY_BY_UID), dataParcel);
 }
 
-void GetPolicyByUidFuzzTest(const uint8_t *data, size_t size)
+void GetPolicyByUidFuzzTest(const uint8_t* data, size_t size)
 {
     NetManagerBaseAccessToken token;
     uint32_t uid = NetPolicyGetData<uint32_t>();
@@ -174,7 +174,7 @@ void GetPolicyByUidFuzzTest(const uint8_t *data, size_t size)
     OnRemoteRequest(static_cast<uint32_t>(PolicyInterfaceCode::CMD_NPS_GET_POLICY_BY_UID), dataParcel);
 }
 
-void GetUidsByPolicyFuzzTest(const uint8_t *data, size_t size)
+void GetUidsByPolicyFuzzTest(const uint8_t* data, size_t size)
 {
     NetManagerBaseAccessToken token;
 
@@ -188,7 +188,7 @@ void GetUidsByPolicyFuzzTest(const uint8_t *data, size_t size)
     OnRemoteRequest(static_cast<uint32_t>(PolicyInterfaceCode::CMD_NPS_GET_UIDS_BY_POLICY), dataParcel);
 }
 
-void SetBackgroundPolicyFuzzTest(const uint8_t *data, size_t size)
+void SetBackgroundPolicyFuzzTest(const uint8_t* data, size_t size)
 {
     NetManagerBaseAccessToken token;
     bool isBackgroundPolicyAllow = NetPolicyGetData<uint32_t>() % CONVERT_NUMBER_TO_BOOL == 0;
@@ -201,7 +201,7 @@ void SetBackgroundPolicyFuzzTest(const uint8_t *data, size_t size)
     OnRemoteRequest(static_cast<uint32_t>(PolicyInterfaceCode::CMD_NPS_SET_BACKGROUND_POLICY), dataParcel);
 }
 
-void GetBackgroundPolicyByUidFuzzTest(const uint8_t *data, size_t size)
+void GetBackgroundPolicyByUidFuzzTest(const uint8_t* data, size_t size)
 {
     NetManagerBaseAccessToken token;
     uint32_t uid = NetPolicyGetData<uint32_t>();
@@ -214,7 +214,7 @@ void GetBackgroundPolicyByUidFuzzTest(const uint8_t *data, size_t size)
     OnRemoteRequest(static_cast<uint32_t>(PolicyInterfaceCode::CMD_NPS_GET_BACKGROUND_POLICY_BY_UID), dataParcel);
 }
 
-void SetCellularPoliciesFuzzTest(const uint8_t *data, size_t size)
+void SetCellularPoliciesFuzzTest(const uint8_t* data, size_t size)
 {
     NetManagerBaseAccessToken token;
 
@@ -247,7 +247,7 @@ void SetCellularPoliciesFuzzTest(const uint8_t *data, size_t size)
     OnRemoteRequest(static_cast<uint32_t>(PolicyInterfaceCode::CMD_NPS_SET_NET_QUOTA_POLICIES), dataParcel);
 }
 
-void RegisterNetPolicyCallbackFuzzTest(const uint8_t *data, size_t size)
+void RegisterNetPolicyCallbackFuzzTest(const uint8_t* data, size_t size)
 {
     NetManagerBaseAccessToken token;
     sptr<INetPolicyCallbackTest> callback = new (std::nothrow) INetPolicyCallbackTest();
@@ -265,7 +265,7 @@ void RegisterNetPolicyCallbackFuzzTest(const uint8_t *data, size_t size)
     OnRemoteRequest(static_cast<uint32_t>(PolicyInterfaceCode::CMD_NPS_REGISTER_NET_POLICY_CALLBACK), dataParcel);
 }
 
-void UnregisterNetPolicyCallbackFuzzTest(const uint8_t *data, size_t size)
+void UnregisterNetPolicyCallbackFuzzTest(const uint8_t* data, size_t size)
 {
     NetManagerBaseAccessToken token;
     MessageParcel dataParcel;
@@ -281,7 +281,7 @@ void UnregisterNetPolicyCallbackFuzzTest(const uint8_t *data, size_t size)
     OnRemoteRequest(static_cast<uint32_t>(PolicyInterfaceCode::CMD_NPS_UNREGISTER_NET_POLICY_CALLBACK), dataParcel);
 }
 
-void GetNetQuotaPoliciesFuzzTest(const uint8_t *data, size_t size)
+void GetNetQuotaPoliciesFuzzTest(const uint8_t* data, size_t size)
 {
     if ((data == nullptr) || (size == 0)) {
         return;
@@ -295,7 +295,7 @@ void GetNetQuotaPoliciesFuzzTest(const uint8_t *data, size_t size)
     OnRemoteRequest(static_cast<uint32_t>(PolicyInterfaceCode::CMD_NPS_GET_NET_QUOTA_POLICIES), dataParcel);
 }
 
-void SetNetQuotaPoliciesFuzzTest(const uint8_t *data, size_t size)
+void SetNetQuotaPoliciesFuzzTest(const uint8_t* data, size_t size)
 {
     NetManagerBaseAccessToken token;
     MessageParcel dataParcel;
@@ -325,7 +325,7 @@ void SetNetQuotaPoliciesFuzzTest(const uint8_t *data, size_t size)
     OnRemoteRequest(static_cast<uint32_t>(PolicyInterfaceCode::CMD_NPS_SET_NET_QUOTA_POLICIES), dataParcel);
 }
 
-void IsUidNetAllowedFuzzTest(const uint8_t *data, size_t size)
+void IsUidNetAllowedFuzzTest(const uint8_t* data, size_t size)
 {
     NetManagerBaseAccessToken token;
     MessageParcel dataParcel;
@@ -351,7 +351,7 @@ void IsUidNetAllowedFuzzTest(const uint8_t *data, size_t size)
     OnRemoteRequest(static_cast<uint32_t>(PolicyInterfaceCode::CMD_NPS_IS_NET_ALLOWED_BY_IFACE), dataParcel2);
 }
 
-void ResetPoliciesFuzzTest(const uint8_t *data, size_t size)
+void ResetPoliciesFuzzTest(const uint8_t* data, size_t size)
 {
     NetManagerBaseAccessToken token;
     std::string simId = NetPolicyGetString(STR_LEN);
@@ -366,7 +366,7 @@ void ResetPoliciesFuzzTest(const uint8_t *data, size_t size)
     OnRemoteRequest(static_cast<uint32_t>(PolicyInterfaceCode::CMD_NPS_RESET_POLICIES), dataParcel);
 }
 
-void UpdateRemindPolicyFuzzTest(const uint8_t *data, size_t size)
+void UpdateRemindPolicyFuzzTest(const uint8_t* data, size_t size)
 {
     NetManagerBaseAccessToken token;
     MessageParcel dataParcel;
@@ -383,7 +383,7 @@ void UpdateRemindPolicyFuzzTest(const uint8_t *data, size_t size)
     OnRemoteRequest(static_cast<uint32_t>(PolicyInterfaceCode::CMD_NPS_UPDATE_REMIND_POLICY), dataParcel);
 }
 
-void SetDeviceIdleTrustlistFuzzTest(const uint8_t *data, size_t size)
+void SetDeviceIdleTrustlistFuzzTest(const uint8_t* data, size_t size)
 {
     NetManagerBaseAccessToken token;
     MessageParcel dataParcel;
@@ -399,7 +399,7 @@ void SetDeviceIdleTrustlistFuzzTest(const uint8_t *data, size_t size)
     OnRemoteRequest(static_cast<uint32_t>(PolicyInterfaceCode::CMD_NPS_SET_IDLE_TRUSTLIST), dataParcel);
 }
 
-void SetDeviceIdlePolicyFuzzTest(const uint8_t *data, size_t size)
+void SetDeviceIdlePolicyFuzzTest(const uint8_t* data, size_t size)
 {
     NetManagerBaseAccessToken token;
     MessageParcel dataParcel;
@@ -413,7 +413,7 @@ void SetDeviceIdlePolicyFuzzTest(const uint8_t *data, size_t size)
     OnRemoteRequest(static_cast<uint32_t>(PolicyInterfaceCode::CMD_NPS_SET_DEVICE_IDLE_POLICY), dataParcel);
 }
 
-void SetPowerSaveTrustlistFuzzTest(const uint8_t *data, size_t size)
+void SetPowerSaveTrustlistFuzzTest(const uint8_t* data, size_t size)
 {
     NetManagerBaseAccessToken token;
     MessageParcel dataParcel;
@@ -429,7 +429,7 @@ void SetPowerSaveTrustlistFuzzTest(const uint8_t *data, size_t size)
     OnRemoteRequest(static_cast<uint32_t>(PolicyInterfaceCode::CMD_NPS_SET_POWER_SAVE_TRUSTLIST), dataParcel);
 }
 
-void GetPowerSaveTrustlistFuzzTest(const uint8_t *data, size_t size)
+void GetPowerSaveTrustlistFuzzTest(const uint8_t* data, size_t size)
 {
     NetManagerBaseAccessToken token;
     MessageParcel dataParcel;
@@ -440,7 +440,7 @@ void GetPowerSaveTrustlistFuzzTest(const uint8_t *data, size_t size)
     OnRemoteRequest(static_cast<uint32_t>(PolicyInterfaceCode::CMD_NPS_GET_POWER_SAVE_TRUSTLIST), dataParcel);
 }
 
-void GetDeviceIdleTrustlistFuzzTest(const uint8_t *data, size_t size)
+void GetDeviceIdleTrustlistFuzzTest(const uint8_t* data, size_t size)
 {
     NetManagerBaseAccessToken token;
     MessageParcel dataParcel;
@@ -451,7 +451,7 @@ void GetDeviceIdleTrustlistFuzzTest(const uint8_t *data, size_t size)
     OnRemoteRequest(static_cast<uint32_t>(PolicyInterfaceCode::CMD_NPS_GET_IDLE_TRUSTLIST), dataParcel);
 }
 
-void GetBackgroundPolicyFuzzTest(const uint8_t *data, size_t size)
+void GetBackgroundPolicyFuzzTest(const uint8_t* data, size_t size)
 {
     NetManagerBaseAccessToken token;
     MessageParcel dataParcel;
@@ -462,7 +462,7 @@ void GetBackgroundPolicyFuzzTest(const uint8_t *data, size_t size)
     OnRemoteRequest(static_cast<uint32_t>(PolicyInterfaceCode::CMD_NPS_GET_BACKGROUND_POLICY), dataParcel);
 }
 
-void SetPowerSavePolicyFuzzTest(const uint8_t *data, size_t size)
+void SetPowerSavePolicyFuzzTest(const uint8_t* data, size_t size)
 {
     NetManagerBaseAccessToken token;
     MessageParcel dataParcel;
@@ -475,7 +475,7 @@ void SetPowerSavePolicyFuzzTest(const uint8_t *data, size_t size)
     OnRemoteRequest(static_cast<uint32_t>(PolicyInterfaceCode::CMD_NPS_SET_POWER_SAVE_POLICY), dataParcel);
 }
 
-void CheckPermissionFuzzTest(const uint8_t *data, size_t size)
+void CheckPermissionFuzzTest(const uint8_t* data, size_t size)
 {
     NetManagerBaseAccessToken token;
     MessageParcel dataParcel;
@@ -491,7 +491,7 @@ void CheckPermissionFuzzTest(const uint8_t *data, size_t size)
  * @tc.desc: Test NetPolicyClient SetNetworkAccessPolicy.
  * @tc.type: FUNC
  */
-void SetNetworkAccessPolicyFuzzTest(const uint8_t *data, size_t size)
+void SetNetworkAccessPolicyFuzzTest(const uint8_t* data, size_t size)
 {
     NetManagerBaseAccessToken token;
     MessageParcel dataParcel;
@@ -516,7 +516,7 @@ void SetNetworkAccessPolicyFuzzTest(const uint8_t *data, size_t size)
  * @tc.desc: Test NetPolicyClient GetNetworkAccessPolicy.
  * @tc.type: FUNC
  */
-void GetNetworkAccessPolicyFuzzTest(const uint8_t *data, size_t size)
+void GetNetworkAccessPolicyFuzzTest(const uint8_t* data, size_t size)
 {
     NetManagerBaseAccessToken token;
     MessageParcel dataParcel;
@@ -539,7 +539,7 @@ void GetNetworkAccessPolicyFuzzTest(const uint8_t *data, size_t size)
 } // namespace NetManagerStandard
 } // namespace OHOS
 
-extern "C" int LLVMFuzzerTestOneInput(const uint8_t *data, size_t size)
+extern "C" int LLVMFuzzerTestOneInput(const uint8_t* data, size_t size)
 {
     /* Run your code on data */
     OHOS::NetManagerStandard::SetPolicyByUidFuzzTest(data, size);

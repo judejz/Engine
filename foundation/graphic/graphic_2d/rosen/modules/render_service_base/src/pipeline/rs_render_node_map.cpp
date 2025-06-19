@@ -32,7 +32,7 @@ constexpr const char* NEGATIVE_SCREEN = "SCBNegativeScreen";
 constexpr const char* ARKTS_CARD_NODE = "ArkTSCardNode";
 constexpr const char* SYSTEM_APP = "";
 constexpr const int ABILITY_COMPONENT_LIMIT = 100;
-};
+}; // namespace
 
 using ResidentSurfaceNodeMap = std::unordered_map<NodeId, std::shared_ptr<RSSurfaceRenderNode>>;
 
@@ -122,9 +122,7 @@ uint32_t RSRenderNodeMap::GetVisibleLeashWindowCount() const
     }
 
     return std::count_if(surfaceNodeMap_.begin(), surfaceNodeMap_.end(),
-        [](const auto& pair) -> bool {
-            return pair.second && pair.second->IsLeashWindowSurfaceNodeVisible();
-        });
+        [](const auto& pair) -> bool { return pair.second && pair.second->IsLeashWindowSurfaceNodeVisible(); });
 }
 
 bool RSRenderNodeMap::IsResidentProcessNode(NodeId id) const
@@ -248,8 +246,8 @@ void RSRenderNodeMap::MoveRenderNodeMap(
 
 void RSRenderNodeMap::FilterNodeByPid(pid_t pid)
 {
-    ROSEN_LOGD("RSRenderNodeMap::FilterNodeByPid removing all nodes belong to pid %{public}llu",
-        (unsigned long long)pid);
+    ROSEN_LOGD(
+        "RSRenderNodeMap::FilterNodeByPid removing all nodes belong to pid %{public}llu", (unsigned long long)pid);
     // remove all nodes belong to given pid (by matching higher 32 bits of node id)
     EraseIf(renderNodeMap_, [pid](const auto& pair) -> bool {
         if (ExtractPid(pair.first) != pid) {
@@ -276,17 +274,11 @@ void RSRenderNodeMap::FilterNodeByPid(pid_t pid)
         return shouldErase;
     });
 
-    EraseIf(residentSurfaceNodeMap_, [pid](const auto& pair) -> bool {
-        return ExtractPid(pair.first) == pid;
-    });
+    EraseIf(residentSurfaceNodeMap_, [pid](const auto& pair) -> bool { return ExtractPid(pair.first) == pid; });
 
-    EraseIf(canvasDrawingNodeMap_, [pid](const auto& pair) -> bool {
-        return ExtractPid(pair.first) == pid;
-    });
+    EraseIf(canvasDrawingNodeMap_, [pid](const auto& pair) -> bool { return ExtractPid(pair.first) == pid; });
 
-    EraseIf(abilityComponentNumsInProcess_, [pid](const auto& pair) -> bool {
-        return pair.first == pid;
-    });
+    EraseIf(abilityComponentNumsInProcess_, [pid](const auto& pair) -> bool { return pair.first == pid; });
 
     EraseIf(displayNodeMap_, [pid](const auto& pair) -> bool {
         if (ExtractPid(pair.first) != pid && pair.second) {
@@ -303,7 +295,7 @@ void RSRenderNodeMap::FilterNodeByPid(pid_t pid)
     }
 }
 
-void RSRenderNodeMap::TraversalNodes(std::function<void (const std::shared_ptr<RSBaseRenderNode>&)> func) const
+void RSRenderNodeMap::TraversalNodes(std::function<void(const std::shared_ptr<RSBaseRenderNode>&)> func) const
 {
     for (const auto& [_, node] : renderNodeMap_) {
         func(node);
@@ -318,7 +310,7 @@ void RSRenderNodeMap::TraverseCanvasDrawingNodes(
     }
 }
 
-void RSRenderNodeMap::TraverseSurfaceNodes(std::function<void (const std::shared_ptr<RSSurfaceRenderNode>&)> func) const
+void RSRenderNodeMap::TraverseSurfaceNodes(std::function<void(const std::shared_ptr<RSSurfaceRenderNode>&)> func) const
 {
     for (const auto& [_, node] : surfaceNodeMap_) {
         func(node);
@@ -331,7 +323,7 @@ bool RSRenderNodeMap::ContainPid(pid_t pid) const
         [pid](const auto& pair) -> bool { return ExtractPid(pair.first) == pid; });
 }
 
-void RSRenderNodeMap::TraverseDisplayNodes(std::function<void (const std::shared_ptr<RSDisplayRenderNode>&)> func) const
+void RSRenderNodeMap::TraverseDisplayNodes(std::function<void(const std::shared_ptr<RSDisplayRenderNode>&)> func) const
 {
     for (const auto& [_, node] : displayNodeMap_) {
         func(node);
@@ -364,7 +356,7 @@ const std::shared_ptr<RSRenderNode> RSRenderNodeMap::GetAnimationFallbackNode() 
 
 const std::string RSRenderNodeMap::GetSelfDrawSurfaceNameByPid(pid_t nodePid) const
 {
-    for (auto &t : surfaceNodeMap_) {
+    for (auto& t : surfaceNodeMap_) {
         if (ExtractPid(t.first) == nodePid && t.second->IsSelfDrawingType()) {
             return t.second->GetName();
         }

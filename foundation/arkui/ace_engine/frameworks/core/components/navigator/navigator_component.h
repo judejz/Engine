@@ -23,12 +23,7 @@
 
 namespace OHOS::Ace {
 
-enum class NavigatorType {
-    DEFAULT = 0,
-    PUSH,
-    REPLACE,
-    BACK
-};
+enum class NavigatorType { DEFAULT = 0, PUSH, REPLACE, BACK };
 
 class ACE_EXPORT NavigatorComponent : public SoleChildComponent {
     DECLARE_ACE_TYPE(NavigatorComponent, SoleChildComponent);

@@ -102,8 +102,7 @@ public:
     RefPtr<UINode> GetFromCacheNode(NavPathList& cacheNodes, const std::string& name);
     RefPtr<UINode> GetFromCacheNode(const std::string& name);
     std::optional<std::pair<std::string, RefPtr<UINode>>> GetFromCacheNode(int32_t handle);
-    void RemoveCacheNode(
-        NavPathList& cacheNodes, const std::string& name, const RefPtr<UINode>& navDestinationNode);
+    void RemoveCacheNode(NavPathList& cacheNodes, const std::string& name, const RefPtr<UINode>& navDestinationNode);
     void RemoveCacheNode(int32_t handle);
     void ReOrderCache(const std::string& name, const RefPtr<UINode>& navDestinationNode);
 
@@ -157,7 +156,8 @@ public:
     }
 
     virtual void FireNavigationInterception(bool isBefore, const RefPtr<NG::NavDestinationContext>& from,
-        const RefPtr<NG::NavDestinationContext>& to, NavigationOperation operation, bool isAnimated) {}
+        const RefPtr<NG::NavDestinationContext>& to, NavigationOperation operation, bool isAnimated)
+    {}
 
     virtual void FireNavigationModeChange(NavigationMode mode) {}
 
@@ -167,7 +167,10 @@ public:
 
     virtual std::vector<std::string> DumpStackInfo() const;
 
-    virtual int32_t GetJsIndexFromNativeIndex(int32_t index) { return -1; }
+    virtual int32_t GetJsIndexFromNativeIndex(int32_t index)
+    {
+        return -1;
+    }
     virtual void MoveIndexToTop(int32_t index) {}
 
     const WeakPtr<UINode>& GetNavigationNode()
@@ -182,7 +185,10 @@ public:
 
     virtual void UpdatePathInfoIfNeeded(RefPtr<UINode>& uiNode, int32_t index) {}
     virtual void RecoveryNavigationStack() {}
-    virtual bool NeedBuildNewInstance(int32_t index) { return false; }
+    virtual bool NeedBuildNewInstance(int32_t index)
+    {
+        return false;
+    }
     virtual void SetNeedBuildNewInstance(int32_t index, bool need) {}
 
     void UpdateRecoveryList()

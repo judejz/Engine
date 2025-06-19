@@ -23,22 +23,23 @@
 namespace OHOS::RdbDataAbilityAdapter {
 class ResultSetUtils : public NativeRdb::AbsSharedResultSet {
     using DSResultSet = DataShare::ResultSet;
+
 public:
     ResultSetUtils(std::shared_ptr<DSResultSet> dbResultSet);
-    int GetColumnCount(int &count) override;
-    int GetColumnType(int columnIndex, NativeRdb::ColumnType &columnType) override;
-    int GetRowCount(int &count) override;
-    int GetRowIndex(int &position) const override;
+    int GetColumnCount(int& count) override;
+    int GetColumnType(int columnIndex, NativeRdb::ColumnType& columnType) override;
+    int GetRowCount(int& count) override;
+    int GetRowIndex(int& position) const override;
     int GoTo(int offset) override;
     int GoToRow(int position) override;
     int GoToFirstRow() override;
     int GoToLastRow() override;
     int GoToNextRow() override;
     int GoToPreviousRow() override;
-    int IsEnded(bool &result) override;
-    int IsStarted(bool &result) const override;
-    int IsAtFirstRow(bool &result) const override;
-    int IsAtLastRow(bool &result) override;
+    int IsEnded(bool& result) override;
+    int IsStarted(bool& result) const override;
+    int IsAtFirstRow(bool& result) const override;
+    int IsAtLastRow(bool& result) override;
     int Close() override;
 
 protected:
@@ -47,5 +48,5 @@ protected:
 private:
     std::shared_ptr<DSResultSet> resultSet_;
 };
-}
+} // namespace OHOS::RdbDataAbilityAdapter
 #endif // OHOS_DISTRIBUTED_DATA_RELATIONAL_STORE_FRAMEWORKS_NATIVE_RDB_DATA_ABILITY_ADAPTER_SRC_RESULT_SET_UTILS_H

@@ -28,7 +28,7 @@ class DRAWING_API RuntimeBlenderBuilder {
 public:
     RuntimeBlenderBuilder(std::shared_ptr<RuntimeEffect> runtimeEffect) noexcept;
     virtual ~RuntimeBlenderBuilder() = default;
-    
+
     std::shared_ptr<Blender> MakeBlender();
 
     void SetUniform(const std::string& name, float val);

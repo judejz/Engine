@@ -27,7 +27,7 @@ public:
     explicit MediaMonitorDeathRecipient(pid_t pid) : pid_(pid) {}
     virtual ~MediaMonitorDeathRecipient() = default;
     DISALLOW_COPY_AND_MOVE(MediaMonitorDeathRecipient);
-    void OnRemoteDied(const wptr<IRemoteObject> &remote)
+    void OnRemoteDied(const wptr<IRemoteObject>& remote)
     {
         (void)remote;
         if (diedCb_ != nullptr) {

@@ -30,15 +30,11 @@ using namespace RecorderTestParam;
 
 namespace OHOS {
 namespace Media {
-RecorderSetAudioChannelsFuzzer::RecorderSetAudioChannelsFuzzer()
-{
-}
+RecorderSetAudioChannelsFuzzer::RecorderSetAudioChannelsFuzzer() {}
 
-RecorderSetAudioChannelsFuzzer::~RecorderSetAudioChannelsFuzzer()
-{
-}
+RecorderSetAudioChannelsFuzzer::~RecorderSetAudioChannelsFuzzer() {}
 
-bool RecorderSetAudioChannelsFuzzer::FuzzRecorderSetAudioChannels(uint8_t *data, size_t size)
+bool RecorderSetAudioChannelsFuzzer::FuzzRecorderSetAudioChannels(uint8_t* data, size_t size)
 {
     bool retFlags = TestRecorder::CreateRecorder();
     constexpr uint32_t recorderTime = 5;
@@ -48,7 +44,7 @@ bool RecorderSetAudioChannelsFuzzer::FuzzRecorderSetAudioChannels(uint8_t *data,
     g_videoRecorderConfig.vSource = VIDEO_SOURCE_SURFACE_YUV;
     g_videoRecorderConfig.videoFormat = MPEG4;
     g_videoRecorderConfig.outputFd = open("/data/test/media/recorder_SetAudioChannels.mp4", O_RDWR);
-    
+
     if (g_videoRecorderConfig.outputFd >= 0) {
         TestRecorder::SetVideoSource(g_videoRecorderConfig);
         TestRecorder::SetAudioSource(g_videoRecorderConfig);
@@ -57,7 +53,7 @@ bool RecorderSetAudioChannelsFuzzer::FuzzRecorderSetAudioChannels(uint8_t *data,
         TestRecorder::SetAudioEncoder(g_videoRecorderConfig);
         TestRecorder::SetAudioSampleRate(g_videoRecorderConfig);
 
-        g_videoRecorderConfig.audioSourceId = *reinterpret_cast<int32_t *>(data);
+        g_videoRecorderConfig.audioSourceId = *reinterpret_cast<int32_t*>(data);
 
         TestRecorder::SetAudioChannels(g_videoRecorderConfig);
         TestRecorder::SetAudioEncodingBitRate(g_videoRecorderConfig);
@@ -76,9 +72,9 @@ bool RecorderSetAudioChannelsFuzzer::FuzzRecorderSetAudioChannels(uint8_t *data,
     close(g_videoRecorderConfig.outputFd);
     return true;
 }
-}
+} // namespace Media
 
-bool FuzzTestRecorderSetAudioChannels(uint8_t *data, size_t size)
+bool FuzzTestRecorderSetAudioChannels(uint8_t* data, size_t size)
 {
     if (data == nullptr) {
         return true;
@@ -90,10 +86,10 @@ bool FuzzTestRecorderSetAudioChannels(uint8_t *data, size_t size)
     RecorderSetAudioChannelsFuzzer testRecorder;
     return testRecorder.FuzzRecorderSetAudioChannels(data, size);
 }
-}
+} // namespace OHOS
 
 /* Fuzzer entry point */
-extern "C" int LLVMFuzzerTestOneInput(uint8_t *data, size_t size)
+extern "C" int LLVMFuzzerTestOneInput(uint8_t* data, size_t size)
 {
     /* Run your code on data */
     OHOS::FuzzTestRecorderSetAudioChannels(data, size);

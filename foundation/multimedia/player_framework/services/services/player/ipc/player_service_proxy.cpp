@@ -27,13 +27,12 @@
 #include "player_xcollie.h"
 
 namespace {
-constexpr OHOS::HiviewDFX::HiLogLabel LABEL = {LOG_CORE, LOG_DOMAIN_PLAYER, "PlayerServiceProxy"};
+constexpr OHOS::HiviewDFX::HiLogLabel LABEL = { LOG_CORE, LOG_DOMAIN_PLAYER, "PlayerServiceProxy" };
 }
 
 namespace OHOS {
 namespace Media {
-PlayerServiceProxy::PlayerServiceProxy(const sptr<IRemoteObject> &impl)
-    : IRemoteProxy<IStandardPlayerService>(impl)
+PlayerServiceProxy::PlayerServiceProxy(const sptr<IRemoteObject>& impl) : IRemoteProxy<IStandardPlayerService>(impl)
 {
     MEDIA_LOGD("0x%{public}06" PRIXPTR " Instances create", FAKE_POINTER(this));
     playerFuncs_[SET_LISTENER_OBJ] = "Player::SetListenerObject";
@@ -84,7 +83,7 @@ PlayerServiceProxy::~PlayerServiceProxy()
     MEDIA_LOGD("0x%{public}06" PRIXPTR " Instances destroy", FAKE_POINTER(this));
 }
 
-int32_t PlayerServiceProxy::SendRequest(uint32_t code, MessageParcel &data, MessageParcel &reply, MessageOption &option)
+int32_t PlayerServiceProxy::SendRequest(uint32_t code, MessageParcel& data, MessageParcel& reply, MessageOption& option)
 {
     std::string funcName = "Unknown";
     auto itFunc = playerFuncs_.find(code);
@@ -93,18 +92,18 @@ int32_t PlayerServiceProxy::SendRequest(uint32_t code, MessageParcel &data, Mess
     }
 
     if (funcName.compare("Player::SetVolume") == 0) {
-        MEDIA_LOGD("0x%{public}06" PRIXPTR " Proxy: SendRequest task: %{public}s is received",
-            FAKE_POINTER(this), funcName.c_str());
+        MEDIA_LOGD("0x%{public}06" PRIXPTR " Proxy: SendRequest task: %{public}s is received", FAKE_POINTER(this),
+            funcName.c_str());
     } else {
-        MEDIA_LOGI("0x%{public}06" PRIXPTR " Proxy: SendRequest task: %{public}s is received",
-            FAKE_POINTER(this), funcName.c_str());
+        MEDIA_LOGI("0x%{public}06" PRIXPTR " Proxy: SendRequest task: %{public}s is received", FAKE_POINTER(this),
+            funcName.c_str());
     }
     int32_t error = -1;
     error = Remote()->SendRequest(code, data, reply, option);
     return error;
 }
 
-int32_t PlayerServiceProxy::SetListenerObject(const sptr<IRemoteObject> &object)
+int32_t PlayerServiceProxy::SetListenerObject(const sptr<IRemoteObject>& object)
 {
     MediaTrace trace("PlayerServiceProxy::SetListenerObject");
     MessageParcel data;
@@ -116,13 +115,13 @@ int32_t PlayerServiceProxy::SetListenerObject(const sptr<IRemoteObject> &object)
 
     (void)data.WriteRemoteObject(object);
     int32_t error = SendRequest(SET_LISTENER_OBJ, data, reply, option);
-    CHECK_AND_RETURN_RET_LOG(error == MSERR_OK, MSERR_INVALID_OPERATION,
-        "SetListenerObject failed, error: %{public}d", error);
+    CHECK_AND_RETURN_RET_LOG(
+        error == MSERR_OK, MSERR_INVALID_OPERATION, "SetListenerObject failed, error: %{public}d", error);
 
     return reply.ReadInt32();
 }
 
-int32_t PlayerServiceProxy::SetSource(const std::string &url)
+int32_t PlayerServiceProxy::SetSource(const std::string& url)
 {
     MediaTrace trace("PlayerServiceProxy::SetSource");
     MessageParcel data;
@@ -134,13 +133,12 @@ int32_t PlayerServiceProxy::SetSource(const std::string &url)
 
     data.WriteString(url);
     int32_t error = SendRequest(SET_SOURCE, data, reply, option);
-    CHECK_AND_RETURN_RET_LOG(error == MSERR_OK, MSERR_INVALID_OPERATION,
-        "SetSource failed, error: %{public}d", error);
+    CHECK_AND_RETURN_RET_LOG(error == MSERR_OK, MSERR_INVALID_OPERATION, "SetSource failed, error: %{public}d", error);
 
     return reply.ReadInt32();
 }
 
-int32_t PlayerServiceProxy::SetSource(const sptr<IRemoteObject> &object)
+int32_t PlayerServiceProxy::SetSource(const sptr<IRemoteObject>& object)
 {
     MediaTrace trace("PlayerServiceProxy::SetSource");
     MessageParcel data;
@@ -152,8 +150,7 @@ int32_t PlayerServiceProxy::SetSource(const sptr<IRemoteObject> &object)
 
     (void)data.WriteRemoteObject(object);
     int32_t error = SendRequest(SET_MEDIA_DATA_SRC_OBJ, data, reply, option);
-    CHECK_AND_RETURN_RET_LOG(error == MSERR_OK, MSERR_INVALID_OPERATION,
-        "SetSource failed, error: %{public}d", error);
+    CHECK_AND_RETURN_RET_LOG(error == MSERR_OK, MSERR_INVALID_OPERATION, "SetSource failed, error: %{public}d", error);
 
     return reply.ReadInt32();
 }
@@ -172,12 +169,11 @@ int32_t PlayerServiceProxy::SetSource(int32_t fd, int64_t offset, int64_t size)
     (void)data.WriteInt64(offset);
     (void)data.WriteInt64(size);
     int32_t error = SendRequest(SET_FD_SOURCE, data, reply, option);
-    CHECK_AND_RETURN_RET_LOG(error == MSERR_OK, MSERR_INVALID_OPERATION,
-        "SetSource failed, error: %{public}d", error);
+    CHECK_AND_RETURN_RET_LOG(error == MSERR_OK, MSERR_INVALID_OPERATION, "SetSource failed, error: %{public}d", error);
     return reply.ReadInt32();
 }
 
-int32_t PlayerServiceProxy::AddSubSource(const std::string &url)
+int32_t PlayerServiceProxy::AddSubSource(const std::string& url)
 {
     MediaTrace trace("PlayerServiceProxy::AddSubSource");
     MessageParcel data;
@@ -189,8 +185,8 @@ int32_t PlayerServiceProxy::AddSubSource(const std::string &url)
 
     (void)data.WriteString(url);
     int32_t error = SendRequest(ADD_SUB_SOURCE, data, reply, option);
-    CHECK_AND_RETURN_RET_LOG(error == MSERR_OK, MSERR_INVALID_OPERATION,
-        "AddSubSource failed, error: %{public}d", error);
+    CHECK_AND_RETURN_RET_LOG(
+        error == MSERR_OK, MSERR_INVALID_OPERATION, "AddSubSource failed, error: %{public}d", error);
 
     return reply.ReadInt32();
 }
@@ -209,8 +205,8 @@ int32_t PlayerServiceProxy::AddSubSource(int32_t fd, int64_t offset, int64_t siz
     (void)data.WriteInt64(offset);
     (void)data.WriteInt64(size);
     int32_t error = SendRequest(ADD_SUB_FD_SOURCE, data, reply, option);
-    CHECK_AND_RETURN_RET_LOG(error == MSERR_OK, MSERR_INVALID_OPERATION,
-        "AddSubSource failed, error: %{public}d", error);
+    CHECK_AND_RETURN_RET_LOG(
+        error == MSERR_OK, MSERR_INVALID_OPERATION, "AddSubSource failed, error: %{public}d", error);
     return reply.ReadInt32();
 }
 
@@ -225,8 +221,7 @@ int32_t PlayerServiceProxy::Play()
     CHECK_AND_RETURN_RET_LOG(token, MSERR_INVALID_OPERATION, "Failed to write descriptor!");
 
     int32_t error = SendRequest(PLAY, data, reply, option);
-    CHECK_AND_RETURN_RET_LOG(error == MSERR_OK, MSERR_INVALID_OPERATION,
-        "Play failed, error: %{public}d", error);
+    CHECK_AND_RETURN_RET_LOG(error == MSERR_OK, MSERR_INVALID_OPERATION, "Play failed, error: %{public}d", error);
     return reply.ReadInt32();
 }
 
@@ -241,8 +236,7 @@ int32_t PlayerServiceProxy::Prepare()
     CHECK_AND_RETURN_RET_LOG(token, MSERR_INVALID_OPERATION, "Failed to write descriptor!");
 
     int32_t error = SendRequest(PREPARE, data, reply, option);
-    CHECK_AND_RETURN_RET_LOG(error == MSERR_OK, MSERR_INVALID_OPERATION,
-        "Prepare failed, error: %{public}d", error);
+    CHECK_AND_RETURN_RET_LOG(error == MSERR_OK, MSERR_INVALID_OPERATION, "Prepare failed, error: %{public}d", error);
     return reply.ReadInt32();
 }
 
@@ -258,8 +252,8 @@ int32_t PlayerServiceProxy::SetRenderFirstFrame(bool display)
 
     data.WriteBool(display);
     int32_t error = SendRequest(SET_RENDER_FIRST_FRAME, data, reply, option);
-    CHECK_AND_RETURN_RET_LOG(error == MSERR_OK, MSERR_INVALID_OPERATION,
-        "SetRenderFirstFrame failed, error: %{public}d", error);
+    CHECK_AND_RETURN_RET_LOG(
+        error == MSERR_OK, MSERR_INVALID_OPERATION, "SetRenderFirstFrame failed, error: %{public}d", error);
 
     return reply.ReadInt32();
 }
@@ -277,8 +271,8 @@ int32_t PlayerServiceProxy::SetPlayRange(int64_t start, int64_t end)
     data.WriteInt64(start);
     data.WriteInt64(end);
     int32_t error = SendRequest(SET_PLAY_RANGE, data, reply, option);
-    CHECK_AND_RETURN_RET_LOG(error == MSERR_OK, MSERR_INVALID_OPERATION,
-        "SetPlayRange failed, error: %{public}d", error);
+    CHECK_AND_RETURN_RET_LOG(
+        error == MSERR_OK, MSERR_INVALID_OPERATION, "SetPlayRange failed, error: %{public}d", error);
     return reply.ReadInt32();
 }
 
@@ -296,8 +290,8 @@ int32_t PlayerServiceProxy::SetPlayRangeWithMode(int64_t start, int64_t end, Pla
     data.WriteInt64(end);
     data.WriteInt32(mode);
     int32_t error = SendRequest(SET_PLAY_RANGE_WITH_MODE, data, reply, option);
-    CHECK_AND_RETURN_RET_LOG(error == MSERR_OK, MSERR_INVALID_OPERATION,
-        "SetPlayRangeWithMode failed, error: %{public}d", error);
+    CHECK_AND_RETURN_RET_LOG(
+        error == MSERR_OK, MSERR_INVALID_OPERATION, "SetPlayRangeWithMode failed, error: %{public}d", error);
     return reply.ReadInt32();
 }
 
@@ -312,8 +306,8 @@ int32_t PlayerServiceProxy::PrepareAsync()
     CHECK_AND_RETURN_RET_LOG(token, MSERR_INVALID_OPERATION, "Failed to write descriptor!");
 
     int32_t error = SendRequest(PREPAREASYNC, data, reply, option);
-    CHECK_AND_RETURN_RET_LOG(error == MSERR_OK, MSERR_INVALID_OPERATION,
-        "PrepareAsync failed, error: %{public}d", error);
+    CHECK_AND_RETURN_RET_LOG(
+        error == MSERR_OK, MSERR_INVALID_OPERATION, "PrepareAsync failed, error: %{public}d", error);
     return reply.ReadInt32();
 }
 
@@ -328,8 +322,7 @@ int32_t PlayerServiceProxy::Pause()
     CHECK_AND_RETURN_RET_LOG(token, MSERR_INVALID_OPERATION, "Failed to write descriptor!");
 
     int32_t error = SendRequest(PAUSE, data, reply, option);
-    CHECK_AND_RETURN_RET_LOG(error == MSERR_OK, MSERR_INVALID_OPERATION,
-        "Pause failed, error: %{public}d", error);
+    CHECK_AND_RETURN_RET_LOG(error == MSERR_OK, MSERR_INVALID_OPERATION, "Pause failed, error: %{public}d", error);
     return reply.ReadInt32();
 }
 
@@ -344,8 +337,7 @@ int32_t PlayerServiceProxy::Stop()
     CHECK_AND_RETURN_RET_LOG(token, MSERR_INVALID_OPERATION, "Failed to write descriptor!");
 
     int32_t error = SendRequest(STOP, data, reply, option);
-    CHECK_AND_RETURN_RET_LOG(error == MSERR_OK, MSERR_INVALID_OPERATION,
-        "Stop failed, error: %{public}d", error);
+    CHECK_AND_RETURN_RET_LOG(error == MSERR_OK, MSERR_INVALID_OPERATION, "Stop failed, error: %{public}d", error);
     return reply.ReadInt32();
 }
 
@@ -360,8 +352,7 @@ int32_t PlayerServiceProxy::Reset()
     CHECK_AND_RETURN_RET_LOG(token, MSERR_INVALID_OPERATION, "Failed to write descriptor!");
 
     int32_t error = SendRequest(RESET, data, reply, option);
-    CHECK_AND_RETURN_RET_LOG(error == MSERR_OK, MSERR_INVALID_OPERATION,
-        "Reset failed, error: %{public}d", error);
+    CHECK_AND_RETURN_RET_LOG(error == MSERR_OK, MSERR_INVALID_OPERATION, "Reset failed, error: %{public}d", error);
     return reply.ReadInt32();
 }
 
@@ -376,8 +367,7 @@ int32_t PlayerServiceProxy::Release()
     CHECK_AND_RETURN_RET_LOG(token, MSERR_INVALID_OPERATION, "Failed to write descriptor!");
 
     int32_t error = SendRequest(RELEASE, data, reply, option);
-    CHECK_AND_RETURN_RET_LOG(error == MSERR_OK, MSERR_INVALID_OPERATION,
-        "Release failed, error: %{public}d", error);
+    CHECK_AND_RETURN_RET_LOG(error == MSERR_OK, MSERR_INVALID_OPERATION, "Release failed, error: %{public}d", error);
     return reply.ReadInt32();
 }
 
@@ -392,8 +382,7 @@ int32_t PlayerServiceProxy::ReleaseSync()
     CHECK_AND_RETURN_RET_LOG(token, MSERR_INVALID_OPERATION, "Failed to write descriptor!");
 
     int32_t error = SendRequest(RELEASE, data, reply, option);
-    CHECK_AND_RETURN_RET_LOG(error == MSERR_OK, MSERR_INVALID_OPERATION,
-        "Release failed, error: %{public}d", error);
+    CHECK_AND_RETURN_RET_LOG(error == MSERR_OK, MSERR_INVALID_OPERATION, "Release failed, error: %{public}d", error);
     return reply.ReadInt32();
 }
 
@@ -410,8 +399,7 @@ int32_t PlayerServiceProxy::SetVolume(float leftVolume, float rightVolume)
     data.WriteFloat(leftVolume);
     data.WriteFloat(rightVolume);
     int32_t error = SendRequest(SET_VOLUME, data, reply, option);
-    CHECK_AND_RETURN_RET_LOG(error == MSERR_OK, MSERR_INVALID_OPERATION,
-        "SetVolume failed, error: %{public}d", error);
+    CHECK_AND_RETURN_RET_LOG(error == MSERR_OK, MSERR_INVALID_OPERATION, "SetVolume failed, error: %{public}d", error);
     return reply.ReadInt32();
 }
 
@@ -428,12 +416,11 @@ int32_t PlayerServiceProxy::Seek(int32_t mSeconds, PlayerSeekMode mode)
     data.WriteInt32(mSeconds);
     data.WriteInt32(mode);
     int32_t error = SendRequest(SEEK, data, reply, option);
-    CHECK_AND_RETURN_RET_LOG(error == MSERR_OK, MSERR_INVALID_OPERATION,
-        "Seek failed, error: %{public}d", error);
+    CHECK_AND_RETURN_RET_LOG(error == MSERR_OK, MSERR_INVALID_OPERATION, "Seek failed, error: %{public}d", error);
     return reply.ReadInt32();
 }
 
-int32_t PlayerServiceProxy::GetCurrentTime(int32_t &currentTime)
+int32_t PlayerServiceProxy::GetCurrentTime(int32_t& currentTime)
 {
     MediaTrace trace("PlayerServiceProxy::GetCurrentTime");
     MessageParcel data;
@@ -444,13 +431,13 @@ int32_t PlayerServiceProxy::GetCurrentTime(int32_t &currentTime)
     CHECK_AND_RETURN_RET_LOG(token, MSERR_INVALID_OPERATION, "Failed to write descriptor!");
 
     int32_t error = SendRequest(GET_CURRENT_TIME, data, reply, option);
-    CHECK_AND_RETURN_RET_LOG(error == MSERR_OK, MSERR_INVALID_OPERATION,
-        "GetCurrentTime failed, error: %{public}d", error);
+    CHECK_AND_RETURN_RET_LOG(
+        error == MSERR_OK, MSERR_INVALID_OPERATION, "GetCurrentTime failed, error: %{public}d", error);
     currentTime = reply.ReadInt32();
     return reply.ReadInt32();
 }
 
-int32_t PlayerServiceProxy::GetVideoTrackInfo(std::vector<Format> &videoTrack)
+int32_t PlayerServiceProxy::GetVideoTrackInfo(std::vector<Format>& videoTrack)
 {
     MediaTrace trace("PlayerServiceProxy::GetVideoTrackInfo");
     MessageParcel data;
@@ -461,8 +448,8 @@ int32_t PlayerServiceProxy::GetVideoTrackInfo(std::vector<Format> &videoTrack)
     CHECK_AND_RETURN_RET_LOG(token, MSERR_INVALID_OPERATION, "Failed to write descriptor!");
 
     int32_t error = SendRequest(GET_VIDEO_TRACK_INFO, data, reply, option);
-    CHECK_AND_RETURN_RET_LOG(error == MSERR_OK, MSERR_INVALID_OPERATION,
-        "GetVideoTrackInfo failed, error: %{public}d", error);
+    CHECK_AND_RETURN_RET_LOG(
+        error == MSERR_OK, MSERR_INVALID_OPERATION, "GetVideoTrackInfo failed, error: %{public}d", error);
     int32_t trackCnt = reply.ReadInt32();
     for (int32_t i = 0; i < trackCnt; i++) {
         Format trackInfo;
@@ -472,7 +459,7 @@ int32_t PlayerServiceProxy::GetVideoTrackInfo(std::vector<Format> &videoTrack)
     return reply.ReadInt32();
 }
 
-int32_t PlayerServiceProxy::GetPlaybackInfo(Format &playbackInfo)
+int32_t PlayerServiceProxy::GetPlaybackInfo(Format& playbackInfo)
 {
     MediaTrace trace("PlayerServiceProxy::GetPlaybackInfo");
     MessageParcel data;
@@ -483,14 +470,14 @@ int32_t PlayerServiceProxy::GetPlaybackInfo(Format &playbackInfo)
     CHECK_AND_RETURN_RET_LOG(token, MSERR_INVALID_OPERATION, "Failed to write descriptor!");
 
     int32_t error = SendRequest(GET_PLAYBACK_INFO, data, reply, option);
-    CHECK_AND_RETURN_RET_LOG(error == MSERR_OK, MSERR_INVALID_OPERATION,
-        "GetPlaybackInfo failed, error: %{public}d", error);
+    CHECK_AND_RETURN_RET_LOG(
+        error == MSERR_OK, MSERR_INVALID_OPERATION, "GetPlaybackInfo failed, error: %{public}d", error);
     (void)MediaParcel::Unmarshalling(reply, playbackInfo);
 
     return reply.ReadInt32();
 }
 
-int32_t PlayerServiceProxy::GetAudioTrackInfo(std::vector<Format> &audioTrack)
+int32_t PlayerServiceProxy::GetAudioTrackInfo(std::vector<Format>& audioTrack)
 {
     MediaTrace trace("PlayerServiceProxy::GetAudioTrackInfo");
     MessageParcel data;
@@ -501,8 +488,8 @@ int32_t PlayerServiceProxy::GetAudioTrackInfo(std::vector<Format> &audioTrack)
     CHECK_AND_RETURN_RET_LOG(token, MSERR_INVALID_OPERATION, "Failed to write descriptor!");
 
     int32_t error = SendRequest(GET_AUDIO_TRACK_INFO, data, reply, option);
-    CHECK_AND_RETURN_RET_LOG(error == MSERR_OK, MSERR_INVALID_OPERATION,
-        "GetAudioTrackInfo failed, error: %{public}d", error);
+    CHECK_AND_RETURN_RET_LOG(
+        error == MSERR_OK, MSERR_INVALID_OPERATION, "GetAudioTrackInfo failed, error: %{public}d", error);
     int32_t trackCnt = reply.ReadInt32();
     for (int32_t i = 0; i < trackCnt; i++) {
         Format trackInfo;
@@ -513,7 +500,7 @@ int32_t PlayerServiceProxy::GetAudioTrackInfo(std::vector<Format> &audioTrack)
     return reply.ReadInt32();
 }
 
-int32_t PlayerServiceProxy::GetSubtitleTrackInfo(std::vector<Format> &subtitleTrack)
+int32_t PlayerServiceProxy::GetSubtitleTrackInfo(std::vector<Format>& subtitleTrack)
 {
     MediaTrace trace("PlayerServiceProxy::GetSubtitleTrackInfo");
     MessageParcel data;
@@ -524,8 +511,8 @@ int32_t PlayerServiceProxy::GetSubtitleTrackInfo(std::vector<Format> &subtitleTr
     CHECK_AND_RETURN_RET_LOG(token, MSERR_INVALID_OPERATION, "Failed to write descriptor!");
 
     int32_t error = SendRequest(GET_SUBTITLE_TRACK_INFO, data, reply, option);
-    CHECK_AND_RETURN_RET_LOG(error == MSERR_OK, MSERR_INVALID_OPERATION,
-        "GetSubtitleTrackInfo failed, error: %{public}d", error);
+    CHECK_AND_RETURN_RET_LOG(
+        error == MSERR_OK, MSERR_INVALID_OPERATION, "GetSubtitleTrackInfo failed, error: %{public}d", error);
     int32_t trackCnt = reply.ReadInt32();
     for (int32_t i = 0; i < trackCnt; i++) {
         Format trackInfo;
@@ -547,8 +534,7 @@ int32_t PlayerServiceProxy::GetVideoWidth()
     CHECK_AND_RETURN_RET_LOG(token, 0, "Failed to write descriptor!");
 
     int32_t error = SendRequest(GET_VIDEO_WIDTH, data, reply, option);
-    CHECK_AND_RETURN_RET_LOG(error == MSERR_OK, 0,
-        "GetVideoWidth failed, error: %{public}d", error);
+    CHECK_AND_RETURN_RET_LOG(error == MSERR_OK, 0, "GetVideoWidth failed, error: %{public}d", error);
     return reply.ReadInt32();
 }
 
@@ -563,12 +549,11 @@ int32_t PlayerServiceProxy::GetVideoHeight()
     CHECK_AND_RETURN_RET_LOG(token, 0, "Failed to write descriptor!");
 
     int32_t error = SendRequest(GET_VIDEO_HEIGHT, data, reply, option);
-    CHECK_AND_RETURN_RET_LOG(error == MSERR_OK, 0,
-        "GetVideoHeight failed, error: %{public}d", error);
+    CHECK_AND_RETURN_RET_LOG(error == MSERR_OK, 0, "GetVideoHeight failed, error: %{public}d", error);
     return reply.ReadInt32();
 }
 
-int32_t PlayerServiceProxy::GetDuration(int32_t &duration)
+int32_t PlayerServiceProxy::GetDuration(int32_t& duration)
 {
     MediaTrace trace("PlayerServiceProxy::GetDuration");
     MessageParcel data;
@@ -579,8 +564,8 @@ int32_t PlayerServiceProxy::GetDuration(int32_t &duration)
     CHECK_AND_RETURN_RET_LOG(token, MSERR_INVALID_OPERATION, "Failed to write descriptor!");
 
     int32_t error = SendRequest(GET_DURATION, data, reply, option);
-    CHECK_AND_RETURN_RET_LOG(error == MSERR_OK, MSERR_INVALID_OPERATION,
-        "GetDuration failed, error: %{public}d", error);
+    CHECK_AND_RETURN_RET_LOG(
+        error == MSERR_OK, MSERR_INVALID_OPERATION, "GetDuration failed, error: %{public}d", error);
     duration = reply.ReadInt32();
     return reply.ReadInt32();
 }
@@ -597,12 +582,12 @@ int32_t PlayerServiceProxy::SetPlaybackSpeed(PlaybackRateMode mode)
 
     data.WriteInt32(mode);
     int32_t error = SendRequest(SET_PLAYERBACK_SPEED, data, reply, option);
-    CHECK_AND_RETURN_RET_LOG(error == MSERR_OK, MSERR_INVALID_OPERATION,
-        "SetPlaybackSpeed failed, error: %{public}d", error);
+    CHECK_AND_RETURN_RET_LOG(
+        error == MSERR_OK, MSERR_INVALID_OPERATION, "SetPlaybackSpeed failed, error: %{public}d", error);
     return reply.ReadInt32();
 }
 
-int32_t PlayerServiceProxy::SetMediaSource(const std::shared_ptr<AVMediaSource> &mediaSource, AVPlayStrategy strategy)
+int32_t PlayerServiceProxy::SetMediaSource(const std::shared_ptr<AVMediaSource>& mediaSource, AVPlayStrategy strategy)
 {
     MessageParcel data;
     MessageParcel reply;
@@ -628,15 +613,14 @@ int32_t PlayerServiceProxy::SetMediaSource(const std::shared_ptr<AVMediaSource> 
             return MSERR_INVALID_OPERATION;
         }
     }
-    
+
     std::string mimeType = mediaSource->GetMimeType();
     data.WriteString(mimeType);
     std::string uri = mediaSource->url;
     int32_t fd = -1;
     size_t fdHeadPos = uri.find("fd://");
     size_t fdTailPos = uri.find("?");
-    if (mimeType == AVMimeType::APPLICATION_M3U8 && fdHeadPos != std::string::npos &&
-        fdTailPos != std::string::npos) {
+    if (mimeType == AVMimeType::APPLICATION_M3U8 && fdHeadPos != std::string::npos && fdTailPos != std::string::npos) {
         std::string fdStr = uri.substr(strlen("fd://"), fdTailPos - strlen("fd://"));
         fd = stoi(fdStr);
         (void)data.WriteFileDescriptor(fd);
@@ -648,12 +632,12 @@ int32_t PlayerServiceProxy::SetMediaSource(const std::shared_ptr<AVMediaSource> 
     (void)data.WriteUint32(strategy.preferredBufferDuration);
     (void)data.WriteBool(strategy.preferredHdr);
     int32_t error = SendRequest(SET_MEDIA_SOURCE, data, reply, option);
-    CHECK_AND_RETURN_RET_LOG(error == MSERR_OK, MSERR_INVALID_OPERATION,
-        "SetMediaSource failed, error: %{public}d", error);
+    CHECK_AND_RETURN_RET_LOG(
+        error == MSERR_OK, MSERR_INVALID_OPERATION, "SetMediaSource failed, error: %{public}d", error);
     return reply.ReadInt32();
 }
 
-int32_t PlayerServiceProxy::GetPlaybackSpeed(PlaybackRateMode &mode)
+int32_t PlayerServiceProxy::GetPlaybackSpeed(PlaybackRateMode& mode)
 {
     MediaTrace trace("PlayerServiceProxy::GetPlaybackSpeed");
     MessageParcel data;
@@ -664,8 +648,8 @@ int32_t PlayerServiceProxy::GetPlaybackSpeed(PlaybackRateMode &mode)
     CHECK_AND_RETURN_RET_LOG(token, MSERR_INVALID_OPERATION, "Failed to write descriptor!");
 
     int32_t error = SendRequest(GET_PLAYERBACK_SPEED, data, reply, option);
-    CHECK_AND_RETURN_RET_LOG(error == MSERR_OK, MSERR_INVALID_OPERATION,
-        "GetPlaybackSpeed failed, error: %{public}d", error);
+    CHECK_AND_RETURN_RET_LOG(
+        error == MSERR_OK, MSERR_INVALID_OPERATION, "GetPlaybackSpeed failed, error: %{public}d", error);
     int32_t tempMode = reply.ReadInt32();
     mode = static_cast<PlaybackRateMode>(tempMode);
     return reply.ReadInt32();
@@ -683,8 +667,8 @@ int32_t PlayerServiceProxy::SelectBitRate(uint32_t bitRate)
 
     data.WriteInt32(bitRate);
     int32_t error = SendRequest(SELECT_BIT_RATE, data, reply, option);
-    CHECK_AND_RETURN_RET_LOG(error == MSERR_OK, MSERR_INVALID_OPERATION,
-        "SelectBitRate failed, error: %{public}d", error);
+    CHECK_AND_RETURN_RET_LOG(
+        error == MSERR_OK, MSERR_INVALID_OPERATION, "SelectBitRate failed, error: %{public}d", error);
     return reply.ReadInt32();
 }
 
@@ -712,14 +696,14 @@ int32_t PlayerServiceProxy::SetVideoSurface(sptr<Surface> surface)
     (void)data.WriteRemoteObject(object);
     data.WriteString(format);
     int32_t error = SendRequest(SET_VIDEO_SURFACE, data, reply, option);
-    CHECK_AND_RETURN_RET_LOG(error == MSERR_OK, MSERR_INVALID_OPERATION,
-        "SetVideoSurface failed, error: %{public}d", error);
+    CHECK_AND_RETURN_RET_LOG(
+        error == MSERR_OK, MSERR_INVALID_OPERATION, "SetVideoSurface failed, error: %{public}d", error);
     return reply.ReadInt32();
 }
 #endif
 
-int32_t PlayerServiceProxy::SetDecryptConfig(const sptr<DrmStandard::IMediaKeySessionService> &keySessionProxy,
-    bool svp)
+int32_t PlayerServiceProxy::SetDecryptConfig(
+    const sptr<DrmStandard::IMediaKeySessionService>& keySessionProxy, bool svp)
 {
     MediaTrace trace("PlayerServiceProxy::SetDecryptConfig");
     MEDIA_LOGI("PlayerServiceProxy SetDecryptConfig");
@@ -743,8 +727,8 @@ int32_t PlayerServiceProxy::SetDecryptConfig(const sptr<DrmStandard::IMediaKeySe
     }
     data.WriteBool(svp);
     int32_t error = SendRequest(SET_DECRYPT_CONFIG, data, reply, option);
-    CHECK_AND_RETURN_RET_LOG(error == MSERR_OK, MSERR_INVALID_OPERATION,
-        "SetDecryptConfig failed, error: %{public}d", error);
+    CHECK_AND_RETURN_RET_LOG(
+        error == MSERR_OK, MSERR_INVALID_OPERATION, "SetDecryptConfig failed, error: %{public}d", error);
     return reply.ReadInt32();
 #else
     (void)keySessionProxy;
@@ -764,8 +748,7 @@ bool PlayerServiceProxy::IsPlaying()
     CHECK_AND_RETURN_RET_LOG(token, false, "Failed to write descriptor!");
 
     int32_t error = SendRequest(IS_PLAYING, data, reply, option);
-    CHECK_AND_RETURN_RET_LOG(error == MSERR_OK, false,
-        "IsPlaying failed, error: %{public}d", error);
+    CHECK_AND_RETURN_RET_LOG(error == MSERR_OK, false, "IsPlaying failed, error: %{public}d", error);
 
     return reply.ReadBool();
 }
@@ -781,8 +764,7 @@ bool PlayerServiceProxy::IsLooping()
     CHECK_AND_RETURN_RET_LOG(token, false, "Failed to write descriptor!");
 
     int32_t error = SendRequest(IS_LOOPING, data, reply, option);
-    CHECK_AND_RETURN_RET_LOG(error == MSERR_OK, false,
-        "IsPlaying failed, error: %{public}d", error);
+    CHECK_AND_RETURN_RET_LOG(error == MSERR_OK, false, "IsPlaying failed, error: %{public}d", error);
 
     return reply.ReadBool();
 }
@@ -799,13 +781,12 @@ int32_t PlayerServiceProxy::SetLooping(bool loop)
 
     data.WriteBool(loop);
     int32_t error = SendRequest(SET_LOOPING, data, reply, option);
-    CHECK_AND_RETURN_RET_LOG(error == MSERR_OK, MSERR_INVALID_OPERATION,
-        "SetLooping failed, error: %{public}d", error);
+    CHECK_AND_RETURN_RET_LOG(error == MSERR_OK, MSERR_INVALID_OPERATION, "SetLooping failed, error: %{public}d", error);
 
     return reply.ReadInt32();
 }
 
-int32_t PlayerServiceProxy::SetParameter(const Format &param)
+int32_t PlayerServiceProxy::SetParameter(const Format& param)
 {
     MediaTrace trace("PlayerServiceProxy::SetParameter");
     MessageParcel data;
@@ -818,8 +799,8 @@ int32_t PlayerServiceProxy::SetParameter(const Format &param)
     MediaParcel::Marshalling(data, param);
 
     int32_t error = SendRequest(SET_RENDERER_DESC, data, reply, option);
-    CHECK_AND_RETURN_RET_LOG(error == MSERR_OK, MSERR_INVALID_OPERATION,
-        "SetParameter failed, error: %{public}d", error);
+    CHECK_AND_RETURN_RET_LOG(
+        error == MSERR_OK, MSERR_INVALID_OPERATION, "SetParameter failed, error: %{public}d", error);
 
     return reply.ReadInt32();
 }
@@ -835,8 +816,8 @@ int32_t PlayerServiceProxy::DestroyStub()
     CHECK_AND_RETURN_RET_LOG(token, MSERR_INVALID_OPERATION, "Failed to write descriptor!");
 
     int32_t error = SendRequest(DESTROY, data, reply, option);
-    CHECK_AND_RETURN_RET_LOG(error == MSERR_OK, MSERR_INVALID_OPERATION,
-        "DestroyStub failed, error: %{public}d", error);
+    CHECK_AND_RETURN_RET_LOG(
+        error == MSERR_OK, MSERR_INVALID_OPERATION, "DestroyStub failed, error: %{public}d", error);
 
     return reply.ReadInt32();
 }
@@ -852,8 +833,8 @@ int32_t PlayerServiceProxy::SetPlayerCallback()
     CHECK_AND_RETURN_RET_LOG(token, MSERR_INVALID_OPERATION, "Failed to write descriptor!");
 
     int32_t error = SendRequest(SET_CALLBACK, data, reply, option);
-    CHECK_AND_RETURN_RET_LOG(error == MSERR_OK, MSERR_INVALID_OPERATION,
-        "SetPlayerCallback failed, error: %{public}d", error);
+    CHECK_AND_RETURN_RET_LOG(
+        error == MSERR_OK, MSERR_INVALID_OPERATION, "SetPlayerCallback failed, error: %{public}d", error);
 
     return reply.ReadInt32();
 }
@@ -871,8 +852,8 @@ int32_t PlayerServiceProxy::SelectTrack(int32_t index, PlayerSwitchMode mode)
     data.WriteInt32(index);
     data.WriteInt32(mode);
     int32_t error = SendRequest(SELECT_TRACK, data, reply, option);
-    CHECK_AND_RETURN_RET_LOG(error == MSERR_OK, MSERR_INVALID_OPERATION,
-        "SelectTrack failed, error: %{public}d", error);
+    CHECK_AND_RETURN_RET_LOG(
+        error == MSERR_OK, MSERR_INVALID_OPERATION, "SelectTrack failed, error: %{public}d", error);
     return reply.ReadInt32();
 }
 
@@ -888,12 +869,12 @@ int32_t PlayerServiceProxy::DeselectTrack(int32_t index)
 
     data.WriteInt32(index);
     int32_t error = SendRequest(DESELECT_TRACK, data, reply, option);
-    CHECK_AND_RETURN_RET_LOG(error == MSERR_OK, MSERR_INVALID_OPERATION,
-        "DeselectTrack failed, error: %{public}d", error);
+    CHECK_AND_RETURN_RET_LOG(
+        error == MSERR_OK, MSERR_INVALID_OPERATION, "DeselectTrack failed, error: %{public}d", error);
     return reply.ReadInt32();
 }
 
-int32_t PlayerServiceProxy::GetCurrentTrack(int32_t trackType, int32_t &index)
+int32_t PlayerServiceProxy::GetCurrentTrack(int32_t trackType, int32_t& index)
 {
     MediaTrace trace("PlayerServiceProxy::GetCurrentTrack");
     MessageParcel data;
@@ -905,8 +886,8 @@ int32_t PlayerServiceProxy::GetCurrentTrack(int32_t trackType, int32_t &index)
 
     data.WriteInt32(trackType);
     int32_t error = SendRequest(GET_CURRENT_TRACK, data, reply, option);
-    CHECK_AND_RETURN_RET_LOG(error == MSERR_OK, MSERR_INVALID_OPERATION,
-        "GetCurrentTrack failed, error: %{public}d", error);
+    CHECK_AND_RETURN_RET_LOG(
+        error == MSERR_OK, MSERR_INVALID_OPERATION, "GetCurrentTrack failed, error: %{public}d", error);
     index = reply.ReadInt32();
     return reply.ReadInt32();
 }
@@ -927,8 +908,8 @@ int32_t PlayerServiceProxy::SetPlaybackStrategy(AVPlayStrategy playbackStrategy)
     (void)data.WriteBool(playbackStrategy.preferredHdr);
     (void)data.WriteInt32(static_cast<int32_t>(playbackStrategy.mutedMediaType));
     int32_t error = SendRequest(SET_PLAYBACK_STRATEGY, data, reply, option);
-    CHECK_AND_RETURN_RET_LOG(error == MSERR_OK, MSERR_INVALID_OPERATION,
-        "SetPlaybackStrategy failed, error: %{public}d", error);
+    CHECK_AND_RETURN_RET_LOG(
+        error == MSERR_OK, MSERR_INVALID_OPERATION, "SetPlaybackStrategy failed, error: %{public}d", error);
     return reply.ReadInt32();
 }
 
@@ -945,8 +926,8 @@ int32_t PlayerServiceProxy::SetMediaMuted(OHOS::Media::MediaType mediaType, bool
     data.WriteInt32(static_cast<int32_t>(mediaType));
     data.WriteBool(isMuted);
     int32_t error = SendRequest(SET_MEDIA_MUTED, data, reply, option);
-    CHECK_AND_RETURN_RET_LOG(error == MSERR_OK, MSERR_INVALID_OPERATION,
-        "SetMediaMuted failed, error: %{public}d", error);
+    CHECK_AND_RETURN_RET_LOG(
+        error == MSERR_OK, MSERR_INVALID_OPERATION, "SetMediaMuted failed, error: %{public}d", error);
     return reply.ReadInt32();
 }
 } // namespace Media

@@ -46,32 +46,33 @@ public:
     ErrorCode Pause() override;
     ErrorCode Resume() override;
     ErrorCode SendEos();
+
 private:
     void InitPorts() override;
     ErrorCode InitAndConfigPlugin(const std::shared_ptr<Plugin::Meta>& videoMeta);
     void ReadLoop();
-    ErrorCode CreatePlugin(const std::shared_ptr<Plugin::PluginInfo>& info, const std::string& name,
-                           Plugin::PluginManager& manager);
+    ErrorCode CreatePlugin(
+        const std::shared_ptr<Plugin::PluginInfo>& info, const std::string& name, Plugin::PluginManager& manager);
     ErrorCode FindPlugin();
     bool DoNegotiate(const CapabilitySet& outCaps);
     ErrorCode DoConfigure();
     void SendBuffer(const std::shared_ptr<AVBuffer>& buffer);
 
-    std::shared_ptr<OSAL::Task> taskPtr_ {nullptr};
-    std::shared_ptr<Plugin::Source> plugin_ {nullptr};
-    std::shared_ptr<Allocator> pluginAllocator_ {nullptr};
-    std::shared_ptr<Plugin::PluginInfo> pluginInfo_ {nullptr};
+    std::shared_ptr<OSAL::Task> taskPtr_ { nullptr };
+    std::shared_ptr<Plugin::Source> plugin_ { nullptr };
+    std::shared_ptr<Allocator> pluginAllocator_ { nullptr };
+    std::shared_ptr<Plugin::PluginInfo> pluginInfo_ { nullptr };
     Plugin::SrcInputType inputType_ {};
-    bool inputTypeSpecified_ {false};
-    std::string mime_ {"video/raw"};
-    uint32_t videoWidth_ {0};
-    uint32_t videoHeight_ {0};
-    double captureRate_ {0};
-    int64_t bitRate_ {0};
-    uint32_t frameRate_ {0};
-    Plugin::VideoPixelFormat pixelFormat_ {Plugin::VideoPixelFormat::YUV420P};
+    bool inputTypeSpecified_ { false };
+    std::string mime_ { "video/raw" };
+    uint32_t videoWidth_ { 0 };
+    uint32_t videoHeight_ { 0 };
+    double captureRate_ { 0 };
+    int64_t bitRate_ { 0 };
+    uint32_t frameRate_ { 0 };
+    Plugin::VideoPixelFormat pixelFormat_ { Plugin::VideoPixelFormat::YUV420P };
     Capability capNegWithDownstream_ {};
-    std::atomic<bool> isEos_ {false};
+    std::atomic<bool> isEos_ { false };
     OSAL::Mutex pushMutex_ {};
 };
 } // namespace Pipeline
@@ -79,4 +80,3 @@ private:
 } // namespace OHOS
 #endif
 #endif // MEDIA_PIPELINE_VIDEO_CAPTURE_FILTER_H
-

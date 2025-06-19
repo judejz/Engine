@@ -17,7 +17,7 @@
 
 namespace OHOS {
 namespace ImagePlugin {
-heif_error HeifAuxcBox::ParseContent(HeifStreamReader &reader)
+heif_error HeifAuxcBox::ParseContent(HeifStreamReader& reader)
 {
     ParseFullHeader(reader);
     auxType_ = reader.ReadString();
@@ -27,12 +27,12 @@ heif_error HeifAuxcBox::ParseContent(HeifStreamReader &reader)
     return reader.GetError();
 }
 
-heif_error HeifAuxcBox::Write(HeifStreamWriter &writer) const
+heif_error HeifAuxcBox::Write(HeifStreamWriter& writer) const
 {
     size_t boxStart = ReserveHeader(writer);
 
     writer.Write(auxType_);
-    for (uint8_t subtype: auxSubtypes_) {
+    for (uint8_t subtype : auxSubtypes_) {
         writer.Write8(subtype);
     }
 

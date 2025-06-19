@@ -935,8 +935,8 @@ int RSProfiler::PerfTreeFlatten(
     return drawCmdListCount;
 }
 
-void RSProfiler::MarshalDrawingImage(std::shared_ptr<Drawing::Image>& image,
-    std::shared_ptr<Drawing::Data>& compressData)
+void RSProfiler::MarshalDrawingImage(
+    std::shared_ptr<Drawing::Image>& image, std::shared_ptr<Drawing::Data>& compressData)
 {
     if (IsEnabled() && !IsSharedMemoryEnabled()) {
         image = nullptr;

@@ -31,26 +31,25 @@
 #include "offload_audio_renderer_sink.h"
 #include "multichannel_audio_renderer_sink.h"
 
-
 namespace OHOS {
 namespace AudioStandard {
-IAudioRendererSink *IAudioRendererSink::GetInstance(const char *devceClass, const char *deviceNetworkId)
+IAudioRendererSink* IAudioRendererSink::GetInstance(const char* devceClass, const char* deviceNetworkId)
 {
-    CHECK_AND_RETURN_RET_LOG(devceClass != nullptr && deviceNetworkId != nullptr, nullptr,
-        "GetInstance null class or networkid");
+    CHECK_AND_RETURN_RET_LOG(
+        devceClass != nullptr && deviceNetworkId != nullptr, nullptr, "GetInstance null class or networkid");
     AUDIO_DEBUG_LOG("%{public}s Sink:GetInstance[%{public}s]", devceClass, deviceNetworkId);
-    const char *deviceClassPrimary = "primary";
-    const char *deviceClassUsb = "usb";
-    const char *deviceClassDp = "dp";
-    const char *deviceClassA2DP = "a2dp";
-    const char *deviceClassFile = "file_io";
+    const char* deviceClassPrimary = "primary";
+    const char* deviceClassUsb = "usb";
+    const char* deviceClassDp = "dp";
+    const char* deviceClassA2DP = "a2dp";
+    const char* deviceClassFile = "file_io";
 #ifdef DAUDIO_ENABLE
-    const char *deviceClassRemote = "remote";
+    const char* deviceClassRemote = "remote";
 #endif
-    const char *deviceClassOffload = "offload";
-    const char *deviceClassMultiChannel = "multichannel";
+    const char* deviceClassOffload = "offload";
+    const char* deviceClassMultiChannel = "multichannel";
 
-    IAudioRendererSink *iAudioRendererSink = nullptr;
+    IAudioRendererSink* iAudioRendererSink = nullptr;
     if (!strcmp(devceClass, deviceClassPrimary)) {
         iAudioRendererSink = AudioRendererSink::GetInstance("primary");
     }
@@ -79,13 +78,12 @@ IAudioRendererSink *IAudioRendererSink::GetInstance(const char *devceClass, cons
     }
 
     if (iAudioRendererSink == nullptr) {
-        AUDIO_ERR_LOG("GetInstance failed with device[%{public}s]:[%{private}s]", devceClass,
-            deviceNetworkId);
+        AUDIO_ERR_LOG("GetInstance failed with device[%{public}s]:[%{private}s]", devceClass, deviceNetworkId);
     }
     return iAudioRendererSink;
 }
-}  // namespace AudioStandard
-}  // namespace OHOS
+} // namespace AudioStandard
+} // namespace OHOS
 
 #ifdef __cplusplus
 extern "C" {
@@ -93,12 +91,12 @@ extern "C" {
 
 using namespace OHOS::AudioStandard;
 
-int32_t FillinSinkWapper(const char *device, const char *deviceNetworkId, struct RendererSinkAdapter *adapter)
+int32_t FillinSinkWapper(const char* device, const char* deviceNetworkId, struct RendererSinkAdapter* adapter)
 {
     CHECK_AND_RETURN_RET_LOG(adapter != nullptr, ERR_INVALID_HANDLE, "null RendererSinkAdapter");
-    IAudioRendererSink *instance = IAudioRendererSink::GetInstance(device, deviceNetworkId);
+    IAudioRendererSink* instance = IAudioRendererSink::GetInstance(device, deviceNetworkId);
     if (instance != nullptr) {
-        adapter->wapper = static_cast<void *>(instance);
+        adapter->wapper = static_cast<void*>(instance);
     } else {
         adapter->wapper = nullptr;
         return ERROR;
@@ -107,13 +105,13 @@ int32_t FillinSinkWapper(const char *device, const char *deviceNetworkId, struct
     return SUCCESS;
 }
 
-int32_t IAudioRendererSinkInit(struct RendererSinkAdapter *adapter, const SinkAttr *attr)
+int32_t IAudioRendererSinkInit(struct RendererSinkAdapter* adapter, const SinkAttr* attr)
 {
     if (adapter == nullptr || adapter->wapper == nullptr || attr == nullptr) {
         AUDIO_ERR_LOG("%{public}s: Invalid parameter", __func__);
         return ERROR;
     }
-    IAudioRendererSink *audioRendererSink = static_cast<IAudioRendererSink *>(adapter->wapper);
+    IAudioRendererSink* audioRendererSink = static_cast<IAudioRendererSink*>(adapter->wapper);
     CHECK_AND_RETURN_RET_LOG(audioRendererSink != nullptr, ERR_INVALID_HANDLE, "null audioRendererSink");
     if (audioRendererSink->IsInited()) {
         return SUCCESS;
@@ -133,10 +131,10 @@ int32_t IAudioRendererSinkInit(struct RendererSinkAdapter *adapter, const SinkAt
     return audioRendererSink->Init(iAttr);
 }
 
-void IAudioRendererSinkDeInit(struct RendererSinkAdapter *adapter)
+void IAudioRendererSinkDeInit(struct RendererSinkAdapter* adapter)
 {
     CHECK_AND_RETURN_LOG(adapter != nullptr, "null RendererSinkAdapter");
-    IAudioRendererSink *audioRendererSink = static_cast<IAudioRendererSink *>(adapter->wapper);
+    IAudioRendererSink* audioRendererSink = static_cast<IAudioRendererSink*>(adapter->wapper);
     CHECK_AND_RETURN_LOG(audioRendererSink != nullptr, "null audioRendererSink");
     // remove the sink in allsinks.
     if (audioRendererSink->IsInited()) {
@@ -144,10 +142,10 @@ void IAudioRendererSinkDeInit(struct RendererSinkAdapter *adapter)
     }
 }
 
-int32_t IAudioRendererSinkStop(struct RendererSinkAdapter *adapter)
+int32_t IAudioRendererSinkStop(struct RendererSinkAdapter* adapter)
 {
     CHECK_AND_RETURN_RET_LOG(adapter != nullptr, ERR_INVALID_HANDLE, "null RendererSinkAdapter");
-    IAudioRendererSink *audioRendererSink = static_cast<IAudioRendererSink *>(adapter->wapper);
+    IAudioRendererSink* audioRendererSink = static_cast<IAudioRendererSink*>(adapter->wapper);
     CHECK_AND_RETURN_RET_LOG(audioRendererSink != nullptr, ERR_INVALID_HANDLE, "null audioRendererSink");
     if (!audioRendererSink->IsInited()) {
         return SUCCESS;
@@ -156,21 +154,21 @@ int32_t IAudioRendererSinkStop(struct RendererSinkAdapter *adapter)
     return audioRendererSink->Stop();
 }
 
-int32_t IAudioRendererSinkStart(struct RendererSinkAdapter *adapter)
+int32_t IAudioRendererSinkStart(struct RendererSinkAdapter* adapter)
 {
     CHECK_AND_RETURN_RET_LOG(adapter != nullptr, ERR_INVALID_HANDLE, "null RendererSinkAdapter");
-    IAudioRendererSink *audioRendererSink = static_cast<IAudioRendererSink *>(adapter->wapper);
+    IAudioRendererSink* audioRendererSink = static_cast<IAudioRendererSink*>(adapter->wapper);
     CHECK_AND_RETURN_RET_LOG(audioRendererSink != nullptr, ERR_INVALID_HANDLE, "null audioRendererSink");
-    CHECK_AND_RETURN_RET_LOG(audioRendererSink->IsInited(), ERR_NOT_STARTED,
-        "audioRenderer Not Inited! Init the renderer first\n");
+    CHECK_AND_RETURN_RET_LOG(
+        audioRendererSink->IsInited(), ERR_NOT_STARTED, "audioRenderer Not Inited! Init the renderer first\n");
 
     return audioRendererSink->Start();
 }
 
-int32_t IAudioRendererSinkPause(struct RendererSinkAdapter *adapter)
+int32_t IAudioRendererSinkPause(struct RendererSinkAdapter* adapter)
 {
     CHECK_AND_RETURN_RET_LOG(adapter != nullptr, ERR_INVALID_HANDLE, "null RendererSinkAdapter");
-    IAudioRendererSink *audioRendererSink = static_cast<IAudioRendererSink *>(adapter->wapper);
+    IAudioRendererSink* audioRendererSink = static_cast<IAudioRendererSink*>(adapter->wapper);
     CHECK_AND_RETURN_RET_LOG(audioRendererSink != nullptr, ERR_INVALID_HANDLE, "null audioRendererSink");
     bool isInited = audioRendererSink->IsInited();
     CHECK_AND_RETURN_RET_LOG(isInited, ERR_NOT_STARTED, "Renderer pause failed");
@@ -178,10 +176,10 @@ int32_t IAudioRendererSinkPause(struct RendererSinkAdapter *adapter)
     return audioRendererSink->Pause();
 }
 
-int32_t IAudioRendererSinkResume(struct RendererSinkAdapter *adapter)
+int32_t IAudioRendererSinkResume(struct RendererSinkAdapter* adapter)
 {
     CHECK_AND_RETURN_RET_LOG(adapter != nullptr, ERR_INVALID_HANDLE, "null RendererSinkAdapter");
-    IAudioRendererSink *audioRendererSink = static_cast<IAudioRendererSink *>(adapter->wapper);
+    IAudioRendererSink* audioRendererSink = static_cast<IAudioRendererSink*>(adapter->wapper);
     CHECK_AND_RETURN_RET_LOG(audioRendererSink != nullptr, ERR_INVALID_HANDLE, "null audioRendererSink");
     bool isInited = audioRendererSink->IsInited();
     CHECK_AND_RETURN_RET_LOG(isInited, ERR_NOT_STARTED, "Renderer resume failed");
@@ -189,11 +187,11 @@ int32_t IAudioRendererSinkResume(struct RendererSinkAdapter *adapter)
     return audioRendererSink->Resume();
 }
 
-int32_t IAudioRendererSinkRenderFrame(struct RendererSinkAdapter *adapter, char *data, uint64_t len, uint64_t *writeLen)
+int32_t IAudioRendererSinkRenderFrame(struct RendererSinkAdapter* adapter, char* data, uint64_t len, uint64_t* writeLen)
 {
     CHECK_AND_RETURN_RET_LOG(adapter != nullptr, ERR_INVALID_HANDLE, "null RendererSinkAdapter");
 
-    IAudioRendererSink *audioRendererSink = static_cast<IAudioRendererSink *>(adapter->wapper);
+    IAudioRendererSink* audioRendererSink = static_cast<IAudioRendererSink*>(adapter->wapper);
     CHECK_AND_RETURN_RET_LOG(audioRendererSink != nullptr, ERR_INVALID_HANDLE, "null audioRendererSink");
     bool isInited = audioRendererSink->IsInited();
     CHECK_AND_RETURN_RET_LOG(isInited, ERR_NOT_STARTED, "audioRenderer Not Inited! Init the renderer first\n");
@@ -202,11 +200,11 @@ int32_t IAudioRendererSinkRenderFrame(struct RendererSinkAdapter *adapter, char 
     return ret;
 }
 
-int32_t IAudioRendererSinkSetVolume(struct RendererSinkAdapter *adapter, float left, float right)
+int32_t IAudioRendererSinkSetVolume(struct RendererSinkAdapter* adapter, float left, float right)
 {
     CHECK_AND_RETURN_RET_LOG(adapter != nullptr, ERR_INVALID_HANDLE, "null RendererSinkAdapter");
 
-    IAudioRendererSink *audioRendererSink = static_cast<IAudioRendererSink *>(adapter->wapper);
+    IAudioRendererSink* audioRendererSink = static_cast<IAudioRendererSink*>(adapter->wapper);
     CHECK_AND_RETURN_RET_LOG(audioRendererSink != nullptr, ERR_INVALID_HANDLE, "null audioRendererSink");
     bool isInited = audioRendererSink->IsInited();
     CHECK_AND_RETURN_RET_LOG(isInited, ERR_NOT_STARTED, "audioRenderer Not Inited! Init the renderer first\n");
@@ -215,11 +213,11 @@ int32_t IAudioRendererSinkSetVolume(struct RendererSinkAdapter *adapter, float l
     return ret;
 }
 
-int32_t IAudioRendererSinkGetVolume(struct RendererSinkAdapter *adapter, float *left, float *right)
+int32_t IAudioRendererSinkGetVolume(struct RendererSinkAdapter* adapter, float* left, float* right)
 {
     CHECK_AND_RETURN_RET_LOG(adapter != nullptr, ERR_INVALID_HANDLE, "null RendererSinkAdapter");
 
-    IAudioRendererSink *audioRendererSink = static_cast<IAudioRendererSink *>(adapter->wapper);
+    IAudioRendererSink* audioRendererSink = static_cast<IAudioRendererSink*>(adapter->wapper);
     CHECK_AND_RETURN_RET_LOG(audioRendererSink != nullptr, ERR_INVALID_HANDLE, "null audioRendererSink");
     bool isInited = audioRendererSink->IsInited();
     CHECK_AND_RETURN_RET_LOG(isInited, ERR_NOT_STARTED, "audioRenderer Not Inited! Init the renderer first\n");
@@ -228,11 +226,11 @@ int32_t IAudioRendererSinkGetVolume(struct RendererSinkAdapter *adapter, float *
     return ret;
 }
 
-int32_t IAudioRendererSinkGetLatency(struct RendererSinkAdapter *adapter, uint32_t *latency)
+int32_t IAudioRendererSinkGetLatency(struct RendererSinkAdapter* adapter, uint32_t* latency)
 {
     CHECK_AND_RETURN_RET_LOG(adapter != nullptr, ERR_INVALID_HANDLE, "null RendererSinkAdapter");
 
-    IAudioRendererSink *audioRendererSink = static_cast<IAudioRendererSink *>(adapter->wapper);
+    IAudioRendererSink* audioRendererSink = static_cast<IAudioRendererSink*>(adapter->wapper);
     CHECK_AND_RETURN_RET_LOG(audioRendererSink != nullptr, ERR_INVALID_HANDLE, "null audioRendererSink");
     bool isInited = audioRendererSink->IsInited();
     CHECK_AND_RETURN_RET_LOG(isInited, ERR_NOT_STARTED, "audioRenderer Not Inited! Init the renderer first\n");
@@ -243,25 +241,25 @@ int32_t IAudioRendererSinkGetLatency(struct RendererSinkAdapter *adapter, uint32
     return ret;
 }
 
-int32_t IAudioRendererSinkRegCallback(struct RendererSinkAdapter *adapter, int8_t *cb, int8_t *userdata)
+int32_t IAudioRendererSinkRegCallback(struct RendererSinkAdapter* adapter, int8_t* cb, int8_t* userdata)
 {
     CHECK_AND_RETURN_RET_LOG(adapter != nullptr, ERR_INVALID_HANDLE, "null RendererSinkAdapter");
 
-    IOffloadAudioRendererSink *audioRendererSink = static_cast<IOffloadAudioRendererSink *>(adapter->wapper);
+    IOffloadAudioRendererSink* audioRendererSink = static_cast<IOffloadAudioRendererSink*>(adapter->wapper);
     CHECK_AND_RETURN_RET_LOG(audioRendererSink != nullptr, ERR_INVALID_HANDLE, "null audioRendererSink");
     bool isInited = audioRendererSink->IsInited();
     CHECK_AND_RETURN_RET_LOG(isInited, ERR_NOT_STARTED, "audioRenderer Not Inited! Init the renderer first\n");
-    auto *callback = reinterpret_cast<OnRenderCallback*>(cb);
+    auto* callback = reinterpret_cast<OnRenderCallback*>(cb);
     audioRendererSink->RegisterRenderCallback(callback, userdata);
     return SUCCESS;
 }
 
-int32_t IAudioRendererSinkGetPresentationPosition(struct RendererSinkAdapter *adapter, uint64_t *frames,
-    int64_t *timeSec, int64_t *timeNanoSec)
+int32_t IAudioRendererSinkGetPresentationPosition(
+    struct RendererSinkAdapter* adapter, uint64_t* frames, int64_t* timeSec, int64_t* timeNanoSec)
 {
     CHECK_AND_RETURN_RET_LOG(adapter != nullptr, ERR_INVALID_HANDLE, "null RendererSinkAdapter");
 
-    IOffloadAudioRendererSink *audioRendererSink = static_cast<IOffloadAudioRendererSink *>(adapter->wapper);
+    IOffloadAudioRendererSink* audioRendererSink = static_cast<IOffloadAudioRendererSink*>(adapter->wapper);
     CHECK_AND_RETURN_RET_LOG(audioRendererSink != nullptr, ERR_INVALID_HANDLE, "null audioRendererSink");
     bool isInited = audioRendererSink->IsInited();
     CHECK_AND_RETURN_RET_LOG(isInited, ERR_NOT_STARTED, "audioRenderer Not Inited! Init the renderer first\n");
@@ -269,37 +267,37 @@ int32_t IAudioRendererSinkGetPresentationPosition(struct RendererSinkAdapter *ad
     return audioRendererSink->GetPresentationPosition(*frames, *timeSec, *timeNanoSec);
 }
 
-int32_t IAudioRendererSinkFlush(struct RendererSinkAdapter *adapter)
+int32_t IAudioRendererSinkFlush(struct RendererSinkAdapter* adapter)
 {
     CHECK_AND_RETURN_RET_LOG(adapter != nullptr, ERR_INVALID_HANDLE, "null RendererSinkAdapter");
 
-    IAudioRendererSink *audioRendererSink = static_cast<IAudioRendererSink *>(adapter->wapper);
+    IAudioRendererSink* audioRendererSink = static_cast<IAudioRendererSink*>(adapter->wapper);
     CHECK_AND_RETURN_RET_LOG(audioRendererSink != nullptr, ERR_INVALID_HANDLE, "null audioRendererSink");
     bool isInited = audioRendererSink->IsInited();
-    CHECK_AND_RETURN_RET_LOG(isInited, ERR_NOT_STARTED,
-        "audioRenderer Not Inited! Init the renderer first, Renderer Flush failed\n");
+    CHECK_AND_RETURN_RET_LOG(
+        isInited, ERR_NOT_STARTED, "audioRenderer Not Inited! Init the renderer first, Renderer Flush failed\n");
 
     return audioRendererSink->Flush();
 }
 
-int32_t IAudioRendererSinkReset(struct RendererSinkAdapter *adapter)
+int32_t IAudioRendererSinkReset(struct RendererSinkAdapter* adapter)
 {
     CHECK_AND_RETURN_RET_LOG(adapter != nullptr, ERR_INVALID_HANDLE, "null RendererSinkAdapter");
 
-    IAudioRendererSink *audioRendererSink = static_cast<IAudioRendererSink *>(adapter->wapper);
+    IAudioRendererSink* audioRendererSink = static_cast<IAudioRendererSink*>(adapter->wapper);
     CHECK_AND_RETURN_RET_LOG(audioRendererSink != nullptr, ERR_INVALID_HANDLE, "null audioRendererSink");
     bool isInited = audioRendererSink->IsInited();
-    CHECK_AND_RETURN_RET_LOG(isInited, ERR_NOT_STARTED,
-        "audioRenderer Not Inited! Init the renderer first, Renderer Reset failed\n");
+    CHECK_AND_RETURN_RET_LOG(
+        isInited, ERR_NOT_STARTED, "audioRenderer Not Inited! Init the renderer first, Renderer Reset failed\n");
 
     return audioRendererSink->Reset();
 }
 
-int32_t IAudioRendererSinkSetBufferSize(struct RendererSinkAdapter *adapter, uint32_t sizeMs)
+int32_t IAudioRendererSinkSetBufferSize(struct RendererSinkAdapter* adapter, uint32_t sizeMs)
 {
     CHECK_AND_RETURN_RET_LOG(adapter != nullptr, ERR_INVALID_HANDLE, "null RendererSinkAdapter");
 
-    IOffloadAudioRendererSink *audioRendererSink = static_cast<IOffloadAudioRendererSink *>(adapter->wapper);
+    IOffloadAudioRendererSink* audioRendererSink = static_cast<IOffloadAudioRendererSink*>(adapter->wapper);
     CHECK_AND_RETURN_RET_LOG(audioRendererSink != nullptr, ERR_INVALID_HANDLE, "null audioRendererSink");
     bool isInited = audioRendererSink->IsInited();
     CHECK_AND_RETURN_RET_LOG(isInited, ERR_NOT_STARTED,
@@ -308,83 +306,83 @@ int32_t IAudioRendererSinkSetBufferSize(struct RendererSinkAdapter *adapter, uin
     return audioRendererSink->SetBufferSize(sizeMs);
 }
 
-int32_t IAudioRendererSinkOffloadRunningLockInit(struct RendererSinkAdapter *adapter)
+int32_t IAudioRendererSinkOffloadRunningLockInit(struct RendererSinkAdapter* adapter)
 {
     CHECK_AND_RETURN_RET_LOG(adapter != nullptr, ERR_INVALID_HANDLE, "null RendererSinkAdapter");
 
-    IOffloadAudioRendererSink *audioRendererSink = static_cast<IOffloadAudioRendererSink *>(adapter->wapper);
+    IOffloadAudioRendererSink* audioRendererSink = static_cast<IOffloadAudioRendererSink*>(adapter->wapper);
     CHECK_AND_RETURN_RET_LOG(audioRendererSink != nullptr, ERR_INVALID_HANDLE, "null audioRendererSink");
     bool isInited = audioRendererSink->IsInited();
-    CHECK_AND_RETURN_RET_LOG(isInited, ERR_NOT_STARTED,
-        "audioRenderer Not Inited! Init the renderer first, Renderer Resume failed\n");
+    CHECK_AND_RETURN_RET_LOG(
+        isInited, ERR_NOT_STARTED, "audioRenderer Not Inited! Init the renderer first, Renderer Resume failed\n");
 
     return audioRendererSink->OffloadRunningLockInit();
 }
 
-int32_t IAudioRendererSinkOffloadRunningLockLock(struct RendererSinkAdapter *adapter)
+int32_t IAudioRendererSinkOffloadRunningLockLock(struct RendererSinkAdapter* adapter)
 {
     CHECK_AND_RETURN_RET_LOG(adapter != nullptr, ERR_INVALID_HANDLE, "null RendererSinkAdapter");
 
-    IOffloadAudioRendererSink *audioRendererSink = static_cast<IOffloadAudioRendererSink *>(adapter->wapper);
+    IOffloadAudioRendererSink* audioRendererSink = static_cast<IOffloadAudioRendererSink*>(adapter->wapper);
     CHECK_AND_RETURN_RET_LOG(audioRendererSink != nullptr, ERR_INVALID_HANDLE, "null audioRendererSink");
     bool isInited = audioRendererSink->IsInited();
-    CHECK_AND_RETURN_RET_LOG(isInited, ERR_NOT_STARTED,
-        "audioRenderer Not Inited! Init the renderer first, Renderer Resume failed\n");
+    CHECK_AND_RETURN_RET_LOG(
+        isInited, ERR_NOT_STARTED, "audioRenderer Not Inited! Init the renderer first, Renderer Resume failed\n");
 
     return audioRendererSink->OffloadRunningLockLock();
 }
 
-int32_t IAudioRendererSinkOffloadRunningLockUnlock(struct RendererSinkAdapter *adapter)
+int32_t IAudioRendererSinkOffloadRunningLockUnlock(struct RendererSinkAdapter* adapter)
 {
     CHECK_AND_RETURN_RET_LOG(adapter != nullptr, ERR_INVALID_HANDLE, "null RendererSinkAdapter");
 
-    IOffloadAudioRendererSink *audioRendererSink = static_cast<IOffloadAudioRendererSink *>(adapter->wapper);
+    IOffloadAudioRendererSink* audioRendererSink = static_cast<IOffloadAudioRendererSink*>(adapter->wapper);
     CHECK_AND_RETURN_RET_LOG(audioRendererSink != nullptr, ERR_INVALID_HANDLE, "null audioRendererSink");
     bool isInited = audioRendererSink->IsInited();
-    CHECK_AND_RETURN_RET_LOG(isInited, ERR_NOT_STARTED,
-        "audioRenderer Not Inited! Init the renderer first, Renderer Resume failed\n");
+    CHECK_AND_RETURN_RET_LOG(
+        isInited, ERR_NOT_STARTED, "audioRenderer Not Inited! Init the renderer first, Renderer Resume failed\n");
 
     return audioRendererSink->OffloadRunningLockUnlock();
 }
 
-int32_t IAudioRendererSinkSetPaPower(struct RendererSinkAdapter *adapter, int32_t flag)
+int32_t IAudioRendererSinkSetPaPower(struct RendererSinkAdapter* adapter, int32_t flag)
 {
     CHECK_AND_RETURN_RET_LOG(adapter != nullptr, ERR_INVALID_HANDLE, "null RendererSinkAdapter");
 
-    IAudioRendererSink *audioRendererSink = static_cast<IAudioRendererSink *>(adapter->wapper);
+    IAudioRendererSink* audioRendererSink = static_cast<IAudioRendererSink*>(adapter->wapper);
     CHECK_AND_RETURN_RET_LOG(audioRendererSink != nullptr, ERR_INVALID_HANDLE, "null audioRendererSink");
     bool isInited = audioRendererSink->IsInited();
-    CHECK_AND_RETURN_RET_LOG(isInited, ERR_NOT_STARTED,
-        "audioRenderer Not Inited! Init the renderer first, Renderer Resume failed\n");
+    CHECK_AND_RETURN_RET_LOG(
+        isInited, ERR_NOT_STARTED, "audioRenderer Not Inited! Init the renderer first, Renderer Resume failed\n");
 
     int32_t ret = audioRendererSink->SetPaPower(flag);
     return ret;
 }
 
-int32_t IAudioRendererSinkSetPriPaPower(struct RendererSinkAdapter *adapter)
+int32_t IAudioRendererSinkSetPriPaPower(struct RendererSinkAdapter* adapter)
 {
     CHECK_AND_RETURN_RET_LOG(adapter != nullptr, ERR_INVALID_HANDLE, "null RendererSinkAdapter");
 
-    IAudioRendererSink *audioRendererSink = static_cast<IAudioRendererSink *>(adapter->wapper);
+    IAudioRendererSink* audioRendererSink = static_cast<IAudioRendererSink*>(adapter->wapper);
     CHECK_AND_RETURN_RET_LOG(audioRendererSink != nullptr, ERR_INVALID_HANDLE, "null audioRendererSink");
     bool isInited = audioRendererSink->IsInited();
-    CHECK_AND_RETURN_RET_LOG(isInited, ERR_NOT_STARTED,
-        "audioRenderer Not Inited! Init the renderer first, Renderer Resume failed");
+    CHECK_AND_RETURN_RET_LOG(
+        isInited, ERR_NOT_STARTED, "audioRenderer Not Inited! Init the renderer first, Renderer Resume failed");
 
     int32_t ret = audioRendererSink->SetPriPaPower();
     return ret;
 }
 
-int32_t IAudioRendererSinkUpdateAppsUid(struct RendererSinkAdapter *adapter, const int32_t appsUid[MAX_MIX_CHANNELS],
-    const size_t size)
+int32_t IAudioRendererSinkUpdateAppsUid(
+    struct RendererSinkAdapter* adapter, const int32_t appsUid[MAX_MIX_CHANNELS], const size_t size)
 {
     CHECK_AND_RETURN_RET_LOG(adapter != nullptr, ERR_INVALID_HANDLE, "null RendererSinkAdapter");
 
-    IAudioRendererSink *audioRendererSink = static_cast<IAudioRendererSink *>(adapter->wapper);
+    IAudioRendererSink* audioRendererSink = static_cast<IAudioRendererSink*>(adapter->wapper);
     CHECK_AND_RETURN_RET_LOG(audioRendererSink != nullptr, ERR_INVALID_HANDLE, "null audioRendererSink");
     bool isInited = audioRendererSink->IsInited();
-    CHECK_AND_RETURN_RET_LOG(isInited, ERR_NOT_STARTED,
-        "audioRenderer Not Inited! Init the renderer first, Renderer Resume failed\n");
+    CHECK_AND_RETURN_RET_LOG(
+        isInited, ERR_NOT_STARTED, "audioRenderer Not Inited! Init the renderer first, Renderer Resume failed\n");
 
     int32_t ret = audioRendererSink->UpdateAppsUid(appsUid, size);
     return ret;

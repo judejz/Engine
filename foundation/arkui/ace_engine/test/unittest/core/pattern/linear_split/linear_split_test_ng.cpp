@@ -1162,7 +1162,7 @@ HWTEST_F(LinearSplitTestNg, LinearSplitPatternTest012, TestSize.Level1)
     model.SetResizable(SplitType::COLUMN_SPLIT, true);
     auto frameNode = AceType::DynamicCast<FrameNode>(ViewStackProcessor::GetInstance()->Finish());
     ASSERT_NE(frameNode, nullptr);
-    
+
     /**
      * @tc.steps: step2. Test FRC.
      */

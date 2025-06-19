@@ -115,13 +115,13 @@ HWTEST_F(CheckBoxContentModifierTestNG, CheckBoxContentModifierTest001, TestSize
      * @tc.steps: step3. make builderFunc
      */
     auto node = [](CheckBoxConfiguration config) -> RefPtr<FrameNode> {
-                EXPECT_EQ(NAME, config.name_);
-                EXPECT_EQ(SELECTED, config.selected_);
-                EXPECT_EQ(SELECTED, config.enabled_);
-                RefPtr<FrameNode> child =
-                    AceType::MakeRefPtr<FrameNode>("child", CHILD_NODE_ID, AceType::MakeRefPtr<Pattern>());
-                return child;
-            };
+        EXPECT_EQ(NAME, config.name_);
+        EXPECT_EQ(SELECTED, config.selected_);
+        EXPECT_EQ(SELECTED, config.enabled_);
+        RefPtr<FrameNode> child =
+            AceType::MakeRefPtr<FrameNode>("child", CHILD_NODE_ID, AceType::MakeRefPtr<Pattern>());
+        return child;
+    };
     /**
      * @tc.steps: step4. Set parameters to pattern builderFunc
      */
@@ -157,13 +157,13 @@ HWTEST_F(CheckBoxContentModifierTestNG, CheckBoxContentModifierTest002, TestSize
      * @tc.steps: step3. make builderFunc
      */
     auto node = [](CheckBoxConfiguration config) -> RefPtr<FrameNode> {
-                EXPECT_EQ(NAME, config.name_);
-                EXPECT_EQ(SELECTED, config.selected_);
-                EXPECT_EQ(UNSELECTED, config.enabled_);
-                RefPtr<FrameNode> child =
-                    AceType::MakeRefPtr<FrameNode>("child", CHILD_NODE_ID, AceType::MakeRefPtr<Pattern>());
-                return child;
-            };
+        EXPECT_EQ(NAME, config.name_);
+        EXPECT_EQ(SELECTED, config.selected_);
+        EXPECT_EQ(UNSELECTED, config.enabled_);
+        RefPtr<FrameNode> child =
+            AceType::MakeRefPtr<FrameNode>("child", CHILD_NODE_ID, AceType::MakeRefPtr<Pattern>());
+        return child;
+    };
     /**
      * @tc.steps: step4. Set parameters to pattern builderFunc
      */
@@ -199,13 +199,13 @@ HWTEST_F(CheckBoxContentModifierTestNG, CheckBoxContentModifierTest003, TestSize
      * @tc.steps: step3. make builderFunc
      */
     auto node = [](CheckBoxConfiguration config) -> RefPtr<FrameNode> {
-                EXPECT_EQ(NAME, config.name_);
-                EXPECT_EQ(SELECTED, config.selected_);
-                EXPECT_EQ(UNSELECTED, config.enabled_);
-                RefPtr<FrameNode> child =
-                    AceType::MakeRefPtr<FrameNode>("child", CHILD_NODE_ID, AceType::MakeRefPtr<Pattern>());
-                return child;
-            };
+        EXPECT_EQ(NAME, config.name_);
+        EXPECT_EQ(SELECTED, config.selected_);
+        EXPECT_EQ(UNSELECTED, config.enabled_);
+        RefPtr<FrameNode> child =
+            AceType::MakeRefPtr<FrameNode>("child", CHILD_NODE_ID, AceType::MakeRefPtr<Pattern>());
+        return child;
+    };
     /**
      * @tc.steps: step4. Set parameters to pattern builderFunc
      */
@@ -241,13 +241,13 @@ HWTEST_F(CheckBoxContentModifierTestNG, CheckBoxContentModifierTest004, TestSize
      * @tc.steps: step3. make builderFunc
      */
     auto node = [](CheckBoxConfiguration config) -> RefPtr<FrameNode> {
-                EXPECT_EQ(NAME, config.name_);
-                EXPECT_EQ(SELECTED, config.selected_);
-                EXPECT_EQ(SELECTED, config.enabled_);
-                RefPtr<FrameNode> child =
-                    AceType::MakeRefPtr<FrameNode>("child", CHILD_NODE_ID, AceType::MakeRefPtr<Pattern>());
-                return child;
-            };
+        EXPECT_EQ(NAME, config.name_);
+        EXPECT_EQ(SELECTED, config.selected_);
+        EXPECT_EQ(SELECTED, config.enabled_);
+        RefPtr<FrameNode> child =
+            AceType::MakeRefPtr<FrameNode>("child", CHILD_NODE_ID, AceType::MakeRefPtr<Pattern>());
+        return child;
+    };
     /**
      * @tc.steps: step4. Set parameters to pattern builderFunc
      */
@@ -283,13 +283,13 @@ HWTEST_F(CheckBoxContentModifierTestNG, CheckBoxContentModifierTest005, TestSize
      * @tc.steps: step3. make builderFunc
      */
     auto node = [](CheckBoxConfiguration config) -> RefPtr<FrameNode> {
-                EXPECT_EQ(NAME, config.name_);
-                EXPECT_EQ(SELECTED, config.selected_);
-                EXPECT_EQ(SELECTED, config.enabled_);
-                RefPtr<FrameNode> child =
-                    AceType::MakeRefPtr<FrameNode>("child", CHILD_NODE_ID, AceType::MakeRefPtr<Pattern>());
-                return child;
-            };
+        EXPECT_EQ(NAME, config.name_);
+        EXPECT_EQ(SELECTED, config.selected_);
+        EXPECT_EQ(SELECTED, config.enabled_);
+        RefPtr<FrameNode> child =
+            AceType::MakeRefPtr<FrameNode>("child", CHILD_NODE_ID, AceType::MakeRefPtr<Pattern>());
+        return child;
+    };
     /**
      * @tc.steps: step4. Set parameters to pattern builderFunc
      */
@@ -325,13 +325,13 @@ HWTEST_F(CheckBoxContentModifierTestNG, CheckBoxContentModifierTest006, TestSize
      * @tc.steps: step3. make builderFunc
      */
     auto node = [](CheckBoxConfiguration config) -> RefPtr<FrameNode> {
-                EXPECT_EQ(NAME, config.name_);
-                EXPECT_EQ(SELECTED, config.selected_);
-                EXPECT_EQ(SELECTED, config.enabled_);
-                RefPtr<FrameNode> child =
-                    AceType::MakeRefPtr<FrameNode>("child", CHILD_NODE_ID, AceType::MakeRefPtr<Pattern>());
-                return child;
-            };
+        EXPECT_EQ(NAME, config.name_);
+        EXPECT_EQ(SELECTED, config.selected_);
+        EXPECT_EQ(SELECTED, config.enabled_);
+        RefPtr<FrameNode> child =
+            AceType::MakeRefPtr<FrameNode>("child", CHILD_NODE_ID, AceType::MakeRefPtr<Pattern>());
+        return child;
+    };
     /**
      * @tc.steps: step4. Set parameters to pattern builderFunc
      */
@@ -367,13 +367,13 @@ HWTEST_F(CheckBoxContentModifierTestNG, CheckBoxContentModifierTest007, TestSize
      * @tc.steps: step3. make builderFunc
      */
     auto node = [](CheckBoxConfiguration config) -> RefPtr<FrameNode> {
-                EXPECT_EQ(NAME, config.name_);
-                EXPECT_EQ(UNSELECTED, config.selected_);
-                EXPECT_EQ(SELECTED, config.enabled_);
-                RefPtr<FrameNode> child =
-                    AceType::MakeRefPtr<FrameNode>("child", CHILD_NODE_ID, AceType::MakeRefPtr<Pattern>());
-                return child;
-            };
+        EXPECT_EQ(NAME, config.name_);
+        EXPECT_EQ(UNSELECTED, config.selected_);
+        EXPECT_EQ(SELECTED, config.enabled_);
+        RefPtr<FrameNode> child =
+            AceType::MakeRefPtr<FrameNode>("child", CHILD_NODE_ID, AceType::MakeRefPtr<Pattern>());
+        return child;
+    };
     /**
      * @tc.steps: step4. Set parameters to pattern builderFunc
      */
@@ -409,14 +409,14 @@ HWTEST_F(CheckBoxContentModifierTestNG, CheckBoxContentModifierTest008, TestSize
      * @tc.steps: step3. make builderFunc
      */
     auto node = [](CheckBoxConfiguration config) -> RefPtr<FrameNode> {
-                EXPECT_EQ(NAME, config.name_);
-                EXPECT_EQ(SELECTED, config.selected_);
-                EXPECT_EQ(SELECTED, config.enabled_);
-                RefPtr<FrameNode> child =
-                    AceType::MakeRefPtr<FrameNode>("child", CHILD_NODE_ID, AceType::MakeRefPtr<Pattern>());
-                return child;
-            };
-    
+        EXPECT_EQ(NAME, config.name_);
+        EXPECT_EQ(SELECTED, config.selected_);
+        EXPECT_EQ(SELECTED, config.enabled_);
+        RefPtr<FrameNode> child =
+            AceType::MakeRefPtr<FrameNode>("child", CHILD_NODE_ID, AceType::MakeRefPtr<Pattern>());
+        return child;
+    };
+
     /**
      * @tc.steps: step4. Set parameters to pattern builderFunc
      */
@@ -452,14 +452,14 @@ HWTEST_F(CheckBoxContentModifierTestNG, CheckBoxContentModifierTest009, TestSize
      * @tc.steps: step3. make builderFunc
      */
     auto node = [](CheckBoxConfiguration config) -> RefPtr<FrameNode> {
-                EXPECT_EQ(NAME, config.name_);
-                EXPECT_EQ(SELECTED, config.selected_);
-                EXPECT_EQ(SELECTED, config.enabled_);
-                RefPtr<FrameNode> child =
-                    AceType::MakeRefPtr<FrameNode>("child", CHILD_NODE_ID, AceType::MakeRefPtr<Pattern>());
-                return child;
-            };
-    
+        EXPECT_EQ(NAME, config.name_);
+        EXPECT_EQ(SELECTED, config.selected_);
+        EXPECT_EQ(SELECTED, config.enabled_);
+        RefPtr<FrameNode> child =
+            AceType::MakeRefPtr<FrameNode>("child", CHILD_NODE_ID, AceType::MakeRefPtr<Pattern>());
+        return child;
+    };
+
     /**
      * @tc.steps: step4. Set parameters to pattern builderFunc
      */
@@ -495,13 +495,13 @@ HWTEST_F(CheckBoxContentModifierTestNG, CheckBoxContentModifierTest010, TestSize
      * @tc.steps: step3. make builderFunc
      */
     auto node = [](CheckBoxConfiguration config) -> RefPtr<FrameNode> {
-                EXPECT_EQ(NAME, config.name_);
-                EXPECT_EQ(SELECTED, config.selected_);
-                EXPECT_EQ(SELECTED, config.enabled_);
-                RefPtr<FrameNode> child =
-                    AceType::MakeRefPtr<FrameNode>("child", CHILD_NODE_ID, AceType::MakeRefPtr<Pattern>());
-                return child;
-            };
+        EXPECT_EQ(NAME, config.name_);
+        EXPECT_EQ(SELECTED, config.selected_);
+        EXPECT_EQ(SELECTED, config.enabled_);
+        RefPtr<FrameNode> child =
+            AceType::MakeRefPtr<FrameNode>("child", CHILD_NODE_ID, AceType::MakeRefPtr<Pattern>());
+        return child;
+    };
     /**
      * @tc.steps: step4. Set parameters to pattern builderFunc
      */
@@ -537,13 +537,13 @@ HWTEST_F(CheckBoxContentModifierTestNG, CheckBoxContentModifierTest011, TestSize
      * @tc.steps: step3. make builderFunc
      */
     auto node = [](CheckBoxConfiguration config) -> RefPtr<FrameNode> {
-                EXPECT_EQ(NAME, config.name_);
-                EXPECT_EQ(SELECTED, config.selected_);
-                EXPECT_EQ(SELECTED, config.enabled_);
-                RefPtr<FrameNode> child =
-                    AceType::MakeRefPtr<FrameNode>("child", CHILD_NODE_ID, AceType::MakeRefPtr<Pattern>());
-                return child;
-            };
+        EXPECT_EQ(NAME, config.name_);
+        EXPECT_EQ(SELECTED, config.selected_);
+        EXPECT_EQ(SELECTED, config.enabled_);
+        RefPtr<FrameNode> child =
+            AceType::MakeRefPtr<FrameNode>("child", CHILD_NODE_ID, AceType::MakeRefPtr<Pattern>());
+        return child;
+    };
     /**
      * @tc.steps: step4. Set parameters to pattern builderFunc
      */
@@ -579,13 +579,13 @@ HWTEST_F(CheckBoxContentModifierTestNG, CheckBoxContentModifierTest012, TestSize
      * @tc.steps: step3. make builderFunc
      */
     auto node = [](CheckBoxConfiguration config) -> RefPtr<FrameNode> {
-                EXPECT_EQ(NAME, config.name_);
-                EXPECT_EQ(SELECTED, config.selected_);
-                EXPECT_EQ(SELECTED, config.enabled_);
-                RefPtr<FrameNode> child =
-                    AceType::MakeRefPtr<FrameNode>("child", CHILD_NODE_ID, AceType::MakeRefPtr<Pattern>());
-                return child;
-            };
+        EXPECT_EQ(NAME, config.name_);
+        EXPECT_EQ(SELECTED, config.selected_);
+        EXPECT_EQ(SELECTED, config.enabled_);
+        RefPtr<FrameNode> child =
+            AceType::MakeRefPtr<FrameNode>("child", CHILD_NODE_ID, AceType::MakeRefPtr<Pattern>());
+        return child;
+    };
     /**
      * @tc.steps: step4. Set parameters to pattern builderFunc
      */
@@ -796,13 +796,13 @@ HWTEST_F(CheckBoxContentModifierTestNG, CheckBoxContentModifierTest018, TestSize
      * @tc.steps: step3. Make builderFunc
      */
     auto node = [](CheckBoxConfiguration config) -> RefPtr<FrameNode> {
-                EXPECT_EQ(NAME, config.name_);
-                EXPECT_EQ(SELECTED, config.selected_);
-                EXPECT_EQ(SELECTED, config.enabled_);
-                RefPtr<FrameNode> child =
-                    AceType::MakeRefPtr<FrameNode>("child", CHILD_NODE_ID, AceType::MakeRefPtr<Pattern>());
-                return child;
-            };
+        EXPECT_EQ(NAME, config.name_);
+        EXPECT_EQ(SELECTED, config.selected_);
+        EXPECT_EQ(SELECTED, config.enabled_);
+        RefPtr<FrameNode> child =
+            AceType::MakeRefPtr<FrameNode>("child", CHILD_NODE_ID, AceType::MakeRefPtr<Pattern>());
+        return child;
+    };
     /**
      * @tc.steps: step4. Set parameters to pattern builderFunc
      */
@@ -843,13 +843,13 @@ HWTEST_F(CheckBoxContentModifierTestNG, CheckBoxContentModifierTest019, TestSize
      * @tc.steps: step3. Make builderFunc
      */
     auto node = [](CheckBoxConfiguration config) -> RefPtr<FrameNode> {
-                EXPECT_EQ(NAME, config.name_);
-                EXPECT_EQ(SELECTED, config.selected_);
-                EXPECT_EQ(SELECTED, config.enabled_);
-                RefPtr<FrameNode> child =
-                    AceType::MakeRefPtr<FrameNode>("child", CHILD_NODE_ID, AceType::MakeRefPtr<Pattern>());
-                return child;
-            };
+        EXPECT_EQ(NAME, config.name_);
+        EXPECT_EQ(SELECTED, config.selected_);
+        EXPECT_EQ(SELECTED, config.enabled_);
+        RefPtr<FrameNode> child =
+            AceType::MakeRefPtr<FrameNode>("child", CHILD_NODE_ID, AceType::MakeRefPtr<Pattern>());
+        return child;
+    };
     /**
      * @tc.steps: step4. Set parameters to pattern builderFunc,
      * do not build node
@@ -890,13 +890,13 @@ HWTEST_F(CheckBoxContentModifierTestNG, CheckBoxContentModifierTest020, TestSize
      * @tc.steps: step3. Make builderFunc
      */
     auto node = [](CheckBoxConfiguration config) -> RefPtr<FrameNode> {
-                EXPECT_EQ(NAME, config.name_);
-                EXPECT_EQ(SELECTED, config.selected_);
-                EXPECT_EQ(SELECTED, config.enabled_);
-                RefPtr<FrameNode> child =
-                    AceType::MakeRefPtr<FrameNode>("child", CHILD_NODE_ID, AceType::MakeRefPtr<Pattern>());
-                return child;
-            };
+        EXPECT_EQ(NAME, config.name_);
+        EXPECT_EQ(SELECTED, config.selected_);
+        EXPECT_EQ(SELECTED, config.enabled_);
+        RefPtr<FrameNode> child =
+            AceType::MakeRefPtr<FrameNode>("child", CHILD_NODE_ID, AceType::MakeRefPtr<Pattern>());
+        return child;
+    };
     /**
      * @tc.steps: step4. Set parameters to pattern builderFunc
      */
@@ -940,13 +940,13 @@ HWTEST_F(CheckBoxContentModifierTestNG, CheckBoxContentModifierTest021, TestSize
      * @tc.steps: step3. Make builderFunc
      */
     auto node = [](CheckBoxConfiguration config) -> RefPtr<FrameNode> {
-                EXPECT_EQ(NAME, config.name_);
-                EXPECT_EQ(SELECTED, config.selected_);
-                EXPECT_EQ(SELECTED, config.enabled_);
-                RefPtr<FrameNode> child =
-                    AceType::MakeRefPtr<FrameNode>("child", CHILD_NODE_ID, AceType::MakeRefPtr<Pattern>());
-                return child;
-            };
+        EXPECT_EQ(NAME, config.name_);
+        EXPECT_EQ(SELECTED, config.selected_);
+        EXPECT_EQ(SELECTED, config.enabled_);
+        RefPtr<FrameNode> child =
+            AceType::MakeRefPtr<FrameNode>("child", CHILD_NODE_ID, AceType::MakeRefPtr<Pattern>());
+        return child;
+    };
     /**
      * @tc.steps: step4. Set parameters to pattern builderFunc
      */
@@ -990,13 +990,12 @@ HWTEST_F(CheckBoxContentModifierTestNG, CheckBoxContentModifierTest022, TestSize
      * @tc.steps: step3. Make builderFunc
      */
     auto node = [](CheckBoxConfiguration config) -> RefPtr<FrameNode> {
-                EXPECT_EQ(NAME, config.name_);
-                EXPECT_EQ(SELECTED, config.selected_);
-                EXPECT_EQ(SELECTED, config.enabled_);
-                RefPtr<FrameNode> child =
-                    AceType::MakeRefPtr<FrameNode>("child", 1, AceType::MakeRefPtr<Pattern>());
-                return child;
-            };
+        EXPECT_EQ(NAME, config.name_);
+        EXPECT_EQ(SELECTED, config.selected_);
+        EXPECT_EQ(SELECTED, config.enabled_);
+        RefPtr<FrameNode> child = AceType::MakeRefPtr<FrameNode>("child", 1, AceType::MakeRefPtr<Pattern>());
+        return child;
+    };
     /**
      * @tc.steps: step4. Set parameters to pattern builderFunc
      */
@@ -1040,13 +1039,13 @@ HWTEST_F(CheckBoxContentModifierTestNG, CheckBoxContentModifierTest023, TestSize
      * @tc.steps: step3. Make builderFunc
      */
     auto node = [](CheckBoxConfiguration config) -> RefPtr<FrameNode> {
-                EXPECT_EQ(NAME, config.name_);
-                EXPECT_EQ(SELECTED, config.selected_);
-                EXPECT_EQ(SELECTED, config.enabled_);
-                RefPtr<FrameNode> child =
-                    AceType::MakeRefPtr<FrameNode>("child", NEGATIVE_CHILD_NODE_ID, AceType::MakeRefPtr<Pattern>());
-                return child;
-            };
+        EXPECT_EQ(NAME, config.name_);
+        EXPECT_EQ(SELECTED, config.selected_);
+        EXPECT_EQ(SELECTED, config.enabled_);
+        RefPtr<FrameNode> child =
+            AceType::MakeRefPtr<FrameNode>("child", NEGATIVE_CHILD_NODE_ID, AceType::MakeRefPtr<Pattern>());
+        return child;
+    };
     /**
      * @tc.steps: step4. Set parameters to pattern builderFunc
      */
@@ -1090,13 +1089,12 @@ HWTEST_F(CheckBoxContentModifierTestNG, CheckBoxContentModifierTest024, TestSize
      * @tc.steps: step3. Make builderFunc
      */
     auto node = [](CheckBoxConfiguration config) -> RefPtr<FrameNode> {
-                EXPECT_EQ(NAME, config.name_);
-                EXPECT_EQ(SELECTED, config.selected_);
-                EXPECT_EQ(SELECTED, config.enabled_);
-                RefPtr<FrameNode> child =
-                    AceType::MakeRefPtr<FrameNode>("child", 0, AceType::MakeRefPtr<Pattern>());
-                return child;
-            };
+        EXPECT_EQ(NAME, config.name_);
+        EXPECT_EQ(SELECTED, config.selected_);
+        EXPECT_EQ(SELECTED, config.enabled_);
+        RefPtr<FrameNode> child = AceType::MakeRefPtr<FrameNode>("child", 0, AceType::MakeRefPtr<Pattern>());
+        return child;
+    };
     /**
      * @tc.steps: step4. Set parameters to pattern builderFunc
      */
@@ -1140,13 +1138,12 @@ HWTEST_F(CheckBoxContentModifierTestNG, CheckBoxContentModifierTest025, TestSize
      * @tc.steps: step3. Make builderFunc
      */
     auto node = [](CheckBoxConfiguration config) -> RefPtr<FrameNode> {
-                EXPECT_EQ(NAME, config.name_);
-                EXPECT_EQ(SELECTED, config.selected_);
-                EXPECT_EQ(SELECTED, config.enabled_);
-                RefPtr<FrameNode> child =
-                    AceType::MakeRefPtr<FrameNode>("child", BIG_INT, AceType::MakeRefPtr<Pattern>());
-                return child;
-            };
+        EXPECT_EQ(NAME, config.name_);
+        EXPECT_EQ(SELECTED, config.selected_);
+        EXPECT_EQ(SELECTED, config.enabled_);
+        RefPtr<FrameNode> child = AceType::MakeRefPtr<FrameNode>("child", BIG_INT, AceType::MakeRefPtr<Pattern>());
+        return child;
+    };
     /**
      * @tc.steps: step4. Set parameters to pattern builderFunc
      */
@@ -1190,13 +1187,13 @@ HWTEST_F(CheckBoxContentModifierTestNG, CheckBoxContentModifierTest026, TestSize
      * @tc.steps: step3. Make builderFunc
      */
     auto node = [](CheckBoxConfiguration config) -> RefPtr<FrameNode> {
-                EXPECT_EQ(NAME, config.name_);
-                EXPECT_EQ(SELECTED, config.selected_);
-                EXPECT_EQ(SELECTED, config.enabled_);
-                RefPtr<FrameNode> child =
-                    AceType::MakeRefPtr<FrameNode>("child", NEGATIVE_BIG_INT, AceType::MakeRefPtr<Pattern>());
-                return child;
-            };
+        EXPECT_EQ(NAME, config.name_);
+        EXPECT_EQ(SELECTED, config.selected_);
+        EXPECT_EQ(SELECTED, config.enabled_);
+        RefPtr<FrameNode> child =
+            AceType::MakeRefPtr<FrameNode>("child", NEGATIVE_BIG_INT, AceType::MakeRefPtr<Pattern>());
+        return child;
+    };
     /**
      * @tc.steps: step4. Set parameters to pattern builderFunc
      */
@@ -1240,14 +1237,13 @@ HWTEST_F(CheckBoxContentModifierTestNG, CheckBoxContentModifierTest027, TestSize
      * @tc.steps: step3. Make builderFunc
      */
     auto node = [](CheckBoxConfiguration config) -> RefPtr<FrameNode> {
-                EXPECT_EQ(NAME, config.name_);
-                EXPECT_EQ(SELECTED, config.selected_);
-                EXPECT_EQ(SELECTED, config.enabled_);
-                RefPtr<FrameNode> child =
-                    AceType::MakeRefPtr<FrameNode>("", CHILD_NODE_ID, AceType::MakeRefPtr<Pattern>());
-                return child;
-            };
-    
+        EXPECT_EQ(NAME, config.name_);
+        EXPECT_EQ(SELECTED, config.selected_);
+        EXPECT_EQ(SELECTED, config.enabled_);
+        RefPtr<FrameNode> child = AceType::MakeRefPtr<FrameNode>("", CHILD_NODE_ID, AceType::MakeRefPtr<Pattern>());
+        return child;
+    };
+
     /**
      * @tc.steps: step4. Set parameters to pattern builderFunc
      */
@@ -1291,13 +1287,13 @@ HWTEST_F(CheckBoxContentModifierTestNG, CheckBoxContentModifierTest028, TestSize
      * @tc.steps: step3. Make builderFunc
      */
     auto node = [](CheckBoxConfiguration config) -> RefPtr<FrameNode> {
-                EXPECT_EQ(NAME, config.name_);
-                EXPECT_EQ(SELECTED, config.selected_);
-                EXPECT_EQ(SELECTED, config.enabled_);
-                RefPtr<FrameNode> child =
-                    AceType::MakeRefPtr<FrameNode>("child", CHILD_NODE_ID, AceType::MakeRefPtr<Pattern>());
-                return child;
-            };
+        EXPECT_EQ(NAME, config.name_);
+        EXPECT_EQ(SELECTED, config.selected_);
+        EXPECT_EQ(SELECTED, config.enabled_);
+        RefPtr<FrameNode> child =
+            AceType::MakeRefPtr<FrameNode>("child", CHILD_NODE_ID, AceType::MakeRefPtr<Pattern>());
+        return child;
+    };
     /**
      * @tc.steps: step4. Set parameters to checkBoxModelNG builderFunc
      */
@@ -1411,13 +1407,13 @@ HWTEST_F(CheckBoxContentModifierTestNG, CheckBoxContentModifierTest031, TestSize
      * @tc.steps: step3. Make builderFunc
      */
     auto node = [](CheckBoxConfiguration config) -> RefPtr<FrameNode> {
-                EXPECT_EQ(NAME, config.name_);
-                EXPECT_EQ(SELECTED, config.selected_);
-                EXPECT_EQ(SELECTED, config.enabled_);
-                RefPtr<FrameNode> child =
-                    AceType::MakeRefPtr<FrameNode>("child", CHILD_NODE_ID, AceType::MakeRefPtr<Pattern>());
-                return child;
-            };
+        EXPECT_EQ(NAME, config.name_);
+        EXPECT_EQ(SELECTED, config.selected_);
+        EXPECT_EQ(SELECTED, config.enabled_);
+        RefPtr<FrameNode> child =
+            AceType::MakeRefPtr<FrameNode>("child", CHILD_NODE_ID, AceType::MakeRefPtr<Pattern>());
+        return child;
+    };
     /**
      * @tc.steps: step4. Set parameters to checkBoxModelNG builderFunc
      */
@@ -1474,13 +1470,13 @@ HWTEST_F(CheckBoxContentModifierTestNG, CheckBoxContentModifierTest032, TestSize
      * @tc.steps: step3. Make builderFunc
      */
     auto node = [](CheckBoxConfiguration config) -> RefPtr<FrameNode> {
-                EXPECT_EQ(NAME, config.name_);
-                EXPECT_EQ(SELECTED, config.selected_);
-                EXPECT_EQ(SELECTED, config.enabled_);
-                RefPtr<FrameNode> child =
-                    AceType::MakeRefPtr<FrameNode>("child", CHILD_NODE_ID, AceType::MakeRefPtr<Pattern>());
-                return child;
-            };
+        EXPECT_EQ(NAME, config.name_);
+        EXPECT_EQ(SELECTED, config.selected_);
+        EXPECT_EQ(SELECTED, config.enabled_);
+        RefPtr<FrameNode> child =
+            AceType::MakeRefPtr<FrameNode>("child", CHILD_NODE_ID, AceType::MakeRefPtr<Pattern>());
+        return child;
+    };
     /**
      * @tc.steps: step4. Set parameters to checkBoxModelNG builderFunc
      */
@@ -1536,12 +1532,12 @@ HWTEST_F(CheckBoxContentModifierTestNG, CheckBoxContentModifierTest033, TestSize
      * @tc.steps: step3. Make builderFunc
      */
     auto node = [](CheckBoxConfiguration config) -> RefPtr<FrameNode> {
-                EXPECT_EQ(NAME, config.name_);
-                EXPECT_EQ(SELECTED, config.enabled_);
-                RefPtr<FrameNode> child =
-                    AceType::MakeRefPtr<FrameNode>("child", CHILD_NODE_ID, AceType::MakeRefPtr<Pattern>());
-                return child;
-            };
+        EXPECT_EQ(NAME, config.name_);
+        EXPECT_EQ(SELECTED, config.enabled_);
+        RefPtr<FrameNode> child =
+            AceType::MakeRefPtr<FrameNode>("child", CHILD_NODE_ID, AceType::MakeRefPtr<Pattern>());
+        return child;
+    };
     /**
      * @tc.steps: step4. Set parameters to checkBoxModelNG builderFunc
      */
@@ -1603,12 +1599,12 @@ HWTEST_F(CheckBoxContentModifierTestNG, CheckBoxContentModifierTest034, TestSize
      * @tc.steps: step3. Make builderFunc
      */
     auto node = [](CheckBoxConfiguration config) -> RefPtr<FrameNode> {
-                EXPECT_EQ(NAME, config.name_);
-                EXPECT_EQ(SELECTED, config.enabled_);
-                RefPtr<FrameNode> child =
-                    AceType::MakeRefPtr<FrameNode>("child", CHILD_NODE_ID, AceType::MakeRefPtr<Pattern>());
-                return child;
-            };
+        EXPECT_EQ(NAME, config.name_);
+        EXPECT_EQ(SELECTED, config.enabled_);
+        RefPtr<FrameNode> child =
+            AceType::MakeRefPtr<FrameNode>("child", CHILD_NODE_ID, AceType::MakeRefPtr<Pattern>());
+        return child;
+    };
     /**
      * @tc.steps: step4. Set parameters to checkBoxModelNG builderFunc
      */
@@ -1670,12 +1666,12 @@ HWTEST_F(CheckBoxContentModifierTestNG, CheckBoxContentModifierTest035, TestSize
      * @tc.steps: step3. Make builderFunc
      */
     auto node = [](CheckBoxConfiguration config) -> RefPtr<FrameNode> {
-                EXPECT_EQ(NAME, config.name_);
-                EXPECT_EQ(SELECTED, config.enabled_);
-                RefPtr<FrameNode> child =
-                    AceType::MakeRefPtr<FrameNode>("child", CHILD_NODE_ID, AceType::MakeRefPtr<Pattern>());
-                return child;
-            };
+        EXPECT_EQ(NAME, config.name_);
+        EXPECT_EQ(SELECTED, config.enabled_);
+        RefPtr<FrameNode> child =
+            AceType::MakeRefPtr<FrameNode>("child", CHILD_NODE_ID, AceType::MakeRefPtr<Pattern>());
+        return child;
+    };
     /**
      * @tc.steps: step4. Set parameters to checkBoxModelNG builderFunc
      */
@@ -1737,12 +1733,12 @@ HWTEST_F(CheckBoxContentModifierTestNG, CheckBoxContentModifierTest036, TestSize
      * @tc.steps: step3. Make builderFunc
      */
     auto node = [](CheckBoxConfiguration config) -> RefPtr<FrameNode> {
-                EXPECT_EQ(NAME, config.name_);
-                EXPECT_EQ(SELECTED, config.enabled_);
-                RefPtr<FrameNode> child =
-                    AceType::MakeRefPtr<FrameNode>("child", CHILD_NODE_ID, AceType::MakeRefPtr<Pattern>());
-                return child;
-            };
+        EXPECT_EQ(NAME, config.name_);
+        EXPECT_EQ(SELECTED, config.enabled_);
+        RefPtr<FrameNode> child =
+            AceType::MakeRefPtr<FrameNode>("child", CHILD_NODE_ID, AceType::MakeRefPtr<Pattern>());
+        return child;
+    };
     /**
      * @tc.steps: step4. Set parameters to checkBoxModelNG builderFunc
      */
@@ -1804,12 +1800,12 @@ HWTEST_F(CheckBoxContentModifierTestNG, CheckBoxContentModifierTest037, TestSize
      * @tc.steps: step3. Make builderFunc
      */
     auto node = [](CheckBoxConfiguration config) -> RefPtr<FrameNode> {
-                EXPECT_EQ(NAME, config.name_);
-                EXPECT_EQ(SELECTED, config.enabled_);
-                RefPtr<FrameNode> child =
-                    AceType::MakeRefPtr<FrameNode>("child", CHILD_NODE_ID, AceType::MakeRefPtr<Pattern>());
-                return child;
-            };
+        EXPECT_EQ(NAME, config.name_);
+        EXPECT_EQ(SELECTED, config.enabled_);
+        RefPtr<FrameNode> child =
+            AceType::MakeRefPtr<FrameNode>("child", CHILD_NODE_ID, AceType::MakeRefPtr<Pattern>());
+        return child;
+    };
     /**
      * @tc.steps: step4. Set parameters to checkBoxModelNG builderFunc
      */
@@ -1871,12 +1867,12 @@ HWTEST_F(CheckBoxContentModifierTestNG, CheckBoxContentModifierTest038, TestSize
      * @tc.steps: step3. Make builderFunc
      */
     auto node = [](CheckBoxConfiguration config) -> RefPtr<FrameNode> {
-                EXPECT_EQ(NAME, config.name_);
-                EXPECT_EQ(SELECTED, config.enabled_);
-                RefPtr<FrameNode> child =
-                    AceType::MakeRefPtr<FrameNode>("child", CHILD_NODE_ID, AceType::MakeRefPtr<Pattern>());
-                return child;
-            };
+        EXPECT_EQ(NAME, config.name_);
+        EXPECT_EQ(SELECTED, config.enabled_);
+        RefPtr<FrameNode> child =
+            AceType::MakeRefPtr<FrameNode>("child", CHILD_NODE_ID, AceType::MakeRefPtr<Pattern>());
+        return child;
+    };
     /**
      * @tc.steps: step4. Set parameters to checkBoxModelNG builderFunc
      */
@@ -1938,12 +1934,12 @@ HWTEST_F(CheckBoxContentModifierTestNG, CheckBoxContentModifierTest039, TestSize
      * @tc.steps: step3. Make builderFunc
      */
     auto node = [](CheckBoxConfiguration config) -> RefPtr<FrameNode> {
-                EXPECT_EQ(NAME, config.name_);
-                EXPECT_EQ(SELECTED, config.enabled_);
-                RefPtr<FrameNode> child =
-                    AceType::MakeRefPtr<FrameNode>("child", CHILD_NODE_ID, AceType::MakeRefPtr<Pattern>());
-                return child;
-            };
+        EXPECT_EQ(NAME, config.name_);
+        EXPECT_EQ(SELECTED, config.enabled_);
+        RefPtr<FrameNode> child =
+            AceType::MakeRefPtr<FrameNode>("child", CHILD_NODE_ID, AceType::MakeRefPtr<Pattern>());
+        return child;
+    };
     /**
      * @tc.steps: step4. Set parameters to checkBoxModelNG builderFunc
      */
@@ -2180,12 +2176,12 @@ HWTEST_F(CheckBoxContentModifierTestNG, CheckBoxContentModifierTest045, TestSize
      * @tc.steps: step3. Make builderFunc
      */
     auto node = [](CheckBoxConfiguration config) -> RefPtr<FrameNode> {
-                EXPECT_EQ(NAME, config.name_);
-                EXPECT_EQ(SELECTED, config.enabled_);
-                RefPtr<FrameNode> child =
-                    AceType::MakeRefPtr<FrameNode>("child", CHILD_NODE_ID, AceType::MakeRefPtr<Pattern>());
-                return child;
-            };
+        EXPECT_EQ(NAME, config.name_);
+        EXPECT_EQ(SELECTED, config.enabled_);
+        RefPtr<FrameNode> child =
+            AceType::MakeRefPtr<FrameNode>("child", CHILD_NODE_ID, AceType::MakeRefPtr<Pattern>());
+        return child;
+    };
     /**
      * @tc.steps: step4. Set parameters to checkBoxModelNG builderFunc
      */
@@ -2247,12 +2243,12 @@ HWTEST_F(CheckBoxContentModifierTestNG, CheckBoxContentModifierTest046, TestSize
      * @tc.steps: step3. Make builderFunc
      */
     auto node = [](CheckBoxConfiguration config) -> RefPtr<FrameNode> {
-                EXPECT_EQ(NAME, config.name_);
-                EXPECT_EQ(SELECTED, config.enabled_);
-                RefPtr<FrameNode> child =
-                    AceType::MakeRefPtr<FrameNode>("child", CHILD_NODE_ID, AceType::MakeRefPtr<Pattern>());
-                return child;
-            };
+        EXPECT_EQ(NAME, config.name_);
+        EXPECT_EQ(SELECTED, config.enabled_);
+        RefPtr<FrameNode> child =
+            AceType::MakeRefPtr<FrameNode>("child", CHILD_NODE_ID, AceType::MakeRefPtr<Pattern>());
+        return child;
+    };
     /**
      * @tc.steps: step4. Set parameters to checkBoxModelNG builderFunc
      */
@@ -2314,12 +2310,12 @@ HWTEST_F(CheckBoxContentModifierTestNG, CheckBoxContentModifierTest047, TestSize
      * @tc.steps: step3. Make builderFunc
      */
     auto node = [](CheckBoxConfiguration config) -> RefPtr<FrameNode> {
-                EXPECT_EQ(NAME, config.name_);
-                EXPECT_EQ(SELECTED, config.enabled_);
-                RefPtr<FrameNode> child =
-                    AceType::MakeRefPtr<FrameNode>("child", CHILD_NODE_ID, AceType::MakeRefPtr<Pattern>());
-                return child;
-            };
+        EXPECT_EQ(NAME, config.name_);
+        EXPECT_EQ(SELECTED, config.enabled_);
+        RefPtr<FrameNode> child =
+            AceType::MakeRefPtr<FrameNode>("child", CHILD_NODE_ID, AceType::MakeRefPtr<Pattern>());
+        return child;
+    };
     /**
      * @tc.steps: step4. Set parameters to checkBoxModelNG builderFunc
      */
@@ -2381,12 +2377,12 @@ HWTEST_F(CheckBoxContentModifierTestNG, CheckBoxContentModifierTest048, TestSize
      * @tc.steps: step3. Make builderFunc
      */
     auto node = [](CheckBoxConfiguration config) -> RefPtr<FrameNode> {
-                EXPECT_EQ(NAME, config.name_);
-                EXPECT_EQ(SELECTED, config.enabled_);
-                RefPtr<FrameNode> child =
-                    AceType::MakeRefPtr<FrameNode>("child", CHILD_NODE_ID, AceType::MakeRefPtr<Pattern>());
-                return child;
-            };
+        EXPECT_EQ(NAME, config.name_);
+        EXPECT_EQ(SELECTED, config.enabled_);
+        RefPtr<FrameNode> child =
+            AceType::MakeRefPtr<FrameNode>("child", CHILD_NODE_ID, AceType::MakeRefPtr<Pattern>());
+        return child;
+    };
     /**
      * @tc.steps: step4. Set parameters to checkBoxModelNG builderFunc
      */
@@ -2448,12 +2444,12 @@ HWTEST_F(CheckBoxContentModifierTestNG, CheckBoxContentModifierTest049, TestSize
      * @tc.steps: step3. Make builderFunc
      */
     auto node = [](CheckBoxConfiguration config) -> RefPtr<FrameNode> {
-                EXPECT_EQ(NAME, config.name_);
-                EXPECT_EQ(SELECTED, config.enabled_);
-                RefPtr<FrameNode> child =
-                    AceType::MakeRefPtr<FrameNode>("child", CHILD_NODE_ID, AceType::MakeRefPtr<Pattern>());
-                return child;
-            };
+        EXPECT_EQ(NAME, config.name_);
+        EXPECT_EQ(SELECTED, config.enabled_);
+        RefPtr<FrameNode> child =
+            AceType::MakeRefPtr<FrameNode>("child", CHILD_NODE_ID, AceType::MakeRefPtr<Pattern>());
+        return child;
+    };
     /**
      * @tc.steps: step4. Set parameters to checkBoxModelNG builderFunc
      */
@@ -2515,12 +2511,12 @@ HWTEST_F(CheckBoxContentModifierTestNG, CheckBoxContentModifierTest050, TestSize
      * @tc.steps: step3. Make builderFunc
      */
     auto node = [](CheckBoxConfiguration config) -> RefPtr<FrameNode> {
-                EXPECT_EQ(NAME, config.name_);
-                EXPECT_EQ(SELECTED, config.enabled_);
-                RefPtr<FrameNode> child =
-                    AceType::MakeRefPtr<FrameNode>("child", CHILD_NODE_ID, AceType::MakeRefPtr<Pattern>());
-                return child;
-            };
+        EXPECT_EQ(NAME, config.name_);
+        EXPECT_EQ(SELECTED, config.enabled_);
+        RefPtr<FrameNode> child =
+            AceType::MakeRefPtr<FrameNode>("child", CHILD_NODE_ID, AceType::MakeRefPtr<Pattern>());
+        return child;
+    };
     /**
      * @tc.steps: step4. Set parameters to checkBoxModelNG builderFunc
      */

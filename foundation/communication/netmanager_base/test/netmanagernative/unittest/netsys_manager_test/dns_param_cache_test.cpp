@@ -96,7 +96,7 @@ HWTEST_F(DNSParamCacheTest, SetResolverConfigTest003, TestSize.Level1)
         dnsParCache.SetDnsCache(i, hostName.append(std::to_string(i)), addrInfo);
         servers.emplace_back(hostName.append(std::to_string(i)));
     }
-    
+
     uint16_t baseTimeoutMsec = 100;
     uint8_t retryCount = 2;
     int32_t ret = dnsParCache.SetResolverConfig(netId, baseTimeoutMsec, retryCount, servers, domains);

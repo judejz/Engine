@@ -29,12 +29,12 @@
 
 namespace OHOS {
 namespace Media {
-#define RETURN_IF(cond, ret, ...)        \
-do {                                     \
-    if (!(cond)) {                       \
-        return ret;                      \
-    }                                    \
-} while (0)
+#define RETURN_IF(cond, ret, ...) \
+    do {                          \
+        if (!(cond)) {            \
+            return ret;           \
+        }                         \
+    } while (0)
 
 class TestScreenCapture : public NoCopyable {
 public:
@@ -49,8 +49,8 @@ public:
     int32_t Release();
     int32_t SetMicrophoneEnabled(bool isMicrophone);
     int32_t SetCanvasRotation(bool canvasRotation);
-    int32_t AcquireAudioBuffer(std::shared_ptr<AudioBuffer> &audioBuffer, AudioCaptureSourceType type);
-    sptr<OHOS::SurfaceBuffer> AcquireVideoBuffer(int32_t &fence, int64_t &timestamp, Rect &damage);
+    int32_t AcquireAudioBuffer(std::shared_ptr<AudioBuffer>& audioBuffer, AudioCaptureSourceType type);
+    sptr<OHOS::SurfaceBuffer> AcquireVideoBuffer(int32_t& fence, int64_t& timestamp, Rect& damage);
     int32_t ReleaseAudioBuffer(AudioCaptureSourceType type);
     int32_t ReleaseVideoBuffer();
 };

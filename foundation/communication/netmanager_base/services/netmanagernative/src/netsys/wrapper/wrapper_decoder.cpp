@@ -51,22 +51,22 @@ constexpr int16_t ULOG_MAC_LEN = 80;
 constexpr int16_t ULOG_PREFIX_LEN = 32;
 
 // The message key for Ascii decode.
-constexpr const char *SYMBOL_AT = "@";
-constexpr const char *SYMBOL_EQUAL = "=";
-constexpr const char *KEY_ACTION = "ACTION=";
-constexpr const char *KEY_SEQNUM = "SEQNUM=";
-constexpr const char *KEY_SUBSYSTEM = "SUBSYSTEM=";
-constexpr const char *VALUE_ADD = "add";
-constexpr const char *VALUE_REMOVE = "remove";
-constexpr const char *VALUE_CHANGE = "change";
-constexpr const char *SYMBOL_ADDRESS_SPLIT = "_";
-constexpr const char *ADDRESS_SPLIT = "-";
-constexpr const char *ROUTE_DEFAULT_ADDR = "0.0.0.0";
-constexpr const char *ROUTE_DEFAULT_SPLIT = "::";
-constexpr const char *ROUTE_ADDRESS_SPLIT = "/";
-constexpr const char *RTA_GATEWAY_STR = "RTA_GATEWAY";
-constexpr const char *RTA_DST_STR = "RTA_DST";
-constexpr const char *RTA_OIF_STR = "RTA_OIF";
+constexpr const char* SYMBOL_AT = "@";
+constexpr const char* SYMBOL_EQUAL = "=";
+constexpr const char* KEY_ACTION = "ACTION=";
+constexpr const char* KEY_SEQNUM = "SEQNUM=";
+constexpr const char* KEY_SUBSYSTEM = "SUBSYSTEM=";
+constexpr const char* VALUE_ADD = "add";
+constexpr const char* VALUE_REMOVE = "remove";
+constexpr const char* VALUE_CHANGE = "change";
+constexpr const char* SYMBOL_ADDRESS_SPLIT = "_";
+constexpr const char* ADDRESS_SPLIT = "-";
+constexpr const char* ROUTE_DEFAULT_ADDR = "0.0.0.0";
+constexpr const char* ROUTE_DEFAULT_SPLIT = "::";
+constexpr const char* ROUTE_ADDRESS_SPLIT = "/";
+constexpr const char* RTA_GATEWAY_STR = "RTA_GATEWAY";
+constexpr const char* RTA_DST_STR = "RTA_DST";
+constexpr const char* RTA_OIF_STR = "RTA_OIF";
 
 struct ULogMessage {
     uint64_t mark;
@@ -83,21 +83,21 @@ struct ULogMessage {
 };
 
 const std::map<int32_t, std::string> MSG_NAME_MAP = {
-    {RTM_NEWLINK, "RTM_NEWLINK"},
-    {RTM_DELLINK, "RTM_DELLINK"},
-    {RTM_NEWADDR, "RTM_NEWADDR"},
-    {RTM_DELADDR, "RTM_DELADDR"},
-    {RTM_NEWROUTE, "RTM_NEWROUTE"},
-    {RTM_DELROUTE, "RTM_DELROUTE"},
-    {RTM_NEWNDUSEROPT, "RTM_NEWNDUSEROPT"},
-    {LOCAL_QLOG_NL_EVENT, "LOCAL_QLOG_NL_EVENT"},
-    {LOCAL_NFLOG_PACKET, "LOCAL_NFLOG_PACKET"},
+    { RTM_NEWLINK, "RTM_NEWLINK" },
+    { RTM_DELLINK, "RTM_DELLINK" },
+    { RTM_NEWADDR, "RTM_NEWADDR" },
+    { RTM_DELADDR, "RTM_DELADDR" },
+    { RTM_NEWROUTE, "RTM_NEWROUTE" },
+    { RTM_DELROUTE, "RTM_DELROUTE" },
+    { RTM_NEWNDUSEROPT, "RTM_NEWNDUSEROPT" },
+    { LOCAL_QLOG_NL_EVENT, "LOCAL_QLOG_NL_EVENT" },
+    { LOCAL_NFLOG_PACKET, "LOCAL_NFLOG_PACKET" },
 };
 
 struct ServerInfo {
     std::string ipAddr;
     std::string ifName;
-    ServerInfo(const std::string &ipAddr, const std::string &ifName) : ipAddr(ipAddr), ifName(ifName) {}
+    ServerInfo(const std::string& ipAddr, const std::string& ifName) : ipAddr(ipAddr), ifName(ifName) {}
 };
 
 struct ServerList {
@@ -105,7 +105,7 @@ struct ServerList {
     std::string Serialize()
     {
         std::string str;
-        for (const auto &info : infos) {
+        for (const auto& info : infos) {
             str += info.ipAddr + SYMBOL_ADDRESS_SPLIT;
             if (!info.ifName.empty()) {
                 str += info.ifName + ADDRESS_SPLIT;
@@ -114,7 +114,7 @@ struct ServerList {
         return str;
     }
 
-    void Add(const std::string &ipAddr, const std::string &ifName)
+    void Add(const std::string& ipAddr, const std::string& ifName)
     {
         infos.emplace_back(ipAddr, ifName);
     }
@@ -122,36 +122,36 @@ struct ServerList {
 
 const std::string CastNameToStr(int32_t form)
 {
-    const auto &itr = MSG_NAME_MAP.find(form);
+    const auto& itr = MSG_NAME_MAP.find(form);
     if (itr == MSG_NAME_MAP.end()) {
         return {};
     }
     return itr->second;
 }
 
-bool CheckRtNetlinkLength(const nlmsghdr *hdrMsg, size_t size)
+bool CheckRtNetlinkLength(const nlmsghdr* hdrMsg, size_t size)
 {
     int32_t type = hdrMsg->nlmsg_type;
     bool ret = hdrMsg->nlmsg_len >= static_cast<uint32_t>(NLMSG_LENGTH(int(size)));
     if (!ret) {
         if (MSG_NAME_MAP.find(type) != MSG_NAME_MAP.end()) {
-            const std::string &netlinkType = MSG_NAME_MAP.at(type);
+            const std::string& netlinkType = MSG_NAME_MAP.at(type);
             NETNATIVE_LOGE("Got a short %{public}s message\n", netlinkType.c_str());
         }
     }
     return ret;
 }
 
-inline bool IsDataEmpty(bool isValid, const std::string &attrName, const std::string &msgName)
+inline bool IsDataEmpty(bool isValid, const std::string& attrName, const std::string& msgName)
 {
     if (isValid) {
-        NETNATIVE_LOGE("Error Msg Repeated: attrName : %{public}s msgName: %{public}s", attrName.c_str(),
-                       msgName.c_str());
+        NETNATIVE_LOGE(
+            "Error Msg Repeated: attrName : %{public}s msgName: %{public}s", attrName.c_str(), msgName.c_str());
     }
     return !isValid;
 }
 
-inline bool IsPayloadValidated(rtattr *dest, uint32_t size)
+inline bool IsPayloadValidated(rtattr* dest, uint32_t size)
 {
     int destLen = RTA_PAYLOAD(dest);
     int32_t rtaSize = static_cast<int32_t>(size);
@@ -163,21 +163,21 @@ inline bool IsPayloadValidated(rtattr *dest, uint32_t size)
 }
 
 const std::map<std::string, NetsysEventMessage::Type> ASCII_PARAM_LIST = {
-    {"IFINDEX", NetsysEventMessage::Type::IFINDEX},
-    {"INTERFACE", NetsysEventMessage::Type::INTERFACE}};
+    { "IFINDEX", NetsysEventMessage::Type::IFINDEX }, { "INTERFACE", NetsysEventMessage::Type::INTERFACE }
+};
 
 const std::map<std::string, NetsysEventMessage::SubSys> SUB_SYS_LIST = {
-    {"net", NetsysEventMessage::SubSys::NET},
+    { "net", NetsysEventMessage::SubSys::NET },
 };
 } // namespace
 
 WrapperDecoder::WrapperDecoder(std::shared_ptr<NetsysEventMessage> message) : message_(message) {}
 
-bool WrapperDecoder::DecodeAscii(const char *buffer, int32_t buffSize)
+bool WrapperDecoder::DecodeAscii(const char* buffer, int32_t buffSize)
 {
     std::string buf = buffer;
-    const char *start = buffer;
-    const char *end = start + buffSize;
+    const char* start = buffer;
+    const char* end = start + buffSize;
     std::vector<std::string> recvmsg;
     if (buffSize == 0) {
         return false;
@@ -211,9 +211,9 @@ bool WrapperDecoder::DecodeAscii(const char *buffer, int32_t buffSize)
     return true;
 }
 
-bool WrapperDecoder::PushAsciiMessage(const std::vector<std::string> &recvmsg)
+bool WrapperDecoder::PushAsciiMessage(const std::vector<std::string>& recvmsg)
 {
-    for (auto &i : recvmsg) {
+    for (auto& i : recvmsg) {
         if (i.compare(0, strlen(KEY_ACTION), KEY_ACTION) == 0) {
             if (i.compare(strlen(KEY_ACTION), strlen(VALUE_ADD), VALUE_ADD) == 0) {
                 message_->SetAction(NetsysEventMessage::Action::ADD);
@@ -239,11 +239,11 @@ bool WrapperDecoder::PushAsciiMessage(const std::vector<std::string> &recvmsg)
     return true;
 }
 
-bool WrapperDecoder::DecodeBinary(const char *buffer, int32_t buffSize)
+bool WrapperDecoder::DecodeBinary(const char* buffer, int32_t buffSize)
 {
-    const nlmsghdr *hdrMsg = nullptr;
+    const nlmsghdr* hdrMsg = nullptr;
     bool result = false;
-    for (hdrMsg = reinterpret_cast<const nlmsghdr *>(buffer);
+    for (hdrMsg = reinterpret_cast<const nlmsghdr*>(buffer);
          NLMSG_OK(hdrMsg, (unsigned)buffSize) && (hdrMsg->nlmsg_type != NLMSG_DONE);
          hdrMsg = NLMSG_NEXT(hdrMsg, buffSize)) {
         if (CastNameToStr(hdrMsg->nlmsg_type).empty()) {
@@ -277,26 +277,26 @@ bool WrapperDecoder::DecodeBinary(const char *buffer, int32_t buffSize)
     return false;
 }
 
-bool WrapperDecoder::InterpreteInfoMsg(const nlmsghdr *hdrMsg)
+bool WrapperDecoder::InterpreteInfoMsg(const nlmsghdr* hdrMsg)
 {
     if (hdrMsg == nullptr) {
         return false;
     }
-    auto info = reinterpret_cast<ifinfomsg *>(NLMSG_DATA(hdrMsg));
+    auto info = reinterpret_cast<ifinfomsg*>(NLMSG_DATA(hdrMsg));
     if (info == nullptr || !CheckRtNetlinkLength(hdrMsg, sizeof(*info)) || (info->ifi_flags & IFF_LOOPBACK) != 0) {
         return false;
     }
 
     int32_t len = IFLA_PAYLOAD(hdrMsg);
-    rtattr *rtaInfo = nullptr;
+    rtattr* rtaInfo = nullptr;
     for (rtaInfo = IFLA_RTA(info); RTA_OK(rtaInfo, len); rtaInfo = RTA_NEXT(rtaInfo, len)) {
         if (rtaInfo == nullptr) {
             NETNATIVE_LOGE("Unavailable ifinfomsg\n");
             return false;
         }
         if (rtaInfo->rta_type == IFLA_IFNAME) {
-            message_->PushMessage(NetsysEventMessage::Type::INTERFACE,
-                                  std::string(reinterpret_cast<const char *>(RTA_DATA(rtaInfo))));
+            message_->PushMessage(
+                NetsysEventMessage::Type::INTERFACE, std::string(reinterpret_cast<const char*>(RTA_DATA(rtaInfo))));
             message_->PushMessage(NetsysEventMessage::Type::IFINDEX, std::to_string(info->ifi_index));
             auto action = (info->ifi_flags & IFF_LOWER_UP) ? NetsysEventMessage::Action::LINKUP
                                                            : NetsysEventMessage::Action::LINKDOWN;
@@ -309,10 +309,10 @@ bool WrapperDecoder::InterpreteInfoMsg(const nlmsghdr *hdrMsg)
     return false;
 }
 
-bool WrapperDecoder::InterpreteUlogMsg(const nlmsghdr *hdrMsg)
+bool WrapperDecoder::InterpreteUlogMsg(const nlmsghdr* hdrMsg)
 {
     std::string devname;
-    ULogMessage *pm = reinterpret_cast<ULogMessage *>(NLMSG_DATA(hdrMsg));
+    ULogMessage* pm = reinterpret_cast<ULogMessage*>(NLMSG_DATA(hdrMsg));
     if (!CheckRtNetlinkLength(hdrMsg, sizeof(*pm))) {
         return false;
     }
@@ -324,10 +324,10 @@ bool WrapperDecoder::InterpreteUlogMsg(const nlmsghdr *hdrMsg)
     return true;
 }
 
-bool WrapperDecoder::InterpreteAddressMsg(const nlmsghdr *hdrMsg)
+bool WrapperDecoder::InterpreteAddressMsg(const nlmsghdr* hdrMsg)
 {
-    ifaddrmsg *addrMsg = reinterpret_cast<ifaddrmsg *>(NLMSG_DATA(hdrMsg));
-    ifa_cacheinfo *cacheInfo = nullptr;
+    ifaddrmsg* addrMsg = reinterpret_cast<ifaddrmsg*>(NLMSG_DATA(hdrMsg));
+    ifa_cacheinfo* cacheInfo = nullptr;
     char addresses[INET6_ADDRSTRLEN] = "";
     char interfaceName[IFNAMSIZ] = "";
     uint32_t flags;
@@ -343,7 +343,7 @@ bool WrapperDecoder::InterpreteAddressMsg(const nlmsghdr *hdrMsg)
     const std::string rtMsgType = CastNameToStr(nlType);
     flags = addrMsg->ifa_flags;
     int32_t len = IFA_PAYLOAD(hdrMsg);
-    for (rtattr *rtAttr = IFA_RTA(addrMsg); RTA_OK(rtAttr, len); rtAttr = RTA_NEXT(rtAttr, len)) {
+    for (rtattr* rtAttr = IFA_RTA(addrMsg); RTA_OK(rtAttr, len); rtAttr = RTA_NEXT(rtAttr, len)) {
         if (rtAttr == nullptr) {
             NETNATIVE_LOGE("Invalid ifaddrmsg\n");
             return false;
@@ -360,10 +360,10 @@ bool WrapperDecoder::InterpreteAddressMsg(const nlmsghdr *hdrMsg)
                     !IsPayloadValidated(rtAttr, sizeof(*cacheInfo))) {
                     break;
                 }
-                cacheInfo = reinterpret_cast<ifa_cacheinfo *>(RTA_DATA(rtAttr));
+                cacheInfo = reinterpret_cast<ifa_cacheinfo*>(RTA_DATA(rtAttr));
                 break;
             case IFA_FLAGS:
-                flags = *(reinterpret_cast<uint32_t *>(RTA_DATA(rtAttr)));
+                flags = *(reinterpret_cast<uint32_t*>(RTA_DATA(rtAttr)));
                 break;
             default:
                 break;
@@ -378,8 +378,8 @@ bool WrapperDecoder::InterpreteAddressMsg(const nlmsghdr *hdrMsg)
     return SaveAddressMsg(addresses, addrMsg, std::to_string(flags), cacheInfo, interfaceName);
 }
 
-bool WrapperDecoder::InterpreteIFaceAddr(ifaddrmsg *ifAddr, char *addrStr, socklen_t sockLen,
-                                         const std::string &msgType, char *ifName, rtattr *rta)
+bool WrapperDecoder::InterpreteIFaceAddr(
+    ifaddrmsg* ifAddr, char* addrStr, socklen_t sockLen, const std::string& msgType, char* ifName, rtattr* rta)
 {
     if (*addrStr != 0) {
         NETNATIVE_LOGE("IFA_ADDRESS already exist in %{public}s", msgType.c_str());
@@ -388,7 +388,7 @@ bool WrapperDecoder::InterpreteIFaceAddr(ifaddrmsg *ifAddr, char *addrStr, sockl
 
     switch (ifAddr->ifa_family) {
         case AF_INET: {
-            in_addr *ipv4Addr = reinterpret_cast<in_addr *>(RTA_DATA(rta));
+            in_addr* ipv4Addr = reinterpret_cast<in_addr*>(RTA_DATA(rta));
             if (!IsPayloadValidated(rta, sizeof(*ipv4Addr))) {
                 return false;
             }
@@ -396,7 +396,7 @@ bool WrapperDecoder::InterpreteIFaceAddr(ifaddrmsg *ifAddr, char *addrStr, sockl
             break;
         }
         case AF_INET6: {
-            in6_addr *ipv6Addr = reinterpret_cast<in6_addr *>(RTA_DATA(rta));
+            in6_addr* ipv6Addr = reinterpret_cast<in6_addr*>(RTA_DATA(rta));
             if (!IsPayloadValidated(rta, sizeof(*ipv6Addr))) {
                 return false;
             }
@@ -414,8 +414,8 @@ bool WrapperDecoder::InterpreteIFaceAddr(ifaddrmsg *ifAddr, char *addrStr, sockl
     return true;
 }
 
-bool WrapperDecoder::SaveAddressMsg(const std::string addrStr, const ifaddrmsg *addrMsg, const std::string flags,
-                                    const ifa_cacheinfo *cacheInfo, const std::string interfaceName)
+bool WrapperDecoder::SaveAddressMsg(const std::string addrStr, const ifaddrmsg* addrMsg, const std::string flags,
+    const ifa_cacheinfo* cacheInfo, const std::string interfaceName)
 {
     if (addrStr.empty()) {
         NETNATIVE_LOGE("No IFA_ADDRESS");
@@ -423,8 +423,8 @@ bool WrapperDecoder::SaveAddressMsg(const std::string addrStr, const ifaddrmsg *
     }
     message_->SetSubSys(NetsysEventMessage::SubSys::NET);
     message_->PushMessage(NetsysEventMessage::Type::INTERFACE, interfaceName);
-    message_->PushMessage(NetsysEventMessage::Type::ADDRESS,
-                          addrStr + ROUTE_ADDRESS_SPLIT + std::to_string(addrMsg->ifa_prefixlen));
+    message_->PushMessage(
+        NetsysEventMessage::Type::ADDRESS, addrStr + ROUTE_ADDRESS_SPLIT + std::to_string(addrMsg->ifa_prefixlen));
     message_->PushMessage(NetsysEventMessage::Type::FLAGS, flags);
     message_->PushMessage(NetsysEventMessage::Type::SCOPE, std::to_string(addrMsg->ifa_scope));
     message_->PushMessage(NetsysEventMessage::Type::IFINDEX, std::to_string(addrMsg->ifa_index));
@@ -438,21 +438,21 @@ bool WrapperDecoder::SaveAddressMsg(const std::string addrStr, const ifaddrmsg *
     return true;
 }
 
-bool WrapperDecoder::InterpreteRtMsg(const nlmsghdr *hdrMsg)
+bool WrapperDecoder::InterpreteRtMsg(const nlmsghdr* hdrMsg)
 {
     uint8_t type = hdrMsg->nlmsg_type;
-    rtmsg *rtMsg = CheckRtParam(hdrMsg, type);
+    rtmsg* rtMsg = CheckRtParam(hdrMsg, type);
     if (rtMsg == nullptr) {
         return false;
     }
-    char device[IFNAMSIZ] = {0};
-    char dst[INET6_ADDRSTRLEN] = {0};
-    char gateWay[INET6_ADDRSTRLEN] = {0};
+    char device[IFNAMSIZ] = { 0 };
+    char dst[INET6_ADDRSTRLEN] = { 0 };
+    char gateWay[INET6_ADDRSTRLEN] = { 0 };
     int32_t rtmFamily = rtMsg->rtm_family;
     int32_t rtmDstLen = rtMsg->rtm_dst_len;
     std::string msgName = CastNameToStr(type);
     size_t size = RTM_PAYLOAD(hdrMsg);
-    rtattr *rtAttr = nullptr;
+    rtattr* rtAttr = nullptr;
     for (rtAttr = RTM_RTA(rtMsg); RTA_OK(rtAttr, (int)size); rtAttr = RTA_NEXT(rtAttr, size)) {
         switch (rtAttr->rta_type) {
             case RTA_GATEWAY:
@@ -469,7 +469,7 @@ bool WrapperDecoder::InterpreteRtMsg(const nlmsghdr *hdrMsg)
                 break;
             case RTA_OIF:
                 if (IsDataEmpty(*device, RTA_OIF_STR, msgName) &&
-                    if_indextoname(*(reinterpret_cast<int32_t *>(RTA_DATA(rtAttr))), device) == nullptr) {
+                    if_indextoname(*(reinterpret_cast<int32_t*>(RTA_DATA(rtAttr))), device) == nullptr) {
                     return false;
                 }
                 break;
@@ -486,14 +486,14 @@ bool WrapperDecoder::InterpreteRtMsg(const nlmsghdr *hdrMsg)
     return true;
 }
 
-rtmsg *WrapperDecoder::CheckRtParam(const nlmsghdr *hdrMsg, uint8_t type)
+rtmsg* WrapperDecoder::CheckRtParam(const nlmsghdr* hdrMsg, uint8_t type)
 {
     if (type != RTM_NEWROUTE && type != RTM_DELROUTE) {
         NETNATIVE_LOGE("read message error type %{public}d\n", type);
         return nullptr;
     }
 
-    rtmsg *rtm = reinterpret_cast<rtmsg *>(NLMSG_DATA(hdrMsg));
+    rtmsg* rtm = reinterpret_cast<rtmsg*>(NLMSG_DATA(hdrMsg));
     if (!CheckRtNetlinkLength(hdrMsg, sizeof(*rtm))) {
         return nullptr;
     }
@@ -506,8 +506,8 @@ rtmsg *WrapperDecoder::CheckRtParam(const nlmsghdr *hdrMsg, uint8_t type)
     return rtm;
 }
 
-bool WrapperDecoder::SaveRtMsg(std::string dst, const std::string gateWay, const std::string device, int32_t length,
-                               int32_t family)
+bool WrapperDecoder::SaveRtMsg(
+    std::string dst, const std::string gateWay, const std::string device, int32_t length, int32_t family)
 {
     if (length == 0) {
         if (family == AF_INET) {
@@ -519,7 +519,7 @@ bool WrapperDecoder::SaveRtMsg(std::string dst, const std::string gateWay, const
     }
     if (dst.empty() || (gateWay.empty() && device.empty())) {
         NETNATIVE_LOGE("read message error dstSize: %{public}zu, gateWaySize: %{public}zu, deviceSize: %{public}zu",
-                       dst.size(), gateWay.size(), device.size());
+            dst.size(), gateWay.size(), device.size());
         return false;
     }
 
@@ -530,7 +530,7 @@ bool WrapperDecoder::SaveRtMsg(std::string dst, const std::string gateWay, const
     return true;
 }
 
-void WrapperDecoder::SaveOtherMsg(const std::string &info)
+void WrapperDecoder::SaveOtherMsg(const std::string& info)
 {
     auto msgList = Split(info, SYMBOL_EQUAL);
     if (msgList.size() == SPLIT_SIZE) {

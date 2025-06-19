@@ -74,7 +74,10 @@ public:
     std::string OnNewProcessRequest(const AAFwk::Want& want) const;
     void OnConfigurationUpdated(const std::shared_ptr<AbilityRuntime::Platform::Configuration>& configuration) const;
     void OnMemoryLevel(int32_t level) const;
-    int64_t GetId() const { return id_; }
+    int64_t GetId() const
+    {
+        return id_;
+    }
 
 private:
     int64_t id_;
@@ -84,4 +87,3 @@ private:
 } // namespace OHOS
 
 #endif // FOUNDATION_ABILITY_RUNTIME_CROSS_PLATFORM_INTERFACES_KITS_NATIVE_APPKIT_CJ_ABILITY_STAGE_OBJECT_H
- 

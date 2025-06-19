@@ -41,7 +41,7 @@ std::string GetCurrentTime()
     auto timestamp = value.count();
 
     std::time_t tt = std::chrono::system_clock::to_time_t(now);
-    std::tm *tm = std::localtime(&tt);
+    std::tm* tm = std::localtime(&tt);
     if (tm == nullptr) {
         return "";
     }
@@ -68,7 +68,7 @@ std::string PreferencesDfxManager::GetModuleName()
     return moduleName;
 }
 
-void PreferencesDfxManager::ReportDbFault(const ReportParam &reportParam)
+void PreferencesDfxManager::ReportDbFault(const ReportParam& reportParam)
 {
     std::thread thread([reportParam]() {
         std::string nowTime = GetCurrentTime();
@@ -76,19 +76,19 @@ void PreferencesDfxManager::ReportDbFault(const ReportParam &reportParam)
         HiSysEventParam params[] = {
             { .name = "BUNDLE_NAME",
                 .t = HISYSEVENT_STRING,
-                .v = { .s = const_cast<char *>(reportParam.bundleName.c_str()) },
+                .v = { .s = const_cast<char*>(reportParam.bundleName.c_str()) },
                 .arraySize = 0 },
             { .name = "MODULE_NAME",
                 .t = HISYSEVENT_STRING,
-                .v = { .s = const_cast<char *>(moudleName.c_str()) },
+                .v = { .s = const_cast<char*>(moudleName.c_str()) },
                 .arraySize = 0 },
             { .name = "STORE_TYPE",
                 .t = HISYSEVENT_STRING,
-                .v = { .s = const_cast<char *>(reportParam.dbType.c_str()) },
+                .v = { .s = const_cast<char*>(reportParam.dbType.c_str()) },
                 .arraySize = 0 },
             { .name = "STORE_NAME",
                 .t = HISYSEVENT_STRING,
-                .v = { .s = const_cast<char *>(reportParam.storeName.c_str()) },
+                .v = { .s = const_cast<char*>(reportParam.storeName.c_str()) },
                 .arraySize = 0 },
             { .name = "SECURITY_LEVEL", .t = HISYSEVENT_UINT32, .v = { .ui32 = 0u }, .arraySize = 0 },
             { .name = "PATH_AREA", .t = HISYSEVENT_UINT32, .v = { .ui32 = 0u }, .arraySize = 0 },
@@ -98,11 +98,11 @@ void PreferencesDfxManager::ReportDbFault(const ReportParam &reportParam)
             { .name = "ERRNO", .t = HISYSEVENT_INT32, .v = { .i32 = reportParam.errnoCode }, .arraySize = 0 },
             { .name = "APPENDIX",
                 .t = HISYSEVENT_STRING,
-                .v = { .s = const_cast<char *>(reportParam.appendix.c_str()) },
+                .v = { .s = const_cast<char*>(reportParam.appendix.c_str()) },
                 .arraySize = 0 },
             { .name = "ERROR_TIME",
                 .t = HISYSEVENT_STRING,
-                .v = { .s = const_cast<char *>(nowTime.c_str()) },
+                .v = { .s = const_cast<char*>(nowTime.c_str()) },
                 .arraySize = 0 },
         };
         size_t len = sizeof(params) / sizeof(params[0]);
@@ -121,9 +121,7 @@ std::string PreferencesDfxManager::GetModuleName()
     return "";
 }
 
-void PreferencesDfxManager::ReportDbFault(const ReportParam &reportParam)
-{
-}
+void PreferencesDfxManager::ReportDbFault(const ReportParam& reportParam) {}
 #endif
 } // End of namespace NativePreferences
 } // End of namespace OHOS

@@ -32,7 +32,7 @@ public:
     static size_t GetFontCacheLimit();
     static void PurgeResourceCache();
 };
-}
-}
-}
+} // namespace Drawing
+} // namespace Rosen
+} // namespace OHOS
 #endif

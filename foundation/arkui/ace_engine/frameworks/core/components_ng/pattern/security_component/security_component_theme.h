@@ -170,8 +170,8 @@ public:
 
 private:
     SecurityComponentTheme() = default;
-    static void ParseLocationDescriptions(RefPtr<ThemeStyle> securityComponentPattern,
-        const RefPtr<SecurityComponentTheme>& theme)
+    static void ParseLocationDescriptions(
+        RefPtr<ThemeStyle> securityComponentPattern, const RefPtr<SecurityComponentTheme>& theme)
     {
         theme->locationDescriptions_.emplace_back(
             securityComponentPattern->GetAttr<std::string>("description_current_location", ""));
@@ -197,22 +197,20 @@ private:
             securityComponentPattern->GetAttr<std::string>("description_current_position", ""));
     }
 
-    static void ParsePasteDescriptions(RefPtr<ThemeStyle> securityComponentPattern,
-        const RefPtr<SecurityComponentTheme>& theme)
+    static void ParsePasteDescriptions(
+        RefPtr<ThemeStyle> securityComponentPattern, const RefPtr<SecurityComponentTheme>& theme)
     {
-        theme->pasteDescriptions_.emplace_back(
-            securityComponentPattern->GetAttr<std::string>("description_paste", ""));
+        theme->pasteDescriptions_.emplace_back(securityComponentPattern->GetAttr<std::string>("description_paste", ""));
     }
 
-    static void ParseSaveDescriptions(RefPtr<ThemeStyle> securityComponentPattern,
-        const RefPtr<SecurityComponentTheme>& theme)
+    static void ParseSaveDescriptions(
+        RefPtr<ThemeStyle> securityComponentPattern, const RefPtr<SecurityComponentTheme>& theme)
     {
         theme->saveDescriptions_.emplace_back(
             securityComponentPattern->GetAttr<std::string>("description_download", ""));
         theme->saveDescriptions_.emplace_back(
             securityComponentPattern->GetAttr<std::string>("description_download_file", ""));
-        theme->saveDescriptions_.emplace_back(
-            securityComponentPattern->GetAttr<std::string>("description_save", ""));
+        theme->saveDescriptions_.emplace_back(securityComponentPattern->GetAttr<std::string>("description_save", ""));
         theme->saveDescriptions_.emplace_back(
             securityComponentPattern->GetAttr<std::string>("description_save_image", ""));
         theme->saveDescriptions_.emplace_back(
@@ -244,14 +242,12 @@ private:
         theme->fontSize_ = securityComponentPattern->GetAttr<Dimension>("font_size", 0.0_vp);
         theme->minIconSize_ = securityComponentPattern->GetAttr<Dimension>("min_icon_size", 0.0_vp);
         theme->minFontSize_ = securityComponentPattern->GetAttr<Dimension>("min_font_size", 0.0_vp);
-        theme->backgroundTopPadding_ =
-            securityComponentPattern->GetAttr<Dimension>("background_top_padding", 0.0_vp);
+        theme->backgroundTopPadding_ = securityComponentPattern->GetAttr<Dimension>("background_top_padding", 0.0_vp);
         theme->backgroundRightPadding_ =
             securityComponentPattern->GetAttr<Dimension>("background_right_padding", 0.0_vp);
         theme->backgroundBottomPadding_ =
             securityComponentPattern->GetAttr<Dimension>("background_bottom_padding", 0.0_vp);
-        theme->backgroundLeftPadding_ =
-            securityComponentPattern->GetAttr<Dimension>("background_left_padding", 0.0_vp);
+        theme->backgroundLeftPadding_ = securityComponentPattern->GetAttr<Dimension>("background_left_padding", 0.0_vp);
         theme->textIconSpace_ = securityComponentPattern->GetAttr<Dimension>("text_icon_padding", 0.0_vp);
         theme->paddingWithoutBg_ = securityComponentPattern->GetAttr<Dimension>("padding_without_background", 0.0_vp);
         theme->borderRadius_ = securityComponentPattern->GetAttr<Dimension>("border_radius", 0.0_vp);

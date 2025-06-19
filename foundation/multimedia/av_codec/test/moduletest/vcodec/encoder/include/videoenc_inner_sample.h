@@ -71,13 +71,13 @@ private:
     std::shared_ptr<VEncInnerSignal> innersignal_;
 };
 
-
 class VEncParamWithAttrCallbackTest : public MediaCodecParameterWithAttrCallback {
 public:
     explicit VEncParamWithAttrCallbackTest(std::shared_ptr<VEncInnerSignal>);
     virtual ~VEncParamWithAttrCallbackTest();
-    void OnInputParameterWithAttrAvailable(uint32_t index, std::shared_ptr<Format> attribute,
-                                           std::shared_ptr<Format> parameter) override;
+    void OnInputParameterWithAttrAvailable(
+        uint32_t index, std::shared_ptr<Format> attribute, std::shared_ptr<Format> parameter) override;
+
 private:
     std::shared_ptr<VEncInnerSignal> signal_ = nullptr;
 };
@@ -87,10 +87,10 @@ public:
     explicit VEncNdkInnerSample(std::shared_ptr<VEncInnerSignal> signal);
     VEncNdkInnerSample() = default;
     ~VEncNdkInnerSample();
-    
+
     int64_t GetSystemTimeUs();
-    int32_t CreateByMime(const std::string &mime);
-    int32_t CreateByName(const std::string &name);
+    int32_t CreateByMime(const std::string& mime);
+    int32_t CreateByName(const std::string& name);
     int32_t Configure();
     int32_t ConfigureFuzz(int32_t data);
     int32_t Prepare();
@@ -102,23 +102,23 @@ public:
     int32_t Release();
     int32_t CreateInputSurface();
     int32_t QueueInputBuffer(uint32_t index, AVCodecBufferInfo info, AVCodecBufferFlag flag);
-    int32_t GetOutputFormat(Format &format);
+    int32_t GetOutputFormat(Format& format);
     int32_t ReleaseOutputBuffer(uint32_t index);
-    int32_t SetParameter(const Format &format);
+    int32_t SetParameter(const Format& format);
     int32_t SetCallback();
     int32_t SetCallback(std::shared_ptr<MediaCodecParameterWithAttrCallback> cb);
-    int32_t GetInputFormat(Format &format);
+    int32_t GetInputFormat(Format& format);
 
     int32_t StartVideoEncoder();
     int32_t testApi();
-    int32_t PushData(std::shared_ptr<AVSharedMemory> buffer, uint32_t index, int32_t &result);
+    int32_t PushData(std::shared_ptr<AVSharedMemory> buffer, uint32_t index, int32_t& result);
     int32_t OpenFileFail();
     int32_t CheckResult(bool isRandomEosSuccess, int32_t pushResult);
     int32_t CheckFlag(AVCodecBufferFlag flag);
-    int32_t InputProcess(OH_NativeBuffer *nativeBuffer, OHNativeWindowBuffer *ohNativeWindowBuffer);
+    int32_t InputProcess(OH_NativeBuffer* nativeBuffer, OHNativeWindowBuffer* ohNativeWindowBuffer);
     int32_t StateEOS();
     uint32_t ReturnZeroIfEOS(uint32_t expectedSize);
-    uint32_t ReadOneFrameYUV420SP(uint8_t *dst);
+    uint32_t ReadOneFrameYUV420SP(uint8_t* dst);
     int32_t PushInputParameter(uint32_t index);
     bool RandomEOS(uint32_t index);
     void RepeatStartBeforeEOS();
@@ -138,15 +138,15 @@ public:
     bool IsFrameDiscard(uint32_t index);
     bool CheckOutputFrameCount();
 
-    const char *INP_DIR = "/data/test/media/1280_720_nv.yuv";
-    const char *OUT_DIR = "/data/test/media/VEncTest.h264";
+    const char* INP_DIR = "/data/test/media/1280_720_nv.yuv";
+    const char* OUT_DIR = "/data/test/media/VEncTest.h264";
     uint32_t DEFAULT_WIDTH = 1280;
     uint32_t DEFAULT_HEIGHT = 720;
     uint32_t DEFAULT_BITRATE = 10000000;
     double DEFAULT_FRAME_RATE = 30.0;
     uint32_t DEFAULT_KEY_FRAME_INTERVAL = 1000;
-    uint32_t REPEAT_START_STOP_BEFORE_EOS = 0;  // 1200 测试用例
-    uint32_t REPEAT_START_FLUSH_BEFORE_EOS = 0; // 1300 测试用例
+    uint32_t REPEAT_START_STOP_BEFORE_EOS = 0;   // 1200 测试用例
+    uint32_t REPEAT_START_FLUSH_BEFORE_EOS = 0;  // 1300 测试用例
     uint32_t DEFAULT_KEY_I_FRAME_INTERVAL = 333; // 1300 测试用例，1000、333
 
     uint32_t errCount = 0;
@@ -173,7 +173,7 @@ public:
     int32_t discardFrameCount = 0;
     int32_t inputFrameCount = 0;
     bool setMaxCount = false;
-    
+
 private:
     std::atomic<bool> isRunning_ { false };
     std::unique_ptr<std::ifstream> inFile_;
@@ -184,7 +184,7 @@ private:
     std::shared_ptr<VEncInnerSignal> signal_;
     std::shared_ptr<VEncInnerCallback> cb_;
     int stride_;
-    OHNativeWindow *nativeWindow;
+    OHNativeWindow* nativeWindow;
     static constexpr uint32_t SAMPLE_RATIO = 2;
     bool isSetParamCallback_ = false;
 };

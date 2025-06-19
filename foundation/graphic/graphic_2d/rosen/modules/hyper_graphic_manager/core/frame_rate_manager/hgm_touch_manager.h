@@ -45,16 +45,21 @@ public:
     void HandleRsFrame();
     void HandleThirdFrameIdle();
 
-    std::string GetPkgName() const { return pkgName_; }
+    std::string GetPkgName() const
+    {
+        return pkgName_;
+    }
+
 protected:
     std::string State2String(State state) const override;
     bool CheckChangeStateValid(State lastState, State newState) override;
     void ExecuteCallback(const std::function<void()>& callback) override;
+
 private:
     std::string pkgName_;
     std::shared_ptr<AppExecFwk::EventHandler> handler_ = nullptr;
     HgmOneShotTimer upTimeoutTimer_;
     HgmOneShotTimer rsIdleTimeoutTimer_;
 };
-} // OHOS::Rosen
+} // namespace OHOS::Rosen
 #endif // HGM_TOUCH_MANAGER_H

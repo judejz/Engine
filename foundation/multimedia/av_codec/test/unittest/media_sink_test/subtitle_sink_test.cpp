@@ -27,11 +27,9 @@ using namespace Pipeline;
 
 class TestEventReceiver : public EventReceiver {
 public:
-    explicit TestEventReceiver()
-    {
-    }
+    explicit TestEventReceiver() {}
 
-    void OnEvent(const Event &event)
+    void OnEvent(const Event& event)
     {
         (void)event;
     }
@@ -67,10 +65,10 @@ HWTEST(TestSubtitleSink, do_sync_write_not_eos, TestSize.Level1)
     ASSERT_TRUE(bufferQP != nullptr);
     auto bufferQC = sink->GetBufferQueueConsumer();
     ASSERT_TRUE(bufferQC != nullptr);
-    sink->subtitleInfoVec_.push_back({"test", 1, 1});
+    sink->subtitleInfoVec_.push_back({ "test", 1, 1 });
     sink->isThreadExit_ = true;
     sink->RenderLoop();
- 
+
     AVBufferConfig config;
     config.size = 4;
     config.memoryType = MemoryType::SHARED_MEMORY;
@@ -83,7 +81,7 @@ HWTEST(TestSubtitleSink, do_sync_write_not_eos, TestSize.Level1)
     memcpy_s(addr, 4, subtitle, 4);
     ret = bufferQP->ReturnBuffer(buffer, true);
 }
- 
+
 HWTEST(TestSubtitleSink, do_sync_write_two_frames_case1, TestSize.Level1)
 {
     auto sink = SubtitleSinkCreate();
@@ -91,14 +89,14 @@ HWTEST(TestSubtitleSink, do_sync_write_two_frames_case1, TestSize.Level1)
     auto syncCenter = std::make_shared<MediaSyncManager>();
     sink->SetSyncCenter(syncCenter);
     sink->Prepare();
-    sink->subtitleInfoVec_.push_back({"test", 1, 1});
-    SubtitleSink::SubtitleInfo tempSubtitleInfo = {{"test", 1, 1}};
+    sink->subtitleInfoVec_.push_back({ "test", 1, 1 });
+    SubtitleSink::SubtitleInfo tempSubtitleInfo = { { "test", 1, 1 } };
     sink->NotifyRender(tempSubtitleInfo);
     sink->isThreadExit_ = true;
     sink->CalcWaitTime(tempSubtitleInfo);
     sink->ActionToDo(tempSubtitleInfo);
     sink->RenderLoop();
- 
+
     AVBufferConfig config;
     config.size = 4;
     config.memoryType = MemoryType::SHARED_MEMORY;
@@ -116,7 +114,7 @@ HWTEST(TestSubtitleSink, do_sync_write_two_frames_case1, TestSize.Level1)
     sink->Stop();
     sink->Release();
 }
- 
+
 HWTEST(TestSubtitleSink, do_sync_write_prepare_two_frames_case2, TestSize.Level1)
 {
     auto sink = SubtitleSinkCreate();
@@ -126,9 +124,9 @@ HWTEST(TestSubtitleSink, do_sync_write_prepare_two_frames_case2, TestSize.Level1
     sink->PrepareInputBufferQueue();
     sink->PrepareInputBufferQueue();
     sink->Prepare();
-    sink->subtitleInfoVec_.push_back({"test", 1, 1});
+    sink->subtitleInfoVec_.push_back({ "test", 1, 1 });
     sink->shouldUpdate_ = true;
-    SubtitleSink::SubtitleInfo tempSubtitleInfo = {{"test", 1, 1}};
+    SubtitleSink::SubtitleInfo tempSubtitleInfo = { { "test", 1, 1 } };
     std::shared_ptr<EventReceiver> testEventReceiver = std::make_shared<TestEventReceiver>();
     sink->SetEventReceiver(testEventReceiver);
     sink->NotifyRender(tempSubtitleInfo);
@@ -137,9 +135,9 @@ HWTEST(TestSubtitleSink, do_sync_write_prepare_two_frames_case2, TestSize.Level1
     sink->isEos_ = false;
     sink->filledOutputBuffer_ = std::make_shared<AVBuffer>();
     sink->filledOutputBuffer_->flag_ = 1;
-    sink->filledOutputBuffer_->memory_= std::make_shared<AVMemory>();
+    sink->filledOutputBuffer_->memory_ = std::make_shared<AVMemory>();
     sink->DrainOutputBuffer(true);
- 
+
     AVBufferConfig config;
     config.size = 4;
     config.memoryType = MemoryType::SHARED_MEMORY;
@@ -157,7 +155,7 @@ HWTEST(TestSubtitleSink, do_sync_write_prepare_two_frames_case2, TestSize.Level1
     sink->Stop();
     sink->Release();
 }
- 
+
 HWTEST(TestSubtitleSink, do_sync_write_prepare_two_frames_case3, TestSize.Level1)
 {
     auto sink = SubtitleSinkCreate();
@@ -167,15 +165,15 @@ HWTEST(TestSubtitleSink, do_sync_write_prepare_two_frames_case3, TestSize.Level1
     sink->PrepareInputBufferQueue();
     sink->PrepareInputBufferQueue();
     sink->Prepare();
-    sink->subtitleInfoVec_.push_back({"test", 1, 1});
+    sink->subtitleInfoVec_.push_back({ "test", 1, 1 });
     sink->isThreadExit_ = true;
     sink->shouldUpdate_ = false;
     sink->RenderLoop();
     sink->filledOutputBuffer_ = std::make_shared<AVBuffer>();
     sink->filledOutputBuffer_->flag_ = 1;
-    sink->filledOutputBuffer_->memory_= std::make_shared<AVMemory>();
+    sink->filledOutputBuffer_->memory_ = std::make_shared<AVMemory>();
     sink->DrainOutputBuffer(true);
- 
+
     AVBufferConfig config;
     config.size = 4;
     config.memoryType = MemoryType::SHARED_MEMORY;
@@ -193,7 +191,7 @@ HWTEST(TestSubtitleSink, do_sync_write_prepare_two_frames_case3, TestSize.Level1
     sink->Stop();
     sink->Release();
 }
- 
+
 HWTEST(TestSubtitleSink, do_sync_write_prepare_two_frames_case4, TestSize.Level1)
 {
     auto sink = SubtitleSinkCreate();
@@ -203,15 +201,15 @@ HWTEST(TestSubtitleSink, do_sync_write_prepare_two_frames_case4, TestSize.Level1
     sink->PrepareInputBufferQueue();
     sink->PrepareInputBufferQueue();
     sink->Prepare();
-    sink->subtitleInfoVec_.push_back({"test", 1, 1});
-    sink->subtitleInfoVec_.push_back({"test", 1, 1});
+    sink->subtitleInfoVec_.push_back({ "test", 1, 1 });
+    sink->subtitleInfoVec_.push_back({ "test", 1, 1 });
     sink->isThreadExit_ = true;
     sink->RenderLoop();
     sink->filledOutputBuffer_ = std::make_shared<AVBuffer>();
     sink->filledOutputBuffer_->flag_ = 1;
-    sink->filledOutputBuffer_->memory_= std::make_shared<AVMemory>();
+    sink->filledOutputBuffer_->memory_ = std::make_shared<AVMemory>();
     sink->DrainOutputBuffer(true);
- 
+
     AVBufferConfig config;
     config.size = 4;
     config.memoryType = MemoryType::SHARED_MEMORY;
@@ -229,7 +227,7 @@ HWTEST(TestSubtitleSink, do_sync_write_prepare_two_frames_case4, TestSize.Level1
     sink->Stop();
     sink->Release();
 }
- 
+
 HWTEST(TestSubtitleSink, do_sync_write_prepare_two_frames_case5, TestSize.Level1)
 {
     auto sink = SubtitleSinkCreate();
@@ -239,15 +237,15 @@ HWTEST(TestSubtitleSink, do_sync_write_prepare_two_frames_case5, TestSize.Level1
     sink->PrepareInputBufferQueue();
     sink->PrepareInputBufferQueue();
     sink->Prepare();
-    sink->subtitleInfoVec_.push_back({"test", 1, 1});
-    sink->subtitleInfoVec_.push_back({"test", 2, 1});
+    sink->subtitleInfoVec_.push_back({ "test", 1, 1 });
+    sink->subtitleInfoVec_.push_back({ "test", 2, 1 });
     sink->isThreadExit_ = true;
     sink->RenderLoop();
     sink->filledOutputBuffer_ = std::make_shared<AVBuffer>();
     sink->filledOutputBuffer_->flag_ = 1;
-    sink->filledOutputBuffer_->memory_= std::make_shared<AVMemory>();
+    sink->filledOutputBuffer_->memory_ = std::make_shared<AVMemory>();
     sink->DrainOutputBuffer(true);
- 
+
     AVBufferConfig config;
     config.size = 4;
     config.memoryType = MemoryType::SHARED_MEMORY;
@@ -265,7 +263,7 @@ HWTEST(TestSubtitleSink, do_sync_write_prepare_two_frames_case5, TestSize.Level1
     sink->Stop();
     sink->Release();
 }
- 
+
 HWTEST(TestSubtitleSink, do_sync_write_prepare_two_frames_case6, TestSize.Level1)
 {
     auto sink = SubtitleSinkCreate();
@@ -279,9 +277,9 @@ HWTEST(TestSubtitleSink, do_sync_write_prepare_two_frames_case6, TestSize.Level1
     sink->RenderLoop();
     sink->filledOutputBuffer_ = std::make_shared<AVBuffer>();
     sink->filledOutputBuffer_->flag_ = 1;
-    sink->filledOutputBuffer_->memory_= std::make_shared<AVMemory>();
+    sink->filledOutputBuffer_->memory_ = std::make_shared<AVMemory>();
     sink->DrainOutputBuffer(true);
- 
+
     AVBufferConfig config;
     config.size = 4;
     config.memoryType = MemoryType::SHARED_MEMORY;
@@ -299,7 +297,7 @@ HWTEST(TestSubtitleSink, do_sync_write_prepare_two_frames_case6, TestSize.Level1
     sink->Stop();
     sink->Release();
 }
- 
+
 HWTEST(TestSubtitleSink, do_sync_write_two_frames_case7, TestSize.Level1)
 {
     auto sink = SubtitleSinkCreate();
@@ -307,14 +305,14 @@ HWTEST(TestSubtitleSink, do_sync_write_two_frames_case7, TestSize.Level1)
     auto syncCenter = std::make_shared<MediaSyncManager>();
     sink->SetSyncCenter(syncCenter);
     sink->Prepare();
-    sink->subtitleInfoVec_.push_back({"test", 1, 1});
-    SubtitleSink::SubtitleInfo tempSubtitleInfo = {{"test", 1, 1}};
+    sink->subtitleInfoVec_.push_back({ "test", 1, 1 });
+    SubtitleSink::SubtitleInfo tempSubtitleInfo = { { "test", 1, 1 } };
     sink->NotifyRender(tempSubtitleInfo);
     sink->isThreadExit_ = true;
     sink->CalcWaitTime(tempSubtitleInfo);
     sink->ActionToDo(tempSubtitleInfo);
     sink->RenderLoop();
- 
+
     AVBufferConfig config;
     config.size = 4;
     config.memoryType = MemoryType::SHARED_MEMORY;
@@ -332,7 +330,7 @@ HWTEST(TestSubtitleSink, do_sync_write_two_frames_case7, TestSize.Level1)
     sink->Stop();
     sink->Release();
 }
- 
+
 HWTEST(TestSubtitleSink, do_sync_write_two_frames_case8, TestSize.Level1)
 {
     auto sink = SubtitleSinkCreate();
@@ -340,15 +338,15 @@ HWTEST(TestSubtitleSink, do_sync_write_two_frames_case8, TestSize.Level1)
     auto syncCenter = std::make_shared<MediaSyncManager>();
     sink->SetSyncCenter(syncCenter);
     sink->Prepare();
-    sink->subtitleInfoVec_.push_back({"test", 1, 1});
-    SubtitleSink::SubtitleInfo tempSubtitleInfo = {{"test", 2, 2}};
+    sink->subtitleInfoVec_.push_back({ "test", 1, 1 });
+    SubtitleSink::SubtitleInfo tempSubtitleInfo = { { "test", 2, 2 } };
     sink->NotifyRender(tempSubtitleInfo);
- 
+
     sink->CalcWaitTime(tempSubtitleInfo);
     sink->ActionToDo(tempSubtitleInfo);
     sink->isThreadExit_ = true;
     sink->RenderLoop();
- 
+
     AVBufferConfig config;
     config.size = 4;
     config.memoryType = MemoryType::SHARED_MEMORY;
@@ -366,7 +364,7 @@ HWTEST(TestSubtitleSink, do_sync_write_two_frames_case8, TestSize.Level1)
     sink->Stop();
     sink->Release();
 }
- 
+
 HWTEST(TestSubtitleSink, do_sync_write_eos, TestSize.Level1)
 {
     auto sink = SubtitleSinkCreate();
@@ -383,6 +381,6 @@ HWTEST(TestSubtitleSink, do_sync_write_eos, TestSize.Level1)
     buffer->flag_ = BUFFER_FLAG_EOS;
     sink->DoSyncWrite(buffer);
 }
-}  // namespace Test
-}  // namespace Media
-}  // namespace OHOS
+} // namespace Test
+} // namespace Media
+} // namespace OHOS

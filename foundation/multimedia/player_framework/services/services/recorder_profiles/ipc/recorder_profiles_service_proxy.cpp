@@ -19,13 +19,12 @@
 #include "media_errors.h"
 
 namespace {
-constexpr OHOS::HiviewDFX::HiLogLabel LABEL = {LOG_CORE, LOG_DOMAIN_RECORDER,
-                                               "RecorderProfilesServiceProxy"};
+constexpr OHOS::HiviewDFX::HiLogLabel LABEL = { LOG_CORE, LOG_DOMAIN_RECORDER, "RecorderProfilesServiceProxy" };
 }
 
 namespace OHOS {
 namespace Media {
-RecorderProfilesServiceProxy::RecorderProfilesServiceProxy(const sptr<IRemoteObject> &impl)
+RecorderProfilesServiceProxy::RecorderProfilesServiceProxy(const sptr<IRemoteObject>& impl)
     : IRemoteProxy<IStandardRecorderProfilesService>(impl)
 {
     MEDIA_LOGD("0x%{public}06" PRIXPTR " Instances create", FAKE_POINTER(this));
@@ -36,7 +35,7 @@ RecorderProfilesServiceProxy::~RecorderProfilesServiceProxy()
     MEDIA_LOGD("0x%{public}06" PRIXPTR " Instances destroy", FAKE_POINTER(this));
 }
 
-bool RecorderProfilesServiceProxy::IsAudioRecorderConfigSupported(const RecorderProfilesData &profile)
+bool RecorderProfilesServiceProxy::IsAudioRecorderConfigSupported(const RecorderProfilesData& profile)
 {
     MessageParcel data;
     MessageParcel reply;
@@ -64,7 +63,7 @@ bool RecorderProfilesServiceProxy::HasVideoRecorderProfile(int32_t sourceId, int
     data.WriteInt32(sourceId);
     data.WriteInt32(qualityLevel);
     uint32_t code = static_cast<uint32_t>(RecorderProfilesServiceMsg::RECORDER_PROFILES_HAS_VIDEO_RECORD_PROFILE);
-    int32_t ret  = Remote()->SendRequest(code, data, reply, option);
+    int32_t ret = Remote()->SendRequest(code, data, reply, option);
     CHECK_AND_RETURN_RET_LOG(ret == MSERR_OK, false, "HasVideoRecorderProfile failed");
     return reply.ReadBool();
 }
@@ -133,5 +132,5 @@ int32_t RecorderProfilesServiceProxy::DestroyStub()
     (void)Remote()->SendRequest(code, data, reply, option);
     return reply.ReadInt32();
 }
-}  // namespace Media
-}  // namespace OHOS
+} // namespace Media
+} // namespace OHOS

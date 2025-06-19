@@ -97,8 +97,7 @@ RefPtr<FrameNode> TextFieldManagerNG::FindScrollableOfFocusedTextField(const Ref
     return {};
 }
 
-bool TextFieldManagerNG::ScrollToSafeAreaHelper(
-    const SafeAreaInsets::Inset& bottomInset, bool isShowKeyboard)
+bool TextFieldManagerNG::ScrollToSafeAreaHelper(const SafeAreaInsets::Inset& bottomInset, bool isShowKeyboard)
 {
     auto node = onFocusTextField_.Upgrade();
     CHECK_NULL_RETURN(node, false);
@@ -124,8 +123,8 @@ bool TextFieldManagerNG::ScrollToSafeAreaHelper(
     auto caretRect = textBase->GetCaretRect() + frameNode->GetPositionToWindowWithTransform();
     auto diffTop = caretRect.Top() - scrollableRect.Top();
     // caret height larger scroll's content region
-    if (isShowKeyboard && diffTop <= 0 && LessNotEqual(bottomInset.start,
-        (caretRect.Bottom() + RESERVE_BOTTOM_HEIGHT.ConvertToPx()))) {
+    if (isShowKeyboard && diffTop <= 0 &&
+        LessNotEqual(bottomInset.start, (caretRect.Bottom() + RESERVE_BOTTOM_HEIGHT.ConvertToPx()))) {
         return false;
     }
 
@@ -172,7 +171,7 @@ bool TextFieldManagerNG::ScrollTextFieldToSafeArea()
         return ScrollToSafeAreaHelper(bottomInset, isShowKeyboard);
     } else if (pipeline->GetSafeAreaManager()->KeyboardSafeAreaEnabled()) {
         // hide keyboard only scroll when keyboard avoid mode is resize
-        return ScrollToSafeAreaHelper({0, 0}, isShowKeyboard);
+        return ScrollToSafeAreaHelper({ 0, 0 }, isShowKeyboard);
     }
     return false;
 }
@@ -202,7 +201,7 @@ void TextFieldManagerNG::AvoidKeyBoardInNavigation()
     auto pipeline = PipelineContext::GetCurrentContext();
     CHECK_NULL_VOID(pipeline);
     auto manager = pipeline->GetSafeAreaManager();
-    auto avoidKeyboardOffset =  manager ? manager->GetKeyboardOffset() : 0.0f;
+    auto avoidKeyboardOffset = manager ? manager->GetKeyboardOffset() : 0.0f;
     if (!node) {
         auto navNode = weakNavNode_.Upgrade();
         CHECK_NULL_VOID(navNode);
@@ -248,15 +247,14 @@ RefPtr<FrameNode> TextFieldManagerNG::FindNavNode(const RefPtr<FrameNode>& textF
             CHECK_NULL_RETURN(sheetNode, nullptr);
             return AceType::DynamicCast<FrameNode>(sheetNode);
         }
-        if (parent->GetHostTag() == V2::NAVDESTINATION_VIEW_ETS_TAG ||
-            parent->GetHostTag() == V2::NAVBAR_ETS_TAG) {
-                ret = parent;
-                break;
-            }
+        if (parent->GetHostTag() == V2::NAVDESTINATION_VIEW_ETS_TAG || parent->GetHostTag() == V2::NAVBAR_ETS_TAG) {
+            ret = parent;
+            break;
+        }
         parent = parent->GetAncestorNodeOfFrame();
     }
     CHECK_NULL_RETURN(ret, nullptr);
-    
+
     // return navdestination or navBar if the closest ancestor navigation can expandKeyboard
     // if can't, recursively find the ancestor navigation can expandKeyboard.
     auto navigationNode = ret->GetAncestorNodeOfFrame();
@@ -270,7 +268,7 @@ RefPtr<FrameNode> TextFieldManagerNG::FindNavNode(const RefPtr<FrameNode>& textF
     auto layoutProperty = navigationNode->GetLayoutProperty<NavigationLayoutProperty>();
     CHECK_NULL_RETURN(layoutProperty, nullptr);
     auto& opts = layoutProperty->GetSafeAreaExpandOpts();
-    
+
     // if the extended keyboard area is set for the navigation, top navdestination or navbar need to avoid keyboard,
     // otherwise don't aovid, following parent navigation.
     bool isExpandKeyboard = opts && (opts->type & SAFE_AREA_TYPE_KEYBOARD) && (opts->edges & SAFE_AREA_EDGE_BOTTOM);

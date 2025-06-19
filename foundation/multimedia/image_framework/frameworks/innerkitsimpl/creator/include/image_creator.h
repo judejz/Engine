@@ -37,8 +37,8 @@ class IBufferProcessor;
 class NativeImage;
 class SurfaceBufferReleaseListener {
 public:
-    SurfaceBufferReleaseListener()= default;
-    virtual ~SurfaceBufferReleaseListener()= default;
+    SurfaceBufferReleaseListener() = default;
+    virtual ~SurfaceBufferReleaseListener() = default;
     virtual void OnSurfaceBufferRelease() = 0;
 };
 class ImageCreator {
@@ -50,26 +50,19 @@ public:
     std::shared_ptr<SurfaceBufferAvaliableListener> surfaceBufferAvaliableListener_ = nullptr;
     ImageCreator() {};
     ~ImageCreator();
-    void RegisterBufferAvaliableListener(
-        std::shared_ptr<SurfaceBufferAvaliableListener> surfaceBufferAvaliableListener)
+    void RegisterBufferAvaliableListener(std::shared_ptr<SurfaceBufferAvaliableListener> surfaceBufferAvaliableListener)
     {
         surfaceBufferAvaliableListener_ = surfaceBufferAvaliableListener;
     }
-    static std::shared_ptr<ImageCreator> CreateImageCreator(int32_t width,
-                                                            int32_t height,
-                                                            int32_t format,
-                                                            int32_t capicity);
-    static int32_t SaveSTP(uint32_t *buffer,
-                           uint8_t *tempBuffer,
-                           uint32_t bufferSize,
-                           InitializationOptions initializationOpts);
+    static std::shared_ptr<ImageCreator> CreateImageCreator(
+        int32_t width, int32_t height, int32_t format, int32_t capicity);
+    static int32_t SaveSTP(
+        uint32_t* buffer, uint8_t* tempBuffer, uint32_t bufferSize, InitializationOptions initializationOpts);
 
-    int32_t SaveSenderBufferAsImage(
-                              OHOS::sptr<OHOS::SurfaceBuffer> buffer,
-                              InitializationOptions initializationOpts);
+    int32_t SaveSenderBufferAsImage(OHOS::sptr<OHOS::SurfaceBuffer> buffer, InitializationOptions initializationOpts);
     int32_t SaveSenderBufferAsImage(InitializationOptions initializationOpts);
     OHOS::sptr<OHOS::SurfaceBuffer> DequeueImage();
-    void QueueImage(OHOS::sptr<OHOS::SurfaceBuffer> &buffer);
+    void QueueImage(OHOS::sptr<OHOS::SurfaceBuffer>& buffer);
     void RegisterBufferReleaseListener(std::shared_ptr<SurfaceBufferReleaseListener> release)
     {
         surfaceBufferReleaseListener_ = release;
@@ -77,13 +70,14 @@ public:
     sptr<IConsumerSurface> GetCreatorSurface();
     static sptr<IConsumerSurface> getSurfaceById(std::string id);
     void ReleaseCreator();
-    static GSError OnBufferRelease(sptr<SurfaceBuffer> &buffer);
+    static GSError OnBufferRelease(sptr<SurfaceBuffer>& buffer);
     static std::map<uint8_t*, ImageCreator*> bufferCreatorMap_;
     static std::mutex creatorMutex_;
 
     std::shared_ptr<IBufferProcessor> GetBufferProcessor();
     std::shared_ptr<NativeImage> DequeueNativeImage();
     void QueueNativeImage(std::shared_ptr<NativeImage> image);
+
 private:
     std::shared_ptr<IBufferProcessor> bufferProcessor_;
 };

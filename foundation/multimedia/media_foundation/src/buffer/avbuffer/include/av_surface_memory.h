@@ -25,18 +25,18 @@ class AVSurfaceMemory : public AVMemory {
 public:
     AVSurfaceMemory();
     ~AVSurfaceMemory() override;
-    uint8_t *GetAddr() override;
+    uint8_t* GetAddr() override;
     MemoryType GetMemoryType() override;
     int32_t GetFileDescriptor() override;
     sptr<SurfaceBuffer> GetSurfaceBuffer() override;
 
 private:
     Status Init() override;
-    Status Init(MessageParcel &parcel) override;
-    Status InitSurfaceBuffer(MessageParcel &parcel) override;
+    Status Init(MessageParcel& parcel) override;
+    Status InitSurfaceBuffer(MessageParcel& parcel) override;
     Status InitSurfaceBuffer(sptr<SurfaceBuffer> surfaceBuffer) override;
-    bool WriteToMessageParcel(MessageParcel &parcel) override;
-    bool ReadFromMessageParcel(MessageParcel &parcel) override;
+    bool WriteToMessageParcel(MessageParcel& parcel) override;
+    bool ReadFromMessageParcel(MessageParcel& parcel) override;
     sptr<SurfaceBuffer> surfaceBuffer_;
     bool isFirstFlag_;
 };

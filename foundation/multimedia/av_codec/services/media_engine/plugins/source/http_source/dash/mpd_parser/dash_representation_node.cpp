@@ -41,7 +41,7 @@ void DashRepresentationNode::ParseNode(std::shared_ptr<XmlParser> xmlParser, std
     }
 }
 
-void DashRepresentationNode::GetAttr(const std::string &attrName, std::string &sAttrVal)
+void DashRepresentationNode::GetAttr(const std::string& attrName, std::string& sAttrVal)
 {
     uint32_t index = DashGetAttrIndex(attrName, representationAttrs_, DASH_REPRESENTATION_ATTR_NUM);
     if (index < DASH_REPRESENTATION_ATTR_NUM) {
@@ -55,7 +55,7 @@ void DashRepresentationNode::GetAttr(const std::string &attrName, std::string &s
     }
 }
 
-void DashRepresentationNode::GetAttr(const std::string &attrName, uint32_t &uiAttrVal)
+void DashRepresentationNode::GetAttr(const std::string& attrName, uint32_t& uiAttrVal)
 {
     uint32_t index = DashGetAttrIndex(attrName, representationAttrs_, DASH_REPRESENTATION_ATTR_NUM);
     if (index < DASH_REPRESENTATION_ATTR_NUM) {
@@ -69,7 +69,7 @@ void DashRepresentationNode::GetAttr(const std::string &attrName, uint32_t &uiAt
     }
 }
 
-void DashRepresentationNode::GetAttr(const std::string &attrName, int32_t &iAttrVal)
+void DashRepresentationNode::GetAttr(const std::string& attrName, int32_t& iAttrVal)
 {
     uint32_t index = DashGetAttrIndex(attrName, representationAttrs_, DASH_REPRESENTATION_ATTR_NUM);
     if (index < DASH_REPRESENTATION_ATTR_NUM) {
@@ -83,7 +83,7 @@ void DashRepresentationNode::GetAttr(const std::string &attrName, int32_t &iAttr
     }
 }
 
-void DashRepresentationNode::GetAttr(const std::string &attrName, uint64_t &ullAttrVal)
+void DashRepresentationNode::GetAttr(const std::string& attrName, uint64_t& ullAttrVal)
 {
     uint32_t index = DashGetAttrIndex(attrName, representationAttrs_, DASH_REPRESENTATION_ATTR_NUM);
     if (index < DASH_REPRESENTATION_ATTR_NUM) {
@@ -97,7 +97,7 @@ void DashRepresentationNode::GetAttr(const std::string &attrName, uint64_t &ullA
     }
 }
 
-void DashRepresentationNode::GetAttr(const std::string &attrName, double &dAttrVal)
+void DashRepresentationNode::GetAttr(const std::string& attrName, double& dAttrVal)
 {
     uint32_t index = DashGetAttrIndex(attrName, representationAttrs_, DASH_REPRESENTATION_ATTR_NUM);
     if (index < DASH_REPRESENTATION_ATTR_NUM) {
@@ -110,7 +110,7 @@ void DashRepresentationNode::GetAttr(const std::string &attrName, double &dAttrV
         comAttrsElements_.GetAttr(attrName, dAttrVal);
     }
 }
-} // namespace HttpPluginLite
-} // namespace Plugin
+} // namespace HttpPlugin
+} // namespace Plugins
 } // namespace Media
 } // namespace OHOS

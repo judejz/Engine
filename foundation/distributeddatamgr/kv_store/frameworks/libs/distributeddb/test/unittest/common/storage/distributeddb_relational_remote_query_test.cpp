@@ -44,12 +44,12 @@ string g_storePath;
 string g_storeID = "dftStoreID";
 string g_tableName { "data" };
 DistributedDB::RelationalStoreManager g_mgr(APP_ID, USER_ID);
-RelationalStoreDelegate *g_delegate = nullptr;
-IRelationalStore *g_store = nullptr;
+RelationalStoreDelegate* g_delegate = nullptr;
+IRelationalStore* g_store = nullptr;
 
 void CreateDBAndTable()
 {
-    sqlite3 *db = nullptr;
+    sqlite3* db = nullptr;
     int errCode = sqlite3_open(g_storePath.c_str(), &db);
     if (errCode != SQLITE_OK) {
         LOGE("open db failed:%d", errCode);
@@ -57,10 +57,10 @@ void CreateDBAndTable()
         return;
     }
 
-    const string sql =
-        "PRAGMA journal_mode=WAL;"
-        "CREATE TABLE " + g_tableName + "(key INTEGER PRIMARY KEY AUTOINCREMENT NOT NULL, value INTEGER);";
-    char *zErrMsg = nullptr;
+    const string sql = "PRAGMA journal_mode=WAL;"
+                       "CREATE TABLE " +
+                       g_tableName + "(key INTEGER PRIMARY KEY AUTOINCREMENT NOT NULL, value INTEGER);";
+    char* zErrMsg = nullptr;
     errCode = sqlite3_exec(db, sql.c_str(), nullptr, nullptr, &zErrMsg);
     if (errCode != SQLITE_OK) {
         LOGE("sql error:%s", zErrMsg);
@@ -69,8 +69,8 @@ void CreateDBAndTable()
     sqlite3_close(db);
 }
 
-void InitStoreProp(const std::string &storePath, const std::string &appId, const std::string &userId,
-    RelationalDBProperties &properties)
+void InitStoreProp(const std::string& storePath, const std::string& appId, const std::string& userId,
+    RelationalDBProperties& properties)
 {
     properties.SetStringProp(RelationalDBProperties::DATA_DIR, storePath);
     properties.SetStringProp(RelationalDBProperties::APP_ID, appId);
@@ -81,7 +81,7 @@ void InitStoreProp(const std::string &storePath, const std::string &appId, const
     properties.SetStringProp(RelationalDBProperties::IDENTIFIER_DATA, hashIdentifier);
 }
 
-const RelationalSyncAbleStorage *GetRelationalStore()
+const RelationalSyncAbleStorage* GetRelationalStore()
 {
     RelationalDBProperties properties;
     InitStoreProp(g_storePath, APP_ID, USER_ID, properties);
@@ -91,24 +91,24 @@ const RelationalSyncAbleStorage *GetRelationalStore()
         LOGE("Get db failed:%d", errCode);
         return nullptr;
     }
-    return static_cast<SQLiteRelationalStore *>(g_store)->GetStorageEngine();
+    return static_cast<SQLiteRelationalStore*>(g_store)->GetStorageEngine();
 }
 
-int ExecSql(sqlite3 *db, const std::string &sql)
+int ExecSql(sqlite3* db, const std::string& sql)
 {
     return sqlite3_exec(db, sql.c_str(), nullptr, nullptr, nullptr);
 }
 
-int InsertData(sqlite3 *db, size_t byteSize)
+int InsertData(sqlite3* db, size_t byteSize)
 {
     static const std::string sql = "INSERT OR REPLACE INTO " + g_tableName + " VALUES(?,?);";
-    sqlite3_stmt *stmt = nullptr;
+    sqlite3_stmt* stmt = nullptr;
     int errCode = SQLiteUtils::GetStatement(db, sql, stmt);
     if (errCode != E_OK) {
         return errCode;
     }
     std::vector<uint8_t> value(byteSize);
-    errCode = SQLiteUtils::BindBlobToStatement(stmt, 2, value, false);  // 2 means value's index.
+    errCode = SQLiteUtils::BindBlobToStatement(stmt, 2, value, false); // 2 means value's index.
     if (errCode != E_OK) {
         return errCode;
     }
@@ -119,7 +119,7 @@ int InsertData(sqlite3 *db, size_t byteSize)
     SQLiteUtils::ResetStatement(stmt, true, errCode);
     return errCode;
 }
-}
+} // namespace
 
 class DistributedDBRelationalRemoteQueryTest : public testing::Test {
 public:
@@ -181,7 +181,7 @@ HWTEST_F(DistributedDBRelationalRemoteQueryTest, NormalQuery1, TestSize.Level1)
      * @tc.steps: step1. Put data.
      * @tc.expected: Succeed, return OK.
      */
-    sqlite3 *db = nullptr;
+    sqlite3* db = nullptr;
     ASSERT_EQ(sqlite3_open(g_storePath.c_str(), &db), SQLITE_OK);
     ASSERT_NE(db, nullptr);
 
@@ -240,7 +240,7 @@ HWTEST_F(DistributedDBRelationalRemoteQueryTest, BoolQuery1, TestSize.Level1)
      * @tc.steps: step1. Put data.
      * @tc.expected: Succeed, return OK.
      */
-    sqlite3 *db = nullptr;
+    sqlite3* db = nullptr;
     ASSERT_EQ(sqlite3_open(g_storePath.c_str(), &db), SQLITE_OK);
     ASSERT_NE(db, nullptr);
 
@@ -259,7 +259,7 @@ HWTEST_F(DistributedDBRelationalRemoteQueryTest, BoolQuery1, TestSize.Level1)
     RelationalRowDataSet rowDataSet {};
     ContinueToken token = nullptr;
 
-    PreparedStmt prepStmt(PreparedStmt::QUERY, "SELECT * FROM " + g_tableName + " WHERE value=?", {"1"});
+    PreparedStmt prepStmt(PreparedStmt::QUERY, "SELECT * FROM " + g_tableName + " WHERE value=?", { "1" });
     EXPECT_EQ(store->ExecuteQuery(prepStmt, DBConstant::MAX_MTU_SIZE, rowDataSet, token), E_OK);
     EXPECT_EQ(rowDataSet.GetSize(), 3);
 
@@ -275,7 +275,7 @@ HWTEST_F(DistributedDBRelationalRemoteQueryTest, BoolQuery1, TestSize.Level1)
     EXPECT_EQ(store->ExecuteQuery(prepStmt, DBConstant::MAX_MTU_SIZE, rowDataSet, token), E_OK);
     EXPECT_EQ(rowDataSet.GetSize(), 3);
 
-    prepStmt = { PreparedStmt::QUERY, "SELECT * FROM " + g_tableName + " WHERE value=?", {"'1'"} };
+    prepStmt = { PreparedStmt::QUERY, "SELECT * FROM " + g_tableName + " WHERE value=?", { "'1'" } };
     EXPECT_EQ(store->ExecuteQuery(prepStmt, DBConstant::MAX_MTU_SIZE, rowDataSet, token), E_OK);
     EXPECT_EQ(rowDataSet.GetSize(), 0);
 
@@ -283,7 +283,7 @@ HWTEST_F(DistributedDBRelationalRemoteQueryTest, BoolQuery1, TestSize.Level1)
     EXPECT_EQ(store->ExecuteQuery(prepStmt, DBConstant::MAX_MTU_SIZE, rowDataSet, token), E_OK);
     EXPECT_EQ(rowDataSet.GetSize(), 0);
 
-    prepStmt = { PreparedStmt::QUERY, "SELECT * FROM " + g_tableName + " WHERE value=?", {"true"} };
+    prepStmt = { PreparedStmt::QUERY, "SELECT * FROM " + g_tableName + " WHERE value=?", { "true" } };
     EXPECT_EQ(store->ExecuteQuery(prepStmt, DBConstant::MAX_MTU_SIZE, rowDataSet, token), E_OK);
     EXPECT_EQ(rowDataSet.GetSize(), 0);
 
@@ -307,7 +307,7 @@ HWTEST_F(DistributedDBRelationalRemoteQueryTest, BlobQuery1, TestSize.Level1)
      * @tc.steps: step1. Put data.
      * @tc.expected: Succeed, return OK.
      */
-    sqlite3 *db = nullptr;
+    sqlite3* db = nullptr;
     ASSERT_EQ(sqlite3_open(g_storePath.c_str(), &db), SQLITE_OK);
     ASSERT_NE(db, nullptr);
 
@@ -329,7 +329,7 @@ HWTEST_F(DistributedDBRelationalRemoteQueryTest, BlobQuery1, TestSize.Level1)
     EXPECT_EQ(rowDataSet.GetSize(), 1);
     EXPECT_FALSE(rowDataSet.GetColNames().empty());
 
-    prepStmt = { PreparedStmt::QUERY, "SELECT * FROM " + g_tableName + " WHERE value=?", {"x'10101010001000'"} };
+    prepStmt = { PreparedStmt::QUERY, "SELECT * FROM " + g_tableName + " WHERE value=?", { "x'10101010001000'" } };
     EXPECT_EQ(store->ExecuteQuery(prepStmt, DBConstant::MAX_MTU_SIZE, rowDataSet, token), E_OK);
     EXPECT_EQ(rowDataSet.GetSize(), 0);
     EXPECT_TRUE(rowDataSet.GetColNames().empty());
@@ -354,7 +354,7 @@ HWTEST_F(DistributedDBRelationalRemoteQueryTest, InsertQuery1, TestSize.Level1)
      * @tc.steps: step1. Put data.
      * @tc.expected: Succeed, return OK.
      */
-    sqlite3 *db = nullptr;
+    sqlite3* db = nullptr;
     ASSERT_EQ(sqlite3_open(g_storePath.c_str(), &db), SQLITE_OK);
     ASSERT_NE(db, nullptr);
 
@@ -391,8 +391,12 @@ HWTEST_F(DistributedDBRelationalRemoteQueryTest, InsertQuery1, TestSize.Level1)
      * @tc.steps: step5. Query with QUERY opcode and two sql(one select and one insert).
      * @tc.expected: Query OK. The second sql is ignored.
      */
-    prepStmt = { PreparedStmt::QUERY, "SELECT * FROM " + g_tableName + " WHERE value=x'10101010001000';"
-                                      "INSERT INTO " + g_tableName + " values(2, x'10101010001000');", {} };
+    prepStmt = { PreparedStmt::QUERY,
+        "SELECT * FROM " + g_tableName +
+            " WHERE value=x'10101010001000';"
+            "INSERT INTO " +
+            g_tableName + " values(2, x'10101010001000');",
+        {} };
     EXPECT_EQ(store->ExecuteQuery(prepStmt, DBConstant::MAX_MTU_SIZE, rowDataSet, token), E_OK);
     EXPECT_EQ(rowDataSet.GetSize(), 1);
 
@@ -444,7 +448,7 @@ HWTEST_F(DistributedDBRelationalRemoteQueryTest, PreparedStmtSerialize, TestSize
      * @tc.steps: step1. Create a prepared stmt;
      * @tc.expected: OK.
      */
-    PreparedStmt prepStmt1(PreparedStmt::QUERY, "SELECT * FROM test WHERE value=? or value=?", {"1", "2"});
+    PreparedStmt prepStmt1(PreparedStmt::QUERY, "SELECT * FROM test WHERE value=? or value=?", { "1", "2" });
     int len = static_cast<int>(prepStmt1.CalcLength());
 
     /**
@@ -487,13 +491,15 @@ HWTEST_F(DistributedDBRelationalRemoteQueryTest, ComplexQuery1, TestSize.Level1)
     ASSERT_NE(g_delegate, nullptr);
     ASSERT_EQ(g_delegate->CreateDistributedTable(g_tableName), DBStatus::OK);
 
-    sqlite3 *db = nullptr;
+    sqlite3* db = nullptr;
     ASSERT_EQ(sqlite3_open(g_storePath.c_str(), &db), SQLITE_OK);
     ASSERT_NE(db, nullptr);
 
-    EXPECT_EQ(ExecSql(db, "INSERT INTO " + g_tableName + " values(1, 1);"
-                          "CREATE TABLE IF NOT EXISTS r(key INTEGER, value INTEGER);"
-                          "INSERT INTO r VALUES(1, 1);"), 0);
+    EXPECT_EQ(ExecSql(db, "INSERT INTO " + g_tableName +
+                              " values(1, 1);"
+                              "CREATE TABLE IF NOT EXISTS r(key INTEGER, value INTEGER);"
+                              "INSERT INTO r VALUES(1, 1);"),
+        0);
     sqlite3_close(db);
 
     /**
@@ -507,8 +513,10 @@ HWTEST_F(DistributedDBRelationalRemoteQueryTest, ComplexQuery1, TestSize.Level1)
     ContinueToken token = nullptr;
 
     PreparedStmt prepStmt(PreparedStmt::QUERY,
-        "SELECT COUNT(*) FROM " + g_tableName + " INNER JOIN r ON " + g_tableName + ".key=r.key "
-        "WHERE r.value IN (1,2,3);", {});
+        "SELECT COUNT(*) FROM " + g_tableName + " INNER JOIN r ON " + g_tableName +
+            ".key=r.key "
+            "WHERE r.value IN (1,2,3);",
+        {});
     EXPECT_EQ(store->ExecuteQuery(prepStmt, DBConstant::MAX_MTU_SIZE, rowDataSet, token), E_OK);
     EXPECT_EQ(rowDataSet.GetSize(), 1);
 
@@ -528,7 +536,7 @@ HWTEST_F(DistributedDBRelationalRemoteQueryTest, LargeAmountOfData1, TestSize.Le
     ASSERT_NE(g_delegate, nullptr);
     ASSERT_EQ(g_delegate->CreateDistributedTable(g_tableName), DBStatus::OK);
 
-    sqlite3 *db = nullptr;
+    sqlite3* db = nullptr;
     ASSERT_EQ(sqlite3_open(g_storePath.c_str(), &db), SQLITE_OK);
     ASSERT_NE(db, nullptr);
 
@@ -536,7 +544,7 @@ HWTEST_F(DistributedDBRelationalRemoteQueryTest, LargeAmountOfData1, TestSize.Le
      * @tc.steps: step1. Insert 20 data.
      * @tc.expected: Succeed.
      */
-    int i = 10;  // 10 for test.
+    int i = 10; // 10 for test.
     while (i-- > 0) {
         ASSERT_EQ(InsertData(db, 500), 0);  // 500 for test.
         ASSERT_EQ(InsertData(db, 1500), 0); // 1500 for test.
@@ -557,7 +565,7 @@ HWTEST_F(DistributedDBRelationalRemoteQueryTest, LargeAmountOfData1, TestSize.Le
     RelationalRowDataSet allRowDataSet {};
     do {
         RelationalRowDataSet rowDataSet {};
-        EXPECT_EQ(store->ExecuteQuery(prepStmt, 1024, rowDataSet, token), E_OK);  // 1024 is min mtu.
+        EXPECT_EQ(store->ExecuteQuery(prepStmt, 1024, rowDataSet, token), E_OK); // 1024 is min mtu.
         totalCnt += static_cast<size_t>(rowDataSet.GetSize());
         EXPECT_EQ(allRowDataSet.Merge(std::move(rowDataSet)), E_OK);
     } while (token != nullptr);
@@ -581,7 +589,7 @@ HWTEST_F(DistributedDBRelationalRemoteQueryTest, OverSize1, TestSize.Level1)
     ASSERT_NE(g_delegate, nullptr);
     ASSERT_EQ(g_delegate->CreateDistributedTable(g_tableName), DBStatus::OK);
 
-    sqlite3 *db = nullptr;
+    sqlite3* db = nullptr;
     ASSERT_EQ(sqlite3_open(g_storePath.c_str(), &db), SQLITE_OK);
     ASSERT_NE(db, nullptr);
 
@@ -589,9 +597,9 @@ HWTEST_F(DistributedDBRelationalRemoteQueryTest, OverSize1, TestSize.Level1)
      * @tc.steps: step1. Insert over 4M data.
      * @tc.expected: Succeed.
      */
-    int i = 4;  // 4MB
+    int i = 4; // 4MB
     while (i-- > 0) {
-        ASSERT_EQ(InsertData(db, 1024 * 1024), 0);  // 1024*1024 means 1MB.
+        ASSERT_EQ(InsertData(db, 1024 * 1024), 0); // 1024*1024 means 1MB.
     }
     sqlite3_close(db);
 

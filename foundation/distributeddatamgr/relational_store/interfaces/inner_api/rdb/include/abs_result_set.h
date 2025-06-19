@@ -46,12 +46,12 @@ public:
     /**
      * @brief Obtains the number of rows in the result set.
      */
-    API_EXPORT int GetRowCount(int &count) override;
+    API_EXPORT int GetRowCount(int& count) override;
 
     /**
      * @brief Obtains the names of all columns in a result set.
      */
-    API_EXPORT int GetAllColumnNames(std::vector<std::string> &columnNames) override;
+    API_EXPORT int GetAllColumnNames(std::vector<std::string>& columnNames) override;
 
     /**
      * @brief Obtains the value of the specified column in the current row as a byte array.
@@ -63,7 +63,7 @@ public:
      *
      * @return Returns the value of the specified column as a byte array.
      */
-    API_EXPORT int GetBlob(int columnIndex, std::vector<uint8_t> &blob) override;
+    API_EXPORT int GetBlob(int columnIndex, std::vector<uint8_t>& blob) override;
 
     /**
      * @brief Obtains the value of the specified column in the current row as string.
@@ -75,7 +75,7 @@ public:
      *
      * @return Returns the value of the specified column as a string.
      */
-    API_EXPORT int GetString(int columnIndex, std::string &value) override;
+    API_EXPORT int GetString(int columnIndex, std::string& value) override;
 
     /**
      * @brief Obtains the value of the specified column in the current row as int.
@@ -87,7 +87,7 @@ public:
      *
      * @return Returns the value of the specified column as a int.
      */
-    API_EXPORT int GetInt(int columnIndex, int &value) override;
+    API_EXPORT int GetInt(int columnIndex, int& value) override;
 
     /**
      * @brief Obtains the value of the specified column in the current row as long.
@@ -99,7 +99,7 @@ public:
      *
      * @return Returns the value of the specified column as a long.
      */
-    API_EXPORT int GetLong(int columnIndex, int64_t &value) override;
+    API_EXPORT int GetLong(int columnIndex, int64_t& value) override;
 
     /**
      * @brief Obtains the value of the specified column in the current row as double.
@@ -111,7 +111,7 @@ public:
      *
      * @return Returns the value of the specified column as a double.
      */
-    API_EXPORT int GetDouble(int columnIndex, double &value) override;
+    API_EXPORT int GetDouble(int columnIndex, double& value) override;
 
     /**
      * @brief Obtains the value of the specified column in the current row as asset.
@@ -123,7 +123,7 @@ public:
      *
      * @return Returns the value of the specified column as a double.
      */
-    API_EXPORT int GetAsset(int32_t col, ValueObject::Asset &value) override;
+    API_EXPORT int GetAsset(int32_t col, ValueObject::Asset& value) override;
 
     /**
      * @brief Obtains the value of the specified column in the current row as assets.
@@ -135,7 +135,7 @@ public:
      *
      * @return Returns the value of the specified column as a double.
      */
-    API_EXPORT int GetAssets(int32_t col, ValueObject::Assets &value) override;
+    API_EXPORT int GetAssets(int32_t col, ValueObject::Assets& value) override;
 
     /**
      * @brief Obtains the value of the specified column in the current row as vector.
@@ -147,7 +147,7 @@ public:
      *
      * @return Returns the value of the specified column as a double.
      */
-    API_EXPORT int GetFloat32Array(int32_t index, ValueObject::FloatVector &vecs) override;
+    API_EXPORT int GetFloat32Array(int32_t index, ValueObject::FloatVector& vecs) override;
 
     /**
      * @brief Checks whether the value of the specified column in the current row is null.
@@ -157,12 +157,12 @@ public:
      * @return Returns true if the value of the specified column in the current row is null;
      * returns false otherwise.
      */
-    API_EXPORT int IsColumnNull(int columnIndex, bool &isNull) override;
+    API_EXPORT int IsColumnNull(int columnIndex, bool& isNull) override;
 
     /**
      * @brief Gets the entire row of data for the current row from the result set.
      */
-    API_EXPORT int GetRow(RowEntity &rowEntity) override;
+    API_EXPORT int GetRow(RowEntity& rowEntity) override;
 
     /**
      * @brief Move the cursor to an absolute position.
@@ -180,7 +180,7 @@ public:
      *
      * @return Returns column value type.
      */
-    API_EXPORT int GetColumnType(int columnIndex, ColumnType &columnType) override;
+    API_EXPORT int GetColumnType(int columnIndex, ColumnType& columnType) override;
 
     /**
      * @brief Returns the current position of the cursor in the result set.
@@ -192,7 +192,7 @@ public:
      *
      * @return Returns the current cursor position.
      */
-    API_EXPORT int GetRowIndex(int &position) const override;
+    API_EXPORT int GetRowIndex(int& position) const override;
 
     /**
      * @brief Go to the specified row of the result set forwards or backwards by an offset
@@ -242,27 +242,27 @@ public:
     /**
      * @brief Checks whether the result set is positioned at the first row.
      */
-    API_EXPORT int IsAtFirstRow(bool &result) const override;
+    API_EXPORT int IsAtFirstRow(bool& result) const override;
 
     /**
      * @brief Checks whether the result set is positioned at the last row.
      */
-    API_EXPORT int IsAtLastRow(bool &result) override;
+    API_EXPORT int IsAtLastRow(bool& result) override;
 
     /**
      * @brief Returns whether the cursor is pointing to the position before the first row.
      */
-    API_EXPORT int IsStarted(bool &result) const override;
+    API_EXPORT int IsStarted(bool& result) const override;
 
     /**
      * @brief Checks whether the result set is positioned after the last row.
      */
-    API_EXPORT int IsEnded(bool &result) override;
+    API_EXPORT int IsEnded(bool& result) override;
 
     /**
      * @brief Obtains the number of columns in the result set.
      */
-    API_EXPORT int GetColumnCount(int &count) override;
+    API_EXPORT int GetColumnCount(int& count) override;
 
     /**
      * @brief Returns the zero-based index for the given column name.
@@ -271,7 +271,7 @@ public:
      *
      * @return Returns the column index for the given column, or -1 if the column does not exist.
      */
-    API_EXPORT int GetColumnIndex(const std::string &columnName, int &columnIndex) override;
+    API_EXPORT int GetColumnIndex(const std::string& columnName, int& columnIndex) override;
 
     /**
      * @brief Returns the column name at the given column index.
@@ -280,7 +280,7 @@ public:
      *
      * @return Returns the column name for the given index.
      */
-    API_EXPORT int GetColumnName(int columnIndex, std::string &columnName) override;
+    API_EXPORT int GetColumnName(int columnIndex, std::string& columnName) override;
 
     /**
      * @brief Checks whether the current result set is closed.
@@ -345,6 +345,7 @@ protected:
     bool isClosed_ = false;
     int rowCount_ = NO_COUNT;
     int32_t lastErr_;
+
 private:
     int InitColumnNames();
 

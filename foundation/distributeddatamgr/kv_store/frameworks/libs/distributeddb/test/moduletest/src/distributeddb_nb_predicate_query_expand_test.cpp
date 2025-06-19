@@ -35,8 +35,8 @@ using namespace DistributedDB;
 using namespace DistributedDBDataGenerator;
 
 namespace DistributeddbNbPredicateQueryExpand {
-KvStoreNbDelegate *g_nbQueryDelegate = nullptr;
-KvStoreDelegateManager *g_manager = nullptr;
+KvStoreNbDelegate* g_nbQueryDelegate = nullptr;
+KvStoreDelegateManager* g_manager = nullptr;
 const int CURSOR_POSITION_NEGATIVE1 = -1;
 const int CURSOR_POSITION_1 = 1;
 
@@ -48,6 +48,7 @@ public:
     static void TearDownTestCase(void);
     void SetUp();
     void TearDown();
+
 private:
 };
 
@@ -56,17 +57,15 @@ void DistributeddbNbPredicateQueryExpandTest::SetUpTestCase(void)
     (void)g_passwd1.SetValue(PASSWD_VECTOR_1.data(), PASSWD_VECTOR_1.size());
 }
 
-void DistributeddbNbPredicateQueryExpandTest::TearDownTestCase(void)
-{
-}
+void DistributeddbNbPredicateQueryExpandTest::TearDownTestCase(void) {}
 
 void DistributeddbNbPredicateQueryExpandTest::SetUp(void)
 {
     RemoveDir(DistributedDBConstant::NB_DIRECTOR);
 
-    UnitTest *test = UnitTest::GetInstance();
+    UnitTest* test = UnitTest::GetInstance();
     ASSERT_NE(test, nullptr);
-    const TestInfo *testinfo = test->current_test_info();
+    const TestInfo* testinfo = test->current_test_info();
     ASSERT_NE(testinfo, nullptr);
     string testCaseName = string(testinfo->name());
     MST_LOG("[SetUp] test case %s is start to run", testCaseName.c_str());
@@ -86,8 +85,8 @@ void DistributeddbNbPredicateQueryExpandTest::TearDown(void)
     EXPECT_TRUE(EndCaseDeleteDB(g_manager, g_nbQueryDelegate, STORE_ID_1, false));
 }
 
-void PresetDatasToDB(KvStoreNbDelegate *&delegate, std::vector<uint8_t> keyPrefix, vector<string> &schemasValue,
-    vector<Entry> &entries)
+void PresetDatasToDB(
+    KvStoreNbDelegate*& delegate, std::vector<uint8_t> keyPrefix, vector<string>& schemasValue, vector<Entry>& entries)
 {
     int num = schemasValue.size();
     for (int index = 1; index <= num; index++) {
@@ -118,11 +117,10 @@ HWTEST_F(DistributeddbNbPredicateQueryExpandTest, BracketsTest001, TestSize.Leve
      *    and has the value given to db.
      * @tc.expected: step1. create and put successfully.
      */
-    vector<vector<string>> fieldValue = {
-        {"abc", "true", "9", "1000", "12"},   {"abc123", "true", "88", "-100", "-99"},
-        {"abfxy", "true", "10", "0", "38"},   {"ab789", "false", "999", "50", "15.8"},
-        {"ab000", "true", "33", "30", "149"}, {"abxxx", "true", "12", "120", "-79"},
-        {"ab", "true", "20", "82", "150.999"}};
+    vector<vector<string>> fieldValue = { { "abc", "true", "9", "1000", "12" },
+        { "abc123", "true", "88", "-100", "-99" }, { "abfxy", "true", "10", "0", "38" },
+        { "ab789", "false", "999", "50", "15.8" }, { "ab000", "true", "33", "30", "149" },
+        { "abxxx", "true", "12", "120", "-79" }, { "ab", "true", "20", "82", "150.999" } };
     vector<string> schemasValue = DistributedDBSchemaTestTools::GenerateCombinationSchemaValue(fieldValue);
     vector<Entry> entries;
     PresetDatasToDB(g_nbQueryDelegate, KEY_K, schemasValue, entries);
@@ -131,33 +129,54 @@ HWTEST_F(DistributeddbNbPredicateQueryExpandTest, BracketsTest001, TestSize.Leve
      * @tc.steps: step2. test the Query without brackets and check the result with GetEntries.
      * @tc.expected: step2. GetEntries return right result.
      */
-    Query query1 = Query::Select().EqualTo("$.field2.field3", true).And().LessThanOrEqualTo("$.field2.field4.field5",
-        33).Or().LessThanOrEqualTo("$.field2.field4.field6.field7", 1000).And().NotLike("$.field1", "%c").
-        OrderBy("$.field2.field4.field6.field8", true);
-    vector<Entry> expectEntry1 = {entries[INDEX_FIRST], entries[INDEX_FIFTH], entries[INDEX_ZEROTH],
-        entries[INDEX_THIRD], entries[INDEX_SECOND], entries[INDEX_FORTH], entries[INDEX_SIXTH]};
-    EXPECT_TRUE(DistributedDBSchemaTestTools::CombinationCheckQueryResult(*g_nbQueryDelegate, query1, expectEntry1,
-        DBStatus::OK, false));
+    Query query1 = Query::Select()
+                       .EqualTo("$.field2.field3", true)
+                       .And()
+                       .LessThanOrEqualTo("$.field2.field4.field5", 33)
+                       .Or()
+                       .LessThanOrEqualTo("$.field2.field4.field6.field7", 1000)
+                       .And()
+                       .NotLike("$.field1", "%c")
+                       .OrderBy("$.field2.field4.field6.field8", true);
+    vector<Entry> expectEntry1 = { entries[INDEX_FIRST], entries[INDEX_FIFTH], entries[INDEX_ZEROTH],
+        entries[INDEX_THIRD], entries[INDEX_SECOND], entries[INDEX_FORTH], entries[INDEX_SIXTH] };
+    EXPECT_TRUE(DistributedDBSchemaTestTools::CombinationCheckQueryResult(
+        *g_nbQueryDelegate, query1, expectEntry1, DBStatus::OK, false));
 
     /**
      * @tc.steps: step3. test the Query with brackets appear in pairs and check the result with GetEntries.
      * @tc.expected: step3. GetEntries return right result.
      */
-    Query query2 = Query::Select().BeginGroup().EqualTo("$.field2.field3", true).And().
-        LessThanOrEqualTo("$.field2.field4.field5", 33).Or().LessThanOrEqualTo("$.field2.field4.field6.field7", 1000).
-        EndGroup().And().NotLike("$.field1", "%c").OrderBy("$.field2.field4.field6.field8", true);
-    vector<Entry> expectEntry2 = {entries[INDEX_FIRST], entries[INDEX_FIFTH], entries[INDEX_THIRD],
-        entries[INDEX_SECOND], entries[INDEX_FORTH], entries[INDEX_SIXTH]};
-    EXPECT_TRUE(DistributedDBSchemaTestTools::CombinationCheckQueryResult(*g_nbQueryDelegate, query2, expectEntry2,
-        DBStatus::OK, false));
+    Query query2 = Query::Select()
+                       .BeginGroup()
+                       .EqualTo("$.field2.field3", true)
+                       .And()
+                       .LessThanOrEqualTo("$.field2.field4.field5", 33)
+                       .Or()
+                       .LessThanOrEqualTo("$.field2.field4.field6.field7", 1000)
+                       .EndGroup()
+                       .And()
+                       .NotLike("$.field1", "%c")
+                       .OrderBy("$.field2.field4.field6.field8", true);
+    vector<Entry> expectEntry2 = { entries[INDEX_FIRST], entries[INDEX_FIFTH], entries[INDEX_THIRD],
+        entries[INDEX_SECOND], entries[INDEX_FORTH], entries[INDEX_SIXTH] };
+    EXPECT_TRUE(DistributedDBSchemaTestTools::CombinationCheckQueryResult(
+        *g_nbQueryDelegate, query2, expectEntry2, DBStatus::OK, false));
 
     /**
      * @tc.steps: step4. test the Query with brackets appear in pairs and check the result with GetCount.
      * @tc.expected: step4. GetCount return 7.
      */
-    Query query3 = Query::Select().BeginGroup().EqualTo("$.field2.field3", true).And().
-        LessThanOrEqualTo("$.field2.field4.field5", 33).Or().LessThanOrEqualTo("$.field2.field4.field6.field7", 1000).
-        EndGroup().And().NotLike("$.field1", "%c");
+    Query query3 = Query::Select()
+                       .BeginGroup()
+                       .EqualTo("$.field2.field3", true)
+                       .And()
+                       .LessThanOrEqualTo("$.field2.field4.field5", 33)
+                       .Or()
+                       .LessThanOrEqualTo("$.field2.field4.field6.field7", 1000)
+                       .EndGroup()
+                       .And()
+                       .NotLike("$.field1", "%c");
     int cnt = 0;
     int expectCnt = expectEntry2.size();
     EXPECT_EQ(g_nbQueryDelegate->GetCount(query3, cnt), OK);
@@ -178,11 +197,10 @@ HWTEST_F(DistributeddbNbPredicateQueryExpandTest, BracketsTest002, TestSize.Leve
      *    and has the value given to db.
      * @tc.expected: step1. create and put successfully.
      */
-    vector<vector<string>> fieldValue = {
-        {"abc", "true", "9", "1000", "12"},   {"abc123", "true", "88", "-100", "-99"},
-        {"abfxy", "true", "10", "0", "38"},   {"ab789", "false", "999", "50", "15.8"},
-        {"ab000", "true", "33", "30", "149"}, {"abxxx", "true", "12", "120", "-79"},
-        {"ab", "true", "20", "82", "150.999"}};
+    vector<vector<string>> fieldValue = { { "abc", "true", "9", "1000", "12" },
+        { "abc123", "true", "88", "-100", "-99" }, { "abfxy", "true", "10", "0", "38" },
+        { "ab789", "false", "999", "50", "15.8" }, { "ab000", "true", "33", "30", "149" },
+        { "abxxx", "true", "12", "120", "-79" }, { "ab", "true", "20", "82", "150.999" } };
     vector<string> schemasValue = DistributedDBSchemaTestTools::GenerateCombinationSchemaValue(fieldValue);
     vector<Entry> entries;
     PresetDatasToDB(g_nbQueryDelegate, KEY_K, schemasValue, entries);
@@ -191,34 +209,58 @@ HWTEST_F(DistributeddbNbPredicateQueryExpandTest, BracketsTest002, TestSize.Leve
      * @tc.steps: step2. test the Query without brackets and check the result with GetEntries.
      * @tc.expected: step2. GetEntries return right result.
      */
-    Query query1 = Query::Select().EqualTo("$.field2.field3", true).And().LessThanOrEqualTo("$.field2.field4.field5",
-        33).Or().LessThanOrEqualTo("$.field2.field4.field6.field7", 1000).And().NotLike("$.field1", "%c").
-        OrderBy("$.field2.field4.field6.field8", true);
-    vector<Entry> expectEntry1 = {entries[INDEX_FIRST], entries[INDEX_FIFTH], entries[INDEX_ZEROTH],
-        entries[INDEX_THIRD], entries[INDEX_SECOND], entries[INDEX_FORTH], entries[INDEX_SIXTH]};
-    EXPECT_TRUE(DistributedDBSchemaTestTools::CombinationCheckQueryResult(*g_nbQueryDelegate, query1, expectEntry1,
-        DBStatus::OK, false));
+    Query query1 = Query::Select()
+                       .EqualTo("$.field2.field3", true)
+                       .And()
+                       .LessThanOrEqualTo("$.field2.field4.field5", 33)
+                       .Or()
+                       .LessThanOrEqualTo("$.field2.field4.field6.field7", 1000)
+                       .And()
+                       .NotLike("$.field1", "%c")
+                       .OrderBy("$.field2.field4.field6.field8", true);
+    vector<Entry> expectEntry1 = { entries[INDEX_FIRST], entries[INDEX_FIFTH], entries[INDEX_ZEROTH],
+        entries[INDEX_THIRD], entries[INDEX_SECOND], entries[INDEX_FORTH], entries[INDEX_SIXTH] };
+    EXPECT_TRUE(DistributedDBSchemaTestTools::CombinationCheckQueryResult(
+        *g_nbQueryDelegate, query1, expectEntry1, DBStatus::OK, false));
 
     /**
      * @tc.steps: step3. test the Query with brackets nested appeared and check the result with GetEntries.
      * @tc.expected: step3. GetEntries return right result.
      */
-    Query query2 = Query::Select().EqualTo("$.field2.field3", true).And().BeginGroup().
-        LessThanOrEqualTo("$.field2.field4.field5", 33).Or().BeginGroup().
-        LessThanOrEqualTo("$.field2.field4.field6.field7", 1000).And().NotLike("$.field1", "%c").
-        EndGroup().EndGroup().OrderBy("$.field2.field4.field6.field8", true);
-    vector<Entry> expectEntry2 = {entries[INDEX_FIRST], entries[INDEX_FIFTH], entries[INDEX_ZEROTH],
-        entries[INDEX_SECOND], entries[INDEX_FORTH], entries[INDEX_SIXTH]};
-    EXPECT_TRUE(DistributedDBSchemaTestTools::CombinationCheckQueryResult(*g_nbQueryDelegate, query2, expectEntry2,
-        DBStatus::OK, false));
+    Query query2 = Query::Select()
+                       .EqualTo("$.field2.field3", true)
+                       .And()
+                       .BeginGroup()
+                       .LessThanOrEqualTo("$.field2.field4.field5", 33)
+                       .Or()
+                       .BeginGroup()
+                       .LessThanOrEqualTo("$.field2.field4.field6.field7", 1000)
+                       .And()
+                       .NotLike("$.field1", "%c")
+                       .EndGroup()
+                       .EndGroup()
+                       .OrderBy("$.field2.field4.field6.field8", true);
+    vector<Entry> expectEntry2 = { entries[INDEX_FIRST], entries[INDEX_FIFTH], entries[INDEX_ZEROTH],
+        entries[INDEX_SECOND], entries[INDEX_FORTH], entries[INDEX_SIXTH] };
+    EXPECT_TRUE(DistributedDBSchemaTestTools::CombinationCheckQueryResult(
+        *g_nbQueryDelegate, query2, expectEntry2, DBStatus::OK, false));
 
     /**
      * @tc.steps: step4. test the Query with brackets nested appeared and check the result with GetCount.
      * @tc.expected: step4. GetCount return 6.
      */
-    Query query3 = Query::Select().EqualTo("$.field2.field3", true).And().BeginGroup().
-        LessThanOrEqualTo("$.field2.field4.field5", 33).Or().BeginGroup().
-        LessThanOrEqualTo("$.field2.field4.field6.field7", 1000).And().NotLike("$.field1", "%c").EndGroup().EndGroup();
+    Query query3 = Query::Select()
+                       .EqualTo("$.field2.field3", true)
+                       .And()
+                       .BeginGroup()
+                       .LessThanOrEqualTo("$.field2.field4.field5", 33)
+                       .Or()
+                       .BeginGroup()
+                       .LessThanOrEqualTo("$.field2.field4.field6.field7", 1000)
+                       .And()
+                       .NotLike("$.field1", "%c")
+                       .EndGroup()
+                       .EndGroup();
     int cnt = 0;
     int expectCnt = expectEntry2.size();
     EXPECT_EQ(g_nbQueryDelegate->GetCount(query3, cnt), OK);
@@ -239,11 +281,10 @@ HWTEST_F(DistributeddbNbPredicateQueryExpandTest, BracketsTest003, TestSize.Leve
      *    and has the value given to db.
      * @tc.expected: step1. create and put successfully.
      */
-    vector<vector<string>> fieldValue = {
-        {"abc", "true", "9", "1000", "12"},   {"abc123", "true", "88", "-100", "-99"},
-        {"abfxy", "true", "10", "0", "38"},   {"ab789", "false", "999", "50", "15.8"},
-        {"ab000", "true", "33", "30", "149"}, {"abxxx", "true", "12", "120", "-79"},
-        {"ab", "true", "20", "82", "150.999"}};
+    vector<vector<string>> fieldValue = { { "abc", "true", "9", "1000", "12" },
+        { "abc123", "true", "88", "-100", "-99" }, { "abfxy", "true", "10", "0", "38" },
+        { "ab789", "false", "999", "50", "15.8" }, { "ab000", "true", "33", "30", "149" },
+        { "abxxx", "true", "12", "120", "-79" }, { "ab", "true", "20", "82", "150.999" } };
     vector<string> schemasValue = DistributedDBSchemaTestTools::GenerateCombinationSchemaValue(fieldValue);
     vector<Entry> entries;
     PresetDatasToDB(g_nbQueryDelegate, KEY_K, schemasValue, entries);
@@ -257,8 +298,8 @@ HWTEST_F(DistributeddbNbPredicateQueryExpandTest, BracketsTest003, TestSize.Leve
     int bracketNum1 = GetRandInt(0, 5); // generate the number of bracket from 0 to 5 randomly.
     DistributedDBSchemaTestTools::GenerateRandQuery(query1, bracketNum1, bracketNum1 + 1);
     vector<Entry> expectEntry;
-    EXPECT_TRUE(DistributedDBSchemaTestTools::CombinationCheckQueryResult(*g_nbQueryDelegate, query1, expectEntry,
-        DBStatus::INVALID_QUERY_FORMAT, true));
+    EXPECT_TRUE(DistributedDBSchemaTestTools::CombinationCheckQueryResult(
+        *g_nbQueryDelegate, query1, expectEntry, DBStatus::INVALID_QUERY_FORMAT, true));
 
     /**
      * @tc.steps: step3. generate query that the right bracket is less than left bracket,then call GetEntries()/
@@ -268,8 +309,8 @@ HWTEST_F(DistributeddbNbPredicateQueryExpandTest, BracketsTest003, TestSize.Leve
     Query query2 = Query::Select();
     int bracketNum2 = GetRandInt(1, 5); // generate the number of bracket from 1 to 5 randomly.
     DistributedDBSchemaTestTools::GenerateRandQuery(query2, bracketNum2, bracketNum2 - 1);
-    EXPECT_TRUE(DistributedDBSchemaTestTools::CombinationCheckQueryResult(*g_nbQueryDelegate, query2, expectEntry,
-        DBStatus::INVALID_QUERY_FORMAT, true));
+    EXPECT_TRUE(DistributedDBSchemaTestTools::CombinationCheckQueryResult(
+        *g_nbQueryDelegate, query2, expectEntry, DBStatus::INVALID_QUERY_FORMAT, true));
 }
 
 /**
@@ -287,11 +328,10 @@ HWTEST_F(DistributeddbNbPredicateQueryExpandTest, BracketsTest004, TestSize.Leve
      *    and has the value given to db.
      * @tc.expected: step1. create and put successfully.
      */
-    vector<vector<string>> fieldValue = {
-        {"abc", "true", "9", "1000", "12"},   {"abc123", "true", "88", "-100", "-99"},
-        {"abfxy", "true", "10", "0", "38"},   {"ab789", "false", "999", "50", "15.8"},
-        {"ab000", "true", "33", "30", "149"}, {"abxxx", "true", "12", "120", "-79"},
-        {"ab", "true", "20", "82", "150.999"}};
+    vector<vector<string>> fieldValue = { { "abc", "true", "9", "1000", "12" },
+        { "abc123", "true", "88", "-100", "-99" }, { "abfxy", "true", "10", "0", "38" },
+        { "ab789", "false", "999", "50", "15.8" }, { "ab000", "true", "33", "30", "149" },
+        { "abxxx", "true", "12", "120", "-79" }, { "ab", "true", "20", "82", "150.999" } };
     vector<string> schemasValue = DistributedDBSchemaTestTools::GenerateCombinationSchemaValue(fieldValue);
     vector<Entry> entries;
     PresetDatasToDB(g_nbQueryDelegate, KEY_K, schemasValue, entries);
@@ -301,30 +341,51 @@ HWTEST_F(DistributeddbNbPredicateQueryExpandTest, BracketsTest004, TestSize.Leve
      *     with GetEntries/GetCount.
      * @tc.expected: step2. GetEntries and GetCount return INVALID_QUERY_FORMAT.
      */
-    Query query1 = Query::Select().GreaterThanOrEqualTo("$.field2.field4.field5", 10).And().BeginGroup().And().
-        EqualTo("$.field2.field3", true).Or().Like("$.field1", "ab%").EndGroup();
+    Query query1 = Query::Select()
+                       .GreaterThanOrEqualTo("$.field2.field4.field5", 10)
+                       .And()
+                       .BeginGroup()
+                       .And()
+                       .EqualTo("$.field2.field3", true)
+                       .Or()
+                       .Like("$.field1", "ab%")
+                       .EndGroup();
     vector<Entry> expectEntry;
-    EXPECT_TRUE(DistributedDBSchemaTestTools::CombinationCheckQueryResult(*g_nbQueryDelegate, query1, expectEntry,
-        DBStatus::INVALID_QUERY_FORMAT, true));
+    EXPECT_TRUE(DistributedDBSchemaTestTools::CombinationCheckQueryResult(
+        *g_nbQueryDelegate, query1, expectEntry, DBStatus::INVALID_QUERY_FORMAT, true));
 
     /**
      * @tc.steps: step3. test the Query with brackets that having or having Or() before EndGroup() and check the result
      *     with GetEntries/GetCount.
      * @tc.expected: step3. GetEntries and GetCount return INVALID_QUERY_FORMAT.
      */
-    Query query2 = Query::Select().GreaterThanOrEqualTo("$.field2.field4.field5", 10).And().BeginGroup().
-        EqualTo("$.field2.field3", true).Or().Like("$.field1", "ab%").Or().EndGroup();
-    EXPECT_TRUE(DistributedDBSchemaTestTools::CombinationCheckQueryResult(*g_nbQueryDelegate, query2, expectEntry,
-        DBStatus::INVALID_QUERY_FORMAT, true));
+    Query query2 = Query::Select()
+                       .GreaterThanOrEqualTo("$.field2.field4.field5", 10)
+                       .And()
+                       .BeginGroup()
+                       .EqualTo("$.field2.field3", true)
+                       .Or()
+                       .Like("$.field1", "ab%")
+                       .Or()
+                       .EndGroup();
+    EXPECT_TRUE(DistributedDBSchemaTestTools::CombinationCheckQueryResult(
+        *g_nbQueryDelegate, query2, expectEntry, DBStatus::INVALID_QUERY_FORMAT, true));
 
     /**
      * @tc.steps: step4. test the Query with brackets that right bracket before left bracket.
      * @tc.expected: step4. GetEntries and GetCount return INVALID_QUERY_FORMAT.
      */
-    Query query3 = Query::Select().GreaterThanOrEqualTo("$.field2.field4.field5", 10).And().EndGroup().
-        EqualTo("$.field2.field3", true).Or().Like("$.field1", "ab%").Or().BeginGroup();
-    EXPECT_TRUE(DistributedDBSchemaTestTools::CombinationCheckQueryResult(*g_nbQueryDelegate, query3, expectEntry,
-        DBStatus::INVALID_QUERY_FORMAT, true));
+    Query query3 = Query::Select()
+                       .GreaterThanOrEqualTo("$.field2.field4.field5", 10)
+                       .And()
+                       .EndGroup()
+                       .EqualTo("$.field2.field3", true)
+                       .Or()
+                       .Like("$.field1", "ab%")
+                       .Or()
+                       .BeginGroup();
+    EXPECT_TRUE(DistributedDBSchemaTestTools::CombinationCheckQueryResult(
+        *g_nbQueryDelegate, query3, expectEntry, DBStatus::INVALID_QUERY_FORMAT, true));
 }
 
 /**
@@ -341,11 +402,10 @@ HWTEST_F(DistributeddbNbPredicateQueryExpandTest, BracketsTest005, TestSize.Leve
      *    and has the value given to db.
      * @tc.expected: step1. create and put successfully.
      */
-    vector<vector<string>> fieldValue = {
-        {"abc", "true", "9", "1000", "12"},   {"abc123", "true", "88", "-100", "-99"},
-        {"abfxy", "true", "10", "0", "38"},   {"ab789", "false", "999", "50", "15.8"},
-        {"ab000", "true", "33", "30", "149"}, {"abxxx", "true", "12", "120", "-79"},
-        {"ab", "true", "20", "82", "150.999"}};
+    vector<vector<string>> fieldValue = { { "abc", "true", "9", "1000", "12" },
+        { "abc123", "true", "88", "-100", "-99" }, { "abfxy", "true", "10", "0", "38" },
+        { "ab789", "false", "999", "50", "15.8" }, { "ab000", "true", "33", "30", "149" },
+        { "abxxx", "true", "12", "120", "-79" }, { "ab", "true", "20", "82", "150.999" } };
     vector<string> schemasValue = DistributedDBSchemaTestTools::GenerateCombinationSchemaValue(fieldValue);
     vector<Entry> entries;
     PresetDatasToDB(g_nbQueryDelegate, KEY_K, schemasValue, entries);
@@ -355,21 +415,34 @@ HWTEST_F(DistributeddbNbPredicateQueryExpandTest, BracketsTest005, TestSize.Leve
      *     with GetEntries/GetCount.
      * @tc.expected: step2. GetEntries and GetCount return INVALID_QUERY_FORMAT.
      */
-    Query query1 = Query::Select().GreaterThanOrEqualTo("$.field2.field4.field5", 10).And().BeginGroup().
-        EqualTo("$.field2.field3", true).Or().Like("$.field1", "ab%").OrderBy("$.field2.field4.field6.field8", true).
-        EndGroup();
+    Query query1 = Query::Select()
+                       .GreaterThanOrEqualTo("$.field2.field4.field5", 10)
+                       .And()
+                       .BeginGroup()
+                       .EqualTo("$.field2.field3", true)
+                       .Or()
+                       .Like("$.field1", "ab%")
+                       .OrderBy("$.field2.field4.field6.field8", true)
+                       .EndGroup();
     vector<Entry> expectEntry;
-    EXPECT_TRUE(DistributedDBSchemaTestTools::CombinationCheckQueryResult(*g_nbQueryDelegate, query1, expectEntry,
-        DBStatus::INVALID_QUERY_FORMAT, true));
+    EXPECT_TRUE(DistributedDBSchemaTestTools::CombinationCheckQueryResult(
+        *g_nbQueryDelegate, query1, expectEntry, DBStatus::INVALID_QUERY_FORMAT, true));
 
     /**
      * @tc.steps: step3. test the Query with Limit in the brackets and check the result
      * @tc.expected: step3. GetEntries and GetCount return INVALID_QUERY_FORMAT.
      */
-    Query query2 = Query::Select().GreaterThanOrEqualTo("$.field2.field4.field5", 10).And().BeginGroup().
-        EqualTo("$.field2.field3", true).Or().Like("$.field1", "ab%").Limit(5, 0).EndGroup();
-    EXPECT_TRUE(DistributedDBSchemaTestTools::CombinationCheckQueryResult(*g_nbQueryDelegate, query2, expectEntry,
-        DBStatus::INVALID_QUERY_FORMAT, false));
+    Query query2 = Query::Select()
+                       .GreaterThanOrEqualTo("$.field2.field4.field5", 10)
+                       .And()
+                       .BeginGroup()
+                       .EqualTo("$.field2.field3", true)
+                       .Or()
+                       .Like("$.field1", "ab%")
+                       .Limit(5, 0)
+                       .EndGroup();
+    EXPECT_TRUE(DistributedDBSchemaTestTools::CombinationCheckQueryResult(
+        *g_nbQueryDelegate, query2, expectEntry, DBStatus::INVALID_QUERY_FORMAT, false));
 }
 
 /**
@@ -386,14 +459,13 @@ HWTEST_F(DistributeddbNbPredicateQueryExpandTest, NotNullTest001, TestSize.Level
      *    and has the value given to db.
      * @tc.expected: step1. create and put successfully.
      */
-    vector<vector<string>> fieldValue = {
-        {"null", "true", "9", "1000", "12"},  {"abc123", "null", "88", "-100", "-99"},
-        {"abfxy", "true", "null", "0", "38"}, {"ab789", "false", "999", "null", "15.8"},
-        {"ab000", "true", "33", "30", "null"}};
+    vector<vector<string>> fieldValue = { { "null", "true", "9", "1000", "12" },
+        { "abc123", "null", "88", "-100", "-99" }, { "abfxy", "true", "null", "0", "38" },
+        { "ab789", "false", "999", "null", "15.8" }, { "ab000", "true", "33", "30", "null" } };
     vector<string> schemasValue = DistributedDBSchemaTestTools::GenerateCombinationSchemaValue(fieldValue);
     vector<Entry> entries;
     PresetDatasToDB(g_nbQueryDelegate, KEY_K, schemasValue, entries);
-    vector<vector<Entry>> expectEntries = {entries, entries, entries, entries, entries};
+    vector<vector<Entry>> expectEntries = { entries, entries, entries, entries, entries };
     expectEntries[0].erase(expectEntries[0].begin());
     expectEntries[INDEX_FIRST].erase(expectEntries[INDEX_FIRST].begin() + INDEX_FIRST);
     expectEntries[INDEX_SECOND].erase(expectEntries[INDEX_SECOND].begin() + INDEX_SECOND);
@@ -416,8 +488,8 @@ HWTEST_F(DistributeddbNbPredicateQueryExpandTest, NotNullTest001, TestSize.Level
      * @tc.expected: step3. GetEntries success and each query can return right result.
      */
     for (vector<Entry>::size_type index = 0; index < queries.size(); index++) {
-        EXPECT_TRUE(DistributedDBSchemaTestTools::CombinationCheckQueryResult(*g_nbQueryDelegate, queries[index],
-            expectEntries[index], DBStatus::OK, true));
+        EXPECT_TRUE(DistributedDBSchemaTestTools::CombinationCheckQueryResult(
+            *g_nbQueryDelegate, queries[index], expectEntries[index], DBStatus::OK, true));
     }
 }
 
@@ -435,10 +507,9 @@ HWTEST_F(DistributeddbNbPredicateQueryExpandTest, NotNullTest002, TestSize.Level
      *    and has the value given to db.
      * @tc.expected: step1. create and put successfully.
      */
-    vector<vector<string>> fieldValue = {
-        {"abc", "true", "9", "1000", "12"}, {"abc123", "true", "88", "-100", "-99"},
-        {"abfxy", "true", "10", "0", "38"}, {"ab789", "false", "999", "50", "15.8"},
-        {"ab000", "true", "33", "30", "149"}};
+    vector<vector<string>> fieldValue = { { "abc", "true", "9", "1000", "12" },
+        { "abc123", "true", "88", "-100", "-99" }, { "abfxy", "true", "10", "0", "38" },
+        { "ab789", "false", "999", "50", "15.8" }, { "ab000", "true", "33", "30", "149" } };
     vector<string> schemasValue = DistributedDBSchemaTestTools::GenerateCombinationSchemaValue(fieldValue);
     vector<Entry> entries, entries2;
     PresetDatasToDB(g_nbQueryDelegate, KEY_K, schemasValue, entries);
@@ -459,8 +530,8 @@ HWTEST_F(DistributeddbNbPredicateQueryExpandTest, NotNullTest002, TestSize.Level
      * @tc.expected: step3. GetEntries success and each query can return right result.
      */
     for (vector<Entry>::size_type index = 0; index < queries.size(); index++) {
-        EXPECT_TRUE(DistributedDBSchemaTestTools::CombinationCheckQueryResult(*g_nbQueryDelegate, queries[index],
-            entries, DBStatus::OK, true));
+        EXPECT_TRUE(DistributedDBSchemaTestTools::CombinationCheckQueryResult(
+            *g_nbQueryDelegate, queries[index], entries, DBStatus::OK, true));
     }
 
     /**
@@ -473,10 +544,9 @@ HWTEST_F(DistributeddbNbPredicateQueryExpandTest, NotNullTest002, TestSize.Level
     }
     EXPECT_EQ(DistributedDBNbTestTools::DeleteLocalBatch(*g_nbQueryDelegate, keys), OK);
 
-    vector<vector<string>> fieldValue2 = {
-        {"null", "null", "null", "null", "null"}, {"null", "null", "null", "null", "null"},
-        {"null", "null", "null", "null", "null"}, {"null", "null", "null", "null", "null"},
-        {"null", "null", "null", "null", "null"}};
+    vector<vector<string>> fieldValue2 = { { "null", "null", "null", "null", "null" },
+        { "null", "null", "null", "null", "null" }, { "null", "null", "null", "null", "null" },
+        { "null", "null", "null", "null", "null" }, { "null", "null", "null", "null", "null" } };
     vector<string> schemasValue2 = DistributedDBSchemaTestTools::GenerateCombinationSchemaValue(fieldValue2);
     PresetDatasToDB(g_nbQueryDelegate, KEY_K, schemasValue2, entries2);
 
@@ -495,10 +565,10 @@ HWTEST_F(DistributeddbNbPredicateQueryExpandTest, NotNullTest002, TestSize.Level
      *    to check the query
      * @tc.expected: step6. GetEntries success and each query can return right result.
      */
-    vector<vector<Entry>> expectEntries = {{}, {}, {}, {}, {}};
+    vector<vector<Entry>> expectEntries = { {}, {}, {}, {}, {} };
     for (vector<Entry>::size_type index = 0; index < queries.size(); index++) {
-        EXPECT_TRUE(DistributedDBSchemaTestTools::CombinationCheckQueryResult(*g_nbQueryDelegate, queries[index],
-            expectEntries[index], DBStatus::NOT_FOUND, true));
+        EXPECT_TRUE(DistributedDBSchemaTestTools::CombinationCheckQueryResult(
+            *g_nbQueryDelegate, queries[index], expectEntries[index], DBStatus::NOT_FOUND, true));
     }
 }
 
@@ -517,14 +587,13 @@ HWTEST_F(DistributeddbNbPredicateQueryExpandTest, NotNullTest003, TestSize.Level
      *    and has the value given to db.
      * @tc.expected: step1. create and put successfully.
      */
-    vector<vector<string>> fieldValue = {
-        {"null", "true", "9", "1000", "12"},  {"abc123", "null", "88", "-100", "-99"},
-        {"abfxy", "true", "null", "0", "38"}, {"ab789", "false", "999", "null", "15.8"},
-        {"ab000", "true", "33", "30", "null"}};
+    vector<vector<string>> fieldValue = { { "null", "true", "9", "1000", "12" },
+        { "abc123", "null", "88", "-100", "-99" }, { "abfxy", "true", "null", "0", "38" },
+        { "ab789", "false", "999", "null", "15.8" }, { "ab000", "true", "33", "30", "null" } };
     vector<string> schemasValue = DistributedDBSchemaTestTools::GenerateCombinationSchemaValue(fieldValue);
     vector<Entry> entries, entriesExpect;
     PresetDatasToDB(g_nbQueryDelegate, KEY_K, schemasValue, entries);
-    vector<vector<Entry>> expectEntries = {entries, entries, entries, entries, entries};
+    vector<vector<Entry>> expectEntries = { entries, entries, entries, entries, entries };
     expectEntries[0].erase(expectEntries[0].begin());
     expectEntries[INDEX_FIRST].erase(expectEntries[INDEX_FIRST].begin() + INDEX_FIRST);
     expectEntries[INDEX_SECOND].erase(expectEntries[INDEX_SECOND].begin() + INDEX_SECOND);
@@ -537,40 +606,40 @@ HWTEST_F(DistributeddbNbPredicateQueryExpandTest, NotNullTest003, TestSize.Level
      * @tc.expected: step2. query success but the GetEntries will return INVALID_QUERY_FIELD.
      */
     Query query1 = Query::Select().IsNotNull("$.field9");
-    EXPECT_TRUE(DistributedDBSchemaTestTools::CombinationCheckQueryResult(*g_nbQueryDelegate, query1, entriesExpect,
-        DBStatus::INVALID_QUERY_FIELD, true));
+    EXPECT_TRUE(DistributedDBSchemaTestTools::CombinationCheckQueryResult(
+        *g_nbQueryDelegate, query1, entriesExpect, DBStatus::INVALID_QUERY_FIELD, true));
     /**
      * @tc.steps: step3. test the Query with IsNotNull interface on $.field2 which is illegal and check the query use
      *    GetEntries(query, Entries), GetEntries(query, resultSet), GetCount().
      * @tc.expected: step3. query success but the GetEntries will return INVALID_QUERY_FIELD.
      */
     Query query2 = Query::Select().IsNotNull("$.field2");
-    EXPECT_TRUE(DistributedDBSchemaTestTools::CombinationCheckQueryResult(*g_nbQueryDelegate, query2, entriesExpect,
-        DBStatus::INVALID_QUERY_FIELD, true));
+    EXPECT_TRUE(DistributedDBSchemaTestTools::CombinationCheckQueryResult(
+        *g_nbQueryDelegate, query2, entriesExpect, DBStatus::INVALID_QUERY_FIELD, true));
     /**
      * @tc.steps: step4. test the Query with IsNotNull interface on $.field2.field3.field4.field5 which is illegal
      *    and check the query use GetEntries(query, Entries), GetEntries(query, resultSet), GetCount().
      * @tc.expected: step4. query success but the GetEntries will return INVALID_QUERY_FIELD.
      */
     Query query3 = Query::Select().IsNotNull("$.field2.field3.field4.field5");
-    EXPECT_TRUE(DistributedDBSchemaTestTools::CombinationCheckQueryResult(*g_nbQueryDelegate, query3, entriesExpect,
-        DBStatus::INVALID_QUERY_FIELD, true));
+    EXPECT_TRUE(DistributedDBSchemaTestTools::CombinationCheckQueryResult(
+        *g_nbQueryDelegate, query3, entriesExpect, DBStatus::INVALID_QUERY_FIELD, true));
     /**
      * @tc.steps: step5. test the Query with IsNotNull interface on $..field2.field3 the format of which is illegal
      *    and check the query use GetEntries(query, Entries), GetEntries(query, resultSet), GetCount().
      * @tc.expected: step5. query success but the GetEntries will return INVALID_QUERY_FORMAT.
      */
     Query query4 = Query::Select().IsNotNull("$..field2.field3");
-    EXPECT_TRUE(DistributedDBSchemaTestTools::CombinationCheckQueryResult(*g_nbQueryDelegate, query4, entriesExpect,
-        DBStatus::INVALID_QUERY_FORMAT, true));
+    EXPECT_TRUE(DistributedDBSchemaTestTools::CombinationCheckQueryResult(
+        *g_nbQueryDelegate, query4, entriesExpect, DBStatus::INVALID_QUERY_FORMAT, true));
     /**
      * @tc.steps: step6. test the Query with IsNotNull interface on field2.field3 the format of which is illegal
      *    and check the query use GetEntries(query, Entries), GetEntries(query, resultSet), GetCount().
      * @tc.expected: step6. query success but the GetEntries will return INVALID_QUERY_FORMAT.
      */
     Query query5 = Query::Select().IsNotNull(".field2.field3");
-    EXPECT_TRUE(DistributedDBSchemaTestTools::CombinationCheckQueryResult(*g_nbQueryDelegate, query5, entriesExpect,
-        DBStatus::INVALID_QUERY_FORMAT, true));
+    EXPECT_TRUE(DistributedDBSchemaTestTools::CombinationCheckQueryResult(
+        *g_nbQueryDelegate, query5, entriesExpect, DBStatus::INVALID_QUERY_FORMAT, true));
 }
 
 /**
@@ -587,10 +656,9 @@ HWTEST_F(DistributeddbNbPredicateQueryExpandTest, PrefixKeyTest001, TestSize.Lev
      *    prefixKey {'a'}.
      * @tc.expected: step1. create and put successfully.
      */
-    vector<vector<string>> fieldValue = {
-        {"abc", "true", "9", "1000", "12"}, {"abc123", "true", "88", "-100", "-99"},
-        {"abfxy", "true", "10", "0", "38"}, {"ab789", "false", "999", "50", "15.8"},
-        {"ab000", "true", "33", "30", "149"}};
+    vector<vector<string>> fieldValue = { { "abc", "true", "9", "1000", "12" },
+        { "abc123", "true", "88", "-100", "-99" }, { "abfxy", "true", "10", "0", "38" },
+        { "ab789", "false", "999", "50", "15.8" }, { "ab000", "true", "33", "30", "149" } };
     vector<string> schemasValue = DistributedDBSchemaTestTools::GenerateCombinationSchemaValue(fieldValue);
     vector<Entry> entriesK, entriesA, entriesExpect, entriesGot;
     PresetDatasToDB(g_nbQueryDelegate, KEY_K, schemasValue, entriesK);
@@ -608,26 +676,26 @@ HWTEST_F(DistributeddbNbPredicateQueryExpandTest, PrefixKeyTest001, TestSize.Lev
         entriesExpect.push_back(entriesK[index]);
     }
     Query query1 = Query::Select().PrefixKey({});
-    EXPECT_TRUE(DistributedDBSchemaTestTools::CombinationCheckQueryResult(*g_nbQueryDelegate, query1, entriesExpect,
-        DBStatus::OK, true));
+    EXPECT_TRUE(DistributedDBSchemaTestTools::CombinationCheckQueryResult(
+        *g_nbQueryDelegate, query1, entriesExpect, DBStatus::OK, true));
 
     /**
      * @tc.steps: step3. test the Query with PrefixKey({'k'}) interface and then check the query use
      *    GetEntries(query, Entries), GetEntries(query, resultSet), GetCount().
      * @tc.expected: step3. query success and all of the 3 interface can find 5 records.
      */
-    Query query2 = Query::Select().PrefixKey({'k'});
-    EXPECT_TRUE(DistributedDBSchemaTestTools::CombinationCheckQueryResult(*g_nbQueryDelegate, query2, entriesK,
-        DBStatus::OK, true));
+    Query query2 = Query::Select().PrefixKey({ 'k' });
+    EXPECT_TRUE(DistributedDBSchemaTestTools::CombinationCheckQueryResult(
+        *g_nbQueryDelegate, query2, entriesK, DBStatus::OK, true));
     /**
      * @tc.steps: step4. test the Query with PrefixKey({'a'}) interface and then check the query use
      *    GetEntries(query, Entries), GetEntries(query, resultSet), GetCount().
      * @tc.expected: step4. query success and all of the 3 interface can find 5 records.
      */
-    Query query3 = Query::Select().PrefixKey({'b'});
+    Query query3 = Query::Select().PrefixKey({ 'b' });
     entriesExpect.clear();
-    EXPECT_TRUE(DistributedDBSchemaTestTools::CombinationCheckQueryResult(*g_nbQueryDelegate, query3, entriesExpect,
-        DBStatus::NOT_FOUND, true));
+    EXPECT_TRUE(DistributedDBSchemaTestTools::CombinationCheckQueryResult(
+        *g_nbQueryDelegate, query3, entriesExpect, DBStatus::NOT_FOUND, true));
 }
 
 /**
@@ -639,8 +707,8 @@ HWTEST_F(DistributeddbNbPredicateQueryExpandTest, PrefixKeyTest001, TestSize.Lev
  */
 HWTEST_F(DistributeddbNbPredicateQueryExpandTest, PrefixKeyTest002, TestSize.Level0)
 {
-    KvStoreNbDelegate *delegate = nullptr;
-    KvStoreDelegateManager *manager = nullptr;
+    KvStoreNbDelegate* delegate = nullptr;
+    KvStoreDelegateManager* manager = nullptr;
     Option option = g_option;
     delegate = DistributedDBNbTestTools::GetNbDelegateSuccess(manager, g_dbParameter2, option);
     ASSERT_TRUE(delegate != nullptr && manager != nullptr);
@@ -648,10 +716,9 @@ HWTEST_F(DistributeddbNbPredicateQueryExpandTest, PrefixKeyTest002, TestSize.Lev
      * @tc.steps: step1. put 10 records to DB, 5 of which has the prefix key 'k', and rest of which has prefix key 'a';
      * @tc.expected: step1. create and put successfully.
      */
-    vector<vector<string>> fieldValue = {
-        {"abc", "true", "9", "1000", "12"}, {"abc123", "true", "88", "-100", "-99"},
-        {"abfxy", "true", "10", "0", "38"}, {"ab789", "false", "999", "50", "15.8"},
-        {"ab000", "true", "33", "30", "149"}};
+    vector<vector<string>> fieldValue = { { "abc", "true", "9", "1000", "12" },
+        { "abc123", "true", "88", "-100", "-99" }, { "abfxy", "true", "10", "0", "38" },
+        { "ab789", "false", "999", "50", "15.8" }, { "ab000", "true", "33", "30", "149" } };
     vector<string> schemasValue = DistributedDBSchemaTestTools::GenerateCombinationSchemaValue(fieldValue);
     vector<Entry> entriesK, entriesA, entriesExpect, entriesGot;
     PresetDatasToDB(delegate, KEY_K, schemasValue, entriesK);
@@ -669,26 +736,26 @@ HWTEST_F(DistributeddbNbPredicateQueryExpandTest, PrefixKeyTest002, TestSize.Lev
         entriesExpect.push_back(entriesK[index]);
     }
     Query query1 = Query::Select().PrefixKey({});
-    EXPECT_TRUE(DistributedDBSchemaTestTools::CombinationCheckQueryResult(*delegate, query1, entriesExpect,
-        DBStatus::OK, true));
+    EXPECT_TRUE(DistributedDBSchemaTestTools::CombinationCheckQueryResult(
+        *delegate, query1, entriesExpect, DBStatus::OK, true));
 
     /**
      * @tc.steps: step3. test the Query with PrefixKey({'k'}) interface and then check the query use
      *    GetEntries(query, Entries), GetEntries(query, resultSet), GetCount().
      * @tc.expected: step3. query success and all of the 3 interface can find 5 records.
      */
-    Query query2 = Query::Select().PrefixKey({'k'});
-    EXPECT_TRUE(DistributedDBSchemaTestTools::CombinationCheckQueryResult(*delegate, query2, entriesK,
-        DBStatus::OK, true));
+    Query query2 = Query::Select().PrefixKey({ 'k' });
+    EXPECT_TRUE(
+        DistributedDBSchemaTestTools::CombinationCheckQueryResult(*delegate, query2, entriesK, DBStatus::OK, true));
     /**
      * @tc.steps: step4. test the Query with PrefixKey({'b'}) interface and then check the query use
      *    GetEntries(query, Entries), GetEntries(query, resultSet), GetCount().
      * @tc.expected: step4. query success and all of the 3 interface can find 0 records.
      */
     entriesA.clear();
-    Query query3 = Query::Select().PrefixKey({'b'});
-    EXPECT_TRUE(DistributedDBSchemaTestTools::CombinationCheckQueryResult(*delegate, query3, entriesA,
-        DBStatus::NOT_FOUND, true));
+    Query query3 = Query::Select().PrefixKey({ 'b' });
+    EXPECT_TRUE(DistributedDBSchemaTestTools::CombinationCheckQueryResult(
+        *delegate, query3, entriesA, DBStatus::NOT_FOUND, true));
 
     EXPECT_TRUE(EndCaseDeleteDB(manager, delegate, STORE_ID_2, option.isMemoryDb));
 }
@@ -707,10 +774,9 @@ HWTEST_F(DistributeddbNbPredicateQueryExpandTest, PrefixKeyTest003, TestSize.Lev
      *    prefixKey {'a'}.
      * @tc.expected: step1. create and put successfully.
      */
-    vector<vector<string>> fieldValue = {
-        {"abc", "true", "9", "1000", "12"}, {"abc123", "true", "88", "-100", "-99"},
-        {"abfxy", "true", "10", "0", "38"}, {"ab789", "false", "999", "50", "15.8"},
-        {"ab000", "true", "33", "30", "149"}};
+    vector<vector<string>> fieldValue = { { "abc", "true", "9", "1000", "12" },
+        { "abc123", "true", "88", "-100", "-99" }, { "abfxy", "true", "10", "0", "38" },
+        { "ab789", "false", "999", "50", "15.8" }, { "ab000", "true", "33", "30", "149" } };
     vector<string> schemasValue = DistributedDBSchemaTestTools::GenerateCombinationSchemaValue(fieldValue);
     vector<Entry> entriesK, entriesA, entriesGot;
     PresetDatasToDB(g_nbQueryDelegate, KEY_K, schemasValue, entriesK);
@@ -722,10 +788,10 @@ HWTEST_F(DistributeddbNbPredicateQueryExpandTest, PrefixKeyTest003, TestSize.Lev
      * @tc.expected: step2. query success and all of the 3 interface can find 5 records.
      */
     Query query1 = Query::Select().PrefixKey({}).Limit(5, 0);
-    vector<Entry> entriesCheck = {entriesA[0], entriesA[INDEX_FIRST], entriesA[INDEX_SECOND],
-        entriesA[INDEX_THIRD], entriesA[INDEX_FORTH]};
-    EXPECT_TRUE(DistributedDBSchemaTestTools::CombinationCheckQueryResult(*g_nbQueryDelegate, query1, entriesCheck,
-        DBStatus::OK, false));
+    vector<Entry> entriesCheck = { entriesA[0], entriesA[INDEX_FIRST], entriesA[INDEX_SECOND], entriesA[INDEX_THIRD],
+        entriesA[INDEX_FORTH] };
+    EXPECT_TRUE(DistributedDBSchemaTestTools::CombinationCheckQueryResult(
+        *g_nbQueryDelegate, query1, entriesCheck, DBStatus::OK, false));
 
     /**
      * @tc.steps: step3. test the Query with PrefixKey({}).And().GreaterThan("$.field2.field4.field5", 10).Limit(5, 0)
@@ -733,19 +799,19 @@ HWTEST_F(DistributeddbNbPredicateQueryExpandTest, PrefixKeyTest003, TestSize.Lev
      * @tc.expected: step3. query success and all of the 3 interface can find 4 records.
      */
     Query query2 = Query::Select().PrefixKey({}).GreaterThan("$.field2.field4.field5", "10").Limit(5, 0);
-    entriesCheck = {entriesA[INDEX_FIRST], entriesA[INDEX_THIRD], entriesA[INDEX_FORTH],
-        entriesK[INDEX_FIRST], entriesK[INDEX_THIRD]};
-    EXPECT_TRUE(DistributedDBSchemaTestTools::CombinationCheckQueryResult(*g_nbQueryDelegate, query2, entriesCheck,
-        DBStatus::OK, false));
+    entriesCheck = { entriesA[INDEX_FIRST], entriesA[INDEX_THIRD], entriesA[INDEX_FORTH], entriesK[INDEX_FIRST],
+        entriesK[INDEX_THIRD] };
+    EXPECT_TRUE(DistributedDBSchemaTestTools::CombinationCheckQueryResult(
+        *g_nbQueryDelegate, query2, entriesCheck, DBStatus::OK, false));
     /**
      * @tc.steps: step4. test the Query with PrefixKey({}).And().PrefixKey({'k'}).And().PrefixKey({'b'})
      *    interface and then check the query use GetEntries(query, Entries), GetEntries(query, resultSet), GetCount().
      * @tc.expected: step4. query failed and returned INVALID_QUERY_FORMAT.
      */
-    Query query3 = Query::Select().PrefixKey({}).PrefixKey({'k'}).And().PrefixKey({'b'});
+    Query query3 = Query::Select().PrefixKey({}).PrefixKey({ 'k' }).And().PrefixKey({ 'b' });
     entriesCheck.clear();
-    EXPECT_TRUE(DistributedDBSchemaTestTools::CombinationCheckQueryResult(*g_nbQueryDelegate, query3, entriesCheck,
-        DBStatus::INVALID_QUERY_FORMAT, false));
+    EXPECT_TRUE(DistributedDBSchemaTestTools::CombinationCheckQueryResult(
+        *g_nbQueryDelegate, query3, entriesCheck, DBStatus::INVALID_QUERY_FORMAT, false));
 }
 
 /**
@@ -757,8 +823,8 @@ HWTEST_F(DistributeddbNbPredicateQueryExpandTest, PrefixKeyTest003, TestSize.Lev
  */
 HWTEST_F(DistributeddbNbPredicateQueryExpandTest, PrefixKeyTest004, TestSize.Level0)
 {
-    KvStoreNbDelegate *delegate = nullptr;
-    KvStoreDelegateManager *manager = nullptr;
+    KvStoreNbDelegate* delegate = nullptr;
+    KvStoreDelegateManager* manager = nullptr;
     Option option = g_option;
     delegate = DistributedDBNbTestTools::GetNbDelegateSuccess(manager, g_dbParameter2, option);
     ASSERT_TRUE(delegate != nullptr && manager != nullptr);
@@ -766,10 +832,9 @@ HWTEST_F(DistributeddbNbPredicateQueryExpandTest, PrefixKeyTest004, TestSize.Lev
      * @tc.steps: step1. put 10 records to DB, 5 of which has the prefix key 'k', and rest of which has prefix key 'a';
      * @tc.expected: step1. create and put successfully.
      */
-    vector<vector<string>> fieldValue = {
-        {"abc", "true", "9", "1000", "12"}, {"abc123", "true", "88", "-100", "-99"},
-        {"abfxy", "true", "10", "0", "38"}, {"ab789", "false", "999", "50", "15.8"},
-        {"ab000", "true", "33", "30", "149"}};
+    vector<vector<string>> fieldValue = { { "abc", "true", "9", "1000", "12" },
+        { "abc123", "true", "88", "-100", "-99" }, { "abfxy", "true", "10", "0", "38" },
+        { "ab789", "false", "999", "50", "15.8" }, { "ab000", "true", "33", "30", "149" } };
     vector<string> schemasValue = DistributedDBSchemaTestTools::GenerateCombinationSchemaValue(fieldValue);
     vector<Entry> entriesK, entriesA, entriesExpect, entriesGot;
     PresetDatasToDB(delegate, KEY_K, schemasValue, entriesK);
@@ -780,11 +845,11 @@ HWTEST_F(DistributeddbNbPredicateQueryExpandTest, PrefixKeyTest004, TestSize.Lev
      *    GetEntries(query, Entries), GetEntries(query, resultSet), GetCount().
      * @tc.expected: step2. query success and all of the 3 interface can find 5 records.
      */
-    Query query1 = Query::Select().PrefixKey({ }).Limit(5, 0);
-    vector<Entry> entriesCheck = {entriesA[0], entriesA[INDEX_FIRST], entriesA[INDEX_SECOND],
-        entriesA[INDEX_THIRD], entriesA[INDEX_FORTH]};
-    EXPECT_TRUE(DistributedDBSchemaTestTools::CombinationCheckQueryResult(*delegate, query1, entriesCheck,
-        DBStatus::OK, false));
+    Query query1 = Query::Select().PrefixKey({}).Limit(5, 0);
+    vector<Entry> entriesCheck = { entriesA[0], entriesA[INDEX_FIRST], entriesA[INDEX_SECOND], entriesA[INDEX_THIRD],
+        entriesA[INDEX_FORTH] };
+    EXPECT_TRUE(DistributedDBSchemaTestTools::CombinationCheckQueryResult(
+        *delegate, query1, entriesCheck, DBStatus::OK, false));
 
     /**
      * @tc.steps: step3. test the Query with PrefixKey({}).And().GreaterThan("$.field2.field4.field5", 10).Limit(5, 0)
@@ -793,16 +858,16 @@ HWTEST_F(DistributeddbNbPredicateQueryExpandTest, PrefixKeyTest004, TestSize.Lev
      */
     Query query2 = Query::Select().PrefixKey({}).GreaterThan("$.field2.field4.field5", 10).Limit(5, 0);
     entriesCheck.clear();
-    EXPECT_TRUE(DistributedDBSchemaTestTools::CombinationCheckQueryResult(*delegate, query2, entriesCheck,
-        DBStatus::NOT_SUPPORT, false));
+    EXPECT_TRUE(DistributedDBSchemaTestTools::CombinationCheckQueryResult(
+        *delegate, query2, entriesCheck, DBStatus::NOT_SUPPORT, false));
     /**
      * @tc.steps: step4. test the Query with PrefixKey({}).And().PrefixKey({'k'}).And().PrefixKey({'b'})
      *    interface and then check the query use GetEntries(query, Entries), GetEntries(query, resultSet), GetCount().
      * @tc.expected: step4. query failed and returned INVALID_QUERY_FORMAT.
      */
-    Query query3 = Query::Select().PrefixKey({}).PrefixKey({'k'}).PrefixKey({'b'});
-    EXPECT_TRUE(DistributedDBSchemaTestTools::CombinationCheckQueryResult(*delegate, query3, entriesCheck,
-        DBStatus::INVALID_QUERY_FORMAT, false));
+    Query query3 = Query::Select().PrefixKey({}).PrefixKey({ 'k' }).PrefixKey({ 'b' });
+    EXPECT_TRUE(DistributedDBSchemaTestTools::CombinationCheckQueryResult(
+        *delegate, query3, entriesCheck, DBStatus::INVALID_QUERY_FORMAT, false));
 
     EXPECT_TRUE(EndCaseDeleteDB(manager, delegate, STORE_ID_2, option.isMemoryDb));
 }
@@ -821,10 +886,9 @@ HWTEST_F(DistributeddbNbPredicateQueryExpandTest, PrefixKeyTest005, TestSize.Lev
      *    prefixKey {'a'}.
      * @tc.expected: step1. create and put successfully.
      */
-    vector<vector<string>> fieldValue = {
-        {"abc", "true", "9", "1000", "12"}, {"abc123", "true", "88", "-100", "-99"},
-        {"abfxy", "true", "10", "0", "38"}, {"ab789", "false", "999", "50", "15.8"},
-        {"ab000", "true", "33", "30", "149"}};
+    vector<vector<string>> fieldValue = { { "abc", "true", "9", "1000", "12" },
+        { "abc123", "true", "88", "-100", "-99" }, { "abfxy", "true", "10", "0", "38" },
+        { "ab789", "false", "999", "50", "15.8" }, { "ab000", "true", "33", "30", "149" } };
     vector<string> schemasValue = DistributedDBSchemaTestTools::GenerateCombinationSchemaValue(fieldValue);
     vector<Entry> entriesK, entriesA, entriesGot;
     PresetDatasToDB(g_nbQueryDelegate, KEY_K, schemasValue, entriesK);
@@ -835,22 +899,22 @@ HWTEST_F(DistributeddbNbPredicateQueryExpandTest, PrefixKeyTest005, TestSize.Lev
      *    interface and then check the query use GetEntries(query, Entries), GetEntries(query, resultSet), GetCount().
      * @tc.expected: step2. query success and all of the 3 interface can find 8 records.
      */
-    Query query1 = Query::Select().PrefixKey({}).EqualTo("$.field2.field3",
-        true).OrderBy("$.field2.field4.field6.field8");
-    vector<Entry> entriesExpect = {entriesA[INDEX_FIRST], entriesK[INDEX_FIRST], entriesA[0], entriesK[0],
-        entriesA[INDEX_SECOND], entriesK[INDEX_SECOND], entriesA[INDEX_FORTH], entriesK[INDEX_FORTH]};
-    EXPECT_TRUE(DistributedDBSchemaTestTools::CombinationCheckQueryResult(*g_nbQueryDelegate, query1, entriesExpect,
-        DBStatus::OK, false));
+    Query query1 =
+        Query::Select().PrefixKey({}).EqualTo("$.field2.field3", true).OrderBy("$.field2.field4.field6.field8");
+    vector<Entry> entriesExpect = { entriesA[INDEX_FIRST], entriesK[INDEX_FIRST], entriesA[0], entriesK[0],
+        entriesA[INDEX_SECOND], entriesK[INDEX_SECOND], entriesA[INDEX_FORTH], entriesK[INDEX_FORTH] };
+    EXPECT_TRUE(DistributedDBSchemaTestTools::CombinationCheckQueryResult(
+        *g_nbQueryDelegate, query1, entriesExpect, DBStatus::OK, false));
 
     /**
      * @tc.steps: step3. test the Query with NotEqualTo("$.field2.field3",false).PrefixKey({}).OrderBy("field8")
      *    interface and then check the query use GetEntries(query, Entries), GetEntries(query, resultSet), GetCount().
      * @tc.expected: step3. query success and all of the 3 interface can find 8 records.
      */
-    Query query2 = Query::Select().NotEqualTo("$.field2.field3", false).PrefixKey({}).
-        OrderBy("$.field2.field4.field6.field8");
-    EXPECT_TRUE(DistributedDBSchemaTestTools::CombinationCheckQueryResult(*g_nbQueryDelegate, query2, entriesExpect,
-        DBStatus::OK, false));
+    Query query2 =
+        Query::Select().NotEqualTo("$.field2.field3", false).PrefixKey({}).OrderBy("$.field2.field4.field6.field8");
+    EXPECT_TRUE(DistributedDBSchemaTestTools::CombinationCheckQueryResult(
+        *g_nbQueryDelegate, query2, entriesExpect, DBStatus::OK, false));
 
     /**
      * @tc.steps: step4. test the Query with LessThan("$.field2.field4.field6.field8",
@@ -859,32 +923,41 @@ HWTEST_F(DistributeddbNbPredicateQueryExpandTest, PrefixKeyTest005, TestSize.Lev
      * @tc.expected: step4. query successfully and returned {entriesA[0], entriesA[1], entriesA[2]}.
      */
     Query query3 = Query::Select().LessThan("$.field2.field4.field6.field8", 149).PrefixKey({}).Limit(3, 0);
-    entriesExpect = {entriesA[0], entriesA[INDEX_FIRST], entriesA[INDEX_SECOND]};
-    EXPECT_TRUE(DistributedDBSchemaTestTools::CombinationCheckQueryResult(*g_nbQueryDelegate, query3, entriesExpect,
-        DBStatus::OK, false));
+    entriesExpect = { entriesA[0], entriesA[INDEX_FIRST], entriesA[INDEX_SECOND] };
+    EXPECT_TRUE(DistributedDBSchemaTestTools::CombinationCheckQueryResult(
+        *g_nbQueryDelegate, query3, entriesExpect, DBStatus::OK, false));
     /**
      * @tc.steps: step5. test the Query with GreaterThanOrEqualTo("$.field2.field4.field5", 9).And().PrefixKey({'a'}).
      *    LessThanOrEqualTo("field7", 50).OrderBy("$.field2.field4.field6.field8").Limit(4, 0) interface and then
      *    check the query use GetEntries(query, Entries), GetEntries(query, resultSet), GetCount().
      * @tc.expected: step5. query failed and can't find any records.
      */
-    Query query4 = Query::Select().GreaterThanOrEqualTo("$.field2.field4.field5", 9).PrefixKey({'a'}).And().
-        LessThanOrEqualTo("$.field2.field4.field6.field7", 50).OrderBy("$.field2.field4.field6.field8").Limit(4, 0);
-    entriesExpect = {entriesA[INDEX_FIRST], entriesA[INDEX_THIRD], entriesA[INDEX_SECOND], entriesA[INDEX_FORTH]};
-    EXPECT_TRUE(DistributedDBSchemaTestTools::CombinationCheckQueryResult(*g_nbQueryDelegate, query4, entriesExpect,
-        DBStatus::OK, false));
+    Query query4 = Query::Select()
+                       .GreaterThanOrEqualTo("$.field2.field4.field5", 9)
+                       .PrefixKey({ 'a' })
+                       .And()
+                       .LessThanOrEqualTo("$.field2.field4.field6.field7", 50)
+                       .OrderBy("$.field2.field4.field6.field8")
+                       .Limit(4, 0);
+    entriesExpect = { entriesA[INDEX_FIRST], entriesA[INDEX_THIRD], entriesA[INDEX_SECOND], entriesA[INDEX_FORTH] };
+    EXPECT_TRUE(DistributedDBSchemaTestTools::CombinationCheckQueryResult(
+        *g_nbQueryDelegate, query4, entriesExpect, DBStatus::OK, false));
     /**
      * @tc.steps: step6. test the Query with GreaterThanOrEqualTo("$.field2.field4.field5", 9).And().PrefixKey({'b'}).
      *    LessThanOrEqualTo("field7", 50).OrderBy("$.field2.field4.field6.field8").Limit(4, 0) interface and then
      *    check the query use GetEntries(query, Entries), GetEntries(query, resultSet), GetCount().
      * @tc.expected: step6. query failed and can't find any records.
      */
-    Query query5 = Query::Select().GreaterThanOrEqualTo("$.field2.field4.field5", 9).PrefixKey({'b'}).And().
-        LessThanOrEqualTo("$.field2.field4.field6.field7", 50).OrderBy("$.field2.field4.field6.field8").
-        OrderBy("$.field1");
+    Query query5 = Query::Select()
+                       .GreaterThanOrEqualTo("$.field2.field4.field5", 9)
+                       .PrefixKey({ 'b' })
+                       .And()
+                       .LessThanOrEqualTo("$.field2.field4.field6.field7", 50)
+                       .OrderBy("$.field2.field4.field6.field8")
+                       .OrderBy("$.field1");
     entriesExpect = {};
-    EXPECT_TRUE(DistributedDBSchemaTestTools::CombinationCheckQueryResult(*g_nbQueryDelegate, query5, entriesExpect,
-        DBStatus::NOT_FOUND, false));
+    EXPECT_TRUE(DistributedDBSchemaTestTools::CombinationCheckQueryResult(
+        *g_nbQueryDelegate, query5, entriesExpect, DBStatus::NOT_FOUND, false));
 }
 
 /**
@@ -901,10 +974,9 @@ HWTEST_F(DistributeddbNbPredicateQueryExpandTest, PrefixKeyTest006, TestSize.Lev
      *    prefixKey {'a'}.
      * @tc.expected: step1. create and put successfully.
      */
-    vector<vector<string>> fieldValue = {
-        {"null", "true", "9", "1000", "12"},  {"abc123", "null", "88", "-100", "-99"},
-        {"abfxy", "true", "null", "0", "38"}, {"ab789", "false", "999", "null", "15.8"},
-        {"ab000", "true", "33", "30", "null"}};
+    vector<vector<string>> fieldValue = { { "null", "true", "9", "1000", "12" },
+        { "abc123", "null", "88", "-100", "-99" }, { "abfxy", "true", "null", "0", "38" },
+        { "ab789", "false", "999", "null", "15.8" }, { "ab000", "true", "33", "30", "null" } };
     vector<string> schemasValue = DistributedDBSchemaTestTools::GenerateCombinationSchemaValue(fieldValue);
     vector<Entry> entriesK, entriesA, entriesGot;
     PresetDatasToDB(g_nbQueryDelegate, KEY_K, schemasValue, entriesK);
@@ -915,53 +987,55 @@ HWTEST_F(DistributeddbNbPredicateQueryExpandTest, PrefixKeyTest006, TestSize.Lev
      *    interface and then check the query use GetEntries(query, Entries), GetEntries(query, resultSet), GetCount().
      * @tc.expected: step2. query success and all of the 3 interface can find 8 records.
      */
-    Query query1 = Query::Select().PrefixKey({'b'}).Like("$.field1", "ab%").
-        OrderBy("$.field2.field4.field6.field8");
+    Query query1 = Query::Select().PrefixKey({ 'b' }).Like("$.field1", "ab%").OrderBy("$.field2.field4.field6.field8");
     vector<Entry> entriesExpect;
-    EXPECT_TRUE(DistributedDBSchemaTestTools::CombinationCheckQueryResult(*g_nbQueryDelegate, query1, entriesExpect,
-        DBStatus::NOT_FOUND, false));
+    EXPECT_TRUE(DistributedDBSchemaTestTools::CombinationCheckQueryResult(
+        *g_nbQueryDelegate, query1, entriesExpect, DBStatus::NOT_FOUND, false));
 
     /**
      * @tc.steps: step3. test the Query with NotLike("$.field1", ab%).And().PrefixKey({}).OrderBy("field8")
      *    interface and then check the query use GetEntries(query, Entries), GetEntries(query, resultSet), GetCount().
      * @tc.expected: step3. query success and all of the 3 interface can find 8 records.
      */
-    Query query2 = Query::Select().NotLike("$.field1", "ab%").PrefixKey({}).
-        OrderBy("$.field2.field4.field6.field8");
-    EXPECT_TRUE(DistributedDBSchemaTestTools::CombinationCheckQueryResult(*g_nbQueryDelegate, query2, entriesExpect,
-        DBStatus::NOT_FOUND, false));
+    Query query2 = Query::Select().NotLike("$.field1", "ab%").PrefixKey({}).OrderBy("$.field2.field4.field6.field8");
+    EXPECT_TRUE(DistributedDBSchemaTestTools::CombinationCheckQueryResult(
+        *g_nbQueryDelegate, query2, entriesExpect, DBStatus::NOT_FOUND, false));
     /**
      * @tc.steps: step4. test the Query with In("$.field2.field4.field6.field7",
      *    [0, 30, 50, 1000]).Limit(3, 3) interface and then check the query use GetEntries(query, Entries),
      *    GetEntries(query, resultSet), GetCount().
      * @tc.expected: step4. query successfully and returned {entriesA[0], entriesA[1], entriesA[2]}.
      */
-    vector<string> scope = {"0", "30", "50", "1000"};
+    vector<string> scope = { "0", "30", "50", "1000" };
     Query query3 = Query::Select().PrefixKey({}).In("$.field2.field4.field6.field7", scope).Limit(3, 3);
-    entriesExpect = {entriesK[0], entriesK[INDEX_SECOND], entriesK[INDEX_FORTH]};
-    EXPECT_TRUE(DistributedDBSchemaTestTools::CombinationCheckQueryResult(*g_nbQueryDelegate, query3, entriesExpect,
-        DBStatus::OK, false));
+    entriesExpect = { entriesK[0], entriesK[INDEX_SECOND], entriesK[INDEX_FORTH] };
+    EXPECT_TRUE(DistributedDBSchemaTestTools::CombinationCheckQueryResult(
+        *g_nbQueryDelegate, query3, entriesExpect, DBStatus::OK, false));
     /**
      * @tc.steps: step5. test the Query with NotIn("$.field2.field4.field6.field7", [-100]).And().PrefixKey({}).
      *    Limit(3, 3) interface and then check the query use
      *    GetEntries(query, Entries), GetEntries(query, resultSet), GetCount().
      * @tc.expected: step5. query failed and can't find any records.
      */
-    scope = {"-100"};
+    scope = { "-100" };
     Query query4 = Query::Select().NotIn("$.field2.field4.field6.field7", scope).PrefixKey({}).Limit(3, 3);
-    EXPECT_TRUE(DistributedDBSchemaTestTools::CombinationCheckQueryResult(*g_nbQueryDelegate, query4, entriesExpect,
-        DBStatus::OK, false));
+    EXPECT_TRUE(DistributedDBSchemaTestTools::CombinationCheckQueryResult(
+        *g_nbQueryDelegate, query4, entriesExpect, DBStatus::OK, false));
     /**
      * @tc.steps: step6. test the Query with IsNull("$.field2.field4.field5").And().PrefixKey({}).
         IsNotNull("$.field2.field3").OrderBy("$.field2.field4.field6.field8") interface
      *    and then check the query use GetEntries(query, Entries), GetEntries(query, resultSet), GetCount().
      * @tc.expected: step6. query failed and can't find any records.
      */
-    Query query5 = Query::Select().IsNull("$.field2.field4.field5").And().PrefixKey({}).
-        IsNotNull("$.field2.field3").OrderBy("$.field2.field4.field6.field8");
-    entriesExpect = {entriesA[INDEX_SECOND], entriesK[INDEX_SECOND]};
-    EXPECT_TRUE(DistributedDBSchemaTestTools::CombinationCheckQueryResult(*g_nbQueryDelegate, query5, entriesExpect,
-        DBStatus::OK, false));
+    Query query5 = Query::Select()
+                       .IsNull("$.field2.field4.field5")
+                       .And()
+                       .PrefixKey({})
+                       .IsNotNull("$.field2.field3")
+                       .OrderBy("$.field2.field4.field6.field8");
+    entriesExpect = { entriesA[INDEX_SECOND], entriesK[INDEX_SECOND] };
+    EXPECT_TRUE(DistributedDBSchemaTestTools::CombinationCheckQueryResult(
+        *g_nbQueryDelegate, query5, entriesExpect, DBStatus::OK, false));
 }
 
 /**
@@ -973,8 +1047,8 @@ HWTEST_F(DistributeddbNbPredicateQueryExpandTest, PrefixKeyTest006, TestSize.Lev
  */
 HWTEST_F(DistributeddbNbPredicateQueryExpandTest, PrefixKeyTest007, TestSize.Level0)
 {
-    KvStoreNbDelegate *delegate = nullptr;
-    KvStoreDelegateManager *manager = nullptr;
+    KvStoreNbDelegate* delegate = nullptr;
+    KvStoreDelegateManager* manager = nullptr;
     Option option = g_option;
     delegate = DistributedDBNbTestTools::GetNbDelegateSuccess(manager, g_dbParameter2, option);
     ASSERT_TRUE(delegate != nullptr && manager != nullptr);
@@ -982,12 +1056,12 @@ HWTEST_F(DistributeddbNbPredicateQueryExpandTest, PrefixKeyTest007, TestSize.Lev
      * @tc.steps: step1. create schema db and non-schema DB and put 10 entries to them.
      * @tc.expected: step1. create and put successfully.
      */
-    vector<vector<string>> fieldValue = {
-        {"abc", "true", "9", "1000", "12"},      {"abc123", "true", "88", "-100", "-99"},
-        {"abfxy", "true", "10", "0", "38"},      {"ab789", "false", "999", "50", "15.8"},
-        {"ab000", "true", "33", "30", "149"},    {"abc", "true", "9", "1000", "12"},
-        {"abc123", "true", "88", "-100", "-99"}, {"abfxy", "true", "10", "0", "38"},
-        {"ab789", "false", "999", "50", "15.8"}, {"ab000", "true", "33", "30", "149"}};
+    vector<vector<string>> fieldValue = { { "abc", "true", "9", "1000", "12" },
+        { "abc123", "true", "88", "-100", "-99" }, { "abfxy", "true", "10", "0", "38" },
+        { "ab789", "false", "999", "50", "15.8" }, { "ab000", "true", "33", "30", "149" },
+        { "abc", "true", "9", "1000", "12" }, { "abc123", "true", "88", "-100", "-99" },
+        { "abfxy", "true", "10", "0", "38" }, { "ab789", "false", "999", "50", "15.8" },
+        { "ab000", "true", "33", "30", "149" } };
     vector<string> schemasValue = DistributedDBSchemaTestTools::GenerateCombinationSchemaValue(fieldValue);
     vector<Entry> entriesSchema, entriesGot;
     PresetDatasToDB(g_nbQueryDelegate, KEY_K, schemasValue, entriesSchema);
@@ -999,16 +1073,16 @@ HWTEST_F(DistributeddbNbPredicateQueryExpandTest, PrefixKeyTest007, TestSize.Lev
      * @tc.expected: step2. query success and all of the 3 interface can find 10 records.
      */
     Query query = Query::Select();
-    EXPECT_TRUE(DistributedDBSchemaTestTools::CombinationCheckQueryResult(*delegate, query, entriesSchema,
-        DBStatus::OK, true));
+    EXPECT_TRUE(
+        DistributedDBSchemaTestTools::CombinationCheckQueryResult(*delegate, query, entriesSchema, DBStatus::OK, true));
 
     /**
      * @tc.steps: step3. test the Query Select() from the non-schema DB and then check the query
      *    use GetEntries(query, Entries), GetEntries(query, resultSet), GetCount().
      * @tc.expected: step3. query success and all of the 3 interface can find 10 records.
      */
-    EXPECT_TRUE(DistributedDBSchemaTestTools::CombinationCheckQueryResult(*delegate, query, entriesSchema,
-        DBStatus::OK, true));
+    EXPECT_TRUE(
+        DistributedDBSchemaTestTools::CombinationCheckQueryResult(*delegate, query, entriesSchema, DBStatus::OK, true));
 
     EXPECT_TRUE(EndCaseDeleteDB(manager, delegate, STORE_ID_2, option.isMemoryDb));
 }
@@ -1027,10 +1101,9 @@ HWTEST_F(DistributeddbNbPredicateQueryExpandTest, PrefixKeyTest008, TestSize.Lev
      *    prefixKey {'a'}.
      * @tc.expected: step1. create and put successfully.
      */
-    vector<vector<string>> fieldValue = {
-        {"abc", "true", "9", "1000", "12"}, {"abc123", "true", "88", "-100", "-99"},
-        {"abfxy", "true", "10", "0", "38"}, {"ab789", "false", "999", "50", "15.8"},
-        {"ab000", "true", "33", "30", "149"}};
+    vector<vector<string>> fieldValue = { { "abc", "true", "9", "1000", "12" },
+        { "abc123", "true", "88", "-100", "-99" }, { "abfxy", "true", "10", "0", "38" },
+        { "ab789", "false", "999", "50", "15.8" }, { "ab000", "true", "33", "30", "149" } };
     vector<string> schemasValue = DistributedDBSchemaTestTools::GenerateCombinationSchemaValue(fieldValue);
     vector<Entry> entriesK, entriesA, entriesGot;
     PresetDatasToDB(g_nbQueryDelegate, KEY_K, schemasValue, entriesK);
@@ -1042,24 +1115,28 @@ HWTEST_F(DistributeddbNbPredicateQueryExpandTest, PrefixKeyTest008, TestSize.Lev
      *     GetEntries(query, resultSet), GetCount().
      * @tc.expected: step2. query success and all of the 3 interface can find 4 records.
      */
-    Query query1 = Query::Select().Like("$.field1", "ab%").OrderBy("$.field2.field4.field6.field8").
-        PrefixKey({'a'}).Limit(5, 1);
-    vector<Entry> entriesExpect = {entriesA[INDEX_ZEROTH], entriesA[INDEX_THIRD], entriesA[INDEX_SECOND],
-        entriesA[INDEX_FORTH]};
-    EXPECT_TRUE(DistributedDBSchemaTestTools::CombinationCheckQueryResult(*g_nbQueryDelegate, query1, entriesExpect,
-        DBStatus::OK, false));
+    Query query1 =
+        Query::Select().Like("$.field1", "ab%").OrderBy("$.field2.field4.field6.field8").PrefixKey({ 'a' }).Limit(5, 1);
+    vector<Entry> entriesExpect = { entriesA[INDEX_ZEROTH], entriesA[INDEX_THIRD], entriesA[INDEX_SECOND],
+        entriesA[INDEX_FORTH] };
+    EXPECT_TRUE(DistributedDBSchemaTestTools::CombinationCheckQueryResult(
+        *g_nbQueryDelegate, query1, entriesExpect, DBStatus::OK, false));
 
     /**
      * @tc.steps: step3. test the Query with NotLike("$.field1", ab%).And().PrefixKey({}).OrderBy("field8")
      *    interface and then check the query use GetEntries(query, Entries), GetEntries(query, resultSet), GetCount().
      * @tc.expected: step3. query success and all of the 3 interface can find 8 records.
      */
-    Query query2 = Query::Select().GreaterThanOrEqualTo("$.field2.field4.field5", 9).And().
-        LessThanOrEqualTo("$.field2.field4.field6.field7", 50).OrderBy("$.field2.field4.field6.field8").
-        PrefixKey({'a'}).Limit(4, 0);
-    entriesExpect = {entriesA[INDEX_FIRST], entriesA[INDEX_THIRD], entriesA[INDEX_SECOND], entriesA[INDEX_FORTH]};
-    EXPECT_TRUE(DistributedDBSchemaTestTools::CombinationCheckQueryResult(*g_nbQueryDelegate, query2, entriesExpect,
-        DBStatus::OK, false));
+    Query query2 = Query::Select()
+                       .GreaterThanOrEqualTo("$.field2.field4.field5", 9)
+                       .And()
+                       .LessThanOrEqualTo("$.field2.field4.field6.field7", 50)
+                       .OrderBy("$.field2.field4.field6.field8")
+                       .PrefixKey({ 'a' })
+                       .Limit(4, 0);
+    entriesExpect = { entriesA[INDEX_FIRST], entriesA[INDEX_THIRD], entriesA[INDEX_SECOND], entriesA[INDEX_FORTH] };
+    EXPECT_TRUE(DistributedDBSchemaTestTools::CombinationCheckQueryResult(
+        *g_nbQueryDelegate, query2, entriesExpect, DBStatus::OK, false));
     /**
      * @tc.steps: step4. test the Query with GreaterThanOrEqualTo("$.field2.field4.field5", 9).And().
      *    LessThanOrEqualTo("$.field2.field4.field6.field7", 50).OrderBy("$.field1").PrefixKey({'a'}).
@@ -1067,36 +1144,43 @@ HWTEST_F(DistributeddbNbPredicateQueryExpandTest, PrefixKeyTest008, TestSize.Lev
      *    GetEntries(query, resultSet), GetCount().
      * @tc.expected: step4. query successfully and returned {entriesA[0], entriesA[1], entriesA[2]}.
      */
-    Query query3 = Query::Select().GreaterThanOrEqualTo("$.field2.field4.field5", 9).And().
-        LessThanOrEqualTo("$.field2.field4.field6.field7", 50).OrderBy("$.field1").PrefixKey({'a'}).
-        OrderBy("$.field2.field4.field6.field8");
-    entriesExpect = {entriesA[INDEX_FORTH], entriesA[INDEX_THIRD], entriesA[INDEX_FIRST], entriesA[INDEX_SECOND]};
-    EXPECT_TRUE(DistributedDBSchemaTestTools::CombinationCheckQueryResult(*g_nbQueryDelegate, query3, entriesExpect,
-        DBStatus::OK, false));
+    Query query3 = Query::Select()
+                       .GreaterThanOrEqualTo("$.field2.field4.field5", 9)
+                       .And()
+                       .LessThanOrEqualTo("$.field2.field4.field6.field7", 50)
+                       .OrderBy("$.field1")
+                       .PrefixKey({ 'a' })
+                       .OrderBy("$.field2.field4.field6.field8");
+    entriesExpect = { entriesA[INDEX_FORTH], entriesA[INDEX_THIRD], entriesA[INDEX_FIRST], entriesA[INDEX_SECOND] };
+    EXPECT_TRUE(DistributedDBSchemaTestTools::CombinationCheckQueryResult(
+        *g_nbQueryDelegate, query3, entriesExpect, DBStatus::OK, false));
     /**
      * @tc.steps: step5. test the Query with NotIn("$.field2.field4.field6.field7", [-100]).And().PrefixKey({}).
      *    Limit(3, 3) interface and then check the query use
      *    GetEntries(query, Entries), GetEntries(query, resultSet), GetCount().
      * @tc.expected: step5. query failed and can't find any records.
      */
-    fieldValue = {
-        {"abc", "true", "33", "1000", "12"}, {"abc", "true", "9", "-100", "-99"},
-        {"ab789", "true", "100", "0", "38"}, {"ab789", "false", "99", "50", "15.8"},
-        {"abc", "true", "9", "30", "149"}};
+    fieldValue = { { "abc", "true", "33", "1000", "12" }, { "abc", "true", "9", "-100", "-99" },
+        { "ab789", "true", "100", "0", "38" }, { "ab789", "false", "99", "50", "15.8" },
+        { "abc", "true", "9", "30", "149" } };
     schemasValue = DistributedDBSchemaTestTools::GenerateCombinationSchemaValue(fieldValue);
     entriesA.clear();
     entriesK.clear();
     PresetDatasToDB(g_nbQueryDelegate, KEY_A, schemasValue, entriesA);
     PresetDatasToDB(g_nbQueryDelegate, KEY_K, schemasValue, entriesK);
 
-    Query query4 = Query::Select().OrderBy("$.field1").OrderBy("$.field2.field4.field5").
-        OrderBy("$.field2.field4.field6.field8").PrefixKey({'a'}).Limit(3, 3);
-    entriesExpect = {entriesA[INDEX_FORTH], entriesA[INDEX_ZEROTH]};
-    EXPECT_TRUE(DistributedDBSchemaTestTools::CombinationCheckQueryResult(*g_nbQueryDelegate, query4, entriesExpect,
-        DBStatus::OK, false));
+    Query query4 = Query::Select()
+                       .OrderBy("$.field1")
+                       .OrderBy("$.field2.field4.field5")
+                       .OrderBy("$.field2.field4.field6.field8")
+                       .PrefixKey({ 'a' })
+                       .Limit(3, 3);
+    entriesExpect = { entriesA[INDEX_FORTH], entriesA[INDEX_ZEROTH] };
+    EXPECT_TRUE(DistributedDBSchemaTestTools::CombinationCheckQueryResult(
+        *g_nbQueryDelegate, query4, entriesExpect, DBStatus::OK, false));
 }
 
-void MoveCursor(KvStoreResultSet &resultSet, const vector<Entry> &entriesBatch)
+void MoveCursor(KvStoreResultSet& resultSet, const vector<Entry>& entriesBatch)
 {
     int currentPosition = CURSOR_POSITION_NEGATIVE1;
     Entry entry;
@@ -1150,29 +1234,29 @@ void MoveCursor(KvStoreResultSet &resultSet, const vector<Entry> &entriesBatch)
  */
 HWTEST_F(DistributeddbNbPredicateQueryExpandTest, PrefixKeyTest009, TestSize.Level2)
 {
-    KvStoreNbDelegate *delegate = nullptr;
-    KvStoreDelegateManager *manager = nullptr;
+    KvStoreNbDelegate* delegate = nullptr;
+    KvStoreDelegateManager* manager = nullptr;
     Option option = g_option;
     option.isMemoryDb = false;
-    option.schema = SpliceToSchema(VALID_VERSION_1, VALID_MODE_1, PERF_SCHEMA_DEFINE,
-        PERF_SCHEMA_SIX_INDEXES, SKIP_SIZE);
+    option.schema =
+        SpliceToSchema(VALID_VERSION_1, VALID_MODE_1, PERF_SCHEMA_DEFINE, PERF_SCHEMA_SIX_INDEXES, SKIP_SIZE);
     delegate = DistributedDBNbTestTools::GetNbDelegateSuccess(manager, g_dbParameter2, option);
     ASSERT_NE(manager, nullptr);
     ASSERT_NE(delegate, nullptr);
 
     vector<Entry> entriesBatch;
     vector<Key> allKeys;
-    EntrySize entrySize = {KEY_EIGHT_BYTE, TWO_M_LONG_STRING};
-    entriesBatch = DistributedDBSchemaTestTools::GenerateFixedJsonSchemaRecords(
-        TEN_RECORDS, entrySize, 'k', '0', allKeys);
+    EntrySize entrySize = { KEY_EIGHT_BYTE, TWO_M_LONG_STRING };
+    entriesBatch =
+        DistributedDBSchemaTestTools::GenerateFixedJsonSchemaRecords(TEN_RECORDS, entrySize, 'k', '0', allKeys);
     EXPECT_EQ(DistributedDBNbTestTools::PutBatch(*delegate, entriesBatch), OK);
 
     /**
      * @tc.steps: step1. call GetEntries interface to get KvStoreResultSet by query.
      * @tc.expected: step1. get success.
      */
-    Query query = Query::Select().GreaterThanOrEqualTo("$.field1", 0).PrefixKey({'k'});
-    KvStoreResultSet *resultSet = nullptr;
+    Query query = Query::Select().GreaterThanOrEqualTo("$.field1", 0).PrefixKey({ 'k' });
+    KvStoreResultSet* resultSet = nullptr;
     EXPECT_TRUE(delegate->GetEntries(query, resultSet) == OK);
     sort(entriesBatch.begin(), entriesBatch.end(), DistributedTestTools::CompareKey);
     /**
@@ -1184,5 +1268,5 @@ HWTEST_F(DistributeddbNbPredicateQueryExpandTest, PrefixKeyTest009, TestSize.Lev
     EXPECT_TRUE(delegate->CloseResultSet(resultSet) == OK);
     EXPECT_TRUE(EndCaseDeleteDB(manager, delegate, STORE_ID_2, false));
 }
-}
+} // namespace DistributeddbNbPredicateQueryExpand
 #endif

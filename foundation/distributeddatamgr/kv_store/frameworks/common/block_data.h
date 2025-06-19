@@ -21,12 +21,12 @@ namespace OHOS {
 template<typename T>
 class BlockData {
 public:
-    explicit BlockData(uint32_t interval, const T &invalid = T()) : INTERVAL(interval), data_(invalid) {}
+    explicit BlockData(uint32_t interval, const T& invalid = T()) : INTERVAL(interval), data_(invalid) {}
 
     ~BlockData() {}
 
 public:
-    void SetValue(const T &data)
+    void SetValue(const T& data)
     {
         std::lock_guard<std::mutex> lock(mutex_);
         data_ = data;
@@ -37,15 +37,13 @@ public:
     T GetValue()
     {
         std::unique_lock<std::mutex> lock(mutex_);
-        cv_.wait_for(lock, std::chrono::seconds(INTERVAL), [this]() {
-            return isSet_;
-        });
+        cv_.wait_for(lock, std::chrono::seconds(INTERVAL), [this]() { return isSet_; });
         T data = data_;
         cv_.notify_one();
         return data;
     }
 
-    void Clear(const T &invalid = T())
+    void Clear(const T& invalid = T())
     {
         std::lock_guard<std::mutex> lock(mutex_);
         isSet_ = false;

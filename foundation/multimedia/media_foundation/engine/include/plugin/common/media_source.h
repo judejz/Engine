@@ -41,10 +41,10 @@ enum class SourceType : int32_t {
 };
 
 typedef struct PlayStrategy {
-    uint32_t width {0};
-    uint32_t height {0};
-    uint32_t duration {0};
-    bool preferHDR {false};
+    uint32_t width { 0 };
+    uint32_t height { 0 };
+    uint32_t duration { 0 };
+    bool preferHDR { false };
 } PlayStrategy;
 
 class MediaSource {
@@ -63,15 +63,16 @@ public:
     SourceType GetSourceType() const;
 
     /// Obtains the media source URI.
-    const std::string &GetSourceUri() const;
+    const std::string& GetSourceUri() const;
 
-    const std::map<std::string, std::string> &GetSourceHeader() const;
+    const std::map<std::string, std::string>& GetSourceHeader() const;
 
     std::shared_ptr<DataConsumer> GetDataConsumer() const;
 
     void SetPlayStrategy(const std::shared_ptr<PlayStrategy>& playStrategy);
 
     std::shared_ptr<PlayStrategy> GetPlayStrategy() const;
+
 private:
     std::string uri_ {};
     SourceType type_ {};

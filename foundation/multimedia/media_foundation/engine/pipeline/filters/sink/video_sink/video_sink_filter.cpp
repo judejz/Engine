@@ -33,9 +33,9 @@ namespace OHOS {
 namespace Media {
 namespace Pipeline {
 namespace {
-    const uint32_t VSINK_DEFAULT_BUFFER_NUM = 8;
-    const uint32_t DEFAULT_FRAME_RATE = 30;
-}
+const uint32_t VSINK_DEFAULT_BUFFER_NUM = 8;
+const uint32_t DEFAULT_FRAME_RATE = 30;
+} // namespace
 static AutoRegisterFilter<VideoSinkFilter> g_registerFilterHelper("builtin.player.videosink");
 
 VideoSinkFilter::VideoSinkFilter(const std::string& name) : MediaSynchronousSink(name)
@@ -75,7 +75,7 @@ void VideoSinkFilter::Init(EventReceiver* receiver, FilterCallback* callback)
         renderTask_ = std::make_shared<OHOS::Media::OSAL::Task>("VideoSinkRenderThread");
         renderTask_->RegisterHandler([this] { RenderFrame(); });
     }
-#if(SHOW_FRAME_RATE)
+#if (SHOW_FRAME_RATE)
     if (frameRateTask_ == nullptr) {
         frameRateTask_ = std::make_shared<OHOS::Media::OSAL::Task>("CalcFrameRateThread");
         frameRateTask_->RegisterHandler([this] { CalcFrameRate(); });
@@ -93,8 +93,7 @@ ErrorCode VideoSinkFilter::SetParameter(int32_t key, const Plugin::Any& value)
     switch (tag) {
         case Tag::VIDEO_SCALE_TYPE:
             FALSE_RETURN_V_MSG_E(Plugin::Any::IsSameTypeWith<Plugin::VideoScaleType>(value),
-                                 ErrorCode::ERROR_INVALID_PARAMETER_TYPE,
-                                 "VIDEO_SCALE_TYPE type should be Plugin::VideoScaleType");
+                ErrorCode::ERROR_INVALID_PARAMETER_TYPE, "VIDEO_SCALE_TYPE type should be Plugin::VideoScaleType");
             videoScaleType_ = Plugin::AnyCast<Plugin::VideoScaleType>(value);
             if (plugin_) {
                 (void)plugin_->SetParameter(Tag::VIDEO_SCALE_TYPE, videoScaleType_);
@@ -150,8 +149,8 @@ bool VideoSinkFilter::CreateVideoSinkPlugin(const std::shared_ptr<Plugin::Plugin
             if (plugin_->Reset() == Plugin::Status::OK) {
                 return true;
             }
-            MEDIA_LOG_W("reuse previous plugin " PUBLIC_LOG_S " failed, will create new plugin",
-                        pluginInfo_->name.c_str());
+            MEDIA_LOG_W(
+                "reuse previous plugin " PUBLIC_LOG_S " failed, will create new plugin", pluginInfo_->name.c_str());
         }
         plugin_->Deinit();
     }
@@ -179,11 +178,8 @@ bool VideoSinkFilter::CreateVideoSinkPlugin(const std::shared_ptr<Plugin::Plugin
     return true;
 }
 
-bool VideoSinkFilter::Negotiate(const std::string& inPort,
-                                const std::shared_ptr<const Plugin::Capability>& upstreamCap,
-                                Plugin::Capability& negotiatedCap,
-                                const Plugin::Meta& upstreamParams,
-                                Plugin::Meta& downstreamParams)
+bool VideoSinkFilter::Negotiate(const std::string& inPort, const std::shared_ptr<const Plugin::Capability>& upstreamCap,
+    Plugin::Capability& negotiatedCap, const Plugin::Meta& upstreamParams, Plugin::Meta& downstreamParams)
 {
     PROFILE_BEGIN("video sink negotiate start");
     if (state_ != FilterState::PREPARING) {
@@ -214,7 +210,7 @@ bool VideoSinkFilter::Negotiate(const std::string& inPort,
 }
 
 bool VideoSinkFilter::Configure(const std::string& inPort, const std::shared_ptr<const Plugin::Meta>& upstreamMeta,
-                                Plugin::Meta& upstreamParams, Plugin::Meta& downstreamParams)
+    Plugin::Meta& upstreamParams, Plugin::Meta& downstreamParams)
 {
     PROFILE_BEGIN("video sink configure start");
     if (plugin_ == nullptr || pluginInfo_ == nullptr) {
@@ -224,7 +220,7 @@ bool VideoSinkFilter::Configure(const std::string& inPort, const std::shared_ptr
     auto err = ConfigurePluginToStartNoLocked(upstreamMeta);
     if (err != ErrorCode::SUCCESS) {
         MEDIA_LOG_E("sink configure error");
-        OnEvent(Event{name_, EventType::EVENT_ERROR, {err}});
+        OnEvent(Event { name_, EventType::EVENT_ERROR, { err } });
         return false;
     }
     if (!upstreamMeta->Get<Plugin::Tag::VIDEO_FRAME_RATE>(frameRate_)) {
@@ -237,7 +233,7 @@ bool VideoSinkFilter::Configure(const std::string& inPort, const std::shared_ptr
     UpdateMediaTimeRange(*upstreamMeta);
     HandleNegotiateParams(upstreamParams, downstreamParams);
     state_ = FilterState::READY;
-    OnEvent(Event{name_, EventType::EVENT_READY, {}});
+    OnEvent(Event { name_, EventType::EVENT_READY, {} });
     MEDIA_LOG_I("video sink send EVENT_READY");
     PROFILE_END("video sink configure end");
     return true;
@@ -267,8 +263,8 @@ ErrorCode VideoSinkFilter::ConfigurePluginParams(const std::shared_ptr<const Plu
     } else {
         MEDIA_LOG_W("Get VIDEO_PIXEL_FORMAT fail");
     }
-    MEDIA_LOG_D("width: " PUBLIC_LOG_U32 ", height: " PUBLIC_LOG_U32 ", pixelFormat: " PUBLIC_LOG_U32,
-                width, height, pixelFormat);
+    MEDIA_LOG_D("width: " PUBLIC_LOG_U32 ", height: " PUBLIC_LOG_U32 ", pixelFormat: " PUBLIC_LOG_U32, width, height,
+        pixelFormat);
     return err;
 }
 
@@ -296,7 +292,7 @@ void VideoSinkFilter::RenderFrame()
         return;
     }
     if (frameBuffer->flag & BUFFER_FLAG_EOS) {
-        Event event{
+        Event event {
             .srcFilter = name_,
             .type = EventType::EVENT_COMPLETE,
         };
@@ -317,14 +313,13 @@ ErrorCode VideoSinkFilter::PushData(const std::string& inPort, const AVBufferPtr
     if (state_.load() != FilterState::RUNNING) {
         pushThreadIsBlocking_ = true;
         OSAL::ScopedLock lock(mutex_);
-        startWorkingCondition_.Wait(lock, [this] {
-            return state_ == FilterState::RUNNING || state_ == FilterState::INITIALIZED || isFlushing_;
-        });
+        startWorkingCondition_.Wait(lock,
+            [this] { return state_ == FilterState::RUNNING || state_ == FilterState::INITIALIZED || isFlushing_; });
         pushThreadIsBlocking_ = false;
     }
     if (isFlushing_ || state_.load() == FilterState::INITIALIZED) {
         MEDIA_LOG_I("PushData return due to: isFlushing_ = " PUBLIC_LOG_D32 ", state_ = " PUBLIC_LOG_D32,
-                    isFlushing_.load(), static_cast<int>(state_.load()));
+            isFlushing_.load(), static_cast<int>(state_.load()));
         return ErrorCode::SUCCESS;
     }
     inBufQueue_->Push(buffer);
@@ -475,7 +470,7 @@ bool VideoSinkFilter::CheckBufferLatenessMayWait(AVBufferPtr buffer)
         auto nowCt = syncCenter->GetClockTimeNow();
         uint64_t latency = 0;
         plugin_->GetLatency(latency);
-        auto diff = nowCt + (int64_t) latency - ct4Buffer;
+        auto diff = nowCt + (int64_t)latency - ct4Buffer;
         // diff < 0 or 0 < diff < 40ms(25Hz) render it
         if (diff < 0) {
             // buffer is early
@@ -514,7 +509,7 @@ ErrorCode VideoSinkFilter::DoSyncWrite(const AVBufferPtr& buffer)
                 render = syncCenter->UpdateTimeAnchor(nowCt + latency, buffer->pts, this);
             }
             isFirstFrame_ = false;
-            OnEvent(Event{name_, EventType::EVENT_VIDEO_RENDERING_START, {}});
+            OnEvent(Event { name_, EventType::EVENT_VIDEO_RENDERING_START, {} });
             if (frameRateTask_) {
                 frameRateTask_->Start();
             }
@@ -549,8 +544,8 @@ void VideoSinkFilter::ResetSyncInfo()
 void VideoSinkFilter::CalcFrameRate()
 {
     OSAL::SleepFor(1000); // 1000ms
-    MEDIA_LOG_I("Render fps: " PUBLIC_LOG_U64 ", discard frame count: " PUBLIC_LOG_U64,
-                renderFrameCnt_.load(), discardFrameCnt_.load());
+    MEDIA_LOG_I("Render fps: " PUBLIC_LOG_U64 ", discard frame count: " PUBLIC_LOG_U64, renderFrameCnt_.load(),
+        discardFrameCnt_.load());
     renderFrameCnt_ = 0;
     discardFrameCnt_ = 0;
 }

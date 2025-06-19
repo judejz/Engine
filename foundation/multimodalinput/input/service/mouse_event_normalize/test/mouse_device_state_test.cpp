@@ -30,21 +30,13 @@ public:
     void TearDown();
 };
 
-void MouseDeviceStateTest::SetUpTestCase(void)
-{
-}
+void MouseDeviceStateTest::SetUpTestCase(void) {}
 
-void MouseDeviceStateTest::TearDownTestCase(void)
-{
-}
+void MouseDeviceStateTest::TearDownTestCase(void) {}
 
-void MouseDeviceStateTest::SetUp()
-{
-}
+void MouseDeviceStateTest::SetUp() {}
 
-void MouseDeviceStateTest::TearDown()
-{
-}
+void MouseDeviceStateTest::TearDown() {}
 
 /**
  * @tc.name: MouseDeviceStateTest_GetMouseCoordsX_001
@@ -87,7 +79,7 @@ HWTEST_F(MouseDeviceStateTest, MouseDeviceStateTest_GetPressedButtons_003, TestS
     MouseState->MouseBtnStateCounts(MouseDeviceState::LIBINPUT_LEFT_BUTTON_CODE, BUTTON_STATE_PRESSED);
     std::vector<int32_t> pressedButtons;
     MouseState->GetPressedButtons(pressedButtons);
-    std::vector<int32_t> idNames = {PointerEvent::MOUSE_BUTTON_LEFT};
+    std::vector<int32_t> idNames = { PointerEvent::MOUSE_BUTTON_LEFT };
     ASSERT_EQ(pressedButtons, idNames);
 }
 
@@ -103,5 +95,5 @@ HWTEST_F(MouseDeviceStateTest, MouseDeviceStateTest_LibinputChangeToPointer_004,
     int32_t idNames = PointerEvent::MOUSE_BUTTON_LEFT;
     ASSERT_EQ(MouseState->LibinputChangeToPointer(keyValue), idNames);
 }
-}
-}
+} // namespace MMI
+} // namespace OHOS

@@ -27,11 +27,11 @@
 namespace OHOS {
 namespace Media {
 
-BufferPackerStream::BufferPackerStream(uint8_t *outputData, uint32_t maxSize)
+BufferPackerStream::BufferPackerStream(uint8_t* outputData, uint32_t maxSize)
     : outputData_(outputData), maxSize_(maxSize)
 {}
 
-bool BufferPackerStream::Write(const uint8_t *buffer, uint32_t size)
+bool BufferPackerStream::Write(const uint8_t* buffer, uint32_t size)
 {
     if ((buffer == nullptr) || (size == 0)) {
         IMAGE_LOGE("input parameter invalid.");
@@ -43,8 +43,8 @@ bool BufferPackerStream::Write(const uint8_t *buffer, uint32_t size)
     }
     uint32_t leftSize = maxSize_ - offset_;
     if (size > leftSize) {
-        IMAGE_LOGE("write data:[%{public}lld] out of max size:[%{public}u].",
-            static_cast<long long>(size + offset_), maxSize_);
+        IMAGE_LOGE("write data:[%{public}lld] out of max size:[%{public}u].", static_cast<long long>(size + offset_),
+            maxSize_);
         return false;
     }
     if (memcpy_s(outputData_ + offset_, leftSize, buffer, size) != EOK) {
@@ -60,7 +60,7 @@ int64_t BufferPackerStream::BytesWritten()
     return offset_;
 }
 
-bool BufferPackerStream::GetCapicity(size_t &size)
+bool BufferPackerStream::GetCapicity(size_t& size)
 {
     size = maxSize_;
     return true;

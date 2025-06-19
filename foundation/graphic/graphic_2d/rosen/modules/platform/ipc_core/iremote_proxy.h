@@ -21,21 +21,22 @@
 #include "iremote_object.h"
 
 namespace OHOS {
-template <typename INTERFACE> class IRemoteProxy : public PeerHolder, public INTERFACE {
+template<typename INTERFACE>
+class IRemoteProxy : public PeerHolder, public INTERFACE {
 public:
-    explicit IRemoteProxy(const sptr<IRemoteObject> &object);
+    explicit IRemoteProxy(const sptr<IRemoteObject>& object);
     ~IRemoteProxy() override = default;
 
 protected:
     sptr<IRemoteObject> AsObject() override;
 };
 
-template <typename INTERFACE>
-IRemoteProxy<INTERFACE>::IRemoteProxy(const sptr<IRemoteObject> &object) : PeerHolder(object)
-{
-}
+template<typename INTERFACE>
+IRemoteProxy<INTERFACE>::IRemoteProxy(const sptr<IRemoteObject>& object) : PeerHolder(object)
+{}
 
-template <typename INTERFACE> sptr<IRemoteObject> IRemoteProxy<INTERFACE>::AsObject()
+template<typename INTERFACE>
+sptr<IRemoteObject> IRemoteProxy<INTERFACE>::AsObject()
 {
     return Remote();
 }

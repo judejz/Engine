@@ -27,13 +27,14 @@ public:
 
     int64_t GetSize() override;
 
-    void AddProperty(const std::string &property, UDVariant &value);
-    UDVariant GetPropertyByName(const std::string &property) const;
-    void SetDetails(UDDetails &details);
+    void AddProperty(const std::string& property, UDVariant& value);
+    UDVariant GetPropertyByName(const std::string& property) const;
+    void SetDetails(UDDetails& details);
     UDDetails GetDetails() const;
 
 protected:
     UDDetails details_;
+
 private:
     void InitObject();
 };

@@ -62,8 +62,7 @@ NetStatsServiceStub::NetStatsServiceStub()
         &NetStatsServiceStub::OnGetTrafficStatsByNetwork;
     memberFuncMap_[static_cast<uint32_t>(StatsInterfaceCode::CMD_GET_TRAFFIC_STATS_BY_UID_NETWORK)] =
         &NetStatsServiceStub::OnGetTrafficStatsByUidNetwork;
-    memberFuncMap_[static_cast<uint32_t>(StatsInterfaceCode::CMD_SET_APP_STATS)] =
-        &NetStatsServiceStub::OnSetAppStats;
+    memberFuncMap_[static_cast<uint32_t>(StatsInterfaceCode::CMD_SET_APP_STATS)] = &NetStatsServiceStub::OnSetAppStats;
     memberFuncMap_[static_cast<uint32_t>(StatsInterfaceCode::CMD_GET_COOKIE_RXBYTES)] =
         &NetStatsServiceStub::OnGetCookieRxBytes;
     memberFuncMap_[static_cast<uint32_t>(StatsInterfaceCode::CMD_GET_COOKIE_TXBYTES)] =
@@ -72,8 +71,8 @@ NetStatsServiceStub::NetStatsServiceStub()
 
 NetStatsServiceStub::~NetStatsServiceStub() = default;
 
-int32_t NetStatsServiceStub::OnRemoteRequest(uint32_t code, MessageParcel &data, MessageParcel &reply,
-                                             MessageOption &option)
+int32_t NetStatsServiceStub::OnRemoteRequest(
+    uint32_t code, MessageParcel& data, MessageParcel& reply, MessageOption& option)
 {
     NETMGR_LOG_D("stub call start, code = [%{public}d]", code);
 
@@ -96,7 +95,7 @@ int32_t NetStatsServiceStub::OnRemoteRequest(uint32_t code, MessageParcel &data,
     return IPCObjectStub::OnRemoteRequest(code, data, reply, option);
 }
 
-int32_t NetStatsServiceStub::OnRegisterNetStatsCallback(MessageParcel &data, MessageParcel &reply)
+int32_t NetStatsServiceStub::OnRegisterNetStatsCallback(MessageParcel& data, MessageParcel& reply)
 {
     int32_t ret = CheckNetManagerAvailable(reply);
     if (ret != NETMANAGER_SUCCESS) {
@@ -119,7 +118,7 @@ int32_t NetStatsServiceStub::OnRegisterNetStatsCallback(MessageParcel &data, Mes
     return NETMANAGER_SUCCESS;
 }
 
-int32_t NetStatsServiceStub::OnUnregisterNetStatsCallback(MessageParcel &data, MessageParcel &reply)
+int32_t NetStatsServiceStub::OnUnregisterNetStatsCallback(MessageParcel& data, MessageParcel& reply)
 {
     int32_t ret = CheckNetManagerAvailable(reply);
     if (ret != NETMANAGER_SUCCESS) {
@@ -140,7 +139,7 @@ int32_t NetStatsServiceStub::OnUnregisterNetStatsCallback(MessageParcel &data, M
     return result;
 }
 
-int32_t NetStatsServiceStub::OnGetIfaceRxBytes(MessageParcel &data, MessageParcel &reply)
+int32_t NetStatsServiceStub::OnGetIfaceRxBytes(MessageParcel& data, MessageParcel& reply)
 {
     uint64_t stats = 0;
     std::string iface;
@@ -162,7 +161,7 @@ int32_t NetStatsServiceStub::OnGetIfaceRxBytes(MessageParcel &data, MessageParce
     return NETMANAGER_SUCCESS;
 }
 
-int32_t NetStatsServiceStub::OnGetIfaceTxBytes(MessageParcel &data, MessageParcel &reply)
+int32_t NetStatsServiceStub::OnGetIfaceTxBytes(MessageParcel& data, MessageParcel& reply)
 {
     uint64_t stats = 0;
     std::string iface;
@@ -185,7 +184,7 @@ int32_t NetStatsServiceStub::OnGetIfaceTxBytes(MessageParcel &data, MessageParce
     return NETMANAGER_SUCCESS;
 }
 
-int32_t NetStatsServiceStub::OnGetCellularRxBytes(MessageParcel &data, MessageParcel &reply)
+int32_t NetStatsServiceStub::OnGetCellularRxBytes(MessageParcel& data, MessageParcel& reply)
 {
     uint64_t stats = 0;
     int32_t ret = GetCellularRxBytes(stats);
@@ -202,7 +201,7 @@ int32_t NetStatsServiceStub::OnGetCellularRxBytes(MessageParcel &data, MessagePa
     return NETMANAGER_SUCCESS;
 }
 
-int32_t NetStatsServiceStub::OnGetCellularTxBytes(MessageParcel &data, MessageParcel &reply)
+int32_t NetStatsServiceStub::OnGetCellularTxBytes(MessageParcel& data, MessageParcel& reply)
 {
     uint64_t stats = 0;
     int32_t ret = GetCellularTxBytes(stats);
@@ -219,7 +218,7 @@ int32_t NetStatsServiceStub::OnGetCellularTxBytes(MessageParcel &data, MessagePa
     return NETMANAGER_SUCCESS;
 }
 
-int32_t NetStatsServiceStub::OnGetAllRxBytes(MessageParcel &data, MessageParcel &reply)
+int32_t NetStatsServiceStub::OnGetAllRxBytes(MessageParcel& data, MessageParcel& reply)
 {
     uint64_t stats = 0;
     int32_t ret = GetAllRxBytes(stats);
@@ -237,7 +236,7 @@ int32_t NetStatsServiceStub::OnGetAllRxBytes(MessageParcel &data, MessageParcel 
     return NETMANAGER_SUCCESS;
 }
 
-int32_t NetStatsServiceStub::OnGetAllTxBytes(MessageParcel &data, MessageParcel &reply)
+int32_t NetStatsServiceStub::OnGetAllTxBytes(MessageParcel& data, MessageParcel& reply)
 {
     uint64_t stats = 0;
     int32_t ret = GetAllTxBytes(stats);
@@ -255,7 +254,7 @@ int32_t NetStatsServiceStub::OnGetAllTxBytes(MessageParcel &data, MessageParcel 
     return NETMANAGER_SUCCESS;
 }
 
-int32_t NetStatsServiceStub::OnGetUidRxBytes(MessageParcel &data, MessageParcel &reply)
+int32_t NetStatsServiceStub::OnGetUidRxBytes(MessageParcel& data, MessageParcel& reply)
 {
     uint32_t uid;
     uint64_t stats = 0;
@@ -278,7 +277,7 @@ int32_t NetStatsServiceStub::OnGetUidRxBytes(MessageParcel &data, MessageParcel 
     return NETMANAGER_SUCCESS;
 }
 
-int32_t NetStatsServiceStub::OnGetUidTxBytes(MessageParcel &data, MessageParcel &reply)
+int32_t NetStatsServiceStub::OnGetUidTxBytes(MessageParcel& data, MessageParcel& reply)
 {
     uint32_t uid;
     uint64_t stats = 0;
@@ -301,7 +300,7 @@ int32_t NetStatsServiceStub::OnGetUidTxBytes(MessageParcel &data, MessageParcel 
     return NETMANAGER_SUCCESS;
 }
 
-int32_t NetStatsServiceStub::OnGetIfaceStatsDetail(MessageParcel &data, MessageParcel &reply)
+int32_t NetStatsServiceStub::OnGetIfaceStatsDetail(MessageParcel& data, MessageParcel& reply)
 {
     int32_t res = CheckNetManagerAvailable(reply);
     if (res != NETMANAGER_SUCCESS) {
@@ -326,7 +325,7 @@ int32_t NetStatsServiceStub::OnGetIfaceStatsDetail(MessageParcel &data, MessageP
     return NETMANAGER_SUCCESS;
 }
 
-int32_t NetStatsServiceStub::OnGetUidStatsDetail(MessageParcel &data, MessageParcel &reply)
+int32_t NetStatsServiceStub::OnGetUidStatsDetail(MessageParcel& data, MessageParcel& reply)
 {
     int32_t res = CheckNetManagerAvailable(reply);
     if (res != NETMANAGER_SUCCESS) {
@@ -353,7 +352,7 @@ int32_t NetStatsServiceStub::OnGetUidStatsDetail(MessageParcel &data, MessagePar
     return NETMANAGER_SUCCESS;
 }
 
-int32_t NetStatsServiceStub::OnUpdateIfacesStats(MessageParcel &data, MessageParcel &reply)
+int32_t NetStatsServiceStub::OnUpdateIfacesStats(MessageParcel& data, MessageParcel& reply)
 {
     int32_t ret = CheckNetManagerAvailable(reply);
     if (ret != NETMANAGER_SUCCESS) {
@@ -379,7 +378,7 @@ int32_t NetStatsServiceStub::OnUpdateIfacesStats(MessageParcel &data, MessagePar
     return NETMANAGER_SUCCESS;
 }
 
-int32_t NetStatsServiceStub::OnUpdateStatsData(MessageParcel &data, MessageParcel &reply)
+int32_t NetStatsServiceStub::OnUpdateStatsData(MessageParcel& data, MessageParcel& reply)
 {
     if (!NetManagerPermission::IsSystemCaller()) {
         NETMGR_LOG_E("Permission check failed.");
@@ -402,7 +401,7 @@ int32_t NetStatsServiceStub::OnUpdateStatsData(MessageParcel &data, MessageParce
     return NETMANAGER_SUCCESS;
 }
 
-int32_t NetStatsServiceStub::OnResetFactory(MessageParcel &data, MessageParcel &reply)
+int32_t NetStatsServiceStub::OnResetFactory(MessageParcel& data, MessageParcel& reply)
 {
     int32_t res = CheckNetManagerAvailable(reply);
     if (res != NETMANAGER_SUCCESS) {
@@ -416,7 +415,7 @@ int32_t NetStatsServiceStub::OnResetFactory(MessageParcel &data, MessageParcel &
     return NETMANAGER_SUCCESS;
 }
 
-int32_t NetStatsServiceStub::OnGetAllStatsInfo(MessageParcel &data, MessageParcel &reply)
+int32_t NetStatsServiceStub::OnGetAllStatsInfo(MessageParcel& data, MessageParcel& reply)
 {
     int32_t ret = CheckNetManagerAvailable(reply);
     if (ret != NETMANAGER_SUCCESS) {
@@ -435,7 +434,7 @@ int32_t NetStatsServiceStub::OnGetAllStatsInfo(MessageParcel &data, MessageParce
     return NETMANAGER_SUCCESS;
 }
 
-int32_t NetStatsServiceStub::OnGetAllSimStatsInfo(MessageParcel &data, MessageParcel &reply)
+int32_t NetStatsServiceStub::OnGetAllSimStatsInfo(MessageParcel& data, MessageParcel& reply)
 {
     int32_t ret = CheckNetManagerAvailable(reply);
     if (ret != NETMANAGER_SUCCESS) {
@@ -454,7 +453,7 @@ int32_t NetStatsServiceStub::OnGetAllSimStatsInfo(MessageParcel &data, MessagePa
     return NETMANAGER_SUCCESS;
 }
 
-int32_t NetStatsServiceStub::OnGetTrafficStatsByNetwork(MessageParcel &data, MessageParcel &reply)
+int32_t NetStatsServiceStub::OnGetTrafficStatsByNetwork(MessageParcel& data, MessageParcel& reply)
 {
     int32_t ret = CheckNetManagerAvailable(reply);
     if (ret != NETMANAGER_SUCCESS) {
@@ -477,7 +476,7 @@ int32_t NetStatsServiceStub::OnGetTrafficStatsByNetwork(MessageParcel &data, Mes
     return NETMANAGER_SUCCESS;
 }
 
-int32_t NetStatsServiceStub::OnGetTrafficStatsByUidNetwork(MessageParcel &data, MessageParcel &reply)
+int32_t NetStatsServiceStub::OnGetTrafficStatsByUidNetwork(MessageParcel& data, MessageParcel& reply)
 {
     int32_t ret = CheckNetManagerAvailable(reply);
     if (ret != NETMANAGER_SUCCESS) {
@@ -504,7 +503,7 @@ int32_t NetStatsServiceStub::OnGetTrafficStatsByUidNetwork(MessageParcel &data, 
     return NETMANAGER_SUCCESS;
 }
 
-int32_t NetStatsServiceStub::OnSetAppStats(MessageParcel &data, MessageParcel &reply)
+int32_t NetStatsServiceStub::OnSetAppStats(MessageParcel& data, MessageParcel& reply)
 {
     int32_t ret = CheckNetManagerAvailable(reply);
     if (ret != NETMANAGER_SUCCESS) {
@@ -521,7 +520,7 @@ int32_t NetStatsServiceStub::OnSetAppStats(MessageParcel &data, MessageParcel &r
     return NETMANAGER_SUCCESS;
 }
 
-int32_t NetStatsServiceStub::CheckNetManagerAvailable(MessageParcel &reply)
+int32_t NetStatsServiceStub::CheckNetManagerAvailable(MessageParcel& reply)
 {
     if (!NetManagerPermission::IsSystemCaller()) {
         NETMGR_LOG_E("Permission check failed.");
@@ -540,7 +539,7 @@ int32_t NetStatsServiceStub::CheckNetManagerAvailable(MessageParcel &reply)
     return NETMANAGER_SUCCESS;
 }
 
-int32_t NetStatsServiceStub::OnGetCookieRxBytes(MessageParcel &data, MessageParcel &reply)
+int32_t NetStatsServiceStub::OnGetCookieRxBytes(MessageParcel& data, MessageParcel& reply)
 {
     uint64_t cookie = 0;
     uint64_t stats = 0;
@@ -563,7 +562,7 @@ int32_t NetStatsServiceStub::OnGetCookieRxBytes(MessageParcel &data, MessageParc
     return NETMANAGER_SUCCESS;
 }
 
-int32_t NetStatsServiceStub::OnGetCookieTxBytes(MessageParcel &data, MessageParcel &reply)
+int32_t NetStatsServiceStub::OnGetCookieTxBytes(MessageParcel& data, MessageParcel& reply)
 {
     uint64_t cookie = 0;
     uint64_t stats = 0;

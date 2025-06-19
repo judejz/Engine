@@ -24,7 +24,7 @@ RelationalRowDataSet::~RelationalRowDataSet()
     RelationalRowData::Release(data_);
 }
 
-RelationalRowDataSet &RelationalRowDataSet::operator=(RelationalRowDataSet &&r) noexcept
+RelationalRowDataSet& RelationalRowDataSet::operator=(RelationalRowDataSet&& r) noexcept
 {
     if (&r == this) {
         return *this;
@@ -51,18 +51,18 @@ int RelationalRowDataSet::CalcLength() const
     return static_cast<int>(Parcel::GetEightByteAlign(serialLength_));
 }
 
-int RelationalRowDataSet::Serialize(Parcel &parcel) const
+int RelationalRowDataSet::Serialize(Parcel& parcel) const
 {
     if (serialLength_ > static_cast<size_t>(INT32_MAX) || parcel.IsError()) {
         return -E_PARSE_FAIL;
     }
 
     (void)parcel.WriteUInt32(colNames_.size());
-    for (const auto &colName : colNames_) {
+    for (const auto& colName : colNames_) {
         (void)parcel.WriteString(colName);
     }
     (void)parcel.WriteUInt32(data_.size());
-    for (const auto &rowData : data_) {
+    for (const auto& rowData : data_) {
         rowData->Serialize(parcel);
     }
 
@@ -73,7 +73,7 @@ int RelationalRowDataSet::Serialize(Parcel &parcel) const
     return E_OK;
 };
 
-int RelationalRowDataSet::DeSerialize(Parcel &parcel)
+int RelationalRowDataSet::DeSerialize(Parcel& parcel)
 {
     Clear();
     uint32_t size = 0;
@@ -112,29 +112,29 @@ int RelationalRowDataSet::DeSerialize(Parcel &parcel)
     return E_OK;
 };
 
-void RelationalRowDataSet::SetColNames(std::vector<std::string> &&colNames)
+void RelationalRowDataSet::SetColNames(std::vector<std::string>&& colNames)
 {
-    for (const auto &colName : colNames_) {
+    for (const auto& colName : colNames_) {
         serialLength_ -= Parcel::GetStringLen(colName);
     }
     colNames_ = std::move(colNames);
-    for (const auto &colName : colNames_) {
+    for (const auto& colName : colNames_) {
         serialLength_ += Parcel::GetStringLen(colName);
     }
 }
 
-void RelationalRowDataSet::SetRowData(std::vector<RelationalRowData *> &&data)
+void RelationalRowDataSet::SetRowData(std::vector<RelationalRowData*>&& data)
 {
-    for (const auto &rowData : data_) {
+    for (const auto& rowData : data_) {
         serialLength_ -= static_cast<size_t>(rowData->CalcLength());
     }
     data_ = data;
-    for (const auto &rowData : data_) {
+    for (const auto& rowData : data_) {
         serialLength_ += static_cast<size_t>(rowData->CalcLength());
     }
 }
 
-int RelationalRowDataSet::Insert(RelationalRowData *rowData)
+int RelationalRowDataSet::Insert(RelationalRowData* rowData)
 {
     if (rowData == nullptr) {
         return -E_INVALID_ARGS;
@@ -154,12 +154,12 @@ void RelationalRowDataSet::Clear()
     serialLength_ = Parcel::GetUInt32Len() + Parcel::GetUInt32Len();
 }
 
-const std::vector<std::string> &RelationalRowDataSet::GetColNames() const
+const std::vector<std::string>& RelationalRowDataSet::GetColNames() const
 {
     return colNames_;
 }
 
-const RelationalRowData *RelationalRowDataSet::Get(int index) const
+const RelationalRowData* RelationalRowDataSet::Get(int index) const
 {
     if (index < 0 || index >= static_cast<int>(data_.size())) {
         return nullptr;
@@ -167,7 +167,7 @@ const RelationalRowData *RelationalRowDataSet::Get(int index) const
     return data_.at(index);
 }
 
-int RelationalRowDataSet::Merge(RelationalRowDataSet &&rowDataSet)
+int RelationalRowDataSet::Merge(RelationalRowDataSet&& rowDataSet)
 {
     if (this == &rowDataSet) {
         return -E_INVALID_ARGS;
@@ -186,5 +186,5 @@ int RelationalRowDataSet::Merge(RelationalRowDataSet &&rowDataSet)
     rowDataSet.serialLength_ = Parcel::GetUInt32Len() + Parcel::GetUInt32Len();
     return E_OK;
 }
-}
+} // namespace DistributedDB
 #endif

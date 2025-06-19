@@ -104,7 +104,7 @@ HWTEST_F(RSUIDirectorTest, SetRSSurfaceNode001, TestSize.Level1)
  * @tc.desc:
  * @tc.type:FUNC
  */
-HWTEST_F(RSUIDirectorTest, SetRSSurfaceNode002 , TestSize.Level1)
+HWTEST_F(RSUIDirectorTest, SetRSSurfaceNode002, TestSize.Level1)
 {
     std::shared_ptr<RSUIDirector> director = RSUIDirector::Create();
     director->SetRSSurfaceNode(nullptr);
@@ -266,7 +266,6 @@ HWTEST_F(RSUIDirectorTest, GetAnimateExpectedRate, TestSize.Level1)
     ASSERT_EQ(director->GetAnimateExpectedRate(), 0);
 }
 
-
 /**
  * @tc.name: FlushAnimation
  * @tc.desc:
@@ -277,7 +276,7 @@ HWTEST_F(RSUIDirectorTest, FlushAnimation, TestSize.Level1)
     std::shared_ptr<RSUIDirector> director = RSUIDirector::Create();
     ASSERT_TRUE(director != nullptr);
     bool hasRunningAnimation = director->FlushAnimation(g_normalUInt64_2, g_vsyncPeriod);
-    director->PostFrameRateTask([](){return;});
+    director->PostFrameRateTask([]() { return; });
     ASSERT_EQ(hasRunningAnimation, false);
 }
 
@@ -303,9 +302,7 @@ HWTEST_F(RSUIDirectorTest, PostFrameRateTask, TestSize.Level1)
 {
     std::shared_ptr<RSUIDirector> director = RSUIDirector::Create();
     ASSERT_TRUE(director != nullptr);
-    const std::function<void()>& task = []() {
-        std::cout << "for test" << std::endl;
-    };
+    const std::function<void()>& task = []() { std::cout << "for test" << std::endl; };
     director->PostFrameRateTask(task);
 }
 
@@ -318,9 +315,7 @@ HWTEST_F(RSUIDirectorTest, SetRequestVsyncCallback, TestSize.Level1)
 {
     std::shared_ptr<RSUIDirector> director = RSUIDirector::Create();
     ASSERT_TRUE(director != nullptr);
-    const std::function<void()>& callback = []() {
-        std::cout << "for test" << std::endl;
-    };
+    const std::function<void()>& callback = []() { std::cout << "for test" << std::endl; };
     director->SetRequestVsyncCallback(callback);
 }
 
@@ -467,9 +462,7 @@ HWTEST_F(RSUIDirectorTest, PostTask, TestSize.Level1)
 {
     std::shared_ptr<RSUIDirector> director = RSUIDirector::Create();
     ASSERT_TRUE(director != nullptr);
-    const std::function<void()>& task = []() {
-        std::cout << "for test" << std::endl;
-    };
+    const std::function<void()>& task = []() { std::cout << "for test" << std::endl; };
     director->PostTask(task);
 }
 

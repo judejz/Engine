@@ -137,9 +137,7 @@ HWTEST_F(RichEditorDragTestNG, RichEditorDragTestNG001, TestSize.Level1)
     /**
      * @tc.steps: step1. Init FolderStack node with Aniamtion/AutoHalfFold props false, itemId not null.
      */
-    CreateRichEditor([](RichEditorModelNG model) {
-        model.SetTextDetectEnable(true);
-    });
+    CreateRichEditor([](RichEditorModelNG model) { model.SetTextDetectEnable(true); });
     EXPECT_TRUE(true);
 }
 } // namespace OHOS::Ace::NG

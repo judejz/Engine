@@ -32,25 +32,21 @@ namespace NativePreferences {
 
 ExecutorPool PreferencesBase::executorPool_ = ExecutorPool(1, 0);
 
-PreferencesBase::PreferencesBase(const Options &options) : options_(options)
-{
-}
+PreferencesBase::PreferencesBase(const Options& options) : options_(options) {}
 
-PreferencesBase::~PreferencesBase()
-{
-}
+PreferencesBase::~PreferencesBase() {}
 
-PreferencesValue PreferencesBase::Get(const std::string &key, const PreferencesValue &defValue)
+PreferencesValue PreferencesBase::Get(const std::string& key, const PreferencesValue& defValue)
 {
     return defValue;
 }
 
-int PreferencesBase::Put(const std::string &key, const PreferencesValue &value)
+int PreferencesBase::Put(const std::string& key, const PreferencesValue& value)
 {
     return E_OK;
 }
 
-int PreferencesBase::GetInt(const std::string &key, const int &defValue = {})
+int PreferencesBase::GetInt(const std::string& key, const int& defValue = {})
 {
     PreferencesValue preferencesValue = Get(key, defValue);
     if (!preferencesValue.IsInt()) {
@@ -59,7 +55,7 @@ int PreferencesBase::GetInt(const std::string &key, const int &defValue = {})
     return preferencesValue;
 }
 
-std::string PreferencesBase::GetString(const std::string &key, const std::string &defValue = {})
+std::string PreferencesBase::GetString(const std::string& key, const std::string& defValue = {})
 {
     PreferencesValue preferencesValue = Get(key, defValue);
     if (!preferencesValue.IsString()) {
@@ -67,7 +63,7 @@ std::string PreferencesBase::GetString(const std::string &key, const std::string
     }
     return preferencesValue;
 }
-bool PreferencesBase::GetBool(const std::string &key, const bool &defValue = {})
+bool PreferencesBase::GetBool(const std::string& key, const bool& defValue = {})
 {
     PreferencesValue preferencesValue = Get(key, defValue);
     if (!preferencesValue.IsBool()) {
@@ -75,7 +71,7 @@ bool PreferencesBase::GetBool(const std::string &key, const bool &defValue = {})
     }
     return preferencesValue;
 }
-float PreferencesBase::GetFloat(const std::string &key, const float &defValue = {})
+float PreferencesBase::GetFloat(const std::string& key, const float& defValue = {})
 {
     PreferencesValue preferencesValue = Get(key, defValue);
     if (!preferencesValue.IsFloat()) {
@@ -84,7 +80,7 @@ float PreferencesBase::GetFloat(const std::string &key, const float &defValue = 
     return preferencesValue;
 }
 
-double PreferencesBase::GetDouble(const std::string &key, const double &defValue = {})
+double PreferencesBase::GetDouble(const std::string& key, const double& defValue = {})
 {
     PreferencesValue preferencesValue = Get(key, defValue);
     if (!preferencesValue.IsDouble()) {
@@ -93,7 +89,7 @@ double PreferencesBase::GetDouble(const std::string &key, const double &defValue
     return preferencesValue;
 }
 
-int64_t PreferencesBase::GetLong(const std::string &key, const int64_t &defValue = {})
+int64_t PreferencesBase::GetLong(const std::string& key, const int64_t& defValue = {})
 {
     PreferencesValue preferencesValue = Get(key, defValue);
     if (!preferencesValue.IsLong()) {
@@ -107,40 +103,40 @@ std::map<std::string, PreferencesValue> PreferencesBase::GetAll()
     return {};
 }
 
-bool PreferencesBase::HasKey(const std::string &key)
+bool PreferencesBase::HasKey(const std::string& key)
 {
     return true;
 }
 
-int PreferencesBase::PutInt(const std::string &key, int value)
+int PreferencesBase::PutInt(const std::string& key, int value)
 {
     return Put(key, value);
 }
 
-int PreferencesBase::PutString(const std::string &key, const std::string &value)
+int PreferencesBase::PutString(const std::string& key, const std::string& value)
 {
     return Put(key, value);
 }
 
-int PreferencesBase::PutBool(const std::string &key, bool value)
+int PreferencesBase::PutBool(const std::string& key, bool value)
 {
     return Put(key, value);
 }
 
-int PreferencesBase::PutLong(const std::string &key, int64_t value)
+int PreferencesBase::PutLong(const std::string& key, int64_t value)
 {
     return Put(key, value);
 }
 
-int PreferencesBase::PutFloat(const std::string &key, float value)
+int PreferencesBase::PutFloat(const std::string& key, float value)
 {
     return Put(key, value);
 }
-int PreferencesBase::PutDouble(const std::string &key, double value)
+int PreferencesBase::PutDouble(const std::string& key, double value)
 {
     return Put(key, value);
 }
-int PreferencesBase::Delete(const std::string &key)
+int PreferencesBase::Delete(const std::string& key)
 {
     return E_OK;
 }
@@ -150,9 +146,7 @@ int PreferencesBase::Clear()
     return E_OK;
 }
 
-void PreferencesBase::Flush()
-{
-}
+void PreferencesBase::Flush() {}
 
 int PreferencesBase::FlushSync()
 {
@@ -182,15 +176,15 @@ int PreferencesBase::RegisterObserver(std::shared_ptr<PreferencesObserver> prefe
     return E_OK;
 }
 
-int PreferencesBase::UnRegisterDataObserver(std::shared_ptr<PreferencesObserver> preferencesObserver,
-    const std::vector<std::string> &keys)
+int PreferencesBase::UnRegisterDataObserver(
+    std::shared_ptr<PreferencesObserver> preferencesObserver, const std::vector<std::string>& keys)
 {
     std::unique_lock<std::shared_mutex> writeLock(obseverMetux_);
     auto it = dataObserversMap_.find(preferencesObserver);
     if (it == dataObserversMap_.end()) {
         return E_OK;
     }
-    for (const auto &key : keys) {
+    for (const auto& key : keys) {
         auto keyIt = it->second.find(key);
         if (keyIt != it->second.end()) {
             it->second.erase(key);
@@ -219,15 +213,15 @@ int PreferencesBase::CloseDb()
     return E_OK;
 }
 
-int PreferencesBase::RegisterDataObserver(std::shared_ptr<PreferencesObserver> preferencesObserver,
-    const std::vector<std::string> &keys)
+int PreferencesBase::RegisterDataObserver(
+    std::shared_ptr<PreferencesObserver> preferencesObserver, const std::vector<std::string>& keys)
 {
     std::unique_lock<std::shared_mutex> writeLock(obseverMetux_);
     auto it = dataObserversMap_.find(preferencesObserver);
     if (it == dataObserversMap_.end()) {
         std::set<std::string> callKeys(keys.begin(), keys.end());
         std::weak_ptr<PreferencesObserver> weakPreferencesObserver = preferencesObserver;
-        dataObserversMap_.insert({weakPreferencesObserver, std::move(callKeys)});
+        dataObserversMap_.insert({ weakPreferencesObserver, std::move(callKeys) });
     } else {
         it->second.insert(keys.begin(), keys.end());
     }
@@ -268,7 +262,7 @@ int PreferencesBase::UnRegisterObserver(std::shared_ptr<PreferencesObserver> pre
     return E_OK;
 }
 
-Uri PreferencesBase::MakeUri(const std::string &key)
+Uri PreferencesBase::MakeUri(const std::string& key)
 {
     std::string uriStr;
     if (options_.dataGroupId.empty()) {

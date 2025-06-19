@@ -19,7 +19,7 @@
 #include <map>
 #include <string>
 
-#define NET_SYMBOL_VISIBLE __attribute__ ((visibility("default")))
+#define NET_SYMBOL_VISIBLE __attribute__((visibility("default")))
 namespace OHOS {
 namespace nmd {
 class NET_SYMBOL_VISIBLE NetsysEventMessage {
@@ -73,7 +73,7 @@ public:
         action_ = action;
     }
 
-    inline const Action &GetAction() const
+    inline const Action& GetAction() const
     {
         return action_;
     }
@@ -83,7 +83,7 @@ public:
         subSys_ = subSys;
     }
 
-    inline const SubSys &GetSubSys() const
+    inline const SubSys& GetSubSys() const
     {
         return subSys_;
     }
@@ -98,7 +98,7 @@ public:
         return seqNum_;
     }
 
-    void PushMessage(Type type, const std::string &value);
+    void PushMessage(Type type, const std::string& value);
 
     const std::string GetMessage(Type type);
 

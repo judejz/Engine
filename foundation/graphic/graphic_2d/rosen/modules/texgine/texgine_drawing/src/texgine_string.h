@@ -28,7 +28,7 @@ public:
     /*
      * @brief Returns the pointer of SkString
      */
-    std::string *GetString();
+    std::string* GetString();
 
     /*
      * @brief Sets SkString to TexgineString

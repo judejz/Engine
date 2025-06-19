@@ -36,7 +36,7 @@ using namespace std;
 using namespace OHOS::FileManagement::LibN;
 
 #ifdef __MUSL__
-static bool CheckDir(const string &path)
+static bool CheckDir(const string& path)
 {
     if (!filesystem::is_directory(filesystem::status(path))) {
         return false;
@@ -44,7 +44,7 @@ static bool CheckDir(const string &path)
     return true;
 }
 #else
-static bool CheckDir(const string &path)
+static bool CheckDir(const string& path)
 {
     struct stat fileInformation;
     if (stat(path.c_str(), &fileInformation) == 0) {
@@ -58,28 +58,28 @@ static bool CheckDir(const string &path)
 }
 #endif
 
-static int ChangeTime(const string &path, uv_fs_t *statReq)
+static int ChangeTime(const string& path, uv_fs_t* statReq)
 {
-    std::unique_ptr<uv_fs_t, decltype(CommonFunc::FsReqCleanup)*> utime_req = {
-        new (std::nothrow) uv_fs_t, CommonFunc::FsReqCleanup };
+    std::unique_ptr<uv_fs_t, decltype(CommonFunc::FsReqCleanup)*> utime_req = { new (std::nothrow) uv_fs_t,
+        CommonFunc::FsReqCleanup };
     if (!utime_req) {
         LOGE("Failed to request heap memory.");
         return ENOMEM;
     }
     double atime = static_cast<double>(statReq->statbuf.st_atim.tv_sec) +
-        static_cast<double>(statReq->statbuf.st_atim.tv_nsec) / NS;
+                   static_cast<double>(statReq->statbuf.st_atim.tv_nsec) / NS;
     double mtime = static_cast<double>(statReq->statbuf.st_mtim.tv_sec) +
-        static_cast<double>(statReq->statbuf.st_mtim.tv_nsec) / NS;
+                   static_cast<double>(statReq->statbuf.st_mtim.tv_nsec) / NS;
     int ret = uv_fs_utime(nullptr, utime_req.get(), path.c_str(), atime, mtime, nullptr);
     if (ret < 0) {
         LOGE("Failed to utime dstPath");
     }
     return ret;
 }
-static int CopyAndDeleteFile(const string &src, const string &dest)
+static int CopyAndDeleteFile(const string& src, const string& dest)
 {
-    std::unique_ptr<uv_fs_t, decltype(CommonFunc::FsReqCleanup)*> stat_req = {
-        new (std::nothrow) uv_fs_t, CommonFunc::FsReqCleanup };
+    std::unique_ptr<uv_fs_t, decltype(CommonFunc::FsReqCleanup)*> stat_req = { new (std::nothrow) uv_fs_t,
+        CommonFunc::FsReqCleanup };
     if (!stat_req) {
         LOGE("Failed to request heap memory.");
         return ENOMEM;
@@ -128,7 +128,7 @@ static int CopyAndDeleteFile(const string &src, const string &dest)
     return ChangeTime(dest, stat_req.get());
 }
 
-static int RenameFile(const string &src, const string &dest)
+static int RenameFile(const string& src, const string& dest)
 {
     int ret = 0;
     uv_fs_t renameReq;
@@ -178,5 +178,5 @@ int MoveFileImpl::MoveFile(const std::string& src, const std::string& dest, int 
     return RenameFile(src, dest);
 }
 
-}
-}
+} // namespace CJSystemapi
+} // namespace OHOS

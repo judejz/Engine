@@ -68,7 +68,7 @@ namespace {
 constexpr int E_OK = 0;
 constexpr int E_ERROR = 1;
 constexpr int STR_TO_LL_BY_DEVALUE = 10;
-constexpr int BUSY_TIMEOUT = 2000;  // 2s.
+constexpr int BUSY_TIMEOUT = 2000;                  // 2s.
 constexpr int MAX_BLOB_READ_SIZE = 5 * 1024 * 1024; // 5M limit
 const std::string DEVICE_TYPE = "device";
 const std::string SYNC_TABLE_TYPE = "sync_table_type_";
@@ -95,7 +95,7 @@ public:
         return E_OK;
     }
 
-    int Update(const std::vector<uint8_t> &value)
+    int Update(const std::vector<uint8_t>& value)
     {
         if (context_ == nullptr) {
             return -E_ERROR;
@@ -107,7 +107,7 @@ public:
         return E_OK;
     }
 
-    int GetResult(std::vector<uint8_t> &value)
+    int GetResult(std::vector<uint8_t>& value)
     {
         if (context_ == nullptr) {
             return -E_ERROR;
@@ -123,7 +123,7 @@ public:
     }
 
 private:
-    SHA256_CTX *context_ = nullptr;
+    SHA256_CTX* context_ = nullptr;
 };
 
 using Timestamp = uint64_t;
@@ -146,7 +146,7 @@ public:
 
     static constexpr uint64_t MAX_INC_COUNT = 9; // last bit from 0-9
 
-    static int GetSysCurrentRawTime(uint64_t &curTime)
+    static int GetSysCurrentRawTime(uint64_t& curTime)
     {
         static uint64_t lastCurTime = 0u;
         int errCode = GetCurrentSysTimeInMicrosecond(curTime);
@@ -182,8 +182,8 @@ public:
         isInitialized_ = true;
     }
 
-    Timestamp GetTime(TimeOffset timeOffset, const std::function<Timestamp()> &getDbMaxTimestamp,
-        const std::function<Timestamp()> &getDbLocalTimeOffset)
+    Timestamp GetTime(TimeOffset timeOffset, const std::function<Timestamp()>& getDbMaxTimestamp,
+        const std::function<Timestamp()>& getDbLocalTimeOffset)
     {
         if (!isLoaded_) { // First use, load max time stamp and local time offset from db;
             if (getDbMaxTimestamp != nullptr) {
@@ -206,8 +206,8 @@ public:
         if (currentLocalTime <= lastLocalTime_ || currentLocalTime > MAX_VALID_TIME) {
             LOGD("Ext invalid time: lastLocalTime_: %" PRIu64 ", currentLocalTime: %" PRIu64 ", deltaTime: %" PRId64,
                 lastLocalTime_, currentLocalTime, deltaTime);
-            lastLocalTime_ = static_cast<Timestamp>(static_cast<int64_t>(lastLocalTime_) +
-                deltaTime * static_cast<int64_t>(TO_100_NS));
+            lastLocalTime_ = static_cast<Timestamp>(
+                static_cast<int64_t>(lastLocalTime_) + deltaTime * static_cast<int64_t>(TO_100_NS));
             currentLocalTime = lastLocalTime_;
         } else {
             lastLocalTime_ = currentLocalTime;
@@ -218,7 +218,7 @@ public:
         return currentLocalTime;
     }
 
-    bool TimeSkew(const std::function<Timestamp()> &getLocalTimeOffsetFromDB, Timestamp timeOffset)
+    bool TimeSkew(const std::function<Timestamp()>& getLocalTimeOffsetFromDB, Timestamp timeOffset)
     {
         Timestamp currentSystemTime = 0u;
         (void)GetCurrentSysTimeInMicrosecond(currentSystemTime);
@@ -236,8 +236,9 @@ public:
             auto changedOffset = static_cast<int64_t>(virtualTimeOffset - monotonicTimeOffset * TO_100_NS);
             if (std::abs(changedOffset) > static_cast<int64_t>(MAX_NOISE * TO_100_NS)) {
                 // localTimeOffset was not flushed, use temporary calculated value
-                localTimeOffset_ = static_cast<Timestamp>(static_cast<int64_t>(localTimeOffset_) -
-                    (systemTimeOffset - monotonicTimeOffset) * static_cast<int64_t>(TO_100_NS));
+                localTimeOffset_ =
+                    static_cast<Timestamp>(static_cast<int64_t>(localTimeOffset_) -
+                                           (systemTimeOffset - monotonicTimeOffset) * static_cast<int64_t>(TO_100_NS));
                 LOGD("Save ext local time offset: %" PRIu64 ", changedOffset: %" PRId64, localTimeOffset_,
                     changedOffset);
             } else {
@@ -279,7 +280,7 @@ public:
     }
 
 #ifndef DB_DEBUG_ENV
-    static int GetCurrentSysTimeInMicrosecond(uint64_t &outTime)
+    static int GetCurrentSysTimeInMicrosecond(uint64_t& outTime)
     {
         struct timeval rawTime;
         int errCode = gettimeofday(&rawTime, nullptr);
@@ -287,7 +288,7 @@ public:
             return -E_ERROR;
         }
         outTime = static_cast<uint64_t>(rawTime.tv_sec) * MULTIPLES_BETWEEN_SECONDS_AND_MICROSECONDS +
-            static_cast<uint64_t>(rawTime.tv_usec);
+                  static_cast<uint64_t>(rawTime.tv_usec);
         return E_OK;
     }
 #endif
@@ -307,13 +308,13 @@ public:
 
 class TimeHelperManager {
 public:
-    static TimeHelperManager *GetInstance()
+    static TimeHelperManager* GetInstance()
     {
         static auto instance = new TimeHelperManager();
         return instance;
     }
 
-    void AddStore(const std::string &storeId)
+    void AddStore(const std::string& storeId)
     {
         std::lock_guard<std::mutex> lock(metaDataLock_);
         if (metaData_.find(storeId) != metaData_.end()) {
@@ -324,7 +325,7 @@ public:
         metaData_[storeId] = timeHelper;
     }
 
-    void Restore(const std::string &storeId)
+    void Restore(const std::string& storeId)
     {
         std::lock_guard<std::mutex> lock(metaDataLock_);
         if (metaData_.find(storeId) != metaData_.end()) {
@@ -333,7 +334,7 @@ public:
         }
     }
 
-    Timestamp GetLastTime(const std::string &storeId)
+    Timestamp GetLastTime(const std::string& storeId)
     {
         std::lock_guard<std::mutex> lock(metaDataLock_);
         auto it = metaData_.find(storeId);
@@ -343,8 +344,8 @@ public:
         return it->second.GetLastTime();
     }
 
-    bool TimeSkew(const std::string &storeId, const std::function<Timestamp()> &getLocalTimeOffsetFromDB,
-        Timestamp timeOffset)
+    bool TimeSkew(
+        const std::string& storeId, const std::function<Timestamp()>& getLocalTimeOffsetFromDB, Timestamp timeOffset)
     {
         std::lock_guard<std::mutex> lock(metaDataLock_);
         auto it = metaData_.find(storeId);
@@ -354,8 +355,8 @@ public:
         return it->second.TimeSkew(getLocalTimeOffsetFromDB, timeOffset);
     }
 
-    Timestamp GetTime(const std::string &storeId, TimeOffset timeOffset,
-        const std::function<Timestamp()> &getDbMaxTimestamp, const std::function<Timestamp()> &getDbLocalTimeOffset)
+    Timestamp GetTime(const std::string& storeId, TimeOffset timeOffset,
+        const std::function<Timestamp()>& getDbMaxTimestamp, const std::function<Timestamp()>& getDbLocalTimeOffset)
     {
         std::lock_guard<std::mutex> lock(metaDataLock_);
         auto it = metaData_.find(storeId);
@@ -364,6 +365,7 @@ public:
         }
         return it->second.GetTime(timeOffset, getDbMaxTimestamp, getDbLocalTimeOffset);
     }
+
 private:
     TimeHelperManager() = default;
     std::mutex metaDataLock_;
@@ -374,19 +376,19 @@ std::mutex TimeHelper::systemTimeLock_;
 Timestamp TimeHelper::lastSystemTimeUs_ = 0;
 Timestamp TimeHelper::currentIncCount_ = 0;
 
-int GetStatement(sqlite3 *db, const std::string &sql, sqlite3_stmt *&stmt);
-int ResetStatement(sqlite3_stmt *&stmt);
-int BindBlobToStatement(sqlite3_stmt *stmt, int index, const std::vector<uint8_t> &value, bool permEmpty = false);
-int StepWithRetry(sqlite3_stmt *stmt);
-int GetColumnBlobValue(sqlite3_stmt *stmt, int index, std::vector<uint8_t> &value);
-int GetColumnTextValue(sqlite3_stmt *stmt, int index, std::string &value);
-int GetDBIdentity(sqlite3 *db, std::string &identity);
+int GetStatement(sqlite3* db, const std::string& sql, sqlite3_stmt*& stmt);
+int ResetStatement(sqlite3_stmt*& stmt);
+int BindBlobToStatement(sqlite3_stmt* stmt, int index, const std::vector<uint8_t>& value, bool permEmpty = false);
+int StepWithRetry(sqlite3_stmt* stmt);
+int GetColumnBlobValue(sqlite3_stmt* stmt, int index, std::vector<uint8_t>& value);
+int GetColumnTextValue(sqlite3_stmt* stmt, int index, std::string& value);
+int GetDBIdentity(sqlite3* db, std::string& identity);
 
 struct TransactFunc {
     void (*xFunc)(sqlite3_context*, int, sqlite3_value**) = nullptr;
     void (*xStep)(sqlite3_context*, int, sqlite3_value**) = nullptr;
     void (*xFinal)(sqlite3_context*) = nullptr;
-    void(*xDestroy)(void*) = nullptr;
+    void (*xDestroy)(void*) = nullptr;
 };
 
 std::mutex g_clientObserverMutex;
@@ -402,16 +404,16 @@ std::map<std::string, std::vector<ChangedData>> g_storeChangedDataMap;
 std::mutex g_clientCreateTableMutex;
 std::set<std::string> g_clientCreateTable;
 
-int RegisterFunction(sqlite3 *db, const std::string &funcName, int nArg, void *uData, TransactFunc &func)
+int RegisterFunction(sqlite3* db, const std::string& funcName, int nArg, void* uData, TransactFunc& func)
 {
     if (db == nullptr) {
         return -E_ERROR;
     }
-    return sqlite3_create_function_v2(db, funcName.c_str(), nArg, SQLITE_UTF8 | SQLITE_DETERMINISTIC, uData,
-        func.xFunc, func.xStep, func.xFinal, func.xDestroy);
+    return sqlite3_create_function_v2(db, funcName.c_str(), nArg, SQLITE_UTF8 | SQLITE_DETERMINISTIC, uData, func.xFunc,
+        func.xStep, func.xFinal, func.xDestroy);
 }
 
-int CalcValueHash(const std::vector<uint8_t> &value, std::vector<uint8_t> &hashValue)
+int CalcValueHash(const std::vector<uint8_t>& value, std::vector<uint8_t>& hashValue)
 {
     ValueHashCalc hashCalc;
     int errCode = hashCalc.Initialize();
@@ -432,14 +434,12 @@ int CalcValueHash(const std::vector<uint8_t> &value, std::vector<uint8_t> &hashV
     return E_OK;
 }
 
-void StringToUpper(std::string &str)
+void StringToUpper(std::string& str)
 {
-    std::transform(str.cbegin(), str.cend(), str.begin(), [](unsigned char c) {
-        return std::toupper(c);
-    });
+    std::transform(str.cbegin(), str.cend(), str.begin(), [](unsigned char c) { return std::toupper(c); });
 }
 
-void CalcHashKey(sqlite3_context *ctx, int argc, sqlite3_value **argv)
+void CalcHashKey(sqlite3_context* ctx, int argc, sqlite3_value** argv)
 {
     // 1 means that the function only needs one parameter, namely key
     if (ctx == nullptr || argc != 2 || argv == nullptr) { // 2 is params count
@@ -450,7 +450,7 @@ void CalcHashKey(sqlite3_context *ctx, int argc, sqlite3_value **argv)
     std::vector<uint8_t> hashValue;
     DistributedDB::CollateType collateType = static_cast<DistributedDB::CollateType>(sqlite3_value_int(argv[1]));
     if (collateType == DistributedDB::CollateType::COLLATE_NOCASE) {
-        auto colChar = reinterpret_cast<const char *>(sqlite3_value_text(argv[0]));
+        auto colChar = reinterpret_cast<const char*>(sqlite3_value_text(argv[0]));
         if (colChar == nullptr) {
             return;
         }
@@ -460,7 +460,7 @@ void CalcHashKey(sqlite3_context *ctx, int argc, sqlite3_value **argv)
         value.assign(colStr.begin(), colStr.end());
         errCode = CalcValueHash(value, hashValue);
     } else if (collateType == DistributedDB::CollateType::COLLATE_RTRIM) {
-        auto colChar = reinterpret_cast<const char *>(sqlite3_value_text(argv[0]));
+        auto colChar = reinterpret_cast<const char*>(sqlite3_value_text(argv[0]));
         if (colChar == nullptr) {
             return;
         }
@@ -470,15 +470,15 @@ void CalcHashKey(sqlite3_context *ctx, int argc, sqlite3_value **argv)
         value.assign(colStr.begin(), colStr.end());
         errCode = CalcValueHash(value, hashValue);
     } else {
-            auto keyBlob = static_cast<const uint8_t *>(sqlite3_value_blob(argv[0]));
-            if (keyBlob == nullptr) {
-                sqlite3_result_error(ctx, "Parameters is invalid.", -1);
-                return;
-            }
+        auto keyBlob = static_cast<const uint8_t*>(sqlite3_value_blob(argv[0]));
+        if (keyBlob == nullptr) {
+            sqlite3_result_error(ctx, "Parameters is invalid.", -1);
+            return;
+        }
 
-            int blobLen = sqlite3_value_bytes(argv[0]);
-            std::vector<uint8_t> value(keyBlob, keyBlob + blobLen);
-            errCode = CalcValueHash(value, hashValue);
+        int blobLen = sqlite3_value_bytes(argv[0]);
+        std::vector<uint8_t> value(keyBlob, keyBlob + blobLen);
+        errCode = CalcValueHash(value, hashValue);
     }
 
     if (errCode != DistributedDB::DBStatus::OK) {
@@ -488,20 +488,20 @@ void CalcHashKey(sqlite3_context *ctx, int argc, sqlite3_value **argv)
     sqlite3_result_blob(ctx, hashValue.data(), hashValue.size(), SQLITE_TRANSIENT);
 }
 
-int RegisterCalcHash(sqlite3 *db)
+int RegisterCalcHash(sqlite3* db)
 {
     TransactFunc func;
     func.xFunc = &CalcHashKey;
     return RegisterFunction(db, "calc_hash", 2, nullptr, func); // 2 is params count
 }
 
-int GetLocalTimeOffsetFromMeta(sqlite3 *db, TimeOffset &offset)
+int GetLocalTimeOffsetFromMeta(sqlite3* db, TimeOffset& offset)
 {
     if (db == nullptr) {
         return -E_ERROR;
     }
 
-    sqlite3_stmt *stmt = nullptr;
+    sqlite3_stmt* stmt = nullptr;
     int errCode = GetStatement(db, "SELECT value FROM naturalbase_rdb_aux_metadata WHERE key = ?", stmt);
     if (errCode != E_OK) {
         LOGE("Prepare meta data stmt failed. %d", errCode);
@@ -541,15 +541,15 @@ int GetLocalTimeOffsetFromMeta(sqlite3 *db, TimeOffset &offset)
     return E_OK;
 }
 
-int GetCurrentMaxTimestamp(sqlite3 *db, Timestamp &maxTimestamp);
+int GetCurrentMaxTimestamp(sqlite3* db, Timestamp& maxTimestamp);
 
-void GetSysTime(sqlite3_context *ctx, int argc, sqlite3_value **argv)
+void GetSysTime(sqlite3_context* ctx, int argc, sqlite3_value** argv)
 {
     if (ctx == nullptr || argc != 1 || argv == nullptr) { // 1: function need one parameter
         return;
     }
 
-    auto *db = static_cast<sqlite3 *>(sqlite3_user_data(ctx));
+    auto* db = static_cast<sqlite3*>(sqlite3_user_data(ctx));
     if (db == nullptr) {
         sqlite3_result_error(ctx, "Sqlite context is invalid.", -1);
         return;
@@ -570,12 +570,12 @@ void GetSysTime(sqlite3_context *ctx, int argc, sqlite3_value **argv)
     GetDBIdentity(db, identity);
     auto timeOffset = static_cast<TimeOffset>(sqlite3_value_int64(argv[0]));
     (void)TimeHelperManager::GetInstance()->TimeSkew(identity, getDbLocalTimeOffset, timeOffset);
-    Timestamp currentTime = TimeHelperManager::GetInstance()->GetTime(identity, timeOffset, getDbMaxTimestamp,
-        getDbLocalTimeOffset);
+    Timestamp currentTime =
+        TimeHelperManager::GetInstance()->GetTime(identity, timeOffset, getDbMaxTimestamp, getDbLocalTimeOffset);
     sqlite3_result_int64(ctx, (sqlite3_int64)currentTime);
 }
 
-void GetRawSysTime(sqlite3_context *ctx, int argc, sqlite3_value **argv)
+void GetRawSysTime(sqlite3_context* ctx, int argc, sqlite3_value** argv)
 {
     if (ctx == nullptr || argc != 0 || argv == nullptr) { // 0: function need zero parameter
         return;
@@ -590,13 +590,13 @@ void GetRawSysTime(sqlite3_context *ctx, int argc, sqlite3_value **argv)
     sqlite3_result_int64(ctx, (sqlite3_int64)(curTime));
 }
 
-void GetLastTime(sqlite3_context *ctx, int argc, sqlite3_value **argv)
+void GetLastTime(sqlite3_context* ctx, int argc, sqlite3_value** argv)
 {
     if (ctx == nullptr || argc != 0 || argv == nullptr) { // 0: function need zero parameter
         return;
     }
 
-    auto *db = static_cast<sqlite3 *>(sqlite3_user_data(ctx));
+    auto* db = static_cast<sqlite3*>(sqlite3_user_data(ctx));
     if (db == nullptr) {
         sqlite3_result_error(ctx, "Sqlite context is invalid.", -1);
         return;
@@ -607,7 +607,7 @@ void GetLastTime(sqlite3_context *ctx, int argc, sqlite3_value **argv)
     sqlite3_result_int64(ctx, (sqlite3_int64)TimeHelperManager::GetInstance()->GetLastTime(identity));
 }
 
-int GetHashString(const std::string &str, std::string &dst)
+int GetHashString(const std::string& str, std::string& dst)
 {
     std::vector<uint8_t> strVec;
     strVec.assign(str.begin(), str.end());
@@ -621,7 +621,7 @@ int GetHashString(const std::string &str, std::string &dst)
     return E_OK;
 }
 
-static bool GetDbFileName(sqlite3 *db, std::string &fileName)
+static bool GetDbFileName(sqlite3* db, std::string& fileName)
 {
     if (db == nullptr) {
         return false;
@@ -635,7 +635,7 @@ static bool GetDbFileName(sqlite3 *db, std::string &fileName)
     return true;
 }
 
-static bool GetDbHashString(sqlite3 *db, std::string &hashFileName)
+static bool GetDbHashString(sqlite3* db, std::string& hashFileName)
 {
     std::string fileName;
     if (!GetDbFileName(db, fileName)) {
@@ -644,17 +644,17 @@ static bool GetDbHashString(sqlite3 *db, std::string &hashFileName)
     return GetHashString(fileName, hashFileName) == DistributedDB::DBStatus::OK;
 }
 
-void CloudDataChangedObserver(sqlite3_context *ctx, int argc, sqlite3_value **argv)
+void CloudDataChangedObserver(sqlite3_context* ctx, int argc, sqlite3_value** argv)
 {
     if (ctx == nullptr || argc != 4 || argv == nullptr) { // 4 is param counts
         return;
     }
-    sqlite3 *db = static_cast<sqlite3 *>(sqlite3_user_data(ctx));
+    sqlite3* db = static_cast<sqlite3*>(sqlite3_user_data(ctx));
     std::string hashFileName = "";
     if (!GetDbHashString(db, hashFileName)) {
         return;
     }
-    auto tableNameChar = reinterpret_cast<const char *>(sqlite3_value_text(argv[0]));
+    auto tableNameChar = reinterpret_cast<const char*>(sqlite3_value_text(argv[0]));
     if (tableNameChar == nullptr) {
         return;
     }
@@ -683,14 +683,14 @@ void CloudDataChangedObserver(sqlite3_context *ctx, int argc, sqlite3_value **ar
     sqlite3_result_int64(ctx, static_cast<sqlite3_int64>(1));
 }
 
-int JudgeIfGetRowid(sqlite3 *db, const std::string &tableName, std::string &type, bool &isRowid)
+int JudgeIfGetRowid(sqlite3* db, const std::string& tableName, std::string& type, bool& isRowid)
 {
     if (db == nullptr) {
         return -E_ERROR;
     }
     std::string checkPrimaryKeySql = "SELECT count(1), type FROM pragma_table_info('" + tableName;
     checkPrimaryKeySql += "') WHERE pk = 1";
-    sqlite3_stmt *checkPrimaryKeyStmt = nullptr;
+    sqlite3_stmt* checkPrimaryKeyStmt = nullptr;
     int errCode = GetStatement(db, checkPrimaryKeySql, checkPrimaryKeyStmt);
     if (errCode != E_OK) {
         LOGE("Prepare get primarykey info statement failed. err=%d", errCode);
@@ -711,17 +711,15 @@ int JudgeIfGetRowid(sqlite3 *db, const std::string &tableName, std::string &type
     return errCode;
 }
 
-void SaveChangedData(const std::string &hashFileName, const std::string &tableName, const std::string &columnName,
-    const DistributedDB::Type &data, ChangeType option)
+void SaveChangedData(const std::string& hashFileName, const std::string& tableName, const std::string& columnName,
+    const DistributedDB::Type& data, ChangeType option)
 {
     if (option < ChangeType::OP_INSERT || option >= ChangeType::OP_BUTT) {
         return;
     }
     std::lock_guard<std::mutex> lock(g_storeChangedDataMutex);
     auto itTable = std::find_if(g_storeChangedDataMap[hashFileName].begin(), g_storeChangedDataMap[hashFileName].end(),
-        [tableName](DistributedDB::ChangedData changedData) {
-            return tableName == changedData.tableName;
-        });
+        [tableName](DistributedDB::ChangedData changedData) { return tableName == changedData.tableName; });
     if (itTable != g_storeChangedDataMap[hashFileName].end()) {
         std::vector<Type> dataVec;
         dataVec.push_back(data);
@@ -737,12 +735,12 @@ void SaveChangedData(const std::string &hashFileName, const std::string &tableNa
     }
 }
 
-void DataChangedObserver(sqlite3_context *ctx, int argc, sqlite3_value **argv)
+void DataChangedObserver(sqlite3_context* ctx, int argc, sqlite3_value** argv)
 {
     if (ctx == nullptr || argc != 4 || argv == nullptr) { // 4 is param counts
         return;
     }
-    sqlite3 *db = static_cast<sqlite3 *>(sqlite3_user_data(ctx));
+    sqlite3* db = static_cast<sqlite3*>(sqlite3_user_data(ctx));
     std::string hashFileName = "";
     if (!GetDbHashString(db, hashFileName)) {
         return;
@@ -756,12 +754,12 @@ void DataChangedObserver(sqlite3_context *ctx, int argc, sqlite3_value **argv)
     if (!isExistObserver) {
         return;
     }
-    auto tableNameChar = reinterpret_cast<const char *>(sqlite3_value_text(argv[0]));
+    auto tableNameChar = reinterpret_cast<const char*>(sqlite3_value_text(argv[0]));
     if (tableNameChar == nullptr) {
         return;
     }
     std::string tableName = static_cast<std::string>(tableNameChar);
-    auto columnNameChar = reinterpret_cast<const char *>(sqlite3_value_text(argv[1])); // 1 is param index
+    auto columnNameChar = reinterpret_cast<const char*>(sqlite3_value_text(argv[1])); // 1 is param index
     if (columnNameChar == nullptr) {
         return;
     }
@@ -775,7 +773,7 @@ void DataChangedObserver(sqlite3_context *ctx, int argc, sqlite3_value **argv)
         return;
     }
     if (!isRowid && type == "TEXT") {
-        auto dataChar = reinterpret_cast<const char *>(sqlite3_value_text(argv[2])); // 2 is param index
+        auto dataChar = reinterpret_cast<const char*>(sqlite3_value_text(argv[2])); // 2 is param index
         if (dataChar == nullptr) {
             return;
         }
@@ -788,7 +786,7 @@ void DataChangedObserver(sqlite3_context *ctx, int argc, sqlite3_value **argv)
     sqlite3_result_int64(ctx, static_cast<sqlite3_int64>(1)); // 1 is result ok
 }
 
-std::string GetInsertTrigger(const std::string &tableName, bool isRowid, const std::string &primaryKey)
+std::string GetInsertTrigger(const std::string& tableName, bool isRowid, const std::string& primaryKey)
 {
     std::string insertTrigger = "CREATE TEMP TRIGGER IF NOT EXISTS ";
     insertTrigger += "naturalbase_rdb_" + tableName + "_local_ON_INSERT AFTER INSERT\n";
@@ -805,7 +803,7 @@ std::string GetInsertTrigger(const std::string &tableName, bool isRowid, const s
     return insertTrigger;
 }
 
-std::string GetUpdateTrigger(const std::string &tableName, bool isRowid, const std::string &primaryKey)
+std::string GetUpdateTrigger(const std::string& tableName, bool isRowid, const std::string& primaryKey)
 {
     std::string updateTrigger = "CREATE TEMP TRIGGER IF NOT EXISTS ";
     updateTrigger += "naturalbase_rdb_" + tableName + "_local_ON_UPDATE AFTER UPDATE\n";
@@ -822,7 +820,7 @@ std::string GetUpdateTrigger(const std::string &tableName, bool isRowid, const s
     return updateTrigger;
 }
 
-std::string GetDeleteTrigger(const std::string &tableName, bool isRowid, const std::string &primaryKey)
+std::string GetDeleteTrigger(const std::string& tableName, bool isRowid, const std::string& primaryKey)
 {
     std::string deleteTrigger = "CREATE TEMP TRIGGER IF NOT EXISTS ";
     deleteTrigger += "naturalbase_rdb_" + tableName + "_local_ON_DELETE AFTER DELETE\n";
@@ -839,14 +837,14 @@ std::string GetDeleteTrigger(const std::string &tableName, bool isRowid, const s
     return deleteTrigger;
 }
 
-int GetPrimaryKeyName(sqlite3 *db, const std::string &tableName, std::string &primaryKey)
+int GetPrimaryKeyName(sqlite3* db, const std::string& tableName, std::string& primaryKey)
 {
     if (db == nullptr) {
         return -E_ERROR;
     }
     std::string sql = "SELECT name FROM pragma_table_info('";
     sql += tableName + "') WHERE pk = 1";
-    sqlite3_stmt *stmt = nullptr;
+    sqlite3_stmt* stmt = nullptr;
     int errCode = GetStatement(db, sql, stmt);
     if (errCode != E_OK) {
         LOGE("Prepare get primary key name statement failed. err=%d", errCode);
@@ -863,9 +861,9 @@ int GetPrimaryKeyName(sqlite3 *db, const std::string &tableName, std::string &pr
     return E_OK;
 }
 
-int GetTriggerSqls(sqlite3 *db, const std::map<std::string, bool> &tableInfos, std::vector<std::string> &triggerSqls)
+int GetTriggerSqls(sqlite3* db, const std::map<std::string, bool>& tableInfos, std::vector<std::string>& triggerSqls)
 {
-    for (const auto &tableInfo : tableInfos) {
+    for (const auto& tableInfo : tableInfos) {
         std::string primaryKey = "";
         if (!tableInfo.second) {
             int errCode = GetPrimaryKeyName(db, tableInfo.first, primaryKey);
@@ -883,7 +881,7 @@ int GetTriggerSqls(sqlite3 *db, const std::map<std::string, bool> &tableInfos, s
     return E_OK;
 }
 
-int AuthorizerCallback(void *data, int operation, const char *tableNameChar, const char *, const char *, const char *)
+int AuthorizerCallback(void* data, int operation, const char* tableNameChar, const char*, const char*, const char*)
 {
     if (operation != SQLITE_CREATE_TABLE || tableNameChar == nullptr) {
         return SQLITE_OK;
@@ -897,7 +895,7 @@ int AuthorizerCallback(void *data, int operation, const char *tableNameChar, con
     return SQLITE_OK;
 }
 
-void ClientObserverCallback(const std::string &hashFileName)
+void ClientObserverCallback(const std::string& hashFileName)
 {
     ClientObserver clientObserver;
     {
@@ -921,10 +919,10 @@ void ClientObserverCallback(const std::string &hashFileName)
     }
 }
 
-void TriggerObserver(const std::vector<std::shared_ptr<StoreObserver>> &storeObservers, const std::string &hashFileName)
+void TriggerObserver(const std::vector<std::shared_ptr<StoreObserver>>& storeObservers, const std::string& hashFileName)
 {
     std::lock_guard<std::mutex> storeChangedDataLock(g_storeChangedDataMutex);
-    for (const auto &storeObserver : storeObservers) {
+    for (const auto& storeObserver : storeObservers) {
         auto it = g_storeChangedDataMap.find(hashFileName);
         if (it != g_storeChangedDataMap.end() && !it->second.empty()) {
             std::vector<DistributedDB::ChangedData> storeChangedData = g_storeChangedDataMap[hashFileName];
@@ -934,7 +932,7 @@ void TriggerObserver(const std::vector<std::shared_ptr<StoreObserver>> &storeObs
     g_storeChangedDataMap[hashFileName].clear();
 }
 
-void StoreObserverCallback(sqlite3 *db, const std::string &hashFileName)
+void StoreObserverCallback(sqlite3* db, const std::string& hashFileName)
 {
     std::vector<std::shared_ptr<StoreObserver>> storeObserver;
     {
@@ -953,7 +951,7 @@ void StoreObserverCallback(sqlite3 *db, const std::string &hashFileName)
         if (g_clientCreateTable.empty()) {
             return;
         }
-        for (const auto &tableName : g_clientCreateTable) {
+        for (const auto& tableName : g_clientCreateTable) {
             bool isRowid = true;
             std::string type = "";
             JudgeIfGetRowid(db, tableName, type, isRowid);
@@ -966,7 +964,7 @@ void StoreObserverCallback(sqlite3 *db, const std::string &hashFileName)
     if (errCode != E_OK) {
         return;
     }
-    for (const auto &sql : triggerSqls) {
+    for (const auto& sql : triggerSqls) {
         errCode = SQLiteUtils::ExecuteRawSQL(db, sql);
         if (errCode != E_OK) {
             LOGE("Create data change trigger failed %d", errCode);
@@ -976,7 +974,7 @@ void StoreObserverCallback(sqlite3 *db, const std::string &hashFileName)
     return;
 }
 
-int LogCommitHookCallback(void *data, sqlite3 *db, const char *zDb, int size)
+int LogCommitHookCallback(void* data, sqlite3* db, const char* zDb, int size)
 {
     std::string fileName;
     if (!GetDbFileName(db, fileName)) {
@@ -994,7 +992,7 @@ int LogCommitHookCallback(void *data, sqlite3 *db, const char *zDb, int size)
 
 void RollbackHookCallback(void* data)
 {
-    sqlite3 *db = static_cast<sqlite3 *>(data);
+    sqlite3* db = static_cast<sqlite3*>(data);
     std::string fileName;
     if (!GetDbFileName(db, fileName)) {
         return;
@@ -1011,49 +1009,49 @@ void RollbackHookCallback(void* data)
     }
 }
 
-int RegisterGetSysTime(sqlite3 *db)
+int RegisterGetSysTime(sqlite3* db)
 {
     TransactFunc func;
     func.xFunc = &GetSysTime;
     return RegisterFunction(db, "get_sys_time", 1, db, func);
 }
 
-int RegisterGetLastTime(sqlite3 *db)
+int RegisterGetLastTime(sqlite3* db)
 {
     TransactFunc func;
     func.xFunc = &GetLastTime;
     return RegisterFunction(db, "get_last_time", 0, db, func);
 }
 
-int RegisterGetRawSysTime(sqlite3 *db)
+int RegisterGetRawSysTime(sqlite3* db)
 {
     TransactFunc func;
     func.xFunc = &GetRawSysTime;
     return RegisterFunction(db, "get_raw_sys_time", 0, nullptr, func);
 }
 
-int RegisterCloudDataChangeObserver(sqlite3 *db)
+int RegisterCloudDataChangeObserver(sqlite3* db)
 {
     TransactFunc func;
     func.xFunc = &CloudDataChangedObserver;
     return RegisterFunction(db, "client_observer", 4, db, func); // 4 is param counts
 }
 
-int RegisterDataChangeObserver(sqlite3 *db)
+int RegisterDataChangeObserver(sqlite3* db)
 {
     TransactFunc func;
     func.xFunc = &DataChangedObserver;
     return RegisterFunction(db, "data_change", 4, db, func); // 4 is param counts
 }
 
-void RegisterCommitAndRollbackHook(sqlite3 *db)
+void RegisterCommitAndRollbackHook(sqlite3* db)
 {
     sqlite3_set_authorizer(db, AuthorizerCallback, nullptr);
     sqlite3_wal_hook(db, LogCommitHookCallback, db);
     sqlite3_rollback_hook(db, RollbackHookCallback, db);
 }
 
-int ResetStatement(sqlite3_stmt *&stmt)
+int ResetStatement(sqlite3_stmt*& stmt)
 {
     if (stmt == nullptr || sqlite3_finalize(stmt) != SQLITE_OK) {
         return -E_ERROR;
@@ -1062,7 +1060,7 @@ int ResetStatement(sqlite3_stmt *&stmt)
     return E_OK;
 }
 
-int GetStatement(sqlite3 *db, const std::string &sql, sqlite3_stmt *&stmt)
+int GetStatement(sqlite3* db, const std::string& sql, sqlite3_stmt*& stmt)
 {
     int errCode = sqlite3_prepare_v2(db, sql.c_str(), -1, &stmt, nullptr);
     if (errCode != SQLITE_OK) {
@@ -1073,12 +1071,12 @@ int GetStatement(sqlite3 *db, const std::string &sql, sqlite3_stmt *&stmt)
     return E_OK;
 }
 
-int ExecuteRawSQL(sqlite3 *db, const std::string &sql)
+int ExecuteRawSQL(sqlite3* db, const std::string& sql)
 {
     if (db == nullptr) {
         return -E_ERROR;
     }
-    char *errMsg = nullptr;
+    char* errMsg = nullptr;
     int errCode = sqlite3_exec(db, sql.c_str(), nullptr, nullptr, &errMsg);
     if (errCode != SQLITE_OK) {
         errCode = -E_ERROR;
@@ -1091,7 +1089,7 @@ int ExecuteRawSQL(sqlite3 *db, const std::string &sql)
     return errCode;
 }
 
-int StepWithRetry(sqlite3_stmt *stmt)
+int StepWithRetry(sqlite3_stmt* stmt)
 {
     if (stmt == nullptr) {
         return -E_ERROR;
@@ -1103,7 +1101,7 @@ int StepWithRetry(sqlite3_stmt *stmt)
     return errCode;
 }
 
-int BindBlobToStatement(sqlite3_stmt *stmt, int index, const std::vector<uint8_t> &value, bool permEmpty)
+int BindBlobToStatement(sqlite3_stmt* stmt, int index, const std::vector<uint8_t>& value, bool permEmpty)
 {
     if (stmt == nullptr || (value.empty() && !permEmpty)) {
         return -E_ERROR;
@@ -1112,23 +1110,23 @@ int BindBlobToStatement(sqlite3_stmt *stmt, int index, const std::vector<uint8_t
     if (value.empty()) {
         errCode = sqlite3_bind_zeroblob(stmt, index, -1); // -1: zero-length blob
     } else {
-        errCode = sqlite3_bind_blob(stmt, index, static_cast<const void*>(value.data()), value.size(),
-            SQLITE_TRANSIENT);
+        errCode =
+            sqlite3_bind_blob(stmt, index, static_cast<const void*>(value.data()), value.size(), SQLITE_TRANSIENT);
     }
     return errCode == E_OK ? E_OK : -E_ERROR;
 }
 
-int GetColumnTextValue(sqlite3_stmt *stmt, int index, std::string &value)
+int GetColumnTextValue(sqlite3_stmt* stmt, int index, std::string& value)
 {
     if (stmt == nullptr) {
         return -E_ERROR;
     }
-    const unsigned char *val = sqlite3_column_text(stmt, index);
-    value = (val != nullptr) ? std::string(reinterpret_cast<const char *>(val)) : std::string();
+    const unsigned char* val = sqlite3_column_text(stmt, index);
+    value = (val != nullptr) ? std::string(reinterpret_cast<const char*>(val)) : std::string();
     return E_OK;
 }
 
-int GetColumnBlobValue(sqlite3_stmt *stmt, int index, std::vector<uint8_t> &value)
+int GetColumnBlobValue(sqlite3_stmt* stmt, int index, std::vector<uint8_t>& value)
 {
     if (stmt == nullptr) {
         return -E_ERROR;
@@ -1139,7 +1137,7 @@ int GetColumnBlobValue(sqlite3_stmt *stmt, int index, std::vector<uint8_t> &valu
         value.resize(0);
         return E_OK;
     }
-    auto keyRead = static_cast<const uint8_t *>(sqlite3_column_blob(stmt, index));
+    auto keyRead = static_cast<const uint8_t*>(sqlite3_column_blob(stmt, index));
     if (keySize == 0 || keyRead == nullptr) {
         value.resize(0);
     } else {
@@ -1152,14 +1150,14 @@ int GetColumnBlobValue(sqlite3_stmt *stmt, int index, std::vector<uint8_t> &valu
     return E_OK;
 }
 
-int GetCurrentMaxTimestamp(sqlite3 *db, Timestamp &maxTimestamp)
+int GetCurrentMaxTimestamp(sqlite3* db, Timestamp& maxTimestamp)
 {
     if (db == nullptr) {
         return -E_ERROR;
     }
-    std::string checkTableSql = "SELECT name FROM sqlite_master WHERE type = 'table' AND " \
-        "name LIKE 'naturalbase_rdb_aux_%_log';";
-    sqlite3_stmt *checkTableStmt = nullptr;
+    std::string checkTableSql = "SELECT name FROM sqlite_master WHERE type = 'table' AND "
+                                "name LIKE 'naturalbase_rdb_aux_%_log';";
+    sqlite3_stmt* checkTableStmt = nullptr;
     int errCode = GetStatement(db, checkTableSql, checkTableStmt);
     if (errCode != E_OK) {
         LOGE("Prepare get max log timestamp statement failed. err=%d", errCode);
@@ -1177,7 +1175,7 @@ int GetCurrentMaxTimestamp(sqlite3 *db, Timestamp &maxTimestamp)
         }
 
         std::string getMaxTimestampSql = "SELECT MAX(timestamp) FROM " + logTableName + ";";
-        sqlite3_stmt *getTimeStmt = nullptr;
+        sqlite3_stmt* getTimeStmt = nullptr;
         errCode = GetStatement(db, getMaxTimestampSql, getTimeStmt);
         if (errCode != E_OK) {
             continue;
@@ -1195,9 +1193,9 @@ int GetCurrentMaxTimestamp(sqlite3 *db, Timestamp &maxTimestamp)
     return E_OK;
 }
 
-bool CheckTableExists(sqlite3 *db, const std::string &tableName)
+bool CheckTableExists(sqlite3* db, const std::string& tableName)
 {
-    sqlite3_stmt *stmt = nullptr;
+    sqlite3_stmt* stmt = nullptr;
     std::string sql = "SELECT count(*) FROM sqlite_master WHERE type='table' AND name='" + tableName + "';";
     if (sqlite3_prepare_v2(db, sql.c_str(), -1, &stmt, nullptr) != SQLITE_OK) {
         (void)sqlite3_finalize(stmt);
@@ -1212,10 +1210,10 @@ bool CheckTableExists(sqlite3 *db, const std::string &tableName)
     return isLogTblExists;
 }
 
-int GetTableSyncType(sqlite3 *db, const std::string &tableName, std::string &tableType)
+int GetTableSyncType(sqlite3* db, const std::string& tableName, std::string& tableType)
 {
-    const char *selectSql = "SELECT value FROM naturalbase_rdb_aux_metadata WHERE key=?;";
-    sqlite3_stmt *statement = nullptr;
+    const char* selectSql = "SELECT value FROM naturalbase_rdb_aux_metadata WHERE key=?;";
+    sqlite3_stmt* statement = nullptr;
     int errCode = sqlite3_prepare_v2(db, selectSql, -1, &statement, nullptr);
     if (errCode != SQLITE_OK) {
         (void)sqlite3_finalize(statement);
@@ -1224,8 +1222,8 @@ int GetTableSyncType(sqlite3 *db, const std::string &tableName, std::string &tab
 
     std::string keyStr = SYNC_TABLE_TYPE + tableName;
     std::vector<uint8_t> key(keyStr.begin(), keyStr.end());
-    if (sqlite3_bind_blob(statement, 1, static_cast<const void *>(key.data()), key.size(),
-        SQLITE_TRANSIENT) != SQLITE_OK) {
+    if (sqlite3_bind_blob(statement, 1, static_cast<const void*>(key.data()), key.size(), SQLITE_TRANSIENT) !=
+        SQLITE_OK) {
         return -E_ERROR;
     }
 
@@ -1248,7 +1246,7 @@ int GetTableSyncType(sqlite3 *db, const std::string &tableName, std::string &tab
     return E_OK;
 }
 
-void HandleDropCloudSyncTable(sqlite3 *db, const std::string &tableName)
+void HandleDropCloudSyncTable(sqlite3* db, const std::string& tableName)
 {
     std::string logTblName = "naturalbase_rdb_aux_" + tableName + "_log";
     std::string sql = "UPDATE " + logTblName + " SET data_key=-1, flag=0x03, timestamp=get_raw_sys_time();";
@@ -1256,15 +1254,15 @@ void HandleDropCloudSyncTable(sqlite3 *db, const std::string &tableName)
     std::string keyStr = SYNC_TABLE_TYPE + tableName;
     std::vector<uint8_t> key(keyStr.begin(), keyStr.end());
     sql = "DELETE FROM naturalbase_rdb_aux_metadata WHERE key = ?;";
-    sqlite3_stmt *statement = nullptr;
+    sqlite3_stmt* statement = nullptr;
     int errCode = sqlite3_prepare_v2(db, sql.c_str(), -1, &statement, nullptr);
     if (errCode != SQLITE_OK) {
         (void)sqlite3_finalize(statement);
         return;
     }
 
-    if (sqlite3_bind_blob(statement, 1, static_cast<const void *>(key.data()), key.size(),
-        SQLITE_TRANSIENT) != SQLITE_OK) {
+    if (sqlite3_bind_blob(statement, 1, static_cast<const void*>(key.data()), key.size(), SQLITE_TRANSIENT) !=
+        SQLITE_OK) {
         (void)sqlite3_finalize(statement);
         return;
     }
@@ -1272,18 +1270,20 @@ void HandleDropCloudSyncTable(sqlite3 *db, const std::string &tableName)
     (void)sqlite3_finalize(statement);
 }
 
-int HandleDropLogicDeleteData(sqlite3 *db, const std::string &tableName, uint64_t cursor)
+int HandleDropLogicDeleteData(sqlite3* db, const std::string& tableName, uint64_t cursor)
 {
     std::string logTblName = DBCommon::GetLogTableName(tableName);
     std::string sql = "INSERT OR REPLACE INTO " + DBConstant::RELATIONAL_PREFIX + "metadata" +
-        " VALUES ('log_trigger_switch', 'false')";
+                      " VALUES ('log_trigger_switch', 'false')";
     int errCode = sqlite3_exec(db, sql.c_str(), nullptr, nullptr, nullptr);
     if (errCode != SQLITE_OK) {
         LOGE("close log_trigger_switch failed. %d", errCode);
         return errCode;
     }
-    sql = "DELETE FROM " + tableName + " WHERE _rowid_ IN (SELECT data_key FROM " + logTblName + " WHERE "
-        " flag&0x08=0x08" + (cursor == 0 ? ");" : " AND cursor <= '" + std::to_string(cursor) + "');");
+    sql = "DELETE FROM " + tableName + " WHERE _rowid_ IN (SELECT data_key FROM " + logTblName +
+          " WHERE "
+          " flag&0x08=0x08" +
+          (cursor == 0 ? ");" : " AND cursor <= '" + std::to_string(cursor) + "');");
     errCode = sqlite3_exec(db, sql.c_str(), nullptr, nullptr, nullptr);
     if (errCode != SQLITE_OK) {
         LOGE("delete logic deletedData failed. %d", errCode);
@@ -1306,7 +1306,7 @@ int HandleDropLogicDeleteData(sqlite3 *db, const std::string &tableName, uint64_
         return errCode;
     }
     sql = "INSERT OR REPLACE INTO " + DBConstant::RELATIONAL_PREFIX + "metadata" +
-        " VALUES ('log_trigger_switch', 'true')";
+          " VALUES ('log_trigger_switch', 'true')";
     errCode = sqlite3_exec(db, sql.c_str(), nullptr, nullptr, nullptr);
     if (errCode != SQLITE_OK) {
         LOGE("open log_trigger_switch failed. %d", errCode);
@@ -1314,7 +1314,7 @@ int HandleDropLogicDeleteData(sqlite3 *db, const std::string &tableName, uint64_
     return errCode;
 }
 
-int SaveDeleteFlagToDB(sqlite3 *db, const std::string &tableName)
+int SaveDeleteFlagToDB(sqlite3* db, const std::string& tableName)
 {
     std::string keyStr = DBConstant::TABLE_IS_DROPPED + tableName;
     Key key;
@@ -1322,21 +1322,21 @@ int SaveDeleteFlagToDB(sqlite3 *db, const std::string &tableName)
     Value value;
     DBCommon::StringToVector("1", value); // 1 means delete
     std::string sql = "INSERT OR REPLACE INTO naturalbase_rdb_aux_metadata VALUES(?, ?);";
-    sqlite3_stmt *statement = nullptr;
+    sqlite3_stmt* statement = nullptr;
     int errCode = sqlite3_prepare_v2(db, sql.c_str(), -1, &statement, nullptr);
     if (errCode != SQLITE_OK) {
         LOGE("[SaveDeleteFlagToDB] prepare statement failed, %d", errCode);
         return -E_ERROR;
     }
 
-    if (sqlite3_bind_blob(statement, 1, static_cast<const void *>(key.data()), key.size(),
-        SQLITE_TRANSIENT) != SQLITE_OK) {
+    if (sqlite3_bind_blob(statement, 1, static_cast<const void*>(key.data()), key.size(), SQLITE_TRANSIENT) !=
+        SQLITE_OK) {
         (void)sqlite3_finalize(statement);
         LOGE("[SaveDeleteFlagToDB] bind key failed, %d", errCode);
         return -E_ERROR;
     }
-    if (sqlite3_bind_blob(statement, 2, static_cast<const void *>(value.data()), value.size(), // 2 is column index
-        SQLITE_TRANSIENT) != SQLITE_OK) {
+    if (sqlite3_bind_blob(statement, 2, static_cast<const void*>(value.data()), value.size(), // 2 is column index
+            SQLITE_TRANSIENT) != SQLITE_OK) {
         (void)sqlite3_finalize(statement);
         LOGE("[SaveDeleteFlagToDB] bind value failed, %d", errCode);
         return -E_ERROR;
@@ -1351,7 +1351,7 @@ int SaveDeleteFlagToDB(sqlite3 *db, const std::string &tableName)
     return E_OK;
 }
 
-void ClearTheLogAfterDropTable(sqlite3 *db, const char *tableName, const char *schemaName)
+void ClearTheLogAfterDropTable(sqlite3* db, const char* tableName, const char* schemaName)
 {
     if (db == nullptr || tableName == nullptr || schemaName == nullptr) {
         return;
@@ -1376,8 +1376,10 @@ void ClearTheLogAfterDropTable(sqlite3 *db, const char *tableName, const char *s
         if (tableType == DEVICE_TYPE) {
             RegisterGetSysTime(db);
             RegisterGetLastTime(db);
-            std::string sql = "UPDATE " + logTblName + " SET data_key=-1, flag=0x03, timestamp=get_sys_time(0) "
-                "WHERE flag&0x03=0x02 AND timestamp<" + std::to_string(dropTimeStamp);
+            std::string sql = "UPDATE " + logTblName +
+                              " SET data_key=-1, flag=0x03, timestamp=get_sys_time(0) "
+                              "WHERE flag&0x03=0x02 AND timestamp<" +
+                              std::to_string(dropTimeStamp);
             (void)sqlite3_exec(db, sql.c_str(), nullptr, nullptr, nullptr);
         } else {
             HandleDropCloudSyncTable(db, tableStr);
@@ -1385,9 +1387,9 @@ void ClearTheLogAfterDropTable(sqlite3 *db, const char *tableName, const char *s
     }
 }
 
-bool CheckUnLockingDataExists(sqlite3 *db, const std::string &tableName)
+bool CheckUnLockingDataExists(sqlite3* db, const std::string& tableName)
 {
-    sqlite3_stmt *stmt = nullptr;
+    sqlite3_stmt* stmt = nullptr;
     std::string sql = "SELECT count(1) FROM " + tableName + " WHERE status=1";
     if (sqlite3_prepare_v2(db, sql.c_str(), -1, &stmt, nullptr) != SQLITE_OK) {
         (void)sqlite3_finalize(stmt);
@@ -1402,25 +1404,25 @@ bool CheckUnLockingDataExists(sqlite3 *db, const std::string &tableName)
     return isExists;
 }
 
-int HandleDataStatus(sqlite3 *db, const std::string &tableName, const std::vector<std::vector<uint8_t>> &hashKey,
-    bool isLock)
+int HandleDataStatus(
+    sqlite3* db, const std::string& tableName, const std::vector<std::vector<uint8_t>>& hashKey, bool isLock)
 {
-    std::string sql = "UPDATE " + tableName + " SET " + (isLock ? CloudDbConstant::TO_LOCK :
-        CloudDbConstant::TO_UNLOCK) + " WHERE hash_key in (";
+    std::string sql = "UPDATE " + tableName + " SET " +
+                      (isLock ? CloudDbConstant::TO_LOCK : CloudDbConstant::TO_UNLOCK) + " WHERE hash_key in (";
     for (size_t i = 0; i < hashKey.size(); i++) {
         sql += "?,";
     }
     sql.pop_back();
     sql += ");";
 
-    sqlite3_stmt *stmt = nullptr;
+    sqlite3_stmt* stmt = nullptr;
     int errCode = GetStatement(db, sql, stmt);
     if (errCode != E_OK) {
         LOGE("Prepare handle status stmt failed:%d, isLock:%d", errCode, isLock);
         return errCode;
     }
     int index = 1;
-    for (const auto &hash: hashKey) {
+    for (const auto& hash : hashKey) {
         errCode = BindBlobToStatement(stmt, index++, hash);
         if (errCode != E_OK) {
             (void)ResetStatement(stmt);
@@ -1444,8 +1446,8 @@ int HandleDataStatus(sqlite3 *db, const std::string &tableName, const std::vecto
     return E_OK;
 }
 
-DistributedDB::DBStatus HandleDataLock(const std::string &tableName, const std::vector<std::vector<uint8_t>> &hashKey,
-    sqlite3 *db, bool isLock)
+DistributedDB::DBStatus HandleDataLock(
+    const std::string& tableName, const std::vector<std::vector<uint8_t>>& hashKey, sqlite3* db, bool isLock)
 {
     std::string fileName;
     if (!GetDbFileName(db, fileName) || tableName.empty() || hashKey.empty()) {
@@ -1473,11 +1475,11 @@ DistributedDB::DBStatus HandleDataLock(const std::string &tableName, const std::
     if (ret != DistributedDB::E_OK) {
         LOGE("commit failed when lock data:%d, isLock:%d", ret, isLock);
     }
-    return errCode == DistributedDB::E_OK ? DistributedDB::TransferDBErrno(ret) :
-        DistributedDB::TransferDBErrno(errCode);
+    return errCode == DistributedDB::E_OK ? DistributedDB::TransferDBErrno(ret)
+                                          : DistributedDB::TransferDBErrno(errCode);
 }
 
-int GetDBIdentity(sqlite3 *db, std::string &identity)
+int GetDBIdentity(sqlite3* db, std::string& identity)
 {
     auto filePath = sqlite3_db_filename(db, "main");
     if (filePath == nullptr) {
@@ -1487,7 +1489,7 @@ int GetDBIdentity(sqlite3 *db, std::string &identity)
     return E_OK;
 }
 
-void PostHandle(bool isExists, sqlite3 *db)
+void PostHandle(bool isExists, sqlite3* db)
 {
     std::string dbIdentity;
     (void)GetDBIdentity(db, dbIdentity);
@@ -1508,13 +1510,13 @@ void PostHandle(bool isExists, sqlite3 *db)
     (void)ExecuteRawSQL(db, recursiveTrigger);
 }
 
-int GetTableInfos(sqlite3 *db, std::map<std::string, bool> &tableInfos)
+int GetTableInfos(sqlite3* db, std::map<std::string, bool>& tableInfos)
 {
     if (db == nullptr) {
         return -E_ERROR;
     }
     std::string sql = "SELECT name FROM main.sqlite_master where type = 'table'";
-    sqlite3_stmt *stmt = nullptr;
+    sqlite3_stmt* stmt = nullptr;
     int errCode = GetStatement(db, sql, stmt);
     if (errCode != E_OK) {
         LOGE("Prepare get table and primary key statement failed. err=%d", errCode);
@@ -1534,14 +1536,14 @@ int GetTableInfos(sqlite3 *db, std::map<std::string, bool> &tableInfos)
         tableInfos.insert(std::make_pair(tableName, true));
     }
     ResetStatement(stmt);
-    for (auto &tableInfo : tableInfos) {
+    for (auto& tableInfo : tableInfos) {
         std::string type = "";
         JudgeIfGetRowid(db, tableInfo.first, type, tableInfo.second);
     }
     return E_OK;
 }
 
-int CreateTempTrigger(sqlite3 *db)
+int CreateTempTrigger(sqlite3* db)
 {
     std::map<std::string, bool> tableInfos;
     int errCode = GetTableInfos(db, tableInfos);
@@ -1553,7 +1555,7 @@ int CreateTempTrigger(sqlite3 *db)
     if (errCode != E_OK) {
         return errCode;
     }
-    for (const auto &sql : triggerSqls) {
+    for (const auto& sql : triggerSqls) {
         errCode = SQLiteUtils::ExecuteRawSQL(db, sql);
         if (errCode != E_OK) {
             LOGE("Create data change trigger failed %d", errCode);
@@ -1562,9 +1564,9 @@ int CreateTempTrigger(sqlite3 *db)
     }
     return errCode;
 }
-}
+} // namespace
 
-SQLITE_API int sqlite3_open_relational(const char *filename, sqlite3 **ppDb)
+SQLITE_API int sqlite3_open_relational(const char* filename, sqlite3** ppDb)
 {
     bool isExists = (access(filename, 0) == 0);
     int err = sqlite3_open(filename, ppDb);
@@ -1575,9 +1577,9 @@ SQLITE_API int sqlite3_open_relational(const char *filename, sqlite3 **ppDb)
     return err;
 }
 
-SQLITE_API int sqlite3_open16_relational(const void *filename, sqlite3 **ppDb)
+SQLITE_API int sqlite3_open16_relational(const void* filename, sqlite3** ppDb)
 {
-    bool isExists = (access(static_cast<const char *>(filename), 0) == 0);
+    bool isExists = (access(static_cast<const char*>(filename), 0) == 0);
     int err = sqlite3_open16(filename, ppDb);
     if (err != SQLITE_OK) {
         return err;
@@ -1586,7 +1588,7 @@ SQLITE_API int sqlite3_open16_relational(const void *filename, sqlite3 **ppDb)
     return err;
 }
 
-SQLITE_API int sqlite3_open_v2_relational(const char *filename, sqlite3 **ppDb, int flags, const char *zVfs)
+SQLITE_API int sqlite3_open_v2_relational(const char* filename, sqlite3** ppDb, int flags, const char* zVfs)
 {
     bool isExists = (access(filename, 0) == 0);
     int err = sqlite3_open_v2(filename, ppDb, flags, zVfs);
@@ -1597,7 +1599,7 @@ SQLITE_API int sqlite3_open_v2_relational(const char *filename, sqlite3 **ppDb, 
     return err;
 }
 
-DB_API DistributedDB::DBStatus RegisterClientObserver(sqlite3 *db, const ClientObserver &clientObserver)
+DB_API DistributedDB::DBStatus RegisterClientObserver(sqlite3* db, const ClientObserver& clientObserver)
 {
     std::string fileName;
     if (clientObserver == nullptr || !GetDbFileName(db, fileName)) {
@@ -1615,7 +1617,7 @@ DB_API DistributedDB::DBStatus RegisterClientObserver(sqlite3 *db, const ClientO
     return DistributedDB::OK;
 }
 
-DB_API DistributedDB::DBStatus UnRegisterClientObserver(sqlite3 *db)
+DB_API DistributedDB::DBStatus UnRegisterClientObserver(sqlite3* db)
 {
     std::string fileName;
     if (!GetDbFileName(db, fileName)) {
@@ -1636,7 +1638,7 @@ DB_API DistributedDB::DBStatus UnRegisterClientObserver(sqlite3 *db)
     return DistributedDB::OK;
 }
 
-DB_API DistributedDB::DBStatus RegisterStoreObserver(sqlite3 *db, const std::shared_ptr<StoreObserver> &storeObserver)
+DB_API DistributedDB::DBStatus RegisterStoreObserver(sqlite3* db, const std::shared_ptr<StoreObserver>& storeObserver)
 {
     if (storeObserver == nullptr) {
         LOGE("[RegisterStoreObserver] StoreObserver is invalid.");
@@ -1672,7 +1674,7 @@ DB_API DistributedDB::DBStatus RegisterStoreObserver(sqlite3 *db, const std::sha
     return DistributedDB::OK;
 }
 
-DB_API DistributedDB::DBStatus UnregisterStoreObserver(sqlite3 *db, const std::shared_ptr<StoreObserver> &storeObserver)
+DB_API DistributedDB::DBStatus UnregisterStoreObserver(sqlite3* db, const std::shared_ptr<StoreObserver>& storeObserver)
 {
     if (storeObserver == nullptr) {
         LOGE("[UnregisterStoreObserver] StoreObserver is invalid.");
@@ -1704,7 +1706,7 @@ DB_API DistributedDB::DBStatus UnregisterStoreObserver(sqlite3 *db, const std::s
     return DistributedDB::OK;
 }
 
-DB_API DistributedDB::DBStatus UnregisterStoreObserver(sqlite3 *db)
+DB_API DistributedDB::DBStatus UnregisterStoreObserver(sqlite3* db)
 {
     std::string fileName;
     if (!GetDbFileName(db, fileName)) {
@@ -1727,7 +1729,7 @@ DB_API DistributedDB::DBStatus UnregisterStoreObserver(sqlite3 *db)
     return DistributedDB::OK;
 }
 
-DB_API DistributedDB::DBStatus DropLogicDeletedData(sqlite3 *db, const std::string &tableName, uint64_t cursor)
+DB_API DistributedDB::DBStatus DropLogicDeletedData(sqlite3* db, const std::string& tableName, uint64_t cursor)
 {
     std::string fileName;
     if (!GetDbFileName(db, fileName)) {
@@ -1756,14 +1758,14 @@ DB_API DistributedDB::DBStatus DropLogicDeletedData(sqlite3 *db, const std::stri
     return ret == DistributedDB::E_OK ? DistributedDB::OK : DistributedDB::TransferDBErrno(ret);
 }
 
-DB_API DistributedDB::DBStatus Lock(const std::string &tableName, const std::vector<std::vector<uint8_t>> &hashKey,
-    sqlite3 *db)
+DB_API DistributedDB::DBStatus Lock(
+    const std::string& tableName, const std::vector<std::vector<uint8_t>>& hashKey, sqlite3* db)
 {
     return HandleDataLock(tableName, hashKey, db, true);
 }
 
-DB_API DistributedDB::DBStatus UnLock(const std::string &tableName, const std::vector<std::vector<uint8_t>> &hashKey,
-    sqlite3 *db)
+DB_API DistributedDB::DBStatus UnLock(
+    const std::string& tableName, const std::vector<std::vector<uint8_t>>& hashKey, sqlite3* db)
 {
     return HandleDataLock(tableName, hashKey, db, false);
 }
@@ -1771,31 +1773,27 @@ DB_API DistributedDB::DBStatus UnLock(const std::string &tableName, const std::v
 // hw export the symbols
 #ifdef SQLITE_DISTRIBUTE_RELATIONAL
 #if defined(__GNUC__)
-#  define EXPORT_SYMBOLS  __attribute__ ((visibility ("default")))
+#define EXPORT_SYMBOLS __attribute__((visibility("default")))
 #elif defined(_MSC_VER)
-    #  define EXPORT_SYMBOLS  __declspec(dllexport)
+#define EXPORT_SYMBOLS __declspec(dllexport)
 #else
-#  define EXPORT_SYMBOLS
+#define EXPORT_SYMBOLS
 #endif
 
 struct sqlite3_api_routines_relational {
-    int (*open)(const char *, sqlite3 **);
-    int (*open16)(const void *, sqlite3 **);
-    int (*open_v2)(const char *, sqlite3 **, int, const char *);
+    int (*open)(const char*, sqlite3**);
+    int (*open16)(const void*, sqlite3**);
+    int (*open_v2)(const char*, sqlite3**, int, const char*);
 };
 
 typedef struct sqlite3_api_routines_relational sqlite3_api_routines_relational;
 static const sqlite3_api_routines_relational sqlite3HwApis = {
 #ifdef SQLITE_DISTRIBUTE_RELATIONAL
-    sqlite3_open_relational,
-    sqlite3_open16_relational,
-    sqlite3_open_v2_relational
+    sqlite3_open_relational, sqlite3_open16_relational, sqlite3_open_v2_relational
 #else
-    0,
-    0,
-    0
+    0, 0, 0
 #endif
 };
 
-EXPORT_SYMBOLS const sqlite3_api_routines_relational *sqlite3_export_relational_symbols = &sqlite3HwApis;
+EXPORT_SYMBOLS const sqlite3_api_routines_relational* sqlite3_export_relational_symbols = &sqlite3HwApis;
 #endif

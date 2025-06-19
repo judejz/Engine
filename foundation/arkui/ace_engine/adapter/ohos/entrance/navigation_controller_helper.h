@@ -21,8 +21,7 @@
 namespace OHOS::Ace {
 class NavigationControllerHelper {
 public:
-    static NavigationController* GetNavigationController(
-        UIContent* uiContent, const std::string& navigationId);
+    static NavigationController* GetNavigationController(UIContent* uiContent, const std::string& navigationId);
 };
 } // namespace OHOS::Ace
 #endif // FOUNDATION_ACE_ADAPTER_OHOS_ENTRANCE_NAVIGATION_CONTROLLER_HELPER_H

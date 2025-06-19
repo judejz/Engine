@@ -38,18 +38,17 @@ public:
     ~AVMetadataHelperImpl();
 
     void OnError(MediaAVCodec::AVCodecErrorType errorType, int32_t errorCode);
-    int32_t SetSource(const std::string &uri, int32_t usage) override;
-    int32_t SetSource(const std::shared_ptr<IMediaDataSource> &dataSrc) override;
+    int32_t SetSource(const std::string& uri, int32_t usage) override;
+    int32_t SetSource(const std::shared_ptr<IMediaDataSource>& dataSrc) override;
     std::string ResolveMetadata(int32_t key) override;
     std::unordered_map<int32_t, std::string> ResolveMetadata() override;
     std::shared_ptr<Meta> GetAVMetadata() override;
     std::shared_ptr<AVSharedMemory> FetchFrameAtTime(
-        int64_t timeUs, int32_t option, const OutputConfiguration &param) override;
-    std::shared_ptr<AVBuffer> FetchFrameYuv(
-        int64_t timeUs, int32_t option, const OutputConfiguration &param) override;
+        int64_t timeUs, int32_t option, const OutputConfiguration& param) override;
+    std::shared_ptr<AVBuffer> FetchFrameYuv(int64_t timeUs, int32_t option, const OutputConfiguration& param) override;
     std::shared_ptr<AVSharedMemory> FetchArtPicture() override;
-    int32_t GetTimeByFrameIndex(uint32_t index, uint64_t &time) override;
-    int32_t GetFrameIndexByTime(uint64_t time, uint32_t &index) override;
+    int32_t GetTimeByFrameIndex(uint32_t index, uint64_t& time) override;
+    int32_t GetFrameIndexByTime(uint64_t time, uint32_t& index) override;
 
 private:
     std::shared_ptr<OHOS::Media::MediaDemuxer> mediaDemuxer_;
@@ -58,10 +57,10 @@ private:
     std::unordered_map<int32_t, std::string> collectedMeta_;
     std::shared_ptr<AVSharedMemory> collectedArtPicture_;
     std::shared_ptr<AVSharedMemoryBase> fetchedFrameAtTime_;
-    std::atomic_bool stopProcessing_{ false };
+    std::atomic_bool stopProcessing_ { false };
 
-    Status SetSourceInternel(const std::string &uri);
-    Status SetSourceInternel(const std::shared_ptr<IMediaDataSource> &dataSrc);
+    Status SetSourceInternel(const std::string& uri);
+    Status SetSourceInternel(const std::shared_ptr<IMediaDataSource>& dataSrc);
     Status InitMetadataCollector();
     Status InitThumbnailGenerator();
 
@@ -69,6 +68,6 @@ private:
     void Destroy();
     std::string groupId_;
 };
-}  // namespace Media
-}  // namespace OHOS
-#endif  // AVMETADATAHELPER_HST_IMPL_H
+} // namespace Media
+} // namespace OHOS
+#endif // AVMETADATAHELPER_HST_IMPL_H

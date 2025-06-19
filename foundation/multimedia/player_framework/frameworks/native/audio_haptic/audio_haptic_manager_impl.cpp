@@ -24,7 +24,7 @@
 #include "player.h"
 
 namespace {
-constexpr OHOS::HiviewDFX::HiLogLabel LABEL = {LOG_CORE, LOG_DOMAIN_AUDIO_NAPI, "AudioHapticManagerImpl"};
+constexpr OHOS::HiviewDFX::HiLogLabel LABEL = { LOG_CORE, LOG_DOMAIN_AUDIO_NAPI, "AudioHapticManagerImpl" };
 }
 
 namespace OHOS {
@@ -59,7 +59,7 @@ AudioHapticManagerImpl::~AudioHapticManagerImpl()
     curPlayerCount_ = 0;
 }
 
-int32_t AudioHapticManagerImpl::RegisterSourceWithEffectId(const std::string &audioUri, const std::string &effectId)
+int32_t AudioHapticManagerImpl::RegisterSourceWithEffectId(const std::string& audioUri, const std::string& effectId)
 {
     std::lock_guard<std::mutex> lock(audioHapticManagerMutex_);
     if (effectId == "") {
@@ -75,16 +75,16 @@ int32_t AudioHapticManagerImpl::RegisterSourceWithEffectId(const std::string &au
         curPlayerIndex_ = (curPlayerIndex_ + 1) % MAX_PLAYER_NUM;
     }
     int32_t sourceId = curPlayerIndex_;
-    HapticSource sourceUri = {"", effectId};
-    audioHapticPlayerMap_[sourceId] = std::make_shared<AudioHapticPlayerInfo>(audioUri, sourceUri,
-        AUDIO_LATENCY_MODE_FAST, AudioStandard::StreamUsage::STREAM_USAGE_MUSIC);
+    HapticSource sourceUri = { "", effectId };
+    audioHapticPlayerMap_[sourceId] = std::make_shared<AudioHapticPlayerInfo>(
+        audioUri, sourceUri, AUDIO_LATENCY_MODE_FAST, AudioStandard::StreamUsage::STREAM_USAGE_MUSIC);
     curPlayerCount_ += 1;
-    MEDIA_LOGI("Finish to RegisterSourceWithEffectId. effectId: %{public}s, sourceId: %{public}d",
-        effectId.c_str(), sourceId);
+    MEDIA_LOGI(
+        "Finish to RegisterSourceWithEffectId. effectId: %{public}s, sourceId: %{public}d", effectId.c_str(), sourceId);
     return sourceId;
 }
 
-int32_t AudioHapticManagerImpl::RegisterSource(const std::string &audioUri, const std::string &hapticUri)
+int32_t AudioHapticManagerImpl::RegisterSource(const std::string& audioUri, const std::string& hapticUri)
 {
     std::lock_guard<std::mutex> lock(audioHapticManagerMutex_);
 
@@ -97,16 +97,16 @@ int32_t AudioHapticManagerImpl::RegisterSource(const std::string &audioUri, cons
         curPlayerIndex_ = (curPlayerIndex_ + 1) % MAX_PLAYER_NUM;
     }
     int32_t sourceId = curPlayerIndex_;
-    HapticSource sourceUri = {hapticUri, ""};
-    audioHapticPlayerMap_[sourceId] = std::make_shared<AudioHapticPlayerInfo>(audioUri, sourceUri,
-        AUDIO_LATENCY_MODE_NORMAL, AudioStandard::StreamUsage::STREAM_USAGE_MUSIC);
+    HapticSource sourceUri = { hapticUri, "" };
+    audioHapticPlayerMap_[sourceId] = std::make_shared<AudioHapticPlayerInfo>(
+        audioUri, sourceUri, AUDIO_LATENCY_MODE_NORMAL, AudioStandard::StreamUsage::STREAM_USAGE_MUSIC);
     curPlayerCount_ += 1;
     MEDIA_LOGI("Finish to RegisterSource. audioUri: %{public}s, hapticUri: %{public}s, sourceId: %{public}d",
         audioUri.c_str(), hapticUri.c_str(), sourceId);
     return sourceId;
 }
 
-int32_t AudioHapticManagerImpl::UnregisterSource(const int32_t &sourceID)
+int32_t AudioHapticManagerImpl::UnregisterSource(const int32_t& sourceID)
 {
     std::lock_guard<std::mutex> lock(audioHapticManagerMutex_);
 
@@ -121,7 +121,7 @@ int32_t AudioHapticManagerImpl::UnregisterSource(const int32_t &sourceID)
     return MSERR_OK;
 }
 
-bool AudioHapticManagerImpl::CheckAudioLatencyMode(const int32_t &sourceId, const AudioLatencyMode &latencyMode)
+bool AudioHapticManagerImpl::CheckAudioLatencyMode(const int32_t& sourceId, const AudioLatencyMode& latencyMode)
 {
     if (latencyMode != AUDIO_LATENCY_MODE_NORMAL && latencyMode != AUDIO_LATENCY_MODE_FAST) {
         MEDIA_LOGE("The AudioLatencyMode %{public}d is invalid!", latencyMode);
@@ -138,7 +138,7 @@ bool AudioHapticManagerImpl::CheckAudioLatencyMode(const int32_t &sourceId, cons
     return true;
 }
 
-int32_t AudioHapticManagerImpl::SetAudioLatencyMode(const int32_t &sourceId, const AudioLatencyMode &latencyMode)
+int32_t AudioHapticManagerImpl::SetAudioLatencyMode(const int32_t& sourceId, const AudioLatencyMode& latencyMode)
 {
     std::lock_guard<std::mutex> lock(audioHapticManagerMutex_);
     if (audioHapticPlayerMap_.count(sourceId) == 0 || audioHapticPlayerMap_[sourceId] == nullptr) {
@@ -153,7 +153,7 @@ int32_t AudioHapticManagerImpl::SetAudioLatencyMode(const int32_t &sourceId, con
     return MSERR_OK;
 }
 
-bool AudioHapticManagerImpl::CheckAudioStreamUsage(const AudioStandard::StreamUsage &streamUsage)
+bool AudioHapticManagerImpl::CheckAudioStreamUsage(const AudioStandard::StreamUsage& streamUsage)
 {
     switch (streamUsage) {
         case AudioStandard::STREAM_USAGE_MUSIC:
@@ -180,7 +180,7 @@ bool AudioHapticManagerImpl::CheckAudioStreamUsage(const AudioStandard::StreamUs
     return false;
 }
 
-int32_t AudioHapticManagerImpl::SetStreamUsage(const int32_t &sourceID, const AudioStandard::StreamUsage &streamUsage)
+int32_t AudioHapticManagerImpl::SetStreamUsage(const int32_t& sourceID, const AudioStandard::StreamUsage& streamUsage)
 {
     std::lock_guard<std::mutex> lock(audioHapticManagerMutex_);
     if (audioHapticPlayerMap_.count(sourceID) == 0 || audioHapticPlayerMap_[sourceID] == nullptr) {
@@ -195,8 +195,8 @@ int32_t AudioHapticManagerImpl::SetStreamUsage(const int32_t &sourceID, const Au
     return MSERR_OK;
 }
 
-std::shared_ptr<AudioHapticPlayer> AudioHapticManagerImpl::CreatePlayer(const int32_t &sourceID,
-    const AudioHapticPlayerOptions &audioHapticPlayerOptions)
+std::shared_ptr<AudioHapticPlayer> AudioHapticManagerImpl::CreatePlayer(
+    const int32_t& sourceID, const AudioHapticPlayerOptions& audioHapticPlayerOptions)
 {
     std::lock_guard<std::mutex> lock(audioHapticManagerMutex_);
     if (audioHapticPlayerMap_.count(sourceID) == 0 || audioHapticPlayerMap_[sourceID] == nullptr) {
@@ -205,9 +205,8 @@ std::shared_ptr<AudioHapticPlayer> AudioHapticManagerImpl::CreatePlayer(const in
     }
 
     std::shared_ptr<AudioHapticPlayerInfo> audioHapticPlayerInfo = audioHapticPlayerMap_[sourceID];
-    AudioHapticPlayerParam param = AudioHapticPlayerParam(audioHapticPlayerOptions,
-        audioHapticPlayerInfo->audioUri_, audioHapticPlayerInfo->hapticSource_,
-        audioHapticPlayerInfo->latencyMode_, audioHapticPlayerInfo->streamUsage_);
+    AudioHapticPlayerParam param = AudioHapticPlayerParam(audioHapticPlayerOptions, audioHapticPlayerInfo->audioUri_,
+        audioHapticPlayerInfo->hapticSource_, audioHapticPlayerInfo->latencyMode_, audioHapticPlayerInfo->streamUsage_);
     std::shared_ptr<AudioHapticPlayer> audioHapticPlayer = AudioHapticPlayerFactory::CreateAudioHapticPlayer(param);
 
     if (audioHapticPlayer == nullptr) {
@@ -216,5 +215,5 @@ std::shared_ptr<AudioHapticPlayer> AudioHapticManagerImpl::CreatePlayer(const in
     }
     return audioHapticPlayer;
 }
-} // namesapce AudioStandard
+} // namespace Media
 } // namespace OHOS

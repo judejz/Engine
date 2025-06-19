@@ -25,11 +25,10 @@ namespace OHOS {
 namespace DistributedKv {
 class KVDBNotifierStub : public IRemoteStub<IKVDBNotifier> {
 public:
-    int OnRemoteRequest(
-        uint32_t code, MessageParcel &data, MessageParcel &reply, MessageOption &option) override;
+    int OnRemoteRequest(uint32_t code, MessageParcel& data, MessageParcel& reply, MessageOption& option) override;
 
 private:
-    using Handler = int32_t (KVDBNotifierStub::*)(MessageParcel &data, MessageParcel &reply);
+    using Handler = int32_t (KVDBNotifierStub::*)(MessageParcel& data, MessageParcel& reply);
     int32_t OnSyncCompleted(MessageParcel& data, MessageParcel& reply);
     int32_t OnCloudSyncCompleted(MessageParcel& data, MessageParcel& reply);
     int32_t OnOnRemoteChange(MessageParcel& data, MessageParcel& reply);

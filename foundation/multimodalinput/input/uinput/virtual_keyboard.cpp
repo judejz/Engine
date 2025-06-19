@@ -23,12 +23,12 @@ VirtualKeyboard::VirtualKeyboard() : VirtualDevice("VSoC keyboard", 0x6008) {}
 
 const std::vector<uint32_t>& VirtualKeyboard::GetEventTypes() const
 {
-    static const std::vector<uint32_t> evtTypes {EV_KEY};
+    static const std::vector<uint32_t> evtTypes { EV_KEY };
     return evtTypes;
 }
 const std::vector<uint32_t>& VirtualKeyboard::GetKeys() const
 {
-    static const std::vector<uint32_t> keys {KEY_BACK};
+    static const std::vector<uint32_t> keys { KEY_BACK };
     return keys;
 }
 } // namespace MMI

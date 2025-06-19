@@ -73,7 +73,7 @@ bool Mime2CodecId(const std::string& mime, AVCodecID& codecId)
     }
     return false;
 }
-} // FFCodecMap
-} // Plugin
-} // Media
-} // OHOS
+} // namespace FFCodecMap
+} // namespace Plugin
+} // namespace Media
+} // namespace OHOS

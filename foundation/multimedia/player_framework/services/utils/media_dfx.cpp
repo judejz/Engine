@@ -27,115 +27,111 @@
 #include <cstdint>
 
 namespace {
-    constexpr OHOS::HiviewDFX::HiLogLabel LABEL = { LOG_CORE, LOG_DOMAIN_SYSTEM_PLAYER, "MediaDFX" };
+constexpr OHOS::HiviewDFX::HiLogLabel LABEL = { LOG_CORE, LOG_DOMAIN_SYSTEM_PLAYER, "MediaDFX" };
 
-    constexpr uint32_t MAX_STRING_SIZE = 256;
-    constexpr int64_t HOURS_BETWEEN_REPORTS = 4;
-    constexpr int64_t MAX_MAP_SIZE = 100;
+constexpr uint32_t MAX_STRING_SIZE = 256;
+constexpr int64_t HOURS_BETWEEN_REPORTS = 4;
+constexpr int64_t MAX_MAP_SIZE = 100;
 
-    std::mutex collectMut_;
-    std::mutex reportMut_;
-    std::map<OHOS::Media::CallType,
-        std::map<int32_t, std::list<std::pair<uint64_t, std::shared_ptr<OHOS::Media::Meta>>>>> mediaInfoMap_;
-    std::map<OHOS::Media::CallType,
-        std::map<int32_t, std::list<std::pair<uint64_t, std::shared_ptr<OHOS::Media::Meta>>>>> reportMediaInfoMap_;
-    std::map<uint64_t, std::pair<OHOS::Media::CallType, int32_t>> idMap_;
-    std::chrono::system_clock::time_point currentTime_ = std::chrono::system_clock::now();
-    bool g_reachMaxMapSize {false};
+std::mutex collectMut_;
+std::mutex reportMut_;
+std::map<OHOS::Media::CallType, std::map<int32_t, std::list<std::pair<uint64_t, std::shared_ptr<OHOS::Media::Meta>>>>>
+    mediaInfoMap_;
+std::map<OHOS::Media::CallType, std::map<int32_t, std::list<std::pair<uint64_t, std::shared_ptr<OHOS::Media::Meta>>>>>
+    reportMediaInfoMap_;
+std::map<uint64_t, std::pair<OHOS::Media::CallType, int32_t>> idMap_;
+std::chrono::system_clock::time_point currentTime_ = std::chrono::system_clock::now();
+bool g_reachMaxMapSize { false };
 
-    bool CollectReportMediaInfo(uint64_t instanceId)
+bool CollectReportMediaInfo(uint64_t instanceId)
+{
+    OHOS::Media::CallType ct;
+    int32_t uid;
+    std::pair<uint64_t, std::shared_ptr<OHOS::Media::Meta>> metaAppIdPair;
     {
-        OHOS::Media::CallType ct;
-        int32_t uid;
-        std::pair<uint64_t, std::shared_ptr<OHOS::Media::Meta>> metaAppIdPair;
-        {
-            std::lock_guard<std::mutex> lock(collectMut_);
-            MEDIA_LOG_I("CollectReportMediaInfo, instanceId is %{public}" PRIu64, instanceId);
-            auto idMapIt = idMap_.find(instanceId);
-            if (idMapIt == idMap_.end()) {
-                MEDIA_LOG_W("Not found instanceId in idMap, instanceId is : %{public}" PRIu64, instanceId);
-                return false;
-            }
-            ct = idMapIt->second.first;
-            uid = idMapIt->second.second;
-            idMap_.erase(idMapIt);
-            auto ctUidToMediaInfo = mediaInfoMap_.find(ct);
-            if (ctUidToMediaInfo == mediaInfoMap_.end()) {
-                MEDIA_LOG_W("Not found calltype, calltype is : %{public}d", static_cast<OHOS::Media::CallType>(ct));
-                return false;
-            }
-            auto uidToMediaInfo = ctUidToMediaInfo->second.find(uid);
-            if (uidToMediaInfo == ctUidToMediaInfo->second.end()) {
-                MEDIA_LOG_W("Not found uid in mediaInfoMap_, uid is : %{public}" PRId32, uid);
-                return false;
-            }
-            auto& instanceList = uidToMediaInfo->second;
-            for (const auto& instancePair : instanceList) {
-                if (instancePair.first == instanceId) {
-                    metaAppIdPair = instancePair;
-                    instanceList.remove(instancePair);
-                    break;
-                }
+        std::lock_guard<std::mutex> lock(collectMut_);
+        MEDIA_LOG_I("CollectReportMediaInfo, instanceId is %{public}" PRIu64, instanceId);
+        auto idMapIt = idMap_.find(instanceId);
+        if (idMapIt == idMap_.end()) {
+            MEDIA_LOG_W("Not found instanceId in idMap, instanceId is : %{public}" PRIu64, instanceId);
+            return false;
+        }
+        ct = idMapIt->second.first;
+        uid = idMapIt->second.second;
+        idMap_.erase(idMapIt);
+        auto ctUidToMediaInfo = mediaInfoMap_.find(ct);
+        if (ctUidToMediaInfo == mediaInfoMap_.end()) {
+            MEDIA_LOG_W("Not found calltype, calltype is : %{public}d", static_cast<OHOS::Media::CallType>(ct));
+            return false;
+        }
+        auto uidToMediaInfo = ctUidToMediaInfo->second.find(uid);
+        if (uidToMediaInfo == ctUidToMediaInfo->second.end()) {
+            MEDIA_LOG_W("Not found uid in mediaInfoMap_, uid is : %{public}" PRId32, uid);
+            return false;
+        }
+        auto& instanceList = uidToMediaInfo->second;
+        for (const auto& instancePair : instanceList) {
+            if (instancePair.first == instanceId) {
+                metaAppIdPair = instancePair;
+                instanceList.remove(instancePair);
+                break;
             }
         }
-        std::lock_guard<std::mutex> lock(reportMut_);
-        auto reportCtUidToMediaInfo  = reportMediaInfoMap_.find(ct);
-        if (reportCtUidToMediaInfo != reportMediaInfoMap_.end()) {
-            auto it = reportCtUidToMediaInfo->second.find(uid);
-            if (it != reportCtUidToMediaInfo->second.end()) {
-                it->second.push_back(metaAppIdPair);
-            } else {
-                reportCtUidToMediaInfo->second[uid].push_back(metaAppIdPair);
-            }
+    }
+    std::lock_guard<std::mutex> lock(reportMut_);
+    auto reportCtUidToMediaInfo = reportMediaInfoMap_.find(ct);
+    if (reportCtUidToMediaInfo != reportMediaInfoMap_.end()) {
+        auto it = reportCtUidToMediaInfo->second.find(uid);
+        if (it != reportCtUidToMediaInfo->second.end()) {
+            it->second.push_back(metaAppIdPair);
         } else {
-            reportMediaInfoMap_[ct][uid].push_back(metaAppIdPair);
+            reportCtUidToMediaInfo->second[uid].push_back(metaAppIdPair);
         }
-        g_reachMaxMapSize = (reportMediaInfoMap_[ct].size() >= MAX_MAP_SIZE);
-        return true;
+    } else {
+        reportMediaInfoMap_[ct][uid].push_back(metaAppIdPair);
     }
-
-    int32_t StatisticsEventReport()
-    {
-        MEDIA_LOG_I("StatisticsEventReport.");
-        if (reportMediaInfoMap_.empty()) {
-            MEDIA_LOG_I("reportMediaInfoMap_ is empty, can't report");
-            return OHOS::Media::MSERR_INVALID_OPERATION;
-        }
-        OHOS::Media::MediaEvent event;
-        for (const auto &it : reportMediaInfoMap_) {
-            event.CommonStatisicsEventWrite(it.first, OHOS::HiviewDFX::HiSysEvent::EventType::STATISTIC, it.second);
-        }
-        auto currentTime = std::chrono::system_clock::now();
-        currentTime_ = currentTime;
-        reportMediaInfoMap_.clear();
-        return OHOS::Media::MSERR_OK;
-    }
+    g_reachMaxMapSize = (reportMediaInfoMap_[ct].size() >= MAX_MAP_SIZE);
+    return true;
 }
+
+int32_t StatisticsEventReport()
+{
+    MEDIA_LOG_I("StatisticsEventReport.");
+    if (reportMediaInfoMap_.empty()) {
+        MEDIA_LOG_I("reportMediaInfoMap_ is empty, can't report");
+        return OHOS::Media::MSERR_INVALID_OPERATION;
+    }
+    OHOS::Media::MediaEvent event;
+    for (const auto& it : reportMediaInfoMap_) {
+        event.CommonStatisicsEventWrite(it.first, OHOS::HiviewDFX::HiSysEvent::EventType::STATISTIC, it.second);
+    }
+    auto currentTime = std::chrono::system_clock::now();
+    currentTime_ = currentTime;
+    reportMediaInfoMap_.clear();
+    return OHOS::Media::MSERR_OK;
+}
+} // namespace
 
 namespace OHOS {
 namespace Media {
 using namespace OHOS::HiviewDFX;
-bool MediaEvent::CreateMsg(const char *format, ...)
+bool MediaEvent::CreateMsg(const char* format, ...)
 {
     va_list args;
     va_start(args, format);
-    char msg[MAX_STRING_SIZE] = {0};
+    char msg[MAX_STRING_SIZE] = { 0 };
     auto ret = vsnprintf_s(msg, sizeof(msg), sizeof(msg) - 1, format, args);
     va_end(args);
     msg_ = msg;
     return ret < 0 ? false : true;
 }
 
-void MediaEvent::EventWrite(std::string eventName, OHOS::HiviewDFX::HiSysEvent::EventType type,
-    std::string module)
+void MediaEvent::EventWrite(std::string eventName, OHOS::HiviewDFX::HiSysEvent::EventType type, std::string module)
 {
     int32_t pid = getpid();
     uint32_t uid = getuid();
-    HiSysEventWrite(OHOS::HiviewDFX::HiSysEvent::Domain::MULTI_MEDIA, eventName, type,
-        "PID", pid,
-        "UID", uid,
-        "MODULE", module,
-        "MSG", msg_);
+    HiSysEventWrite(OHOS::HiviewDFX::HiSysEvent::Domain::MULTI_MEDIA, eventName, type, "PID", pid, "UID", uid, "MODULE",
+        module, "MSG", msg_);
 }
 
 void MediaEvent::EventWriteWithAppInfo(std::string eventName, OHOS::HiviewDFX::HiSysEvent::EventType type,
@@ -143,14 +139,8 @@ void MediaEvent::EventWriteWithAppInfo(std::string eventName, OHOS::HiviewDFX::H
 {
     int32_t pid = getpid();
     uint32_t uid = getuid();
-    HiSysEventWrite(OHOS::HiviewDFX::HiSysEvent::Domain::MULTI_MEDIA, eventName, type,
-        "PID", pid,
-        "UID", uid,
-        "MODULE", module,
-        "MSG", msg_,
-        "APP_PID", appPid,
-        "APP_UID", appUid,
-        "STATUS", status);
+    HiSysEventWrite(OHOS::HiviewDFX::HiSysEvent::Domain::MULTI_MEDIA, eventName, type, "PID", pid, "UID", uid, "MODULE",
+        module, "MSG", msg_, "APP_PID", appPid, "APP_UID", appUid, "STATUS", status);
 }
 
 void MediaEvent::EventWriteBundleName(std::string eventName, OHOS::HiviewDFX::HiSysEvent::EventType type,
@@ -158,15 +148,8 @@ void MediaEvent::EventWriteBundleName(std::string eventName, OHOS::HiviewDFX::Hi
 {
     int32_t pid = getpid();
     uint32_t uid = getuid();
-    HiSysEventWrite(OHOS::HiviewDFX::HiSysEvent::Domain::MULTI_MEDIA, eventName, type,
-                    "PID", pid,
-                    "UID", uid,
-                    "MODULE", module,
-                    "MSG", msg_,
-                    "APP_PID", appPid,
-                    "APP_UID", appUid,
-                    "STATUS", status,
-                    "BUNDLE", bundleName);
+    HiSysEventWrite(OHOS::HiviewDFX::HiSysEvent::Domain::MULTI_MEDIA, eventName, type, "PID", pid, "UID", uid, "MODULE",
+        module, "MSG", msg_, "APP_PID", appPid, "APP_UID", appUid, "STATUS", status, "BUNDLE", bundleName);
 }
 
 void MediaEvent::SourceEventWrite(const std::string& eventName, OHOS::HiviewDFX::HiSysEvent::EventType type,
@@ -174,13 +157,9 @@ void MediaEvent::SourceEventWrite(const std::string& eventName, OHOS::HiviewDFX:
     const std::string& sourceUrl, const std::string& errMsg)
 {
     std::string instanceIdStr = std::to_string(instanceId);
-    HiSysEventWrite(OHOS::HiviewDFX::HiSysEvent::Domain::MULTI_MEDIA, eventName, type,
-                    "APP_NAME", appName,
-                    "INSTANCE_ID", instanceIdStr,
-                    "CALLER_TYPE", callerType,
-                    "SOURCE_TYPE", sourceType,
-                    "SOURCE_URI", sourceUrl,
-                    "ERROR_MESG", errMsg);
+    HiSysEventWrite(OHOS::HiviewDFX::HiSysEvent::Domain::MULTI_MEDIA, eventName, type, "APP_NAME", appName,
+        "INSTANCE_ID", instanceIdStr, "CALLER_TYPE", callerType, "SOURCE_TYPE", sourceType, "SOURCE_URI", sourceUrl,
+        "ERROR_MESG", errMsg);
 }
 
 void MediaEvent::ScreenCaptureEventWrite(const std::string& eventName, OHOS::HiviewDFX::HiSysEvent::EventType type,
@@ -188,13 +167,9 @@ void MediaEvent::ScreenCaptureEventWrite(const std::string& eventName, OHOS::Hiv
     const std::string& errorMessage)
 {
     std::string instanceIdStr = std::to_string(instanceId);
-    HiSysEventWrite(OHOS::HiviewDFX::HiSysEvent::Domain::MULTI_MEDIA, eventName, type,
-                    "APP_NAME", appName,
-                    "INSTANCE_ID", instanceIdStr,
-                    "CAPTURE_MODE", captureMode,
-                    "DATA_MODE", dataMode,
-                    "ERROR_CODE", errorCode,
-                    "ERROR_MESG", errorMessage);
+    HiSysEventWrite(OHOS::HiviewDFX::HiSysEvent::Domain::MULTI_MEDIA, eventName, type, "APP_NAME", appName,
+        "INSTANCE_ID", instanceIdStr, "CAPTURE_MODE", captureMode, "DATA_MODE", dataMode, "ERROR_CODE", errorCode,
+        "ERROR_MESG", errorMessage);
 }
 
 void MediaEvent::CommonStatisicsEventWrite(CallType callType, OHOS::HiviewDFX::HiSysEvent::EventType type,
@@ -225,10 +200,9 @@ void MediaEvent::CommonStatisicsEventWrite(CallType callType, OHOS::HiviewDFX::H
     StatisicsHiSysEventWrite(callType, type, infoArr);
 }
 
-
 #ifdef SUPPORT_JSON
-void MediaEvent::ParseOneEvent(const std::pair<uint64_t, std::shared_ptr<OHOS::Media::Meta>> &listPair,
-    json& metaInfoJson)
+void MediaEvent::ParseOneEvent(
+    const std::pair<uint64_t, std::shared_ptr<OHOS::Media::Meta>>& listPair, json& metaInfoJson)
 {
     for (auto it = listPair.second->begin(); it != listPair.second->end(); ++it) {
         Any valueType = OHOS::Media::GetDefaultAnyValue(it->first);
@@ -266,8 +240,8 @@ void MediaEvent::ParseOneEvent(const std::pair<uint64_t, std::shared_ptr<OHOS::M
 }
 #endif
 
-void MediaEvent::StatisicsHiSysEventWrite(CallType callType, OHOS::HiviewDFX::HiSysEvent::EventType type,
-    const std::vector<std::string>& infoArr)
+void MediaEvent::StatisicsHiSysEventWrite(
+    CallType callType, OHOS::HiviewDFX::HiSysEvent::EventType type, const std::vector<std::string>& infoArr)
 {
     MEDIA_LOG_I("MediaEvent::StatisicsHiSysEventWrite");
     std::string eventName;
@@ -284,8 +258,7 @@ void MediaEvent::StatisicsHiSysEventWrite(CallType callType, OHOS::HiviewDFX::Hi
         default:
             return;
     }
-    HiSysEventWrite(OHOS::HiviewDFX::HiSysEvent::Domain::MULTI_MEDIA, eventName, type,
-                    "EVENTS", infoArr);
+    HiSysEventWrite(OHOS::HiviewDFX::HiSysEvent::Domain::MULTI_MEDIA, eventName, type, "EVENTS", infoArr);
 }
 
 void BehaviorEventWrite(std::string status, std::string module)
@@ -300,8 +273,8 @@ void BehaviorEventWriteForScreenCapture(std::string status, std::string module, 
 {
     MediaEvent event;
     if (event.CreateMsg("%s, current state is: %s", "state change", status.c_str())) {
-        event.EventWriteWithAppInfo("PLAYER_STATE", OHOS::HiviewDFX::HiSysEvent::EventType::BEHAVIOR,
-            module, status, appUid, appPid);
+        event.EventWriteWithAppInfo(
+            "PLAYER_STATE", OHOS::HiviewDFX::HiSysEvent::EventType::BEHAVIOR, module, status, appUid, appPid);
     }
 }
 
@@ -312,8 +285,8 @@ void StatisticEventWriteBundleName(std::string status, std::string module)
     int32_t appPid = IPCSkeleton::GetCallingPid();
     std::string bundleName = GetClientBundleName(appUid);
     if (event.CreateMsg("%s is invoke %s", bundleName.c_str(), module.c_str())) {
-        event.EventWriteBundleName("PLAYER_STATISTICS", OHOS::HiviewDFX::HiSysEvent::EventType::STATISTIC,
-            module, status, appUid, appPid, bundleName);
+        event.EventWriteBundleName("PLAYER_STATISTICS", OHOS::HiviewDFX::HiSysEvent::EventType::STATISTIC, module,
+            status, appUid, appPid, bundleName);
     }
 }
 
@@ -436,23 +409,23 @@ int32_t ReportMediaInfo(uint64_t instanceId)
     return MSERR_OK;
 }
 
-MediaTrace::MediaTrace(const std::string &funcName)
+MediaTrace::MediaTrace(const std::string& funcName)
 {
     StartTrace(HITRACE_TAG_ZMEDIA, funcName);
     isSync_ = true;
 }
 
-void MediaTrace::TraceBegin(const std::string &funcName, int32_t taskId)
+void MediaTrace::TraceBegin(const std::string& funcName, int32_t taskId)
 {
     StartAsyncTrace(HITRACE_TAG_ZMEDIA, funcName, taskId);
 }
 
-void MediaTrace::TraceEnd(const std::string &funcName, int32_t taskId)
+void MediaTrace::TraceEnd(const std::string& funcName, int32_t taskId)
 {
     FinishAsyncTrace(HITRACE_TAG_ZMEDIA, funcName, taskId);
 }
 
-void MediaTrace::CounterTrace(const std::string &varName, int32_t val)
+void MediaTrace::CounterTrace(const std::string& varName, int32_t val)
 {
     CountTrace(HITRACE_TAG_ZMEDIA, varName, val);
 }

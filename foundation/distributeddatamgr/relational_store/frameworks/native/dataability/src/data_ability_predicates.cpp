@@ -25,16 +25,14 @@ int g_invalidObjectFlag = 0;
 int g_validObjectFlag = 1;
 int g_defaultSelectArgNumber = 8;
 bool DataAbilityPredicates::result = false;
-DataAbilityPredicates::DataAbilityPredicates() : isRawSelection(false), judgeSource(false)
-{
-}
+DataAbilityPredicates::DataAbilityPredicates() : isRawSelection(false), judgeSource(false) {}
 
-DataAbilityPredicates::DataAbilityPredicates(const std::string &rawSelection) : isRawSelection(true), judgeSource(false)
+DataAbilityPredicates::DataAbilityPredicates(const std::string& rawSelection) : isRawSelection(true), judgeSource(false)
 {
     AbsPredicates::SetWhereClause(rawSelection);
 }
 
-DataAbilityPredicates::DataAbilityPredicates(OHOS::Parcel *source) : isRawSelection(false), judgeSource(true)
+DataAbilityPredicates::DataAbilityPredicates(OHOS::Parcel* source) : isRawSelection(false), judgeSource(true)
 {
     if (source == nullptr) {
         this->judgeSource = false;
@@ -49,13 +47,13 @@ DataAbilityPredicates::DataAbilityPredicates(OHOS::Parcel *source) : isRawSelect
         std::string index = (source->ReadInt32() != g_invalidObjectFlag) ? source->ReadString() : "";
         std::string group = (source->ReadInt32() != g_invalidObjectFlag) ? source->ReadString() : "";
         std::string order = (source->ReadInt32() != g_invalidObjectFlag) ? source->ReadString() : "";
-        int limit = (source->ReadInt32() != g_invalidObjectFlag) ? source->ReadInt32()
-                                                                 : AbsPredicates::INIT_LIMIT_VALUE;
-        int offset = (source->ReadInt32() != g_invalidObjectFlag) ? source->ReadInt32()
-                                                                  : AbsPredicates::INIT_OFFSET_VALUE;
+        int limit =
+            (source->ReadInt32() != g_invalidObjectFlag) ? source->ReadInt32() : AbsPredicates::INIT_LIMIT_VALUE;
+        int offset =
+            (source->ReadInt32() != g_invalidObjectFlag) ? source->ReadInt32() : AbsPredicates::INIT_OFFSET_VALUE;
         std::vector<ValueObject> bindArgs;
         std::for_each(
-            whereArgs.begin(), whereArgs.end(), [&bindArgs](const auto &it) { bindArgs.push_back(ValueObject(it)); });
+            whereArgs.begin(), whereArgs.end(), [&bindArgs](const auto& it) { bindArgs.push_back(ValueObject(it)); });
         PredicatesUtils::SetWhereClauseAndArgs(this, whereClause, bindArgs);
         PredicatesUtils::SetAttributes(this, isDistinct, index, group, order, limit, offset);
     }
@@ -76,7 +74,7 @@ bool DataAbilityPredicates::GetJudgeSource() const
 /**
  * Write DataAbilityPredicates object to Parcel.
  */
-bool DataAbilityPredicates::Marshalling(OHOS::Parcel &parcel) const
+bool DataAbilityPredicates::Marshalling(OHOS::Parcel& parcel) const
 {
     parcel.WriteBool(this->isRawSelection);
     MarshallingString(GetWhereClause(), parcel);
@@ -106,13 +104,13 @@ bool DataAbilityPredicates::Marshalling(OHOS::Parcel &parcel) const
 /**
  * Read from Parcel object.
  */
-DataAbilityPredicates* DataAbilityPredicates::Unmarshalling(OHOS::Parcel &parcel)
+DataAbilityPredicates* DataAbilityPredicates::Unmarshalling(OHOS::Parcel& parcel)
 {
     result = true;
     return new DataAbilityPredicates(&parcel);
 }
 
-void DataAbilityPredicates::MarshallingString(std::string value, OHOS::Parcel &parcel) const
+void DataAbilityPredicates::MarshallingString(std::string value, OHOS::Parcel& parcel) const
 {
     if (value.length() != 0) {
         parcel.WriteInt32(g_validObjectFlag);
@@ -122,7 +120,7 @@ void DataAbilityPredicates::MarshallingString(std::string value, OHOS::Parcel &p
     }
 }
 
-void DataAbilityPredicates::MarshallingStringList(std::vector<std::string> list, OHOS::Parcel &parcel) const
+void DataAbilityPredicates::MarshallingStringList(std::vector<std::string> list, OHOS::Parcel& parcel) const
 {
     if (list.size() != 0) {
         parcel.WriteInt32(g_validObjectFlag);

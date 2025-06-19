@@ -344,91 +344,45 @@ void PointerEvent::PointerItem::SetRawDy(int32_t rawDy)
     rawDy_ = rawDy;
 }
 
-bool PointerEvent::PointerItem::WriteToParcel(Parcel &out) const
+bool PointerEvent::PointerItem::WriteToParcel(Parcel& out) const
 {
-    return (
-        out.WriteInt32(pointerId_) &&
-        out.WriteInt64(downTime_) &&
-        out.WriteBool(pressed_) &&
-        out.WriteInt32(displayX_) &&
-        out.WriteInt32(displayY_) &&
-        out.WriteInt32(windowX_) &&
-        out.WriteInt32(windowY_) &&
-        out.WriteInt32(width_) &&
-        out.WriteInt32(height_) &&
-        out.WriteInt32(toolDisplayX_) &&
-        out.WriteInt32(toolDisplayY_) &&
-        out.WriteInt32(toolWindowX_) &&
-        out.WriteInt32(toolWindowY_) &&
-        out.WriteInt32(toolWidth_) &&
-        out.WriteInt32(toolHeight_) &&
-        out.WriteDouble(tiltX_) &&
-        out.WriteDouble(tiltY_) &&
-        out.WriteDouble(pressure_) &&
-        out.WriteInt32(longAxis_) &&
-        out.WriteInt32(shortAxis_) &&
-        out.WriteInt32(toolType_) &&
-        out.WriteInt32(deviceId_) &&
-        out.WriteInt32(rawDx_) &&
-        out.WriteInt32(rawDy_) &&
-        out.WriteInt32(targetWindowId_) &&
-        out.WriteDouble(displayXPos_) &&
-        out.WriteDouble(displayYPos_) &&
-        out.WriteDouble(windowXPos_) &&
-        out.WriteDouble(windowYPos_) &&
-        out.WriteInt32(originPointerId_)
-    );
+    return (out.WriteInt32(pointerId_) && out.WriteInt64(downTime_) && out.WriteBool(pressed_) &&
+            out.WriteInt32(displayX_) && out.WriteInt32(displayY_) && out.WriteInt32(windowX_) &&
+            out.WriteInt32(windowY_) && out.WriteInt32(width_) && out.WriteInt32(height_) &&
+            out.WriteInt32(toolDisplayX_) && out.WriteInt32(toolDisplayY_) && out.WriteInt32(toolWindowX_) &&
+            out.WriteInt32(toolWindowY_) && out.WriteInt32(toolWidth_) && out.WriteInt32(toolHeight_) &&
+            out.WriteDouble(tiltX_) && out.WriteDouble(tiltY_) && out.WriteDouble(pressure_) &&
+            out.WriteInt32(longAxis_) && out.WriteInt32(shortAxis_) && out.WriteInt32(toolType_) &&
+            out.WriteInt32(deviceId_) && out.WriteInt32(rawDx_) && out.WriteInt32(rawDy_) &&
+            out.WriteInt32(targetWindowId_) && out.WriteDouble(displayXPos_) && out.WriteDouble(displayYPos_) &&
+            out.WriteDouble(windowXPos_) && out.WriteDouble(windowYPos_) && out.WriteInt32(originPointerId_));
 }
 
-bool PointerEvent::PointerItem::ReadFromParcel(Parcel &in)
+bool PointerEvent::PointerItem::ReadFromParcel(Parcel& in)
 {
-    return (
-        in.ReadInt32(pointerId_) &&
-        in.ReadInt64(downTime_) &&
-        in.ReadBool(pressed_) &&
-        in.ReadInt32(displayX_) &&
-        in.ReadInt32(displayY_) &&
-        in.ReadInt32(windowX_) &&
-        in.ReadInt32(windowY_) &&
-        in.ReadInt32(width_) &&
-        in.ReadInt32(height_) &&
-        in.ReadInt32(toolDisplayX_) &&
-        in.ReadInt32(toolDisplayY_) &&
-        in.ReadInt32(toolWindowX_) &&
-        in.ReadInt32(toolWindowY_) &&
-        in.ReadInt32(toolWidth_) &&
-        in.ReadInt32(toolHeight_) &&
-        in.ReadDouble(tiltX_) &&
-        in.ReadDouble(tiltY_) &&
-        in.ReadDouble(pressure_) &&
-        in.ReadInt32(longAxis_) &&
-        in.ReadInt32(shortAxis_) &&
-        in.ReadInt32(toolType_) &&
-        in.ReadInt32(deviceId_) &&
-        in.ReadInt32(rawDx_) &&
-        in.ReadInt32(rawDy_) &&
-        in.ReadInt32(targetWindowId_) &&
-        in.ReadDouble(displayXPos_) &&
-        in.ReadDouble(displayYPos_) &&
-        in.ReadDouble(windowXPos_) &&
-        in.ReadDouble(windowYPos_) &&
-        in.ReadInt32(originPointerId_)
-    );
+    return (in.ReadInt32(pointerId_) && in.ReadInt64(downTime_) && in.ReadBool(pressed_) && in.ReadInt32(displayX_) &&
+            in.ReadInt32(displayY_) && in.ReadInt32(windowX_) && in.ReadInt32(windowY_) && in.ReadInt32(width_) &&
+            in.ReadInt32(height_) && in.ReadInt32(toolDisplayX_) && in.ReadInt32(toolDisplayY_) &&
+            in.ReadInt32(toolWindowX_) && in.ReadInt32(toolWindowY_) && in.ReadInt32(toolWidth_) &&
+            in.ReadInt32(toolHeight_) && in.ReadDouble(tiltX_) && in.ReadDouble(tiltY_) && in.ReadDouble(pressure_) &&
+            in.ReadInt32(longAxis_) && in.ReadInt32(shortAxis_) && in.ReadInt32(toolType_) && in.ReadInt32(deviceId_) &&
+            in.ReadInt32(rawDx_) && in.ReadInt32(rawDy_) && in.ReadInt32(targetWindowId_) &&
+            in.ReadDouble(displayXPos_) && in.ReadDouble(displayYPos_) && in.ReadDouble(windowXPos_) &&
+            in.ReadDouble(windowYPos_) && in.ReadInt32(originPointerId_));
 }
 
 PointerEvent::PointerEvent(int32_t eventType) : InputEvent(eventType) {}
 
 PointerEvent::PointerEvent(const PointerEvent& other)
     : InputEvent(other), pointerId_(other.pointerId_), pointers_(other.pointers_),
-      pressedButtons_(other.pressedButtons_), sourceType_(other.sourceType_),
-      pointerAction_(other.pointerAction_), buttonId_(other.buttonId_), fingerCount_(other.fingerCount_),
-      zOrder_(other.zOrder_), axes_(other.axes_), axisValues_(other.axisValues_),
-      pressedKeys_(other.pressedKeys_), buffer_(other.buffer_),
+      pressedButtons_(other.pressedButtons_), sourceType_(other.sourceType_), pointerAction_(other.pointerAction_),
+      buttonId_(other.buttonId_), fingerCount_(other.fingerCount_), zOrder_(other.zOrder_), axes_(other.axes_),
+      axisValues_(other.axisValues_), pressedKeys_(other.pressedKeys_), buffer_(other.buffer_),
 #ifdef OHOS_BUILD_ENABLE_FINGERPRINT
       fingerprintDistanceX_(other.fingerprintDistanceX_), fingerprintDistanceY_(other.fingerprintDistanceY_),
 #endif // OHOS_BUILD_ENABLE_FINGERPRINT
       dispatchTimes_(other.dispatchTimes_)
-      {}
+{}
 
 PointerEvent::~PointerEvent() {}
 
@@ -523,9 +477,9 @@ void PointerEvent::SetPointerId(int32_t pointerId)
     pointerId_ = pointerId;
 }
 
-bool PointerEvent::GetPointerItem(int32_t pointerId, PointerItem &pointerItem)
+bool PointerEvent::GetPointerItem(int32_t pointerId, PointerItem& pointerItem)
 {
-    for (const auto &item : pointers_) {
+    for (const auto& item : pointers_) {
         if (item.GetPointerId() == pointerId) {
             pointerItem = item;
             return true;
@@ -549,14 +503,14 @@ void PointerEvent::RemoveAllPointerItems()
     pointers_.clear();
 }
 
-void PointerEvent::AddPointerItem(PointerItem &pointerItem)
+void PointerEvent::AddPointerItem(PointerItem& pointerItem)
 {
     if (pointers_.size() >= MAX_N_POINTER_ITEMS) {
         MMI_HILOGE("Exceed maximum allowed number of pointer items");
         return;
     }
     int32_t pointerId = pointerItem.GetPointerId();
-    for (auto &item : pointers_) {
+    for (auto& item : pointers_) {
         if (item.GetPointerId() == pointerId) {
             item = pointerItem;
             MMI_HILOGI("Pointer:%{public}d is already exists", pointerId);
@@ -566,9 +520,9 @@ void PointerEvent::AddPointerItem(PointerItem &pointerItem)
     pointers_.push_back(pointerItem);
 }
 
-void PointerEvent::UpdatePointerItem(int32_t pointerId, PointerItem &pointerItem)
+void PointerEvent::UpdatePointerItem(int32_t pointerId, PointerItem& pointerItem)
 {
-    for (auto &item : pointers_) {
+    for (auto& item : pointers_) {
         if (item.GetPointerId() == pointerId) {
             item = pointerItem;
             return;
@@ -620,7 +574,7 @@ int32_t PointerEvent::GetPointerCount() const
 std::vector<int32_t> PointerEvent::GetPointerIds() const
 {
     std::vector<int32_t> pointerIdList;
-    for (const auto &item : pointers_) {
+    for (const auto& item : pointers_) {
         pointerIdList.push_back(item.GetPointerId());
     }
     return pointerIdList;
@@ -750,7 +704,7 @@ std::vector<uint8_t> PointerEvent::GetEnhanceData() const
 }
 #endif // OHOS_BUILD_ENABLE_SECURITY_COMPONENT
 
-bool PointerEvent::WriteToParcel(Parcel &out) const
+bool PointerEvent::WriteToParcel(Parcel& out) const
 {
     if (!InputEvent::WriteToParcel(out)) {
         return false;
@@ -760,7 +714,7 @@ bool PointerEvent::WriteToParcel(Parcel &out) const
 
     WRITEINT32(out, static_cast<int32_t>(pointers_.size()));
 
-    for (const auto &item : pointers_) {
+    for (const auto& item : pointers_) {
         if (!item.WriteToParcel(out)) {
             return false;
         }
@@ -774,7 +728,7 @@ bool PointerEvent::WriteToParcel(Parcel &out) const
 
     WRITEINT32(out, static_cast<int32_t>(pressedButtons_.size()));
 
-    for (const auto &item : pressedButtons_) {
+    for (const auto& item : pressedButtons_) {
         WRITEINT32(out, item);
     }
 
@@ -811,7 +765,7 @@ bool PointerEvent::WriteToParcel(Parcel &out) const
     return true;
 }
 
-bool PointerEvent::ReadFromParcel(Parcel &in)
+bool PointerEvent::ReadFromParcel(Parcel& in)
 {
     if (!InputEvent::ReadFromParcel(in)) {
         return false;
@@ -872,7 +826,7 @@ bool PointerEvent::ReadFromParcel(Parcel &in)
     return true;
 }
 
-bool PointerEvent::ReadAxisFromParcel(Parcel &in)
+bool PointerEvent::ReadAxisFromParcel(Parcel& in)
 {
     uint32_t axes;
     READUINT32(in, axes);
@@ -911,7 +865,7 @@ double PointerEvent::GetFingerprintDistanceY() const
 #endif // OHOS_BUILD_ENABLE_FINGERPRINT
 
 #ifdef OHOS_BUILD_ENABLE_SECURITY_COMPONENT
-bool PointerEvent::ReadEnhanceDataFromParcel(Parcel &in)
+bool PointerEvent::ReadEnhanceDataFromParcel(Parcel& in)
 {
     int32_t size = 0;
     READINT32(in, size);
@@ -929,7 +883,7 @@ bool PointerEvent::ReadEnhanceDataFromParcel(Parcel &in)
 }
 #endif // OHOS_BUILD_ENABLE_SECURITY_COMPONENT
 
-bool PointerEvent::ReadBufferFromParcel(Parcel &in)
+bool PointerEvent::ReadBufferFromParcel(Parcel& in)
 {
     int32_t bufflen;
     READINT32(in, bufflen);
@@ -959,7 +913,7 @@ bool PointerEvent::IsValidCheckMouseFunc() const
         return false;
     }
 
-    for (const auto &item : pressedButtons_) {
+    for (const auto& item : pressedButtons_) {
         if (item != MOUSE_BUTTON_LEFT && item != MOUSE_BUTTON_RIGHT && item != MOUSE_BUTTON_MIDDLE) {
             MMI_HILOGE("PressedButtons_ is invalid");
             return false;
@@ -968,9 +922,9 @@ bool PointerEvent::IsValidCheckMouseFunc() const
 
     int32_t pointAction = GetPointerAction();
     bool checkFlag = pointAction != POINTER_ACTION_CANCEL && pointAction != POINTER_ACTION_MOVE &&
-        pointAction != POINTER_ACTION_AXIS_BEGIN && pointAction != POINTER_ACTION_AXIS_UPDATE &&
-        pointAction != POINTER_ACTION_AXIS_END && pointAction != POINTER_ACTION_BUTTON_DOWN &&
-        pointAction != POINTER_ACTION_BUTTON_UP;
+                     pointAction != POINTER_ACTION_AXIS_BEGIN && pointAction != POINTER_ACTION_AXIS_UPDATE &&
+                     pointAction != POINTER_ACTION_AXIS_END && pointAction != POINTER_ACTION_BUTTON_DOWN &&
+                     pointAction != POINTER_ACTION_BUTTON_UP;
     if (checkFlag) {
         MMI_HILOGE("PointAction is invalid");
         return false;
@@ -1005,7 +959,7 @@ bool PointerEvent::IsValidCheckMouse() const
         return false;
     }
 
-    for (const auto &item : pointers_) {
+    for (const auto& item : pointers_) {
         if (item.GetPointerId() < 0) {
             MMI_HILOGE("Item.pointerid is invalid");
             return false;

@@ -24,10 +24,7 @@
 
 namespace OHOS {
 namespace Rosen {
-RSSurfaceWindows::RSSurfaceWindows(OnRenderFunc onRender)
-    : onRender_(onRender)
-{
-}
+RSSurfaceWindows::RSSurfaceWindows(OnRenderFunc onRender) : onRender_(onRender) {}
 
 RSSurfaceWindows::~RSSurfaceWindows()
 {
@@ -42,9 +39,7 @@ bool RSSurfaceWindows::IsValid() const
     return onRender_ != nullptr;
 }
 
-void RSSurfaceWindows::SetUiTimeStamp(const std::unique_ptr<RSSurfaceFrame>& frame, uint64_t uiTimestamp)
-{
-}
+void RSSurfaceWindows::SetUiTimeStamp(const std::unique_ptr<RSSurfaceFrame>& frame, uint64_t uiTimestamp) {}
 
 std::unique_ptr<RSSurfaceFrame> RSSurfaceWindows::RequestFrame(
     int32_t width, int32_t height, uint64_t uiTimestamp, bool useAFBC, bool isProtected)
@@ -92,8 +87,8 @@ bool RSSurfaceWindows::FlushFrame(std::unique_ptr<RSSurfaceFrame>& frame, uint64
     // RSSurfaceWindows is the class for platform Windows,
     // the input pointer should be the pointer to the class RSSurfaceFrameWindows.
     // We use reinterpret_cast instead of RTTI and dynamic_cast which are not permitted.
-    auto frameWindows = reinterpret_cast<RSSurfaceFrameWindows *>(frame.get());
-    void *addr = nullptr;
+    auto frameWindows = reinterpret_cast<RSSurfaceFrameWindows*>(frame.get());
+    void* addr = nullptr;
     if (frameWindows->addr_ == nullptr) {
         ROSEN_LOGW("RSSurfaceWindows::FlushFrame frame.addr is nullptr");
     } else {
@@ -137,11 +132,11 @@ void RSSurfaceWindows::SetRenderContext(RenderContext* context)
     renderContext_ = context;
 }
 
-void RSSurfaceWindows::YInvert(void *addr, int32_t width, int32_t height)
+void RSSurfaceWindows::YInvert(void* addr, int32_t width, int32_t height)
 {
-    const auto &pixels = reinterpret_cast<uint32_t *>(addr);
-    const auto &halfHeight = height / 0x2;
-    const auto &tmpPixels = std::make_unique<uint32_t[]>(width * halfHeight);
+    const auto& pixels = reinterpret_cast<uint32_t*>(addr);
+    const auto& halfHeight = height / 0x2;
+    const auto& tmpPixels = std::make_unique<uint32_t[]>(width * halfHeight);
     for (int32_t i = 0; i < halfHeight; i++) {
         for (int32_t j = 0; j < width; j++) {
             tmpPixels[i * width + j] = pixels[i * width + j];
@@ -149,14 +144,14 @@ void RSSurfaceWindows::YInvert(void *addr, int32_t width, int32_t height)
     }
 
     for (int32_t i = 0; i < halfHeight; i++) {
-        const auto &r = height - 1 - i;
+        const auto& r = height - 1 - i;
         for (int32_t j = 0; j < width; j++) {
             pixels[i * width + j] = pixels[r * width + j];
         }
     }
 
     for (int32_t i = 0; i < halfHeight; i++) {
-        const auto &r = height - 1 - i;
+        const auto& r = height - 1 - i;
         for (int32_t j = 0; j < width; j++) {
             pixels[r * width + j] = tmpPixels[i * width + j];
         }
@@ -185,13 +180,9 @@ uint32_t RSSurfaceWindows::GetQueueSize() const
     return 0x3;
 }
 
-void RSSurfaceWindows::ClearBuffer()
-{
-}
+void RSSurfaceWindows::ClearBuffer() {}
 
-void RSSurfaceWindows::ClearAllBuffer()
-{
-}
+void RSSurfaceWindows::ClearAllBuffer() {}
 
 void RSSurfaceWindows::ResetBufferAge()
 {

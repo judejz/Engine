@@ -32,14 +32,14 @@
 #include "core/components_ng/render/drawing.h"
 #endif
 
-
 namespace OHOS::Ace {
 class BorderImagePainter : public virtual AceType {
     DECLARE_ACE_TYPE(BorderImagePainter, AceType);
+
 public:
 #ifndef USE_ROSEN_DRAWING
-    BorderImagePainter(const Size& paintSize, const RefPtr<Decoration>& decoration, const sk_sp<SkImage>& image,
-        double dipscale);
+    BorderImagePainter(
+        const Size& paintSize, const RefPtr<Decoration>& decoration, const sk_sp<SkImage>& image, double dipscale);
 #else
     BorderImagePainter(const Size& paintSize, const RefPtr<Decoration>& decoration,
         const std::shared_ptr<RSImage>& image, double dipscale);
@@ -52,8 +52,8 @@ public:
     static sk_sp<SkShader> CreateGradientShader(const Gradient& gradient, const SkSize& size, double dipScale);
 #else
     void PaintBorderImage(const Offset& offset, RSCanvas* canvas, RSBrush& brush);
-    static std::shared_ptr<RSShaderEffect> CreateGradientShader(const Gradient& gradient,
-        const RSSize& size, double dipScale);
+    static std::shared_ptr<RSShaderEffect> CreateGradientShader(
+        const Gradient& gradient, const RSSize& size, double dipScale);
 #endif
 private:
 #ifndef USE_ROSEN_DRAWING
@@ -122,6 +122,6 @@ private:
 
     bool paintCornersOnly_ = false;
 };
-}
+} // namespace OHOS::Ace
 
 #endif // FOUNDATION_ACE_FRAMEWORKS_CORE_PAINTER_ROSEN_DEBUG_BOUNDARY_PAINTER_H

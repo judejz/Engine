@@ -26,7 +26,7 @@
 
 namespace OHOS {
 namespace Media {
-IMediaService &MediaServiceFactory::GetInstance()
+IMediaService& MediaServiceFactory::GetInstance()
 {
     static MediaLocal instance;
     return instance;

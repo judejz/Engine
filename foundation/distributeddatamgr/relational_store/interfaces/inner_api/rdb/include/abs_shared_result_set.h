@@ -61,7 +61,7 @@ public:
      *
      * @return Returns the value of the specified column as a string.
      */
-    API_EXPORT int GetString(int columnIndex, std::string &value) override;
+    API_EXPORT int GetString(int columnIndex, std::string& value) override;
 
     /**
      * @brief Obtains the value of the specified column in the current row as assets.
@@ -73,14 +73,14 @@ public:
      *
      * @return Returns the value of the specified column as a double.
      */
-    API_EXPORT int Get(int32_t col, ValueObject &value) override;
+    API_EXPORT int Get(int32_t col, ValueObject& value) override;
 
     /**
      * @brief Get the size of blob or text.
      *
      * @param columnIndex Indicates the zero-based index of the target column.
      */
-    API_EXPORT int GetSize(int columnIndex, size_t &size) override;
+    API_EXPORT int GetSize(int columnIndex, size_t& size) override;
 
     /**
      * @brief Obtains data type of the given column's value.
@@ -89,7 +89,7 @@ public:
      *
      * @return Returns column value type.
      */
-    API_EXPORT int GetColumnType(int columnIndex, ColumnType &columnType) override;
+    API_EXPORT int GetColumnType(int columnIndex, ColumnType& columnType) override;
 
     /**
      * @brief Move the cursor to an absolute position.
@@ -103,7 +103,7 @@ public:
     /**
      * @brief Obtains the number of rows in the result set.
      */
-    API_EXPORT int GetRowCount(int &count) override;
+    API_EXPORT int GetRowCount(int& count) override;
 
     /**
      * @brief Obtains a block from the {@link SharedResultSet}.
@@ -118,7 +118,7 @@ public:
     /**
      * @brief Allocates a new shared block to an {@link AbsSharedResultSet}
      */
-    API_EXPORT virtual void SetBlock(AppDataFwk::SharedBlock *block);
+    API_EXPORT virtual void SetBlock(AppDataFwk::SharedBlock* block);
 
     /**
      * @brief Closes the result set.
@@ -140,8 +140,9 @@ protected:
 
     // The default position of the cursor
     static const int INIT_POS = -1;
+
 private:
-    int GetCustomerValue(int index, ValueObject &value, AppDataFwk::SharedBlock *block);
+    int GetCustomerValue(int index, ValueObject& value, AppDataFwk::SharedBlock* block);
     int UpdateBlockPos(int position, int rowCnt);
 
     static const size_t DEFAULT_BLOCK_SIZE = 2 * 1024 * 1024;

@@ -25,24 +25,24 @@
 
 namespace OHOS::nmd {
 using namespace testing::ext;
-constexpr const char *IFACENAME = "wlan0";
+constexpr const char* IFACENAME = "wlan0";
 bool g_flag = true;
 sptr<OHOS::NetsysNative::INotifyCallback> nativeNotifyCallback_ = nullptr;
 sptr<OHOS::NetsysNative::INetsysService> netsysNativeService_ = nullptr;
 class NetlinkNativeNotifyCallBack : public OHOS::NetsysNative::NotifyCallbackStub {
 public:
-    int32_t OnInterfaceAddressUpdated(const std::string &addr, const std::string &ifName, int flags,
-                                      int scope) override;
-    int32_t OnInterfaceAddressRemoved(const std::string &addr, const std::string &ifName, int flags,
-                                      int scope) override;
-    int32_t OnInterfaceAdded(const std::string &ifName) override;
-    int32_t OnInterfaceRemoved(const std::string &ifName) override;
-    int32_t OnInterfaceChanged(const std::string &ifName, bool up) override;
-    int32_t OnInterfaceLinkStateChanged(const std::string &ifName, bool up) override;
-    int32_t OnRouteChanged(bool updated, const std::string &route, const std::string &gateway,
-                           const std::string &ifName) override;
-    int32_t OnDhcpSuccess(sptr<OHOS::NetsysNative::DhcpResultParcel> &dhcpResult) override;
-    int32_t OnBandwidthReachedLimit(const std::string &limitName, const std::string &iface) override;
+    int32_t OnInterfaceAddressUpdated(
+        const std::string& addr, const std::string& ifName, int flags, int scope) override;
+    int32_t OnInterfaceAddressRemoved(
+        const std::string& addr, const std::string& ifName, int flags, int scope) override;
+    int32_t OnInterfaceAdded(const std::string& ifName) override;
+    int32_t OnInterfaceRemoved(const std::string& ifName) override;
+    int32_t OnInterfaceChanged(const std::string& ifName, bool up) override;
+    int32_t OnInterfaceLinkStateChanged(const std::string& ifName, bool up) override;
+    int32_t OnRouteChanged(
+        bool updated, const std::string& route, const std::string& gateway, const std::string& ifName) override;
+    int32_t OnDhcpSuccess(sptr<OHOS::NetsysNative::DhcpResultParcel>& dhcpResult) override;
+    int32_t OnBandwidthReachedLimit(const std::string& limitName, const std::string& iface) override;
 };
 
 class NetsysWrapperTest : public testing::Test {
@@ -68,8 +68,8 @@ public:
     }
 };
 
-int32_t NetlinkNativeNotifyCallBack::OnInterfaceAddressUpdated(const std::string &addr, const std::string &ifName,
-                                                               int flags, int scope)
+int32_t NetlinkNativeNotifyCallBack::OnInterfaceAddressUpdated(
+    const std::string& addr, const std::string& ifName, int flags, int scope)
 {
     std::cout << " [OnInterfaceAddressUpdated] " << ifName << " Address: " << addr << std::endl;
     EXPECT_FALSE(addr.empty());
@@ -78,8 +78,8 @@ int32_t NetlinkNativeNotifyCallBack::OnInterfaceAddressUpdated(const std::string
     EXPECT_GE(scope, 0);
     return 0;
 }
-int32_t NetlinkNativeNotifyCallBack::OnInterfaceAddressRemoved(const std::string &addr, const std::string &ifName,
-                                                               int flags, int scope)
+int32_t NetlinkNativeNotifyCallBack::OnInterfaceAddressRemoved(
+    const std::string& addr, const std::string& ifName, int flags, int scope)
 {
     std::cout << " [OnInterfaceAddressRemoved] " << ifName << " Address: " << addr << std::endl;
     EXPECT_FALSE(addr.empty());
@@ -88,19 +88,19 @@ int32_t NetlinkNativeNotifyCallBack::OnInterfaceAddressRemoved(const std::string
     EXPECT_GE(scope, 0);
     return 0;
 }
-int32_t NetlinkNativeNotifyCallBack::OnInterfaceAdded(const std::string &ifName)
+int32_t NetlinkNativeNotifyCallBack::OnInterfaceAdded(const std::string& ifName)
 {
     std::cout << " [OnInterfaceAdded] " << ifName << std::endl;
     EXPECT_STRCASEEQ(IFACENAME, ifName.c_str());
     return 0;
 }
-int32_t NetlinkNativeNotifyCallBack::OnInterfaceRemoved(const std::string &ifName)
+int32_t NetlinkNativeNotifyCallBack::OnInterfaceRemoved(const std::string& ifName)
 {
     std::cout << " [OnInterfaceRemoved] " << ifName << std::endl;
     EXPECT_STRCASEEQ(IFACENAME, ifName.c_str());
     return 0;
 }
-int32_t NetlinkNativeNotifyCallBack::OnInterfaceChanged(const std::string &ifName, bool up)
+int32_t NetlinkNativeNotifyCallBack::OnInterfaceChanged(const std::string& ifName, bool up)
 {
     std::cout << " [OnInterfaceChanged] " << ifName << " status :" << (up ? "[update]" : "[remove]") << std::endl;
     EXPECT_STRCASEEQ(IFACENAME, ifName.c_str());
@@ -111,7 +111,7 @@ int32_t NetlinkNativeNotifyCallBack::OnInterfaceChanged(const std::string &ifNam
     }
     return 0;
 }
-int32_t NetlinkNativeNotifyCallBack::OnInterfaceLinkStateChanged(const std::string &ifName, bool up)
+int32_t NetlinkNativeNotifyCallBack::OnInterfaceLinkStateChanged(const std::string& ifName, bool up)
 {
     EXPECT_STRCASEEQ(IFACENAME, ifName.c_str());
     if (g_flag) {
@@ -121,8 +121,8 @@ int32_t NetlinkNativeNotifyCallBack::OnInterfaceLinkStateChanged(const std::stri
     }
     return 0;
 }
-int32_t NetlinkNativeNotifyCallBack::OnRouteChanged(bool updated, const std::string &route, const std::string &gateway,
-                                                    const std::string &ifName)
+int32_t NetlinkNativeNotifyCallBack::OnRouteChanged(
+    bool updated, const std::string& route, const std::string& gateway, const std::string& ifName)
 {
     EXPECT_STRCASEEQ(IFACENAME, ifName.c_str());
     EXPECT_FALSE(route.empty());
@@ -135,13 +135,13 @@ int32_t NetlinkNativeNotifyCallBack::OnRouteChanged(bool updated, const std::str
     return 0;
 }
 
-int32_t NetlinkNativeNotifyCallBack::OnDhcpSuccess(sptr<OHOS::NetsysNative::DhcpResultParcel> &dhcpResult)
+int32_t NetlinkNativeNotifyCallBack::OnDhcpSuccess(sptr<OHOS::NetsysNative::DhcpResultParcel>& dhcpResult)
 {
     std::cout << " [OnDhcpSuccess] " << std::endl;
     EXPECT_NE(dhcpResult, nullptr);
     return 0;
 }
-int32_t NetlinkNativeNotifyCallBack::OnBandwidthReachedLimit(const std::string &limitName, const std::string &iface)
+int32_t NetlinkNativeNotifyCallBack::OnBandwidthReachedLimit(const std::string& limitName, const std::string& iface)
 {
     std::cout << " [OnBandwidthReachedLimit] " << std::endl;
     EXPECT_FALSE(limitName.empty());

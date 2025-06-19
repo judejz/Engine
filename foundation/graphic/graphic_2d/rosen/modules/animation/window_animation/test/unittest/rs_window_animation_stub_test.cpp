@@ -74,8 +74,7 @@ public:
 sptr<RSWindowAnimationFinishedCallback> RSWindowAnimationStubTest::finishCallBack_ = nullptr;
 std::shared_ptr<RSSurfaceNode> RSWindowAnimationStubTest::animationSurfaceNode = nullptr;
 sptr<RSWindowAnimationStubMock> RSWindowAnimationStubTest::windowAnimationStub_ = nullptr;
-std::shared_ptr<RSWindowAnimationTarget> RSWindowAnimationStubTest::windowAnimationTarget_ =
-    nullptr;
+std::shared_ptr<RSWindowAnimationTarget> RSWindowAnimationStubTest::windowAnimationTarget_ = nullptr;
 
 void RSWindowAnimationStubTest::SetUpTestCase()
 {
@@ -112,8 +111,7 @@ HWTEST_F(RSWindowAnimationStubTest, OnRemoteRequest001, TestSize.Level1)
     MessageParcel reply;
     MessageOption option;
 
-    int res = windowAnimationStub_->OnRemoteRequest(
-        RSIWindowAnimationController::ON_START_APP, data, reply, option);
+    int res = windowAnimationStub_->OnRemoteRequest(RSIWindowAnimationController::ON_START_APP, data, reply, option);
     ASSERT_EQ(res, ERR_INVALID_STATE);
     GTEST_LOG_(INFO) << "RSWindowAnimationStubTest OnRemoteRequest001 end";
 }
@@ -148,8 +146,7 @@ HWTEST_F(RSWindowAnimationStubTest, StartApp001, TestSize.Level1)
     MessageOption option;
     data.WriteInterfaceToken(RSIWindowAnimationController::GetDescriptor());
     data.WriteInt32(StartingAppType::FROM_LAUNCHER);
-    int res = windowAnimationStub_->OnRemoteRequest(
-        RSIWindowAnimationController::ON_START_APP, data, reply, option);
+    int res = windowAnimationStub_->OnRemoteRequest(RSIWindowAnimationController::ON_START_APP, data, reply, option);
     ASSERT_EQ(res, ERR_INVALID_DATA);
     GTEST_LOG_(INFO) << "RSWindowAnimationStubTest StartApp001 end";
 }
@@ -168,16 +165,14 @@ HWTEST_F(RSWindowAnimationStubTest, StartApp002, TestSize.Level1)
     data1.WriteInterfaceToken(RSIWindowAnimationController::GetDescriptor());
     data1.WriteInt32(StartingAppType::FROM_LAUNCHER);
     data1.WriteParcelable(windowAnimationTarget_.get());
-    int res = windowAnimationStub_->OnRemoteRequest(
-        RSIWindowAnimationController::ON_START_APP, data1, reply, option);
+    int res = windowAnimationStub_->OnRemoteRequest(RSIWindowAnimationController::ON_START_APP, data1, reply, option);
     ASSERT_EQ(res, ERR_INVALID_DATA);
     MessageParcel data2;
     data2.WriteInterfaceToken(RSIWindowAnimationController::GetDescriptor());
     data2.WriteInt32(StartingAppType::FROM_LAUNCHER);
     data2.WriteParcelable(windowAnimationTarget_.get());
     data2.WriteRemoteObject(finishCallBack_->AsObject());
-    res = windowAnimationStub_->OnRemoteRequest(
-        RSIWindowAnimationController::ON_START_APP, data2, reply, option);
+    res = windowAnimationStub_->OnRemoteRequest(RSIWindowAnimationController::ON_START_APP, data2, reply, option);
     ASSERT_EQ(res, ERR_NONE);
     GTEST_LOG_(INFO) << "RSWindowAnimationStubTest StartApp002 end";
 }
@@ -194,8 +189,7 @@ HWTEST_F(RSWindowAnimationStubTest, StartApp003, TestSize.Level1)
     MessageParcel reply;
     MessageOption option;
     data1.WriteInterfaceToken(RSIWindowAnimationController::GetDescriptor());
-    int res = windowAnimationStub_->OnRemoteRequest(
-        RSIWindowAnimationController::ON_START_APP, data1, reply, option);
+    int res = windowAnimationStub_->OnRemoteRequest(RSIWindowAnimationController::ON_START_APP, data1, reply, option);
     ASSERT_EQ(res, ERR_INVALID_DATA);
     GTEST_LOG_(INFO) << "RSWindowAnimationStubTest StartApp003 end";
 }
@@ -212,8 +206,8 @@ HWTEST_F(RSWindowAnimationStubTest, AppTransition001, TestSize.Level1)
     MessageParcel reply;
     MessageOption option;
     data.WriteInterfaceToken(RSIWindowAnimationController::GetDescriptor());
-    int res = windowAnimationStub_->OnRemoteRequest(
-        RSIWindowAnimationController::ON_APP_TRANSITION, data, reply, option);
+    int res =
+        windowAnimationStub_->OnRemoteRequest(RSIWindowAnimationController::ON_APP_TRANSITION, data, reply, option);
     ASSERT_EQ(res, ERR_INVALID_DATA);
     GTEST_LOG_(INFO) << "RSWindowAnimationStubTest AppTransition001 end";
 }
@@ -231,23 +225,21 @@ HWTEST_F(RSWindowAnimationStubTest, AppTransition002, TestSize.Level1)
     MessageOption option;
     data1.WriteInterfaceToken(RSIWindowAnimationController::GetDescriptor());
     data1.WriteParcelable(windowAnimationTarget_.get());
-    int res = windowAnimationStub_->OnRemoteRequest(
-        RSIWindowAnimationController::ON_APP_TRANSITION, data1, reply, option);
+    int res =
+        windowAnimationStub_->OnRemoteRequest(RSIWindowAnimationController::ON_APP_TRANSITION, data1, reply, option);
     ASSERT_EQ(res, ERR_INVALID_DATA);
     MessageParcel data2;
     data2.WriteInterfaceToken(RSIWindowAnimationController::GetDescriptor());
     data2.WriteParcelable(windowAnimationTarget_.get());
     data2.WriteParcelable(windowAnimationTarget_.get());
-    res = windowAnimationStub_->OnRemoteRequest(
-        RSIWindowAnimationController::ON_APP_TRANSITION, data2, reply, option);
+    res = windowAnimationStub_->OnRemoteRequest(RSIWindowAnimationController::ON_APP_TRANSITION, data2, reply, option);
     ASSERT_EQ(res, ERR_INVALID_DATA);
     MessageParcel data3;
     data3.WriteInterfaceToken(RSIWindowAnimationController::GetDescriptor());
     data3.WriteParcelable(windowAnimationTarget_.get());
     data3.WriteParcelable(windowAnimationTarget_.get());
     data3.WriteRemoteObject(finishCallBack_->AsObject());
-    res = windowAnimationStub_->OnRemoteRequest(
-        RSIWindowAnimationController::ON_APP_TRANSITION, data3, reply, option);
+    res = windowAnimationStub_->OnRemoteRequest(RSIWindowAnimationController::ON_APP_TRANSITION, data3, reply, option);
     ASSERT_EQ(res, ERR_NONE);
     GTEST_LOG_(INFO) << "RSWindowAnimationStubTest AppTransition002 end";
 }
@@ -317,8 +309,8 @@ HWTEST_F(RSWindowAnimationStubTest, MinimizeWindow001, TestSize.Level1)
     MessageOption option;
     data.WriteInterfaceToken(RSIWindowAnimationController::GetDescriptor());
     data.WriteInt32(StartingAppType::FROM_LAUNCHER);
-    int res = windowAnimationStub_->OnRemoteRequest(
-        RSIWindowAnimationController::ON_MINIMIZE_WINDOW, data, reply, option);
+    int res =
+        windowAnimationStub_->OnRemoteRequest(RSIWindowAnimationController::ON_MINIMIZE_WINDOW, data, reply, option);
     ASSERT_EQ(res, ERR_INVALID_DATA);
     GTEST_LOG_(INFO) << "RSWindowAnimationStubTest MinimizeWindow001 end";
 }
@@ -336,15 +328,14 @@ HWTEST_F(RSWindowAnimationStubTest, MinimizeWindow002, TestSize.Level1)
     MessageOption option;
     data1.WriteInterfaceToken(RSIWindowAnimationController::GetDescriptor());
     data1.WriteParcelable(windowAnimationTarget_.get());
-    int res = windowAnimationStub_->OnRemoteRequest(
-        RSIWindowAnimationController::ON_MINIMIZE_WINDOW, data1, reply, option);
+    int res =
+        windowAnimationStub_->OnRemoteRequest(RSIWindowAnimationController::ON_MINIMIZE_WINDOW, data1, reply, option);
     ASSERT_EQ(res, ERR_INVALID_DATA);
     MessageParcel data2;
     data2.WriteInterfaceToken(RSIWindowAnimationController::GetDescriptor());
     data2.WriteParcelable(windowAnimationTarget_.get());
     data2.WriteRemoteObject(finishCallBack_->AsObject());
-    res = windowAnimationStub_->OnRemoteRequest(
-        RSIWindowAnimationController::ON_MINIMIZE_WINDOW, data2, reply, option);
+    res = windowAnimationStub_->OnRemoteRequest(RSIWindowAnimationController::ON_MINIMIZE_WINDOW, data2, reply, option);
     ASSERT_EQ(res, ERR_NONE);
     GTEST_LOG_(INFO) << "RSWindowAnimationStubTest MinimizeWindow002 end";
 }
@@ -363,8 +354,8 @@ HWTEST_F(RSWindowAnimationStubTest, MinimizeAllWindow001, TestSize.Level1)
     data.WriteInterfaceToken(RSIWindowAnimationController::GetDescriptor());
     data.WriteInt32(StartingAppType::FROM_LAUNCHER);
     data.WriteUint32(1);
-    int res = windowAnimationStub_->OnRemoteRequest(
-        RSIWindowAnimationController::ON_MINIMIZE_ALLWINDOW, data, reply, option);
+    int res =
+        windowAnimationStub_->OnRemoteRequest(RSIWindowAnimationController::ON_MINIMIZE_ALLWINDOW, data, reply, option);
     ASSERT_EQ(res, ERR_INVALID_DATA);
     GTEST_LOG_(INFO) << "RSWindowAnimationStubTest MinimizeAllWindow001 end";
 }
@@ -409,8 +400,7 @@ HWTEST_F(RSWindowAnimationStubTest, CloseWindow001, TestSize.Level1)
     MessageParcel reply;
     MessageOption option;
     data.WriteInterfaceToken(RSIWindowAnimationController::GetDescriptor());
-    int res = windowAnimationStub_->OnRemoteRequest(
-        RSIWindowAnimationController::ON_CLOSE_WINDOW, data, reply, option);
+    int res = windowAnimationStub_->OnRemoteRequest(RSIWindowAnimationController::ON_CLOSE_WINDOW, data, reply, option);
     ASSERT_EQ(res, ERR_INVALID_DATA);
     GTEST_LOG_(INFO) << "RSWindowAnimationStubTest CloseWindow001 end";
 }
@@ -428,15 +418,14 @@ HWTEST_F(RSWindowAnimationStubTest, CloseWindow002, TestSize.Level1)
     MessageOption option;
     data1.WriteInterfaceToken(RSIWindowAnimationController::GetDescriptor());
     data1.WriteParcelable(windowAnimationTarget_.get());
-    int res = windowAnimationStub_->OnRemoteRequest(
-        RSIWindowAnimationController::ON_CLOSE_WINDOW, data1, reply, option);
+    int res =
+        windowAnimationStub_->OnRemoteRequest(RSIWindowAnimationController::ON_CLOSE_WINDOW, data1, reply, option);
     ASSERT_EQ(res, ERR_INVALID_DATA);
     MessageParcel data2;
     data2.WriteInterfaceToken(RSIWindowAnimationController::GetDescriptor());
     data2.WriteParcelable(windowAnimationTarget_.get());
     data2.WriteRemoteObject(finishCallBack_->AsObject());
-    res = windowAnimationStub_->OnRemoteRequest(
-        RSIWindowAnimationController::ON_CLOSE_WINDOW, data2, reply, option);
+    res = windowAnimationStub_->OnRemoteRequest(RSIWindowAnimationController::ON_CLOSE_WINDOW, data2, reply, option);
     ASSERT_EQ(res, ERR_NONE);
     GTEST_LOG_(INFO) << "RSWindowAnimationStubTest CloseWindow002 end";
 }
@@ -453,14 +442,13 @@ HWTEST_F(RSWindowAnimationStubTest, ScreenUnlock001, TestSize.Level1)
     MessageParcel reply;
     MessageOption option;
     data1.WriteInterfaceToken(RSIWindowAnimationController::GetDescriptor());
-    int res = windowAnimationStub_->OnRemoteRequest(
-        RSIWindowAnimationController::ON_SCREEN_UNLOCK, data1, reply, option);
+    int res =
+        windowAnimationStub_->OnRemoteRequest(RSIWindowAnimationController::ON_SCREEN_UNLOCK, data1, reply, option);
     ASSERT_EQ(res, ERR_INVALID_DATA);
     MessageParcel data2;
     data2.WriteInterfaceToken(RSIWindowAnimationController::GetDescriptor());
     data2.WriteRemoteObject(finishCallBack_->AsObject());
-    res = windowAnimationStub_->OnRemoteRequest(
-        RSIWindowAnimationController::ON_SCREEN_UNLOCK, data2, reply, option);
+    res = windowAnimationStub_->OnRemoteRequest(RSIWindowAnimationController::ON_SCREEN_UNLOCK, data2, reply, option);
     ASSERT_EQ(res, ERR_NONE);
     GTEST_LOG_(INFO) << "RSWindowAnimationStubTest ScreenUnlock001 end";
 }
@@ -533,8 +521,8 @@ HWTEST_F(RSWindowAnimationStubTest, WallpaperUpdate001, TestSize.Level1)
     MessageOption option;
     data.WriteInterfaceToken(RSIWindowAnimationController::GetDescriptor());
     data.WriteInt32(StartingAppType::FROM_LAUNCHER);
-    int res = windowAnimationStub_->OnRemoteRequest(
-        RSIWindowAnimationController::ON_WALLPAPER_UPDATE, data, reply, option);
+    int res =
+        windowAnimationStub_->OnRemoteRequest(RSIWindowAnimationController::ON_WALLPAPER_UPDATE, data, reply, option);
     ASSERT_EQ(res, ERR_NONE);
     GTEST_LOG_(INFO) << "RSWindowAnimationStubTest WallpaperUpdate001 end";
 }

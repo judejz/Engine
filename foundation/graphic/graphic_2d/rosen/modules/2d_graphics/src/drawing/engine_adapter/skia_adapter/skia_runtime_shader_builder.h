@@ -42,8 +42,8 @@ public:
     }
 
     std::shared_ptr<ShaderEffect> MakeShader(const Matrix* localMatrix, bool isOpaque) override;
-    std::shared_ptr<Image> MakeImage(GPUContext* grContext, const Matrix* localMatrix,
-        ImageInfo resultInfo, bool mipmapped) override;
+    std::shared_ptr<Image> MakeImage(
+        GPUContext* grContext, const Matrix* localMatrix, ImageInfo resultInfo, bool mipmapped) override;
 
     void SetChild(const std::string& name, std::shared_ptr<ShaderEffect> shader) override;
     void SetUniform(const std::string& name, float val) override;

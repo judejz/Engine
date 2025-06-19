@@ -29,16 +29,16 @@ public:
 
     void Init();
 
-    Status GetAvailableEncoder(std::vector<MediaAVCodec::CapabilityData*> &encoderInfo);
-    Status IsWatermarkSupported(std::string &CodecMimeType, bool &isWatermarkSupported);
-private:
-    Status GetVideoEncoder(std::vector<MediaAVCodec::CapabilityData*> &encoderInfo);
+    Status GetAvailableEncoder(std::vector<MediaAVCodec::CapabilityData*>& encoderInfo);
+    Status IsWatermarkSupported(std::string& CodecMimeType, bool& isWatermarkSupported);
 
-    Status GetAudioEncoder(std::vector<MediaAVCodec::CapabilityData*> &encoderInfo);
-    std::shared_ptr<MediaAVCodec::AVCodecList> codeclist_ {nullptr};
+private:
+    Status GetVideoEncoder(std::vector<MediaAVCodec::CapabilityData*>& encoderInfo);
+
+    Status GetAudioEncoder(std::vector<MediaAVCodec::CapabilityData*>& encoderInfo);
+    std::shared_ptr<MediaAVCodec::AVCodecList> codeclist_ { nullptr };
 };
 } // namespace Pipeline
 } // namespace Media
 } // namespace OHOS
 #endif // MEDIA_PIPELINE_CODEC_CAPABILITY_Adapter_H
-

@@ -103,9 +103,8 @@ void SetArrowPosition(ArkUINodeHandle node, ArkUI_Int32 arrowPosition)
     SelectModelNG::SetArrowPosition(frameNode, static_cast<ArrowPosition>(arrowPosition));
 }
 
-void SetMenuAlign(
-    ArkUINodeHandle node, ArkUI_Int32 alignType, const ArkUI_Float32* values,
-    const ArkUI_Int32* units, ArkUI_Int32 size)
+void SetMenuAlign(ArkUINodeHandle node, ArkUI_Int32 alignType, const ArkUI_Float32* values, const ArkUI_Int32* units,
+    ArkUI_Int32 size)
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_VOID(frameNode);
@@ -328,7 +327,7 @@ void ResetFont(ArkUINodeHandle node)
     CHECK_NULL_VOID(selectTheme);
     auto textTheme = GetTheme<TextTheme>();
     CHECK_NULL_VOID(textTheme);
-    
+
     auto controlSize = SelectModelNG::GetControlSize(frameNode);
     SelectModelNG::SetFontSize(frameNode, selectTheme->GetFontSize(controlSize));
     SelectModelNG::SetFontWeight(frameNode, FontWeight::MEDIUM);
@@ -405,12 +404,11 @@ void ResetSelectOptionHeight(ArkUINodeHandle node) {}
 
 void SetSelectWidth(ArkUINodeHandle node, ArkUI_Float32 value, ArkUI_Int32 unit, ArkUI_CharPtr calcValue)
 {
-    auto *frameNode = reinterpret_cast<FrameNode *>(node);
+    auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_VOID(frameNode);
     auto unitEnum = static_cast<OHOS::Ace::DimensionUnit>(unit);
     if (unitEnum == DimensionUnit::CALC) {
-        ViewAbstract::SetWidth(
-            frameNode, CalcLength(CalcLength(std::string(calcValue))));
+        ViewAbstract::SetWidth(frameNode, CalcLength(CalcLength(std::string(calcValue))));
     } else {
         ViewAbstract::SetWidth(frameNode, CalcLength(value, unitEnum));
     }
@@ -418,19 +416,18 @@ void SetSelectWidth(ArkUINodeHandle node, ArkUI_Float32 value, ArkUI_Int32 unit,
 
 void ResetSelectWidth(ArkUINodeHandle node)
 {
-    auto *frameNode = reinterpret_cast<FrameNode *>(node);
+    auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_VOID(frameNode);
     ViewAbstract::ClearWidthOrHeight(frameNode, true);
 }
 
 void SetSelectHeight(ArkUINodeHandle node, ArkUI_Float32 value, ArkUI_Int32 unit, ArkUI_CharPtr calcValue)
 {
-    auto *frameNode = reinterpret_cast<FrameNode *>(node);
+    auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_VOID(frameNode);
     auto unitEnum = static_cast<OHOS::Ace::DimensionUnit>(unit);
     if (unitEnum == DimensionUnit::CALC) {
-        ViewAbstract::SetHeight(
-            frameNode, CalcLength(CalcLength(std::string(calcValue))));
+        ViewAbstract::SetHeight(frameNode, CalcLength(CalcLength(std::string(calcValue))));
     } else {
         ViewAbstract::SetHeight(frameNode, CalcLength(value, unitEnum));
     }
@@ -438,7 +435,7 @@ void SetSelectHeight(ArkUINodeHandle node, ArkUI_Float32 value, ArkUI_Int32 unit
 
 void ResetSelectHeight(ArkUINodeHandle node)
 {
-    auto *frameNode = reinterpret_cast<FrameNode *>(node);
+    auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_VOID(frameNode);
     ViewAbstract::ClearWidthOrHeight(frameNode, false);
 }
@@ -540,8 +537,8 @@ void ResetSelectValue(ArkUINodeHandle node)
     SelectModelNG::InitSelect(frameNode, params);
 }
 
-void SetSelectDivider(ArkUINodeHandle node, ArkUI_Uint32 color, const ArkUI_Float32* values,
-    const ArkUI_Int32* units, ArkUI_Int32 length)
+void SetSelectDivider(
+    ArkUINodeHandle node, ArkUI_Uint32 color, const ArkUI_Float32* values, const ArkUI_Int32* units, ArkUI_Int32 length)
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_VOID(frameNode);
@@ -648,12 +645,12 @@ void SetOnSelectSelect(ArkUINodeHandle node, void* extraParam)
         event.kind = TEXT_ARRAY;
         event.extraParam = reinterpret_cast<intptr_t>(extraParam);
         auto indexStr = std::to_string(index);
-        const char* arrayValue[] = {value.c_str(), indexStr.c_str()};
+        const char* arrayValue[] = { value.c_str(), indexStr.c_str() };
         event.textArrayEvent.subKind = ON_SELECT_SELECT;
         event.textArrayEvent.nativeStringArrayPtr = reinterpret_cast<intptr_t>(arrayValue);
         SendArkUIAsyncEvent(&event);
     };
     SelectModelNG::SetOnSelect(frameNode, std::move(onEvent));
 }
-}
+} // namespace NodeModifier
 } // namespace OHOS::Ace::NG

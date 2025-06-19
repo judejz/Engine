@@ -42,7 +42,7 @@ void NetConnCallbackTest::WaitFor(int timeoutSecond)
     cv_.wait_for(callbackLock, std::chrono::seconds(timeoutSecond));
 }
 
-int32_t NetConnCallbackTest::NetAvailable(sptr<NetHandle> &netHandle)
+int32_t NetConnCallbackTest::NetAvailable(sptr<NetHandle>& netHandle)
 {
     if (netHandle != nullptr) {
         return 0;
@@ -54,7 +54,7 @@ int32_t NetConnCallbackTest::NetAvailable(sptr<NetHandle> &netHandle)
 }
 
 int32_t NetConnCallbackTest::NetCapabilitiesChange(
-    sptr<NetHandle> &netHandle, const sptr<NetAllCapabilities> &netAllCap)
+    sptr<NetHandle>& netHandle, const sptr<NetAllCapabilities>& netAllCap)
 {
     if (netHandle == nullptr || netAllCap == nullptr) {
         return 0;
@@ -66,8 +66,7 @@ int32_t NetConnCallbackTest::NetCapabilitiesChange(
     return 0;
 }
 
-int32_t NetConnCallbackTest::NetConnectionPropertiesChange(sptr<NetHandle> &netHandle,
-    const sptr<NetLinkInfo> &info)
+int32_t NetConnCallbackTest::NetConnectionPropertiesChange(sptr<NetHandle>& netHandle, const sptr<NetLinkInfo>& info)
 {
     if (netHandle == nullptr || info == nullptr) {
         return 0;
@@ -78,7 +77,7 @@ int32_t NetConnCallbackTest::NetConnectionPropertiesChange(sptr<NetHandle> &netH
     return 0;
 }
 
-int32_t NetConnCallbackTest::NetLost(sptr<NetHandle> &netHandle)
+int32_t NetConnCallbackTest::NetLost(sptr<NetHandle>& netHandle)
 {
     if (netHandle == nullptr) {
         return 0;
@@ -95,10 +94,10 @@ int32_t NetConnCallbackTest::NetUnavailable()
     return 0;
 }
 
-int32_t NetConnCallbackTest::NetBlockStatusChange(sptr<NetHandle> &netHandle, bool blocked)
+int32_t NetConnCallbackTest::NetBlockStatusChange(sptr<NetHandle>& netHandle, bool blocked)
 {
-    NETMGR_LOG_D("NetConnCallbackTest::NetLost: netId = %{public}d bolcked = %{public}s",
-        netHandle->GetNetId(), blocked ? "true" : "false");
+    NETMGR_LOG_D("NetConnCallbackTest::NetLost: netId = %{public}d bolcked = %{public}s", netHandle->GetNetId(),
+        blocked ? "true" : "false");
     NotifyAll();
     return 0;
 }

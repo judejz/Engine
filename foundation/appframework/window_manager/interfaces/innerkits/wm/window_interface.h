@@ -109,6 +109,6 @@ public:
     virtual void OnSurfaceNodeDestroyed() {}
 };
 
-}
-}
+} // namespace Rosen
+} // namespace OHOS
 #endif // OHOS_ROSEN_WINDOW_INTERFACE_H

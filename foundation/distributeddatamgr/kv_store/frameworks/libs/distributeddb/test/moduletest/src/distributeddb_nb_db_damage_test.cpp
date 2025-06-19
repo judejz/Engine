@@ -26,7 +26,7 @@ using namespace DistributedDB;
 using namespace DistributedDBDataGenerator;
 
 namespace DistributedbNbDbDamage {
-KvStoreDelegateManager *g_manager = nullptr;
+KvStoreDelegateManager* g_manager = nullptr;
 
 class DistributedbNbDbDamageTest : public testing::Test {
 public:
@@ -36,28 +36,22 @@ public:
     void TearDown();
 };
 
-void DistributedbNbDbDamageTest::SetUpTestCase(void)
-{
-}
+void DistributedbNbDbDamageTest::SetUpTestCase(void) {}
 
-void DistributedbNbDbDamageTest::TearDownTestCase(void)
-{
-}
+void DistributedbNbDbDamageTest::TearDownTestCase(void) {}
 
 void DistributedbNbDbDamageTest::SetUp(void)
 {
     RemoveDir(DistributedDBConstant::NB_DIRECTOR);
-    UnitTest *test = UnitTest::GetInstance();
+    UnitTest* test = UnitTest::GetInstance();
     ASSERT_NE(test, nullptr);
-    const TestInfo *testinfo = test->current_test_info();
+    const TestInfo* testinfo = test->current_test_info();
     ASSERT_NE(testinfo, nullptr);
     string testCaseName = string(testinfo->name());
     MST_LOG("[SetUp] test case %s is start to run", testCaseName.c_str());
 }
 
-void DistributedbNbDbDamageTest::TearDown(void)
-{
-}
+void DistributedbNbDbDamageTest::TearDown(void) {}
 
 /*
  * @tc.name: DbDamageRecover 001
@@ -71,7 +65,7 @@ void DistributedbNbDbDamageTest::TearDown(void)
 HWTEST_F(DistributedbNbDbDamageTest, DbDamageRecover001, TestSize.Level1)
 {
     Option option = g_option;
-    KvStoreNbDelegate *delegate = DistributedDBNbTestTools::GetNbDelegateSuccess(g_manager, g_dbParameter1, option);
+    KvStoreNbDelegate* delegate = DistributedDBNbTestTools::GetNbDelegateSuccess(g_manager, g_dbParameter1, option);
     ASSERT_NE(g_manager, nullptr);
     ASSERT_NE(delegate, nullptr);
     EXPECT_EQ(g_manager->CloseKvStore(delegate), OK);
@@ -83,8 +77,8 @@ HWTEST_F(DistributedbNbDbDamageTest, DbDamageRecover001, TestSize.Level1)
      */
     KvStoreNbCorruptInfo corruptInfo;
     bool isCalled = false;
-    auto notifier = bind(&KvStoreNbCorruptInfo::CorruptCallBack, &corruptInfo,
-        placeholders::_1, placeholders::_2, placeholders::_3, std::ref(isCalled));
+    auto notifier = bind(&KvStoreNbCorruptInfo::CorruptCallBack, &corruptInfo, placeholders::_1, placeholders::_2,
+        placeholders::_3, std::ref(isCalled));
     g_manager->SetKvStoreCorruptionHandler(notifier);
     std::string dbFliePath = DistributedDBNbTestTools::GetKvNbStoreDirectory(g_dbParameter1);
     EXPECT_TRUE(DistributedDBNbTestTools::ModifyDatabaseFile(dbFliePath));
@@ -97,7 +91,7 @@ HWTEST_F(DistributedbNbDbDamageTest, DbDamageRecover001, TestSize.Level1)
     option.isNeedIntegrityCheck = true;
     option.isNeedRmCorruptedDb = false;
     DBStatus status;
-    KvStoreDelegateManager *manager = nullptr;
+    KvStoreDelegateManager* manager = nullptr;
     EXPECT_EQ(DistributedDBNbTestTools::GetNbDelegateStatus(manager, status, g_dbParameter1, option), nullptr);
     EXPECT_EQ(status, INVALID_PASSWD_OR_CORRUPTED_DB);
     EXPECT_TRUE(isCalled);
@@ -131,7 +125,7 @@ HWTEST_F(DistributedbNbDbDamageTest, DbDamageRecover002, TestSize.Level1)
      * @tc.steps: step1. device A put (k1,v1), close db and call SetKvStoreCorruptionHandler and make db file corrupted.
      * @tc.expected: step1. operate successfully.
      */
-    KvStoreNbDelegate *delegate = DistributedDBNbTestTools::GetNbDelegateSuccess(g_manager, g_dbParameter1, option);
+    KvStoreNbDelegate* delegate = DistributedDBNbTestTools::GetNbDelegateSuccess(g_manager, g_dbParameter1, option);
     ASSERT_NE(g_manager, nullptr);
     ASSERT_NE(delegate, nullptr);
     EXPECT_EQ(DistributedDBNbTestTools::Put(*delegate, KEY_1, VALUE_1), OK);
@@ -139,8 +133,8 @@ HWTEST_F(DistributedbNbDbDamageTest, DbDamageRecover002, TestSize.Level1)
     delegate = nullptr;
     KvStoreNbCorruptInfo corruptInfo;
     bool isCalled = false;
-    auto notifier = bind(&KvStoreNbCorruptInfo::CorruptCallBack, &corruptInfo,
-        placeholders::_1, placeholders::_2, placeholders::_3, std::ref(isCalled));
+    auto notifier = bind(&KvStoreNbCorruptInfo::CorruptCallBack, &corruptInfo, placeholders::_1, placeholders::_2,
+        placeholders::_3, std::ref(isCalled));
     g_manager->SetKvStoreCorruptionHandler(notifier);
     std::string dbFliePath = DistributedDBNbTestTools::GetKvNbStoreDirectory(g_dbParameter1);
     EXPECT_TRUE(DistributedDBNbTestTools::ModifyDatabaseFile(dbFliePath));
@@ -187,15 +181,15 @@ HWTEST_F(DistributedbNbDbDamageTest, DbDamageRecover003, TestSize.Level1)
      *  corrupted.
      * @tc.expected: step1. operate successfully.
      */
-    KvStoreDelegateManager *manager1 = nullptr;
-    KvStoreNbDelegate *delegate1 = DistributedDBNbTestTools::GetNbDelegateSuccess(manager1, g_dbParameter1, option);
+    KvStoreDelegateManager* manager1 = nullptr;
+    KvStoreNbDelegate* delegate1 = DistributedDBNbTestTools::GetNbDelegateSuccess(manager1, g_dbParameter1, option);
     ASSERT_NE(manager1, nullptr);
     ASSERT_NE(delegate1, nullptr);
 
     KvStoreNbCorruptInfo corruptInfo;
     bool isCalled = false;
-    auto notifier = bind(&KvStoreNbCorruptInfo::CorruptCallBack, &corruptInfo,
-        placeholders::_1, placeholders::_2, placeholders::_3, std::ref(isCalled));
+    auto notifier = bind(&KvStoreNbCorruptInfo::CorruptCallBack, &corruptInfo, placeholders::_1, placeholders::_2,
+        placeholders::_3, std::ref(isCalled));
     g_manager->SetKvStoreCorruptionHandler(notifier);
     std::string dbFliePath = DistributedDBNbTestTools::GetKvNbStoreDirectory(g_dbParameter1);
     EXPECT_TRUE(DistributedDBNbTestTools::ModifyDatabaseFile(dbFliePath));
@@ -208,8 +202,8 @@ HWTEST_F(DistributedbNbDbDamageTest, DbDamageRecover003, TestSize.Level1)
      */
     option.isNeedIntegrityCheck = true;
     option.isNeedRmCorruptedDb = false;
-    KvStoreDelegateManager *manager2 = nullptr;
-    KvStoreNbDelegate *delegate2 = DistributedDBNbTestTools::GetNbDelegateSuccess(manager2, g_dbParameter1, option);
+    KvStoreDelegateManager* manager2 = nullptr;
+    KvStoreNbDelegate* delegate2 = DistributedDBNbTestTools::GetNbDelegateSuccess(manager2, g_dbParameter1, option);
     ASSERT_NE(manager2, nullptr);
     ASSERT_NE(delegate2, nullptr);
     EXPECT_FALSE(isCalled);
@@ -248,4 +242,4 @@ HWTEST_F(DistributedbNbDbDamageTest, DbDamageRecover003, TestSize.Level1)
     Manager.SetKvStoreCorruptionHandler(nullptr);
     RemoveDir(DistributedDBConstant::NB_DIRECTOR);
 }
-} // end of namespace DistributedbNbDbDamageTest
+} // namespace DistributedbNbDbDamage

@@ -122,7 +122,7 @@ void ScrollBar::UpdateScrollBarRegion(
         normalWidthUpdate_ = false;
         isReverseUpdate_ = false;
     }
-    needAddLayoutInfo =false;
+    needAddLayoutInfo = false;
 }
 
 void ScrollBar::UpdateActiveRectSize(double activeSize)
@@ -183,10 +183,10 @@ void ScrollBar::SetRectTrickRegion(
         return;
     }
     double activeSize = barRegionSize_ * mainSize / estimatedHeight - outBoundary_;
-    
+
     if (!NearZero(outBoundary_)) {
-        activeSize = std::max(
-            std::max(activeSize, NormalizeToPx(minHeight_) - outBoundary_), NormalizeToPx(minDynamicHeight_));
+        activeSize =
+            std::max(std::max(activeSize, NormalizeToPx(minHeight_) - outBoundary_), NormalizeToPx(minDynamicHeight_));
     } else {
         activeSize = std::max(activeSize, NormalizeToPx(minHeight_));
     }
@@ -206,8 +206,8 @@ void ScrollBar::SetRectTrickRegion(
         offsetScale_ = (barRegionSize_ - activeSize) / (estimatedHeight - mainSize);
     }
     // Avoid crossing the top or bottom boundary.
-    double activeMainOffset = std::min(offsetScale_ * lastMainOffset, barRegionSize_ - activeSize)
-                                + NormalizeToPx(startReservedHeight_);
+    double activeMainOffset =
+        std::min(offsetScale_ * lastMainOffset, barRegionSize_ - activeSize) + NormalizeToPx(startReservedHeight_);
     activeMainOffset = !isReverse_ ? activeMainOffset : barRegionSize_ - activeSize - activeMainOffset;
     bool canUseAnimation = !isOutOfBoundary_ && !positionModeUpdate_;
     double inactiveSize = 0.0;
@@ -216,8 +216,9 @@ void ScrollBar::SetRectTrickRegion(
     if (positionMode_ == PositionMode::LEFT) {
         inactiveSize = activeRect_.Height();
         inactiveMainOffset = activeRect_.Top();
-        activeRect_ = Rect(-NormalizeToPx(position_) + NormalizeToPx(padding_.Left()),
-            activeMainOffset, normalWidth, activeSize) + offset;
+        activeRect_ = Rect(-NormalizeToPx(position_) + NormalizeToPx(padding_.Left()), activeMainOffset, normalWidth,
+                          activeSize) +
+                      offset;
         if (isUserNormalWidth_) {
             touchRegion_ = activeRect_;
             hoverRegion_ = activeRect_;
@@ -237,13 +238,13 @@ void ScrollBar::SetRectTrickRegion(
         } else {
             touchRegion_ =
                 activeRect_ -
-                Offset(NormalizeToPx(touchWidth_) - NormalizeToPx(normalWidth_) - NormalizeToPx(padding_.Right()),
-                    0.0) +
+                Offset(
+                    NormalizeToPx(touchWidth_) - NormalizeToPx(normalWidth_) - NormalizeToPx(padding_.Right()), 0.0) +
                 Size(NormalizeToPx(touchWidth_) - NormalizeToPx(normalWidth_), 0);
             hoverRegion_ =
                 activeRect_ -
-                Offset(NormalizeToPx(hoverWidth_) - NormalizeToPx(normalWidth_) - NormalizeToPx(padding_.Right()),
-                    0.0) +
+                Offset(
+                    NormalizeToPx(hoverWidth_) - NormalizeToPx(normalWidth_) - NormalizeToPx(padding_.Right()), 0.0) +
                 Size(NormalizeToPx(hoverWidth_) - NormalizeToPx(normalWidth_), 0);
         }
     } else if (positionMode_ == PositionMode::BOTTOM) {
@@ -542,8 +543,8 @@ void ScrollBar::HandleDragUpdate(const GestureEvent& info)
     }
     if (scrollPositionCallback_) {
         // The offset of the mouse wheel and gesture is opposite.
-        auto offset = info.GetInputEventType() == InputEventType::AXIS ?
-                      info.GetMainDelta() : CalcPatternOffset(info.GetMainDelta());
+        auto offset = info.GetInputEventType() == InputEventType::AXIS ? info.GetMainDelta()
+                                                                       : CalcPatternOffset(info.GetMainDelta());
         if (IsReverse()) {
             offset = -offset;
         }
@@ -585,8 +586,8 @@ void ScrollBar::HandleDragEnd(const GestureEvent& info)
         });
     }
     if (calePredictSnapOffsetCallback_ && startScrollSnapMotionCallback_) {
-        auto predictSnapOffset = calePredictSnapOffsetCallback_(CalcPatternOffset(frictionMotion_->GetFinalPosition()),
-                                                                CalcPatternOffset(GetDragOffset()), -velocity);
+        auto predictSnapOffset = calePredictSnapOffsetCallback_(
+            CalcPatternOffset(frictionMotion_->GetFinalPosition()), CalcPatternOffset(GetDragOffset()), -velocity);
         // If snap scrolling, predictSnapOffset will has a value.
         if (predictSnapOffset.has_value() && !NearZero(predictSnapOffset.value())) {
             startScrollSnapMotionCallback_(predictSnapOffset.value(), velocity);

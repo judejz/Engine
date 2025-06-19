@@ -34,15 +34,16 @@
 
 namespace OHOS {
 namespace MMI {
-using EventFun = std::function<int32_t(libinput_event *event)>;
-using NotifyDeviceChange = std::function<void(int32_t, int32_t, char *)>;
+using EventFun = std::function<int32_t(libinput_event* event)>;
+using NotifyDeviceChange = std::function<void(int32_t, int32_t, char*)>;
 class InputEventHandler final : public std::enable_shared_from_this<InputEventHandler> {
     DECLARE_DELAYED_SINGLETON(InputEventHandler);
+
 public:
     DISALLOW_COPY_AND_MOVE(InputEventHandler);
     void Init(UDSServer& udsServer);
-    void OnEvent(void *event, int64_t frameTime);
-    UDSServer *GetUDSServer() const;
+    void OnEvent(void* event, int64_t frameTime);
+    UDSServer* GetUDSServer() const;
 
     std::shared_ptr<EventNormalizeHandler> GetEventNormalizeHandler() const;
     std::shared_ptr<EventInterceptorHandler> GetInterceptorHandler() const;
@@ -58,7 +59,7 @@ private:
     bool IsTouchpadMistouch(libinput_event* event);
     bool IsTouchpadTapMistouch(libinput_event* event);
 
-    UDSServer *udsServer_ { nullptr };
+    UDSServer* udsServer_ { nullptr };
     std::shared_ptr<EventNormalizeHandler> eventNormalizeHandler_ { nullptr };
     std::shared_ptr<EventFilterHandler> eventFilterHandler_ { nullptr };
     std::shared_ptr<EventInterceptorHandler> eventInterceptorHandler_ { nullptr };

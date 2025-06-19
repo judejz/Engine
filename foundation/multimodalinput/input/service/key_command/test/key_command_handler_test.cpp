@@ -718,9 +718,9 @@ HWTEST_F(KeyCommandHandlerTest, KeyCommandHandlerTest_UpdateSettingsXml_001, Tes
     KeyCommandHandler handler;
     ASSERT_EQ(handler.UpdateSettingsXml("", 100), COMMON_PARAMETER_ERROR);
     ASSERT_EQ(handler.UpdateSettingsXml("businessId", 100), COMMON_PARAMETER_ERROR);
-    handler.businessIds_ = {"businessId1", "businessId2"};
+    handler.businessIds_ = { "businessId1", "businessId2" };
     ASSERT_EQ(handler.UpdateSettingsXml("businessId3", 100), COMMON_PARAMETER_ERROR);
-    handler.businessIds_ = {"businessId"};
+    handler.businessIds_ = { "businessId" };
     ASSERT_EQ(handler.UpdateSettingsXml("businessId", 1000), 0);
     auto result = PREFERENCES_MGR->SetShortKeyDuration("businessId", 100);
     ASSERT_EQ(handler.UpdateSettingsXml("businessId", 100), result);

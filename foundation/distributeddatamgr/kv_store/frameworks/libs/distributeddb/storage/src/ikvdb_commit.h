@@ -24,20 +24,20 @@ class IKvDBCommit {
 public:
     virtual ~IKvDBCommit() {};
     virtual Version GetCommitVersion() const = 0;
-    virtual void SetCommitVersion(const Version &versionInfo) = 0;
+    virtual void SetCommitVersion(const Version& versionInfo) = 0;
     virtual CommitID GetCommitId() const = 0;
-    virtual void SetCommitId(const CommitID &id) = 0;
+    virtual void SetCommitId(const CommitID& id) = 0;
     virtual CommitID GetLeftParentId() const = 0;
-    virtual void SetLeftParentId(const CommitID &id) = 0;
+    virtual void SetLeftParentId(const CommitID& id) = 0;
     virtual CommitID GetRightParentId() const = 0;
-    virtual void SetRightParentId(const CommitID &id) = 0;
+    virtual void SetRightParentId(const CommitID& id) = 0;
     virtual Timestamp GetTimestamp() const = 0;
     virtual void SetTimestamp(Timestamp timestamp) = 0;
     virtual bool GetLocalFlag() const = 0;
     virtual void SetLocalFlag(bool localFlag) = 0;
     virtual DeviceID GetDeviceInfo() const = 0;
-    virtual void SetDeviceInfo(const DeviceID &deviceInfo) = 0;
+    virtual void SetDeviceInfo(const DeviceID& deviceInfo) = 0;
 };
-}
+} // namespace DistributedDB
 
 #endif

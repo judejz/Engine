@@ -78,9 +78,8 @@ std::shared_ptr<Media::PixelMap> GetPixelMapFromData()
     Drawing::ColorType colorType =
         static_cast<Drawing::ColorType>(GetData<int32_t>() % 10); // Max Drawing::ColorType is 10
     Drawing::AlphaType alphaType =
-        static_cast<Drawing::AlphaType>(GetData<int32_t>() % 4);  // Max Drawing::AlphaType is 4
-    Drawing::ImageInfo info =
-        Drawing::ImageInfo(pixelmap->GetWidth(), pixelmap->GetHeight(), colorType, alphaType);
+        static_cast<Drawing::AlphaType>(GetData<int32_t>() % 4); // Max Drawing::AlphaType is 4
+    Drawing::ImageInfo info = Drawing::ImageInfo(pixelmap->GetWidth(), pixelmap->GetHeight(), colorType, alphaType);
     auto surface = Drawing::Surface::MakeRasterDirect(info, address, pixelmap->GetRowBytes());
     if (surface == nullptr) {
         return nullptr;
@@ -111,16 +110,16 @@ bool RSMainFuzzTest(const uint8_t* data, size_t size)
 
     // getdata
     std::shared_ptr<Media::PixelMap> pixelMap = GetPixelMapFromData();
-    Drawing::TileMode tileX = static_cast<Drawing::TileMode>(GetData<int>() % 4);   // Max Drawing::TileMode is 4
-    Drawing::TileMode tileY = static_cast<Drawing::TileMode>(GetData<int>() % 4);   // Max Drawing::TileMode is 4
+    Drawing::TileMode tileX = static_cast<Drawing::TileMode>(GetData<int>() % 4); // Max Drawing::TileMode is 4
+    Drawing::TileMode tileY = static_cast<Drawing::TileMode>(GetData<int>() % 4); // Max Drawing::TileMode is 4
     Drawing::SamplingOptions sampling;
-    if (GetData<int>() % 2) {   // use cubic sampling
-        sampling = Drawing::SamplingOptions({GetData<float>(), GetData<float>()});
+    if (GetData<int>() % 2) { // use cubic sampling
+        sampling = Drawing::SamplingOptions({ GetData<float>(), GetData<float>() });
     } else {
         Drawing::FilterMode filterMode =
-            static_cast<Drawing::FilterMode>(GetData<int>() % 2);  // Max Drawing::FilterMode is 2
+            static_cast<Drawing::FilterMode>(GetData<int>() % 2); // Max Drawing::FilterMode is 2
         Drawing::MipmapMode mipmapMode =
-            static_cast<Drawing::MipmapMode>(GetData<int>() % 3);  // Max Drawing::MipmapMode is 3
+            static_cast<Drawing::MipmapMode>(GetData<int>() % 3); // Max Drawing::MipmapMode is 3
         sampling = Drawing::SamplingOptions(filterMode, mipmapMode);
     }
     Drawing::Matrix matrix;

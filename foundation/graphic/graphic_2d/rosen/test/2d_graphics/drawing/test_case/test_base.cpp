@@ -40,7 +40,7 @@ int TestBase::CreateBitmapCanvas()
         TestCommon::Log("failed to create pixelmap");
         return RET_FAILED;
     }
-    Drawing::BitmapFormat format {Drawing::COLORTYPE_RGBA_8888, Drawing::ALPHATYPE_OPAQUE};
+    Drawing::BitmapFormat format { Drawing::COLORTYPE_RGBA_8888, Drawing::ALPHATYPE_OPAQUE };
     bitmap_.Build(width_, height_, format);
     OHOS::Media::ImageInfo imageInfo;
     pixelMap_->GetImageInfo(imageInfo);
@@ -70,7 +70,7 @@ int TestBase::DiasplayToScreen()
         TestCommon::Log("playbackCanvas_ is null ");
         return RET_FAILED;
     }
-    playbackCanvas_->DrawColor(0xff000000); //0xff000000 black
+    playbackCanvas_->DrawColor(0xff000000); // 0xff000000 black
     playbackCanvas_->DrawBitmap(bitmap_, 0, 0);
     return RET_OK;
 }

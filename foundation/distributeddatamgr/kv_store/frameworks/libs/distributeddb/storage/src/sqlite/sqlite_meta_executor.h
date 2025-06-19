@@ -21,27 +21,22 @@
 namespace DistributedDB {
 class SqliteMetaExecutor {
 public:
-    enum class MetaMode {
-        KV = 0,
-        KV_ATTACH = 1,
-        RDB = 2
-    };
-    static int GetMetaKeysByKeyPrefix(const std::string &keyPre, sqlite3 *dbHandle, MetaMode metaMode, bool isMemDb,
-        std::set<std::string> &outKeys);
+    enum class MetaMode { KV = 0, KV_ATTACH = 1, RDB = 2 };
+    static int GetMetaKeysByKeyPrefix(
+        const std::string& keyPre, sqlite3* dbHandle, MetaMode metaMode, bool isMemDb, std::set<std::string>& outKeys);
 
-    static int GetAllKeys(sqlite3_stmt *statement, bool isMemDb, std::vector<Key> &keys);
+    static int GetAllKeys(sqlite3_stmt* statement, bool isMemDb, std::vector<Key>& keys);
 
-    static int GetExistsDevicesFromMeta(sqlite3 *dbHandle, MetaMode metaMode,
-        bool isMemDb, std::set<std::string> &devices);
+    static int GetExistsDevicesFromMeta(
+        sqlite3* dbHandle, MetaMode metaMode, bool isMemDb, std::set<std::string>& devices);
+
 private:
-    static constexpr const char *SELECT_ATTACH_META_KEYS_BY_PREFIX =
-        "SELECT key FROM meta.meta_data where key like ?;";
+    static constexpr const char* SELECT_ATTACH_META_KEYS_BY_PREFIX = "SELECT key FROM meta.meta_data where key like ?;";
 
-    static constexpr const char *SELECT_META_KEYS_BY_PREFIX =
-        "SELECT key FROM meta_data where key like ?;";
+    static constexpr const char* SELECT_META_KEYS_BY_PREFIX = "SELECT key FROM meta_data where key like ?;";
 
-    static constexpr const char *SELECT_RDB_META_KEYS_BY_PREFIX =
+    static constexpr const char* SELECT_RDB_META_KEYS_BY_PREFIX =
         "SELECT key FROM naturalbase_rdb_aux_metadata where key like ?;";
 };
-} // DistributedDB
+} // namespace DistributedDB
 #endif // SQLITE_META_EXECUTOR_H

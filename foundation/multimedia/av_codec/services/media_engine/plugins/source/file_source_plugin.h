@@ -44,8 +44,8 @@ public:
     Status Deinit() override;
     Status Prepare() override;
     Status Reset() override;
-    Status GetParameter(std::shared_ptr<Meta> &meta) override;
-    Status SetParameter(const std::shared_ptr<Meta> &meta) override;
+    Status GetParameter(std::shared_ptr<Meta>& meta) override;
+    Status SetParameter(const std::shared_ptr<Meta>& meta) override;
     Status SetCallback(Callback* cb) override;
     Status SetSource(std::shared_ptr<MediaSource> source) override;
     Status Read(std::shared_ptr<Buffer>& buffer, uint64_t offset, size_t expectedLen) override;
@@ -55,13 +55,14 @@ public:
     Status SeekTo(uint64_t offset) override;
 
     std::shared_ptr<Allocator> GetAllocator();
+
 private:
     std::string fileName_ {};
     std::FILE* fp_;
     uint64_t fileSize_;
     Seekable seekable_;
     uint64_t position_;
-    std::shared_ptr<FileSourceAllocator> mAllocator_ {nullptr};
+    std::shared_ptr<FileSourceAllocator> mAllocator_ { nullptr };
 
     Status ParseFileName(const std::string& uri);
     Status CheckFileStat();
@@ -69,7 +70,7 @@ private:
     void CloseFile();
 };
 } // namespace FileSource
-} // namespace Plugin
+} // namespace Plugins
 } // namespace Media
 } // namespace OHOS
 

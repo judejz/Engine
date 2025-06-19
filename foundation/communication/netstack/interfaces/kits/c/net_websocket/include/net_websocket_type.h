@@ -50,7 +50,7 @@ struct WebSocket_CloseResult {
     /** Error code */
     uint32_t code;
     /** Error cause */
-    const char *reason;
+    const char* reason;
 };
 
 /**
@@ -63,7 +63,7 @@ struct WebSocket_CloseOption {
     /** Error code */
     uint32_t code;
     /** Error cause */
-    const char *reason;
+    const char* reason;
 };
 
 /**
@@ -76,7 +76,7 @@ struct WebSocket_ErrorResult {
     /** Error code */
     uint32_t errorCode;
     /** Error message */
-    const char *errorMessage;
+    const char* errorMessage;
 };
 
 /**
@@ -89,7 +89,7 @@ struct WebSocket_OpenResult {
     /** Connection success code */
     uint32_t code;
     /** Connection success reason */
-    const char *reason;
+    const char* reason;
 };
 
 /**
@@ -100,7 +100,7 @@ struct WebSocket_OpenResult {
  * @since 11
  * @version 1.0
  */
-typedef void (*WebSocket_OnOpenCallback)(struct WebSocket *client, WebSocket_OpenResult openResult);
+typedef void (*WebSocket_OnOpenCallback)(struct WebSocket* client, WebSocket_OpenResult openResult);
 
 /**
  * @brief Defines the callback function invoked when data is received.
@@ -111,7 +111,7 @@ typedef void (*WebSocket_OnOpenCallback)(struct WebSocket *client, WebSocket_Ope
  * @since 11
  * @version 1.0
  */
-typedef void (*WebSocket_OnMessageCallback)(struct WebSocket *client, char *data, uint32_t length);
+typedef void (*WebSocket_OnMessageCallback)(struct WebSocket* client, char* data, uint32_t length);
 
 /**
  * @brief Defines the callback function invoked when an error message is received.
@@ -121,7 +121,7 @@ typedef void (*WebSocket_OnMessageCallback)(struct WebSocket *client, char *data
  * @since 11
  * @version 1.0
  */
-typedef void (*WebSocket_OnErrorCallback)(struct WebSocket *client, WebSocket_ErrorResult errorResult);
+typedef void (*WebSocket_OnErrorCallback)(struct WebSocket* client, WebSocket_ErrorResult errorResult);
 
 /**
  * @brief Defines the callback function invoked when a <b>close</b> message is received.
@@ -131,7 +131,7 @@ typedef void (*WebSocket_OnErrorCallback)(struct WebSocket *client, WebSocket_Er
  * @since 11
  * @version 1.0
  */
-typedef void (*WebSocket_OnCloseCallback)(struct WebSocket *client, WebSocket_CloseResult closeResult);
+typedef void (*WebSocket_OnCloseCallback)(struct WebSocket* client, WebSocket_CloseResult closeResult);
 
 /**
  * @brief Adds the header linked list to the WebSocket client.
@@ -141,11 +141,11 @@ typedef void (*WebSocket_OnCloseCallback)(struct WebSocket *client, WebSocket_Cl
  */
 struct WebSocket_Header {
     /** Header field name */
-    const char *fieldName;
+    const char* fieldName;
     /** Header field content */
-    const char *fieldValue;
+    const char* fieldValue;
     /** Next pointer of the header linked list */
-    struct WebSocket_Header *next;
+    struct WebSocket_Header* next;
 };
 
 /**
@@ -156,7 +156,7 @@ struct WebSocket_Header {
  * @version 1.0
  */
 struct WebSocket_RequestOptions {
-    struct WebSocket_Header *headers;
+    struct WebSocket_Header* headers;
 };
 
 /**

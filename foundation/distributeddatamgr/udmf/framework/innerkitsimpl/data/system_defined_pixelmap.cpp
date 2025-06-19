@@ -22,7 +22,7 @@ SystemDefinedPixelMap::SystemDefinedPixelMap()
     this->dataType_ = SYSTEM_DEFINED_PIXEL_MAP;
 }
 
-SystemDefinedPixelMap::SystemDefinedPixelMap(std::vector<uint8_t> &data)
+SystemDefinedPixelMap::SystemDefinedPixelMap(std::vector<uint8_t>& data)
 {
     this->dataType_ = SYSTEM_DEFINED_PIXEL_MAP;
     this->rawData_ = std::move(data);
@@ -46,7 +46,7 @@ std::vector<uint8_t> SystemDefinedPixelMap::GetRawData() const
     return this->rawData_;
 }
 
-void SystemDefinedPixelMap::SetRawData(const std::vector<uint8_t> &rawData)
+void SystemDefinedPixelMap::SetRawData(const std::vector<uint8_t>& rawData)
 {
     this->rawData_ = rawData;
 }

@@ -79,8 +79,7 @@ public:
 
     bool operator==(const Quaternion& q) const
     {
-        return NearEqual(x_, q.x_) && NearEqual(y_, q.y_)
-            && NearEqual(z_, q.z_) && NearEqual(w_, q.w_);
+        return NearEqual(x_, q.x_) && NearEqual(y_, q.y_) && NearEqual(z_, q.z_) && NearEqual(w_, q.w_);
     }
 
     bool operator!=(const Quaternion& q) const

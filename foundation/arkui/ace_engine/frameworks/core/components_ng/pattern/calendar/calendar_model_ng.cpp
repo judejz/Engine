@@ -229,8 +229,8 @@ void CalendarModelNG::SetDirection(const int32_t dir)
     swiperFrameNode->MarkModifyDone();
 }
 
-void CalendarModelNG::SetCurrentDayStyle(const CurrentDayStyleData& currentDayStyleData,
-    const CurrentDayStyleData& CurrentDayStyleDataImpl)
+void CalendarModelNG::SetCurrentDayStyle(
+    const CurrentDayStyleData& currentDayStyleData, const CurrentDayStyleData& CurrentDayStyleDataImpl)
 {
     NG::CurrentDayStyle currentDayStyle;
     if (currentDayStyleData.dayColor.has_value()) {
@@ -377,12 +377,10 @@ void CalendarModelNG::SetCurrentDayStyle(const CurrentDayStyle& currentDayStyle)
             calendarPaintProperty->UpdateUnderscoreYAxisOffset(currentDayStyle.GetUnderscoreYAxisOffsetValue());
         }
         if (currentDayStyle.HasScheduleMarkerXAxisOffset()) {
-            calendarPaintProperty->UpdateScheduleMarkerXAxisOffset(
-                currentDayStyle.GetScheduleMarkerXAxisOffsetValue());
+            calendarPaintProperty->UpdateScheduleMarkerXAxisOffset(currentDayStyle.GetScheduleMarkerXAxisOffsetValue());
         }
         if (currentDayStyle.HasScheduleMarkerYAxisOffset()) {
-            calendarPaintProperty->UpdateScheduleMarkerYAxisOffset(
-                currentDayStyle.GetScheduleMarkerYAxisOffsetValue());
+            calendarPaintProperty->UpdateScheduleMarkerYAxisOffset(currentDayStyle.GetScheduleMarkerYAxisOffsetValue());
         }
         if (currentDayStyle.HasColSpace()) {
             calendarPaintProperty->UpdateColSpace(currentDayStyle.GetColSpaceValue());
@@ -451,8 +449,7 @@ void CalendarModelNG::SetNonCurrentDayStyle(const NonCurrentDayStyle& nonCurrent
         auto calendarPaintProperty = calendarFrameNode->GetPaintProperty<CalendarPaintProperty>();
         CHECK_NULL_VOID(calendarPaintProperty);
         if (nonCurrentDayStyle.HasNonCurrentMonthDayColor()) {
-            calendarPaintProperty->UpdateNonCurrentMonthDayColor(
-                nonCurrentDayStyle.GetNonCurrentMonthDayColorValue());
+            calendarPaintProperty->UpdateNonCurrentMonthDayColor(nonCurrentDayStyle.GetNonCurrentMonthDayColorValue());
         }
         if (nonCurrentDayStyle.HasNonCurrentMonthLunarColor()) {
             calendarPaintProperty->UpdateNonCurrentMonthLunarColor(

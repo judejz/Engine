@@ -39,7 +39,8 @@ void RSImageCacheTest::TearDownTestCase() {}
 void RSImageCacheTest::SetUp() {}
 void RSImageCacheTest::TearDown() {}
 
-HWTEST_F(RSImageCacheTest, Singleton001, TestSize.Level1) {
+HWTEST_F(RSImageCacheTest, Singleton001, TestSize.Level1)
+{
     GTEST_LOG_(INFO) << "RSImageCacheTest Singleton001 start";
 
     auto& instance1 = RSImageCache::Instance();
@@ -54,7 +55,8 @@ HWTEST_F(RSImageCacheTest, Singleton001, TestSize.Level1) {
  * @tc.desc: Verify the GetDrawingImageCache
  * @tc.type:FUNC
  */
-HWTEST_F(RSImageCacheTest, DrawingImageCache001, TestSize.Level1) {
+HWTEST_F(RSImageCacheTest, DrawingImageCache001, TestSize.Level1)
+{
     GTEST_LOG_(INFO) << "RSImageCacheTest DrawingImageCache001 start";
 
     auto& instance = RSImageCache::Instance();
@@ -69,12 +71,13 @@ HWTEST_F(RSImageCacheTest, DrawingImageCache001, TestSize.Level1) {
  * @tc.desc: Verify the CacheDrawingImage && GetDrawingImageCache
  * @tc.type:FUNC
  */
-HWTEST_F(RSImageCacheTest, DrawingImageCache002, TestSize.Level1) {
+HWTEST_F(RSImageCacheTest, DrawingImageCache002, TestSize.Level1)
+{
     GTEST_LOG_(INFO) << "RSImageCacheTest DrawingImageCache002 start";
 
     auto& instance = RSImageCache::Instance();
-    std::map<uint64_t, std::shared_ptr<Drawing::Image>>  imgMap;
-    for (uint64_t uniqueId = 1;uniqueId < 16;uniqueId++) {
+    std::map<uint64_t, std::shared_ptr<Drawing::Image>> imgMap;
+    for (uint64_t uniqueId = 1; uniqueId < 16; uniqueId++) {
         auto img = std::make_shared<Drawing::Image>();
         instance.CacheDrawingImage(uniqueId, img);
         imgMap[uniqueId] = img;
@@ -91,7 +94,8 @@ HWTEST_F(RSImageCacheTest, DrawingImageCache002, TestSize.Level1) {
  * @tc.desc: Verify the ReleaseDrawingImageCache
  * @tc.type:FUNC
  */
-HWTEST_F(RSImageCacheTest, ModifyDrawingImageCacheRefCount001, TestSize.Level1) {
+HWTEST_F(RSImageCacheTest, ModifyDrawingImageCacheRefCount001, TestSize.Level1)
+{
     GTEST_LOG_(INFO) << "RSImageCacheTest ModifyDrawingImageCacheRefCount001 start";
 
     auto& instance = RSImageCache::Instance();
@@ -111,17 +115,18 @@ HWTEST_F(RSImageCacheTest, ModifyDrawingImageCacheRefCount001, TestSize.Level1) 
  * @tc.desc: Verify the IncreaseDrawingImageCacheRefCount && ReleaseDrawingImageCache
  * @tc.type:FUNC
  */
-HWTEST_F(RSImageCacheTest, ModifyDrawingImageCacheRefCount002, TestSize.Level1) {
+HWTEST_F(RSImageCacheTest, ModifyDrawingImageCacheRefCount002, TestSize.Level1)
+{
     GTEST_LOG_(INFO) << "RSImageCacheTest ModifyDrawingImageCacheRefCount002 start";
 
     auto& instance = RSImageCache::Instance();
     const uint64_t ADDED_ID = 300;
     auto img = std::make_shared<Drawing::Image>();
     instance.CacheDrawingImage(ADDED_ID, img);
-    for (uint64_t count = 0;count < 10;count++) {
+    for (uint64_t count = 0; count < 10; count++) {
         instance.IncreaseDrawingImageCacheRefCount(ADDED_ID);
     }
-    for (uint64_t count = 0;count < 9;count++) {
+    for (uint64_t count = 0; count < 9; count++) {
         instance.ReleaseDrawingImageCache(ADDED_ID);
         EXPECT_NE(instance.GetDrawingImageCache(ADDED_ID), nullptr);
     }
@@ -136,7 +141,8 @@ HWTEST_F(RSImageCacheTest, ModifyDrawingImageCacheRefCount002, TestSize.Level1) 
  * @tc.desc: Verify the GetPixelMapCache
  * @tc.type:FUNC
  */
-HWTEST_F(RSImageCacheTest, CachePixelMap001, TestSize.Level1) {
+HWTEST_F(RSImageCacheTest, CachePixelMap001, TestSize.Level1)
+{
     GTEST_LOG_(INFO) << "RSImageCacheTest CachePixelMap001 start";
 
     auto& instance = RSImageCache::Instance();
@@ -151,12 +157,13 @@ HWTEST_F(RSImageCacheTest, CachePixelMap001, TestSize.Level1) {
  * @tc.desc: Verify the GetPixelMapCache && CachePixelMap
  * @tc.type:FUNC
  */
-HWTEST_F(RSImageCacheTest, CachePixelMap002, TestSize.Level1) {
+HWTEST_F(RSImageCacheTest, CachePixelMap002, TestSize.Level1)
+{
     GTEST_LOG_(INFO) << "RSImageCacheTest CachePixelMap002 start";
 
     auto& instance = RSImageCache::Instance();
-    std::map<uint64_t, std::shared_ptr<Media::PixelMap>>  pixelMap;
-    for (uint64_t uniqueId = 1;uniqueId < 16;uniqueId++) {
+    std::map<uint64_t, std::shared_ptr<Media::PixelMap>> pixelMap;
+    for (uint64_t uniqueId = 1; uniqueId < 16; uniqueId++) {
         auto pixel = std::make_shared<Media::PixelMap>();
         instance.CachePixelMap(uniqueId, pixel);
         pixelMap[uniqueId] = pixel;
@@ -173,7 +180,8 @@ HWTEST_F(RSImageCacheTest, CachePixelMap002, TestSize.Level1) {
  * @tc.desc: Verify the ReleasePixelMapCache
  * @tc.type:FUNC
  */
-HWTEST_F(RSImageCacheTest, ModifyPixelMapCacheRefCount001, TestSize.Level1) {
+HWTEST_F(RSImageCacheTest, ModifyPixelMapCacheRefCount001, TestSize.Level1)
+{
     GTEST_LOG_(INFO) << "RSImageCacheTest ModifyPixelMapCacheRefCount001 start";
 
     auto& instance = RSImageCache::Instance();
@@ -193,17 +201,18 @@ HWTEST_F(RSImageCacheTest, ModifyPixelMapCacheRefCount001, TestSize.Level1) {
  * @tc.desc: Verify the ReleasePixelMapCache && IncreasePixelMapCacheRefCount
  * @tc.type:FUNC
  */
-HWTEST_F(RSImageCacheTest, ModifyPixelMapCacheRefCount002, TestSize.Level1) {
+HWTEST_F(RSImageCacheTest, ModifyPixelMapCacheRefCount002, TestSize.Level1)
+{
     GTEST_LOG_(INFO) << "RSImageCacheTest ModifyPixelMapCacheRefCount002 start";
 
     auto& instance = RSImageCache::Instance();
     const uint64_t ADDED_ID = 600;
     auto pixel = std::make_shared<Media::PixelMap>();
     instance.CachePixelMap(ADDED_ID, pixel);
-    for (uint64_t count = 0;count < 10;count++) {
+    for (uint64_t count = 0; count < 10; count++) {
         instance.IncreasePixelMapCacheRefCount(ADDED_ID);
     }
-    for (uint64_t count = 0;count < 9;count++) {
+    for (uint64_t count = 0; count < 9; count++) {
         instance.ReleasePixelMapCache(ADDED_ID);
         EXPECT_NE(instance.GetPixelMapCache(ADDED_ID), nullptr);
     }
@@ -218,7 +227,8 @@ HWTEST_F(RSImageCacheTest, ModifyPixelMapCacheRefCount002, TestSize.Level1) {
  * @tc.desc: Verify CacheRenderDrawingImageByPixelMapId && GetRenderDrawingImageCacheByPixelMapId
  * @tc.type:FUNC
  */
-HWTEST_F(RSImageCacheTest, RenderDrawingImageByPixelMapId001, TestSize.Level1) {
+HWTEST_F(RSImageCacheTest, RenderDrawingImageByPixelMapId001, TestSize.Level1)
+{
     GTEST_LOG_(INFO) << "RSImageCacheTest RenderDrawingImageByPixelMapId001 start";
 
     auto& instance = RSImageCache::Instance();
@@ -242,7 +252,8 @@ HWTEST_F(RSImageCacheTest, RenderDrawingImageByPixelMapId001, TestSize.Level1) {
  * @tc.desc: Verify ReleaseDrawingImageCacheByPixelMapId
  * @tc.type:FUNC
  */
-HWTEST_F(RSImageCacheTest, RenderDrawingImageByPixelMapId002, TestSize.Level1) {
+HWTEST_F(RSImageCacheTest, RenderDrawingImageByPixelMapId002, TestSize.Level1)
+{
     GTEST_LOG_(INFO) << "RSImageCacheTest RenderDrawingImageByPixelMapId002 start";
 
     auto& instance = RSImageCache::Instance();
@@ -260,5 +271,5 @@ HWTEST_F(RSImageCacheTest, RenderDrawingImageByPixelMapId002, TestSize.Level1) {
 
     GTEST_LOG_(INFO) << "RSImageCacheTest RenderDrawingImageByPixelMapId002 start";
 }
-}
-}
+} // namespace Rosen
+} // namespace OHOS

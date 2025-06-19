@@ -100,7 +100,7 @@ struct PositionStatus01 {
     int position = 0;
 };
 
-void SetResultSetCacheMode(KvStoreNbDelegate *delegate, bool isRowIdMode)
+void SetResultSetCacheMode(KvStoreNbDelegate* delegate, bool isRowIdMode)
 {
     int cacheMode = 0;
     if (isRowIdMode) {
@@ -112,7 +112,7 @@ void SetResultSetCacheMode(KvStoreNbDelegate *delegate, bool isRowIdMode)
     EXPECT_EQ(delegate->Pragma(RESULT_SET_CACHE_MODE, data), OK);
 }
 
-bool JudgePosition(KvStoreResultSet *&resultSet, const PositionStatus01 &currentStatus)
+bool JudgePosition(KvStoreResultSet*& resultSet, const PositionStatus01& currentStatus)
 {
     Entry entry;
     bool bRes = true;
@@ -130,14 +130,14 @@ bool JudgePosition(KvStoreResultSet *&resultSet, const PositionStatus01 &current
     bRes = bRes && (position == currentStatus.position);
     return bRes;
 }
-}
+} // namespace
 
-void DistributeddbNbCursorTestcase::ResultSetDb001(KvStoreNbDelegate *delegate, bool isRowIdMode)
+void DistributeddbNbCursorTestcase::ResultSetDb001(KvStoreNbDelegate* delegate, bool isRowIdMode)
 {
     ASSERT_TRUE(delegate != nullptr);
     SetResultSetCacheMode(delegate, isRowIdMode);
     std::vector<DistributedDB::Entry> entries;
-    EntrySize entrySize = {KEY_SIX_BYTE, VALUE_ONE_K_BYTE};
+    EntrySize entrySize = { KEY_SIX_BYTE, VALUE_ONE_K_BYTE };
     GenerateAppointPrefixAndSizeRecords(entries, entrySize, ONE_HUNDRED_RECORDS);
     for (int index = 0; index < ONE_HUNDRED_RECORDS; index++) {
         EXPECT_TRUE(delegate->Put(entries[index].key, entries[index].value) == OK);
@@ -146,7 +146,7 @@ void DistributeddbNbCursorTestcase::ResultSetDb001(KvStoreNbDelegate *delegate, 
      * @tc.steps: step1. call GetEntries interface to get KvStoreResultSet.
      * @tc.expected: step1. get success.
      */
-    KvStoreResultSet *resultSet = nullptr;
+    KvStoreResultSet* resultSet = nullptr;
     EXPECT_TRUE(delegate->GetEntries(KEY_K, resultSet) == OK);
 
     /**
@@ -166,7 +166,7 @@ void DistributeddbNbCursorTestcase::ResultSetDb001(KvStoreNbDelegate *delegate, 
      * @tc.steps: step4. call GetEntry, IsFirst, IsLast, IsBeforeFirst, IsAfterLast and GetPostion interface.
      * @tc.expected: step4. when the Current position is -1, other position judge interface can return right result.
      */
-    PositionStatus01 currentStatus1 = {NOT_FOUND, false, false, true, false, CURSOR_POSITION_NEGATIVE1};
+    PositionStatus01 currentStatus1 = { NOT_FOUND, false, false, true, false, CURSOR_POSITION_NEGATIVE1 };
     EXPECT_TRUE(JudgePosition(resultSet, currentStatus1));
 
     /**
@@ -178,7 +178,7 @@ void DistributeddbNbCursorTestcase::ResultSetDb001(KvStoreNbDelegate *delegate, 
      * @tc.steps: step6. call GetEntry, IsFirst, IsLast, IsBeforeFirst, IsAfterLast, GetPostion interface.
      * @tc.expected: step6. when the Current position is 0, other position judge interface can return right result.
      */
-    PositionStatus01 currentStatus2 = {OK, true, false, false, false, CURSOR_POSITION_0};
+    PositionStatus01 currentStatus2 = { OK, true, false, false, false, CURSOR_POSITION_0 };
     EXPECT_TRUE(JudgePosition(resultSet, currentStatus2));
     /**
      * @tc.steps: step7. call MoveToNext interface.
@@ -189,7 +189,7 @@ void DistributeddbNbCursorTestcase::ResultSetDb001(KvStoreNbDelegate *delegate, 
      * @tc.steps: step8. call GetEntry, IsFirst, IsLast, IsBeforeFirst, IsAfterLast, GetPostion interface.
      * @tc.expected: step8. when the Current position is 1, other position judge interface can return right result.
      */
-    PositionStatus01 currentStatus3 = {OK, false, false, false, false, CURSOR_POSITION_1};
+    PositionStatus01 currentStatus3 = { OK, false, false, false, false, CURSOR_POSITION_1 };
     EXPECT_TRUE(JudgePosition(resultSet, currentStatus3));
     /**
      * @tc.steps: step9. call MoveToLast interface.
@@ -201,7 +201,7 @@ void DistributeddbNbCursorTestcase::ResultSetDb001(KvStoreNbDelegate *delegate, 
      * @tc.expected: step10. when the Current position is the last,
      *    other position judge interface can return right result.
      */
-    PositionStatus01 currentStatus4 = {OK, false, true, false, false, CURSOR_POSITION_99};
+    PositionStatus01 currentStatus4 = { OK, false, true, false, false, CURSOR_POSITION_99 };
     EXPECT_TRUE(JudgePosition(resultSet, currentStatus4));
     /**
      * @tc.steps: step11. call MoveToNext interface.
@@ -213,18 +213,18 @@ void DistributeddbNbCursorTestcase::ResultSetDb001(KvStoreNbDelegate *delegate, 
      * @tc.expected: step10. if call MoveToNext interface when the Current position is the last,
      *    other position judge interface can also return right result.
      */
-    PositionStatus01 currentStatus5 = {NOT_FOUND, false, false, false, true, CURSOR_POSITION_100};
+    PositionStatus01 currentStatus5 = { NOT_FOUND, false, false, false, true, CURSOR_POSITION_100 };
     EXPECT_TRUE(JudgePosition(resultSet, currentStatus5));
 
     EXPECT_TRUE(delegate->CloseResultSet(resultSet) == OK);
 }
 
-void DistributeddbNbCursorTestcase::ResultSetDb002(KvStoreNbDelegate *delegate, bool isRowIdMode)
+void DistributeddbNbCursorTestcase::ResultSetDb002(KvStoreNbDelegate* delegate, bool isRowIdMode)
 {
     ASSERT_TRUE(delegate != nullptr);
     SetResultSetCacheMode(delegate, isRowIdMode);
     std::vector<DistributedDB::Entry> entries;
-    EntrySize entrySize = {KEY_SIX_BYTE, VALUE_ONE_K_BYTE};
+    EntrySize entrySize = { KEY_SIX_BYTE, VALUE_ONE_K_BYTE };
     GenerateAppointPrefixAndSizeRecords(entries, entrySize, ONE_HUNDRED_RECORDS);
     for (int index = 0; index < ONE_HUNDRED_RECORDS; index++) {
         EXPECT_TRUE(delegate->Put(entries[index].key, entries[index].value) == OK);
@@ -233,7 +233,7 @@ void DistributeddbNbCursorTestcase::ResultSetDb002(KvStoreNbDelegate *delegate, 
      * @tc.steps: step1. call GetEntries interface to get KvStoreResultSet.
      * @tc.expected: step1. get success.
      */
-    KvStoreResultSet *resultSet = nullptr;
+    KvStoreResultSet* resultSet = nullptr;
     EXPECT_TRUE(delegate->GetEntries(KEY_K, resultSet) == OK);
 
     sort(entries.begin(), entries.end(), DistributedTestTools::CompareKey);
@@ -275,7 +275,7 @@ struct MoveStatus {
     DBStatus status = OK;
 };
 
-bool MoveAndCheck(KvStoreResultSet *&resultSet, const MoveStatus &status)
+bool MoveAndCheck(KvStoreResultSet*& resultSet, const MoveStatus& status)
 {
     bool result = true;
     Entry entry;
@@ -287,14 +287,14 @@ bool MoveAndCheck(KvStoreResultSet *&resultSet, const MoveStatus &status)
     result = result && (statusGot == status.status);
     return result;
 }
-}
+} // namespace
 
-void DistributeddbNbCursorTestcase::ResultSetDb003(KvStoreNbDelegate *delegate, bool isRowIdMode)
+void DistributeddbNbCursorTestcase::ResultSetDb003(KvStoreNbDelegate* delegate, bool isRowIdMode)
 {
     ASSERT_TRUE(delegate != nullptr);
     SetResultSetCacheMode(delegate, isRowIdMode);
     std::vector<DistributedDB::Entry> entries;
-    EntrySize entrySize = {KEY_SIX_BYTE, VALUE_ONE_K_BYTE};
+    EntrySize entrySize = { KEY_SIX_BYTE, VALUE_ONE_K_BYTE };
     GenerateAppointPrefixAndSizeRecords(entries, entrySize, ONE_HUNDRED_RECORDS);
     for (int index = 0; index < ONE_HUNDRED_RECORDS; index++) {
         EXPECT_TRUE(delegate->Put(entries[index].key, entries[index].value) == OK);
@@ -303,43 +303,43 @@ void DistributeddbNbCursorTestcase::ResultSetDb003(KvStoreNbDelegate *delegate, 
      * @tc.steps: step1. call GetEntries interface to get KvStoreResultSet.
      * @tc.expected: step1. get success.
      */
-    KvStoreResultSet *resultSet = nullptr;
+    KvStoreResultSet* resultSet = nullptr;
     EXPECT_TRUE(delegate->GetEntries(KEY_K, resultSet) == OK);
     /**
      * @tc.steps: step2. call Move interface move to offset 50 and check the result.
      * @tc.expected: step2. move ok, and the position is 50, and can get entry.
      */
-    MoveStatus status1 = {CURSOR_OFFSET_50, true, CURSOR_POSITION_49, OK};
+    MoveStatus status1 = { CURSOR_OFFSET_50, true, CURSOR_POSITION_49, OK };
     EXPECT_TRUE(MoveAndCheck(resultSet, status1));
     /**
      * @tc.steps: step3. call Move interface move to offset 0 by upstairs and check the result.
      * @tc.expected: step3. move ok, and the position is 50, and can get entry.
      */
-    MoveStatus status2 = {CURSOR_OFFSET_0, true, CURSOR_POSITION_49, OK};
+    MoveStatus status2 = { CURSOR_OFFSET_0, true, CURSOR_POSITION_49, OK };
     EXPECT_TRUE(MoveAndCheck(resultSet, status2));
     /**
      * @tc.steps: step4. call Move interface move to offset 60 by upstairs and check the result.
      * @tc.expected: step4. Move failed, and the position is 100, and can't get entry.
      */
-    MoveStatus status3 = {CURSOR_OFFSET_60, false, CURSOR_POSITION_100, NOT_FOUND};
+    MoveStatus status3 = { CURSOR_OFFSET_60, false, CURSOR_POSITION_100, NOT_FOUND };
     EXPECT_TRUE(MoveAndCheck(resultSet, status3));
     /**
      * @tc.steps: step5. call Move interface move to offset -50 by upstairs and check the result.
      * @tc.expected: step5. move ok, and the position is 50, and can get entry.
      */
-    MoveStatus status4 = {CURSOR_OFFSET_NEGATIVE50, true, CURSOR_POSITION_50, OK};
+    MoveStatus status4 = { CURSOR_OFFSET_NEGATIVE50, true, CURSOR_POSITION_50, OK };
     EXPECT_TRUE(MoveAndCheck(resultSet, status4));
     /**
      * @tc.steps: step6. call Move interface move to offset 0 by upstairs and check the result.
      * @tc.expected: step6. move ok, and the position is 50, and can get entry.
      */
-    MoveStatus status5 = {CURSOR_OFFSET_0, true, CURSOR_POSITION_50, OK};
+    MoveStatus status5 = { CURSOR_OFFSET_0, true, CURSOR_POSITION_50, OK };
     EXPECT_TRUE(MoveAndCheck(resultSet, status5));
     /**
      * @tc.steps: step7. call Move interface move to offset -60 by upstairs and check the result.
      * @tc.expected: step7. Move failed, and the position is -1, and can't get entry.
      */
-    MoveStatus status6 = {CURSOR_OFFSET_NEGATIVE60, false, CURSOR_POSITION_NEGATIVE1, NOT_FOUND};
+    MoveStatus status6 = { CURSOR_OFFSET_NEGATIVE60, false, CURSOR_POSITION_NEGATIVE1, NOT_FOUND };
     EXPECT_TRUE(MoveAndCheck(resultSet, status6));
 
     EXPECT_TRUE(delegate->CloseResultSet(resultSet) == OK);
@@ -352,7 +352,7 @@ struct PositionStatus02 {
     DBStatus status = OK;
 };
 
-bool MoveToPositionAndCheck(KvStoreResultSet *&resultSet, const PositionStatus02 &status)
+bool MoveToPositionAndCheck(KvStoreResultSet*& resultSet, const PositionStatus02& status)
 {
     bool result = true;
     Entry entry;
@@ -364,13 +364,13 @@ bool MoveToPositionAndCheck(KvStoreResultSet *&resultSet, const PositionStatus02
     result = result && (statusGot == status.status);
     return result;
 }
-}
-void DistributeddbNbCursorTestcase::ResultSetDb004(KvStoreNbDelegate *delegate, bool isRowIdMode)
+} // namespace
+void DistributeddbNbCursorTestcase::ResultSetDb004(KvStoreNbDelegate* delegate, bool isRowIdMode)
 {
     ASSERT_TRUE(delegate != nullptr);
     SetResultSetCacheMode(delegate, isRowIdMode);
     std::vector<DistributedDB::Entry> entries;
-    EntrySize entrySize = {KEY_SIX_BYTE, VALUE_ONE_K_BYTE};
+    EntrySize entrySize = { KEY_SIX_BYTE, VALUE_ONE_K_BYTE };
     GenerateAppointPrefixAndSizeRecords(entries, entrySize, ONE_HUNDRED_RECORDS);
     for (int index = 0; index < ONE_HUNDRED_RECORDS; index++) {
         EXPECT_TRUE(delegate->Put(entries[index].key, entries[index].value) == OK);
@@ -379,72 +379,72 @@ void DistributeddbNbCursorTestcase::ResultSetDb004(KvStoreNbDelegate *delegate, 
      * @tc.steps: step1. call GetEntries interface to get KvStoreResultSet.
      * @tc.expected: step1. get success.
      */
-    KvStoreResultSet *resultSet = nullptr;
+    KvStoreResultSet* resultSet = nullptr;
     EXPECT_TRUE(delegate->GetEntries(KEY_K, resultSet) == OK);
     /**
      * @tc.steps: step2. call MoveToPostion interface move to position 50 and check the result.
      * @tc.expected: step2. MoveToPostion ok, and the position is 50, and can get entry.
      */
-    PositionStatus02 status1 = {CURSOR_ORIGINAL_POSITION_50, true, CURSOR_POSITION_50, OK};
+    PositionStatus02 status1 = { CURSOR_ORIGINAL_POSITION_50, true, CURSOR_POSITION_50, OK };
     EXPECT_TRUE(MoveToPositionAndCheck(resultSet, status1));
     /**
      * @tc.steps: step3. call MoveToPostion interface move to position 60 and check the result.
      * @tc.expected: step3. MoveToPostion ok, and the position is 60, and can get entry.
      */
-    PositionStatus02 status2 = {CURSOR_ORIGINAL_POSITION_60, true, CURSOR_POSITION_60, OK};
+    PositionStatus02 status2 = { CURSOR_ORIGINAL_POSITION_60, true, CURSOR_POSITION_60, OK };
     EXPECT_TRUE(MoveToPositionAndCheck(resultSet, status2));
     /**
      * @tc.steps: step4. call MoveToPostion interface move to position -10 and check the result.
      * @tc.expected: step4. Move failed, and the position is -1, and can't get entry.
      */
-    PositionStatus02 status3 = {CURSOR_ORIGINAL_POSITION_NEGATIVE10, false, CURSOR_POSITION_NEGATIVE1, NOT_FOUND};
+    PositionStatus02 status3 = { CURSOR_ORIGINAL_POSITION_NEGATIVE10, false, CURSOR_POSITION_NEGATIVE1, NOT_FOUND };
     EXPECT_TRUE(MoveToPositionAndCheck(resultSet, status3));
     /**
      * @tc.steps: step5. call MoveToPostion interface move to position 120 and check the result.
      * @tc.expected: step5. Move failed, and the position is 100, and can't get entry.
      */
-    PositionStatus02 status4 = {CURSOR_ORIGINAL_POSITION_120, false, CURSOR_POSITION_100, NOT_FOUND};
+    PositionStatus02 status4 = { CURSOR_ORIGINAL_POSITION_120, false, CURSOR_POSITION_100, NOT_FOUND };
     EXPECT_TRUE(MoveToPositionAndCheck(resultSet, status4));
     /**
      * @tc.steps: step6. call MoveToPostion interface move to position 100 and check the result.
      * @tc.expected: step6. Move failed, and the position is 100, and can't get entry.
      */
-    PositionStatus02 status5 = {CURSOR_ORIGINAL_POSITION_100, false, CURSOR_POSITION_100, NOT_FOUND};
+    PositionStatus02 status5 = { CURSOR_ORIGINAL_POSITION_100, false, CURSOR_POSITION_100, NOT_FOUND };
     EXPECT_TRUE(MoveToPositionAndCheck(resultSet, status5));
     /**
      * @tc.steps: step7. call MoveToPostion interface move to position 0 and check the result.
      * @tc.expected: step7. move OK, and the position is 0, and can get entry.
      */
-    PositionStatus02 status6 = {CURSOR_ORIGINAL_POSITION_0, true, CURSOR_POSITION_0, OK};
+    PositionStatus02 status6 = { CURSOR_ORIGINAL_POSITION_0, true, CURSOR_POSITION_0, OK };
     EXPECT_TRUE(MoveToPositionAndCheck(resultSet, status6));
     /**
      * @tc.steps: step8. call MoveToPostion interface move to position 99 and check the result.
      * @tc.expected: step8. move OK, and the position is 99, and can get entry.
      */
-    PositionStatus02 status7 = {CURSOR_ORIGINAL_POSITION_99, true, CURSOR_POSITION_99, OK};
+    PositionStatus02 status7 = { CURSOR_ORIGINAL_POSITION_99, true, CURSOR_POSITION_99, OK };
     EXPECT_TRUE(MoveToPositionAndCheck(resultSet, status7));
     /**
      * @tc.steps: step9. call MoveToPostion interface move to position 0 and check the result.
      * @tc.expected: step9. move OK, and the position is 0, and can get entry.
      */
-    PositionStatus02 status8 = {CURSOR_ORIGINAL_POSITION_0, true, CURSOR_POSITION_0, OK};
+    PositionStatus02 status8 = { CURSOR_ORIGINAL_POSITION_0, true, CURSOR_POSITION_0, OK };
     EXPECT_TRUE(MoveToPositionAndCheck(resultSet, status8));
     /**
      * @tc.steps: step10. call MoveToPostion interface move to position -1 and check the result.
      * @tc.expected: step10. Move failed, and the position is -1, and can't get entry.
      */
-    PositionStatus02 status9 = {CURSOR_ORIGINAL_POSITION_NEGATIVE1, false, CURSOR_POSITION_NEGATIVE1, NOT_FOUND};
+    PositionStatus02 status9 = { CURSOR_ORIGINAL_POSITION_NEGATIVE1, false, CURSOR_POSITION_NEGATIVE1, NOT_FOUND };
     EXPECT_TRUE(MoveToPositionAndCheck(resultSet, status9));
 
     EXPECT_TRUE(delegate->CloseResultSet(resultSet) == OK);
 }
 
-void DistributeddbNbCursorTestcase::ResultSetDb005(KvStoreNbDelegate *delegate, bool isRowIdMode)
+void DistributeddbNbCursorTestcase::ResultSetDb005(KvStoreNbDelegate* delegate, bool isRowIdMode)
 {
     ASSERT_TRUE(delegate != nullptr);
     SetResultSetCacheMode(delegate, isRowIdMode);
     std::vector<DistributedDB::Entry> entries;
-    EntrySize entrySize = {KEY_SIX_BYTE, FOUR_M_LONG_STRING};
+    EntrySize entrySize = { KEY_SIX_BYTE, FOUR_M_LONG_STRING };
     GenerateAppointPrefixAndSizeRecords(entries, entrySize, ONE_RECORD);
     EXPECT_TRUE(delegate->Put(entries[0].key, entries[0].value) == OK);
 
@@ -452,7 +452,7 @@ void DistributeddbNbCursorTestcase::ResultSetDb005(KvStoreNbDelegate *delegate, 
      * @tc.steps: step1. call GetEntries interface to get KvStoreResultSet.
      * @tc.expected: step1. get success.
      */
-    KvStoreResultSet *resultSet = nullptr;
+    KvStoreResultSet* resultSet = nullptr;
     EXPECT_TRUE(delegate->GetEntries(KEY_K, resultSet) == OK);
     /**
      * @tc.steps: step2. call GetCount interface.
@@ -470,7 +470,7 @@ void DistributeddbNbCursorTestcase::ResultSetDb005(KvStoreNbDelegate *delegate, 
      * @tc.steps: step4. call GetEntry, IsFirst, IsLast, IsBeforeFirst, IsAfterLast and GetPostion interface.
      * @tc.expected: step4. when the Current position is -1, other position judge interface can return right result.
      */
-    PositionStatus01 positionStatus = {NOT_FOUND, false, false, true, false, CURSOR_POSITION_NEGATIVE1};
+    PositionStatus01 positionStatus = { NOT_FOUND, false, false, true, false, CURSOR_POSITION_NEGATIVE1 };
     EXPECT_TRUE(JudgePosition(resultSet, positionStatus));
     /**
      * @tc.steps: step5. call MoveToFirst interface.
@@ -481,7 +481,7 @@ void DistributeddbNbCursorTestcase::ResultSetDb005(KvStoreNbDelegate *delegate, 
      * @tc.steps: step6. call GetEntry, IsFirst, IsLast, IsBeforeFirst, IsAfterLast, GetPostion interface.
      * @tc.expected: step6. when the Current position is 0, other position judge interface can return right result.
      */
-    positionStatus = {OK, true, true, false, false, CURSOR_POSITION_0};
+    positionStatus = { OK, true, true, false, false, CURSOR_POSITION_0 };
     EXPECT_TRUE(JudgePosition(resultSet, positionStatus));
     /**
      * @tc.steps: step7. call MoveToNext interface.
@@ -492,7 +492,7 @@ void DistributeddbNbCursorTestcase::ResultSetDb005(KvStoreNbDelegate *delegate, 
      * @tc.steps: step8. call GetEntry, IsFirst, IsLast, IsBeforeFirst, IsAfterLast, GetPostion interface.
      * @tc.expected: step8. when the Current position is 1, other position judge interface can return right result.
      */
-    positionStatus = {NOT_FOUND, false, false, false, true, CURSOR_POSITION_1};
+    positionStatus = { NOT_FOUND, false, false, false, true, CURSOR_POSITION_1 };
     EXPECT_TRUE(JudgePosition(resultSet, positionStatus));
     /**
      * @tc.steps: step9. call MoveToLast interface.
@@ -503,7 +503,7 @@ void DistributeddbNbCursorTestcase::ResultSetDb005(KvStoreNbDelegate *delegate, 
      * @tc.steps: step10. call GetEntry, IsFirst, IsLast, IsBeforeFirst, IsAfterLast, GetPostion interface.
      * @tc.expected: step10. when the Current position is 1, other position judge interface can return right result.
      */
-    positionStatus = {OK, true, true, false, false, CURSOR_POSITION_0};
+    positionStatus = { OK, true, true, false, false, CURSOR_POSITION_0 };
     EXPECT_TRUE(JudgePosition(resultSet, positionStatus));
     /**
      * @tc.steps: step11. call MoveToNext interface.
@@ -514,25 +514,25 @@ void DistributeddbNbCursorTestcase::ResultSetDb005(KvStoreNbDelegate *delegate, 
      * @tc.steps: step12. call GetEntry, IsFirst, IsLast, IsBeforeFirst, IsAfterLast, GetPostion interface.
      * @tc.expected: step12. when the Current position is 1, other position judge interface can return right result.
      */
-    positionStatus = {NOT_FOUND, false, false, false, true, CURSOR_POSITION_1};
+    positionStatus = { NOT_FOUND, false, false, false, true, CURSOR_POSITION_1 };
     EXPECT_TRUE(JudgePosition(resultSet, positionStatus));
 
     EXPECT_TRUE(delegate->CloseResultSet(resultSet) == OK);
 }
 
-void DistributeddbNbCursorTestcase::ResultSetDb006(KvStoreNbDelegate *delegate, bool isRowIdMode)
+void DistributeddbNbCursorTestcase::ResultSetDb006(KvStoreNbDelegate* delegate, bool isRowIdMode)
 {
     ASSERT_TRUE(delegate != nullptr);
     SetResultSetCacheMode(delegate, isRowIdMode);
     std::vector<DistributedDB::Entry> entries;
-    EntrySize entrySize = {KEY_SIX_BYTE, FOUR_M_LONG_STRING};
+    EntrySize entrySize = { KEY_SIX_BYTE, FOUR_M_LONG_STRING };
     GenerateAppointPrefixAndSizeRecords(entries, entrySize, ONE_RECORD);
     EXPECT_TRUE(delegate->Put(entries[0].key, entries[0].value) == OK);
     /**
      * @tc.steps: step1. call GetEntries interface to get KvStoreResultSet.
      * @tc.expected: step1. get success.
      */
-    KvStoreResultSet *resultSet = nullptr;
+    KvStoreResultSet* resultSet = nullptr;
     EXPECT_TRUE(delegate->GetEntries(KEY_K, resultSet) == OK);
 
     /**
@@ -581,132 +581,132 @@ void DistributeddbNbCursorTestcase::ResultSetDb006(KvStoreNbDelegate *delegate, 
     EXPECT_TRUE(delegate->CloseResultSet(resultSet) == OK);
 }
 
-void DistributeddbNbCursorTestcase::ResultSetDb007(KvStoreNbDelegate *delegate, bool isRowIdMode)
+void DistributeddbNbCursorTestcase::ResultSetDb007(KvStoreNbDelegate* delegate, bool isRowIdMode)
 {
     ASSERT_TRUE(delegate != nullptr);
     SetResultSetCacheMode(delegate, isRowIdMode);
     std::vector<DistributedDB::Entry> entries;
-    EntrySize entrySize = {KEY_SIX_BYTE, FOUR_M_LONG_STRING};
+    EntrySize entrySize = { KEY_SIX_BYTE, FOUR_M_LONG_STRING };
     GenerateAppointPrefixAndSizeRecords(entries, entrySize, ONE_RECORD);
     EXPECT_TRUE(delegate->Put(entries[0].key, entries[0].value) == OK);
     /**
      * @tc.steps: step1. call GetEntries interface to get KvStoreResultSet.
      * @tc.expected: step1. get success.
      */
-    KvStoreResultSet *resultSet = nullptr;
+    KvStoreResultSet* resultSet = nullptr;
     EXPECT_TRUE(delegate->GetEntries(KEY_K, resultSet) == OK);
     /**
      * @tc.steps: step2. call Move interface move to offset 50 and check the result.
      * @tc.expected: step2. move ok, and the position is 50, and can get entry.
      */
-    MoveStatus status1 = {CURSOR_OFFSET_1, true, CURSOR_POSITION_0, OK};
+    MoveStatus status1 = { CURSOR_OFFSET_1, true, CURSOR_POSITION_0, OK };
     EXPECT_TRUE(MoveAndCheck(resultSet, status1));
     /**
      * @tc.steps: step3. call Move interface move to offset 0 by upstairs and check the result.
      * @tc.expected: step3. move ok, and the position is 50, and can get entry.
      */
-    MoveStatus status2 = {CURSOR_OFFSET_0, true, CURSOR_POSITION_0, OK};
+    MoveStatus status2 = { CURSOR_OFFSET_0, true, CURSOR_POSITION_0, OK };
     EXPECT_TRUE(MoveAndCheck(resultSet, status2));
     /**
      * @tc.steps: step4. call Move interface move to offset 60 by upstairs and check the result.
      * @tc.expected: step4. Move failed, and the position is 100, and can't get entry.
      */
-    MoveStatus status3 = {CURSOR_OFFSET_2, false, CURSOR_POSITION_1, NOT_FOUND};
+    MoveStatus status3 = { CURSOR_OFFSET_2, false, CURSOR_POSITION_1, NOT_FOUND };
     EXPECT_TRUE(MoveAndCheck(resultSet, status3));
     /**
      * @tc.steps: step5. call Move interface move to offset -50 by upstairs and check the result.
      * @tc.expected: step5. move ok, and the position is 50, and can get entry.
      */
-    MoveStatus status4 = {CURSOR_OFFSET_NEGATIVE1, true, CURSOR_POSITION_0, OK};
+    MoveStatus status4 = { CURSOR_OFFSET_NEGATIVE1, true, CURSOR_POSITION_0, OK };
     EXPECT_TRUE(MoveAndCheck(resultSet, status4));
     /**
      * @tc.steps: step6. call Move interface move to offset 0 by upstairs and check the result.
      * @tc.expected: step6. move ok, and the position is 50, and can get entry.
      */
-    MoveStatus status5 = {CURSOR_OFFSET_0, true, CURSOR_POSITION_0, OK};
+    MoveStatus status5 = { CURSOR_OFFSET_0, true, CURSOR_POSITION_0, OK };
     EXPECT_TRUE(MoveAndCheck(resultSet, status5));
     /**
      * @tc.steps: step7. call Move interface move to offset -60 by upstairs and check the result.
      * @tc.expected: step7. Move failed, and the position is -1, and can't get entry.
      */
-    MoveStatus status6 = {CURSOR_OFFSET_NEGATIVE2, false, CURSOR_POSITION_NEGATIVE1, NOT_FOUND};
+    MoveStatus status6 = { CURSOR_OFFSET_NEGATIVE2, false, CURSOR_POSITION_NEGATIVE1, NOT_FOUND };
     EXPECT_TRUE(MoveAndCheck(resultSet, status6));
 
     EXPECT_TRUE(delegate->CloseResultSet(resultSet) == OK);
 }
 
-void DistributeddbNbCursorTestcase::ResultSetDb008(KvStoreNbDelegate *delegate, bool isRowIdMode)
+void DistributeddbNbCursorTestcase::ResultSetDb008(KvStoreNbDelegate* delegate, bool isRowIdMode)
 {
     ASSERT_TRUE(delegate != nullptr);
     SetResultSetCacheMode(delegate, isRowIdMode);
     std::vector<DistributedDB::Entry> entries;
-    EntrySize entrySize = {KEY_SIX_BYTE, FOUR_M_LONG_STRING};
+    EntrySize entrySize = { KEY_SIX_BYTE, FOUR_M_LONG_STRING };
     GenerateAppointPrefixAndSizeRecords(entries, entrySize, ONE_RECORD);
     EXPECT_TRUE(delegate->Put(entries[0].key, entries[0].value) == OK);
     /**
      * @tc.steps: step1. call GetEntries interface to get KvStoreResultSet.
      * @tc.expected: step1. get success.
      */
-    KvStoreResultSet *resultSet = nullptr;
+    KvStoreResultSet* resultSet = nullptr;
     EXPECT_TRUE(delegate->GetEntries(KEY_K, resultSet) == OK);
     /**
      * @tc.steps: step2. call MoveToPostion interface move to position 0 and check the result.
      * @tc.expected: step2. MoveToPostion ok, and the position is 50, and can get entry.
      */
-    PositionStatus02 status1 = {CURSOR_ORIGINAL_POSITION_0, true, CURSOR_POSITION_0, OK};
+    PositionStatus02 status1 = { CURSOR_ORIGINAL_POSITION_0, true, CURSOR_POSITION_0, OK };
     EXPECT_TRUE(MoveToPositionAndCheck(resultSet, status1));
     /**
      * @tc.steps: step3. call MoveToPostion interface move to position 1 and check the result.
      * @tc.expected: step3. MoveToPostion false, and the position is 1, and can't get entry.
      */
-    PositionStatus02 status2 = {CURSOR_ORIGINAL_POSITION_1, false, CURSOR_POSITION_1, NOT_FOUND};
+    PositionStatus02 status2 = { CURSOR_ORIGINAL_POSITION_1, false, CURSOR_POSITION_1, NOT_FOUND };
     EXPECT_TRUE(MoveToPositionAndCheck(resultSet, status2));
     /**
      * @tc.steps: step4. call MoveToPostion interface move to position -1 and check the result.
      * @tc.expected: step4. Move failed, and the position is -1, and can't get entry.
      */
-    PositionStatus02 status3 = {CURSOR_ORIGINAL_POSITION_NEGATIVE1, false, CURSOR_POSITION_NEGATIVE1, NOT_FOUND};
+    PositionStatus02 status3 = { CURSOR_ORIGINAL_POSITION_NEGATIVE1, false, CURSOR_POSITION_NEGATIVE1, NOT_FOUND };
     EXPECT_TRUE(MoveToPositionAndCheck(resultSet, status3));
     /**
      * @tc.steps: step5. call MoveToPostion interface move to position 2 and check the result.
      * @tc.expected: step5. Move failed, and the position is 1, and can't get entry.
      */
-    PositionStatus02 status4 = {CURSOR_ORIGINAL_POSITION_2, false, CURSOR_POSITION_1, NOT_FOUND};
+    PositionStatus02 status4 = { CURSOR_ORIGINAL_POSITION_2, false, CURSOR_POSITION_1, NOT_FOUND };
     EXPECT_TRUE(MoveToPositionAndCheck(resultSet, status4));
     /**
      * @tc.steps: step6. call MoveToPostion interface move to position 1 and check the result.
      * @tc.expected: step6. Move failed, and the position is 1, and can't get entry.
      */
-    PositionStatus02 status5 = {CURSOR_ORIGINAL_POSITION_1, false, CURSOR_POSITION_1, NOT_FOUND};
+    PositionStatus02 status5 = { CURSOR_ORIGINAL_POSITION_1, false, CURSOR_POSITION_1, NOT_FOUND };
     EXPECT_TRUE(MoveToPositionAndCheck(resultSet, status5));
     /**
      * @tc.steps: step7. call MoveToPostion interface move to position 0 and check the result.
      * @tc.expected: step7. move OK, and the position is 0, and can get entry.
      */
-    PositionStatus02 status6 = {CURSOR_ORIGINAL_POSITION_0, true, CURSOR_POSITION_0, OK};
+    PositionStatus02 status6 = { CURSOR_ORIGINAL_POSITION_0, true, CURSOR_POSITION_0, OK };
     EXPECT_TRUE(MoveToPositionAndCheck(resultSet, status6));
     /**
      * @tc.steps: step8. call MoveToPostion interface move to position 1 and check the result.
      * @tc.expected: step8. Move failed, and the position is 1, and can't get entry.
      */
-    PositionStatus02 status7 = {CURSOR_ORIGINAL_POSITION_1, false, CURSOR_POSITION_1, NOT_FOUND};
+    PositionStatus02 status7 = { CURSOR_ORIGINAL_POSITION_1, false, CURSOR_POSITION_1, NOT_FOUND };
     EXPECT_TRUE(MoveToPositionAndCheck(resultSet, status7));
     /**
      * @tc.steps: step9. call MoveToPostion interface move to position -1 and check the result.
      * @tc.expected: step9. Move failed, and the position is -1, and can't get entry.
      */
-    PositionStatus02 status8 = {CURSOR_ORIGINAL_POSITION_NEGATIVE1, false, CURSOR_POSITION_NEGATIVE1, NOT_FOUND};
+    PositionStatus02 status8 = { CURSOR_ORIGINAL_POSITION_NEGATIVE1, false, CURSOR_POSITION_NEGATIVE1, NOT_FOUND };
     EXPECT_TRUE(MoveToPositionAndCheck(resultSet, status8));
 
     EXPECT_TRUE(delegate->CloseResultSet(resultSet) == OK);
 }
 
-void DistributeddbNbCursorTestcase::ResultSetDb009(KvStoreNbDelegate *delegate, bool isRowIdMode)
+void DistributeddbNbCursorTestcase::ResultSetDb009(KvStoreNbDelegate* delegate, bool isRowIdMode)
 {
     ASSERT_TRUE(delegate != nullptr);
     SetResultSetCacheMode(delegate, isRowIdMode);
     std::vector<DistributedDB::Entry> entries;
-    EntrySize entrySize = {KEY_SIX_BYTE, VALUE_HUNDRED_K_BYTE};
+    EntrySize entrySize = { KEY_SIX_BYTE, VALUE_HUNDRED_K_BYTE };
     GenerateAppointPrefixAndSizeRecords(entries, entrySize, ONE_HUNDRED_RECORDS);
     for (int index = 0; index < ONE_HUNDRED_RECORDS; index++) {
         EXPECT_TRUE(delegate->Put(entries[index].key, entries[index].value) == OK);
@@ -716,7 +716,7 @@ void DistributeddbNbCursorTestcase::ResultSetDb009(KvStoreNbDelegate *delegate, 
      * @tc.steps: step1. call GetEntries interface to get KvStoreResultSet.
      * @tc.expected: step1. get success.
      */
-    KvStoreResultSet *resultSet = nullptr;
+    KvStoreResultSet* resultSet = nullptr;
     EXPECT_TRUE(delegate->GetEntries(KEY_EMPTY, resultSet) == OK);
     /**
      * @tc.steps: step2. call GetCount interface.
@@ -734,7 +734,7 @@ void DistributeddbNbCursorTestcase::ResultSetDb009(KvStoreNbDelegate *delegate, 
      * @tc.steps: step4. call GetEntry, IsFirst, IsLast, IsBeforeFirst, IsAfterLast and GetPostion interface.
      * @tc.expected: step4. when the Current position is -1, other position judge interface can return right result.
      */
-    PositionStatus01 position = {NOT_FOUND, false, false, true, false, CURSOR_POSITION_NEGATIVE1};
+    PositionStatus01 position = { NOT_FOUND, false, false, true, false, CURSOR_POSITION_NEGATIVE1 };
     EXPECT_TRUE(JudgePosition(resultSet, position));
     /**
      * @tc.steps: step5. call MoveToFirst interface.
@@ -745,7 +745,7 @@ void DistributeddbNbCursorTestcase::ResultSetDb009(KvStoreNbDelegate *delegate, 
      * @tc.steps: step6. call GetEntry, IsFirst, IsLast, IsBeforeFirst, IsAfterLast, GetPostion interface.
      * @tc.expected: step6. when the Current position is 0, other position judge interface can return right result.
      */
-    position = {OK, true, false, false, false, CURSOR_POSITION_0};
+    position = { OK, true, false, false, false, CURSOR_POSITION_0 };
     EXPECT_TRUE(JudgePosition(resultSet, position));
     /**
      * @tc.steps: step7. call MoveToNext interface.
@@ -756,7 +756,7 @@ void DistributeddbNbCursorTestcase::ResultSetDb009(KvStoreNbDelegate *delegate, 
      * @tc.steps: step8. call GetEntry, IsFirst, IsLast, IsBeforeFirst, IsAfterLast, GetPostion interface.
      * @tc.expected: step8. when the Current position is 1, other position judge interface can return right result.
      */
-    position = {OK, false, false, false, false, CURSOR_POSITION_1};
+    position = { OK, false, false, false, false, CURSOR_POSITION_1 };
     EXPECT_TRUE(JudgePosition(resultSet, position));
     /**
      * @tc.steps: step9. call MoveToLast interface.
@@ -767,7 +767,7 @@ void DistributeddbNbCursorTestcase::ResultSetDb009(KvStoreNbDelegate *delegate, 
      * @tc.steps: step10. call GetEntry, IsFirst, IsLast, IsBeforeFirst, IsAfterLast, GetPostion interface.
      * @tc.expected: step10. when the Current position is 9, other position judge interface can return right result.
      */
-    position = {OK, false, true, false, false, CURSOR_POSITION_99};
+    position = { OK, false, true, false, false, CURSOR_POSITION_99 };
     EXPECT_TRUE(JudgePosition(resultSet, position));
     /**
      * @tc.steps: step11. call MoveToNext interface.
@@ -778,18 +778,18 @@ void DistributeddbNbCursorTestcase::ResultSetDb009(KvStoreNbDelegate *delegate, 
      * @tc.steps: step12. call GetEntry, IsFirst, IsLast, IsBeforeFirst, IsAfterLast, GetPostion interface.
      * @tc.expected: step12. when the Current position is 10, other position judge interface can return right result.
      */
-    position = {NOT_FOUND, false, false, false, true, CURSOR_POSITION_100};
+    position = { NOT_FOUND, false, false, false, true, CURSOR_POSITION_100 };
     EXPECT_TRUE(JudgePosition(resultSet, position));
 
     EXPECT_TRUE(delegate->CloseResultSet(resultSet) == OK);
 }
 
-void DistributeddbNbCursorTestcase::ResultSetDb010(KvStoreNbDelegate *delegate, bool isRowIdMode)
+void DistributeddbNbCursorTestcase::ResultSetDb010(KvStoreNbDelegate* delegate, bool isRowIdMode)
 {
     ASSERT_TRUE(delegate != nullptr);
     SetResultSetCacheMode(delegate, isRowIdMode);
     std::vector<DistributedDB::Entry> entries;
-    EntrySize entrySize = {KEY_SIX_BYTE, VALUE_HUNDRED_K_BYTE};
+    EntrySize entrySize = { KEY_SIX_BYTE, VALUE_HUNDRED_K_BYTE };
     GenerateAppointPrefixAndSizeRecords(entries, entrySize, ONE_HUNDRED_RECORDS);
     for (int index = 0; index < ONE_HUNDRED_RECORDS; index++) {
         EXPECT_TRUE(delegate->Put(entries[index].key, entries[index].value) == OK);
@@ -799,7 +799,7 @@ void DistributeddbNbCursorTestcase::ResultSetDb010(KvStoreNbDelegate *delegate, 
      * @tc.steps: step1. call GetEntries interface to get KvStoreResultSet.
      * @tc.expected: step1. get success.
      */
-    KvStoreResultSet *resultSet = nullptr;
+    KvStoreResultSet* resultSet = nullptr;
     EXPECT_TRUE(delegate->GetEntries(KEY_EMPTY, resultSet) == OK);
     sort(entries.begin(), entries.end(), DistributedTestTools::CompareKey);
     /**
@@ -833,12 +833,12 @@ void DistributeddbNbCursorTestcase::ResultSetDb010(KvStoreNbDelegate *delegate, 
     EXPECT_TRUE(delegate->CloseResultSet(resultSet) == OK);
 }
 
-void DistributeddbNbCursorTestcase::ResultSetDb011(KvStoreNbDelegate *delegate, bool isRowIdMode)
+void DistributeddbNbCursorTestcase::ResultSetDb011(KvStoreNbDelegate* delegate, bool isRowIdMode)
 {
     ASSERT_TRUE(delegate != nullptr);
     SetResultSetCacheMode(delegate, isRowIdMode);
     std::vector<DistributedDB::Entry> entries;
-    EntrySize entrySize = {KEY_SIX_BYTE, VALUE_HUNDRED_K_BYTE};
+    EntrySize entrySize = { KEY_SIX_BYTE, VALUE_HUNDRED_K_BYTE };
     GenerateAppointPrefixAndSizeRecords(entries, entrySize, ONE_HUNDRED_RECORDS);
     for (int index = 0; index < ONE_HUNDRED_RECORDS; index++) {
         EXPECT_TRUE(delegate->Put(entries[index].key, entries[index].value) == OK);
@@ -847,56 +847,56 @@ void DistributeddbNbCursorTestcase::ResultSetDb011(KvStoreNbDelegate *delegate, 
      * @tc.steps: step1. call GetEntries interface to get KvStoreResultSet.
      * @tc.expected: step1. get success.
      */
-    KvStoreResultSet *resultSet = nullptr;
+    KvStoreResultSet* resultSet = nullptr;
     EXPECT_TRUE(delegate->GetEntries(KEY_EMPTY, resultSet) == OK);
     /**
      * @tc.steps: step2. call Move interface move to offset 45 and check the result.
      * @tc.expected: step2. move ok, and the position is 44, and can get entry.
      */
-    MoveStatus status1 = {CURSOR_OFFSET_45, true, CURSOR_POSITION_44, OK};
+    MoveStatus status1 = { CURSOR_OFFSET_45, true, CURSOR_POSITION_44, OK };
     EXPECT_TRUE(MoveAndCheck(resultSet, status1));
     /**
      * @tc.steps: step3. call Move interface move to offset 0 by upstairs and check the result.
      * @tc.expected: step3. move ok, and the position is 44, and can get entry.
      */
-    MoveStatus status2 = {CURSOR_OFFSET_0, true, CURSOR_POSITION_44, OK};
+    MoveStatus status2 = { CURSOR_OFFSET_0, true, CURSOR_POSITION_44, OK };
     EXPECT_TRUE(MoveAndCheck(resultSet, status2));
     /**
      * @tc.steps: step4. call Move interface move to offset 65 by upstairs and check the result.
      * @tc.expected: step4. Move failed, and the position is 100, and can't get entry.
      */
-    MoveStatus status3 = {CURSOR_OFFSET_55, true, CURSOR_POSITION_99, OK};
+    MoveStatus status3 = { CURSOR_OFFSET_55, true, CURSOR_POSITION_99, OK };
     EXPECT_TRUE(MoveAndCheck(resultSet, status3));
-    MoveStatus status4 = {CURSOR_OFFSET_65, false, CURSOR_POSITION_100, NOT_FOUND};
+    MoveStatus status4 = { CURSOR_OFFSET_65, false, CURSOR_POSITION_100, NOT_FOUND };
     EXPECT_TRUE(MoveAndCheck(resultSet, status4));
     /**
      * @tc.steps: step5. call Move interface move to offset -45 by upstairs and check the result.
      * @tc.expected: step5. move ok, and the position is 55, and can get entry.
      */
-    MoveStatus status5 = {CURSOR_OFFSET_NEGATIVE45, true, CURSOR_POSITION_55, OK};
+    MoveStatus status5 = { CURSOR_OFFSET_NEGATIVE45, true, CURSOR_POSITION_55, OK };
     EXPECT_TRUE(MoveAndCheck(resultSet, status5));
     /**
      * @tc.steps: step6. call Move interface move to offset 0 by upstairs and check the result.
      * @tc.expected: step6. move ok, and the position is 50, and can get entry.
      */
-    MoveStatus status6 = {CURSOR_OFFSET_0, true, CURSOR_POSITION_55, OK};
+    MoveStatus status6 = { CURSOR_OFFSET_0, true, CURSOR_POSITION_55, OK };
     EXPECT_TRUE(MoveAndCheck(resultSet, status6));
     /**
      * @tc.steps: step7. call Move interface move to offset -65 by upstairs and check the result.
      * @tc.expected: step7. Move failed, and the position is -1, and can't get entry.
      */
-    MoveStatus status7 = {CURSOR_OFFSET_NEGATIVE65, false, CURSOR_POSITION_NEGATIVE1, NOT_FOUND};
+    MoveStatus status7 = { CURSOR_OFFSET_NEGATIVE65, false, CURSOR_POSITION_NEGATIVE1, NOT_FOUND };
     EXPECT_TRUE(MoveAndCheck(resultSet, status7));
 
     EXPECT_TRUE(delegate->CloseResultSet(resultSet) == OK);
 }
 
-void DistributeddbNbCursorTestcase::ResultSetDb012(KvStoreNbDelegate *delegate, bool isRowIdMode)
+void DistributeddbNbCursorTestcase::ResultSetDb012(KvStoreNbDelegate* delegate, bool isRowIdMode)
 {
     ASSERT_TRUE(delegate != nullptr);
     SetResultSetCacheMode(delegate, isRowIdMode);
     std::vector<DistributedDB::Entry> entries;
-    EntrySize entrySize = {KEY_SIX_BYTE, VALUE_HUNDRED_K_BYTE};
+    EntrySize entrySize = { KEY_SIX_BYTE, VALUE_HUNDRED_K_BYTE };
     GenerateAppointPrefixAndSizeRecords(entries, entrySize, ONE_HUNDRED_RECORDS);
     for (int index = 0; index < ONE_HUNDRED_RECORDS; index++) {
         EXPECT_TRUE(delegate->Put(entries[index].key, entries[index].value) == OK);
@@ -905,66 +905,66 @@ void DistributeddbNbCursorTestcase::ResultSetDb012(KvStoreNbDelegate *delegate, 
      * @tc.steps: step1. call GetEntries interface to get KvStoreResultSet.
      * @tc.expected: step1. get success.
      */
-    KvStoreResultSet *resultSet = nullptr;
+    KvStoreResultSet* resultSet = nullptr;
     EXPECT_TRUE(delegate->GetEntries(KEY_EMPTY, resultSet) == OK);
     /**
      * @tc.steps: step2. call MoveToPostion interface move to position 40 and check the result.
      * @tc.expected: step2. Move OK, and the position is 40, and can get entry.
      */
-    PositionStatus02 status1 = {CURSOR_ORIGINAL_POSITION_40, true, CURSOR_POSITION_40, OK};
+    PositionStatus02 status1 = { CURSOR_ORIGINAL_POSITION_40, true, CURSOR_POSITION_40, OK };
     EXPECT_TRUE(MoveToPositionAndCheck(resultSet, status1));
     /**
      * @tc.steps: step3. call MoveToPostion interface move to position 60 and check the result.
      * @tc.expected: step3. Move failed, and the position is 60, and can't get entry.
      */
-    PositionStatus02 status2 = {CURSOR_ORIGINAL_POSITION_60, true, CURSOR_POSITION_60, OK};
+    PositionStatus02 status2 = { CURSOR_ORIGINAL_POSITION_60, true, CURSOR_POSITION_60, OK };
     EXPECT_TRUE(MoveToPositionAndCheck(resultSet, status2));
     /**
      * @tc.steps: step4. call MoveToPostion interface move to position -1 and check the result.
      * @tc.expected: step4. Move failed, and the position is -1, and can't get entry.
      */
-    PositionStatus02 status3 = {CURSOR_ORIGINAL_POSITION_NEGATIVE1, false, CURSOR_POSITION_NEGATIVE1, NOT_FOUND};
+    PositionStatus02 status3 = { CURSOR_ORIGINAL_POSITION_NEGATIVE1, false, CURSOR_POSITION_NEGATIVE1, NOT_FOUND };
     EXPECT_TRUE(MoveToPositionAndCheck(resultSet, status3));
     /**
      * @tc.steps: step5. call MoveToPostion interface move to position 120 and check the result.
      * @tc.expected: step5. Move failed, and the position is 100, and can't get entry.
      */
-    PositionStatus02 status4 = {CURSOR_ORIGINAL_POSITION_120, false, CURSOR_POSITION_100, NOT_FOUND};
+    PositionStatus02 status4 = { CURSOR_ORIGINAL_POSITION_120, false, CURSOR_POSITION_100, NOT_FOUND };
     EXPECT_TRUE(MoveToPositionAndCheck(resultSet, status4));
     /**
      * @tc.steps: step6. call MoveToPostion interface move to position 100 and check the result.
      * @tc.expected: step6. Move failed, and the position is 100, and can't get entry.
      */
-    PositionStatus02 status5 = {CURSOR_ORIGINAL_POSITION_100, false, CURSOR_POSITION_100, NOT_FOUND};
+    PositionStatus02 status5 = { CURSOR_ORIGINAL_POSITION_100, false, CURSOR_POSITION_100, NOT_FOUND };
     EXPECT_TRUE(MoveToPositionAndCheck(resultSet, status5));
     /**
      * @tc.steps: step7. call MoveToPostion interface move to position 0 and check the result.
      * @tc.expected: step7. move OK, and the position is 0, and can get entry.
      */
-    PositionStatus02 status6 = {CURSOR_ORIGINAL_POSITION_0, true, CURSOR_POSITION_0, OK};
+    PositionStatus02 status6 = { CURSOR_ORIGINAL_POSITION_0, true, CURSOR_POSITION_0, OK };
     EXPECT_TRUE(MoveToPositionAndCheck(resultSet, status6));
     /**
      * @tc.steps: step8. call MoveToPostion interface move to position 99 and check the result.
      * @tc.expected: step8. move OK, and the position is 99, and can get entry.
      */
-    PositionStatus02 status7 = {CURSOR_ORIGINAL_POSITION_99, true, CURSOR_POSITION_99, OK};
+    PositionStatus02 status7 = { CURSOR_ORIGINAL_POSITION_99, true, CURSOR_POSITION_99, OK };
     EXPECT_TRUE(MoveToPositionAndCheck(resultSet, status7));
     /**
      * @tc.steps: step9. call MoveToPostion interface move to position -1 and check the result.
      * @tc.expected: step9. Move failed, and the position is -1, and can't get entry.
      */
-    PositionStatus02 status8 = {CURSOR_ORIGINAL_POSITION_NEGATIVE1, false, CURSOR_POSITION_NEGATIVE1, NOT_FOUND};
+    PositionStatus02 status8 = { CURSOR_ORIGINAL_POSITION_NEGATIVE1, false, CURSOR_POSITION_NEGATIVE1, NOT_FOUND };
     EXPECT_TRUE(MoveToPositionAndCheck(resultSet, status8));
 
     EXPECT_TRUE(delegate->CloseResultSet(resultSet) == OK);
 }
 
-void DistributeddbNbCursorTestcase::ResultSetDb013(KvStoreNbDelegate *delegate, bool isRowIdMode)
+void DistributeddbNbCursorTestcase::ResultSetDb013(KvStoreNbDelegate* delegate, bool isRowIdMode)
 {
     ASSERT_TRUE(delegate != nullptr);
     SetResultSetCacheMode(delegate, isRowIdMode);
     std::vector<DistributedDB::Entry> entries;
-    EntrySize entrySize = {KEY_SIX_BYTE, VALUE_HUNDRED_K_BYTE};
+    EntrySize entrySize = { KEY_SIX_BYTE, VALUE_HUNDRED_K_BYTE };
     GenerateAppointPrefixAndSizeRecords(entries, entrySize, ONE_HUNDRED_RECORDS);
     Entry entry4M, entry2M;
     entry4M.key.assign(KEY_SIX_BYTE, 'k');
@@ -980,7 +980,7 @@ void DistributeddbNbCursorTestcase::ResultSetDb013(KvStoreNbDelegate *delegate, 
      * @tc.steps: step1. call GetEntries interface to get KvStoreResultSet.
      * @tc.expected: step1. get success.
      */
-    KvStoreResultSet *resultSet = nullptr;
+    KvStoreResultSet* resultSet = nullptr;
     EXPECT_TRUE(delegate->GetEntries(KEY_EMPTY, resultSet) == OK);
     /**
      * @tc.steps: step2. call GetCount interface get number of records of cursor.
@@ -1026,12 +1026,12 @@ void DistributeddbNbCursorTestcase::ResultSetDb013(KvStoreNbDelegate *delegate, 
     EXPECT_TRUE(delegate->CloseResultSet(resultSet) == OK);
 }
 
-void DistributeddbNbCursorTestcase::ResultSetDb014(KvStoreNbDelegate *delegate, bool isRowIdMode)
+void DistributeddbNbCursorTestcase::ResultSetDb014(KvStoreNbDelegate* delegate, bool isRowIdMode)
 {
     ASSERT_TRUE(delegate != nullptr);
     SetResultSetCacheMode(delegate, isRowIdMode);
     std::vector<DistributedDB::Entry> entries;
-    EntrySize entrySize = {KEY_SIX_BYTE, VALUE_HUNDRED_K_BYTE};
+    EntrySize entrySize = { KEY_SIX_BYTE, VALUE_HUNDRED_K_BYTE };
     GenerateAppointPrefixAndSizeRecords(entries, entrySize, ONE_HUNDRED_RECORDS);
     for (int index = 0; index < ONE_HUNDRED_RECORDS; index++) {
         EXPECT_TRUE(delegate->Put(entries[index].key, entries[index].value) == OK);
@@ -1040,7 +1040,7 @@ void DistributeddbNbCursorTestcase::ResultSetDb014(KvStoreNbDelegate *delegate, 
      * @tc.steps: step1. call GetEntries interface to get KvStoreResultSet with the prefix = { 'a' }.
      * @tc.expected: step1. get KvStoreResultSet success.
      */
-    KvStoreResultSet *resultSet = nullptr;
+    KvStoreResultSet* resultSet = nullptr;
     EXPECT_EQ(delegate->GetEntries(KEY_A, resultSet), OK);
     /**
      * @tc.steps: step2. call GetCount interface get number of records of cursor.
@@ -1097,12 +1097,12 @@ void DistributeddbNbCursorTestcase::ResultSetDb014(KvStoreNbDelegate *delegate, 
     EXPECT_TRUE(delegate->CloseResultSet(resultSet) == OK);
 }
 
-void DistributeddbNbCursorTestcase::ResultSetDb015(KvStoreNbDelegate *delegate, bool isRowIdMode)
+void DistributeddbNbCursorTestcase::ResultSetDb015(KvStoreNbDelegate* delegate, bool isRowIdMode)
 {
     ASSERT_TRUE(delegate != nullptr);
     SetResultSetCacheMode(delegate, isRowIdMode);
     std::vector<DistributedDB::Entry> entries;
-    EntrySize entrySize = {KEY_SIX_BYTE, VALUE_HUNDRED_K_BYTE};
+    EntrySize entrySize = { KEY_SIX_BYTE, VALUE_HUNDRED_K_BYTE };
     GenerateAppointPrefixAndSizeRecords(entries, entrySize, ONE_HUNDRED_RECORDS);
     for (int index = 0; index < ONE_HUNDRED_RECORDS; index++) {
         EXPECT_TRUE(delegate->Put(entries[index].key, entries[index].value) == OK);
@@ -1112,7 +1112,7 @@ void DistributeddbNbCursorTestcase::ResultSetDb015(KvStoreNbDelegate *delegate, 
      * @tc.expected: step1. get KvStoreResultSet success.
      */
     Entry entry;
-    KvStoreResultSet *resultSet = nullptr;
+    KvStoreResultSet* resultSet = nullptr;
     EXPECT_EQ(delegate->GetEntries(KEY_A, resultSet), OK);
     /**
      * @tc.steps: step2. call GetCount interface get number of records of cursor.
@@ -1160,12 +1160,12 @@ void DistributeddbNbCursorTestcase::ResultSetDb015(KvStoreNbDelegate *delegate, 
     EXPECT_EQ(delegate->CloseResultSet(resultSet), OK);
 }
 
-void DistributeddbNbCursorTestcase::ResultSetDb016(KvStoreNbDelegate *delegate, bool isRowIdMode)
+void DistributeddbNbCursorTestcase::ResultSetDb016(KvStoreNbDelegate* delegate, bool isRowIdMode)
 {
     ASSERT_TRUE(delegate != nullptr);
     SetResultSetCacheMode(delegate, isRowIdMode);
     std::vector<DistributedDB::Entry> entries;
-    EntrySize entrySize = {KEY_SIX_BYTE, VALUE_HUNDRED_K_BYTE};
+    EntrySize entrySize = { KEY_SIX_BYTE, VALUE_HUNDRED_K_BYTE };
     GenerateAppointPrefixAndSizeRecords(entries, entrySize, ONE_HUNDRED_RECORDS);
     for (int index = 0; index < ONE_HUNDRED_RECORDS; index++) {
         EXPECT_TRUE(delegate->Put(entries[index].key, entries[index].value) == OK);
@@ -1175,7 +1175,7 @@ void DistributeddbNbCursorTestcase::ResultSetDb016(KvStoreNbDelegate *delegate, 
      * @tc.expected: step1. get KvStoreResultSet success.
      */
     Entry entryGot;
-    KvStoreResultSet *resultSet = nullptr;
+    KvStoreResultSet* resultSet = nullptr;
     EXPECT_EQ(delegate->GetEntries(KEY_A, resultSet), OK);
     /**
      * @tc.steps: step2. call GetCount interface get number of records of cursor.
@@ -1223,27 +1223,27 @@ void DistributeddbNbCursorTestcase::ResultSetDb016(KvStoreNbDelegate *delegate, 
     EXPECT_EQ(delegate->CloseResultSet(resultSet), OK);
 }
 
-void DistributeddbNbCursorTestcase::ResultSetDb017(KvStoreNbDelegate *delegate, bool isRowIdMode)
+void DistributeddbNbCursorTestcase::ResultSetDb017(KvStoreNbDelegate* delegate, bool isRowIdMode)
 {
     ASSERT_TRUE(delegate != nullptr);
     SetResultSetCacheMode(delegate, isRowIdMode);
     vector<Entry> entries;
     vector<Key> allKey;
     GenerateRecords(ONE_HUNDRED_RECORDS, DEFAULT_START, allKey, entries);
-    for (const auto &iter : entries) {
+    for (const auto& iter : entries) {
         EXPECT_EQ(delegate->Put(iter.key, iter.value), OK);
     }
     /**
      * @tc.steps: step1. call GetEntries interface with "" parameter to get KvStoreResultSet.
      * @tc.expected: step1. get success.
      */
-    KvStoreResultSet *resultSetAll = nullptr;
+    KvStoreResultSet* resultSetAll = nullptr;
     EXPECT_EQ(delegate->GetEntries(KEY_EMPTY, resultSetAll), OK);
     /**
      * @tc.steps: step2. call CloseResultSet interface with nullptr parameter.
      * @tc.expected: step2. return INVALID_ARGS.
      */
-    KvStoreResultSet *resultSetAllptr = nullptr;
+    KvStoreResultSet* resultSetAllptr = nullptr;
     EXPECT_EQ(delegate->CloseResultSet(resultSetAllptr), INVALID_ARGS);
     /**
      * @tc.steps: step3. call CloseResultSet interface with resultSetAll.
@@ -1252,7 +1252,7 @@ void DistributeddbNbCursorTestcase::ResultSetDb017(KvStoreNbDelegate *delegate, 
     EXPECT_EQ(delegate->CloseResultSet(resultSetAll), OK);
 }
 
-void DistributeddbNbCursorTestcase::ResultSetDb018(KvStoreNbDelegate *delegate, bool isRowIdMode)
+void DistributeddbNbCursorTestcase::ResultSetDb018(KvStoreNbDelegate* delegate, bool isRowIdMode)
 {
     ASSERT_TRUE(delegate != nullptr);
     SetResultSetCacheMode(delegate, isRowIdMode);
@@ -1270,20 +1270,20 @@ void DistributeddbNbCursorTestcase::ResultSetDb018(KvStoreNbDelegate *delegate, 
      * @tc.steps: step1. call GetEntries interface with "" parameter to get KvStoreResultSet.
      * @tc.expected: step1. get success.
      */
-    KvStoreResultSet *resultSetAll = nullptr;
+    KvStoreResultSet* resultSetAll = nullptr;
     EXPECT_EQ(delegate->GetEntries(KEY_EMPTY, resultSetAll), OK);
     /**
      * @tc.steps: step2. call GetEntries interface with "ka" parameter to get KvStoreResultSet.
      * @tc.expected: step2. get success.
      */
-    KvStoreResultSet *resultSetKA = nullptr;
+    KvStoreResultSet* resultSetKA = nullptr;
     Key keyPrefixKA = ka;
     EXPECT_EQ(delegate->GetEntries(keyPrefixKA, resultSetKA), OK);
     /**
      * @tc.steps: step3. call GetEntries interface with "kb" parameter to get KvStoreResultSet.
      * @tc.expected: step3. get success.
      */
-    KvStoreResultSet *resultSetKB = nullptr;
+    KvStoreResultSet* resultSetKB = nullptr;
     Key keyPrefixKB = kb;
     EXPECT_EQ(delegate->GetEntries(keyPrefixKB, resultSetKB), OK);
     /**
@@ -1309,21 +1309,21 @@ void DistributeddbNbCursorTestcase::ResultSetDb018(KvStoreNbDelegate *delegate, 
     EXPECT_EQ(delegate->CloseResultSet(resultSetKB), OK);
 }
 
-void DistributeddbNbCursorTestcase::ResultSetDb019(KvStoreNbDelegate *delegate, bool isRowIdMode)
+void DistributeddbNbCursorTestcase::ResultSetDb019(KvStoreNbDelegate* delegate, bool isRowIdMode)
 {
     ASSERT_TRUE(delegate != nullptr);
     SetResultSetCacheMode(delegate, isRowIdMode);
     vector<Entry> entriesBatch;
     vector<Key> allKeys;
     GenerateFixedRecords(entriesBatch, allKeys, TEN_RECORDS, FOUR_BYTE_KEY, ONE_M_LONG_STRING);
-    for (const auto &iter : entriesBatch) {
+    for (const auto& iter : entriesBatch) {
         EXPECT_EQ(delegate->Put(iter.key, iter.value), OK);
     }
     /**
      * @tc.steps: step1. call GetEntries interface with "" parameter to get KvStoreResultSet.
      * @tc.expected: step1. get success.
      */
-    KvStoreResultSet *resultSetAll = nullptr;
+    KvStoreResultSet* resultSetAll = nullptr;
     EXPECT_EQ(delegate->GetEntries(KEY_EMPTY, resultSetAll), OK);
     /**
      * @tc.steps: step2. call GetCount interface of resultSetAll and delete k1~k5.
@@ -1343,14 +1343,14 @@ void DistributeddbNbCursorTestcase::ResultSetDb019(KvStoreNbDelegate *delegate, 
     vector<Entry> entriesBatch2;
     vector<Key> allKeys2;
     GenerateFixedRecords(entriesBatch2, allKeys2, TEN_RECORDS, KEY_SIX_BYTE, ONE_M_LONG_STRING);
-    for (const auto &iter : entriesBatch2) {
+    for (const auto& iter : entriesBatch2) {
         EXPECT_EQ(delegate->Put(iter.key, iter.value), OK);
     }
     /**
      * @tc.steps: step4. call GetEntries interface with "" parameter to get KvStoreResultSet.
      * @tc.expected: step4. get success.
      */
-    KvStoreResultSet *resultSetAll2 = nullptr;
+    KvStoreResultSet* resultSetAll2 = nullptr;
     EXPECT_EQ(delegate->GetEntries(KEY_EMPTY, resultSetAll2), OK);
     /**
      * @tc.steps: step5. close resultSetAll.
@@ -1363,19 +1363,19 @@ void DistributeddbNbCursorTestcase::ResultSetDb019(KvStoreNbDelegate *delegate, 
     EXPECT_EQ(delegate->CloseResultSet(resultSetAll2), OK);
 }
 namespace ResultSetDbNS {
-void ExecuteResultSetDb020(KvStoreNbDelegate *&delegate)
+void ExecuteResultSetDb020(KvStoreNbDelegate*& delegate)
 {
     /**
      * @tc.steps: step1. call GetEntries interface with "" parameter to get KvStoreResultSet.
      * @tc.expected: step1. get success.
      */
-    KvStoreResultSet *resultSetAll = nullptr;
+    KvStoreResultSet* resultSetAll = nullptr;
     EXPECT_EQ(delegate->GetEntries(KEY_EMPTY, resultSetAll), OK);
     /**
      * @tc.steps: step2. call GetEntries interface with "ka" parameter to get KvStoreResultSet.
      * @tc.expected: step2. get success.
      */
-    KvStoreResultSet *resultSetKA = nullptr;
+    KvStoreResultSet* resultSetKA = nullptr;
     std::vector<uint8_t> ka = { 'k', 'a' };
     Key keyPrefixKA = ka;
     EXPECT_EQ(delegate->GetEntries(keyPrefixKA, resultSetKA), OK);
@@ -1383,7 +1383,7 @@ void ExecuteResultSetDb020(KvStoreNbDelegate *&delegate)
      * @tc.steps: step3. call GetEntries interface with "kb" parameter to get KvStoreResultSet.
      * @tc.expected: step3. get success.
      */
-    KvStoreResultSet *resultSetKB = nullptr;
+    KvStoreResultSet* resultSetKB = nullptr;
     std::vector<uint8_t> kb = { 'k', 'b' };
     Key keyPrefixKB = kb;
     EXPECT_EQ(delegate->GetEntries(keyPrefixKB, resultSetKB), OK);
@@ -1391,7 +1391,7 @@ void ExecuteResultSetDb020(KvStoreNbDelegate *&delegate)
      * @tc.steps: step3. call GetEntries interface with "kc" parameter to get KvStoreResultSet.
      * @tc.expected: step3. get success.
      */
-    KvStoreResultSet *resultSetKC = nullptr;
+    KvStoreResultSet* resultSetKC = nullptr;
     std::vector<uint8_t> kc = { 'k', 'c' };
     Key keyPrefixKC = kc;
     EXPECT_EQ(delegate->GetEntries(keyPrefixKC, resultSetKC), OK);
@@ -1399,7 +1399,7 @@ void ExecuteResultSetDb020(KvStoreNbDelegate *&delegate)
      * @tc.steps: step4. call GetEntries interface with "kd" parameter to get KvStoreResultSet.
      * @tc.expected: step4. get success.
      */
-    KvStoreResultSet *resultSetKD = nullptr;
+    KvStoreResultSet* resultSetKD = nullptr;
     std::vector<uint8_t> kd = { 'k', 'd' };
     Key keyPrefixKD = kd;
     EXPECT_EQ(delegate->GetEntries(keyPrefixKD, resultSetKD), OK);
@@ -1407,7 +1407,7 @@ void ExecuteResultSetDb020(KvStoreNbDelegate *&delegate)
      * @tc.steps: step5. call GetEntries interface with "ke" parameter to get KvStoreResultSet.
      * @tc.expected: step5. get success.
      */
-    KvStoreResultSet *resultSetKE = nullptr;
+    KvStoreResultSet* resultSetKE = nullptr;
     std::vector<uint8_t> ke = { 'k', 'e' };
     Key keyPrefixKE = ke;
     EXPECT_EQ(delegate->GetEntries(keyPrefixKE, resultSetKE), OK);
@@ -1415,7 +1415,7 @@ void ExecuteResultSetDb020(KvStoreNbDelegate *&delegate)
      * @tc.steps: step6. call GetEntries interface with "kf" parameter to get KvStoreResultSet.
      * @tc.expected: step6. get success.
      */
-    KvStoreResultSet *resultSetKF = nullptr;
+    KvStoreResultSet* resultSetKF = nullptr;
     std::vector<uint8_t> kf = { 'k', 'f' };
     Key keyPrefixKF = kf;
     EXPECT_EQ(delegate->GetEntries(keyPrefixKF, resultSetKF), OK);
@@ -1424,7 +1424,7 @@ void ExecuteResultSetDb020(KvStoreNbDelegate *&delegate)
      * @tc.steps: step7. call GetEntries interface with "kg" parameter to get KvStoreResultSet.
      * @tc.expected: step7. get success.
      */
-    KvStoreResultSet *resultSetKG = nullptr;
+    KvStoreResultSet* resultSetKG = nullptr;
     std::vector<uint8_t> kg = { 'k', 'g' };
     Key keyPrefixKG = kg;
     EXPECT_EQ(delegate->GetEntries(keyPrefixKG, resultSetKG), OK);
@@ -1432,7 +1432,7 @@ void ExecuteResultSetDb020(KvStoreNbDelegate *&delegate)
      * @tc.steps: step8. call GetEntries interface with "" parameter to get KvStoreResultSet.
      * @tc.expected: step8. get success.
      */
-    KvStoreResultSet *resultSetAll2 = nullptr;
+    KvStoreResultSet* resultSetAll2 = nullptr;
     EXPECT_EQ(delegate->GetEntries(KEY_EMPTY, resultSetAll2), OVER_MAX_LIMITS);
 
     EXPECT_EQ(delegate->CloseResultSet(resultSetAll), OK);
@@ -1447,36 +1447,36 @@ void ExecuteResultSetDb020(KvStoreNbDelegate *&delegate)
         EXPECT_EQ(delegate->CloseResultSet(resultSetAll2), OK);
     }
 }
-}
-void DistributeddbNbCursorTestcase::ResultSetDb020(KvStoreNbDelegate *delegate, bool isRowIdMode)
+} // namespace ResultSetDbNS
+void DistributeddbNbCursorTestcase::ResultSetDb020(KvStoreNbDelegate* delegate, bool isRowIdMode)
 {
     ASSERT_TRUE(delegate != nullptr);
     SetResultSetCacheMode(delegate, isRowIdMode);
     vector<Entry> entries;
     vector<Key> allKey;
     GenerateRecords(ONE_HUNDRED_RECORDS, DEFAULT_START, allKey, entries);
-    for (const auto &iter : entries) {
+    for (const auto& iter : entries) {
         EXPECT_EQ(delegate->Put(iter.key, iter.value), OK);
     }
     ResultSetDbNS::ExecuteResultSetDb020(delegate);
 }
 
-void DistributeddbNbCursorTestcase::ResultSetDb021(KvStoreNbDelegate *delegate,
-    KvStoreDelegateManager *manager, bool isRowIdMode)
+void DistributeddbNbCursorTestcase::ResultSetDb021(
+    KvStoreNbDelegate* delegate, KvStoreDelegateManager* manager, bool isRowIdMode)
 {
     ASSERT_TRUE(delegate != nullptr && manager != nullptr);
     SetResultSetCacheMode(delegate, isRowIdMode);
     vector<Entry> entries;
     vector<Key> allKey;
     GenerateRecords(ONE_HUNDRED_RECORDS, DEFAULT_START, allKey, entries);
-    for (const auto &iter : entries) {
+    for (const auto& iter : entries) {
         EXPECT_EQ(delegate->Put(iter.key, iter.value), OK);
     }
     /**
      * @tc.steps: step1. call GetEntries interface with "" parameter to get KvStoreResultSet.
      * @tc.expected: step1. get success.
      */
-    KvStoreResultSet *resultSetAll = nullptr;
+    KvStoreResultSet* resultSetAll = nullptr;
     EXPECT_EQ(delegate->GetEntries(KEY_EMPTY, resultSetAll), OK);
     /**
      * @tc.steps: step2. call GetCount interface of resultSetAll.
@@ -1494,8 +1494,8 @@ void DistributeddbNbCursorTestcase::ResultSetDb021(KvStoreNbDelegate *delegate,
 
 void DistributeddbNbCursorTestcase::ResultSetDb022(bool isRowIdMode)
 {
-    KvStoreDelegateManager *manager = nullptr;
-    KvStoreNbDelegate *delegate = nullptr;
+    KvStoreDelegateManager* manager = nullptr;
+    KvStoreNbDelegate* delegate = nullptr;
     Option option;
     option.isEncryptedDb = false;
     delegate = DistributedDBNbTestTools::GetNbDelegateSuccess(manager, g_dbParameter2, option);
@@ -1505,14 +1505,14 @@ void DistributeddbNbCursorTestcase::ResultSetDb022(bool isRowIdMode)
     vector<Entry> entriesBatch;
     vector<Key> allKeys;
     GenerateFixedRecords(entriesBatch, allKeys, ONE_HUNDRED_RECORDS, FOUR_BYTE_KEY, ONE_M_LONG_STRING);
-    for (const auto &iter : entriesBatch) {
+    for (const auto& iter : entriesBatch) {
         EXPECT_EQ(delegate->Put(iter.key, iter.value), OK);
     }
     /**
      * @tc.steps: step1. call GetEntries interface with "" parameter to get KvStoreResultSet.
      * @tc.expected: step1. get success.
      */
-    KvStoreResultSet *resultSetAll = nullptr;
+    KvStoreResultSet* resultSetAll = nullptr;
     EXPECT_TRUE(delegate->GetEntries(KEY_EMPTY, resultSetAll) == OK);
     /**
      * @tc.steps: step2. call GetCount interface of resultSetAll.
@@ -1536,8 +1536,8 @@ void DistributeddbNbCursorTestcase::ResultSetDb022(bool isRowIdMode)
 
 void DistributeddbNbCursorTestcase::ResultSetDb023(bool isRowIdMode)
 {
-    KvStoreDelegateManager *manager = nullptr;
-    KvStoreNbDelegate *delegate = nullptr;
+    KvStoreDelegateManager* manager = nullptr;
+    KvStoreNbDelegate* delegate = nullptr;
     Option option;
     option.isEncryptedDb = false;
     delegate = DistributedDBNbTestTools::GetNbDelegateSuccess(manager, g_dbParameter2, option);
@@ -1547,14 +1547,14 @@ void DistributeddbNbCursorTestcase::ResultSetDb023(bool isRowIdMode)
     vector<Entry> entriesBatch;
     vector<Key> allKeys;
     GenerateFixedRecords(entriesBatch, allKeys, FOUR_RECORDS, FOUR_BYTE_KEY, ONE_M_LONG_STRING);
-    for (const auto &iter : entriesBatch) {
+    for (const auto& iter : entriesBatch) {
         EXPECT_EQ(delegate->Put(iter.key, iter.value), OK);
     }
     /**
      * @tc.steps: step1. call GetEntries interface with "" parameter to get KvStoreResultSet.
      * @tc.expected: step1. get success.
      */
-    KvStoreResultSet *resultSetAll = nullptr;
+    KvStoreResultSet* resultSetAll = nullptr;
     EXPECT_EQ(delegate->GetEntries(KEY_EMPTY, resultSetAll), OK);
     /**
      * @tc.steps: step2. call GetCount interface of resultSetAll.
@@ -1578,8 +1578,8 @@ void DistributeddbNbCursorTestcase::ResultSetDb023(bool isRowIdMode)
     option2.isEncryptedDb = true;
     option2.passwd = PASSWD_VECTOR_1;
     option2.createIfNecessary = IS_NOT_NEED_CREATE;
-    KvStoreNbDelegate *delegate2 = nullptr;
-    KvStoreDelegateManager *manager2 = nullptr;
+    KvStoreNbDelegate* delegate2 = nullptr;
+    KvStoreDelegateManager* manager2 = nullptr;
     delegate2 = DistributedDBNbTestTools::GetNbDelegateSuccess(manager2, g_dbParameter2, option2);
     ASSERT_TRUE(manager2 == nullptr && delegate2 == nullptr);
 
@@ -1595,8 +1595,8 @@ void DistributeddbNbCursorTestcase::ResultSetDb023(bool isRowIdMode)
 
 void DistributeddbNbCursorTestcase::ResultSetDb024(bool isRowIdMode)
 {
-    KvStoreDelegateManager *manager = nullptr;
-    KvStoreNbDelegate *delegate = nullptr;
+    KvStoreDelegateManager* manager = nullptr;
+    KvStoreNbDelegate* delegate = nullptr;
     Option option;
     option.isEncryptedDb = false;
     delegate = DistributedDBNbTestTools::GetNbDelegateSuccess(manager, g_dbParameter2, option);
@@ -1606,7 +1606,7 @@ void DistributeddbNbCursorTestcase::ResultSetDb024(bool isRowIdMode)
     vector<Entry> entriesBatch;
     vector<Key> allKeys;
     GenerateFixedRecords(entriesBatch, allKeys, ONE_HUNDRED_RECORDS, FOUR_BYTE_KEY, FOUR_M_LONG_STRING);
-    for (const auto &iter : entriesBatch) {
+    for (const auto& iter : entriesBatch) {
         EXPECT_EQ(delegate->Put(iter.key, iter.value), OK);
     }
     /**
@@ -1629,7 +1629,7 @@ void DistributeddbNbCursorTestcase::ResultSetDb024(bool isRowIdMode)
      * @tc.steps: step2. call GetEntries interface to get KvStoreResultSet.
      * @tc.expected: step2. return BUSY or OK(if the rekey is later executed).
      */
-    KvStoreResultSet *resultSetK = nullptr;
+    KvStoreResultSet* resultSetK = nullptr;
     Key keyPrefix = { 'k' };
     std::this_thread::sleep_for(std::chrono::microseconds(WAIT_FOR_OBSERVER_REKEY)); // wait the rekey operation.
     DBStatus status = delegate->GetEntries(keyPrefix, resultSetK);
@@ -1647,14 +1647,14 @@ void DistributeddbNbCursorTestcase::ResultSetDb024(bool isRowIdMode)
     manager = nullptr;
 }
 namespace {
-void CursorOperThread(KvStoreNbDelegate *&nbCursorDelegate)
+void CursorOperThread(KvStoreNbDelegate*& nbCursorDelegate)
 {
     ASSERT_TRUE(nbCursorDelegate != nullptr);
     /**
      * @tc.steps: step1. call GetEntries interface with "" parameter to get KvStoreResultSet.
      * @tc.expected: step1. get success.
      */
-    KvStoreResultSet *resultSetAll = nullptr;
+    KvStoreResultSet* resultSetAll = nullptr;
     EXPECT_EQ(nbCursorDelegate->GetEntries(KEY_EMPTY, resultSetAll), OK);
     /**
      * @tc.steps: step2. call GetCount interface.
@@ -1708,16 +1708,15 @@ void CursorOperThread(KvStoreNbDelegate *&nbCursorDelegate)
      */
     EXPECT_EQ(nbCursorDelegate->CloseResultSet(resultSetAll), OK);
 }
-}
-void DistributeddbNbCursorTestcase::ResultSetDb025(KvStoreNbDelegate *delegate, bool isRowIdMode)
+} // namespace
+void DistributeddbNbCursorTestcase::ResultSetDb025(KvStoreNbDelegate* delegate, bool isRowIdMode)
 {
     ASSERT_TRUE(delegate != nullptr);
     SetResultSetCacheMode(delegate, isRowIdMode);
     vector<Entry> entriesBatch;
     vector<Key> allKeys;
-    GenerateFixedRecords(entriesBatch, allKeys, ONE_HUNDRED_RECORDS,
-        FOUR_BYTE_KEY, ONE_TENTH_M_LONG_STRING);
-    for (const auto &iter : entriesBatch) {
+    GenerateFixedRecords(entriesBatch, allKeys, ONE_HUNDRED_RECORDS, FOUR_BYTE_KEY, ONE_TENTH_M_LONG_STRING);
+    for (const auto& iter : entriesBatch) {
         EXPECT_EQ(delegate->Put(iter.key, iter.value), OK);
     }
 
@@ -1734,7 +1733,7 @@ void DistributeddbNbCursorTestcase::ResultSetDb025(KvStoreNbDelegate *delegate, 
     }
 }
 namespace {
-void CursorRandOperThread1(KvStoreResultSet *&resultSet)
+void CursorRandOperThread1(KvStoreResultSet*& resultSet)
 {
     /**
      * @tc.steps: step2. call GetCount interface.
@@ -1784,7 +1783,7 @@ void CursorRandOperThread1(KvStoreResultSet *&resultSet)
     resultSet->IsAfterLast();
 }
 
-void CursorRandOperThread2(KvStoreResultSet *&resultSet)
+void CursorRandOperThread2(KvStoreResultSet*& resultSet)
 {
     /**
      * @tc.steps: step2. call GetCount interface.
@@ -1834,7 +1833,7 @@ void CursorRandOperThread2(KvStoreResultSet *&resultSet)
     resultSet->IsAfterLast();
 }
 
-void CursorRandOperThread3(KvStoreResultSet *&resultSet)
+void CursorRandOperThread3(KvStoreResultSet*& resultSet)
 {
     /**
      * @tc.steps: step2. call GetCount interface.
@@ -1884,7 +1883,7 @@ void CursorRandOperThread3(KvStoreResultSet *&resultSet)
     resultSet->IsAfterLast();
 }
 
-void CursorRandOperThread4(KvStoreResultSet *&resultSet)
+void CursorRandOperThread4(KvStoreResultSet*& resultSet)
 {
     /**
      * @tc.steps: step10. call MoveToPrevious and then call IsAfterLast interface.
@@ -1933,17 +1932,16 @@ void CursorRandOperThread4(KvStoreResultSet *&resultSet)
      */
     EXPECT_TRUE(resultSet->GetCount() == ONE_HUNDRED_RECORDS);
 }
-}
+} // namespace
 
-void DistributeddbNbCursorTestcase::ResultSetDb026(KvStoreNbDelegate *delegate, bool isRowIdMode)
+void DistributeddbNbCursorTestcase::ResultSetDb026(KvStoreNbDelegate* delegate, bool isRowIdMode)
 {
     ASSERT_TRUE(delegate != nullptr);
     SetResultSetCacheMode(delegate, isRowIdMode);
     vector<Entry> entriesBatch;
     vector<Key> allKeys;
-    GenerateFixedRecords(entriesBatch, allKeys, ONE_HUNDRED_RECORDS,
-        FOUR_BYTE_KEY, ONE_TENTH_M_LONG_STRING);
-    for (const auto &iter : entriesBatch) {
+    GenerateFixedRecords(entriesBatch, allKeys, ONE_HUNDRED_RECORDS, FOUR_BYTE_KEY, ONE_TENTH_M_LONG_STRING);
+    for (const auto& iter : entriesBatch) {
         EXPECT_EQ(delegate->Put(iter.key, iter.value), OK);
     }
 
@@ -1951,7 +1949,7 @@ void DistributeddbNbCursorTestcase::ResultSetDb026(KvStoreNbDelegate *delegate, 
      * @tc.steps: step1. call GetEntries interface with "" parameter to get KvStoreResultSet.
      * @tc.expected: step1. get success.
      */
-    KvStoreResultSet *resultSetAll = nullptr;
+    KvStoreResultSet* resultSetAll = nullptr;
     EXPECT_EQ(delegate->GetEntries(KEY_EMPTY, resultSetAll), OK);
 
     /**
@@ -1975,16 +1973,16 @@ void DistributeddbNbCursorTestcase::ResultSetDb026(KvStoreNbDelegate *delegate, 
     EXPECT_EQ(delegate->CloseResultSet(resultSetAll), OK);
 }
 namespace {
-void VerifyResultSetInterfaces(KvStoreNbDelegate **delegates, unsigned long delegateCount)
+void VerifyResultSetInterfaces(KvStoreNbDelegate** delegates, unsigned long delegateCount)
 {
     ASSERT_TRUE(delegates != nullptr);
     Key keyPrefixKA = { 'k', 'a' };
     Key keyPrefixKB = { 'k', 'b' };
     Key keyPrefixKK = { 'k', 'k' };
-    KvStoreResultSet *resultSetAlls[OPEN_DB_TIMES] = { nullptr };
-    KvStoreResultSet *resultSetKAs[OPEN_DB_TIMES] = { nullptr };
-    KvStoreResultSet *resultSetKBs[OPEN_DB_TIMES] = { nullptr };
-    KvStoreResultSet *resultSetKKs[OPEN_DB_TIMES] = { nullptr };
+    KvStoreResultSet* resultSetAlls[OPEN_DB_TIMES] = { nullptr };
+    KvStoreResultSet* resultSetKAs[OPEN_DB_TIMES] = { nullptr };
+    KvStoreResultSet* resultSetKBs[OPEN_DB_TIMES] = { nullptr };
+    KvStoreResultSet* resultSetKKs[OPEN_DB_TIMES] = { nullptr };
     unsigned long delegateCnt = 0;
     for (delegateCnt = 0; delegateCnt < delegateCount; ++delegateCnt) {
         /**
@@ -2016,20 +2014,20 @@ void VerifyResultSetInterfaces(KvStoreNbDelegate **delegates, unsigned long dele
         EXPECT_TRUE(delegates[delegateCnt]->CloseResultSet(resultSetKKs[delegateCnt]) == OK);
     }
 }
-}
+} // namespace
 
 void DistributeddbNbCursorTestcase::ResultSetDb027(bool isRowIdMode)
 {
-    KvStoreDelegateManager *managers[OPEN_DB_TIMES] = {nullptr};
-    KvStoreNbDelegate *delegates[OPEN_DB_TIMES] = {nullptr};
+    KvStoreDelegateManager* managers[OPEN_DB_TIMES] = { nullptr };
+    KvStoreNbDelegate* delegates[OPEN_DB_TIMES] = { nullptr };
     Option option;
     unsigned long delegateCnt = 0;
     /**
      * @tc.steps: step1. open STORE_ID_2 for three times.
      * @tc.expected: step1. success.
      */
-    delegates[INDEX_ZEROTH] = DistributedDBNbTestTools::GetNbDelegateSuccess(managers[INDEX_ZEROTH],
-        g_dbParameter3, option);
+    delegates[INDEX_ZEROTH] =
+        DistributedDBNbTestTools::GetNbDelegateSuccess(managers[INDEX_ZEROTH], g_dbParameter3, option);
     ASSERT_TRUE(managers[INDEX_ZEROTH] != nullptr && delegates[INDEX_ZEROTH] != nullptr);
     SetResultSetCacheMode(delegates[INDEX_ZEROTH], isRowIdMode);
 
@@ -2038,8 +2036,8 @@ void DistributeddbNbCursorTestcase::ResultSetDb027(bool isRowIdMode)
     std::vector<uint8_t> kb = { 'k', 'b' };
     EntrySize entrySizeKA = { FIVE_BYTE_KEY, ONE_K_LONG_STRING };
     EntrySize entrySizeKB = { FIVE_BYTE_KEY, ONE_TENTH_M_LONG_STRING };
-    GenerateAppointPrefixAndSizeRecords(entriesKA, entrySizeKA, ONE_HUNDRED_RECORDS, ka, {'v'});
-    GenerateAppointPrefixAndSizeRecords(entriesKB, entrySizeKB, ONE_HUNDRED_RECORDS, kb, {'v'});
+    GenerateAppointPrefixAndSizeRecords(entriesKA, entrySizeKA, ONE_HUNDRED_RECORDS, ka, { 'v' });
+    GenerateAppointPrefixAndSizeRecords(entriesKB, entrySizeKB, ONE_HUNDRED_RECORDS, kb, { 'v' });
     for (int index = 0; index < ONE_HUNDRED_RECORDS; index++) {
         EXPECT_TRUE(delegates[INDEX_ZEROTH]->Put(entriesKA[index].key, entriesKA[index].value) == OK);
         EXPECT_TRUE(delegates[INDEX_ZEROTH]->Put(entriesKB[index].key, entriesKB[index].value) == OK);
@@ -2047,8 +2045,8 @@ void DistributeddbNbCursorTestcase::ResultSetDb027(bool isRowIdMode)
 
     option.createIfNecessary = false;
     for (delegateCnt = INDEX_FIRST; delegateCnt < DELEGATE_NUM; ++delegateCnt) {
-        delegates[delegateCnt] = DistributedDBNbTestTools::GetNbDelegateSuccess(managers[delegateCnt],
-            g_dbParameter3, option);
+        delegates[delegateCnt] =
+            DistributedDBNbTestTools::GetNbDelegateSuccess(managers[delegateCnt], g_dbParameter3, option);
         ASSERT_TRUE(managers[delegateCnt] != nullptr && delegates[delegateCnt] != nullptr);
         SetResultSetCacheMode(delegates[delegateCnt], isRowIdMode);
     }

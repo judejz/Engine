@@ -31,14 +31,14 @@ public:
 
     virtual bool CheckSize(size_t size, int64_t end) = 0;
 
-    virtual bool Read(void *data, size_t size) = 0;
+    virtual bool Read(void* data, size_t size) = 0;
 
     virtual bool Seek(int64_t position) = 0;
 };
 
 class HeifBufferInputStream : public HeifInputStream {
 public:
-    HeifBufferInputStream(const uint8_t *data, size_t size, bool needCopy);
+    HeifBufferInputStream(const uint8_t* data, size_t size, bool needCopy);
 
     ~HeifBufferInputStream() override;
 
@@ -46,12 +46,12 @@ public:
 
     bool CheckSize(size_t target_size, int64_t end) override;
 
-    bool Read(void *data, size_t size) override;
+    bool Read(void* data, size_t size) override;
 
     bool Seek(int64_t position) override;
 
 private:
-    const uint8_t *data_;
+    const uint8_t* data_;
     size_t length_;
     int64_t pos_;
     bool copied_;
@@ -59,9 +59,7 @@ private:
 
 class HeifStreamReader {
 public:
-    HeifStreamReader(std::shared_ptr<HeifInputStream> stream,
-                     int64_t start,
-                     size_t length);
+    HeifStreamReader(std::shared_ptr<HeifInputStream> stream, int64_t start, size_t length);
 
     uint8_t Read8();
 
@@ -70,7 +68,7 @@ public:
     uint32_t Read32();
     uint64_t Read64();
 
-    bool ReadData(uint8_t *data, size_t size);
+    bool ReadData(uint8_t* data, size_t size);
 
     std::string ReadString();
 
@@ -101,9 +99,15 @@ public:
         return hasError_ ? heif_error_eof : heif_error_ok;
     }
 
-    std::shared_ptr<HeifInputStream> GetStream() { return inputStream_; }
+    std::shared_ptr<HeifInputStream> GetStream()
+    {
+        return inputStream_;
+    }
 
-    [[nodiscard]] size_t GetRemainSize() const { return end_ - inputStream_->Tell(); }
+    [[nodiscard]] size_t GetRemainSize() const
+    {
+        return end_ - inputStream_->Tell();
+    }
 
 private:
     std::shared_ptr<HeifInputStream> inputStream_;
@@ -127,23 +131,38 @@ public:
 
     void Write(int size, uint64_t value);
 
-    void Write(const std::string &);
+    void Write(const std::string&);
 
-    void Write(const std::vector<uint8_t> &data);
+    void Write(const std::vector<uint8_t>& data);
 
     void Skip(size_t skipSize);
 
     void Insert(size_t insertSize);
 
-    size_t GetDataSize() const { return data_.size(); }
+    size_t GetDataSize() const
+    {
+        return data_.size();
+    }
 
-    size_t GetPos() const { return position_; }
+    size_t GetPos() const
+    {
+        return position_;
+    }
 
-    void SetPos(size_t pos) { position_ = pos; }
+    void SetPos(size_t pos)
+    {
+        position_ = pos;
+    }
 
-    void SetPositionToEnd() { position_ = data_.size(); }
+    void SetPositionToEnd()
+    {
+        position_ = data_.size();
+    }
 
-    const std::vector<uint8_t> &GetData() const { return data_; }
+    const std::vector<uint8_t>& GetData() const
+    {
+        return data_;
+    }
 
 private:
     std::vector<uint8_t> data_;

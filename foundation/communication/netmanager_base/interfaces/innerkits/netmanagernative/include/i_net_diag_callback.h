@@ -30,7 +30,7 @@ public:
     DECLARE_INTERFACE_DESCRIPTOR(u"OHOS.NetsysNative.INetDiagCallback");
 
 public:
-    virtual int32_t OnNotifyPingResult(const NetDiagPingResult &pingResult) = 0;
+    virtual int32_t OnNotifyPingResult(const NetDiagPingResult& pingResult) = 0;
 };
 } // namespace NetsysNative
 } // namespace OHOS

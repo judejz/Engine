@@ -265,6 +265,6 @@ inline T* Vector3<T>::GetData()
 {
     return data_;
 }
-} // namespace Rosen
+} // namespace MMI
 } // namespace OHOS
 #endif // RENDER_SERVICE_CLIENT_CORE_COMMON_RS_VECTOR3_H

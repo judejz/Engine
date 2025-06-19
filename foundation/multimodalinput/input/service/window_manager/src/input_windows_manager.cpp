@@ -100,7 +100,7 @@ InputWindowsManager::InputWindowsManager() : bindInfo_(bindCfgFileName)
 
 InputWindowsManager::~InputWindowsManager() {}
 
-void InputWindowsManager::DeviceStatusChanged(int32_t deviceId, const std::string &sysUid, const std::string devStatus)
+void InputWindowsManager::DeviceStatusChanged(int32_t deviceId, const std::string& sysUid, const std::string devStatus)
 {
     CALL_INFO_TRACE;
     if (devStatus == "add") {
@@ -133,7 +133,7 @@ void InputWindowsManager::InitMouseDownInfo()
 }
 #endif // OHOS_BUILD_ENABLE_POINTER
 
-const std::vector<WindowInfo> &InputWindowsManager::GetWindowGroupInfoByDisplayId(int32_t displayId) const
+const std::vector<WindowInfo>& InputWindowsManager::GetWindowGroupInfoByDisplayId(int32_t displayId) const
 {
     CALL_DEBUG_ENTER;
     auto iter = windowsPerDisplay_.find(displayId);
@@ -159,7 +159,7 @@ int32_t InputWindowsManager::GetClientFd(std::shared_ptr<PointerEvent> pointerEv
         return INVALID_FD;
     }
     std::vector<WindowInfo> windowsInfo = GetWindowGroupInfoByDisplayId(pointerEvent->GetTargetDisplayId());
-    for (const auto &item : windowsInfo) {
+    for (const auto& item : windowsInfo) {
         if (item.id == pointerEvent->GetTargetWindowId()) {
             MMI_HILOGD("find windowinfo by window id %{public}d", item.id);
             windowInfo = &item;
@@ -246,7 +246,7 @@ int32_t InputWindowsManager::GetClientFd(std::shared_ptr<PointerEvent> pointerEv
     CHKPR(pointerEvent, INVALID_FD);
     const WindowInfo* windowInfo = nullptr;
     std::vector<WindowInfo> windowInfos = GetWindowGroupInfoByDisplayId(pointerEvent->GetTargetDisplayId());
-    for (const auto &item : windowInfos) {
+    for (const auto& item : windowInfos) {
         if (item.id == windowId) {
             MMI_HILOGD("Find windowInfo by window id %{public}d", item.id);
             windowInfo = &item;
@@ -270,7 +270,7 @@ int32_t InputWindowsManager::GetPidAndUpdateTarget(std::shared_ptr<KeyEvent> key
     const int32_t focusWindowId = displayGroupInfo_.focusWindowId;
     WindowInfo* windowInfo = nullptr;
     std::vector<WindowInfo> windowsInfo = GetWindowGroupInfoByDisplayId(keyEvent->GetTargetDisplayId());
-    for (auto &item : windowsInfo) {
+    for (auto& item : windowsInfo) {
         if (item.id == focusWindowId) {
             windowInfo = &item;
             break;
@@ -294,7 +294,7 @@ int32_t InputWindowsManager::GetWindowPid(int32_t windowId) const
 {
     CALL_DEBUG_ENTER;
     int32_t windowPid = -1;
-    for (const auto &item : displayGroupInfo_.windowsInfo) {
+    for (const auto& item : displayGroupInfo_.windowsInfo) {
         MMI_HILOGD("get windowID %{public}d", item.id);
         if (item.id == windowId) {
             windowPid = item.pid;
@@ -304,10 +304,10 @@ int32_t InputWindowsManager::GetWindowPid(int32_t windowId) const
     return windowPid;
 }
 
-int32_t InputWindowsManager::GetWindowPid(int32_t windowId, const std::vector<WindowInfo> &windowsInfo) const
+int32_t InputWindowsManager::GetWindowPid(int32_t windowId, const std::vector<WindowInfo>& windowsInfo) const
 {
     int32_t windowPid = -1;
-    for (const auto &item : windowsInfo) {
+    for (const auto& item : windowsInfo) {
         if (item.id == windowId) {
             windowPid = item.pid;
             break;
@@ -316,7 +316,7 @@ int32_t InputWindowsManager::GetWindowPid(int32_t windowId, const std::vector<Wi
     return windowPid;
 }
 
-void InputWindowsManager::CheckFocusWindowChange(const DisplayGroupInfo &displayGroupInfo)
+void InputWindowsManager::CheckFocusWindowChange(const DisplayGroupInfo& displayGroupInfo)
 {
     const int32_t oldFocusWindowId = displayGroupInfo_.focusWindowId;
     const int32_t newFocusWindowId = displayGroupInfo.focusWindowId;
@@ -328,8 +328,8 @@ void InputWindowsManager::CheckFocusWindowChange(const DisplayGroupInfo &display
     DfxHisysevent::OnFocusWindowChanged(oldFocusWindowId, newFocusWindowId, oldFocusWindowPid, newFocusWindowPid);
 }
 
-void InputWindowsManager::CheckZorderWindowChange(const std::vector<WindowInfo> &oldWindowsInfo,
-    const std::vector<WindowInfo> &newWindowsInfo)
+void InputWindowsManager::CheckZorderWindowChange(
+    const std::vector<WindowInfo>& oldWindowsInfo, const std::vector<WindowInfo>& newWindowsInfo)
 {
     int32_t oldZorderFirstWindowId = -1;
     int32_t newZorderFirstWindowId = -1;
@@ -344,15 +344,15 @@ void InputWindowsManager::CheckZorderWindowChange(const std::vector<WindowInfo> 
     }
     const int32_t oldZorderFirstWindowPid = GetWindowPid(oldZorderFirstWindowId);
     const int32_t newZorderFirstWindowPid = GetWindowPid(newZorderFirstWindowId, newWindowsInfo);
-    DfxHisysevent::OnZorderWindowChanged(oldZorderFirstWindowId, newZorderFirstWindowId,
-        oldZorderFirstWindowPid, newZorderFirstWindowPid);
+    DfxHisysevent::OnZorderWindowChanged(
+        oldZorderFirstWindowId, newZorderFirstWindowId, oldZorderFirstWindowPid, newZorderFirstWindowPid);
 }
 
 void InputWindowsManager::UpdateDisplayIdAndName()
 {
     using IdNames = std::set<std::pair<int32_t, std::string>>;
     IdNames newInfo;
-    for (const auto &item : displayGroupInfo_.displaysInfo) {
+    for (const auto& item : displayGroupInfo_.displaysInfo) {
         newInfo.insert(std::make_pair(item.id, item.uniq));
     }
     auto oldInfo = bindInfo_.GetDisplayIdNames();
@@ -367,35 +367,35 @@ void InputWindowsManager::UpdateDisplayIdAndName()
             ++it;
         }
     }
-    for (const auto &item : newInfo) {
+    for (const auto& item : newInfo) {
         if (!bindInfo_.IsDisplayAdd(item.first, item.second)) {
             bindInfo_.AddDisplay(item.first, item.second);
         }
     }
 }
 
-int32_t InputWindowsManager::GetDisplayBindInfo(DisplayBindInfos &infos)
+int32_t InputWindowsManager::GetDisplayBindInfo(DisplayBindInfos& infos)
 {
     CALL_DEBUG_ENTER;
     return bindInfo_.GetDisplayBindInfo(infos);
 }
 
-int32_t InputWindowsManager::SetDisplayBind(int32_t deviceId, int32_t displayId, std::string &msg)
+int32_t InputWindowsManager::SetDisplayBind(int32_t deviceId, int32_t displayId, std::string& msg)
 {
     CALL_DEBUG_ENTER;
     return bindInfo_.SetDisplayBind(deviceId, displayId, msg);
 }
 
-void InputWindowsManager::UpdateCaptureMode(const DisplayGroupInfo &displayGroupInfo)
+void InputWindowsManager::UpdateCaptureMode(const DisplayGroupInfo& displayGroupInfo)
 {
     if (captureModeInfo_.isCaptureMode &&
         ((displayGroupInfo_.focusWindowId != displayGroupInfo.focusWindowId) ||
-        (displayGroupInfo_.windowsInfo[0].id != displayGroupInfo.windowsInfo[0].id))) {
+            (displayGroupInfo_.windowsInfo[0].id != displayGroupInfo.windowsInfo[0].id))) {
         captureModeInfo_.isCaptureMode = false;
     }
 }
 
-void InputWindowsManager::UpdateWindowInfo(const WindowGroupInfo &windowGroupInfo)
+void InputWindowsManager::UpdateWindowInfo(const WindowGroupInfo& windowGroupInfo)
 {
     CALL_DEBUG_ENTER;
     PrintWindowGroupInfo(windowGroupInfo);
@@ -406,7 +406,7 @@ void InputWindowsManager::UpdateWindowInfo(const WindowGroupInfo &windowGroupInf
 #endif // OHOS_BUILD_ENABLE_ANCO
     DisplayGroupInfo displayGroupInfo = displayGroupInfoTmp_;
     displayGroupInfo.focusWindowId = windowGroupInfo.focusWindowId;
-    for (const auto &item : windowGroupInfo.windowsInfo) {
+    for (const auto& item : windowGroupInfo.windowsInfo) {
         UpdateDisplayInfoByIncrementalInfo(item, displayGroupInfo);
     }
 
@@ -420,7 +420,7 @@ void InputWindowsManager::UpdateWindowInfo(const WindowGroupInfo &windowGroupInf
     UpdateDisplayInfoExtIfNeed(displayGroupInfo, false);
 }
 
-void InputWindowsManager::UpdateDisplayInfoExtIfNeed(DisplayGroupInfo &displayGroupInfo, bool needUpdateDisplayExt)
+void InputWindowsManager::UpdateDisplayInfoExtIfNeed(DisplayGroupInfo& displayGroupInfo, bool needUpdateDisplayExt)
 {
     UpdateDisplayInfo(displayGroupInfo);
 #ifdef OHOS_BUILD_ENABLE_ANCO
@@ -430,8 +430,8 @@ void InputWindowsManager::UpdateDisplayInfoExtIfNeed(DisplayGroupInfo &displayGr
 #endif // OHOS_BUILD_ENABLE_ANCO
 }
 
-void InputWindowsManager::UpdateDisplayInfoByIncrementalInfo(const WindowInfo &window,
-    DisplayGroupInfo &displayGroupInfo)
+void InputWindowsManager::UpdateDisplayInfoByIncrementalInfo(
+    const WindowInfo& window, DisplayGroupInfo& displayGroupInfo)
 {
     CALL_DEBUG_ENTER;
     switch (window.action) {
@@ -474,14 +474,14 @@ void InputWindowsManager::UpdateDisplayInfoByIncrementalInfo(const WindowInfo &w
     }
 }
 
-void InputWindowsManager::UpdateWindowsInfoPerDisplay(const DisplayGroupInfo &displayGroupInfo)
+void InputWindowsManager::UpdateWindowsInfoPerDisplay(const DisplayGroupInfo& displayGroupInfo)
 {
     CALL_DEBUG_ENTER;
     std::map<int32_t, WindowGroupInfo> windowsPerDisplay;
-    for (const auto &window : displayGroupInfo.windowsInfo) {
+    for (const auto& window : displayGroupInfo.windowsInfo) {
         auto it = windowsPerDisplay.find(window.displayId);
         if (it == windowsPerDisplay.end()) {
-            windowsPerDisplay[window.displayId] = WindowGroupInfo {-1, window.displayId, {window}};
+            windowsPerDisplay[window.displayId] = WindowGroupInfo { -1, window.displayId, { window } };
         } else {
             it->second.windowsInfo.emplace_back(window);
         }
@@ -491,11 +491,11 @@ void InputWindowsManager::UpdateWindowsInfoPerDisplay(const DisplayGroupInfo &di
     }
     for (auto iter : windowsPerDisplay) {
         std::sort(iter.second.windowsInfo.begin(), iter.second.windowsInfo.end(),
-            [](const WindowInfo &lwindow, const WindowInfo &rwindow) -> bool {
-            return lwindow.zOrder > rwindow.zOrder;
-        });
+            [](const WindowInfo& lwindow, const WindowInfo& rwindow) -> bool {
+                return lwindow.zOrder > rwindow.zOrder;
+            });
     }
-    for (const auto &item : windowsPerDisplay) {
+    for (const auto& item : windowsPerDisplay) {
         int32_t displayId = item.first;
         if (windowsPerDisplay_.find(displayId) != windowsPerDisplay_.end()) {
             CheckZorderWindowChange(windowsPerDisplay_[displayId].windowsInfo, item.second.windowsInfo);
@@ -505,8 +505,7 @@ void InputWindowsManager::UpdateWindowsInfoPerDisplay(const DisplayGroupInfo &di
     windowsPerDisplay_ = windowsPerDisplay;
 }
 
-
-void InputWindowsManager::UpdateDisplayInfo(DisplayGroupInfo &displayGroupInfo)
+void InputWindowsManager::UpdateDisplayInfo(DisplayGroupInfo& displayGroupInfo)
 {
     auto action = displayGroupInfo.windowsInfo.back().action;
     MMI_HILOGD("Current action is:%{public}d", action);
@@ -514,14 +513,11 @@ void InputWindowsManager::UpdateDisplayInfo(DisplayGroupInfo &displayGroupInfo)
     pointerDrawFlag_ = NeedUpdatePointDrawFlag(displayGroupInfo.windowsInfo);
 #endif // OHOS_BUILD_ENABLE_POINTER && OHOS_BUILD_ENABLE_POINTER_DRAWING
     std::sort(displayGroupInfo.windowsInfo.begin(), displayGroupInfo.windowsInfo.end(),
-        [](const WindowInfo &lwindow, const WindowInfo &rwindow) -> bool {
-        return lwindow.zOrder > rwindow.zOrder;
-    });
+        [](const WindowInfo& lwindow, const WindowInfo& rwindow) -> bool { return lwindow.zOrder > rwindow.zOrder; });
     CheckFocusWindowChange(displayGroupInfo);
     UpdateCaptureMode(displayGroupInfo);
     displayGroupInfoTmp_ = displayGroupInfo;
-    if (!Rosen::SceneBoardJudgement::IsSceneBoardEnabled() ||
-        action == WINDOW_UPDATE_ACTION::ADD_END) {
+    if (!Rosen::SceneBoardJudgement::IsSceneBoardEnabled() || action == WINDOW_UPDATE_ACTION::ADD_END) {
         if ((currentUserId_ < 0) || (currentUserId_ == displayGroupInfoTmp_.currentUserId)) {
             displayGroupInfo_ = displayGroupInfoTmp_;
             UpdateWindowsInfoPerDisplay(displayGroupInfo);
@@ -576,7 +572,7 @@ void InputWindowsManager::UpdateDisplayMode()
 #endif // OHOS_BUILD_ENABLE_FINGERSENSE_WRAPPER
 
 #if defined(OHOS_BUILD_ENABLE_POINTER) && defined(OHOS_BUILD_ENABLE_POINTER_DRAWING)
-void InputWindowsManager::PointerDrawingManagerOnDisplayInfo(const DisplayGroupInfo &displayGroupInfo)
+void InputWindowsManager::PointerDrawingManagerOnDisplayInfo(const DisplayGroupInfo& displayGroupInfo)
 {
     IPointerDrawingManager::GetInstance()->OnDisplayInfo(displayGroupInfo);
     if (InputDevMgr->HasPointerDevice()) {
@@ -593,7 +589,7 @@ void InputWindowsManager::PointerDrawingManagerOnDisplayInfo(const DisplayGroupI
             return;
         }
         if ((lastPointerEvent_->GetPointerAction() == PointerEvent::POINTER_ACTION_MOVE ||
-            lastPointerEvent_->GetPointerAction() == PointerEvent::POINTER_ACTION_BUTTON_UP) &&
+                lastPointerEvent_->GetPointerAction() == PointerEvent::POINTER_ACTION_BUTTON_UP) &&
             lastPointerEvent_->GetPressedButtons().empty()) {
             windowInfo = GetWindowInfo(logicX, logicY);
         } else {
@@ -606,8 +602,8 @@ void InputWindowsManager::PointerDrawingManagerOnDisplayInfo(const DisplayGroupI
         PointerStyle pointerStyle;
         if (!isDragBorder_) {
             int32_t ret = WinMgr->GetPointerStyle(info.windowPid, info.windowId, pointerStyle);
-            MMI_HILOGD("get pointer style, pid: %{public}d, windowid: %{public}d, style: %{public}d",
-                info.windowPid, info.windowId, pointerStyle.id);
+            MMI_HILOGD("get pointer style, pid: %{public}d, windowid: %{public}d, style: %{public}d", info.windowPid,
+                info.windowId, pointerStyle.id);
             CHKNOKRV(ret, "Draw pointer style failed, pointerStyleInfo is nullptr");
         }
         if (!dragFlag_) {
@@ -629,7 +625,7 @@ void InputWindowsManager::PointerDrawingManagerOnDisplayInfo(const DisplayGroupI
     }
 }
 
-bool InputWindowsManager::NeedUpdatePointDrawFlag(const std::vector<WindowInfo> &windows)
+bool InputWindowsManager::NeedUpdatePointDrawFlag(const std::vector<WindowInfo>& windows)
 {
     CALL_DEBUG_ENTER;
     return !windows.empty() && windows.back().action == WINDOW_UPDATE_ACTION::ADD_END;
@@ -703,8 +699,8 @@ void InputWindowsManager::SetWindowPointerStyle(WindowArea area, int32_t pid, in
     }
     lastPointerStyle_.id = pointerStyle.id;
     IconStyle iconStyle = IPointerDrawingManager::GetInstance()->GetIconStyle(MOUSE_ICON(pointerStyle.id));
-    if (windowId != GLOBAL_WINDOW_ID && (pointerStyle.id == MOUSE_ICON::DEFAULT &&
-        iconStyle.iconPath != defaultIconPath)) {
+    if (windowId != GLOBAL_WINDOW_ID &&
+        (pointerStyle.id == MOUSE_ICON::DEFAULT && iconStyle.iconPath != defaultIconPath)) {
         PointerStyle style;
         int32_t ret = WinMgr->GetPointerStyle(pid, GLOBAL_WINDOW_ID, style);
         if (ret != RET_OK) {
@@ -809,10 +805,10 @@ void InputWindowsManager::DispatchPointer(int32_t pointerAction)
     if (pointerAction == PointerEvent::POINTER_ACTION_ENTER_WINDOW) {
         std::optional<WindowInfo> windowInfo;
         int32_t eventAction = lastPointerEvent_->GetPointerAction();
-        bool checkFlag = (eventAction == PointerEvent::POINTER_ACTION_MOVE &&
-            lastPointerEvent_->GetPressedButtons().empty()) ||
+        bool checkFlag =
+            (eventAction == PointerEvent::POINTER_ACTION_MOVE && lastPointerEvent_->GetPressedButtons().empty()) ||
             (eventAction >= PointerEvent::POINTER_ACTION_AXIS_BEGIN &&
-            eventAction <= PointerEvent::POINTER_ACTION_AXIS_END);
+                eventAction <= PointerEvent::POINTER_ACTION_AXIS_END);
         if (checkFlag) {
             windowInfo = GetWindowInfo(lastLogicX_, lastLogicY_);
         } else {
@@ -877,7 +873,7 @@ void InputWindowsManager::NotifyPointerToWindow()
         return;
     }
     bool isFindLastWindow = false;
-    for (const auto &item : displayGroupInfo_.windowsInfo) {
+    for (const auto& item : displayGroupInfo_.windowsInfo) {
         if (item.id == lastWindowInfo_.id) {
             DispatchPointer(PointerEvent::POINTER_ACTION_LEAVE_WINDOW);
             isFindLastWindow = true;
@@ -894,26 +890,26 @@ void InputWindowsManager::NotifyPointerToWindow()
 }
 #endif // OHOS_BUILD_ENABLE_POINTER
 
-void InputWindowsManager::PrintWindowInfo(const std::vector<WindowInfo> &windowsInfo)
+void InputWindowsManager::PrintWindowInfo(const std::vector<WindowInfo>& windowsInfo)
 {
     std::string window;
     window += StringPrintf("windowId:[");
-    for (const auto &item : windowsInfo) {
+    for (const auto& item : windowsInfo) {
         MMI_HILOGD("windowsInfos,id:%{public}d,pid:%{public}d,uid:%{public}d,"
-            "area.x:%{public}d,area.y:%{public}d,area.width:%{public}d,area.height:%{public}d,"
-            "defaultHotAreas.size:%{public}zu,pointerHotAreas.size:%{public}zu,"
-            "agentWindowId:%{public}d,flags:%{public}d,action:%{public}d,displayId:%{public}d,"
-            "zOrder:%{public}f",
-            item.id, item.pid, item.uid, item.area.x, item.area.y, item.area.width,
-            item.area.height, item.defaultHotAreas.size(), item.pointerHotAreas.size(),
-            item.agentWindowId, item.flags, item.action, item.displayId, item.zOrder);
-        for (const auto &win : item.defaultHotAreas) {
-            MMI_HILOGD("defaultHotAreas:x:%{public}d,y:%{public}d,width:%{public}d,height:%{public}d",
-                win.x, win.y, win.width, win.height);
+                   "area.x:%{public}d,area.y:%{public}d,area.width:%{public}d,area.height:%{public}d,"
+                   "defaultHotAreas.size:%{public}zu,pointerHotAreas.size:%{public}zu,"
+                   "agentWindowId:%{public}d,flags:%{public}d,action:%{public}d,displayId:%{public}d,"
+                   "zOrder:%{public}f",
+            item.id, item.pid, item.uid, item.area.x, item.area.y, item.area.width, item.area.height,
+            item.defaultHotAreas.size(), item.pointerHotAreas.size(), item.agentWindowId, item.flags, item.action,
+            item.displayId, item.zOrder);
+        for (const auto& win : item.defaultHotAreas) {
+            MMI_HILOGD("defaultHotAreas:x:%{public}d,y:%{public}d,width:%{public}d,height:%{public}d", win.x, win.y,
+                win.width, win.height);
         }
-        for (const auto &pointer : item.pointerHotAreas) {
-            MMI_HILOGD("pointerHotAreas:x:%{public}d,y:%{public}d,width:%{public}d,height:%{public}d",
-                pointer.x, pointer.y, pointer.width, pointer.height);
+        for (const auto& pointer : item.pointerHotAreas) {
+            MMI_HILOGD("pointerHotAreas:x:%{public}d,y:%{public}d,width:%{public}d,height:%{public}d", pointer.x,
+                pointer.y, pointer.width, pointer.height);
         }
 
         window += StringPrintf("%d,", item.id);
@@ -939,13 +935,13 @@ void InputWindowsManager::PrintWindowInfo(const std::vector<WindowInfo> &windows
     MMI_HILOGI("%{public}s", window.c_str());
 }
 
-void InputWindowsManager::PrintWindowGroupInfo(const WindowGroupInfo &windowGroupInfo)
+void InputWindowsManager::PrintWindowGroupInfo(const WindowGroupInfo& windowGroupInfo)
 {
     if (!HiLogIsLoggable(MMI_LOG_DOMAIN, MMI_LOG_TAG, LOG_DEBUG)) {
         return;
     }
-    MMI_HILOGD("windowsGroupInfo,focusWindowId:%{public}d,displayId:%{public}d",
-        windowGroupInfo.focusWindowId, windowGroupInfo.displayId);
+    MMI_HILOGD("windowsGroupInfo,focusWindowId:%{public}d,displayId:%{public}d", windowGroupInfo.focusWindowId,
+        windowGroupInfo.displayId);
     PrintWindowInfo(windowGroupInfo.windowsInfo);
 }
 
@@ -954,25 +950,25 @@ void InputWindowsManager::PrintDisplayInfo()
     if (!HiLogIsLoggable(MMI_LOG_DOMAIN, MMI_LOG_TAG, LOG_DEBUG)) {
         return;
     }
-    MMI_HILOGD("logicalInfo,width:%{public}d,height:%{public}d,focusWindowId:%{public}d",
-        displayGroupInfo_.width, displayGroupInfo_.height, displayGroupInfo_.focusWindowId);
+    MMI_HILOGD("logicalInfo,width:%{public}d,height:%{public}d,focusWindowId:%{public}d", displayGroupInfo_.width,
+        displayGroupInfo_.height, displayGroupInfo_.focusWindowId);
     MMI_HILOGD("windowsInfos,num:%{public}zu", displayGroupInfo_.windowsInfo.size());
     PrintWindowInfo(displayGroupInfo_.windowsInfo);
 
     MMI_HILOGD("displayInfos,num:%{public}zu", displayGroupInfo_.displaysInfo.size());
-    for (const auto &item : displayGroupInfo_.displaysInfo) {
+    for (const auto& item : displayGroupInfo_.displaysInfo) {
         MMI_HILOGD("displayInfos,id:%{public}d,x:%{public}d,y:%{public}d,"
-            "width:%{public}d,height:%{public}d,name:%{public}s,"
-            "uniq:%{public}s,direction:%{public}d,displayDirection:%{public}d",
-            item.id, item.x, item.y, item.width, item.height, item.name.c_str(),
-            item.uniq.c_str(), item.direction, item.displayDirection);
+                   "width:%{public}d,height:%{public}d,name:%{public}s,"
+                   "uniq:%{public}s,direction:%{public}d,displayDirection:%{public}d",
+            item.id, item.x, item.y, item.width, item.height, item.name.c_str(), item.uniq.c_str(), item.direction,
+            item.displayDirection);
     }
 }
 
 #if defined(OHOS_BUILD_ENABLE_POINTER) || defined(OHOS_BUILD_ENABLE_TOUCH)
 const DisplayInfo* InputWindowsManager::GetPhysicalDisplay(int32_t id) const
 {
-    for (auto &it : displayGroupInfo_.displaysInfo) {
+    for (auto& it : displayGroupInfo_.displaysInfo) {
         if (it.id == id) {
             return &it;
         }
@@ -985,7 +981,7 @@ const DisplayInfo* InputWindowsManager::GetPhysicalDisplay(int32_t id) const
 #ifdef OHOS_BUILD_ENABLE_TOUCH
 const DisplayInfo* InputWindowsManager::FindPhysicalDisplayInfo(const std::string& uniq) const
 {
-    for (auto &it : displayGroupInfo_.displaysInfo) {
+    for (auto& it : displayGroupInfo_.displaysInfo) {
         if (it.uniq == uniq) {
             return &it;
         }
@@ -997,7 +993,7 @@ const DisplayInfo* InputWindowsManager::FindPhysicalDisplayInfo(const std::strin
     return nullptr;
 }
 
-const DisplayInfo *InputWindowsManager::GetDefaultDisplayInfo() const
+const DisplayInfo* InputWindowsManager::GetDefaultDisplayInfo() const
 {
     return FindPhysicalDisplayInfo("default0");
 }
@@ -1041,8 +1037,8 @@ void InputWindowsManager::RotateScreen(const DisplayInfo& info, PhysicalCoordina
     }
 }
 
-void InputWindowsManager::GetPhysicalDisplayCoord(struct libinput_event_touch* touch,
-    const DisplayInfo& info, EventTouch& touchInfo)
+void InputWindowsManager::GetPhysicalDisplayCoord(
+    struct libinput_event_touch* touch, const DisplayInfo& info, EventTouch& touchInfo)
 {
     auto width = info.width;
     auto height = info.height;
@@ -1056,21 +1052,19 @@ void InputWindowsManager::GetPhysicalDisplayCoord(struct libinput_event_touch* t
         .x = libinput_event_touch_get_x_transformed(touch, width),
         .y = libinput_event_touch_get_y_transformed(touch, height),
     };
-    MMI_HILOGD("width:%{public}d, height:%{public}d, physicalX:%{public}f, physicalY:%{public}f",
-        width, height, coord.x, coord.y);
+    MMI_HILOGD("width:%{public}d, height:%{public}d, physicalX:%{public}f, physicalY:%{public}f", width, height,
+        coord.x, coord.y);
     RotateScreen(info, coord);
     touchInfo.point.x = static_cast<int32_t>(coord.x);
     touchInfo.point.y = static_cast<int32_t>(coord.y);
     touchInfo.toolRect.point.x = static_cast<int32_t>(libinput_event_touch_get_tool_x_transformed(touch, width));
     touchInfo.toolRect.point.y = static_cast<int32_t>(libinput_event_touch_get_tool_y_transformed(touch, height));
-    touchInfo.toolRect.width = static_cast<int32_t>(
-        libinput_event_touch_get_tool_width_transformed(touch, width));
-    touchInfo.toolRect.height = static_cast<int32_t>(
-        libinput_event_touch_get_tool_height_transformed(touch, height));
+    touchInfo.toolRect.width = static_cast<int32_t>(libinput_event_touch_get_tool_width_transformed(touch, width));
+    touchInfo.toolRect.height = static_cast<int32_t>(libinput_event_touch_get_tool_height_transformed(touch, height));
 }
 
-bool InputWindowsManager::TouchPointToDisplayPoint(int32_t deviceId, struct libinput_event_touch* touch,
-    EventTouch& touchInfo, int32_t& physicalDisplayId)
+bool InputWindowsManager::TouchPointToDisplayPoint(
+    int32_t deviceId, struct libinput_event_touch* touch, EventTouch& touchInfo, int32_t& physicalDisplayId)
 {
     CHKPF(touch);
     std::string screenId = bindInfo_.GetBindDisplayNameByInputDevice(deviceId);
@@ -1088,15 +1082,15 @@ bool InputWindowsManager::TouchPointToDisplayPoint(int32_t deviceId, struct libi
     return true;
 }
 
-bool InputWindowsManager::TransformTipPoint(struct libinput_event_tablet_tool* tip,
-    PhysicalCoordinate& coord, int32_t& displayId) const
+bool InputWindowsManager::TransformTipPoint(
+    struct libinput_event_tablet_tool* tip, PhysicalCoordinate& coord, int32_t& displayId) const
 {
     CHKPF(tip);
     auto displayInfo = FindPhysicalDisplayInfo("default0");
     CHKPF(displayInfo);
     MMI_HILOGD("PhysicalDisplay.width:%{public}d, PhysicalDisplay.height:%{public}d, "
                "PhysicalDisplay.topLeftX:%{public}d, PhysicalDisplay.topLeftY:%{public}d",
-               displayInfo->width, displayInfo->height, displayInfo->x, displayInfo->y);
+        displayInfo->width, displayInfo->height, displayInfo->x, displayInfo->y);
     displayId = displayInfo->id;
     auto width = displayInfo->width;
     auto height = displayInfo->height;
@@ -1115,8 +1109,8 @@ bool InputWindowsManager::TransformTipPoint(struct libinput_event_tablet_tool* t
     return true;
 }
 
-bool InputWindowsManager::CalculateTipPoint(struct libinput_event_tablet_tool* tip,
-    int32_t& targetDisplayId, PhysicalCoordinate& coord) const
+bool InputWindowsManager::CalculateTipPoint(
+    struct libinput_event_tablet_tool* tip, int32_t& targetDisplayId, PhysicalCoordinate& coord) const
 {
     CHKPF(tip);
     if (!TransformTipPoint(tip, coord, targetDisplayId)) {
@@ -1154,12 +1148,12 @@ bool InputWindowsManager::IsNeedRefreshLayer(int32_t windowId)
         return false;
     }
     if (touchWindow->id == windowId || windowId == GLOBAL_WINDOW_ID) {
-        MMI_HILOGD("Need refresh pointer style, focusWindow type:%{public}d, window type:%{public}d",
-            touchWindow->id, windowId);
+        MMI_HILOGD("Need refresh pointer style, focusWindow type:%{public}d, window type:%{public}d", touchWindow->id,
+            windowId);
         return true;
     }
-    MMI_HILOGD("Not need refresh pointer style, focusWindow type:%{public}d, window type:%{public}d",
-        touchWindow->id, windowId);
+    MMI_HILOGD("Not need refresh pointer style, focusWindow type:%{public}d, window type:%{public}d", touchWindow->id,
+        windowId);
     return false;
 }
 #endif // OHOS_BUILD_ENABLE_POINTER_DRAWING
@@ -1204,8 +1198,8 @@ int32_t InputWindowsManager::UpdatePoinerStyle(int32_t pid, int32_t windowId, Po
     return COMMON_PARAMETER_ERROR;
 }
 
-int32_t InputWindowsManager::UpdateSceneBoardPointerStyle(int32_t pid, int32_t windowId, PointerStyle pointerStyle,
-    bool isUiExtension)
+int32_t InputWindowsManager::UpdateSceneBoardPointerStyle(
+    int32_t pid, int32_t windowId, PointerStyle pointerStyle, bool isUiExtension)
 {
     CALL_DEBUG_ENTER;
     auto scenePid = pid;
@@ -1219,30 +1213,32 @@ int32_t InputWindowsManager::UpdateSceneBoardPointerStyle(int32_t pid, int32_t w
         }
         uiExtensionPointerStyle_[scenePid][sceneWinId] = pointerStyle;
         MMI_HILOGI("set uiextension pointer success. pid:%{public}d, windowid:%{public}d, pointerid:%{public}d",
-                scenePid, sceneWinId, pointerStyle.id);
+            scenePid, sceneWinId, pointerStyle.id);
         return RET_OK;
     }
     auto sceneIter = pointerStyle_.find(scenePid);
     if (sceneIter == pointerStyle_.end() || sceneIter->second.find(sceneWinId) == sceneIter->second.end()) {
         pointerStyle_[scenePid] = {};
-        MMI_HILOGE("SceneBoardPid %{public}d or windowId:%{public}d does not exist on pointerStyle_",
-            scenePid, sceneWinId);
+        MMI_HILOGE(
+            "SceneBoardPid %{public}d or windowId:%{public}d does not exist on pointerStyle_", scenePid, sceneWinId);
     }
     pointerStyle_[scenePid][sceneWinId] = pointerStyle;
-    MMI_HILOGD("Sceneboard pid:%{public}d windowId:%{public}d is set to %{public}d",
-        scenePid, sceneWinId, pointerStyle.id);
+    MMI_HILOGD(
+        "Sceneboard pid:%{public}d windowId:%{public}d is set to %{public}d", scenePid, sceneWinId, pointerStyle.id);
     auto it = pointerStyle_.find(pid);
     if (it == pointerStyle_.end()) {
         MMI_HILOGE("Pid:%{public}d does not exist in mmi,", pid);
-        std::map<int32_t, PointerStyle> tmpPointerStyle = {{windowId, pointerStyle}};
+        std::map<int32_t, PointerStyle> tmpPointerStyle = { { windowId, pointerStyle } };
         auto res = pointerStyle_.insert(std::make_pair(pid, tmpPointerStyle));
-        if (!res.second) return RET_ERR;
+        if (!res.second)
+            return RET_ERR;
         return RET_OK;
     }
     auto iter = it->second.find(windowId);
     if (iter == it->second.end()) {
         auto res = it->second.insert(std::make_pair(windowId, pointerStyle));
-        if (!res.second) return RET_ERR;
+        if (!res.second)
+            return RET_ERR;
         return RET_OK;
     }
     iter->second = pointerStyle;
@@ -1264,8 +1260,8 @@ void InputWindowsManager::SetUiExtensionInfo(bool isUiExtension, int32_t uiExten
 
 void InputWindowsManager::SetGlobalDefaultPointerStyle()
 {
-    for (auto &iter : pointerStyle_) {
-        for (auto &item : iter.second) {
+    for (auto& iter : pointerStyle_) {
+        for (auto& item : iter.second) {
             if (item.second.id == DEFAULT_POINTER_STYLE) {
                 item.second.id = globalStyle_.id;
             } else if (item.second.id == CURSOR_CIRCLE_STYLE) {
@@ -1275,8 +1271,8 @@ void InputWindowsManager::SetGlobalDefaultPointerStyle()
     }
 }
 
-int32_t InputWindowsManager::SetPointerStyle(int32_t pid, int32_t windowId, PointerStyle pointerStyle,
-    bool isUiExtension)
+int32_t InputWindowsManager::SetPointerStyle(
+    int32_t pid, int32_t windowId, PointerStyle pointerStyle, bool isUiExtension)
 {
     CALL_DEBUG_ENTER;
     if (windowId == GLOBAL_WINDOW_ID) {
@@ -1315,8 +1311,8 @@ int32_t InputWindowsManager::ClearWindowPointerStyle(int32_t pid, int32_t window
     return RET_OK;
 }
 
-int32_t InputWindowsManager::GetPointerStyle(int32_t pid, int32_t windowId, PointerStyle &pointerStyle,
-    bool isUiExtension) const
+int32_t InputWindowsManager::GetPointerStyle(
+    int32_t pid, int32_t windowId, PointerStyle& pointerStyle, bool isUiExtension) const
 {
     CALL_DEBUG_ENTER;
     if (isUiExtension) {
@@ -1383,13 +1379,13 @@ void InputWindowsManager::InitPointerStyle()
 #endif // OHOS_BUILD_ENABLE_POINTER
 
 #if defined(OHOS_BUILD_ENABLE_POINTER) || defined(OHOS_BUILD_ENABLE_TOUCH)
-bool InputWindowsManager::IsInHotArea(int32_t x, int32_t y, const std::vector<Rect> &rects,
-    const WindowInfo &window) const
+bool InputWindowsManager::IsInHotArea(
+    int32_t x, int32_t y, const std::vector<Rect>& rects, const WindowInfo& window) const
 {
     auto windowXY = TransformWindowXY(window, x, y);
     auto windowX = static_cast<int32_t>(windowXY.first);
     auto windowY = static_cast<int32_t>(windowXY.second);
-    for (const auto &item : rects) {
+    for (const auto& item : rects) {
         int32_t displayMaxX = 0;
         int32_t displayMaxY = 0;
         if (!AddInt32(item.x, item.width, displayMaxX)) {
@@ -1400,20 +1396,19 @@ bool InputWindowsManager::IsInHotArea(int32_t x, int32_t y, const std::vector<Re
             MMI_HILOGE("The addition of displayMaxY overflows");
             return false;
         }
-        if (((windowX >= item.x) && (windowX < displayMaxX)) &&
-            (windowY >= item.y) && (windowY < displayMaxY)) {
+        if (((windowX >= item.x) && (windowX < displayMaxX)) && (windowY >= item.y) && (windowY < displayMaxY)) {
             return true;
         }
     }
     return false;
 }
 
-bool InputWindowsManager::InWhichHotArea(int32_t x, int32_t y, const std::vector<Rect> &rects,
-    PointerStyle &pointerStyle) const
+bool InputWindowsManager::InWhichHotArea(
+    int32_t x, int32_t y, const std::vector<Rect>& rects, PointerStyle& pointerStyle) const
 {
     int32_t areaNum = 0;
     bool findFlag = false;
-    for (const auto &item : rects) {
+    for (const auto& item : rects) {
         int32_t displayMaxX = 0;
         int32_t displayMaxY = 0;
         if (!AddInt32(item.x, item.width, displayMaxX)) {
@@ -1502,7 +1497,7 @@ bool InputWindowsManager::UpdateDisplayId(int32_t& displayId)
         displayId = displayGroupInfo_.displaysInfo[0].id;
         return true;
     }
-    for (const auto &item : displayGroupInfo_.displaysInfo) {
+    for (const auto& item : displayGroupInfo_.displaysInfo) {
         if (item.id == displayId) {
             return true;
         }
@@ -1512,17 +1507,17 @@ bool InputWindowsManager::UpdateDisplayId(int32_t& displayId)
 #endif // OHOS_BUILD_ENABLE_POINTER || OHOS_BUILD_ENABLE_TOUCH
 
 #ifdef OHOS_BUILD_ENABLE_POINTER
-std::optional<WindowInfo> InputWindowsManager::SelectWindowInfo(int32_t logicalX, int32_t logicalY,
-    const std::shared_ptr<PointerEvent>& pointerEvent)
+std::optional<WindowInfo> InputWindowsManager::SelectWindowInfo(
+    int32_t logicalX, int32_t logicalY, const std::shared_ptr<PointerEvent>& pointerEvent)
 {
     CALL_DEBUG_ENTER;
     int32_t action = pointerEvent->GetPointerAction();
-    bool checkFlag = (firstBtnDownWindowId_ == -1) ||
+    bool checkFlag =
+        (firstBtnDownWindowId_ == -1) ||
         ((action == PointerEvent::POINTER_ACTION_BUTTON_DOWN) && (pointerEvent->GetPressedButtons().size() == 1)) ||
         ((action == PointerEvent::POINTER_ACTION_MOVE) && (pointerEvent->GetPressedButtons().empty())) ||
         (extraData_.appended && extraData_.sourceType == PointerEvent::SOURCE_TYPE_MOUSE) ||
-        (action == PointerEvent::POINTER_ACTION_PULL_UP) ||
-        (action == PointerEvent::POINTER_ACTION_AXIS_BEGIN);
+        (action == PointerEvent::POINTER_ACTION_PULL_UP) || (action == PointerEvent::POINTER_ACTION_AXIS_BEGIN);
     std::vector<WindowInfo> windowsInfo = GetWindowGroupInfoByDisplayId(pointerEvent->GetTargetDisplayId());
     if (checkFlag) {
         int32_t targetWindowId = pointerEvent->GetTargetWindowId();
@@ -1530,7 +1525,7 @@ std::optional<WindowInfo> InputWindowsManager::SelectWindowInfo(int32_t logicalX
             ClearTargetWindowIds();
         }
         bool isHotArea = false;
-        for (const auto &item : windowsInfo) {
+        for (const auto& item : windowsInfo) {
             if (IsTransparentWin(item.pixelMap, logicalX - item.area.x, logicalY - item.area.y)) {
                 MMI_HILOGE("It's an abnormal window and pointer find the next window");
                 continue;
@@ -1538,10 +1533,11 @@ std::optional<WindowInfo> InputWindowsManager::SelectWindowInfo(int32_t logicalX
             if ((item.flags & WindowInfo::FLAG_BIT_UNTOUCHABLE) == WindowInfo::FLAG_BIT_UNTOUCHABLE ||
                 !IsValidZorderWindow(item, pointerEvent)) {
                 MMI_HILOGD("Skip the untouchable or invalid zOrder window to continue searching, "
-                    "window:%{public}d, flags:%{public}d, pid:%{public}d", item.id, item.flags, item.pid);
+                           "window:%{public}d, flags:%{public}d, pid:%{public}d",
+                    item.id, item.flags, item.pid);
                 continue;
             } else if ((extraData_.appended && extraData_.sourceType == PointerEvent::SOURCE_TYPE_MOUSE) ||
-                (pointerEvent->GetPointerAction() == PointerEvent::POINTER_ACTION_PULL_UP)) {
+                       (pointerEvent->GetPointerAction() == PointerEvent::POINTER_ACTION_PULL_UP)) {
                 if (IsInHotArea(logicalX, logicalY, item.pointerHotAreas, item)) {
                     firstBtnDownWindowId_ = item.id;
                     MMI_HILOGD("Mouse event select pull window, window:%{public}d, pid:%{public}d",
@@ -1553,7 +1549,8 @@ std::optional<WindowInfo> InputWindowsManager::SelectWindowInfo(int32_t logicalX
             } else if ((targetWindowId < 0) && (IsInHotArea(logicalX, logicalY, item.pointerHotAreas, item))) {
                 firstBtnDownWindowId_ = item.id;
                 MMI_HILOGD("Find out the dispatch window of this pointer event when the targetWindowId "
-                    "hasn't been set up yet, window:%{public}d, pid:%{public}d", firstBtnDownWindowId_, item.pid);
+                           "hasn't been set up yet, window:%{public}d, pid:%{public}d",
+                    firstBtnDownWindowId_, item.pid);
                 bool isSpecialWindow = HandleWindowInputType(item, pointerEvent);
                 if (isSpecialWindow) {
                     AddTargetWindowIds(pointerEvent->GetPointerId(), item.id);
@@ -1569,7 +1566,8 @@ std::optional<WindowInfo> InputWindowsManager::SelectWindowInfo(int32_t logicalX
             } else if ((targetWindowId >= 0) && (targetWindowId == item.id)) {
                 firstBtnDownWindowId_ = targetWindowId;
                 MMI_HILOGD("Find out the dispatch window of this pointer event when the targetWindowId "
-                    "has been set up already, window:%{public}d, pid:%{public}d", firstBtnDownWindowId_, item.pid);
+                           "has been set up already, window:%{public}d, pid:%{public}d",
+                    firstBtnDownWindowId_, item.pid);
                 break;
             } else {
                 MMI_HILOGW("Continue searching for the dispatch window of this pointer event");
@@ -1577,7 +1575,7 @@ std::optional<WindowInfo> InputWindowsManager::SelectWindowInfo(int32_t logicalX
         }
     }
     MMI_HILOGD("firstBtnDownWindowId_:%{public}d", firstBtnDownWindowId_);
-    for (const auto &item : windowsInfo) {
+    for (const auto& item : windowsInfo) {
         if (item.id == firstBtnDownWindowId_) {
             return std::make_optional(item);
         }
@@ -1591,7 +1589,8 @@ std::optional<WindowInfo> InputWindowsManager::GetWindowInfo(int32_t logicalX, i
     for (const auto& item : displayGroupInfo_.windowsInfo) {
         if ((item.flags & WindowInfo::FLAG_BIT_UNTOUCHABLE) == WindowInfo::FLAG_BIT_UNTOUCHABLE) {
             MMI_HILOGD("Skip the untouchable window to continue searching, "
-                       "window:%{public}d, flags:%{public}d", item.id, item.flags);
+                       "window:%{public}d, flags:%{public}d",
+                item.id, item.flags);
             continue;
         } else if (IsInHotArea(logicalX, logicalY, item.pointerHotAreas, item)) {
             return std::make_optional(item);
@@ -1602,8 +1601,8 @@ std::optional<WindowInfo> InputWindowsManager::GetWindowInfo(int32_t logicalX, i
     return std::nullopt;
 }
 
-bool InputWindowsManager::SelectPointerChangeArea(const WindowInfo &windowInfo, PointerStyle &pointerStyle,
-    int32_t logicalX, int32_t logicalY)
+bool InputWindowsManager::SelectPointerChangeArea(
+    const WindowInfo& windowInfo, PointerStyle& pointerStyle, int32_t logicalX, int32_t logicalY)
 {
     CALL_DEBUG_ENTER;
     int32_t windowId = windowInfo.id;
@@ -1616,17 +1615,17 @@ bool InputWindowsManager::SelectPointerChangeArea(const WindowInfo &windowInfo, 
     return findFlag;
 }
 
-void InputWindowsManager::UpdatePointerChangeAreas(const DisplayGroupInfo &displayGroupInfo)
+void InputWindowsManager::UpdatePointerChangeAreas(const DisplayGroupInfo& displayGroupInfo)
 {
     CALL_DEBUG_ENTER;
-    for (const auto &windowInfo : displayGroupInfo.windowsInfo) {
+    for (const auto& windowInfo : displayGroupInfo.windowsInfo) {
         std::vector<Rect> windowHotAreas;
         int32_t windowId = windowInfo.id;
         Rect windowArea = windowInfo.area;
         windowArea.width = windowInfo.transform[SCALE_X] != 0 ? windowInfo.area.width / windowInfo.transform[SCALE_X]
-            : windowInfo.area.width;
-        windowArea.height = windowInfo.transform[SCALE_Y] != 0 ?  windowInfo.area.height / windowInfo.transform[SCALE_Y]
-            : windowInfo.area.height;
+                                                              : windowInfo.area.width;
+        windowArea.height = windowInfo.transform[SCALE_Y] != 0 ? windowInfo.area.height / windowInfo.transform[SCALE_Y]
+                                                               : windowInfo.area.height;
         std::vector<int32_t> pointerChangeAreas = windowInfo.pointerChangeAreas;
         UpdateTopBottomArea(windowArea, pointerChangeAreas, windowHotAreas);
         UpdateLeftRightArea(windowArea, pointerChangeAreas, windowHotAreas);
@@ -1645,8 +1644,8 @@ void InputWindowsManager::UpdatePointerChangeAreas()
     UpdatePointerChangeAreas(displayGroupInfoTmp_);
 }
 
-void InputWindowsManager::UpdateTopBottomArea(const Rect &windowArea, std::vector<int32_t> &pointerChangeAreas,
-    std::vector<Rect> &windowHotAreas)
+void InputWindowsManager::UpdateTopBottomArea(
+    const Rect& windowArea, std::vector<int32_t>& pointerChangeAreas, std::vector<Rect>& windowHotAreas)
 {
     CALL_DEBUG_ENTER;
     Rect newTopRect;
@@ -1657,8 +1656,8 @@ void InputWindowsManager::UpdateTopBottomArea(const Rect &windowArea, std::vecto
     Rect newBottomRect;
     newBottomRect.x = windowArea.x + pointerChangeAreas[BOTTOM_LEFT_AREA];
     newBottomRect.y = windowArea.y + windowArea.height - pointerChangeAreas[BOTTOM_AREA];
-    newBottomRect.width = windowArea.width - pointerChangeAreas[BOTTOM_LEFT_AREA] -
-        pointerChangeAreas[BOTTOM_RIGHT_AREA];
+    newBottomRect.width =
+        windowArea.width - pointerChangeAreas[BOTTOM_LEFT_AREA] - pointerChangeAreas[BOTTOM_RIGHT_AREA];
     newBottomRect.height = OUTWINDOW_HOT_AREA + pointerChangeAreas[BOTTOM_AREA];
     if (pointerChangeAreas[TOP_AREA] == 0) {
         newTopRect.width = 0;
@@ -1672,8 +1671,8 @@ void InputWindowsManager::UpdateTopBottomArea(const Rect &windowArea, std::vecto
     windowHotAreas.push_back(newBottomRect);
 }
 
-void InputWindowsManager::UpdateLeftRightArea(const Rect &windowArea, std::vector<int32_t> &pointerChangeAreas,
-    std::vector<Rect> &windowHotAreas)
+void InputWindowsManager::UpdateLeftRightArea(
+    const Rect& windowArea, std::vector<int32_t>& pointerChangeAreas, std::vector<Rect>& windowHotAreas)
 {
     CALL_DEBUG_ENTER;
     Rect newLeftRect;
@@ -1685,8 +1684,8 @@ void InputWindowsManager::UpdateLeftRightArea(const Rect &windowArea, std::vecto
     newRightRect.x = windowArea.x + windowArea.width - pointerChangeAreas[RIGHT_AREA];
     newRightRect.y = windowArea.y + pointerChangeAreas[TOP_RIGHT_AREA];
     newRightRect.width = OUTWINDOW_HOT_AREA + pointerChangeAreas[RIGHT_AREA];
-    newRightRect.height = windowArea.height - pointerChangeAreas[TOP_RIGHT_AREA] -
-        pointerChangeAreas[BOTTOM_RIGHT_AREA];
+    newRightRect.height =
+        windowArea.height - pointerChangeAreas[TOP_RIGHT_AREA] - pointerChangeAreas[BOTTOM_RIGHT_AREA];
     if (pointerChangeAreas[LEFT_AREA] == 0) {
         newLeftRect.width = 0;
         newLeftRect.height = 0;
@@ -1699,8 +1698,8 @@ void InputWindowsManager::UpdateLeftRightArea(const Rect &windowArea, std::vecto
     windowHotAreas.push_back(newRightRect);
 }
 
-void InputWindowsManager::UpdateInnerAngleArea(const Rect &windowArea, std::vector<int32_t> &pointerChangeAreas,
-    std::vector<Rect> &windowHotAreas)
+void InputWindowsManager::UpdateInnerAngleArea(
+    const Rect& windowArea, std::vector<int32_t>& pointerChangeAreas, std::vector<Rect>& windowHotAreas)
 {
     CALL_DEBUG_ENTER;
     Rect newTopLeftRect;
@@ -1824,8 +1823,8 @@ int32_t InputWindowsManager::UpdateMouseTarget(std::shared_ptr<PointerEvent> poi
     }
 
     bool checkFlag = pointerEvent->GetPointerAction() == PointerEvent::POINTER_ACTION_AXIS_UPDATE ||
-        pointerEvent->GetPointerAction() == PointerEvent::POINTER_ACTION_AXIS_BEGIN ||
-        pointerEvent->GetPointerAction() == PointerEvent::POINTER_ACTION_AXIS_END;
+                     pointerEvent->GetPointerAction() == PointerEvent::POINTER_ACTION_AXIS_BEGIN ||
+                     pointerEvent->GetPointerAction() == PointerEvent::POINTER_ACTION_AXIS_END;
     if (checkFlag) {
         if ((!GetHoverScrollState()) && (displayGroupInfo_.focusWindowId != touchWindow->id)) {
             MMI_HILOGD("disable mouse hover scroll in inactive window, targetWindowId:%{public}d", touchWindow->id);
@@ -1840,8 +1839,8 @@ int32_t InputWindowsManager::UpdateMouseTarget(std::shared_ptr<PointerEvent> poi
             IPointerDrawingManager::GetInstance()->SetMouseDisplayState(true);
         }
         pointerStyle = IPointerDrawingManager::GetInstance()->GetLastMouseStyle();
-        MMI_HILOGD("showing the lastMouseStyle %{public}d, lastPointerStyle %{public}d",
-            pointerStyle.id, lastPointerStyle_.id);
+        MMI_HILOGD("showing the lastMouseStyle %{public}d, lastPointerStyle %{public}d", pointerStyle.id,
+            lastPointerStyle_.id);
     } else {
         int32_t ret = GetPointerStyle(touchWindow->pid, touchWindow->id, pointerStyle);
         if (ret != RET_OK) {
@@ -1877,7 +1876,8 @@ int32_t InputWindowsManager::UpdateMouseTarget(std::shared_ptr<PointerEvent> poi
         isDragBorder_ = SelectPointerChangeArea(window, pointerStyle, logicalX, logicalY);
         dragPointerStyle_ = pointerStyle;
         MMI_HILOGD("pointerStyle is :%{public}d, windowId is :%{public}d, logicalX is :%{public}d,"
-            "logicalY is :%{public}d", pointerStyle.id, window.id, logicalX, logicalY);
+                   "logicalY is :%{public}d",
+            pointerStyle.id, window.id, logicalX, logicalY);
     }
     if (pointerEvent->GetPointerAction() == PointerEvent::POINTER_ACTION_BUTTON_DOWN) {
         SetMouseFlag(true);
@@ -1894,8 +1894,8 @@ int32_t InputWindowsManager::UpdateMouseTarget(std::shared_ptr<PointerEvent> poi
     int32_t physicalY = pointerItem.GetDisplayY();
     if (physicalDisplayInfo->displayDirection == DIRECTION0) {
         direction = physicalDisplayInfo->direction;
-        TOUCH_DRAWING_MGR->GetOriginalTouchScreenCoordinates(direction, physicalDisplayInfo->width,
-            physicalDisplayInfo->height, physicalX, physicalY);
+        TOUCH_DRAWING_MGR->GetOriginalTouchScreenCoordinates(
+            direction, physicalDisplayInfo->width, physicalDisplayInfo->height, physicalX, physicalY);
     }
 #ifdef OHOS_BUILD_ENABLE_MAGICCURSOR
     MAGIC_POINTER_VELOCITY_TRACKER->MonitorCursorMovement(pointerEvent);
@@ -1948,9 +1948,9 @@ int32_t InputWindowsManager::UpdateMouseTarget(std::shared_ptr<PointerEvent> poi
     MMI_HILOGD("pid:%{public}d,id:%{public}d,agentWindowId:%{public}d,"
                "logicalX:%{public}d,logicalY:%{public}d,"
                "displayX:%{public}d,displayY:%{public}d,windowX:%{public}d,windowY:%{public}d",
-               isUiExtension_ ? uiExtensionPid_ : touchWindow->pid, isUiExtension_ ? uiExtensionWindowId_ :
-               touchWindow->id, touchWindow->agentWindowId,
-               logicalX, logicalY, pointerItem.GetDisplayX(), pointerItem.GetDisplayY(), windowX, windowY);
+        isUiExtension_ ? uiExtensionPid_ : touchWindow->pid, isUiExtension_ ? uiExtensionWindowId_ : touchWindow->id,
+        touchWindow->agentWindowId, logicalX, logicalY, pointerItem.GetDisplayX(), pointerItem.GetDisplayY(), windowX,
+        windowY);
     if (pointerEvent->GetPointerAction() == PointerEvent::POINTER_ACTION_PULL_UP) {
         MMI_HILOGD("Clear extra data");
         ClearExtraData();
@@ -1972,7 +1972,7 @@ bool InputWindowsManager::GetMouseFlag()
 void InputWindowsManager::JudgMouseIsDownOrUp(bool dragState)
 {
     if (!dragState && (lastPointerEvent_->GetPointerAction() == PointerEvent::POINTER_ACTION_BUTTON_UP ||
-        pointerActionFlag_ == PointerEvent::POINTER_ACTION_BUTTON_DOWN)) {
+                          pointerActionFlag_ == PointerEvent::POINTER_ACTION_BUTTON_DOWN)) {
         SetMouseFlag(true);
         return;
     }
@@ -2002,7 +2002,7 @@ bool InputWindowsManager::GetMouseIsCaptureMode() const
     return captureModeInfo_.isCaptureMode;
 }
 
-bool InputWindowsManager::IsNeedDrawPointer(PointerEvent::PointerItem &pointerItem) const
+bool InputWindowsManager::IsNeedDrawPointer(PointerEvent::PointerItem& pointerItem) const
 {
     if (pointerItem.GetToolType() == PointerEvent::TOOL_TYPE_PEN) {
         std::shared_ptr<InputDevice> inputDevice = InputDevMgr->GetInputDevice(pointerItem.GetDeviceId());
@@ -2010,9 +2010,9 @@ bool InputWindowsManager::IsNeedDrawPointer(PointerEvent::PointerItem &pointerIt
             MMI_HILOGD("name:%{public}s type:%{public}d bus:%{public}d, "
                        "version:%{public}d product:%{public}d vendor:%{public}d, "
                        "phys:%{public}s uniq:%{public}s",
-                       inputDevice->GetName().c_str(), inputDevice->GetType(), inputDevice->GetBus(),
-                       inputDevice->GetVersion(), inputDevice->GetProduct(), inputDevice->GetVendor(),
-                       inputDevice->GetPhys().c_str(), inputDevice->GetUniq().c_str());
+                inputDevice->GetName().c_str(), inputDevice->GetType(), inputDevice->GetBus(),
+                inputDevice->GetVersion(), inputDevice->GetProduct(), inputDevice->GetVendor(),
+                inputDevice->GetPhys().c_str(), inputDevice->GetUniq().c_str());
         }
         if (inputDevice != nullptr && inputDevice->GetBus() == BUS_USB) {
             return true;
@@ -2024,8 +2024,8 @@ bool InputWindowsManager::IsNeedDrawPointer(PointerEvent::PointerItem &pointerIt
 #ifdef OHOS_BUILD_ENABLE_TOUCH
 bool InputWindowsManager::SkipAnnotationWindow(uint32_t flag, int32_t toolType)
 {
-    if ((flag & WindowInfo::FLAG_BIT_HANDWRITING) == WindowInfo::FLAG_BIT_HANDWRITING
-        && toolType == PointerEvent::TOOL_TYPE_FINGER) {
+    if ((flag & WindowInfo::FLAG_BIT_HANDWRITING) == WindowInfo::FLAG_BIT_HANDWRITING &&
+        toolType == PointerEvent::TOOL_TYPE_FINGER) {
         return true;
     }
     return false;
@@ -2072,7 +2072,7 @@ int32_t InputWindowsManager::UpdateTouchScreenTarget(std::shared_ptr<PointerEven
     }
     double logicalX = physicalX + physicDisplayInfo->x;
     double logicalY = physicalY + physicDisplayInfo->y;
-    WindowInfo *touchWindow = nullptr;
+    WindowInfo* touchWindow = nullptr;
     auto targetWindowId = pointerItem.GetTargetWindowId();
     MMI_HILOGI("targetWindowId:%{public}d", targetWindowId);
     if (targetWindowId <= 1) {
@@ -2080,30 +2080,32 @@ int32_t InputWindowsManager::UpdateTouchScreenTarget(std::shared_ptr<PointerEven
     }
     bool isHotArea = false;
     std::vector<WindowInfo> windowsInfo = GetWindowGroupInfoByDisplayId(pointerEvent->GetTargetDisplayId());
-    for (auto &item : windowsInfo) {
+    for (auto& item : windowsInfo) {
         if (IsTransparentWin(item.pixelMap, logicalX - item.area.x, logicalY - item.area.y)) {
             MMI_HILOGE("It's an abnormal window and touchscreen find the next window");
             continue;
         }
         bool checkWindow = (item.flags & WindowInfo::FLAG_BIT_UNTOUCHABLE) == WindowInfo::FLAG_BIT_UNTOUCHABLE ||
-            !IsValidZorderWindow(item, pointerEvent);
+                           !IsValidZorderWindow(item, pointerEvent);
         if (checkWindow) {
             MMI_HILOGD("Skip the untouchable or invalid zOrder window to continue searching, "
-                       "window:%{public}d, flags:%{public}d", item.id, item.flags);
+                       "window:%{public}d, flags:%{public}d",
+                item.id, item.flags);
             continue;
         }
         if (SkipAnnotationWindow(item.flags, pointerItem.GetToolType())) {
             continue;
         }
 
-        bool checkToolType = extraData_.appended && extraData_.sourceType == PointerEvent::SOURCE_TYPE_TOUCHSCREEN &&
+        bool checkToolType =
+            extraData_.appended && extraData_.sourceType == PointerEvent::SOURCE_TYPE_TOUCHSCREEN &&
             ((pointerItem.GetToolType() == PointerEvent::TOOL_TYPE_FINGER && extraData_.pointerId == pointerId) ||
-            pointerItem.GetToolType() == PointerEvent::TOOL_TYPE_PEN);
+                pointerItem.GetToolType() == PointerEvent::TOOL_TYPE_PEN);
         checkToolType = checkToolType || (pointerEvent->GetPointerAction() == PointerEvent::POINTER_ACTION_PULL_UP);
         if (checkToolType) {
             MMI_HILOGD("Enter checkToolType");
-            if (IsInHotArea(static_cast<int32_t>(logicalX), static_cast<int32_t>(logicalY),
-                item.defaultHotAreas, item)) {
+            if (IsInHotArea(
+                    static_cast<int32_t>(logicalX), static_cast<int32_t>(logicalY), item.defaultHotAreas, item)) {
                 touchWindow = &item;
                 break;
             } else {
@@ -2115,8 +2117,8 @@ int32_t InputWindowsManager::UpdateTouchScreenTarget(std::shared_ptr<PointerEven
                 touchWindow = &item;
                 break;
             }
-        } else if (IsInHotArea(static_cast<int32_t>(logicalX), static_cast<int32_t>(logicalY),
-            item.defaultHotAreas, item)) {
+        } else if (IsInHotArea(
+                       static_cast<int32_t>(logicalX), static_cast<int32_t>(logicalY), item.defaultHotAreas, item)) {
             touchWindow = &item;
             bool isSpecialWindow = HandleWindowInputType(item, pointerEvent);
             if (isSpecialWindow) {
@@ -2133,8 +2135,7 @@ int32_t InputWindowsManager::UpdateTouchScreenTarget(std::shared_ptr<PointerEven
     }
     if (touchWindow == nullptr) {
         auto it = touchItemDownInfos_.find(pointerId);
-        if (it == touchItemDownInfos_.end() ||
-            pointerEvent->GetPointerAction() == PointerEvent::POINTER_ACTION_DOWN) {
+        if (it == touchItemDownInfos_.end() || pointerEvent->GetPointerAction() == PointerEvent::POINTER_ACTION_DOWN) {
             MMI_HILOGE("The touchWindow is nullptr, logicalX:%{public}f, logicalY:%{public}f, pointerId:%{public}d",
                 logicalX, logicalY, pointerId);
             return RET_ERR;
@@ -2192,9 +2193,10 @@ int32_t InputWindowsManager::UpdateTouchScreenTarget(std::shared_ptr<PointerEven
     pointerItem.SetToolWindowY(pointerItem.GetToolDisplayY() + physicDisplayInfo->y - touchWindow->area.y);
     pointerItem.SetTargetWindowId(touchWindow->id);
     pointerEvent->UpdatePointerItem(pointerId, pointerItem);
-    bool checkExtraData = extraData_.appended && extraData_.sourceType == PointerEvent::SOURCE_TYPE_TOUCHSCREEN &&
+    bool checkExtraData =
+        extraData_.appended && extraData_.sourceType == PointerEvent::SOURCE_TYPE_TOUCHSCREEN &&
         ((pointerItem.GetToolType() == PointerEvent::TOOL_TYPE_FINGER && extraData_.pointerId == pointerId) ||
-        pointerItem.GetToolType() == PointerEvent::TOOL_TYPE_PEN);
+            pointerItem.GetToolType() == PointerEvent::TOOL_TYPE_PEN);
     checkExtraData = checkExtraData || (pointerEvent->GetPointerAction() == PointerEvent::POINTER_ACTION_PULL_UP);
     if (checkExtraData) {
         pointerEvent->SetBuffer(extraData_.buffer);
@@ -2204,14 +2206,14 @@ int32_t InputWindowsManager::UpdateTouchScreenTarget(std::shared_ptr<PointerEven
     int32_t pointerAction = pointerEvent->GetPointerAction();
     if (PointerEvent::POINTER_ACTION_PULL_MOVE != pointerAction && PointerEvent::POINTER_ACTION_MOVE != pointerAction) {
         MMI_HILOGI("pointerAction:%{public}s,pid:%{public}d,targetWindowId:%{public}d,foucsWindowId:%{public}d,"
-            "eventId:%{public}d,logicalX:%{public}f,logicalY:%{public}f,displayX:%{public}f,displayY:%{public}f,"
-            "windowX:%{public}f,windowY:%{public}f,width:%{public}d,height:%{public}d,area.x:%{public}d,"
-            "area.y:%{public}d,flags:%{public}d,displayId:%{public}d,TargetWindowId:%{public}d,"
-            "AgentWindowId:%{public}d,zOrder:%{public}f", pointerEvent->DumpPointerAction(), touchWindow->pid,
-            touchWindow->id, displayGroupInfo_.focusWindowId, pointerEvent->GetId(), logicalX, logicalY, physicalX,
-            physicalY, windowX, windowY, touchWindow->area.width, touchWindow->area.height, touchWindow->area.x,
-            touchWindow->area.y, touchWindow->flags, displayId, pointerEvent->GetTargetWindowId(),
-            pointerEvent->GetAgentWindowId(), touchWindow->zOrder);
+                   "eventId:%{public}d,logicalX:%{public}f,logicalY:%{public}f,displayX:%{public}f,displayY:%{public}f,"
+                   "windowX:%{public}f,windowY:%{public}f,width:%{public}d,height:%{public}d,area.x:%{public}d,"
+                   "area.y:%{public}d,flags:%{public}d,displayId:%{public}d,TargetWindowId:%{public}d,"
+                   "AgentWindowId:%{public}d,zOrder:%{public}f",
+            pointerEvent->DumpPointerAction(), touchWindow->pid, touchWindow->id, displayGroupInfo_.focusWindowId,
+            pointerEvent->GetId(), logicalX, logicalY, physicalX, physicalY, windowX, windowY, touchWindow->area.width,
+            touchWindow->area.height, touchWindow->area.x, touchWindow->area.y, touchWindow->flags, displayId,
+            pointerEvent->GetTargetWindowId(), pointerEvent->GetAgentWindowId(), touchWindow->zOrder);
     }
     bool gestureInject = false;
     if ((pointerEvent->HasFlag(InputEvent::EVENT_FLAG_SIMULATE)) && MMI_GNE(pointerEvent->GetZOrder(), 0.0f)) {
@@ -2231,11 +2233,10 @@ int32_t InputWindowsManager::UpdateTouchScreenTarget(std::shared_ptr<PointerEven
         IPointerDrawingManager::GetInstance()->UpdateDisplayInfo(*physicDisplayInfo);
         WinInfo info = { .windowPid = touchWindow->pid, .windowId = touchWindow->id };
         IPointerDrawingManager::GetInstance()->OnWindowInfo(info);
-        IPointerDrawingManager::GetInstance()->DrawPointer(displayId,
-            pointerItem.GetDisplayX(), pointerItem.GetDisplayY(), pointerStyle, physicDisplayInfo->direction);
+        IPointerDrawingManager::GetInstance()->DrawPointer(displayId, pointerItem.GetDisplayX(),
+            pointerItem.GetDisplayY(), pointerStyle, physicDisplayInfo->direction);
     } else if (IPointerDrawingManager::GetInstance()->GetMouseDisplayState()) {
-        if ((!checkExtraData) && (!(extraData_.appended &&
-            extraData_.sourceType == PointerEvent::SOURCE_TYPE_MOUSE))) {
+        if ((!checkExtraData) && (!(extraData_.appended && extraData_.sourceType == PointerEvent::SOURCE_TYPE_MOUSE))) {
             MMI_HILOGD("PointerAction is to leave the window");
             DispatchPointer(PointerEvent::POINTER_ACTION_LEAVE_WINDOW);
             if (!gestureInject) {
@@ -2261,8 +2262,8 @@ int32_t InputWindowsManager::UpdateTouchScreenTarget(std::shared_ptr<PointerEven
     return ERR_OK;
 }
 
-void InputWindowsManager::PullEnterLeaveEvent(int32_t logicalX, int32_t logicalY,
-    const std::shared_ptr<PointerEvent> pointerEvent, const WindowInfo* touchWindow)
+void InputWindowsManager::PullEnterLeaveEvent(
+    int32_t logicalX, int32_t logicalY, const std::shared_ptr<PointerEvent> pointerEvent, const WindowInfo* touchWindow)
 {
     CHKPV(pointerEvent);
     CHKPV(touchWindow);
@@ -2295,7 +2296,8 @@ void InputWindowsManager::DispatchTouch(int32_t pointerAction)
         for (auto item : displayGroupInfo_.windowsInfo) {
             if ((item.flags & WindowInfo::FLAG_BIT_UNTOUCHABLE) == WindowInfo::FLAG_BIT_UNTOUCHABLE) {
                 MMI_HILOGD("Skip the untouchable window to continue searching, "
-                    "window:%{public}d, flags:%{public}d", item.id, item.flags);
+                           "window:%{public}d, flags:%{public}d",
+                    item.id, item.flags);
                 continue;
             }
             if (IsInHotArea(lastTouchLogicX_, lastTouchLogicY_, item.defaultHotAreas, item)) {
@@ -2398,7 +2400,7 @@ int32_t InputWindowsManager::UpdateJoystickTarget(std::shared_ptr<PointerEvent> 
     int32_t focusWindowId = displayGroupInfo_.focusWindowId;
     const WindowInfo* windowInfo = nullptr;
     std::vector<WindowInfo> windowsInfo = GetWindowGroupInfoByDisplayId(pointerEvent->GetTargetDisplayId());
-    for (const auto &item : windowsInfo) {
+    for (const auto& item : windowsInfo) {
         if (item.id == focusWindowId) {
             windowInfo = &item;
             break;
@@ -2428,7 +2430,7 @@ void InputWindowsManager::DrawTouchGraphic(std::shared_ptr<PointerEvent> pointer
     }
     auto physicDisplayInfo = GetPhysicalDisplay(displayId);
     CHKPV(physicDisplayInfo);
-    
+
     knuckleDrawMgr->UpdateDisplayInfo(*physicDisplayInfo);
     knuckleDrawMgr->KnuckleDrawHandler(pointerEvent);
 
@@ -2479,8 +2481,8 @@ bool InputWindowsManager::IsInsideDisplay(const DisplayInfo& displayInfo, int32_
     return (physicalX >= 0 && physicalX < displayInfo.width) && (physicalY >= 0 && physicalY < displayInfo.height);
 }
 
-void InputWindowsManager::FindPhysicalDisplay(const DisplayInfo& displayInfo, int32_t& physicalX,
-    int32_t& physicalY, int32_t& displayId)
+void InputWindowsManager::FindPhysicalDisplay(
+    const DisplayInfo& displayInfo, int32_t& physicalX, int32_t& physicalY, int32_t& displayId)
 {
     CALL_DEBUG_ENTER;
     int32_t logicalX = 0;
@@ -2493,7 +2495,7 @@ void InputWindowsManager::FindPhysicalDisplay(const DisplayInfo& displayInfo, in
         MMI_HILOGE("The addition of logicalY overflows");
         return;
     }
-    for (const auto &item : displayGroupInfo_.displaysInfo) {
+    for (const auto& item : displayGroupInfo_.displaysInfo) {
         int32_t displayMaxX = 0;
         int32_t displayMaxY = 0;
         if (!AddInt32(item.x, item.width, displayMaxX)) {
@@ -2504,8 +2506,7 @@ void InputWindowsManager::FindPhysicalDisplay(const DisplayInfo& displayInfo, in
             MMI_HILOGE("The addition of displayMaxY overflows");
             return;
         }
-        if ((logicalX >= item.x && logicalX < displayMaxX) &&
-            (logicalY >= item.y && logicalY < displayMaxY)) {
+        if ((logicalX >= item.x && logicalX < displayMaxX) && (logicalY >= item.y && logicalY < displayMaxY)) {
             physicalX = logicalX - item.x;
             physicalY = logicalY - item.y;
             displayId = item.id;
@@ -2514,7 +2515,7 @@ void InputWindowsManager::FindPhysicalDisplay(const DisplayInfo& displayInfo, in
     }
 }
 
-void InputWindowsManager::CoordinateCorrection(int32_t width, int32_t height, int32_t &integerX, int32_t &integerY)
+void InputWindowsManager::CoordinateCorrection(int32_t width, int32_t height, int32_t& integerX, int32_t& integerY)
 {
     if (integerX < 0) {
         integerX = 0;
@@ -2530,7 +2531,7 @@ void InputWindowsManager::CoordinateCorrection(int32_t width, int32_t height, in
     }
 }
 
-void InputWindowsManager::GetWidthAndHeight(const DisplayInfo* displayInfo, int32_t &width, int32_t &height)
+void InputWindowsManager::GetWidthAndHeight(const DisplayInfo* displayInfo, int32_t& width, int32_t& height)
 {
     if (displayInfo->displayDirection == DIRECTION0) {
         if (displayInfo->direction == DIRECTION0 || displayInfo->direction == DIRECTION180) {
@@ -2545,12 +2546,12 @@ void InputWindowsManager::GetWidthAndHeight(const DisplayInfo* displayInfo, int3
         height = displayInfo->height;
     }
 }
-void InputWindowsManager::ReverseRotateScreen(const DisplayInfo& info, const double x, const double y,
-    Coordinate2D& cursorPos) const
+void InputWindowsManager::ReverseRotateScreen(
+    const DisplayInfo& info, const double x, const double y, Coordinate2D& cursorPos) const
 {
     const Direction direction = info.direction;
-    MMI_HILOGD("X:%{public}.2f, Y:%{public}.2f, info.width:%{public}d, info.height:%{public}d",
-        x, y, info.width, info.height);
+    MMI_HILOGD(
+        "X:%{public}.2f, Y:%{public}.2f, info.width:%{public}d, info.height:%{public}d", x, y, info.width, info.height);
     if (direction == DIRECTION0) {
         MMI_HILOGD("direction is DIRECTION0");
         cursorPos.x = x;
@@ -2614,8 +2615,8 @@ void InputWindowsManager::UpdateAndAdjustMouseLocation(int32_t& displayId, doubl
         mouseLocation_.physicalY = integerY;
     }
     mouseLocation_.displayId = displayId;
-    MMI_HILOGD("Mouse Data: physicalX:%{public}d,physicalY:%{public}d, displayId:%{public}d",
-        mouseLocation_.physicalX, mouseLocation_.physicalY, displayId);
+    MMI_HILOGD("Mouse Data: physicalX:%{public}d,physicalY:%{public}d, displayId:%{public}d", mouseLocation_.physicalX,
+        mouseLocation_.physicalY, displayId);
     cursorPos_.displayId = displayId;
     if (isRealData) {
         cursorPos_.cursorPos.x = x;
@@ -2628,7 +2629,7 @@ void InputWindowsManager::UpdateAndAdjustMouseLocation(int32_t& displayId, doubl
 MouseLocation InputWindowsManager::GetMouseInfo()
 {
     if ((mouseLocation_.displayId < 0) && !displayGroupInfo_.displaysInfo.empty()) {
-        const DisplayInfo &displayInfo = displayGroupInfo_.displaysInfo[0];
+        const DisplayInfo& displayInfo = displayGroupInfo_.displaysInfo[0];
         mouseLocation_.displayId = displayInfo.id;
         mouseLocation_.physicalX = displayInfo.width / TWOFOLD;
         mouseLocation_.physicalY = displayInfo.height / TWOFOLD;
@@ -2639,7 +2640,7 @@ MouseLocation InputWindowsManager::GetMouseInfo()
 CursorPosition InputWindowsManager::GetCursorPos()
 {
     if ((cursorPos_.displayId < 0) && !displayGroupInfo_.displaysInfo.empty()) {
-        const DisplayInfo &displayInfo = displayGroupInfo_.displaysInfo[0];
+        const DisplayInfo& displayInfo = displayGroupInfo_.displaysInfo[0];
         cursorPos_.displayId = displayInfo.id;
         cursorPos_.cursorPos.x = displayInfo.width * HALF_RATIO;
         cursorPos_.cursorPos.y = displayInfo.height * HALF_RATIO;
@@ -2650,7 +2651,7 @@ CursorPosition InputWindowsManager::GetCursorPos()
 CursorPosition InputWindowsManager::ResetCursorPos()
 {
     if (!displayGroupInfo_.displaysInfo.empty()) {
-        const DisplayInfo &displayInfo = displayGroupInfo_.displaysInfo[0];
+        const DisplayInfo& displayInfo = displayGroupInfo_.displaysInfo[0];
         cursorPos_.displayId = displayInfo.id;
         cursorPos_.cursorPos.x = displayInfo.width * HALF_RATIO;
         cursorPos_.cursorPos.y = displayInfo.height * HALF_RATIO;
@@ -2697,7 +2698,7 @@ bool InputWindowsManager::IsWindowVisible(int32_t pid)
     }
     std::vector<sptr<Rosen::WindowVisibilityInfo>> infos;
     Rosen::WindowManager::GetInstance().GetVisibilityWindowInfo(infos);
-    for (const auto &it: infos) {
+    for (const auto& it : infos) {
         if (pid == it->pid_ &&
             it->visibilityState_ < Rosen::WindowVisibilityState::WINDOW_VISIBILITY_STATE_TOTALLY_OCCUSION) {
             MMI_HILOGD("pid:%{public}d has visible window", pid);
@@ -2738,35 +2739,36 @@ void InputWindowsManager::UpdatePointerAction(std::shared_ptr<PointerEvent> poin
     MMI_HILOGD("pointerAction:%{public}s", pointerEvent->DumpPointerAction());
 }
 
-void InputWindowsManager::Dump(int32_t fd, const std::vector<std::string> &args)
+void InputWindowsManager::Dump(int32_t fd, const std::vector<std::string>& args)
 {
     CALL_DEBUG_ENTER;
     mprintf(fd, "Windows information:\t");
     mprintf(fd, "windowsInfos,num:%zu", displayGroupInfo_.windowsInfo.size());
-    for (const auto &item : displayGroupInfo_.windowsInfo) {
-        mprintf(fd, "  windowsInfos: id:%d | pid:%d | uid:%d | area.x:%d | area.y:%d "
-                "| area.width:%d | area.height:%d | defaultHotAreas.size:%zu "
-                "| pointerHotAreas.size:%zu | agentWindowId:%d | flags:%d "
-                "| action:%d | displayId:%d | zOrder:%f \t",
-                item.id, item.pid, item.uid, item.area.x, item.area.y, item.area.width,
-                item.area.height, item.defaultHotAreas.size(), item.pointerHotAreas.size(),
-                item.agentWindowId, item.flags, item.action, item.displayId, item.zOrder);
-        for (const auto &win : item.defaultHotAreas) {
-            mprintf(fd, "\t defaultHotAreas: x:%d | y:%d | width:%d | height:%d \t",
-                    win.x, win.y, win.width, win.height);
+    for (const auto& item : displayGroupInfo_.windowsInfo) {
+        mprintf(fd,
+            "  windowsInfos: id:%d | pid:%d | uid:%d | area.x:%d | area.y:%d "
+            "| area.width:%d | area.height:%d | defaultHotAreas.size:%zu "
+            "| pointerHotAreas.size:%zu | agentWindowId:%d | flags:%d "
+            "| action:%d | displayId:%d | zOrder:%f \t",
+            item.id, item.pid, item.uid, item.area.x, item.area.y, item.area.width, item.area.height,
+            item.defaultHotAreas.size(), item.pointerHotAreas.size(), item.agentWindowId, item.flags, item.action,
+            item.displayId, item.zOrder);
+        for (const auto& win : item.defaultHotAreas) {
+            mprintf(
+                fd, "\t defaultHotAreas: x:%d | y:%d | width:%d | height:%d \t", win.x, win.y, win.width, win.height);
         }
-        for (const auto &pointer : item.pointerHotAreas) {
-            mprintf(fd, "\t pointerHotAreas: x:%d | y:%d | width:%d | height:%d \t",
-                    pointer.x, pointer.y, pointer.width, pointer.height);
+        for (const auto& pointer : item.pointerHotAreas) {
+            mprintf(fd, "\t pointerHotAreas: x:%d | y:%d | width:%d | height:%d \t", pointer.x, pointer.y,
+                pointer.width, pointer.height);
         }
 
         std::string dump;
         dump += StringPrintf("\t pointerChangeAreas: ");
-        for (const auto &it : item.pointerChangeAreas) {
+        for (const auto& it : item.pointerChangeAreas) {
             dump += StringPrintf("%d | ", it);
         }
         dump += StringPrintf("\n\t transform: ");
-        for (const auto &it : item.transform) {
+        for (const auto& it : item.transform) {
             dump += StringPrintf("%f | ", it);
         }
         std::istringstream stream(dump);
@@ -2777,11 +2779,12 @@ void InputWindowsManager::Dump(int32_t fd, const std::vector<std::string> &args)
     }
     mprintf(fd, "Displays information:\t");
     mprintf(fd, "displayInfos,num:%zu", displayGroupInfo_.displaysInfo.size());
-    for (const auto &item : displayGroupInfo_.displaysInfo) {
-        mprintf(fd, "\t displayInfos: id:%d | x:%d | y:%d | width:%d | height:%d | name:%s "
-                "| uniq:%s | direction:%d | displayDirection:%d | displayMode:%d \t",
-                item.id, item.x, item.y, item.width, item.height, item.name.c_str(),
-                item.uniq.c_str(), item.direction, item.displayDirection, item.displayMode);
+    for (const auto& item : displayGroupInfo_.displaysInfo) {
+        mprintf(fd,
+            "\t displayInfos: id:%d | x:%d | y:%d | width:%d | height:%d | name:%s "
+            "| uniq:%s | direction:%d | displayDirection:%d | displayMode:%d \t",
+            item.id, item.x, item.y, item.width, item.height, item.name.c_str(), item.uniq.c_str(), item.direction,
+            item.displayDirection, item.displayMode);
     }
     mprintf(fd, "Input device and display bind info:\n%s", bindInfo_.Dumps().c_str());
 #ifdef OHOS_BUILD_ENABLE_ANCO
@@ -2791,20 +2794,20 @@ void InputWindowsManager::Dump(int32_t fd, const std::vector<std::string> &args)
 #endif // OHOS_BUILD_ENABLE_ANCO
 }
 
-std::pair<double, double> InputWindowsManager::TransformWindowXY(const WindowInfo &window,
-    double logicX, double logicY) const
+std::pair<double, double> InputWindowsManager::TransformWindowXY(
+    const WindowInfo& window, double logicX, double logicY) const
 {
     Matrix3f transform(window.transform);
     if (window.transform.size() != MATRIX3_SIZE || transform.IsIdentity()) {
-        return {logicX, logicY};
+        return { logicX, logicY };
     }
     Vector3f logicXY(logicX, logicY, 1.0);
     Vector3f windowXY = transform * logicXY;
-    return {round(windowXY[0]), round(windowXY[1])};
+    return { round(windowXY[0]), round(windowXY[1]) };
 }
 
-bool InputWindowsManager::IsValidZorderWindow(const WindowInfo &window,
-    const std::shared_ptr<PointerEvent>& pointerEvent)
+bool InputWindowsManager::IsValidZorderWindow(
+    const WindowInfo& window, const std::shared_ptr<PointerEvent>& pointerEvent)
 {
     CHKPR(pointerEvent, false);
     if (!(pointerEvent->HasFlag(InputEvent::EVENT_FLAG_SIMULATE)) || MMI_LE(pointerEvent->GetZOrder(), 0.0f)) {
@@ -2812,17 +2815,17 @@ bool InputWindowsManager::IsValidZorderWindow(const WindowInfo &window,
     }
     if (MMI_GE(window.zOrder, pointerEvent->GetZOrder())) {
         MMI_HILOGE("current window zorder:%{public}f greater than the simulate target zOrder:%{public}f, "
-            "ignore this window::%{public}d", window.zOrder, pointerEvent->GetZOrder(), window.id);
+                   "ignore this window::%{public}d",
+            window.zOrder, pointerEvent->GetZOrder(), window.id);
         return false;
     }
     return true;
 }
 
-bool InputWindowsManager::HandleWindowInputType(const WindowInfo &window, std::shared_ptr<PointerEvent> pointerEvent)
+bool InputWindowsManager::HandleWindowInputType(const WindowInfo& window, std::shared_ptr<PointerEvent> pointerEvent)
 {
     CALL_DEBUG_ENTER;
-    switch (window.windowInputType)
-    {
+    switch (window.windowInputType) {
         case WindowInputType::NORMAL:
             return false;
         case WindowInputType::TRANSMIT_ALL:
@@ -2830,7 +2833,7 @@ bool InputWindowsManager::HandleWindowInputType(const WindowInfo &window, std::s
         case WindowInputType::TRANSMIT_EXCEPT_MOVE: {
             auto pointerAction = pointerEvent->GetPointerAction();
             return (pointerAction == PointerEvent::POINTER_ACTION_MOVE ||
-                pointerAction == PointerEvent::POINTER_ACTION_PULL_MOVE);
+                    pointerAction == PointerEvent::POINTER_ACTION_PULL_MOVE);
         }
         case WindowInputType::ANTI_MISTAKE_TOUCH:
             return true;
@@ -2843,7 +2846,7 @@ std::optional<WindowInfo> InputWindowsManager::GetWindowAndDisplayInfo(int32_t w
 {
     CALL_DEBUG_ENTER;
     std::vector<WindowInfo> windowInfos = GetWindowGroupInfoByDisplayId(displayId);
-    for (const auto &item : windowInfos) {
+    for (const auto& item : windowInfos) {
         if (windowId == item.id) {
             return std::make_optional(item);
         }
@@ -2851,7 +2854,7 @@ std::optional<WindowInfo> InputWindowsManager::GetWindowAndDisplayInfo(int32_t w
     return std::nullopt;
 }
 
-void InputWindowsManager::GetTargetWindowIds(int32_t pointerItemId, std::vector<int32_t> &windowIds)
+void InputWindowsManager::GetTargetWindowIds(int32_t pointerItemId, std::vector<int32_t>& windowIds)
 {
     CALL_DEBUG_ENTER;
     if (targetWindowIds_.find(pointerItemId) == targetWindowIds_.end()) {
@@ -2906,8 +2909,8 @@ bool InputWindowsManager::IsTransparentWin(void* pixelMap, int32_t logicalX, int
         MMI_HILOGE("Failed to read pixelmap");
         return false;
     }
-    MMI_HILOGD("dst:%{public}d, byteCount:%{public}d, width:%{public}d, height:%{public}d",
-        dst, pixelMapPtr->GetByteCount(), pixelMapPtr->GetWidth(), pixelMapPtr->GetHeight());
+    MMI_HILOGD("dst:%{public}d, byteCount:%{public}d, width:%{public}d, height:%{public}d", dst,
+        pixelMapPtr->GetByteCount(), pixelMapPtr->GetWidth(), pixelMapPtr->GetHeight());
     return dst == RET_OK;
 }
 

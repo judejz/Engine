@@ -40,17 +40,17 @@ public:
     MultiVerValueObject() {}
     ~MultiVerValueObject() {}
 
-    int GetValueHash(std::vector<ValueSliceHash> &valueHashes) const;
-    int SetValueHash(const std::vector<ValueSliceHash> &valueHashes);
+    int GetValueHash(std::vector<ValueSliceHash>& valueHashes) const;
+    int SetValueHash(const std::vector<ValueSliceHash>& valueHashes);
 
-    int GetSerialData(std::vector<uint8_t> &data) const;
-    int DeSerialData(const std::vector<uint8_t> &data);
+    int GetSerialData(std::vector<uint8_t>& data) const;
+    int DeSerialData(const std::vector<uint8_t>& data);
 
     uint32_t GetDataLength() const;
     void SetDataLength(uint32_t);
 
-    int GetValue(Value &value) const;
-    int SetValue(const Value &value);
+    int GetValue(Value& value) const;
+    int SetValue(const Value& value);
 
     bool IsHash() const;
 
@@ -61,7 +61,7 @@ private:
     ValueObjectHead head_;
     std::vector<uint8_t> valueHashVector_;
 };
-}
+} // namespace DistributedDB
 
-#endif  // MULTI_VER_VALUE_OBJECT_H
+#endif // MULTI_VER_VALUE_OBJECT_H
 #endif

@@ -17,7 +17,7 @@
 #include "hardware/imagecodec/image_codec_log.h"
 
 namespace OHOS::ImagePlugin {
-void StateMachine::ChangeStateTo(const std::shared_ptr<State> &targetState)
+void StateMachine::ChangeStateTo(const std::shared_ptr<State>& targetState)
 {
     if (currState_ == targetState) {
         LOGI("already %{public}s", currState_->stateName_.c_str());
@@ -34,7 +34,7 @@ void StateMachine::ChangeStateTo(const std::shared_ptr<State> &targetState)
     currState_->OnStateEntered();
 }
 
-void StateMachine::OnMsgReceived(const MsgInfo &info)
+void StateMachine::OnMsgReceived(const MsgInfo& info)
 {
     currState_->OnMsgReceived(info);
 }

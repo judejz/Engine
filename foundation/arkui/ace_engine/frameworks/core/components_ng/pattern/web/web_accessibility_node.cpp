@@ -13,7 +13,6 @@
  * limitations under the License.
  */
 
-
 #include "core/components_ng/pattern/web/web_accessibility_node.h"
 #include "core/components_ng/pattern/web/web_pattern.h"
 

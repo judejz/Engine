@@ -20,7 +20,7 @@
 namespace OHOS {
 namespace Rosen {
 namespace TextEngine {
-UTF8String TextConverter::ToUTF8(const UTF16String &utf16Text)
+UTF8String TextConverter::ToUTF8(const UTF16String& utf16Text)
 {
     size_t utf16Index = 0;
     size_t codePoint = 0;
@@ -44,12 +44,12 @@ UTF8String TextConverter::ToUTF8(const UTF16String &utf16Text)
     return utf8Text;
 }
 
-std::string TextConverter::ToStr(const UTF16String &utf16Text)
+std::string TextConverter::ToStr(const UTF16String& utf16Text)
 {
-    return reinterpret_cast<char *>(ToUTF8(utf16Text).data());
+    return reinterpret_cast<char*>(ToUTF8(utf16Text).data());
 }
 
-UTF16String TextConverter::ToUTF16(const std::string &utf8Text)
+UTF16String TextConverter::ToUTF16(const std::string& utf8Text)
 {
     size_t utf8Index = 0;
     size_t codePoint = 0;
@@ -66,7 +66,7 @@ UTF16String TextConverter::ToUTF16(const std::string &utf8Text)
     return utf16Text;
 }
 
-UTF16String TextConverter::ToUTF16(const UTF8String &utf8Text)
+UTF16String TextConverter::ToUTF16(const UTF8String& utf8Text)
 {
     size_t utf8Index = 0;
     size_t codePoint = 0;
@@ -83,7 +83,7 @@ UTF16String TextConverter::ToUTF16(const UTF8String &utf8Text)
     return utf16Text;
 }
 
-UTF16String TextConverter::ToUTF16(const UTF32String &utf32Text)
+UTF16String TextConverter::ToUTF16(const UTF32String& utf32Text)
 {
     size_t utf32Index = 0;
     size_t codePoint = 0;
@@ -101,7 +101,7 @@ UTF16String TextConverter::ToUTF16(const UTF32String &utf32Text)
     return utf16Text;
 }
 
-UTF32String TextConverter::ToUTF32(const UTF16String &utf16Text)
+UTF32String TextConverter::ToUTF32(const UTF16String& utf16Text)
 {
     size_t utf16Index = 0;
     size_t codePoint = 0;

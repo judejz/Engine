@@ -44,14 +44,14 @@ public:
     // return OK and headSize = 0 if no need to fill Head Data
     // return OK and headSize > 0 if permit sync and will call FillHeadData
     // return NO_PERMISSION if not permit sync
-    virtual DBStatus GetHeadDataSize(uint32_t &headSize)
+    virtual DBStatus GetHeadDataSize(uint32_t& headSize)
     {
         headSize = 0;
         return OK;
     };
     // return OK if fill data ok
     // return not OK if fill data failed
-    virtual DBStatus FillHeadData(uint8_t *data, uint32_t headSize, uint32_t totalLen)
+    virtual DBStatus FillHeadData(uint8_t* data, uint32_t headSize, uint32_t totalLen)
     {
         return OK;
     };
@@ -62,12 +62,12 @@ public:
 // 1: Can be at the physical device level, which means the remote device can be visible and communicable by local device
 // 2: Can also be at the process level, which means the same ProcessCommunicator(with same processLabel) had been
 //    started on the remote device and thus visible and communicable by this local ProcessCommunicator.
-using OnDeviceChange = std::function<void(const DeviceInfos &devInfo, bool isOnline)>;
+using OnDeviceChange = std::function<void(const DeviceInfos& devInfo, bool isOnline)>;
 
 // In OnDataReceive, all field of srcDevInfo should be valid
-using OnDataReceive = std::function<void(const DeviceInfos &srcDevInfo, const uint8_t *data, uint32_t length)>;
+using OnDataReceive = std::function<void(const DeviceInfos& srcDevInfo, const uint8_t* data, uint32_t length)>;
 
-using OnSendAble = std::function<void(const DeviceInfos &deviceInfo)>;
+using OnSendAble = std::function<void(const DeviceInfos& deviceInfo)>;
 
 // For all functions with returnType DBStatus:
 // return DBStatus::OK if successful, otherwise DBStatus::DB_ERROR if anything wrong.
@@ -79,7 +79,7 @@ public:
     // The ProcessCommunicator can only Start one processLabel at the same time
     // The ProcessCommunicator can Start again after stop
     // The processLabel should not be an empty string
-    virtual DBStatus Start(const std::string &processLabel) = 0;
+    virtual DBStatus Start(const std::string& processLabel) = 0;
 
     // The Stop should only be called after Start successfully
     virtual DBStatus Stop() = 0;
@@ -89,14 +89,14 @@ public:
     // If register again, the latter callback replace the former callback.
     // Register nullptr as callback to do unregister semantic.
     // For concurrency security of implementation, there should be lock between register_operation and callback_event.
-    virtual DBStatus RegOnDeviceChange(const OnDeviceChange &callback) = 0;
-    virtual DBStatus RegOnDataReceive(const OnDataReceive &callback) = 0;
+    virtual DBStatus RegOnDeviceChange(const OnDeviceChange& callback) = 0;
+    virtual DBStatus RegOnDataReceive(const OnDataReceive& callback) = 0;
 
     // The SendData function should only be called after Start successfully
     // Only the identifier field of dstDevInfo must be valid, no requirement for other field.
-    virtual DBStatus SendData(const DeviceInfos &dstDevInfo, const uint8_t *data, uint32_t length) = 0;
+    virtual DBStatus SendData(const DeviceInfos& dstDevInfo, const uint8_t* data, uint32_t length) = 0;
 
-    virtual DBStatus SendData(const DeviceInfos &dstDevInfo, const uint8_t *data, uint32_t length, uint32_t totalLength)
+    virtual DBStatus SendData(const DeviceInfos& dstDevInfo, const uint8_t* data, uint32_t length, uint32_t totalLength)
     {
         (void)totalLength;
         return SendData(dstDevInfo, data, length);
@@ -120,13 +120,13 @@ public:
     // If the peer device is offline, then return false.
     // If the peer device is online but no ProcessCommunicator with same processLabel had started on it, return false.
     // If the peer device is online and ProcessCommunicator with same processLabel had started on it, return true.
-    virtual bool IsSameProcessLabelStartedOnPeerDevice(const DeviceInfos &peerDevInfo) = 0;
+    virtual bool IsSameProcessLabelStartedOnPeerDevice(const DeviceInfos& peerDevInfo) = 0;
 
     virtual ~IProcessCommunicator() {};
 
     // For ABI compatibility reason, temporarily place this method at last and offer a fake implementation.
     // The valid mtuSize range from 1K to 5M, value beyond this range will be set to the upper or lower limit.
-    virtual uint32_t GetMtuSize(const DeviceInfos &devInfo)
+    virtual uint32_t GetMtuSize(const DeviceInfos& devInfo)
     {
         if (devInfo.identifier.empty()) {
             // Error case(would never happen actually) to avoid "unused-parameter" warning.
@@ -142,7 +142,7 @@ public:
     };
 
     // The valid timeout range from 5s to 60s, value beyond this range will be set to the upper or lower limit.
-    virtual uint32_t GetTimeout(const DeviceInfos &devInfo)
+    virtual uint32_t GetTimeout(const DeviceInfos& devInfo)
     {
         if (devInfo.identifier.empty()) {
             // Error case(would never happen actually) to avoid "unused-parameter" warning.
@@ -151,7 +151,7 @@ public:
         return GetTimeout();
     }
 
-    virtual std::shared_ptr<ExtendHeaderHandle> GetExtendHeaderHandle(const ExtendInfo &paramInfo)
+    virtual std::shared_ptr<ExtendHeaderHandle> GetExtendHeaderHandle(const ExtendInfo& paramInfo)
     {
         return nullptr;
     }
@@ -159,16 +159,14 @@ public:
     // return NO_PERMISSION while no need to handle the dataBuff if remote device userId is not mate with local userId
     // return INVALID_FORMAT and headLength = 0 if data service can not deSerialize the buff
     // return OK if deSerialize ok and get HeadLength/localUserId successfully
-    virtual DBStatus CheckAndGetDataHeadInfo(const uint8_t *data, uint32_t totalLen, uint32_t &headLength,
-        std::vector<std::string> &userId)
+    virtual DBStatus CheckAndGetDataHeadInfo(
+        const uint8_t* data, uint32_t totalLen, uint32_t& headLength, std::vector<std::string>& userId)
     {
         headLength = 0;
         return OK;
     }
 
-    virtual void RegOnSendAble([[gnu::unused]] const OnSendAble &sendAbleCallback)
-    {
-    }
+    virtual void RegOnSendAble([[gnu::unused]] const OnSendAble& sendAbleCallback) {}
 };
 } // namespace DistributedDB
 

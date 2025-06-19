@@ -22,20 +22,20 @@
 
 class AceWebResourceObjectWrapper final : public OHOS::Ace::WebResourceRequestObject {
 public:
-    std::map<std::string, std::string> GetRequestHeader(void *object);
-    std::string GetRequestUrl(void *object);
-    std::string GetMethod(void *object);
-    bool IsRequestGesture(void *object);
-    bool IsMainFrame(void *object);
-    bool IsRedirect(void *object);
+    std::map<std::string, std::string> GetRequestHeader(void* object);
+    std::string GetRequestUrl(void* object);
+    std::string GetMethod(void* object);
+    bool IsRequestGesture(void* object);
+    bool IsMainFrame(void* object);
+    bool IsRedirect(void* object);
 };
 
-std::map<std::string, std::string> AceWebResourceObjectWrapper::GetRequestHeader(void *object)
+std::map<std::string, std::string> AceWebResourceObjectWrapper::GetRequestHeader(void* object)
 {
     return std::map<std::string, std::string>();
 }
 
-std::string AceWebResourceObjectWrapper::GetRequestUrl(void *object)
+std::string AceWebResourceObjectWrapper::GetRequestUrl(void* object)
 {
     AceWebErrorReceiveInfoObject* acePtr = reinterpret_cast<AceWebErrorReceiveInfoObject*>(object);
     auto requestURL = acePtr ? acePtr->GetRequestUrl() : "";
@@ -47,39 +47,39 @@ std::string AceWebResourceObjectWrapper::GetRequestUrl(void *object)
     }
 }
 
-std::string AceWebResourceObjectWrapper::GetMethod(void *object)
+std::string AceWebResourceObjectWrapper::GetMethod(void* object)
 {
     return "GET";
 }
 
-bool AceWebResourceObjectWrapper::IsRequestGesture(void *object)
+bool AceWebResourceObjectWrapper::IsRequestGesture(void* object)
 {
     return true;
 }
 
-bool AceWebResourceObjectWrapper::IsMainFrame(void *object)
+bool AceWebResourceObjectWrapper::IsMainFrame(void* object)
 {
     return true;
 }
 
-bool AceWebResourceObjectWrapper::IsRedirect(void *object)
+bool AceWebResourceObjectWrapper::IsRedirect(void* object)
 {
     return false;
 }
 
 class AceWebResourceErrorObject final : public OHOS::Ace::WebResourceErrorObject {
 public:
-    std::string GetErrorInfo(void *object);
-    int GetErrorCode(void *object);
+    std::string GetErrorInfo(void* object);
+    int GetErrorCode(void* object);
 };
 
-std::string AceWebResourceErrorObject::GetErrorInfo(void *object)
+std::string AceWebResourceErrorObject::GetErrorInfo(void* object)
 {
     AceWebErrorReceiveInfoObject* acePtr = reinterpret_cast<AceWebErrorReceiveInfoObject*>(object);
     return acePtr ? acePtr->GetErrorInfo() : "";
 }
 
-int AceWebResourceErrorObject::GetErrorCode(void *object)
+int AceWebResourceErrorObject::GetErrorCode(void* object)
 {
     AceWebErrorReceiveInfoObject* acePtr = reinterpret_cast<AceWebErrorReceiveInfoObject*>(object);
     return acePtr ? acePtr->GetErrorCode() : 0;

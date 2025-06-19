@@ -24,12 +24,7 @@
 
 namespace OHOS {
 namespace UDMF {
-enum DataStatus : int32_t {
-    WORKING = 0,
-    HISTORY,
-    DELETED,
-    FADE
-};
+enum DataStatus : int32_t { WORKING = 0, HISTORY, DELETED, FADE };
 
 struct Summary {
     std::map<std::string, int64_t> summary;
@@ -78,7 +73,7 @@ struct CustomOption {
 struct QueryOption {
     std::string key;
     Intention intention {};
-    uint32_t  tokenId {};
+    uint32_t tokenId {};
 };
 } // namespace UDMF
 } // namespace OHOS

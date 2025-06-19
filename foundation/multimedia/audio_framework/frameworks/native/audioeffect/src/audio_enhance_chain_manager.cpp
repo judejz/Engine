@@ -31,11 +31,11 @@ using namespace OHOS::AudioStandard;
 namespace OHOS {
 namespace AudioStandard {
 
-static int32_t FindEnhanceLib(const std::string &enhance,
-    const std::vector<std::shared_ptr<AudioEffectLibEntry>> &enhanceLibraryList,
-    std::shared_ptr<AudioEffectLibEntry> &libEntry, std::string &libName)
+static int32_t FindEnhanceLib(const std::string& enhance,
+    const std::vector<std::shared_ptr<AudioEffectLibEntry>>& enhanceLibraryList,
+    std::shared_ptr<AudioEffectLibEntry>& libEntry, std::string& libName)
 {
-    for (const std::shared_ptr<AudioEffectLibEntry> &lib : enhanceLibraryList) {
+    for (const std::shared_ptr<AudioEffectLibEntry>& lib : enhanceLibraryList) {
         if (lib->libraryName == enhance) {
             libName = lib->libraryName;
             libEntry = lib;
@@ -45,20 +45,20 @@ static int32_t FindEnhanceLib(const std::string &enhance,
     return ERROR;
 }
 
-static int32_t CheckValidEnhanceLibEntry(const std::shared_ptr<AudioEffectLibEntry> &libEntry,
-    const std::string &enhance, const std::string &libName)
+static int32_t CheckValidEnhanceLibEntry(
+    const std::shared_ptr<AudioEffectLibEntry>& libEntry, const std::string& enhance, const std::string& libName)
 {
-    CHECK_AND_RETURN_RET_LOG(libEntry, ERROR, "Enhance [%{public}s] in lib [%{public}s] is nullptr",
-        enhance.c_str(), libName.c_str());
+    CHECK_AND_RETURN_RET_LOG(
+        libEntry, ERROR, "Enhance [%{public}s] in lib [%{public}s] is nullptr", enhance.c_str(), libName.c_str());
     CHECK_AND_RETURN_RET_LOG(libEntry->audioEffectLibHandle, ERROR,
-        "AudioEffectLibHandle of Enhance [%{public}s] in lib [%{public}s] is nullptr",
-        enhance.c_str(), libName.c_str());
+        "AudioEffectLibHandle of Enhance [%{public}s] in lib [%{public}s] is nullptr", enhance.c_str(),
+        libName.c_str());
     CHECK_AND_RETURN_RET_LOG(libEntry->audioEffectLibHandle->createEffect, ERROR,
-        "CreateEffect function of Enhance [%{public}s] in lib [%{public}s] is nullptr",
-        enhance.c_str(), libName.c_str());
+        "CreateEffect function of Enhance [%{public}s] in lib [%{public}s] is nullptr", enhance.c_str(),
+        libName.c_str());
     CHECK_AND_RETURN_RET_LOG(libEntry->audioEffectLibHandle->releaseEffect, ERROR,
-        "ReleaseEffect function of Enhance [%{public}s] in lib [%{public}s] is nullptr",
-        enhance.c_str(), libName.c_str());
+        "ReleaseEffect function of Enhance [%{public}s] in lib [%{public}s] is nullptr", enhance.c_str(),
+        libName.c_str());
     return SUCCESS;
 }
 
@@ -79,15 +79,15 @@ AudioEnhanceChainManager::~AudioEnhanceChainManager()
     AUDIO_INFO_LOG("~AudioEnhanceChainManager destroy");
 }
 
-AudioEnhanceChainManager *AudioEnhanceChainManager::GetInstance()
+AudioEnhanceChainManager* AudioEnhanceChainManager::GetInstance()
 {
     static AudioEnhanceChainManager audioEnhanceChainManager;
     return &audioEnhanceChainManager;
 }
 
-void AudioEnhanceChainManager::InitAudioEnhanceChainManager(std::vector<EffectChain> &enhanceChains,
-    std::unordered_map<std::string, std::string> &enhanceChainNameMap,
-    std::vector<std::shared_ptr<AudioEffectLibEntry>> &enhanceLibraryList)
+void AudioEnhanceChainManager::InitAudioEnhanceChainManager(std::vector<EffectChain>& enhanceChains,
+    std::unordered_map<std::string, std::string>& enhanceChainNameMap,
+    std::vector<std::shared_ptr<AudioEffectLibEntry>>& enhanceLibraryList)
 {
     std::lock_guard<std::mutex> lock(chainManagerMutex_);
     std::set<std::string> enhanceSet;
@@ -122,8 +122,7 @@ void AudioEnhanceChainManager::InitAudioEnhanceChainManager(std::vector<EffectCh
     AUDIO_INFO_LOG("enhanceToLibraryEntryMap_ size %{public}zu \
         enhanceToLibraryNameMap_ size %{public}zu \
         sceneTypeAndModeToEnhanceChainNameMap_ size %{public}zu",
-        enhanceToLibraryEntryMap_.size(),
-        enhanceChainToEnhancesMap_.size(),
+        enhanceToLibraryEntryMap_.size(), enhanceChainToEnhancesMap_.size(),
         sceneTypeAndModeToEnhanceChainNameMap_.size());
     isInitialized_ = true;
 }
@@ -136,7 +135,7 @@ int32_t AudioEnhanceChainManager::InitEnhanceBuffer()
     uint32_t tempLen = 0;
     uint32_t tempLenEc = 0;
     // get max buffer length of ecBuffer and micBufferIn
-    for (auto &item : sceneTypeToEnhanceChainMap_) {
+    for (auto& item : sceneTypeToEnhanceChainMap_) {
         tempLen = item.second->GetAlgoBufferSize();
         tempLenEc = item.second->GetAlgoBufferSizeEc();
         if (tempLen > len) {
@@ -166,8 +165,8 @@ int32_t AudioEnhanceChainManager::InitEnhanceBuffer()
     return SUCCESS;
 }
 
-int32_t AudioEnhanceChainManager::CreateAudioEnhanceChainDynamic(const std::string &scene, const std::string &mode,
-    const std::string &up, const std::string &down)
+int32_t AudioEnhanceChainManager::CreateAudioEnhanceChainDynamic(
+    const std::string& scene, const std::string& mode, const std::string& up, const std::string& down)
 {
     std::lock_guard<std::mutex> lock(chainManagerMutex_);
     std::string sceneTypeAndDeviceKey = scene + "_&_" + up + "_&_" + down;
@@ -175,12 +174,12 @@ int32_t AudioEnhanceChainManager::CreateAudioEnhanceChainDynamic(const std::stri
     if (sceneTypeToEnhanceChainMap_.count(sceneTypeAndDeviceKey)) {
         if ((!sceneTypeToEnhanceChainCountMap_.count(sceneTypeAndDeviceKey)) ||
             (sceneTypeToEnhanceChainCountMap_[sceneTypeAndDeviceKey] < 1)) {
-            AUDIO_ERR_LOG("sceneTypeToEnhanceChainCountMap_ has wrong data with %{public}s",
-                sceneTypeAndDeviceKey.c_str());
+            AUDIO_ERR_LOG(
+                "sceneTypeToEnhanceChainCountMap_ has wrong data with %{public}s", sceneTypeAndDeviceKey.c_str());
             sceneTypeToEnhanceChainCountMap_.erase(sceneTypeAndDeviceKey);
             sceneTypeToEnhanceChainMap_.erase(sceneTypeAndDeviceKey);
             return ERROR;
-            }
+        }
         sceneTypeToEnhanceChainCountMap_[sceneTypeAndDeviceKey]++;
         return SUCCESS;
     } else {
@@ -193,8 +192,8 @@ int32_t AudioEnhanceChainManager::CreateAudioEnhanceChainDynamic(const std::stri
         if (!sceneTypeToEnhanceChainCountMap_.count(sceneTypeAndDeviceKey)) {
             sceneTypeToEnhanceChainCountMap_.insert(std::make_pair(sceneTypeAndDeviceKey, 1));
         } else {
-            AUDIO_ERR_LOG("sceneTypeToEnhanceChainCountMap_ has wrong data with %{public}s",
-                sceneTypeAndDeviceKey.c_str());
+            AUDIO_ERR_LOG(
+                "sceneTypeToEnhanceChainCountMap_ has wrong data with %{public}s", sceneTypeAndDeviceKey.c_str());
             sceneTypeToEnhanceChainCountMap_[sceneTypeAndDeviceKey] = 1;
         }
     }
@@ -206,30 +205,30 @@ int32_t AudioEnhanceChainManager::CreateAudioEnhanceChainDynamic(const std::stri
     return SUCCESS;
 }
 
-int32_t AudioEnhanceChainManager::SetAudioEnhanceChainDynamic(const std::string &sceneType,
-    const std::string &sceneMode, const std::string &upDevice, const std::string &downDevice)
+int32_t AudioEnhanceChainManager::SetAudioEnhanceChainDynamic(const std::string& sceneType,
+    const std::string& sceneMode, const std::string& upDevice, const std::string& downDevice)
 {
     std::string sceneTypeAndDeviceKey = sceneType + "_&_" + upDevice + "_&_" + downDevice;
     CHECK_AND_RETURN_RET_LOG(sceneTypeToEnhanceChainMap_.count(sceneTypeAndDeviceKey), ERROR,
         "SceneType [%{public}s] does not exist, fail to set.", sceneTypeAndDeviceKey.c_str());
-    
+
     std::shared_ptr<AudioEnhanceChain> audioEnhanceChain = sceneTypeToEnhanceChainMap_[sceneTypeAndDeviceKey];
 
     std::string enhanceChain;
     std::string enhanceChainKey = sceneType + "_&_" + sceneMode;
     std::string enhanceNone = AUDIO_ENHANCE_SUPPORTED_SCENE_MODES.find(ENHANCE_NONE)->second;
     if (!sceneTypeAndModeToEnhanceChainNameMap_.count(enhanceChainKey)) {
-        AUDIO_ERR_LOG("EnhanceChain key [%{public}s] does not exist, auto set to %{public}s",
-            enhanceChainKey.c_str(), enhanceNone.c_str());
+        AUDIO_ERR_LOG("EnhanceChain key [%{public}s] does not exist, auto set to %{public}s", enhanceChainKey.c_str(),
+            enhanceNone.c_str());
         enhanceChain = enhanceNone;
     } else {
         enhanceChain = sceneTypeAndModeToEnhanceChainNameMap_[enhanceChainKey];
     }
 
     if (enhanceChain != enhanceNone && !enhanceChainToEnhancesMap_.count(enhanceChain)) {
-        AUDIO_ERR_LOG("EnhanceChain name [%{public}s] does not exist, auto set to %{public}s",
-            enhanceChain.c_str(), enhanceNone.c_str());
-            enhanceChain = enhanceNone;
+        AUDIO_ERR_LOG("EnhanceChain name [%{public}s] does not exist, auto set to %{public}s", enhanceChain.c_str(),
+            enhanceNone.c_str());
+        enhanceChain = enhanceNone;
     }
 
     for (std::string enhance : enhanceChainToEnhancesMap_[enhanceChain]) {
@@ -238,11 +237,10 @@ int32_t AudioEnhanceChainManager::SetAudioEnhanceChainDynamic(const std::string 
         descriptor.libraryName = enhanceToLibraryNameMap_[enhance];
         descriptor.effectName = enhance;
 
-        AUDIO_INFO_LOG("libraryName: %{public}s effectName:%{public}s",
-            descriptor.libraryName.c_str(), descriptor.effectName.c_str());
+        AUDIO_INFO_LOG("libraryName: %{public}s effectName:%{public}s", descriptor.libraryName.c_str(),
+            descriptor.effectName.c_str());
         int32_t ret = enhanceToLibraryEntryMap_[enhance]->audioEffectLibHandle->createEffect(descriptor, &handle);
-        CHECK_AND_CONTINUE_LOG(ret == 0, "EnhanceToLibraryEntryMap[%{public}s] createEffect fail",
-            enhance.c_str());
+        CHECK_AND_CONTINUE_LOG(ret == 0, "EnhanceToLibraryEntryMap[%{public}s] createEffect fail", enhance.c_str());
         audioEnhanceChain->AddEnhanceHandle(handle, enhanceToLibraryEntryMap_[enhance]->audioEffectLibHandle);
     }
 
@@ -264,8 +262,8 @@ int32_t AudioEnhanceChainManager::FreeEnhanceBuffer()
     return SUCCESS;
 }
 
-int32_t AudioEnhanceChainManager::ReleaseAudioEnhanceChainDynamic(const std::string &sceneType,
-    const std::string &upDevice, const std::string &downDevice)
+int32_t AudioEnhanceChainManager::ReleaseAudioEnhanceChainDynamic(
+    const std::string& sceneType, const std::string& upDevice, const std::string& downDevice)
 {
     std::lock_guard<std::mutex> lock(chainManagerMutex_);
     CHECK_AND_RETURN_RET_LOG(isInitialized_, ERROR, "has not been initialized");
@@ -276,7 +274,7 @@ int32_t AudioEnhanceChainManager::ReleaseAudioEnhanceChainDynamic(const std::str
         sceneTypeToEnhanceChainCountMap_.erase(sceneTypeAndDeviceKey);
         return SUCCESS;
     } else if (sceneTypeToEnhanceChainCountMap_.count(sceneTypeAndDeviceKey) &&
-        sceneTypeToEnhanceChainCountMap_[sceneTypeAndDeviceKey] > 1) {
+               sceneTypeToEnhanceChainCountMap_[sceneTypeAndDeviceKey] > 1) {
         sceneTypeToEnhanceChainCountMap_[sceneTypeAndDeviceKey]--;
         return SUCCESS;
     }
@@ -289,7 +287,7 @@ int32_t AudioEnhanceChainManager::ReleaseAudioEnhanceChainDynamic(const std::str
     return SUCCESS;
 }
 
-bool AudioEnhanceChainManager::ExistAudioEnhanceChain(const std::string &sceneKey)
+bool AudioEnhanceChainManager::ExistAudioEnhanceChain(const std::string& sceneKey)
 {
     std::lock_guard<std::mutex> lock(chainManagerMutex_);
     CHECK_AND_RETURN_RET_LOG(isInitialized_, false, "has not been initialized");
@@ -299,13 +297,13 @@ bool AudioEnhanceChainManager::ExistAudioEnhanceChain(const std::string &sceneKe
         return false;
     }
     auto audioEnhanceChain = sceneTypeToEnhanceChainMap_[sceneKey];
-    CHECK_AND_RETURN_RET_LOG(audioEnhanceChain != nullptr, false, "null sceneTypeToEnhanceChainMap_[%{public}s]",
-        sceneKey.c_str());
+    CHECK_AND_RETURN_RET_LOG(
+        audioEnhanceChain != nullptr, false, "null sceneTypeToEnhanceChainMap_[%{public}s]", sceneKey.c_str());
     return !audioEnhanceChain->IsEmptyEnhanceHandles();
 }
 
-AudioBufferConfig AudioEnhanceChainManager::AudioEnhanceChainGetAlgoConfig(const std::string &sceneType,
-    const std::string &upDevice, const std::string &downDevice)
+AudioBufferConfig AudioEnhanceChainManager::AudioEnhanceChainGetAlgoConfig(
+    const std::string& sceneType, const std::string& upDevice, const std::string& downDevice)
 {
     std::lock_guard<std::mutex> lock(chainManagerMutex_);
     AudioBufferConfig config = {};
@@ -316,8 +314,8 @@ AudioBufferConfig AudioEnhanceChainManager::AudioEnhanceChainGetAlgoConfig(const
         return config;
     }
     auto audioEnhanceChain = sceneTypeToEnhanceChainMap_[sceneTypeAndDeviceKey];
-    CHECK_AND_RETURN_RET_LOG(audioEnhanceChain != nullptr, config, "[%{public}s] get config faild",
-        sceneTypeAndDeviceKey.c_str());
+    CHECK_AND_RETURN_RET_LOG(
+        audioEnhanceChain != nullptr, config, "[%{public}s] get config faild", sceneTypeAndDeviceKey.c_str());
     audioEnhanceChain->GetAlgoConfig(config);
     return config;
 }

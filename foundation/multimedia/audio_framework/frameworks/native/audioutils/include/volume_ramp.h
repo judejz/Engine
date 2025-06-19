@@ -40,7 +40,7 @@ public:
     void Terminate();
 
 private:
-    void SetVolumeCurve(std::vector<float> &volumes);
+    void SetVolumeCurve(std::vector<float>& volumes);
     float GetScaledTime(int64_t currentTime);
     float FindRampVolume(float time);
 

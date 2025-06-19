@@ -18,19 +18,19 @@
 #include "media_log.h"
 
 namespace {
-    constexpr OHOS::HiviewDFX::HiLogLabel LABEL = {LOG_CORE, LOG_DOMAIN_PLAYER, "AVDataSrcMemory"};
+constexpr OHOS::HiviewDFX::HiLogLabel LABEL = { LOG_CORE, LOG_DOMAIN_PLAYER, "AVDataSrcMemory" };
 }
 
 namespace OHOS {
 namespace Media {
 struct AVSharedMemoryBaseImpl : public AVDataSrcMemory {
 public:
-    AVSharedMemoryBaseImpl(int32_t fd, int32_t size, uint32_t flags, const std::string &name)
-        : AVDataSrcMemory(fd, size, flags, name) {}
+    AVSharedMemoryBaseImpl(int32_t fd, int32_t size, uint32_t flags, const std::string& name)
+        : AVDataSrcMemory(fd, size, flags, name)
+    {}
 };
 
-std::shared_ptr<AVSharedMemory> AVDataSrcMemory::CreateFromLocal(
-    int32_t size, uint32_t flags, const std::string &name)
+std::shared_ptr<AVSharedMemory> AVDataSrcMemory::CreateFromLocal(int32_t size, uint32_t flags, const std::string& name)
 {
     std::shared_ptr<AVDataSrcMemory> memory = std::make_shared<AVDataSrcMemory>(size, flags, name);
     int32_t ret = memory->Init();
@@ -40,7 +40,7 @@ std::shared_ptr<AVSharedMemory> AVDataSrcMemory::CreateFromLocal(
 }
 
 std::shared_ptr<AVSharedMemory> AVDataSrcMemory::CreateFromRemote(
-    int32_t fd, int32_t size, uint32_t flags, const std::string &name)
+    int32_t fd, int32_t size, uint32_t flags, const std::string& name)
 {
     std::shared_ptr<AVDataSrcMemory> memory = std::make_shared<AVSharedMemoryBaseImpl>(fd, size, flags, name);
     int32_t ret = memory->Init();
@@ -52,26 +52,24 @@ std::shared_ptr<AVSharedMemory> AVDataSrcMemory::CreateFromRemote(
     return memory;
 }
 
-AVDataSrcMemory::AVDataSrcMemory(int32_t size, uint32_t flags, const std::string &name)
+AVDataSrcMemory::AVDataSrcMemory(int32_t size, uint32_t flags, const std::string& name)
     : AVSharedMemoryBase(size, flags, name)
 {
-    MEDIA_LOGD("enter ctor, instance: 0x%{public}06" PRIXPTR ", name = %{public}s",
-               FAKE_POINTER(this), name.c_str());
+    MEDIA_LOGD("enter ctor, instance: 0x%{public}06" PRIXPTR ", name = %{public}s", FAKE_POINTER(this), name.c_str());
     offset_ = 0;
 }
 
-AVDataSrcMemory::AVDataSrcMemory(int32_t fd, int32_t size, uint32_t flags, const std::string &name)
+AVDataSrcMemory::AVDataSrcMemory(int32_t fd, int32_t size, uint32_t flags, const std::string& name)
     : AVSharedMemoryBase(fd, size, flags, name)
 {
-    MEDIA_LOGD("enter ctor, instance: 0x%{public}06" PRIXPTR ", name = %{public}s",
-               FAKE_POINTER(this), name.c_str());
+    MEDIA_LOGD("enter ctor, instance: 0x%{public}06" PRIXPTR ", name = %{public}s", FAKE_POINTER(this), name.c_str());
     offset_ = 0;
 }
 
 AVDataSrcMemory::~AVDataSrcMemory()
 {
-    MEDIA_LOGD("enter dtor, instance: 0x%{public}06" PRIXPTR ", name = %{public}s",
-               FAKE_POINTER(this), GetName().c_str());
+    MEDIA_LOGD(
+        "enter dtor, instance: 0x%{public}06" PRIXPTR ", name = %{public}s", FAKE_POINTER(this), GetName().c_str());
 }
 } // namespace Media
 } // namespace OHOS

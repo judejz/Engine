@@ -29,7 +29,7 @@ static thread_local OptionArgs g_optionArgs;
 
 namespace {
 
-static bool CheckSuffix(const vector<string> &suffixs)
+static bool CheckSuffix(const vector<string>& suffixs)
 {
     for (string suffix : suffixs) {
         if (suffix.length() <= 1 || suffix.length() > MAX_SUFFIX_LENGTH) {
@@ -58,7 +58,7 @@ static vector<string> CArrStringToVector(CArrString cArr)
     return ret;
 }
 
-static bool GetFileFilterParam(CFilter cFilter, FileFilter *filter)
+static bool GetFileFilterParam(CFilter cFilter, FileFilter* filter)
 {
     LOGI("FS_TEST:: GetFileFilterParam start");
     if (cFilter.suffix.size != 0) {
@@ -83,18 +83,18 @@ static bool GetFileFilterParam(CFilter cFilter, FileFilter *filter)
         LOGI("GetFileFilterParam fileSizeOver");
         filter->SetFileSizeOver(cFilter.fileSizeOver);
     }
-    
+
     double epsilon = 1e-6;
     if (fabs(cFilter.lastModifiedAfter + -1.0) > epsilon) {
         LOGI("GetFileFilterParam lastModifiedAfter");
         filter->SetLastModifiedAfter(cFilter.lastModifiedAfter);
     }
-    
+
     LOGI("GetFileFilterParam end");
     return true;
 }
 
-static bool FilterSuffix(const vector<string> &suffixs, const struct dirent &filename)
+static bool FilterSuffix(const vector<string>& suffixs, const struct dirent& filename)
 {
     if (filename.d_type == DT_DIR) {
         return true;
@@ -104,7 +104,7 @@ static bool FilterSuffix(const vector<string> &suffixs, const struct dirent &fil
         return false;
     }
     string suffixStr = string(filename.d_name).substr(found);
-    for (const auto &iter : suffixs) {
+    for (const auto& iter : suffixs) {
         if (iter == suffixStr) {
             return true;
         }
@@ -112,9 +112,9 @@ static bool FilterSuffix(const vector<string> &suffixs, const struct dirent &fil
     return false;
 }
 
-static bool FilterDisplayname(const vector<string> &displaynames, const struct dirent &filename)
+static bool FilterDisplayname(const vector<string>& displaynames, const struct dirent& filename)
 {
-    for (const auto &iter : displaynames) {
+    for (const auto& iter : displaynames) {
         int ret = fnmatch(iter.c_str(), filename.d_name, FNM_PATHNAME | FNM_PERIOD);
         if (ret == 0) {
             return true;
@@ -123,7 +123,7 @@ static bool FilterDisplayname(const vector<string> &displaynames, const struct d
     return false;
 }
 
-static bool FilterFilesizeOver(const int64_t fFileSizeOver, const struct dirent &filename)
+static bool FilterFilesizeOver(const int64_t fFileSizeOver, const struct dirent& filename)
 {
     if (fFileSizeOver < 0) {
         return true;
@@ -141,7 +141,7 @@ static bool FilterFilesizeOver(const int64_t fFileSizeOver, const struct dirent 
     return false;
 }
 
-static bool FilterLastModifyTime(const double lastModifiedAfter, const struct dirent &filename)
+static bool FilterLastModifyTime(const double lastModifiedAfter, const struct dirent& filename)
 {
     if (lastModifiedAfter < 0) {
         return true;
@@ -159,7 +159,7 @@ static bool FilterLastModifyTime(const double lastModifiedAfter, const struct di
     return false;
 }
 
-static bool FilterResult(const struct dirent &filename)
+static bool FilterResult(const struct dirent& filename)
 {
     vector<string> fSuffixs = g_optionArgs.filter.GetSuffix();
     if (!FilterSuffix(fSuffixs, filename) && fSuffixs.size() > 0) {
@@ -181,7 +181,7 @@ static bool FilterResult(const struct dirent &filename)
     return true;
 }
 
-static int32_t FilterFunc(const struct dirent *filename)
+static int32_t FilterFunc(const struct dirent* filename)
 {
     if (string_view(filename->d_name) == "." || string_view(filename->d_name) == "..") {
         return FILTER_DISMATCH;
@@ -195,7 +195,7 @@ static int32_t FilterFunc(const struct dirent *filename)
     return FILTER_DISMATCH;
 }
 
-static void Deleter(struct NameListArg *arg)
+static void Deleter(struct NameListArg* arg)
 {
     for (int i = 0; i < arg->direntNum; i++) {
         free((arg->namelist)[i]);
@@ -205,7 +205,7 @@ static void Deleter(struct NameListArg *arg)
     arg->namelist = nullptr;
 }
 
-static int FilterFileRes(const string &path, vector<string> &dirents)
+static int FilterFileRes(const string& path, vector<string>& dirents)
 {
     unique_ptr<struct NameListArg, decltype(Deleter)*> pNameList = { new (nothrow) struct NameListArg, Deleter };
     if (!pNameList) {
@@ -225,7 +225,7 @@ static int FilterFileRes(const string &path, vector<string> &dirents)
     return OHOS::FileManagement::LibN::ERRNO_NOERR;
 }
 
-static int RecursiveFunc(const string &path, vector<string> &dirents)
+static int RecursiveFunc(const string& path, vector<string>& dirents)
 {
     unique_ptr<struct NameListArg, decltype(Deleter)*> pNameList = { new (nothrow) struct NameListArg, Deleter };
     if (!pNameList) {
@@ -254,9 +254,9 @@ static int RecursiveFunc(const string &path, vector<string> &dirents)
     return OHOS::FileManagement::LibN::ERRNO_NOERR;
 }
 
-static char** VectorToCArrString(vector<string> &vec)
+static char** VectorToCArrString(vector<string>& vec)
 {
-    char** result = new(std::nothrow) char* [vec.size()];
+    char** result = new (std::nothrow) char*[vec.size()];
     if (result == nullptr) {
         return nullptr;
     }
@@ -285,7 +285,7 @@ static char** VectorToCArrString(vector<string> &vec)
     return result;
 }
 
-}
+} // namespace
 
 namespace OHOS {
 namespace CJSystemapi {
@@ -330,5 +330,5 @@ RetDataCArrStringN ListFileImpl::ListFile(const string& path, CListFileOptions o
     return ret;
 }
 
-}
-} // namespace OHOS::CJSystemapi
+} // namespace CJSystemapi
+} // namespace OHOS

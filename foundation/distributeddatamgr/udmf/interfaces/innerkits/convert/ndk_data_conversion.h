@@ -22,11 +22,11 @@
 #include "error_code.h"
 
 namespace OHOS::UDMF {
-    class API_EXPORT NdkDataConversion {
-    public:
-        static Status GetNativeUnifiedData(OH_UdmfData* ndkData, std::shared_ptr<UnifiedData>& data);
-        static Status GetNdkUnifiedData(std::shared_ptr<UnifiedData> data, OH_UdmfData* ndkData);
-    };
-}
+class API_EXPORT NdkDataConversion {
+public:
+    static Status GetNativeUnifiedData(OH_UdmfData* ndkData, std::shared_ptr<UnifiedData>& data);
+    static Status GetNdkUnifiedData(std::shared_ptr<UnifiedData> data, OH_UdmfData* ndkData);
+};
+} // namespace OHOS::UDMF
 
 #endif // UDMF_DATA_CONVERSION_H

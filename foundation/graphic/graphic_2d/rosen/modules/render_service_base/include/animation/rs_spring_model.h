@@ -120,7 +120,7 @@ public:
             }
             double tempCoeffA = 1.0 / (dampingRatio * naturalAngularVelocity);
             double tempCoeffB = toFloat((initialVelocity_ + initialOffset_ * dampingRatio * naturalAngularVelocity) *
-                                       (1 / dampedAngularVelocity));
+                                        (1 / dampedAngularVelocity));
             double tempCoeffC = sqrt(initialOffset * initialOffset + tempCoeffB * tempCoeffB);
             if (ROSEN_EQ(tempCoeffC, 0.0)) {
                 return 0.0f;

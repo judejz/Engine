@@ -23,7 +23,7 @@ namespace OHOS {
 namespace MediaAVCodec {
 class SurfaceInnerMock : public SurfaceMock {
 public:
-    explicit SurfaceInnerMock(sptr<Surface> &surface) : surface_(surface) {}
+    explicit SurfaceInnerMock(sptr<Surface>& surface) : surface_(surface) {}
     SurfaceInnerMock() = default;
     ~SurfaceInnerMock();
     sptr<Surface> GetSurface();

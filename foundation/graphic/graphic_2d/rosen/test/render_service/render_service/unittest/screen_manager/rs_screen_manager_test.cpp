@@ -46,10 +46,10 @@ void RSScreenManagerTest::SetUpTestCase()
 {
     mockScreenId_ = 0xFFFF;
     hdiDeviceMock_ = Mock::HdiDeviceMock::GetInstance();
-    EXPECT_CALL(*hdiDeviceMock_, SetScreenPowerStatus(mockScreenId_, _)).WillRepeatedly(
-        DoAll(SaveArg<1>(&Mock::HdiDeviceMock::powerStatusMock_), testing::Return(0)));
-    EXPECT_CALL(*hdiDeviceMock_, GetScreenPowerStatus(mockScreenId_, _)).WillRepeatedly(
-        DoAll(SetArgReferee<1>(ByRef(Mock::HdiDeviceMock::powerStatusMock_)), testing::Return(0)));
+    EXPECT_CALL(*hdiDeviceMock_, SetScreenPowerStatus(mockScreenId_, _))
+        .WillRepeatedly(DoAll(SaveArg<1>(&Mock::HdiDeviceMock::powerStatusMock_), testing::Return(0)));
+    EXPECT_CALL(*hdiDeviceMock_, GetScreenPowerStatus(mockScreenId_, _))
+        .WillRepeatedly(DoAll(SetArgReferee<1>(ByRef(Mock::HdiDeviceMock::powerStatusMock_)), testing::Return(0)));
 }
 
 void RSScreenManagerTest::TearDownTestCase() {}
@@ -172,8 +172,7 @@ HWTEST_F(RSScreenManagerTest, CreateVirtualScreen_002, TestSize.Level2)
 
     std::vector<NodeId> whiteList = {};
 
-    auto id = screenManager->CreateVirtualScreen(
-        name, width, height, psurface, INVALID_SCREEN_ID, -1, whiteList);
+    auto id = screenManager->CreateVirtualScreen(name, width, height, psurface, INVALID_SCREEN_ID, -1, whiteList);
     ASSERT_NE(INVALID_SCREEN_ID, id);
     screenManager->RemoveVirtualScreen(id);
     usleep(SLEEP_TIME_US);
@@ -199,10 +198,9 @@ HWTEST_F(RSScreenManagerTest, CreateVirtualScreen_003, TestSize.Level2)
     auto psurface = Surface::CreateSurfaceAsProducer(producer);
     ASSERT_NE(psurface, nullptr);
 
-    std::vector<NodeId> whiteList = {1};
+    std::vector<NodeId> whiteList = { 1 };
 
-    auto id = screenManager->CreateVirtualScreen(
-        name, width, height, psurface, INVALID_SCREEN_ID, -1, whiteList);
+    auto id = screenManager->CreateVirtualScreen(name, width, height, psurface, INVALID_SCREEN_ID, -1, whiteList);
     ASSERT_NE(INVALID_SCREEN_ID, id);
     screenManager->RemoveVirtualScreen(id);
     usleep(SLEEP_TIME_US);
@@ -373,7 +371,7 @@ HWTEST_F(RSScreenManagerTest, GetVirtualScreenResolution_002, TestSize.Level1)
  */
 HWTEST_F(RSScreenManagerTest, QueryScreenInfo_001, TestSize.Level1)
 {
-    auto screenManager =  CreateOrGetScreenManager();
+    auto screenManager = CreateOrGetScreenManager();
     ASSERT_NE(nullptr, screenManager);
     std::string name = "virtualScreen01";
     uint32_t width = 480;
@@ -415,10 +413,9 @@ HWTEST_F(RSScreenManagerTest, QueryScreenInfo_002, TestSize.Level2)
     auto psurface = Surface::CreateSurfaceAsProducer(producer);
     ASSERT_NE(psurface, nullptr);
 
-    std::vector<NodeId> whiteList = {1};
+    std::vector<NodeId> whiteList = { 1 };
 
-    auto id = screenManager->CreateVirtualScreen(
-        name, width, height, psurface, INVALID_SCREEN_ID, -1, whiteList);
+    auto id = screenManager->CreateVirtualScreen(name, width, height, psurface, INVALID_SCREEN_ID, -1, whiteList);
     ASSERT_NE(INVALID_SCREEN_ID, id);
 
     auto info = screenManager->QueryScreenInfo(id);
@@ -857,8 +854,8 @@ HWTEST_F(RSScreenManagerTest, GetScreenData_002, TestSize.Level1)
     auto rsScreen = std::make_unique<impl::RSScreen>(screenId, true, hdiOutput, nullptr);
     screenManager->MockHdiScreenConnected(rsScreen);
     RSScreenData screenData = screenManager->GetScreenData(screenId);
-    ASSERT_EQ(screenData.GetCapability().GetType(), DISP_INVALID);  // type_ attribute is INVALID for virtual screen.
-    ASSERT_EQ(screenData.GetActivityModeInfo().GetScreenModeId(), -1);  // virtual screen not support active mode.
+    ASSERT_EQ(screenData.GetCapability().GetType(), DISP_INVALID);     // type_ attribute is INVALID for virtual screen.
+    ASSERT_EQ(screenData.GetActivityModeInfo().GetScreenModeId(), -1); // virtual screen not support active mode.
     ASSERT_EQ(screenData.GetSupportModeInfo().size(), 0);
     ASSERT_EQ(screenData.GetPowerStatus(), INVALID_POWER_STATUS);
 }
@@ -1024,11 +1021,11 @@ HWTEST_F(RSScreenManagerTest, SetVirtualScreenSurface_004, TestSize.Level2)
     auto psurface = Surface::CreateSurfaceAsProducer(producer);
     ASSERT_NE(psurface, nullptr);
 
-    auto id1 = screenManager->
-        CreateVirtualScreen("virtualScreen01", VIRTUAL_SCREEN_WIDTH, VIRTUAL_SCREEN_HEIGHT, nullptr);
+    auto id1 =
+        screenManager->CreateVirtualScreen("virtualScreen01", VIRTUAL_SCREEN_WIDTH, VIRTUAL_SCREEN_HEIGHT, nullptr);
     ASSERT_NE(id1, INVALID_SCREEN_ID);
-    auto id2 = screenManager->
-        CreateVirtualScreen("virtualScreen02", VIRTUAL_SCREEN_WIDTH, VIRTUAL_SCREEN_HEIGHT, psurface);
+    auto id2 =
+        screenManager->CreateVirtualScreen("virtualScreen02", VIRTUAL_SCREEN_WIDTH, VIRTUAL_SCREEN_HEIGHT, psurface);
     ASSERT_NE(id2, INVALID_SCREEN_ID);
 
     ASSERT_EQ(static_cast<StatusCode>(screenManager->SetVirtualScreenSurface(id1, psurface)), SURFACE_NOT_UNIQUE);
@@ -1584,7 +1581,7 @@ HWTEST_F(RSScreenManagerTest, GetScreenColorSpace_001, TestSize.Level1)
     ASSERT_NE(INVALID_SCREEN_ID, id);
 
     ASSERT_EQ(SUCCESS, screenManager->SetScreenColorSpace(
-        id, static_cast<GraphicCM_ColorSpaceType>(1 | (2 << 8) | (3 << 16) | (1 << 21))));
+                           id, static_cast<GraphicCM_ColorSpaceType>(1 | (2 << 8) | (3 << 16) | (1 << 21))));
     GraphicCM_ColorSpaceType colorSpace;
     ASSERT_EQ(SUCCESS, screenManager->GetScreenColorSpace(id, colorSpace));
     ASSERT_EQ(GRAPHIC_CM_SRGB_FULL, colorSpace);
@@ -1603,8 +1600,8 @@ HWTEST_F(RSScreenManagerTest, ResizeVirtualScreen_001, testing::ext::TestSize.Le
 {
     auto screenManager = CreateOrGetScreenManager();
     ASSERT_NE(nullptr, screenManager);
-    auto ret = screenManager->ResizeVirtualScreen(OHOS::Rosen::INVALID_SCREEN_ID, VIRTUAL_SCREEN_WIDTH,
-        VIRTUAL_SCREEN_HEIGHT);
+    auto ret =
+        screenManager->ResizeVirtualScreen(OHOS::Rosen::INVALID_SCREEN_ID, VIRTUAL_SCREEN_WIDTH, VIRTUAL_SCREEN_HEIGHT);
     ASSERT_EQ(SCREEN_NOT_FOUND, ret);
 }
 
@@ -1676,12 +1673,13 @@ HWTEST_F(RSScreenManagerTest, SetRogScreenResolution_002, TestSize.Level2)
     auto psurface = Surface::CreateSurfaceAsProducer(producer);
     ASSERT_NE(psurface, nullptr);
 
-    auto id = screenManager->
-        CreateVirtualScreen("virtualScreen01", VIRTUAL_SCREEN_WIDTH, VIRTUAL_SCREEN_HEIGHT, psurface);
+    auto id =
+        screenManager->CreateVirtualScreen("virtualScreen01", VIRTUAL_SCREEN_WIDTH, VIRTUAL_SCREEN_HEIGHT, psurface);
     ASSERT_NE(INVALID_SCREEN_ID, id);
 
-    ASSERT_EQ(static_cast<StatusCode>(screenManager->
-        SetRogScreenResolution(INVALID_SCREEN_ID, VIRTUAL_SCREEN_WIDTH, VIRTUAL_SCREEN_HEIGHT)), SCREEN_NOT_FOUND);
+    ASSERT_EQ(static_cast<StatusCode>(screenManager->SetRogScreenResolution(
+                  INVALID_SCREEN_ID, VIRTUAL_SCREEN_WIDTH, VIRTUAL_SCREEN_HEIGHT)),
+        SCREEN_NOT_FOUND);
     screenManager->RemoveVirtualScreen(id);
     usleep(SLEEP_TIME_US);
 }
@@ -1703,12 +1701,13 @@ HWTEST_F(RSScreenManagerTest, SetRogScreenResolution_003, TestSize.Level2)
     auto psurface = Surface::CreateSurfaceAsProducer(producer);
     ASSERT_NE(psurface, nullptr);
 
-    auto id = screenManager->
-        CreateVirtualScreen("virtualScreen01", VIRTUAL_SCREEN_WIDTH, VIRTUAL_SCREEN_HEIGHT, psurface);
+    auto id =
+        screenManager->CreateVirtualScreen("virtualScreen01", VIRTUAL_SCREEN_WIDTH, VIRTUAL_SCREEN_HEIGHT, psurface);
     ASSERT_NE(INVALID_SCREEN_ID, id);
 
-    ASSERT_EQ(static_cast<StatusCode>(screenManager->
-        SetRogScreenResolution(id, VIRTUAL_SCREEN_WIDTH, VIRTUAL_SCREEN_HEIGHT)), SUCCESS);
+    ASSERT_EQ(
+        static_cast<StatusCode>(screenManager->SetRogScreenResolution(id, VIRTUAL_SCREEN_WIDTH, VIRTUAL_SCREEN_HEIGHT)),
+        SUCCESS);
     screenManager->RemoveVirtualScreen(id);
     usleep(SLEEP_TIME_US);
 }
@@ -1724,8 +1723,8 @@ HWTEST_F(RSScreenManagerTest, SetVirtualMirrorScreenCanvasRotationn_001, TestSiz
     auto screenManager = CreateOrGetScreenManager();
     ASSERT_NE(nullptr, screenManager);
 
-    ASSERT_EQ(static_cast<StatusCode>(
-        screenManager->SetVirtualMirrorScreenCanvasRotation(INVALID_SCREEN_ID, true)), false);
+    ASSERT_EQ(
+        static_cast<StatusCode>(screenManager->SetVirtualMirrorScreenCanvasRotation(INVALID_SCREEN_ID, true)), false);
 }
 
 /*
@@ -1745,12 +1744,11 @@ HWTEST_F(RSScreenManagerTest, SetVirtualMirrorScreenCanvasRotationn_002, TestSiz
     auto psurface = Surface::CreateSurfaceAsProducer(producer);
     ASSERT_NE(psurface, nullptr);
 
-    auto id = screenManager->
-        CreateVirtualScreen("virtualScreen01", VIRTUAL_SCREEN_WIDTH, VIRTUAL_SCREEN_HEIGHT, psurface);
+    auto id =
+        screenManager->CreateVirtualScreen("virtualScreen01", VIRTUAL_SCREEN_WIDTH, VIRTUAL_SCREEN_HEIGHT, psurface);
     ASSERT_NE(INVALID_SCREEN_ID, id);
 
-    ASSERT_EQ(static_cast<StatusCode>(
-        screenManager->SetVirtualMirrorScreenCanvasRotation(id, true)), true);
+    ASSERT_EQ(static_cast<StatusCode>(screenManager->SetVirtualMirrorScreenCanvasRotation(id, true)), true);
 }
 
 /*
@@ -1901,7 +1899,7 @@ HWTEST_F(RSScreenManagerTest, IsScreenPowerOffTest002, TestSize.Level1)
     ASSERT_NE(nullptr, screenManager);
     OHOS::Rosen::impl::RSScreenManager& screenManagerImpl =
         static_cast<OHOS::Rosen::impl::RSScreenManager&>(*screenManager);
-        
+
     ScreenId id = 1;
     screenManagerImpl.screenPowerStatus_[id] = GraphicDispPowerStatus::GRAPHIC_POWER_STATUS_ON;
     ASSERT_FALSE(screenManager->IsScreenPowerOff(id));

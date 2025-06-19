@@ -30,7 +30,7 @@ constexpr int MIN_PRE_PARSE_NUM = 2; // at least 2 ts frag
 const std::string M3U8_START_TAG = "#EXTM3U";
 const std::string M3U8_END_TAG = "#EXT-X-ENDLIST";
 const std::string M3U8_TS_TAG = "#EXTINF";
-}
+} // namespace
 // StateMachine thread: call plugin SetSource -> call Open
 // StateMachine thread: call plugin GetSeekable -> call GetSeekable
 // PlayListDownload thread: call ParseManifest
@@ -124,8 +124,8 @@ void HlsPlayListDownloader::NotifyListChange()
         while (!currentVariant_->m3u8_->isDecryptKeyReady_) {
             Task::SleepInTask(10); // sleep 10ms
         }
-        callback_->OnSourceKeyChange(currentVariant_->m3u8_->key_, currentVariant_->m3u8_->keyLen_,
-            currentVariant_->m3u8_->iv_);
+        callback_->OnSourceKeyChange(
+            currentVariant_->m3u8_->key_, currentVariant_->m3u8_->keyLen_, currentVariant_->m3u8_->iv_);
     } else {
         MEDIA_LOG_E("Decrypkey is not needed.");
         if (master_ != nullptr) {
@@ -135,7 +135,7 @@ void HlsPlayListDownloader::NotifyListChange()
         }
     }
     playList.reserve(files.size());
-    for (const auto &file: files) {
+    for (const auto& file : files) {
         PlayInfo palyInfo;
         palyInfo.url_ = file->uri_;
         palyInfo.duration_ = file->duration_;
@@ -200,8 +200,7 @@ void HlsPlayListDownloader::PreParseManifest(const std::string& location)
     if (master_ && master_->isSimple_) {
         return;
     }
-    if (playList_.find(M3U8_START_TAG) == std::string::npos ||
-        playList_.find(M3U8_END_TAG) != std::string::npos) {
+    if (playList_.find(M3U8_START_TAG) == std::string::npos || playList_.find(M3U8_END_TAG) != std::string::npos) {
         return;
     }
     int tsNum = 0;
@@ -210,8 +209,8 @@ void HlsPlayListDownloader::PreParseManifest(const std::string& location)
     int lastTsTagIndex = 0;
     std::string tsTag = M3U8_TS_TAG;
     int tsTagSize = static_cast<int>(tsTag.size());
-    while ((tsIndex = static_cast<int>(playList_.find(tsTag, tsIndex))) <
-            static_cast<int>(playList_.length()) && tsIndex != -1) { // -1
+    while ((tsIndex = static_cast<int>(playList_.find(tsTag, tsIndex))) < static_cast<int>(playList_.length()) &&
+           tsIndex != -1) { // -1
         if (tsNum == 0) {
             firstTsTagIndex = tsIndex;
         }
@@ -245,7 +244,7 @@ bool HlsPlayListDownloader::IsBitrateSame(uint32_t bitRate)
 {
     uint32_t maxGap = 0;
     bool isFirstSelect = true;
-    for (const auto &item : master_->variants_) {
+    for (const auto& item : master_->variants_) {
         uint32_t tempGap = (item->bandWidth_ > bitRate) ? (item->bandWidth_ - bitRate) : (bitRate - item->bandWidth_);
         if (isFirstSelect || (tempGap < maxGap)) {
             isFirstSelect = false;
@@ -262,7 +261,7 @@ bool HlsPlayListDownloader::IsBitrateSame(uint32_t bitRate)
 std::vector<uint32_t> HlsPlayListDownloader::GetBitRates()
 {
     std::vector<uint32_t> bitRates;
-    for (const auto &item : master_->variants_) {
+    for (const auto& item : master_->variants_) {
         if (item->bandWidth_) {
             bitRates.push_back(item->bandWidth_);
         }
@@ -272,7 +271,7 @@ std::vector<uint32_t> HlsPlayListDownloader::GetBitRates()
 
 uint32_t HlsPlayListDownloader::GetCurBitrate()
 {
-    if (currentVariant_==nullptr) {
+    if (currentVariant_ == nullptr) {
         return 0;
     }
     return currentVariant_->bandWidth_;
@@ -280,7 +279,7 @@ uint32_t HlsPlayListDownloader::GetCurBitrate()
 
 uint64_t HlsPlayListDownloader::GetCurrentBitRate()
 {
-    if (currentVariant_==nullptr) {
+    if (currentVariant_ == nullptr) {
         return 0;
     }
     MEDIA_LOG_I("HlsPlayListDownloader currentBitrate: " PUBLIC_LOG_D64, currentVariant_->bandWidth_);
@@ -289,7 +288,7 @@ uint64_t HlsPlayListDownloader::GetCurrentBitRate()
 
 int HlsPlayListDownloader::GetVedioWidth()
 {
-    if (currentVariant_==nullptr) {
+    if (currentVariant_ == nullptr) {
         return 0;
     }
     MEDIA_LOG_I("HlsPlayListDownloader currentWidth: " PUBLIC_LOG_D64, currentVariant_->bandWidth_);
@@ -298,7 +297,7 @@ int HlsPlayListDownloader::GetVedioWidth()
 
 int HlsPlayListDownloader::GetVedioHeight()
 {
-    if (currentVariant_==nullptr) {
+    if (currentVariant_ == nullptr) {
         return 0;
     }
     MEDIA_LOG_I("HlsPlayListDownloader currentHeight: " PUBLIC_LOG_D64, currentVariant_->bandWidth_);
@@ -338,7 +337,7 @@ void HlsPlayListDownloader::SetMimeType(const std::string& mimeType)
 {
     mimeType_ = mimeType;
 }
-}
-}
-}
-}
+} // namespace HttpPlugin
+} // namespace Plugins
+} // namespace Media
+} // namespace OHOS

@@ -39,7 +39,7 @@ public:
     {
         auto value = MakeRefPtr<TimePickerLayoutProperty>();
         value->LayoutProperty::UpdateLayoutProperty(DynamicCast<LayoutProperty>(this));
-        value->propLoop_= CloneLoop();
+        value->propLoop_ = CloneLoop();
         value->propDisappearTextStyle_ = CloneDisappearTextStyle();
         value->propTextStyle_ = CloneTextStyle();
         value->propSelectedTextStyle_ = CloneSelectedTextStyle();
@@ -62,13 +62,12 @@ public:
         if (filter.IsFastFilter()) {
             return;
         }
-        json->PutExtAttr("useMilitaryTime",
-            V2::ConvertBoolToString(GetIsUseMilitaryTimeValue(false)).c_str(), filter);
+        json->PutExtAttr("useMilitaryTime", V2::ConvertBoolToString(GetIsUseMilitaryTimeValue(false)).c_str(), filter);
         json->PutExtAttr("loop", V2::ConvertBoolToString(GetLoopValue(true)).c_str(), filter);
         auto disappearFont = JsonUtil::Create(true);
         disappearFont->Put("size", GetDisappearFontSizeValue(Dimension(0)).ToString().c_str());
-        disappearFont->Put("weight", V2::ConvertWrapFontWeightToStirng(
-            GetDisappearWeight().value_or(FontWeight::NORMAL)).c_str());
+        disappearFont->Put(
+            "weight", V2::ConvertWrapFontWeightToStirng(GetDisappearWeight().value_or(FontWeight::NORMAL)).c_str());
         auto disappearTextStyle = JsonUtil::Create(true);
         disappearTextStyle->Put("color", GetDisappearColor().value_or(Color::BLACK).ColorToString().c_str());
         disappearTextStyle->Put("font", disappearFont);
@@ -84,16 +83,16 @@ public:
 
         auto selectedFont = JsonUtil::Create(true);
         selectedFont->Put("size", GetSelectedFontSizeValue(Dimension(0)).ToString().c_str());
-        selectedFont->Put("weight", V2::ConvertWrapFontWeightToStirng(
-            GetSelectedWeight().value_or(FontWeight::NORMAL)).c_str());
+        selectedFont->Put(
+            "weight", V2::ConvertWrapFontWeightToStirng(GetSelectedWeight().value_or(FontWeight::NORMAL)).c_str());
         auto selectedTextStyle = JsonUtil::Create(true);
         selectedTextStyle->Put("color", GetSelectedColor().value_or(Color::BLACK).ColorToString().c_str());
         selectedTextStyle->Put("font", selectedFont);
         json->PutExtAttr("selectedTextStyle", selectedTextStyle, filter);
 
         auto options = JsonUtil::Create(true);
-        options->Put("hour", TimeFormat::GetHourFormat(
-            GetPrefixHourValue(0), GetIsUseMilitaryTimeValue(false)).c_str());
+        options->Put(
+            "hour", TimeFormat::GetHourFormat(GetPrefixHourValue(0), GetIsUseMilitaryTimeValue(false)).c_str());
         options->Put("minute", TimeFormat::GetMinuteFormat(GetPrefixMinuteValue(0)).c_str());
         if (GetPrefixSecondValue(0) != static_cast<int32_t>(ZeroPrefixType::OFF)) {
             options->Put("second", TimeFormat::GetSecondFormat(GetPrefixSecondValue(0)).c_str());

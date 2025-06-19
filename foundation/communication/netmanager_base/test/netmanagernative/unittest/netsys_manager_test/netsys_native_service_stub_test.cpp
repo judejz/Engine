@@ -39,7 +39,7 @@ static constexpr uint64_t TEST_UID = 1;
 class TestNetDnsResultCallback : public NetDnsResultCallbackStub {
 public:
     TestNetDnsResultCallback() = default;
-    ~TestNetDnsResultCallback() override{};
+    ~TestNetDnsResultCallback() override {};
 
     int32_t OnDnsResultReport(uint32_t size, const std::list<NetDnsResultReport>) override
     {
@@ -50,9 +50,9 @@ public:
 class TestNetDnsHealthCallback : public NetDnsHealthCallbackStub {
 public:
     TestNetDnsHealthCallback() = default;
-    ~TestNetDnsHealthCallback() override{};
+    ~TestNetDnsHealthCallback() override {};
 
-    int32_t OnDnsHealthReport(const NetDnsHealthReport &dnsHealthReport) override
+    int32_t OnDnsHealthReport(const NetDnsHealthReport& dnsHealthReport) override
     {
         return 0;
     }
@@ -61,7 +61,7 @@ public:
 class TestNetsysNativeServiceStub : public NetsysNativeServiceStub {
 public:
     TestNetsysNativeServiceStub() = default;
-    ~TestNetsysNativeServiceStub() override{};
+    ~TestNetsysNativeServiceStub() override {};
 
     int32_t SetInternetPermission(uint32_t uid, uint8_t allow, uint8_t isBroker) override
     {
@@ -69,13 +69,13 @@ public:
     }
 
     int32_t SetResolverConfig(uint16_t netId, uint16_t baseTimeoutMsec, uint8_t retryCount,
-                              const std::vector<std::string> &servers, const std::vector<std::string> &domains) override
+        const std::vector<std::string>& servers, const std::vector<std::string>& domains) override
     {
         return 0;
     }
 
-    int32_t GetResolverConfig(uint16_t netId, std::vector<std::string> &servers, std::vector<std::string> &domains,
-                              uint16_t &baseTimeoutMsec, uint8_t &retryCount) override
+    int32_t GetResolverConfig(uint16_t netId, std::vector<std::string>& servers, std::vector<std::string>& domains,
+        uint16_t& baseTimeoutMsec, uint8_t& retryCount) override
     {
         return 0;
     }
@@ -90,55 +90,55 @@ public:
         return 0;
     }
 
-    int32_t GetAddrInfo(const std::string &hostName, const std::string &serverName, const AddrInfo &hints,
-                        uint16_t netId, std::vector<AddrInfo> &res) override
+    int32_t GetAddrInfo(const std::string& hostName, const std::string& serverName, const AddrInfo& hints,
+        uint16_t netId, std::vector<AddrInfo>& res) override
     {
         return 0;
     }
 
-    int32_t SetInterfaceMtu(const std::string &interfaceName, int mtu) override
+    int32_t SetInterfaceMtu(const std::string& interfaceName, int mtu) override
     {
         return 0;
     }
 
-    int32_t SetTcpBufferSizes(const std::string &tcpBufferSizes) override
+    int32_t SetTcpBufferSizes(const std::string& tcpBufferSizes) override
     {
         return 0;
     }
 
-    int32_t GetInterfaceMtu(const std::string &interfaceName) override
+    int32_t GetInterfaceMtu(const std::string& interfaceName) override
     {
         return 0;
     }
 
-    int32_t RegisterNotifyCallback(sptr<INotifyCallback> &callback) override
+    int32_t RegisterNotifyCallback(sptr<INotifyCallback>& callback) override
     {
         return 0;
     }
 
-    int32_t UnRegisterNotifyCallback(sptr<INotifyCallback> &callback) override
+    int32_t UnRegisterNotifyCallback(sptr<INotifyCallback>& callback) override
     {
         return 0;
     }
 
-    int32_t NetworkAddRoute(int32_t netId, const std::string &interfaceName, const std::string &destination,
-                            const std::string &nextHop) override
+    int32_t NetworkAddRoute(int32_t netId, const std::string& interfaceName, const std::string& destination,
+        const std::string& nextHop) override
     {
         return 0;
     }
 
-    int32_t NetworkRemoveRoute(int32_t netId, const std::string &interfaceName, const std::string &destination,
-                               const std::string &nextHop) override
+    int32_t NetworkRemoveRoute(int32_t netId, const std::string& interfaceName, const std::string& destination,
+        const std::string& nextHop) override
     {
         return 0;
     }
 
-    int32_t NetworkAddRouteParcel(int32_t netId, const RouteInfoParcel &routeInfo) override
+    int32_t NetworkAddRouteParcel(int32_t netId, const RouteInfoParcel& routeInfo) override
     {
         return 0;
     }
 
-    int32_t NetworkRemoveRouteParcel(int32_t netId, const RouteInfoParcel &routeInfo) override
+    int32_t NetworkRemoveRouteParcel(int32_t netId, const RouteInfoParcel& routeInfo) override
     {
         return 0;
     }
@@ -158,14 +158,14 @@ public:
         return 0;
     }
 
-    int32_t GetProcSysNet(int32_t family, int32_t which, const std::string &ifname, const std::string &parameter,
-                          std::string &value) override
+    int32_t GetProcSysNet(int32_t family, int32_t which, const std::string& ifname, const std::string& parameter,
+        std::string& value) override
     {
         return 0;
     }
 
-    int32_t SetProcSysNet(int32_t family, int32_t which, const std::string &ifname, const std::string &parameter,
-                          std::string &value) override
+    int32_t SetProcSysNet(int32_t family, int32_t which, const std::string& ifname, const std::string& parameter,
+        std::string& value) override
     {
         return 0;
     }
@@ -180,50 +180,50 @@ public:
         return 0;
     }
 
-    int32_t NetworkAddUids(int32_t netId, const std::vector<UidRange> &uidRanges) override
+    int32_t NetworkAddUids(int32_t netId, const std::vector<UidRange>& uidRanges) override
     {
         return 0;
     }
 
-    int32_t NetworkDelUids(int32_t netId, const std::vector<UidRange> &uidRanges) override
+    int32_t NetworkDelUids(int32_t netId, const std::vector<UidRange>& uidRanges) override
     {
         return 0;
     }
 
-    int32_t AddInterfaceAddress(const std::string &interfaceName, const std::string &addrString,
-                                int32_t prefixLength) override
+    int32_t AddInterfaceAddress(
+        const std::string& interfaceName, const std::string& addrString, int32_t prefixLength) override
     {
         return 0;
     }
 
-    int32_t DelInterfaceAddress(const std::string &interfaceName, const std::string &addrString,
-                                int32_t prefixLength) override
+    int32_t DelInterfaceAddress(
+        const std::string& interfaceName, const std::string& addrString, int32_t prefixLength) override
     {
         return 0;
     }
 
-    int32_t DelInterfaceAddress(const std::string &interfaceName, const std::string &addrString,
-                                int32_t prefixLength, const std::string &netCapabilities) override
+    int32_t DelInterfaceAddress(const std::string& interfaceName, const std::string& addrString, int32_t prefixLength,
+        const std::string& netCapabilities) override
     {
         return 0;
     }
 
-    int32_t InterfaceSetIpAddress(const std::string &ifaceName, const std::string &ipAddress) override
+    int32_t InterfaceSetIpAddress(const std::string& ifaceName, const std::string& ipAddress) override
     {
         return 0;
     }
 
-    int32_t InterfaceSetIffUp(const std::string &ifaceName) override
+    int32_t InterfaceSetIffUp(const std::string& ifaceName) override
     {
         return 0;
     }
 
-    int32_t NetworkAddInterface(int32_t netId, const std::string &iface, NetBearType netBearerType) override
+    int32_t NetworkAddInterface(int32_t netId, const std::string& iface, NetBearType netBearerType) override
     {
         return 0;
     }
 
-    int32_t NetworkRemoveInterface(int32_t netId, const std::string &iface) override
+    int32_t NetworkRemoveInterface(int32_t netId, const std::string& iface) override
     {
         return 0;
     }
@@ -233,8 +233,7 @@ public:
         return 0;
     }
 
-    int32_t CreateVnic(uint16_t mtu, const std::string &tunAddr, int32_t prefix,
-                       const std::set<int32_t> &uids) override
+    int32_t CreateVnic(uint16_t mtu, const std::string& tunAddr, int32_t prefix, const std::set<int32_t>& uids) override
     {
         return 0;
     }
@@ -244,72 +243,72 @@ public:
         return 0;
     }
 
-    int32_t GetFwmarkForNetwork(int32_t netId, MarkMaskParcel &markMaskParcel) override
+    int32_t GetFwmarkForNetwork(int32_t netId, MarkMaskParcel& markMaskParcel) override
     {
         return 0;
     }
 
-    int32_t SetInterfaceConfig(const InterfaceConfigurationParcel &cfg) override
+    int32_t SetInterfaceConfig(const InterfaceConfigurationParcel& cfg) override
     {
         return 0;
     }
 
-    int32_t GetInterfaceConfig(InterfaceConfigurationParcel &cfg) override
+    int32_t GetInterfaceConfig(InterfaceConfigurationParcel& cfg) override
     {
         return 0;
     }
 
-    int32_t InterfaceGetList(std::vector<std::string> &ifaces) override
+    int32_t InterfaceGetList(std::vector<std::string>& ifaces) override
     {
         return 0;
     }
 
-    int32_t StartDhcpClient(const std::string &iface, bool bIpv6) override
+    int32_t StartDhcpClient(const std::string& iface, bool bIpv6) override
     {
         return 0;
     }
 
-    int32_t StopDhcpClient(const std::string &iface, bool bIpv6) override
+    int32_t StopDhcpClient(const std::string& iface, bool bIpv6) override
     {
         return 0;
     }
 
-    int32_t StartDhcpService(const std::string &iface, const std::string &ipv4addr) override
+    int32_t StartDhcpService(const std::string& iface, const std::string& ipv4addr) override
     {
         return 0;
     }
 
-    int32_t StopDhcpService(const std::string &iface) override
+    int32_t StopDhcpService(const std::string& iface) override
     {
         return 0;
     }
 
-    int32_t IpEnableForwarding(const std::string &requestor) override
+    int32_t IpEnableForwarding(const std::string& requestor) override
     {
         return 0;
     }
 
-    int32_t IpDisableForwarding(const std::string &requestor) override
+    int32_t IpDisableForwarding(const std::string& requestor) override
     {
         return 0;
     }
 
-    int32_t EnableNat(const std::string &downstreamIface, const std::string &upstreamIface) override
+    int32_t EnableNat(const std::string& downstreamIface, const std::string& upstreamIface) override
     {
         return 0;
     }
 
-    int32_t DisableNat(const std::string &downstreamIface, const std::string &upstreamIface) override
+    int32_t DisableNat(const std::string& downstreamIface, const std::string& upstreamIface) override
     {
         return 0;
     }
 
-    int32_t IpfwdAddInterfaceForward(const std::string &fromIface, const std::string &toIface) override
+    int32_t IpfwdAddInterfaceForward(const std::string& fromIface, const std::string& toIface) override
     {
         return 0;
     }
 
-    int32_t IpfwdRemoveInterfaceForward(const std::string &fromIface, const std::string &toIface) override
+    int32_t IpfwdRemoveInterfaceForward(const std::string& fromIface, const std::string& toIface) override
     {
         return 0;
     }
@@ -329,7 +328,7 @@ public:
         return 0;
     }
 
-    int32_t BandwidthSetIfaceQuota(const std::string &ifName, int64_t bytes) override
+    int32_t BandwidthSetIfaceQuota(const std::string& ifName, int64_t bytes) override
     {
         return 0;
     }
@@ -344,17 +343,17 @@ public:
         return 0;
     }
 
-    int32_t BandwidthRemoveIfaceQuota(const std::string &ifName) override
+    int32_t BandwidthRemoveIfaceQuota(const std::string& ifName) override
     {
         return 0;
     }
 
-    int32_t FirewallSetUidsAllowedListChain(uint32_t chain, const std::vector<uint32_t> &uids) override
+    int32_t FirewallSetUidsAllowedListChain(uint32_t chain, const std::vector<uint32_t>& uids) override
     {
         return 0;
     }
 
-    int32_t FirewallSetUidsDeniedListChain(uint32_t chain, const std::vector<uint32_t> &uids) override
+    int32_t FirewallSetUidsDeniedListChain(uint32_t chain, const std::vector<uint32_t>& uids) override
     {
         return 0;
     }
@@ -364,7 +363,7 @@ public:
         return 0;
     }
 
-    int32_t FirewallSetUidRule(uint32_t chain, const std::vector<uint32_t> &uids, uint32_t firewallRule) override
+    int32_t FirewallSetUidRule(uint32_t chain, const std::vector<uint32_t>& uids, uint32_t firewallRule) override
     {
         return 0;
     }
@@ -384,28 +383,28 @@ public:
         return 0;
     }
 
-    int32_t GetNetworkSharingTraffic(const std::string &downIface, const std::string &upIface,
-                                     NetworkSharingTraffic &traffic) override
+    int32_t GetNetworkSharingTraffic(
+        const std::string& downIface, const std::string& upIface, NetworkSharingTraffic& traffic) override
     {
         return 0;
     }
 
-    int32_t GetTotalStats(uint64_t &stats, uint32_t type) override
+    int32_t GetTotalStats(uint64_t& stats, uint32_t type) override
     {
         return 0;
     }
 
-    int32_t GetUidStats(uint64_t &stats, uint32_t type, uint32_t uid) override
+    int32_t GetUidStats(uint64_t& stats, uint32_t type, uint32_t uid) override
     {
         return 0;
     }
 
-    int32_t GetIfaceStats(uint64_t &stats, uint32_t type, const std::string &interfaceName) override
+    int32_t GetIfaceStats(uint64_t& stats, uint32_t type, const std::string& interfaceName) override
     {
         return 0;
     }
 
-    int32_t GetAllSimStatsInfo(std::vector<OHOS::NetManagerStandard::NetStatsInfo> &stats) override
+    int32_t GetAllSimStatsInfo(std::vector<OHOS::NetManagerStandard::NetStatsInfo>& stats) override
     {
         return 0;
     }
@@ -415,7 +414,7 @@ public:
         return 0;
     }
 
-    int32_t GetAllStatsInfo(std::vector<OHOS::NetManagerStandard::NetStatsInfo> &stats) override
+    int32_t GetAllStatsInfo(std::vector<OHOS::NetManagerStandard::NetStatsInfo>& stats) override
     {
         return 0;
     }
@@ -425,73 +424,73 @@ public:
         return 0;
     }
 
-    int32_t SetIptablesCommandForRes(const std::string &cmd, std::string &respond, IptablesType ipType) override
+    int32_t SetIptablesCommandForRes(const std::string& cmd, std::string& respond, IptablesType ipType) override
     {
         return 0;
     }
 
-    int32_t NetDiagPingHost(const NetDiagPingOption &pingOption, const sptr<INetDiagCallback> &callback) override
+    int32_t NetDiagPingHost(const NetDiagPingOption& pingOption, const sptr<INetDiagCallback>& callback) override
     {
         return 0;
     }
 
-    int32_t NetDiagGetRouteTable(std::list<NetDiagRouteTable> &routeTables) override
+    int32_t NetDiagGetRouteTable(std::list<NetDiagRouteTable>& routeTables) override
     {
         return 0;
     }
 
-    int32_t NetDiagGetSocketsInfo(NetDiagProtocolType socketType, NetDiagSocketsInfo &socketsInfo) override
+    int32_t NetDiagGetSocketsInfo(NetDiagProtocolType socketType, NetDiagSocketsInfo& socketsInfo) override
     {
         return 0;
     }
 
-    int32_t NetDiagGetInterfaceConfig(std::list<NetDiagIfaceConfig> &configs, const std::string &ifaceName) override
+    int32_t NetDiagGetInterfaceConfig(std::list<NetDiagIfaceConfig>& configs, const std::string& ifaceName) override
     {
         return 0;
     }
 
-    int32_t NetDiagUpdateInterfaceConfig(const NetDiagIfaceConfig &config, const std::string &ifaceName,
-                                         bool add) override
+    int32_t NetDiagUpdateInterfaceConfig(
+        const NetDiagIfaceConfig& config, const std::string& ifaceName, bool add) override
     {
         return 0;
     }
 
-    int32_t NetDiagSetInterfaceActiveState(const std::string &ifaceName, bool up) override
+    int32_t NetDiagSetInterfaceActiveState(const std::string& ifaceName, bool up) override
     {
         return 0;
     }
 
-    int32_t AddStaticArp(const std::string &ipAddr, const std::string &macAddr, const std::string &ifName) override
+    int32_t AddStaticArp(const std::string& ipAddr, const std::string& macAddr, const std::string& ifName) override
     {
         return 0;
     }
 
-    int32_t DelStaticArp(const std::string &ipAddr, const std::string &macAddr, const std::string &ifName) override
+    int32_t DelStaticArp(const std::string& ipAddr, const std::string& macAddr, const std::string& ifName) override
     {
         return 0;
     }
 
-    int32_t RegisterDnsResultCallback(const sptr<INetDnsResultCallback> &callback, uint32_t delay) override
+    int32_t RegisterDnsResultCallback(const sptr<INetDnsResultCallback>& callback, uint32_t delay) override
     {
         return 0;
     }
 
-    int32_t UnregisterDnsResultCallback(const sptr<INetDnsResultCallback> &callback) override
+    int32_t UnregisterDnsResultCallback(const sptr<INetDnsResultCallback>& callback) override
     {
         return 0;
     }
 
-    int32_t RegisterDnsHealthCallback(const sptr<INetDnsHealthCallback> &callback) override
+    int32_t RegisterDnsHealthCallback(const sptr<INetDnsHealthCallback>& callback) override
     {
         return 0;
     }
 
-    int32_t UnregisterDnsHealthCallback(const sptr<INetDnsHealthCallback> &callback) override
+    int32_t UnregisterDnsHealthCallback(const sptr<INetDnsHealthCallback>& callback) override
     {
         return 0;
     }
 
-    int32_t GetCookieStats(uint64_t &stats, uint32_t type, uint64_t cookie) override
+    int32_t GetCookieStats(uint64_t& stats, uint32_t type, uint64_t cookie) override
     {
         return 0;
     }
@@ -500,18 +499,18 @@ public:
     {
         return 0;
     }
-    
+
     int32_t UpdateNetworkSharingType(uint32_t type, bool isOpen) override
     {
         return 0;
     }
 
-    int32_t SetIpv6PrivacyExtensions(const std::string &interfaceName, const uint32_t on) override
+    int32_t SetIpv6PrivacyExtensions(const std::string& interfaceName, const uint32_t on) override
     {
         return 0;
     }
 
-    int32_t SetEnableIpv6(const std::string &interfaceName, const uint32_t on) override
+    int32_t SetEnableIpv6(const std::string& interfaceName, const uint32_t on) override
     {
         return 0;
     }
@@ -531,12 +530,12 @@ public:
         return 0;
     }
 
-    int32_t StartClat(const std::string &interfaceName, int32_t netId, const std::string &nat64PrefixStr) override
+    int32_t StartClat(const std::string& interfaceName, int32_t netId, const std::string& nat64PrefixStr) override
     {
         return 0;
     }
 
-    int32_t StopClat(const std::string &interfaceName) override
+    int32_t StopClat(const std::string& interfaceName) override
     {
         return 0;
     }
@@ -546,7 +545,7 @@ public:
         return 0;
     }
 
-    int32_t SetNicTrafficAllowed(const std::vector<std::string> &ifaceNames, bool status) override
+    int32_t SetNicTrafficAllowed(const std::vector<std::string>& ifaceNames, bool status) override
     {
         return 0;
     }
@@ -645,7 +644,7 @@ HWTEST_F(NetsysNativeServiceStubTest, CmdSetResolverConfig003, TestSize.Level1)
     EXPECT_EQ(ret, ERR_NONE);
 }
 
-bool IsDataParemerVaild(MessageParcel &data)
+bool IsDataParemerVaild(MessageParcel& data)
 {
     uint16_t netId = 1001;
     if (!data.WriteInterfaceToken(NetsysNativeServiceStub::GetDescriptor())) {
@@ -1505,7 +1504,7 @@ HWTEST_F(NetsysNativeServiceStubTest, CmdDeleteSimStatsInfoTest001, TestSize.Lev
 
 HWTEST_F(NetsysNativeServiceStubTest, NetsysFreeAddrinfoTest001, TestSize.Level1)
 {
-    addrinfo *ai = nullptr;
+    addrinfo* ai = nullptr;
     int32_t ret = notifyStub_->NetsysFreeAddrinfo(ai);
     EXPECT_EQ(ret, ERR_NONE);
 }
@@ -1847,13 +1846,13 @@ HWTEST_F(NetsysNativeServiceStubTest, CmdSetIpv6PrivacyExtensions001, TestSize.L
 
     MessageParcel data;
     if (!data.WriteInterfaceToken(NetsysNativeServiceStub::GetDescriptor())) {
-    return;
+        return;
     }
     if (!data.WriteString(interface)) {
-    return;
+        return;
     }
     if (!data.WriteUint32(0)) {
-    return;
+        return;
     }
     MessageParcel reply;
     int32_t ret = notifyStub_->CmdSetIpv6PrivacyExtensions(data, reply);
@@ -1950,20 +1949,20 @@ HWTEST_F(NetsysNativeServiceStubTest, CmdCreateVnic001, TestSize.Level1)
     if (!data.WriteUint16(mtu)) {
         return;
     }
- 
+
     if (!data.WriteString(tunAddr)) {
         return;
     }
- 
+
     if (!data.WriteInt32(prefix)) {
         return;
     }
- 
+
     if (!data.WriteInt32(uids.size())) {
         return;
     }
- 
-    for (const auto &uid: uids) {
+
+    for (const auto& uid : uids) {
         if (!data.WriteInt32(uid)) {
             return;
         }

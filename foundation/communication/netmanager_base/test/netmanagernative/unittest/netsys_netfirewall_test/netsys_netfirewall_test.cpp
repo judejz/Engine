@@ -98,7 +98,7 @@ void NetsysNetFirewallTest::TearDown() {}
 
 class TestNetFirewallCallbackStub : public OHOS::NetsysNative::NetFirewallCallbackStub {
 public:
-    int32_t OnIntercept(OHOS::sptr<InterceptRecord> &info)
+    int32_t OnIntercept(OHOS::sptr<InterceptRecord>& info)
     {
         if (!info) {
             return -1;
@@ -122,7 +122,7 @@ HWTEST_F(NetsysNetFirewallTest, NetsysNetFirewallTest001, TestSize.Level0)
 {
     shared_ptr<NetsysBpfNetFirewall> bpfNetFirewall = NetsysBpfNetFirewall::GetInstance();
 
-    OHOS::sptr<OHOS::NetsysNative::INetFirewallCallback> callback = new (nothrow)TestNetFirewallCallbackStub;
+    OHOS::sptr<OHOS::NetsysNative::INetFirewallCallback> callback = new (nothrow) TestNetFirewallCallbackStub;
     int32_t ret = bpfNetFirewall->RegisterCallback(callback);
     EXPECT_EQ(ret, 0);
 

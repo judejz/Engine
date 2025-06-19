@@ -45,7 +45,7 @@ public:
     bool TransferKeyEvent(const KeyEvent& event) override;
     void TransferFocusState(bool isFocus) override;
     void TransferFocusActiveEvent(bool isFocus) override;
-    void Dump(RendererDumpInfo &rendererDumpInfo) override;
+    void Dump(RendererDumpInfo& rendererDumpInfo) override;
     void RegisterErrorEventHandler();
     void FireOnErrorCallback(int32_t code, const std::string& name, const std::string& msg);
     void InitUiContent();
@@ -60,8 +60,8 @@ public:
         Accessibility::AccessibilityElementInfo& output) override;
     bool NotifyExecuteAction(int64_t elementId, const std::map<std::string, std::string>& actionArguments,
         int32_t action, int64_t offset) override;
-    void TransferAccessibilityHoverEvent(float pointX, float pointY, int32_t sourceType, int32_t eventType,
-        int64_t timeMs) override;
+    void TransferAccessibilityHoverEvent(
+        float pointX, float pointY, int32_t sourceType, int32_t eventType, int64_t timeMs) override;
 
 private:
     RefPtr<TaskExecutor> GetTaskExecutor();

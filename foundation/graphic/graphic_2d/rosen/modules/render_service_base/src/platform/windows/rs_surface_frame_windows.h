@@ -39,7 +39,7 @@ private:
 
     void CreateSurface();
 
-    RenderContext *renderContext_ = nullptr;
+    RenderContext* renderContext_ = nullptr;
     std::unique_ptr<uint32_t[]> addr_ = nullptr;
     int32_t width_ = 0;
     int32_t height_ = 0;

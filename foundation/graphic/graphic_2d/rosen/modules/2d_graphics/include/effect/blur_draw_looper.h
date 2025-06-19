@@ -40,16 +40,31 @@ public:
      * @param color offset drawlooper's color.
      * @return A shared pointer to BlurDrawLooper
      */
-    static std::shared_ptr<BlurDrawLooper> CreateBlurDrawLooper(float blurRadius,
-        scalar dx, scalar dy, const Color& color);
+    static std::shared_ptr<BlurDrawLooper> CreateBlurDrawLooper(
+        float blurRadius, scalar dx, scalar dy, const Color& color);
 
     BlurDrawLooper(float blurRadius, scalar dx, scalar dy, const Color& color) noexcept;
 
-    float GetRadius() const { return blurDrawLooperPriv_.blurRadius; }
-    scalar GetXOffset() const { return blurDrawLooperPriv_.dx; }
-    scalar GetYOffset() const { return blurDrawLooperPriv_.dy; }
-    const Color& GetColor() const { return blurDrawLooperPriv_.color; }
-    const std::shared_ptr<MaskFilter>& GetMaskFilter() const { return blurMaskFilter_; }
+    float GetRadius() const
+    {
+        return blurDrawLooperPriv_.blurRadius;
+    }
+    scalar GetXOffset() const
+    {
+        return blurDrawLooperPriv_.dx;
+    }
+    scalar GetYOffset() const
+    {
+        return blurDrawLooperPriv_.dy;
+    }
+    const Color& GetColor() const
+    {
+        return blurDrawLooperPriv_.color;
+    }
+    const std::shared_ptr<MaskFilter>& GetMaskFilter() const
+    {
+        return blurMaskFilter_;
+    }
 
     ~BlurDrawLooper() = default;
 

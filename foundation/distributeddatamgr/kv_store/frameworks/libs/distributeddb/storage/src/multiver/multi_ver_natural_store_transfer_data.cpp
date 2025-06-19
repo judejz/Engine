@@ -21,8 +21,8 @@
 #include "db_errno.h"
 
 namespace DistributedDB {
-int MultiVerNaturalStoreTransferData::SegmentAndTransferValueToHash(const Value &oriValue,
-    std::vector<Value> &partValues) const
+int MultiVerNaturalStoreTransferData::SegmentAndTransferValueToHash(
+    const Value& oriValue, std::vector<Value>& partValues) const
 {
     if (oriValue.size() <= sliceLengthThreshold_) {
         return -E_UNEXPECTED_DATA;

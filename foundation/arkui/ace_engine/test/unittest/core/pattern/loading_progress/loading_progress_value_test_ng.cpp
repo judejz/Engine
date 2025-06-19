@@ -99,12 +99,12 @@ HWTEST_F(LoadingProgressValueTestNg, LoadingProgressValueTest001, TestSize.Level
      * @tc.steps: step3. Make builderFunc
      */
     auto node = [](LoadingProgressConfiguration config) -> RefPtr<FrameNode> {
-                EXPECT_EQ(CHECKED, config.enableloading_);
-                EXPECT_EQ(CHECKED, config.enabled_);
-                RefPtr<FrameNode> child =
-                    AceType::MakeRefPtr<FrameNode>("child", CHILD_NODE_ID, AceType::MakeRefPtr<Pattern>());
-                return child;
-            };
+        EXPECT_EQ(CHECKED, config.enableloading_);
+        EXPECT_EQ(CHECKED, config.enabled_);
+        RefPtr<FrameNode> child =
+            AceType::MakeRefPtr<FrameNode>("child", CHILD_NODE_ID, AceType::MakeRefPtr<Pattern>());
+        return child;
+    };
     /**
      * @tc.steps: step4. Set parameters to pattern builderFunc
      */
@@ -144,12 +144,12 @@ HWTEST_F(LoadingProgressValueTestNg, LoadingProgressValueTest002, TestSize.Level
      * @tc.steps: step3. Make builderFunc
      */
     auto node = [](LoadingProgressConfiguration config) -> RefPtr<FrameNode> {
-                EXPECT_EQ(CHECKED, config.enableloading_);
-                EXPECT_EQ(CHECKED, config.enabled_);
-                RefPtr<FrameNode> child =
-                    AceType::MakeRefPtr<FrameNode>("child", CHILD_NODE_ID, AceType::MakeRefPtr<Pattern>());
-                return child;
-            };
+        EXPECT_EQ(CHECKED, config.enableloading_);
+        EXPECT_EQ(CHECKED, config.enabled_);
+        RefPtr<FrameNode> child =
+            AceType::MakeRefPtr<FrameNode>("child", CHILD_NODE_ID, AceType::MakeRefPtr<Pattern>());
+        return child;
+    };
     /**
      * @tc.steps: step4. Set parameters to pattern builderFunc,
      * do not build node
@@ -189,12 +189,12 @@ HWTEST_F(LoadingProgressValueTestNg, LoadingProgressValueTest003, TestSize.Level
      * @tc.steps: step3. Make builderFunc
      */
     auto node = [](LoadingProgressConfiguration config) -> RefPtr<FrameNode> {
-                EXPECT_EQ(CHECKED, config.enableloading_);
-                EXPECT_EQ(CHECKED, config.enabled_);
-                RefPtr<FrameNode> child =
-                    AceType::MakeRefPtr<FrameNode>("child", CHILD_NODE_ID, AceType::MakeRefPtr<Pattern>());
-                return child;
-            };
+        EXPECT_EQ(CHECKED, config.enableloading_);
+        EXPECT_EQ(CHECKED, config.enabled_);
+        RefPtr<FrameNode> child =
+            AceType::MakeRefPtr<FrameNode>("child", CHILD_NODE_ID, AceType::MakeRefPtr<Pattern>());
+        return child;
+    };
     /**
      * @tc.steps: step4. Set parameters to pattern builderFunc
      */
@@ -237,12 +237,12 @@ HWTEST_F(LoadingProgressValueTestNg, LoadingProgressValueTest004, TestSize.Level
      * @tc.steps: step3. Make builderFunc
      */
     auto node = [](LoadingProgressConfiguration config) -> RefPtr<FrameNode> {
-                EXPECT_EQ(CHECKED, config.enableloading_);
-                EXPECT_EQ(CHECKED, config.enabled_);
-                RefPtr<FrameNode> child =
-                    AceType::MakeRefPtr<FrameNode>("child", CHILD_NODE_ID, AceType::MakeRefPtr<Pattern>());
-                return child;
-            };
+        EXPECT_EQ(CHECKED, config.enableloading_);
+        EXPECT_EQ(CHECKED, config.enabled_);
+        RefPtr<FrameNode> child =
+            AceType::MakeRefPtr<FrameNode>("child", CHILD_NODE_ID, AceType::MakeRefPtr<Pattern>());
+        return child;
+    };
     /**
      * @tc.steps: step4. Set parameters to pattern builderFunc
      */
@@ -285,12 +285,12 @@ HWTEST_F(LoadingProgressValueTestNg, LoadingProgressValueTest005, TestSize.Level
      * @tc.steps: step3. Make builderFunc
      */
     auto node = [](LoadingProgressConfiguration config) -> RefPtr<FrameNode> {
-                EXPECT_EQ(CHECKED, config.enableloading_);
-                EXPECT_EQ(CHECKED, config.enabled_);
-                RefPtr<FrameNode> child =
-                    AceType::MakeRefPtr<FrameNode>("child", CHILD_NODE_ID, AceType::MakeRefPtr<Pattern>());
-                return child;
-            };
+        EXPECT_EQ(CHECKED, config.enableloading_);
+        EXPECT_EQ(CHECKED, config.enabled_);
+        RefPtr<FrameNode> child =
+            AceType::MakeRefPtr<FrameNode>("child", CHILD_NODE_ID, AceType::MakeRefPtr<Pattern>());
+        return child;
+    };
     /**
      * @tc.steps: step4. Set parameters to loadingProgressModelNG builderFunc
      */
@@ -346,12 +346,11 @@ HWTEST_F(LoadingProgressValueTestNg, LoadingProgressValueTest006, TestSize.Level
      * @tc.steps: step3. Make builderFunc
      */
     auto node = [](LoadingProgressConfiguration config) -> RefPtr<FrameNode> {
-                EXPECT_EQ(CHECKED, config.enableloading_);
-                EXPECT_EQ(CHECKED, config.enabled_);
-                RefPtr<FrameNode> child =
-                    AceType::MakeRefPtr<FrameNode>(VALUE, CHILD_NODE_ID, AceType::MakeRefPtr<Pattern>());
-                return child;
-            };
+        EXPECT_EQ(CHECKED, config.enableloading_);
+        EXPECT_EQ(CHECKED, config.enabled_);
+        RefPtr<FrameNode> child = AceType::MakeRefPtr<FrameNode>(VALUE, CHILD_NODE_ID, AceType::MakeRefPtr<Pattern>());
+        return child;
+    };
     /**
      * @tc.steps: step4. Set parameters to pattern builderFunc
      */
@@ -399,12 +398,11 @@ HWTEST_F(LoadingProgressValueTestNg, LoadingProgressValueTest007, TestSize.Level
      * @tc.steps: step3. Make builderFunc
      */
     auto node = [](LoadingProgressConfiguration config) -> RefPtr<FrameNode> {
-                EXPECT_EQ(CHECKED, config.enableloading_);
-                EXPECT_EQ(CHECKED, config.enabled_);
-                RefPtr<FrameNode> child =
-                    AceType::MakeRefPtr<FrameNode>("", CHILD_NODE_ID, AceType::MakeRefPtr<Pattern>());
-                return child;
-            };
+        EXPECT_EQ(CHECKED, config.enableloading_);
+        EXPECT_EQ(CHECKED, config.enabled_);
+        RefPtr<FrameNode> child = AceType::MakeRefPtr<FrameNode>("", CHILD_NODE_ID, AceType::MakeRefPtr<Pattern>());
+        return child;
+    };
     /**
      * @tc.steps: step4. Set parameters to pattern builderFunc
      */
@@ -452,12 +450,11 @@ HWTEST_F(LoadingProgressValueTestNg, LoadingProgressValueTest008, TestSize.Level
      * @tc.steps: step3. Make builderFunc
      */
     auto node = [](LoadingProgressConfiguration config) -> RefPtr<FrameNode> {
-                EXPECT_EQ(CHECKED, config.enableloading_);
-                EXPECT_EQ(CHECKED, config.enabled_);
-                RefPtr<FrameNode> child =
-                    AceType::MakeRefPtr<FrameNode>(VALUE, CHILD_NODE_ID, AceType::MakeRefPtr<Pattern>());
-                return child;
-            };
+        EXPECT_EQ(CHECKED, config.enableloading_);
+        EXPECT_EQ(CHECKED, config.enabled_);
+        RefPtr<FrameNode> child = AceType::MakeRefPtr<FrameNode>(VALUE, CHILD_NODE_ID, AceType::MakeRefPtr<Pattern>());
+        return child;
+    };
     /**
      * @tc.steps: step4. Set parameters to loadingProgressModelNG builderFunc
      */
@@ -513,12 +510,11 @@ HWTEST_F(LoadingProgressValueTestNg, LoadingProgressValueTest009, TestSize.Level
      * @tc.steps: step3. Make builderFunc
      */
     auto node = [](LoadingProgressConfiguration config) -> RefPtr<FrameNode> {
-                EXPECT_EQ(CHECKED, config.enableloading_);
-                EXPECT_EQ(CHECKED, config.enabled_);
-                RefPtr<FrameNode> child =
-                    AceType::MakeRefPtr<FrameNode>("", CHILD_NODE_ID, AceType::MakeRefPtr<Pattern>());
-                return child;
-            };
+        EXPECT_EQ(CHECKED, config.enableloading_);
+        EXPECT_EQ(CHECKED, config.enabled_);
+        RefPtr<FrameNode> child = AceType::MakeRefPtr<FrameNode>("", CHILD_NODE_ID, AceType::MakeRefPtr<Pattern>());
+        return child;
+    };
     /**
      * @tc.steps: step4. Set parameters to loadingProgressModelNG builderFunc
      */
@@ -574,12 +570,11 @@ HWTEST_F(LoadingProgressValueTestNg, LoadingProgressValueTest010, TestSize.Level
      * @tc.steps: step3. Make builderFunc
      */
     auto node = [](LoadingProgressConfiguration config) -> RefPtr<FrameNode> {
-                EXPECT_EQ(CHECKED, config.enableloading_);
-                EXPECT_EQ(CHECKED, config.enabled_);
-                RefPtr<FrameNode> child =
-                    AceType::MakeRefPtr<FrameNode>("child", 1, AceType::MakeRefPtr<Pattern>());
-                return child;
-            };
+        EXPECT_EQ(CHECKED, config.enableloading_);
+        EXPECT_EQ(CHECKED, config.enabled_);
+        RefPtr<FrameNode> child = AceType::MakeRefPtr<FrameNode>("child", 1, AceType::MakeRefPtr<Pattern>());
+        return child;
+    };
     /**
      * @tc.steps: step4. Set parameters to pattern builderFunc
      */
@@ -627,12 +622,12 @@ HWTEST_F(LoadingProgressValueTestNg, LoadingProgressValueTest011, TestSize.Level
      * @tc.steps: step3. Make builderFunc
      */
     auto node = [](LoadingProgressConfiguration config) -> RefPtr<FrameNode> {
-                EXPECT_EQ(CHECKED, config.enableloading_);
-                EXPECT_EQ(CHECKED, config.enabled_);
-                RefPtr<FrameNode> child =
-                    AceType::MakeRefPtr<FrameNode>("child", NEGATIVE_CHILD_NODE_ID, AceType::MakeRefPtr<Pattern>());
-                return child;
-            };
+        EXPECT_EQ(CHECKED, config.enableloading_);
+        EXPECT_EQ(CHECKED, config.enabled_);
+        RefPtr<FrameNode> child =
+            AceType::MakeRefPtr<FrameNode>("child", NEGATIVE_CHILD_NODE_ID, AceType::MakeRefPtr<Pattern>());
+        return child;
+    };
     /**
      * @tc.steps: step4. Set parameters to pattern builderFunc
      */
@@ -680,12 +675,11 @@ HWTEST_F(LoadingProgressValueTestNg, LoadingProgressValueTest012, TestSize.Level
      * @tc.steps: step3. Make builderFunc
      */
     auto node = [](LoadingProgressConfiguration config) -> RefPtr<FrameNode> {
-                EXPECT_EQ(CHECKED, config.enableloading_);
-                EXPECT_EQ(CHECKED, config.enabled_);
-                RefPtr<FrameNode> child =
-                    AceType::MakeRefPtr<FrameNode>("child", 0, AceType::MakeRefPtr<Pattern>());
-                return child;
-            };
+        EXPECT_EQ(CHECKED, config.enableloading_);
+        EXPECT_EQ(CHECKED, config.enabled_);
+        RefPtr<FrameNode> child = AceType::MakeRefPtr<FrameNode>("child", 0, AceType::MakeRefPtr<Pattern>());
+        return child;
+    };
     /**
      * @tc.steps: step4. Set parameters to pattern builderFunc
      */
@@ -733,12 +727,11 @@ HWTEST_F(LoadingProgressValueTestNg, LoadingProgressValueTest013, TestSize.Level
      * @tc.steps: step3. Make builderFunc
      */
     auto node = [](LoadingProgressConfiguration config) -> RefPtr<FrameNode> {
-                EXPECT_EQ(CHECKED, config.enableloading_);
-                EXPECT_EQ(CHECKED, config.enabled_);
-                RefPtr<FrameNode> child =
-                    AceType::MakeRefPtr<FrameNode>("child", BIG_INT, AceType::MakeRefPtr<Pattern>());
-                return child;
-            };
+        EXPECT_EQ(CHECKED, config.enableloading_);
+        EXPECT_EQ(CHECKED, config.enabled_);
+        RefPtr<FrameNode> child = AceType::MakeRefPtr<FrameNode>("child", BIG_INT, AceType::MakeRefPtr<Pattern>());
+        return child;
+    };
     /**
      * @tc.steps: step4. Set parameters to pattern builderFunc
      */
@@ -786,12 +779,12 @@ HWTEST_F(LoadingProgressValueTestNg, LoadingProgressValueTest014, TestSize.Level
      * @tc.steps: step3. Make builderFunc
      */
     auto node = [](LoadingProgressConfiguration config) -> RefPtr<FrameNode> {
-                EXPECT_EQ(CHECKED, config.enableloading_);
-                EXPECT_EQ(CHECKED, config.enabled_);
-                RefPtr<FrameNode> child =
-                    AceType::MakeRefPtr<FrameNode>("child", NEGATIVE_BIG_INT, AceType::MakeRefPtr<Pattern>());
-                return child;
-            };
+        EXPECT_EQ(CHECKED, config.enableloading_);
+        EXPECT_EQ(CHECKED, config.enabled_);
+        RefPtr<FrameNode> child =
+            AceType::MakeRefPtr<FrameNode>("child", NEGATIVE_BIG_INT, AceType::MakeRefPtr<Pattern>());
+        return child;
+    };
     /**
      * @tc.steps: step4. Set parameters to pattern builderFunc
      */

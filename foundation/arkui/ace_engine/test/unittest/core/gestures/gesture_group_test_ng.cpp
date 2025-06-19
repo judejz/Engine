@@ -798,8 +798,8 @@ HWTEST_F(GestureGroupTestNg, GestureGroupGestureGroupTest003, TestSize.Level1)
     gestureProcessor = NG::ViewStackProcessor::GetInstance()->GetOrCreateGestureProcessor();
     auto gestureGroupNG = AceType::DynamicCast<NG::GestureGroup>(gestureProcessor->TopGestureNG());
     std::vector<RefPtr<Gesture>> gestures;
-    RefPtr<LongPressGesture> LongPressGesturePtr = AceType::MakeRefPtr<LongPressGesture>(FINGER_NUMBER,
-        false, LONG_PRESS_DURATION, false, false);
+    RefPtr<LongPressGesture> LongPressGesturePtr =
+        AceType::MakeRefPtr<LongPressGesture>(FINGER_NUMBER, false, LONG_PRESS_DURATION, false, false);
     gestures.push_back(LongPressGesturePtr);
 
     GestureGroup gestureGroup = GestureGroup(GestureMode::Sequence);

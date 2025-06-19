@@ -68,7 +68,7 @@ struct FileInfo {
 };
 
 struct CommonFunc {
-    static unsigned int ConvertCjFlags(unsigned int &flags);
+    static unsigned int ConvertCjFlags(unsigned int& flags);
     static void FsReqCleanup(uv_fs_t* req);
     static std::string GetModeFromFlags(unsigned int flags);
 };
@@ -95,7 +95,7 @@ struct RetDataCArrConflictFiles {
     int code;
     CArrConflictFiles data;
 };
-}
-}
+} // namespace CJSystemapi
+} // namespace OHOS
 
 #endif // OHOS_FILE_FS_UTILS_H

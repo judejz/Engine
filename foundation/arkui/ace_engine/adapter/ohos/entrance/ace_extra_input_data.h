@@ -36,7 +36,7 @@ struct AceExtraInputData {
         auto stamp = std::chrono::duration_cast<std::chrono::milliseconds>(time.time_since_epoch()).count();
         msSinceEpoch = static_cast<uint64_t>(stamp);
     }
-    static void WriteToInput(const std::shared_ptr<MMI::InputEvent>& inputEvent, AceExtraInputData &data);
+    static void WriteToInput(const std::shared_ptr<MMI::InputEvent>& inputEvent, AceExtraInputData& data);
     static void ReadToTouchEvent(const std::shared_ptr<MMI::InputEvent>& inputEvent, TouchEvent& touchEvent);
     static void InsertInterpolatePoints(const TouchEventInfo& info);
 };

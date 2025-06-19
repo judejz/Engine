@@ -78,7 +78,6 @@ constexpr double MOUNT_MENU_FINAL_SCALE = 0.95f;
 constexpr double SEMI_CIRCLE_ANGEL = 90.0f;
 constexpr Dimension PADDING = 4.0_vp;
 
-
 void UpdateFontStyle(RefPtr<MenuLayoutProperty>& menuProperty, RefPtr<MenuItemLayoutProperty>& itemProperty,
     RefPtr<MenuItemPattern>& itemPattern, bool& contentChanged, bool& labelChanged)
 {
@@ -162,8 +161,8 @@ void UpdateMenuItemTextNode(RefPtr<MenuLayoutProperty>& menuProperty, RefPtr<Men
     }
 }
 
-void ShowMenuOpacityAnimation(const RefPtr<MenuTheme>& menuTheme, const RefPtr<RenderContext>& renderContext,
-    int32_t delay)
+void ShowMenuOpacityAnimation(
+    const RefPtr<MenuTheme>& menuTheme, const RefPtr<RenderContext>& renderContext, int32_t delay)
 {
     CHECK_NULL_VOID(menuTheme);
     CHECK_NULL_VOID(renderContext);
@@ -331,8 +330,8 @@ RefPtr<FrameNode> MenuPattern::BuildContentModifierNode(int index)
         return nullptr;
     }
     auto property = selectProperties_[index];
-    MenuItemConfiguration menuItemConfiguration(property.value, property.icon, property.symbolModifier,
-        index, property.selected, property.selectEnable);
+    MenuItemConfiguration menuItemConfiguration(
+        property.value, property.icon, property.symbolModifier, index, property.selected, property.selectEnable);
     return (makeFunc_.value())(menuItemConfiguration);
 }
 
@@ -389,7 +388,7 @@ void MenuPattern::RegisterOnTouch()
 
 void MenuPattern::OnTouchEvent(const TouchEventInfo& info)
 {
-    if (GetInnerMenuCount() > 0 || IsMultiMenu() || IsDesktopMenu()|| IsSelectOverlayCustomMenu()) {
+    if (GetInnerMenuCount() > 0 || IsMultiMenu() || IsDesktopMenu() || IsSelectOverlayCustomMenu()) {
         // not click hide menu for multi menu or select overlay custom menu
         return;
     }
@@ -409,8 +408,8 @@ void MenuPattern::OnTouchEvent(const TouchEventInfo& info)
         if (lastTouchOffset_.has_value() &&
             (touchUpOffset - lastTouchOffset_.value()).GetDistance() <= DEFAULT_CLICK_DISTANCE) {
             auto touchGlobalLocation = info.GetTouches().front().GetGlobalLocation();
-            auto position = OffsetF(static_cast<float>(touchGlobalLocation.GetX()),
-                static_cast<float>(touchGlobalLocation.GetY()));
+            auto position =
+                OffsetF(static_cast<float>(touchGlobalLocation.GetX()), static_cast<float>(touchGlobalLocation.GetY()));
             TAG_LOGI(AceLogTag::ACE_MENU, "will hide menu, position is %{public}s.", position.ToString().c_str());
             HideMenu(true, position);
         }
@@ -643,22 +642,21 @@ void MenuPattern::HideStackMenu() const
     auto wrapper = GetMenuWrapper();
     CHECK_NULL_VOID(wrapper);
     AnimationOption option;
-    option.SetOnFinishEvent(
-        [weak = WeakClaim(RawPtr(wrapper)), subMenuWk = WeakClaim(RawPtr(host))] {
-            auto pipeline = PipelineBase::GetCurrentContext();
-            CHECK_NULL_VOID(pipeline);
-            auto taskExecutor = pipeline->GetTaskExecutor();
-            CHECK_NULL_VOID(taskExecutor);
-            taskExecutor->PostTask(
-                [weak, subMenuWk]() {
-                    auto subMenuNode = subMenuWk.Upgrade();
-                    CHECK_NULL_VOID(subMenuNode);
-                    auto menuWrapper = weak.Upgrade();
-                    CHECK_NULL_VOID(menuWrapper);
-                    menuWrapper->RemoveChild(subMenuNode);
-                    menuWrapper->MarkDirtyNode(PROPERTY_UPDATE_MEASURE_SELF_AND_CHILD);
-                },
-                TaskExecutor::TaskType::UI, "HideStackMenu");
+    option.SetOnFinishEvent([weak = WeakClaim(RawPtr(wrapper)), subMenuWk = WeakClaim(RawPtr(host))] {
+        auto pipeline = PipelineBase::GetCurrentContext();
+        CHECK_NULL_VOID(pipeline);
+        auto taskExecutor = pipeline->GetTaskExecutor();
+        CHECK_NULL_VOID(taskExecutor);
+        taskExecutor->PostTask(
+            [weak, subMenuWk]() {
+                auto subMenuNode = subMenuWk.Upgrade();
+                CHECK_NULL_VOID(subMenuNode);
+                auto menuWrapper = weak.Upgrade();
+                CHECK_NULL_VOID(menuWrapper);
+                menuWrapper->RemoveChild(subMenuNode);
+                menuWrapper->MarkDirtyNode(PROPERTY_UPDATE_MEASURE_SELF_AND_CHILD);
+            },
+            TaskExecutor::TaskType::UI, "HideStackMenu");
     });
     auto menuPattern = AceType::DynamicCast<MenuPattern>(host->GetPattern());
     if (menuPattern) {
@@ -1090,8 +1088,7 @@ void MenuPattern::ShowPreviewMenuAnimation()
 
     renderContext->UpdateTransformScale(VectorF(menuAnimationScale, menuAnimationScale));
 
-    renderContext->UpdatePosition(
-        OffsetT<Dimension>(Dimension(originOffset_.GetX()), Dimension(originOffset_.GetY())));
+    renderContext->UpdatePosition(OffsetT<Dimension>(Dimension(originOffset_.GetX()), Dimension(originOffset_.GetY())));
 
     auto delay = isShowHoverImage_ ? menuTheme->GetHoverImageDelayDuration() : 0;
     ShowMenuOpacityAnimation(menuTheme, renderContext, delay);
@@ -1167,8 +1164,7 @@ void MenuPattern::ShowStackExpandMenu()
     auto outterMenuContext = outterMenu->GetRenderContext();
     CHECK_NULL_VOID(outterMenuContext);
 
-    renderContext->UpdatePosition(
-        OffsetT<Dimension>(Dimension(originOffset.GetX()), Dimension(originOffset.GetY())));
+    renderContext->UpdatePosition(OffsetT<Dimension>(Dimension(originOffset.GetX()), Dimension(originOffset.GetY())));
 
     AnimationOption opacityOption = AnimationOption();
     opacityOption.SetCurve(Curves::FRICTION);
@@ -1197,8 +1193,8 @@ void MenuPattern::ShowStackExpandMenu()
     isSubMenuShow_ = false;
 }
 
-std::pair<OffsetF, OffsetF> MenuPattern::GetMenuOffset(const RefPtr<FrameNode>& outterMenu,
-    bool isNeedRestoreNodeId) const
+std::pair<OffsetF, OffsetF> MenuPattern::GetMenuOffset(
+    const RefPtr<FrameNode>& outterMenu, bool isNeedRestoreNodeId) const
 {
     CHECK_NULL_RETURN(outterMenu, std::make_pair(OffsetF(), OffsetF()));
     auto scroll = outterMenu->GetFirstChild();
@@ -1213,7 +1209,7 @@ std::pair<OffsetF, OffsetF> MenuPattern::GetMenuOffset(const RefPtr<FrameNode>& 
             break;
         }
     }
-    return {menuItemInfo.originOffset, menuItemInfo.endOffset};
+    return { menuItemInfo.originOffset, menuItemInfo.endOffset };
 }
 
 MenuItemInfo MenuPattern::GetInnerMenuOffset(const RefPtr<UINode>& child, bool isNeedRestoreNodeId) const
@@ -1292,8 +1288,8 @@ RefPtr<FrameNode> MenuPattern::GetImageNode(const RefPtr<FrameNode>& host) const
     return image;
 }
 
-void MenuPattern::ShowStackExpandDisappearAnimation(const RefPtr<FrameNode>& menuNode,
-    const RefPtr<FrameNode>& subMenuNode, AnimationOption& option) const
+void MenuPattern::ShowStackExpandDisappearAnimation(
+    const RefPtr<FrameNode>& menuNode, const RefPtr<FrameNode>& subMenuNode, AnimationOption& option) const
 {
     CHECK_NULL_VOID(menuNode);
     CHECK_NULL_VOID(subMenuNode);
@@ -1327,16 +1323,19 @@ void MenuPattern::ShowStackExpandDisappearAnimation(const RefPtr<FrameNode>& men
 
     option.SetCurve(Curves::FRICTION);
     option.SetDuration(STACK_EXPAND_DISAPPEAR_DURATION);
-    AnimationUtils::Animate(option, [menuNode, subMenuNode]() {
-        auto menuContext = menuNode->GetRenderContext();
-        auto subMenuContext = subMenuNode->GetRenderContext();
-        if (subMenuContext) {
-            subMenuContext->UpdateOpacity(0.0f);
-        }
-        if (menuContext) {
-            menuContext->UpdateOpacity(1.0f);
-        }
-    }, option.GetOnFinishEvent());
+    AnimationUtils::Animate(
+        option,
+        [menuNode, subMenuNode]() {
+            auto menuContext = menuNode->GetRenderContext();
+            auto subMenuContext = subMenuNode->GetRenderContext();
+            if (subMenuContext) {
+                subMenuContext->UpdateOpacity(0.0f);
+            }
+            if (menuContext) {
+                menuContext->UpdateOpacity(1.0f);
+            }
+        },
+        option.GetOnFinishEvent());
 }
 
 void MenuPattern::ShowMenuDisappearAnimation()
@@ -1384,8 +1383,9 @@ bool MenuPattern::OnDirtyLayoutWrapperSwap(const RefPtr<LayoutWrapper>& dirty, c
     auto menuProp = DynamicCast<MenuLayoutProperty>(dirty->GetLayoutProperty());
     CHECK_NULL_RETURN(menuProp, false);
     BorderRadiusProperty radius;
-    auto defaultRadius = Container::GreatOrEqualAPITargetVersion(PlatformVersion::VERSION_TWELVE) ?
-        theme->GetMenuDefaultRadius() : theme->GetMenuBorderRadius();
+    auto defaultRadius = Container::GreatOrEqualAPITargetVersion(PlatformVersion::VERSION_TWELVE)
+                             ? theme->GetMenuDefaultRadius()
+                             : theme->GetMenuBorderRadius();
     radius.SetRadius(defaultRadius);
     if (menuProp->GetBorderRadius().has_value()) {
         auto borderRadius = menuProp->GetBorderRadiusValue();
@@ -1406,8 +1406,9 @@ BorderRadiusProperty MenuPattern::CalcIdealBorderRadius(const BorderRadiusProper
     CHECK_NULL_RETURN(pipeline, radius);
     auto theme = pipeline->GetTheme<SelectTheme>();
     CHECK_NULL_RETURN(theme, radius);
-    auto defaultRadius = Container::GreatOrEqualAPITargetVersion(PlatformVersion::VERSION_TWELVE) ?
-        theme->GetMenuDefaultRadius() : theme->GetMenuBorderRadius();
+    auto defaultRadius = Container::GreatOrEqualAPITargetVersion(PlatformVersion::VERSION_TWELVE)
+                             ? theme->GetMenuDefaultRadius()
+                             : theme->GetMenuBorderRadius();
     radius.SetRadius(defaultRadius);
     auto radiusTopLeft = borderRadius.radiusTopLeft.value_or(Dimension()).ConvertToPx();
     auto radiusTopRight = borderRadius.radiusTopRight.value_or(Dimension()).ConvertToPx();
@@ -1641,11 +1642,11 @@ float MenuPattern::GetSelectMenuWidth()
     } else {
         finalWidth = defaultWidth;
     }
-    
+
     if (finalWidth < MIN_SELECT_MENU_WIDTH.ConvertToPx()) {
         finalWidth = defaultWidth;
     }
-    
+
     return finalWidth;
 }
 
@@ -1729,7 +1730,7 @@ RefPtr<UINode> MenuPattern::GetForEachMenuItem(const RefPtr<UINode>& parent, boo
         }
     }
     if (parent->GetTag() == V2::JS_FOR_EACH_ETS_TAG) {
-        auto nextSyntax = next? parent->GetFirstChild(): parent->GetLastChild();
+        auto nextSyntax = next ? parent->GetFirstChild() : parent->GetLastChild();
         CHECK_NULL_RETURN(nextSyntax, nullptr);
         return nextSyntax->GetFirstChild();
     }

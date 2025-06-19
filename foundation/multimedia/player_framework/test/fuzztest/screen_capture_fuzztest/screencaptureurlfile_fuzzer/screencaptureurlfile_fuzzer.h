@@ -33,10 +33,10 @@ class ScreenCaptureUrlFileFuzzer : public TestScreenCapture {
 public:
     ScreenCaptureUrlFileFuzzer();
     ~ScreenCaptureUrlFileFuzzer();
-    bool FuzzScreenCaptureUrlFile(uint8_t *data, size_t size);
+    bool FuzzScreenCaptureUrlFile(uint8_t* data, size_t size);
     std::shared_ptr<TestScreenCapture> screenCapture = nullptr;
 };
 } // namespace Media
-bool FuzzTestScreenCaptureUrlFile(uint8_t *data, size_t size);
+bool FuzzTestScreenCaptureUrlFile(uint8_t* data, size_t size);
 } // namespace OHOS
 #endif

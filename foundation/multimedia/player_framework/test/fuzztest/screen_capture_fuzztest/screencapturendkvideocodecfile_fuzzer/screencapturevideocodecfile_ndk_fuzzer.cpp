@@ -28,54 +28,33 @@ using namespace OHOS;
 using namespace Media;
 
 namespace {
-constexpr OHOS::HiviewDFX::HiLogLabel LABEL = {LOG_CORE, LOG_DOMAIN_SCREENCAPTURE,
-                                               "ScreenCaptureVideoCodecFileNdkFuzzer"};
+constexpr OHOS::HiviewDFX::HiLogLabel LABEL = { LOG_CORE, LOG_DOMAIN_SCREENCAPTURE,
+    "ScreenCaptureVideoCodecFileNdkFuzzer" };
 }
 
 namespace OHOS {
 namespace Media {
-ScreenCaptureVideoCodecFileNdkFuzzer::ScreenCaptureVideoCodecFileNdkFuzzer()
-{
-}
+ScreenCaptureVideoCodecFileNdkFuzzer::ScreenCaptureVideoCodecFileNdkFuzzer() {}
 
-ScreenCaptureVideoCodecFileNdkFuzzer::~ScreenCaptureVideoCodecFileNdkFuzzer()
-{
-}
+ScreenCaptureVideoCodecFileNdkFuzzer::~ScreenCaptureVideoCodecFileNdkFuzzer() {}
 
-void SetConfig(OH_AVScreenCaptureConfig &config)
+void SetConfig(OH_AVScreenCaptureConfig& config)
 {
-    OH_AudioCaptureInfo innerCapInfo = {
-        .audioSampleRate = 48000,
-        .audioChannels = 2,
-        .audioSource = OH_ALL_PLAYBACK
-    };
+    OH_AudioCaptureInfo innerCapInfo = { .audioSampleRate = 48000, .audioChannels = 2, .audioSource = OH_ALL_PLAYBACK };
 
-    OH_AudioEncInfo audioEncInfo = {
-        .audioBitrate = 48000,
-        .audioCodecformat = OH_AudioCodecFormat::OH_AAC_LC
-    };
+    OH_AudioEncInfo audioEncInfo = { .audioBitrate = 48000, .audioCodecformat = OH_AudioCodecFormat::OH_AAC_LC };
 
     OH_VideoCaptureInfo videoCapInfo = {
-        .videoFrameWidth = 720,
-        .videoFrameHeight = 1080,
-        .videoSource = OH_VIDEO_SOURCE_SURFACE_RGBA
+        .videoFrameWidth = 720, .videoFrameHeight = 1080, .videoSource = OH_VIDEO_SOURCE_SURFACE_RGBA
     };
 
     OH_VideoEncInfo videoEncInfo = {
-        .videoCodec = OH_VideoCodecFormat::OH_MPEG4,
-        .videoBitrate = 2000000,
-        .videoFrameRate = 30
+        .videoCodec = OH_VideoCodecFormat::OH_MPEG4, .videoBitrate = 2000000, .videoFrameRate = 30
     };
 
-    OH_AudioInfo audioInfo = {
-        .innerCapInfo = innerCapInfo,
-        .audioEncInfo = audioEncInfo
-    };
+    OH_AudioInfo audioInfo = { .innerCapInfo = innerCapInfo, .audioEncInfo = audioEncInfo };
 
-    OH_VideoInfo videoInfo = {
-        .videoCapInfo = videoCapInfo,
-        .videoEncInfo = videoEncInfo
-    };
+    OH_VideoInfo videoInfo = { .videoCapInfo = videoCapInfo, .videoEncInfo = videoEncInfo };
 
     config = {
         .captureMode = OH_CAPTURE_HOME_SCREEN,
@@ -85,7 +64,7 @@ void SetConfig(OH_AVScreenCaptureConfig &config)
     };
 }
 
-bool ScreenCaptureVideoCodecFileNdkFuzzer::FuzzScreenCaptureVideoCodecFileNdk(uint8_t *data, size_t size)
+bool ScreenCaptureVideoCodecFileNdkFuzzer::FuzzScreenCaptureVideoCodecFileNdk(uint8_t* data, size_t size)
 {
     if (data == nullptr || size < sizeof(int32_t)) {
         return false;
@@ -96,26 +75,19 @@ bool ScreenCaptureVideoCodecFileNdkFuzzer::FuzzScreenCaptureVideoCodecFileNdk(ui
     SetConfig(config);
     constexpr int32_t videoCodecList = 7;
     constexpr uint32_t recorderTime = 3;
-    const OH_VideoCodecFormat videoCodec[videoCodecList] {
-        OH_VIDEO_DEFAULT,
-        OH_H264,
-        OH_H265,
-        OH_MPEG4,
-        OH_VP8,
-        OH_VP9,
-        OH_VIDEO_CODEC_FORMAT_BUTT
-    };
-    int32_t randomNum = abs((*reinterpret_cast<int32_t *>(data)) % (videoCodecList));
+    const OH_VideoCodecFormat videoCodec[videoCodecList] { OH_VIDEO_DEFAULT, OH_H264, OH_H265, OH_MPEG4, OH_VP8, OH_VP9,
+        OH_VIDEO_CODEC_FORMAT_BUTT };
+    int32_t randomNum = abs((*reinterpret_cast<int32_t*>(data)) % (videoCodecList));
     MEDIA_LOGI("FuzzTest ScreenCaptureVideoCodecFileNdkFuzzer randomNum: %{public}d ", randomNum);
 
     config.videoInfo.videoEncInfo.videoCodec = videoCodec[randomNum];
-    
+
     OH_RecorderInfo recorderInfo;
     const std::string screenCaptureRoot = "/data/test/media/";
-    int32_t outputFd = open((screenCaptureRoot + "screen_capture_fuzz_ndk_videocodec_file_01.mp4").c_str(),
-        O_RDWR | O_CREAT, 0777);
+    int32_t outputFd =
+        open((screenCaptureRoot + "screen_capture_fuzz_ndk_videocodec_file_01.mp4").c_str(), O_RDWR | O_CREAT, 0777);
     std::string fileUrl = "fd://" + to_string(outputFd);
-    recorderInfo.url = const_cast<char *>(fileUrl.c_str());
+    recorderInfo.url = const_cast<char*>(fileUrl.c_str());
     recorderInfo.fileFormat = OH_ContainerFormatType::CFT_MPEG_4;
     config.recorderInfo = recorderInfo;
 
@@ -128,7 +100,7 @@ bool ScreenCaptureVideoCodecFileNdkFuzzer::FuzzScreenCaptureVideoCodecFileNdk(ui
 }
 } // namespace Media
 
-bool FuzzTestScreenCaptureVideoCodecFileNdk(uint8_t *data, size_t size)
+bool FuzzTestScreenCaptureVideoCodecFileNdk(uint8_t* data, size_t size)
 {
     if (data == nullptr) {
         return true;
@@ -143,7 +115,7 @@ bool FuzzTestScreenCaptureVideoCodecFileNdk(uint8_t *data, size_t size)
 } // namespace OHOS
 
 /* Fuzzer entry point */
-extern "C" int LLVMFuzzerTestOneInput(uint8_t *data, size_t size)
+extern "C" int LLVMFuzzerTestOneInput(uint8_t* data, size_t size)
 {
     MEDIA_LOGI("FuzzTest ScreenCaptureVideoCodecFileNdkFuzzer start");
     MEDIA_LOGI("FuzzTest ScreenCaptureVideoCodecFileNdkFuzzer data: %{public}d ", *data);

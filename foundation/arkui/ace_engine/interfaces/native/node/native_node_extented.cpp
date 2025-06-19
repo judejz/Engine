@@ -124,8 +124,7 @@ int32_t OH_ArkUI_NodeCustomEvent_GetCustomSpanMeasureInfo(
     return ARKUI_ERROR_CODE_NO_ERROR;
 }
 
-int32_t OH_ArkUI_NodeCustomEvent_SetCustomSpanMetrics(
-    ArkUI_NodeCustomEvent* event, ArkUI_CustomSpanMetrics* metrics)
+int32_t OH_ArkUI_NodeCustomEvent_SetCustomSpanMetrics(ArkUI_NodeCustomEvent* event, ArkUI_CustomSpanMetrics* metrics)
 {
     if (!event || !metrics || !event->event) {
         return ARKUI_ERROR_CODE_PARAM_INVALID;
@@ -135,16 +134,15 @@ int32_t OH_ArkUI_NodeCustomEvent_SetCustomSpanMetrics(
     return ARKUI_ERROR_CODE_NO_ERROR;
 }
 
-int32_t OH_ArkUI_NodeCustomEvent_GetCustomSpanDrawInfo(
-    ArkUI_NodeCustomEvent* event, ArkUI_CustomSpanDrawInfo* info)
+int32_t OH_ArkUI_NodeCustomEvent_GetCustomSpanDrawInfo(ArkUI_NodeCustomEvent* event, ArkUI_CustomSpanDrawInfo* info)
 {
     if (!event || !info || !event->event) {
         return ARKUI_ERROR_CODE_PARAM_INVALID;
     }
-    info->optionsX = event->event->numberData[0].f32; // 0: x offset
-    info->optionsLineTop = event->event->numberData[1].f32; // 1: LineTop value
+    info->optionsX = event->event->numberData[0].f32;          // 0: x offset
+    info->optionsLineTop = event->event->numberData[1].f32;    // 1: LineTop value
     info->optionsLineBottom = event->event->numberData[2].f32; // 2: LineBottom value
-    info->optionsBaseLine = event->event->numberData[3].f32; // 3: BaseLine value
+    info->optionsBaseLine = event->event->numberData[3].f32;   // 3: BaseLine value
     return ARKUI_ERROR_CODE_NO_ERROR;
 }
 
@@ -503,7 +501,6 @@ uint32_t OH_ArkUI_SwiperIndicator_GetSelectedColor(ArkUI_SwiperIndicator* indica
     return indicator->selectedColorValue.value;
 }
 
-
 int32_t OH_ArkUI_SwiperIndicator_SetMaxDisplayCount(ArkUI_SwiperIndicator* indicator, int32_t maxDisplayCount)
 {
     CHECK_NULL_RETURN(indicator, ARKUI_ERROR_CODE_PARAM_INVALID);
@@ -548,8 +545,7 @@ void OH_ArkUI_StyledString_Destroy(ArkUI_StyledString* storage)
     }
     storage->styles = std::stack<void*>();
     storage->items.clear();
-    OH_Drawing_TypographyStyle* paragraphStyle =
-        reinterpret_cast<OH_Drawing_TypographyStyle*>(storage->paragraphStyle);
+    OH_Drawing_TypographyStyle* paragraphStyle = reinterpret_cast<OH_Drawing_TypographyStyle*>(storage->paragraphStyle);
     OH_Drawing_DestroyTypographyStyle(paragraphStyle);
     delete storage;
 }
@@ -607,10 +603,8 @@ void OH_ArkUI_StyledString_AddPlaceholder(ArkUI_StyledString* storage, OH_Drawin
         reinterpret_cast<OH_Drawing_TypographyCreate*>(storage->builder), placeholder);
     ArkUI_SpanItem* spanItem = new ArkUI_SpanItem;
     if (placeholder) {
-        spanItem->placeholder = new OH_Drawing_PlaceholderSpan {
-            placeholder->width, placeholder->height,
-            placeholder->alignment, placeholder->baseline,
-            placeholder->baselineOffset };
+        spanItem->placeholder = new OH_Drawing_PlaceholderSpan { placeholder->width, placeholder->height,
+            placeholder->alignment, placeholder->baseline, placeholder->baselineOffset };
     } else {
         spanItem->placeholder = new OH_Drawing_PlaceholderSpan();
     }

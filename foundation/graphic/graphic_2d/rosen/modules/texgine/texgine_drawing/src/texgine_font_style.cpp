@@ -18,15 +18,11 @@
 namespace OHOS {
 namespace Rosen {
 namespace TextEngine {
-TexgineFontStyle::TexgineFontStyle(): fontStyle_(std::make_shared<RSFontStyle>())
-{
-}
+TexgineFontStyle::TexgineFontStyle() : fontStyle_(std::make_shared<RSFontStyle>()) {}
 
-TexgineFontStyle::TexgineFontStyle(
-    int weight, int width, Slant slant): fontStyle_(
-        std::make_shared<RSFontStyle>(weight, width, static_cast<RSFontStyle::Slant>(slant)))
-{
-}
+TexgineFontStyle::TexgineFontStyle(int weight, int width, Slant slant)
+    : fontStyle_(std::make_shared<RSFontStyle>(weight, width, static_cast<RSFontStyle::Slant>(slant)))
+{}
 
 TexgineFontStyle::TexgineFontStyle(std::shared_ptr<RSFontStyle> style)
 {
@@ -43,7 +39,7 @@ void TexgineFontStyle::SetFontStyle(const std::shared_ptr<RSFontStyle> fontStyle
     fontStyle_ = fontStyle;
 }
 
-void TexgineFontStyle::SetStyle(const RSFontStyle &style)
+void TexgineFontStyle::SetStyle(const RSFontStyle& style)
 {
     if (fontStyle_ == nullptr) {
         return;

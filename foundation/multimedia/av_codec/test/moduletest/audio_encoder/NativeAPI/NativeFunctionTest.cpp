@@ -22,194 +22,192 @@ using namespace testing::ext;
 using namespace OHOS;
 using namespace OHOS::MediaAVCodec;
 
-
 namespace {
-    class NativeFunctionTest : public testing::Test {
-    public:
-        static void SetUpTestCase();
-        static void TearDownTestCase();
-        void SetUp() override;
-        void TearDown() override;
-    };
+class NativeFunctionTest : public testing::Test {
+public:
+    static void SetUpTestCase();
+    static void TearDownTestCase();
+    void SetUp() override;
+    void TearDown() override;
+};
 
-    void NativeFunctionTest::SetUpTestCase() {}
-    void NativeFunctionTest::TearDownTestCase() {}
-    void NativeFunctionTest::SetUp() {}
-    void NativeFunctionTest::TearDown() {}
+void NativeFunctionTest::SetUpTestCase() {}
+void NativeFunctionTest::TearDownTestCase() {}
+void NativeFunctionTest::SetUp() {}
+void NativeFunctionTest::TearDown() {}
 
-    constexpr uint32_t DEFAULT_AAC_TYPE = 1;
-    constexpr int32_t CHANNEL_COUNT_AAC = 2;
-    constexpr int32_t SAMPLE_RATE_AAC = 16000;
-    constexpr int64_t BITS_RATE_AAC = 129000;
-    constexpr int32_t CHANNEL_COUNT_FLAC = 2;
-    constexpr int32_t SAMPLE_RATE_FLAC = 48000;
-    constexpr int64_t BITS_RATE_FLAC = 128000;
-    constexpr int32_t COMPLIANCE_LEVEL = -2;
+constexpr uint32_t DEFAULT_AAC_TYPE = 1;
+constexpr int32_t CHANNEL_COUNT_AAC = 2;
+constexpr int32_t SAMPLE_RATE_AAC = 16000;
+constexpr int64_t BITS_RATE_AAC = 129000;
+constexpr int32_t CHANNEL_COUNT_FLAC = 2;
+constexpr int32_t SAMPLE_RATE_FLAC = 48000;
+constexpr int64_t BITS_RATE_FLAC = 128000;
+constexpr int32_t COMPLIANCE_LEVEL = -2;
 
-    constexpr int32_t CHANNEL_COUNT_MONO = 1;
-    constexpr int32_t CHANNEL_COUNT_STEREO = 2;
-    constexpr int32_t CHANNEL_COUNT_7POINT1 = 8;
+constexpr int32_t CHANNEL_COUNT_MONO = 1;
+constexpr int32_t CHANNEL_COUNT_STEREO = 2;
+constexpr int32_t CHANNEL_COUNT_7POINT1 = 8;
 
-    int32_t testResult[16] = { -1 };
+int32_t testResult[16] = { -1 };
 
-    vector<string> SplitStringFully(const string& str, const string& separator)
-    {
-        vector<string> dest;
-        string substring;
-        string::size_type start = 0;
-        string::size_type index = str.find_first_of(separator, start);
+vector<string> SplitStringFully(const string& str, const string& separator)
+{
+    vector<string> dest;
+    string substring;
+    string::size_type start = 0;
+    string::size_type index = str.find_first_of(separator, start);
 
-        while (index != string::npos) {
-            substring = str.substr(start, index - start);
-            dest.push_back(substring);
-            start = str.find_first_not_of(separator, index);
-            if (start == string::npos) {
-                return dest;
-            }
-
-            index = str.find_first_of(separator, start);
-        }
-        substring = str.substr(start);
+    while (index != string::npos) {
+        substring = str.substr(start, index - start);
         dest.push_back(substring);
+        start = str.find_first_not_of(separator, index);
+        if (start == string::npos) {
+            return dest;
+        }
 
-        return dest;
+        index = str.find_first_of(separator, start);
     }
+    substring = str.substr(start);
+    dest.push_back(substring);
 
-    bool compareFile(string file1, string file2)
-    {
-        string ans1, ans2;
-        int i;
-        (void)freopen(file1.c_str(), "r", stdin);
-        char c;
-        while (scanf_s("%c", &c, 1) != EOF) {
-            ans1 += c;
-        }
-        (void)fclose(stdin);
+    return dest;
+}
 
-        (void)freopen(file2.c_str(), "r", stdin);
-        while (scanf_s("%c", &c, 1) != EOF) {
-            ans2 += c;
-        }
-        (void)fclose(stdin);
-        if (ans1.size() != ans2.size()) {
+bool compareFile(string file1, string file2)
+{
+    string ans1, ans2;
+    int i;
+    (void)freopen(file1.c_str(), "r", stdin);
+    char c;
+    while (scanf_s("%c", &c, 1) != EOF) {
+        ans1 += c;
+    }
+    (void)fclose(stdin);
+
+    (void)freopen(file2.c_str(), "r", stdin);
+    while (scanf_s("%c", &c, 1) != EOF) {
+        ans2 += c;
+    }
+    (void)fclose(stdin);
+    if (ans1.size() != ans2.size()) {
+        return false;
+    }
+    for (i = 0; i < ans1.size(); i++) {
+        if (ans1[i] != ans2[i]) {
             return false;
         }
-        for (i = 0; i < ans1.size(); i++) {
-            if (ans1[i] != ans2[i]) {
-                return false;
-            }
-        }
-        return true;
     }
+    return true;
+}
 
-    OH_AVFormat* getAVFormatByEncoder(string encoderName)
-    {
-        OH_AVFormat* format = OH_AVFormat_Create();
-        if (encoderName == "OH.Media.Codec.Encoder.Audio.AAC") {
-            OH_AVFormat_SetIntValue(format, OH_MD_KEY_AUD_CHANNEL_COUNT, CHANNEL_COUNT_AAC);
-            OH_AVFormat_SetIntValue(format, OH_MD_KEY_AUD_SAMPLE_RATE, SAMPLE_RATE_AAC);
-            OH_AVFormat_SetIntValue(format, OH_MD_KEY_BITS_PER_CODED_SAMPLE, OH_BitsPerSample::SAMPLE_F32LE);
-            OH_AVFormat_SetIntValue(format, OH_MD_KEY_AUDIO_SAMPLE_FORMAT, OH_BitsPerSample::SAMPLE_F32LE);
-            OH_AVFormat_SetLongValue(format, OH_MD_KEY_CHANNEL_LAYOUT, STEREO);
-            OH_AVFormat_SetIntValue(format, OH_MD_KEY_AAC_IS_ADTS, DEFAULT_AAC_TYPE);
-            OH_AVFormat_SetLongValue(format, OH_MD_KEY_BITRATE, BITS_RATE_AAC);
-        } else {
-            OH_AVFormat_SetIntValue(format, OH_MD_KEY_AUD_CHANNEL_COUNT, CHANNEL_COUNT_FLAC);
-            OH_AVFormat_SetIntValue(format, OH_MD_KEY_AUD_SAMPLE_RATE, SAMPLE_RATE_FLAC);
-            OH_AVFormat_SetIntValue(format, OH_MD_KEY_BITS_PER_CODED_SAMPLE, OH_BitsPerSample::SAMPLE_S16LE);
-            OH_AVFormat_SetIntValue(format, OH_MD_KEY_AUDIO_SAMPLE_FORMAT, OH_BitsPerSample::SAMPLE_S16LE);
-            OH_AVFormat_SetLongValue(format, OH_MD_KEY_CHANNEL_LAYOUT, STEREO);
-            OH_AVFormat_SetLongValue(format, OH_MD_KEY_BITRATE, BITS_RATE_FLAC);
-        }
-        return format;
-    }
-
-    void runEncode(string encoderName, string inputFile, string outputFile, int32_t threadId)
-    {
-        AudioEncoderDemo* encoderDemo = new AudioEncoderDemo();
-
-        OH_AVFormat* format = getAVFormatByEncoder(encoderName);
-
-        encoderDemo->NativeRunCase(inputFile, outputFile, encoderName.c_str(), format);
-        
-        OH_AVFormat_Destroy(format);
-        delete encoderDemo;
-
-        testResult[threadId] = AV_ERR_OK;
-    }
-
-    OH_AVFormat* getAVFormatAAC(int32_t channelCount, int32_t sampleRate, int64_t bitrate)
-    {
-        OH_AVFormat* format = OH_AVFormat_Create();
-        OH_AVFormat_SetIntValue(format, OH_MD_KEY_AUD_CHANNEL_COUNT, channelCount);
-        OH_AVFormat_SetIntValue(format, OH_MD_KEY_AUD_SAMPLE_RATE, sampleRate);
+OH_AVFormat* getAVFormatByEncoder(string encoderName)
+{
+    OH_AVFormat* format = OH_AVFormat_Create();
+    if (encoderName == "OH.Media.Codec.Encoder.Audio.AAC") {
+        OH_AVFormat_SetIntValue(format, OH_MD_KEY_AUD_CHANNEL_COUNT, CHANNEL_COUNT_AAC);
+        OH_AVFormat_SetIntValue(format, OH_MD_KEY_AUD_SAMPLE_RATE, SAMPLE_RATE_AAC);
         OH_AVFormat_SetIntValue(format, OH_MD_KEY_BITS_PER_CODED_SAMPLE, OH_BitsPerSample::SAMPLE_F32LE);
         OH_AVFormat_SetIntValue(format, OH_MD_KEY_AUDIO_SAMPLE_FORMAT, OH_BitsPerSample::SAMPLE_F32LE);
-
-        switch (channelCount) {
-            case CHANNEL_COUNT_MONO:
-                OH_AVFormat_SetLongValue(format, OH_MD_KEY_CHANNEL_LAYOUT, MONO);
-                break;
-            case CHANNEL_COUNT_STEREO:
-                OH_AVFormat_SetLongValue(format, OH_MD_KEY_CHANNEL_LAYOUT, STEREO);
-                break;
-            case CHANNEL_COUNT_7POINT1:
-                OH_AVFormat_SetLongValue(format, OH_MD_KEY_CHANNEL_LAYOUT, CH_7POINT1);
-                break;
-            default:
-                OH_AVFormat_SetLongValue(format, OH_MD_KEY_CHANNEL_LAYOUT, UNKNOWN_CHANNEL_LAYOUT);
-                break;
-        }
-
+        OH_AVFormat_SetLongValue(format, OH_MD_KEY_CHANNEL_LAYOUT, STEREO);
         OH_AVFormat_SetIntValue(format, OH_MD_KEY_AAC_IS_ADTS, DEFAULT_AAC_TYPE);
-        OH_AVFormat_SetLongValue(format, OH_MD_KEY_BITRATE, bitrate);
-
-        return format;
+        OH_AVFormat_SetLongValue(format, OH_MD_KEY_BITRATE, BITS_RATE_AAC);
+    } else {
+        OH_AVFormat_SetIntValue(format, OH_MD_KEY_AUD_CHANNEL_COUNT, CHANNEL_COUNT_FLAC);
+        OH_AVFormat_SetIntValue(format, OH_MD_KEY_AUD_SAMPLE_RATE, SAMPLE_RATE_FLAC);
+        OH_AVFormat_SetIntValue(format, OH_MD_KEY_BITS_PER_CODED_SAMPLE, OH_BitsPerSample::SAMPLE_S16LE);
+        OH_AVFormat_SetIntValue(format, OH_MD_KEY_AUDIO_SAMPLE_FORMAT, OH_BitsPerSample::SAMPLE_S16LE);
+        OH_AVFormat_SetLongValue(format, OH_MD_KEY_CHANNEL_LAYOUT, STEREO);
+        OH_AVFormat_SetLongValue(format, OH_MD_KEY_BITRATE, BITS_RATE_FLAC);
     }
-
-
-    OH_AVFormat* getAVFormatFlac(int32_t channelCount, int32_t sampleRate, int32_t sampleFormat, int64_t bitrate)
-    {
-        OH_AVFormat* format = OH_AVFormat_Create();
-        OH_AVFormat_SetIntValue(format, OH_MD_KEY_AUD_CHANNEL_COUNT, channelCount);
-        OH_AVFormat_SetIntValue(format, OH_MD_KEY_AUD_SAMPLE_RATE, sampleRate);
-        OH_AVFormat_SetIntValue(format, OH_MD_KEY_BITS_PER_CODED_SAMPLE, sampleFormat);
-        OH_AVFormat_SetIntValue(format, OH_MD_KEY_AUDIO_SAMPLE_FORMAT, sampleFormat);
-
-        int32_t bitsPerSample;
-        if (sampleFormat == OH_BitsPerSample::SAMPLE_S16LE) {
-            bitsPerSample = S16_BITS_PER_SAMPLE;
-        } else {
-            bitsPerSample = S32_BITS_PER_SAMPLE;
-        }
-
-        int32_t inputBufSize;
-        switch (channelCount) {
-            case CHANNEL_COUNT_MONO:
-                OH_AVFormat_SetLongValue(format, OH_MD_KEY_CHANNEL_LAYOUT, MONO);
-                inputBufSize = COMMON_FLAC_NUM * channelCount * bitsPerSample;
-                break;
-            case CHANNEL_COUNT_STEREO:
-                OH_AVFormat_SetLongValue(format, OH_MD_KEY_CHANNEL_LAYOUT, STEREO);
-                inputBufSize = COMMON_FLAC_NUM * channelCount * bitsPerSample;
-                break;
-            case CHANNEL_COUNT_7POINT1:
-                OH_AVFormat_SetLongValue(format, OH_MD_KEY_CHANNEL_LAYOUT, CH_7POINT1);
-                inputBufSize = COMMON_FLAC_NUM * channelCount * bitsPerSample;
-                break;
-            default:
-                OH_AVFormat_SetLongValue(format, OH_MD_KEY_CHANNEL_LAYOUT, UNKNOWN_CHANNEL_LAYOUT);
-                inputBufSize = COMMON_FLAC_NUM * UNKNOWN_CHANNEL * bitsPerSample;
-                break;
-        }
-
-        OH_AVFormat_SetLongValue(format, OH_MD_KEY_BITRATE, bitrate);
-        OH_AVFormat_SetIntValue(format, OH_MD_KEY_COMPLIANCE_LEVEL, COMPLIANCE_LEVEL);
-        OH_AVFormat_SetIntValue(format, OH_MD_KEY_MAX_INPUT_SIZE, inputBufSize);
-
-        return format;
-    }
+    return format;
 }
+
+void runEncode(string encoderName, string inputFile, string outputFile, int32_t threadId)
+{
+    AudioEncoderDemo* encoderDemo = new AudioEncoderDemo();
+
+    OH_AVFormat* format = getAVFormatByEncoder(encoderName);
+
+    encoderDemo->NativeRunCase(inputFile, outputFile, encoderName.c_str(), format);
+
+    OH_AVFormat_Destroy(format);
+    delete encoderDemo;
+
+    testResult[threadId] = AV_ERR_OK;
+}
+
+OH_AVFormat* getAVFormatAAC(int32_t channelCount, int32_t sampleRate, int64_t bitrate)
+{
+    OH_AVFormat* format = OH_AVFormat_Create();
+    OH_AVFormat_SetIntValue(format, OH_MD_KEY_AUD_CHANNEL_COUNT, channelCount);
+    OH_AVFormat_SetIntValue(format, OH_MD_KEY_AUD_SAMPLE_RATE, sampleRate);
+    OH_AVFormat_SetIntValue(format, OH_MD_KEY_BITS_PER_CODED_SAMPLE, OH_BitsPerSample::SAMPLE_F32LE);
+    OH_AVFormat_SetIntValue(format, OH_MD_KEY_AUDIO_SAMPLE_FORMAT, OH_BitsPerSample::SAMPLE_F32LE);
+
+    switch (channelCount) {
+        case CHANNEL_COUNT_MONO:
+            OH_AVFormat_SetLongValue(format, OH_MD_KEY_CHANNEL_LAYOUT, MONO);
+            break;
+        case CHANNEL_COUNT_STEREO:
+            OH_AVFormat_SetLongValue(format, OH_MD_KEY_CHANNEL_LAYOUT, STEREO);
+            break;
+        case CHANNEL_COUNT_7POINT1:
+            OH_AVFormat_SetLongValue(format, OH_MD_KEY_CHANNEL_LAYOUT, CH_7POINT1);
+            break;
+        default:
+            OH_AVFormat_SetLongValue(format, OH_MD_KEY_CHANNEL_LAYOUT, UNKNOWN_CHANNEL_LAYOUT);
+            break;
+    }
+
+    OH_AVFormat_SetIntValue(format, OH_MD_KEY_AAC_IS_ADTS, DEFAULT_AAC_TYPE);
+    OH_AVFormat_SetLongValue(format, OH_MD_KEY_BITRATE, bitrate);
+
+    return format;
+}
+
+OH_AVFormat* getAVFormatFlac(int32_t channelCount, int32_t sampleRate, int32_t sampleFormat, int64_t bitrate)
+{
+    OH_AVFormat* format = OH_AVFormat_Create();
+    OH_AVFormat_SetIntValue(format, OH_MD_KEY_AUD_CHANNEL_COUNT, channelCount);
+    OH_AVFormat_SetIntValue(format, OH_MD_KEY_AUD_SAMPLE_RATE, sampleRate);
+    OH_AVFormat_SetIntValue(format, OH_MD_KEY_BITS_PER_CODED_SAMPLE, sampleFormat);
+    OH_AVFormat_SetIntValue(format, OH_MD_KEY_AUDIO_SAMPLE_FORMAT, sampleFormat);
+
+    int32_t bitsPerSample;
+    if (sampleFormat == OH_BitsPerSample::SAMPLE_S16LE) {
+        bitsPerSample = S16_BITS_PER_SAMPLE;
+    } else {
+        bitsPerSample = S32_BITS_PER_SAMPLE;
+    }
+
+    int32_t inputBufSize;
+    switch (channelCount) {
+        case CHANNEL_COUNT_MONO:
+            OH_AVFormat_SetLongValue(format, OH_MD_KEY_CHANNEL_LAYOUT, MONO);
+            inputBufSize = COMMON_FLAC_NUM * channelCount * bitsPerSample;
+            break;
+        case CHANNEL_COUNT_STEREO:
+            OH_AVFormat_SetLongValue(format, OH_MD_KEY_CHANNEL_LAYOUT, STEREO);
+            inputBufSize = COMMON_FLAC_NUM * channelCount * bitsPerSample;
+            break;
+        case CHANNEL_COUNT_7POINT1:
+            OH_AVFormat_SetLongValue(format, OH_MD_KEY_CHANNEL_LAYOUT, CH_7POINT1);
+            inputBufSize = COMMON_FLAC_NUM * channelCount * bitsPerSample;
+            break;
+        default:
+            OH_AVFormat_SetLongValue(format, OH_MD_KEY_CHANNEL_LAYOUT, UNKNOWN_CHANNEL_LAYOUT);
+            inputBufSize = COMMON_FLAC_NUM * UNKNOWN_CHANNEL * bitsPerSample;
+            break;
+    }
+
+    OH_AVFormat_SetLongValue(format, OH_MD_KEY_BITRATE, bitrate);
+    OH_AVFormat_SetIntValue(format, OH_MD_KEY_COMPLIANCE_LEVEL, COMPLIANCE_LEVEL);
+    OH_AVFormat_SetIntValue(format, OH_MD_KEY_MAX_INPUT_SIZE, inputBufSize);
+
+    return format;
+}
+} // namespace
 
 /**
  * @tc.number    : SUB_MULTIMEDIA_AUDIO_ENCODER_FUNCTION_001
@@ -221,16 +219,10 @@ HWTEST_F(NativeFunctionTest, SUB_MULTIMEDIA_AUDIO_ENCODER_FUNCTION_001, TestSize
     AudioEncoderDemo* encoderDemo = new AudioEncoderDemo();
     string encoderName = "OH.Media.Codec.Encoder.Audio.AAC";
 
-    string fileList[] = {
-        "f32le_7350_2_dayuhaitang.pcm",
-        "f32le_16000_2_dayuhaitang.pcm",
-        "f32le_44100_2_dayuhaitang.pcm",
-        "f32le_48000_2_dayuhaitang.pcm",
-        "f32le_96000_2_dayuhaitang.pcm"
-    };
+    string fileList[] = { "f32le_7350_2_dayuhaitang.pcm", "f32le_16000_2_dayuhaitang.pcm",
+        "f32le_44100_2_dayuhaitang.pcm", "f32le_48000_2_dayuhaitang.pcm", "f32le_96000_2_dayuhaitang.pcm" };
 
-    for (int i = 0; i < 5; i++)
-    {
+    for (int i = 0; i < 5; i++) {
         vector<string> dest = SplitStringFully(fileList[i], "_");
         if (dest.size() < 4) {
             cout << "split error !!!" << endl;
@@ -264,17 +256,12 @@ HWTEST_F(NativeFunctionTest, SUB_MULTIMEDIA_AUDIO_ENCODER_FUNCTION_002, TestSize
     AudioEncoderDemo* encoderDemo = new AudioEncoderDemo();
     string encoderName = "OH.Media.Codec.Encoder.Audio.AAC";
 
-    string fileList[] = {
-        "f32le_7350_1_dayuhaitang.pcm",
-        "f32le_16000_2_dayuhaitang.pcm",
-        "f32le_96000_8_dayuhaitang.pcm"
-    };
+    string fileList[] = { "f32le_7350_1_dayuhaitang.pcm", "f32le_16000_2_dayuhaitang.pcm",
+        "f32le_96000_8_dayuhaitang.pcm" };
 
-    for (int i = 0; i < 3; i++)
-    {
+    for (int i = 0; i < 3; i++) {
         vector<string> dest = SplitStringFully(fileList[i], "_");
-        if (dest.size() < 4)
-        {
+        if (dest.size() < 4) {
             cout << "split error !!!" << endl;
             return;
         }
@@ -296,7 +283,6 @@ HWTEST_F(NativeFunctionTest, SUB_MULTIMEDIA_AUDIO_ENCODER_FUNCTION_002, TestSize
     delete encoderDemo;
 }
 
-
 /**
  * @tc.number    : SUB_MULTIMEDIA_AUDIO_ENCODER_FUNCTION_003
  * @tc.name      : aac(different bitrate)
@@ -307,14 +293,12 @@ HWTEST_F(NativeFunctionTest, SUB_MULTIMEDIA_AUDIO_ENCODER_FUNCTION_003, TestSize
     AudioEncoderDemo* encoderDemo = new AudioEncoderDemo();
     string encoderName = "OH.Media.Codec.Encoder.Audio.AAC";
 
-    long bitrateList[] = {32000L, 96000L, 128000L, 256000L, 300000L, 500000L};
+    long bitrateList[] = { 32000L, 96000L, 128000L, 256000L, 300000L, 500000L };
     string inputFile = "f32le_96000_2_dayuhaitang.pcm";
 
-    for (int i = 0; i < 6; i++)
-    {
+    for (int i = 0; i < 6; i++) {
         vector<string> dest = SplitStringFully(inputFile, "_");
-        if (dest.size() < 4)
-        {
+        if (dest.size() < 4) {
             cout << "split error !!!" << endl;
             return;
         }
@@ -335,7 +319,6 @@ HWTEST_F(NativeFunctionTest, SUB_MULTIMEDIA_AUDIO_ENCODER_FUNCTION_003, TestSize
     delete encoderDemo;
 }
 
-
 /**
  * @tc.number    : SUB_MULTIMEDIA_AUDIO_ENCODER_FUNCTION_004
  * @tc.name      : flac(different sample rate)
@@ -346,19 +329,12 @@ HWTEST_F(NativeFunctionTest, SUB_MULTIMEDIA_AUDIO_ENCODER_FUNCTION_004, TestSize
     AudioEncoderDemo* encoderDemo = new AudioEncoderDemo();
     string encoderName = "OH.Media.Codec.Encoder.Audio.Flac";
 
-    string fileList[] = {
-        "s16_8000_2_dayuhaitang.pcm",
-        "s16_16000_2_dayuhaitang.pcm",
-        "s16_44100_2_dayuhaitang.pcm",
-        "s16_48000_2_dayuhaitang.pcm",
-        "s16_96000_2_dayuhaitang.pcm"
-    };
+    string fileList[] = { "s16_8000_2_dayuhaitang.pcm", "s16_16000_2_dayuhaitang.pcm", "s16_44100_2_dayuhaitang.pcm",
+        "s16_48000_2_dayuhaitang.pcm", "s16_96000_2_dayuhaitang.pcm" };
 
-    for (int i = 0; i < 5; i++)
-    {
+    for (int i = 0; i < 5; i++) {
         vector<string> dest = SplitStringFully(fileList[i], "_");
-        if (dest.size() < 4)
-        {
+        if (dest.size() < 4) {
             cout << "split error !!!" << endl;
             return;
         }
@@ -378,7 +354,6 @@ HWTEST_F(NativeFunctionTest, SUB_MULTIMEDIA_AUDIO_ENCODER_FUNCTION_004, TestSize
     delete encoderDemo;
 }
 
-
 /**
  * @tc.number    : SUB_MULTIMEDIA_AUDIO_ENCODER_FUNCTION_005
  * @tc.name      : flac(different sample format)
@@ -389,18 +364,12 @@ HWTEST_F(NativeFunctionTest, SUB_MULTIMEDIA_AUDIO_ENCODER_FUNCTION_005, TestSize
     AudioEncoderDemo* encoderDemo = new AudioEncoderDemo();
     string encoderName = "OH.Media.Codec.Encoder.Audio.Flac";
 
-    string fileList[] = {
-        "s32_8000_2_dayuhaitang.pcm",
-        "s32_16000_2_dayuhaitang.pcm",
-        "s32_44100_2_dayuhaitang.pcm",
-        "s32_48000_2_dayuhaitang.pcm",
-        "s32_96000_2_dayuhaitang.pcm"
-    };
+    string fileList[] = { "s32_8000_2_dayuhaitang.pcm", "s32_16000_2_dayuhaitang.pcm", "s32_44100_2_dayuhaitang.pcm",
+        "s32_48000_2_dayuhaitang.pcm", "s32_96000_2_dayuhaitang.pcm" };
 
     long bitrate = 500000;
 
-    for (int i = 0; i < 5; i++)
-    {
+    for (int i = 0; i < 5; i++) {
         vector<string> dest = SplitStringFully(fileList[i], "_");
         if (dest.size() < 4) {
             cout << "split error !!!" << endl;
@@ -429,7 +398,6 @@ HWTEST_F(NativeFunctionTest, SUB_MULTIMEDIA_AUDIO_ENCODER_FUNCTION_005, TestSize
     delete encoderDemo;
 }
 
-
 /**
  * @tc.number    : SUB_MULTIMEDIA_AUDIO_ENCODER_FUNCTION_006
  * @tc.name      : flac(different channel num)
@@ -440,20 +408,14 @@ HWTEST_F(NativeFunctionTest, SUB_MULTIMEDIA_AUDIO_ENCODER_FUNCTION_006, TestSize
     AudioEncoderDemo* encoderDemo = new AudioEncoderDemo();
     string encoderName = "OH.Media.Codec.Encoder.Audio.Flac";
 
-    string fileList[] = {
-        "s16_8000_1_dayuhaitang.pcm",
-        "s16_48000_1_dayuhaitang.pcm",
-        "s16_48000_2_dayuhaitang.pcm",
-        "s16_48000_8_dayuhaitang.pcm"
-    };
+    string fileList[] = { "s16_8000_1_dayuhaitang.pcm", "s16_48000_1_dayuhaitang.pcm", "s16_48000_2_dayuhaitang.pcm",
+        "s16_48000_8_dayuhaitang.pcm" };
 
     long bitrate = 500000;
 
-    for (int i = 0; i < 4; i++)
-    {
+    for (int i = 0; i < 4; i++) {
         vector<string> dest = SplitStringFully(fileList[i], "_");
-        if (dest.size() < 4)
-        {
+        if (dest.size() < 4) {
             cout << "split error !!!" << endl;
             return;
         }
@@ -534,8 +496,8 @@ HWTEST_F(NativeFunctionTest, SUB_MULTIMEDIA_AUDIO_ENCODER_FUNCTION_008, TestSize
     OH_AVFormat_SetLongValue(format, OH_MD_KEY_CHANNEL_LAYOUT, STEREO);
     OH_AVFormat_SetIntValue(format, OH_MD_KEY_AAC_IS_ADTS, DEFAULT_AAC_TYPE);
     OH_AVFormat_SetLongValue(format, OH_MD_KEY_BITRATE, 129000);
-    OH_AVFormat_SetIntValue(format, OH_MD_KEY_MAX_INPUT_SIZE,
-        COMMON_FLAC_NUM * CHANNEL_COUNT_STEREO * S16_BITS_PER_SAMPLE);
+    OH_AVFormat_SetIntValue(
+        format, OH_MD_KEY_MAX_INPUT_SIZE, COMMON_FLAC_NUM * CHANNEL_COUNT_STEREO * S16_BITS_PER_SAMPLE);
 
     encoderDemo->NativeRunCaseFlush(inputFile, firstOutputFile, secondOutputFile, decoderName.c_str(), format);
 
@@ -600,8 +562,8 @@ HWTEST_F(NativeFunctionTest, SUB_MULTIMEDIA_AUDIO_ENCODER_FUNCTION_010, TestSize
     OH_AVFormat_SetLongValue(format, OH_MD_KEY_CHANNEL_LAYOUT, STEREO);
     OH_AVFormat_SetIntValue(format, OH_MD_KEY_AAC_IS_ADTS, DEFAULT_AAC_TYPE);
     OH_AVFormat_SetLongValue(format, OH_MD_KEY_BITRATE, 129000);
-    OH_AVFormat_SetIntValue(format, OH_MD_KEY_MAX_INPUT_SIZE,
-        COMMON_FLAC_NUM * CHANNEL_COUNT_STEREO * S16_BITS_PER_SAMPLE);
+    OH_AVFormat_SetIntValue(
+        format, OH_MD_KEY_MAX_INPUT_SIZE, COMMON_FLAC_NUM * CHANNEL_COUNT_STEREO * S16_BITS_PER_SAMPLE);
 
     encoderDemo->NativeRunCaseReset(inputFile, firstOutputFile, secondOutputFile, decoderName.c_str(), format);
 
@@ -611,7 +573,6 @@ HWTEST_F(NativeFunctionTest, SUB_MULTIMEDIA_AUDIO_ENCODER_FUNCTION_010, TestSize
     OH_AVFormat_Destroy(format);
     delete encoderDemo;
 }
-
 
 /**
  * @tc.number    : SUB_MULTIMEDIA_AUDIO_ENCODER_FUNCTION_011
@@ -635,8 +596,8 @@ HWTEST_F(NativeFunctionTest, SUB_MULTIMEDIA_AUDIO_ENCODER_FUNCTION_011, TestSize
     OH_AVFormat_SetIntValue(format, OH_MD_KEY_AAC_IS_ADTS, DEFAULT_AAC_TYPE);
     OH_AVFormat_SetLongValue(format, OH_MD_KEY_BITRATE, 129000);
 
-    OH_AVFormat* formatGet = encoderDemo->NativeRunCaseGetOutputDescription(inputFile, outputFile, encoderName.c_str(),
-        format);
+    OH_AVFormat* formatGet =
+        encoderDemo->NativeRunCaseGetOutputDescription(inputFile, outputFile, encoderName.c_str(), format);
     ASSERT_NE(nullptr, formatGet);
 
     int32_t channelNum_Get;
@@ -649,8 +610,8 @@ HWTEST_F(NativeFunctionTest, SUB_MULTIMEDIA_AUDIO_ENCODER_FUNCTION_011, TestSize
     const char* testStr = nullptr;
     OH_AVFormat_GetStringValue(formatGet, OH_MD_KEY_CODEC_MIME, &testStr);
 
-    cout << "channel num is " << channelNum_Get << ", sample rate is " <<
-    sampleRate_Get << ", bitrate is " << bitrate_Get << endl;
+    cout << "channel num is " << channelNum_Get << ", sample rate is " << sampleRate_Get << ", bitrate is "
+         << bitrate_Get << endl;
 
     cout << "OH_MD_KEY_CODEC_MIME is " << testStr << endl;
 
@@ -675,17 +636,14 @@ HWTEST_F(NativeFunctionTest, SUB_MULTIMEDIA_AUDIO_ENCODER_FUNCTION_012, TestSize
 
     string inputFile = "f32le_16000_2_dayuhaitang.pcm";
 
-    for (int32_t i = 0; i < 16; i++)
-    {
+    for (int32_t i = 0; i < 16; i++) {
         string outputFile = "FUNCTION_012_" + to_string(i) + ".aac";
         threadVec.push_back(thread(runEncode, encoderName, inputFile, outputFile, i));
     }
-    for (uint32_t i = 0; i < threadVec.size(); i++)
-    {
+    for (uint32_t i = 0; i < threadVec.size(); i++) {
         threadVec[i].join();
     }
-    for (int32_t i = 0; i < 16; i++)
-    {
+    for (int32_t i = 0; i < 16; i++) {
         ASSERT_EQ(AV_ERR_OK, testResult[i]);
     }
 }
@@ -702,17 +660,14 @@ HWTEST_F(NativeFunctionTest, SUB_MULTIMEDIA_AUDIO_ENCODER_FUNCTION_013, TestSize
 
     string inputFile = "s16_48000_2_dayuhaitang.pcm";
 
-    for (int32_t i = 0; i < 16; i++)
-    {
+    for (int32_t i = 0; i < 16; i++) {
         string outputFile = "FUNCTION_013_" + to_string(i) + ".flac";
         threadVec.push_back(thread(runEncode, encoderName, inputFile, outputFile, i));
     }
-    for (uint32_t i = 0; i < threadVec.size(); i++)
-    {
+    for (uint32_t i = 0; i < threadVec.size(); i++) {
         threadVec[i].join();
     }
-    for (int32_t i = 0; i < 16; i++)
-    {
+    for (int32_t i = 0; i < 16; i++) {
         ASSERT_EQ(AV_ERR_OK, testResult[i]);
     }
 }

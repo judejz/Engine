@@ -38,26 +38,26 @@ constexpr int32_t TWENTY_FOUR = 24;
 constexpr uint32_t FRAME_INTERVAL = 1; // 16666
 constexpr uint8_t H264_NALU_TYPE = 0x1f;
 constexpr uint32_t START_CODE_SIZE = 4;
-constexpr uint8_t START_CODE[START_CODE_SIZE] = {0, 0, 0, 1};
+constexpr uint8_t START_CODE[START_CODE_SIZE] = { 0, 0, 0, 1 };
 constexpr uint8_t SPS = 7;
 constexpr uint8_t PPS = 8;
 
 SHA512_CTX g_ctx;
 unsigned char g_md[SHA512_DIGEST_LENGTH];
 
-void clearIntqueue(std::queue<uint32_t> &q)
+void clearIntqueue(std::queue<uint32_t>& q)
 {
     std::queue<uint32_t> empty;
     swap(empty, q);
 }
 
-void clearBufferqueue(std::queue<AVCodecBufferInfo> &q)
+void clearBufferqueue(std::queue<AVCodecBufferInfo>& q)
 {
     std::queue<AVCodecBufferInfo> empty;
     swap(empty, q);
 }
 
-void clearFlagqueue(std::queue<AVCodecBufferFlag> &q)
+void clearFlagqueue(std::queue<AVCodecBufferFlag>& q)
 {
     std::queue<AVCodecBufferFlag> empty;
     swap(empty, q);
@@ -90,8 +90,8 @@ void VDecInnerCallback::OnInputBufferAvailable(uint32_t index, std::shared_ptr<A
     innersignal_->inCond_.notify_all();
 }
 
-void VDecInnerCallback::OnOutputBufferAvailable(uint32_t index, AVCodecBufferInfo info,
-    AVCodecBufferFlag flag, std::shared_ptr<AVSharedMemory> buffer)
+void VDecInnerCallback::OnOutputBufferAvailable(
+    uint32_t index, AVCodecBufferInfo info, AVCodecBufferFlag flag, std::shared_ptr<AVSharedMemory> buffer)
 {
     cout << "OnOutputBufferAvailable index:" << index << endl;
     unique_lock<mutex> lock(innersignal_->outMutex_);
@@ -117,13 +117,13 @@ int64_t VDecNdkInnerSample::GetSystemTimeUs()
     return nanoTime / NANOS_IN_MICRO;
 }
 
-int32_t VDecNdkInnerSample::CreateByMime(const std::string &mime)
+int32_t VDecNdkInnerSample::CreateByMime(const std::string& mime)
 {
     vdec_ = VideoDecoderFactory::CreateByMime(mime);
     return vdec_ == nullptr ? AVCS_ERR_INVALID_OPERATION : AVCS_ERR_OK;
 }
 
-int32_t VDecNdkInnerSample::CreateByName(const std::string &name)
+int32_t VDecNdkInnerSample::CreateByName(const std::string& name)
 {
     vdec_ = VideoDecoderFactory::CreateByName(name);
     return vdec_ == nullptr ? AVCS_ERR_INVALID_OPERATION : AVCS_ERR_OK;
@@ -202,7 +202,7 @@ int32_t VDecNdkInnerSample::QueueInputBuffer(uint32_t index, AVCodecBufferInfo i
     return vdec_->QueueInputBuffer(index, info, flag);
 }
 
-int32_t VDecNdkInnerSample::GetOutputFormat(Format &format)
+int32_t VDecNdkInnerSample::GetOutputFormat(Format& format)
 {
     return vdec_->GetOutputFormat(format);
 }
@@ -212,7 +212,7 @@ int32_t VDecNdkInnerSample::ReleaseOutputBuffer(uint32_t index)
     return vdec_->ReleaseOutputBuffer(index, false);
 }
 
-int32_t VDecNdkInnerSample::SetParameter(const Format &format)
+int32_t VDecNdkInnerSample::SetParameter(const Format& format)
 {
     return vdec_->SetParameter(format);
 }
@@ -262,7 +262,7 @@ int32_t VDecNdkInnerSample::StartVideoDecoder()
         ReleaseInFile();
         return AVCS_ERR_UNKNOWN;
     }
-    
+
     outputLoop_ = make_unique<thread>(&VDecNdkInnerSample::OutputFunc, this);
     if (outputLoop_ == nullptr) {
         cout << "Failed to create output loop" << endl;
@@ -277,7 +277,7 @@ int32_t VDecNdkInnerSample::StartVideoDecoder()
     return AVCS_ERR_OK;
 }
 
-int32_t VDecNdkInnerSample::RunVideoDecoder(const std::string &codeName)
+int32_t VDecNdkInnerSample::RunVideoDecoder(const std::string& codeName)
 {
     SF_OUTPUT = false;
     int32_t ret = CreateByName(codeName);
@@ -352,7 +352,7 @@ int32_t VDecNdkInnerSample::SendData(uint32_t bufferSize, uint32_t index, std::s
     AVCodecBufferInfo info;
     AVCodecBufferFlag flag;
 
-    uint8_t *fileBuffer = new uint8_t[bufferSize + START_CODE_SIZE];
+    uint8_t* fileBuffer = new uint8_t[bufferSize + START_CODE_SIZE];
     if (fileBuffer == nullptr) {
         cout << "Fatal: no memory" << endl;
         delete[] fileBuffer;
@@ -362,7 +362,7 @@ int32_t VDecNdkInnerSample::SendData(uint32_t bufferSize, uint32_t index, std::s
         cout << "Fatal: memory copy failed" << endl;
     }
 
-    (void)inFile_->read((char *)fileBuffer + START_CODE_SIZE, bufferSize);
+    (void)inFile_->read((char*)fileBuffer + START_CODE_SIZE, bufferSize);
     if ((fileBuffer[START_CODE_SIZE] & H264_NALU_TYPE) == SPS ||
         (fileBuffer[START_CODE_SIZE] & H264_NALU_TYPE) == PPS) {
         flag = AVCODEC_BUFFER_FLAG_CODEC_DATA;
@@ -377,7 +377,7 @@ int32_t VDecNdkInnerSample::SendData(uint32_t bufferSize, uint32_t index, std::s
         return 0;
     }
 
-    uint8_t *avBuffer = buffer->GetBase();
+    uint8_t* avBuffer = buffer->GetBase();
     if (avBuffer == nullptr) {
         cout << "avBuffer == nullptr" << endl;
         inFile_->clear();
@@ -457,7 +457,7 @@ void VDecNdkInnerSample::WaitForEOS()
     if (!AFTER_EOS_DESTORY_CODEC && inputLoop_ && inputLoop_->joinable()) {
         inputLoop_->join();
     }
-        
+
     if (outputLoop_ && outputLoop_->joinable()) {
         outputLoop_->join();
     }
@@ -522,9 +522,7 @@ void VDecNdkInnerSample::OutputFunc()
         }
 
         unique_lock<mutex> lock(signal_->outMutex_);
-        signal_->outCond_.wait(lock, [this]() {
-            return signal_->outIdxQueue_.size() > 0;
-        });
+        signal_->outCond_.wait(lock, [this]() { return signal_->outIdxQueue_.size() > 0; });
 
         if (!isRunning_.load()) {
             break;
@@ -533,7 +531,7 @@ void VDecNdkInnerSample::OutputFunc()
         std::shared_ptr<AVSharedMemory> buffer = signal_->outBufferQueue_.front();
         AVCodecBufferFlag flag = signal_->flagQueue_.front();
         uint32_t index = signal_->outIdxQueue_.front();
-        
+
         signal_->outBufferQueue_.pop();
         signal_->outIdxQueue_.pop();
         signal_->infoQueue_.pop();
@@ -563,15 +561,14 @@ void VDecNdkInnerSample::ProcessOutputData(std::shared_ptr<AVSharedMemory> buffe
     if (!SF_OUTPUT) {
         uint32_t size = buffer->GetSize();
         if (size >= DEFAULT_WIDTH * DEFAULT_HEIGHT * THREE >> 1) {
-            uint8_t *cropBuffer = new uint8_t[size];
-            if (memcpy_s(cropBuffer, size, buffer->GetBase(),
-				            DEFAULT_WIDTH * DEFAULT_HEIGHT) != EOK) {
+            uint8_t* cropBuffer = new uint8_t[size];
+            if (memcpy_s(cropBuffer, size, buffer->GetBase(), DEFAULT_WIDTH * DEFAULT_HEIGHT) != EOK) {
                 cout << "Fatal: memory copy failed Y" << endl;
             }
             // copy UV
             uint32_t uvSize = size - DEFAULT_WIDTH * DEFAULT_HEIGHT;
             if (memcpy_s(cropBuffer + DEFAULT_WIDTH * DEFAULT_HEIGHT, uvSize,
-				            buffer->GetBase() + DEFAULT_WIDTH * DEFAULT_HEIGHT, uvSize) != EOK) {
+                    buffer->GetBase() + DEFAULT_WIDTH * DEFAULT_HEIGHT, uvSize) != EOK) {
                 cout << "Fatal: memory copy failed UV" << endl;
             }
             SHA512_Update(&g_ctx, cropBuffer, DEFAULT_WIDTH * DEFAULT_HEIGHT * THREE >> 1);
@@ -644,11 +641,11 @@ void VDecNdkInnerSample::ReleaseInFile()
     }
 }
 
-bool VDecNdkInnerSample::MdCompare(unsigned char *buffer, int len, const char *source[])
+bool VDecNdkInnerSample::MdCompare(unsigned char* buffer, int len, const char* source[])
 {
     bool result = true;
     for (int i = 0; i < len; i++) {
-        char std[SHA512_DIGEST_LENGTH] = {0};
+        char std[SHA512_DIGEST_LENGTH] = { 0 };
         int re = strcmp(source[i], std);
         if (re != 0) {
             result = false;

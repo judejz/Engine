@@ -34,20 +34,17 @@
 
 namespace DistributedDB {
 namespace {
-void TriggerCloseAutoLaunchConn(const RelationalDBProperties &properties)
+void TriggerCloseAutoLaunchConn(const RelationalDBProperties& properties)
 {
-    static constexpr const char *CLOSE_CONN_TASK = "auto launch close relational connection";
-    (void)RuntimeContext::GetInstance()->ScheduleQueuedTask(
-        std::string(CLOSE_CONN_TASK),
-        [properties] { RuntimeContext::GetInstance()->CloseAutoLaunchConnection(DBTypeInner::DB_RELATION, properties); }
-    );
+    static constexpr const char* CLOSE_CONN_TASK = "auto launch close relational connection";
+    (void)RuntimeContext::GetInstance()->ScheduleQueuedTask(std::string(CLOSE_CONN_TASK), [properties] {
+        RuntimeContext::GetInstance()->CloseAutoLaunchConnection(DBTypeInner::DB_RELATION, properties);
+    });
 }
-}
+} // namespace
 
 RelationalSyncAbleStorage::RelationalSyncAbleStorage(std::shared_ptr<SQLiteSingleRelationalStorageEngine> engine)
-    : storageEngine_(std::move(engine)),
-      reusedHandle_(nullptr),
-      isCachedOption_(false)
+    : storageEngine_(std::move(engine)), reusedHandle_(nullptr), isCachedOption_(false)
 {}
 
 RelationalSyncAbleStorage::~RelationalSyncAbleStorage()
@@ -84,14 +81,14 @@ std::vector<uint8_t> RelationalSyncAbleStorage::GetIdentifier() const
 
 std::vector<uint8_t> RelationalSyncAbleStorage::GetDualTupleIdentifier() const
 {
-    std::string identifier = storageEngine_->GetProperties().GetStringProp(
-        DBProperties::DUAL_TUPLE_IDENTIFIER_DATA, "");
+    std::string identifier =
+        storageEngine_->GetProperties().GetStringProp(DBProperties::DUAL_TUPLE_IDENTIFIER_DATA, "");
     std::vector<uint8_t> identifierVect(identifier.begin(), identifier.end());
     return identifierVect;
 }
 
 // Get the max timestamp of all entries in database.
-void RelationalSyncAbleStorage::GetMaxTimestamp(Timestamp &timestamp) const
+void RelationalSyncAbleStorage::GetMaxTimestamp(Timestamp& timestamp) const
 {
     int errCode = E_OK;
     auto handle = GetHandle(false, errCode, OperatePerm::NORMAL_PERM);
@@ -108,7 +105,7 @@ void RelationalSyncAbleStorage::GetMaxTimestamp(Timestamp &timestamp) const
     return;
 }
 
-int RelationalSyncAbleStorage::GetMaxTimestamp(const std::string &tableName, Timestamp &timestamp) const
+int RelationalSyncAbleStorage::GetMaxTimestamp(const std::string& tableName, Timestamp& timestamp) const
 {
     int errCode = E_OK;
     auto handle = GetHandle(false, errCode, OperatePerm::NORMAL_PERM);
@@ -125,23 +122,23 @@ int RelationalSyncAbleStorage::GetMaxTimestamp(const std::string &tableName, Tim
     return errCode;
 }
 
-SQLiteSingleVerRelationalStorageExecutor *RelationalSyncAbleStorage::GetHandle(bool isWrite, int &errCode,
-    OperatePerm perm) const
+SQLiteSingleVerRelationalStorageExecutor* RelationalSyncAbleStorage::GetHandle(
+    bool isWrite, int& errCode, OperatePerm perm) const
 {
     if (storageEngine_ == nullptr) {
         errCode = -E_INVALID_DB;
         return nullptr;
     }
-    auto handle = static_cast<SQLiteSingleVerRelationalStorageExecutor *>(
-        storageEngine_->FindExecutor(isWrite, perm, errCode));
+    auto handle =
+        static_cast<SQLiteSingleVerRelationalStorageExecutor*>(storageEngine_->FindExecutor(isWrite, perm, errCode));
     if (handle == nullptr) {
         TriggerCloseAutoLaunchConn(storageEngine_->GetProperties());
     }
     return handle;
 }
 
-SQLiteSingleVerRelationalStorageExecutor *RelationalSyncAbleStorage::GetHandleExpectTransaction(bool isWrite,
-    int &errCode, OperatePerm perm) const
+SQLiteSingleVerRelationalStorageExecutor* RelationalSyncAbleStorage::GetHandleExpectTransaction(
+    bool isWrite, int& errCode, OperatePerm perm) const
 {
     if (storageEngine_ == nullptr) {
         errCode = -E_INVALID_DB;
@@ -150,8 +147,8 @@ SQLiteSingleVerRelationalStorageExecutor *RelationalSyncAbleStorage::GetHandleEx
     if (transactionHandle_ != nullptr) {
         return transactionHandle_;
     }
-    auto handle = static_cast<SQLiteSingleVerRelationalStorageExecutor *>(
-        storageEngine_->FindExecutor(isWrite, perm, errCode));
+    auto handle =
+        static_cast<SQLiteSingleVerRelationalStorageExecutor*>(storageEngine_->FindExecutor(isWrite, perm, errCode));
     if (errCode != E_OK) {
         ReleaseHandle(handle);
         handle = nullptr;
@@ -159,12 +156,12 @@ SQLiteSingleVerRelationalStorageExecutor *RelationalSyncAbleStorage::GetHandleEx
     return handle;
 }
 
-void RelationalSyncAbleStorage::ReleaseHandle(SQLiteSingleVerRelationalStorageExecutor *&handle) const
+void RelationalSyncAbleStorage::ReleaseHandle(SQLiteSingleVerRelationalStorageExecutor*& handle) const
 {
     if (storageEngine_ == nullptr) {
         return;
     }
-    StorageExecutor *databaseHandle = handle;
+    StorageExecutor* databaseHandle = handle;
     storageEngine_->Recycle(databaseHandle);
     std::function<void()> listener = nullptr;
     {
@@ -177,7 +174,7 @@ void RelationalSyncAbleStorage::ReleaseHandle(SQLiteSingleVerRelationalStorageEx
 }
 
 // Get meta data associated with the given key.
-int RelationalSyncAbleStorage::GetMetaData(const Key &key, Value &value) const
+int RelationalSyncAbleStorage::GetMetaData(const Key& key, Value& value) const
 {
     if (storageEngine_ == nullptr) {
         return -E_INVALID_DB;
@@ -199,13 +196,13 @@ int RelationalSyncAbleStorage::GetMetaData(const Key &key, Value &value) const
 }
 
 // Put meta data as a key-value entry.
-int RelationalSyncAbleStorage::PutMetaData(const Key &key, const Value &value)
+int RelationalSyncAbleStorage::PutMetaData(const Key& key, const Value& value)
 {
     if (storageEngine_ == nullptr) {
         return -E_INVALID_DB;
     }
     int errCode = E_OK;
-    auto *handle = GetHandle(true, errCode, OperatePerm::NORMAL_PERM);
+    auto* handle = GetHandle(true, errCode, OperatePerm::NORMAL_PERM);
     if (handle == nullptr) {
         return errCode;
     }
@@ -219,20 +216,20 @@ int RelationalSyncAbleStorage::PutMetaData(const Key &key, const Value &value)
     return errCode;
 }
 
-int RelationalSyncAbleStorage::PutMetaData(const Key &key, const Value &value, bool isInTransaction)
+int RelationalSyncAbleStorage::PutMetaData(const Key& key, const Value& value, bool isInTransaction)
 {
     if (storageEngine_ == nullptr) {
         return -E_INVALID_DB;
     }
     int errCode = E_OK;
-    SQLiteSingleVerRelationalStorageExecutor *handle = nullptr;
+    SQLiteSingleVerRelationalStorageExecutor* handle = nullptr;
     std::unique_lock<std::mutex> handLock(reusedHandleMutex_, std::defer_lock);
 
     // try to recycle using the handle
     if (isInTransaction) {
         handLock.lock();
         if (reusedHandle_ != nullptr) {
-            handle = static_cast<SQLiteSingleVerRelationalStorageExecutor *>(reusedHandle_);
+            handle = static_cast<SQLiteSingleVerRelationalStorageExecutor*>(reusedHandle_);
         } else {
             isInTransaction = false;
             handLock.unlock();
@@ -258,12 +255,12 @@ int RelationalSyncAbleStorage::PutMetaData(const Key &key, const Value &value, b
 }
 
 // Delete multiple meta data records in a transaction.
-int RelationalSyncAbleStorage::DeleteMetaData(const std::vector<Key> &keys)
+int RelationalSyncAbleStorage::DeleteMetaData(const std::vector<Key>& keys)
 {
     if (storageEngine_ == nullptr) {
         return -E_INVALID_DB;
     }
-    for (const auto &key : keys) {
+    for (const auto& key : keys) {
         if (key.empty() || key.size() > DBConstant::MAX_KEY_SIZE) {
             return -E_INVALID_ARGS;
         }
@@ -288,7 +285,7 @@ int RelationalSyncAbleStorage::DeleteMetaData(const std::vector<Key> &keys)
 }
 
 // Delete multiple meta data records with key prefix in a transaction.
-int RelationalSyncAbleStorage::DeleteMetaDataByPrefixKey(const Key &keyPrefix) const
+int RelationalSyncAbleStorage::DeleteMetaDataByPrefixKey(const Key& keyPrefix) const
 {
     if (storageEngine_ == nullptr) {
         return -E_INVALID_DB;
@@ -313,13 +310,13 @@ int RelationalSyncAbleStorage::DeleteMetaDataByPrefixKey(const Key &keyPrefix) c
 }
 
 // Get all meta data keys.
-int RelationalSyncAbleStorage::GetAllMetaKeys(std::vector<Key> &keys) const
+int RelationalSyncAbleStorage::GetAllMetaKeys(std::vector<Key>& keys) const
 {
     if (storageEngine_ == nullptr) {
         return -E_INVALID_DB;
     }
     int errCode = E_OK;
-    auto *handle = GetHandle(true, errCode, OperatePerm::NORMAL_PERM);
+    auto* handle = GetHandle(true, errCode, OperatePerm::NORMAL_PERM);
     if (handle == nullptr) {
         return errCode;
     }
@@ -332,15 +329,15 @@ int RelationalSyncAbleStorage::GetAllMetaKeys(std::vector<Key> &keys) const
     return errCode;
 }
 
-const RelationalDBProperties &RelationalSyncAbleStorage::GetDbProperties() const
+const RelationalDBProperties& RelationalSyncAbleStorage::GetDbProperties() const
 {
     return storageEngine_->GetProperties();
 }
 
-static int GetKvEntriesByDataItems(std::vector<SingleVerKvEntry *> &entries, std::vector<DataItem> &dataItems)
+static int GetKvEntriesByDataItems(std::vector<SingleVerKvEntry*>& entries, std::vector<DataItem>& dataItems)
 {
     int errCode = E_OK;
-    for (auto &item : dataItems) {
+    for (auto& item : dataItems) {
         auto entry = new (std::nothrow) GenericSingleVerKvEntry();
         if (entry == nullptr) {
             errCode = -E_OUT_OF_MEMORY;
@@ -354,7 +351,7 @@ static int GetKvEntriesByDataItems(std::vector<SingleVerKvEntry *> &entries, std
     return errCode;
 }
 
-static size_t GetDataItemSerialSize(const DataItem &item, size_t appendLen)
+static size_t GetDataItemSerialSize(const DataItem& item, size_t appendLen)
 {
     // timestamp and local flag: 3 * uint64_t, version(uint32_t), key, value, origin dev and the padding size.
     // the size would not be very large.
@@ -365,8 +362,8 @@ static size_t GetDataItemSerialSize(const DataItem &item, size_t appendLen)
     return dataSize;
 }
 
-static bool CanHoldDeletedData(const std::vector<DataItem> &dataItems, const DataSizeSpecInfo &dataSizeInfo,
-    size_t appendLen)
+static bool CanHoldDeletedData(
+    const std::vector<DataItem>& dataItems, const DataSizeSpecInfo& dataSizeInfo, size_t appendLen)
 {
     bool reachThreshold = (dataItems.size() >= dataSizeInfo.packetSize);
     for (size_t i = 0, blockSize = 0; !reachThreshold && i < dataItems.size(); i++) {
@@ -376,8 +373,8 @@ static bool CanHoldDeletedData(const std::vector<DataItem> &dataItems, const Dat
     return !reachThreshold;
 }
 
-static void ProcessContinueTokenForQuerySync(const std::vector<DataItem> &dataItems, int &errCode,
-    SQLiteSingleVerRelationalContinueToken *&token)
+static void ProcessContinueTokenForQuerySync(
+    const std::vector<DataItem>& dataItems, int& errCode, SQLiteSingleVerRelationalContinueToken*& token)
 {
     if (errCode != -E_UNFINISHED) { // Error happened or get data finished. Token should be cleared.
         delete token;
@@ -400,27 +397,27 @@ static void ProcessContinueTokenForQuerySync(const std::vector<DataItem> &dataIt
  * Caller must ensure that parameter token is valid.
  * If error happened, token will be deleted here.
  */
-int RelationalSyncAbleStorage::GetSyncDataForQuerySync(std::vector<DataItem> &dataItems,
-    SQLiteSingleVerRelationalContinueToken *&token, const DataSizeSpecInfo &dataSizeInfo) const
+int RelationalSyncAbleStorage::GetSyncDataForQuerySync(std::vector<DataItem>& dataItems,
+    SQLiteSingleVerRelationalContinueToken*& token, const DataSizeSpecInfo& dataSizeInfo) const
 {
     if (storageEngine_ == nullptr) {
         return -E_INVALID_DB;
     }
 
     int errCode = E_OK;
-    auto handle = static_cast<SQLiteSingleVerRelationalStorageExecutor *>(storageEngine_->FindExecutor(false,
-        OperatePerm::NORMAL_PERM, errCode));
+    auto handle = static_cast<SQLiteSingleVerRelationalStorageExecutor*>(
+        storageEngine_->FindExecutor(false, OperatePerm::NORMAL_PERM, errCode));
     if (handle == nullptr) {
         goto ERROR;
     }
 
     do {
-        errCode = handle->GetSyncDataByQuery(dataItems,
-            Parcel::GetAppendedLen(),
-            dataSizeInfo,
-            [token](sqlite3 *db, sqlite3_stmt *&queryStmt, sqlite3_stmt *&fullStmt, bool &isGettingDeletedData) {
+        errCode = handle->GetSyncDataByQuery(
+            dataItems, Parcel::GetAppendedLen(), dataSizeInfo,
+            [token](sqlite3* db, sqlite3_stmt*& queryStmt, sqlite3_stmt*& fullStmt, bool& isGettingDeletedData) {
                 return token->GetStatement(db, queryStmt, fullStmt, isGettingDeletedData);
-            }, storageEngine_->GetSchema().GetTable(token->GetQuery().GetTableName()));
+            },
+            storageEngine_->GetSchema().GetTable(token->GetQuery().GetTableName()));
         if (errCode == -E_FINISHED) {
             token->FinishGetData();
             errCode = token->IsGetAllDataFinished() ? E_OK : -E_UNFINISHED;
@@ -438,9 +435,9 @@ ERROR:
 
 // use kv struct data to sync
 // Get the data which would be synced with query condition
-int RelationalSyncAbleStorage::GetSyncData(QueryObject &query, const SyncTimeRange &timeRange,
-    const DataSizeSpecInfo &dataSizeInfo, ContinueToken &continueStmtToken,
-    std::vector<SingleVerKvEntry *> &entries) const
+int RelationalSyncAbleStorage::GetSyncData(QueryObject& query, const SyncTimeRange& timeRange,
+    const DataSizeSpecInfo& dataSizeInfo, ContinueToken& continueStmtToken,
+    std::vector<SingleVerKvEntry*>& entries) const
 {
     if (!timeRange.IsValid()) {
         return -E_INVALID_ARGS;
@@ -456,10 +453,10 @@ int RelationalSyncAbleStorage::GetSyncData(QueryObject &query, const SyncTimeRan
     return GetSyncDataNext(entries, continueStmtToken, dataSizeInfo);
 }
 
-int RelationalSyncAbleStorage::GetSyncDataNext(std::vector<SingleVerKvEntry *> &entries,
-    ContinueToken &continueStmtToken, const DataSizeSpecInfo &dataSizeInfo) const
+int RelationalSyncAbleStorage::GetSyncDataNext(std::vector<SingleVerKvEntry*>& entries,
+    ContinueToken& continueStmtToken, const DataSizeSpecInfo& dataSizeInfo) const
 {
-    auto token = static_cast<SQLiteSingleVerRelationalContinueToken *>(continueStmtToken);
+    auto token = static_cast<SQLiteSingleVerRelationalContinueToken*>(continueStmtToken);
     if (!token->CheckValid()) {
         return -E_INVALID_ARGS;
     }
@@ -467,7 +464,7 @@ int RelationalSyncAbleStorage::GetSyncDataNext(std::vector<SingleVerKvEntry *> &
     const auto fieldInfos = schema.GetTable(token->GetQuery().GetTableName()).GetFieldInfos();
     std::vector<std::string> fieldNames;
     fieldNames.reserve(fieldInfos.size());
-    for (const auto &fieldInfo : fieldInfos) { // order by cid
+    for (const auto& fieldInfo : fieldInfos) { // order by cid
         fieldNames.push_back(fieldInfo.GetFieldName());
     }
     token->SetFieldNames(fieldNames);
@@ -490,11 +487,11 @@ int RelationalSyncAbleStorage::GetSyncDataNext(std::vector<SingleVerKvEntry *> &
 }
 
 namespace {
-std::vector<DataItem> ConvertEntries(std::vector<SingleVerKvEntry *> entries)
+std::vector<DataItem> ConvertEntries(std::vector<SingleVerKvEntry*> entries)
 {
     std::vector<DataItem> dataItems;
-    for (const auto &itemEntry : entries) {
-        GenericSingleVerKvEntry *entry = static_cast<GenericSingleVerKvEntry *>(itemEntry);
+    for (const auto& itemEntry : entries) {
+        GenericSingleVerKvEntry* entry = static_cast<GenericSingleVerKvEntry*>(itemEntry);
         if (entry != nullptr) {
             DataItem item;
             item.origDev = entry->GetOrigDevice();
@@ -509,30 +506,30 @@ std::vector<DataItem> ConvertEntries(std::vector<SingleVerKvEntry *> entries)
     }
     return dataItems;
 }
-}
+} // namespace
 
-int RelationalSyncAbleStorage::PutSyncDataWithQuery(const QueryObject &object,
-    const std::vector<SingleVerKvEntry *> &entries, const DeviceID &deviceName)
+int RelationalSyncAbleStorage::PutSyncDataWithQuery(
+    const QueryObject& object, const std::vector<SingleVerKvEntry*>& entries, const DeviceID& deviceName)
 {
     std::vector<DataItem> dataItems = ConvertEntries(entries);
     return PutSyncData(object, dataItems, deviceName);
 }
 
 namespace {
-inline DistributedTableMode GetCollaborationMode(const std::shared_ptr<SQLiteSingleRelationalStorageEngine> &engine)
+inline DistributedTableMode GetCollaborationMode(const std::shared_ptr<SQLiteSingleRelationalStorageEngine>& engine)
 {
     return static_cast<DistributedTableMode>(engine->GetProperties().GetIntProp(
         RelationalDBProperties::DISTRIBUTED_TABLE_MODE, DistributedTableMode::SPLIT_BY_DEVICE));
 }
 
-inline bool IsCollaborationMode(const std::shared_ptr<SQLiteSingleRelationalStorageEngine> &engine)
+inline bool IsCollaborationMode(const std::shared_ptr<SQLiteSingleRelationalStorageEngine>& engine)
 {
     return GetCollaborationMode(engine) == DistributedTableMode::COLLABORATION;
 }
-}
+} // namespace
 
-int RelationalSyncAbleStorage::SaveSyncDataItems(const QueryObject &object, std::vector<DataItem> &dataItems,
-    const std::string &deviceName)
+int RelationalSyncAbleStorage::SaveSyncDataItems(
+    const QueryObject& object, std::vector<DataItem>& dataItems, const std::string& deviceName)
 {
     int errCode = E_OK;
     LOGD("[RelationalSyncAbleStorage::SaveSyncDataItems] Get write handle.");
@@ -551,7 +548,7 @@ int RelationalSyncAbleStorage::SaveSyncDataItems(const QueryObject &object, std:
         remoteSchema.GetTable(query.GetTableName()).GetFieldInfos(), info);
     inserter.SetEntries(dataItems);
 
-    auto *handle = GetHandle(true, errCode, OperatePerm::NORMAL_PERM);
+    auto* handle = GetHandle(true, errCode, OperatePerm::NORMAL_PERM);
     if (handle == nullptr) {
         return errCode;
     }
@@ -573,8 +570,8 @@ int RelationalSyncAbleStorage::SaveSyncDataItems(const QueryObject &object, std:
     return errCode;
 }
 
-int RelationalSyncAbleStorage::PutSyncData(const QueryObject &query, std::vector<DataItem> &dataItems,
-    const std::string &deviceName)
+int RelationalSyncAbleStorage::PutSyncData(
+    const QueryObject& query, std::vector<DataItem>& dataItems, const std::string& deviceName)
 {
     if (deviceName.length() > DBConstant::MAX_DEV_LENGTH) {
         LOGW("Device length is invalid for sync put");
@@ -589,10 +586,10 @@ int RelationalSyncAbleStorage::PutSyncData(const QueryObject &query, std::vector
     return errCode;
 }
 
-int RelationalSyncAbleStorage::RemoveDeviceData(const std::string &deviceName, bool isNeedNotify)
+int RelationalSyncAbleStorage::RemoveDeviceData(const std::string& deviceName, bool isNeedNotify)
 {
-    (void) deviceName;
-    (void) isNeedNotify;
+    (void)deviceName;
+    (void)isNeedNotify;
     return -E_NOT_SUPPORT;
 }
 
@@ -601,7 +598,7 @@ RelationalSchemaObject RelationalSyncAbleStorage::GetSchemaInfo() const
     return storageEngine_->GetSchema();
 }
 
-int RelationalSyncAbleStorage::GetSecurityOption(SecurityOption &option) const
+int RelationalSyncAbleStorage::GetSecurityOption(SecurityOption& option) const
 {
     std::lock_guard<std::mutex> autoLock(securityOptionMutex_);
     if (isCachedOption_) {
@@ -617,13 +614,13 @@ int RelationalSyncAbleStorage::GetSecurityOption(SecurityOption &option) const
     return errCode;
 }
 
-void RelationalSyncAbleStorage::NotifyRemotePushFinished(const std::string &deviceId) const
+void RelationalSyncAbleStorage::NotifyRemotePushFinished(const std::string& deviceId) const
 {
     return;
 }
 
 // Get the timestamp when database created or imported
-int RelationalSyncAbleStorage::GetDatabaseCreateTimestamp(Timestamp &outTime) const
+int RelationalSyncAbleStorage::GetDatabaseCreateTimestamp(Timestamp& outTime) const
 {
     return OS::GetCurrentSysTimeInMicrosecond(outTime);
 }
@@ -633,36 +630,36 @@ std::vector<QuerySyncObject> RelationalSyncAbleStorage::GetTablesQuery()
     auto tableNames = storageEngine_->GetSchema().GetTableNames();
     std::vector<QuerySyncObject> queries;
     queries.reserve(tableNames.size());
-    for (const auto &it : tableNames) {
+    for (const auto& it : tableNames) {
         queries.emplace_back(Query::Select(it));
     }
     return queries;
 }
 
-int RelationalSyncAbleStorage::LocalDataChanged(int notifyEvent, std::vector<QuerySyncObject> &queryObj)
+int RelationalSyncAbleStorage::LocalDataChanged(int notifyEvent, std::vector<QuerySyncObject>& queryObj)
 {
-    (void) queryObj;
+    (void)queryObj;
     return -E_NOT_SUPPORT;
 }
 
-int RelationalSyncAbleStorage::InterceptData(std::vector<SingleVerKvEntry *> &entries, const std::string &sourceID,
-    const std::string &targetID, bool isPush) const
+int RelationalSyncAbleStorage::InterceptData(std::vector<SingleVerKvEntry*>& entries, const std::string& sourceID,
+    const std::string& targetID, bool isPush) const
 {
     return E_OK;
 }
 
-int RelationalSyncAbleStorage::CreateDistributedDeviceTable(const std::string &device,
-    const RelationalSyncStrategy &syncStrategy)
+int RelationalSyncAbleStorage::CreateDistributedDeviceTable(
+    const std::string& device, const RelationalSyncStrategy& syncStrategy)
 {
-    auto mode = storageEngine_->GetProperties().GetIntProp(RelationalDBProperties::DISTRIBUTED_TABLE_MODE,
-        DistributedTableMode::SPLIT_BY_DEVICE);
+    auto mode = storageEngine_->GetProperties().GetIntProp(
+        RelationalDBProperties::DISTRIBUTED_TABLE_MODE, DistributedTableMode::SPLIT_BY_DEVICE);
     if (mode != DistributedTableMode::SPLIT_BY_DEVICE) {
         LOGD("No need create device table in COLLABORATION mode.");
         return E_OK;
     }
 
     int errCode = E_OK;
-    auto *handle = GetHandle(true, errCode, OperatePerm::NORMAL_PERM);
+    auto* handle = GetHandle(true, errCode, OperatePerm::NORMAL_PERM);
     if (handle == nullptr) {
         return errCode;
     }
@@ -676,7 +673,7 @@ int RelationalSyncAbleStorage::CreateDistributedDeviceTable(const std::string &d
     }
 
     StoreInfo info = GetStoreInfo();
-    for (const auto &[table, strategy] : syncStrategy) {
+    for (const auto& [table, strategy] : syncStrategy) {
         if (!strategy.permitSync) {
             continue;
         }
@@ -698,7 +695,7 @@ int RelationalSyncAbleStorage::CreateDistributedDeviceTable(const std::string &d
     return errCode;
 }
 
-int RelationalSyncAbleStorage::RegisterSchemaChangedCallback(const std::function<void()> &callback)
+int RelationalSyncAbleStorage::RegisterSchemaChangedCallback(const std::function<void()>& callback)
 {
     std::lock_guard lock(onSchemaChangedMutex_);
     onSchemaChanged_ = callback;
@@ -713,75 +710,79 @@ void RelationalSyncAbleStorage::NotifySchemaChanged()
         onSchemaChanged_();
     }
 }
-int RelationalSyncAbleStorage::GetCompressionAlgo(std::set<CompressAlgorithm> &algorithmSet) const
+int RelationalSyncAbleStorage::GetCompressionAlgo(std::set<CompressAlgorithm>& algorithmSet) const
 {
     algorithmSet.clear();
     DataCompression::GetCompressionAlgo(algorithmSet);
     return E_OK;
 }
 
-int RelationalSyncAbleStorage::RegisterObserverAction(uint64_t connectionId, const StoreObserver *observer,
-    const RelationalObserverAction &action)
+int RelationalSyncAbleStorage::RegisterObserverAction(
+    uint64_t connectionId, const StoreObserver* observer, const RelationalObserverAction& action)
 {
     int errCode = E_OK;
-    TaskHandle handle = ConcurrentAdapter::ScheduleTaskH([this, connectionId, observer, action, &errCode] () mutable {
-        ADAPTER_AUTO_LOCK(lock, dataChangeDeviceMutex_);
-        auto it = dataChangeCallbackMap_.find(connectionId);
-        if (it != dataChangeCallbackMap_.end()) {
-            if (it->second.find(observer) != it->second.end()) {
-                LOGE("obsever already registered");
-                errCode = -E_ALREADY_SET;
-                return;
+    TaskHandle handle = ConcurrentAdapter::ScheduleTaskH(
+        [this, connectionId, observer, action, &errCode]() mutable {
+            ADAPTER_AUTO_LOCK(lock, dataChangeDeviceMutex_);
+            auto it = dataChangeCallbackMap_.find(connectionId);
+            if (it != dataChangeCallbackMap_.end()) {
+                if (it->second.find(observer) != it->second.end()) {
+                    LOGE("obsever already registered");
+                    errCode = -E_ALREADY_SET;
+                    return;
+                }
+                if (it->second.size() >= DBConstant::MAX_OBSERVER_COUNT) {
+                    LOGE("The number of relational observers has been over limit");
+                    errCode = -E_MAX_LIMITS;
+                    return;
+                }
+                it->second[observer] = action;
+            } else {
+                dataChangeCallbackMap_[connectionId][observer] = action;
             }
-            if (it->second.size() >= DBConstant::MAX_OBSERVER_COUNT) {
-                LOGE("The number of relational observers has been over limit");
-                errCode = -E_MAX_LIMITS;
-                return;
-            }
-            it->second[observer] = action;
-        } else {
-            dataChangeCallbackMap_[connectionId][observer] = action;
-        }
-        LOGI("register relational observer ok");
-    }, nullptr, &dataChangeCallbackMap_);
+            LOGI("register relational observer ok");
+        },
+        nullptr, &dataChangeCallbackMap_);
     ADAPTER_WAIT(handle);
     return errCode;
 }
 
-int RelationalSyncAbleStorage::UnRegisterObserverAction(uint64_t connectionId, const StoreObserver *observer)
+int RelationalSyncAbleStorage::UnRegisterObserverAction(uint64_t connectionId, const StoreObserver* observer)
 {
     if (observer == nullptr) {
         EraseDataChangeCallback(connectionId);
         return E_OK;
     }
     int errCode = -E_NOT_FOUND;
-    TaskHandle handle = ConcurrentAdapter::ScheduleTaskH([this, connectionId, observer, &errCode] () mutable {
-        ADAPTER_AUTO_LOCK(lock, dataChangeDeviceMutex_);
-        auto it = dataChangeCallbackMap_.find(connectionId);
-        if (it == dataChangeCallbackMap_.end()) {
-            return;
-        }
-        auto action = it->second.find(observer);
-        if (action == it->second.end()) {
-            return;
-        }
-        it->second.erase(action);
-        LOGI("unregister relational observer.");
-        if (it->second.empty()) {
-            dataChangeCallbackMap_.erase(it);
-            LOGI("observer for this delegate is zero now");
-        }
-        errCode = E_OK;
-    }, nullptr, &dataChangeCallbackMap_);
+    TaskHandle handle = ConcurrentAdapter::ScheduleTaskH(
+        [this, connectionId, observer, &errCode]() mutable {
+            ADAPTER_AUTO_LOCK(lock, dataChangeDeviceMutex_);
+            auto it = dataChangeCallbackMap_.find(connectionId);
+            if (it == dataChangeCallbackMap_.end()) {
+                return;
+            }
+            auto action = it->second.find(observer);
+            if (action == it->second.end()) {
+                return;
+            }
+            it->second.erase(action);
+            LOGI("unregister relational observer.");
+            if (it->second.empty()) {
+                dataChangeCallbackMap_.erase(it);
+                LOGI("observer for this delegate is zero now");
+            }
+            errCode = E_OK;
+        },
+        nullptr, &dataChangeCallbackMap_);
     ADAPTER_WAIT(handle);
     return errCode;
 }
 
 void RelationalSyncAbleStorage::ExecuteDataChangeCallback(
-    const std::pair<uint64_t, std::map<const StoreObserver *, RelationalObserverAction>> &item,
-    const std::string &deviceName, const ChangedData &changedData, bool isChangedData, int &observerCnt)
+    const std::pair<uint64_t, std::map<const StoreObserver*, RelationalObserverAction>>& item,
+    const std::string& deviceName, const ChangedData& changedData, bool isChangedData, int& observerCnt)
 {
-    for (auto &action : item.second) {
+    for (auto& action : item.second) {
         if (action.second == nullptr) {
             continue;
         }
@@ -794,34 +795,35 @@ void RelationalSyncAbleStorage::ExecuteDataChangeCallback(
     }
 }
 
-void RelationalSyncAbleStorage::TriggerObserverAction(const std::string &deviceName,
-    ChangedData &&changedData, bool isChangedData)
+void RelationalSyncAbleStorage::TriggerObserverAction(
+    const std::string& deviceName, ChangedData&& changedData, bool isChangedData)
 {
     IncObjRef(this);
-    int taskErrCode =
-        ConcurrentAdapter::ScheduleTask([this, deviceName, changedData, isChangedData] () mutable {
+    int taskErrCode = ConcurrentAdapter::ScheduleTask(
+        [this, deviceName, changedData, isChangedData]() mutable {
             LOGD("begin to trigger relational observer.");
             int observerCnt = 0;
             ADAPTER_AUTO_LOCK(lock, dataChangeDeviceMutex_);
-            for (const auto &item : dataChangeCallbackMap_) {
+            for (const auto& item : dataChangeCallbackMap_) {
                 ExecuteDataChangeCallback(item, deviceName, changedData, isChangedData, observerCnt);
             }
             LOGD("relational observer size = %d", observerCnt);
             DecObjRef(this);
-        }, &dataChangeCallbackMap_);
+        },
+        &dataChangeCallbackMap_);
     if (taskErrCode != E_OK) {
         LOGE("TriggerObserverAction scheduletask retCode=%d", taskErrCode);
         DecObjRef(this);
     }
 }
 
-void RelationalSyncAbleStorage::RegisterHeartBeatListener(const std::function<void()> &listener)
+void RelationalSyncAbleStorage::RegisterHeartBeatListener(const std::function<void()>& listener)
 {
     std::lock_guard<std::mutex> autoLock(heartBeatMutex_);
     heartBeatListener_ = listener;
 }
 
-int RelationalSyncAbleStorage::CheckAndInitQueryCondition(QueryObject &query) const
+int RelationalSyncAbleStorage::CheckAndInitQueryCondition(QueryObject& query) const
 {
     RelationalSchemaObject schema = storageEngine_->GetSchema();
     TableInfo table = schema.GetTable(query.GetTableName());
@@ -836,7 +838,7 @@ int RelationalSyncAbleStorage::CheckAndInitQueryCondition(QueryObject &query) co
     query.SetSchema(schema);
 
     int errCode = E_OK;
-    auto *handle = GetHandle(true, errCode);
+    auto* handle = GetHandle(true, errCode);
     if (handle == nullptr) {
         return errCode;
     }
@@ -851,14 +853,14 @@ int RelationalSyncAbleStorage::CheckAndInitQueryCondition(QueryObject &query) co
     return errCode;
 }
 
-bool RelationalSyncAbleStorage::CheckCompatible(const std::string &schema, uint8_t type) const
+bool RelationalSyncAbleStorage::CheckCompatible(const std::string& schema, uint8_t type) const
 {
     // return true if is relational schema.
     return !schema.empty() && ReadSchemaType(type) == SchemaType::RELATIVE;
 }
 
-int RelationalSyncAbleStorage::GetRemoteQueryData(const PreparedStmt &prepStmt, size_t packetSize,
-    std::vector<std::string> &colNames, std::vector<RelationalRowData *> &data) const
+int RelationalSyncAbleStorage::GetRemoteQueryData(const PreparedStmt& prepStmt, size_t packetSize,
+    std::vector<std::string>& colNames, std::vector<RelationalRowData*>& data) const
 {
     if (IsCollaborationMode(storageEngine_) || !storageEngine_->GetSchema().IsSchemaValid()) {
         return -E_NOT_SUPPORT;
@@ -881,14 +883,14 @@ int RelationalSyncAbleStorage::GetRemoteQueryData(const PreparedStmt &prepStmt, 
     return errCode;
 }
 
-int RelationalSyncAbleStorage::ExecuteQuery(const PreparedStmt &prepStmt, size_t packetSize,
-    RelationalRowDataSet &dataSet, ContinueToken &token) const
+int RelationalSyncAbleStorage::ExecuteQuery(
+    const PreparedStmt& prepStmt, size_t packetSize, RelationalRowDataSet& dataSet, ContinueToken& token) const
 {
     dataSet.Clear();
     if (token == nullptr) {
         // start query
         std::vector<std::string> colNames;
-        std::vector<RelationalRowData *> data;
+        std::vector<RelationalRowData*> data;
         ResFinalizer finalizer([&data] { RelationalRowData::Release(data); });
 
         int errCode = GetRemoteQueryData(prepStmt, packetSize, colNames, data);
@@ -905,7 +907,7 @@ int RelationalSyncAbleStorage::ExecuteQuery(const PreparedStmt &prepStmt, size_t
         }
     }
 
-    auto remoteToken = static_cast<RelationalRemoteQueryContinueToken *>(token);
+    auto remoteToken = static_cast<RelationalRemoteQueryContinueToken*>(token);
     if (!remoteToken->CheckValid()) {
         LOGE("ExecuteQuery invalid token");
         return -E_INVALID_ARGS;
@@ -926,8 +928,8 @@ int RelationalSyncAbleStorage::ExecuteQuery(const PreparedStmt &prepStmt, size_t
     return errCode;
 }
 
-int RelationalSyncAbleStorage::SaveRemoteDeviceSchema(const std::string &deviceId, const std::string &remoteSchema,
-    uint8_t type)
+int RelationalSyncAbleStorage::SaveRemoteDeviceSchema(
+    const std::string& deviceId, const std::string& remoteSchema, uint8_t type)
 {
     if (ReadSchemaType(type) != SchemaType::RELATIVE) {
         return -E_INVALID_ARGS;
@@ -952,7 +954,7 @@ int RelationalSyncAbleStorage::SaveRemoteDeviceSchema(const std::string &deviceI
     return remoteDeviceSchema_.Put(deviceId, remoteSchema);
 }
 
-int RelationalSyncAbleStorage::GetRemoteDeviceSchema(const std::string &deviceId, RelationalSchemaObject &schemaObj)
+int RelationalSyncAbleStorage::GetRemoteDeviceSchema(const std::string& deviceId, RelationalSchemaObject& schemaObj)
 {
     if (schemaObj.IsSchemaValid()) {
         return -E_INVALID_ARGS;
@@ -986,15 +988,15 @@ int RelationalSyncAbleStorage::GetRemoteDeviceSchema(const std::string &deviceId
     return errCode;
 }
 
-void RelationalSyncAbleStorage::SetReusedHandle(StorageExecutor *handle)
+void RelationalSyncAbleStorage::SetReusedHandle(StorageExecutor* handle)
 {
     std::lock_guard<std::mutex> autoLock(reusedHandleMutex_);
     reusedHandle_ = handle;
 }
 
-void RelationalSyncAbleStorage::ReleaseRemoteQueryContinueToken(ContinueToken &token) const
+void RelationalSyncAbleStorage::ReleaseRemoteQueryContinueToken(ContinueToken& token) const
 {
-    auto remoteToken = static_cast<RelationalRemoteQueryContinueToken *>(token);
+    auto remoteToken = static_cast<RelationalRemoteQueryContinueToken*>(token);
     delete remoteToken;
     remoteToken = nullptr;
     token = nullptr;
@@ -1002,11 +1004,9 @@ void RelationalSyncAbleStorage::ReleaseRemoteQueryContinueToken(ContinueToken &t
 
 StoreInfo RelationalSyncAbleStorage::GetStoreInfo() const
 {
-    StoreInfo info = {
-        storageEngine_->GetProperties().GetStringProp(DBProperties::USER_ID, ""),
+    StoreInfo info = { storageEngine_->GetProperties().GetStringProp(DBProperties::USER_ID, ""),
         storageEngine_->GetProperties().GetStringProp(DBProperties::APP_ID, ""),
-        storageEngine_->GetProperties().GetStringProp(DBProperties::STORE_ID, "")
-    };
+        storageEngine_->GetProperties().GetStringProp(DBProperties::STORE_ID, "") };
     return info;
 }
 
@@ -1021,7 +1021,7 @@ int RelationalSyncAbleStorage::StartTransaction(TransactType type)
         return -E_TRANSACT_STATE;
     }
     int errCode = E_OK;
-    auto *handle = static_cast<SQLiteSingleVerRelationalStorageExecutor *>(
+    auto* handle = static_cast<SQLiteSingleVerRelationalStorageExecutor*>(
         storageEngine_->FindExecutor(type == TransactType::IMMEDIATE, OperatePerm::NORMAL_PERM, errCode));
     if (handle == nullptr) {
         ReleaseHandle(handle);
@@ -1065,11 +1065,11 @@ int RelationalSyncAbleStorage::Rollback()
     return errCode;
 }
 
-int RelationalSyncAbleStorage::GetAllUploadCount(const QuerySyncObject &query,
-    const std::vector<Timestamp> &timestampVec, bool isCloudForcePush, bool isCompensatedTask, int64_t &count)
+int RelationalSyncAbleStorage::GetAllUploadCount(const QuerySyncObject& query,
+    const std::vector<Timestamp>& timestampVec, bool isCloudForcePush, bool isCompensatedTask, int64_t& count)
 {
     int errCode = E_OK;
-    auto *handle = GetHandleExpectTransaction(false, errCode);
+    auto* handle = GetHandleExpectTransaction(false, errCode);
     if (handle == nullptr) {
         return errCode;
     }
@@ -1082,11 +1082,11 @@ int RelationalSyncAbleStorage::GetAllUploadCount(const QuerySyncObject &query,
     return errCode;
 }
 
-int RelationalSyncAbleStorage::GetUploadCount(const QuerySyncObject &query, const Timestamp &timestamp,
-    bool isCloudForcePush, bool isCompensatedTask, int64_t &count)
+int RelationalSyncAbleStorage::GetUploadCount(const QuerySyncObject& query, const Timestamp& timestamp,
+    bool isCloudForcePush, bool isCompensatedTask, int64_t& count)
 {
     int errCode = E_OK;
-    auto *handle = GetHandleExpectTransaction(false, errCode);
+    auto* handle = GetHandleExpectTransaction(false, errCode);
     if (handle == nullptr) {
         return errCode;
     }
@@ -1099,8 +1099,8 @@ int RelationalSyncAbleStorage::GetUploadCount(const QuerySyncObject &query, cons
     return errCode;
 }
 
-int RelationalSyncAbleStorage::GetCloudData(const TableSchema &tableSchema, const QuerySyncObject &querySyncObject,
-    const Timestamp &beginTime, ContinueToken &continueStmtToken, CloudSyncData &cloudDataResult)
+int RelationalSyncAbleStorage::GetCloudData(const TableSchema& tableSchema, const QuerySyncObject& querySyncObject,
+    const Timestamp& beginTime, ContinueToken& continueStmtToken, CloudSyncData& cloudDataResult)
 {
     if (transactionHandle_ == nullptr) {
         LOGE("the transaction has not been started");
@@ -1119,13 +1119,12 @@ int RelationalSyncAbleStorage::GetCloudData(const TableSchema &tableSchema, cons
     return GetCloudDataNext(continueStmtToken, cloudDataResult);
 }
 
-int RelationalSyncAbleStorage::GetCloudDataNext(ContinueToken &continueStmtToken,
-    CloudSyncData &cloudDataResult)
+int RelationalSyncAbleStorage::GetCloudDataNext(ContinueToken& continueStmtToken, CloudSyncData& cloudDataResult)
 {
     if (continueStmtToken == nullptr) {
         return -E_INVALID_ARGS;
     }
-    auto token = static_cast<SQLiteSingleVerRelationalContinueToken *>(continueStmtToken);
+    auto token = static_cast<SQLiteSingleVerRelationalContinueToken*>(continueStmtToken);
     if (!token->CheckValid()) {
         return -E_INVALID_ARGS;
     }
@@ -1153,11 +1152,11 @@ int RelationalSyncAbleStorage::GetCloudDataNext(ContinueToken &continueStmtToken
     return fillRefGidCode == E_OK ? errCode : fillRefGidCode;
 }
 
-int RelationalSyncAbleStorage::GetCloudGid(const TableSchema &tableSchema, const QuerySyncObject &querySyncObject,
-    bool isCloudForcePush, bool isCompensatedTask, std::vector<std::string> &cloudGid)
+int RelationalSyncAbleStorage::GetCloudGid(const TableSchema& tableSchema, const QuerySyncObject& querySyncObject,
+    bool isCloudForcePush, bool isCompensatedTask, std::vector<std::string>& cloudGid)
 {
     int errCode = E_OK;
-    auto *handle = GetHandle(false, errCode);
+    auto* handle = GetHandle(false, errCode);
     if (handle == nullptr) {
         return errCode;
     }
@@ -1173,12 +1172,12 @@ int RelationalSyncAbleStorage::GetCloudGid(const TableSchema &tableSchema, const
     return errCode;
 }
 
-int RelationalSyncAbleStorage::ReleaseCloudDataToken(ContinueToken &continueStmtToken)
+int RelationalSyncAbleStorage::ReleaseCloudDataToken(ContinueToken& continueStmtToken)
 {
     if (continueStmtToken == nullptr) {
         return E_OK;
     }
-    auto token = static_cast<SQLiteSingleVerRelationalContinueToken *>(continueStmtToken);
+    auto token = static_cast<SQLiteSingleVerRelationalContinueToken*>(continueStmtToken);
     if (!token->CheckValid()) {
         return E_OK;
     }
@@ -1188,22 +1187,22 @@ int RelationalSyncAbleStorage::ReleaseCloudDataToken(ContinueToken &continueStmt
     return errCode;
 }
 
-int RelationalSyncAbleStorage::ChkSchema(const TableName &tableName)
+int RelationalSyncAbleStorage::ChkSchema(const TableName& tableName)
 {
     std::shared_lock<std::shared_mutex> readLock(schemaMgrMutex_);
     RelationalSchemaObject localSchema = GetSchemaInfo();
     return schemaMgr_.ChkSchema(tableName, localSchema);
 }
 
-int RelationalSyncAbleStorage::SetCloudDbSchema(const DataBaseSchema &schema)
+int RelationalSyncAbleStorage::SetCloudDbSchema(const DataBaseSchema& schema)
 {
     std::unique_lock<std::shared_mutex> writeLock(schemaMgrMutex_);
     schemaMgr_.SetCloudDbSchema(schema);
     return E_OK;
 }
 
-int RelationalSyncAbleStorage::GetInfoByPrimaryKeyOrGid(const std::string &tableName, const VBucket &vBucket,
-    DataInfoWithLog &dataInfoWithLog, VBucket &assetInfo)
+int RelationalSyncAbleStorage::GetInfoByPrimaryKeyOrGid(
+    const std::string& tableName, const VBucket& vBucket, DataInfoWithLog& dataInfoWithLog, VBucket& assetInfo)
 {
     if (transactionHandle_ == nullptr) {
         LOGE(" the transaction has not been started");
@@ -1213,8 +1212,8 @@ int RelationalSyncAbleStorage::GetInfoByPrimaryKeyOrGid(const std::string &table
     return GetInfoByPrimaryKeyOrGidInner(transactionHandle_, tableName, vBucket, dataInfoWithLog, assetInfo);
 }
 
-int RelationalSyncAbleStorage::GetInfoByPrimaryKeyOrGidInner(SQLiteSingleVerRelationalStorageExecutor *handle,
-    const std::string &tableName, const VBucket &vBucket, DataInfoWithLog &dataInfoWithLog, VBucket &assetInfo)
+int RelationalSyncAbleStorage::GetInfoByPrimaryKeyOrGidInner(SQLiteSingleVerRelationalStorageExecutor* handle,
+    const std::string& tableName, const VBucket& vBucket, DataInfoWithLog& dataInfoWithLog, VBucket& assetInfo)
 {
     if (handle == nullptr) {
         return -E_INVALID_DB;
@@ -1230,7 +1229,7 @@ int RelationalSyncAbleStorage::GetInfoByPrimaryKeyOrGidInner(SQLiteSingleVerRela
     return handle->GetInfoByPrimaryKeyOrGid(tableSchema, vBucket, dataInfoWithLog, assetInfo);
 }
 
-int RelationalSyncAbleStorage::PutCloudSyncData(const std::string &tableName, DownloadData &downloadData)
+int RelationalSyncAbleStorage::PutCloudSyncData(const std::string& tableName, DownloadData& downloadData)
 {
     if (transactionHandle_ == nullptr) {
         LOGE(" the transaction has not been started");
@@ -1239,8 +1238,8 @@ int RelationalSyncAbleStorage::PutCloudSyncData(const std::string &tableName, Do
     return PutCloudSyncDataInner(transactionHandle_, tableName, downloadData);
 }
 
-int RelationalSyncAbleStorage::PutCloudSyncDataInner(SQLiteSingleVerRelationalStorageExecutor *handle,
-    const std::string &tableName, DownloadData &downloadData)
+int RelationalSyncAbleStorage::PutCloudSyncDataInner(
+    SQLiteSingleVerRelationalStorageExecutor* handle, const std::string& tableName, DownloadData& downloadData)
 {
     TableSchema tableSchema;
     int errCode = GetCloudTableSchema(tableName, tableSchema);
@@ -1257,15 +1256,15 @@ int RelationalSyncAbleStorage::PutCloudSyncDataInner(SQLiteSingleVerRelationalSt
     return errCode;
 }
 
-int RelationalSyncAbleStorage::GetCloudDbSchema(std::shared_ptr<DataBaseSchema> &cloudSchema)
+int RelationalSyncAbleStorage::GetCloudDbSchema(std::shared_ptr<DataBaseSchema>& cloudSchema)
 {
     std::shared_lock<std::shared_mutex> readLock(schemaMgrMutex_);
     cloudSchema = schemaMgr_.GetCloudDbSchema();
     return E_OK;
 }
 
-int RelationalSyncAbleStorage::CleanCloudData(ClearMode mode, const std::vector<std::string> &tableNameList,
-    const RelationalSchemaObject &localSchema, std::vector<Asset> &assets)
+int RelationalSyncAbleStorage::CleanCloudData(ClearMode mode, const std::vector<std::string>& tableNameList,
+    const RelationalSchemaObject& localSchema, std::vector<Asset>& assets)
 {
     if (transactionHandle_ == nullptr) {
         LOGE("the transaction has not been started");
@@ -1295,14 +1294,14 @@ int RelationalSyncAbleStorage::CleanCloudData(ClearMode mode, const std::vector<
     return errCode;
 }
 
-int RelationalSyncAbleStorage::GetCloudTableSchema(const TableName &tableName, TableSchema &tableSchema)
+int RelationalSyncAbleStorage::GetCloudTableSchema(const TableName& tableName, TableSchema& tableSchema)
 {
     std::shared_lock<std::shared_mutex> readLock(schemaMgrMutex_);
     return schemaMgr_.GetCloudTableSchema(tableName, tableSchema);
 }
 
-int RelationalSyncAbleStorage::FillCloudAssetForDownload(const std::string &tableName, VBucket &asset,
-    bool isDownloadSuccess)
+int RelationalSyncAbleStorage::FillCloudAssetForDownload(
+    const std::string& tableName, VBucket& asset, bool isDownloadSuccess)
 {
     if (storageEngine_ == nullptr) {
         return -E_INVALID_DB;
@@ -1327,7 +1326,7 @@ int RelationalSyncAbleStorage::FillCloudAssetForDownload(const std::string &tabl
 int RelationalSyncAbleStorage::SetLogTriggerStatus(bool status)
 {
     int errCode = E_OK;
-    auto *handle = GetHandleExpectTransaction(false, errCode);
+    auto* handle = GetHandleExpectTransaction(false, errCode);
     if (handle == nullptr) {
         return errCode;
     }
@@ -1338,14 +1337,14 @@ int RelationalSyncAbleStorage::SetLogTriggerStatus(bool status)
     return errCode;
 }
 
-int RelationalSyncAbleStorage::FillCloudLogAndAsset(const OpType opType, const CloudSyncData &data, bool fillAsset,
-    bool ignoreEmptyGid)
+int RelationalSyncAbleStorage::FillCloudLogAndAsset(
+    const OpType opType, const CloudSyncData& data, bool fillAsset, bool ignoreEmptyGid)
 {
     if (storageEngine_ == nullptr) {
         return -E_INVALID_DB;
     }
     int errCode = E_OK;
-    auto writeHandle = static_cast<SQLiteSingleVerRelationalStorageExecutor *>(
+    auto writeHandle = static_cast<SQLiteSingleVerRelationalStorageExecutor*>(
         storageEngine_->FindExecutor(true, OperatePerm::NORMAL_PERM, errCode));
     if (writeHandle == nullptr) {
         return errCode;
@@ -1383,20 +1382,22 @@ std::string RelationalSyncAbleStorage::GetIdentify() const
 
 void RelationalSyncAbleStorage::EraseDataChangeCallback(uint64_t connectionId)
 {
-    TaskHandle handle = ConcurrentAdapter::ScheduleTaskH([this, connectionId] () mutable {
-        ADAPTER_AUTO_LOCK(lock, dataChangeDeviceMutex_);
-        auto it = dataChangeCallbackMap_.find(connectionId);
-        if (it != dataChangeCallbackMap_.end()) {
-            dataChangeCallbackMap_.erase(it);
-            LOGI("erase all observer for this delegate.");
-        }
-    }, nullptr, &dataChangeCallbackMap_);
+    TaskHandle handle = ConcurrentAdapter::ScheduleTaskH(
+        [this, connectionId]() mutable {
+            ADAPTER_AUTO_LOCK(lock, dataChangeDeviceMutex_);
+            auto it = dataChangeCallbackMap_.find(connectionId);
+            if (it != dataChangeCallbackMap_.end()) {
+                dataChangeCallbackMap_.erase(it);
+                LOGI("erase all observer for this delegate.");
+            }
+        },
+        nullptr, &dataChangeCallbackMap_);
     ADAPTER_WAIT(handle);
 }
 
-void RelationalSyncAbleStorage::ReleaseContinueToken(ContinueToken &continueStmtToken) const
+void RelationalSyncAbleStorage::ReleaseContinueToken(ContinueToken& continueStmtToken) const
 {
-    auto token = static_cast<SQLiteSingleVerRelationalContinueToken *>(continueStmtToken);
+    auto token = static_cast<SQLiteSingleVerRelationalContinueToken*>(continueStmtToken);
     if (token == nullptr || !(token->CheckValid())) {
         LOGW("[RelationalSyncAbleStorage][ReleaseContinueToken] Input is not a continue token.");
         return;
@@ -1405,10 +1406,10 @@ void RelationalSyncAbleStorage::ReleaseContinueToken(ContinueToken &continueStmt
     continueStmtToken = nullptr;
 }
 
-int RelationalSyncAbleStorage::CheckQueryValid(const QuerySyncObject &query)
+int RelationalSyncAbleStorage::CheckQueryValid(const QuerySyncObject& query)
 {
     int errCode = E_OK;
-    auto *handle = GetHandle(false, errCode);
+    auto* handle = GetHandle(false, errCode);
     if (handle == nullptr) {
         return errCode;
     }
@@ -1429,10 +1430,10 @@ int RelationalSyncAbleStorage::CheckQueryValid(const QuerySyncObject &query)
     return errCode;
 }
 
-int RelationalSyncAbleStorage::CreateTempSyncTrigger(const std::string &tableName)
+int RelationalSyncAbleStorage::CreateTempSyncTrigger(const std::string& tableName)
 {
     int errCode = E_OK;
-    auto *handle = GetHandle(true, errCode);
+    auto* handle = GetHandle(true, errCode);
     if (handle == nullptr) {
         return errCode;
     }
@@ -1444,11 +1445,11 @@ int RelationalSyncAbleStorage::CreateTempSyncTrigger(const std::string &tableNam
     return errCode;
 }
 
-int RelationalSyncAbleStorage::GetAndResetServerObserverData(const std::string &tableName,
-    ChangeProperties &changeProperties)
+int RelationalSyncAbleStorage::GetAndResetServerObserverData(
+    const std::string& tableName, ChangeProperties& changeProperties)
 {
     int errCode = E_OK;
-    auto *handle = GetHandle(false, errCode);
+    auto* handle = GetHandle(false, errCode);
     if (handle == nullptr) {
         return errCode;
     }
@@ -1460,7 +1461,7 @@ int RelationalSyncAbleStorage::GetAndResetServerObserverData(const std::string &
     return errCode;
 }
 
-void RelationalSyncAbleStorage::FilterChangeDataByDetailsType(ChangedData &changedData, uint32_t type)
+void RelationalSyncAbleStorage::FilterChangeDataByDetailsType(ChangedData& changedData, uint32_t type)
 {
     if ((type & static_cast<uint32_t>(CallbackDetailsType::DEFAULT)) == 0) {
         changedData.field = {};
@@ -1476,7 +1477,7 @@ void RelationalSyncAbleStorage::FilterChangeDataByDetailsType(ChangedData &chang
 int RelationalSyncAbleStorage::ClearAllTempSyncTrigger()
 {
     int errCode = E_OK;
-    auto *handle = GetHandle(true, errCode);
+    auto* handle = GetHandle(true, errCode);
     if (handle == nullptr) {
         return errCode;
     }
@@ -1488,7 +1489,7 @@ int RelationalSyncAbleStorage::ClearAllTempSyncTrigger()
     return errCode;
 }
 
-int RelationalSyncAbleStorage::FillReferenceData(CloudSyncData &syncData)
+int RelationalSyncAbleStorage::FillReferenceData(CloudSyncData& syncData)
 {
     std::map<int64_t, Entries> referenceGid;
     int errCode = GetReferenceGid(syncData.tableName, syncData.insData, referenceGid);
@@ -1509,8 +1510,8 @@ int RelationalSyncAbleStorage::FillReferenceData(CloudSyncData &syncData)
     return FillReferenceDataIntoExtend(syncData.updData.rowid, referenceGid, syncData.updData.extend);
 }
 
-int RelationalSyncAbleStorage::FillReferenceDataIntoExtend(const std::vector<int64_t> &rowid,
-    const std::map<int64_t, Entries> &referenceGid, std::vector<VBucket> &extend)
+int RelationalSyncAbleStorage::FillReferenceDataIntoExtend(
+    const std::vector<int64_t>& rowid, const std::map<int64_t, Entries>& referenceGid, std::vector<VBucket>& extend)
 {
     if (referenceGid.empty()) {
         return E_OK;
@@ -1535,7 +1536,7 @@ int RelationalSyncAbleStorage::FillReferenceDataIntoExtend(const std::vector<int
     return E_OK;
 }
 
-bool RelationalSyncAbleStorage::IsSharedTable(const std::string &tableName)
+bool RelationalSyncAbleStorage::IsSharedTable(const std::string& tableName)
 {
     std::unique_lock<std::shared_mutex> writeLock(schemaMgrMutex_);
     return schemaMgr_.IsSharedTable(tableName);
@@ -1547,8 +1548,8 @@ std::map<std::string, std::string> RelationalSyncAbleStorage::GetSharedTableOrig
     return schemaMgr_.GetSharedTableOriginNames();
 }
 
-int RelationalSyncAbleStorage::GetReferenceGid(const std::string &tableName, const CloudSyncBatch &syncBatch,
-    std::map<int64_t, Entries> &referenceGid)
+int RelationalSyncAbleStorage::GetReferenceGid(
+    const std::string& tableName, const CloudSyncBatch& syncBatch, std::map<int64_t, Entries>& referenceGid)
 {
     std::map<std::string, std::vector<TableReferenceProperty>> tableReference;
     int errCode = GetTableReference(tableName, tableReference);
@@ -1559,7 +1560,7 @@ int RelationalSyncAbleStorage::GetReferenceGid(const std::string &tableName, con
         LOGD("[RelationalSyncAbleStorage] currentTable not exist reference property");
         return E_OK;
     }
-    auto *handle = GetHandle(false, errCode);
+    auto* handle = GetHandle(false, errCode);
     if (handle == nullptr) {
         return errCode;
     }
@@ -1568,8 +1569,8 @@ int RelationalSyncAbleStorage::GetReferenceGid(const std::string &tableName, con
     return errCode;
 }
 
-int RelationalSyncAbleStorage::GetTableReference(const std::string &tableName,
-    std::map<std::string, std::vector<TableReferenceProperty>> &reference)
+int RelationalSyncAbleStorage::GetTableReference(
+    const std::string& tableName, std::map<std::string, std::vector<TableReferenceProperty>>& reference)
 {
     if (storageEngine_ == nullptr) {
         LOGE("[RelationalSyncAbleStorage] storage is null when get reference gid");
@@ -1584,7 +1585,7 @@ int RelationalSyncAbleStorage::GetTableReference(const std::string &tableName,
     if (errCode != E_OK) {
         return errCode;
     }
-    for (const auto &property : referenceProperty) {
+    for (const auto& property : referenceProperty) {
         if (DBCommon::CaseInsensitiveCompare(property.sourceTableName, sourceTableName)) {
             if (!IsSharedTable(tableName)) {
                 reference[property.targetTableName].push_back(property);
@@ -1605,16 +1606,16 @@ int RelationalSyncAbleStorage::GetTableReference(const std::string &tableName,
     return E_OK;
 }
 
-std::pair<std::string, int> RelationalSyncAbleStorage::GetSourceTableName(const std::string &tableName)
+std::pair<std::string, int> RelationalSyncAbleStorage::GetSourceTableName(const std::string& tableName)
 {
     std::pair<std::string, int> res = { "", E_OK };
     std::shared_ptr<DataBaseSchema> cloudSchema;
-    (void) GetCloudDbSchema(cloudSchema);
+    (void)GetCloudDbSchema(cloudSchema);
     if (cloudSchema == nullptr) {
         LOGE("[RelationalSyncAbleStorage] cloud schema is null when get source table");
         return { "", -E_INTERNAL_ERROR };
     }
-    for (const auto &table : cloudSchema->tables) {
+    for (const auto& table : cloudSchema->tables) {
         if (CloudStorageUtils::IsSharedTable(table)) {
             continue;
         }
@@ -1631,16 +1632,16 @@ std::pair<std::string, int> RelationalSyncAbleStorage::GetSourceTableName(const 
     return res;
 }
 
-std::pair<std::string, int> RelationalSyncAbleStorage::GetSharedTargetTableName(const std::string &tableName)
+std::pair<std::string, int> RelationalSyncAbleStorage::GetSharedTargetTableName(const std::string& tableName)
 {
     std::pair<std::string, int> res = { "", E_OK };
     std::shared_ptr<DataBaseSchema> cloudSchema;
-    (void) GetCloudDbSchema(cloudSchema);
+    (void)GetCloudDbSchema(cloudSchema);
     if (cloudSchema == nullptr) {
         LOGE("[RelationalSyncAbleStorage] cloud schema is null when get shared target table");
         return { "", -E_INTERNAL_ERROR };
     }
-    for (const auto &table : cloudSchema->tables) {
+    for (const auto& table : cloudSchema->tables) {
         if (CloudStorageUtils::IsSharedTable(table)) {
             continue;
         }
@@ -1662,7 +1663,7 @@ void RelationalSyncAbleStorage::SetLogicDelete(bool logicDelete)
     LOGI("[RelationalSyncAbleStorage] set logic delete %d", static_cast<int>(logicDelete));
 }
 
-void RelationalSyncAbleStorage::SetCloudTaskConfig(const CloudTaskConfig &config)
+void RelationalSyncAbleStorage::SetCloudTaskConfig(const CloudTaskConfig& config)
 {
     allowLogicDelete_ = config.allowLogicDelete;
     LOGD("[RelationalSyncAbleStorage] allow logic delete %d", static_cast<int>(config.allowLogicDelete));
@@ -1673,8 +1674,8 @@ bool RelationalSyncAbleStorage::IsCurrentLogicDelete() const
     return allowLogicDelete_ && logicDelete_;
 }
 
-std::pair<int, uint32_t> RelationalSyncAbleStorage::GetAssetsByGidOrHashKey(const TableSchema &tableSchema,
-    const std::string &gid, const Bytes &hashKey, VBucket &assets)
+std::pair<int, uint32_t> RelationalSyncAbleStorage::GetAssetsByGidOrHashKey(
+    const TableSchema& tableSchema, const std::string& gid, const Bytes& hashKey, VBucket& assets)
 {
     if (gid.empty() && hashKey.empty()) {
         LOGE("both gid and hashKey are empty.");
@@ -1691,10 +1692,10 @@ std::pair<int, uint32_t> RelationalSyncAbleStorage::GetAssetsByGidOrHashKey(cons
     return { errCode, status };
 }
 
-int RelationalSyncAbleStorage::SetIAssetLoader(const std::shared_ptr<IAssetLoader> &loader)
+int RelationalSyncAbleStorage::SetIAssetLoader(const std::shared_ptr<IAssetLoader>& loader)
 {
     int errCode = E_OK;
-    auto *wHandle = GetHandle(true, errCode);
+    auto* wHandle = GetHandle(true, errCode);
     if (wHandle == nullptr) {
         return errCode;
     }
@@ -1703,11 +1704,11 @@ int RelationalSyncAbleStorage::SetIAssetLoader(const std::shared_ptr<IAssetLoade
     return errCode;
 }
 
-int RelationalSyncAbleStorage::UpsertData(RecordStatus status, const std::string &tableName,
-    const std::vector<VBucket> &records)
+int RelationalSyncAbleStorage::UpsertData(
+    RecordStatus status, const std::string& tableName, const std::vector<VBucket>& records)
 {
     int errCode = E_OK;
-    auto *handle = GetHandle(true, errCode);
+    auto* handle = GetHandle(true, errCode);
     if (errCode != E_OK) {
         return errCode;
     }
@@ -1720,8 +1721,8 @@ int RelationalSyncAbleStorage::UpsertData(RecordStatus status, const std::string
     return errCode;
 }
 
-int RelationalSyncAbleStorage::UpsertDataInner(SQLiteSingleVerRelationalStorageExecutor *handle,
-    const std::string &tableName, const std::vector<VBucket> &records)
+int RelationalSyncAbleStorage::UpsertDataInner(
+    SQLiteSingleVerRelationalStorageExecutor* handle, const std::string& tableName, const std::vector<VBucket>& records)
 {
     int errCode = E_OK;
     errCode = handle->StartTransaction(TransactType::IMMEDIATE);
@@ -1732,7 +1733,7 @@ int RelationalSyncAbleStorage::UpsertDataInner(SQLiteSingleVerRelationalStorageE
     errCode = CreateTempSyncTriggerInner(handle, tableName);
     if (errCode == E_OK) {
         errCode = UpsertDataInTransaction(handle, tableName, records);
-        (void) handle->ClearAllTempSyncTrigger();
+        (void)handle->ClearAllTempSyncTrigger();
     }
     if (errCode == E_OK) {
         errCode = handle->Commit();
@@ -1748,8 +1749,8 @@ int RelationalSyncAbleStorage::UpsertDataInner(SQLiteSingleVerRelationalStorageE
     return errCode;
 }
 
-int RelationalSyncAbleStorage::UpsertDataInTransaction(SQLiteSingleVerRelationalStorageExecutor *handle,
-    const std::string &tableName, const std::vector<VBucket> &records)
+int RelationalSyncAbleStorage::UpsertDataInTransaction(
+    SQLiteSingleVerRelationalStorageExecutor* handle, const std::string& tableName, const std::vector<VBucket>& records)
 {
     TableSchema tableSchema;
     int errCode = GetCloudTableSchema(tableName, tableSchema);
@@ -1761,11 +1762,11 @@ int RelationalSyncAbleStorage::UpsertDataInTransaction(SQLiteSingleVerRelational
     std::map<std::string, Field> pkMap = CloudStorageUtils::GetCloudPrimaryKeyFieldMap(tableSchema, true);
     std::set<std::vector<uint8_t>> primaryKeys;
     DownloadData downloadData;
-    for (const auto &record : records) {
+    for (const auto& record : records) {
         DataInfoWithLog dataInfoWithLog;
         VBucket assetInfo;
-        auto [errorCode, hashValue] = CloudStorageUtils::GetHashValueWithPrimaryKeyMap(record,
-            tableSchema, localTable, pkMap, false);
+        auto [errorCode, hashValue] =
+            CloudStorageUtils::GetHashValueWithPrimaryKeyMap(record, tableSchema, localTable, pkMap, false);
         if (errorCode != E_OK) {
             return errorCode;
         }
@@ -1775,7 +1776,7 @@ int RelationalSyncAbleStorage::UpsertDataInTransaction(SQLiteSingleVerRelational
         }
         VBucket recordCopy = record;
         if ((errCode == -E_NOT_FOUND ||
-            (dataInfoWithLog.logInfo.flag & static_cast<uint32_t>(LogInfoFlag::FLAG_DELETE)) != 0) &&
+                (dataInfoWithLog.logInfo.flag & static_cast<uint32_t>(LogInfoFlag::FLAG_DELETE)) != 0) &&
             primaryKeys.find(hashValue) == primaryKeys.end()) {
             downloadData.opType.push_back(OpType::INSERT);
             auto currentTime = TimeHelper::GetSysCurrentTime();
@@ -1796,8 +1797,8 @@ int RelationalSyncAbleStorage::UpsertDataInTransaction(SQLiteSingleVerRelational
     return PutCloudSyncDataInner(handle, tableName, downloadData);
 }
 
-int RelationalSyncAbleStorage::UpdateRecordFlag(const std::string &tableName, bool recordConflict,
-    const LogInfo &logInfo)
+int RelationalSyncAbleStorage::UpdateRecordFlag(
+    const std::string& tableName, bool recordConflict, const LogInfo& logInfo)
 {
     if (transactionHandle_ == nullptr) {
         LOGE("[RelationalSyncAbleStorage] the transaction has not been started");
@@ -1807,8 +1808,8 @@ int RelationalSyncAbleStorage::UpdateRecordFlag(const std::string &tableName, bo
     return transactionHandle_->UpdateRecordFlag(tableName, sql, logInfo);
 }
 
-int RelationalSyncAbleStorage::FillCloudLogAndAssetInner(SQLiteSingleVerRelationalStorageExecutor *handle,
-    OpType opType, const CloudSyncData &data, bool fillAsset, bool ignoreEmptyGid)
+int RelationalSyncAbleStorage::FillCloudLogAndAssetInner(SQLiteSingleVerRelationalStorageExecutor* handle,
+    OpType opType, const CloudSyncData& data, bool fillAsset, bool ignoreEmptyGid)
 {
     TableSchema tableSchema;
     int errCode = GetCloudTableSchema(data.tableName, tableSchema);
@@ -1832,30 +1833,30 @@ int RelationalSyncAbleStorage::FillCloudLogAndAssetInner(SQLiteSingleVerRelation
     return errCode;
 }
 
-int RelationalSyncAbleStorage::UpdateRecordFlagAfterUpload(SQLiteSingleVerRelationalStorageExecutor *handle,
-    const std::string &tableName, const CloudSyncBatch &updateData, const CloudWaterType &type, bool isLock)
+int RelationalSyncAbleStorage::UpdateRecordFlagAfterUpload(SQLiteSingleVerRelationalStorageExecutor* handle,
+    const std::string& tableName, const CloudSyncBatch& updateData, const CloudWaterType& type, bool isLock)
 {
     if (updateData.timestamp.size() != updateData.extend.size()) {
-        LOGE("the num of extend:%zu and timestamp:%zu is not equal.",
-            updateData.extend.size(), updateData.timestamp.size());
+        LOGE("the num of extend:%zu and timestamp:%zu is not equal.", updateData.extend.size(),
+            updateData.timestamp.size());
         return -E_INVALID_ARGS;
     }
     for (size_t i = 0; i < updateData.extend.size(); ++i) {
-        const auto &record = updateData.extend[i];
+        const auto& record = updateData.extend[i];
         if (DBCommon::IsRecordError(record) || DBCommon::IsRecordAssetsMissing(record) ||
             DBCommon::IsRecordVersionConflict(record) || isLock) {
             if (DBCommon::IsRecordAssetsMissing(record)) {
                 LOGI("[RDBStorage][UpdateRecordFlagAfterUpload] Record assets missing, skip update.");
             }
-            int errCode = handle->UpdateRecordStatus(tableName, CloudDbConstant::TO_LOCAL_CHANGE,
-                updateData.hashKey[i]);
+            int errCode =
+                handle->UpdateRecordStatus(tableName, CloudDbConstant::TO_LOCAL_CHANGE, updateData.hashKey[i]);
             if (errCode != E_OK) {
                 LOGE("[RDBStorage] Update record status failed in index %zu", i);
                 return errCode;
             }
             continue;
         }
-        const auto &rowId = updateData.rowid[i];
+        const auto& rowId = updateData.rowid[i];
         std::string cloudGid;
         (void)CloudStorageUtils::GetValueFromVBucket(CloudDbConstant::GID_FIELD, record, cloudGid);
         LogInfo logInfo;
@@ -1863,8 +1864,8 @@ int RelationalSyncAbleStorage::UpdateRecordFlagAfterUpload(SQLiteSingleVerRelati
         logInfo.timestamp = updateData.timestamp[i];
         logInfo.dataKey = rowId;
         logInfo.hashKey = updateData.hashKey[i];
-        std::string sql = CloudStorageUtils::GetUpdateRecordFlagSql(tableName, DBCommon::IsRecordIgnored(record),
-            logInfo, record, type);
+        std::string sql = CloudStorageUtils::GetUpdateRecordFlagSql(
+            tableName, DBCommon::IsRecordIgnored(record), logInfo, record, type);
         int errCode = handle->UpdateRecordFlag(tableName, sql, logInfo);
         if (errCode != E_OK) {
             LOGE("[RDBStorage] Update record flag failed in index %zu", i);
@@ -1875,7 +1876,7 @@ int RelationalSyncAbleStorage::UpdateRecordFlagAfterUpload(SQLiteSingleVerRelati
     return E_OK;
 }
 
-int RelationalSyncAbleStorage::GetCompensatedSyncQuery(std::vector<QuerySyncObject> &syncQuery)
+int RelationalSyncAbleStorage::GetCompensatedSyncQuery(std::vector<QuerySyncObject>& syncQuery)
 {
     std::vector<TableSchema> tables;
     int errCode = GetCloudTableWithoutShared(tables);
@@ -1886,7 +1887,7 @@ int RelationalSyncAbleStorage::GetCompensatedSyncQuery(std::vector<QuerySyncObje
         LOGD("[RDBStorage] Table is empty, no need to compensated sync");
         return E_OK;
     }
-    auto *handle = GetHandle(true, errCode);
+    auto* handle = GetHandle(true, errCode);
     if (errCode != E_OK) {
         return errCode;
     }
@@ -1895,10 +1896,10 @@ int RelationalSyncAbleStorage::GetCompensatedSyncQuery(std::vector<QuerySyncObje
     return errCode;
 }
 
-int RelationalSyncAbleStorage::GetCloudTableWithoutShared(std::vector<TableSchema> &tables)
+int RelationalSyncAbleStorage::GetCloudTableWithoutShared(std::vector<TableSchema>& tables)
 {
     const auto tableInfos = GetSchemaInfo().GetTables();
-    for (const auto &[tableName, info] : tableInfos) {
+    for (const auto& [tableName, info] : tableInfos) {
         if (info.GetSharedTableMark()) {
             continue;
         }
@@ -1916,15 +1917,15 @@ int RelationalSyncAbleStorage::GetCloudTableWithoutShared(std::vector<TableSchem
     return E_OK;
 }
 
-int RelationalSyncAbleStorage::GetCompensatedSyncQueryInner(SQLiteSingleVerRelationalStorageExecutor *handle,
-    const std::vector<TableSchema> &tables, std::vector<QuerySyncObject> &syncQuery)
+int RelationalSyncAbleStorage::GetCompensatedSyncQueryInner(SQLiteSingleVerRelationalStorageExecutor* handle,
+    const std::vector<TableSchema>& tables, std::vector<QuerySyncObject>& syncQuery)
 {
     int errCode = E_OK;
     errCode = handle->StartTransaction(TransactType::IMMEDIATE);
     if (errCode != E_OK) {
         return errCode;
     }
-    for (const auto &table : tables) {
+    for (const auto& table : tables) {
         if (!CheckTableSupportCompensatedSync(table)) {
             continue;
         }
@@ -1963,8 +1964,8 @@ int RelationalSyncAbleStorage::GetCompensatedSyncQueryInner(SQLiteSingleVerRelat
     return errCode;
 }
 
-int RelationalSyncAbleStorage::CreateTempSyncTriggerInner(SQLiteSingleVerRelationalStorageExecutor *handle,
-    const std::string &tableName)
+int RelationalSyncAbleStorage::CreateTempSyncTriggerInner(
+    SQLiteSingleVerRelationalStorageExecutor* handle, const std::string& tableName)
 {
     TrackerTable trackerTable = storageEngine_->GetTrackerSchema().GetTrackerTable(tableName);
     if (trackerTable.IsEmpty()) {
@@ -1973,11 +1974,11 @@ int RelationalSyncAbleStorage::CreateTempSyncTriggerInner(SQLiteSingleVerRelatio
     return handle->CreateTempSyncTrigger(trackerTable);
 }
 
-bool RelationalSyncAbleStorage::CheckTableSupportCompensatedSync(const TableSchema &table)
+bool RelationalSyncAbleStorage::CheckTableSupportCompensatedSync(const TableSchema& table)
 {
-    auto it = std::find_if(table.fields.begin(), table.fields.end(), [](const auto &field) {
-        return field.primary && (field.type == TYPE_INDEX<Asset> || field.type == TYPE_INDEX<Assets> ||
-            field.type == TYPE_INDEX<Bytes>);
+    auto it = std::find_if(table.fields.begin(), table.fields.end(), [](const auto& field) {
+        return field.primary &&
+               (field.type == TYPE_INDEX<Asset> || field.type == TYPE_INDEX<Assets> || field.type == TYPE_INDEX<Bytes>);
     });
     if (it != table.fields.end()) {
         LOGI("[RDBStorageEngine] Table contain not support pk field type, ignored");
@@ -1997,8 +1998,8 @@ bool RelationalSyncAbleStorage::CheckTableSupportCompensatedSync(const TableSche
     return true;
 }
 
-int RelationalSyncAbleStorage::MarkFlagAsConsistent(const std::string &tableName, const DownloadData &downloadData,
-    const std::set<std::string> &gidFilters)
+int RelationalSyncAbleStorage::MarkFlagAsConsistent(
+    const std::string& tableName, const DownloadData& downloadData, const std::set<std::string>& gidFilters)
 {
     if (transactionHandle_ == nullptr) {
         LOGE("the transaction has not been started");
@@ -2017,13 +2018,13 @@ CloudSyncConfig RelationalSyncAbleStorage::GetCloudSyncConfig() const
     return cloudSyncConfig_;
 }
 
-void RelationalSyncAbleStorage::SetCloudSyncConfig(const CloudSyncConfig &config)
+void RelationalSyncAbleStorage::SetCloudSyncConfig(const CloudSyncConfig& config)
 {
     std::lock_guard<std::mutex> autoLock(configMutex_);
     cloudSyncConfig_ = config;
 }
 
-bool RelationalSyncAbleStorage::IsTableExistReference(const std::string &table)
+bool RelationalSyncAbleStorage::IsTableExistReference(const std::string& table)
 {
     // check whether reference exist
     std::map<std::string, std::vector<TableReferenceProperty>> tableReference;
@@ -2035,10 +2036,10 @@ bool RelationalSyncAbleStorage::IsTableExistReference(const std::string &table)
     return !tableReference.empty();
 }
 
-void RelationalSyncAbleStorage::ReleaseUploadRecord(const std::string &tableName, const CloudWaterType &type,
-    Timestamp localMark)
+void RelationalSyncAbleStorage::ReleaseUploadRecord(
+    const std::string& tableName, const CloudWaterType& type, Timestamp localMark)
 {
     uploadRecorder_.ReleaseUploadRecord(tableName, type, localMark);
 }
-}
+} // namespace DistributedDB
 #endif

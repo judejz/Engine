@@ -26,4 +26,4 @@ TimeStamp GetTouchEventOriginTimeStamp(const TouchEvent& event)
 }
 
 void UpdatePressedKeyCodes(std::vector<KeyCode>& pressedKeyCodes) {}
-} // namespace OHOS::Ace
+} // namespace OHOS::Ace::Platform

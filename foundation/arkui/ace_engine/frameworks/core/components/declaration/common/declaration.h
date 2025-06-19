@@ -478,8 +478,8 @@ protected:
     static void SetBorderImageGradientType(const std::string& gradientType, Declaration& declaration);
     static void SetBorderImageGradientDirections(
         const std::unique_ptr<JsonValue>& gradientDirections, Declaration& declaration);
-    static void SetBorderImageGradientColor(const std::unique_ptr<JsonValue>& gradientColorValues,
-        Declaration& declaration);
+    static void SetBorderImageGradientColor(
+        const std::unique_ptr<JsonValue>& gradientColorValues, Declaration& declaration);
     static void SetBorderImageFindUrl(const std::string& value, Declaration& declaration);
 
     std::string GetTransformJsonValue(const std::string& value);

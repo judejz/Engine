@@ -14,7 +14,7 @@
  */
 #include "win_glibc.h"
 namespace OHOS {
-__attribute__((visibility("default"))) int pthread_setname_np(int tid, const char *name)
+__attribute__((visibility("default"))) int pthread_setname_np(int tid, const char* name)
 {
     return 0;
 }
@@ -23,4 +23,4 @@ __attribute__((visibility("default"))) int pthread_self()
 {
     return 0;
 }
-}
+} // namespace OHOS

@@ -45,8 +45,7 @@ public:
      * @param options  runtime effect options to be set
      * @return A shared pointer to RuntimeEffect
      */
-    static std::shared_ptr<RuntimeEffect> CreateForShader(const std::string& sl,
-        const RuntimeEffectOptions&);
+    static std::shared_ptr<RuntimeEffect> CreateForShader(const std::string& sl, const RuntimeEffectOptions&);
     static std::shared_ptr<RuntimeEffect> CreateForShader(const std::string& sl);
     static std::shared_ptr<RuntimeEffect> CreateForES3Shader(const std::string& sl);
 
@@ -63,10 +62,8 @@ public:
     RuntimeEffect(const std::string& sl, const RuntimeEffectOptions&) noexcept;
     RuntimeEffect(const std::string& sl, const RuntimeEffectOptions&, bool isES3) noexcept;
     RuntimeEffect(const std::string& sl, bool isBlender) noexcept;
-    std::shared_ptr<ShaderEffect> MakeShader(std::shared_ptr<Data> uniforms,
-                                             std::shared_ptr<ShaderEffect> children[],
-                                             size_t childCount, const Matrix* localMatrix,
-                                             bool isOpaque);
+    std::shared_ptr<ShaderEffect> MakeShader(std::shared_ptr<Data> uniforms, std::shared_ptr<ShaderEffect> children[],
+        size_t childCount, const Matrix* localMatrix, bool isOpaque);
     virtual ~RuntimeEffect() = default;
     virtual DrawingType GetDrawingType() const
     {

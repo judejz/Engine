@@ -648,8 +648,8 @@ HWTEST_F(SideBarPatternTestNg, SideBarPatternTestNg022, TestSize.Level1)
     ASSERT_NE(layoutProperty, nullptr);
     auto layoutWrapper = AceType::MakeRefPtr<LayoutWrapperNode>(hostNode, geometryNode, layoutProperty);
     ASSERT_NE(layoutWrapper, nullptr);
-    auto layoutAlgorithmWrapper = AceType::MakeRefPtr<LayoutAlgorithmWrapper>(
-        AceType::MakeRefPtr<SideBarContainerLayoutAlgorithm>());
+    auto layoutAlgorithmWrapper =
+        AceType::MakeRefPtr<LayoutAlgorithmWrapper>(AceType::MakeRefPtr<SideBarContainerLayoutAlgorithm>());
     ASSERT_NE(layoutAlgorithmWrapper, nullptr);
     layoutWrapper->SetLayoutAlgorithm(layoutAlgorithmWrapper);
 
@@ -1836,10 +1836,10 @@ HWTEST_F(SideBarPatternTestNg, SideBarPatternTestNg061, TestSize.Level1)
     auto nodeId = stack->ClaimNodeId();
     auto frameNode = FrameNode::CreateFrameNode("Test", nodeId, pattern);
     EXPECT_FALSE(frameNode == nullptr);
-    auto backButton = FrameNode::CreateFrameNode(
-        V2::BUTTON_ETS_TAG, 33, AceType::MakeRefPtr<SideBarContainerPattern>());
-    auto backButton1 = FrameNode::CreateFrameNode(
-        V2::BUTTON_ETS_TAG, 34, AceType::MakeRefPtr<SideBarContainerPattern>());
+    auto backButton =
+        FrameNode::CreateFrameNode(V2::BUTTON_ETS_TAG, 33, AceType::MakeRefPtr<SideBarContainerPattern>());
+    auto backButton1 =
+        FrameNode::CreateFrameNode(V2::BUTTON_ETS_TAG, 34, AceType::MakeRefPtr<SideBarContainerPattern>());
     frameNode->children_.push_back(backButton);
     frameNode->children_.push_back(backButton1);
     auto sideBarNode = pattern->GetControlButtonNode();

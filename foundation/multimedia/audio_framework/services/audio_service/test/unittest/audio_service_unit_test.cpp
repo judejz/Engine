@@ -45,8 +45,9 @@ public:
 };
 
 class AudioParameterCallbackTest : public AudioParameterCallback {
-    virtual void OnAudioParameterChange(const std::string networkId, const AudioParamKey key,
-        const std::string& condition, const std::string& value) {}
+    virtual void OnAudioParameterChange(
+        const std::string networkId, const AudioParamKey key, const std::string& condition, const std::string& value)
+    {}
 };
 
 void AudioServiceUnitTest::SetUpTestCase(void)
@@ -90,7 +91,7 @@ HWTEST(AudioServiceUnitTest, AudioProcessProxy_001, TestSize.Level1)
     uint32_t byteSizePerFrame = 1000;
     buffer = OHAudioBuffer::CreateFromLocal(totalSizeInFrame, spanSizeInFrame, byteSizePerFrame);
 
-    ret=audioProcessProxy->ResolveBuffer(buffer);
+    ret = audioProcessProxy->ResolveBuffer(buffer);
     EXPECT_LT(ret, TEST_RET_NUM);
 
     ret = audioProcessProxy->Start();
@@ -133,7 +134,7 @@ HWTEST(AudioServiceUnitTest, AudioManagerProxy_001, TestSize.Level1)
     bool isMute = true;
     ret = audioManagerProxy->SetMicrophoneMute(isMute);
     if (ret == ERR_PERMISSION_DENIED) {
-        return ;
+        return;
     }
     EXPECT_EQ(ret, SUCCESS);
 
@@ -167,10 +168,10 @@ HWTEST(AudioServiceUnitTest, AudioManagerProxy_002, TestSize.Level1)
 
     const std::string networkId = "LocalDevice";
     const AudioParamKey key = AudioParamKey::VOLUME;
-    AudioVolumeType volumeType =AudioVolumeType::STREAM_MEDIA;
+    AudioVolumeType volumeType = AudioVolumeType::STREAM_MEDIA;
     int32_t groupId = 0;
-    std::string condition = "EVENT_TYPE=1;VOLUME_GROUP_ID=" + std::to_string(groupId) + ";AUDIO_VOLUME_TYPE="
-        + std::to_string(volumeType) + ";";
+    std::string condition = "EVENT_TYPE=1;VOLUME_GROUP_ID=" + std::to_string(groupId) +
+                            ";AUDIO_VOLUME_TYPE=" + std::to_string(volumeType) + ";";
     std::string value = std::to_string(volume);
     audioManagerProxy->SetAudioParameter(networkId, key, condition, value);
     const std::string retStr = audioManagerProxy->GetAudioParameter(networkId, key, condition);
@@ -193,7 +194,7 @@ HWTEST(AudioServiceUnitTest, AudioManagerProxy_004, TestSize.Level1)
     std::vector<Library> libraries;
     Library library = {};
     library.name = "testname";
-    library.path ="test.so";
+    library.path = "test.so";
     libraries.push_back(library);
 
     std::vector<Effect> effects;
@@ -222,15 +223,14 @@ HWTEST(AudioServiceUnitTest, AudioManagerListenerStub_001, TestSize.Level1)
     float volume = 0.1;
     const std::string networkId = "LocalDevice";
     const AudioParamKey key = AudioParamKey::VOLUME;
-    AudioVolumeType volumeType =AudioVolumeType::STREAM_MEDIA;
+    AudioVolumeType volumeType = AudioVolumeType::STREAM_MEDIA;
     int32_t groupId = 0;
-    std::string condition = "EVENT_TYPE=1;VOLUME_GROUP_ID=" + std::to_string(groupId) + ";AUDIO_VOLUME_TYPE="
-        + std::to_string(volumeType) + ";";
+    std::string condition = "EVENT_TYPE=1;VOLUME_GROUP_ID=" + std::to_string(groupId) +
+                            ";AUDIO_VOLUME_TYPE=" + std::to_string(volumeType) + ";";
     std::string value = std::to_string(volume);
     audioManagerListenerStub->OnAudioParameterChange(networkId, key, condition, value);
     EXPECT_NE(value, "");
 }
-
 
 /**
  * @tc.name  : Test AudioProcessInClientInner API
@@ -286,12 +286,7 @@ HWTEST(AudioServiceUnitTest, AudioDeviceDescriptor_001, TestSize.Level1)
     std::string macAddress = "";
     audioDeviceDescriptor->SetDeviceInfo(deviceName, macAddress);
 
-    DeviceStreamInfo audioStreamInfo = {
-        SAMPLE_RATE_48000,
-        ENCODING_PCM,
-        SAMPLE_S16LE,
-        STEREO
-    };
+    DeviceStreamInfo audioStreamInfo = { SAMPLE_RATE_48000, ENCODING_PCM, SAMPLE_S16LE, STEREO };
     int32_t channelMask = 1;
     audioDeviceDescriptor->SetDeviceCapability(audioStreamInfo, channelMask);
 

@@ -1,4 +1,4 @@
- /*
+/*
  * Copyright (C) 2023 Huawei Device Co., Ltd.
  * Licensed under the Apache License, Version 2.0 (the "License");
  * you may not use this file except in compliance with the License.
@@ -44,16 +44,16 @@ public:
     void TearDown(void);
 
 protected:
-    const ::testing::TestInfo *testInfo_ = nullptr;
+    const ::testing::TestInfo* testInfo_ = nullptr;
     bool createCodecSuccess_ = false;
-    OH_AVCapability *cap = nullptr;
+    OH_AVCapability* cap = nullptr;
 };
 
 void HwdecStateNdkTest::SetUpTestCase(void) {}
 
 void HwdecStateNdkTest::TearDownTestCase(void) {}
 
-VDecNdkSample *vDecSample = NULL;
+VDecNdkSample* vDecSample = NULL;
 
 void HwdecStateNdkTest::SetUp(void)
 {

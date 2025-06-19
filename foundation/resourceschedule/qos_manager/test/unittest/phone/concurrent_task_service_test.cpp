@@ -23,7 +23,6 @@ using namespace testing;
 using namespace testing::ext;
 using namespace OHOS::ConcurrentTask;
 
-
 class ConcurrentTaskServiceTest : public testing::Test {
 public:
     static void SetUpTestCase();
@@ -32,21 +31,13 @@ public:
     void TearDown();
 };
 
-void ConcurrentTaskServiceTest::SetUpTestCase()
-{
-}
+void ConcurrentTaskServiceTest::SetUpTestCase() {}
 
-void ConcurrentTaskServiceTest::TearDownTestCase()
-{
-}
+void ConcurrentTaskServiceTest::TearDownTestCase() {}
 
-void ConcurrentTaskServiceTest::SetUp()
-{
-}
+void ConcurrentTaskServiceTest::SetUp() {}
 
-void ConcurrentTaskServiceTest::TearDown()
-{
-}
+void ConcurrentTaskServiceTest::TearDown() {}
 
 /**
  * @tc.name: QueryIntervalTest
@@ -56,7 +47,7 @@ void ConcurrentTaskServiceTest::TearDown()
 HWTEST_F(ConcurrentTaskServiceTest, QueryIntervalTest, TestSize.Level1)
 {
     int queryItem = 0;
-    IntervalReply queryRs = {87, 657, 357, 214};
+    IntervalReply queryRs = { 87, 657, 357, 214 };
     ConcurrentTaskService queInt;
     queInt.QueryInterval(queryItem, queryRs);
 }
@@ -76,5 +67,5 @@ HWTEST_F(ConcurrentTaskServiceTest, QueryDeadlineTest, TestSize.Level1)
     ConcurrentTaskService queInt;
     queInt.QueryDeadline(queryItem, ddlReply, payload);
 }
-}
-}
+} // namespace FFRT_TEST
+} // namespace OHOS

@@ -51,8 +51,8 @@ public:
 
     virtual float GetSystemVolumeDb(AudioStreamType streamType) = 0;
 
-    virtual int32_t SetStreamMute(AudioStreamType streamType, bool mute,
-        StreamUsage streamUsage = STREAM_USAGE_UNKNOWN) = 0;
+    virtual int32_t SetStreamMute(
+        AudioStreamType streamType, bool mute, StreamUsage streamUsage = STREAM_USAGE_UNKNOWN) = 0;
 
     virtual int32_t SetSourceOutputStreamMute(int32_t uid, bool setMute) = 0;
 
@@ -64,37 +64,37 @@ public:
 
     virtual std::vector<SourceOutput> GetAllSourceOutputs() = 0;
 
-    virtual AudioIOHandle OpenAudioPort(const AudioModuleInfo &audioPortInfo) = 0;
+    virtual AudioIOHandle OpenAudioPort(const AudioModuleInfo& audioPortInfo) = 0;
 
     virtual int32_t CloseAudioPort(AudioIOHandle ioHandle) = 0;
 
     virtual int32_t SelectDevice(DeviceRole deviceRole, InternalDeviceType deviceType, std::string name);
 
-    virtual int32_t SetDeviceActive(InternalDeviceType deviceType,
-                                    std::string name, bool active, DeviceFlag flag = ALL_DEVICES_FLAG) = 0;
+    virtual int32_t SetDeviceActive(
+        InternalDeviceType deviceType, std::string name, bool active, DeviceFlag flag = ALL_DEVICES_FLAG) = 0;
 
     virtual int32_t MoveSinkInputByIndexOrName(uint32_t sinkInputId, uint32_t sinkIndex, std::string sinkName) = 0;
 
-    virtual int32_t MoveSourceOutputByIndexOrName(uint32_t sourceOutputId,
-        uint32_t sourceIndex, std::string sourceName) = 0;
+    virtual int32_t MoveSourceOutputByIndexOrName(
+        uint32_t sourceOutputId, uint32_t sourceIndex, std::string sourceName) = 0;
 
     virtual int32_t SetRingerMode(AudioRingerMode ringerMode) = 0;
 
     virtual AudioRingerMode GetRingerMode() const = 0;
 
-    virtual int32_t SetAudioStreamRemovedCallback(AudioStreamRemovedCallback *callback) = 0;
+    virtual int32_t SetAudioStreamRemovedCallback(AudioStreamRemovedCallback* callback) = 0;
 
-    virtual int32_t SuspendAudioDevice(std::string &name, bool isSuspend) = 0;
+    virtual int32_t SuspendAudioDevice(std::string& name, bool isSuspend) = 0;
 
     virtual void SetVolumeForSwitchDevice(InternalDeviceType deviceType) = 0;
 
-    virtual bool SetSinkMute(const std::string &sinkName, bool isMute, bool isSync = false) = 0;
+    virtual bool SetSinkMute(const std::string& sinkName, bool isMute, bool isSync = false) = 0;
 
     virtual float CalculateVolumeDb(int32_t volumeLevel) = 0;
 
-    virtual int32_t SetSystemSoundUri(const std::string &key, const std::string &uri) = 0;
+    virtual int32_t SetSystemSoundUri(const std::string& key, const std::string& uri) = 0;
 
-    virtual std::string GetSystemSoundUri(const std::string &key) = 0;
+    virtual std::string GetSystemSoundUri(const std::string& key) = 0;
 
     virtual float GetMinStreamVolume() const = 0;
 
@@ -104,7 +104,7 @@ public:
 
     virtual bool IsVolumeUnadjustable() = 0;
 
-    virtual void GetStreamVolumeInfoMap(StreamVolumeInfoMap &streamVolumeInfos);
+    virtual void GetStreamVolumeInfoMap(StreamVolumeInfoMap& streamVolumeInfos);
 
     virtual void SetAbsVolumeScene(bool isAbsVolumeScene) = 0;
 
@@ -116,7 +116,7 @@ public:
 
     virtual float GetSystemVolumeInDb(AudioVolumeType volumeType, int32_t volumeLevel, DeviceType deviceType) = 0;
 
-    virtual std::string GetModuleArgs(const AudioModuleInfo &audioModuleInfo) const = 0;
+    virtual std::string GetModuleArgs(const AudioModuleInfo& audioModuleInfo) const = 0;
 
     virtual void ResetRemoteCastDeviceVolume();
 
@@ -134,13 +134,13 @@ public:
 
     virtual int32_t GetSafeVolumeTimeout() const = 0;
 
-    virtual void SafeVolumeDump(std::string &dumpString) = 0;
+    virtual void SafeVolumeDump(std::string& dumpString) = 0;
 
     virtual void SetActiveDevice(DeviceType deviceType) = 0;
 
     virtual DeviceType GetActiveDevice() = 0;
 
-    virtual void NotifyAccountsChanged(const int &id) = 0;
+    virtual void NotifyAccountsChanged(const int& id) = 0;
 
     virtual int32_t GetCurActivateCount() const = 0;
 
@@ -148,12 +148,12 @@ public:
 
     virtual int32_t SetPersistMicMuteState(const bool isMute) = 0;
 
-    virtual int32_t GetPersistMicMuteState(bool &isMute) const = 0;
+    virtual int32_t GetPersistMicMuteState(bool& isMute) const = 0;
 
     virtual void HandleSaveVolume(DeviceType deviceType, AudioStreamType streamType, int32_t volumeLevel) = 0;
 
-    virtual void HandleStreamMuteStatus(AudioStreamType streamType, bool mute,
-        StreamUsage streamUsage = STREAM_USAGE_UNKNOWN) = 0;
+    virtual void HandleStreamMuteStatus(
+        AudioStreamType streamType, bool mute, StreamUsage streamUsage = STREAM_USAGE_UNKNOWN) = 0;
 
     virtual void HandleRingerMode(AudioRingerMode ringerMode) = 0;
 };

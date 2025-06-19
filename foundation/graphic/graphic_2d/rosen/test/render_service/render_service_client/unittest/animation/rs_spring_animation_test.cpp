@@ -62,7 +62,8 @@ HWTEST_F(RSSpringAnimationTest, GetTimingCurveTest001, Level1)
 {
     auto property = std::make_shared<RSPropertyBase>();
     auto byValue = std::make_shared<RSPropertyBase>();
-    RSSpringAnimation rsSpringAnimation(property, byValue);;
+    RSSpringAnimation rsSpringAnimation(property, byValue);
+    ;
     rsSpringAnimation.GetTimingCurve();
     ASSERT_NE(property, nullptr);
     ASSERT_NE(byValue, nullptr);
@@ -86,4 +87,4 @@ HWTEST_F(RSSpringAnimationTest, StartRenderAnimationTest, Level1)
     ASSERT_NE(byValue, nullptr);
     ASSERT_NE(animation, nullptr);
 }
-}
+} // namespace OHOS::Rosen

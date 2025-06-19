@@ -38,37 +38,35 @@
 
 namespace DistributedDB {
 namespace {
-    struct PragmaCmdPair {
-        int externCmd = 0;
-        int innerCmd = 0;
-    };
+struct PragmaCmdPair {
+    int externCmd = 0;
+    int innerCmd = 0;
+};
 
-    const PragmaCmdPair g_pragmaMap[] = {
-        {GET_DEVICE_IDENTIFIER_OF_ENTRY, PRAGMA_GET_DEVICE_IDENTIFIER_OF_ENTRY},
-        {AUTO_SYNC, PRAGMA_AUTO_SYNC},
-        {PERFORMANCE_ANALYSIS_GET_REPORT, PRAGMA_PERFORMANCE_ANALYSIS_GET_REPORT},
-        {PERFORMANCE_ANALYSIS_OPEN, PRAGMA_PERFORMANCE_ANALYSIS_OPEN},
-        {PERFORMANCE_ANALYSIS_CLOSE, PRAGMA_PERFORMANCE_ANALYSIS_CLOSE},
-        {PERFORMANCE_ANALYSIS_SET_REPORTFILENAME, PRAGMA_PERFORMANCE_ANALYSIS_SET_REPORTFILENAME},
-        {GET_IDENTIFIER_OF_DEVICE, PRAGMA_GET_IDENTIFIER_OF_DEVICE},
-        {GET_QUEUED_SYNC_SIZE, PRAGMA_GET_QUEUED_SYNC_SIZE},
-        {SET_QUEUED_SYNC_LIMIT, PRAGMA_SET_QUEUED_SYNC_LIMIT},
-        {GET_QUEUED_SYNC_LIMIT, PRAGMA_GET_QUEUED_SYNC_LIMIT},
-        {SET_WIPE_POLICY, PRAGMA_SET_WIPE_POLICY},
-        {RESULT_SET_CACHE_MODE, PRAGMA_RESULT_SET_CACHE_MODE},
-        {RESULT_SET_CACHE_MAX_SIZE, PRAGMA_RESULT_SET_CACHE_MAX_SIZE},
-        {SET_SYNC_RETRY, PRAGMA_SET_SYNC_RETRY},
-        {SET_MAX_LOG_LIMIT, PRAGMA_SET_MAX_LOG_LIMIT},
-        {EXEC_CHECKPOINT, PRAGMA_EXEC_CHECKPOINT},
-    };
+const PragmaCmdPair g_pragmaMap[] = {
+    { GET_DEVICE_IDENTIFIER_OF_ENTRY, PRAGMA_GET_DEVICE_IDENTIFIER_OF_ENTRY },
+    { AUTO_SYNC, PRAGMA_AUTO_SYNC },
+    { PERFORMANCE_ANALYSIS_GET_REPORT, PRAGMA_PERFORMANCE_ANALYSIS_GET_REPORT },
+    { PERFORMANCE_ANALYSIS_OPEN, PRAGMA_PERFORMANCE_ANALYSIS_OPEN },
+    { PERFORMANCE_ANALYSIS_CLOSE, PRAGMA_PERFORMANCE_ANALYSIS_CLOSE },
+    { PERFORMANCE_ANALYSIS_SET_REPORTFILENAME, PRAGMA_PERFORMANCE_ANALYSIS_SET_REPORTFILENAME },
+    { GET_IDENTIFIER_OF_DEVICE, PRAGMA_GET_IDENTIFIER_OF_DEVICE },
+    { GET_QUEUED_SYNC_SIZE, PRAGMA_GET_QUEUED_SYNC_SIZE },
+    { SET_QUEUED_SYNC_LIMIT, PRAGMA_SET_QUEUED_SYNC_LIMIT },
+    { GET_QUEUED_SYNC_LIMIT, PRAGMA_GET_QUEUED_SYNC_LIMIT },
+    { SET_WIPE_POLICY, PRAGMA_SET_WIPE_POLICY },
+    { RESULT_SET_CACHE_MODE, PRAGMA_RESULT_SET_CACHE_MODE },
+    { RESULT_SET_CACHE_MAX_SIZE, PRAGMA_RESULT_SET_CACHE_MAX_SIZE },
+    { SET_SYNC_RETRY, PRAGMA_SET_SYNC_RETRY },
+    { SET_MAX_LOG_LIMIT, PRAGMA_SET_MAX_LOG_LIMIT },
+    { EXEC_CHECKPOINT, PRAGMA_EXEC_CHECKPOINT },
+};
 
-    constexpr const char *INVALID_CONNECTION = "[KvStoreNbDelegate] Invalid connection for operation";
-}
+constexpr const char* INVALID_CONNECTION = "[KvStoreNbDelegate] Invalid connection for operation";
+} // namespace
 
-KvStoreNbDelegateImpl::KvStoreNbDelegateImpl(IKvDBConnection *conn, const std::string &storeId)
-    : conn_(conn),
-      storeId_(storeId),
-      releaseFlag_(false)
+KvStoreNbDelegateImpl::KvStoreNbDelegateImpl(IKvDBConnection* conn, const std::string& storeId)
+    : conn_(conn), storeId_(storeId), releaseFlag_(false)
 {}
 
 KvStoreNbDelegateImpl::~KvStoreNbDelegateImpl()
@@ -81,21 +79,21 @@ KvStoreNbDelegateImpl::~KvStoreNbDelegateImpl()
     conn_ = nullptr;
 }
 
-DBStatus KvStoreNbDelegateImpl::Get(const Key &key, Value &value) const
+DBStatus KvStoreNbDelegateImpl::Get(const Key& key, Value& value) const
 {
     IOption option;
     option.dataType = IOption::SYNC_DATA;
     return GetInner(option, key, value);
 }
 
-DBStatus KvStoreNbDelegateImpl::GetEntries(const Key &keyPrefix, std::vector<Entry> &entries) const
+DBStatus KvStoreNbDelegateImpl::GetEntries(const Key& keyPrefix, std::vector<Entry>& entries) const
 {
     IOption option;
     option.dataType = IOption::SYNC_DATA;
     return GetEntriesInner(option, keyPrefix, entries);
 }
 
-DBStatus KvStoreNbDelegateImpl::GetEntries(const Key &keyPrefix, KvStoreResultSet *&resultSet) const
+DBStatus KvStoreNbDelegateImpl::GetEntries(const Key& keyPrefix, KvStoreResultSet*& resultSet) const
 {
     if (conn_ == nullptr) {
         LOGE("%s", INVALID_CONNECTION);
@@ -104,7 +102,7 @@ DBStatus KvStoreNbDelegateImpl::GetEntries(const Key &keyPrefix, KvStoreResultSe
 
     IOption option;
     option.dataType = IOption::SYNC_DATA;
-    IKvDBResultSet *kvDbResultSet = nullptr;
+    IKvDBResultSet* kvDbResultSet = nullptr;
     int errCode = conn_->GetResultSet(option, keyPrefix, kvDbResultSet);
     if (errCode == E_OK) {
         resultSet = new (std::nothrow) KvStoreResultSetImpl(kvDbResultSet);
@@ -122,7 +120,7 @@ DBStatus KvStoreNbDelegateImpl::GetEntries(const Key &keyPrefix, KvStoreResultSe
     return TransferDBErrno(errCode);
 }
 
-DBStatus KvStoreNbDelegateImpl::GetEntries(const Query &query, std::vector<Entry> &entries) const
+DBStatus KvStoreNbDelegateImpl::GetEntries(const Query& query, std::vector<Entry>& entries) const
 {
     IOption option;
     option.dataType = IOption::SYNC_DATA;
@@ -143,7 +141,7 @@ DBStatus KvStoreNbDelegateImpl::GetEntries(const Query &query, std::vector<Entry
     return DB_ERROR;
 }
 
-DBStatus KvStoreNbDelegateImpl::GetEntries(const Query &query, KvStoreResultSet *&resultSet) const
+DBStatus KvStoreNbDelegateImpl::GetEntries(const Query& query, KvStoreResultSet*& resultSet) const
 {
     if (conn_ == nullptr) {
         LOGE("%s", INVALID_CONNECTION);
@@ -152,7 +150,7 @@ DBStatus KvStoreNbDelegateImpl::GetEntries(const Query &query, KvStoreResultSet 
 
     IOption option;
     option.dataType = IOption::SYNC_DATA;
-    IKvDBResultSet *kvDbResultSet = nullptr;
+    IKvDBResultSet* kvDbResultSet = nullptr;
     int errCode = conn_->GetResultSet(option, query, kvDbResultSet);
     if (errCode == E_OK) {
         resultSet = new (std::nothrow) KvStoreResultSetImpl(kvDbResultSet);
@@ -170,7 +168,7 @@ DBStatus KvStoreNbDelegateImpl::GetEntries(const Query &query, KvStoreResultSet 
     return TransferDBErrno(errCode);
 }
 
-DBStatus KvStoreNbDelegateImpl::GetCount(const Query &query, int &count) const
+DBStatus KvStoreNbDelegateImpl::GetCount(const Query& query, int& count) const
 {
     if (conn_ == nullptr) {
         LOGE("%s", INVALID_CONNECTION);
@@ -191,7 +189,7 @@ DBStatus KvStoreNbDelegateImpl::GetCount(const Query &query, int &count) const
     return TransferDBErrno(errCode);
 }
 
-DBStatus KvStoreNbDelegateImpl::CloseResultSet(KvStoreResultSet *&resultSet)
+DBStatus KvStoreNbDelegateImpl::CloseResultSet(KvStoreResultSet*& resultSet)
 {
     if (resultSet == nullptr) {
         return INVALID_ARGS;
@@ -203,8 +201,8 @@ DBStatus KvStoreNbDelegateImpl::CloseResultSet(KvStoreResultSet *&resultSet)
     }
 
     // release inner result set
-    IKvDBResultSet *kvDbResultSet = nullptr;
-    (static_cast<KvStoreResultSetImpl *>(resultSet))->GetResultSet(kvDbResultSet);
+    IKvDBResultSet* kvDbResultSet = nullptr;
+    (static_cast<KvStoreResultSetImpl*>(resultSet))->GetResultSet(kvDbResultSet);
     conn_->ReleaseResultSet(kvDbResultSet);
     // release external result set
     delete resultSet;
@@ -212,14 +210,14 @@ DBStatus KvStoreNbDelegateImpl::CloseResultSet(KvStoreResultSet *&resultSet)
     return OK;
 }
 
-DBStatus KvStoreNbDelegateImpl::Put(const Key &key, const Value &value)
+DBStatus KvStoreNbDelegateImpl::Put(const Key& key, const Value& value)
 {
     IOption option;
     option.dataType = IOption::SYNC_DATA;
     return PutInner(option, key, value);
 }
 
-DBStatus KvStoreNbDelegateImpl::PutBatch(const std::vector<Entry> &entries)
+DBStatus KvStoreNbDelegateImpl::PutBatch(const std::vector<Entry>& entries)
 {
     if (conn_ != nullptr) {
         IOption option;
@@ -237,7 +235,7 @@ DBStatus KvStoreNbDelegateImpl::PutBatch(const std::vector<Entry> &entries)
     return DB_ERROR;
 }
 
-DBStatus KvStoreNbDelegateImpl::DeleteBatch(const std::vector<Key> &keys)
+DBStatus KvStoreNbDelegateImpl::DeleteBatch(const std::vector<Key>& keys)
 {
     if (conn_ == nullptr) {
         LOGE("%s", INVALID_CONNECTION);
@@ -255,43 +253,43 @@ DBStatus KvStoreNbDelegateImpl::DeleteBatch(const std::vector<Key> &keys)
     return TransferDBErrno(errCode);
 }
 
-DBStatus KvStoreNbDelegateImpl::Delete(const Key &key)
+DBStatus KvStoreNbDelegateImpl::Delete(const Key& key)
 {
     IOption option;
     option.dataType = IOption::SYNC_DATA;
     return DeleteInner(option, key);
 }
 
-DBStatus KvStoreNbDelegateImpl::GetLocal(const Key &key, Value &value) const
+DBStatus KvStoreNbDelegateImpl::GetLocal(const Key& key, Value& value) const
 {
     IOption option;
     option.dataType = IOption::LOCAL_DATA;
     return GetInner(option, key, value);
 }
 
-DBStatus KvStoreNbDelegateImpl::GetLocalEntries(const Key &keyPrefix, std::vector<Entry> &entries) const
+DBStatus KvStoreNbDelegateImpl::GetLocalEntries(const Key& keyPrefix, std::vector<Entry>& entries) const
 {
     IOption option;
     option.dataType = IOption::LOCAL_DATA;
     return GetEntriesInner(option, keyPrefix, entries);
 }
 
-DBStatus KvStoreNbDelegateImpl::PutLocal(const Key &key, const Value &value)
+DBStatus KvStoreNbDelegateImpl::PutLocal(const Key& key, const Value& value)
 {
     IOption option;
     option.dataType = IOption::LOCAL_DATA;
     return PutInner(option, key, value);
 }
 
-DBStatus KvStoreNbDelegateImpl::DeleteLocal(const Key &key)
+DBStatus KvStoreNbDelegateImpl::DeleteLocal(const Key& key)
 {
     IOption option;
     option.dataType = IOption::LOCAL_DATA;
     return DeleteInner(option, key);
 }
 
-DBStatus KvStoreNbDelegateImpl::PublishLocal(const Key &key, bool deleteLocal, bool updateTimestamp,
-    const KvStoreNbPublishOnConflict &onConflict)
+DBStatus KvStoreNbDelegateImpl::PublishLocal(
+    const Key& key, bool deleteLocal, bool updateTimestamp, const KvStoreNbPublishOnConflict& onConflict)
 {
     if (key.empty() || key.size() > DBConstant::MAX_KEY_SIZE) {
         LOGW("[KvStoreNbDelegate][Publish] Invalid para");
@@ -299,7 +297,7 @@ DBStatus KvStoreNbDelegateImpl::PublishLocal(const Key &key, bool deleteLocal, b
     }
 
     if (conn_ != nullptr) {
-        PragmaPublishInfo publishInfo{ key, deleteLocal, updateTimestamp, onConflict };
+        PragmaPublishInfo publishInfo { key, deleteLocal, updateTimestamp, onConflict };
         int errCode = conn_->Pragma(PRAGMA_PUBLISH_LOCAL, static_cast<PragmaData>(&publishInfo));
         if (errCode != E_OK) {
             LOGD("[KvStoreNbDelegate] Publish local err:%d", errCode);
@@ -312,7 +310,7 @@ DBStatus KvStoreNbDelegateImpl::PublishLocal(const Key &key, bool deleteLocal, b
     return DB_ERROR;
 }
 
-DBStatus KvStoreNbDelegateImpl::UnpublishToLocal(const Key &key, bool deletePublic, bool updateTimestamp)
+DBStatus KvStoreNbDelegateImpl::UnpublishToLocal(const Key& key, bool deletePublic, bool updateTimestamp)
 {
     if (key.empty() || key.size() > DBConstant::MAX_KEY_SIZE) {
         LOGW("[KvStoreNbDelegate][Unpublish] Invalid para");
@@ -320,7 +318,7 @@ DBStatus KvStoreNbDelegateImpl::UnpublishToLocal(const Key &key, bool deletePubl
     }
 
     if (conn_ != nullptr) {
-        PragmaUnpublishInfo unpublishInfo{ key, deletePublic, updateTimestamp };
+        PragmaUnpublishInfo unpublishInfo { key, deletePublic, updateTimestamp };
         int errCode = conn_->Pragma(PRAGMA_UNPUBLISH_SYNC, static_cast<PragmaData>(&unpublishInfo));
         if (errCode != E_OK) {
             LOGD("[KvStoreNbDelegate] Unpublish result:%d", errCode);
@@ -333,7 +331,7 @@ DBStatus KvStoreNbDelegateImpl::UnpublishToLocal(const Key &key, bool deletePubl
     return DB_ERROR;
 }
 
-DBStatus KvStoreNbDelegateImpl::PutLocalBatch(const std::vector<Entry> &entries)
+DBStatus KvStoreNbDelegateImpl::PutLocalBatch(const std::vector<Entry>& entries)
 {
     if (conn_ == nullptr) {
         LOGE("%s", INVALID_CONNECTION);
@@ -351,7 +349,7 @@ DBStatus KvStoreNbDelegateImpl::PutLocalBatch(const std::vector<Entry> &entries)
     return OK;
 }
 
-DBStatus KvStoreNbDelegateImpl::DeleteLocalBatch(const std::vector<Key> &keys)
+DBStatus KvStoreNbDelegateImpl::DeleteLocalBatch(const std::vector<Key>& keys)
 {
     if (conn_ == nullptr) {
         LOGE("%s", INVALID_CONNECTION);
@@ -369,7 +367,7 @@ DBStatus KvStoreNbDelegateImpl::DeleteLocalBatch(const std::vector<Key> &keys)
     return TransferDBErrno(errCode);
 }
 
-DBStatus KvStoreNbDelegateImpl::RegisterObserver(const Key &key, unsigned int mode, KvStoreObserver *observer)
+DBStatus KvStoreNbDelegateImpl::RegisterObserver(const Key& key, unsigned int mode, KvStoreObserver* observer)
 {
     if (key.size() > DBConstant::MAX_KEY_SIZE) {
         return INVALID_ARGS;
@@ -381,7 +379,7 @@ DBStatus KvStoreNbDelegateImpl::RegisterObserver(const Key &key, unsigned int mo
     return RegisterDeviceObserver(key, static_cast<unsigned int>(rawMode), observer);
 }
 
-DBStatus KvStoreNbDelegateImpl::RegisterDeviceObserver(const Key &key, unsigned int mode, KvStoreObserver *observer)
+DBStatus KvStoreNbDelegateImpl::RegisterDeviceObserver(const Key& key, unsigned int mode, KvStoreObserver* observer)
 {
     if (!ParamCheckUtils::CheckObserver(key, mode)) {
         LOGE("Register nb observer by illegal mode or key size!");
@@ -413,9 +411,9 @@ DBStatus KvStoreNbDelegateImpl::RegisterDeviceObserver(const Key &key, unsigned 
 
     int errCode = E_OK;
     auto storeId = storeId_;
-    KvDBObserverHandle *observerHandle = conn_->RegisterObserver(
+    KvDBObserverHandle* observerHandle = conn_->RegisterObserver(
         mode, key,
-        [observer, storeId](const KvDBCommitNotifyData &notifyData) {
+        [observer, storeId](const KvDBCommitNotifyData& notifyData) {
             KvStoreChangedDataImpl data(&notifyData);
             LOGD("[KvStoreNbDelegate] Trigger [%s] on change", storeId.c_str());
             observer->OnChange(data);
@@ -427,13 +425,12 @@ DBStatus KvStoreNbDelegateImpl::RegisterDeviceObserver(const Key &key, unsigned 
         return DB_ERROR;
     }
 
-    observerMap_.insert(std::pair<const KvStoreObserver *, const KvDBObserverHandle *>(observer, observerHandle));
+    observerMap_.insert(std::pair<const KvStoreObserver*, const KvDBObserverHandle*>(observer, observerHandle));
     LOGI("[KvStoreNbDelegate] RegisterDeviceObserver ok mode:%u", mode);
     return OK;
 }
 
-DBStatus KvStoreNbDelegateImpl::RegisterCloudObserver(const Key &key, unsigned int mode,
-    KvStoreObserver *observer)
+DBStatus KvStoreNbDelegateImpl::RegisterCloudObserver(const Key& key, unsigned int mode, KvStoreObserver* observer)
 {
     if (conn_ == nullptr) {
         LOGE("%s", INVALID_CONNECTION);
@@ -453,7 +450,7 @@ DBStatus KvStoreNbDelegateImpl::RegisterCloudObserver(const Key &key, unsigned i
 
     auto storeId = storeId_;
     ObserverAction action = [observer, storeId](
-                                const std::string &device, ChangedData &&changedData, bool isChangedData) {
+                                const std::string& device, ChangedData&& changedData, bool isChangedData) {
         if (isChangedData) {
             LOGD("[KvStoreNbDelegate] Trigger [%s] on change", storeId.c_str());
             observer->OnChange(Origin::ORIGIN_CLOUD, device, std::move(changedData));
@@ -469,7 +466,7 @@ DBStatus KvStoreNbDelegateImpl::RegisterCloudObserver(const Key &key, unsigned i
     return OK;
 }
 
-DBStatus KvStoreNbDelegateImpl::UnRegisterObserver(const KvStoreObserver *observer)
+DBStatus KvStoreNbDelegateImpl::UnRegisterObserver(const KvStoreObserver* observer)
 {
     if (observer == nullptr) {
         return INVALID_ARGS;
@@ -488,7 +485,7 @@ DBStatus KvStoreNbDelegateImpl::UnRegisterObserver(const KvStoreObserver *observ
     return devRet;
 }
 
-DBStatus KvStoreNbDelegateImpl::UnRegisterDeviceObserver(const KvStoreObserver *observer)
+DBStatus KvStoreNbDelegateImpl::UnRegisterDeviceObserver(const KvStoreObserver* observer)
 {
     std::lock_guard<std::mutex> lockGuard(observerMapLock_);
     auto iter = observerMap_.find(observer);
@@ -497,7 +494,7 @@ DBStatus KvStoreNbDelegateImpl::UnRegisterDeviceObserver(const KvStoreObserver *
         return NOT_FOUND;
     }
 
-    const KvDBObserverHandle *observerHandle = iter->second;
+    const KvDBObserverHandle* observerHandle = iter->second;
     int errCode = conn_->UnRegisterObserver(observerHandle);
     if (errCode != E_OK) {
         LOGE("[KvStoreNbDelegate] UnRegistObserver failed:%d!", errCode);
@@ -507,7 +504,7 @@ DBStatus KvStoreNbDelegateImpl::UnRegisterDeviceObserver(const KvStoreObserver *
     return OK;
 }
 
-DBStatus KvStoreNbDelegateImpl::UnRegisterCloudObserver(const KvStoreObserver *observer)
+DBStatus KvStoreNbDelegateImpl::UnRegisterCloudObserver(const KvStoreObserver* observer)
 {
     std::lock_guard<std::mutex> lockGuard(observerMapLock_);
     auto iter = cloudObserverMap_.find(observer);
@@ -524,7 +521,7 @@ DBStatus KvStoreNbDelegateImpl::UnRegisterCloudObserver(const KvStoreObserver *o
     return OK;
 }
 
-DBStatus KvStoreNbDelegateImpl::RemoveDeviceData(const std::string &device)
+DBStatus KvStoreNbDelegateImpl::RemoveDeviceData(const std::string& device)
 {
     if (conn_ == nullptr) {
         LOGE("%s", INVALID_CONNECTION);
@@ -533,8 +530,7 @@ DBStatus KvStoreNbDelegateImpl::RemoveDeviceData(const std::string &device)
     if (device.empty() || device.length() > DBConstant::MAX_DEV_LENGTH) {
         return INVALID_ARGS;
     }
-    int errCode = conn_->Pragma(PRAGMA_RM_DEVICE_DATA,
-        const_cast<void *>(static_cast<const void *>(&device)));
+    int errCode = conn_->Pragma(PRAGMA_RM_DEVICE_DATA, const_cast<void*>(static_cast<const void*>(&device)));
     if (errCode != E_OK) {
         LOGE("[KvStoreNbDelegate] Remove device data failed:%d", errCode);
         return TransferDBErrno(errCode);
@@ -547,9 +543,8 @@ std::string KvStoreNbDelegateImpl::GetStoreId() const
     return storeId_;
 }
 
-DBStatus KvStoreNbDelegateImpl::Sync(const std::vector<std::string> &devices, SyncMode mode,
-    const std::function<void(const std::map<std::string, DBStatus> &devicesMap)> &onComplete,
-    bool wait = false)
+DBStatus KvStoreNbDelegateImpl::Sync(const std::vector<std::string>& devices, SyncMode mode,
+    const std::function<void(const std::map<std::string, DBStatus>& devicesMap)>& onComplete, bool wait = false)
 {
     if (conn_ == nullptr) {
         LOGE("%s", INVALID_CONNECTION);
@@ -561,9 +556,8 @@ DBStatus KvStoreNbDelegateImpl::Sync(const std::vector<std::string> &devices, Sy
     }
 
     PragmaSync pragmaData(
-        devices, mode, [this, onComplete](const std::map<std::string, int> &statuses) {
-            OnSyncComplete(statuses, onComplete);
-        }, wait);
+        devices, mode,
+        [this, onComplete](const std::map<std::string, int>& statuses) { OnSyncComplete(statuses, onComplete); }, wait);
     int errCode = conn_->Pragma(PRAGMA_SYNC_DEVICES, &pragmaData);
     if (errCode < E_OK) {
         LOGE("[KvStoreNbDelegate] Sync data failed:%d", errCode);
@@ -572,9 +566,9 @@ DBStatus KvStoreNbDelegateImpl::Sync(const std::vector<std::string> &devices, Sy
     return OK;
 }
 
-DBStatus KvStoreNbDelegateImpl::Sync(const std::vector<std::string> &devices, SyncMode mode,
-    const std::function<void(const std::map<std::string, DBStatus> &devicesMap)> &onComplete,
-    const Query &query, bool wait)
+DBStatus KvStoreNbDelegateImpl::Sync(const std::vector<std::string>& devices, SyncMode mode,
+    const std::function<void(const std::map<std::string, DBStatus>& devicesMap)>& onComplete, const Query& query,
+    bool wait)
 {
     if (conn_ == nullptr) {
         LOGE("%s", INVALID_CONNECTION);
@@ -595,9 +589,8 @@ DBStatus KvStoreNbDelegateImpl::Sync(const std::vector<std::string> &devices, Sy
         return NOT_SUPPORT;
     }
     PragmaSync pragmaData(
-        devices, mode, querySyncObj, [this, onComplete](const std::map<std::string, int> &statuses) {
-            OnSyncComplete(statuses, onComplete);
-        }, wait);
+        devices, mode, querySyncObj,
+        [this, onComplete](const std::map<std::string, int>& statuses) { OnSyncComplete(statuses, onComplete); }, wait);
     int errCode = conn_->Pragma(PRAGMA_SYNC_DEVICES, &pragmaData);
     if (errCode < E_OK) {
         LOGE("[KvStoreNbDelegate] QuerySync data failed:%d", errCode);
@@ -606,7 +599,7 @@ DBStatus KvStoreNbDelegateImpl::Sync(const std::vector<std::string> &devices, Sy
     return OK;
 }
 
-DBStatus KvStoreNbDelegateImpl::Pragma(PragmaCmd cmd, PragmaData &paramData)
+DBStatus KvStoreNbDelegateImpl::Pragma(PragmaCmd cmd, PragmaData& paramData)
 {
     if (conn_ == nullptr) {
         LOGE("%s", INVALID_CONNECTION);
@@ -614,7 +607,7 @@ DBStatus KvStoreNbDelegateImpl::Pragma(PragmaCmd cmd, PragmaData &paramData)
     }
 
     int errCode = -E_NOT_SUPPORT;
-    for (const auto &item : g_pragmaMap) {
+    for (const auto& item : g_pragmaMap) {
         if (item.externCmd == cmd) {
             errCode = conn_->Pragma(item.innerCmd, paramData);
             break;
@@ -628,7 +621,7 @@ DBStatus KvStoreNbDelegateImpl::Pragma(PragmaCmd cmd, PragmaData &paramData)
     return OK;
 }
 
-DBStatus KvStoreNbDelegateImpl::SetConflictNotifier(int conflictType, const KvStoreNbConflictNotifier &notifier)
+DBStatus KvStoreNbDelegateImpl::SetConflictNotifier(int conflictType, const KvStoreNbConflictNotifier& notifier)
 {
     if (conn_ == nullptr) {
         LOGE("%s", INVALID_CONNECTION);
@@ -646,26 +639,25 @@ DBStatus KvStoreNbDelegateImpl::SetConflictNotifier(int conflictType, const KvSt
         goto END;
     }
 
-    errCode = conn_->SetConflictNotifier(conflictType,
-        [conflictType, notifier](const KvDBCommitNotifyData &data) {
-            int resultCode;
-            const std::list<KvDBConflictEntry> entries = data.GetCommitConflicts(resultCode);
-            if (resultCode != E_OK) {
-                LOGE("Get commit conflicted entries failed:%d!", resultCode);
-                return;
-            }
+    errCode = conn_->SetConflictNotifier(conflictType, [conflictType, notifier](const KvDBCommitNotifyData& data) {
+        int resultCode;
+        const std::list<KvDBConflictEntry> entries = data.GetCommitConflicts(resultCode);
+        if (resultCode != E_OK) {
+            LOGE("Get commit conflicted entries failed:%d!", resultCode);
+            return;
+        }
 
-            for (const auto &entry : entries) {
-                // Prohibit signed numbers to perform bit operations
-                uint32_t entryType = static_cast<uint32_t>(entry.type);
-                uint32_t type = static_cast<uint32_t>(conflictType);
-                if (entryType & type) {
-                    KvStoreNbConflictDataImpl dataImpl;
-                    dataImpl.SetConflictData(entry);
-                    notifier(dataImpl);
-                }
+        for (const auto& entry : entries) {
+            // Prohibit signed numbers to perform bit operations
+            uint32_t entryType = static_cast<uint32_t>(entry.type);
+            uint32_t type = static_cast<uint32_t>(conflictType);
+            if (entryType & type) {
+                KvStoreNbConflictDataImpl dataImpl;
+                dataImpl.SetConflictData(entry);
+                notifier(dataImpl);
             }
-        });
+        }
+    });
 
 END:
     if (errCode != E_OK) {
@@ -675,7 +667,7 @@ END:
     return OK;
 }
 
-DBStatus KvStoreNbDelegateImpl::Rekey(const CipherPassword &password)
+DBStatus KvStoreNbDelegateImpl::Rekey(const CipherPassword& password)
 {
     if (conn_ == nullptr) {
         LOGE("%s", INVALID_CONNECTION);
@@ -691,7 +683,7 @@ DBStatus KvStoreNbDelegateImpl::Rekey(const CipherPassword &password)
     return TransferDBErrno(errCode);
 }
 
-DBStatus KvStoreNbDelegateImpl::Export(const std::string &filePath, const CipherPassword &passwd, bool force)
+DBStatus KvStoreNbDelegateImpl::Export(const std::string& filePath, const CipherPassword& passwd, bool force)
 {
     if (conn_ == nullptr) {
         LOGE("%s", INVALID_CONNECTION);
@@ -724,7 +716,7 @@ DBStatus KvStoreNbDelegateImpl::Export(const std::string &filePath, const Cipher
     return TransferDBErrno(errCode);
 }
 
-DBStatus KvStoreNbDelegateImpl::Import(const std::string &filePath, const CipherPassword &passwd)
+DBStatus KvStoreNbDelegateImpl::Import(const std::string& filePath, const CipherPassword& passwd)
 {
     if (conn_ == nullptr) {
         LOGE("%s", INVALID_CONNECTION);
@@ -829,7 +821,7 @@ DBStatus KvStoreNbDelegateImpl::CheckIntegrity() const
     return TransferDBErrno(conn_->CheckIntegrity());
 }
 
-DBStatus KvStoreNbDelegateImpl::GetSecurityOption(SecurityOption &option) const
+DBStatus KvStoreNbDelegateImpl::GetSecurityOption(SecurityOption& option) const
 {
     if (conn_ == nullptr) {
         LOGE("%s", INVALID_CONNECTION);
@@ -838,7 +830,7 @@ DBStatus KvStoreNbDelegateImpl::GetSecurityOption(SecurityOption &option) const
     return TransferDBErrno(conn_->GetSecurityOption(option.securityLabel, option.securityFlag));
 }
 
-DBStatus KvStoreNbDelegateImpl::SetRemotePushFinishedNotify(const RemotePushFinishedNotifier &notifier)
+DBStatus KvStoreNbDelegateImpl::SetRemotePushFinishedNotify(const RemotePushFinishedNotifier& notifier)
 {
     if (conn_ == nullptr) {
         LOGE("%s", INVALID_CONNECTION);
@@ -846,14 +838,14 @@ DBStatus KvStoreNbDelegateImpl::SetRemotePushFinishedNotify(const RemotePushFini
     }
 
     PragmaRemotePushNotify notify(notifier);
-    int errCode = conn_->Pragma(PRAGMA_REMOTE_PUSH_FINISHED_NOTIFY, reinterpret_cast<void *>(&notify));
+    int errCode = conn_->Pragma(PRAGMA_REMOTE_PUSH_FINISHED_NOTIFY, reinterpret_cast<void*>(&notify));
     if (errCode != E_OK) {
         LOGE("[KvStoreNbDelegate] Set remote push finished notify failed : %d", errCode);
     }
     return TransferDBErrno(errCode);
 }
 
-DBStatus KvStoreNbDelegateImpl::GetInner(const IOption &option, const Key &key, Value &value) const
+DBStatus KvStoreNbDelegateImpl::GetInner(const IOption& option, const Key& key, Value& value) const
 {
     if (conn_ == nullptr) {
         LOGE("%s", INVALID_CONNECTION);
@@ -871,8 +863,8 @@ DBStatus KvStoreNbDelegateImpl::GetInner(const IOption &option, const Key &key, 
     return TransferDBErrno(errCode);
 }
 
-DBStatus KvStoreNbDelegateImpl::GetEntriesInner(const IOption &option,
-    const Key &keyPrefix, std::vector<Entry> &entries) const
+DBStatus KvStoreNbDelegateImpl::GetEntriesInner(
+    const IOption& option, const Key& keyPrefix, std::vector<Entry>& entries) const
 {
     if (conn_ == nullptr) {
         LOGE("%s", INVALID_CONNECTION);
@@ -887,14 +879,14 @@ DBStatus KvStoreNbDelegateImpl::GetEntriesInner(const IOption &option,
     return TransferDBErrno(errCode);
 }
 
-DBStatus KvStoreNbDelegateImpl::PutInner(const IOption &option, const Key &key, const Value &value)
+DBStatus KvStoreNbDelegateImpl::PutInner(const IOption& option, const Key& key, const Value& value)
 {
     if (conn_ == nullptr) {
         LOGE("%s", INVALID_CONNECTION);
         return DB_ERROR;
     }
 
-    PerformanceAnalysis *performance = PerformanceAnalysis::GetInstance();
+    PerformanceAnalysis* performance = PerformanceAnalysis::GetInstance();
     if (performance != nullptr) {
         performance->StepTimeRecordStart(PT_TEST_RECORDS::RECORD_PUT_DATA);
     }
@@ -911,7 +903,7 @@ DBStatus KvStoreNbDelegateImpl::PutInner(const IOption &option, const Key &key, 
     return TransferDBErrno(errCode);
 }
 
-DBStatus KvStoreNbDelegateImpl::DeleteInner(const IOption &option, const Key &key)
+DBStatus KvStoreNbDelegateImpl::DeleteInner(const IOption& option, const Key& key)
 {
     if (conn_ == nullptr) {
         LOGE("%s", INVALID_CONNECTION);
@@ -927,11 +919,11 @@ DBStatus KvStoreNbDelegateImpl::DeleteInner(const IOption &option, const Key &ke
     return TransferDBErrno(errCode);
 }
 
-void KvStoreNbDelegateImpl::OnSyncComplete(const std::map<std::string, int> &statuses,
-    const std::function<void(const std::map<std::string, DBStatus> &devicesMap)> &onComplete) const
+void KvStoreNbDelegateImpl::OnSyncComplete(const std::map<std::string, int>& statuses,
+    const std::function<void(const std::map<std::string, DBStatus>& devicesMap)>& onComplete) const
 {
     std::map<std::string, DBStatus> result;
-    for (const auto &pair : statuses) {
+    for (const auto& pair : statuses) {
         DBStatus status = SyncOperation::DBStatusTrans(pair.second);
         result.insert(std::pair<std::string, DBStatus>(pair.first, status));
     }
@@ -940,8 +932,8 @@ void KvStoreNbDelegateImpl::OnSyncComplete(const std::map<std::string, int> &sta
     }
 }
 
-DBStatus KvStoreNbDelegateImpl::SetEqualIdentifier(const std::string &identifier,
-    const std::vector<std::string> &targets)
+DBStatus KvStoreNbDelegateImpl::SetEqualIdentifier(
+    const std::string& identifier, const std::vector<std::string>& targets)
 {
     if (conn_ == nullptr) {
         LOGE("%s", INVALID_CONNECTION);
@@ -949,7 +941,7 @@ DBStatus KvStoreNbDelegateImpl::SetEqualIdentifier(const std::string &identifier
     }
 
     PragmaSetEqualIdentifier pragma(identifier, targets);
-    int errCode = conn_->Pragma(PRAGMA_ADD_EQUAL_IDENTIFIER, reinterpret_cast<void *>(&pragma));
+    int errCode = conn_->Pragma(PRAGMA_ADD_EQUAL_IDENTIFIER, reinterpret_cast<void*>(&pragma));
     if (errCode != E_OK) {
         LOGE("[KvStoreNbDelegate] Set store equal identifier failed : %d", errCode);
     }
@@ -957,7 +949,7 @@ DBStatus KvStoreNbDelegateImpl::SetEqualIdentifier(const std::string &identifier
     return TransferDBErrno(errCode);
 }
 
-DBStatus KvStoreNbDelegateImpl::SetPushDataInterceptor(const PushDataInterceptor &interceptor)
+DBStatus KvStoreNbDelegateImpl::SetPushDataInterceptor(const PushDataInterceptor& interceptor)
 {
     if (conn_ == nullptr) {
         LOGE("%s", INVALID_CONNECTION);
@@ -965,16 +957,16 @@ DBStatus KvStoreNbDelegateImpl::SetPushDataInterceptor(const PushDataInterceptor
     }
 
     PushDataInterceptor notify = interceptor;
-    int errCode = conn_->Pragma(PRAGMA_INTERCEPT_SYNC_DATA, static_cast<void *>(&notify));
+    int errCode = conn_->Pragma(PRAGMA_INTERCEPT_SYNC_DATA, static_cast<void*>(&notify));
     if (errCode != E_OK) {
         LOGE("[KvStoreNbDelegate] Set data interceptor notify failed : %d", errCode);
     }
     return TransferDBErrno(errCode);
 }
 
-DBStatus KvStoreNbDelegateImpl::SubscribeRemoteQuery(const std::vector<std::string> &devices,
-    const std::function<void(const std::map<std::string, DBStatus> &devicesMap)> &onComplete,
-    const Query &query, bool wait)
+DBStatus KvStoreNbDelegateImpl::SubscribeRemoteQuery(const std::vector<std::string>& devices,
+    const std::function<void(const std::map<std::string, DBStatus>& devicesMap)>& onComplete, const Query& query,
+    bool wait)
 {
     if (conn_ == nullptr) {
         LOGE("%s", INVALID_CONNECTION);
@@ -986,8 +978,9 @@ DBStatus KvStoreNbDelegateImpl::SubscribeRemoteQuery(const std::vector<std::stri
         LOGE("not support order by timestamp and query by range");
         return NOT_SUPPORT;
     }
-    PragmaSync pragmaData(devices, SyncModeType::SUBSCRIBE_QUERY, querySyncObj,
-        [this, onComplete](const std::map<std::string, int> &statuses) { OnSyncComplete(statuses, onComplete); }, wait);
+    PragmaSync pragmaData(
+        devices, SyncModeType::SUBSCRIBE_QUERY, querySyncObj,
+        [this, onComplete](const std::map<std::string, int>& statuses) { OnSyncComplete(statuses, onComplete); }, wait);
     int errCode = conn_->Pragma(PRAGMA_SUBSCRIBE_QUERY, &pragmaData);
     if (errCode < E_OK) {
         LOGE("[KvStoreNbDelegate] Subscribe remote data with query failed:%d", errCode);
@@ -996,9 +989,9 @@ DBStatus KvStoreNbDelegateImpl::SubscribeRemoteQuery(const std::vector<std::stri
     return OK;
 }
 
-DBStatus KvStoreNbDelegateImpl::UnSubscribeRemoteQuery(const std::vector<std::string> &devices,
-    const std::function<void(const std::map<std::string, DBStatus> &devicesMap)> &onComplete,
-    const Query &query, bool wait)
+DBStatus KvStoreNbDelegateImpl::UnSubscribeRemoteQuery(const std::vector<std::string>& devices,
+    const std::function<void(const std::map<std::string, DBStatus>& devicesMap)>& onComplete, const Query& query,
+    bool wait)
 {
     if (conn_ == nullptr) {
         LOGE("%s", INVALID_CONNECTION);
@@ -1010,8 +1003,9 @@ DBStatus KvStoreNbDelegateImpl::UnSubscribeRemoteQuery(const std::vector<std::st
         LOGE("not support order by timestamp and query by range");
         return NOT_SUPPORT;
     }
-    PragmaSync pragmaData(devices, SyncModeType::UNSUBSCRIBE_QUERY, querySyncObj,
-        [this, onComplete](const std::map<std::string, int> &statuses) { OnSyncComplete(statuses, onComplete); }, wait);
+    PragmaSync pragmaData(
+        devices, SyncModeType::UNSUBSCRIBE_QUERY, querySyncObj,
+        [this, onComplete](const std::map<std::string, int>& statuses) { OnSyncComplete(statuses, onComplete); }, wait);
     int errCode = conn_->Pragma(PRAGMA_SUBSCRIBE_QUERY, &pragmaData);
     if (errCode < E_OK) {
         LOGE("[KvStoreNbDelegate] Unsubscribe remote data with query failed:%d", errCode);
@@ -1028,15 +1022,14 @@ DBStatus KvStoreNbDelegateImpl::RemoveDeviceData()
     }
 
     std::string device; // Empty device for remove all device data
-    int errCode = conn_->Pragma(PRAGMA_RM_DEVICE_DATA,
-        const_cast<void *>(static_cast<const void *>(&device)));
+    int errCode = conn_->Pragma(PRAGMA_RM_DEVICE_DATA, const_cast<void*>(static_cast<const void*>(&device)));
     if (errCode != E_OK) {
         LOGE("[KvStoreNbDelegate] Remove device data failed:%d", errCode);
     }
     return TransferDBErrno(errCode);
 }
 
-DBStatus KvStoreNbDelegateImpl::GetKeys(const Key &keyPrefix, std::vector<Key> &keys) const
+DBStatus KvStoreNbDelegateImpl::GetKeys(const Key& keyPrefix, std::vector<Key>& keys) const
 {
     if (conn_ == nullptr) {
         LOGE("%s", INVALID_CONNECTION);
@@ -1052,7 +1045,7 @@ DBStatus KvStoreNbDelegateImpl::GetKeys(const Key &keyPrefix, std::vector<Key> &
     return TransferDBErrno(errCode);
 }
 
-size_t KvStoreNbDelegateImpl::GetSyncDataSize(const std::string &device) const
+size_t KvStoreNbDelegateImpl::GetSyncDataSize(const std::string& device) const
 {
     if (conn_ == nullptr) {
         LOGE("%s", INVALID_CONNECTION);
@@ -1071,7 +1064,7 @@ size_t KvStoreNbDelegateImpl::GetSyncDataSize(const std::string &device) const
     return size;
 }
 
-DBStatus KvStoreNbDelegateImpl::UpdateKey(const UpdateKeyCallback &callback)
+DBStatus KvStoreNbDelegateImpl::UpdateKey(const UpdateKeyCallback& callback)
 {
     if (conn_ == nullptr) {
         LOGE("%s", INVALID_CONNECTION);
@@ -1090,7 +1083,7 @@ DBStatus KvStoreNbDelegateImpl::UpdateKey(const UpdateKeyCallback &callback)
     return TransferDBErrno(errCode);
 }
 
-std::pair<DBStatus, WatermarkInfo> KvStoreNbDelegateImpl::GetWatermarkInfo(const std::string &device)
+std::pair<DBStatus, WatermarkInfo> KvStoreNbDelegateImpl::GetWatermarkInfo(const std::string& device)
 {
     std::pair<DBStatus, WatermarkInfo> res;
     if (device.empty() || device.size() > DBConstant::MAX_DEV_LENGTH) {
@@ -1113,7 +1106,7 @@ std::pair<DBStatus, WatermarkInfo> KvStoreNbDelegateImpl::GetWatermarkInfo(const
     return res;
 }
 
-DBStatus KvStoreNbDelegateImpl::Sync(const CloudSyncOption &option, const SyncProcessCallback &onProcess)
+DBStatus KvStoreNbDelegateImpl::Sync(const CloudSyncOption& option, const SyncProcessCallback& onProcess)
 {
     if (conn_ == nullptr) {
         LOGE("%s", INVALID_CONNECTION);
@@ -1122,7 +1115,7 @@ DBStatus KvStoreNbDelegateImpl::Sync(const CloudSyncOption &option, const SyncPr
     return TransferDBErrno(conn_->Sync(option, onProcess));
 }
 
-DBStatus KvStoreNbDelegateImpl::SetCloudDB(const std::map<std::string, std::shared_ptr<ICloudDb>> &cloudDBs)
+DBStatus KvStoreNbDelegateImpl::SetCloudDB(const std::map<std::string, std::shared_ptr<ICloudDb>>& cloudDBs)
 {
     if (conn_ == nullptr) {
         LOGE("%s", INVALID_CONNECTION);
@@ -1135,7 +1128,7 @@ DBStatus KvStoreNbDelegateImpl::SetCloudDB(const std::map<std::string, std::shar
     return TransferDBErrno(conn_->SetCloudDB(cloudDBs));
 }
 
-DBStatus KvStoreNbDelegateImpl::SetCloudDbSchema(const std::map<std::string, DataBaseSchema> &schema)
+DBStatus KvStoreNbDelegateImpl::SetCloudDbSchema(const std::map<std::string, DataBaseSchema>& schema)
 {
     if (conn_ == nullptr) {
         LOGE("%s", INVALID_CONNECTION);
@@ -1144,7 +1137,7 @@ DBStatus KvStoreNbDelegateImpl::SetCloudDbSchema(const std::map<std::string, Dat
     return TransferDBErrno(conn_->SetCloudDbSchema(schema));
 }
 
-DBStatus KvStoreNbDelegateImpl::RemoveDeviceData(const std::string &device, ClearMode mode)
+DBStatus KvStoreNbDelegateImpl::RemoveDeviceData(const std::string& device, ClearMode mode)
 {
     if (conn_ == nullptr) {
         LOGE("%s", INVALID_CONNECTION);
@@ -1158,8 +1151,7 @@ DBStatus KvStoreNbDelegateImpl::RemoveDeviceData(const std::string &device, Clea
     return TransferDBErrno(errCode);
 }
 
-DBStatus KvStoreNbDelegateImpl::RemoveDeviceData(const std::string &device, const std::string &user,
-    ClearMode mode)
+DBStatus KvStoreNbDelegateImpl::RemoveDeviceData(const std::string& device, const std::string& user, ClearMode mode)
 {
     if (conn_ == nullptr) {
         LOGE("%s", INVALID_CONNECTION);
@@ -1186,7 +1178,7 @@ int32_t KvStoreNbDelegateImpl::GetTaskCount()
     return conn_->GetTaskCount();
 }
 
-void KvStoreNbDelegateImpl::SetGenCloudVersionCallback(const GenerateCloudVersionCallback &callback)
+void KvStoreNbDelegateImpl::SetGenCloudVersionCallback(const GenerateCloudVersionCallback& callback)
 {
     if (conn_ == nullptr || callback == nullptr) {
         LOGD("[KvStoreNbDelegate] Invalid connection or callback for operation");
@@ -1196,7 +1188,7 @@ void KvStoreNbDelegateImpl::SetGenCloudVersionCallback(const GenerateCloudVersio
 }
 
 std::pair<DBStatus, std::map<std::string, std::string>> KvStoreNbDelegateImpl::GetCloudVersion(
-    const std::string &device)
+    const std::string& device)
 {
     std::pair<DBStatus, std::map<std::string, std::string>> res;
     if (device.size() > DBConstant::MAX_DEV_LENGTH) {
@@ -1222,7 +1214,7 @@ std::pair<DBStatus, std::map<std::string, std::string>> KvStoreNbDelegateImpl::G
     return res;
 }
 
-DBStatus KvStoreNbDelegateImpl::SetReceiveDataInterceptor(const DataInterceptor &interceptor)
+DBStatus KvStoreNbDelegateImpl::SetReceiveDataInterceptor(const DataInterceptor& interceptor)
 {
     if (conn_ == nullptr) {
         LOGE("%s", INVALID_CONNECTION);
@@ -1233,7 +1225,7 @@ DBStatus KvStoreNbDelegateImpl::SetReceiveDataInterceptor(const DataInterceptor 
     return TransferDBErrno(errCode);
 }
 
-DBStatus KvStoreNbDelegateImpl::SetCloudSyncConfig(const CloudSyncConfig &config)
+DBStatus KvStoreNbDelegateImpl::SetCloudSyncConfig(const CloudSyncConfig& config)
 {
     if (conn_ == nullptr) {
         LOGE("%s", INVALID_CONNECTION);
@@ -1247,7 +1239,7 @@ DBStatus KvStoreNbDelegateImpl::SetCloudSyncConfig(const CloudSyncConfig &config
     return TransferDBErrno(errCode);
 }
 
-DBStatus KvStoreNbDelegateImpl::GetDeviceEntries(const std::string &device, std::vector<Entry> &entries) const
+DBStatus KvStoreNbDelegateImpl::GetDeviceEntries(const std::string& device, std::vector<Entry>& entries) const
 {
     if (conn_ == nullptr) {
         LOGE("%s", INVALID_CONNECTION);

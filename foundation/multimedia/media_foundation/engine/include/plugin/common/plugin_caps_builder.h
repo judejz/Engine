@@ -36,36 +36,36 @@ namespace Plugin {
  */
 class CapabilityBuilder {
 #define DECL_SET_FIX_CAP_FUNC(key, keyName, type) \
-CapabilityBuilder& Set##keyName(type val) \
-{ \
-    cap_.keys[key] = val; \
-    return *this; \
-}
+    CapabilityBuilder& Set##keyName(type val)     \
+    {                                             \
+        cap_.keys[key] = val;                     \
+        return *this;                             \
+    }
 
-#define DECL_SET_RNG_CAP_FUNC(key, keyName, type) \
-CapabilityBuilder& Set##keyName##Range(type val1, type val2) \
-{ \
-    auto min = std::min(val1, val2); \
-    auto max = std::max(val1, val2); \
-    cap_.keys[key] = std::make_pair(min, max); \
-    return *this; \
-}
+#define DECL_SET_RNG_CAP_FUNC(key, keyName, type)                \
+    CapabilityBuilder& Set##keyName##Range(type val1, type val2) \
+    {                                                            \
+        auto min = std::min(val1, val2);                         \
+        auto max = std::max(val1, val2);                         \
+        cap_.keys[key] = std::make_pair(min, max);               \
+        return *this;                                            \
+    }
 
-#define DECL_SET_LIST_CAP_FUNC(key, keyName, type) \
-CapabilityBuilder& Set##keyName##List(std::vector<type> val) \
-{ \
-    cap_.keys[key] = val; \
-    return *this; \
-}
+#define DECL_SET_LIST_CAP_FUNC(key, keyName, type)               \
+    CapabilityBuilder& Set##keyName##List(std::vector<type> val) \
+    {                                                            \
+        cap_.keys[key] = val;                                    \
+        return *this;                                            \
+    }
 
 #define DECL_SET_FRL_CAP_FUNCS(key, keyName, type) \
-DECL_SET_FIX_CAP_FUNC(key, keyName, type); \
-DECL_SET_RNG_CAP_FUNC(key, keyName, type); \
-DECL_SET_LIST_CAP_FUNC(key, keyName, type)
+    DECL_SET_FIX_CAP_FUNC(key, keyName, type);     \
+    DECL_SET_RNG_CAP_FUNC(key, keyName, type);     \
+    DECL_SET_LIST_CAP_FUNC(key, keyName, type)
 
 #define DECL_SET_FL_CAP_FUNCS(key, keyName, type) \
-DECL_SET_FIX_CAP_FUNC(key, keyName, type); \
-DECL_SET_LIST_CAP_FUNC(key, keyName, type)
+    DECL_SET_FIX_CAP_FUNC(key, keyName, type);    \
+    DECL_SET_LIST_CAP_FUNC(key, keyName, type)
 
 public:
     CapabilityBuilder() = default;
@@ -123,6 +123,7 @@ public:
         cap_.mime.clear();
         cap_.keys.clear();
     }
+
 private:
     Capability cap_;
 #undef DECL_SET_FRL_CAP_FUNCS
@@ -131,7 +132,7 @@ private:
 #undef DECL_SET_RNG_CAP_FUNC
 #undef DECL_SET_LIST_CAP_FUNC
 };
-} // Plugin
-} // Media
-} // OHOS
+} // namespace Plugin
+} // namespace Media
+} // namespace OHOS
 #endif // HISTREAMER_PLUGIN_COMMON_CAPS_BUILDER_H

@@ -29,7 +29,7 @@ class SkiaHelper {
 public:
     static std::shared_ptr<Data> FlattenableSerialize(const SkFlattenable* flattenable);
 
-    template <typename T>
+    template<typename T>
     static sk_sp<T> FlattenableDeserialize(std::shared_ptr<Data> data)
     {
         if (data == nullptr) {

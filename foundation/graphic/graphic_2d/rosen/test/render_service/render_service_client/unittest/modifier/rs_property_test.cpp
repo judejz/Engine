@@ -29,9 +29,12 @@ namespace OHOS::Rosen {
 class RSPropertyTest : public testing::Test {
 public:
     constexpr static float floatData[] = {
-        0.0f, 485.44f, -34.4f,
-        std::numeric_limits<float>::max(), std::numeric_limits<float>::min(),
-        };
+        0.0f,
+        485.44f,
+        -34.4f,
+        std::numeric_limits<float>::max(),
+        std::numeric_limits<float>::min(),
+    };
     static void SetUpTestCase();
     static void TearDownTestCase();
     void SetUp() override;
@@ -139,12 +142,12 @@ HWTEST_F(RSPropertyTest, PropertyOp001, TestSize.Level1)
     ASSERT_TRUE(ROSEN_EQ(prop2->Get(), floatData[0]));
 
     ASSERT_EQ(prop1 + prop3, nullptr);
-    ASSERT_TRUE(ROSEN_EQ(
-        std::static_pointer_cast<RSProperty<float>>(prop2 + prop3)->Get(), floatData[0] + floatData[1]));
+    ASSERT_TRUE(
+        ROSEN_EQ(std::static_pointer_cast<RSProperty<float>>(prop2 + prop3)->Get(), floatData[0] + floatData[1]));
 
     ASSERT_EQ(prop1 - prop3, nullptr);
-    ASSERT_TRUE(ROSEN_EQ(
-        std::static_pointer_cast<RSProperty<float>>(prop2 - prop3)->Get(), floatData[0] - floatData[1]));
+    ASSERT_TRUE(
+        ROSEN_EQ(std::static_pointer_cast<RSProperty<float>>(prop2 - prop3)->Get(), floatData[0] - floatData[1]));
 
     ASSERT_EQ(prop1 * floatData[1], nullptr);
     ASSERT_TRUE(ROSEN_EQ(
@@ -384,7 +387,7 @@ HWTEST_F(RSPropertyTest, GetThresholdByThresholdType001, TestSize.Level1)
     auto prop = std::make_shared<RSPropertyBase>();
     float res = prop->GetThresholdByThresholdType(ThresholdType::LAYOUT);
     EXPECT_TRUE(res == LAYOUT_NEAR_ZERO_THRESHOLD);
-    
+
     res = prop->GetThresholdByThresholdType(ThresholdType::COARSE);
     EXPECT_TRUE(res == FLOAT_NEAR_ZERO_COARSE_THRESHOLD);
 

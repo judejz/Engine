@@ -18,13 +18,13 @@
 namespace OHOS::ITypesUtil {
 using namespace DistributedKv;
 template<>
-bool Marshalling(const Blob &blob, MessageParcel &data)
+bool Marshalling(const Blob& blob, MessageParcel& data)
 {
     return data.WriteUInt8Vector(blob.Data());
 }
 
 template<>
-bool Unmarshalling(Blob &output, MessageParcel &data)
+bool Unmarshalling(Blob& output, MessageParcel& data)
 {
     std::vector<uint8_t> blob;
     bool result = data.ReadUInt8Vector(&blob);
@@ -33,62 +33,62 @@ bool Unmarshalling(Blob &output, MessageParcel &data)
 }
 
 template<>
-bool Marshalling(const AppId &input, MessageParcel &data)
+bool Marshalling(const AppId& input, MessageParcel& data)
 {
     return ITypesUtil::Marshalling(input.appId, data);
 }
 
 template<>
-bool Unmarshalling(AppId &output, MessageParcel &data)
+bool Unmarshalling(AppId& output, MessageParcel& data)
 {
     return ITypesUtil::Unmarshalling(output.appId, data);
 }
 
 template<>
-bool Marshalling(const StoreId &input, MessageParcel &data)
+bool Marshalling(const StoreId& input, MessageParcel& data)
 {
     return ITypesUtil::Marshalling(input.storeId, data);
 }
 
 template<>
-bool Unmarshalling(StoreId &output, MessageParcel &data)
+bool Unmarshalling(StoreId& output, MessageParcel& data)
 {
     return ITypesUtil::Unmarshalling(output.storeId, data);
 }
 
 template<>
-bool Marshalling(const Entry &entry, MessageParcel &data)
+bool Marshalling(const Entry& entry, MessageParcel& data)
 {
     return ITypesUtil::Marshal(data, entry.key, entry.value);
 }
 
 template<>
-bool Unmarshalling(Entry &output, MessageParcel &data)
+bool Unmarshalling(Entry& output, MessageParcel& data)
 {
     return ITypesUtil::Unmarshal(data, output.key, output.value);
 }
 
 template<>
-bool Marshalling(const DeviceInfo &entry, MessageParcel &data)
+bool Marshalling(const DeviceInfo& entry, MessageParcel& data)
 {
     return ITypesUtil::Marshal(data, entry.deviceId, entry.deviceName, entry.deviceType);
 }
 
 template<>
-bool Unmarshalling(DeviceInfo &output, MessageParcel &data)
+bool Unmarshalling(DeviceInfo& output, MessageParcel& data)
 {
     return ITypesUtil::Unmarshal(data, output.deviceId, output.deviceName, output.deviceType);
 }
 
 template<>
-bool Marshalling(const ChangeNotification &notification, MessageParcel &parcel)
+bool Marshalling(const ChangeNotification& notification, MessageParcel& parcel)
 {
     return ITypesUtil::Marshal(parcel, notification.GetInsertEntries(), notification.GetUpdateEntries(),
         notification.GetDeleteEntries(), notification.GetDeviceId(), notification.IsClear());
 }
 
 template<>
-bool Unmarshalling(ChangeNotification &output, MessageParcel &parcel)
+bool Unmarshalling(ChangeNotification& output, MessageParcel& parcel)
 {
     std::vector<Entry> inserts;
     std::vector<Entry> updates;
@@ -103,16 +103,16 @@ bool Unmarshalling(ChangeNotification &output, MessageParcel &parcel)
 }
 
 template<>
-bool Marshalling(const Options &input, MessageParcel &data)
+bool Marshalling(const Options& input, MessageParcel& data)
 {
     if (!ITypesUtil::Marshal(data, input.schema, input.hapName, input.policies, input.cloudConfig.enableCloud,
-                             input.cloudConfig.autoSync, input.authType)) {
+            input.cloudConfig.autoSync, input.authType)) {
         ZLOGE("write policies failed");
         return false;
     }
 
     std::unique_ptr<uint8_t[]> buffer = std::make_unique<uint8_t[]>(sizeof(input));
-    Options *target = reinterpret_cast<Options *>(buffer.get());
+    Options* target = reinterpret_cast<Options*>(buffer.get());
     target->createIfMissing = input.createIfMissing;
     target->encrypt = input.encrypt;
     target->persistent = input.persistent;
@@ -129,15 +129,15 @@ bool Marshalling(const Options &input, MessageParcel &data)
 }
 
 template<>
-bool Unmarshalling(Options &output, MessageParcel &data)
+bool Unmarshalling(Options& output, MessageParcel& data)
 {
     if (!ITypesUtil::Unmarshal(data, output.schema, output.hapName, output.policies, output.cloudConfig.enableCloud,
-                               output.cloudConfig.autoSync, output.authType)) {
+            output.cloudConfig.autoSync, output.authType)) {
         ZLOGE("read policies failed");
         return false;
     }
 
-    const Options *source = reinterpret_cast<const Options *>(data.ReadRawData(sizeof(output)));
+    const Options* source = reinterpret_cast<const Options*>(data.ReadRawData(sizeof(output)));
     if (source == nullptr) {
         return false;
     }
@@ -157,13 +157,13 @@ bool Unmarshalling(Options &output, MessageParcel &data)
 }
 
 template<>
-bool Marshalling(const AuthType &input, MessageParcel &data)
+bool Marshalling(const AuthType& input, MessageParcel& data)
 {
     return ITypesUtil::Marshal(data, static_cast<int32_t>(input));
 }
 
 template<>
-bool Unmarshalling(AuthType &output, MessageParcel &data)
+bool Unmarshalling(AuthType& output, MessageParcel& data)
 {
     int32_t authType;
     if (!ITypesUtil::Unmarshal(data, authType)) {
@@ -174,37 +174,37 @@ bool Unmarshalling(AuthType &output, MessageParcel &data)
 }
 
 template<>
-bool Marshalling(const SyncPolicy &input, MessageParcel &data)
+bool Marshalling(const SyncPolicy& input, MessageParcel& data)
 {
     return ITypesUtil::Marshal(data, input.type, input.value);
 }
 
 template<>
-bool Unmarshalling(SyncPolicy &output, MessageParcel &data)
+bool Unmarshalling(SyncPolicy& output, MessageParcel& data)
 {
     return ITypesUtil::Unmarshal(data, output.type, output.value);
 }
 
 template<>
-bool Marshalling(const SwitchData &input, MessageParcel &data)
+bool Marshalling(const SwitchData& input, MessageParcel& data)
 {
     return ITypesUtil::Marshal(data, input.value, input.length);
 }
 
 template<>
-bool Unmarshalling(SwitchData &output, MessageParcel &data)
+bool Unmarshalling(SwitchData& output, MessageParcel& data)
 {
     return ITypesUtil::Unmarshal(data, output.value, output.length);
 }
 
 template<>
-bool Marshalling(const Status &input, MessageParcel &data)
+bool Marshalling(const Status& input, MessageParcel& data)
 {
     return ITypesUtil::Marshal(data, static_cast<int32_t>(input));
 }
 
 template<>
-bool Unmarshalling(Status &output, MessageParcel &data)
+bool Unmarshalling(Status& output, MessageParcel& data)
 {
     int32_t status;
     if (!ITypesUtil::Unmarshal(data, status)) {
@@ -215,14 +215,14 @@ bool Unmarshalling(Status &output, MessageParcel &data)
 }
 
 template<>
-bool Marshalling(const Notification &input, MessageParcel &data)
+bool Marshalling(const Notification& input, MessageParcel& data)
 {
     return ITypesUtil::Marshal(
         data, input.data.value, input.data.length, input.deviceId, static_cast<int32_t>(input.state));
 }
 
 template<>
-bool Unmarshalling(Notification &output, MessageParcel &data)
+bool Unmarshalling(Notification& output, MessageParcel& data)
 {
     int32_t state;
     if (!ITypesUtil::Unmarshal(data, output.data.value, output.data.length, output.deviceId, state)) {
@@ -233,62 +233,62 @@ bool Unmarshalling(Notification &output, MessageParcel &data)
 }
 
 template<>
-bool Marshalling(const ProgressDetail &input, MessageParcel &data)
+bool Marshalling(const ProgressDetail& input, MessageParcel& data)
 {
     return Marshal(data, input.progress, input.code, input.details);
 }
 template<>
-bool Unmarshalling(ProgressDetail &output, MessageParcel &data)
+bool Unmarshalling(ProgressDetail& output, MessageParcel& data)
 {
     return Unmarshal(data, output.progress, output.code, output.details);
 }
 template<>
-bool Marshalling(const TableDetail &input, MessageParcel &data)
+bool Marshalling(const TableDetail& input, MessageParcel& data)
 {
     return Marshal(data, input.upload, input.download);
 }
 template<>
-bool Unmarshalling(TableDetail &output, MessageParcel &data)
+bool Unmarshalling(TableDetail& output, MessageParcel& data)
 {
     return Unmarshal(data, output.upload, output.download);
 }
 template<>
-bool Marshalling(const Statistic &input, MessageParcel &data)
+bool Marshalling(const Statistic& input, MessageParcel& data)
 {
     return Marshal(data, input.total, input.success, input.failed, input.untreated);
 }
 template<>
-bool Unmarshalling(Statistic &output, MessageParcel &data)
+bool Unmarshalling(Statistic& output, MessageParcel& data)
 {
     return Unmarshal(data, output.total, output.success, output.failed, output.untreated);
 }
 
 template<>
-bool Marshalling(const CloudConfig &input, MessageParcel &data)
+bool Marshalling(const CloudConfig& input, MessageParcel& data)
 {
     return Marshal(data, input.enableCloud, input.autoSync);
 }
 template<>
-bool Unmarshalling(CloudConfig &output, MessageParcel &data)
+bool Unmarshalling(CloudConfig& output, MessageParcel& data)
 {
     return Unmarshal(data, output.enableCloud, output.autoSync);
 }
 
 template<>
-bool Marshalling(const StoreConfig &input, MessageParcel &data)
+bool Marshalling(const StoreConfig& input, MessageParcel& data)
 {
     return Marshal(data, input.cloudConfig);
 }
 template<>
-bool Unmarshalling(StoreConfig &output, MessageParcel &data)
+bool Unmarshalling(StoreConfig& output, MessageParcel& data)
 {
     return Unmarshal(data, output.cloudConfig);
 }
 
-int64_t GetTotalSize(const std::vector<Entry> &entries)
+int64_t GetTotalSize(const std::vector<Entry>& entries)
 {
     int64_t bufferSize = 1;
-    for (const auto &item : entries) {
+    for (const auto& item : entries) {
         if (item.key.Size() > Entry::MAX_KEY_LENGTH || item.value.Size() > Entry::MAX_VALUE_LENGTH) {
             return -bufferSize;
         }
@@ -297,10 +297,10 @@ int64_t GetTotalSize(const std::vector<Entry> &entries)
     return bufferSize - 1;
 }
 
-int64_t GetTotalSize(const std::vector<Key> &entries)
+int64_t GetTotalSize(const std::vector<Key>& entries)
 {
     int64_t bufferSize = 1;
-    for (const auto &item : entries) {
+    for (const auto& item : entries) {
         if (item.Size() > Entry::MAX_KEY_LENGTH) {
             return -bufferSize;
         }
@@ -308,4 +308,4 @@ int64_t GetTotalSize(const std::vector<Key> &entries)
     }
     return bufferSize - 1;
 }
-}
+} // namespace OHOS::ITypesUtil

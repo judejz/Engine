@@ -28,9 +28,7 @@ public:
 
     virtual void RegisterTestFonts() = 0;
 
-    virtual void LoadFontFromList(const uint8_t* font_data,
-                                  int length,
-                                  std::string family_name) = 0;
+    virtual void LoadFontFromList(const uint8_t* font_data, int length, std::string family_name) = 0;
     virtual void LoadSystemFont() = 0;
 };
 } // namespace rosen

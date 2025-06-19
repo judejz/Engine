@@ -51,7 +51,6 @@ HWTEST_F(BasicTransformerTest, CheckAllocateBufferTest001, TestSize.Level3)
     GTEST_LOG_(INFO) << "BasicTransformerTest: CheckAllocateBufferTest001 end";
 }
 
-
 /**
  * @tc.name: ReleaseBufferTest001
  * @tc.desc: ReleaseBuffer
@@ -64,7 +63,7 @@ HWTEST_F(BasicTransformerTest, ReleaseBufferTest001, TestSize.Level3)
     AllocatorType allocatorType = AllocatorType::SHARE_MEM_ALLOC;
     int fd = 0;
     int dataSize = 2;
-    uint8_t *buffer = new uint8_t;
+    uint8_t* buffer = new uint8_t;
     basicTransformer.ReleaseBuffer(allocatorType, fd, dataSize, buffer);
     allocatorType = AllocatorType::HEAP_ALLOC;
     basicTransformer.ReleaseBuffer(allocatorType, fd, dataSize, buffer);
@@ -141,7 +140,7 @@ HWTEST_F(BasicTransformerTest, GetAroundPixelRGB565Test001, TestSize.Level3)
     GTEST_LOG_(INFO) << "BasicTransformerTest: GetAroundPixelRGB565Test001 start";
     BasicTransformer basicTransformer;
     Media::BasicTransformer::AroundPos aroundPos;
-    uint8_t *data = new uint8_t;
+    uint8_t* data = new uint8_t;
     uint32_t rb = 2;
     Media::BasicTransformer::AroundPixels aroundPixels;
     basicTransformer.GetAroundPixelRGB565(aroundPos, data, rb, aroundPixels);
@@ -149,5 +148,5 @@ HWTEST_F(BasicTransformerTest, GetAroundPixelRGB565Test001, TestSize.Level3)
     delete data;
     GTEST_LOG_(INFO) << "BasicTransformerTest: GetAroundPixelRGB565Test001 end";
 }
-}
-}
+} // namespace Multimedia
+} // namespace OHOS

@@ -25,8 +25,7 @@ using namespace testing::ext;
 namespace OHOS {
 namespace Rosen {
 using namespace ANIMATIONTEST;
-class RSAnimationTimingCurveTest : public RSAnimationBaseTest {
-};
+class RSAnimationTimingCurveTest : public RSAnimationBaseTest {};
 
 /**
  * @tc.name: CreateCustomCurveTest001
@@ -44,9 +43,7 @@ HWTEST_F(RSAnimationTimingCurveTest, CreateCustomCurveTest001, TestSize.Level1)
     canvasNode->AddModifier(alphaModifier);
     auto timingCurve = RSAnimationTimingCurve::CreateCustomCurve([](float input) { return input; });
     RSAnimationTimingProtocol protocol;
-    auto curveAnimations = RSNode::Animate(protocol, timingCurve, [&alphaProperty]() {
-        alphaProperty->Set(1.f);
-    });
+    auto curveAnimations = RSNode::Animate(protocol, timingCurve, [&alphaProperty]() { alphaProperty->Set(1.f); });
     /**
      * @tc.steps: step2. start animation test
      */
@@ -77,9 +74,8 @@ HWTEST_F(RSAnimationTimingCurveTest, CreateCustomCurveTest002, TestSize.Level1)
     canvasNode->AddModifier(scaleModifier);
     auto timingCurve = RSAnimationTimingCurve::CreateCustomCurve([](float input) { return input * 2.f; });
     RSAnimationTimingProtocol protocol;
-    auto curveAnimations = RSNode::Animate(protocol, timingCurve, [&scaleProperty]() {
-        scaleProperty->Set(ANIMATION_DOUBLE_SCALE);
-    });
+    auto curveAnimations =
+        RSNode::Animate(protocol, timingCurve, [&scaleProperty]() { scaleProperty->Set(ANIMATION_DOUBLE_SCALE); });
     /**
      * @tc.steps: step2. start animation test
      */
@@ -110,9 +106,8 @@ HWTEST_F(RSAnimationTimingCurveTest, CreateCustomCurveTest003, TestSize.Level1)
     canvasNode->AddModifier(rotationModifier);
     auto timingCurve = RSAnimationTimingCurve::CreateCustomCurve([](float input) { return 0.f; });
     RSAnimationTimingProtocol protocol;
-    auto curveAnimations = RSNode::Animate(protocol, timingCurve, [&rotationProperty]() {
-        rotationProperty->Set(90.f);
-    });
+    auto curveAnimations =
+        RSNode::Animate(protocol, timingCurve, [&rotationProperty]() { rotationProperty->Set(90.f); });
     /**
      * @tc.steps: step2. start animation test
      */
@@ -143,9 +138,7 @@ HWTEST_F(RSAnimationTimingCurveTest, CreateCubicCurveTest001, TestSize.Level1)
     canvasNode->AddModifier(alphaModifier);
     RSAnimationTimingCurve timingCurve = RSAnimationTimingCurve::CreateCubicCurve(0.42f, 0.0f, 0.58f, 1.0f);
     RSAnimationTimingProtocol protocol;
-    auto curveAnimations = RSNode::Animate(protocol, timingCurve, [&alphaProperty]() {
-        alphaProperty->Set(1.f);
-    });
+    auto curveAnimations = RSNode::Animate(protocol, timingCurve, [&alphaProperty]() { alphaProperty->Set(1.f); });
     /**
      * @tc.steps: step2. start animation test
      */
@@ -176,9 +169,8 @@ HWTEST_F(RSAnimationTimingCurveTest, CreateCubicCurveTest002, TestSize.Level1)
     canvasNode->AddModifier(scaleModifier);
     RSAnimationTimingCurve timingCurve = RSAnimationTimingCurve::CreateCubicCurve(0.25f, 0.1f, 0.25f, 1.0f);
     RSAnimationTimingProtocol protocol;
-    auto curveAnimations = RSNode::Animate(protocol, timingCurve, [&scaleProperty]() {
-        scaleProperty->Set(ANIMATION_DOUBLE_SCALE);
-    });
+    auto curveAnimations =
+        RSNode::Animate(protocol, timingCurve, [&scaleProperty]() { scaleProperty->Set(ANIMATION_DOUBLE_SCALE); });
     /**
      * @tc.steps: step2. start animation test
      */
@@ -209,9 +201,8 @@ HWTEST_F(RSAnimationTimingCurveTest, CreateCubicCurveTest003, TestSize.Level1)
     canvasNode->AddModifier(rotationModifier);
     RSAnimationTimingCurve timingCurve = RSAnimationTimingCurve::CreateCubicCurve(0.0f, 0.0f, 0.58f, 1.0f);
     RSAnimationTimingProtocol protocol;
-    auto curveAnimations = RSNode::Animate(protocol, timingCurve, [&rotationProperty]() {
-        rotationProperty->Set(90.f);
-    });
+    auto curveAnimations =
+        RSNode::Animate(protocol, timingCurve, [&rotationProperty]() { rotationProperty->Set(90.f); });
     /**
      * @tc.steps: step2. start animation test
      */
@@ -242,9 +233,8 @@ HWTEST_F(RSAnimationTimingCurveTest, CreateStepsCurveTest001, TestSize.Level1)
     canvasNode->AddModifier(scaleModifier);
     auto timingCurve = RSAnimationTimingCurve::CreateStepsCurve(5, StepsCurvePosition::START);
     RSAnimationTimingProtocol protocol;
-    auto curveAnimations = RSNode::Animate(protocol, timingCurve, [&scaleProperty]() {
-        scaleProperty->Set(ANIMATION_DOUBLE_SCALE);
-    });
+    auto curveAnimations =
+        RSNode::Animate(protocol, timingCurve, [&scaleProperty]() { scaleProperty->Set(ANIMATION_DOUBLE_SCALE); });
     /**
      * @tc.steps: step2. start animation test
      */
@@ -275,9 +265,8 @@ HWTEST_F(RSAnimationTimingCurveTest, CreateStepsCurveTest002, TestSize.Level1)
     canvasNode->AddModifier(rotationModifier);
     auto timingCurve = RSAnimationTimingCurve::CreateStepsCurve(5, StepsCurvePosition::END);
     RSAnimationTimingProtocol protocol;
-    auto curveAnimations = RSNode::Animate(protocol, timingCurve, [&rotationProperty]() {
-        rotationProperty->Set(90.f);
-    });
+    auto curveAnimations =
+        RSNode::Animate(protocol, timingCurve, [&rotationProperty]() { rotationProperty->Set(90.f); });
     /**
      * @tc.steps: step2. start animation test
      */
@@ -308,9 +297,8 @@ HWTEST_F(RSAnimationTimingCurveTest, CreateSpringCurveTest001, TestSize.Level1)
     canvasNode->AddModifier(scaleModifier);
     auto timingCurve = RSAnimationTimingCurve::CreateSpringCurve(0.1f, 0.2f, 0.3f, 0.4f);
     RSAnimationTimingProtocol protocol;
-    auto curveAnimations = RSNode::Animate(protocol, timingCurve, [&scaleProperty]() {
-        scaleProperty->Set(ANIMATION_DOUBLE_SCALE);
-    });
+    auto curveAnimations =
+        RSNode::Animate(protocol, timingCurve, [&scaleProperty]() { scaleProperty->Set(ANIMATION_DOUBLE_SCALE); });
     /**
      * @tc.steps: step2. start animation test
      */
@@ -341,9 +329,8 @@ HWTEST_F(RSAnimationTimingCurveTest, CreateSpringCurveTest002, TestSize.Level1)
     canvasNode->AddModifier(scaleModifier);
     auto timingCurve = RSAnimationTimingCurve::CreateSpringCurve(0.4f, 0.3f, 0.2f, 0.1f);
     RSAnimationTimingProtocol protocol;
-    auto curveAnimations = RSNode::Animate(protocol, timingCurve, [&scaleProperty]() {
-        scaleProperty->Set(ANIMATION_DOUBLE_SCALE);
-    });
+    auto curveAnimations =
+        RSNode::Animate(protocol, timingCurve, [&scaleProperty]() { scaleProperty->Set(ANIMATION_DOUBLE_SCALE); });
     /**
      * @tc.steps: step2. start animation test
      */
@@ -374,9 +361,8 @@ HWTEST_F(RSAnimationTimingCurveTest, CreateSpringTest001, TestSize.Level1)
     canvasNode->AddModifier(rotationModifier);
     auto timingCurve = RSAnimationTimingCurve::CreateSpring(0.1f, 0.5f);
     RSAnimationTimingProtocol protocol;
-    auto curveAnimations = RSNode::Animate(protocol, timingCurve, [&rotationProperty]() {
-        rotationProperty->Set(90.f);
-    });
+    auto curveAnimations =
+        RSNode::Animate(protocol, timingCurve, [&rotationProperty]() { rotationProperty->Set(90.f); });
     /**
      * @tc.steps: step2. start animation test
      */
@@ -407,9 +393,8 @@ HWTEST_F(RSAnimationTimingCurveTest, CreateSpringTest002, TestSize.Level1)
     canvasNode->AddModifier(rotationModifier);
     auto timingCurve = RSAnimationTimingCurve::CreateSpring(0.5f, 1.0f, 0.1f);
     RSAnimationTimingProtocol protocol;
-    auto curveAnimations = RSNode::Animate(protocol, timingCurve, [&rotationProperty]() {
-        rotationProperty->Set(90.f);
-    });
+    auto curveAnimations =
+        RSNode::Animate(protocol, timingCurve, [&rotationProperty]() { rotationProperty->Set(90.f); });
     /**
      * @tc.steps: step2. start animation test
      */

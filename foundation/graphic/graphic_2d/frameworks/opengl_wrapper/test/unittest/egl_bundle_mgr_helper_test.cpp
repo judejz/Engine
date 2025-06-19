@@ -46,4 +46,4 @@ HWTEST_F(EglBundleMgrHelperTest, GetBundleInfoForSelf001, Level1)
     ASSERT_TRUE(result != ERR_OK);
 }
 
-} // OHOS::Rosen
+} // namespace OHOS::Rosen

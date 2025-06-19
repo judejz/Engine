@@ -39,14 +39,13 @@ RefPtr<RenderNode> ListItemGroupElement::CreateRenderNode()
     RefPtr<RenderNode> node = SoleChildElement::CreateRenderNode();
     renderItemGroup_ = AceType::DynamicCast<RenderListItemGroup>(node);
     if (renderItemGroup_) {
-        renderItemGroup_->RegisterRebuildCallback(
-            [weakElement = AceType::WeakClaim(this)]() {
-                auto groupElement = weakElement.Upgrade();
-                if (groupElement) {
-                    groupElement->MarkNeedRebuild();
-                    groupElement->Rebuild();
-                }
-            });
+        renderItemGroup_->RegisterRebuildCallback([weakElement = AceType::WeakClaim(this)]() {
+            auto groupElement = weakElement.Upgrade();
+            if (groupElement) {
+                groupElement->MarkNeedRebuild();
+                groupElement->Rebuild();
+            }
+        });
     }
     return node;
 }
@@ -162,7 +161,7 @@ int32_t ListItemGroupElement::GetNextFocusIndex(bool vertical, bool reverse)
 
 bool ListItemGroupElement::TraverseFocusNode(int32_t currentFocusIndex, bool reverse)
 {
-    for (const auto& element: children_) {
+    for (const auto& element : children_) {
         auto listItem = ListItemElement::GetListItem(element);
         if (listItem && listItem->IsFocusable() && currentFocusIndex == listItem->GetIndex()) {
             bool ret = listItem->RequestFocusImmediately();
@@ -193,8 +192,8 @@ void ListItemGroupElement::MoveItemToViewPort(const RefPtr<Element>& listItem, b
 
 bool ListItemGroupElement::OnKeyEvent(const KeyEvent& keyEvent)
 {
-    if (keyEvent.action == KeyAction::CLICK && keyEvent.code == KeyCode::TV_CONTROL_ENTER
-        && GetItemGroupFocusIndex() == 0) {
+    if (keyEvent.action == KeyAction::CLICK && keyEvent.code == KeyCode::TV_CONTROL_ENTER &&
+        GetItemGroupFocusIndex() == 0) {
         renderItemGroup_->HandleClicked();
         return true;
     } else {

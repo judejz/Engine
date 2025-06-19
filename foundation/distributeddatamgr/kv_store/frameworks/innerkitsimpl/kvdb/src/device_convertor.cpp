@@ -20,12 +20,12 @@
 #include "dev_manager.h"
 #include "log_print.h"
 namespace OHOS::DistributedKv {
-std::vector<uint8_t> DeviceConvertor::ToLocalDBKey(const Key &key) const
+std::vector<uint8_t> DeviceConvertor::ToLocalDBKey(const Key& key) const
 {
     return ToLocal(key, true);
 }
 
-std::vector<uint8_t> DeviceConvertor::ToLocal(const Key &in, bool withLen) const
+std::vector<uint8_t> DeviceConvertor::ToLocal(const Key& in, bool withLen) const
 {
     auto uuid = DevManager::GetInstance().GetLocalDevice().uuid;
     if (uuid.empty()) {
@@ -45,20 +45,20 @@ std::vector<uint8_t> DeviceConvertor::ToLocal(const Key &in, bool withLen) const
     if (withLen) {
         uint32_t length = uuid.length();
         length = htole32(length);
-        uint8_t *buf = reinterpret_cast<uint8_t *>(&length);
+        uint8_t* buf = reinterpret_cast<uint8_t*>(&length);
         dbKey.insert(dbKey.end(), buf, buf + sizeof(length));
     }
     return dbKey;
 }
 
-std::vector<uint8_t> DeviceConvertor::ToWholeDBKey(const Key &key) const
+std::vector<uint8_t> DeviceConvertor::ToWholeDBKey(const Key& key) const
 {
     // | device uuid | original key | uuid len |
     // |-------------|--------------|-----4----|
     return ConvertNetwork(key, true);
 }
 
-Key DeviceConvertor::ToKey(DBKey &&key, std::string &deviceId) const
+Key DeviceConvertor::ToKey(DBKey&& key, std::string& deviceId) const
 {
     // |  uuid    |original key|uuid len|
     // |---- -----|------------|---4----|
@@ -66,7 +66,7 @@ Key DeviceConvertor::ToKey(DBKey &&key, std::string &deviceId) const
         return std::move(key);
     }
 
-    uint32_t length = *(reinterpret_cast<uint32_t *>(&(*(key.end() - sizeof(uint32_t)))));
+    uint32_t length = *(reinterpret_cast<uint32_t*>(&(*(key.end() - sizeof(uint32_t)))));
     if (length > key.size() - sizeof(uint32_t)) {
         return std::move(key);
     }
@@ -81,21 +81,21 @@ Key DeviceConvertor::ToKey(DBKey &&key, std::string &deviceId) const
     return std::move(key);
 }
 
-std::vector<uint8_t> DeviceConvertor::GetPrefix(const Key &prefix) const
+std::vector<uint8_t> DeviceConvertor::GetPrefix(const Key& prefix) const
 {
     // |  length  | networkId | original key |
     // |----4-----|-----------|--------------|
     return ConvertNetwork(prefix);
 }
 
-std::vector<uint8_t> DeviceConvertor::GetPrefix(const DataQuery &query) const
+std::vector<uint8_t> DeviceConvertor::GetPrefix(const DataQuery& query) const
 {
     // |  length  | networkId | original key |
     // |----4-----|-----------|--------------|
     return ConvertNetwork(GetRealKey(query.prefix_, query));
 }
 
-std::string DeviceConvertor::GetRealKey(const std::string &key, const DataQuery &query) const
+std::string DeviceConvertor::GetRealKey(const std::string& key, const DataQuery& query) const
 {
     if (query.deviceId_.empty()) {
         return key;
@@ -110,7 +110,7 @@ std::string DeviceConvertor::GetRealKey(const std::string &key, const DataQuery 
     return realKey;
 }
 
-std::vector<uint8_t> DeviceConvertor::ConvertNetwork(const Key &in, bool withLen) const
+std::vector<uint8_t> DeviceConvertor::ConvertNetwork(const Key& in, bool withLen) const
 {
     // input
     // | network ID len | networkID | original key |
@@ -148,7 +148,7 @@ std::vector<uint8_t> DeviceConvertor::ConvertNetwork(const Key &in, bool withLen
     // | device uuid | original key | uuid len |
     // |-------------|--------------|----4-----|
     // |  Mandatory  |   Mandatory  | Optional |
-    std::vector<uint8_t> original{ in.Data().begin() + begin, in.Data().end() };
+    std::vector<uint8_t> original { in.Data().begin() + begin, in.Data().end() };
     original = TrimKey(std::move(original));
     if ((original.empty() && withLen) || original.size() > MAX_DEV_KEY_LEN) {
         return {};
@@ -160,7 +160,7 @@ std::vector<uint8_t> DeviceConvertor::ConvertNetwork(const Key &in, bool withLen
     if (withLen) {
         uint32_t length = uuid.length();
         length = htole32(length);
-        uint8_t *buf = reinterpret_cast<uint8_t *>(&length);
+        uint8_t* buf = reinterpret_cast<uint8_t*>(&length);
         out.insert(out.end(), buf, buf + sizeof(length));
     }
     return out;

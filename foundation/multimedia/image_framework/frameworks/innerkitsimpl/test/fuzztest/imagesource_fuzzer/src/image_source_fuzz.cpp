@@ -164,9 +164,9 @@ void CreateIncrementalPixelMapFuzz(const uint8_t* data, size_t size)
     close(fd);
 }
 
-static inline std::string FuzzString(const uint8_t *data, size_t size)
+static inline std::string FuzzString(const uint8_t* data, size_t size)
 {
-    return {reinterpret_cast<const char*>(data), size};
+    return { reinterpret_cast<const char*>(data), size };
 }
 
 void CreateImageSourceByPathname(const uint8_t* data, size_t size)
@@ -179,7 +179,7 @@ void CreateImageSourceByPathname(const uint8_t* data, size_t size)
 } // namespace OHOS
 
 /* Fuzzer entry point */
-extern "C" int LLVMFuzzerTestOneInput(const uint8_t *data, size_t size)
+extern "C" int LLVMFuzzerTestOneInput(const uint8_t* data, size_t size)
 {
     /* Run your code on data */
     OHOS::Media::CreateImageSourceByDataFuzz(data, size);

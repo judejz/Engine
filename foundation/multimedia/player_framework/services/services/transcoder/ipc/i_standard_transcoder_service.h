@@ -27,7 +27,7 @@ namespace Media {
 class IStandardTransCoderService : public IRemoteBroker {
 public:
     virtual ~IStandardTransCoderService() = default;
-    virtual int32_t SetListenerObject(const sptr<IRemoteObject> &object) = 0;
+    virtual int32_t SetListenerObject(const sptr<IRemoteObject>& object) = 0;
     virtual int32_t SetVideoEncoder(VideoCodecFormat encoder) = 0;
     virtual int32_t SetVideoSize(int32_t width, int32_t height) = 0;
     virtual int32_t SetVideoEncodingBitRate(int32_t rate) = 0;

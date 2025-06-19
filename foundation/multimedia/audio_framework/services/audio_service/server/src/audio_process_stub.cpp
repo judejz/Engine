@@ -23,13 +23,9 @@
 
 namespace OHOS {
 namespace AudioStandard {
-ProcessCbProxy::ProcessCbProxy(const sptr<IRemoteObject> &impl) : IRemoteProxy<IProcessCb>(impl)
-{
-}
+ProcessCbProxy::ProcessCbProxy(const sptr<IRemoteObject>& impl) : IRemoteProxy<IProcessCb>(impl) {}
 
-ProcessCbProxy::~ProcessCbProxy()
-{
-}
+ProcessCbProxy::~ProcessCbProxy() {}
 
 int32_t ProcessCbProxy::OnEndpointChange(int32_t status)
 {
@@ -37,8 +33,8 @@ int32_t ProcessCbProxy::OnEndpointChange(int32_t status)
     MessageParcel reply;
     MessageOption option;
 
-    CHECK_AND_RETURN_RET_LOG(data.WriteInterfaceToken(GetDescriptor()), ERR_OPERATION_FAILED,
-        "Write descriptor failed!");
+    CHECK_AND_RETURN_RET_LOG(
+        data.WriteInterfaceToken(GetDescriptor()), ERR_OPERATION_FAILED, "Write descriptor failed!");
 
     data.WriteInt32(status);
     int ret = Remote()->SendRequest(IProcessCbMsg::ON_ENDPOINT_CHANGE, data, reply, option);
@@ -46,7 +42,7 @@ int32_t ProcessCbProxy::OnEndpointChange(int32_t status)
     return reply.ReadInt32();
 }
 
-bool AudioProcessStub::CheckInterfaceToken(MessageParcel &data)
+bool AudioProcessStub::CheckInterfaceToken(MessageParcel& data)
 {
     static auto localDescriptor = IAudioProcess::GetDescriptor();
     auto remoteDescriptor = data.ReadInterfaceToken();
@@ -54,7 +50,7 @@ bool AudioProcessStub::CheckInterfaceToken(MessageParcel &data)
     return true;
 }
 
-int AudioProcessStub::OnRemoteRequest(uint32_t code, MessageParcel &data, MessageParcel &reply, MessageOption &option)
+int AudioProcessStub::OnRemoteRequest(uint32_t code, MessageParcel& data, MessageParcel& reply, MessageOption& option)
 {
     bool ret = CheckInterfaceToken(data);
     CHECK_AND_RETURN_RET(ret, AUDIO_ERR);
@@ -66,7 +62,7 @@ int AudioProcessStub::OnRemoteRequest(uint32_t code, MessageParcel &data, Messag
     return (this->*funcList_[code])(data, reply);
 }
 
-int32_t AudioProcessStub::HandleResolveBuffer(MessageParcel &data, MessageParcel &reply)
+int32_t AudioProcessStub::HandleResolveBuffer(MessageParcel& data, MessageParcel& reply)
 {
     AUDIO_INFO_LOG("HandleResolveBuffer");
     (void)data;
@@ -83,7 +79,7 @@ int32_t AudioProcessStub::HandleResolveBuffer(MessageParcel &data, MessageParcel
     return AUDIO_OK;
 }
 
-int32_t AudioProcessStub::HandleGetSessionId(MessageParcel &data, MessageParcel &reply)
+int32_t AudioProcessStub::HandleGetSessionId(MessageParcel& data, MessageParcel& reply)
 {
     (void)data;
     uint32_t sessionId = 0;
@@ -93,49 +89,49 @@ int32_t AudioProcessStub::HandleGetSessionId(MessageParcel &data, MessageParcel 
     return AUDIO_OK;
 }
 
-int32_t AudioProcessStub::HandleStart(MessageParcel &data, MessageParcel &reply)
+int32_t AudioProcessStub::HandleStart(MessageParcel& data, MessageParcel& reply)
 {
     (void)data;
     reply.WriteInt32(Start());
     return AUDIO_OK;
 }
 
-int32_t AudioProcessStub::HandleResume(MessageParcel &data, MessageParcel &reply)
+int32_t AudioProcessStub::HandleResume(MessageParcel& data, MessageParcel& reply)
 {
     (void)data;
     reply.WriteInt32(Resume());
     return AUDIO_OK;
 }
 
-int32_t AudioProcessStub::HandlePause(MessageParcel &data, MessageParcel &reply)
+int32_t AudioProcessStub::HandlePause(MessageParcel& data, MessageParcel& reply)
 {
     bool isFlush = data.ReadBool();
     reply.WriteInt32(Pause(isFlush));
     return AUDIO_OK;
 }
 
-int32_t AudioProcessStub::HandleStop(MessageParcel &data, MessageParcel &reply)
+int32_t AudioProcessStub::HandleStop(MessageParcel& data, MessageParcel& reply)
 {
     (void)data;
     reply.WriteInt32(Stop());
     return AUDIO_OK;
 }
 
-int32_t AudioProcessStub::HandleRequestHandleInfo(MessageParcel &data, MessageParcel &reply)
+int32_t AudioProcessStub::HandleRequestHandleInfo(MessageParcel& data, MessageParcel& reply)
 {
     (void)data;
     reply.WriteInt32(RequestHandleInfo());
     return AUDIO_OK;
 }
 
-int32_t AudioProcessStub::HandleRelease(MessageParcel &data, MessageParcel &reply)
+int32_t AudioProcessStub::HandleRelease(MessageParcel& data, MessageParcel& reply)
 {
     (void)data;
     reply.WriteInt32(Release());
     return AUDIO_OK;
 }
 
-int32_t AudioProcessStub::HandleRegisterProcessCb(MessageParcel &data, MessageParcel &reply)
+int32_t AudioProcessStub::HandleRegisterProcessCb(MessageParcel& data, MessageParcel& reply)
 {
     sptr<IRemoteObject> object = data.ReadRemoteObject();
     CHECK_AND_RETURN_RET_LOG(object != nullptr, AUDIO_INVALID_PARAM, "obj is null");
@@ -143,7 +139,7 @@ int32_t AudioProcessStub::HandleRegisterProcessCb(MessageParcel &data, MessagePa
     return AUDIO_OK;
 }
 
-int32_t AudioProcessStub::HandleRegisterThreadPriority(MessageParcel &data, MessageParcel &reply)
+int32_t AudioProcessStub::HandleRegisterThreadPriority(MessageParcel& data, MessageParcel& reply)
 {
     uint32_t tid = data.ReadUint32();
     std::string bundleName = data.ReadString();

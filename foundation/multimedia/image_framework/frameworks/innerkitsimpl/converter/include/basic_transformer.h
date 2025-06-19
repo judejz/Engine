@@ -22,12 +22,12 @@
 #include "image_type.h"
 #include "matrix.h"
 
-static constexpr uint32_t IMAGE_SUCCESS = 0;                                     // success
-static constexpr uint32_t IMAGE_BASE_ERROR = 1000;                               // base error
-static constexpr uint32_t ERR_IMAGE_GENERAL_ERROR = IMAGE_BASE_ERROR + 1;        // general error
-static constexpr uint32_t ERR_IMAGE_INVALID_PIXEL = IMAGE_BASE_ERROR + 2;        // invalid pixel
-static constexpr uint32_t ERR_IMAGE_MATRIX_NOT_INVERT = IMAGE_BASE_ERROR + 3;    // matrix can not invert
-static constexpr uint32_t ERR_IMAGE_ALLOC_MEMORY_FAILED = IMAGE_BASE_ERROR + 4;  // alloc memory failed
+static constexpr uint32_t IMAGE_SUCCESS = 0;                                    // success
+static constexpr uint32_t IMAGE_BASE_ERROR = 1000;                              // base error
+static constexpr uint32_t ERR_IMAGE_GENERAL_ERROR = IMAGE_BASE_ERROR + 1;       // general error
+static constexpr uint32_t ERR_IMAGE_INVALID_PIXEL = IMAGE_BASE_ERROR + 2;       // invalid pixel
+static constexpr uint32_t ERR_IMAGE_MATRIX_NOT_INVERT = IMAGE_BASE_ERROR + 3;   // matrix can not invert
+static constexpr uint32_t ERR_IMAGE_ALLOC_MEMORY_FAILED = IMAGE_BASE_ERROR + 4; // alloc memory failed
 
 static constexpr float FHALF = 0.5f;
 static constexpr uint32_t BASIC = 1 << 16;
@@ -42,7 +42,7 @@ namespace Media {
 struct BilinearPixelProcArgs;
 using BilinearPixelProcArgs = struct BilinearPixelProcArgs;
 
-static inline bool CheckOutOfRange(const Point &pt, const Size &size)
+static inline bool CheckOutOfRange(const Point& pt, const Size& size)
 {
     if ((pt.x >= 0) && (pt.x < size.width) && (pt.y >= 0) && (pt.y < size.height)) {
         return false;
@@ -66,10 +66,10 @@ static inline uint32_t GetSubValue(int32_t value)
 
 struct PixmapInfo {
     ImageInfo imageInfo;
-    uint8_t *data = nullptr;
+    uint8_t* data = nullptr;
     uint32_t bufferSize = 0;
     bool isAutoDestruct = true;
-    int32_t *context = nullptr;
+    int32_t* context = nullptr;
     uint32_t uniqueId = -1;
     PixmapInfo() {}
 
@@ -87,12 +87,12 @@ struct PixmapInfo {
     {
         isAutoDestruct = isAuto;
     }
-    explicit PixmapInfo(const PixmapInfo &src)
+    explicit PixmapInfo(const PixmapInfo& src)
     {
         Init(src);
     }
 
-    void Init(const PixmapInfo &src)
+    void Init(const PixmapInfo& src)
     {
         imageInfo = src.imageInfo;
         data = nullptr;
@@ -110,7 +110,7 @@ struct PixmapInfo {
 
 class BasicTransformer {
 public:
-    using AllocateMem = uint8_t *(*)(const Size &size, const uint64_t bufferSize, int &fd, uint32_t uniqueId);
+    using AllocateMem = uint8_t* (*)(const Size& size, const uint64_t bufferSize, int& fd, uint32_t uniqueId);
 
     BasicTransformer()
     {
@@ -145,9 +145,9 @@ public:
      * then fill to outPixmap's width and height.
      * @return the error no
      */
-    uint32_t TransformPixmap(const PixmapInfo &inPixmap, PixmapInfo &outPixmap, AllocateMem allocate = nullptr);
+    uint32_t TransformPixmap(const PixmapInfo& inPixmap, PixmapInfo& outPixmap, AllocateMem allocate = nullptr);
 
-    void GetDstDimension(const Size &srcSize, Size &dstSize);
+    void GetDstDimension(const Size& srcSize, Size& dstSize);
 
 private:
     struct AroundPixels {
@@ -165,30 +165,30 @@ private:
 
     uint32_t RightShift16Bit(uint32_t num, int32_t maxNum);
 
-    void GetRotateDimension(Matrix::CalcXYProc fInvProc, const Size &srcSize, Size &dstSize);
+    void GetRotateDimension(Matrix::CalcXYProc fInvProc, const Size& srcSize, Size& dstSize);
 
-    bool DrawPixelmap(const PixmapInfo &pixmapInfo, const int32_t pixelBytes, const Size &size, uint8_t *data);
+    bool DrawPixelmap(const PixmapInfo& pixmapInfo, const int32_t pixelBytes, const Size& size, uint8_t* data);
 
-    bool CheckAllocateBuffer(PixmapInfo &outPixmap, AllocateMem allocate, int &fd, uint64_t &bufferSize, Size &dstSize);
+    bool CheckAllocateBuffer(PixmapInfo& outPixmap, AllocateMem allocate, int& fd, uint64_t& bufferSize, Size& dstSize);
 
-    void BilinearProc(const Point &pt, const PixmapInfo &pixmapInfo, const uint32_t rb, const int32_t shiftBytes,
-                      uint8_t *data);
-    void GetAroundPixelRGB565(const AroundPos aroundPos, uint8_t *data, uint32_t rb, AroundPixels &aroundPixels);
+    void BilinearProc(
+        const Point& pt, const PixmapInfo& pixmapInfo, const uint32_t rb, const int32_t shiftBytes, uint8_t* data);
+    void GetAroundPixelRGB565(const AroundPos aroundPos, uint8_t* data, uint32_t rb, AroundPixels& aroundPixels);
 
-    void GetAroundPixelRGB888(const AroundPos aroundPos, uint8_t *data, uint32_t rb, AroundPixels &aroundPixels);
+    void GetAroundPixelRGB888(const AroundPos aroundPos, uint8_t* data, uint32_t rb, AroundPixels& aroundPixels);
 
-    void GetAroundPixelRGBA(const AroundPos aroundPos, uint8_t *data, uint32_t rb, AroundPixels &aroundPixels);
+    void GetAroundPixelRGBA(const AroundPos aroundPos, uint8_t* data, uint32_t rb, AroundPixels& aroundPixels);
 
-    void GetAroundPixelALPHA8(const AroundPos aroundPos, uint8_t *data, uint32_t rb, AroundPixels &aroundPixels);
+    void GetAroundPixelALPHA8(const AroundPos aroundPos, uint8_t* data, uint32_t rb, AroundPixels& aroundPixels);
 
-    void BilinearPixelProc(const AroundPos aroundPos, BilinearPixelProcArgs &args);
+    void BilinearPixelProc(const AroundPos aroundPos, BilinearPixelProcArgs& args);
     /* Calculate the target pixel based on the pixels of 4 nearby points.
      * Fill in new pixels with formula
      * f(i+u,j+v) = (1-u)(1-v)f(i,j) + (1-u)vf(i,j+1) + u(1-v)f(i+1,j) + uvf(i+1,j+1)
      */
-    uint32_t FilterProc(const uint32_t subx, const uint32_t suby, const AroundPixels &aroundPixels);
+    uint32_t FilterProc(const uint32_t subx, const uint32_t suby, const AroundPixels& aroundPixels);
 
-    void ReleaseBuffer(AllocatorType allocatorType, int fd, int dataSize, uint8_t *buffer);
+    void ReleaseBuffer(AllocatorType allocatorType, int fd, int dataSize, uint8_t* buffer);
 
     Matrix matrix_;
     float minX_ = 0.0f;

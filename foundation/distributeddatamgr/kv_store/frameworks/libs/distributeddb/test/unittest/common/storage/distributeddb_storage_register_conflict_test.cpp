@@ -34,102 +34,98 @@ using namespace DistributedDBUnitTest;
 using namespace std;
 
 namespace {
-    string g_testDir;
-    KvStoreDelegateManager g_mgr(APP_ID, USER_ID);
-    KvStoreConfig g_config;
-    const string STORE_ID = STORE_ID_SYNC;
-    std::string g_identifier;
-    const int CONFLICT_ALL = 15;
-    const int TIME_LAG = 100;
-    const int DATA_TIME_LAG = 1000;
-    KvStoreNbDelegate *g_kvNbDelegatePtr = nullptr;
-    DBStatus g_kvDelegateStatus = INVALID_ARGS;
-    SQLiteSingleVerNaturalStore *g_store = nullptr;
+string g_testDir;
+KvStoreDelegateManager g_mgr(APP_ID, USER_ID);
+KvStoreConfig g_config;
+const string STORE_ID = STORE_ID_SYNC;
+std::string g_identifier;
+const int CONFLICT_ALL = 15;
+const int TIME_LAG = 100;
+const int DATA_TIME_LAG = 1000;
+KvStoreNbDelegate* g_kvNbDelegatePtr = nullptr;
+DBStatus g_kvDelegateStatus = INVALID_ARGS;
+SQLiteSingleVerNaturalStore* g_store = nullptr;
 
-    const Value DEFT_VALUE;
-    DistributedDB::SQLiteSingleVerNaturalStoreConnection *g_connection = nullptr;
-    const auto OLD_VALUE_TYPE = KvStoreNbConflictData::ValueType::OLD_VALUE;
-    const auto NEW_VALUE_TYPE = KvStoreNbConflictData::ValueType::NEW_VALUE;
-    std::list<KvDBConflictEntry> g_conflictDataList;
-    std::vector<KvDBConflictEntry> g_conflictDataConnect;
-    struct SingleVerConflictData {
-        KvStoreNbConflictType type = CONFLICT_NATIVE_ALL;
-        Key key;
-        Value oldValue;
-        Value newValue;
-        bool oldIsDeleted = false;
-        bool newIsDeleted = false;
-        bool oldIsNative = false;
-        bool newIsNative = false;
-        int getoldValueErrCode = 0;
-        int getNewValueErrCode = 0;
-        bool operator==(const SingleVerConflictData &comparedData) const
-        {
-            if (this->type == comparedData.type &&
-                this->key == comparedData.key &&
-                this->oldValue == comparedData.oldValue &&
-                this->newValue == comparedData.newValue &&
-                this->oldIsDeleted == comparedData.oldIsDeleted &&
-                this->newIsDeleted == comparedData.newIsDeleted &&
-                this->oldIsNative == comparedData.oldIsNative &&
-                this->newIsNative == comparedData.newIsNative &&
-                this->getoldValueErrCode == comparedData.getoldValueErrCode &&
-                this->getNewValueErrCode == comparedData.getNewValueErrCode) {
-                return true;
-            }
-            LOGD("type = %d, ctype = %d", this->type, comparedData.type);
-            DBCommon::PrintHexVector(this->key, __LINE__, "key");
-            DBCommon::PrintHexVector(comparedData.key, __LINE__, "ckey");
-            DBCommon::PrintHexVector(this->oldValue, __LINE__, "value");
-            DBCommon::PrintHexVector(comparedData.oldValue, __LINE__, "oldValue");
-            DBCommon::PrintHexVector(this->newValue, __LINE__, "oldvalue");
-            DBCommon::PrintHexVector(comparedData.newValue, __LINE__, "newValue");
-
-            LOGD("oldIsDeleted = %d, coldIsDeleted = %d", this->oldIsDeleted, comparedData.oldIsDeleted);
-            LOGD("newIsDeleted = %d, cnewIsDeleted = %d", this->newIsDeleted, comparedData.newIsDeleted);
-            LOGD("oldIsNative = %d, coldIsNative = %d", this->oldIsNative, comparedData.oldIsNative);
-            LOGD("newIsNative = %d, cnewIsNative = %d", this->newIsNative, comparedData.newIsNative);
-            LOGD("getoldValueErrCode = %d, cgetoldValueErrCode = %d", this->getoldValueErrCode,
-                comparedData.getoldValueErrCode);
-            LOGD("getNewValueErrCode = %d, cgetNewValueErrCode = %d", this->getNewValueErrCode,
-                comparedData.getNewValueErrCode);
-
-            return false;
-        }
-    };
-    std::vector<SingleVerConflictData> g_conflictData;
-
-    void NotifierConnectCallback(const KvDBCommitNotifyData &data)
+const Value DEFT_VALUE;
+DistributedDB::SQLiteSingleVerNaturalStoreConnection* g_connection = nullptr;
+const auto OLD_VALUE_TYPE = KvStoreNbConflictData::ValueType::OLD_VALUE;
+const auto NEW_VALUE_TYPE = KvStoreNbConflictData::ValueType::NEW_VALUE;
+std::list<KvDBConflictEntry> g_conflictDataList;
+std::vector<KvDBConflictEntry> g_conflictDataConnect;
+struct SingleVerConflictData {
+    KvStoreNbConflictType type = CONFLICT_NATIVE_ALL;
+    Key key;
+    Value oldValue;
+    Value newValue;
+    bool oldIsDeleted = false;
+    bool newIsDeleted = false;
+    bool oldIsNative = false;
+    bool newIsNative = false;
+    int getoldValueErrCode = 0;
+    int getNewValueErrCode = 0;
+    bool operator==(const SingleVerConflictData& comparedData) const
     {
-        int errCode;
-        g_conflictDataList = data.GetCommitConflicts(errCode);
-        for (const auto &element : g_conflictDataList) {
-            g_conflictDataConnect.push_back(element);
+        if (this->type == comparedData.type && this->key == comparedData.key &&
+            this->oldValue == comparedData.oldValue && this->newValue == comparedData.newValue &&
+            this->oldIsDeleted == comparedData.oldIsDeleted && this->newIsDeleted == comparedData.newIsDeleted &&
+            this->oldIsNative == comparedData.oldIsNative && this->newIsNative == comparedData.newIsNative &&
+            this->getoldValueErrCode == comparedData.getoldValueErrCode &&
+            this->getNewValueErrCode == comparedData.getNewValueErrCode) {
+            return true;
         }
-    }
+        LOGD("type = %d, ctype = %d", this->type, comparedData.type);
+        DBCommon::PrintHexVector(this->key, __LINE__, "key");
+        DBCommon::PrintHexVector(comparedData.key, __LINE__, "ckey");
+        DBCommon::PrintHexVector(this->oldValue, __LINE__, "value");
+        DBCommon::PrintHexVector(comparedData.oldValue, __LINE__, "oldValue");
+        DBCommon::PrintHexVector(this->newValue, __LINE__, "oldvalue");
+        DBCommon::PrintHexVector(comparedData.newValue, __LINE__, "newValue");
 
-    void NotifierCallback(const KvStoreNbConflictData &data)
-    {
-        Key key;
-        Value oldValue;
-        Value newValue;
-        data.GetKey(key);
-        data.GetValue(OLD_VALUE_TYPE, oldValue);
-        LOGD("Get new value status:%d", data.GetValue(NEW_VALUE_TYPE, newValue));
-        LOGD("Type:%d", data.GetType());
-        DBCommon::PrintHexVector(oldValue, __LINE__);
-        DBCommon::PrintHexVector(newValue, __LINE__);
-        LOGD("Type:IsDeleted %d vs %d, IsNative %d vs %d", data.IsDeleted(OLD_VALUE_TYPE),
-            data.IsDeleted(NEW_VALUE_TYPE), data.IsNative(OLD_VALUE_TYPE), data.IsNative(NEW_VALUE_TYPE));
-        g_conflictData.push_back({data.GetType(), key, oldValue, newValue, data.IsDeleted(OLD_VALUE_TYPE),
-            data.IsDeleted(NEW_VALUE_TYPE), data.IsNative(OLD_VALUE_TYPE), data.IsNative(NEW_VALUE_TYPE),
-            data.GetValue(OLD_VALUE_TYPE, oldValue), data.GetValue(NEW_VALUE_TYPE, newValue)});
-    }
+        LOGD("oldIsDeleted = %d, coldIsDeleted = %d", this->oldIsDeleted, comparedData.oldIsDeleted);
+        LOGD("newIsDeleted = %d, cnewIsDeleted = %d", this->newIsDeleted, comparedData.newIsDeleted);
+        LOGD("oldIsNative = %d, coldIsNative = %d", this->oldIsNative, comparedData.oldIsNative);
+        LOGD("newIsNative = %d, cnewIsNative = %d", this->newIsNative, comparedData.newIsNative);
+        LOGD("getoldValueErrCode = %d, cgetoldValueErrCode = %d", this->getoldValueErrCode,
+            comparedData.getoldValueErrCode);
+        LOGD("getNewValueErrCode = %d, cgetNewValueErrCode = %d", this->getNewValueErrCode,
+            comparedData.getNewValueErrCode);
 
-    // the type of g_kvDelegateCallback is function<void(DBStatus, KvStoreDelegate*)>
-    auto g_kvNbDelegateCallback = bind(&DistributedDBToolsUnitTest::KvStoreNbDelegateCallback,
-        placeholders::_1, placeholders::_2, std::ref(g_kvDelegateStatus), std::ref(g_kvNbDelegatePtr));
+        return false;
+    }
+};
+std::vector<SingleVerConflictData> g_conflictData;
+
+void NotifierConnectCallback(const KvDBCommitNotifyData& data)
+{
+    int errCode;
+    g_conflictDataList = data.GetCommitConflicts(errCode);
+    for (const auto& element : g_conflictDataList) {
+        g_conflictDataConnect.push_back(element);
+    }
 }
+
+void NotifierCallback(const KvStoreNbConflictData& data)
+{
+    Key key;
+    Value oldValue;
+    Value newValue;
+    data.GetKey(key);
+    data.GetValue(OLD_VALUE_TYPE, oldValue);
+    LOGD("Get new value status:%d", data.GetValue(NEW_VALUE_TYPE, newValue));
+    LOGD("Type:%d", data.GetType());
+    DBCommon::PrintHexVector(oldValue, __LINE__);
+    DBCommon::PrintHexVector(newValue, __LINE__);
+    LOGD("Type:IsDeleted %d vs %d, IsNative %d vs %d", data.IsDeleted(OLD_VALUE_TYPE), data.IsDeleted(NEW_VALUE_TYPE),
+        data.IsNative(OLD_VALUE_TYPE), data.IsNative(NEW_VALUE_TYPE));
+    g_conflictData.push_back({ data.GetType(), key, oldValue, newValue, data.IsDeleted(OLD_VALUE_TYPE),
+        data.IsDeleted(NEW_VALUE_TYPE), data.IsNative(OLD_VALUE_TYPE), data.IsNative(NEW_VALUE_TYPE),
+        data.GetValue(OLD_VALUE_TYPE, oldValue), data.GetValue(NEW_VALUE_TYPE, newValue) });
+}
+
+// the type of g_kvDelegateCallback is function<void(DBStatus, KvStoreDelegate*)>
+auto g_kvNbDelegateCallback = bind(&DistributedDBToolsUnitTest::KvStoreNbDelegateCallback, placeholders::_1,
+    placeholders::_2, std::ref(g_kvDelegateStatus), std::ref(g_kvNbDelegatePtr));
+} // namespace
 
 class DistributedDBStorageRegisterConflictTest : public testing::Test {
 public:
@@ -150,7 +146,7 @@ void DistributedDBStorageRegisterConflictTest::SetUpTestCase(void)
     g_identifier = DBCommon::TransferStringToHex(identifier);
 
     string dir = g_testDir + "/" + g_identifier + "/" + DBConstant::SINGLE_SUB_DIR;
-    DIR *dirTmp = opendir(dir.c_str());
+    DIR* dirTmp = opendir(dir.c_str());
     if (dirTmp == nullptr) {
         OS::MakeDBDirectory(dir);
     } else {
@@ -160,8 +156,8 @@ void DistributedDBStorageRegisterConflictTest::SetUpTestCase(void)
 
 void DistributedDBStorageRegisterConflictTest::TearDownTestCase(void)
 {
-    if (DistributedDBToolsUnitTest::RemoveTestDbFiles(g_testDir + "/" + g_identifier + "/" +
-        DBConstant::SINGLE_SUB_DIR) != 0) {
+    if (DistributedDBToolsUnitTest::RemoveTestDbFiles(
+            g_testDir + "/" + g_identifier + "/" + DBConstant::SINGLE_SUB_DIR) != 0) {
         LOGE("rm test db files error!");
     }
 }
@@ -173,7 +169,7 @@ void DistributedDBStorageRegisterConflictTest::SetUp(void)
      * Here, we create STORE_ID before test,
      * and it will be closed in TearDown().
      */
-    KvStoreNbDelegate::Option option = {true};
+    KvStoreNbDelegate::Option option = { true };
     g_mgr.GetKvStore(STORE_ID, option, g_kvNbDelegateCallback);
     EXPECT_TRUE(g_kvDelegateStatus == OK);
     ASSERT_TRUE(g_kvNbDelegatePtr != nullptr);
@@ -188,7 +184,7 @@ void DistributedDBStorageRegisterConflictTest::SetUp(void)
     ASSERT_EQ(g_store->Open(property), E_OK);
 
     int erroCode = E_OK;
-    g_connection = static_cast<SQLiteSingleVerNaturalStoreConnection *>(g_store->GetDBConnection(erroCode));
+    g_connection = static_cast<SQLiteSingleVerNaturalStoreConnection*>(g_store->GetDBConnection(erroCode));
     ASSERT_NE(g_connection, nullptr);
     g_store->DecObjRef(g_store);
     EXPECT_EQ(erroCode, E_OK);
@@ -212,7 +208,7 @@ void DistributedDBStorageRegisterConflictTest::TearDown(void)
     }
 }
 
-static bool CheckNewConflictData(KvDBConflictEntry &notifyData, KvDBConflictEntry &expectNotifyData)
+static bool CheckNewConflictData(KvDBConflictEntry& notifyData, KvDBConflictEntry& expectNotifyData)
 {
     if (notifyData.newData.value != expectNotifyData.newData.value) {
         LOGD("New Data value ERROR! Actual vs Expected");
@@ -227,8 +223,8 @@ static bool CheckNewConflictData(KvDBConflictEntry &notifyData, KvDBConflictEntr
         return false;
     }
     if (notifyData.oldData.isLocal != expectNotifyData.oldData.isLocal) {
-        LOGD("Old Data IsLocal ERROR! Actual %d vs Expected %d",
-            notifyData.oldData.isLocal, expectNotifyData.oldData.isLocal);
+        LOGD("Old Data IsLocal ERROR! Actual %d vs Expected %d", notifyData.oldData.isLocal,
+            expectNotifyData.oldData.isLocal);
         return false;
     }
 
@@ -242,7 +238,7 @@ static bool CheckNewConflictData(KvDBConflictEntry &notifyData, KvDBConflictEntr
     return true;
 }
 
-static bool CheckOldConflictData(KvDBConflictEntry &notifyData, KvDBConflictEntry &expectNotifyData)
+static bool CheckOldConflictData(KvDBConflictEntry& notifyData, KvDBConflictEntry& expectNotifyData)
 {
     if (notifyData.type != expectNotifyData.type) {
         LOGD("Conflict Type ERROR! Actual %d vs Expected %d", notifyData.type, expectNotifyData.type);
@@ -276,7 +272,7 @@ static void SyncPutConflictData(int deltaTime)
 
     Timestamp timeEnd = TimeHelper::GetSysCurrentTime();
     std::vector<DataItem> vect;
-    vect.push_back({KEY_1, VALUE_1, timeEnd, 0, DBCommon::TransferHashString("deviceB")});
+    vect.push_back({ KEY_1, VALUE_1, timeEnd, 0, DBCommon::TransferHashString("deviceB") });
     EXPECT_EQ(DistributedDBToolsUnitTest::PutSyncDataTest(g_store, vect, "deviceB"), E_OK);
 
     std::this_thread::sleep_for(std::chrono::milliseconds(TIME_LAG));
@@ -284,16 +280,16 @@ static void SyncPutConflictData(int deltaTime)
     EXPECT_EQ(g_conflictDataConnect.empty(), true);
 
     vect.clear();
-    vect.push_back({KEY_1, VALUE_2, timeEnd + deltaTime, 0, DBCommon::TransferHashString("deviceB")});
+    vect.push_back({ KEY_1, VALUE_2, timeEnd + deltaTime, 0, DBCommon::TransferHashString("deviceB") });
     EXPECT_EQ(DistributedDBToolsUnitTest::PutSyncDataTest(g_store, vect, "deviceC"), E_OK);
 
     std::this_thread::sleep_for(std::chrono::milliseconds(TIME_LAG));
     ASSERT_EQ(g_conflictDataConnect.empty(), false);
 
-    KvDBConflictEntry expectNotifyData1 = {KvStoreNbConflictType::CONFLICT_FOREIGN_KEY_ONLY, KEY_1,
-        {VALUE_2, false, false}, {VALUE_1, false, true}};
-    KvDBConflictEntry expectNotifyData2 = {KvStoreNbConflictType::CONFLICT_FOREIGN_KEY_ONLY, KEY_1,
-        {VALUE_1, false, true}, {VALUE_2, false, false}};
+    KvDBConflictEntry expectNotifyData1 = { KvStoreNbConflictType::CONFLICT_FOREIGN_KEY_ONLY, KEY_1,
+        { VALUE_2, false, false }, { VALUE_1, false, true } };
+    KvDBConflictEntry expectNotifyData2 = { KvStoreNbConflictType::CONFLICT_FOREIGN_KEY_ONLY, KEY_1,
+        { VALUE_1, false, true }, { VALUE_2, false, false } };
     if (deltaTime > 0) {
         EXPECT_EQ(CheckOldConflictData(g_conflictDataConnect.front(), expectNotifyData2), true);
         EXPECT_EQ(CheckNewConflictData(g_conflictDataConnect.front(), expectNotifyData2), true);
@@ -311,7 +307,7 @@ static void SyncDeleteConflictData(const int deltaTime)
     Timestamp time = TimeHelper::GetSysCurrentTime();
 
     std::vector<DataItem> vect;
-    vect.push_back({KEY_1, VALUE_1, time, 0, DBCommon::TransferHashString("deviceB")});
+    vect.push_back({ KEY_1, VALUE_1, time, 0, DBCommon::TransferHashString("deviceB") });
     EXPECT_EQ(DistributedDBToolsUnitTest::PutSyncDataTest(g_store, vect, "deviceB"), E_OK);
 
     std::this_thread::sleep_for(std::chrono::milliseconds(TIME_LAG));
@@ -321,7 +317,7 @@ static void SyncDeleteConflictData(const int deltaTime)
     vect.clear();
     std::vector<uint8_t> hashKey;
     DistributedDBToolsUnitTest::CalcHash(KEY_1, hashKey);
-    vect.push_back({hashKey, DEFT_VALUE, time + deltaTime, 1, DBCommon::TransferHashString("deviceB")});
+    vect.push_back({ hashKey, DEFT_VALUE, time + deltaTime, 1, DBCommon::TransferHashString("deviceB") });
     EXPECT_EQ(DistributedDBToolsUnitTest::PutSyncDataTest(g_store, vect, "deviceC"), E_OK);
 
     std::this_thread::sleep_for(std::chrono::milliseconds(TIME_LAG));
@@ -335,14 +331,14 @@ static void SyncPutFromDiffDevConflictData(const int deltaTime)
     Timestamp time = TimeHelper::GetSysCurrentTime();
 
     std::vector<DataItem> vect;
-    vect.push_back({KEY_1, VALUE_1, time, 0, DBCommon::TransferHashString("deviceB")});
+    vect.push_back({ KEY_1, VALUE_1, time, 0, DBCommon::TransferHashString("deviceB") });
     EXPECT_EQ(DistributedDBToolsUnitTest::PutSyncDataTest(g_store, vect, "deviceB"), E_OK);
 
     std::this_thread::sleep_for(std::chrono::milliseconds(TIME_LAG));
     g_connection->SetConflictNotifier(CONFLICT_ALL, NotifierConnectCallback);
 
     vect.clear();
-    vect.push_back({KEY_1, VALUE_2, time + deltaTime, 0, DBCommon::TransferHashString("deviceC")});
+    vect.push_back({ KEY_1, VALUE_2, time + deltaTime, 0, DBCommon::TransferHashString("deviceC") });
     EXPECT_EQ(DistributedDBToolsUnitTest::PutSyncDataTest(g_store, vect, "deviceC"), E_OK);
 
     std::this_thread::sleep_for(std::chrono::milliseconds(TIME_LAG));
@@ -356,7 +352,7 @@ static void SyncDeleteFromDiffDevConflictData(const int deltaTime)
     Timestamp time = TimeHelper::GetSysCurrentTime();
 
     std::vector<DataItem> vect;
-    vect.push_back({KEY_1, VALUE_1, time, 0, DBCommon::TransferHashString("deviceB")});
+    vect.push_back({ KEY_1, VALUE_1, time, 0, DBCommon::TransferHashString("deviceB") });
     EXPECT_EQ(DistributedDBToolsUnitTest::PutSyncDataTest(g_store, vect, "deviceB"), E_OK);
 
     std::this_thread::sleep_for(std::chrono::milliseconds(TIME_LAG));
@@ -367,19 +363,19 @@ static void SyncDeleteFromDiffDevConflictData(const int deltaTime)
     vect.clear();
     std::vector<uint8_t> hashKey;
     DistributedDBToolsUnitTest::CalcHash(KEY_1, hashKey);
-    vect.push_back({hashKey, DEFT_VALUE, time + deltaTime, 1, DBCommon::TransferHashString("deviceC")});
+    vect.push_back({ hashKey, DEFT_VALUE, time + deltaTime, 1, DBCommon::TransferHashString("deviceC") });
     EXPECT_EQ(DistributedDBToolsUnitTest::PutSyncDataTest(g_store, vect, "deviceC"), E_OK);
 
     std::this_thread::sleep_for(std::chrono::milliseconds(TIME_LAG));
 }
 
 /**
-  * @tc.name: ConflictNotificationTest001
-  * @tc.desc: Put a non-conflict key and expect no conflict being triggered.
-  * @tc.type: FUNC
-  * @tc.require: AR000CQS3U
-  * @tc.author: maokeheng
-  */
+ * @tc.name: ConflictNotificationTest001
+ * @tc.desc: Put a non-conflict key and expect no conflict being triggered.
+ * @tc.type: FUNC
+ * @tc.require: AR000CQS3U
+ * @tc.author: maokeheng
+ */
 HWTEST_F(DistributedDBStorageRegisterConflictTest, ConflictNotificationTest001, TestSize.Level1)
 {
     /**
@@ -397,12 +393,12 @@ HWTEST_F(DistributedDBStorageRegisterConflictTest, ConflictNotificationTest001, 
 }
 
 /**
-  * @tc.name: ConflictNotificationTest002
-  * @tc.desc: Put a native conflict key and expect native conflict being triggered.
-  * @tc.type: FUNC
-  * @tc.require: AR000CQS3U
-  * @tc.author: maokeheng
-  */
+ * @tc.name: ConflictNotificationTest002
+ * @tc.desc: Put a native conflict key and expect native conflict being triggered.
+ * @tc.type: FUNC
+ * @tc.require: AR000CQS3U
+ * @tc.author: maokeheng
+ */
 HWTEST_F(DistributedDBStorageRegisterConflictTest, ConflictNotificationTest002, TestSize.Level1)
 {
     /**
@@ -420,18 +416,18 @@ HWTEST_F(DistributedDBStorageRegisterConflictTest, ConflictNotificationTest002, 
     EXPECT_EQ(g_kvNbDelegatePtr->Put(KEY_1, VALUE_2), E_OK);
     std::this_thread::sleep_for(std::chrono::milliseconds(TIME_LAG));
     ASSERT_FALSE(g_conflictData.empty());
-    SingleVerConflictData expectNotifyData = {KvStoreNbConflictType::CONFLICT_NATIVE_ALL,
-    KEY_1, VALUE_1, VALUE_2, false, false, true, true};
+    SingleVerConflictData expectNotifyData = { KvStoreNbConflictType::CONFLICT_NATIVE_ALL, KEY_1, VALUE_1, VALUE_2,
+        false, false, true, true };
     EXPECT_EQ(g_conflictData.front() == expectNotifyData, true);
 }
 
 /**
-  * @tc.name: ConflictNotificationTest003
-  * @tc.desc: Put a data then delete it. Expect native conflict being triggered.
-  * @tc.type: FUNC
-  * @tc.require: AR000CQS3U
-  * @tc.author: maokeheng
-  */
+ * @tc.name: ConflictNotificationTest003
+ * @tc.desc: Put a data then delete it. Expect native conflict being triggered.
+ * @tc.type: FUNC
+ * @tc.require: AR000CQS3U
+ * @tc.author: maokeheng
+ */
 HWTEST_F(DistributedDBStorageRegisterConflictTest, ConflictNotificationTest003, TestSize.Level1)
 {
     /**
@@ -449,18 +445,18 @@ HWTEST_F(DistributedDBStorageRegisterConflictTest, ConflictNotificationTest003, 
     g_kvNbDelegatePtr->Delete(KEY_1);
     std::this_thread::sleep_for(std::chrono::milliseconds(TIME_LAG));
     EXPECT_EQ(g_conflictData.empty(), false);
-    SingleVerConflictData expectNotifyData = {KvStoreNbConflictType::CONFLICT_NATIVE_ALL,
-    KEY_1, VALUE_1, DEFT_VALUE, false, true, true, true, OK, DB_ERROR};
+    SingleVerConflictData expectNotifyData = { KvStoreNbConflictType::CONFLICT_NATIVE_ALL, KEY_1, VALUE_1, DEFT_VALUE,
+        false, true, true, true, OK, DB_ERROR };
     EXPECT_EQ(g_conflictData.front() == expectNotifyData, true);
 }
 
 /**
-  * @tc.name: ConflictNotificationTest004
-  * @tc.desc: Sync a data then put a data with the same key. Expect native conflict being triggered.
-  * @tc.type: FUNC
-  * @tc.require: AR000CQS3U
-  * @tc.author: maokeheng
-  */
+ * @tc.name: ConflictNotificationTest004
+ * @tc.desc: Sync a data then put a data with the same key. Expect native conflict being triggered.
+ * @tc.type: FUNC
+ * @tc.require: AR000CQS3U
+ * @tc.author: maokeheng
+ */
 HWTEST_F(DistributedDBStorageRegisterConflictTest, ConflictNotificationTest004, TestSize.Level1)
 {
     Timestamp time = TimeHelper::GetSysCurrentTime();
@@ -469,7 +465,7 @@ HWTEST_F(DistributedDBStorageRegisterConflictTest, ConflictNotificationTest004, 
      * @tc.expected: step1/2. setup conflict notifier success.
      */
     std::vector<DataItem> vect;
-    vect.push_back({KEY_1, VALUE_1, time, 0, DBCommon::TransferHashString("deviceB")});
+    vect.push_back({ KEY_1, VALUE_1, time, 0, DBCommon::TransferHashString("deviceB") });
     EXPECT_EQ(DistributedDBToolsUnitTest::PutSyncDataTest(g_store, vect, "deviceB"), E_OK);
 
     std::this_thread::sleep_for(std::chrono::milliseconds(TIME_LAG));
@@ -482,18 +478,18 @@ HWTEST_F(DistributedDBStorageRegisterConflictTest, ConflictNotificationTest004, 
     g_kvNbDelegatePtr->Put(KEY_1, VALUE_2);
     std::this_thread::sleep_for(std::chrono::milliseconds(TIME_LAG));
     EXPECT_EQ(g_conflictData.empty(), false);
-    SingleVerConflictData expectNotifyData = {KvStoreNbConflictType::CONFLICT_NATIVE_ALL,
-        KEY_1, VALUE_1, VALUE_2, false, false, true, true, OK, OK};
+    SingleVerConflictData expectNotifyData = { KvStoreNbConflictType::CONFLICT_NATIVE_ALL, KEY_1, VALUE_1, VALUE_2,
+        false, false, true, true, OK, OK };
     EXPECT_EQ(g_conflictData.front() == expectNotifyData, true);
 }
 
 /**
-  * @tc.name: ConflictNotificationTest005
-  * @tc.desc: Get a Sync data then delete it. Expect to see native conflict.
-  * @tc.type: FUNC
-  * @tc.require: AR000CQS3U
-  * @tc.author: maokeheng
-  */
+ * @tc.name: ConflictNotificationTest005
+ * @tc.desc: Get a Sync data then delete it. Expect to see native conflict.
+ * @tc.type: FUNC
+ * @tc.require: AR000CQS3U
+ * @tc.author: maokeheng
+ */
 HWTEST_F(DistributedDBStorageRegisterConflictTest, ConflictNotificationTest005, TestSize.Level1)
 {
     Timestamp time = TimeHelper::GetSysCurrentTime();
@@ -502,7 +498,7 @@ HWTEST_F(DistributedDBStorageRegisterConflictTest, ConflictNotificationTest005, 
      * @tc.expected: step1/2. setup conflict notifier success.
      */
     std::vector<DataItem> vect;
-    vect.push_back({KEY_1, VALUE_1, time, 0, DBCommon::TransferHashString("deviceB")});
+    vect.push_back({ KEY_1, VALUE_1, time, 0, DBCommon::TransferHashString("deviceB") });
     EXPECT_EQ(DistributedDBToolsUnitTest::PutSyncDataTest(g_store, vect, "deviceB"), E_OK);
 
     std::this_thread::sleep_for(std::chrono::milliseconds(TIME_LAG));
@@ -514,18 +510,18 @@ HWTEST_F(DistributedDBStorageRegisterConflictTest, ConflictNotificationTest005, 
     EXPECT_TRUE(g_kvNbDelegatePtr->SetConflictNotifier(CONFLICT_ALL, NotifierCallback) == OK);
     g_kvNbDelegatePtr->Delete(KEY_1);
     std::this_thread::sleep_for(std::chrono::milliseconds(TIME_LAG));
-    SingleVerConflictData expectNotifyData = {KvStoreNbConflictType::CONFLICT_NATIVE_ALL,
-    KEY_1, VALUE_1, DEFT_VALUE, false, true, true, true, OK, DB_ERROR};
+    SingleVerConflictData expectNotifyData = { KvStoreNbConflictType::CONFLICT_NATIVE_ALL, KEY_1, VALUE_1, DEFT_VALUE,
+        false, true, true, true, OK, DB_ERROR };
     EXPECT_EQ(g_conflictData.front() == expectNotifyData, true);
 }
 
 /**
-  * @tc.name: ConflictNotificationTest006
-  * @tc.desc: Get a sync data without local key that conflicts with it. Expect to see no conflict.
-  * @tc.type: FUNC
-  * @tc.require: AR000CQS3U
-  * @tc.author: maokeheng
-  */
+ * @tc.name: ConflictNotificationTest006
+ * @tc.desc: Get a sync data without local key that conflicts with it. Expect to see no conflict.
+ * @tc.type: FUNC
+ * @tc.require: AR000CQS3U
+ * @tc.author: maokeheng
+ */
 HWTEST_F(DistributedDBStorageRegisterConflictTest, ConflictNotificationTest006, TestSize.Level1)
 {
     /**
@@ -535,7 +531,7 @@ HWTEST_F(DistributedDBStorageRegisterConflictTest, ConflictNotificationTest006, 
     EXPECT_TRUE(g_kvNbDelegatePtr->SetConflictNotifier(CONFLICT_ALL, NotifierCallback) == OK);
     Timestamp time = TimeHelper::GetSysCurrentTime();
     std::vector<DataItem> vect;
-    vect.push_back({KEY_1, VALUE_1, time, 1, DBCommon::TransferHashString("deviceB")});
+    vect.push_back({ KEY_1, VALUE_1, time, 1, DBCommon::TransferHashString("deviceB") });
     EXPECT_EQ(DistributedDBToolsUnitTest::PutSyncDataTest(g_store, vect, "deviceB"), E_OK);
 
     std::this_thread::sleep_for(std::chrono::milliseconds(TIME_LAG));
@@ -543,12 +539,12 @@ HWTEST_F(DistributedDBStorageRegisterConflictTest, ConflictNotificationTest006, 
 }
 
 /**
-  * @tc.name: ConflictNotificationTest007
-  * @tc.desc: Sync-sync data conflict. Expect to see foreign conflict and the winner has larger time tag.
-  * @tc.type: FUNC
-  * @tc.require: AR000CQS3U
-  * @tc.author: maokeheng
-  */
+ * @tc.name: ConflictNotificationTest007
+ * @tc.desc: Sync-sync data conflict. Expect to see foreign conflict and the winner has larger time tag.
+ * @tc.type: FUNC
+ * @tc.require: AR000CQS3U
+ * @tc.author: maokeheng
+ */
 HWTEST_F(DistributedDBStorageRegisterConflictTest, ConflictNotificationTest007, TestSize.Level1)
 {
     /**
@@ -561,12 +557,12 @@ HWTEST_F(DistributedDBStorageRegisterConflictTest, ConflictNotificationTest007, 
 }
 
 /**
-  * @tc.name: ConflictNotificationTest008
-  * @tc.desc: Sync-sync data conflict. Expect to see foreign conflict and the winner has larger time tag.
-  * @tc.type: FUNC
-  * @tc.require: AR000CQS3U
-  * @tc.author: maokeheng
-  */
+ * @tc.name: ConflictNotificationTest008
+ * @tc.desc: Sync-sync data conflict. Expect to see foreign conflict and the winner has larger time tag.
+ * @tc.type: FUNC
+ * @tc.require: AR000CQS3U
+ * @tc.author: maokeheng
+ */
 HWTEST_F(DistributedDBStorageRegisterConflictTest, ConflictNotificationTest008, TestSize.Level1)
 {
     /**
@@ -579,13 +575,13 @@ HWTEST_F(DistributedDBStorageRegisterConflictTest, ConflictNotificationTest008, 
 }
 
 /**
-  * @tc.name: ConflictNotificationTest009
-  * @tc.desc: Sync a data to the device. Sync another data with the same key and the time tag +DATA_TIME_LAG us.
-  *           Expect to see native conflict and the first data being deleted.
-  * @tc.type: FUNC
-  * @tc.require: AR000CQS3U
-  * @tc.author: maokeheng
-  */
+ * @tc.name: ConflictNotificationTest009
+ * @tc.desc: Sync a data to the device. Sync another data with the same key and the time tag +DATA_TIME_LAG us.
+ *           Expect to see native conflict and the first data being deleted.
+ * @tc.type: FUNC
+ * @tc.require: AR000CQS3U
+ * @tc.author: maokeheng
+ */
 HWTEST_F(DistributedDBStorageRegisterConflictTest, ConflictNotificationTest009, TestSize.Level1)
 {
     /**
@@ -596,20 +592,20 @@ HWTEST_F(DistributedDBStorageRegisterConflictTest, ConflictNotificationTest009, 
      */
     SyncDeleteConflictData(DATA_TIME_LAG);
     ASSERT_FALSE(g_conflictDataConnect.empty());
-    KvDBConflictEntry expectNotifyData = {KvStoreNbConflictType::CONFLICT_FOREIGN_KEY_ONLY, KEY_1,
-        {VALUE_1, false, true}, {DEFT_VALUE, true, false}};
+    KvDBConflictEntry expectNotifyData = { KvStoreNbConflictType::CONFLICT_FOREIGN_KEY_ONLY, KEY_1,
+        { VALUE_1, false, true }, { DEFT_VALUE, true, false } };
     EXPECT_EQ(CheckOldConflictData(g_conflictDataConnect.front(), expectNotifyData), true);
     EXPECT_EQ(CheckNewConflictData(g_conflictDataConnect.front(), expectNotifyData), true);
 }
 
 /**
-  * @tc.name: ConflictNotificationTest010
-  * @tc.desc: Sync a data to the device. Sync another data with the same key and the time tag -DATA_TIME_LAG us.
-  *           Expect to see native conflict and the second data being deleted.
-  * @tc.type: FUNC
-  * @tc.require: AR000CQS3U
-  * @tc.author: maokeheng
-  */
+ * @tc.name: ConflictNotificationTest010
+ * @tc.desc: Sync a data to the device. Sync another data with the same key and the time tag -DATA_TIME_LAG us.
+ *           Expect to see native conflict and the second data being deleted.
+ * @tc.type: FUNC
+ * @tc.require: AR000CQS3U
+ * @tc.author: maokeheng
+ */
 HWTEST_F(DistributedDBStorageRegisterConflictTest, ConflictNotificationTest010, TestSize.Level1)
 {
     /**
@@ -620,19 +616,19 @@ HWTEST_F(DistributedDBStorageRegisterConflictTest, ConflictNotificationTest010, 
      */
     SyncDeleteConflictData(-DATA_TIME_LAG);
     EXPECT_EQ(g_conflictDataConnect.empty(), false);
-    KvDBConflictEntry expectNotifyData = {KvStoreNbConflictType::CONFLICT_FOREIGN_KEY_ONLY, KEY_1,
-        {DEFT_VALUE, true, false}, {VALUE_1, false, true}};
+    KvDBConflictEntry expectNotifyData = { KvStoreNbConflictType::CONFLICT_FOREIGN_KEY_ONLY, KEY_1,
+        { DEFT_VALUE, true, false }, { VALUE_1, false, true } };
     EXPECT_EQ(CheckOldConflictData(g_conflictDataConnect.front(), expectNotifyData), true);
     EXPECT_EQ(CheckNewConflictData(g_conflictDataConnect.front(), expectNotifyData), true);
 }
 
 /**
-  * @tc.name: ConflictNotificationTest011
-  * @tc.desc: Sync-sync multi-origin conflict.
-  * @tc.type: FUNC
-  * @tc.require: AR000CQS3U
-  * @tc.author: maokeheng
-  */
+ * @tc.name: ConflictNotificationTest011
+ * @tc.desc: Sync-sync multi-origin conflict.
+ * @tc.type: FUNC
+ * @tc.require: AR000CQS3U
+ * @tc.author: maokeheng
+ */
 HWTEST_F(DistributedDBStorageRegisterConflictTest, ConflictNotificationTest011, TestSize.Level1)
 {
     /**
@@ -643,19 +639,19 @@ HWTEST_F(DistributedDBStorageRegisterConflictTest, ConflictNotificationTest011, 
      */
     SyncPutFromDiffDevConflictData(DATA_TIME_LAG);
     EXPECT_EQ(g_conflictDataConnect.empty(), false);
-    KvDBConflictEntry expectNotifyData = {KvStoreNbConflictType::CONFLICT_FOREIGN_KEY_ORIG, KEY_1,
-        {VALUE_1, false, true}, {VALUE_2, false, false}};
+    KvDBConflictEntry expectNotifyData = { KvStoreNbConflictType::CONFLICT_FOREIGN_KEY_ORIG, KEY_1,
+        { VALUE_1, false, true }, { VALUE_2, false, false } };
     EXPECT_EQ(CheckOldConflictData(g_conflictDataConnect.front(), expectNotifyData), true);
     EXPECT_EQ(CheckNewConflictData(g_conflictDataConnect.front(), expectNotifyData), true);
 }
 
 /**
-  * @tc.name: ConflictNotificationTest012
-  * @tc.desc: Sync-sync multi-origin conflict.
-  * @tc.type: FUNC
-  * @tc.require: AR000CQS3U
-  * @tc.author: maokeheng
-  */
+ * @tc.name: ConflictNotificationTest012
+ * @tc.desc: Sync-sync multi-origin conflict.
+ * @tc.type: FUNC
+ * @tc.require: AR000CQS3U
+ * @tc.author: maokeheng
+ */
 HWTEST_F(DistributedDBStorageRegisterConflictTest, ConflictNotificationTest012, TestSize.Level1)
 {
     /**
@@ -665,19 +661,19 @@ HWTEST_F(DistributedDBStorageRegisterConflictTest, ConflictNotificationTest012, 
      * {CONFLICT_FOREIGN_KEY_ORIG, KEY_1.key, {VALUE_1, false, true}, {VALUE_2, false, false}}
      */
     SyncPutFromDiffDevConflictData(-DATA_TIME_LAG);
-    KvDBConflictEntry expectNotifyData = {KvStoreNbConflictType::CONFLICT_FOREIGN_KEY_ORIG, KEY_1,
-        {VALUE_2, false, false}, {VALUE_1, false, true}};
+    KvDBConflictEntry expectNotifyData = { KvStoreNbConflictType::CONFLICT_FOREIGN_KEY_ORIG, KEY_1,
+        { VALUE_2, false, false }, { VALUE_1, false, true } };
     EXPECT_EQ(CheckOldConflictData(g_conflictDataConnect.front(), expectNotifyData), true);
     EXPECT_EQ(CheckNewConflictData(g_conflictDataConnect.front(), expectNotifyData), true);
 }
 
 /**
-  * @tc.name: ConflictNotificationTest013
-  * @tc.desc: Sync-sync multi-origin conflict with deleted data
-  * @tc.type: FUNC
-  * @tc.require: AR000CQS3U
-  * @tc.author: maokeheng
-  */
+ * @tc.name: ConflictNotificationTest013
+ * @tc.desc: Sync-sync multi-origin conflict with deleted data
+ * @tc.type: FUNC
+ * @tc.require: AR000CQS3U
+ * @tc.author: maokeheng
+ */
 HWTEST_F(DistributedDBStorageRegisterConflictTest, ConflictNotificationTest013, TestSize.Level1)
 {
     /**
@@ -688,19 +684,19 @@ HWTEST_F(DistributedDBStorageRegisterConflictTest, ConflictNotificationTest013, 
      */
     SyncDeleteFromDiffDevConflictData(DATA_TIME_LAG);
     EXPECT_EQ(g_conflictDataConnect.empty(), false);
-    KvDBConflictEntry expectNotifyData = {KvStoreNbConflictType::CONFLICT_FOREIGN_KEY_ORIG, KEY_1,
-        {VALUE_1, false, true}, {DEFT_VALUE, true, false}};
+    KvDBConflictEntry expectNotifyData = { KvStoreNbConflictType::CONFLICT_FOREIGN_KEY_ORIG, KEY_1,
+        { VALUE_1, false, true }, { DEFT_VALUE, true, false } };
     EXPECT_EQ(CheckOldConflictData(g_conflictDataConnect.front(), expectNotifyData), true);
     EXPECT_EQ(CheckNewConflictData(g_conflictDataConnect.front(), expectNotifyData), true);
 }
 
 /**
-  * @tc.name: ConflictNotificationTest014
-  * @tc.desc: Sync-sync multi-origin conflict with deleted data
-  * @tc.type: FUNC
-  * @tc.require: AR000CQS3U
-  * @tc.author: maokeheng
-  */
+ * @tc.name: ConflictNotificationTest014
+ * @tc.desc: Sync-sync multi-origin conflict with deleted data
+ * @tc.type: FUNC
+ * @tc.require: AR000CQS3U
+ * @tc.author: maokeheng
+ */
 HWTEST_F(DistributedDBStorageRegisterConflictTest, ConflictNotificationTest014, TestSize.Level1)
 {
     /**
@@ -710,25 +706,25 @@ HWTEST_F(DistributedDBStorageRegisterConflictTest, ConflictNotificationTest014, 
      * {CONFLICT_FOREIGN_KEY_ORIG, KEY_1.key, {VALUE_1, false, true}, {VALUE_2, false, false}}
      */
     SyncDeleteFromDiffDevConflictData(-DATA_TIME_LAG);
-    KvDBConflictEntry expectNotifyData = {KvStoreNbConflictType::CONFLICT_FOREIGN_KEY_ORIG, KEY_1,
-        {DEFT_VALUE, true, false}, {VALUE_1, false, true}};
+    KvDBConflictEntry expectNotifyData = { KvStoreNbConflictType::CONFLICT_FOREIGN_KEY_ORIG, KEY_1,
+        { DEFT_VALUE, true, false }, { VALUE_1, false, true } };
     EXPECT_EQ(CheckOldConflictData(g_conflictDataConnect.front(), expectNotifyData), true);
     EXPECT_EQ(CheckNewConflictData(g_conflictDataConnect.front(), expectNotifyData), true);
 }
 
 /**
-  * @tc.name: ConflictNotificationTest015
-  * @tc.desc: put same record for conflict notification function
-  * @tc.type: FUNC
-  * @tc.require: AR000CQS3U
-  * @tc.author: wumin
-  */
+ * @tc.name: ConflictNotificationTest015
+ * @tc.desc: put same record for conflict notification function
+ * @tc.type: FUNC
+ * @tc.require: AR000CQS3U
+ * @tc.author: wumin
+ */
 HWTEST_F(DistributedDBStorageRegisterConflictTest, ConflictNotificationTest015, TestSize.Level1)
 {
     Timestamp timeEnd = TimeHelper::GetSysCurrentTime();
 
     std::vector<DataItem> vect;
-    vect.push_back({KEY_1, VALUE_1, timeEnd, 0, "deviceB", 0, "deviceB"});
+    vect.push_back({ KEY_1, VALUE_1, timeEnd, 0, "deviceB", 0, "deviceB" });
     EXPECT_EQ(DistributedDBToolsUnitTest::PutSyncDataTest(g_store, vect, "deviceB"), E_OK);
 
     std::this_thread::sleep_for(std::chrono::milliseconds(TIME_LAG));
@@ -736,7 +732,7 @@ HWTEST_F(DistributedDBStorageRegisterConflictTest, ConflictNotificationTest015, 
     EXPECT_EQ(g_conflictDataConnect.empty(), true);
 
     vect.clear();
-    vect.push_back({KEY_1, VALUE_1, timeEnd + DATA_TIME_LAG, 0, "deviceB", 0, "deviceB"});
+    vect.push_back({ KEY_1, VALUE_1, timeEnd + DATA_TIME_LAG, 0, "deviceB", 0, "deviceB" });
     EXPECT_EQ(DistributedDBToolsUnitTest::PutSyncDataTest(g_store, vect, "deviceB"), E_OK);
 
     std::this_thread::sleep_for(std::chrono::milliseconds(TIME_LAG));
@@ -744,12 +740,12 @@ HWTEST_F(DistributedDBStorageRegisterConflictTest, ConflictNotificationTest015, 
 }
 
 /**
-  * @tc.name: ConflictNotificationTest016
-  * @tc.desc: put record for conflict notification function
-  * @tc.type: FUNC
-  * @tc.require: AR000CQS3U
-  * @tc.author: wumin
-  */
+ * @tc.name: ConflictNotificationTest016
+ * @tc.desc: put record for conflict notification function
+ * @tc.type: FUNC
+ * @tc.require: AR000CQS3U
+ * @tc.author: wumin
+ */
 HWTEST_F(DistributedDBStorageRegisterConflictTest, ConflictNotificationTest016, TestSize.Level1)
 {
     IOption option;
@@ -757,7 +753,7 @@ HWTEST_F(DistributedDBStorageRegisterConflictTest, ConflictNotificationTest016, 
     Timestamp timeEnd = TimeHelper::GetSysCurrentTime();
 
     std::vector<DataItem> vect;
-    vect.push_back({KEY_1, VALUE_1, timeEnd, 0, DBCommon::TransferHashString("deviceB")});
+    vect.push_back({ KEY_1, VALUE_1, timeEnd, 0, DBCommon::TransferHashString("deviceB") });
     EXPECT_EQ(DistributedDBToolsUnitTest::PutSyncDataTest(g_store, vect, "deviceB"), E_OK);
 
     std::this_thread::sleep_for(std::chrono::milliseconds(TIME_LAG));
@@ -765,55 +761,55 @@ HWTEST_F(DistributedDBStorageRegisterConflictTest, ConflictNotificationTest016, 
     EXPECT_EQ(g_conflictDataConnect.empty(), true);
 
     vect.clear();
-    vect.push_back({KEY_1, VALUE_2, timeEnd, 0, DBCommon::TransferHashString("deviceB")});
+    vect.push_back({ KEY_1, VALUE_2, timeEnd, 0, DBCommon::TransferHashString("deviceB") });
     EXPECT_EQ(DistributedDBToolsUnitTest::PutSyncDataTest(g_store, vect, "deviceB"), E_OK);
 
     std::this_thread::sleep_for(std::chrono::milliseconds(TIME_LAG));
 
     ASSERT_EQ(g_conflictDataConnect.empty(), false);
-    KvDBConflictEntry expectNotifyData = {KvStoreNbConflictType::CONFLICT_FOREIGN_KEY_ONLY, KEY_1,
-        {VALUE_1, false, true}, {VALUE_2, false, false}};
+    KvDBConflictEntry expectNotifyData = { KvStoreNbConflictType::CONFLICT_FOREIGN_KEY_ONLY, KEY_1,
+        { VALUE_1, false, true }, { VALUE_2, false, false } };
 
     EXPECT_EQ(CheckOldConflictData(g_conflictDataConnect.front(), expectNotifyData), true);
     EXPECT_EQ(CheckNewConflictData(g_conflictDataConnect.front(), expectNotifyData), true);
 }
 
 namespace {
-    void GetNewConflictStore()
-    {
-        if (g_connection != nullptr) {
-            g_connection->Close();
-        }
-        if (g_kvNbDelegatePtr != nullptr) {
-            EXPECT_EQ(g_mgr.CloseKvStore(g_kvNbDelegatePtr), OK);
-            g_kvNbDelegatePtr = nullptr;
-            EXPECT_TRUE(g_mgr.DeleteKvStore(STORE_ID) == OK);
-        }
-        KvDBProperties property;
-        property.SetStringProp(KvDBProperties::DATA_DIR, g_testDir);
-        property.SetStringProp(KvDBProperties::STORE_ID, STORE_ID);
-        property.SetStringProp(KvDBProperties::IDENTIFIER_DIR, g_identifier);
-        property.SetIntProp(KvDBProperties::DATABASE_TYPE, KvDBProperties::SINGLE_VER_TYPE_SQLITE);
-        property.SetIntProp(KvDBProperties::CONFLICT_RESOLVE_POLICY, DENY_OTHER_DEV_AMEND_CUR_DEV_DATA);
-        g_store = new (std::nothrow) SQLiteSingleVerNaturalStore;
-        ASSERT_NE(g_store, nullptr);
-        ASSERT_EQ(g_store->Open(property), E_OK);
-
-        int erroCode = E_OK;
-        g_connection = static_cast<SQLiteSingleVerNaturalStoreConnection *>(g_store->GetDBConnection(erroCode));
-        ASSERT_NE(g_connection, nullptr);
-        g_store->DecObjRef(g_store);
-        EXPECT_EQ(erroCode, E_OK);
+void GetNewConflictStore()
+{
+    if (g_connection != nullptr) {
+        g_connection->Close();
     }
+    if (g_kvNbDelegatePtr != nullptr) {
+        EXPECT_EQ(g_mgr.CloseKvStore(g_kvNbDelegatePtr), OK);
+        g_kvNbDelegatePtr = nullptr;
+        EXPECT_TRUE(g_mgr.DeleteKvStore(STORE_ID) == OK);
+    }
+    KvDBProperties property;
+    property.SetStringProp(KvDBProperties::DATA_DIR, g_testDir);
+    property.SetStringProp(KvDBProperties::STORE_ID, STORE_ID);
+    property.SetStringProp(KvDBProperties::IDENTIFIER_DIR, g_identifier);
+    property.SetIntProp(KvDBProperties::DATABASE_TYPE, KvDBProperties::SINGLE_VER_TYPE_SQLITE);
+    property.SetIntProp(KvDBProperties::CONFLICT_RESOLVE_POLICY, DENY_OTHER_DEV_AMEND_CUR_DEV_DATA);
+    g_store = new (std::nothrow) SQLiteSingleVerNaturalStore;
+    ASSERT_NE(g_store, nullptr);
+    ASSERT_EQ(g_store->Open(property), E_OK);
+
+    int erroCode = E_OK;
+    g_connection = static_cast<SQLiteSingleVerNaturalStoreConnection*>(g_store->GetDBConnection(erroCode));
+    ASSERT_NE(g_connection, nullptr);
+    g_store->DecObjRef(g_store);
+    EXPECT_EQ(erroCode, E_OK);
 }
+} // namespace
 
 /**
-  * @tc.name: ConflictNotificationTest017
-  * @tc.desc: put record for conflict notification function
-  * @tc.type: FUNC
-  * @tc.require: AR000CQS3U
-  * @tc.author: wumin
-  */
+ * @tc.name: ConflictNotificationTest017
+ * @tc.desc: put record for conflict notification function
+ * @tc.type: FUNC
+ * @tc.require: AR000CQS3U
+ * @tc.author: wumin
+ */
 HWTEST_F(DistributedDBStorageRegisterConflictTest, ConflictNotificationTest017, TestSize.Level1)
 {
     GetNewConflictStore();
@@ -825,8 +821,8 @@ HWTEST_F(DistributedDBStorageRegisterConflictTest, ConflictNotificationTest017, 
 
     Timestamp timeEnd = TimeHelper::GetSysCurrentTime();
     static const uint32_t addTimestamp = 10000;
-    vect.push_back({KEY_1, VALUE_2, timeEnd + addTimestamp, 0, "", timeEnd + addTimestamp,
-        DBCommon::TransferHashString("deviceB")});
+    vect.push_back({ KEY_1, VALUE_2, timeEnd + addTimestamp, 0, "", timeEnd + addTimestamp,
+        DBCommon::TransferHashString("deviceB") });
     EXPECT_EQ(DistributedDBToolsUnitTest::PutSyncDataTest(g_store, vect, "deviceB"), E_OK);
     std::this_thread::sleep_for(std::chrono::milliseconds(TIME_LAG));
     EXPECT_EQ(g_conflictDataConnect.empty(), true);

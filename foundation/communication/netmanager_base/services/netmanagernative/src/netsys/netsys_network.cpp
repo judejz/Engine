@@ -31,7 +31,7 @@ int32_t NetsysNetwork::ClearInterfaces()
     return NETMANAGER_SUCCESS;
 }
 
-bool NetsysNetwork::ExistInterface(std::string &interfaceName)
+bool NetsysNetwork::ExistInterface(std::string& interfaceName)
 {
     std::lock_guard locker(mutex_);
     return interfaces_.find(interfaceName) != interfaces_.end();

@@ -30,18 +30,18 @@ public:
     struct InitCallbackParam {
         std::function<void(std::string)> onRemoteDataChanged;
         std::function<void(std::string)> offlineChanged;
-        std::function<void(const InternalSyncParma &param)> queryAutoSyncCallback;
+        std::function<void(const InternalSyncParma& param)> queryAutoSyncCallback;
     };
     // Do some init things
-    virtual int Initialize(ISyncInterface *syncInterface, const std::shared_ptr<Metadata> &metadata,
-        const InitCallbackParam &callbackParam) = 0;
+    virtual int Initialize(ISyncInterface* syncInterface, const std::shared_ptr<Metadata>& metadata,
+        const InitCallbackParam& callbackParam) = 0;
 
     // Do some things, when db close.
     virtual int Close() = 0;
 
     // Alloc and Add sync SyncTarget
     // return E_OK if operator success.
-    virtual int AddSyncOperation(SyncOperation *operation) = 0;
+    virtual int AddSyncOperation(SyncOperation* operation) = 0;
 
     // Clear the SyncTarget matched the syncId.
     virtual void RemoveSyncOperation(int syncId) = 0;
@@ -52,7 +52,7 @@ public:
 #endif
 
     // Get Online devices
-    virtual void GetOnlineDevices(std::vector<std::string> &devices) const = 0;
+    virtual void GetOnlineDevices(std::vector<std::string>& devices) const = 0;
 
     // Register the device connect callback and active communicator, this function must be called after Engine initted
     virtual void StartCommunicator() = 0;
@@ -64,12 +64,12 @@ public:
     virtual void SetSyncRetry(bool isRetry) = 0;
 
     // Set an equal identifier for this database, After this called, send msg to the target will use this identifier
-    virtual int SetEqualIdentifier(const std::string &identifier, const std::vector<std::string> &targets) = 0;
+    virtual int SetEqualIdentifier(const std::string& identifier, const std::vector<std::string>& targets) = 0;
 
     // Set record device equal identifier when called in import/rekey scene when restart syncer
     virtual void SetEqualIdentifier() = 0;
 
-    virtual void SetEqualIdentifierMap(const std::string &identifier, const std::vector<std::string> &targets) = 0;
+    virtual void SetEqualIdentifierMap(const std::string& identifier, const std::vector<std::string>& targets) = 0;
 
     // Add auto subscribe timer when start sync engine, used for auto subscribe failed subscribe task when db online
     virtual int StartAutoSubscribeTimer() = 0;
@@ -78,7 +78,7 @@ public:
     virtual void StopAutoSubscribeTimer() = 0;
 
     // Check if number of subscriptions out of limit
-    virtual int SubscribeLimitCheck(const std::vector<std::string> &devices, QuerySyncObject &query) const = 0;
+    virtual int SubscribeLimitCheck(const std::vector<std::string>& devices, QuerySyncObject& query) const = 0;
 
     // Check if the Sync Engine is active, some times synchronization is not allowed
     virtual bool IsEngineActive() const = 0;
@@ -87,8 +87,8 @@ public:
 
     virtual void Dump(int fd) = 0;
 
-    virtual int RemoteQuery(const std::string &device, const RemoteCondition &condition,
-        uint64_t timeout, uint64_t connectionId, std::shared_ptr<ResultSet> &result) = 0;
+    virtual int RemoteQuery(const std::string& device, const RemoteCondition& condition, uint64_t timeout,
+        uint64_t connectionId, std::shared_ptr<ResultSet>& result) = 0;
 
     virtual void NotifyConnectionClosed(uint64_t connectionId) = 0;
 
@@ -96,12 +96,13 @@ public:
 
     virtual void AbortMachineIfNeed(uint32_t syncId) = 0;
 
-    virtual void AddSubscribe(SyncGenericInterface *storage,
-        const std::map<std::string, std::vector<QuerySyncObject>> &subscribeQuery) = 0;
+    virtual void AddSubscribe(
+        SyncGenericInterface* storage, const std::map<std::string, std::vector<QuerySyncObject>>& subscribeQuery) = 0;
 
     virtual void TimeChange() = 0;
 
     virtual int32_t GetResponseTaskCount() = 0;
+
 protected:
     ~ISyncEngine() override {};
 };

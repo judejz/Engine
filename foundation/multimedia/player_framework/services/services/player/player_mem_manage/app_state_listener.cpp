@@ -18,7 +18,7 @@
 #include "media_log.h"
 
 namespace {
-    constexpr OHOS::HiviewDFX::HiLogLabel LABEL = {LOG_CORE, LOG_DOMAIN_PLAYER, "AppStateListener"};
+constexpr OHOS::HiviewDFX::HiLogLabel LABEL = { LOG_CORE, LOG_DOMAIN_PLAYER, "AppStateListener" };
 }
 
 namespace OHOS {
@@ -45,7 +45,7 @@ void AppStateListener::OnDisconnected()
     PlayerMemManage::GetInstance().HandleOnDisconnected();
 }
 
-void AppStateListener::OnRemoteDied(const wptr<IRemoteObject> &object)
+void AppStateListener::OnRemoteDied(const wptr<IRemoteObject>& object)
 {
     (void)object;
     MEDIA_LOGI("enter");
@@ -69,5 +69,5 @@ void AppStateListener::OnAppStateChanged(int32_t pid, int32_t uid, int32_t state
     MEDIA_LOGI("enter pid:%{public}d, uid:%{public}d, state:%{public}d", pid, uid, state);
     PlayerMemManage::GetInstance().RecordAppState(uid, pid, state);
 }
-}
-}
+} // namespace Media
+} // namespace OHOS

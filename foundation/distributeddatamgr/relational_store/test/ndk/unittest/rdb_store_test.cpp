@@ -52,7 +52,7 @@ public:
     static void MockHap(void);
 };
 
-OH_Rdb_Store *storeTestRdbStore_;
+OH_Rdb_Store* storeTestRdbStore_;
 OH_Rdb_Config RdbNativeStoreTest::config_ = { 0 };
 
 void RdbNativeStoreTest::MockHap(void)
@@ -105,7 +105,7 @@ void RdbNativeStoreTest::SetUp(void)
     int errCode = OH_Rdb_Execute(storeTestRdbStore_, createTableSql);
     EXPECT_EQ(errCode, 0);
 
-    OH_VBucket *valueBucket = OH_Rdb_CreateValuesBucket();
+    OH_VBucket* valueBucket = OH_Rdb_CreateValuesBucket();
     valueBucket->putInt64(valueBucket, "id", 1);
     valueBucket->putText(valueBucket, "data1", "zhangSan");
     valueBucket->putInt64(valueBucket, "data2", 12800);
@@ -118,7 +118,7 @@ void RdbNativeStoreTest::SetUp(void)
     EXPECT_EQ(errCode, 1);
 
     char querySql[] = "SELECT * FROM store_test";
-    OH_Cursor *cursor = OH_Rdb_ExecuteQuery(storeTestRdbStore_, querySql);
+    OH_Cursor* cursor = OH_Rdb_ExecuteQuery(storeTestRdbStore_, querySql);
 
     int rowCount = 0;
     cursor->getRowCount(cursor, &rowCount);
@@ -134,18 +134,18 @@ void RdbNativeStoreTest::TearDown(void)
     EXPECT_EQ(errCode, 0);
 }
 
-void CloudSyncObserverCallback(void *context, Rdb_ProgressDetails *progressDetails)
+void CloudSyncObserverCallback(void* context, Rdb_ProgressDetails* progressDetails)
 {
     EXPECT_NE(progressDetails, nullptr);
     EXPECT_EQ(progressDetails->version, DISTRIBUTED_PROGRESS_DETAIL_VERSION);
     EXPECT_EQ(progressDetails->schedule, Rdb_Progress::RDB_SYNC_FINISH);
     EXPECT_EQ(progressDetails->code, Rdb_ProgressCode::RDB_CLOUD_DISABLED);
     EXPECT_EQ(progressDetails->tableLength, 0);
-    Rdb_TableDetails *tableDetails = OH_Rdb_GetTableDetails(progressDetails, DISTRIBUTED_PROGRESS_DETAIL_VERSION);
+    Rdb_TableDetails* tableDetails = OH_Rdb_GetTableDetails(progressDetails, DISTRIBUTED_PROGRESS_DETAIL_VERSION);
     EXPECT_NE(tableDetails, nullptr);
 }
 
-void CloudSyncCallback(Rdb_ProgressDetails *progressDetails)
+void CloudSyncCallback(Rdb_ProgressDetails* progressDetails)
 {
     CloudSyncObserverCallback(nullptr, progressDetails);
 }
@@ -161,22 +161,22 @@ Rdb_ProgressObserver observer = { nullptr, callback };
 HWTEST_F(RdbNativeStoreTest, RDB_Native_store_test_001, TestSize.Level1)
 {
     int errCode = 0;
-    OH_VBucket *valueBucket = OH_Rdb_CreateValuesBucket();
+    OH_VBucket* valueBucket = OH_Rdb_CreateValuesBucket();
     valueBucket->putText(valueBucket, "data1", "liSi");
     valueBucket->putInt64(valueBucket, "data2", 13800);
     valueBucket->putReal(valueBucket, "data3", 200.1);
     valueBucket->putNull(valueBucket, "data5");
 
-    OH_Predicates *predicates = OH_Rdb_CreatePredicates("store_test");
-    OH_VObject *valueObject = OH_Rdb_CreateValueObject();
-    const char *data1Value = "zhangSan";
+    OH_Predicates* predicates = OH_Rdb_CreatePredicates("store_test");
+    OH_VObject* valueObject = OH_Rdb_CreateValueObject();
+    const char* data1Value = "zhangSan";
     valueObject->putText(valueObject, data1Value);
     predicates->equalTo(predicates, "data1", valueObject);
     errCode = OH_Rdb_Update(storeTestRdbStore_, valueBucket, predicates);
     EXPECT_EQ(errCode, 1);
 
     predicates->clear(predicates);
-    OH_Cursor *cursor = OH_Rdb_Query(storeTestRdbStore_, predicates, NULL, 0);
+    OH_Cursor* cursor = OH_Rdb_Query(storeTestRdbStore_, predicates, NULL, 0);
     EXPECT_NE(cursor, NULL);
 
     int rowCount = 0;
@@ -224,7 +224,7 @@ HWTEST_F(RdbNativeStoreTest, RDB_Native_store_test_001, TestSize.Level1)
 HWTEST_F(RdbNativeStoreTest, RDB_Native_store_test_002, TestSize.Level1)
 {
     int errCode = 0;
-    OH_VBucket *valueBucket = OH_Rdb_CreateValuesBucket();
+    OH_VBucket* valueBucket = OH_Rdb_CreateValuesBucket();
     valueBucket->putInt64(valueBucket, "id", 2);
     valueBucket->putText(valueBucket, "data1", "liSi");
     valueBucket->putInt64(valueBucket, "data2", 13800);
@@ -233,16 +233,16 @@ HWTEST_F(RdbNativeStoreTest, RDB_Native_store_test_002, TestSize.Level1)
     errCode = OH_Rdb_Insert(storeTestRdbStore_, "store_test", valueBucket);
     EXPECT_EQ(errCode, 2);
 
-    OH_Predicates *predicates = OH_Rdb_CreatePredicates("store_test");
-    OH_VObject *valueObject = OH_Rdb_CreateValueObject();
-    const char *data1Value = "zhangSan";
+    OH_Predicates* predicates = OH_Rdb_CreatePredicates("store_test");
+    OH_VObject* valueObject = OH_Rdb_CreateValueObject();
+    const char* data1Value = "zhangSan";
     valueObject->putText(valueObject, data1Value);
     predicates->equalTo(predicates, "data1", valueObject);
     errCode = OH_Rdb_Delete(storeTestRdbStore_, predicates);
     EXPECT_EQ(errCode, 1);
 
     char querySql[] = "SELECT * FROM store_test";
-    OH_Cursor *cursor = OH_Rdb_ExecuteQuery(storeTestRdbStore_, querySql);
+    OH_Cursor* cursor = OH_Rdb_ExecuteQuery(storeTestRdbStore_, querySql);
 
     int rowCount = 0;
     cursor->getRowCount(cursor, &rowCount);
@@ -290,7 +290,7 @@ HWTEST_F(RdbNativeStoreTest, RDB_Native_store_test_003, TestSize.Level1)
     OH_Rdb_BeginTransaction(storeTestRdbStore_);
 
     int errCode = 0;
-    OH_VBucket *valueBucket = OH_Rdb_CreateValuesBucket();
+    OH_VBucket* valueBucket = OH_Rdb_CreateValuesBucket();
     valueBucket->putInt64(valueBucket, "id", 2);
     valueBucket->putText(valueBucket, "data1", "liSi");
     valueBucket->putInt64(valueBucket, "data2", 13800);
@@ -302,7 +302,7 @@ HWTEST_F(RdbNativeStoreTest, RDB_Native_store_test_003, TestSize.Level1)
     OH_Rdb_Commit(storeTestRdbStore_);
 
     char querySql[] = "SELECT * FROM store_test";
-    OH_Cursor *cursor = OH_Rdb_ExecuteQuery(storeTestRdbStore_, querySql);
+    OH_Cursor* cursor = OH_Rdb_ExecuteQuery(storeTestRdbStore_, querySql);
 
     int rowCount = 0;
     cursor->getRowCount(cursor, &rowCount);
@@ -322,7 +322,7 @@ HWTEST_F(RdbNativeStoreTest, RDB_Native_store_test_004, TestSize.Level1)
     OH_Rdb_BeginTransaction(storeTestRdbStore_);
 
     int errCode = 0;
-    OH_VBucket *valueBucket = OH_Rdb_CreateValuesBucket();
+    OH_VBucket* valueBucket = OH_Rdb_CreateValuesBucket();
     valueBucket->putInt64(valueBucket, "id", 2);
     valueBucket->putText(valueBucket, "data1", "liSi");
     valueBucket->putInt64(valueBucket, "data2", 13800);
@@ -334,7 +334,7 @@ HWTEST_F(RdbNativeStoreTest, RDB_Native_store_test_004, TestSize.Level1)
     OH_Rdb_RollBack(storeTestRdbStore_);
 
     char querySql[] = "SELECT * FROM store_test";
-    OH_Cursor *cursor = OH_Rdb_ExecuteQuery(storeTestRdbStore_, querySql);
+    OH_Cursor* cursor = OH_Rdb_ExecuteQuery(storeTestRdbStore_, querySql);
 
     int rowCount = 0;
     cursor->getRowCount(cursor, &rowCount);
@@ -351,7 +351,7 @@ HWTEST_F(RdbNativeStoreTest, RDB_Native_store_test_004, TestSize.Level1)
  */
 HWTEST_F(RdbNativeStoreTest, RDB_Native_store_test_005, TestSize.Level1)
 {
-    OH_VBucket *valueBucket = OH_Rdb_CreateValuesBucket();
+    OH_VBucket* valueBucket = OH_Rdb_CreateValuesBucket();
     valueBucket->putText(valueBucket, "data1", "zhangSan");
     valueBucket->putInt64(valueBucket, "data2", 12800);
     valueBucket->putReal(valueBucket, "data3", 100.1);
@@ -381,7 +381,7 @@ HWTEST_F(RdbNativeStoreTest, RDB_Native_store_test_005, TestSize.Level1)
     errCode = OH_Rdb_Restore(storeTestRdbStore_, backupPath1.c_str());
     EXPECT_EQ(errCode, 0);
     char querySql[] = "SELECT * FROM store_test";
-    OH_Cursor *cursor = OH_Rdb_ExecuteQuery(storeTestRdbStore_, querySql);
+    OH_Cursor* cursor = OH_Rdb_ExecuteQuery(storeTestRdbStore_, querySql);
     int rowCount = 0;
     cursor->getRowCount(cursor, &rowCount);
     EXPECT_EQ(rowCount, 1);
@@ -421,7 +421,7 @@ HWTEST_F(RdbNativeStoreTest, RDB_Native_store_test_006, TestSize.Level1)
 {
     int errCode = 0;
     char querySql[] = "SELECT * FROM store_test";
-    OH_Cursor *cursor = OH_Rdb_ExecuteQuery(storeTestRdbStore_, querySql);
+    OH_Cursor* cursor = OH_Rdb_ExecuteQuery(storeTestRdbStore_, querySql);
 
     int rowCount = 0;
     cursor->getRowCount(cursor, &rowCount);
@@ -451,7 +451,7 @@ HWTEST_F(RdbNativeStoreTest, RDB_Native_store_test_006, TestSize.Level1)
 HWTEST_F(RdbNativeStoreTest, RDB_Native_store_test_007, TestSize.Level1)
 {
     int errCode = 0;
-    OH_VBucket *valueBucket = OH_Rdb_CreateValuesBucket();
+    OH_VBucket* valueBucket = OH_Rdb_CreateValuesBucket();
     valueBucket->putText(valueBucket, "data1", "zhangSan");
     valueBucket->putInt64(valueBucket, "data2", 12800);
     valueBucket->putReal(valueBucket, "data3", 100.1);
@@ -468,7 +468,7 @@ HWTEST_F(RdbNativeStoreTest, RDB_Native_store_test_007, TestSize.Level1)
     errCode = OH_Rdb_Restore(storeTestRdbStore_, backupPath.c_str());
     EXPECT_EQ(errCode, 0);
     char querySql[] = "SELECT * FROM store_test";
-    OH_Cursor *cursor = OH_Rdb_ExecuteQuery(storeTestRdbStore_, querySql);
+    OH_Cursor* cursor = OH_Rdb_ExecuteQuery(storeTestRdbStore_, querySql);
 
     int rowCount = 0;
     cursor->getRowCount(cursor, &rowCount);
@@ -522,7 +522,7 @@ HWTEST_F(RdbNativeStoreTest, RDB_Native_store_test_008, TestSize.Level1)
 HWTEST_F(RdbNativeStoreTest, RDB_Native_store_test_009, TestSize.Level1)
 {
     int errCode = 0;
-    OH_VBucket *valueBucket = OH_Rdb_CreateValuesBucket();
+    OH_VBucket* valueBucket = OH_Rdb_CreateValuesBucket();
     valueBucket->putInt64(valueBucket, "id", 2);
     valueBucket->putText(valueBucket, "data1", "liSi");
     valueBucket->putInt64(valueBucket, "data2", 13800);
@@ -537,7 +537,7 @@ HWTEST_F(RdbNativeStoreTest, RDB_Native_store_test_009, TestSize.Level1)
     valueBucket->putInt64(valueBucket, "data2", 14800);
     valueBucket->putReal(valueBucket, "data3", 300.1);
     valueBucket->putText(valueBucket, "data5", "ABCDEFGHI");
-    char *table = NULL;
+    char* table = NULL;
     errCode = OH_Rdb_Insert(storeTestRdbStore_, table, valueBucket);
     EXPECT_EQ(errCode, OH_Rdb_ErrCode::RDB_E_INVALID_ARGS);
     errCode = OH_Rdb_Insert(nullptr, "wrong", valueBucket);
@@ -546,7 +546,7 @@ HWTEST_F(RdbNativeStoreTest, RDB_Native_store_test_009, TestSize.Level1)
     EXPECT_EQ(errCode, OH_Rdb_ErrCode::RDB_E_INVALID_ARGS);
 
     char querySql[] = "SELECT * FROM store_test";
-    OH_Cursor *cursor = OH_Rdb_ExecuteQuery(storeTestRdbStore_, querySql);
+    OH_Cursor* cursor = OH_Rdb_ExecuteQuery(storeTestRdbStore_, querySql);
 
     int rowCount = 0;
     cursor->getRowCount(cursor, &rowCount);
@@ -563,20 +563,20 @@ HWTEST_F(RdbNativeStoreTest, RDB_Native_store_test_009, TestSize.Level1)
  */
 HWTEST_F(RdbNativeStoreTest, RDB_Native_store_test_0010, TestSize.Level1)
 {
-    OH_VBucket *valueBucket = OH_Rdb_CreateValuesBucket();
+    OH_VBucket* valueBucket = OH_Rdb_CreateValuesBucket();
     valueBucket->putText(valueBucket, "data1", "liSi");
     valueBucket->putInt64(valueBucket, "data2", 13800);
 
-    OH_Predicates *predicates = OH_Rdb_CreatePredicates("wrong");
-    OH_VObject *valueObject = OH_Rdb_CreateValueObject();
-    const char *data1Value = "zhangSan";
+    OH_Predicates* predicates = OH_Rdb_CreatePredicates("wrong");
+    OH_VObject* valueObject = OH_Rdb_CreateValueObject();
+    const char* data1Value = "zhangSan";
     valueObject->putText(valueObject, data1Value);
     predicates->equalTo(predicates, "data1", valueObject);
     int errCode = OH_Rdb_Update(storeTestRdbStore_, valueBucket, predicates);
     EXPECT_EQ(errCode, -1);
 
-    char *table = NULL;
-    OH_Predicates *predicates1 = OH_Rdb_CreatePredicates(table);
+    char* table = NULL;
+    OH_Predicates* predicates1 = OH_Rdb_CreatePredicates(table);
     EXPECT_EQ(predicates1, NULL);
     errCode = OH_Rdb_Update(storeTestRdbStore_, valueBucket, predicates1);
     EXPECT_EQ(errCode, OH_Rdb_ErrCode::RDB_E_INVALID_ARGS);
@@ -585,8 +585,8 @@ HWTEST_F(RdbNativeStoreTest, RDB_Native_store_test_0010, TestSize.Level1)
     errCode = OH_Rdb_Update(storeTestRdbStore_, nullptr, predicates);
     EXPECT_EQ(errCode, OH_Rdb_ErrCode::RDB_E_INVALID_ARGS);
 
-    OH_Predicates *predicates2 = OH_Rdb_CreatePredicates("store_test");
-    OH_Cursor *cursor = OH_Rdb_Query(storeTestRdbStore_, predicates2, NULL, 0);
+    OH_Predicates* predicates2 = OH_Rdb_CreatePredicates("store_test");
+    OH_Cursor* cursor = OH_Rdb_Query(storeTestRdbStore_, predicates2, NULL, 0);
     EXPECT_NE(cursor, NULL);
 
     int rowCount = 0;
@@ -630,16 +630,16 @@ HWTEST_F(RdbNativeStoreTest, RDB_Native_store_test_0010, TestSize.Level1)
  */
 HWTEST_F(RdbNativeStoreTest, RDB_Native_store_test_011, TestSize.Level1)
 {
-    char *querySql = NULL;
+    char* querySql = NULL;
     // sql is nullptr
-    OH_Cursor *cursor = OH_Rdb_ExecuteQuery(storeTestRdbStore_, querySql);
+    OH_Cursor* cursor = OH_Rdb_ExecuteQuery(storeTestRdbStore_, querySql);
     EXPECT_EQ(cursor, NULL);
     // store is nullptr
     cursor = OH_Rdb_ExecuteQuery(nullptr, querySql);
     EXPECT_EQ(cursor, NULL);
 
     // store is nullptr
-    OH_Predicates *predicates = OH_Rdb_CreatePredicates("store_test");
+    OH_Predicates* predicates = OH_Rdb_CreatePredicates("store_test");
     cursor = OH_Rdb_Query(nullptr, predicates, NULL, 0);
     EXPECT_EQ(cursor, NULL);
 }
@@ -651,7 +651,7 @@ HWTEST_F(RdbNativeStoreTest, RDB_Native_store_test_011, TestSize.Level1)
  */
 HWTEST_F(RdbNativeStoreTest, RDB_Native_store_test_012, TestSize.Level1)
 {
-    OH_VBucket *valueBucket = OH_Rdb_CreateValuesBucket();
+    OH_VBucket* valueBucket = OH_Rdb_CreateValuesBucket();
     uint8_t arr[] = { 1, 2, 3, 4, 5 };
     uint32_t len = sizeof(arr) / sizeof(arr[0]);
     int errCode = valueBucket->putBlob(nullptr, "data4", arr, len);
@@ -677,11 +677,11 @@ HWTEST_F(RdbNativeStoreTest, RDB_Native_store_test_013, TestSize.Level1)
 {
     EXPECT_NE(storeTestRdbStore_, nullptr);
     constexpr int TABLE_COUNT = 1;
-    const char *table[TABLE_COUNT];
+    const char* table[TABLE_COUNT];
     table[0] = "store_test";
     EXPECT_EQ(table[0], "store_test");
     Rdb_ProgressObserver observer;
-    void *context = nullptr;
+    void* context = nullptr;
     observer.context = &context;
     observer.callback = CloudSyncObserverCallback;
     auto errorCode =
@@ -709,9 +709,9 @@ HWTEST_F(RdbNativeStoreTest, RDB_Native_store_test_013, TestSize.Level1)
 HWTEST_F(RdbNativeStoreTest, RDB_Native_store_test_014, TestSize.Level1)
 {
     EXPECT_NE(storeTestRdbStore_, nullptr);
-    Rdb_DistributedConfig config{ .version = 0, .isAutoSync = true };
+    Rdb_DistributedConfig config { .version = 0, .isAutoSync = true };
     constexpr int TABLE_COUNT = 1;
-    const char *table[TABLE_COUNT];
+    const char* table[TABLE_COUNT];
     table[0] = "store_test";
     int errcode = OH_Rdb_SetDistributedTables(
         storeTestRdbStore_, table, TABLE_COUNT, Rdb_DistributedType::RDB_DISTRIBUTED_CLOUD, &config);
@@ -731,10 +731,10 @@ HWTEST_F(RdbNativeStoreTest, RDB_Native_store_test_015, TestSize.Level1)
 {
     EXPECT_NE(storeTestRdbStore_, nullptr);
     constexpr int TABLE_COUNT = 1;
-    const char *table[TABLE_COUNT];
+    const char* table[TABLE_COUNT];
     table[0] = "store_test";
     Rdb_ProgressObserver observer;
-    void *context = nullptr;
+    void* context = nullptr;
     observer.context = context;
     observer.callback = CloudSyncObserverCallback;
     auto errorCode =
@@ -759,10 +759,10 @@ HWTEST_F(RdbNativeStoreTest, RDB_Native_store_test_016, TestSize.Level1)
 {
     EXPECT_NE(storeTestRdbStore_, nullptr);
     constexpr int TABLE_COUNT = 1;
-    const char *table[TABLE_COUNT];
+    const char* table[TABLE_COUNT];
     table[0] = "store_test";
     Rdb_ProgressObserver observer;
-    void *context = nullptr;
+    void* context = nullptr;
     observer.context = context;
     observer.callback = CloudSyncObserverCallback;
     auto errorCode =
@@ -784,17 +784,17 @@ HWTEST_F(RdbNativeStoreTest, RDB_Native_store_test_017, TestSize.Level1)
                                "data3 FLOAT, data4 BLOB, data5 BOOLEAN);";
     int errCode = OH_Rdb_Execute(storeTestRdbStore_, createLogTableSql);
     EXPECT_EQ(errCode, RDB_OK);
-    OH_VBucket *bucket = OH_Rdb_CreateValuesBucket();
+    OH_VBucket* bucket = OH_Rdb_CreateValuesBucket();
     bucket->putInt64(bucket, "data_key", 1);
     bucket->putInt64(bucket, "timestamp", 1000000000);
     errCode = OH_Rdb_Insert(storeTestRdbStore_, "naturalbase_rdb_aux_rdbstoreimpltest_integer_log", bucket);
     EXPECT_EQ(errCode, 1);
 
-    OH_VObject *values = OH_Rdb_CreateValueObject();
+    OH_VObject* values = OH_Rdb_CreateValueObject();
     int64_t keys[] = { 1 };
     values->putInt64(values, keys, 1);
 
-    OH_Cursor *cursor;
+    OH_Cursor* cursor;
     cursor = OH_Rdb_FindModifyTime(storeTestRdbStore_, "rdbstoreimpltest_integer", "ROWID", values);
     int rowCount;
     errCode = cursor->getRowCount(cursor, &rowCount);
@@ -827,18 +827,18 @@ HWTEST_F(RdbNativeStoreTest, RDB_Native_store_test_018, TestSize.Level1)
                                "data3 FLOAT, data4 BLOB, data5 BOOLEAN);";
     int errCode = OH_Rdb_Execute(storeTestRdbStore_, createLogTableSql);
     EXPECT_EQ(errCode, RDB_OK);
-    OH_VBucket *bucket = OH_Rdb_CreateValuesBucket();
+    OH_VBucket* bucket = OH_Rdb_CreateValuesBucket();
     bucket->putInt64(bucket, "data_key", 1);
     bucket->putInt64(bucket, "timestamp", 1000000000);
     errCode = OH_Rdb_Insert(storeTestRdbStore_, "naturalbase_rdb_aux_rdbstoreimpltest_integer_log", bucket);
     EXPECT_EQ(errCode, 1);
 
-    OH_VObject *values = OH_Rdb_CreateValueObject();
+    OH_VObject* values = OH_Rdb_CreateValueObject();
     int64_t keys[] = { 1 };
     values->putInt64(values, keys, 1);
 
     // store is nullptr
-    OH_Cursor *cursor = OH_Rdb_FindModifyTime(nullptr, "rdbstoreimpltest_integer", "data_key", values);
+    OH_Cursor* cursor = OH_Rdb_FindModifyTime(nullptr, "rdbstoreimpltest_integer", "data_key", values);
     EXPECT_EQ(cursor, nullptr);
 
     // tabel name is nullptr
@@ -869,7 +869,7 @@ HWTEST_F(RdbNativeStoreTest, RDB_Native_store_test_018, TestSize.Level1)
 
     // keys is empty
     cursor->destroy(cursor);
-    OH_VObject *emptyValues = OH_Rdb_CreateValueObject();
+    OH_VObject* emptyValues = OH_Rdb_CreateValueObject();
     cursor = OH_Rdb_FindModifyTime(storeTestRdbStore_, "rdb_aux_rdbstoreimpltest_integer", "data_key", emptyValues);
     cursor->getRowCount(cursor, &rowCount);
     EXPECT_EQ(errCode, OH_Rdb_ErrCode::RDB_E_INVALID_ARGS);
@@ -917,7 +917,7 @@ HWTEST_F(RdbNativeStoreTest, Abnormal_RDB_OH_interface_test_021, TestSize.Level1
 {
     OH_Rdb_Config config;
     int errCode = E_OK;
-    OH_Rdb_Store *rdbStore;
+    OH_Rdb_Store* rdbStore;
     rdbStore = OH_Rdb_GetOrOpen(nullptr, &errCode);
     EXPECT_EQ(rdbStore, nullptr);
     EXPECT_EQ(errCode, E_OK);
@@ -976,9 +976,9 @@ HWTEST_F(RdbNativeStoreTest, Abnormal_RDB_OH_interface_test_022, TestSize.Level1
     errCode = OH_Rdb_Commit(nullptr);
     EXPECT_EQ(errCode, RDB_E_INVALID_ARGS);
 
-    OH_Predicates *predicates = OH_Rdb_CreatePredicates("store_test");
-    OH_VObject *valueObject = OH_Rdb_CreateValueObject();
-    const char *data1Value = "zhangSan";
+    OH_Predicates* predicates = OH_Rdb_CreatePredicates("store_test");
+    OH_VObject* valueObject = OH_Rdb_CreateValueObject();
+    const char* data1Value = "zhangSan";
     valueObject->putText(valueObject, data1Value);
     predicates->equalTo(predicates, "data1", valueObject);
     errCode = OH_Rdb_Delete(nullptr, predicates);
@@ -1020,7 +1020,7 @@ HWTEST_F(RdbNativeStoreTest, RDB_Native_store_test_023, TestSize.Level1)
     int errCode = OH_Rdb_Execute(storeTestRdbStore_, createTableSql);
     EXPECT_EQ(errCode, 0);
 
-    OH_VBucket *valueBucket = OH_Rdb_CreateValuesBucket();
+    OH_VBucket* valueBucket = OH_Rdb_CreateValuesBucket();
     EXPECT_NE(valueBucket, nullptr);
     valueBucket->putInt64(valueBucket, "id", 1);
     valueBucket->putText(valueBucket, "data1", "wanger");
@@ -1033,18 +1033,18 @@ HWTEST_F(RdbNativeStoreTest, RDB_Native_store_test_023, TestSize.Level1)
     errCode = OH_Rdb_Insert(storeTestRdbStore_, "lock_test", valueBucket);
     EXPECT_EQ(errCode, 1);
 
-    OH_Predicates *predicates = OH_Rdb_CreatePredicates("lock_test");
+    OH_Predicates* predicates = OH_Rdb_CreatePredicates("lock_test");
     EXPECT_NE(predicates, nullptr);
-    OH_VObject *valueObject = OH_Rdb_CreateValueObject();
+    OH_VObject* valueObject = OH_Rdb_CreateValueObject();
     EXPECT_NE(valueObject, nullptr);
-    const char *data1Value = "wanger";
+    const char* data1Value = "wanger";
     valueObject->putText(valueObject, data1Value);
     predicates->equalTo(predicates, "data1", valueObject);
     errCode = OH_Rdb_LockRow(storeTestRdbStore_, predicates);
     EXPECT_EQ(errCode, OH_Rdb_ErrCode::RDB_E_NO_ROW_IN_QUERY);
 
     predicates->clear(predicates);
-    OH_Cursor *cursor = OH_Rdb_QueryLockedRow(storeTestRdbStore_, predicates, NULL, 0);
+    OH_Cursor* cursor = OH_Rdb_QueryLockedRow(storeTestRdbStore_, predicates, NULL, 0);
     EXPECT_NE(cursor, NULL);
 
     int rowCount = 0;
@@ -1069,7 +1069,7 @@ HWTEST_F(RdbNativeStoreTest, RDB_Native_store_test_023, TestSize.Level1)
     cursor->destroy(cursor);
 }
 
-void LocalDataChangeObserverCallback1(void *context, const Rdb_ChangeInfo **changeInfo, uint32_t count)
+void LocalDataChangeObserverCallback1(void* context, const Rdb_ChangeInfo** changeInfo, uint32_t count)
 {
     for (uint32_t i = 0; i < count; i++) {
         EXPECT_EQ(DISTRIBUTED_CHANGE_INFO_VERSION, changeInfo[i]->version);
@@ -1101,7 +1101,7 @@ HWTEST_F(RdbNativeStoreTest, RDB_Native_store_test_024, TestSize.Level1)
     Rdb_DataObserver observer = { nullptr, { callback } };
     EXPECT_EQ(OH_Rdb_Subscribe(storeTestRdbStore_, RDB_SUBSCRIBE_TYPE_LOCAL_DETAILS, &observer), RDB_OK);
 
-    OH_VBucket *valueBucket = OH_Rdb_CreateValuesBucket();
+    OH_VBucket* valueBucket = OH_Rdb_CreateValuesBucket();
     // id is 2
     valueBucket->putInt64(valueBucket, "id", 2);
     valueBucket->putText(valueBucket, "data1", "zhangSan");
@@ -1113,7 +1113,7 @@ HWTEST_F(RdbNativeStoreTest, RDB_Native_store_test_024, TestSize.Level1)
     valueBucket->destroy(valueBucket);
 }
 
-void LocalDataChangeObserverCallback2(void *context, const Rdb_ChangeInfo **changeInfo, uint32_t count)
+void LocalDataChangeObserverCallback2(void* context, const Rdb_ChangeInfo** changeInfo, uint32_t count)
 {
     for (uint32_t i = 0; i < count; i++) {
         EXPECT_EQ(DISTRIBUTED_CHANGE_INFO_VERSION, changeInfo[i]->version);
@@ -1146,12 +1146,12 @@ HWTEST_F(RdbNativeStoreTest, RDB_Native_store_test_025, TestSize.Level1)
 
     EXPECT_EQ(OH_Rdb_Subscribe(storeTestRdbStore_, RDB_SUBSCRIBE_TYPE_LOCAL_DETAILS, &observer), RDB_OK);
 
-    OH_VBucket *valueBucket = OH_Rdb_CreateValuesBucket();
+    OH_VBucket* valueBucket = OH_Rdb_CreateValuesBucket();
     valueBucket->putText(valueBucket, "data1", "liSi");
 
-    OH_Predicates *predicates = OH_Rdb_CreatePredicates("store_test");
-    OH_VObject *valueObject = OH_Rdb_CreateValueObject();
-    const char *data1Value = "zhangSan";
+    OH_Predicates* predicates = OH_Rdb_CreatePredicates("store_test");
+    OH_VObject* valueObject = OH_Rdb_CreateValueObject();
+    const char* data1Value = "zhangSan";
     valueObject->putText(valueObject, data1Value);
     predicates->equalTo(predicates, "data1", valueObject);
     int errCode = OH_Rdb_Update(storeTestRdbStore_, valueBucket, predicates);
@@ -1164,7 +1164,7 @@ HWTEST_F(RdbNativeStoreTest, RDB_Native_store_test_025, TestSize.Level1)
     predicates->destroy(predicates);
 }
 
-void LocalDataChangeObserverCallback3(void *context, const Rdb_ChangeInfo **changeInfo, uint32_t count)
+void LocalDataChangeObserverCallback3(void* context, const Rdb_ChangeInfo** changeInfo, uint32_t count)
 {
     for (uint32_t i = 0; i < count; i++) {
         EXPECT_EQ(DISTRIBUTED_CHANGE_INFO_VERSION, changeInfo[i]->version);
@@ -1197,9 +1197,9 @@ HWTEST_F(RdbNativeStoreTest, RDB_Native_store_test_026, TestSize.Level1)
 
     EXPECT_EQ(OH_Rdb_Subscribe(storeTestRdbStore_, RDB_SUBSCRIBE_TYPE_LOCAL_DETAILS, &observer), RDB_OK);
 
-    OH_Predicates *predicates = OH_Rdb_CreatePredicates("store_test");
-    OH_VObject *valueObject = OH_Rdb_CreateValueObject();
-    const char *data1Value = "zhangSan";
+    OH_Predicates* predicates = OH_Rdb_CreatePredicates("store_test");
+    OH_VObject* valueObject = OH_Rdb_CreateValueObject();
+    const char* data1Value = "zhangSan";
     valueObject->putText(valueObject, data1Value);
     predicates->equalTo(predicates, "data1", valueObject);
     int errCode = OH_Rdb_Delete(storeTestRdbStore_, predicates);
@@ -1229,7 +1229,7 @@ HWTEST_F(RdbNativeStoreTest, RDB_Native_store_test_027, TestSize.Level1)
     EXPECT_EQ(OH_Rdb_Subscribe(storeTestRdbStore_, RDB_SUBSCRIBE_TYPE_LOCAL_DETAILS, &observer1), RDB_OK);
     EXPECT_EQ(OH_Rdb_Subscribe(storeTestRdbStore_, RDB_SUBSCRIBE_TYPE_LOCAL_DETAILS, &observer2), RDB_OK);
 
-    OH_VBucket *valueBucket = OH_Rdb_CreateValuesBucket();
+    OH_VBucket* valueBucket = OH_Rdb_CreateValuesBucket();
     // id is 2
     valueBucket->putInt64(valueBucket, "id", 2);
     valueBucket->putText(valueBucket, "data1", "zhangSan");
@@ -1242,7 +1242,7 @@ HWTEST_F(RdbNativeStoreTest, RDB_Native_store_test_027, TestSize.Level1)
     valueBucket->destroy(valueBucket);
 }
 
-void LocalDataChangeObserverCallback4(void *context, const Rdb_ChangeInfo **changeInfo, uint32_t count)
+void LocalDataChangeObserverCallback4(void* context, const Rdb_ChangeInfo** changeInfo, uint32_t count)
 {
     EXPECT_EQ(0, count);
 }
@@ -1268,7 +1268,7 @@ HWTEST_F(RdbNativeStoreTest, RDB_Native_store_test_028, TestSize.Level1)
     EXPECT_EQ(OH_Rdb_Subscribe(storeTestRdbStore_, RDB_SUBSCRIBE_TYPE_LOCAL_DETAILS, &observer2), RDB_OK);
     EXPECT_EQ(OH_Rdb_Unsubscribe(storeTestRdbStore_, RDB_SUBSCRIBE_TYPE_LOCAL_DETAILS, &observer1), RDB_OK);
 
-    OH_VBucket *valueBucket = OH_Rdb_CreateValuesBucket();
+    OH_VBucket* valueBucket = OH_Rdb_CreateValuesBucket();
     // id is 2
     valueBucket->putInt64(valueBucket, "id", 2);
     valueBucket->putText(valueBucket, "data1", "zhangSan");
@@ -1280,7 +1280,7 @@ HWTEST_F(RdbNativeStoreTest, RDB_Native_store_test_028, TestSize.Level1)
     valueBucket->destroy(valueBucket);
 }
 
-void LocalDataChangeObserverCallback5(void *context, const Rdb_ChangeInfo **changeInfo, uint32_t count)
+void LocalDataChangeObserverCallback5(void* context, const Rdb_ChangeInfo** changeInfo, uint32_t count)
 {
     for (uint32_t i = 0; i < count; i++) {
         EXPECT_EQ(DISTRIBUTED_CHANGE_INFO_VERSION, changeInfo[i]->version);
@@ -1317,13 +1317,13 @@ HWTEST_F(RdbNativeStoreTest, RDB_Native_store_test_029, TestSize.Level1)
 
     EXPECT_EQ(OH_Rdb_Subscribe(storeTestRdbStore_, RDB_SUBSCRIBE_TYPE_LOCAL_DETAILS, &observer), RDB_OK);
 
-    constexpr const char *createTableSql = "CREATE TABLE test1 (id INTEGER PRIMARY KEY AUTOINCREMENT, "
+    constexpr const char* createTableSql = "CREATE TABLE test1 (id INTEGER PRIMARY KEY AUTOINCREMENT, "
                                            "data1 TEXT, data2 INTEGER, data3 FLOAT, data4 BLOB, data5 TEXT);";
     int errCode = OH_Rdb_Execute(storeTestRdbStore_, createTableSql);
     // errCode is 0
     EXPECT_EQ(errCode, 0);
 
-    OH_VBucket *valueBucket = OH_Rdb_CreateValuesBucket();
+    OH_VBucket* valueBucket = OH_Rdb_CreateValuesBucket();
     valueBucket->putInt64(valueBucket, "id", 1);
     valueBucket->putText(valueBucket, "data1", "zhangSan");
     errCode = OH_Rdb_Insert(storeTestRdbStore_, "test1", valueBucket);
@@ -1332,14 +1332,14 @@ HWTEST_F(RdbNativeStoreTest, RDB_Native_store_test_029, TestSize.Level1)
 
     EXPECT_EQ(OH_Rdb_Unsubscribe(storeTestRdbStore_, RDB_SUBSCRIBE_TYPE_LOCAL_DETAILS, &observer), RDB_OK);
 
-    constexpr const char *dropTableSql = "DROP TABLE IF EXISTS test1";
+    constexpr const char* dropTableSql = "DROP TABLE IF EXISTS test1";
     errCode = OH_Rdb_Execute(storeTestRdbStore_, dropTableSql);
     // errCode is 0
     EXPECT_EQ(errCode, 0);
     valueBucket->destroy(valueBucket);
 }
 
-void LocalDataChangeObserverCallback6(void *context, const Rdb_ChangeInfo **changeInfo, uint32_t count)
+void LocalDataChangeObserverCallback6(void* context, const Rdb_ChangeInfo** changeInfo, uint32_t count)
 {
     for (uint32_t i = 0; i < count; i++) {
         EXPECT_EQ(DISTRIBUTED_CHANGE_INFO_VERSION, changeInfo[i]->version);
@@ -1369,7 +1369,7 @@ HWTEST_F(RdbNativeStoreTest, RDB_Native_store_test_030, TestSize.Level1)
 {
     EXPECT_NE(storeTestRdbStore_, nullptr);
 
-    OH_VBucket *valueBucket1 = OH_Rdb_CreateValuesBucket();
+    OH_VBucket* valueBucket1 = OH_Rdb_CreateValuesBucket();
     valueBucket1->putText(valueBucket1, "data1", "zhangSan");
     int errCode = OH_Rdb_Insert(storeTestRdbStore_, "store_test", valueBucket1);
     // rowId is 2
@@ -1380,12 +1380,12 @@ HWTEST_F(RdbNativeStoreTest, RDB_Native_store_test_030, TestSize.Level1)
 
     EXPECT_EQ(OH_Rdb_Subscribe(storeTestRdbStore_, RDB_SUBSCRIBE_TYPE_LOCAL_DETAILS, &observer), RDB_OK);
 
-    OH_VBucket *valueBucket2 = OH_Rdb_CreateValuesBucket();
+    OH_VBucket* valueBucket2 = OH_Rdb_CreateValuesBucket();
     valueBucket2->putText(valueBucket2, "data1", "liSi");
 
-    OH_Predicates *predicates = OH_Rdb_CreatePredicates("store_test");
-    OH_VObject *valueObject = OH_Rdb_CreateValueObject();
-    const char *data1Value = "zhangSan";
+    OH_Predicates* predicates = OH_Rdb_CreatePredicates("store_test");
+    OH_VObject* valueObject = OH_Rdb_CreateValueObject();
+    const char* data1Value = "zhangSan";
     valueObject->putText(valueObject, data1Value);
     predicates->equalTo(predicates, "data1", valueObject);
     errCode = OH_Rdb_Update(storeTestRdbStore_, valueBucket2, predicates);
@@ -1399,13 +1399,13 @@ HWTEST_F(RdbNativeStoreTest, RDB_Native_store_test_030, TestSize.Level1)
     predicates->destroy(predicates);
 }
 
-void LocalDataChangeObserverCallback7(void *context, const Rdb_ChangeInfo **changeInfo, uint32_t count)
+void LocalDataChangeObserverCallback7(void* context, const Rdb_ChangeInfo** changeInfo, uint32_t count)
 {
     // count is 0
     EXPECT_EQ(0, count);
 }
 
-void LocalDataChangeObserverCallback8(void *context, const Rdb_ChangeInfo **changeInfo, uint32_t count)
+void LocalDataChangeObserverCallback8(void* context, const Rdb_ChangeInfo** changeInfo, uint32_t count)
 {
     // count is 0
     EXPECT_EQ(0, count);
@@ -1433,7 +1433,7 @@ HWTEST_F(RdbNativeStoreTest, RDB_Native_store_test_031, TestSize.Level1)
     EXPECT_EQ(OH_Rdb_Subscribe(storeTestRdbStore_, RDB_SUBSCRIBE_TYPE_LOCAL_DETAILS, &observer2), RDB_OK);
     EXPECT_EQ(OH_Rdb_Unsubscribe(storeTestRdbStore_, RDB_SUBSCRIBE_TYPE_LOCAL_DETAILS, nullptr), RDB_OK);
 
-    OH_VBucket *valueBucket = OH_Rdb_CreateValuesBucket();
+    OH_VBucket* valueBucket = OH_Rdb_CreateValuesBucket();
     valueBucket->putInt64(valueBucket, "id", 2);
     valueBucket->putText(valueBucket, "data1", "zhangSan");
     int errCode = OH_Rdb_Insert(storeTestRdbStore_, "store_test", valueBucket);

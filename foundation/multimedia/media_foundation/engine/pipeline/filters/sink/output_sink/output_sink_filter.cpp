@@ -43,16 +43,14 @@ OutputSinkFilter::~OutputSinkFilter()
     }
 }
 
-void OutputSinkFilter::Init(EventReceiver *receiver, FilterCallback *callback)
+void OutputSinkFilter::Init(EventReceiver* receiver, FilterCallback* callback)
 {
     FilterBase::Init(receiver, callback);
     outPorts_.clear();
 }
 bool OutputSinkFilter::Negotiate(const std::string& inPort,
-                                 const std::shared_ptr<const Plugin::Capability>& upstreamCap,
-                                 Plugin::Capability& negotiatedCap,
-                                 const Plugin::Meta& upstreamParams,
-                                 Plugin::Meta& downstreamParams)
+    const std::shared_ptr<const Plugin::Capability>& upstreamCap, Plugin::Capability& negotiatedCap,
+    const Plugin::Meta& upstreamParams, Plugin::Meta& downstreamParams)
 {
     auto candidatePlugins = FindAvailablePlugins(*upstreamCap, Plugin::PluginType::OUTPUT_SINK);
     if (candidatePlugins.empty()) {
@@ -76,19 +74,19 @@ bool OutputSinkFilter::Negotiate(const std::string& inPort,
         }
     }
     if (selectedPluginInfo == nullptr) {
-        MEDIA_LOG_W("no available output sink plugin with output type of " PUBLIC_LOG_D32,
-                    static_cast<int32_t>(protocolType_));
+        MEDIA_LOG_W(
+            "no available output sink plugin with output type of " PUBLIC_LOG_D32, static_cast<int32_t>(protocolType_));
         return false;
     }
-    auto res = UpdateAndInitPluginByInfo<Plugin::OutputSink>(plugin_, pluginInfo_, selectedPluginInfo,
-    [](const std::string& name) -> std::shared_ptr<Plugin::OutputSink> {
-        return Plugin::PluginManager::Instance().CreateOutputSinkPlugin(name);
-    });
+    auto res = UpdateAndInitPluginByInfo<Plugin::OutputSink>(
+        plugin_, pluginInfo_, selectedPluginInfo, [](const std::string& name) -> std::shared_ptr<Plugin::OutputSink> {
+            return Plugin::PluginManager::Instance().CreateOutputSinkPlugin(name);
+        });
     return res;
 }
 
 bool OutputSinkFilter::Configure(const std::string& inPort, const std::shared_ptr<const Plugin::Meta>& upstreamMeta,
-                                 Plugin::Meta& upstreamParams, Plugin::Meta& downstreamParams)
+    Plugin::Meta& upstreamParams, Plugin::Meta& downstreamParams)
 {
     PROFILE_BEGIN("Output sink configure begin");
     if (plugin_ == nullptr || pluginInfo_ == nullptr) {
@@ -100,7 +98,7 @@ bool OutputSinkFilter::Configure(const std::string& inPort, const std::shared_pt
         return false;
     }
     state_ = FilterState::READY;
-    OnEvent({name_, EventType::EVENT_READY});
+    OnEvent({ name_, EventType::EVENT_READY });
     MEDIA_LOG_I("Output sink send EVENT_READY");
     PROFILE_END("Output sink configure end");
     return true;
@@ -115,7 +113,7 @@ ErrorCode OutputSinkFilter::SetSink(const MediaSink& sink)
     return ErrorCode::SUCCESS;
 }
 
-ErrorCode OutputSinkFilter::PushData(const std::string &inPort, const AVBufferPtr& buffer, int64_t offset)
+ErrorCode OutputSinkFilter::PushData(const std::string& inPort, const AVBufferPtr& buffer, int64_t offset)
 {
     auto ret = ErrorCode::SUCCESS;
     if (offset >= 0 && offset != currentPos_) {
@@ -126,8 +124,8 @@ ErrorCode OutputSinkFilter::PushData(const std::string &inPort, const AVBufferPt
         } else {
             ret = TranslatePluginStatus(plugin_->SeekTo(offset));
             if (ret != ErrorCode::SUCCESS) {
-                MEDIA_LOG_E("plugin " PUBLIC_LOG_S " seek to " PUBLIC_LOG_D64 " failed",
-                            pluginInfo_->name.c_str(), offset);
+                MEDIA_LOG_E(
+                    "plugin " PUBLIC_LOG_S " seek to " PUBLIC_LOG_D64 " failed", pluginInfo_->name.c_str(), offset);
                 // should call back to client here
                 return ErrorCode::ERROR_INVALID_OPERATION;
             }
@@ -199,13 +197,13 @@ ErrorCode OutputSinkFilter::ConfigureToPreparePlugin()
     auto err = TranslatePluginStatus(plugin_->SetSink(sink_));
     if (err != ErrorCode::SUCCESS) {
         MEDIA_LOG_E("Output sink configure error");
-        OnEvent({name_, EventType::EVENT_ERROR, err});
+        OnEvent({ name_, EventType::EVENT_ERROR, err });
         return err;
     }
     FAIL_RETURN_MSG_W(TranslatePluginStatus(plugin_->Prepare()), "plugin prepare failed");
     return ErrorCode::SUCCESS;
 }
-} // Pipeline
-} // Media
-} // OHOS
+} // namespace Pipeline
+} // namespace Media
+} // namespace OHOS
 #endif // RECORDER_SUPPORT

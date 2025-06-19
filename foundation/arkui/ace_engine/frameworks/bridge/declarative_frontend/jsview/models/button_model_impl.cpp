@@ -201,8 +201,7 @@ void ButtonModelImpl::OnClick(GestureEventFunc&& tapEventFunc, ClickEventFunc&& 
         }
         func(clickInfo);
     });
-    auto buttonComponent =
-        AceType::DynamicCast<ButtonComponent>(ViewStackProcessor::GetInstance()->GetMainComponent());
+    auto buttonComponent = AceType::DynamicCast<ButtonComponent>(ViewStackProcessor::GetInstance()->GetMainComponent());
     if (buttonComponent) {
         buttonComponent->SetKeyEnterEventId(onClickId);
     }

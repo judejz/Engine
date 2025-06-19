@@ -25,11 +25,11 @@ const std::string JSON_EXTRACT_FUNC_NAME = "json_extract_by_path";
 const std::string FLATBUFFER_EXTRACT_FUNC_NAME = "flatbuffer_extract_by_path";
 
 // For Json-Schema, display its original content before parse. For FlatBuffer-Schema, only display its parsed content.
-void DisplaySchemaLineByLine(SchemaType inType, const std::string &inSchema)
+void DisplaySchemaLineByLine(SchemaType inType, const std::string& inSchema)
 {
 #ifdef TRACE_SCHEMA_INFO
     constexpr uint32_t lengthPerLine = 400; // 400 char per line
-    constexpr uint32_t usualMaxLine = 25; // For normal schema, 25 line for 10k length is quite enough
+    constexpr uint32_t usualMaxLine = 25;   // For normal schema, 25 line for 10k length is quite enough
     LOGD("[Schema][Display] IS %s, LENGTH=%zu.", SchemaUtils::SchemaTypeString(inType).c_str(), inSchema.size());
     uint32_t totalLine = (inSchema.size() + lengthPerLine - 1) / lengthPerLine;
     for (uint32_t line = 0; line < totalLine; line++) {
@@ -42,7 +42,7 @@ void DisplaySchemaLineByLine(SchemaType inType, const std::string &inSchema)
     }
 #endif
 }
-}
+} // namespace
 
 std::string SchemaObject::GetExtractFuncName(SchemaType inSchemaType)
 {
@@ -53,15 +53,15 @@ std::string SchemaObject::GetExtractFuncName(SchemaType inSchemaType)
     }
 }
 
-std::string SchemaObject::GenerateExtractSQL(SchemaType inSchemaType, const FieldPath &inFieldpath,
-    FieldType inFieldType, uint32_t skipSize, const std::string &accessStr)
+std::string SchemaObject::GenerateExtractSQL(SchemaType inSchemaType, const FieldPath& inFieldpath,
+    FieldType inFieldType, uint32_t skipSize, const std::string& accessStr)
 {
     static std::map<FieldType, std::string> fieldTypeMapSQLiteType {
-        {FieldType::LEAF_FIELD_BOOL, "INT"},
-        {FieldType::LEAF_FIELD_INTEGER, "INT"},
-        {FieldType::LEAF_FIELD_LONG, "INT"},
-        {FieldType::LEAF_FIELD_DOUBLE, "REAL"},
-        {FieldType::LEAF_FIELD_STRING, "TEXT"},
+        { FieldType::LEAF_FIELD_BOOL, "INT" },
+        { FieldType::LEAF_FIELD_INTEGER, "INT" },
+        { FieldType::LEAF_FIELD_LONG, "INT" },
+        { FieldType::LEAF_FIELD_DOUBLE, "REAL" },
+        { FieldType::LEAF_FIELD_STRING, "TEXT" },
     };
     if (inFieldpath.empty()) {
         LOGE("[Schema][GenExtract] Path empty.");
@@ -85,8 +85,7 @@ std::string SchemaObject::GenerateExtractSQL(SchemaType inSchemaType, const Fiel
 
 SchemaObject::SchemaObject() : flatbufferSchema_(*this) {};
 
-SchemaObject::SchemaObject(const SchemaObject &other)
-    : flatbufferSchema_(*this)
+SchemaObject::SchemaObject(const SchemaObject& other) : flatbufferSchema_(*this)
 {
     isValid_ = other.isValid_;
     schemaType_ = other.schemaType_;
@@ -98,7 +97,7 @@ SchemaObject::SchemaObject(const SchemaObject &other)
     schemaDefine_ = other.schemaDefine_;
 }
 
-SchemaObject& SchemaObject::operator=(const SchemaObject &other)
+SchemaObject& SchemaObject::operator=(const SchemaObject& other)
 {
     if (&other != this) {
         isValid_ = other.isValid_;
@@ -115,7 +114,7 @@ SchemaObject& SchemaObject::operator=(const SchemaObject &other)
 }
 
 #ifdef RELATIONAL_STORE
-SchemaObject::SchemaObject(const TableInfo &tableInfo) : flatbufferSchema_(*this)
+SchemaObject::SchemaObject(const TableInfo& tableInfo) : flatbufferSchema_(*this)
 {
     isValid_ = true;
     schemaType_ = SchemaType::NONE; // Default NONE
@@ -123,9 +122,9 @@ SchemaObject::SchemaObject(const TableInfo &tableInfo) : flatbufferSchema_(*this
     SchemaDefine schemaDefine = tableInfo.GetSchemaDefine();
     schemaDefine_.insert({ 0, schemaDefine });
 }
-#endif  // RELATIONAL_STORE
+#endif // RELATIONAL_STORE
 
-int SchemaObject::ParseFromSchemaString(const std::string &inSchemaString)
+int SchemaObject::ParseFromSchemaString(const std::string& inSchemaString)
 {
     if (isValid_) {
         return -E_NOT_PERMIT;
@@ -138,7 +137,7 @@ int SchemaObject::ParseFromSchemaString(const std::string &inSchemaString)
         estimateType = SchemaType::FLATBUFFER;
         LOGD("[Schema][Parse] FlatBuffer-Type, Decode before=%zu, after=%zu.", inSchemaString.size(), decoded.size());
     }
-    const std::string &oriSchema = ((estimateType == SchemaType::FLATBUFFER) ? decoded : inSchemaString);
+    const std::string& oriSchema = ((estimateType == SchemaType::FLATBUFFER) ? decoded : inSchemaString);
     if (oriSchema.size() > SchemaConstant::SCHEMA_STRING_SIZE_LIMIT) {
         LOGE("[Schema][Parse] SchemaSize=%zu Too Large.", oriSchema.size());
         return -E_INVALID_ARGS;
@@ -202,7 +201,7 @@ std::map<IndexName, IndexInfo> SchemaObject::GetIndexInfo() const
     return schemaIndexes_;
 }
 
-bool SchemaObject::IsIndexExist(const IndexName &indexName) const
+bool SchemaObject::IsIndexExist(const IndexName& indexName) const
 {
     if (!isValid_) {
         return false;
@@ -210,7 +209,7 @@ bool SchemaObject::IsIndexExist(const IndexName &indexName) const
     return (schemaIndexes_.count(indexName) != 0);
 }
 
-int SchemaObject::CheckQueryableAndGetFieldType(const FieldPath &inPath, FieldType &outType) const
+int SchemaObject::CheckQueryableAndGetFieldType(const FieldPath& inPath, FieldType& outType) const
 {
     if (inPath.empty()) {
         return -E_INVALID_ARGS;
@@ -221,18 +220,18 @@ int SchemaObject::CheckQueryableAndGetFieldType(const FieldPath &inPath, FieldTy
     if (schemaDefine_.at(inPath.size() - 1).count(inPath) == 0) {
         return -E_NOT_FOUND;
     }
-    const SchemaAttribute &targetAttr = schemaDefine_.at(inPath.size() - 1).at(inPath);
+    const SchemaAttribute& targetAttr = schemaDefine_.at(inPath.size() - 1).at(inPath);
     outType = targetAttr.type;
     return (targetAttr.isIndexable ? E_OK : -E_NOT_SUPPORT);
 }
 
-int SchemaObject::CompareAgainstSchemaString(const std::string &inSchemaString) const
+int SchemaObject::CompareAgainstSchemaString(const std::string& inSchemaString) const
 {
     IndexDifference indexDiffer;
     return CompareAgainstSchemaString(inSchemaString, indexDiffer);
 }
 
-int SchemaObject::CompareAgainstSchemaString(const std::string &inSchemaString, IndexDifference &indexDiffer) const
+int SchemaObject::CompareAgainstSchemaString(const std::string& inSchemaString, IndexDifference& indexDiffer) const
 {
     if (!isValid_) {
         return -E_NOT_PERMIT;
@@ -245,13 +244,13 @@ int SchemaObject::CompareAgainstSchemaString(const std::string &inSchemaString, 
     return CompareAgainstSchemaObject(newSchema, indexDiffer);
 }
 
-int SchemaObject::CompareAgainstSchemaObject(const SchemaObject &inSchemaObject) const
+int SchemaObject::CompareAgainstSchemaObject(const SchemaObject& inSchemaObject) const
 {
     IndexDifference indexDiffer;
     return CompareAgainstSchemaObject(inSchemaObject, indexDiffer);
 }
 
-int SchemaObject::CompareAgainstSchemaObject(const SchemaObject &inSchemaObject, IndexDifference &indexDiffer) const
+int SchemaObject::CompareAgainstSchemaObject(const SchemaObject& inSchemaObject, IndexDifference& indexDiffer) const
 {
     if (!isValid_ || !inSchemaObject.isValid_) {
         return -E_NOT_PERMIT;
@@ -290,7 +289,7 @@ int SchemaObject::CompareAgainstSchemaObject(const SchemaObject &inSchemaObject,
     return ((defineResult == -E_SCHEMA_EQUAL_EXACTLY) ? indexResult : defineResult);
 }
 
-int SchemaObject::CheckValueAndAmendIfNeed(ValueSource sourceType, ValueObject &inValue) const
+int SchemaObject::CheckValueAndAmendIfNeed(ValueSource sourceType, ValueObject& inValue) const
 {
     if (!isValid_ || schemaType_ != SchemaType::JSON) { // Currently this methed only support Json-Schema
         return -E_NOT_PERMIT;
@@ -311,12 +310,12 @@ int SchemaObject::CheckValueAndAmendIfNeed(ValueSource sourceType, ValueObject &
     return (amended ? -E_VALUE_MATCH_AMENDED : -E_VALUE_MATCH);
 }
 
-int SchemaObject::VerifyValue(ValueSource sourceType, const Value &inValue) const
+int SchemaObject::VerifyValue(ValueSource sourceType, const Value& inValue) const
 {
-    return VerifyValue(sourceType, RawValue{inValue.data(), inValue.size()});
+    return VerifyValue(sourceType, RawValue { inValue.data(), inValue.size() });
 }
 
-int SchemaObject::VerifyValue(ValueSource sourceType, const RawValue &inValue) const
+int SchemaObject::VerifyValue(ValueSource sourceType, const RawValue& inValue) const
 {
     if (inValue.first == nullptr) {
         return -E_INVALID_ARGS;
@@ -332,10 +331,10 @@ int SchemaObject::VerifyValue(ValueSource sourceType, const RawValue &inValue) c
     RawValue rawValue;
     std::vector<uint8_t> cache;
     if (schemaSkipSize_ % SchemaConstant::SECURE_BYTE_ALIGN == 0) {
-        rawValue = {inValue.first + schemaSkipSize_, inValue.second - schemaSkipSize_};
+        rawValue = { inValue.first + schemaSkipSize_, inValue.second - schemaSkipSize_ };
     } else {
         cache.assign(inValue.first + schemaSkipSize_, inValue.first + inValue.second);
-        rawValue = {cache.data(), cache.size()};
+        rawValue = { cache.data(), cache.size() };
     }
 
     // Currently do not try no sizePrefix, future may depend on sourceType
@@ -347,8 +346,8 @@ int SchemaObject::VerifyValue(ValueSource sourceType, const RawValue &inValue) c
     return E_OK;
 }
 
-int SchemaObject::ExtractValue(ValueSource sourceType, RawString inPath, const RawValue &inValue,
-    TypeValue &outExtract, std::vector<uint8_t> *cache) const
+int SchemaObject::ExtractValue(ValueSource sourceType, RawString inPath, const RawValue& inValue, TypeValue& outExtract,
+    std::vector<uint8_t>* cache) const
 {
     // NOTE!!! This function is performance sensitive !!! Carefully not to allocate memory often!!!
     if (!isValid_ || schemaType_ != SchemaType::FLATBUFFER) {
@@ -363,13 +362,13 @@ int SchemaObject::ExtractValue(ValueSource sourceType, RawString inPath, const R
     }
 
     RawValue rawValue;
-    std::vector<uint8_t> *tempCache = nullptr; // A temporary cache for use when input cache can not hold.
+    std::vector<uint8_t>* tempCache = nullptr; // A temporary cache for use when input cache can not hold.
     if (schemaSkipSize_ % SchemaConstant::SECURE_BYTE_ALIGN == 0) {
-        rawValue = {inValue.first + schemaSkipSize_, inValue.second - schemaSkipSize_};
+        rawValue = { inValue.first + schemaSkipSize_, inValue.second - schemaSkipSize_ };
     } else if ((cache != nullptr) && (cache->size() >= (inValue.second - schemaSkipSize_))) {
         // Do not expand the cache if it can not hold
         cache->assign(inValue.first + schemaSkipSize_, inValue.first + inValue.second);
-        rawValue = {cache->data(), inValue.second - schemaSkipSize_}; // Attention: Do not use cache.size() as second.
+        rawValue = { cache->data(), inValue.second - schemaSkipSize_ }; // Attention: Do not use cache.size() as second.
     } else {
         // Use a temporary cache, which will release its memory quickly
         tempCache = new (std::nothrow) std::vector<uint8_t>;
@@ -379,7 +378,7 @@ int SchemaObject::ExtractValue(ValueSource sourceType, RawString inPath, const R
         }
         tempCache->resize(inValue.second - schemaSkipSize_);
         tempCache->assign(inValue.first + schemaSkipSize_, inValue.first + inValue.second);
-        rawValue = {tempCache->data(), tempCache->size()};
+        rawValue = { tempCache->data(), tempCache->size() };
     }
 
     // Currently do not try no sizePrefix, future may depend on sourceType
@@ -392,7 +391,7 @@ int SchemaObject::ExtractValue(ValueSource sourceType, RawString inPath, const R
     return errCode;
 }
 
-int SchemaObject::ParseJsonSchema(const JsonObject &inJsonObject)
+int SchemaObject::ParseJsonSchema(const JsonObject& inJsonObject)
 {
     // Parse and check mandatory metaField below
     int errCode = CheckMetaFieldCountAndType(inJsonObject);
@@ -416,37 +415,38 @@ int SchemaObject::ParseJsonSchema(const JsonObject &inJsonObject)
 }
 
 namespace {
-int CheckOptionalMetaFieldCountAndType(const std::map<FieldPath, FieldType> &metaFieldPathType)
+int CheckOptionalMetaFieldCountAndType(const std::map<FieldPath, FieldType>& metaFieldPathType)
 {
     uint32_t indexMetaFieldCount = 0;
     uint32_t skipSizeMetaFieldCount = 0;
-    if (metaFieldPathType.count(FieldPath{SchemaConstant::KEYWORD_SCHEMA_INDEXES}) != 0) {
+    if (metaFieldPathType.count(FieldPath { SchemaConstant::KEYWORD_SCHEMA_INDEXES }) != 0) {
         indexMetaFieldCount++;
-        FieldType type = metaFieldPathType.at(FieldPath{SchemaConstant::KEYWORD_SCHEMA_INDEXES});
+        FieldType type = metaFieldPathType.at(FieldPath { SchemaConstant::KEYWORD_SCHEMA_INDEXES });
         if (type != FieldType::LEAF_FIELD_ARRAY) {
             LOGE("[Schema][CheckMeta] Expect SCHEMA_INDEXES type ARRAY but %s.",
                 SchemaUtils::FieldTypeString(type).c_str());
             return -E_SCHEMA_PARSE_FAIL;
         }
     }
-    if (metaFieldPathType.count(FieldPath{SchemaConstant::KEYWORD_SCHEMA_SKIPSIZE}) != 0) {
+    if (metaFieldPathType.count(FieldPath { SchemaConstant::KEYWORD_SCHEMA_SKIPSIZE }) != 0) {
         skipSizeMetaFieldCount++;
-        FieldType type = metaFieldPathType.at(FieldPath{SchemaConstant::KEYWORD_SCHEMA_SKIPSIZE});
+        FieldType type = metaFieldPathType.at(FieldPath { SchemaConstant::KEYWORD_SCHEMA_SKIPSIZE });
         if (type != FieldType::LEAF_FIELD_INTEGER) {
             LOGE("[Schema][CheckMeta] Expect SCHEMA_SKIPSIZE type INTEGER but %s.",
                 SchemaUtils::FieldTypeString(type).c_str());
             return -E_SCHEMA_PARSE_FAIL;
         }
     }
-    if (metaFieldPathType.size() != (SchemaConstant::SCHEMA_META_FEILD_COUNT_MIN + indexMetaFieldCount +
-        skipSizeMetaFieldCount)) {
-        LOGE("[Schema][CheckMeta] Unrecognized metaField exist: total=%zu, indexField=%" PRIu32 ", skipSizeField=%"
-            PRIu32, metaFieldPathType.size(), indexMetaFieldCount, skipSizeMetaFieldCount);
+    if (metaFieldPathType.size() !=
+        (SchemaConstant::SCHEMA_META_FEILD_COUNT_MIN + indexMetaFieldCount + skipSizeMetaFieldCount)) {
+        LOGE("[Schema][CheckMeta] Unrecognized metaField exist: total=%zu, indexField=%" PRIu32
+             ", skipSizeField=%" PRIu32,
+            metaFieldPathType.size(), indexMetaFieldCount, skipSizeMetaFieldCount);
         return -E_SCHEMA_PARSE_FAIL;
     }
     return E_OK;
 }
-}
+} // namespace
 
 int SchemaObject::CheckMetaFieldCountAndType(const JsonObject& inJsonObject) const
 {
@@ -462,32 +462,32 @@ int SchemaObject::CheckMetaFieldCountAndType(const JsonObject& inJsonObject) con
         return -E_SCHEMA_PARSE_FAIL;
     }
     // Check KeyWord SCHEMA_VERSION
-    if (metaFieldPathType.count(FieldPath{SchemaConstant::KEYWORD_SCHEMA_VERSION}) == 0) {
+    if (metaFieldPathType.count(FieldPath { SchemaConstant::KEYWORD_SCHEMA_VERSION }) == 0) {
         LOGE("[Schema][CheckMeta] Expect metafield SCHEMA_VERSION but not find.");
         return -E_SCHEMA_PARSE_FAIL;
     }
-    FieldType type = metaFieldPathType.at(FieldPath{SchemaConstant::KEYWORD_SCHEMA_VERSION});
+    FieldType type = metaFieldPathType.at(FieldPath { SchemaConstant::KEYWORD_SCHEMA_VERSION });
     if (type != FieldType::LEAF_FIELD_STRING) {
         LOGE("[Schema][CheckMeta] Expect SCHEMA_VERSION type STRING but %s.",
             SchemaUtils::FieldTypeString(type).c_str());
         return -E_SCHEMA_PARSE_FAIL;
     }
     // Check KeyWord SCHEMA_MODE
-    if (metaFieldPathType.count(FieldPath{SchemaConstant::KEYWORD_SCHEMA_MODE}) == 0) {
+    if (metaFieldPathType.count(FieldPath { SchemaConstant::KEYWORD_SCHEMA_MODE }) == 0) {
         LOGE("[Schema][CheckMeta] Expect metafield SCHEMA_MODE but not find.");
         return -E_SCHEMA_PARSE_FAIL;
     }
-    type = metaFieldPathType.at(FieldPath{SchemaConstant::KEYWORD_SCHEMA_MODE});
+    type = metaFieldPathType.at(FieldPath { SchemaConstant::KEYWORD_SCHEMA_MODE });
     if (type != FieldType::LEAF_FIELD_STRING) {
         LOGE("[Schema][CheckMeta] Expect SCHEMA_MODE type STRING but %s.", SchemaUtils::FieldTypeString(type).c_str());
         return -E_SCHEMA_PARSE_FAIL;
     }
     // Check KeyWord SCHEMA_DEFINE
-    if (metaFieldPathType.count(FieldPath{SchemaConstant::KEYWORD_SCHEMA_DEFINE}) == 0) {
+    if (metaFieldPathType.count(FieldPath { SchemaConstant::KEYWORD_SCHEMA_DEFINE }) == 0) {
         LOGE("[Schema][CheckMeta] Expect metafield SCHEMA_DEFINE but not find.");
         return -E_SCHEMA_PARSE_FAIL;
     }
-    type = metaFieldPathType.at(FieldPath{SchemaConstant::KEYWORD_SCHEMA_DEFINE});
+    type = metaFieldPathType.at(FieldPath { SchemaConstant::KEYWORD_SCHEMA_DEFINE });
     if (type != FieldType::INTERNAL_FIELD_OBJECT) { // LEAF_FIELD_OBJECT indicate an empty object which is not allowed
         LOGE("[Schema][CheckMeta] Expect SCHEMA_DEFINE type INTERNAL_OBJECT but %s.",
             SchemaUtils::FieldTypeString(type).c_str());
@@ -501,8 +501,8 @@ int SchemaObject::ParseCheckSchemaVersionMode(const JsonObject& inJsonObject)
 {
     // Note: it has been checked in CheckMetaFieldCountAndType that SCHEMA_VERSION field exists and its type is string.
     FieldValue versionValue;
-    int errCode = inJsonObject.GetFieldValueByFieldPath(FieldPath{SchemaConstant::KEYWORD_SCHEMA_VERSION},
-        versionValue);
+    int errCode =
+        inJsonObject.GetFieldValueByFieldPath(FieldPath { SchemaConstant::KEYWORD_SCHEMA_VERSION }, versionValue);
     if (errCode != E_OK) {
         return -E_INTERNAL_ERROR;
     }
@@ -514,7 +514,7 @@ int SchemaObject::ParseCheckSchemaVersionMode(const JsonObject& inJsonObject)
 
     // Note: it has been checked in CheckMetaFieldCountAndType that SCHEMA_MODE field exists and its type is string.
     FieldValue modeValue;
-    errCode = inJsonObject.GetFieldValueByFieldPath(FieldPath{SchemaConstant::KEYWORD_SCHEMA_MODE}, modeValue);
+    errCode = inJsonObject.GetFieldValueByFieldPath(FieldPath { SchemaConstant::KEYWORD_SCHEMA_MODE }, modeValue);
     if (errCode != E_OK) {
         return -E_INTERNAL_ERROR;
     }
@@ -534,7 +534,7 @@ int SchemaObject::ParseCheckSchemaDefine(const JsonObject& inJsonObject)
     schemaDefine_.clear();
     // Note: it has been checked in CheckMetaFieldCountAndType that SCHEMA_DEFINE field exists and its type is
     // internal-object. Nest path refer to those field with type internal object that has sub field.
-    std::set<FieldPath> nestPathCurDepth{FieldPath{SchemaConstant::KEYWORD_SCHEMA_DEFINE}};
+    std::set<FieldPath> nestPathCurDepth { FieldPath { SchemaConstant::KEYWORD_SCHEMA_DEFINE } };
     uint32_t fieldNameCount = 0;
     for (uint32_t depth = 0; depth < SchemaConstant::SCHEMA_FEILD_PATH_DEPTH_MAX; depth++) {
         std::map<FieldPath, FieldType> subPathType;
@@ -545,7 +545,7 @@ int SchemaObject::ParseCheckSchemaDefine(const JsonObject& inJsonObject)
         }
         fieldNameCount += subPathType.size();
         nestPathCurDepth.clear(); // Clear it for collecting new nestPath
-        for (const auto &subField : subPathType) {
+        for (const auto& subField : subPathType) {
             SchemaAttribute attribute;
             errCode = CheckSchemaDefineItemDecideAttribute(inJsonObject, subField.first, subField.second, attribute);
             if (errCode != E_OK) {
@@ -578,8 +578,8 @@ int SchemaObject::ParseCheckSchemaDefine(const JsonObject& inJsonObject)
     return E_OK;
 }
 
-int SchemaObject::CheckSchemaDefineItemDecideAttribute(const JsonObject& inJsonObject, const FieldPath &inPath,
-    FieldType inType, SchemaAttribute &outAttr) const
+int SchemaObject::CheckSchemaDefineItemDecideAttribute(
+    const JsonObject& inJsonObject, const FieldPath& inPath, FieldType inType, SchemaAttribute& outAttr) const
 {
     // Note: inPath will never be an empty vector, internal logic guarantee it, see the caller logic
     if (inPath.empty()) { // Not Possible. Just For Clear CodeDEX.
@@ -615,11 +615,11 @@ int SchemaObject::CheckSchemaDefineItemDecideAttribute(const JsonObject& inJsonO
             LOGE("[Schema][CheckItemDecideAttr] Expect array empty but size=%u.", arraySize);
             return -E_SCHEMA_PARSE_FAIL;
         }
-        outAttr = SchemaAttribute{inType, false, false, false, FieldValue()};
+        outAttr = SchemaAttribute { inType, false, false, false, FieldValue() };
     } else if (inType == FieldType::LEAF_FIELD_OBJECT) {
-        outAttr = SchemaAttribute{inType, false, false, false, FieldValue()};
+        outAttr = SchemaAttribute { inType, false, false, false, FieldValue() };
     } else if (inType == FieldType::INTERNAL_FIELD_OBJECT) {
-        outAttr = SchemaAttribute{inType, false, false, false, FieldValue()}; // hasNotNull set false is OK for this
+        outAttr = SchemaAttribute { inType, false, false, false, FieldValue() }; // hasNotNull set false is OK for this
     } else {
         LOGE("[Schema][CheckItemDecideAttr] Unexpected FieldType=%s.", SchemaUtils::FieldTypeString(inType).c_str());
         return -E_SCHEMA_PARSE_FAIL;
@@ -632,15 +632,15 @@ int SchemaObject::ParseCheckSchemaIndexes(const JsonObject& inJsonObject)
     // Clear schemaIndexes_ to recover from a fail parse
     schemaIndexes_.clear();
     // No SCHEMA_INDEXES field is allowed
-    if (!inJsonObject.IsFieldPathExist(FieldPath{SchemaConstant::KEYWORD_SCHEMA_INDEXES})) {
+    if (!inJsonObject.IsFieldPathExist(FieldPath { SchemaConstant::KEYWORD_SCHEMA_INDEXES })) {
         LOGD("[Schema][ParseIndex] No SCHEMA_INDEXES Field.");
         return E_OK;
     }
     // The type of SCHEMA_INDEXES field has been checked in CheckMetaFieldCountAndType to be an array
     // If not all members of the array are string type or string-array, this call will return error
     std::vector<std::vector<std::string>> oriIndexArray;
-    int errCode = inJsonObject.GetArrayContentOfStringOrStringArray(FieldPath{SchemaConstant::KEYWORD_SCHEMA_INDEXES},
-        oriIndexArray);
+    int errCode = inJsonObject.GetArrayContentOfStringOrStringArray(
+        FieldPath { SchemaConstant::KEYWORD_SCHEMA_INDEXES }, oriIndexArray);
     if (errCode != E_OK) {
         LOGE("[Schema][ParseIndex] GetArrayContent Fail, errCode=%d.", errCode);
         return -E_SCHEMA_PARSE_FAIL;
@@ -649,7 +649,7 @@ int SchemaObject::ParseCheckSchemaIndexes(const JsonObject& inJsonObject)
         LOGE("[Schema][ParseIndex] Index(Ori) count=%zu exceed limitation.", oriIndexArray.size());
         return -E_SCHEMA_PARSE_FAIL;
     }
-    for (const auto &entry : oriIndexArray) {
+    for (const auto& entry : oriIndexArray) {
         errCode = ParseCheckEachIndexFromStringArray(entry);
         if (errCode != E_OK) {
             return errCode;
@@ -661,14 +661,14 @@ int SchemaObject::ParseCheckSchemaIndexes(const JsonObject& inJsonObject)
 int SchemaObject::ParseCheckSchemaSkipSize(const JsonObject& inJsonObject)
 {
     // No SCHEMA_SKIPSIZE field is allowed
-    if (!inJsonObject.IsFieldPathExist(FieldPath{SchemaConstant::KEYWORD_SCHEMA_SKIPSIZE})) {
+    if (!inJsonObject.IsFieldPathExist(FieldPath { SchemaConstant::KEYWORD_SCHEMA_SKIPSIZE })) {
         LOGD("[Schema][ParseSkipSize] No SCHEMA_SKIPSIZE Field.");
         return E_OK;
     }
     // The type of SCHEMA_SKIPSIZE field has been checked in CheckMetaFieldCountAndType to be an INTEGER
     FieldValue skipSizeValue;
-    int errCode = inJsonObject.GetFieldValueByFieldPath(FieldPath {SchemaConstant::KEYWORD_SCHEMA_SKIPSIZE},
-        skipSizeValue);
+    int errCode =
+        inJsonObject.GetFieldValueByFieldPath(FieldPath { SchemaConstant::KEYWORD_SCHEMA_SKIPSIZE }, skipSizeValue);
     if (errCode != E_OK) {
         return -E_INTERNAL_ERROR;
     }
@@ -681,12 +681,12 @@ int SchemaObject::ParseCheckSchemaSkipSize(const JsonObject& inJsonObject)
     return E_OK;
 }
 
-int SchemaObject::ParseCheckEachIndexFromStringArray(const std::vector<std::string> &inStrArray)
+int SchemaObject::ParseCheckEachIndexFromStringArray(const std::vector<std::string>& inStrArray)
 {
     std::vector<FieldPath> indexPathVec;
     std::set<FieldPath> indexPathSet;
     // Parse each indexFieldPathString and check duplication
-    for (const auto &eachPathStr : inStrArray) {
+    for (const auto& eachPathStr : inStrArray) {
         FieldPath eachPath;
         int errCode = SchemaUtils::ParseAndCheckFieldPath(eachPathStr, eachPath);
         if (errCode != E_OK) {
@@ -708,7 +708,7 @@ int SchemaObject::ParseCheckEachIndexFromStringArray(const std::vector<std::stri
         return -E_INTERNAL_ERROR;
     }
     // Check indexDefine duplication, Use Sort-Column(the first fieldPath in index) as the indexName.
-    const IndexName &indexName = indexPathVec.front();
+    const IndexName& indexName = indexPathVec.front();
     if (schemaIndexes_.count(indexName) != 0) {
         LOGE("[Schema][ParseEachIndex] IndexName Already Defined.");
         return -E_SCHEMA_PARSE_FAIL;
@@ -717,9 +717,9 @@ int SchemaObject::ParseCheckEachIndexFromStringArray(const std::vector<std::stri
     return CheckFieldPathIndexableThenSave(indexPathVec, schemaIndexes_[indexName]);
 }
 
-int SchemaObject::CheckFieldPathIndexableThenSave(const std::vector<FieldPath> &inPathVec, IndexInfo &infoToSave)
+int SchemaObject::CheckFieldPathIndexableThenSave(const std::vector<FieldPath>& inPathVec, IndexInfo& infoToSave)
 {
-    for (const auto &eachPath : inPathVec) {
+    for (const auto& eachPath : inPathVec) {
         // Previous logic guarantee eachPath.size greater than zero
         uint32_t depth = eachPath.size() - 1; // minus 1 to change depth count from zero
         if (schemaDefine_.count(depth) == 0) {
@@ -735,12 +735,12 @@ int SchemaObject::CheckFieldPathIndexableThenSave(const std::vector<FieldPath> &
             return -E_SCHEMA_PARSE_FAIL;
         }
         // Save this indexField to indexInfo
-        infoToSave.push_back({eachPath, schemaDefine_[depth][eachPath].type});
+        infoToSave.push_back({ eachPath, schemaDefine_[depth][eachPath].type });
     }
     return E_OK;
 }
 
-int SchemaObject::CompareSchemaVersionMode(const SchemaObject &newSchema) const
+int SchemaObject::CompareSchemaVersionMode(const SchemaObject& newSchema) const
 {
     if (schemaVersion_ != newSchema.schemaVersion_) {
         LOGE("[Schema][CompareVerMode] OldVer=%s mismatch newVer=%s.", schemaVersion_.c_str(),
@@ -751,8 +751,8 @@ int SchemaObject::CompareSchemaVersionMode(const SchemaObject &newSchema) const
     // Only Json-Schema need to compare mode
     if (schemaType_ == SchemaType::JSON && schemaMode_ != newSchema.schemaMode_) {
         static std::map<SchemaMode, std::string> modeMapString = {
-            {SchemaMode::STRICT, "STRICT"},
-            {SchemaMode::COMPATIBLE, "COMPATIBLE"},
+            { SchemaMode::STRICT, "STRICT" },
+            { SchemaMode::COMPATIBLE, "COMPATIBLE" },
         };
         LOGE("[Schema][CompareVerMode] OldMode=%s mismatch newMode=%s.", modeMapString[schemaMode_].c_str(),
             modeMapString[newSchema.schemaMode_].c_str());
@@ -762,7 +762,7 @@ int SchemaObject::CompareSchemaVersionMode(const SchemaObject &newSchema) const
     return -E_SCHEMA_EQUAL_EXACTLY;
 }
 
-int SchemaObject::CompareSchemaSkipSize(const SchemaObject &newSchema) const
+int SchemaObject::CompareSchemaSkipSize(const SchemaObject& newSchema) const
 {
     if (schemaSkipSize_ != newSchema.schemaSkipSize_) {
         LOGE("[Schema][CompareSkipSize] OldSkip=%u mismatch newSkip=%u.", schemaSkipSize_, newSchema.schemaSkipSize_);
@@ -772,14 +772,14 @@ int SchemaObject::CompareSchemaSkipSize(const SchemaObject &newSchema) const
     return -E_SCHEMA_EQUAL_EXACTLY;
 }
 
-int SchemaObject::CompareSchemaDefine(const SchemaObject &newSchema) const
+int SchemaObject::CompareSchemaDefine(const SchemaObject& newSchema) const
 {
     bool isEqualExactly = true;
     for (uint32_t depth = 0; depth < SchemaConstant::SCHEMA_FEILD_PATH_DEPTH_MAX; depth++) {
         SchemaDefine emptyDefine;
-        const SchemaDefine &defineInOldSchema =
+        const SchemaDefine& defineInOldSchema =
             (schemaDefine_.count(depth) == 0 ? emptyDefine : schemaDefine_.at(depth));
-        const SchemaDefine &defineInNewSchema =
+        const SchemaDefine& defineInNewSchema =
             (newSchema.schemaDefine_.count(depth) == 0 ? emptyDefine : newSchema.schemaDefine_.at(depth));
 
         // No define at this depth for both schema
@@ -813,16 +813,16 @@ int SchemaObject::CompareSchemaDefine(const SchemaObject &newSchema) const
 }
 
 namespace {
-inline bool IsExtraFieldConformToCompatibility(const SchemaAttribute &inAttr)
+inline bool IsExtraFieldConformToCompatibility(const SchemaAttribute& inAttr)
 {
     return (!inAttr.hasNotNullConstraint || inAttr.hasDefaultValue);
 }
-}
+} // namespace
 
-int SchemaObject::CompareSchemaDefineByDepth(const SchemaDefine &oldDefine, const SchemaDefine &newDefine) const
+int SchemaObject::CompareSchemaDefineByDepth(const SchemaDefine& oldDefine, const SchemaDefine& newDefine) const
 {
     // Looking for incompatible : new define should at least contain all field the old define hold
-    for (auto &entry : oldDefine) {
+    for (auto& entry : oldDefine) {
         if (newDefine.count(entry.first) == 0) {
             LOGE("[Schema][CompareDefineDepth] fieldpath not found in new schema.");
             return -E_SCHEMA_UNEQUAL_INCOMPATIBLE;
@@ -835,7 +835,7 @@ int SchemaObject::CompareSchemaDefineByDepth(const SchemaDefine &oldDefine, cons
         }
     }
     // Looking for incompatible : the extra field in new schema should has default or can be null
-    for (auto &entry : newDefine) {
+    for (auto& entry : newDefine) {
         if (oldDefine.count(entry.first) != 0) {
             continue;
         }
@@ -848,7 +848,7 @@ int SchemaObject::CompareSchemaDefineByDepth(const SchemaDefine &oldDefine, cons
     return -E_SCHEMA_EQUAL_EXACTLY;
 }
 
-int SchemaObject::CompareSchemaAttribute(const SchemaAttribute &oldAttr, const SchemaAttribute &newAttr) const
+int SchemaObject::CompareSchemaAttribute(const SchemaAttribute& oldAttr, const SchemaAttribute& newAttr) const
 {
     if (oldAttr.type != newAttr.type) {
         // The exceptional case is that the field type changed from the leaf_object to internal_object,
@@ -889,11 +889,11 @@ int SchemaObject::CompareSchemaAttribute(const SchemaAttribute &oldAttr, const S
 namespace {
 inline bool IsDoubleBinaryEqual(double left, double right)
 {
-    return *(reinterpret_cast<uint64_t *>(&left)) == *(reinterpret_cast<uint64_t *>(&right));
+    return *(reinterpret_cast<uint64_t*>(&left)) == *(reinterpret_cast<uint64_t*>(&right));
 }
-}
+} // namespace
 
-int SchemaObject::CompareSchemaDefaultValue(const SchemaAttribute &oldAttr, const SchemaAttribute &newAttr) const
+int SchemaObject::CompareSchemaDefaultValue(const SchemaAttribute& oldAttr, const SchemaAttribute& newAttr) const
 {
     // Value type has been check equal for both attribute in the caller
     if (oldAttr.type == FieldType::LEAF_FIELD_BOOL) {
@@ -935,30 +935,30 @@ int SchemaObject::CompareSchemaDefaultValue(const SchemaAttribute &oldAttr, cons
 }
 
 namespace {
-inline void ClearIndexDifference(IndexDifference &indexDiffer)
+inline void ClearIndexDifference(IndexDifference& indexDiffer)
 {
     indexDiffer.change.clear();
     indexDiffer.increase.clear();
     indexDiffer.decrease.clear();
 }
 
-inline bool IsIndexInfoExactlyEqual(const IndexInfo &leftInfo, const IndexInfo &rightInfo)
+inline bool IsIndexInfoExactlyEqual(const IndexInfo& leftInfo, const IndexInfo& rightInfo)
 {
     // Exactly equal require count, order and type of each indexField in the index be the same
     return leftInfo == rightInfo;
 }
 
-inline bool IsSchemaIndexesExactlyEqual(const IndexDifference &indexDiffer)
+inline bool IsSchemaIndexesExactlyEqual(const IndexDifference& indexDiffer)
 {
     return (indexDiffer.change.empty() && indexDiffer.increase.empty() && indexDiffer.decrease.empty());
 }
-}
+} // namespace
 
-int SchemaObject::CompareSchemaIndexes(const SchemaObject &newSchema, IndexDifference &indexDiffer) const
+int SchemaObject::CompareSchemaIndexes(const SchemaObject& newSchema, IndexDifference& indexDiffer) const
 {
     ClearIndexDifference(indexDiffer);
     // Find the increase and change index
-    for (const auto &entry : newSchema.schemaIndexes_) {
+    for (const auto& entry : newSchema.schemaIndexes_) {
         if (schemaIndexes_.count(entry.first) == 0) {
             LOGD("[Schema][CompareIndex] Increase indexName.");
             indexDiffer.increase[entry.first] = entry.second;
@@ -971,7 +971,7 @@ int SchemaObject::CompareSchemaIndexes(const SchemaObject &newSchema, IndexDiffe
         }
     }
     // Find the decrease index
-    for (const auto &entry : schemaIndexes_) {
+    for (const auto& entry : schemaIndexes_) {
         if (newSchema.schemaIndexes_.count(entry.first) == 0) {
             LOGD("[Schema][CompareIndex] Decrease indexName.");
             indexDiffer.decrease.insert(entry.first);
@@ -989,14 +989,12 @@ int CheckValueItemNumericType(FieldType typeInValue, FieldType typeInSchema)
             return -E_VALUE_MISMATCH_FEILD_TYPE;
         }
     } else if (typeInValue == FieldType::LEAF_FIELD_LONG) {
-        if (typeInSchema != FieldType::LEAF_FIELD_LONG &&
-            typeInSchema != FieldType::LEAF_FIELD_DOUBLE) {
+        if (typeInSchema != FieldType::LEAF_FIELD_LONG && typeInSchema != FieldType::LEAF_FIELD_DOUBLE) {
             return -E_VALUE_MISMATCH_FEILD_TYPE;
         }
     } else {
         // LEAF_FIELD_INTEGER
-        if (typeInSchema != FieldType::LEAF_FIELD_INTEGER &&
-            typeInSchema != FieldType::LEAF_FIELD_LONG &&
+        if (typeInSchema != FieldType::LEAF_FIELD_INTEGER && typeInSchema != FieldType::LEAF_FIELD_LONG &&
             typeInSchema != FieldType::LEAF_FIELD_DOUBLE) {
             return -E_VALUE_MISMATCH_FEILD_TYPE;
         }
@@ -1006,8 +1004,7 @@ int CheckValueItemNumericType(FieldType typeInValue, FieldType typeInSchema)
 
 inline bool IsTypeMustBeExactlyEqualBetweenSchemaAndValue(FieldType inType)
 {
-    return (inType == FieldType::LEAF_FIELD_BOOL ||
-            inType == FieldType::LEAF_FIELD_STRING ||
+    return (inType == FieldType::LEAF_FIELD_BOOL || inType == FieldType::LEAF_FIELD_STRING ||
             inType == FieldType::LEAF_FIELD_ARRAY);
 }
 
@@ -1017,7 +1014,7 @@ inline bool IsObjectType(FieldType inType)
 }
 
 // Check in the value-view for convenience
-int CheckValueItem(const SchemaAttribute &refAttr, FieldType typeInValue)
+int CheckValueItem(const SchemaAttribute& refAttr, FieldType typeInValue)
 {
     FieldType typeInSchema = refAttr.type;
     if (typeInSchema == FieldType::LEAF_FIELD_NULL) { // Unlikely
@@ -1052,14 +1049,14 @@ int CheckValueItem(const SchemaAttribute &refAttr, FieldType typeInValue)
     return CheckValueItemNumericType(typeInValue, typeInSchema);
 }
 
-inline bool IsLackingFieldViolateNotNullConstraint(const SchemaAttribute &refAttr)
+inline bool IsLackingFieldViolateNotNullConstraint(const SchemaAttribute& refAttr)
 {
     return (refAttr.hasNotNullConstraint && !refAttr.hasDefaultValue);
 }
 
 // Function only for split big function
-int CheckValueBySchemaItem(const std::pair<FieldPath, SchemaAttribute> &schemaItem,
-    const std::map<FieldPath, FieldType> &subPathType, std::set<FieldPath> &lackingPaths)
+int CheckValueBySchemaItem(const std::pair<FieldPath, SchemaAttribute>& schemaItem,
+    const std::map<FieldPath, FieldType>& subPathType, std::set<FieldPath>& lackingPaths)
 {
     if (subPathType.count(schemaItem.first) == 0) { // Value do not contain this field
         if (IsLackingFieldViolateNotNullConstraint(schemaItem.second)) {
@@ -1072,18 +1069,18 @@ int CheckValueBySchemaItem(const std::pair<FieldPath, SchemaAttribute> &schemaIt
     return CheckValueItem(schemaItem.second, subPathType.at(schemaItem.first));
 }
 
-inline std::string ValueFieldType(const std::map<FieldPath, FieldType> &subPathType, const FieldPath &inPath)
+inline std::string ValueFieldType(const std::map<FieldPath, FieldType>& subPathType, const FieldPath& inPath)
 {
     if (subPathType.count(inPath) == 0) {
         return "NotExist";
     }
     return SchemaUtils::FieldTypeString(subPathType.at(inPath));
 }
-}
+} // namespace
 
-int SchemaObject::CheckValue(const ValueObject &inValue, std::set<FieldPath> &lackingPaths) const
+int SchemaObject::CheckValue(const ValueObject& inValue, std::set<FieldPath>& lackingPaths) const
 {
-    std::set<FieldPath> nestPathCurDepth{FieldPath()}; // Empty path represent root path
+    std::set<FieldPath> nestPathCurDepth { FieldPath() }; // Empty path represent root path
     for (uint32_t depth = 0; depth < SchemaConstant::SCHEMA_FEILD_PATH_DEPTH_MAX; depth++) {
         if (schemaDefine_.count(depth) == 0 || schemaDefine_.at(depth).empty()) { // No schema define in this depth
             break;
@@ -1098,24 +1095,23 @@ int SchemaObject::CheckValue(const ValueObject &inValue, std::set<FieldPath> &la
         nestPathCurDepth.clear(); // Clear it for collecting new nestPath
 
         if (schemaMode_ == SchemaMode::STRICT) {
-            bool hasUndefined = std::any_of(subPathType.begin(), subPathType.end(), [this, depth] (const auto &it) {
-                return (schemaDefine_.at(depth).count(it.first) == 0);
-            });
+            bool hasUndefined = std::any_of(subPathType.begin(), subPathType.end(),
+                [this, depth](const auto& it) { return (schemaDefine_.at(depth).count(it.first) == 0); });
             if (hasUndefined) {
                 LOGE("[Schema][CheckValue] Undefined field in STRICT mode");
                 return -E_VALUE_MISMATCH_FEILD_COUNT; // Value contain more field than schema
             }
         }
 
-        for (const auto &schemaItem : schemaDefine_.at(depth)) { // Check each field define in schema
+        for (const auto& schemaItem : schemaDefine_.at(depth)) { // Check each field define in schema
             if (schemaItem.second.type == FieldType::INTERNAL_FIELD_OBJECT) {
                 nestPathCurDepth.insert(schemaItem.first); // This field has subfield in schema
             }
             errCode = CheckValueBySchemaItem(schemaItem, subPathType, lackingPaths);
             if (errCode != -E_VALUE_MATCH) {
                 LOGE("[Schema][CheckValue] Schema{NotNull=%d,Default=%d,Type=%s}, Value{Type=%s}, errCode=%d.",
-                    schemaItem.second.hasNotNullConstraint,
-                    schemaItem.second.hasDefaultValue, SchemaUtils::FieldTypeString(schemaItem.second.type).c_str(),
+                    schemaItem.second.hasNotNullConstraint, schemaItem.second.hasDefaultValue,
+                    SchemaUtils::FieldTypeString(schemaItem.second.type).c_str(),
                     ValueFieldType(subPathType, schemaItem.first).c_str(), errCode);
                 return errCode;
             }
@@ -1124,12 +1120,12 @@ int SchemaObject::CheckValue(const ValueObject &inValue, std::set<FieldPath> &la
     return -E_VALUE_MATCH;
 }
 
-int SchemaObject::AmendValueIfNeed(ValueObject &inValue, const std::set<FieldPath> &lackingPaths, bool &amended) const
+int SchemaObject::AmendValueIfNeed(ValueObject& inValue, const std::set<FieldPath>& lackingPaths, bool& amended) const
 {
-    for (const auto &eachLackingPath : lackingPaths) {
+    for (const auto& eachLackingPath : lackingPaths) {
         // Note: The upper code logic guarantee that eachLackingPath won't be empty and must exist in schemaDefine_
         uint32_t depth = eachLackingPath.size() - 1; // Depth count from zero
-        const SchemaAttribute &lackingPathAttr = schemaDefine_.at(depth).at(eachLackingPath);
+        const SchemaAttribute& lackingPathAttr = schemaDefine_.at(depth).at(eachLackingPath);
         // If no default value, just ignore this lackingPath
         if (!lackingPathAttr.hasDefaultValue) {
             continue;

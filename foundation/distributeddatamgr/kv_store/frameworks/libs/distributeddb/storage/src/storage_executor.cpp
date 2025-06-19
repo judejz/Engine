@@ -18,13 +18,9 @@
 #include "db_errno.h"
 
 namespace DistributedDB {
-StorageExecutor::StorageExecutor(bool writable)
-    : writable_(writable),
-      isCorrupted_(false)
-{}
+StorageExecutor::StorageExecutor(bool writable) : writable_(writable), isCorrupted_(false) {}
 
-StorageExecutor::~StorageExecutor()
-{}
+StorageExecutor::~StorageExecutor() {}
 
 bool StorageExecutor::GetWritable() const
 {

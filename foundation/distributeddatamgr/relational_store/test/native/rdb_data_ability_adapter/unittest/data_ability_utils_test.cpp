@@ -37,18 +37,10 @@ public:
     void TearDown();
 };
 
-void DataAbilityUtilsTest::SetUpTestCase(void)
-{
-}
-void DataAbilityUtilsTest::TearDownTestCase(void)
-{
-}
-void DataAbilityUtilsTest::SetUp(void)
-{
-}
-void DataAbilityUtilsTest::TearDown(void)
-{
-}
+void DataAbilityUtilsTest::SetUpTestCase(void) {}
+void DataAbilityUtilsTest::TearDownTestCase(void) {}
+void DataAbilityUtilsTest::SetUp(void) {}
+void DataAbilityUtilsTest::TearDown(void) {}
 
 /* *
  * @tc.name: DataAbilityUtilsTest_001
@@ -111,7 +103,7 @@ HWTEST_F(DataAbilityUtilsTest, DataAbilityUtilsTest_001, TestSize.Level1)
 HWTEST_F(DataAbilityUtilsTest, DataAbilityUtilsTest_002, TestSize.Level1)
 {
     std::string order = "age";
-    auto *predicates = new DataAbilityPredicates();
+    auto* predicates = new DataAbilityPredicates();
     predicates->EqualTo("name", "Tom")->OrderByDesc("id")->Limit(2);
     predicates->SetOrder(order);
     predicates->Distinct();

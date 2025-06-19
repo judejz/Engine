@@ -22,33 +22,31 @@ namespace OHOS {
 namespace AAFwk {
 class Char final : public Object, public IChar {
 public:
-    inline Char(zchar value) : value_(value)
-    {}
+    inline Char(zchar value) : value_(value) {}
 
-    inline ~Char()
-    {}
+    inline ~Char() {}
 
     IINTERFACE_DECL();
 
-    ErrCode GetValue(zchar &value) override; /* [out] */
+    ErrCode GetValue(zchar& value) override; /* [out] */
 
-    bool Equals(IObject &other) override; /* [in] */
+    bool Equals(IObject& other) override; /* [in] */
 
     std::string ToString() override;
 
     static sptr<IChar> Box(zchar value); /* [in] */
 
-    static zchar Unbox(IChar *object); /* [in] */
+    static zchar Unbox(IChar* object); /* [in] */
 
-    static sptr<IChar> Parse(const std::string &str); /* [in] */
+    static sptr<IChar> Parse(const std::string& str); /* [in] */
 
     static int GetByteSize(zchar c); /* [in] */
 
-    static void WriteUTF8Bytes(char *dst, /* [in] */
+    static void WriteUTF8Bytes(char* dst, /* [in] */
         zchar c,                          /* [in] */
         int size);                        /* [in] */
 
-    static zchar GetChar(const std::string &str, /* [in] */
+    static zchar GetChar(const std::string& str, /* [in] */
         int index);                              /* [in] */
 
     static constexpr char SIGNATURE = 'C';
@@ -56,8 +54,8 @@ public:
     static constexpr zchar INVALID_CHAR = 0x110000;
 
 private:
-    static zchar GetCharInternal(const unsigned char *cur, /* [in] */
-        int &size);                                        /* [in] */
+    static zchar GetCharInternal(const unsigned char* cur, /* [in] */
+        int& size);                                        /* [in] */
 
     static constexpr int MIN_CODE_POINT = 0x000000;
     static constexpr int MAX_CODE_POINT = 0x10FFFF;
@@ -79,11 +77,11 @@ private:
     // (c0-df)(80-bf) 11bit -> 110yyyyx 10xxxxxx, bit mask is 0x000000C0
     // (e0-ef)(80-bf)(80-bf) 16bit -> 1110yyyy 10yxxxxx 10xxxxxx, bit mask is 0x000000E0
     // (f0-f7)(80-bf)(80-bf)(80-bf) 21bit -> 11110yyy 10yyxxxx 10xxxxxx 10xxxxxx, bit mask is 0x000000F0
-    static constexpr zchar FIRST_BYTE_MARK[] = {0x00000000, 0x00000000, 0x000000C0, 0x000000E0, 0x000000F0};
+    static constexpr zchar FIRST_BYTE_MARK[] = { 0x00000000, 0x00000000, 0x000000C0, 0x000000E0, 0x000000F0 };
 
     zchar value_;
 };
-}  // namespace AAFwk
-}  // namespace OHOS
+} // namespace AAFwk
+} // namespace OHOS
 
 #endif

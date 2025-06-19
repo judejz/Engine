@@ -36,7 +36,7 @@ constexpr auto INPUT_DEVICES_PATH = "/dev/input/";
 
 auto SystemError()
 {
-    return std::error_code{errno, std::system_category()};
+    return std::error_code { errno, std::system_category() };
 }
 } // namespace
 
@@ -59,7 +59,7 @@ bool HotplugDetector::Init(const callback& addFunc, const callback& removeFunc)
     addFunc_ = addFunc;
     removeFunc_ = removeFunc;
 
-    auto fd = UniqueFd{inotify_init1(IN_CLOEXEC)};
+    auto fd = UniqueFd { inotify_init1(IN_CLOEXEC) };
     if (fd < 0) {
         MMI_HILOGE("Failed to initialize inotify. Error:%{public}s.", SystemError().message().c_str());
         return false;
@@ -89,7 +89,7 @@ bool HotplugDetector::Scan() const
         if (entry->d_name == "."s || entry->d_name == ".."s) {
             continue;
         }
-        addFunc_(std::string{INPUT_DEVICES_PATH} + entry->d_name);
+        addFunc_(std::string { INPUT_DEVICES_PATH } + entry->d_name);
     }
     closedir(dir);
     return true;
@@ -115,7 +115,7 @@ void HotplugDetector::OnEvent() const
     for (int32_t pos = 0; res > EVSIZE;) {
         std::copy_n(event_buf + pos, sizeof(event), reinterpret_cast<std::byte*>(&event));
         if (event.len != 0) {
-            auto path = INPUT_DEVICES_PATH + std::string{reinterpret_cast<char*>(event_buf + pos + sizeof(event))};
+            auto path = INPUT_DEVICES_PATH + std::string { reinterpret_cast<char*>(event_buf + pos + sizeof(event)) };
             if (event.mask & IN_CREATE) {
                 addFunc_(path);
             } else {

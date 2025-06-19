@@ -26,9 +26,9 @@
 #undef LOG_DOMAIN
 #define LOG_DOMAIN 0xD002B12
 #ifndef OHOS_DEBUG
-#define DECORATOR_HILOG(op, fmt, args...) \
-    do {                                  \
-        op(LOG_CORE, "[%{public}s]" fmt, __FUNCTION__, ##args);        \
+#define DECORATOR_HILOG(op, fmt, args...)                       \
+    do {                                                        \
+        op(LOG_CORE, "[%{public}s]" fmt, __FUNCTION__, ##args); \
     } while (0)
 #else
 #define DECORATOR_HILOG(op, fmt, args...)                                                \
@@ -49,53 +49,55 @@
 #define AUDIO_ERR (-3)
 #define AUDIO_PERMISSION_DENIED (-4)
 
-#define CHECK_AND_RETURN_RET_LOG(cond, ret, fmt, ...)  \
-    do {                                               \
-        if (!(cond)) {                                 \
-            AUDIO_ERR_LOG(fmt, ##__VA_ARGS__);         \
-            return ret;                                \
-        }                                              \
+#define CHECK_AND_RETURN_RET_LOG(cond, ret, fmt, ...) \
+    do {                                              \
+        if (!(cond)) {                                \
+            AUDIO_ERR_LOG(fmt, ##__VA_ARGS__);        \
+            return ret;                               \
+        }                                             \
     } while (0)
 
-#define CHECK_AND_RETURN_LOG(cond, fmt, ...)           \
-    do {                                               \
-        if (!(cond)) {                                 \
-            AUDIO_ERR_LOG(fmt, ##__VA_ARGS__);         \
-            return;                                    \
-        }                                              \
+#define CHECK_AND_RETURN_LOG(cond, fmt, ...)   \
+    do {                                       \
+        if (!(cond)) {                         \
+            AUDIO_ERR_LOG(fmt, ##__VA_ARGS__); \
+            return;                            \
+        }                                      \
     } while (0)
 
-#define CHECK_AND_BREAK_LOG(cond, fmt, ...)            \
-    if (1) {                                           \
-        if (!(cond)) {                                 \
-            AUDIO_ERR_LOG(fmt, ##__VA_ARGS__);         \
-            break;                                     \
-        }                                              \
-    } else void (0)
+#define CHECK_AND_BREAK_LOG(cond, fmt, ...)    \
+    if (1) {                                   \
+        if (!(cond)) {                         \
+            AUDIO_ERR_LOG(fmt, ##__VA_ARGS__); \
+            break;                             \
+        }                                      \
+    } else                                     \
+        void(0)
 
-#define CHECK_AND_RETURN_RET(cond, ret, ...)           \
-    do {                                               \
-        if (!(cond)) {                                 \
-            return ret;                                \
-        }                                              \
+#define CHECK_AND_RETURN_RET(cond, ret, ...) \
+    do {                                     \
+        if (!(cond)) {                       \
+            return ret;                      \
+        }                                    \
     } while (0)
 
-#define CHECK_AND_CONTINUE_LOG(cond, fmt, ...)         \
-    if (1) {                                           \
-        if (!(cond)) {                                 \
-            AUDIO_DEBUG_LOG(fmt, ##__VA_ARGS__);       \
-            continue;                                  \
-        }                                              \
-    } else void (0)
+#define CHECK_AND_CONTINUE_LOG(cond, fmt, ...)   \
+    if (1) {                                     \
+        if (!(cond)) {                           \
+            AUDIO_DEBUG_LOG(fmt, ##__VA_ARGS__); \
+            continue;                            \
+        }                                        \
+    } else                                       \
+        void(0)
 
 #ifndef OHOS_DEBUG
-#define DECORATOR_PRERELEASE_HILOG(op, fmt, args...) \
-    do {                                  \
-        op(LOG_ONLY_PRERELEASE, "[%{public}s]" fmt, __FUNCTION__, ##args);        \
+#define DECORATOR_PRERELEASE_HILOG(op, fmt, args...)                       \
+    do {                                                                   \
+        op(LOG_ONLY_PRERELEASE, "[%{public}s]" fmt, __FUNCTION__, ##args); \
     } while (0)
 #else
 #define DECORATOR_PRERELEASE_HILOG(op, fmt, args...)                                                \
-    do {                                                                                 \
+    do {                                                                                            \
         op(LOG_ONLY_PRERELEASE, "{%s()-%s:%d} " fmt, __FUNCTION__, __FILENAME__, __LINE__, ##args); \
     } while (0)
 #endif
@@ -106,35 +108,37 @@
 #define AUDIO_PRERELEASE_LOGI(fmt, ...) DECORATOR_PRERELEASE_HILOG(HILOG_INFO, fmt, ##__VA_ARGS__)
 #define AUDIO_PRERELEASE_LOGF(fmt, ...) DECORATOR_PRERELEASE_HILOG(HILOG_FATAL, fmt, ##__VA_ARGS__)
 
-#define CHECK_AND_RETURN_RET_PRELOG(cond, ret, fmt, ...)  \
-    do {                                                  \
-        if (!(cond)) {                                    \
-            AUDIO_PRERELEASE_LOGE(fmt, ##__VA_ARGS__);    \
-            return ret;                                   \
-        }                                                 \
+#define CHECK_AND_RETURN_RET_PRELOG(cond, ret, fmt, ...) \
+    do {                                                 \
+        if (!(cond)) {                                   \
+            AUDIO_PRERELEASE_LOGE(fmt, ##__VA_ARGS__);   \
+            return ret;                                  \
+        }                                                \
     } while (0)
 
-#define CHECK_AND_RETURN_PRELOG(cond, fmt, ...)           \
-    do {                                                  \
-        if (!(cond)) {                                    \
-            AUDIO_PRERELEASE_LOGE(fmt, ##__VA_ARGS__);    \
-            return;                                       \
-        }                                                 \
+#define CHECK_AND_RETURN_PRELOG(cond, fmt, ...)        \
+    do {                                               \
+        if (!(cond)) {                                 \
+            AUDIO_PRERELEASE_LOGE(fmt, ##__VA_ARGS__); \
+            return;                                    \
+        }                                              \
     } while (0)
 
-#define CHECK_AND_BREAK_PRELOG(cond, fmt, ...)            \
-    if (1) {                                              \
-        if (!(cond)) {                                    \
-            AUDIO_PRERELEASE_LOGE(fmt, ##__VA_ARGS__);    \
-            break;                                        \
-        }                                                 \
-    } else void (0)
+#define CHECK_AND_BREAK_PRELOG(cond, fmt, ...)         \
+    if (1) {                                           \
+        if (!(cond)) {                                 \
+            AUDIO_PRERELEASE_LOGE(fmt, ##__VA_ARGS__); \
+            break;                                     \
+        }                                              \
+    } else                                             \
+        void(0)
 
-#define CHECK_AND_CONTINUE_PRELOG(cond, fmt, ...)         \
-    if (1) {                                              \
-        if (!(cond)) {                                    \
-            AUDIO_PRERELEASE_LOGD(fmt, ##__VA_ARGS__);    \
-            continue;                                     \
-        }                                                 \
-    } else void (0)
+#define CHECK_AND_CONTINUE_PRELOG(cond, fmt, ...)      \
+    if (1) {                                           \
+        if (!(cond)) {                                 \
+            AUDIO_PRERELEASE_LOGD(fmt, ##__VA_ARGS__); \
+            continue;                                  \
+        }                                              \
+    } else                                             \
+        void(0)
 #endif // OHOS_AUDIO_LOG_H

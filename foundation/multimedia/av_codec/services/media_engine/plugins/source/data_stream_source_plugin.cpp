@@ -30,14 +30,14 @@ namespace Media {
 namespace Plugin {
 namespace DataStreamSource {
 namespace {
-    constexpr uint32_t INIT_MEM_CNT = 10;
-    constexpr int32_t MEM_SIZE = 10240;
-    constexpr uint32_t MAX_MEM_CNT = 10 * 1024;
-    constexpr size_t DEFAULT_PREDOWNLOAD_SIZE_BYTE = 10 * 1024 * 1024;
-    constexpr uint32_t DEFAULT_RETRY_TIMES = 20;
-    constexpr uint32_t READ_AGAIN_RETRY_TIME = 100;
-    constexpr uint32_t READ_ERROR_RETRY_TIME = 50;
-}
+constexpr uint32_t INIT_MEM_CNT = 10;
+constexpr int32_t MEM_SIZE = 10240;
+constexpr uint32_t MAX_MEM_CNT = 10 * 1024;
+constexpr size_t DEFAULT_PREDOWNLOAD_SIZE_BYTE = 10 * 1024 * 1024;
+constexpr uint32_t DEFAULT_RETRY_TIMES = 20;
+constexpr uint32_t READ_AGAIN_RETRY_TIME = 100;
+constexpr uint32_t READ_ERROR_RETRY_TIME = 50;
+} // namespace
 std::shared_ptr<Plugins::SourcePlugin> DataStreamSourcePluginCreator(const std::string& name)
 {
     return std::make_shared<DataStreamSourcePlugin>(name);
@@ -51,7 +51,7 @@ Status DataStreamSourceRegister(const std::shared_ptr<Plugins::Register>& reg)
     definition.rank = 100; // 100: max rank
     Plugins::Capability capability;
     capability.AppendFixedKey<std::vector<Plugins::ProtocolType>>(
-        Tag::MEDIA_PROTOCOL_TYPE, {Plugins::ProtocolType::STREAM});
+        Tag::MEDIA_PROTOCOL_TYPE, { Plugins::ProtocolType::STREAM });
     definition.AddInCaps(capability);
     definition.SetCreator(DataStreamSourcePluginCreator);
     return reg->AddPlugin(definition);
@@ -59,8 +59,7 @@ Status DataStreamSourceRegister(const std::shared_ptr<Plugins::Register>& reg)
 
 PLUGIN_DEFINITION(DataStreamSource, Plugins::LicenseType::APACHE_V2, DataStreamSourceRegister, [] {});
 
-DataStreamSourcePlugin::DataStreamSourcePlugin(std::string name)
-    : SourcePlugin(std::move(name))
+DataStreamSourcePlugin::DataStreamSourcePlugin(std::string name) : SourcePlugin(std::move(name))
 {
     MEDIA_LOG_D("ctor called");
     pool_ = std::make_shared<AVSharedMemoryPool>("pool");
@@ -99,8 +98,8 @@ std::shared_ptr<Plugins::Buffer> DataStreamSourcePlugin::WrapAVSharedMemory(
     const std::shared_ptr<AVSharedMemory>& avSharedMemory, int32_t realLen)
 {
     std::shared_ptr<Plugins::Buffer> buffer = std::make_shared<Plugins::Buffer>();
-    std::shared_ptr<uint8_t> address = std::shared_ptr<uint8_t>(avSharedMemory->GetBase(),
-                                                                [avSharedMemory](uint8_t* ptr) { ptr = nullptr; });
+    std::shared_ptr<uint8_t> address =
+        std::shared_ptr<uint8_t>(avSharedMemory->GetBase(), [avSharedMemory](uint8_t* ptr) { ptr = nullptr; });
     buffer->WrapMemoryPtr(address, avSharedMemory->GetSize(), realLen);
     return buffer;
 }
@@ -132,8 +131,8 @@ void DataStreamSourcePlugin::ResetPool()
 
 Status DataStreamSourcePlugin::Read(std::shared_ptr<Plugins::Buffer>& buffer, uint64_t offset, size_t expectedLen)
 {
-    MEDIA_LOG_D("Read, offset: " PUBLIC_LOG_D64 ", expectedLen: " PUBLIC_LOG_ZU ", seekable: " PUBLIC_LOG_D32,
-        offset, expectedLen, seekable_);
+    MEDIA_LOG_D("Read, offset: " PUBLIC_LOG_D64 ", expectedLen: " PUBLIC_LOG_ZU ", seekable: " PUBLIC_LOG_D32, offset,
+        expectedLen, seekable_);
     std::shared_ptr<AVSharedMemory> memory = GetMemory();
     FALSE_RETURN_V_MSG(memory != nullptr, Status::ERROR_NO_MEMORY, "allocate memory failed!");
     int32_t realLen;
@@ -174,8 +173,9 @@ Status DataStreamSourcePlugin::Read(std::shared_ptr<Plugins::Buffer>& buffer, ui
     }
     FALSE_RETURN_V(buffer != nullptr, Status::ERROR_AGAIN);
     MEDIA_LOG_D("DataStreamSourcePlugin Read, size: " PUBLIC_LOG_ZU ", realLen: " PUBLIC_LOG_D32
-        ", retryTimes: " PUBLIC_LOG_U32, (buffer && buffer->GetMemory()) ?
-        buffer->GetMemory()->GetSize() : -100, realLen, retryTimes_); // -100 invalid size
+                ", retryTimes: " PUBLIC_LOG_U32,
+        (buffer && buffer->GetMemory()) ? buffer->GetMemory()->GetSize() : -100, realLen,
+        retryTimes_); // -100 invalid size
     FALSE_RETURN_V(realLen != 0, Status::ERROR_AGAIN);
     return Status::OK;
 }
@@ -186,8 +186,8 @@ void DataStreamSourcePlugin::HandleBufferingStart()
         isBufferingStart = true;
         if (callback_ != nullptr) {
             MEDIA_LOG_I("OnEvent BUFFERING_START.");
-            callback_->OnEvent({Plugins::PluginEventType::BUFFERING_START,
-                {BufferingInfoType::BUFFERING_START}, "pause"});
+            callback_->OnEvent(
+                { Plugins::PluginEventType::BUFFERING_START, { BufferingInfoType::BUFFERING_START }, "pause" });
         }
     }
 }
@@ -198,7 +198,8 @@ void DataStreamSourcePlugin::HandleBufferingEnd()
         isBufferingStart = false;
         if (callback_ != nullptr) {
             MEDIA_LOG_I("OnEvent BUFFERING_END.");
-            callback_->OnEvent({Plugins::PluginEventType::BUFFERING_END, {BufferingInfoType::BUFFERING_END}, "end"});
+            callback_->OnEvent(
+                { Plugins::PluginEventType::BUFFERING_END, { BufferingInfoType::BUFFERING_END }, "end" });
         }
     }
 }
@@ -243,7 +244,7 @@ bool DataStreamSourcePlugin::IsNeedPreDownload()
 {
     return true;
 }
-} // namespace DataStreamSourcePlugin
+} // namespace DataStreamSource
 } // namespace Plugin
 } // namespace Media
 } // namespace OHOS

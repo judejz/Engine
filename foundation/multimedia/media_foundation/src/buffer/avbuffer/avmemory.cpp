@@ -49,7 +49,7 @@ uint64_t GetUniqueId()
         uint64_t startTime;    //  1--16, 16: time
         uint16_t processId[4]; // 17--32, 16: process id
         uint32_t bufferId[2];  // 33--64, 32: atomic val
-    } uid = {.startTime = startTime};
+    } uid = { .startTime = startTime };
     ++bufferId;
     uid.processId[1] = processId;
     uid.bufferId[1] = bufferId;
@@ -58,8 +58,8 @@ uint64_t GetUniqueId()
 } // namespace
 namespace OHOS {
 namespace Media {
-std::shared_ptr<AVMemory> AVMemory::CreateAVMemory(std::shared_ptr<AVAllocator> allocator, int32_t capacity,
-                                                   int32_t align)
+std::shared_ptr<AVMemory> AVMemory::CreateAVMemory(
+    std::shared_ptr<AVAllocator> allocator, int32_t capacity, int32_t align)
 {
     MemoryType type = allocator->GetMemoryType();
     std::shared_ptr<AVMemory> mem = nullptr;
@@ -93,7 +93,7 @@ std::shared_ptr<AVMemory> AVMemory::CreateAVMemory(std::shared_ptr<AVAllocator> 
     return mem;
 }
 
-std::shared_ptr<AVMemory> AVMemory::CreateAVMemory(uint8_t *ptr, int32_t capacity, int32_t size)
+std::shared_ptr<AVMemory> AVMemory::CreateAVMemory(uint8_t* ptr, int32_t capacity, int32_t size)
 {
     std::shared_ptr<AVMemory> mem = std::shared_ptr<AVMemory>(new AVVirtualMemory());
     FALSE_RETURN_V_MSG_E(mem != nullptr, nullptr, "Create AVVirtualMemory failed, no memory");
@@ -104,7 +104,7 @@ std::shared_ptr<AVMemory> AVMemory::CreateAVMemory(uint8_t *ptr, int32_t capacit
     return mem;
 }
 
-std::shared_ptr<AVMemory> AVMemory::CreateAVMemory(MessageParcel &parcel, bool isSurfaceBuffer)
+std::shared_ptr<AVMemory> AVMemory::CreateAVMemory(MessageParcel& parcel, bool isSurfaceBuffer)
 {
 #ifdef MEDIA_OHOS
     if (isSurfaceBuffer) {
@@ -170,13 +170,13 @@ Status AVMemory::Init()
     return Status::ERROR_UNIMPLEMENTED;
 }
 
-Status AVMemory::Init(MessageParcel &parcel)
+Status AVMemory::Init(MessageParcel& parcel)
 {
     (void)parcel;
     return Status::ERROR_UNIMPLEMENTED;
 }
 
-Status AVMemory::InitSurfaceBuffer(MessageParcel &parcel)
+Status AVMemory::InitSurfaceBuffer(MessageParcel& parcel)
 {
     (void)parcel;
     return Status::ERROR_UNIMPLEMENTED;
@@ -188,19 +188,19 @@ Status AVMemory::InitSurfaceBuffer(sptr<SurfaceBuffer> surfaceBuffer)
     return Status::ERROR_UNIMPLEMENTED;
 }
 
-bool AVMemory::ReadFromMessageParcel(MessageParcel &parcel)
+bool AVMemory::ReadFromMessageParcel(MessageParcel& parcel)
 {
     (void)parcel;
     return false;
 }
 
-bool AVMemory::WriteToMessageParcel(MessageParcel &parcel)
+bool AVMemory::WriteToMessageParcel(MessageParcel& parcel)
 {
     (void)parcel;
     return false;
 }
 
-bool AVMemory::ReadCommonFromMessageParcel(MessageParcel &parcel)
+bool AVMemory::ReadCommonFromMessageParcel(MessageParcel& parcel)
 {
 #ifdef MEDIA_OHOS
     (void)parcel.ReadUint64();
@@ -231,7 +231,7 @@ bool AVMemory::ReadCommonFromMessageParcel(MessageParcel &parcel)
 #endif
 }
 
-bool AVMemory::SkipCommonFromMessageParcel(MessageParcel &parcel)
+bool AVMemory::SkipCommonFromMessageParcel(MessageParcel& parcel)
 {
 #ifdef MEDIA_OHOS
     uint64_t skipSize = 0;
@@ -256,7 +256,7 @@ bool AVMemory::SkipCommonFromMessageParcel(MessageParcel &parcel)
 #endif
 }
 
-bool AVMemory::WriteCommonToMessageParcel(MessageParcel &parcel)
+bool AVMemory::WriteCommonToMessageParcel(MessageParcel& parcel)
 {
 #ifdef MEDIA_OHOS
     bool ret = true;
@@ -293,9 +293,9 @@ int32_t AVMemory::GetSize()
 Status AVMemory::SetSize(int32_t size)
 {
     FALSE_RETURN_V_MSG_E((capacity_ >= size) && (size >= 0), Status::ERROR_INVALID_PARAMETER,
-                         "size out of range, "
-                         "current size:%{public}d , capacity:%{public}d",
-                         size_, capacity_);
+        "size out of range, "
+        "current size:%{public}d , capacity:%{public}d",
+        size_, capacity_);
     size_ = size;
     return Status::OK;
 }
@@ -308,14 +308,14 @@ int32_t AVMemory::GetOffset()
 Status AVMemory::SetOffset(int32_t offset)
 {
     FALSE_RETURN_V_MSG_E((capacity_ >= offset) && (offset >= 0), Status::ERROR_INVALID_PARAMETER,
-                         "offset out of range, "
-                         "current offset:%{public}d , capacity:%{public}d",
-                         offset_, capacity_);
+        "offset out of range, "
+        "current offset:%{public}d , capacity:%{public}d",
+        offset_, capacity_);
     offset_ = offset;
     return Status::OK;
 }
 
-uint8_t *AVMemory::GetAddr()
+uint8_t* AVMemory::GetAddr()
 {
     return base_;
 }
@@ -325,12 +325,12 @@ int32_t AVMemory::GetFileDescriptor()
     return -1;
 }
 
-int32_t AVMemory::Write(const uint8_t *in, int32_t writeSize, int32_t position)
+int32_t AVMemory::Write(const uint8_t* in, int32_t writeSize, int32_t position)
 {
     FALSE_RETURN_V_MSG_E(in != nullptr, 0, "Input buffer is nullptr");
     FALSE_RETURN_V_MSG_E(writeSize > 0, 0, "Input writeSize:%{public}d is invalid", writeSize);
     FALSE_RETURN_V_MSG_E((GetMemoryFlag() & MemoryFlag::MEMORY_WRITE_ONLY) != 0, 0, "Lack write permission");
-    uint8_t *addr = GetAddr();
+    uint8_t* addr = GetAddr();
     FALSE_RETURN_V_MSG_E(addr != nullptr, 0, "Base buffer is nullptr");
     int32_t start = 0;
     if (position <= INVALID_POSITION) {
@@ -341,23 +341,22 @@ int32_t AVMemory::Write(const uint8_t *in, int32_t writeSize, int32_t position)
     int32_t unusedSize = capacity_ - start;
     int32_t length = std::min(writeSize, unusedSize);
     FALSE_RETURN_V_MSG_E((length + start) <= capacity_, 0,
-                         "Write out of bounds, length:%{public}d , start:%{public}d , capacity:%{public}d", length,
-                         start, capacity_);
-    uint8_t *dstPtr = addr + start;
+        "Write out of bounds, length:%{public}d , start:%{public}d , capacity:%{public}d", length, start, capacity_);
+    uint8_t* dstPtr = addr + start;
     FALSE_RETURN_V_MSG_E(dstPtr != nullptr, 0, "Inner dstPtr is nullptr");
     auto error = memcpy_s(dstPtr, length, in, length);
-    FALSE_RETURN_V_MSG_E(error == EOK, 0, "Inner memcpy_s failed, uid:" PUBLIC_LOG_U64 ", %{public}s", uid_,
-                         strerror(error));
+    FALSE_RETURN_V_MSG_E(
+        error == EOK, 0, "Inner memcpy_s failed, uid:" PUBLIC_LOG_U64 ", %{public}s", uid_, strerror(error));
     size_ = start + length;
     return length;
 }
 
-int32_t AVMemory::Read(uint8_t *out, int32_t readSize, int32_t position)
+int32_t AVMemory::Read(uint8_t* out, int32_t readSize, int32_t position)
 {
     FALSE_RETURN_V_MSG_E(out != nullptr, 0, "Output buffer is nullptr");
     FALSE_RETURN_V_MSG_E(readSize > 0, 0, "Output readSize:%{public}d is invalid", readSize);
     FALSE_RETURN_V_MSG_E((GetMemoryFlag() & MemoryFlag::MEMORY_READ_ONLY) != 0, 0, "Lack read permission");
-    uint8_t *addr = GetAddr();
+    uint8_t* addr = GetAddr();
     FALSE_RETURN_V_MSG_E(addr != nullptr, 0, "Base buffer is nullptr");
     int32_t start = 0;
     int32_t maxLength = size_;
@@ -367,13 +366,12 @@ int32_t AVMemory::Read(uint8_t *out, int32_t readSize, int32_t position)
     }
     int32_t length = std::min(readSize, maxLength);
     FALSE_RETURN_V_MSG_E((length + start) <= capacity_, 0,
-                         "Read out of bounds, length:%{public}d, start:%{public}d, capacity:%{public}d", length, start,
-                         capacity_);
-    uint8_t *srcPtr = addr + start;
+        "Read out of bounds, length:%{public}d, start:%{public}d, capacity:%{public}d", length, start, capacity_);
+    uint8_t* srcPtr = addr + start;
     FALSE_RETURN_V_MSG_E(srcPtr != nullptr, 0, "Inner srcPtr is nullptr");
     auto error = memcpy_s(out, length, srcPtr, length);
-    FALSE_RETURN_V_MSG_E(error == EOK, 0, "Inner memcpy_s failed, uid:%" PUBLIC_LOG_U64 ", %{public}s", uid_,
-                         strerror(error));
+    FALSE_RETURN_V_MSG_E(
+        error == EOK, 0, "Inner memcpy_s failed, uid:%" PUBLIC_LOG_U64 ", %{public}s", uid_, strerror(error));
     return length;
 }
 

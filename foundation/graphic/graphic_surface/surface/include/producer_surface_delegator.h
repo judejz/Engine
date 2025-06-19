@@ -32,15 +32,15 @@ public:
     }
     GSError DequeueBuffer(int32_t slot, sptr<SurfaceBuffer> buffer);
     GSError QueueBuffer(int32_t slot, int32_t acquireFence);
-    GSError ReleaseBuffer(const sptr<SurfaceBuffer> &buffer, const sptr<SyncFence> &fence);
+    GSError ReleaseBuffer(const sptr<SurfaceBuffer>& buffer, const sptr<SyncFence>& fence);
     GSError ClearBufferSlot(int32_t slot);
     GSError ClearAllBuffers();
     GSError CancelBuffer(int32_t slot, int32_t fenceFd);
     GSError DetachBuffer(int32_t slot);
     int OnSetBufferQueueSize(MessageParcel& data, MessageParcel& reply);
     int OnSetDataspace(MessageParcel& data, MessageParcel& reply);
-    int OnDequeueBuffer(MessageParcel &data, MessageParcel &reply);
-    int OnRemoteRequest(uint32_t code, MessageParcel &data, MessageParcel &reply, MessageOption &option) override;
+    int OnDequeueBuffer(MessageParcel& data, MessageParcel& reply);
+    int OnRemoteRequest(uint32_t code, MessageParcel& data, MessageParcel& reply, MessageOption& option) override;
 
 private:
     std::map<int32_t, std::vector<sptr<SurfaceBuffer>>> map_;

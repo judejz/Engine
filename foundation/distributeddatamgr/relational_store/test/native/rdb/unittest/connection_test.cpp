@@ -32,17 +32,13 @@ class ConnectionTest : public testing::Test {
 public:
     static void SetUpTestCase(void);
     static void TearDownTestCase(void);
-    void SetUp(void){};
-    void TearDown(void){};
+    void SetUp(void) {};
+    void TearDown(void) {};
 };
 
-void ConnectionTest::SetUpTestCase(void)
-{
-}
+void ConnectionTest::SetUpTestCase(void) {}
 
-void ConnectionTest::TearDownTestCase(void)
-{
-}
+void ConnectionTest::TearDownTestCase(void) {}
 
 /**
  * @tc.name: Connection_Test_001

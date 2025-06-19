@@ -64,40 +64,22 @@ std::string ParseIdFromUrl(const std::string& url)
 }
 
 const std::unordered_map<std::string, std::function<Color(SvgBaseAttribute&)>> COLOR_GETTERS = {
-    { ATTR_NAME_FILL,
-        [](SvgBaseAttribute& attr) -> Color { return attr.fillState.GetColor(); } },
-    { ATTR_NAME_STROKE,
-        [](SvgBaseAttribute& attr) -> Color { return attr.strokeState.GetColor(); } },
+    { ATTR_NAME_FILL, [](SvgBaseAttribute& attr) -> Color { return attr.fillState.GetColor(); } },
+    { ATTR_NAME_STROKE, [](SvgBaseAttribute& attr) -> Color { return attr.strokeState.GetColor(); } },
 };
 
 const std::unordered_map<std::string, std::function<Dimension(SvgBaseAttribute&)>> DIMENSION_GETTERS = {
-    { ATTR_NAME_STROKE_WIDTH,
-        [](SvgBaseAttribute& attr) -> Dimension {
-            return attr.strokeState.GetLineWidth();
-        } },
+    { ATTR_NAME_STROKE_WIDTH, [](SvgBaseAttribute& attr) -> Dimension { return attr.strokeState.GetLineWidth(); } },
 };
 
 const std::unordered_map<std::string, std::function<double(SvgBaseAttribute&)>> DOUBLE_GETTERS = {
-    { ATTR_NAME_FILL_OPACITY,
-        [](SvgBaseAttribute& attr) -> double {
-            return attr.fillState.GetOpacity().GetValue();
-        } },
+    { ATTR_NAME_FILL_OPACITY, [](SvgBaseAttribute& attr) -> double { return attr.fillState.GetOpacity().GetValue(); } },
     { ATTR_NAME_STROKE_OPACITY,
-        [](SvgBaseAttribute& attr) -> double {
-            return attr.strokeState.GetOpacity().GetValue();
-        } },
-    { ATTR_NAME_MITER_LIMIT,
-        [](SvgBaseAttribute& attr) -> double {
-            return attr.strokeState.GetMiterLimit();
-        } },
+        [](SvgBaseAttribute& attr) -> double { return attr.strokeState.GetOpacity().GetValue(); } },
+    { ATTR_NAME_MITER_LIMIT, [](SvgBaseAttribute& attr) -> double { return attr.strokeState.GetMiterLimit(); } },
     { ATTR_NAME_STROKE_DASH_OFFSET,
-        [](SvgBaseAttribute& attr) -> double {
-            return attr.strokeState.GetLineDash().dashOffset;
-        } },
-    { ATTR_NAME_OPACITY,
-        [](SvgBaseAttribute& attr) -> double {
-            return attr.opacity * (1.0 / UINT8_MAX);
-        } },
+        [](SvgBaseAttribute& attr) -> double { return attr.strokeState.GetLineDash().dashOffset; } },
+    { ATTR_NAME_OPACITY, [](SvgBaseAttribute& attr) -> double { return attr.opacity * (1.0 / UINT8_MAX); } },
 };
 
 } // namespace
@@ -117,34 +99,30 @@ void SvgNode::SetAttr(const std::string& name, const std::string& value)
             [](const std::string& val, SvgBaseAttribute& attrs) {
                 auto value = StringUtils::TrimStr(val);
                 if (value.find("url(") == 0) {
-                    auto src = std::regex_replace(value,
-                        std::regex(R"(^url\(\s*['"]?\s*#([^()]+?)\s*['"]?\s*\)$)"), "$1");
+                    auto src =
+                        std::regex_replace(value, std::regex(R"(^url\(\s*['"]?\s*#([^()]+?)\s*['"]?\s*\)$)"), "$1");
                     attrs.clipState.SetHref(src);
                 }
             } },
         { DOM_SVG_SRC_CLIP_RULE,
-            [](const std::string& val, SvgBaseAttribute& attrs) {
-                attrs.clipState.SetClipRule(val);
-            } },
+            [](const std::string& val, SvgBaseAttribute& attrs) { attrs.clipState.SetClipRule(val); } },
         { DOM_CLIP_PATH,
             [](const std::string& val, SvgBaseAttribute& attrs) {
                 auto value = StringUtils::TrimStr(val);
                 if (value.find("url(") == 0) {
-                    auto src = std::regex_replace(value,
-                        std::regex(R"(^url\(\s*['"]?\s*#([^()]+?)\s*['"]?\s*\)$)"), "$1");
+                    auto src =
+                        std::regex_replace(value, std::regex(R"(^url\(\s*['"]?\s*#([^()]+?)\s*['"]?\s*\)$)"), "$1");
                     attrs.clipState.SetHref(src);
                 }
             } },
         { DOM_SVG_CLIP_RULE,
-            [](const std::string& val, SvgBaseAttribute& attrs) {
-                attrs.clipState.SetClipRule(val);
-            } },
+            [](const std::string& val, SvgBaseAttribute& attrs) { attrs.clipState.SetClipRule(val); } },
         { DOM_SVG_FILL,
             [](const std::string& val, SvgBaseAttribute& attrs) {
                 auto value = StringUtils::TrimStr(val);
                 if (value.find("url(") == 0) {
-                    auto src = std::regex_replace(value,
-                        std::regex(R"(^url\(\s*['"]?\s*#([^()]+?)\s*['"]?\s*\)$)"), "$1");
+                    auto src =
+                        std::regex_replace(value, std::regex(R"(^url\(\s*['"]?\s*#([^()]+?)\s*['"]?\s*\)$)"), "$1");
                     attrs.fillState.SetHref(src);
                 } else {
                     Color fill = (val == VALUE_NONE ? Color::TRANSPARENT : SvgAttributesParser::GetColor(value));
@@ -156,21 +134,14 @@ void SvgNode::SetAttr(const std::string& name, const std::string& value)
                 attrs.fillState.SetOpacity(std::clamp(StringUtils::StringToDouble(val), 0.0, 1.0));
             } },
         { DOM_SVG_SRC_FILL_RULE,
-            [](const std::string& val, SvgBaseAttribute& attrs) {
-                attrs.fillState.SetFillRule(val);
-            } },
+            [](const std::string& val, SvgBaseAttribute& attrs) { attrs.fillState.SetFillRule(val); } },
         { DOM_SVG_FILL_OPACITY,
             [](const std::string& val, SvgBaseAttribute& attrs) {
                 attrs.fillState.SetOpacity(std::clamp(StringUtils::StringToDouble(val), 0.0, 1.0));
             } },
         { DOM_SVG_FILL_RULE,
-            [](const std::string& val, SvgBaseAttribute& attrs) {
-                attrs.fillState.SetFillRule(val);
-            } },
-        { DOM_SVG_FILTER,
-            [](const std::string& val, SvgBaseAttribute& attrs) {
-                attrs.filterId = val;
-            } },
+            [](const std::string& val, SvgBaseAttribute& attrs) { attrs.fillState.SetFillRule(val); } },
+        { DOM_SVG_FILTER, [](const std::string& val, SvgBaseAttribute& attrs) { attrs.filterId = val; } },
         { DOM_SVG_FONT_SIZE,
             [](const std::string& val, SvgBaseAttribute& attrs) {
                 Dimension fontSize = StringUtils::StringToDimension(val);
@@ -185,25 +156,19 @@ void SvgNode::SetAttr(const std::string& name, const std::string& value)
                     attrs.href = value.substr(1);
                 }
             } },
-        { DOM_SVG_MASK,
-            [](const std::string& val, SvgBaseAttribute& attrs) {
-                attrs.maskId = val;
-            } },
+        { DOM_SVG_MASK, [](const std::string& val, SvgBaseAttribute& attrs) { attrs.maskId = val; } },
         { DOM_SVG_OPACITY,
             [](const std::string& val, SvgBaseAttribute& attrs) {
                 attrs.hasOpacity = true;
                 attrs.opacity = std::clamp(StringUtils::StringToDouble(val), 0.0, 1.0);
             } },
-        { DOM_SVG_PATTERN_TRANSFORM,
-            [](const std::string& val, SvgBaseAttribute& attrs) {
-                attrs.transform = val;
-            } },
+        { DOM_SVG_PATTERN_TRANSFORM, [](const std::string& val, SvgBaseAttribute& attrs) { attrs.transform = val; } },
         { DOM_SVG_STROKE,
             [](const std::string& val, SvgBaseAttribute& attrs) {
                 auto value = StringUtils::TrimStr(val);
                 if (value.find("url(") == 0) {
-                    auto src = std::regex_replace(value,
-                        std::regex(R"(^url\(\s*['"]?\s*#([^()]+?)\s*['"]?\s*\)$)"), "$1");
+                    auto src =
+                        std::regex_replace(value, std::regex(R"(^url\(\s*['"]?\s*#([^()]+?)\s*['"]?\s*\)$)"), "$1");
                     attrs.strokeState.SetHref(src);
                 } else {
                     Color stroke = (val == VALUE_NONE ? Color::TRANSPARENT : SvgAttributesParser::GetColor(val));
@@ -289,14 +254,9 @@ void SvgNode::SetAttr(const std::string& name, const std::string& value)
                     attrs.strokeState.SetLineWidth(lineWidth);
                 }
             } },
-        { DOM_TRANSFORM,
-            [](const std::string& val, SvgBaseAttribute& attrs) {
-                attrs.transform = val;
-            } },
+        { DOM_TRANSFORM, [](const std::string& val, SvgBaseAttribute& attrs) { attrs.transform = val; } },
         { DOM_SVG_SRC_TRANSFORM_ORIGIN,
-            [](const std::string& val, SvgBaseAttribute& attrs) {
-                attrs.transformOrigin = val;
-            } },
+            [](const std::string& val, SvgBaseAttribute& attrs) { attrs.transformOrigin = val; } },
         { DOM_SVG_XLINK_HREF,
             [](const std::string& val, SvgBaseAttribute& attrs) {
                 auto value = StringUtils::TrimStr(val);
@@ -471,10 +431,8 @@ void SvgNode::OnFilter(RSCanvas& canvas, const Size& viewPort)
     CHECK_NULL_VOID(refFilter);
     auto effectPath = AsPath(viewPort);
     auto bounds = effectPath.GetBounds();
-    refFilter->SetEffectFilterArea({
-        useOffsetX_ + bounds.GetLeft(), useOffsetY_ + bounds.GetTop(),
-        bounds.GetWidth(), bounds.GetHeight()
-    });
+    refFilter->SetEffectFilterArea(
+        { useOffsetX_ + bounds.GetLeft(), useOffsetY_ + bounds.GetTop(), bounds.GetWidth(), bounds.GetHeight() });
     refFilter->Draw(canvas, viewPort, std::nullopt);
     return;
 }

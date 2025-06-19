@@ -29,8 +29,7 @@ Task::Task(std::string name, ThreadPriority priority)
     loop_->SetName(name_);
 }
 
-Task::Task(std::string name, std::function<void()> handler, ThreadPriority priority)
-    : Task(std::move(name), priority)
+Task::Task(std::string name, std::function<void()> handler, ThreadPriority priority) : Task(std::move(name), priority)
 {
     MEDIA_LOG_D("task " PUBLIC_LOG_S " ctor called", name_.c_str());
     handler_ = std::move(handler);
@@ -62,8 +61,8 @@ void Task::Start()
 
 void Task::Stop()
 {
-    MEDIA_LOG_W("task " PUBLIC_LOG_S " stop entered, current state: " PUBLIC_LOG_D32,
-                name_.c_str(), runningState_.load());
+    MEDIA_LOG_W(
+        "task " PUBLIC_LOG_S " stop entered, current state: " PUBLIC_LOG_D32, name_.c_str(), runningState_.load());
     OSAL::ScopedLock lock(stateMutex_);
     if (runningState_.load() != RunningState::STOPPED) {
         runningState_ = RunningState::STOPPING;
@@ -135,8 +134,8 @@ void Task::DoTask()
 void Task::Run()
 {
     for (;;) {
-        MEDIA_LOG_DD("task " PUBLIC_LOG_S " is running on state : " PUBLIC_LOG_D32,
-                     name_.c_str(), runningState_.load());
+        MEDIA_LOG_DD(
+            "task " PUBLIC_LOG_S " is running on state : " PUBLIC_LOG_D32, name_.c_str(), runningState_.load());
         if (runningState_.load() == RunningState::STARTED) {
             handler_();
         }

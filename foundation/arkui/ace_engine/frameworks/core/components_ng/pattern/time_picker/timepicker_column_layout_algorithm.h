@@ -66,8 +66,8 @@ private:
     bool NeedAdaptForAging();
     float ReCalcItemHeightScale(const Dimension& userSetHeight, bool isDividerSpacing = true);
     bool hour24_ = !Localization::GetInstance()->IsAmPmHour();
-    void InitGradient(const float& gradientPercent, const RefPtr<FrameNode> blendNode,
-        const RefPtr<FrameNode> columnNode);
+    void InitGradient(
+        const float& gradientPercent, const RefPtr<FrameNode> blendNode, const RefPtr<FrameNode> columnNode);
 
     ACE_DISALLOW_COPY_AND_MOVE(TimePickerColumnLayoutAlgorithm);
 };

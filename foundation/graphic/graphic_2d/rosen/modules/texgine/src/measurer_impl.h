@@ -40,12 +40,12 @@ struct MeasuringRun {
 
 class MeasurerImpl : public Measurer {
 public:
-    MeasurerImpl(const std::vector<uint16_t> &text, const FontCollection &fontCollection);
+    MeasurerImpl(const std::vector<uint16_t>& text, const FontCollection& fontCollection);
 
     /*
      * @brief Get word boundary of text
      */
-    const std::vector<Boundary> &GetWordBoundary() const override;
+    const std::vector<Boundary>& GetWordBoundary() const override;
 
     /*
      * @brief Measure font
@@ -53,19 +53,19 @@ public:
      * @return 0 is measurer successed
      *         1 is measurer failed
      */
-    int Measure(CharGroups &cgs) override;
+    int Measure(CharGroups& cgs) override;
 
     /*
      * @brief Seeks typeface for text, this should be private, now is for UT testing
      * @param runs Input and output parameter, intermediate products of measurement
      */
-    void SeekTypeface(std::list<struct MeasuringRun> &runs);
+    void SeekTypeface(std::list<struct MeasuringRun>& runs);
 
     /*
      * @brief Seeks script for text, this should be private, now is for UT testing
      * @param runs Input and output parameter, intermediate products of measurement
      */
-    void SeekScript(std::list<struct MeasuringRun> &runs);
+    void SeekScript(std::list<struct MeasuringRun>& runs);
 
     /*
      * @brief Text shaping, after this, information such as the width and height of the
@@ -76,7 +76,7 @@ public:
      * @return 0 is shape successed
      *         1 is shape failed
      */
-    int Shape(CharGroups &cgs, std::list<struct MeasuringRun> &runs, std::vector<Boundary> boundaries);
+    int Shape(CharGroups& cgs, std::list<struct MeasuringRun>& runs, std::vector<Boundary> boundaries);
 
     /*
      * @brief Generate font features required for shaping.
@@ -84,7 +84,7 @@ public:
      * @param fontFeatures The output parameter. Will passed to harfbuzz
      * @param ff Font features user want
      */
-    void GenerateHBFeatures(std::vector<hb_feature_t> &fontFeatures, const FontFeatures* ff);
+    void GenerateHBFeatures(std::vector<hb_feature_t>& fontFeatures, const FontFeatures* ff);
 
 private:
     struct MeasurerCacheKey {
@@ -98,7 +98,7 @@ private:
         double letterSpacing = 0;
         double wordSpacing = 0;
 
-        bool operator <(const struct MeasurerCacheKey &rhs) const
+        bool operator<(const struct MeasurerCacheKey& rhs) const
         {
             if (startIndex != rhs.startIndex) {
                 return startIndex < rhs.startIndex;
@@ -135,14 +135,14 @@ private:
         std::vector<Boundary> boundaries = {};
     };
 
-    void DoSeekScript(std::list<struct MeasuringRun> &runs, hb_unicode_funcs_t* icuGetUnicodeFuncs);
-    int DoShape(CharGroups &cgs, MeasuringRun &run, size_t &index);
-    int GetGlyphs(CharGroups &cgs, MeasuringRun &run, size_t &index, hb_buffer_t* hbuffer,
+    void DoSeekScript(std::list<struct MeasuringRun>& runs, hb_unicode_funcs_t* icuGetUnicodeFuncs);
+    int DoShape(CharGroups& cgs, MeasuringRun& run, size_t& index);
+    int GetGlyphs(CharGroups& cgs, MeasuringRun& run, size_t& index, hb_buffer_t* hbuffer,
         std::shared_ptr<TextEngine::Typeface> typeface);
-    void DoCgsByCluster(std::map<uint32_t, TextEngine::CharGroup> &cgsByCluster);
+    void DoCgsByCluster(std::map<uint32_t, TextEngine::CharGroup>& cgsByCluster);
     void HbDestroy(hb_buffer_t* hbuffer, hb_font_t* hfont, hb_face_t* hface, hb_unicode_funcs_t* icuGetUnicodeFuncs);
     void UpdateCache();
-    void GetInitKey(struct MeasurerCacheKey &key) const;
+    void GetInitKey(struct MeasurerCacheKey& key) const;
     static inline std::mutex mutex_;
     static inline std::map<struct MeasurerCacheKey, struct MeasurerCacheVal> cache_;
     std::vector<Boundary> boundaries_ = {};

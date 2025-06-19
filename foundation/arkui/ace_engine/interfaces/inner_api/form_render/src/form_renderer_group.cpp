@@ -24,7 +24,7 @@ namespace Ace {
 namespace {
 constexpr char FORM_RENDERER_COMP_ID[] = "ohos.extra.param.key.form_comp_id";
 constexpr char FORM_RENDER_STATE[] = "ohos.extra.param.key.form_render_state";
-}
+} // namespace
 std::shared_ptr<FormRendererGroup> FormRendererGroup::Create(
     const std::shared_ptr<OHOS::AbilityRuntime::Context> context,
     const std::shared_ptr<OHOS::AbilityRuntime::Runtime> runtime,
@@ -33,11 +33,11 @@ std::shared_ptr<FormRendererGroup> FormRendererGroup::Create(
     return std::make_shared<FormRendererGroup>(context, runtime, eventHandler);
 }
 
-FormRendererGroup::FormRendererGroup(
-    const std::shared_ptr<OHOS::AbilityRuntime::Context> context,
+FormRendererGroup::FormRendererGroup(const std::shared_ptr<OHOS::AbilityRuntime::Context> context,
     const std::shared_ptr<OHOS::AbilityRuntime::Runtime> runtime,
     std::weak_ptr<OHOS::AppExecFwk::EventHandler> eventHandler)
-    : context_(context), runtime_(runtime), eventHandler_(eventHandler) {}
+    : context_(context), runtime_(runtime), eventHandler_(eventHandler)
+{}
 
 FormRendererGroup::~FormRendererGroup()
 {
@@ -52,8 +52,7 @@ void FormRendererGroup::AddForm(const OHOS::AAFwk::Want& want, const OHOS::AppEx
     formRequest.compId = compId;
     formRequest.want = want;
     formRequest.formJsInfo = formJsInfo;
-    auto info = std::find_if(
-        formRequests_.begin(), formRequests_.end(), formRequest);
+    auto info = std::find_if(formRequests_.begin(), formRequests_.end(), formRequest);
     if (info != formRequests_.end()) {
         *info = formRequest;
     } else {
@@ -88,8 +87,7 @@ void FormRendererGroup::PreInitAddForm(const FormRequest& formRequest)
         HILOG_ERROR("create form render failed");
         return;
     }
-    HILOG_INFO("compId is %{public}s. formId is %{public}s", compId.c_str(),
-        std::to_string(formJsInfo.formId).c_str());
+    HILOG_INFO("compId is %{public}s. formId is %{public}s", compId.c_str(), std::to_string(formJsInfo.formId).c_str());
     formRenderer_->PreInitAddForm(want, formJsInfo);
     initState_ = FormRendererInitState::PRE_INITIALIZED;
 }
@@ -136,8 +134,8 @@ void FormRendererGroup::InnerAddForm(const FormRequest& formRequest)
         formRenderer_->RunFormPage(want, formJsInfo);
         initState_ = FormRendererInitState::INITIALIZED;
     } else { // initState_ == FormRendererInitState::INITIALIZED
-        HILOG_INFO("AttachForm compId is %{public}s formRequests size is :%{public}s.",
-            compId.c_str(), std::to_string(formRequests_.size()).c_str());
+        HILOG_INFO("AttachForm compId is %{public}s formRequests size is :%{public}s.", compId.c_str(),
+            std::to_string(formRequests_.size()).c_str());
         formRenderer_->AttachForm(want, formJsInfo);
     }
 }
@@ -150,11 +148,11 @@ void FormRendererGroup::ReloadForm(const AppExecFwk::FormJsInfo& formJsInfo)
     }
 
     formRenderer_->ReloadForm(formJsInfo.formSrc);
-    for (auto &formRequest : formRequests_) {
+    for (auto& formRequest : formRequests_) {
         bool allDynamic = formJsInfo.isDynamic && formRequest.isDynamic;
         if (!allDynamic && currentCompId_ == formRequest.compId) {
-            HILOG_INFO("SurfaceReuse due to change to static card when curCompId is %{public}s.",
-                formRequest.compId.c_str());
+            HILOG_INFO(
+                "SurfaceReuse due to change to static card when curCompId is %{public}s.", formRequest.compId.c_str());
             formRenderer_->OnSurfaceReuse(formJsInfo);
         }
         formRequest.formJsInfo = formJsInfo;
@@ -217,7 +215,7 @@ const std::vector<FormRequest>& FormRendererGroup::GetAllRendererFormRequests() 
 std::pair<std::vector<std::string>, std::string> FormRendererGroup::GetOrderedAndCurrentCompIds() const
 {
     std::vector<std::string> orderedCompIds;
-    for (auto formRequest: formRequests_) {
+    for (auto formRequest : formRequests_) {
         orderedCompIds.emplace_back(formRequest.compId);
     }
     return std::make_pair(orderedCompIds, currentCompId_);
@@ -234,8 +232,7 @@ void FormRendererGroup::DeleteForm()
     formRequests_.clear();
 }
 
-void FormRendererGroup::UpdateConfiguration(
-    const std::shared_ptr<OHOS::AppExecFwk::Configuration>& config)
+void FormRendererGroup::UpdateConfiguration(const std::shared_ptr<OHOS::AppExecFwk::Configuration>& config)
 {
     if (!config) {
         HILOG_ERROR("UpdateConfiguration config is null");
@@ -263,9 +260,9 @@ void FormRendererGroup::RecoverRenderer(const std::vector<FormRequest>& formRequ
         HILOG_ERROR("current comp index %{public}zu invalid", currentCompIndex);
         return;
     }
-    
-    const FormRequest &currentComp = formRequests[currentCompIndex];
-    for (auto formRequest: formRequests) {
+
+    const FormRequest& currentComp = formRequests[currentCompIndex];
+    for (auto formRequest : formRequests) {
         formRequests_.emplace_back(formRequest);
     }
     currentCompId_ = currentComp.compId;
@@ -279,5 +276,5 @@ void FormRendererGroup::RecoverRenderer(const std::vector<FormRequest>& formRequ
     HILOG_INFO("user not verified, delay recover renderer");
     PreInitAddForm(currentComp);
 }
-}  // namespace Ace
-}  // namespace OHOS
+} // namespace Ace
+} // namespace OHOS

@@ -27,31 +27,30 @@ using namespace std;
 namespace {
 #ifndef OMIT_ZLIB
 // LENGTH IS 680.
-unsigned char g_srcStr[] =
-    "I come from Alabama with my banjo on my knee,"
-    "I'm going to Louisiana, my true love for to see,"
-    "It rained all night the day I left,"
-    "The weather it was dry,"
-    "The sun so hot, I froze to death,"
-    "Susanna don't you cry,"
-    "Oh, Susanna,"
-    "Oh don't you cry for me,"
-    "For I come from Alabama,"
-    "With my banjo on my knee,"
-    "I had a dream the other night when everything was still,"
-    "I thought I saw Susanna a-coming down the hill,"
-    "The buckwheat cake was in her mouth,"
-    "The tear was in her eye,"
-    "Says I, I'm coming from the south,"
-    "Susanna, don't you cry,"
-    "Oh, Susanna,"
-    "Oh don't you cry for me,"
-    "I'm going to Louisiana,"
-    "With my banjo on my knee,"
-    "Oh, Susanna,"
-    "Oh don't you cry for me,"
-    "I'm going to Louisiana,"
-    "With my banjo on my knee.";
+unsigned char g_srcStr[] = "I come from Alabama with my banjo on my knee,"
+                           "I'm going to Louisiana, my true love for to see,"
+                           "It rained all night the day I left,"
+                           "The weather it was dry,"
+                           "The sun so hot, I froze to death,"
+                           "Susanna don't you cry,"
+                           "Oh, Susanna,"
+                           "Oh don't you cry for me,"
+                           "For I come from Alabama,"
+                           "With my banjo on my knee,"
+                           "I had a dream the other night when everything was still,"
+                           "I thought I saw Susanna a-coming down the hill,"
+                           "The buckwheat cake was in her mouth,"
+                           "The tear was in her eye,"
+                           "Says I, I'm coming from the south,"
+                           "Susanna, don't you cry,"
+                           "Oh, Susanna,"
+                           "Oh don't you cry for me,"
+                           "I'm going to Louisiana,"
+                           "With my banjo on my knee,"
+                           "Oh, Susanna,"
+                           "Oh don't you cry for me,"
+                           "I'm going to Louisiana,"
+                           "With my banjo on my knee.";
 }
 #endif
 class DistributedDBDataCompressionTest : public testing::Test {
@@ -62,27 +61,24 @@ public:
     void TearDown();
 };
 
-void DistributedDBDataCompressionTest::SetUpTestCase(void)
-{}
+void DistributedDBDataCompressionTest::SetUpTestCase(void) {}
 
-void DistributedDBDataCompressionTest::TearDownTestCase(void)
-{}
+void DistributedDBDataCompressionTest::TearDownTestCase(void) {}
 
 void DistributedDBDataCompressionTest::SetUp(void)
 {
     DistributedDBToolsUnitTest::PrintTestCaseInfo();
 }
 
-void DistributedDBDataCompressionTest::TearDown(void)
-{}
+void DistributedDBDataCompressionTest::TearDown(void) {}
 
 /**
-  * @tc.name: DataCompression1
-  * @tc.desc: To test the function compress and uncompress works well in normal situation.
-  * @tc.type: FUNC
-  * @tc.require: AR000G3QTT
-  * @tc.author: lidongwei
-  */
+ * @tc.name: DataCompression1
+ * @tc.desc: To test the function compress and uncompress works well in normal situation.
+ * @tc.type: FUNC
+ * @tc.require: AR000G3QTT
+ * @tc.author: lidongwei
+ */
 HWTEST_F(DistributedDBDataCompressionTest, DataCompression1, TestSize.Level1)
 {
     /**
@@ -102,19 +98,20 @@ HWTEST_F(DistributedDBDataCompressionTest, DataCompression1, TestSize.Level1)
      * @tc.expected: step2. Uncompress successfully. Uncompressed data equals to source data.
      */
     vector<uint8_t> uncompressedData;
-    EXPECT_EQ(DataCompression::GetInstance(CompressAlgorithm::ZLIB)->Uncompress(
-        compressedData, uncompressedData, origLen), E_OK);
+    EXPECT_EQ(
+        DataCompression::GetInstance(CompressAlgorithm::ZLIB)->Uncompress(compressedData, uncompressedData, origLen),
+        E_OK);
     EXPECT_EQ(srcData, uncompressedData);
 #endif // OMIT_ZLIB
 }
 
 /**
-  * @tc.name: DataCompression2
-  * @tc.desc: To test uncompress failed when compressed is destroyed.
-  * @tc.type: FUNC
-  * @tc.require: AR000G3QTT
-  * @tc.author: lidongwei
-  */
+ * @tc.name: DataCompression2
+ * @tc.desc: To test uncompress failed when compressed is destroyed.
+ * @tc.type: FUNC
+ * @tc.require: AR000G3QTT
+ * @tc.author: lidongwei
+ */
 HWTEST_F(DistributedDBDataCompressionTest, DataCompression2, TestSize.Level1)
 {
     /**
@@ -139,8 +136,9 @@ HWTEST_F(DistributedDBDataCompressionTest, DataCompression2, TestSize.Level1)
      * @tc.expected: step3. Uncompressed failed and return -E_SYSTEM_API_FAIL.
      */
     vector<uint8_t> uncompressedData;
-    EXPECT_EQ(DataCompression::GetInstance(CompressAlgorithm::ZLIB)->Uncompress(
-        compressedData, uncompressedData, origLen), -E_SYSTEM_API_FAIL);
+    EXPECT_EQ(
+        DataCompression::GetInstance(CompressAlgorithm::ZLIB)->Uncompress(compressedData, uncompressedData, origLen),
+        -E_SYSTEM_API_FAIL);
 #endif // OMIT_ZLIB
 }
 
@@ -171,8 +169,9 @@ HWTEST_F(DistributedDBDataCompressionTest, DataCompression3, TestSize.Level1)
      */
     vector<uint8_t> uncompressedData;
     int incorrectLen = 10000;
-    EXPECT_EQ(DataCompression::GetInstance(CompressAlgorithm::ZLIB)->Uncompress(
-        compressedData, uncompressedData, incorrectLen), E_OK);
+    EXPECT_EQ(DataCompression::GetInstance(CompressAlgorithm::ZLIB)
+                  ->Uncompress(compressedData, uncompressedData, incorrectLen),
+        E_OK);
     EXPECT_EQ(srcData, uncompressedData);
 
     /**
@@ -181,7 +180,8 @@ HWTEST_F(DistributedDBDataCompressionTest, DataCompression3, TestSize.Level1)
      */
     uncompressedData.clear();
     incorrectLen = 31457281; // 30M + 1
-    EXPECT_EQ(DataCompression::GetInstance(CompressAlgorithm::ZLIB)->Uncompress(
-        compressedData, uncompressedData, incorrectLen), -E_INVALID_ARGS);
+    EXPECT_EQ(DataCompression::GetInstance(CompressAlgorithm::ZLIB)
+                  ->Uncompress(compressedData, uncompressedData, incorrectLen),
+        -E_INVALID_ARGS);
 #endif // OMIT_ZLIB
 }

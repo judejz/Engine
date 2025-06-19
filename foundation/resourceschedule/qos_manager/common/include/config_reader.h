@@ -31,6 +31,7 @@ public:
     bool IsBundleNameAuth(std::string& bundleName);
     bool GetPowerModeSchedSwitch();
     int GetDegratationFps(int fps);
+
 private:
     bool IsValidNode(const xmlNode* currNode);
     bool IsValidFps(const std::string& fps);

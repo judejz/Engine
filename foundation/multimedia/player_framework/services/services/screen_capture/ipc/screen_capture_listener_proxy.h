@@ -25,7 +25,7 @@ namespace OHOS {
 namespace Media {
 class ScreenCaptureListenerCallback : public ScreenCaptureCallBack, public NoCopyable {
 public:
-    explicit ScreenCaptureListenerCallback(const sptr<IStandardScreenCaptureListener> &listener);
+    explicit ScreenCaptureListenerCallback(const sptr<IStandardScreenCaptureListener>& listener);
     virtual ~ScreenCaptureListenerCallback();
 
     void OnError(ScreenCaptureErrorType errorType, int32_t errorCode) override;
@@ -44,7 +44,7 @@ private:
 
 class ScreenCaptureListenerProxy : public IRemoteProxy<IStandardScreenCaptureListener>, public NoCopyable {
 public:
-    explicit ScreenCaptureListenerProxy(const sptr<IRemoteObject> &impl);
+    explicit ScreenCaptureListenerProxy(const sptr<IRemoteObject>& impl);
     virtual ~ScreenCaptureListenerProxy();
 
     void OnError(ScreenCaptureErrorType errorType, int32_t errorCode) override;

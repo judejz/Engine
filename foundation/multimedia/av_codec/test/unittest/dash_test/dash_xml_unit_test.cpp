@@ -146,7 +146,7 @@ HWTEST_F(DashXmlUnitTest, Test_ParseFromFile_Success_001, TestSize.Level1)
     double ret = xmlParser_->ParseFromFile(xml);
     EXPECT_GE(ret, -1);
 }
-}
-}
-}
-}
+} // namespace HttpPlugin
+} // namespace Plugins
+} // namespace Media
+} // namespace OHOS

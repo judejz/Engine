@@ -30,25 +30,25 @@ class JpegEncoder : public AbsImageEncoder, public OHOS::MultimediaPlugin::Plugi
 public:
     JpegEncoder();
     ~JpegEncoder() override;
-    uint32_t StartEncode(OutputDataStream &outputStream, PlEncodeOptions &option) override;
-    uint32_t AddImage(Media::PixelMap &pixelMap) override;
+    uint32_t StartEncode(OutputDataStream& outputStream, PlEncodeOptions& option) override;
+    uint32_t AddImage(Media::PixelMap& pixelMap) override;
     uint32_t FinalizeEncode() override;
 
 private:
     DISALLOW_COPY_AND_MOVE(JpegEncoder);
-    J_COLOR_SPACE GetEncodeFormat(Media::PixelFormat format, int32_t &componentsNum);
-    void Deinterweave(uint8_t *uvPlane, uint8_t *uPlane, uint8_t *vPlane, uint32_t curRow, uint32_t width,
-                      uint32_t height);
+    J_COLOR_SPACE GetEncodeFormat(Media::PixelFormat format, int32_t& componentsNum);
+    void Deinterweave(
+        uint8_t* uvPlane, uint8_t* uPlane, uint8_t* vPlane, uint32_t curRow, uint32_t width, uint32_t height);
     uint32_t SetCommonConfig();
     void SetYuv420spExtraConfig();
-    uint32_t SequenceEncoder(const uint8_t *data);
-    uint32_t Yuv420spEncoder(const uint8_t *data);
-    uint32_t RGBAF16Encoder(const uint8_t *data);
-    uint32_t RGB565Encoder(const uint8_t *data);
+    uint32_t SequenceEncoder(const uint8_t* data);
+    uint32_t Yuv420spEncoder(const uint8_t* data);
+    uint32_t RGBAF16Encoder(const uint8_t* data);
+    uint32_t RGB565Encoder(const uint8_t* data);
     jpeg_compress_struct encodeInfo_;
     JpegDstMgr dstMgr_;
     ErrorMgr jerr_;
-    std::vector<Media::PixelMap *> pixelMaps_;
+    std::vector<Media::PixelMap*> pixelMaps_;
     PlEncodeOptions encodeOpts_;
     ICCProfileInfo iccProfileInfo_;
 };

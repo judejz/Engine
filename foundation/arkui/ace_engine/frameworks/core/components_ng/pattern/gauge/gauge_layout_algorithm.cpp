@@ -291,11 +291,11 @@ void GaugeLayoutAlgorithm::Layout(LayoutWrapper* layoutWrapper)
         } else if (nodeId == gaugePattern->GetMinValueTextId()) {
             childOffset =
                 circularOffset + OffsetF(startAngleOffsetX_ + LIMIT_VALUE_MIN_SAFE_DISTANCE_RATIO * diameter - left,
-                                         LIMIT_VALUE_Y * diameter);
+                                     LIMIT_VALUE_Y * diameter);
         } else if (nodeId == gaugePattern->GetMaxValueTextId()) {
             childOffset = circularOffset + OffsetF(endAngleOffsetX_ - limitValueTextWidth_ -
-                                                   LIMIT_VALUE_MAX_SAFE_DISTANCE_RATIO * diameter - left,
-                                                   LIMIT_VALUE_Y * diameter);
+                                                       LIMIT_VALUE_MAX_SAFE_DISTANCE_RATIO * diameter - left,
+                                               LIMIT_VALUE_Y * diameter);
         } else if (nodeId == gaugePattern->GetTitleChildId()) {
             childOffset = circularOffset;
         }

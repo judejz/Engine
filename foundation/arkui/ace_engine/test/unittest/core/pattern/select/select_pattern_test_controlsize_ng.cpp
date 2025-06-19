@@ -134,8 +134,8 @@ void SelectPatternTestControlSizeNg::TearDown()
     MockContainer::TearDown();
 }
 
-RefPtr<FrameNode> SelectPatternTestControlSizeNg::CreateSelect(const std::vector<SelectParam>& value,
-    const TestProperty& test)
+RefPtr<FrameNode> SelectPatternTestControlSizeNg::CreateSelect(
+    const std::vector<SelectParam>& value, const TestProperty& test)
 {
     SelectModelNG selectModelInstance;
     selectModelInstance.Create(value);

@@ -26,4 +26,4 @@ CJ_EXPORT double FfiOHOSAceFrameworkPx2Fp(double value);
 CJ_EXPORT double FfiOHOSAceFrameworkLpx2Px(double value);
 CJ_EXPORT double FfiOHOSAceFrameworkPx2Lpx(double value);
 }
-#endif //OHOS_ACE_FRAMEWORK_CJ_PIXEL_UNIT_CONVERT_FFI_H
+#endif // OHOS_ACE_FRAMEWORK_CJ_PIXEL_UNIT_CONVERT_FFI_H

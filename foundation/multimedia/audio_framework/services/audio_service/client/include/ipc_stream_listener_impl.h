@@ -30,6 +30,7 @@ public:
 
     // IpcStreamListenerStub
     int32_t OnOperationHandled(Operation operation, int64_t result) override;
+
 private:
     std::weak_ptr<IStreamListener> innerListener_;
 };

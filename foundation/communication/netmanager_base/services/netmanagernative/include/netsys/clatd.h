@@ -26,13 +26,13 @@ namespace nmd {
 using namespace OHOS::NetManagerStandard;
 class Clatd {
 public:
-    Clatd(){};
-    Clatd(int tunFd, int readSock6, int writeSock6, const std::string &v6Iface, const std::string &prefixAddrStr,
-          const std::string &v4AddrStr, const std::string &v6AddrStr);
+    Clatd() {};
+    Clatd(int tunFd, int readSock6, int writeSock6, const std::string& v6Iface, const std::string& prefixAddrStr,
+        const std::string& v4AddrStr, const std::string& v6AddrStr);
 
     ~Clatd();
-    Clatd(const Clatd &clatd) = delete;
-    Clatd &operator=(const Clatd &clatd) = delete;
+    Clatd(const Clatd& clatd) = delete;
+    Clatd& operator=(const Clatd& clatd) = delete;
 
     void Start();
 
@@ -41,12 +41,12 @@ public:
 private:
     void SendDadPacket();
     void RunLoop();
-    int32_t MaybeCalculateL4Checksum(int packetLen, ClatdReadV6Buf &readBuf);
+    int32_t MaybeCalculateL4Checksum(int packetLen, ClatdReadV6Buf& readBuf);
     void ProcessV6Packet();
     void ProcessV4Packet();
-    int32_t ReadV6Packet(msghdr &msgHdr, ssize_t &readLen);
-    int32_t ReadV4Packet(ClatdReadTunBuf &readBuf, ssize_t &readLen);
-    void SendV6OnRawSocket(int fd, std::vector<iovec> &iovPackets, int effectivePos);
+    int32_t ReadV6Packet(msghdr& msgHdr, ssize_t& readLen);
+    int32_t ReadV4Packet(ClatdReadTunBuf& readBuf, ssize_t& readLen);
+    void SendV6OnRawSocket(int fd, std::vector<iovec>& iovPackets, int effectivePos);
 
     int tunFd_;
     int readSock6_;

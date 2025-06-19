@@ -33,12 +33,11 @@ public:
     VerticesImpl() noexcept {}
     ~VerticesImpl() override {}
 
-    virtual bool MakeCopy(VertexMode mode, int vertexCount,
-        const Point positions[], const Point texs[], const ColorQuad colors[],
-        int indexCount, const uint16_t indices[]) = 0;
+    virtual bool MakeCopy(VertexMode mode, int vertexCount, const Point positions[], const Point texs[],
+        const ColorQuad colors[], int indexCount, const uint16_t indices[]) = 0;
 
-    virtual bool MakeCopy(VertexMode mode,
-        int vertexCount, const Point positions[], const Point texs[], const ColorQuad colors[]) = 0;
+    virtual bool MakeCopy(
+        VertexMode mode, int vertexCount, const Point positions[], const Point texs[], const ColorQuad colors[]) = 0;
 
     virtual std::shared_ptr<Data> Serialize() const = 0;
     virtual bool Deserialize(std::shared_ptr<Data> data) = 0;

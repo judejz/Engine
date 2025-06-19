@@ -21,11 +21,11 @@
 
 namespace OHOS {
 namespace AudioStandard {
-AudioClientTrackerCallbackProxy::AudioClientTrackerCallbackProxy(const sptr<IRemoteObject> &impl)
-    : IRemoteProxy<IStandardClientTracker>(impl) { }
+AudioClientTrackerCallbackProxy::AudioClientTrackerCallbackProxy(const sptr<IRemoteObject>& impl)
+    : IRemoteProxy<IStandardClientTracker>(impl)
+{}
 
-void AudioClientTrackerCallbackProxy::PausedStreamImpl(
-    const StreamSetStateEventInternal &streamSetStateEventInternal)
+void AudioClientTrackerCallbackProxy::PausedStreamImpl(const StreamSetStateEventInternal& streamSetStateEventInternal)
 {
     MessageParcel data;
     MessageParcel reply;
@@ -41,8 +41,7 @@ void AudioClientTrackerCallbackProxy::PausedStreamImpl(
     }
 }
 
-void AudioClientTrackerCallbackProxy::ResumeStreamImpl(
-    const StreamSetStateEventInternal &streamSetStateEventInternal)
+void AudioClientTrackerCallbackProxy::ResumeStreamImpl(const StreamSetStateEventInternal& streamSetStateEventInternal)
 {
     MessageParcel data;
     MessageParcel reply;
@@ -73,7 +72,7 @@ void AudioClientTrackerCallbackProxy::SetLowPowerVolumeImpl(float volume)
     }
 }
 
-void AudioClientTrackerCallbackProxy::GetLowPowerVolumeImpl(float &volume)
+void AudioClientTrackerCallbackProxy::GetLowPowerVolumeImpl(float& volume)
 {
     MessageParcel data;
     MessageParcel reply;
@@ -89,7 +88,7 @@ void AudioClientTrackerCallbackProxy::GetLowPowerVolumeImpl(float &volume)
     volume = reply.ReadFloat();
 }
 
-void AudioClientTrackerCallbackProxy::GetSingleStreamVolumeImpl(float &volume)
+void AudioClientTrackerCallbackProxy::GetSingleStreamVolumeImpl(float& volume)
 {
     MessageParcel data;
     MessageParcel reply;
@@ -136,26 +135,20 @@ void AudioClientTrackerCallbackProxy::UnsetOffloadModeImpl()
     }
 }
 
-ClientTrackerCallbackListener::ClientTrackerCallbackListener(const sptr<IStandardClientTracker> &listener)
+ClientTrackerCallbackListener::ClientTrackerCallbackListener(const sptr<IStandardClientTracker>& listener)
     : listener_(listener)
-{
-}
+{}
 
-ClientTrackerCallbackListener::~ClientTrackerCallbackListener()
-{
-}
+ClientTrackerCallbackListener::~ClientTrackerCallbackListener() {}
 
-
-void ClientTrackerCallbackListener::PausedStreamImpl(
-    const StreamSetStateEventInternal &streamSetStateEventInternal)
+void ClientTrackerCallbackListener::PausedStreamImpl(const StreamSetStateEventInternal& streamSetStateEventInternal)
 {
     if (listener_ != nullptr) {
         listener_->PausedStreamImpl(streamSetStateEventInternal);
     }
 }
 
-void ClientTrackerCallbackListener::ResumeStreamImpl(
-    const StreamSetStateEventInternal &streamSetStateEventInternal)
+void ClientTrackerCallbackListener::ResumeStreamImpl(const StreamSetStateEventInternal& streamSetStateEventInternal)
 {
     if (listener_ != nullptr) {
         listener_->ResumeStreamImpl(streamSetStateEventInternal);
@@ -169,14 +162,14 @@ void ClientTrackerCallbackListener::SetLowPowerVolumeImpl(float volume)
     }
 }
 
-void ClientTrackerCallbackListener::GetLowPowerVolumeImpl(float &volume)
+void ClientTrackerCallbackListener::GetLowPowerVolumeImpl(float& volume)
 {
     if (listener_ != nullptr) {
         listener_->GetLowPowerVolumeImpl(volume);
     }
 }
 
-void ClientTrackerCallbackListener::GetSingleStreamVolumeImpl(float &volume)
+void ClientTrackerCallbackListener::GetSingleStreamVolumeImpl(float& volume)
 {
     if (listener_ != nullptr) {
         listener_->GetSingleStreamVolumeImpl(volume);

@@ -24,12 +24,12 @@ class ResultEntriesWindow {
 public:
     ResultEntriesWindow();
     ~ResultEntriesWindow();
-    int Init(IKvDBRawCursor *rawCursor, int64_t windowSize, double scale);
+    int Init(IKvDBRawCursor* rawCursor, int64_t windowSize, double scale);
     DISABLE_COPY_ASSIGN_MOVE(ResultEntriesWindow);
     int GetTotalCount() const;
     int GetCurrentPosition() const;
     bool MoveToPosition(int position);
-    int GetEntry(Entry &entry) const;
+    int GetEntry(Entry& entry) const;
 
 private:
     void ResetWindow();
@@ -38,7 +38,7 @@ private:
 
 private:
     static const int64_t MAX_WINDOW_SIZE = 0xFFFFFFFFL; // 4G - 1
-    mutable IKvDBRawCursor *rawCursor_;
+    mutable IKvDBRawCursor* rawCursor_;
     int64_t windowSize_;
     int totalCount_;
     mutable std::vector<Entry> buffer_;

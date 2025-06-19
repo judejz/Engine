@@ -46,9 +46,9 @@ public:
     static constexpr int MAX_COMMIT_SIZE = 1000000;
     static constexpr int MAX_ENTRIES_SIZE = 1000000;
 
-    static constexpr uint32_t MAX_COLUMN  = 32767;
+    static constexpr uint32_t MAX_COLUMN = 32767;
 
-    static constexpr int MAX_REMOTEDATA_SIZE = 4194304;  // 4M.
+    static constexpr int MAX_REMOTEDATA_SIZE = 4194304; // 4M.
 
     static constexpr int DEFAULT_ITER_TIMES = 5000;
 
@@ -121,19 +121,19 @@ public:
     static const std::string QUERY_SYNC_PREFIX_KEY;
     static const std::string DELETE_SYNC_PREFIX_KEY;
 
-    static constexpr uint32_t AUTO_SYNC_TIMEOUT = 5000; // 5s
+    static constexpr uint32_t AUTO_SYNC_TIMEOUT = 5000;   // 5s
     static constexpr uint32_t MANUAL_SYNC_TIMEOUT = 5000; // 5s
 
     static const size_t MAX_NORMAL_PACK_ITEM_SIZE = 4000;
     static const size_t MAX_HPMODE_PACK_ITEM_SIZE = 2000; // slide window mode to reduce last ack transfer time
 
-    static constexpr uint32_t MIN_MTU_SIZE = 1024; // 1KB
+    static constexpr uint32_t MIN_MTU_SIZE = 1024;    // 1KB
     static constexpr uint32_t MAX_MTU_SIZE = 5242880; // 5MB
 
-    static constexpr uint32_t MIN_TIMEOUT = 5000; // 5s
-    static constexpr uint32_t MAX_TIMEOUT = 60000; // 60s
+    static constexpr uint32_t MIN_TIMEOUT = 5000;        // 5s
+    static constexpr uint32_t MAX_TIMEOUT = 60000;       // 60s
     static constexpr uint32_t MAX_SYNC_TIMEOUT = 300000; // 300s
-    static constexpr int INFINITE_WAIT = -1; // -1 is infinite waiting
+    static constexpr int INFINITE_WAIT = -1;             // -1 is infinite waiting
 
     static constexpr uint8_t DEFAULT_COMPTRESS_RATE = 100;
 
@@ -142,8 +142,8 @@ public:
     static constexpr int DOUBLE_PRECISION = 15;
     static constexpr int MAX_DISTRIBUTED_TABLE_COUNT = 32;
 
-    static constexpr uint64_t MAX_LOG_SIZE_HIGH = 0x400000000ULL; // 16GB
-    static constexpr uint64_t MAX_LOG_SIZE_LOW = 0x400000ULL; // 4MB
+    static constexpr uint64_t MAX_LOG_SIZE_HIGH = 0x400000000ULL;   // 16GB
+    static constexpr uint64_t MAX_LOG_SIZE_LOW = 0x400000ULL;       // 4MB
     static constexpr uint64_t MAX_LOG_SIZE_DEFAULT = 0x40000000ULL; // 1GB
 
     static constexpr int DEF_LIFE_CYCLE_TIME = 60000; // 60S
@@ -158,21 +158,21 @@ public:
     static const std::string RELATIONAL_PREFIX;
     static const std::string TIMESTAMP_ALIAS;
     static const std::string LOG_POSTFIX;
-    static constexpr const char *META_TABLE_POSTFIX = "metadata";
+    static constexpr const char* META_TABLE_POSTFIX = "metadata";
 
     static const std::string LOG_TABLE_VERSION_1;
     static const std::string LOG_TABLE_VERSION_2;
-    static constexpr const char *LOG_TABLE_VERSION_3 = "3.0";
-    static constexpr const char *LOG_TABLE_VERSION_4 = "4.0";
-    static constexpr const char *LOG_TABLE_VERSION_5 = "5.0";
-    static constexpr const char *LOG_TABLE_VERSION_5_1 = "5.01";
-    static constexpr const char *LOG_TABLE_VERSION_5_2 = "5.02"; // fix failure caused by comparing NULL using <>
-    static constexpr const char *LOG_TABLE_VERSION_5_3 = "5.03"; // add sharing_resource field
-    static constexpr const char *LOG_TABLE_VERSION_5_4 = "5.04"; // new flag bit 0x20 added, upgrade trigger
-    static constexpr const char *LOG_TABLE_VERSION_5_5 = "5.05"; // add status field
-    static constexpr const char *LOG_TABLE_VERSION_5_6 = "5.06"; // upgrade trigger for simple tracker log table
-    static constexpr const char *LOG_TABLE_VERSION_5_7 = "5.07"; // trigger slow sql optimization
-    static constexpr const char *LOG_TABLE_VERSION_5_8 = "5.08"; // migrate cursor to meta table
+    static constexpr const char* LOG_TABLE_VERSION_3 = "3.0";
+    static constexpr const char* LOG_TABLE_VERSION_4 = "4.0";
+    static constexpr const char* LOG_TABLE_VERSION_5 = "5.0";
+    static constexpr const char* LOG_TABLE_VERSION_5_1 = "5.01";
+    static constexpr const char* LOG_TABLE_VERSION_5_2 = "5.02"; // fix failure caused by comparing NULL using <>
+    static constexpr const char* LOG_TABLE_VERSION_5_3 = "5.03"; // add sharing_resource field
+    static constexpr const char* LOG_TABLE_VERSION_5_4 = "5.04"; // new flag bit 0x20 added, upgrade trigger
+    static constexpr const char* LOG_TABLE_VERSION_5_5 = "5.05"; // add status field
+    static constexpr const char* LOG_TABLE_VERSION_5_6 = "5.06"; // upgrade trigger for simple tracker log table
+    static constexpr const char* LOG_TABLE_VERSION_5_7 = "5.07"; // trigger slow sql optimization
+    static constexpr const char* LOG_TABLE_VERSION_5_8 = "5.08"; // migrate cursor to meta table
     static const std::string LOG_TABLE_VERSION_CURRENT;
 
     static const std::string LOG_TABLE_VERSION_KEY;
@@ -187,17 +187,17 @@ public:
 
     static constexpr int HASH_KEY_SIZE = 32; // size of SHA256_DIGEST_LENGTH
 
-    static constexpr const char *TABLE_IS_DROPPED = "table_is_dropped_";
+    static constexpr const char* TABLE_IS_DROPPED = "table_is_dropped_";
 
-    static constexpr const char *SQLITE_INNER_ROWID = "_rowid_";
+    static constexpr const char* SQLITE_INNER_ROWID = "_rowid_";
     static constexpr int32_t DEFAULT_ROW_ID = -1;
     static constexpr int STR_TO_LL_BY_DEVALUE = 10;
     // key in meta_data
-    static constexpr const char *LOCALTIME_OFFSET_KEY = "localTimeOffset";
+    static constexpr const char* LOCALTIME_OFFSET_KEY = "localTimeOffset";
 
     static constexpr uint64_t OBSERVER_CHANGES_MASK = 0XF00;
 
-    static constexpr const char *STORAGE_TYPE_LONG = "long";
+    static constexpr const char* STORAGE_TYPE_LONG = "long";
 };
 } // namespace DistributedDB
 #endif // DISTRIBUTEDDB_CONSTANT_H

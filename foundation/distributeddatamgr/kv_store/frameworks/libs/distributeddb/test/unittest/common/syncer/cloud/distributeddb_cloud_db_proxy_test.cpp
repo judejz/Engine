@@ -31,35 +31,20 @@ using namespace testing::ext;
 using namespace DistributedDB;
 
 namespace {
-constexpr const char *TABLE_NAME = "Table";
+constexpr const char* TABLE_NAME = "Table";
 std::vector<Field> GetFields()
 {
-    return {
-        {
-            .colName = "col1",
-            .type = TYPE_INDEX<int64_t>,
-            .primary = true,
-            .nullable = false
-        },
-        {
-            .colName = "col2",
-            .type = TYPE_INDEX<std::string>,
-            .primary = false
-        },
-        {
-            .colName = "col3",
-            .type = TYPE_INDEX<Bytes>,
-            .primary = false
-        }
-    };
+    return { { .colName = "col1", .type = TYPE_INDEX<int64_t>, .primary = true, .nullable = false },
+        { .colName = "col2", .type = TYPE_INDEX<std::string>, .primary = false },
+        { .colName = "col3", .type = TYPE_INDEX<Bytes>, .primary = false } };
 }
 
-void ModifyRecords(std::vector<VBucket> &expectRecord)
+void ModifyRecords(std::vector<VBucket>& expectRecord)
 {
     std::vector<VBucket> tempRecord;
-    for (const auto &record: expectRecord) {
+    for (const auto& record : expectRecord) {
         VBucket bucket;
-        for (auto &[field, val] : record) {
+        for (auto& [field, val] : record) {
             LOGD("modify field %s", field.c_str());
             if (val.index() == TYPE_INDEX<int64_t>) {
                 int64_t v = std::get<int64_t>(val);
@@ -73,13 +58,13 @@ void ModifyRecords(std::vector<VBucket> &expectRecord)
     expectRecord = tempRecord;
 }
 
-DBStatus Sync(CloudSyncer *cloudSyncer, int &callCount)
+DBStatus Sync(CloudSyncer* cloudSyncer, int& callCount)
 {
     std::mutex processMutex;
     std::condition_variable cv;
     SyncProcess syncProcess;
     const auto callback = [&callCount, &syncProcess, &processMutex, &cv](
-        const std::map<std::string, SyncProcess> &process) {
+                              const std::map<std::string, SyncProcess>& process) {
         {
             std::lock_guard<std::mutex> autoLock(processMutex);
             syncProcess = process.begin()->second;
@@ -97,9 +82,7 @@ DBStatus Sync(CloudSyncer *cloudSyncer, int &callCount)
     {
         LOGI("begin to wait sync");
         std::unique_lock<std::mutex> uniqueLock(processMutex);
-        cv.wait(uniqueLock, [&syncProcess]() {
-            return syncProcess.process == ProcessStatus::FINISHED;
-        });
+        cv.wait(uniqueLock, [&syncProcess]() { return syncProcess.process == ProcessStatus::FINISHED; });
         LOGI("end to wait sync");
     }
     return syncProcess.errCode;
@@ -116,13 +99,9 @@ protected:
     std::shared_ptr<VirtualCloudDb> virtualCloudDb_ = nullptr;
 };
 
-void DistributedDBCloudDBProxyTest::SetUpTestCase()
-{
-}
+void DistributedDBCloudDBProxyTest::SetUpTestCase() {}
 
-void DistributedDBCloudDBProxyTest::TearDownTestCase()
-{
-}
+void DistributedDBCloudDBProxyTest::TearDownTestCase() {}
 
 void DistributedDBCloudDBProxyTest::SetUp()
 {
@@ -184,13 +163,9 @@ HWTEST_F(DistributedDBCloudDBProxyTest, CloudDBProxyTest002, TestSize.Level0)
      * @tc.steps: step2. insert data to cloud db
      * @tc.expected: step2. OK
      */
-    TableSchema schema = {
-        .name = TABLE_NAME,
-        .sharedTableName = "",
-        .fields = GetFields()
-    };
+    TableSchema schema = { .name = TABLE_NAME, .sharedTableName = "", .fields = GetFields() };
     std::vector<VBucket> expectRecords = CloudDBDataUtils::GenerateRecords(10, schema); // generate 10 records
-    std::vector<VBucket> expectExtends = CloudDBDataUtils::GenerateExtends(10); // generate 10 extends
+    std::vector<VBucket> expectExtends = CloudDBDataUtils::GenerateExtends(10);         // generate 10 extends
     Info uploadInfo;
     std::vector<VBucket> insert = expectRecords;
     EXPECT_EQ(proxy.BatchInsert(TABLE_NAME, insert, expectExtends, uploadInfo), OK);
@@ -205,7 +180,7 @@ HWTEST_F(DistributedDBCloudDBProxyTest, CloudDBProxyTest002, TestSize.Level0)
      */
     ASSERT_EQ(actualRecords.size(), expectRecords.size());
     for (size_t i = 0; i < actualRecords.size(); ++i) {
-        for (const auto &field: schema.fields) {
+        for (const auto& field : schema.fields) {
             Type expect = expectRecords[i][field.colName];
             Type actual = actualRecords[i][field.colName];
             EXPECT_EQ(expect.index(), actual.index());
@@ -227,11 +202,7 @@ HWTEST_F(DistributedDBCloudDBProxyTest, CloudDBProxyTest002, TestSize.Level0)
  */
 HWTEST_F(DistributedDBCloudDBProxyTest, CloudDBProxyTest003, TestSize.Level0)
 {
-    TableSchema schema = {
-        .name = TABLE_NAME,
-        .sharedTableName = "",
-        .fields = GetFields()
-    };
+    TableSchema schema = { .name = TABLE_NAME, .sharedTableName = "", .fields = GetFields() };
     /**
      * @tc.steps: step1. set cloud db to proxy
      * @tc.expected: step1. E_OK
@@ -243,7 +214,7 @@ HWTEST_F(DistributedDBCloudDBProxyTest, CloudDBProxyTest003, TestSize.Level0)
      * @tc.expected: step2. OK
      */
     std::vector<VBucket> expectRecords = CloudDBDataUtils::GenerateRecords(10, schema); // generate 10 records
-    std::vector<VBucket> expectExtends = CloudDBDataUtils::GenerateExtends(10); // generate 10 extends
+    std::vector<VBucket> expectExtends = CloudDBDataUtils::GenerateExtends(10);         // generate 10 extends
     Info uploadInfo;
     std::vector<VBucket> insert = expectRecords;
     EXPECT_EQ(proxy.BatchInsert(TABLE_NAME, insert, expectExtends, uploadInfo), OK);
@@ -264,7 +235,7 @@ HWTEST_F(DistributedDBCloudDBProxyTest, CloudDBProxyTest003, TestSize.Level0)
     EXPECT_EQ(proxy.Query(TABLE_NAME, extend, actualRecords), -E_QUERY_END);
     ASSERT_EQ(actualRecords.size(), expectRecords.size());
     for (size_t i = 0; i < actualRecords.size(); ++i) {
-        for (const auto &field: schema.fields) {
+        for (const auto& field : schema.fields) {
             Type expect = expectRecords[i][field.colName];
             Type actual = actualRecords[i][field.colName];
             EXPECT_EQ(expect.index(), actual.index());
@@ -291,7 +262,7 @@ HWTEST_F(DistributedDBCloudDBProxyTest, CloudDBProxyTest005, TestSize.Level0)
      * @tc.expected: step1. E_OK
      */
     auto iCloud = std::make_shared<MockICloudSyncStorageInterface>();
-    auto cloudSyncer = new(std::nothrow) VirtualCloudSyncer(StorageProxy::GetCloudDb(iCloud.get()));
+    auto cloudSyncer = new (std::nothrow) VirtualCloudSyncer(StorageProxy::GetCloudDb(iCloud.get()));
     EXPECT_CALL(*iCloud, StartTransaction).WillRepeatedly(testing::Return(E_OK));
     EXPECT_CALL(*iCloud, Commit).WillRepeatedly(testing::Return(E_OK));
     ASSERT_NE(cloudSyncer, nullptr);
@@ -383,7 +354,7 @@ HWTEST_F(DistributedDBCloudDBProxyTest, CloudDBProxyTest009, TestSize.Level3)
     EXPECT_CALL(*iCloud, Commit).WillRepeatedly(testing::Return(E_OK));
     EXPECT_CALL(*iCloud, StartTransaction).WillRepeatedly(testing::Return(E_OK));
     EXPECT_CALL(*iCloud, Rollback).WillRepeatedly(testing::Return(E_OK));
-    auto cloudSyncer = new(std::nothrow) VirtualCloudSyncer(StorageProxy::GetCloudDb(iCloud.get()));
+    auto cloudSyncer = new (std::nothrow) VirtualCloudSyncer(StorageProxy::GetCloudDb(iCloud.get()));
     ASSERT_NE(cloudSyncer, nullptr);
     cloudSyncer->SetCloudDB(virtualCloudDb_);
     cloudSyncer->SetSyncAction(true, false);
@@ -399,10 +370,10 @@ HWTEST_F(DistributedDBCloudDBProxyTest, CloudDBProxyTest009, TestSize.Level3)
     bool finished = false;
     std::condition_variable cv;
     LOGI("[CloudDBProxyTest009] Call cloud sync");
-    const auto callback = [&finished, &processMutex, &cv](const std::map<std::string, SyncProcess> &process) {
+    const auto callback = [&finished, &processMutex, &cv](const std::map<std::string, SyncProcess>& process) {
         {
             std::lock_guard<std::mutex> autoLock(processMutex);
-            for (const auto &item: process) {
+            for (const auto& item : process) {
                 if (item.second.process == DistributedDB::FINISHED) {
                     finished = true;
                     EXPECT_EQ(item.second.errCode, DB_CLOSED);
@@ -417,9 +388,7 @@ HWTEST_F(DistributedDBCloudDBProxyTest, CloudDBProxyTest009, TestSize.Level3)
     {
         LOGI("[CloudDBProxyTest009] begin to wait sync");
         std::unique_lock<std::mutex> uniqueLock(processMutex);
-        cv.wait_for(uniqueLock, std::chrono::milliseconds(DBConstant::MIN_TIMEOUT), [&finished]() {
-            return finished;
-        });
+        cv.wait_for(uniqueLock, std::chrono::milliseconds(DBConstant::MIN_TIMEOUT), [&finished]() { return finished; });
         LOGI("[CloudDBProxyTest009] end to wait sync");
     }
     RefObject::KillAndDecObjRef(cloudSyncer);
@@ -492,9 +461,8 @@ HWTEST_F(DistributedDBCloudDBProxyTest, CloudDBProxyTest011, TestSize.Level2)
     }
     LOGI("[CloudDBProxyTest011] Begin wait all task finish");
     std::unique_lock<std::mutex> uniqueLock(waitMutex);
-    waitCv.wait_for(uniqueLock, std::chrono::milliseconds(DBConstant::MAX_TIMEOUT), [&currentCount, scheduleCount]() {
-        return currentCount >= scheduleCount;
-    });
+    waitCv.wait_for(uniqueLock, std::chrono::milliseconds(DBConstant::MAX_TIMEOUT),
+        [&currentCount, scheduleCount]() { return currentCount >= scheduleCount; });
     LOGI("[CloudDBProxyTest011] End wait all task finish");
     EXPECT_EQ(currentCount, scheduleCount);
 }
@@ -514,7 +482,7 @@ HWTEST_F(DistributedDBCloudDBProxyTest, CloudSyncQueue001, TestSize.Level2)
      */
     auto iCloud = std::make_shared<MockICloudSyncStorageInterface>();
     ASSERT_NE(iCloud, nullptr);
-    auto cloudSyncer = new(std::nothrow) VirtualCloudSyncer(StorageProxy::GetCloudDb(iCloud.get()));
+    auto cloudSyncer = new (std::nothrow) VirtualCloudSyncer(StorageProxy::GetCloudDb(iCloud.get()));
     ASSERT_NE(cloudSyncer, nullptr);
     EXPECT_CALL(*iCloud, Rollback).WillRepeatedly(testing::Return(E_OK));
     EXPECT_CALL(*iCloud, Commit).WillRepeatedly(testing::Return(E_OK));
@@ -554,7 +522,7 @@ HWTEST_F(DistributedDBCloudDBProxyTest, CloudSyncQueue002, TestSize.Level2)
     EXPECT_CALL(*iCloud, Rollback).WillRepeatedly(testing::Return(E_OK));
     EXPECT_CALL(*iCloud, Commit).WillRepeatedly(testing::Return(E_OK));
     EXPECT_CALL(*iCloud, StartTransaction).WillRepeatedly(testing::Return(E_OK));
-    auto cloudSyncer = new(std::nothrow) VirtualCloudSyncer(StorageProxy::GetCloudDb(iCloud.get()));
+    auto cloudSyncer = new (std::nothrow) VirtualCloudSyncer(StorageProxy::GetCloudDb(iCloud.get()));
     ASSERT_NE(cloudSyncer, nullptr);
     cloudSyncer->SetCloudDB(virtualCloudDb_);
     cloudSyncer->SetSyncAction(true, false);
@@ -593,17 +561,19 @@ HWTEST_F(DistributedDBCloudDBProxyTest, CloudSyncerTest001, TestSize.Level2)
     EXPECT_CALL(*iCloud, StartTransaction).WillRepeatedly(testing::Return(E_OK));
     EXPECT_CALL(*iCloud, Commit).WillRepeatedly(testing::Return(E_OK));
     EXPECT_CALL(*iCloud, GetIdentify).WillRepeatedly(testing::Return("CloudSyncerTest001"));
-    auto cloudSyncer = new(std::nothrow) VirtualCloudSyncer(StorageProxy::GetCloudDb(iCloud.get()));
+    auto cloudSyncer = new (std::nothrow) VirtualCloudSyncer(StorageProxy::GetCloudDb(iCloud.get()));
     std::atomic<int> callCount = 0;
     std::condition_variable cv;
-    cloudSyncer->SetCurrentTaskInfo([&callCount, &cv](const std::map<std::string, SyncProcess> &) {
-        callCount++;
-        int before = callCount;
-        LOGD("on callback %d", before);
-        std::this_thread::sleep_for(std::chrono::seconds(1));
-        EXPECT_EQ(before, callCount);
-        cv.notify_all();
-    }, 1u);
+    cloudSyncer->SetCurrentTaskInfo(
+        [&callCount, &cv](const std::map<std::string, SyncProcess>&) {
+            callCount++;
+            int before = callCount;
+            LOGD("on callback %d", before);
+            std::this_thread::sleep_for(std::chrono::seconds(1));
+            EXPECT_EQ(before, callCount);
+            cv.notify_all();
+        },
+        1u);
     const int notifyCount = 2;
     for (int i = 0; i < notifyCount; ++i) {
         cloudSyncer->Notify();
@@ -611,9 +581,8 @@ HWTEST_F(DistributedDBCloudDBProxyTest, CloudSyncerTest001, TestSize.Level2)
     cloudSyncer->SetCurrentTaskInfo(nullptr, 0); // 0 is invalid task id
     std::mutex processMutex;
     std::unique_lock<std::mutex> uniqueLock(processMutex);
-    cv.wait_for(uniqueLock, std::chrono::milliseconds(DBConstant::MIN_TIMEOUT), [&callCount]() {
-        return callCount == notifyCount;
-    });
+    cv.wait_for(uniqueLock, std::chrono::milliseconds(DBConstant::MIN_TIMEOUT),
+        [&callCount]() { return callCount == notifyCount; });
     cloudSyncer->Close();
     RefObject::KillAndDecObjRef(cloudSyncer);
 }
@@ -630,7 +599,7 @@ HWTEST_F(DistributedDBCloudDBProxyTest, SameBatchTest001, TestSize.Level0)
     std::map<std::string, LogInfo> localLogInfoCache;
     LogInfo cloudInfo;
     LogInfo localInfo;
-    localInfo.hashKey = {'k'};
+    localInfo.hashKey = { 'k' };
     cloudInfo.cloudGid = "gid";
     /**
      * @tc.steps: step1. insert cloud into local
@@ -685,4 +654,4 @@ HWTEST_F(DistributedDBCloudDBProxyTest, SameBatchTest002, TestSize.Level0)
     // index start with zero
     EXPECT_EQ(CloudSyncUtils::CalOpType(param, param.downloadData.data.size() - 1), OpType::UPDATE);
 }
-}
+} // namespace

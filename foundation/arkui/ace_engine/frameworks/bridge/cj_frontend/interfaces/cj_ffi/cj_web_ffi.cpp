@@ -248,8 +248,8 @@ void FfiOHOSAceFrameworkWebCreate(const char* src, int64_t controllerId, int32_t
 
         int32_t parentNWebId = -1;
         bool isPopup = CJWebWindowNewHandler::ExistController(controller, parentNWebId);
-        WebModel::GetInstance()->Create(src, std::move(setIdCallback), std::move(setHapPathCallback),
-            parentNWebId, isPopup, renderMode, mode);
+        WebModel::GetInstance()->Create(
+            src, std::move(setIdCallback), std::move(setHapPathCallback), parentNWebId, isPopup, renderMode, mode);
         WebModel::GetInstance()->SetPermissionClipboard(std::move(requestPermissionsFromUserCallback));
         if (!controller->customeSchemeCmdLine_.empty()) {
             WebModel::GetInstance()->SetCustomScheme(controller->customeSchemeCmdLine_);
@@ -461,7 +461,7 @@ void FfiOHOSAceFrameworkWebOnLoadIntercept(bool (*callback)(FfiWebResourceReques
     auto instanceId = Container::CurrentId();
     WeakPtr<NG::FrameNode> frameNode = AceType::WeakClaim(NG::ViewStackProcessor::GetInstance()->GetMainFrameNode());
     auto onLoadIntercept = [func = CJLambda::Create(callback), instanceId, node = frameNode](
-        const BaseEventInfo* info) -> bool  {
+                               const BaseEventInfo* info) -> bool {
         ContainerScope scope(instanceId);
         auto pipelineContext = PipelineContext::GetCurrentContext();
         CHECK_NULL_RETURN(pipelineContext, false);

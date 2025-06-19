@@ -18,13 +18,9 @@
 
 #ifdef RELATIONAL_STORE
 namespace DistributedDB {
-SingleVerRelationalSyncTaskContext::SingleVerRelationalSyncTaskContext()
-    : SingleVerSyncTaskContext()
-{}
+SingleVerRelationalSyncTaskContext::SingleVerRelationalSyncTaskContext() : SingleVerSyncTaskContext() {}
 
-SingleVerRelationalSyncTaskContext::~SingleVerRelationalSyncTaskContext()
-{
-}
+SingleVerRelationalSyncTaskContext::~SingleVerRelationalSyncTaskContext() {}
 
 std::string SingleVerRelationalSyncTaskContext::GetQuerySyncId() const
 {
@@ -51,7 +47,7 @@ void SingleVerRelationalSyncTaskContext::Clear()
     SingleVerSyncTaskContext::Clear();
 }
 
-void SingleVerRelationalSyncTaskContext::CopyTargetData(const ISyncTarget *target, const TaskParam &taskParam)
+void SingleVerRelationalSyncTaskContext::CopyTargetData(const ISyncTarget* target, const TaskParam& taskParam)
 {
     SingleVerSyncTaskContext::CopyTargetData(target, taskParam);
     std::string hashTableName;
@@ -72,22 +68,22 @@ void SingleVerRelationalSyncTaskContext::CopyTargetData(const ISyncTarget *targe
     }
 }
 
-void SingleVerRelationalSyncTaskContext::SetRelationalSyncStrategy(const RelationalSyncStrategy &strategy,
-    bool isSchemaSync)
+void SingleVerRelationalSyncTaskContext::SetRelationalSyncStrategy(
+    const RelationalSyncStrategy& strategy, bool isSchemaSync)
 {
     std::lock_guard<std::mutex> autoLock(syncStrategyMutex_);
     relationalSyncStrategy_ = strategy;
     isSchemaSync_ = isSchemaSync;
 }
 
-std::pair<bool, bool> SingleVerRelationalSyncTaskContext::GetSchemaSyncStatus(QuerySyncObject &querySyncObject) const
+std::pair<bool, bool> SingleVerRelationalSyncTaskContext::GetSchemaSyncStatus(QuerySyncObject& querySyncObject) const
 {
     std::lock_guard<std::mutex> autoLock(syncStrategyMutex_);
     auto it = relationalSyncStrategy_.find(querySyncObject.GetRelationTableName());
     if (it == relationalSyncStrategy_.end()) {
-        return {false, isSchemaSync_};
+        return { false, isSchemaSync_ };
     }
-    return {it->second.permitSync, isSchemaSync_};
+    return { it->second.permitSync, isSchemaSync_ };
 }
 
 void SingleVerRelationalSyncTaskContext::SchemaChange()
@@ -100,12 +96,12 @@ void SingleVerRelationalSyncTaskContext::SchemaChange()
 bool SingleVerRelationalSyncTaskContext::IsSchemaCompatible() const
 {
     std::lock_guard<std::mutex> autoLock(syncStrategyMutex_);
-    for (const auto &strategy : relationalSyncStrategy_) {
+    for (const auto& strategy : relationalSyncStrategy_) {
         if (!strategy.second.permitSync) {
             return false;
         }
     }
     return true;
 }
-}
+} // namespace DistributedDB
 #endif

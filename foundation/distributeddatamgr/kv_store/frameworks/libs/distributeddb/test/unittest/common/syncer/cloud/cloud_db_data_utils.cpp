@@ -17,7 +17,7 @@
 #include "cloud/cloud_db_constant.h"
 #include "cloud/cloud_db_types.h"
 namespace DistributedDB {
-std::vector<VBucket> CloudDBDataUtils::GenerateRecords(int recordCounts, const TableSchema &schema)
+std::vector<VBucket> CloudDBDataUtils::GenerateRecords(int recordCounts, const TableSchema& schema)
 {
     std::vector<VBucket> records;
     records.resize(recordCounts);
@@ -27,11 +27,11 @@ std::vector<VBucket> CloudDBDataUtils::GenerateRecords(int recordCounts, const T
     return records;
 }
 
-VBucket CloudDBDataUtils::GenerateRecord(const DistributedDB::TableSchema &schema, int32_t start)
+VBucket CloudDBDataUtils::GenerateRecord(const DistributedDB::TableSchema& schema, int32_t start)
 {
     VBucket bucket;
     Type value = Nil();
-    for (const auto &field: schema.fields) {
+    for (const auto& field : schema.fields) {
         switch (field.type) {
             case TYPE_INDEX<int64_t>:
                 value = static_cast<int64_t>(start);
@@ -65,11 +65,9 @@ std::vector<VBucket> CloudDBDataUtils::GenerateExtends(int extendCounts)
     std::vector<VBucket> extends;
     extends.resize(extendCounts);
     for (int i = 0; i < extendCounts; ++i) {
-        VBucket info = {
-            { CloudDbConstant::DELETE_FIELD, false }
-        };
+        VBucket info = { { CloudDbConstant::DELETE_FIELD, false } };
         extends.push_back(info);
     }
     return extends;
 }
-}
+} // namespace DistributedDB

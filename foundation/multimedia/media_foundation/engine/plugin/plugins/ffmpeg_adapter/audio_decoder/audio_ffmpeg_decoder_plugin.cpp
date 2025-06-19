@@ -47,15 +47,15 @@ const std::set<AVCodecID> g_supportedCodec = {
 };
 
 std::map<AVCodecID, uint32_t> samplesPerFrameMap = {
-    {AV_CODEC_ID_MP3, 1152}, // 1152
-    {AV_CODEC_ID_FLAC, 8192}, // 8192
-    {AV_CODEC_ID_AAC, 2048},  // 2048
-    {AV_CODEC_ID_AAC_LATM, 2048}, // 2048
-    {AV_CODEC_ID_VORBIS, 8192}, // 8192
-    {AV_CODEC_ID_APE, 4608}, // 4608
-    {AV_CODEC_ID_AMR_NB, 160}, // 160
-    {AV_CODEC_ID_AMR_WB, 160}, // 160
-    {AV_CODEC_ID_OPUS, 960}, // 960
+    { AV_CODEC_ID_MP3, 1152 },      // 1152
+    { AV_CODEC_ID_FLAC, 8192 },     // 8192
+    { AV_CODEC_ID_AAC, 2048 },      // 2048
+    { AV_CODEC_ID_AAC_LATM, 2048 }, // 2048
+    { AV_CODEC_ID_VORBIS, 8192 },   // 8192
+    { AV_CODEC_ID_APE, 4608 },      // 4608
+    { AV_CODEC_ID_AMR_NB, 160 },    // 160
+    { AV_CODEC_ID_AMR_WB, 160 },    // 160
+    { AV_CODEC_ID_OPUS, 960 },      // 960
 };
 
 Status RegisterAudioDecoderPlugins(const std::shared_ptr<Register>& reg)
@@ -68,15 +68,15 @@ Status RegisterAudioDecoderPlugins(const std::shared_ptr<Register>& reg)
             continue;
         }
         if (g_supportedCodec.find(codec->id) == g_supportedCodec.end()) {
-            MEDIA_LOG_DD("codec " PUBLIC_LOG_S "(" PUBLIC_LOG_S ") is not supported right now",
-                         codec->name, codec->long_name);
+            MEDIA_LOG_DD(
+                "codec " PUBLIC_LOG_S "(" PUBLIC_LOG_S ") is not supported right now", codec->name, codec->long_name);
             continue;
         }
         CodecPluginDef definition;
         definition.name = "ffmpegAuDec_" + std::string(codec->name);
         definition.pluginType = PluginType::AUDIO_DECODER;
         definition.rank = 100; // 100
-        definition.creator = [] (const std::string& name) -> std::shared_ptr<CodecPlugin> {
+        definition.creator = [](const std::string& name) -> std::shared_ptr<CodecPlugin> {
             return std::make_shared<AudioFfmpegDecoderPlugin>(name);
         };
         UpdatePluginDefinition(codec, definition);
@@ -101,7 +101,7 @@ void UpdateInCaps(const AVCodec* codec, CodecPluginDef& definition)
 
     if (codec->supported_samplerates != nullptr) {
         DiscreteCapability<uint32_t> values;
-        size_t index {0};
+        size_t index { 0 };
         for (; codec->supported_samplerates[index] != 0; ++index) {
             values.push_back(codec->supported_samplerates[index]);
         }
@@ -112,7 +112,7 @@ void UpdateInCaps(const AVCodec* codec, CodecPluginDef& definition)
 
     if (codec->channel_layouts != nullptr) {
         DiscreteCapability<AudioChannelLayout> values;
-        size_t index {0};
+        size_t index { 0 };
         for (; codec->channel_layouts[index] != 0; ++index) {
             values.push_back(AudioChannelLayout(codec->channel_layouts[index]));
         }
@@ -164,9 +164,8 @@ void UpdateOutCaps(const AVCodec* codec, CodecPluginDef& definition)
 {
     CapabilityBuilder capBuilder;
     capBuilder.SetMime(OHOS::Media::MEDIA_MIME_AUDIO_RAW);
-    switch(codec->id){
-        case AV_CODEC_ID_OPUS:
-        {
+    switch (codec->id) {
+        case AV_CODEC_ID_OPUS: {
             DiscreteCapability<AudioSampleFormat> values;
             values.push_back(ConvFf2PSampleFmt(AV_SAMPLE_FMT_FLTP));
             capBuilder.SetAudioSampleFormatList(values);
@@ -177,7 +176,7 @@ void UpdateOutCaps(const AVCodec* codec, CodecPluginDef& definition)
     }
     if (codec->sample_fmts != nullptr) {
         DiscreteCapability<AudioSampleFormat> values;
-        size_t index {0};
+        size_t index { 0 };
         for (; codec->sample_fmts[index] != AV_SAMPLE_FMT_NONE; ++index) {
             values.push_back(ConvFf2PSampleFmt(codec->sample_fmts[index]));
         }
@@ -217,12 +216,12 @@ Status AudioFfmpegDecoderPlugin::Init()
     {
         OSAL::ScopedLock lock(avMutex_);
         avCodec_ = ite->second;
-        cachedFrame_ = std::shared_ptr<AVFrame>(av_frame_alloc(), [](AVFrame *fp) { av_frame_free(&fp); });
+        cachedFrame_ = std::shared_ptr<AVFrame>(av_frame_alloc(), [](AVFrame* fp) { av_frame_free(&fp); });
     }
 
     {
         OSAL::ScopedLock lock1(parameterMutex_);
-        audioParameter_[Tag::REQUIRED_OUT_BUFFER_CNT] = (uint32_t) BUFFER_QUEUE_SIZE;
+        audioParameter_[Tag::REQUIRED_OUT_BUFFER_CNT] = (uint32_t)BUFFER_QUEUE_SIZE;
         if (samplesPerFrameMap.count(avCodec_->id)) {
             audioParameter_[Tag::AUDIO_SAMPLE_PER_FRAME] = samplesPerFrameMap[avCodec_->id];
         } else {
@@ -267,7 +266,7 @@ Status AudioFfmpegDecoderPlugin::GetParameter(Tag tag, ValueType& value)
     return Status::ERROR_INVALID_PARAMETER;
 }
 
-template <typename T>
+template<typename T>
 Status AudioFfmpegDecoderPlugin::FindInParameterMapThenAssignLocked(Tag tag, T& assign)
 {
     if (audioParameter_.count(tag) == 0) {
@@ -285,15 +284,15 @@ Status AudioFfmpegDecoderPlugin::FindInParameterMapThenAssignLocked(Tag tag, T& 
 
 Status AudioFfmpegDecoderPlugin::Prepare()
 {
-#define FAIL_RET_WHEN_ASSIGN_LOCKED(tag, type, assign) \
-do { \
-    type tmpVal; \
-    auto ret = FindInParameterMapThenAssignLocked(tag, tmpVal); \
-    if (ret != Status::OK) { \
-        return ret; \
-    } \
-    (assign) = tmpVal; \
-} while (0)
+#define FAIL_RET_WHEN_ASSIGN_LOCKED(tag, type, assign)              \
+    do {                                                            \
+        type tmpVal;                                                \
+        auto ret = FindInParameterMapThenAssignLocked(tag, tmpVal); \
+        if (ret != Status::OK) {                                    \
+            return ret;                                             \
+        }                                                           \
+        (assign) = tmpVal;                                          \
+    } while (0)
     AVCodecContext* context = nullptr;
     {
         OSAL::ScopedLock lock(avMutex_);
@@ -301,9 +300,7 @@ do { \
         context = avcodec_alloc_context3(avCodec_.get());
     }
     FALSE_RETURN_V_MSG_E(context != nullptr, Status::ERROR_NO_MEMORY, "can't allocate codec context");
-    auto tmpCtx = std::shared_ptr<AVCodecContext>(context, [](AVCodecContext* ptr) {
-        avcodec_free_context(&ptr);
-    });
+    auto tmpCtx = std::shared_ptr<AVCodecContext>(context, [](AVCodecContext* ptr) { avcodec_free_context(&ptr); });
     {
         OSAL::ScopedLock lock1(parameterMutex_);
         FAIL_RET_WHEN_ASSIGN_LOCKED(Tag::AUDIO_CHANNELS, uint32_t, tmpCtx->channels);
@@ -326,9 +323,7 @@ do { \
         OSAL::ScopedLock lock(avMutex_);
         avCodecContext_ = tmpCtx;
     }
-    avPacket_ = std::shared_ptr<AVPacket>(av_packet_alloc(), [](AVPacket* ptr) {
-        av_packet_free(&ptr);
-    });
+    avPacket_ = std::shared_ptr<AVPacket>(av_packet_alloc(), [](AVPacket* ptr) { av_packet_free(&ptr); });
     return Status::OK;
 #undef FAIL_RET_WHEN_ASSIGN_LOCKED
 }
@@ -529,7 +524,7 @@ Status AudioFfmpegDecoderPlugin::SendBufferLocked(const std::shared_ptr<Buffer>&
         return Status::OK;
     } else if (ret == AVERROR(EAGAIN)) {
         return Status::ERROR_AGAIN;
-    } else if (ret == AVERROR_EOF) {  // AVStrError(ret).c_str() == "End of file"
+    } else if (ret == AVERROR_EOF) { // AVStrError(ret).c_str() == "End of file"
         return Status::END_OF_STREAM;
     } else {
         MEDIA_LOG_E("send buffer error " PUBLIC_LOG_S, AVStrError(ret).c_str());
@@ -545,7 +540,7 @@ Status AudioFfmpegDecoderPlugin::ReceiveFrameSucc(const std::shared_ptr<Buffer>&
     auto sampleFormat = static_cast<AVSampleFormat>(cachedFrame_->format);
     int32_t bytePerSample = av_get_bytes_per_sample(sampleFormat);
     size_t outputSize =
-            static_cast<size_t>(samples) * static_cast<size_t>(bytePerSample) * static_cast<size_t>(channels);
+        static_cast<size_t>(samples) * static_cast<size_t>(bytePerSample) * static_cast<size_t>(channels);
     auto ioInfoMem = ioInfo->GetMemory();
     if (ioInfoMem == nullptr) {
         MEDIA_LOG_E("ReceiveFrameSucc ioInfo GetMemory nullptr");
@@ -607,8 +602,8 @@ Status AudioFfmpegDecoderPlugin::ReceiveBufferLocked(const std::shared_ptr<Buffe
                 cachedFrame_->pts = curBufferGroupPts_;
                 preBufferGroupPts_ = curBufferGroupPts_;
             } else {
-                cachedFrame_->pts = curBufferGroupPts_ + abs(curBufferGroupPts_ - preBufferGroupPts_) *
-                    (bufferIndex_ - 1) / bufferNum_;
+                cachedFrame_->pts =
+                    curBufferGroupPts_ + abs(curBufferGroupPts_ - preBufferGroupPts_) * (bufferIndex_ - 1) / bufferNum_;
             }
         }
         MEDIA_LOG_DD("receive one frame");
@@ -634,7 +629,7 @@ Status AudioFfmpegDecoderPlugin::ReceiveBufferLocked(const std::shared_ptr<Buffe
 
 Status AudioFfmpegDecoderPlugin::ReceiveBuffer()
 {
-    std::shared_ptr<Buffer> ioInfo {outBuffer_};
+    std::shared_ptr<Buffer> ioInfo { outBuffer_ };
     if ((ioInfo == nullptr) || ioInfo->IsEmpty() || ioInfo->GetBufferMeta() == nullptr ||
         (ioInfo->GetBufferMeta()->GetType() != BufferMetaType::AUDIO)) {
         MEDIA_LOG_W("cannot fetch valid buffer to output");
@@ -655,7 +650,7 @@ std::shared_ptr<Allocator> AudioFfmpegDecoderPlugin::GetAllocator()
 {
     return nullptr;
 }
-} // Ffmpeg
+} // namespace Ffmpeg
 } // namespace Plugin
 } // namespace Media
 } // namespace OHOS

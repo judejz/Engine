@@ -86,7 +86,7 @@ bool RSSystemProperties::GetOcclusionEnabled()
     return {};
 }
 
-std::string RSSystemProperties::GetRSEventProperty(const std::string &paraName)
+std::string RSSystemProperties::GetRSEventProperty(const std::string& paraName)
 {
     return {};
 }
@@ -133,9 +133,7 @@ long long int RSSystemProperties::GetDumpSurfaceId()
     return {};
 }
 
-void RSSystemProperties::SetDrawTextAsBitmap(bool flag)
-{
-}
+void RSSystemProperties::SetDrawTextAsBitmap(bool flag) {}
 
 bool RSSystemProperties::GetDrawTextAsBitmap()
 {
@@ -257,11 +255,10 @@ bool RSSystemProperties::GetForegroundFilterEnabled()
     return true;
 }
 
-
 const std::vector<float>& RSSystemProperties::GetAiInvertCoef()
 {
     // Configure AiInvertCoef: Low, High, Threshold, Opacity, Saturation, Filter Radius.
-    std::vector<float> aiInvertCoef = {0.0, 1.0, 0.55, 0.4, 1.6, 45.0};
+    std::vector<float> aiInvertCoef = { 0.0, 1.0, 0.55, 0.4, 1.6, 45.0 };
     return aiInvertCoef;
 }
 
