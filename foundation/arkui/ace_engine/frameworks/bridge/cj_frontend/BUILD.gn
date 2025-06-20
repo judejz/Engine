@@ -114,7 +114,7 @@ template("cj_frontend_source_set") {
       # "interfaces/cj_ffi/cj_hyperlink_ffi.cpp",
       "interfaces/cj_ffi/cj_if_else_ffi.cpp",
       # "interfaces/cj_ffi/cj_image_animator_ffi.cpp",
-      # "interfaces/cj_ffi/cj_image_ffi.cpp",   # [TODO] support pixelMap
+      "interfaces/cj_ffi/cj_image_ffi.cpp",   # [TODO] support pixelMap
       # "interfaces/cj_ffi/cj_image_span_ffi.cpp",
       "interfaces/cj_ffi/cj_interactable_view_ffi.cpp", # [TODO] support pixelMap
       "interfaces/cj_ffi/cj_lazy_foreach_ffi.cpp",
