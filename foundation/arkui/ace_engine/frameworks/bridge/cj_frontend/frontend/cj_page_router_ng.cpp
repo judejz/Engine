@@ -15,6 +15,9 @@
 
 #include "bridge/cj_frontend/frontend/cj_page_router_ng.h"
 
+#include "third_party/bounds_checking_function/include/securec.h"
+
+#include "base/error/error_code.h"
 #include "base/i18n/localization.h"
 #include "bridge/cj_frontend/runtime/cj_runtime_delegate.h"
 #include "bridge/cj_frontend/frontend/cj_frontend_abstract.h"
@@ -288,7 +291,7 @@ int32_t CJPageRouterNG::GetStackSize() const
     return static_cast<int32_t>(pageRouterStack_.size());
 }
 
-void CJPageRouterNG::GetState(int32_t& index, std::string& name, std::string& path)
+void CJPageRouterNG::GetState(int32_t& index, std::string& name, std::string& path, std::string& params)
 {
     if (pageRouterStack_.empty()) {
         LOGE("fail to get page state due to stack is null");
@@ -303,6 +306,7 @@ void CJPageRouterNG::GetState(int32_t& index, std::string& name, std::string& pa
     CHECK_NULL_VOID(pageInfo);
     name = pageInfo->GetPageUrl();
     path = pageInfo->GetPagePath();
+    params = GetParams();
 }
 
 std::string CJPageRouterNG::GetParams() const
@@ -712,5 +716,177 @@ void CJPageRouterNG::FlushReload()
         }
         view->MarkNeedUpdate();
     }
+}
+
+void CJPageRouterNG::UpdateSrcPage()
+{
+    auto currentObj = Container::Current();
+    CHECK_NULL_VOID(currentObj);
+    auto context = AceType::DynamicCast<NG::PipelineContext>(currentObj->GetPipelineContext());
+    auto stageManager = context->GetStageManager();
+    CHECK_NULL_VOID(stageManager);
+    stageManager->SetSrcPage(GetCurrentPageNode());
+}
+
+void CJPageRouterNG::GetStateByIndex(int32_t& index, std::string& name, std::string& path, std::string& params)
+{
+    if (pageRouterStack_.empty() || static_cast<int32_t>(pageRouterStack_.size()) < index) {
+        LOGE("fail to get page state due to stack is null");
+        index = 0;
+        return;
+    }
+    auto pageNode = pageRouterStack_.back().Upgrade();
+    CHECK_NULL_VOID(pageNode);
+    auto pagePattern = pageNode->GetPattern<NG::PagePattern>();
+    CHECK_NULL_VOID(pagePattern);
+    auto pageInfo = pagePattern->GetPageInfo();
+    CHECK_NULL_VOID(pageInfo);
+    name = pageInfo->GetPageUrl();
+    path = pageInfo->GetPagePath();
+    params = GetParams();
+}
+static char* CopyStr(const std::string& str)
+{
+    char* newStr = new (std::nothrow) char[str.length() + 1];
+    if (newStr == nullptr) {
+        return nullptr;
+    }
+
+    int err = strcpy_s(newStr, str.length() + 1, str.c_str());
+    if (err != 0) {
+        delete[] newStr;
+        return nullptr;
+    }
+
+    return newStr;
+}
+std::vector<CJPageRouterAbstract::RouterState> CJPageRouterNG::GetStateByUrl(const std::string& url)
+{
+    std::vector<CJPageRouterAbstract::RouterState> ret;
+    if (pageRouterStack_.empty()) {
+        LOGE("fail to get page state due to stack is null");
+        return ret;
+    }
+    int64_t index = 0;
+    for (auto it = pageRouterStack_.begin(); it != pageRouterStack_.end(); ++it) {
+        std::string name = "";
+        std::string path = "";
+        std::string params = "";
+        auto pageNode = it->Upgrade();
+        if (!pageNode)
+            return ret;
+        auto pagePattern = pageNode->GetPattern<NG::PagePattern>();
+        if (!pagePattern)
+            return ret;
+        auto pageInfo = pagePattern->GetPageInfo();
+        if (!pageInfo)
+            return ret;
+        name = pageInfo->GetPageUrl();
+        if (name == url) {
+            path = pageInfo->GetPagePath();
+            params = GetParams();
+            ret.push_back({ index + 1, CopyStr(name), CopyStr(path), CopyStr(params) });
+        }
+        index++;
+    }
+    return ret;
+}
+void CJPageRouterNG::StartBackIndex(int32_t& index, const std::string& params)
+{
+    std::string pagePath;
+    int32_t pageRouterSize = static_cast<int32_t>(pageRouterStack_.size());
+    if (pageRouterSize < index) {
+        return;
+    }
+    if (pageRouterSize < PAGE_SIZE_TWO) {
+        LOGI("router stack is only one, back to desktop");
+        ExitToDesktop();
+        return;
+    }
+    UpdateSrcPage();
+    PopPageToIndex(index, params, true, true);
+}
+
+void CJPageRouterNG::StartPushPageWithCallback(const RouterPageInfo& target, const std::string& params)
+{
+    ProcessGuard guard(this);
+    if (target.url.empty()) {
+        LOGE("router.Push uri is empty");
+        return;
+    }
+    UpdateSrcPage();
+    if (GetStackSize() >= MAX_ROUTER_STACK_SIZE) {
+        if (target.callback != nullptr) {
+            target.callback(ERROR_CODE_PAGE_STACK_FULL);
+        }
+        return;
+    }
+    if (target.routerMode == RouterMode::SINGLE) {
+        auto pageInfo = FindPageInStack(target.url);
+        if (pageInfo.second) {
+            // find page in stack, move postion and update params.
+            MovePageToFront(pageInfo.first, pageInfo.second, params, false);
+            return;
+        }
+    }
+
+    LoadPage(GenerateNextPageId(), target, params);
+}
+void CJPageRouterNG::StartReplacePageWithCallback(const RouterPageInfo& target, const std::string& params)
+{
+    ProcessGuard guard(this);
+    if (target.url.empty()) {
+        LOGE("router.Push uri is empty");
+        return;
+    }
+    UpdateSrcPage();
+    std::string url = target.url;
+    PopPage("", false, false);
+
+    if (target.routerMode == RouterMode::SINGLE) {
+        auto pageInfo = FindPageInStack(url);
+        if (pageInfo.second) {
+            // find page in stack, move postion and update params.
+            MovePageToFront(pageInfo.first, pageInfo.second, params, false, true, true);
+            return;
+        }
+    }
+
+    LoadPage(GenerateNextPageId(), target, params, false, false, false);
+}
+void CJPageRouterNG::BackCheckAlertIndex(int32_t index, const std::string& params)
+{
+    ProcessGuard guard(this);
+    if (pageRouterStack_.empty()) {
+        LOGI("page route stack is empty");
+        return;
+    }
+    if (static_cast<int32_t>(pageRouterStack_.size()) < index) {
+        LOGI("index is invalid");
+        return;
+    }
+    auto currentPage = pageRouterStack_.back().Upgrade();
+    CHECK_NULL_VOID(currentPage);
+    auto pagePattern = currentPage->GetPattern<PagePattern>();
+    CHECK_NULL_VOID(pagePattern);
+    if (pagePattern->OnBackPressed()) {
+        return;
+    }
+
+    auto pageInfo = DynamicCast<EntryPageInfo>(pagePattern->GetPageInfo());
+    CHECK_NULL_VOID(pageInfo);
+    if (pageInfo->GetAlertCallback()) {
+        ngBackIndex_ = index;
+        backParam_ = params;
+
+        auto pipelineContext = NG::PipelineContext::GetCurrentContext();
+        auto overlayManager = pipelineContext ? pipelineContext->GetOverlayManager() : nullptr;
+        CHECK_NULL_VOID(overlayManager);
+        overlayManager->ShowDialog(
+            pageInfo->GetDialogProperties(), nullptr, AceApplicationInfo::GetInstance().IsRightToLeft());
+        return;
+    }
+
+    StartBackIndex(index, params);
 }
 } // namespace OHOS::Ace::Framework

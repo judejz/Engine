@@ -156,7 +156,7 @@ int32_t CJPageRouter::GetStackSize() const
     return pageRouterStack_.size();
 }
 
-void CJPageRouter::GetState(int32_t& index, std::string& name, std::string& path)
+void CJPageRouter::GetState(int32_t& index, std::string& name, std::string& path, std::string& params)
 {
     if (pageRouterStack_.empty()) {
         LOGE("fail to get page state due to stack is null");

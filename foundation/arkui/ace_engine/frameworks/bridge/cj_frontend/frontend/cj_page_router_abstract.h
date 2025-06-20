@@ -25,6 +25,7 @@ class CJFrontendAbstract;
 
 extern "C" ACE_EXPORT void* OHOSAceFrameworkGetCJFrontendLoader();
 
+constexpr int32_t MAX_ROUTER_STACK_SIZE = 32;
 class CJPageRouterAbstract : public AceType {
     DECLARE_ACE_TYPE(CJPageRouterAbstract, AceType)
 public:
@@ -45,6 +46,7 @@ public:
         std::string url;
         RouterMode routerMode = RouterMode::STANDARD;
         std::string path;
+        std::function<void(int32_t)> callback;
     };
 
     struct RouterTask {
@@ -53,19 +55,57 @@ public:
         std::string params;
     };
 
+    struct RouterState {
+        int32_t index;
+        char* name;
+        char* path;
+        char* params;
+    };
+
+    struct RouterStateList {
+        RouterState* array;
+        int64_t size;
+        void (*free)(int64_t, RouterState*);
+    };
+
+    static void RouterStateListFree(int64_t size, RouterState* src)
+    {
+        if (!src) {
+            return;
+        }
+        for (int64_t i = 0; i < size; i++) {
+            if (src[i].name) {
+                delete[] src[i].name;
+            }
+            if (src[i].path) {
+                delete[] src[i].path;
+            }
+            if (src[i].params) {
+                delete[] src[i].params;
+            }
+        }
+        delete[] src;
+    }
+
     virtual void OnShowCurrent() = 0;
     virtual void OnHideCurrent() = 0;
     virtual std::string GetParams() const = 0;
     virtual int32_t GetStackSize() const = 0;
-    virtual void GetState(int32_t& index, std::string& name, std::string& path) = 0;
     virtual std::string GetCurrentPageUrl() = 0;
     virtual void EnableAlertBeforeBackPage(const std::string& message, std::function<void(int32_t)> callback) = 0;
+    virtual void DisableAlertBeforeBackPage() = 0;
     virtual bool AllowPopLastPage() = 0;
     virtual RefPtr<NG::FrameNode> GetCurrentPageNode()
     {
         return nullptr;
     }
     virtual bool PopWithExitCheck();
+    virtual void StartPushPageWithCallback(const RouterPageInfo& target, const std::string& params) = 0;
+    virtual void StartReplacePageWithCallback(const RouterPageInfo& target, const std::string& params) = 0;
+    virtual void BackCheckAlertIndex(int32_t index, const std::string& params) = 0;
+    virtual void GetState(int32_t& index, std::string& name, std::string& path, std::string& params) = 0;
+    virtual void GetStateByIndex(int32_t& index, std::string& name, std::string& path, std::string& params) = 0;
+    virtual std::vector<RouterState> GetStateByUrl(const std::string& url) = 0;
     void RunPage(const std::string& url, const std::string& params);
     void Push(const RouterPageInfo& target, const std::string& params, RouterMode = RouterMode::STANDARD);
     bool Pop();
@@ -87,6 +127,9 @@ public:
     {
         viewStack_.emplace_back(viewId);
     }
+    void PushPageWithCallback(const RouterPageInfo& target, const std::string& params);
+    void ReplacePageWithCallback(const RouterPageInfo& target, const std::string& params);
+    void BackWithIndex(int32_t index, const std::string& params);
 
 protected:
     explicit CJPageRouterAbstract(WeakPtr<CJFrontendAbstract> frontend) : frontend_(std::move(frontend)) {}
@@ -129,6 +172,7 @@ protected:
     RouterPageInfo ngBackUri_ = { "" };
     std::string backParam_;
     std::list<int64_t> viewStack_;
+    int32_t ngBackIndex_ = 0;
 
 private:
     int32_t nextPageId_ = 0;

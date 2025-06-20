@@ -28,6 +28,7 @@
 #include "core/components_ng/pattern/overlay/overlay_manager.h"
 #include "core/pipeline_ng/pipeline_context.h"
 #include "core/common/font_manager.h"
+#include "third_party/bounds_checking_function/include/securec.h"
 
 using namespace OHOS::Ace::NG;
 using namespace OHOS::Ace;
@@ -424,4 +425,101 @@ NativeOptionFontInfo CJFrontendAbstract::GetSystemFont(const std::string& fontNa
             .monoSpace = fontInfo.monoSpace,
             .symbolic = fontInfo.symbolic } };
 }
+
+void CJFrontendAbstract::BackIndex(int32_t index, const std::string& params)
+{
+    pageRouterManager_->BackWithIndex(index, params);
+}
+
+void CJFrontendAbstract::Clear()
+{
+    pageRouterManager_->Clear();
+}
+
+int32_t CJFrontendAbstract::GetLength()
+{
+    return pageRouterManager_->GetStackSize();
+}
+
+void CJFrontendAbstract::SetShowAlertBeforeBackPage(const char* msg, std::function<void(int32_t)>&& callback)
+{
+    pageRouterManager_->EnableAlertBeforeBackPage(msg, callback);
+}
+
+void CJFrontendAbstract::SetHideAlertBeforeBackPage()
+{
+    pageRouterManager_->DisableAlertBeforeBackPage();
+}
+
+static char* CopyStr(const std::string& str)
+{
+    char* newStr = new (std::nothrow) char[str.length() + 1];
+    if (newStr == nullptr) {
+        return nullptr;
+    }
+
+    int err = strcpy_s(newStr, str.length() + 1, str.c_str());
+    if (err != 0) {
+        delete[] newStr;
+        return nullptr;
+    }
+
+    return newStr;
+}
+
+void CJFrontendAbstract::GetState(CJPageRouterAbstract::RouterState* info)
+{
+    std::string name_str = "";
+    std::string path_str = "";
+    std::string params_str = "";
+    pageRouterManager_->GetState(info->index, name_str, path_str, params_str);
+    info->name = CopyStr(name_str);
+    info->path = CopyStr(path_str);
+    info->params = CopyStr(params_str);
+}
+
+void CJFrontendAbstract::GetStateByIndex(CJPageRouterAbstract::RouterState* info)
+{
+    std::string name_str = "";
+    std::string path_str = "";
+    std::string params_str = "";
+    pageRouterManager_->GetStateByIndex(info->index, name_str, path_str, params_str);
+    info->name = CopyStr(name_str);
+    info->path = CopyStr(path_str);
+    info->params = CopyStr(params_str);
+}
+
+CJPageRouterAbstract::RouterStateList CJFrontendAbstract::GetStateByUrl(const char* url)
+{
+    CJPageRouterAbstract::RouterStateList result;
+    std::vector<CJPageRouterAbstract::RouterState> states = pageRouterManager_->GetStateByUrl(url);
+    if (states.empty()) {
+        return result;
+    }
+    auto stateslist = new CJPageRouterAbstract::RouterState[states.size()];
+    size_t idx = 0;
+    for (auto state : states) {
+        stateslist[idx].index = state.index;
+        stateslist[idx].name = state.name;
+        stateslist[idx].path = state.path;
+        stateslist[idx].params = state.params;
+        idx++;
+    }
+    result.array = stateslist;
+    result.size = static_cast<int64_t>(states.size());
+    result.free = CJPageRouterAbstract::RouterStateListFree;
+    return result;
+}
+void CJFrontendAbstract::PushPageWithCallback(const std::string& url, const std::string& params,
+    CJPageRouterAbstract::RouterMode& mode, std::function<void(int32_t)>&& callback)
+{
+    pageRouterManager_->PushPageWithCallback({ url, mode, "", callback }, params);
+}
+
+void CJFrontendAbstract::ReplacePageWithCallback(const std::string& url, const std::string& params,
+    CJPageRouterAbstract::RouterMode& mode, std::function<void(int32_t)>&& callback)
+{
+    pageRouterManager_->ReplacePageWithCallback({ url, mode, "", callback }, params);
+}
+
 } // namespace OHOS::Ace

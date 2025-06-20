@@ -90,6 +90,11 @@ public:
 
     virtual bool CheckPageFocus();
 
+    void SetSrcPage(const RefPtr<FrameNode>& pageNode)
+    {
+        srcPageNode_ = pageNode;
+    }
+
 protected:
     // ace performance check
     void PerformanceCheck(const RefPtr<FrameNode>& pageNode, int64_t vsyncTimeout, std::string path);

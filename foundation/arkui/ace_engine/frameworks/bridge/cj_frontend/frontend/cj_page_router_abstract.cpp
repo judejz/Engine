@@ -133,4 +133,64 @@ void CJPageRouterAbstract::Clear()
     StartClean();
 }
 
+void CJPageRouterAbstract::BackWithIndex(int32_t index, const std::string& params)
+{
+    if (inRouterOpt_) {
+        LOGI("in router opt, post clear router task");
+        auto frontend = frontend_.Upgrade();
+        CHECK_NULL_VOID(frontend);
+        auto context = frontend->pipelineContextHolder_.Get();
+        CHECK_NULL_VOID(context);
+        context->PostAsyncEvent(
+            [weak = WeakClaim(this), index, params]() {
+                auto router = weak.Upgrade();
+                CHECK_NULL_VOID(router);
+                router->BackWithIndex(index, params);
+            },
+            "CJPageRouterAbstract::BackWithIndex");
+        return;
+    }
+    BackCheckAlertIndex(index, params);
+}
+
+void CJPageRouterAbstract::PushPageWithCallback(const RouterPageInfo& target, const std::string& params)
+{
+    if (inRouterOpt_) {
+        LOGI("in router opt, post clear router task");
+        auto frontend = frontend_.Upgrade();
+        CHECK_NULL_VOID(frontend);
+        auto context = frontend->pipelineContextHolder_.Get();
+        CHECK_NULL_VOID(context);
+        context->PostAsyncEvent(
+            [weak = WeakClaim(this), target, params]() {
+                auto router = weak.Upgrade();
+                CHECK_NULL_VOID(router);
+                router->Replace(target, params);
+            },
+            "CJPageRouterAbstract::PushPageWithCallback");
+        return;
+    }
+    StartPushPageWithCallback(target, params);
+}
+
+void CJPageRouterAbstract::ReplacePageWithCallback(const RouterPageInfo& target, const std::string& params)
+{
+    if (inRouterOpt_) {
+        LOGI("in router opt, post clear router task");
+        auto frontend = frontend_.Upgrade();
+        CHECK_NULL_VOID(frontend);
+        auto context = frontend->pipelineContextHolder_.Get();
+        CHECK_NULL_VOID(context);
+        context->PostAsyncEvent(
+            [weak = WeakClaim(this), target, params]() {
+                auto router = weak.Upgrade();
+                CHECK_NULL_VOID(router);
+                router->Replace(target, params);
+            },
+            "CJPageRouterAbstract::ReplacePageWithCallback");
+        return;
+    }
+    StartReplacePageWithCallback(target, params);
+}
+
 } // namespace OHOS::Ace
