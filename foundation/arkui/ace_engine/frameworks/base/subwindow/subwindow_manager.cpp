@@ -27,6 +27,7 @@
 #include "core/common/ace_page.h"
 #include "core/common/container.h"
 #include "core/pipeline_ng/pipeline_context.h"
+#include "core/components/select/select_theme.h"
 
 namespace OHOS::Ace {
 
@@ -1167,5 +1168,14 @@ RefPtr<NG::FrameNode> SubwindowManager::GetSubwindowDialogNodeWithExistContent(c
         ++iter;
     }
     return nullptr;
+}
+
+bool SubwindowManager::GetIsExpandDisplay()
+{
+    auto pipeline = PipelineBase::GetCurrentContext();
+    CHECK_NULL_RETURN(pipeline, false);
+    auto theme = pipeline->GetTheme<SelectTheme>();
+    CHECK_NULL_RETURN(theme, false);
+    return theme->GetExpandDisplay();
 }
 } // namespace OHOS::Ace
