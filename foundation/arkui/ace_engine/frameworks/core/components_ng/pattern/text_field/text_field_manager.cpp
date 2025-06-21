@@ -285,6 +285,7 @@ RefPtr<FrameNode> TextFieldManagerNG::FindNavNode(const RefPtr<FrameNode>& textF
 
 void TextFieldManagerNG::SetNavContentAvoidKeyboardOffset(RefPtr<FrameNode> navNode, float avoidKeyboardOffset)
 {
+#ifdef NAVIGATION_SUPPORTED
     auto navDestinationNode = AceType::DynamicCast<NavDestinationGroupNode>(navNode);
     if (navDestinationNode) {
         auto pattern = navDestinationNode->GetPattern<NavDestinationPattern>();
@@ -301,6 +302,7 @@ void TextFieldManagerNG::SetNavContentAvoidKeyboardOffset(RefPtr<FrameNode> navN
         }
     }
     navNode->MarkDirtyNode(PROPERTY_UPDATE_LAYOUT);
+#endif
 }
 
 void TextFieldManagerNG::AddTextFieldInfo(const TextFieldInfo& textFieldInfo)

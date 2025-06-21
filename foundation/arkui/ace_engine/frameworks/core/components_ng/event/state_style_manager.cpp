@@ -155,6 +155,7 @@ void StateStyleManager::GetCustomNode(RefPtr<CustomNodeBase>& customNode, RefPtr
     }
     auto parent = node->GetParent();
     while (parent) {
+#ifdef NAVIGATION_SUPPORTED
         if (AceType::InstanceOf<NavDestinationGroupNode>(parent)) {
             auto navDestinationGroupNode = DynamicCast<NavDestinationGroupNode>(parent);
             CHECK_NULL_VOID(navDestinationGroupNode);
@@ -165,6 +166,7 @@ void StateStyleManager::GetCustomNode(RefPtr<CustomNodeBase>& customNode, RefPtr
                 return;
             }
         }
+#endif
 
         auto parentFrameNode = DynamicCast<FrameNode>(parent);
         auto parentPattern = parentFrameNode ? parentFrameNode->GetPattern<PopupBasePattern>() : nullptr;

@@ -23,11 +23,14 @@ using namespace OHOS::Ace;
 extern "C" {
 void FfiOHOSAceFrameworkRelativeContainerCreate()
 {
+#ifdef RELATIVE_CONTAINER_SUPPORTED
     RelativeContainerModel::GetInstance()->Create();
+#endif
 }
 
 void FfiOHOSAceFrameworkReletiveContainerGuideLine(CGuideLineInfos guidelines)
 {
+#ifdef RELATIVE_CONTAINER_SUPPORTED
     std::vector<GuidelineInfo> guidelineInfos;
     if (guidelines.guideline == nullptr || guidelines.size == 0) {
         RelativeContainerModel::GetInstance()->SetGuideline(guidelineInfos);
@@ -51,10 +54,12 @@ void FfiOHOSAceFrameworkReletiveContainerGuideLine(CGuideLineInfos guidelines)
         guidelineInfos.emplace_back(guidelineInfoItem);
     }
     RelativeContainerModel::GetInstance()->SetGuideline(guidelineInfos);
+#endif
 }
 
 void FfiOHOSAceFrameworkReletiveContainerBarrier(CBarrierInfos barriers)
 {
+#ifdef RELATIVE_CONTAINER_SUPPORTED
     std::vector<BarrierInfo> barrierInfos;
     if (barriers.barrier == nullptr || barriers.size == 0) {
         RelativeContainerModel::GetInstance()->SetBarrier(barrierInfos);
@@ -73,5 +78,6 @@ void FfiOHOSAceFrameworkReletiveContainerBarrier(CBarrierInfos barriers)
         barrierInfos.emplace_back(barrierInfoItem);
     }
     RelativeContainerModel::GetInstance()->SetBarrier(barrierInfos);
+#endif
 }
 }

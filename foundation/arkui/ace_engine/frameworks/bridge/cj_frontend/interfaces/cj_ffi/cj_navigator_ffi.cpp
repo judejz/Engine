@@ -24,6 +24,7 @@ using namespace OHOS::Ace::Framework;
 extern "C" {
 void FfiOHOSAceFrameworkNavigatorCreate(const char* target, int32_t type)
 {
+#ifdef NAVIGATOR_SUPPORTED
     NavigatorModel::GetInstance()->Create();
     NavigatorModel::GetInstance()->SetUri(target);
     NavigatorType navigatorType = NavigatorType(type);
@@ -32,33 +33,44 @@ void FfiOHOSAceFrameworkNavigatorCreate(const char* target, int32_t type)
     } else {
         NavigatorModel::GetInstance()->SetType(navigatorType);
     }
+#endif
 }
 
 void FfiOHOSAceFrameworkNavigatorSetParams(const char* args)
 {
+#ifdef NAVIGATOR_SUPPORTED
     NavigatorModel::GetInstance()->SetParams(args);
+#endif
 }
 
 void FfiOHOSAceFrameworkNavigatorSetActive(bool active)
 {
+#ifdef NAVIGATOR_SUPPORTED
     NavigatorModel::GetInstance()->SetActive(active);
+#endif
 }
 
 void FfiOHOSAceFrameworkNavigatorSetWidth(double width, int32_t unit)
 {
+#ifdef NAVIGATOR_SUPPORTED
     NavigatorModel::GetInstance()->SetIsDefWidth(true);
     FfiOHOSAceFrameworkViewAbstractSetWidth(width, unit);
+#endif
 }
 
 void FfiOHOSAceFrameworkNavigatorSetHeight(double height, int32_t unit)
 {
+#ifdef NAVIGATOR_SUPPORTED
     NavigatorModel::GetInstance()->SetIsDefHeight(true);
     FfiOHOSAceFrameworkViewAbstractSetHeight(height, unit);
+#endif
 }
 
 void FfiOHOSAceFrameworkNavigatorSetSize(double width, int32_t widthUnit, double height, int32_t heightUnit)
 {
+#ifdef NAVIGATOR_SUPPORTED
     FfiOHOSAceFrameworkNavigatorSetWidth(width, widthUnit);
     FfiOHOSAceFrameworkNavigatorSetHeight(height, heightUnit);
+#endif
 }
 }

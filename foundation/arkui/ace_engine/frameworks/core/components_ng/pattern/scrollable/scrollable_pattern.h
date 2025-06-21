@@ -858,7 +858,9 @@ private:
     RefPtr<SelectMotion> selectMotion_;
     RefPtr<PanEvent> boxSelectPanEvent_;
 
+#ifdef NAVIGATION_SUPPORTED
     RefPtr<NavBarPattern> navBarPattern_;
+#endif
     RefPtr<SheetPresentationPattern> sheetPattern_;
     std::vector<RefPtr<ScrollingListener>> scrollingListener_;
 

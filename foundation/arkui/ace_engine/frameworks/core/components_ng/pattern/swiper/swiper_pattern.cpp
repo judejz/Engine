@@ -5805,6 +5805,7 @@ void SwiperPattern::SetOnHiddenChangeForParent()
         pagePattern->AddOnHiddenChange(host->GetId(), std::move(onHiddenChange));
     }
 
+#ifdef NAVIGATION_SUPPORTED
     if (parent->GetTag() == V2::NAVDESTINATION_VIEW_ETS_TAG) {
         auto navDestinationePattern = parent->GetPattern<NavDestinationPattern>();
         CHECK_NULL_VOID(navDestinationePattern);
@@ -5812,6 +5813,7 @@ void SwiperPattern::SetOnHiddenChangeForParent()
         CHECK_NULL_VOID(navDestinationEventHub);
         navDestinationEventHub->AddOnHiddenChange(host->GetId(), std::move(onHiddenChange));
     }
+#endif
 }
 
 void SwiperPattern::RemoveOnHiddenChange()
@@ -5832,6 +5834,7 @@ void SwiperPattern::RemoveOnHiddenChange()
         CHECK_NULL_VOID(pagePattern);
         pagePattern->RemoveOnHiddenChange(host->GetId());
     }
+#ifdef NAVIGATION_SUPPORTED
     if (parent->GetTag() == V2::NAVDESTINATION_VIEW_ETS_TAG) {
         auto navDestinationePattern = parent->GetPattern<NavDestinationPattern>();
         CHECK_NULL_VOID(navDestinationePattern);
@@ -5839,6 +5842,7 @@ void SwiperPattern::RemoveOnHiddenChange()
         CHECK_NULL_VOID(navDestinationEventHub);
         navDestinationEventHub->RemoveOnHiddenChange(host->GetId());
     }
+#endif
 }
 
 std::optional<RefPtr<UINode>> SwiperPattern::FindLazyForEachNode(RefPtr<UINode> baseNode, bool isSelfNode) const

@@ -214,6 +214,7 @@ RefPtr<OverlayManager> SheetManager::FindPageNodeOverlay(
             break;
         }
         if (parent->GetTag() == V2::NAVDESTINATION_VIEW_ETS_TAG && !isNav) {
+#ifdef NAVIGATION_SUPPORTED
             auto node = AceType::DynamicCast<FrameNode>(parent);
             CHECK_NULL_RETURN(node, nullptr);
             auto pattern = node->GetPattern<NavDestinationPattern>();
@@ -224,6 +225,7 @@ RefPtr<OverlayManager> SheetManager::FindPageNodeOverlay(
             targetNode->SetRootNodeId(node->GetId());
             targetNode->SetRootNodeType(RootNodeType::NAVDESTINATION_VIEW_ETS_TAG);
             isNav = true;
+#endif
         }
 #ifdef WINDOW_SCENE_SUPPORTED
         if (parent->GetTag() == V2::WINDOW_SCENE_ETS_TAG) {
@@ -251,11 +253,13 @@ RefPtr<OverlayManager> SheetManager::GetOverlayFromPage(int32_t rootNodeId, Root
         return pattern->GetOverlayManager();
     }
     if (tag == V2::NAVDESTINATION_VIEW_ETS_TAG) {
+#ifdef NAVIGATION_SUPPORTED
         auto node = AceType::DynamicCast<FrameNode>(frameNode);
         CHECK_NULL_RETURN(node, nullptr);
         auto pattern = node->GetPattern<NavDestinationPattern>();
         CHECK_NULL_RETURN(pattern, nullptr);
         return pattern->GetOverlayManager();
+#endif
     }
 #ifdef WINDOW_SCENE_SUPPORTED
     if (tag == V2::WINDOW_SCENE_ETS_TAG) {

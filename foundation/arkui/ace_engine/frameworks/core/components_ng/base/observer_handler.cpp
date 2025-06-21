@@ -133,6 +133,7 @@ UIObserverHandler::NavDestinationSwitchHandleFunc UIObserverHandler::GetHandleNa
 
 std::shared_ptr<NavDestinationInfo> UIObserverHandler::GetNavigationState(const RefPtr<AceType>& node)
 {
+#ifdef NAVIGATION_SUPPORTED
     CHECK_NULL_RETURN(node, nullptr);
     auto current = AceType::DynamicCast<UINode>(node);
     while (current) {
@@ -161,6 +162,9 @@ std::shared_ptr<NavDestinationInfo> UIObserverHandler::GetNavigationState(const 
     }
     return std::make_shared<NavDestinationInfo>(GetNavigationId(pattern), pattern->GetName(), state, host->GetIndex(),
         pathInfo->GetParamObj(), std::to_string(pattern->GetNavDestinationId()));
+#else
+    return nullptr;
+#endif
 }
 
 std::shared_ptr<ScrollEventInfo> UIObserverHandler::GetScrollEventState(const RefPtr<AceType>& node)

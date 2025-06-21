@@ -154,20 +154,26 @@ bool ScrollablePattern::OnScrollCallback(float offset, int32_t source)
 
 void ScrollablePattern::ProcessNavBarReactOnStart()
 {
+#ifdef NAVIGATION_SUPPORTED
     CHECK_NULL_VOID(navBarPattern_);
     navBarPattern_->OnCoordScrollStart();
+#endif
 }
 
 float ScrollablePattern::ProcessNavBarReactOnUpdate(float offset)
 {
+#ifdef NAVIGATION_SUPPORTED
     CHECK_NULL_RETURN(navBarPattern_, false);
     return navBarPattern_->OnCoordScrollUpdate(offset);
+#endif
 }
 
 void ScrollablePattern::ProcessNavBarReactOnEnd()
 {
+#ifdef NAVIGATION_SUPPORTED
     CHECK_NULL_VOID(navBarPattern_);
     navBarPattern_->OnCoordScrollEnd();
+#endif
 }
 
 bool ScrollablePattern::OnScrollPosition(double& offset, int32_t source)
@@ -294,6 +300,7 @@ ModalSheetCoordinationMode ScrollablePattern::CoordinateWithSheet(double& offset
 
 bool ScrollablePattern::CoordinateWithNavigation(double& offset, int32_t source, bool isAtTop)
 {
+#ifdef NAVIGATION_SUPPORTED
     if (source == SCROLL_FROM_START) {
         GetParentNavigation();
         CHECK_NULL_RETURN(navBarPattern_, false);
@@ -338,6 +345,7 @@ bool ScrollablePattern::CoordinateWithNavigation(double& offset, int32_t source,
         }
     }
 
+#endif
     return false;
 }
 
@@ -965,6 +973,7 @@ void ScrollablePattern::SetMaxFlingVelocity(double max)
 
 void ScrollablePattern::GetParentNavigation()
 {
+#ifdef NAVIGATION_SUPPORTED
     if (navBarPattern_) {
         return;
     }
@@ -991,6 +1000,7 @@ void ScrollablePattern::GetParentNavigation()
     }
     navBarPattern_ = nullptr;
     return;
+#endif
 }
 
 void ScrollablePattern::GetParentModalSheet()
@@ -2722,11 +2732,15 @@ void ScrollablePattern::UnRegister2DragDropManager()
 bool ScrollablePattern::NeedCoordinateScrollWithNavigation(
     double offset, int32_t source, const OverScrollOffset& overOffsets)
 {
+#ifdef NAVIGATION_SUPPORTED
     if (!navBarPattern_) {
         return false;
     }
     return (GreatNotEqual(overOffsets.start, 0.0) || navBarPattern_->CanCoordScrollUp(offset)) &&
            (axis_ == Axis::VERTICAL) && (source != SCROLL_FROM_ANIMATION_SPRING);
+#else
+    return false;
+#endif
 }
 
 void ScrollablePattern::ScrollPage(bool reverse, bool smooth, AccessibilityScrollType scrollType)
