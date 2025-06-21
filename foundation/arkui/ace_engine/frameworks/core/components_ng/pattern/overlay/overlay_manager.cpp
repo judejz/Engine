@@ -3636,6 +3636,7 @@ void OverlayManager::SaveLastModalNode()
 
 void OverlayManager::FireNavigationStateChange(bool show, const RefPtr<UINode>& node)
 {
+#ifdef NAVIGATION_SUPPORTED
     if (!show && node) {
         // Only check node When it is appointed
         NavigationPattern::FireNavigationStateChange(node, show);
@@ -3662,6 +3663,7 @@ void OverlayManager::FireNavigationStateChange(bool show, const RefPtr<UINode>& 
         return;
     }
     NavigationPattern::FireNavigationStateChange(lastPage, show);
+#endif
 }
 
 RefPtr<FrameNode> OverlayManager::GetModalNodeInStack(std::stack<WeakPtr<FrameNode>>& stack)

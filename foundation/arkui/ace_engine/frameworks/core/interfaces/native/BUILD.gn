@@ -45,21 +45,15 @@ template("ace_core_interfaces_native_node") {
       "node/flex_modifier.cpp",
       "node/frame_node_modifier.cpp",
       "node/hyperlink_modifier.cpp",
-      "node/image_animator_modifier.cpp",
       "node/line_modifier.cpp",
       "node/menu_item_modifier.cpp",
       "node/menu_modifier.cpp",
       "node/nav_destination_modifier.cpp",
       "node/nav_router_modifier.cpp",
-      "node/navigation_modifier.cpp",
-      "node/navigator_modifier.cpp",
       "node/node_adapter_impl.cpp",
       "node/node_animate.cpp",
       "node/node_api.cpp",
-      "node/node_canvas_modifier.cpp",
       "node/node_common_modifier.cpp",
-      "node/node_container_modifier.cpp",
-      "node/node_container_span_modifier.cpp",
       "node/node_content_modifier.cpp",
       "node/node_drag_modifier.cpp",
       "node/node_folder_stack_modifier.cpp",
@@ -70,7 +64,6 @@ template("ace_core_interfaces_native_node") {
       "node/node_list_item_modifier.cpp",
       "node/node_list_modifier.cpp",
       "node/node_modifiers.cpp",
-      "node/node_relative_container_modifier.cpp",
       "node/node_scroll_modifier.cpp",
       "node/node_slider_modifier.cpp",
       "node/node_span_modifier.cpp",
@@ -80,7 +73,6 @@ template("ace_core_interfaces_native_node") {
       "node/node_text_area_modifier.cpp",
       "node/node_text_input_modifier.cpp",
       "node/node_text_modifier.cpp",
-      "node/node_toggle_modifier.cpp",
       "node/path_modifier.cpp",
       "node/pattern_lock_modifier.cpp",
       "node/polygon_modifier.cpp",
@@ -104,6 +96,11 @@ template("ace_core_interfaces_native_node") {
     if (defined(calendar_components_support) && calendar_components_support) {
       sources += [
         "node/calendar_picker_modifier.cpp",
+      ]
+    }
+    if (defined(canvas_components_support) && canvas_components_support) {
+      sources += [
+        "node/node_canvas_modifier.cpp",
       ]
     }
     if (defined(checkbox_components_support) && checkbox_components_support) {
@@ -140,6 +137,11 @@ template("ace_core_interfaces_native_node") {
         "node/grid_row_modifier.cpp",
       ]
     }
+    if (defined(image_animator_components_support) && image_animator_components_support) {
+      sources += [
+        "node/image_animator_modifier.cpp",
+      ]
+    }
     if (defined(loading_process_components_support) && loading_process_components_support) {
       sources += [
         "node/node_loading_progress_modifier.cpp",
@@ -148,6 +150,22 @@ template("ace_core_interfaces_native_node") {
     if (defined(marquee_components_support) && marquee_components_support) {
       sources += [
         "node/marquee_modifier.cpp",
+      ]
+    }
+    if (defined(navigation_components_support) && navigation_components_support) {
+      sources += [
+        "node/navigation_modifier.cpp",
+      ]
+    }
+    if (defined(navigator_components_support) && navigator_components_support) {
+      sources += [
+        "node/navigator_modifier.cpp",
+      ]
+    }
+    if (defined(node_container_components_support) && node_container_components_support) {
+      sources += [
+        "node/node_container_modifier.cpp",
+        "node/node_container_span_modifier.cpp",
       ]
     }
     if (defined(panel_components_support) && panel_components_support) {
@@ -173,6 +191,11 @@ template("ace_core_interfaces_native_node") {
     if (defined(rating_components_support) && rating_components_support) {
       sources += [
         "node/rating_modifier.cpp",
+      ]
+    }
+    if (defined(node_container_components_support) && node_container_components_support) {
+      sources += [
+        "node/node_relative_container_modifier.cpp",
       ]
     }
     sources += [
@@ -222,6 +245,11 @@ template("ace_core_interfaces_native_node") {
     if (defined(timepicker_components_support) && timepicker_components_support) {
       sources += [
         "node/node_timepicker_modifier.cpp",
+      ]
+    }
+    if (defined(toggle_components_support) && toggle_components_support) {
+      sources += [
+        "node/node_toggle_modifier.cpp",
       ]
     }
     if (defined(video_components_support) && video_components_support) {

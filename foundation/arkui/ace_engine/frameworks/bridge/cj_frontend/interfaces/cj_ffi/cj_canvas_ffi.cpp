@@ -32,6 +32,7 @@ using namespace OHOS::Ace;
 using namespace OHOS::FFI;
 using namespace OHOS::Ace::Framework;
 
+#ifdef CANVAS_COMPONENTS_SUPPORTED
 namespace {
 enum class CanvasImageType { COORDINATES_ONLY = 0, COORDINATES_AND_SIZE, COORDINATES_AND_SIZE_WITH_SOURCE };
 const std::vector<LineCapStyle> LINE_CAP_STYLE_LIST = { LineCapStyle::BUTT, LineCapStyle::ROUND, LineCapStyle::SQUARE };
@@ -133,10 +134,12 @@ TransformParam GetTransformParam(
     return param;
 }
 } // namespace
+#endif
 
 extern "C" {
 void FfiOHOSAceFrameworkCanvasCreate(int64_t contextId)
 {
+#ifdef CANVAS_COMPONENTS_SUPPORTED
     auto context = FFIData::GetData<NativeCanvasRenderer>(contextId);
     if (context == nullptr) {
         return;
@@ -145,36 +148,44 @@ void FfiOHOSAceFrameworkCanvasCreate(int64_t contextId)
     auto pattern = CanvasModel::GetInstance()->Create();
     context->SetCanvasPattern(pattern);
     context->SetAntiAlias();
+#endif
 }
 
 void FfiOHOSAceFrameworkCanvasOnReady(void (*callback)())
 {
+#ifdef CANVAS_COMPONENTS_SUPPORTED
     auto targetNode = AceType::WeakClaim(NG::ViewStackProcessor::GetInstance()->GetMainFrameNode());
     auto readyEvent = [lambda = CJLambda::Create(callback), node = targetNode] {
         PipelineContext::SetCallBackNode(node);
         lambda();
     };
     CanvasModel::GetInstance()->SetOnReady(std::move(readyEvent));
+#endif
 }
 
 int64_t FfiOHOSAceFrameworkRenderingContextCtor(bool antialias)
 {
+#ifdef CANVAS_COMPONENTS_SUPPORTED
     auto context = FFIData::Create<NativeCanvasRenderer>(antialias);
     return context->GetID();
+#endif
 }
 
 void FfiOHOSAceFrameworkRenderingContextSetFillStyle(int64_t contextId, uint32_t colorValue)
 {
+#ifdef CANVAS_COMPONENTS_SUPPORTED
     auto context = FFIData::GetData<NativeCanvasRenderer>(contextId);
     if (context != nullptr) {
         context->SetFillStyle(Color(colorValue));
     } else {
         LOGE("canvas fillStyle error, Cannot get NativeCanvasRenderer by id: %{public}" PRId64, contextId);
     }
+#endif
 }
 
 void FfiOHOSAceFrameworkRenderingContextSetFillStyleByGradient(int64_t contextId, int64_t gradientId)
 {
+#ifdef CANVAS_COMPONENTS_SUPPORTED
     auto context = FFIData::GetData<NativeCanvasRenderer>(contextId);
     if (context == nullptr) {
         return;
@@ -184,10 +195,12 @@ void FfiOHOSAceFrameworkRenderingContextSetFillStyleByGradient(int64_t contextId
         return;
     }
     context->SetFillStyle(nativeCanvasGradient);
+#endif
 }
 
 void FfiOHOSAceFrameworkRenderingContextSetLineWidth(int64_t contextId, double lineWidth)
 {
+#ifdef CANVAS_COMPONENTS_SUPPORTED
     auto context = FFIData::GetData<NativeCanvasRenderer>(contextId);
     if (context != nullptr) {
         lineWidth = PipelineBase::Vp2PxWithCurrentDensity(lineWidth);
@@ -195,20 +208,24 @@ void FfiOHOSAceFrameworkRenderingContextSetLineWidth(int64_t contextId, double l
     } else {
         LOGE("canvas lineWidth error, Cannot get NativeCanvasRenderer by id: %{public}" PRId64, contextId);
     }
+#endif
 }
 
 void FfiOHOSAceFrameworkRenderingContextSetStrokeStyle(int64_t contextId, uint32_t color)
 {
+#ifdef CANVAS_COMPONENTS_SUPPORTED
     auto context = FFIData::GetData<NativeCanvasRenderer>(contextId);
     if (context != nullptr) {
         context->SetStrokeStyle(Color(color));
     } else {
         LOGE("canvas strokeStyle error, Cannot get NativeCanvasRenderer by id: %{public}" PRId64, contextId);
     }
+#endif
 }
 
 void FfiOHOSAceFrameworkRenderingContextSetStrokeStyleByGradient(int64_t contextId, int64_t gradientId)
 {
+#ifdef CANVAS_COMPONENTS_SUPPORTED
     auto context = FFIData::GetData<NativeCanvasRenderer>(contextId);
     if (context == nullptr) {
         return;
@@ -218,10 +235,12 @@ void FfiOHOSAceFrameworkRenderingContextSetStrokeStyleByGradient(int64_t context
         return;
     }
     context->SetStrokeStyle(nativeCanvasGradient);
+#endif
 }
 
 void FfiOHOSAceFrameworkRenderingContextSetLineCap(int64_t contextId, int32_t lineCap)
 {
+#ifdef CANVAS_COMPONENTS_SUPPORTED
     if (!OHOS::Ace::Framework::Utils::CheckParamsValid(lineCap, LINE_CAP_STYLE_LIST.size())) {
         return;
     }
@@ -231,10 +250,12 @@ void FfiOHOSAceFrameworkRenderingContextSetLineCap(int64_t contextId, int32_t li
     } else {
         LOGE("canvas lineCap error, Cannot get NativeCanvasRenderer by id: %{public}" PRId64, contextId);
     }
+#endif
 }
 
 void FfiOHOSAceFrameworkRenderingContextSetLineJoin(int64_t contextId, int32_t lineJoin)
 {
+#ifdef CANVAS_COMPONENTS_SUPPORTED
     if (!OHOS::Ace::Framework::Utils::CheckParamsValid(lineJoin, LINE_JOIN_STYLE_LIST.size())) {
         return;
     }
@@ -244,10 +265,12 @@ void FfiOHOSAceFrameworkRenderingContextSetLineJoin(int64_t contextId, int32_t l
     } else {
         LOGE("canvas lineJoin error, Cannot get NativeCanvasRenderer by id: %{public}" PRId64, contextId);
     }
+#endif
 }
 
 void FfiOHOSAceFrameworkRenderingContextSetMiterLimit(int64_t contextId, double limit)
 {
+#ifdef CANVAS_COMPONENTS_SUPPORTED
     auto context = FFIData::GetData<NativeCanvasRenderer>(contextId);
     if (context != nullptr) {
         limit = PipelineBase::Vp2PxWithCurrentDensity(limit);
@@ -255,11 +278,13 @@ void FfiOHOSAceFrameworkRenderingContextSetMiterLimit(int64_t contextId, double 
     } else {
         LOGE("canvas miterLimit error, Cannot get NativeCanvasRenderer by id: %{public}" PRId64, contextId);
     }
+#endif
 }
 
 void FfiOHOSAceFrameworkRenderingContextSetFont(
     int64_t contextId, int32_t style, const char* weight, double size, int32_t sizeUnit, const char* family)
 {
+#ifdef CANVAS_COMPONENTS_SUPPORTED
     if (!OHOS::Ace::Framework::Utils::CheckParamsValid(style, FONT_STYLE_LIST.size())) {
         return;
     }
@@ -269,10 +294,12 @@ void FfiOHOSAceFrameworkRenderingContextSetFont(
     } else {
         LOGE("canvas font error, Cannot get NativeCanvasRenderer by id: %{public}" PRId64, contextId);
     }
+#endif
 }
 
 void FfiOHOSAceFrameworkRenderingContextSetTextAlign(int64_t contextId, int32_t align)
 {
+#ifdef CANVAS_COMPONENTS_SUPPORTED
     if (!OHOS::Ace::Framework::Utils::CheckParamsValid(align, TEXT_ALIGN_LIST.size())) {
         return;
     }
@@ -282,10 +309,12 @@ void FfiOHOSAceFrameworkRenderingContextSetTextAlign(int64_t contextId, int32_t 
     } else {
         LOGE("canvas textAlign error, Cannot get NativeCanvasRenderer by id: %{public}" PRId64, contextId);
     }
+#endif
 }
 
 void FfiOHOSAceFrameworkRenderingContextSetTextBaseline(int64_t contextId, int32_t baseline)
 {
+#ifdef CANVAS_COMPONENTS_SUPPORTED
     if (!OHOS::Ace::Framework::Utils::CheckParamsValid(baseline, TEXT_BASELINE_LIST.size())) {
         return;
     }
@@ -295,20 +324,24 @@ void FfiOHOSAceFrameworkRenderingContextSetTextBaseline(int64_t contextId, int32
     } else {
         LOGE("canvas textBaseline error, Cannot get NativeCanvasRenderer by id: %{public}" PRId64, contextId);
     }
+#endif
 }
 
 void FfiOHOSAceFrameworkRenderingContextSetGlobalAlpha(int64_t contextId, double alpha)
 {
+#ifdef CANVAS_COMPONENTS_SUPPORTED
     auto context = FFIData::GetData<NativeCanvasRenderer>(contextId);
     if (context != nullptr) {
         context->SetGlobalAlpha(alpha);
     } else {
         LOGE("canvas globalAlpha error, Cannot get NativeCanvasRenderer by id: %{public}" PRId64, contextId);
     }
+#endif
 }
 
 void FfiOHOSAceFrameworkRenderingContextSetLineDash(int64_t contextId, VectorDoublePtr lineDashArr)
 {
+#ifdef CANVAS_COMPONENTS_SUPPORTED
     auto actualVec = reinterpret_cast<std::vector<double>*>(lineDashArr);
     auto context = FFIData::GetData<NativeCanvasRenderer>(contextId);
     if (context != nullptr) {
@@ -316,10 +349,12 @@ void FfiOHOSAceFrameworkRenderingContextSetLineDash(int64_t contextId, VectorDou
     } else {
         LOGE("canvas lineDash error, Cannot get NativeCanvasRenderer by id: %{public}" PRId64, contextId);
     }
+#endif
 }
 
 void FfiOHOSAceFrameworkRenderingContextSetLineDashOffset(int64_t contextId, double lineDashOffset)
 {
+#ifdef CANVAS_COMPONENTS_SUPPORTED
     auto context = FFIData::GetData<NativeCanvasRenderer>(contextId);
     if (context != nullptr) {
         lineDashOffset = PipelineBase::Vp2PxWithCurrentDensity(lineDashOffset);
@@ -327,10 +362,12 @@ void FfiOHOSAceFrameworkRenderingContextSetLineDashOffset(int64_t contextId, dou
     } else {
         LOGE("canvas lineDashOffset error, Cannot get NativeCanvasRenderer by id: %{public}" PRId64, contextId);
     }
+#endif
 }
 
 void FfiOHOSAceFrameworkRenderingContextSetGlobalCompositeOperation(int64_t contextId, int32_t type)
 {
+#ifdef CANVAS_COMPONENTS_SUPPORTED
     if (!OHOS::Ace::Framework::Utils::CheckParamsValid(type, COMPOSITE_OPERATION_LIST.size())) {
         return;
     }
@@ -341,30 +378,36 @@ void FfiOHOSAceFrameworkRenderingContextSetGlobalCompositeOperation(int64_t cont
         LOGE("canvas globalCompositeOperation error, Cannot get NativeCanvasRenderer by id: %{public}" PRId64,
             contextId);
     }
+#endif
 }
 
 void FfiOHOSAceFrameworkRenderingContextSetShadowBlur(int64_t contextId, double blur)
 {
+#ifdef CANVAS_COMPONENTS_SUPPORTED
     auto context = FFIData::GetData<NativeCanvasRenderer>(contextId);
     if (context != nullptr) {
         context->SetShadowBlur(blur);
     } else {
         LOGE("canvas shadowBlur error, Cannot get NativeCanvasRenderer by id: %{public}" PRId64, contextId);
     }
+#endif
 }
 
 void FfiOHOSAceFrameworkRenderingContextSetShadowColor(int64_t contextId, uint32_t color)
 {
+#ifdef CANVAS_COMPONENTS_SUPPORTED
     auto context = FFIData::GetData<NativeCanvasRenderer>(contextId);
     if (context != nullptr) {
         context->SetShadowColor(Color(color));
     } else {
         LOGE("canvas shadowColor error, Cannot get NativeCanvasRenderer by id: %{public}" PRId64, contextId);
     }
+#endif
 }
 
 void FfiOHOSAceFrameworkRenderingContextSetShadowOffsetX(int64_t contextId, double offsetX)
 {
+#ifdef CANVAS_COMPONENTS_SUPPORTED
     auto context = FFIData::GetData<NativeCanvasRenderer>(contextId);
     if (context != nullptr) {
         offsetX = PipelineBase::Vp2PxWithCurrentDensity(offsetX);
@@ -372,10 +415,12 @@ void FfiOHOSAceFrameworkRenderingContextSetShadowOffsetX(int64_t contextId, doub
     } else {
         LOGE("canvas shadowOffsetX error, Cannot get NativeCanvasRenderer by id: %{public}" PRId64, contextId);
     }
+#endif
 }
 
 void FfiOHOSAceFrameworkRenderingContextSetShadowOffsetY(int64_t contextId, double offsetY)
 {
+#ifdef CANVAS_COMPONENTS_SUPPORTED
     auto context = FFIData::GetData<NativeCanvasRenderer>(contextId);
     if (context != nullptr) {
         offsetY = PipelineBase::Vp2PxWithCurrentDensity(offsetY);
@@ -383,30 +428,36 @@ void FfiOHOSAceFrameworkRenderingContextSetShadowOffsetY(int64_t contextId, doub
     } else {
         LOGE("canvas shadowOffsetY error, Cannot get NativeCanvasRenderer by id: %{public}" PRId64, contextId);
     }
+#endif
 }
 
 void FfiOHOSAceFrameworkRenderingContextSetImageSmoothingEnabled(int64_t contextId, bool enabled)
 {
+#ifdef CANVAS_COMPONENTS_SUPPORTED
     auto context = FFIData::GetData<NativeCanvasRenderer>(contextId);
     if (context != nullptr) {
         context->SetImageSmoothingEnabled(enabled);
     } else {
         LOGE("canvas imageSmoothingEnabled error, Cannot get NativeCanvasRenderer by id: %{public}" PRId64, contextId);
     }
+#endif
 }
 
 void FfiOHOSAceFrameworkRenderingContextSetImageSmoothingQuality(int64_t contextId, const char* quality)
 {
+#ifdef CANVAS_COMPONENTS_SUPPORTED
     auto context = FFIData::GetData<NativeCanvasRenderer>(contextId);
     if (context != nullptr) {
         context->SetImageSmoothingQuality(quality);
     } else {
         LOGE("canvas imageSmoothingQuality error, Cannot get NativeCanvasRenderer by id: %{public}" PRId64, contextId);
     }
+#endif
 }
 
 void FfiOHOSAceFrameworkRenderingContextFillRect(int64_t contextId, double x, double y, double width, double height)
 {
+#ifdef CANVAS_COMPONENTS_SUPPORTED
     auto context = FFIData::GetData<NativeCanvasRenderer>(contextId);
     if (context != nullptr) {
         auto rect = GetRectParam(x, y, width, height);
@@ -414,10 +465,12 @@ void FfiOHOSAceFrameworkRenderingContextFillRect(int64_t contextId, double x, do
     } else {
         LOGE("canvas fillRect error, Cannot get NativeCanvasRenderer by id: %{public}" PRId64, contextId);
     }
+#endif
 }
 
 void FfiOHOSAceFrameworkRenderingContextStrokeRect(int64_t contextId, double x, double y, double width, double height)
 {
+#ifdef CANVAS_COMPONENTS_SUPPORTED
     auto context = FFIData::GetData<NativeCanvasRenderer>(contextId);
     if (context != nullptr) {
         auto rect = GetRectParam(x, y, width, height);
@@ -425,10 +478,12 @@ void FfiOHOSAceFrameworkRenderingContextStrokeRect(int64_t contextId, double x, 
     } else {
         LOGE("canvas strokeRect error, Cannot get NativeCanvasRenderer by id: %{public}" PRId64, contextId);
     }
+#endif
 }
 
 void FfiOHOSAceFrameworkRenderingContextClearRect(int64_t contextId, double x, double y, double width, double height)
 {
+#ifdef CANVAS_COMPONENTS_SUPPORTED
     auto context = FFIData::GetData<NativeCanvasRenderer>(contextId);
     if (context != nullptr) {
         auto rect = GetRectParam(x, y, width, height);
@@ -436,10 +491,12 @@ void FfiOHOSAceFrameworkRenderingContextClearRect(int64_t contextId, double x, d
     } else {
         LOGE("canvas clearRect error, Cannot get NativeCanvasRenderer by id: %{public}" PRId64, contextId);
     }
+#endif
 }
 
 void FfiOHOSAceFrameworkRenderingContextFillText(int64_t contextId, double x, double y, const char* text)
 {
+#ifdef CANVAS_COMPONENTS_SUPPORTED
     auto context = FFIData::GetData<NativeCanvasRenderer>(contextId);
     if (context != nullptr) {
         x = PipelineBase::Vp2PxWithCurrentDensity(x);
@@ -448,10 +505,12 @@ void FfiOHOSAceFrameworkRenderingContextFillText(int64_t contextId, double x, do
     } else {
         LOGE("canvas fillText error, Cannot get NativeCanvasRenderer by id: %{public}" PRId64, contextId);
     }
+#endif
 }
 
 void FfiOHOSAceFrameworkRenderingContextStrokeText(int64_t contextId, double x, double y, const char* text)
 {
+#ifdef CANVAS_COMPONENTS_SUPPORTED
     auto context = FFIData::GetData<NativeCanvasRenderer>(contextId);
     if (context != nullptr) {
         x = PipelineBase::Vp2PxWithCurrentDensity(x);
@@ -460,10 +519,12 @@ void FfiOHOSAceFrameworkRenderingContextStrokeText(int64_t contextId, double x, 
     } else {
         LOGE("canvas strokeText error, Cannot get NativeCanvasRenderer by id: %{public}" PRId64, contextId);
     }
+#endif
 }
 
 CTextMetrics FfiOHOSAceFrameworkRenderingContextMeasureText(int64_t contextId, const char* text)
 {
+#ifdef CANVAS_COMPONENTS_SUPPORTED
     auto context = FFIData::GetData<NativeCanvasRenderer>(contextId);
     CTextMetrics textMetrics;
     if (context != nullptr) {
@@ -474,20 +535,24 @@ CTextMetrics FfiOHOSAceFrameworkRenderingContextMeasureText(int64_t contextId, c
         LOGE("canvas measureText error, Cannot get NativeCanvasRenderer by id: %{public}" PRId64, contextId);
     }
     return textMetrics;
+#endif
 }
 
 void FfiOHOSAceFrameworkRenderingContextStroke(int64_t contextId)
 {
+#ifdef CANVAS_COMPONENTS_SUPPORTED
     auto context = FFIData::GetData<NativeCanvasRenderer>(contextId);
     if (context != nullptr) {
         context->Stroke();
     } else {
         LOGE("canvas stroke error, Cannot get NativeCanvasRenderer by id: %{public}" PRId64, contextId);
     }
+#endif
 }
 
 void FfiOHOSAceFrameworkRenderingContextStrokeWithPath(int64_t contextId, int64_t pathId)
 {
+#ifdef CANVAS_COMPONENTS_SUPPORTED
     auto context = FFIData::GetData<NativeCanvasRenderer>(contextId);
     if (context == nullptr) {
         return;
@@ -497,20 +562,24 @@ void FfiOHOSAceFrameworkRenderingContextStrokeWithPath(int64_t contextId, int64_
         return;
     }
     context->Stroke(path2d);
+#endif
 }
 
 void FfiOHOSAceFrameworkRenderingContextBeginPath(int64_t contextId)
 {
+#ifdef CANVAS_COMPONENTS_SUPPORTED
     auto context = FFIData::GetData<NativeCanvasRenderer>(contextId);
     if (context != nullptr) {
         context->BeginPath();
     } else {
         LOGE("canvas beginPath error, Cannot get NativeCanvasRenderer by id: %{public}" PRId64, contextId);
     }
+#endif
 }
 
 void FfiOHOSAceFrameworkRenderingContextMoveTo(int64_t contextId, double x, double y)
 {
+#ifdef CANVAS_COMPONENTS_SUPPORTED
     auto context = FFIData::GetData<NativeCanvasRenderer>(contextId);
     if (context != nullptr) {
         x = PipelineBase::Vp2PxWithCurrentDensity(x);
@@ -519,10 +588,12 @@ void FfiOHOSAceFrameworkRenderingContextMoveTo(int64_t contextId, double x, doub
     } else {
         LOGE("canvas moveTo error, Cannot get NativeCanvasRenderer by id: %{public}" PRId64, contextId);
     }
+#endif
 }
 
 void FfiOHOSAceFrameworkRenderingContextLineTo(int64_t contextId, double x, double y)
 {
+#ifdef CANVAS_COMPONENTS_SUPPORTED
     auto context = FFIData::GetData<NativeCanvasRenderer>(contextId);
     if (context != nullptr) {
         x = PipelineBase::Vp2PxWithCurrentDensity(x);
@@ -531,21 +602,25 @@ void FfiOHOSAceFrameworkRenderingContextLineTo(int64_t contextId, double x, doub
     } else {
         LOGE("canvas lineTo error, Cannot get NativeCanvasRenderer by id: %{public}" PRId64, contextId);
     }
+#endif
 }
 
 void FfiOHOSAceFrameworkRenderingContextClosePath(int64_t contextId)
 {
+#ifdef CANVAS_COMPONENTS_SUPPORTED
     auto context = FFIData::GetData<NativeCanvasRenderer>(contextId);
     if (context != nullptr) {
         context->ClosePath();
     } else {
         LOGE("canvas closePath error, Cannot get NativeCanvasRenderer by id: %{public}" PRId64, contextId);
     }
+#endif
 }
 
 void FfiOHOSAceFrameworkRenderingContextBezierCurveTo(
     int64_t contextId, double cp1x, double cp1y, double cp2x, double cp2y, double x, double y)
 {
+#ifdef CANVAS_COMPONENTS_SUPPORTED
     auto context = FFIData::GetData<NativeCanvasRenderer>(contextId);
     if (context != nullptr) {
         auto bezierCurveParam = GetBezierCurveParam(cp1x, cp1y, cp2x, cp2y, x, y);
@@ -553,10 +628,12 @@ void FfiOHOSAceFrameworkRenderingContextBezierCurveTo(
     } else {
         LOGE("canvas bezierCurveTo error, Cannot get NativeCanvasRenderer by id: %{public}" PRId64, contextId);
     }
+#endif
 }
 
 void FfiOHOSAceFrameworkRenderingContextQuadraticCurveTo(int64_t contextId, double cpx, double cpy, double x, double y)
 {
+#ifdef CANVAS_COMPONENTS_SUPPORTED
     auto context = FFIData::GetData<NativeCanvasRenderer>(contextId);
     if (context != nullptr) {
         auto quadraticCurveParam = GetQuadraticCurveParam(cpx, cpy, x, y);
@@ -564,11 +641,13 @@ void FfiOHOSAceFrameworkRenderingContextQuadraticCurveTo(int64_t contextId, doub
     } else {
         LOGE("canvas quadraticCurveTo error, Cannot get NativeCanvasRenderer by id: %{public}" PRId64, contextId);
     }
+#endif
 }
 
 void FfiOHOSAceFrameworkRenderingContextArc(
     int64_t contextId, double x, double y, double radius, double startAngle, double endAngle, bool anticlockwise)
 {
+#ifdef CANVAS_COMPONENTS_SUPPORTED
     auto context = FFIData::GetData<NativeCanvasRenderer>(contextId);
     if (context != nullptr) {
         auto arcParam = GetArcParam(x, y, radius, startAngle, endAngle, anticlockwise);
@@ -576,11 +655,13 @@ void FfiOHOSAceFrameworkRenderingContextArc(
     } else {
         LOGE("canvas arc error, Cannot get NativeCanvasRenderer by id: %{public}" PRId64, contextId);
     }
+#endif
 }
 
 void FfiOHOSAceFrameworkRenderingContextArcTo(
     int64_t contextId, double x1, double y1, double x2, double y2, double radius)
 {
+#ifdef CANVAS_COMPONENTS_SUPPORTED
     auto context = FFIData::GetData<NativeCanvasRenderer>(contextId);
     if (context != nullptr) {
         auto arcToParam = GetArcToParam(x1, y1, x2, y2, radius);
@@ -588,11 +669,13 @@ void FfiOHOSAceFrameworkRenderingContextArcTo(
     } else {
         LOGE("canvas arcTo error, Cannot get NativeCanvasRenderer by id: %{public}" PRId64, contextId);
     }
+#endif
 }
 
 void FfiOHOSAceFrameworkRenderingContextEllipse(int64_t contextId, double x, double y, double radiusX, double radiusY,
     double rotation, double startAngle, double endAngle, bool anticlockwise)
 {
+#ifdef CANVAS_COMPONENTS_SUPPORTED
     auto context = FFIData::GetData<NativeCanvasRenderer>(contextId);
     if (context != nullptr) {
         auto arcParam = GetEllipseParam(x, y, radiusX, radiusY, rotation, startAngle, endAngle, anticlockwise);
@@ -600,10 +683,12 @@ void FfiOHOSAceFrameworkRenderingContextEllipse(int64_t contextId, double x, dou
     } else {
         LOGE("canvas ellipse error, Cannot get NativeCanvasRenderer by id: %{public}" PRId64, contextId);
     }
+#endif
 }
 
 void FfiOHOSAceFrameworkRenderingContextRect(int64_t contextId, double x, double y, double width, double height)
 {
+#ifdef CANVAS_COMPONENTS_SUPPORTED
     auto context = FFIData::GetData<NativeCanvasRenderer>(contextId);
     if (context != nullptr) {
         auto rect = GetRectParam(x, y, width, height);
@@ -611,51 +696,61 @@ void FfiOHOSAceFrameworkRenderingContextRect(int64_t contextId, double x, double
     } else {
         LOGE("canvas normalRect error, Cannot get NativeCanvasRenderer by id: %{public}" PRId64, contextId);
     }
+#endif
 }
 
 void FfiOHOSAceFrameworkRenderingContextFill(int64_t contextId)
 {
+#ifdef CANVAS_COMPONENTS_SUPPORTED
     auto context = FFIData::GetData<NativeCanvasRenderer>(contextId);
     if (context != nullptr) {
         context->Fill();
     } else {
         LOGE("canvas fill error, Cannot get NativeCanvasRenderer by id: %{public}" PRId64, contextId);
     }
+#endif
 }
 
 void FfiOHOSAceFrameworkRenderingContextClip(int64_t contextId)
 {
+#ifdef CANVAS_COMPONENTS_SUPPORTED
     auto context = FFIData::GetData<NativeCanvasRenderer>(contextId);
     if (context != nullptr) {
         context->Clip();
     } else {
         LOGE("canvas clip error, Cannot get NativeCanvasRenderer by id: %{public}" PRId64, contextId);
     }
+#endif
 }
 
 void FfiOHOSAceFrameworkRenderingContextRotate(int64_t contextId, double angle)
 {
+#ifdef CANVAS_COMPONENTS_SUPPORTED
     auto context = FFIData::GetData<NativeCanvasRenderer>(contextId);
     if (context != nullptr) {
         context->Rotate(angle);
     } else {
         LOGE("canvas rotate error, Cannot get NativeCanvasRenderer by id: %{public}" PRId64, contextId);
     }
+#endif
 }
 
 void FfiOHOSAceFrameworkRenderingContextScale(int64_t contextId, double x, double y)
 {
+#ifdef CANVAS_COMPONENTS_SUPPORTED
     auto context = FFIData::GetData<NativeCanvasRenderer>(contextId);
     if (context != nullptr) {
         context->Scale(x, y);
     } else {
         LOGE("canvas scale error, Cannot get NativeCanvasRenderer by id: %{public}" PRId64, contextId);
     }
+#endif
 }
 
 void FfiOHOSAceFrameworkRenderingContextTransform(
     int64_t contextId, double scaleX, double scaleY, double skewX, double skewY, double translateX, double translateY)
 {
+#ifdef CANVAS_COMPONENTS_SUPPORTED
     auto context = FFIData::GetData<NativeCanvasRenderer>(contextId);
     if (context != nullptr) {
         auto transformParam = GetTransformParam(scaleX, scaleY, skewX, skewY, translateX, translateY);
@@ -663,11 +758,13 @@ void FfiOHOSAceFrameworkRenderingContextTransform(
     } else {
         LOGE("canvas transform error, Cannot get NativeCanvasRenderer by id: %{public}" PRId64, contextId);
     }
+#endif
 }
 
 void FfiOHOSAceFrameworkRenderingContextSetTransform(
     int64_t contextId, double scaleX, double scaleY, double skewX, double skewY, double translateX, double translateY)
 {
+#ifdef CANVAS_COMPONENTS_SUPPORTED
     auto context = FFIData::GetData<NativeCanvasRenderer>(contextId);
     if (context != nullptr) {
         auto transformParam = GetTransformParam(scaleX, scaleY, skewX, skewY, translateX, translateY);
@@ -675,10 +772,12 @@ void FfiOHOSAceFrameworkRenderingContextSetTransform(
     } else {
         LOGE("canvas setTransform error, Cannot get NativeCanvasRenderer by id: %{public}" PRId64, contextId);
     }
+#endif
 }
 
 void FfiOHOSAceFrameworkRenderingContextTranslate(int64_t contextId, double x, double y)
 {
+#ifdef CANVAS_COMPONENTS_SUPPORTED
     auto context = FFIData::GetData<NativeCanvasRenderer>(contextId);
     if (context != nullptr) {
         x = PipelineBase::Vp2PxWithCurrentDensity(x);
@@ -687,31 +786,37 @@ void FfiOHOSAceFrameworkRenderingContextTranslate(int64_t contextId, double x, d
     } else {
         LOGE("canvas translate error, Cannot get NativeCanvasRenderer by id: %{public}" PRId64, contextId);
     }
+#endif
 }
 
 void FfiOHOSAceFrameworkRenderingContextRestore(int64_t contextId)
 {
+#ifdef CANVAS_COMPONENTS_SUPPORTED
     auto context = FFIData::GetData<NativeCanvasRenderer>(contextId);
     if (context != nullptr) {
         context->Restore();
     } else {
         LOGE("canvas restore error, Cannot get NativeCanvasRenderer by id: %{public}" PRId64, contextId);
     }
+#endif
 }
 
 void FfiOHOSAceFrameworkRenderingContextSave(int64_t contextId)
 {
+#ifdef CANVAS_COMPONENTS_SUPPORTED
     auto context = FFIData::GetData<NativeCanvasRenderer>(contextId);
     if (context != nullptr) {
         context->Save();
     } else {
         LOGE("canvas save error, Cannot get NativeCanvasRenderer by id: %{public}" PRId64, contextId);
     }
+#endif
 }
 
 int64_t FfiOHOSAceFrameworkRenderingContextCreateLinearGradient(
     int64_t contextId, double x0, double y0, double x1, double y1)
 {
+#ifdef CANVAS_COMPONENTS_SUPPORTED
     auto context = FFIData::GetData<NativeCanvasRenderer>(contextId);
     if (context != nullptr) {
         x0 = PipelineBase::Vp2PxWithCurrentDensity(x0);
@@ -723,11 +828,13 @@ int64_t FfiOHOSAceFrameworkRenderingContextCreateLinearGradient(
         LOGE("canvas createLinearGradient error, Cannot get NativeCanvasRenderer by id: %{public}" PRId64, contextId);
         return 0;
     }
+#endif
 }
 
 int64_t FfiOHOSAceFrameworkRenderingContextCreateRadialGradient(
     int64_t contextId, double x0, double y0, double r0, double x1, double y1, double r1)
 {
+#ifdef CANVAS_COMPONENTS_SUPPORTED
     auto context = FFIData::GetData<NativeCanvasRenderer>(contextId);
     if (context != nullptr) {
         x0 = PipelineBase::Vp2PxWithCurrentDensity(x0);
@@ -741,10 +848,12 @@ int64_t FfiOHOSAceFrameworkRenderingContextCreateRadialGradient(
         LOGE("canvas createRadialGradient error, Cannot get NativeCanvasRenderer by id: %{public}" PRId64, contextId);
         return 0;
     }
+#endif
 }
 
 void FfiOHOSAceFrameworkRenderingContextDrawImage(int64_t contextId, const char* src, NativeImageInfo imageInfo)
 {
+#ifdef CANVAS_COMPONENTS_SUPPORTED
     if (!OHOS::Ace::Framework::Utils::CheckParamsValid(imageInfo.flag, CANVAS_IMAGE_TYPE_LIST.size())) {
         return;
     }
@@ -763,6 +872,7 @@ void FfiOHOSAceFrameworkRenderingContextDrawImage(int64_t contextId, const char*
         .dHeight = PipelineBase::Vp2PxWithCurrentDensity(imageInfo.dHeight),
         .src = src };
     context->DrawImage(image);
+#endif
 }
 
 // [TODO] support pixelMap
@@ -823,29 +933,36 @@ void FfiOHOSAceFrameworkRenderingContextDrawImage(int64_t contextId, const char*
 
 void FfiOHOSAceFrameworkCanvasGradientAddColorStop(int64_t contextId, double offset, uint32_t color)
 {
+#ifdef CANVAS_COMPONENTS_SUPPORTED
     auto context = FFIData::GetData<NativeCanvasGradient>(contextId);
     if (context != nullptr) {
         context->AddColorStop(offset, Color(color));
     } else {
         LOGE("canvasGradient addColorStop error, Cannot get NativeCanvasRenderer by id: %{public}" PRId64, contextId);
     }
+#endif
 }
 
 // Canvas Path2d
 int64_t FfiOHOSAceFrameworkCanvasPathCtor()
 {
+#ifdef CANVAS_COMPONENTS_SUPPORTED
     auto path2d = FFIData::Create<NativeCanvasPath>();
     return path2d->GetID();
+#endif
 }
 
 int64_t FfiOHOSAceFrameworkCanvasPathCtorWithPath(const char* path)
 {
+#ifdef CANVAS_COMPONENTS_SUPPORTED
     auto path2d = FFIData::Create<NativeCanvasPath>(path);
     return path2d->GetID();
+#endif
 }
 
 void FfiOHOSAceFrameworkCanvasPathAddPath(int64_t selfId, int64_t pathId)
 {
+#ifdef CANVAS_COMPONENTS_SUPPORTED
     auto path2d = FFIData::GetData<NativeCanvasPath>(selfId);
     if (path2d == nullptr) {
         return;
@@ -855,10 +972,12 @@ void FfiOHOSAceFrameworkCanvasPathAddPath(int64_t selfId, int64_t pathId)
         return;
     }
     path2d->AddPath(addPath);
+#endif
 }
 
 void FfiOHOSAceFrameworkCanvasPathSetTransform(int64_t selfId, TransformParams params)
 {
+#ifdef CANVAS_COMPONENTS_SUPPORTED
     auto path2d = FFIData::GetData<NativeCanvasPath>(selfId);
     if (path2d != nullptr) {
         double translateX = PipelineBase::Vp2PxWithCurrentDensity(params.translateX);
@@ -867,10 +986,12 @@ void FfiOHOSAceFrameworkCanvasPathSetTransform(int64_t selfId, TransformParams p
     } else {
         LOGE("canvas path2D setTransform error, Cannot get NativeCanvasPath by id: %{public}" PRId64, selfId);
     }
+#endif
 }
 
 void FfiOHOSAceFrameworkCanvasPathMoveTo(int64_t selfId, double x, double y)
 {
+#ifdef CANVAS_COMPONENTS_SUPPORTED
     auto path2d = FFIData::GetData<NativeCanvasPath>(selfId);
     if (path2d != nullptr) {
         x = PipelineBase::Vp2PxWithCurrentDensity(x);
@@ -879,10 +1000,12 @@ void FfiOHOSAceFrameworkCanvasPathMoveTo(int64_t selfId, double x, double y)
     } else {
         LOGE("canvas path2D moveTo error, Cannot get NativeCanvasPath by id: %{public}" PRId64, selfId);
     }
+#endif
 }
 
 void FfiOHOSAceFrameworkCanvasPathLineTo(int64_t selfId, double x, double y)
 {
+#ifdef CANVAS_COMPONENTS_SUPPORTED
     auto path2d = FFIData::GetData<NativeCanvasPath>(selfId);
     if (path2d != nullptr) {
         x = PipelineBase::Vp2PxWithCurrentDensity(x);
@@ -891,10 +1014,12 @@ void FfiOHOSAceFrameworkCanvasPathLineTo(int64_t selfId, double x, double y)
     } else {
         LOGE("canvas path2D lineTo error, Cannot get NativeCanvasPath by id: %{public}" PRId64, selfId);
     }
+#endif
 }
 
 void FfiOHOSAceFrameworkCanvasPathArc(int64_t selfId, ArcParams params, bool anticlockwise)
 {
+#ifdef CANVAS_COMPONENTS_SUPPORTED
     auto path2d = FFIData::GetData<NativeCanvasPath>(selfId);
     if (path2d != nullptr) {
         double x = PipelineBase::Vp2PxWithCurrentDensity(params.x);
@@ -904,10 +1029,12 @@ void FfiOHOSAceFrameworkCanvasPathArc(int64_t selfId, ArcParams params, bool ant
     } else {
         LOGE("canvas path2D arc error, Cannot get NativeCanvasPath by id: %{public}" PRId64, selfId);
     }
+#endif
 }
 
 void FfiOHOSAceFrameworkCanvasPathArcTo(int64_t selfId, ArcToParams params)
 {
+#ifdef CANVAS_COMPONENTS_SUPPORTED
     auto path2d = FFIData::GetData<NativeCanvasPath>(selfId);
     if (path2d != nullptr) {
         double x1 = PipelineBase::Vp2PxWithCurrentDensity(params.x1);
@@ -919,10 +1046,12 @@ void FfiOHOSAceFrameworkCanvasPathArcTo(int64_t selfId, ArcToParams params)
     } else {
         LOGE("canvas path2D arcTo error, Cannot get NativeCanvasPath by id: %{public}" PRId64, selfId);
     }
+#endif
 }
 
 void FfiOHOSAceFrameworkCanvasPathQuadraticCurveTo(int64_t selfId, QuadraticCurveToParams params)
 {
+#ifdef CANVAS_COMPONENTS_SUPPORTED
     auto path2d = FFIData::GetData<NativeCanvasPath>(selfId);
     if (path2d != nullptr) {
         double cpx = PipelineBase::Vp2PxWithCurrentDensity(params.cpx);
@@ -933,10 +1062,12 @@ void FfiOHOSAceFrameworkCanvasPathQuadraticCurveTo(int64_t selfId, QuadraticCurv
     } else {
         LOGE("canvas path2D quadraticCurveTo error, Cannot get NativeCanvasPath by id: %{public}" PRId64, selfId);
     }
+#endif
 }
 
 void FfiOHOSAceFrameworkCanvasPathBezierCurveTo(int64_t selfId, BezierCurveToParams params)
 {
+#ifdef CANVAS_COMPONENTS_SUPPORTED
     auto path2d = FFIData::GetData<NativeCanvasPath>(selfId);
     if (path2d != nullptr) {
         double cp1x = PipelineBase::Vp2PxWithCurrentDensity(params.cp1x);
@@ -949,10 +1080,12 @@ void FfiOHOSAceFrameworkCanvasPathBezierCurveTo(int64_t selfId, BezierCurveToPar
     } else {
         LOGE("canvas path2D bezierCurveTo error, Cannot get NativeCanvasPath by id: %{public}" PRId64, selfId);
     }
+#endif
 }
 
 void FfiOHOSAceFrameworkCanvasPathEllipse(int64_t selfId, EllipseParams params, bool anticlockwise)
 {
+#ifdef CANVAS_COMPONENTS_SUPPORTED
     auto path2d = FFIData::GetData<NativeCanvasPath>(selfId);
     if (path2d != nullptr) {
         double x = PipelineBase::Vp2PxWithCurrentDensity(params.x);
@@ -963,10 +1096,12 @@ void FfiOHOSAceFrameworkCanvasPathEllipse(int64_t selfId, EllipseParams params, 
     } else {
         LOGE("canvas path2D ellipse error, Cannot get NativeCanvasPath by id: %{public}" PRId64, selfId);
     }
+#endif
 }
 
 void FfiOHOSAceFrameworkCanvasPathRect(int64_t selfId, RectParams params)
 {
+#ifdef CANVAS_COMPONENTS_SUPPORTED
     auto path2d = FFIData::GetData<NativeCanvasPath>(selfId);
     if (path2d != nullptr) {
         double x = PipelineBase::Vp2PxWithCurrentDensity(params.x);
@@ -977,15 +1112,18 @@ void FfiOHOSAceFrameworkCanvasPathRect(int64_t selfId, RectParams params)
     } else {
         LOGE("canvas path2D rect error, Cannot get NativeCanvasPath by id: %{public}" PRId64, selfId);
     }
+#endif
 }
 
 void FfiOHOSAceFrameworkCanvasPathClosePath(int64_t selfId)
 {
+#ifdef CANVAS_COMPONENTS_SUPPORTED
     auto path2d = FFIData::GetData<NativeCanvasPath>(selfId);
     if (path2d != nullptr) {
         path2d->ClosePath();
     } else {
         LOGE("canvas path2D closePath error, Cannot get NativeCanvasPath by id: %{public}" PRId64, selfId);
     }
+#endif
 }
 }
