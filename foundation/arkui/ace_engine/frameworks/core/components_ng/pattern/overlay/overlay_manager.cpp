@@ -55,11 +55,15 @@
 #include "core/components_ng/base/view_stack_processor.h"
 #include "core/components_ng/event/focus_hub.h"
 #include "core/components_ng/manager/focus/focus_view.h"
+#ifdef BUBBLE_POPUP_SUPPORTED
 #include "core/components_ng/pattern/bubble/bubble_event_hub.h"
 #include "core/components_ng/pattern/bubble/bubble_pattern.h"
+#endif
 #include "core/components_ng/pattern/calendar_picker/calendar_dialog_view.h"
+#ifdef DIALOG_COMPONENTS_SUPPORTED
 #include "core/components_ng/pattern/dialog/dialog_pattern.h"
 #include "core/components_ng/pattern/dialog/dialog_view.h"
+#endif
 #include "core/components_ng/pattern/menu/menu_item/menu_item_model_ng.h"
 #include "core/components_ng/pattern/menu/menu_item/menu_item_pattern.h"
 #include "core/components_ng/pattern/menu/menu_item_group/menu_item_group_view.h"
@@ -69,8 +73,10 @@
 #include "core/components_ng/pattern/menu/menu_view.h"
 #include "core/components_ng/pattern/menu/preview/menu_preview_pattern.h"
 #include "core/components_ng/pattern/menu/wrapper/menu_wrapper_pattern.h"
+#ifdef NAVIGATION_SUPPORTED
 #include "core/components_ng/pattern/navigation/navigation_group_node.h"
 #include "core/components_ng/pattern/navigation/navigation_pattern.h"
+#endif
 #include "core/components_ng/pattern/overlay/keyboard_base_pattern.h"
 #include "core/components_ng/pattern/overlay/keyboard_view.h"
 #include "core/components_ng/pattern/overlay/modal_presentation_pattern.h"
@@ -3090,6 +3096,7 @@ bool OverlayManager::RemoveOverlay(bool isBackPressed, bool isPageRouter)
         } else if (ret == OVERLAY_EXISTS) {
             return false;
         }
+#ifdef NAVIGATION_SUPPORTED
         // remove navDestination in navigation first
         do {
             CHECK_NULL_BREAK(rootNode->GetTag() != V2::NAVDESTINATION_VIEW_ETS_TAG);
@@ -3098,6 +3105,7 @@ bool OverlayManager::RemoveOverlay(bool isBackPressed, bool isPageRouter)
             CHECK_NULL_BREAK(navigationGroupNode);
             return true;
         } while (0);
+#endif
         if (!modalStack_.empty()) {
             if (isPageRouter) {
                 return RemoveAllModalInOverlay();
@@ -3636,6 +3644,7 @@ void OverlayManager::SaveLastModalNode()
 
 void OverlayManager::FireNavigationStateChange(bool show, const RefPtr<UINode>& node)
 {
+#ifdef NAVIGATION_SUPPORTED
     if (!show && node) {
         // Only check node When it is appointed
         NavigationPattern::FireNavigationStateChange(node, show);
@@ -3662,6 +3671,7 @@ void OverlayManager::FireNavigationStateChange(bool show, const RefPtr<UINode>& 
         return;
     }
     NavigationPattern::FireNavigationStateChange(lastPage, show);
+#endif
 }
 
 RefPtr<FrameNode> OverlayManager::GetModalNodeInStack(std::stack<WeakPtr<FrameNode>>& stack)

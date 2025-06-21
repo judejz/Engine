@@ -17,8 +17,10 @@
 
 #include "cj_lambda.h"
 #include "bridge/cj_frontend/interfaces/cj_ffi/cj_view_abstract_ffi.h"
+#ifdef COUNTER_SUPPORTED
 #include "core/components_ng/pattern/counter/counter_model.h"
 #include "core/components_ng/pattern/counter/counter_model_ng.h"
+#endif
 
 using namespace OHOS::Ace;
 using namespace OHOS::Ace::Framework;

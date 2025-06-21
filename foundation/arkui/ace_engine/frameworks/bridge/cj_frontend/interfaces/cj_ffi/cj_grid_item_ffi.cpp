@@ -15,7 +15,9 @@
 
 #include "bridge/cj_frontend/interfaces/cj_ffi/cj_grid_item_ffi.h"
 
+#ifdef GRID_SUPPORTED
 #include "core/components_ng/pattern/grid/grid_item_model.h"
+#endif
 
 using namespace OHOS::Ace;
 

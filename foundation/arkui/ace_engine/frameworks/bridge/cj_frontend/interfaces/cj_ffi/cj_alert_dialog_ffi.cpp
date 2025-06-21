@@ -16,7 +16,9 @@
 #include "bridge/cj_frontend/interfaces/cj_ffi/cj_alert_dialog_ffi.h"
 
 #include "cj_lambda.h"
+#ifdef DIALOG_COMPONENTS_SUPPORTED
 #include "core/components_ng/pattern/dialog/alert_dialog_model_ng.h"
+#endif
 
 using namespace OHOS::Ace;
 

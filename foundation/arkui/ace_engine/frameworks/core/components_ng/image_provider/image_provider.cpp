@@ -33,7 +33,9 @@
 #include "core/components_ng/image_provider/image_utils.h"
 #include "core/components_ng/image_provider/pixel_map_image_object.h"
 #include "core/components_ng/image_provider/static_image_object.h"
+#ifdef SVG_DOM_SUPPORTED
 #include "core/components_ng/image_provider/svg_image_object.h"
+#endif
 #ifndef USE_ROSEN_DRAWING
 #include "core/components_ng/render/adapter/skia_image.h"
 #else
@@ -280,10 +282,12 @@ RefPtr<ImageObject> ImageProvider::BuildImageObject(const ImageSourceInfo& src, 
             src.ToString().c_str());
         return nullptr;
     }
+#ifdef SVG_DOM_SUPPORTED
     if (src.IsSvg()) {
         // SVG object needs to make SVG dom during creation
         return SvgImageObject::Create(src, data);
     }
+#endif
     if (src.IsPixmap()) {
         return PixelMapImageObject::Create(src, data);
     }

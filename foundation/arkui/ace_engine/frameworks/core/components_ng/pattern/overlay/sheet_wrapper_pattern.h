@@ -49,12 +49,14 @@ public:
         }
         auto wrapperRenderContext = host->GetRenderContext();
         CHECK_NULL_VOID(wrapperRenderContext);
+#ifdef NAVIGATION_SUPPORTED
         auto navDestinationPattern = rootNode->GetPattern<NavDestinationPattern>();
         CHECK_NULL_VOID(navDestinationPattern);
         auto zIndex = navDestinationPattern->GetTitlebarZIndex();
 
         // set the sheet to float on the NavDestination's titlebar when the sheet shows in NavDestination
         wrapperRenderContext->UpdateZIndex(zIndex + 1);
+#endif
     }
 
 protected:

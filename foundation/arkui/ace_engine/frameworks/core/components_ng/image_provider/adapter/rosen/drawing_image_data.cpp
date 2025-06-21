@@ -23,7 +23,9 @@
 #include "base/image/image_source.h"
 #include "base/utils/system_properties.h"
 #include "core/components_ng/image_provider/adapter/skia_svg_dom.h"
+#ifdef SVG_DOM_SUPPORTED
 #include "core/components_ng/svg/svg_dom.h"
+#endif
 
 namespace OHOS::Ace::NG {
 namespace {
@@ -86,6 +88,7 @@ RefPtr<SvgDomBase> DrawingImageData::MakeSvgDom(const ImageSourceInfo& src)
     if (SystemProperties::GetSvgMode() <= 0) {
         return SkiaSvgDom::CreateSkiaSvgDom(*svgStream, src.GetFillColor());
     }
+#ifdef SVG_DOM_SUPPORTED
     auto svgDom_ = SvgDom::CreateSvgDom(*svgStream, src);
     if (!svgDom_) {
         return nullptr;
@@ -100,6 +103,9 @@ RefPtr<SvgDomBase> DrawingImageData::MakeSvgDom(const ImageSourceInfo& src)
             return context->NormalizeToPx(value);
         });
     return svgDom_;
+#else
+    return nullptr;
+#endif
 }
 
 std::pair<SizeF, int32_t> DrawingImageData::Parse() const

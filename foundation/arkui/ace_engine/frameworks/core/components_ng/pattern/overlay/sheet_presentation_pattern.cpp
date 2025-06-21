@@ -1964,9 +1964,11 @@ RefPtr<OverlayManager> SheetPresentationPattern::GetOverlayManager()
         CHECK_NULL_RETURN(pattern, nullptr);
         overlay = pattern->GetOverlayManager();
     } else if (node->GetTag() == V2::NAVDESTINATION_VIEW_ETS_TAG) {
+#ifdef NAVIGATION_SUPPORTED
         auto pattern = node->GetPattern<NavDestinationPattern>();
         CHECK_NULL_RETURN(pattern, nullptr);
         overlay = pattern->GetOverlayManager();
+#endif
     }
     if (!overlay) {
         auto overlayManager = overlayManager_.Upgrade();
@@ -1992,9 +1994,11 @@ void SheetPresentationPattern::DeleteOverlay()
         CHECK_NULL_VOID(pattern);
         pattern->DeleteOverlayManager();
     } else if (node->GetTag() == V2::NAVDESTINATION_VIEW_ETS_TAG) {
+#ifdef NAVIGATION_SUPPORTED
         auto pattern = node->GetPattern<NavDestinationPattern>();
         CHECK_NULL_VOID(pattern);
         pattern->DeleteOverlayManager();
+#endif
     }
 #ifdef WINDOW_SCENE_SUPPORTED
     else if (node->GetTag() == V2::WINDOW_SCENE_ETS_TAG) {
