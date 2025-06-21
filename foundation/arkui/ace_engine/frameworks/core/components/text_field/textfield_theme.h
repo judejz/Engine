@@ -363,6 +363,11 @@ public:
         return iconSize_;
     }
 
+    const Dimension& GetCancelIconSize() const
+    {
+        return cancelIconSize_;
+    }
+
     const Dimension& GetIconHotZoneSize() const
     {
         return iconHotZoneSize_;
@@ -678,6 +683,7 @@ private:
     Dimension iconSize_;
     Dimension iconHotZoneSize_;
     Dimension inlineBorderWidth_ = 2.0_vp;
+    Dimension cancelIconSize_;
 
     // UX::insert cursor offset up by 32vp
     Dimension insertCursorOffset_ = 32.0_vp;

@@ -240,6 +240,12 @@ struct CJAlignRuleOption {
     float* verticalBias;
 };
 
+struct CJCaretOffset {
+    double index;
+    double x;
+    double y;
+};
+
 CJ_EXPORT void FfiOHOSAceFrameworkViewAbstractSetWidth(double width, int32_t unit);
 CJ_EXPORT void FfiOHOSAceFrameworkViewAbstractSetHeight(double height, int32_t unit);
 CJ_EXPORT void FfiOHOSAceFrameworkViewAbstractSetSize(

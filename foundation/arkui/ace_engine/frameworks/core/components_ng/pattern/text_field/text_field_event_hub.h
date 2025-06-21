@@ -53,6 +53,15 @@ struct PreviewText {
         return this->offset != other.offset || this->value != other.value;
     }
 };
+
+struct ChangeValueInfo {
+    std::string value;
+    PreviewText previewText;
+    TextRange rangeBefore;
+    TextRange rangeAfter;
+    std::string oldContent;
+    PreviewText oldPreviewText;
+};
 } // namespace OHOS::Ace
 
 namespace OHOS::Ace::NG {
