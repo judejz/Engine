@@ -19,7 +19,9 @@
 
 #include "core/components/checkable/checkable_theme.h"
 #include "core/components_ng/base/view_abstract.h"
+#ifdef CHECKBOX_SUPPORTED
 #include "core/components_ng/pattern/checkbox/checkbox_model_ng.h"
+#endif
 
 using namespace OHOS::Ace;
 using namespace OHOS::Ace::Framework;

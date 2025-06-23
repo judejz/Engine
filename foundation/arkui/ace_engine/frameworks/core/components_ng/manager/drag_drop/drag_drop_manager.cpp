@@ -25,7 +25,9 @@
 #include "core/common/interaction/interaction_interface.h"
 #include "core/components/common/layout/grid_system_manager.h"
 #include "core/components/common/layout/grid_column_info.h"
+#ifdef GRID_SUPPORTED
 #include "core/components_ng/pattern/grid/grid_event_hub.h"
+#endif
 #include "core/components_ng/pattern/list/list_event_hub.h"
 #include "core/components_ng/pattern/menu/wrapper/menu_wrapper_pattern.h"
 #include "core/components_ng/pattern/root/root_pattern.h"
