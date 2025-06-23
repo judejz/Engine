@@ -16,8 +16,10 @@
 #include "bridge/cj_frontend/interfaces/cj_ffi/cj_navigation_ffi.h"
 
 #include "bridge/cj_frontend/interfaces/cj_ffi/cj_collection_ffi.h"
+#ifdef NAVIGATION_SUPPORTED
 #include "core/components_ng/pattern/navigation/navigation_declaration.h"
 #include "core/components_ng/pattern/navigation/navigation_model.h"
+#endif
 #include "core/components_ng/base/view_stack_processor.h"
 #include "cj_lambda.h"
 
