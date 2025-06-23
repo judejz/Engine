@@ -10,15 +10,16 @@
 # WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
 # See the License for the specific language governing permissions and
 # limitations under the License.
+
+import("//build/components_config.gni")
 import("//foundation/graphic/graphic_2d/graphic_config.gni")
-defines = [
+
+defines += [
   "IOS_PLATFORM",
   "NG_BUILD",
   "PANDA_TARGET_IOS",
   "SK_BUILD_FOR_IOS",
 ]
-
-components_config = read_file("//build/components_config.json", "json")
 
 build_for_ios = true
 build_container_scope_lib = true
