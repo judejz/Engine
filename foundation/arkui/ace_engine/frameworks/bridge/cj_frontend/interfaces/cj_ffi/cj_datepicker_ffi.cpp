@@ -23,7 +23,9 @@
 #include "bridge/cj_frontend/interfaces/cj_ffi/cj_view_abstract_ffi.h"
 #include "core/components/chart/chart_component.h"
 #include "core/components_ng/base/view_stack_processor.h"
+#ifdef PICKER_SUPPORTED
 #include "core/components_ng/pattern/picker/datepicker_model_ng.h"
+#endif
 
 using namespace OHOS::Ace;
 using namespace OHOS::Ace::Framework;

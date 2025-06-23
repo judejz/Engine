@@ -20,7 +20,9 @@
 #include "bridge/cj_frontend/interfaces/cj_ffi/utils.h"
 #include "core/components_ng/base/view_abstract.h"
 #include "core/components_ng/base/view_stack_processor.h"
+#ifdef SIDEBAR_SUPPORTED
 #include "core/components_ng/pattern/side_bar/side_bar_container_model.h"
+#endif
 
 using namespace OHOS::Ace;
 using namespace OHOS::Ace::Framework;

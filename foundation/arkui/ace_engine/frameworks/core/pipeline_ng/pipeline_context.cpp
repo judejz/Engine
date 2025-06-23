@@ -62,21 +62,26 @@
 #include "core/common/window.h"
 #include "core/components/common/layout/screen_system_manager.h"
 #include "core/components_ng/base/frame_node.h"
+#include "core/components_ng/base/observer_handler.h"
 #include "core/components_ng/base/ui_node.h"
 #include "core/components_ng/base/view_advanced_register.h"
 #include "core/components_ng/event/focus_hub.h"
 #include "core/components_ng/pattern/app_bar/app_bar_view.h"
+#ifdef CONTAINER_MODAL_DEFINED
 #include "core/components_ng/pattern/container_modal/container_modal_pattern.h"
 #include "core/components_ng/pattern/container_modal/container_modal_view.h"
 #include "core/components_ng/pattern/container_modal/container_modal_view_factory.h"
 #include "core/components_ng/pattern/container_modal/enhance/container_modal_pattern_enhance.h"
+#endif
 #include "core/components_ng/pattern/custom/custom_node_base.h"
 #include "core/components_ng/pattern/image/image_layout_property.h"
+#ifdef NAVIGATION_SUPPORTED
 #include "core/components_ng/pattern/navigation/navigation_group_node.h"
 #include "core/components_ng/pattern/navigation/navigation_pattern.h"
 #include "core/components_ng/pattern/navigation/nav_bar_node.h"
 #include "core/components_ng/pattern/navigation/title_bar_node.h"
 #include "core/components_ng/pattern/navrouter/navdestination_group_node.h"
+#endif
 #include "core/components_ng/pattern/overlay/keyboard_base_pattern.h"
 #include "core/components_ng/pattern/overlay/overlay_manager.h"
 #include "core/components_ng/pattern/root/root_pattern.h"
@@ -1045,9 +1050,11 @@ void PipelineContext::SetupRootElement()
         container->SetAppBar(appBar);
     }
     if (windowModal_ == WindowModal::CONTAINER_MODAL) {
+#ifdef CONTAINER_MODAL_DEFINED
         MaximizeMode maximizeMode = GetWindowManager()->GetWindowMaximizeMode();
         rootNode_->AddChild(
             ContainerModalViewFactory::GetView(atomicService ? atomicService : stageNode, maximizeMode));
+#endif
     } else {
         rootNode_->AddChild(atomicService ? atomicService : stageNode);
     }
@@ -1950,6 +1957,7 @@ bool PipelineContext::OnBackPressed()
     }
 
     auto result = false;
+#ifdef NAVIGATION_SUPPORTED
     taskExecutor_->PostSyncTask(
         [weakFrontend = weakFrontend_, weakPipelineContext = WeakClaim(this), stageManager = stageManager_, &result]() {
             auto frontend = weakFrontend.Upgrade();
@@ -1978,6 +1986,7 @@ bool PipelineContext::OnBackPressed()
         LOGI("Navigation consumed backpressed event");
         return true;
     }
+#endif
 
     taskExecutor_->PostSyncTask(
         [weakFrontend = weakFrontend_, weakPipelineContext = WeakClaim(this), &result]() {
@@ -2000,6 +2009,7 @@ bool PipelineContext::OnBackPressed()
 
 RefPtr<FrameNode> PipelineContext::FindNavigationNodeToHandleBack(const RefPtr<UINode>& node)
 {
+#ifdef NAVIGATION_SUPPORTED
     CHECK_NULL_RETURN(node, nullptr);
     const auto& children = node->GetChildren();
     for (auto iter = children.rbegin(); iter != children.rend(); ++iter) {
@@ -2043,6 +2053,7 @@ RefPtr<FrameNode> PipelineContext::FindNavigationNodeToHandleBack(const RefPtr<U
             return target;
         }
     }
+#endif
     return nullptr;
 }
 
@@ -2456,10 +2467,12 @@ bool PipelineContext::OnDumpInfo(const std::vector<std::string>& params) const
             DumpLog::GetInstance().OutPutBySize();
         }
     } else if (params[0] == "-navigation") {
+#ifdef NAVIGATION_SUPPORTED
         auto navigationDumpMgr = GetNavigationManager();
         if (navigationDumpMgr) {
             navigationDumpMgr->OnDumpInfo();
         }
+#endif
     } else if (params[0] == "-focus") {
         if (rootNode_->GetFocusHub()) {
             rootNode_->GetFocusHub()->DumpFocusTree(0);
@@ -3126,6 +3139,7 @@ void PipelineContext::WindowFocus(bool isFocus)
 
 void PipelineContext::ContainerModalUnFocus()
 {
+#ifdef CONTAINER_MODAL_DEFINED
     if (windowModal_ != WindowModal::CONTAINER_MODAL) {
         return;
     }
@@ -3135,10 +3149,12 @@ void PipelineContext::ContainerModalUnFocus()
     auto containerPattern = containerNode->GetPattern<ContainerModalPattern>();
     CHECK_NULL_VOID(containerPattern);
     containerPattern->OnWindowForceUnfocused();
+#endif
 }
 
 void PipelineContext::ShowContainerTitle(bool isShow, bool hasDeco, bool needUpdate)
 {
+#ifdef CONTAINER_MODAL_DEFINED
     if (windowModal_ != WindowModal::CONTAINER_MODAL) {
         return;
     }
@@ -3149,10 +3165,12 @@ void PipelineContext::ShowContainerTitle(bool isShow, bool hasDeco, bool needUpd
     CHECK_NULL_VOID(containerPattern);
     containerPattern->ShowTitle(isShow, hasDeco, needUpdate);
     isShowTitle_ = isShow && hasDeco;
+#endif
 }
 
 void PipelineContext::UpdateTitleInTargetPos(bool isShow, int32_t height)
 {
+#ifdef CONTAINER_MODAL_DEFINED
     if (windowModal_ != WindowModal::CONTAINER_MODAL) {
         return;
     }
@@ -3162,6 +3180,7 @@ void PipelineContext::UpdateTitleInTargetPos(bool isShow, int32_t height)
     auto containerPattern = containerNode->GetPattern<ContainerModalPatternEnhance>();
     CHECK_NULL_VOID(containerPattern);
     containerPattern->UpdateTitleInTargetPos(isShow, height);
+#endif
 }
 
 void PipelineContext::SetContainerWindow(bool isShow)
@@ -3204,6 +3223,7 @@ void PipelineContext::SetAppBgColor(const Color& color)
 
 void PipelineContext::SetAppTitle(const std::string& title)
 {
+#ifdef CONTAINER_MODAL_DEFINED
     if (windowModal_ != WindowModal::CONTAINER_MODAL) {
         return;
     }
@@ -3213,10 +3233,12 @@ void PipelineContext::SetAppTitle(const std::string& title)
     auto containerPattern = containerNode->GetPattern<ContainerModalPattern>();
     CHECK_NULL_VOID(containerPattern);
     containerPattern->SetAppTitle(title);
+#endif
 }
 
 void PipelineContext::SetAppIcon(const RefPtr<PixelMap>& icon)
 {
+#ifdef CONTAINER_MODAL_DEFINED
     if (windowModal_ != WindowModal::CONTAINER_MODAL) {
         return;
     }
@@ -3226,6 +3248,7 @@ void PipelineContext::SetAppIcon(const RefPtr<PixelMap>& icon)
     auto containerPattern = containerNode->GetPattern<ContainerModalPattern>();
     CHECK_NULL_VOID(containerPattern);
     containerPattern->SetAppIcon(icon);
+#endif
 }
 
 void PipelineContext::FlushReload(const ConfigurationChange& configurationChange, bool fullUpdate)
@@ -3382,12 +3405,15 @@ void PipelineContext::RemoveWindowSizeChangeCallback(int32_t nodeId)
 
 void PipelineContext::AddNavigationNode(int32_t pageId, WeakPtr<UINode> navigationNode)
 {
+#ifdef NAVIGATION_SUPPORTED
     CHECK_RUN_ON(UI);
     pageToNavigationNodes_[pageId].push_back(navigationNode);
+#endif
 }
 
 void PipelineContext::RemoveNavigationNode(int32_t pageId, int32_t nodeId)
 {
+#ifdef NAVIGATION_SUPPORTED
     CHECK_RUN_ON(UI);
     auto it = pageToNavigationNodes_.find(pageId);
     if (it != pageToNavigationNodes_.end() && !it->second.empty()) {
@@ -3400,10 +3426,12 @@ void PipelineContext::RemoveNavigationNode(int32_t pageId, int32_t nodeId)
             }
         }
     }
+#endif
 }
 
 void PipelineContext::FirePageChanged(int32_t pageId, bool isOnShow)
 {
+#ifdef NAVIGATION_SUPPORTED
     CHECK_RUN_ON(UI);
     auto iter = pageToNavigationNodes_.find(pageId);
     if (iter == pageToNavigationNodes_.end()) {
@@ -3412,6 +3440,7 @@ void PipelineContext::FirePageChanged(int32_t pageId, bool isOnShow)
     for (auto navigationNode : iter->second) {
         NavigationPattern::FireNavigationChange(navigationNode.Upgrade(), isOnShow, true);
     }
+#endif
 }
 
 void PipelineContext::FlushWindowSizeChangeCallback(int32_t width, int32_t height, WindowSizeChangeReason type)
@@ -3679,6 +3708,7 @@ bool PipelineContext::GetRestoreInfo(int32_t restoreId, std::string& restoreInfo
 
 void PipelineContext::SetContainerButtonHide(bool hideSplit, bool hideMaximize, bool hideMinimize)
 {
+#ifdef CONTAINER_MODAL_DEFINED
     if (windowModal_ != WindowModal::CONTAINER_MODAL) {
         LOGW("Set app icon failed, Window modal is not container.");
         return;
@@ -3689,6 +3719,7 @@ void PipelineContext::SetContainerButtonHide(bool hideSplit, bool hideMaximize, 
     auto containerPattern = containerNode->GetPattern<ContainerModalPattern>();
     CHECK_NULL_VOID(containerPattern);
     containerPattern->SetContainerButtonHide(hideSplit, hideMaximize, hideMinimize);
+#endif
 }
 
 void PipelineContext::AddFontNodeNG(const WeakPtr<UINode>& node)
@@ -3717,6 +3748,7 @@ bool PipelineContext::IsWindowSceneConsumed()
 
 void PipelineContext::SetCloseButtonStatus(bool isEnabled)
 {
+#ifdef CONTAINER_MODAL_DEFINED
     if (windowModal_ != WindowModal::CONTAINER_MODAL) {
         return;
     }
@@ -3726,6 +3758,7 @@ void PipelineContext::SetCloseButtonStatus(bool isEnabled)
     auto containerPattern = containerNode->GetPattern<ContainerModalPattern>();
     CHECK_NULL_VOID(containerPattern);
     containerPattern->SetCloseButtonStatus(isEnabled);
+#endif
 }
 
 void PipelineContext::AnimateOnSafeAreaUpdate()
@@ -3767,6 +3800,7 @@ void PipelineContext::RemoveIsFocusActiveUpdateEvent(const RefPtr<FrameNode>& no
     }
 }
 
+#ifdef NAVIGATION_SUPPORTED
 std::shared_ptr<NavigationController> PipelineContext::GetNavigationController(const std::string& id)
 {
     std::lock_guard lock(navigationMutex_);
@@ -3782,9 +3816,11 @@ std::shared_ptr<NavigationController> PipelineContext::GetNavigationController(c
     CHECK_NULL_RETURN(navigationPattern, nullptr);
     return navigationPattern->GetNavigationController();
 }
+#endif
 
 void PipelineContext::AddOrReplaceNavigationNode(const std::string& id, const WeakPtr<FrameNode>& node)
 {
+#ifdef NAVIGATION_SUPPORTED
     std::lock_guard lock(navigationMutex_);
     auto frameNode = node.Upgrade();
     CHECK_NULL_VOID(frameNode);
@@ -3798,14 +3834,17 @@ void PipelineContext::AddOrReplaceNavigationNode(const std::string& id, const We
     if (!id.empty()) {
         navigationNodes_[id] = node;
     }
+#endif
 }
 
 void PipelineContext::DeleteNavigationNode(const std::string& id)
 {
+#ifdef NAVIGATION_SUPPORTED
     std::lock_guard lock(navigationMutex_);
     if (!id.empty() && navigationNodes_.find(id) != navigationNodes_.end()) {
         navigationNodes_.erase(id);
     }
+#endif
 }
 
 void PipelineContext::SetCursor(int32_t cursorValue)
@@ -3881,6 +3920,7 @@ void PipelineContext::CloseFrontendAnimation()
 
 void PipelineContext::SetContainerModalTitleVisible(bool customTitleSettedShow, bool floatingTitleSettedShow)
 {
+#ifdef CONTAINER_MODAL_DEFINED
     if (windowModal_ != WindowModal::CONTAINER_MODAL) {
         return;
     }
@@ -3891,10 +3931,12 @@ void PipelineContext::SetContainerModalTitleVisible(bool customTitleSettedShow, 
     CHECK_NULL_VOID(containerPattern);
     containerPattern->SetContainerModalTitleVisible(customTitleSettedShow, floatingTitleSettedShow);
     customTitleSettedShow_ = customTitleSettedShow;
+#endif
 }
 
 void PipelineContext::SetContainerModalTitleHeight(int32_t height)
 {
+#ifdef CONTAINER_MODAL_DEFINED
     if (windowModal_ != WindowModal::CONTAINER_MODAL) {
         return;
     }
@@ -3904,10 +3946,12 @@ void PipelineContext::SetContainerModalTitleHeight(int32_t height)
     auto containerPattern = containerNode->GetPattern<ContainerModalPattern>();
     CHECK_NULL_VOID(containerPattern);
     containerPattern->SetContainerModalTitleHeight(height);
+#endif
 }
 
 int32_t PipelineContext::GetContainerModalTitleHeight()
 {
+#ifdef CONTAINER_MODAL_DEFINED
     if (windowModal_ != WindowModal::CONTAINER_MODAL) {
         return -1;
     }
@@ -3917,15 +3961,20 @@ int32_t PipelineContext::GetContainerModalTitleHeight()
     auto containerPattern = containerNode->GetPattern<ContainerModalPattern>();
     CHECK_NULL_RETURN(containerPattern, -1);
     return containerPattern->GetContainerModalTitleHeight();
+#endif
 }
 
 RefPtr<FrameNode> PipelineContext::GetContainerModalNode()
 {
+#ifdef CONTAINER_MODAL_DEFINED
     if (windowModal_ != WindowModal::CONTAINER_MODAL) {
         return nullptr;
     }
     CHECK_NULL_RETURN(rootNode_, nullptr);
     return AceType::DynamicCast<FrameNode>(rootNode_->GetFirstChild());
+#else
+    return nullptr;
+#endif
 }
 
 void PipelineContext::DoKeyboardAvoidAnimate(
@@ -3941,13 +3990,16 @@ void PipelineContext::DoKeyboardAvoidAnimate(
 
 Dimension PipelineContext::GetCustomTitleHeight()
 {
+#ifdef CONTAINER_MODAL_DEFINED
     auto containerModal = GetContainerModalNode();
     CHECK_NULL_RETURN(containerModal, Dimension());
     return containerModal->GetPattern<ContainerModalPattern>()->GetCustomTitleHeight();
+#endif
 }
 
 bool PipelineContext::GetContainerModalButtonsRect(RectF& containerModal, RectF& buttons)
 {
+#ifdef CONTAINER_MODAL_DEFINED
     if (windowModal_ != WindowModal::CONTAINER_MODAL) {
         return false;
     }
@@ -3957,11 +4009,15 @@ bool PipelineContext::GetContainerModalButtonsRect(RectF& containerModal, RectF&
     auto containerPattern = containerNode->GetPattern<ContainerModalPattern>();
     CHECK_NULL_RETURN(containerPattern, false);
     return containerPattern->GetContainerModalButtonsRect(containerModal, buttons);
+#else
+    return false;
+#endif
 }
 
 void PipelineContext::SubscribeContainerModalButtonsRectChange(
     std::function<void(RectF& containerModal, RectF& buttons)>&& callback)
 {
+#ifdef CONTAINER_MODAL_DEFINED
     if (windowModal_ != WindowModal::CONTAINER_MODAL) {
         return;
     }
@@ -3971,10 +4027,12 @@ void PipelineContext::SubscribeContainerModalButtonsRectChange(
     auto containerPattern = containerNode->GetPattern<ContainerModalPattern>();
     CHECK_NULL_VOID(containerPattern);
     containerPattern->SubscribeContainerModalButtonsRectChange(std::move(callback));
+#endif
 }
 
 void PipelineContext::GetWindowPaintRectWithoutMeasureAndLayout(RectInt& rect)
 {
+#ifdef CONTAINER_MODAL_DEFINED
     if (windowModal_ != WindowModal::CONTAINER_MODAL) {
         return;
     }
@@ -3984,6 +4042,7 @@ void PipelineContext::GetWindowPaintRectWithoutMeasureAndLayout(RectInt& rect)
     auto containerPattern = containerNode->GetPattern<ContainerModalPattern>();
     CHECK_NULL_VOID(containerPattern);
     containerPattern->GetWindowPaintRectWithoutMeasureAndLayout(rect);
+#endif
 }
 
 bool PipelineContext::IsDragging() const
@@ -4086,12 +4145,16 @@ void PipelineContext::TriggerOverlayNodePositionsUpdateCallback(std::vector<Ace:
 
 bool PipelineContext::IsContainerModalVisible()
 {
+#ifdef CONTAINER_MODAL_DEFINED
     if (windowModal_ != WindowModal::CONTAINER_MODAL) {
         return false;
     }
     auto windowManager = GetWindowManager();
     bool isFloatingWindow = windowManager->GetWindowMode() == WindowMode::WINDOW_MODE_FLOATING;
     return isShowTitle_ && isFloatingWindow && customTitleSettedShow_;
+#else
+    return false;
+#endif
 }
 
 void PipelineContext::CheckNeedUpdateBackgroundColor(Color& color)
@@ -4311,10 +4374,12 @@ bool PipelineContext::OnTouchTargetHitTest(const TouchEvent& point, bool isSubPi
 
 bool PipelineContext::CatchInteractiveAnimations(const std::function<void()>& animationCallback)
 {
+#ifdef NAVIGATION_SUPPORTED
     CHECK_NULL_RETURN(navigationMgr_, false);
     if (navigationMgr_->IsInteractive()) {
         return navigationMgr_->AddInteractiveAnimation(animationCallback);
     }
+#endif
     return false;
 }
 

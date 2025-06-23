@@ -34,7 +34,9 @@
 #include "core/components_ng/gestures/recognizers/pan_recognizer.h"
 #include "core/components_ng/gestures/recognizers/sequenced_recognizer.h"
 #include "core/components_ng/manager/drag_drop/utils/drag_animation_helper.h"
+#ifdef GRID_SUPPORTED
 #include "core/components_ng/pattern/grid/grid_item_pattern.h"
+#endif
 #include "core/components_ng/pattern/image/image_layout_property.h"
 #include "core/components_ng/pattern/image/image_pattern.h"
 #include "core/components_ng/pattern/linear_layout/linear_layout_pattern.h"
