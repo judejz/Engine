@@ -17,12 +17,8 @@ import("//build/components_config.gni")
 
 build_component_ng("svg_ng") {
   sources = [
-    "svg_context.cpp",
-    "svg_dom.cpp",
-    "svg_fit_convertor.cpp",
-    "svg_utils.cpp",
   ]
-  if (defined(svg_components_support) && svg_components_support) {
+  if (defined(svg_dom_components_support) && svg_dom_components_support) {
     sources += [
       "parse/svg_animation.cpp",
       "parse/svg_attributes_parser.cpp",
@@ -52,6 +48,10 @@ build_component_ng("svg_ng") {
       "parse/svg_style.cpp",
       "parse/svg_svg.cpp",
       "parse/svg_use.cpp",
+      "svg_context.cpp",
+      "svg_dom.cpp",
+      "svg_fit_convertor.cpp",
+      "svg_utils.cpp",
     ]
   }
 }

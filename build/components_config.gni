@@ -48,7 +48,7 @@ sidebar_components_support = false
 slider_components_support = false
 swiper_components_support = false
 stepper_components_support = false
-svg_components_support = false
+svg_dom_components_support = false
 symbol_components_support = false
 tabs_components_support = false
 textclock_components_support = false
@@ -202,9 +202,9 @@ if (defined(components_config.stepper_components_support) &&
   components_config.stepper_components_support == true) {
     stepper_components_support = true
 }
-if (defined(components_config.svg_components_support) &&
-  components_config.svg_components_support == true) {
-    svg_components_support = true
+if (defined(components_config.svg_dom_components_support) &&
+  components_config.svg_dom_components_support == true) {
+    svg_dom_components_support = true
 }
 if (defined(components_config.tabs_components_support) &&
   components_config.tabs_components_support == true) {
@@ -319,6 +319,9 @@ if (defined(sidebar_components_support) && sidebar_components_support == true) {
 }
 if (defined(slider_components_support) && slider_components_support == true) {
   defines += [ "SLIDER_SUPPORTED" ]
+}
+if (defined(svg_components_support) && svg_components_support == true) {
+  defines += [ "SVG_DOM_SUPPORTED" ]
 }
 if (defined(swiper_components_support) && swiper_components_support == true) {
   defines += [ "SWIPER_SUPPORTED" ]

@@ -33,7 +33,7 @@
   "slider_components_support" : false,
   "swiper_components_support" : false,
   "stepper_components_support" : false,
-  "svg_components_support" : false,
+  "svg_dom_components_support" : false,
   "symbol_components_support" : false,
   "tabs_components_support" : true,
   "textclock_components_support" : false,
