@@ -21,7 +21,9 @@
 #include "base/image/image_source.h"
 #include "base/utils/system_properties.h"
 #include "core/components_ng/image_provider/adapter/skia_svg_dom.h"
+#ifdef SVG_DOM_SUPPORTED
 #include "core/components_ng/svg/svg_dom.h"
+#endif
 
 namespace OHOS::Ace::NG {
 constexpr int32_t ASTC_FRAME_COUNT = 1;

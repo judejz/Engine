@@ -39,10 +39,8 @@ namespace OHOS::Ace {
 
 class ImageObject;
 
-// class SvgDom;
 using ImageObjSuccessCallback = std::function<void(ImageSourceInfo, const RefPtr<ImageObject>)>;
 using UploadSuccessCallback = std::function<void(ImageSourceInfo, const RefPtr<NG::CanvasImage>&)>;
-// using SvgDomSuccessCallback = std::function<void(ImageSourceInfo, const RefPtr<SvgDom>&)>;
 using FailedCallback = std::function<void(ImageSourceInfo, const std::string&)>;
 using CancelableTask = CancelableCallback<void()>;
 using OnPostBackgroundTask = std::function<void(CancelableTask)>;
