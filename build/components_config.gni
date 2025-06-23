@@ -13,6 +13,8 @@
 
 defines = []
 components_config = read_file("//build/components_config.json", "json")
+print("--------------components_config--------------")
+print(components_config)
 
 bubble_popup_support = false
 calendar_components_support = false
