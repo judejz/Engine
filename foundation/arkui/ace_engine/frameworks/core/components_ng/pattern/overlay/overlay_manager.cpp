@@ -69,8 +69,10 @@
 #include "core/components_ng/pattern/menu/menu_view.h"
 #include "core/components_ng/pattern/menu/preview/menu_preview_pattern.h"
 #include "core/components_ng/pattern/menu/wrapper/menu_wrapper_pattern.h"
+#ifdef NAVIGATION_SUPPORTED
 #include "core/components_ng/pattern/navigation/navigation_group_node.h"
 #include "core/components_ng/pattern/navigation/navigation_pattern.h"
+#endif
 #include "core/components_ng/pattern/overlay/keyboard_base_pattern.h"
 #include "core/components_ng/pattern/overlay/keyboard_view.h"
 #include "core/components_ng/pattern/overlay/modal_presentation_pattern.h"
@@ -3090,6 +3092,7 @@ bool OverlayManager::RemoveOverlay(bool isBackPressed, bool isPageRouter)
         } else if (ret == OVERLAY_EXISTS) {
             return false;
         }
+#ifdef NAVIGATION_SUPPORTED
         // remove navDestination in navigation first
         do {
             CHECK_NULL_BREAK(rootNode->GetTag() != V2::NAVDESTINATION_VIEW_ETS_TAG);
@@ -3098,6 +3101,7 @@ bool OverlayManager::RemoveOverlay(bool isBackPressed, bool isPageRouter)
             CHECK_NULL_BREAK(navigationGroupNode);
             return true;
         } while (0);
+#endif
         if (!modalStack_.empty()) {
             if (isPageRouter) {
                 return RemoveAllModalInOverlay();

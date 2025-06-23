@@ -25,7 +25,9 @@
 #include "bridge/cj_frontend/cppview/canvas_renderer.h"
 #include "bridge/cj_frontend/interfaces/cj_ffi/utils.h"
 #include "core/common/container.h"
+#ifdef CANVAS_COMPONENTS_SUPPORTED
 #include "core/components_ng/pattern/canvas/canvas_model.h"
+#endif
 
 using namespace OHOS;
 using namespace OHOS::Ace;
