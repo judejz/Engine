@@ -18,7 +18,9 @@
 #include "cj_lambda.h"
 #include "bridge/cj_frontend/interfaces/cj_ffi/utils.h"
 #include "core/common/container.h"
+#ifdef IMAGE_ANIMATOR_SUPPORTED
 #include "core/components_ng/pattern/image_animator/image_animator_model.h"
+#endif
 
 using namespace OHOS::Ace;
 using namespace OHOS::Ace::Framework;
