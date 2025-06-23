@@ -37,8 +37,10 @@ void NGNativeTextInputController::CaretPosition(int32_t caretPosition)
 
 void FfiOHOSAceFrameworkTextInputSetCustomKeyboard(void (*keyboardBuild)())
 {
+#ifdef TEXTFIELD_SUPPORTED
     auto func = CJLambda::Create(keyboardBuild);
     TextFieldModel::GetInstance()->SetCustomKeyboard(std::move(func), true);
+#endif
 }
 
 void NGNativeTextInputController::SetTextSelection(
