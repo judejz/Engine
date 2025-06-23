@@ -17,9 +17,11 @@
 
 #include "cj_lambda.h"
 #include "bridge/cj_frontend/interfaces/cj_ffi/cj_view_abstract_ffi.h"
+#ifdef TEXTPICKER_SUPPORTED
 #include "core/components_ng/pattern/text_picker/textpicker_model.h"
 #include "core/components_ng/pattern/text_picker/textpicker_model_ng.h"
 #include "core/components_ng/pattern/text_picker/textpicker_event_hub.h"
+#endif
 #include "core/pipeline_ng/pipeline_context.h"
 
 using namespace OHOS::Ace;

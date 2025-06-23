@@ -21,7 +21,9 @@
 #include "core/components_ng/base/view_abstract.h"
 #include "core/components_ng/base/view_abstract_model_ng.h"
 #include "core/components_ng/base/view_stack_processor.h"
+#ifdef PANEL_SUPPORTED
 #include "core/components_ng/pattern/panel/sliding_panel_model_ng.h"
+#endif
 
 using namespace OHOS::Ace;
 using namespace OHOS::Ace::Framework;

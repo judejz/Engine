@@ -17,7 +17,9 @@
 
 #include "bridge/cj_frontend/interfaces/cj_ffi/utils.h"
 #include "core/common/container.h"
+#ifdef PROGRESS_COMPONENTS_SUPPORTED
 #include "core/components_ng/pattern/progress/progress_model_ng.h"
+#endif
 
 using namespace OHOS::Ace;
 using namespace OHOS::Ace::NG;

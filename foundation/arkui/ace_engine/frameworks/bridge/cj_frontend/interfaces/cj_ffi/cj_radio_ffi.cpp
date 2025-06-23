@@ -18,7 +18,9 @@
 #include "cj_lambda.h"
 
 #include "core/components_ng/base/view_abstract_model.h"
+#ifdef RADIO_SUPPORTED
 #include "core/components_ng/pattern/radio/radio_model_ng.h"
+#endif
 
 using namespace OHOS::Ace;
 
