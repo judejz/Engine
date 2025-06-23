@@ -18,36 +18,46 @@ print(components_config)
 
 bubble_popup_support = false
 calendar_components_support = false
+canvas_components_support = false
 checkbox_components_support = false
 counter_componenets_support = false
+container_modal_components_support = false
 datapanel_components_support = false
 dialog_components_support = false
 form_components_support = false
 formlink_components_support = false
 gauge_components_support = false
 grid_components_support = false
+image_animator_components_support = false
 indexer_components_support = false
 linear_split_components_supports = false
 loading_process_components_support = false
 marquee_components_support = false
+navigation_components_support = false
+navigator_components_support = false
+node_container_components_support = false
 panel_components_support = false
 partical_components_support = false
+picker_components_support = false
 progress_components_support = false
 radio_components_support = false
 rating_components_support = false
-picker_components_support = false
+relative_container_components_support = false
+repeat_components_support = false
 rich_components_support = false
 shape_components_support = false
 sidebar_components_support = false
 slider_components_support = false
 swiper_components_support = false
 stepper_components_support = false
+svg_dom_components_support = false
 symbol_components_support = false
 tabs_components_support = false
 textclock_components_support = false
 textpicker_components_support = false
 texttimer_components_support = false
 timepicker_components_support = false
+toggle_components_support = false
 video_components_support = false
 waterflow_components_support = false
 web_components_support = false
@@ -61,6 +71,10 @@ if (defined(components_config.calendar_components_support) &&
   components_config.calendar_components_support == true) {
     calendar_components_support = true
 }
+if (defined(components_config.canvas_components_support) &&
+  components_config.canvas_components_support == true) {
+    canvas_components_support = true
+}
 if (defined(components_config.checkbox_components_support) &&
   components_config.checkbox_components_support == true) {
     checkbox_components_support = true
@@ -68,6 +82,10 @@ if (defined(components_config.checkbox_components_support) &&
 if (defined(components_config.counter_componenets_support) &&
   components_config.counter_componenets_support == true) {
     counter_componenets_support = true
+}
+if (defined(components_config.container_modal_components_support) &&
+  components_config.container_modal_components_support == true) {
+    container_modal_components_support = true
 }
 if (defined(components_config.datapanel_components_support) &&
   components_config.datapanel_components_support == true) {
@@ -93,6 +111,10 @@ if (defined(components_config.grid_components_support) &&
   components_config.grid_components_support == true) {
     grid_components_support = true
 }
+if (defined(components_config.image_animator_components_support) &&
+  components_config.image_animator_components_support == true) {
+    image_animator_components_support = true
+}
 if (defined(components_config.indexer_components_support) &&
   components_config.indexer_components_support == true) {
   indexer_components_support = true
@@ -109,6 +131,18 @@ if (defined(components_config.marquee_components_support) &&
   components_config.marquee_components_support == true) {
   marquee_components_support = true
 }
+if (defined(components_config.navigation_components_support) &&
+  components_config.navigation_components_support == true) {
+  navigation_components_support = true
+}
+if (defined(components_config.navigator_components_support) &&
+  components_config.navigator_components_support == true) {
+  navigator_components_support = true
+}
+if (defined(components_config.node_container_components_support) &&
+  components_config.node_container_components_support == true) {
+  node_container_components_support = true
+}
 if (defined(components_config.panel_components_support) &&
   components_config.panel_components_support == true) {
   panel_components_support = true
@@ -116,6 +150,11 @@ if (defined(components_config.panel_components_support) &&
 if (defined(components_config.partical_components_support) &&
   components_config.partical_components_support == true) {
   partical_components_support = true
+}
+if (defined(components_config.picker_components_support) &&
+  components_config.picker_components_support == true) {
+    picker_components_support = true
+    dialog_components_support = true
 }
 if (defined(components_config.progress_components_support) &&
   components_config.progress_components_support == true) {
@@ -129,14 +168,21 @@ if (defined(components_config.rating_components_support) &&
   components_config.rating_components_support == true) {
   rating_components_support = true
 }
-if (defined(components_config.picker_components_support) &&
-  components_config.picker_components_support == true) {
-    picker_components_support = true
-    dialog_components_support = true
+if (defined(components_config.relative_container_components_support) &&
+  components_config.relative_container_components_support == true) {
+  relative_container_components_support = true
+}
+if (defined(components_config.repeat_components_support) &&
+  components_config.repeat_components_support == true) {
+  repeat_components_support = true
 }
 if (defined(components_config.rich_components_support) &&
   components_config.rich_components_support == true) {
     rich_components_support = true
+}
+if (defined(components_config.toggle_components_support) &&
+  components_config.toggle_components_support == true) {
+    toggle_components_support = true
 }
 if (defined(components_config.shape_components_support) &&
   components_config.shape_components_support == true) {
@@ -157,6 +203,10 @@ if (defined(components_config.swiper_components_support) &&
 if (defined(components_config.stepper_components_support) &&
   components_config.stepper_components_support == true) {
     stepper_components_support = true
+}
+if (defined(components_config.svg_dom_components_support) &&
+  components_config.svg_dom_components_support == true) {
+    svg_dom_components_support = true
 }
 if (defined(components_config.tabs_components_support) &&
   components_config.tabs_components_support == true) {
@@ -203,11 +253,17 @@ if (defined(components_config.web_components_support) &&
 if (defined(bubble_popup_support) && bubble_popup_support == true) {
   defines += [ "BUBBLE_POPUP_SUPPORTED" ]
 }
+if (defined(canvas_components_support) && canvas_components_support == true) {
+  defines += [ "CANVAS_COMPONENTS_SUPPORTED" ]
+}
 if (defined(checkbox_components_support) && checkbox_components_support == true) {
   defines += [ "CHECKBOX_SUPPORTED" ]
 }
 if (defined(counter_componenets_support) && counter_componenets_support == true) {
   defines += [ "COUNTER_SUPPORTED" ]
+}
+if (defined(container_modal_components_support) && container_modal_components_support == true) {
+  defines += [ "CONTAINER_MODAL_SUPPORTED" ]
 }
 if (defined(datapanel_components_support) && datapanel_components_support == true) {
   defines += [ "DATAPANEL_SUPPORTED" ]
@@ -221,6 +277,9 @@ if (defined(gauge_components_support) && gauge_components_support == true) {
 if (defined(grid_components_support) && grid_components_support == true) {
   defines += [ "GRID_SUPPORTED" ]
 }
+if (defined(image_animator_components_support) && image_animator_components_support == true) {
+  defines += [ "IMAGE_ANIMATOR_SUPPORTED" ]
+}
 if (defined(linear_split_components_supports) && linear_split_components_supports == true) {
   defines += [ "LINEAR_SPLIT_SUPPORTED" ]
 }
@@ -229,6 +288,12 @@ if (defined(loading_process_components_support) && loading_process_components_su
 }
 if (defined(marquee_components_support) && marquee_components_support == true) {
   defines += [ "MARQUEE_SUPPORTED" ]
+}
+if (defined(navigation_components_support) && navigation_components_support == true) {
+  defines += [ "NAVIGATION_SUPPORTED" ]
+}
+if (defined(navigator_components_support) && navigator_components_support == true) {
+  defines += [ "NAVIGATOR_SUPPORTED" ]
 }
 if (defined(panel_components_support) && panel_components_support == true) {
   defines += [ "PANEL_SUPPORTED" ]
@@ -245,6 +310,9 @@ if (defined(radio_components_support) && radio_components_support == true) {
 if (defined(rating_components_support) && rating_components_support == true) {
   defines += [ "RATING_SUPPORTED" ]
 }
+if (defined(relative_container_components_support) && relative_container_components_support == true) {
+  defines += [ "RELATIVE_CONTAINER_SUPPORTED" ]
+}
 if (defined(shape_components_support) && shape_components_support == true) {
   defines += [ "SHAPE_SUPPORTED" ]
 }
@@ -253,6 +321,9 @@ if (defined(sidebar_components_support) && sidebar_components_support == true) {
 }
 if (defined(slider_components_support) && slider_components_support == true) {
   defines += [ "SLIDER_SUPPORTED" ]
+}
+if (defined(svg_components_support) && svg_components_support == true) {
+  defines += [ "SVG_DOM_SUPPORTED" ]
 }
 if (defined(swiper_components_support) && swiper_components_support == true) {
   defines += [ "SWIPER_SUPPORTED" ]
@@ -268,6 +339,9 @@ if (defined(textpicker_components_support) && textpicker_components_support == t
 }
 if (defined(texttimer_components_support) && texttimer_components_support == true) {
   defines += [ "TEXTTIMER_SUPPORTED" ]
+}
+if (defined(toggle_components_support) && toggle_components_support == true) {
+  defines += [ "TOGGLE_SUPPORTED" ]
 }
 if (defined(video_components_support) && video_components_support) {
   defines += [ "VIDEO_SUPPORTED" ]

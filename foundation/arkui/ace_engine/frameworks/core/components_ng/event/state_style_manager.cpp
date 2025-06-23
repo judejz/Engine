@@ -24,7 +24,9 @@
 #include "core/components_ng/pattern/custom/custom_node_base.h"
 #include "core/components_ng/pattern/list/list_pattern.h"
 #include "core/components_ng/pattern/list/list_item_group_pattern.h"
+#ifdef NAVIGATION_SUPPORTED
 #include "core/components_ng/pattern/navigation/navigation_group_node.h"
+#endif
 #include "core/components_ng/pattern/overlay/popup_base_pattern.h"
 #include "core/event/touch_event.h"
 #include "core/pipeline_ng/pipeline_context.h"
@@ -155,6 +157,7 @@ void StateStyleManager::GetCustomNode(RefPtr<CustomNodeBase>& customNode, RefPtr
     }
     auto parent = node->GetParent();
     while (parent) {
+#ifdef NAVIGATION_SUPPORTED
         if (AceType::InstanceOf<NavDestinationGroupNode>(parent)) {
             auto navDestinationGroupNode = DynamicCast<NavDestinationGroupNode>(parent);
             CHECK_NULL_VOID(navDestinationGroupNode);
@@ -165,6 +168,7 @@ void StateStyleManager::GetCustomNode(RefPtr<CustomNodeBase>& customNode, RefPtr
                 return;
             }
         }
+#endif
 
         auto parentFrameNode = DynamicCast<FrameNode>(parent);
         auto parentPattern = parentFrameNode ? parentFrameNode->GetPattern<PopupBasePattern>() : nullptr;

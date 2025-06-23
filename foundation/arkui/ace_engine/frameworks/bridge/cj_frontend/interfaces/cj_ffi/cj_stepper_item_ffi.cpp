@@ -17,7 +17,9 @@
 
 #include "bridge/cj_frontend/interfaces/cj_ffi/cj_view_abstract_ffi.h"
 #include "bridge/cj_frontend/interfaces/cj_ffi/utils.h"
+#ifdef STEPPER_SUPPORTED
 #include "core/components_ng/pattern/stepper/stepper_item_model_ng.h"
+#endif
 
 using namespace OHOS::Ace;
 using namespace OHOS::Ace::Framework;

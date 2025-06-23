@@ -376,10 +376,12 @@ public:
 
     virtual RefPtr<AccessibilityManager> GetAccessibilityManager() const;
 
+#ifdef NAVIGATION_SUPPORTED
     virtual std::shared_ptr<NavigationController> GetNavigationController(const std::string& id)
     {
         return nullptr;
     }
+#endif
 
     void SetRootSize(double density, float width, float height);
 

@@ -19,7 +19,9 @@
 #include "cj_lambda.h"
 #include "bridge/cj_frontend/interfaces/cj_ffi/cj_view_abstract_ffi.h"
 #include "bridge/cj_frontend/interfaces/cj_ffi/utils.h"
+#ifdef RATING_SUPPORTED
 #include "core/components_ng/pattern/rating/rating_model_ng.h"
+#endif
 
 #ifdef RATING_SUPPORTED
 namespace {

@@ -20,7 +20,11 @@ namespace OHOS::Ace {
 RefPtr<ImageObject> GetImageSvgDomObj(ImageSourceInfo source, const std::unique_ptr<SkMemoryStream>& svgStream,
     const RefPtr<PipelineBase>& context, std::optional<Color>& color)
 {
+#ifdef SVG_DOM_SUPPORTED
     auto svgDom = SvgDom::CreateSvgDom(*svgStream, AceType::DynamicCast<PipelineContext>(context), color);
     return svgDom ? AceType::MakeRefPtr<SvgImageObject>(source, Size(), 1, svgDom) : nullptr;
+#else
+    return nullptr;
+#endif
 }
 } // namespace OHOS::Ace

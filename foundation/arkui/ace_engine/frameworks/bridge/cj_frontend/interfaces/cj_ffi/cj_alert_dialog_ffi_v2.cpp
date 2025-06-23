@@ -22,7 +22,9 @@
 #include "core/components/theme/shadow_theme.h"
 #include "core/components_ng/base/view_abstract_model.h"
 #include "core/components_ng/base/view_stack_processor.h"
+#ifdef DIALOG_COMPONENTS_SUPPORTED
 #include "core/components_ng/pattern/dialog/alert_dialog_model_ng.h"
+#endif
 
 using namespace OHOS::Ace;
 using namespace OHOS::FFI;

@@ -20,7 +20,9 @@
 #include "base/memory/ace_type.h"
 #include "core/common/container.h"
 #include "core/components_ng/base/view_stack_model.h"
+#ifdef GAUGE_SUPPORTED
 #include "core/components_ng/pattern/gauge/gauge_model_ng.h"
+#endif
 
 using namespace OHOS::Ace;
 

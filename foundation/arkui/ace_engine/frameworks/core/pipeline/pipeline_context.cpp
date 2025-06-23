@@ -62,8 +62,10 @@
 #include "core/common/thread_checker.h"
 #include "core/components/checkable/render_checkable.h"
 #include "core/components/common/layout/screen_system_manager.h"
+#ifdef CONTAINER_MODAL_DEFINED
 #include "core/components/container_modal/container_modal_component.h"
 #include "core/components/container_modal/container_modal_element.h"
+#endif
 #include "core/components/custom_paint/offscreen_canvas.h"
 #include "core/components/custom_paint/render_custom_paint.h"
 #include "core/components/dialog/dialog_component.h"
@@ -355,6 +357,7 @@ void PipelineContext::RefreshStageFocus()
 
 void PipelineContext::ShowContainerTitle(bool isShow, bool hasDeco, bool needUpdate)
 {
+#ifdef CONTAINER_MODAL_DEFINED
     if (windowModal_ != WindowModal::CONTAINER_MODAL) {
         LOGW("ShowContainerTitle failed, Window modal is not container.");
         return;
@@ -367,6 +370,7 @@ void PipelineContext::ShowContainerTitle(bool isShow, bool hasDeco, bool needUpd
     if (containerModal) {
         containerModal->ShowTitle(isShow, hasDeco);
     }
+#endif
 }
 
 void PipelineContext::SetContainerWindow(bool isShow)
@@ -380,6 +384,7 @@ void PipelineContext::SetContainerWindow(bool isShow)
 
 void PipelineContext::SetContainerButtonHide(bool hideSplit, bool hideMaximize, bool hideMinimize)
 {
+#ifdef CONTAINER_MODAL_DEFINED
     if (windowModal_ != WindowModal::CONTAINER_MODAL) {
         LOGW("Window modal is not container.");
         return;
@@ -392,6 +397,7 @@ void PipelineContext::SetContainerButtonHide(bool hideSplit, bool hideMaximize, 
     if (containerModal) {
         containerModal->SetTitleButtonHide(hideSplit, hideMaximize, hideMinimize);
     }
+#endif
 }
 
 RefPtr<StageElement> PipelineContext::GetStageElement() const
@@ -414,10 +420,12 @@ RefPtr<StageElement> PipelineContext::GetStageElement() const
             return dialogElement->GetStageElement();
         }
     } else if (windowModal_ == WindowModal::CONTAINER_MODAL) {
+#ifdef CONTAINER_MODAL_DEFINED
         auto containerElement = AceType::DynamicCast<ContainerModalElement>(rootElement_->GetFirstChild());
         if (containerElement) {
             return containerElement->GetStageElement();
         }
+#endif
     } else {
         auto stack = rootElement_->GetFirstChild();
         if (stack) {
@@ -728,10 +736,12 @@ void PipelineContext::FlushReload(const ConfigurationChange& configurationChange
         LOGE("PipelineContext::FlushReload rootElement is nullptr");
         return;
     }
+#ifdef CONTAINER_MODAL_DEFINED
     auto containerElement = AceType::DynamicCast<ContainerModalElement>(rootElement_->GetFirstChild());
     if (containerElement) {
         containerElement->FlushReload();
     }
+#endif
 }
 
 void PipelineContext::FlushPostAnimation()
@@ -863,8 +873,10 @@ void PipelineContext::SetupRootElement()
         auto dialogModal = DialogModalComponent::Create(stack);
         rootComponent = RootComponent::Create(dialogModal);
     } else if (windowModal_ == WindowModal::CONTAINER_MODAL) {
+#ifdef CONTAINER_MODAL_DEFINED
         auto containerModal = ContainerModalComponent::Create(AceType::WeakClaim(this), stack);
         rootComponent = RootComponent::Create(containerModal);
+#endif
     } else {
         rootComponent = RootComponent::Create(stack);
     }
@@ -2319,12 +2331,14 @@ void PipelineContext::SetAppBgColor(const Color& color)
         return;
     }
     if (windowModal_ == WindowModal::CONTAINER_MODAL) {
+#ifdef CONTAINER_MODAL_DEFINED
         auto containerModal = AceType::DynamicCast<ContainerModalElement>(rootElement_->GetFirstChild());
         if (containerModal) {
             containerModal->SetAppBgColor(appBgColor_);
             renderRoot->SetBgColor(Color::TRANSPARENT);
             return;
         }
+#endif
     }
     renderRoot->SetBgColor(appBgColor_);
 }
@@ -2860,10 +2874,12 @@ void PipelineContext::WindowFocus(bool isFocus)
         LOGE("WindowFocus failed, rootElement_ is null.");
         return;
     }
+#ifdef CONTAINER_MODAL_DEFINED
     auto containerModal = AceType::DynamicCast<ContainerModalElement>(rootElement_->GetFirstChild());
     if (containerModal) {
         containerModal->WindowFocus(isFocus);
     }
+#endif
 }
 
 void PipelineContext::ContainerModalUnFocus() {}
@@ -3605,18 +3621,22 @@ void PipelineContext::SetSinglePageId(int32_t pageId)
 
 void PipelineContext::SetAppTitle(const std::string& title)
 {
+#ifdef CONTAINER_MODAL_DEFINED
     CHECK_NULL_VOID(rootElement_);
     auto containerModalElement = AceType::DynamicCast<ContainerModalElement>(rootElement_->GetFirstChild());
     CHECK_NULL_VOID(containerModalElement);
     containerModalElement->SetAppTitle(title);
+#endif
 }
 
 void PipelineContext::SetAppIcon(const RefPtr<PixelMap>& icon)
 {
+#ifdef CONTAINER_MODAL_DEFINED
     CHECK_NULL_VOID(rootElement_);
     auto containerModalElement = AceType::DynamicCast<ContainerModalElement>(rootElement_->GetFirstChild());
     CHECK_NULL_VOID(containerModalElement);
     containerModalElement->SetAppIcon(icon);
+#endif
 }
 
 } // namespace OHOS::Ace
