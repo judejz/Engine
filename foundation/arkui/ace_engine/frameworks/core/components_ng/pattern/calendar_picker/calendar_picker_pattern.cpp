@@ -20,7 +20,9 @@
 #include "base/i18n/localization.h"
 #include "core/components/calendar/calendar_theme.h"
 #include "core/components_ng/pattern/calendar_picker/calendar_dialog_view.h"
+#ifdef CONTAINER_MODAL_DEFINED
 #include "core/components_ng/pattern/container_modal/container_modal_pattern.h"
+#endif
 #include "core/components_ng/pattern/image/image_layout_property.h"
 #include "core/components_ng/pattern/text/text_pattern.h"
 #include "core/components_ng/pattern/text_field/text_field_pattern.h"
@@ -1043,6 +1045,7 @@ OffsetF CalendarPickerPattern::CalculateDialogOffset()
     CHECK_NULL_RETURN(theme, OffsetF());
 
     float dialogHeight = pipelineContext->GetRootHeight();
+#ifdef CONTAINER_MODAL_DEFINED
     if (IsContainerModal()) {
         auto rootNode = pipelineContext->GetRootElement();
         CHECK_NULL_RETURN(rootNode, OffsetF());
@@ -1054,6 +1057,7 @@ OffsetF CalendarPickerPattern::CalculateDialogOffset()
         dialogHeight -= titleHeight;
         hostOffset -= OffsetF(0, titleHeight);
     }
+#endif
 
     auto hostRect = RectF(hostOffset, hostSize);
     if (hostRect.Bottom() + (DIALOG_HEIGHT).ConvertToPx() > dialogHeight) {
@@ -1233,10 +1237,14 @@ void CalendarPickerPattern::SetSelectedType(CalendarPickerSelectedType type)
 
 bool CalendarPickerPattern::IsContainerModal()
 {
+#ifdef CONTAINER_MODAL_DEFINED
     auto pipelineContext = PipelineContext::GetCurrentContext();
     CHECK_NULL_RETURN(pipelineContext, false);
     auto windowManager = pipelineContext->GetWindowManager();
     return pipelineContext->GetWindowModal() == WindowModal::CONTAINER_MODAL && windowManager &&
            windowManager->GetWindowMode() == WindowMode::WINDOW_MODE_FLOATING;
+#else
+    return false;
+#endif
 }
 } // namespace OHOS::Ace::NG

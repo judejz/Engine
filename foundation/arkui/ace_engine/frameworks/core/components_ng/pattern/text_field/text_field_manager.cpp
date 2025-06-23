@@ -20,7 +20,7 @@
 #include "base/utils/utils.h"
 #include "core/common/ime/text_input_type.h"
 #include "core/components_ng/event/focus_hub.h"
-#include "core/components_ng/pattern/navigation/navigation_pattern.h"
+// #include "core/components_ng/pattern/navigation/navigation_pattern.h"
 #include "core/components_ng/pattern/scrollable/scrollable_pattern.h"
 #include "core/components_ng/pattern/text/text_base.h"
 #include "core/components_ng/pattern/text_field/text_field_pattern.h"
