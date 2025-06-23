@@ -17,7 +17,9 @@
 
 #include "bridge/cj_frontend/interfaces/cj_ffi/cj_scroll_ffi.h"
 #include "cj_lambda.h"
+#ifdef GRID_SUPPORTED
 #include "core/components_ng/pattern/grid/grid_model_ng.h"
+#endif
 
 using namespace OHOS::Ace;
 using namespace OHOS::FFI;

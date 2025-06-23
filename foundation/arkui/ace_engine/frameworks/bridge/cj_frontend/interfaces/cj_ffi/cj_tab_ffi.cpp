@@ -21,7 +21,9 @@
 
 #include "base/utils/utils.h"
 #include "core/components/common/layout/constants.h"
+#ifdef TABS_SUPPORTED
 #include "core/components_ng/pattern/tabs/tab_content_model_ng.h"
+#endif
 
 using namespace OHOS::Ace;
 using namespace OHOS::FFI;

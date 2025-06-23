@@ -33,7 +33,9 @@
 #include "core/components_ng/property/calc_length.h"
 #include "core/components_ng/property/flex_property.h"
 #include "core/components_ng/property/geometry_property.h"
+#ifdef GRID_SUPPORTED
 #include "core/components_ng/property/grid_property.h"
+#endif
 #include "core/components_ng/property/layout_constraint.h"
 #include "core/components_ng/property/magic_layout_property.h"
 #include "core/components_ng/property/measure_property.h"

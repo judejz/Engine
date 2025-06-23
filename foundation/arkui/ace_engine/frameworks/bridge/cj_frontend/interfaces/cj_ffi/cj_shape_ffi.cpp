@@ -21,7 +21,9 @@
 #include "bridge/cj_frontend/interfaces/cj_ffi/cj_view_abstract_ffi.h"
 #include "core/components/common/properties/paint_state.h"
 #include "core/components_ng/base/view_abstract_model_ng.h"
+#ifdef SHAPE_SUPPORTED
 #include "core/components_ng/pattern/shape/shape_model_ng.h"
+#endif
 
 #ifndef _NON_OHOS_
 #include "foundation/multimedia/image_framework/frameworks/kits/cj/include/pixel_map_impl.h"

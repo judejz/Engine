@@ -18,7 +18,9 @@
 #include "cj_lambda.h"
 
 #include "core/components_ng/base/view_abstract.h"
+#ifdef CHECKBOX_SUPPORTED
 #include "core/components_ng/pattern/checkboxgroup/checkboxgroup_model_ng.h"
+#endif
 
 using namespace OHOS::Ace;
 using namespace OHOS::Ace::Framework;
