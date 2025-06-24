@@ -580,6 +580,8 @@ int64_t FfiOHOSAceFrameworkTabsControllerCtor()
 #ifdef TABS_SUPPORTED
     auto ret_ = FFIData::Create<TabsController>();
     return ret_->GetID();
+#else
+    return 0;
 #endif
 }
 
