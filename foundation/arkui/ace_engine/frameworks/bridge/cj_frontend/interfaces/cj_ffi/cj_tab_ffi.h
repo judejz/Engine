@@ -24,12 +24,15 @@
 #include "bridge/cj_frontend/interfaces/cj_ffi/cj_macro.h"
 #include "bridge/cj_frontend/interfaces/cj_ffi/cj_transitioneffect.h"
 #include "bridge/cj_frontend/interfaces/cj_ffi/cj_view_abstract_ffi.h"
+#ifdef TABS_SUPPORTED
 #include "core/components/swiper/swiper_controller.h"
 #include "core/components/tab_bar/tab_controller.h"
 #include "core/components_ng/pattern/tabs/tab_content_transition_proxy.h"
 #include "core/components_ng/pattern/tabs/tabs_controller.h"
+#endif
 #include "core/components_ng/property/transition_property.h"
 
+#ifdef TABS_SUPPORTED
 namespace OHOS::Ace::Framework {
 
 class ACE_EXPORT TabsController : public OHOS::FFI::FFIData {
@@ -88,6 +91,7 @@ private:
     RefPtr<TabContentTransitionProxy> proxy_;
 };
 } // namespace OHOS::Ace::Framework
+#endif
 
 using VectorInt32Ptr = void*;
 using VectorFloat32Ptr = void*;

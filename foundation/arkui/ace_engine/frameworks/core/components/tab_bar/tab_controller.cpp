@@ -16,9 +16,6 @@
 #include "core/components/tab_bar/tab_controller.h"
 
 #include "core/common/container.h"
-#include "core/components/tab_bar/render_tab_bar.h"
-#include "core/components/tab_bar/tab_bar_element.h"
-#include "core/components/tab_bar/tab_content_element.h"
 
 namespace OHOS::Ace {
 
@@ -36,12 +33,6 @@ void TabController::ValidateIndex(int32_t maxIndex)
 {
     if (pageReady_ && index_ > maxIndex) {
         index_ = 0;
-        if (barElement_.Upgrade()) {
-            auto tabBar = AceType::DynamicCast<TabBarElement>(barElement_.Upgrade());
-            if (tabBar) {
-                tabBar->UpdateIndex(0);
-            }
-        }
     }
 }
 
@@ -59,12 +50,6 @@ void TabController::SetIndex(int32_t index)
     indexDefined_ = true;
 
     index_ = index;
-    if (contentElement_.Upgrade()) {
-        auto tabContent = AceType::DynamicCast<TabContentElement>(contentElement_.Upgrade());
-        if (tabContent) {
-            tabContent->ChangeByBar(index);
-        }
-    }
 }
 
 void TabController::SetInitialIndex(int32_t index)
@@ -103,45 +88,7 @@ void TabController::SetIndexByController(int32_t index, bool blockEvent)
         return;
     }
     indexDefined_ = true;
-    if (barElement_.Upgrade()) {
-        auto tabBar = AceType::DynamicCast<TabBarElement>(barElement_.Upgrade());
-        if (tabBar) {
-            auto renderTabBar = AceType::DynamicCast<RenderTabBar>(tabBar->GetRenderNode());
-            if (renderTabBar && renderTabBar->GetTabsSize() < index) {
-                LOGW("Input index is not valid.");
-                return;
-            }
-            tabBar->UpdateIndex(index);
-        }
-    }
-
     index_ = index;
-    if (contentElement_.Upgrade()) {
-        auto tabContent = AceType::DynamicCast<TabContentElement>(contentElement_.Upgrade());
-        if (tabContent) {
-            tabContent->ChangeByBar(index, blockEvent);
-        }
-    }
-}
-
-void TabController::ChangeDispatch(int32_t index)
-{
-    if (contentElement_.Upgrade()) {
-        auto tabContent = AceType::DynamicCast<TabContentElement>(contentElement_.Upgrade());
-        if (tabContent) {
-            tabContent->ChangeDispatch(index);
-        }
-    }
-}
-
-void TabController::SetIndicatorByScrollContent(double percent, int32_t newIndex, bool needChange)
-{
-    if (barElement_.Upgrade()) {
-        auto tabBar = AceType::DynamicCast<TabBarElement>(barElement_.Upgrade());
-        if (tabBar) {
-            tabBar->UpdateScrollIndicator(percent, newIndex, needChange);
-        }
-    }
 }
 
 void TabController::SetIndexByScrollContent(int32_t index)
@@ -151,22 +98,6 @@ void TabController::SetIndexByScrollContent(int32_t index)
     }
     indexDefined_ = true;
     index_ = index;
-    if (barElement_.Upgrade()) {
-        auto tabBar = AceType::DynamicCast<TabBarElement>(barElement_.Upgrade());
-        if (tabBar) {
-            tabBar->UpdateIndex(index);
-        }
-    }
-}
-
-void TabController::SetContentElement(const RefPtr<Element>& contentElement)
-{
-    contentElement_ = contentElement;
-}
-
-void TabController::SetBarElement(const RefPtr<Element>& barElement)
-{
-    barElement_ = barElement;
 }
 
 int32_t TabController::GetId() const
