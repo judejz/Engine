@@ -17,7 +17,9 @@
 
 #include "cj_lambda.h"
 #include "core/components_ng/base/view_abstract.h"
+#ifdef QRCODE_SUPPORTED
 #include "core/components_ng/pattern/qrcode/qrcode_model_ng.h"
+#endif
 #include "core/event/key_event.h"
 #include "core/event/touch_event.h"
 #include "core/gestures/click_recognizer.h"
@@ -25,32 +27,42 @@
 using namespace OHOS::Ace::Framework;
 using namespace OHOS::Ace;
 
+#ifdef QRCODE_SUPPORTED
 namespace {
 constexpr double OPACITY_MAX = 1.0;
 constexpr double OPACITY_MIN = 0.0;
 } // namespace
+#endif
 
 extern "C" {
 void FfiOHOSAceFrameworkQRCodeCreate(const char* value)
 {
+#ifdef QRCODE_SUPPORTED
     QRCodeModel::GetInstance()->Create(value);
+#endif
 }
 
 void FfiOHOSAceFrameworkQRCodeSetQRCodeColor(uint32_t color)
 {
+#ifdef QRCODE_SUPPORTED
     QRCodeModel::GetInstance()->SetQRCodeColor(Color(color));
+#endif
 }
 
 void FfiOHOSAceFrameworkQRCodeSetBackgroundColor(uint32_t color)
 {
+#ifdef QRCODE_SUPPORTED
     QRCodeModel::GetInstance()->SetQRBackgroundColor(Color(color));
+#endif
 }
 
 void FfiOHOSAceFrameworkQRCodeSetContentOpacity(double value)
 {
+#ifdef QRCODE_SUPPORTED
     if (value < OPACITY_MIN || value > OPACITY_MAX) {
         value = OPACITY_MAX;
     }
     QRCodeModel::GetInstance()->SetContentOpacity(value);
+#endif
 }
 }

@@ -24,6 +24,7 @@
 #include "core/components_v2/pattern_lock/pattern_lock_theme.h"
 #include "ffi_remote_data.h"
 
+#ifdef PATTERNLOCK_SUPPORTED
 namespace OHOS::Ace::Framework {
 class ACE_EXPORT NativePatternLockController : public OHOS::FFI::FFIData {
     DECL_TYPE(NativePatternLockController, OHOS::FFI::FFIData)
@@ -40,6 +41,7 @@ private:
     RefPtr<V2::PatternLockController> controller_;
 };
 } // namespace OHOS::Ace::Framework
+#endif
 
 extern "C" {
 CJ_EXPORT void FfiOHOSAceFrameworkPatternLockCreate(int64_t controller);

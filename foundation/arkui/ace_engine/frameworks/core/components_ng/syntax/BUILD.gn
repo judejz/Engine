@@ -28,7 +28,7 @@ build_component_ng("syntax_ng") {
     "lazy_layout_wrapper_builder.cpp",
     "node_content.cpp",
   ]
-  if (defined(canvas_components_support) && canvas_components_support) {
+  if (defined(repeat_components_support) && repeat_components_support) {
     sources += [
       "repeat_model_ng.cpp",
       "repeat_node.cpp",

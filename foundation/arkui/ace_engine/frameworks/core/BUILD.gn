@@ -261,8 +261,12 @@ template("ace_core_ng_source_set") {
       "components/video/resource/ext_texture.cpp",
       "components/video/resource/resource.cpp",
     ]
+    if (defined(tabs_components_support) && tabs_components_support) {
+      deps += [
+        "$ace_root/frameworks/core/components/tab_bar:ace_core_components_tab_bar_$platform",
+      ]
+    }
     deps += [
-      "$ace_root/frameworks/core/components/tab_bar:ace_core_components_tab_bar_$platform",
       "pipeline:ace_core_pipeline_$platform",
     ]
 
@@ -309,15 +313,21 @@ template("ace_core_ng_source_set") {
       "$ace_root/frameworks/core/components_ng/pattern/text_field:ace_core_components_text_field_pattern_ng_$platform",
       "$ace_root/frameworks/core/components_ng/property:ace_core_components_property_ng_$platform",
       "$ace_root/frameworks/core/components_ng/render:ace_core_components_render_ng_$platform",
-      "$ace_root/frameworks/core/components_ng/svg:ace_core_components_svg_ng_$platform",
       "$ace_root/frameworks/core/components_ng/syntax:ace_core_components_syntax_ng_$platform",
     ]
 
-    if (defined(config.use_components_lib) && config.use_components_lib) {
-      deps += [ "$ace_root/frameworks/core/components_ng/common_napi_utils:ace_core_components_common_napi_utils_$platform" ]
-    } else {
+    if (defined(svg_dom_components_support) && svg_dom_components_support) {
+      deps += [
+        "$ace_root/frameworks/core/components_ng/svg:ace_core_components_svg_ng_$platform",
+      ]
+    }
+    if (defined(patternlock_components_support) && patternlock_components_support) {
       deps += [
         "$ace_root/frameworks/core/components_ng/pattern/patternlock:ace_core_components_patternlock_pattern_ng_$platform",
+      ]
+    }
+    if (defined(qrcode_components_support) && qrcode_components_support) {
+      deps += [
         "$ace_root/frameworks/core/components_ng/pattern/qrcode:ace_core_components_qrcode_pattern_ng_$platform",
       ]
     }
@@ -386,7 +396,9 @@ template("ace_core_ng_source_set") {
       external_deps += [ "c_utils:utils" ]
     }
 
-    deps += [ "$ace_root/frameworks/core/components_ng/pattern/security_component:ace_core_components_security_component_pattern_ng_$platform" ]
+    if (defined(security_components_support) && security_components_support) {
+      deps += [ "$ace_root/frameworks/core/components_ng/pattern/security_component:ace_core_components_security_component_pattern_ng_$platform" ]
+    }
 
     if (defined(config.model_component_support) &&
         config.model_component_support) {

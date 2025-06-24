@@ -17,25 +17,6 @@ import(
 build_component("tab_bar") {
   include_dirs = [ "//foundation/graphic/graphic_surface/interfaces/inner_api/surface" ]
   sources = [
-    "render_tab_bar.cpp",
-    "render_tab_bar_creator.cpp",
-    "render_tab_bar_item.cpp",
-    "render_tab_bar_item_creator.cpp",
-    "render_tab_content.cpp",
-    "render_tab_content_creator.cpp",
-    "tab_bar_component.cpp",
-    "tab_bar_element.cpp",
-    "tab_bar_indicator_component.cpp",
-    "tab_bar_item_component.cpp",
-    "tab_bar_size_animation.cpp",
-    "tab_content_component.cpp",
-    "tab_content_element.cpp",
     "tab_controller.cpp",
-  ]
-
-  rosen_sources = [
-    "rosen_render_tab_bar.cpp",
-    "rosen_render_tab_bar_item.cpp",
-    "rosen_render_tab_content.cpp",
   ]
 }

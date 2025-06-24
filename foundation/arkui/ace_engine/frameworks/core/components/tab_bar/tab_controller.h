@@ -20,7 +20,6 @@
 
 #include "base/memory/ace_type.h"
 #include "core/event/ace_event_helper.h"
-#include "core/pipeline/base/element.h"
 
 namespace OHOS::Ace {
 using TabBarChangeListener = std::function<void(int32_t)>;
@@ -63,11 +62,7 @@ public:
     void SetPendingIndex(int32_t index);
     void SetIndexWithoutChangeContent(int32_t index);
     void SetIndexByController(int32_t index, bool blockEvent = true);
-    void SetIndicatorByScrollContent(double percent, int32_t newIndex, bool needChange);
     void SetIndexByScrollContent(int32_t index);
-    void SetContentElement(const RefPtr<Element>& contentElement);
-    void SetBarElement(const RefPtr<Element>& barElement);
-    void ChangeDispatch(int32_t index);
     bool IsIndexDefined() const;
 
     void OnTabBarChanged(int32_t index)
@@ -89,8 +84,6 @@ private:
     int32_t totalCount_ = 0;
     bool pageReady_ = false;
     bool indexDefined_ = false;
-    WeakPtr<Element> contentElement_;
-    WeakPtr<Element> barElement_;
     TabBarChangeListener tabBarChangeListener_;
 };
 } // namespace OHOS::Ace

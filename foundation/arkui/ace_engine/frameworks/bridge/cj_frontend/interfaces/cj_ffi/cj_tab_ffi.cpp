@@ -47,7 +47,6 @@ const std::vector<TabAnimateMode> TAB_ANIMATE_MODES = { TabAnimateMode::CONTENT_
 const std::vector<TextOverflow> TEXT_OVER_FLOWS = { TextOverflow::CLIP, TextOverflow::ELLIPSIS, TextOverflow::NONE,
     TextOverflow::MARQUEE };
 } // namespace
-#endif
 
 namespace OHOS::Ace::Framework {
 
@@ -59,23 +58,18 @@ int32_t g_tabControllerId = 0;
 
 TabsController::TabsController() : FFIData()
 {
-#ifdef TABS_SUPPORTED
     controller_ = TabController::GetController(++g_tabControllerId);
     swiperController_ = AceType::MakeRefPtr<NG::TabsControllerNG>();
     LOGI("Native TabsController constructed: %{public}" PRId64, GetID());
-#endif
 }
 
 TabsController::~TabsController()
 {
-#ifdef TABS_SUPPORTED
     LOGI("Native TabsController Destroyed: %{public}" PRId64, GetID());
-#endif
 }
 
 void TabsController::ChangeIndex(int32_t index)
 {
-#ifdef TABS_SUPPORTED
     LOGI("Native TabsController %{public}" PRId64 "ChangeIndex: %{public}d", GetID(), index);
     if (swiperController_) {
         const auto& updateCubicCurveCallback = swiperController_->GetUpdateCubicCurveCallback();
@@ -87,37 +81,31 @@ void TabsController::ChangeIndex(int32_t index)
     if (controller_) {
         controller_->SetIndexByController(index, false);
     }
-#endif
 }
 
 void TabsController::PreloadItems(std::set<int32_t> indexSet)
 {
-#ifdef TABS_SUPPORTED
     if (swiperController_) {
         swiperController_->PreloadItems(indexSet);
     }
-#endif
 }
 
 void TabsController::SetTabBarTranslate(NG::TranslateOptions options)
 {
-#ifdef TABS_SUPPORTED
     if (swiperController_) {
         swiperController_->SetTabBarTranslate(options);
     }
-#endif
 }
 
 void TabsController::SetTabBarOpacity(double opacity)
 {
-#ifdef TABS_SUPPORTED
     if (swiperController_) {
         swiperController_->SetTabBarOpacity(opacity);
     }
-#endif
 }
 
 } // namespace OHOS::Ace::Framework
+#endif
 
 extern "C" {
 void FfiOHOSAceFrameworkTabsCreate(int32_t barPosition, int64_t controllerId, int32_t index)
@@ -688,9 +676,9 @@ void FfiOHOSAceFrameworkTabContentSetTabBarWithComponent(void (*callback)())
 #endif
 }
 
+#ifdef TABS_SUPPORTED
 void SetPadding(CJPadding cjPadding, bool isSubTabStyle)
 {
-#ifdef TABS_SUPPORTED
     CalcDimension length;
     NG::PaddingProperty padding;
     bool useLocalizedPadding = false;
@@ -738,43 +726,35 @@ void SetPadding(CJPadding cjPadding, bool isSubTabStyle)
 
     TabContentModel::GetInstance()->SetPadding(padding);
     TabContentModel::GetInstance()->SetUseLocalizedPadding(useLocalizedPadding);
-#endif
 }
 
 void SetLayoutMode(int32_t layoutMode)
 {
-#ifdef TABS_SUPPORTED
     auto mode = LayoutMode::VERTICAL;
     if (layoutMode >= static_cast<int32_t>(LayoutMode::AUTO) &&
         layoutMode <= static_cast<int32_t>(LayoutMode::HORIZONTAL)) {
         mode = static_cast<LayoutMode>(layoutMode);
     }
     TabContentModel::GetInstance()->SetLayoutMode(mode);
-#endif
 }
 
 void SetVerticalAlign(int32_t verticalAlign)
 {
-#ifdef TABS_SUPPORTED
     auto align = FlexAlign::CENTER;
     if (verticalAlign >= static_cast<int32_t>(FlexAlign::FLEX_START) &&
         verticalAlign <= static_cast<int32_t>(FlexAlign::FLEX_END)) {
         align = static_cast<FlexAlign>(verticalAlign);
     }
     TabContentModel::GetInstance()->SetVerticalAlign(align);
-#endif
 }
 
 void SetSymmetricExtensible(bool isExtensible)
 {
-#ifdef TABS_SUPPORTED
     TabContentModel::GetInstance()->SetSymmetricExtensible(isExtensible);
-#endif
 }
 
 void GetFontContent(CJFont font, LabelStyle& labelStyle, bool isSubTabStyle)
 {
-#ifdef TABS_SUPPORTED
     CalcDimension size(font.size, static_cast<DimensionUnit>(font.sizeUnit));
     if (size.Value() >= 0 && size.Unit() != DimensionUnit::PERCENT) {
         labelStyle.fontSize = size;
@@ -792,12 +772,10 @@ void GetFontContent(CJFont font, LabelStyle& labelStyle, bool isSubTabStyle)
         font.style <= static_cast<int32_t>(FontStyle::ITALIC)) {
         labelStyle.fontStyle = static_cast<FontStyle>(font.style);
     }
-#endif
 }
 
 void CompleteParameters(LabelStyle& labelStyle, bool isSubTabStyle)
 {
-#ifdef TABS_SUPPORTED
     auto tabTheme = GetTheme<TabTheme>();
     if (!tabTheme) {
         return;
@@ -828,12 +806,10 @@ void CompleteParameters(LabelStyle& labelStyle, bool isSubTabStyle)
     if (!labelStyle.textOverflow.has_value()) {
         labelStyle.textOverflow = TextOverflow::ELLIPSIS;
     }
-#endif
 }
 
 void SetLabelStyle(CJTabContentLabelStyle cjLabelStyle, bool isSubTabStyle)
 {
-#ifdef TABS_SUPPORTED
     auto tabTheme = GetTheme<TabTheme>();
 
     LabelStyle labelStyle;
@@ -869,29 +845,23 @@ void SetLabelStyle(CJTabContentLabelStyle cjLabelStyle, bool isSubTabStyle)
     CompleteParameters(labelStyle, isSubTabStyle);
 
     TabContentModel::GetInstance()->SetLabelStyle(labelStyle);
-#endif
 }
 
 void SetIconStyle(CJTabBarIconStyle style)
 {
-#ifdef TABS_SUPPORTED
     IconStyle iconStyle;
     iconStyle.unselectedColor = Color(style.unselectedColor);
     iconStyle.selectedColor = Color(style.selectedColor);
     TabContentModel::GetInstance()->SetIconStyle(iconStyle);
-#endif
 }
 
 void SetId(const char* id)
 {
-#ifdef TABS_SUPPORTED
     TabContentModel::GetInstance()->SetId(id);
-#endif
 }
 
 void SetIndicator(CJTabContentIndicatorStyle cjIndicator)
 {
-#ifdef TABS_SUPPORTED
     IndicatorStyle indicator;
 
     indicator.color = Color(cjIndicator.color);
@@ -931,24 +901,20 @@ void SetIndicator(CJTabContentIndicatorStyle cjIndicator)
         indicator.marginTop = indicatorMarginTop;
     }
     TabContentModel::GetInstance()->SetIndicator(indicator);
-#endif
 }
 
 void SetSelectedMode(int32_t selectedMode)
 {
-#ifdef TABS_SUPPORTED
     if (selectedMode < static_cast<int32_t>(SelectedMode::INDICATOR) ||
         selectedMode > static_cast<int32_t>(SelectedMode::BOARD)) {
         TabContentModel::GetInstance()->SetSelectedMode(SelectedMode::INDICATOR);
     } else {
         TabContentModel::GetInstance()->SetSelectedMode(static_cast<SelectedMode>(selectedMode));
     }
-#endif
 }
 
 void SetBoard(CJBoardStyle cjBoardStyle)
 {
-#ifdef TABS_SUPPORTED
     BoardStyle board;
     CalcDimension borderRadius(cjBoardStyle.borderRadius, static_cast<DimensionUnit>(cjBoardStyle.borderRadiusUnit));
     if (borderRadius.Value() < 0.0f || borderRadius.Unit() == DimensionUnit::PERCENT) {
@@ -960,8 +926,8 @@ void SetBoard(CJBoardStyle cjBoardStyle)
         board.borderRadius = borderRadius;
     }
     TabContentModel::GetInstance()->SetBoard(board);
-#endif
 }
+#endif
 
 void FfiOHOSAceFrameworkTabContentSetTabBarWithSubTabBarStyle(CJSubTabBarStyle subTabBarStyle)
 {
