@@ -359,15 +359,21 @@ int64_t FfiOHOSAceFrameworkCustomDialogControllerCtor(NativeCustomDialogControll
         return FFI_ERROR_CODE;
     }
     return controller->GetID();
+#else
+    return 0;
+#endif
 }
 
 int64_t FfiOHOSAceFrameworkCustomDialogControllerCtorV2(NativeCustomDialogControllerOptionsV2 options)
 {
+#ifdef DIALOG_COMPONENTS_SUPPORTED
     auto controller = FFIData::Create<NativeCustomDialogController>(options);
     if (controller == nullptr) {
         return FFI_ERROR_CODE;
     }
     return controller->GetID();
+#else
+    return 0;
 #endif
 }
 

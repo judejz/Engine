@@ -295,6 +295,9 @@ if (defined(grid_components_support) && grid_components_support == true) {
 if (defined(image_animator_components_support) && image_animator_components_support == true) {
   defines += [ "IMAGE_ANIMATOR_SUPPORTED" ]
 }
+if (defined(indexer_components_support) && indexer_components_support == true) {
+  defines += [ "INDEXER_SUPPORTED" ]
+}
 if (defined(linear_split_components_supports) && linear_split_components_supports == true) {
   defines += [ "LINEAR_SPLIT_SUPPORTED" ]
 }
