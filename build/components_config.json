@@ -9,7 +9,7 @@
   "dialog_components_support" : true,
   "formlink_components_support" : false,
   "gauge_components_support" : false,
-  "grid_components_support" : false,
+  "grid_components_support" : true,
   "image_animator_components_support" : false,
   "indexer_components_support" : true,
   "linear_split_components_supports" : true,
