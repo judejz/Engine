@@ -1586,16 +1586,65 @@ bool FFIOHOSAceFrameworkRequestFocus(const char* inspectorKey)
     return result;
 }
 
-void ParseModalTransition(CJContentCoverOptions options, NG::ModalStyle& modalStyle)
+void ParseModalTransition(uint32_t transVal, NativeOptionUInt32 bgColor, NG::ModalStyle& modalStyle)
 {
     modalStyle.modalTransition = NG::ModalTransition::DEFAULT;
-    auto modalTransition = options.modalTransition;
+    auto modalTransition = transVal;
     auto transitionNumber = static_cast<int32_t>(modalTransition);
     modalStyle.modalTransition = static_cast<NG::ModalTransition>(transitionNumber);
-    if (options.backgroundColor.hasValue) {
-        auto backgroundColor = static_cast<uint32_t>(options.backgroundColor.value);
+    if (bgColor.hasValue) {
+        auto backgroundColor = static_cast<uint32_t>(bgColor.value);
         modalStyle.backgroundColor = Color(backgroundColor);
     }
+}
+
+void FFIOHOSAceFrameworkBindContentCoverV2(bool isShow, void (*builder)(), CJContentCoverOptionsV2 options)
+{
+    // parse builder
+    auto buildFunc = CJLambda::Create(builder);
+
+    // parse ModalTransition
+    NG::ModalStyle modalStyle;
+    ParseModalTransition(options.modalTransition, options.backgroundColor, modalStyle);
+    std::function<void()> onWillShowCallback =
+        options.onWillAppear.hasValue ? CJLambda::Create(options.onWillAppear.value) : ([]() -> void {});
+    std::function<void()> onWillDismissCallback =
+        options.onWillDisappear.hasValue ? CJLambda::Create(options.onWillDisappear.value) : ([]() -> void {});
+    NG::ContentCoverParam contentCoverParam;
+    std::function<void(const int32_t&)> onWillDismissFunc;
+    // parse callback
+    std::function<void()> onShowCallback =
+        options.onAppear.hasValue ? CJLambda::Create(options.onAppear.value) : ([]() -> void {});
+    std::function<void()> onDismissCallback =
+        options.onDisappear.hasValue ? CJLambda::Create(options.onDisappear.value) : ([]() -> void {});
+
+    auto transitionEffectValue = options.transition;
+    if (transitionEffectValue.hasValue) {
+        auto nativeTransitionEffect = FFIData::GetData<NativeTransitionEffect>(transitionEffectValue.value);
+        if (nativeTransitionEffect != nullptr) {
+            auto chainedEffect = nativeTransitionEffect->effect;
+            contentCoverParam.transitionEffect = chainedEffect;
+        }
+    }
+    auto onWillDismiss = options.onWillDismiss;
+    if (onWillDismiss.hasValue) {
+        auto callback = onWillDismiss.value;
+        auto lambda = CJLambda::Create(callback);
+        auto onWillDismissFunc = [lambda](const int32_t& info) {
+            auto dismissContentCoverLambda = []() {
+                ViewAbstractModel::GetInstance()->DismissContentCover();
+            };
+            CJDismissContentCoverAction dismissAction = {
+                .reason = info,
+                .dismissContentCover = dismissContentCoverLambda };
+            lambda(dismissAction);
+        };
+        contentCoverParam.onWillDismiss = std::move(onWillDismissFunc);
+    }
+
+    ViewAbstractModel::GetInstance()->BindContentCover(isShow, nullptr, std::move(buildFunc), modalStyle,
+        std::move(onShowCallback), std::move(onDismissCallback), std::move(onWillShowCallback),
+        std::move(onWillDismissCallback), contentCoverParam);
 }
 
 void FFIOHOSAceFrameworkBindContentCover(bool isShow, void (*builder)(), CJContentCoverOptions options)
@@ -1605,7 +1654,7 @@ void FFIOHOSAceFrameworkBindContentCover(bool isShow, void (*builder)(), CJConte
 
     // parse ModalTransition
     NG::ModalStyle modalStyle;
-    ParseModalTransition(options, modalStyle);
+    ParseModalTransition(options.modalTransition, options.backgroundColor, modalStyle);
     std::function<void()> onWillShowCallback;
     std::function<void()> onWillDismissCallback;
     NG::ContentCoverParam contentCoverParam;
