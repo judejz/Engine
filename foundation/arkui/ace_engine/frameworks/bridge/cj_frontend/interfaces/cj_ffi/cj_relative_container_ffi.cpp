@@ -15,12 +15,17 @@
 
 #include "bridge/cj_frontend/interfaces/cj_ffi/cj_relative_container_ffi.h"
 
-#include "bridge/declarative_frontend/jsview/models/relative_container_model_impl.h"
 #ifdef RELATIVE_CONTAINER_SUPPORTED
 #include "core/components_ng/pattern/relative_container/relative_container_model_ng.h"
 #endif
 
 using namespace OHOS::Ace;
+
+#ifdef RELATIVE_CONTAINER_SUPPORTED
+namespace {
+constexpr int32_t LOCALIZED_BARRIER_DIRECTION_START = 4;
+}
+#endif
 
 extern "C" {
 void FfiOHOSAceFrameworkRelativeContainerCreate()
@@ -72,6 +77,37 @@ void FfiOHOSAceFrameworkReletiveContainerBarrier(CBarrierInfos barriers)
         CBarrierStyle barrier = barriers.barrier[i];
         barrierInfoItem.id = std::string(barrier.id);
         barrierInfoItem.direction = static_cast<BarrierDirection>(barrier.direction);
+        for (int64_t j = 0; j < barrier.referencedId.size; j++) {
+            if (barrier.referencedId.head[j] != nullptr) {
+                barrierInfoItem.referencedId.emplace_back(std::string(barrier.referencedId.head[j]));
+            }
+        }
+        barrierInfos.emplace_back(barrierInfoItem);
+    }
+    RelativeContainerModel::GetInstance()->SetBarrier(barrierInfos);
+#endif
+}
+
+void FfiOHOSAceFrameworkReletiveContainerLocalizedBarrier(CLocalizedBarrierInfos barriers)
+{
+#ifdef RELATIVE_CONTAINER_SUPPORTED
+    std::vector<BarrierInfo> barrierInfos;
+    if (barriers.localizedBarrier == nullptr || barriers.size == 0) {
+        RelativeContainerModel::GetInstance()->SetBarrier(barrierInfos);
+        return;
+    }
+    for (int64_t i = 0; i < barriers.size; i++) {
+        BarrierInfo barrierInfoItem;
+        CLocalizedBarrierStyle barrier = barriers.localizedBarrier[i];
+        barrierInfoItem.id = std::string(barrier.id);
+
+        if (barrier.localizedDirection > static_cast<int32_t>(BarrierDirection::RIGHT)) {
+            barrierInfoItem.direction = static_cast<BarrierDirection>(barrier.localizedDirection);
+        } else {
+            barrierInfoItem.direction =
+                static_cast<BarrierDirection>(barrier.localizedDirection + LOCALIZED_BARRIER_DIRECTION_START);
+        }
+
         for (int64_t j = 0; j < barrier.referencedId.size; j++) {
             if (barrier.referencedId.head[j] != nullptr) {
                 barrierInfoItem.referencedId.emplace_back(std::string(barrier.referencedId.head[j]));

@@ -31,7 +31,7 @@
   "rich_components_support" : true,
   "form_components_support" : false,
   "secure_components_support" : false,
-  "shape_components_support" : false,
+  "shape_components_support" : true,
   "sidebar_components_support" : false,
   "slider_components_support" : false,
   "swiper_components_support" : true,
