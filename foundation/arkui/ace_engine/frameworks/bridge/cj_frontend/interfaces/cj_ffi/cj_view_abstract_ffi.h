@@ -449,6 +449,15 @@ CJ_EXPORT bool FFIOHOSAceFrameworkRequestFocus(const char* inspectorKey);
 CJ_EXPORT void FFISetWidthWithEmpty();
 CJ_EXPORT void FFISetHeightWithEmpty();
 
+struct CJDismissContentCoverAction {
+    int32_t reason;
+    void (*dismissContentCover)();
+};
+
+struct NativeOptionOnWillDismiss {
+    bool hasValue;
+    void (*value)(CJDismissContentCoverAction action);
+};
 struct CJContentCoverOptions {
     uint32_t modalTransition;
     NativeOptionUInt32 backgroundColor;
@@ -457,7 +466,19 @@ struct CJContentCoverOptions {
     NativeOptionCallBack onWillAppear;
     NativeOptionCallBack onWillDisappear;
 };
+struct CJContentCoverOptionsV2 {
+    uint32_t modalTransition;
+    NativeOptionOnWillDismiss onWillDismiss;
+    NativeOptionInt64 transition;
+    NativeOptionUInt32 backgroundColor;
+    NativeOptionCallBack onAppear;
+    NativeOptionCallBack onDisappear;
+    NativeOptionCallBack onWillAppear;
+    NativeOptionCallBack onWillDisappear;
+};
+
 CJ_EXPORT void FFIOHOSAceFrameworkBindContentCover(bool isShow, void (*builder)(), CJContentCoverOptions options);
+CJ_EXPORT void FFIOHOSAceFrameworkBindContentCoverV2(bool isShow, void (*builder)(), CJContentCoverOptionsV2 options);
 
 CJ_EXPORT ExternalString FFIGetResourceString(NativeResourceObject obj);
 CJ_EXPORT ExternalString FFIGetResourceMedia(NativeResourceObject obj);

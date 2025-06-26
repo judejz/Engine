@@ -15,8 +15,6 @@
 
 #include "bridge/cj_frontend/interfaces/cj_ffi/cj_shape_ffi.h"
 
-#include <cinttypes>
-
 #include "bridge/cj_frontend/cppview/shape_abstract.h"
 #include "bridge/cj_frontend/interfaces/cj_ffi/cj_view_abstract_ffi.h"
 #include "core/components/common/properties/paint_state.h"
@@ -24,10 +22,10 @@
 #ifdef SHAPE_SUPPORTED
 #include "core/components_ng/pattern/shape/shape_model_ng.h"
 #endif
-
-#ifndef _NON_OHOS_
-#include "foundation/multimedia/image_framework/frameworks/kits/cj/include/pixel_map_impl.h"
-#endif
+// [TODO] support pixelMap
+// #ifndef _NON_OHOS_
+// #include "foundation/multimedia/image_framework/frameworks/kits/cj/include/pixel_map_impl.h"
+// #endif
 
 using namespace OHOS::Ace;
 
@@ -55,33 +53,34 @@ void FfiOHOSAceFrameworkShapeCreate()
 void FfiOHOSAceFrameworkShapeCreateWithPixelMap(int64_t pixelMapId)
 {
 #ifdef SHAPE_SUPPORTED
-#ifndef _NON_OHOS_
-    ShapeModel::GetInstance()->Create();
-    ViewAbstractModel::GetInstance()->SetFocusable(true);
-    RefPtr<PixelMap> pixMapOhos = nullptr;
-    do {
-        if (pixelMapId <= 0) {
-            LOGI("pixel map ID not valid");
-            break;
-        }
-        auto instance = OHOS::FFI::FFIData::GetData<OHOS::Media::PixelMapImpl>(pixelMapId);
-        if (instance == nullptr) {
-            LOGE("create with pixel map error, Cannot get PixelMapProxy by id: %{public}" PRId64, pixelMapId);
-            break;
-        }
-        std::shared_ptr<OHOS::Media::PixelMap> pixelMap = instance->GetRealPixelMap();
-        if (pixelMap == nullptr) {
-            LOGE("create with pixel map error, Cannot get pixMap in PixelMapProxy");
-            break;
-        }
-        pixMapOhos = PixelMap::CreatePixelMap(&pixelMap);
-        if (pixMapOhos == nullptr) {
-            LOGE("create with pixel map error, Cannot create PixelMapOhos by pixMap");
-            break;
-        }
-    } while (false);
-    ShapeModel::GetInstance()->InitBox(pixMapOhos);
-#endif
+// [TODO] support pixelMap
+// #ifndef _NON_OHOS_
+//     ShapeModel::GetInstance()->Create();
+//     ViewAbstractModel::GetInstance()->SetFocusable(true);
+//     RefPtr<PixelMap> pixMapOhos = nullptr;
+//     do {
+//         if (pixelMapId <= 0) {
+//             LOGI("pixel map ID not valid");
+//             break;
+//         }
+//         auto instance = OHOS::FFI::FFIData::GetData<OHOS::Media::PixelMapImpl>(pixelMapId);
+//         if (instance == nullptr) {
+//             LOGE("create with pixel map error, Cannot get PixelMapProxy by id: %{public}" PRId64, pixelMapId);
+//             break;
+//         }
+//         std::shared_ptr<OHOS::Media::PixelMap> pixelMap = instance->GetRealPixelMap();
+//         if (pixelMap == nullptr) {
+//             LOGE("create with pixel map error, Cannot get pixMap in PixelMapProxy");
+//             break;
+//         }
+//         pixMapOhos = PixelMap::CreatePixelMap(&pixelMap);
+//         if (pixMapOhos == nullptr) {
+//             LOGE("create with pixel map error, Cannot create PixelMapOhos by pixMap");
+//             break;
+//         }
+//     } while (false);
+//     ShapeModel::GetInstance()->InitBox(pixMapOhos);
+// #endif
 #endif
 }
 
@@ -111,6 +110,14 @@ void FfiOHOSAceFrameworkShapeSetFillOpacity(double fillOpacity)
         fillOpacity = 0.0f;
     }
     ShapeModel::GetInstance()->SetFillOpacity(fillOpacity);
+#endif
+}
+
+void FfiOHOSAceFrameworkShapeSetForegroundColor(uint32_t color)
+{
+#ifdef SHAPE_SUPPORTED
+    ShapeModel::GetInstance()->SetFill(Color(color));
+    ViewAbstractModel::GetInstance()->SetForegroundColor(Color(color));
 #endif
 }
 

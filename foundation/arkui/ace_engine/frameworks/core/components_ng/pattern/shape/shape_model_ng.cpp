@@ -21,6 +21,28 @@
 #include "core/components_ng/pattern/shape/shape_container_pattern.h"
 #include "core/components_v2/inspector/inspector_constants.h"
 
+namespace OHOS::Ace {
+namespace {
+constexpr double DEFAULT_OPACITY = 1.0;
+constexpr double STROKE_MITERLIMIT_DEFAULT = 4.0f;
+} // namespace
+ShapeModel* ShapeModel::GetInstance()
+{
+#ifdef NG_BUILD
+    static NG::ShapeModelNG instance;
+    return &instance;
+#else
+    if (Container::IsCurrentUseNewPipeline()) {
+        static NG::ShapeModelNG instance;
+        return &instance;
+    } else {
+        static Framework::ShapeModelImpl instance;
+        return &instance;
+    }
+#endif
+}
+} // namespace OHOS::Ace
+
 namespace OHOS::Ace::NG {
 constexpr double FILL_OPACITY_MIN = 0.0f;
 constexpr double FILL_OPACITY_MAX = 1.0f;
