@@ -39,6 +39,8 @@ struct ToastInfo {
     std::optional<Color> textColor;
     std::optional<int32_t> backgroundBlurStyle;
     std::optional<Shadow> shadow;
+    bool enableHoverMode = false;
+    HoverModeAreaType hoverModeArea = HoverModeAreaType::BOTTOM_SCREEN;
 };
 class ACE_EXPORT ToastLayoutProperty : public LayoutProperty {
     DECLARE_ACE_TYPE(ToastLayoutProperty, LayoutProperty);

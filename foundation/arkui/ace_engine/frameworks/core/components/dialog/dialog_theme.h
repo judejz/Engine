@@ -482,6 +482,11 @@ public:
         return dialogLandscapeHeightBoundary_;
     }
 
+    const std::string& GetCancelText() const
+    {
+        return cancelText_;
+    }
+
 protected:
     DialogTheme() = default;
 
@@ -570,6 +575,7 @@ private:
     double maxSizeScalePortrait_ = 0.8;
     FlexAlign scrollFlexAlign_ = FlexAlign::FLEX_START;
     NG::MeasureType columnMeasureType_ = NG::MeasureType::MATCH_CONTENT;
+    std::string cancelText_;
 };
 
 } // namespace OHOS::Ace
