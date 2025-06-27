@@ -29,13 +29,8 @@ build_component_ng("image_provider_ng") {
     "image_utils.cpp",
     "pixel_map_image_object.cpp",
     "static_image_object.cpp",
+    "svg_image_object.cpp",
   ]
-
-  if (defined(navigation_components_support) && navigation_components_support) {
-    sources += [
-      "svg_image_object.cpp",
-    ]
-  }
 
   if (ace_use_rosen_drawing) {
     sources -= [ "adapter/skia_image_data.cpp" ]

@@ -174,6 +174,7 @@ if (defined(components_config.qrcode_components_support) &&
 if (defined(components_config.radio_components_support) &&
   components_config.radio_components_support == true) {
   radio_components_support = true
+  svg_dom_components_support = true
 }
 if (defined(components_config.rating_components_support) &&
   components_config.rating_components_support == true) {
@@ -346,7 +347,7 @@ if (defined(sidebar_components_support) && sidebar_components_support == true) {
 if (defined(slider_components_support) && slider_components_support == true) {
   defines += [ "SLIDER_SUPPORTED" ]
 }
-if (defined(svg_components_support) && svg_components_support == true) {
+if (defined(svg_dom_components_support) && svg_dom_components_support == true) {
   defines += [ "SVG_DOM_SUPPORTED" ]
 }
 if (defined(swiper_components_support) && swiper_components_support == true) {

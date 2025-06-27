@@ -67,7 +67,7 @@
 #include "core/components_ng/base/view_advanced_register.h"
 #include "core/components_ng/event/focus_hub.h"
 #include "core/components_ng/pattern/app_bar/app_bar_view.h"
-#ifdef CONTAINER_MODAL_DEFINED
+#ifdef CONTAINER_MODAL_SUPPORTED
 #include "core/components_ng/pattern/container_modal/container_modal_pattern.h"
 #include "core/components_ng/pattern/container_modal/container_modal_view.h"
 #include "core/components_ng/pattern/container_modal/container_modal_view_factory.h"
@@ -1050,7 +1050,7 @@ void PipelineContext::SetupRootElement()
         container->SetAppBar(appBar);
     }
     if (windowModal_ == WindowModal::CONTAINER_MODAL) {
-#ifdef CONTAINER_MODAL_DEFINED
+#ifdef CONTAINER_MODAL_SUPPORTED
         MaximizeMode maximizeMode = GetWindowManager()->GetWindowMaximizeMode();
         rootNode_->AddChild(
             ContainerModalViewFactory::GetView(atomicService ? atomicService : stageNode, maximizeMode));
@@ -3139,7 +3139,7 @@ void PipelineContext::WindowFocus(bool isFocus)
 
 void PipelineContext::ContainerModalUnFocus()
 {
-#ifdef CONTAINER_MODAL_DEFINED
+#ifdef CONTAINER_MODAL_SUPPORTED
     if (windowModal_ != WindowModal::CONTAINER_MODAL) {
         return;
     }
@@ -3154,7 +3154,7 @@ void PipelineContext::ContainerModalUnFocus()
 
 void PipelineContext::ShowContainerTitle(bool isShow, bool hasDeco, bool needUpdate)
 {
-#ifdef CONTAINER_MODAL_DEFINED
+#ifdef CONTAINER_MODAL_SUPPORTED
     if (windowModal_ != WindowModal::CONTAINER_MODAL) {
         return;
     }
@@ -3170,7 +3170,7 @@ void PipelineContext::ShowContainerTitle(bool isShow, bool hasDeco, bool needUpd
 
 void PipelineContext::UpdateTitleInTargetPos(bool isShow, int32_t height)
 {
-#ifdef CONTAINER_MODAL_DEFINED
+#ifdef CONTAINER_MODAL_SUPPORTED
     if (windowModal_ != WindowModal::CONTAINER_MODAL) {
         return;
     }
@@ -3223,7 +3223,7 @@ void PipelineContext::SetAppBgColor(const Color& color)
 
 void PipelineContext::SetAppTitle(const std::string& title)
 {
-#ifdef CONTAINER_MODAL_DEFINED
+#ifdef CONTAINER_MODAL_SUPPORTED
     if (windowModal_ != WindowModal::CONTAINER_MODAL) {
         return;
     }
@@ -3238,7 +3238,7 @@ void PipelineContext::SetAppTitle(const std::string& title)
 
 void PipelineContext::SetAppIcon(const RefPtr<PixelMap>& icon)
 {
-#ifdef CONTAINER_MODAL_DEFINED
+#ifdef CONTAINER_MODAL_SUPPORTED
     if (windowModal_ != WindowModal::CONTAINER_MODAL) {
         return;
     }
@@ -3708,7 +3708,7 @@ bool PipelineContext::GetRestoreInfo(int32_t restoreId, std::string& restoreInfo
 
 void PipelineContext::SetContainerButtonHide(bool hideSplit, bool hideMaximize, bool hideMinimize)
 {
-#ifdef CONTAINER_MODAL_DEFINED
+#ifdef CONTAINER_MODAL_SUPPORTED
     if (windowModal_ != WindowModal::CONTAINER_MODAL) {
         LOGW("Set app icon failed, Window modal is not container.");
         return;
@@ -3748,7 +3748,7 @@ bool PipelineContext::IsWindowSceneConsumed()
 
 void PipelineContext::SetCloseButtonStatus(bool isEnabled)
 {
-#ifdef CONTAINER_MODAL_DEFINED
+#ifdef CONTAINER_MODAL_SUPPORTED
     if (windowModal_ != WindowModal::CONTAINER_MODAL) {
         return;
     }
@@ -3920,7 +3920,7 @@ void PipelineContext::CloseFrontendAnimation()
 
 void PipelineContext::SetContainerModalTitleVisible(bool customTitleSettedShow, bool floatingTitleSettedShow)
 {
-#ifdef CONTAINER_MODAL_DEFINED
+#ifdef CONTAINER_MODAL_SUPPORTED
     if (windowModal_ != WindowModal::CONTAINER_MODAL) {
         return;
     }
@@ -3936,7 +3936,7 @@ void PipelineContext::SetContainerModalTitleVisible(bool customTitleSettedShow, 
 
 void PipelineContext::SetContainerModalTitleHeight(int32_t height)
 {
-#ifdef CONTAINER_MODAL_DEFINED
+#ifdef CONTAINER_MODAL_SUPPORTED
     if (windowModal_ != WindowModal::CONTAINER_MODAL) {
         return;
     }
@@ -3951,7 +3951,7 @@ void PipelineContext::SetContainerModalTitleHeight(int32_t height)
 
 int32_t PipelineContext::GetContainerModalTitleHeight()
 {
-#ifdef CONTAINER_MODAL_DEFINED
+#ifdef CONTAINER_MODAL_SUPPORTED
     if (windowModal_ != WindowModal::CONTAINER_MODAL) {
         return -1;
     }
@@ -3966,7 +3966,7 @@ int32_t PipelineContext::GetContainerModalTitleHeight()
 
 RefPtr<FrameNode> PipelineContext::GetContainerModalNode()
 {
-#ifdef CONTAINER_MODAL_DEFINED
+#ifdef CONTAINER_MODAL_SUPPORTED
     if (windowModal_ != WindowModal::CONTAINER_MODAL) {
         return nullptr;
     }
@@ -3990,7 +3990,7 @@ void PipelineContext::DoKeyboardAvoidAnimate(
 
 Dimension PipelineContext::GetCustomTitleHeight()
 {
-#ifdef CONTAINER_MODAL_DEFINED
+#ifdef CONTAINER_MODAL_SUPPORTED
     auto containerModal = GetContainerModalNode();
     CHECK_NULL_RETURN(containerModal, Dimension());
     return containerModal->GetPattern<ContainerModalPattern>()->GetCustomTitleHeight();
@@ -3999,7 +3999,7 @@ Dimension PipelineContext::GetCustomTitleHeight()
 
 bool PipelineContext::GetContainerModalButtonsRect(RectF& containerModal, RectF& buttons)
 {
-#ifdef CONTAINER_MODAL_DEFINED
+#ifdef CONTAINER_MODAL_SUPPORTED
     if (windowModal_ != WindowModal::CONTAINER_MODAL) {
         return false;
     }
@@ -4017,7 +4017,7 @@ bool PipelineContext::GetContainerModalButtonsRect(RectF& containerModal, RectF&
 void PipelineContext::SubscribeContainerModalButtonsRectChange(
     std::function<void(RectF& containerModal, RectF& buttons)>&& callback)
 {
-#ifdef CONTAINER_MODAL_DEFINED
+#ifdef CONTAINER_MODAL_SUPPORTED
     if (windowModal_ != WindowModal::CONTAINER_MODAL) {
         return;
     }
@@ -4032,7 +4032,7 @@ void PipelineContext::SubscribeContainerModalButtonsRectChange(
 
 void PipelineContext::GetWindowPaintRectWithoutMeasureAndLayout(RectInt& rect)
 {
-#ifdef CONTAINER_MODAL_DEFINED
+#ifdef CONTAINER_MODAL_SUPPORTED
     if (windowModal_ != WindowModal::CONTAINER_MODAL) {
         return;
     }
@@ -4145,7 +4145,7 @@ void PipelineContext::TriggerOverlayNodePositionsUpdateCallback(std::vector<Ace:
 
 bool PipelineContext::IsContainerModalVisible()
 {
-#ifdef CONTAINER_MODAL_DEFINED
+#ifdef CONTAINER_MODAL_SUPPORTED
     if (windowModal_ != WindowModal::CONTAINER_MODAL) {
         return false;
     }
