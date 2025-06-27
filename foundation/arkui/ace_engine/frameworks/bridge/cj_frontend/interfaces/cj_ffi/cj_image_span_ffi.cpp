@@ -16,20 +16,21 @@
 #include "bridge/cj_frontend/interfaces/cj_ffi/cj_image_span_ffi.h"
 
 #include "cj_lambda.h"
-#include "bridge/cj_frontend/interfaces/cj_ffi/utils.h"
-#include "core/common/container.h"
-#include "core/components/common/layout/constants.h"
-#include "core/components_ng/pattern/image/image_model.h"
-#include "core/components_ng/pattern/text/image_span_view.h"
 
+#include "core/components_ng/pattern/image/image_model.h"
+#include "core/components_ng/pattern/image/image_model_ng.h"
+#include "core/components_ng/pattern/text/image_span_view.h"
+// [TODO] support pixelMap
+// #ifndef __NON_OHOS__
+// #include "pixel_map_impl.h"
+// #endif
 using namespace OHOS::Ace::Framework;
 using namespace OHOS::Ace;
 
-const std::vector<ImageFit> IMAGE_FITS = { ImageFit::FILL, ImageFit::CONTAIN, ImageFit::COVER, ImageFit::NONE,
-    ImageFit::SCALE_DOWN, ImageFit::FITWIDTH };
-
+namespace {
 const std::vector<VerticalAlign> VERTICAL_ALIGNS = { VerticalAlign::TOP, VerticalAlign::CENTER, VerticalAlign::BOTTOM,
     VerticalAlign::BASELINE };
+} // namespace
 
 TextBackgroundStyle ParseTextBackgroundStyle(uint32_t color, double radiusDouble, int32_t unit)
 {
@@ -95,11 +96,11 @@ void FfiOHOSAceFrameworkImageSpanVerticalAlign(int32_t value)
 
 void FfiOHOSAceFrameworkImageSpanObjectFit(int32_t value)
 {
-    if (!OHOS::Ace::Framework::Utils::CheckParamsValid(value, IMAGE_FITS.size())) {
-        LOGE("invalid value for image fit");
-        return;
+    auto fit = static_cast<ImageFit>(value);
+    if (fit < ImageFit::FILL || fit > ImageFit::BOTTOM_END) {
+        fit = ImageFit::COVER;
     }
-    ImageModel::GetInstance()->SetImageFit(IMAGE_FITS[value]);
+    ImageModel::GetInstance()->SetImageFit(fit);
 }
 
 void FfiOHOSAceFrameworkImageSpanTextBackgroundStyle(uint32_t color, double radius, int32_t unit)
@@ -112,5 +113,57 @@ void FfiOHOSAceFrameworkImageSpanTextBackgroundStyleBorder(uint32_t color, CBord
 {
     auto textBackgroundStyle = ParseTextBackgroundStyle(color, radius);
     NG::ImageSpanView::SetPlaceHolderStyle(textBackgroundStyle);
+}
+
+void FfiOHOSAceFrameworkImageSpanAlt(int64_t pixelMapId)
+{
+    // [TODO] support pixelMap
+    // #ifndef __NON_OHOS__
+    //     auto instance = OHOS::FFI::FFIData::GetData<OHOS::Media::PixelMapImpl>(pixelMapId);
+    //     if (!instance) {
+    //         LOGE("[PixelMap] instance not exist %{public}" PRId64, pixelMapId);
+    //         return;
+    //     }
+    //     std::shared_ptr<OHOS::Media::PixelMap> pixelMap = instance->GetRealPixelMap();
+    //     RefPtr<PixelMap> pixelMapRef = PixelMap::CreatePixelMap(&pixelMap);
+    //     auto srcInfo = ImageSourceInfo(pixelMapRef);
+    //     ImageModel::GetInstance()->SetAlt(srcInfo);
+    // #endif
+}
+
+void FfiOHOSAceFrameworkImageSpanSetColorFilter(void* vectorHandle)
+{
+    const auto& matrix = *reinterpret_cast<std::vector<float>*>(vectorHandle);
+    ImageModel::GetInstance()->SetColorFilterMatrix(matrix);
+}
+
+void FfiOHOSAceFrameworkImageSpanOnComplete(void (*callback)(CJImageCompleteV2 completeInfo))
+{
+    auto onComplete = [ffiOnComplete = CJLambda::Create(callback)](const LoadImageSuccessEvent& newInfo) -> void {
+        CJImageCompleteV2 ffiCompleteInfo {};
+        ffiCompleteInfo.width = newInfo.GetWidth();
+        ffiCompleteInfo.height = newInfo.GetHeight();
+        ffiCompleteInfo.componentWidth = newInfo.GetComponentWidth();
+        ffiCompleteInfo.componentHeight = newInfo.GetComponentHeight();
+        ffiCompleteInfo.loadingStatus = newInfo.GetLoadingStatus();
+        ffiCompleteInfo.contentWidth = newInfo.GetContentWidth();
+        ffiCompleteInfo.contentHeight = newInfo.GetContentHeight();
+        ffiCompleteInfo.contentOffsetX = newInfo.GetContentOffsetX();
+        ffiCompleteInfo.contentOffsetY = newInfo.GetContentOffsetY();
+        ffiOnComplete(ffiCompleteInfo);
+    };
+    ImageModel::GetInstance()->SetOnComplete(onComplete);
+}
+
+void FfiOHOSAceFrameworkImageSpanOnError(void (*callback)(CJImageErrorV2 errorInfo))
+{
+    auto onError = [ffiOnError = CJLambda::Create(callback)](const LoadImageFailEvent& newInfo) -> void {
+        CJImageErrorV2 ffiErrorInfo {};
+        ffiErrorInfo.componentWidth = newInfo.GetComponentWidth();
+        ffiErrorInfo.componentHeight = newInfo.GetComponentHeight();
+        ffiErrorInfo.message = newInfo.GetErrorMessage().c_str();
+        ffiOnError(ffiErrorInfo);
+    };
+    ImageModel::GetInstance()->SetOnError(onError);
 }
 }

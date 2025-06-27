@@ -115,7 +115,7 @@ template("cj_frontend_source_set") {
       "interfaces/cj_ffi/cj_if_else_ffi.cpp",
       # "interfaces/cj_ffi/cj_image_animator_ffi.cpp",
       "interfaces/cj_ffi/cj_image_ffi.cpp",   # [TODO] support pixelMap
-      # "interfaces/cj_ffi/cj_image_span_ffi.cpp",
+      "interfaces/cj_ffi/cj_image_span_ffi.cpp",  # [TODO] support pixelMap
       "interfaces/cj_ffi/cj_interactable_view_ffi.cpp", # [TODO] support pixelMap
       "interfaces/cj_ffi/cj_lazy_foreach_ffi.cpp",
       # "interfaces/cj_ffi/cj_line_ffi.cpp",
@@ -134,7 +134,7 @@ template("cj_frontend_source_set") {
       # "interfaces/cj_ffi/cj_panel_ffi.cpp",
       # "interfaces/cj_ffi/cj_path_ffi.cpp",
       # "interfaces/cj_ffi/cj_pattern_lock.cpp",
-      # "interfaces/cj_ffi/cj_pixel_unit_convert_ffi.cpp",
+      "interfaces/cj_ffi/cj_pixel_unit_convert_ffi.cpp",
       # "interfaces/cj_ffi/cj_polygon_ffi.cpp",
       # "interfaces/cj_ffi/cj_polyline_ffi.cpp",
       # "interfaces/cj_ffi/cj_progress_ffi.cpp",
@@ -179,7 +179,7 @@ template("cj_frontend_source_set") {
       # "interfaces/cj_ffi/concurrency/cj_concurrency_ffi.cpp",
       # "interfaces/cj_ffi/font/cj_font_ffi.cpp",
       # "interfaces/cj_ffi/measure/cj_measure_ffi.cpp",
-      # "interfaces/cj_ffi/prompt/cj_prompt_ffi.cpp",
+      "interfaces/cj_ffi/prompt/cj_prompt_ffi.cpp",
       "interfaces/cj_ffi/router/cj_router_ffi.cpp",
       "interfaces/cj_ffi/state_manage/cj_environment.cpp",
       # "interfaces/cj_ffi/state_manage/cj_persistent_storage_ffi.cpp",
