@@ -30,7 +30,32 @@ if (product_name == "ohos-sdk") {
   }
 } else if (product_name == "keels") {
   group("arkui_targets") {
-    deps = [ "//build/build_plugins/sdk:arkui_cross_sdk" ]
+    deps = [
+      "//foundation/arkui/ace_engine/adapter/android/build:libkeels_android(//build/build_plugins/toolchain/aosp:aosp_clang_x86_64)",
+      "//foundation/arkui/ace_engine/adapter/android/build:libkeels_android(//build/build_plugins/toolchain/aosp:aosp_clang_arm_release)",
+      "//foundation/arkui/ace_engine/adapter/android/build:libkeels_android(//build/build_plugins/toolchain/aosp:aosp_clang_arm64_release)",
+      "//foundation/arkui/ace_engine/adapter/android/build:ace_android_adapter_java(//build/build_plugins/toolchain/aosp:aosp_clang_x86_64)",
+      "//foundation/arkui/ace_engine/adapter/android/build:ace_android_adapter_java(//build/build_plugins/toolchain/aosp:aosp_clang_arm_release)",
+      "//foundation/arkui/ace_engine/adapter/android/build:ace_android_adapter_java(//build/build_plugins/toolchain/aosp:aosp_clang_arm64_release)",
+      "//third_party/libxml2:libxml2(//build/build_plugins/toolchain/aosp:aosp_clang_x86_64)",
+      "//third_party/libxml2:libxml2(//build/build_plugins/toolchain/aosp:aosp_clang_arm_release)",
+      "//third_party/libxml2:libxml2(//build/build_plugins/toolchain/aosp:aosp_clang_arm64_release)",
+      "//third_party/zlib:shared_libz(//build/build_plugins/toolchain/aosp:aosp_clang_x86_64)",
+      "//third_party/zlib:shared_libz(//build/build_plugins/toolchain/aosp:aosp_clang_arm_release)",
+      "//third_party/zlib:shared_libz(//build/build_plugins/toolchain/aosp:aosp_clang_arm64_release)",
+      "//third_party/openssl:libssl_shared(//build/build_plugins/toolchain/aosp:aosp_clang_x86_64)",
+      "//third_party/openssl:libssl_shared(//build/build_plugins/toolchain/aosp:aosp_clang_arm_release)",
+      "//third_party/openssl:libssl_shared(//build/build_plugins/toolchain/aosp:aosp_clang_arm64_release)",
+      "//third_party/openssl:libcrypto_shared(//build/build_plugins/toolchain/aosp:aosp_clang_x86_64)",
+      "//third_party/openssl:libcrypto_shared(//build/build_plugins/toolchain/aosp:aosp_clang_arm_release)",
+      "//third_party/openssl:libcrypto_shared(//build/build_plugins/toolchain/aosp:aosp_clang_arm64_release)",
+      "//third_party/nghttp2/lib:libnghttp2_shared(//build/build_plugins/toolchain/aosp:aosp_clang_x86_64)",
+      "//third_party/nghttp2/lib:libnghttp2_shared(//build/build_plugins/toolchain/aosp:aosp_clang_arm_release)",
+      "//third_party/nghttp2/lib:libnghttp2_shared(//build/build_plugins/toolchain/aosp:aosp_clang_arm64_release)",
+      "//third_party/curl:curl_shared(//build/build_plugins/toolchain/aosp:aosp_clang_x86_64)",
+      "//third_party/curl:curl_shared(//build/build_plugins/toolchain/aosp:aosp_clang_arm_release)",
+      "//third_party/curl:curl_shared(//build/build_plugins/toolchain/aosp:aosp_clang_arm64_release)",
+    ]
   }
 } else {
   group("make_all") {
