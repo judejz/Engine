@@ -74,7 +74,7 @@ def generate_ndk_docs(options, html_output_dir: str):
                 return
             os.chdir(options.working_dir)
 
-            doxygen_path = distutils.spawn.find_executable('doxygen')
+            doxygen_path = shutil.which('doxygen')
             if doxygen_path is None:
                 print(
                     "Warning: Failed to find doxygen, please install doxygen with \"sudo apt-get install doxygen\" on Ubuntu"
