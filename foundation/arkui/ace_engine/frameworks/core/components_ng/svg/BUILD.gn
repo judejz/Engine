@@ -17,6 +17,7 @@ import("//build/components_config.gni")
 
 build_component_ng("svg_ng") {
   sources = [
+    "//foundation/arkui/ace_engine/frameworks/core/components/svg/svg_transform.cpp",
     "parse/svg_animation.cpp",
     "parse/svg_attributes_parser.cpp",
     "parse/svg_circle.cpp",

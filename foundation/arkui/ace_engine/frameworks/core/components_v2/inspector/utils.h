@@ -20,6 +20,7 @@
 #include <vector>
 
 #include "base/utils/linear_map.h"
+#include "base/geometry/axis.h"
 #include "core/components/common/layout/align_declaration.h"
 #include "core/components/common/layout/constants.h"
 #include "core/components/common/properties/text_style.h"

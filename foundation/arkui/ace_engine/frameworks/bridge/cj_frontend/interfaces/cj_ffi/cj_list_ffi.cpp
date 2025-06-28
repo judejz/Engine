@@ -441,7 +441,7 @@ void FfiOHOSAceFrameworkListSetOnItemDragStartCallback(void (*callback)(CJPositi
         int32_t itemIndex_ = itemIndexVal;
         ViewStackModel::GetInstance()->NewScope();
         {
-            PipelineContext::SetCallBackNode(node);
+            NG::PipelineContext::SetCallBackNode(node);
             ffiCallback(itemDragInfo_, itemIndex_);
         }
         return ViewStackModel::GetInstance()->Finish();
@@ -467,7 +467,7 @@ void FfiOHOSAceFrameworkListOnItemDragStartWithBack(
         std::function<void(void)> builderFunc = CJLambda::Create(ret.builder);
         ViewStackModel::GetInstance()->NewScope();
         {
-            PipelineContext::SetCallBackNode(node);
+            NG::PipelineContext::SetCallBackNode(node);
             builderFunc();
         }
         return ViewStackModel::GetInstance()->Finish();
@@ -480,7 +480,7 @@ void FfiOHOSAceFrameworkListSetOnItemDragEnterCallback(void (*callback)(CJPositi
     WeakPtr<NG::FrameNode> frameNode = AceType::WeakClaim(NG::ViewStackProcessor::GetInstance()->GetMainFrameNode());
     auto lambda = [ffiCallback = CJLambda::Create(callback), node = frameNode](const ItemDragInfo& itemInfo) -> void {
         CJPosition itemDragInfo_ { itemInfo.GetX(), itemInfo.GetY() };
-        PipelineContext::SetCallBackNode(node);
+        NG::PipelineContext::SetCallBackNode(node);
         ffiCallback(itemDragInfo_);
     };
     ListModel::GetInstance()->SetOnItemDragEnter(std::move(lambda));

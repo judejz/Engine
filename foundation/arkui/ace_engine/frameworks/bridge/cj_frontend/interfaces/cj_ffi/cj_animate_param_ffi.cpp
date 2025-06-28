@@ -81,7 +81,7 @@ void ParseCjAnimation(NativeAnimateParam animationValue, AnimationOption& result
             AceType::WeakClaim(NG::ViewStackProcessor::GetInstance()->GetMainFrameNode());
         auto onFinishEvent = [node = frameNode, id, cjCallback = CJLambda::Create(animationValue.onFinish.value)]() {
             ContainerScope scope(id);
-            auto pipelineContext = PipelineContext::GetCurrentContextSafely();
+            auto pipelineContext = NG::PipelineContext::GetCurrentContextSafely();
             CHECK_NULL_VOID(pipelineContext);
             pipelineContext->UpdateCurrentActiveNode(node);
             cjCallback();

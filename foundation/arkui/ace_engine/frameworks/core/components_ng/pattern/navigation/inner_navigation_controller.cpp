@@ -124,7 +124,7 @@ void InnerNavigationController::PushInPIP(int32_t handle)
     }
 
     navigationStack->ReOrderCache(cacheNode->first, cacheNode->second);
-    auto context = PipelineContext::GetCurrentContext();
+    auto context = NG::PipelineContext::GetCurrentContext();
     CHECK_NULL_VOID(context);
 
     auto nodePairs = navigationStack->GetAllNavDestinationNodes();

@@ -20,9 +20,10 @@
 #include "include/utils/SkParsePath.h"
 
 #include "base/utils/utils.h"
+#include "bridge/common/dom/dom_type.h"
 #include "core/common/ace_application_info.h"
 #include "core/components/common/painter/rosen_svg_painter.h"
-#include "core/components/common/properties/decoration.h"
+#include "core/components/svg/svg_transform.h"
 #include "core/components_ng/render/drawing.h"
 #include "core/components_ng/svg/parse/svg_animation.h"
 #include "core/components_ng/svg/parse/svg_attributes_parser.h"

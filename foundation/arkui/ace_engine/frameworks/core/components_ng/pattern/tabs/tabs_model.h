@@ -31,7 +31,7 @@
 #include "core/components_ng/pattern/swiper/swiper_model.h"
 #include "core/components_ng/pattern/tabs/tab_content_transition_proxy.h"
 #include "core/event/ace_events.h"
-#include "core/pipeline/pipeline_context.h"
+#include "core/pipeline_ng/pipeline_context.h"
 
 namespace OHOS::Ace {
 enum class LayoutStyle {
@@ -50,7 +50,7 @@ struct TabsItemDivider final {
     bool isNull = false;
     TabsItemDivider()
     {
-        auto pipelineContext = PipelineContext::GetCurrentContext();
+        auto pipelineContext = NG::PipelineContext::GetCurrentContext();
         if (!pipelineContext) {
             return;
         }
@@ -76,7 +76,7 @@ struct BarGridColumnOptions final {
 
     BarGridColumnOptions()
     {
-        auto pipelineContext = PipelineContext::GetCurrentContext();
+        auto pipelineContext = NG::PipelineContext::GetCurrentContext();
         if (!pipelineContext) {
             return;
         }

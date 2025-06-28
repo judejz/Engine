@@ -31,7 +31,6 @@
 #include "core/event/rotation_event.h"
 #include "core/event/touch_event.h"
 #include "core/focus/focus_node.h"
-#include "core/gestures/gesture_referee.h"
 
 namespace OHOS::Ace {
 namespace NG {
@@ -39,10 +38,7 @@ class FrameNode;
 class SelectOverlayManager;
 class ResponseCtrl;
 } // namespace NG
-class RenderNode;
-class Element;
 class TextOverlayManager;
-using MouseHoverTestList = std::list<WeakPtr<RenderNode>>;
 using OutOfRectGetRectCallback = std::function<void(std::vector<Rect>&)>;
 using OutOfRectTouchCallback = std::function<void(void)>;
 using OutOfRectMouseCallback = std::function<void(void)>;
@@ -70,18 +66,12 @@ class EventManager : public virtual AceType {
 public:
     EventManager();
     ~EventManager() override = default;
-    // After the touch down event is triggered, the touch test is performed to collect the corresponding
-    // touch event target list.
-    void TouchTest(const TouchEvent& touchPoint, const RefPtr<RenderNode>& renderNode, TouchRestrict& touchRestrict,
-        const Offset& offset = Offset(), float viewScale = 1.0f, bool needAppend = false);
 
     void TouchTest(const TouchEvent& touchPoint, const RefPtr<NG::FrameNode>& frameNode, TouchRestrict& touchRestrict,
         const Offset& offset = Offset(), float viewScale = 1.0f, bool needAppend = false);
 
     bool PostEventTouchTest(
         const TouchEvent& touchPoint, const RefPtr<NG::UINode>& uiNode, TouchRestrict& touchRestrict);
-
-    void TouchTest(const AxisEvent& event, const RefPtr<RenderNode>& renderNode, TouchRestrict& touchRestrict);
 
     void TouchTest(const AxisEvent& event, const RefPtr<NG::FrameNode>& frameNode, TouchRestrict& touchRestrict);
 
@@ -105,16 +95,10 @@ public:
     bool DispatchKeyEventNG(const KeyEvent& event, const RefPtr<NG::FrameNode>& focusNode);
     bool DispatchTabIndexEventNG(const KeyEvent& event, const RefPtr<NG::FrameNode>& mainView);
 
-    // Distribute the rotation event to the corresponding render tree or requested render node. If the render is not
-    // processed, return false and the platform will handle it.
-    static bool DispatchRotationEvent(
-        const RotationEvent& event, const RefPtr<RenderNode>& renderNode, const RefPtr<RenderNode>& requestFocusNode);
-
     // If current focus node is Web, will skip some events processing.
     static bool IsSkipEventNode(const RefPtr<NG::FrameNode>& focusNode);
 
     // mouse event target list.
-    void MouseTest(const MouseEvent& touchPoint, const RefPtr<RenderNode>& renderNode);
     bool DispatchMouseEvent(const MouseEvent& event);
     void DispatchMouseHoverAnimation(const MouseEvent& event);
     bool DispatchMouseHoverEvent(const MouseEvent& event);
@@ -131,9 +115,6 @@ public:
     void DispatchHoverEffectEvent(const MouseEvent& event);
     void DispatchAccessibilityHoverEventNG(const TouchEvent& event);
 
-    void AxisTest(const AxisEvent& event, const RefPtr<RenderNode>& renderNode);
-    bool DispatchAxisEvent(const AxisEvent& event);
-
     void AxisTest(const AxisEvent& event, const RefPtr<NG::FrameNode>& frameNode);
     bool DispatchAxisEventNG(const AxisEvent& event);
 
@@ -146,7 +127,6 @@ public:
     {
         return instanceId_;
     }
-    void HandleGlobalEvent(const TouchEvent& touchPoint, const RefPtr<TextOverlayManager>& textOverlayManager);
     void HandleGlobalEventNG(const TouchEvent& touchPoint, const RefPtr<NG::SelectOverlayManager>& selectOverlayManager,
         const NG::OffsetF& rootOffset);
 
@@ -158,11 +138,6 @@ public:
         const KeyEvent& event, const RefPtr<FocusNode>& focusNode, const RefPtr<FocusGroup>& curPage);
 
     void HandleOutOfRectCallback(const Point& point, std::vector<RectCallback>& rectCallbackList);
-
-    RefPtr<GestureReferee> GetGestureReferee()
-    {
-        return referee_;
-    }
 
     RefPtr<NG::GestureReferee> GetGestureRefereeNG(const RefPtr<NG::NGGestureRecognizer>& recognizer)
     {
@@ -312,11 +287,6 @@ private:
     WeakPtr<NG::FrameNode> lastHoverNode_;
     WeakPtr<NG::FrameNode> currHoverNode_;
     std::unordered_map<size_t, TouchTestResult> axisTouchTestResults_;
-    MouseHoverTestList mouseHoverTestResults_;
-    MouseHoverTestList mouseHoverTestResultsPre_;
-    WeakPtr<RenderNode> mouseHoverNodePre_;
-    WeakPtr<RenderNode> mouseHoverNode_;
-    WeakPtr<RenderNode> axisNode_;
     int32_t instanceId_ = 0;
     uint32_t lastHoverDispatchLength_ = 0;
     uint32_t lastAccessibilityHoverDispatchLength_ = 0;
@@ -324,7 +294,6 @@ private:
     bool isDragging_ = false;
     bool isLastMoveBeforeUp_ = false;
     bool isKeyConsumed_ = false;
-    RefPtr<GestureReferee> referee_;
     RefPtr<NG::GestureReferee> refereeNG_;
     RefPtr<NG::GestureReferee> postEventRefereeNG_;
     std::list<WeakPtr<NG::FrameNode>> keyboardShortcutNode_;

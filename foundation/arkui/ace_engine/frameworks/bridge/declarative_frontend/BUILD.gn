@@ -41,10 +41,6 @@ template("declarative_js_engine") {
     }
 
     sources = [
-      "view_stack_processor.cpp",
-
-      # ark_theme
-      "ark_theme/theme_apply/js_with_theme.cpp",
     ]
 
     external_deps = [ "graphic_2d:drawing_napi_impl" ]

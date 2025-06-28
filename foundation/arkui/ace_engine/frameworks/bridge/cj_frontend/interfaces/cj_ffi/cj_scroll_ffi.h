@@ -21,6 +21,7 @@
 #include "bridge/cj_frontend/interfaces/cj_ffi/cj_common_ffi.h"
 #include "bridge/cj_frontend/interfaces/cj_ffi/cj_macro.h"
 #include "core/components/scroll/scroll_controller_base.h"
+#include "core/components/scroll_bar/scroll_proxy.h"
 #include "core/components_ng/pattern/scroll_bar/proxy/scroll_bar_proxy.h"
 
 using VectorInt32Ptr = void*;

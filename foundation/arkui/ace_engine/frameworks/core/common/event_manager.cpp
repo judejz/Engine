@@ -33,9 +33,6 @@
 #include "core/event/ace_events.h"
 #include "core/event/key_event.h"
 #include "core/event/touch_event.h"
-#include "core/gestures/gesture_referee.h"
-#include "core/pipeline/base/element.h"
-#include "core/pipeline/base/render_node.h"
 
 namespace OHOS::Ace {
 constexpr uint8_t KEYS_MAX_VALUE = 3;
@@ -48,34 +45,6 @@ enum CtrlKeysBit : uint8_t {
     SHIFT = 2,
     ALT = 4,
 };
-
-void EventManager::TouchTest(const TouchEvent& touchPoint, const RefPtr<RenderNode>& renderNode,
-    TouchRestrict& touchRestrict, const Offset& offset, float viewScale, bool needAppend)
-{
-    ContainerScope scope(instanceId_);
-
-    ACE_FUNCTION_TRACE();
-    CHECK_NULL_VOID(renderNode);
-    // first clean.
-    referee_->CleanGestureScope(touchPoint.id);
-    // collect
-    TouchTestResult hitTestResult;
-    const Point point { touchPoint.x, touchPoint.y, touchPoint.sourceType };
-    // For root node, the parent local point is the same as global point.
-    renderNode->TouchTest(point, point, touchRestrict, hitTestResult);
-    if (needAppend) {
-#ifdef OHOS_STANDARD_SYSTEM
-        for (auto entry = hitTestResult.begin(); entry != hitTestResult.end(); ++entry) {
-            if ((*entry)) {
-                (*entry)->SetSubPipelineGlobalOffset(offset, viewScale);
-            }
-        }
-#endif
-        TouchTestResult prevHitTestResult = touchTestResults_[touchPoint.id];
-        hitTestResult.splice(hitTestResult.end(), prevHitTestResult);
-    }
-    touchTestResults_[touchPoint.id] = std::move(hitTestResult);
-}
 
 void EventManager::TouchTest(const TouchEvent& touchPoint, const RefPtr<NG::FrameNode>& frameNode,
     TouchRestrict& touchRestrict, const Offset& offset, float viewScale, bool needAppend)
@@ -407,38 +376,6 @@ bool EventManager::HasDifferentDirectionGesture()
     return (verticalFlag | horizontalFlag) == 0x3;
 }
 
-void EventManager::HandleGlobalEvent(const TouchEvent& touchPoint, const RefPtr<TextOverlayManager>& textOverlayManager)
-{
-    if (touchPoint.type != TouchType::DOWN) {
-        return;
-    }
-    auto coordinateOffset = textOverlayManager->GetCoordinateOffset();
-    const Point point { touchPoint.x - coordinateOffset.GetX(), touchPoint.y - coordinateOffset.GetY(),
-        touchPoint.sourceType };
-    CHECK_NULL_VOID(textOverlayManager);
-    auto textOverlayBase = textOverlayManager->GetTextOverlayBase();
-    CHECK_NULL_VOID(textOverlayBase);
-    auto targetNode = textOverlayManager->GetTargetNode();
-    CHECK_NULL_VOID(targetNode);
-    for (auto& rect : textOverlayManager->GetTextOverlayRect()) {
-        if (rect.IsInRegion(point)) {
-            inSelectedRect_ = true;
-        }
-    }
-    for (auto& rect : textOverlayBase->GetSelectedRect()) {
-        if (rect.IsInRegion(point)) {
-            inSelectedRect_ = true;
-        }
-    }
-    if (!inSelectedRect_) {
-        textOverlayManager->PopTextOverlay();
-        textOverlayBase->ChangeSelection(0, 0);
-        textOverlayBase->MarkIsOverlayShowed(false);
-        targetNode->MarkNeedRender();
-    }
-    inSelectedRect_ = false;
-}
-
 void EventManager::HandleGlobalEventNG(const TouchEvent& touchPoint,
     const RefPtr<NG::SelectOverlayManager>& selectOverlayManager, const NG::OffsetF& rootOffset)
 {
@@ -527,20 +464,6 @@ void EventManager::HandleOutOfRectCallback(const Point& point, std::vector<RectC
         }
         iter = rectCallbackList.erase(iter);
     }
-}
-
-void EventManager::TouchTest(const AxisEvent& event, const RefPtr<RenderNode>& renderNode, TouchRestrict& touchRestrict)
-{
-    ContainerScope scope(instanceId_);
-
-    ACE_FUNCTION_TRACE();
-    CHECK_NULL_VOID(renderNode);
-    // collect
-    const Point point { event.x, event.y, event.sourceType };
-    // For root node, the parent local point is the same as global point.
-    TouchTestResult hitTestResult;
-    renderNode->TouchTest(point, point, touchRestrict, hitTestResult);
-    axisTouchTestResults_[event.id] = std::move(hitTestResult);
 }
 
 void EventManager::FlushTouchEventsBegin(const std::list<TouchEvent>& touchEvents)
@@ -716,7 +639,6 @@ bool EventManager::DispatchTouchEvent(const TouchEvent& event)
     CheckUpEvent(event);
     if (point.type == TouchType::UP || point.type == TouchType::CANCEL) {
         refereeNG_->CleanGestureScope(point.id);
-        referee_->CleanGestureScope(point.id);
         touchTestResults_.erase(point.id);
         if (touchTestResults_.empty()) {
             refereeNG_->CleanRedundanceScope();
@@ -732,7 +654,6 @@ bool EventManager::DispatchTouchEvent(const TouchEvent& event)
 void EventManager::ClearTouchTestTargetForPenStylus(TouchEvent& touchEvent)
 {
     refereeNG_->CleanGestureScope(touchEvent.id);
-    referee_->CleanGestureScope(touchEvent.id);
     touchTestResults_.erase(touchEvent.id);
     touchEvent.isMocked = true;
     touchEvent.type = TouchType::CANCEL;
@@ -753,7 +674,6 @@ void EventManager::CleanRecognizersForDragBegin(TouchEvent& touchEvent)
         }
         DispatchTouchEventToTouchTestResult(touchEvent, iter.second, true);
         refereeNG_->CleanGestureScope(touchEvent.id);
-        referee_->CleanGestureScope(touchEvent.id);
     }
     downFingerIds_.erase(touchEvent.id);
     touchTestResults_.clear();
@@ -933,105 +853,6 @@ bool EventManager::DispatchKeyEventNG(const KeyEvent& event, const RefPtr<NG::Fr
             event.code, event.action);
     }
     return isKeyConsumed_;
-}
-
-void EventManager::MouseTest(const MouseEvent& event, const RefPtr<RenderNode>& renderNode)
-{
-    CHECK_NULL_VOID(renderNode);
-    const Point point { event.x, event.y };
-    MouseHoverTestList hitTestResult;
-    WeakPtr<RenderNode> hoverNode = nullptr;
-    renderNode->MouseDetect(point, point, hitTestResult, hoverNode);
-
-    if (event.action == MouseAction::WINDOW_LEAVE) {
-        mouseHoverTestResultsPre_ = std::move(mouseHoverTestResults_);
-        mouseHoverTestResults_.clear();
-    } else if (event.action == MouseAction::WINDOW_ENTER) {
-        mouseHoverTestResultsPre_.clear();
-        mouseHoverTestResults_ = std::move(hitTestResult);
-    } else {
-        mouseHoverTestResultsPre_ = std::move(mouseHoverTestResults_);
-        mouseHoverTestResults_ = std::move(hitTestResult);
-    }
-    mouseHoverNodePre_ = mouseHoverNode_;
-    mouseHoverNode_ = hoverNode;
-    LOGI("MouseDetect hit test last/new result size = %{public}zu/%{public}zu", mouseHoverTestResultsPre_.size(),
-        mouseHoverTestResults_.size());
-}
-
-bool EventManager::DispatchMouseEvent(const MouseEvent& event)
-{
-    if (event.action == MouseAction::PRESS || event.action == MouseAction::RELEASE ||
-        event.action == MouseAction::MOVE) {
-        for (const auto& wp : mouseHoverTestResults_) {
-            auto hoverNode = wp.Upgrade();
-            if (hoverNode) {
-                if (hoverNode->HandleMouseEvent(event)) {
-                    LOGI("Do HandleMouseEvent. Dispatch node: %{public}s", AceType::TypeName(hoverNode));
-                    break;
-                }
-            }
-        }
-        return true;
-    }
-    return false;
-}
-
-void EventManager::DispatchMouseHoverAnimation(const MouseEvent& event)
-{
-    auto hoverNodeCur = mouseHoverNode_.Upgrade();
-    auto hoverNodePre = mouseHoverNodePre_.Upgrade();
-    if (event.action == MouseAction::PRESS) {
-        if (hoverNodeCur) {
-            hoverNodeCur->AnimateMouseHoverExit();
-        }
-    } else if (event.action == MouseAction::RELEASE) {
-        if (hoverNodeCur) {
-            hoverNodeCur->AnimateMouseHoverEnter();
-        }
-    } else if (event.button == MouseButton::NONE_BUTTON && event.action == MouseAction::MOVE) {
-        if (hoverNodeCur != hoverNodePre) {
-            if (hoverNodeCur) {
-                hoverNodeCur->AnimateMouseHoverEnter();
-            }
-            if (hoverNodePre) {
-                hoverNodePre->AnimateMouseHoverExit();
-            }
-        }
-    } else if (event.action == MouseAction::WINDOW_ENTER) {
-        if (hoverNodeCur) {
-            hoverNodeCur->AnimateMouseHoverEnter();
-        }
-    } else if (event.action == MouseAction::WINDOW_LEAVE) {
-        if (hoverNodeCur) {
-            hoverNodeCur->AnimateMouseHoverExit();
-        }
-    }
-}
-
-bool EventManager::DispatchMouseHoverEvent(const MouseEvent& event)
-{
-    for (const auto& wp : mouseHoverTestResultsPre_) {
-        // get all previous hover nodes while it's not in current hover nodes. Those nodes exit hover
-        auto it = std::find(mouseHoverTestResults_.begin(), mouseHoverTestResults_.end(), wp);
-        if (it == mouseHoverTestResults_.end()) {
-            auto hoverNode = wp.Upgrade();
-            if (hoverNode) {
-                hoverNode->HandleMouseHoverEvent(MouseState::NONE);
-            }
-        }
-    }
-    for (const auto& wp : mouseHoverTestResults_) {
-        // get all current hover nodes while it's not in previous hover nodes. Those nodes are new hover
-        auto it = std::find(mouseHoverTestResultsPre_.begin(), mouseHoverTestResultsPre_.end(), wp);
-        if (it == mouseHoverTestResultsPre_.end()) {
-            auto hoverNode = wp.Upgrade();
-            if (hoverNode) {
-                hoverNode->HandleMouseHoverEvent(MouseState::HOVER);
-            }
-        }
-    }
-    return true;
 }
 
 void EventManager::LogPrintMouseTest()
@@ -1382,25 +1203,6 @@ void EventManager::DispatchAccessibilityHoverEventNG(const TouchEvent& event)
     }
 }
 
-void EventManager::AxisTest(const AxisEvent& event, const RefPtr<RenderNode>& renderNode)
-{
-    CHECK_NULL_VOID(renderNode);
-    const Point point { event.x, event.y };
-    WeakPtr<RenderNode> axisNode = nullptr;
-    renderNode->AxisDetect(point, point, axisNode, event.GetDirection());
-    axisNode_ = axisNode;
-    LOGI("Current axis node is %{public}s", AceType::TypeName(axisNode_.Upgrade()));
-}
-
-bool EventManager::DispatchAxisEvent(const AxisEvent& event)
-{
-    auto responseNode = axisNode_.Upgrade();
-    if (responseNode) {
-        responseNode->HandleAxisEvent(event);
-    }
-    return true;
-}
-
 void EventManager::AxisTest(const AxisEvent& event, const RefPtr<NG::FrameNode>& frameNode)
 {
     CHECK_NULL_VOID(frameNode);
@@ -1422,17 +1224,6 @@ bool EventManager::DispatchAxisEventNG(const AxisEvent& event)
     }
     axisTestResults_.clear();
     return true;
-}
-
-bool EventManager::DispatchRotationEvent(
-    const RotationEvent& event, const RefPtr<RenderNode>& renderNode, const RefPtr<RenderNode>& requestFocusNode)
-{
-    CHECK_NULL_RETURN(renderNode, false);
-    if (requestFocusNode && renderNode->RotationMatchTest(requestFocusNode)) {
-        return requestFocusNode->RotationTestForward(event);
-    } else {
-        return renderNode->RotationTest(event);
-    }
 }
 
 bool EventManager::IsSkipEventNode(const RefPtr<NG::FrameNode>& focusNode)
@@ -1849,55 +1640,7 @@ EventManager::EventManager()
 {
     refereeNG_ = AceType::MakeRefPtr<NG::GestureReferee>();
     postEventRefereeNG_ = AceType::MakeRefPtr<NG::GestureReferee>();
-    referee_ = AceType::MakeRefPtr<GestureReferee>();
     responseCtrl_ = AceType::MakeRefPtr<NG::ResponseCtrl>();
-
-    auto callback = [weak = WeakClaim(this)](size_t touchId) -> bool {
-        auto eventManager = weak.Upgrade();
-        CHECK_NULL_RETURN(eventManager, false);
-        auto refereeNG = eventManager->refereeNG_;
-        CHECK_NULL_RETURN(refereeNG, false);
-        return refereeNG->HasGestureAccepted(touchId);
-    };
-    referee_->SetQueryStateFunc(std::move(callback));
-
-    auto cleanReferee = [weak = WeakClaim(this)](size_t touchId) -> void {
-        auto eventManager = weak.Upgrade();
-        CHECK_NULL_VOID(eventManager);
-        auto referee = eventManager->referee_;
-        CHECK_NULL_VOID(referee);
-        auto gestureScope = referee->GetGestureScope();
-        const auto iter = gestureScope.find(touchId);
-        if (iter == gestureScope.end()) {
-            return;
-        }
-
-        auto highRecognizers = iter->second.GetHighRecognizers();
-        auto lowRecognizers = iter->second.GetLowRecognizers();
-        auto parallelRecognizers = iter->second.GetParallelRecognizers();
-
-        for (const auto& weak : highRecognizers) {
-            auto gesture = weak.Upgrade();
-            if (gesture) {
-                gesture->OnRejected(touchId);
-            }
-        }
-
-        for (const auto& weak : lowRecognizers) {
-            auto gesture = weak.Upgrade();
-            if (gesture) {
-                gesture->OnRejected(touchId);
-            }
-        }
-
-        for (const auto& weak : parallelRecognizers) {
-            auto gesture = weak.Upgrade();
-            if (gesture) {
-                gesture->OnRejected(touchId);
-            }
-        }
-    };
-    refereeNG_->SetQueryStateFunc(std::move(cleanReferee));
 }
 
 void EventManager::DumpEvent() const

@@ -43,8 +43,6 @@ public:
 
     NG::RectF GetRect() override;
 
-    void ShowMenu(const RefPtr<Component>& newComponent) override {}
-
     void ShowMenuNG(const RefPtr<NG::FrameNode> menuNode, int32_t targetId, const NG::OffsetF& offset);
 
     void ShowMenuNG(const RefPtr<NG::FrameNode> menuNode, const NG::MenuParam& menuParam,
@@ -75,8 +73,6 @@ public:
     {
         return false;
     }
-
-    void ShowPopup(const RefPtr<Component>& newComponent, bool disableTouchEvent = true) override {}
 
     void ShowPopupNG(int32_t targetId, const NG::PopupInfo& popupInfo,
         const std::function<void(int32_t)>&& onWillDismiss = nullptr, bool interactiveDismiss = true) override;

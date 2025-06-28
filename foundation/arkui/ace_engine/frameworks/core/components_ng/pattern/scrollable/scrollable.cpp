@@ -27,6 +27,7 @@
 #include "core/common/container.h"
 #include "core/common/layout_inspector.h"
 #include "core/event/ace_events.h"
+#include "core/pipeline/pipeline_base.h"
 #include "core/pipeline_ng/pipeline_context.h"
 
 namespace OHOS::Ace::NG {
@@ -567,7 +568,7 @@ void Scrollable::StartScrollAnimation(float mainPosition, float correctVelocity)
 void Scrollable::SetDelayedTask()
 {
     SetContinuousDragStatus(true);
-    auto context = OHOS::Ace::PipelineContext::GetCurrentContext();
+    auto context = OHOS::Ace::PipelineBase::GetCurrentContext();
     CHECK_NULL_VOID(context);
     auto taskExecutor = SingleTaskExecutor::Make(context->GetTaskExecutor(), TaskExecutor::TaskType::UI);
     task_.Reset([weak = WeakClaim(this)] {
@@ -955,7 +956,7 @@ void Scrollable::ProcessScrollMotionStop(bool stopFriction)
 void Scrollable::ProcessSpringMotion(double position)
 {
     TAG_LOGD(AceLogTag::ACE_SCROLLABLE, "Current Pos is %{public}f, position is %{public}f", currentPos_, position);
-    auto context = OHOS::Ace::PipelineContext::GetCurrentContext();
+    auto context = OHOS::Ace::PipelineBase::GetCurrentContext();
     CHECK_NULL_VOID(context);
     uint64_t currentVsync = context->GetVsyncTime();
     uint64_t diff = currentVsync - lastVsyncTime_;
@@ -1135,7 +1136,7 @@ RefPtr<NodeAnimatablePropertyFloat> Scrollable::GetFrictionProperty()
         if (NearEqual(scroll->finalPosition_, position, 1.0)) {
             scroll->StopFrictionAnimation();
         }
-        auto context = OHOS::Ace::PipelineContext::GetCurrentContext();
+        auto context = OHOS::Ace::PipelineBase::GetCurrentContext();
         CHECK_NULL_VOID(context);
         uint64_t currentVsync = context->GetVsyncTime();
         uint64_t diff = currentVsync - scroll->lastVsyncTime_;
@@ -1189,7 +1190,7 @@ RefPtr<NodeAnimatablePropertyFloat> Scrollable::GetSnapProperty()
         if (scroll->isSnapScrollAnimationStop_ && scroll->isSnapAnimationStop_) {
             return;
         }
-        auto context = OHOS::Ace::PipelineContext::GetCurrentContext();
+        auto context = OHOS::Ace::PipelineBase::GetCurrentContext();
         CHECK_NULL_VOID(context);
         uint64_t currentVsync = context->GetVsyncTime();
         uint64_t diff = currentVsync - scroll->lastVsyncTime_;

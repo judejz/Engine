@@ -19,7 +19,7 @@
 #include "core/animation/scheduler.h"
 #include "core/animation/spring_motion.h"
 #include "core/animation/spring_node.h"
-#include "core/pipeline/pipeline_context.h"
+#include "core/pipeline/pipeline_base.h"
 
 namespace OHOS::Ace {
 

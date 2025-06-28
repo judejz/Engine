@@ -15,6 +15,7 @@
 
 #include "image_object.h"
 
+#include "utils/data.h"
 #ifdef USE_ROSEN_DRAWING
 #include "drawing/engine_adapter/skia_adapter/skia_data.h"
 #endif

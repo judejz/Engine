@@ -18,35 +18,6 @@
 namespace OHOS::Ace::V2 {
 // common attrs
 // dimension
-const char ATTRS_COMMON_WIDTH[] = "width";
-const char ATTRS_COMMON_HEIGHT[] = "height";
-const char ATTRS_COMMON_PADDING[] = "padding";
-const char ATTRS_COMMON_MARGIN[] = "margin";
-const char ATTRS_COMMON_LAYOUT_PRIORITY[] = "layoutPriority";
-const char ATTRS_COMMON_LAYOUT_WEIGHT[] = "layoutWeight";
-// position
-const char ATTRS_COMMON_ALIGN[] = "align";
-const char ATTRS_COMMON_DIRECTION[] = "direction";
-const char ATTRS_COMMON_POSITION[] = "position";
-const char ATTRS_COMMON_OFFSET[] = "margin";
-const char ATTRS_COMMON_USE_ALIGN[] = "useAlign";
-// layout
-const char ATTRS_COMMON_RELATE_PARENT[] = "relateParent";
-const char ATTRS_COMMON_ASPECT_RATIO[] = "aspectRatio";
-const char ATTRS_COMMON_DISPLAY_PRIORITY[] = "displayPriority";
-// border
-const char ATTRS_COMMON_BORDER[] = "border";
-// background
-const char ATTRS_COMMON_BACKGROUND_COLOR[] = "backgroundColor";
-// opacity
-const char ATTRS_COMMON_OPACITY[] = "opacity";
-// visibility
-const char ATTRS_COMMON_VISIBILITY[] = "visibility";
-// enable
-const char ATTRS_COMMON_ENABLE[] = "enable";
-// zindex
-const char ATTRS_COMMON_ZINDEX[] = "zIndex";
-
 // root view
 const char ROOT_ETS_TAG[] = "root";
 // stage view

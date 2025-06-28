@@ -39,8 +39,8 @@ public:
     void SetType(const int value) override;
     void SetStateEffect(const bool stateEffect) override;
     void SetLabelStyle(ButtonParameters& buttonParameters) override;
-    void CreateWithLabel(const CreateWithPara& para, std::list<RefPtr<Component>>& buttonChildren) override;
-    void Create(const CreateWithPara& para, std::list<RefPtr<Component>>& buttonChildren) override;
+    void CreateWithLabel(const CreateWithPara& para) override;
+    void Create(const CreateWithPara& para) override;
     void CreateWithChild(const CreateWithPara& para) override;
     void Padding(const PaddingProperty& paddingNew, const Edge& paddingOld) override;
     void OnClick(GestureEventFunc&& tapEventFunc, ClickEventFunc&& clickEventFunc) override;
