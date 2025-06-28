@@ -157,12 +157,9 @@ public:
         theme->disappearOptionStyle_ = disappearOptionStyle_;
         theme->showOptionCount_ = showOptionCount_;
         theme->optionSizeUnit_ = optionSizeUnit_;
-        theme->popupDecoration_ = popupDecoration_;
         theme->focusColor_ = focusColor_;
         theme->popupEdge_ = popupEdge_;
         theme->focusOptionStyle_ = focusOptionStyle_;
-        theme->focusOptionDecoration_ = focusOptionDecoration_;
-        theme->selectedOptionDecoration_ = selectedOptionDecoration_;
         theme->buttonStyle_ = buttonStyle_;
         theme->showButtons_ = showButtons_;
         theme->buttonWidth_ = buttonWidth_;
@@ -174,7 +171,6 @@ public:
         theme->optionPadding_ = optionPadding_;
         theme->titleStyle_ = titleStyle_;
         theme->titleBottomPadding_ = titleBottomPadding_;
-        theme->popupOutDecoration_ = popupOutDecoration_;
         theme->lunarWidth_ = lunarWidth_;
         theme->lunarHeight_ = lunarHeight_;
         theme->timeSplitter_ = timeSplitter_;
@@ -232,23 +228,6 @@ public:
         return buttonStyle_;
     }
 
-    const RefPtr<Decoration>& GetOptionDecoration(bool focus)
-    {
-        if (focus) {
-            return focusOptionDecoration_;
-        }
-
-        return selectedOptionDecoration_;
-    }
-    void SetOptionDecoration(bool focus, const RefPtr<Decoration>& value)
-    {
-        if (focus) {
-            focusOptionDecoration_ = value;
-        } else {
-            selectedOptionDecoration_ = value;
-        }
-    }
-
     const Size& GetOptionSize(bool selected) const
     {
         if (selected) {
@@ -266,14 +245,6 @@ public:
     DimensionUnit GetOptionSizeUnit() const
     {
         return optionSizeUnit_;
-    }
-
-    const RefPtr<Decoration>& GetPopupDecoration(bool isOutBox) const
-    {
-        if (!isOutBox) {
-            return popupDecoration_;
-        }
-        return popupOutDecoration_;
     }
 
     const Color& GetFocusColor() const
@@ -518,8 +489,6 @@ private:
     Dimension jumpInterval_;
 
     // popup style
-    RefPtr<Decoration> popupDecoration_;
-    RefPtr<Decoration> popupOutDecoration_;
     Edge popupEdge_;
 
     // column
@@ -532,10 +501,6 @@ private:
     TextStyle disappearOptionStyle_;
     TextStyle buttonStyle_;
     TextStyle titleStyle_;
-
-    // text around decoration
-    RefPtr<Decoration> selectedOptionDecoration_;
-    RefPtr<Decoration> focusOptionDecoration_;
 
     // option size
     Size selectedOptionSize_;

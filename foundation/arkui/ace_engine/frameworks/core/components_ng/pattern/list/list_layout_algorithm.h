@@ -26,7 +26,6 @@
 #include "core/components_ng/layout/layout_wrapper.h"
 #include "core/components_ng/pattern/list/list_layout_property.h"
 #include "core/components_ng/pattern/list/list_position_map.h"
-#include "core/components_v2/list/list_component.h"
 #include "core/components_v2/list/list_properties.h"
 
 namespace OHOS::Ace::NG {

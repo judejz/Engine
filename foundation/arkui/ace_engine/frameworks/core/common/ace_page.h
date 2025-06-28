@@ -20,7 +20,6 @@
 
 #include "base/memory/ace_type.h"
 #include "base/utils/noncopyable.h"
-#include "core/components/page/page_component.h"
 
 namespace OHOS::Ace {
 
@@ -30,8 +29,6 @@ class AcePage : public virtual AceType {
 public:
     explicit AcePage(int32_t pageId) : pageId_(pageId) {}
     ~AcePage() override = default;
-
-    virtual RefPtr<PageComponent> BuildPage(const std::string& content) = 0;
 
     int32_t GetPageId() const
     {

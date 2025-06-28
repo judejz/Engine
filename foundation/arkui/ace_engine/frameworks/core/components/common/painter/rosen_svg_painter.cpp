@@ -25,9 +25,6 @@
 #include "include/utils/SkParsePath.h"
 #include "render_service_client/core/ui/rs_node.h"
 
-#include "frameworks/core/components/svg/rosen_render_svg_pattern.h"
-#include "frameworks/core/components/transform/rosen_render_transform.h"
-
 namespace OHOS::Ace {
 
 namespace {
@@ -88,57 +85,6 @@ void RosenSvgPainter::SetMask(RSCanvas* canvas)
     mask_filter.SetFilter(filter);
     RSSaveLayerOps saveLayerRec(nullptr, &mask_filter);
     canvas->SaveLayer(saveLayerRec);
-}
-#endif
-
-#ifndef USE_ROSEN_DRAWING
-void RosenSvgPainter::SetFillStyle(SkPaint& skPaint, const FillState& fillState, uint8_t opacity, bool antiAlias)
-{
-    double curOpacity = fillState.GetOpacity().GetValue() * opacity * (1.0f / UINT8_MAX);
-    skPaint.setStyle(SkPaint::Style::kFill_Style);
-    skPaint.setAntiAlias(antiAlias);
-    if (fillState.GetGradient()) {
-        SetGradientStyle(skPaint, fillState, curOpacity);
-    } else {
-        skPaint.setColor(fillState.GetColor().BlendOpacity(curOpacity).GetValue());
-    }
-}
-#else
-void RosenSvgPainter::SetFillStyle(RSBrush& brush, const FillState& fillState, uint8_t opacity, bool antiAlias)
-{
-    double curOpacity = fillState.GetOpacity().GetValue() * opacity * (1.0f / UINT8_MAX);
-    brush.SetAntiAlias(antiAlias);
-    if (fillState.GetGradient()) {
-        SetGradientStyle(brush, fillState, curOpacity);
-    } else {
-        brush.SetColor(fillState.GetColor().BlendOpacity(curOpacity).GetValue());
-    }
-}
-#endif
-
-#ifndef USE_ROSEN_DRAWING
-void RosenSvgPainter::SetFillStyle(
-    SkCanvas* skCanvas, const SkPath& skPath, const FillState& fillState, uint8_t opacity, bool antiAlias)
-{
-    if (fillState.GetColor() == Color::TRANSPARENT && !fillState.GetGradient()) {
-        return;
-    }
-    SkPaint paint;
-    SetFillStyle(paint, fillState, opacity, antiAlias);
-    skCanvas->drawPath(skPath, paint);
-}
-#else
-void RosenSvgPainter::SetFillStyle(
-    RSCanvas* canvas, const RSPath& path, const FillState& fillState, uint8_t opacity, bool antiAlias)
-{
-    if (fillState.GetColor() == Color::TRANSPARENT && !fillState.GetGradient()) {
-        return;
-    }
-    RSBrush brush;
-    SetFillStyle(brush, fillState, opacity, antiAlias);
-    canvas->AttachBrush(brush);
-    canvas->DrawPath(path);
-    canvas->DetachBrush();
 }
 #endif
 
@@ -220,54 +166,6 @@ void RosenSvgPainter::SetGradientStyle(RSBrush& brush, const FillState& fillStat
 #endif
 
 #ifndef USE_ROSEN_DRAWING
-void RosenSvgPainter::SetFillStyle(
-    SkCanvas* canvas, const SkPath& skPath, const FillState& fillState, RenderInfo& renderInfo)
-{
-    const auto& fillHref = fillState.GetHref();
-    if (fillHref.empty() || fillState.GetGradient() || !renderInfo.node) {
-        return SetFillStyle(canvas, skPath, fillState, renderInfo.opacity, renderInfo.antiAlias);
-    }
-
-    SkPaint skPaint;
-    skPaint.reset();
-    auto pattern = AceType::DynamicCast<RosenRenderSvgPattern>(renderInfo.node->GetPatternFromRoot(fillHref));
-    if (!pattern) {
-        return;
-    }
-    if (!pattern->OnAsPaint(renderInfo.offset, renderInfo.node->GetPaintBounds(renderInfo.offset), skPaint)) {
-        return;
-    }
-    skPaint.setAlphaf(fillState.GetOpacity().GetValue() * renderInfo.opacity * (1.0f / UINT8_MAX));
-    skPaint.setAntiAlias(renderInfo.antiAlias);
-    canvas->drawPath(skPath, skPaint);
-}
-#else
-void RosenSvgPainter::SetFillStyle(
-    RSCanvas* canvas, const RSPath& path, const FillState& fillState, RenderInfo& renderInfo)
-{
-    const auto& fillHref = fillState.GetHref();
-    if (fillHref.empty() || fillState.GetGradient() || !renderInfo.node) {
-        return SetFillStyle(canvas, path, fillState, renderInfo.opacity, renderInfo.antiAlias);
-    }
-
-    RSBrush brush;
-    brush.Reset();
-    auto pattern = AceType::DynamicCast<RosenRenderSvgPattern>(renderInfo.node->GetPatternFromRoot(fillHref));
-    if (!pattern) {
-        return;
-    }
-    if (!pattern->OnAsPaint(renderInfo.offset, renderInfo.node->GetPaintBounds(renderInfo.offset), nullptr, &brush)) {
-        return;
-    }
-    brush.SetAlphaF(fillState.GetOpacity().GetValue() * renderInfo.opacity * (1.0f / UINT8_MAX));
-    brush.SetAntiAlias(renderInfo.antiAlias);
-    canvas->AttachBrush(brush);
-    canvas->DrawPath(path);
-    canvas->DetachBrush();
-}
-#endif
-
-#ifndef USE_ROSEN_DRAWING
 void RosenSvgPainter::SetStrokeStyle(SkPaint& skPaint, const StrokeState& strokeState, uint8_t opacity, bool antiAlias)
 {
     skPaint.setStyle(SkPaint::Style::kStroke_Style);
@@ -341,54 +239,6 @@ void RosenSvgPainter::SetStrokeStyle(
     if (GreatNotEqual(strokeState.GetLineWidth().Value(), 0.0)) {
         RSPen pen;
         SetStrokeStyle(pen, strokeState, opacity, antiAlias);
-        canvas->AttachPen(pen);
-        canvas->DrawPath(path);
-        canvas->DetachPen();
-    }
-}
-#endif
-
-#ifndef USE_ROSEN_DRAWING
-void RosenSvgPainter::SetStrokeStyle(
-    SkCanvas* skCanvas, const SkPath& skPath, const StrokeState& strokeState, RenderInfo& renderInfo)
-{
-    const auto& strokeHref = strokeState.GetHref();
-    if (strokeHref.empty() || !renderInfo.node) {
-        return SetStrokeStyle(skCanvas, skPath, strokeState, renderInfo.opacity, renderInfo.antiAlias);
-    }
-
-    if (GreatNotEqual(strokeState.GetLineWidth().Value(), 0.0)) {
-        SkPaint paint;
-        SetStrokeStyle(paint, strokeState, renderInfo.opacity, renderInfo.antiAlias);
-        auto pattern = AceType::DynamicCast<RosenRenderSvgPattern>(renderInfo.node->GetPatternFromRoot(strokeHref));
-        if (!pattern) {
-            return;
-        }
-        if (!pattern->OnAsPaint(renderInfo.offset, renderInfo.node->GetPaintBounds(renderInfo.offset), paint)) {
-            return;
-        }
-        skCanvas->drawPath(skPath, paint);
-    }
-}
-#else
-void RosenSvgPainter::SetStrokeStyle(
-    RSCanvas* canvas, const RSPath& path, const StrokeState& strokeState, RenderInfo& renderInfo)
-{
-    const auto& strokeHref = strokeState.GetHref();
-    if (strokeHref.empty() || !renderInfo.node) {
-        return SetStrokeStyle(canvas, path, strokeState, renderInfo.opacity, renderInfo.antiAlias);
-    }
-
-    if (GreatNotEqual(strokeState.GetLineWidth().Value(), 0.0)) {
-        RSPen pen;
-        SetStrokeStyle(pen, strokeState, renderInfo.opacity, renderInfo.antiAlias);
-        auto pattern = AceType::DynamicCast<RosenRenderSvgPattern>(renderInfo.node->GetPatternFromRoot(strokeHref));
-        if (!pattern) {
-            return;
-        }
-        if (!pattern->OnAsPaint(renderInfo.offset, renderInfo.node->GetPaintBounds(renderInfo.offset), &pen, nullptr)) {
-            return;
-        }
         canvas->AttachPen(pen);
         canvas->DrawPath(path);
         canvas->DetachPen();
@@ -533,7 +383,6 @@ Offset RosenSvgPainter::UpdateText(SkCanvas* canvas, const SvgTextInfo& svgTextI
 
     SkPaint paint;
     SkPaint strokePaint;
-    RosenSvgPainter::SetFillStyle(paint, svgTextInfo.fillState, svgTextInfo.opacity);
     RosenSvgPainter::SetStrokeStyle(strokePaint, svgTextInfo.strokeState, svgTextInfo.opacity);
 
     for (int i = 0; i < (int)data.size(); i++) {
@@ -583,7 +432,6 @@ Offset RosenSvgPainter::UpdateText(RSCanvas* canvas, const SvgTextInfo& svgTextI
 
     RSBrush brush;
     RSPen strokePen;
-    RosenSvgPainter::SetFillStyle(brush, svgTextInfo.fillState, svgTextInfo.opacity);
     RosenSvgPainter::SetStrokeStyle(strokePen, svgTextInfo.strokeState, svgTextInfo.opacity);
 
     for (int i = 0; i < (int)data.size(); i++) {
@@ -616,150 +464,6 @@ Offset RosenSvgPainter::UpdateText(RSCanvas* canvas, const SvgTextInfo& svgTextI
     }
 
     return Offset(x, y);
-}
-#endif
-
-#ifndef USE_ROSEN_DRAWING
-double RosenSvgPainter::UpdateTextPath(
-    SkCanvas* canvas, const SvgTextInfo& svgTextInfo, const PathDrawInfo& pathDrawInfo)
-{
-    double offset = pathDrawInfo.offset;
-    if (!canvas) {
-        LOGE("Paint skCanvas is null");
-        return offset;
-    }
-
-    SkFont font;
-    font.setSize(svgTextInfo.textStyle.GetFontSize().Value());
-    font.setScaleX(1.0);
-    double space = 0.0;
-    std::wstring data = StringUtils::ToWstring(svgTextInfo.data);
-
-    SkPaint paint;
-    SkPaint strokePaint;
-    RosenSvgPainter::SetFillStyle(paint, svgTextInfo.fillState, svgTextInfo.opacity);
-    RosenSvgPainter::SetStrokeStyle(strokePaint, svgTextInfo.strokeState, svgTextInfo.opacity);
-
-    SkPath path;
-    SkParsePath::FromSVGString(pathDrawInfo.path.c_str(), &path);
-    SkPathMeasure pathMeasure(path, false);
-    SkScalar length = pathMeasure.getLength();
-
-    for (int i = 0; i < (int)data.size(); i++) {
-        wchar_t temp = data[i];
-        if (temp >= 0x4e00 && temp <= 0x9fa5) {
-            font.setTypeface(fontTypeChinese_);
-        } else {
-            font.setTypeface(fontTypeNormal_);
-        }
-#ifdef WINDOWS_PLATFORM
-        auto width = font.measureText(&temp, 4, SkTextEncoding::kUTF16);
-#else
-        auto width = font.measureText(&temp, sizeof(wchar_t), SkTextEncoding::kUTF16);
-#endif
-        if (length < offset + width + space) {
-            break;
-        }
-        if (offset < 0) {
-            offset += (width + space);
-            continue;
-        }
-
-        SkPoint position;
-        SkVector tangent;
-        if (!pathMeasure.getPosTan(offset + width / 2.0, &position, &tangent)) {
-            break;
-        }
-        if (!pathMeasure.getPosTan(offset, &position, nullptr)) {
-            break;
-        }
-        SkRSXform rsxForm = SkRSXform::Make(tangent.fX, tangent.fY, position.fX, position.fY);
-        auto blob = SkTextBlob::MakeFromRSXform(&temp, sizeof(wchar_t), &rsxForm, font, SkTextEncoding::kUTF16);
-
-        canvas->save();
-        canvas->rotate(pathDrawInfo.rotate, position.fX, position.fY);
-        canvas->drawTextBlob(blob.get(), 0.0, 0.0, paint);
-        if (svgTextInfo.strokeState.HasStroke() && !NearZero(svgTextInfo.strokeState.GetLineWidth().Value())) {
-            canvas->drawTextBlob(blob.get(), 0.0, 0.0, strokePaint);
-        }
-        canvas->restore();
-        offset = offset + width + space;
-    }
-
-    return offset;
-}
-#else
-double RosenSvgPainter::UpdateTextPath(
-    RSCanvas* canvas, const SvgTextInfo& svgTextInfo, const PathDrawInfo& pathDrawInfo)
-{
-    double offset = pathDrawInfo.offset;
-    if (!canvas) {
-        LOGE("Paint skCanvas is null");
-        return offset;
-    }
-
-    RSFont font;
-    font.SetSize(svgTextInfo.textStyle.GetFontSize().Value());
-    font.SetScaleX(1.0);
-    double space = 0.0;
-    std::wstring data = StringUtils::ToWstring(svgTextInfo.data);
-
-    RSBrush brush;
-    RSPen strokePen;
-    RosenSvgPainter::SetFillStyle(brush, svgTextInfo.fillState, svgTextInfo.opacity);
-    RosenSvgPainter::SetStrokeStyle(strokePen, svgTextInfo.strokeState, svgTextInfo.opacity);
-
-    RSPath path;
-    path.BuildFromSVGString(pathDrawInfo.path);
-    RSScalar length = path.GetLength(false);
-
-    for (int i = 0; i < (int)data.size(); i++) {
-        wchar_t temp = data[i];
-        if (temp >= 0x4e00 && temp <= 0x9fa5) {
-            font.SetTypeface(fontTypeChinese_);
-        } else {
-            font.SetTypeface(fontTypeNormal_);
-        }
-#ifdef WINDOWS_PLATFORM
-        auto width = font.MeasureText(&temp, 4, RSTextEncoding::UTF16);
-#else
-        auto width = font.MeasureText(&temp, sizeof(wchar_t), RSTextEncoding::UTF16);
-#endif
-        if (length < offset + width + space) {
-            break;
-        }
-        if (offset < 0) {
-            offset += (width + space);
-            continue;
-        }
-
-        RSPoint position;
-        RSPoint tangent;
-        if (!path.GetPositionAndTangent(offset + width / 2.0, position, tangent, false)) {
-            break;
-        }
-        RSPoint tempTangent;
-        if (!path.GetPositionAndTangent(offset, position, tempTangent, false)) {
-            break;
-        }
-        RSXform rsxForm = RSXform::Make(tangent.GetX(), tangent.GetY(), position.GetX(), position.GetY());
-        auto blob = RSTextBlob::MakeFromRSXform(&temp, sizeof(wchar_t), &rsxForm, font, RSTextEncoding::UTF16);
-
-        canvas->Save();
-        canvas->Rotate(pathDrawInfo.rotate, position.GetX(), position.GetY());
-        canvas->AttachBrush(brush);
-        canvas->DrawTextBlob(blob.get(), 0.0, 0.0);
-        canvas->DetachBrush();
-        if (svgTextInfo.strokeState.HasStroke() && !NearZero(svgTextInfo.strokeState.GetLineWidth().Value())) {
-            canvas->AttachPen(strokePen);
-            canvas->DrawTextBlob(blob.get(), 0.0, 0.0);
-            canvas->DetachPen();
-        }
-        canvas->Restore();
-        offset = offset + width + space;
-    }
-
-    return offset;
 }
 #endif
 
@@ -963,7 +667,7 @@ void RosenSvgPainter::StringToPoints(const char str[], std::vector<RSPoint>& poi
 }
 
 void RosenSvgPainter::UpdateMotionMatrix(
-    const std::shared_ptr<RSNode>& rsNode, const std::string& path, const std::string& rotate, double percent)
+    const std::shared_ptr<Rosen::RSNode>& rsNode, const std::string& path, const std::string& rotate, double percent)
 {
     if (path.empty() || rsNode == nullptr) {
         return;

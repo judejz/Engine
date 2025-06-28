@@ -17,31 +17,7 @@ import(
 
 build_component("form") {
   sources = [
-    "form_component.cpp",
-    "form_element.cpp",
-    "form_window.cpp",
-    "render_form.cpp",
-    "render_form_creator.cpp",
     "resource/form_manager_delegate.cpp",
     "resource/form_manager_resource.cpp",
-    "sub_container.cpp",
   ]
-
-  if (is_ohos_standard_system) {
-    external_deps = [
-      "ability_base:want",
-      "ability_runtime:app_manager",
-      "bundle_framework:appexecfwk_core",
-      "form_fwk:fmskit_native",
-      "form_fwk:form_manager",
-      "graphic_2d:librender_service_client",
-      "input:libmmi-client",
-      "ipc:ipc_core",
-    ]
-    include_dirs = [
-      "//foundation/arkui/ace_engine/interfaces/inner_api/form_render/include",
-    ]
-    deps = [ "//foundation/arkui/ace_engine/interfaces/inner_api/form_render:ace_form_render" ]
-  }
-  rosen_sources = [ "rosen_render_form.cpp" ]
 }

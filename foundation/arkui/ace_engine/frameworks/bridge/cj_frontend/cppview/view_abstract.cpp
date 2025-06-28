@@ -22,25 +22,17 @@
 #include "base/json/json_util.h"
 #include "base/memory/referenced.h"
 #include "bridge/common/utils/utils.h"
-#include "bridge/declarative_frontend/view_stack_processor.h"
 #include "core/common/ace_application_info.h"
 #include "core/common/container.h"
-#include "core/components/box/box_component_helper.h"
 #include "core/components/common/layout/align_declaration.h"
 #include "core/components/common/layout/position_param.h"
 #include "core/components/common/properties/motion_path_option.h"
-#include "core/components/display/display_component.h"
-#include "core/components/option/option_component.h"
-#include "core/components/split_container/column_split_component.h"
-#include "core/components/split_container/row_split_component.h"
-#include "core/components/split_container/split_container_component.h"
-#include "core/components/text/text_component.h"
 #include "core/components/theme/theme_manager.h"
 #include "core/components_ng/base/view_abstract.h"
 #include "core/components_ng/base/view_abstract_model.h"
 #include "core/components_ng/base/view_stack_processor.h"
 #include "core/components_v2/extensions/events/on_area_change_extension.h"
-#include "core/gestures/long_press_gesture.h"
+#include "core/pipeline/pipeline_base.h"
 
 namespace OHOS::Ace::Framework {
 namespace {
@@ -510,7 +502,7 @@ void ViewAbstract::ParseOnCreateMenu(CjOnCreateMenu& cjOnCreateMenu, NG::OnCreat
     auto cjCallback = [func = CJLambda::Create(cjOnCreateMenu), node = frameNode, instanceId = Container::CurrentId()](
                           const std::vector<NG::MenuItemParam>& systemMenuItems) -> std::vector<NG::MenuOptionsParam> {
         ContainerScope scope(instanceId);
-        auto pipelineContext = PipelineContext::GetCurrentContext();
+        auto pipelineContext = PipelineBase::GetCurrentContext();
         std::vector<NG::MenuOptionsParam> menuParams;
         CHECK_NULL_RETURN(pipelineContext, menuParams);
         pipelineContext->UpdateCurrentActiveNode(node);
@@ -548,7 +540,7 @@ void ViewAbstract::ParseOnMenuItemClick(
     auto cjCallback = [func = CJLambda::Create(cjOnMenuItemClick), node = frameNode,
                           instanceId = Container::CurrentId()](NG::MenuItemParam menuOptionsParam) -> bool {
         ContainerScope scope(instanceId);
-        auto pipelineContext = PipelineContext::GetCurrentContext();
+        auto pipelineContext = PipelineBase::GetCurrentContext();
         CHECK_NULL_RETURN(pipelineContext, false);
         pipelineContext->UpdateCurrentActiveNode(node);
         auto content = menuOptionsParam.menuOptionsParam.content;

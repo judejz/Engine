@@ -21,8 +21,8 @@
 #include "include/encode/SkJpegEncoder.h"
 #include "include/encode/SkPngEncoder.h"
 #include "include/encode/SkWebpEncoder.h"
+#include "include/core/SkStream.h"
 #include "include/utils/SkBase64.h"
-#include "core/components/common/painter/rosen_decoration_painter.h"
 #endif
 
 namespace OHOS::Ace::NG {

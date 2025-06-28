@@ -442,7 +442,7 @@ void FfiOHOSAceFrameworkGridOnItemDragStart(void (*callback)(CJItemDragInfo drag
     auto lambda = CJLambda::Create(callback);
     auto targetNode = AceType::WeakClaim(NG::ViewStackProcessor::GetInstance()->GetMainFrameNode());
     auto onItemDragStart = [node = targetNode, lambda](const ItemDragInfo& dragInfo, int32_t itemIndex) {
-        PipelineContext::SetCallBackNode(node);
+       NG::PipelineContext::SetCallBackNode(node);
         auto x = dragInfo.GetX();
         auto y = dragInfo.GetY();
         CJItemDragInfo itemDragInfo = { .x = x, .y = y };
@@ -476,7 +476,7 @@ void FfiOHOSAceFrameworkGridOnItemDragStartWithBack(
 
         std::function<void(void)> builderFunc = CJLambda::Create(ret.builder);
         // use another VSP instance while executing the builder function
-        PipelineContext::SetCallBackNode(node);
+       NG::PipelineContext::SetCallBackNode(node);
         builderFunc();
     };
     if (GridModel::GetInstance()) {
@@ -494,7 +494,7 @@ void FfiOHOSAceFrameworkGridOnItemDragEnter(void (*callback)(CJItemDragInfo drag
     auto lambda = CJLambda::Create(callback);
     auto targetNode = AceType::WeakClaim(NG::ViewStackProcessor::GetInstance()->GetMainFrameNode());
     auto onItemDragEnter = [node = targetNode, lambda](const ItemDragInfo& dragInfo) {
-        PipelineContext::SetCallBackNode(node);
+       NG::PipelineContext::SetCallBackNode(node);
         auto x = dragInfo.GetX();
         auto y = dragInfo.GetY();
         CJItemDragInfo itemDragInfo = { .x = x, .y = y };
@@ -517,7 +517,7 @@ void FfiOHOSAceFrameworkGridOnItemDragMove(
     auto targetNode = AceType::WeakClaim(NG::ViewStackProcessor::GetInstance()->GetMainFrameNode());
     auto onItemDragMove = [node = targetNode, lambda](
                               const ItemDragInfo& dragInfo, int32_t itemIndex, int32_t insertIndex) {
-        PipelineContext::SetCallBackNode(node);
+       NG::PipelineContext::SetCallBackNode(node);
         auto x = dragInfo.GetX();
         auto y = dragInfo.GetY();
         CJItemDragInfo itemDragInfo = { .x = x, .y = y };
@@ -538,7 +538,7 @@ void FfiOHOSAceFrameworkGridOnItemDragLeave(void (*callback)(CJItemDragInfo drag
     auto lambda = CJLambda::Create(callback);
     auto targetNode = AceType::WeakClaim(NG::ViewStackProcessor::GetInstance()->GetMainFrameNode());
     auto onItemDragLeave = [node = targetNode, lambda](const ItemDragInfo& dragInfo, int32_t itemIndex) {
-        PipelineContext::SetCallBackNode(node);
+       NG::PipelineContext::SetCallBackNode(node);
         auto x = dragInfo.GetX();
         auto y = dragInfo.GetY();
         CJItemDragInfo itemDragInfo = { .x = x, .y = y };
@@ -561,7 +561,7 @@ void FfiOHOSAceFrameworkGridOnItemDrop(
     auto targetNode = AceType::WeakClaim(NG::ViewStackProcessor::GetInstance()->GetMainFrameNode());
     auto onItemDrop = [node = targetNode, lambda](
                           const ItemDragInfo& dragInfo, int32_t itemIndex, int32_t insertIndex, bool isSuccess) {
-        PipelineContext::SetCallBackNode(node);
+       NG::PipelineContext::SetCallBackNode(node);
         auto x = dragInfo.GetX();
         auto y = dragInfo.GetY();
         CJItemDragInfo itemDragInfo = { .x = x, .y = y };
@@ -582,7 +582,7 @@ void FfiOHOSAceFrameworkGridOnScrollBarUpdate(CJComputedBarAttribute (*callback)
     auto lambda = CJLambda::Create(callback);
     auto targetNode = AceType::WeakClaim(NG::ViewStackProcessor::GetInstance()->GetMainFrameNode());
     auto onScrollBarUpdate = [node = targetNode, lambda](int32_t index, const Dimension& offset) {
-        PipelineContext::SetCallBackNode(node);
+       NG::PipelineContext::SetCallBackNode(node);
         CJComputedBarAttribute result = lambda(index, offset.Value());
         Dimension totalOffset_ = Dimension { result.totalOffset, DimensionUnit::VP };
         Dimension totalLength_ = Dimension { result.totalLength, DimensionUnit::VP };
@@ -603,7 +603,7 @@ void FfiOHOSAceFrameworkGridOnReachStart(void (*callback)())
     auto lambda = CJLambda::Create(callback);
     auto targetNode = AceType::WeakClaim(NG::ViewStackProcessor::GetInstance()->GetMainFrameNode());
     auto onReachStart = [node = targetNode, lambda]() {
-        PipelineContext::SetCallBackNode(node);
+       NG::PipelineContext::SetCallBackNode(node);
         lambda();
     };
     if (GridModel::GetInstance()) {
@@ -621,7 +621,7 @@ void FfiOHOSAceFrameworkGridOnReachEnd(void (*callback)())
     auto lambda = CJLambda::Create(callback);
     auto targetNode = AceType::WeakClaim(NG::ViewStackProcessor::GetInstance()->GetMainFrameNode());
     auto onReachEnd = [node = targetNode, lambda]() {
-        PipelineContext::SetCallBackNode(node);
+       NG::PipelineContext::SetCallBackNode(node);
         lambda();
     };
     if (GridModel::GetInstance()) {
@@ -640,7 +640,7 @@ void FfiOHOSAceFrameworkGridOnScrollFrameBegin(CJOffsetRemain (*callback)(double
     auto targetNode = AceType::WeakClaim(NG::ViewStackProcessor::GetInstance()->GetMainFrameNode());
     auto onScrollBegin = [node = targetNode, lambda](
                              const Dimension& offset, const ScrollState& state) -> ScrollFrameResult {
-        PipelineContext::SetCallBackNode(node);
+       NG::PipelineContext::SetCallBackNode(node);
         auto result = lambda(offset.Value(), static_cast<int32_t>(state));
         ScrollFrameResult scrollRes { .offset = offset };
         scrollRes.offset = Dimension(result.offsetRemain, DimensionUnit::VP);
@@ -661,7 +661,7 @@ void FfiOHOSAceFrameworkGridOnScrollStart(void (*callback)())
     auto lambda = CJLambda::Create(callback);
     auto targetNode = AceType::WeakClaim(NG::ViewStackProcessor::GetInstance()->GetMainFrameNode());
     auto onScrollStart = [node = targetNode, lambda]() {
-        PipelineContext::SetCallBackNode(node);
+       NG::PipelineContext::SetCallBackNode(node);
         lambda();
     };
     if (GridModel::GetInstance()) {
@@ -679,7 +679,7 @@ void FfiOHOSAceFrameworkGridOnScrollStop(void (*callback)())
     auto lambda = CJLambda::Create(callback);
     auto targetNode = AceType::WeakClaim(NG::ViewStackProcessor::GetInstance()->GetMainFrameNode());
     auto onScrollStop = [node = targetNode, lambda]() {
-        PipelineContext::SetCallBackNode(node);
+       NG::PipelineContext::SetCallBackNode(node);
         lambda();
     };
     if (GridModel::GetInstance()) {

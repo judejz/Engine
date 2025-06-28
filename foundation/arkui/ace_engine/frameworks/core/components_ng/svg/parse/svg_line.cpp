@@ -16,7 +16,7 @@
 #include "frameworks/core/components_ng/svg/parse/svg_line.h"
 
 #include "base/utils/utils.h"
-#include "frameworks/core/components/declaration/svg/svg_line_declaration.h"
+#include "bridge/common/dom/dom_type.h"
 
 namespace OHOS::Ace::NG {
 

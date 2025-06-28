@@ -16,8 +16,6 @@
 #ifndef FRAMEWORKS_BRIDGE_CJ_FRONTEND_CPP_VIEW_VIEW_STACK_PROCESSOR_H
 #define FRAMEWORKS_BRIDGE_CJ_FRONTEND_CPP_VIEW_VIEW_STACK_PROCESSOR_H
 
-#include "core/components/button/button_component.h"
-#include "core/components/text/text_component.h"
 #include "core/event/ace_event_handler.h"
 
 namespace OHOS::Ace::Framework {
