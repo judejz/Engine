@@ -58,7 +58,7 @@ template("aosp_clang_toolchain") {
     solink_libs_section_postfix = "$_ndk_lib/crtend_so.o"
 
     _aosp_tool_prefix =
-        "${invoker.toolchain_root}/bin/${invoker.binary_prefix}-"
+        "${invoker.toolchain_root}/bin/llvm-"
 
     # The tools should be run relative to the build dir.
     _tool_prefix = rebase_path("$_aosp_tool_prefix", root_build_dir)
@@ -91,20 +91,18 @@ template("aosp_clang_toolchain") {
 }
 
 aosp_clang_toolchain("aosp_clang_arm") {
-  toolchain_root = arm_aosp_toolchain_root
-  sysroot = "$aosp_ndk_root/$arm_aosp_sysroot_subdir"
-  lib_dir = "usr/lib"
-  binary_prefix = "arm-linux-androideabi"
+  toolchain_root = aosp_toolchain_root
+  sysroot = "$aosp_ndk_root/$aosp_sysroot_subdir"
+  lib_dir = "usr/lib/arm-linux-androideabi/$ndk_api_level"
   toolchain_args = {
     current_cpu = "arm"
   }
 }
 
 aosp_clang_toolchain("aosp_clang_arm_release") {
-  toolchain_root = arm_aosp_toolchain_root
-  sysroot = "$aosp_ndk_root/$arm_aosp_sysroot_subdir"
-  lib_dir = "usr/lib"
-  binary_prefix = "arm-linux-androideabi"
+  toolchain_root = aosp_toolchain_root
+  sysroot = "$aosp_ndk_root/$aosp_sysroot_subdir"
+  lib_dir = "usr/lib/arm-linux-androideabi/$ndk_api_level"
   toolchain_args = {
     current_cpu = "arm"
     runtime_mode = "release"
@@ -112,10 +110,9 @@ aosp_clang_toolchain("aosp_clang_arm_release") {
 }
 
 aosp_clang_toolchain("aosp_clang_arm_profile") {
-  toolchain_root = arm_aosp_toolchain_root
-  sysroot = "$aosp_ndk_root/$arm_aosp_sysroot_subdir"
-  lib_dir = "usr/lib"
-  binary_prefix = "arm-linux-androideabi"
+  toolchain_root = aosp_toolchain_root
+  sysroot = "$aosp_ndk_root/$aosp_sysroot_subdir"
+  lib_dir = "usr/lib/arm-linux-androideabi/$ndk_api_level"
   toolchain_args = {
     current_cpu = "arm"
     runtime_mode = "profile"
@@ -123,10 +120,9 @@ aosp_clang_toolchain("aosp_clang_arm_profile") {
 }
 
 aosp_clang_toolchain("aosp_clang_arm_debug") {
-  toolchain_root = arm_aosp_toolchain_root
-  sysroot = "$aosp_ndk_root/$arm_aosp_sysroot_subdir"
-  lib_dir = "usr/lib"
-  binary_prefix = "arm-linux-androideabi"
+  toolchain_root = aosp_toolchain_root
+  sysroot = "$aosp_ndk_root/$aosp_sysroot_subdir"
+  lib_dir = "usr/lib/arm-linux-androideabi/$ndk_api_level"
   toolchain_args = {
     current_cpu = "arm"
     runtime_mode = "debug"
@@ -134,10 +130,9 @@ aosp_clang_toolchain("aosp_clang_arm_debug") {
 }
 
 aosp_clang_toolchain("aosp_clang_arm64") {
-  toolchain_root = arm64_aosp_toolchain_root
-  sysroot = "$aosp_ndk_root/$arm64_aosp_sysroot_subdir"
-  lib_dir = "usr/lib"
-  binary_prefix = "aarch64-linux-android"
+  toolchain_root = aosp_toolchain_root
+  sysroot = "$aosp_ndk_root/$aosp_sysroot_subdir"
+  lib_dir = "usr/lib/aarch64-linux-androi/$ndk_api_level"
   toolchain_args = {
     current_cpu = "arm64"
     target_platform = "phone"
@@ -145,10 +140,9 @@ aosp_clang_toolchain("aosp_clang_arm64") {
 }
 
 aosp_clang_toolchain("aosp_clang_arm64_release") {
-  toolchain_root = arm64_aosp_toolchain_root
-  sysroot = "$aosp_ndk_root/$arm64_aosp_sysroot_subdir"
-  lib_dir = "usr/lib"
-  binary_prefix = "aarch64-linux-android"
+  toolchain_root = aosp_toolchain_root
+  sysroot = "$aosp_ndk_root/$aosp_sysroot_subdir"
+  lib_dir = "usr/lib/aarch64-linux-android/$ndk_api_level"
   toolchain_args = {
     current_cpu = "arm64"
     target_platform = "phone"
@@ -157,10 +151,9 @@ aosp_clang_toolchain("aosp_clang_arm64_release") {
 }
 
 aosp_clang_toolchain("aosp_clang_arm64_profile") {
-  toolchain_root = arm64_aosp_toolchain_root
-  sysroot = "$aosp_ndk_root/$arm64_aosp_sysroot_subdir"
-  lib_dir = "usr/lib"
-  binary_prefix = "aarch64-linux-android"
+  toolchain_root = aosp_toolchain_root
+  sysroot = "$aosp_ndk_root/$aosp_sysroot_subdir"
+  lib_dir = "usr/lib/aarch64-linux-android/$ndk_api_level"
   toolchain_args = {
     current_cpu = "arm64"
     target_platform = "phone"
@@ -169,10 +162,9 @@ aosp_clang_toolchain("aosp_clang_arm64_profile") {
 }
 
 aosp_clang_toolchain("aosp_clang_arm64_debug") {
-  toolchain_root = arm64_aosp_toolchain_root
-  sysroot = "$aosp_ndk_root/$arm64_aosp_sysroot_subdir"
-  lib_dir = "usr/lib"
-  binary_prefix = "aarch64-linux-android"
+  toolchain_root = aosp_toolchain_root
+  sysroot = "$aosp_ndk_root/$aosp_sysroot_subdir"
+  lib_dir = "usr/lib/aarch64-linux-android/$ndk_api_level"
   toolchain_args = {
     current_cpu = "arm64"
     target_platform = "phone"
@@ -181,10 +173,9 @@ aosp_clang_toolchain("aosp_clang_arm64_debug") {
 }
 
 aosp_clang_toolchain("aosp_clang_x86_64") {
-  toolchain_root = x86_64_aosp_toolchain_root
-  sysroot = "$aosp_ndk_root/$x86_64_aosp_sysroot_subdir"
-  lib_dir = "usr/lib64"
-  binary_prefix = "x86_64-linux-android"
+  toolchain_root = aosp_toolchain_root
+  sysroot = "$aosp_ndk_root/$aosp_sysroot_subdir"
+  lib_dir = "usr/lib/x86_64-linux-android/$ndk_api_level"
   toolchain_args = {
     current_cpu = "x86_64"
     target_platform = "phone"
