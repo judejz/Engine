@@ -132,7 +132,7 @@ aosp_clang_toolchain("aosp_clang_arm_debug") {
 aosp_clang_toolchain("aosp_clang_arm64") {
   toolchain_root = aosp_toolchain_root
   sysroot = "$aosp_ndk_root/$aosp_sysroot_subdir"
-  lib_dir = "usr/lib/aarch64-linux-androideabi/$ndk_api_level"
+  lib_dir = "usr/lib/aarch64-linux-androi/$ndk_api_level"
   toolchain_args = {
     current_cpu = "arm64"
     target_platform = "phone"
@@ -142,7 +142,7 @@ aosp_clang_toolchain("aosp_clang_arm64") {
 aosp_clang_toolchain("aosp_clang_arm64_release") {
   toolchain_root = aosp_toolchain_root
   sysroot = "$aosp_ndk_root/$aosp_sysroot_subdir"
-  lib_dir = "usr/lib/aarch64-linux-androideabi/$ndk_api_level"
+  lib_dir = "usr/lib/aarch64-linux-android/$ndk_api_level"
   toolchain_args = {
     current_cpu = "arm64"
     target_platform = "phone"
@@ -153,7 +153,7 @@ aosp_clang_toolchain("aosp_clang_arm64_release") {
 aosp_clang_toolchain("aosp_clang_arm64_profile") {
   toolchain_root = aosp_toolchain_root
   sysroot = "$aosp_ndk_root/$aosp_sysroot_subdir"
-  lib_dir = "usr/lib/aarch64-linux-androideabi/$ndk_api_level"
+  lib_dir = "usr/lib/aarch64-linux-android/$ndk_api_level"
   toolchain_args = {
     current_cpu = "arm64"
     target_platform = "phone"
@@ -164,7 +164,7 @@ aosp_clang_toolchain("aosp_clang_arm64_profile") {
 aosp_clang_toolchain("aosp_clang_arm64_debug") {
   toolchain_root = aosp_toolchain_root
   sysroot = "$aosp_ndk_root/$aosp_sysroot_subdir"
-  lib_dir = "usr/lib/aarch64-linux-androideabi/$ndk_api_level"
+  lib_dir = "usr/lib/aarch64-linux-android/$ndk_api_level"
   toolchain_args = {
     current_cpu = "arm64"
     target_platform = "phone"
@@ -175,7 +175,7 @@ aosp_clang_toolchain("aosp_clang_arm64_debug") {
 aosp_clang_toolchain("aosp_clang_x86_64") {
   toolchain_root = aosp_toolchain_root
   sysroot = "$aosp_ndk_root/$aosp_sysroot_subdir"
-  lib_dir = "usr/lib64/aarch64-linux-androideabi/$ndk_api_level"
+  lib_dir = "usr/lib/x86_64-linux-android/$ndk_api_level"
   toolchain_args = {
     current_cpu = "x86_64"
     target_platform = "phone"

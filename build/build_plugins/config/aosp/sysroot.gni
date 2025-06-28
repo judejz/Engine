@@ -44,5 +44,6 @@ if (is_android) {
   # Aosp uses unified headers in NDK r16 and later, meaning that the
   # compile time sysroot and link time sysroot are different
   import("//build/build_plugins/config/aosp/config.gni")
-  link_sysroot = "$aosp_sysroot_subdir"
+  sysroot = "$aosp_ndk_root/$aosp_sysroot_subdir"
+  link_sysroot = sysroot
 }
