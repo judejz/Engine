@@ -28,6 +28,7 @@
 
 #include "base/log/ace_trace.h"
 #include "base/thread/background_task_executor.h"
+#include "base/thread/task_executor.h"
 #include "core/common/container.h"
 #include "core/common/container_scope.h"
 #ifdef USE_ROSEN_DRAWING
@@ -35,7 +36,6 @@
 #include "core/components_ng/render/adapter/rosen/drawing_image.h"
 #include "core/components_ng/image_provider/adapter/rosen/drawing_image_data.h"
 #endif
-#include "core/event/ace_event_helper.h"
 #include "core/image/image_file_cache.h"
 #include "core/image/image_object.h"
 

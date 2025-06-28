@@ -48,8 +48,8 @@
 #include "base/utils/macros.h"
 #include "base/utils/string_utils.h"
 #include "base/utils/system_properties.h"
-#include "core/animation/card_transition_controller.h"
-#include "core/animation/shared_transition_controller.h"
+// #include "core/animation/card_transition_controller.h"
+// #include "core/animation/shared_transition_controller.h"
 #include "core/common/ace_application_info.h"
 #include "core/common/ace_engine.h"
 #include "core/common/container_scope.h"
@@ -60,43 +60,43 @@
 #include "core/common/manager_interface.h"
 #include "core/common/text_field_manager.h"
 #include "core/common/thread_checker.h"
-#include "core/components/checkable/render_checkable.h"
+// #include "core/components/checkable/render_checkable.h"
 #include "core/components/common/layout/screen_system_manager.h"
-#ifdef CONTAINER_MODAL_SUPPORTED
-#include "core/components/container_modal/container_modal_component.h"
-#include "core/components/container_modal/container_modal_element.h"
-#endif
+// #ifdef CONTAINER_MODAL_SUPPORTED
+// #include "core/components/container_modal/container_modal_component.h"
+// #include "core/components/container_modal/container_modal_element.h"
+// #endif
 #include "core/components/custom_paint/offscreen_canvas.h"
-#include "core/components/custom_paint/render_custom_paint.h"
-#include "core/components/dialog/dialog_component.h"
-#include "core/components/dialog/dialog_element.h"
-#include "core/components/dialog_modal/dialog_modal_component.h"
-#include "core/components/dialog_modal/dialog_modal_element.h"
-#include "core/components/display/display_component.h"
-#include "core/components/focus_animation/render_focus_animation.h"
-#include "core/components/overlay/overlay_component.h"
-#include "core/components/overlay/overlay_element.h"
-#include "core/components/page/page_element.h"
-#include "core/components/page_transition/page_transition_component.h"
-#include "core/components/root/render_root.h"
-#include "core/components/root/root_component.h"
-#include "core/components/root/root_element.h"
-#include "core/components/scroll/scrollable.h"
-#include "core/components/select_popup/select_popup_component.h"
-#include "core/components/semi_modal/semi_modal_component.h"
-#include "core/components/semi_modal/semi_modal_element.h"
+// #include "core/components/custom_paint/render_custom_paint.h"
+// #include "core/components/dialog/dialog_component.h"
+// #include "core/components/dialog/dialog_element.h"
+// #include "core/components/dialog_modal/dialog_modal_component.h"
+// #include "core/components/dialog_modal/dialog_modal_element.h"
+// #include "core/components/display/display_component.h"
+// #include "core/components/focus_animation/render_focus_animation.h"
+// #include "core/components/overlay/overlay_component.h"
+// #include "core/components/overlay/overlay_element.h"
+// #include "core/components/page/page_element.h"
+// #include "core/components/page_transition/page_transition_component.h"
+// #include "core/components/root/render_root.h"
+// #include "core/components/root/root_component.h"
+// #include "core/components/root/root_element.h"
+// #include "core/components/scroll/scrollable.h"
+// #include "core/components/select_popup/select_popup_component.h"
+// #include "core/components/semi_modal/semi_modal_component.h"
+// #include "core/components/semi_modal/semi_modal_element.h"
 #include "core/components/semi_modal/semi_modal_theme.h"
-#include "core/components/stage/stage_component.h"
-#include "core/components/stage/stage_element.h"
-#include "core/components/text_field/render_text_field.h"
+// #include "core/components/stage/stage_component.h"
+// #include "core/components/stage/stage_element.h"
+// #include "core/components/text_field/render_text_field.h"
 #include "core/components/theme/app_theme.h"
-#include "core/components_v2/inspector/inspector_composed_element.h"
-#include "core/components_v2/inspector/shape_composed_element.h"
-#include "core/components_v2/list/render_list.h"
+// #include "core/components_v2/inspector/inspector_composed_element.h"
+// #include "core/components_v2/inspector/shape_composed_element.h"
+// #include "core/components_v2/list/render_list.h"
 #include "core/image/image_provider.h"
-#include "core/pipeline/base/composed_element.h"
-#include "core/pipeline/base/factories/flutter_render_factory.h"
-#include "core/pipeline/base/render_context.h"
+// #include "core/pipeline/base/composed_element.h"
+// #include "core/pipeline/base/factories/flutter_render_factory.h"
+// #include "core/pipeline/base/render_context.h"
 
 namespace OHOS::Ace {
 namespace {
@@ -117,16 +117,16 @@ PipelineContext::TimeProvider g_defaultTimeProvider = []() -> uint64_t {
 
 Rect GetGlobalRect(const RefPtr<Element>& element)
 {
-    if (!element) {
+    // if (!element) {
         LOGE("element is null!");
         return Rect();
-    }
-    const auto& renderNode = element->GetRenderNode();
-    if (!renderNode) {
-        LOGE("Get render node failed!");
-        return Rect();
-    }
-    return Rect(renderNode->GetGlobalOffset(), renderNode->GetLayoutSize());
+    // }
+    // const auto& renderNode = element->GetRenderNode();
+    // if (!renderNode) {
+    //     LOGE("Get render node failed!");
+    //     return Rect();
+    // }
+    // return Rect(renderNode->GetGlobalOffset(), renderNode->GetLayoutSize());
 }
 
 void ThreadStuckTask(int32_t seconds)
@@ -144,13 +144,13 @@ PipelineContext::PipelineContext(std::shared_ptr<Window> window, RefPtr<TaskExec
       timeProvider_(g_defaultTimeProvider)
 {
     RegisterEventHandler(frontend->GetEventHandler());
-    focusAnimationManager_ = AceType::MakeRefPtr<FocusAnimationManager>();
-    sharedTransitionController_ = AceType::MakeRefPtr<SharedTransitionController>(AceType::WeakClaim(this));
-    cardTransitionController_ = AceType::MakeRefPtr<CardTransitionController>(AceType::WeakClaim(this));
+    // focusAnimationManager_ = AceType::MakeRefPtr<FocusAnimationManager>();
+    // sharedTransitionController_ = AceType::MakeRefPtr<SharedTransitionController>(AceType::WeakClaim(this));
+    // cardTransitionController_ = AceType::MakeRefPtr<CardTransitionController>(AceType::WeakClaim(this));
     if (frontend->GetType() == FrontendType::JS_CARD) {
         imageCache_.Reset();
     }
-    renderFactory_ = AceType::MakeRefPtr<FlutterRenderFactory>();
+    // renderFactory_ = AceType::MakeRefPtr<FlutterRenderFactory>();
     eventManager_ = AceType::MakeRefPtr<EventManager>();
     UpdateFontWeightScale();
     eventManager_->SetInstanceId(instanceId);
@@ -164,10 +164,10 @@ PipelineContext::PipelineContext(std::shared_ptr<Window> window, RefPtr<TaskExec
 {
     RegisterEventHandler(frontend->GetEventHandler());
 
-    focusAnimationManager_ = AceType::MakeRefPtr<FocusAnimationManager>();
-    sharedTransitionController_ = AceType::MakeRefPtr<SharedTransitionController>(AceType::WeakClaim(this));
-    cardTransitionController_ = AceType::MakeRefPtr<CardTransitionController>(AceType::WeakClaim(this));
-    renderFactory_ = AceType::MakeRefPtr<FlutterRenderFactory>();
+    // focusAnimationManager_ = AceType::MakeRefPtr<FocusAnimationManager>();
+    // sharedTransitionController_ = AceType::MakeRefPtr<SharedTransitionController>(AceType::WeakClaim(this));
+    // cardTransitionController_ = AceType::MakeRefPtr<CardTransitionController>(AceType::WeakClaim(this));
+    // renderFactory_ = AceType::MakeRefPtr<FlutterRenderFactory>();
     UpdateFontWeightScale();
     textOverlayManager_ = AceType::MakeRefPtr<TextOverlayManager>(WeakClaim(this));
 }
@@ -190,7 +190,7 @@ void PipelineContext::FlushPipelineWithoutAnimation()
     }
     FireVisibleChangeEvent();
     ProcessPostFlush();
-    ClearDeactivateElements();
+    // ClearDeactivateElements();
     FlushMessages();
 }
 
@@ -215,34 +215,34 @@ void PipelineContext::FlushBuild()
     }
 
     isRebuildFinished_ = false;
-    if (dirtyElements_.empty()) {
-        isRebuildFinished_ = true;
-        if (FrameReport::GetInstance().GetEnable()) {
-            FrameReport::GetInstance().EndFlushBuild();
-        }
-        return;
-    }
-    decltype(dirtyElements_) dirtyElements(std::move(dirtyElements_));
-    for (const auto& elementWeak : dirtyElements) {
-        auto element = elementWeak.Upgrade();
-        // maybe unavailable when update parent
-        if (element && element->IsActive()) {
-            auto stageElement = AceType::DynamicCast<StageElement>(element);
-            if (stageElement && stageElement->GetStackOperation() == StackOperation::POP) {
-                stageElement->PerformBuild();
-            } else {
-                element->Rebuild();
-            }
-        }
-    }
-    isRebuildFinished_ = true;
-    if (!buildAfterCallback_.empty()) {
-        for (const auto& item : buildAfterCallback_) {
-            item();
-        }
-        buildAfterCallback_.clear();
-    }
-    buildingFirstPage_ = false;
+    // if (dirtyElements_.empty()) {
+    //     isRebuildFinished_ = true;
+    //     if (FrameReport::GetInstance().GetEnable()) {
+    //         FrameReport::GetInstance().EndFlushBuild();
+    //     }
+    //     return;
+    // }
+    // decltype(dirtyElements_) dirtyElements(std::move(dirtyElements_));
+    // for (const auto& elementWeak : dirtyElements) {
+    //     auto element = elementWeak.Upgrade();
+    //     // maybe unavailable when update parent
+    //     if (element && element->IsActive()) {
+    //         auto stageElement = AceType::DynamicCast<StageElement>(element);
+    //         if (stageElement && stageElement->GetStackOperation() == StackOperation::POP) {
+    //             stageElement->PerformBuild();
+    //         } else {
+    //             element->Rebuild();
+    //         }
+    //     }
+    // }
+    // isRebuildFinished_ = true;
+    // if (!buildAfterCallback_.empty()) {
+    //     for (const auto& item : buildAfterCallback_) {
+    //         item();
+    //     }
+    //     buildAfterCallback_.clear();
+    // }
+    // buildingFirstPage_ = false;
 
     if (FrameReport::GetInstance().GetEnable()) {
         FrameReport::GetInstance().EndFlushBuild();
@@ -287,22 +287,22 @@ void PipelineContext::FlushFocus()
         dirtyFocusScope_.Reset();
         return;
     }
-    if (!RequestDefaultFocus()) {
-        if (rootElement_ && !rootElement_->IsCurrentFocus()) {
-            rootElement_->RequestFocusImmediately();
-        }
-    }
+    // if (!RequestDefaultFocus()) {
+    //     if (rootElement_ && !rootElement_->IsCurrentFocus()) {
+    //         rootElement_->RequestFocusImmediately();
+    //     }
+    // }
 
-    if (GetIsDeclarative()) {
-        return;
-    }
-    decltype(needRebuildFocusElement_) rebuildElements(std::move(needRebuildFocusElement_));
-    for (const auto& elementWeak : rebuildElements) {
-        auto element = elementWeak.Upgrade();
-        if (element) {
-            element->RebuildFocusTree();
-        }
-    }
+    // if (GetIsDeclarative()) {
+    //     return;
+    // }
+    // decltype(needRebuildFocusElement_) rebuildElements(std::move(needRebuildFocusElement_));
+    // for (const auto& elementWeak : rebuildElements) {
+    //     auto element = elementWeak.Upgrade();
+    //     if (element) {
+    //         element->RebuildFocusTree();
+    //     }
+    // }
 }
 
 void PipelineContext::FireVisibleChangeEvent()
@@ -321,38 +321,38 @@ void PipelineContext::FireVisibleChangeEvent()
 
 void PipelineContext::HandleVisibleAreaChangeEvent()
 {
-    if (visibleAreaChangeNodes_.empty()) {
-        return;
-    }
-    for (auto& visibleChangeNode : visibleAreaChangeNodes_) {
-        auto visibleNodeId = visibleChangeNode.first;
-        auto composedElement = GetComposedElementById(visibleNodeId);
-        if (!composedElement) {
-            continue;
-        }
+    // if (visibleAreaChangeNodes_.empty()) {
+    //     return;
+    // }
+    // for (auto& visibleChangeNode : visibleAreaChangeNodes_) {
+    //     auto visibleNodeId = visibleChangeNode.first;
+    //     auto composedElement = GetComposedElementById(visibleNodeId);
+    //     if (!composedElement) {
+    //         continue;
+    //     }
 
-        auto inspectorComposedElement = AceType::DynamicCast<V2::InspectorComposedElement>(composedElement);
-        if (inspectorComposedElement) {
-            inspectorComposedElement->TriggerVisibleAreaChangeCallback(visibleChangeNode.second);
-        }
-    }
+    //     auto inspectorComposedElement = AceType::DynamicCast<V2::InspectorComposedElement>(composedElement);
+    //     if (inspectorComposedElement) {
+    //         inspectorComposedElement->TriggerVisibleAreaChangeCallback(visibleChangeNode.second);
+    //     }
+    // }
 }
 
 void PipelineContext::RefreshStageFocus()
 {
     CHECK_RUN_ON(UI);
-    if (!rootElement_) {
-        LOGE("Root element is null!");
-        EventReport::SendAppStartException(AppStartExcepType::PIPELINE_CONTEXT_ERR);
-        return;
-    }
-    const auto& stageElement = GetStageElement();
-    if (!stageElement) {
-        LOGE("Get stage element failed!");
-        return;
-    }
+    // if (!rootElement_) {
+    //     LOGE("Root element is null!");
+    //     EventReport::SendAppStartException(AppStartExcepType::PIPELINE_CONTEXT_ERR);
+    //     return;
+    // }
+    // const auto& stageElement = GetStageElement();
+    // if (!stageElement) {
+    //     LOGE("Get stage element failed!");
+    //     return;
+    // }
 
-    stageElement->RefreshFocus();
+    // stageElement->RefreshFocus();
 }
 
 void PipelineContext::ShowContainerTitle(bool isShow, bool hasDeco, bool needUpdate)
@@ -400,42 +400,42 @@ void PipelineContext::SetContainerButtonHide(bool hideSplit, bool hideMaximize, 
 #endif
 }
 
-RefPtr<StageElement> PipelineContext::GetStageElement() const
-{
-    CHECK_RUN_ON(UI);
-    if (!rootElement_) {
-        LOGE("Root element is null!");
-        EventReport::SendAppStartException(AppStartExcepType::PIPELINE_CONTEXT_ERR);
-        return {};
-    }
-
-    if (windowModal_ == WindowModal::SEMI_MODAL || windowModal_ == WindowModal::SEMI_MODAL_FULL_SCREEN) {
-        auto semiElement = AceType::DynamicCast<SemiModalElement>(rootElement_->GetFirstChild());
-        if (semiElement) {
-            return semiElement->GetStageElement();
-        }
-    } else if (windowModal_ == WindowModal::DIALOG_MODAL) {
-        auto dialogElement = AceType::DynamicCast<DialogModalElement>(rootElement_->GetFirstChild());
-        if (dialogElement) {
-            return dialogElement->GetStageElement();
-        }
-    } else if (windowModal_ == WindowModal::CONTAINER_MODAL) {
-#ifdef CONTAINER_MODAL_SUPPORTED
-        auto containerElement = AceType::DynamicCast<ContainerModalElement>(rootElement_->GetFirstChild());
-        if (containerElement) {
-            return containerElement->GetStageElement();
-        }
-#endif
-    } else {
-        auto stack = rootElement_->GetFirstChild();
-        if (stack) {
-            return AceType::DynamicCast<StageElement>(stack->GetFirstChild());
-        }
-    }
-    LOGE("Get stage element failed.");
-    EventReport::SendAppStartException(AppStartExcepType::PIPELINE_CONTEXT_ERR);
-    return {};
-}
+// RefPtr<StageElement> PipelineContext::GetStageElement() const
+// {
+// //     CHECK_RUN_ON(UI);
+// //     if (!rootElement_) {
+// //         LOGE("Root element is null!");
+// //         EventReport::SendAppStartException(AppStartExcepType::PIPELINE_CONTEXT_ERR);
+// //         return {};
+// //     }
+// // 
+// //     if (windowModal_ == WindowModal::SEMI_MODAL || windowModal_ == WindowModal::SEMI_MODAL_FULL_SCREEN) {
+// //         auto semiElement = AceType::DynamicCast<SemiModalElement>(rootElement_->GetFirstChild());
+// //         if (semiElement) {
+// //             return semiElement->GetStageElement();
+// //         }
+// //     } else if (windowModal_ == WindowModal::DIALOG_MODAL) {
+// //         auto dialogElement = AceType::DynamicCast<DialogModalElement>(rootElement_->GetFirstChild());
+// //         if (dialogElement) {
+// //             return dialogElement->GetStageElement();
+// //         }
+// //     } else if (windowModal_ == WindowModal::CONTAINER_MODAL) {
+// // #ifdef CONTAINER_MODAL_SUPPORTED
+// //         auto containerElement = AceType::DynamicCast<ContainerModalElement>(rootElement_->GetFirstChild());
+// //         if (containerElement) {
+// //             return containerElement->GetStageElement();
+// //         }
+// // #endif
+// //     } else {
+// //         auto stack = rootElement_->GetFirstChild();
+// //         if (stack) {
+// //             return AceType::DynamicCast<StageElement>(stack->GetFirstChild());
+// //         }
+// //     }
+// //     LOGE("Get stage element failed.");
+// //     EventReport::SendAppStartException(AppStartExcepType::PIPELINE_CONTEXT_ERR);
+// //     return {};
+// }
 
 Rect PipelineContext::GetRootRect() const
 {
@@ -444,70 +444,72 @@ Rect PipelineContext::GetRootRect() const
 
 Rect PipelineContext::GetStageRect() const
 {
-    return GetGlobalRect(GetStageElement());
+    return Rect(0.0, 0.0, rootWidth_, rootHeight_);
+    // return GetGlobalRect(GetStageElement());
 }
 
 Rect PipelineContext::GetPageRect() const
 {
-    return GetGlobalRect(GetLastStack());
+    // return GetGlobalRect(GetLastStack());
+    return Rect();
 }
 
 bool PipelineContext::IsLastPage()
 {
-    const auto& stageElement = GetStageElement();
-    if (!stageElement) {
-        LOGE("Get stage element failed!");
-        return true;
-    }
+    // const auto& stageElement = GetStageElement();
+    // if (!stageElement) {
+    //     LOGE("Get stage element failed!");
+    //     return true;
+    // }
 
-    if (stageElement->GetChildrenList().size() <= 1) {
-        return true;
-    }
+    // if (stageElement->GetChildrenList().size() <= 1) {
+    //     return true;
+    // }
 
     return false;
 }
 
-RefPtr<ComposedElement> PipelineContext::GetComposedElementById(const ComposeId& id)
-{
-    CHECK_RUN_ON(UI);
-    const auto& it = composedElementMap_.find(id);
-    if (it != composedElementMap_.end() && !it->second.empty()) {
-        return it->second.front();
-    }
-    return RefPtr<ComposedElement>();
-}
+// RefPtr<ComposedElement> PipelineContext::GetComposedElementById(const ComposeId& id)
+// {
+//     CHECK_RUN_ON(UI);
+//     const auto& it = composedElementMap_.find(id);
+//     if (it != composedElementMap_.end() && !it->second.empty()) {
+//         return it->second.front();
+//     }
+//     return RefPtr<ComposedElement>();
+// }
 
 void PipelineContext::CreateGeometryTransition()
 {
-    const auto& pageElement = GetLastPage();
-    if (pageElement) {
-        const auto& geometryTransitionMap = pageElement->GetGeometryTransition();
-        std::vector<std::string> ids;
-        for (const auto& [id, transformerInfo] : geometryTransitionMap) {
-            ids.push_back(id);
-        }
-        for (const auto& id : ids) {
-            const auto& transformerInfo = geometryTransitionMap.at(id);
-            RefPtr<BoxElement> appearElement = transformerInfo.appearElement.Upgrade();
-            RefPtr<BoxElement> disappearElement = transformerInfo.disappearElement.Upgrade();
-            if (!appearElement) {
-                pageElement->RemoveGeometryTransition(id);
-                continue;
-            }
-            if (!disappearElement || !transformerInfo.isNeedCreate) {
-                continue;
-            }
-            RefPtr<RenderNode> appearNode = appearElement->GetRenderNode();
-            RefPtr<RenderNode> disappearNode = disappearElement->GetRenderNode();
-            AnimationOption sharedOption = transformerInfo.sharedAnimationOption;
-            if (!appearNode || !disappearNode) {
-                continue;
-            }
-            appearNode->CreateGeometryTransitionFrom(disappearNode, sharedOption);
-            disappearNode->CreateGeometryTransitionTo(appearNode, sharedOption);
-            pageElement->FinishCreateGeometryTransition(id);
-        }
-    }
+    // const auto& pageElement = GetLastPage();
+    // if (pageElement) {
+    //     const auto& geometryTransitionMap = pageElement->GetGeometryTransition();
+    //     std::vector<std::string> ids;
+    //     for (const auto& [id, transformerInfo] : geometryTransitionMap) {
+    //         ids.push_back(id);
+    //     }
+    //     for (const auto& id : ids) {
+    //         const auto& transformerInfo = geometryTransitionMap.at(id);
+    //         RefPtr<BoxElement> appearElement = transformerInfo.appearElement.Upgrade();
+    //         RefPtr<BoxElement> disappearElement = transformerInfo.disappearElement.Upgrade();
+    //         if (!appearElement) {
+    //             pageElement->RemoveGeometryTransition(id);
+    //             continue;
+    //         }
+    //         if (!disappearElement || !transformerInfo.isNeedCreate) {
+    //             continue;
+    //         }
+    //         RefPtr<RenderNode> appearNode = appearElement->GetRenderNode();
+    //         RefPtr<RenderNode> disappearNode = disappearElement->GetRenderNode();
+    //         AnimationOption sharedOption = transformerInfo.sharedAnimationOption;
+    //         if (!appearNode || !disappearNode) {
+    //             continue;
+    //         }
+    //         appearNode->CreateGeometryTransitionFrom(disappearNode, sharedOption);
+    //         disappearNode->CreateGeometryTransitionTo(appearNode, sharedOption);
+    //         pageElement->FinishCreateGeometryTransition(id);
+    //     }
+    // }
 }
 
 void PipelineContext::FlushLayout()
@@ -564,24 +566,24 @@ void PipelineContext::FlushGeometryProperties()
 
 void PipelineContext::CorrectPosition()
 {
-    const auto& pageElement = GetLastPage();
-    if (pageElement) {
-        const auto& geometryTransitionMap = pageElement->GetGeometryTransition();
-        for (const auto& [id, transformerInfo] : geometryTransitionMap) {
-            RefPtr<BoxElement> appearElement = transformerInfo.appearElement.Upgrade();
-            RefPtr<BoxElement> disappearElement = transformerInfo.disappearElement.Upgrade();
-            if (!appearElement || !disappearElement) {
-                continue;
-            }
-            RefPtr<RenderNode> appearNode = appearElement->GetRenderNode();
-            RefPtr<RenderNode> disappearNode = disappearElement->GetRenderNode();
-            if (!appearNode || !disappearNode) {
-                continue;
-            }
-            appearNode->UpdatePosition();
-            disappearNode->UpdatePosition();
-        }
-    }
+    // const auto& pageElement = GetLastPage();
+    // if (pageElement) {
+    //     const auto& geometryTransitionMap = pageElement->GetGeometryTransition();
+    //     for (const auto& [id, transformerInfo] : geometryTransitionMap) {
+    //         RefPtr<BoxElement> appearElement = transformerInfo.appearElement.Upgrade();
+    //         RefPtr<BoxElement> disappearElement = transformerInfo.disappearElement.Upgrade();
+    //         if (!appearElement || !disappearElement) {
+    //             continue;
+    //         }
+    //         RefPtr<RenderNode> appearNode = appearElement->GetRenderNode();
+    //         RefPtr<RenderNode> disappearNode = disappearElement->GetRenderNode();
+    //         if (!appearNode || !disappearNode) {
+    //             continue;
+    //         }
+    //         appearNode->UpdatePosition();
+    //         disappearNode->UpdatePosition();
+    //     }
+    // }
 }
 
 void PipelineContext::FlushRender()
@@ -649,15 +651,15 @@ void PipelineContext::FlushRender()
 
     NotifyDrawOnPixelMap();
 
-    if (rootElement_) {
-        auto renderRoot = rootElement_->GetRenderNode();
-        curDirtyRect = curDirtyRect * viewScale_;
-        renderRoot->FinishRender(drawDelegate_, dirtyRect_.CombineRect(curDirtyRect));
-        dirtyRect_ = curDirtyRect;
-        if (isFirstLoaded_) {
-            isFirstLoaded_ = false;
-        }
-    }
+    // if (rootElement_) {
+    //     auto renderRoot = rootElement_->GetRenderNode();
+    //     curDirtyRect = curDirtyRect * viewScale_;
+    //     renderRoot->FinishRender(drawDelegate_, dirtyRect_.CombineRect(curDirtyRect));
+    //     dirtyRect_ = curDirtyRect;
+    //     if (isFirstLoaded_) {
+    //         isFirstLoaded_ = false;
+    //     }
+    // }
     needForcedRefresh_ = false;
 
     if (FrameReport::GetInstance().GetEnable()) {
@@ -732,16 +734,16 @@ void PipelineContext::FlushReloadTransition()
 
 void PipelineContext::FlushReload(const ConfigurationChange& configurationChange, bool fullUpdate)
 {
-    if (!rootElement_) {
-        LOGE("PipelineContext::FlushReload rootElement is nullptr");
-        return;
-    }
-#ifdef CONTAINER_MODAL_SUPPORTED
-    auto containerElement = AceType::DynamicCast<ContainerModalElement>(rootElement_->GetFirstChild());
-    if (containerElement) {
-        containerElement->FlushReload();
-    }
-#endif
+//     if (!rootElement_) {
+//         LOGE("PipelineContext::FlushReload rootElement is nullptr");
+//         return;
+//     }
+// #ifdef CONTAINER_MODAL_SUPPORTED
+//     auto containerElement = AceType::DynamicCast<ContainerModalElement>(rootElement_->GetFirstChild());
+//     if (containerElement) {
+//         containerElement->FlushReload();
+//     }
+// #endif
 }
 
 void PipelineContext::FlushPostAnimation()
@@ -826,486 +828,492 @@ void PipelineContext::ProcessPostFlush()
 
 void PipelineContext::SetClipHole(double left, double top, double width, double height)
 {
-    if (!rootElement_) {
-        return;
-    }
+    // if (!rootElement_) {
+    //     return;
+    // }
 
-    transparentHole_.SetLeft(left);
-    transparentHole_.SetTop(top);
-    transparentHole_.SetWidth(width);
-    transparentHole_.SetHeight(height);
+    // transparentHole_.SetLeft(left);
+    // transparentHole_.SetTop(top);
+    // transparentHole_.SetWidth(width);
+    // transparentHole_.SetHeight(height);
 }
 
 void PipelineContext::SetupRootElement()
 {
-    CHECK_RUN_ON(UI);
-    RefPtr<StageComponent> rootStage = AceType::MakeRefPtr<StageComponent>(std::list<RefPtr<Component>>());
-    if (isRightToLeft_) {
-        rootStage->SetTextDirection(TextDirection::RTL);
-    }
-    if (GetIsDeclarative()) {
-        rootStage->SetMainStackSize(MainStackSize::MAX);
-    } else {
-        rootStage->SetMainStackSize(MainStackSize::LAST_CHILD_HEIGHT);
-    }
-
-    auto stack = AceType::MakeRefPtr<StackComponent>(
-        Alignment::TOP_LEFT, StackFit::INHERIT, Overflow::OBSERVABLE, std::list<RefPtr<Component>>());
-    auto overlay = AceType::MakeRefPtr<OverlayComponent>(std::list<RefPtr<Component>>());
-    overlay->SetTouchable(false);
-    Component::MergeRSNode(overlay);
-    stack->AppendChild(rootStage);
-    stack->AppendChild(overlay);
-    RefPtr<RootComponent> rootComponent;
-    if (windowModal_ == WindowModal::SEMI_MODAL || windowModal_ == WindowModal::SEMI_MODAL_FULL_SCREEN) {
-        if (modalColor_ == DEFAULT_MODAL_COLOR) {
-            auto semiModalTheme = themeManager_->GetTheme<SemiModalTheme>();
-            if (semiModalTheme) {
-                SetModalColor(semiModalTheme->GetBgColor().GetValue());
-            }
-        }
-        auto semiModal = SemiModalComponent::Create(
-            stack, windowModal_ == WindowModal::SEMI_MODAL_FULL_SCREEN, modalHeight_, modalColor_);
-        rootComponent = RootComponent::Create(semiModal);
-    } else if (windowModal_ == WindowModal::DIALOG_MODAL) {
-        rootStage->SetMainStackSize(MainStackSize::MAX);
-        rootStage->SetAlignment(Alignment::BOTTOM_LEFT);
-        auto dialogModal = DialogModalComponent::Create(stack);
-        rootComponent = RootComponent::Create(dialogModal);
-    } else if (windowModal_ == WindowModal::CONTAINER_MODAL) {
-#ifdef CONTAINER_MODAL_SUPPORTED
-        auto containerModal = ContainerModalComponent::Create(AceType::WeakClaim(this), stack);
-        rootComponent = RootComponent::Create(containerModal);
-#endif
-    } else {
-        rootComponent = RootComponent::Create(stack);
-    }
-    rootElement_ = rootComponent->SetupElementTree(AceType::Claim(this));
-    if (!rootElement_) {
-        LOGE("SetupRootElement failed!");
-        EventReport::SendAppStartException(AppStartExcepType::PIPELINE_CONTEXT_ERR);
-        return;
-    }
-    const auto& rootRenderNode = rootElement_->GetRenderNode();
-    window_->SetRootRenderNode(rootRenderNode);
-    auto renderRoot = AceType::DynamicCast<RenderRoot>(rootRenderNode);
-    if (!renderRoot) {
-        LOGE("render root is null.");
-        return;
-    }
-    if (appBgColor_ != Color::WHITE) {
-        SetAppBgColor(appBgColor_);
-    } else {
-        renderRoot->SetDefaultBgColor(windowModal_ == WindowModal::CONTAINER_MODAL);
-    }
-#ifdef ENABLE_ROSEN_BACKEND
-    if (SystemProperties::GetRosenBackendEnabled() && rsUIDirector_ && renderRoot) {
-        rsUIDirector_->SetRoot(rootRenderNode->GetRSNode()->GetId());
-        if (windowModal_ == WindowModal::CONTAINER_MODAL) {
-            rsUIDirector_->SetAbilityBGAlpha(appBgColor_.GetAlpha());
-        } else {
-            rsUIDirector_->SetAbilityBGAlpha(renderRoot->GetBgColor().GetAlpha());
-        }
-    }
-#endif
-    sharedTransitionController_->RegisterTransitionListener();
-    cardTransitionController_->RegisterTransitionListener();
-    if (windowModal_ == WindowModal::DIALOG_MODAL) {
-        auto dialog = AceType::DynamicCast<DialogModalElement>(rootElement_->GetFirstChild());
-        if (dialog) {
-            dialog->RegisterTransitionListener();
-        }
-    }
-
-    requestedRenderNode_.Reset();
+//     CHECK_RUN_ON(UI);
+//     RefPtr<StageComponent> rootStage = AceType::MakeRefPtr<StageComponent>(std::list<RefPtr<Component>>());
+//     if (isRightToLeft_) {
+//         rootStage->SetTextDirection(TextDirection::RTL);
+//     }
+//     if (GetIsDeclarative()) {
+//         rootStage->SetMainStackSize(MainStackSize::MAX);
+//     } else {
+//         rootStage->SetMainStackSize(MainStackSize::LAST_CHILD_HEIGHT);
+//     }
+// 
+//     auto stack = AceType::MakeRefPtr<StackComponent>(
+//         Alignment::TOP_LEFT, StackFit::INHERIT, Overflow::OBSERVABLE, std::list<RefPtr<Component>>());
+//     auto overlay = AceType::MakeRefPtr<OverlayComponent>(std::list<RefPtr<Component>>());
+//     overlay->SetTouchable(false);
+//     Component::MergeRSNode(overlay);
+//     stack->AppendChild(rootStage);
+//     stack->AppendChild(overlay);
+//     RefPtr<RootComponent> rootComponent;
+//     if (windowModal_ == WindowModal::SEMI_MODAL || windowModal_ == WindowModal::SEMI_MODAL_FULL_SCREEN) {
+//         if (modalColor_ == DEFAULT_MODAL_COLOR) {
+//             auto semiModalTheme = themeManager_->GetTheme<SemiModalTheme>();
+//             if (semiModalTheme) {
+//                 SetModalColor(semiModalTheme->GetBgColor().GetValue());
+//             }
+//         }
+//         auto semiModal = SemiModalComponent::Create(
+//             stack, windowModal_ == WindowModal::SEMI_MODAL_FULL_SCREEN, modalHeight_, modalColor_);
+//         rootComponent = RootComponent::Create(semiModal);
+//     } else if (windowModal_ == WindowModal::DIALOG_MODAL) {
+//         rootStage->SetMainStackSize(MainStackSize::MAX);
+//         rootStage->SetAlignment(Alignment::BOTTOM_LEFT);
+//         auto dialogModal = DialogModalComponent::Create(stack);
+//         rootComponent = RootComponent::Create(dialogModal);
+//     } else if (windowModal_ == WindowModal::CONTAINER_MODAL) {
+// #ifdef CONTAINER_MODAL_SUPPORTED
+//         auto containerModal = ContainerModalComponent::Create(AceType::WeakClaim(this), stack);
+//         rootComponent = RootComponent::Create(containerModal);
+// #endif
+//     } else {
+//         rootComponent = RootComponent::Create(stack);
+//     }
+//     rootElement_ = rootComponent->SetupElementTree(AceType::Claim(this));
+//     if (!rootElement_) {
+//         LOGE("SetupRootElement failed!");
+//         EventReport::SendAppStartException(AppStartExcepType::PIPELINE_CONTEXT_ERR);
+//         return;
+//     }
+//     const auto& rootRenderNode = rootElement_->GetRenderNode();
+//     window_->SetRootRenderNode(rootRenderNode);
+//     auto renderRoot = AceType::DynamicCast<RenderRoot>(rootRenderNode);
+//     if (!renderRoot) {
+//         LOGE("render root is null.");
+//         return;
+//     }
+//     if (appBgColor_ != Color::WHITE) {
+//         SetAppBgColor(appBgColor_);
+//     } else {
+//         renderRoot->SetDefaultBgColor(windowModal_ == WindowModal::CONTAINER_MODAL);
+//     }
+// #ifdef ENABLE_ROSEN_BACKEND
+//     if (SystemProperties::GetRosenBackendEnabled() && rsUIDirector_ && renderRoot) {
+//         rsUIDirector_->SetRoot(rootRenderNode->GetRSNode()->GetId());
+//         if (windowModal_ == WindowModal::CONTAINER_MODAL) {
+//             rsUIDirector_->SetAbilityBGAlpha(appBgColor_.GetAlpha());
+//         } else {
+//             rsUIDirector_->SetAbilityBGAlpha(renderRoot->GetBgColor().GetAlpha());
+//         }
+//     }
+// #endif
+//     // sharedTransitionController_->RegisterTransitionListener();
+//     // cardTransitionController_->RegisterTransitionListener();
+//     if (windowModal_ == WindowModal::DIALOG_MODAL) {
+//         auto dialog = AceType::DynamicCast<DialogModalElement>(rootElement_->GetFirstChild());
+//         if (dialog) {
+//             dialog->RegisterTransitionListener();
+//         }
+//     }
+// 
+//     requestedRenderNode_.Reset();
 }
 
-RefPtr<Element> PipelineContext::SetupSubRootElement()
-{
-    LOGI("Set up SubRootElement!");
-
-    RefPtr<StageComponent> rootStage = AceType::MakeRefPtr<StageComponent>(std::list<RefPtr<Component>>());
-    if (isRightToLeft_) {
-        rootStage->SetTextDirection(TextDirection::RTL);
-    }
-    if (GetIsDeclarative()) {
-        rootStage->SetMainStackSize(MainStackSize::MAX);
-    } else {
-        rootStage->SetMainStackSize(MainStackSize::LAST_CHILD_HEIGHT);
-    }
-    auto stack = AceType::MakeRefPtr<StackComponent>(
-        Alignment::TOP_LEFT, StackFit::KEEP, Overflow::OBSERVABLE, std::list<RefPtr<Component>>());
-
-    auto overlay = AceType::MakeRefPtr<OverlayComponent>(std::list<RefPtr<Component>>());
-    overlay->SetTouchable(false);
-    stack->AppendChild(rootStage);
-    stack->AppendChild(overlay);
-    RefPtr<RootComponent> rootComponent;
-    rootComponent = RootComponent::Create(stack);
-    rootComponent->MarkContextMenu();
-    rootElement_ = rootComponent->SetupElementTree(AceType::Claim(this));
-    if (!rootElement_) {
-        LOGE("Set up SubRootElement failed!");
-        EventReport::SendAppStartException(AppStartExcepType::PIPELINE_CONTEXT_ERR);
-        return RefPtr<Element>();
-    }
-    const auto& rootRenderNode = rootElement_->GetRenderNode();
-    window_->SetRootRenderNode(rootRenderNode);
-#ifdef ENABLE_ROSEN_BACKEND
-    if (SystemProperties::GetRosenBackendEnabled() && rsUIDirector_) {
-        rsUIDirector_->SetRoot(rootRenderNode->GetRSNode()->GetId());
-        auto renderRoot = AceType::DynamicCast<RenderRoot>(rootRenderNode);
-        if (renderRoot) {
-            rsUIDirector_->SetAbilityBGAlpha(renderRoot->GetBgColor().GetAlpha());
-        }
-    }
-#endif
-    sharedTransitionController_->RegisterTransitionListener();
-    cardTransitionController_->RegisterTransitionListener();
-    requestedRenderNode_.Reset();
-    LOGI("Set up SubRootElement success!");
-    return rootElement_;
-}
+// RefPtr<Element> PipelineContext::SetupSubRootElement()
+// {
+//     LOGI("Set up SubRootElement!");
+//     return nullpltr;
+// // 
+// //     RefPtr<StageComponent> rootStage = AceType::MakeRefPtr<StageComponent>(std::list<RefPtr<Component>>());
+// //     if (isRightToLeft_) {
+// //         rootStage->SetTextDirection(TextDirection::RTL);
+// //     }
+// //     if (GetIsDeclarative()) {
+// //         rootStage->SetMainStackSize(MainStackSize::MAX);
+// //     } else {
+// //         rootStage->SetMainStackSize(MainStackSize::LAST_CHILD_HEIGHT);
+// //     }
+// //     auto stack = AceType::MakeRefPtr<StackComponent>(
+// //         Alignment::TOP_LEFT, StackFit::KEEP, Overflow::OBSERVABLE, std::list<RefPtr<Component>>());
+// // 
+// //     auto overlay = AceType::MakeRefPtr<OverlayComponent>(std::list<RefPtr<Component>>());
+// //     overlay->SetTouchable(false);
+// //     stack->AppendChild(rootStage);
+// //     stack->AppendChild(overlay);
+// //     RefPtr<RootComponent> rootComponent;
+// //     rootComponent = RootComponent::Create(stack);
+// //     rootComponent->MarkContextMenu();
+// //     rootElement_ = rootComponent->SetupElementTree(AceType::Claim(this));
+// //     if (!rootElement_) {
+// //         LOGE("Set up SubRootElement failed!");
+// //         EventReport::SendAppStartException(AppStartExcepType::PIPELINE_CONTEXT_ERR);
+// //         return RefPtr<Element>();
+// //     }
+// //     const auto& rootRenderNode = rootElement_->GetRenderNode();
+// //     window_->SetRootRenderNode(rootRenderNode);
+// // #ifdef ENABLE_ROSEN_BACKEND
+// //     if (SystemProperties::GetRosenBackendEnabled() && rsUIDirector_) {
+// //         rsUIDirector_->SetRoot(rootRenderNode->GetRSNode()->GetId());
+// //         auto renderRoot = AceType::DynamicCast<RenderRoot>(rootRenderNode);
+// //         if (renderRoot) {
+// //             rsUIDirector_->SetAbilityBGAlpha(renderRoot->GetBgColor().GetAlpha());
+// //         }
+// //     }
+// // #endif
+// //     // sharedTransitionController_->RegisterTransitionListener();
+// //     // cardTransitionController_->RegisterTransitionListener();
+// //     requestedRenderNode_.Reset();
+// //     LOGI("Set up SubRootElement success!");
+// //     return rootElement_;
+// }
 
 bool PipelineContext::OnDumpInfo(const std::vector<std::string>& params) const
 {
-    ACE_DCHECK(!params.empty());
-
-    if (params[0] == "-element") {
-        if (params.size() > 1 && params[1] == "-lastpage") {
-            GetLastPage()->DumpTree(0);
-        } else {
-            rootElement_->DumpTree(0);
-        }
-    } else if (params[0] == "-render") {
-        if (params.size() > 1 && params[1] == "-lastpage") {
-            GetLastPage()->GetRenderNode()->DumpTree(0);
-        } else {
-            rootElement_->GetRenderNode()->DumpTree(0);
-        }
-    } else if (params[0] == "-focus") {
-        rootElement_->GetFocusScope()->DumpFocusTree(0);
-    } else if (params[0] == "-layer") {
-        auto rootNode = AceType::DynamicCast<RenderRoot>(rootElement_->GetRenderNode());
-        rootNode->DumpLayerTree();
-#ifndef WEARABLE_PRODUCT
-    } else if (params[0] == "-multimodal") {
-        multiModalManager_->DumpMultimodalScene();
-#endif
-    } else if (params[0] == "-accessibility" || params[0] == "-inspector") {
-        DumpAccessibility(params);
-    } else if (params[0] == "-rotation" && params.size() >= 2) {
-        DumpLog::GetInstance().Print("Dump rotation");
-        RotationEvent event { static_cast<double>(StringUtils::StringToInt(params[1])) };
-        OnRotationEvent(event);
-    } else if (params[0] == "-animationscale" && params.size() >= 2) {
-        DumpLog::GetInstance().Print(std::string("Set Animation Scale. scale: ") + params[1]);
-        Animator::SetDurationScale(StringUtils::StringToDouble(params[1]));
-    } else if (params[0] == "-velocityscale" && params.size() >= 2) {
-        DumpLog::GetInstance().Print(std::string("Set Velocity Scale. scale: ") + params[1]);
-        Scrollable::SetVelocityScale(StringUtils::StringToDouble(params[1]));
-    } else if (params[0] == "-scrollfriction" && params.size() >= 2) {
-        DumpLog::GetInstance().Print(std::string("Set Scroll Friction. friction: ") + params[1]);
-        Scrollable::SetFriction(StringUtils::StringToDouble(params[1]));
-    } else if (params[0] == "-threadstuck" && params.size() >= 3) {
-        MakeThreadStuck(params);
-    } else {
-        DumpLog::GetInstance().Print("Error: Unsupported dump params!");
-        return false;
-    }
+//     ACE_DCHECK(!params.empty());
+// 
+//     if (params[0] == "-element") {
+//         if (params.size() > 1 && params[1] == "-lastpage") {
+//             // GetLastPage()->DumpTree(0);
+//         } else {
+//             rootElement_->DumpTree(0);
+//         }
+//     } else if (params[0] == "-render") {
+//         if (params.size() > 1 && params[1] == "-lastpage") {
+//             // GetLastPage()->GetRenderNode()->DumpTree(0);
+//         } else {
+//             rootElement_->GetRenderNode()->DumpTree(0);
+//         }
+//     } else if (params[0] == "-focus") {
+//         rootElement_->GetFocusScope()->DumpFocusTree(0);
+//     } else if (params[0] == "-layer") {
+//         auto rootNode = AceType::DynamicCast<RenderRoot>(rootElement_->GetRenderNode());
+//         rootNode->DumpLayerTree();
+// #ifndef WEARABLE_PRODUCT
+//     } else if (params[0] == "-multimodal") {
+//         multiModalManager_->DumpMultimodalScene();
+// #endif
+//     } else if (params[0] == "-accessibility" || params[0] == "-inspector") {
+//         DumpAccessibility(params);
+//     } else if (params[0] == "-rotation" && params.size() >= 2) {
+//         DumpLog::GetInstance().Print("Dump rotation");
+//         RotationEvent event { static_cast<double>(StringUtils::StringToInt(params[1])) };
+//         OnRotationEvent(event);
+//     } else if (params[0] == "-animationscale" && params.size() >= 2) {
+//         DumpLog::GetInstance().Print(std::string("Set Animation Scale. scale: ") + params[1]);
+//         Animator::SetDurationScale(StringUtils::StringToDouble(params[1]));
+//     } else if (params[0] == "-velocityscale" && params.size() >= 2) {
+//         DumpLog::GetInstance().Print(std::string("Set Velocity Scale. scale: ") + params[1]);
+//         Scrollable::SetVelocityScale(StringUtils::StringToDouble(params[1]));
+//     } else if (params[0] == "-scrollfriction" && params.size() >= 2) {
+//         DumpLog::GetInstance().Print(std::string("Set Scroll Friction. friction: ") + params[1]);
+//         Scrollable::SetFriction(StringUtils::StringToDouble(params[1]));
+//     } else if (params[0] == "-threadstuck" && params.size() >= 3) {
+//         MakeThreadStuck(params);
+//     } else {
+//         DumpLog::GetInstance().Print("Error: Unsupported dump params!");
+//         return false;
+//     }
     return true;
 }
 
-RefPtr<StackElement> PipelineContext::GetLastStack() const
-{
-    if (!rootElement_) {
-        LOGE("Rootelement is null");
-        return RefPtr<StackElement>();
-    }
-    if (isSubPipeline_) {
-        const auto& stack = AceType::DynamicCast<StackElement>(rootElement_->GetFirstChild());
-        if (!stack) {
-            LOGE("Get stack failed, it is null");
-            return RefPtr<StackElement>();
-        }
-        return stack;
-    }
-    const auto& pageElement = GetLastPage();
-    if (!pageElement) {
-        return RefPtr<StackElement>();
-    }
-    const auto& transitionElement = AceType::DynamicCast<PageTransitionElement>(pageElement->GetFirstChild());
-    if (!transitionElement) {
-        return RefPtr<StackElement>();
-    }
-    const auto& focusCollaboration =
-        AceType::DynamicCast<FocusCollaborationElement>(transitionElement->GetContentElement());
-    if (!focusCollaboration) {
-        return RefPtr<StackElement>();
-    }
-    const auto& composedStack = AceType::DynamicCast<ComposedElement>(focusCollaboration->GetFirstChild());
-    if (!composedStack) {
-        return RefPtr<StackElement>();
-    }
-    const auto& stackElement = AceType::DynamicCast<StackElement>(composedStack->GetLastChild());
-    if (!stackElement) {
-        return RefPtr<StackElement>();
-    }
-    return stackElement;
-}
+// RefPtr<StackElement> PipelineContext::GetLastStack() const
+// {
+//     if (!rootElement_) {
+//         LOGE("Rootelement is null");
+//         return RefPtr<StackElement>();
+//     }
+//     if (isSubPipeline_) {
+//         const auto& stack = AceType::DynamicCast<StackElement>(rootElement_->GetFirstChild());
+//         if (!stack) {
+//             LOGE("Get stack failed, it is null");
+//             return RefPtr<StackElement>();
+//         }
+//         return stack;
+//     }
+//     // const auto& pageElement = GetLastPage();
+//     // if (!pageElement) {
+//     //     return RefPtr<StackElement>();
+//     // }
+//     // const auto& transitionElement = AceType::DynamicCast<PageTransitionElement>(pageElement->GetFirstChild());
+//     // if (!transitionElement) {
+//     //     return RefPtr<StackElement>();
+//     // }
+//     // const auto& focusCollaboration =
+//     //     AceType::DynamicCast<FocusCollaborationElement>(transitionElement->GetContentElement());
+//     // if (!focusCollaboration) {
+//     //     return RefPtr<StackElement>();
+//     // }
+//     // const auto& composedStack = AceType::DynamicCast<ComposedElement>(focusCollaboration->GetFirstChild());
+//     // if (!composedStack) {
+//     //     return RefPtr<StackElement>();
+//     // }
+//     // const auto& stackElement = AceType::DynamicCast<StackElement>(composedStack->GetLastChild());
+//     // if (!stackElement) {
+//     //     return RefPtr<StackElement>();
+//     // }
+//     // return stackElement;
+//     return nullptr;
+// }
 
-RefPtr<PageElement> PipelineContext::GetLastPage() const
-{
-    const auto& stageElement = GetStageElement();
-    if (!stageElement) {
-        LOGE("Get last page failed, stage element is null.");
-        return nullptr;
-    }
-    return AceType::DynamicCast<PageElement>(stageElement->GetLastChild());
-}
+// RefPtr<PageElement> PipelineContext::GetLastPage() const
+// {
+//     const auto& stageElement = GetStageElement();
+//     if (!stageElement) {
+//         LOGE("Get last page failed, stage element is null.");
+//         return nullptr;
+//     }
+//     return AceType::DynamicCast<PageElement>(stageElement->GetLastChild());
+// }
 
 RefPtr<RenderNode> PipelineContext::GetLastPageRender() const
 {
-    auto lastPage = GetLastPage();
-    if (!lastPage) {
+    // auto lastPage = GetLastPage();
+    // if (!lastPage) {
         return nullptr;
-    }
-    return lastPage->GetRenderNode();
+    // }
+    // return lastPage->GetRenderNode();
 }
 
 bool PipelineContext::CanPushPage()
 {
-    auto stageElement = GetStageElement();
-    return stageElement && stageElement->CanPushPage();
+    return false;
+    // auto stageElement = GetStageElement();
+    // return stageElement && stageElement->CanPushPage();
 }
 
 bool PipelineContext::IsTransitionStop() const
 {
-    auto stageElement = GetStageElement();
-    return stageElement && stageElement->IsTransitionStop();
+    return false;
+    // auto stageElement = GetStageElement();
+    // return stageElement && stageElement->IsTransitionStop();
 }
 
-void PipelineContext::PushPage(const RefPtr<PageComponent>& pageComponent, const RefPtr<StageElement>& stage)
-{
-    ACE_FUNCTION_TRACE();
-    CHECK_RUN_ON(UI);
-    std::unordered_map<std::string, std::string> params { { "pageUrl", pageComponent->GetPageUrl() } };
-    ResSchedReportScope report("push_page", params);
-    auto stageElement = stage;
-    if (!stageElement) {
-        // if not target stage, use root stage
-        stageElement = GetStageElement();
-        if (!stageElement) {
-            LOGE("Get stage element failed!");
-            return;
-        }
-    }
-    buildingFirstPage_ = isFirstPage_;
-    isFirstPage_ = false;
-    if (PageTransitionComponent::HasTransitionComponent(AceType::DynamicCast<Component>(pageComponent))) {
-        stageElement->PushPage(pageComponent);
-    } else {
-        RefPtr<DisplayComponent> display = AceType::MakeRefPtr<DisplayComponent>(pageComponent);
-        stageElement->PushPage(display);
-    }
+// void PipelineContext::PushPage(const RefPtr<PageComponent>& pageComponent, const RefPtr<StageElement>& stage)
+// {
+//     ACE_FUNCTION_TRACE();
+//     CHECK_RUN_ON(UI);
+//     std::unordered_map<std::string, std::string> params { { "pageUrl", pageComponent->GetPageUrl() } };
+//     ResSchedReportScope report("push_page", params);
+//     auto stageElement = stage;
+//     if (!stageElement) {
+//         // if not target stage, use root stage
+//         stageElement = GetStageElement();
+//         if (!stageElement) {
+//             LOGE("Get stage element failed!");
+//             return;
+//         }
+//     }
+//     buildingFirstPage_ = isFirstPage_;
+//     isFirstPage_ = false;
+//     if (PageTransitionComponent::HasTransitionComponent(AceType::DynamicCast<Component>(pageComponent))) {
+//         stageElement->PushPage(pageComponent);
+//     } else {
+//         RefPtr<DisplayComponent> display = AceType::MakeRefPtr<DisplayComponent>(pageComponent);
+//         stageElement->PushPage(display);
+//     }
+// 
+// #if defined(ENABLE_ROSEN_BACKEND)
+//     if (GetIsDeclarative()) {
+//         FlushBuild();
+//         return;
+//     }
+// #endif
+// #if defined(ENABLE_NATIVE_VIEW)
+//     if (GetIsDeclarative()) {
+//         // if not use flutter scheduler, can flush pipeline immediately.
+//         if (isSurfaceReady_) {
+//             FlushPipelineImmediately();
+//         } else {
+//             FlushBuild();
+//         }
+//         return;
+//     }
+// #endif
+//     FlushBuildAndLayoutBeforeSurfaceReady();
+// }
 
-#if defined(ENABLE_ROSEN_BACKEND)
-    if (GetIsDeclarative()) {
-        FlushBuild();
-        return;
-    }
-#endif
-#if defined(ENABLE_NATIVE_VIEW)
-    if (GetIsDeclarative()) {
-        // if not use flutter scheduler, can flush pipeline immediately.
-        if (isSurfaceReady_) {
-            FlushPipelineImmediately();
-        } else {
-            FlushBuild();
-        }
-        return;
-    }
-#endif
-    FlushBuildAndLayoutBeforeSurfaceReady();
-}
-
-void PipelineContext::PushPage(const RefPtr<PageComponent>& pageComponent)
-{
-    PushPage(pageComponent, nullptr);
-}
+// void PipelineContext::PushPage(const RefPtr<PageComponent>& pageComponent)
+// {
+//     PushPage(pageComponent, nullptr);
+// }
 
 void PipelineContext::PostponePageTransition()
 {
-    CHECK_RUN_ON(UI);
-    // if not target stage, use root stage
-    auto stageElement = GetStageElement();
-    if (!stageElement) {
-        LOGE("Get stage element failed!");
-        return;
-    }
-    stageElement->PostponePageTransition();
+//     CHECK_RUN_ON(UI);
+//     // if not target stage, use root stage
+//     auto stageElement = GetStageElement();
+//     if (!stageElement) {
+//         LOGE("Get stage element failed!");
+//         return;
+//     }
+//     stageElement->PostponePageTransition();
 }
 
 void PipelineContext::LaunchPageTransition()
 {
-    CHECK_RUN_ON(UI);
-    // if not target stage, use root stage
-    auto stageElement = GetStageElement();
-    if (!stageElement) {
-        LOGE("Get stage element failed!");
-        return;
-    }
-    stageElement->LaunchPageTransition();
+//     CHECK_RUN_ON(UI);
+//     // if not target stage, use root stage
+//     auto stageElement = GetStageElement();
+//     if (!stageElement) {
+//         LOGE("Get stage element failed!");
+//         return;
+//     }
+//     stageElement->LaunchPageTransition();
 }
 
-void PipelineContext::GetBoundingRectData(int32_t nodeId, Rect& rect)
-{
-    auto composeElement = GetComposedElementById(std::to_string(nodeId));
-    if (composeElement) {
-        Rect resultRect = composeElement->GetRenderRect();
-        rect.SetWidth(resultRect.Width());
-        rect.SetHeight(resultRect.Height());
-        rect.SetTop(resultRect.Top());
-        rect.SetLeft(resultRect.Left());
-    }
-}
+// void PipelineContext::GetBoundingRectData(int32_t nodeId, Rect& rect)
+// {
+//     auto composeElement = GetComposedElementById(std::to_string(nodeId));
+//     if (composeElement) {
+//         Rect resultRect = composeElement->GetRenderRect();
+//         rect.SetWidth(resultRect.Width());
+//         rect.SetHeight(resultRect.Height());
+//         rect.SetTop(resultRect.Top());
+//         rect.SetLeft(resultRect.Left());
+//     }
+// }
 
-RefPtr<DialogComponent> PipelineContext::ShowDialog(
-    const DialogProperties& dialogProperties, bool isRightToLeft, const std::string& inspectorTag)
-{
-    CHECK_RUN_ON(UI);
-    const auto& dialog = DialogBuilder::Build(dialogProperties, AceType::WeakClaim(this));
-    if (!dialog) {
-        return nullptr;
-    }
-    dialog->SetInspectorTag(inspectorTag);
-    auto customComponent = AceType::DynamicCast<Component>(dialogProperties.customComponent);
-    if (customComponent) {
-        dialog->SetCustomChild(customComponent);
-    }
-    dialog->SetTextDirection(isRightToLeft ? TextDirection::RTL : TextDirection::LTR);
-    const auto& lastStack = GetLastStack();
-    if (!lastStack) {
-        return nullptr;
-    }
-    LOGI("PipelineContext::ShowDialog id is %{public}d", dialog->GetDialogId());
-    lastStack->PushDialog(dialog);
-    return dialog;
-}
+// RefPtr<DialogComponent> PipelineContext::ShowDialog(
+//     const DialogProperties& dialogProperties, bool isRightToLeft, const std::string& inspectorTag)
+// {
+//     CHECK_RUN_ON(UI);
+//     const auto& dialog = DialogBuilder::Build(dialogProperties, AceType::WeakClaim(this));
+//     if (!dialog) {
+//         return nullptr;
+//     }
+//     dialog->SetInspectorTag(inspectorTag);
+//     auto customComponent = AceType::DynamicCast<Component>(dialogProperties.customComponent);
+//     if (customComponent) {
+//         dialog->SetCustomChild(customComponent);
+//     }
+//     dialog->SetTextDirection(isRightToLeft ? TextDirection::RTL : TextDirection::LTR);
+//     const auto& lastStack = GetLastStack();
+//     if (!lastStack) {
+//         return nullptr;
+//     }
+//     LOGI("PipelineContext::ShowDialog id is %{public}d", dialog->GetDialogId());
+//     lastStack->PushDialog(dialog);
+//     return dialog;
+// }
+// 
+// void PipelineContext::CloseContextMenu()
+// {
+//     auto menu = AceType::DynamicCast<SelectPopupComponent>(contextMenu_);
+//     if (menu) {
+//         menu->HideDialog(SELECT_INVALID_INDEX);
+//     }
+// }
+// 
+// bool PipelineContext::CanPopPage()
+// {
+//     auto stageElement = GetStageElement();
+//     return stageElement && stageElement->CanPopPage();
+// }
+// 
+// void PipelineContext::PopPage()
+// {
+//     CHECK_RUN_ON(UI);
+//     auto stageElement = GetStageElement();
+//     if (stageElement) {
+//         auto topElement = stageElement->GetTopPage();
+//         if (topElement != nullptr) {
+//             std::unordered_map<std::string, std::string> params { { "pageUrl", topElement->GetPageUrl() } };
+//             ResSchedReport::GetInstance().ResSchedDataReport("pop_page", params);
+//         }
+//         stageElement->Pop();
+//     }
+//     ExitAnimation();
+// }
+// 
+// void PipelineContext::PopToPage(int32_t pageId)
+// {
+//     CHECK_RUN_ON(UI);
+//     auto stageElement = GetStageElement();
+//     if (stageElement) {
+//         stageElement->PopToPage(pageId);
+//     }
+// }
 
-void PipelineContext::CloseContextMenu()
-{
-    auto menu = AceType::DynamicCast<SelectPopupComponent>(contextMenu_);
-    if (menu) {
-        menu->HideDialog(SELECT_INVALID_INDEX);
-    }
-}
-
-bool PipelineContext::CanPopPage()
-{
-    auto stageElement = GetStageElement();
-    return stageElement && stageElement->CanPopPage();
-}
-
-void PipelineContext::PopPage()
-{
-    CHECK_RUN_ON(UI);
-    auto stageElement = GetStageElement();
-    if (stageElement) {
-        auto topElement = stageElement->GetTopPage();
-        if (topElement != nullptr) {
-            std::unordered_map<std::string, std::string> params { { "pageUrl", topElement->GetPageUrl() } };
-            ResSchedReport::GetInstance().ResSchedDataReport("pop_page", params);
-        }
-        stageElement->Pop();
-    }
-    ExitAnimation();
-}
-
-void PipelineContext::PopToPage(int32_t pageId)
-{
-    CHECK_RUN_ON(UI);
-    auto stageElement = GetStageElement();
-    if (stageElement) {
-        stageElement->PopToPage(pageId);
-    }
-}
-
-void PipelineContext::RestorePopPage(const RefPtr<PageComponent>& pageComponent)
-{
-    CHECK_RUN_ON(UI);
-    auto stageElement = GetStageElement();
-    if (stageElement) {
-        stageElement->RestorePopPage(pageComponent);
-    }
-}
+// void PipelineContext::RestorePopPage(const RefPtr<PageComponent>& pageComponent)
+// {
+//     CHECK_RUN_ON(UI);
+//     auto stageElement = GetStageElement();
+//     if (stageElement) {
+//         stageElement->RestorePopPage(pageComponent);
+//     }
+// }
 
 bool PipelineContext::CanReplacePage()
 {
-    auto stageElement = GetStageElement();
-    return stageElement && stageElement->CanReplacePage();
+    return false;
+//     auto stageElement = GetStageElement();
+//     return stageElement && stageElement->CanReplacePage();
 }
 
 BaseId::IdType PipelineContext::AddPageTransitionListener(const PageTransitionListenable::CallbackFuncType& funcObject)
 {
-    if (!rootElement_) {
-        LOGE("add page transition listener failed. root element is null.");
-        EventReport::SendAppStartException(AppStartExcepType::PIPELINE_CONTEXT_ERR);
+    // if (!rootElement_) {
+    //     LOGE("add page transition listener failed. root element is null.");
+    //     EventReport::SendAppStartException(AppStartExcepType::PIPELINE_CONTEXT_ERR);
         return 0;
-    }
-    auto stageElement = GetStageElement();
-    if (!stageElement) {
-        LOGE("add page transition listener failed. stage is null.");
-        return 0;
-    }
-    return stageElement->AddPageTransitionListener(funcObject);
+    // }
+    // auto stageElement = GetStageElement();
+    // if (!stageElement) {
+    //     LOGE("add page transition listener failed. stage is null.");
+    //     return 0;
+    // }
+    // return stageElement->AddPageTransitionListener(funcObject);
 }
 
 void PipelineContext::RemovePageTransitionListener(typename BaseId::IdType id)
 {
-    auto stageElement = GetStageElement();
-    if (stageElement) {
-        stageElement->RemovePageTransitionListener(id);
-    }
+    // auto stageElement = GetStageElement();
+    // if (stageElement) {
+    //     stageElement->RemovePageTransitionListener(id);
+    // }
 }
 
 void PipelineContext::ClearPageTransitionListeners()
 {
-    auto stageElement = GetStageElement();
-    if (stageElement) {
-        return stageElement->ClearPageTransitionListeners();
-    }
+    // auto stageElement = GetStageElement();
+    // if (stageElement) {
+    //     return stageElement->ClearPageTransitionListeners();
+    // }
 }
 
-void PipelineContext::ReplacePage(const RefPtr<PageComponent>& pageComponent, const RefPtr<StageElement>& stage,
-    const std::function<void()>& listener)
-{
-    CHECK_RUN_ON(UI);
-    auto stageElement = stage;
-    if (!stage) {
-        stageElement = GetStageElement();
-        if (!stageElement) {
-            LOGE("Get stage element failed!");
-            return;
-        }
-    }
-    if (PageTransitionComponent::HasTransitionComponent(AceType::DynamicCast<Component>(pageComponent))) {
-        stageElement->Replace(pageComponent, listener);
-    } else {
-        RefPtr<DisplayComponent> display = AceType::MakeRefPtr<DisplayComponent>(pageComponent);
-        stageElement->Replace(display, listener);
-    }
-}
+// void PipelineContext::ReplacePage(const RefPtr<PageComponent>& pageComponent, const RefPtr<StageElement>& stage,
+//     const std::function<void()>& listener)
+// {
+//     CHECK_RUN_ON(UI);
+//     auto stageElement = stage;
+//     if (!stage) {
+//         stageElement = GetStageElement();
+//         if (!stageElement) {
+//             LOGE("Get stage element failed!");
+//             return;
+//         }
+//     }
+//     if (PageTransitionComponent::HasTransitionComponent(AceType::DynamicCast<Component>(pageComponent))) {
+//         stageElement->Replace(pageComponent, listener);
+//     } else {
+//         RefPtr<DisplayComponent> display = AceType::MakeRefPtr<DisplayComponent>(pageComponent);
+//         stageElement->Replace(display, listener);
+//     }
+// }
 
-void PipelineContext::ReplacePage(const RefPtr<PageComponent>& pageComponent)
-{
-    ReplacePage(pageComponent, nullptr);
-}
+// void PipelineContext::ReplacePage(const RefPtr<PageComponent>& pageComponent)
+// {
+//     ReplacePage(pageComponent, nullptr);
+// }
 
 bool PipelineContext::ClearInvisiblePages(const std::function<void()>& listener)
 {
-    auto stageElement = GetStageElement();
-    return stageElement && stageElement->ClearOffStage(listener);
+    return false;
+    // auto stageElement = GetStageElement();
+    // return stageElement && stageElement->ClearOffStage(listener);
 }
 
 void PipelineContext::ExitAnimation()
@@ -1346,39 +1354,39 @@ bool PipelineContext::CallRouterBackToPopPage()
         LOGI("CallRouterBackToPopPage(): user consume the back key event");
         return true;
     }
-    auto stageElement = GetStageElement();
-    // declarative frontend need use GetRouterSize to judge, others use GetChildrenList
-    if (frontend->GetRouterSize() <= 1 && stageElement && stageElement->GetChildrenList().size() <= 1) {
-        LOGI("CallRouterBackToPopPage(): current page is the last page");
-        return false;
-    }
-    frontend->CallRouterBack();
-    LOGI("CallRouterBackToPopPage(): current page is not the last");
+    // auto stageElement = GetStageElement();
+    // // declarative frontend need use GetRouterSize to judge, others use GetChildrenList
+    // if (frontend->GetRouterSize() <= 1 && stageElement && stageElement->GetChildrenList().size() <= 1) {
+    //     LOGI("CallRouterBackToPopPage(): current page is the last page");
+    //     return false;
+    // }
+    // frontend->CallRouterBack();
+    // LOGI("CallRouterBackToPopPage(): current page is not the last");
     return true;
 }
 
 bool PipelineContext::PopPageStackOverlay()
 {
-    auto pageStack = GetLastStack();
-    if (!pageStack) {
-        LOGW("No page stack in page.");
-        return false;
-    }
-    if (!pageStack->HasOverlayChild()) {
-        LOGI("No overlay in page, try to pop page.");
-        return false;
-    }
-    LOGI("Pop page overlays");
-    // If last child is popup, use PopPopup to trigger state change event.
-    if (pageStack->PopPopupIfExist()) {
-        return true;
-    }
+    // auto pageStack = GetLastStack();
+    // if (!pageStack) {
+    //     LOGW("No page stack in page.");
+    //     return false;
+    // }
+    // if (!pageStack->HasOverlayChild()) {
+    //     LOGI("No overlay in page, try to pop page.");
+    //     return false;
+    // }
+    // LOGI("Pop page overlays");
+    // // If last child is popup, use PopPopup to trigger state change event.
+    // if (pageStack->PopPopupIfExist()) {
+    //     return true;
+    // }
 
-    if (pageStack->PopDialogIfExist()) {
-        return true;
-    }
+    // if (pageStack->PopDialogIfExist()) {
+    //     return true;
+    // }
 
-    pageStack->PopComponent();
+    // pageStack->PopComponent();
     return true;
 }
 
@@ -1390,65 +1398,65 @@ void PipelineContext::HideOverlays()
     }
 }
 
-void PipelineContext::ScheduleUpdate(const RefPtr<ComposedComponent>& compose)
-{
-    CHECK_RUN_ON(UI);
-    ComposeId id = compose->GetId();
-    const auto& it = composedElementMap_.find(id);
-    if (it != composedElementMap_.end()) {
-        for (const auto& composedElement : it->second) {
-            composedElement->SetUpdateComponent(compose);
-        }
-    }
-    FlushBuildAndLayoutBeforeSurfaceReady();
-}
+// void PipelineContext::ScheduleUpdate(const RefPtr<ComposedComponent>& compose)
+// {
+// //     CHECK_RUN_ON(UI);
+// //     ComposeId id = compose->GetId();
+// //     const auto& it = composedElementMap_.find(id);
+// //     if (it != composedElementMap_.end()) {
+// //         for (const auto& composedElement : it->second) {
+// //             composedElement->SetUpdateComponent(compose);
+// //         }
+// //     }
+// //     FlushBuildAndLayoutBeforeSurfaceReady();
+// }
 
-void PipelineContext::AddComposedElement(const ComposeId& id, const RefPtr<ComposedElement>& element)
-{
-    CHECK_RUN_ON(UI);
-    auto it = composedElementMap_.find(id);
-    if (it != composedElementMap_.end()) {
-        it->second.emplace_back(element);
-    } else {
-        std::list<RefPtr<ComposedElement>> elements;
-        elements.emplace_back(element);
-        composedElementMap_[id] = std::move(elements);
-    }
-}
+// void PipelineContext::AddComposedElement(const ComposeId& id, const RefPtr<ComposedElement>& element)
+// {
+//     CHECK_RUN_ON(UI);
+//     auto it = composedElementMap_.find(id);
+//     if (it != composedElementMap_.end()) {
+//         it->second.emplace_back(element);
+//     } else {
+//         std::list<RefPtr<ComposedElement>> elements;
+//         elements.emplace_back(element);
+//         composedElementMap_[id] = std::move(elements);
+//     }
+// }
 
-void PipelineContext::RemoveComposedElement(const ComposeId& id, const RefPtr<ComposedElement>& element)
-{
-    CHECK_RUN_ON(UI);
-    auto it = composedElementMap_.find(id);
-    if (it != composedElementMap_.end()) {
-        it->second.remove(element);
-        if (it->second.empty()) {
-            composedElementMap_.erase(it);
-        }
-    }
-}
-
-void PipelineContext::AddDirtyElement(const RefPtr<Element>& dirtyElement)
-{
-    CHECK_RUN_ON(UI);
-    if (!dirtyElement) {
-        LOGW("dirtyElement is null");
-        return;
-    }
-    dirtyElements_.emplace(dirtyElement);
-    hasIdleTasks_ = true;
-    window_->RequestFrame();
-}
-
-void PipelineContext::AddNeedRebuildFocusElement(const RefPtr<Element>& focusElement)
-{
-    CHECK_RUN_ON(UI);
-    if (!focusElement) {
-        LOGW("focusElement is null");
-        return;
-    }
-    needRebuildFocusElement_.emplace(focusElement);
-}
+// void PipelineContext::RemoveComposedElement(const ComposeId& id, const RefPtr<ComposedElement>& element)
+// {
+//     CHECK_RUN_ON(UI);
+//     auto it = composedElementMap_.find(id);
+//     if (it != composedElementMap_.end()) {
+//         it->second.remove(element);
+//         if (it->second.empty()) {
+//             composedElementMap_.erase(it);
+//         }
+//     }
+// }
+// 
+// void PipelineContext::AddDirtyElement(const RefPtr<Element>& dirtyElement)
+// {
+//     CHECK_RUN_ON(UI);
+//     if (!dirtyElement) {
+//         LOGW("dirtyElement is null");
+//         return;
+//     }
+//     dirtyElements_.emplace(dirtyElement);
+//     hasIdleTasks_ = true;
+//     window_->RequestFrame();
+// }
+// 
+// void PipelineContext::AddNeedRebuildFocusElement(const RefPtr<Element>& focusElement)
+// {
+//     CHECK_RUN_ON(UI);
+//     if (!focusElement) {
+//         LOGW("focusElement is null");
+//         return;
+//     }
+//     needRebuildFocusElement_.emplace(focusElement);
+// }
 
 void PipelineContext::AddDirtyRenderNode(const RefPtr<RenderNode>& renderNode, bool overlay)
 {
@@ -1560,211 +1568,212 @@ void PipelineContext::RemoveScheduleTask(uint32_t id)
 
 RefPtr<RenderNode> PipelineContext::DragTestAll(const TouchEvent& point)
 {
-    return DragTest(point, rootElement_->GetRenderNode(), 0);
+    // return DragTest(point, rootElement_->GetRenderNode(), 0);
+    return nullptr;
 }
 
 RefPtr<RenderNode> PipelineContext::DragTest(
     const TouchEvent& point, const RefPtr<RenderNode>& renderNode, int32_t deep)
 {
-    if (AceType::InstanceOf<RenderBox>(renderNode) && renderNode->onDomDragEnter_ && renderNode->IsPointInBox(point)) {
-        return renderNode;
-    }
+    // if (AceType::InstanceOf<RenderBox>(renderNode) && renderNode->onDomDragEnter_ && renderNode->IsPointInBox(point)) {
+    //     return renderNode;
+    // }
 
-    std::list<RefPtr<RenderNode>> renderNodeLst = renderNode->GetChildren();
-    for (auto it = renderNodeLst.begin(); it != renderNodeLst.end(); it++) {
-        RefPtr<RenderNode> tmp = DragTest(point, *it, deep + 1);
-        if (tmp != nullptr) {
-            return tmp;
-        }
-    }
+    // std::list<RefPtr<RenderNode>> renderNodeLst = renderNode->GetChildren();
+    // for (auto it = renderNodeLst.begin(); it != renderNodeLst.end(); it++) {
+    //     RefPtr<RenderNode> tmp = DragTest(point, *it, deep + 1);
+    //     if (tmp != nullptr) {
+    //         return tmp;
+    //     }
+    // }
     return nullptr;
 }
 
 void PipelineContext::OnTouchEvent(const TouchEvent& point, bool isSubPipe)
 {
-    CHECK_RUN_ON(UI);
-    ACE_FUNCTION_TRACE();
-    if (!rootElement_) {
-        LOGE("root element is nullptr");
-        return;
-    }
-    auto scalePoint = point.CreateScalePoint(viewScale_);
-    ResSchedReport::GetInstance().OnTouchEvent(scalePoint.type);
-    if (scalePoint.type == TouchType::DOWN) {
-        eventManager_->HandleOutOfRectCallback(
-            { scalePoint.x, scalePoint.y, scalePoint.sourceType }, rectCallbackList_);
-        eventManager_->HandleGlobalEvent(scalePoint, textOverlayManager_);
-        TouchRestrict touchRestrict { TouchRestrict::NONE };
-        touchRestrict.sourceType = point.sourceType;
-        auto frontEnd = GetFrontend();
-        if (frontEnd && (frontEnd->GetType() == FrontendType::JS_CARD)) {
-            touchRestrict.UpdateForbiddenType(TouchRestrict::LONG_PRESS);
-        }
-        eventManager_->TouchTest(
-            scalePoint, rootElement_->GetRenderNode(), touchRestrict, GetPluginEventOffset(), viewScale_, isSubPipe);
-
-        for (size_t i = 0; i < touchPluginPipelineContext_.size(); i++) {
-            auto pipelineContext = DynamicCast<PipelineContext>(touchPluginPipelineContext_[i].Upgrade());
-            if (!pipelineContext || !pipelineContext->rootElement_) {
-                continue;
-            }
-            auto pluginPoint = point.UpdateScalePoint(viewScale_, pipelineContext->GetPluginEventOffset().GetX(),
-                pipelineContext->GetPluginEventOffset().GetY(), point.id);
-            auto eventManager = pipelineContext->GetEventManager();
-            if (eventManager) {
-                eventManager->SetInstanceId(pipelineContext->GetInstanceId());
-            }
-            pipelineContext->OnTouchEvent(pluginPoint, true);
-        }
-    }
-    isMoving_ = scalePoint.type == TouchType::MOVE ? true : isMoving_;
-    if (isKeyEvent_) {
-        SetIsKeyEvent(false);
-    }
-    if (isSubPipe) {
-        return;
-    }
-    if (scalePoint.type == TouchType::MOVE) {
-        touchEvents_.emplace_back(point);
-        window_->RequestFrame();
-        return;
-    }
-
-    std::optional<TouchEvent> lastMoveEvent;
-    if (scalePoint.type == TouchType::UP && !touchEvents_.empty()) {
-        for (auto iter = touchEvents_.begin(); iter != touchEvents_.end();) {
-            auto movePoint = (*iter).CreateScalePoint(GetViewScale());
-            if (scalePoint.id == movePoint.id) {
-                lastMoveEvent = movePoint;
-                iter = touchEvents_.erase(iter);
-            } else {
-                ++iter;
-            }
-        }
-        if (lastMoveEvent.has_value()) {
-            eventManager_->DispatchTouchEvent(lastMoveEvent.value());
-        }
-    }
-
-    eventManager_->DispatchTouchEvent(scalePoint);
-    if (scalePoint.type == TouchType::UP) {
-        touchPluginPipelineContext_.clear();
-        eventManager_->SetInstanceId(GetInstanceId());
-    }
-    window_->RequestFrame();
+//     CHECK_RUN_ON(UI);
+//     ACE_FUNCTION_TRACE();
+//     if (!rootElement_) {
+//         LOGE("root element is nullptr");
+//         return;
+//     }
+//     auto scalePoint = point.CreateScalePoint(viewScale_);
+//     ResSchedReport::GetInstance().OnTouchEvent(scalePoint.type);
+//     if (scalePoint.type == TouchType::DOWN) {
+//         eventManager_->HandleOutOfRectCallback(
+//             { scalePoint.x, scalePoint.y, scalePoint.sourceType }, rectCallbackList_);
+//         eventManager_->HandleGlobalEvent(scalePoint, textOverlayManager_);
+//         TouchRestrict touchRestrict { TouchRestrict::NONE };
+//         touchRestrict.sourceType = point.sourceType;
+//         auto frontEnd = GetFrontend();
+//         if (frontEnd && (frontEnd->GetType() == FrontendType::JS_CARD)) {
+//             touchRestrict.UpdateForbiddenType(TouchRestrict::LONG_PRESS);
+//         }
+//         eventManager_->TouchTest(
+//             scalePoint, rootElement_->GetRenderNode(), touchRestrict, GetPluginEventOffset(), viewScale_, isSubPipe);
+// 
+//         for (size_t i = 0; i < touchPluginPipelineContext_.size(); i++) {
+//             auto pipelineContext = DynamicCast<PipelineContext>(touchPluginPipelineContext_[i].Upgrade());
+//             if (!pipelineContext || !pipelineContext->rootElement_) {
+//                 continue;
+//             }
+//             auto pluginPoint = point.UpdateScalePoint(viewScale_, pipelineContext->GetPluginEventOffset().GetX(),
+//                 pipelineContext->GetPluginEventOffset().GetY(), point.id);
+//             auto eventManager = pipelineContext->GetEventManager();
+//             if (eventManager) {
+//                 eventManager->SetInstanceId(pipelineContext->GetInstanceId());
+//             }
+//             pipelineContext->OnTouchEvent(pluginPoint, true);
+//         }
+//     }
+//     isMoving_ = scalePoint.type == TouchType::MOVE ? true : isMoving_;
+//     if (isKeyEvent_) {
+//         SetIsKeyEvent(false);
+//     }
+//     if (isSubPipe) {
+//         return;
+//     }
+//     if (scalePoint.type == TouchType::MOVE) {
+//         touchEvents_.emplace_back(point);
+//         window_->RequestFrame();
+//         return;
+//     }
+// 
+//     std::optional<TouchEvent> lastMoveEvent;
+//     if (scalePoint.type == TouchType::UP && !touchEvents_.empty()) {
+//         for (auto iter = touchEvents_.begin(); iter != touchEvents_.end();) {
+//             auto movePoint = (*iter).CreateScalePoint(GetViewScale());
+//             if (scalePoint.id == movePoint.id) {
+//                 lastMoveEvent = movePoint;
+//                 iter = touchEvents_.erase(iter);
+//             } else {
+//                 ++iter;
+//             }
+//         }
+//         if (lastMoveEvent.has_value()) {
+//             eventManager_->DispatchTouchEvent(lastMoveEvent.value());
+//         }
+//     }
+// 
+//     eventManager_->DispatchTouchEvent(scalePoint);
+//     if (scalePoint.type == TouchType::UP) {
+//         touchPluginPipelineContext_.clear();
+//         eventManager_->SetInstanceId(GetInstanceId());
+//     }
+//     window_->RequestFrame();
 }
 
 void PipelineContext::FlushTouchEvents()
 {
-    CHECK_RUN_ON(UI);
-    ACE_FUNCTION_TRACE();
-    if (!rootElement_) {
-        LOGE("root element is nullptr");
-        return;
-    }
-    {
-        eventManager_->FlushTouchEventsBegin(touchEvents_);
-        std::unordered_set<int32_t> moveEventIds;
-        decltype(touchEvents_) touchEvents(std::move(touchEvents_));
-        if (touchEvents.empty()) {
-            return;
-        }
-        std::list<TouchEvent> touchPoints;
-        for (auto iter = touchEvents.rbegin(); iter != touchEvents.rend(); ++iter) {
-            auto scalePoint = (*iter).CreateScalePoint(GetViewScale());
-            auto result = moveEventIds.emplace(scalePoint.id);
-            if (result.second) {
-                touchPoints.emplace_front(scalePoint);
-            }
-        }
-
-        auto maxSize = touchPoints.size();
-        for (auto iter = touchPoints.rbegin(); iter != touchPoints.rend(); ++iter) {
-            maxSize--;
-            if (maxSize == 0) {
-                eventManager_->FlushTouchEventsEnd(touchPoints);
-            }
-            eventManager_->DispatchTouchEvent(*iter);
-        }
-    }
+//     CHECK_RUN_ON(UI);
+//     ACE_FUNCTION_TRACE();
+//     if (!rootElement_) {
+//         LOGE("root element is nullptr");
+//         return;
+//     }
+//     {
+//         eventManager_->FlushTouchEventsBegin(touchEvents_);
+//         std::unordered_set<int32_t> moveEventIds;
+//         decltype(touchEvents_) touchEvents(std::move(touchEvents_));
+//         if (touchEvents.empty()) {
+//             return;
+//         }
+//         std::list<TouchEvent> touchPoints;
+//         for (auto iter = touchEvents.rbegin(); iter != touchEvents.rend(); ++iter) {
+//             auto scalePoint = (*iter).CreateScalePoint(GetViewScale());
+//             auto result = moveEventIds.emplace(scalePoint.id);
+//             if (result.second) {
+//                 touchPoints.emplace_front(scalePoint);
+//             }
+//         }
+// 
+//         auto maxSize = touchPoints.size();
+//         for (auto iter = touchPoints.rbegin(); iter != touchPoints.rend(); ++iter) {
+//             maxSize--;
+//             if (maxSize == 0) {
+//                 eventManager_->FlushTouchEventsEnd(touchPoints);
+//             }
+//             eventManager_->DispatchTouchEvent(*iter);
+//         }
+//     }
 }
 
 bool PipelineContext::OnKeyEvent(const KeyEvent& event)
 {
-    CHECK_RUN_ON(UI);
-    if (!rootElement_) {
-        LOGE("the root element is nullptr");
-        EventReport::SendAppStartException(AppStartExcepType::PIPELINE_CONTEXT_ERR);
-        return false;
-    }
-    rootElement_->HandleSpecifiedKey(event);
-
-    SetShortcutKey(event);
-
-    pressedKeyCodes = event.pressedCodes;
-    isKeyCtrlPressed_ = !pressedKeyCodes.empty() && (pressedKeyCodes.back() == KeyCode::KEY_CTRL_LEFT ||
-                                                        pressedKeyCodes.back() == KeyCode::KEY_CTRL_RIGHT);
-    if ((event.code == KeyCode::KEY_CTRL_LEFT || event.code == KeyCode::KEY_CTRL_RIGHT) &&
-        event.action == KeyAction::UP) {
-        if (isOnScrollZoomEvent_) {
-            zoomEventA_.type = TouchType::UP;
-            zoomEventB_.type = TouchType::UP;
-            LOGI("Send TouchEventA(%{public}f, %{public}f, %{public}zu)", zoomEventA_.x, zoomEventA_.y,
-                zoomEventA_.type);
-            OnTouchEvent(zoomEventA_);
-            LOGI("Send TouchEventB(%{public}f, %{public}f, %{public}zu)", zoomEventB_.x, zoomEventB_.y,
-                zoomEventB_.type);
-            OnTouchEvent(zoomEventB_);
-            isOnScrollZoomEvent_ = false;
-        }
-    }
-
-    if (event.code == KeyCode::KEY_TAB && event.action == KeyAction::DOWN && !isTabKeyPressed_) {
-        isTabKeyPressed_ = true;
-    }
-    auto lastPage = GetLastPage();
-    if (lastPage) {
-        if (!eventManager_->DispatchTabIndexEvent(event, rootElement_, lastPage)) {
-            return eventManager_->DispatchKeyEvent(event, rootElement_);
-        }
-    } else {
-        if (!eventManager_->DispatchTabIndexEvent(event, rootElement_, rootElement_)) {
-            return eventManager_->DispatchKeyEvent(event, rootElement_);
-        }
-    }
+//     CHECK_RUN_ON(UI);
+//     if (!rootElement_) {
+//         LOGE("the root element is nullptr");
+//         EventReport::SendAppStartException(AppStartExcepType::PIPELINE_CONTEXT_ERR);
+//         return false;
+//     }
+//     rootElement_->HandleSpecifiedKey(event);
+// 
+//     SetShortcutKey(event);
+// 
+//     pressedKeyCodes = event.pressedCodes;
+//     isKeyCtrlPressed_ = !pressedKeyCodes.empty() && (pressedKeyCodes.back() == KeyCode::KEY_CTRL_LEFT ||
+//                                                         pressedKeyCodes.back() == KeyCode::KEY_CTRL_RIGHT);
+//     if ((event.code == KeyCode::KEY_CTRL_LEFT || event.code == KeyCode::KEY_CTRL_RIGHT) &&
+//         event.action == KeyAction::UP) {
+//         if (isOnScrollZoomEvent_) {
+//             zoomEventA_.type = TouchType::UP;
+//             zoomEventB_.type = TouchType::UP;
+//             LOGI("Send TouchEventA(%{public}f, %{public}f, %{public}zu)", zoomEventA_.x, zoomEventA_.y,
+//                 zoomEventA_.type);
+//             OnTouchEvent(zoomEventA_);
+//             LOGI("Send TouchEventB(%{public}f, %{public}f, %{public}zu)", zoomEventB_.x, zoomEventB_.y,
+//                 zoomEventB_.type);
+//             OnTouchEvent(zoomEventB_);
+//             isOnScrollZoomEvent_ = false;
+//         }
+//     }
+// 
+//     if (event.code == KeyCode::KEY_TAB && event.action == KeyAction::DOWN && !isTabKeyPressed_) {
+//         isTabKeyPressed_ = true;
+//     }
+//     // auto lastPage = GetLastPage();
+//     // if (lastPage) {
+//     //     if (!eventManager_->DispatchTabIndexEvent(event, rootElement_, lastPage)) {
+//     //         return eventManager_->DispatchKeyEvent(event, rootElement_);
+//     //     }
+//     // } else {
+//     //     if (!eventManager_->DispatchTabIndexEvent(event, rootElement_, rootElement_)) {
+//     //         return eventManager_->DispatchKeyEvent(event, rootElement_);
+//     //     }
+//     // }
     return true;
 }
 
 bool PipelineContext::RequestDefaultFocus()
 {
-    RefPtr<FocusNode> defaultFocusNode;
-    std::string mainNodeName;
-    auto curPageElement = GetLastPage();
-    if (curPageElement) {
-        if (curPageElement->IsDefaultHasFocused()) {
-            return false;
-        }
-        curPageElement->SetIsDefaultHasFocused(true);
-        defaultFocusNode = curPageElement->GetChildDefaultFocusNode();
-        mainNodeName = std::string(AceType::TypeName(curPageElement));
-    } else if (rootElement_) {
-        if (rootElement_->IsDefaultHasFocused()) {
-            return false;
-        }
-        rootElement_->SetIsDefaultHasFocused(true);
-        defaultFocusNode = rootElement_->GetChildDefaultFocusNode();
-        mainNodeName = std::string(AceType::TypeName(rootElement_));
-    } else {
-        LOGE("RequestDefaultFocus: rootElement or pageElement is nullptr!");
+    // RefPtr<FocusNode> defaultFocusNode;
+    // std::string mainNodeName;
+    // auto curPageElement = GetLastPage();
+    // if (curPageElement) {
+    //     if (curPageElement->IsDefaultHasFocused()) {
+    //         return false;
+    //     }
+    //     curPageElement->SetIsDefaultHasFocused(true);
+    //     defaultFocusNode = curPageElement->GetChildDefaultFocusNode();
+    //     mainNodeName = std::string(AceType::TypeName(curPageElement));
+    // } else if (rootElement_) {
+    //     if (rootElement_->IsDefaultHasFocused()) {
+    //         return false;
+    //     }
+    //     rootElement_->SetIsDefaultHasFocused(true);
+    //     defaultFocusNode = rootElement_->GetChildDefaultFocusNode();
+    //     mainNodeName = std::string(AceType::TypeName(rootElement_));
+    // } else {
+    //     LOGE("RequestDefaultFocus: rootElement or pageElement is nullptr!");
+    //     return false;
+    // }
+    // if (!defaultFocusNode) {
+    //     return false;
+    // }
+    // if (!defaultFocusNode->IsFocusableWholePath()) {
         return false;
-    }
-    if (!defaultFocusNode) {
-        return false;
-    }
-    if (!defaultFocusNode->IsFocusableWholePath()) {
-        return false;
-    }
-    return defaultFocusNode->RequestFocusImmediately();
+    // }
+    // return defaultFocusNode->RequestFocusImmediately();
 }
 
 void PipelineContext::SetShortcutKey(const KeyEvent& event)
@@ -1803,36 +1812,36 @@ void PipelineContext::SetShortcutKey(const KeyEvent& event)
 
 void PipelineContext::OnMouseEvent(const MouseEvent& event)
 {
-    CHECK_RUN_ON(UI);
-
-    if ((event.action == MouseAction::RELEASE || event.action == MouseAction::PRESS ||
-            event.action == MouseAction::MOVE) &&
-        (event.button == MouseButton::LEFT_BUTTON || event.pressedButtons == MOUSE_PRESS_LEFT)) {
-        auto touchPoint = event.CreateTouchPoint();
-        OnTouchEvent(touchPoint);
-    }
-
-    CHECK_NULL_VOID(rootElement_);
-    auto scaleEvent = event.CreateScaleEvent(viewScale_);
-    if (event.action == MouseAction::PRESS && event.button != MouseButton::LEFT_BUTTON) {
-        eventManager_->HandleOutOfRectCallback(
-            { scaleEvent.x, scaleEvent.y, scaleEvent.sourceType }, rectCallbackList_);
-    }
-    eventManager_->MouseTest(scaleEvent, rootElement_->GetRenderNode());
-    eventManager_->DispatchMouseEvent(scaleEvent);
-    eventManager_->DispatchMouseHoverAnimation(scaleEvent);
-    eventManager_->DispatchMouseHoverEvent(scaleEvent);
-#ifdef ENABLE_ROSEN_BACKEND
-    std::chrono::high_resolution_clock::duration epoch_time = event.time.time_since_epoch();
-    auto eventTimestamp = std::chrono::duration_cast<std::chrono::nanoseconds>(epoch_time);
-    if (SystemProperties::GetRosenBackendEnabled() && rsUIDirector_) {
-        std::string abilityName = AceApplicationInfo::GetInstance().GetProcessName().empty()
-                                      ? AceApplicationInfo::GetInstance().GetPackageName()
-                                      : AceApplicationInfo::GetInstance().GetProcessName();
-        rsUIDirector_->SetTimeStamp(eventTimestamp.count(), abilityName);
-    }
-#endif
-    FlushMessages();
+//     CHECK_RUN_ON(UI);
+// 
+//     if ((event.action == MouseAction::RELEASE || event.action == MouseAction::PRESS ||
+//             event.action == MouseAction::MOVE) &&
+//         (event.button == MouseButton::LEFT_BUTTON || event.pressedButtons == MOUSE_PRESS_LEFT)) {
+//         auto touchPoint = event.CreateTouchPoint();
+//         OnTouchEvent(touchPoint);
+//     }
+// 
+//     CHECK_NULL_VOID(rootElement_);
+//     auto scaleEvent = event.CreateScaleEvent(viewScale_);
+//     if (event.action == MouseAction::PRESS && event.button != MouseButton::LEFT_BUTTON) {
+//         eventManager_->HandleOutOfRectCallback(
+//             { scaleEvent.x, scaleEvent.y, scaleEvent.sourceType }, rectCallbackList_);
+//     }
+//     eventManager_->MouseTest(scaleEvent, rootElement_->GetRenderNode());
+//     eventManager_->DispatchMouseEvent(scaleEvent);
+//     eventManager_->DispatchMouseHoverAnimation(scaleEvent);
+//     eventManager_->DispatchMouseHoverEvent(scaleEvent);
+// #ifdef ENABLE_ROSEN_BACKEND
+//     std::chrono::high_resolution_clock::duration epoch_time = event.time.time_since_epoch();
+//     auto eventTimestamp = std::chrono::duration_cast<std::chrono::nanoseconds>(epoch_time);
+//     if (SystemProperties::GetRosenBackendEnabled() && rsUIDirector_) {
+//         std::string abilityName = AceApplicationInfo::GetInstance().GetProcessName().empty()
+//                                       ? AceApplicationInfo::GetInstance().GetPackageName()
+//                                       : AceApplicationInfo::GetInstance().GetProcessName();
+//         rsUIDirector_->SetTimeStamp(eventTimestamp.count(), abilityName);
+//     }
+// #endif
+//     FlushMessages();
 }
 
 void PipelineContext::CreateTouchEventOnZoom(const AxisEvent& event)
@@ -1908,14 +1917,14 @@ void PipelineContext::OnAxisEvent(const AxisEvent& event)
 
     if (event.action == AxisAction::BEGIN) {
         TouchRestrict touchRestrict { TouchRestrict::NONE };
-        eventManager_->TouchTest(scaleEvent, rootElement_->GetRenderNode(), touchRestrict);
+        // eventManager_->TouchTest(scaleEvent, rootElement_->GetRenderNode(), touchRestrict);
     }
     eventManager_->DispatchTouchEvent(scaleEvent);
 
-    if (event.action == AxisAction::BEGIN || event.action == AxisAction::UPDATE) {
-        eventManager_->AxisTest(scaleEvent, rootElement_->GetRenderNode());
-        eventManager_->DispatchAxisEvent(scaleEvent);
-    }
+    // if (event.action == AxisAction::BEGIN || event.action == AxisAction::UPDATE) {
+    //     // eventManager_->AxisTest(scaleEvent, rootElement_->GetRenderNode());
+    //     eventManager_->DispatchAxisEvent(scaleEvent);
+    // }
 
     auto mouseEvent = ConvertAxisToMouse(event);
     OnMouseEvent(mouseEvent);
@@ -1941,25 +1950,25 @@ void PipelineContext::AddToHoverList(const RefPtr<RenderNode>& node)
 
 bool PipelineContext::OnRotationEvent(const RotationEvent& event) const
 {
-    CHECK_RUN_ON(UI);
-    if (!rootElement_) {
-        LOGE("the root element is nullptr");
-        EventReport::SendAppStartException(AppStartExcepType::PIPELINE_CONTEXT_ERR);
+    // CHECK_RUN_ON(UI);
+    // if (!rootElement_) {
+    //     LOGE("the root element is nullptr");
+    //     EventReport::SendAppStartException(AppStartExcepType::PIPELINE_CONTEXT_ERR);
         return false;
-    }
+    // }
 
-    RefPtr<StackElement> stackElement = GetLastStack();
-    if (!stackElement) {
-        LOGE("the stack element is nullptr");
-        return false;
-    }
-    RefPtr<RenderNode> stackRenderNode = stackElement->GetRenderNode();
-    if (!stackRenderNode) {
-        LOGE("the stack render node is nullptr");
-        return false;
-    }
+    // RefPtr<StackElement> stackElement = GetLastStack();
+    // if (!stackElement) {
+    //     LOGE("the stack element is nullptr");
+    //     return false;
+    // }
+    // RefPtr<RenderNode> stackRenderNode = stackElement->GetRenderNode();
+    // if (!stackRenderNode) {
+    //     LOGE("the stack render node is nullptr");
+    //     return false;
+    // }
 
-    return eventManager_->DispatchRotationEvent(event, stackRenderNode, requestedRenderNode_.Upgrade());
+    // return eventManager_->DispatchRotationEvent(event, stackRenderNode, requestedRenderNode_.Upgrade());
 }
 
 void PipelineContext::SetCardViewPosition(int id, float offsetX, float offsetY)
@@ -2058,29 +2067,29 @@ void PipelineContext::OnVirtualKeyboardHeightChange(float keyboardHeight,
             (height - positionY) > 100.0 ? newKeyboardHeight - (height - positionY) / 2.0 : newKeyboardHeight;
         LOGI("OnVirtualKeyboardAreaChange positionY:%{public}f safeArea:%{public}f offsetFix:%{public}f", positionY,
             (height - newKeyboardHeight), offsetFix);
-        if (NearZero(newKeyboardHeight)) {
-            if (textFieldManager_ && AceType::InstanceOf<TextFieldManager>(textFieldManager_)) {
-                auto textFieldManager = AceType::DynamicCast<TextFieldManager>(textFieldManager_);
-                if (textFieldManager->ResetSlidingPanelParentHeight()) {
-                    return;
-                }
-            }
-            SetRootSizeWithWidthHeight(width_, height_, 0);
-            rootOffset_.SetY(0.0);
-        } else if (positionY > (height - newKeyboardHeight) && offsetFix > 0.0) {
-            if (textFieldManager_ && AceType::InstanceOf<TextFieldManager>(textFieldManager_)) {
-                auto textFieldManager = AceType::DynamicCast<TextFieldManager>(textFieldManager_);
-                if (textFieldManager->UpdatePanelForVirtualKeyboard(-offsetFix, height)) {
-                    return;
-                }
-            }
-            SetRootSizeWithWidthHeight(width_, height_, -offsetFix);
-            rootOffset_.SetY(-offsetFix);
-        }
+        //if (NearZero(newKeyboardHeight)) {
+        //    if (textFieldManager_ && AceType::InstanceOf<TextFieldManager>(textFieldManager_)) {
+        //        auto textFieldManager = AceType::DynamicCast<TextFieldManager>(textFieldManager_);
+        //        if (textFieldManager->ResetSlidingPanelParentHeight()) {
+        //            return;
+        //        }
+        //    }
+        //    SetRootSizeWithWidthHeight(width_, height_, 0);
+        //    rootOffset_.SetY(0.0);
+        //} else if (positionY > (height - newKeyboardHeight) && offsetFix > 0.0) {
+        //    if (textFieldManager_ && AceType::InstanceOf<TextFieldManager>(textFieldManager_)) {
+        //        auto textFieldManager = AceType::DynamicCast<TextFieldManager>(textFieldManager_);
+        //        if (textFieldManager->UpdatePanelForVirtualKeyboard(-offsetFix, height)) {
+        //            return;
+        //        }
+        //    }
+        //    SetRootSizeWithWidthHeight(width_, height_, -offsetFix);
+        //    rootOffset_.SetY(-offsetFix);
+        //}
     };
 
-    AnimationOption option = AnimationUtil::CreateKeyboardAnimationOption(keyboardAnimationConfig_, keyboardHeight);
-    Animate(option, option.GetCurve(), func);
+    // AnimationOption option = AnimationUtil::CreateKeyboardAnimationOption(keyboardAnimationConfig_, keyboardHeight);
+    // Animate(option, option.GetCurve(), func);
 
 #ifdef ENABLE_ROSEN_BACKEND
     if (rsTransaction) {
@@ -2103,41 +2112,41 @@ void PipelineContext::FlushPipelineImmediately()
 void PipelineContext::WindowSizeChangeAnimate(int32_t width, int32_t height, WindowSizeChangeReason type,
     const std::shared_ptr<Rosen::RSTransaction>& rsTransaction)
 {
-    static const bool IsWindowSizeAnimationEnabled = SystemProperties::IsWindowSizeAnimationEnabled();
-    if (!rootElement_ || !rootElement_->GetRenderNode() || !IsWindowSizeAnimationEnabled) {
-        LOGE("RootNodeAnimation: no root element found, no animation configured");
-        SetRootSizeWithWidthHeight(width, height);
-        return;
-    }
-    auto rootNode = AceType::DynamicCast<RenderRoot>(rootElement_->GetRenderNode());
-    switch (type) {
-        case WindowSizeChangeReason::RECOVER:
-        case WindowSizeChangeReason::MAXIMIZE: {
-            AnimationOption option;
-            constexpr int32_t duration = 400;
-            option.SetDuration(duration);
-            auto curve = MakeRefPtr<DecelerationCurve>();
-            option.SetCurve(curve);
-            Animate(option, curve, [width, height, this]() {
-                SetRootSizeWithWidthHeight(width, height);
-                FlushLayout();
-            });
-            break;
-        }
-        case WindowSizeChangeReason::ROTATION: {
-            SetRootSizeWithWidthHeight(width, height);
-            FlushLayout();
-            break;
-        }
-        case WindowSizeChangeReason::DRAG_START:
-        case WindowSizeChangeReason::DRAG:
-        case WindowSizeChangeReason::DRAG_END:
-        case WindowSizeChangeReason::RESIZE:
-        case WindowSizeChangeReason::UNDEFINED:
-        default: {
-            SetRootSizeWithWidthHeight(width, height);
-        }
-    }
+    // static const bool IsWindowSizeAnimationEnabled = SystemProperties::IsWindowSizeAnimationEnabled();
+    // if (!rootElement_ || !rootElement_->GetRenderNode() || !IsWindowSizeAnimationEnabled) {
+    //     LOGE("RootNodeAnimation: no root element found, no animation configured");
+    //     SetRootSizeWithWidthHeight(width, height);
+    //     return;
+    // }
+    // auto rootNode = AceType::DynamicCast<RenderRoot>(rootElement_->GetRenderNode());
+    // switch (type) {
+    //     case WindowSizeChangeReason::RECOVER:
+    //     case WindowSizeChangeReason::MAXIMIZE: {
+    //         AnimationOption option;
+    //         constexpr int32_t duration = 400;
+    //         option.SetDuration(duration);
+    //         auto curve = MakeRefPtr<DecelerationCurve>();
+    //         option.SetCurve(curve);
+    //         Animate(option, curve, [width, height, this]() {
+    //             SetRootSizeWithWidthHeight(width, height);
+    //             FlushLayout();
+    //         });
+    //         break;
+    //     }
+    //     case WindowSizeChangeReason::ROTATION: {
+    //         SetRootSizeWithWidthHeight(width, height);
+    //         FlushLayout();
+    //         break;
+    //     }
+    //     case WindowSizeChangeReason::DRAG_START:
+    //     case WindowSizeChangeReason::DRAG:
+    //     case WindowSizeChangeReason::DRAG_END:
+    //     case WindowSizeChangeReason::RESIZE:
+    //     case WindowSizeChangeReason::UNDEFINED:
+    //     default: {
+    //         SetRootSizeWithWidthHeight(width, height);
+    //     }
+    // }
 }
 
 void PipelineContext::OnSurfaceChanged(int32_t width, int32_t height, WindowSizeChangeReason type,
@@ -2170,9 +2179,9 @@ void PipelineContext::OnSurfaceChanged(int32_t width, int32_t height, WindowSize
         double newRootHeight = height / viewScale_;
         double newRootWidth = width / viewScale_;
         double offsetHeight = rootHeight_ - newRootHeight;
-        if (textFieldManager_ && GetLastPage()) {
-            textFieldManager_->MovePage(GetLastPage()->GetPageId(), { newRootWidth, newRootHeight }, offsetHeight);
-        }
+        // if (textFieldManager_ && GetLastPage()) {
+        //     textFieldManager_->MovePage(GetLastPage()->GetPageId(), { newRootWidth, newRootHeight }, offsetHeight);
+        // }
     }
 
     taskExecutor_->PostTask(
@@ -2185,13 +2194,13 @@ void PipelineContext::OnSurfaceChanged(int32_t width, int32_t height, WindowSize
         TaskExecutor::TaskType::JS, "ArkUISurfaceChanged");
 
     // init transition clip size when surface changed.
-    const auto& pageElement = GetLastPage();
-    if (pageElement) {
-        const auto& transitionElement = AceType::DynamicCast<PageTransitionElement>(pageElement->GetFirstChild());
-        if (transitionElement) {
-            transitionElement->InitTransitionClip();
-        }
-    }
+    // const auto& pageElement = GetLastPage();
+    // if (pageElement) {
+    //     const auto& transitionElement = AceType::DynamicCast<PageTransitionElement>(pageElement->GetFirstChild());
+    //     if (transitionElement) {
+    //         transitionElement->InitTransitionClip();
+    //     }
+    // }
 #ifdef ENABLE_ROSEN_BACKEND
     WindowSizeChangeAnimate(width, height, type, rsTransaction);
 #else
@@ -2242,23 +2251,23 @@ void PipelineContext::OnSystemBarHeightChanged(double statusBar, double navigati
         navigationBarHeight = navigationBar / viewScale_ / dipScale_;
     }
 
-    if ((!NearEqual(statusBarHeight, statusBarHeight_)) || (!NearEqual(navigationBarHeight, navigationBarHeight_))) {
-        statusBarHeight_ = statusBarHeight;
-        navigationBarHeight_ = navigationBarHeight;
-        if (windowModal_ == WindowModal::SEMI_MODAL || windowModal_ == WindowModal::SEMI_MODAL_FULL_SCREEN) {
-            auto semiModal = AceType::DynamicCast<SemiModalElement>(rootElement_->GetFirstChild());
-            if (semiModal) {
-                semiModal->UpdateSystemBarHeight(statusBarHeight_, navigationBarHeight_);
-            }
-        } else if (windowModal_ == WindowModal::DIALOG_MODAL) {
-            auto dialogModal = AceType::DynamicCast<DialogModalElement>(rootElement_->GetFirstChild());
-            if (dialogModal) {
-                dialogModal->UpdateSystemBarHeight(statusBarHeight_, navigationBarHeight_);
-            }
-        } else {
-            // Normal modal, do nothing.
-        }
-    }
+    // if ((!NearEqual(statusBarHeight, statusBarHeight_)) || (!NearEqual(navigationBarHeight, navigationBarHeight_))) {
+    //     statusBarHeight_ = statusBarHeight;
+    //     navigationBarHeight_ = navigationBarHeight;
+    //     if (windowModal_ == WindowModal::SEMI_MODAL || windowModal_ == WindowModal::SEMI_MODAL_FULL_SCREEN) {
+    //         auto semiModal = AceType::DynamicCast<SemiModalElement>(rootElement_->GetFirstChild());
+    //         if (semiModal) {
+    //             semiModal->UpdateSystemBarHeight(statusBarHeight_, navigationBarHeight_);
+    //         }
+    //     } else if (windowModal_ == WindowModal::DIALOG_MODAL) {
+    //         auto dialogModal = AceType::DynamicCast<DialogModalElement>(rootElement_->GetFirstChild());
+    //         if (dialogModal) {
+    //             dialogModal->UpdateSystemBarHeight(statusBarHeight_, navigationBarHeight_);
+    //         }
+    //     } else {
+    //         // Normal modal, do nothing.
+    //     }
+    // }
 }
 
 void PipelineContext::OnSurfaceDestroyed()
@@ -2270,36 +2279,36 @@ void PipelineContext::OnSurfaceDestroyed()
 
 void PipelineContext::SetRootSizeWithWidthHeight(int32_t width, int32_t height, int32_t offset)
 {
-    CHECK_RUN_ON(UI);
-    UpdateRootSizeAndScale(width, height);
-    CHECK_NULL_VOID(rootElement_);
-    const Rect paintRect(0.0, 0.0, rootWidth_, rootHeight_);
-    auto rootNode = AceType::DynamicCast<RenderRoot>(rootElement_->GetRenderNode());
-    if (!rootNode) {
-        return;
-    }
-    auto stack = GetStageElement()->GetElementParent().Upgrade();
-    if (stack) {
-        auto renderStack = AceType::DynamicCast<RenderStack>(stack->GetRenderNode());
-        if (renderStack) {
-            renderStack->SetTop(Dimension(offset));
-        }
-    }
-    if (!NearEqual(viewScale_, rootNode->GetScale()) || paintRect != rootNode->GetPaintRect() || isDensityUpdate_) {
-        if (!NearEqual(viewScale_, rootNode->GetScale())) {
-            rootNode->SetReset(true);
-        }
-        rootNode->SetPaintRect(paintRect);
-        rootNode->SetScale(viewScale_);
-        rootNode->MarkNeedLayout();
-        rootNode->MarkNeedRender();
-        focusAnimationManager_->SetAvailableRect(paintRect);
-    }
-    if (IsJsPlugin() || IsJsCard()) {
-        return;
-    }
-    ScreenSystemManager::GetInstance().SetWindowInfo(rootWidth_, density_, dipScale_);
-    ScreenSystemManager::GetInstance().OnSurfaceChanged(width);
+    // CHECK_RUN_ON(UI);
+    // UpdateRootSizeAndScale(width, height);
+    // CHECK_NULL_VOID(rootElement_);
+    // const Rect paintRect(0.0, 0.0, rootWidth_, rootHeight_);
+    // auto rootNode = AceType::DynamicCast<RenderRoot>(rootElement_->GetRenderNode());
+    // if (!rootNode) {
+    //     return;
+    // }
+    // auto stack = GetStageElement()->GetElementParent().Upgrade();
+    // if (stack) {
+    //     auto renderStack = AceType::DynamicCast<RenderStack>(stack->GetRenderNode());
+    //     if (renderStack) {
+    //         renderStack->SetTop(Dimension(offset));
+    //     }
+    // }
+    // if (!NearEqual(viewScale_, rootNode->GetScale()) || paintRect != rootNode->GetPaintRect() || isDensityUpdate_) {
+    //     if (!NearEqual(viewScale_, rootNode->GetScale())) {
+    //         rootNode->SetReset(true);
+    //     }
+    //     rootNode->SetPaintRect(paintRect);
+    //     rootNode->SetScale(viewScale_);
+    //     rootNode->MarkNeedLayout();
+    //     rootNode->MarkNeedRender();
+    //     focusAnimationManager_->SetAvailableRect(paintRect);
+    // }
+    // if (IsJsPlugin() || IsJsCard()) {
+    //     return;
+    // }
+    // ScreenSystemManager::GetInstance().SetWindowInfo(rootWidth_, density_, dipScale_);
+    // ScreenSystemManager::GetInstance().OnSurfaceChanged(width);
 }
 
 void PipelineContext::SetAppBgColor(const Color& color)
@@ -2321,16 +2330,16 @@ void PipelineContext::SetAppBgColor(const Color& color)
         return;
     }
     appTheme->SetBackgroundColor(appBgColor_);
-    if (!rootElement_) {
-        LOGW("rootElement_ is nullptr!");
-        return;
-    }
-    auto renderRoot = DynamicCast<RenderRoot>(rootElement_->GetRenderNode());
-    if (!renderRoot) {
-        LOGW("renderRoot is nullptr!");
-        return;
-    }
-    if (windowModal_ == WindowModal::CONTAINER_MODAL) {
+    // if (!rootElement_) {
+    //     LOGW("rootElement_ is nullptr!");
+    //     return;
+    // }
+    // auto renderRoot = DynamicCast<RenderRoot>(rootElement_->GetRenderNode());
+    // if (!renderRoot) {
+    //     LOGW("renderRoot is nullptr!");
+    //     return;
+    // }
+    // if (windowModal_ == WindowModal::CONTAINER_MODAL) {
 #ifdef CONTAINER_MODAL_SUPPORTED
         auto containerModal = AceType::DynamicCast<ContainerModalElement>(rootElement_->GetFirstChild());
         if (containerModal) {
@@ -2339,90 +2348,90 @@ void PipelineContext::SetAppBgColor(const Color& color)
             return;
         }
 #endif
-    }
-    renderRoot->SetBgColor(appBgColor_);
+    // }
+    // renderRoot->SetBgColor(appBgColor_);
 }
 
 void PipelineContext::Finish(bool autoFinish) const
 {
-    CHECK_RUN_ON(UI);
-    if (autoFinish && rootElement_ && onShow_) {
-        if (windowModal_ == WindowModal::SEMI_MODAL || windowModal_ == WindowModal::SEMI_MODAL_FULL_SCREEN) {
-            auto semiModal = AceType::DynamicCast<SemiModalElement>(rootElement_->GetFirstChild());
-            if (!semiModal) {
-                LOGE("SemiModal animate to exit app failed. semi modal is null");
-                return;
-            }
-            semiModal->AnimateToExitApp();
-            return;
-        } else if (windowModal_ == WindowModal::DIALOG_MODAL) {
-            // dialog modal use translucent theme and will do exit animation by ACE itself.
-            auto dialogModal = AceType::DynamicCast<DialogModalElement>(rootElement_->GetFirstChild());
-            if (!dialogModal) {
-                LOGE("DialogModal animate to exit app failed. dialog modal is null");
-                return;
-            }
-            dialogModal->AnimateToExitApp();
-            return;
-        } else {
-            // normal force finish.
-            Finish(false);
-        }
-    } else {
-        if (finishEventHandler_) {
-            finishEventHandler_();
-        } else {
-            LOGE("fail to finish current context due to handler is nullptr");
-        }
-    }
+//     CHECK_RUN_ON(UI);
+//     if (autoFinish && rootElement_ && onShow_) {
+//         if (windowModal_ == WindowModal::SEMI_MODAL || windowModal_ == WindowModal::SEMI_MODAL_FULL_SCREEN) {
+//             auto semiModal = AceType::DynamicCast<SemiModalElement>(rootElement_->GetFirstChild());
+//             if (!semiModal) {
+//                 LOGE("SemiModal animate to exit app failed. semi modal is null");
+//                 return;
+//             }
+//             semiModal->AnimateToExitApp();
+//             return;
+//         } else if (windowModal_ == WindowModal::DIALOG_MODAL) {
+//             // dialog modal use translucent theme and will do exit animation by ACE itself.
+//             auto dialogModal = AceType::DynamicCast<DialogModalElement>(rootElement_->GetFirstChild());
+//             if (!dialogModal) {
+//                 LOGE("DialogModal animate to exit app failed. dialog modal is null");
+//                 return;
+//             }
+//             dialogModal->AnimateToExitApp();
+//             return;
+//         } else {
+//             // normal force finish.
+//             Finish(false);
+//         }
+//     } else {
+//         if (finishEventHandler_) {
+//             finishEventHandler_();
+//         } else {
+//             LOGE("fail to finish current context due to handler is nullptr");
+//         }
+//     }
 }
 
 void PipelineContext::RequestFullWindow(int32_t duration)
 {
-    CHECK_RUN_ON(UI);
-    if (!rootElement_) {
-        LOGE("Root element is null!");
-        EventReport::SendAppStartException(AppStartExcepType::PIPELINE_CONTEXT_ERR);
-        return;
-    }
-    auto semiModal = AceType::DynamicCast<SemiModalElement>(rootElement_->GetFirstChild());
-    if (!semiModal) {
-        LOGI("Get semiModal element failed. SemiModal element is null!");
-        return;
-    }
-    if (semiModal->IsFullWindow()) {
-        LOGI("Already in full window, skip it.");
-        return;
-    }
-    isFullWindow_ = true;
-    // when semi modal animating, no more full window request can be handled, so mark it as full window.
-    semiModal->SetFullWindow(true);
-    semiModal->AnimateToFullWindow(duration);
-    NotifyStatusBarBgColor(semiModal->GetBackgroundColor());
-    auto page = GetLastStack();
-    if (!page) {
-        return;
-    }
-    auto renderPage = AceType::DynamicCast<RenderStack>(page->GetRenderNode());
-    if (!renderPage) {
-        return;
-    }
-    // Change to full window, change page stack layout strategy.
-    renderPage->SetStackFit(StackFit::INHERIT);
-    renderPage->SetMainStackSize(MainStackSize::MAX);
-    renderPage->MarkNeedLayout();
+//     CHECK_RUN_ON(UI);
+//     if (!rootElement_) {
+//         LOGE("Root element is null!");
+//         EventReport::SendAppStartException(AppStartExcepType::PIPELINE_CONTEXT_ERR);
+//         return;
+//     }
+//     auto semiModal = AceType::DynamicCast<SemiModalElement>(rootElement_->GetFirstChild());
+//     if (!semiModal) {
+//         LOGI("Get semiModal element failed. SemiModal element is null!");
+//         return;
+//     }
+//     if (semiModal->IsFullWindow()) {
+//         LOGI("Already in full window, skip it.");
+//         return;
+//     }
+//     isFullWindow_ = true;
+//     // when semi modal animating, no more full window request can be handled, so mark it as full window.
+//     semiModal->SetFullWindow(true);
+//     semiModal->AnimateToFullWindow(duration);
+//     NotifyStatusBarBgColor(semiModal->GetBackgroundColor());
+//     auto page = GetLastStack();
+//     if (!page) {
+//         return;
+//     }
+//     auto renderPage = AceType::DynamicCast<RenderStack>(page->GetRenderNode());
+//     if (!renderPage) {
+//         return;
+//     }
+//     // Change to full window, change page stack layout strategy.
+//     renderPage->SetStackFit(StackFit::INHERIT);
+//     renderPage->SetMainStackSize(MainStackSize::MAX);
+//     renderPage->MarkNeedLayout();
 }
 
 void PipelineContext::ShowFocusAnimation(
     const RRect& rrect, const Color& color, const Offset& offset, bool isIndented) const
 {
-    focusAnimationManager_->SetFocusAnimationProperties(rrect, color, offset, isIndented);
+    // focusAnimationManager_->SetFocusAnimationProperties(rrect, color, offset, isIndented);
 }
 
 void PipelineContext::ShowFocusAnimation(
     const RRect& rrect, const Color& color, const Offset& offset, const Rect& clipRect) const
 {
-    focusAnimationManager_->SetFocusAnimationProperties(rrect, color, offset, clipRect);
+    // focusAnimationManager_->SetFocusAnimationProperties(rrect, color, offset, clipRect);
 }
 
 void PipelineContext::AddDirtyFocus(const RefPtr<FocusNode>& node)
@@ -2442,32 +2451,32 @@ void PipelineContext::AddDirtyFocus(const RefPtr<FocusNode>& node)
 
 void PipelineContext::CancelFocusAnimation() const
 {
-    focusAnimationManager_->CancelFocusAnimation();
+    // focusAnimationManager_->CancelFocusAnimation();
 }
 
 void PipelineContext::PopFocusAnimation() const
 {
-    focusAnimationManager_->PopFocusAnimationElement();
+    // focusAnimationManager_->PopFocusAnimationElement();
 }
 
 void PipelineContext::PopRootFocusAnimation() const
 {
-    focusAnimationManager_->PopRootFocusAnimationElement();
+    // focusAnimationManager_->PopRootFocusAnimationElement();
 }
 
-void PipelineContext::PushFocusAnimation(const RefPtr<Element>& element) const
-{
-    focusAnimationManager_->PushFocusAnimationElement(element);
-}
+// void PipelineContext::PushFocusAnimation(const RefPtr<Element>& element) const
+// {
+//     focusAnimationManager_->PushFocusAnimationElement(element);
+// }
 
 void PipelineContext::Destroy()
 {
     CHECK_RUN_ON(UI);
     LOGI("PipelineContext::Destroy begin.");
-    rootElement_.Reset();
-    composedElementMap_.clear();
-    dirtyElements_.clear();
-    deactivateElements_.clear();
+    // rootElement_.Reset();
+    // composedElementMap_.clear();
+    // dirtyElements_.clear();
+    // deactivateElements_.clear();
     dirtyRenderNodes_.clear();
     dirtyRenderNodesInOverlay_.clear();
     dirtyLayoutNodes_.clear();
@@ -2479,19 +2488,19 @@ void PipelineContext::Destroy()
     postFlushListeners_.clear();
     postAnimationFlushListeners_.clear();
     preFlushListeners_.clear();
-    sharedTransitionController_.Reset();
-    cardTransitionController_.Reset();
+    // sharedTransitionController_.Reset();
+    // cardTransitionController_.Reset();
     while (!pageUpdateTasks_.empty()) {
         pageUpdateTasks_.pop();
     }
     alignDeclarationNodeList_.clear();
     hoverNodes_.clear();
-    renderFactory_.Reset();
+    // renderFactory_.Reset();
     nodesToNotifyOnPreDraw_.clear();
     nodesNeedDrawOnPixelMap_.clear();
     layoutTransitionNodeSet_.clear();
     explicitAnimators_.clear();
-    preTargetRenderNode_.Reset();
+    // preTargetRenderNode_.Reset();
     sharedImageManager_.Reset();
     rectCallbackList_.clear();
     PipelineBase::Destroy();
@@ -2543,89 +2552,91 @@ void PipelineContext::SendEventToFrontend(const EventMarker& eventMarker, const 
     handler->HandleAsyncEvent(eventMarker, param);
 }
 
-bool PipelineContext::AccessibilityRequestFocus(const ComposeId& id)
-{
-    auto targetElement = GetComposedElementById(id);
-    if (!targetElement) {
-        LOGE("RequestFocusById targetElement is null.");
-        EventReport::SendAccessibilityException(AccessibilityExcepType::GET_NODE_ERR);
-        return false;
-    }
-    return RequestFocus(targetElement);
-}
+// bool PipelineContext::AccessibilityRequestFocus(const ComposeId& id)
+// {
+//     // auto targetElement = GetComposedElementById(id);
+//     // if (!targetElement) {
+//     //     LOGE("RequestFocusById targetElement is null.");
+//     //     EventReport::SendAccessibilityException(AccessibilityExcepType::GET_NODE_ERR);
+//         return false;
+//     // }
+//     // return RequestFocus(targetElement);
+// }
 
-bool PipelineContext::RequestFocus(const RefPtr<Element>& targetElement)
-{
-    CHECK_RUN_ON(UI);
-    if (!targetElement) {
-        return false;
-    }
-    auto children = targetElement->GetChildren();
-    for (const auto& childElement : children) {
-        auto focusNode = AceType::DynamicCast<FocusNode>(childElement);
-        if (focusNode) {
-            if (focusNode->RequestFocusImmediately()) {
-                return true;
-            } else {
-                continue;
-            }
-        }
-        if (RequestFocus(childElement)) {
-            return true;
-        }
-    }
-    return false;
-}
+// bool PipelineContext::RequestFocus(const RefPtr<Element>& targetElement)
+// {
+//     CHECK_RUN_ON(UI);
+//     if (!targetElement) {
+//         return false;
+//     }
+//     auto children = targetElement->GetChildren();
+//     for (const auto& childElement : children) {
+//         auto focusNode = AceType::DynamicCast<FocusNode>(childElement);
+//         if (focusNode) {
+//             if (focusNode->RequestFocusImmediately()) {
+//                 return true;
+//             } else {
+//                 continue;
+//             }
+//         }
+//         if (RequestFocus(childElement)) {
+//             return true;
+//         }
+//     }
+//     return false;
+// }
 
 bool PipelineContext::RequestFocus(const std::string& targetNodeId, bool isSyncRequest)
 {
-    CHECK_NULL_RETURN(rootElement_, false);
-    auto currentFocusChecked = rootElement_->RequestFocusImmediatelyById(targetNodeId);
-    if (!isSubPipeline_ || currentFocusChecked) {
-        LOGI("Request focus finish currentFocus is %{public}d", currentFocusChecked);
-        return currentFocusChecked;
-    }
-    LOGI("Search focus in main pipeline");
-    auto parentPipelineBase = parentPipeline_.Upgrade();
-    CHECK_NULL_RETURN(parentPipelineBase, false);
-    auto parentPipelineContext = AceType::DynamicCast<PipelineContext>(parentPipelineBase);
-    CHECK_NULL_RETURN(parentPipelineContext, false);
-    return parentPipelineContext->RequestFocus(targetNodeId);
+    return true;
+//     CHECK_NULL_RETURN(rootElement_, false);
+//     auto currentFocusChecked = rootElement_->RequestFocusImmediatelyById(targetNodeId);
+//     if (!isSubPipeline_ || currentFocusChecked) {
+//         LOGI("Request focus finish currentFocus is %{public}d", currentFocusChecked);
+//         return currentFocusChecked;
+//     }
+//     LOGI("Search focus in main pipeline");
+//     auto parentPipelineBase = parentPipeline_.Upgrade();
+//     CHECK_NULL_RETURN(parentPipelineBase, false);
+//     auto parentPipelineContext = AceType::DynamicCast<PipelineContext>(parentPipelineBase);
+//     CHECK_NULL_RETURN(parentPipelineContext, false);
+//     return parentPipelineContext->RequestFocus(targetNodeId);
 }
 
 RefPtr<RenderFocusAnimation> PipelineContext::GetRenderFocusAnimation() const
 {
-    return focusAnimationManager_->GetRenderFocusAnimation();
+    // return focusAnimationManager_->GetRenderFocusAnimation();
+    return nullptr;
 }
 
 void PipelineContext::ShowShadow(const RRect& rrect, const Offset& offset) const
 {
-    focusAnimationManager_->SetShadowProperties(rrect, offset);
+    // focusAnimationManager_->SetShadowProperties(rrect, offset);
 }
 
 void PipelineContext::ShowShadow(const RRect& rrect, const Offset& offset, const Rect& clipRect) const
 {
-    focusAnimationManager_->SetShadowProperties(rrect, offset, clipRect);
+    // focusAnimationManager_->SetShadowProperties(rrect, offset, clipRect);
 }
 
-void PipelineContext::PushShadow(const RefPtr<Element>& element) const
-{
-    focusAnimationManager_->PushShadow(element);
-}
+// void PipelineContext::PushShadow(const RefPtr<Element>& element) const
+// {
+//     focusAnimationManager_->PushShadow(element);
+// }
 
 void PipelineContext::PopShadow() const
 {
-    focusAnimationManager_->PopShadow();
+    // focusAnimationManager_->PopShadow();
 }
 
 void PipelineContext::CancelShadow() const
 {
-    focusAnimationManager_->CancelShadow();
+    // focusAnimationManager_->CancelShadow();
 }
 
 void PipelineContext::SetUseRootAnimation(bool useRoot)
 {
-    focusAnimationManager_->SetUseRoot(useRoot);
+    // focusAnimationManager_->SetUseRoot(useRoot);
 }
 
 #ifndef WEARABLE_PRODUCT
@@ -2648,95 +2659,95 @@ void PipelineContext::SetWindowOnHide()
 
 void PipelineContext::OnShow()
 {
-    onShow_ = true;
-    SetWindowOnShow();
-    PerfMonitor::GetPerfMonitor()->SetAppForeground(true);
-    auto multiModalScene = multiModalManager_->GetCurrentMultiModalScene();
-    if (multiModalScene) {
-        multiModalScene->Resume();
-    }
-    taskExecutor_->PostTask(
-        [weak = AceType::WeakClaim(this)]() {
-            auto context = weak.Upgrade();
-            if (!context) {
-                return;
-            }
-#ifdef ENABLE_ROSEN_BACKEND
-            if (context->rsUIDirector_) {
-                context->rsUIDirector_->GoForeground();
-            }
-#endif
-            const auto& rootElement = context->rootElement_;
-            if (!rootElement) {
-                LOGE("render element is null!");
-                return;
-            }
-            const auto& renderRoot = AceType::DynamicCast<RenderRoot>(rootElement->GetRenderNode());
-            if (!renderRoot) {
-                LOGE("render root is null!");
-                return;
-            }
-            if ((context->windowModal_ == WindowModal::SEMI_MODAL) ||
-                (context->windowModal_ == WindowModal::DIALOG_MODAL)) {
-                renderRoot->SetDefaultBgColor();
-            }
-            renderRoot->NotifyOnShow();
-        },
-        TaskExecutor::TaskType::UI, "ArkUIRenderRootShow");
+//     onShow_ = true;
+//     SetWindowOnShow();
+//     PerfMonitor::GetPerfMonitor()->SetAppForeground(true);
+//     auto multiModalScene = multiModalManager_->GetCurrentMultiModalScene();
+//     if (multiModalScene) {
+//         multiModalScene->Resume();
+//     }
+//     taskExecutor_->PostTask(
+//         [weak = AceType::WeakClaim(this)]() {
+//             auto context = weak.Upgrade();
+//             if (!context) {
+//                 return;
+//             }
+// #ifdef ENABLE_ROSEN_BACKEND
+//             if (context->rsUIDirector_) {
+//                 context->rsUIDirector_->GoForeground();
+//             }
+// #endif
+//             const auto& rootElement = context->rootElement_;
+//             if (!rootElement) {
+//                 LOGE("render element is null!");
+//                 return;
+//             }
+//             const auto& renderRoot = AceType::DynamicCast<RenderRoot>(rootElement->GetRenderNode());
+//             if (!renderRoot) {
+//                 LOGE("render root is null!");
+//                 return;
+//             }
+//             if ((context->windowModal_ == WindowModal::SEMI_MODAL) ||
+//                 (context->windowModal_ == WindowModal::DIALOG_MODAL)) {
+//                 renderRoot->SetDefaultBgColor();
+//             }
+//             renderRoot->NotifyOnShow();
+//         },
+//         TaskExecutor::TaskType::UI, "ArkUIRenderRootShow");
 }
 
 void PipelineContext::OnHide()
 {
-    onShow_ = false;
-    SetWindowOnHide();
-    PerfMonitor::GetPerfMonitor()->SetAppForeground(false);
-    auto multiModalScene = multiModalManager_->GetCurrentMultiModalScene();
-    if (multiModalScene) {
-        multiModalScene->Hide();
-    }
-    taskExecutor_->PostTask(
-        [weak = AceType::WeakClaim(this)]() {
-            auto context = weak.Upgrade();
-            if (!context) {
-                return;
-            }
-            if (context->IsSubPipeline()) {
-                context->FlushPipelineImmediately();
-            }
-#ifdef ENABLE_ROSEN_BACKEND
-            if (context->rsUIDirector_) {
-                context->rsUIDirector_->GoBackground();
-                context->rsUIDirector_->SendMessages();
-            }
-#endif
-            context->NotifyPopupDismiss();
-            context->OnVirtualKeyboardAreaChange(Rect());
-            const auto& rootElement = context->rootElement_;
-            if (!rootElement) {
-                LOGE("render element is null!");
-                return;
-            }
-            const auto& renderRoot = AceType::DynamicCast<RenderRoot>(rootElement->GetRenderNode());
-            if (!renderRoot) {
-                LOGE("render root is null!");
-                return;
-            }
-            renderRoot->NotifyOnHide();
-        },
-        TaskExecutor::TaskType::UI, "ArkUIRenderRootHide");
+//     onShow_ = false;
+//     SetWindowOnHide();
+//     PerfMonitor::GetPerfMonitor()->SetAppForeground(false);
+//     auto multiModalScene = multiModalManager_->GetCurrentMultiModalScene();
+//     if (multiModalScene) {
+//         multiModalScene->Hide();
+//     }
+//     taskExecutor_->PostTask(
+//         [weak = AceType::WeakClaim(this)]() {
+//             auto context = weak.Upgrade();
+//             if (!context) {
+//                 return;
+//             }
+//             if (context->IsSubPipeline()) {
+//                 context->FlushPipelineImmediately();
+//             }
+// #ifdef ENABLE_ROSEN_BACKEND
+//             if (context->rsUIDirector_) {
+//                 context->rsUIDirector_->GoBackground();
+//                 context->rsUIDirector_->SendMessages();
+//             }
+// #endif
+//             context->NotifyPopupDismiss();
+//             context->OnVirtualKeyboardAreaChange(Rect());
+//             const auto& rootElement = context->rootElement_;
+//             if (!rootElement) {
+//                 LOGE("render element is null!");
+//                 return;
+//             }
+//             const auto& renderRoot = AceType::DynamicCast<RenderRoot>(rootElement->GetRenderNode());
+//             if (!renderRoot) {
+//                 LOGE("render root is null!");
+//                 return;
+//             }
+//             renderRoot->NotifyOnHide();
+//         },
+//         TaskExecutor::TaskType::UI, "ArkUIRenderRootHide");
 }
 #endif
 
 void PipelineContext::RefreshRootBgColor() const
 {
-    CHECK_RUN_ON(UI);
-    if (!rootElement_) {
-        return;
-    }
-    const auto& render = AceType::DynamicCast<RenderRoot>(rootElement_->GetRenderNode());
-    if (render) {
-        render->SetDefaultBgColor(windowModal_ == WindowModal::CONTAINER_MODAL);
-    }
+//     CHECK_RUN_ON(UI);
+//     if (!rootElement_) {
+//         return;
+//     }
+//     const auto& render = AceType::DynamicCast<RenderRoot>(rootElement_->GetRenderNode());
+//     if (render) {
+//         render->SetDefaultBgColor(windowModal_ == WindowModal::CONTAINER_MODAL);
+//     }
 }
 
 void PipelineContext::OnPageShow()
@@ -2815,20 +2826,20 @@ void PipelineContext::SetClickPosition(const Offset& position) const
     }
 }
 
-const RefPtr<OverlayElement> PipelineContext::GetOverlayElement() const
-{
-    if (!rootElement_) {
-        LOGE("Root element is null!");
-        EventReport::SendAppStartException(AppStartExcepType::PIPELINE_CONTEXT_ERR);
-        return RefPtr<OverlayElement>();
-    }
-    auto overlay = AceType::DynamicCast<OverlayElement>(rootElement_->GetOverlayElement(windowModal_));
-    if (!overlay) {
-        LOGE("Get overlay element failed. overlay element is null!");
-        return RefPtr<OverlayElement>();
-    }
-    return overlay;
-}
+// const RefPtr<OverlayElement> PipelineContext::GetOverlayElement() const
+// {
+//     if (!rootElement_) {
+//         LOGE("Root element is null!");
+//         EventReport::SendAppStartException(AppStartExcepType::PIPELINE_CONTEXT_ERR);
+//         return RefPtr<OverlayElement>();
+//     }
+//     auto overlay = AceType::DynamicCast<OverlayElement>(rootElement_->GetOverlayElement(windowModal_));
+//     if (!overlay) {
+//         LOGE("Get overlay element failed. overlay element is null!");
+//         return RefPtr<OverlayElement>();
+//     }
+//     return overlay;
+// }
 
 void PipelineContext::FlushBuildAndLayoutBeforeSurfaceReady()
 {
@@ -2851,9 +2862,9 @@ void PipelineContext::FlushBuildAndLayoutBeforeSurfaceReady()
 
 void PipelineContext::RootLostFocus(BlurReason reason) const
 {
-    if (rootElement_) {
-        rootElement_->LostFocus(reason);
-    }
+    // if (rootElement_) {
+    //     rootElement_->LostFocus(reason);
+    // }
 }
 
 void PipelineContext::WindowFocus(bool isFocus)
@@ -2870,16 +2881,16 @@ void PipelineContext::WindowFocus(bool isFocus)
     if (windowModal_ != WindowModal::CONTAINER_MODAL) {
         return;
     }
-    if (!rootElement_) {
-        LOGE("WindowFocus failed, rootElement_ is null.");
-        return;
-    }
-#ifdef CONTAINER_MODAL_SUPPORTED
-    auto containerModal = AceType::DynamicCast<ContainerModalElement>(rootElement_->GetFirstChild());
-    if (containerModal) {
-        containerModal->WindowFocus(isFocus);
-    }
-#endif
+//     if (!rootElement_) {
+//         LOGE("WindowFocus failed, rootElement_ is null.");
+//         return;
+//     }
+// #ifdef CONTAINER_MODAL_SUPPORTED
+//     auto containerModal = AceType::DynamicCast<ContainerModalElement>(rootElement_->GetFirstChild());
+//     if (containerModal) {
+//         containerModal->WindowFocus(isFocus);
+//     }
+// #endif
 }
 
 void PipelineContext::ContainerModalUnFocus() {}
@@ -2903,41 +2914,41 @@ void PipelineContext::AddPageUpdateTask(std::function<void()>&& task, bool direc
 
 void PipelineContext::MovePage(const Offset& rootRect, double offsetHeight)
 {
-    if (textFieldManager_ && GetLastPage()) {
-        textFieldManager_->MovePage(GetLastPage()->GetPageId(), rootRect, offsetHeight);
-    }
+    // if (textFieldManager_ && GetLastPage()) {
+    //     textFieldManager_->MovePage(GetLastPage()->GetPageId(), rootRect, offsetHeight);
+    // }
 }
 
-RefPtr<Element> PipelineContext::GetDeactivateElement(int32_t componentId) const
-{
-    CHECK_RUN_ON(UI);
-    auto elementIter = deactivateElements_.find(componentId);
-    if (elementIter != deactivateElements_.end()) {
-        return elementIter->second;
-    } else {
-        return nullptr;
-    }
-}
-
-void PipelineContext::AddDeactivateElement(const int32_t id, const RefPtr<Element>& element)
-{
-    CHECK_RUN_ON(UI);
-    deactivateElements_.emplace(id, element);
-}
+// RefPtr<Element> PipelineContext::GetDeactivateElement(int32_t componentId) const
+// {
+//     CHECK_RUN_ON(UI);
+//     auto elementIter = deactivateElements_.find(componentId);
+//     if (elementIter != deactivateElements_.end()) {
+//         return elementIter->second;
+//     } else {
+//         return nullptr;
+//     }
+// }
+// 
+// void PipelineContext::AddDeactivateElement(const int32_t id, const RefPtr<Element>& element)
+// {
+//     CHECK_RUN_ON(UI);
+//     deactivateElements_.emplace(id, element);
+// }
 
 void PipelineContext::ClearDeactivateElements()
 {
-    CHECK_RUN_ON(UI);
-    ACE_FUNCTION_TRACK();
-    for (auto iter = deactivateElements_.begin(); iter != deactivateElements_.end();) {
-        auto element = iter->second;
-        RefPtr<RenderNode> render = element ? element->GetRenderNode() : nullptr;
-        if (!render || !render->IsDisappearing()) {
-            iter = deactivateElements_.erase(iter);
-        } else {
-            iter++;
-        }
-    }
+//     CHECK_RUN_ON(UI);
+//     ACE_FUNCTION_TRACK();
+//     for (auto iter = deactivateElements_.begin(); iter != deactivateElements_.end();) {
+//         auto element = iter->second;
+//         RefPtr<RenderNode> render = element ? element->GetRenderNode() : nullptr;
+//         if (!render || !render->IsDisappearing()) {
+//             iter = deactivateElements_.erase(iter);
+//         } else {
+//             iter++;
+//         }
+//     }
 }
 
 void PipelineContext::DumpAccessibility(const std::vector<std::string>& params) const
@@ -2990,15 +3001,15 @@ void PipelineContext::StartSystemDrag(const std::string& str, const RefPtr<Pixel
     dragEventHandler_(str, pixmap);
 }
 
-void PipelineContext::SetPreTargetRenderNode(const RefPtr<DragDropEvent>& preDragDropNode)
-{
-    preTargetRenderNode_ = preDragDropNode;
-}
-
-const RefPtr<DragDropEvent>& PipelineContext::GetPreTargetRenderNode() const
-{
-    return preTargetRenderNode_;
-}
+// void PipelineContext::SetPreTargetRenderNode(const RefPtr<DragDropEvent>& preDragDropNode)
+// {
+//     preTargetRenderNode_ = preDragDropNode;
+// }
+// 
+// const RefPtr<DragDropEvent>& PipelineContext::GetPreTargetRenderNode() const
+// {
+//     return preTargetRenderNode_;
+// }
 
 void PipelineContext::SetInitRenderNode(const RefPtr<RenderNode>& initRenderNode)
 {
@@ -3010,156 +3021,156 @@ const RefPtr<RenderNode>& PipelineContext::GetInitRenderNode() const
     return initRenderNode_;
 }
 
-void PipelineContext::ProcessDragEvent(
-    const RefPtr<RenderNode>& renderNode, const RefPtr<DragEvent>& event, const Point& globalPoint)
-{
-    auto targetDragDropNode =
-        AceType::DynamicCast<DragDropEvent>(renderNode->FindDropChild(globalPoint, globalPoint - pageOffset_));
-    auto initDragDropNode = AceType::DynamicCast<DragDropEvent>(GetInitRenderNode());
-    auto extraParams = JsonUtil::Create(true);
-    extraParams->Put("customDragInfo", customDragInfo_.c_str());
-    extraParams->Put("selectedText", selectedText_.c_str());
-    extraParams->Put("imageSrc", imageSrc_.c_str());
-    auto info = GestureEvent();
-    info.SetGlobalPoint(globalPoint);
-    auto preTargetDragDropNode = GetPreTargetRenderNode();
-    if (targetDragDropNode == preTargetDragDropNode) {
-        if (targetDragDropNode && targetDragDropNode->GetOnDragMove()) {
-            auto renderList = renderNode->FindChildNodeOfClass<V2::RenderList>(globalPoint, globalPoint);
-            if (renderList) {
-                insertIndex_ = renderList->CalculateInsertIndex(renderList, info, selectedItemSize_);
-            }
-
-            if (insertIndex_ == RenderNode::DEFAULT_INDEX) {
-                (targetDragDropNode->GetOnDragMove())(event, extraParams->ToString());
-                return;
-            }
-
-            if (targetDragDropNode != initDragDropNode) {
-                extraParams->Put("selectedIndex", -1);
-            } else {
-                extraParams->Put("selectedIndex", selectedIndex_);
-            }
-
-            extraParams->Put("insertIndex", insertIndex_);
-            (targetDragDropNode->GetOnDragMove())(event, extraParams->ToString());
-        }
-    } else {
-        if (preTargetDragDropNode && preTargetDragDropNode->GetOnDragLeave()) {
-            (preTargetDragDropNode->GetOnDragLeave())(event, extraParams->ToString());
-        }
-
-        if (targetDragDropNode && targetDragDropNode->GetOnDragEnter()) {
-            (targetDragDropNode->GetOnDragEnter())(event, extraParams->ToString());
-        }
-
-        SetPreTargetRenderNode(targetDragDropNode);
-    }
-}
-
-void PipelineContext::ProcessDragEventEnd(
-    const RefPtr<RenderNode>& renderNode, const RefPtr<DragEvent>& event, const Point& globalPoint)
-{
-    auto targetDragDropNode =
-        AceType::DynamicCast<DragDropEvent>(renderNode->FindDropChild(globalPoint, globalPoint - pageOffset_));
-    auto initDragDropNode = AceType::DynamicCast<DragDropEvent>(GetInitRenderNode());
-    auto extraParams = JsonUtil::Create(true);
-    extraParams->Put("customDragInfo", customDragInfo_.c_str());
-    extraParams->Put("selectedText", selectedText_.c_str());
-    extraParams->Put("imageSrc", imageSrc_.c_str());
-    auto info = GestureEvent();
-    info.SetGlobalPoint(globalPoint);
-    auto preTargetDragDropNode = GetPreTargetRenderNode();
-
-    auto textfield = renderNode->FindChildNodeOfClass<RenderTextField>(globalPoint, globalPoint);
-    if (textfield) {
-        auto value = textfield->GetEditingValue();
-        value.Append(selectedText_);
-        textfield->SetEditingValue(std::move(value));
-    }
-
-    if (targetDragDropNode && targetDragDropNode->GetOnDrop()) {
-        auto renderList = renderNode->FindChildNodeOfClass<V2::RenderList>(globalPoint, globalPoint);
-        if (renderList) {
-            insertIndex_ = renderList->CalculateInsertIndex(renderList, info, selectedItemSize_);
-        }
-
-        if (insertIndex_ == RenderNode::DEFAULT_INDEX) {
-            (targetDragDropNode->GetOnDrop())(event, extraParams->ToString());
-            SetPreTargetRenderNode(nullptr);
-            SetInitRenderNode(nullptr);
-            return;
-        }
-
-        if (targetDragDropNode != initDragDropNode) {
-            extraParams->Put("selectedIndex", -1);
-        } else {
-            extraParams->Put("selectedIndex", selectedIndex_);
-        }
-
-        extraParams->Put("insertIndex", insertIndex_);
-        (targetDragDropNode->GetOnDrop())(event, extraParams->ToString());
-    }
-
-    if (initDragDropNode && initDragDropNode->GetOnDrop()) {
-        (initDragDropNode->GetOnDrop())(event, extraParams->ToString());
-    }
-
-    SetPreTargetRenderNode(nullptr);
-    SetInitRenderNode(nullptr);
-}
+// void PipelineContext::ProcessDragEvent(
+//     const RefPtr<RenderNode>& renderNode, const RefPtr<DragEvent>& event, const Point& globalPoint)
+// {
+//     auto targetDragDropNode =
+//         AceType::DynamicCast<DragDropEvent>(renderNode->FindDropChild(globalPoint, globalPoint - pageOffset_));
+//     auto initDragDropNode = AceType::DynamicCast<DragDropEvent>(GetInitRenderNode());
+//     auto extraParams = JsonUtil::Create(true);
+//     extraParams->Put("customDragInfo", customDragInfo_.c_str());
+//     extraParams->Put("selectedText", selectedText_.c_str());
+//     extraParams->Put("imageSrc", imageSrc_.c_str());
+//     auto info = GestureEvent();
+//     info.SetGlobalPoint(globalPoint);
+//     auto preTargetDragDropNode = GetPreTargetRenderNode();
+//     if (targetDragDropNode == preTargetDragDropNode) {
+//         if (targetDragDropNode && targetDragDropNode->GetOnDragMove()) {
+//             auto renderList = renderNode->FindChildNodeOfClass<V2::RenderList>(globalPoint, globalPoint);
+//             if (renderList) {
+//                 insertIndex_ = renderList->CalculateInsertIndex(renderList, info, selectedItemSize_);
+//             }
+// 
+//             if (insertIndex_ == RenderNode::DEFAULT_INDEX) {
+//                 (targetDragDropNode->GetOnDragMove())(event, extraParams->ToString());
+//                 return;
+//             }
+// 
+//             if (targetDragDropNode != initDragDropNode) {
+//                 extraParams->Put("selectedIndex", -1);
+//             } else {
+//                 extraParams->Put("selectedIndex", selectedIndex_);
+//             }
+// 
+//             extraParams->Put("insertIndex", insertIndex_);
+//             (targetDragDropNode->GetOnDragMove())(event, extraParams->ToString());
+//         }
+//     } else {
+//         if (preTargetDragDropNode && preTargetDragDropNode->GetOnDragLeave()) {
+//             (preTargetDragDropNode->GetOnDragLeave())(event, extraParams->ToString());
+//         }
+// 
+//         if (targetDragDropNode && targetDragDropNode->GetOnDragEnter()) {
+//             (targetDragDropNode->GetOnDragEnter())(event, extraParams->ToString());
+//         }
+// 
+//         SetPreTargetRenderNode(targetDragDropNode);
+//     }
+// }
+// 
+// void PipelineContext::ProcessDragEventEnd(
+//     const RefPtr<RenderNode>& renderNode, const RefPtr<DragEvent>& event, const Point& globalPoint)
+// {
+//     auto targetDragDropNode =
+//         AceType::DynamicCast<DragDropEvent>(renderNode->FindDropChild(globalPoint, globalPoint - pageOffset_));
+//     auto initDragDropNode = AceType::DynamicCast<DragDropEvent>(GetInitRenderNode());
+//     auto extraParams = JsonUtil::Create(true);
+//     extraParams->Put("customDragInfo", customDragInfo_.c_str());
+//     extraParams->Put("selectedText", selectedText_.c_str());
+//     extraParams->Put("imageSrc", imageSrc_.c_str());
+//     auto info = GestureEvent();
+//     info.SetGlobalPoint(globalPoint);
+//     auto preTargetDragDropNode = GetPreTargetRenderNode();
+// 
+//     auto textfield = renderNode->FindChildNodeOfClass<RenderTextField>(globalPoint, globalPoint);
+//     if (textfield) {
+//         auto value = textfield->GetEditingValue();
+//         value.Append(selectedText_);
+//         textfield->SetEditingValue(std::move(value));
+//     }
+// 
+//     if (targetDragDropNode && targetDragDropNode->GetOnDrop()) {
+//         auto renderList = renderNode->FindChildNodeOfClass<V2::RenderList>(globalPoint, globalPoint);
+//         if (renderList) {
+//             insertIndex_ = renderList->CalculateInsertIndex(renderList, info, selectedItemSize_);
+//         }
+// 
+//         if (insertIndex_ == RenderNode::DEFAULT_INDEX) {
+//             (targetDragDropNode->GetOnDrop())(event, extraParams->ToString());
+//             SetPreTargetRenderNode(nullptr);
+//             SetInitRenderNode(nullptr);
+//             return;
+//         }
+// 
+//         if (targetDragDropNode != initDragDropNode) {
+//             extraParams->Put("selectedIndex", -1);
+//         } else {
+//             extraParams->Put("selectedIndex", selectedIndex_);
+//         }
+// 
+//         extraParams->Put("insertIndex", insertIndex_);
+//         (targetDragDropNode->GetOnDrop())(event, extraParams->ToString());
+//     }
+// 
+//     if (initDragDropNode && initDragDropNode->GetOnDrop()) {
+//         (initDragDropNode->GetOnDrop())(event, extraParams->ToString());
+//     }
+// 
+//     SetPreTargetRenderNode(nullptr);
+//     SetInitRenderNode(nullptr);
+// }
 
 void PipelineContext::OnDragEvent(
     const PointerEvent& pointerEvent, DragEventAction action, const RefPtr<NG::FrameNode>& node)
 {
-    if (!clipboard_) {
-        clipboard_ = ClipboardProxy::GetInstance()->GetClipboard(GetTaskExecutor());
-    }
+    // if (!clipboard_) {
+    //     clipboard_ = ClipboardProxy::GetInstance()->GetClipboard(GetTaskExecutor());
+    // }
 
-    if (!clipboardCallback_) {
-        auto callback = [weakPipelineContext = WeakClaim(this)](const std::string& data) {
-            auto pipelineContext = weakPipelineContext.Upgrade();
-            if (pipelineContext) {
-                auto json = JsonUtil::ParseJsonString(data);
-                auto newData = JsonUtil::ParseJsonString(json->GetString("newData"));
-                pipelineContext->selectedItemSize_.SetWidth(newData->GetDouble("width"));
-                pipelineContext->selectedItemSize_.SetHeight(newData->GetDouble("height"));
-                pipelineContext->selectedIndex_ = newData->GetInt("selectedIndex");
-                pipelineContext->customDragInfo_ = newData->GetString("customDragInfo");
-                pipelineContext->selectedText_ = newData->GetString("selectedText");
-                pipelineContext->imageSrc_ = newData->GetString("imageSrc");
-            }
-        };
-        clipboardCallback_ = callback;
-    }
+    // if (!clipboardCallback_) {
+    //     auto callback = [weakPipelineContext = WeakClaim(this)](const std::string& data) {
+    //         auto pipelineContext = weakPipelineContext.Upgrade();
+    //         if (pipelineContext) {
+    //             auto json = JsonUtil::ParseJsonString(data);
+    //             auto newData = JsonUtil::ParseJsonString(json->GetString("newData"));
+    //             pipelineContext->selectedItemSize_.SetWidth(newData->GetDouble("width"));
+    //             pipelineContext->selectedItemSize_.SetHeight(newData->GetDouble("height"));
+    //             pipelineContext->selectedIndex_ = newData->GetInt("selectedIndex");
+    //             pipelineContext->customDragInfo_ = newData->GetString("customDragInfo");
+    //             pipelineContext->selectedText_ = newData->GetString("selectedText");
+    //             pipelineContext->imageSrc_ = newData->GetString("imageSrc");
+    //         }
+    //     };
+    //     clipboardCallback_ = callback;
+    // }
 
-    if (clipboardCallback_) {
-        clipboard_->GetData(clipboardCallback_);
-    }
+    // if (clipboardCallback_) {
+    //     clipboard_->GetData(clipboardCallback_);
+    // }
 
-    auto renderNode = GetLastPageRender();
-    if (!renderNode) {
-        LOGE("PipelineContext::OnDragEvent renderNode is null.");
-        return;
-    }
+    // auto renderNode = GetLastPageRender();
+    // if (!renderNode) {
+    //     LOGE("PipelineContext::OnDragEvent renderNode is null.");
+    //     return;
+    // }
 
-    RefPtr<DragEvent> event = AceType::MakeRefPtr<DragEvent>();
-    event->SetX(ConvertPxToVp(Dimension(pointerEvent.x, DimensionUnit::PX)));
-    event->SetY(ConvertPxToVp(Dimension(pointerEvent.y, DimensionUnit::PX)));
+    // RefPtr<DragEvent> event = AceType::MakeRefPtr<DragEvent>();
+    // event->SetX(ConvertPxToVp(Dimension(pointerEvent.x, DimensionUnit::PX)));
+    // event->SetY(ConvertPxToVp(Dimension(pointerEvent.y, DimensionUnit::PX)));
 
-    Point globalPoint(pointerEvent.x, pointerEvent.y);
+    // Point globalPoint(pointerEvent.x, pointerEvent.y);
 
-    if (action == DragEventAction::DRAG_EVENT_START) {
-        pageOffset_ = GetPageRect().GetOffset();
-    }
+    // if (action == DragEventAction::DRAG_EVENT_START) {
+    //     pageOffset_ = GetPageRect().GetOffset();
+    // }
 
-    event->SetPressedKeyCodes(pointerEvent.pressedKeyCodes_);
+    // event->SetPressedKeyCodes(pointerEvent.pressedKeyCodes_);
 
-    if (action != DragEventAction::DRAG_EVENT_END) {
-        ProcessDragEvent(renderNode, event, globalPoint);
-    } else {
-        ProcessDragEventEnd(renderNode, event, globalPoint);
-    }
+    // if (action != DragEventAction::DRAG_EVENT_END) {
+    //     ProcessDragEvent(renderNode, event, globalPoint);
+    // } else {
+    //     ProcessDragEventEnd(renderNode, event, globalPoint);
+    // }
 }
 
 void PipelineContext::FlushWindowBlur()
@@ -3187,50 +3198,50 @@ void PipelineContext::FlushWindowBlur()
         needWindowBlurRegionRefresh_ = false;
         return;
     }
-    if (!rootElement_) {
-        LOGE("root element is null");
-        return;
-    }
-    auto renderNode = rootElement_->GetRenderNode();
-    if (!renderNode) {
-        LOGE("get renderNode failed");
-        return;
-    }
-
-    if (!windowBlurRegions_.empty()) {
-        renderNode->WindowBlurTest();
-    }
-
-    float scale = GetViewScale();
-    if (needWindowBlurRegionRefresh_) {
-        std::vector<std::vector<float>> blurRectangles;
-        for (auto& region : windowBlurRegions_) {
-            std::vector<float> rectArray;
-            // progress
-            rectArray.push_back(region.second.progress_);
-            // style
-            rectArray.push_back(static_cast<float>(region.second.style_));
-            for (auto item : region.second.coords_) {
-                item.ApplyScaleAndRound(scale);
-                const Rect& rect = item.GetRect();
-                // rect
-                rectArray.push_back(static_cast<float>(rect.Left()));
-                rectArray.push_back(static_cast<float>(rect.Top()));
-                rectArray.push_back(static_cast<float>(rect.Right()));
-                rectArray.push_back(static_cast<float>(rect.Bottom()));
-                const Corner& radius = item.GetCorner();
-                // roundX roundY
-                rectArray.push_back(static_cast<float>(radius.topLeftRadius.GetX().Value()));
-                rectArray.push_back(static_cast<float>(radius.topLeftRadius.GetY().Value()));
-            }
-            blurRectangles.push_back(rectArray);
-        }
-        updateWindowBlurRegionHandler_(blurRectangles);
-        needWindowBlurRegionRefresh_ = false;
-    }
-    if (updateWindowBlurDrawOpHandler_) {
-        updateWindowBlurDrawOpHandler_();
-    }
+//     if (!rootElement_) {
+//         LOGE("root element is null");
+//         return;
+//     }
+//     auto renderNode = rootElement_->GetRenderNode();
+//     if (!renderNode) {
+//         LOGE("get renderNode failed");
+//         return;
+//     }
+// 
+//     if (!windowBlurRegions_.empty()) {
+//         renderNode->WindowBlurTest();
+//     }
+// 
+//     float scale = GetViewScale();
+//     if (needWindowBlurRegionRefresh_) {
+//         std::vector<std::vector<float>> blurRectangles;
+//         for (auto& region : windowBlurRegions_) {
+//             std::vector<float> rectArray;
+//             // progress
+//             rectArray.push_back(region.second.progress_);
+//             // style
+//             rectArray.push_back(static_cast<float>(region.second.style_));
+//             for (auto item : region.second.coords_) {
+//                 item.ApplyScaleAndRound(scale);
+//                 const Rect& rect = item.GetRect();
+//                 // rect
+//                 rectArray.push_back(static_cast<float>(rect.Left()));
+//                 rectArray.push_back(static_cast<float>(rect.Top()));
+//                 rectArray.push_back(static_cast<float>(rect.Right()));
+//                 rectArray.push_back(static_cast<float>(rect.Bottom()));
+//                 const Corner& radius = item.GetCorner();
+//                 // roundX roundY
+//                 rectArray.push_back(static_cast<float>(radius.topLeftRadius.GetX().Value()));
+//                 rectArray.push_back(static_cast<float>(radius.topLeftRadius.GetY().Value()));
+//             }
+//             blurRectangles.push_back(rectArray);
+//         }
+//         updateWindowBlurRegionHandler_(blurRectangles);
+//         needWindowBlurRegionRefresh_ = false;
+//     }
+//     if (updateWindowBlurDrawOpHandler_) {
+//         updateWindowBlurDrawOpHandler_();
+//     }
 }
 
 void PipelineContext::MakeThreadStuck(const std::vector<std::string>& params) const
@@ -3250,10 +3261,10 @@ void PipelineContext::MakeThreadStuck(const std::vector<std::string>& params) co
 
 void PipelineContext::SetIsKeyEvent(bool isKeyEvent)
 {
-    if (focusAnimationManager_) {
-        isKeyEvent_ = isKeyEvent;
-        focusAnimationManager_->SetIsKeyEvent(isKeyEvent_);
-    }
+    // if (focusAnimationManager_) {
+    //     isKeyEvent_ = isKeyEvent;
+    //     focusAnimationManager_->SetIsKeyEvent(isKeyEvent_);
+    // }
 }
 
 void PipelineContext::NavigatePage(uint8_t type, const PageTarget& target, const std::string& params)
@@ -3377,17 +3388,17 @@ bool PipelineContext::GetIsDeclarative() const
 void PipelineContext::SetForbidPlatformQuit(bool forbidPlatformQuit)
 {
     forbidPlatformQuit_ = forbidPlatformQuit;
-    auto stageElement = GetStageElement();
-    if (!stageElement) {
-        LOGE("Stage is null.");
-        return;
-    }
-    auto renderStage = AceType::DynamicCast<RenderStage>(stageElement->GetRenderNode());
-    if (!renderStage) {
-        LOGE("RenderStage is null.");
-        return;
-    }
-    renderStage->SetForbidSwipeToRight(forbidPlatformQuit_);
+    // auto stageElement = GetStageElement();
+    // if (!stageElement) {
+    //     LOGE("Stage is null.");
+    //     return;
+    // }
+    // auto renderStage = AceType::DynamicCast<RenderStage>(stageElement->GetRenderNode());
+    // if (!renderStage) {
+    //     LOGE("RenderStage is null.");
+    //     return;
+    // }
+    // renderStage->SetForbidSwipeToRight(forbidPlatformQuit_);
 }
 
 void PipelineContext::AddLayoutTransitionNode(const RefPtr<RenderNode>& node)
@@ -3475,25 +3486,25 @@ void PipelineContext::UpdateNodesNeedDrawOnPixelMap()
 
 void PipelineContext::SearchNodesNeedDrawOnPixelMap(const RefPtr<RenderNode>& renderNode)
 {
-    auto parent = renderNode;
-    while (parent) {
-        auto box = AceType::DynamicCast<RenderBox>(parent);
-        if (box && box->GetPixelMap()) {
-            nodesNeedDrawOnPixelMap_.emplace(parent);
-        }
-        parent = parent->GetParent().Upgrade();
-    }
+    // auto parent = renderNode;
+    // while (parent) {
+    //     auto box = AceType::DynamicCast<RenderBox>(parent);
+    //     if (box && box->GetPixelMap()) {
+    //         nodesNeedDrawOnPixelMap_.emplace(parent);
+    //     }
+    //     parent = parent->GetParent().Upgrade();
+    // }
 }
 
 void PipelineContext::NotifyDrawOnPixelMap()
 {
-    decltype(nodesNeedDrawOnPixelMap_) nodesNeedDrawOnPixelMap(std::move(nodesNeedDrawOnPixelMap_));
-    for (const auto& node : nodesNeedDrawOnPixelMap) {
-        auto box = AceType::DynamicCast<RenderBox>(node);
-        if (box) {
-            box->DrawOnPixelMap();
-        }
-    }
+    // decltype(nodesNeedDrawOnPixelMap_) nodesNeedDrawOnPixelMap(std::move(nodesNeedDrawOnPixelMap_));
+    // for (const auto& node : nodesNeedDrawOnPixelMap) {
+    //     auto box = AceType::DynamicCast<RenderBox>(node);
+    //     if (box) {
+    //         box->DrawOnPixelMap();
+    //     }
+    // }
 }
 
 void PipelineContext::PushVisibleCallback(NodeId id, double ratio, std::function<void(bool, double)>&& func)
@@ -3505,23 +3516,23 @@ void PipelineContext::PushVisibleCallback(NodeId id, double ratio, std::function
     accessibilityManager->AddVisibleChangeNode(id, ratio, func);
 }
 
-void PipelineContext::AddVisibleAreaChangeNode(
-    const ComposeId& nodeId, double ratio, const VisibleRatioCallback& callback)
-{
-    VisibleCallbackInfo info;
-    info.callback = callback;
-    info.visibleRatio = ratio;
-    info.isCurrentVisible = false;
-    auto iter = visibleAreaChangeNodes_.find(nodeId);
-    if (iter != visibleAreaChangeNodes_.end()) {
-        auto& callbackList = iter->second;
-        callbackList.emplace_back(info);
-    } else {
-        std::list<VisibleCallbackInfo> callbackList;
-        callbackList.emplace_back(info);
-        visibleAreaChangeNodes_[nodeId] = callbackList;
-    }
-}
+// void PipelineContext::AddVisibleAreaChangeNode(
+//     const ComposeId& nodeId, double ratio, const VisibleRatioCallback& callback)
+// {
+//     VisibleCallbackInfo info;
+//     info.callback = callback;
+//     info.visibleRatio = ratio;
+//     info.isCurrentVisible = false;
+//     auto iter = visibleAreaChangeNodes_.find(nodeId);
+//     if (iter != visibleAreaChangeNodes_.end()) {
+//         auto& callbackList = iter->second;
+//         callbackList.emplace_back(info);
+//     } else {
+//         std::list<VisibleCallbackInfo> callbackList;
+//         callbackList.emplace_back(info);
+//         visibleAreaChangeNodes_[nodeId] = callbackList;
+//     }
+// }
 
 void PipelineContext::RemoveVisibleChangeNode(NodeId id)
 {
@@ -3557,30 +3568,31 @@ std::shared_ptr<OHOS::Rosen::RSUIDirector> PipelineContext::GetRSUIDirector()
 #endif
 }
 
-void PipelineContext::StoreNode(int32_t restoreId, const WeakPtr<RenderElement>& node)
-{
-    auto ret = storeNode_.try_emplace(restoreId, node);
-    if (!ret.second) {
-        LOGW("store restore node fail, id = %{public}d", restoreId);
-        storeNode_[restoreId] = node;
-    }
-}
+// void PipelineContext::StoreNode(int32_t restoreId, const WeakPtr<RenderElement>& node)
+// {
+//     auto ret = storeNode_.try_emplace(restoreId, node);
+//     if (!ret.second) {
+//         LOGW("store restore node fail, id = %{public}d", restoreId);
+//         storeNode_[restoreId] = node;
+//     }
+// }
 
 std::unique_ptr<JsonValue> PipelineContext::GetStoredNodeInfo()
 {
-    auto jsonNodeInfo = JsonUtil::Create(true);
-    auto iter = storeNode_.begin();
-    while (iter != storeNode_.end()) {
-        auto RenderElement = (iter->second).Upgrade();
-        if (RenderElement) {
-            std::string info = RenderElement->ProvideRestoreInfo();
-            if (!info.empty()) {
-                jsonNodeInfo->Put(std::to_string(iter->first).c_str(), info.c_str());
-            }
-        }
-        ++iter;
-    }
-    return jsonNodeInfo;
+    return nullptr;
+    // auto jsonNodeInfo = JsonUtil::Create(true);
+    // auto iter = storeNode_.begin();
+    // while (iter != storeNode_.end()) {
+    //     auto RenderElement = (iter->second).Upgrade();
+    //     if (RenderElement) {
+    //         std::string info = RenderElement->ProvideRestoreInfo();
+    //         if (!info.empty()) {
+    //             jsonNodeInfo->Put(std::to_string(iter->first).c_str(), info.c_str());
+    //         }
+    //     }
+    //     ++iter;
+    // }
+    // return jsonNodeInfo;
 }
 
 void PipelineContext::RestoreNodeInfo(std::unique_ptr<JsonValue> nodeInfo)
@@ -3610,13 +3622,13 @@ std::string PipelineContext::GetRestoreInfo(int32_t restoreId)
 
 void PipelineContext::SetSinglePageId(int32_t pageId)
 {
-    auto stageElement = GetStageElement();
-    if (!stageElement) {
-        LOGE("Get stage element failed!");
-        return;
-    }
+    // auto stageElement = GetStageElement();
+    // if (!stageElement) {
+    //     LOGE("Get stage element failed!");
+    //     return;
+    // }
 
-    stageElement->SetSinglePageId(pageId);
+    // stageElement->SetSinglePageId(pageId);
 }
 
 void PipelineContext::SetAppTitle(const std::string& title)

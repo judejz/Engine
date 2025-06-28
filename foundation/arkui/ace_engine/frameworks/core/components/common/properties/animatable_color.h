@@ -20,7 +20,7 @@
 #include "core/animation/curve_animation.h"
 #include "core/components/common/properties/animation_option.h"
 #include "core/components/common/properties/color.h"
-#include "core/event/ace_event_helper.h"
+#include "core/pipeline//pipeline_context.h"
 
 namespace OHOS::Ace {
 

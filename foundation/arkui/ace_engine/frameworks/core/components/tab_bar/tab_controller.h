@@ -19,7 +19,6 @@
 #include <map>
 
 #include "base/memory/ace_type.h"
-#include "core/event/ace_event_helper.h"
 
 namespace OHOS::Ace {
 using TabBarChangeListener = std::function<void(int32_t)>;

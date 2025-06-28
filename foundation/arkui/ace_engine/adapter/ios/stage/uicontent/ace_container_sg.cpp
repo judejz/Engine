@@ -48,7 +48,6 @@
 #include "event_handler.h"
 #include "event_runner.h"
 
-#include "core/pipeline/base/element.h"
 #include "core/pipeline_ng/pipeline_context.h"
 #ifdef NG_BUILD
 #else

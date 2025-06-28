@@ -94,18 +94,11 @@ public:
         const std::string& bundleName = "", const std::string& moduleName = "");
     void GetSystemFontList(std::vector<std::string>& fontList);
     bool GetSystemFont(const std::string& fontName, FontInfo& fontInfo);
-    bool RegisterCallback(
-        const WeakPtr<RenderNode>& node, const std::string& familyName, const std::function<void()>& callback);
-    void UnRegisterCallback(const WeakPtr<RenderNode>& node);
     const std::vector<std::string>& GetFontNames() const;
-    void AddFontNode(const WeakPtr<RenderNode>& node);
-    void RemoveFontNode(const WeakPtr<RenderNode>& node);
     void SetFontFamily(const char* familyName, const char* familySrc);
     void RebuildFontNode();
     void RebuildFontNodeNG();
     void UpdateFontWeightScale();
-    void AddVariationNode(const WeakPtr<RenderNode>& node);
-    void RemoveVariationNode(const WeakPtr<RenderNode>& node);
     void NotifyVariationNodes();
     void GetUIFontConfig(FontConfigJsonInfo& info);
 
@@ -131,10 +124,7 @@ protected:
 private:
     std::list<RefPtr<FontLoader>> fontLoaders_;
     std::vector<std::string> fontNames_;
-    std::set<WeakPtr<RenderNode>> fontNodes_;
     std::set<WeakPtr<NG::UINode>> fontNodesNG_;
-    // Render nodes need to layout when wght scale is changed.
-    std::set<WeakPtr<RenderNode>> variationNodes_;
     std::set<WeakPtr<NG::UINode>> variationNodesNG_;
     std::set<WeakPtr<FontChangeObserver>> observers_;
 };

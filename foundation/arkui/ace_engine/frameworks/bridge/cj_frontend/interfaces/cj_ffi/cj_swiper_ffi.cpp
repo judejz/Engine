@@ -20,6 +20,7 @@
 #include "bridge/cj_frontend/cppview/swiper_controller.h"
 #include "bridge/cj_frontend/cppview/view_abstract.h"
 #include "bridge/common/utils/utils.h"
+#include "core/components/swiper/swiper_component.h"
 #include "core/components/swiper/swiper_indicator_theme.h"
 #include "core/components_ng/pattern/scrollable/scrollable_properties.h"
 #include "core/components_ng/pattern/swiper/swiper_content_transition_proxy.h"

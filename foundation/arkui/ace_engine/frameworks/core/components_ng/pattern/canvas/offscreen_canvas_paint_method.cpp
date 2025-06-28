@@ -17,9 +17,7 @@
 
 #ifndef ACE_UNITTEST
 #include "include/utils/SkBase64.h"
-#include "core/components/common/painter/rosen_decoration_painter.h"
 #include "core/components/font/constants_converter.h"
-#include "core/components/font/rosen_font_collection.h"
 #endif
 
 #include "base/geometry/ng/offset_t.h"

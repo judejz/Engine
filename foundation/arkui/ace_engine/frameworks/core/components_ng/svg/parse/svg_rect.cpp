@@ -16,6 +16,7 @@
 #include "frameworks/core/components_ng/svg/parse/svg_rect.h"
 
 #include "base/utils/utils.h"
+#include "bridge/common/dom/dom_type.h"
 
 namespace OHOS::Ace::NG {
 

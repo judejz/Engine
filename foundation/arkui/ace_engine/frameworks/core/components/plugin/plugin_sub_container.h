@@ -46,21 +46,6 @@ public:
     void UpdatePlugin(const std::string& content);
     void Destroy();
 
-    void SetPluginElement(const WeakPtr<Element>& element)
-    {
-        pluginElement_ = element;
-    }
-
-    const WeakPtr<Element> GetPluginElement() const
-    {
-        return pluginElement_;
-    }
-
-    void SetPluginComponent(const RefPtr<Component>& mountPoint)
-    {
-        pluginComponent_ = mountPoint;
-    }
-
     RefPtr<TaskExecutor> GetTaskExecutor() const
     {
         return taskExecutor_;
@@ -145,9 +130,6 @@ private:
     int32_t pluginWindowId_ = -1;
 
     bool allowUpdate_ = true;
-
-    RefPtr<Component> pluginComponent_;
-    WeakPtr<Element> pluginElement_;
 
     double surfaceWidth_ = 1.0f;
     double surfaceHeight_ = 1.0f;

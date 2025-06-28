@@ -17,22 +17,12 @@ import(
 
 build_component("text_overlay") {
   sources = [
-    "render_text_overlay.cpp",
-    "render_text_overlay_creator.cpp",
-    "text_overlay_component.cpp",
-    "text_overlay_element.cpp",
     "text_overlay_manager.cpp",
   ]
-
-  rosen_sources = [ "rosen_render_text_overlay.cpp" ]
 }
 
 build_component("text_overlay_for_web") {
   sources = [
-    "render_text_overlay.cpp",
-    "render_text_overlay_creator.cpp",
-    "text_overlay_component.cpp",
-    "text_overlay_element.cpp",
     "text_overlay_manager.cpp",
   ]
 
@@ -41,12 +31,5 @@ build_component("text_overlay_for_web") {
     external_deps += [ "opengles:libGLES" ]
   }
 
-  rosen_sources = [ "rosen_render_text_overlay.cpp" ]
-
   standard_web_deps = [ "webview:libnweb" ]
-  external_deps += [
-    "ability_runtime:abilitykit_native",
-    "ability_runtime:app_manager",
-    "window_manager:libwm",
-  ]
 }

@@ -25,9 +25,6 @@
 #include "include/utils/SkParsePath.h"
 #include "render_service_client/core/ui/rs_node.h"
 
-#include "frameworks/core/components/svg/rosen_render_svg_pattern.h"
-#include "frameworks/core/components/transform/rosen_render_transform.h"
-
 namespace OHOS::Ace {
 
 namespace {
@@ -220,54 +217,6 @@ void RosenSvgPainter::SetGradientStyle(RSBrush& brush, const FillState& fillStat
 #endif
 
 #ifndef USE_ROSEN_DRAWING
-void RosenSvgPainter::SetFillStyle(
-    SkCanvas* canvas, const SkPath& skPath, const FillState& fillState, RenderInfo& renderInfo)
-{
-    const auto& fillHref = fillState.GetHref();
-    if (fillHref.empty() || fillState.GetGradient() || !renderInfo.node) {
-        return SetFillStyle(canvas, skPath, fillState, renderInfo.opacity, renderInfo.antiAlias);
-    }
-
-    SkPaint skPaint;
-    skPaint.reset();
-    auto pattern = AceType::DynamicCast<RosenRenderSvgPattern>(renderInfo.node->GetPatternFromRoot(fillHref));
-    if (!pattern) {
-        return;
-    }
-    if (!pattern->OnAsPaint(renderInfo.offset, renderInfo.node->GetPaintBounds(renderInfo.offset), skPaint)) {
-        return;
-    }
-    skPaint.setAlphaf(fillState.GetOpacity().GetValue() * renderInfo.opacity * (1.0f / UINT8_MAX));
-    skPaint.setAntiAlias(renderInfo.antiAlias);
-    canvas->drawPath(skPath, skPaint);
-}
-#else
-void RosenSvgPainter::SetFillStyle(
-    RSCanvas* canvas, const RSPath& path, const FillState& fillState, RenderInfo& renderInfo)
-{
-    const auto& fillHref = fillState.GetHref();
-    if (fillHref.empty() || fillState.GetGradient() || !renderInfo.node) {
-        return SetFillStyle(canvas, path, fillState, renderInfo.opacity, renderInfo.antiAlias);
-    }
-
-    RSBrush brush;
-    brush.Reset();
-    auto pattern = AceType::DynamicCast<RosenRenderSvgPattern>(renderInfo.node->GetPatternFromRoot(fillHref));
-    if (!pattern) {
-        return;
-    }
-    if (!pattern->OnAsPaint(renderInfo.offset, renderInfo.node->GetPaintBounds(renderInfo.offset), nullptr, &brush)) {
-        return;
-    }
-    brush.SetAlphaF(fillState.GetOpacity().GetValue() * renderInfo.opacity * (1.0f / UINT8_MAX));
-    brush.SetAntiAlias(renderInfo.antiAlias);
-    canvas->AttachBrush(brush);
-    canvas->DrawPath(path);
-    canvas->DetachBrush();
-}
-#endif
-
-#ifndef USE_ROSEN_DRAWING
 void RosenSvgPainter::SetStrokeStyle(SkPaint& skPaint, const StrokeState& strokeState, uint8_t opacity, bool antiAlias)
 {
     skPaint.setStyle(SkPaint::Style::kStroke_Style);
@@ -341,54 +290,6 @@ void RosenSvgPainter::SetStrokeStyle(
     if (GreatNotEqual(strokeState.GetLineWidth().Value(), 0.0)) {
         RSPen pen;
         SetStrokeStyle(pen, strokeState, opacity, antiAlias);
-        canvas->AttachPen(pen);
-        canvas->DrawPath(path);
-        canvas->DetachPen();
-    }
-}
-#endif
-
-#ifndef USE_ROSEN_DRAWING
-void RosenSvgPainter::SetStrokeStyle(
-    SkCanvas* skCanvas, const SkPath& skPath, const StrokeState& strokeState, RenderInfo& renderInfo)
-{
-    const auto& strokeHref = strokeState.GetHref();
-    if (strokeHref.empty() || !renderInfo.node) {
-        return SetStrokeStyle(skCanvas, skPath, strokeState, renderInfo.opacity, renderInfo.antiAlias);
-    }
-
-    if (GreatNotEqual(strokeState.GetLineWidth().Value(), 0.0)) {
-        SkPaint paint;
-        SetStrokeStyle(paint, strokeState, renderInfo.opacity, renderInfo.antiAlias);
-        auto pattern = AceType::DynamicCast<RosenRenderSvgPattern>(renderInfo.node->GetPatternFromRoot(strokeHref));
-        if (!pattern) {
-            return;
-        }
-        if (!pattern->OnAsPaint(renderInfo.offset, renderInfo.node->GetPaintBounds(renderInfo.offset), paint)) {
-            return;
-        }
-        skCanvas->drawPath(skPath, paint);
-    }
-}
-#else
-void RosenSvgPainter::SetStrokeStyle(
-    RSCanvas* canvas, const RSPath& path, const StrokeState& strokeState, RenderInfo& renderInfo)
-{
-    const auto& strokeHref = strokeState.GetHref();
-    if (strokeHref.empty() || !renderInfo.node) {
-        return SetStrokeStyle(canvas, path, strokeState, renderInfo.opacity, renderInfo.antiAlias);
-    }
-
-    if (GreatNotEqual(strokeState.GetLineWidth().Value(), 0.0)) {
-        RSPen pen;
-        SetStrokeStyle(pen, strokeState, renderInfo.opacity, renderInfo.antiAlias);
-        auto pattern = AceType::DynamicCast<RosenRenderSvgPattern>(renderInfo.node->GetPatternFromRoot(strokeHref));
-        if (!pattern) {
-            return;
-        }
-        if (!pattern->OnAsPaint(renderInfo.offset, renderInfo.node->GetPaintBounds(renderInfo.offset), &pen, nullptr)) {
-            return;
-        }
         canvas->AttachPen(pen);
         canvas->DrawPath(path);
         canvas->DetachPen();

@@ -21,7 +21,6 @@
 #include "core/animation/animatable_data.h"
 #include "core/components/common/properties/shadow.h"
 #include "core/components/common/properties/tween_option.h"
-#include "core/components/declaration/common/declaration.h"
 #include "frameworks/bridge/common/utils/transform_convertor.h"
 
 namespace OHOS::Ace {
@@ -54,8 +53,6 @@ public:
 
 private:
     void KeyframesAddKeyFrame(const std::string& keyStyle, const std::string& value, const std::string& timeStr);
-    template<class T>
-    void AddAnimatable(const T& value, double time, AnimatableType);
     RefPtr<ThemeConstants> GetThemeConstants() const;
     Color ParseColor(const std::string& value, uint32_t maskAlpha = COLOR_ALPHA_MASK) const;
     double ParseDouble(const std::string& value) const;

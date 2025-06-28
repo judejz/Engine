@@ -17,7 +17,6 @@
 
 #include "base/utils/utils.h"
 #include "core/components/common/properties/shadow_config.h"
-#include "core/components/declaration/common/declaration_constants.h"
 #include "core/components_ng/pattern/menu/menu_layout_algorithm.h"
 #include "core/components_ng/pattern/menu/menu_paint_property.h"
 #include "core/components_ng/pattern/menu/menu_theme.h"

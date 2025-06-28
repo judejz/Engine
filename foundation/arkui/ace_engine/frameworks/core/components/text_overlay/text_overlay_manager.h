@@ -43,7 +43,6 @@ class SkCanvas;
 
 namespace OHOS::Ace {
 
-class RenderNode;
 class Animator;
 class StackElement;
 class PipelineContext;
@@ -252,7 +251,6 @@ public:
         return coordinateOffset_;
     }
 
-    const RefPtr<RenderNode> GetTargetNode() const;
     void PopTextOverlay();
     void PushTextOverlayToStack(
         const RefPtr<TextOverlayComponent>& textOverlay, const WeakPtr<PipelineContext>& context);

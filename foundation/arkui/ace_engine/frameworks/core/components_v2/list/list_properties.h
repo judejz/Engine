@@ -20,8 +20,10 @@
 
 #include "base/geometry/dimension.h"
 #include "base/utils/macros.h"
+#include "core/components/common/layout/constants.h"
 #include "core/components/common/properties/color.h"
-#include "core/components/scroll/scrollable.h"
+#include "core/gestures/drag_event.h"
+// #include "core/components/scroll/scrollable.h"
 
 namespace OHOS::Ace {
 

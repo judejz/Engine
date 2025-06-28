@@ -35,8 +35,8 @@ public:
     virtual void SetType(const int value) = 0;
     virtual void SetStateEffect(const bool stateEffect) = 0;
     virtual void SetLabelStyle(ButtonParameters& buttonParameters) {}
-    virtual void CreateWithLabel(const CreateWithPara& para, std::list<RefPtr<Component>>& buttonChildren) = 0;
-    virtual void Create(const CreateWithPara& para, std::list<RefPtr<Component>>& buttonChildren) = 0;
+    virtual void CreateWithLabel(const CreateWithPara& para) = 0;
+    virtual void Create(const CreateWithPara& para) = 0;
     virtual void CreateWithChild(const CreateWithPara& para) = 0;
     virtual void Padding(const NG::PaddingProperty& paddingNew, const Edge& paddingOld) = 0;
     virtual void OnClick(GestureEventFunc&& tapEventFunc, ClickEventFunc&& clickEventFunc) = 0;

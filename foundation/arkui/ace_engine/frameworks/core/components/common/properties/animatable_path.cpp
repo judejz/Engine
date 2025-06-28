@@ -19,7 +19,7 @@
 #include "include/core/SkString.h"
 #include "include/utils/SkParsePath.h"
 
-#include "core/event/ace_event_helper.h"
+#include "core/pipeline/pipeline_base.h"
 
 namespace OHOS::Ace {
 

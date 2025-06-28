@@ -19,7 +19,6 @@
 #include "base/geometry/dimension.h"
 #include "base/memory/ace_type.h"
 #include "core/animation/property_animatable_helper.h"
-#include "core/animation/property_animation.h"
 #include "core/components/common/properties/color.h"
 #include "core/components/common/properties/decoration.h"
 #include "core/components/common/properties/shadow.h"

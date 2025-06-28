@@ -27,7 +27,6 @@
 #include "core/components/common/properties/shadow.h"
 #include "core/components_ng/base/inspector_filter.h"
 #include "core/components_ng/property/border_property.h"
-#include "core/pipeline/base/render_component.h"
 #include "frameworks/core/components_ng/pattern/symbol/symbol_effect_options.h"
 
 namespace OHOS::Ace {

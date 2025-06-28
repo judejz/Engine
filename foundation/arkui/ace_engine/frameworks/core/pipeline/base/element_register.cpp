@@ -21,8 +21,6 @@
 #include "core/common/container.h"
 #include "core/components_ng/base/frame_node.h"
 #include "core/components_ng/base/view_stack_processor.h"
-#include "core/components_v2/common/element_proxy.h"
-#include "core/pipeline/base/element.h"
 
 namespace OHOS::Ace {
 thread_local ElementRegister* ElementRegister::instance_ = nullptr;
@@ -39,15 +37,6 @@ ElementRegister* ElementRegister::GetInstance()
     return (ElementRegister::instance_);
 }
 
-RefPtr<Element> ElementRegister::GetElementById(ElementIdType elementId)
-{
-    if (elementId == ElementRegister::UndefinedElementId) {
-        return nullptr;
-    }
-    auto position = itemMap_.find(elementId);
-    return position == itemMap_.end() ? nullptr : AceType::DynamicCast<Element>(position->second).Upgrade();
-}
-
 RefPtr<AceType> ElementRegister::GetNodeById(ElementIdType elementId)
 {
     if (elementId == ElementRegister::UndefinedElementId) {
@@ -55,12 +44,6 @@ RefPtr<AceType> ElementRegister::GetNodeById(ElementIdType elementId)
     }
     auto position = itemMap_.find(elementId);
     return position == itemMap_.end() ? nullptr : position->second.Upgrade();
-}
-
-RefPtr<V2::ElementProxy> ElementRegister::GetElementProxyById(ElementIdType elementId)
-{
-    auto position = itemMap_.find(elementId);
-    return (position == itemMap_.end()) ? nullptr : AceType::DynamicCast<V2::ElementProxy>(position->second).Upgrade();
 }
 
 bool ElementRegister::Exists(ElementIdType elementId)
@@ -88,31 +71,6 @@ bool ElementRegister::AddReferenced(ElementIdType elmtId, const WeakPtr<AceType>
     }
     lastestElementId_ = elmtId;
     return result.second;
-}
-
-bool ElementRegister::AddElement(const RefPtr<Element>& element)
-{
-    if ((element == nullptr) || (element->GetElementId() == ElementRegister::UndefinedElementId)) {
-        return false;
-    }
-
-    return AddReferenced(element->GetElementId(), element);
-}
-
-bool ElementRegister::AddElementProxy(const WeakPtr<V2::ElementProxy>& elementProxy)
-{
-    auto elmt = elementProxy.Upgrade();
-    if (!elmt) {
-        LOGE("Add: No ElementProxy or invalid id");
-        return false;
-    }
-
-    if (elmt->GetElementId() == ElementRegister::UndefinedElementId) {
-        // this is not an error case, because only main Elements have defined elmtIds
-        return false;
-    }
-
-    return AddReferenced(elmt->GetElementId(), elementProxy);
 }
 
 RefPtr<NG::UINode> ElementRegister::GetUINodeById(ElementIdType elementId)

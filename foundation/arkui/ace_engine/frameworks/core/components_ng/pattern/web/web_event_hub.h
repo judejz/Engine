@@ -18,6 +18,8 @@
 
 #include "base/memory/ace_type.h"
 #include "base/utils/noncopyable.h"
+#include "core/components/box/drag_drop_event.h"
+#include "core/components/web/web_event.h"
 #include "core/components_ng/event/event_hub.h"
 
 #define ACE_WEB_EVENT_PROPERTY(name, type)                                                                     \

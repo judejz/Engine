@@ -161,16 +161,6 @@ public:
         arrowOffset_ = arrowOffset;
     }
 
-    const ComposeId& GetTargetId() const
-    {
-        return targetId_;
-    }
-
-    void SetTargetId(const ComposeId& targetId)
-    {
-        targetId_ = targetId;
-    }
-
     bool IsMaskColorSetted() const
     {
         return isMaskColorSetted_;
@@ -505,7 +495,7 @@ private:
     Edge targetMargin_;
     Border border_;
     std::optional<Dimension> arrowOffset_;
-    ComposeId targetId_;
+    // ComposeId targetId_;
     std::optional<Dimension> targetSpace_;
     std::optional<Dimension> childwidth_;
     std::string message_;

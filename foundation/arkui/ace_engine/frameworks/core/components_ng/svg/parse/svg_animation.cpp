@@ -17,7 +17,7 @@
 
 #include <unordered_map>
 
-#include "frameworks/core/components/declaration/svg/svg_animate_declaration.h"
+#include "bridge/common/dom/dom_type.h"
 
 namespace OHOS::Ace::NG {
 namespace {

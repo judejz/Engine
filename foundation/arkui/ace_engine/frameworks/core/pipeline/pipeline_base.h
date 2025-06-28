@@ -846,10 +846,6 @@ public:
 
     void GetUIFontConfig(FontConfigJsonInfo& fontConfigJsonInfo);
 
-    void TryLoadImageInfo(const std::string& src, std::function<void(bool, int32_t, int32_t)>&& loadCallback);
-
-    RefPtr<OffscreenCanvas> CreateOffscreenCanvas(int32_t width, int32_t height);
-
     void PostAsyncEvent(
         TaskExecutor::Task&& task, const std::string& name, TaskExecutor::TaskType type = TaskExecutor::TaskType::UI);
 

@@ -209,7 +209,7 @@ void ButtonModelNG::SetControlSize(FrameNode* frameNode, const std::optional<Con
     }
 }
 
-void ButtonModelNG::CreateWithLabel(const CreateWithPara& para, std::list<RefPtr<Component>>& buttonChildren)
+void ButtonModelNG::CreateWithLabel(const CreateWithPara& para)
 {
     CreateWithLabel(para.label.value());
     SetTypeAndStateEffect(para.type, para.stateEffect);
@@ -284,7 +284,7 @@ void ButtonModelNG::SetLabel(FrameNode* frameNode, const char* label)
     layoutProperty->UpdatePadding(defaultPadding);
 }
 
-void ButtonModelNG::Create(const CreateWithPara& para, std::list<RefPtr<Component>>& buttonChildren) {}
+void ButtonModelNG::Create(const CreateWithPara& para) {}
 
 void ButtonModelNG::CreateWithChild(const CreateWithPara& para)
 {

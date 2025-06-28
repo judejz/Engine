@@ -28,6 +28,7 @@
 #include "base/geometry/dimension.h"
 #include "base/geometry/offset.h"
 #include "base/geometry/rect.h"
+#include "base/geometry/rrect.h"
 #include "base/image/pixel_map.h"
 #include "base/memory/ace_type.h"
 #include "base/resource/asset_manager.h"
@@ -39,19 +40,19 @@
 #include "core/animation/page_transition_listener.h"
 #include "core/animation/schedule_task.h"
 #include "core/common/event_manager.h"
-#include "core/common/focus_animation_manager.h"
+// #include "core/common/focus_animation_manager.h"
 #include "core/common/platform_res_register.h"
-#include "core/components/box/drag_drop_event.h"
+// #include "core/components/box/drag_drop_event.h"
 #include "core/components/common/properties/color.h"
 #include "core/components/dialog/dialog_properties.h"
-#include "core/components/page/page_component.h"
+// #include "core/components/page/page_component.h"
 #include "core/components/text_overlay/text_overlay_manager.h"
 #include "core/components/theme/theme_manager.h"
 #include "core/event/event_trigger.h"
 #include "core/gestures/gesture_info.h"
 #include "core/image/image_cache.h"
-#include "core/pipeline/base/composed_component.h"
-#include "core/pipeline/base/factories/render_factory.h"
+// #include "core/pipeline/base/composed_component.h"
+// #include "core/pipeline/base/factories/render_factory.h"
 #include "core/pipeline/pipeline_base.h"
 #ifndef WEARABLE_PRODUCT
 #include "core/event/multimodal/multimodal_manager.h"
@@ -65,25 +66,25 @@ class RSUIDirector;
 
 namespace OHOS::Ace {
 
-class CardTransitionController;
-class ComposedElement;
+// class CardTransitionController;
+// class ComposedElement;
 class FontManager;
-class OverlayElement;
+// class OverlayElement;
 class RenderNode;
 class RenderFocusAnimation;
-class RootElement;
+// class RootElement;
 class SharedTransitionController;
-class StageElement;
-class StackElement;
+// class StageElement;
+// class StackElement;
 class Window;
 class Animator;
 class ManagerInterface;
 class AccessibilityManager;
 class RenderContext;
 struct PageTarget;
-class DialogComponent;
-class SelectPopupComponent;
-class RenderElement;
+// class DialogComponent;
+// class SelectPopupComponent;
+// class RenderElement;
 
 struct WindowBlurInfo {
     float progress_;
@@ -123,17 +124,17 @@ public:
     void SetupRootElement() override;
 
     // This is used for subwindow, when the subwindow is created,a new subRootElement will be built
-    RefPtr<Element> SetupSubRootElement();
-    RefPtr<DialogComponent> ShowDialog(
-        const DialogProperties& dialogProperties, bool isRightToLeft, const std::string& inspectorTag = "");
+    // RefPtr<Element> SetupSubRootElement();
+    // RefPtr<DialogComponent> ShowDialog(
+    //     const DialogProperties& dialogProperties, bool isRightToLeft, const std::string& inspectorTag = "");
     void CloseContextMenu();
     void GetBoundingRectData(int32_t nodeId, Rect& rect) override;
 
     void PushVisibleCallback(int32_t nodeId, double ratio, std::function<void(bool, double)>&& callback);
     void RemoveVisibleChangeNode(int32_t nodeId);
 
-    void PushPage(const RefPtr<PageComponent>& pageComponent, const RefPtr<StageElement>& stage);
-    void PushPage(const RefPtr<PageComponent>& pageComponent);
+    // void PushPage(const RefPtr<PageComponent>& pageComponent, const RefPtr<StageElement>& stage);
+    // void PushPage(const RefPtr<PageComponent>& pageComponent);
     void PostponePageTransition() override;
     void LaunchPageTransition() override;
 
@@ -145,13 +146,13 @@ public:
 
     void PopToPage(int32_t pageId);
 
-    void RestorePopPage(const RefPtr<PageComponent>& pageComponent);
+    // void RestorePopPage(const RefPtr<PageComponent>& pageComponent);
 
     bool CanPopPage();
 
-    void ReplacePage(const RefPtr<PageComponent>& pageComponent, const RefPtr<StageElement>& stage,
-        const std::function<void()>& listener = nullptr);
-    void ReplacePage(const RefPtr<PageComponent>& pageComponent);
+    // void ReplacePage(const RefPtr<PageComponent>& pageComponent, const RefPtr<StageElement>& stage,
+    //     const std::function<void()>& listener = nullptr);
+    // void ReplacePage(const RefPtr<PageComponent>& pageComponent);
 
     bool CanReplacePage();
 
@@ -167,22 +168,22 @@ public:
 
     void NotifyAppStorage(const std::string& key, const std::string& value);
 
-    RefPtr<StackElement> GetLastStack() const;
+    // RefPtr<StackElement> GetLastStack() const;
 
-    RefPtr<PageElement> GetLastPage() const;
+    // RefPtr<PageElement> GetLastPage() const;
 
     RefPtr<RenderNode> GetLastPageRender() const;
 
-    void ScheduleUpdate(const RefPtr<ComposedComponent>& composed);
+    // void ScheduleUpdate(const RefPtr<ComposedComponent>& composed);
 
-    void AddComposedElement(const ComposeId& id, const RefPtr<ComposedElement>& element);
-
-    void RemoveComposedElement(const ComposeId& id, const RefPtr<ComposedElement>& element);
-
-    void AddDirtyElement(const RefPtr<Element>& dirtyElement);
-
-    void AddNeedRebuildFocusElement(const RefPtr<Element>& focusElement);
-
+//     void AddComposedElement(const ComposeId& id, const RefPtr<ComposedElement>& element);
+// 
+//     void RemoveComposedElement(const ComposeId& id, const RefPtr<ComposedElement>& element);
+// 
+//     void AddDirtyElement(const RefPtr<Element>& dirtyElement);
+// 
+//     void AddNeedRebuildFocusElement(const RefPtr<Element>& focusElement);
+// 
     void AddDirtyRenderNode(const RefPtr<RenderNode>& renderNode, bool overlay = false);
 
     void AddNeedRenderFinishNode(const RefPtr<RenderNode>& renderNode);
@@ -323,9 +324,9 @@ public:
 
     RefPtr<RenderFocusAnimation> GetRenderFocusAnimation() const;
 
-    void PushFocusAnimation(const RefPtr<Element>& element) const;
+    // void PushFocusAnimation(const RefPtr<Element>& element) const;
 
-    void PushShadow(const RefPtr<Element>& element) const;
+    // void PushShadow(const RefPtr<Element>& element) const;
 
     void PopFocusAnimation() const;
 
@@ -347,9 +348,9 @@ public:
 
     void SetContainerButtonHide(bool hideSplit, bool hideMaximize, bool hideMinimize) override;
 
-    RefPtr<StageElement> GetStageElement() const;
+    // RefPtr<StageElement> GetStageElement() const;
 
-    RefPtr<ComposedElement> GetComposedElementById(const ComposeId& id);
+    // RefPtr<ComposedElement> GetComposedElementById(const ComposeId& id);
 
     void SendCallbackMessageToFrontend(const std::string& callbackId, const std::string& data);
 
@@ -357,9 +358,9 @@ public:
 
     void SendEventToFrontend(const EventMarker& eventMarker, const std::string& param);
 
-    bool AccessibilityRequestFocus(const ComposeId& id);
+    // bool AccessibilityRequestFocus(const ComposeId& id);
 
-    bool RequestFocus(const RefPtr<Element>& targetElement);
+    // bool RequestFocus(const RefPtr<Element>& targetElement);
     bool RequestFocus(const std::string& targetNodeId, bool isSyncRequest = false) override;
     bool RequestDefaultFocus();
 
@@ -372,7 +373,7 @@ public:
 
     BaseId::IdType AddPageTransitionListener(const PageTransitionListenable::CallbackFuncType& funcObject);
 
-    const RefPtr<OverlayElement> GetOverlayElement() const;
+    // const RefPtr<OverlayElement> GetOverlayElement() const;
 
     void RemovePageTransitionListener(typename BaseId::IdType id);
 
@@ -382,16 +383,16 @@ public:
 
     bool IsLastPage() override;
 
-    RefPtr<Element> GetDeactivateElement(int32_t componentId) const;
+    // RefPtr<Element> GetDeactivateElement(int32_t componentId) const;
 
     void ClearDeactivateElements();
 
-    void AddDeactivateElement(int32_t id, const RefPtr<Element>& element);
+    // void AddDeactivateElement(int32_t id, const RefPtr<Element>& element);
 
-    const RefPtr<RenderFactory>& GetRenderFactory() const
-    {
-        return renderFactory_;
-    }
+    // const RefPtr<RenderFactory>& GetRenderFactory() const
+    // {
+    //     return renderFactory_;
+    // }
 
 #ifndef WEARABLE_PRODUCT
     void SetMultimodalSubscriber(const RefPtr<MultimodalSubscriber>& multimodalSubscriber);
@@ -425,15 +426,15 @@ public:
 
     void LoadSystemFont(const std::function<void()>& onFondsLoaded);
 
-    const RefPtr<SharedTransitionController>& GetSharedTransitionController() const
-    {
-        return sharedTransitionController_;
-    }
+    // const RefPtr<SharedTransitionController>& GetSharedTransitionController() const
+    // {
+    //     return sharedTransitionController_;
+    // }
 
-    const RefPtr<CardTransitionController>& GetCardTransitionController() const
-    {
-        return cardTransitionController_;
-    }
+    // const RefPtr<CardTransitionController>& GetCardTransitionController() const
+    // {
+    //     return cardTransitionController_;
+    // }
 
     void SetClickPosition(const Offset& position) const;
 
@@ -617,10 +618,10 @@ public:
     void SearchNodesNeedDrawOnPixelMap(const RefPtr<RenderNode>& renderNode);
     void NotifyDrawOnPixelMap();
 
-    const RefPtr<RootElement>& GetRootElement() const
-    {
-        return rootElement_;
-    }
+    // const RefPtr<RootElement>& GetRootElement() const
+    // {
+    //     return rootElement_;
+    // }
 
     void SetAccessibilityEnabled(bool isEnabled)
     {
@@ -665,15 +666,15 @@ public:
     void InitDragListener();
     void OnDragEvent(
         const PointerEvent& pointerEvent, DragEventAction action, const RefPtr<NG::FrameNode>& node = nullptr) override;
-    void SetPreTargetRenderNode(const RefPtr<DragDropEvent>& preDragDropNode);
-    const RefPtr<DragDropEvent>& GetPreTargetRenderNode() const;
+    // void SetPreTargetRenderNode(const RefPtr<DragDropEvent>& preDragDropNode);
+    // const RefPtr<DragDropEvent>& GetPreTargetRenderNode() const;
     void SetInitRenderNode(const RefPtr<RenderNode>& initRenderNode);
     const RefPtr<RenderNode>& GetInitRenderNode() const;
 
-    void SetContextMenu(const RefPtr<Component>& contextMenu)
-    {
-        contextMenu_ = contextMenu;
-    }
+    // void SetContextMenu(const RefPtr<Component>& contextMenu)
+    // {
+    //     contextMenu_ = contextMenu;
+    // }
 
     void SetClipHole(double left, double top, double width, double height);
 
@@ -763,15 +764,15 @@ public:
         clipboardCallback_ = callback;
     }
 
-    void ProcessDragEvent(
-        const RefPtr<RenderNode>& renderNode, const RefPtr<DragEvent>& event, const Point& globalPoint);
-    void ProcessDragEventEnd(
-        const RefPtr<RenderNode>& renderNode, const RefPtr<DragEvent>& event, const Point& globalPoint);
+    // void ProcessDragEvent(
+    //     const RefPtr<RenderNode>& renderNode, const RefPtr<DragEvent>& event, const Point& globalPoint);
+    // void ProcessDragEventEnd(
+    //     const RefPtr<RenderNode>& renderNode, const RefPtr<DragEvent>& event, const Point& globalPoint);
 
     // restore
     void RestoreNodeInfo(std::unique_ptr<JsonValue> nodeInfo) override;
     std::unique_ptr<JsonValue> GetStoredNodeInfo() override;
-    void StoreNode(int32_t restoreId, const WeakPtr<RenderElement>& node);
+    // void StoreNode(int32_t restoreId, const WeakPtr<RenderElement>& node);
     std::string GetRestoreInfo(int32_t restoreId);
 
     bool GetIsTabKeyPressed() const
@@ -789,7 +790,7 @@ public:
         isFocusingByTab_ = isFocusingByTab;
     }
 
-    void AddVisibleAreaChangeNode(const ComposeId& nodeId, double ratio, const VisibleRatioCallback& callback);
+    // void AddVisibleAreaChangeNode(const ComposeId& nodeId, double ratio, const VisibleRatioCallback& callback);
 
     bool GetOnShow() const override
     {
@@ -889,9 +890,9 @@ private:
     Rect dirtyRect_;
     uint32_t nextScheduleTaskId_ = 0;
     std::unordered_map<uint32_t, RefPtr<ScheduleTask>> scheduleTasks_;
-    std::unordered_map<ComposeId, std::list<RefPtr<ComposedElement>>> composedElementMap_;
-    std::set<WeakPtr<Element>, NodeCompareWeak<WeakPtr<Element>>> dirtyElements_;
-    std::set<WeakPtr<Element>, NodeCompareWeak<WeakPtr<Element>>> needRebuildFocusElement_;
+    // std::unordered_map<ComposeId, std::list<RefPtr<ComposedElement>>> composedElementMap_;
+    // std::set<WeakPtr<Element>, NodeCompareWeak<WeakPtr<Element>>> dirtyElements_;
+    // std::set<WeakPtr<Element>, NodeCompareWeak<WeakPtr<Element>>> needRebuildFocusElement_;
     std::set<RefPtr<RenderNode>, NodeCompare<RefPtr<RenderNode>>> dirtyRenderNodes_;
     std::set<RefPtr<RenderNode>, NodeCompare<RefPtr<RenderNode>>> dirtyRenderNodesInOverlay_;
     std::set<RefPtr<RenderNode>, NodeCompare<RefPtr<RenderNode>>> dirtyLayoutNodes_;
@@ -903,13 +904,13 @@ private:
     std::list<RefPtr<FlushEvent>> postFlushListeners_;
     std::list<RefPtr<FlushEvent>> postAnimationFlushListeners_;
     std::list<RefPtr<FlushEvent>> preFlushListeners_;
-    RefPtr<FocusAnimationManager> focusAnimationManager_;
+    // RefPtr<FocusAnimationManager> focusAnimationManager_;
 
-    RefPtr<RootElement> rootElement_;
+    // RefPtr<RootElement> rootElement_;
     WeakPtr<FocusNode> dirtyFocusNode_;
     WeakPtr<FocusNode> dirtyFocusScope_;
     std::list<std::function<void()>> buildAfterCallback_;
-    RefPtr<RenderFactory> renderFactory_;
+    // RefPtr<RenderFactory> renderFactory_;
     UpdateWindowBlurRegionHandler updateWindowBlurRegionHandler_;
     UpdateWindowBlurDrawOpHandler updateWindowBlurDrawOpHandler_;
     DragEventHandler dragEventHandler_;
@@ -931,8 +932,8 @@ private:
 #ifndef WEARABLE_PRODUCT
     RefPtr<MultiModalManager> multiModalManager_ = MakeRefPtr<MultiModalManager>();
 #endif
-    RefPtr<SharedTransitionController> sharedTransitionController_;
-    RefPtr<CardTransitionController> cardTransitionController_;
+    // RefPtr<SharedTransitionController> sharedTransitionController_;
+    // RefPtr<CardTransitionController> cardTransitionController_;
     RefPtr<TextOverlayManager> textOverlayManager_;
     EventTrigger eventTrigger_;
 
@@ -940,9 +941,9 @@ private:
     // Make page update tasks pending here to avoid block receiving vsync.
     std::queue<std::function<void()>> pageUpdateTasks_;
     // strong deactivate element and it's id.
-    std::map<int32_t, RefPtr<Element>> deactivateElements_;
+    // std::map<int32_t, RefPtr<Element>> deactivateElements_;
 
-    RefPtr<Component> contextMenu_;
+    // RefPtr<Component> contextMenu_;
 
     // window blur region
     std::unordered_map<int32_t, WindowBlurInfo> windowBlurRegions_;
@@ -953,7 +954,7 @@ private:
     std::function<void()> queryIfWindowInScreenCallback_;
     std::atomic<bool> isWindowInScreen_ = true;
 
-    RefPtr<DragDropEvent> preTargetRenderNode_;
+    // RefPtr<DragDropEvent> preTargetRenderNode_;
 
     bool isSurfaceReady_ = false;
 
@@ -1013,10 +1014,10 @@ private:
     Offset pageOffset_;
     Offset rootOffset_;
 
-    std::unordered_map<int32_t, WeakPtr<RenderElement>> storeNode_;
+    // std::unordered_map<int32_t, WeakPtr<RenderElement>> storeNode_;
     std::unordered_map<int32_t, std::string> restoreNodeInfo_;
 
-    std::unordered_map<ComposeId, std::list<VisibleCallbackInfo>> visibleAreaChangeNodes_;
+    // std::unordered_map<ComposeId, std::list<VisibleCallbackInfo>> visibleAreaChangeNodes_;
 
     std::vector<RectCallback> rectCallbackList_;
     std::list<TouchEvent> touchEvents_;
