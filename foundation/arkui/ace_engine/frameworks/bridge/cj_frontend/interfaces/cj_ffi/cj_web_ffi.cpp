@@ -463,7 +463,7 @@ void FfiOHOSAceFrameworkWebOnLoadIntercept(bool (*callback)(FfiWebResourceReques
     auto onLoadIntercept = [func = CJLambda::Create(callback), instanceId, node = frameNode](
                                const BaseEventInfo* info) -> bool {
         ContainerScope scope(instanceId);
-        auto pipelineContext = PipelineContext::GetCurrentContext();
+        auto pipelineContext = NG::PipelineContext::GetCurrentContext();
         CHECK_NULL_RETURN(pipelineContext, false);
         pipelineContext->UpdateCurrentActiveNode(node);
 

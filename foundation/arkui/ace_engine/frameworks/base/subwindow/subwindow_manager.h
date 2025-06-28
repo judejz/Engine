@@ -65,7 +65,6 @@ public:
 
     RefPtr<Subwindow> ShowPreviewNG(bool isStartDraggingFromSubWindow);
     void HidePreviewNG();
-    void ShowMenu(const RefPtr<Component>& newComponent);
     void ShowMenuNG(const RefPtr<NG::FrameNode>& menuNode, const NG::MenuParam& menuParam,
         const RefPtr<NG::FrameNode>& targetNode, const NG::OffsetF& offset);
     void ShowMenuNG(std::function<void()>&& buildFunc, std::function<void()>&& previewBuildFunc,
@@ -78,7 +77,6 @@ public:
     bool GetMenuPreviewCenter(NG::OffsetF& offset);
     void ContextMenuSwitchDragPreviewAnimation(
         const RefPtr<NG::FrameNode>& dragPreviewNode, const NG::OffsetF& offset = NG::OffsetF(0.0f, 0.0f));
-    void ShowPopup(const RefPtr<Component>& newComponent, bool disableTouchEvent = true);
     void ShowPopupNG(const RefPtr<NG::FrameNode>& targetNode, const NG::PopupInfo& popupInfo,
         const std::function<void(int32_t)>&& onWillDismiss = nullptr, bool interactiveDismiss = true);
     void HidePopupNG(int32_t targetId, int32_t instanceId = -1);

@@ -16,7 +16,7 @@
 #include "frameworks/core/components_ng/svg/parse/svg_filter.h"
 
 #include "base/utils/utils.h"
-#include "frameworks/core/components/declaration/svg/svg_filter_declaration.h"
+#include "bridge/common/dom/dom_type.h"
 #include "frameworks/core/components_ng/svg/parse/svg_fe.h"
 
 namespace OHOS::Ace::NG {

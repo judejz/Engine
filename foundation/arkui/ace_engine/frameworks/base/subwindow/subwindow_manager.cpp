@@ -406,30 +406,6 @@ void SubwindowManager::HidePopupNG(int32_t targetId, int32_t instanceId)
     }
 }
 
-void SubwindowManager::ShowPopup(const RefPtr<Component>& newComponent, bool disableTouchEvent)
-{
-    TAG_LOGD(AceLogTag::ACE_SUB_WINDOW, "show popup enter");
-    auto containerId = Container::CurrentId();
-    auto taskExecutor = Container::CurrentTaskExecutor();
-    CHECK_NULL_VOID(taskExecutor);
-    taskExecutor->PostTask(
-        [containerId, newComponentWeak = WeakPtr<Component>(newComponent), disableTouchEvent] {
-            auto manager = SubwindowManager::GetInstance();
-            CHECK_NULL_VOID(manager);
-            auto subwindow = manager->GetSubwindow(containerId);
-            if (!manager->IsSubwindowExist(subwindow)) {
-                subwindow = Subwindow::CreateSubwindow(containerId);
-                subwindow->InitContainer();
-                CHECK_NULL_VOID(subwindow->GetIsRosenWindowCreate());
-                manager->AddSubwindow(containerId, subwindow);
-            }
-            auto newComponent = newComponentWeak.Upgrade();
-            CHECK_NULL_VOID(newComponent);
-            subwindow->ShowPopup(newComponent, disableTouchEvent);
-        },
-        TaskExecutor::TaskType::PLATFORM, "ArkUISubwindowShowPopup");
-}
-
 bool SubwindowManager::CancelPopup(const std::string& id)
 {
     TAG_LOGD(AceLogTag::ACE_SUB_WINDOW, "cancel popup enter");
@@ -438,30 +414,6 @@ bool SubwindowManager::CancelPopup(const std::string& id)
         return subwindow->CancelPopup(id);
     }
     return false;
-}
-
-void SubwindowManager::ShowMenu(const RefPtr<Component>& newComponent)
-{
-    TAG_LOGD(AceLogTag::ACE_SUB_WINDOW, "show menu enter");
-    auto containerId = Container::CurrentId();
-    auto taskExecutor = Container::CurrentTaskExecutor();
-    CHECK_NULL_VOID(taskExecutor);
-    taskExecutor->PostTask(
-        [containerId, weakMenu = AceType::WeakClaim(AceType::RawPtr(newComponent))] {
-            auto manager = SubwindowManager::GetInstance();
-            CHECK_NULL_VOID(manager);
-            auto menu = weakMenu.Upgrade();
-            CHECK_NULL_VOID(menu);
-            auto subwindow = manager->GetSubwindow(containerId);
-            if (!manager->IsSubwindowExist(subwindow)) {
-                subwindow = Subwindow::CreateSubwindow(containerId);
-                subwindow->InitContainer();
-                CHECK_NULL_VOID(subwindow->GetIsRosenWindowCreate());
-                manager->AddSubwindow(containerId, subwindow);
-            }
-            subwindow->ShowMenu(menu);
-        },
-        TaskExecutor::TaskType::PLATFORM, "ArkUISubwindowShowMenu");
 }
 
 void SubwindowManager::CloseMenu()

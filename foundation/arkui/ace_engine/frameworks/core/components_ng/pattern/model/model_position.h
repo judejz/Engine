@@ -33,13 +33,6 @@ public:
         isAngular_ = src.GetIsAngular();
     }
 
-    using RenderNodeAnimationCallback = std::function<void()>;
-    void SetContextAndCallbacks(const WeakPtr<PipelineBase>& context, RenderNodeAnimationCallback&& callback)
-    {
-        pos_.SetContextAndCallbacks(context, std::forward<RenderNodeAnimationCallback>(callback));
-        distance_.SetContextAndCallback(context, std::forward<RenderNodeAnimationCallback>(callback));
-    }
-
     void Set(const Vec3& pos, AnimatableFloat distance, bool isAngular)
     {
         pos_ = pos;

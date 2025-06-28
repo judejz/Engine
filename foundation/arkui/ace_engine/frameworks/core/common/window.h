@@ -16,8 +16,10 @@
 #ifndef FOUNDATION_ACE_FRAMEWORKS_CORE_COMMON_WINDOW_H
 #define FOUNDATION_ACE_FRAMEWORKS_CORE_COMMON_WINDOW_H
 
+#include <list>
 #include <memory>
 
+#include "base/geometry/rect.h"
 #include "base/geometry/ng/rect_t.h"
 #include "base/mousestyle/mouse_style.h"
 #include "base/thread/task_executor.h"

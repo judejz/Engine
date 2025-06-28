@@ -158,7 +158,7 @@ void FfiOHOSAceFrameworkCanvasOnReady(void (*callback)())
 #ifdef CANVAS_COMPONENTS_SUPPORTED
     auto targetNode = AceType::WeakClaim(NG::ViewStackProcessor::GetInstance()->GetMainFrameNode());
     auto readyEvent = [lambda = CJLambda::Create(callback), node = targetNode] {
-        PipelineContext::SetCallBackNode(node);
+       NG::PipelineContext::SetCallBackNode(node);
         lambda();
     };
     CanvasModel::GetInstance()->SetOnReady(std::move(readyEvent));

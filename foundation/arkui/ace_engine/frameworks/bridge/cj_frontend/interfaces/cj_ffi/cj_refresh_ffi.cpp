@@ -90,7 +90,7 @@ void FfiOHOSAceFrameworkRefreshCreateWithChangeEvent(
     WeakPtr<NG::FrameNode> targetNode = AceType::WeakClaim(NG::ViewStackProcessor::GetInstance()->GetMainFrameNode());
     auto changeEvent = [lambda = CJLambda::Create(callback), node = targetNode](const std::string& value) -> void {
         LOGI("FfiOHOSAceFrameworkRefreshCreateWithChangeEvent refreshing is %{public}s", value.c_str());
-        PipelineContext::SetCallBackNode(node);
+       NG::PipelineContext::SetCallBackNode(node);
         bool newValue = value == "true";
         lambda(newValue);
     };
@@ -122,7 +122,7 @@ void FfiOHOSAceFrameworkRefreshOnStateChange(void (*callback)(const int32_t valu
     WeakPtr<NG::FrameNode> targetNode = AceType::WeakClaim(NG::ViewStackProcessor::GetInstance()->GetMainFrameNode());
     auto onStateChange = [func = CJLambda::Create(callback), node = targetNode](const int32_t& key) {
         LOGI("Refresh.OnStateChange");
-        PipelineContext::SetCallBackNode(node);
+       NG::PipelineContext::SetCallBackNode(node);
         func(key);
     };
     RefreshModel::GetInstance()->SetOnStateChange(std::move(onStateChange));
@@ -133,7 +133,7 @@ void FfiOHOSAceFrameworkRefreshOnRefreshing(void (*callback)())
     WeakPtr<NG::FrameNode> targetNode = AceType::WeakClaim(NG::ViewStackProcessor::GetInstance()->GetMainFrameNode());
     auto onRefreshing = [func = CJLambda::Create(callback), node = targetNode]() {
         LOGI("Refresh.OnRefreshing");
-        PipelineContext::SetCallBackNode(node);
+       NG::PipelineContext::SetCallBackNode(node);
         func();
     };
     RefreshModel::GetInstance()->SetOnRefreshing(std::move(onRefreshing));

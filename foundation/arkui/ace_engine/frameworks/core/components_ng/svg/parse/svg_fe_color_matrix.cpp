@@ -16,8 +16,7 @@
 #include "core/components_ng/svg/parse/svg_fe_color_matrix.h"
 
 #include "base/utils/utils.h"
-#include "core/components/declaration/svg/svg_declaration.h"
-#include "core/components/declaration/svg/svg_fe_colormatrix_declaration.h"
+#include "bridge/common/dom/dom_type.h"
 
 namespace OHOS::Ace::NG {
 

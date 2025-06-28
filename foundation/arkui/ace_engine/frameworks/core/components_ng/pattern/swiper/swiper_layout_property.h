@@ -21,7 +21,6 @@
 #include "base/utils/macros.h"
 #include "base/utils/string_utils.h"
 #include "core/components/common/layout/constants.h"
-#include "core/components/common/properties/scroll_bar.h"
 #include "core/components/declaration/swiper/swiper_declaration.h"
 #include "core/components_ng/base/inspector_filter.h"
 #include "core/components_ng/layout/layout_property.h"

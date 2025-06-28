@@ -20,7 +20,7 @@
 #include "core/animation/curve_animation.h"
 #include "core/components/common/properties/animation_option.h"
 #include "core/components/common/properties/color.h"
-#include "core/event/ace_event_helper.h"
+#include "core/pipeline/pipeline_base.h"
 
 namespace OHOS::Ace {
 
@@ -45,12 +45,6 @@ public:
 
     ~AnimatableColor() = default;
 
-    void SetContextAndCallback(const WeakPtr<PipelineContext>& context, const RenderNodeAnimationCallback& callback)
-    {
-        context_ = context;
-        animationCallback_ = callback;
-    }
-
     const AnimationOption& GetAnimationOption() const
     {
         return animationOption_;
@@ -66,8 +60,8 @@ public:
         SetAnimationOption(newColor.GetAnimationOption());
         auto pipelineContext = context_.Upgrade();
         if (!pipelineContext || !animationCallback_) {
-            SetValue(newColor.GetValue());
-            return *this;
+         SetValue(newColor.GetValue());
+         return *this;
         }
         AnimationOption explicitAnim = pipelineContext->GetExplicitAnimationOption();
         if (explicitAnim.IsValid()) {
@@ -149,7 +143,7 @@ private:
     bool isFirstAssign_ = true;
     AnimationOption animationOption_;
     RefPtr<Animator> animationController_;
-    WeakPtr<PipelineContext> context_;
+    WeakPtr<PipelineBase> context_;
     RenderNodeAnimationCallback animationCallback_;
 };
 

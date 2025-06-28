@@ -44,14 +44,3 @@ source_set("qrcodegen") {
   public_configs = [ ":qrcodegen_config" ]
 }
 
-build_component("qrcode") {
-  sources = [
-    "qrcode_component.cpp",
-    "render_qrcode.cpp",
-    "render_qrcode_creator.cpp",
-  ]
-
-  rosen_sources = [ "rosen_render_qrcode.cpp" ]
-
-  deps = [ ":qrcodegen" ]
-}

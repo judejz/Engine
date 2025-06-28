@@ -16,8 +16,8 @@
 #include "frameworks/core/components_ng/svg/parse/svg_pattern.h"
 
 #include "base/geometry/rect.h"
+#include "bridge/common/dom/dom_type.h"
 #include "core/components_ng/pattern/pattern.h"
-#include "frameworks/core/components/declaration/svg/svg_pattern_declaration.h"
 
 namespace OHOS::Ace::NG {
 
