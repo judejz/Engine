@@ -108,7 +108,7 @@ def main():
   options, _ = parser.parse_args(args)
 
   build_utils.check_options(options, parser, required=('jdkpath',))
-  jar_cmd_path = distutils.spawn.find_executable('jar', options.jdkpath)
+  jar_cmd_path = shutil.which('jar')
 
   excluded_classes = []
   if options.excluded_classes:

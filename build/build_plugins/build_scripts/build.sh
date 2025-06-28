@@ -144,6 +144,8 @@ fi
 
 ${PYTHON3} ${SOURCE_ROOT_DIR}/build/scripts/tools_checker.py
 
+${PYTHON3} ${SOURCE_ROOT_DIR}/build/patch/apply_patch.py
+
 flag=true
 build_android=false
 args_list=$@

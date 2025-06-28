@@ -15,7 +15,7 @@
 
 #include "render_context/render_context.h"
 
-#include <__nullptr>
+#include <cstddef>
 #include <sstream>
 #include <UIKit/UIKit.h>
 #include "OpenGLES/EAGL.h"
