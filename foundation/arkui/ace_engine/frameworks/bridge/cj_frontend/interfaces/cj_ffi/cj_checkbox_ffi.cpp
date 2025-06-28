@@ -149,7 +149,7 @@ void FfiCheckBoxCreateWithIndicator(const char* name, const char* group, void (*
     auto lambda = CJLambda::Create(indicatorBuilder);
     auto targetNode = AceType::WeakClaim(NG::ViewStackProcessor::GetInstance()->GetMainFrameNode());
     std::optional<std::function<void()>> customBuilderFunc = [func = std::move(lambda), node = targetNode]() {
-        PipelineContext::SetCallBackNode(node);
+        NG::PipelineContext::SetCallBackNode(node);
         func();
     };
     CheckBoxModel::GetInstance()->Create(name, group, "Checkbox");

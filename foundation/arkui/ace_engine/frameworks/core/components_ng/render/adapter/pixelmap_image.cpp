@@ -26,6 +26,7 @@
 #include "core/components_ng/render/adapter/rosen/drawing_image.h"
 #include "core/components_ng/render/canvas_image.h"
 #include "core/components_ng/render/drawing.h"
+#include "core/pipeline_ng/pipeline_context.h"
 #ifdef USE_ROSEN_DRAWING
 #include "render_service_base/include/pipeline/rs_recording_canvas.h"
 #endif

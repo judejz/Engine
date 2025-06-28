@@ -19,6 +19,7 @@
 #include "base/geometry/ng/radius.h"
 #include "base/utils/macros.h"
 #include "core/components_ng/pattern/shape/rect_model.h"
+#include "core/components_ng/base/frame_node.h"
 
 namespace OHOS::Ace::NG {
 

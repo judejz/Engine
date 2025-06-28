@@ -195,7 +195,6 @@ def build_cpp(file_path, platform):
         '#include \"core/components/theme/theme_constants.h\"\n'\
         '#include \"core/components/theme/theme_constants_defines.h\"\n'\
         '\n'\
-        '#include \"core/components/common/properties/scroll_bar.h\"\n'\
         '\n'\
         'namespace OHOS::Ace {\n\n'
     fun_str = 'const ResValueWrapper ThemeConstants::get{}style(const uint32_t key) {{\n'.format(platform)

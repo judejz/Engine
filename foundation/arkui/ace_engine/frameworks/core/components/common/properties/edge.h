@@ -184,14 +184,6 @@ public:
         return (edge.left_ == left_) && (edge.top_ == top_) && (edge.right_ == right_) && (edge.bottom_ == bottom_);
     }
 
-    void SetContextAndCallback(const WeakPtr<PipelineBase>& context, const RenderNodeAnimationCallback& callback)
-    {
-        left_.SetContextAndCallback(context, callback);
-        top_.SetContextAndCallback(context, callback);
-        right_.SetContextAndCallback(context, callback);
-        bottom_.SetContextAndCallback(context, callback);
-    }
-
 protected:
     AnimatableDimension left_;
     AnimatableDimension top_;

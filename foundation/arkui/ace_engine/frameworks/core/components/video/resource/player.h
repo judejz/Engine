@@ -21,7 +21,6 @@
 #include "core/animation/scheduler.h"
 #include "core/components/common/layout/constants.h"
 #include "core/components/video/resource/resource.h"
-#include "core/components/video/resource/texture.h"
 
 namespace OHOS::Ace {
 

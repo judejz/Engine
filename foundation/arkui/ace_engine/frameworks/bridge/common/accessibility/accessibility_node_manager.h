@@ -23,7 +23,6 @@
 #include "base/memory/ace_type.h"
 #include "base/utils/macros.h"
 #include "bridge/common/dom/dom_type.h"
-#include "core/pipeline/base/composed_element.h"
 #include "core/pipeline/pipeline_base.h"
 
 namespace OHOS::Ace::Framework {
@@ -58,9 +57,6 @@ public:
     void AddNodeWithTarget(const std::string& key, const RefPtr<AccessibilityNode>& node);
     RefPtr<AccessibilityNode> GetAccessibilityNodeFromPage(NodeId nodeId) const;
     void ClearNodeRectInfo(RefPtr<AccessibilityNode>& node, bool isPopDialog) override;
-    void AddComposedElement(const std::string& key, const RefPtr<ComposedElement>& node) override;
-    void RemoveComposedElementById(const std::string& key) override;
-    WeakPtr<ComposedElement> GetComposedElementFromPage(NodeId nodeId) override;
     void TriggerVisibleChangeEvent() override;
     void AddVisibleChangeNode(NodeId nodeId, double ratio, VisibleRatioCallback callback) override;
     void RemoveVisibleChangeNode(NodeId nodeId) override;
@@ -126,8 +122,6 @@ public:
     void HandleComponentPostBinding() override {}
     void OnDumpInfo(const std::vector<std::string>& params) override;
     void OnDumpInfoNG(const std::vector<std::string>& params, uint32_t windowId) override {}
-    std::unique_ptr<JsonValue> DumpComposedElementsToJson() const;
-    std::unique_ptr<JsonValue> DumpComposedElementToJson(NodeId nodeId);
     void SetCardViewParams(const std::string& key, bool focus) override;
     void SetCardViewPosition(int id, float offsetX, float offsetY) override;
 
@@ -165,7 +159,6 @@ protected:
     std::unordered_map<NodeId, RefPtr<AccessibilityNode>> accessibilityNodes_;
     std::unordered_map<std::string, WeakPtr<AccessibilityNode>> nodeWithIdMap_;
     std::unordered_map<std::string, WeakPtr<AccessibilityNode>> nodeWithTargetMap_;
-    std::unordered_map<std::string, WeakPtr<ComposedElement>> composedElementIdMap_;
     std::unordered_map<NodeId, std::list<VisibleCallbackInfo>> visibleChangeNodes_;
     WeakPtr<PipelineBase> context_;
     std::list<WeakPtr<PipelineBase>> subContexts_;

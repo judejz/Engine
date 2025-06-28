@@ -20,8 +20,6 @@
 
 #include "base/i18n/localization.h"
 #include "core/components/common/properties/color.h"
-#include "core/components/picker/picker_base_component.h"
-#include "core/components/picker/picker_date_component.h"
 #include "core/components_ng/base/frame_node.h"
 #include "core/components_ng/pattern/linear_layout/linear_layout_pattern.h"
 #include "core/components_ng/pattern/text/text_layout_property.h"

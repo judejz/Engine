@@ -20,7 +20,7 @@
 #include "base/geometry/quaternion.h"
 #include "base/geometry/vec3.h"
 #include "base/memory/ace_type.h"
-#include "core/pipeline/pipeline_context.h"
+#include "core/pipeline_ng/pipeline_context.h"
 #include "model_position.h"
 
 namespace OHOS::Ace::NG {
@@ -34,14 +34,6 @@ public:
         : type_(type), shadow_(shadow), color_(color), intensity_(intensity), position_(position),
           rotation_(rotation) {};
     ~ModelLight() override = default;
-
-    using RenderNodeAnimationCallback = std::function<void()>;
-    void SetContextAndCallback(const WeakPtr<PipelineBase>& context, RenderNodeAnimationCallback&& callback)
-    {
-        intensity_.SetContextAndCallback(context, std::forward<RenderNodeAnimationCallback>(callback));
-        color_.SetContextAndCallbacks(context, std::forward<RenderNodeAnimationCallback>(callback));
-        position_.SetContextAndCallbacks(context, std::forward<RenderNodeAnimationCallback>(callback));
-    }
 
     void SetLightType(ModelLightType type)
     {

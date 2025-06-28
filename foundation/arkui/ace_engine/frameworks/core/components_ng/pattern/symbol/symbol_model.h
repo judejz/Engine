@@ -24,7 +24,6 @@
 #include "base/geometry/dimension.h"
 #include "base/utils/macros.h"
 #include "base/utils/noncopyable.h"
-#include "core/components/box/drag_drop_event.h"
 #include "core/components/common/properties/color.h"
 #include "core/components_ng/event/gesture_event_hub.h"
 #include "core/components_ng/pattern/symbol/symbol_effect_options.h"

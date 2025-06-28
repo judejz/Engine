@@ -24,35 +24,6 @@
 
 namespace OHOS::Ace::V2 {
 
-ACE_EXPORT extern const char ATTRS_COMMON_WIDTH[];
-ACE_EXPORT extern const char ATTRS_COMMON_HEIGHT[];
-ACE_EXPORT extern const char ATTRS_COMMON_PADDING[];
-ACE_EXPORT extern const char ATTRS_COMMON_MARGIN[];
-ACE_EXPORT extern const char ATTRS_COMMON_LAYOUT_PRIORITY[];
-ACE_EXPORT extern const char ATTRS_COMMON_LAYOUT_WEIGHT[];
-// position
-ACE_EXPORT extern const char ATTRS_COMMON_ALIGN[];
-ACE_EXPORT extern const char ATTRS_COMMON_DIRECTION[];
-ACE_EXPORT extern const char ATTRS_COMMON_POSITION[];
-ACE_EXPORT extern const char ATTRS_COMMON_OFFSET[];
-ACE_EXPORT extern const char ATTRS_COMMON_USE_ALIGN[];
-// layout
-ACE_EXPORT extern const char ATTRS_COMMON_RELATE_PARENT[];
-ACE_EXPORT extern const char ATTRS_COMMON_ASPECT_RATIO[];
-ACE_EXPORT extern const char ATTRS_COMMON_DISPLAY_PRIORITY[];
-// border
-ACE_EXPORT extern const char ATTRS_COMMON_BORDER[];
-// background
-ACE_EXPORT extern const char ATTRS_COMMON_BACKGROUND_COLOR[];
-// opacity
-ACE_EXPORT extern const char ATTRS_COMMON_OPACITY[];
-// visibility
-ACE_EXPORT extern const char ATTRS_COMMON_VISIBILITY[];
-// enable
-ACE_EXPORT extern const char ATTRS_COMMON_ENABLE[];
-// zindex
-ACE_EXPORT extern const char ATTRS_COMMON_ZINDEX[];
-
 // root view
 ACE_EXPORT extern const char ROOT_ETS_TAG[];
 // stage view
