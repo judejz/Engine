@@ -19,7 +19,6 @@
 #include "base/memory/ace_type.h"
 #include "core/components_ng/event/event_hub.h"
 #include "core/components_ng/event/gesture_event_hub.h"
-#include "core/components_v2/indexer/indexer_event_info.h"
 
 namespace OHOS::Ace::NG {
 

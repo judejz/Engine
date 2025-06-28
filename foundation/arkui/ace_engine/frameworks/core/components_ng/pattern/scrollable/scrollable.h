@@ -28,8 +28,6 @@
 #include "core/components_ng/render/animation_utils.h"
 #include "core/event/axis_event.h"
 #include "core/event/touch_event.h"
-#include "core/gestures/raw_recognizer.h"
-#include "core/gestures/timeout_recognizer.h"
 
 namespace OHOS::Ace::NG {
 enum class NestedState {

@@ -34,12 +34,6 @@ public:
         : Matrix4(matrix4), animationOption_(option)
     {}
 
-    void SetContextAndCallback(const WeakPtr<PipelineBase>& context, const RenderNodeAnimationCallback& callback)
-    {
-        context_ = context;
-        animationCallback_ = callback;
-    }
-
     const AnimationOption& GetAnimationOption() const
     {
         return animationOption_;

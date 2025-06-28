@@ -38,15 +38,8 @@
 #include "core/components/common/properties/decoration.h"
 #include "core/components/common/properties/placement.h"
 #include "core/components_ng/pattern/text/text_menu_extension.h"
-#ifndef __OHOS_NG__
-#include "core/components/box/box_component.h"
-#include "core/components/display/display_component.h"
-#include "core/components/menu/menu_component.h"
-#include "core/components/theme/theme_manager.h"
-#include "core/components/transform/transform_component.h"
-#endif
-#include "core/gestures/tap_gesture.h"
 #include "core/pipeline/base/component.h"
+#include "core/pipeline_ng/pipeline_context.h"
 #include "ffi_remote_data.h"
 
 using VectorTextMenuItemHandle = void*;

@@ -19,8 +19,6 @@
 #include "base/utils/macros.h"
 #include "bridge/cj_frontend/cppview/view_abstract.h"
 #include "core/event/key_event.h"
-#include "core/gestures/raw_recognizer.h"
-#include "core/gestures/tap_gesture.h"
 
 namespace OHOS::Ace::Framework {
 

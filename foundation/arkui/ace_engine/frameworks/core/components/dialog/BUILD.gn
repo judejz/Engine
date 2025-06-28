@@ -16,12 +16,6 @@ import(
 
 build_component("dialog") {
   sources = [
-    "action_sheet/action_sheet_component.cpp",
-    "alert_dialog_component.cpp",
-    "dialog_component.cpp",
-    "dialog_element.cpp",
     "dialog_theme.cpp",
-    "render_dialog.cpp",
-    "render_dialog_creator.cpp",
   ]
 }

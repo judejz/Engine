@@ -19,8 +19,6 @@
 #include <mutex>
 
 #include "base/memory/referenced.h"
-#include "core/components/scroll_bar/scroll_bar_component.h"
-#include "core/components/scroll_bar/scroll_bar_proxy.h"
 #include "core/components/scroll_bar/scroll_proxy.h"
 #include "core/components_ng/pattern/scroll_bar/proxy/scroll_bar_proxy.h"
 #include "core/components_ng/pattern/scroll_bar/scroll_bar_pattern.h"

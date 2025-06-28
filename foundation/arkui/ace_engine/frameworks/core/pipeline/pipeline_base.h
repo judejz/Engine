@@ -27,6 +27,7 @@
 #include <utility>
 
 #include "base/geometry/dimension.h"
+#include "base/geometry/rrect.h"
 #include "base/resource/asset_manager.h"
 #include "base/resource/data_provider_manager.h"
 #include "base/resource/shared_image_manager.h"
@@ -64,6 +65,21 @@ class AvoidArea;
 } // namespace OHOS::Rosen
 
 namespace OHOS::Ace {
+
+struct WindowBlurInfo {
+    float progress_;
+    WindowBlurStyle style_;
+    RRect innerRect_;
+    std::vector<RRect> coords_;
+};
+
+struct VisibleCallbackInfo {
+    VisibleRatioCallback callback;
+    double visibleRatio = 1.0;
+    bool isCurrentVisible = false;
+    uint32_t period = 0;
+};
+
 namespace NG {
 class FrameNode;
 } // namespace NG
@@ -845,10 +861,6 @@ public:
     bool GetSystemFont(const std::string& fontName, FontInfo& fontInfo);
 
     void GetUIFontConfig(FontConfigJsonInfo& fontConfigJsonInfo);
-
-    void TryLoadImageInfo(const std::string& src, std::function<void(bool, int32_t, int32_t)>&& loadCallback);
-
-    RefPtr<OffscreenCanvas> CreateOffscreenCanvas(int32_t width, int32_t height);
 
     void PostAsyncEvent(
         TaskExecutor::Task&& task, const std::string& name, TaskExecutor::TaskType type = TaskExecutor::TaskType::UI);

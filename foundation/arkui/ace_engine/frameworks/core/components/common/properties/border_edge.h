@@ -110,12 +110,6 @@ public:
             .append(")");
     }
 
-    void SetContextAndCallback(const WeakPtr<PipelineContext>& context, const RenderNodeAnimationCallback& callback)
-    {
-        width_.SetContextAndCallback(context, callback);
-        color_.SetContextAndCallback(context, callback);
-    }
-
 private:
     AnimatableColor color_;
     AnimatableDimension width_;

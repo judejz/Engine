@@ -18,7 +18,7 @@
 #include "include/effects/SkImageFilters.h"
 
 #include "base/utils/utils.h"
-#include "frameworks/core/components/declaration/svg/svg_fe_gaussianblur_declaration.h"
+#include "bridge/common/dom/dom_type.h"
 
 namespace OHOS::Ace::NG {
 RefPtr<SvgNode> SvgFeGaussianBlur::Create()

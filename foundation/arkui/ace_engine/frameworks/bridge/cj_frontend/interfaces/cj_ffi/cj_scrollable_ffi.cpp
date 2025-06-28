@@ -20,7 +20,6 @@
 #include "cj_lambda.h"
 #include "bridge/common/utils/utils.h"
 #include "bridge/cj_frontend/cppview/shape_abstract.h"
-#include "core/components/scroll/scroll_component.h"
 #include "core/components_ng/pattern/scrollable/scrollable_model_ng.h"
 
 using namespace OHOS::Ace;
