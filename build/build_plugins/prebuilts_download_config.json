@@ -211,7 +211,7 @@
         },
         {
           "unzip_dir": "prebuilts/clang/ohos/darwin-arm64",
-          "file_path": "https://github.com/llvm/llvm-project/releases/download/llvmorg-17.0.2/clang+llvm-17.0.2-arm64-apple-darwin22.0.tar.xz",
+          "file_path": "http://119.8.58.242/public/clang+llvm-17.0.2-arm64-apple-darwin22.0.tar.xz",
           "unzip_filename": "llvm",
           "sha256": "dfb3226b3e16f5b8d3882f3ff0e8ebf40b26dd1e97d879197430b930d773ea84"
         },

@@ -97,7 +97,9 @@ def _uncompress(args, src_file: str, code_dir: str, unzip_dir: str, unzip_filena
     if src_file[-3:] == 'zip':
         cmd = 'unzip -o {} -d {};echo 0 > {}'.format(src_file, dest_dir, mark_file_path)
     elif src_file[-6:] == 'tar.gz':
-        cmd = 'tar -xvzf {} -C {};echo 0 > {}'.format(src_file, dest_dir, mark_file_path)
+        cmd = 'tar -xf {} -C {};echo 0 > {}'.format(src_file, dest_dir, mark_file_path)
+    elif src_file[-6:] == 'tar.xz':
+        cmd = 'tar -xf {} -C {}'.format(src_file, dest_dir)
     else:
         cmd = 'tar -xvf {} -C {};echo 0 > {}'.format(src_file, dest_dir, mark_file_path)
     _run_cmd(cmd)

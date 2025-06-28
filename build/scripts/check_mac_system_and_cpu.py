@@ -41,7 +41,7 @@ def check_cpu() -> int:
     res = run_cmd(check_host_cpu_cmd)
     if res[1] == 0 and res[2] != "":
         host_cpu = res[2].strip().decode().split("brand_string:")[-1]
-        host_cpu_list = ['M1', 'M2', 'M3']
+        host_cpu_list = ['M1', 'M2', 'M3','M4']
         for host_cpu_num in host_cpu_list:
             if host_cpu_num in host_cpu:
                 print("host cpu is", host_cpu_num)
