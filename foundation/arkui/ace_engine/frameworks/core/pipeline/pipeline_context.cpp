@@ -62,7 +62,7 @@
 #include "core/common/thread_checker.h"
 #include "core/components/checkable/render_checkable.h"
 #include "core/components/common/layout/screen_system_manager.h"
-#ifdef CONTAINER_MODAL_DEFINED
+#ifdef CONTAINER_MODAL_SUPPORTED
 #include "core/components/container_modal/container_modal_component.h"
 #include "core/components/container_modal/container_modal_element.h"
 #endif
@@ -357,7 +357,7 @@ void PipelineContext::RefreshStageFocus()
 
 void PipelineContext::ShowContainerTitle(bool isShow, bool hasDeco, bool needUpdate)
 {
-#ifdef CONTAINER_MODAL_DEFINED
+#ifdef CONTAINER_MODAL_SUPPORTED
     if (windowModal_ != WindowModal::CONTAINER_MODAL) {
         LOGW("ShowContainerTitle failed, Window modal is not container.");
         return;
@@ -384,7 +384,7 @@ void PipelineContext::SetContainerWindow(bool isShow)
 
 void PipelineContext::SetContainerButtonHide(bool hideSplit, bool hideMaximize, bool hideMinimize)
 {
-#ifdef CONTAINER_MODAL_DEFINED
+#ifdef CONTAINER_MODAL_SUPPORTED
     if (windowModal_ != WindowModal::CONTAINER_MODAL) {
         LOGW("Window modal is not container.");
         return;
@@ -420,7 +420,7 @@ RefPtr<StageElement> PipelineContext::GetStageElement() const
             return dialogElement->GetStageElement();
         }
     } else if (windowModal_ == WindowModal::CONTAINER_MODAL) {
-#ifdef CONTAINER_MODAL_DEFINED
+#ifdef CONTAINER_MODAL_SUPPORTED
         auto containerElement = AceType::DynamicCast<ContainerModalElement>(rootElement_->GetFirstChild());
         if (containerElement) {
             return containerElement->GetStageElement();
@@ -736,7 +736,7 @@ void PipelineContext::FlushReload(const ConfigurationChange& configurationChange
         LOGE("PipelineContext::FlushReload rootElement is nullptr");
         return;
     }
-#ifdef CONTAINER_MODAL_DEFINED
+#ifdef CONTAINER_MODAL_SUPPORTED
     auto containerElement = AceType::DynamicCast<ContainerModalElement>(rootElement_->GetFirstChild());
     if (containerElement) {
         containerElement->FlushReload();
@@ -873,7 +873,7 @@ void PipelineContext::SetupRootElement()
         auto dialogModal = DialogModalComponent::Create(stack);
         rootComponent = RootComponent::Create(dialogModal);
     } else if (windowModal_ == WindowModal::CONTAINER_MODAL) {
-#ifdef CONTAINER_MODAL_DEFINED
+#ifdef CONTAINER_MODAL_SUPPORTED
         auto containerModal = ContainerModalComponent::Create(AceType::WeakClaim(this), stack);
         rootComponent = RootComponent::Create(containerModal);
 #endif
@@ -2331,7 +2331,7 @@ void PipelineContext::SetAppBgColor(const Color& color)
         return;
     }
     if (windowModal_ == WindowModal::CONTAINER_MODAL) {
-#ifdef CONTAINER_MODAL_DEFINED
+#ifdef CONTAINER_MODAL_SUPPORTED
         auto containerModal = AceType::DynamicCast<ContainerModalElement>(rootElement_->GetFirstChild());
         if (containerModal) {
             containerModal->SetAppBgColor(appBgColor_);
@@ -2874,7 +2874,7 @@ void PipelineContext::WindowFocus(bool isFocus)
         LOGE("WindowFocus failed, rootElement_ is null.");
         return;
     }
-#ifdef CONTAINER_MODAL_DEFINED
+#ifdef CONTAINER_MODAL_SUPPORTED
     auto containerModal = AceType::DynamicCast<ContainerModalElement>(rootElement_->GetFirstChild());
     if (containerModal) {
         containerModal->WindowFocus(isFocus);
@@ -3621,7 +3621,7 @@ void PipelineContext::SetSinglePageId(int32_t pageId)
 
 void PipelineContext::SetAppTitle(const std::string& title)
 {
-#ifdef CONTAINER_MODAL_DEFINED
+#ifdef CONTAINER_MODAL_SUPPORTED
     CHECK_NULL_VOID(rootElement_);
     auto containerModalElement = AceType::DynamicCast<ContainerModalElement>(rootElement_->GetFirstChild());
     CHECK_NULL_VOID(containerModalElement);
@@ -3631,7 +3631,7 @@ void PipelineContext::SetAppTitle(const std::string& title)
 
 void PipelineContext::SetAppIcon(const RefPtr<PixelMap>& icon)
 {
-#ifdef CONTAINER_MODAL_DEFINED
+#ifdef CONTAINER_MODAL_SUPPORTED
     CHECK_NULL_VOID(rootElement_);
     auto containerModalElement = AceType::DynamicCast<ContainerModalElement>(rootElement_->GetFirstChild());
     CHECK_NULL_VOID(containerModalElement);
