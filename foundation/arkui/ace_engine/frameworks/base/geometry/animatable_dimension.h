@@ -52,12 +52,6 @@ public:
         : CalcDimension(dimension), animationOption_(option)
     {}
 
-    void SetContextAndCallback(const WeakPtr<PipelineBase>& context, const RenderNodeAnimationCallback& callback)
-    {
-        context_ = context;
-        animationCallback_ = callback;
-    }
-
     void SetContextAndCallbackAfterFirstAssign(
         const WeakPtr<PipelineBase>& context, const RenderNodeAnimationCallback& callback)
     {

@@ -33,7 +33,6 @@
 #include "core/common/udmf/udmf_client.h"
 #include "core/components/common/layout/constants.h"
 #include "core/components/common/properties/color.h"
-#include "core/components/declaration/button/button_declaration.h"
 #include "core/components/video/video_theme.h"
 #include "core/components/video/video_utils.h"
 #include "core/components_ng/pattern/button/button_event_hub.h"

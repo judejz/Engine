@@ -15,7 +15,7 @@
 
 #include "base/geometry/animatable_matrix4.h"
 
-#include "core/event/ace_event_helper.h"
+#include "core/pipeline/pipeline_base.h"
 
 namespace OHOS::Ace {
 

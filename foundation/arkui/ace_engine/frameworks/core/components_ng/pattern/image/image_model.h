@@ -23,7 +23,6 @@
 #include "base/image/drawing_lattice.h"
 #include "base/image/pixel_map.h"
 #include "base/memory/referenced.h"
-#include "core/components/box/drag_drop_event.h"
 #include "core/components/common/layout/constants.h"
 #include "core/components/common/properties/border.h"
 #include "core/components/common/properties/color.h"
@@ -92,7 +91,6 @@ public:
     virtual void SetOnDragMove(NG::OnDragDropFunc&& onDragMove) = 0;
     virtual void SetOnDrop(NG::OnDragDropFunc&& onDrop) = 0;
     virtual void SetCopyOption(const CopyOptions& copyOption) = 0;
-    virtual bool UpdateDragItemInfo(DragItemInfo& itemInfo) = 0;
     virtual void EnableAnalyzer(bool isEnableAnalyzer) = 0;
     virtual void SetImageAnalyzerConfig(const ImageAnalyzerConfig& config) = 0;
     virtual void SetImageAnalyzerConfig(void* config) = 0;

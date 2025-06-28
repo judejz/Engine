@@ -18,6 +18,7 @@
 
 #include "base/memory/ace_type.h"
 #include "base/utils/noncopyable.h"
+#include "core/components/web/web_event.h"
 #include "core/components_ng/event/event_hub.h"
 
 #define ACE_WEB_EVENT_PROPERTY(name, type)                                                                     \
@@ -177,10 +178,6 @@ private:
     std::function<void(KeyEventInfo& keyEventInfo)> propOnKeyEvent_;
     std::function<void(MouseInfo& info)> propOnMouseEvent_;
     OnDragFunc propOnDragStartEvent_;
-    OnDropFunc propOnDragEnterEvent_;
-    OnDropFunc propOnDragMoveEvent_;
-    OnDropFunc propOnDragLeaveEvent_;
-    OnDropFunc propOnDropEvent_;
     std::function<bool(const std::shared_ptr<BaseEventInfo>& info)> onAlertImpl_;
     std::function<bool(const std::shared_ptr<BaseEventInfo>& info)> onConfirmImpl_;
     std::function<bool(const std::shared_ptr<BaseEventInfo>& info)> onPromptImpl_;

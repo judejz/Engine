@@ -21,7 +21,6 @@
 #include "base/log/dump_log.h"
 #include "base/log/event_report.h"
 #include "bridge/common/dom/dom_type.h"
-#include "core/components_v2/inspector/inspector_composed_element.h"
 #include "core/common/container.h"
 
 namespace OHOS::Ace::Framework {
@@ -133,35 +132,6 @@ void AccessibilityNodeManager::AddNodeWithTarget(const std::string& key, const R
         return;
     }
     nodeWithTargetMap_[key] = node;
-}
-
-void AccessibilityNodeManager::AddComposedElement(const std::string& key, const RefPtr<ComposedElement>& node)
-{
-    if (!node) {
-        return;
-    }
-    composedElementIdMap_[key] = node;
-}
-
-void AccessibilityNodeManager::RemoveComposedElementById(const std::string& key)
-{
-    auto it = composedElementIdMap_.find(key);
-    if (it != composedElementIdMap_.end()) {
-        composedElementIdMap_.erase(it);
-    }
-}
-
-WeakPtr<ComposedElement> AccessibilityNodeManager::GetComposedElementFromPage(NodeId nodeId)
-{
-    if (isOhosHostCard_) {
-        nodeId = ConvertToNodeId(nodeId);
-    }
-
-    const auto itNode = composedElementIdMap_.find(std::to_string(nodeId));
-    if (itNode == composedElementIdMap_.end()) {
-        return nullptr;
-    }
-    return itNode->second;
 }
 
 RefPtr<AccessibilityNode> AccessibilityNodeManager::GetAccessibilityNodeFromPage(NodeId nodeId) const
@@ -510,33 +480,6 @@ void AccessibilityNodeManager::OnDumpInfo(const std::vector<std::string>& params
 void AccessibilityNodeManager::DumpHandleEvent(const std::vector<std::string>& params) {}
 
 void AccessibilityNodeManager::DumpProperty(const std::vector<std::string>& params) {}
-
-std::unique_ptr<JsonValue> AccessibilityNodeManager::DumpComposedElementsToJson() const
-{
-    auto json = JsonUtil::Create(true);
-    auto infos = JsonUtil::CreateArray(true);
-    for (auto& [id, element] : composedElementIdMap_) {
-        auto inspector = element.Upgrade();
-        if (inspector) {
-            auto info = JsonUtil::Create(true);
-            info->Put("id", id.c_str());
-            info->Put("type", TypeInfoHelper::TypeName(*inspector));
-            infos->Put(info);
-        }
-    }
-    json->Put("inspectors", infos);
-    return json;
-}
-
-std::unique_ptr<JsonValue> AccessibilityNodeManager::DumpComposedElementToJson(NodeId nodeId)
-{
-    auto composedElement = GetComposedElementFromPage(nodeId);
-    auto inspector = AceType::DynamicCast<V2::InspectorComposedElement>(composedElement.Upgrade());
-    if (!inspector) {
-        return nullptr;
-    }
-    return inspector->ToJsonObject();
-}
 
 void AccessibilityNodeManager::SetCardViewParams(const std::string& key, bool focus) {}
 

@@ -25,6 +25,7 @@
 #include "core/components/common/properties/decoration.h"
 #include "core/components/common/properties/edge.h"
 #include "core/components/common/properties/placement.h"
+#include "core/components_ng/event/click_event.h"
 #include "core/components_ng/property/transition_property.h"
 #include "core/event/ace_event_handler.h"
 #include "core/event/touch_event.h"
@@ -159,16 +160,6 @@ public:
     void SetArrowOffset(const std::optional<Dimension>& arrowOffset)
     {
         arrowOffset_ = arrowOffset;
-    }
-
-    const ComposeId& GetTargetId() const
-    {
-        return targetId_;
-    }
-
-    void SetTargetId(const ComposeId& targetId)
-    {
-        targetId_ = targetId;
     }
 
     bool IsMaskColorSetted() const
@@ -505,7 +496,7 @@ private:
     Edge targetMargin_;
     Border border_;
     std::optional<Dimension> arrowOffset_;
-    ComposeId targetId_;
+    // ComposeId targetId_;
     std::optional<Dimension> targetSpace_;
     std::optional<Dimension> childwidth_;
     std::string message_;

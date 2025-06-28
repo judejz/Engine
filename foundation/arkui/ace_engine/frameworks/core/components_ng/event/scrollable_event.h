@@ -24,6 +24,7 @@
 #include "core/components_ng/event/target_component.h"
 #include "core/components_ng/pattern/scrollable/scrollable.h"
 #include "core/components_ng/event/gesture_event_actuator.h"
+#include "core/components_ng/gestures/recognizers/click_recognizer.h"
 #include "core/components_ng/pattern/scroll/scroll_edge_effect.h"
 
 namespace OHOS::Ace::NG {

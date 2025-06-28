@@ -16,7 +16,7 @@
 #include "base/geometry/animatable_dimension.h"
 
 #include "core/animation/animator.h"
-#include "core/event/ace_event_helper.h"
+#include "core/pipeline/pipeline_base.h"
 
 namespace OHOS::Ace {
 AnimatableDimension& AnimatableDimension::operator=(const Dimension& newDimension)

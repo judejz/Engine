@@ -30,12 +30,6 @@ void PickerTheme::Builder::Parse(const RefPtr<ThemeStyle>& style, const RefPtr<P
         return;
     }
 
-    theme->popupDecoration_ = AceType::MakeRefPtr<Decoration>();
-    if (!theme->popupDecoration_) {
-        return;
-    }
-    theme->popupDecoration_->SetBackgroundColor(pattern->GetAttr<Color>("popup_bg_color", Color()));
-    theme->popupDecoration_->SetBorderRadius(Radius(pattern->GetAttr<Dimension>("picker_popup_radius", 0.0_vp)));
     theme->popupEdge_.SetLeft(pattern->GetAttr<Dimension>("picker_popup_padding", 0.0_vp));
     theme->popupEdge_.SetTop(pattern->GetAttr<Dimension>("picker_popup_padding", 0.0_vp));
     theme->popupEdge_.SetRight(pattern->GetAttr<Dimension>("picker_popup_padding", 0.0_vp));
@@ -52,31 +46,10 @@ void PickerTheme::Builder::Parse(const RefPtr<ThemeStyle>& style, const RefPtr<P
     theme->optionPadding_ = pattern->GetAttr<double>("picker_option_padding", 0.0);
     theme->jumpInterval_ = pattern->GetAttr<Dimension>("picker_jump_interval", 0.0_vp);
     theme->columnIntervalMargin_ = pattern->GetAttr<Dimension>("picker_column_margin", 0.0_vp);
-    theme->selectedOptionDecoration_ = AceType::MakeRefPtr<Decoration>();
-    if (!theme->selectedOptionDecoration_) {
-        return;
-    }
-    theme->selectedOptionDecoration_->SetBackgroundColor(
-        pattern->GetAttr<Color>("picker_select_option_back_color", Color()));
-    theme->selectedOptionDecoration_->SetBorderRadius(
-        Radius(pattern->GetAttr<Dimension>("picker_select_option_radius", 0.0_vp)));
-    theme->focusOptionDecoration_ = AceType::MakeRefPtr<Decoration>();
-    if (!theme->focusOptionDecoration_) {
-        return;
-    }
-    theme->focusOptionDecoration_->SetBackgroundColor(
-        pattern->GetAttr<Color>("picker_focus_option_back_color", Color()));
-    theme->focusOptionDecoration_->SetBorderRadius(
-        Radius(pattern->GetAttr<Dimension>("picker_focus_option_radius", 0.0_vp)));
     theme->buttonWidth_ = pattern->GetAttr<Dimension>("picker_button_width", 0.0_vp);
     theme->buttonHeight_ = pattern->GetAttr<Dimension>("picker_button_height", 0.0_vp);
     theme->buttonTopPadding_ = pattern->GetAttr<Dimension>("picker_button_top_padding", 0.0_vp);
     theme->titleBottomPadding_ = pattern->GetAttr<Dimension>("picker_title_bottom_padding", 0.0_vp);
-    theme->popupOutDecoration_ = AceType::MakeRefPtr<Decoration>();
-    if (!theme->popupOutDecoration_) {
-        return;
-    }
-    theme->popupOutDecoration_->SetBackgroundColor(pattern->GetAttr<Color>("picker_dialog_mask_color", Color()));
     auto timeSplitter = static_cast<int32_t>(pattern->GetAttr<double>("picker_time_splitter", 0.0));
     theme->timeSplitter_ = timeSplitter < 0 ? theme->timeSplitter_ : static_cast<uint32_t>(timeSplitter);
     theme->dividerSpacing_ = pattern->GetAttr<Dimension>("picker_select_divider_spacing", 0.0_vp);
@@ -87,8 +60,6 @@ void PickerTheme::Builder::Parse(const RefPtr<ThemeStyle>& style, const RefPtr<P
     theme->hoverColor_ = pattern->GetAttr<Color>(PATTERN_BG_COLOR_HOVERED, theme->hoverColor_);
     theme->pressColor_ = pattern->GetAttr<Color>(PATTERN_BG_COLOR_PRESSED, theme->pressColor_);
     theme->paddingHorizontal_ = pattern->GetAttr<Dimension>("padding_horizontal", 24.0_vp);
-    theme->popupDecoration_->SetBackgroundColor(
-        pattern->GetAttr<Color>("popup_bg_color", theme->popupDecoration_->GetBackgroundColor()));
     theme->focusColor_ = pattern->GetAttr<Color>(PATTERN_BG_COLOR_FOCUSED, theme->focusColor_);
     theme->selectedOptionStyle_.SetTextColor(
         pattern->GetAttr<Color>("selected_text_color", theme->selectedOptionStyle_.GetTextColor()));

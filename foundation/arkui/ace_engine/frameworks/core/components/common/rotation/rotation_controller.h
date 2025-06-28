@@ -19,7 +19,6 @@
 #include <functional>
 
 #include "base/memory/ace_type.h"
-#include "core/pipeline/pipeline_context.h"
 
 namespace OHOS::Ace {
 

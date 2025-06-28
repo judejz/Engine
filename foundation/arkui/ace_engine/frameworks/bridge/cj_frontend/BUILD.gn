@@ -288,7 +288,6 @@ template("cj_frontend") {
       "cppview/canvas_path.cpp",
       "cppview/canvas_renderer.cpp",
       "cppview/data_change_listener.cpp",
-      "cppview/gesture.cpp",
       "cppview/interactable_view.cpp",
       "cppview/lazy_foreach.cpp",
       "cppview/lazy_foreach_func.cpp",

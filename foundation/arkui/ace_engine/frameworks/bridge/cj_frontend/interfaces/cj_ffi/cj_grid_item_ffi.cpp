@@ -138,7 +138,7 @@ void FfiOHOSAceFrameworkGridItemOnSelect(void (*callback)(bool isSelected))
     auto lambda = CJLambda::Create(callback);
     auto targetNode = AceType::WeakClaim(NG::ViewStackProcessor::GetInstance()->GetMainFrameNode());
     auto onSelectId = [node = targetNode, lambda](bool isSelected) {
-        PipelineContext::SetCallBackNode(node);
+        NG::PipelineContext::SetCallBackNode(node);
         lambda(isSelected);
     };
     if (GridItemModel::GetInstance() == nullptr) {

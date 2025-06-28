@@ -24,7 +24,6 @@
 #include "base/geometry/ng/rect_t.h"
 #include "base/geometry/offset.h"
 #include "base/utils/utils.h"
-#include "core/components/menu/menu_component.h"
 #include "core/components/text_overlay/text_overlay_theme.h"
 #include "core/components_ng/base/ui_node.h"
 #include "core/components_ng/pattern/menu/menu_layout_property.h"
