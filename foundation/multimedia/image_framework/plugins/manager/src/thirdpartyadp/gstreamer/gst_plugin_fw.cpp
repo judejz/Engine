@@ -14,7 +14,7 @@
  */
 
 #include "gst_plugin_fw.h"
-#include "__mutex_base"
+#include <mutex>
 #include "image_log.h"
 #include "map"
 #include "plugin_errors.h"

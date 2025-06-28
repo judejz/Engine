@@ -32,11 +32,8 @@ if (is_android || is_chromeos) {
     # repositories to support both public only and internal builds.
     enable_chrome_aosp_internal = has_chrome_aosp_internal
 
-    # AOSP API level for 32 bits platforms
-    aosp32_ndk_api_level = 26
-
-    # AOSP API level for 64 bits platforms
-    aosp64_ndk_api_level = 26
+    # AOSP API level
+    ndk_api_level = 31
   }
 
   if (enable_chrome_aosp_internal) {
@@ -57,9 +54,9 @@ if (is_android || is_chromeos) {
   }
 
   if (!defined(default_aosp_ndk_root)) {
-    default_aosp_ndk_root = "${ANDROID_HOME}/ndk/21.3.6528147"
-    default_aosp_ndk_version = "r16"
-    default_aosp_ndk_major_version = 16
+    default_aosp_ndk_root = "${ANDROID_HOME}/ndk/26.3.11579264"
+    default_aosp_ndk_version = "r26d"
+    default_aosp_ndk_major_version = 26
   } else {
     assert(defined(default_aosp_ndk_version))
     assert(defined(default_aosp_ndk_major_version))
@@ -230,80 +227,47 @@ if (is_android || is_chromeos) {
 
   # Subdirectories inside aosp_ndk_root that contain the sysroot for the
   # associated platform.
-  x86_aosp_sysroot_subdir = "platforms/android-${aosp32_ndk_api_level}/arch-x86"
-  arm_aosp_sysroot_subdir = "platforms/android-${aosp32_ndk_api_level}/arch-arm"
-  mips_aosp_sysroot_subdir =
-      "platforms/android-${aosp32_ndk_api_level}/arch-mips"
-  x86_64_aosp_sysroot_subdir =
-      "platforms/android-${aosp64_ndk_api_level}/arch-x86_64"
-  arm64_aosp_sysroot_subdir =
-      "platforms/android-${aosp64_ndk_api_level}/arch-arm64"
-  mips64_aosp_sysroot_subdir =
-      "platforms/android-${aosp64_ndk_api_level}/arch-mips64"
+  aosp_sysroot_subdir = "toolchains/llvm/prebuilt/${aosp_host_os}-${aosp_host_arch}/sysroot"
 
   # Toolchain root directory for each build. The actual binaries are inside
   # a "bin" directory inside of these.
-  _aosp_toolchain_version = "4.9"
-  _aosp_toolchain_detailed_version = "4.9.x"
-  x86_aosp_toolchain_root = "$aosp_ndk_root/toolchains/x86-${_aosp_toolchain_version}/prebuilt/${aosp_host_os}-${aosp_host_arch}"
-  arm_aosp_toolchain_root = "$aosp_ndk_root/toolchains/arm-linux-androideabi-${_aosp_toolchain_version}/prebuilt/${aosp_host_os}-${aosp_host_arch}"
-  mips_aosp_toolchain_root = "$aosp_ndk_root/toolchains/mipsel-linux-android-${_aosp_toolchain_version}/prebuilt/${aosp_host_os}-${aosp_host_arch}"
-  x86_64_aosp_toolchain_root = "$aosp_ndk_root/toolchains/x86_64-${_aosp_toolchain_version}/prebuilt/${aosp_host_os}-${aosp_host_arch}"
-  mips64_aosp_toolchain_root = "$aosp_ndk_root/toolchains/mips64el-linux-android-${_aosp_toolchain_version}/prebuilt/${aosp_host_os}-${aosp_host_arch}"
-  arm64_aosp_toolchain_root = "$aosp_ndk_root/toolchains/aarch64-linux-android-${_aosp_toolchain_version}/prebuilt/${aosp_host_os}-${aosp_host_arch}"
+  aosp_toolchain_root = "$aosp_ndk_root/toolchains/llvm/prebuilt/${aosp_host_os}-${aosp_host_arch}"
 
-  # Location of libgcc. This is only needed for the current GN toolchain, so we
+  # This is only needed for the current GN toolchain, so we
   # only need to define the current one, rather than one for every platform
   # like the toolchain roots.
   if (current_cpu == "x86") {
-    aosp_prebuilt_arch = "android-x86"
+    aosp_prebuilt_arch = "i686"
     _binary_prefix = "i686-linux-android"
-    aosp_toolchain_root = "$x86_aosp_toolchain_root"
-    aosp_libgcc_file = "$aosp_toolchain_root/lib/gcc/i686-linux-android/${_aosp_toolchain_detailed_version}/libgcc.a"
   } else if (current_cpu == "arm") {
-    aosp_prebuilt_arch = "android-arm"
+    aosp_prebuilt_arch = "arm"
     _binary_prefix = "arm-linux-androideabi"
-    aosp_toolchain_root = "$arm_aosp_toolchain_root"
-    aosp_libgcc_file = "$aosp_toolchain_root/lib/gcc/arm-linux-androideabi/${_aosp_toolchain_detailed_version}/libgcc.a"
   } else if (current_cpu == "mipsel") {
-    aosp_prebuilt_arch = "android-mips"
+    aosp_prebuilt_arch = "mips"
     _binary_prefix = "mipsel-linux-android"
-    aosp_toolchain_root = "$mips_aosp_toolchain_root"
-    aosp_libgcc_file = "$aosp_toolchain_root/lib/gcc/mipsel-linux-android/${_aosp_toolchain_detailed_version}/libgcc.a"
   } else if (current_cpu == "x86_64") {
-    aosp_prebuilt_arch = "android-x86_64"
+    aosp_prebuilt_arch = "x86_64"
     _binary_prefix = "x86_64-linux-android"
-    aosp_toolchain_root = "$x86_64_aosp_toolchain_root"
-    aosp_libgcc_file = "$aosp_toolchain_root/lib/gcc/x86_64-linux-android/${_aosp_toolchain_detailed_version}/libgcc.a"
   } else if (current_cpu == "arm64") {
-    aosp_prebuilt_arch = "android-arm64"
+    aosp_prebuilt_arch = "aarch64"
     _binary_prefix = "aarch64-linux-android"
-    aosp_toolchain_root = "$arm64_aosp_toolchain_root"
-    aosp_libgcc_file = "$aosp_toolchain_root/lib/gcc/aarch64-linux-android/${_aosp_toolchain_detailed_version}/libgcc.a"
   } else if (current_cpu == "mips64el") {
-    aosp_prebuilt_arch = "android-mips64"
+    aosp_prebuilt_arch = "mips64"
     _binary_prefix = "mips64el-linux-android"
-    aosp_toolchain_root = "$mips64_aosp_toolchain_root"
-    aosp_libgcc_file = "$aosp_toolchain_root/lib/gcc/mips64el-linux-android/${_aosp_toolchain_detailed_version}/libgcc.a"
   } else {
     assert(false, "Need aosp libgcc support for your target arch.")
   }
   print("aosp_toolchain_root ${aosp_toolchain_root}")
-  print("aosp_libgcc_file ${aosp_libgcc_file}")
   print("aosp_ndk_root ${aosp_ndk_root}")
   print("jdk_path ${JAVA_HOME}")
 
-  aosp_tool_prefix = "$aosp_toolchain_root/bin/$_binary_prefix-"
+  aosp_tool_prefix = "$aosp_toolchain_root/bin/llvm-"
   aosp_readelf = "${aosp_tool_prefix}readelf"
   aosp_objcopy = "${aosp_tool_prefix}objcopy"
-  aosp_gdbserver =
-      "$aosp_ndk_root/prebuilt/$aosp_prebuilt_arch/gdbserver/gdbserver"
 
   # Toolchain stuff ------------------------------------------------------------
 
-  aosp_libcpp_root = "$aosp_ndk_root/sources/cxx-stl/llvm-libc++"
-
   if (aosp_libcpp_lib_dir == "") {
-    aosp_libcpp_lib_dir = "${aosp_libcpp_root}/libs/${aosp_app_abi}"
+    aosp_libcpp_lib_dir = "$aosp_ndk_root/$aosp_sysroot_subdir/usr/lib/${_binary_prefix}/${ndk_api_level}"
   }
 }

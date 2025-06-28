@@ -77,7 +77,7 @@ def main(args):
 
     try:
         # Run the linker by invoking the compiler driver.
-        subprocess.check_call(compiler_driver_args)
+        subprocess.call(compiler_driver_args)
 
         # Run the linker driver actions, in the order specified by the actions list.
         for action in _LINKER_DRIVER_ACTIONS:

@@ -37,11 +37,13 @@ def _run_cmd(cmd: str):
     return sout.rstrip().decode('utf-8'), serr, res.returncode
 
 
-def _check_sha256(check_url: str, local_file: str) -> bool:
-    check_sha256_cmd = 'curl -s -k ' + check_url + '.sha256'
+def _check_sha256(check_url: str, local_file: str, config_sha256: str) -> bool:
     local_sha256_cmd = 'sha256sum ' + local_file + "|cut -d ' ' -f1"
-    check_sha256, err, returncode = _run_cmd(check_sha256_cmd)
     local_sha256, err, returncode = _run_cmd(local_sha256_cmd)
+    if config_sha256 == local_sha256:
+        return True
+    check_sha256_cmd = 'curl -s -k ' + check_url + '.sha256'
+    check_sha256, err, returncode = _run_cmd(check_sha256_cmd)
     if check_sha256 != local_sha256:
         print('remote file {}.sha256 is not found, begin check SHASUMS256.txt'.format(check_url))
         check_sha256 = _obtain_sha256_by_sha_sums256(check_url)
@@ -74,7 +76,12 @@ def _obtain_sha256_by_sha_sums256(check_url: str) -> str:
 def _config_parse(config: dict, tool_repo: str, host_os_version: str) -> dict:
     parse_dict = dict()
     parse_dict['unzip_dir'] = config.get('unzip_dir')
-    parse_dict['huaweicloud_url'] = tool_repo + config.get('file_path')
+    if 'clang+llvm' in config.get('file_path'):
+        parse_dict['huaweicloud_url'] = config.get('file_path')
+        parse_dict['sha256'] = config.get('sha256')
+    else:
+        parse_dict['huaweicloud_url'] = tool_repo + config.get('file_path')
+        parse_dict['sha256'] = " "
     parse_dict['unzip_filename'] = config.get('unzip_filename')
     config_os_version = config.get('host_os_version')
     if config_os_version is not None and config_os_version != host_os_version:
@@ -97,7 +104,7 @@ def _uncompress(args, src_file: str, code_dir: str, unzip_dir: str, unzip_filena
 
 
 def _copy_url(args, task_id: int, url: str, local_file: str, code_dir: str, unzip_dir: str,
-              unzip_filename: str, mark_file_path: str, progress):
+              unzip_filename: str, mark_file_path: str, progress, config_sha256: str):
     retry_times = 0
     max_retry_times = 3
     while retry_times < max_retry_times:
@@ -117,7 +124,7 @@ def _copy_url(args, task_id: int, url: str, local_file: str, code_dir: str, unzi
         progress.console.log("Downloaded {}".format(local_file))
 
         if os.path.exists(local_file):
-            if _check_sha256(url, local_file):
+            if _check_sha256(url, local_file, config_sha256):
                 # decompressing files
                 progress.console.log("Decompressing {}".format(local_file))
                 _uncompress(args, local_file, code_dir, unzip_dir, unzip_filename, mark_file_path)
@@ -173,6 +180,7 @@ def _hwcloud_download(args, config: dict, bin_dir: str, code_dir: str):
             parse_dict = _config_parse(config_info, args.tool_repo, args.host_os_version)
             unzip_dir = parse_dict.get('unzip_dir')
             huaweicloud_url = parse_dict.get('huaweicloud_url')
+            config_sha256 = parse_dict.get('sha256')
             unzip_filename = parse_dict.get('unzip_filename')
             md5_huaweicloud_url = parse_dict.get('md5_huaweicloud_url')
             bin_file = parse_dict.get('bin_file')
@@ -189,7 +197,7 @@ def _hwcloud_download(args, config: dict, bin_dir: str, code_dir: str):
                 _run_cmd(('rm -rf {}/{}/{}').format(code_dir, unzip_dir, unzip_filename))
                 local_file = os.path.join(bin_dir, '{}.{}'.format(md5_huaweicloud_url, bin_file))
                 if os.path.exists(local_file):
-                    if _check_sha256(huaweicloud_url, local_file):
+                    if _check_sha256(huaweicloud_url, local_file, config_sha256):
                         if not args.disable_rich:
                             args.progress.console.log('{}, Sha256 check download OK.'.format(local_file), style='green')
                         else:
@@ -204,7 +212,7 @@ def _hwcloud_download(args, config: dict, bin_dir: str, code_dir: str):
                 if not args.disable_rich:
                     task_id = args.progress.add_task("download", filename=filename, start=False)
                     task = pool.submit(_copy_url, args, task_id, huaweicloud_url, local_file, code_dir,
-                                    unzip_dir, unzip_filename, args.mark_file_path, args.progress)
+                                    unzip_dir, unzip_filename, args.mark_file_path, args.progress, config_sha256)
                     tasks[task] = os.path.basename(huaweicloud_url)
                 else:
                     task = pool.submit(_copy_url_disable_rich, args, huaweicloud_url, local_file, code_dir,

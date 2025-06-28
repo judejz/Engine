@@ -18,6 +18,7 @@
 
 #include <iostream>
 #include <string>
+#include <functional>
 
 typedef bool (^HttpAuthRequestMethod)(int action, std::string name, std::string pwd);
 typedef void (^PermissionRequestMethod)(int action, int ResourcesId);

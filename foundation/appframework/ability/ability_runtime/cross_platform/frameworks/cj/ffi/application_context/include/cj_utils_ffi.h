@@ -17,6 +17,7 @@
 #define OHOS_ABILITY_RUNTIME_CJ_UTILS_FFI_H
 
 #include <string>
+#include <vector>
 
 #include "configuration.h"
 
