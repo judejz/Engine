@@ -29,7 +29,7 @@ constexpr union {
 const std::string Tag::Get() const
 {
     // 5 is the size of open type table tags length
-    int size = 5;
+    const int size = 5;
     char tagsWithZero[size];
     tagsWithZero[0] = tags[0]; // numbers means array subscripts
     tagsWithZero[1] = tags[1];

@@ -183,28 +183,6 @@ action_with_pydeps("add_notice_file") {
   outputs = [ _output ]
 }
 
-action_with_pydeps("arkui_cross_sdk_post") {
-  deps = [ ":add_notice_file" ]
-  script = "//build/build_plugins/sdk/post_build.py"
-  _output = target_gen_dir + "/$target_name.stamp"
-  depfile = "$target_gen_dir/$target_name.d"
-  args = [
-    "--input-file",
-    rebase_path(generated_sdk_module_install_paths, root_build_dir),
-    "--host-os",
-    host_os,
-    "--sdk-out-dir",
-    rebase_path(arkui_cross_sdk_out_dir, root_build_dir),
-    "--arch",
-    arch,
-    "--sdk-version",
-    keels_current_sdk_version,
-    "--release-type",
-    keels_release_type,
-  ]
-  outputs = [ _output ]
-}
-
 action("archive_unstripped_lib") {
   deps = [ "${generated_files_dir}:generated_arkui_cross_sdk" ]
   script = "//build/build_plugins/sdk/archive_unstripped_lib.py"
@@ -230,7 +208,6 @@ group("arkui_cross_sdk") {
   } else {
     deps = [
       ":add_notice_file",
-      ":arkui_cross_sdk_post",
       ":arkui_cross_sdk_pre",
     ]
     if (archive_unstripped_lib) {
