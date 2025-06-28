@@ -19,7 +19,6 @@
 #include "base/i18n/localization.h"
 #include "base/utils/string_utils.h"
 #include "base/utils/system_properties.h"
-#include "core/pipeline/base/component_group.h"
 
 namespace OHOS::Ace::NG {
 // common data

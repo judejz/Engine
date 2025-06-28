@@ -18,8 +18,8 @@
 #include "2d_graphics/include/effect/shader_effect.h"
 
 #include "base/utils/utils.h"
-#include "core/components/declaration/svg/svg_fe_flood_declaration.h"
 #include "core/components_ng/render/drawing.h"
+#include "bridge/common/dom/dom_type.h"
 
 namespace OHOS::Ace::NG {
 

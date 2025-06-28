@@ -19,7 +19,7 @@
 #include <array>
 #include <string>
 #include <vector>
-#include "core/components/shape/shape_component.h"
+#include "base/geometry/shape.h"
 #include "core/components_ng/base/inspector_filter.h"
 #include "core/components_ng/layout/layout_property.h"
 #include "core/components_ng/pattern/shape/shape_paint_property.h"

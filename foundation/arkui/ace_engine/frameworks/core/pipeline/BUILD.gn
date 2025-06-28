@@ -35,26 +35,10 @@ template("ace_core_pipeline_source_set") {
     sources = [
       # context
       "pipeline_base.cpp",
-      "pipeline_context.cpp",
 
       # base component
-      "base/component.cpp",
-      "base/component_group_element.cpp",
-      "base/composed_component.cpp",
-      "base/composed_element.cpp",
       "base/constants.cpp",
-      "base/element.cpp",
       "base/element_register.cpp",
-      "base/multi_composed_component.cpp",
-      "base/multi_composed_element.cpp",
-      "base/related_node.cpp",
-      "base/render_context_creator.cpp",
-      "base/render_element.cpp",
-      "base/render_node.cpp",
-      "base/sole_child_element.cpp",
-
-      # factories
-      "base/factories/render_node_factory.cpp",
     ]
 
     configs = [ "$ace_root:ace_config" ]
@@ -63,10 +47,6 @@ template("ace_core_pipeline_source_set") {
     external_deps = []
     if (use_hilog) {
       external_deps += [ "hilog:libhilog" ]
-    }
-    if (defined(config.enable_rosen_backend) && config.enable_rosen_backend) {
-      sources += [ "base/rosen_render_context.cpp" ]
-      deps += [ "//foundation/graphic/graphic_2d/rosen/modules/render_service_client:librender_service_client_static" ]
     }
 
     cflags_cc = []

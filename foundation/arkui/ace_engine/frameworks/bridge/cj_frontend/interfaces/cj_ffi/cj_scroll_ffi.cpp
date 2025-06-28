@@ -19,7 +19,7 @@
 #include "cj_lambda.h"
 #include "bridge/common/utils/utils.h"
 #include "bridge/cj_frontend/cppview/shape_abstract.h"
-#include "core/components/scroll/scroll_component.h"
+#include "core/components/scroll/scroll_bar_theme.h"
 #include "core/components_ng/pattern/scroll/scroll_model_ng.h"
 
 using namespace OHOS::Ace;
@@ -246,7 +246,7 @@ void FfiOHOSAceFrameworkScrollCreate(int64_t scrollerID)
         barColor.first = false;
         std::pair<bool, Dimension> barWidth;
         barWidth.first = false;
-        auto pipelineContext = PipelineContext::GetCurrentContext();
+        auto pipelineContext = NG::PipelineContext::GetCurrentContext();
         auto theme = pipelineContext->GetTheme<ScrollBarTheme>();
         ScrollModel::GetInstance()->InitScrollBar(theme, barColor, barWidth, EdgeEffect::NONE);
         return;
@@ -270,7 +270,7 @@ void FfiOHOSAceFrameworkScrollCreate(int64_t scrollerID)
     barColor.first = false;
     std::pair<bool, Dimension> barWidth;
     barWidth.first = false;
-    auto pipelineContext = PipelineContext::GetCurrentContext();
+    auto pipelineContext = NG::PipelineContext::GetCurrentContext();
     auto theme = pipelineContext->GetTheme<ScrollBarTheme>();
     ScrollModel::GetInstance()->InitScrollBar(theme, barColor, barWidth, EdgeEffect::NONE);
 }

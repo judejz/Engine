@@ -73,9 +73,8 @@ void FfiOHOSAceFrameworkButtonCreateWithButtonOptions(ButtonOptions buttonOption
     params.buttonStyleMode = static_cast<ButtonStyleMode>(buttonOptions.buttonStyle);
     params.controlSize = static_cast<ControlSize>(buttonOptions.controlSize);
     params.buttonRole = static_cast<ButtonRole>(buttonOptions.role);
-    std::list<RefPtr<Component>> children;
-    ButtonModel::GetInstance()->CreateWithLabel(params, children);
-    ButtonModel::GetInstance()->Create(params, children);
+    ButtonModel::GetInstance()->CreateWithLabel(params);
+    ButtonModel::GetInstance()->Create(params);
     ButtonModel::GetInstance()->SetCreateWithLabel(true);
     ViewAbstractModel::GetInstance()->SetHoverEffect(HoverEffectType::SCALE);
 }
@@ -93,10 +92,8 @@ void FfiOHOSAceFrameworkButtonCreateWithLabel(const char* label)
         LOGE("ButtonModel::GetInstance returns null");
         return;
     }
-    LOGI("before create");
-    std::list<RefPtr<Component>> children;
-    model->CreateWithLabel(params, children);
-    model->Create(params, children);
+    model->CreateWithLabel(params);
+    model->Create(params);
     LOGI("done create with child");
     ViewAbstractModel::GetInstance()->SetHoverEffect(HoverEffectType::SCALE);
     LOGI("done set hover effect");
@@ -118,9 +115,8 @@ void FfiOHOSAceFrameworkButtonCreateWithLabelAndOptions(const char* label, Butto
         LOGE("ButtonModel::GetInstance returns null");
         return;
     }
-    std::list<RefPtr<Component>> children;
-    model->CreateWithLabel(params, children);
-    model->Create(params, children);
+    model->CreateWithLabel(params);
+    model->Create(params);
     model->SetCreateWithLabel(true);
     ViewAbstractModel::GetInstance()->SetHoverEffect(HoverEffectType::SCALE);
 }

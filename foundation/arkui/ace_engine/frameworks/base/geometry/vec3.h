@@ -43,13 +43,6 @@ public:
 
     using RenderNodeAnimationCallback = std::function<void()>;
 
-    void SetContextAndCallbacks(const WeakPtr<PipelineBase>& context, RenderNodeAnimationCallback&& callback)
-    {
-        x_.SetContextAndCallback(context, std::forward<RenderNodeAnimationCallback>(callback));
-        y_.SetContextAndCallback(context, std::forward<RenderNodeAnimationCallback>(callback));
-        z_.SetContextAndCallback(context, std::forward<RenderNodeAnimationCallback>(callback));
-    }
-
     float GetX() const
     {
         return x_.GetValue();

@@ -16,10 +16,10 @@
 #ifndef FOUNDATION_ACE_FRAMEWORKS_CORE_COMPONENTS_V2_FOREACH_LAZY_FOREACH_COMPONENT_H
 #define FOUNDATION_ACE_FRAMEWORKS_CORE_COMPONENTS_V2_FOREACH_LAZY_FOREACH_COMPONENT_H
 
+#include <list>
+
 #include "base/memory/ace_type.h"
 #include "base/utils/macros.h"
-#include "core/components/foreach/for_each_component.h"
-#include "core/components_v2/common/common_def.h"
 
 namespace OHOS::Ace::V2 {
 
@@ -47,44 +47,6 @@ public:
     virtual void OnDatasetChange(const std::list<Operation>& DataOperations) = 0;
     virtual void OnDataBulkChanged(size_t index, size_t count) {}
     virtual void OnDataMoveToNewPlace(size_t from, size_t to) {}
-};
-
-class ACE_EXPORT LazyForEachComponent : public V1::ForEachComponent {
-    DECLARE_ACE_TYPE(V2::LazyForEachComponent, V1::ForEachComponent);
-
-public:
-    explicit LazyForEachComponent(const std::string& id) : V1::ForEachComponent(id, "LazyForEach") {}
-    ~LazyForEachComponent() override = default;
-
-    RefPtr<Element> CreateElement() override;
-
-    size_t Count() override
-    {
-        return TotalCount();
-    }
-
-    size_t TotalCount();
-    RefPtr<Component> GetChildByIndex(size_t index);
-
-    virtual void ReleaseChildGroupByComposedId(const std::string& composedId) {}
-    virtual void RegisterDataChangeListener(const RefPtr<DataChangeListener>& listener) = 0;
-    virtual void UnregisterDataChangeListener(DataChangeListener* listener) = 0;
-
-protected:
-    virtual size_t OnGetTotalCount() = 0;
-    virtual RefPtr<Component> OnGetChildByIndex(size_t index) = 0;
-
-    std::list<RefPtr<Component>>& ExpandChildren() override;
-
-    bool Expanded() const
-    {
-        return expanded_;
-    }
-
-private:
-    bool expanded_ = false;
-
-    ACE_DISALLOW_COPY_AND_MOVE(LazyForEachComponent);
 };
 
 } // namespace OHOS::Ace::V2

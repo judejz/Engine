@@ -28,21 +28,6 @@ const std::string& FontLoader::GetFamilyName() const
     return familyName_;
 }
 
-void FontLoader::SetOnLoaded(const WeakPtr<RenderNode>& node, const std::function<void()>& callback)
-{
-    CHECK_NULL_VOID(callback);
-    if (isLoaded_) {
-        callback();
-    } else {
-        callbacks_.emplace(node, callback);
-    }
-}
-
-void FontLoader::RemoveCallback(const WeakPtr<RenderNode>& node)
-{
-    callbacks_.erase(node);
-}
-
 void FontLoader::SetVariationChanged(const std::function<void()>& variationChanged)
 {
     variationChanged_ = variationChanged;

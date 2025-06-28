@@ -18,6 +18,8 @@
 #include <cstdint>
 
 #include "base/utils/utils.h"
+#include "core/components/button/button_theme.h"
+#include "core/components/dialog/dialog_theme.h"
 #include "core/components_ng/base/frame_node.h"
 #include "core/components_ng/base/view_stack_processor.h"
 #include "core/components_ng/pattern/button/button_pattern.h"

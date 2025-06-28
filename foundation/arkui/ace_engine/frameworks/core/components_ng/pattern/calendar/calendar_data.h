@@ -18,7 +18,7 @@
 
 #include <optional>
 #include "base/geometry/dimension.h"
-#include "core/components/calendar/calendar_controller_v2.h"
+#include "core/components/calendar/calendar_data_adapter.h"
 #include "core/components/common/properties/color.h"
 #include "core/components_ng/pattern/calendar/calendar_controller_ng.h"
 

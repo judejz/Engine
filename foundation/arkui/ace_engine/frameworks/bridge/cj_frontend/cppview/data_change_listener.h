@@ -21,6 +21,7 @@
 #include "base/memory/referenced.h"
 #include "ffi_remote_data.h"
 #include "core/components_v2/foreach/lazy_foreach_component.h"
+#include "core/common/container_scope.h"
 #include "bridge/cj_frontend/interfaces/cj_ffi/cj_macro.h"
 
 namespace OHOS::Ace::Framework {

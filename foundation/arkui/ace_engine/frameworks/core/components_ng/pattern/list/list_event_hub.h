@@ -18,10 +18,9 @@
 
 #include <stdint.h>
 
-#include "core/components/hyperlink/hyperlink_resources.h"
 #include "core/components_ng/base/ui_node.h"
 #include "core/components_ng/pattern/scrollable/scrollable_event_hub.h"
-#include "core/components_v2/list/list_component.h"
+#include "core/components_v2/list/list_properties.h"
 
 namespace OHOS::Ace::NG {
 constexpr int32_t INVALID_IDX = -1;

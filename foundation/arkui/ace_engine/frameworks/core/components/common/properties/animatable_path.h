@@ -32,12 +32,6 @@ public:
     {}
     ~AnimatablePath() = default;
 
-    void SetContextAndCallback(const WeakPtr<PipelineBase>& context, const RenderNodeAnimationCallback& callback)
-    {
-        context_ = context;
-        animationCallback_ = callback;
-    }
-
     std::string GetValue() const
     {
         return path_;

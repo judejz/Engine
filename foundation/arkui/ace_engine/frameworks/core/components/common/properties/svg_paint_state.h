@@ -40,12 +40,6 @@ const char ATTR_NAME_FILL_RULE_EVENODD[] = "evenodd";
 
 class FillState {
 public:
-    void SetContextAndCallback(const WeakPtr<PipelineContext>& context, const RenderNodeAnimationCallback& callback)
-    {
-        color_.SetContextAndCallback(context, callback);
-        opacity_.SetContextAndCallback(context, callback);
-    }
-
     const AnimatableColor& GetColor() const
     {
         return color_;
@@ -155,14 +149,6 @@ protected:
 
 class StrokeState {
 public:
-    void SetContextAndCallback(const WeakPtr<PipelineContext>& context, const RenderNodeAnimationCallback& callback)
-    {
-        lineWidth_.SetContextAndCallback(context, callback);
-        color_.SetContextAndCallback(context, callback);
-        opacity_.SetContextAndCallback(context, callback);
-        strokeDashOffset_.SetContextAndCallback(context, callback);
-    }
-
     const AnimatableColor& GetColor() const
     {
         return color_;

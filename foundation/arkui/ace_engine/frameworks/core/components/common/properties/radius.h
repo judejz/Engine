@@ -33,12 +33,6 @@ public:
     Radius(const AnimatableDimension& x, const AnimatableDimension& y) : x_(x), y_(y) {}
     ~Radius() = default;
 
-    void SetContextAndCallback(const WeakPtr<PipelineBase>& context, const RenderNodeAnimationCallback& callback)
-    {
-        x_.SetContextAndCallback(context, callback);
-        y_.SetContextAndCallback(context, callback);
-    }
-
     void ApplyScaleAndRound(double scale)
     {
         x_.SetValue(round(x_.Value() * scale));

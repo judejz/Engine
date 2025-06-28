@@ -504,11 +504,6 @@ void ImageModelNG::SetCopyOption(const CopyOptions& copyOption)
     pattern->SetCopyOption(copyOption);
 }
 
-bool ImageModelNG::UpdateDragItemInfo(DragItemInfo& itemInfo)
-{
-    return false;
-}
-
 void ImageModelNG::InitImage(FrameNode* frameNode, std::string& src)
 {
     std::string bundleName;

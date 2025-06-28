@@ -51,53 +51,6 @@ struct Attribute {
     AttributeTag tag = AttributeTag::DEFAULT;
 };
 
-struct CommonAttribute : Attribute {
-    std::string id;
-    std::string style;
-    std::string className;
-    std::string ref;
-    bool isRightToLeft = false;
-    TextDirection direction = TextDirection::AUTO;
-};
-
-struct CommonDisabledAttribute : Attribute {
-    bool disabled = false;
-};
-
-struct CommonFocusableAttribute : Attribute {
-    std::pair<bool, bool> focusable = { false, false };
-};
-
-struct CommonTouchableAttribute : Attribute {
-    bool touchable = true;
-};
-
-struct CommonDataAttribute : Attribute {
-    std::string data;
-};
-
-struct CommonClickEffectAttribute : Attribute {
-    ClickSpringEffectType clickEffect = ClickSpringEffectType::NONE;
-};
-
-struct CommonRenderAttribute : Attribute {
-    std::string forAttr;
-    std::string ifAttr;
-    std::string show;
-};
-
-struct CommonMultimodalAttribute : Attribute {
-    std::string voiceLabel;
-    std::string subscriptLabel;
-    bool useSubscript = false;
-    SceneLabel scene = SceneLabel::PAGE;
-
-    bool IsUnavailable() const
-    {
-        return voiceLabel.empty() && !useSubscript;
-    }
-};
-
 } // namespace OHOS::Ace
 
 #endif // FOUNDATION_ACE_FRAMEWORKS_CORE_COMPONENTS_DECLARATION_COMMON_ATTRIBUTE_H
