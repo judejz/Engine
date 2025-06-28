@@ -69,13 +69,9 @@ template("ohos_auto_initialize_config") {
 
         if (auto_var_init == "pattern") {
           configs += [ "//build/config/security:auto_var_pattern_init_config" ]
-        } else if (auto_var_init == "zero") {
-          configs += [ "//build/config/security:auto_var_zero_init_config" ]
         } else if (auto_var_init == "uninit") {
           configs += [ "//build/config/security:auto_var_uninit_config" ]
         }
-      } else {
-        configs += [ "//build/config/security:auto_var_zero_init_config" ]
       }
     }
   }

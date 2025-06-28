@@ -17,7 +17,7 @@
 
 #include <QuartzCore/CALayer.h>
 #include <UIKit/UIKit.h>
-#include <__nullptr>
+#include <cstddef>
 
 #include <include/core/SkColorSpace.h>
 #include <include/gpu/gl/GrGLInterface.h>

@@ -16,6 +16,7 @@
 #include "vpe_utils.h"
 
 #include <dlfcn.h>
+#include <functional>
 
 #include "hilog/log.h"
 #include "log_tags.h"
