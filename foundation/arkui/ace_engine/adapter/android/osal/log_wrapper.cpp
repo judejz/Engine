@@ -35,6 +35,7 @@ constexpr int LOG_LEVEL[] = { ANDROID_LOG_DEBUG, ANDROID_LOG_INFO, ANDROID_LOG_W
 const char* LOG_TAGS[] = {
     "Ace",
     "JSApp",
+    "CJApp",
 };
 
 #ifdef ACE_INSTANCE_LOG
