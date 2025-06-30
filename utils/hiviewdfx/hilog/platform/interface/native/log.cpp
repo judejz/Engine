@@ -27,7 +27,7 @@ void LogPrint(OHOS::Ace::LogLevel level, const char* fmt, ...)
 
 void LogPrint(OHOS::Ace::LogLevel level, const char* fmt, va_list args)
 {
-    OHOS::Ace::LogWrapper::PrintLog(OHOS::Ace::LogDomain::JS_APP, level,
-        OHOS::Ace::AceLogTag::ACE_DEFAULT_DOMAIN, fmt, args);
+    OHOS::Ace::LogWrapper::PrintLog(
+        OHOS::Ace::LogDomain::CJ_APP, level, OHOS::Ace::AceLogTag::ACE_DEFAULT_DOMAIN, fmt, args);
 }
 } // namespace OHOS::HiviewDFX::Hilog::Platform
