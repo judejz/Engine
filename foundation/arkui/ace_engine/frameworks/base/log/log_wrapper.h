@@ -209,6 +209,7 @@ ACE_FORCE_EXPORT extern const std::unordered_map<AceLogTag, const char*> g_DOMAI
 enum class LogDomain : uint32_t {
     FRAMEWORK = 0,
     JS_APP,
+    CJ_APP,
 };
 
 enum class LogLevel : uint32_t {
