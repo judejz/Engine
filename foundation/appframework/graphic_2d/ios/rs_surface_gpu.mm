@@ -16,7 +16,7 @@
 #include "rs_surface_gpu.h"
 
 #include <memory>
-#include <__nullptr>
+#include <cstddef>
 #include <QuartzCore/CALayer.h>
 #include <UIKit/UIKit.h>
 #include <include/core/SkColorSpace.h>
