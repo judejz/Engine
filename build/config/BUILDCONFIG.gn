@@ -507,8 +507,6 @@ if (is_standard_system) {
     if (use_ios_simulator) {
       if (target_cpu == "arm64") {
         _default_toolchain = "//build/build_plugins/toolchain/ios:ios_clang_arm64_sim"
-      } else {
-        _default_toolchain = "//build/build_plugins/toolchain/ios:ios_clang_x64_sim"
       }
     }
   } else {
@@ -732,7 +730,6 @@ if (is_standard_system) {
     "//build/config/compiler:no_common",
     "//build/config/coverage:default_coverage",
     "//build/config/sanitizers:default_sanitizer_flags",
-    "//build/config/security:default_security_configs",
     "//build/config/rust:rust_config",
     "//build/config:predefined_macro",
   ]

@@ -16,7 +16,6 @@
 #include "WindowView.h"
 #include "hilog.h"
 
-#include <__nullptr>
 #include <cstddef>
 #include <memory>
 #include <vector>

@@ -33,9 +33,7 @@ def archive_unstripped_lib(unstripped_zip_file):
         'aosp_clang_arm_debug/lib.unstripped/aosp_clang_arm_debug',
         'aosp_clang_arm64_profile/lib.unstripped/aosp_clang_arm64_profile',
         'aosp_clang_arm_profile/lib.unstripped/aosp_clang_arm_profile',
-        'aosp_clang_arm64_release/lib.unstripped/aosp_clang_arm64_release',
         'ios_clang_arm64_sim/unstripped_dylib',
-        'ios_clang_x64_sim/unstripped_dylib',
         'ios_clang_arm64_release/unstripped_dylib',
         'ios_clang_arm64_profile/unstripped_dylib',
         'ios_clang_arm64_debug/unstripped_dylib'
