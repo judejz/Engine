@@ -23,53 +23,6 @@
 
 namespace OHOS::Ace::Framework {
 
-class ACE_EXPORT Gesture : public virtual AceType {
-public:
-    enum class CJGestureEvent { ACTION, START, UPDATE, END, CANCEL };
-
-    static void Create(GesturePriority priority, GestureMask gestureMask);
-    static void Pop();
-    static void Finish();
-
-    static void HandlerOnAction(const std::function<void(const GestureEvent& event)>& callback);
-    static void HandlerOnActionStart(const std::function<void(const GestureEvent& event)>& callback);
-    static void HandlerOnActionUpdate(const std::function<void(const GestureEvent& event)>& callback);
-    static void HandlerOnActionEnd(const std::function<void(const GestureEvent& event)>& callback);
-    static void HandlerOnActionCancel(const std::function<void(const GestureEvent& event)>& callback);
-    static void HandlerOnGestureEvent(
-        const CJGestureEvent& action, const std::function<void(const GestureEvent& event)>& callback);
-}; // Gesture
-
-class ACE_EXPORT TapGesture : public Gesture {
-public:
-    static void Create(int32_t count, int32_t fingers);
-};
-
-class ACE_EXPORT LongPressGesture : public Gesture {
-public:
-    static void Create(int32_t fingers, bool repeat, int32_t duration);
-};
-
-class ACE_EXPORT PinchGesture : public Gesture {
-public:
-    static void Create(int32_t fingers, double distance);
-};
-
-class ACE_EXPORT SwipeGesture : public Gesture {
-public:
-    static void Create(int32_t fingers, const SwipeDirection& swipeDirection, double speed);
-};
-
-class ACE_EXPORT RotationGesture : public Gesture {
-public:
-    static void Create(int32_t fingers, double angle);
-};
-
-class ACE_EXPORT GestureGroup : public Gesture {
-public:
-    static void Create(const GestureMode& mode);
-};
-
 class ACE_EXPORT NativePanGestureOption : public OHOS::FFI::FFIData {
     DECL_TYPE(NativePanGestureOption, OHOS::FFI::FFIData)
 public:

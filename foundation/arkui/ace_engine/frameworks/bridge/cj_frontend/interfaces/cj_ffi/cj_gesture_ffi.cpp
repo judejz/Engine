@@ -18,6 +18,7 @@
 #include "bridge/cj_frontend/cppview/gesture.h"
 #include "cj_lambda.h"
 #include "bridge/cj_frontend/interfaces/cj_ffi/utils.h"
+#include "frameworks/core/components_ng/base/view_abstract_model.h"
 #include "frameworks/core/components_ng/base/view_stack_processor.h"
 #include "frameworks/core/components_ng/gestures/gesture_group.h"
 #include "frameworks/core/components_ng/gestures/long_press_gesture.h"
@@ -57,6 +58,115 @@ const std::vector<GestureMode> GROUP_GESTURE_MODE = { GestureMode::Sequence, Ges
     GestureMode::Exclusive };
 
 enum class GestureEventType { ACTION, START, UPDATE, END, CANCEL };
+
+bool CheckKeysPressed(const std::vector<KeyCode>& pressedKeyCodes, std::vector<std::string>& checkKeyCodes)
+{
+    auto hasKeyCode = [pressedKeyCodes](const KeyCode& keyCode) -> bool {
+        auto it = std::find(pressedKeyCodes.begin(), pressedKeyCodes.end(), keyCode);
+        return it != pressedKeyCodes.end();
+    };
+    for (auto& checkKeyCode : checkKeyCodes) {
+        if (checkKeyCode == "ctrl") {
+            if (!hasKeyCode(KeyCode::KEY_CTRL_LEFT) && !hasKeyCode(KeyCode::KEY_CTRL_RIGHT)) {
+                return false;
+            }
+        } else if (checkKeyCode == "shift") {
+            if (!hasKeyCode(KeyCode::KEY_SHIFT_LEFT) && !hasKeyCode(KeyCode::KEY_SHIFT_RIGHT)) {
+                return false;
+            }
+        } else if (checkKeyCode == "alt") {
+            if (!hasKeyCode(KeyCode::KEY_ALT_LEFT) && !hasKeyCode(KeyCode::KEY_ALT_RIGHT)) {
+                return false;
+            }
+        } else if (checkKeyCode == "fn") {
+            if (!hasKeyCode(KeyCode::KEY_FN)) {
+                return false;
+            }
+        } else {
+            LOGE("CheckKeysPressed: indicate the keys are illegal");
+            return false;
+        }
+    }
+    return true;
+}
+
+void ParseOnGestureJudgeFuncCJArea(
+    const EventTarget& eventTarget, CJArea& ffiArea, CJPosition& ffiPosition, CJPosition& ffiGlobalPosition)
+{
+    ffiArea.width = eventTarget.area.GetWidth().ConvertToVp();
+    ffiArea.height = eventTarget.area.GetHeight().ConvertToVp();
+    const auto& localOffset = eventTarget.area.GetOffset();
+    const auto& origin = eventTarget.origin;
+    ffiPosition.x = localOffset.GetX().ConvertToVp();
+    ffiPosition.y = localOffset.GetY().ConvertToVp();
+    ffiGlobalPosition.x = origin.GetX().ConvertToVp() + localOffset.GetX().ConvertToVp();
+    ffiGlobalPosition.y = origin.GetY().ConvertToVp() + localOffset.GetY().ConvertToVp();
+    ffiArea.globalPosition = &ffiGlobalPosition;
+    ffiArea.position = &ffiPosition;
+}
+
+void ParseOnGestureJudgeFuncCJBaseEvent(
+    const std::shared_ptr<BaseGestureEvent>& info, CJBaseEvent& ffiBaseEvent, CJEventTarget& ffiEventTarget)
+{
+    ffiBaseEvent.timestamp = info->GetTimeStamp().time_since_epoch().count();
+    ffiBaseEvent.source = static_cast<int32_t>(info->GetSourceDevice());
+    ffiBaseEvent.pressure = info->GetForce();
+    ffiBaseEvent.tiltX = info->GetTiltX().value();
+    ffiBaseEvent.tiltY = info->GetTiltY().value();
+    ffiBaseEvent.sourceTool = static_cast<int32_t>(info->GetSourceTool());
+    ffiBaseEvent.target = &ffiEventTarget;
+    ffiBaseEvent.deviceId = info->GetDeviceId();
+    ffiBaseEvent.axisHorizontal = nullptr;
+    ffiBaseEvent.axisVertical = nullptr;
+}
+
+void FormatGestureType(CJBaseGestureEvent& cjEvent, const std::shared_ptr<BaseGestureEvent>& info, GestureTypeName type)
+{
+    double density = PipelineBase::GetCurrentDensity();
+    if (density != 0.0) {
+        switch (type) {
+            case GestureTypeName::LONG_PRESS_GESTURE: {
+                auto* longPressGestureEvent = TypeInfoHelper::DynamicCast<LongPressGestureEvent>(info.get());
+                CHECK_NULL_VOID(longPressGestureEvent);
+                cjEvent.repeat = longPressGestureEvent->GetRepeat();
+                break;
+            }
+            case GestureTypeName::PAN_GESTURE: {
+                auto* panGestureEvent = TypeInfoHelper::DynamicCast<PanGestureEvent>(info.get());
+                CHECK_NULL_VOID(panGestureEvent);
+                cjEvent.offsetX = panGestureEvent->GetOffsetX() / density;
+                cjEvent.offsetY = panGestureEvent->GetOffsetY() / density;
+                cjEvent.velocityX = panGestureEvent->GetVelocity().GetVelocityX() / density;
+                cjEvent.velocityY = panGestureEvent->GetVelocity().GetVelocityY() / density;
+                cjEvent.velocity = panGestureEvent->GetVelocity().GetVelocityValue() / density;
+                break;
+            }
+            case GestureTypeName::PINCH_GESTURE: {
+                auto* pinchGestureEvent = TypeInfoHelper::DynamicCast<PinchGestureEvent>(info.get());
+                CHECK_NULL_VOID(pinchGestureEvent);
+                cjEvent.scale = pinchGestureEvent->GetScale();
+                cjEvent.pinchCenterX = pinchGestureEvent->GetPinchCenter().GetX() / density;
+                cjEvent.pinchCenterY = pinchGestureEvent->GetPinchCenter().GetY() / density;
+                break;
+            }
+            case GestureTypeName::SWIPE_GESTURE: {
+                auto* swipeGestureEvent = TypeInfoHelper::DynamicCast<SwipeGestureEvent>(info.get());
+                CHECK_NULL_VOID(swipeGestureEvent);
+                cjEvent.angle = swipeGestureEvent->GetAngle();
+                cjEvent.speed = swipeGestureEvent->GetSpeed();
+                break;
+            }
+            case GestureTypeName::ROTATION_GESTURE: {
+                auto* rotationGestureEvent = TypeInfoHelper::DynamicCast<RotationGestureEvent>(info.get());
+                CHECK_NULL_VOID(rotationGestureEvent);
+                cjEvent.angle = rotationGestureEvent->GetAngle();
+                break;
+            }
+            default:
+                break;
+        }
+    }
+}
 
 std::function<void(const GestureEvent& event)> FormatGestureEvenFunction(void (*callback)(CJGestureEvent info))
 {
@@ -101,6 +211,55 @@ std::function<void(const GestureEvent& event)> FormatGestureEvenFunction(void (*
         ffiGestureEvent.speed = event.GetSpeed();
 
         ffiOnAction(ffiGestureEvent);
+    };
+    return result;
+}
+
+std::function<void(const GestureEvent& event)> FormatGestureEvenFunctionV2(void (*callback)(CJGestureEventV2 info))
+{
+    std::function<void(const GestureEvent& event)> result = [ffiOnAction = CJLambda::Create(callback)](
+                                                                const GestureEvent& event) -> void {
+        CJGestureEventV2 ffiGestureEvent {};
+        CJEventTarget ffiEventTarget {};
+        CJArea ffiArea {};
+        CJPosition ffiPosition {};
+        CJPosition ffiGlobalPosition {};
+
+        const auto& eventTarget = event.GetTarget();
+        ParseOnGestureJudgeFuncCJArea(eventTarget, ffiArea, ffiPosition, ffiGlobalPosition);
+        ffiEventTarget.area = &ffiArea;
+
+        auto& fingerList = event.GetFingerList();
+        ffiGestureEvent.fingerListSize = static_cast<int32_t>(fingerList.size());
+        ffiGestureEvent.fingerList = new CJFingerInfo[fingerList.size()];
+        TransformNativeCJFingerInfo(ffiGestureEvent.fingerList, fingerList);
+
+        ffiGestureEvent.target = &ffiEventTarget;
+        ffiGestureEvent.timestamp = event.GetTimeStamp().time_since_epoch().count();
+        ffiGestureEvent.repeat = event.GetRepeat();
+        ffiGestureEvent.source = static_cast<int32_t>(event.GetSourceDevice());
+        ffiGestureEvent.offsetX = PipelineBase::Px2VpWithCurrentDensity(event.GetOffsetX());
+        ffiGestureEvent.offsetY = PipelineBase::Px2VpWithCurrentDensity(event.GetOffsetY());
+        ffiGestureEvent.scale = event.GetScale();
+        ffiGestureEvent.pinchCenterX = PipelineBase::Px2VpWithCurrentDensity(event.GetPinchCenter().GetX());
+        ffiGestureEvent.pinchCenterY = PipelineBase::Px2VpWithCurrentDensity(event.GetPinchCenter().GetY());
+        ffiGestureEvent.angle = event.GetAngle();
+        ffiGestureEvent.speed = event.GetSpeed();
+        ffiGestureEvent.tiltX = event.GetTiltX().value_or(0.0f);
+        ffiGestureEvent.tiltY = event.GetTiltY().value_or(0.0f);
+        ffiGestureEvent.sourceTool = static_cast<int32_t>(event.GetSourceTool());
+        ffiGestureEvent.velocityX = PipelineBase::Px2VpWithCurrentDensity(event.GetVelocity().GetVelocityX());
+        ffiGestureEvent.velocityY = PipelineBase::Px2VpWithCurrentDensity(event.GetVelocity().GetVelocityY());
+        ffiGestureEvent.velocity = PipelineBase::Px2VpWithCurrentDensity(event.GetVelocity().GetVelocityValue());
+        ffiGestureEvent.pressure = event.GetForce();
+        ffiGestureEvent.axisHorizontal = event.GetHorizontalAxis();
+        ffiGestureEvent.axisVertical = event.GetVerticalAxis();
+        ffiGestureEvent.deviceId = event.GetDeviceId();
+        ffiGestureEvent.baseEventInfoPtr = dynamic_cast<const BaseEventInfo*>(&event);
+        ffiOnAction(ffiGestureEvent);
+        if (ffiGestureEvent.fingerList != nullptr) {
+            delete[] ffiGestureEvent.fingerList;
+        }
     };
     return result;
 }
@@ -176,9 +335,30 @@ void FfiOHOSAceFrameworkGestureOnAction(void (*callback)(CJGestureEvent info))
     HandlerOnGestureEvent(GestureEventType::ACTION, FormatGestureEvenFunction(callback));
 }
 
+void FfiOHOSAceFrameworkGestureOnActionV2(void (*callback)(CJGestureEventV2 info))
+{
+    HandlerOnGestureEvent(GestureEventType::ACTION, FormatGestureEvenFunctionV2(callback));
+}
+
+void FfiOHOSAceFrameworkGestureSetTag(const char* tag)
+{
+    RefPtr<GestureProcessor> gestureProcessor = NG::ViewStackProcessor::GetInstance()->GetOrCreateGestureProcessor();
+    auto gesture = gestureProcessor->TopGestureNG();
+    if (!gesture) {
+        LOGE("FfiOHOSAceFrameworkGestureSetTag: get gesture failed");
+        return;
+    }
+    gesture->SetTag(tag);
+}
+
 void FfiOHOSAceFrameworkGestureOnActionStart(void (*callback)(CJGestureEvent info))
 {
     HandlerOnGestureEvent(GestureEventType::START, FormatGestureEvenFunction(callback));
+}
+
+void FfiOHOSAceFrameworkGestureOnActionStartV2(void (*callback)(CJGestureEventV2 info))
+{
+    HandlerOnGestureEvent(GestureEventType::START, FormatGestureEvenFunctionV2(callback));
 }
 
 void FfiOHOSAceFrameworkGestureOnActionUpdate(void (*callback)(CJGestureEvent info))
@@ -191,9 +371,19 @@ void FfiOHOSAceFrameworkGestureOnActionEnd(void (*callback)(CJGestureEvent info)
     HandlerOnGestureEvent(GestureEventType::END, FormatGestureEvenFunction(callback));
 }
 
+void FfiOHOSAceFrameworkGestureOnActionEndV2(void (*callback)(CJGestureEventV2 info))
+{
+    HandlerOnGestureEvent(GestureEventType::END, FormatGestureEvenFunctionV2(callback));
+}
+
 void FfiOHOSAceFrameworkGestureOnActionCancel(void (*callback)())
 {
     HandlerOnGestureEvent(GestureEventType::CANCEL, FormatGestureEvenFunction(callback));
+}
+
+void FfiOHOSAceFrameworkGestureOnActionUpdateV2(void (*callback)(CJGestureEventV2 info))
+{
+    HandlerOnGestureEvent(GestureEventType::UPDATE, FormatGestureEvenFunctionV2(callback));
 }
 
 void FfiOHOSAceFrameworkGestureFinish()
@@ -218,6 +408,34 @@ void FfiOHOSAceFrameworkGesturePop()
 {
     RefPtr<GestureProcessor> gestureProcessor = NG::ViewStackProcessor::GetInstance()->GetOrCreateGestureProcessor();
     gestureProcessor->PopGestureNG();
+}
+
+bool FfiOHOSAceFrameworkGestureGetModifierKeyState(void* baseEventInfoPtr, VectorStringHandle vectorHanle)
+{
+    if (!baseEventInfoPtr) {
+        return false;
+    }
+    const auto& paramArray = *reinterpret_cast<std::vector<std::string>*>(vectorHanle);
+    auto pBaseEventInfo = static_cast<BaseEventInfo*>(baseEventInfoPtr);
+    auto pressedKeyCodes = pBaseEventInfo->GetPressedKeyCodes();
+    std::vector<std::string> checkKeyCodes;
+    std::vector<std::string> validKeyCodes = { "ctrl", "shift", "alt", "fn" };
+    for (size_t i = 0; i < paramArray.size(); i++) {
+        auto code = paramArray[i];
+        std::transform(code.begin(), code.end(), code.begin(), [](char& c) { return std::tolower(c); });
+        auto it = std::find(validKeyCodes.begin(), validKeyCodes.end(), code.c_str());
+        if (it == validKeyCodes.end()) {
+            LOGE("FfiOHOSAceFrameworkGestureGetModifierKeyState: indicate the keys are illegal");
+            return false;
+        } else {
+            checkKeyCodes.emplace_back(code);
+        }
+    }
+    if (checkKeyCodes.empty()) {
+        LOGE("FfiOHOSAceFrameworkGestureGetModifierKeyState: indicate the keys are illegal");
+        return false;
+    }
+    return CheckKeysPressed(pressedKeyCodes, checkKeyCodes);
 }
 
 // tapGesture
@@ -370,5 +588,44 @@ void FfiOHOSAceFrameworkPanGestureOptionsSetDistance(int64_t selfID, double dist
     } else {
         LOGE("FfiGesture: invalid PanGestureOptions ID");
     }
+}
+
+void FfiOHOSAceFrameworkViewAbstractSetOnGestureJudgeBegin(int32_t (*callback)(CJGestureInfo, CJBaseGestureEvent))
+{
+    WeakPtr<NG::FrameNode> frameNode = AceType::WeakClaim(NG::ViewStackProcessor::GetInstance()->GetMainFrameNode());
+    auto onGestureJudgeFunc = [ffiCallback = CJLambda::Create(callback), node = frameNode](
+                                  const RefPtr<NG::GestureInfo>& gestureInfo,
+                                  const std::shared_ptr<BaseGestureEvent>& info) -> GestureJudgeResult {
+        CJGestureInfo cjGestureInfo;
+        CJBaseGestureEvent baseGestureEvent;
+        if (gestureInfo->GetTag()) {
+            cjGestureInfo.tag = gestureInfo->GetTag().value().c_str();
+        }
+        cjGestureInfo.type = static_cast<int32_t>(gestureInfo->GetType());
+        cjGestureInfo.isSystemGesture = gestureInfo->IsSystemGesture();
+
+        CJBaseEvent ffiBaseEvent {};
+        CJEventTarget ffiEventTarget {};
+        CJArea ffiArea {};
+        CJPosition ffiPosition {};
+        CJPosition ffiGlobalPosition {};
+
+        const auto& eventTarget = info->GetTarget();
+        ParseOnGestureJudgeFuncCJArea(eventTarget, ffiArea, ffiPosition, ffiGlobalPosition);
+        ffiEventTarget.area = &ffiArea;
+
+        ParseOnGestureJudgeFuncCJBaseEvent(info, ffiBaseEvent, ffiEventTarget);
+        baseGestureEvent.baseEvent = &ffiBaseEvent;
+
+        auto& fingerList = info->GetFingerList();
+        baseGestureEvent.fingerListSize = static_cast<int32_t>(fingerList.size());
+        baseGestureEvent.fingerList = new CJFingerInfo[fingerList.size()];
+        TransformNativeCJFingerInfo(baseGestureEvent.fingerList, fingerList);
+        FormatGestureType(baseGestureEvent, info, gestureInfo->GetType());
+        auto result = ffiCallback(cjGestureInfo, baseGestureEvent);
+        delete[] baseGestureEvent.fingerList;
+        return static_cast<GestureJudgeResult>(result);
+    };
+    ViewAbstractModel::GetInstance()->SetOnGestureJudgeBegin(std::move(onGestureJudgeFunc));
 }
 }
