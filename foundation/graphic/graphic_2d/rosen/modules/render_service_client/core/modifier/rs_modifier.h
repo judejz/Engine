@@ -53,12 +53,7 @@ protected:
 
     std::string GetModifierTypeString() const
     {
-        auto iter = RS_MODIFIER_TYPE_TO_STRING.find(GetModifierType());
-        if (iter != RS_MODIFIER_TYPE_TO_STRING.end()) {
-            return iter->second;
-        } else {
-            return "UNKNOWN";
-        }
+        return RS_MODIFIER_TYPE_TO_STRING(GetModifierType());
     }
 
     void AttachProperty(const std::shared_ptr<RSPropertyBase>& property);

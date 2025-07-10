@@ -27,13 +27,6 @@ enum class TileMode : uint32_t {
     DECAL = 3,
 };
 
-const std::map<std::string, TileMode> STRING_TO_JS_MAP = {
-    { "CLAMP", TileMode::CLAMP },
-    { "REPEAT", TileMode::REPEAT },
-    { "MIRROR", TileMode::MIRROR },
-    { "DECAL", TileMode::DECAL },
-};
-
 class FilterPara {
 public:
     enum ParaType {

@@ -18,6 +18,7 @@
 
 #include <memory>
 #include <mutex>
+#include <thread>
 
 #include "application.h"
 #include "bundle_container.h"
@@ -66,7 +67,7 @@ private:
         const std::string& testRunerName, const std::string& timeout);
     void HandleDispatchOnAbilityResult(
         const std::string& instanceName, int32_t requestCode, int32_t resultCode, const std::string& resultWant);
-
+    void WarmUp();
 private:
     std::shared_ptr<Application> application_ = nullptr;
     std::shared_ptr<AppExecFwk::BundleContainer> bundleContainer_ = nullptr;

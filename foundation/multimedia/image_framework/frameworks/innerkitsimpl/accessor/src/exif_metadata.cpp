@@ -45,11 +45,11 @@
 
 namespace OHOS {
 namespace Media {
-const auto KEY_SIZE = 2;
-const auto TAG_VALUE_SIZE = 1024;
-const auto EXIF_HEAD_SIZE = 6;
-const static std::string DEFAULT_EXIF_VALUE = "default_exif_value";
-const static std::string HW_CAPTURE_MODE = "HwMnoteCaptureMode";
+constexpr auto KEY_SIZE = 2;
+constexpr auto TAG_VALUE_SIZE = 1024;
+constexpr auto EXIF_HEAD_SIZE = 6;
+constexpr auto DEFAULT_EXIF_VALUE = "default_exif_value";
+constexpr auto HW_CAPTURE_MODE = "HwMnoteCaptureMode";
 const std::set<std::string_view> HW_SPECIAL_KEYS = {
     "MovingPhotoId",
     "MovingPhotoVersion",

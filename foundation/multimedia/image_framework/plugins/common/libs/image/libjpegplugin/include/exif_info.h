@@ -62,7 +62,7 @@ public:
     uint32_t ModifyExifData(const std::string name, const std::string& value, unsigned char* data, uint32_t size);
 
 public:
-    static const std::string DEFAULT_EXIF_VALUE;
+    static constexpr auto DEFAULT_EXIF_VALUE = "default_exif_value";
     std::string bitsPerSample_; // Number of bits in each pixel of an image.
     std::string orientation_;
     std::string imageLength_; // Image length.

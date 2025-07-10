@@ -109,11 +109,19 @@ enum class SelectorAdjustPolicy { INCLUDE = 0, EXCLUDE };
 enum class HandleType { FIRST = 0, SECOND };
 enum class SelectType { SELECT_FORWARD = 0, SELECT_BACKWARD, SELECT_NOTHING };
 enum class CaretAffinityPolicy { DEFAULT = 0, UPSTREAM_FIRST, DOWNSTREAM_FIRST };
-const std::map<std::pair<HandleType, SelectorAdjustPolicy>, MoveDirection> SELECTOR_ADJUST_DIR_MAP = {
-    { { HandleType::FIRST, SelectorAdjustPolicy::INCLUDE }, MoveDirection::BACKWARD },
-    { { HandleType::FIRST, SelectorAdjustPolicy::EXCLUDE }, MoveDirection::FORWARD },
-    { { HandleType::SECOND, SelectorAdjustPolicy::INCLUDE }, MoveDirection::FORWARD },
-    { { HandleType::SECOND, SelectorAdjustPolicy::EXCLUDE }, MoveDirection::BACKWARD }
+
+struct SelectorAdjustDirItem {
+    HandleType handleType;
+    SelectorAdjustPolicy policy;
+    MoveDirection direction;
+    constexpr SelectorAdjustDirItem(HandleType h, SelectorAdjustPolicy s, MoveDirection d) : handleType(h), policy(s), direction(d) {}
+};
+
+constexpr std::array<SelectorAdjustDirItem, 4> SELECTOR_ADJUST_DIR_MAP = {
+    SelectorAdjustDirItem( HandleType::FIRST, SelectorAdjustPolicy::INCLUDE,  MoveDirection::BACKWARD),
+    SelectorAdjustDirItem(HandleType::FIRST, SelectorAdjustPolicy::EXCLUDE, MoveDirection::FORWARD),
+    SelectorAdjustDirItem(HandleType::SECOND, SelectorAdjustPolicy::INCLUDE, MoveDirection::FORWARD),
+    SelectorAdjustDirItem( HandleType::SECOND, SelectorAdjustPolicy::EXCLUDE,  MoveDirection::BACKWARD)
 };
 
 class RichEditorPattern : public TextPattern, public ScrollablePattern, public TextInputClient, public SpanWatcher {

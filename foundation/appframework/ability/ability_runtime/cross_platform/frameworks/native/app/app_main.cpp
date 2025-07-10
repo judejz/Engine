@@ -15,7 +15,9 @@
 
 #include "app_main.h"
 
+#include <memory>
 #include <string>
+#include <sys/prctl.h>
 
 #include "ability.h"
 #include "ability_delegator.h"
@@ -29,8 +31,20 @@
 
 #include "base/log/ace_trace.h"
 #include "base/utils/string_utils.h"
+#include "base/thread/background_task_executor.h"
 
 namespace OHOS {
+
+namespace Ace {
+void RosenSvgPainterInitFontType();
+}
+namespace Media {
+void InitImageSourceformatAgentMap();
+}
+namespace Rosen {
+void StartRSRenderThread();
+};
+
 namespace AbilityRuntime {
 namespace Platform {
 std::shared_ptr<AppMain> AppMain::instance_ = nullptr;
@@ -61,7 +75,7 @@ void AppMain::LaunchApplication(bool isCopyNativeLibs)
         HILOG_ERROR("eventHandler_ is nullptr");
         return;
     }
-
+    WarmUp();
     auto task = [isCopyNativeLibs]() { AppMain::GetInstance()->ScheduleLaunchApplication(isCopyNativeLibs); };
     eventHandler_->PostTask(task);
 }
@@ -476,6 +490,21 @@ void AppMain::ParseHspModuleJson(const std::string& moduleName)
     std::list<std::vector<uint8_t>> moduleList { dynamicModuleJson };
     bundleContainer_->LoadBundleInfos(moduleList);
 }
+
+void AppMain::WarmUp()
+{
+    OHOS::Ace::BackgroundTaskExecutor::GetInstance().PostTask([](){
+        OHOS::Ace::RosenSvgPainterInitFontType();
+    });
+    OHOS::Ace::BackgroundTaskExecutor::GetInstance().PostTask([](){
+        OHOS::Media::InitImageSourceformatAgentMap();
+    });
+    OHOS::Ace::BackgroundTaskExecutor::GetInstance().PostTask([](){
+        OHOS::Rosen::StartRSRenderThread();
+    });
+}
+
+
 } // namespace Platform
 } // namespace AbilityRuntime
 } // namespace OHOS
