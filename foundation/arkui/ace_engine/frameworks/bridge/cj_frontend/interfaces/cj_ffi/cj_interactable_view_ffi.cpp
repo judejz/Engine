@@ -217,6 +217,13 @@ void FfiOHOSAceFrameworkInteractableViewOnHover(void (*callback)(bool))
     ViewAbstractModel::GetInstance()->SetOnHover([onHover](bool param, HoverInfo& info) { onHover(param); });
 }
 
+void FfiOHOSAceFrameworkInteractableViewOnAccessibilityHover(void (*callback)(bool))
+{
+    auto onHover = CJLambda::Create(callback);
+    ViewAbstractModel::GetInstance()->SetOnAccessibilityHover(
+        [onHover](bool param, AccessibilityHoverInfo& info) { onHover(param); });
+}
+
 VectorTouchTestInfoHandle FFICJCreateVectorTouchTestInfo(int64_t size)
 {
     return new std::vector<CJTouchTestInfo>(size);
@@ -324,6 +331,11 @@ void FfiOHOSAceFrameworkInteractableViewOnSizeChange(void (*callback)(CJSizeOpti
         onSizeChange(lastCJSizeOptions, cjSizeOptions);
     };
     ViewAbstractModel::GetInstance()->SetOnSizeChanged(std::move(onSizeChangeFunc));
+}
+
+void FfiOHOSAceFrameworkInteractableViewOnAttach(void (*callback)())
+{
+    ViewAbstractModel::GetInstance()->SetOnAttach(CJLambda::Create(callback));
 }
 
 void FfiOHOSAceFrameworkInteractableViewOnDetach(void (*callback)())

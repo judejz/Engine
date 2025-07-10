@@ -32,6 +32,7 @@ CJ_EXPORT void FfiOHOSAceFrameworkInteractableViewOnTouch(bool (*callback)(CJTou
 CJ_EXPORT void FfiOHOSAceFrameworkInteractableViewOnAppear(void (*callback)());
 CJ_EXPORT void FfiOHOSAceFrameworkInteractableViewOnDisAppear(void (*callback)());
 CJ_EXPORT void FfiOHOSAceFrameworkInteractableViewOnHover(void (*callback)(bool));
+CJ_EXPORT void FfiOHOSAceFrameworkInteractableViewOnAccessibilityHover(void (*callback)(bool));
 CJ_EXPORT void FfiOHOSAceFrameworkInteractableViewOnAreaChanged(void (*callback)(CJArea, CJArea));
 CJ_EXPORT void FfiOHOSAceFrameworkInteractableViewOnVisibleAreaChange(
     VectorFloat64Handle raitosValsHandle, void (*callback)(bool isVisible, double currentRatio));
@@ -75,6 +76,7 @@ CJ_EXPORT void FfiInteractableViewOnDragLeave(void (*callback)(CJDragEvent event
 CJ_EXPORT void FfiInteractableViewOnDrop(void (*callback)(CJDragEvent event, const char* extraParams));
 CJ_EXPORT void FfiInteractableViewOnDragEnd(void (*callback)(CJDragEvent event, const char* extraParams));
 CJ_EXPORT void FfiInteractableViewOnPreDrag(void (*callback)(int32_t status));
+CJ_EXPORT void FfiOHOSAceFrameworkInteractableViewOnAttach(void (*callback)());
 CJ_EXPORT void FfiOHOSAceFrameworkInteractableViewOnDetach(void (*callback)());
 CJ_EXPORT void FfiOHOSAceFrameworkInteractableViewOnSizeChange(void (*callback)(CJSizeOptions, CJSizeOptions));
 }
