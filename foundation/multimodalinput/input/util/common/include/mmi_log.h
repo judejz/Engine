@@ -25,7 +25,7 @@
 #include "hilog/log.h"
 
 #include "util.h"
-#include "klog.h"
+// #include "klog.h"
 
 #ifdef MMI_LOG_DOMAIN
 #undef MMI_LOG_DOMAIN
