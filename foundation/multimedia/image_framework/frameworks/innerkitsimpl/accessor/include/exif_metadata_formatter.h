@@ -17,6 +17,7 @@
 #define FRAMEWORKS_INNERKITSIMPL_ACCESSOR_INCLUDE_EXIF_METADATA_FORMATTER_H
 
 #include <map>
+#include <memory>
 #include <string>
 #include <vector>
 
@@ -37,7 +38,7 @@ public:
     static bool IsKeySupported(const std::string &keyName);
     static bool IsSensitiveInfo(const std::string &keyName);
 
-private:
+public:
     static int32_t ValidateValueRange(const std::string &keyName, const std::string &value);
     static void ConvertRangeValue(const std::string &keyName, std::string &value);
     static void ExtractValue(const std::string &keyName, std::string &value);
@@ -71,43 +72,7 @@ private:
     static std::string GetFractionFromStr(const std::string &decimal);
     static void DecimalRationalFormat(std::string &value);
     static void ConvertRationalFormat(std::string &value);
-    static ValueFormatDelegate doubleIntToOneRationalWithComma;
-    static ValueFormatDelegate doubleIntWithBlank;
-    static ValueFormatDelegate doubleIntWithComma;
-    static ValueFormatDelegate doubleValueToRational;
-    static ValueFormatDelegate tribleIntWithBlank;
-    static ValueFormatDelegate tribleIntWithComma;
-    static ValueFormatDelegate fourIntWithBlank;
-    static ValueFormatDelegate fourIntWithComma;
-    static ValueFormatDelegate singleInt;
-    static ValueFormatDelegate singleRational;
-    static ValueFormatDelegate singleIntToRational;
-    static ValueFormatDelegate singleDecimalToRational;
-    static ValueFormatDelegate tribleRationalWithBlank;
-    static ValueFormatDelegate tribleIntToRationalWithBlank;
-    static ValueFormatDelegate tribleIntToRationalWithComma;
-    static ValueFormatDelegate tribleDecimalToRationalWithBlank;
-    static ValueFormatDelegate tribleDecimalToRatiionalWithComma;
-    static ValueFormatDelegate tribleMixToRationalWithComma;
-    static ValueFormatDelegate fourRationalWithBlank;
-    static ValueFormatDelegate fourIntToRationalWithBlank;
-    static ValueFormatDelegate fourIntToRationalWithComma;
-    static ValueFormatDelegate decimal4Ratiional4;
-    static ValueFormatDelegate fourDecimalToRationalWithComma;
-    static ValueFormatDelegate dateTimeValidation;
-    static ValueFormatDelegate dateValidation;
-    static ValueFormatDelegate tribleIntToRationalWithColon;
-    static ValueFormatDelegate fourIntWithDot;
-    static ValueFormatDelegate fourDecimalToRationalWithBlank;
-    static ValueFormatDelegate sixDecimalToRationalWithBlank;
-    static ValueFormatDelegate sixDecimalToRationalWithComma;
-    static ValueFormatDelegate timeStamp;
-    static ValueFormatDelegate version;
-    static ValueFormatDelegate channel;
-    static std::multimap<std::string, ValueFormatDelegate> valueFormatConvertConfig;
-    static std::multimap<std::string, std::string> valueFormatValidateConfig;
-    static std::multimap<std::string, std::string> valueTemplateConfig;
-    static std::map<std::string, std::tuple<const TagDetails*, const size_t>> valueRangeValidateConfig;
+    static std::unique_ptr<std::multimap<std::string, ValueFormatDelegate>> valueFormatConvertConfig;
 };
 } // namespace Media
 } // namespace OHOS

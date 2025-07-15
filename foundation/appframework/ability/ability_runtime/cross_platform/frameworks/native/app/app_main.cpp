@@ -40,6 +40,7 @@ void RosenSvgPainterInitFontType();
 }
 namespace Media {
 void InitImageSourceformatAgentMap();
+void InitExifMetadatFormatterValueFormatConvertConfig();
 }
 namespace Rosen {
 void StartRSRenderThread();
@@ -498,6 +499,7 @@ void AppMain::WarmUp()
     });
     OHOS::Ace::BackgroundTaskExecutor::GetInstance().PostTask([](){
         OHOS::Media::InitImageSourceformatAgentMap();
+        OHOS::Media::InitExifMetadatFormatterValueFormatConvertConfig();
     });
     OHOS::Ace::BackgroundTaskExecutor::GetInstance().PostTask([](){
         OHOS::Rosen::StartRSRenderThread();
