@@ -35,8 +35,8 @@ using namespace OHOS::Ace;
 using namespace OHOS::Ace::Framework;
 
 namespace OHOS::Ace {
-const std::vector<NG::TouchTestStrategy> TOUCH_TEST_STRATEGY = { NG::TouchTestStrategy::DEFAULT,
-    NG::TouchTestStrategy::FORWARD_COMPETITION, NG::TouchTestStrategy::FORWARD };
+// const std::vector<NG::TouchTestStrategy> TOUCH_TEST_STRATEGY = { NG::TouchTestStrategy::DEFAULT,
+//     NG::TouchTestStrategy::FORWARD_COMPETITION, NG::TouchTestStrategy::FORWARD };
 
 void FFiSetDragInfo(
     const RefPtr<DragEvent>& info, const std::string& extraParams, CJPosition& cjPosition, CJDragInfo& ffiDragInfo)

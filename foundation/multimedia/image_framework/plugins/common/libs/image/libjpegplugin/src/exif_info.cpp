@@ -16,7 +16,9 @@
 #include "exif_info.h"
 
 #include <algorithm>
+#include <cstdint>
 #include <cstdio>
+#include <cstring>
 #include <memory>
 #include <unistd.h>
 
@@ -25,6 +27,7 @@
 #include "media_errors.h"
 #include "securec.h"
 #include "string_ex.h"
+#include "foundation/appframework/utils/const_expr_util.h"
 
 #undef LOG_DOMAIN
 #define LOG_DOMAIN LOG_TAG_DOMAIN_ID_PLUGIN
@@ -73,243 +76,286 @@ static constexpr size_t SIZE_2 = 2;
 static constexpr size_t SIZE_3 = 3;
 
 /* raw EXIF header data */
-static const unsigned char EXIF_HEADER[] = { 0xff, 0xd8, 0xff, 0xe1 };
+static constexpr unsigned char EXIF_HEADER[] = { 0xff, 0xd8, 0xff, 0xe1 };
 /* Offset of tiff begin from jpeg file begin */
 static constexpr uint32_t TIFF_OFFSET_FROM_FILE_BEGIN = 12;
 static constexpr int PERMISSION_GPS_TYPE = 1;
 
-static const struct TagEntry {
+struct TagEntry {
     /*! Tag ID. There may be duplicate tags when the same number is used for
      * different meanings in different IFDs. */
     ExifTag tag;
-    const std::string name;
+    const char* name;
     const uint16_t number;
-} EXIF_TAG_TABLE[] = { { EXIF_TAG_GPS_VERSION_ID, "GPSVersionID", 0x0000 },
-    { EXIF_TAG_INTEROPERABILITY_INDEX, "InteroperabilityIndex", 0x0001 },
-    { EXIF_TAG_GPS_LATITUDE_REF, "GPSLatitudeRef", 0x0001 },
-    { EXIF_TAG_INTEROPERABILITY_VERSION, "InteroperabilityVersion", 0x0002 },
-    { EXIF_TAG_GPS_LATITUDE, "GPSLatitude", 0x0002 }, { EXIF_TAG_GPS_LONGITUDE_REF, "GPSLongitudeRef", 0x0003 },
-    { EXIF_TAG_GPS_LONGITUDE, "GPSLongitude", 0x0004 }, { EXIF_TAG_GPS_ALTITUDE_REF, "GPSAltitudeRef", 0x0005 },
-    { EXIF_TAG_GPS_ALTITUDE, "GPSAltitude", 0x0006 }, { EXIF_TAG_GPS_TIME_STAMP, "GPSTimeStamp", 0x0007 },
-    { EXIF_TAG_GPS_SATELLITES, "GPSSatellites", 0x0008 }, { EXIF_TAG_GPS_STATUS, "GPSStatus", 0x0009 },
-    { EXIF_TAG_GPS_MEASURE_MODE, "GPSMeasureMode", 0x000a }, { EXIF_TAG_GPS_DOP, "GPSDOP", 0x000b },
-    { EXIF_TAG_GPS_SPEED_REF, "GPSSpeedRef", 0x000c }, { EXIF_TAG_GPS_SPEED, "GPSSpeed", 0x000d },
-    { EXIF_TAG_GPS_TRACK_REF, "GPSTrackRef", 0x000e }, { EXIF_TAG_GPS_TRACK, "GPSTrack", 0x000f },
-    { EXIF_TAG_GPS_IMG_DIRECTION_REF, "GPSImgDirectionRef", 0x0010 },
-    { EXIF_TAG_GPS_IMG_DIRECTION, "GPSImgDirection", 0x0011 }, { EXIF_TAG_GPS_MAP_DATUM, "GPSMapDatum", 0x0012 },
-    { EXIF_TAG_GPS_DEST_LATITUDE_REF, "GPSDestLatitudeRef", 0x0013 },
-    { EXIF_TAG_GPS_DEST_LATITUDE, "GPSDestLatitude", 0x0014 },
-    { EXIF_TAG_GPS_DEST_LONGITUDE_REF, "GPSDestLongitudeRef", 0x0015 },
-    { EXIF_TAG_GPS_DEST_LONGITUDE, "GPSDestLongitude", 0x0016 },
-    { EXIF_TAG_GPS_DEST_BEARING_REF, "GPSDestBearingRef", 0x0017 },
-    { EXIF_TAG_GPS_DEST_BEARING, "GPSDestBearing", 0x0018 },
-    { EXIF_TAG_GPS_DEST_DISTANCE_REF, "GPSDestDistanceRef", 0x0019 },
-    { EXIF_TAG_GPS_DEST_DISTANCE, "GPSDestDistance", 0x001a },
-    { EXIF_TAG_GPS_PROCESSING_METHOD, "GPSProcessingMethod", 0x001b },
-    { EXIF_TAG_GPS_AREA_INFORMATION, "GPSAreaInformation", 0x001c },
-    { EXIF_TAG_GPS_DATE_STAMP, "GPSDateStamp", 0x001d }, { EXIF_TAG_GPS_DIFFERENTIAL, "GPSDifferential", 0x001e },
-    { EXIF_TAG_GPS_H_POSITIONING_ERROR, "GPSHPositioningError", 0x001f },
+    constexpr TagEntry(ExifTag t, const char* n, const uint16_t num) : tag(t), name(n), number(num) {}
+};
+
+constexpr TagEntry EXIF_TAG_TABLE[] = { TagEntry(EXIF_TAG_GPS_VERSION_ID, "GPSVersionID", 0x0000),
+    TagEntry(EXIF_TAG_INTEROPERABILITY_INDEX, "InteroperabilityIndex", 0x0001),
+    TagEntry(EXIF_TAG_GPS_LATITUDE_REF, "GPSLatitudeRef", 0x0001),
+    TagEntry(EXIF_TAG_INTEROPERABILITY_VERSION, "InteroperabilityVersion", 0x0002),
+    TagEntry(EXIF_TAG_GPS_LATITUDE, "GPSLatitude", 0x0002),
+    TagEntry(EXIF_TAG_GPS_LONGITUDE_REF, "GPSLongitudeRef", 0x0003),
+    TagEntry(EXIF_TAG_GPS_LONGITUDE, "GPSLongitude", 0x0004),
+    TagEntry(EXIF_TAG_GPS_ALTITUDE_REF, "GPSAltitudeRef", 0x0005),
+    TagEntry(EXIF_TAG_GPS_ALTITUDE, "GPSAltitude", 0x0006), TagEntry(EXIF_TAG_GPS_TIME_STAMP, "GPSTimeStamp", 0x0007),
+    TagEntry(EXIF_TAG_GPS_SATELLITES, "GPSSatellites", 0x0008), TagEntry(EXIF_TAG_GPS_STATUS, "GPSStatus", 0x0009),
+    TagEntry(EXIF_TAG_GPS_MEASURE_MODE, "GPSMeasureMode", 0x000a), TagEntry(EXIF_TAG_GPS_DOP, "GPSDOP", 0x000b),
+    TagEntry(EXIF_TAG_GPS_SPEED_REF, "GPSSpeedRef", 0x000c), TagEntry(EXIF_TAG_GPS_SPEED, "GPSSpeed", 0x000d),
+    TagEntry(EXIF_TAG_GPS_TRACK_REF, "GPSTrackRef", 0x000e), TagEntry(EXIF_TAG_GPS_TRACK, "GPSTrack", 0x000f),
+    TagEntry(EXIF_TAG_GPS_IMG_DIRECTION_REF, "GPSImgDirectionRef", 0x0010),
+    TagEntry(EXIF_TAG_GPS_IMG_DIRECTION, "GPSImgDirection", 0x0011),
+    TagEntry(EXIF_TAG_GPS_MAP_DATUM, "GPSMapDatum", 0x0012),
+    TagEntry(EXIF_TAG_GPS_DEST_LATITUDE_REF, "GPSDestLatitudeRef", 0x0013),
+    TagEntry(EXIF_TAG_GPS_DEST_LATITUDE, "GPSDestLatitude", 0x0014),
+    TagEntry(EXIF_TAG_GPS_DEST_LONGITUDE_REF, "GPSDestLongitudeRef", 0x0015),
+    TagEntry(EXIF_TAG_GPS_DEST_LONGITUDE, "GPSDestLongitude", 0x0016),
+    TagEntry(EXIF_TAG_GPS_DEST_BEARING_REF, "GPSDestBearingRef", 0x0017),
+    TagEntry(EXIF_TAG_GPS_DEST_BEARING, "GPSDestBearing", 0x0018),
+    TagEntry(EXIF_TAG_GPS_DEST_DISTANCE_REF, "GPSDestDistanceRef", 0x0019),
+    TagEntry(EXIF_TAG_GPS_DEST_DISTANCE, "GPSDestDistance", 0x001a),
+    TagEntry(EXIF_TAG_GPS_PROCESSING_METHOD, "GPSProcessingMethod", 0x001b),
+    TagEntry(EXIF_TAG_GPS_AREA_INFORMATION, "GPSAreaInformation", 0x001c),
+    TagEntry(EXIF_TAG_GPS_DATE_STAMP, "GPSDateStamp", 0x001d),
+    TagEntry(EXIF_TAG_GPS_DIFFERENTIAL, "GPSDifferential", 0x001e),
+    TagEntry(EXIF_TAG_GPS_H_POSITIONING_ERROR, "GPSHPositioningError", 0x001f),
     /* Not in EXIF 2.2 */
-    { EXIF_TAG_NEW_SUBFILE_TYPE, "NewSubfileType", 0x00fe }, { EXIF_TAG_IMAGE_WIDTH, "ImageWidth", 0x0100 },
-    { EXIF_TAG_IMAGE_LENGTH, "ImageLength", 0x0101 }, { EXIF_TAG_BITS_PER_SAMPLE, "BitsPerSample", 0x0102 },
-    { EXIF_TAG_COMPRESSION, "Compression", 0x0103 },
-    { EXIF_TAG_PHOTOMETRIC_INTERPRETATION, "PhotometricInterpretation", 0x0106 },
+    TagEntry(EXIF_TAG_NEW_SUBFILE_TYPE, "NewSubfileType", 0x00fe), TagEntry(EXIF_TAG_IMAGE_WIDTH, "ImageWidth", 0x0100),
+    TagEntry(EXIF_TAG_IMAGE_LENGTH, "ImageLength", 0x0101), TagEntry(EXIF_TAG_BITS_PER_SAMPLE, "BitsPerSample", 0x0102),
+    TagEntry(EXIF_TAG_COMPRESSION, "Compression", 0x0103),
+    TagEntry(EXIF_TAG_PHOTOMETRIC_INTERPRETATION, "PhotometricInterpretation", 0x0106),
     /* Not in EXIF 2.2 */
-    { EXIF_TAG_FILL_ORDER, "FillOrder", 0x010a },
+    TagEntry(EXIF_TAG_FILL_ORDER, "FillOrder", 0x010a),
     /* Not in EXIF 2.2 */
-    { EXIF_TAG_DOCUMENT_NAME, "DocumentName", 0x010d }, { EXIF_TAG_IMAGE_DESCRIPTION, "ImageDescription", 0x010e },
-    { EXIF_TAG_MAKE, "Make", 0x010f }, { EXIF_TAG_MODEL, "Model", 0x0110 },
-    { EXIF_TAG_STRIP_OFFSETS, "StripOffsets", 0x0111 }, { EXIF_TAG_ORIENTATION, "Orientation", 0x0112 },
-    { EXIF_TAG_SAMPLES_PER_PIXEL, "SamplesPerPixel", 0x0115 }, { EXIF_TAG_ROWS_PER_STRIP, "RowsPerStrip", 0x0116 },
-    { EXIF_TAG_STRIP_BYTE_COUNTS, "StripByteCounts", 0x0117 }, { EXIF_TAG_X_RESOLUTION, "XResolution", 0x011a },
-    { EXIF_TAG_Y_RESOLUTION, "YResolution", 0x011b }, { EXIF_TAG_PLANAR_CONFIGURATION, "PlanarConfiguration", 0x011c },
-    { EXIF_TAG_RESOLUTION_UNIT, "ResolutionUnit", 0x0128 }, { EXIF_TAG_TRANSFER_FUNCTION, "TransferFunction", 0x012d },
-    { EXIF_TAG_SOFTWARE, "Software", 0x0131 }, { EXIF_TAG_DATE_TIME, "DateTime", 0x0132 },
-    { EXIF_TAG_ARTIST, "Artist", 0x013b }, { EXIF_TAG_WHITE_POINT, "WhitePoint", 0x013e },
-    { EXIF_TAG_PRIMARY_CHROMATICITIES, "PrimaryChromaticities", 0x013f },
+    TagEntry(EXIF_TAG_DOCUMENT_NAME, "DocumentName", 0x010d),
+    TagEntry(EXIF_TAG_IMAGE_DESCRIPTION, "ImageDescription", 0x010e), TagEntry(EXIF_TAG_MAKE, "Make", 0x010f),
+    TagEntry(EXIF_TAG_MODEL, "Model", 0x0110), TagEntry(EXIF_TAG_STRIP_OFFSETS, "StripOffsets", 0x0111),
+    TagEntry(EXIF_TAG_ORIENTATION, "Orientation", 0x0112),
+    TagEntry(EXIF_TAG_SAMPLES_PER_PIXEL, "SamplesPerPixel", 0x0115),
+    TagEntry(EXIF_TAG_ROWS_PER_STRIP, "RowsPerStrip", 0x0116),
+    TagEntry(EXIF_TAG_STRIP_BYTE_COUNTS, "StripByteCounts", 0x0117),
+    TagEntry(EXIF_TAG_X_RESOLUTION, "XResolution", 0x011a), TagEntry(EXIF_TAG_Y_RESOLUTION, "YResolution", 0x011b),
+    TagEntry(EXIF_TAG_PLANAR_CONFIGURATION, "PlanarConfiguration", 0x011c),
+    TagEntry(EXIF_TAG_RESOLUTION_UNIT, "ResolutionUnit", 0x0128),
+    TagEntry(EXIF_TAG_TRANSFER_FUNCTION, "TransferFunction", 0x012d), TagEntry(EXIF_TAG_SOFTWARE, "Software", 0x0131),
+    TagEntry(EXIF_TAG_DATE_TIME, "DateTime", 0x0132), TagEntry(EXIF_TAG_ARTIST, "Artist", 0x013b),
+    TagEntry(EXIF_TAG_WHITE_POINT, "WhitePoint", 0x013e),
+    TagEntry(EXIF_TAG_PRIMARY_CHROMATICITIES, "PrimaryChromaticities", 0x013f),
     /* Not in EXIF 2.2 */
-    { EXIF_TAG_SUB_IFDS, "SubIFDs", 0x014a },
+    TagEntry(EXIF_TAG_SUB_IFDS, "SubIFDs", 0x014a),
     /* Not in EXIF 2.2 */
-    { EXIF_TAG_TRANSFER_RANGE, "TransferRange", 0x0156 },
+    TagEntry(EXIF_TAG_TRANSFER_RANGE, "TransferRange", 0x0156),
     /* Not in EXIF 2.2 */
-    { EXIF_TAG_JPEG_INTERCHANGE_FORMAT, "JPEGInterchangeFormat", 0x0201 },
-    { EXIF_TAG_JPEG_INTERCHANGE_FORMAT_LENGTH, "JPEGInterchangeFormatLength", 0x0202 },
-    { EXIF_TAG_YCBCR_COEFFICIENTS, "YCbCrCoefficients", 0x0211 },
-    { EXIF_TAG_YCBCR_SUB_SAMPLING, "YCbCrSubSampling", 0x0212 },
-    { EXIF_TAG_YCBCR_POSITIONING, "YCbCrPositioning", 0x0213 },
-    { EXIF_TAG_REFERENCE_BLACK_WHITE, "ReferenceBlackWhite", 0x0214 },
+    TagEntry(EXIF_TAG_JPEG_INTERCHANGE_FORMAT, "JPEGInterchangeFormat", 0x0201),
+    TagEntry(EXIF_TAG_JPEG_INTERCHANGE_FORMAT_LENGTH, "JPEGInterchangeFormatLength", 0x0202),
+    TagEntry(EXIF_TAG_YCBCR_COEFFICIENTS, "YCbCrCoefficients", 0x0211),
+    TagEntry(EXIF_TAG_YCBCR_SUB_SAMPLING, "YCbCrSubSampling", 0x0212),
+    TagEntry(EXIF_TAG_YCBCR_POSITIONING, "YCbCrPositioning", 0x0213),
+    TagEntry(EXIF_TAG_REFERENCE_BLACK_WHITE, "ReferenceBlackWhite", 0x0214),
     /* Not in EXIF 2.2 */
-    { EXIF_TAG_XML_PACKET, "XMLPacket", 0x02bc },
+    TagEntry(EXIF_TAG_XML_PACKET, "XMLPacket", 0x02bc),
     /* Not in EXIF 2.2 */
-    { EXIF_TAG_RELATED_IMAGE_FILE_FORMAT, "RelatedImageFileFormat", 0x1000 },
+    TagEntry(EXIF_TAG_RELATED_IMAGE_FILE_FORMAT, "RelatedImageFileFormat", 0x1000),
     /* Not in EXIF 2.2 */
-    { EXIF_TAG_RELATED_IMAGE_WIDTH, "RelatedImageWidth", 0x1001 },
+    TagEntry(EXIF_TAG_RELATED_IMAGE_WIDTH, "RelatedImageWidth", 0x1001),
     /* Not in EXIF 2.2 */
-    { EXIF_TAG_RELATED_IMAGE_LENGTH, "RelatedImageLength", 0x1002 },
+    TagEntry(EXIF_TAG_RELATED_IMAGE_LENGTH, "RelatedImageLength", 0x1002),
     /* Not in EXIF 2.2 */
-    { EXIF_TAG_CFA_REPEAT_PATTERN_DIM, "CFARepeatPatternDim", 0x828d },
+    TagEntry(EXIF_TAG_CFA_REPEAT_PATTERN_DIM, "CFARepeatPatternDim", 0x828d),
     /* Not in EXIF 2.2 */
-    { EXIF_TAG_CFA_PATTERN, "CFAPattern", 0x828e },
+    TagEntry(EXIF_TAG_CFA_PATTERN, "CFAPattern", 0x828e),
     /* Not in EXIF 2.2 */
-    { EXIF_TAG_BATTERY_LEVEL, "BatteryLevel", 0x828f }, { EXIF_TAG_COPYRIGHT, "Copyright", 0x8298 },
-    { EXIF_TAG_EXPOSURE_TIME, "ExposureTime", 0x829a }, { EXIF_TAG_FNUMBER, "FNumber", 0x829d },
+    TagEntry(EXIF_TAG_BATTERY_LEVEL, "BatteryLevel", 0x828f), TagEntry(EXIF_TAG_COPYRIGHT, "Copyright", 0x8298),
+    TagEntry(EXIF_TAG_EXPOSURE_TIME, "ExposureTime", 0x829a), TagEntry(EXIF_TAG_FNUMBER, "FNumber", 0x829d),
     /* Not in EXIF 2.2 */
-    { EXIF_TAG_IPTC_NAA, "IPTC/NAA", 0x83bb },
+    TagEntry(EXIF_TAG_IPTC_NAA, "IPTC/NAA", 0x83bb),
     /* Not in EXIF 2.2 */
-    { EXIF_TAG_IMAGE_RESOURCES, "ImageResources", 0x8649 }, { EXIF_TAG_EXIF_IFD_POINTER, "ExifIfdPointer", 0x8769 },
+    TagEntry(EXIF_TAG_IMAGE_RESOURCES, "ImageResources", 0x8649),
+    TagEntry(EXIF_TAG_EXIF_IFD_POINTER, "ExifIfdPointer", 0x8769),
     /* Not in EXIF 2.2 */
-    { EXIF_TAG_INTER_COLOR_PROFILE, "InterColorProfile", 0x8773 },
-    { EXIF_TAG_EXPOSURE_PROGRAM, "ExposureProgram", 0x8822 },
-    { EXIF_TAG_SPECTRAL_SENSITIVITY, "SpectralSensitivity", 0x8824 },
-    { EXIF_TAG_GPS_INFO_IFD_POINTER, "GPSInfoIFDPointer", 0x8825 },
-    { EXIF_TAG_ISO_SPEED_RATINGS, "ISOSpeedRatings", 0x8827 }, { EXIF_TAG_OECF, "OECF", 0x8828 },
+    TagEntry(EXIF_TAG_INTER_COLOR_PROFILE, "InterColorProfile", 0x8773),
+    TagEntry(EXIF_TAG_EXPOSURE_PROGRAM, "ExposureProgram", 0x8822),
+    TagEntry(EXIF_TAG_SPECTRAL_SENSITIVITY, "SpectralSensitivity", 0x8824),
+    TagEntry(EXIF_TAG_GPS_INFO_IFD_POINTER, "GPSInfoIFDPointer", 0x8825),
+    TagEntry(EXIF_TAG_ISO_SPEED_RATINGS, "ISOSpeedRatings", 0x8827), TagEntry(EXIF_TAG_OECF, "OECF", 0x8828),
     /* Not in EXIF 2.2 */
-    { EXIF_TAG_TIME_ZONE_OFFSET, "TimeZoneOffset", 0x882a }, { TAG_SENSITIVITY_TYPE, "SensitivityType", 0x8830 },
-    { TAG_STANDARD_OUTPUT_SENSITIVITY, "StandardOutputSensitivity", 0x8831 },
-    { TAG_RECOMMENDED_EXPOSURE_INDEX, "RecommendedExposureIndex", 0x8832 },
-    { EXIF_TAG_EXIF_VERSION, "ExifVersion", 0x9000 }, { EXIF_TAG_DATE_TIME_ORIGINAL, "DateTimeOriginal", 0x9003 },
-    { EXIF_TAG_DATE_TIME_DIGITIZED, "DateTimeDigitized", 0x9004 },
-    { EXIF_TAG_COMPONENTS_CONFIGURATION, "ComponentsConfiguration", 0x9101 },
-    { EXIF_TAG_COMPRESSED_BITS_PER_PIXEL, "CompressedBitsPerPixel", 0x9102 },
-    { EXIF_TAG_SHUTTER_SPEED_VALUE, "ShutterSpeedValue", 0x9201 }, { EXIF_TAG_APERTURE_VALUE, "ApertureValue", 0x9202 },
-    { EXIF_TAG_BRIGHTNESS_VALUE, "BrightnessValue", 0x9203 },
-    { EXIF_TAG_EXPOSURE_BIAS_VALUE, "ExposureBiasValue", 0x9204 },
-    { EXIF_TAG_MAX_APERTURE_VALUE, "MaxApertureValue", 0x9205 },
-    { EXIF_TAG_SUBJECT_DISTANCE, "SubjectDistance", 0x9206 }, { EXIF_TAG_METERING_MODE, "MeteringMode", 0x9207 },
-    { EXIF_TAG_LIGHT_SOURCE, "LightSource", 0x9208 }, { EXIF_TAG_FLASH, "Flash", 0x9209 },
-    { EXIF_TAG_FOCAL_LENGTH, "FocalLength", 0x920a }, { EXIF_TAG_SUBJECT_AREA, "SubjectArea", 0x9214 },
+    TagEntry(EXIF_TAG_TIME_ZONE_OFFSET, "TimeZoneOffset", 0x882a),
+    TagEntry(TAG_SENSITIVITY_TYPE, "SensitivityType", 0x8830),
+    TagEntry(TAG_STANDARD_OUTPUT_SENSITIVITY, "StandardOutputSensitivity", 0x8831),
+    TagEntry(TAG_RECOMMENDED_EXPOSURE_INDEX, "RecommendedExposureIndex", 0x8832),
+    TagEntry(EXIF_TAG_EXIF_VERSION, "ExifVersion", 0x9000),
+    TagEntry(EXIF_TAG_DATE_TIME_ORIGINAL, "DateTimeOriginal", 0x9003),
+    TagEntry(EXIF_TAG_DATE_TIME_DIGITIZED, "DateTimeDigitized", 0x9004),
+    TagEntry(EXIF_TAG_COMPONENTS_CONFIGURATION, "ComponentsConfiguration", 0x9101),
+    TagEntry(EXIF_TAG_COMPRESSED_BITS_PER_PIXEL, "CompressedBitsPerPixel", 0x9102),
+    TagEntry(EXIF_TAG_SHUTTER_SPEED_VALUE, "ShutterSpeedValue", 0x9201),
+    TagEntry(EXIF_TAG_APERTURE_VALUE, "ApertureValue", 0x9202),
+    TagEntry(EXIF_TAG_BRIGHTNESS_VALUE, "BrightnessValue", 0x9203),
+    TagEntry(EXIF_TAG_EXPOSURE_BIAS_VALUE, "ExposureBiasValue", 0x9204),
+    TagEntry(EXIF_TAG_MAX_APERTURE_VALUE, "MaxApertureValue", 0x9205),
+    TagEntry(EXIF_TAG_SUBJECT_DISTANCE, "SubjectDistance", 0x9206),
+    TagEntry(EXIF_TAG_METERING_MODE, "MeteringMode", 0x9207), TagEntry(EXIF_TAG_LIGHT_SOURCE, "LightSource", 0x9208),
+    TagEntry(EXIF_TAG_FLASH, "Flash", 0x9209), TagEntry(EXIF_TAG_FOCAL_LENGTH, "FocalLength", 0x920a),
+    TagEntry(EXIF_TAG_SUBJECT_AREA, "SubjectArea", 0x9214),
     /* Not in EXIF 2.2 */
-    { EXIF_TAG_TIFF_EP_STANDARD_ID, "TIFF/EPStandardID", 0x9216 }, { EXIF_TAG_MAKER_NOTE, "MakerNote", 0x927c },
-    { EXIF_TAG_USER_COMMENT, "UserComment", 0x9286 }, { EXIF_TAG_SUB_SEC_TIME, "SubsecTime", 0x9290 },
-    { EXIF_TAG_SUB_SEC_TIME_ORIGINAL, "SubSecTimeOriginal", 0x9291 },
-    { EXIF_TAG_SUB_SEC_TIME_DIGITIZED, "SubSecTimeDigitized", 0x9292 },
+    TagEntry(EXIF_TAG_TIFF_EP_STANDARD_ID, "TIFF/EPStandardID", 0x9216),
+    TagEntry(EXIF_TAG_MAKER_NOTE, "MakerNote", 0x927c), TagEntry(EXIF_TAG_USER_COMMENT, "UserComment", 0x9286),
+    TagEntry(EXIF_TAG_SUB_SEC_TIME, "SubsecTime", 0x9290),
+    TagEntry(EXIF_TAG_SUB_SEC_TIME_ORIGINAL, "SubSecTimeOriginal", 0x9291),
+    TagEntry(EXIF_TAG_SUB_SEC_TIME_DIGITIZED, "SubSecTimeDigitized", 0x9292),
     /* Not in EXIF 2.2 (Microsoft extension) */
-    { EXIF_TAG_XP_TITLE, "XPTitle", 0x9c9b },
+    TagEntry(EXIF_TAG_XP_TITLE, "XPTitle", 0x9c9b),
     /* Not in EXIF 2.2 (Microsoft extension) */
-    { EXIF_TAG_XP_COMMENT, "XPComment", 0x9c9c },
+    TagEntry(EXIF_TAG_XP_COMMENT, "XPComment", 0x9c9c),
     /* Not in EXIF 2.2 (Microsoft extension) */
-    { EXIF_TAG_XP_AUTHOR, "XPAuthor", 0x9c9d },
+    TagEntry(EXIF_TAG_XP_AUTHOR, "XPAuthor", 0x9c9d),
     /* Not in EXIF 2.2 (Microsoft extension) */
-    { EXIF_TAG_XP_KEYWORDS, "XPKeywords", 0x9c9e },
+    TagEntry(EXIF_TAG_XP_KEYWORDS, "XPKeywords", 0x9c9e),
     /* Not in EXIF 2.2 (Microsoft extension) */
-    { EXIF_TAG_XP_SUBJECT, "XPSubject", 0x9c9f }, { EXIF_TAG_FLASH_PIX_VERSION, "FlashpixVersion", 0xa000 },
-    { EXIF_TAG_COLOR_SPACE, "ColorSpace", 0xa001 }, { EXIF_TAG_PIXEL_X_DIMENSION, "PixelXDimension", 0xa002 },
-    { EXIF_TAG_PIXEL_Y_DIMENSION, "PixelYDimension", 0xa003 },
-    { EXIF_TAG_RELATED_SOUND_FILE, "RelatedSoundFile", 0xa004 },
-    { EXIF_TAG_INTEROPERABILITY_IFD_POINTER, "InteroperabilityIFDPointer", 0xa005 },
-    { EXIF_TAG_FLASH_ENERGY, "FlashEnergy", 0xa20b },
-    { EXIF_TAG_SPATIAL_FREQUENCY_RESPONSE, "SpatialFrequencyResponse", 0xa20c },
-    { EXIF_TAG_FOCAL_PLANE_X_RESOLUTION, "FocalPlaneXResolution", 0xa20e },
-    { EXIF_TAG_FOCAL_PLANE_Y_RESOLUTION, "FocalPlaneYResolution", 0xa20f },
-    { EXIF_TAG_FOCAL_PLANE_RESOLUTION_UNIT, "FocalPlaneResolutionUnit", 0xa210 },
-    { EXIF_TAG_SUBJECT_LOCATION, "SubjectLocation", 0xa214 }, { EXIF_TAG_EXPOSURE_INDEX, "ExposureIndex", 0xa215 },
-    { EXIF_TAG_SENSING_METHOD, "SensingMethod", 0xa217 }, { EXIF_TAG_FILE_SOURCE, "FileSource", 0xa300 },
-    { EXIF_TAG_SCENE_TYPE, "SceneType", 0xa301 }, { EXIF_TAG_NEW_CFA_PATTERN, "CFAPattern", 0xa302 },
-    { EXIF_TAG_CUSTOM_RENDERED, "CustomRendered", 0xa401 }, { EXIF_TAG_EXPOSURE_MODE, "ExposureMode", 0xa402 },
-    { EXIF_TAG_WHITE_BALANCE, "WhiteBalance", 0xa403 }, { EXIF_TAG_DIGITAL_ZOOM_RATIO, "DigitalZoomRatio", 0xa404 },
-    { EXIF_TAG_FOCAL_LENGTH_IN_35MM_FILM, "FocalLengthIn35mmFilm", 0xa405 },
-    { EXIF_TAG_SCENE_CAPTURE_TYPE, "SceneCaptureType", 0xa406 }, { EXIF_TAG_GAIN_CONTROL, "GainControl", 0xa407 },
-    { EXIF_TAG_CONTRAST, "Contrast", 0xa408 }, { EXIF_TAG_SATURATION, "Saturation", 0xa409 },
-    { EXIF_TAG_SHARPNESS, "Sharpness", 0xa40a },
-    { EXIF_TAG_DEVICE_SETTING_DESCRIPTION, "DeviceSettingDescription", 0xa40b },
-    { EXIF_TAG_SUBJECT_DISTANCE_RANGE, "SubjectDistanceRange", 0xa40c },
-    { EXIF_TAG_IMAGE_UNIQUE_ID, "ImageUniqueID", 0xa420 },
+    TagEntry(EXIF_TAG_XP_SUBJECT, "XPSubject", 0x9c9f), TagEntry(EXIF_TAG_FLASH_PIX_VERSION, "FlashpixVersion", 0xa000),
+    TagEntry(EXIF_TAG_COLOR_SPACE, "ColorSpace", 0xa001),
+    TagEntry(EXIF_TAG_PIXEL_X_DIMENSION, "PixelXDimension", 0xa002),
+    TagEntry(EXIF_TAG_PIXEL_Y_DIMENSION, "PixelYDimension", 0xa003),
+    TagEntry(EXIF_TAG_RELATED_SOUND_FILE, "RelatedSoundFile", 0xa004),
+    TagEntry(EXIF_TAG_INTEROPERABILITY_IFD_POINTER, "InteroperabilityIFDPointer", 0xa005),
+    TagEntry(EXIF_TAG_FLASH_ENERGY, "FlashEnergy", 0xa20b),
+    TagEntry(EXIF_TAG_SPATIAL_FREQUENCY_RESPONSE, "SpatialFrequencyResponse", 0xa20c),
+    TagEntry(EXIF_TAG_FOCAL_PLANE_X_RESOLUTION, "FocalPlaneXResolution", 0xa20e),
+    TagEntry(EXIF_TAG_FOCAL_PLANE_Y_RESOLUTION, "FocalPlaneYResolution", 0xa20f),
+    TagEntry(EXIF_TAG_FOCAL_PLANE_RESOLUTION_UNIT, "FocalPlaneResolutionUnit", 0xa210),
+    TagEntry(EXIF_TAG_SUBJECT_LOCATION, "SubjectLocation", 0xa214),
+    TagEntry(EXIF_TAG_EXPOSURE_INDEX, "ExposureIndex", 0xa215),
+    TagEntry(EXIF_TAG_SENSING_METHOD, "SensingMethod", 0xa217), TagEntry(EXIF_TAG_FILE_SOURCE, "FileSource", 0xa300),
+    TagEntry(EXIF_TAG_SCENE_TYPE, "SceneType", 0xa301), TagEntry(EXIF_TAG_NEW_CFA_PATTERN, "CFAPattern", 0xa302),
+    TagEntry(EXIF_TAG_CUSTOM_RENDERED, "CustomRendered", 0xa401),
+    TagEntry(EXIF_TAG_EXPOSURE_MODE, "ExposureMode", 0xa402), TagEntry(EXIF_TAG_WHITE_BALANCE, "WhiteBalance", 0xa403),
+    TagEntry(EXIF_TAG_DIGITAL_ZOOM_RATIO, "DigitalZoomRatio", 0xa404),
+    TagEntry(EXIF_TAG_FOCAL_LENGTH_IN_35MM_FILM, "FocalLengthIn35mmFilm", 0xa405),
+    TagEntry(EXIF_TAG_SCENE_CAPTURE_TYPE, "SceneCaptureType", 0xa406),
+    TagEntry(EXIF_TAG_GAIN_CONTROL, "GainControl", 0xa407), TagEntry(EXIF_TAG_CONTRAST, "Contrast", 0xa408),
+    TagEntry(EXIF_TAG_SATURATION, "Saturation", 0xa409), TagEntry(EXIF_TAG_SHARPNESS, "Sharpness", 0xa40a),
+    TagEntry(EXIF_TAG_DEVICE_SETTING_DESCRIPTION, "DeviceSettingDescription", 0xa40b),
+    TagEntry(EXIF_TAG_SUBJECT_DISTANCE_RANGE, "SubjectDistanceRange", 0xa40c),
+    TagEntry(EXIF_TAG_IMAGE_UNIQUE_ID, "ImageUniqueID", 0xa420),
     /* EXIF 2.3 */
-    { EXIF_TAG_CAMERA_OWNER_NAME, "CameraOwnerName", 0xa430 },
+    TagEntry(EXIF_TAG_CAMERA_OWNER_NAME, "CameraOwnerName", 0xa430),
     /* EXIF 2.3 */
-    { EXIF_TAG_BODY_SERIAL_NUMBER, "BodySerialNumber", 0xa431 },
+    TagEntry(EXIF_TAG_BODY_SERIAL_NUMBER, "BodySerialNumber", 0xa431),
     /* EXIF 2.3 */
-    { EXIF_TAG_LENS_SPECIFICATION, "LensSpecification", 0xa432 },
+    TagEntry(EXIF_TAG_LENS_SPECIFICATION, "LensSpecification", 0xa432),
     /* EXIF 2.3 */
-    { EXIF_TAG_LENS_MAKE, "LensMake", 0xa433 },
+    TagEntry(EXIF_TAG_LENS_MAKE, "LensMake", 0xa433),
     /* EXIF 2.3 */
-    { EXIF_TAG_LENS_MODEL, "LensModel", 0xa434 },
+    TagEntry(EXIF_TAG_LENS_MODEL, "LensModel", 0xa434),
     /* EXIF 2.3 */
-    { EXIF_TAG_LENS_SERIAL_NUMBER, "LensSerialNumber", 0xa435 },
+    TagEntry(EXIF_TAG_LENS_SERIAL_NUMBER, "LensSerialNumber", 0xa435),
     /* EXIF 2.32 */
-    { EXIF_TAG_COMPOSITE_IMAGE, "CompositeImage", 0xa460 },
+    TagEntry(EXIF_TAG_COMPOSITE_IMAGE, "CompositeImage", 0xa460),
     /* EXIF 2.32 */
-    { EXIF_TAG_SOURCE_IMAGE_NUMBER_OF_COMPOSITE_IMAGE, "SourceImageNumberOfCompositeImage", 0xa461 },
+    TagEntry(EXIF_TAG_SOURCE_IMAGE_NUMBER_OF_COMPOSITE_IMAGE, "SourceImageNumberOfCompositeImage", 0xa461),
     /* EXIF 2.32 */
-    { EXIF_TAG_SOURCE_EXPOSURE_TIMES_OF_COMPOSITE_IMAGE, "SourceExposureTimesOfCompositeImage", 0xa462 },
+    TagEntry(EXIF_TAG_SOURCE_EXPOSURE_TIMES_OF_COMPOSITE_IMAGE, "SourceExposureTimesOfCompositeImage", 0xa462),
     /* EXIF 2.3 */
-    { EXIF_TAG_GAMMA, "Gamma", 0xa500 },
+    TagEntry(EXIF_TAG_GAMMA, "Gamma", 0xa500),
     /* Not in EXIF 2.2 */
-    { EXIF_TAG_PRINT_IMAGE_MATCHING, "PrintImageMatching", 0xc4a5 },
+    TagEntry(EXIF_TAG_PRINT_IMAGE_MATCHING, "PrintImageMatching", 0xc4a5),
     /* Not in EXIF 2.2 (from the Microsoft HD Photo specification) */
-    { EXIF_TAG_PADDING, "Padding", 0xea1c }, { static_cast<ExifTag>(0xffff), "", 0xffff } };
+    TagEntry(EXIF_TAG_PADDING, "Padding", 0xea1c), TagEntry(static_cast<ExifTag>(0xffff), "", 0xffff) };
 } // namespace
 
-const std::string EXIFInfo::DEFAULT_EXIF_VALUE = "default_exif_value";
+constexpr auto DATE_TIME_ORIGINAL = "DateTimeOriginal";
+constexpr auto DATE_TIME_ORIGINAL_MEDIA = "DateTimeOriginalForMedia";
+constexpr auto TAG_ORIENTATION_STRING = "Orientation";
+constexpr auto TAG_ORIENTATION_INT = "OrientationInt";
 
-const std::string DATE_TIME_ORIGINAL = "DateTimeOriginal";
-const std::string DATE_TIME_ORIGINAL_MEDIA = "DateTimeOriginalForMedia";
-const std::string TAG_ORIENTATION_STRING = "Orientation";
-const std::string TAG_ORIENTATION_INT = "OrientationInt";
-const std::map<ExifTag, std::string> TAG_MAP = {
-    { ExifTag::EXIF_TAG_BITS_PER_SAMPLE, "BitsPerSample" },
-    { ExifTag::EXIF_TAG_ORIENTATION, TAG_ORIENTATION_STRING },
-    { ExifTag::EXIF_TAG_IMAGE_LENGTH, "ImageLength" },
-    { ExifTag::EXIF_TAG_IMAGE_WIDTH, "ImageWidth" },
-    { ExifTag::EXIF_TAG_GPS_LATITUDE, "GPSLatitude" },
-    { ExifTag::EXIF_TAG_GPS_LONGITUDE, "GPSLongitude" },
-    { ExifTag::EXIF_TAG_GPS_LATITUDE_REF, "GPSLatitudeRef" },
-    { ExifTag::EXIF_TAG_GPS_LONGITUDE_REF, "GPSLongitudeRef" },
-    { ExifTag::EXIF_TAG_DATE_TIME_ORIGINAL, DATE_TIME_ORIGINAL },
-    { ExifTag::EXIF_TAG_EXPOSURE_TIME, "ExposureTime" },
-    { ExifTag::EXIF_TAG_FNUMBER, "FNumber" },
-    { ExifTag::EXIF_TAG_ISO_SPEED_RATINGS, "ISOSpeedRatings" },
-    { ExifTag::EXIF_TAG_SCENE_TYPE, "SceneType" },
-    { ExifTag::EXIF_TAG_COMPRESSED_BITS_PER_PIXEL, "CompressedBitsPerPixel" },
-    { ExifTag::EXIF_TAG_DATE_TIME, "DateTime" },
-    { ExifTag::EXIF_TAG_GPS_TIME_STAMP, "GPSTimeStamp" },
-    { ExifTag::EXIF_TAG_GPS_DATE_STAMP, "GPSDateStamp" },
-    { ExifTag::EXIF_TAG_IMAGE_DESCRIPTION, "ImageDescription" },
-    { ExifTag::EXIF_TAG_MAKE, "Make" },
-    { ExifTag::EXIF_TAG_MODEL, "Model" },
-    { ExifTag::EXIF_TAG_JPEG_PROC, "PhotoMode" },
-    { ExifTag::EXIF_TAG_SENSITIVITY_TYPE, "SensitivityType" },
-    { ExifTag::EXIF_TAG_STANDARD_OUTPUT_SENSITIVITY, "StandardOutputSensitivity" },
-    { ExifTag::EXIF_TAG_RECOMMENDED_EXPOSURE_INDEX, "RecommendedExposureIndex" },
-    { ExifTag::EXIF_TAG_ISO_SPEED, "ISOSpeedRatings" },
-    { ExifTag::EXIF_TAG_APERTURE_VALUE, "ApertureValue" },
-    { ExifTag::EXIF_TAG_EXPOSURE_BIAS_VALUE, "ExposureBiasValue" },
-    { ExifTag::EXIF_TAG_METERING_MODE, "MeteringMode" },
-    { ExifTag::EXIF_TAG_LIGHT_SOURCE, "LightSource" },
-    { ExifTag::EXIF_TAG_FLASH, "Flash" },
-    { ExifTag::EXIF_TAG_FOCAL_LENGTH, "FocalLength" },
-    { ExifTag::EXIF_TAG_USER_COMMENT, "UserComment" },
-    { ExifTag::EXIF_TAG_PIXEL_X_DIMENSION, "PixelXDimension" },
-    { ExifTag::EXIF_TAG_PIXEL_Y_DIMENSION, "PixelYDimension" },
-    { ExifTag::EXIF_TAG_WHITE_BALANCE, "WhiteBalance" },
-    { ExifTag::EXIF_TAG_FOCAL_LENGTH_IN_35MM_FILM, "FocalLengthIn35mmFilm" },
-    { static_cast<ExifTag>(ExifMakerNote::HW_MNOTE_TAG_CAPTURE_MODE), "HwMnoteCaptureMode" },
-    { static_cast<ExifTag>(ExifMakerNote::HW_MNOTE_TAG_PHYSICAL_APERTURE), "HwMnotePhysicalAperture" },
+struct TagMapItem {
+    ExifTag tag;
+    const char* name;
+    TagMapItem(ExifTag t) : tag(t), name(nullptr) {}
+    constexpr TagMapItem(ExifTag t, const char* n) : tag(t), name(n) {}
+    constexpr bool operator<(const TagMapItem& other) const
+    {
+        return this->tag < other.tag;
+    }
 };
 
-const static std::map<ExifTag, std::string> TAG_MAKER_NOTE_MAP = {
-    { static_cast<ExifTag>(ExifMakerNote::HW_MNOTE_TAG_ROLL_ANGLE), "HwMnoteRollAngle" },
-    { static_cast<ExifTag>(ExifMakerNote::HW_MNOTE_TAG_PITCH_ANGLE), "HwMnotePitchAngle" },
-    { static_cast<ExifTag>(ExifMakerNote::HW_MNOTE_TAG_SCENE_FOOD_CONF), "HwMnoteSceneFoodConf" },
-    { static_cast<ExifTag>(ExifMakerNote::HW_MNOTE_TAG_SCENE_STAGE_CONF), "HwMnoteSceneStageConf" },
-    { static_cast<ExifTag>(ExifMakerNote::HW_MNOTE_TAG_SCENE_BLUE_SKY_CONF), "HwMnoteSceneBlueSkyConf" },
-    { static_cast<ExifTag>(ExifMakerNote::HW_MNOTE_TAG_SCENE_GREEN_PLANT_CONF), "HwMnoteSceneGreenPlantConf" },
-    { static_cast<ExifTag>(ExifMakerNote::HW_MNOTE_TAG_SCENE_BEACH_CONF), "HwMnoteSceneBeachConf" },
-    { static_cast<ExifTag>(ExifMakerNote::HW_MNOTE_TAG_SCENE_SNOW_CONF), "HwMnoteSceneSnowConf" },
-    { static_cast<ExifTag>(ExifMakerNote::HW_MNOTE_TAG_SCENE_SUNSET_CONF), "HwMnoteSceneSunsetConf" },
-    { static_cast<ExifTag>(ExifMakerNote::HW_MNOTE_TAG_SCENE_FLOWERS_CONF), "HwMnoteSceneFlowersConf" },
-    { static_cast<ExifTag>(ExifMakerNote::HW_MNOTE_TAG_SCENE_NIGHT_CONF), "HwMnoteSceneNightConf" },
-    { static_cast<ExifTag>(ExifMakerNote::HW_MNOTE_TAG_SCENE_TEXT_CONF), "HwMnoteSceneTextConf" },
-    { static_cast<ExifTag>(ExifMakerNote::HW_MNOTE_TAG_FACE_COUNT), "HwMnoteFaceCount" },
-    { static_cast<ExifTag>(ExifMakerNote::HW_MNOTE_TAG_FOCUS_MODE), "HwMnoteFocusMode" },
+constexpr auto TAG_MAP = keels::utils::make_constexpr_sorted_array<TagMapItem>(
+    TagMapItem(ExifTag::EXIF_TAG_BITS_PER_SAMPLE, "BitsPerSample"),
+    TagMapItem(ExifTag::EXIF_TAG_ORIENTATION, TAG_ORIENTATION_STRING),
+    TagMapItem(ExifTag::EXIF_TAG_IMAGE_LENGTH, "ImageLength"), TagMapItem(ExifTag::EXIF_TAG_IMAGE_WIDTH, "ImageWidth"),
+    TagMapItem(ExifTag::EXIF_TAG_GPS_LATITUDE, "GPSLatitude"),
+    TagMapItem(ExifTag::EXIF_TAG_GPS_LONGITUDE, "GPSLongitude"),
+    TagMapItem(ExifTag::EXIF_TAG_GPS_LATITUDE_REF, "GPSLatitudeRef"),
+    TagMapItem(ExifTag::EXIF_TAG_GPS_LONGITUDE_REF, "GPSLongitudeRef"),
+    TagMapItem(ExifTag::EXIF_TAG_DATE_TIME_ORIGINAL, DATE_TIME_ORIGINAL),
+    TagMapItem(ExifTag::EXIF_TAG_EXPOSURE_TIME, "ExposureTime"), TagMapItem(ExifTag::EXIF_TAG_FNUMBER, "FNumber"),
+    TagMapItem(ExifTag::EXIF_TAG_ISO_SPEED_RATINGS, "ISOSpeedRatings"),
+    TagMapItem(ExifTag::EXIF_TAG_SCENE_TYPE, "SceneType"),
+    TagMapItem(ExifTag::EXIF_TAG_COMPRESSED_BITS_PER_PIXEL, "CompressedBitsPerPixel"),
+    TagMapItem(ExifTag::EXIF_TAG_DATE_TIME, "DateTime"), TagMapItem(ExifTag::EXIF_TAG_GPS_TIME_STAMP, "GPSTimeStamp"),
+    TagMapItem(ExifTag::EXIF_TAG_GPS_DATE_STAMP, "GPSDateStamp"),
+    TagMapItem(ExifTag::EXIF_TAG_IMAGE_DESCRIPTION, "ImageDescription"), TagMapItem(ExifTag::EXIF_TAG_MAKE, "Make"),
+    TagMapItem(ExifTag::EXIF_TAG_MODEL, "Model"), TagMapItem(ExifTag::EXIF_TAG_JPEG_PROC, "PhotoMode"),
+    TagMapItem(ExifTag::EXIF_TAG_SENSITIVITY_TYPE, "SensitivityType"),
+    TagMapItem(ExifTag::EXIF_TAG_STANDARD_OUTPUT_SENSITIVITY, "StandardOutputSensitivity"),
+    TagMapItem(ExifTag::EXIF_TAG_RECOMMENDED_EXPOSURE_INDEX, "RecommendedExposureIndex"),
+    TagMapItem(ExifTag::EXIF_TAG_ISO_SPEED, "ISOSpeedRatings"),
+    TagMapItem(ExifTag::EXIF_TAG_APERTURE_VALUE, "ApertureValue"),
+    TagMapItem(ExifTag::EXIF_TAG_EXPOSURE_BIAS_VALUE, "ExposureBiasValue"),
+    TagMapItem(ExifTag::EXIF_TAG_METERING_MODE, "MeteringMode"),
+    TagMapItem(ExifTag::EXIF_TAG_LIGHT_SOURCE, "LightSource"), TagMapItem(ExifTag::EXIF_TAG_FLASH, "Flash"),
+    TagMapItem(ExifTag::EXIF_TAG_FOCAL_LENGTH, "FocalLength"),
+    TagMapItem(ExifTag::EXIF_TAG_USER_COMMENT, "UserComment"),
+    TagMapItem(ExifTag::EXIF_TAG_PIXEL_X_DIMENSION, "PixelXDimension"),
+    TagMapItem(ExifTag::EXIF_TAG_PIXEL_Y_DIMENSION, "PixelYDimension"),
+    TagMapItem(ExifTag::EXIF_TAG_WHITE_BALANCE, "WhiteBalance"),
+    TagMapItem(ExifTag::EXIF_TAG_FOCAL_LENGTH_IN_35MM_FILM, "FocalLengthIn35mmFilm"),
+    TagMapItem(static_cast<ExifTag>(ExifMakerNote::HW_MNOTE_TAG_CAPTURE_MODE), "HwMnoteCaptureMode"),
+    TagMapItem(static_cast<ExifTag>(ExifMakerNote::HW_MNOTE_TAG_PHYSICAL_APERTURE), "HwMnotePhysicalAperture"));
+
+struct TagMakerNoteMapItem {
+    ExifTag tag;
+    const char* name;
+    constexpr TagMakerNoteMapItem(ExifTag t, const char* n) : tag(t), name(n) {}
+    constexpr bool operator<(const TagMakerNoteMapItem& other) const
+    {
+        return this->tag < other.tag;
+    }
 };
 
-static const std::map<std::string, uint32_t> ORIENTATION_INT_MAP = {
-    { "Top-left", 0 },
-    { "Bottom-right", 180 },
-    { "Right-top", 90 },
-    { "Left-bottom", 270 },
+constexpr auto TAG_MAKER_NOTE_MAP = keels::utils::make_constexpr_sorted_array<TagMakerNoteMapItem>(
+    TagMakerNoteMapItem(static_cast<ExifTag>(ExifMakerNote::HW_MNOTE_TAG_ROLL_ANGLE), "HwMnoteRollAngle"),
+    TagMakerNoteMapItem(static_cast<ExifTag>(ExifMakerNote::HW_MNOTE_TAG_PITCH_ANGLE), "HwMnotePitchAngle"),
+    TagMakerNoteMapItem(static_cast<ExifTag>(ExifMakerNote::HW_MNOTE_TAG_SCENE_FOOD_CONF), "HwMnoteSceneFoodConf"),
+    TagMakerNoteMapItem(static_cast<ExifTag>(ExifMakerNote::HW_MNOTE_TAG_SCENE_STAGE_CONF), "HwMnoteSceneStageConf"),
+    TagMakerNoteMapItem(
+        static_cast<ExifTag>(ExifMakerNote::HW_MNOTE_TAG_SCENE_BLUE_SKY_CONF), "HwMnoteSceneBlueSkyConf"),
+    TagMakerNoteMapItem(
+        static_cast<ExifTag>(ExifMakerNote::HW_MNOTE_TAG_SCENE_GREEN_PLANT_CONF), "HwMnoteSceneGreenPlantConf"),
+    TagMakerNoteMapItem(static_cast<ExifTag>(ExifMakerNote::HW_MNOTE_TAG_SCENE_BEACH_CONF), "HwMnoteSceneBeachConf"),
+    TagMakerNoteMapItem(static_cast<ExifTag>(ExifMakerNote::HW_MNOTE_TAG_SCENE_SNOW_CONF), "HwMnoteSceneSnowConf"),
+    TagMakerNoteMapItem(static_cast<ExifTag>(ExifMakerNote::HW_MNOTE_TAG_SCENE_SUNSET_CONF), "HwMnoteSceneSunsetConf"),
+    TagMakerNoteMapItem(
+        static_cast<ExifTag>(ExifMakerNote::HW_MNOTE_TAG_SCENE_FLOWERS_CONF), "HwMnoteSceneFlowersConf"),
+    TagMakerNoteMapItem(static_cast<ExifTag>(ExifMakerNote::HW_MNOTE_TAG_SCENE_NIGHT_CONF), "HwMnoteSceneNightConf"),
+    TagMakerNoteMapItem(static_cast<ExifTag>(ExifMakerNote::HW_MNOTE_TAG_SCENE_TEXT_CONF), "HwMnoteSceneTextConf"),
+    TagMakerNoteMapItem(static_cast<ExifTag>(ExifMakerNote::HW_MNOTE_TAG_FACE_COUNT), "HwMnoteFaceCount"),
+    TagMakerNoteMapItem(static_cast<ExifTag>(ExifMakerNote::HW_MNOTE_TAG_FOCUS_MODE), "HwMnoteFocusMode"));
+
+struct OrientationIntMapItem {
+    const char* orientation;
+    uint32_t value;
+    OrientationIntMapItem(const char* o) : orientation(o), value(0) {}
+    constexpr OrientationIntMapItem(const char* o, uint32_t v) : orientation(o), value(v) {}
+    constexpr bool operator<(const OrientationIntMapItem& other) const
+    {
+        return keels::utils::constexpr_str_less(this->orientation, other.orientation);
+    }
 };
+
+constexpr auto ORIENTATION_INT_MAP = keels::utils::make_constexpr_sorted_array<OrientationIntMapItem>(
+    OrientationIntMapItem("Top-left", 0), OrientationIntMapItem("Bottom-right", 180),
+    OrientationIntMapItem("Right-top", 90), OrientationIntMapItem("Left-bottom", 270));
 
 EXIFInfo::EXIFInfo()
     : bitsPerSample_(DEFAULT_EXIF_VALUE), orientation_(DEFAULT_EXIF_VALUE), imageLength_(DEFAULT_EXIF_VALUE),
@@ -335,8 +381,8 @@ EXIFInfo::EXIFInfo()
       hwMnoteFocusMode_(DEFAULT_EXIF_VALUE), imageFileDirectory_(EXIF_IFD_COUNT), exifData_(nullptr),
       isExifDataParsed_(false)
 {
-    for (auto i = TAG_MAP.begin(); i != TAG_MAP.end(); i++) {
-        exifTags_.EnsureInsert(i->first, DEFAULT_EXIF_VALUE);
+    for (auto item : TAG_MAP) {
+        exifTags_.EnsureInsert(item.tag, DEFAULT_EXIF_VALUE);
     }
 }
 
@@ -352,12 +398,13 @@ EXIFInfo::~EXIFInfo()
 static void inline DumpTagsMap(SafeMap<ExifTag, std::string>& tags)
 {
     auto callbackIt = [](const ExifTag& key, std::string& value) {
-        if (TAG_MAP.count(key) == 0) {
+        TagMapItem tmp(key);
+        auto it = std::lower_bound(TAG_MAP.begin(), TAG_MAP.end(), tmp);
+        if (it == TAG_MAP.end() || it->tag != key) {
             IMAGE_LOGD("DumpTagsMap %{public}d.", key);
             return;
         }
-        std::string name = TAG_MAP.at(key);
-        IMAGE_LOGD("DumpTagsMap %{public}s(%{public}d).", name.c_str(), key);
+        IMAGE_LOGD("DumpTagsMap %{public}s(%{public}d).", it->name, key);
     };
     tags.Iterate(callbackIt);
 }
@@ -1934,11 +1981,14 @@ static uint32_t SpecialExifData(EXIFInfo* info, const std::string& name, std::st
         if (res != Media::SUCCESS) {
             return res;
         }
-        if (ORIENTATION_INT_MAP.count(orgValue) == 0) {
+        OrientationIntMapItem tmpVal(orgValue.c_str());
+        auto it = std::lower_bound(ORIENTATION_INT_MAP.begin(), ORIENTATION_INT_MAP.end(), tmpVal);
+
+        if (it == ORIENTATION_INT_MAP.end() || std::strcmp(it->orientation, tmpVal.orientation) != 0) {
             IMAGE_LOGD("SpecialExifData %{public}s not found %{public}s.", name.c_str(), orgValue.c_str());
             return Media::ERR_IMAGE_DECODE_EXIF_UNSUPPORT;
         }
-        value = std::to_string(ORIENTATION_INT_MAP.at(orgValue));
+        value = std::to_string(it->value);
         return res;
     }
     return Media::ERR_MEDIA_STATUS_ABNORMAL;
@@ -1946,14 +1996,14 @@ static uint32_t SpecialExifData(EXIFInfo* info, const std::string& name, std::st
 
 static bool GetExifTagByName(const std::string& name, ExifTag& tag)
 {
-    auto find_item = std::find_if(TAG_MAP.begin(), TAG_MAP.end(),
-        [name](const std::map<ExifTag, std::string>::value_type item) { return IsSameTextStr(item.second, name); });
+    auto find_item = std::find_if(
+        TAG_MAP.begin(), TAG_MAP.end(), [name](const TagMapItem& item) { return IsSameTextStr(item.name, name); });
     auto find_maker_item = std::find_if(TAG_MAKER_NOTE_MAP.begin(), TAG_MAKER_NOTE_MAP.end(),
-        [name](const std::map<ExifTag, std::string>::value_type item) { return IsSameTextStr(item.second, name); });
+        [name](const TagMakerNoteMapItem& item) { return IsSameTextStr(item.name, name); });
     if (find_item == TAG_MAP.end() && find_maker_item == TAG_MAKER_NOTE_MAP.end()) {
         return false;
     }
-    tag = find_item->first;
+    tag = find_item->tag;
     return true;
 }
 

@@ -17,6 +17,7 @@
 #define FRAMEWORKS_INNERKITSIMPL_ACCESSOR_INCLUDE_EXIF_METADATA_FORMATTER_H
 
 #include <map>
+#include <memory>
 #include <string>
 #include <vector>
 
@@ -37,7 +38,7 @@ public:
     static bool IsKeySupported(const std::string& keyName);
     static bool IsSensitiveInfo(const std::string& keyName);
 
-private:
+public:
     static int32_t ValidateValueRange(const std::string& keyName, const std::string& value);
     static void ConvertRangeValue(const std::string& keyName, std::string& value);
     static void ExtractValue(const std::string& keyName, std::string& value);
@@ -71,8 +72,7 @@ private:
     static std::string GetFractionFromStr(const std::string& decimal);
     static void DecimalRationalFormat(std::string& value);
     static void ConvertRationalFormat(std::string& value);
-    static std::multimap<std::string, ValueFormatDelegate>& GetValueFormatConvertConfig();
-    static std::map<std::string, std::tuple<const TagDetails*, const size_t>>& GetValueRangeValidateConfig();
+    static std::unique_ptr<std::multimap<std::string, ValueFormatDelegate>> valueFormatConvertConfig;
 };
 } // namespace Media
 } // namespace OHOS
