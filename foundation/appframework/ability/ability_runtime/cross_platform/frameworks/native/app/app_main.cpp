@@ -15,9 +15,7 @@
 
 #include "app_main.h"
 
-#include <memory>
 #include <string>
-#include <sys/prctl.h>
 
 #include "ability.h"
 #include "ability_delegator.h"
@@ -501,9 +499,9 @@ void AppMain::WarmUp()
         OHOS::Media::InitImageSourceformatAgentMap();
         OHOS::Media::InitExifMetadatFormatterValueFormatConvertConfig();
     });
-    OHOS::Ace::BackgroundTaskExecutor::GetInstance().PostTask([](){
-        OHOS::Rosen::StartRSRenderThread();
-    });
+//     OHOS::Ace::BackgroundTaskExecutor::GetInstance().PostTask([](){
+//         OHOS::Rosen::StartRSRenderThread();
+//     });
 }
 
 
