@@ -114,14 +114,16 @@ struct SelectorAdjustDirItem {
     HandleType handleType;
     SelectorAdjustPolicy policy;
     MoveDirection direction;
-    constexpr SelectorAdjustDirItem(HandleType h, SelectorAdjustPolicy s, MoveDirection d) : handleType(h), policy(s), direction(d) {}
+    constexpr SelectorAdjustDirItem(HandleType h, SelectorAdjustPolicy s, MoveDirection d)
+        : handleType(h), policy(s), direction(d)
+    {}
 };
 
 constexpr std::array<SelectorAdjustDirItem, 4> SELECTOR_ADJUST_DIR_MAP = {
-    SelectorAdjustDirItem( HandleType::FIRST, SelectorAdjustPolicy::INCLUDE,  MoveDirection::BACKWARD),
+    SelectorAdjustDirItem(HandleType::FIRST, SelectorAdjustPolicy::INCLUDE, MoveDirection::BACKWARD),
     SelectorAdjustDirItem(HandleType::FIRST, SelectorAdjustPolicy::EXCLUDE, MoveDirection::FORWARD),
     SelectorAdjustDirItem(HandleType::SECOND, SelectorAdjustPolicy::INCLUDE, MoveDirection::FORWARD),
-    SelectorAdjustDirItem( HandleType::SECOND, SelectorAdjustPolicy::EXCLUDE,  MoveDirection::BACKWARD)
+    SelectorAdjustDirItem(HandleType::SECOND, SelectorAdjustPolicy::EXCLUDE, MoveDirection::BACKWARD)
 };
 
 class RichEditorPattern : public TextPattern, public ScrollablePattern, public TextInputClient, public SpanWatcher {

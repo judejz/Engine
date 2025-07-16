@@ -39,7 +39,7 @@ void RosenSvgPainterInitFontType();
 namespace Media {
 void InitImageSourceformatAgentMap();
 void InitExifMetadatFormatterValueFormatConvertConfig();
-}
+} // namespace Media
 namespace Rosen {
 void StartRSRenderThread();
 };
@@ -492,18 +492,15 @@ void AppMain::ParseHspModuleJson(const std::string& moduleName)
 
 void AppMain::WarmUp()
 {
-    OHOS::Ace::BackgroundTaskExecutor::GetInstance().PostTask([](){
-        OHOS::Ace::RosenSvgPainterInitFontType();
-    });
-    OHOS::Ace::BackgroundTaskExecutor::GetInstance().PostTask([](){
+    OHOS::Ace::BackgroundTaskExecutor::GetInstance().PostTask([]() { OHOS::Ace::RosenSvgPainterInitFontType(); });
+    OHOS::Ace::BackgroundTaskExecutor::GetInstance().PostTask([]() {
         OHOS::Media::InitImageSourceformatAgentMap();
         OHOS::Media::InitExifMetadatFormatterValueFormatConvertConfig();
     });
-//     OHOS::Ace::BackgroundTaskExecutor::GetInstance().PostTask([](){
-//         OHOS::Rosen::StartRSRenderThread();
-//     });
+    //     OHOS::Ace::BackgroundTaskExecutor::GetInstance().PostTask([](){
+    //         OHOS::Rosen::StartRSRenderThread();
+    //     });
 }
-
 
 } // namespace Platform
 } // namespace AbilityRuntime

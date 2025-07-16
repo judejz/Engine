@@ -24,28 +24,28 @@
 namespace OHOS {
 namespace Media {
 struct TagDetails {
-    int64_t val_;       // Tag value
-    const char *label_;
+    int64_t val_; // Tag value
+    const char* label_;
 }; // struct TagDetails
 
-using ValueFormatDelegate = std::pair<std::function<int32_t (std::string&, const std::string&)>, std::string>;
+using ValueFormatDelegate = std::pair<std::function<int32_t(std::string&, const std::string&)>, std::string>;
 
 class ExifMetadatFormatter {
 public:
-    static std::pair<int32_t, std::string> Format(const std::string &keyName, const std::string &value);
-    static int32_t Validate(const std::string &keyName, const std::string &value);
-    static bool IsModifyAllowed(const std::string &keyName);
-    static bool IsKeySupported(const std::string &keyName);
-    static bool IsSensitiveInfo(const std::string &keyName);
+    static std::pair<int32_t, std::string> Format(const std::string& keyName, const std::string& value);
+    static int32_t Validate(const std::string& keyName, const std::string& value);
+    static bool IsModifyAllowed(const std::string& keyName);
+    static bool IsKeySupported(const std::string& keyName);
+    static bool IsSensitiveInfo(const std::string& keyName);
 
 public:
-    static int32_t ValidateValueRange(const std::string &keyName, const std::string &value);
-    static void ConvertRangeValue(const std::string &keyName, std::string &value);
-    static void ExtractValue(const std::string &keyName, std::string &value);
-    static int32_t ConvertValueFormat(const std::string &keyName, std::string &value);
-    static int32_t ValidateValueFormat(const std::string &keyName, const std::string &value);
-    static bool IsFormatValidationConfigExisting(const std::string &keyName);
-    static bool IsForbiddenValue(const std::string &value);
+    static int32_t ValidateValueRange(const std::string& keyName, const std::string& value);
+    static void ConvertRangeValue(const std::string& keyName, std::string& value);
+    static void ExtractValue(const std::string& keyName, std::string& value);
+    static int32_t ConvertValueFormat(const std::string& keyName, std::string& value);
+    static int32_t ValidateValueFormat(const std::string& keyName, const std::string& value);
+    static bool IsFormatValidationConfigExisting(const std::string& keyName);
+    static bool IsForbiddenValue(const std::string& value);
     static int Gcd(int a, int b)
     {
         if (b == 0) {
@@ -53,25 +53,25 @@ public:
         }
         return Gcd(b, a % b);
     }
-    static bool IsValidValue(const TagDetails *array, const size_t &size, const int64_t &key);
-    static bool ValidRegex(const std::string &value, const std::string &regex);
-    static bool ValidRegexWithComma(std::string &value, const std::string &regex);
-    static bool ValidRegexWithRationalFormat(std::string &value, const std::string &regex);
-    static bool ValidRegexWithCommaRationalFormat(std::string &value, const std::string &regex);
-    static bool ValidRegexWithColonRationalFormat(std::string &value, const std::string &regex);
-    static bool ValidRegexWithDot(std::string &value, const std::string &regex);
-    static bool ValidRegxWithCommaDecimalRationalFormat(std::string &value, const std::string &regex);
-    static bool ValidRegexWithVersionFormat(std::string &value, const std::string &regex);
-    static bool ValidRegxAndConvertRationalFormat(std::string &value, const std::string &regex);
-    static bool ValidRegexWithDecimalRationalFormat(std::string &value, const std::string &regex);
-    static bool ValidRegexWithGpsOneRationalFormat(std::string &value, const std::string &regex);
-    static bool ValidRegexWithChannelFormat(std::string &value, const std::string &regex);
-    static void ReplaceAsSpace(std::string &value, const std::string &regex);
-    static void ReplaceAsContent(std::string &value, const std::string &regex, const std::string &content);
-    static void RationalFormat(std::string &value);
-    static std::string GetFractionFromStr(const std::string &decimal);
-    static void DecimalRationalFormat(std::string &value);
-    static void ConvertRationalFormat(std::string &value);
+    static bool IsValidValue(const TagDetails* array, const size_t& size, const int64_t& key);
+    static bool ValidRegex(const std::string& value, const std::string& regex);
+    static bool ValidRegexWithComma(std::string& value, const std::string& regex);
+    static bool ValidRegexWithRationalFormat(std::string& value, const std::string& regex);
+    static bool ValidRegexWithCommaRationalFormat(std::string& value, const std::string& regex);
+    static bool ValidRegexWithColonRationalFormat(std::string& value, const std::string& regex);
+    static bool ValidRegexWithDot(std::string& value, const std::string& regex);
+    static bool ValidRegxWithCommaDecimalRationalFormat(std::string& value, const std::string& regex);
+    static bool ValidRegexWithVersionFormat(std::string& value, const std::string& regex);
+    static bool ValidRegxAndConvertRationalFormat(std::string& value, const std::string& regex);
+    static bool ValidRegexWithDecimalRationalFormat(std::string& value, const std::string& regex);
+    static bool ValidRegexWithGpsOneRationalFormat(std::string& value, const std::string& regex);
+    static bool ValidRegexWithChannelFormat(std::string& value, const std::string& regex);
+    static void ReplaceAsSpace(std::string& value, const std::string& regex);
+    static void ReplaceAsContent(std::string& value, const std::string& regex, const std::string& content);
+    static void RationalFormat(std::string& value);
+    static std::string GetFractionFromStr(const std::string& decimal);
+    static void DecimalRationalFormat(std::string& value);
+    static void ConvertRationalFormat(std::string& value);
     static std::unique_ptr<std::multimap<std::string, ValueFormatDelegate>> valueFormatConvertConfig;
 };
 } // namespace Media

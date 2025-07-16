@@ -193,7 +193,6 @@ enum class RSPropertyUnit : int16_t {
 
 const std::string RS_MODIFIER_TYPE_TO_STRING(const RSModifierType type);
 
-
 } // namespace Rosen
 } // namespace OHOS
 

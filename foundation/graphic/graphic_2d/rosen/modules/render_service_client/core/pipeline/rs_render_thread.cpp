@@ -164,13 +164,14 @@ RSRenderThread::~RSRenderThread()
 #endif
 }
 
-void  StartRSRenderThread() {
+void StartRSRenderThread()
+{
     RSRenderThread::Instance().Start();
 }
 
 void RSRenderThread::Start()
 {
-    if(running_.load()) {
+    if (running_.load()) {
         return;
     }
     ROSEN_LOGD("RSRenderThread start.");

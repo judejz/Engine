@@ -32,35 +32,60 @@ namespace OHOS {
 #ifdef __cplusplus
 namespace {
 
-inline std::string GSErrorStrs(GSError err) {
-    switch(err){
-        case GSERROR_OK: return "<200 ok>" ;
-        case GSERROR_INVALID_ARGUMENTS: return "<400 invalid arguments>" ;
-        case GSERROR_NO_PERMISSION: return "<403 no permission>" ;
-        case GSERROR_CONNOT_CONNECT_SAMGR: return "<404 connot connect to samgr>" ;
-        case GSERROR_CONNOT_CONNECT_SERVER: return "<404 connot connect to server>" ;
-        case GSERROR_CONNOT_CONNECT_WESTON: return "<404 connot connect to weston>" ;
-        case GSERROR_NO_BUFFER: return "<406 no buffer>" ;
-        case GSERROR_NO_ENTRY: return "<406 no entry>" ;
-        case GSERROR_OUT_OF_RANGE: return "<406 out of range>" ;
-        case GSERROR_NO_SCREEN: return "<406 no screen>" ;
-        case GSERROR_INVALID_OPERATING: return "<412 invalid operating>" ;
-        case GSERROR_NO_CONSUMER: return "<412 no consumer>" ;
-        case GSERROR_NOT_INIT: return "<412 not init>" ;
-        case GSERROR_TYPE_ERROR: return "<412 type error>" ;
-        case GSERROR_API_FAILED: return "<500 api call failed>" ;
-        case GSERROR_INTERNAL: return "<500 internal error>" ;
-        case GSERROR_NO_MEM: return "<500 no memory>" ;
-        case GSERROR_PROXY_NOT_INCLUDE: return "<500 proxy not include>" ;
-        case GSERROR_SERVER_ERROR: return "<500 server occur error>" ;
-        case GSERROR_ANIMATION_RUNNING: return "<500 animation is running>" ;
-        case GSERROR_NOT_IMPLEMENT: return "<501 not implement>" ;
-        case GSERROR_NOT_SUPPORT: return "<501 not support>" ;
-        case GSERROR_BINDER: return "<504 binder occur error>" ;
-        default: return "<GSError error index out of range>";
+inline std::string GSErrorStrs(GSError err)
+{
+    switch (err) {
+        case GSERROR_OK:
+            return "<200 ok>";
+        case GSERROR_INVALID_ARGUMENTS:
+            return "<400 invalid arguments>";
+        case GSERROR_NO_PERMISSION:
+            return "<403 no permission>";
+        case GSERROR_CONNOT_CONNECT_SAMGR:
+            return "<404 connot connect to samgr>";
+        case GSERROR_CONNOT_CONNECT_SERVER:
+            return "<404 connot connect to server>";
+        case GSERROR_CONNOT_CONNECT_WESTON:
+            return "<404 connot connect to weston>";
+        case GSERROR_NO_BUFFER:
+            return "<406 no buffer>";
+        case GSERROR_NO_ENTRY:
+            return "<406 no entry>";
+        case GSERROR_OUT_OF_RANGE:
+            return "<406 out of range>";
+        case GSERROR_NO_SCREEN:
+            return "<406 no screen>";
+        case GSERROR_INVALID_OPERATING:
+            return "<412 invalid operating>";
+        case GSERROR_NO_CONSUMER:
+            return "<412 no consumer>";
+        case GSERROR_NOT_INIT:
+            return "<412 not init>";
+        case GSERROR_TYPE_ERROR:
+            return "<412 type error>";
+        case GSERROR_API_FAILED:
+            return "<500 api call failed>";
+        case GSERROR_INTERNAL:
+            return "<500 internal error>";
+        case GSERROR_NO_MEM:
+            return "<500 no memory>";
+        case GSERROR_PROXY_NOT_INCLUDE:
+            return "<500 proxy not include>";
+        case GSERROR_SERVER_ERROR:
+            return "<500 server occur error>";
+        case GSERROR_ANIMATION_RUNNING:
+            return "<500 animation is running>";
+        case GSERROR_NOT_IMPLEMENT:
+            return "<501 not implement>";
+        case GSERROR_NOT_SUPPORT:
+            return "<501 not support>";
+        case GSERROR_BINDER:
+            return "<504 binder occur error>";
+        default:
+            return "<GSError error index out of range>";
     }
 };
-}
+} // namespace
 
 inline std::string LowErrorStrSpecial(GSError err)
 {
