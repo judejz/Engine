@@ -45,18 +45,18 @@
 
 namespace OHOS {
 namespace Media {
-const auto KEY_SIZE = 2;
-const auto TAG_VALUE_SIZE = 1024;
-const auto EXIF_HEAD_SIZE = 6;
-const static std::string DEFAULT_EXIF_VALUE = "default_exif_value";
-const static std::string HW_CAPTURE_MODE = "HwMnoteCaptureMode";
+constexpr auto KEY_SIZE = 2;
+constexpr auto TAG_VALUE_SIZE = 1024;
+constexpr auto EXIF_HEAD_SIZE = 6;
+constexpr auto DEFAULT_EXIF_VALUE = "default_exif_value";
+constexpr auto HW_CAPTURE_MODE = "HwMnoteCaptureMode";
 const std::set<std::string_view> HW_SPECIAL_KEYS = {
     "MovingPhotoId",
     "MovingPhotoVersion",
     "MicroVideoPresentationTimestampUS",
     "HwUnknow",
 };
-const unsigned char INIT_HW_DATA[] = { 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x48, 0x55, 0x41, 0x57, 0x45, 0x49, 0x00,
+constexpr unsigned char INIT_HW_DATA[] = { 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x48, 0x55, 0x41, 0x57, 0x45, 0x49, 0x00,
     0x00, 0x4D, 0x4D, 0x00, 0x2A, 0x00, 0x00, 0x00, 0x08, 0x00, 0x01, 0x02, 0x00, 0x00, 0x04, 0x00, 0x00, 0x00, 0x01,
     0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00 };
 

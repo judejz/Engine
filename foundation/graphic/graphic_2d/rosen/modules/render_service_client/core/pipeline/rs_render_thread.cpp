@@ -83,14 +83,6 @@ static void SystemCallSetThreadName(const std::string& name)
 
 namespace OHOS {
 
-namespace Ace {
-void RosenSvgPainterInitFontType();
-}
-
-namespace Media {
-void InitImageSourceformatAgentMap();
-}
-
 namespace Rosen {
 namespace {
 static constexpr uint64_t REFRESH_PERIOD = 16666667;
@@ -172,8 +164,16 @@ RSRenderThread::~RSRenderThread()
 #endif
 }
 
+void StartRSRenderThread()
+{
+    RSRenderThread::Instance().Start();
+}
+
 void RSRenderThread::Start()
 {
+    if (running_.load()) {
+        return;
+    }
     ROSEN_LOGD("RSRenderThread start.");
     running_.store(true);
     std::unique_lock<std::mutex> cmdLock(rtMutex_);
@@ -293,15 +293,8 @@ void RSRenderThread::CreateAndInitRenderContextIfNeed()
 #endif
 }
 
-void InitGlbalVars()
-{
-    OHOS::Ace::RosenSvgPainterInitFontType();
-    OHOS::Media::InitImageSourceformatAgentMap();
-}
-
 void RSRenderThread::RenderLoop()
 {
-    auto warup = std::make_unique<std::thread>(InitGlbalVars);
     SystemCallSetThreadName("RSRenderThread");
 
 #ifdef OHOS_RSS_CLIENT

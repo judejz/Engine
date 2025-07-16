@@ -33,10 +33,10 @@ constexpr const char* INSTALL_FILE_SUFFIX = ".hap";
 constexpr const char* INSTALL_SHARED_FILE_SUFFIX = ".hsp";
 constexpr const char* QUICK_FIX_FILE_SUFFIX = ".hqf";
 constexpr const char* PROFILE_FILE_PREFIX = "$profile:";
-const std::string PATH_SEPARATOR = "/";
+constexpr const char* PATH_SEPARATOR = "/";
 constexpr const char* FILE_UNDERLINE = "_";
 constexpr const char* ILLEGAL_PATH_FIELD = "../";
-const char FILE_SEPARATOR_CHAR = '/';
+constexpr char FILE_SEPARATOR_CHAR = '/';
 constexpr const char* CURRENT_DEVICE_ID = "PHONE-001";
 constexpr const char* BUNDLE_DATA_BASE_FILE = "/data/bundlemgr/bmsdb.json";
 constexpr const char* SYSTEM_APP_SCAN_PATH = "/system/app";
@@ -70,8 +70,8 @@ constexpr const char* QUICK_FIX_PATH = "quick_fix";
 constexpr const char* DEVICE_TYPE_OF_DEFAULT = "default";
 constexpr const char* DEVICE_TYPE_OF_PHONE = "phone";
 constexpr const char* BUNDLE_ASAN_LOG_DIR = "/data/local/app-logs";
-const std::vector<std::string> BUNDLE_EL = { "el1", "el2" };
-const std::vector<std::string> BUNDLE_DATA_DIR = { "/cache", "/files", "/temp", "/preferences", "/haps" };
+// const std::vector<std::string> BUNDLE_EL = { "el1", "el2" };
+// const std::vector<std::string> BUNDLE_DATA_DIR = { "/cache", "/files", "/temp", "/preferences", "/haps" };
 
 constexpr const char* BMS_SERVICE_NAME = "BundleMgrService";
 constexpr const char* QUICK_FIX_MGR = "QuickFixMgr";
@@ -106,18 +106,18 @@ constexpr const char* ARM_EABI_V7A = "armeabi-v7a";
 constexpr const char* ARM64_V8A = "arm64-v8a";
 constexpr const char* X86 = "x86";
 constexpr const char* X86_64 = "x86_64";
-const std::string LIBS = "libs/";
-const std::string AN = "an/";
-const std::string AP = "ap/";
+constexpr const char* LIBS = "libs/";
+constexpr const char* AN = "an/";
+constexpr const char* AP = "ap/";
 constexpr const char* LIBS_ARM_EABI_V7A = "libs/armeabi-v7a/";
 constexpr const char* ARM = "arm";
-const std::map<std::string, std::string> ABI_MAP = {
-    { ARM_EABI, "arm" },
-    { ARM_EABI_V7A, "arm" },
-    { ARM64_V8A, "arm64" },
-    { X86, "x86" },
-    { X86_64, "x86_64" },
-};
+// const std::map<std::string, std::string> ABI_MAP = {
+//     { ARM_EABI, "arm" },
+//     { ARM_EABI_V7A, "arm" },
+//     { ARM64_V8A, "arm64" },
+//     { X86, "x86" },
+//     { X86_64, "x86_64" },
+// };
 constexpr const char* SO_SUFFIX = ".so";
 constexpr const char* AN_SUFFIX = ".an";
 constexpr const char* AI_SUFFIX = ".ai";

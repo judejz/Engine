@@ -2990,9 +2990,12 @@ bool RichEditorPattern::AdjustSelectorForSymbol(int32_t& index, HandleType handl
     auto spanStart = spanItem->rangeStart;
     auto spanEnd = spanItem->position;
     if (spanItem->unicode != 0 && spanItem->Contains(index)) {
-        auto it = SELECTOR_ADJUST_DIR_MAP.find({ handleType, policy });
-        index = (it->second == MoveDirection::BACKWARD) ? spanStart : spanEnd;
-        return true;
+        for (auto& item : SELECTOR_ADJUST_DIR_MAP) {
+            if (item.handleType == handleType && item.policy == policy) {
+                index = (item.direction == MoveDirection::BACKWARD) ? spanStart : spanEnd;
+                return true;
+            }
+        }
     }
     return false;
 }
