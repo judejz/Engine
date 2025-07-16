@@ -501,9 +501,9 @@ void AppMain::WarmUp()
         OHOS::Media::InitImageSourceformatAgentMap();
         OHOS::Media::InitExifMetadatFormatterValueFormatConvertConfig();
     });
-    OHOS::Ace::BackgroundTaskExecutor::GetInstance().PostTask([](){
-        OHOS::Rosen::StartRSRenderThread();
-    });
+//     OHOS::Ace::BackgroundTaskExecutor::GetInstance().PostTask([](){
+//         OHOS::Rosen::StartRSRenderThread();
+//     });
 }
 
 
