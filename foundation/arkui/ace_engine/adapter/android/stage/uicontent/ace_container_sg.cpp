@@ -740,7 +740,7 @@ void AceContainerSG::InitThemeManager()
             themeManager->InitResource(resourceInfo);
             themeManager->LoadSystemTheme(resourceInfo.GetThemeId());
             themeManager->SetColorScheme(colorScheme);
-            themeManager->LoadResourceThemes();
+            // themeManager->LoadResourceThemes();
             aceView->SetBackgroundColor(themeManager->GetBackgroundColor());
         }
         if (colorScheme == ColorScheme::SCHEME_DARK) {

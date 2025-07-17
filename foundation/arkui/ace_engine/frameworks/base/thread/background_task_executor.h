@@ -19,12 +19,49 @@
 #include <condition_variable>
 #include <functional>
 #include <list>
+#include <memory>
 #include <mutex>
 #include <thread>
-
+#include <future>
+#include <atomic>
+#include "base/thread/task_executor.h"
 #include "base/utils/noncopyable.h"
 
 namespace OHOS::Ace {
+
+template<typename T>
+struct BackgroundTask {
+public:
+    BackgroundTask(BackgroundTask<T>&&)=delete;
+    BackgroundTask(const BackgroundTask<T>&)=delete;
+    BackgroundTask<T>& operator = (BackgroundTask<T>&&) = delete;
+    BackgroundTask<T>& operator = (const BackgroundTask<T>&) = delete;
+    BackgroundTask() = default;
+    BackgroundTask(std::function<T()> && task) {
+        setTask(std::move(task));
+    }
+    void setTask(std::function<T()> && task) {
+        bgtask_ = std::make_shared<std::packaged_task<T()>>(std::move(task));
+        val_ = bgtask_->get_future();
+    }
+    std::function<void()> getTask() const {
+        return [this](){
+            (*(this->bgtask_))();
+        };
+    }
+    std::unique_ptr<T>& getResultPtr() {
+        if(!flag_.load()) {
+            ptr_ = std::make_unique<T>(std::move(val_.get()));
+            flag_.store(true);
+        }
+        return ptr_;
+    }
+private:
+    std::shared_ptr<std::packaged_task<T()>> bgtask_;
+    std::atomic_bool flag_{false};
+    std::future<T> val_;
+    std::unique_ptr<T> ptr_;
+};
 
 enum class BgTaskPriority {
     DEFAULT,
@@ -41,6 +78,10 @@ public:
 
     bool PostTask(Task&& task, BgTaskPriority priority = BgTaskPriority::DEFAULT);
     bool PostTask(const Task& task, BgTaskPriority priority = BgTaskPriority::DEFAULT);
+    template<typename T>
+    bool PostTask(BackgroundTask<T> &bgtask, BgTaskPriority priority = BgTaskPriority::DEFAULT) {
+        return PostTask(bgtask.getTask(), priority);
+    }
 
     void TriggerGarbageCollection();
 
