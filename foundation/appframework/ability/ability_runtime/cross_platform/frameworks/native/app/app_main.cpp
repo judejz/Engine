@@ -33,9 +33,6 @@
 
 namespace OHOS {
 
-namespace Ace {
-void RosenSvgPainterInitFontType();
-}
 namespace Media {
 void InitImageSourceformatAgentMap();
 void InitExifMetadatFormatterValueFormatConvertConfig();
@@ -295,6 +292,7 @@ void AppMain::InitConfiguration(const std::string& jsonConfiguration)
 void AppMain::HandleDispatchOnCreate(const std::string& instanceName, const std::string& params)
 {
     HILOG_INFO("HandleDispatchOnCreate called, instanceName: %{public}s", instanceName.c_str());
+    OHOS::Rosen::StartRSRenderThread();
     if (application_ == nullptr) {
         HILOG_ERROR("application_ is nullptr");
         return;
@@ -492,14 +490,10 @@ void AppMain::ParseHspModuleJson(const std::string& moduleName)
 
 void AppMain::WarmUp()
 {
-    OHOS::Ace::BackgroundTaskExecutor::GetInstance().PostTask([]() { OHOS::Ace::RosenSvgPainterInitFontType(); });
     OHOS::Ace::BackgroundTaskExecutor::GetInstance().PostTask([]() {
         OHOS::Media::InitImageSourceformatAgentMap();
         OHOS::Media::InitExifMetadatFormatterValueFormatConvertConfig();
     });
-    //     OHOS::Ace::BackgroundTaskExecutor::GetInstance().PostTask([](){
-    //         OHOS::Rosen::StartRSRenderThread();
-    //     });
 }
 
 } // namespace Platform
