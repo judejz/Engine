@@ -22,6 +22,20 @@
 #include "bridge/cj_frontend/interfaces/cj_ffi/cj_macro.h"
 
 extern "C" {
+struct NativeTextShadows {
+    double radius;
+    double offsetX;
+    double offsetY;
+    uint32_t color;
+    bool isFilled;
+    int32_t type;
+};
+
+CJ_EXPORT VectorNativeTextShadows FFICJCreateVectorNativeTextShadows(int64_t size);
+CJ_EXPORT void FFICJVectorNativeTextShadowsSetElement(
+    VectorNativeTextShadows vec, int64_t index, NativeTextShadows textShadow);
+CJ_EXPORT void FFICJVectorNativeTextShadowsDelete(VectorNativeTextShadows vec);
+
 CJ_EXPORT void FfiOHOSAceFrameworkSpanCreate(const char* content);
 CJ_EXPORT void FfiOHOSAceFrameworkSpanSetFontSize(double fontSize, int32_t unit);
 CJ_EXPORT void FfiOHOSAceFrameworkSpanSetFontWeight(const char* fontWeight);
@@ -32,6 +46,14 @@ CJ_EXPORT void FfiOHOSAceFrameworkSpanSetLetterSpacing(double space, int32_t uni
 CJ_EXPORT void FfiOHOSAceFrameworkSpanSetTextCase(int32_t textCase);
 CJ_EXPORT void FfiOHOSAceFrameworkSpanSetDecoration(int32_t type, uint32_t color);
 CJ_EXPORT void FfiOHOSAceFrameworkSpanSetOnClick(void (*callback)(CJClickInfo clickInfo));
+
+CJ_EXPORT void FfiOHOSAceFrameworkSpanSetFont(
+    const char* family, double size, int32_t unit, const char* weight, int32_t style);
+CJ_EXPORT void FfiOHOSAceFrameworkSpanSetBaselineOffset(double offset, int32_t unit);
+CJ_EXPORT void FfiOHOSAceFrameworkSpanSetLineHeight(double height, int32_t unit);
+CJ_EXPORT void FfiOHOSAceFrameworkSpanSetTextShadow(VectorStrPtr vecContent);
+CJ_EXPORT void FfiOHOSAceFrameworkSpanSetTextBackgroundStyle(uint32_t color, double radius, int32_t unit);
+CJ_EXPORT void FfiOHOSAceFrameworkSpanSetTextBackgroundStyleBorder(uint32_t color, CBorderRadiuses radius);
 }
 
 #endif // OHOS_ACE_FRAMWORK_CJ_SPAN_FFI_H
