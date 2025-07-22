@@ -51,8 +51,10 @@ constexpr const char* FONT_TYPE_HWCHINESE = "/system/fonts/HwChinese-Medium.ttf"
 constexpr const char* FONT_TYPE_DROIDSANS = "/system/fonts/DroidSans.ttf";
 std::shared_ptr<RSTypeface> RosenSvgPainter::fontTypeChinese_ = nullptr;
 std::shared_ptr<RSTypeface> RosenSvgPainter::fontTypeNormal_ = nullptr;
-// RosenSvgPainter::fontTypeChinese_ = RSTypeface::MakeFromFile(FONT_TYPE_HWCHINESE);
-// RosenSvgPainter::fontTypeNormal_ = RSTypeface::MakeFromFile(FONT_TYPE_DROIDSANS);
+void RosenSvgPainterInitFontType() {
+    RosenSvgPainter::fontTypeChinese_ = RSTypeface::MakeFromFile(FONT_TYPE_HWCHINESE);
+    RosenSvgPainter::fontTypeNormal_ = RSTypeface::MakeFromFile(FONT_TYPE_DROIDSANS);
+}
 #else
 std::shared_ptr<RSTypeface> RosenSvgPainter::fontTypeChinese_;
 std::shared_ptr<RSTypeface> RosenSvgPainter::fontTypeNormal_;
