@@ -20,6 +20,12 @@
 
 #include "bridge/cj_frontend/interfaces/cj_ffi/cj_text_ffi.h"
 #include "bridge/cj_frontend/interfaces/cj_ffi/cj_macro.h"
+#include "bridge/cj_frontend/interfaces/cj_ffi/cj_text_clock_ffi.h"
+#include "bridge/cj_frontend/interfaces/cj_ffi/cj_image_span_ffi.h"
+
+using VectorDoubleHandle = void*;
+using VectorStrPtr = void*;
+using VectorNativeTextShadows = void*;
 
 extern "C" {
 struct NativeTextShadows {
