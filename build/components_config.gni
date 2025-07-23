@@ -40,6 +40,7 @@ panel_components_support = false
 partical_components_support = false
 patternlock_components_support = false
 picker_components_support = false
+platformview_components_support = false
 progress_components_support = false
 qrcode_components_support = false
 radio_components_support = false
@@ -162,6 +163,10 @@ if (defined(components_config.picker_components_support) &&
   components_config.picker_components_support == true) {
     picker_components_support = true
     dialog_components_support = true
+}
+if (defined(components_config.platformview_components_support) &&
+  components_config.platformview_components_support == true) {
+    platformview_components_support = true
 }
 if (defined(components_config.progress_components_support) &&
   components_config.progress_components_support == true) {
@@ -322,6 +327,9 @@ if (defined(patternlock_components_support) && patternlock_components_support ==
 }
 if (defined(picker_components_support) && picker_components_support == true) {
   defines += [ "PICKER_SUPPORTED" ]
+}
+if (defined(platformview_components_support) && platformview_components_support == true) {
+  defines += [ "PLATFORM_VIEW_SUPPORT" ]
 }
 if (defined(qrcode_components_support) && qrcode_components_support == true) {
   defines += [ "QRCODE_SUPPORTED" ]
