@@ -22,6 +22,7 @@
   "partical_components_support" : false,
   "patternlock_components_support" : false,
   "picker_components_support" : false,
+  "platformview_components_support" : true,
   "progress_components_support" : false,
   "qrcode_components_support" : false,
   "radio_components_support" : true,
