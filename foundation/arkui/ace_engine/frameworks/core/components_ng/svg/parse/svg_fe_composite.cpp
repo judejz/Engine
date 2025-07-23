@@ -19,6 +19,7 @@
 
 #include "base/utils/utils.h"
 #include "core/components/common/properties/blend_mode.h"
+#include "bridge/common/dom/dom_type.h"
 
 namespace OHOS::Ace::NG {
 namespace {

@@ -18,7 +18,6 @@
 #include <vector>
 
 #include "bridge/cj_frontend/interfaces/cj_ffi/utils.h"
-#include "bridge/declarative_frontend/view_stack_processor.h"
 #include "core/components/chart/chart_component.h"
 #ifdef DATAPANEL_SUPPORTED
 #include "core/components_ng/pattern/data_panel/data_panel_model_ng.h"

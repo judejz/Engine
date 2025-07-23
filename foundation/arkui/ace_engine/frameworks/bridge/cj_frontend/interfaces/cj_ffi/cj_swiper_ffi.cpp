@@ -20,6 +20,7 @@
 #include "bridge/cj_frontend/cppview/swiper_controller.h"
 #include "bridge/cj_frontend/cppview/view_abstract.h"
 #include "bridge/common/utils/utils.h"
+#include "core/components/swiper/swiper_component.h"
 #include "core/components/swiper/swiper_indicator_theme.h"
 #include "core/components_ng/pattern/scrollable/scrollable_properties.h"
 #include "core/components_ng/pattern/swiper/swiper_content_transition_proxy.h"
@@ -546,7 +547,7 @@ void FfiOHOSAceFrameworkSwiperOnAnimationStart(
     auto targetNode = AceType::WeakClaim(NG::ViewStackProcessor::GetInstance()->GetMainFrameNode());
     auto onAnimationStart = [node = targetNode, lambda](
                                 int32_t index, int32_t targetIndex, const AnimationCallbackInfo& info) {
-        PipelineContext::SetCallBackNode(node);
+        NG::PipelineContext::SetCallBackNode(node);
         auto currentOffset = info.currentOffset.has_value() ? info.currentOffset.value() : 0.0;
         auto targetOffset = info.targetOffset.has_value() ? info.targetOffset.value() : 0.0;
         auto velocity = info.velocity.has_value() ? info.velocity.value() : 0.0;
@@ -565,7 +566,7 @@ void FfiOHOSAceFrameworkSwiperOnAnimationEnd(void (*callback)(int32_t index, CJS
     auto lambda = CJLambda::Create(callback);
     auto targetNode = AceType::WeakClaim(NG::ViewStackProcessor::GetInstance()->GetMainFrameNode());
     auto onAnimationEnd = [node = targetNode, lambda](int32_t index, const AnimationCallbackInfo& info) {
-        PipelineContext::SetCallBackNode(node);
+        NG::PipelineContext::SetCallBackNode(node);
         auto currentOffset = info.currentOffset.has_value() ? info.currentOffset.value() : 0.0;
         auto targetOffset = info.targetOffset.has_value() ? info.targetOffset.value() : 0.0;
         auto velocity = info.velocity.has_value() ? info.velocity.value() : 0.0;
@@ -584,7 +585,7 @@ void FfiOHOSAceFrameworkSwiperOnGestureSwipe(void (*callback)(int32_t index, CJS
     auto lambda = CJLambda::Create(callback);
     auto targetNode = AceType::WeakClaim(NG::ViewStackProcessor::GetInstance()->GetMainFrameNode());
     auto onGestureSwipe = [node = targetNode, lambda](int32_t index, const AnimationCallbackInfo& info) {
-        PipelineContext::SetCallBackNode(node);
+        NG::PipelineContext::SetCallBackNode(node);
         auto currentOffset = info.currentOffset.has_value() ? info.currentOffset.value() : 0.0;
         auto targetOffset = info.targetOffset.has_value() ? info.targetOffset.value() : 0.0;
         auto velocity = info.velocity.has_value() ? info.velocity.value() : 0.0;

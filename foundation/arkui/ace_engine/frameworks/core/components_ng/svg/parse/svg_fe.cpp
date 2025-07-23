@@ -20,6 +20,7 @@
 #include "include/effects/SkImageFilters.h"
 
 #include "base/utils/utils.h"
+#include "bridge/common/dom/dom_type.h"
 
 namespace OHOS::Ace::NG {
 

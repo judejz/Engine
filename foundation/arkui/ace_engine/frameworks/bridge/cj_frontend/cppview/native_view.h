@@ -75,7 +75,6 @@ private:
  */
 class ACE_EXPORT NativeView : public ViewAbstract {
     DECL_TYPE(NativeView, ViewAbstract)
-    using UpdateFuncResult = std::tuple<int32_t, RefPtr<Component>, RefPtr<Component>>;
 
 public:
     explicit NativeView(sptr<RemoteView> cjView);

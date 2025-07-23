@@ -20,7 +20,6 @@
 
 #include "bridge/cj_frontend/interfaces/cj_ffi/cj_macro.h"
 #include "bridge/cj_frontend/interfaces/cj_ffi/cj_view_abstract_ffi.h"
-#include "core/components/checkable/checkable_component.h"
 
 extern "C" {
 struct FFiCheckboxGroupResult {

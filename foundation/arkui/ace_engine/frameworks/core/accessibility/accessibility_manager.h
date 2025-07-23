@@ -19,7 +19,6 @@
 #include "base/memory/ace_type.h"
 #include "core/accessibility/accessibility_node.h"
 #include "core/accessibility/accessibility_utils.h"
-#include "core/pipeline/base/base_composed_component.h"
 
 namespace OHOS::Accessibility {
 class AccessibilityElementInfo;
@@ -104,9 +103,6 @@ public:
     virtual void SetCardViewParams(const std::string& key, bool focus) = 0;
     virtual void SetSupportAction(uint32_t action, bool isEnable) = 0;
     virtual void ClearNodeRectInfo(RefPtr<AccessibilityNode>& node, bool isPopDialog) = 0;
-    virtual void AddComposedElement(const std::string& key, const RefPtr<ComposedElement>& node) = 0;
-    virtual void RemoveComposedElementById(const std::string& key) = 0;
-    virtual WeakPtr<ComposedElement> GetComposedElementFromPage(NodeId nodeId) = 0;
     virtual void TriggerVisibleChangeEvent() = 0;
     virtual void AddVisibleChangeNode(NodeId nodeId, double ratio, VisibleRatioCallback callback) = 0;
     virtual void RemoveVisibleChangeNode(NodeId nodeId) = 0;

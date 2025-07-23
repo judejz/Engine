@@ -18,19 +18,6 @@
 #include "base/utils/measure_util.h"
 
 namespace OHOS::Ace {
-RefPtr<RenderNode> RenderCustomPaint::Create()
-{
-    if (SystemProperties::GetRosenBackendEnabled()) {
-#ifdef ENABLE_ROSEN_BACKEND
-        return AceType::MakeRefPtr<RosenRenderCustomPaint>();
-#else
-        return nullptr;
-#endif
-    } else {
-        return nullptr;
-    }
-}
-
 double RenderCustomPaint::PaintMeasureText(const MeasureContext& context)
 {
     if (SystemProperties::GetRosenBackendEnabled()) {

@@ -35,12 +35,6 @@ public:
     ~AnimatableFloat() = default;
     using RenderNodeAnimationCallback = std::function<void()>;
 
-    void SetContextAndCallback(const WeakPtr<PipelineBase>& context, RenderNodeAnimationCallback&& callback)
-    {
-        context_ = context;
-        animationCallback_ = std::move(callback);
-    }
-
     float GetValue() const
     {
         return value_;

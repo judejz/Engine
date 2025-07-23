@@ -15,7 +15,6 @@
 
 #include "core/animation/animation_util.h"
 
-#include "bridge/common/dom/dom_node.h"
 #include "bridge/common/utils/utils.h"
 
 namespace OHOS::Ace {
@@ -114,21 +113,6 @@ AnimationOption AnimationUtil::CreateKeyboardAnimationOption(
     }
     option.SetCurve(curve);
     return option;
-}
-
-template<class T>
-void AnimationUtil::AddAnimatable(const T& value, double time, AnimatableType type)
-{
-    auto animatable = AceType::MakeRefPtr<AnimatableData<T>>(value);
-    animatable->SetTimePoint(time);
-    auto it = propAnimationMap_.find(type);
-    if (it == propAnimationMap_.end()) {
-        auto animation = AceType::MakeRefPtr<PropertyAnimation>(type);
-        animation->AddAnimatable(animatable);
-        propAnimationMap_.emplace(type, animation);
-        return;
-    }
-    it->second->AddAnimatable(animatable);
 }
 
 RefPtr<ThemeConstants> AnimationUtil::GetThemeConstants() const

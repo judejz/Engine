@@ -71,7 +71,6 @@ private:
     void ParseFillAttr(const WeakPtr<SvgNode>& weakSvgNode, const std::string& value);
     void ParseClassAttr(const WeakPtr<SvgNode>& weakSvgNode, const std::string& value);
     void ParseStyleAttr(const WeakPtr<SvgNode>& weakSvgNode, const std::string& value);
-    void SyncRSNode(const RefPtr<RenderNode>& renderNode);
 
     RefPtr<SvgContext> svgContext_;
     RefPtr<SvgNode> root_;
