@@ -331,7 +331,10 @@ template("ace_core_ng_source_set") {
         "$ace_root/frameworks/core/components_ng/pattern/qrcode:ace_core_components_qrcode_pattern_ng_$platform",
       ]
     }
-
+    defines += [ "PLATFORM_VIEW_SUPPORT" ]
+    deps += [
+      "$ace_root/frameworks/core/components_ng/pattern/platformview:ace_core_components_platformview_pattern_ng_$platform",
+    ]
     if (defined(config.enable_ability_component) &&
         config.enable_ability_component) {
       deps += [ "$ace_root/frameworks/core/components_ng/pattern/ability_component:ace_core_components_ability_component_pattern_ng_$platform" ]

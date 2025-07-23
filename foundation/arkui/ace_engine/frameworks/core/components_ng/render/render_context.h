@@ -168,9 +168,7 @@ public:
     enum class PatternType : int8_t {
         DEFAULT,
         VIDEO,
-#ifdef PLATFORM_VIEW_SUPPORTED
         PLATFORM_VIEW,
-#endif
     };
     struct ContextParam {
         ContextType type;
