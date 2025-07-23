@@ -17,7 +17,6 @@
 
 #include "base/geometry/axis.h"
 #include "base/utils/utils.h"
-#include "core/components/declaration/common/declaration_constants.h"
 #include "core/components_ng/pattern/menu/menu_layout_property.h"
 #include "core/components_ng/pattern/menu/menu_theme.h"
 #include "core/components_ng/property/measure_property.h"

@@ -35,7 +35,6 @@
 #include "adapter/ios/entrance/virtual_rs_window.h"
 
 namespace OHOS::Ace::Platform {
-using UIEnvCallback = std::function<void(const OHOS::Ace::RefPtr<OHOS::Ace::PipelineContext>& context)>;
 // AceContainerSG is the instance which has its own pipeline and thread models, it can contain multiple pages.
 class AceContainerSG : public Container, public JsMessageDispatcher {
     DECLARE_ACE_TYPE(AceContainerSG, Container, JsMessageDispatcher);

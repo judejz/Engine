@@ -1571,7 +1571,7 @@ void FFIOHOSAceFrameworkFocusOnTouch(bool isFocusOnTouch)
 bool FFIOHOSAceFrameworkRequestFocus(const char* inspectorKey)
 {
     bool result = false;
-    auto pipelineContext = PipelineContext::GetCurrentContext();
+    auto pipelineContext = NG::PipelineContext::GetCurrentContext();
     if (!pipelineContext) {
         LOGE("pipeline context is non-valid");
         return result;

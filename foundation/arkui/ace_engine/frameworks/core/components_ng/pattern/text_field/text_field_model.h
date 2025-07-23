@@ -28,7 +28,6 @@
 #include "base/utils/macros.h"
 #include "core/common/ime/text_input_action.h"
 #include "core/common/ime/text_input_type.h"
-#include "core/components/box/drag_drop_event.h"
 #include "core/components/common/properties/color.h"
 #include "core/components/common/properties/text_style.h"
 #include "core/components_ng/base/view_abstract_model_ng.h"

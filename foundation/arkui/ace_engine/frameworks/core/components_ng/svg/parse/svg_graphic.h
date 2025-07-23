@@ -19,7 +19,6 @@
 #include "include/core/SkMaskFilter.h"
 
 #include "base/utils/utils.h"
-#include "core/components/common/properties/decoration.h"
 #include "core/components_ng/render/drawing_forward.h"
 #ifndef USE_ROSEN_DRAWING
 #include "include/core/SkPaint.h"

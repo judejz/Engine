@@ -18,7 +18,6 @@
 
 #include <mutex>
 
-#include "bridge/declarative_frontend/view_stack_processor.h"
 #include "core/components/web/web_property.h"
 
 namespace OHOS::Ace {

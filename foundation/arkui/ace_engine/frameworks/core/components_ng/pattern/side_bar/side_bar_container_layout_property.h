@@ -19,7 +19,6 @@
 #include <string>
 
 #include "core/components/common/properties/color.h"
-#include "core/components/declaration/button/button_declaration.h"
 #include "core/components_ng/base/inspector_filter.h"
 #include "core/components_ng/layout/layout_property.h"
 #include "core/image/image_source_info.h"

@@ -23,6 +23,7 @@
 #include "core/components/text_overlay/text_overlay_theme.h"
 #include "core/components_ng/base/modifier.h"
 #include "core/components_ng/render/drawing.h"
+#include "core/pipeline_ng/pipeline_context.h"
 
 namespace OHOS::Ace::NG {
 namespace {

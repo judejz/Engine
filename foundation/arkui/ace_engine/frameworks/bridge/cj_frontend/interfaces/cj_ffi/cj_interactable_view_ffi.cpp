@@ -417,7 +417,7 @@ void FfiOHOSAceFrameworkInteractableViewOnDragStart(CJDragItemInfo (*callback)(C
     auto onDragStart = [ffiCallback, fnode = frameNode](
                            const RefPtr<DragEvent>& info, const std::string& extraParams) -> NG::DragDropBaseInfo {
         LOGD("extraParams: %{public}s", extraParams.c_str());
-        PipelineContext::SetCallBackNode(fnode);
+        NG::PipelineContext::SetCallBackNode(fnode);
         NG::DragDropBaseInfo itemInfo;
         CJDragInfo ffiDragInfo {};
         CJPosition cjPosition {};
@@ -445,7 +445,7 @@ void FfiOHOSAceFrameworkInteractableViewOnDragEnter(void (*callback)(CJDragInfo 
     auto ffiCallback = CJLambda::Create(callback);
     auto onDragEnter = [ffiCallback, fnode = frameNode](const RefPtr<DragEvent>& info, const std::string& extraParams) {
         LOGD("extraParams: %{public}s", extraParams.c_str());
-        PipelineContext::SetCallBackNode(fnode);
+        NG::PipelineContext::SetCallBackNode(fnode);
         NG::DragDropBaseInfo itemInfo;
         CJDragInfo ffiDragInfo {};
         CJPosition cjPosition {};
@@ -463,7 +463,7 @@ void FfiOHOSAceFrameworkInteractableViewOnDragMove(void (*callback)(CJDragInfo i
     auto ffiCallback = CJLambda::Create(callback);
     auto onDragMove = [ffiCallback, fnode = frameNode](const RefPtr<DragEvent>& info, const std::string& extraParams) {
         LOGD("extraParams: %{public}s", extraParams.c_str());
-        PipelineContext::SetCallBackNode(fnode);
+        NG::PipelineContext::SetCallBackNode(fnode);
         NG::DragDropBaseInfo itemInfo;
         CJDragInfo ffiDragInfo {};
         CJPosition cjPosition {};
@@ -481,7 +481,7 @@ void FfiOHOSAceFrameworkInteractableViewOnDragLeave(void (*callback)(CJDragInfo 
     auto ffiCallback = CJLambda::Create(callback);
     auto onDragLeave = [ffiCallback, fnode = frameNode](const RefPtr<DragEvent>& info, const std::string& extraParams) {
         LOGD("extraParams: %{public}s", extraParams.c_str());
-        PipelineContext::SetCallBackNode(fnode);
+        NG::PipelineContext::SetCallBackNode(fnode);
         NG::DragDropBaseInfo itemInfo;
         CJDragInfo ffiDragInfo {};
         CJPosition cjPosition {};
@@ -499,7 +499,7 @@ void FfiOHOSAceFrameworkInteractableViewOnDrop(void (*callback)(CJDragInfo info)
     auto ffiCallback = CJLambda::Create(callback);
     auto onDrop = [ffiCallback, fnode = frameNode](const RefPtr<DragEvent>& info, const std::string& extraParams) {
         LOGD("extraParams: %{public}s", extraParams.c_str());
-        PipelineContext::SetCallBackNode(fnode);
+        NG::PipelineContext::SetCallBackNode(fnode);
         NG::DragDropBaseInfo itemInfo;
         CJDragInfo ffiDragInfo {};
         CJPosition cjPosition {};
@@ -517,7 +517,7 @@ void FfiInteractableViewOnDragStart(CJDragItemInfo (*callback)(CJDragEvent event
     auto cjCallback = [func = CJLambda::Create(callback), node = frameNode](
                           const RefPtr<DragEvent>& info, const std::string& extraParams) -> NG::DragDropBaseInfo {
         NG::DragDropBaseInfo dragDropInfo;
-        PipelineContext::SetCallBackNode(node);
+        NG::PipelineContext::SetCallBackNode(node);
         CJDragEvent cjEvent { .evtPtr = new RefPtr<DragEvent>(info),
             .useCustomDropAnimation = info->IsUseCustomAnimation(),
             .dragBehavior = static_cast<int32_t>(info->GetDragBehavior()) };
@@ -654,7 +654,7 @@ void FfiInteractableViewOnDragEnter(void (*callback)(CJDragEvent event, const ch
     WeakPtr<NG::FrameNode> frameNode = AceType::WeakClaim(NG::ViewStackProcessor::GetInstance()->GetMainFrameNode());
     auto cjCallback = [func = CJLambda::Create(callback), node = frameNode](
                           const RefPtr<DragEvent>& info, const std::string& extraParams) {
-        PipelineContext::SetCallBackNode(node);
+        NG::PipelineContext::SetCallBackNode(node);
         CJDragEvent cjEvent { .evtPtr = new RefPtr<DragEvent>(info),
             .useCustomDropAnimation = info->IsUseCustomAnimation(),
             .dragBehavior = static_cast<int32_t>(info->GetDragBehavior()) };
@@ -668,7 +668,7 @@ void FfiInteractableViewOnDragMove(void (*callback)(CJDragEvent event, const cha
     WeakPtr<NG::FrameNode> frameNode = AceType::WeakClaim(NG::ViewStackProcessor::GetInstance()->GetMainFrameNode());
     auto cjCallback = [func = CJLambda::Create(callback), node = frameNode](
                           const RefPtr<DragEvent>& info, const std::string& extraParams) {
-        PipelineContext::SetCallBackNode(node);
+        NG::PipelineContext::SetCallBackNode(node);
         CJDragEvent cjEvent { .evtPtr = new RefPtr<DragEvent>(info),
             .useCustomDropAnimation = info->IsUseCustomAnimation(),
             .dragBehavior = static_cast<int32_t>(info->GetDragBehavior()) };
@@ -682,7 +682,7 @@ void FfiInteractableViewOnDragLeave(void (*callback)(CJDragEvent event, const ch
     WeakPtr<NG::FrameNode> frameNode = AceType::WeakClaim(NG::ViewStackProcessor::GetInstance()->GetMainFrameNode());
     auto cjCallback = [func = CJLambda::Create(callback), node = frameNode](
                           const RefPtr<DragEvent>& info, const std::string& extraParams) {
-        PipelineContext::SetCallBackNode(node);
+        NG::PipelineContext::SetCallBackNode(node);
         CJDragEvent cjEvent { .evtPtr = new RefPtr<DragEvent>(info),
             .useCustomDropAnimation = info->IsUseCustomAnimation(),
             .dragBehavior = static_cast<int32_t>(info->GetDragBehavior()) };
@@ -696,7 +696,7 @@ void FfiInteractableViewOnDrop(void (*callback)(CJDragEvent event, const char* e
     WeakPtr<NG::FrameNode> frameNode = AceType::WeakClaim(NG::ViewStackProcessor::GetInstance()->GetMainFrameNode());
     auto cjCallback = [func = CJLambda::Create(callback), node = frameNode](
                           const RefPtr<DragEvent>& info, const std::string& extraParams) {
-        PipelineContext::SetCallBackNode(node);
+        NG::PipelineContext::SetCallBackNode(node);
         CJDragEvent cjEvent { .evtPtr = new RefPtr<DragEvent>(info),
             .useCustomDropAnimation = info->IsUseCustomAnimation(),
             .dragBehavior = static_cast<int32_t>(info->GetDragBehavior()) };
@@ -709,7 +709,7 @@ void FfiInteractableViewOnDragEnd(void (*callback)(CJDragEvent event, const char
 {
     WeakPtr<NG::FrameNode> frameNode = AceType::WeakClaim(NG::ViewStackProcessor::GetInstance()->GetMainFrameNode());
     auto cjCallback = [func = CJLambda::Create(callback), node = frameNode](const RefPtr<DragEvent>& info) {
-        PipelineContext::SetCallBackNode(node);
+        NG::PipelineContext::SetCallBackNode(node);
         CJDragEvent cjEvent { .evtPtr = new RefPtr<DragEvent>(info),
             .useCustomDropAnimation = info->IsUseCustomAnimation(),
             .dragBehavior = static_cast<int32_t>(info->GetDragBehavior()) };
@@ -722,7 +722,7 @@ void FfiInteractableViewOnPreDrag(void (*callback)(int32_t status))
 {
     WeakPtr<NG::FrameNode> frameNode = AceType::WeakClaim(NG::ViewStackProcessor::GetInstance()->GetMainFrameNode());
     auto cjCallback = [func = CJLambda::Create(callback), node = frameNode](const PreDragStatus preDragStatus) {
-        PipelineContext::SetCallBackNode(node);
+        NG::PipelineContext::SetCallBackNode(node);
         func(static_cast<int32_t>(preDragStatus));
     };
     ViewAbstractModel::GetInstance()->SetOnPreDrag(std::move(cjCallback));

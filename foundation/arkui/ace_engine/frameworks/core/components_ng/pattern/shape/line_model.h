@@ -19,7 +19,7 @@
 #include <memory>
 #include <mutex>
 
-#include "core/components/shape/shape_component.h"
+#include "base/geometry/shape.h"
 
 namespace OHOS::Ace {
 class ACE_FORCE_EXPORT LineModel {

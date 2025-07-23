@@ -47,6 +47,7 @@
 #include "base/thread/task_executor.h"
 #include "base/utils/time_util.h"
 #include "base/utils/utils.h"
+#include "core/animation/animation_util.h"
 #include "core/animation/scheduler.h"
 #include "core/common/ace_application_info.h"
 #include "core/common/ace_engine.h"
@@ -57,7 +58,6 @@
 #include "core/common/layout_inspector.h"
 #include "core/common/stylus/stylus_detector_default.h"
 #include "core/common/stylus/stylus_detector_mgr.h"
-#include "core/common/text_field_manager.h"
 #include "core/common/thread_checker.h"
 #include "core/common/window.h"
 #include "core/components/common/layout/screen_system_manager.h"
@@ -97,7 +97,7 @@
 #include "core/event/touch_event.h"
 #include "core/image/image_file_cache.h"
 #include "core/pipeline/base/element_register.h"
-#include "core/pipeline/pipeline_context.h"
+#include "core/pipeline/pipeline_base.h"
 #include "core/pipeline_ng/ui_task_scheduler.h"
 
 namespace {
@@ -3625,9 +3625,9 @@ void PipelineContext::OnIdle(int64_t deadline)
     ACE_SCOPED_TRACE("OnIdle, targettime:%" PRId64 "", deadline);
     taskScheduler_->FlushPredictTask(deadline - TIME_THRESHOLD, canUseLongPredictTask_);
     canUseLongPredictTask_ = false;
-    if (currentTime < deadline) {
-        ElementRegister::GetInstance()->CallJSCleanUpIdleTaskFunc();
-    }
+    // if (currentTime < deadline) {
+    //     ElementRegister::GetInstance()->CallJSCleanUpIdleTaskFunc();
+    // }
     TriggerIdleCallback(deadline);
 }
 
