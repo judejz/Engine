@@ -26,6 +26,7 @@
 #include "cj_runtime.h"
 #include "hilog.h"
 #include "runtime.h"
+#include "stage_asset_provider.h"
 
 #include "base/log/ace_trace.h"
 #include "base/utils/string_utils.h"
@@ -35,6 +36,7 @@ namespace OHOS {
 
 namespace Ace {
     void RosenSvgPainterInitFontType();
+    void PreloadPatterMap(const std::string &prefix);
 }
 
 namespace Media {
@@ -75,7 +77,18 @@ void AppMain::LaunchApplication(bool isCopyNativeLibs)
         HILOG_ERROR("eventHandler_ is nullptr");
         return;
     }
-    WarmUp();
+
+    // OHOS::Ace::BackgroundTaskExecutor::GetInstance().PostTask([]() { OHOS::Ace::RosenSvgPainterInitFontType(); })
+
+    OHOS::Ace::BackgroundTaskExecutor::GetInstance().PostTask([]() {
+        OHOS::Media::InitImageSourceformatAgentMap();
+        OHOS::Media::InitExifMetadatFormatterValueFormatConvertConfig();
+    });
+
+    OHOS::Ace::BackgroundTaskExecutor::GetInstance().PostTask([]() {
+        OHOS::Ace::PreloadPatterMap(AbilityRuntime::Platform::StageAssetProvider::GetInstance()->GetResourcesFilePrefixPath());
+    });
+
     auto task = [isCopyNativeLibs]() { AppMain::GetInstance()->ScheduleLaunchApplication(isCopyNativeLibs); };
     eventHandler_->PostTask(task);
 }
@@ -490,15 +503,6 @@ void AppMain::ParseHspModuleJson(const std::string& moduleName)
     }
     std::list<std::vector<uint8_t>> moduleList { dynamicModuleJson };
     bundleContainer_->LoadBundleInfos(moduleList);
-}
-
-void AppMain::WarmUp()
-{
-    // OHOS::Ace::BackgroundTaskExecutor::GetInstance().PostTask([]() { OHOS::Ace::RosenSvgPainterInitFontType(); });
-    OHOS::Ace::BackgroundTaskExecutor::GetInstance().PostTask([]() {
-        OHOS::Media::InitImageSourceformatAgentMap();
-        OHOS::Media::InitExifMetadatFormatterValueFormatConvertConfig();
-    });
 }
 
 } // namespace Platform
