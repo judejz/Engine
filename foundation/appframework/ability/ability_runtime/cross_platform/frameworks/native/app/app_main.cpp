@@ -16,6 +16,7 @@
 #include "app_main.h"
 
 #include <string>
+#include <EGL/egl.h>
 
 #include "ability.h"
 #include "ability_delegator.h"
@@ -87,6 +88,10 @@ void AppMain::LaunchApplication(bool isCopyNativeLibs)
 
     OHOS::Ace::BackgroundTaskExecutor::GetInstance().PostTask([]() {
         OHOS::Ace::PreloadPatterMap(AbilityRuntime::Platform::StageAssetProvider::GetInstance()->GetResourcesFilePrefixPath());
+    });
+
+    OHOS::Ace::BackgroundTaskExecutor::GetInstance().PostTask([](){
+        eglGetDisplay((void*)0);
     });
 
     auto task = [isCopyNativeLibs]() { AppMain::GetInstance()->ScheduleLaunchApplication(isCopyNativeLibs); };
