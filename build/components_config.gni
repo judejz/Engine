@@ -329,7 +329,7 @@ if (defined(picker_components_support) && picker_components_support == true) {
   defines += [ "PICKER_SUPPORTED" ]
 }
 if (defined(platformview_components_support) && platformview_components_support == true) {
-  defines += [ "PLATFORM_VIEW_SUPPORT" ]
+  defines += [ "PLATFORM_VIEW_SUPPORTED" ]
 }
 if (defined(qrcode_components_support) && qrcode_components_support == true) {
   defines += [ "QRCODE_SUPPORTED" ]
