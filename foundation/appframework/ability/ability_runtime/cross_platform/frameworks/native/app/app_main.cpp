@@ -38,6 +38,9 @@ namespace OHOS {
 namespace Ace {
     void RosenSvgPainterInitFontType();
     void PreloadPatterMap(const std::string &prefix);
+namespace NG{
+    void TxtFontCollectionWarmup();
+}
 }
 
 namespace Media {
@@ -92,6 +95,10 @@ void AppMain::LaunchApplication(bool isCopyNativeLibs)
 
     OHOS::Ace::BackgroundTaskExecutor::GetInstance().PostTask([](){
         eglGetDisplay((void*)0);
+    });
+
+    OHOS::Ace::BackgroundTaskExecutor::GetInstance().PostTask([](){
+        OHOS::Ace::NG::TxtFontCollectionWarmup();
     });
 
     auto task = [isCopyNativeLibs]() { AppMain::GetInstance()->ScheduleLaunchApplication(isCopyNativeLibs); };
