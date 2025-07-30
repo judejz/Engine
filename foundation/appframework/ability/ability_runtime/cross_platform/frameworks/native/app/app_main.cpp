@@ -16,7 +16,10 @@
 #include "app_main.h"
 
 #include <string>
+
+#ifdef ANDROID
 #include <EGL/egl.h>
+#endif
 
 #include "ability.h"
 #include "ability_delegator.h"
@@ -37,10 +40,15 @@ namespace OHOS {
 
 namespace Ace {
     void RosenSvgPainterInitFontType();
+
+#ifdef ANDROID
     void PreloadPatterMap(const std::string &prefix);
+#endif
+
 namespace NG{
     void TxtFontCollectionWarmup();
 }
+
 }
 
 namespace Media {
@@ -89,13 +97,17 @@ void AppMain::LaunchApplication(bool isCopyNativeLibs)
         OHOS::Media::InitExifMetadatFormatterValueFormatConvertConfig();
     });
 
+#ifdef ANDROID
     OHOS::Ace::BackgroundTaskExecutor::GetInstance().PostTask([]() {
         OHOS::Ace::PreloadPatterMap(AbilityRuntime::Platform::StageAssetProvider::GetInstance()->GetResourcesFilePrefixPath());
     });
+#endif
 
+#ifdef ANDROID
     OHOS::Ace::BackgroundTaskExecutor::GetInstance().PostTask([](){
         eglGetDisplay((void*)0);
     });
+#endif
 
     OHOS::Ace::BackgroundTaskExecutor::GetInstance().PostTask([](){
         OHOS::Ace::NG::TxtFontCollectionWarmup();
