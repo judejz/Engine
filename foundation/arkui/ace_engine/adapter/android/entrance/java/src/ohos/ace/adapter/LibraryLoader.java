@@ -26,6 +26,8 @@ public final class LibraryLoader {
     private static final String LOG_TAG = "LibraryLoader";
 
     private static final String ANDROID_LIB_NAME = "keels_android";
+    private static final String CANGJIE_RUNTIME_LIB_NAME = "cangjie-runtime";
+    private static final String OHOS_APP_LIB_NAME = "ohos_app_cangjie_entry";
 
     private static final Object JNI_LOAD_LOCK = new Object();
 
@@ -44,6 +46,8 @@ public final class LibraryLoader {
             Trace.beginSection("loadJniLibrary");
             ALog.i(LOG_TAG, "Load android ace lib");
             System.loadLibrary(ANDROID_LIB_NAME);
+            System.loadLibrary(CANGJIE_RUNTIME_LIB_NAME);
+            System.loadLibrary(OHOS_APP_LIB_NAME);
             Trace.endSection();
             jniLoaded = true;
         } catch (UnsatisfiedLinkError error) {

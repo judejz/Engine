@@ -51,10 +51,6 @@ public:
     bool GetAppDataModuleAssetList(const std::string& path, std::vector<std::string>& fileFullPaths, bool onlyChild);
     std::vector<uint8_t> GetBufferByAppDataPath(const std::string& fileFullPath);
     std::vector<uint8_t> GetAotBuffer(const std::string& fileName);
-
-private:
-    static std::shared_ptr<StageAssetManager> instance_;
-    static std::mutex mutex_;
 };
 } // namespace Platform
 } // namespace AbilityRuntime

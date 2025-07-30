@@ -17,6 +17,10 @@
 
 #include <string>
 
+#ifdef ANDROID
+#include <EGL/egl.h>
+#endif
+
 #include "ability.h"
 #include "ability_delegator.h"
 #include "ability_delegator_registry.h"
@@ -26,6 +30,7 @@
 #include "cj_runtime.h"
 #include "hilog.h"
 #include "runtime.h"
+#include "stage_asset_provider.h"
 
 #include "base/log/ace_trace.h"
 #include "base/utils/string_utils.h"
@@ -35,7 +40,17 @@ namespace OHOS {
 
 namespace Ace {
 void RosenSvgPainterInitFontType();
+
+#ifdef ANDROID
+void PreloadPatterMap(const std::string& prefix);
+#endif
+
+namespace NG {
+void TxtFontCollectionWarmup();
 }
+
+} // namespace Ace
+
 namespace Media {
 void InitImageSourceformatAgentMap();
 void InitExifMetadatFormatterValueFormatConvertConfig();
@@ -74,7 +89,27 @@ void AppMain::LaunchApplication(bool isCopyNativeLibs)
         HILOG_ERROR("eventHandler_ is nullptr");
         return;
     }
-    WarmUp();
+
+    // OHOS::Ace::BackgroundTaskExecutor::GetInstance().PostTask([]() { OHOS::Ace::RosenSvgPainterInitFontType(); })
+
+    OHOS::Ace::BackgroundTaskExecutor::GetInstance().PostTask([]() {
+        OHOS::Media::InitImageSourceformatAgentMap();
+        OHOS::Media::InitExifMetadatFormatterValueFormatConvertConfig();
+    });
+
+#ifdef ANDROID
+    OHOS::Ace::BackgroundTaskExecutor::GetInstance().PostTask([]() {
+        OHOS::Ace::PreloadPatterMap(
+            AbilityRuntime::Platform::StageAssetProvider::GetInstance()->GetResourcesFilePrefixPath());
+    });
+#endif
+
+#ifdef ANDROID
+    OHOS::Ace::BackgroundTaskExecutor::GetInstance().PostTask([]() { eglGetDisplay((void*)0); });
+#endif
+
+    OHOS::Ace::BackgroundTaskExecutor::GetInstance().PostTask([]() { OHOS::Ace::NG::TxtFontCollectionWarmup(); });
+
     auto task = [isCopyNativeLibs]() { AppMain::GetInstance()->ScheduleLaunchApplication(isCopyNativeLibs); };
     eventHandler_->PostTask(task);
 }
@@ -222,6 +257,7 @@ void AppMain::DispatchOnCreate(const std::string& instanceName, const std::strin
         HILOG_ERROR("eventHandler_ is nullptr");
         return;
     }
+    eventHandler_->PostTask([]() { OHOS::Rosen::StartRSRenderThread(); });
     auto task = [instanceName, params]() { AppMain::GetInstance()->HandleDispatchOnCreate(instanceName, params); };
     eventHandler_->PostTask(task);
 }
@@ -488,18 +524,6 @@ void AppMain::ParseHspModuleJson(const std::string& moduleName)
     }
     std::list<std::vector<uint8_t>> moduleList { dynamicModuleJson };
     bundleContainer_->LoadBundleInfos(moduleList);
-}
-
-void AppMain::WarmUp()
-{
-    OHOS::Ace::BackgroundTaskExecutor::GetInstance().PostTask([]() { OHOS::Ace::RosenSvgPainterInitFontType(); });
-    OHOS::Ace::BackgroundTaskExecutor::GetInstance().PostTask([]() {
-        OHOS::Media::InitImageSourceformatAgentMap();
-        OHOS::Media::InitExifMetadatFormatterValueFormatConvertConfig();
-    });
-    //     OHOS::Ace::BackgroundTaskExecutor::GetInstance().PostTask([](){
-    //         OHOS::Rosen::StartRSRenderThread();
-    //     });
 }
 
 } // namespace Platform

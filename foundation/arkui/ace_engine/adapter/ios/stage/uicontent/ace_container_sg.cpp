@@ -676,7 +676,7 @@ void AceContainerSG::InitThemeManager()
         themeManager->LoadSystemTheme(resourceInfo.GetThemeId());
         themeManager->SetColorScheme(colorScheme);
         themeManager->LoadCustomTheme(assetManager);
-        themeManager->LoadResourceThemes();
+        // themeManager->LoadResourceThemes();
         aceView->SetBackgroundColor(themeManager->GetBackgroundColor());
         if (colorScheme == ColorScheme::SCHEME_DARK) {
             pipelineContext->SetAppBgColor(Color::BLACK);
