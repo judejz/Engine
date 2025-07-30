@@ -23,7 +23,8 @@
 
 namespace OHOS::Ace::NG {
 
-void TxtFontCollectionWarmup() {
+void TxtFontCollectionWarmup()
+{
     auto _ = TxtFontCollection::GetInstance();
 };
 

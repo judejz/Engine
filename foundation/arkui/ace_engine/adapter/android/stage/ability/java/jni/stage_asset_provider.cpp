@@ -51,7 +51,7 @@ constexpr const char* ARCH_ARM = "/armeabi-v7a";
 constexpr const char* ARCH_X86 = "/x86_64";
 constexpr const char* SO_SUFFIX = ".so";
 constexpr const char* EXTERN_LIBS_DIR = "/libs";
-} // names
+} // namespace
 StageAssetProvider::StageAssetProvider() : assetManager_(nullptr, nullptr), architecture_(ARCH_ARM64) {}
 
 StageAssetProvider::~StageAssetProvider() {}

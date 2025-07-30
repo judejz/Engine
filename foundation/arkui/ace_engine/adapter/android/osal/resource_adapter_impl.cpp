@@ -90,10 +90,12 @@ DimensionUnit ParseDimensionUnit(const std::string& unit)
 
 } // namespace
 
-std::shared_ptr<std::map<std::string, ResourceThemeStyle::RawAttrMap>> LoadPatterMap(Global::Resource::ResourceManager *manager, const std::string& prefix = "") {
+std::shared_ptr<std::map<std::string, ResourceThemeStyle::RawAttrMap>> LoadPatterMap(
+    Global::Resource::ResourceManager* manager, const std::string& prefix = "")
+{
     auto pattern = std::make_shared<std::map<std::string, ResourceThemeStyle::RawAttrMap>>();
-    auto need_delete =  manager==nullptr;
-    if(manager == nullptr) {
+    auto need_delete = manager == nullptr;
+    if (manager == nullptr) {
         manager = Global::Resource::CreateResourceManager();
         manager->AddResource((prefix + "/entry/resources.index").c_str());
         manager->AddResource((prefix + "/systemres/resources.index").c_str());
@@ -109,20 +111,24 @@ std::shared_ptr<std::map<std::string, ResourceThemeStyle::RawAttrMap>> LoadPatte
         }
         (*pattern)[patternTag] = attrMap;
     }
-    if(need_delete) delete manager;
+    if (need_delete)
+        delete manager;
     return pattern;
 }
 
-void PreloadPatterMap(const std::string &prefix) {
+void PreloadPatterMap(const std::string& prefix)
+{
     REPLOAD_PATTERN_MAP = LoadPatterMap(nullptr, prefix);
     PRELOAD_PATTERN_MAP_DONE.store(true);
 }
 
-std::shared_ptr<std::map<std::string, ResourceThemeStyle::RawAttrMap>> GetPatternMap(Global::Resource::ResourceManager *manager) {
-    while(PRELOAD_PATTERN_MAP_DONE.load() == false){
+std::shared_ptr<std::map<std::string, ResourceThemeStyle::RawAttrMap>> GetPatternMap(
+    Global::Resource::ResourceManager* manager)
+{
+    while (PRELOAD_PATTERN_MAP_DONE.load() == false) {
         std::this_thread::sleep_for(std::chrono::milliseconds(1));
     }
-    if(REPLOAD_PATTERN_MAP->empty()) {
+    if (REPLOAD_PATTERN_MAP->empty()) {
         return LoadPatterMap(manager);
     }
     return REPLOAD_PATTERN_MAP;

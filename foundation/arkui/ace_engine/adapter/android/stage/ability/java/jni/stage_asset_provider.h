@@ -117,7 +117,10 @@ public:
     std::string GetPreferencesDir() const;
     void GetResIndexPath(const std::string& moduleName, std::string& appResIndexPath, std::string& sysResIndexPath);
     void SetResourcesFilePrefixPath(const std::string& resourcesFilePrefixPath);
-    const std::string& GetResourcesFilePrefixPath() const {return resourcesFilePrefixPath_;}
+    const std::string& GetResourcesFilePrefixPath() const
+    {
+        return resourcesFilePrefixPath_;
+    }
 
     std::string GetAppDataModuleDir() const;
     std::string GetAppDataLibDir() const;

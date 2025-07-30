@@ -39,17 +39,17 @@
 namespace OHOS {
 
 namespace Ace {
-    void RosenSvgPainterInitFontType();
+void RosenSvgPainterInitFontType();
 
 #ifdef ANDROID
-    void PreloadPatterMap(const std::string &prefix);
+void PreloadPatterMap(const std::string& prefix);
 #endif
 
-namespace NG{
-    void TxtFontCollectionWarmup();
+namespace NG {
+void TxtFontCollectionWarmup();
 }
 
-}
+} // namespace Ace
 
 namespace Media {
 void InitImageSourceformatAgentMap();
@@ -99,19 +99,16 @@ void AppMain::LaunchApplication(bool isCopyNativeLibs)
 
 #ifdef ANDROID
     OHOS::Ace::BackgroundTaskExecutor::GetInstance().PostTask([]() {
-        OHOS::Ace::PreloadPatterMap(AbilityRuntime::Platform::StageAssetProvider::GetInstance()->GetResourcesFilePrefixPath());
+        OHOS::Ace::PreloadPatterMap(
+            AbilityRuntime::Platform::StageAssetProvider::GetInstance()->GetResourcesFilePrefixPath());
     });
 #endif
 
 #ifdef ANDROID
-    OHOS::Ace::BackgroundTaskExecutor::GetInstance().PostTask([](){
-        eglGetDisplay((void*)0);
-    });
+    OHOS::Ace::BackgroundTaskExecutor::GetInstance().PostTask([]() { eglGetDisplay((void*)0); });
 #endif
 
-    OHOS::Ace::BackgroundTaskExecutor::GetInstance().PostTask([](){
-        OHOS::Ace::NG::TxtFontCollectionWarmup();
-    });
+    OHOS::Ace::BackgroundTaskExecutor::GetInstance().PostTask([]() { OHOS::Ace::NG::TxtFontCollectionWarmup(); });
 
     auto task = [isCopyNativeLibs]() { AppMain::GetInstance()->ScheduleLaunchApplication(isCopyNativeLibs); };
     eventHandler_->PostTask(task);
@@ -260,7 +257,7 @@ void AppMain::DispatchOnCreate(const std::string& instanceName, const std::strin
         HILOG_ERROR("eventHandler_ is nullptr");
         return;
     }
-    eventHandler_->PostTask([](){OHOS::Rosen::StartRSRenderThread();});
+    eventHandler_->PostTask([]() { OHOS::Rosen::StartRSRenderThread(); });
     auto task = [instanceName, params]() { AppMain::GetInstance()->HandleDispatchOnCreate(instanceName, params); };
     eventHandler_->PostTask(task);
 }
