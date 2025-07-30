@@ -23,6 +23,11 @@
 
 namespace OHOS::Ace::NG {
 
+void TxtFontCollectionWarmup()
+{
+    auto _ = TxtFontCollection::GetInstance();
+};
+
 RefPtr<FontCollection> TxtFontCollection::GetInstance()
 {
     static RefPtr<TxtFontCollection> instance = AceType::MakeRefPtr<TxtFontCollection>();
