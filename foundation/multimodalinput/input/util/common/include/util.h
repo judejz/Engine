@@ -25,51 +25,51 @@
 
 namespace OHOS {
 
-extern "C" {
-int32_t ReadConfigInfo(const char* line, int32_t len, int32_t* element_key, int32_t* element_value);
-}
+// extern "C" {
+// int32_t ReadConfigInfo(const char* line, int32_t len, int32_t* element_key, int32_t* element_value);
+// }
 
 namespace MMI {
-struct DeviceConfig {
-    int32_t autoSwitch { 1 };
-    int32_t delayTime { 500 };
-    int32_t intervalTime { 50 };
-    int32_t keyboardType { 0 };
-};
-
-int64_t GetSysClockTime();
-
-int64_t GetMillisTime();
-
-uint64_t GetThisThreadId();
-
-size_t StringSplit(const std::string& str, const std::string& sep, std::vector<std::string>& vecList);
-
-std::string IdsListToString(const std::vector<int32_t>& list, const std::string& sep = ", ");
-
-int32_t GetPid();
-
-const char* GetProgramName();
-
-void SetThreadName(const std::string& name);
-
-void ReadProFile(
-    const std::string& filePath, int32_t deviceId, std::map<int32_t, std::map<int32_t, int32_t>>& configMap);
-
-void ReadProConfigFile(
-    const std::string& realPath, int32_t deviceId, std::map<int32_t, std::map<int32_t, int32_t>>& configKey);
-
-bool IsValidJsonPath(const std::string& filePath);
-
-std::string ReadJsonFile(const std::string& filePath);
-
-int32_t ReadCursorStyleFile(const std::string& filePath);
-
-int32_t ReadTomlFile(const std::string& filePath, DeviceConfig& devConf);
-
-std::string FileVerification(std::string& filePath, const std::string& checkExtension);
-
-std::string StringPrintf(const char* format, ...);
+// struct DeviceConfig {
+//     int32_t autoSwitch { 1 };
+//     int32_t delayTime { 500 };
+//     int32_t intervalTime { 50 };
+//     int32_t keyboardType { 0 };
+// };
+// 
+// int64_t GetSysClockTime();
+// 
+// int64_t GetMillisTime();
+// 
+// uint64_t GetThisThreadId();
+// 
+// size_t StringSplit(const std::string& str, const std::string& sep, std::vector<std::string>& vecList);
+// 
+// std::string IdsListToString(const std::vector<int32_t>& list, const std::string& sep = ", ");
+// 
+// int32_t GetPid();
+// 
+// const char* GetProgramName();
+// 
+// void SetThreadName(const std::string& name);
+// 
+// void ReadProFile(
+//     const std::string& filePath, int32_t deviceId, std::map<int32_t, std::map<int32_t, int32_t>>& configMap);
+// 
+// void ReadProConfigFile(
+//     const std::string& realPath, int32_t deviceId, std::map<int32_t, std::map<int32_t, int32_t>>& configKey);
+// 
+// bool IsValidJsonPath(const std::string& filePath);
+// 
+// std::string ReadJsonFile(const std::string& filePath);
+// 
+// int32_t ReadCursorStyleFile(const std::string& filePath);
+// 
+// int32_t ReadTomlFile(const std::string& filePath, DeviceConfig& devConf);
+// 
+// std::string FileVerification(std::string& filePath, const std::string& checkExtension);
+// 
+// std::string StringPrintf(const char* format, ...);
 
 inline void RemoveSpace(std::string& str)
 {
