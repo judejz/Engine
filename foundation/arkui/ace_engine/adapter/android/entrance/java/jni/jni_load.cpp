@@ -30,6 +30,8 @@ const jint RET_FAIL = -1;
 
 } // namespace
 
+extern void PreloadLibrary();
+
 // This is called by the VM when the shared library is first loaded.
 jint JNI_OnLoad(JavaVM* vm, void*)
 {
@@ -50,6 +52,7 @@ jint JNI_OnLoad(JavaVM* vm, void*)
         return RET_FAIL;
     }
 
+    PreloadLibrary();
     LOGI("JNI Onload: sharedlibrary has been loaded successsfully!");
     return OHOS::Ace::Platform::JniEnvironment::GetInstance().Version();
 }
