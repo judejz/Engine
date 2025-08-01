@@ -18,6 +18,7 @@
 
 #include <list>
 #include <unordered_map>
+#include <tuple>
 #include "image/image.h"
 
 #include "memory/rs_dfx_string.h"
@@ -41,7 +42,7 @@ public:
     void CachePixelMap(uint64_t uniqueId, std::shared_ptr<Media::PixelMap> pixelMap);
     std::shared_ptr<Media::PixelMap> GetPixelMapCache(uint64_t uniqueId) const;
     void IncreasePixelMapCacheRefCount(uint64_t uniqueId);
-    void ReleasePixelMapCache(uint64_t uniqueId);
+    void ReleasePixelMapCache(uint64_t uniqueId, pid_t tid=-1);
 
     void CacheRenderDrawingImageByPixelMapId(uint64_t uniqueId, std::shared_ptr<Drawing::Image> img, pid_t tid = -1);
     std::shared_ptr<Drawing::Image> GetRenderDrawingImageCacheByPixelMapId(uint64_t uniqueId, pid_t tid = -1) const;
@@ -57,7 +58,7 @@ private:
     RSImageCache(const RSImageCache&&) = delete;
     RSImageCache& operator=(const RSImageCache&) = delete;
     RSImageCache& operator=(const RSImageCache&&) = delete;
-    void ReleaseDrawingImageCacheByPixelMapId(uint64_t uniqueId);
+    void ReleaseDrawingImageCacheByPixelMapId(uint64_t uniqueId, pid_t tid=-1);
 
     mutable std::mutex mutex_;
     // the second element of pair indicates ref count of skImage/pixelMap by RSImage
@@ -66,10 +67,13 @@ private:
     std::unordered_map<uint64_t, std::pair<std::shared_ptr<Drawing::Image>, uint64_t>> drawingImageCache_;
     std::unordered_map<uint64_t, std::pair<std::shared_ptr<Media::PixelMap>, uint64_t>> pixelMapCache_;
     mutable std::mutex mapMutex_;
-    std::unordered_map<uint64_t, std::unordered_map<pid_t, std::shared_ptr<Drawing::Image>>>
+    size_t pixelMapIdRelatedDrawingImageCacheSize_ = 0;
+    size_t pixelMapIdRelatedDrawingImageCacheLimit_ = 100*1024*1024;
+    std::unordered_map<uint64_t, std::unordered_map<pid_t, std::list<std::tuple<uint64_t, pid_t, std::shared_ptr<Drawing::Image>, size_t>>::iterator >>
         pixelMapIdRelatedDrawingImageCache_;
+    mutable std::list<std::tuple<uint64_t, pid_t, std::shared_ptr<Drawing::Image>, size_t>> pixelMapIdRelatedDrawingImageCacheList_;
     std::mutex uniqueIdListMutex_;
-    std::list<uint64_t> uniqueIdList_;
+    std::unordered_set<uint64_t> uniqueIdList_;
 };
 } // namespace Rosen
 } // namespace OHOS
