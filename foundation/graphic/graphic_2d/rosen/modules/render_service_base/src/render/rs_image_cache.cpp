@@ -140,6 +140,30 @@ void RSImageCache::ReleaseUniqueIdList()
     }
 }
 
+void RSImageCache::Clear() {
+    std::vector<std::pair<uint64_t, pid_t>> ids;
+    {
+        std::lock_guard<std::mutex> lock(mapMutex_);
+        while(pixelMapIdRelatedDrawingImageCacheList_.empty() == false) {
+            auto uid =  std::get<0>(pixelMapIdRelatedDrawingImageCacheList_.back());
+            auto tid =  std::get<1>(pixelMapIdRelatedDrawingImageCacheList_.back());
+            auto size =  std::get<3>(pixelMapIdRelatedDrawingImageCacheList_.back());
+            pixelMapIdRelatedDrawingImageCacheList_.pop_back();
+            ids.push_back(std::make_pair(uid,tid));
+        }
+        pixelMapIdRelatedDrawingImageCacheSize_ = 0;
+    }
+    {
+        std::unique_lock<std::mutex> lock(uniqueIdListMutex_);
+        for(auto &id : ids){
+            uniqueIdList_.erase(id.first);
+        }
+    }
+    for (auto &id : ids) {
+        ReleasePixelMapCache(id.first, id.second);
+    }
+}
+
 bool RSImageCache::CheckUniqueIdIsEmpty()
 {
     if (uniqueIdListMutex_.try_lock()) {
