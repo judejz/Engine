@@ -38,6 +38,10 @@
 
 namespace OHOS {
 
+namespace Rosen{
+    void ClearRSImageCache();
+}
+
 namespace Ace {
 void RosenSvgPainterInitFontType();
 
@@ -48,6 +52,7 @@ void PreloadPatterMap(const std::string& prefix);
 namespace NG {
 void TxtFontCollectionWarmup();
 }
+
 
 } // namespace Ace
 
@@ -293,6 +298,7 @@ void AppMain::DispatchOnBackground(const std::string& instanceName)
     }
     auto task = [instanceName]() { AppMain::GetInstance()->HandleDispatchOnBackground(instanceName); };
     eventHandler_->PostSyncTask(task);
+    eventHandler_->PostSyncTask([](){OHOS::Rosen::ClearRSImageCache();});
 }
 
 void AppMain::DispatchOnDestroy(const std::string& instanceName)
@@ -304,6 +310,7 @@ void AppMain::DispatchOnDestroy(const std::string& instanceName)
     }
     auto task = [instanceName]() { AppMain::GetInstance()->HandleDispatchOnDestroy(instanceName); };
     eventHandler_->PostSyncTask(task);
+    eventHandler_->PostSyncTask([](){OHOS::Rosen::ClearRSImageCache();});
 }
 
 void AppMain::OnConfigurationUpdate(const std::string& jsonConfiguration)

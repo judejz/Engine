@@ -21,6 +21,10 @@ namespace OHOS {
 namespace Rosen {
 // modify the RSImageCache instance as global to extend life cycle, fix destructor crash
 
+void ClearRSImageCache() {
+    RSImageCache::Instance().Clear();
+}
+
 RSImageCache& RSImageCache::Instance()
 {
     static RSImageCache instance;
