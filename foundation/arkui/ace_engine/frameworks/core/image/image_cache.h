@@ -100,7 +100,7 @@ private:
     std::list<CacheNode<RefPtr<NG::ImageData>>> dataCacheList_;
     std::unordered_map<std::string, std::list<CacheNode<RefPtr<NG::ImageData>>>::iterator> imageDataCache_;
 
-    std::atomic<size_t> dataSizeLimit_ = 100*1024*1024;; // by default, image data before decoded cache is 100 MB.;
+    std::atomic<size_t> dataSizeLimit_ = 100 * 1024 * 1024; // by default, image data before decoded cache is 100 MB.;
     std::atomic<size_t> curDataSize_ = 0;
 
     std::mutex imgObjMutex_;

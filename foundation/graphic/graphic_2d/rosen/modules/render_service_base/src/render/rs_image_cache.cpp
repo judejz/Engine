@@ -21,7 +21,8 @@ namespace OHOS {
 namespace Rosen {
 // modify the RSImageCache instance as global to extend life cycle, fix destructor crash
 
-void ClearRSImageCache() {
+void ClearRSImageCache()
+{
     RSImageCache::Instance().Clear();
 }
 
@@ -119,51 +120,52 @@ void RSImageCache::ReleaseUniqueIdList()
     if (pixelMapIdRelatedDrawingImageCacheSize_ < pixelMapIdRelatedDrawingImageCacheLimit_) {
         return;
     }
-    // std::string msg = "ReleaseUniqueIdList " + std::to_string(pixelMapIdRelatedDrawingImageCacheSize_) + "/" + std::to_string(pixelMapIdRelatedDrawingImageCacheLimit_);
-    // RS_TRACE_NAME(msg.c_str());
+    // std::string msg = "ReleaseUniqueIdList " + std::to_string(pixelMapIdRelatedDrawingImageCacheSize_) + "/" +
+    // std::to_string(pixelMapIdRelatedDrawingImageCacheLimit_); RS_TRACE_NAME(msg.c_str());
     std::vector<std::pair<uint64_t, pid_t>> ids;
     {
         std::lock_guard<std::mutex> lock(mapMutex_);
-        while(pixelMapIdRelatedDrawingImageCacheSize_*2 > pixelMapIdRelatedDrawingImageCacheLimit_ ) {
-            auto uid =  std::get<0>(pixelMapIdRelatedDrawingImageCacheList_.back());
-            auto tid =  std::get<1>(pixelMapIdRelatedDrawingImageCacheList_.back());
-            auto size =  std::get<3>(pixelMapIdRelatedDrawingImageCacheList_.back());
+        while (pixelMapIdRelatedDrawingImageCacheSize_ * 2 > pixelMapIdRelatedDrawingImageCacheLimit_) {
+            auto uid = std::get<0>(pixelMapIdRelatedDrawingImageCacheList_.back());
+            auto tid = std::get<1>(pixelMapIdRelatedDrawingImageCacheList_.back());
+            auto size = std::get<3>(pixelMapIdRelatedDrawingImageCacheList_.back());
             pixelMapIdRelatedDrawingImageCacheList_.pop_back();
-            ids.push_back(std::make_pair(uid,tid));
+            ids.push_back(std::make_pair(uid, tid));
             pixelMapIdRelatedDrawingImageCacheSize_ -= size;
         }
     }
     {
         std::unique_lock<std::mutex> lock(uniqueIdListMutex_);
-        for(auto &id : ids){
+        for (auto& id : ids) {
             uniqueIdList_.erase(id.first);
         }
     }
-    for (auto &id : ids) {
+    for (auto& id : ids) {
         ReleasePixelMapCache(id.first, id.second);
     }
 }
 
-void RSImageCache::Clear() {
+void RSImageCache::Clear()
+{
     std::vector<std::pair<uint64_t, pid_t>> ids;
     {
         std::lock_guard<std::mutex> lock(mapMutex_);
-        while(pixelMapIdRelatedDrawingImageCacheList_.empty() == false) {
-            auto uid =  std::get<0>(pixelMapIdRelatedDrawingImageCacheList_.back());
-            auto tid =  std::get<1>(pixelMapIdRelatedDrawingImageCacheList_.back());
-            auto size =  std::get<3>(pixelMapIdRelatedDrawingImageCacheList_.back());
+        while (pixelMapIdRelatedDrawingImageCacheList_.empty() == false) {
+            auto uid = std::get<0>(pixelMapIdRelatedDrawingImageCacheList_.back());
+            auto tid = std::get<1>(pixelMapIdRelatedDrawingImageCacheList_.back());
+            auto size = std::get<3>(pixelMapIdRelatedDrawingImageCacheList_.back());
             pixelMapIdRelatedDrawingImageCacheList_.pop_back();
-            ids.push_back(std::make_pair(uid,tid));
+            ids.push_back(std::make_pair(uid, tid));
         }
         pixelMapIdRelatedDrawingImageCacheSize_ = 0;
     }
     {
         std::unique_lock<std::mutex> lock(uniqueIdListMutex_);
-        for(auto &id : ids){
+        for (auto& id : ids) {
             uniqueIdList_.erase(id.first);
         }
     }
-    for (auto &id : ids) {
+    for (auto& id : ids) {
         ReleasePixelMapCache(id.first, id.second);
     }
 }
@@ -217,13 +219,13 @@ void RSImageCache::CacheRenderDrawingImageByPixelMapId(
         auto it = pixelMapIdRelatedDrawingImageCache_.find(uniqueId);
         if (it != pixelMapIdRelatedDrawingImageCache_.end()) {
             auto innerIt = it->second.find(tid);
-            if(innerIt != it->second.end()){
+            if (innerIt != it->second.end()) {
                 return;
-            }    
-        }    
+            }
+        }
         auto info = img->GetImageInfo();
         size_t size = info.GetHeight() * info.GetWidth() * info.GetBytesPerPixel();
-        pixelMapIdRelatedDrawingImageCacheList_.emplace_front(std::make_tuple(uniqueId,tid,img,size));
+        pixelMapIdRelatedDrawingImageCacheList_.emplace_front(std::make_tuple(uniqueId, tid, img, size));
         pixelMapIdRelatedDrawingImageCacheSize_ += size;
         pixelMapIdRelatedDrawingImageCache_[uniqueId][tid] = pixelMapIdRelatedDrawingImageCacheList_.begin();
     }
@@ -236,7 +238,8 @@ std::shared_ptr<Drawing::Image> RSImageCache::GetRenderDrawingImageCacheByPixelM
     if (it != pixelMapIdRelatedDrawingImageCache_.end()) {
         auto innerIt = it->second.find(tid);
         if (innerIt != it->second.end()) {
-            pixelMapIdRelatedDrawingImageCacheList_.splice(pixelMapIdRelatedDrawingImageCacheList_.begin(),pixelMapIdRelatedDrawingImageCacheList_,innerIt->second);
+            pixelMapIdRelatedDrawingImageCacheList_.splice(pixelMapIdRelatedDrawingImageCacheList_.begin(),
+                pixelMapIdRelatedDrawingImageCacheList_, innerIt->second);
             return std::get<2>(*(innerIt->second));
         }
     }
@@ -248,11 +251,11 @@ void RSImageCache::ReleaseDrawingImageCacheByPixelMapId(uint64_t uniqueId, pid_t
     std::lock_guard<std::mutex> lock(mapMutex_);
     auto it = pixelMapIdRelatedDrawingImageCache_.find(uniqueId);
     if (it != pixelMapIdRelatedDrawingImageCache_.end()) {
-        if(tid == -1) {
+        if (tid == -1) {
             pixelMapIdRelatedDrawingImageCache_.erase(it);
         } else {
             it->second.erase(tid);
-            if(it->second.empty()) {
+            if (it->second.empty()) {
                 pixelMapIdRelatedDrawingImageCache_.erase(it);
             }
         }
