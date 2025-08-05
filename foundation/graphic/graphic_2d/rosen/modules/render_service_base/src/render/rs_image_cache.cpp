@@ -151,9 +151,9 @@ void RSImageCache::Clear()
     {
         std::lock_guard<std::mutex> lock(mapMutex_);
         while (pixelMapIdRelatedDrawingImageCacheList_.empty() == false) {
-            auto uid = std::get<0>(pixelMapIdRelatedDrawingImageCacheList_.back());
-            auto tid = std::get<1>(pixelMapIdRelatedDrawingImageCacheList_.back());
-            auto size = std::get<3>(pixelMapIdRelatedDrawingImageCacheList_.back());
+            auto uid = std::get<UID_IDX>(pixelMapIdRelatedDrawingImageCacheList_.back());
+            auto tid = std::get<TID_IDX>(pixelMapIdRelatedDrawingImageCacheList_.back());
+            auto size = std::get<SIZE_IDX>(pixelMapIdRelatedDrawingImageCacheList_.back());
             pixelMapIdRelatedDrawingImageCacheList_.pop_back();
             ids.push_back(std::make_pair(uid, tid));
         }
@@ -240,7 +240,7 @@ std::shared_ptr<Drawing::Image> RSImageCache::GetRenderDrawingImageCacheByPixelM
         if (innerIt != it->second.end()) {
             pixelMapIdRelatedDrawingImageCacheList_.splice(pixelMapIdRelatedDrawingImageCacheList_.begin(),
                 pixelMapIdRelatedDrawingImageCacheList_, innerIt->second);
-            return std::get<2>(*(innerIt->second));
+            return std::get<IMG_IDX>(*(innerIt->second));
         }
     }
     return nullptr;

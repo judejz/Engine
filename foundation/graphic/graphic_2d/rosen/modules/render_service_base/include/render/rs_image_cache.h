@@ -74,6 +74,10 @@ private:
         std::unordered_map<pid_t,
             std::list<std::tuple<uint64_t, pid_t, std::shared_ptr<Drawing::Image>, size_t>>::iterator>>
         pixelMapIdRelatedDrawingImageCache_;
+    static constexpr int UID_IDX = 0;
+    static constexpr int TID_IDX = 1;
+    static constexpr int IMG_IDX = 2;
+    static constexpr int SIZE_IDX = 3;
     mutable std::list<std::tuple<uint64_t, pid_t, std::shared_ptr<Drawing::Image>, size_t>>
         pixelMapIdRelatedDrawingImageCacheList_;
     std::mutex uniqueIdListMutex_;
