@@ -294,26 +294,94 @@ const std::string Localization::FormatDuration(uint32_t duration, bool needShowH
     return ret;
 }
 
+void ReplaceAll(std::string& str, const std::string& from, const std::string& to){
+    if(from.empty())return;
+    size_t start_pos = 0;
+    while((start_pos = str.find(from, start_pos)) != std::string::npos){
+        str.replace(start_pos, from.length(), to);
+        start_pos += to.length();
+    }
+}
+
+std::string ToTwoDigits(uint32_t value){
+    if(value < 10){
+        return "0" + std::to_string(value);
+    }
+    return std::to_string(value);
+}
+
 std::string Localization::FormatDuration(uint32_t duration, const std::string& format)
 {
-    WaitingForInit();
-    UErrorCode status = U_ZERO_ERROR;
+    bool hasHH = (format.find("HH") != std::string::npos);
+    bool hasmm = (format.find("mm") != std::string::npos);
+    bool hasss = (format.find("ss") != std::string::npos);
+    bool hasSS = (format.find("SS") != std::string::npos);
 
-    const char* engTimeFormat = format.c_str();
-    auto simpleDateFormat = std::make_unique<SimpleDateFormat>(UnicodeString(engTimeFormat), locale_->instance, status);
-    CHECK_RETURN(status, "");
-    TimeZone* timeZone = TimeZone::createTimeZone("GMT+0:00");
-    simpleDateFormat->setTimeZone(*timeZone);
+    uint32_t total_ms = duration;
+    uint32_t total_seconds = total_ms / 1000;
+    uint32_t centiseconds = (total_ms % 1000) / 10;
 
-    UnicodeString simpleStr;
-    simpleDateFormat->format(1.0 * duration, simpleStr, status);
-    CHECK_RETURN(status, "");
+    bool needHours = (total_seconds >= 3600);
+    bool needMinutes = (total_seconds >= 60);
+    bool needSeconds = (total_seconds >= 1) && !hasss;
 
-    std::string ret;
-    UnicodeString2String(simpleStr, ret);
+    uint32_t hours = needHours ? (total_seconds / 3600) : 0;
+    uint32_t minutes = (needHours || needMinutes) ? (needHours ? (total_seconds % 3600) / 60 : total_seconds / 60) : 0;
+    uint32_t seconds = (needHours || needMinutes || needSeconds) ? (total_seconds % 60) : total_seconds;
 
-    delete (timeZone);
+    std:: string dynamicFormat = format;
+
+    if(needHours && !hasHH){
+        dynamicFormat = "HH:" + dynamicFormat;
+    }
+
+    if(needMinutes && !hasmm){
+        if(dynamicFormat.find("HH") != std::string::npos){
+            ReplaceAll(dynamicFormat, "HH", "HH:mm");
+        }else{
+            dynamicFormat = "mm:" + dynamicFormat;
+        }
+    }
+
+    if(needSeconds && !hasss){
+        if(dynamicFormat.find("mm") != std::string::npos){
+            ReplaceAll(dynamicFormat, "mm", "mm:ss");
+        }else{
+            dynamicFormat = "ss:" + dynamicFormat;
+        }
+    }
+
+    std::string hourStr = ToTwoDigits(hours);
+    std::string minStr = ToTwoDigits(minutes);
+    std::string secStr = ToTwoDigits(seconds);
+    std::string centiStr = ToTwoDigits(centiseconds);
+
+    std::string ret = dynamicFormat;
+
+    ReplaceAll(ret,"HH",hourStr);
+    ReplaceAll(ret,"mm",minStr);
+    ReplaceAll(ret,"ss",secStr);
+    ReplaceAll(ret,"SS",centiStr);
+    
     return ret;
+    // WaitingForInit();
+    // UErrorCode status = U_ZERO_ERROR;
+
+    // const char* engTimeFormat = format.c_str();
+    // auto simpleDateFormat = std::make_unique<SimpleDateFormat>(UnicodeString(engTimeFormat), locale_->instance, status);
+    // CHECK_RETURN(status, "");
+    // TimeZone* timeZone = TimeZone::createTimeZone("GMT+0:00");
+    // simpleDateFormat->setTimeZone(*timeZone);
+
+    // UnicodeString simpleStr;
+    // simpleDateFormat->format(1.0 * duration, simpleStr, status);
+    // CHECK_RETURN(status, "");
+
+    // std::string ret;
+    // UnicodeString2String(simpleStr, ret);
+
+    // delete (timeZone);
+    // return ret;
 }
 
 const std::string Localization::FormatDateTime(DateTime dateTime, const std::string& format)

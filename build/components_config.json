@@ -42,7 +42,7 @@
   "tabs_components_support" : true,
   "textclock_components_support" : false,
   "textpicker_components_support" : false,
-  "texttimer_components_support" : false,
+  "texttimer_components_support" : true,
   "timepicker_components_support" : false,
   "toggle_components_support" : false,
   "xcomponent_components_support" : true,
