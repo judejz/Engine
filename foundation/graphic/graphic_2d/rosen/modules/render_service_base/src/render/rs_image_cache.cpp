@@ -20,11 +20,16 @@
 namespace OHOS {
 namespace Rosen {
 // modify the RSImageCache instance as global to extend life cycle, fix destructor crash
-static RSImageCache gRSImageCacheInstance;
+
+void ClearRSImageCache()
+{
+    RSImageCache::Instance().Clear();
+}
 
 RSImageCache& RSImageCache::Instance()
 {
-    return gRSImageCacheInstance;
+    static RSImageCache instance;
+    return instance;
 }
 
 void RSImageCache::CacheDrawingImage(uint64_t uniqueId, std::shared_ptr<Drawing::Image> img)
@@ -107,18 +112,61 @@ void RSImageCache::IncreasePixelMapCacheRefCount(uint64_t uniqueId)
 void RSImageCache::CollectUniqueId(uint64_t uniqueId)
 {
     std::unique_lock<std::mutex> lock(uniqueIdListMutex_);
-    uniqueIdList_.push_back(uniqueId);
+    uniqueIdList_.insert(uniqueId);
 }
 
 void RSImageCache::ReleaseUniqueIdList()
 {
-    std::list<uint64_t> clearList;
+    if (pixelMapIdRelatedDrawingImageCacheSize_ < pixelMapIdRelatedDrawingImageCacheLimit_) {
+        return;
+    }
+    // std::string msg = "ReleaseUniqueIdList " + std::to_string(pixelMapIdRelatedDrawingImageCacheSize_) + "/" +
+    // std::to_string(pixelMapIdRelatedDrawingImageCacheLimit_); RS_TRACE_NAME(msg.c_str());
+    std::vector<std::pair<uint64_t, pid_t>> ids;
+    {
+        std::lock_guard<std::mutex> lock(mapMutex_);
+        while (pixelMapIdRelatedDrawingImageCacheSize_ * 2 > pixelMapIdRelatedDrawingImageCacheLimit_) {
+            auto uid = std::get<0>(pixelMapIdRelatedDrawingImageCacheList_.back());
+            auto tid = std::get<1>(pixelMapIdRelatedDrawingImageCacheList_.back());
+            auto size = std::get<3>(pixelMapIdRelatedDrawingImageCacheList_.back());
+            pixelMapIdRelatedDrawingImageCacheList_.pop_back();
+            ids.push_back(std::make_pair(uid, tid));
+            pixelMapIdRelatedDrawingImageCacheSize_ -= size;
+        }
+    }
     {
         std::unique_lock<std::mutex> lock(uniqueIdListMutex_);
-        uniqueIdList_.swap(clearList);
+        for (auto& id : ids) {
+            uniqueIdList_.erase(id.first);
+        }
     }
-    for (const auto& uniqueId : clearList) {
-        ReleasePixelMapCache(uniqueId);
+    for (auto& id : ids) {
+        ReleasePixelMapCache(id.first, id.second);
+    }
+}
+
+void RSImageCache::Clear()
+{
+    std::vector<std::pair<uint64_t, pid_t>> ids;
+    {
+        std::lock_guard<std::mutex> lock(mapMutex_);
+        while (pixelMapIdRelatedDrawingImageCacheList_.empty() == false) {
+            auto uid = std::get<UID_IDX>(pixelMapIdRelatedDrawingImageCacheList_.back());
+            auto tid = std::get<TID_IDX>(pixelMapIdRelatedDrawingImageCacheList_.back());
+            auto size = std::get<SIZE_IDX>(pixelMapIdRelatedDrawingImageCacheList_.back());
+            pixelMapIdRelatedDrawingImageCacheList_.pop_back();
+            ids.push_back(std::make_pair(uid, tid));
+        }
+        pixelMapIdRelatedDrawingImageCacheSize_ = 0;
+    }
+    {
+        std::unique_lock<std::mutex> lock(uniqueIdListMutex_);
+        for (auto& id : ids) {
+            uniqueIdList_.erase(id.first);
+        }
+    }
+    for (auto& id : ids) {
+        ReleasePixelMapCache(id.first, id.second);
     }
 }
 
@@ -134,7 +182,7 @@ bool RSImageCache::CheckUniqueIdIsEmpty()
     return false;
 }
 
-void RSImageCache::ReleasePixelMapCache(uint64_t uniqueId)
+void RSImageCache::ReleasePixelMapCache(uint64_t uniqueId, pid_t tid)
 {
     std::shared_ptr<Media::PixelMap> pixelMap = nullptr;
     {
@@ -155,10 +203,10 @@ void RSImageCache::ReleasePixelMapCache(uint64_t uniqueId)
                     MemorySnapshot::Instance().RemoveCpuMemory(pid, realSize);
                 }
                 pixelMapCache_.erase(it);
-                ReleaseDrawingImageCacheByPixelMapId(uniqueId);
+                ReleaseDrawingImageCacheByPixelMapId(uniqueId, tid);
             }
         }
-        ReleaseDrawingImageCacheByPixelMapId(uniqueId);
+        ReleaseDrawingImageCacheByPixelMapId(uniqueId, tid);
     }
     pixelMap.reset();
 }
@@ -168,7 +216,18 @@ void RSImageCache::CacheRenderDrawingImageByPixelMapId(
 {
     if (uniqueId > 0 && img) {
         std::lock_guard<std::mutex> lock(mapMutex_);
-        pixelMapIdRelatedDrawingImageCache_[uniqueId][tid] = img;
+        auto it = pixelMapIdRelatedDrawingImageCache_.find(uniqueId);
+        if (it != pixelMapIdRelatedDrawingImageCache_.end()) {
+            auto innerIt = it->second.find(tid);
+            if (innerIt != it->second.end()) {
+                return;
+            }
+        }
+        auto info = img->GetImageInfo();
+        size_t size = info.GetHeight() * info.GetWidth() * info.GetBytesPerPixel();
+        pixelMapIdRelatedDrawingImageCacheList_.emplace_front(std::make_tuple(uniqueId, tid, img, size));
+        pixelMapIdRelatedDrawingImageCacheSize_ += size;
+        pixelMapIdRelatedDrawingImageCache_[uniqueId][tid] = pixelMapIdRelatedDrawingImageCacheList_.begin();
     }
 }
 
@@ -179,18 +238,27 @@ std::shared_ptr<Drawing::Image> RSImageCache::GetRenderDrawingImageCacheByPixelM
     if (it != pixelMapIdRelatedDrawingImageCache_.end()) {
         auto innerIt = it->second.find(tid);
         if (innerIt != it->second.end()) {
-            return innerIt->second;
+            pixelMapIdRelatedDrawingImageCacheList_.splice(pixelMapIdRelatedDrawingImageCacheList_.begin(),
+                pixelMapIdRelatedDrawingImageCacheList_, innerIt->second);
+            return std::get<IMG_IDX>(*(innerIt->second));
         }
     }
     return nullptr;
 }
 
-void RSImageCache::ReleaseDrawingImageCacheByPixelMapId(uint64_t uniqueId)
+void RSImageCache::ReleaseDrawingImageCacheByPixelMapId(uint64_t uniqueId, pid_t tid)
 {
     std::lock_guard<std::mutex> lock(mapMutex_);
     auto it = pixelMapIdRelatedDrawingImageCache_.find(uniqueId);
     if (it != pixelMapIdRelatedDrawingImageCache_.end()) {
-        pixelMapIdRelatedDrawingImageCache_.erase(it);
+        if (tid == -1) {
+            pixelMapIdRelatedDrawingImageCache_.erase(it);
+        } else {
+            it->second.erase(tid);
+            if (it->second.empty()) {
+                pixelMapIdRelatedDrawingImageCache_.erase(it);
+            }
+        }
     }
 }
 } // namespace Rosen
