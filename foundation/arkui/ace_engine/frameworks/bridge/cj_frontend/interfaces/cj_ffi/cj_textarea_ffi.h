@@ -33,6 +33,11 @@ public:
     {
         controller_ = controller;
     }
+    void StopEditing();
+    void SetTextSelection(int32_t selectionStart, int32_t selectionEnd, const std::optional<SelectionOptions>& options);
+    CJRectResult GetTextContentRect();
+    int32_t GetTextContentLinesNum();
+    CJCaretOffset GetCaretOffset();
 
 private:
     RefPtr<TextFieldControllerBase> controller_;
@@ -43,6 +48,12 @@ extern "C" {
 CJ_EXPORT void FfiOHOSAceFrameworkTextAreaCreate(const char* placeholder, const char* text, int64_t controllerID);
 CJ_EXPORT int64_t FfiOHOSAceFrameworkTextAreaControllerCtor();
 CJ_EXPORT void FfiOHOSAceFrameworkTextAreaControllerCaretPosition(int64_t selfID, int32_t value);
+CJ_EXPORT void FfiOHOSAceFrameworkTextAreaControllerStopEditing(int64_t selfID);
+CJ_EXPORT void FfiOHOSAceFrameworkTextAreaControllerSetTextSelection(
+    int64_t selfID, int32_t selectionStart, int32_t selectionEnd, int32_t option);
+CJ_EXPORT CJRectResult FfiOHOSAceFrameworkTextAreaControllerGetTextContentRect(int64_t id);
+CJ_EXPORT int32_t FfiOHOSAceFrameworkTextAreaControllerGetTextContentLineCount(int64_t id);
+CJ_EXPORT CJCaretOffset FfiOHOSAceFrameworkTextAreaControllerGetCaretOffset(int64_t id);
 }
 
 #endif // OHOS_ACE_FRAMEWORK_CJ_TEXTAREA_FFI_H
