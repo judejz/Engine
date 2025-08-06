@@ -84,6 +84,7 @@ void CJAbilityObject::OnCreate(const AAFwk::Want& want, const LaunchParam& launc
     CJLaunchParam param;
     param.launchReason = launchParam.launchReason;
     param.lastExitReason = launchParam.lastExitReason;
+    param.lastExitMessage = "exit 0."; // TODO: 临时值
     g_cjAbilityFuncs->cjAbilityOnStart(id_, wantHandle, param);
 }
 
