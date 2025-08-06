@@ -142,7 +142,7 @@ template("ace_core_interfaces_native_node") {
         "node/image_animator_modifier.cpp",
       ]
     }
-    if (defined(loading_process_components_support) && loading_process_components_support) {
+    if (defined(loading_progress_components_support) && loading_progress_components_support) {
       sources += [
         "node/node_loading_progress_modifier.cpp",
       ]

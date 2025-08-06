@@ -122,7 +122,7 @@ template("cj_frontend_source_set") {
       "interfaces/cj_ffi/cj_list_ffi.cpp",
       "interfaces/cj_ffi/cj_list_item_ffi.cpp",
       "interfaces/cj_ffi/cj_list_item_group_ffi.cpp",
-      # "interfaces/cj_ffi/cj_loading_progress_ffi.cpp",
+      "interfaces/cj_ffi/cj_loading_progress_ffi.cpp",
       # "interfaces/cj_ffi/cj_marquee_ffi.cpp",
       # "interfaces/cj_ffi/cj_menu_ffi.cpp",
       # "interfaces/cj_ffi/cj_menu_item_ffi.cpp",
