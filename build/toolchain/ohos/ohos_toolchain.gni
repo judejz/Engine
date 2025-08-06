@@ -53,7 +53,7 @@ template("ohos_clang_toolchain") {
     } else if (invoker.target_name == "ohos_clang_riscv64") {
       abi_target = "riscv64-linux-ohos"
     } else if (invoker.target_name == "ohos_clang_x86_64") {
-      abi_target = "x86_64-linux-ohos"
+      abi_target = "aarch64-linux-ohos"
     } else if (invoker.target_name == "ohos_clang_loongarch64") {
       abi_target = "loongarch64-linux-ohos"
     }

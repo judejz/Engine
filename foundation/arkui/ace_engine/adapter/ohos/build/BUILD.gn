@@ -13,7 +13,24 @@
 
 import("//build/ohos.gni")
 import("//foundation/arkui/ace_engine/ace_config.gni")
-import("//foundation/arkui/ace_engine/build/ace_controller.gni")
+# import("//foundation/arkui/ace_engine/build/ace_controller.gni")
+import("config.gni")
+
+# libace target
+ohos_shared_library("libkeels_ohos") {
+  deps = [
+    "$ace_root/interfaces/native:ace_packages_ndk"
+    # "$ace_root/build:libace_static_ohos",
+    # "$ace_root/frameworks/bridge/cj_frontend:cj_frontend_source_set_ohos",
+    # "$ace_root/interfaces/native:ace_static_ndk",
+    # "//foundation/appframework/icu_data:static_icudata",
+  ]
+  public_configs = [ "//foundation/arkui/interfaces:ace_interfaces_config" ]
+
+  version_script = "libkeels_ohos.map"
+  part_name = "keels"
+  subsystem_name = "arkui"
+}
 
 # Install packages
 group("ace_packages") {

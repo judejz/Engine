@@ -1,0 +1,93 @@
+# Copyright 2014 The Chromium Authors. All rights reserved.
+# Use of this source code is governed by a BSD-style license that can be
+# found in the LICENSE file.
+
+# This file contains common system config stuff for the AOSP build.
+
+# NOTE: Because Chrome OS builds may depend on targets built with the AOSP
+# toolchain, this GNI file may be read and processed from within Chrome OS
+# toolchains. Checking |is_android| here would therefore be too restrictive.
+
+if (is_ohos) {
+  import("//build/misc/overrides/build.gni")
+  import("//build/config/ohos/config.gni")
+  import("//build/build_plugins/config/ohos/abi.gni")
+  import("//build/build_plugins/config/ohos/sdk.gni")
+  
+  default_app_public_key_path =
+      "//build/proprietary/sign/huawei_apkkey_11v_testkey.x509.pem"
+  default_app_private_key_path = "huawei_apkkey_11v_testkey.pk8"
+
+  default_hapsigner = "//prebuilts/signcenter/hapsigntool/hapsigntoolv2.jar"
+  default_hap_signature_algorithm = "SHA256withECDSA"
+  default_hap_certificate_profile =
+      "//prebuilts/signcenter/hapsigntool/AppProvision.PROFILE"
+  default_hap_keystore_path = "//prebuilts/signcenter/key/OpenHarmony.p12"
+  default_hap_cert_path =
+      "//prebuilts/signcenter/certificates/OpenHarmonyApplication.pem"
+
+  # Path to where selected build variables are written to.
+  ohos_build_vars = "$root_build_dir/build_ohos_vars.txt"
+
+  # Host stuff -----------------------------------------------------------------
+
+  # Defines the name the AOSP build gives to the current host CPU
+  # architecture, which is different than the names GN uses.
+  if (host_cpu == "x64" || host_cpu == "arm64") {
+    ohos_host_arch = "x86_64"
+  } else if (host_cpu == "x86") {
+    ohos_host_arch = "x86"
+  } else {
+    assert(false, "Need AOSP toolchain support for your build CPU arch.")
+  }
+
+  # Defines the name the aosp build gives to the current host CPU
+  # architecture, which is different than the names GN uses.
+  if (host_os == "linux") {
+    ohos_host_os = "linux"
+  } else if (host_os == "mac") {
+    ohos_host_os = "darwin"
+  } else {
+    assert(false, "Need OHOS toolchain support for your build OS.")
+  }
+
+  # Directories and files ------------------------------------------------------
+  #
+  # We define may of the dirs strings here for each output architecture (rather
+  # than just the current one) since these are needed by the AOSP toolchain
+  # file to define toolchains for all possible targets in one pass.
+  # ohos_sdk_native = getenv("OHOS_SDK_NATIVE")
+  OHOS_SDK_NATIVE = "/Applications/DevEco-Studio.app/Contents/sdk/default/openharmony/native"
+  ohos_sysroot = "${OHOS_SDK_NATIVE}/sysroot"
+  ohos_llvm_dir = "${OHOS_SDK_NATIVE}/llvm"
+
+  # This is only needed for the current GN toolchain, so we
+  # only need to define the current one, rather than one for every platform
+  # like the toolchain roots.
+  if (current_cpu == "arm") {
+    abi_target = "arm-linux-ohos"
+  } else if (current_cpu == "x86") {
+    abi_target = ""
+  } else if (current_cpu == "arm64") {
+    abi_target = "aarch64-linux-ohos"
+  } else if (current_cpu == "x86_64") {
+    abi_target = "aarch64-linux-ohos"
+  } else if (current_cpu == "riscv64") {
+    abi_target = "riscv64-linux-ohos"
+  } else if (current_cpu == "mipsel") {
+    abi_target = "mipsel-linux-ohos"
+  } else if (current_cpu == "loongarch64") {
+    abi_target = "loongarch64-linux-ohos"
+  } else {
+    assert(false, "Architecture not supported")
+  }
+  if (current_cpu != "riscv64") {
+    clang_version = "15.0.4"
+    libgwp_asan_file = "${ohos_llvm_dir}/lib/clang/${clang_version}/lib/${abi_target}/libclang_rt.gwp_asan.a"
+  }
+  print("ohos_sysroot ${ohos_sysroot}")
+  print("ohos_llvm_dir ${ohos_llvm_dir}")
+
+  libcxxabi_file = "${ohos_llvm_dir}/lib/${abi_target}/libc++abi.a"
+  libcxx_ndk_shared_file = "${ohos_llvm_dir}/lib/${abi_target}/libc++_shared.so"
+}

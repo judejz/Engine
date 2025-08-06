@@ -1,0 +1,176 @@
+# Copyright 2014 The Chromium Authors. All rights reserved.
+# Use of this source code is governed by a BSD-style license that can be
+# found in the LICENSE file.
+
+import("//build/config/clang/clang.gni")
+import("//build/config/compiler/compiler.gni")
+import("//build/build_plugins/config/ohos/config.gni")
+
+import("//build/config/c++/c++.gni")
+import("//build/config/sanitizers/sanitizers.gni")
+import("//build/build_plugins/templates/java/rules.gni")
+
+assert(is_ohos)
+
+# This is included by reference in the //build/config/compiler config that
+# is applied to all targets. It is here to separate out the logic that is
+# AOSP-only.
+config("compiler") {
+  cflags = [
+    "-ffunction-sections",
+    "-fno-short-enums",
+  ]
+  defines = [
+    "OHOS",
+
+    # The NDK has these things, but doesn't define the constants to say that it
+    # does. Define them here instead.
+    "HAVE_SYS_UIO_H",
+  ]
+
+  if (current_cpu == "mips64el") {
+    cflags += [
+      # Have to force IAS for mips64.
+      "-fintegrated-as",
+    ]
+  }
+
+  ldflags = [
+    "-Wl,--no-undefined",
+
+    # Don't allow visible symbols from libc++ to be re-exported.
+    "-Wl,--exclude-libs=libc++_static.a",
+
+    # Don't allow visible symbols from libraries that contain
+    # assembly code with symbols that aren't hidden properly.
+    # http://crbug.com/448386
+    "-Wl,--exclude-libs=libvpx_assembly_arm.a",
+  ]
+
+  if (current_cpu == "arm") {
+    abi_target = "arm-linux-ohos"
+  } else if (current_cpu == "x86") {
+    abi_target = ""
+  } else if (current_cpu == "arm64") {
+    abi_target = "aarch64-linux-ohos"
+  } else if (current_cpu == "x86_64") {
+    # Place holder for x64 support, not tested.
+    abi_target = "aarch64-linux-ohos"
+  } else if (current_cpu == "riscv64") {
+    abi_target = "riscv64-linux-ohos"
+  } else if (current_cpu == "mipsel") {
+    # Place holder for mips64 support, not tested.
+    abi_target = "mipsel-linux-ohos"
+  } else if (current_cpu == "loongarch64") {
+    abi_target = "loongarch64-linux-ohos"
+  } else {
+    assert(false, "Architecture not supported")
+  }
+
+  cflags += [
+    "--target=$abi_target",
+    "-isystem" + rebase_path("$ohos_sysroot/usr/include/$abi_target",
+                             root_build_dir),
+    "-D__OHOS__",
+  ]
+  ldflags += [ "--target=$abi_target" ]
+
+  # if (ndk_api_level < 20) {
+  #   cflags += [ "-DHAVE_PTHREAD_COND_TIMEDWAIT_MONOTONIC=1" ]
+  # }
+
+  # Assign any flags set for the C compiler to asmflags so that they are sent
+  # to the assembler.
+  asmflags = cflags
+}
+
+# This is included by reference in the //build/config/compiler:runtime_library
+# config that is applied to all targets. It is here to separate out the logic
+# that is AOSP-only. Please see that target for advice on what should go in
+# :runtime_library vs. :compiler.
+config("runtime_library") {
+  print("sjq: root_build_dir: " + root_build_dir)
+  cflags_cc = []
+  if (!use_custom_libcxx) {
+    cflags_cc += [
+      "-isystem" + rebase_path("$ohos_llvm_dir/include/c++/v1", root_build_dir),
+    ]
+  }
+
+  defines = [
+    "__GNU_SOURCE=1",  # Necessary for clone().
+    "CHROMIUM_CXX_TWEAK_INLINES",  # Saves binary size.
+  ]
+  ldflags = [
+    "-nostdlib",
+    "--sysroot=" + rebase_path("$ohos_sysroot", root_build_dir)
+  ]
+  lib_dirs = [
+    rebase_path("$ohos_llvm_dir/lib/${abi_target}", root_build_dir),
+  ]
+  libs = []
+  if (!use_custom_libcxx) {
+    # The libc++ runtime library (must come first).
+    # ASan needs to dynamically link to libc++ even in static builds so
+    # that it can interpose operator new.
+    if (is_component_build || is_asan) {
+      libs += [ "c++_shared" ]
+    } else {
+      libs += [ "c++_static" ]
+    }
+    libs += [ "c++abi" ]
+  }
+  # unwind 库（所有架构统一放在 clang 目录）
+  libs += [
+    rebase_path("$ohos_llvm_dir/lib/${abi_target}/libunwind.a",
+                root_build_dir),
+  ]
+  # Clang builtins 运行时
+  clang_version = "15.0.4"
+  libs += [
+    rebase_path("$ohos_llvm_dir/lib/clang/${clang_version}/lib/${abi_target}/libclang_rt.builtins.a",
+                root_build_dir),
+    "c",         # musl libc
+  ]
+  # 老版本 ARM v6 需要额外 atomic
+  if (current_cpu == "arm" && arm_version == 6) {
+    libs += [ "atomic" ]
+  }
+  # 非 MIPS 打开 textrel 警告
+  if (current_cpu != "mipsel" && current_cpu != "mips64el") {
+    ldflags += [ "-Wl,--warn-shared-textrel" ]
+  }
+
+  if (current_cpu != "mipsel" && current_cpu != "mips64el") {
+    ldflags += [ "-Wl,--warn-shared-textrel" ]
+  }
+}
+
+config("executable_config") {
+  cflags = [ "-fPIE" ]
+  asmflags = [ "-fPIE" ]
+  ldflags = [ "-pie" ]
+}
+
+config("lld_pack_relocations") {
+  ldflags = [ "-Wl,--pack-dyn-relocs=android" ]
+}
+
+# Used for instrumented build to generate the orderfile.
+config("default_orderfile_instrumentation") {
+  if (use_order_profiling) {
+    cflags = [ "-finstrument-function-entry-bare" ]
+    if (use_thin_lto) {
+      ldflags = [ "-Wl,-u,__cyg_profile_func_enter_bare" ]
+    }
+  }
+}
+
+config("default_libs") {
+  if (is_ohos) {
+    libs = [
+      "dl",
+      "m",
+    ]
+  }
+}

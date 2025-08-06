@@ -16,7 +16,8 @@ import("//build/ohos_var.gni")
 import("//build/templates/metadata/module_info.gni")
 
 if (is_ohos) {
-  import("//build/config/ohos/abi.gni")
+  # import("//build/config/ohos/abi.gni")
+  import("//build/build_plugins/config/ohos/abi.gni")
 }
 
 template("merge_profile") {

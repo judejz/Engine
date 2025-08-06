@@ -76,6 +76,8 @@ CJAbilityObject::~CJAbilityObject()
 
 void CJAbilityObject::OnCreate(const AAFwk::Want& want, const LaunchParam& launchParam) const
 {
+    HILOG_ERROR("CJAbilityObject::OnCreate");
+    HILOG_ERROR(want.toString());
     if (g_cjAbilityFuncs == nullptr) {
         HILOG_ERROR("null cjAbilityFunc");
         return;

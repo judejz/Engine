@@ -228,9 +228,9 @@ group("common_deps") {
     public_deps += [ "//third_party/afl" ]
   }
 
-  if (is_ohos && use_order_profiling) {
-    public_deps += []
-  }
+  # if (is_ohos && use_order_profiling) {
+  #   public_deps += []
+  # }
 
   if (use_musl && current_toolchain != host_toolchain && !is_mingw) {
     public_deps += [ "//third_party/musl:soft_shared_libs" ]
@@ -300,12 +300,12 @@ config("executable_config") {
   } else if (is_mac) {
     configs += [ "//build/config/mac:mac_dynamic_flags" ]
   } else if (is_linux || is_ohos || current_os == "aix") {
-    configs += [ "//build/config/gcc:executable_ldconfig" ]
-    if (is_ohos) {
-      configs += [ "//build/config/ohos:executable_config" ]
-    } else if (is_linux) {
-      configs += [ "//build/config/linux:executable_config" ]
-    }
+    # configs += [ "//build/config/gcc:executable_ldconfig" ]
+    # if (is_ohos) {
+    #   configs += [ "//build/config/ohos:executable_config" ]
+    # } else if (is_linux) {
+    #   configs += [ "//build/config/linux:executable_config" ]
+    # }
   }
 
   # If we're using the prebuilt instrumented libraries with the sanitizers, we

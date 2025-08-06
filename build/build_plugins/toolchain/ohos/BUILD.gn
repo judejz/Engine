@@ -1,0 +1,112 @@
+# Copyright (c) 2023 Huawei Device Co., Ltd.
+# Licensed under the Apache License, Version 2.0 (the "License");
+# you may not use this file except in compliance with the License.
+# You may obtain a copy of the License at
+#
+#     http://www.apache.org/licenses/LICENSE-2.0
+#
+# Unless required by applicable law or agreed to in writing, software
+# distributed under the License is distributed on an "AS IS" BASIS,
+# WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+# See the License for the specific language governing permissions and
+# limitations under the License.
+
+import("//build/config/clang/clang.gni")
+import("//build/config/sysroot.gni")  # Imports aosp/config.gni.
+import("//build/toolchain/gcc_toolchain.gni")
+import("//build/build_plugins/config/ohos/config.gni")
+
+declare_args() {
+  # Whether unstripped binaries, i.e. compiled with debug symbols, should be
+  # considered runtime_deps rather than stripped ones.
+  ohos_unstripped_runtime_outputs = true
+}
+
+# The AOSP clang toolchains share most of the same parameters, so we have this
+# wrapper around gcc_toolchain to avoid duplication of logic.
+#
+# Parameters:
+#  - toolchain_root
+#      Path to cpu-specific toolchain within the ndk.
+#  - sysroot
+#      Sysroot for this architecture.
+#  - lib_dir
+#      Subdirectory inside of sysroot where libs go.
+#  - binary_prefix
+#      Prefix of compiler executables.
+template("ohos_clang_toolchain") {
+  gcc_toolchain(target_name) {
+    assert(defined(invoker.toolchain_args),
+           "toolchain_args must be defined for ohos_clang_toolchain()")
+    toolchain_args = invoker.toolchain_args
+    toolchain_args.current_os = "ohos"
+    if (defined(invoker.extra_cppflags)) {
+      extra_cppflags = invoker.extra_cppflags
+    }
+
+    # Output linker map files for binary size analysis.
+    enable_linker_map = true
+
+    _lib_dir = rebase_path("${invoker.sysroot}/${invoker.lib_dir}", root_build_dir)
+    # 启动/退出文件
+    libs_section_prefix = "${_lib_dir}/Scrt1.o ${_lib_dir}/crti.o"
+    libs_section_postfix = "${_lib_dir}/crtn.o"
+    solink_libs_section_prefix = "${_lib_dir}/crti.o"
+    solink_libs_section_postfix = "${_lib_dir}/crtn.o"
+
+    # 工具路径
+    _prefix = rebase_path("${invoker.toolchain_root}/bin", root_build_dir)
+    cc = "${_prefix}/clang"
+    cxx = "${_prefix}/clang++"
+    ar = "${_prefix}/llvm-ar"
+    ld = cxx
+    readelf = "${_prefix}/llvm-readobj"
+    nm = "${_prefix}/llvm-nm"
+
+    if (!defined(toolchain_args.is_debug)) {
+      strip = "${_prefix}/llvm-strip"
+      use_unstripped_as_runtime_outputs = ohos_unstripped_runtime_outputs
+    }
+
+    # Don't use .cr.so for loadable_modules since they are always loaded via
+    # absolute path.
+    loadable_module_extension = ".so"
+  }
+}
+
+ohos_clang_toolchain("ohos_clang_arm") {
+  toolchain_root = ohos_llvm_dir
+  sysroot = ohos_sysroot
+  lib_dir = "usr/lib/arm-linux-ohos"
+  toolchain_args = {
+    current_cpu = "arm"
+    # target_platform = "phone"
+  }
+}
+
+ohos_clang_toolchain("ohos_clang_arm64") {
+  toolchain_root = ohos_llvm_dir
+  sysroot = ohos_sysroot
+  lib_dir = "usr/lib/aarch64-linux-ohos"
+  toolchain_args = {
+    current_cpu = "arm64"
+  }
+}
+
+ohos_clang_toolchain("ohos_clang_x86_64") {
+  toolchain_root = ohos_llvm_dir
+  sysroot = ohos_sysroot
+  lib_dir = "usr/lib/aarch64-linux-ohos"
+  toolchain_args = {
+    current_cpu = "arm64"
+  }
+}
+
+# ohos_clang_toolchain("ohos_clang_x86_64") {
+#   toolchain_root = ohos_llvm_dir
+#   sysroot = ohos_sysroot
+#   lib_dir = "usr/lib/x86_64-linux-ohos"
+#   toolchain_args = {
+#     current_cpu = "x86_64"
+#   }
+# }

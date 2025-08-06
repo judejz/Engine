@@ -2,7 +2,9 @@
 .cache/
 prebuilts/
 out/
+out_android/
 __pycache__/
 */package.json
 third_party
 download_report.json
+.DS_Store

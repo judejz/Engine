@@ -49,4 +49,21 @@ config("keels_warning") {
       "-Wno-error=unused-but-set-parameter",
     ]
   }
+
+  if (is_ohos) {
+    cflags += [ "-Wno-error=implicit-float-conversion" ]
+    cflags -= [
+      # "-Wno-error=implicit-int-float-conversion",
+      # "-Wno-error=c99-designator",
+      # "-Wno-error=anon-enum-enum-conversion",
+      # "-Wno-error=sizeof-array-div",
+      # "-Wno-error=deprecated-copy",
+      # "-mno-outline-atomics",
+      # "-Wno-error=reserved-identifier",
+      # "-Wno-error=suggest-destructor-override",
+      # "-Wno-error=suggest-override",
+      # "-Wno-error=unused-but-set-variable",
+      # "-Wno-error=unused-but-set-parameter",
+    ]
+  }
 }

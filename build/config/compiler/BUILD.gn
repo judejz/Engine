@@ -19,7 +19,7 @@ if (is_android) {
   import("//build/build_plugins/config/aosp/config.gni")
 }
 if (is_ohos) {
-  import("//build/config/ohos/config.gni")
+  import("//build/build_plugins/config/ohos/config.gni")
 }
 if (is_mac) {
   import("//build/config/mac/symbols.gni")
@@ -199,7 +199,7 @@ config("compiler") {
   if (is_win) {
     configs += [ "//build/config/win:compiler" ]
   } else if (is_ohos) {
-    configs += [ "//build/config/ohos:compiler" ]
+    configs += [ "//build/build_plugins/config/ohos:compiler" ]
   } else if (is_linux) {
     configs += [ "//build/config/linux:compiler" ]
   } else if (is_nacl) {
@@ -840,7 +840,7 @@ config("runtime_library") {
   } else if (is_mac) {
     configs += [ "//build/config/mac:runtime_library" ]
   } else if (is_ohos) {
-    configs += [ "//build/config/ohos:runtime_library" ]
+    configs += [ "//build/build_plugins/config/ohos:runtime_library" ]
   } else if (is_android) {
     configs += [ "//build/build_plugins/config/aosp:runtime_library" ]
   } else if (is_ios) {

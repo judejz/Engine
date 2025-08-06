@@ -12,7 +12,7 @@
 # limitations under the License.
 
 import("//build/config/clang/clang.gni")
-import("//build/config/ohos/config.gni")
+import("//build/build_plugins/config/ohos/config.gni")
 import("//build/config/security/security_config.gni")
 import("//build/ohos/notice/notice.gni")
 import("//build/ohos_var.gni")
@@ -1036,7 +1036,7 @@ template("ohos_shared_library") {
                            inputs_args,
                            "string")
       if (result == "") {
-        configs += [ "//build/config/ohos:adlt_config" ]
+        # configs += [ "//build/config/ohos:adlt_config" ]
       }
     }
 
@@ -1103,7 +1103,7 @@ template("ohos_shared_library") {
             current_cpu == "riscv64" || current_cpu == "loongarch64") {
           libs += [ "unwind" ]
         }
-
+        # libclang_rt_file = 
         libs += [ rebase_path(libclang_rt_file) ]
         if (target_name != "libpcre2" && target_name != "libselinux" &&
             target_name != "libsec_shared" && target_name != "libsepol") {

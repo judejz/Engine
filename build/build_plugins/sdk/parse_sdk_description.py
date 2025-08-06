@@ -169,6 +169,9 @@ def filter(arch_list, runtime_mode, gen_full_sdk, target_cpu):
 
 def parse_description_file(options):
     data = read_json_file(options.sdk_description_file)
+    print("==========================================")
+    print("read_json_file" + options.sdk_description_file)
+    print(data)
     if data is None:
         raise Exception("read file '{}' failed.".format(
             options.sdk_description_file))

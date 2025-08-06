@@ -21,7 +21,7 @@ declare_args() {
   #clang_use_chrome_plugins = is_clang && !is_nacl && !use_xcode_clang
   clang_use_chrome_plugins = false
 
-  clang_base_path = default_clang_base_path
+  # clang_base_path = default_clang_base_path
 
   clang_lib_base_path = clang_lib_path
 

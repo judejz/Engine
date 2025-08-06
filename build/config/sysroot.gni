@@ -17,8 +17,9 @@ if (current_os == target_os && current_cpu == target_cpu &&
     target_sysroot != "") {
   sysroot = target_sysroot
 } else if (is_ohos) {
-  import("//build/config/ohos/config.gni")
-  sysroot = "${musl_sysroot}"
+  # import("//build/config/ohos/config.gni")
+  # sysroot = "${musl_sysroot}"
+  import("//build/build_plugins/config/ohos/sysroot.gni")
 } else if (is_android || (is_linux && use_sysroot)) {
   import("//build/build_plugins/config/aosp/sysroot.gni")
 } else if (is_mac) {

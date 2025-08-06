@@ -149,3 +149,19 @@ ohos_static_library("libhilog_base") {
   subsystem_name = "hiviewdfx"
   part_name = "hilog"
 }
+
+ohos_static_library("libhilog") {
+  public_configs = [ ":libhilog_base_pub_cfg" ]
+  sources = [ "$libhilog_base_root/hilog_base.c" ]
+  sources += [ "$vsnprintf_root/vsnprintf_s_p.c" ]
+  include_dirs = [
+    "$vsnprintf_root/include",
+    "include",                                   # innerkits include
+  ]
+  defines = [
+    "__RECV_MSG_WITH_UCRED_",
+    "HILOG_PROHIBIT_ALLOCATION",
+  ]
+  subsystem_name = "hiviewdfx"
+  part_name = "hilog"
+}

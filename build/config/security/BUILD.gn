@@ -18,6 +18,17 @@ config("auto_var_pattern_init_config") {
   cflags = [ "-ftrivial-auto-var-init=pattern" ]
 }
 
+# Set the uninitialized local variables to zero. But it will be removed from clang int the future.
+# Currently, enabling the config of pattern for all components is impractical and may cause system
+# instability. So on the premise that the system is stable, the config of zero need to be gradually replaced with
+# the config of pattern.
+config("auto_var_zero_init_config") {
+  cflags = [
+    "-ftrivial-auto-var-init=zero",
+    #"-enable-trivial-auto-var-init-zero-knowing-it-will-be-removed-from-clang",
+  ]
+}
+
 # Do not set the uninitialized local variables to any value.
 config("auto_var_uninit_config") {
   cflags = [ "-ftrivial-auto-var-init=uninitialized" ]

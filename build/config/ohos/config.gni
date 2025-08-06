@@ -32,7 +32,7 @@ if (is_ohos) {
   } else if (current_cpu == "arm64") {
     abi_target = "aarch64-linux-ohos"
   } else if (current_cpu == "x86_64") {
-    abi_target = "x86_64-linux-ohos"
+    abi_target = "aarch64-linux-ohos"
   } else if (current_cpu == "riscv64") {
     abi_target = "riscv64-linux-ohos"
   } else if (current_cpu == "mipsel") {
@@ -42,6 +42,7 @@ if (is_ohos) {
   } else {
     assert(false, "Architecture not supported")
   }
+  clang_base_path = "/Applications/DevEco-Studio.app/Contents/sdk/default/openharmony/native/llvm"
   if (current_cpu != "riscv64") {
     libgwp_asan_file = "${clang_base_path}/lib/clang/${clang_version}/lib/${abi_target}/libclang_rt.gwp_asan.a"
   }
