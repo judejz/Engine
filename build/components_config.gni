@@ -31,7 +31,7 @@ grid_components_support = false
 image_animator_components_support = false
 indexer_components_support = false
 linear_split_components_supports = false
-loading_process_components_support = false
+loading_progress_components_support = false
 marquee_components_support = false
 navigation_components_support = false
 navigator_components_support = false
@@ -127,9 +127,9 @@ if (defined(components_config.linear_split_components_supports) &&
   components_config.linear_split_components_supports == true) {
   linear_split_components_supports = true
 }
-if (defined(components_config.loading_process_components_support) &&
-  components_config.loading_process_components_support == true) {
-  loading_process_components_support = true
+if (defined(components_config.loading_progress_components_support) &&
+  components_config.loading_progress_components_support == true) {
+  loading_progress_components_support = true
 }
 if (defined(components_config.marquee_components_support) &&
   components_config.marquee_components_support == true) {
@@ -307,8 +307,8 @@ if (defined(indexer_components_support) && indexer_components_support == true) {
 if (defined(linear_split_components_supports) && linear_split_components_supports == true) {
   defines += [ "LINEAR_SPLIT_SUPPORTED" ]
 }
-if (defined(loading_process_components_support) && loading_process_components_support == true) {
-  defines += [ "LOADING_PROCESS_SUPPORTED" ]
+if (defined(loading_progress_components_support) && loading_progress_components_support == true) {
+  defines += [ "LOADING_PROGRESS_SUPPORTED" ]
 }
 if (defined(marquee_components_support) && marquee_components_support == true) {
   defines += [ "MARQUEE_SUPPORTED" ]
