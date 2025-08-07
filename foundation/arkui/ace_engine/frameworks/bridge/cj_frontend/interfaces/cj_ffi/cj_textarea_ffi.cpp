@@ -96,10 +96,8 @@ void FfiOHOSAceFrameworkTextAreaCreate(const char* placeholder, const char* text
     }
     std::string placeholderStr8(placeholder);
     std::string textStr8(text);
-
-    auto placeholderOpt = placeholderStr8.empty() ? std::nullopt : std::optional(placeholderStr8);
-    auto textOpt = textStr8.empty() ? std::nullopt : std::optional(textStr8);
-    auto nativeController = TextFieldModel::GetInstance()->CreateTextArea(placeholderOpt, textOpt);
+    auto nativeController = TextFieldModel::GetInstance()->CreateTextArea(UtfUtils::Str8DebugToStr16(placeholderStr8),
+        UtfUtils::Str8DebugToStr16(textStr8));
     controller->SetController(nativeController);
 }
 
