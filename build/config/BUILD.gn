@@ -302,7 +302,7 @@ config("executable_config") {
   } else if (is_linux || is_ohos || current_os == "aix") {
     configs += [ "//build/config/gcc:executable_ldconfig" ]
     if (is_ohos) {
-      configs += [ "//build/config/ohos:executable_config" ]
+      # configs += [ "//build/config/ohos:executable_config" ]
     } else if (is_linux) {
       configs += [ "//build/config/linux:executable_config" ]
     }

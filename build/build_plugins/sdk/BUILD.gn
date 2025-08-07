@@ -56,7 +56,9 @@ foreach(p, target_platform_list) {
 if (gen_full_sdk) {
   parse_args += [ "--gen-full-sdk" ]
 }
-
+# parse_args: ["--sdk-description-file", "../../build/build_plugins/sdk/arkui_cross_sdk_description_std.json", "--sdk-modules-gni", "gen/build/ohos/sdk/arkui_cross_sdk_modules.gni", "--sdk-install-info-file", "gen/build/ohos/sdk/arkui_cross_sdk_install_paths.json", "--sdk-types-file", "gen/build/ohos/sdk/generated_sdk_types.txt", "--base-platform", "phone", "--variant-to-product", "../../build/build_plugins/sdk/variant_to_product.json", "--source-root-dir", "../../", "--node-js", "../../prebuilts/build-tools/common/nodejs/current/bin/node", "--platform", "android", "--runtime-mode", "release", "--target-cpu", "arm64", "--platforms", "phone"]
+# parse_args: ["--sdk-description-file", "../../build/build_plugins/sdk/arkui_cross_sdk_description_std.json", "--sdk-modules-gni", "gen/build/ohos/sdk/arkui_cross_sdk_modules.gni", "--sdk-install-info-file", "gen/build/ohos/sdk/arkui_cross_sdk_install_paths.json", "--sdk-types-file", "gen/build/ohos/sdk/generated_sdk_types.txt", "--base-platform", "phone", "--variant-to-product", "../../build/build_plugins/sdk/variant_to_product.json", "--source-root-dir", "../../", "--node-js", "../../prebuilts/build-tools/common/nodejs/current/bin/node", "--platform", "ohos", "--runtime-mode", "release", "--target-cpu", "arm64", "--platforms", "phone"]
+print("parse_args: $parse_args")
 exec_script(parse_script, parse_args)
 
 sdk_types = read_file(generated_sdk_types_file, "list lines")

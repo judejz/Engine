@@ -6,10 +6,11 @@ import("//build/toolchain/toolchain.gni")
 
 declare_args() {
   toolchains_dir = "//prebuilts/clang/ohos"
+  ohos_toolchains_dir = "/Applications/DevEco-Studio.app/Contents/sdk/default/openharmony/native"
 }
 if (!is_llvm_build) {
-  default_clang_base_path = "${toolchains_dir}/${host_platform_dir}/llvm"
-  clang_lib_path = "${toolchains_dir}/${host_platform_dir}/llvm/lib/clang/${clang_version}/lib"
+  default_clang_base_path = "${ohos_toolchains_dir}/llvm"
+  clang_lib_path = "${ohos_toolchains_dir}/llvm/lib/clang/${clang_version}/lib"
 } else {
   default_clang_base_path = "//out/llvm-install"
   clang_lib_path = "//out/llvm-install/lib/clang/${clang_version}/lib"
@@ -24,6 +25,6 @@ declare_args() {
   clang_base_path = default_clang_base_path
 
   clang_lib_base_path = clang_lib_path
-
-  clang_stl_path = "${toolchains_dir}/${host_platform_dir}/libcxx-ndk/lib"
+  clang_stl_path = "${default_clang_base_path}/lib"
+  # clang_stl_path = "${toolchains_dir}/${host_platform_dir}/libcxx-ndk/lib"
 }

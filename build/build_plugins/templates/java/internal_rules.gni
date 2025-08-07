@@ -541,7 +541,7 @@ template("write_build_config") {
 }
 
 if (enable_java_templates) {
-  if (is_android || is_ohos) {
+  if (is_android) {
     aosp_default_aapt_path =
         "${ANDROID_HOME}/build-tools/$aosp_sdk_build_tools_version/aapt"
     aosp_default_aapt2_path =

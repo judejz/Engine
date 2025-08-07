@@ -42,11 +42,14 @@ if (is_ohos) {
   } else {
     assert(false, "Architecture not supported")
   }
+  ohos_clang_base_path = "/Applications/DevEco-Studio.app/Contents/sdk/default/openharmony/native/llvm"
   if (current_cpu != "riscv64") {
-    libgwp_asan_file = "${clang_base_path}/lib/clang/${clang_version}/lib/${abi_target}/libclang_rt.gwp_asan.a"
+    libgwp_asan_file = "${ohos_clang_base_path}/lib/clang/${clang_version}/lib/${abi_target}/libclang_rt.gwp_asan.a"
   }
-  libclang_rt_file = "${clang_base_path}/lib/clang/${clang_version}/lib/${abi_target}/libclang_rt.builtins.a"
-  libcxxabi_file = "${clang_base_path}/lib/${abi_target}/libc++abi.a"
+  libclang_rt_file = "${ohos_clang_base_path}/lib/clang/${clang_version}/lib/${abi_target}/libclang_rt.builtins.a"
+  libcxxabi_file = "${ohos_clang_base_path}/lib/${abi_target}/libc++abi.a"
+  # libcxx_ndk_shared_file = "${clang_base_path}/../libcxx-ndk/lib/${abi_target}/libc++_shared.so"
+  # clang_stl_path = "${toolchains_dir}/${host_platform_dir}/libcxx-ndk/lib"
   libcxx_ndk_shared_file =
-      "${clang_base_path}/../libcxx-ndk/lib/${abi_target}/libc++_shared.so"
+      "${ohos_clang_base_path}/lib/${abi_target}/libc++_shared.so"
 }
