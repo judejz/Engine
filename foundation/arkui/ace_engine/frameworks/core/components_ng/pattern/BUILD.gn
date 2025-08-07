@@ -412,7 +412,7 @@ build_component_ng("pattern_ng") {
       "linear_split/linear_split_pattern.cpp",
     ]
   }
-  if (defined(loading_process_components_support) && loading_process_components_support) {
+  if (defined(loading_progress_components_support) && loading_progress_components_support) {
     sources += [
       "loading_progress/loading_progress_layout_algorithm.cpp",
       "loading_progress/loading_progress_model_ng.cpp",

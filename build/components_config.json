@@ -13,7 +13,7 @@
   "image_animator_components_support" : false,
   "indexer_components_support" : true,
   "linear_split_components_supports" : true,
-  "loading_process_components_support" : false,
+  "loading_progress_components_support" : true,
   "marquee_components_support" : false,
   "navigation_components_support" : false,
   "navigator_components_support" : false,

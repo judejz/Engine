@@ -21,6 +21,31 @@
 #include "core/components_ng/pattern/loading_progress/loading_progress_pattern.h"
 #include "core/components_v2/inspector/inspector_constants.h"
 
+namespace OHOS::Ace {
+std::unique_ptr<LoadingProgressModel> LoadingProgressModel::instance_ = nullptr;
+std::mutex LoadingProgressModel::mutex_;
+
+LoadingProgressModel* LoadingProgressModel::GetInstance()
+{
+    if (!instance_) {
+        std::lock_guard<std::mutex> lock(mutex_);
+        if (!instance_) {
+#ifdef NG_BUILD
+            instance_.reset(new NG::LoadingProgressModelNG());
+#else
+            if (Container::IsCurrentUseNewPipeline()) {
+                instance_.reset(new NG::LoadingProgressModelNG());
+            } else {
+                instance_.reset(new Framework::LoadingProgressModelImpl());
+            }
+#endif
+        }
+    }
+    return instance_.get();
+}
+
+} // namespace OHOS::Ace
+
 namespace OHOS::Ace::NG {
 void LoadingProgressModelNG::Create()
 {

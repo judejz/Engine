@@ -15,6 +15,7 @@
 
 #include "bridge/cj_frontend/interfaces/cj_ffi/cj_loading_progress_ffi.h"
 
+#include "core/components_ng/base/view_abstract_model_ng.h"
 #include "core/components_ng/pattern/loading_progress/loading_progress_model.h"
 
 using namespace OHOS::Ace;
@@ -31,6 +32,30 @@ void FfiOHOSAceFrameworkLoadingProgressSetColor(uint32_t progressColor)
 {
 #ifdef LOADING_PROGRESS_SUPPORTED
     LoadingProgressModel::GetInstance()->SetColor(Color(progressColor));
+#endif
+}
+
+void FfiOHOSAceFrameworkLoadingProgressSetEnableLoading(bool enable)
+{
+#ifdef LOADING_PROGRESS_SUPPORTED
+    LoadingProgressModel::GetInstance()->SetEnableLoading(enable);
+#endif
+}
+
+void FfiOHOSAceFrameworkLoadingProgressForegroundColor(uint32_t color)
+{
+#ifdef LOADING_PROGRESS_SUPPORTED
+    LoadingProgressModel::GetInstance()->SetColor(Color(color));
+#endif
+}
+
+void FfiOHOSAceFrameworkLoadingProgressForegroundColorStrategy(char* strategy)
+{
+#ifdef LOADING_PROGRESS_SUPPORTED
+    if (strcmp(strategy, "invert") == 0) {
+        ForegroundColorStrategy cStrategy = ForegroundColorStrategy::INVERT;
+        ViewAbstractModel::GetInstance()->SetForegroundColorStrategy(cStrategy);
+    }
 #endif
 }
 }
