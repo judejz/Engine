@@ -294,13 +294,15 @@ const std::string Localization::FormatDuration(uint32_t duration, bool needShowH
     return ret;
 }
 
-void Replace(std::string& str, const std::string& from, const std::string& to){
+void ReplaceAll(std::string& str, const std::string& from, const std::string& to){
     if(from.empty()){
         return;
     }
     size_t start_pos = 0;
-    start_pos = str.find(from, start_pos);
-    str.replace(start_pos, from.length(), to);
+    while((start_pos = str.find(from, start_pos)) != std::string::npos){
+        str.replace(start_pos, from.length(), to);
+        start_pos += to.length();
+    }
 }
 
 std::string ToTwoDigits(uint32_t value){
@@ -329,32 +331,33 @@ std::string Localization::FormatDuration(uint32_t duration, const std::string& f
     uint32_t minutes = (needHours || needMinutes) ? (needHours ? (total_seconds % 3600) / 60 : total_seconds / 60) : 0;
     uint32_t seconds = (needHours || needMinutes || needSeconds) ? (total_seconds % 60) : total_seconds;
 
+    std::string retFormat;
+
+    if (needHours) {
+        retFormat = "HH:" + retFormat;
+    }
+
+    if (needMinutes) {
+        retFormat = retFormat + "mm:";
+    }
+
+    if (needSeconds) {
+        retFormat = retFormat + "ss";
+    }
+
+    if (hasSS) {
+        retFormat = retFormat + ".SS";
+    }
+
     std::string hourStr = ToTwoDigits(hours);
     std::string minStr = ToTwoDigits(minutes);
     std::string secStr = ToTwoDigits(seconds);
     std::string centiStr = ToTwoDigits(centiseconds);
 
-    std::string retFormat;
-
-    if (needHours) {
-        retFormat = "HH:" + retFormat;
-        Replace(retFormat, "HH", hourStr);
-    }
-
-    if (needMinutes) {
-        retFormat = retFormat + "mm:";
-        Replace(retFormat, "mm", minStr);
-    }
-
-    if (needSeconds) {
-        retFormat = retFormat + "ss";
-        Replace(retFormat, "ss", secStr);
-    }
-
-    if (hasSS) {
-        retFormat = retFormat + ".SS";
-        Replace(retFormat, "SS", centiStr);
-    }
+    ReplaceAll(retFormat, "HH", hourStr);
+    ReplaceAll(retFormat, "mm", minStr);
+    ReplaceAll(retFormat, "ss", secStr);
+    ReplaceAll(retFormat, "SS", centiStr);
     
     return retFormat;
     // [TODO]support SimpleDataFormat
