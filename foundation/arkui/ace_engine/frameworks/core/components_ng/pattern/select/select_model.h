@@ -101,6 +101,7 @@ public:
     virtual void SetControlSize(const std::optional<ControlSize>& controlSize);
     virtual void SetLayoutDirection(TextDirection value);
     virtual ControlSize GetControlSize();
+    virtual void BackgroundColor(const Color& color) = 0;
 
 private:
     static std::unique_ptr<SelectModel> instance_;
