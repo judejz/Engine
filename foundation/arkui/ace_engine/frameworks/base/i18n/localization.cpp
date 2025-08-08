@@ -352,10 +352,10 @@ std::string Localization::FormatDuration(uint32_t duration, const std::string& f
     std::string secStr = ToTwoDigits(seconds);
     std::string centiStr = ToTwoDigits(centiseconds);
 
-    ReplaceAll(retFormat, "HH", hourStr);
-    ReplaceAll(retFormat, "mm", minStr);
-    ReplaceAll(retFormat, "ss", secStr);
-    ReplaceAll(retFormat, "SS", centiStr);
+    Replace(retFormat, "HH", hourStr);
+    Replace(retFormat, "mm", minStr);
+    Replace(retFormat, "ss", secStr);
+    Replace(retFormat, "SS", centiStr);
     
     return retFormat;
     // [TODO]support SimpleDataFormat
