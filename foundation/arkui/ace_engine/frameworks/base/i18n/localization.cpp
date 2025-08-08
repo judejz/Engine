@@ -299,9 +299,8 @@ void Replace(std::string& str, const std::string& from, const std::string& to){
         return;
     }
     size_t start_pos = 0;
-    if (start_pos = str.find(from, start_pos) != std::string::npos) {
-        str.replace(start_pos, from.length(), to);
-    };
+    start_pos = str.find(from, start_pos);
+    str.replace(start_pos, from.length(), to);
 }
 
 std::string ToTwoDigits(uint32_t value){
@@ -330,33 +329,32 @@ std::string Localization::FormatDuration(uint32_t duration, const std::string& f
     uint32_t minutes = (needHours || needMinutes) ? (needHours ? (total_seconds % 3600) / 60 : total_seconds / 60) : 0;
     uint32_t seconds = (needHours || needMinutes || needSeconds) ? (total_seconds % 60) : total_seconds;
 
-    std::string retFormat;
-
-    if (needHours) {
-        retFormat = "HH:" + retFormat;
-    }
-
-    if (needMinutes) {
-        retFormat = retFormat + "mm:";
-    }
-
-    if (needSeconds) {
-        retFormat = retFormat + "ss";
-    }
-
-    if (hasSS) {
-        retFormat = retFormat + ".SS";
-    }
-
     std::string hourStr = ToTwoDigits(hours);
     std::string minStr = ToTwoDigits(minutes);
     std::string secStr = ToTwoDigits(seconds);
     std::string centiStr = ToTwoDigits(centiseconds);
 
-    Replace(retFormat, "HH", hourStr);
-    Replace(retFormat, "mm", minStr);
-    Replace(retFormat, "ss", secStr);
-    Replace(retFormat, "SS", centiStr);
+    std::string retFormat;
+
+    if (needHours) {
+        retFormat = "HH:" + retFormat;
+        Replace(retFormat, "HH", hourStr);
+    }
+
+    if (needMinutes) {
+        retFormat = retFormat + "mm:";
+        Replace(retFormat, "mm", minStr);
+    }
+
+    if (needSeconds) {
+        retFormat = retFormat + "ss";
+        Replace(retFormat, "ss", secStr);
+    }
+
+    if (hasSS) {
+        retFormat = retFormat + ".SS";
+        Replace(retFormat, "SS", centiStr);
+    }
     
     return retFormat;
     // [TODO]support SimpleDataFormat
