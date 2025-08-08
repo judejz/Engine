@@ -299,8 +299,9 @@ void Replace(std::string& str, const std::string& from, const std::string& to){
         return;
     }
     size_t start_pos = 0;
-    start_pos = str.find(from, start_pos);
-    str.replace(start_pos, from.length(), to);
+    if (start_pos = str.find(from, start_pos) != std::string::npos) {
+        str.replace(start_pos, from.length(), to);
+    };
 }
 
 std::string ToTwoDigits(uint32_t value){
