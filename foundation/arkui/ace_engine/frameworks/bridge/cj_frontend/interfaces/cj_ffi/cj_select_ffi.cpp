@@ -18,9 +18,8 @@
 #include <vector>
 
 #include "cj_lambda.h"
-#include "bridge/cj_frontend/interfaces/cj_ffi/utils.h"
 #include "bridge/common/utils/utils.h"
-#include "core/components/chart/chart_component.h"
+#include "core/components_ng/base/view_abstract_model.h"
 #include "core/components_ng/pattern/select/select_model_ng.h"
 
 using namespace OHOS::Ace;
@@ -68,6 +67,29 @@ void FfiOHOSAceFrameworkSelectSetValue(const char* value)
     SelectModel::GetInstance()->SetValue(value);
 }
 
+void FfiOHOSAceFrameworkSelectSetControlSize(int32_t value)
+{
+    ControlSize size = ControlSize::NORMAL;
+    if (value >= static_cast<int32_t>(ControlSize::SMALL) && value <= static_cast<int32_t>(ControlSize::NORMAL)) {
+        size = static_cast<ControlSize>(value);
+    }
+    SelectModel::GetInstance()->SetControlSize(size);
+}
+
+void FfiOHOSAceFrameworkSelectSetDivider(DividerParams params)
+{
+    Dimension widthDime(params.width, static_cast<DimensionUnit>(params.widthUnit));
+    Dimension startMarginDime(params.startMargin, static_cast<DimensionUnit>(params.startMarginUnit));
+    Dimension endMarginDime(params.endMargin, static_cast<DimensionUnit>(params.endMarginUnit));
+
+    NG::SelectDivider divider;
+    divider.strokeWidth = widthDime;
+    divider.color = Color(params.color);
+    divider.startMargin = startMarginDime;
+    divider.endMargin = endMarginDime;
+
+    SelectModel::GetInstance()->SetDivider(divider);
+}
 void FfiOHOSAceFrameworkSelectSetFont(
     int32_t style, const char* weight, double size, int32_t sizeUnit, const char* family)
 {
@@ -188,6 +210,34 @@ void FfiOHOSAceFrameworkSelectSetMenuBackgroundBlurStyle(int32_t value)
         styleOption.blurStyle = static_cast<BlurStyle>(value);
         SelectModel::GetInstance()->SetMenuBackgroundBlurStyle(styleOption);
     }
+}
+
+void FfiOHOSAceFrameworkSelectSetBackgroundColor(uint32_t color)
+{
+    SelectModel::GetInstance()->BackgroundColor(Color(color));
+}
+
+void FfiOHOSAceFrameworkSelectSetSize(double width, int32_t widthUnit, double height, int32_t heightUnit)
+{
+    Dimension widthValue(width, static_cast<DimensionUnit>(widthUnit));
+    Dimension heightValue(height, static_cast<DimensionUnit>(heightUnit));
+    ViewAbstractModel::GetInstance()->SetWidth(widthValue);
+    ViewAbstractModel::GetInstance()->SetHeight(heightValue);
+}
+
+void FfiOHOSAceFrameworkSelectSetPadding(double padding, uint32_t unit)
+{
+    Dimension value(padding, static_cast<DimensionUnit>(unit));
+    NG::ViewAbstract::SetPadding(NG::CalcLength(value));
+}
+
+void FfiOHOSAceFrameworkSelectSetDirection(int32_t value)
+{
+    TextDirection direction = TextDirection::AUTO;
+    if (value >= static_cast<int32_t>(TextDirection::LTR) && value <= static_cast<int32_t>(TextDirection::AUTO)) {
+        direction = static_cast<TextDirection>(value);
+    }
+    SelectModel::GetInstance()->SetLayoutDirection(static_cast<TextDirection>(value));
 }
 
 void FfiOHOSAceFrameworkSelectOnSelect(void (*callback)(int32_t index, const char* value))

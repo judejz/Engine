@@ -15,16 +15,31 @@
 
 #include "core/components_ng/pattern/select/select_model_ng.h"
 
-#include "base/memory/referenced.h"
-#include "base/utils/utils.h"
-#include "core/components_ng/base/view_stack_processor.h"
-#include "core/components_ng/pattern/menu/menu_pattern.h"
 #include "core/components_ng/pattern/menu/menu_view.h"
-#include "core/components_ng/pattern/select/select_pattern.h"
-#include "core/components_ng/pattern/select/select_properties.h"
-#include "core/components_ng/property/calc_length.h"
-#include "core/components_v2/inspector/inspector_constants.h"
-#include "core/pipeline_ng/pipeline_context.h"
+
+namespace OHOS::Ace {
+std::unique_ptr<SelectModel> SelectModel::instance_ = nullptr;
+std::mutex SelectModel::mutex_;
+
+SelectModel* SelectModel::GetInstance()
+{
+    if (!instance_) {
+        std::lock_guard<std::mutex> lock(mutex_);
+        if (!instance_) {
+#ifdef NG_BUILD
+            instance_.reset(new NG::SelectModelNG());
+#else
+            if (Container::IsCurrentUseNewPipeline()) {
+                instance_.reset(new NG::SelectModelNG());
+            } else {
+                instance_.reset(new Framework::SelectModelImpl());
+            }
+#endif
+        }
+    }
+    return instance_.get();
+}
+} // namespace OHOS::Ace
 
 namespace OHOS::Ace::NG {
 namespace {
@@ -785,5 +800,12 @@ void SelectModelNG::SetLayoutDirection(TextDirection value)
     auto pattern = ViewStackProcessor::GetInstance()->GetMainFrameNodePattern<SelectPattern>();
     CHECK_NULL_VOID(pattern);
     pattern->SetLayoutDirection(value);
+}
+
+void SelectModelNG::BackgroundColor(const Color& color)
+{
+    ACE_UPDATE_PAINT_PROPERTY(SelectPaintProperty, BackgroundColor, color);
+    ViewAbstract::SetBackgroundColor(color);
+    ACE_UPDATE_PAINT_PROPERTY(SelectPaintProperty, BackgroundColorSetByUser, true);
 }
 } // namespace OHOS::Ace::NG
