@@ -294,15 +294,13 @@ const std::string Localization::FormatDuration(uint32_t duration, bool needShowH
     return ret;
 }
 
-void ReplaceAll(std::string& str, const std::string& from, const std::string& to){
+void Replace(std::string& str, const std::string& from, const std::string& to){
     if(from.empty()){
         return;
     }
     size_t start_pos = 0;
-    while((start_pos = str.find(from, start_pos)) != std::string::npos){
-        str.replace(start_pos, from.length(), to);
-        start_pos += to.length();
-    }
+    start_pos = str.find(from, start_pos);
+    str.replace(start_pos, from.length(), to);
 }
 
 std::string ToTwoDigits(uint32_t value){
