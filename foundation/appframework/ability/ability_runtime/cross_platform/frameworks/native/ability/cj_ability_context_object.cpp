@@ -21,7 +21,7 @@
 // #include "accesstoken_kit.h"
 // #include "cj_ability_connect_callback_object.h"
 #include "cj_ability_context.h"
-// #include "cj_common_ffi.h"
+#include "cj_common_ffi.h"
 // #include "cj_lambda.h"
 // #include "cj_utils_ffi.h"
 #include "ffi_remote_data.h"
@@ -208,18 +208,20 @@ extern "C" {
 //     return NOT_SUPPORT;
 // }
 
-// int32_t FFIAbilityContextStartAbility(int64_t id, WantHandle want)
-// {
-//     auto context = FFIData::GetData<CJAbilityContext>(id);
-//     if (context == nullptr) {
-//         TAG_LOGE(AAFwkTag::CONTEXT, "null context");
-//         return ERR_INVALID_INSTANCE_CODE;
-//     }
+int32_t FFIAbilityContextStartAbility(int64_t id, WantHandle want)
+{
+    HILOG_INFO("FFIAbilityContextStartAbility called.");
+    auto context = FFIData::GetData<CJAbilityContext>(id);
+    if (context == nullptr) {
+        // TAG_LOGE(AAFwkTag::CONTEXT, "null context");
+        HILOG_ERROR("null context");
+        return ERR_INVALID_INSTANCE_CODE;
+    }
 
-//     auto actualWant = reinterpret_cast<Want*>(want);
-//     context->InheritWindowMode(*actualWant);
-//     return context->StartAbility(*actualWant);
-// }
+    auto actualWant = reinterpret_cast<Want*>(want);
+    // context->InheritWindowMode(*actualWant); [TODO] Split-screen mode is not supported for the time being.
+    return context->StartAbility(*actualWant);
+}
 
 // int32_t FFIAbilityContextStartAbilityWithOption(int64_t id, WantHandle want, CJStartOptions* startOption)
 // {
@@ -854,36 +856,38 @@ extern "C" {
 // }
 
 #define EXPORT __attribute__((visibility("default")))
-// EXPORT AbilityContextBroker* FFIAbilityContextGetBroker()
-// {
-//     static AbilityContextBroker contextFuncs = { .isAbilityContextExisted = FFIAbilityContextIsAbilityContextExisted,
-//         .getSizeOfStartOptions = FFIAbilityContextGetSizeOfStartOptions,
-//         .getAbilityInfo = FFIAbilityContextGetAbilityInfo,
-//         .getHapModuleInfo = FFIAbilityContextGetHapModuleInfo,
-//         .getConfiguration = FFIAbilityContextGetConfiguration,
-//         .startAbility = FFIAbilityContextStartAbility,
-//         .startAbilityWithOption = FFIAbilityContextStartAbilityWithOption,
-//         .startAbilityWithAccount = FFIAbilityContextStartAbilityWithAccount,
-//         .startAbilityWithAccountAndOption = FFIAbilityContextStartAbilityWithAccountAndOption,
-//         .startServiceExtensionAbility = FFIAbilityContextStartServiceExtensionAbility,
-//         .startServiceExtensionAbilityWithAccount = FFIAbilityContextStartServiceExtensionAbilityWithAccount,
-//         .stopServiceExtensionAbility = FFIAbilityContextStopServiceExtensionAbility,
-//         .stopServiceExtensionAbilityWithAccount = FFIAbilityContextStopServiceExtensionAbilityWithAccount,
-//         .terminateSelf = FFIAbilityContextTerminateSelf,
-//         .terminateSelfWithResult = FFIAbilityContextTerminateSelfWithResult,
-//         .isTerminating = FFIAbilityContextIsTerminating,
-//         .connectAbility = FFIAbilityContextConnectAbility,
-//         .connectAbilityWithAccount = FFIAbilityContextConnectAbilityWithAccount,
-//         .disconnectAbility = FFIAbilityContextDisconnectAbility,
-//         .startAbilityForResult = FFIAbilityContextStartAbilityForResult,
-//         .startAbilityForResultWithOption = FFIAbilityContextStartAbilityForResultWithOption,
-//         .startAbilityForResultWithAccount = FFIAbilityContextStartAbilityForResultWithAccount,
-//         .startAbilityForResultWithAccountAndOption = FFIAbilityContextStartAbilityForResultWithAccountAndOption,
-//         .requestPermissionsFromUser = FFIAbilityContextRequestPermissionsFromUser,
-//         .setMissionLabel = FFIAbilityContextSetMissionLabel,
-//         .setMissionIcon = FFIAbilityContextSetMissionIcon };
-//     return &contextFuncs;
-// }
+EXPORT AbilityContextBroker* FFIAbilityContextGetBroker()
+{
+    static AbilityContextBroker contextFuncs = { 
+        // .isAbilityContextExisted = FFIAbilityContextIsAbilityContextExisted,
+        // .getSizeOfStartOptions = FFIAbilityContextGetSizeOfStartOptions,
+        // .getAbilityInfo = FFIAbilityContextGetAbilityInfo,
+        // .getHapModuleInfo = FFIAbilityContextGetHapModuleInfo,
+        // .getConfiguration = FFIAbilityContextGetConfiguration,
+        .startAbility = FFIAbilityContextStartAbility
+        // .startAbilityWithOption = FFIAbilityContextStartAbilityWithOption,
+        // .startAbilityWithAccount = FFIAbilityContextStartAbilityWithAccount,
+        // .startAbilityWithAccountAndOption = FFIAbilityContextStartAbilityWithAccountAndOption,
+        // .startServiceExtensionAbility = FFIAbilityContextStartServiceExtensionAbility,
+        // .startServiceExtensionAbilityWithAccount = FFIAbilityContextStartServiceExtensionAbilityWithAccount,
+        // .stopServiceExtensionAbility = FFIAbilityContextStopServiceExtensionAbility,
+        // .stopServiceExtensionAbilityWithAccount = FFIAbilityContextStopServiceExtensionAbilityWithAccount,
+        // .terminateSelf = FFIAbilityContextTerminateSelf,
+        // .terminateSelfWithResult = FFIAbilityContextTerminateSelfWithResult,
+        // .isTerminating = FFIAbilityContextIsTerminating,
+        // .connectAbility = FFIAbilityContextConnectAbility,
+        // .connectAbilityWithAccount = FFIAbilityContextConnectAbilityWithAccount,
+        // .disconnectAbility = FFIAbilityContextDisconnectAbility,
+        // .startAbilityForResult = FFIAbilityContextStartAbilityForResult,
+        // .startAbilityForResultWithOption = FFIAbilityContextStartAbilityForResultWithOption,
+        // .startAbilityForResultWithAccount = FFIAbilityContextStartAbilityForResultWithAccount,
+        // .startAbilityForResultWithAccountAndOption = FFIAbilityContextStartAbilityForResultWithAccountAndOption,
+        // .requestPermissionsFromUser = FFIAbilityContextRequestPermissionsFromUser,
+        // .setMissionLabel = FFIAbilityContextSetMissionLabel,
+        // .setMissionIcon = FFIAbilityContextSetMissionIcon 
+    };
+    return &contextFuncs;
+}
 
 EXPORT void* FFIGetContext(int64_t id)
 {

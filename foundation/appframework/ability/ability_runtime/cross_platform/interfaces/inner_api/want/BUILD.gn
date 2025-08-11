@@ -45,6 +45,7 @@ template("ability_runtime_want") {
     }
 
     sources = [
+      "${ability_runtime_cross_platform_path}/frameworks/native/base/want/element_name.cpp",
       "${ability_runtime_cross_platform_path}/frameworks/native/base/want/json_want.cpp",
       "${ability_runtime_cross_platform_path}/frameworks/native/base/want/want.cpp",
     ]

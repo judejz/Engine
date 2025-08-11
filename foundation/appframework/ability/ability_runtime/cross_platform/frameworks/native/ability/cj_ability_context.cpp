@@ -15,7 +15,7 @@
 
 #include "cj_ability_context.h"
 
-// #include "cj_common_ffi.h"
+#include "cj_common_ffi.h"
 // #include "hilog_tag_wrapper.h"
 // #include "cj_ability_connect_callback_object.h"
 
@@ -99,15 +99,16 @@ std::shared_ptr<AbilityContext> CJAbilityContext::GetAbilityContext()
 //     return context_->GetConfiguration();
 // }
 
-// int32_t CJAbilityContext::StartAbility(const AAFwk::Want& want)
-// {
-//     if (context_ == nullptr) {
-//         TAG_LOGE(AAFwkTag::CONTEXT, "null context");
-//         return ERR_INVALID_INSTANCE_CODE;
-//     }
-//     // -1 is default accountId which is the same as js.
-//     return context_->StartAbility(want, -1);
-// }
+int32_t CJAbilityContext::StartAbility(const AAFwk::Want& want)
+{
+    if (context_ == nullptr) {
+        // TAG_LOGE(AAFwkTag::CONTEXT, "null context");
+        HILOG_ERROR("null context");
+        return ERR_INVALID_INSTANCE_CODE;
+    }
+    // -1 is default accountId which is the same as js.
+    return context_->StartAbility(want, -1);
+}
 
 // int32_t CJAbilityContext::StartAbility(const AAFwk::Want& want, const AAFwk::StartOptions& startOptions)
 // {
@@ -302,7 +303,8 @@ std::shared_ptr<AbilityContext> CJAbilityContext::GetAbilityContext()
 
 // void CJAbilityContext::InheritWindowMode(AAFwk::Want& want)
 // {
-//     TAG_LOGD(AAFwkTag::CONTEXT, "called");
+//     // TAG_LOGD(AAFwkTag::CONTEXT, "called");
+//     HILOG_ERROR("CJAbilityContext::InheritWindowMode called");
 // #ifdef SUPPORT_GRAPHICS
 //     // Only split mode need inherit.
 //     auto windowMode = context_->GetCurrentWindowMode();
@@ -310,7 +312,8 @@ std::shared_ptr<AbilityContext> CJAbilityContext::GetAbilityContext()
 //         windowMode == AAFwk::AbilityWindowConfiguration::MULTI_WINDOW_DISPLAY_SECONDARY) {
 //         want.SetParam(Want::PARAM_RESV_WINDOW_MODE, windowMode);
 //     }
-//     TAG_LOGD(AAFwkTag::CONTEXT, "end, window mode is %{public}d", windowMode);
+//     // TAG_LOGD(AAFwkTag::CONTEXT, "end, window mode is %{public}d", windowMode);
+//     HILOG_ERROR("end, window mode is %{public}d", windowMode);
 // #endif
 // }
 
