@@ -36,7 +36,7 @@ public:
     //     std::shared_ptr<AppExecFwk::AbilityInfo> GetAbilityInfo();
     //     std::shared_ptr<AppExecFwk::HapModuleInfo> GetHapModuleInfo();
     //     std::shared_ptr<AppExecFwk::Configuration> GetConfiguration();
-    //     int32_t StartAbility(const AAFwk::Want& want);
+    int32_t StartAbility(const AAFwk::Want& want);
     //     int32_t StartAbility(const AAFwk::Want& want, const AAFwk::StartOptions& startOptions);
     //     int32_t StartAbilityWithAccount(const AAFwk::Want& want, int32_t accountId);
     //     int32_t StartAbilityWithAccount(

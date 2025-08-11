@@ -17,8 +17,8 @@
 #define FOUNDATION_ABILITY_RUNTIME_CROSS_PLATFORM_INTERFACES_KITS_NATIVE_ABILITY_CJ_ABILITY_CONTEXT_OBJECT_H
 
 // [TODO] all comments below, uncomment them if necessary:
-// #include "cj_want_ffi.h"
-// #include "cj_ability_context_broker.h"
+#include "cj_want_ffi.h"
+#include "cj_ability_context_broker.h"
 
 // extern "C" {
 // struct CJPermissionRequestResult {

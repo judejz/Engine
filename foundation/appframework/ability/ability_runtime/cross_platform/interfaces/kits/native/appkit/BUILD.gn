@@ -81,6 +81,8 @@ template("ability_runtime_appkit_native") {
       "${ability_runtime_cross_platform_path}/frameworks/native/app/cj_ability_stage.cpp",
       "${ability_runtime_cross_platform_path}/frameworks/native/app/cj_ability_stage_context.cpp",
       "${ability_runtime_cross_platform_path}/frameworks/native/app/cj_ability_stage_object.cpp",
+      "${ability_runtime_cross_platform_path}/frameworks/cj/ffi/cj_element_name_ffi.cpp",
+      "${ability_runtime_cross_platform_path}/frameworks/cj/ffi/cj_want_ffi.cpp",
     ]
 
     deps = [
