@@ -20,10 +20,10 @@ cross_platform = platform == "ios" || platform == "android"
 
 if (platform == "ohos") {
   eventhandler_deps = [
-    "//utils/notification/eventhandler/frameworks/eventhandler:libeventhandler",
+    # "//utils/notification/eventhandler/frameworks/eventhandler:libeventhandler",
   ]
   ipc_deps = [
-    "//foundation/communication/ipc/interfaces/innerkits/ipc_core:ipc_core",
+    # "//foundation/communication/ipc/interfaces/innerkits/ipc_core:ipc_core",
   ]
   image_deps = [
     "//foundation/multimedia/image_framework/interfaces/innerkits:image_native",

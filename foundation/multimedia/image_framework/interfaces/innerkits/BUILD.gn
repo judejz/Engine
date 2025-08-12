@@ -235,7 +235,7 @@ if (use_clang_android) {
         "zlib:libz",
       ]
       public_external_deps = [
-        "drivers_peripheral_display:hdi_gralloc_client",
+        # "drivers_peripheral_display:hdi_gralloc_client",
         "graphic_2d:color_manager",
         "graphic_surface:surface",
       ]

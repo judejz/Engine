@@ -293,10 +293,10 @@ template("ace_core_ng_source_set") {
         "$ace_root/frameworks/core/components_ng/pattern/platformview:ace_core_components_platformview_pattern_ng_$platform",
       ]
     }
-    if (defined(config.enable_ability_component) &&
-        config.enable_ability_component) {
-      deps += [ "$ace_root/frameworks/core/components_ng/pattern/ability_component:ace_core_components_ability_component_pattern_ng_$platform" ]
-    }
+    # if (defined(config.enable_ability_component) &&
+    #     config.enable_ability_component) {
+    #   deps += [ "$ace_root/frameworks/core/components_ng/pattern/ability_component:ace_core_components_ability_component_pattern_ng_$platform" ]
+    # }
     if (defined(config.web_components_support) &&
         config.web_components_support) {
       deps += [ "$ace_root/frameworks/core/components_ng/pattern/web:ace_core_components_web_pattern_ng_$platform" ]
@@ -381,8 +381,9 @@ template("ace_core_ng_source_set") {
     cflags_cc += invoker.cflags_cc
   }
 }
-
+print("sjq: ace_core_ng_source_set end")
 foreach(item, ace_platforms) {
+  print("sjq: ace_core_ng_source_set for platform: " + item.name)
   ace_core_ng_source_set("ace_core_ng_" + item.name) {
     platform = item.name
 

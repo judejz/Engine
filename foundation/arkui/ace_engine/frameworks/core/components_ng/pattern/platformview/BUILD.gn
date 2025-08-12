@@ -35,7 +35,7 @@ build_component_plugin("platformview_source") {
     "platform_view_delegate.cpp",
     "platform_view_resource.cpp",
   ]
-  deps = [
-    "//foundation/arkui/ace_engine/frameworks/core/components/platform_view:platform_viewgen"
-  ]
+  # deps = [
+  #   "//foundation/arkui/ace_engine/frameworks/core/components/platform_view:platform_viewgen"
+  # ]
 }

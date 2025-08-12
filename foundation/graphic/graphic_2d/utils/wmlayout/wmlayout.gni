@@ -10,7 +10,7 @@
 # WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
 # See the License for the specific language governing permissions and
 # limitations under the License.
-
+print("sjq: engine/foundation/graphic/graphic_2d/utils/wmlayout/wmlayout.gni")
 import("//build/ohos.gni")
 
 wmlayout_scss_gni_filepath = "//foundation/graphic/graphic_2d/utils/wmlayout"

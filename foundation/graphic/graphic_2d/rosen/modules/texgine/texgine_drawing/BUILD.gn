@@ -41,7 +41,7 @@ if (defined(use_rosen_drawing) && use_rosen_drawing) {
     if (platform == "mingw") {
       platform = "windows"
     }
-    public_deps = [ "//third_party/skia:skia_$platform" ]
+    # public_deps = [ "//third_party/skia:skia_$platform" ]
     deps = []
     deps += [ "//third_party/bounds_checking_function:libsec_static" ]
 

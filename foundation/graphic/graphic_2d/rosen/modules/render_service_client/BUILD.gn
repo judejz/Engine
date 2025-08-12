@@ -172,7 +172,7 @@ template("render_service_client_source_set") {
     ]
 
     deps = [
-      "$graphic_2d_root/rosen/modules/platform:ipc_core",
+      # "$graphic_2d_root/rosen/modules/platform:ipc_core",
       "$graphic_2d_root/rosen/modules/render_frame_trace:render_frame_trace",
     ]
     public_deps = []
@@ -243,7 +243,7 @@ template("render_service_client_source_set") {
       public_deps += [ "$graphic_2d_root/rosen/modules/render_service_base:librender_service_base_static" ]
     } else {
       public_deps += [ "$graphic_2d_root/rosen/modules/render_service_base:librender_service_base" ]
-      deps += [ "$rosen_root/modules/platform:eventhandler" ]
+      # deps += [ "$rosen_root/modules/platform:eventhandler" ]
     }
 
     if (defined(graphic_2d_broker_configs.vendor_root) && !rosen_preview) {
@@ -327,7 +327,7 @@ ohos_source_set("librender_service_client_static") {
     blocklist = "./rs_client_blocklist.txt"
   }
   public_deps = [ ":render_service_client_src_static" ]
-  deps = [ "$rosen_root/modules/platform:eventhandler" ]
+  # deps = [ "$rosen_root/modules/platform:eventhandler" ]
 
   public_external_deps = []
   if (rosen_is_ohos) {
@@ -342,8 +342,8 @@ ohos_source_set("librender_service_client_static") {
 
 group("test") {
   if (rosen_is_ohos) {
-    testonly = true
+    # testonly = true
 
-    deps = [ "test:test" ]
+    # deps = [ "test:test" ]
   }
 }

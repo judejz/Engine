@@ -24,7 +24,7 @@ group("ace_skia") {
 # eventhandler {{{
 group("eventhandler") {
   if (platform == "ohos") {
-    public_external_deps = [ "eventhandler:libeventhandler" ]
+    # public_external_deps = [ "eventhandler:libeventhandler" ]
   } else if (cross_platform) {
     public_deps = [ "$appframework_root/ability/ability_runtime/cross_platform/frameworks/native/base/event_handler:cross_platform_event_handler" ]
   } else {

@@ -75,7 +75,7 @@ if (current_os == "ohos") {
     public_external_deps = [ "bounds_checking_function:libsec_shared" ]
     public_configs = [ ":export" ]
     if (defined(use_new_skia) && use_new_skia) {
-      public_external_deps += [ "skia:skia_canvaskit" ]
+      # public_external_deps += [ "skia:skia_canvaskit" ]
     } else {
       public_deps += [ "$flutter_root/build/skia:ace_skia_ohos" ]
     }

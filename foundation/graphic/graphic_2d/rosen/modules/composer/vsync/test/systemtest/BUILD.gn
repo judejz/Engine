@@ -47,14 +47,14 @@ ohos_systemtest("vsync_test") {
   ]
 
   deps = [
-    "//base/security/access_token/interfaces/innerkits/accesstoken:libaccesstoken_sdk",
-    "//base/security/access_token/interfaces/innerkits/nativetoken:libnativetoken",
-    "//base/security/access_token/interfaces/innerkits/token_setproc:libtoken_setproc",
-    "//foundation/communication/ipc/interfaces/innerkits/ipc_core:ipc_core",
+    # "//base/security/access_token/interfaces/innerkits/accesstoken:libaccesstoken_sdk",
+    # "//base/security/access_token/interfaces/innerkits/nativetoken:libnativetoken",
+    # "//base/security/access_token/interfaces/innerkits/token_setproc:libtoken_setproc",
+    # "//foundation/communication/ipc/interfaces/innerkits/ipc_core:ipc_core",
     "//foundation/graphic/graphic_2d/rosen/modules/composer/vsync:libvsync",
     "//foundation/graphic/graphic_2d/utils:socketpair",
-    "//foundation/systemabilitymgr/samgr/interfaces/innerkits/samgr_proxy:samgr_proxy",
-    "//third_party/googletest:gtest_main",
+    # "//foundation/systemabilitymgr/samgr/interfaces/innerkits/samgr_proxy:samgr_proxy",
+    # "//third_party/googletest:gtest_main",
   ]
   external_deps = [ "c_utils:utils" ]
 }
@@ -81,7 +81,7 @@ ohos_systemtest("vsync_ltpo_test") {
   deps = [
     "../../../../../../utils:socketpair",
     "../../../vsync:libvsync",
-    "//third_party/googletest:gtest_main",
+    # "//third_party/googletest:gtest_main",
   ]
   external_deps = [
     "access_token:libaccesstoken_sdk",

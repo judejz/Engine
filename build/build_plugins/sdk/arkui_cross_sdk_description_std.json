@@ -67,7 +67,7 @@
     "ohos": [
 	    {
             "install_dir": "keels/engine/lib/arkui/arch_type",
-            "module_label": "//foundation/arkui/ace_engine/interfaces/native:ace_ndk",
+            "module_label": "//foundation/arkui/ace_engine/adapter/ohos/build:libkeels_ohos",
             "target_os": [
                 "darwin"
             ]

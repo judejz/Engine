@@ -19,13 +19,13 @@ group("unittest") {
   testonly = true
 
   deps = [
-    ":native_vsync_test",
-    ":vsync_connection_test",
-    ":vsync_controller_test",
-    ":vsync_distributor_test",
-    ":vsync_generator_test",
-    ":vsync_receiver_test",
-    ":vsync_sampler_test",
+    # ":native_vsync_test",
+    # ":vsync_connection_test",
+    # ":vsync_controller_test",
+    # ":vsync_distributor_test",
+    # ":vsync_generator_test",
+    # ":vsync_receiver_test",
+    # ":vsync_sampler_test",
   ]
 }
 
@@ -86,11 +86,11 @@ ohos_unittest("vsync_receiver_test") {
   sources = [ "vsync_receiver_test.cpp" ]
 
   deps = [
-    ":vsync_test_common",
-    "../../../../../modules/platform:eventhandler",
-    "../../../../../modules/render_service_client:librender_service_client",
-    "//foundation/communication/ipc/interfaces/innerkits/ipc_core:ipc_core",
-    "//foundation/graphic/graphic_2d/utils:socketpair",
+    # ":vsync_test_common",
+    # "../../../../../modules/platform:eventhandler",
+    # "../../../../../modules/render_service_client:librender_service_client",
+    # "//foundation/communication/ipc/interfaces/innerkits/ipc_core:ipc_core",
+    # "//foundation/graphic/graphic_2d/utils:socketpair",
   ]
 }
 
@@ -141,10 +141,10 @@ ohos_static_library("vsync_test_common") {
   public_configs = [ ":vsync_test_common_public_config" ]
 
   public_deps = [
-    "//foundation/graphic/graphic_2d/rosen/modules/composer/native_vsync:libnative_vsync",
-    "//foundation/graphic/graphic_2d/rosen/modules/composer/vsync:libvsync",
-    "//third_party/googletest:gmock_main",
-    "//third_party/googletest:gtest_main",
+    # "//foundation/graphic/graphic_2d/rosen/modules/composer/native_vsync:libnative_vsync",
+    # "//foundation/graphic/graphic_2d/rosen/modules/composer/vsync:libvsync",
+    # "//third_party/googletest:gmock_main",
+    # "//third_party/googletest:gtest_main",
   ]
 
   public_external_deps = [

@@ -342,9 +342,9 @@ ohos_source_set("render_service_base_src") {
 
   deps = [
     "$graphic_2d_root/utils/sandbox:sandbox_utils",
-    "$rosen_root/modules/graphics_effect:libgraphics_effect",
-    "$rosen_root/modules/platform:hilog",
-    "$rosen_root/modules/platform:ipc_core",
+    # "$rosen_root/modules/graphics_effect:libgraphics_effect",
+    # "$rosen_root/modules/platform:hilog",
+    # "$rosen_root/modules/platform:ipc_core",
   ]
 
   external_deps = [
@@ -496,7 +496,7 @@ ohos_shared_library("librender_service_base") {
   }
 
   deps = [
-    "$rosen_root/modules/platform:eventhandler",
+    # "$rosen_root/modules/platform:eventhandler",
     "src/platform:platform",
   ]
 
@@ -538,7 +538,7 @@ ohos_source_set("librender_service_base_static") {
 
   sources = [ "src/common/rs_common_hook.cpp" ]
 
-  deps = [ "$rosen_root/modules/platform:eventhandler" ]
+  # deps = [ "$rosen_root/modules/platform:eventhandler" ]
   public_deps = [
     ":render_service_base_src",
     "src/platform:platform",

@@ -101,7 +101,7 @@ ohos_source_set("libtexgine_source") {
       if (texgine_enable_debug_log) {
         defines += [ "TEXGINE_ENABLE_DEBUGLOG" ]
       }
-
+      external_deps = []
       external_deps += [
         "c_utils:utils",
         "hilog:libhilog",

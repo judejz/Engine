@@ -18,6 +18,7 @@ import("//foundation/arkui/ace_engine/build/ace_lib.gni")
 
 # generate libace_engine and libace_debug targets
 foreach(item, ace_platforms) {
+  print("engine/foundation/arkui/ace_engine/build/ace_lib.gni: libace_static target is being built for platform: " + item.name)
   platform = item.name
 
   # generate libace_static lib
@@ -54,10 +55,13 @@ config("lto_link_config") {
 }
 
 ohos_shared_library("libace_compatible") {
-  public_configs = [ ":ace_engine_public_config" ]
+  public_configs = [
+    ":ace_engine_public_config",
+    # "$ace_root/interfaces/inner_api/ace_kit:ace_kit_config",
+  ]
   external_deps = []
   if (use_hilog) {
-    external_deps += [ "hilog:libhilog" ]
+    # external_deps += [ "hilog:libhilog" ]
   }
   if (is_ohos) {
     sanitize = {
@@ -89,7 +93,7 @@ if (!is_asan && ace_engine_feature_enable_libace) {
   ohos_shared_library("libace") {
     external_deps = []
     if (use_hilog) {
-      external_deps += [ "hilog:libhilog" ]
+      # external_deps += [ "hilog:libhilog" ]
     }
     if (is_ohos) {
       sanitize = {

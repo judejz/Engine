@@ -10,7 +10,7 @@
 # WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
 # See the License for the specific language governing permissions and
 # limitations under the License.
-
+print("sjq: engine/build/ohos.gni")
 import("//build/config/sanitizers/sanitizers.gni")
 import("//build/ohos/ndk/ndk.gni")
 import("//build/ohos/notice/notice.gni")

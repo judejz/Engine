@@ -39,6 +39,20 @@ template("icu_config") {
   }
 }
 
+ace_platforms = []
+
+if (target_os == "ohos") {
+  ohos_platform = {
+    name = "ohos"
+    cross_platform_support = true
+    config = {
+      import("//foundation/arkui/ace_engine/adapter/ohos/build/config.gni")
+    }
+  }
+
+  ace_platforms += [ ohos_platform ]
+}
+
 foreach(item, ace_platforms) {
   icu_config("icu_config_" + item.name) {
     config = {
