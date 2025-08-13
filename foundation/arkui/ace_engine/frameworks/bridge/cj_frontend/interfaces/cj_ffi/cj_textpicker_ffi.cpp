@@ -16,13 +16,11 @@
 #include "bridge/cj_frontend/interfaces/cj_ffi/cj_textpicker_ffi.h"
 
 #include "cj_lambda.h"
+#include "bridge/common/utils/utils.h"
+#include "core/components/dialog/dialog_theme.h"
 #include "bridge/cj_frontend/interfaces/cj_ffi/cj_view_abstract_ffi.h"
-#ifdef TEXTPICKER_SUPPORTED
-#include "core/components_ng/pattern/text_picker/textpicker_model.h"
 #include "core/components_ng/pattern/text_picker/textpicker_model_ng.h"
-#include "core/components_ng/pattern/text_picker/textpicker_event_hub.h"
-#endif
-#include "core/pipeline_ng/pipeline_context.h"
+#include "core/components_ng/base/view_abstract_model_ng.h"
 
 using namespace OHOS::Ace;
 using namespace OHOS::FFI;
@@ -213,5 +211,85 @@ void FfiOHOSAceFrameworkTextPickerDialogShow(VectorStringPtr vecContent, CJDialo
     TextPickerDialogShow(*actualVec, value.selected, itemHeight, dialogEvent, cancelEvent);
     return;
 #endif
+}
+
+void FfiOHOSAceFrameworkTextPickerSetTextStyle(
+    uint32_t color, double size, int32_t unit, const char* weight, const char* family, uint32_t style)
+{
+    auto theme = GetTheme<PickerTheme>();
+    CHECK_NULL_VOID(theme);
+    NG::PickerTextStyle textStyle;
+
+    textStyle.textColor = Color(color);
+    CalcDimension fontSize = CalcDimension(size, DimensionUnit(unit));
+    textStyle.fontSize = fontSize;
+
+    std::string weightVal = weight;
+    textStyle.fontWeight = ConvertStrToFontWeight(weightVal);
+
+    std::string familyVal = family;
+    textStyle.fontFamily = ConvertStrToFontFamilies(familyVal);
+    textStyle.fontStyle = static_cast<FontStyle>(style);
+
+    TextPickerModel::GetInstance()->SetNormalTextStyle(theme, textStyle);
+}
+
+void FfiOHOSAceFrameworkTextPickerSetSelectedTextStyle(
+    uint32_t color, double size, int32_t unit, const char* weight, const char* family, uint32_t style)
+{
+    auto theme = GetTheme<PickerTheme>();
+    CHECK_NULL_VOID(theme);
+    NG::PickerTextStyle textStyle;
+
+    textStyle.textColor = Color(color);
+    CalcDimension fontSize = CalcDimension(size, DimensionUnit(unit));
+    textStyle.fontSize = fontSize;
+
+    std::string weightVal = weight;
+    textStyle.fontWeight = ConvertStrToFontWeight(weightVal);
+
+    std::string familyVal = family;
+    textStyle.fontFamily = ConvertStrToFontFamilies(familyVal);
+    textStyle.fontStyle = static_cast<FontStyle>(style);
+
+    TextPickerModel::GetInstance()->SetSelectedTextStyle(theme, textStyle);
+}
+
+void FfiOHOSAceFrameworkTextPickerSetGradientHeight(double length, int32_t unit)
+{
+    Dimension gradientDime(length, static_cast<DimensionUnit>(unit));
+    TextPickerModel::GetInstance()->SetGradientHeight(gradientDime);
+}
+
+void FfiOHOSAceFrameworkTextPickerSetDivider(DividerParams params)
+{
+    Dimension widthDime(params.width, static_cast<DimensionUnit>(params.widthUnit));
+    Dimension startMarginDime(params.startMargin, static_cast<DimensionUnit>(params.startMarginUnit));
+    Dimension endMarginDime(params.endMargin, static_cast<DimensionUnit>(params.endMarginUnit));
+
+    NG::ItemDivider divider;
+    divider.strokeWidth = widthDime;
+    divider.color = Color(params.color);
+    divider.startMargin = startMarginDime;
+    divider.endMargin = endMarginDime;
+
+    TextPickerModel::GetInstance()->SetDivider(divider);
+}
+
+void FfiOHOSAceFrameworkTextPickerSetSelectedIndexSingle(uint32_t value)
+{
+    TextPickerModel::GetInstance()->SetSelected(value);
+}
+
+void FfiOHOSAceFrameworkTextPickerSetSelectedIndexMulti(VectorUInt32Handle values)
+{
+    const auto& indexarray = *reinterpret_cast<std::vector<uint32_t>*>(values);
+    TextPickerModel::GetInstance()->SetSelecteds(indexarray);
+}
+
+void FfiOHOSAceFrameworkTextPickerSetOpacity(double opacity)
+{
+    ViewAbstractModel::GetInstance()->SetOpacity(opacity);
+    TextPickerModel::GetInstance()->HasUserDefinedOpacity();
 }
 }
