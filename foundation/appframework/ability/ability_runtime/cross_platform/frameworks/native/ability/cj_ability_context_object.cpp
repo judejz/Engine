@@ -35,6 +35,8 @@
 // #include "pixel_map.h"
 // #include "process_options.h"
 // #include "uri.h"
+#include <thread>
+#include <future>
 
 using namespace OHOS::FFI;
 
@@ -220,7 +222,22 @@ int32_t FFIAbilityContextStartAbility(int64_t id, WantHandle want)
 
     auto actualWant = reinterpret_cast<Want*>(want);
     // context->InheritWindowMode(*actualWant); [TODO] Split-screen mode is not supported for the time being.
-    return context->StartAbility(*actualWant);
+    // [fixme] Waiting for cangjie to fix the bug
+    std::promise<int32_t> promise;
+    std::future<int32_t> future = promise.get_future();
+    
+    std::thread worker([&context, actualWant, &promise] {
+        int32_t result = context->StartAbility(*actualWant);
+        promise.set_value(result);
+    });
+    
+    int32_t result = future.get();
+    
+    if (worker.joinable()) {
+        worker.join();
+    }
+    
+    return result;
 }
 
 // int32_t FFIAbilityContextStartAbilityWithOption(int64_t id, WantHandle want, CJStartOptions* startOption)
