@@ -161,7 +161,7 @@ if [ "X${DISABLE_RICH}" == "XYES" ];then
   disable_rich='--disable-rich'
 else
   set +e
-  pip3 install --trusted-host $trusted_host -i $pypi_url rich;
+  pip3 install --break-system-packages --trusted-host $trusted_host -i $pypi_url rich;
   if [ $? -eq 0 ];then
       echo "rich installed successfully"
   else
@@ -200,7 +200,7 @@ elif [[ "${host_platform}" == "darwin" ]]; then
 fi
 prebuild_python3_path="$code_dir/prebuilts/python/${host_platform}-${host_cpu_prefix}/current/bin/python3"
 prebuild_pip3_path="${code_dir}/prebuilts/python/${host_platform}-${host_cpu_prefix}/current/bin/pip3"
-$prebuild_python3_path $prebuild_pip3_path install --trusted-host $trusted_host -i $pypi_url idna\>\=3.7 urllib3\>\=1.26.29 pyyaml requests\>\=2.32.1 prompt_toolkit\=\=1.0.14 asn1crypto cryptography json5\=\=0.9.6
+$prebuild_python3_path $prebuild_pip3_path install --break-system-packages --trusted-host $trusted_host -i $pypi_url idna\>\=3.7 urllib3\>\=1.26.29 pyyaml requests\>\=2.32.1 prompt_toolkit\=\=1.0.14 asn1crypto cryptography json5\=\=0.9.6
 
 # llvm_ndk is merged form llvm and libcxx-ndk for compiling the native of hap
 llvm_dir="${code_dir}/prebuilts/clang/ohos/linux-x86_64"
