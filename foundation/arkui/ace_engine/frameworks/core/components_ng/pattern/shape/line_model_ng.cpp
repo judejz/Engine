@@ -23,6 +23,32 @@
 #include "core/components_ng/pattern/shape/line_pattern.h"
 #include "core/components_v2/inspector/inspector_constants.h"
 
+namespace OHOS::Ace {
+
+std::unique_ptr<LineModel> LineModel::instance_ = nullptr;
+std::mutex LineModel::mutex_;
+
+LineModel* LineModel::GetInstance()
+{
+    if (!instance_) {
+        std::lock_guard<std::mutex> lock(mutex_);
+        if (!instance_) {
+#ifdef NG_BUILD
+            instance_.reset(new NG::LineModelNG());
+#else
+            if (Container::IsCurrentUseNewPipeline()) {
+                instance_.reset(new NG::LineModelNG());
+            } else {
+                instance_.reset(new Framework::LineModelImpl());
+            }
+#endif
+        }
+    }
+    return instance_.get();
+}
+
+} // namespace OHOS::Ace
+
 namespace OHOS::Ace::NG {
 
 void LineModelNG::Create()
