@@ -38,14 +38,7 @@ void SliderPaintMethod::UpdateContentModifier(PaintWrapper* paintWrapper)
     }
 
     sliderContentModifier_->JudgeNeedAnimate(reverse);
-    sliderContentModifier_->SetBackgroundSize(parameters_.backStart, parameters_.backEnd);
-    sliderContentModifier_->SetSelectSize(parameters_.selectStart, parameters_.selectEnd);
-    sliderContentModifier_->SetCircleCenter(parameters_.circleCenter);
-    sliderContentModifier_->SetSelectColor(parameters_.selectColor);
-    sliderContentModifier_->SetTrackBackgroundColor(parameters_.trackBackgroundColor);
-    sliderContentModifier_->SetBlockColor(parameters_.blockColor);
-    sliderContentModifier_->SetTrackThickness(parameters_.trackThickness);
-    sliderContentModifier_->SetStepRatio(parameters_.stepRatio);
+    SetAttrParameters();
     sliderContentModifier_->SetBoardColor();
     sliderContentModifier_->SetSliderMode(paintProperty->GetSliderModeValue(SliderModelNG::SliderMode::OUTSET));
     UpdateBorderRadius(paintProperty);
@@ -69,6 +62,18 @@ void SliderPaintMethod::UpdateContentModifier(PaintWrapper* paintWrapper)
     sliderContentModifier_->SetBlockShape(paintProperty->GetBlockShapeValue(MakeRefPtr<BasicShape>()));
     sliderContentModifier_->SetDirection(paintProperty->GetDirectionValue(Axis::HORIZONTAL));
     sliderContentModifier_->UpdateContentDirtyRect(paintWrapper->GetGeometryNode()->GetFrameSize());
+}
+
+void SliderPaintMethod::SetAttrParameters()
+{
+    sliderContentModifier_->SetBackgroundSize(parameters_.backStart, parameters_.backEnd);
+    sliderContentModifier_->SetSelectSize(parameters_.selectStart, parameters_.selectEnd);
+    sliderContentModifier_->SetCircleCenter(parameters_.circleCenter);
+    sliderContentModifier_->SetSelectColor(parameters_.selectGradientColor);
+    sliderContentModifier_->SetTrackBackgroundColor(parameters_.trackBackgroundColor);
+    sliderContentModifier_->SetBlockColor(parameters_.blockColor);
+    sliderContentModifier_->SetTrackThickness(parameters_.trackThickness);
+    sliderContentModifier_->SetStepRatio(parameters_.stepRatio);
 }
 
 void SliderPaintMethod::UpdateBorderRadius(RefPtr<SliderPaintProperty>& paintProperty)
