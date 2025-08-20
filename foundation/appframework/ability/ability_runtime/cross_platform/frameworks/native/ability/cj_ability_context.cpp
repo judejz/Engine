@@ -174,14 +174,15 @@ int32_t CJAbilityContext::StartAbility(const AAFwk::Want& want)
 //     return context_->StopServiceExtensionAbility(want, accountId);
 // }
 
-// int32_t CJAbilityContext::TerminateSelf()
-// {
-//     if (context_ == nullptr) {
-//         TAG_LOGE(AAFwkTag::CONTEXT, "null context");
-//         return ERR_INVALID_INSTANCE_CODE;
-//     }
-//     return context_->TerminateSelf();
-// }
+int32_t CJAbilityContext::TerminateSelf()
+{
+    if (context_ == nullptr) {
+        // TAG_LOGE(AAFwkTag::CONTEXT, "null context");
+        HILOG_ERROR("null context");
+        return ERR_INVALID_INSTANCE_CODE;
+    }
+    return context_->TerminateSelf();
+}
 
 // int32_t CJAbilityContext::TerminateSelfWithResult(const AAFwk::Want& want, int32_t resultCode)
 // {

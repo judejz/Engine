@@ -45,7 +45,7 @@ public:
     //     int32_t StartServiceExtensionAbilityWithAccount(const AAFwk::Want& want, int32_t accountId);
     //     int32_t StopServiceExtensionAbility(const AAFwk::Want& want);
     //     int32_t StopServiceExtensionAbilityWithAccount(const AAFwk::Want& want, int32_t accountId);
-    //     int32_t TerminateSelf();
+    int32_t TerminateSelf();
     //     int32_t TerminateSelfWithResult(const AAFwk::Want& want, int32_t resultCode);
     //     std::tuple<int32_t, bool> IsTerminating();
     //     bool ConnectAbility(const AAFwk::Want& want, int64_t connectionId);
