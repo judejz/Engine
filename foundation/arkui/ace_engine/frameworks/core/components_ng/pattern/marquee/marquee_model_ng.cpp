@@ -23,6 +23,30 @@
 #include "core/components_ng/pattern/text/text_pattern.h"
 #include "core/components_ng/property/property.h"
 
+namespace OHOS::Ace {
+
+std::unique_ptr<MarqueeModel> MarqueeModel::instance_ = nullptr;
+std::mutex MarqueeModel::mutex_;
+MarqueeModel* MarqueeModel::GetInstance()
+{
+    if (!instance_) {
+        std::lock_guard<std::mutex> lock(mutex_);
+        if (!instance_) {
+#ifdef NG_BUILD
+            instance_.reset(new NG::MarqueeModelNG());
+#else
+            if (Container::IsCurrentUseNewPipeline()) {
+                instance_.reset(new NG::MarqueeModelNG());
+            } else {
+                instance_.reset(new Framework::MarqueeModelImpl());
+            }
+#endif
+        }
+    }
+    return instance_.get();
+}
+} // namespace OHOS::Ace
+
 namespace OHOS::Ace::NG {
 void MarqueeModelNG::Create()
 {

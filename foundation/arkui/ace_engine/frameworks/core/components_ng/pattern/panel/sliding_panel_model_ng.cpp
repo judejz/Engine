@@ -30,6 +30,32 @@
 #include "core/components_v2/inspector/inspector_constants.h"
 #include "core/pipeline_ng/pipeline_context.h"
 
+namespace OHOS::Ace {
+
+std::unique_ptr<SlidingPanelModel> SlidingPanelModel::instance_ = nullptr;
+std::mutex SlidingPanelModel::mutex_;
+
+SlidingPanelModel* SlidingPanelModel::GetInstance()
+{
+    if (!instance_) {
+        std::lock_guard<std::mutex> lock(mutex_);
+        if (!instance_) {
+#ifdef NG_BUILD
+            instance_.reset(new NG::SlidingPanelModelNG());
+#else
+            if (Container::IsCurrentUseNewPipeline()) {
+                instance_.reset(new NG::SlidingPanelModelNG());
+            } else {
+                instance_.reset(new Framework::SlidingPanelModelImpl());
+            }
+#endif
+        }
+    }
+    return instance_.get();
+}
+
+} // namespace OHOS::Ace
+
 namespace OHOS::Ace::NG {
 
 namespace {
