@@ -44,7 +44,7 @@ struct AbilityContextBroker {
     // int32_t (*stopServiceExtensionAbility)(int64_t id, WantHandle want);
     // int32_t (*stopServiceExtensionAbilityWithAccount)(int64_t id, WantHandle want, int32_t accountId);
 
-    // int32_t (*terminateSelf)(int64_t id);
+    int32_t (*terminateSelf)(int64_t id);
     // int32_t (*terminateSelfWithResult)(int64_t id, WantHandle want, int32_t resultCode);
     // RetDataBool (*isTerminating)(int64_t id);
 

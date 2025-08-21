@@ -337,15 +337,27 @@ int32_t FFIAbilityContextStartAbility(int64_t id, WantHandle want)
 //     return context->StopServiceExtensionAbilityWithAccount(*actualWant, accountId);
 // }
 
-// int32_t FFIAbilityContextTerminateSelf(int64_t id)
-// {
-//     auto context = FFIData::GetData<CJAbilityContext>(id);
-//     if (context == nullptr) {
-//         TAG_LOGE(AAFwkTag::CONTEXT, "null context");
-//         return ERR_INVALID_INSTANCE_CODE;
-//     }
-//     return context->TerminateSelf();
-// }
+int32_t FFIAbilityContextTerminateSelf(int64_t id)
+{
+    HILOG_INFO("FFIAbilityContextStartAbility called.");
+    auto context = FFIData::GetData<CJAbilityContext>(id);
+    if (context == nullptr) {
+        HILOG_ERROR("null context");
+        return ERR_INVALID_INSTANCE_CODE;
+    }
+
+    std::promise<int32_t> promise;
+    std::future<int32_t> future = promise.get_future();
+    
+    OHOS::Ace::BackgroundTaskExecutor::GetInstance().PostTask([&]() {
+        int32_t result = context->TerminateSelf();
+        promise.set_value(result);
+    });
+    
+    int32_t result = future.get();
+    
+    return result;
+}
 
 // int32_t FFIAbilityContextTerminateSelfWithResult(int64_t id, WantHandle want, int32_t resultCode)
 // {
@@ -878,7 +890,7 @@ EXPORT AbilityContextBroker* FFIAbilityContextGetBroker()
         // .getAbilityInfo = FFIAbilityContextGetAbilityInfo,
         // .getHapModuleInfo = FFIAbilityContextGetHapModuleInfo,
         // .getConfiguration = FFIAbilityContextGetConfiguration,
-        .startAbility = FFIAbilityContextStartAbility
+        .startAbility = FFIAbilityContextStartAbility,
         // .startAbilityWithOption = FFIAbilityContextStartAbilityWithOption,
         // .startAbilityWithAccount = FFIAbilityContextStartAbilityWithAccount,
         // .startAbilityWithAccountAndOption = FFIAbilityContextStartAbilityWithAccountAndOption,
@@ -886,7 +898,7 @@ EXPORT AbilityContextBroker* FFIAbilityContextGetBroker()
         // .startServiceExtensionAbilityWithAccount = FFIAbilityContextStartServiceExtensionAbilityWithAccount,
         // .stopServiceExtensionAbility = FFIAbilityContextStopServiceExtensionAbility,
         // .stopServiceExtensionAbilityWithAccount = FFIAbilityContextStopServiceExtensionAbilityWithAccount,
-        // .terminateSelf = FFIAbilityContextTerminateSelf,
+        .terminateSelf = FFIAbilityContextTerminateSelf
         // .terminateSelfWithResult = FFIAbilityContextTerminateSelfWithResult,
         // .isTerminating = FFIAbilityContextIsTerminating,
         // .connectAbility = FFIAbilityContextConnectAbility,
