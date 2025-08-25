@@ -59,7 +59,7 @@ WantHandle FFICJWantCreateWithWantInfo(CJWantParams params)
 std::string ConvertFromWantParamsFormat(const std::string& input)
 {
     auto root = json::parse(input);
-    
+
     if (root.is_null() || !root.is_object()) {
         HILOG_ERROR("Invalid input format");
         return "{\"params\":[]}";
@@ -71,7 +71,7 @@ std::string ConvertFromWantParamsFormat(const std::string& input)
     for (auto it = root.begin(); it != root.end(); ++it) {
         std::string key = it.key();
         auto valueObj = it.value();
-        
+
         if (!valueObj.is_object()) {
             HILOG_ERROR("Invalid value format for key: %{public}s", key.c_str());
             continue;
@@ -91,7 +91,7 @@ std::string ConvertFromWantParamsFormat(const std::string& input)
             originalType += 1;
         }
 
-        json paramItem = { {"key", key}, {"type", originalType}, {"value", value} };
+        json paramItem = { { "key", key }, { "type", originalType }, { "value", value } };
 
         paramsArray.push_back(paramItem);
     }
@@ -126,7 +126,7 @@ CJWantParams* FFICJWantGetWantInfo(WantHandle want)
     // ElementNameHandle elementName = new ElementName(
     //     element.GetDeviceID(), element.GetBundleName(), element.GetAbilityName(), element.GetModuleName());
     ElementNameHandle elementName =
-    new ElementName("", actualWant->GetBundleName(), actualWant->GetAbilityName(), actualWant->GetModuleName());
+        new ElementName("", actualWant->GetBundleName(), actualWant->GetAbilityName(), actualWant->GetModuleName());
     if (elementName == nullptr) {
         free(buffer);
         // TAG_LOGE(AAFwkTag::DEFAULT, "element name null");
@@ -146,8 +146,7 @@ CJWantParams* FFICJWantGetWantInfo(WantHandle want)
     // buffer->action = CreateCStringFromString(actualWant->GetAction());
     // buffer->wantType = CreateCStringFromString(actualWant->GetType());
     // buffer->entities = const_cast<std::vector<std::string>*>(&(actualWant->GetEntities())); // reference vector<String>
-    // buffer->parameters =
-    // CreateCStringFromString(OHOS::AAFwk::WantParamWrapper(actualWant->GetParams()).ToString());
+    // buffer->parameters = CreateCStringFromString(OHOS::AAFwk::WantParamWrapper(actualWant->GetParams()).ToString());
     return buffer;
 }
 
