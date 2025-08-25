@@ -146,8 +146,7 @@ CJWantParams* FFICJWantGetWantInfo(WantHandle want)
     // buffer->action = CreateCStringFromString(actualWant->GetAction());
     // buffer->wantType = CreateCStringFromString(actualWant->GetType());
     // buffer->entities = const_cast<std::vector<std::string>*>(&(actualWant->GetEntities()));
-    // buffer->parameters = 
-    // CreateCStringFromString(OHOS::AAFwk::WantParamWrapper(actualWant->GetParams()).ToString());
+    // buffer->parameters = CreateCStringFromString(OHOS::AAFwk::WantParamWrapper(actualWant->GetParams()).ToString());
     return buffer;
 }
 
