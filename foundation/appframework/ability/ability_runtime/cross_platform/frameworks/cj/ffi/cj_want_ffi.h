@@ -49,4 +49,3 @@ CJ_EXPORT void FFICJWantAddEntity(WantHandle want, const char* entity);
 };
 
 #endif // OHOS_ABILITY_RUNTIME_CJ_WANT_FFI_H
- 
