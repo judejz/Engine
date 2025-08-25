@@ -145,8 +145,9 @@ CJWantParams* FFICJWantGetWantInfo(WantHandle want)
     // buffer->uri = CreateCStringFromString(actualWant->GetUriString());
     // buffer->action = CreateCStringFromString(actualWant->GetAction());
     // buffer->wantType = CreateCStringFromString(actualWant->GetType());
-    // buffer->entities = const_cast<std::vector<std::string>*>(&(actualWant->GetEntities())); // reference vector String
-    // buffer->parameters = CreateCStringFromString(OHOS::AAFwk::WantParamWrapper(actualWant->GetParams()).ToString());
+    // buffer->entities = const_cast<std::vector<std::string>*>(&(actualWant->GetEntities())); // vector<String> reference
+    // buffer->parameters = 
+    // CreateCStringFromString(OHOS::AAFwk::WantParamWrapper(actualWant->GetParams()).ToString());
     return buffer;
 }
 
@@ -218,4 +219,3 @@ void FFICJWantAddEntity(WantHandle want, const char* entity)
 //     }
 //     return Want::ParseUri(uri);
 // }
- 
