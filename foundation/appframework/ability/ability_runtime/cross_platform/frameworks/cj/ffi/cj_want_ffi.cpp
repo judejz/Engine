@@ -125,8 +125,8 @@ CJWantParams* FFICJWantGetWantInfo(WantHandle want)
     // auto element = actualWant->GetElement();
     // ElementNameHandle elementName = new ElementName(
     //     element.GetDeviceID(), element.GetBundleName(), element.GetAbilityName(), element.GetModuleName());
-    ElementNameHandle elementName = new ElementName(
-        "", actualWant->GetBundleName(), actualWant->GetAbilityName(), actualWant->GetModuleName());
+    ElementNameHandle elementName =
+    new ElementName("", actualWant->GetBundleName(), actualWant->GetAbilityName(), actualWant->GetModuleName());
     if (elementName == nullptr) {
         free(buffer);
         // TAG_LOGE(AAFwkTag::DEFAULT, "element name null");
@@ -146,7 +146,8 @@ CJWantParams* FFICJWantGetWantInfo(WantHandle want)
     // buffer->action = CreateCStringFromString(actualWant->GetAction());
     // buffer->wantType = CreateCStringFromString(actualWant->GetType());
     // buffer->entities = const_cast<std::vector<std::string>*>(&(actualWant->GetEntities())); // reference vector<String>
-    // buffer->parameters = CreateCStringFromString(OHOS::AAFwk::WantParamWrapper(actualWant->GetParams()).ToString());
+    // buffer->parameters =
+    // CreateCStringFromString(OHOS::AAFwk::WantParamWrapper(actualWant->GetParams()).ToString());
     return buffer;
 }
 
