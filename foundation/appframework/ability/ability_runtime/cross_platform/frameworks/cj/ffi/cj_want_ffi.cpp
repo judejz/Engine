@@ -87,7 +87,7 @@ std::string ConvertFromWantParamsFormat(const std::string& input)
         std::string value = typeIt.value().get<std::string>();
 
         int originalType = std::stoi(typeStr);
-        if (originalType >= 6) { 
+        if (originalType >= 6) {
             originalType += 1;
         }
 
@@ -145,7 +145,7 @@ CJWantParams* FFICJWantGetWantInfo(WantHandle want)
     // buffer->uri = CreateCStringFromString(actualWant->GetUriString());
     // buffer->action = CreateCStringFromString(actualWant->GetAction());
     // buffer->wantType = CreateCStringFromString(actualWant->GetType());
-    // buffer->entities = const_cast<std::vector<std::string>*>(&(actualWant->GetEntities())); // reference vector<String>
+    // buffer->entities = const_cast<std::vector<std::string>*>(&(actualWant->GetEntities())); // reference vector String
     // buffer->parameters = CreateCStringFromString(OHOS::AAFwk::WantParamWrapper(actualWant->GetParams()).ToString());
     return buffer;
 }
@@ -153,7 +153,7 @@ CJWantParams* FFICJWantGetWantInfo(WantHandle want)
 std::string ConvertToWantParamsFormat(const std::string& input)
 {
     auto root = json::parse(input);
-    
+
     if (!root.contains("params") || !root["params"].is_array()) {
         HILOG_ERROR("Invalid input format");
         return "{}";
@@ -166,7 +166,7 @@ std::string ConvertToWantParamsFormat(const std::string& input)
             HILOG_ERROR("Invalid item format: missing key, type or value");
             return "{}";
         }
-        
+
         std::string key = item["key"].get<std::string>();
         int typeVal = item["type"].get<int>();
         std::string value = item["value"].get<std::string>();
