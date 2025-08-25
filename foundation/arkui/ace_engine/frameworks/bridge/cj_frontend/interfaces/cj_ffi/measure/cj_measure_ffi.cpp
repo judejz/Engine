@@ -15,7 +15,11 @@
 
 #include "cj_measure_ffi.h"
 
+#ifdef IOS_PLATFORM
+#include <stdlib.h>
+#else
 #include <malloc.h>
+#endif
 
 #include "bridge/cj_frontend/interfaces/cj_ffi/utils.h"
 #include "bridge/cj_frontend/frontend/cj_frontend_abstract.h"
