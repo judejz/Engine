@@ -38,6 +38,7 @@ struct CJWantParams {
 };
 
 std::string ConvertToWantParamsFormat(const std::string& input);
+std::string ConvertFromWantParamsFormat(const std::string& input);
 
 CJ_EXPORT void FFICJWantDelete(WantHandle want);
 CJ_EXPORT CJWantParams* FFICJWantGetWantInfo(WantHandle want);
@@ -48,4 +49,3 @@ CJ_EXPORT void FFICJWantAddEntity(WantHandle want, const char* entity);
 };
 
 #endif // OHOS_ABILITY_RUNTIME_CJ_WANT_FFI_H
- 
