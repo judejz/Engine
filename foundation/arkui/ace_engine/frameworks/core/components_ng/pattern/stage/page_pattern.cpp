@@ -17,13 +17,16 @@
 
 #include "base/log/jank_frame_report.h"
 #include "base/log/log_wrapper.h"
+#include "base/memory/ace_type.h"
 #include "base/perfmonitor/perf_monitor.h"
 #include "base/utils/time_util.h"
 #include "base/utils/utils.h"
 #include "core/animation/animator.h"
+#include "core/animation/page_transition_common.h"
 #include "core/common/container.h"
 #include "core/common/recorder/event_recorder.h"
 #include "core/components/common/properties/alignment.h"
+#include "core/components_ng/pattern/stage/page_transition_effect.h"
 #include "core/pipeline_ng/pipeline_context.h"
 #include "core/components_ng/base/observer_handler.h"
 #include "bridge/declarative_frontend/ng/entry_page_info.h"
@@ -355,15 +358,23 @@ void PagePattern::ReloadPage()
 
 RefPtr<PageTransitionEffect> PagePattern::FindPageTransitionEffect(PageTransitionType type)
 {
-    RefPtr<PageTransitionEffect> result;
-    for (auto iter = pageTransitionEffects_.rbegin(); iter != pageTransitionEffects_.rend(); ++iter) {
-        auto effect = *iter;
-        if (effect->CanFit(type)) {
-            result = effect;
-            break;
-        }
+    static auto enter = AceType::MakeRefPtr<PageTransitionEffect>(PageTransitionType::ENTER, PageTransitionOption {});
+    static auto exit = AceType::MakeRefPtr<PageTransitionEffect>(PageTransitionType::EXIT, PageTransitionOption {});
+    if (enter->CanFit(type)) {
+        return enter;
+    } else if (exit->CanFit(type)) {
+        return exit;
     }
-    return result;
+    return nullptr;
+    // RefPtr<PageTransitionEffect> result;
+    // for (auto iter = pageTransitionEffects_.rbegin(); iter != pageTransitionEffects_.rend(); ++iter) {
+    //     auto effect = *iter;
+    //     if (effect->CanFit(type)) {
+    //         result = effect;
+    //         break;
+    //     }
+    // }
+    // return result;
 }
 
 void PagePattern::ClearPageTransitionEffect()
