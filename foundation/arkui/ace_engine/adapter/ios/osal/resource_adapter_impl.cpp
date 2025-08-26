@@ -16,6 +16,10 @@
 #include "adapter/ios/osal/resource_adapter_impl.h"
 
 #include <dirent.h>
+#include <atomic>
+#include <chrono>
+#include <memory>
+#include <thread>
 
 #include "adapter/ios/entrance/ace_application_info_impl.h"
 #include "adapter/ios/osal/resource_convertor.h"
@@ -30,6 +34,9 @@ constexpr char DELIMITER[] = "/";
 constexpr uint32_t THEME_ID_LIGHT = 125829967;
 constexpr uint32_t THEME_ID_DARK = 125829966;
 constexpr uint32_t OHOS_THEME_ID = 125829872; // ohos_theme
+
+std::shared_ptr<std::map<std::string, ResourceThemeStyle::RawAttrMap>> REPLOAD_PATTERN_MAP = nullptr;
+std::atomic_bool PRELOAD_PATTERN_MAP_DONE(false);
 
 void CheckThemeId(int32_t& themeId)
 {
@@ -82,6 +89,54 @@ DimensionUnit ParseDimensionUnit(const std::string& unit)
 };
 
 } // namespace
+
+std::shared_ptr<std::map<std::string, ResourceThemeStyle::RawAttrMap>> LoadPatterMap(
+    Global::Resource::ResourceManager* manager, const std::string& app_res = "", const std::string& sys_res = "")
+{
+    auto pattern = std::make_shared<std::map<std::string, ResourceThemeStyle::RawAttrMap>>();
+    auto need_delete = manager == nullptr;
+    if (manager == nullptr) {
+        manager = Global::Resource::CreateResourceManager();
+        if (!app_res.empty()) {
+            manager->AddResource(app_res.c_str());
+        }
+        if (!sys_res.empty()) {
+            manager->AddResource(sys_res.c_str());
+        }
+    }
+    std::string OHFlag = "ohos_"; // fit with resource/base/theme.json and pattern.json
+    for (uint64_t i = 0; i < sizeof(PATTERN_MAP) / sizeof(PATTERN_MAP[0]); i++) {
+        ResourceThemeStyle::RawAttrMap attrMap;
+        std::string patternTag = PATTERN_MAP[i];
+        std::string patternName = OHFlag + PATTERN_MAP[i];
+        auto ret = manager->GetPatternByName(patternName.c_str(), attrMap);
+        if (attrMap.empty()) {
+            continue;
+        }
+        (*pattern)[patternTag] = attrMap;
+    }
+    if (need_delete)
+        delete manager;
+    return pattern;
+}
+
+void PreloadPatterMap(const std::string& app_res, const std::string& sys_res)
+{
+    REPLOAD_PATTERN_MAP = LoadPatterMap(nullptr, app_res, sys_res);
+    PRELOAD_PATTERN_MAP_DONE.store(true);
+}
+
+std::shared_ptr<std::map<std::string, ResourceThemeStyle::RawAttrMap>> GetPatternMap(
+    Global::Resource::ResourceManager* manager)
+{
+    while (PRELOAD_PATTERN_MAP_DONE.load() == false) {
+        std::this_thread::sleep_for(std::chrono::milliseconds(1));
+    }
+    if (REPLOAD_PATTERN_MAP->empty()) {
+        return LoadPatterMap(manager);
+    }
+    return REPLOAD_PATTERN_MAP;
+}
 
 RefPtr<ResourceAdapter> ResourceAdapter::Create()
 {
@@ -163,18 +218,11 @@ RefPtr<ThemeStyle> ResourceAdapterImpl::GetTheme(int32_t themeId)
         ret = resourceManager_->GetThemeById(OHOS_THEME_ID, theme->rawAttrs_);
     }
     std::string OHFlag = "ohos_"; // fit with resource/base/theme.json and pattern.json
-    for (uint64_t i = 0; i < sizeof(PATTERN_MAP) / sizeof(PATTERN_MAP[0]); i++) {
-        ResourceThemeStyle::RawAttrMap attrMap;
-        std::string patternTag = PATTERN_MAP[i];
-        std::string patternName = OHFlag + PATTERN_MAP[i];
-        ret = resourceManager_->GetPatternByName(patternName.c_str(), attrMap);
-        LOGI("theme pattern[%{public}s, %{public}s], attr size=%{public}zu", patternTag.c_str(), patternName.c_str(),
-            attrMap.size());
-        if (attrMap.empty()) {
-            continue;
-        }
-        theme->patternAttrs_[patternTag] = attrMap;
-    }
+
+    auto patter = GetPatternMap(resourceManager_.get());
+    theme->patternAttrs_ = std::move(*patter);
+    patter->clear();
+
     LOGI("theme themeId=%{public}d, ret=%{public}d, attr size=%{public}zu, pattern size=%{public}zu", themeId, ret,
         theme->rawAttrs_.size(), theme->patternAttrs_.size());
     if (theme->patternAttrs_.empty() && theme->rawAttrs_.empty()) {
