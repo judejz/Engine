@@ -120,9 +120,9 @@ std::shared_ptr<std::map<std::string, ResourceThemeStyle::RawAttrMap>> LoadPatte
     return pattern;
 }
 
-void PreloadPatterMap(const std::string& app_res, const std::string& sys_res)
+void PreloadPatterMap(const std::string& appRes, const std::string& sysRes)
 {
-    REPLOAD_PATTERN_MAP = LoadPatterMap(nullptr, app_res, sys_res);
+    REPLOAD_PATTERN_MAP = LoadPatterMap(nullptr, appRes, sysRes);
     PRELOAD_PATTERN_MAP_DONE.store(true);
 }
 

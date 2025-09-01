@@ -174,22 +174,26 @@ void ForEachNode::MappingChildWithId(std::unordered_set<std::string>& oldIdsSet,
     }
 }
 
-bool ForEachNode::HasChild(const RefPtr<UINode>& child) {
-    return childrenSet_.find(child.GetRawPtr())!= childrenSet_.end();
+bool ForEachNode::HasChild(const RefPtr<UINode>& child)
+{
+    return childrenSet_.find(child.GetRawPtr()) != childrenSet_.end();
 }
-void ForEachNode::AddChildCallBack(const RefPtr<UINode>& child) {
+void ForEachNode::AddChildCallBack(const RefPtr<UINode>& child)
+{
     childrenSet_.insert(child.GetRawPtr());
 }
-void ForEachNode::SwapChildrenCallBack() {
+void ForEachNode::SwapChildrenCallBack()
+{
     childrenSet_.clear();
-    for(auto & child : GetChildren()) {
+    for (auto& child : GetChildren()) {
         childrenSet_.insert(child.GetRawPtr());
     }
 }
-void ForEachNode::RemoveChildCallBack(const RefPtr<UINode>& child){
-    if(child==nullptr){
+void ForEachNode::RemoveChildCallBack(const RefPtr<UINode>& child)
+{
+    if (child == nullptr) {
         childrenSet_.clear();
-    } else{
+    } else {
         childrenSet_.erase(child.GetRawPtr());
     }
 }

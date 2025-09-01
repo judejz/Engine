@@ -133,7 +133,8 @@ void UINode::AddChild(
     DoAddChild(it, child, silently, addDefaultTransition);
 }
 
-bool UINode::HasChild(const RefPtr<UINode>& child) {
+bool UINode::HasChild(const RefPtr<UINode>& child)
+{
     auto it = std::find(children_.begin(), children_.end(), child);
     return (it != children_.end());
 }
@@ -166,8 +167,8 @@ void UINode::AddChildBefore(const RefPtr<UINode>& child, const RefPtr<UINode>& s
     CHECK_NULL_VOID(child);
     CHECK_NULL_VOID(siblingNode);
     if (HasChild(child)) {
-        LOGW("Child node already exists. Existing child nodeId %{public}d, add %{public}s",
-             child->GetId(), child->GetTag().c_str());
+        LOGW("Child node already exists. Existing child nodeId %{public}d, add %{public}s", child->GetId(),
+            child->GetTag().c_str());
         return;
     }
     // remove from disappearing children

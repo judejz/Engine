@@ -79,7 +79,7 @@ public:
     bool HasChild(const RefPtr<UINode>& child) override;
     void AddChildCallBack(const RefPtr<UINode>& child) override;
     void SwapChildrenCallBack() override;
-    void RemoveChildCallBack(const RefPtr<UINode>& child=nullptr) override;
+    void RemoveChildCallBack(const RefPtr<UINode>& child = nullptr) override;
 
 private:
     std::list<std::string> ids_;

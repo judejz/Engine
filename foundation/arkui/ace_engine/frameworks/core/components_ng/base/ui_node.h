@@ -82,9 +82,9 @@ public:
     virtual void AddChild(const RefPtr<UINode>& child, int32_t slot = DEFAULT_NODE_SLOT, bool silently = false,
         bool addDefaultTransition = false, bool addModalUiextension = false);
     virtual bool HasChild(const RefPtr<UINode>& child);
-    virtual void AddChildCallBack(const RefPtr<UINode>& child){}
-    virtual void SwapChildrenCallBack(){}
-    virtual void RemoveChildCallBack(const RefPtr<UINode>& child=nullptr){}
+    virtual void AddChildCallBack(const RefPtr<UINode>& child) {}
+    virtual void SwapChildrenCallBack() {}
+    virtual void RemoveChildCallBack(const RefPtr<UINode>& child = nullptr) {}
     void AddChildAfter(const RefPtr<UINode>& child, const RefPtr<UINode>& siblingNode);
     void AddChildBefore(const RefPtr<UINode>& child, const RefPtr<UINode>& siblingNode);
 

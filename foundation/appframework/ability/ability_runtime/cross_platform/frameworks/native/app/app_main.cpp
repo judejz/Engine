@@ -50,7 +50,7 @@ void PreloadPatterMap(const std::string& prefix);
 #endif
 
 #ifdef IOS_PLATFORM
-void PreloadPatterMap(const std::string& app_res, const std::string& sys_res);
+void PreloadPatterMap(const std::string& appRes, const std::string& sysRes);
 #endif
 
 namespace NG {
@@ -113,11 +113,11 @@ void AppMain::LaunchApplication(bool isCopyNativeLibs)
 #endif
 
 #ifdef IOS_PLATFORM
-    std::string app_res;
-    std::string sys_res;
-    AbilityRuntime::Platform::StageAssetProvider::GetInstance()->GetResIndexPath("entry", app_res, sys_res);
+    std::string appRes;
+    std::string sysRes;
+    AbilityRuntime::Platform::StageAssetProvider::GetInstance()->GetResIndexPath("entry", appRes, sysRes);
     OHOS::Ace::BackgroundTaskExecutor::GetInstance().PostTask(
-        [app_res, sys_res]() { OHOS::Ace::PreloadPatterMap(app_res, sys_res); });
+        [appRes, sysRes]() { OHOS::Ace::PreloadPatterMap(appRes, sysRes); });
 #endif
 
 #ifdef ANDROID_PLATFORM
