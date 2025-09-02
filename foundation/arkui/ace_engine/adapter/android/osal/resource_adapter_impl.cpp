@@ -35,8 +35,8 @@ constexpr uint32_t THEME_ID_LIGHT = 117440515;
 constexpr uint32_t THEME_ID_DARK = 117440516;
 constexpr uint32_t OHOS_THEME_ID = 125829872; // ohos_theme
 
-std::shared_ptr<std::map<std::string, ResourceThemeStyle::RawAttrMap>> REPLOAD_PATTERN_MAP = nullptr;
-std::atomic_bool PRELOAD_PATTERN_MAP_DONE(false);
+std::shared_ptr<std::map<std::string, ResourceThemeStyle::RawAttrMap>> preloadPatternMap = nullptr;
+std::atomic_bool preloadPatternMapDone(false);
 
 void CheckThemeId(int32_t& themeId)
 {
@@ -94,7 +94,7 @@ std::shared_ptr<std::map<std::string, ResourceThemeStyle::RawAttrMap>> LoadPatte
     Global::Resource::ResourceManager* manager, const std::string& prefix = "")
 {
     auto pattern = std::make_shared<std::map<std::string, ResourceThemeStyle::RawAttrMap>>();
-    auto need_delete = manager == nullptr;
+    auto needDelete = manager == nullptr;
     if (manager == nullptr) {
         manager = Global::Resource::CreateResourceManager();
         manager->AddResource((prefix + "/entry/resources.index").c_str());
@@ -111,27 +111,27 @@ std::shared_ptr<std::map<std::string, ResourceThemeStyle::RawAttrMap>> LoadPatte
         }
         (*pattern)[patternTag] = attrMap;
     }
-    if (need_delete)
+    if (needDelete)
         delete manager;
     return pattern;
 }
 
 void PreloadPatterMap(const std::string& prefix)
 {
-    REPLOAD_PATTERN_MAP = LoadPatterMap(nullptr, prefix);
-    PRELOAD_PATTERN_MAP_DONE.store(true);
+    preloadPatternMap = LoadPatterMap(nullptr, prefix);
+    preloadPatternMapDone.store(true);
 }
 
 std::shared_ptr<std::map<std::string, ResourceThemeStyle::RawAttrMap>> GetPatternMap(
     Global::Resource::ResourceManager* manager)
 {
-    while (PRELOAD_PATTERN_MAP_DONE.load() == false) {
+    while (preloadPatternMapDone.load() == false) {
         std::this_thread::sleep_for(std::chrono::milliseconds(1));
     }
-    if (REPLOAD_PATTERN_MAP->empty()) {
+    if (preloadPatternMap->empty()) {
         return LoadPatterMap(manager);
     }
-    return REPLOAD_PATTERN_MAP;
+    return preloadPatternMap;
 }
 
 RefPtr<ResourceAdapter> ResourceAdapter::Create()
