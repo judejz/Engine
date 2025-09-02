@@ -20,6 +20,7 @@
 #include <list>
 #include <string>
 #include <type_traits>
+#include <unordered_set>
 
 #include "base/utils/macros.h"
 #include "core/components_ng/base/ui_node.h"
@@ -75,9 +76,14 @@ public:
     void InitAllChildrenDragManager(bool init);
     void MappingChildWithId(std::unordered_set<std::string>& oldIdsSet, std::list<RefPtr<UINode>>& additionalChildComps,
         std::map<std::string, RefPtr<UINode>>& oldNodeByIdMap);
+    bool HasChild(const RefPtr<UINode>& child) override;
+    void AddChildCallBack(const RefPtr<UINode>& child) override;
+    void SwapChildrenCallBack() override;
+    void RemoveChildCallBack(const RefPtr<UINode>& child = nullptr) override;
 
 private:
     std::list<std::string> ids_;
+    std::unordered_set<const UINode*> childrenSet_;
 
     // temp items use to compare each update.
     std::list<std::string> tempIds_;

@@ -17,7 +17,7 @@
 
 #include <string>
 
-#ifdef ANDROID
+#ifdef ANDROID_PLATFORM
 #include <EGL/egl.h>
 #endif
 
@@ -45,8 +45,12 @@ void ClearRSImageCache();
 namespace Ace {
 void RosenSvgPainterInitFontType();
 
-#ifdef ANDROID
+#ifdef ANDROID_PLATFORM
 void PreloadPatterMap(const std::string& prefix);
+#endif
+
+#ifdef IOS_PLATFORM
+void PreloadPatterMap(const std::string& appRes, const std::string& sysRes);
 #endif
 
 namespace NG {
@@ -101,14 +105,22 @@ void AppMain::LaunchApplication(bool isCopyNativeLibs)
         OHOS::Media::InitExifMetadatFormatterValueFormatConvertConfig();
     });
 
-#ifdef ANDROID
+#ifdef ANDROID_PLATFORM
     OHOS::Ace::BackgroundTaskExecutor::GetInstance().PostTask([]() {
         OHOS::Ace::PreloadPatterMap(
             AbilityRuntime::Platform::StageAssetProvider::GetInstance()->GetResourcesFilePrefixPath());
     });
 #endif
 
-#ifdef ANDROID
+#ifdef IOS_PLATFORM
+    std::string appRes;
+    std::string sysRes;
+    AbilityRuntime::Platform::StageAssetProvider::GetInstance()->GetResIndexPath("entry", appRes, sysRes);
+    OHOS::Ace::BackgroundTaskExecutor::GetInstance().PostTask(
+        [appRes, sysRes]() { OHOS::Ace::PreloadPatterMap(appRes, sysRes); });
+#endif
+
+#ifdef ANDROID_PLATFORM
     OHOS::Ace::BackgroundTaskExecutor::GetInstance().PostTask([]() { eglGetDisplay((void*)0); });
 #endif
 
