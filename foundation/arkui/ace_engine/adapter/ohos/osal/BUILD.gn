@@ -27,24 +27,7 @@ template("ace_osal_ohos_source_set") {
         vendor_configs.use_ext_surface) {
       defines += [ "EXT_SURFACE_ENABLE" ]
     }
-    if (is_ohos_standard_system) {
-      external_deps = [
-        "hilog:libhilog",
-        "hitrace:hitrace_meter",
-        "imf:inputmethod_client",
-        "init:libbeget_proxy",
-        "init:libbegetutil",
-      ]
-      configs = [ "$ace_root:ace_config" ]
-    } else {
-      external_deps = [
-        "hilog:libhilog",
-        "hitrace:hitrace_meter",
-        "init:libbegetutil",
-      ]
-
-      configs = [ "$ace_root:ace_config" ]
-    }
+    configs = [ "$ace_root:ace_config" ]
 
     sources = [
       "ace_checker.cpp",
@@ -63,7 +46,7 @@ template("ace_osal_ohos_source_set") {
       "image_analyzer_manager.cpp",
       "image_analyzer_mgr.cpp",
       "input_method_manager_ohos.cpp",
-      "layout_inspector.cpp",
+      # "layout_inspector.cpp",
       "log_wrapper.cpp",
       "modal_ui_extension_impl.cpp",
       "ressched_report.cpp",
@@ -73,114 +56,116 @@ template("ace_osal_ohos_source_set") {
       "stylus_detector_mgr.cpp",
       "system_properties.cpp",
       "trace_id_impl.cpp",
-      "view_data_wrap_ohos.cpp",
-      "want_wrap_ohos.cpp",
+      "frame_trace_adapter_impl.cpp",
+      # "view_data_wrap_ohos.cpp",
+      # "want_wrap_ohos.cpp",
       "window_utils.cpp",
-    ]
-
-    external_deps += [
-      "ability_runtime:app_manager",
-      "i18n:intl_util",
-      "init:libbegetutil",
-    ]
-
-    if (is_ohos_standard_system) {
-      sources += [
-        "resource_adapter_impl.cpp",
-        "resource_adapter_impl_v2.cpp",
-        "resource_convertor.cpp",
-        "resource_theme_style.cpp",
-      ]
-      deps = []
-
-      if (defined(global_parts_info) &&
-          defined(global_parts_info.resourceschedule_soc_perf)) {
-        external_deps += [ "soc_perf:socperf_client" ]
-        defines += [ "SOC_PERF_ENABLE" ]
-      }
-
-      if (defined(resourceschedule_ffrt_support) &&
-          resourceschedule_ffrt_support) {
-        sources += [ "long_frame_report_impl.cpp" ]
-        external_deps += [ "ffrt:libffrt" ]
-      }
-
-      external_deps += [
-        "ability_base:view_data",
-        "ability_base:want",
-        "ability_runtime:abilitykit_native",
-        "graphic_2d:libframe_analyzer",
-        "image_framework:image",
-        "input:libmmi-client",
-        "napi:ace_napi",
-        "resource_management:global_resmgr",
-      ]
-      if (defined(config.accessibility_support) &&
-          config.accessibility_support) {
-        sources += [ "js_accessibility_manager.cpp" ]
-        deps += [ "$ace_root/frameworks/bridge/common/accessibility:bridge_accessibility_$platform" ]
-        external_deps += [
-          "accessibility:accessibility_common",
-          "accessibility:accessibilityclient",
-          "accessibility:accessibilityconfig",
-        ]
-      } else {
-        sources += [ "fake_accessibility_manager.cpp" ]
-      }
-      if (frame_trace_support) {
-        sources += [ "frame_trace_adapter_impl.cpp" ]
-        external_deps += [ "frame_aware_sched:frame_trace_intf" ]
-        defines += [ "FRAME_TRACE_ENABLE" ]
-      } else {
-        sources += [ "frame_trace_adapter_fake_impl.cpp" ]
-      }
-    } else {
-      external_deps += [ "multimedia_image:image" ]
-    }
-    sources += [
-      "background_task_helper_ohos.cpp",
-      "drawing_color_filter_ohos.cpp",
-      "drawing_lattice_ohos.cpp",
+      # "background_task_helper_ohos.cpp",
+      # "drawing_color_filter_ohos.cpp",
+      # "drawing_lattice_ohos.cpp",
       "file_uri_helper_ohos.cpp",
-      "image_packer_ohos.cpp",
-      "image_source_ohos.cpp",
-      "input_manager.cpp",
-      "mouse_style_ohos.cpp",
-      "navigation_route_ohos.cpp",
-      "page_url_checker_ohos.cpp",
-      "pixel_map_ohos.cpp",
-      "system_bar_style_ohos.cpp",
+      # "image_packer_ohos.cpp",
+      # "image_source_ohos.cpp",
+      # "input_manager.cpp",
+      # "mouse_style_ohos.cpp",
+      # "navigation_route_ohos.cpp",
+      # "page_url_checker_ohos.cpp",
+      # "pixel_map_ohos.cpp",
+      # "system_bar_style_ohos.cpp",
     ]
-    external_deps += [
-      "ability_runtime:abilitykit_native",
-      "ability_runtime:app_manager",
-      "ability_runtime:wantagent_innerkits",
-      "app_file_service:fileuri_native",
-      "background_task_mgr:bgtaskmgr_innerkits",
-      "bundle_framework:appexecfwk_core",
-      "graphic_2d:2d_graphics",
-      "graphic_2d:drawing_napi_impl",
-      "graphic_2d:librender_service_client",
-      "hicollie:libhicollie",
-      "hisysevent:libhisysevent",
-      "hitrace:libhitracechain",
-      "safwk:system_ability_fwk",
-      "samgr:samgr_proxy",
-      "window_manager:libdm",
-      "window_manager:libwm",
-      "window_manager:scene_session",
-      "window_manager:window_native_kit",
+
+    include_dirs = [
+      "//foundation/graphic/graphic_2d/rosen/modules/frame_analyzer/export",
+      "//utils/hiviewdfx/hitrace/interfaces/native/innerkits/include/hitrace_meter",
+      "//foundation/appframework/ability/ability_runtime/cross_platform/interfaces/inner_api/hilog",
+      "//foundation/distributeddatamgr/relational_store/frameworks/native/rdb/mock/include",
+      "//utils/hiviewdfx/hitrace/interfaces/native/innerkits/include",
+      "//third_party/bounds_checking_function/include",
+      "//foundation/graphic/graphic_surface/interfaces/inner_api/surface",
+      "//foundation/appframework/window_manager/dm/include",
+      "//foundation/appframework/window_manager/interfaces/innerkits",
+      "//foundation/appframework/window_manager/interfaces/innerkits/dm",
+      "//foundation/arkui/ace_engine/frameworks/core/pipeline/base",
+      "//foundation/arkui/ace_engine/frameworks/core/pipeline_ng",
+      "//utils/c_utils/base/include",
+      "//foundation/graphic/graphic_2d/rosen/modules/platform/ipc_core",
+      "//third_party/skia",
+      "//foundation/arkui/ace_engine/adapter/ohos/entrance",
+      "//foundation/appframework/window_manager/interfaces/innerkits/wm",
+      "//foundation/appframework/window_manager/utils/include",
+      "//foundation/arkui/ace_engine/frameworks/base/image",
+      "//foundation/multimedia/image_framework/interfaces/innerkits/include",
+      "//foundation/arkui/ace_engine/frameworks/base/input_manager",
+      "//foundation/graphic/graphic_2d/rosen/modules/platform/image_native",
+      "//foundation/appframework/ability/ability_runtime/cross_platform/interfaces/kits/native/ability",
+      "//foundation/appframework/ability/ability_runtime/cross_platform/interfaces/kits/native/appkit",
+      "//foundation/appframework/ability/ability_runtime/cross_platform/interfaces/inner_api/bundle",
+      "//foundation/appframework/ability/ability_runtime/cross_platform/interfaces/inner_api/configuration",
+      "//utils/global/resource_management/interfaces/inner_api/include",
+      "//foundation/appframework/ability/ability_runtime/cross_platform/interfaces/inner_api/want",
+      "//third_party/json/include",
+      "//foundation/appframework/ability/ability_runtime/cross_platform/interfaces/inner_api/app_manager",
+      "//foundation/appframework/ability/ability_runtime/cross_platform/frameworks/native/base/bundle_parser/include",
+      "//foundation/appframework/ability/ability_runtime/cross_platform/interfaces/inner_api/jsruntime",
+      "//foundation/appframework/ability/ability_runtime/cross_platform/interfaces/inner_api/ability_manager",
+      "//foundation/graphic/graphic_surface/surface/include",
+      "//foundation/graphic/graphic_2d/rosen/modules/2d_graphics/src",
+      "//foundation/graphic/graphic_2d/rosen/modules/2d_graphics/include/draw",
+      "//foundation/graphic/graphic_2d/rosen/modules/2d_graphics/include",
+      "//foundation/graphic/graphic_2d/rosen/modules/render_service_base/include",
+      "//foundation/graphic/graphic_2d/rosen/modules/2d_graphics/src/drawing/engine_adapter",
+      "//foundation/graphic/graphic_2d/rosen/modules/2d_engine/rosen_text/export",
+      "//foundation/graphic/graphic_2d/rosen/modules",
+      "//foundation/graphic/graphic_2d/rosen/modules/render_service_client/core",
+      "//foundation/graphic/graphic_2d/rosen/modules/2d_engine/rosen_text/export/rosen_text",
+      "//foundation/graphic/graphic_2d/rosen/modules/2d_graphics",
+      "//foundation/graphic/graphic_2d/interfaces/inner_api/common",
+      "//foundation/graphic/graphic_surface/interfaces/inner_api/utils",
+      "//foundation/multimedia/image_framework/interfaces/innerkits/include",
+      "//foundation/appframework/ability/ability_runtime/cross_platform/frameworks/native/base/event_handler/include",
+    ]
+    libs = [
+      "hitrace_ndk.z"
+    ]
+    deps = [
+      # "hilog:libhilog",
+      # "hitrace:hitrace_meter",
+      # "init:libbegetutil",
+      # "ability_runtime:app_manager",
+      # "i18n:intl_util",
+      # "init:libbegetutil",
+      # "multimedia_image:image"
+      # "ability_runtime:abilitykit_native",
+      # "ability_runtime:app_manager",
+      # "ability_runtime:wantagent_innerkits",
+      # "app_file_service:fileuri_native",
+      # "background_task_mgr:bgtaskmgr_innerkits",
+      # "bundle_framework:appexecfwk_core",
+      # "graphic_2d:2d_graphics",
+      # "graphic_2d:drawing_napi_impl",
+      # "//foundation/graphic/graphic_2d/rosen/modules/frame_analyzer:libframe_analyzer_static",
+      # "graphic_2d:librender_service_client_static",
+      # "hicollie:libhicollie",
+      # "hisysevent:libhisysevent",
+      # "//foundation/arkui/ace_engine/adapter/ohos/entrance:ace_ohos_standard_entrance_ohos",
+      "//utils/hiviewdfx/hitrace/frameworks/native:hitracechain_source",
+      # "safwk:system_ability_fwk",
+      # "samgr:samgr_proxy",
+      "//foundation/appframework/window_manager/dm:dm",
+      # "window_manager:libwm",
+      # "window_manager:scene_session",
+      # "window_manager:window_native_kit",
     ]
 
     if (defined(config.hichecker_exists) && config.hichecker_exists) {
-      external_deps += [ "hichecker:libhichecker" ]
+      deps += [ "hichecker:libhichecker" ]
     }
-    deps += [
-      "$ace_root/interfaces/inner_api/drawable_descriptor:drawable_descriptor",
-    ]
+    # deps += [
+    #   "//foundation/arkui/ace_engine/interfaces/inner_api/drawable_descriptor:drawable_descriptor"
+    # ]
 
     if (ability_runtime_graphics) {
-      external_deps += [ "image_framework:image_native" ]
+      # deps += [ "image_framework:image_native" ]
     }
   }
 }
@@ -188,7 +173,21 @@ template("ace_osal_ohos_source_set") {
 foreach(item, ace_platforms) {
   platform = item.name
   if (platform == "ohos" || platform == "ohos_ng") {
-    ace_osal_ohos_source_set("ace_osal_ohos_${platform}") {
+    ace_osal_ohos_source_set("ace_osal_ohos_ohos") {
+      platform = item.name
+      assert(defined(platform) && platform != "", "platform must be defined")
+      defines = []
+      config = {
+      }
+
+      if (defined(item.config)) {
+        config = item.config
+      }
+      if (defined(config.defines)) {
+        defines = config.defines
+      }
+    }
+    ace_osal_ohos_source_set("ace_osal_ohos_ohos_ng") {
       platform = item.name
       assert(defined(platform) && platform != "", "platform must be defined")
       defines = []

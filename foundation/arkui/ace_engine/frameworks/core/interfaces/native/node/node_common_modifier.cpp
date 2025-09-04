@@ -1987,16 +1987,16 @@ void SetBackgroundImage(
 void SetBackgroundImagePixelMap(ArkUINodeHandle node, void* drawableDescriptor, ArkUI_Int32 repeatIndex)
 {
 #ifndef ACE_UNITTEST
-    auto* frameNode = reinterpret_cast<FrameNode*>(node);
-    CHECK_NULL_VOID(frameNode);
-    RefPtr<OHOS::Ace::PixelMap> pixelmap = PixelMap::GetFromDrawable(drawableDescriptor);
-    ViewAbstract::SetBackgroundImage(frameNode, OHOS::Ace::ImageSourceInfo { pixelmap });
-    auto repeat = static_cast<ImageRepeat>(repeatIndex);
-    if (repeat >= OHOS::Ace::ImageRepeat::NO_REPEAT && repeat <= OHOS::Ace::ImageRepeat::REPEAT) {
-        ViewAbstract::SetBackgroundImageRepeat(frameNode, repeat);
-    } else {
-        ViewAbstract::SetBackgroundImageRepeat(frameNode, OHOS::Ace::ImageRepeat::NO_REPEAT);
-    }
+    // auto* frameNode = reinterpret_cast<FrameNode*>(node);
+    // CHECK_NULL_VOID(frameNode);
+    // RefPtr<OHOS::Ace::PixelMap> pixelmap = PixelMap::GetFromDrawable(drawableDescriptor);
+    // ViewAbstract::SetBackgroundImage(frameNode, OHOS::Ace::ImageSourceInfo { pixelmap });
+    // auto repeat = static_cast<ImageRepeat>(repeatIndex);
+    // if (repeat >= OHOS::Ace::ImageRepeat::NO_REPEAT && repeat <= OHOS::Ace::ImageRepeat::REPEAT) {
+    //     ViewAbstract::SetBackgroundImageRepeat(frameNode, repeat);
+    // } else {
+    //     ViewAbstract::SetBackgroundImageRepeat(frameNode, OHOS::Ace::ImageRepeat::NO_REPEAT);
+    // }
 #endif
 }
 
@@ -6522,101 +6522,101 @@ void ConvertTouchPointsToPoints(std::vector<TouchPoint>& touchPointes, std::arra
 
 void SetOnTouch(ArkUINodeHandle node, void* extraParam)
 {
-    auto* frameNode = reinterpret_cast<FrameNode*>(node);
-    CHECK_NULL_VOID(frameNode);
-    int32_t nodeId = frameNode->GetId();
-    auto onEvent = [nodeId, extraParam](TouchEventInfo& eventInfo) {
-        globalEventInfo = eventInfo;
-        ArkUINodeEvent event;
-        event.kind = TOUCH_EVENT;
-        event.extraParam = reinterpret_cast<intptr_t>(extraParam);
-        event.nodeId = nodeId;
-        bool usePx = NodeModel::UsePXUnit(reinterpret_cast<ArkUI_Node*>(extraParam));
-        auto target = eventInfo.GetTarget();
-        event.touchEvent.target.id = target.id.c_str();
-        event.touchEvent.target.type = target.type.c_str();
-        event.touchEvent.target.area = { static_cast<ArkUI_Int32>(target.area.GetOffset().GetX().Value()),
-            static_cast<ArkUI_Int32>(target.area.GetOffset().GetY().Value()),
-            static_cast<ArkUI_Int32>(target.area.GetWidth().Value()),
-            static_cast<ArkUI_Int32>(target.area.GetHeight().Value()) };
-        event.touchEvent.target.origin = { static_cast<ArkUI_Int32>(target.origin.GetX().Value()),
-            static_cast<ArkUI_Int32>(target.origin.GetY().Value()) };
-        const std::list<TouchLocationInfo>& changeTouch = eventInfo.GetChangedTouches();
-        if (changeTouch.size() > 0) {
-            TouchLocationInfo front = changeTouch.front();
-            event.touchEvent.action = static_cast<int32_t>(front.GetTouchType());
-            ConvertTouchLocationInfoToPoint(front, event.touchEvent.actionTouchPoint, usePx);
-        }
-        event.touchEvent.timeStamp = eventInfo.GetTimeStamp().time_since_epoch().count();
-        event.touchEvent.sourceType = static_cast<int32_t>(eventInfo.GetSourceDevice());
-        std::array<ArkUITouchPoint, MAX_POINTS> touchPoints;
-        if (!eventInfo.GetTouches().empty()) {
-            size_t index = 0;
-            for (auto& touchLocationInfo : eventInfo.GetTouches()) {
-                if (index >= MAX_POINTS) {
-                    break;
-                }
-                ConvertTouchLocationInfoToPoint(touchLocationInfo, touchPoints[index++], usePx);
-            }
-            event.touchEvent.touchPointes = &touchPoints[0];
-            event.touchEvent.touchPointSize =
-                eventInfo.GetTouches().size() < MAX_POINTS ? eventInfo.GetTouches().size() : MAX_POINTS;
-        } else {
-            event.touchEvent.touchPointes = nullptr;
-            event.touchEvent.touchPointSize = 0;
-        }
-        event.touchEvent.subKind = ON_TOUCH;
-        std::array<ArkUIHistoryTouchEvent, MAX_HISTORY_EVENT_COUNT> allHistoryEvents;
-        std::array<std::array<ArkUITouchPoint, MAX_POINTS>, MAX_HISTORY_EVENT_COUNT> allHistoryPoints;
-        if (!eventInfo.GetHistoryPointerEvent().empty() &&
-            eventInfo.GetHistoryPointerEvent().size() == eventInfo.GetHistory().size()) {
-            auto historyLoacationIterator = std::begin(eventInfo.GetHistory());
-            auto historyMMIPointerEventIterator = std::begin(eventInfo.GetHistoryPointerEvent());
-            for (size_t i = 0; i < eventInfo.GetHistory().size() && i < MAX_HISTORY_EVENT_COUNT; i++) {
-                if (!(*historyMMIPointerEventIterator)) {
-                    historyLoacationIterator++;
-                    historyMMIPointerEventIterator++;
-                    continue;
-                }
-                auto tempTouchEvent = NG::ConvertToTouchEvent((*historyMMIPointerEventIterator));
-                allHistoryEvents[i].action = static_cast<int32_t>(tempTouchEvent.type);
-                allHistoryEvents[i].sourceType = static_cast<int32_t>(tempTouchEvent.sourceType);
-                allHistoryEvents[i].timeStamp = tempTouchEvent.time.time_since_epoch().count();
-                double density = usePx ? 1 : PipelineBase::GetCurrentDensity();
-                allHistoryEvents[i].actionTouchPoint.nodeX =
-                    NearEqual(density, 0.0) ? 0.0f : (*historyLoacationIterator).GetLocalLocation().GetX() / density;
-                allHistoryEvents[i].actionTouchPoint.nodeY =
-                    NearEqual(density, 0.0) ? 0.0f : (*historyLoacationIterator).GetLocalLocation().GetY() / density;
-                allHistoryEvents[i].actionTouchPoint.windowX =
-                    NearEqual(density, 0.0) ? 0.0f : (*historyLoacationIterator).GetGlobalLocation().GetX() / density;
-                allHistoryEvents[i].actionTouchPoint.windowY =
-                    NearEqual(density, 0.0) ? 0.0f : (*historyLoacationIterator).GetGlobalLocation().GetY() / density;
-                allHistoryEvents[i].actionTouchPoint.screenX = tempTouchEvent.screenX;
-                allHistoryEvents[i].actionTouchPoint.screenY = tempTouchEvent.screenY;
-                allHistoryEvents[i].actionTouchPoint.pressure = tempTouchEvent.force;
-                ConvertTouchPointsToPoints(
-                    tempTouchEvent.pointers, allHistoryPoints[i], *historyLoacationIterator, usePx);
-                if (tempTouchEvent.pointers.size() > 0) {
-                    allHistoryEvents[i].touchPointes = &(allHistoryPoints[i][0]);
-                }
-                allHistoryEvents[i].touchPointSize =
-                    tempTouchEvent.pointers.size() < MAX_POINTS ? tempTouchEvent.pointers.size() : MAX_POINTS;
-                historyLoacationIterator++;
-                historyMMIPointerEventIterator++;
-            }
-            event.touchEvent.historyEvents = &allHistoryEvents[0];
-            event.touchEvent.historySize = eventInfo.GetHistoryPointerEvent().size() < MAX_HISTORY_EVENT_COUNT
-                                               ? eventInfo.GetHistoryPointerEvent().size()
-                                               : MAX_HISTORY_EVENT_COUNT;
-        } else {
-            event.touchEvent.historyEvents = nullptr;
-            event.touchEvent.historySize = 0;
-        }
-        event.touchEvent.stopPropagation = false;
-        SendArkUIAsyncEvent(&event);
-        eventInfo.SetStopPropagation(event.touchEvent.stopPropagation);
-    };
-    ViewAbstract::SetOnTouch(frameNode, std::move(onEvent));
+    // auto* frameNode = reinterpret_cast<FrameNode*>(node);
+    // CHECK_NULL_VOID(frameNode);
+    // int32_t nodeId = frameNode->GetId();
+    // auto onEvent = [nodeId, extraParam](TouchEventInfo& eventInfo) {
+    //     globalEventInfo = eventInfo;
+    //     ArkUINodeEvent event;
+    //     event.kind = TOUCH_EVENT;
+    //     event.extraParam = reinterpret_cast<intptr_t>(extraParam);
+    //     event.nodeId = nodeId;
+    //     bool usePx = NodeModel::UsePXUnit(reinterpret_cast<ArkUI_Node*>(extraParam));
+    //     auto target = eventInfo.GetTarget();
+    //     event.touchEvent.target.id = target.id.c_str();
+    //     event.touchEvent.target.type = target.type.c_str();
+    //     event.touchEvent.target.area = { static_cast<ArkUI_Int32>(target.area.GetOffset().GetX().Value()),
+    //         static_cast<ArkUI_Int32>(target.area.GetOffset().GetY().Value()),
+    //         static_cast<ArkUI_Int32>(target.area.GetWidth().Value()),
+    //         static_cast<ArkUI_Int32>(target.area.GetHeight().Value()) };
+    //     event.touchEvent.target.origin = { static_cast<ArkUI_Int32>(target.origin.GetX().Value()),
+    //         static_cast<ArkUI_Int32>(target.origin.GetY().Value()) };
+    //     const std::list<TouchLocationInfo>& changeTouch = eventInfo.GetChangedTouches();
+    //     if (changeTouch.size() > 0) {
+    //         TouchLocationInfo front = changeTouch.front();
+    //         event.touchEvent.action = static_cast<int32_t>(front.GetTouchType());
+    //         ConvertTouchLocationInfoToPoint(front, event.touchEvent.actionTouchPoint, usePx);
+    //     }
+    //     event.touchEvent.timeStamp = eventInfo.GetTimeStamp().time_since_epoch().count();
+    //     event.touchEvent.sourceType = static_cast<int32_t>(eventInfo.GetSourceDevice());
+    //     std::array<ArkUITouchPoint, MAX_POINTS> touchPoints;
+    //     if (!eventInfo.GetTouches().empty()) {
+    //         size_t index = 0;
+    //         for (auto& touchLocationInfo : eventInfo.GetTouches()) {
+    //             if (index >= MAX_POINTS) {
+    //                 break;
+    //             }
+    //             ConvertTouchLocationInfoToPoint(touchLocationInfo, touchPoints[index++], usePx);
+    //         }
+    //         event.touchEvent.touchPointes = &touchPoints[0];
+    //         event.touchEvent.touchPointSize =
+    //             eventInfo.GetTouches().size() < MAX_POINTS ? eventInfo.GetTouches().size() : MAX_POINTS;
+    //     } else {
+    //         event.touchEvent.touchPointes = nullptr;
+    //         event.touchEvent.touchPointSize = 0;
+    //     }
+    //     event.touchEvent.subKind = ON_TOUCH;
+    //     std::array<ArkUIHistoryTouchEvent, MAX_HISTORY_EVENT_COUNT> allHistoryEvents;
+    //     std::array<std::array<ArkUITouchPoint, MAX_POINTS>, MAX_HISTORY_EVENT_COUNT> allHistoryPoints;
+    //     if (!eventInfo.GetHistoryPointerEvent().empty() &&
+    //         eventInfo.GetHistoryPointerEvent().size() == eventInfo.GetHistory().size()) {
+    //         auto historyLoacationIterator = std::begin(eventInfo.GetHistory());
+    //         auto historyMMIPointerEventIterator = std::begin(eventInfo.GetHistoryPointerEvent());
+    //         for (size_t i = 0; i < eventInfo.GetHistory().size() && i < MAX_HISTORY_EVENT_COUNT; i++) {
+    //             if (!(*historyMMIPointerEventIterator)) {
+    //                 historyLoacationIterator++;
+    //                 historyMMIPointerEventIterator++;
+    //                 continue;
+    //             }
+    //             auto tempTouchEvent = NG::ConvertToTouchEvent((*historyMMIPointerEventIterator));
+    //             allHistoryEvents[i].action = static_cast<int32_t>(tempTouchEvent.type);
+    //             allHistoryEvents[i].sourceType = static_cast<int32_t>(tempTouchEvent.sourceType);
+    //             allHistoryEvents[i].timeStamp = tempTouchEvent.time.time_since_epoch().count();
+    //             double density = usePx ? 1 : PipelineBase::GetCurrentDensity();
+    //             allHistoryEvents[i].actionTouchPoint.nodeX =
+    //                 NearEqual(density, 0.0) ? 0.0f : (*historyLoacationIterator).GetLocalLocation().GetX() / density;
+    //             allHistoryEvents[i].actionTouchPoint.nodeY =
+    //                 NearEqual(density, 0.0) ? 0.0f : (*historyLoacationIterator).GetLocalLocation().GetY() / density;
+    //             allHistoryEvents[i].actionTouchPoint.windowX =
+    //                 NearEqual(density, 0.0) ? 0.0f : (*historyLoacationIterator).GetGlobalLocation().GetX() / density;
+    //             allHistoryEvents[i].actionTouchPoint.windowY =
+    //                 NearEqual(density, 0.0) ? 0.0f : (*historyLoacationIterator).GetGlobalLocation().GetY() / density;
+    //             allHistoryEvents[i].actionTouchPoint.screenX = tempTouchEvent.screenX;
+    //             allHistoryEvents[i].actionTouchPoint.screenY = tempTouchEvent.screenY;
+    //             allHistoryEvents[i].actionTouchPoint.pressure = tempTouchEvent.force;
+    //             ConvertTouchPointsToPoints(
+    //                 tempTouchEvent.pointers, allHistoryPoints[i], *historyLoacationIterator, usePx);
+    //             if (tempTouchEvent.pointers.size() > 0) {
+    //                 allHistoryEvents[i].touchPointes = &(allHistoryPoints[i][0]);
+    //             }
+    //             allHistoryEvents[i].touchPointSize =
+    //                 tempTouchEvent.pointers.size() < MAX_POINTS ? tempTouchEvent.pointers.size() : MAX_POINTS;
+    //             historyLoacationIterator++;
+    //             historyMMIPointerEventIterator++;
+    //         }
+    //         event.touchEvent.historyEvents = &allHistoryEvents[0];
+    //         event.touchEvent.historySize = eventInfo.GetHistoryPointerEvent().size() < MAX_HISTORY_EVENT_COUNT
+    //                                            ? eventInfo.GetHistoryPointerEvent().size()
+    //                                            : MAX_HISTORY_EVENT_COUNT;
+    //     } else {
+    //         event.touchEvent.historyEvents = nullptr;
+    //         event.touchEvent.historySize = 0;
+    //     }
+    //     event.touchEvent.stopPropagation = false;
+    //     SendArkUIAsyncEvent(&event);
+    //     eventInfo.SetStopPropagation(event.touchEvent.stopPropagation);
+    // };
+    // ViewAbstract::SetOnTouch(frameNode, std::move(onEvent));
 }
 
 void SetOnTouchIntercept(ArkUINodeHandle node, void* extraParam)

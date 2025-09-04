@@ -33,7 +33,23 @@ ohos_static_library("frame_report") {
   configs = [ ":frame_report_config" ]
 
   public_configs = [ ":frame_report_public_config" ]
-
+  include_dirs = [
+    "//foundation/graphic/graphic_2d/rosen/modules/platform/eventhandler",
+    "//foundation/appframework/ability/ability_runtime/cross_platform/frameworks/native/base/event_handler/include",
+    "//utils/c_utils/base/include",
+    "//third_party/bounds_checking_function/include",
+    "//utils/hiviewdfx/hilog/interfaces/native/innerkits/include",
+    "//utils/hiviewdfx/hitrace/interfaces/native/innerkits/include/hitrace_meter",
+    "//foundation/graphic/graphic_surface/interfaces/inner_api/utils",
+    "//foundation/appframework/ability/ability_runtime/cross_platform/frameworks/native/base/event_handler/include",
+    "//foundation/distributeddatamgr/relational_store/frameworks/native/rdb/mock/include",
+    "//foundation/graphic/graphic_2d/rosen/modules/frame_analyzer/export",
+    "//foundation/graphic/graphic_2d/rosen/modules/render_service_client/core/transaction",
+    "//foundation/graphic/graphic_surface/interfaces/inner_api/sync_fence",
+    "//utils/hiviewdfx/hitrace/interfaces/native/innerkits/include/hitrace_meter",
+    # "//foundation/graphic/graphic_surface/surface/include",
+    "//foundation/graphic/graphic_2d/rosen/modules/platform/ipc_core",
+  ]
   external_deps = [
     "bounds_checking_function:libsec_shared",
     "hilog:libhilog",

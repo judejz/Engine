@@ -294,21 +294,22 @@ RSMatrix CustomPaintPaintMethod::GetMatrixFromPattern(const Ace::Pattern& patter
 std::shared_ptr<RSImage> CustomPaintPaintMethod::GetImage(const std::string& src)
 {
 #ifndef ACE_UNITTEST
-    if (!imageCache_) {
-        imageCache_ = ImageCache::Create();
-        imageCache_->SetCapacity(IMAGE_CACHE_COUNT);
-    }
-    auto cacheImage = imageCache_->GetCacheImage(src);
-    if (cacheImage && cacheImage->imagePtr) {
-        return cacheImage->imagePtr;
-    }
+    // if (!imageCache_) {
+    //     imageCache_ = ImageCache::Create();
+    //     imageCache_->SetCapacity(IMAGE_CACHE_COUNT);
+    // }
+    // auto cacheImage = imageCache_->GetCacheImage(src);
+    // if (cacheImage && cacheImage->imagePtr) {
+    //     return cacheImage->imagePtr;
+    // }
 
-    auto context = PipelineBase::GetCurrentContext();
-    CHECK_NULL_RETURN(context, nullptr);
-    auto image = Ace::ImageProvider::GetDrawingImage(src, context);
-    CHECK_NULL_RETURN(image, nullptr);
-    imageCache_->CacheImage(src, std::make_shared<Ace::CachedImage>(image));
-    return image;
+    // auto context = PipelineBase::GetCurrentContext();
+    // CHECK_NULL_RETURN(context, nullptr);
+    // auto image = Ace::ImageProvider::GetDrawingImage(src, context);
+    // CHECK_NULL_RETURN(image, nullptr);
+    // imageCache_->CacheImage(src, std::make_shared<Ace::CachedImage>(image));
+    // return image;
+    return nullptr;
 #else
     return nullptr;
 #endif
@@ -316,36 +317,36 @@ std::shared_ptr<RSImage> CustomPaintPaintMethod::GetImage(const std::string& src
 
 void CustomPaintPaintMethod::UpdatePaintShader(const Ace::Pattern& pattern, RSPen* pen, RSBrush* brush)
 {
-#ifndef ACE_UNITTEST
-#if !defined(PREVIEW)
-    auto pixelMap = pattern.GetPixelMap();
-    CHECK_NULL_VOID(pixelMap);
-    auto rsBitmapFormat = Ace::ImageProvider::MakeRSBitmapFormatFromPixelMap(pixelMap);
-    auto rsBitmap = std::make_shared<RSBitmap>();
-    rsBitmap->Build(pixelMap->GetWidth(), pixelMap->GetHeight(), rsBitmapFormat, pixelMap->GetRowStride());
-    rsBitmap->SetPixels(const_cast<void*>(reinterpret_cast<const void*>(pixelMap->GetPixels())));
-    auto image = std::make_shared<RSImage>();
-    CHECK_NULL_VOID(image->BuildFromBitmap(*rsBitmap));
-#else
-    auto image = GetImage(pattern.GetImgSrc());
-    CHECK_NULL_VOID(image);
-#endif
-    RSMatrix matrix;
-    if (pattern.IsTransformable()) {
-        matrix = GetMatrixFromPattern(pattern);
-    }
-    auto operatorIter = BinarySearchFindIndex(staticPattern, ArraySize(staticPattern), pattern.GetRepetition().c_str());
-    if (operatorIter != -1) {
-        std::shared_ptr<RSShaderEffect> shaderEffect = nullptr;
-        staticPattern[operatorIter].value(image, shaderEffect, matrix);
-        if (pen) {
-            pen->SetShaderEffect(shaderEffect);
-        }
-        if (brush) {
-            brush->SetShaderEffect(shaderEffect);
-        }
-    }
-#endif
+// #ifndef ACE_UNITTEST
+// #if !defined(PREVIEW)
+//     auto pixelMap = pattern.GetPixelMap();
+//     CHECK_NULL_VOID(pixelMap);
+//     auto rsBitmapFormat = Ace::ImageProvider::MakeRSBitmapFormatFromPixelMap(pixelMap);
+//     auto rsBitmap = std::make_shared<RSBitmap>();
+//     rsBitmap->Build(pixelMap->GetWidth(), pixelMap->GetHeight(), rsBitmapFormat, pixelMap->GetRowStride());
+//     rsBitmap->SetPixels(const_cast<void*>(reinterpret_cast<const void*>(pixelMap->GetPixels())));
+//     auto image = std::make_shared<RSImage>();
+//     CHECK_NULL_VOID(image->BuildFromBitmap(*rsBitmap));
+// #else
+//     auto image = GetImage(pattern.GetImgSrc());
+//     CHECK_NULL_VOID(image);
+// #endif
+//     RSMatrix matrix;
+//     if (pattern.IsTransformable()) {
+//         matrix = GetMatrixFromPattern(pattern);
+//     }
+//     auto operatorIter = BinarySearchFindIndex(staticPattern, ArraySize(staticPattern), pattern.GetRepetition().c_str());
+//     if (operatorIter != -1) {
+//         std::shared_ptr<RSShaderEffect> shaderEffect = nullptr;
+//         staticPattern[operatorIter].value(image, shaderEffect, matrix);
+//         if (pen) {
+//             pen->SetShaderEffect(shaderEffect);
+//         }
+//         if (brush) {
+//             brush->SetShaderEffect(shaderEffect);
+//         }
+//     }
+// #endif
 }
 
 void CustomPaintPaintMethod::InitPaintBlend(RSBrush& brush)
@@ -558,8 +559,8 @@ void CustomPaintPaintMethod::DrawImage(const Ace::CanvasImage& canvasImage, doub
         bitmap.SetPixels(const_cast<void*>(reinterpret_cast<const void*>(imageData.data.data())));
         image->BuildFromBitmap(bitmap);
     } else {
-        image = Ace::ImageProvider::GetDrawingImage(
-            canvasImage.src, context, Size(std::max(width, 0.0), std::max(height, 0.0)));
+        // image = Ace::ImageProvider::GetDrawingImage(
+        //     canvasImage.src, context, Size(std::max(width, 0.0), std::max(height, 0.0)));
     }
     CHECK_NULL_VOID(image);
     DrawImageInternal(canvasImage, image);
@@ -1985,14 +1986,14 @@ void CustomPaintPaintMethod::PaintShadow(
     const RSPath& path, const Shadow& shadow, const RSBrush* brush, const RSPen* pen, RSSaveLayerOps* slo)
 {
 #ifndef ACE_UNITTEST
-    CHECK_NULL_VOID(rsCanvas_);
-    if (Container::GreatOrEqualAPITargetVersion(PlatformVersion::VERSION_TWELVE) && slo != nullptr) {
-        rsCanvas_->SaveLayer(*slo);
-        RosenDecorationPainter::PaintShadow(path, shadow, rsCanvas_.get(), brush, pen);
-        rsCanvas_->Restore();
-    } else {
-        RosenDecorationPainter::PaintShadow(path, shadow, rsCanvas_.get(), brush, pen);
-    }
+    // CHECK_NULL_VOID(rsCanvas_);
+    // if (Container::GreatOrEqualAPITargetVersion(PlatformVersion::VERSION_TWELVE) && slo != nullptr) {
+    //     rsCanvas_->SaveLayer(*slo);
+    //     RosenDecorationPainter::PaintShadow(path, shadow, rsCanvas_.get(), brush, pen);
+    //     rsCanvas_->Restore();
+    // } else {
+    //     RosenDecorationPainter::PaintShadow(path, shadow, rsCanvas_.get(), brush, pen);
+    // }
 #endif
 }
 
@@ -2000,12 +2001,12 @@ void CustomPaintPaintMethod::PaintImageShadow(
     const RSPath& path, const Shadow& shadow, const RSBrush* brush, const RSPen* pen, RSSaveLayerOps* slo)
 {
 #ifndef ACE_UNITTEST
-    CHECK_NULL_VOID(rsCanvas_);
-    RosenDecorationPainter::PaintShadow(path, shadow, rsCanvas_.get(), brush, pen);
-    if (Container::GreatOrEqualAPITargetVersion(PlatformVersion::VERSION_TWELVE) && slo != nullptr) {
-        rsCanvas_->Restore();
-        rsCanvas_->SaveLayer(*slo);
-    }
+    // CHECK_NULL_VOID(rsCanvas_);
+    // RosenDecorationPainter::PaintShadow(path, shadow, rsCanvas_.get(), brush, pen);
+    // if (Container::GreatOrEqualAPITargetVersion(PlatformVersion::VERSION_TWELVE) && slo != nullptr) {
+    //     rsCanvas_->Restore();
+    //     rsCanvas_->SaveLayer(*slo);
+    // }
 #endif
 }
 

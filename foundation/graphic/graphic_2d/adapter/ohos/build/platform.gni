@@ -15,6 +15,25 @@ import("//build/ohos.gni")
 
 platforms = []
 
+if (current_os == "ohos" && is_arkui_x) {
+  ohos_platform = {
+    name = "ohos"
+    config = {
+      import("config.gni")
+    }
+  }
+  ohos_platform_ng = {
+    name = "ohos_ng"
+    config = {
+      import("config_ng.gni")
+    }
+  }
+
+  platforms += [ ohos_platform ]
+
+  platforms += [ ohos_platform_ng ]
+}
+
 is_ohos_standard_system = false
 if (is_ohos_standard_system) {
   ohos_platform = {

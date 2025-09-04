@@ -614,7 +614,7 @@ void PipelineContext::FlushVsync(uint64_t nanoTimestamp, uint32_t frameCount)
     }
     if (!taskScheduler_->isEmpty()) {
 #if !defined(PREVIEW)
-        LayoutInspector::SupportInspector();
+        // LayoutInspector::SupportInspector();
 #endif
     }
 
@@ -922,9 +922,9 @@ void PipelineContext::FlushPipelineImmediately()
 
 void PipelineContext::RebuildFontNode()
 {
-    if (fontManager_) {
-        fontManager_->RebuildFontNodeNG();
-    }
+    // if (fontManager_) {
+    //     fontManager_->RebuildFontNodeNG();
+    // }
 }
 
 void PipelineContext::FlushPipelineWithoutAnimation()
@@ -1081,7 +1081,7 @@ void PipelineContext::SetupRootElement()
         DynamicCast<FrameNode>(installationFree_ ? stageNode->GetParent()->GetParent() : stageNode->GetParent()));
     fullScreenManager_ = MakeRefPtr<FullScreenManager>(rootNode_);
     selectOverlayManager_ = MakeRefPtr<SelectOverlayManager>(rootNode_);
-    fontManager_->AddFontObserver(selectOverlayManager_);
+    // fontManager_->AddFontObserver(selectOverlayManager_);
     if (!privacySensitiveManager_) {
         privacySensitiveManager_ = MakeRefPtr<PrivacySensitiveManager>();
     }
@@ -1151,7 +1151,7 @@ void PipelineContext::SetupSubRootElement()
     overlayManager_ = MakeRefPtr<OverlayManager>(rootNode_);
     fullScreenManager_ = MakeRefPtr<FullScreenManager>(rootNode_);
     selectOverlayManager_ = MakeRefPtr<SelectOverlayManager>(rootNode_);
-    fontManager_->AddFontObserver(selectOverlayManager_);
+    // fontManager_->AddFontObserver(selectOverlayManager_);
     dragDropManager_ = MakeRefPtr<DragDropManager>();
     focusManager_ = GetOrCreateFocusManager();
     postEventManager_ = MakeRefPtr<PostEventManager>();
@@ -1523,8 +1523,8 @@ void PipelineContext::CheckAndUpdateKeyboardInset(float keyboardHeight)
 void PipelineContext::UpdateOriginAvoidArea(const Rosen::AvoidArea& avoidArea, uint32_t type)
 {
 #ifdef WINDOW_SCENE_SUPPORTED
-    CHECK_NULL_VOID(uiExtensionManager_);
-    uiExtensionManager_->TransferOriginAvoidArea(avoidArea, type);
+    // CHECK_NULL_VOID(uiExtensionManager_);
+    // uiExtensionManager_->TransferOriginAvoidArea(avoidArea, type);
 #endif
 }
 
@@ -1532,8 +1532,8 @@ void PipelineContext::UpdateSizeChangeReason(
     WindowSizeChangeReason type, const std::shared_ptr<Rosen::RSTransaction>& rsTransaction)
 {
 #ifdef WINDOW_SCENE_SUPPORTED
-    CHECK_NULL_VOID(uiExtensionManager_);
-    uiExtensionManager_->NotifySizeChangeReason(type, rsTransaction);
+    // CHECK_NULL_VOID(uiExtensionManager_);
+    // uiExtensionManager_->NotifySizeChangeReason(type, rsTransaction);
 #endif
 }
 
@@ -2514,10 +2514,10 @@ bool PipelineContext::OnDumpInfo(const std::vector<std::string>& params) const
         }
     } else if (params[0] == "-imagecache") {
         if (imageCache_) {
-            imageCache_->DumpCacheInfo();
+            // imageCache_->DumpCacheInfo();
         }
     } else if (params[0] == "-imagefilecache") {
-        ImageFileCache::GetInstance().DumpCacheInfo();
+        // ImageFileCache::GetInstance().DumpCacheInfo();
     } else if (params[0] == "-allelements") {
         AceEngine::Get().NotifyContainers([](const RefPtr<Container>& container) {
             auto pipeline = AceType::DynamicCast<NG::PipelineContext>(container->GetPipelineContext());
@@ -2780,12 +2780,13 @@ bool PipelineContext::ChangeMouseStyle(int32_t nodeId, MouseFormat format, int32
     if (mouseStyleNodeId_ != nodeId || isByPass) {
         return false;
     }
-    auto mouseStyle = MouseStyle::CreateMouseStyle();
-    CHECK_NULL_RETURN(mouseStyle, false);
-    if (windowId) {
-        return mouseStyle->ChangePointerStyle(windowId, format);
-    }
-    return mouseStyle->ChangePointerStyle(GetFocusWindowId(), format);
+    // auto mouseStyle = MouseStyle::CreateMouseStyle();
+    // CHECK_NULL_RETURN(mouseStyle, false);
+    // if (windowId) {
+    //     return mouseStyle->ChangePointerStyle(windowId, format);
+    // }
+    // return mouseStyle->ChangePointerStyle(GetFocusWindowId(), format);
+    return true;
 }
 
 bool PipelineContext::TriggerKeyEventDispatch(const KeyEvent& event)
@@ -3258,27 +3259,27 @@ void PipelineContext::FlushReload(const ConfigurationChange& configurationChange
     option.SetDuration(duration);
     option.SetCurve(Curves::FRICTION);
     RecycleManager::Notify(configurationChange);
-    AnimationUtils::Animate(
-        option, [weak = WeakClaim(this), configurationChange,
-                    weakOverlayManager = AceType::WeakClaim(AceType::RawPtr(overlayManager_)), fullUpdate]() {
-            auto pipeline = weak.Upgrade();
-            CHECK_NULL_VOID(pipeline);
-            if (configurationChange.IsNeedUpdate()) {
-                auto rootNode = pipeline->GetRootElement();
-                rootNode->UpdateConfigurationUpdate(configurationChange);
-                auto overlay = weakOverlayManager.Upgrade();
-                if (overlay) {
-                    overlay->ReloadBuilderNodeConfig();
-                }
-            }
-            if (fullUpdate) {
-                CHECK_NULL_VOID(pipeline->stageManager_);
-                pipeline->SetIsReloading(true);
-                pipeline->stageManager_->ReloadStage();
-                pipeline->SetIsReloading(false);
-                pipeline->FlushUITasks();
-            }
-        });
+    // AnimationUtils::Animate(
+    //     option, [weak = WeakClaim(this), configurationChange,
+    //                 weakOverlayManager = AceType::WeakClaim(AceType::RawPtr(overlayManager_)), fullUpdate]() {
+    //         auto pipeline = weak.Upgrade();
+    //         CHECK_NULL_VOID(pipeline);
+    //         if (configurationChange.IsNeedUpdate()) {
+    //             auto rootNode = pipeline->GetRootElement();
+    //             rootNode->UpdateConfigurationUpdate(configurationChange);
+    //             auto overlay = weakOverlayManager.Upgrade();
+    //             if (overlay) {
+    //                 overlay->ReloadBuilderNodeConfig();
+    //             }
+    //         }
+    //         if (fullUpdate) {
+    //             CHECK_NULL_VOID(pipeline->stageManager_);
+    //             pipeline->SetIsReloading(true);
+    //             pipeline->stageManager_->ReloadStage();
+    //             pipeline->SetIsReloading(false);
+    //             pipeline->FlushUITasks();
+    //         }
+    //     });
 }
 
 void PipelineContext::Destroy()
@@ -3767,12 +3768,12 @@ void PipelineContext::AnimateOnSafeAreaUpdate()
     FlushUITasks();
     AnimationOption option;
     option.SetCurve(safeAreaManager_->GetSafeAreaCurve());
-    AnimationUtils::Animate(option, [weak = WeakClaim(this)]() {
-        auto self = weak.Upgrade();
-        CHECK_NULL_VOID(self);
-        self->SyncSafeArea(SafeAreaSyncType::SYNC_TYPE_AVOID_AREA);
-        self->FlushUITasks();
-    });
+    // AnimationUtils::Animate(option, [weak = WeakClaim(this)]() {
+    //     auto self = weak.Upgrade();
+    //     CHECK_NULL_VOID(self);
+    //     self->SyncSafeArea(SafeAreaSyncType::SYNC_TYPE_AVOID_AREA);
+    //     self->FlushUITasks();
+    // });
 }
 
 void PipelineContext::HandleSubwindow(bool isShow)
@@ -3849,27 +3850,27 @@ void PipelineContext::DeleteNavigationNode(const std::string& id)
 
 void PipelineContext::SetCursor(int32_t cursorValue)
 {
-    if (cursorValue >= 0 && cursorValue <= static_cast<int32_t>(MouseFormat::RUNNING)) {
-        auto window = GetWindow();
-        CHECK_NULL_VOID(window);
-        auto mouseStyle = MouseStyle::CreateMouseStyle();
-        CHECK_NULL_VOID(mouseStyle);
-        auto cursor = static_cast<MouseFormat>(cursorValue);
-        window->SetCursor(cursor);
-        window->SetUserSetCursor(true);
-        mouseStyle->ChangePointerStyle(GetFocusWindowId(), cursor);
-    }
+    // if (cursorValue >= 0 && cursorValue <= static_cast<int32_t>(MouseFormat::RUNNING)) {
+    //     auto window = GetWindow();
+    //     CHECK_NULL_VOID(window);
+    //     auto mouseStyle = MouseStyle::CreateMouseStyle();
+    //     CHECK_NULL_VOID(mouseStyle);
+    //     auto cursor = static_cast<MouseFormat>(cursorValue);
+    //     window->SetCursor(cursor);
+    //     window->SetUserSetCursor(true);
+    //     mouseStyle->ChangePointerStyle(GetFocusWindowId(), cursor);
+    // }
 }
 
 void PipelineContext::RestoreDefault(int32_t windowId)
 {
-    auto window = GetWindow();
-    CHECK_NULL_VOID(window);
-    auto mouseStyle = MouseStyle::CreateMouseStyle();
-    CHECK_NULL_VOID(mouseStyle);
-    window->SetCursor(MouseFormat::DEFAULT);
-    window->SetUserSetCursor(false);
-    mouseStyle->ChangePointerStyle(windowId > 0 ? windowId : GetFocusWindowId(), MouseFormat::DEFAULT);
+    // auto window = GetWindow();
+    // CHECK_NULL_VOID(window);
+    // auto mouseStyle = MouseStyle::CreateMouseStyle();
+    // CHECK_NULL_VOID(mouseStyle);
+    // window->SetCursor(MouseFormat::DEFAULT);
+    // window->SetUserSetCursor(false);
+    // mouseStyle->ChangePointerStyle(windowId > 0 ? windowId : GetFocusWindowId(), MouseFormat::DEFAULT);
 }
 
 std::string PipelineContext::GetCurrentExtraInfo()
@@ -3895,7 +3896,7 @@ void PipelineContext::OpenFrontendAnimation(
             SetFormAnimationStartTime(GetMicroTickCount());
         }
     }
-    AnimationUtils::OpenImplicitAnimation(option, curve, wrapFinishCallback);
+    // AnimationUtils::OpenImplicitAnimation(option, curve, wrapFinishCallback);
 }
 
 void PipelineContext::CloseFrontendAnimation()
@@ -4342,11 +4343,11 @@ void PipelineContext::CleanNodeChangeFlag()
 void PipelineContext::GetInspectorTree()
 {
 #if !defined(PREVIEW) && !defined(ACE_UNITTEST) && defined(OHOS_PLATFORM)
-    bool needThrow = false;
-    NG::InspectorFilter filter;
-    filter.AddFilterAttr("content");
-    auto nodeInfos = NG::Inspector::GetInspector(false, filter, needThrow);
-    UiSessionManager::GetInstance().AddValueForTree(0, nodeInfos);
+    // bool needThrow = false;
+    // NG::InspectorFilter filter;
+    // filter.AddFilterAttr("content");
+    // auto nodeInfos = NG::Inspector::GetInspector(false, filter, needThrow);
+    // UiSessionManager::GetInstance().AddValueForTree(0, nodeInfos);
 #endif
     rootNode_->GetInspectorValue();
 }

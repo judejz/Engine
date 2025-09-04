@@ -20,7 +20,7 @@
 #include "modifier/rs_render_modifier.h"
 #include "property/rs_properties.h"
 #include "property/rs_property_drawable.h"
-
+#include <list>
 namespace OHOS {
 namespace Rosen {
 

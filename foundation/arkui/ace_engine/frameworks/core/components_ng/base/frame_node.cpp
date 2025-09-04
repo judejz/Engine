@@ -19,7 +19,7 @@
 #include "base/geometry/ng/rect_t.h"
 #include "core/pipeline/base/element_register.h"
 
-#if !defined(PREVIEW) && !defined(ACE_UNITTEST) && defined(OHOS_PLATFORM)
+#if !defined(PREVIEW) && !defined(ACE_UNITTEST) && defined(WEB_SUPPORTED) && defined(OHOS_PLATFORM)
 #include "interfaces/inner_api/ui_session/ui_session_manager.h"
 
 #include "frameworks/core/components_ng/pattern/web/web_pattern.h"
@@ -646,9 +646,9 @@ void FrameNode::ProcessOffscreenNode(const RefPtr<FrameNode>& node)
 
     auto paintProperty = node->GetPaintProperty<PaintProperty>();
     auto wrapper = node->CreatePaintWrapper();
-    if (wrapper != nullptr) {
-        wrapper->FlushRender();
-    }
+    // if (wrapper != nullptr) {
+    //     wrapper->FlushRender();
+    // }
     paintProperty->CleanDirty();
     CHECK_NULL_VOID(pipeline);
     pipeline->FlushMessages();
@@ -1761,7 +1761,7 @@ std::optional<UITask> FrameNode::CreateRenderTask(bool forceUseMainThread)
         auto self = weak.Upgrade();
         ACE_SCOPED_TRACE("FrameNode[%s][id:%d]::RenderTask", self->GetTag().c_str(), self->GetId());
         ArkUIPerfMonitor::GetInstance().RecordRenderNode();
-        wrapper->FlushRender();
+        // wrapper->FlushRender();
         paintProperty->CleanDirty();
 
         if (self->GetInspectorId()) {
@@ -1948,7 +1948,6 @@ RefPtr<PaintWrapper> FrameNode::CreatePaintWrapper()
         paintWrapper->SetNodePaintMethod(paintMethod);
         return paintWrapper;
     }
-    return nullptr;
 }
 
 void FrameNode::PostIdleTask(std::function<void(int64_t deadline, bool canUseLongPredictTask)>&& task)
@@ -3232,18 +3231,18 @@ RefPtr<FrameNode> FrameNode::FindChildByName(const RefPtr<FrameNode>& parentNode
 void FrameNode::CreateAnimatablePropertyFloat(const std::string& propertyName, float value,
     const std::function<void(float)>& onCallbackEvent, const PropertyUnit& propertyType)
 {
-    auto context = GetRenderContext();
-    CHECK_NULL_VOID(context);
-    auto iter = nodeAnimatablePropertyMap_.find(propertyName);
-    if (iter != nodeAnimatablePropertyMap_.end()) {
-        return;
-    }
-    auto property = AceType::MakeRefPtr<NodeAnimatablePropertyFloat>(value, std::move(onCallbackEvent));
-    context->AttachNodeAnimatableProperty(property);
-    if (propertyType == PropertyUnit::PIXEL_POSITION) {
-        property->SetPropertyUnit(propertyType);
-    }
-    nodeAnimatablePropertyMap_.emplace(propertyName, property);
+    // auto context = GetRenderContext();
+    // CHECK_NULL_VOID(context);
+    // auto iter = nodeAnimatablePropertyMap_.find(propertyName);
+    // if (iter != nodeAnimatablePropertyMap_.end()) {
+    //     return;
+    // }
+    // auto property = AceType::MakeRefPtr<NodeAnimatablePropertyFloat>(value, std::move(onCallbackEvent));
+    // context->AttachNodeAnimatableProperty(property);
+    // if (propertyType == PropertyUnit::PIXEL_POSITION) {
+    //     property->SetPropertyUnit(propertyType);
+    // }
+    // nodeAnimatablePropertyMap_.emplace(propertyName, property);
 }
 
 void FrameNode::DeleteAnimatablePropertyFloat(const std::string& propertyName)
@@ -4965,7 +4964,7 @@ void FrameNode::TriggerShouldParallelInnerWith(
 
 void FrameNode::GetInspectorValue()
 {
-#if !defined(PREVIEW) && !defined(ACE_UNITTEST) && defined(OHOS_PLATFORM)
+#if !defined(PREVIEW) && !defined(ACE_UNITTEST) && defined(WEB_SUPPORTED) && defined(OHOS_PLATFORM)
     if (GetTag() == V2::WEB_ETS_TAG) {
         UiSessionManager::GetInstance().WebTaskNumsChange(1);
         auto pattern = GetPattern<NG::WebPattern>();

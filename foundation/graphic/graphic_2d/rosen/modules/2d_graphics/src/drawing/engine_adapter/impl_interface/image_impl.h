@@ -26,7 +26,9 @@
 #include "image/image_info.h"
 #include "utils/matrix.h"
 #include "utils/size.h"
-
+#ifndef ACE_ENABLE_GPU
+#define ACE_ENABLE_GPU
+#endif
 namespace OHOS {
 namespace Rosen {
 namespace Drawing {

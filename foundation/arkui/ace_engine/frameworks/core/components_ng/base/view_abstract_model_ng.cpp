@@ -556,16 +556,16 @@ void ViewAbstractModelNG::BindSheet(bool isShow, std::function<void(const std::s
 
 void ViewAbstractModelNG::DismissSheet()
 {
-    auto sheetId = SheetManager::GetInstance().GetDismissSheet();
-    if (sheetId == -1) {
-        LOGE("Sheet Dismiss Id Invalid");
-        return;
-    }
-    auto sheet = FrameNode::GetFrameNode(V2::SHEET_PAGE_TAG, sheetId);
-    CHECK_NULL_VOID(sheet);
-    auto sheetPattern = sheet->GetPattern<SheetPresentationPattern>();
-    CHECK_NULL_VOID(sheetPattern);
-    sheetPattern->OverlayDismissSheet();
+    // auto sheetId = SheetManager::GetInstance().GetDismissSheet();
+    // if (sheetId == -1) {
+    //     LOGE("Sheet Dismiss Id Invalid");
+    //     return;
+    // }
+    // auto sheet = FrameNode::GetFrameNode(V2::SHEET_PAGE_TAG, sheetId);
+    // CHECK_NULL_VOID(sheet);
+    // auto sheetPattern = sheet->GetPattern<SheetPresentationPattern>();
+    // CHECK_NULL_VOID(sheetPattern);
+    // sheetPattern->OverlayDismissSheet();
 }
 
 void ViewAbstractModelNG::DismissContentCover()
@@ -579,16 +579,16 @@ void ViewAbstractModelNG::DismissContentCover()
 
 void ViewAbstractModelNG::SheetSpringBack()
 {
-    auto sheetId = SheetManager::GetInstance().GetDismissSheet();
-    if (sheetId == -1) {
-        LOGE("Sheet SpringBack Id Invalid");
-        return;
-    }
-    auto sheet = FrameNode::GetFrameNode(V2::SHEET_PAGE_TAG, sheetId);
-    CHECK_NULL_VOID(sheet);
-    auto sheetPattern = sheet->GetPattern<SheetPresentationPattern>();
-    CHECK_NULL_VOID(sheetPattern);
-    sheetPattern->OverlaySheetSpringBack();
+    // auto sheetId = SheetManager::GetInstance().GetDismissSheet();
+    // if (sheetId == -1) {
+    //     LOGE("Sheet SpringBack Id Invalid");
+    //     return;
+    // }
+    // auto sheet = FrameNode::GetFrameNode(V2::SHEET_PAGE_TAG, sheetId);
+    // CHECK_NULL_VOID(sheet);
+    // auto sheetPattern = sheet->GetPattern<SheetPresentationPattern>();
+    // CHECK_NULL_VOID(sheetPattern);
+    // sheetPattern->OverlaySheetSpringBack();
 }
 
 void ViewAbstractModelNG::SetAccessibilityGroup(bool accessible)

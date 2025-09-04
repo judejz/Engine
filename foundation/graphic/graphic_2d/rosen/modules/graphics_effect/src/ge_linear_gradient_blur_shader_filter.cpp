@@ -29,9 +29,10 @@ static bool GetMaskLinearBlurEnabled()
 #ifdef GE_OHOS
     // Determine whether the mask LinearBlur render should be enabled. The default value is 0,
     // which means that it is unenabled.
-    static bool enabled =
-        std::atoi((system::GetParameter("persist.sys.graphic.maskLinearBlurEnabled", "1")).c_str()) != 0;
-    return enabled;
+    // static bool enabled =
+    //     std::atoi((system::GetParameter("persist.sys.graphic.maskLinearBlurEnabled", "1")).c_str()) != 0;
+    // return enabled;
+    return false;
 #else
     return false;
 #endif

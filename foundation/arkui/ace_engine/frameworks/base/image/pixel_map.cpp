@@ -31,4 +31,9 @@ void PixelMap::ReleaseProc(const void* /* pixels */, void* context)
     rawPtr->DecRefCount();
 }
 
+RefPtr<PixelMap> PixelMap::CreatePixelMap(void* sptrAddr)
+{
+    return nullptr;
+}
+
 } // namespace OHOS::Ace

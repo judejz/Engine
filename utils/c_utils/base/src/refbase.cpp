@@ -102,9 +102,9 @@ RefTracker::RefTracker(RefTracker* exTracker, const void* id, int strong, int we
 
 void RefTracker::PrintTrace(const void* refCounterPtr)
 {
-    UTILS_LOGI("%{public}p call %{public}p. strong: %{public}d weak: %{public}d " \
-        "refcnt: %{public}d PID: %{public}d TID: %{public}d",
-        ptrID, refCounterPtr, strongRefCnt, weakRefCnt, refCnt, PID, TID);
+    // UTILS_LOGI("%{public}p call %{public}p. strong: %{public}d weak: %{public}d " \
+    //     "refcnt: %{public}d PID: %{public}d TID: %{public}d",
+    //     ptrID, refCounterPtr, strongRefCnt, weakRefCnt, refCnt, PID, TID);
 }
 
 RefTracker* RefTracker::PopTrace(const void* refCounterPtr)
@@ -121,9 +121,9 @@ RefTracker* RefTracker::PopTrace(const void* refCounterPtr)
 void RefCounter::PrintRefs(const void* objectId)
 {
     std::lock_guard<std::mutex> lock(trackerMutex);
-    UTILS_LOGI("%{public}p call %{public}p. strong: %{public}d weak: %{public}d " \
-        "refcnt: %{public}d", objectId, this, atomicStrong_.load(std::memory_order_relaxed),
-        atomicWeak_.load(std::memory_order_relaxed), atomicRefCount_.load(std::memory_order_relaxed));
+    // UTILS_LOGI("%{public}p call %{public}p. strong: %{public}d weak: %{public}d " \
+    //     "refcnt: %{public}d", objectId, this, atomicStrong_.load(std::memory_order_relaxed),
+    //     atomicWeak_.load(std::memory_order_relaxed), atomicRefCount_.load(std::memory_order_relaxed));
 }
 #else
 void RefCounter::GetNewTrace(const void* objectId)
@@ -138,11 +138,11 @@ void RefCounter::PrintTracker()
 {
     std::lock_guard<std::mutex> lock(trackerMutex);
     if (refTracker) {
-        UTILS_LOGI("%{public}p start backtrace", this);
+        // UTILS_LOGI("%{public}p start backtrace", this);
         while (refTracker) {
             refTracker = refTracker->PopTrace(this);
         }
-        UTILS_LOGI("%{public}p end backtrace", this);
+        // UTILS_LOGI("%{public}p end backtrace", this);
     }
 }
 #endif
@@ -152,7 +152,7 @@ void RefCounter::EnableTracker()
 {
     std::lock_guard<std::mutex> lock(trackerMutex);
 #ifdef PRINT_TRACK_AT_ONCE
-    UTILS_LOGI("%{public}p start tracking", this);
+    // UTILS_LOGI("%{public}p start tracking", this);
 #endif
     enableTrack = true;
 }
@@ -216,7 +216,7 @@ RefCounter::~RefCounter()
 #ifdef DEBUG_REFBASE
     if (enableTrack) {
 #ifdef PRINT_TRACK_AT_ONCE
-        UTILS_LOGI("%{public}p end tracking", this);
+        // UTILS_LOGI("%{public}p end tracking", this);
 #else
         PrintTracker();
 #endif
@@ -244,7 +244,7 @@ int RefCounter::DecStrongRefCount(const void* objectId)
     int curCount = GetStrongRefCount();
     if (curCount == INITIAL_PRIMARY_VALUE) {
         // unexpected case: there had never a strong reference.
-        UTILS_LOGD("decStrongRef when there is nerver a strong reference");
+        // UTILS_LOGD("decStrongRef when there is nerver a strong reference");
     } else if (curCount > 0) {
         // we should update the current count here.
         // it may be changed after last operation.
@@ -284,7 +284,7 @@ int RefCounter::DecWeakRefCount(const void* objectId)
     } else {
         // only weak ptr but never had a strong ref, we should do nothing here theoretically. But it may cause a leak.
         if (GetStrongRefCount() == INITIAL_PRIMARY_VALUE) {
-            UTILS_LOGW("dec the last weakRef before it had a strong reference, delete refbase to avoid Memory Leak");
+            // UTILS_LOGW("dec the last weakRef before it had a strong reference, delete refbase to avoid Memory Leak");
             if (callback_) {
                 callback_();
             }
@@ -482,7 +482,7 @@ void RefBase::IncStrongRef(const void *objectId)
     IncWeakRef(objectId);
     const int curCount = refs_->IncStrongRefCount(objectId);
     if (!refs_->IsLifeTimeExtended() && curCount == 0) {
-        UTILS_LOGF("%{public}p still incStrongRef after last strong ref", this);
+        // UTILS_LOGF("%{public}p still incStrongRef after last strong ref", this);
     }
     if (curCount == INITIAL_PRIMARY_VALUE) {
         OnFirstStrongRef(objectId);
@@ -495,8 +495,8 @@ void RefBase::CheckIsAttemptAcquireSet(const void *objectId)
         refs_->ClearAttemptAcquire();
         const int attemptCount = refs_->GetAttemptAcquire();
         if (attemptCount < 0) {
-            UTILS_LOGF("Multi-threads trigger illegal decstrong from %{public}d due to AttemptIncStrong in ipc",
-                attemptCount);
+            // UTILS_LOGF("Multi-threads trigger illegal decstrong from %{public}d due to AttemptIncStrong in ipc",
+            //     attemptCount);
         }
         refs_->DecStrongRefCount(objectId);
         refs_->DecWeakRefCount(objectId);
@@ -512,7 +512,7 @@ void RefBase::DecStrongRef(const void *objectId)
     RefCounter * const refs = refs_;
     const int curCount = refs->DecStrongRefCount(objectId);
     if (curCount <= 0) {
-        UTILS_LOGF("%{public}p call decStrongRef too many times", this);
+        // UTILS_LOGF("%{public}p call decStrongRef too many times", this);
     }
     if (curCount == 1) {
         std::atomic_thread_fence(std::memory_order_acquire);

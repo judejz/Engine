@@ -2423,15 +2423,15 @@ void DragEventActuator::PrepareFinalPixelMapForDragThroughTouch(RefPtr<PixelMap>
 
 void DragEventActuator::DoPixelMapScaleForDragThroughTouch(RefPtr<PixelMap> pixelMap, float targetScale)
 {
-#if defined(PIXEL_MAP_SUPPORTED)
-    preScaledPixelMap_ = PixelMap::CopyPixelMap(pixelMap);
-    if (!preScaledPixelMap_) {
-        TAG_LOGW(AceLogTag::ACE_DRAG, "Copy preScaledPixelMap_ is failure!");
-        return;
-    }
-    preScaledPixelMap_->Scale(targetScale, targetScale, AceAntiAliasingOption::HIGH);
-    preScaleValue_ = targetScale;
-#endif
+// #if defined(PIXEL_MAP_SUPPORTED)
+//     preScaledPixelMap_ = PixelMap::CopyPixelMap(pixelMap);
+//     if (!preScaledPixelMap_) {
+//         TAG_LOGW(AceLogTag::ACE_DRAG, "Copy preScaledPixelMap_ is failure!");
+//         return;
+//     }
+//     preScaledPixelMap_->Scale(targetScale, targetScale, AceAntiAliasingOption::HIGH);
+//     preScaleValue_ = targetScale;
+// #endif
 }
 
 RefPtr<PixelMap> DragEventActuator::GetPreScaledPixelMapForDragThroughTouch(float& preScale)

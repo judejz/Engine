@@ -27,74 +27,74 @@ const int32_t DEFAULT_FORM_DIM = 1;
 const bool DEFAULT_ALLOW_UPDATE = true;
 void SetFormVisibility(ArkUINodeHandle node, ArkUI_Int32 visible)
 {
-    auto* frameNode = reinterpret_cast<FrameNode*>(node);
-    CHECK_NULL_VOID(frameNode);
-    VisibleType visibility = static_cast<VisibleType>(visible);
-    FormModelNG::SetVisibility(frameNode, visibility);
+    // auto* frameNode = reinterpret_cast<FrameNode*>(node);
+    // CHECK_NULL_VOID(frameNode);
+    // VisibleType visibility = static_cast<VisibleType>(visible);
+    // FormModelNG::SetVisibility(frameNode, visibility);
 }
 
 void AllowUpdate(ArkUINodeHandle node, ArkUI_Bool value)
 {
-    auto* frameNode = reinterpret_cast<FrameNode*>(node);
-    CHECK_NULL_VOID(frameNode);
-    FormModelNG::AllowUpdate(frameNode, value);
+    // auto* frameNode = reinterpret_cast<FrameNode*>(node);
+    // CHECK_NULL_VOID(frameNode);
+    // FormModelNG::AllowUpdate(frameNode, value);
 }
 
 void SetDimension(ArkUINodeHandle node, ArkUI_Int32 dimension)
 {
-    auto* frameNode = reinterpret_cast<FrameNode*>(node);
-    CHECK_NULL_VOID(frameNode);
-    FormModelNG::SetDimension(frameNode, dimension);
+    // auto* frameNode = reinterpret_cast<FrameNode*>(node);
+    // CHECK_NULL_VOID(frameNode);
+    // FormModelNG::SetDimension(frameNode, dimension);
 }
 
 void SetModuleName(ArkUINodeHandle node, const char* value)
 {
-    auto* frameNode = reinterpret_cast<FrameNode*>(node);
-    CHECK_NULL_VOID(frameNode);
-    std::string moduleName(value);
-    FormModelNG::SetModuleName(frameNode, moduleName);
+    // auto* frameNode = reinterpret_cast<FrameNode*>(node);
+    // CHECK_NULL_VOID(frameNode);
+    // std::string moduleName(value);
+    // FormModelNG::SetModuleName(frameNode, moduleName);
 }
 
 void SetFormSize(ArkUINodeHandle node, ArkUI_Float32 widthValue, ArkUI_Int32 widthUnit, ArkUI_Float32 heightValue,
     ArkUI_Int32 heightUnit)
 {
-    auto* frameNode = reinterpret_cast<FrameNode*>(node);
-    CHECK_NULL_VOID(frameNode);
-    FormModelNG::SetSize(frameNode, Dimension(widthValue, static_cast<OHOS::Ace::DimensionUnit>(widthUnit)),
-        Dimension(heightValue, static_cast<OHOS::Ace::DimensionUnit>(heightUnit)));
+    // auto* frameNode = reinterpret_cast<FrameNode*>(node);
+    // CHECK_NULL_VOID(frameNode);
+    // FormModelNG::SetSize(frameNode, Dimension(widthValue, static_cast<OHOS::Ace::DimensionUnit>(widthUnit)),
+    //     Dimension(heightValue, static_cast<OHOS::Ace::DimensionUnit>(heightUnit)));
 }
 
 void ResetFormVisibility(ArkUINodeHandle node)
 {
-    auto* frameNode = reinterpret_cast<FrameNode*>(node);
-    CHECK_NULL_VOID(frameNode);
-    VisibleType visibility = static_cast<VisibleType>(DEFAULT_VISIBILITY);
-    FormModelNG::SetVisibility(frameNode, visibility);
+    // auto* frameNode = reinterpret_cast<FrameNode*>(node);
+    // CHECK_NULL_VOID(frameNode);
+    // VisibleType visibility = static_cast<VisibleType>(DEFAULT_VISIBILITY);
+    // FormModelNG::SetVisibility(frameNode, visibility);
 }
 
 void DisallowUpdate(ArkUINodeHandle node)
 {
-    auto* frameNode = reinterpret_cast<FrameNode*>(node);
-    CHECK_NULL_VOID(frameNode);
-    FormModelNG::AllowUpdate(frameNode, DEFAULT_ALLOW_UPDATE);
+    // auto* frameNode = reinterpret_cast<FrameNode*>(node);
+    // CHECK_NULL_VOID(frameNode);
+    // FormModelNG::AllowUpdate(frameNode, DEFAULT_ALLOW_UPDATE);
 }
 
 void ResetDimension(ArkUINodeHandle node)
 {
-    auto* frameNode = reinterpret_cast<FrameNode*>(node);
-    CHECK_NULL_VOID(frameNode);
-    FormModelNG::SetDimension(frameNode, DEFAULT_FORM_DIM);
+    // auto* frameNode = reinterpret_cast<FrameNode*>(node);
+    // CHECK_NULL_VOID(frameNode);
+    // FormModelNG::SetDimension(frameNode, DEFAULT_FORM_DIM);
 }
 
 void ResetModuleName(ArkUINodeHandle node) {}
 
 void ResetFormSize(ArkUINodeHandle node)
 {
-    auto* frameNode = reinterpret_cast<FrameNode*>(node);
-    CHECK_NULL_VOID(frameNode);
-    Dimension width = 0.0_vp;
-    Dimension height = 0.0_vp;
-    FormModelNG::SetSize(frameNode, width, height);
+    // auto* frameNode = reinterpret_cast<FrameNode*>(node);
+    // CHECK_NULL_VOID(frameNode);
+    // Dimension width = 0.0_vp;
+    // Dimension height = 0.0_vp;
+    // FormModelNG::SetSize(frameNode, width, height);
 }
 
 namespace NodeModifier {

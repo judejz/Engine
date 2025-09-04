@@ -17,7 +17,7 @@ import("//foundation/graphic/graphic_2d/graphic_config.gni")
 
 defines = [
   "OHOS_PLATFORM",
-  "OHOS_STANDARD_SYSTEM",
+  # "OHOS_STANDARD_SYSTEM",
 ]
 
 declare_args() {
@@ -48,7 +48,7 @@ if (ace_engine_feature_enable_web) {
 }
 
 use_build_in_js_engine = true
-use_external_icu = "shared"
+use_external_icu = "static"
 ohos_standard_fontmgr = true
 sk_use_hilog = true
 rich_components_support = true
@@ -57,7 +57,7 @@ remote_window_support = true
 effect_component_support = true
 xcomponent_components_support = true
 pixel_map_support = true
-js_pa_support = true
+js_pa_support = false
 connect_server_support = true
 hdc_register_support = true
 pa_engine_path = "adapter/ohos/entrance/pa_engine"
@@ -92,7 +92,7 @@ if (defined(global_parts_info.graphic_graphic_3d)) {
   model_component_support = false
 }
 
-window_scene_support = true
+window_scene_support = false
 dynamic_component_support = true
 vsync_timeout_check = true
 use_fast_taskpool = false
@@ -120,7 +120,7 @@ if (defined(is_experiment_build) && is_experiment_build) {
 }
 
 if (defined(web_components_support) && web_components_support) {
-  defines += [ "WEB_SUPPORTED" ]
+  # defines += [ "WEB_SUPPORTED" ]
 }
 
 if (defined(enable_ability_component) && enable_ability_component) {

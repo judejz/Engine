@@ -15,30 +15,31 @@
 
 #include "core/common/app_bar_helper.h"
 
-#include "bundlemgr/bundle_mgr_interface.h"
-#include "iservice_registry.h"
-#include "system_ability_definition.h"
+// #include "bundlemgr/bundle_mgr_interface.h"
+// #include "iservice_registry.h"
+// #include "system_ability_definition.h"
 
 namespace OHOS::Ace {
 
 std::string AppBarHelper::QueryAppGalleryBundleName()
 {
-    auto systemAbilityMgr = SystemAbilityManagerClient::GetInstance().GetSystemAbilityManager();
-    CHECK_NULL_RETURN(systemAbilityMgr, "");
+    LOGI("TODO: AppBarHelper::QueryAppGalleryBundleName()");
+    // auto systemAbilityMgr = SystemAbilityManagerClient::GetInstance().GetSystemAbilityManager();
+    // CHECK_NULL_RETURN(systemAbilityMgr, "");
 
-    auto bundleObj = systemAbilityMgr->GetSystemAbility(BUNDLE_MGR_SERVICE_SYS_ABILITY_ID);
-    CHECK_NULL_RETURN(bundleObj, "");
+    // auto bundleObj = systemAbilityMgr->GetSystemAbility(BUNDLE_MGR_SERVICE_SYS_ABILITY_ID);
+    // CHECK_NULL_RETURN(bundleObj, "");
 
-    auto bundleMgr = iface_cast<AppExecFwk::IBundleMgr>(bundleObj);
-    CHECK_NULL_RETURN(bundleMgr, "");
+    // auto bundleMgr = iface_cast<AppExecFwk::IBundleMgr>(bundleObj);
+    // CHECK_NULL_RETURN(bundleMgr, "");
 
     std::string bundleName = "";
-    auto result = bundleMgr->QueryAppGalleryBundleName(bundleName);
-    if (!result) {
-        LOGE("Query BundleName fail!");
-    } else {
-        LOGI("BundleName: %{public}s", bundleName.c_str());
-    }
+    // auto result = bundleMgr->QueryAppGalleryBundleName(bundleName);
+    // if (!result) {
+    //     LOGE("Query BundleName fail!");
+    // } else {
+    //     LOGI("BundleName: %{public}s", bundleName.c_str());
+    // }
     return bundleName;
 }
 

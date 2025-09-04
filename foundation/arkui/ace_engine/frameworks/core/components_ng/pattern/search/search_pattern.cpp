@@ -695,7 +695,7 @@ void SearchPattern::OnClickButtonAndImage()
     // close keyboard and select background color
     textFieldPattern->StopEditing();
 #if !defined(PREVIEW) && defined(OHOS_PLATFORM)
-    UiSessionManager::GetInstance().ReportComponentChangeEvent("event", "Search.onSubmit");
+    // UiSessionManager::GetInstance().ReportComponentChangeEvent("event", "Search.onSubmit");
 #endif
 }
 

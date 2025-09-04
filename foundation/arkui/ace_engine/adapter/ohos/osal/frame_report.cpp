@@ -130,65 +130,65 @@ int FrameReport::GetFrameReportEnable()
 
 void FrameReport::BeginFlushAnimation()
 {
-    Rosen::FrameCollector::GetInstance().MarkFrameEvent(Rosen::FrameEventType::AnimateStart);
-    if (!enable_) {
-        return;
-    }
-    beginFlushAnimationFunc_();
+    // Rosen::FrameCollector::GetInstance().MarkFrameEvent(Rosen::FrameEventType::AnimateStart);
+    // if (!enable_) {
+    //     return;
+    // }
+    // beginFlushAnimationFunc_();
 }
 
 void FrameReport::EndFlushAnimation()
 {
-    Rosen::FrameCollector::GetInstance().MarkFrameEvent(Rosen::FrameEventType::AnimateEnd);
-    if (!enable_) {
-        return;
-    }
-    endFlushAnimationFunc_();
+    // Rosen::FrameCollector::GetInstance().MarkFrameEvent(Rosen::FrameEventType::AnimateEnd);
+    // if (!enable_) {
+    //     return;
+    // }
+    // endFlushAnimationFunc_();
 }
 
 void FrameReport::BeginFlushBuild()
 {
-    Rosen::FrameCollector::GetInstance().MarkFrameEvent(Rosen::FrameEventType::BuildStart);
-    if (!enable_) {
-        return;
-    }
-    beginFlushBuildFunc_();
+    // Rosen::FrameCollector::GetInstance().MarkFrameEvent(Rosen::FrameEventType::BuildStart);
+    // if (!enable_) {
+    //     return;
+    // }
+    // beginFlushBuildFunc_();
 }
 
 void FrameReport::EndFlushBuild()
 {
-    Rosen::FrameCollector::GetInstance().MarkFrameEvent(Rosen::FrameEventType::BuildEnd);
-    if (!enable_) {
-        return;
-    }
-    endFlushBuildFunc_();
+    // Rosen::FrameCollector::GetInstance().MarkFrameEvent(Rosen::FrameEventType::BuildEnd);
+    // if (!enable_) {
+    //     return;
+    // }
+    // endFlushBuildFunc_();
 }
 
 void FrameReport::BeginFlushLayout()
 {
-    Rosen::FrameCollector::GetInstance().MarkFrameEvent(Rosen::FrameEventType::LayoutStart);
-    if (!enable_) {
-        return;
-    }
-    beginFlushLayoutFunc_();
+    // Rosen::FrameCollector::GetInstance().MarkFrameEvent(Rosen::FrameEventType::LayoutStart);
+    // if (!enable_) {
+    //     return;
+    // }
+    // beginFlushLayoutFunc_();
 }
 
 void FrameReport::EndFlushLayout()
 {
-    Rosen::FrameCollector::GetInstance().MarkFrameEvent(Rosen::FrameEventType::LayoutEnd);
-    if (!enable_) {
-        return;
-    }
-    endFlushLayoutFunc_();
+    // Rosen::FrameCollector::GetInstance().MarkFrameEvent(Rosen::FrameEventType::LayoutEnd);
+    // if (!enable_) {
+    //     return;
+    // }
+    // endFlushLayoutFunc_();
 }
 
 void FrameReport::BeginFlushRender()
 {
-    Rosen::FrameCollector::GetInstance().MarkFrameEvent(Rosen::FrameEventType::DrawStart);
-    if (!enable_) {
-        return;
-    }
-    beginFlushRenderFunc_();
+    // Rosen::FrameCollector::GetInstance().MarkFrameEvent(Rosen::FrameEventType::DrawStart);
+    // if (!enable_) {
+    //     return;
+    // }
+    // beginFlushRenderFunc_();
 }
 
 void FrameReport::EndFlushRender()
@@ -209,11 +209,11 @@ void FrameReport::BeginFlushRenderFinish()
 
 void FrameReport::EndFlushRenderFinish()
 {
-    Rosen::FrameCollector::GetInstance().MarkFrameEvent(Rosen::FrameEventType::DrawEnd);
-    if (!enable_) {
-        return;
-    }
-    endFlushRenderFinishFunc_();
+    // Rosen::FrameCollector::GetInstance().MarkFrameEvent(Rosen::FrameEventType::DrawEnd);
+    // if (!enable_) {
+    //     return;
+    // }
+    // endFlushRenderFinishFunc_();
 }
 
 void FrameReport::BeginProcessPostFlush()

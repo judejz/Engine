@@ -20,12 +20,12 @@
 #include <set>
 #include <vector>
 #include <string>
-
+#include "frameworks/core/interfaces/native/node/node_api.h"
 #include "native_compatible.h"
 #include "native_node.h"
 #include "native_type.h"
 
-#include "frameworks/core/interfaces/arkoala/arkoala_api.h"
+// #include "frameworks/core/interfaces/arkoala/arkoala_api.h"
 
 #ifdef __cplusplus
 extern "C" {
@@ -106,7 +106,7 @@ struct ArkUI_AlignmentRuleOption {
 };
 #endif
 
-struct ArkUIFullNodeAPI;
+// struct ArkUIFullNodeAPI;
 
 namespace OHOS::Ace::NodeModel {
 

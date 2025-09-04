@@ -63,7 +63,7 @@ if (is_mingw || is_mac || is_linux || is_ohos) {
 
 template("libhilog") {
   forward_variables_from(invoker, "*")
-  if (current_os == "android" || current_os == "ios") {
+  if (current_os == "android" || current_os == "ios" || (current_os == "ohos" && is_arkui_x)) {
     ohos_static_library(target_name) {
       public_configs = [ ":libhilog_pub_config" ]
       deps = [ "../../../platform:libhilog_platform_source_$platform" ]
@@ -72,6 +72,7 @@ template("libhilog") {
       subsystem_name = "hiviewdfx"
     }
   } else {
+    print("sjq:: else current_os == ohos && is_arkui_x")
     ohos_shared_library(target_name) {
       sanitize = {
         cfi = true
@@ -107,7 +108,7 @@ template("libhilog") {
 
 foreach(item, platforms) {
   if (item == "windows" || item == "mac" || item == "linux" || item == "ios" ||
-      item == "android") {
+      item == "android" || item == "ohos") {
     libhilog("libhilog_" + item) {
       platform = item
     }

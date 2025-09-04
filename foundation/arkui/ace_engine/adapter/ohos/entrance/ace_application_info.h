@@ -49,10 +49,10 @@ public:
 
     void SetJsEngineParam(const std::string& key, const std::string& value);
 
-    void SetResourceManager(std::shared_ptr<Global::Resource::ResourceManager>& resourceManager)
-    {
-        resourceManager_ = resourceManager;
-    }
+    // void SetResourceManager(std::shared_ptr<Global::Resource::ResourceManager>& resourceManager)
+    // {
+    //     resourceManager_ = resourceManager;
+    // }
 
     void SetDebug(bool isDebugVersion, bool needDebugBreakpoint) override
     {
@@ -62,7 +62,7 @@ public:
 
 private:
     std::map<std::string, std::string> jsEngineParams_;
-    std::shared_ptr<Global::Resource::ResourceManager> resourceManager_;
+    // std::shared_ptr<Global::Resource::ResourceManager> resourceManager_;
 };
 } // namespace OHOS::Ace::Platform
 

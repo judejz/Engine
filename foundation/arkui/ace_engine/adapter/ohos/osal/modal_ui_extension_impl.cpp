@@ -37,6 +37,6 @@ void ModalUIExtension::SetBindModalCallback(
     CHECK_NULL_VOID(uiExtNode);
     auto pattern = uiExtNode->GetPattern<NG::UIExtensionPattern>();
     CHECK_NULL_VOID(pattern);
-    pattern->SetBindModalCallback(std::move(bindModalCallback));
+    // pattern->SetBindModalCallback(std::move(bindModalCallback));
 }
 } // namespace OHOS::Ace

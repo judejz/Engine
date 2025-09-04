@@ -13,27 +13,78 @@
 
 import("//build/ohos.gni")
 import("//foundation/arkui/ace_engine/ace_config.gni")
-import("//foundation/arkui/ace_engine/build/ace_controller.gni")
+# import("//foundation/arkui/ace_engine/build/ace_controller.gni")
+
+# Install packages
+# group("ace_packages") {
+#   # core library for Ability Cross-platform Environment(ACE) JS
+#   deps = [
+#     # "$ace_root/advanced_ui_component:advanced_ui_component",
+#     "$ace_root/build:libace",
+#     "$ace_root/build:libace_compatible",
+#     "$ace_root/build:libace_engine_pa_ark",
+#     "$ace_root/component_ext:component_ext",
+#     "$ace_root/frameworks/base/network:ace_network",
+#     "$ace_root/frameworks/bridge/cj_frontend:cj_frontend_ohos",
+#     "$ace_root/interfaces/inner_api:innerkits_target",
+#     "$ace_root/interfaces/inner_api/ace:ace_forward_compatibility",
+#     "$ace_root/interfaces/inner_api/ace:ace_uicontent",
+#     "$ace_root/interfaces/napi/kits:napi_group",
+#     "$ace_root/interfaces/native:ace_packages_ndk",
+#   ]
+
+#   if (is_asan || !ace_engine_feature_enable_libace) {
+#     deps -= [ "$ace_root/build:libace" ]
+#   }
+# }
+
+import("config_ng.gni")
+# libace target
+ohos_shared_library("libkeels_ohos") {
+  deps = [
+    "$ace_root/build:libace_static_ohos",
+    "$ace_root/adapter/ohos/capability:ace_capability_ohos",
+    # "$ace_root/interfaces/inner_api/ace_kit:ace_kit",
+    # "//foundation/appframework/icu_data:static_icudata",
+    "$ace_root/interfaces/native:ace_ndk_source",
+    # "//foundation/appframework:appframework_napis",
+    # "//plugins/interfaces/native:ace_plugin_util_inner_ohos",
+  ]
+
+  cflags = [ "-fsplit-lto-unit" ]
+  cflags_cc += [ "-fsplit-lto-unit" ]
+  ldflags = [
+    "-ferror-limit=0",
+    "-fsplit-lto-unit",
+    "-Wl,--exclude-libs=ALL",
+  ]
+  # ldflags = [
+  #   "-fsplit-lto-unit",
+  #   "-Wl,--exclude-libs=ALL",
+  #   "-lhitrace_ndk.z",
+  #   "-L/Applications/DevEco-Studio.app/Contents/sdk/default/openharmony/native/sysroot/usr/lib/aarch64-linux-ohos"
+  # ]
+  libs = [
+    "hitrace_ndk.z",
+    "hilog_ndk.z",
+    "pixelmap_ndk.z",
+  ]
+
+  public_configs = [ "//foundation/arkui/interfaces:ace_interfaces_config" ]
+
+  version_script = "libkeels_ohos.map"
+  part_name = "keels"
+  subsystem_name = "arkui"
+}
 
 # Install packages
 group("ace_packages") {
-  # core library for Ability Cross-platform Environment(ACE) JS
   deps = [
-    "$ace_root/advanced_ui_component:advanced_ui_component",
-    "$ace_root/build:libace",
-    "$ace_root/build:libace_compatible",
-    "$ace_root/build:libace_engine_pa_ark",
-    "$ace_root/component_ext:component_ext",
-    "$ace_root/frameworks/base/network:ace_network",
-    "$ace_root/frameworks/bridge/cj_frontend:cj_frontend_ohos",
-    "$ace_root/interfaces/inner_api:innerkits_target",
-    "$ace_root/interfaces/inner_api/ace:ace_forward_compatibility",
-    "$ace_root/interfaces/inner_api/ace:ace_uicontent",
-    "$ace_root/interfaces/napi/kits:napi_group",
-    "$ace_root/interfaces/native:ace_packages_ndk",
+    ":libkeels_ohos",
   ]
 
-  if (is_asan || !ace_engine_feature_enable_libace) {
-    deps -= [ "$ace_root/build:libace" ]
+  # deps += components_modules
+  if (defined(use_components_lib) && use_components_lib) {
+    deps += component_plugin_modules
   }
 }

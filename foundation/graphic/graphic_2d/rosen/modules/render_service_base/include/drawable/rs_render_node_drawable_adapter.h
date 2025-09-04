@@ -27,7 +27,7 @@
 #include "recording/recording_canvas.h"
 #include "pipeline/rs_render_content.h"
 #include "utils/rect.h"
-
+#include "../pipeline/rs_dirty_region_manager.h"
 #ifndef ROSEN_CROSS_PLATFORM
 #include <iconsumer_surface.h>
 #endif

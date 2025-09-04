@@ -17,6 +17,84 @@ import("//foundation/arkui/ace_engine/ace_config.gni")
 config("ace_ndk_public_configs") {
   include_dirs = [ "$ace_root/interfaces" ]
 }
+native_include_dirs = [
+  "//utils/hiviewdfx/hilog/interfaces/native/innerkits/include",
+  "//third_party/skia",
+  "//foundation/arkui/napi/interfaces/inner_api",
+  "//foundation/arkui/napi/interfaces/kits",
+  "//foundation/appframework/ability/ability_runtime/cross_platform/interfaces/inner_api/configuration",
+  "//foundation/multimedia/image_framework/frameworks/innerkitsimpl/utils/include",
+  "//foundation/multimedia/image_framework/frameworks/kits/js/common/ndk/include",
+  "//foundation/multimedia/image_framework/interfaces/kits/js/common/include",
+  "//foundation/multimedia/image_framework/interfaces/kits/native/include/image",
+  "//foundation/graphic/graphic_2d/rosen/modules",
+  "//third_party/node/src",
+  "//third_party/bounds_checking_function/include",
+  # "//foundation/graphic/graphic_2d/rosen/modules/2d_graphics/include",
+  "//foundation/graphic/graphic_2d/rosen/modules/2d_graphics/src",
+  "//foundation/graphic/graphic_2d/rosen/modules/render_service_base/include",
+  "//foundation/graphic/graphic_2d/rosen/modules/2d_graphics/src/drawing/engine_adapter",
+  # "//foundation/graphic/graphic_2d/rosen/modules/2d_graphics/drawing_ndk/include",
+  "//third_party/node/deps/openssl/openssl/include/openssl",
+  "//foundation/appframework/ability/ability_runtime/cross_platform/interfaces/inner_api/bundle",
+  "//foundation/appframework/ability/ability_runtime/cross_platform/frameworks/native/base/bundle_parser/include",
+  "//foundation/appframework/ability/ability_runtime/cross_platform/frameworks/native/base/base/include",
+  # "//foundation/appframework/ability/ability_runtime/cross_platform/interfaces/inner_api/hilog",
+  "//third_party/json/single_include",
+  "//third_party/cJSON",
+  "//foundation/appframework/ability/ability_runtime/cross_platform/interfaces/inner_api/app_manager",
+  "//foundation/appframework/ability/ability_runtime/cross_platform/interfaces/inner_api/want",
+  "//foundation/multimedia/image_framework/interfaces/innerkits/include",
+  "//utils/c_utils/base/include",
+  "//utils/global/resource_management/interfaces/inner_api/include",
+  "//foundation/arkui/ace_engine/frameworks/core/components_ng/image_provider/adapter/rosen",
+  "//foundation/arkui/ace_engine/frameworks/core/interfaces/native/svg",
+  "//foundation/appframework/ability/ability_runtime/cross_platform/interfaces/kits/native/appkit",
+  "//foundation/distributeddatamgr/udmf/interfaces/innerkits/convert",
+  "//foundation/distributeddatamgr/udmf/interfaces/innerkits/common",
+  "//foundation/distributeddatamgr/udmf/interfaces/innerkits/data",
+  "//foundation/distributeddatamgr/udmf/interfaces/ndk/data",
+  "//foundation/distributeddatamgr/udmf/framework/ndkimpl/data",
+  "//foundation/arkui/ace_engine/interfaces/inner_api/drawable_descriptor",
+  "//foundation/graphic/graphic_2d/utils/color_manager/export",
+  "${ace_root}/interfaces/napi/kits/utils",
+  # "${ace_root}/interfaces/inner_api/drawable_descriptor",
+  "${ace_root}/interfaces/napi/kits/drawabledescriptor",
+  # "${graphic_2d_path}/utils/color_manager/export",
+  "${ace_root}/frameworks/core/interfaces/native/svg",
+  # "$ace_root/interfaces/inner_api",
+  # "${ace_root}/interfaces/inner_api/drawable_descriptor",
+  "//foundation/arkui/ace_engine/frameworks/core/interfaces/native/node",
+]
+capi_source = [
+  # "//foundation/arkui/ace_engine/frameworks/core/components/common/properties/color.cpp",
+  # "//foundation/arkui/ace_engine/frameworks/core/components/xcomponent/native_interface_xcomponent_impl.cpp",
+  "event/drag_and_drop_impl.cpp",
+  "event/ui_input_event.cpp",
+  # "native_interface_xcomponent.cpp",
+  "node/animate_impl.cpp",
+  "node/dialog_model.cpp",
+  "node/drawable_descriptor.cpp",
+  "node/event_converter.cpp",
+  "node/frame_information.cpp",
+  "node/gesture_impl.cpp",
+  "node/list_option.cpp",
+  "node/native_drawable_descriptor.cpp",
+  "node/native_impl.cpp",
+  "node/native_node_extented.cpp",
+  "node/native_node_napi.cpp",
+  "node/node_adapter_impl.cpp",
+  "node/node_animate.cpp",
+  "node/node_extened.cpp",
+  "node/node_model.cpp",
+  "node/node_node_relative_container.cpp",
+  "node/node_transition.cpp",
+  "node/node_transition_imp.cpp",
+  "node/node_utils.cpp",
+  "node/style_modifier.cpp",
+  "node/waterflow_section_option.cpp",
+  "mock/pixelmap_native_impl.cpp",
+]
 
 ohos_shared_library("ace_ndk") {
   if (current_os == "ohos") {
@@ -34,34 +112,7 @@ ohos_shared_library("ace_ndk") {
 
   public_configs = [ ":ace_ndk_public_configs" ]
 
-  sources = [
-    "//foundation/arkui/ace_engine/frameworks/core/components/common/properties/color.cpp",
-    "//foundation/arkui/ace_engine/frameworks/core/components/xcomponent/native_interface_xcomponent_impl.cpp",
-    "event/drag_and_drop_impl.cpp",
-    "event/ui_input_event.cpp",
-    "native_interface_xcomponent.cpp",
-    "node/animate_impl.cpp",
-    "node/dialog_model.cpp",
-    "node/drawable_descriptor.cpp",
-    "node/event_converter.cpp",
-    "node/frame_information.cpp",
-    "node/gesture_impl.cpp",
-    "node/list_option.cpp",
-    "node/native_drawable_descriptor.cpp",
-    "node/native_impl.cpp",
-    "node/native_node_extented.cpp",
-    "node/native_node_napi.cpp",
-    "node/node_adapter_impl.cpp",
-    "node/node_animate.cpp",
-    "node/node_extened.cpp",
-    "node/node_model.cpp",
-    "node/node_node_relative_container.cpp",
-    "node/node_transition.cpp",
-    "node/node_transition_imp.cpp",
-    "node/node_utils.cpp",
-    "node/style_modifier.cpp",
-    "node/waterflow_section_option.cpp",
-  ]
+  sources = capi_source
   external_deps = [ "bounds_checking_function:libsec_shared" ]
   deps = []
   cflags_cc = [ "-Wno-missing-braces" ]
@@ -73,8 +124,8 @@ ohos_shared_library("ace_ndk") {
     ]
     sources += [ "$ace_root/adapter/ohos/osal/log_wrapper.cpp" ]
     deps += [
-      ":libace_ndk_rom",
-      "$ace_root/interfaces/inner_api/drawable_descriptor:drawable_descriptor",
+      # ":libace_ndk_rom",
+      # "$ace_root/interfaces/inner_api/drawable_descriptor:drawable_descriptor",
     ]
     external_deps += [
       "graphic_2d:native_drawing_ndk",
@@ -83,14 +134,48 @@ ohos_shared_library("ace_ndk") {
       "napi:ace_napi",
       "udmf:udmf_client",
     ]
-    version_script =
-        get_label_info(":libace_ndk_rom", "target_gen_dir") + "/" +
-        get_label_info(":libace_ndk_rom", "name") + version_script_suffix
+
+    # version_script =
+    #     get_label_info(":libace_ndk_rom", "target_gen_dir") + "/" +
+    #     get_label_info(":libace_ndk_rom", "name") + version_script_suffix
   } else if (target_os == "android") {
     sources += [ "$ace_root/adapter/android/osal/log_wrapper.cpp" ]
     libs = [ "log" ]
   }
 
+  subsystem_name = ace_engine_subsystem
+  part_name = ace_engine_part
+}
+
+ohos_source_set("ace_ndk_source") {
+  include_dirs = [
+    "$ace_root",
+    "$ace_root/frameworks",
+    "$ace_root/interfaces/native",
+    "//utils/c_utils/base/include",
+    "//foundation/graphic/graphic_2d/rosen/modules/2d_graphics/include",
+    "//foundation/graphic/graphic_2d/rosen/modules/2d_graphics/src",
+    "//foundation/graphic/graphic_2d/rosen/modules/2d_graphics/src/drawing/engine_adapter",
+    "//foundation/graphic/graphic_2d/utils/color_manager/export",
+  ]
+  include_dirs += native_include_dirs
+  sources = capi_source
+
+  deps = [
+    "//third_party/bounds_checking_function:libsec_static",
+    "//foundation/distributeddatamgr/udmf/interfaces/innerkits:udmf_client_source",
+    "//foundation/arkui/ace_engine/frameworks/core/interfaces/native:ace_core_interfaces_native_node_ohos",
+    # "//foundation/multimedia/image_framework/interfaces/innerkits:image_source",
+  ]
+
+  libs = [
+    "native_drawing",
+    "ace_napi.z",
+  ]
+
+  cflags_cc = [ "-Wno-missing-braces" ]
+
+  print("ace_static_ndk build.")
   subsystem_name = ace_engine_subsystem
   part_name = ace_engine_part
 }

@@ -20,6 +20,7 @@
 
 #include "base/geometry/rect.h"
 #include "base/image/pixel_map.h"
+#include "image_type.h"
 
 namespace OHOS::Ace {
 

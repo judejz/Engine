@@ -630,7 +630,7 @@ void NavigationGroupNode::TransitionWithPop(
     }
     isOnAnimation_ = true;
 #if !defined(PREVIEW) && !defined(ACE_UNITTEST) && defined(OHOS_PLATFORM)
-    UiSessionManager::GetInstance().OnRouterChange(navigationPathInfo_, "navigationPopPage");
+    // UiSessionManager::GetInstance().OnRouterChange(navigationPathInfo_, "navigationPopPage");
 #endif
 }
 
@@ -816,7 +816,7 @@ void NavigationGroupNode::TransitionWithPush(
     TransparentNodeDetector::GetInstance().PostCheckNodeTransparentTask(curNode);
 #endif
 #if !defined(PREVIEW) && !defined(ACE_UNITTEST) && defined(OHOS_PLATFORM)
-    UiSessionManager::GetInstance().OnRouterChange(navigationPathInfo_, "navigationPushPage");
+    // UiSessionManager::GetInstance().OnRouterChange(navigationPathInfo_, "navigationPushPage");
 #endif
 }
 
@@ -1159,14 +1159,14 @@ void NavigationGroupNode::OnAttachToMainTree(bool recursive)
     if (!findNavdestination) {
         pipelineContext->AddNavigationNode(pageId, WeakClaim(this));
     }
-    auto* eventProxy = PackageEventProxy::GetInstance();
-    if (eventProxy) {
-        auto container = OHOS::Ace::Container::CurrentSafely();
-        CHECK_NULL_VOID(container);
-        auto navigationRoute = container->GetNavigationRoute();
-        CHECK_NULL_VOID(navigationRoute);
-        eventProxy->Register(WeakClaim(AceType::RawPtr(navigationRoute)));
-    }
+    // auto* eventProxy = PackageEventProxy::GetInstance();
+    // if (eventProxy) {
+    //     auto container = OHOS::Ace::Container::CurrentSafely();
+    //     CHECK_NULL_VOID(container);
+    //     auto navigationRoute = container->GetNavigationRoute();
+    //     CHECK_NULL_VOID(navigationRoute);
+    //     eventProxy->Register(WeakClaim(AceType::RawPtr(navigationRoute)));
+    // }
 }
 
 void NavigationGroupNode::FireHideNodeChange(NavDestinationLifecycle lifecycle)

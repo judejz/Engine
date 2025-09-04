@@ -17,6 +17,7 @@
 #define RS_BACKGROUND_THREAD_H
 
 #include "event_handler.h"
+#include <event_runner.h>
 #include "common/rs_macros.h"
 #if defined(RS_ENABLE_UNI_RENDER) && (defined(RS_ENABLE_GL) || defined(RS_ENABLE_VK))
 #include "image/gpu_context.h"

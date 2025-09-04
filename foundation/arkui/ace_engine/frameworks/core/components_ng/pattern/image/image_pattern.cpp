@@ -1413,21 +1413,21 @@ void ImagePattern::DumpAdvanceInfo()
 
 void ImagePattern::UpdateDragEvent(const RefPtr<OHOS::Ace::DragEvent>& event)
 {
-    RefPtr<UnifiedData> unifiedData = UdmfClient::GetInstance()->CreateUnifiedData();
-    if (loadingCtx_ && image_ && loadingCtx_->GetSourceInfo().IsPixmap()) {
-        auto pixelMap = image_->GetPixelMap();
-        CHECK_NULL_VOID(pixelMap);
-        std::vector<uint8_t> data;
-        if (!pixelMap->GetPixelsVec(data)) {
-            return;
-        }
-        PixelMapRecordDetails details = { pixelMap->GetWidth(), pixelMap->GetHeight(), pixelMap->GetPixelFormat(),
-            pixelMap->GetAlphaType() };
-        UdmfClient::GetInstance()->AddPixelMapRecord(unifiedData, data, details);
-    } else if (loadingCtx_) {
-        UdmfClient::GetInstance()->AddImageRecord(unifiedData, loadingCtx_->GetSourceInfo().GetSrc());
-    }
-    event->SetData(unifiedData);
+    // RefPtr<UnifiedData> unifiedData = UdmfClient::GetInstance()->CreateUnifiedData();
+    // if (loadingCtx_ && image_ && loadingCtx_->GetSourceInfo().IsPixmap()) {
+    //     auto pixelMap = image_->GetPixelMap();
+    //     CHECK_NULL_VOID(pixelMap);
+    //     std::vector<uint8_t> data;
+    //     if (!pixelMap->GetPixelsVec(data)) {
+    //         return;
+    //     }
+    //     PixelMapRecordDetails details = { pixelMap->GetWidth(), pixelMap->GetHeight(), pixelMap->GetPixelFormat(),
+    //         pixelMap->GetAlphaType() };
+    //     UdmfClient::GetInstance()->AddPixelMapRecord(unifiedData, data, details);
+    // } else if (loadingCtx_) {
+    //     UdmfClient::GetInstance()->AddImageRecord(unifiedData, loadingCtx_->GetSourceInfo().GetSrc());
+    // }
+    // event->SetData(unifiedData);
 }
 
 void ImagePattern::OnLanguageConfigurationUpdate()

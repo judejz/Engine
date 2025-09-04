@@ -122,7 +122,7 @@ bool PagePattern::TriggerPageTransition(PageTransitionType type, const std::func
         handler(routeType, 0.0f);
         AnimationOption option(effect->GetCurve(), effect->GetDuration());
         option.SetDelay(effect->GetDelay());
-        AnimationUtils::OpenImplicitAnimation(option, option.GetCurve(), wrappedOnFinish);
+        // AnimationUtils::OpenImplicitAnimation(option, option.GetCurve(), wrappedOnFinish);
         host->UpdateAnimatablePropertyFloat(KEY_PAGE_TRANSITION_PROPERTY, 1.0f);
         AnimationUtils::CloseImplicitAnimation();
         return renderContext->TriggerPageTransition(type, nullptr);

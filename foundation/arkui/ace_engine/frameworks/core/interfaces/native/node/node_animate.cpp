@@ -20,6 +20,7 @@
 #include "base/utils/utils.h"
 #include "core/animation/curve_animation.h"
 #include "core/animation/spring_curve.h"
+#include "core/animation/keyframe_animation.h"
 #include "core/common/ace_engine.h"
 #include "core/common/container.h"
 #include "core/common/container_scope.h"

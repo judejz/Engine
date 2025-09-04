@@ -198,7 +198,7 @@ bool StageManager::PushPage(const RefPtr<FrameNode>& node, bool needHideLast, bo
         auto pagePath = pageInfo->GetFullPath();
         ACE_SCOPED_TRACE_COMMERCIAL("Router Main Page: %s", pagePath.c_str());
 #if !defined(PREVIEW) && !defined(ACE_UNITTEST) && defined(OHOS_PLATFORM)
-        UiSessionManager::GetInstance().OnRouterChange(pagePath, "routerPushPage");
+        // UiSessionManager::GetInstance().OnRouterChange(pagePath, "routerPushPage");
 #endif
     }
     if (needTransition) {

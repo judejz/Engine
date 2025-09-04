@@ -66,11 +66,11 @@ constexpr char LONG_FRAME_END[] = "long_frame_end";
 
 void LoadAceApplicationContext(std::unordered_map<std::string, std::string>& payload)
 {
-    auto& aceApplicationInfo = AceApplicationInfo::GetInstance();
-    payload[PID] = std::to_string(aceApplicationInfo.GetPid());
-    payload[UID] = std::to_string(aceApplicationInfo.GetUid());
-    payload[BUNDLE_NAME] = aceApplicationInfo.GetPackageName();
-    payload[ABILITY_NAME] = aceApplicationInfo.GetAbilityName();
+    // auto& aceApplicationInfo = AceApplicationInfo::GetInstance();
+    // payload[PID] = std::to_string(aceApplicationInfo.GetPid());
+    // payload[UID] = std::to_string(aceApplicationInfo.GetUid());
+    // payload[BUNDLE_NAME] = aceApplicationInfo.GetPackageName();
+    // payload[ABILITY_NAME] = aceApplicationInfo.GetAbilityName();
 }
 } // namespace
 

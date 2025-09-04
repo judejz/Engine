@@ -172,7 +172,10 @@ public:
         return CreatePixelMapEx(0, opts, errorCode);
     }
     NATIVEEXPORT std::unique_ptr<PixelMap> CreatePixelMapEx(
-        uint32_t index, const DecodeOptions& opts, uint32_t& errorCode);
+        uint32_t index, const DecodeOptions& opts, uint32_t& errorCode)
+    {
+        return nullptr;
+    }
     NATIVEEXPORT std::unique_ptr<PixelMap> CreatePixelMap(
         uint32_t index, const DecodeOptions& opts, uint32_t& errorCode);
     NATIVEEXPORT std::unique_ptr<IncrementalPixelMap> CreateIncrementalPixelMap(

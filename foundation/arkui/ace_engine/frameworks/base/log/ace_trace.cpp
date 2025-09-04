@@ -30,7 +30,7 @@ bool AceTraceBeginWithArgv(const char* format, va_list args)
     if (vsnprintf_s(name, sizeof(name), sizeof(name) - 1, format, args) < 0) {
         return false;
     }
-    AceTraceBegin(name);
+    // AceTraceBegin(name);
     return true;
 }
 
@@ -40,7 +40,7 @@ bool AceTraceBeginWithArgvCommercial(const char* format, va_list args)
     if (vsnprintf_s(name, sizeof(name), sizeof(name) - 1, format, args) < 0) {
         return false;
     }
-    AceTraceBeginCommercial(name);
+    // AceTraceBeginCommercial(name);
     return true;
 }
 
@@ -75,9 +75,9 @@ AceScopedTrace::AceScopedTrace(const char* format, ...)
 
 AceScopedTrace::~AceScopedTrace()
 {
-    if (strValid_) {
-        AceTraceEnd();
-    }
+    // if (strValid_) {
+    //     AceTraceEnd();
+    // }
 }
 
 AceScopedTraceCommercial::AceScopedTraceCommercial(const char* format, ...)
@@ -107,9 +107,9 @@ AceScopedTraceFlag::AceScopedTraceFlag(bool flag, const char* format, ...)
 
 AceScopedTraceFlag::~AceScopedTraceFlag()
 {
-    if (flagTraceEnabled_) {
-        AceTraceEnd();
-    }
+    // if (flagTraceEnabled_) {
+    //     AceTraceEnd();
+    // }
 }
 
 std::string ACE_EXPORT AceAsyncTraceBeginWithArgv(int32_t taskId, const char* format, va_list args)
@@ -118,7 +118,7 @@ std::string ACE_EXPORT AceAsyncTraceBeginWithArgv(int32_t taskId, const char* fo
     if (vsnprintf_s(name, sizeof(name), sizeof(name) - 1, format, args) < 0) {
         return "";
     }
-    AceAsyncTraceBegin(taskId, name);
+    // AceAsyncTraceBegin(taskId, name);
     return name;
 }
 
@@ -145,7 +145,7 @@ AceAsyncScopedTrace::AceAsyncScopedTrace(const char* format, ...)
 AceAsyncScopedTrace::~AceAsyncScopedTrace()
 {
     if (!name_.empty()) {
-        AceAsyncTraceEnd(taskId_, name_.c_str());
+        // AceAsyncTraceEnd(taskId_, name_.c_str());
     }
 }
 } // namespace OHOS::Ace

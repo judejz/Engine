@@ -352,8 +352,8 @@ void ThreadWatcher::RawReport(RawEventType type) const {}
 
 void ThreadWatcher::ShowDialog() const
 {
-    EventReport::ANRShowDialog(AceApplicationInfo::GetInstance().GetUid(),
-        AceApplicationInfo::GetInstance().GetPackageName(), AceApplicationInfo::GetInstance().GetProcessName());
+    // EventReport::ANRShowDialog(AceApplicationInfo::GetInstance().GetUid(),
+    //     AceApplicationInfo::GetInstance().GetPackageName(), AceApplicationInfo::GetInstance().GetProcessName());
 }
 
 void ThreadWatcher::PostCheckTask()

@@ -39,24 +39,27 @@ InteractionInterface* InteractionInterface::GetInstance()
 
 int32_t InteractionImpl::UpdateShadowPic(const OHOS::Ace::ShadowInfoCore& shadowInfo)
 {
-    auto pixelMap = shadowInfo.pixelMap;
-    if (!pixelMap) {
-        Msdp::DeviceStatus::ShadowInfo msdpShadowInfo { nullptr, shadowInfo.x, shadowInfo.y };
-        return InteractionManager::GetInstance()->UpdateShadowPic(msdpShadowInfo);
-    }
-    Msdp::DeviceStatus::ShadowInfo msdpShadowInfo { shadowInfo.pixelMap->GetPixelMapSharedPtr(), shadowInfo.x,
-        shadowInfo.y };
-    return InteractionManager::GetInstance()->UpdateShadowPic(msdpShadowInfo);
+    // auto pixelMap = shadowInfo.pixelMap;
+    // if (!pixelMap) {
+    //     Msdp::DeviceStatus::ShadowInfo msdpShadowInfo { nullptr, shadowInfo.x, shadowInfo.y };
+    //     return InteractionManager::GetInstance()->UpdateShadowPic(msdpShadowInfo);
+    // }
+    // Msdp::DeviceStatus::ShadowInfo msdpShadowInfo { shadowInfo.pixelMap->GetPixelMapSharedPtr(), shadowInfo.x,
+    //     shadowInfo.y };
+    // return InteractionManager::GetInstance()->UpdateShadowPic(msdpShadowInfo);
+    return 1;
 }
 
 int32_t InteractionImpl::SetDragWindowVisible(bool visible)
 {
-    return InteractionManager::GetInstance()->SetDragWindowVisible(visible);
+    // return InteractionManager::GetInstance()->SetDragWindowVisible(visible);
+    return 1;
 }
 
 int32_t InteractionImpl::SetMouseDragMonitorState(bool state)
 {
-    return InteractionManager::GetInstance()->SetMouseDragMonitorState(state);
+    // return InteractionManager::GetInstance()->SetMouseDragMonitorState(state);
+    return 1;
 }
 
 int32_t InteractionImpl::StartDrag(
@@ -82,19 +85,22 @@ int32_t InteractionImpl::StartDrag(
             msdpDragData.shadowInfos.push_back({ nullptr, shadowInfo.x, shadowInfo.y });
         }
     }
-    return InteractionManager::GetInstance()->StartDrag(
-        msdpDragData, std::make_shared<StartDragListenerImpl>(callbackCore));
+    // return InteractionManager::GetInstance()->StartDrag(
+    //     msdpDragData, std::make_shared<StartDragListenerImpl>(callbackCore));
+    return 1;
 }
 
 int32_t InteractionImpl::UpdateDragStyle(OHOS::Ace::DragCursorStyleCore style, const int32_t eventId)
 {
-    return InteractionManager::GetInstance()->UpdateDragStyle(TranslateDragCursorStyle(style), eventId);
+    // return InteractionManager::GetInstance()->UpdateDragStyle(TranslateDragCursorStyle(style), eventId);
+    return 1;
 }
 
 int32_t InteractionImpl::UpdatePreviewStyle(const OHOS::Ace::PreviewStyle& previewStyle)
 {
     Msdp::DeviceStatus::PreviewStyle msdpPreviewStyle = TranslatePreviewStyle(previewStyle);
-    return InteractionManager::GetInstance()->UpdatePreviewStyle(msdpPreviewStyle);
+    // return InteractionManager::GetInstance()->UpdatePreviewStyle(msdpPreviewStyle);
+    return 1;
 }
 
 int32_t InteractionImpl::UpdatePreviewStyleWithAnimation(
@@ -102,45 +108,53 @@ int32_t InteractionImpl::UpdatePreviewStyleWithAnimation(
 {
     Msdp::DeviceStatus::PreviewStyle msdpPreviewStyle = TranslatePreviewStyle(previewStyle);
     Msdp::DeviceStatus::PreviewAnimation msdpAnimation { animation.duration, animation.curveName, animation.curve };
-    return InteractionManager::GetInstance()->UpdatePreviewStyleWithAnimation(msdpPreviewStyle, msdpAnimation);
+    // return InteractionManager::GetInstance()->UpdatePreviewStyleWithAnimation(msdpPreviewStyle, msdpAnimation);
+    return 1;
 }
 
 int32_t InteractionImpl::StopDrag(DragDropRet result)
 {
     Msdp::DeviceStatus::DragDropResult dragDropResult { TranslateDragResult(result.result), result.hasCustomAnimation,
         result.mainWindow, TranslateDragBehavior(result.dragBehavior) };
-    return InteractionManager::GetInstance()->StopDrag(dragDropResult);
+    // return InteractionManager::GetInstance()->StopDrag(dragDropResult);
+    return 1;
 }
 
 int32_t InteractionImpl::GetUdKey(std::string& udKey)
 {
-    return InteractionManager::GetInstance()->GetUdKey(udKey);
+    // return InteractionManager::GetInstance()->GetUdKey(udKey);
+    return 1;
 }
 
 int32_t InteractionImpl::GetShadowOffset(ShadowOffsetData& shadowOffsetData)
 {
-    return InteractionManager::GetInstance()->GetShadowOffset(
-        shadowOffsetData.offsetX, shadowOffsetData.offsetY, shadowOffsetData.width, shadowOffsetData.height);
+    // return InteractionManager::GetInstance()->GetShadowOffset(
+    //     shadowOffsetData.offsetX, shadowOffsetData.offsetY, shadowOffsetData.width, shadowOffsetData.height);
+    return 1;
 }
 
 int32_t InteractionImpl::GetDragSummary(std::map<std::string, int64_t>& summary)
 {
-    return InteractionManager::GetInstance()->GetDragSummary(summary);
+    // return InteractionManager::GetInstance()->GetDragSummary(summary);
+    return 1;
 }
 
 int32_t InteractionImpl::GetDragExtraInfo(std::string& extraInfo)
 {
-    return InteractionManager::GetInstance()->GetExtraInfo(extraInfo);
+    // return InteractionManager::GetInstance()->GetExtraInfo(extraInfo);
+    return 1;
 }
 
 int32_t InteractionImpl::AddPrivilege()
 {
-    return InteractionManager::GetInstance()->AddPrivilege();
+    // return InteractionManager::GetInstance()->AddPrivilege();
+    return 1;
 }
 
 int32_t InteractionImpl::EnterTextEditorArea(bool enable)
 {
-    return InteractionManager::GetInstance()->EnterTextEditorArea(enable);
+    // return InteractionManager::GetInstance()->EnterTextEditorArea(enable);
+    return 1;
 }
 
 int32_t InteractionImpl::RegisterCoordinationListener(std::function<void()> dragOutCallback)
@@ -155,15 +169,17 @@ int32_t InteractionImpl::RegisterCoordinationListener(std::function<void()> drag
         UnRegisterCoordinationListener();
     }
     consumer_ = std::make_shared<CoordinationListenerImpl>(callback);
-    return InteractionManager::GetInstance()->RegisterCoordinationListener(consumer_);
+    // return InteractionManager::GetInstance()->RegisterCoordinationListener(consumer_);
+    return 1;
 }
 
 int32_t InteractionImpl::UnRegisterCoordinationListener()
 {
-    CHECK_NULL_RETURN(consumer_, 0);
-    auto ret = InteractionManager::GetInstance()->UnregisterCoordinationListener(consumer_);
-    consumer_ = nullptr;
-    return ret;
+    // CHECK_NULL_RETURN(consumer_, 0);
+    // auto ret = InteractionManager::GetInstance()->UnregisterCoordinationListener(consumer_);
+    // consumer_ = nullptr;
+    // return ret;
+    return 1;
 }
 
 Msdp::DeviceStatus::DragCursorStyle TranslateDragCursorStyle(OHOS::Ace::DragCursorStyleCore style)
@@ -241,30 +257,31 @@ DragRet TranslateDragResult(Msdp::DeviceStatus::DragResult dragResult)
 
 int32_t InteractionImpl::GetDragState(DragState& dragState) const
 {
-    Msdp::DeviceStatus::DragState state;
-    int32_t ret = InteractionManager::GetInstance()->GetDragState(state);
-    switch (state) {
-        case Msdp::DeviceStatus::DragState::ERROR:
-            dragState = DragState::ERROR;
-            break;
-        case Msdp::DeviceStatus::DragState::START:
-            dragState = DragState::START;
-            break;
-        case Msdp::DeviceStatus::DragState::STOP:
-            dragState = DragState::STOP;
-            break;
-        case Msdp::DeviceStatus::DragState::CANCEL:
-            dragState = DragState::CANCEL;
-            break;
-        case Msdp::DeviceStatus::DragState::MOTION_DRAGGING:
-            dragState = DragState::MOTION_DRAGGING;
-            break;
-        default:
-            dragState = DragState::ERROR;
-            LOGW("unknow msdp drag state: %d", state);
-            break;
-    }
-    return ret;
+    // Msdp::DeviceStatus::DragState state;
+    // int32_t ret = InteractionManager::GetInstance()->GetDragState(state);
+    // switch (state) {
+    //     case Msdp::DeviceStatus::DragState::ERROR:
+    //         dragState = DragState::ERROR;
+    //         break;
+    //     case Msdp::DeviceStatus::DragState::START:
+    //         dragState = DragState::START;
+    //         break;
+    //     case Msdp::DeviceStatus::DragState::STOP:
+    //         dragState = DragState::STOP;
+    //         break;
+    //     case Msdp::DeviceStatus::DragState::CANCEL:
+    //         dragState = DragState::CANCEL;
+    //         break;
+    //     case Msdp::DeviceStatus::DragState::MOTION_DRAGGING:
+    //         dragState = DragState::MOTION_DRAGGING;
+    //         break;
+    //     default:
+    //         dragState = DragState::ERROR;
+    //         LOGW("unknow msdp drag state: %d", state);
+    //         break;
+    // }
+    // return ret;
+    return 1;
 }
 
 Msdp::DeviceStatus::DragBehavior TranslateDragBehavior(OHOS::Ace::DragBehavior dragBehavior)

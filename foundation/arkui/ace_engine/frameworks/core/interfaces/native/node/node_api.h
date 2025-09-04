@@ -25,7 +25,7 @@ extern "C" {
 #endif
 
 const struct ArkUINodeModifiers* GetArkUINodeModifiers(void);
-
+ArkUIAnyAPI* GetArkUIAnyFullNodeAPI(int version);
 // use internal, not for export.
 const struct ArkUIFullNodeAPI* GetArkUIFullNodeAPI(void);
 const struct CJUINodeModifiers* GetCJUINodeModifiers(void);

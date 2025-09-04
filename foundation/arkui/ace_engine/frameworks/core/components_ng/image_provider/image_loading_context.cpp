@@ -39,36 +39,36 @@ namespace OHOS::Ace::NG {
 namespace {
 RefPtr<ImageData> QueryDataFromCache(const ImageSourceInfo& src, bool& dataHit)
 {
-    ACE_FUNCTION_TRACE();
-#ifndef USE_ROSEN_DRAWING
-    auto cachedData = ImageLoader::QueryImageDataFromImageCache(src);
-    if (cachedData) {
-        dataHit = true;
-        return NG::ImageData::MakeFromDataWrapper(&cachedData);
-    }
-    auto skData = ImageLoader::LoadDataFromCachedFile(src.GetSrc());
-    if (skData) {
-        sk_sp<SkData> data = SkData::MakeWithCopy(skData->data(), skData->size());
+//     ACE_FUNCTION_TRACE();
+// #ifndef USE_ROSEN_DRAWING
+//     auto cachedData = ImageLoader::QueryImageDataFromImageCache(src);
+//     if (cachedData) {
+//         dataHit = true;
+//         return NG::ImageData::MakeFromDataWrapper(&cachedData);
+//     }
+//     auto skData = ImageLoader::LoadDataFromCachedFile(src.GetSrc());
+//     if (skData) {
+//         sk_sp<SkData> data = SkData::MakeWithCopy(skData->data(), skData->size());
 
-        return NG::ImageData::MakeFromDataWrapper(&data);
-    }
-#else
-    std::shared_ptr<RSData> rsData = nullptr;
-    rsData = ImageLoader::QueryImageDataFromImageCache(src);
-    if (rsData) {
-        TAG_LOGD(AceLogTag::ACE_IMAGE, "%{private}s hit the memory Cache.", src.GetSrc().c_str());
-        dataHit = true;
-        return AceType::MakeRefPtr<NG::DrawingImageData>(rsData);
-    }
-    auto drawingData = ImageLoader::LoadDataFromCachedFile(src.GetSrc());
-    if (drawingData) {
-        TAG_LOGD(AceLogTag::ACE_IMAGE, "%{private}s hit the disk Cache, and the data size is %{public}d.",
-            src.GetSrc().c_str(), static_cast<int32_t>(drawingData->GetSize()));
-        auto data = std::make_shared<RSData>();
-        data->BuildWithCopy(drawingData->GetData(), drawingData->GetSize());
-        return AceType::MakeRefPtr<NG::DrawingImageData>(data);
-    }
-#endif
+//         return NG::ImageData::MakeFromDataWrapper(&data);
+//     }
+// #else
+//     std::shared_ptr<RSData> rsData = nullptr;
+//     rsData = ImageLoader::QueryImageDataFromImageCache(src);
+//     if (rsData) {
+//         TAG_LOGD(AceLogTag::ACE_IMAGE, "%{private}s hit the memory Cache.", src.GetSrc().c_str());
+//         dataHit = true;
+//         return AceType::MakeRefPtr<NG::DrawingImageData>(rsData);
+//     }
+//     auto drawingData = ImageLoader::LoadDataFromCachedFile(src.GetSrc());
+//     if (drawingData) {
+//         TAG_LOGD(AceLogTag::ACE_IMAGE, "%{private}s hit the disk Cache, and the data size is %{public}d.",
+//             src.GetSrc().c_str(), static_cast<int32_t>(drawingData->GetSize()));
+//         auto data = std::make_shared<RSData>();
+//         data->BuildWithCopy(drawingData->GetData(), drawingData->GetSize());
+//         return AceType::MakeRefPtr<NG::DrawingImageData>(data);
+//     }
+// #endif
     return nullptr;
 }
 } // namespace
@@ -169,26 +169,26 @@ void ImageLoadingContext::SetOnProgressCallback(
 
 void ImageLoadingContext::OnDataLoading()
 {
-    auto obj = ImageProvider::QueryImageObjectFromCache(src_);
-    if (obj) {
-        TAG_LOGD(AceLogTag::ACE_IMAGE, "%{private}s hit cache, not need create object", src_.GetSrc().c_str());
-        DataReadyCallback(obj);
-        return;
-    }
-    if (Downloadable()) {
-        if (syncLoad_) {
-            DownloadImage();
-        } else {
-            auto task = [weak = AceType::WeakClaim(this)]() {
-                auto ctx = weak.Upgrade();
-                CHECK_NULL_VOID(ctx);
-                ctx->DownloadImage();
-            };
-            NG::ImageUtils::PostToBg(task, "ArkUIImageDownload");
-        }
-        return;
-    }
-    ImageProvider::CreateImageObject(src_, WeakClaim(this), syncLoad_);
+    // auto obj = ImageProvider::QueryImageObjectFromCache(src_);
+    // if (obj) {
+    //     TAG_LOGD(AceLogTag::ACE_IMAGE, "%{private}s hit cache, not need create object", src_.GetSrc().c_str());
+    //     DataReadyCallback(obj);
+    //     return;
+    // }
+    // if (Downloadable()) {
+    //     if (syncLoad_) {
+    //         DownloadImage();
+    //     } else {
+    //         auto task = [weak = AceType::WeakClaim(this)]() {
+    //             auto ctx = weak.Upgrade();
+    //             CHECK_NULL_VOID(ctx);
+    //             ctx->DownloadImage();
+    //         };
+    //         NG::ImageUtils::PostToBg(task, "ArkUIImageDownload");
+    //     }
+    //     return;
+    // }
+    // ImageProvider::CreateImageObject(src_, WeakClaim(this), syncLoad_);
 }
 
 bool ImageLoadingContext::NotifyReadyIfCacheHit()
@@ -232,42 +232,42 @@ void ImageLoadingContext::DownloadImage()
 
 void ImageLoadingContext::PerformDownload()
 {
-    ACE_SCOPED_TRACE("PerformDownload %s", src_.GetSrc().c_str());
-    DownloadCallback downloadCallback;
-    downloadCallback.successCallback = [weak = AceType::WeakClaim(this)](
-                                           const std::string&& imageData, bool async, int32_t instanceId) {
-        ContainerScope scope(instanceId);
-        auto callback = [weak = weak, data = std::move(imageData)]() {
-            auto ctx = weak.Upgrade();
-            CHECK_NULL_VOID(ctx);
-            ctx->DownloadImageSuccess(data);
-        };
-        async ? NG::ImageUtils::PostToUI(callback, "ArkUIImageDownloadSuccess") : callback();
-    };
-    downloadCallback.failCallback = [weak = AceType::WeakClaim(this)](
-                                        std::string errorMessage, bool async, int32_t instanceId) {
-        ContainerScope scope(instanceId);
-        auto callback = [weak = weak, errorMessage = errorMessage]() {
-            auto ctx = weak.Upgrade();
-            CHECK_NULL_VOID(ctx);
-            ctx->DownloadImageFailed(errorMessage);
-        };
-        async ? NG::ImageUtils::PostToUI(callback, "ArkUIImageDownloadFailed") : callback();
-    };
-    downloadCallback.cancelCallback = downloadCallback.failCallback;
-    if (onProgressCallback_) {
-        downloadCallback.onProgressCallback = [weak = AceType::WeakClaim(this)](
-                                                  uint32_t dlTotal, uint32_t dlNow, bool async, int32_t instanceId) {
-            ContainerScope scope(instanceId);
-            auto callback = [weak = weak, dlTotal = dlTotal, dlNow = dlNow]() {
-                auto ctx = weak.Upgrade();
-                CHECK_NULL_VOID(ctx);
-                ctx->DownloadOnProgress(dlNow, dlTotal);
-            };
-            async ? NG::ImageUtils::PostToUI(callback, "ArkUIImageDownloadOnProcess") : callback();
-        };
-    }
-    NetworkImageLoader::DownloadImage(std::move(downloadCallback), src_.GetSrc(), syncLoad_, nodeId_);
+    // ACE_SCOPED_TRACE("PerformDownload %s", src_.GetSrc().c_str());
+    // DownloadCallback downloadCallback;
+    // downloadCallback.successCallback = [weak = AceType::WeakClaim(this)](
+    //                                        const std::string&& imageData, bool async, int32_t instanceId) {
+    //     ContainerScope scope(instanceId);
+    //     auto callback = [weak = weak, data = std::move(imageData)]() {
+    //         auto ctx = weak.Upgrade();
+    //         CHECK_NULL_VOID(ctx);
+    //         ctx->DownloadImageSuccess(data);
+    //     };
+    //     async ? NG::ImageUtils::PostToUI(callback, "ArkUIImageDownloadSuccess") : callback();
+    // };
+    // downloadCallback.failCallback = [weak = AceType::WeakClaim(this)](
+    //                                     std::string errorMessage, bool async, int32_t instanceId) {
+    //     ContainerScope scope(instanceId);
+    //     auto callback = [weak = weak, errorMessage = errorMessage]() {
+    //         auto ctx = weak.Upgrade();
+    //         CHECK_NULL_VOID(ctx);
+    //         ctx->DownloadImageFailed(errorMessage);
+    //     };
+    //     async ? NG::ImageUtils::PostToUI(callback, "ArkUIImageDownloadFailed") : callback();
+    // };
+    // downloadCallback.cancelCallback = downloadCallback.failCallback;
+    // if (onProgressCallback_) {
+    //     downloadCallback.onProgressCallback = [weak = AceType::WeakClaim(this)](
+    //                                               uint32_t dlTotal, uint32_t dlNow, bool async, int32_t instanceId) {
+    //         ContainerScope scope(instanceId);
+    //         auto callback = [weak = weak, dlTotal = dlTotal, dlNow = dlNow]() {
+    //             auto ctx = weak.Upgrade();
+    //             CHECK_NULL_VOID(ctx);
+    //             ctx->DownloadOnProgress(dlNow, dlTotal);
+    //         };
+    //         async ? NG::ImageUtils::PostToUI(callback, "ArkUIImageDownloadOnProcess") : callback();
+    //     };
+    // }
+    // NetworkImageLoader::DownloadImage(std::move(downloadCallback), src_.GetSrc(), syncLoad_, nodeId_);
 }
 
 void ImageLoadingContext::CacheDownloadedImage()

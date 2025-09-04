@@ -265,9 +265,10 @@ RefPtr<Ace::PixelMap> TLVUtil::ReadPixelMap(std::vector<uint8_t>& buff, int32_t&
         return nullptr;
     }
     std::vector<uint8_t> pixelMapSubVec(buff.begin() + cursor, buff.begin() + cursor + pixelMapLength);
-    RefPtr<Ace::PixelMap> p = Ace::PixelMap::DecodeTlv(pixelMapSubVec);
+    // RefPtr<Ace::PixelMap> p = Ace::PixelMap::DecodeTlv(pixelMapSubVec);
     cursor += pixelMapLength;
-    return p;
+    // return p;
+    return nullptr;
 }
 
 void TLVUtil::WriteCalcDimension(std::vector<uint8_t>& buff, CalcDimension& value)

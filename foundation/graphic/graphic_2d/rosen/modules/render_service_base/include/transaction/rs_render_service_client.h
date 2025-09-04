@@ -36,6 +36,14 @@
 #include "variable_frame_rate/rs_variable_frame_rate.h"
 #include "vsync_receiver.h"
 #include "rs_hgm_config_data.h"
+#include "ipc_callbacks/rs_surface_buffer_callback.h"
+#include "screen_manager/rs_screen_capability.h"
+#include "screen_manager/rs_screen_data.h"
+#include "screen_manager/rs_screen_hdr_capability.h"
+#include "screen_manager/rs_screen_mode_info.h"
+#include "screen_manager/screen_types.h"
+#include "screen_manager/rs_virtual_screen_resolution.h"
+#include "memory/rs_memory_graphic.h"
 
 namespace OHOS {
 namespace Rosen {
@@ -63,6 +71,14 @@ public:
     SurfaceCaptureCallback() {}
     virtual ~SurfaceCaptureCallback() {}
     virtual void OnSurfaceCapture(std::shared_ptr<Media::PixelMap> pixelmap) = 0;
+};
+
+class SurfaceBufferCallback {
+public:
+    SurfaceBufferCallback() = default;
+    virtual ~SurfaceBufferCallback() noexcept = default;
+    virtual void OnFinish(const FinishCallbackRet& ret) = 0;
+    virtual void OnAfterAcquireBuffer(const AfterAcquireBufferRet& ret) = 0;
 };
 
 class RSB_EXPORT RSRenderServiceClient {

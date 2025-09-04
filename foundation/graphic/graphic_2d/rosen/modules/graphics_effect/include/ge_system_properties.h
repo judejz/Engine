@@ -21,9 +21,9 @@
 #include <vector>
 
 #ifdef GE_OHOS
-#include <parameter.h>
-#include <parameters.h>
-#include "param/sys_param.h"
+// #include <parameter.h>
+// #include <parameters.h>
+// #include "param/sys_param.h"
 #include "utils/system_properties.h"
 #endif
 

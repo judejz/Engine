@@ -90,10 +90,11 @@ RSSurfaceNode::SharedPtr RSSurfaceNode::Create(
             config.id, config.name, static_cast<uint8_t>(config.nodeType), config.bundleName, config.surfaceWindowType);
         transactionProxy->AddCommand(command, isWindow);
     } else {
-        if (!node->CreateNodeAndSurface(config, surfaceNodeConfig.surfaceId)) {
-            ROSEN_LOGE("RSSurfaceNode::Create, create node and surface failed");
-            return nullptr;
-        }
+        // if (!node->CreateNodeAndSurface(config, surfaceNodeConfig.surfaceId)) {
+        //     ROSEN_LOGE("RSSurfaceNode::Create, create node and surface failed");
+        //     return nullptr;
+        // }
+        return nullptr;
     }
 
     node->SetClipToFrame(true);
@@ -464,27 +465,28 @@ RSNode::SharedPtr RSSurfaceNode::UnmarshallingAsProxyNode(Parcel& parcel)
 
 bool RSSurfaceNode::CreateNodeAndSurface(const RSSurfaceRenderNodeConfig& config, SurfaceId surfaceId)
 {
-    if (surfaceId == 0) {
-        surface_ = RSRenderServiceClient::CreateRenderServiceClient()->CreateNodeAndSurface(config);
-    } else {
-#ifndef ROSEN_CROSS_PLATFORM
-        sptr<Surface> surface = SurfaceUtils::GetInstance()->GetSurface(surfaceId);
-        if (surface == nullptr) {
-            ROSEN_LOGE("RSSurfaceNode::CreateNodeAndSurface nodeId is %{public}" PRIu64
-                       " cannot find surface by surfaceId %{public}" PRIu64 "",
-                GetId(), surfaceId);
-            return false;
-        }
-        surface_ = std::static_pointer_cast<RSRenderServiceClient>(RSIRenderClient::CreateRenderServiceClient())
-                       ->CreateRSSurface(surface);
-        if (surface_ == nullptr) {
-            ROSEN_LOGE(
-                "RSSurfaceNode::CreateNodeAndSurface nodeId is %{public}" PRIu64 " creat RSSurface fail", GetId());
-            return false;
-        }
-#endif
-    }
-    return (surface_ != nullptr);
+//     if (surfaceId == 0) {
+//         surface_ = RSRenderServiceClient::CreateRenderServiceClient()->CreateNodeAndSurface(config);
+//     } else {
+// #ifndef ROSEN_CROSS_PLATFORM
+//         sptr<Surface> surface = SurfaceUtils::GetInstance()->GetSurface(surfaceId);
+//         if (surface == nullptr) {
+//             ROSEN_LOGE("RSSurfaceNode::CreateNodeAndSurface nodeId is %{public}" PRIu64
+//                        " cannot find surface by surfaceId %{public}" PRIu64 "",
+//                 GetId(), surfaceId);
+//             return false;
+//         }
+//         surface_ = std::static_pointer_cast<RSRenderServiceClient>(RSIRenderClient::CreateRenderServiceClient())
+//                        ->CreateRSSurface(surface);
+//         if (surface_ == nullptr) {
+//             ROSEN_LOGE(
+//                 "RSSurfaceNode::CreateNodeAndSurface nodeId is %{public}" PRIu64 " creat RSSurface fail", GetId());
+//             return false;
+//         }
+// #endif
+//     }
+//     return (surface_ != nullptr);
+    return true;
 }
 
 #ifndef ROSEN_CROSS_PLATFORM

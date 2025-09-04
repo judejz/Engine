@@ -318,28 +318,28 @@ RefPtr<NG::CustomSpanItem> SpanString::MakeCustomSpanItem(const RefPtr<CustomSpa
 
 void SpanString::ChangeStartAndEndToCorrectNum(int32_t& start, int32_t& end)
 {
-    auto text = GetWideString();
-    TextEmojiSubStringRange range = TextEmojiProcessor::CalSubWstringRange(start, end - start, text, true);
-    int startIndex = range.startIndex;
-    int endIndex = range.endIndex;
+    // auto text = GetWideString();
+    // TextEmojiSubStringRange range = TextEmojiProcessor::CalSubWstringRange(start, end - start, text, true);
+    // int startIndex = range.startIndex;
+    // int endIndex = range.endIndex;
 
-    if (start == startIndex) {
-        ChangeStartToCorrectNum(start);
-    } else {
-        LOGI("SpanString: Get Emoji, Change Start %{public}d to %{public}d", start, startIndex);
-        start = startIndex;
-    }
+    // if (start == startIndex) {
+    //     ChangeStartToCorrectNum(start);
+    // } else {
+    //     LOGI("SpanString: Get Emoji, Change Start %{public}d to %{public}d", start, startIndex);
+    //     start = startIndex;
+    // }
 
-    if (end == endIndex) {
-        ChangeEndToCorrectNum(end);
-    } else {
-        LOGI("SpanString: Get Emoji, Change End %{public}d to %{public}d", end, endIndex);
-        end = endIndex;
-    }
+    // if (end == endIndex) {
+    //     ChangeEndToCorrectNum(end);
+    // } else {
+    //     LOGI("SpanString: Get Emoji, Change End %{public}d to %{public}d", end, endIndex);
+    //     end = endIndex;
+    // }
 
-    if (end < start) {
-        std::swap(start, end);
-    }
+    // if (end < start) {
+    //     std::swap(start, end);
+    // }
 }
 
 void SpanString::ChangeStartToCorrectNum(int32_t& start)

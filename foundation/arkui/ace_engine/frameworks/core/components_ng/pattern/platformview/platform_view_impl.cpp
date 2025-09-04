@@ -114,19 +114,19 @@ void PlatformViewImpl::RegisterPlatformViewReadyEvent(PlatformViewReadyEvent&& p
 
 void PlatformViewImpl::SetRenderSurface(const RefPtr<RenderSurface>& renderSurface)
 {
-    renderSurface_ = renderSurface;
-    auto surfaceImpl = AceType::DynamicCast<RenderTextureImpl>(renderSurface);
-    surfaceImpl->SetExtSurfaceCallback(AceType::Claim(this));
+    // renderSurface_ = renderSurface;
+    // auto surfaceImpl = AceType::DynamicCast<RenderTextureImpl>(renderSurface);
+    // surfaceImpl->SetExtSurfaceCallback(AceType::Claim(this));
 }
 
 int32_t PlatformViewImpl::SetSurface()
 {
-    CHECK_NULL_RETURN(platformViewDelegate_, -1);
-    auto renderSurface = renderSurface_.Upgrade();
-    CHECK_NULL_RETURN(renderSurface, -1);
-    auto textureImpl = AceType::DynamicCast<RenderTextureImpl>(renderSurface);
-    CHECK_NULL_RETURN(textureImpl, -1);
-    platformViewDelegate_->RegisterPlatformViewTexture(textureImpl->GetTextureId(), id_);
+    // CHECK_NULL_RETURN(platformViewDelegate_, -1);
+    // auto renderSurface = renderSurface_.Upgrade();
+    // CHECK_NULL_RETURN(renderSurface, -1);
+    // auto textureImpl = AceType::DynamicCast<RenderTextureImpl>(renderSurface);
+    // CHECK_NULL_RETURN(textureImpl, -1);
+    // platformViewDelegate_->RegisterPlatformViewTexture(textureImpl->GetTextureId(), id_);
     return 0;
 }
 

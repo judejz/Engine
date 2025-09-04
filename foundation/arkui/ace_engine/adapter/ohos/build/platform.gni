@@ -16,6 +16,25 @@ import("//foundation/arkui/ace_engine/build/ace_controller.gni")
 
 platforms = []
 
+if (target_os == "ohos") {
+  ohos_platform = {
+    name = "ohos"
+    cross_platform_support = true
+    config = {
+      import("config.gni")
+    }
+  }
+  ohos_platform_ng = {
+    name = "ohos_ng"
+    config = {
+      import("config_ng.gni")
+    }
+  }
+
+  platforms += [ ohos_platform ]
+  platforms += [ ohos_platform_ng ]
+}
+
 is_ohos_standard_system = false
 if (is_ohos_standard_system) {
   ohos_platform = {

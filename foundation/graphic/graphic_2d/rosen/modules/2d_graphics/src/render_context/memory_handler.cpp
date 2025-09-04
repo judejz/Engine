@@ -23,11 +23,11 @@ namespace Rosen {
 void MemoryHandler::ConfigureContext(Drawing::GPUContextOptions* context, const char* identity, const size_t size,
     const std::string& cacheFilePath, bool isUni)
 {
-    context->SetAllowPathMaskCaching(true);
-    auto& cache = ShaderCache::Instance();
-    cache.SetFilePath(cacheFilePath);
-    cache.InitShaderCache(identity, size, isUni);
-    context->SetPersistentCache(&cache);
+    // context->SetAllowPathMaskCaching(true);
+    // auto& cache = ShaderCache::Instance();
+    // cache.SetFilePath(cacheFilePath);
+    // cache.InitShaderCache(identity, size, isUni);
+    // context->SetPersistentCache(&cache);
 }
 
 void MemoryHandler::ClearRedundantResources(Drawing::GPUContext* gpuContext)
@@ -42,22 +42,23 @@ void MemoryHandler::ClearRedundantResources(Drawing::GPUContext* gpuContext)
 
 std::string MemoryHandler::QuerryShader()
 {
-    const auto& cache = ShaderCache::Instance();
-    if (!cache.IfInitialized()) {
-        LOGD("ShaderCache is not intialized.");
-    }
-    size_t shaderRam = cache.QuerryShaderSize();
-    size_t shaderNum = cache.QuerryShaderNum();
-    std::string ramString = "ShaderCache RAM used:" + std::to_string(shaderRam / 1024) + " kB\n";
-    ramString += "ShaderCache num is: " + std::to_string(shaderNum);
-    return ramString;
+    // const auto& cache = ShaderCache::Instance();
+    // if (!cache.IfInitialized()) {
+    //     LOGD("ShaderCache is not intialized.");
+    // }
+    // size_t shaderRam = cache.QuerryShaderSize();
+    // size_t shaderNum = cache.QuerryShaderNum();
+    // std::string ramString = "ShaderCache RAM used:" + std::to_string(shaderRam / 1024) + " kB\n";
+    // ramString += "ShaderCache num is: " + std::to_string(shaderNum);
+    // return ramString;
+    return "";
 }
 
 std::string MemoryHandler::ClearShader()
 {
-    const auto& cache = ShaderCache::Instance();
-    LOGD("All shaders are cleaned");
-    cache.CleanAllShaders();
+    // const auto& cache = ShaderCache::Instance();
+    // LOGD("All shaders are cleaned");
+    // cache.CleanAllShaders();
     return "All shaders are cleaned, RAM freed: 0";
 }
 } // namespace Rosen

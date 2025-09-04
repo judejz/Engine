@@ -83,82 +83,82 @@ struct SurfaceBufferNode {
 #endif
 RosenRenderSurface::~RosenRenderSurface()
 {
-    if (SystemProperties::GetExtSurfaceEnabled() && surfaceDelegate_) {
-        surfaceDelegate_->ReleaseSurface();
-        return;
-    }
-    if (nativeWindow_) {
-        DestoryNativeWindow(nativeWindow_);
-        nativeWindow_ = nullptr;
-    }
-    UnregisterSurface();
-    if (isTexture_) {
-        Rosen::RSInterfaces::GetInstance().UnregisterSurfaceBufferCallback(getpid(), GetUniqueIdNum());
-        std::lock_guard<std::mutex> lock(surfaceNodeMutex_);
-        while (!availableBuffers_.empty()) {
-            auto surfaceNode = availableBuffers_.front();
-            availableBuffers_.pop();
-            if (surfaceNode) {
-                consumerSurface_->ReleaseBuffer(surfaceNode->buffer_, SyncFence::INVALID_FENCE);
-            }
-        }
-        auto iter = availableBufferList_.begin();
-        while (iter != availableBufferList_.end()) {
-            auto surfaceNode = *iter;
-            if (surfaceNode) {
-                consumerSurface_->ReleaseBuffer(surfaceNode->buffer_, SyncFence::INVALID_FENCE);
-            }
-            iter = availableBufferList_.erase(iter);
-        }
-    }
+    // if (SystemProperties::GetExtSurfaceEnabled() && surfaceDelegate_) {
+    //     surfaceDelegate_->ReleaseSurface();
+    //     return;
+    // }
+    // if (nativeWindow_) {
+    //     DestoryNativeWindow(nativeWindow_);
+    //     nativeWindow_ = nullptr;
+    // }
+    // UnregisterSurface();
+    // if (isTexture_) {
+    //     Rosen::RSInterfaces::GetInstance().UnregisterSurfaceBufferCallback(getpid(), GetUniqueIdNum());
+    //     std::lock_guard<std::mutex> lock(surfaceNodeMutex_);
+    //     while (!availableBuffers_.empty()) {
+    //         auto surfaceNode = availableBuffers_.front();
+    //         availableBuffers_.pop();
+    //         if (surfaceNode) {
+    //             consumerSurface_->ReleaseBuffer(surfaceNode->buffer_, SyncFence::INVALID_FENCE);
+    //         }
+    //     }
+    //     auto iter = availableBufferList_.begin();
+    //     while (iter != availableBufferList_.end()) {
+    //         auto surfaceNode = *iter;
+    //         if (surfaceNode) {
+    //             consumerSurface_->ReleaseBuffer(surfaceNode->buffer_, SyncFence::INVALID_FENCE);
+    //         }
+    //         iter = availableBufferList_.erase(iter);
+    //     }
+    // }
 }
 
 void RosenRenderSurface::InitSurface()
 {
-    auto renderContext = renderContext_.Upgrade();
-    if (!renderContext && SystemProperties::GetExtSurfaceEnabled()) {
-        auto context = PipelineContext::GetCurrentContext();
-        CHECK_NULL_VOID(context);
-        auto windowId = context->GetWindowId();
-        surfaceDelegate_ = new OHOS::SurfaceDelegate(windowId);
-        surfaceDelegate_->CreateSurface();
-        if (extSurfaceCallbackInterface_) {
-            surfaceDelegate_->AddSurfaceCallback(new ExtSurfaceCallback(extSurfaceCallbackInterface_));
-        } else {
-            surfaceDelegate_->SetBounds(0, 0, EXT_SURFACE_DEFAULT_SIZE, EXT_SURFACE_DEFAULT_SIZE);
-        }
-        producerSurface_ = surfaceDelegate_->GetSurface();
-    } else {
-        CHECK_NULL_VOID(renderContext);
-        auto rosenRenderContext = AceType::DynamicCast<NG::RosenRenderContext>(renderContext);
-        CHECK_NULL_VOID(rosenRenderContext);
-        auto rsNode = rosenRenderContext->GetRSNode();
-        CHECK_NULL_VOID(rsNode);
-        if (isTexture_) {
-            rsNode->SetFrameGravity(OHOS::Rosen::Gravity::RESIZE);
-            consumerSurface_ = IConsumerSurface::Create();
-            if (consumerSurface_ == nullptr) {
-                return;
-            }
-            sptr<IBufferProducer> producer = consumerSurface_->GetProducer();
-            if (producer == nullptr) {
-                return;
-            }
-            producerSurface_ = Surface::CreateSurfaceAsProducer(producer);
-            if (producerSurface_ == nullptr) {
-                return;
-            }
-            if (drawBufferListener_ == nullptr) {
-                drawBufferListener_ = new DrawBufferListener(WeakClaim(this));
-            }
-            consumerSurface_->RegisterConsumerListener(drawBufferListener_);
-        } else {
-            auto surfaceNode = OHOS::Rosen::RSBaseNode::ReinterpretCast<OHOS::Rosen::RSSurfaceNode>(rsNode);
-            CHECK_NULL_VOID(surfaceNode);
-            producerSurface_ = surfaceNode->GetSurface();
-        }
-    }
-    RegisterSurface();
+    // auto renderContext = renderContext_.Upgrade();
+    // if (!renderContext && SystemProperties::GetExtSurfaceEnabled()) {
+    //     auto context = PipelineContext::GetCurrentContext();
+    //     CHECK_NULL_VOID(context);
+    //     auto windowId = context->GetWindowId();
+    //     surfaceDelegate_ = new OHOS::SurfaceDelegate(windowId);
+    //     surfaceDelegate_->CreateSurface();
+    //     if (extSurfaceCallbackInterface_) {
+    //         surfaceDelegate_->AddSurfaceCallback(new ExtSurfaceCallback(extSurfaceCallbackInterface_));
+    //     } else {
+    //         surfaceDelegate_->SetBounds(0, 0, EXT_SURFACE_DEFAULT_SIZE, EXT_SURFACE_DEFAULT_SIZE);
+    //     }
+    //     producerSurface_ = surfaceDelegate_->GetSurface();
+    // } else {
+    //     CHECK_NULL_VOID(renderContext);
+    //     auto rosenRenderContext = AceType::DynamicCast<NG::RosenRenderContext>(renderContext);
+    //     CHECK_NULL_VOID(rosenRenderContext);
+    //     auto rsNode = rosenRenderContext->GetRSNode();
+    //     CHECK_NULL_VOID(rsNode);
+    //     if (isTexture_) {
+    //         rsNode->SetFrameGravity(OHOS::Rosen::Gravity::RESIZE);
+    //         consumerSurface_ = IConsumerSurface::Create();
+    //         if (consumerSurface_ == nullptr) {
+    //             return;
+    //         }
+    //         sptr<IBufferProducer> producer = consumerSurface_->GetProducer();
+    //         if (producer == nullptr) {
+    //             return;
+    //         }
+    //         producerSurface_ = Surface::CreateSurfaceAsProducer(producer);
+    //         if (producerSurface_ == nullptr) {
+    //             return;
+    //         }
+    //         if (drawBufferListener_ == nullptr) {
+    //             drawBufferListener_ = new DrawBufferListener(WeakClaim(this));
+    //         }
+    //         consumerSurface_->RegisterConsumerListener(drawBufferListener_);
+    //     } else {
+    //         auto surfaceNode = OHOS::Rosen::RSBaseNode::ReinterpretCast<OHOS::Rosen::RSSurfaceNode>(rsNode);
+    //         CHECK_NULL_VOID(surfaceNode);
+    //         producerSurface_ = surfaceNode->GetSurface();
+    //     }
+    // }
+    // RegisterSurface();
 }
 
 void RosenRenderSurface::Connect() const
@@ -175,24 +175,24 @@ void RosenRenderSurface::Disconnect() const
 
 void RosenRenderSurface::RegisterSurface() const
 {
-    CHECK_NULL_VOID(producerSurface_);
-    auto* surfaceUtils = SurfaceUtils::GetInstance();
-    CHECK_NULL_VOID(surfaceUtils);
-    auto ret = surfaceUtils->Add(producerSurface_->GetUniqueId(), producerSurface_);
-    if (ret != SurfaceError::SURFACE_ERROR_OK) {
-        LOGE("add surface error: %{public}d", ret);
-    }
+    // CHECK_NULL_VOID(producerSurface_);
+    // auto* surfaceUtils = SurfaceUtils::GetInstance();
+    // CHECK_NULL_VOID(surfaceUtils);
+    // auto ret = surfaceUtils->Add(producerSurface_->GetUniqueId(), producerSurface_);
+    // if (ret != SurfaceError::SURFACE_ERROR_OK) {
+    //     LOGE("add surface error: %{public}d", ret);
+    // }
 }
 
 void RosenRenderSurface::UnregisterSurface() const
 {
-    CHECK_NULL_VOID(producerSurface_);
-    auto* surfaceUtils = SurfaceUtils::GetInstance();
-    CHECK_NULL_VOID(surfaceUtils);
-    auto ret = surfaceUtils->Remove(producerSurface_->GetUniqueId());
-    if (ret != SurfaceError::SURFACE_ERROR_OK) {
-        LOGE("remove surface error: %{public}d", ret);
-    }
+    // CHECK_NULL_VOID(producerSurface_);
+    // auto* surfaceUtils = SurfaceUtils::GetInstance();
+    // CHECK_NULL_VOID(surfaceUtils);
+    // auto ret = surfaceUtils->Remove(producerSurface_->GetUniqueId());
+    // if (ret != SurfaceError::SURFACE_ERROR_OK) {
+    //     LOGE("remove surface error: %{public}d", ret);
+    // }
 }
 
 void RosenRenderSurface::UpdateSurfaceConfig()
@@ -227,13 +227,13 @@ bool RosenRenderSurface::IsSurfaceValid() const
 
 void RosenRenderSurface::CreateNativeWindow()
 {
-    nativeWindow_ = CreateNativeWindowFromSurface(&producerSurface_);
+    // nativeWindow_ = CreateNativeWindowFromSurface(&producerSurface_);
 }
 
 void RosenRenderSurface::AdjustNativeWindowSize(uint32_t width, uint32_t height)
 {
-    CHECK_NULL_VOID(nativeWindow_);
-    NativeWindowHandleOpt(nativeWindow_, SET_BUFFER_GEOMETRY, width, height);
+    // CHECK_NULL_VOID(nativeWindow_);
+    // NativeWindowHandleOpt(nativeWindow_, SET_BUFFER_GEOMETRY, width, height);
 }
 
 void RosenRenderSurface::UpdateSurfaceSizeInUserData(uint32_t width, uint32_t height)
@@ -261,9 +261,9 @@ uint64_t RosenRenderSurface::GetUniqueIdNum() const
 
 void RosenRenderSurface::SetExtSurfaceBounds(int32_t left, int32_t top, int32_t width, int32_t height)
 {
-    if (SystemProperties::GetExtSurfaceEnabled() && surfaceDelegate_) {
-        surfaceDelegate_->SetBounds(left, top, width, height);
-    }
+    // if (SystemProperties::GetExtSurfaceEnabled() && surfaceDelegate_) {
+    //     surfaceDelegate_->SetBounds(left, top, width, height);
+    // }
 }
 
 void RosenRenderSurface::SetExtSurfaceCallback(const RefPtr<ExtSurfaceCallbackInterface>& extSurfaceCallback)
@@ -370,52 +370,52 @@ bool RosenRenderSurface::CompareBufferSize(
 
 void RosenRenderSurface::ConsumeWebBuffer()
 {
-#ifdef OHOS_PLATFORM
-    ContainerScope scope(instanceId_);
-    CHECK_NULL_VOID(consumerSurface_);
+// #ifdef OHOS_PLATFORM
+//     ContainerScope scope(instanceId_);
+//     CHECK_NULL_VOID(consumerSurface_);
 
-    sptr<SurfaceBuffer> surfaceBuffer = nullptr;
-    sptr<SyncFence> fence = SyncFence::INVALID_FENCE;
-    int64_t timestamp = 0;
-    OHOS::Rect damage;
+//     sptr<SurfaceBuffer> surfaceBuffer = nullptr;
+//     sptr<SyncFence> fence = SyncFence::INVALID_FENCE;
+//     int64_t timestamp = 0;
+//     OHOS::Rect damage;
 
-    SurfaceError surfaceErr = consumerSurface_->AcquireBuffer(surfaceBuffer, fence, timestamp, damage);
-    if (surfaceErr != SURFACE_ERROR_OK) {
-        LOGE("cannot acquire buffer error = %{public}d", surfaceErr);
-        return;
-    }
-    PostRenderOnlyTaskToUI();
+//     SurfaceError surfaceErr = consumerSurface_->AcquireBuffer(surfaceBuffer, fence, timestamp, damage);
+//     if (surfaceErr != SURFACE_ERROR_OK) {
+//         LOGE("cannot acquire buffer error = %{public}d", surfaceErr);
+//         return;
+//     }
+//     PostRenderOnlyTaskToUI();
 
-    int32_t bufferWidth = surfaceBuffer->GetSurfaceBufferWidth();
-    int32_t bufferHeight = surfaceBuffer->GetSurfaceBufferHeight();
-    if (axis_ == Axis::VERTICAL) {
-        if (webOffset_ >= 0 || bufferHeight < ADJUST_WEB_DRAW_LENGTH * 2 || bufferHeight >= DEFAULT_WEB_DRAW_LENGTH) {
-            orgin_.SetY(0);
-        } else {
-            int32_t stepStear = bufferHeight - ADJUST_WEB_DRAW_LENGTH * 2;
-            orgin_.SetY(stepStear * ADJUST_WEB_DRAW_LENGTH);
-        }
-    } else if (axis_ == Axis::HORIZONTAL) {
-        if (webOffset_ >= 0 || bufferWidth < ADJUST_WEB_DRAW_LENGTH * 2 || bufferWidth >= DEFAULT_WEB_DRAW_LENGTH) {
-            orgin_.SetX(0);
-        } else {
-            int32_t stepStear = bufferWidth - ADJUST_WEB_DRAW_LENGTH * 2;
-            orgin_.SetX(stepStear * ADJUST_WEB_DRAW_LENGTH);
-        }
-    }
-    LOGD("ConsumeWebBuffer x : %{public}f, y : %{public}f, width : %{public}d, height : %{public}d", orgin_.GetX(),
-        orgin_.GetY(), bufferWidth, bufferHeight);
-    std::shared_ptr<SurfaceBufferNode> surfaceNode = nullptr;
-    {
-        std::lock_guard<std::mutex> lock(surfaceNodeMutex_);
-        if (availableBuffers_.size() >= MAX_BUFFER_SIZE) {
-            surfaceNode = availableBuffers_.front();
-            availableBuffers_.pop();
-            consumerSurface_->ReleaseBuffer(surfaceNode->buffer_, SyncFence::INVALID_FENCE);
-        }
-        availableBuffers_.push(std::make_shared<SurfaceBufferNode>(surfaceBuffer, fence, orgin_));
-    }
-#endif
+//     int32_t bufferWidth = surfaceBuffer->GetSurfaceBufferWidth();
+//     int32_t bufferHeight = surfaceBuffer->GetSurfaceBufferHeight();
+//     if (axis_ == Axis::VERTICAL) {
+//         if (webOffset_ >= 0 || bufferHeight < ADJUST_WEB_DRAW_LENGTH * 2 || bufferHeight >= DEFAULT_WEB_DRAW_LENGTH) {
+//             orgin_.SetY(0);
+//         } else {
+//             int32_t stepStear = bufferHeight - ADJUST_WEB_DRAW_LENGTH * 2;
+//             orgin_.SetY(stepStear * ADJUST_WEB_DRAW_LENGTH);
+//         }
+//     } else if (axis_ == Axis::HORIZONTAL) {
+//         if (webOffset_ >= 0 || bufferWidth < ADJUST_WEB_DRAW_LENGTH * 2 || bufferWidth >= DEFAULT_WEB_DRAW_LENGTH) {
+//             orgin_.SetX(0);
+//         } else {
+//             int32_t stepStear = bufferWidth - ADJUST_WEB_DRAW_LENGTH * 2;
+//             orgin_.SetX(stepStear * ADJUST_WEB_DRAW_LENGTH);
+//         }
+//     }
+//     LOGD("ConsumeWebBuffer x : %{public}f, y : %{public}f, width : %{public}d, height : %{public}d", orgin_.GetX(),
+//         orgin_.GetY(), bufferWidth, bufferHeight);
+//     std::shared_ptr<SurfaceBufferNode> surfaceNode = nullptr;
+//     {
+//         std::lock_guard<std::mutex> lock(surfaceNodeMutex_);
+//         if (availableBuffers_.size() >= MAX_BUFFER_SIZE) {
+//             surfaceNode = availableBuffers_.front();
+//             availableBuffers_.pop();
+//             consumerSurface_->ReleaseBuffer(surfaceNode->buffer_, SyncFence::INVALID_FENCE);
+//         }
+//         availableBuffers_.push(std::make_shared<SurfaceBufferNode>(surfaceBuffer, fence, orgin_));
+//     }
+// #endif
 }
 
 void RosenRenderSurface::PostRenderOnlyTaskToUI()
@@ -441,62 +441,62 @@ void RosenRenderSurface::PostRenderOnlyTaskToUI()
 
 void RosenRenderSurface::ConsumeXComponentBuffer()
 {
-#ifdef OHOS_PLATFORM
-    ContainerScope scope(instanceId_);
-    CHECK_NULL_VOID(consumerSurface_);
+// #ifdef OHOS_PLATFORM
+//     ContainerScope scope(instanceId_);
+//     CHECK_NULL_VOID(consumerSurface_);
 
-    sptr<SurfaceBuffer> surfaceBuffer = nullptr;
-    sptr<SyncFence> fence = SyncFence::INVALID_FENCE;
-    int64_t timestamp = 0;
-    OHOS::Rect damage;
+//     sptr<SurfaceBuffer> surfaceBuffer = nullptr;
+//     sptr<SyncFence> fence = SyncFence::INVALID_FENCE;
+//     int64_t timestamp = 0;
+//     OHOS::Rect damage;
 
-    SurfaceError surfaceErr = consumerSurface_->AcquireBuffer(surfaceBuffer, fence, timestamp, damage);
-    if (surfaceErr != SURFACE_ERROR_OK || !surfaceBuffer) {
-        TAG_LOGW(AceLogTag::ACE_XCOMPONENT, "XComponent cannot acquire buffer error = %{public}d", surfaceErr);
-        return;
-    }
-    PostRenderOnlyTaskToUI();
-    auto surfaceNode = std::make_shared<SurfaceBufferNode>(surfaceBuffer, fence, orgin_);
-    CHECK_NULL_VOID(surfaceNode);
-    surfaceNode->bufferId_ = surfaceBuffer->GetSeqNum();
-    {
-        std::lock_guard<std::mutex> lock(surfaceNodeMutex_);
-        auto lastSurfaceNode = availableBufferList_.back();
-        if (lastSurfaceNode && lastSurfaceNode->sendTimes_ <= 0) {
-            ACE_SCOPED_TRACE("ReleaseXComponentBuffer[id:%u][sendTimes:%d]", lastSurfaceNode->bufferId_,
-                lastSurfaceNode->sendTimes_);
-            consumerSurface_->ReleaseBuffer(lastSurfaceNode->buffer_, SyncFence::INVALID_FENCE);
-            availableBufferList_.pop_back();
-        }
-        availableBufferList_.emplace_back(surfaceNode);
-    }
-    ACE_SCOPED_TRACE("ConsumeXComponentBuffer[id:%u][sendTimes:%d][size:%u]", surfaceNode->bufferId_,
-        surfaceNode->sendTimes_, static_cast<uint32_t>(availableBufferList_.size()));
-#endif
+//     SurfaceError surfaceErr = consumerSurface_->AcquireBuffer(surfaceBuffer, fence, timestamp, damage);
+//     if (surfaceErr != SURFACE_ERROR_OK || !surfaceBuffer) {
+//         TAG_LOGW(AceLogTag::ACE_XCOMPONENT, "XComponent cannot acquire buffer error = %{public}d", surfaceErr);
+//         return;
+//     }
+//     PostRenderOnlyTaskToUI();
+//     auto surfaceNode = std::make_shared<SurfaceBufferNode>(surfaceBuffer, fence, orgin_);
+//     CHECK_NULL_VOID(surfaceNode);
+//     surfaceNode->bufferId_ = surfaceBuffer->GetSeqNum();
+//     {
+//         std::lock_guard<std::mutex> lock(surfaceNodeMutex_);
+//         auto lastSurfaceNode = availableBufferList_.back();
+//         if (lastSurfaceNode && lastSurfaceNode->sendTimes_ <= 0) {
+//             ACE_SCOPED_TRACE("ReleaseXComponentBuffer[id:%u][sendTimes:%d]", lastSurfaceNode->bufferId_,
+//                 lastSurfaceNode->sendTimes_);
+//             consumerSurface_->ReleaseBuffer(lastSurfaceNode->buffer_, SyncFence::INVALID_FENCE);
+//             availableBufferList_.pop_back();
+//         }
+//         availableBufferList_.emplace_back(surfaceNode);
+//     }
+//     ACE_SCOPED_TRACE("ConsumeXComponentBuffer[id:%u][sendTimes:%d][size:%u]", surfaceNode->bufferId_,
+//         surfaceNode->sendTimes_, static_cast<uint32_t>(availableBufferList_.size()));
+// #endif
 }
 
 void RosenRenderSurface::ReleaseSurfaceBuffers()
 {
-#ifdef OHOS_PLATFORM
-    CHECK_NULL_VOID(producerSurface_);
-    producerSurface_->CleanCache();
-    CHECK_NULL_VOID(consumerSurface_);
-    {
-        std::lock_guard<std::mutex> lock(surfaceNodeMutex_);
-        if (!availableBufferList_.empty()) {
-            auto iter = availableBufferList_.begin();
-            auto lastIter = std::prev(availableBufferList_.end());
-            while (iter != lastIter) {
-                auto surfaceNode = *iter;
-                if (surfaceNode) {
-                    consumerSurface_->ReleaseBuffer(surfaceNode->buffer_, SyncFence::INVALID_FENCE);
-                }
-                iter = availableBufferList_.erase(iter);
-            }
-        }
-    }
-    consumerSurface_->CleanCache();
-#endif
+// #ifdef OHOS_PLATFORM
+//     CHECK_NULL_VOID(producerSurface_);
+//     producerSurface_->CleanCache();
+//     CHECK_NULL_VOID(consumerSurface_);
+//     {
+//         std::lock_guard<std::mutex> lock(surfaceNodeMutex_);
+//         if (!availableBufferList_.empty()) {
+//             auto iter = availableBufferList_.begin();
+//             auto lastIter = std::prev(availableBufferList_.end());
+//             while (iter != lastIter) {
+//                 auto surfaceNode = *iter;
+//                 if (surfaceNode) {
+//                     consumerSurface_->ReleaseBuffer(surfaceNode->buffer_, SyncFence::INVALID_FENCE);
+//                 }
+//                 iter = availableBufferList_.erase(iter);
+//             }
+//         }
+//     }
+//     consumerSurface_->CleanCache();
+// #endif
 }
 
 void RosenRenderSurface::DrawBufferForXComponent(
@@ -544,38 +544,38 @@ void RosenRenderSurface::DrawBufferForXComponent(
 void RosenRenderSurface::RegisterBufferCallback()
 {
 #ifdef OHOS_PLATFORM
-    CHECK_EQUAL_VOID(isTexture_, false);
-    auto pid = getpid();
-    auto uid = GetUniqueIdNum();
-    if (!bufferCallback_) {
-        bufferCallback_ = std::make_shared<XComponentSurfaceBufferCallback>(WeakClaim(this));
-    }
-    Rosen::RSInterfaces::GetInstance().RegisterSurfaceBufferCallback(pid, uid, bufferCallback_);
+    // CHECK_EQUAL_VOID(isTexture_, false);
+    // auto pid = getpid();
+    // auto uid = GetUniqueIdNum();
+    // if (!bufferCallback_) {
+    //     bufferCallback_ = std::make_shared<XComponentSurfaceBufferCallback>(WeakClaim(this));
+    // }
+    // Rosen::RSInterfaces::GetInstance().RegisterSurfaceBufferCallback(pid, uid, bufferCallback_);
 #endif
 }
 
 void RosenRenderSurface::ReleaseSurfaceBufferById(uint32_t bufferId)
 {
-    std::lock_guard<std::mutex> lock(surfaceNodeMutex_);
-    auto iter = availableBufferList_.begin();
-    while (iter != availableBufferList_.end()) {
-        auto surfaceNode = *iter;
-        if (!surfaceNode) {
-            iter = availableBufferList_.erase(iter);
-        } else if (surfaceNode->bufferId_ == bufferId) {
-            // at least reserve one buffer
-            auto isLast = (iter == std::prev(availableBufferList_.end()));
-            ACE_SCOPED_TRACE(
-                "ReleaseXComponentBuffer[id:%u][sendTimes:%d][isLast:%d]", bufferId, surfaceNode->sendTimes_, isLast);
-            if (--surfaceNode->sendTimes_ <= 0 && !isLast) {
-                consumerSurface_->ReleaseBuffer(surfaceNode->buffer_, SyncFence::INVALID_FENCE);
-                availableBufferList_.erase(iter);
-            }
-            return;
-        } else {
-            ++iter;
-        }
-    }
+    // std::lock_guard<std::mutex> lock(surfaceNodeMutex_);
+    // auto iter = availableBufferList_.begin();
+    // while (iter != availableBufferList_.end()) {
+    //     auto surfaceNode = *iter;
+    //     if (!surfaceNode) {
+    //         iter = availableBufferList_.erase(iter);
+    //     } else if (surfaceNode->bufferId_ == bufferId) {
+    //         // at least reserve one buffer
+    //         auto isLast = (iter == std::prev(availableBufferList_.end()));
+    //         ACE_SCOPED_TRACE(
+    //             "ReleaseXComponentBuffer[id:%u][sendTimes:%d][isLast:%d]", bufferId, surfaceNode->sendTimes_, isLast);
+    //         if (--surfaceNode->sendTimes_ <= 0 && !isLast) {
+    //             consumerSurface_->ReleaseBuffer(surfaceNode->buffer_, SyncFence::INVALID_FENCE);
+    //             availableBufferList_.erase(iter);
+    //         }
+    //         return;
+    //     } else {
+    //         ++iter;
+    //     }
+    // }
 }
 
 void DrawBufferListener::OnBufferAvailable()
@@ -590,17 +590,17 @@ void DrawBufferListener::OnBufferAvailable()
 }
 
 #ifdef OHOS_PLATFORM
-void XComponentSurfaceBufferCallback::OnFinish(uint64_t uid, const std::vector<uint32_t>& surfaceBufferIds)
-{
-    auto renderSurface = renderSurface_.Upgrade();
-    CHECK_NULL_VOID(renderSurface);
-    if (uid != renderSurface->GetUniqueIdNum()) {
-        return;
-    }
-    for (const auto& bufferId : surfaceBufferIds) {
-        renderSurface->ReleaseSurfaceBufferById(bufferId);
-    }
-}
+// void XComponentSurfaceBufferCallback::OnFinish(uint64_t uid, const std::vector<uint32_t>& surfaceBufferIds)
+// {
+//     auto renderSurface = renderSurface_.Upgrade();
+//     CHECK_NULL_VOID(renderSurface);
+//     if (uid != renderSurface->GetUniqueIdNum()) {
+//         return;
+//     }
+//     for (const auto& bufferId : surfaceBufferIds) {
+//         renderSurface->ReleaseSurfaceBufferById(bufferId);
+//     }
+// }
 #endif
 
 void ExtSurfaceCallback::OnSurfaceCreated(const sptr<Surface>& /* surface */)

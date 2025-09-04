@@ -57,6 +57,7 @@
 #include "platform/ohos/backend/rs_vulkan_context.h"
 #include "platform/ohos/backend/rs_surface_ohos_vulkan.h"
 #endif
+#include "sync_fence.h"
 
 namespace OHOS {
 namespace Rosen {
@@ -459,11 +460,12 @@ void RSRenderThreadVisitor::ProcessRootRenderNode(RSRootRenderNode& node)
     uiTimestamp_ = RSRenderThread::Instance().GetUITimestamp();
     RS_TRACE_BEGIN(ptr->GetName() + " rsSurface->RequestFrame");
 #ifdef ROSEN_OHOS
-    FrameCollector::GetInstance().MarkFrameEvent(FrameEventType::ReleaseStart);
+    // FrameCollector::GetInstance().MarkFrameEvent(FrameEventType::ReleaseStart);
 #endif
 
 #ifdef ROSEN_OHOS
-    auto surfaceFrame = rsSurface->RequestFrame(bufferWidth, bufferHeight, uiTimestamp_);
+    // auto surfaceFrame = rsSurface->RequestFrame(bufferWidth, bufferHeight, uiTimestamp_);
+    auto surfaceFrame = rsSurface->RequestFrame(std::round(bufferWidth), std::round(bufferHeight), uiTimestamp_);
 #else
     auto surfaceFrame = rsSurface->RequestFrame(std::round(bufferWidth), std::round(bufferHeight), uiTimestamp_);
 #endif
@@ -471,7 +473,7 @@ void RSRenderThreadVisitor::ProcessRootRenderNode(RSRootRenderNode& node)
     if (surfaceFrame == nullptr) {
         ROSEN_LOGI("ProcessRoot %{public}s: Request Frame Failed", ptr->GetName().c_str());
 #ifdef ROSEN_OHOS
-        FrameCollector::GetInstance().MarkFrameEvent(FrameEventType::ReleaseEnd);
+        // FrameCollector::GetInstance().MarkFrameEvent(FrameEventType::ReleaseEnd);
 #endif
         return;
     }
@@ -487,30 +489,30 @@ void RSRenderThreadVisitor::ProcessRootRenderNode(RSRootRenderNode& node)
 
 #ifdef ROSEN_OHOS
     // if listenedCanvas is nullptr, that means disabled or listen failed
-    std::shared_ptr<RSListenedCanvas> listenedCanvas = nullptr;
-    std::shared_ptr<RSCanvasListener> overdrawListener = nullptr;
+    // std::shared_ptr<RSListenedCanvas> listenedCanvas = nullptr;
+    // std::shared_ptr<RSCanvasListener> overdrawListener = nullptr;
 
-    if (RSOverdrawController::GetInstance().IsEnabled()) {
-        auto& oc = RSOverdrawController::GetInstance();
-        listenedCanvas = std::make_shared<RSListenedCanvas>(*surface);
-        overdrawListener = oc.CreateListener<RSCPUOverdrawCanvasListener>(listenedCanvas.get());
-        if (overdrawListener == nullptr) {
-            overdrawListener = oc.CreateListener<RSGPUOverdrawCanvasListener>(listenedCanvas.get());
-        }
+    // if (RSOverdrawController::GetInstance().IsEnabled()) {
+    //     auto& oc = RSOverdrawController::GetInstance();
+    //     listenedCanvas = std::make_shared<RSListenedCanvas>(*surface);
+    //     overdrawListener = oc.CreateListener<RSCPUOverdrawCanvasListener>(listenedCanvas.get());
+    //     if (overdrawListener == nullptr) {
+    //         overdrawListener = oc.CreateListener<RSGPUOverdrawCanvasListener>(listenedCanvas.get());
+    //     }
 
-        if (overdrawListener != nullptr) {
-            listenedCanvas->SetListener(overdrawListener);
-        } else {
-            // create listener failed
-            listenedCanvas = nullptr;
-        }
-    }
+    //     if (overdrawListener != nullptr) {
+    //         listenedCanvas->SetListener(overdrawListener);
+    //     } else {
+    //         // create listener failed
+    //         listenedCanvas = nullptr;
+    //     }
+    // }
 
-    if (listenedCanvas != nullptr) {
-        canvas_ = listenedCanvas;
-    } else {
-        canvas_ = std::make_shared<RSPaintFilterCanvas>(surface.get());
-    }
+    // if (listenedCanvas != nullptr) {
+    //     canvas_ = listenedCanvas;
+    // } else {
+    //     canvas_ = std::make_shared<RSPaintFilterCanvas>(surface.get());
+    // }
 #else
     canvas_ = std::make_shared<RSPaintFilterCanvas>(surface.get());
 #endif
@@ -568,14 +570,14 @@ void RSRenderThreadVisitor::ProcessRootRenderNode(RSRootRenderNode& node)
     }
 
 #ifdef ROSEN_OHOS
-    if (overdrawListener != nullptr) {
-        overdrawListener->Draw();
-    }
+    // if (overdrawListener != nullptr) {
+    //     overdrawListener->Draw();
+    // }
 
-    FramePainter fpainter(FrameCollector::GetInstance());
-    fpainter.Draw(*canvas_);
-    FrameCollector::GetInstance().MarkFrameEvent(FrameEventType::ReleaseEnd);
-    FrameCollector::GetInstance().MarkFrameEvent(FrameEventType::FlushStart);
+    // FramePainter fpainter(FrameCollector::GetInstance());
+    // fpainter.Draw(*canvas_);
+    // FrameCollector::GetInstance().MarkFrameEvent(FrameEventType::ReleaseEnd);
+    // FrameCollector::GetInstance().MarkFrameEvent(FrameEventType::FlushStart);
 #endif
 
     RS_TRACE_BEGIN(ptr->GetName() + " rsSurface->FlushFrame");
@@ -587,7 +589,7 @@ void RSRenderThreadVisitor::ProcessRootRenderNode(RSRootRenderNode& node)
     rsSurface->FlushFrame(surfaceFrame, uiTimestamp_);
 #endif
 #ifdef ROSEN_OHOS
-    FrameCollector::GetInstance().MarkFrameEvent(FrameEventType::FlushEnd);
+    // FrameCollector::GetInstance().MarkFrameEvent(FrameEventType::FlushEnd);
 #endif
     RS_TRACE_END();
 
@@ -784,44 +786,44 @@ void RSRenderThreadVisitor::ProcessSurfaceViewInRT(RSSurfaceRenderNode& node)
     canvas_->ConcatMatrix(geoPtr->GetMatrix());
     canvas_->Save();
 #ifdef ROSEN_OHOS
-    sptr<Surface> surface = SurfaceUtils::GetInstance()->GetSurface(node.GetSurfaceId());
-    if (surface == nullptr) {
-        RS_LOGE("RSRenderThreadVisitor::ProcessSurfaceViewInRT nodeId is %{public}" PRIu64
-                " cannot find surface by surfaceId %{public}" PRIu64 "",
-            node.GetId(), node.GetSurfaceId());
-        RS_TRACE_NAME_FMT("RSRenderThreadVisitor::ProcessSurfaceViewInRT nodeId is " PRIu64
-                          " cannot find surface by surfaceId " PRIu64 "",
-            node.GetId(), node.GetSurfaceId());
-        return;
-    }
-    sptr<SurfaceBuffer> surfaceBuffer;
-    // a 4 * 4 idetity matrix
-    float matrix[16] = { 1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1 };
-    sptr<SyncFence> fence;
-    int ret = surface->GetLastFlushedBuffer(surfaceBuffer, fence, matrix);
-    if (ret != OHOS::GSERROR_OK || surfaceBuffer == nullptr) {
-        RS_OPTIONAL_TRACE_NAME_FMT(
-            "RSRenderThreadVisitor::ProcessSurfaceViewInRT:GetLastFlushedBuffer failed, err: %d", ret);
-        RS_LOGE("RSRenderThreadVisitor::ProcessSurfaceViewInRT: GetLastFlushedBuffer failed, err: %{public}d", ret);
-        return;
-    }
-    if (fence != nullptr) {
-        RS_OPTIONAL_TRACE_NAME_FMT("RSRenderThreadVisitor::ProcessSurfaceViewInRT: waitfence");
-        fence->Wait(3000); // wait at most 3000ms
-    }
-    auto transform = surface->GetTransform();
-    RectF bounds = { property.GetBoundsPositionX(), property.GetBoundsPositionY(), property.GetBoundsWidth(),
-        property.GetBoundsHeight() };
-    Drawing::Matrix transfromMatrix = CacRotationFromTransformType(transform, bounds);
-    FlipMatrix(transform, transfromMatrix, bounds);
-    canvas_->ConcatMatrix(transfromMatrix);
-    auto recordingCanvas =
-        std::make_shared<ExtendRecordingCanvas>(property.GetBoundsWidth(), property.GetBoundsHeight());
-    DrawingSurfaceBufferInfo rsSurfaceBufferInfo(surfaceBuffer, 0, 0, bounds.width_, bounds.height_);
-    recordingCanvas->DrawSurfaceBuffer(rsSurfaceBufferInfo);
-    auto drawCmdList = recordingCanvas->GetDrawCmdList();
-    drawCmdList->Playback(*canvas_);
-    drawCmdListVector_.emplace_back(drawCmdList);
+    // sptr<Surface> surface = SurfaceUtils::GetInstance()->GetSurface(node.GetSurfaceId());
+    // if (surface == nullptr) {
+    //     RS_LOGE("RSRenderThreadVisitor::ProcessSurfaceViewInRT nodeId is %{public}" PRIu64
+    //             " cannot find surface by surfaceId %{public}" PRIu64 "",
+    //         node.GetId(), node.GetSurfaceId());
+    //     RS_TRACE_NAME_FMT("RSRenderThreadVisitor::ProcessSurfaceViewInRT nodeId is " PRIu64
+    //                       " cannot find surface by surfaceId " PRIu64 "",
+    //         node.GetId(), node.GetSurfaceId());
+    //     return;
+    // }
+    // sptr<SurfaceBuffer> surfaceBuffer;
+    // // a 4 * 4 idetity matrix
+    // float matrix[16] = { 1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1 };
+    // sptr<SyncFence> fence;
+    // int ret = surface->GetLastFlushedBuffer(surfaceBuffer, fence, matrix);
+    // if (ret != OHOS::GSERROR_OK || surfaceBuffer == nullptr) {
+    //     RS_OPTIONAL_TRACE_NAME_FMT(
+    //         "RSRenderThreadVisitor::ProcessSurfaceViewInRT:GetLastFlushedBuffer failed, err: %d", ret);
+    //     RS_LOGE("RSRenderThreadVisitor::ProcessSurfaceViewInRT: GetLastFlushedBuffer failed, err: %{public}d", ret);
+    //     return;
+    // }
+    // if (fence != nullptr) {
+    //     RS_OPTIONAL_TRACE_NAME_FMT("RSRenderThreadVisitor::ProcessSurfaceViewInRT: waitfence");
+    //     // fence->Wait(3000); // wait at most 3000ms
+    // }
+    // auto transform = surface->GetTransform();
+    // RectF bounds = { property.GetBoundsPositionX(), property.GetBoundsPositionY(), property.GetBoundsWidth(),
+    //     property.GetBoundsHeight() };
+    // Drawing::Matrix transfromMatrix = CacRotationFromTransformType(transform, bounds);
+    // FlipMatrix(transform, transfromMatrix, bounds);
+    // canvas_->ConcatMatrix(transfromMatrix);
+    // auto recordingCanvas =
+    //     std::make_shared<ExtendRecordingCanvas>(property.GetBoundsWidth(), property.GetBoundsHeight());
+    // DrawingSurfaceBufferInfo rsSurfaceBufferInfo(surfaceBuffer, 0, 0, bounds.width_, bounds.height_);
+    // recordingCanvas->DrawSurfaceBuffer(rsSurfaceBufferInfo);
+    // auto drawCmdList = recordingCanvas->GetDrawCmdList();
+    // drawCmdList->Playback(*canvas_);
+    // drawCmdListVector_.emplace_back(drawCmdList);
 #endif
     canvas_->Restore();
 }
@@ -926,21 +928,21 @@ void RSRenderThreadVisitor::ProcessProxyRenderNode(RSProxyRenderNode& node)
     // RSProxyRenderNode in RSRenderThreadVisitor do not have information of property.
     // We only get parent's matrix and send it to RenderService
 #ifdef ROSEN_OHOS
-    Drawing::Matrix invertMatrix;
-    Drawing::Matrix contextMatrix = canvas_->GetTotalMatrix();
+    // Drawing::Matrix invertMatrix;
+    // Drawing::Matrix contextMatrix = canvas_->GetTotalMatrix();
 
-    if (parentSurfaceNodeMatrix_.Invert(invertMatrix)) {
-        contextMatrix.PreConcat(invertMatrix);
-    } else {
-        ROSEN_LOGE("RSRenderThreadVisitor::ProcessProxyRenderNode, invertMatrix failed");
-    }
-    node.SetContextMatrix(contextMatrix);
-    node.SetContextAlpha(canvas_->GetAlpha());
+    // if (parentSurfaceNodeMatrix_.Invert(invertMatrix)) {
+    //     contextMatrix.PreConcat(invertMatrix);
+    // } else {
+    //     ROSEN_LOGE("RSRenderThreadVisitor::ProcessProxyRenderNode, invertMatrix failed");
+    // }
+    // node.SetContextMatrix(contextMatrix);
+    // node.SetContextAlpha(canvas_->GetAlpha());
 
-    // context clipRect should be based on parent node's coordinate system, in dividend render mode, it is the
-    // same as canvas coordinate system.
-    auto clipRect = RSPaintFilterCanvas::GetLocalClipBounds(*canvas_);
-    node.SetContextClipRegion(clipRect);
+    // // context clipRect should be based on parent node's coordinate system, in dividend render mode, it is the
+    // // same as canvas coordinate system.
+    // auto clipRect = RSPaintFilterCanvas::GetLocalClipBounds(*canvas_);
+    // node.SetContextClipRegion(clipRect);
 #endif
 }
 

@@ -17,8 +17,8 @@
 
 #include <unistd.h>
 
-#include "frame_trace.h"
-#include "parameters.h"
+// #include "frame_trace.h"
+// #include "parameters.h"
 
 #include "base/log/log_wrapper.h"
 
@@ -37,23 +37,23 @@ bool FrameTraceAdapterImpl::AccessFrameTrace()
 
 void FrameTraceAdapterImpl::QuickExecute(std::function<void()>&& func)
 {
-    if (AccessFrameTrace()) {
-        FRAME_TRACE::TraceAndExecute(std::move(func), FRAME_TRACE::TraceType::QUICK_TRACE);
-    }
+    // if (AccessFrameTrace()) {
+    //     FRAME_TRACE::TraceAndExecute(std::move(func), FRAME_TRACE::TraceType::QUICK_TRACE);
+    // }
 }
 
 void FrameTraceAdapterImpl::SlowExecute(std::function<void()>&& func)
 {
-    if (AccessFrameTrace()) {
-        FRAME_TRACE::TraceAndExecute(std::move(func), FRAME_TRACE::TraceType::SLOW_TRACE);
-    }
+    // if (AccessFrameTrace()) {
+    //     FRAME_TRACE::TraceAndExecute(std::move(func), FRAME_TRACE::TraceType::SLOW_TRACE);
+    // }
 }
 
 bool FrameTraceAdapterImpl::EnableFrameTrace(const std::string& traceTag)
 {
-    if (AccessFrameTrace()) {
-        return FRAME_TRACE::FrameAwareTraceEnable(traceTag);
-    }
+    // if (AccessFrameTrace()) {
+    //     return FRAME_TRACE::FrameAwareTraceEnable(traceTag);
+    // }
     return false;
 }
 
@@ -65,18 +65,18 @@ FrameTraceAdapter* FrameTraceAdapter::GetInstance()
 
 bool FrameTraceAdapterImpl::IsEnabled()
 {
-    if (AccessFrameTrace()) {
-        return FRAME_TRACE::IsEnabled();
-    }
+    // if (AccessFrameTrace()) {
+    //     return FRAME_TRACE::IsEnabled();
+    // }
     return false;
 }
 
 void FrameTraceAdapterImpl::SetFrameTraceLimit()
 {
-    bool limitEnabled = OHOS::system::GetBoolParameter(INTERVAL_LIMIT, false);
-    if (!limitEnabled) {
-        LOGI("Set FrameTraceLimit");
-        OHOS::system::SetParameter(INTERVAL_LIMIT, "true");
-    }
+    // bool limitEnabled = OHOS::system::GetBoolParameter(INTERVAL_LIMIT, false);
+    // if (!limitEnabled) {
+    //     LOGI("Set FrameTraceLimit");
+    //     OHOS::system::SetParameter(INTERVAL_LIMIT, "true");
+    // }
 }
 } // namespace OHOS::Ace

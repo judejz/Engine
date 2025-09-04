@@ -3154,13 +3154,13 @@ int32_t OverlayManager::ExceptComponent(
     const RefPtr<NG::UINode>& rootNode, RefPtr<NG::FrameNode>& overlay, bool isBackPressed, bool isPageRouter)
 {
     auto pattern = overlay->GetPattern();
-#ifdef VIDEO_SUPPORTED
-    if (InstanceOf<VideoFullScreenPattern>(pattern)) {
-        auto videoPattern = DynamicCast<VideoFullScreenPattern>(pattern);
-        CHECK_NULL_RETURN(videoPattern, OVERLAY_EXISTS);
-        return videoPattern->ExitFullScreen() ? OVERLAY_REMOVE : OVERLAY_EXISTS;
-    }
-#endif
+// #ifdef VIDEO_SUPPORTED
+//     if (InstanceOf<VideoFullScreenPattern>(pattern)) {
+//         auto videoPattern = DynamicCast<VideoFullScreenPattern>(pattern);
+//         CHECK_NULL_RETURN(videoPattern, OVERLAY_EXISTS);
+//         return videoPattern->ExitFullScreen() ? OVERLAY_REMOVE : OVERLAY_EXISTS;
+//     }
+// #endif
     // OVERLAY_REMOVE if popup was removed, OVERLAY_NOTHING if not handle it
     if (overlay->GetTag() == V2::SHEET_WRAPPER_TAG) {
         return WebBackward(overlay);
@@ -3217,9 +3217,9 @@ bool OverlayManager::RemoveModalInOverlay()
         return true;
     }
     if (topModalNode->GetTag() == V2::SHEET_PAGE_TAG) {
-        auto sheetPattern = topModalNode->GetPattern<SheetPresentationPattern>();
-        CHECK_NULL_RETURN(sheetPattern, false);
-        sheetPattern->SheetInteractiveDismiss(BindSheetDismissReason::BACK_PRESSED);
+        // auto sheetPattern = topModalNode->GetPattern<SheetPresentationPattern>();
+        // CHECK_NULL_RETURN(sheetPattern, false);
+        // sheetPattern->SheetInteractiveDismiss(BindSheetDismissReason::BACK_PRESSED);
         return true;
     } else if (topModalNode->GetTag() == V2::MODAL_PAGE_TAG) {
         auto modalPattern = topModalNode->GetPattern<ModalPresentationPattern>();
@@ -3511,27 +3511,27 @@ bool OverlayManager::ModalPageExitProcess(const RefPtr<FrameNode>& topModalNode)
 
 bool OverlayManager::SheetPageExitProcess(const RefPtr<FrameNode>& topModalNode)
 {
-    auto builder = AceType::DynamicCast<FrameNode>(topModalNode->GetLastChild());
-    CHECK_NULL_RETURN(builder, false);
-    topModalNode->GetPattern<SheetPresentationPattern>()->OnWillDisappear();
-    if (builder->GetRenderContext()->HasDisappearTransition()) {
-        if (!topModalNode->GetPattern<SheetPresentationPattern>()->IsExecuteOnDisappear()) {
-            topModalNode->GetPattern<SheetPresentationPattern>()->OnDisappear();
-        }
-        topModalNode->Clean(false, true);
-        topModalNode->MarkDirtyNode(PROPERTY_UPDATE_MEASURE_SELF);
-    }
-    auto maskNode = GetSheetMask(topModalNode);
-    if (maskNode) {
-        PlaySheetMaskTransition(maskNode, false);
-    }
-    auto sheetType = topModalNode->GetPattern<SheetPresentationPattern>()->GetSheetType();
-    if (sheetType == SheetType::SHEET_POPUP) {
-        PlayBubbleStyleSheetTransition(topModalNode, false);
-    } else {
-        PlaySheetTransition(topModalNode, false);
-    }
-    topModalNode->GetPattern<SheetPresentationPattern>()->FireCallback("false");
+    // auto builder = AceType::DynamicCast<FrameNode>(topModalNode->GetLastChild());
+    // CHECK_NULL_RETURN(builder, false);
+    // topModalNode->GetPattern<SheetPresentationPattern>()->OnWillDisappear();
+    // if (builder->GetRenderContext()->HasDisappearTransition()) {
+    //     if (!topModalNode->GetPattern<SheetPresentationPattern>()->IsExecuteOnDisappear()) {
+    //         topModalNode->GetPattern<SheetPresentationPattern>()->OnDisappear();
+    //     }
+    //     topModalNode->Clean(false, true);
+    //     topModalNode->MarkDirtyNode(PROPERTY_UPDATE_MEASURE_SELF);
+    // }
+    // auto maskNode = GetSheetMask(topModalNode);
+    // if (maskNode) {
+    //     PlaySheetMaskTransition(maskNode, false);
+    // }
+    // auto sheetType = topModalNode->GetPattern<SheetPresentationPattern>()->GetSheetType();
+    // if (sheetType == SheetType::SHEET_POPUP) {
+    //     PlayBubbleStyleSheetTransition(topModalNode, false);
+    // } else {
+    //     PlaySheetTransition(topModalNode, false);
+    // }
+    // topModalNode->GetPattern<SheetPresentationPattern>()->FireCallback("false");
     return true;
 }
 
@@ -4089,52 +4089,52 @@ void OverlayManager::UpdateSheetMaskBackgroundColor(
 void OverlayManager::InitSheetMask(
     const RefPtr<FrameNode>& maskNode, const RefPtr<FrameNode>& sheetNode, const SheetStyle& sheetStyle)
 {
-    auto maskRenderContext = maskNode->GetRenderContext();
-    CHECK_NULL_VOID(maskRenderContext);
-    auto pipeline = PipelineContext::GetCurrentContext();
-    CHECK_NULL_VOID(pipeline);
-    auto sheetTheme = pipeline->GetTheme<SheetTheme>();
-    CHECK_NULL_VOID(sheetTheme);
-    auto sheetLayoutProps = sheetNode->GetLayoutProperty<SheetPresentationProperty>();
-    CHECK_NULL_VOID(sheetLayoutProps);
-    maskNode->GetEventHub<EventHub>()->GetOrCreateGestureEventHub()->SetHitTestMode(HitTestMode::HTMDEFAULT);
-    if (!AceApplicationInfo::GetInstance().GreatOrEqualTargetAPIVersion(PlatformVersion::VERSION_ELEVEN) ||
-        APP_SHEET_BLANK.find(AceApplicationInfo::GetInstance().GetPackageName()) != APP_SHEET_BLANK.end()) {
-        UpdateSheetMaskBackgroundColor(maskNode, maskRenderContext, sheetStyle);
-    } else {
-        maskRenderContext->UpdateBackgroundColor(sheetStyle.maskColor.value_or(sheetTheme->GetMaskColor()));
-        auto eventConfirmHub = maskNode->GetOrCreateGestureEventHub();
-        CHECK_NULL_VOID(eventConfirmHub);
-        auto sheetMaskClickEvent = AceType::MakeRefPtr<NG::ClickEvent>(
-            [weak = AceType::WeakClaim(AceType::RawPtr(sheetNode))](const GestureEvent& /* info */) {
-                auto sheet = weak.Upgrade();
-                CHECK_NULL_VOID(sheet);
-                auto sheetPattern = sheet->GetPattern<SheetPresentationPattern>();
-                CHECK_NULL_VOID(sheetPattern);
-                if (sheetPattern->IsDragging()) {
-                    return;
-                }
-                sheetPattern->SheetInteractiveDismiss(BindSheetDismissReason::TOUCH_OUTSIDE);
-            });
-        auto maskNodeId = maskNode->GetId();
-        sheetMaskClickEventMap_.emplace(maskNodeId, sheetMaskClickEvent);
-        eventConfirmHub->AddClickEvent(sheetMaskClickEvent);
-        if (!sheetStyle.interactive.has_value()) {
-            if (sheetNode->GetPattern<SheetPresentationPattern>()->GetSheetType() == SheetType::SHEET_POPUP) {
-                maskNode->GetEventHub<EventHub>()->GetOrCreateGestureEventHub()->SetHitTestMode(
-                    HitTestMode::HTMTRANSPARENT);
-                maskRenderContext->UpdateBackgroundColor(Color::TRANSPARENT);
-                eventConfirmHub->RemoveClickEvent(sheetMaskClickEvent);
-                sheetMaskClickEventMap_.erase(maskNodeId);
-            }
-        } else if (sheetStyle.interactive == true) {
-            maskNode->GetEventHub<EventHub>()->GetOrCreateGestureEventHub()->SetHitTestMode(
-                HitTestMode::HTMTRANSPARENT);
-            maskRenderContext->UpdateBackgroundColor(Color::TRANSPARENT);
-            eventConfirmHub->RemoveClickEvent(sheetMaskClickEvent);
-            sheetMaskClickEventMap_.erase(maskNodeId);
-        }
-    }
+    // auto maskRenderContext = maskNode->GetRenderContext();
+    // CHECK_NULL_VOID(maskRenderContext);
+    // auto pipeline = PipelineContext::GetCurrentContext();
+    // CHECK_NULL_VOID(pipeline);
+    // auto sheetTheme = pipeline->GetTheme<SheetTheme>();
+    // CHECK_NULL_VOID(sheetTheme);
+    // auto sheetLayoutProps = sheetNode->GetLayoutProperty<SheetPresentationProperty>();
+    // CHECK_NULL_VOID(sheetLayoutProps);
+    // maskNode->GetEventHub<EventHub>()->GetOrCreateGestureEventHub()->SetHitTestMode(HitTestMode::HTMDEFAULT);
+    // if (!AceApplicationInfo::GetInstance().GreatOrEqualTargetAPIVersion(PlatformVersion::VERSION_ELEVEN) ||
+    //     APP_SHEET_BLANK.find(AceApplicationInfo::GetInstance().GetPackageName()) != APP_SHEET_BLANK.end()) {
+    //     UpdateSheetMaskBackgroundColor(maskNode, maskRenderContext, sheetStyle);
+    // } else {
+    //     maskRenderContext->UpdateBackgroundColor(sheetStyle.maskColor.value_or(sheetTheme->GetMaskColor()));
+    //     auto eventConfirmHub = maskNode->GetOrCreateGestureEventHub();
+    //     CHECK_NULL_VOID(eventConfirmHub);
+    //     auto sheetMaskClickEvent = AceType::MakeRefPtr<NG::ClickEvent>(
+    //         [weak = AceType::WeakClaim(AceType::RawPtr(sheetNode))](const GestureEvent& /* info */) {
+    //             auto sheet = weak.Upgrade();
+    //             CHECK_NULL_VOID(sheet);
+    //             auto sheetPattern = sheet->GetPattern<SheetPresentationPattern>();
+    //             CHECK_NULL_VOID(sheetPattern);
+    //             if (sheetPattern->IsDragging()) {
+    //                 return;
+    //             }
+    //             sheetPattern->SheetInteractiveDismiss(BindSheetDismissReason::TOUCH_OUTSIDE);
+    //         });
+    //     auto maskNodeId = maskNode->GetId();
+    //     sheetMaskClickEventMap_.emplace(maskNodeId, sheetMaskClickEvent);
+    //     eventConfirmHub->AddClickEvent(sheetMaskClickEvent);
+    //     if (!sheetStyle.interactive.has_value()) {
+    //         if (sheetNode->GetPattern<SheetPresentationPattern>()->GetSheetType() == SheetType::SHEET_POPUP) {
+    //             maskNode->GetEventHub<EventHub>()->GetOrCreateGestureEventHub()->SetHitTestMode(
+    //                 HitTestMode::HTMTRANSPARENT);
+    //             maskRenderContext->UpdateBackgroundColor(Color::TRANSPARENT);
+    //             eventConfirmHub->RemoveClickEvent(sheetMaskClickEvent);
+    //             sheetMaskClickEventMap_.erase(maskNodeId);
+    //         }
+    //     } else if (sheetStyle.interactive == true) {
+    //         maskNode->GetEventHub<EventHub>()->GetOrCreateGestureEventHub()->SetHitTestMode(
+    //             HitTestMode::HTMTRANSPARENT);
+    //         maskRenderContext->UpdateBackgroundColor(Color::TRANSPARENT);
+    //         eventConfirmHub->RemoveClickEvent(sheetMaskClickEvent);
+    //         sheetMaskClickEventMap_.erase(maskNodeId);
+    //     }
+    // }
 }
 
 void OverlayManager::CleanInvalidModalNode(const WeakPtr<FrameNode>& invalidNode)
@@ -4155,54 +4155,54 @@ void OverlayManager::CleanInvalidModalNode(const WeakPtr<FrameNode>& invalidNode
 
 void OverlayManager::CloseSheet(const SheetKey& sheetKey)
 {
-    if (modalStack_.empty()) {
-        return;
-    }
-    auto iter = sheetMap_.find(sheetKey);
-    if (sheetMap_.empty() || iter == sheetMap_.end()) {
-        DeleteModal(sheetKey.targetId);
-        return;
-    }
-    auto sheetNode = iter->second.Upgrade();
-    if (sheetNode == nullptr) {
-        TAG_LOGE(AceLogTag::ACE_SHEET, "The sheetNode is null, clean it.");
-        CleanViewContextMap(Container::CurrentId(), sheetKey.contentId);
-        CleanInvalidModalNode(iter->second);
-        sheetMap_.erase(sheetKey);
-        SaveLastModalNode();
-        return;
-    }
-    sheetNode->GetPattern<SheetPresentationPattern>()->SetShowState(false);
-    auto scrollNode = AceType::DynamicCast<FrameNode>(sheetNode->GetChildAtIndex(1));
-    CHECK_NULL_VOID(scrollNode);
-    auto builder = AceType::DynamicCast<FrameNode>(scrollNode->GetChildAtIndex(0));
-    CHECK_NULL_VOID(builder);
-    sheetNode->GetPattern<SheetPresentationPattern>()->OnWillDisappear();
-    if (builder->GetRenderContext()->HasDisappearTransition()) {
-        if (!sheetNode->GetPattern<SheetPresentationPattern>()->IsExecuteOnDisappear()) {
-            sheetNode->GetPattern<SheetPresentationPattern>()->OnDisappear();
-        }
-        sheetNode->GetPattern<SheetPresentationPattern>()->OnDisappear();
-        sheetNode->Clean(false, true);
-        sheetNode->MarkDirtyNode(PROPERTY_UPDATE_MEASURE_SELF);
-    }
-    ModalPageLostFocus(sheetNode);
-    auto maskNode = GetSheetMask(sheetNode);
-    if (maskNode) {
-        PlaySheetMaskTransition(maskNode, false);
-    }
-    auto sheetType = sheetNode->GetPattern<SheetPresentationPattern>()->GetSheetType();
-    if (sheetType == SheetType::SHEET_POPUP) {
-        PlayBubbleStyleSheetTransition(sheetNode, false);
-    } else {
-        PlaySheetTransition(sheetNode, false);
-    }
-    sheetNode->GetPattern<SheetPresentationPattern>()->SetDismissProcess(true);
-    sheetMap_.erase(sheetKey);
-    CleanViewContextMap(Container::CurrentId(), sheetKey.contentId);
-    RemoveSheetNode(sheetNode);
-    FireModalPageHide();
-    SaveLastModalNode();
+    // if (modalStack_.empty()) {
+    //     return;
+    // }
+    // auto iter = sheetMap_.find(sheetKey);
+    // if (sheetMap_.empty() || iter == sheetMap_.end()) {
+    //     DeleteModal(sheetKey.targetId);
+    //     return;
+    // }
+    // auto sheetNode = iter->second.Upgrade();
+    // if (sheetNode == nullptr) {
+    //     TAG_LOGE(AceLogTag::ACE_SHEET, "The sheetNode is null, clean it.");
+    //     CleanViewContextMap(Container::CurrentId(), sheetKey.contentId);
+    //     CleanInvalidModalNode(iter->second);
+    //     sheetMap_.erase(sheetKey);
+    //     SaveLastModalNode();
+    //     return;
+    // }
+    // sheetNode->GetPattern<SheetPresentationPattern>()->SetShowState(false);
+    // auto scrollNode = AceType::DynamicCast<FrameNode>(sheetNode->GetChildAtIndex(1));
+    // CHECK_NULL_VOID(scrollNode);
+    // auto builder = AceType::DynamicCast<FrameNode>(scrollNode->GetChildAtIndex(0));
+    // CHECK_NULL_VOID(builder);
+    // sheetNode->GetPattern<SheetPresentationPattern>()->OnWillDisappear();
+    // if (builder->GetRenderContext()->HasDisappearTransition()) {
+    //     if (!sheetNode->GetPattern<SheetPresentationPattern>()->IsExecuteOnDisappear()) {
+    //         sheetNode->GetPattern<SheetPresentationPattern>()->OnDisappear();
+    //     }
+    //     sheetNode->GetPattern<SheetPresentationPattern>()->OnDisappear();
+    //     sheetNode->Clean(false, true);
+    //     sheetNode->MarkDirtyNode(PROPERTY_UPDATE_MEASURE_SELF);
+    // }
+    // ModalPageLostFocus(sheetNode);
+    // auto maskNode = GetSheetMask(sheetNode);
+    // if (maskNode) {
+    //     PlaySheetMaskTransition(maskNode, false);
+    // }
+    // auto sheetType = sheetNode->GetPattern<SheetPresentationPattern>()->GetSheetType();
+    // if (sheetType == SheetType::SHEET_POPUP) {
+    //     PlayBubbleStyleSheetTransition(sheetNode, false);
+    // } else {
+    //     PlaySheetTransition(sheetNode, false);
+    // }
+    // sheetNode->GetPattern<SheetPresentationPattern>()->SetDismissProcess(true);
+    // sheetMap_.erase(sheetKey);
+    // CleanViewContextMap(Container::CurrentId(), sheetKey.contentId);
+    // RemoveSheetNode(sheetNode);
+    // FireModalPageHide();
+    // SaveLastModalNode();
 }
 
 void OverlayManager::DismissSheet()
@@ -4333,99 +4333,99 @@ void OverlayManager::RemoveSheetNode(const RefPtr<FrameNode>& sheetNode)
 
 void OverlayManager::PlaySheetTransition(RefPtr<FrameNode> sheetNode, bool isTransitionIn, bool isFirstTransition)
 {
-    CHECK_NULL_VOID(sheetNode);
-    sheetNode->OnAccessibilityEvent(
-        AccessibilityEventType::CHANGE, WindowsContentChangeTypes::CONTENT_CHANGE_TYPE_SUBTREE);
+    // CHECK_NULL_VOID(sheetNode);
+    // sheetNode->OnAccessibilityEvent(
+    //     AccessibilityEventType::CHANGE, WindowsContentChangeTypes::CONTENT_CHANGE_TYPE_SUBTREE);
 
-    // current sheet animation
-    AnimationOption option;
-    const RefPtr<InterpolatingSpring> curve =
-        AceType::MakeRefPtr<InterpolatingSpring>(0.0f, CURVE_MASS, CURVE_STIFFNESS, CURVE_DAMPING);
-    option.SetCurve(curve);
-    option.SetFillMode(FillMode::FORWARDS);
-    auto context = sheetNode->GetRenderContext();
-    CHECK_NULL_VOID(context);
-    context->UpdateRenderGroup(true, false, true);
-    TAG_LOGD(AceLogTag::ACE_SHEET, "UpdateRenderGroup start");
-    auto sheetPattern = sheetNode->GetPattern<SheetPresentationPattern>();
-    CHECK_NULL_VOID(sheetPattern);
-    auto sheetMaxHeight = sheetPattern->GetPageHeightWithoutOffset();
-    auto sheetParent = DynamicCast<FrameNode>(sheetNode->GetParent());
-    CHECK_NULL_VOID(sheetParent);
-    if (isTransitionIn) {
-        sheetPattern->SetCurrentHeight(sheetHeight_);
-        float offset = 0.0f;
-        if (sheetPattern->GetSheetType() == SheetType::SHEET_POPUP) {
-            offset = sheetPattern->GetSheetOffset();
-        } else {
-            offset = sheetMaxHeight - sheetHeight_;
-        }
-        if (isFirstTransition) {
-            context->UpdateTransformTranslate({ 0.0f, sheetMaxHeight, 0.0f });
-            if (NearZero(sheetHeight_)) {
-                return;
-            }
-        }
-        if (sheetPattern->IsFoldStatusChanged()) {
-            option.SetDuration(0);
-            option.SetCurve(Curves::LINEAR);
-        }
-        sheetPattern->FireOnTypeDidChange();
-        sheetPattern->FireOnWidthDidChange(sheetNode);
-        option.SetOnFinishEvent(
-            [sheetWK = WeakClaim(RawPtr(sheetNode)), weak = AceType::WeakClaim(this), isFirst = isFirstTransition] {
-                auto sheetNode = sheetWK.Upgrade();
-                CHECK_NULL_VOID(sheetNode);
-                auto context = sheetNode->GetRenderContext();
-                CHECK_NULL_VOID(context);
-                context->UpdateRenderGroup(false, false, true);
-                TAG_LOGD(AceLogTag::ACE_SHEET, "UpdateRenderGroup finished");
-                auto pattern = sheetNode->GetPattern<SheetPresentationPattern>();
-                if (AceApplicationInfo::GetInstance().GreatOrEqualTargetAPIVersion(PlatformVersion::VERSION_TWELVE) &&
-                    isFirst) {
-                    pattern->OnAppear();
-                }
-                pattern->AvoidAiBar();
-                auto overlay = weak.Upgrade();
-                CHECK_NULL_VOID(overlay);
-                pattern->FireOnDetentsDidChange(overlay->sheetHeight_);
-                pattern->FireOnHeightDidChange(overlay->sheetHeight_);
-            });
-        AnimationUtils::Animate(
-            option,
-            [context, offset]() {
-                if (context) {
-                    context->UpdateTransformTranslate({ 0.0f, offset, 0.0f });
-                }
-            },
-            option.GetOnFinishEvent());
-        sheetPattern->SetFoldStatusChanged(false);
-    } else {
-        option.SetOnFinishEvent(
-            [rootWeak = rootNodeWeak_, sheetWK = WeakClaim(RawPtr(sheetNode)), weakOverlayManager = WeakClaim(this)] {
-                auto sheet = sheetWK.Upgrade();
-                auto overlayManager = weakOverlayManager.Upgrade();
-                CHECK_NULL_VOID(sheet && overlayManager);
-                if (!sheet->GetPattern<SheetPresentationPattern>()->IsExecuteOnDisappear()) {
-                    sheet->GetPattern<SheetPresentationPattern>()->OnDisappear();
-                }
-                auto root = overlayManager->FindWindowScene(sheet);
-                CHECK_NULL_VOID(root);
-                auto sheetParent = DynamicCast<FrameNode>(sheet->GetParent());
-                CHECK_NULL_VOID(sheetParent);
-                overlayManager->RemoveChildWithService(root, sheetParent);
-                root->MarkDirtyNode(PROPERTY_UPDATE_MEASURE_SELF);
-            });
-        sheetParent->GetEventHub<EventHub>()->GetOrCreateGestureEventHub()->SetHitTestMode(HitTestMode::HTMTRANSPARENT);
-        AnimationUtils::Animate(
-            option,
-            [context, sheetMaxHeight]() {
-                if (context) {
-                    context->UpdateTransformTranslate({ 0.0f, sheetMaxHeight, 0.0f });
-                }
-            },
-            option.GetOnFinishEvent());
-    }
+    // // current sheet animation
+    // AnimationOption option;
+    // const RefPtr<InterpolatingSpring> curve =
+    //     AceType::MakeRefPtr<InterpolatingSpring>(0.0f, CURVE_MASS, CURVE_STIFFNESS, CURVE_DAMPING);
+    // option.SetCurve(curve);
+    // option.SetFillMode(FillMode::FORWARDS);
+    // auto context = sheetNode->GetRenderContext();
+    // CHECK_NULL_VOID(context);
+    // context->UpdateRenderGroup(true, false, true);
+    // TAG_LOGD(AceLogTag::ACE_SHEET, "UpdateRenderGroup start");
+    // auto sheetPattern = sheetNode->GetPattern<SheetPresentationPattern>();
+    // CHECK_NULL_VOID(sheetPattern);
+    // auto sheetMaxHeight = sheetPattern->GetPageHeightWithoutOffset();
+    // auto sheetParent = DynamicCast<FrameNode>(sheetNode->GetParent());
+    // CHECK_NULL_VOID(sheetParent);
+    // if (isTransitionIn) {
+    //     sheetPattern->SetCurrentHeight(sheetHeight_);
+    //     float offset = 0.0f;
+    //     if (sheetPattern->GetSheetType() == SheetType::SHEET_POPUP) {
+    //         offset = sheetPattern->GetSheetOffset();
+    //     } else {
+    //         offset = sheetMaxHeight - sheetHeight_;
+    //     }
+    //     if (isFirstTransition) {
+    //         context->UpdateTransformTranslate({ 0.0f, sheetMaxHeight, 0.0f });
+    //         if (NearZero(sheetHeight_)) {
+    //             return;
+    //         }
+    //     }
+    //     if (sheetPattern->IsFoldStatusChanged()) {
+    //         option.SetDuration(0);
+    //         option.SetCurve(Curves::LINEAR);
+    //     }
+    //     sheetPattern->FireOnTypeDidChange();
+    //     sheetPattern->FireOnWidthDidChange(sheetNode);
+    //     option.SetOnFinishEvent(
+    //         [sheetWK = WeakClaim(RawPtr(sheetNode)), weak = AceType::WeakClaim(this), isFirst = isFirstTransition] {
+    //             auto sheetNode = sheetWK.Upgrade();
+    //             CHECK_NULL_VOID(sheetNode);
+    //             auto context = sheetNode->GetRenderContext();
+    //             CHECK_NULL_VOID(context);
+    //             context->UpdateRenderGroup(false, false, true);
+    //             TAG_LOGD(AceLogTag::ACE_SHEET, "UpdateRenderGroup finished");
+    //             auto pattern = sheetNode->GetPattern<SheetPresentationPattern>();
+    //             if (AceApplicationInfo::GetInstance().GreatOrEqualTargetAPIVersion(PlatformVersion::VERSION_TWELVE) &&
+    //                 isFirst) {
+    //                 pattern->OnAppear();
+    //             }
+    //             pattern->AvoidAiBar();
+    //             auto overlay = weak.Upgrade();
+    //             CHECK_NULL_VOID(overlay);
+    //             pattern->FireOnDetentsDidChange(overlay->sheetHeight_);
+    //             pattern->FireOnHeightDidChange(overlay->sheetHeight_);
+    //         });
+    //     AnimationUtils::Animate(
+    //         option,
+    //         [context, offset]() {
+    //             if (context) {
+    //                 context->UpdateTransformTranslate({ 0.0f, offset, 0.0f });
+    //             }
+    //         },
+    //         option.GetOnFinishEvent());
+    //     sheetPattern->SetFoldStatusChanged(false);
+    // } else {
+    //     option.SetOnFinishEvent(
+    //         [rootWeak = rootNodeWeak_, sheetWK = WeakClaim(RawPtr(sheetNode)), weakOverlayManager = WeakClaim(this)] {
+    //             auto sheet = sheetWK.Upgrade();
+    //             auto overlayManager = weakOverlayManager.Upgrade();
+    //             CHECK_NULL_VOID(sheet && overlayManager);
+    //             if (!sheet->GetPattern<SheetPresentationPattern>()->IsExecuteOnDisappear()) {
+    //                 sheet->GetPattern<SheetPresentationPattern>()->OnDisappear();
+    //             }
+    //             auto root = overlayManager->FindWindowScene(sheet);
+    //             CHECK_NULL_VOID(root);
+    //             auto sheetParent = DynamicCast<FrameNode>(sheet->GetParent());
+    //             CHECK_NULL_VOID(sheetParent);
+    //             overlayManager->RemoveChildWithService(root, sheetParent);
+    //             root->MarkDirtyNode(PROPERTY_UPDATE_MEASURE_SELF);
+    //         });
+    //     sheetParent->GetEventHub<EventHub>()->GetOrCreateGestureEventHub()->SetHitTestMode(HitTestMode::HTMTRANSPARENT);
+    //     AnimationUtils::Animate(
+    //         option,
+    //         [context, sheetMaxHeight]() {
+    //             if (context) {
+    //                 context->UpdateTransformTranslate({ 0.0f, sheetMaxHeight, 0.0f });
+    //             }
+    //         },
+    //         option.GetOnFinishEvent());
+    // }
 }
 
 void OverlayManager::OnBindSheet(bool isShow, std::function<void(const std::string&)>&& callback,
@@ -4529,7 +4529,7 @@ void OverlayManager::UpdateSheetRender(
     if (sheetStyle.shadow.has_value()) {
         sheetRenderContext->UpdateBackShadow(sheetStyle.shadow.value());
     } else if (!isPartialUpdate) {
-        sheetRenderContext->UpdateBackShadow(ShadowConfig::NoneShadow);
+        // sheetRenderContext->UpdateBackShadow(ShadowConfig::NoneShadow);
     }
 }
 void OverlayManager::UpdateSheetProperty(
@@ -4555,35 +4555,35 @@ void OverlayManager::UpdateSheetPage(const RefPtr<FrameNode>& sheetNode, NG::She
     std::function<void(const float)>&& onWidthDidChange, std::function<void(const float)>&& onTypeDidChange,
     std::function<void()>&& sheetSpringBack)
 {
-    if (sheetNode->GetTag() != V2::SHEET_PAGE_TAG ||
-        sheetNode->GetPattern<SheetPresentationPattern>()->GetTargetId() != targetId) {
-        return;
-    }
-    auto sheetNodePattern = sheetNode->GetPattern<SheetPresentationPattern>();
-    CHECK_NULL_VOID(sheetNodePattern);
-    if (isStartByUIContext) {
-        auto currentStyle = UpdateSheetStyle(sheetNode, sheetStyle, isPartialUpdate);
-        UpdateSheetProperty(sheetNode, currentStyle, isPartialUpdate);
-    } else {
-        sheetNodePattern->UpdateOnAppear(std::move(onAppear));
-        sheetNodePattern->UpdateOnDisappear(std::move(onDisappear));
-        sheetNodePattern->UpdateShouldDismiss(std::move(shouldDismiss));
-        sheetNodePattern->UpdateOnWillDismiss(std::move(onWillDismiss));
-        sheetNodePattern->UpdateOnWillDisappear(std::move(onWillDisappear));
-        sheetNodePattern->UpdateOnHeightDidChange(std::move(onHeightDidChange));
-        sheetNodePattern->UpdateOnDetentsDidChange(std::move(onDetentsDidChange));
-        sheetNodePattern->UpdateOnWidthDidChange(std::move(onWidthDidChange));
-        sheetNodePattern->UpdateOnTypeDidChange(std::move(onTypeDidChange));
-        sheetNodePattern->UpdateSheetSpringBack(std::move(sheetSpringBack));
-        auto layoutProperty = sheetNode->GetLayoutProperty<SheetPresentationProperty>();
-        layoutProperty->UpdateSheetStyle(sheetStyle);
-        UpdateSheetProperty(sheetNode, sheetStyle, isPartialUpdate);
-    }
-    sheetNode->MarkModifyDone();
-    auto sheetType = sheetNodePattern->GetSheetType();
-    if (sheetType != SheetType::SHEET_POPUP && !sheetNodePattern->GetDismissProcess()) {
-        PlaySheetTransition(sheetNode, true, false);
-    }
+    // if (sheetNode->GetTag() != V2::SHEET_PAGE_TAG ||
+    //     sheetNode->GetPattern<SheetPresentationPattern>()->GetTargetId() != targetId) {
+    //     return;
+    // }
+    // auto sheetNodePattern = sheetNode->GetPattern<SheetPresentationPattern>();
+    // CHECK_NULL_VOID(sheetNodePattern);
+    // if (isStartByUIContext) {
+    //     auto currentStyle = UpdateSheetStyle(sheetNode, sheetStyle, isPartialUpdate);
+    //     UpdateSheetProperty(sheetNode, currentStyle, isPartialUpdate);
+    // } else {
+    //     sheetNodePattern->UpdateOnAppear(std::move(onAppear));
+    //     sheetNodePattern->UpdateOnDisappear(std::move(onDisappear));
+    //     sheetNodePattern->UpdateShouldDismiss(std::move(shouldDismiss));
+    //     sheetNodePattern->UpdateOnWillDismiss(std::move(onWillDismiss));
+    //     sheetNodePattern->UpdateOnWillDisappear(std::move(onWillDisappear));
+    //     sheetNodePattern->UpdateOnHeightDidChange(std::move(onHeightDidChange));
+    //     sheetNodePattern->UpdateOnDetentsDidChange(std::move(onDetentsDidChange));
+    //     sheetNodePattern->UpdateOnWidthDidChange(std::move(onWidthDidChange));
+    //     sheetNodePattern->UpdateOnTypeDidChange(std::move(onTypeDidChange));
+    //     sheetNodePattern->UpdateSheetSpringBack(std::move(sheetSpringBack));
+    //     auto layoutProperty = sheetNode->GetLayoutProperty<SheetPresentationProperty>();
+    //     layoutProperty->UpdateSheetStyle(sheetStyle);
+    //     UpdateSheetProperty(sheetNode, sheetStyle, isPartialUpdate);
+    // }
+    // sheetNode->MarkModifyDone();
+    // auto sheetType = sheetNodePattern->GetSheetType();
+    // if (sheetType != SheetType::SHEET_POPUP && !sheetNodePattern->GetDismissProcess()) {
+    //     PlaySheetTransition(sheetNode, true, false);
+    // }
 }
 
 SheetStyle OverlayManager::UpdateSheetStyle(
@@ -4624,54 +4624,54 @@ void OverlayManager::OnBindSheetInner(std::function<void(const std::string&)>&& 
     std::function<void(const float)>&& onWidthDidChange, std::function<void(const float)>&& onTypeDidChange,
     std::function<void()>&& sheetSpringBack, const RefPtr<FrameNode>& targetNode, bool isStartByUIContext)
 {
-    CHECK_NULL_VOID(sheetContentNode);
-    sheetContentNode->GetRenderContext()->SetIsModalRootNode(true);
-    auto titleBuilder = AceType::DynamicCast<FrameNode>(buildtitleNodeFunc());
-    if (titleBuilder) {
-        titleBuilder->GetRenderContext()->SetIsModalRootNode(true);
-    }
+    // CHECK_NULL_VOID(sheetContentNode);
+    // sheetContentNode->GetRenderContext()->SetIsModalRootNode(true);
+    // auto titleBuilder = AceType::DynamicCast<FrameNode>(buildtitleNodeFunc());
+    // if (titleBuilder) {
+    //     titleBuilder->GetRenderContext()->SetIsModalRootNode(true);
+    // }
 
-    CHECK_NULL_VOID(targetNode);
-    auto sheetNode = SheetView::CreateSheetPage(
-        targetNode->GetId(), targetNode->GetTag(), sheetContentNode, titleBuilder, std::move(callback), sheetStyle);
-    CHECK_NULL_VOID(sheetNode);
-    SetSheetProperty(sheetNode, sheetStyle, std::move(onAppear), std::move(onDisappear), std::move(shouldDismiss),
-        std::move(onWillDismiss), std::move(onWillAppear), std::move(onWillDisappear), std::move(onHeightDidChange),
-        std::move(onDetentsDidChange), std::move(onWidthDidChange), std::move(onTypeDidChange),
-        std::move(sheetSpringBack));
-    SaveSheePageNode(sheetNode, sheetContentNode, targetNode, isStartByUIContext);
-    auto maskNode = CreateSheetMask(sheetNode, targetNode, sheetStyle);
-    CHECK_NULL_VOID(maskNode);
+    // CHECK_NULL_VOID(targetNode);
+    // auto sheetNode = SheetView::CreateSheetPage(
+    //     targetNode->GetId(), targetNode->GetTag(), sheetContentNode, titleBuilder, std::move(callback), sheetStyle);
+    // CHECK_NULL_VOID(sheetNode);
+    // SetSheetProperty(sheetNode, sheetStyle, std::move(onAppear), std::move(onDisappear), std::move(shouldDismiss),
+    //     std::move(onWillDismiss), std::move(onWillAppear), std::move(onWillDisappear), std::move(onHeightDidChange),
+    //     std::move(onDetentsDidChange), std::move(onWidthDidChange), std::move(onTypeDidChange),
+    //     std::move(sheetSpringBack));
+    // SaveSheePageNode(sheetNode, sheetContentNode, targetNode, isStartByUIContext);
+    // auto maskNode = CreateSheetMask(sheetNode, targetNode, sheetStyle);
+    // CHECK_NULL_VOID(maskNode);
 
-    auto sheetNodePattern = sheetNode->GetPattern<SheetPresentationPattern>();
-    CHECK_NULL_VOID(sheetNodePattern);
-    if (onWillAppear) {
-        TAG_LOGI(AceLogTag::ACE_SHEET, "bindSheet lifecycle change to onWillAppear state.");
-        onWillAppear();
-    }
-    if (!AceApplicationInfo::GetInstance().GreatOrEqualTargetAPIVersion(PlatformVersion::VERSION_TWELVE)) {
-        sheetNodePattern->OnAppear();
-    }
+    // auto sheetNodePattern = sheetNode->GetPattern<SheetPresentationPattern>();
+    // CHECK_NULL_VOID(sheetNodePattern);
+    // if (onWillAppear) {
+    //     TAG_LOGI(AceLogTag::ACE_SHEET, "bindSheet lifecycle change to onWillAppear state.");
+    //     onWillAppear();
+    // }
+    // if (!AceApplicationInfo::GetInstance().GreatOrEqualTargetAPIVersion(PlatformVersion::VERSION_TWELVE)) {
+    //     sheetNodePattern->OnAppear();
+    // }
 
-    // start transition animation
-    auto sheetType = sheetNodePattern->GetSheetType();
-    if (sheetType == SheetType::SHEET_POPUP) {
-        PlayBubbleStyleSheetTransition(sheetNode, true);
-    } else {
-        PlaySheetTransition(sheetNode, true);
-    }
+    // // start transition animation
+    // auto sheetType = sheetNodePattern->GetSheetType();
+    // if (sheetType == SheetType::SHEET_POPUP) {
+    //     PlayBubbleStyleSheetTransition(sheetNode, true);
+    // } else {
+    //     PlaySheetTransition(sheetNode, true);
+    // }
 
-    auto pageNode = AceType::DynamicCast<FrameNode>(maskNode->GetParent());
-    CHECK_NULL_VOID(pageNode);
-    // when sheet shows in page
-    if (pageNode->GetTag() == V2::PAGE_ETS_TAG) {
-        // set focus on sheet when page has more than one child
-        auto focusView = pageNode->GetPattern<FocusView>();
-        CHECK_NULL_VOID(focusView);
-        auto focusHub = sheetNode->GetFocusHub();
-        CHECK_NULL_VOID(focusHub);
-        focusView->SetViewRootScope(focusHub);
-    }
+    // auto pageNode = AceType::DynamicCast<FrameNode>(maskNode->GetParent());
+    // CHECK_NULL_VOID(pageNode);
+    // // when sheet shows in page
+    // if (pageNode->GetTag() == V2::PAGE_ETS_TAG) {
+    //     // set focus on sheet when page has more than one child
+    //     auto focusView = pageNode->GetPattern<FocusView>();
+    //     CHECK_NULL_VOID(focusView);
+    //     auto focusHub = sheetNode->GetFocusHub();
+    //     CHECK_NULL_VOID(focusHub);
+    //     focusView->SetViewRootScope(focusHub);
+    // }
 }
 
 void OverlayManager::SetSheetProperty(const RefPtr<FrameNode>& sheetPageNode, NG::SheetStyle& sheetStyle,
@@ -4775,106 +4775,106 @@ bool OverlayManager::CreateSheetKey(const RefPtr<NG::FrameNode>& sheetContentNod
 void OverlayManager::UpdateSheetMask(const RefPtr<FrameNode>& maskNode, const RefPtr<FrameNode>& sheetNode,
     const SheetStyle& sheetStyle, bool isPartialUpdate)
 {
-    auto maskRenderContext = maskNode->GetRenderContext();
-    CHECK_NULL_VOID(maskRenderContext);
-    auto pipeline = PipelineContext::GetCurrentContext();
-    CHECK_NULL_VOID(pipeline);
-    auto sheetTheme = pipeline->GetTheme<SheetTheme>();
-    CHECK_NULL_VOID(sheetTheme);
-    auto sheetLayoutProps = sheetNode->GetLayoutProperty<SheetPresentationProperty>();
-    CHECK_NULL_VOID(sheetLayoutProps);
-    maskNode->GetEventHub<EventHub>()->GetOrCreateGestureEventHub()->SetHitTestMode(HitTestMode::HTMDEFAULT);
+    // auto maskRenderContext = maskNode->GetRenderContext();
+    // CHECK_NULL_VOID(maskRenderContext);
+    // auto pipeline = PipelineContext::GetCurrentContext();
+    // CHECK_NULL_VOID(pipeline);
+    // auto sheetTheme = pipeline->GetTheme<SheetTheme>();
+    // CHECK_NULL_VOID(sheetTheme);
+    // auto sheetLayoutProps = sheetNode->GetLayoutProperty<SheetPresentationProperty>();
+    // CHECK_NULL_VOID(sheetLayoutProps);
+    // maskNode->GetEventHub<EventHub>()->GetOrCreateGestureEventHub()->SetHitTestMode(HitTestMode::HTMDEFAULT);
 
-    if (!AceApplicationInfo::GetInstance().GreatOrEqualTargetAPIVersion(PlatformVersion::VERSION_ELEVEN)) {
-        UpdateSheetMaskBackgroundColor(maskNode, maskRenderContext, sheetStyle);
-    } else {
-        if (sheetStyle.maskColor.has_value() || !isPartialUpdate) {
-            maskRenderContext->UpdateBackgroundColor(sheetStyle.maskColor.value_or(sheetTheme->GetMaskColor()));
-        }
-        auto eventConfirmHub = maskNode->GetOrCreateGestureEventHub();
-        CHECK_NULL_VOID(eventConfirmHub);
+    // if (!AceApplicationInfo::GetInstance().GreatOrEqualTargetAPIVersion(PlatformVersion::VERSION_ELEVEN)) {
+    //     UpdateSheetMaskBackgroundColor(maskNode, maskRenderContext, sheetStyle);
+    // } else {
+    //     if (sheetStyle.maskColor.has_value() || !isPartialUpdate) {
+    //         maskRenderContext->UpdateBackgroundColor(sheetStyle.maskColor.value_or(sheetTheme->GetMaskColor()));
+    //     }
+    //     auto eventConfirmHub = maskNode->GetOrCreateGestureEventHub();
+    //     CHECK_NULL_VOID(eventConfirmHub);
 
-        auto maskNodeId = maskNode->GetId();
-        auto iter = sheetMaskClickEventMap_.find(maskNodeId);
-        if (iter == sheetMaskClickEventMap_.end() && sheetStyle.interactive.has_value() &&
-            !sheetStyle.interactive.value()) {
-            auto sheetMaskClickEvent = AceType::MakeRefPtr<NG::ClickEvent>(
-                [weak = AceType::WeakClaim(AceType::RawPtr(sheetNode))](const GestureEvent& /* info */) {
-                    auto sheet = weak.Upgrade();
-                    CHECK_NULL_VOID(sheet);
-                    auto sheetPattern = sheet->GetPattern<SheetPresentationPattern>();
-                    CHECK_NULL_VOID(sheetPattern);
-                    if (sheetPattern->IsDragging()) {
-                        return;
-                    }
-                    sheetPattern->SheetInteractiveDismiss(BindSheetDismissReason::TOUCH_OUTSIDE);
-                });
-            sheetMaskClickEventMap_.emplace(maskNodeId, sheetMaskClickEvent);
-            eventConfirmHub->AddClickEvent(sheetMaskClickEvent);
-            return;
-        }
+    //     auto maskNodeId = maskNode->GetId();
+    //     auto iter = sheetMaskClickEventMap_.find(maskNodeId);
+    //     if (iter == sheetMaskClickEventMap_.end() && sheetStyle.interactive.has_value() &&
+    //         !sheetStyle.interactive.value()) {
+    //         auto sheetMaskClickEvent = AceType::MakeRefPtr<NG::ClickEvent>(
+    //             [weak = AceType::WeakClaim(AceType::RawPtr(sheetNode))](const GestureEvent& /* info */) {
+    //                 auto sheet = weak.Upgrade();
+    //                 CHECK_NULL_VOID(sheet);
+    //                 auto sheetPattern = sheet->GetPattern<SheetPresentationPattern>();
+    //                 CHECK_NULL_VOID(sheetPattern);
+    //                 if (sheetPattern->IsDragging()) {
+    //                     return;
+    //                 }
+    //                 sheetPattern->SheetInteractiveDismiss(BindSheetDismissReason::TOUCH_OUTSIDE);
+    //             });
+    //         sheetMaskClickEventMap_.emplace(maskNodeId, sheetMaskClickEvent);
+    //         eventConfirmHub->AddClickEvent(sheetMaskClickEvent);
+    //         return;
+    //     }
 
-        if ((!sheetStyle.interactive.has_value() && !isPartialUpdate &&
-                sheetNode->GetPattern<SheetPresentationPattern>()->GetSheetType() == SheetType::SHEET_POPUP) ||
-            sheetStyle.interactive.value_or(false)) {
-            maskNode->GetEventHub<EventHub>()->GetOrCreateGestureEventHub()->SetHitTestMode(
-                HitTestMode::HTMTRANSPARENT);
-            maskRenderContext->UpdateBackgroundColor(Color::TRANSPARENT);
-            eventConfirmHub->RemoveClickEvent(iter->second);
-            sheetMaskClickEventMap_.erase(maskNodeId);
-        }
-    }
+    //     if ((!sheetStyle.interactive.has_value() && !isPartialUpdate &&
+    //             sheetNode->GetPattern<SheetPresentationPattern>()->GetSheetType() == SheetType::SHEET_POPUP) ||
+    //         sheetStyle.interactive.value_or(false)) {
+    //         maskNode->GetEventHub<EventHub>()->GetOrCreateGestureEventHub()->SetHitTestMode(
+    //             HitTestMode::HTMTRANSPARENT);
+    //         maskRenderContext->UpdateBackgroundColor(Color::TRANSPARENT);
+    //         eventConfirmHub->RemoveClickEvent(iter->second);
+    //         sheetMaskClickEventMap_.erase(maskNodeId);
+    //     }
+    // }
 }
 
 void OverlayManager::PlayBubbleStyleSheetTransition(RefPtr<FrameNode> sheetNode, bool isTransitionIn)
 {
-    auto sheetPattern = sheetNode->GetPattern<SheetPresentationPattern>();
-    CHECK_NULL_VOID(sheetPattern);
-    if (isTransitionIn) {
-        sheetPattern->ResetToInvisible();
-        sheetPattern->SetCurrentHeight(sheetHeight_);
-        sheetPattern->StartOffsetEnteringAnimation();
-        sheetPattern->FireOnHeightDidChange(sheetHeight_);
-        sheetPattern->StartAlphaEnteringAnimation([sheetWK = WeakClaim(RawPtr(sheetNode))] {
-            auto sheet = sheetWK.Upgrade();
-            CHECK_NULL_VOID(sheet);
-            auto sheetPattern = sheet->GetPattern<SheetPresentationPattern>();
-            CHECK_NULL_VOID(sheetPattern);
-            sheetPattern->ProcessColumnRect();
-            if (AceApplicationInfo::GetInstance().GreatOrEqualTargetAPIVersion(PlatformVersion::VERSION_TWELVE)) {
-                sheetPattern->OnAppear();
-            }
-        });
-    } else {
-        sheetPattern->StartOffsetExitingAnimation();
-        sheetPattern->StartAlphaExitingAnimation(
-            [rootWeak = rootNodeWeak_, sheetWK = WeakClaim(RawPtr(sheetNode)), id = Container::CurrentId(),
-                weakOverlayManager = WeakClaim(this)] {
-                ContainerScope scope(id);
-                auto context = PipelineContext::GetCurrentContext();
-                CHECK_NULL_VOID(context);
-                auto taskExecutor = context->GetTaskExecutor();
-                CHECK_NULL_VOID(taskExecutor);
-                // animation finish event should be posted to UI thread.
-                taskExecutor->PostTask(
-                    [rootWeak, sheetWK, id, weakOverlayManager]() {
-                        auto sheet = sheetWK.Upgrade();
-                        auto overlayManager = weakOverlayManager.Upgrade();
-                        CHECK_NULL_VOID(sheet && overlayManager);
-                        ContainerScope scope(id);
-                        if (!sheet->GetPattern<SheetPresentationPattern>()->IsExecuteOnDisappear()) {
-                            sheet->GetPattern<SheetPresentationPattern>()->OnDisappear();
-                        }
-                        auto root = overlayManager->FindWindowScene(sheet);
-                        CHECK_NULL_VOID(root);
-                        auto sheetParent = DynamicCast<FrameNode>(sheet->GetParent());
-                        CHECK_NULL_VOID(sheetParent);
-                        overlayManager->RemoveChildWithService(root, sheetParent);
-                        root->MarkDirtyNode(PROPERTY_UPDATE_MEASURE_SELF);
-                    },
-                    TaskExecutor::TaskType::UI, "ArkUIOverlaySheetExitingAnimation");
-            });
-    }
+    // auto sheetPattern = sheetNode->GetPattern<SheetPresentationPattern>();
+    // CHECK_NULL_VOID(sheetPattern);
+    // if (isTransitionIn) {
+    //     sheetPattern->ResetToInvisible();
+    //     sheetPattern->SetCurrentHeight(sheetHeight_);
+    //     sheetPattern->StartOffsetEnteringAnimation();
+    //     sheetPattern->FireOnHeightDidChange(sheetHeight_);
+    //     sheetPattern->StartAlphaEnteringAnimation([sheetWK = WeakClaim(RawPtr(sheetNode))] {
+    //         auto sheet = sheetWK.Upgrade();
+    //         CHECK_NULL_VOID(sheet);
+    //         auto sheetPattern = sheet->GetPattern<SheetPresentationPattern>();
+    //         CHECK_NULL_VOID(sheetPattern);
+    //         sheetPattern->ProcessColumnRect();
+    //         if (AceApplicationInfo::GetInstance().GreatOrEqualTargetAPIVersion(PlatformVersion::VERSION_TWELVE)) {
+    //             sheetPattern->OnAppear();
+    //         }
+    //     });
+    // } else {
+    //     sheetPattern->StartOffsetExitingAnimation();
+    //     sheetPattern->StartAlphaExitingAnimation(
+    //         [rootWeak = rootNodeWeak_, sheetWK = WeakClaim(RawPtr(sheetNode)), id = Container::CurrentId(),
+    //             weakOverlayManager = WeakClaim(this)] {
+    //             ContainerScope scope(id);
+    //             auto context = PipelineContext::GetCurrentContext();
+    //             CHECK_NULL_VOID(context);
+    //             auto taskExecutor = context->GetTaskExecutor();
+    //             CHECK_NULL_VOID(taskExecutor);
+    //             // animation finish event should be posted to UI thread.
+    //             taskExecutor->PostTask(
+    //                 [rootWeak, sheetWK, id, weakOverlayManager]() {
+    //                     auto sheet = sheetWK.Upgrade();
+    //                     auto overlayManager = weakOverlayManager.Upgrade();
+    //                     CHECK_NULL_VOID(sheet && overlayManager);
+    //                     ContainerScope scope(id);
+    //                     if (!sheet->GetPattern<SheetPresentationPattern>()->IsExecuteOnDisappear()) {
+    //                         sheet->GetPattern<SheetPresentationPattern>()->OnDisappear();
+    //                     }
+    //                     auto root = overlayManager->FindWindowScene(sheet);
+    //                     CHECK_NULL_VOID(root);
+    //                     auto sheetParent = DynamicCast<FrameNode>(sheet->GetParent());
+    //                     CHECK_NULL_VOID(sheetParent);
+    //                     overlayManager->RemoveChildWithService(root, sheetParent);
+    //                     root->MarkDirtyNode(PROPERTY_UPDATE_MEASURE_SELF);
+    //                 },
+    //                 TaskExecutor::TaskType::UI, "ArkUIOverlaySheetExitingAnimation");
+    //         });
+    // }
 }
 
 void OverlayManager::PlaySheetMaskTransition(RefPtr<FrameNode> maskNode, bool isTransitionIn)
@@ -4951,38 +4951,38 @@ bool OverlayManager::CheckTopModalNode(const RefPtr<FrameNode>& topModalNode, in
 
 void OverlayManager::ComputeSheetOffset(NG::SheetStyle& sheetStyle, RefPtr<FrameNode> sheetNode)
 {
-    auto sheetPattern = sheetNode->GetPattern<SheetPresentationPattern>();
-    CHECK_NULL_VOID(sheetPattern);
-    auto sheetMaxHeight = sheetPattern->GetPageHeightWithoutOffset();
-    auto largeHeight = sheetMaxHeight - SHEET_BLANK_MINI_HEIGHT.ConvertToPx();
-    auto geometryNode = sheetNode->GetGeometryNode();
-    CHECK_NULL_VOID(geometryNode);
-    auto sheetHeight = geometryNode->GetFrameSize().Height();
+    // auto sheetPattern = sheetNode->GetPattern<SheetPresentationPattern>();
+    // CHECK_NULL_VOID(sheetPattern);
+    // auto sheetMaxHeight = sheetPattern->GetPageHeightWithoutOffset();
+    // auto largeHeight = sheetMaxHeight - SHEET_BLANK_MINI_HEIGHT.ConvertToPx();
+    // auto geometryNode = sheetNode->GetGeometryNode();
+    // CHECK_NULL_VOID(geometryNode);
+    // auto sheetHeight = geometryNode->GetFrameSize().Height();
 
-    auto sheetType = sheetPattern->GetSheetType();
-    switch (sheetType) {
-        case SheetType::SHEET_BOTTOMLANDSPACE:
-            if (!AceApplicationInfo::GetInstance().GreatOrEqualTargetAPIVersion(PlatformVersion::VERSION_TWELVE)) {
-                sheetHeight_ = largeHeight;
-                break;
-            }
-        case SheetType::SHEET_BOTTOM:
-        case SheetType::SHEET_BOTTOM_FREE_WINDOW:
-            if (!sheetStyle.detents.empty()) {
-                ComputeDetentsSheetOffset(sheetStyle, sheetNode);
-            } else {
-                ComputeSingleGearSheetOffset(sheetStyle, sheetNode);
-            }
-            break;
-        case SheetType::SHEET_CENTER:
-            sheetHeight_ = (sheetHeight + sheetMaxHeight) / SHEET_HALF_SIZE;
-            break;
-        case SheetType::SHEET_POPUP:
-            sheetHeight_ = sheetMaxHeight;
-            break;
-        default:
-            break;
-    }
+    // auto sheetType = sheetPattern->GetSheetType();
+    // switch (sheetType) {
+    //     case SheetType::SHEET_BOTTOMLANDSPACE:
+    //         if (!AceApplicationInfo::GetInstance().GreatOrEqualTargetAPIVersion(PlatformVersion::VERSION_TWELVE)) {
+    //             sheetHeight_ = largeHeight;
+    //             break;
+    //         }
+    //     case SheetType::SHEET_BOTTOM:
+    //     case SheetType::SHEET_BOTTOM_FREE_WINDOW:
+    //         if (!sheetStyle.detents.empty()) {
+    //             ComputeDetentsSheetOffset(sheetStyle, sheetNode);
+    //         } else {
+    //             ComputeSingleGearSheetOffset(sheetStyle, sheetNode);
+    //         }
+    //         break;
+    //     case SheetType::SHEET_CENTER:
+    //         sheetHeight_ = (sheetHeight + sheetMaxHeight) / SHEET_HALF_SIZE;
+    //         break;
+    //     case SheetType::SHEET_POPUP:
+    //         sheetHeight_ = sheetMaxHeight;
+    //         break;
+    //     default:
+    //         break;
+    // }
 }
 
 // if device is phone, fold status, screen is in landscape mode, preferType is BOTTOM
@@ -5764,22 +5764,23 @@ bool OverlayManager::HandleUIExtNodeAngle(int32_t uiExtNodeAngle, RefPtr<FrameNo
 
 bool OverlayManager::HandleUIExtNodeTransform(const AAFwk::Want& want, RefPtr<FrameNode> uiExtNode)
 {
-    auto containerId = Container::CurrentId();
-    auto foldWindow = FoldableWindow::CreateFoldableWindow(containerId);
-    bool isFoldExpand = foldWindow && (foldWindow->IsFoldExpand());
-#if defined(OHOS_STANDARD_SYSTEM) and !defined(ACE_UNITTEST)
-    auto uiExtNodeAngle = want.GetIntParam(WANT_PARAM_UIEXTNODE_ANGLE_KEY, 0);
-#else
-    auto uiExtNodeAngle = 0;
-#endif
-    if (isFoldExpand) {
-        return HandleUIExtNodeSize(want, uiExtNode);
-    }
-    if (UIExtNodeAngleValid(uiExtNodeAngle)) {
-        return HandleUIExtNodeAngle(uiExtNodeAngle, uiExtNode);
-    } else {
-        return HandleUIExtNodeSize(want, uiExtNode);
-    }
+//     auto containerId = Container::CurrentId();
+//     auto foldWindow = FoldableWindow::CreateFoldableWindow(containerId);
+//     bool isFoldExpand = foldWindow && (foldWindow->IsFoldExpand());
+// #if defined(OHOS_STANDARD_SYSTEM) and !defined(ACE_UNITTEST)
+//     auto uiExtNodeAngle = want.GetIntParam(WANT_PARAM_UIEXTNODE_ANGLE_KEY, 0);
+// #else
+//     auto uiExtNodeAngle = 0;
+// #endif
+//     if (isFoldExpand) {
+//         return HandleUIExtNodeSize(want, uiExtNode);
+//     }
+//     if (UIExtNodeAngleValid(uiExtNodeAngle)) {
+//         return HandleUIExtNodeAngle(uiExtNodeAngle, uiExtNode);
+//     } else {
+//         return HandleUIExtNodeSize(want, uiExtNode);
+//     }
+    return true;
 }
 
 bool OverlayManager::UIExtNodeAngleValid(int32_t uiExtNodeAngle)

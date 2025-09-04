@@ -305,20 +305,20 @@ void LayoutProperty::UpdateLayoutConstraint(const LayoutConstraintF& parentConst
 {
     layoutConstraint_ = parentConstraint;
     if (margin_) {
-        marginResult_.reset();
-        auto margin = CreateMargin();
-        if (AceApplicationInfo::GetInstance().GreatOrEqualTargetAPIVersion(PlatformVersion::VERSION_TWELVE)) {
-            MinusPaddingToNonNegativeSize(margin, layoutConstraint_->maxSize);
-            MinusPaddingToNonNegativeSize(margin, layoutConstraint_->minSize);
-            MinusPaddingToNonNegativeSize(margin, layoutConstraint_->percentReference);
-        } else {
-            MinusPaddingToSize(margin, layoutConstraint_->maxSize);
-            MinusPaddingToSize(margin, layoutConstraint_->minSize);
-            MinusPaddingToSize(margin, layoutConstraint_->percentReference);
-        }
-        // already has non negative protection
-        MinusPaddingToSize(margin, layoutConstraint_->selfIdealSize);
-        MinusPaddingToSize(margin, layoutConstraint_->parentIdealSize);
+        // marginResult_.reset();
+        // auto margin = CreateMargin();
+        // if (AceApplicationInfo::GetInstance().GreatOrEqualTargetAPIVersion(PlatformVersion::VERSION_TWELVE)) {
+        //     MinusPaddingToNonNegativeSize(margin, layoutConstraint_->maxSize);
+        //     MinusPaddingToNonNegativeSize(margin, layoutConstraint_->minSize);
+        //     MinusPaddingToNonNegativeSize(margin, layoutConstraint_->percentReference);
+        // } else {
+        //     MinusPaddingToSize(margin, layoutConstraint_->maxSize);
+        //     MinusPaddingToSize(margin, layoutConstraint_->minSize);
+        //     MinusPaddingToSize(margin, layoutConstraint_->percentReference);
+        // }
+        // // already has non negative protection
+        // MinusPaddingToSize(margin, layoutConstraint_->selfIdealSize);
+        // MinusPaddingToSize(margin, layoutConstraint_->parentIdealSize);
     }
     auto originMax = layoutConstraint_->maxSize;
     if (calcLayoutConstraint_) {
@@ -557,25 +557,25 @@ void LayoutProperty::UpdateContentConstraint()
         contentConstraint_->percentReference.SetHeight(contentConstraint_->parentIdealSize.Height().value());
     }
     if (padding_) {
-        auto paddingF = ConvertToPaddingPropertyF(
-            *padding_, contentConstraint_->scaleProperty, contentConstraint_->percentReference.Width());
-        if (AceApplicationInfo::GetInstance().GreatOrEqualTargetAPIVersion(PlatformVersion::VERSION_TWELVE)) {
-            contentConstraint_->MinusPaddingToNonNegativeSize(
-                paddingF.left, paddingF.right, paddingF.top, paddingF.bottom);
-        } else {
-            contentConstraint_->MinusPadding(paddingF.left, paddingF.right, paddingF.top, paddingF.bottom);
-        }
+        // auto paddingF = ConvertToPaddingPropertyF(
+        //     *padding_, contentConstraint_->scaleProperty, contentConstraint_->percentReference.Width());
+        // if (AceApplicationInfo::GetInstance().GreatOrEqualTargetAPIVersion(PlatformVersion::VERSION_TWELVE)) {
+        //     contentConstraint_->MinusPaddingToNonNegativeSize(
+        //         paddingF.left, paddingF.right, paddingF.top, paddingF.bottom);
+        // } else {
+        //     contentConstraint_->MinusPadding(paddingF.left, paddingF.right, paddingF.top, paddingF.bottom);
+        // }
     }
     if (borderWidth_) {
-        auto borderWidthF = ConvertToBorderWidthPropertyF(
-            *borderWidth_, contentConstraint_->scaleProperty, layoutConstraint_->percentReference.Width());
-        if (AceApplicationInfo::GetInstance().GreatOrEqualTargetAPIVersion(PlatformVersion::VERSION_TWELVE)) {
-            contentConstraint_->MinusPaddingToNonNegativeSize(
-                borderWidthF.leftDimen, borderWidthF.rightDimen, borderWidthF.topDimen, borderWidthF.bottomDimen);
-        } else {
-            contentConstraint_->MinusPadding(
-                borderWidthF.leftDimen, borderWidthF.rightDimen, borderWidthF.topDimen, borderWidthF.bottomDimen);
-        }
+        // auto borderWidthF = ConvertToBorderWidthPropertyF(
+        //     *borderWidth_, contentConstraint_->scaleProperty, layoutConstraint_->percentReference.Width());
+        // if (AceApplicationInfo::GetInstance().GreatOrEqualTargetAPIVersion(PlatformVersion::VERSION_TWELVE)) {
+        //     contentConstraint_->MinusPaddingToNonNegativeSize(
+        //         borderWidthF.leftDimen, borderWidthF.rightDimen, borderWidthF.topDimen, borderWidthF.bottomDimen);
+        // } else {
+        //     contentConstraint_->MinusPadding(
+        //         borderWidthF.leftDimen, borderWidthF.rightDimen, borderWidthF.topDimen, borderWidthF.bottomDimen);
+        // }
     }
 }
 
@@ -842,9 +842,10 @@ void LayoutProperty::UpdateLayoutDirection(TextDirection value)
 TextDirection LayoutProperty::GetNonAutoLayoutDirection() const
 {
     auto direction = layoutDirection_.value_or(TextDirection::AUTO);
-    return direction != TextDirection::AUTO
-               ? direction
-               : (AceApplicationInfo::GetInstance().IsRightToLeft() ? TextDirection::RTL : TextDirection::LTR);
+    // return direction != TextDirection::AUTO
+    //            ? direction
+    //            : (AceApplicationInfo::GetInstance().IsRightToLeft() ? TextDirection::RTL : TextDirection::LTR);
+    return direction;
 }
 
 void LayoutProperty::UpdateLayoutWeight(float value)

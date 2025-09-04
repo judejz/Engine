@@ -36,7 +36,8 @@
 #define ARKUI_NATIVE_STYLED_STRING_H
 
 // should be careful this path is not same in SDK.
-#include "drawing_text_typography.h"
+// #include "drawing_text_typography.h"
+#include "native_drawing/drawing_text_typography.h"
 
 #ifdef __cplusplus
 extern "C" {

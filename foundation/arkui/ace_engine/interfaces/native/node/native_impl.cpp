@@ -23,7 +23,8 @@
 #include "node/node_model.h"
 #include "node_extened.h"
 
-#include "base/log/log_wrapper.h"
+// #include "base/log/log_wrapper.h"
+#include "hilog/log.h"
 
 namespace {
 
@@ -209,6 +210,7 @@ void* OH_ArkUI_GetNativeAPI(ArkUI_NativeAPIVariantKind type, int32_t version)
 
 void* OH_ArkUI_QueryModuleInterfaceByName(ArkUI_NativeAPIVariantKind type, const char* structName)
 {
+    TAG_LOGE(OHOS::Ace::AceLogTag::ACE_NATIVE_NODE, "OH_ArkUI_QueryModuleInterfaceByName");
     if (!OHOS::Ace::NodeModel::InitialFullImpl()) {
         TAG_LOGE(OHOS::Ace::AceLogTag::ACE_NATIVE_NODE,
             "fail to get %{public}d node api family, impl library is not found", type);

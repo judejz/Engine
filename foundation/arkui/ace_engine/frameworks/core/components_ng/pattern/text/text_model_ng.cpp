@@ -35,7 +35,7 @@ namespace OHOS::Ace {
 
 std::unique_ptr<TextModel> TextModel::instance_ = nullptr;
 std::mutex TextModel::mutex_;
-
+#define NG_BUILD
 TextModel* TextModel::GetInstance()
 {
     if (!instance_) {
@@ -111,13 +111,13 @@ RefPtr<FrameNode> TextModelNG::CreateFrameNode(int32_t nodeId, const std::string
     }
     // set draggable for framenode
     if (frameNode->IsFirstBuilding()) {
-        auto pipeline = PipelineContext::GetCurrentContextSafelyWithCheck();
-        CHECK_NULL_RETURN(pipeline, nullptr);
-        auto draggable = pipeline->GetDraggable<TextTheme>();
-        frameNode->SetDraggable(draggable);
-        auto gestureHub = frameNode->GetOrCreateGestureEventHub();
-        CHECK_NULL_RETURN(gestureHub, nullptr);
-        gestureHub->SetTextDraggable(true);
+        // auto pipeline = PipelineContext::GetCurrentContextSafelyWithCheck();
+        // CHECK_NULL_RETURN(pipeline, nullptr);
+        // auto draggable = pipeline->GetDraggable<TextTheme>();
+        // frameNode->SetDraggable(draggable);
+        // auto gestureHub = frameNode->GetOrCreateGestureEventHub();
+        // CHECK_NULL_RETURN(gestureHub, nullptr);
+        // gestureHub->SetTextDraggable(true);
     }
 
     auto textPattern = frameNode->GetPattern<TextPattern>();

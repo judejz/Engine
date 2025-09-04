@@ -49,8 +49,9 @@ if (!is_ohos) {
     "${relational_store_native_path}/rdb/mock/src/rdb_fault_hiview_reporter.cpp",
   ]
 }
-
+print("sjq: is_ohos && !build_ohos_sdk 1")
 if (is_ohos && !build_ohos_sdk) {
+  print("sjq: is_ohos && !build_ohos_sdk")
   config("native_rdb_config") {
     visibility = [ ":*" ]
 
@@ -153,7 +154,7 @@ if (is_ohos && !build_ohos_sdk) {
       "ability_base:zuri",
       "ability_runtime:dataobs_manager",
       "access_token:libaccesstoken_sdk",
-      "c_utils:utils",
+      # "c_utils:utils",
       "device_manager:devicemanagersdk",
       "hilog:libhilog",
       "hisysevent:libhisysevent",
@@ -223,7 +224,7 @@ if (is_ohos && !build_ohos_sdk) {
       "ability_base:zuri",
       "ability_runtime:dataobs_manager",
       "access_token:libaccesstoken_sdk",
-      "c_utils:utils",
+      # "c_utils:utils",
       "device_manager:devicemanagersdk",
       "hilog:libhilog",
       "hisysevent:libhisysevent",
@@ -349,6 +350,7 @@ if (is_ohos && !build_ohos_sdk) {
     part_name = "relational_store"
   }
 } else if (is_mac) {
+  print("sjq: is_mac")
   config("native_rdb_config") {
     visibility = [ ":*" ]
 

@@ -17,7 +17,7 @@
 #define RENDER_SERVICE_BASE_PROPERTY_RS_FILTER_CACHE_MANAGER_H
 
 #include <atomic>
-#if defined(NEW_SKIA) && (defined(RS_ENABLE_GL) || defined(RS_ENABLE_VK))
+// #if defined(NEW_SKIA) && (defined(RS_ENABLE_GL) || defined(RS_ENABLE_VK))
 #include <condition_variable>
 
 #include "event_handler.h"
@@ -139,6 +139,6 @@ private:
 };
 } // namespace Rosen
 } // namespace OHOS
-#endif
+// #endif
 
 #endif // RENDER_SERVICE_BASE_PROPERTY_RS_FILTER_CACHE_MANAGER_H

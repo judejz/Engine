@@ -25,6 +25,7 @@ namespace {
 
 ArkUI_Int32 AddChild(ArkUINodeContentHandle content, ArkUINodeHandle child)
 {
+    LOGE("cjmp:***********************ArkUI_Int32 AddNode************************");
     CHECK_NULL_RETURN(content, ERROR_CODE_PARAM_INVALID);
     CHECK_NULL_RETURN(child, ERROR_CODE_PARAM_INVALID);
     auto* nodeContent = reinterpret_cast<NodeContent*>(content);

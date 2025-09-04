@@ -31,45 +31,45 @@ const std::string DEFAULT_TRACK_BACKGROUND = "#08182431";
 } // namespace
 void SetCloseEffect(ArkUINodeHandle node, ArkUI_Bool value)
 {
-    auto* frameNode = reinterpret_cast<FrameNode*>(node);
-    CHECK_NULL_VOID(frameNode);
-    DataPanelModelNG::SetCloseEffect(frameNode, value);
+    // auto* frameNode = reinterpret_cast<FrameNode*>(node);
+    // CHECK_NULL_VOID(frameNode);
+    // DataPanelModelNG::SetCloseEffect(frameNode, value);
 }
 
 void ResetCloseEffect(ArkUINodeHandle node)
 {
-    auto* frameNode = reinterpret_cast<FrameNode*>(node);
-    CHECK_NULL_VOID(frameNode);
-    DataPanelModelNG::SetCloseEffect(frameNode, IS_CLOSE_EFFECT);
+    // auto* frameNode = reinterpret_cast<FrameNode*>(node);
+    // CHECK_NULL_VOID(frameNode);
+    // DataPanelModelNG::SetCloseEffect(frameNode, IS_CLOSE_EFFECT);
 }
 
 void SetDataPanelTrackBackgroundColor(ArkUINodeHandle node, uint32_t value)
 {
-    auto* frameNode = reinterpret_cast<FrameNode*>(node);
-    CHECK_NULL_VOID(frameNode);
-    DataPanelModelNG::SetTrackBackground(frameNode, Color(value));
+    // auto* frameNode = reinterpret_cast<FrameNode*>(node);
+    // CHECK_NULL_VOID(frameNode);
+    // DataPanelModelNG::SetTrackBackground(frameNode, Color(value));
 }
 
 void ResetDataPanelTrackBackgroundColor(ArkUINodeHandle node)
 {
-    auto* frameNode = reinterpret_cast<FrameNode*>(node);
-    CHECK_NULL_VOID(frameNode);
-    DataPanelModelNG::SetTrackBackground(frameNode, Color::FromString(DEFAULT_TRACK_BACKGROUND));
+    // auto* frameNode = reinterpret_cast<FrameNode*>(node);
+    // CHECK_NULL_VOID(frameNode);
+    // DataPanelModelNG::SetTrackBackground(frameNode, Color::FromString(DEFAULT_TRACK_BACKGROUND));
 }
 
 void SetDataPanelStrokeWidth(ArkUINodeHandle node, ArkUI_Float32 value, int32_t unit)
 {
-    auto* frameNode = reinterpret_cast<FrameNode*>(node);
-    CHECK_NULL_VOID(frameNode);
-    auto unitEnum = static_cast<OHOS::Ace::DimensionUnit>(unit);
-    DataPanelModelNG::SetStrokeWidth(frameNode, Dimension(value, unitEnum));
+    // auto* frameNode = reinterpret_cast<FrameNode*>(node);
+    // CHECK_NULL_VOID(frameNode);
+    // auto unitEnum = static_cast<OHOS::Ace::DimensionUnit>(unit);
+    // DataPanelModelNG::SetStrokeWidth(frameNode, Dimension(value, unitEnum));
 }
 
 void ResetDataPanelStrokeWidth(ArkUINodeHandle node)
 {
-    auto* frameNode = reinterpret_cast<FrameNode*>(node);
-    CHECK_NULL_VOID(frameNode);
-    DataPanelModelNG::SetStrokeWidth(frameNode, Dimension(DEFAULT_STROKE_WIDTH, DimensionUnit::VP));
+    // auto* frameNode = reinterpret_cast<FrameNode*>(node);
+    // CHECK_NULL_VOID(frameNode);
+    // DataPanelModelNG::SetStrokeWidth(frameNode, Dimension(DEFAULT_STROKE_WIDTH, DimensionUnit::VP));
 }
 
 void ConvertThemeColor(std::vector<OHOS::Ace::NG::Gradient>& colors)
@@ -98,93 +98,93 @@ void ConvertThemeColor(std::vector<OHOS::Ace::NG::Gradient>& colors)
 
 void SetValueColors(ArkUINodeHandle node, const struct ArkUIGradientType* gradient)
 {
-    auto* frameNode = reinterpret_cast<FrameNode*>(node);
-    CHECK_NULL_VOID(frameNode);
-    std::vector<OHOS::Ace::NG::Gradient> shadowColors(gradient->length);
-    uint32_t pos = 0;
-    for (uint32_t i = 0; i < gradient->length; i++) {
-        if (gradient->gradientLength[i] == 0) {
-            shadowColors.clear();
-            ConvertThemeColor(shadowColors);
-            break;
-        }
-        OHOS::Ace::NG::Gradient tempGradient;
-        for (uint32_t j = 0; j < gradient->gradientLength[i]; j++, pos++) {
-            OHOS::Ace::NG::GradientColor gradientColor;
-            gradientColor.SetLinearColor(LinearColor(Color(gradient->color[pos])));
-            gradientColor.SetDimension(
-                Dimension(gradient->offset[pos].number, static_cast<DimensionUnit>(gradient->offset[pos].unit)));
-            tempGradient.AddColor(gradientColor);
-        }
-        shadowColors.at(i) = tempGradient;
-    }
-    DataPanelModelNG::SetValueColors(frameNode, shadowColors);
+    // auto* frameNode = reinterpret_cast<FrameNode*>(node);
+    // CHECK_NULL_VOID(frameNode);
+    // std::vector<OHOS::Ace::NG::Gradient> shadowColors(gradient->length);
+    // uint32_t pos = 0;
+    // for (uint32_t i = 0; i < gradient->length; i++) {
+    //     if (gradient->gradientLength[i] == 0) {
+    //         shadowColors.clear();
+    //         ConvertThemeColor(shadowColors);
+    //         break;
+    //     }
+    //     OHOS::Ace::NG::Gradient tempGradient;
+    //     for (uint32_t j = 0; j < gradient->gradientLength[i]; j++, pos++) {
+    //         OHOS::Ace::NG::GradientColor gradientColor;
+    //         gradientColor.SetLinearColor(LinearColor(Color(gradient->color[pos])));
+    //         gradientColor.SetDimension(
+    //             Dimension(gradient->offset[pos].number, static_cast<DimensionUnit>(gradient->offset[pos].unit)));
+    //         tempGradient.AddColor(gradientColor);
+    //     }
+    //     shadowColors.at(i) = tempGradient;
+    // }
+    // DataPanelModelNG::SetValueColors(frameNode, shadowColors);
 }
 
 void ResetValueColors(ArkUINodeHandle node)
 {
-    auto* frameNode = reinterpret_cast<FrameNode*>(node);
-    CHECK_NULL_VOID(frameNode);
-    std::vector<OHOS::Ace::NG::Gradient> colors;
-    ConvertThemeColor(colors);
-    DataPanelModelNG::SetValueColors(frameNode, colors);
+    // auto* frameNode = reinterpret_cast<FrameNode*>(node);
+    // CHECK_NULL_VOID(frameNode);
+    // std::vector<OHOS::Ace::NG::Gradient> colors;
+    // ConvertThemeColor(colors);
+    // DataPanelModelNG::SetValueColors(frameNode, colors);
 }
 
 void SetTrackShadow(ArkUINodeHandle node, const struct ArkUIGradientType* gradient, ArkUI_Float32 radius,
     ArkUI_Float32 offsetX, ArkUI_Float32 offsetY)
 {
-    auto* frameNode = reinterpret_cast<FrameNode*>(node);
-    CHECK_NULL_VOID(frameNode);
-    OHOS::Ace::NG::DataPanelShadow shadow;
+    // auto* frameNode = reinterpret_cast<FrameNode*>(node);
+    // CHECK_NULL_VOID(frameNode);
+    // OHOS::Ace::NG::DataPanelShadow shadow;
 
-    std::vector<OHOS::Ace::NG::Gradient> shadowColors(gradient->length);
-    uint32_t pos = 0;
-    for (uint32_t i = 0; i < gradient->length; i++) {
-        if (gradient->gradientLength[i] == 0) {
-            shadowColors.clear();
-            ConvertThemeColor(shadowColors);
-            break;
-        }
-        OHOS::Ace::NG::Gradient tempGradient;
-        for (uint32_t j = 0; j < gradient->gradientLength[i]; j++, pos++) {
-            OHOS::Ace::NG::GradientColor gradientColor;
-            gradientColor.SetLinearColor(LinearColor(Color(gradient->color[pos])));
-            gradientColor.SetDimension(
-                Dimension(gradient->offset[pos].number, static_cast<DimensionUnit>(gradient->offset[pos].unit)));
-            tempGradient.AddColor(gradientColor);
-        }
-        shadowColors.at(i) = tempGradient;
-    }
+    // std::vector<OHOS::Ace::NG::Gradient> shadowColors(gradient->length);
+    // uint32_t pos = 0;
+    // for (uint32_t i = 0; i < gradient->length; i++) {
+    //     if (gradient->gradientLength[i] == 0) {
+    //         shadowColors.clear();
+    //         ConvertThemeColor(shadowColors);
+    //         break;
+    //     }
+    //     OHOS::Ace::NG::Gradient tempGradient;
+    //     for (uint32_t j = 0; j < gradient->gradientLength[i]; j++, pos++) {
+    //         OHOS::Ace::NG::GradientColor gradientColor;
+    //         gradientColor.SetLinearColor(LinearColor(Color(gradient->color[pos])));
+    //         gradientColor.SetDimension(
+    //             Dimension(gradient->offset[pos].number, static_cast<DimensionUnit>(gradient->offset[pos].unit)));
+    //         tempGradient.AddColor(gradientColor);
+    //     }
+    //     shadowColors.at(i) = tempGradient;
+    // }
 
-    shadow.radius = radius;
-    shadow.offsetX = offsetX;
-    shadow.offsetY = offsetY;
-    shadow.colors = shadowColors;
-    DataPanelModelNG::SetShadowOption(frameNode, shadow);
+    // shadow.radius = radius;
+    // shadow.offsetX = offsetX;
+    // shadow.offsetY = offsetY;
+    // shadow.colors = shadowColors;
+    // DataPanelModelNG::SetShadowOption(frameNode, shadow);
 }
 
 void SetNullTrackShadow(ArkUINodeHandle node)
 {
-    auto* frameNode = reinterpret_cast<FrameNode*>(node);
-    CHECK_NULL_VOID(frameNode);
-    DataPanelShadow shadow;
-    shadow.isShadowVisible = false;
-    DataPanelModelNG::SetShadowOption(frameNode, shadow);
+    // auto* frameNode = reinterpret_cast<FrameNode*>(node);
+    // CHECK_NULL_VOID(frameNode);
+    // DataPanelShadow shadow;
+    // shadow.isShadowVisible = false;
+    // DataPanelModelNG::SetShadowOption(frameNode, shadow);
 }
 
 void ResetTrackShadow(ArkUINodeHandle node)
 {
-    auto* frameNode = reinterpret_cast<FrameNode*>(node);
-    CHECK_NULL_VOID(frameNode);
-    DataPanelShadow shadow;
-    shadow.isShadowVisible = true;
-    shadow.radius = DEFAULT_RADIUS;
-    shadow.offsetX = DEFAULT_OFFSET_X;
-    shadow.offsetY = DEFAULT_OFFSET_Y;
-    std::vector<OHOS::Ace::NG::Gradient> colors;
-    ConvertThemeColor(colors);
-    shadow.colors = colors;
-    DataPanelModelNG::SetShadowOption(frameNode, shadow);
+    // auto* frameNode = reinterpret_cast<FrameNode*>(node);
+    // CHECK_NULL_VOID(frameNode);
+    // DataPanelShadow shadow;
+    // shadow.isShadowVisible = true;
+    // shadow.radius = DEFAULT_RADIUS;
+    // shadow.offsetX = DEFAULT_OFFSET_X;
+    // shadow.offsetY = DEFAULT_OFFSET_Y;
+    // std::vector<OHOS::Ace::NG::Gradient> colors;
+    // ConvertThemeColor(colors);
+    // shadow.colors = colors;
+    // DataPanelModelNG::SetShadowOption(frameNode, shadow);
 }
 
 namespace NodeModifier {

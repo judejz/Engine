@@ -16,19 +16,21 @@
 #ifndef VSYNC_SYSTEM_ABILITY_LISTENER_H
 #define VSYNC_SYSTEM_ABILITY_LISTENER_H
 
-#include "system_ability_status_change_stub.h"
+// #include "system_ability_status_change_stub.h"
+#include "string.h"
 
 namespace OHOS {
 namespace Rosen {
-class VSyncSystemAbilityListener : public SystemAbilityStatusChangeStub {
+// class VSyncSystemAbilityListener : public SystemAbilityStatusChangeStub {
+class VSyncSystemAbilityListener {
 public:
     VSyncSystemAbilityListener(
         const std::string& threadName, const std::string& uid, const std::string& pid, const std::string& tid)
         : threadName_(threadName), uid_(uid), pid_(pid), tid_(tid)
     {}
     virtual ~VSyncSystemAbilityListener() = default;
-    virtual void OnAddSystemAbility(int32_t systemAbilityId, const std::string& deviceId) override;
-    virtual void OnRemoveSystemAbility(int32_t systemAbilityId, const std::string& deviceId) override;
+    virtual void OnAddSystemAbility(int32_t systemAbilityId, const std::string& deviceId);
+    virtual void OnRemoveSystemAbility(int32_t systemAbilityId, const std::string& deviceId);
 
 private:
     std::string threadName_;

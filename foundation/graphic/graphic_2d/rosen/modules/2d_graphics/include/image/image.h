@@ -213,7 +213,9 @@ private:
     std::shared_ptr<VKTextureInfo> vkTextureInfo_ = nullptr;
 #endif
 };
-
+#ifndef ACE_ENABLE_GPU
+#define ACE_ENABLE_GPU
+#endif
 class DRAWING_API BackendTexture {
 public:
     BackendTexture() noexcept;

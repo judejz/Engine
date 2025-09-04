@@ -140,32 +140,32 @@ void TimePickerColumnPattern::OnModifyDone()
 
 void TimePickerColumnPattern::InitHapticController(const RefPtr<FrameNode>& host)
 {
-    CHECK_NULL_VOID(host);
-    auto blendNode = DynamicCast<FrameNode>(host->GetParent());
-    CHECK_NULL_VOID(blendNode);
-    auto stackNode = DynamicCast<FrameNode>(blendNode->GetParent());
-    CHECK_NULL_VOID(stackNode);
-    auto parentNode = DynamicCast<FrameNode>(stackNode->GetParent());
-    CHECK_NULL_VOID(parentNode);
-    auto timePickerRowPattern = parentNode->GetPattern<TimePickerRowPattern>();
-    CHECK_NULL_VOID(timePickerRowPattern);
-    if (timePickerRowPattern->GetIsEnableHaptic()) {
-        isEnableHaptic_ = true;
-        if (!hapticController_) {
-            auto context = PipelineContext::GetCurrentContext();
-            CHECK_NULL_VOID(context);
-            context->AddAfterLayoutTask([weak = WeakClaim(this)]() {
-                auto pattern = weak.Upgrade();
-                CHECK_NULL_VOID(pattern);
-                pattern->hapticController_ = TimepickerAudioHapticFactory::GetInstance();
-            });
-        }
-    } else {
-        isEnableHaptic_ = false;
-        if (hapticController_) {
-            hapticController_->Stop();
-        }
-    }
+    // CHECK_NULL_VOID(host);
+    // auto blendNode = DynamicCast<FrameNode>(host->GetParent());
+    // CHECK_NULL_VOID(blendNode);
+    // auto stackNode = DynamicCast<FrameNode>(blendNode->GetParent());
+    // CHECK_NULL_VOID(stackNode);
+    // auto parentNode = DynamicCast<FrameNode>(stackNode->GetParent());
+    // CHECK_NULL_VOID(parentNode);
+    // auto timePickerRowPattern = parentNode->GetPattern<TimePickerRowPattern>();
+    // CHECK_NULL_VOID(timePickerRowPattern);
+    // if (timePickerRowPattern->GetIsEnableHaptic()) {
+    //     isEnableHaptic_ = true;
+    //     if (!hapticController_) {
+    //         auto context = PipelineContext::GetCurrentContext();
+    //         CHECK_NULL_VOID(context);
+    //         context->AddAfterLayoutTask([weak = WeakClaim(this)]() {
+    //             auto pattern = weak.Upgrade();
+    //             CHECK_NULL_VOID(pattern);
+    //             pattern->hapticController_ = TimepickerAudioHapticFactory::GetInstance();
+    //         });
+    //     }
+    // } else {
+    //     isEnableHaptic_ = false;
+    //     if (hapticController_) {
+    //         hapticController_->Stop();
+    //     }
+    // }
 }
 
 void TimePickerColumnPattern::RegisterWindowStateChangedCallback()

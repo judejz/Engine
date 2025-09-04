@@ -247,36 +247,36 @@ T GetAnimatablePropertyStagingValue(std::shared_ptr<ModifierName>& modifier)
 
 void SlideTransitionEffect(const SlideEffect& effect, const RectF& rect, TranslateOptions& translate)
 {
-    switch (effect) {
-        case SlideEffect::LEFT:
-            translate.x = Dimension(-rect.Width());
-            break;
-        case SlideEffect::RIGHT:
-            translate.x = Dimension(rect.Width());
-            break;
-        case SlideEffect::BOTTOM:
-            translate.y = Dimension(rect.Height());
-            break;
-        case SlideEffect::TOP:
-            translate.y = Dimension(-rect.Height());
-            break;
-        case SlideEffect::START:
-            if (AceApplicationInfo::GetInstance().IsRightToLeft()) {
-                translate.x = Dimension(rect.Width());
-                break;
-            }
-            translate.x = Dimension(-rect.Width());
-            break;
-        case SlideEffect::END:
-            if (AceApplicationInfo::GetInstance().IsRightToLeft()) {
-                translate.x = Dimension(-rect.Width());
-                break;
-            }
-            translate.x = Dimension(rect.Width());
-            break;
-        default:
-            break;
-    }
+    // switch (effect) {
+    //     case SlideEffect::LEFT:
+    //         translate.x = Dimension(-rect.Width());
+    //         break;
+    //     case SlideEffect::RIGHT:
+    //         translate.x = Dimension(rect.Width());
+    //         break;
+    //     case SlideEffect::BOTTOM:
+    //         translate.y = Dimension(rect.Height());
+    //         break;
+    //     case SlideEffect::TOP:
+    //         translate.y = Dimension(-rect.Height());
+    //         break;
+    //     case SlideEffect::START:
+    //         if (AceApplicationInfo::GetInstance().IsRightToLeft()) {
+    //             translate.x = Dimension(rect.Width());
+    //             break;
+    //         }
+    //         translate.x = Dimension(-rect.Width());
+    //         break;
+    //     case SlideEffect::END:
+    //         if (AceApplicationInfo::GetInstance().IsRightToLeft()) {
+    //             translate.x = Dimension(-rect.Width());
+    //             break;
+    //         }
+    //         translate.x = Dimension(rect.Width());
+    //         break;
+    //     default:
+    //         break;
+    // }
 }
 } // namespace
 
@@ -298,7 +298,7 @@ void RosenRenderContext::DetachModifiers()
 {
     CHECK_NULL_VOID(rsNode_ && rsNode_->GetType() == Rosen::RSUINodeType::SURFACE_NODE);
     if (transitionEffect_) {
-        transitionEffect_->Detach(this);
+        // transitionEffect_->Detach(this);
     }
     if (translateXYUserModifier_) {
         rsNode_->RemoveModifier(translateXYUserModifier_);
@@ -1586,21 +1586,21 @@ class DrawDragThumbnailCallback : public SurfaceCaptureCallback {
 public:
     void OnSurfaceCapture(std::shared_ptr<Media::PixelMap> pixelMap) override
     {
-        if (pixelMap) {
-#ifdef PIXEL_MAP_SUPPORTED
-            g_pixelMap = PixelMap::CreatePixelMap(reinterpret_cast<void*>(&pixelMap));
-#endif // PIXEL_MAP_SUPPORTED
-        } else {
-            g_pixelMap = nullptr;
-            TAG_LOGE(AceLogTag::ACE_DRAG, "get thumbnail pixelMap failed!");
-        }
+//         if (pixelMap) {
+// #ifdef PIXEL_MAP_SUPPORTED
+//             g_pixelMap = PixelMap::CreatePixelMap(reinterpret_cast<void*>(&pixelMap));
+// #endif // PIXEL_MAP_SUPPORTED
+//         } else {
+//             g_pixelMap = nullptr;
+//             TAG_LOGE(AceLogTag::ACE_DRAG, "get thumbnail pixelMap failed!");
+//         }
 
-        if (callback_ == nullptr) {
-            std::unique_lock<std::mutex> lock(g_mutex);
-            thumbnailGet.notify_all();
-            return;
-        }
-        callback_(g_pixelMap);
+//         if (callback_ == nullptr) {
+//             std::unique_lock<std::mutex> lock(g_mutex);
+//             thumbnailGet.notify_all();
+//             return;
+//         }
+//         callback_(g_pixelMap);
     }
 
     std::function<void(const RefPtr<PixelMap>&)> callback_;
@@ -1812,41 +1812,41 @@ void RosenRenderContext::OnTransformCenterUpdate(const DimensionOffset& center)
 
 void RosenRenderContext::OnTransformMatrixUpdate(const Matrix4& matrix)
 {
-    CHECK_NULL_VOID(rsNode_);
-    if (!transformMatrixModifier_.has_value()) {
-        transformMatrixModifier_ = TransformMatrixModifier();
-    }
-    DecomposedTransform transform;
-    if (!TransformUtil::DecomposeTransform(transform, matrix)) {
-        // fallback to basic matrix decompose
-        Rosen::Vector2f xyTranslateValue { static_cast<float>(matrix.Get(0, 3)), static_cast<float>(matrix.Get(1, 3)) };
-        Rosen::Vector2f scaleValue { 0.0f, 0.0f };
-        AddOrChangeTranslateModifier(rsNode_, transformMatrixModifier_->translateXY,
-            transformMatrixModifier_->translateXYValue, xyTranslateValue);
-        AddOrChangeScaleModifier(
-            rsNode_, transformMatrixModifier_->scaleXY, transformMatrixModifier_->scaleXYValue, scaleValue);
-    } else {
-        Rosen::Vector2f xyPerspectiveValue { transform.perspective[0], transform.perspective[1] };
-        Rosen::Vector2f xyTranslateValue { transform.translate[0], transform.translate[1] };
-        Rosen::Quaternion quaternion { static_cast<float>(transform.quaternion.GetX()),
-            static_cast<float>(transform.quaternion.GetY()), static_cast<float>(transform.quaternion.GetZ()),
-            static_cast<float>(transform.quaternion.GetW()) };
-        Rosen::Vector2f scaleValue { transform.scale[0], transform.scale[1] };
-        Rosen::Vector2f skewValue { transform.skew[0], transform.skew[1] };
+    // CHECK_NULL_VOID(rsNode_);
+    // if (!transformMatrixModifier_.has_value()) {
+    //     transformMatrixModifier_ = TransformMatrixModifier();
+    // }
+    // DecomposedTransform transform;
+    // if (!TransformUtil::DecomposeTransform(transform, matrix)) {
+    //     // fallback to basic matrix decompose
+    //     Rosen::Vector2f xyTranslateValue { static_cast<float>(matrix.Get(0, 3)), static_cast<float>(matrix.Get(1, 3)) };
+    //     Rosen::Vector2f scaleValue { 0.0f, 0.0f };
+    //     AddOrChangeTranslateModifier(rsNode_, transformMatrixModifier_->translateXY,
+    //         transformMatrixModifier_->translateXYValue, xyTranslateValue);
+    //     AddOrChangeScaleModifier(
+    //         rsNode_, transformMatrixModifier_->scaleXY, transformMatrixModifier_->scaleXYValue, scaleValue);
+    // } else {
+    //     Rosen::Vector2f xyPerspectiveValue { transform.perspective[0], transform.perspective[1] };
+    //     Rosen::Vector2f xyTranslateValue { transform.translate[0], transform.translate[1] };
+    //     Rosen::Quaternion quaternion { static_cast<float>(transform.quaternion.GetX()),
+    //         static_cast<float>(transform.quaternion.GetY()), static_cast<float>(transform.quaternion.GetZ()),
+    //         static_cast<float>(transform.quaternion.GetW()) };
+    //     Rosen::Vector2f scaleValue { transform.scale[0], transform.scale[1] };
+    //     Rosen::Vector2f skewValue { transform.skew[0], transform.skew[1] };
 
-        AddOrChangePerspectiveModifier(rsNode_, transformMatrixModifier_->perspectiveXY,
-            transformMatrixModifier_->perspectiveXYValue, xyPerspectiveValue);
-        AddOrChangeTranslateModifier(rsNode_, transformMatrixModifier_->translateXY,
-            transformMatrixModifier_->translateXYValue, xyTranslateValue);
-        AddOrChangeScaleModifier(
-            rsNode_, transformMatrixModifier_->scaleXY, transformMatrixModifier_->scaleXYValue, scaleValue);
-        AddOrChangeSkewModifier(
-            rsNode_, transformMatrixModifier_->skewXY, transformMatrixModifier_->skewXYValue, skewValue);
-        AddOrChangeQuaternionModifier(
-            rsNode_, transformMatrixModifier_->quaternion, transformMatrixModifier_->quaternionValue, quaternion);
-    }
-    NotifyHostTransformUpdated();
-    RequestNextFrame();
+    //     AddOrChangePerspectiveModifier(rsNode_, transformMatrixModifier_->perspectiveXY,
+    //         transformMatrixModifier_->perspectiveXYValue, xyPerspectiveValue);
+    //     AddOrChangeTranslateModifier(rsNode_, transformMatrixModifier_->translateXY,
+    //         transformMatrixModifier_->translateXYValue, xyTranslateValue);
+    //     AddOrChangeScaleModifier(
+    //         rsNode_, transformMatrixModifier_->scaleXY, transformMatrixModifier_->scaleXYValue, scaleValue);
+    //     AddOrChangeSkewModifier(
+    //         rsNode_, transformMatrixModifier_->skewXY, transformMatrixModifier_->skewXYValue, skewValue);
+    //     AddOrChangeQuaternionModifier(
+    //         rsNode_, transformMatrixModifier_->quaternion, transformMatrixModifier_->quaternionValue, quaternion);
+    // }
+    // NotifyHostTransformUpdated();
+    // RequestNextFrame();
 }
 
 RectF gRect;
@@ -2288,14 +2288,14 @@ void RosenRenderContext::NotifyTransitionInner(const SizeF& frameSize, bool isTr
     // and triggered in AnimateTo closure.
     // Note: this default transition effect will be removed after all transitions finished, implemented in
     // OnTransitionInFinish. and OnTransitionOutFinish.
-    if (isBreakingPoint_ && !transitionEffect_ && AnimationUtils::IsImplicitAnimationOpen()) {
-        hasDefaultTransition_ = true;
-        transitionEffect_ = RosenTransitionEffect::CreateDefaultRosenTransitionEffect();
-        RSNode::ExecuteWithoutAnimation([this, isTransitionIn]() {
-            // transitionIn effects should be initialized as active if is transitionIn.
-            transitionEffect_->Attach(Claim(this), isTransitionIn);
-        });
-    }
+    // if (isBreakingPoint_ && !transitionEffect_ && AnimationUtils::IsImplicitAnimationOpen()) {
+    //     hasDefaultTransition_ = true;
+    //     transitionEffect_ = RosenTransitionEffect::CreateDefaultRosenTransitionEffect();
+    //     RSNode::ExecuteWithoutAnimation([this, isTransitionIn]() {
+    //         // transitionIn effects should be initialized as active if is transitionIn.
+    //         transitionEffect_->Attach(Claim(this), isTransitionIn);
+    //     });
+    // }
     NotifyTransition(isTransitionIn);
 }
 
@@ -2715,28 +2715,28 @@ void RosenRenderContext::OnBackgroundPixelMapUpdate(const RefPtr<PixelMap>& pixe
 
 void RosenRenderContext::CreateBackgroundPixelMap(const RefPtr<FrameNode>& customNode)
 {
-    NG::ComponentSnapshot::JsCallback callback = [weak = WeakPtr(GetHost()), containerId = Container::CurrentId()](
-                                                     std::shared_ptr<Media::PixelMap> pixmap, int32_t errCode,
-                                                     std::function<void()> finishCallback) {
-        CHECK_NULL_VOID(pixmap);
-        auto frameNode = weak.Upgrade();
-        CHECK_NULL_VOID(frameNode);
-        ContainerScope scope(containerId);
-        std::shared_ptr<Media::PixelMap> pmap = std::move(pixmap);
-        auto pixelmap = PixelMap::CreatePixelMap(&pmap);
-        auto task = [pixelmap, containerId = containerId, frameNode]() {
-            auto context = frameNode->GetRenderContext();
-            if (context) {
-                context->UpdateBackgroundPixelMap(pixelmap);
-                context->RequestNextFrame();
-            }
-        };
-        auto taskExecutor = Container::CurrentTaskExecutor();
-        CHECK_NULL_VOID(taskExecutor);
-        taskExecutor->PostTask(task, TaskExecutor::TaskType::UI, "ArkUICreateBackgroundPixelMap");
-    };
-    SnapshotParam param;
-    NG::ComponentSnapshot::Create(customNode, std::move(callback), false, param, false);
+    // NG::ComponentSnapshot::JsCallback callback = [weak = WeakPtr(GetHost()), containerId = Container::CurrentId()](
+    //                                                  std::shared_ptr<Media::PixelMap> pixmap, int32_t errCode,
+    //                                                  std::function<void()> finishCallback) {
+    //     CHECK_NULL_VOID(pixmap);
+    //     auto frameNode = weak.Upgrade();
+    //     CHECK_NULL_VOID(frameNode);
+    //     ContainerScope scope(containerId);
+    //     std::shared_ptr<Media::PixelMap> pmap = std::move(pixmap);
+    //     auto pixelmap = PixelMap::CreatePixelMap(&pmap);
+    //     auto task = [pixelmap, containerId = containerId, frameNode]() {
+    //         auto context = frameNode->GetRenderContext();
+    //         if (context) {
+    //             context->UpdateBackgroundPixelMap(pixelmap);
+    //             context->RequestNextFrame();
+    //         }
+    //     };
+    //     auto taskExecutor = Container::CurrentTaskExecutor();
+    //     CHECK_NULL_VOID(taskExecutor);
+    //     taskExecutor->PostTask(task, TaskExecutor::TaskType::UI, "ArkUICreateBackgroundPixelMap");
+    // };
+    // SnapshotParam param;
+    // NG::ComponentSnapshot::Create(customNode, std::move(callback), false, param, false);
 }
 
 void RosenRenderContext::OnBorderImageUpdate(const RefPtr<BorderImage>& /*borderImage*/)
@@ -3665,20 +3665,20 @@ void RosenRenderContext::FlushContentDrawFunction(CanvasDrawFunction&& contentDr
 
 void RosenRenderContext::FlushContentModifier(const RefPtr<Modifier>& modifier)
 {
-    CHECK_NULL_VOID(rsNode_);
-    CHECK_NULL_VOID(modifier);
-    auto modifierAdapter = std::static_pointer_cast<ContentModifierAdapter>(ConvertContentModifier(modifier));
-    auto contentModifier = AceType::DynamicCast<ContentModifier>(modifier);
-    CHECK_NULL_VOID(contentModifier);
-    auto rect = contentModifier->GetBoundsRect();
-    if (rect.has_value()) {
-        std::shared_ptr<Rosen::RectF> overlayRect =
-            std::make_shared<Rosen::RectF>(rect->GetX(), rect->GetY(), rect->Width(), rect->Height());
-        UpdateDrawRegion(DRAW_REGION_CONTENT_MODIFIER_INDEX, overlayRect);
-    }
-    rsNode_->SetIsCustomTextType(contentModifier->GetIsCustomFont());
-    rsNode_->AddModifier(modifierAdapter);
-    modifierAdapter->AttachProperties();
+    // CHECK_NULL_VOID(rsNode_);
+    // CHECK_NULL_VOID(modifier);
+    // auto modifierAdapter = std::static_pointer_cast<ContentModifierAdapter>(ConvertContentModifier(modifier));
+    // auto contentModifier = AceType::DynamicCast<ContentModifier>(modifier);
+    // CHECK_NULL_VOID(contentModifier);
+    // auto rect = contentModifier->GetBoundsRect();
+    // if (rect.has_value()) {
+    //     std::shared_ptr<Rosen::RectF> overlayRect =
+    //         std::make_shared<Rosen::RectF>(rect->GetX(), rect->GetY(), rect->Width(), rect->Height());
+    //     UpdateDrawRegion(DRAW_REGION_CONTENT_MODIFIER_INDEX, overlayRect);
+    // }
+    // rsNode_->SetIsCustomTextType(contentModifier->GetIsCustomFont());
+    // rsNode_->AddModifier(modifierAdapter);
+    // modifierAdapter->AttachProperties();
 }
 
 void RosenRenderContext::FlushForegroundDrawFunction(CanvasDrawFunction&& foregroundDraw)
@@ -3719,32 +3719,32 @@ void RosenRenderContext::FlushOverlayDrawFunction(CanvasDrawFunction&& overlayDr
 
 void RosenRenderContext::FlushOverlayModifier(const RefPtr<Modifier>& modifier)
 {
-    CHECK_NULL_VOID(rsNode_);
-    CHECK_NULL_VOID(modifier);
-    auto modifierAdapter = std::static_pointer_cast<OverlayModifierAdapter>(ConvertOverlayModifier(modifier));
-    auto overlayModifier = AceType::DynamicCast<OverlayModifier>(modifier);
-    CHECK_NULL_VOID(overlayModifier);
-    auto rect = overlayModifier->GetBoundsRect();
-    std::shared_ptr<Rosen::RectF> overlayRect =
-        std::make_shared<Rosen::RectF>(rect.GetX(), rect.GetY(), rect.Width(), rect.Height());
-    UpdateDrawRegion(DRAW_REGION_OVERLAY_MODIFIER_INDEX, overlayRect);
-    rsNode_->AddModifier(modifierAdapter);
-    modifierAdapter->AttachProperties();
+    // CHECK_NULL_VOID(rsNode_);
+    // CHECK_NULL_VOID(modifier);
+    // auto modifierAdapter = std::static_pointer_cast<OverlayModifierAdapter>(ConvertOverlayModifier(modifier));
+    // auto overlayModifier = AceType::DynamicCast<OverlayModifier>(modifier);
+    // CHECK_NULL_VOID(overlayModifier);
+    // auto rect = overlayModifier->GetBoundsRect();
+    // std::shared_ptr<Rosen::RectF> overlayRect =
+    //     std::make_shared<Rosen::RectF>(rect.GetX(), rect.GetY(), rect.Width(), rect.Height());
+    // UpdateDrawRegion(DRAW_REGION_OVERLAY_MODIFIER_INDEX, overlayRect);
+    // rsNode_->AddModifier(modifierAdapter);
+    // modifierAdapter->AttachProperties();
 }
 
 void RosenRenderContext::FlushForegroundModifier(const RefPtr<Modifier>& modifier)
 {
-    CHECK_NULL_VOID(rsNode_);
-    CHECK_NULL_VOID(modifier);
-    auto modifierAdapter = std::static_pointer_cast<ForegroundModifierAdapter>(ConvertForegroundModifier(modifier));
-    auto foregroundModifier = AceType::DynamicCast<ForegroundModifier>(modifier);
-    CHECK_NULL_VOID(foregroundModifier);
-    auto rect = foregroundModifier->GetBoundsRect();
-    std::shared_ptr<Rosen::RectF> foregroundRect =
-        std::make_shared<Rosen::RectF>(rect.GetX(), rect.GetY(), rect.Width(), rect.Height());
-    UpdateDrawRegion(DRAW_REGION_OVERLAY_MODIFIER_INDEX, foregroundRect);
-    rsNode_->AddModifier(modifierAdapter);
-    modifierAdapter->AttachProperties();
+    // CHECK_NULL_VOID(rsNode_);
+    // CHECK_NULL_VOID(modifier);
+    // auto modifierAdapter = std::static_pointer_cast<ForegroundModifierAdapter>(ConvertForegroundModifier(modifier));
+    // auto foregroundModifier = AceType::DynamicCast<ForegroundModifier>(modifier);
+    // CHECK_NULL_VOID(foregroundModifier);
+    // auto rect = foregroundModifier->GetBoundsRect();
+    // std::shared_ptr<Rosen::RectF> foregroundRect =
+    //     std::make_shared<Rosen::RectF>(rect.GetX(), rect.GetY(), rect.Width(), rect.Height());
+    // UpdateDrawRegion(DRAW_REGION_OVERLAY_MODIFIER_INDEX, foregroundRect);
+    // rsNode_->AddModifier(modifierAdapter);
+    // modifierAdapter->AttachProperties();
 }
 
 const std::shared_ptr<Rosen::RSNode>& RosenRenderContext::GetRSNode()
@@ -4383,40 +4383,40 @@ void RosenRenderContext::SetBackgroundShader(const std::shared_ptr<Rosen::RSShad
 
 void RosenRenderContext::PaintGradient(const SizeF& frameSize)
 {
-    CHECK_NULL_VOID(rsNode_);
-    auto& gradientProperty = GetOrCreateGradient();
-    Gradient gradient;
-    if (gradientProperty->HasLastGradientType()) {
-        switch (gradientProperty->GetLastGradientTypeValue()) {
-            case GradientType::LINEAR:
-                gradient = gradientProperty->GetLinearGradientValue();
-                break;
-            case GradientType::RADIAL:
-                gradient = gradientProperty->GetRadialGradientValue();
-                break;
-            case GradientType::SWEEP:
-                gradient = gradientProperty->GetSweepGradientValue();
-                break;
-            default:
-                return;
-        }
-    } else {
-        if (gradientProperty->HasLinearGradient()) {
-            gradient = gradientProperty->GetLinearGradientValue();
-        }
-        if (gradientProperty->HasRadialGradient()) {
-            gradient = gradientProperty->GetRadialGradientValue();
-        }
-        if (gradientProperty->HasSweepGradient()) {
-            gradient = gradientProperty->GetSweepGradientValue();
-        }
-    }
-    if (!gradientStyleModifier_) {
-        gradientStyleModifier_ = std::make_shared<GradientStyleModifier>(WeakClaim(this));
-        rsNode_->AddModifier(gradientStyleModifier_);
-    }
-    gradientStyleModifier_->SetGradient(gradient);
-    gradientStyleModifier_->SetSizeF(frameSize);
+    // CHECK_NULL_VOID(rsNode_);
+    // auto& gradientProperty = GetOrCreateGradient();
+    // Gradient gradient;
+    // if (gradientProperty->HasLastGradientType()) {
+    //     switch (gradientProperty->GetLastGradientTypeValue()) {
+    //         case GradientType::LINEAR:
+    //             gradient = gradientProperty->GetLinearGradientValue();
+    //             break;
+    //         case GradientType::RADIAL:
+    //             gradient = gradientProperty->GetRadialGradientValue();
+    //             break;
+    //         case GradientType::SWEEP:
+    //             gradient = gradientProperty->GetSweepGradientValue();
+    //             break;
+    //         default:
+    //             return;
+    //     }
+    // } else {
+    //     if (gradientProperty->HasLinearGradient()) {
+    //         gradient = gradientProperty->GetLinearGradientValue();
+    //     }
+    //     if (gradientProperty->HasRadialGradient()) {
+    //         gradient = gradientProperty->GetRadialGradientValue();
+    //     }
+    //     if (gradientProperty->HasSweepGradient()) {
+    //         gradient = gradientProperty->GetSweepGradientValue();
+    //     }
+    // }
+    // if (!gradientStyleModifier_) {
+    //     gradientStyleModifier_ = std::make_shared<GradientStyleModifier>(WeakClaim(this));
+    //     rsNode_->AddModifier(gradientStyleModifier_);
+    // }
+    // gradientStyleModifier_->SetGradient(gradient);
+    // gradientStyleModifier_->SetSizeF(frameSize);
 }
 
 void RosenRenderContext::OnLinearGradientUpdate(const NG::Gradient& gradient)
@@ -4530,24 +4530,24 @@ void RosenRenderContext::PaintClip(const SizeF& frameSize)
 
 void RosenRenderContext::PaintProgressMask()
 {
-    CHECK_NULL_VOID(rsNode_);
-    if (!moonProgressModifier_) {
-        auto host = GetHost();
-        CHECK_NULL_VOID(host);
-        moonProgressModifier_ = AceType::MakeRefPtr<MoonProgressModifier>(host);
-        auto modifierAdapter =
-            std::static_pointer_cast<OverlayModifierAdapter>(ConvertOverlayModifier(moonProgressModifier_));
-        rsNode_->AddModifier(modifierAdapter);
-        modifierAdapter->AttachProperties();
-    }
-    auto progress = GetProgressMaskValue();
-    moonProgressModifier_->SetMaskColor(LinearColor(progress->GetColor()));
-    moonProgressModifier_->SetMaxValue(progress->GetMaxValue());
-    if (progress->GetValue() > moonProgressModifier_->GetMaxValue()) {
-        progress->SetValue(moonProgressModifier_->GetMaxValue());
-    }
-    moonProgressModifier_->SetValue(progress->GetValue());
-    moonProgressModifier_->SetEnableBreathe(progress->GetEnableBreathe());
+    // CHECK_NULL_VOID(rsNode_);
+    // if (!moonProgressModifier_) {
+    //     auto host = GetHost();
+    //     CHECK_NULL_VOID(host);
+    //     moonProgressModifier_ = AceType::MakeRefPtr<MoonProgressModifier>(host);
+    //     auto modifierAdapter =
+    //         std::static_pointer_cast<OverlayModifierAdapter>(ConvertOverlayModifier(moonProgressModifier_));
+    //     rsNode_->AddModifier(modifierAdapter);
+    //     modifierAdapter->AttachProperties();
+    // }
+    // auto progress = GetProgressMaskValue();
+    // moonProgressModifier_->SetMaskColor(LinearColor(progress->GetColor()));
+    // moonProgressModifier_->SetMaxValue(progress->GetMaxValue());
+    // if (progress->GetValue() > moonProgressModifier_->GetMaxValue()) {
+    //     progress->SetValue(moonProgressModifier_->GetMaxValue());
+    // }
+    // moonProgressModifier_->SetValue(progress->GetValue());
+    // moonProgressModifier_->SetEnableBreathe(progress->GetEnableBreathe());
 }
 
 void RosenRenderContext::SetClipBoundsWithCommands(const std::string& commands)
@@ -4688,19 +4688,19 @@ void RosenRenderContext::OnClipMaskUpdate(const RefPtr<BasicShape>& basicShape)
 
 void RosenRenderContext::OnProgressMaskUpdate(const RefPtr<ProgressMaskProperty>& progress)
 {
-    CHECK_NULL_VOID(rsNode_);
-    if (progress) {
-        if (!RectIsNull()) {
-            PaintProgressMask();
-        }
-        rsNode_->SetClipToBounds(true);
-    } else if (moonProgressModifier_) {
-        auto modifierAdapter =
-            std::static_pointer_cast<OverlayModifierAdapter>(ConvertOverlayModifier(moonProgressModifier_));
-        rsNode_->RemoveModifier(modifierAdapter);
-        moonProgressModifier_ = nullptr;
-    }
-    RequestNextFrame();
+    // CHECK_NULL_VOID(rsNode_);
+    // if (progress) {
+    //     if (!RectIsNull()) {
+    //         PaintProgressMask();
+    //     }
+    //     rsNode_->SetClipToBounds(true);
+    // } else if (moonProgressModifier_) {
+    //     auto modifierAdapter =
+    //         std::static_pointer_cast<OverlayModifierAdapter>(ConvertOverlayModifier(moonProgressModifier_));
+    //     rsNode_->RemoveModifier(modifierAdapter);
+    //     moonProgressModifier_ = nullptr;
+    // }
+    // RequestNextFrame();
 }
 
 RefPtr<PageTransitionEffect> RosenRenderContext::GetDefaultPageTransition(PageTransitionType type)
@@ -5013,12 +5013,12 @@ void RosenRenderContext::OnBloomUpdate(const float bloomIntensity)
 
 void RosenRenderContext::SetSharedTranslate(float xTranslate, float yTranslate)
 {
-    if (!sharedTransitionModifier_) {
-        sharedTransitionModifier_ = std::make_unique<SharedTransitionModifier>();
-    }
-    AddOrChangeTranslateModifier(rsNode_, sharedTransitionModifier_->translateXY,
-        sharedTransitionModifier_->translateXYValue, { xTranslate, yTranslate });
-    NotifyHostTransformUpdated();
+    // if (!sharedTransitionModifier_) {
+    //     sharedTransitionModifier_ = std::make_unique<SharedTransitionModifier>();
+    // }
+    // AddOrChangeTranslateModifier(rsNode_, sharedTransitionModifier_->translateXY,
+    //     sharedTransitionModifier_->translateXYValue, { xTranslate, yTranslate });
+    // NotifyHostTransformUpdated();
 }
 
 void RosenRenderContext::ResetSharedTranslate()
@@ -5498,111 +5498,111 @@ void RosenRenderContext::MarkDrivenRenderFramePaintState(bool flag)
 
 void RosenRenderContext::UpdateChainedTransition(const RefPtr<NG::ChainedTransitionEffect>& effect)
 {
-    if (transitionEffect_) {
-        // use effect to update rosenTransitionEffect activeValue
-        if (RosenTransitionEffect::UpdateRosenTransitionEffect(transitionEffect_, effect)) {
-            return;
-        }
-        transitionEffect_->Detach(this);
-    }
-    transitionEffect_ = RosenTransitionEffect::ConvertToRosenTransitionEffect(effect);
-    hasDefaultTransition_ = false;
-    CHECK_NULL_VOID(transitionEffect_);
-    auto frameNode = GetHost();
-    CHECK_NULL_VOID(frameNode);
-    bool isOnTheTree = frameNode->IsOnMainTree();
-    // transition effects should be initialized without animation.
-    RSNode::ExecuteWithoutAnimation([this, isOnTheTree, &frameNode]() {
-        // transitionIn effects should be initialized as active if currently not on the tree.
-        transitionEffect_->Attach(Claim(this), !isOnTheTree);
-    });
+    // if (transitionEffect_) {
+    //     // use effect to update rosenTransitionEffect activeValue
+    //     if (RosenTransitionEffect::UpdateRosenTransitionEffect(transitionEffect_, effect)) {
+    //         return;
+    //     }
+    //     transitionEffect_->Detach(this);
+    // }
+    // transitionEffect_ = RosenTransitionEffect::ConvertToRosenTransitionEffect(effect);
+    // hasDefaultTransition_ = false;
+    // CHECK_NULL_VOID(transitionEffect_);
+    // auto frameNode = GetHost();
+    // CHECK_NULL_VOID(frameNode);
+    // bool isOnTheTree = frameNode->IsOnMainTree();
+    // // transition effects should be initialized without animation.
+    // RSNode::ExecuteWithoutAnimation([this, isOnTheTree, &frameNode]() {
+    //     // transitionIn effects should be initialized as active if currently not on the tree.
+    //     transitionEffect_->Attach(Claim(this), !isOnTheTree);
+    // });
 }
 
 void RosenRenderContext::NotifyTransition(bool isTransitionIn)
 {
-    CHECK_NULL_VOID(transitionEffect_);
+    // CHECK_NULL_VOID(transitionEffect_);
 
-    auto frameNode = GetHost();
-    CHECK_NULL_VOID(frameNode);
+    // auto frameNode = GetHost();
+    // CHECK_NULL_VOID(frameNode);
 
-    RSNode::ExecuteWithoutAnimation([this, &frameNode, isTransitionIn]() {
-        if (isTransitionIn && disappearingTransitionCount_ == 0 && appearingTransitionCount_ == 0) {
-            // transitionIn, reset to state before attaching in case of node reappear
-            transitionEffect_->Attach(Claim(this), true);
-        }
-        auto pipeline = PipelineBase::GetCurrentContext();
-        CHECK_NULL_VOID(pipeline);
-        SizeF rootSize(pipeline->GetRootWidth(), pipeline->GetRootHeight());
-        auto parentOffset = frameNode->GetPaintRectOffset(true);
-        auto rect = GetPaintRectWithoutTransform();
-        // Do not consider the position after its own transform, as the transition modifier also affects the transform
-        rect.SetOffset(parentOffset + rect.GetOffset());
+    // RSNode::ExecuteWithoutAnimation([this, &frameNode, isTransitionIn]() {
+    //     if (isTransitionIn && disappearingTransitionCount_ == 0 && appearingTransitionCount_ == 0) {
+    //         // transitionIn, reset to state before attaching in case of node reappear
+    //         transitionEffect_->Attach(Claim(this), true);
+    //     }
+    //     auto pipeline = PipelineBase::GetCurrentContext();
+    //     CHECK_NULL_VOID(pipeline);
+    //     SizeF rootSize(pipeline->GetRootWidth(), pipeline->GetRootHeight());
+    //     auto parentOffset = frameNode->GetPaintRectOffset(true);
+    //     auto rect = GetPaintRectWithoutTransform();
+    //     // Do not consider the position after its own transform, as the transition modifier also affects the transform
+    //     rect.SetOffset(parentOffset + rect.GetOffset());
 
-        transitionEffect_->UpdateTransitionContext(Claim(this), rect, rootSize);
-    });
+    //     transitionEffect_->UpdateTransitionContext(Claim(this), rect, rootSize);
+    // });
 
-    if (isTransitionIn) {
-        // Isolate the animation callback function, to avoid changing the callback timing of current implicit animation.
-        AnimationUtils::AnimateWithCurrentOptions(
-            [this]() {
-                transitionEffect_->Appear();
-                ++appearingTransitionCount_;
-            },
-            [weakThis = WeakClaim(this)]() {
-                auto context = weakThis.Upgrade();
-                CHECK_NULL_VOID(context);
-                context->OnTransitionInFinish();
-            },
-            false);
-    } else {
-        if (!transitionEffect_->HasDisappearTransition()) {
-            if (frameNode->GetTag() == V2::WINDOW_SCENE_ETS_TAG) {
-                auto frameParent = frameNode->GetAncestorNodeOfFrame();
-                CHECK_NULL_VOID(frameParent);
-                // for window surfaceNode, remove surfaceNode explicitly
-                frameParent->GetRenderContext()->RemoveChild(Claim(this));
-            }
-            if (transitionUserCallback_ && !disappearingTransitionCount_) {
-                PostTransitionUserOutCallback();
-            }
-            return;
-        }
-        // Re-use current implicit animation timing params, only replace the finish callback function.
-        // The finish callback function will perform all the necessary cleanup work.
-        // Important Note on timing:
-        // 1. If any transition animations are created, the finish callback function will only be called when ALL
-        //    animations have finished. This is accomplished by sharing the same shared_ptr<AnimationFinishCallback>
-        //    among all animations.
-        // 2. If no transition animations are created, the finish callback function will be called IMMEDIATELY. This
-        //    is accomplished by setting the last param (timing sensitive) to false, which avoids creating an empty
-        //    'timer' animation.
-        AnimationUtils::AnimateWithCurrentOptions(
-            [this]() {
-                transitionEffect_->Disappear();
-                // update transition out count
-                ++disappearingTransitionCount_;
-            },
-            [weakThis = WeakClaim(this), nodeId = frameNode->GetId(), id = Container::CurrentId()]() {
-                auto context = weakThis.Upgrade();
-                CHECK_NULL_VOID(context);
-                // update transition out count
-                context->OnTransitionOutFinish();
-            },
-            false);
-    }
-    auto host = GetHost();
-    CHECK_NULL_VOID(host);
-    host->OnNodeTransitionInfoUpdate();
+    // if (isTransitionIn) {
+    //     // Isolate the animation callback function, to avoid changing the callback timing of current implicit animation.
+    //     AnimationUtils::AnimateWithCurrentOptions(
+    //         [this]() {
+    //             transitionEffect_->Appear();
+    //             ++appearingTransitionCount_;
+    //         },
+    //         [weakThis = WeakClaim(this)]() {
+    //             auto context = weakThis.Upgrade();
+    //             CHECK_NULL_VOID(context);
+    //             context->OnTransitionInFinish();
+    //         },
+    //         false);
+    // } else {
+    //     if (!transitionEffect_->HasDisappearTransition()) {
+    //         if (frameNode->GetTag() == V2::WINDOW_SCENE_ETS_TAG) {
+    //             auto frameParent = frameNode->GetAncestorNodeOfFrame();
+    //             CHECK_NULL_VOID(frameParent);
+    //             // for window surfaceNode, remove surfaceNode explicitly
+    //             frameParent->GetRenderContext()->RemoveChild(Claim(this));
+    //         }
+    //         if (transitionUserCallback_ && !disappearingTransitionCount_) {
+    //             PostTransitionUserOutCallback();
+    //         }
+    //         return;
+    //     }
+    //     // Re-use current implicit animation timing params, only replace the finish callback function.
+    //     // The finish callback function will perform all the necessary cleanup work.
+    //     // Important Note on timing:
+    //     // 1. If any transition animations are created, the finish callback function will only be called when ALL
+    //     //    animations have finished. This is accomplished by sharing the same shared_ptr<AnimationFinishCallback>
+    //     //    among all animations.
+    //     // 2. If no transition animations are created, the finish callback function will be called IMMEDIATELY. This
+    //     //    is accomplished by setting the last param (timing sensitive) to false, which avoids creating an empty
+    //     //    'timer' animation.
+    //     AnimationUtils::AnimateWithCurrentOptions(
+    //         [this]() {
+    //             transitionEffect_->Disappear();
+    //             // update transition out count
+    //             ++disappearingTransitionCount_;
+    //         },
+    //         [weakThis = WeakClaim(this), nodeId = frameNode->GetId(), id = Container::CurrentId()]() {
+    //             auto context = weakThis.Upgrade();
+    //             CHECK_NULL_VOID(context);
+    //             // update transition out count
+    //             context->OnTransitionOutFinish();
+    //         },
+    //         false);
+    // }
+    // auto host = GetHost();
+    // CHECK_NULL_VOID(host);
+    // host->OnNodeTransitionInfoUpdate();
 }
 
 void RosenRenderContext::RemoveDefaultTransition()
 {
-    if (hasDefaultTransition_ && transitionEffect_ && disappearingTransitionCount_ == 0 &&
-        appearingTransitionCount_ == 0) {
-        transitionEffect_->Detach(this);
-        transitionEffect_ = nullptr;
-        hasDefaultTransition_ = false;
-    }
+    // if (hasDefaultTransition_ && transitionEffect_ && disappearingTransitionCount_ == 0 &&
+    //     appearingTransitionCount_ == 0) {
+    //     transitionEffect_->Detach(this);
+    //     transitionEffect_ = nullptr;
+    //     hasDefaultTransition_ = false;
+    // }
 }
 
 void RosenRenderContext::OnTransitionInFinish()
@@ -5712,15 +5712,15 @@ void RosenRenderContext::SetActualForegroundColor(const Color& value)
 
 void RosenRenderContext::AttachNodeAnimatableProperty(RefPtr<NodeAnimatablePropertyBase> property)
 {
-    CHECK_NULL_VOID(rsNode_);
-    CHECK_NULL_VOID(property);
-    if (!property->GetModifyImpl()) {
-        auto nodeModifierImpl = std::make_shared<RSNodeModifierImpl>();
-        CHECK_NULL_VOID(nodeModifierImpl);
-        property->SetModifyImpl(nodeModifierImpl);
-        rsNode_->AddModifier(nodeModifierImpl);
-        nodeModifierImpl->AddProperty(property->GetProperty());
-    }
+    // CHECK_NULL_VOID(rsNode_);
+    // CHECK_NULL_VOID(property);
+    // if (!property->GetModifyImpl()) {
+    //     auto nodeModifierImpl = std::make_shared<RSNodeModifierImpl>();
+    //     CHECK_NULL_VOID(nodeModifierImpl);
+    //     property->SetModifyImpl(nodeModifierImpl);
+    //     rsNode_->AddModifier(nodeModifierImpl);
+    //     nodeModifierImpl->AddProperty(property->GetProperty());
+    // }
 }
 
 void RosenRenderContext::DetachNodeAnimatableProperty(const RefPtr<NodeAnimatablePropertyBase>& property)
@@ -6304,4 +6304,5 @@ PipelineContext* RosenRenderContext::GetPipelineContext() const
     }
     return PipelineContext::GetCurrentContextPtrSafelyWithCheck();
 }
+
 } // namespace OHOS::Ace::NG

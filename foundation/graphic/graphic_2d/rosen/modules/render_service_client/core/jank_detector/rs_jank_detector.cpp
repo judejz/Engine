@@ -17,7 +17,7 @@
 
 #include <unistd.h>
 #ifdef ROSEN_OHOS
-#include "base/hiviewdfx/hisysevent/interfaces/native/innerkits/hisysevent/include/hisysevent.h"
+#include "hisysevent.h"
 #include "sandbox_utils.h"
 #endif
 
@@ -37,16 +37,16 @@ struct FrameMsg {
 void DrawEventReport(const FrameMsg& frameMsg, const std::string& stringId)
 {
 #ifdef ROSEN_OHOS
-    int32_t pid = OHOS::GetRealPid();
-    uint32_t uid = getuid();
-    std::string msg = "It took " + std::to_string(frameMsg.totalTime) + "ns to draw, " + "UI took " +
-                      std::to_string(frameMsg.uiDrawTime) + "ns to draw, " + "RSRenderThread took " +
-                      std::to_string(frameMsg.renderDrawTime) + "ns to draw, " + "RSRenderThread dropped " +
-                      std::to_string(frameMsg.dropUiFrameNum) + " UI Frames";
+    // int32_t pid = OHOS::GetRealPid();
+    // uint32_t uid = getuid();
+    // std::string msg = "It took " + std::to_string(frameMsg.totalTime) + "ns to draw, " + "UI took " +
+    //                   std::to_string(frameMsg.uiDrawTime) + "ns to draw, " + "RSRenderThread took " +
+    //                   std::to_string(frameMsg.renderDrawTime) + "ns to draw, " + "RSRenderThread dropped " +
+    //                   std::to_string(frameMsg.dropUiFrameNum) + " UI Frames";
 
-    HiSysEventWrite(OHOS::HiviewDFX::HiSysEvent::Domain::GRAPHIC, stringId,
-        OHOS::HiviewDFX::HiSysEvent::EventType::FAULT, "PID", pid, "UID", uid, "ABILITY_NAME", frameMsg.abilityName,
-        "MSG", msg);
+    // HiSysEventWrite(OHOS::HiviewDFX::HiSysEvent::Domain::GRAPHIC, stringId,
+    //     OHOS::HiviewDFX::HiSysEvent::EventType::FAULT, "PID", pid, "UID", uid, "ABILITY_NAME", frameMsg.abilityName,
+    //     "MSG", msg);
 #endif
 }
 } // namespace

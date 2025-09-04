@@ -45,7 +45,11 @@ config("compiler") {
   }
 
   cflags += [ "--target=$abi_target" ]
-  include_dirs = [ "${musl_sysroot}/usr/include/${abi_target}" ]
+  sysroot = "/Applications/DevEco-Studio.app/Contents/sdk/default/openharmony/native/sysroot"
+  include_dirs = [
+    "${sysroot}/usr/include",
+    "${sysroot}/usr/include/${abi_target}",
+  ]
 
   ldflags += [ "--target=$abi_target" ]
 
@@ -80,9 +84,9 @@ config("runtime_library") {
       current_cpu == "riscv64") {
     libs += [ "unwind" ]
   }
-
+  sysroot = "/Applications/DevEco-Studio.app/Contents/sdk/default/openharmony/native/sysroot"
   ldflags += [
-    "-L" + rebase_path("${musl_sysroot}/usr/lib/${abi_target}", root_build_dir),
+    "-L" + rebase_path("${sysroot}/usr/lib/${abi_target}", root_build_dir),
     "-L" + rebase_path(
             "${clang_base_path}/lib/clang/${clang_version}/lib/${abi_target}",
             root_build_dir),

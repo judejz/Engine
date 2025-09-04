@@ -1471,8 +1471,8 @@ void NavigationPattern::HandleDragStart()
     auto pipeline = PipelineContext::GetCurrentContext();
     CHECK_NULL_VOID(pipeline);
     auto windowId = pipeline->GetWindowId();
-    auto mouseStyle = MouseStyle::CreateMouseStyle();
-    mouseStyle->SetPointerStyle(static_cast<int32_t>(windowId), MouseFormat::RESIZE_LEFT_RIGHT);
+    // auto mouseStyle = MouseStyle::CreateMouseStyle();
+    // mouseStyle->SetPointerStyle(static_cast<int32_t>(windowId), MouseFormat::RESIZE_LEFT_RIGHT);
 }
 
 void NavigationPattern::HandleDragUpdate(float xOffset)
@@ -1542,8 +1542,8 @@ void NavigationPattern::HandleDragEnd()
     auto pipeline = PipelineContext::GetCurrentContext();
     CHECK_NULL_VOID(pipeline);
     auto windowId = pipeline->GetWindowId();
-    auto mouseStyle = MouseStyle::CreateMouseStyle();
-    mouseStyle->SetPointerStyle(static_cast<int32_t>(windowId), MouseFormat::DEFAULT);
+    // auto mouseStyle = MouseStyle::CreateMouseStyle();
+    // mouseStyle->SetPointerStyle(static_cast<int32_t>(windowId), MouseFormat::DEFAULT);
 }
 
 void NavigationPattern::InitPanEvent(const RefPtr<GestureEventHub>& gestureHub)
@@ -1584,9 +1584,9 @@ void NavigationPattern::OnHover(bool isHover)
     auto pipeline = PipelineContext::GetCurrentContext();
     CHECK_NULL_VOID(pipeline);
     auto windowId = pipeline->GetWindowId();
-    auto mouseStyle = MouseStyle::CreateMouseStyle();
+    // auto mouseStyle = MouseStyle::CreateMouseStyle();
     int32_t currentPointerStyle = 0;
-    mouseStyle->GetPointerStyle(static_cast<int32_t>(windowId), currentPointerStyle);
+    // mouseStyle->GetPointerStyle(static_cast<int32_t>(windowId), currentPointerStyle);
     auto layoutProperty = GetLayoutProperty<NavigationLayoutProperty>();
     CHECK_NULL_VOID(layoutProperty);
     auto userSetMinNavBarWidthValue = layoutProperty->GetMinNavBarWidthValue(Dimension(0.0));
@@ -1598,7 +1598,7 @@ void NavigationPattern::OnHover(bool isHover)
     }
     isDividerDraggable_ = true;
     if (currentPointerStyle != static_cast<int32_t>(format)) {
-        mouseStyle->SetPointerStyle(static_cast<int32_t>(windowId), format);
+        // mouseStyle->SetPointerStyle(static_cast<int32_t>(windowId), format);
     }
 }
 

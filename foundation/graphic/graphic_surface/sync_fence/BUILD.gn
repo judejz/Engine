@@ -16,7 +16,7 @@ import("//foundation/graphic/graphic_surface/graphic_surface_config.gni")
 
 ## Build sync_fence.so {{{
 config("sync_fence_config") {
-  visibility = [ ":sync_fence" ]
+  visibility = [ ":sync_fence", ":sync_fence_source" ]
 
   cflags = [
     "-Wall",
@@ -75,3 +75,55 @@ ohos_shared_library("sync_fence") {
   subsystem_name = "graphic"
 }
 ## Build sync_fence.so }}}
+
+ohos_source_set("sync_fence_source") {
+  sanitize = {
+    boundary_sanitize = true
+    integer_overflow = true
+    ubsan = true
+  }
+
+  sources = [
+    "src/acquire_fence_manager.cpp",
+    "src/frame_sched.cpp",
+    "src/sync_fence.cpp",
+    "src/sync_fence_tracker.cpp",
+  ]
+
+  configs = [ ":sync_fence_config" ]
+
+  public_configs = [ ":sync_fence_public_config" ]
+  include_dirs = [
+    "//foundation/graphic/graphic_2d/rosen/modules/platform/eventhandler",
+    "//foundation/appframework/ability/ability_runtime/cross_platform/frameworks/native/base/event_handler/include",
+    "//utils/c_utils/base/include",
+    "//third_party/bounds_checking_function/include",
+    "//utils/hiviewdfx/hilog/interfaces/native/innerkits/include",
+    "//utils/hiviewdfx/hitrace/interfaces/native/innerkits/include/hitrace_meter",
+    "//foundation/graphic/graphic_surface/interfaces/inner_api/utils",
+    "//foundation/appframework/ability/ability_runtime/cross_platform/frameworks/native/base/event_handler/include",
+    "//foundation/distributeddatamgr/relational_store/frameworks/native/rdb/mock/include",
+    "//foundation/graphic/graphic_2d/rosen/modules/frame_analyzer/export",
+    "//foundation/graphic/graphic_2d/rosen/modules/render_service_client/core/transaction",
+    "//foundation/graphic/graphic_surface/interfaces/inner_api/sync_fence",
+    "//utils/hiviewdfx/hitrace/interfaces/native/innerkits/include/hitrace_meter",
+    # "//foundation/graphic/graphic_surface/surface/include",
+    "//foundation/graphic/graphic_2d/rosen/modules/platform/ipc_core",
+  ]
+  external_deps = [
+    "c_utils:utils",
+    "eventhandler:libeventhandler",
+    "hilog:libhilog",
+    "hisysevent:libhisysevent",
+    "hitrace:hitrace_meter",
+    "init:libbegetutil",
+    "ipc:ipc_single",
+  ]
+
+  if (!is_emulator && !build_ohos_sdk && current_os == "ohos") {
+    defines = [ "FENCE_SCHED_ENABLE" ]
+  }
+
+  part_name = "graphic_surface"
+  subsystem_name = "graphic"
+}

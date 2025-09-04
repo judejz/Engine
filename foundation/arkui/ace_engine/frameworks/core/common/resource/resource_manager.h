@@ -88,7 +88,8 @@ public:
         } else if (key == DEFAULT_RESOURCE_KEY) {
             TAG_LOGW(AceLogTag::ACE_RESOURCE,
                 "Get default resourceAdapter failed, don't get resource while UIContent not initialized yet");
-            return ResourceAdapter::Create();
+            // return ResourceAdapter::Create();
+            return nullptr;
         }
 
         auto resAdapter = CountLimitLRU::GetCacheObjWithCountLimitLRU<RefPtr<ResourceAdapter>>(key, cacheList_, cache_);

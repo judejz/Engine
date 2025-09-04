@@ -20,7 +20,9 @@
 
 #ifdef OHOS_PLATFORM
 #include "vsync_receiver.h"
-#include "wm/window.h"
+// #include "wm/window.h"
+#include "wmclient/window.h"
+// #include "virtual_rs_window.h"
 #elif VIRTUAL_RS_WINDOW
 // use real rs window later
 #ifdef IOS_PLATFORM
@@ -36,6 +38,19 @@
 #include "base/utils/noncopyable.h"
 #include "core/common/window.h"
 
+namespace OHOS::Rosen {
+    class Window {
+        int a = 0;
+    public:
+        void IncStrongRef(const void* b) {
+            a++;
+        }
+        void DecStrongRef(const void* b) {
+            a--;
+        }
+    };
+    using VsyncCallback = std::function<void(int64_t, int64_t)>;
+}
 namespace OHOS::Ace::NG {
 
 class RosenWindow : public Window {

@@ -492,77 +492,77 @@ inline void ReportSlideOn()
 
 void Scrollable::StartScrollAnimation(float mainPosition, float correctVelocity)
 {
-    if (!isSpringAnimationStop_) {
-        StopSpringAnimation();
-    }
-    if (!frictionOffsetProperty_) {
-        GetFrictionProperty();
-    }
-    StopSnapController();
-    TAG_LOGD(AceLogTag::ACE_SCROLLABLE, "The position of scroll motion is %{public}f, velocity is %{public}f",
-        mainPosition, correctVelocity);
-    float friction = sFriction_.value_or(friction_);
-    initVelocity_ = correctVelocity;
-    finalPosition_ = mainPosition + correctVelocity / (friction * -FRICTION_SCALE);
+//     if (!isSpringAnimationStop_) {
+//         StopSpringAnimation();
+//     }
+//     if (!frictionOffsetProperty_) {
+//         GetFrictionProperty();
+//     }
+//     StopSnapController();
+//     TAG_LOGD(AceLogTag::ACE_SCROLLABLE, "The position of scroll motion is %{public}f, velocity is %{public}f",
+//         mainPosition, correctVelocity);
+//     float friction = sFriction_.value_or(friction_);
+//     initVelocity_ = correctVelocity;
+//     finalPosition_ = mainPosition + correctVelocity / (friction * -FRICTION_SCALE);
 
-    if (calePredictSnapOffsetCallback_) {
-        std::optional<float> predictSnapOffset =
-            calePredictSnapOffsetCallback_(GetFinalPosition() - mainPosition, GetDragOffset(), correctVelocity);
-        if (predictSnapOffset.has_value() && !NearZero(predictSnapOffset.value())) {
-            currentPos_ = mainPosition;
-            ProcessScrollSnapSpringMotion(predictSnapOffset.value(), correctVelocity);
-            return;
-        }
-    }
+//     if (calePredictSnapOffsetCallback_) {
+//         std::optional<float> predictSnapOffset =
+//             calePredictSnapOffsetCallback_(GetFinalPosition() - mainPosition, GetDragOffset(), correctVelocity);
+//         if (predictSnapOffset.has_value() && !NearZero(predictSnapOffset.value())) {
+//             currentPos_ = mainPosition;
+//             ProcessScrollSnapSpringMotion(predictSnapOffset.value(), correctVelocity);
+//             return;
+//         }
+//     }
 
-    if (scrollSnapCallback_ && scrollSnapCallback_(GetFinalPosition() - mainPosition, correctVelocity)) {
-        currentVelocity_ = 0.0;
-        return;
-    }
-    if (NearZero(correctVelocity, FRICTION_VELOCITY_THRESHOLD)) {
-        HandleScrollEnd(correctVelocity);
-        currentVelocity_ = 0.0;
-#ifdef OHOS_PLATFORM
-        if (FrameReport::GetInstance().GetEnable()) {
-            FrameReport::GetInstance().EndListFling();
-        }
-#endif
-        return;
-    }
-    // change motion param when list item need to be center of screen on watch
-    FixScrollMotion(mainPosition, correctVelocity);
+//     if (scrollSnapCallback_ && scrollSnapCallback_(GetFinalPosition() - mainPosition, correctVelocity)) {
+//         currentVelocity_ = 0.0;
+//         return;
+//     }
+//     if (NearZero(correctVelocity, FRICTION_VELOCITY_THRESHOLD)) {
+//         HandleScrollEnd(correctVelocity);
+//         currentVelocity_ = 0.0;
+// #ifdef OHOS_PLATFORM
+//         if (FrameReport::GetInstance().GetEnable()) {
+//             FrameReport::GetInstance().EndListFling();
+//         }
+// #endif
+//         return;
+//     }
+//     // change motion param when list item need to be center of screen on watch
+//     FixScrollMotion(mainPosition, correctVelocity);
 
-    // Resets values.
-    currentPos_ = mainPosition;
-    currentVelocity_ = 0.0;
-    lastPosition_ = currentPos_;
-    frictionVelocity_ = initVelocity_;
-    frictionOffsetProperty_->Set(mainPosition);
-    float response = fabs(2 * M_PI / (FRICTION_SCALE * friction));
-    auto curve = AceType::MakeRefPtr<ResponsiveSpringMotion>(response, 1.0f, 0.0f);
-    AnimationOption option;
-    option.SetCurve(curve);
-    option.SetDuration(CUSTOM_SPRING_ANIMATION_DURATION);
-    option.SetFinishCallbackType(FinishCallbackType::LOGICALLY);
-    frictionOffsetProperty_->SetThresholdType(ThresholdType::LAYOUT);
-    frictionOffsetProperty_->SetPropertyUnit(PropertyUnit::PIXEL_POSITION);
-    ACE_SCOPED_TRACE("Scrollable friction animation start, start:%f, end:%f, vel:%f, id:%d, tag:%s", mainPosition,
-        finalPosition_, initVelocity_, nodeId_, nodeTag_.c_str());
-    ReportSlideOn();
-    frictionOffsetProperty_->AnimateWithVelocity(
-        option, finalPosition_, initVelocity_, [weak = AceType::WeakClaim(this), id = Container::CurrentId()]() {
-            ContainerScope scope(id);
-            auto scroll = weak.Upgrade();
-            CHECK_NULL_VOID(scroll);
-            scroll->isFrictionAnimationStop_ = true;
-            ACE_SCOPED_TRACE(
-                "Scrollable friction animation finish, id:%d, tag:%s", scroll->nodeId_, scroll->nodeTag_.c_str());
-            scroll->ProcessScrollMotionStop(true);
-        });
-    isFrictionAnimationStop_ = false;
-    auto context = context_.Upgrade();
-    CHECK_NULL_VOID(context);
-    context->RequestFrame();
+//     // Resets values.
+//     currentPos_ = mainPosition;
+//     currentVelocity_ = 0.0;
+//     lastPosition_ = currentPos_;
+//     frictionVelocity_ = initVelocity_;
+//     frictionOffsetProperty_->Set(mainPosition);
+//     float response = fabs(2 * M_PI / (FRICTION_SCALE * friction));
+//     auto curve = AceType::MakeRefPtr<ResponsiveSpringMotion>(response, 1.0f, 0.0f);
+//     AnimationOption option;
+//     option.SetCurve(curve);
+//     option.SetDuration(CUSTOM_SPRING_ANIMATION_DURATION);
+//     option.SetFinishCallbackType(FinishCallbackType::LOGICALLY);
+//     frictionOffsetProperty_->SetThresholdType(ThresholdType::LAYOUT);
+//     frictionOffsetProperty_->SetPropertyUnit(PropertyUnit::PIXEL_POSITION);
+//     ACE_SCOPED_TRACE("Scrollable friction animation start, start:%f, end:%f, vel:%f, id:%d, tag:%s", mainPosition,
+//         finalPosition_, initVelocity_, nodeId_, nodeTag_.c_str());
+//     ReportSlideOn();
+//     frictionOffsetProperty_->AnimateWithVelocity(
+//         option, finalPosition_, initVelocity_, [weak = AceType::WeakClaim(this), id = Container::CurrentId()]() {
+//             ContainerScope scope(id);
+//             auto scroll = weak.Upgrade();
+//             CHECK_NULL_VOID(scroll);
+//             scroll->isFrictionAnimationStop_ = true;
+//             ACE_SCOPED_TRACE(
+//                 "Scrollable friction animation finish, id:%d, tag:%s", scroll->nodeId_, scroll->nodeTag_.c_str());
+//             scroll->ProcessScrollMotionStop(true);
+//         });
+//     isFrictionAnimationStop_ = false;
+//     auto context = context_.Upgrade();
+//     CHECK_NULL_VOID(context);
+//     context->RequestFrame();
 }
 
 void Scrollable::SetDelayedTask()
@@ -714,32 +714,32 @@ void Scrollable::StartScrollSnapMotion(float predictSnapOffset, float scrollSnap
 
 void Scrollable::ProcessScrollSnapSpringMotion(float scrollSnapDelta, float scrollSnapVelocity)
 {
-    TAG_LOGD(AceLogTag::ACE_SCROLLABLE,
-        "The snap delta of scroll motion is %{public}f, "
-        "The snap velocity of scroll motion is %{public}f",
-        scrollSnapDelta, scrollSnapVelocity);
-    endPos_ = currentPos_ + scrollSnapDelta;
-    ACE_SCOPED_TRACE("Scroll snap animation start, start:%f, end:%f, vel:%f, id:%d", currentPos_, endPos_,
-        scrollSnapVelocity, nodeId_);
-    AnimationOption option;
-    option.SetDuration(CUSTOM_SPRING_ANIMATION_DURATION);
-    auto curve = AceType::MakeRefPtr<ResponsiveSpringMotion>(DEFAULT_SPRING_RESPONSE, DEFAULT_SPRING_DAMP, 0.0f);
-    option.SetCurve(curve);
-    if (!snapOffsetProperty_) {
-        GetSnapProperty();
-    }
-    snapOffsetProperty_->Set(currentPos_);
-    snapOffsetProperty_->SetPropertyUnit(PropertyUnit::PIXEL_POSITION);
-    snapOffsetProperty_->AnimateWithVelocity(
-        option, endPos_, scrollSnapVelocity, [weak = AceType::WeakClaim(this), id = Container::CurrentId()]() {
-            ContainerScope scope(id);
-            auto scroll = weak.Upgrade();
-            CHECK_NULL_VOID(scroll);
-            scroll->isSnapAnimationStop_ = true;
-            ACE_SCOPED_TRACE("Scroll snap animation finish, id:%d", scroll->nodeId_);
-            scroll->ProcessScrollMotionStop(false);
-        });
-    isSnapAnimationStop_ = false;
+    // TAG_LOGD(AceLogTag::ACE_SCROLLABLE,
+    //     "The snap delta of scroll motion is %{public}f, "
+    //     "The snap velocity of scroll motion is %{public}f",
+    //     scrollSnapDelta, scrollSnapVelocity);
+    // endPos_ = currentPos_ + scrollSnapDelta;
+    // ACE_SCOPED_TRACE("Scroll snap animation start, start:%f, end:%f, vel:%f, id:%d", currentPos_, endPos_,
+    //     scrollSnapVelocity, nodeId_);
+    // AnimationOption option;
+    // option.SetDuration(CUSTOM_SPRING_ANIMATION_DURATION);
+    // auto curve = AceType::MakeRefPtr<ResponsiveSpringMotion>(DEFAULT_SPRING_RESPONSE, DEFAULT_SPRING_DAMP, 0.0f);
+    // option.SetCurve(curve);
+    // if (!snapOffsetProperty_) {
+    //     GetSnapProperty();
+    // }
+    // snapOffsetProperty_->Set(currentPos_);
+    // snapOffsetProperty_->SetPropertyUnit(PropertyUnit::PIXEL_POSITION);
+    // snapOffsetProperty_->AnimateWithVelocity(
+    //     option, endPos_, scrollSnapVelocity, [weak = AceType::WeakClaim(this), id = Container::CurrentId()]() {
+    //         ContainerScope scope(id);
+    //         auto scroll = weak.Upgrade();
+    //         CHECK_NULL_VOID(scroll);
+    //         scroll->isSnapAnimationStop_ = true;
+    //         ACE_SCOPED_TRACE("Scroll snap animation finish, id:%d", scroll->nodeId_);
+    //         scroll->ProcessScrollMotionStop(false);
+    //     });
+    // isSnapAnimationStop_ = false;
 }
 
 void Scrollable::UpdateScrollSnapStartOffset(double offset)
@@ -802,7 +802,7 @@ void Scrollable::OnAnimateStop()
         scrollEnd_();
     }
 #if !defined(PREVIEW)
-    LayoutInspector::SupportInspector();
+    // LayoutInspector::SupportInspector();
 #endif
 }
 
@@ -948,7 +948,7 @@ void Scrollable::ProcessScrollMotionStop(bool stopFriction)
         }
         currentVelocity_ = 0.0;
 #if !defined(PREVIEW)
-        LayoutInspector::SupportInspector();
+        // LayoutInspector::SupportInspector();
 #endif
     }
 }

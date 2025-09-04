@@ -15,7 +15,7 @@ import("//build/ohos.gni")
 
 ## Build socketpair.so {{{
 config("socketpair_config") {
-  visibility = [ ":socketpair" ]
+  visibility = [ ":socketpair", ":socketpair_source" ]
 
   cflags = [
     "-Wall",
@@ -45,7 +45,27 @@ ohos_shared_library("socketpair") {
   part_name = "graphic_2d"
   subsystem_name = "graphic"
 }
+ohos_source_set("socketpair_source") {
+  sources = [ "src/local_socketpair.cpp" ]
 
+  configs = [ ":socketpair_config" ]
+
+  public_configs = [ ":socketpair_public_config" ]
+
+  deps = [ "//foundation/graphic/graphic_2d/utils:scoped_bytrace" ]
+  include_dirs = [
+    "//utils/c_utils/base/include",
+    "//foundation/graphic/graphic_2d/rosen/modules/platform/ipc_core",
+    "//utils/hiviewdfx/hilog/interfaces/native/innerkits/include",
+  ]
+  external_deps = [
+    "c_utils:utilsbase",
+    "hilog:libhilog",
+    "ipc:ipc_core",
+  ]
+  part_name = "graphic_2d"
+  subsystem_name = "graphic"
+}
 group("test") {
   testonly = true
   deps = [ "test:test" ]

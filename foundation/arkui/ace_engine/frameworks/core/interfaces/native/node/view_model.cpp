@@ -188,10 +188,11 @@ void* createButtonNode(ArkUI_Int32 nodeId)
 
 void* createProgressNode(ArkUI_Int32 nodeId)
 {
-    auto frameNode = ProgressModelNG::CreateFrameNode(nodeId, 0, 100, NG::ProgressType::LINEAR);
-    CHECK_NULL_RETURN(frameNode, nullptr);
-    frameNode->IncRefCount();
-    return AceType::RawPtr(frameNode);
+    // auto frameNode = ProgressModelNG::CreateFrameNode(nodeId, 0, 100, NG::ProgressType::LINEAR);
+    // CHECK_NULL_RETURN(frameNode, nullptr);
+    // frameNode->IncRefCount();
+    // return AceType::RawPtr(frameNode);
+    return nullptr;
 }
 
 void* createCheckBoxNode(ArkUI_Int32 nodeId)
@@ -260,12 +261,13 @@ void* createRootNode(ArkUI_Int32 nodeId)
 
 void* createComponentRootNode(ArkUI_Int32 nodeId)
 {
-    auto frameNode = CommonViewModelNG::CreateFrameNode(nodeId);
-    CHECK_NULL_RETURN(frameNode, nullptr);
-    frameNode->GetLayoutProperty()->UpdateAlignment(Alignment::TOP_LEFT);
-    frameNode->IncRefCount();
-    TAG_LOGD(AceLogTag::ACE_NATIVE_NODE, "createComponentRootNode: frameNode %{public}p", AceType::RawPtr(frameNode));
-    return AceType::RawPtr(frameNode);
+    // auto frameNode = CommonViewModelNG::CreateFrameNode(nodeId);
+    // CHECK_NULL_RETURN(frameNode, nullptr);
+    // frameNode->GetLayoutProperty()->UpdateAlignment(Alignment::TOP_LEFT);
+    // frameNode->IncRefCount();
+    // TAG_LOGD(AceLogTag::ACE_NATIVE_NODE, "createComponentRootNode: frameNode %{public}p", AceType::RawPtr(frameNode));
+    // return AceType::RawPtr(frameNode);
+    return nullptr;
 }
 
 #ifdef XCOMPONENT_SUPPORTED

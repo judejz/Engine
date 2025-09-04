@@ -16,9 +16,8 @@
 #include "platform/common/rs_system_properties.h"
 
 #include <cstdlib>
-#include <parameter.h>
-#include <parameters.h>
-#include "param/sys_param.h"
+// #include <parameter.h>
+// #include <parameters.h>
 #include "platform/common/rs_log.h"
 #include "transaction/rs_render_service_client.h"
 #include "scene_board_judgement.h"
@@ -76,80 +75,88 @@ bool RSSystemProperties::IsSceneBoardEnabled()
 // used by clients
 int RSSystemProperties::GetDumpFrameNum()
 {
-    static CachedHandle g_Handle = CachedParameterCreate("rosen.recording.frameNum", "0");
-    int changed = 0;
-    const char* num = CachedParameterGetChanged(g_Handle, &changed);
-    return ConvertToInt(num, 0);
+    // static CachedHandle g_Handle = CachedParameterCreate("rosen.recording.frameNum", "0");
+    // int changed = 0;
+    // const char* num = CachedParameterGetChanged(g_Handle, &changed);
+    // return ConvertToInt(num, 0);
+    return 0;
 }
 
 int RSSystemProperties::GetRecordingEnabled()
 {
-    static CachedHandle g_Handle = CachedParameterCreate("debug.graphic.recording.enabled", "0");
-    int changed = 0;
-    const char* num = CachedParameterGetChanged(g_Handle, &changed);
-    return ConvertToInt(num, 0);
+    // static CachedHandle g_Handle = CachedParameterCreate("debug.graphic.recording.enabled", "0");
+    // int changed = 0;
+    // const char* num = CachedParameterGetChanged(g_Handle, &changed);
+    // return ConvertToInt(num, 0);
+    return 0;
 }
 
 void RSSystemProperties::SetRecordingDisenabled()
 {
-    system::SetParameter("debug.graphic.recording.enabled", "0");
+    // system::SetParameter("debug.graphic.recording.enabled", "0");
     RS_LOGD("RSSystemProperties::SetRecordingDisenabled");
 }
 
 bool RSSystemProperties::GetProfilerEnabled()
 {
-    static CachedHandle handle = CachedParameterCreate("persist.graphic.profiler.enabled", "0");
-    int32_t changed = 0;
-    return ConvertToInt(CachedParameterGetChanged(handle, &changed), 0) != 0;
+    // static CachedHandle handle = CachedParameterCreate("persist.graphic.profiler.enabled", "0");
+    // int32_t changed = 0;
+    // return ConvertToInt(CachedParameterGetChanged(handle, &changed), 0) != 0;
+    return true;
 }
 
 bool RSSystemProperties::GetVkQueueDividedEnable()
 {
-    static CachedHandle g_Handle = CachedParameterCreate("persist.sys.graphic.q.divided.enalbed", "0");
-    int changed = 0;
-    const char* enable = CachedParameterGetChanged(g_Handle, &changed);
-    return ConvertToInt(enable, 0) != 0;
+    // static CachedHandle g_Handle = CachedParameterCreate("persist.sys.graphic.q.divided.enalbed", "0");
+    // int changed = 0;
+    // const char* enable = CachedParameterGetChanged(g_Handle, &changed);
+    // return ConvertToInt(enable, 0) != 0;
+    return true;
 }
 
 bool RSSystemProperties::GetInstantRecording()
 {
-    return (system::GetParameter("debug.graphic.instant.recording.enabled", "0") != "0");
+    // return (system::GetParameter("debug.graphic.instant.recording.enabled", "0") != "0");
+    return true;
 }
 
 void RSSystemProperties::SetInstantRecording(bool flag)
 {
-    system::SetParameter("debug.graphic.instant.recording.enabled", flag ? "1" : "0");
+    // system::SetParameter("debug.graphic.instant.recording.enabled", flag ? "1" : "0");
 }
 
 uint32_t RSSystemProperties::GetBetaRecordingMode()
 {
-    static CachedHandle handle = CachedParameterCreate("persist.graphic.profiler.betarecording", "0");
-    int32_t changed = 0;
-    const char* state = CachedParameterGetChanged(handle, &changed);
-    return ConvertToInt(state, 0);
+    // static CachedHandle handle = CachedParameterCreate("persist.graphic.profiler.betarecording", "0");
+    // int32_t changed = 0;
+    // const char* state = CachedParameterGetChanged(handle, &changed);
+    // return ConvertToInt(state, 0);
+    return 0U;
 }
 
 void RSSystemProperties::SetBetaRecordingMode(uint32_t param)
 {
-    system::SetParameter("persist.graphic.profiler.betarecording", std::to_string(param));
+    // system::SetParameter("persist.graphic.profiler.betarecording", std::to_string(param));
 }
 
 bool RSSystemProperties::GetSaveRDC()
 {
-    return (system::GetParameter("debug.graphic.rdcenabled", "0") != "0");
+    // return (system::GetParameter("debug.graphic.rdcenabled", "0") != "0");
+    return true;
 }
 
 void RSSystemProperties::SetSaveRDC(bool flag)
 {
-    system::SetParameter("debug.graphic.rdcenabled", flag ? "1" : "0");
+    // system::SetParameter("debug.graphic.rdcenabled", flag ? "1" : "0");
 }
 
 std::string RSSystemProperties::GetRecordingFile()
 {
-    static CachedHandle g_Handle = CachedParameterCreate("rosen.dumpfile.path", "");
-    int changed = 0;
-    const char* file = CachedParameterGetChanged(g_Handle, &changed);
-    return file == nullptr ? "" : file;
+    // static CachedHandle g_Handle = CachedParameterCreate("rosen.dumpfile.path", "");
+    // int changed = 0;
+    // const char* file = CachedParameterGetChanged(g_Handle, &changed);
+    // return file == nullptr ? "" : file;
+    return "";
 }
 
 bool RSSystemProperties::GetUniRenderEnabled()
@@ -159,254 +166,284 @@ bool RSSystemProperties::GetUniRenderEnabled()
         return isUniRenderEnabled_;
     }
 
-    isUniRenderEnabled_ = RSRenderServiceClient::CreateRenderServiceClient()->GetUniRenderEnabled();
-    inited = true;
-    ROSEN_LOGD("RSSystemProperties::GetUniRenderEnabled:%{public}d", isUniRenderEnabled_);
+    // isUniRenderEnabled_ = RSRenderServiceClient::CreateRenderServiceClient()->GetUniRenderEnabled();
+    // inited = true;
+    // ROSEN_LOGD("RSSystemProperties::GetUniRenderEnabled:%{public}d", isUniRenderEnabled_);
     return isUniRenderEnabled_;
 }
 
 bool RSSystemProperties::GetDrawOpTraceEnabled()
 {
-    static bool code = system::GetParameter("persist.rosen.drawoptrace.enabled", "0") != "0";
-    return code;
+    // static bool code = system::GetParameter("persist.rosen.drawoptrace.enabled", "0") != "0";
+    // return code;
+    return true;
 }
 
 bool RSSystemProperties::GetRenderNodeTraceEnabled()
 {
-    static bool isNeedTrace = system::GetParameter("persist.rosen.rendernodetrace.enabled", "0") != "0";
-    return isNeedTrace;
+    // static bool isNeedTrace = system::GetParameter("persist.rosen.rendernodetrace.enabled", "0") != "0";
+    // return isNeedTrace;
+    return true;
 }
 
 bool RSSystemProperties::GetAnimationTraceEnabled()
 {
-    static bool isNeedTrace = system::GetParameter("persist.rosen.animationtrace.enabled", "0") != "0";
-    return isNeedTrace;
+    // static bool isNeedTrace = system::GetParameter("persist.rosen.animationtrace.enabled", "0") != "0";
+    // return isNeedTrace;
+    return true;
 }
 
 bool RSSystemProperties::GetRSScreenRoundCornerEnable()
 {
-    static bool isNeedScreenRCD = system::GetParameter("persist.rosen.screenroundcornerrcd.enabled", "1") != "0";
-    return isNeedScreenRCD;
+    // static bool isNeedScreenRCD = system::GetParameter("persist.rosen.screenroundcornerrcd.enabled", "1") != "0";
+    // return isNeedScreenRCD;
+    return true;
 }
 
 DirtyRegionDebugType RSSystemProperties::GetDirtyRegionDebugType()
 {
-    static CachedHandle g_Handle = CachedParameterCreate("rosen.dirtyregiondebug.enabled", "0");
-    int changed = 0;
-    const char* type = CachedParameterGetChanged(g_Handle, &changed);
-    return static_cast<DirtyRegionDebugType>(ConvertToInt(type, 0));
+    // static CachedHandle g_Handle = CachedParameterCreate("rosen.dirtyregiondebug.enabled", "0");
+    // int changed = 0;
+    // const char* type = CachedParameterGetChanged(g_Handle, &changed);
+    // return static_cast<DirtyRegionDebugType>(ConvertToInt(type, 0));
+    return static_cast<DirtyRegionDebugType>(0);
 }
 
 PartialRenderType RSSystemProperties::GetPartialRenderEnabled()
 {
-    static CachedHandle g_Handle = CachedParameterCreate("rosen.partialrender.enabled", "2");
-    int changed = 0;
-    const char* enable = CachedParameterGetChanged(g_Handle, &changed);
-    return static_cast<PartialRenderType>(ConvertToInt(enable, DEFAULT_PARTIAL_RENDER_ENABLED_VALUE));
+    // static CachedHandle g_Handle = CachedParameterCreate("rosen.partialrender.enabled", "2");
+    // int changed = 0;
+    // const char* enable = CachedParameterGetChanged(g_Handle, &changed);
+    // return static_cast<PartialRenderType>(ConvertToInt(enable, DEFAULT_PARTIAL_RENDER_ENABLED_VALUE));
+    return static_cast<PartialRenderType>(DEFAULT_PARTIAL_RENDER_ENABLED_VALUE);
 }
 
 PartialRenderType RSSystemProperties::GetUniPartialRenderEnabled()
 {
-    int changed = 0;
-    static CachedHandle g_Handle = CachedParameterCreate("rosen.uni.partialrender.enabled", "4");
-    const char* enable = CachedParameterGetChanged(g_Handle, &changed);
-    return static_cast<PartialRenderType>(ConvertToInt(enable, DEFAULT_UNI_PARTIAL_RENDER_ENABLED_VALUE));
+    // int changed = 0;
+    // static CachedHandle g_Handle = CachedParameterCreate("rosen.uni.partialrender.enabled", "4");
+    // const char* enable = CachedParameterGetChanged(g_Handle, &changed);
+    // return static_cast<PartialRenderType>(ConvertToInt(enable, DEFAULT_UNI_PARTIAL_RENDER_ENABLED_VALUE));
+    return static_cast<PartialRenderType>(DEFAULT_UNI_PARTIAL_RENDER_ENABLED_VALUE);
 }
 
 float RSSystemProperties::GetClipRectThreshold()
 {
-    int changed = 0;
-    static CachedHandle g_Handle = CachedParameterCreate("rosen.uni.cliprect.threshold", DEFAULT_CLIP_RECT_THRESHOLD);
-    const char* threshold = CachedParameterGetChanged(g_Handle, &changed);
-    return threshold == nullptr ? std::atof(DEFAULT_CLIP_RECT_THRESHOLD) : std::atof(threshold);
+    // int changed = 0;
+    // static CachedHandle g_Handle = CachedParameterCreate("rosen.uni.cliprect.threshold", DEFAULT_CLIP_RECT_THRESHOLD);
+    // const char* threshold = CachedParameterGetChanged(g_Handle, &changed);
+    // return threshold == nullptr ? std::atof(DEFAULT_CLIP_RECT_THRESHOLD) : std::atof(threshold);
+    return 0.0;
 }
 
 bool RSSystemProperties::GetAllSurfaceVisibleDebugEnabled()
 {
-    static CachedHandle g_Handle = CachedParameterCreate("rosen.uni.allsurfacevisibledebug.enabled", "0");
-    int changed = 0;
-    const char* enable = CachedParameterGetChanged(g_Handle, &changed);
-    return ConvertToInt(enable, 0) != 0;
+    // static CachedHandle g_Handle = CachedParameterCreate("rosen.uni.allsurfacevisibledebug.enabled", "0");
+    // int changed = 0;
+    // const char* enable = CachedParameterGetChanged(g_Handle, &changed);
+    // return ConvertToInt(enable, 0) != 0;
+    return true;
 }
 
 bool RSSystemProperties::GetVirtualDirtyDebugEnabled()
 {
-    static CachedHandle g_Handle = CachedParameterCreate("rosen.uni.virtualdirtydebug.enabled", "0");
-    int changed = 0;
-    const char* enable = CachedParameterGetChanged(g_Handle, &changed);
-    return ConvertToInt(enable, 0) != 0;
+    // static CachedHandle g_Handle = CachedParameterCreate("rosen.uni.virtualdirtydebug.enabled", "0");
+    // int changed = 0;
+    // const char* enable = CachedParameterGetChanged(g_Handle, &changed);
+    // return ConvertToInt(enable, 0) != 0;
+    return true;
 }
 
 bool RSSystemProperties::GetVirtualDirtyEnabled()
 {
-    static CachedHandle g_Handle = CachedParameterCreate("rosen.uni.virtualdirty.enabled", "1");
-    int changed = 0;
-    const char* enable = CachedParameterGetChanged(g_Handle, &changed);
-    return ConvertToInt(enable, 0) != 0;
+    // static CachedHandle g_Handle = CachedParameterCreate("rosen.uni.virtualdirty.enabled", "1");
+    // int changed = 0;
+    // const char* enable = CachedParameterGetChanged(g_Handle, &changed);
+    // return ConvertToInt(enable, 0) != 0;
+    return true;
 }
 
 bool RSSystemProperties::GetExpandScreenDirtyEnabled()
 {
-    static CachedHandle g_Handle = CachedParameterCreate("rosen.uni.expandscreendirty.enabled", "0");
-    int changed = 0;
-    const char* enable = CachedParameterGetChanged(g_Handle, &changed);
-    return ConvertToInt(enable, 0) != 0;
+    // static CachedHandle g_Handle = CachedParameterCreate("rosen.uni.expandscreendirty.enabled", "0");
+    // int changed = 0;
+    // const char* enable = CachedParameterGetChanged(g_Handle, &changed);
+    // return ConvertToInt(enable, 0) != 0;
+    return true;
 }
 
 bool RSSystemProperties::GetReleaseResourceEnabled()
 {
-    static CachedHandle g_Handle = CachedParameterCreate("persist.release.gpuresource.enabled", "1");
-    int changed = 0;
-    const char* enable = CachedParameterGetChanged(g_Handle, &changed);
-    return ConvertToInt(enable, 1) != 0;
+    // static CachedHandle g_Handle = CachedParameterCreate("persist.release.gpuresource.enabled", "1");
+    // int changed = 0;
+    // const char* enable = CachedParameterGetChanged(g_Handle, &changed);
+    // return ConvertToInt(enable, 1) != 0;
+    return true;
 }
 
 bool RSSystemProperties::GetOcclusionEnabled()
 {
-    static CachedHandle g_Handle = CachedParameterCreate("rosen.occlusion.enabled", "1");
-    int changed = 0;
-    const char* enable = CachedParameterGetChanged(g_Handle, &changed);
-    return ConvertToInt(enable, 1) != 0;
+    // static CachedHandle g_Handle = CachedParameterCreate("rosen.occlusion.enabled", "1");
+    // int changed = 0;
+    // const char* enable = CachedParameterGetChanged(g_Handle, &changed);
+    // return ConvertToInt(enable, 1) != 0;
+    return true;
 }
 
 bool RSSystemProperties::GetHardwareComposerEnabled()
 {
-    static bool hardwareComposerEnabled = system::GetParameter("persist.rosen.hardwarecomposer.enabled", "1") != "0";
-    return hardwareComposerEnabled;
+    // static bool hardwareComposerEnabled = system::GetParameter("persist.rosen.hardwarecomposer.enabled", "1") != "0";
+    // return hardwareComposerEnabled;
+    return true;
 }
 
 bool RSSystemProperties::GetHardwareComposerEnabledForMirrorMode()
 {
-    static bool hardwareComposerMirrorEnabled =
-        system::GetParameter("persist.rosen.hardwarecomposer.mirror.enabled", "1") != "0";
-    return hardwareComposerMirrorEnabled;
+    // static bool hardwareComposerMirrorEnabled =
+    //     system::GetParameter("persist.rosen.hardwarecomposer.mirror.enabled", "1") != "0";
+    // return hardwareComposerMirrorEnabled;
+    return true;
 }
 
 bool RSSystemProperties::GetHwcRegionDfxEnabled()
 {
-    static bool hwcRegionDfxEnabled = system::GetParameter("persist.rosen.hwcRegionDfx.enabled", "0") != "0";
-    return hwcRegionDfxEnabled;
+    // static bool hwcRegionDfxEnabled = system::GetParameter("persist.rosen.hwcRegionDfx.enabled", "0") != "0";
+    // return hwcRegionDfxEnabled;
+    return true;
 }
 
 bool RSSystemProperties::GetPixelmapDfxEnabled()
 {
-    static CachedHandle g_Handle = CachedParameterCreate("rosen.pixelmapdfx.enabled", "0");
-    int changed = 0;
-    const char* enable = CachedParameterGetChanged(g_Handle, &changed);
-    return ConvertToInt(enable, 0) != 0;
+    // static CachedHandle g_Handle = CachedParameterCreate("rosen.pixelmapdfx.enabled", "0");
+    // int changed = 0;
+    // const char* enable = CachedParameterGetChanged(g_Handle, &changed);
+    // return ConvertToInt(enable, 0) != 0;
+    return true;
 }
 
 bool RSSystemProperties::GetAFBCEnabled()
 {
-    static CachedHandle g_Handle = CachedParameterCreate("rosen.afbc.enabled", "1");
-    int changed = 0;
-    const char* enable = CachedParameterGetChanged(g_Handle, &changed);
-    return ConvertToInt(enable, 1) != 0;
+    // static CachedHandle g_Handle = CachedParameterCreate("rosen.afbc.enabled", "1");
+    // int changed = 0;
+    // const char* enable = CachedParameterGetChanged(g_Handle, &changed);
+    // return ConvertToInt(enable, 1) != 0;
+    return true;
 }
 
 std::string RSSystemProperties::GetRSEventProperty(const std::string& paraName)
 {
-    return system::GetParameter(paraName, "0");
+    // return system::GetParameter(paraName, "0");
+    return "";
 }
 
 bool RSSystemProperties::GetDirectClientCompEnableStatus()
 {
     // If the value of rosen.directClientComposition.enabled is not 0 then enable the direct CLIENT composition.
     // Direct CLIENT composition will be processed only when the num of layer is larger than 11
-    static CachedHandle g_Handle = CachedParameterCreate("rosen.directClientComposition.enabled", "1");
-    int changed = 0;
-    const char* status = CachedParameterGetChanged(g_Handle, &changed);
-    return ConvertToInt(status, 1) != 0;
+    // static CachedHandle g_Handle = CachedParameterCreate("rosen.directClientComposition.enabled", "1");
+    // int changed = 0;
+    // const char* status = CachedParameterGetChanged(g_Handle, &changed);
+    // return ConvertToInt(status, 1) != 0;
+    return true;
 }
 
 bool RSSystemProperties::GetHighContrastStatus()
 {
     // If the value of rosen.directClientComposition.enabled is not 0 then enable the direct CLIENT composition.
     // Direct CLIENT composition will be processed only when the num of layer is larger than 11
-    static CachedHandle g_Handle = CachedParameterCreate("rosen.HighContrast.enabled", "0");
-    int changed = 0;
-    const char* status = CachedParameterGetChanged(g_Handle, &changed);
-    return ConvertToInt(status, 0) != 0;
+    // static CachedHandle g_Handle = CachedParameterCreate("rosen.HighContrast.enabled", "0");
+    // int changed = 0;
+    // const char* status = CachedParameterGetChanged(g_Handle, &changed);
+    // return ConvertToInt(status, 0) != 0;
+    return true;
 }
 
 bool RSSystemProperties::GetDrmEnabled()
 {
-    static CachedHandle g_Handle = CachedParameterCreate("rosen.drm.enabled", "1");
-    int changed = 0;
-    const char* enabled = CachedParameterGetChanged(g_Handle, &changed);
-    return ConvertToInt(enabled, 0) != 0;
+    // static CachedHandle g_Handle = CachedParameterCreate("rosen.drm.enabled", "1");
+    // int changed = 0;
+    // const char* enabled = CachedParameterGetChanged(g_Handle, &changed);
+    // return ConvertToInt(enabled, 0) != 0;
+    return true;
 }
 
 bool RSSystemProperties::GetTargetDirtyRegionDfxEnabled(std::vector<std::string>& dfxTargetSurfaceNames_)
 {
-    static CachedHandle g_Handle = CachedParameterCreate("rosen.dirtyregiondebug.surfacenames", "0");
-    int changed = 0;
-    const char* targetSurfacesStr = CachedParameterGetChanged(g_Handle, &changed);
-    if (targetSurfacesStr == nullptr || strcmp(targetSurfacesStr, "0") == 0) {
-        dfxTargetSurfaceNames_.clear();
-        return false;
-    }
-    dfxTargetSurfaceNames_.clear();
-    ParseDfxSurfaceNamesString(targetSurfacesStr, dfxTargetSurfaceNames_, ",");
+    // static CachedHandle g_Handle = CachedParameterCreate("rosen.dirtyregiondebug.surfacenames", "0");
+    // int changed = 0;
+    // const char* targetSurfacesStr = CachedParameterGetChanged(g_Handle, &changed);
+    // if (targetSurfacesStr == nullptr || strcmp(targetSurfacesStr, "0") == 0) {
+    //     dfxTargetSurfaceNames_.clear();
+    //     return false;
+    // }
+    // dfxTargetSurfaceNames_.clear();
+    // ParseDfxSurfaceNamesString(targetSurfacesStr, dfxTargetSurfaceNames_, ",");
     return true;
 }
 
 bool RSSystemProperties::GetOpaqueRegionDfxEnabled()
 {
-    static CachedHandle g_Handle = CachedParameterCreate("rosen.uni.opaqueregiondebug", "0");
-    int changed = 0;
-    const char* enable = CachedParameterGetChanged(g_Handle, &changed);
-    return ConvertToInt(enable, 0) != 0;
+    // static CachedHandle g_Handle = CachedParameterCreate("rosen.uni.opaqueregiondebug", "0");
+    // int changed = 0;
+    // const char* enable = CachedParameterGetChanged(g_Handle, &changed);
+    // return ConvertToInt(enable, 0) != 0;
+    return true;
 }
 
 bool RSSystemProperties::GetVisibleRegionDfxEnabled()
 {
-    static CachedHandle g_Handle = CachedParameterCreate("rosen.uni.visibleregiondebug", "0");
-    int changed = 0;
-    const char* enable = CachedParameterGetChanged(g_Handle, &changed);
-    return ConvertToInt(enable, 0) != 0;
+    // static CachedHandle g_Handle = CachedParameterCreate("rosen.uni.visibleregiondebug", "0");
+    // int changed = 0;
+    // const char* enable = CachedParameterGetChanged(g_Handle, &changed);
+    // return ConvertToInt(enable, 0) != 0;
+    return true;
 }
 
 SurfaceRegionDebugType RSSystemProperties::GetSurfaceRegionDfxType()
 {
-    static CachedHandle g_Handle = CachedParameterCreate("rosen.uni.surfaceregiondebug", "0");
-    int changed = 0;
-    const char* type = CachedParameterGetChanged(g_Handle, &changed);
-    return static_cast<SurfaceRegionDebugType>(ConvertToInt(type, 0));
+    // static CachedHandle g_Handle = CachedParameterCreate("rosen.uni.surfaceregiondebug", "0");
+    // int changed = 0;
+    // const char* type = CachedParameterGetChanged(g_Handle, &changed);
+    // return static_cast<SurfaceRegionDebugType>(ConvertToInt(type, 0));
+    return static_cast<SurfaceRegionDebugType>(0);
 }
 
 uint32_t RSSystemProperties::GetCorrectionMode()
 {
     // If the value of rosen.directClientComposition.enabled is not 0 then enable the direct CLIENT composition.
     // Direct CLIENT composition will be processed only when the num of layer is larger than 11
-    static CachedHandle g_Handle = CachedParameterCreate("rosen.CorrectionMode", "999");
-    int changed = 0;
-    const char* mode = CachedParameterGetChanged(g_Handle, &changed);
-    return ConvertToInt(mode, DEFAULT_CORRECTION_MODE_VALUE);
+    // static CachedHandle g_Handle = CachedParameterCreate("rosen.CorrectionMode", "999");
+    // int changed = 0;
+    // const char* mode = CachedParameterGetChanged(g_Handle, &changed);
+    // return ConvertToInt(mode, DEFAULT_CORRECTION_MODE_VALUE);
+    return DEFAULT_CORRECTION_MODE_VALUE;
 }
 
 DumpSurfaceType RSSystemProperties::GetDumpSurfaceType()
 {
-    static CachedHandle g_Handle = CachedParameterCreate("rosen.dumpsurfacetype.enabled", "0");
-    int changed = 0;
-    const char* type = CachedParameterGetChanged(g_Handle, &changed);
-    return static_cast<DumpSurfaceType>(ConvertToInt(type, 0));
+    // static CachedHandle g_Handle = CachedParameterCreate("rosen.dumpsurfacetype.enabled", "0");
+    // int changed = 0;
+    // const char* type = CachedParameterGetChanged(g_Handle, &changed);
+    // return static_cast<DumpSurfaceType>(ConvertToInt(type, 0));
+    return static_cast<DumpSurfaceType>(0);
 }
 
 long long int RSSystemProperties::GetDumpSurfaceId()
 {
-    static CachedHandle g_Handle = CachedParameterCreate("rosen.dumpsurfaceid", "0");
-    int changed = 0;
-    const char* surfaceId = CachedParameterGetChanged(g_Handle, &changed);
-    return surfaceId == nullptr ? std::atoll("0") : std::atoll(surfaceId);
+    // static CachedHandle g_Handle = CachedParameterCreate("rosen.dumpsurfaceid", "0");
+    // int changed = 0;
+    // const char* surfaceId = CachedParameterGetChanged(g_Handle, &changed);
+    // return surfaceId == nullptr ? std::atoll("0") : std::atoll(surfaceId);
+    return std::atoll("0");
 }
 
 bool RSSystemProperties::GetDumpLayersEnabled()
 {
-    static CachedHandle g_Handle = CachedParameterCreate("rosen.dumplayer.enabled", "0");
-    int changed = 0;
-    const char* enable = CachedParameterGetChanged(g_Handle, &changed);
-    return ConvertToInt(enable, 0) != 0;
+    // static CachedHandle g_Handle = CachedParameterCreate("rosen.dumplayer.enabled", "0");
+    // int changed = 0;
+    // const char* enable = CachedParameterGetChanged(g_Handle, &changed);
+    // return ConvertToInt(enable, 0) != 0;
+    return true;
 }
 
 void RSSystemProperties::SetDrawTextAsBitmap(bool flag)
@@ -440,195 +477,219 @@ uint32_t RSSystemProperties::GetDefaultDeviceRotationOffset()
 
 ParallelRenderingType RSSystemProperties::GetPrepareParallelRenderingEnabled()
 {
-    static ParallelRenderingType systemPropertiePrepareType = static_cast<ParallelRenderingType>(
-        std::atoi((system::GetParameter("persist.rosen.prepareparallelrender.enabled", "1")).c_str()));
-    return systemPropertiePrepareType;
+    // static ParallelRenderingType systemPropertiePrepareType = static_cast<ParallelRenderingType>(
+    //     std::atoi((system::GetParameter("persist.rosen.prepareparallelrender.enabled", "1")).c_str()));
+    // return systemPropertiePrepareType;
+    return static_cast<ParallelRenderingType>(0);
 }
 
 ParallelRenderingType RSSystemProperties::GetParallelRenderingEnabled()
 {
-    static ParallelRenderingType systemPropertieType = static_cast<ParallelRenderingType>(
-        std::atoi((system::GetParameter("persist.rosen.parallelrender.enabled", "0")).c_str()));
-    return systemPropertieType;
+    // static ParallelRenderingType systemPropertieType = static_cast<ParallelRenderingType>(
+    //     std::atoi((system::GetParameter("persist.rosen.parallelrender.enabled", "0")).c_str()));
+    // return systemPropertieType;
+    return static_cast<ParallelRenderingType>(0);
 }
 
 HgmRefreshRates RSSystemProperties::GetHgmRefreshRatesEnabled()
 {
-    static CachedHandle g_Handle = CachedParameterCreate("rosen.sethgmrefreshrate.enabled", "0");
-    int changed = 0;
-    const char* enable = CachedParameterGetChanged(g_Handle, &changed);
-    return static_cast<HgmRefreshRates>(ConvertToInt(enable, 0));
+    // static CachedHandle g_Handle = CachedParameterCreate("rosen.sethgmrefreshrate.enabled", "0");
+    // int changed = 0;
+    // const char* enable = CachedParameterGetChanged(g_Handle, &changed);
+    // return static_cast<HgmRefreshRates>(ConvertToInt(enable, 0));
+    return static_cast<HgmRefreshRates>(0);
 }
 
 void RSSystemProperties::SetHgmRefreshRateModesEnabled(std::string param)
 {
-    system::SetParameter("persist.rosen.sethgmrefreshratemode.enabled", param);
+    // system::SetParameter("persist.rosen.sethgmrefreshratemode.enabled", param);
     RS_LOGI("RSSystemProperties::SetHgmRefreshRateModesEnabled set to %{public}s", param.c_str());
 }
 
 HgmRefreshRateModes RSSystemProperties::GetHgmRefreshRateModesEnabled()
 {
-    static CachedHandle g_Handle = CachedParameterCreate("persist.rosen.sethgmrefreshratemode.enabled", "0");
-    int changed = 0;
-    const char* enable = CachedParameterGetChanged(g_Handle, &changed);
-    return static_cast<HgmRefreshRateModes>(ConvertToInt(enable, 0));
+    // static CachedHandle g_Handle = CachedParameterCreate("persist.rosen.sethgmrefreshratemode.enabled", "0");
+    // int changed = 0;
+    // const char* enable = CachedParameterGetChanged(g_Handle, &changed);
+    // return static_cast<HgmRefreshRateModes>(ConvertToInt(enable, 0));
+    return static_cast<HgmRefreshRateModes>(0);
 }
 
 bool RSSystemProperties::GetSkipForAlphaZeroEnabled()
 {
-    static CachedHandle g_Handle = CachedParameterCreate("persist.skipForAlphaZero.enabled", "1");
-    int changed = 0;
-    const char* enable = CachedParameterGetChanged(g_Handle, &changed);
-    return ConvertToInt(enable, 1) != 0;
+    // static CachedHandle g_Handle = CachedParameterCreate("persist.skipForAlphaZero.enabled", "1");
+    // int changed = 0;
+    // const char* enable = CachedParameterGetChanged(g_Handle, &changed);
+    // return ConvertToInt(enable, 1) != 0;
+    return true;
 }
 
 bool RSSystemProperties::GetSkipGeometryNotChangeEnabled()
 {
-    static bool skipGeoNotChangeEnabled =
-        std::atoi((system::GetParameter("persist.skipGeometryNotChange.enabled", "1")).c_str()) != 0;
-    return skipGeoNotChangeEnabled;
+    // static bool skipGeoNotChangeEnabled =
+    //     std::atoi((system::GetParameter("persist.skipGeometryNotChange.enabled", "1")).c_str()) != 0;
+    // return skipGeoNotChangeEnabled;
+    return true;
 }
 
 bool RSSystemProperties::GetAnimationCacheEnabled()
 {
-    static bool animationCacheEnabled =
-        std::atoi((system::GetParameter("persist.animation.cache.enabled", "0")).c_str()) != 0;
-    return animationCacheEnabled;
+    // static bool animationCacheEnabled =
+    //     std::atoi((system::GetParameter("persist.animation.cache.enabled", "0")).c_str()) != 0;
+    // return animationCacheEnabled;
+    return true;
 }
 
 float RSSystemProperties::GetAnimationScale()
 {
-    static CachedHandle g_Handle = CachedParameterCreate("persist.sys.graphic.animationscale", "1.0");
-    int changed = 0;
-    const char* scale = CachedParameterGetChanged(g_Handle, &changed);
-    return scale == nullptr ? std::atof("1.0") : std::atof(scale);
+    // static CachedHandle g_Handle = CachedParameterCreate("persist.sys.graphic.animationscale", "1.0");
+    // int changed = 0;
+    // const char* scale = CachedParameterGetChanged(g_Handle, &changed);
+    // return scale == nullptr ? std::atof("1.0") : std::atof(scale);
+    return std::atof("1.0");
 }
 
 bool RSSystemProperties::GetFilterCacheEnabled()
 {
     // Determine whether the filter cache should be enabled. The default value is 1, which means that it is enabled.
     // If dirty-region is not properly implemented, the filter cache will act as a skip-frame strategy for filters.
-    static bool filterCacheEnabled =
-        std::atoi((system::GetParameter("persist.sys.graphic.filterCacheEnabled", "1")).c_str()) != 0;
-    return filterCacheEnabled;
+    // static bool filterCacheEnabled =
+    //     std::atoi((system::GetParameter("persist.sys.graphic.filterCacheEnabled", "1")).c_str()) != 0;
+    // return filterCacheEnabled;
+    return true;
 }
 
 int RSSystemProperties::GetFilterCacheUpdateInterval()
 {
     // Configure whether to enable skip-frame for the filter cache. The default value is 1, which means that the cached
     // image is updated with a delay of 1 frame.
-    static int filterCacheUpdateInterval =
-        std::atoi((system::GetParameter("persist.sys.graphic.filterCacheUpdateInterval", "1")).c_str());
-    return filterCacheUpdateInterval;
+    // static int filterCacheUpdateInterval =
+    //     std::atoi((system::GetParameter("persist.sys.graphic.filterCacheUpdateInterval", "1")).c_str());
+    // return filterCacheUpdateInterval;
+    return 1;
 }
 
 int RSSystemProperties::GetFilterCacheSizeThreshold()
 {
     // Set the minimum size for enabling skip-frame in the filter cache. By default, this value is 400, which means that
     // skip-frame is only enabled for regions where both the width and height are greater than 400.
-    static int filterCacheSizeThreshold =
-        std::atoi((system::GetParameter("persist.sys.graphic.filterCacheSizeThreshold", "400")).c_str());
-    return filterCacheSizeThreshold;
+    // static int filterCacheSizeThreshold =
+    //     std::atoi((system::GetParameter("persist.sys.graphic.filterCacheSizeThreshold", "400")).c_str());
+    // return filterCacheSizeThreshold;
+    return 1;
 }
 
 bool RSSystemProperties::GetMaskLinearBlurEnabled()
 {
     // Determine whether the mask LinearBlur render should be enabled. The default value is 0,
     // which means that it is unenabled.
-    static bool enabled =
-        std::atoi((system::GetParameter("persist.sys.graphic.maskLinearBlurEnabled", "1")).c_str()) != 0;
-    return enabled;
+    // static bool enabled =
+    //     std::atoi((system::GetParameter("persist.sys.graphic.maskLinearBlurEnabled", "1")).c_str()) != 0;
+    // return enabled;
+    return true;
 }
 
 bool RSSystemProperties::GetMotionBlurEnabled()
 {
     // Determine whether the motionBlur render should be enabled. The default value is 0,
     // which means that it is unenabled.
-    static bool enabled = std::atoi((system::GetParameter("persist.sys.graphic.motionBlurEnabled", "1")).c_str()) != 0;
-    return enabled;
+    // static bool enabled = std::atoi((system::GetParameter("persist.sys.graphic.motionBlurEnabled", "1")).c_str()) != 0;
+    // return enabled;
+    return true;
 }
 
 bool RSSystemProperties::GetDynamicBrightnessEnabled()
 {
     // Determine whether the daynamic brightness render should be enabled. The default value is 1,
     // which means that it is enabled.
-    static bool enabled =
-        std::atoi((system::GetParameter("persist.sys.graphic.dynamicBrightnessEnabled", "1")).c_str()) != 0;
-    return enabled;
+    // static bool enabled =
+    //     std::atoi((system::GetParameter("persist.sys.graphic.dynamicBrightnessEnabled", "1")).c_str()) != 0;
+    // return enabled;
+    return true;
 }
 
 bool RSSystemProperties::GetMagnifierEnabled()
 {
     // Determine whether the magnifier render should be enabled. The default value is 0,
     // which means that it is unenabled.
-    static bool enabled = std::atoi((system::GetParameter("persist.sys.graphic.magnifierEnabled", "1")).c_str()) != 0;
-    return enabled;
+    // static bool enabled = std::atoi((system::GetParameter("persist.sys.graphic.magnifierEnabled", "1")).c_str()) != 0;
+    // return enabled;
+    return true;
 }
 
-bool RSSystemProperties::GetKawaseEnabled()
-{
-    static bool kawaseBlurEnabled =
-        std::atoi((system::GetParameter("persist.sys.graphic.kawaseEnable", "1")).c_str()) != 0;
-    return kawaseBlurEnabled;
-}
+// bool RSSystemProperties::GetKawaseEnabled()
+// {
+//     // static bool kawaseBlurEnabled =
+//     //     std::atoi((system::GetParameter("persist.sys.graphic.kawaseEnable", "1")).c_str()) != 0;
+//     // return kawaseBlurEnabled;
+//     return true;
+// }
 
 void RSSystemProperties::SetForceHpsBlurDisabled(bool flag)
 {
     forceHpsBlurDisabled_ = flag;
 }
 
-bool RSSystemProperties::GetHpsBlurEnabled()
-{
-    static bool hpsBlurEnabled =
-        std::atoi((system::GetParameter("persist.sys.graphic.HpsBlurEnable", "1")).c_str()) != 0;
-    return hpsBlurEnabled && !forceHpsBlurDisabled_;
-}
+// bool RSSystemProperties::GetHpsBlurEnabled()
+// {
+//     // static bool hpsBlurEnabled =
+//     //     std::atoi((system::GetParameter("persist.sys.graphic.HpsBlurEnable", "1")).c_str()) != 0;
+//     // return hpsBlurEnabled && !forceHpsBlurDisabled_;
+//     return true;
+// }
 
 float RSSystemProperties::GetKawaseRandomColorFactor()
 {
-    static float randomFactor = std::atof((system::GetParameter("persist.sys.graphic.kawaseFactor", "1.75")).c_str());
-    return randomFactor;
+    // static float randomFactor = std::atof((system::GetParameter("persist.sys.graphic.kawaseFactor", "1.75")).c_str());
+    // return randomFactor;
+    return 1.75;
 }
 
 bool RSSystemProperties::GetRandomColorEnabled()
 {
-    static bool randomColorEnabled =
-        std::atoi((system::GetParameter("persist.sys.graphic.randomColorEnable", "1")).c_str()) != 0;
-    return randomColorEnabled;
+    // static bool randomColorEnabled =
+    //     std::atoi((system::GetParameter("persist.sys.graphic.randomColorEnable", "1")).c_str()) != 0;
+    // return randomColorEnabled;
+    return true;
 }
 
 bool RSSystemProperties::GetKawaseOriginalEnabled()
 {
-    static bool kawaseOriginalEnabled =
-        std::atoi((system::GetParameter("persist.sys.graphic.kawaseOriginalEnable", "0")).c_str()) != 0;
-    return kawaseOriginalEnabled;
+    // static bool kawaseOriginalEnabled =
+    //     std::atoi((system::GetParameter("persist.sys.graphic.kawaseOriginalEnable", "0")).c_str()) != 0;
+    // return kawaseOriginalEnabled;
+    return true;
 }
 
 // this will migrate to rs_system_parameters.cpp
 bool RSSystemProperties::GetQuickPrepareEnabled()
 {
-    static bool quickPrepareEnabled =
-        std::atoi((system::GetParameter("persist.sys.graphic.quickPrepareEnabled", "1")).c_str()) != 0;
-    return quickPrepareEnabled;
+    // static bool quickPrepareEnabled =
+    //     std::atoi((system::GetParameter("persist.sys.graphic.quickPrepareEnabled", "1")).c_str()) != 0;
+    // return quickPrepareEnabled;
+    return true;
 }
 
 bool RSSystemProperties::GetRenderParallelEnabled()
 {
-    static bool enable = std::atoi((system::GetParameter("persist.sys.graphic.renderParallel", "1")).c_str()) != 0;
-    return enable;
+    // static bool enable = std::atoi((system::GetParameter("persist.sys.graphic.renderParallel", "1")).c_str()) != 0;
+    // return enable;
+    return true;
 }
 
 bool RSSystemProperties::GetBlurEnabled()
 {
-    static bool blurEnabled = std::atoi((system::GetParameter("persist.sys.graphic.blurEnabled", "1")).c_str()) != 0;
-    return blurEnabled;
+    // static bool blurEnabled = std::atoi((system::GetParameter("persist.sys.graphic.blurEnabled", "1")).c_str()) != 0;
+    // return blurEnabled;
+    return true;
 }
 
 bool RSSystemProperties::GetForegroundFilterEnabled()
 {
-    static bool foregroundFilterEnabled =
-        std::atoi((system::GetParameter("persist.sys.graphic.foregroundFilterEnabled", "1")).c_str()) != 0;
-    return foregroundFilterEnabled;
+    // static bool foregroundFilterEnabled =
+    //     std::atoi((system::GetParameter("persist.sys.graphic.foregroundFilterEnabled", "1")).c_str()) != 0;
+    // return foregroundFilterEnabled;
+    return 1.0;
 }
 
 const std::vector<float>& RSSystemProperties::GetAiInvertCoef()
@@ -636,28 +697,29 @@ const std::vector<float>& RSSystemProperties::GetAiInvertCoef()
     // Configure AiInvertCoef: Low, High, Threshold, Opacity, Saturation, Filter Radius.
     static std::vector<float> aiInvertCoef = { 0.0, 1.0, 0.55, 0.4, 1.6, 45.0 };
     static bool initialized = false;
-    if (!initialized) {
-        initialized = true;
-        // Configure AiInvertCoef0: Low
-        aiInvertCoef[0] = std::atof((system::GetParameter("persist.sys.graphic.aiInvertLow", "0.5")).c_str());
-        // Configure AiInvertCoef1: High.
-        aiInvertCoef[1] = std::atof((system::GetParameter("persist.sys.graphic.aiInvertHigh", "0.7")).c_str());
-        // Configure AiInvertCoef2: Threshold.
-        aiInvertCoef[2] = std::atof((system::GetParameter("persist.sys.graphic.aiInvertThreshold", "0.5")).c_str());
-        // Configure AiInvertCoef3: Opacity.
-        aiInvertCoef[3] = std::atof((system::GetParameter("persist.sys.graphic.aiInvertOpacity", "0.2")).c_str());
-        // Configure AiInvertCoef4: Saturation.
-        aiInvertCoef[4] = std::atof((system::GetParameter("persist.sys.graphic.aiInvertSaturation", "1.0")).c_str());
-        // Configure AiInvertCoef5: Filter Radius.
-        aiInvertCoef[5] = std::atof((system::GetParameter("persist.sys.graphic.aiInvertFilterRadius", "300")).c_str());
-    }
+    // if (!initialized) {
+    //     initialized = true;
+    //     // Configure AiInvertCoef0: Low
+    //     aiInvertCoef[0] = std::atof((system::GetParameter("persist.sys.graphic.aiInvertLow", "0.5")).c_str());
+    //     // Configure AiInvertCoef1: High.
+    //     aiInvertCoef[1] = std::atof((system::GetParameter("persist.sys.graphic.aiInvertHigh", "0.7")).c_str());
+    //     // Configure AiInvertCoef2: Threshold.
+    //     aiInvertCoef[2] = std::atof((system::GetParameter("persist.sys.graphic.aiInvertThreshold", "0.5")).c_str());
+    //     // Configure AiInvertCoef3: Opacity.
+    //     aiInvertCoef[3] = std::atof((system::GetParameter("persist.sys.graphic.aiInvertOpacity", "0.2")).c_str());
+    //     // Configure AiInvertCoef4: Saturation.
+    //     aiInvertCoef[4] = std::atof((system::GetParameter("persist.sys.graphic.aiInvertSaturation", "1.0")).c_str());
+    //     // Configure AiInvertCoef5: Filter Radius.
+    //     aiInvertCoef[5] = std::atof((system::GetParameter("persist.sys.graphic.aiInvertFilterRadius", "300")).c_str());
+    // }
     return aiInvertCoef;
 }
 
 bool RSSystemProperties::GetProxyNodeDebugEnabled()
 {
-    static bool proxyNodeDebugEnabled = system::GetParameter("persist.sys.graphic.proxyNodeDebugEnabled", "0") != "0";
-    return proxyNodeDebugEnabled;
+    // static bool proxyNodeDebugEnabled = system::GetParameter("persist.sys.graphic.proxyNodeDebugEnabled", "0") != "0";
+    // return proxyNodeDebugEnabled;
+    return true;
 }
 
 bool RSSystemProperties::GetUIFirstEnabled()
@@ -665,243 +727,273 @@ bool RSSystemProperties::GetUIFirstEnabled()
 #ifdef ROSEN_EMULATOR
     return false;
 #else
-    static CachedHandle g_Handle = CachedParameterCreate("rosen.ui.first.enabled", "1");
-    int changed = 0;
-    const char* enable = CachedParameterGetChanged(g_Handle, &changed);
-    return ConvertToInt(enable, 1) != 0;
+    // static CachedHandle g_Handle = CachedParameterCreate("rosen.ui.first.enabled", "1");
+    // int changed = 0;
+    // const char* enable = CachedParameterGetChanged(g_Handle, &changed);
+    // return ConvertToInt(enable, 1) != 0;
+    return true;
 #endif
 }
 
 bool RSSystemProperties::GetSurfaceOffscreenEnadbled()
 {
-    static CachedHandle g_Handle = CachedParameterCreate("persist.sys.graphic.surfaceOffscreenEnabled", "1");
-    int changed = 0;
-    const char* enable = CachedParameterGetChanged(g_Handle, &changed);
-    return ConvertToInt(enable, 1) != 0;
+    // static CachedHandle g_Handle = CachedParameterCreate("persist.sys.graphic.surfaceOffscreenEnabled", "1");
+    // int changed = 0;
+    // const char* enable = CachedParameterGetChanged(g_Handle, &changed);
+    // return ConvertToInt(enable, 1) != 0;
+    return true;
 }
 
 bool RSSystemProperties::GetUIFirstDebugEnabled()
 {
-    static bool debugEnable = system::GetIntParameter("persist.sys.graphic.uifirstDebugEnabled", 0) != 0;
-    return debugEnable;
+    // static bool debugEnable = system::GetIntParameter("persist.sys.graphic.uifirstDebugEnabled", 0) != 0;
+    // return debugEnable;
+    return false;
 }
 
 bool RSSystemProperties::GetDebugTraceEnabled()
 {
-    static bool openDebugTrace = system::GetIntParameter("persist.sys.graphic.openDebugTrace", 0) != 0;
-    return openDebugTrace;
+    // static bool openDebugTrace = system::GetIntParameter("persist.sys.graphic.openDebugTrace", 0) != 0;
+    // return openDebugTrace;
+    return false;
 }
 
 bool RSSystemProperties::GetImageReleaseUsingPostTask()
 {
-    static bool flag = std::atoi((system::GetParameter("persist.sys.graphic.iamgeReleasePostTask", "0")).c_str()) != 0;
-    return flag;
+    // static bool flag = std::atoi((system::GetParameter("persist.sys.graphic.iamgeReleasePostTask", "0")).c_str()) != 0;
+    // return flag;
+    return true;
 }
 
 int RSSystemProperties::GetDebugTraceLevel()
 {
-    static int openDebugTraceLevel =
-        std::atoi((system::GetParameter("persist.sys.graphic.openDebugTrace", "0")).c_str());
-    return openDebugTraceLevel;
+    // static int openDebugTraceLevel =
+    //     std::atoi((system::GetParameter("persist.sys.graphic.openDebugTrace", "0")).c_str());
+    // return openDebugTraceLevel;
+    return 0.0;
 }
 
 bool RSSystemProperties::GetDumpImgEnabled()
 {
-    static bool dumpImgEnabled =
-        std::atoi((system::GetParameter("persist.sys.graphic.dumpImgEnabled", "0")).c_str()) != 0;
-    return dumpImgEnabled;
+    // static bool dumpImgEnabled =
+    //     std::atoi((system::GetParameter("persist.sys.graphic.dumpImgEnabled", "0")).c_str()) != 0;
+    // return dumpImgEnabled;
+    return true;
 }
 
 bool RSSystemProperties::FindNodeInTargetList(std::string node)
 {
-    static std::string targetStr = system::GetParameter("persist.sys.graphic.traceTargetList", "");
-    static auto strSize = targetStr.size();
-    if (strSize == 0) {
-        return false;
-    }
-    static std::vector<std::string> targetVec;
-    static bool loaded = false;
-    if (!loaded) {
-        const std::string pattern = ";";
-        targetStr += pattern;
-        strSize = targetStr.size();
-        std::string::size_type pos;
-        for (std::string::size_type i = 0; i < strSize; i++) {
-            pos = targetStr.find(pattern, i);
-            if (pos >= strSize) {
-                break;
-            }
-            auto str = targetStr.substr(i, pos - i);
-            if (str.size() > 0) {
-                targetVec.emplace_back(str);
-            }
-            i = pos;
-        }
-        loaded = true;
-    }
-    bool res = std::find(targetVec.begin(), targetVec.end(), node) != targetVec.end();
-    return res;
+    // static std::string targetStr = system::GetParameter("persist.sys.graphic.traceTargetList", "");
+    // static auto strSize = targetStr.size();
+    // if (strSize == 0) {
+    //     return false;
+    // }
+    // static std::vector<std::string> targetVec;
+    // static bool loaded = false;
+    // if (!loaded) {
+    //     const std::string pattern = ";";
+    //     targetStr += pattern;
+    //     strSize = targetStr.size();
+    //     std::string::size_type pos;
+    //     for (std::string::size_type i = 0; i < strSize; i++) {
+    //         pos = targetStr.find(pattern, i);
+    //         if (pos >= strSize) {
+    //             break;
+    //         }
+    //         auto str = targetStr.substr(i, pos - i);
+    //         if (str.size() > 0) {
+    //             targetVec.emplace_back(str);
+    //         }
+    //         i = pos;
+    //     }
+    //     loaded = true;
+    // }
+    // bool res = std::find(targetVec.begin(), targetVec.end(), node) != targetVec.end();
+    // return res;
+    return true;
 }
 
 bool RSSystemProperties::IsFoldScreenFlag()
 {
-    static bool isFoldScreenFlag = system::GetParameter("const.window.foldscreen.type", "") != "";
-    return isFoldScreenFlag;
+    // static bool isFoldScreenFlag = system::GetParameter("const.window.foldscreen.type", "") != "";
+    // return isFoldScreenFlag;
+    return true;
 }
 
 bool RSSystemProperties::GetCacheCmdEnabled()
 {
-    static CachedHandle g_Handle = CachedParameterCreate("rosen.cacheCmd.enabled", "1");
-    int changed = 0;
-    const char* enable = CachedParameterGetChanged(g_Handle, &changed);
-    return ConvertToInt(enable, 1) != 0;
+    // static CachedHandle g_Handle = CachedParameterCreate("rosen.cacheCmd.enabled", "1");
+    // int changed = 0;
+    // const char* enable = CachedParameterGetChanged(g_Handle, &changed);
+    // return ConvertToInt(enable, 1) != 0;
+    return true;
 }
 
 bool RSSystemProperties::GetASTCEnabled()
 {
-    static bool isASTCEnabled = std::atoi((system::GetParameter("persist.rosen.astc.enabled", "0")).c_str()) != 0;
-    return isASTCEnabled;
+    // static bool isASTCEnabled = std::atoi((system::GetParameter("persist.rosen.astc.enabled", "0")).c_str()) != 0;
+    // return isASTCEnabled;
+    return true;
 }
 
 // GetCachedBlurPartialRenderEnabled Option On: no need to expand blur dirtyregion if blur has background cache
 bool RSSystemProperties::GetCachedBlurPartialRenderEnabled()
 {
-    static CachedHandle g_Handle = CachedParameterCreate("rosen.cachedblurpartialrender.enabled", "0");
-    int changed = 0;
-    const char* type = CachedParameterGetChanged(g_Handle, &changed);
-    return ConvertToInt(type, 1) != 0;
+    // static CachedHandle g_Handle = CachedParameterCreate("rosen.cachedblurpartialrender.enabled", "0");
+    // int changed = 0;
+    // const char* type = CachedParameterGetChanged(g_Handle, &changed);
+    // return ConvertToInt(type, 1) != 0;
+    return true;
 }
 
 bool RSSystemProperties::GetParallelUploadTexture()
 {
-    static bool enable = std::atoi((system::GetParameter("rosen.parallelUpload,enabled", "1")).c_str()) != 0;
-    return enable;
+    // static bool enable = std::atoi((system::GetParameter("rosen.parallelUpload,enabled", "1")).c_str()) != 0;
+    // return enable;
+    return true;
 }
 
 bool RSSystemProperties::GetImageGpuResourceCacheEnable(int width, int height)
 {
-    static bool cacheEnable =
-        std::atoi((system::GetParameter("persist.sys.graphic.gpuResourceCacheEnable", "1")).c_str()) != 0;
-    if (!cacheEnable) {
-        return false;
-    }
+    // static bool cacheEnable =
+    //     std::atoi((system::GetParameter("persist.sys.graphic.gpuResourceCacheEnable", "1")).c_str()) != 0;
+    // if (!cacheEnable) {
+    //     return false;
+    // }
 
-    // default cache full screen image gpu resource.
-    static int widthConfig =
-        std::atoi((system::GetParameter("persist.sys.graphic.gpuResourceCacheWidth", "0")).c_str());
-    static int heightConfig =
-        std::atoi((system::GetParameter("persist.sys.graphic.gpuResourceCacheHeight", "0")).c_str());
-    int cacheWidth = widthConfig == 0 ? DEFAULT_CACHE_WIDTH : widthConfig;
-    int cacheHeight = heightConfig == 0 ? DEFAULT_CACHE_HEIGHT : heightConfig;
-    if (width >= cacheWidth && height >= cacheHeight) {
-        return true;
-    }
+    // // default cache full screen image gpu resource.
+    // static int widthConfig =
+    //     std::atoi((system::GetParameter("persist.sys.graphic.gpuResourceCacheWidth", "0")).c_str());
+    // static int heightConfig =
+    //     std::atoi((system::GetParameter("persist.sys.graphic.gpuResourceCacheHeight", "0")).c_str());
+    // int cacheWidth = widthConfig == 0 ? DEFAULT_CACHE_WIDTH : widthConfig;
+    // int cacheHeight = heightConfig == 0 ? DEFAULT_CACHE_HEIGHT : heightConfig;
+    // if (width >= cacheWidth && height >= cacheHeight) {
+    //     return true;
+    // }
     return false;
 }
 
 bool RSSystemProperties::GetBoolSystemProperty(const char* name, bool defaultValue)
 {
-    static CachedHandle g_Handle = CachedParameterCreate(name, defaultValue ? "1" : "0");
-    int changed = 0;
-    const char* enable = CachedParameterGetChanged(g_Handle, &changed);
-    return ConvertToInt(enable, defaultValue ? 1 : 0) != 0;
+    // static CachedHandle g_Handle = CachedParameterCreate(name, defaultValue ? "1" : "0");
+    // int changed = 0;
+    // const char* enable = CachedParameterGetChanged(g_Handle, &changed);
+    // return ConvertToInt(enable, defaultValue ? 1 : 0) != 0;
+    return true;
 }
 
 int RSSystemProperties::WatchSystemProperty(const char* name, OnSystemPropertyChanged func, void* context)
 {
-    return WatchParameter(name, func, context);
+    // return WatchParameter(name, func, context);
+    return 1;
 }
 
 bool RSSystemProperties::GetSnapshotWithDMAEnabled()
 {
-    static bool isSupportDma = (system::GetParameter("const.product.devicetype", "pc") == "phone" ||
-                                   system::GetParameter("const.product.devicetype", "pc") == "tablet" ||
-                                   system::GetParameter("const.product.devicetype", "pc") == "pc" ||
-                                   system::GetParameter("const.product.devicetype", "pc") == "2in1") &&
-                               system::GetBoolParameter("rosen.snapshotDma.enabled", true);
-    return isSupportDma;
+    // static bool isSupportDma = (system::GetParameter("const.product.devicetype", "pc") == "phone" ||
+    //                                system::GetParameter("const.product.devicetype", "pc") == "tablet" ||
+    //                                system::GetParameter("const.product.devicetype", "pc") == "pc" ||
+    //                                system::GetParameter("const.product.devicetype", "pc") == "2in1") &&
+    //                            system::GetBoolParameter("rosen.snapshotDma.enabled", true);
+    // return isSupportDma;
+    return true;
 }
 
 bool RSSystemProperties::IsPhoneType()
 {
-    static bool isPhone = system::GetParameter("const.product.devicetype", "pc") == "phone";
-    return isPhone;
+    // static bool isPhone = system::GetParameter("const.product.devicetype", "pc") == "phone";
+    // return isPhone;
+    return true;
 }
 
 bool RSSystemProperties::IsTabletType()
 {
-    static bool isTablet = system::GetParameter("const.product.devicetype", "pc") == "tablet";
-    return isTablet;
+    // static bool isTablet = system::GetParameter("const.product.devicetype", "pc") == "tablet";
+    // return isTablet;
+    return true;
 }
 
 bool RSSystemProperties::IsPcType()
 {
-    static bool isPc = (system::GetParameter("const.product.devicetype", "pc") == "pc") ||
-                       (system::GetParameter("const.product.devicetype", "pc") == "2in1");
-    return isPc;
+    // static bool isPc = (system::GetParameter("const.product.devicetype", "pc") == "pc") ||
+    //                    (system::GetParameter("const.product.devicetype", "pc") == "2in1");
+    // return isPc;
+    return true;
 }
 
 bool RSSystemProperties::GetSyncTransactionEnabled()
 {
-    static bool syncTransactionEnabled =
-        std::atoi((system::GetParameter("persist.sys.graphic.syncTransaction.enabled", "1")).c_str()) != 0;
-    return syncTransactionEnabled;
+    // static bool syncTransactionEnabled =
+    //     std::atoi((system::GetParameter("persist.sys.graphic.syncTransaction.enabled", "1")).c_str()) != 0;
+    // return syncTransactionEnabled;
+    return true;
 }
 
 int RSSystemProperties::GetSyncTransactionWaitDelay()
 {
-    static int syncTransactionWaitDelay =
-        std::atoi((system::GetParameter("persist.sys.graphic.syncTransactionWaitDelay", "1500")).c_str());
-    return syncTransactionWaitDelay;
+    // static int syncTransactionWaitDelay =
+    //     std::atoi((system::GetParameter("persist.sys.graphic.syncTransactionWaitDelay", "1500")).c_str());
+    // return syncTransactionWaitDelay;
+    return true;
 }
 
 bool RSSystemProperties::GetSingleFrameComposerEnabled()
 {
-    static bool singleFrameComposerEnabled =
-        (std::atoi((system::GetParameter("persist.sys.graphic.singleFrameComposer", "0")).c_str()) != 0);
-    return singleFrameComposerEnabled;
+    // static bool singleFrameComposerEnabled =
+    //     (std::atoi((system::GetParameter("persist.sys.graphic.singleFrameComposer", "0")).c_str()) != 0);
+    // return singleFrameComposerEnabled;
+    return true;
 }
 
 bool RSSystemProperties::GetSingleFrameComposerCanvasNodeEnabled()
 {
-    static bool singleFrameComposerCanvasNodeEnabled =
-        (std::atoi((system::GetParameter("persist.sys.graphic.singleFrameComposerCanvasNode", "0")).c_str()) != 0);
-    return singleFrameComposerCanvasNodeEnabled;
+    // static bool singleFrameComposerCanvasNodeEnabled =
+    //     (std::atoi((system::GetParameter("persist.sys.graphic.singleFrameComposerCanvasNode", "0")).c_str()) != 0);
+    // return singleFrameComposerCanvasNodeEnabled;
+    return true;
 }
 
 bool RSSystemProperties::GetDrawFilterWithoutSnapshotEnabled()
 {
-    static bool drawFilterWithoutSnahpshotEnabled =
-        (std::atoi(system::GetParameter("persist.sys.graphic.drawFilterWithoutSnahpshot", "0").c_str()) != 0);
-    return drawFilterWithoutSnahpshotEnabled;
+    // static bool drawFilterWithoutSnahpshotEnabled =
+    //     (std::atoi(system::GetParameter("persist.sys.graphic.drawFilterWithoutSnahpshot", "0").c_str()) != 0);
+    // return drawFilterWithoutSnahpshotEnabled;
+    return true;
 }
 
 bool RSSystemProperties::GetBlurExtraFilterEnabled()
 {
-    static bool blurExtraFilterEnabled =
-        (std::atoi(system::GetParameter("persist.sys.graphic.blurExtraFilter", "0").c_str()) != 0);
-    return blurExtraFilterEnabled;
+    // static bool blurExtraFilterEnabled =
+    //     (std::atoi(system::GetParameter("persist.sys.graphic.blurExtraFilter", "0").c_str()) != 0);
+    // return blurExtraFilterEnabled;
+    return true;
 }
 
 bool RSSystemProperties::GetPurgeBetweenFramesEnabled()
 {
-    static bool purgeResourcesEveryEnabled =
-        (std::atoi(system::GetParameter("persist.sys.graphic.mem.purge_between_frames_enabled", "1").c_str()) != 0);
-    return purgeResourcesEveryEnabled;
+    // static bool purgeResourcesEveryEnabled =
+    //     (std::atoi(system::GetParameter("persist.sys.graphic.mem.purge_between_frames_enabled", "1").c_str()) != 0);
+    // return purgeResourcesEveryEnabled;
+    return true;
 }
 
 bool RSSystemProperties::GetAsyncFreeVMAMemoryBetweenFramesEnabled()
 {
-    static bool AsyncFreeVMAMemoryBetweenFramesEnabled =
-        (std::atoi(system::GetParameter("persist.sys.graphic.mem.async_free_between_frames_enabled", "1").c_str()) !=
-            0);
-    return AsyncFreeVMAMemoryBetweenFramesEnabled;
+    // static bool AsyncFreeVMAMemoryBetweenFramesEnabled =
+    //     (std::atoi(system::GetParameter("persist.sys.graphic.mem.async_free_between_frames_enabled", "1").c_str()) !=
+    //         0);
+    // return AsyncFreeVMAMemoryBetweenFramesEnabled;
+    return true;
 }
 
+// const DdgrOpincType RSSystemProperties::ddgrOpincType_ =
+//     static_cast<DdgrOpincType>(std::atoi((system::GetParameter("persist.ddgr.opinctype", "2")).c_str()));
+// const DdgrOpincDfxType RSSystemProperties::ddgrOpincDfxType_ = static_cast<DdgrOpincDfxType>(
+//     std::atoi((system::GetParameter("persist.rosen.ddgr.opinctype.debugtype", "0")).c_str()));
 const DdgrOpincType RSSystemProperties::ddgrOpincType_ =
-    static_cast<DdgrOpincType>(std::atoi((system::GetParameter("persist.ddgr.opinctype", "2")).c_str()));
-const DdgrOpincDfxType RSSystemProperties::ddgrOpincDfxType_ = static_cast<DdgrOpincDfxType>(
-    std::atoi((system::GetParameter("persist.rosen.ddgr.opinctype.debugtype", "0")).c_str()));
+    static_cast<DdgrOpincType>(2);
+const DdgrOpincDfxType RSSystemProperties::ddgrOpincDfxType_ = static_cast<DdgrOpincDfxType>(0);
 
 DdgrOpincType RSSystemProperties::GetDdgrOpincType()
 {
@@ -939,130 +1031,148 @@ bool RSSystemProperties::GetViewOcclusionCullingEnabled()
 
 bool RSSystemProperties::GetSubSurfaceEnabled()
 {
-    static bool subSurfaceEnabled = std::atoi((system::GetParameter("persist.sys.graphic.subSurface", "0")).c_str());
-    return subSurfaceEnabled;
+    // static bool subSurfaceEnabled = std::atoi((system::GetParameter("persist.sys.graphic.subSurface", "0")).c_str());
+    // return subSurfaceEnabled;
+    return true;
 }
 
 bool RSSystemProperties::GetSecurityPermissionCheckEnabled()
 {
-    static bool openSecurityPermissionCheck =
-        std::atoi((system::GetParameter("persist.sys.graphic.openSecurityPermissionCheck", "0")).c_str()) != 0;
-    return openSecurityPermissionCheck;
+    // static bool openSecurityPermissionCheck =
+    //     std::atoi((system::GetParameter("persist.sys.graphic.openSecurityPermissionCheck", "0")).c_str()) != 0;
+    // return openSecurityPermissionCheck;
+    return true;
 }
 
 bool RSSystemProperties::GetEffectMergeEnabled()
 {
-    static CachedHandle g_Handle = CachedParameterCreate("rosen.graphic.effectMergeEnabled", "1");
-    int changed = 0;
-    const char* enable = CachedParameterGetChanged(g_Handle, &changed);
-    return ConvertToInt(enable, 1) != 0;
+    // static CachedHandle g_Handle = CachedParameterCreate("rosen.graphic.effectMergeEnabled", "1");
+    // int changed = 0;
+    // const char* enable = CachedParameterGetChanged(g_Handle, &changed);
+    // return ConvertToInt(enable, 1) != 0;
+    return true;
 }
 
 bool RSSystemProperties::GetDumpUICaptureEnabled()
 {
-    bool dumpUICaptureEnabled =
-        std::atoi((system::GetParameter("rosen.dumpUICaptureEnabled.enabled", "0")).c_str()) != 0;
-    return dumpUICaptureEnabled;
+    // bool dumpUICaptureEnabled =
+    //     std::atoi((system::GetParameter("rosen.dumpUICaptureEnabled.enabled", "0")).c_str()) != 0;
+    // return dumpUICaptureEnabled;
+    return true;
 }
 
 bool RSSystemProperties::GetDumpUIPixelmapEnabled()
 {
-    bool dumpUIPixelmapEnabled =
-        std::atoi((system::GetParameter("rosen.dumpUIPixelmapEnabled.enabled", "0")).c_str()) != 0;
-    return dumpUIPixelmapEnabled;
+    // bool dumpUIPixelmapEnabled =
+    //     std::atoi((system::GetParameter("rosen.dumpUIPixelmapEnabled.enabled", "0")).c_str()) != 0;
+    // return dumpUIPixelmapEnabled;
+    return true;
 }
 
 int RSSystemProperties::GetVirtualScreenScaleModeDFX()
 {
-    static int scaleModeDFX =
-        std::atoi((system::GetParameter("persist.rosen.virtualScreenScaleMode.debugType", "2")).c_str());
-    return (scaleModeDFX > DEFAULT_SCALE_MODE) ? DEFAULT_SCALE_MODE : scaleModeDFX;
+    // static int scaleModeDFX =
+    //     std::atoi((system::GetParameter("persist.rosen.virtualScreenScaleMode.debugType", "2")).c_str());
+    // return (scaleModeDFX > DEFAULT_SCALE_MODE) ? DEFAULT_SCALE_MODE : scaleModeDFX;
+    return 2;
 }
 
 SubTreePrepareCheckType RSSystemProperties::GetSubTreePrepareCheckType()
 {
-    static CachedHandle g_Handle = CachedParameterCreate("persist.sys.graphic.SubTreePrepareCheckType.type", "2");
-    int changed = 0;
-    const char* type = CachedParameterGetChanged(g_Handle, &changed);
-    return static_cast<SubTreePrepareCheckType>(ConvertToInt(type, 2)); // Default value 2
+    // static CachedHandle g_Handle = CachedParameterCreate("persist.sys.graphic.SubTreePrepareCheckType.type", "2");
+    // int changed = 0;
+    // const char* type = CachedParameterGetChanged(g_Handle, &changed);
+    // return static_cast<SubTreePrepareCheckType>(ConvertToInt(type, 2)); // Default value 2
+    return static_cast<SubTreePrepareCheckType>(2);
 }
 
 bool RSSystemProperties::GetLayerCursorEnable()
 {
-    static CachedHandle g_Handle = CachedParameterCreate("rosen.layercursor.enable", "0");
-    int changed = 0;
-    const char* num = CachedParameterGetChanged(g_Handle, &changed);
-    return (ConvertToInt(num, 0) != 0) && IsPcType();
+    // static CachedHandle g_Handle = CachedParameterCreate("rosen.layercursor.enable", "0");
+    // int changed = 0;
+    // const char* num = CachedParameterGetChanged(g_Handle, &changed);
+    // return (ConvertToInt(num, 0) != 0) && IsPcType();
+    return false;
 }
 
 bool RSSystemProperties::GetHDRImageEnable()
 {
-    static CachedHandle g_Handle = CachedParameterCreate("rosen.hdrimage.enable", "1");
-    int changed = 0;
-    const char* num = CachedParameterGetChanged(g_Handle, &changed);
-    return ConvertToInt(num, 0);
+    // static CachedHandle g_Handle = CachedParameterCreate("rosen.hdrimage.enable", "1");
+    // int changed = 0;
+    // const char* num = CachedParameterGetChanged(g_Handle, &changed);
+    // return ConvertToInt(num, 0);
+    return false;
 }
 
 bool RSSystemProperties::IsForceClient()
 {
-    static CachedHandle g_Handle = CachedParameterCreate("rosen.client_composition.enabled", "0");
-    int changed = 0;
-    const char* num = CachedParameterGetChanged(g_Handle, &changed);
-    return ConvertToInt(num, 0);
+    // static CachedHandle g_Handle = CachedParameterCreate("rosen.client_composition.enabled", "0");
+    // int changed = 0;
+    // const char* num = CachedParameterGetChanged(g_Handle, &changed);
+    // return ConvertToInt(num, 0);
+    return false;
 }
 
 bool RSSystemProperties::GetTextBlobAsPixelMap()
 {
-    static bool pixelMapEnabled =
-        std::atoi((system::GetParameter("persist.rosen.textBlobAsPixelMapEnable.enable", "0")).c_str()) != 0;
-    return pixelMapEnabled;
+    // static bool pixelMapEnabled =
+    //     std::atoi((system::GetParameter("persist.rosen.textBlobAsPixelMapEnable.enable", "0")).c_str()) != 0;
+    // return pixelMapEnabled;
+    return true;
 }
 
 bool RSSystemProperties::GetUnmarshParallelFlag()
 {
-    static bool flag = system::GetParameter("rosen.graphic.UnmashParallelEnabled", "0") != "0";
-    return flag;
+    // static bool flag = system::GetParameter("rosen.graphic.UnmashParallelEnabled", "0") != "0";
+    // return flag;
+    return true;
 }
 
 uint32_t RSSystemProperties::GetUnMarshParallelSize()
 {
-    static uint32_t size = static_cast<uint32_t>(
-        std::atoi((system::GetParameter("rosen.graphic.UnmashParallelSize", "102400")).c_str())); // 100K
-    return size;
+    // static uint32_t size = static_cast<uint32_t>(
+    //     std::atoi((system::GetParameter("rosen.graphic.UnmashParallelSize", "102400")).c_str())); // 100K
+    // return size;
+    return true;
 }
 
 int RSSystemProperties::GetRSNodeLimit()
 {
-    static int rsNodeLimit = std::atoi((system::GetParameter("persist.sys.graphic.rsNodeLimit", "500")).c_str());
-    return rsNodeLimit;
+    // static int rsNodeLimit = std::atoi((system::GetParameter("persist.sys.graphic.rsNodeLimit", "500")).c_str());
+    // return rsNodeLimit;
+    return true;
 }
 
 bool RSSystemProperties::GetGpuOverDrawBufferOptimizeEnabled()
 {
-    static bool flag = system::GetParameter("rosen.gpu.overdraw.optimize.enabled", "0") != "0";
-    return flag;
+    // static bool flag = system::GetParameter("rosen.gpu.overdraw.optimize.enabled", "0") != "0";
+    // return flag;
+    return true;
 }
 
 bool RSSystemProperties::GetSkipDisplayIfScreenOffEnabled()
 {
-    static CachedHandle g_Handle = CachedParameterCreate("rosen.graphic.screenoffskipdisplayenabled", "1");
-    int changed = 0;
-    const char* num = CachedParameterGetChanged(g_Handle, &changed);
-    return ConvertToInt(num, 1) != 0;
+    // static CachedHandle g_Handle = CachedParameterCreate("rosen.graphic.screenoffskipdisplayenabled", "1");
+    // int changed = 0;
+    // const char* num = CachedParameterGetChanged(g_Handle, &changed);
+    // return ConvertToInt(num, 1) != 0;
+    return true;
 }
 
 std::string RSSystemProperties::GetVersionType()
 {
-    static std::string versionType = system::GetParameter("const.logsystem.versiontype", "");
-    return versionType;
+    // static std::string versionType = system::GetParameter("const.logsystem.versiontype", "");
+    // return versionType;
+    return "";
 }
 
 bool RSSystemProperties::GetDrmMarkedFilterEnabled()
 {
-    static CachedHandle g_Handle = CachedParameterCreate("rosen.drm.markedFilter.enabled", "1");
-    int changed = 0;
-    const char* num = CachedParameterGetChanged(g_Handle, &changed);
-    return ConvertToInt(num, 0);
+    // static CachedHandle g_Handle = CachedParameterCreate("rosen.drm.markedFilter.enabled", "1");
+    // int changed = 0;
+    // const char* num = CachedParameterGetChanged(g_Handle, &changed);
+    // return ConvertToInt(num, 0);
+    return false;
 }
 } // namespace Rosen
 } // namespace OHOS

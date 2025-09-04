@@ -83,56 +83,58 @@ RefPtr<CanvasImage> ImageDecoder::MakeDrawingImage()
         }
     }
 
-#ifndef USE_ROSEN_DRAWING
-    auto image = ResizeSkImage();
-#else
-    auto image = ResizeDrawingImage();
-#endif
-    CHECK_NULL_RETURN(image, nullptr);
-    auto canvasImage = CanvasImage::Create(&image);
+// #ifndef USE_ROSEN_DRAWING
+//     auto image = ResizeSkImage();
+// #else
+//     auto image = ResizeDrawingImage();
+// #endif
+//     CHECK_NULL_RETURN(image, nullptr);
+//     auto canvasImage = CanvasImage::Create(&image);
 
-    if (ImageCompressor::GetInstance()->CanCompress()) {
-#ifndef USE_ROSEN_DRAWING
-        TryCompress(DynamicCast<SkiaImage>(canvasImage));
-#else
-        TryCompress(DynamicCast<DrawingImage>(canvasImage));
-#endif
-    }
-    return canvasImage;
+//     if (ImageCompressor::GetInstance()->CanCompress()) {
+// #ifndef USE_ROSEN_DRAWING
+//         TryCompress(DynamicCast<SkiaImage>(canvasImage));
+// #else
+//         TryCompress(DynamicCast<DrawingImage>(canvasImage));
+// #endif
+    // }
+    // return canvasImage;
+    return nullptr;
 }
 
 RefPtr<CanvasImage> ImageDecoder::MakePixmapImage(AIImageQuality imageQuality, bool isHdrDecoderNeed)
 {
-    CHECK_NULL_RETURN(obj_ && data_, nullptr);
-#ifndef USE_ROSEN_DRAWING
-    auto source = ImageSource::Create(data_->bytes(), data_->size());
-#else
-    auto source = ImageSource::Create(static_cast<const uint8_t*>(data_->GetData()), data_->GetSize());
-#endif
-    CHECK_NULL_RETURN(source, nullptr);
+//     CHECK_NULL_RETURN(obj_ && data_, nullptr);
+// #ifndef USE_ROSEN_DRAWING
+//     auto source = ImageSource::Create(data_->bytes(), data_->size());
+// #else
+//     auto source = ImageSource::Create(static_cast<const uint8_t*>(data_->GetData()), data_->GetSize());
+// #endif
+//     CHECK_NULL_RETURN(source, nullptr);
 
-    auto width = std::lround(desiredSize_.Width());
-    auto height = std::lround(desiredSize_.Height());
-    std::pair<int32_t, int32_t> sourceSize = source->GetImageSize();
-    auto src = obj_->GetSourceInfo();
-    auto srcStr = src.GetSrcType() == SrcType::BASE64 ? src.GetKey() : src.ToString();
-    ACE_SCOPED_TRACE("CreateImagePixelMap %s, sourceSize: [ %d, %d ], targetSize: [ %d, %d ]", srcStr.c_str(),
-        sourceSize.first, sourceSize.second, static_cast<int32_t>(width), static_cast<int32_t>(height));
-    auto pixmap = source->CreatePixelMap({ width, height }, imageQuality, isHdrDecoderNeed);
+//     auto width = std::lround(desiredSize_.Width());
+//     auto height = std::lround(desiredSize_.Height());
+//     std::pair<int32_t, int32_t> sourceSize = source->GetImageSize();
+//     auto src = obj_->GetSourceInfo();
+//     auto srcStr = src.GetSrcType() == SrcType::BASE64 ? src.GetKey() : src.ToString();
+//     ACE_SCOPED_TRACE("CreateImagePixelMap %s, sourceSize: [ %d, %d ], targetSize: [ %d, %d ]", srcStr.c_str(),
+//         sourceSize.first, sourceSize.second, static_cast<int32_t>(width), static_cast<int32_t>(height));
+//     auto pixmap = source->CreatePixelMap({ width, height }, imageQuality, isHdrDecoderNeed);
 
-    CHECK_NULL_RETURN(pixmap, nullptr);
-    auto image = PixelMapImage::Create(pixmap);
+//     CHECK_NULL_RETURN(pixmap, nullptr);
+//     auto image = PixelMapImage::Create(pixmap);
 
-    if (SystemProperties::GetDebugEnabled()) {
-        TAG_LOGD(AceLogTag::ACE_IMAGE,
-            "decode to pixmap, src=%{private}s, resolutionQuality = %{public}s, desiredSize = %{public}s, pixmap size "
-            "= "
-            "%{public}d x %{public}d",
-            obj_->GetSourceInfo().ToString().c_str(), GetResolutionQuality(imageQuality).c_str(),
-            desiredSize_.ToString().c_str(), image->GetWidth(), image->GetHeight());
-    }
+//     if (SystemProperties::GetDebugEnabled()) {
+//         TAG_LOGD(AceLogTag::ACE_IMAGE,
+//             "decode to pixmap, src=%{private}s, resolutionQuality = %{public}s, desiredSize = %{public}s, pixmap size "
+//             "= "
+//             "%{public}d x %{public}d",
+//             obj_->GetSourceInfo().ToString().c_str(), GetResolutionQuality(imageQuality).c_str(),
+//             desiredSize_.ToString().c_str(), image->GetWidth(), image->GetHeight());
+//     }
 
-    return image;
+//     return image;
+    return nullptr;
 }
 
 #ifndef USE_ROSEN_DRAWING
@@ -224,43 +226,44 @@ std::shared_ptr<RSImage> ImageDecoder::ResizeDrawingImage()
 
 RefPtr<CanvasImage> ImageDecoder::QueryCompressedCache()
 {
-    auto key = ImageUtils::GenerateImageKey(obj_->GetSourceInfo(), desiredSize_);
-    auto cachedData = ImageLoader::LoadImageDataFromFileCache(key, ".astc");
-    CHECK_NULL_RETURN(cachedData, {});
+//     auto key = ImageUtils::GenerateImageKey(obj_->GetSourceInfo(), desiredSize_);
+//     auto cachedData = ImageLoader::LoadImageDataFromFileCache(key, ".astc");
+//     CHECK_NULL_RETURN(cachedData, {});
 
-#ifndef USE_ROSEN_DRAWING
-    auto skiaImageData = AceType::DynamicCast<SkiaImageData>(cachedData);
-    CHECK_NULL_RETURN(skiaImageData, {});
-    auto stripped = ImageCompressor::StripFileHeader(skiaImageData->GetSkData());
-    TAG_LOGI(AceLogTag::ACE_IMAGE, "use astc cache %{public}s", key.c_str());
+// #ifndef USE_ROSEN_DRAWING
+//     auto skiaImageData = AceType::DynamicCast<SkiaImageData>(cachedData);
+//     CHECK_NULL_RETURN(skiaImageData, {});
+//     auto stripped = ImageCompressor::StripFileHeader(skiaImageData->GetSkData());
+//     TAG_LOGI(AceLogTag::ACE_IMAGE, "use astc cache %{public}s", key.c_str());
 
-    // create encoded SkImage to use its uniqueId
-    auto image = SkImage::MakeFromEncoded(data_);
-    auto canvasImage = AceType::DynamicCast<SkiaImage>(CanvasImage::Create(&image));
-#else
-    auto rosenImageData = AceType::DynamicCast<DrawingImageData>(cachedData);
-    CHECK_NULL_RETURN(rosenImageData, {});
-    auto stripped = ImageCompressor::StripFileHeader(rosenImageData->GetRSData());
-    TAG_LOGI(AceLogTag::ACE_IMAGE, "use astc cache %{public}s", key.c_str());
+//     // create encoded SkImage to use its uniqueId
+//     auto image = SkImage::MakeFromEncoded(data_);
+//     auto canvasImage = AceType::DynamicCast<SkiaImage>(CanvasImage::Create(&image));
+// #else
+//     auto rosenImageData = AceType::DynamicCast<DrawingImageData>(cachedData);
+//     CHECK_NULL_RETURN(rosenImageData, {});
+//     auto stripped = ImageCompressor::StripFileHeader(rosenImageData->GetRSData());
+//     TAG_LOGI(AceLogTag::ACE_IMAGE, "use astc cache %{public}s", key.c_str());
 
-    // create encoded SkImage to use its uniqueId
-    CHECK_NULL_RETURN(data_, {});
-    auto image = std::make_shared<RSImage>();
-    if (!image->MakeFromEncoded(data_)) {
-        return nullptr;
-    }
-    auto canvasImage = AceType::DynamicCast<DrawingImage>(CanvasImage::Create(&image));
-#endif
-    // round width and height to nearest int
-    int32_t dstWidth = std::lround(desiredSize_.Width());
-    int32_t dstHeight = std::lround(desiredSize_.Height());
-    canvasImage->SetCompressData(stripped, dstWidth, dstHeight);
-#ifndef USE_ROSEN_DRAWING
-    canvasImage->ReplaceSkImage(nullptr);
-#else
-    canvasImage->ReplaceRSImage(nullptr);
-#endif
-    return canvasImage;
+//     // create encoded SkImage to use its uniqueId
+//     CHECK_NULL_RETURN(data_, {});
+//     auto image = std::make_shared<RSImage>();
+//     if (!image->MakeFromEncoded(data_)) {
+//         return nullptr;
+//     }
+//     auto canvasImage = AceType::DynamicCast<DrawingImage>(CanvasImage::Create(&image));
+// #endif
+//     // round width and height to nearest int
+//     int32_t dstWidth = std::lround(desiredSize_.Width());
+//     int32_t dstHeight = std::lround(desiredSize_.Height());
+//     canvasImage->SetCompressData(stripped, dstWidth, dstHeight);
+// #ifndef USE_ROSEN_DRAWING
+//     canvasImage->ReplaceSkImage(nullptr);
+// #else
+//     canvasImage->ReplaceRSImage(nullptr);
+// #endif
+//     return canvasImage;
+    return nullptr;
 }
 
 #ifndef USE_ROSEN_DRAWING
@@ -275,64 +278,64 @@ void ImageDecoder::TryCompress(const RefPtr<DrawingImage>& image)
 #else
     // decode image to texture if not decoded
 #ifndef USE_ROSEN_DRAWING
-    auto skImage = image->GetImage();
-    CHECK_NULL_VOID(skImage);
-    auto rasterizedImage = skImage->makeRasterImage();
-    CHECK_NULL_VOID(rasterizedImage);
-    ACE_DCHECK(!rasterizedImage->isTextureBacked());
-    SkPixmap pixmap;
-    CHECK_NULL_VOID(rasterizedImage->peekPixels(&pixmap));
-    auto width = pixmap.width();
-    auto height = pixmap.height();
-    // try compress image
-    if (ImageCompressor::GetInstance()->CanCompress()) {
-        auto key = ImageUtils::GenerateImageKey(obj_->GetSourceInfo(), desiredSize_);
-        auto compressData = ImageCompressor::GetInstance()->GpuCompress(key, pixmap, width, height);
-        ImageCompressor::GetInstance()->WriteToFile(key, compressData, { width, height });
-        if (compressData) {
-            // replace skImage of [CanvasImage] with [rasterizedImage]
-            image->SetCompressData(compressData, width, height);
-            image->ReplaceSkImage(nullptr);
-        } else {
-            image->ReplaceSkImage(rasterizedImage);
-        }
+    // auto skImage = image->GetImage();
+    // CHECK_NULL_VOID(skImage);
+    // auto rasterizedImage = skImage->makeRasterImage();
+    // CHECK_NULL_VOID(rasterizedImage);
+    // ACE_DCHECK(!rasterizedImage->isTextureBacked());
+    // SkPixmap pixmap;
+    // CHECK_NULL_VOID(rasterizedImage->peekPixels(&pixmap));
+    // auto width = pixmap.width();
+    // auto height = pixmap.height();
+    // // try compress image
+    // if (ImageCompressor::GetInstance()->CanCompress()) {
+    //     auto key = ImageUtils::GenerateImageKey(obj_->GetSourceInfo(), desiredSize_);
+    //     auto compressData = ImageCompressor::GetInstance()->GpuCompress(key, pixmap, width, height);
+    //     ImageCompressor::GetInstance()->WriteToFile(key, compressData, { width, height });
+    //     if (compressData) {
+    //         // replace skImage of [CanvasImage] with [rasterizedImage]
+    //         image->SetCompressData(compressData, width, height);
+    //         image->ReplaceSkImage(nullptr);
+    //     } else {
+    //         image->ReplaceSkImage(rasterizedImage);
+    //     }
 #else
-    auto rsImage = image->GetImage();
-    CHECK_NULL_VOID(rsImage);
-    RSBitmapFormat rsBitmapFormat { rsImage->GetColorType(), rsImage->GetAlphaType() };
-    RSBitmap rsBitmap;
-    if (!rsBitmap.Build(rsImage->GetWidth(), rsImage->GetHeight(), rsBitmapFormat)) {
-        TAG_LOGW(AceLogTag::ACE_IMAGE, "rsBitmap build fail.");
-        return;
-    }
-    CHECK_NULL_VOID(rsImage->ReadPixels(rsBitmap, 0, 0));
-    auto width = rsBitmap.GetWidth();
-    auto height = rsBitmap.GetHeight();
-    // try compress image
-    if (ImageCompressor::GetInstance()->CanCompress()) {
-        auto key = ImageUtils::GenerateImageKey(obj_->GetSourceInfo(), desiredSize_);
-        auto compressData = ImageCompressor::GetInstance()->GpuCompress(key, rsBitmap, width, height);
-        ImageCompressor::GetInstance()->WriteToFile(key, compressData, { width, height });
-        if (compressData) {
-            // replace rsImage of [CanvasImage] with [rasterizedImage]
-            image->SetCompressData(compressData, width, height);
-            image->ReplaceRSImage(nullptr);
-        } else {
-            auto rasterizedImage = std::make_shared<RSImage>();
-            rasterizedImage->BuildFromBitmap(rsBitmap);
-            image->ReplaceRSImage(rasterizedImage);
-        }
+    // auto rsImage = image->GetImage();
+    // CHECK_NULL_VOID(rsImage);
+    // RSBitmapFormat rsBitmapFormat { rsImage->GetColorType(), rsImage->GetAlphaType() };
+    // RSBitmap rsBitmap;
+    // if (!rsBitmap.Build(rsImage->GetWidth(), rsImage->GetHeight(), rsBitmapFormat)) {
+    //     TAG_LOGW(AceLogTag::ACE_IMAGE, "rsBitmap build fail.");
+    //     return;
+    // }
+    // CHECK_NULL_VOID(rsImage->ReadPixels(rsBitmap, 0, 0));
+    // auto width = rsBitmap.GetWidth();
+    // auto height = rsBitmap.GetHeight();
+    // // try compress image
+    // if (ImageCompressor::GetInstance()->CanCompress()) {
+    //     auto key = ImageUtils::GenerateImageKey(obj_->GetSourceInfo(), desiredSize_);
+    //     auto compressData = ImageCompressor::GetInstance()->GpuCompress(key, rsBitmap, width, height);
+    //     ImageCompressor::GetInstance()->WriteToFile(key, compressData, { width, height });
+    //     if (compressData) {
+    //         // replace rsImage of [CanvasImage] with [rasterizedImage]
+    //         image->SetCompressData(compressData, width, height);
+    //         image->ReplaceRSImage(nullptr);
+    //     } else {
+    //         auto rasterizedImage = std::make_shared<RSImage>();
+    //         rasterizedImage->BuildFromBitmap(rsBitmap);
+    //         image->ReplaceRSImage(rasterizedImage);
+    //     }
 #endif
-        auto taskExecutor = Container::CurrentTaskExecutor();
-        auto releaseTask = ImageCompressor::GetInstance()->ScheduleReleaseTask();
-        if (taskExecutor) {
-            taskExecutor->PostDelayedTask(releaseTask, TaskExecutor::TaskType::UI, ImageCompressor::releaseTimeMs,
-                "ArkUIImageCompressorScheduleRelease");
-        } else {
-            ImageUtils::PostToBg(std::move(releaseTask), "ArkUIImageCompressorScheduleRelease");
-        }
-    }
-    SkGraphics::PurgeResourceCache();
+    //     auto taskExecutor = Container::CurrentTaskExecutor();
+    //     auto releaseTask = ImageCompressor::GetInstance()->ScheduleReleaseTask();
+    //     if (taskExecutor) {
+    //         taskExecutor->PostDelayedTask(releaseTask, TaskExecutor::TaskType::UI, ImageCompressor::releaseTimeMs,
+    //             "ArkUIImageCompressorScheduleRelease");
+    //     } else {
+    //         ImageUtils::PostToBg(std::move(releaseTask), "ArkUIImageCompressorScheduleRelease");
+    //     }
+    // }
+    // SkGraphics::PurgeResourceCache();
 #endif
 }
 } // namespace OHOS::Ace::NG

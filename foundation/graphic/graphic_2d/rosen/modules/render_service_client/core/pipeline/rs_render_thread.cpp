@@ -23,6 +23,7 @@
 #include "animation/rs_animation_fraction.h"
 #include "command/rs_surface_node_command.h"
 #include "common/rs_background_thread.h"
+#include "delegate/rs_functional_delegate.h"
 #include "pipeline/rs_draw_cmd_list.h"
 #include "pipeline/rs_node_map.h"
 #include "pipeline/rs_render_node_map.h"
@@ -91,7 +92,7 @@ static constexpr uint64_t REFRESH_PERIOD = 16666667;
 void SendFrameEvent(bool start)
 {
 #ifdef ROSEN_OHOS
-    FrameCollector::GetInstance().MarkFrameEvent(start ? FrameEventType::WaitVsyncStart : FrameEventType::WaitVsyncEnd);
+    // FrameCollector::GetInstance().MarkFrameEvent(start ? FrameEventType::WaitVsyncStart : FrameEventType::WaitVsyncEnd);
 #endif
 }
 
@@ -113,7 +114,7 @@ RSRenderThread::RSRenderThread()
         uint64_t renderStartTimeStamp = jankDetector_->GetSysTimeNs();
         RS_TRACE_BEGIN("RSRenderThread DrawFrame: " + std::to_string(timestamp_));
 #ifdef ROSEN_OHOS
-        FRAME_TRACE::RenderFrameTrace::GetInstance().RenderStartFrameTrace(RT_INTERVAL_NAME);
+        // FRAME_TRACE::RenderFrameTrace::GetInstance().RenderStartFrameTrace(RT_INTERVAL_NAME);
 #endif
         prevTimestamp_ = timestamp_;
         ProcessCommands();
@@ -130,7 +131,7 @@ RSRenderThread::RSRenderThread()
         ReleasePixelMapInBackgroundThread();
         context_->pendingSyncNodes_.clear();
 #ifdef ROSEN_OHOS
-        FRAME_TRACE::RenderFrameTrace::GetInstance().RenderEndFrameTrace(RT_INTERVAL_NAME);
+        // FRAME_TRACE::RenderFrameTrace::GetInstance().RenderEndFrameTrace(RT_INTERVAL_NAME);
 #endif
         jankDetector_->CalculateSkippedFrame(renderStartTimeStamp, jankDetector_->GetSysTimeNs());
         RSTypefaceCache::Instance().HandleDelayDestroyQueue();
@@ -184,10 +185,10 @@ void RSRenderThread::Start()
 
 void RSRenderThread::ReleasePixelMapInBackgroundThread()
 {
-    if (!RSImageCache::Instance().CheckUniqueIdIsEmpty()) {
-        static std::function<void()> task = []() -> void { RSImageCache::Instance().ReleaseUniqueIdList(); };
-        RSBackgroundThread::Instance().PostTask(task);
-    }
+    // if (!RSImageCache::Instance().CheckUniqueIdIsEmpty()) {
+    //     static std::function<void()> task = []() -> void { RSImageCache::Instance().ReleaseUniqueIdList(); };
+    //     RSBackgroundThread::Instance().PostTask(task);
+    // }
 }
 
 void RSRenderThread::Stop()
@@ -273,19 +274,19 @@ void RSRenderThread::CreateAndInitRenderContextIfNeed()
         ROSEN_LOGD("Create RenderContext");
 #ifdef ROSEN_OHOS
 #ifdef RS_ENABLE_GL
-        if (RSSystemProperties::GetGpuApiType() == GpuApiType::OPENGL) {
-            RS_TRACE_NAME("InitializeEglContext");
-            renderContext_->InitializeEglContext(); // init egl context on RT
-            if (!cacheDir_.empty()) {
-                renderContext_->SetCacheDir(cacheDir_);
-            }
-        }
+        // if (RSSystemProperties::GetGpuApiType() == GpuApiType::OPENGL) {
+        //     RS_TRACE_NAME("InitializeEglContext");
+        //     renderContext_->InitializeEglContext(); // init egl context on RT
+        //     if (!cacheDir_.empty()) {
+        //         renderContext_->SetCacheDir(cacheDir_);
+        //     }
+        // }
 #endif
 #ifdef RS_ENABLE_VK
-        if (RSSystemProperties::GetGpuApiType() == GpuApiType::VULKAN ||
-            RSSystemProperties::GetGpuApiType() == GpuApiType::DDGR) {
-            renderContext_->SetUpGpuContext(nullptr);
-        }
+        // if (RSSystemProperties::GetGpuApiType() == GpuApiType::VULKAN ||
+        //     RSSystemProperties::GetGpuApiType() == GpuApiType::DDGR) {
+        //     renderContext_->SetUpGpuContext(nullptr);
+        // }
 #endif
 #endif
     }
@@ -297,56 +298,56 @@ void RSRenderThread::RenderLoop()
 {
     SystemCallSetThreadName("RSRenderThread");
 
-#ifdef OHOS_RSS_CLIENT
-    std::unordered_map<std::string, std::string> payload;
-    payload["uid"] = std::to_string(getuid());
-    payload["pid"] = std::to_string(GetRealPid());
-    ResourceSchedule::ResSchedClient::GetInstance().ReportData(
-        ResourceSchedule::ResType::RES_TYPE_REPORT_RENDER_THREAD, getproctid(), payload);
-#endif
-#ifdef ROSEN_OHOS
-    tid_ = gettid();
-#endif
-    CreateAndInitRenderContextIfNeed();
-    std::string name = "RSRenderThread_" + std::to_string(GetRealPid());
-    runner_ = AppExecFwk::EventRunner::Create(false);
-    handler_ = std::make_shared<AppExecFwk::EventHandler>(runner_);
-    auto rsClient = RSRenderServiceClient::CreateRenderServiceClient();
-    receiver_ = rsClient->CreateVSyncReceiver(name, handler_);
-    if (receiver_ == nullptr) {
-        ROSEN_LOGE("RSRenderThread CreateVSyncReceiver Error");
-        return;
-    }
-    receiver_->Init();
-    if (hasSkipVsync_) {
-        hasSkipVsync_ = false;
-        RSRenderThread::Instance().RequestNextVSync();
-    }
-#ifdef ROSEN_PREVIEW
-    static auto onSizeChange = [&](int width, int height) {
-        if (isRunning_) {
-            RSRenderThread::Instance().RequestNextVSync();
-        }
-    };
-    GlfwRenderContext::GetGlobal()->OnSizeChanged(onSizeChange);
-#endif
+// #ifdef OHOS_RSS_CLIENT
+//     std::unordered_map<std::string, std::string> payload;
+//     payload["uid"] = std::to_string(getuid());
+//     payload["pid"] = std::to_string(GetRealPid());
+//     ResourceSchedule::ResSchedClient::GetInstance().ReportData(
+//         ResourceSchedule::ResType::RES_TYPE_REPORT_RENDER_THREAD, getproctid(), payload);
+// #endif
+// #ifdef ROSEN_OHOS
+//     // tid_ = gettid();
+// #endif
+//     CreateAndInitRenderContextIfNeed();
+//     std::string name = "RSRenderThread_" + std::to_string(GetRealPid());
+//     runner_ = AppExecFwk::EventRunner::Create(false);
+//     handler_ = std::make_shared<AppExecFwk::EventHandler>(runner_);
+//     auto rsClient = RSRenderServiceClient::CreateRenderServiceClient();
+//     receiver_ = rsClient->CreateVSyncReceiver(name, handler_);
+//     if (receiver_ == nullptr) {
+//         ROSEN_LOGE("RSRenderThread CreateVSyncReceiver Error");
+//         return;
+//     }
+//     receiver_->Init();
+//     if (hasSkipVsync_) {
+//         hasSkipVsync_ = false;
+//         RSRenderThread::Instance().RequestNextVSync();
+//     }
+// #ifdef ROSEN_PREVIEW
+//     static auto onSizeChange = [&](int width, int height) {
+//         if (isRunning_) {
+//             RSRenderThread::Instance().RequestNextVSync();
+//         }
+//     };
+//     GlfwRenderContext::GetGlobal()->OnSizeChanged(onSizeChange);
+// #endif
 
-#ifdef ROSEN_OHOS
-    FrameCollector::GetInstance().SetRepaintCallback([this]() { this->RequestNextVSync(); });
+// #ifdef ROSEN_OHOS
+//     // FrameCollector::GetInstance().SetRepaintCallback([this]() { this->RequestNextVSync(); });
 
-    auto delegate = RSFunctionalDelegate::Create();
-    delegate->SetRepaintCallback([this]() { this->RequestNextVSync(); });
-    RSOverdrawController::GetInstance().SetDelegate(delegate);
-#endif
+//     // auto delegate = RSFunctionalDelegate::Create();
+//     // delegate->SetRepaintCallback([this]() { this->RequestNextVSync(); });
+//     // RSOverdrawController::GetInstance().SetDelegate(delegate);
+// #endif
 
-#ifdef RES_CLINET_SCHED_ENABLE
-    auto ret = OHOS::QOS::SetThreadQos(OHOS::QOS::QosLevel::QOS_USER_INTERACTIVE);
-    RS_LOGI("RSRenderThread: SetThreadQos retcode = %{public}d", ret);
-#endif
+// #ifdef RES_CLINET_SCHED_ENABLE
+//     auto ret = OHOS::QOS::SetThreadQos(OHOS::QOS::QosLevel::QOS_USER_INTERACTIVE);
+//     RS_LOGI("RSRenderThread: SetThreadQos retcode = %{public}d", ret);
+// #endif
 
-    if (runner_) {
-        runner_->Run();
-    }
+//     if (runner_) {
+    //     runner_->Run();
+    // }
 }
 
 void RSRenderThread::OnVsync(uint64_t timestamp, int64_t frameCount)

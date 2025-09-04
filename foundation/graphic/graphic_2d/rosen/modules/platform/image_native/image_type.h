@@ -109,6 +109,9 @@ enum class PixelFormat : int32_t {
     NV12 = 9,
     CMYK = 10,
     RGBA_1010102 = 14,
+    ASTC_4x4 = 102,
+    ASTC_6x6,
+    ASTC_8x8,
 };
 
 enum class AlphaType : int32_t {

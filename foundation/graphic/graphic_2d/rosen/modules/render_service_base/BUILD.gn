@@ -253,7 +253,7 @@ ohos_source_set("render_service_base_src") {
   if (rosen_is_ohos) {
     sources += [
       #luminance
-      "src/luminance/rs_luminance_control.cpp",
+      # "src/luminance/rs_luminance_control.cpp",
     ]
   } else {
     sources += [
@@ -270,6 +270,7 @@ ohos_source_set("render_service_base_src") {
     "-Wno-c++11-narrowing",
     "-fvisibility=hidden",
     "-DIMAGE_COLORSPACE_FLAG",
+    "-fsplit-lto-unit" 
   ]
 
   if (is_ohos && is_clang && (target_cpu == "arm" || target_cpu == "arm64")) {
@@ -309,6 +310,12 @@ ohos_source_set("render_service_base_src") {
     defines += [ "ENABLE_EXPORT_MACRO" ]
   }
 
+  defines += [
+    "NEW_SKIA",
+    "RS_ENABLE_GL",
+    "ENABLE_RECORDING_DCL"
+  ]
+
   if (rs_enable_gpu) {
     defines += [
       "GL_GLEXT_PROTOTYPES",
@@ -317,10 +324,10 @@ ohos_source_set("render_service_base_src") {
   }
 
   if (current_os == "ohos") {
-    defines += [ "IS_OHOS" ]
+    defines += [ "IS_OHOS", "ENABLE_RECORDING_DCL" ]
     sources += [
-      "src/benchmarks/file_utils.cpp",
-      "src/benchmarks/rs_recording_thread.cpp",
+      # "src/benchmarks/file_utils.cpp",
+      # "src/benchmarks/rs_recording_thread.cpp",
     ]
   }
 
@@ -332,12 +339,28 @@ ohos_source_set("render_service_base_src") {
     "$graphic_2d_root/rosen/modules/render_service_base/include",
     "$graphic_2d_root/utils/color_manager/export",
     "$graphic_2d_root/utils/log",
+    "//foundation/graphic/graphic_surface/interfaces/inner_api/utils",
+    "//utils/c_utils/base/include",
+    "//utils/c_utils/base/src",
+    "//third_party/bounds_checking_function/include",
+    "//utils/hiviewdfx/hilog/interfaces/native/innerkits/include",
+    "//utils/hiviewdfx/hitrace/interfaces/native/innerkits/include/hitrace_meter",
+    "//foundation/graphic/graphic_2d/rosen/modules/platform/eventhandler",
+    "//foundation/appframework/ability/ability_runtime/cross_platform/frameworks/native/base/event_handler/include",
+    "//foundation/graphic/graphic_2d/rosen/modules/platform/image_native",
+    "//foundation/graphic/graphic_2d/rosen/modules/2d_graphics/include",
   ]
 
   include_dirs += [
     "$graphic_2d_root/utils/color_manager/export",
     "//foundation/multimedia/image_framework/interfaces/innerkits/include",
     "//foundation/graphic/graphic_surface/interfaces/inner_api/surface",
+    "//foundation/appframework/ability/ability_runtime/cross_platform/frameworks/native/base/event_handler/include",
+    "//foundation/graphic/graphic_surface/surface/include",
+    "//foundation/graphic/graphic_2d/interfaces/inner_api/composer",
+    "//foundation/graphic/graphic_2d/rosen/modules/render_service_base/include/pipeline",
+    "//foundation/graphic/graphic_2d/rosen/modules/render_service_base/include",
+    "//foundation/graphic/graphic_2d/rosen/modules/render_service_base/include/render",
   ]
 
   deps = [
@@ -345,6 +368,7 @@ ohos_source_set("render_service_base_src") {
     "$rosen_root/modules/graphics_effect:libgraphics_effect",
     "$rosen_root/modules/platform:hilog",
     "$rosen_root/modules/platform:ipc_core",
+    "//foundation/graphic/graphic_2d/rosen/modules/platform:mock_image_native"
   ]
 
   external_deps = [
@@ -550,10 +574,11 @@ ohos_source_set("librender_service_base_static") {
 
   public_external_deps = []
   if (rosen_is_ohos) {
-    public_external_deps += [
-      "graphic_surface:sync_fence",
-      "image_framework:image_native",
-    ]
+    # SJQ: TODO
+    # public_external_deps += [
+    #   "graphic_surface:sync_fence",
+    #   "image_framework:image_native",
+    # ]
   }
 
   if (rs_enable_gpu) {

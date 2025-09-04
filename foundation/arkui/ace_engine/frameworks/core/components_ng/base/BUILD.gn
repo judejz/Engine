@@ -47,7 +47,10 @@ build_component_ng("base_ng") {
   } else {
     sources += [ "view_advanced_register.cpp" ]
   }
+  external_deps = [
+    "c_utils:utilsbase",
+  ]
   if (!use_mingw_win && !use_mac && !use_linux) {
-    external_deps = [ "window_manager:scene_session" ]
+    external_deps += [ "window_manager:scene_session" ]
   }
 }

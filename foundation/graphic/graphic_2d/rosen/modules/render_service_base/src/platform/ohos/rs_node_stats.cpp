@@ -86,12 +86,12 @@ void RSNodeStats::ReportRSNodeLimitExceeded()
                       "nodeCount=%u, top1=%u [%s], top2=%u [%s], top3=%u [%s], timestamp=%" PRId64,
         rsNodeCountTotal_, nodeInfoTop1.second, nodeInfoTop1.first.c_str(), nodeInfoTop2.second,
         nodeInfoTop2.first.c_str(), nodeInfoTop3.second, nodeInfoTop3.first.c_str(), curSysTime);
-    HiSysEventWrite(OHOS::HiviewDFX::HiSysEvent::Domain::GRAPHIC, RS_NODE_LIMIT_EXCEEDED_EVENT_NAME,
-        OHOS::HiviewDFX::HiSysEvent::EventType::BEHAVIOR, "RS_NODE_LIMIT", rsNodeLimit, "RS_ACTUAL_NODE",
-        rsNodeCountTotal_, "TIMESTAMP", static_cast<uint64_t>(curSysTime), "RS_APP_WINDOW_TOTAL",
-        static_cast<uint32_t>(rsNodeStatsVec_.size()), "RS_TOP1_APP_NAME", nodeInfoTop1.first, "RS_TOP1_APP_NODE",
-        nodeInfoTop1.second, "RS_TOP2_APP_NAME", nodeInfoTop2.first, "RS_TOP2_APP_NODE", nodeInfoTop2.second,
-        "RS_TOP3_APP_NAME", nodeInfoTop3.first, "RS_TOP3_APP_NODE", nodeInfoTop3.second);
+    // HiSysEventWrite(OHOS::HiviewDFX::HiSysEvent::Domain::GRAPHIC, RS_NODE_LIMIT_EXCEEDED_EVENT_NAME,
+    //     OHOS::HiviewDFX::HiSysEvent::EventType::BEHAVIOR, "RS_NODE_LIMIT", rsNodeLimit, "RS_ACTUAL_NODE",
+    //     rsNodeCountTotal_, "TIMESTAMP", static_cast<uint64_t>(curSysTime), "RS_APP_WINDOW_TOTAL",
+    //     static_cast<uint32_t>(rsNodeStatsVec_.size()), "RS_TOP1_APP_NAME", nodeInfoTop1.first, "RS_TOP1_APP_NODE",
+    //     nodeInfoTop1.second, "RS_TOP2_APP_NAME", nodeInfoTop2.first, "RS_TOP2_APP_NODE", nodeInfoTop2.second,
+    //     "RS_TOP3_APP_NAME", nodeInfoTop3.first, "RS_TOP3_APP_NODE", nodeInfoTop3.second);
     lastReportTime_ = curSysTime;
     lastReportTimeSteady_ = curSteadyTime;
 }

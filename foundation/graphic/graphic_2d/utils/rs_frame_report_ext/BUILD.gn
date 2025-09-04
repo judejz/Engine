@@ -16,12 +16,14 @@ import("//build/ohos.gni")
 config("rs_frame_report_ext_config") {
   include_dirs = [ "include" ]
 }
-
+# rs_frame_report_ext_surface
 ohos_source_set("rs_frame_report_ext") {
   sources = [ "src/rs_frame_report_ext.cpp" ]
   public_configs = [ ":rs_frame_report_ext_config" ]
-
-  external_deps = [ "hilog:libhilog" ]
+  include_dirs = [
+    "//utils/hiviewdfx/hilog/interfaces/native/innerkits/include"
+  ]
+  external_deps = [ "hilog:libhilog_base" ]
   subsystem_name = "graphic"
   part_name = "graphic_2d"
 }

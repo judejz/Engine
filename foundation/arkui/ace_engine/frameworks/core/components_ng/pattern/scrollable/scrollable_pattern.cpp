@@ -154,26 +154,26 @@ bool ScrollablePattern::OnScrollCallback(float offset, int32_t source)
 
 void ScrollablePattern::ProcessNavBarReactOnStart()
 {
-#ifdef NAVIGATION_SUPPORTED
-    CHECK_NULL_VOID(navBarPattern_);
-    navBarPattern_->OnCoordScrollStart();
-#endif
+// #ifdef NAVIGATION_SUPPORTED
+//     CHECK_NULL_VOID(navBarPattern_);
+//     navBarPattern_->OnCoordScrollStart();
+// #endif
 }
 
 float ScrollablePattern::ProcessNavBarReactOnUpdate(float offset)
 {
-#ifdef NAVIGATION_SUPPORTED
-    CHECK_NULL_RETURN(navBarPattern_, false);
-    return navBarPattern_->OnCoordScrollUpdate(offset);
-#endif
+// #ifdef NAVIGATION_SUPPORTED
+//     CHECK_NULL_RETURN(navBarPattern_, false);
+//     return navBarPattern_->OnCoordScrollUpdate(offset);
+// #endif
 }
 
 void ScrollablePattern::ProcessNavBarReactOnEnd()
 {
-#ifdef NAVIGATION_SUPPORTED
-    CHECK_NULL_VOID(navBarPattern_);
-    navBarPattern_->OnCoordScrollEnd();
-#endif
+// #ifdef NAVIGATION_SUPPORTED
+//     CHECK_NULL_VOID(navBarPattern_);
+//     navBarPattern_->OnCoordScrollEnd();
+// #endif
 }
 
 bool ScrollablePattern::OnScrollPosition(double& offset, int32_t source)
@@ -282,18 +282,18 @@ ModalSheetCoordinationMode ScrollablePattern::CoordinateWithSheet(double& offset
     }
     auto overOffsets = GetOverScrollOffset(offset);
     if (IsAtTop() && (source == SCROLL_FROM_UPDATE) && !isSheetInReactive_ && (axis_ == Axis::VERTICAL)) {
-        isSheetInReactive_ = true;
-        if (sheetPattern_) {
-            sheetPattern_->OnCoordScrollStart();
-        }
+        // isSheetInReactive_ = true;
+        // if (sheetPattern_) {
+        //     sheetPattern_->OnCoordScrollStart();
+        // }
     }
     if (sheetPattern_ && isSheetInReactive_) {
-        if (!sheetPattern_->OnCoordScrollUpdate(GreatNotEqual(overOffsets.start, 0.0) ? overOffsets.start : offset)) {
-            isSheetInReactive_ = false;
-            coordinationMode = ModalSheetCoordinationMode::SCROLLABLE_SCROLL;
-        } else {
-            coordinationMode = ModalSheetCoordinationMode::SHEET_SCROLL;
-        }
+        // if (!sheetPattern_->OnCoordScrollUpdate(GreatNotEqual(overOffsets.start, 0.0) ? overOffsets.start : offset)) {
+        //     isSheetInReactive_ = false;
+        //     coordinationMode = ModalSheetCoordinationMode::SCROLLABLE_SCROLL;
+        // } else {
+        //     coordinationMode = ModalSheetCoordinationMode::SHEET_SCROLL;
+        // }
     }
     return coordinationMode;
 }
@@ -370,25 +370,25 @@ void ScrollablePattern::OnScrollEnd()
 
     // Now: HandleOverScroll moved to ScrollablePattern and renamed HandleScrollVelocity, directly
     // calls OnScrollEnd in ScrollablePattern
-    if (refreshCoordination_) {
-        isRefreshInReactive_ = false;
-        refreshCoordination_->OnScrollEnd(GetVelocity());
-    }
-    if (isSheetInReactive_) {
-        isSheetInReactive_ = false;
-        if (sheetPattern_) {
-            sheetPattern_->OnCoordScrollEnd(GetVelocity());
-        }
-    }
-    if (isReactInParentMovement_) {
-        isReactInParentMovement_ = false;
-        ProcessNavBarReactOnEnd();
-    }
-    if (isAnimationStop_) {
-        SetUiDvsyncSwitch(false);
-    }
-    OnScrollEndCallback();
-    SelectOverlayScrollNotifier::NotifyOnScrollEnd(WeakClaim(this));
+    // if (refreshCoordination_) {
+    //     isRefreshInReactive_ = false;
+    //     refreshCoordination_->OnScrollEnd(GetVelocity());
+    // }
+    // if (isSheetInReactive_) {
+    //     isSheetInReactive_ = false;
+    //     if (sheetPattern_) {
+    //         sheetPattern_->OnCoordScrollEnd(GetVelocity());
+    //     }
+    // }
+    // if (isReactInParentMovement_) {
+    //     isReactInParentMovement_ = false;
+    //     ProcessNavBarReactOnEnd();
+    // }
+    // if (isAnimationStop_) {
+    //     SetUiDvsyncSwitch(false);
+    // }
+    // OnScrollEndCallback();
+    // SelectOverlayScrollNotifier::NotifyOnScrollEnd(WeakClaim(this));
 }
 
 void ScrollablePattern::AttachAnimatableProperty(RefPtr<Scrollable> scrollable)

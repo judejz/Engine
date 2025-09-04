@@ -22,8 +22,8 @@
 
 #include "graphic_common.h"
 #include "surface_buffer.h"
-#include "v1_0/cm_color_space.h"
-#include "v1_0/hdr_static_metadata.h"
+// #include "v1_0/cm_color_space.h"
+// #include "v1_0/hdr_static_metadata.h"
 
 namespace OHOS {
 class MetadataHelper {

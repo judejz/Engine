@@ -58,7 +58,7 @@ public:
     Modifier();
     ~Modifier() override
     {
-        ModifierAdapter::RemoveModifier(id_);
+        // ModifierAdapter::RemoveModifier(id_);
     }
 
     int32_t GetId() const

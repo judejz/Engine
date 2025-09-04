@@ -55,6 +55,16 @@ template("ace_core_pipeline_ng_source_set") {
         "//foundation/graphic/graphic_2d/utils/color_manager/export",
         "//foundation/multimedia/image_framework/interfaces/innerkits/include",
         "//foundation/graphic/graphic_surface/interfaces/inner_api/surface",
+        "//foundation/graphic/graphic_2d/rosen/modules/platform/ipc_core",
+        "//foundation/appframework/ability/ability_runtime/cross_platform/interfaces/kits/native/appkit",
+        "//utils/c_utils/base/include",
+        "//third_party/bounds_checking_function/include",
+        "//utils/hiviewdfx/hilog/interfaces/native/innerkits/include",
+        "//utils/hiviewdfx/hitrace/interfaces/native/innerkits/include/hitrace_meter",
+        "//foundation/graphic/graphic_surface/interfaces/inner_api/utils",
+        "//foundation/graphic/graphic_2d/rosen/modules/2d_graphics/include",
+        "//foundation/graphic/graphic_2d/rosen/modules/2d_graphics/src/drawing/engine_adapter",
+        "//foundation/graphic/graphic_2d/rosen/modules/2d_graphics/src"
       ]
     }
 

@@ -18,6 +18,7 @@
 
 #include <functional>
 #include <event_handler.h>
+#include <event_runner.h>
 #include <map>
 #include <mutex>
 #include <sched.h>

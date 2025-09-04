@@ -103,9 +103,9 @@ void SetBarBackgroundColor(ArkUINodeHandle node, ArkUI_Uint32 color)
 }
 void SetBarBackgroundBlurStyle(ArkUINodeHandle node, ArkUI_Int32 blurStyle)
 {
-    auto* frameNode = reinterpret_cast<FrameNode*>(node);
-    CHECK_NULL_VOID(frameNode);
-    TabsModelNG::SetBarBackgroundBlurStyle(frameNode, static_cast<BlurStyle>(blurStyle));
+    // auto* frameNode = reinterpret_cast<FrameNode*>(node);
+    // CHECK_NULL_VOID(frameNode);
+    // TabsModelNG::SetBarBackgroundBlurStyle(frameNode, static_cast<BlurStyle>(blurStyle));
 }
 void SetBarOverlap(ArkUINodeHandle node, ArkUI_Bool barOverlap)
 {
@@ -215,9 +215,9 @@ void ResetBarBackgroundColor(ArkUINodeHandle node)
 }
 void ResetBarBackgroundBlurStyle(ArkUINodeHandle node)
 {
-    auto* frameNode = reinterpret_cast<FrameNode*>(node);
-    CHECK_NULL_VOID(frameNode);
-    TabsModelNG::SetBarBackgroundBlurStyle(frameNode, BlurStyle::NO_MATERIAL);
+    // auto* frameNode = reinterpret_cast<FrameNode*>(node);
+    // CHECK_NULL_VOID(frameNode);
+    // TabsModelNG::SetBarBackgroundBlurStyle(frameNode, BlurStyle::NO_MATERIAL);
 }
 void ResetBarOverlap(ArkUINodeHandle node)
 {

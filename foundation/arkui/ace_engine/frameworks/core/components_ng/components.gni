@@ -55,7 +55,7 @@ template("build_component_ng") {
     if (defined(deps)) {
       extra_deps += deps
     }
-
+    print("sjq:   arkui: ace_core_components_${component_name}_${platform}")
     ohos_source_set("ace_core_components_${component_name}_${platform}") {
       defines += invoker.defines
 
@@ -110,11 +110,22 @@ template("build_component_ng") {
         "//foundation/graphic/graphic_2d/rosen/modules/2d_engine",
         "//foundation/graphic/graphic_2d/rosen/modules/2d_graphics/include",
         "//foundation/graphic/graphic_2d/rosen/modules/2d_graphics/src",
-        "//foundation/graphic/graphic_2d/rosen/modules/2d_graphics/src/drawing/engine_adapter",
         "//foundation/graphic/graphic_2d/rosen/modules/render_service_base/include/",
         "//foundation/graphic/graphic_2d/rosen/modules/2d_engine/rosen_text/export",
         "//third_party/bounds_checking_function/include",
         "//foundation/graphic/graphic_surface/interfaces/inner_api/surface",
+        "//foundation/graphic/graphic_2d/rosen/modules/2d_graphics/src/drawing/engine_adapter",
+        "//foundation/graphic/graphic_2d/rosen/modules/platform/ipc_core",
+        "//foundation/graphic/graphic_surface/interfaces/inner_api/utils",
+        "//utils/c_utils/base/include",
+        "//utils/c_utils/base/src",
+        "//foundation/graphic/graphic_surface/interfaces/inner_api",
+        "//foundation/graphic/graphic_2d/rosen/modules/platform/eventhandler",
+        "//foundation/graphic/graphic_2d/rosen/modules/2d_graphics/src/drawing",
+        "//foundation/multimedia/media_foundation/interface/inner_api/common",
+        "//foundation/multimedia/media_foundation/interface/inner_api",
+        "//foundation/graphic/graphic_2d/interfaces/inner_api",
+        "//foundation/graphic/graphic_2d/utils/promise/export",
       ]
       deps += [
         "//foundation/graphic/graphic_2d/rosen/modules/render_service_client:librender_service_client_static",

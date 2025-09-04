@@ -22,7 +22,7 @@
 #include "include/core/SkColorSpace.h"
 #include "include/utils/SkBase64.h"
 
-#include "wm/window.h"
+// #include "wm/window.h"
 
 #include "adapter/ohos/osal/pixel_map_ohos.h"
 #include "adapter/ohos/entrance/ace_container.h"

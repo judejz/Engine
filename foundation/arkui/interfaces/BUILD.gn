@@ -21,7 +21,6 @@ config("ace_interfaces_config") {
     "inner_api",
   ]
   defines = []
-  cflags_cc = []
   if (is_mingw || is_mac || is_linux) {
     defines += [ "PREVIEW" ]
   }

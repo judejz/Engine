@@ -21,10 +21,10 @@ namespace OHOS::Ace {
 
 void RosenFontManager::VaryFontCollectionWithFontWeightScale()
 {
-    if (GreatNotEqual(fontWeightScale_, 0.0)) {
-        RosenFontCollection::GetInstance().VaryFontCollectionWithFontWeightScale(fontWeightScale_);
-        NotifyVariationNodes();
-    }
+    // if (GreatNotEqual(fontWeightScale_, 0.0)) {
+    //     RosenFontCollection::GetInstance().VaryFontCollectionWithFontWeightScale(fontWeightScale_);
+    //     NotifyVariationNodes();
+    // }
 }
 
 void RosenFontManager::LoadSystemFont()

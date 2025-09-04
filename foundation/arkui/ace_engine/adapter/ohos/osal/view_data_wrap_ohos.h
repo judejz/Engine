@@ -21,7 +21,7 @@
 #include <string>
 #include <vector>
 
-#include "view_data.h"
+// #include "view_data.h"
 
 namespace OHOS::Ace {
 class PageNodeInfoWrapOhos : public PageNodeInfoWrap {

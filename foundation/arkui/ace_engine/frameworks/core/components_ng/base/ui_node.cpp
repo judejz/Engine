@@ -114,6 +114,7 @@ void UINode::DetachContext(bool recursive)
 void UINode::AddChild(
     const RefPtr<UINode>& child, int32_t slot, bool silently, bool addDefaultTransition, bool addModalUiextension)
 {
+    LOGE("cjmp:***********************Current Node(id: )************************");
     CHECK_NULL_VOID(child);
     if (!addModalUiextension && modalUiextensionCount_ > 0) {
         LOGW("Current Node(id: %{public}d) is prohibited add child(tag %{public}s, id: %{public}d), "

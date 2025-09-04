@@ -226,10 +226,10 @@ RefPtr<Subwindow> SubwindowManager::ShowPreviewNG(bool isStartDraggingFromSubWin
     auto containerId = Container::CurrentId();
     auto subwindow = GetSubwindow(containerId >= MIN_SUBCONTAINER_ID ? GetParentContainerId(containerId) : containerId);
     if (!IsSubwindowExist(subwindow)) {
-        subwindow = Subwindow::CreateSubwindow(containerId);
-        subwindow->InitContainer();
-        CHECK_NULL_RETURN(subwindow->GetIsRosenWindowCreate(), nullptr);
-        AddSubwindow(containerId, subwindow);
+    //     subwindow = Subwindow::CreateSubwindow(containerId);
+    //     subwindow->InitContainer();
+    //     CHECK_NULL_RETURN(subwindow->GetIsRosenWindowCreate(), nullptr);
+    //     AddSubwindow(containerId, subwindow);
     }
     if (!subwindow->ShowPreviewNG(isStartDraggingFromSubWindow)) {
         return nullptr;
@@ -247,10 +247,10 @@ void SubwindowManager::ShowMenuNG(const RefPtr<NG::FrameNode>& menuNode, const N
     auto containerId = pipelineContext->GetInstanceId();
     auto subwindow = GetSubwindow(containerId);
     if (!IsSubwindowExist(subwindow)) {
-        subwindow = Subwindow::CreateSubwindow(containerId);
-        subwindow->InitContainer();
-        CHECK_NULL_VOID(subwindow->GetIsRosenWindowCreate());
-        AddSubwindow(containerId, subwindow);
+    //     subwindow = Subwindow::CreateSubwindow(containerId);
+    //     subwindow->InitContainer();
+    //     CHECK_NULL_VOID(subwindow->GetIsRosenWindowCreate());
+    //     AddSubwindow(containerId, subwindow);
     }
     subwindow->ShowMenuNG(menuNode, menuParam, targetNode, offset);
 }
@@ -265,10 +265,10 @@ void SubwindowManager::ShowMenuNG(std::function<void()>&& buildFunc, std::functi
     auto containerId = pipelineContext->GetInstanceId();
     auto subwindow = GetSubwindow(containerId);
     if (!IsSubwindowExist(subwindow)) {
-        subwindow = Subwindow::CreateSubwindow(containerId);
-        subwindow->InitContainer();
-        CHECK_NULL_VOID(subwindow->GetIsRosenWindowCreate());
-        AddSubwindow(containerId, subwindow);
+    //     subwindow = Subwindow::CreateSubwindow(containerId);
+    //     subwindow->InitContainer();
+    //     CHECK_NULL_VOID(subwindow->GetIsRosenWindowCreate());
+    //     AddSubwindow(containerId, subwindow);
     }
     subwindow->ShowMenuNG(std::move(buildFunc), std::move(previewBuildFunc), menuParam, targetNode, offset);
 }
@@ -382,10 +382,10 @@ void SubwindowManager::ShowPopupNG(const RefPtr<NG::FrameNode>& targetNode, cons
     CHECK_NULL_VOID(manager);
     auto subwindow = manager->GetSubwindow(containerId);
     if (!IsSubwindowExist(subwindow)) {
-        subwindow = Subwindow::CreateSubwindow(containerId);
-        subwindow->InitContainer();
-        CHECK_NULL_VOID(subwindow->GetIsRosenWindowCreate());
-        manager->AddSubwindow(containerId, subwindow);
+    //     subwindow = Subwindow::CreateSubwindow(containerId);
+    //     subwindow->InitContainer();
+    //     CHECK_NULL_VOID(subwindow->GetIsRosenWindowCreate());
+    //     manager->AddSubwindow(containerId, subwindow);
     }
     subwindow->ShowPopupNG(targetNode->GetId(), popupInfo, std::move(onWillDismiss), interactiveDismiss);
 }
@@ -458,12 +458,12 @@ RefPtr<NG::FrameNode> SubwindowManager::ShowDialogNG(
     auto containerId = Container::CurrentId();
     auto subwindow = GetSubwindow(containerId);
     if (!IsSubwindowExist(subwindow)) {
-        subwindow = Subwindow::CreateSubwindow(containerId);
-        CHECK_NULL_RETURN(subwindow, nullptr);
-        CHECK_NULL_RETURN(subwindow->CheckHostWindowStatus(), nullptr);
-        subwindow->InitContainer();
-        CHECK_NULL_RETURN(subwindow->GetIsRosenWindowCreate(), nullptr);
-        AddSubwindow(containerId, subwindow);
+    //     subwindow = Subwindow::CreateSubwindow(containerId);
+    //     CHECK_NULL_RETURN(subwindow, nullptr);
+    //     CHECK_NULL_RETURN(subwindow->CheckHostWindowStatus(), nullptr);
+    //     subwindow->InitContainer();
+    //     CHECK_NULL_RETURN(subwindow->GetIsRosenWindowCreate(), nullptr);
+    //     AddSubwindow(containerId, subwindow);
     }
     return subwindow->ShowDialogNG(dialogProps, std::move(buildFunc));
 #else
@@ -478,12 +478,12 @@ RefPtr<NG::FrameNode> SubwindowManager::ShowDialogNGWithNode(
     auto containerId = Container::CurrentId();
     auto subwindow = GetSubwindow(containerId);
     if (!IsSubwindowExist(subwindow)) {
-        subwindow = Subwindow::CreateSubwindow(containerId);
-        CHECK_NULL_RETURN(subwindow, nullptr);
-        CHECK_NULL_RETURN(subwindow->CheckHostWindowStatus(), nullptr);
-        subwindow->InitContainer();
-        CHECK_NULL_RETURN(subwindow->GetIsRosenWindowCreate(), nullptr);
-        AddSubwindow(containerId, subwindow);
+    //     subwindow = Subwindow::CreateSubwindow(containerId);
+    //     CHECK_NULL_RETURN(subwindow, nullptr);
+    //     CHECK_NULL_RETURN(subwindow->CheckHostWindowStatus(), nullptr);
+    //     subwindow->InitContainer();
+    //     CHECK_NULL_RETURN(subwindow->GetIsRosenWindowCreate(), nullptr);
+    //     AddSubwindow(containerId, subwindow);
     }
     return subwindow->ShowDialogNGWithNode(dialogProps, customNode);
 #else
@@ -511,12 +511,12 @@ void SubwindowManager::OpenCustomDialogNG(const DialogProperties& dialogProps, s
     auto containerId = Container::CurrentId();
     auto subwindow = GetSubwindow(containerId);
     if (!IsSubwindowExist(subwindow)) {
-        subwindow = Subwindow::CreateSubwindow(containerId);
-        CHECK_NULL_VOID(subwindow);
-        CHECK_NULL_VOID(subwindow->CheckHostWindowStatus());
-        subwindow->InitContainer();
-        CHECK_NULL_VOID(subwindow->GetIsRosenWindowCreate());
-        AddSubwindow(containerId, subwindow);
+    //     subwindow = Subwindow::CreateSubwindow(containerId);
+    //     CHECK_NULL_VOID(subwindow);
+    //     CHECK_NULL_VOID(subwindow->CheckHostWindowStatus());
+    //     subwindow->InitContainer();
+    //     CHECK_NULL_VOID(subwindow->GetIsRosenWindowCreate());
+    //     AddSubwindow(containerId, subwindow);
     }
     return subwindow->OpenCustomDialogNG(dialogProps, std::move(callback));
 #endif
@@ -643,12 +643,12 @@ RefPtr<Subwindow> SubwindowManager::GetOrCreateSubWindow(bool isDialog)
     auto containerId = Container::CurrentId();
     auto subwindow = GetDialogSubwindow(containerId);
     if (!subwindow) {
-        subwindow = Subwindow::CreateSubwindow(containerId);
-        CHECK_NULL_RETURN(subwindow, nullptr);
-        if (isDialog) {
-            CHECK_NULL_RETURN(subwindow->CheckHostWindowStatus(), nullptr);
-        }
-        AddDialogSubwindow(containerId, subwindow);
+        // subwindow = Subwindow::CreateSubwindow(containerId);
+        // CHECK_NULL_RETURN(subwindow, nullptr);
+        // if (isDialog) {
+        //     CHECK_NULL_RETURN(subwindow->CheckHostWindowStatus(), nullptr);
+        // }
+        // AddDialogSubwindow(containerId, subwindow);
     }
     return subwindow;
 }
@@ -658,9 +658,9 @@ RefPtr<Subwindow> SubwindowManager::GetOrCreateSystemSubWindow()
     auto containerId = Container::CurrentId();
     auto subwindow = GetSystemToastWindow();
     if (!subwindow) {
-        subwindow = Subwindow::CreateSubwindow(containerId);
-        CHECK_NULL_RETURN(subwindow, nullptr);
-        SetSystemToastWindow(subwindow);
+        // subwindow = Subwindow::CreateSubwindow(containerId);
+        // CHECK_NULL_RETURN(subwindow, nullptr);
+        // SetSystemToastWindow(subwindow);
     }
     return subwindow;
 }
@@ -759,16 +759,16 @@ RefPtr<Subwindow> SubwindowManager::GetOrCreateToastWindow(int32_t containerId, 
     auto isSystemTopMost = (showMode == NG::ToastShowMode::SYSTEM_TOP_MOST);
     auto subwindow = isSystemTopMost ? GetSystemToastWindow() : GetSubwindow(containerId);
     if (!IsSubwindowExist(subwindow)) {
-        subwindow = Subwindow::CreateSubwindow(containerId);
-        subwindow->SetIsSystemTopMost(isSystemTopMost);
-        subwindow->SetAboveApps(showMode == NG::ToastShowMode::TOP_MOST);
-        subwindow->InitContainer();
-        CHECK_NULL_RETURN(subwindow->GetIsRosenWindowCreate(), nullptr);
-        if (isSystemTopMost) {
-            SetSystemToastWindow(subwindow);
-        } else {
-            AddSubwindow(containerId, subwindow);
-        }
+        // subwindow = Subwindow::CreateSubwindow(containerId);
+        // subwindow->SetIsSystemTopMost(isSystemTopMost);
+        // subwindow->SetAboveApps(showMode == NG::ToastShowMode::TOP_MOST);
+        // subwindow->InitContainer();
+        // CHECK_NULL_RETURN(subwindow->GetIsRosenWindowCreate(), nullptr);
+        // if (isSystemTopMost) {
+        //     SetSystemToastWindow(subwindow);
+        // } else {
+        //     AddSubwindow(containerId, subwindow);
+        // }
     }
 
     return subwindow;
@@ -779,15 +779,15 @@ RefPtr<Subwindow> SubwindowManager::GetOrCreateToastWindowNG(
 {
     RefPtr<Subwindow> subwindow = GetToastSubwindow(containerId);
     if (!subwindow) {
-        subwindow = Subwindow::CreateSubwindow(containerId);
-        if (!subwindow) {
-            TAG_LOGE(AceLogTag::ACE_SUB_WINDOW, "create toast subwindow failed");
-            return nullptr;
-        }
-        subwindow->SetToastWindowType(windowType);
-        subwindow->SetMainWindowId(mainWindowId);
-        subwindow->InitContainer();
-        AddToastSubwindow(containerId, subwindow);
+    //     subwindow = Subwindow::CreateSubwindow(containerId);
+    //     if (!subwindow) {
+    //         TAG_LOGE(AceLogTag::ACE_SUB_WINDOW, "create toast subwindow failed");
+    //         return nullptr;
+    //     }
+    //     subwindow->SetToastWindowType(windowType);
+    //     subwindow->SetMainWindowId(mainWindowId);
+    //     subwindow->InitContainer();
+    //     AddToastSubwindow(containerId, subwindow);
     }
     return subwindow;
 }
@@ -837,12 +837,12 @@ void SubwindowManager::ShowDialog(const std::string& title, const std::string& m
     } else {
         auto subwindow = GetSubwindow(containerId);
         if (!IsSubwindowExist(subwindow)) {
-            subwindow = Subwindow::CreateSubwindow(containerId);
-            CHECK_NULL_VOID(subwindow);
-            CHECK_NULL_VOID(subwindow->CheckHostWindowStatus());
-            subwindow->InitContainer();
-            CHECK_NULL_VOID(subwindow->GetIsRosenWindowCreate());
-            AddSubwindow(containerId, subwindow);
+            // subwindow = Subwindow::CreateSubwindow(containerId);
+            // CHECK_NULL_VOID(subwindow);
+            // CHECK_NULL_VOID(subwindow->CheckHostWindowStatus());
+            // subwindow->InitContainer();
+            // CHECK_NULL_VOID(subwindow->GetIsRosenWindowCreate());
+            // AddSubwindow(containerId, subwindow);
         }
         subwindow->ShowDialog(title, message, buttons, autoCancel, std::move(napiCallback), dialogCallbacks);
     }
@@ -869,12 +869,12 @@ void SubwindowManager::ShowDialog(const PromptDialogAttr& dialogAttr, const std:
     } else {
         auto subWindow = GetSubwindow(containerId);
         if (!IsSubwindowExist(subWindow)) {
-            subWindow = Subwindow::CreateSubwindow(containerId);
-            CHECK_NULL_VOID(subWindow);
-            CHECK_NULL_VOID(subWindow->CheckHostWindowStatus());
-            subWindow->InitContainer();
-            CHECK_NULL_VOID(subWindow->GetIsRosenWindowCreate());
-            AddSubwindow(containerId, subWindow);
+            // subWindow = Subwindow::CreateSubwindow(containerId);
+            // CHECK_NULL_VOID(subWindow);
+            // CHECK_NULL_VOID(subWindow->CheckHostWindowStatus());
+            // subWindow->InitContainer();
+            // CHECK_NULL_VOID(subWindow->GetIsRosenWindowCreate());
+            // AddSubwindow(containerId, subWindow);
         }
         subWindow->ShowDialog(dialogAttr, buttons, std::move(napiCallback), dialogCallbacks);
     }
@@ -901,12 +901,12 @@ void SubwindowManager::ShowActionMenu(
     } else {
         auto subwindow = GetSubwindow(containerId);
         if (!IsSubwindowExist(subwindow)) {
-            subwindow = Subwindow::CreateSubwindow(containerId);
-            CHECK_NULL_VOID(subwindow);
-            CHECK_NULL_VOID(subwindow->CheckHostWindowStatus());
-            subwindow->InitContainer();
-            CHECK_NULL_VOID(subwindow->GetIsRosenWindowCreate());
-            AddSubwindow(containerId, subwindow);
+            // subwindow = Subwindow::CreateSubwindow(containerId);
+            // CHECK_NULL_VOID(subwindow);
+            // CHECK_NULL_VOID(subwindow->CheckHostWindowStatus());
+            // subwindow->InitContainer();
+            // CHECK_NULL_VOID(subwindow->GetIsRosenWindowCreate());
+            // AddSubwindow(containerId, subwindow);
         }
         subwindow->ShowActionMenu(title, button, std::move(callback));
     }
@@ -946,12 +946,12 @@ void SubwindowManager::OpenCustomDialog(const PromptDialogAttr& dialogAttr, std:
     } else {
         auto subWindow = GetSubwindow(containerId);
         if (!IsSubwindowExist(subWindow)) {
-            subWindow = Subwindow::CreateSubwindow(containerId);
-            CHECK_NULL_VOID(subWindow);
-            CHECK_NULL_VOID(subWindow->CheckHostWindowStatus());
-            subWindow->InitContainer();
-            CHECK_NULL_VOID(subWindow->GetIsRosenWindowCreate());
-            AddSubwindow(containerId, subWindow);
+        //     subWindow = Subwindow::CreateSubwindow(containerId);
+        //     CHECK_NULL_VOID(subWindow);
+        //     CHECK_NULL_VOID(subWindow->CheckHostWindowStatus());
+        //     subWindow->InitContainer();
+        //     CHECK_NULL_VOID(subWindow->GetIsRosenWindowCreate());
+        //     AddSubwindow(containerId, subWindow);
         }
         subWindow->OpenCustomDialog(tmpPromptAttr, std::move(callback));
     }
@@ -1034,10 +1034,10 @@ bool SubwindowManager::GetShown()
     auto containerId = Container::CurrentId();
     auto subwindow = GetSubwindow(containerId);
     if (!IsSubwindowExist(subwindow)) {
-        subwindow = Subwindow::CreateSubwindow(containerId);
-        subwindow->InitContainer();
-        CHECK_NULL_RETURN(subwindow->GetIsRosenWindowCreate(), subwindow->GetShown());
-        AddSubwindow(containerId, subwindow);
+    //     subwindow = Subwindow::CreateSubwindow(containerId);
+    //     subwindow->InitContainer();
+    //     CHECK_NULL_RETURN(subwindow->GetIsRosenWindowCreate(), subwindow->GetShown());
+    //     AddSubwindow(containerId, subwindow);
     }
     return subwindow->GetShown();
 }

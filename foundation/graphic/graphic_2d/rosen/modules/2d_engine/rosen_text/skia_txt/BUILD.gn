@@ -26,6 +26,7 @@ config("skia_libtxt_config") {
     "-Wno-implicit-fallthrough",
     "-fvisibility-inlines-hidden",
     "-std=c++17",
+    "-Wno-sign-compare",
   ]
 }
 
@@ -52,6 +53,8 @@ template("skia_libtxt") {
       "$graphic_2d_root/rosen/modules/2d_engine/rosen_text/adapter/skia_txt",
       "$graphic_2d_root/rosen/modules/2d_engine/rosen_text/skia_txt",
       "$graphic_2d_root/rosen/modules/2d_engine/rosen_text/skia_txt/txt",
+      "//foundation/graphic/graphic_2d/rosen/modules/utils",
+      "//third_party/skia/src/ports/skia_ohos",
     ]
 
     sources = [
@@ -99,7 +102,7 @@ template("skia_libtxt") {
       }
     }
 
-    defines += [ "OHOS_STANDARD_SYSTEM" ]
+    # defines += [ "OHOS_STANDARD_SYSTEM" ]
     deps = [
       ":skia_paragraph",
       ":skia_shaper",
@@ -117,6 +120,19 @@ template("skia_libtxt") {
   }
 }
 
+# ace_platforms = []
+
+# if (target_os == "ohos") {
+#   ohos_platform = {
+#     name = "ohos"
+#     cross_platform_support = true
+#     config = {
+#       import("//foundation/arkui/ace_engine/adapter/ohos/build/config.gni")
+#     }
+#   }
+
+#   ace_platforms += [ ohos_platform ]
+# }
 foreach(item, ace_platforms) {
   skia_libtxt("skia_libtxt_" + item.name) {
     platform = item.name
@@ -151,6 +167,7 @@ ohos_source_set("skia_paragraph") {
     "$graphic_2d_root/rosen/modules/2d_graphics/src/drawing",
     "$graphic_2d_root/rosen/modules/2d_graphics/src/drawing/engine_adapter",
     "//third_party/skia/modules/skparagraph",
+    "//foundation/graphic/graphic_2d/rosen/modules/utils"
   ]
 
   include_dirs +=
@@ -207,7 +224,7 @@ ohos_source_set("skia_paragraph") {
 
   if (!is_cross_platform) {
     defines += [ "TXT_USE_PARAMETER" ]
-    external_deps += [ "init:libbegetutil" ]
+    external_deps = [ "init:libbegetutil" ]
   }
 }
 

@@ -54,9 +54,9 @@ void ResetTextPickerBackgroundColor(ArkUINodeHandle node)
     CHECK_NULL_VOID(frameNode);
     auto pipeline = frameNode->GetContext();
     CHECK_NULL_VOID(pipeline);
-    auto theme = pipeline->GetTheme<DialogTheme>();
-    CHECK_NULL_VOID(theme);
-    TextPickerModelNG::SetBackgroundColor(frameNode, theme->GetBackgroundColor());
+    // auto theme = pipeline->GetTheme<DialogTheme>();
+    // CHECK_NULL_VOID(theme);
+    // TextPickerModelNG::SetBackgroundColor(frameNode, theme->GetBackgroundColor());
 }
 
 ArkUI_Int32 GetTextPickerCanLoop(ArkUINodeHandle node)

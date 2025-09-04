@@ -572,10 +572,11 @@ void ResetWaterFlowFlingSpeedLimit(ArkUINodeHandle node)
 
 ArkUINodeHandle GetScrollController(ArkUINodeHandle node)
 {
-    auto* frameNode = reinterpret_cast<FrameNode*>(node);
-    CHECK_NULL_RETURN(frameNode, nullptr);
-    auto controller = WaterFlowModelNG::GetOrCreateController(frameNode);
-    return reinterpret_cast<ArkUINodeHandle>(AceType::RawPtr(controller));
+    // auto* frameNode = reinterpret_cast<FrameNode*>(node);
+    // CHECK_NULL_RETURN(frameNode, nullptr);
+    // auto controller = WaterFlowModelNG::GetOrCreateController(frameNode);
+    // return reinterpret_cast<ArkUINodeHandle>(AceType::RawPtr(controller));
+    return nullptr;
 }
 
 void SetWaterFlowScroller(ArkUINodeHandle node, ArkUINodeHandle controller, ArkUINodeHandle proxy)

@@ -49,231 +49,234 @@ namespace OHOS::Ace::NG {
 RosenWindow::RosenWindow(const OHOS::sptr<OHOS::Rosen::Window>& window, RefPtr<TaskExecutor> taskExecutor, int32_t id)
     : rsWindow_(window), taskExecutor_(taskExecutor), id_(id)
 {
-    vsyncCallback_ = std::make_shared<OHOS::Rosen::VsyncCallback>();
-    vsyncCallback_->onCallback = [weakTask = taskExecutor_, id = id_](int64_t timeStampNanos, int64_t frameCount) {
-        auto taskExecutor = weakTask.Upgrade();
-        auto onVsync = [id, timeStampNanos, frameCount] {
-            int64_t ts = GetSysTimestamp();
-            ArkUIPerfMonitor::GetInstance().StartPerf();
-            if (FrameReport::GetInstance().GetEnable()) {
-                FrameReport::GetInstance().FlushBegin();
-            }
-            ContainerScope scope(id);
-            // use container to get window can make sure the window is valid
-            auto container = Container::Current();
-            CHECK_NULL_VOID(container);
-            auto window = container->GetWindow();
-            CHECK_NULL_VOID(window);
-            int64_t refreshPeriod = window->GetVSyncPeriod();
-            window->OnVsync(static_cast<uint64_t>(timeStampNanos), static_cast<uint64_t>(frameCount));
-            ArkUIPerfMonitor::GetInstance().FinishPerf();
-            auto pipeline = container->GetPipelineContext();
-            CHECK_NULL_VOID(pipeline);
-            pipeline->OnIdle(std::min(ts, timeStampNanos) + refreshPeriod);
-            JankFrameReport::GetInstance().JankFrameRecord(timeStampNanos, window->GetWindowName());
-            if (FrameReport::GetInstance().GetEnable()) {
-                FrameReport::GetInstance().FlushEnd();
-            }
-            window->SetLastVsyncEndTimestamp(GetSysTimestamp());
-        };
-        auto uiTaskRunner = SingleTaskExecutor::Make(taskExecutor, TaskExecutor::TaskType::UI);
-        if (uiTaskRunner.IsRunOnCurrentThread()) {
-            onVsync();
-            return;
-        }
-        uiTaskRunner.PostTask([callback = std::move(onVsync)]() { callback(); }, "ArkUIRosenWindowVsync");
-    };
-    rsUIDirector_ = OHOS::Rosen::RSUIDirector::Create();
-    if (window->GetSurfaceNode()) {
-        rsUIDirector_->SetRSSurfaceNode(window->GetSurfaceNode());
-    }
-    rsUIDirector_->SetCacheDir(AceApplicationInfo::GetInstance().GetDataFileDirPath());
-    rsUIDirector_->Init();
-    rsUIDirector_->SetUITaskRunner(
-        [taskExecutor, id](const std::function<void()>& task, uint32_t delay) {
-            ContainerScope scope(id);
-            CHECK_NULL_VOID(taskExecutor);
-            taskExecutor->PostDelayedTask(
-                task, TaskExecutor::TaskType::UI, delay, "ArkUIRosenWindowRenderServiceTask", PriorityType::HIGH);
-        },
-        id);
-    rsUIDirector_->SetRequestVsyncCallback([weak = weak_from_this()]() {
-        auto self = weak.lock();
-        CHECK_NULL_VOID(self);
-        self->RequestFrame();
-    });
+    // vsyncCallback_ = std::make_shared<OHOS::Rosen::VsyncCallback>();
+    // vsyncCallback_->onCallback = [weakTask = taskExecutor_, id = id_](int64_t timeStampNanos, int64_t frameCount) {
+    //     auto taskExecutor = weakTask.Upgrade();
+    //     auto onVsync = [id, timeStampNanos, frameCount] {
+    //         int64_t ts = GetSysTimestamp();
+    //         ArkUIPerfMonitor::GetInstance().StartPerf();
+    //         if (FrameReport::GetInstance().GetEnable()) {
+    //             FrameReport::GetInstance().FlushBegin();
+    //         }
+    //         ContainerScope scope(id);
+    //         // use container to get window can make sure the window is valid
+    //         auto container = Container::Current();
+    //         CHECK_NULL_VOID(container);
+    //         auto window = container->GetWindow();
+    //         CHECK_NULL_VOID(window);
+    //         int64_t refreshPeriod = window->GetVSyncPeriod();
+    //         window->OnVsync(static_cast<uint64_t>(timeStampNanos), static_cast<uint64_t>(frameCount));
+    //         ArkUIPerfMonitor::GetInstance().FinishPerf();
+    //         auto pipeline = container->GetPipelineContext();
+    //         CHECK_NULL_VOID(pipeline);
+    //         pipeline->OnIdle(std::min(ts, timeStampNanos) + refreshPeriod);
+    //         JankFrameReport::GetInstance().JankFrameRecord(timeStampNanos, window->GetWindowName());
+    //         if (FrameReport::GetInstance().GetEnable()) {
+    //             FrameReport::GetInstance().FlushEnd();
+    //         }
+    //         window->SetLastVsyncEndTimestamp(GetSysTimestamp());
+    //     };
+    //     auto uiTaskRunner = SingleTaskExecutor::Make(taskExecutor, TaskExecutor::TaskType::UI);
+    //     if (uiTaskRunner.IsRunOnCurrentThread()) {
+    //         onVsync();
+    //         return;
+    //     }
+    //     uiTaskRunner.PostTask([callback = std::move(onVsync)]() { callback(); }, "ArkUIRosenWindowVsync");
+    // };
+    // rsUIDirector_ = OHOS::Rosen::RSUIDirector::Create();
+    // if (window->GetSurfaceNode()) {
+    //     rsUIDirector_->SetRSSurfaceNode(window->GetSurfaceNode());
+    // }
+    // rsUIDirector_->SetCacheDir(AceApplicationInfo::GetInstance().GetDataFileDirPath());
+    // rsUIDirector_->Init();
+    // rsUIDirector_->SetUITaskRunner(
+    //     [taskExecutor, id](const std::function<void()>& task, uint32_t delay) {
+    //         ContainerScope scope(id);
+    //         CHECK_NULL_VOID(taskExecutor);
+    //         taskExecutor->PostDelayedTask(
+    //             task, TaskExecutor::TaskType::UI, delay, "ArkUIRosenWindowRenderServiceTask", PriorityType::HIGH);
+    //     },
+    //     id);
+    // rsUIDirector_->SetRequestVsyncCallback([weak = weak_from_this()]() {
+    //     auto self = weak.lock();
+    //     CHECK_NULL_VOID(self);
+    //     self->RequestFrame();
+    // });
 }
 
 void RosenWindow::Init()
 {
-    CHECK_NULL_VOID(rsWindow_);
-    auto surfaceNode = rsWindow_->GetSurfaceNode();
-    if (rsUIDirector_ && surfaceNode) {
-        rsUIDirector_->SetRSSurfaceNode(surfaceNode);
-    }
+    // CHECK_NULL_VOID(rsWindow_);
+    // auto surfaceNode = rsWindow_->GetSurfaceNode();
+    // if (rsUIDirector_ && surfaceNode) {
+    //     rsUIDirector_->SetRSSurfaceNode(surfaceNode);
+    // }
 }
 
 void RosenWindow::FlushFrameRate(int32_t rate, int32_t animatorExpectedFrameRate, int32_t rateType)
 {
-    if (!rsWindow_ || rate < 0) {
-        return;
-    }
-    rsWindow_->FlushFrameRate(rate, animatorExpectedFrameRate, rateType);
+    // if (!rsWindow_ || rate < 0) {
+    //     return;
+    // }
+    // rsWindow_->FlushFrameRate(rate, animatorExpectedFrameRate, rateType);
 }
 
 void RosenWindow::SetUiDvsyncSwitch(bool dvsyncSwitch)
 {
-    if (!rsWindow_) {
-        return;
-    }
-    if (dvsyncSwitch) {
-        ACE_SCOPED_TRACE("enable dvsync");
-    } else {
-        ACE_SCOPED_TRACE("disable dvsync");
-    }
-    rsWindow_->SetUiDvsyncSwitch(dvsyncSwitch);
+    // if (!rsWindow_) {
+    //     return;
+    // }
+    // if (dvsyncSwitch) {
+    //     ACE_SCOPED_TRACE("enable dvsync");
+    // } else {
+    //     ACE_SCOPED_TRACE("disable dvsync");
+    // }
+    // rsWindow_->SetUiDvsyncSwitch(dvsyncSwitch);
 }
 
 void RosenWindow::RequestFrame()
 {
-    CHECK_NULL_VOID(onShow_);
-    CHECK_RUN_ON(UI);
-    CHECK_NULL_VOID(!isRequestVsync_);
-    auto taskExecutor = taskExecutor_.Upgrade();
-    if (rsWindow_) {
-        isRequestVsync_ = true;
-        if (isFirstRequestVsync_) {
-            isFirstRequestVsync_ = false;
-            LOGI("ArkUI requests first Vsync.");
-        }
-        rsWindow_->RequestVsync(vsyncCallback_);
-        lastRequestVsyncTime_ = static_cast<uint64_t>(GetSysTimestamp());
-#ifdef VSYNC_TIMEOUT_CHECK
-        if (taskExecutor) {
-            auto windowId = rsWindow_->GetWindowId();
-            auto instanceId = Container::CurrentIdSafely();
-            auto task = [windowId, instanceId, timeStamp = lastRequestVsyncTime_]() {
-                LOGE("ArkUI request vsync,but no vsync was received within 3 seconds");
-                EventReport::SendVsyncException(VsyncExcepType::UI_VSYNC_TIMEOUT, windowId, instanceId, timeStamp);
-            };
-            taskExecutor->PostDelayedTaskWithoutTraceId(
-                task, TaskExecutor::TaskType::JS, VSYNC_TASK_DELAY_MILLISECOND, "ArkUIVsyncTimeoutCheck");
-        }
-#endif
-    }
-    if (taskExecutor) {
-        taskExecutor->PostDelayedTask(
-            [id = id_]() {
-                ContainerScope scope(id);
-                auto container = Container::Current();
-                CHECK_NULL_VOID(container);
-                auto pipeline = container->GetPipelineContext();
-                CHECK_NULL_VOID(pipeline);
-                pipeline->OnIdle(0);
-            },
-            TaskExecutor::TaskType::UI, IDLE_TASK_DELAY_MILLISECOND, "ArkUIIdleTask");
-    }
+//     CHECK_NULL_VOID(onShow_);
+//     CHECK_RUN_ON(UI);
+//     CHECK_NULL_VOID(!isRequestVsync_);
+//     auto taskExecutor = taskExecutor_.Upgrade();
+//     if (rsWindow_) {
+//         isRequestVsync_ = true;
+//         if (isFirstRequestVsync_) {
+//             isFirstRequestVsync_ = false;
+//             LOGI("ArkUI requests first Vsync.");
+//         }
+//         rsWindow_->RequestVsync(vsyncCallback_);
+//         lastRequestVsyncTime_ = static_cast<uint64_t>(GetSysTimestamp());
+// #ifdef VSYNC_TIMEOUT_CHECK
+//         if (taskExecutor) {
+//             auto windowId = rsWindow_->GetWindowId();
+//             auto instanceId = Container::CurrentIdSafely();
+//             auto task = [windowId, instanceId, timeStamp = lastRequestVsyncTime_]() {
+//                 LOGE("ArkUI request vsync,but no vsync was received within 3 seconds");
+//                 EventReport::SendVsyncException(VsyncExcepType::UI_VSYNC_TIMEOUT, windowId, instanceId, timeStamp);
+//             };
+//             taskExecutor->PostDelayedTaskWithoutTraceId(
+//                 task, TaskExecutor::TaskType::JS, VSYNC_TASK_DELAY_MILLISECOND, "ArkUIVsyncTimeoutCheck");
+//         }
+// #endif
+//     }
+//     if (taskExecutor) {
+//         taskExecutor->PostDelayedTask(
+//             [id = id_]() {
+//                 ContainerScope scope(id);
+//                 auto container = Container::Current();
+//                 CHECK_NULL_VOID(container);
+//                 auto pipeline = container->GetPipelineContext();
+//                 CHECK_NULL_VOID(pipeline);
+//                 pipeline->OnIdle(0);
+//             },
+//             TaskExecutor::TaskType::UI, IDLE_TASK_DELAY_MILLISECOND, "ArkUIIdleTask");
+//     }
 }
 
 void RosenWindow::OnShow()
 {
-    Window::OnShow();
-    CHECK_NULL_VOID(rsUIDirector_);
-    rsUIDirector_->GoForeground();
+    // Window::OnShow();
+    // CHECK_NULL_VOID(rsUIDirector_);
+    // rsUIDirector_->GoForeground();
 }
 
 void RosenWindow::OnHide()
 {
-    Window::OnHide();
-    CHECK_NULL_VOID(rsUIDirector_);
-    rsUIDirector_->GoBackground();
-    rsUIDirector_->SendMessages();
+    // Window::OnHide();
+    // CHECK_NULL_VOID(rsUIDirector_);
+    // rsUIDirector_->GoBackground();
+    // rsUIDirector_->SendMessages();
 }
 
 void RosenWindow::Destroy()
 {
-    LOG_DESTROY();
-    rsWindow_ = nullptr;
-    vsyncCallback_.reset();
-    rsUIDirector_->Destroy();
-    rsUIDirector_.reset();
-    callbacks_.clear();
+    // LOG_DESTROY();
+    // rsWindow_ = nullptr;
+    // vsyncCallback_.reset();
+    // rsUIDirector_->Destroy();
+    // rsUIDirector_.reset();
+    // callbacks_.clear();
 }
 
 void RosenWindow::SetDrawTextAsBitmap(bool useBitmap)
 {
-    Rosen::RSSystemProperties::SetDrawTextAsBitmap(useBitmap);
+    // Rosen::RSSystemProperties::SetDrawTextAsBitmap(useBitmap);
 }
 
 void RosenWindow::SetRootFrameNode(const RefPtr<NG::FrameNode>& root)
 {
-    LOGI("Rosenwindow set root frame node");
-    CHECK_NULL_VOID(root);
-    auto rosenRenderContext = AceType::DynamicCast<RosenRenderContext>(root->GetRenderContext());
-    CHECK_NULL_VOID(rosenRenderContext);
-    if (rosenRenderContext->GetRSNode()) {
-        CHECK_NULL_VOID(rsUIDirector_);
-        rsUIDirector_->SetRoot(rosenRenderContext->GetRSNode()->GetId());
-    }
+    // LOGI("Rosenwindow set root frame node");
+    // CHECK_NULL_VOID(root);
+    // auto rosenRenderContext = AceType::DynamicCast<RosenRenderContext>(root->GetRenderContext());
+    // CHECK_NULL_VOID(rosenRenderContext);
+    // if (rosenRenderContext->GetRSNode()) {
+    //     CHECK_NULL_VOID(rsUIDirector_);
+    //     rsUIDirector_->SetRoot(rosenRenderContext->GetRSNode()->GetId());
+    // }
 }
 
 void RosenWindow::RecordFrameTime(uint64_t timeStamp, const std::string& name)
 {
-    CHECK_NULL_VOID(rsUIDirector_);
-    rsUIDirector_->SetTimeStamp(timeStamp, name);
+    // CHECK_NULL_VOID(rsUIDirector_);
+    // rsUIDirector_->SetTimeStamp(timeStamp, name);
 }
 
 void RosenWindow::FlushTasks()
 {
-    CHECK_RUN_ON(UI);
-    CHECK_NULL_VOID(rsUIDirector_);
-    rsUIDirector_->SendMessages();
-    JankFrameReport::GetInstance().JsAnimationToRsRecord();
+    // CHECK_RUN_ON(UI);
+    // CHECK_NULL_VOID(rsUIDirector_);
+    // rsUIDirector_->SendMessages();
+    // JankFrameReport::GetInstance().JsAnimationToRsRecord();
 }
 
 float RosenWindow::GetRefreshRate() const
 {
-#ifdef PREVIEW
-    return PREVIEW_REFRESH_RATE;
-#else
-    return ONE_SECOND_IN_NANO / rsWindow_->GetVSyncPeriod();
-#endif
+// #ifdef PREVIEW
+//     return PREVIEW_REFRESH_RATE;
+// #else
+//     return ONE_SECOND_IN_NANO / rsWindow_->GetVSyncPeriod();
+// #endif
+    return 1.0; 
 }
 
 void RosenWindow::SetKeepScreenOn(bool keepScreenOn)
 {
-#ifdef OHOS_PLATFORM
-    if (rsWindow_) {
-        rsWindow_->SetKeepScreenOn(keepScreenOn);
-    } else {
-        LOGE("SetKeepScreenOn Rosenwindow is null");
-    }
-#else
-#endif
+// #ifdef OHOS_PLATFORM
+//     if (rsWindow_) {
+//         rsWindow_->SetKeepScreenOn(keepScreenOn);
+//     } else {
+//         LOGE("SetKeepScreenOn Rosenwindow is null");
+//     }
+// #else
+// #endif
 }
 
 int64_t RosenWindow::GetVSyncPeriod() const
 {
-#ifdef PREVIEW
-    return static_cast<int64_t>(ONE_SECOND_IN_NANO / PREVIEW_REFRESH_RATE);
-#else
-    return rsWindow_->GetVSyncPeriod();
-#endif
+// #ifdef PREVIEW
+//     return static_cast<int64_t>(ONE_SECOND_IN_NANO / PREVIEW_REFRESH_RATE);
+// #else
+//     return rsWindow_->GetVSyncPeriod();
+// #endif
+    return 1;
 }
 
 std::string RosenWindow::GetWindowName() const
 {
-    return rsWindow_->GetWindowName();
+    // return rsWindow_->GetWindowName();
+    return "";
 }
 
 void RosenWindow::OnVsync(uint64_t nanoTimestamp, uint32_t frameCount)
 {
-    Window::OnVsync(nanoTimestamp, frameCount);
-    auto taskExecutor = taskExecutor_.Upgrade();
-#ifdef VSYNC_TIMEOUT_CHECK
-    if (taskExecutor) {
-        taskExecutor->RemoveTask(TaskExecutor::TaskType::JS, "ArkUIVsyncTimeoutCheck");
-    }
-#endif
+//     Window::OnVsync(nanoTimestamp, frameCount);
+//     auto taskExecutor = taskExecutor_.Upgrade();
+// #ifdef VSYNC_TIMEOUT_CHECK
+//     if (taskExecutor) {
+//         taskExecutor->RemoveTask(TaskExecutor::TaskType::JS, "ArkUIVsyncTimeoutCheck");
+//     }
+// #endif
 }
 } // namespace OHOS::Ace::NG

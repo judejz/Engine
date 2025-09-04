@@ -3546,11 +3546,12 @@ TextInputAction TextFieldPattern::GetDefaultTextInputAction() const
 #ifdef WINDOW_SCENE_SUPPORTED
 uint32_t TextFieldPattern::GetSCBSystemWindowId()
 {
-    RefPtr<FrameNode> frameNode = GetHost();
-    CHECK_NULL_RETURN(frameNode, {});
-    auto focusSystemWindowId = WindowSceneHelper::GetFocusSystemWindowId(frameNode);
-    TAG_LOGD(AceLogTag::ACE_KEYBOARD, "TextField Find SCBSystemWindowId End,(%{public}u).", focusSystemWindowId);
-    return focusSystemWindowId;
+    // RefPtr<FrameNode> frameNode = GetHost();
+    // CHECK_NULL_RETURN(frameNode, {});
+    // auto focusSystemWindowId = WindowSceneHelper::GetFocusSystemWindowId(frameNode);
+    // TAG_LOGD(AceLogTag::ACE_KEYBOARD, "TextField Find SCBSystemWindowId End,(%{public}u).", focusSystemWindowId);
+    // return focusSystemWindowId;
+    return 0U;
 }
 #endif
 
@@ -4659,7 +4660,7 @@ void TextFieldPattern::PerformAction(TextInputAction action, bool forceCloseKeyb
         FocusHub::LostFocusToViewRoot();
     }
 #if !defined(PREVIEW) && defined(OHOS_PLATFORM)
-    UiSessionManager::GetInstance().ReportComponentChangeEvent("event", "Textfield.onSubmit");
+    // UiSessionManager::GetInstance().ReportComponentChangeEvent("event", "Textfield.onSubmit");
 #endif
 }
 
@@ -4897,9 +4898,9 @@ void TextFieldPattern::HandleOnDelete(bool backward)
 
 void TextFieldPattern::GetEmojiSubStringRange(int32_t& start, int32_t& end)
 {
-    TextEmojiSubStringRange range = TextEmojiProcessor::CalSubWstringRange(start, end - start, GetWideText(), true);
-    start = range.startIndex;
-    end = range.endIndex;
+    // TextEmojiSubStringRange range = TextEmojiProcessor::CalSubWstringRange(start, end - start, GetWideText(), true);
+    // start = range.startIndex;
+    // end = range.endIndex;
 }
 
 void TextFieldPattern::DeleteBackward(int32_t length)
@@ -6548,44 +6549,44 @@ std::string TextFieldPattern::GetDumpTextValue() const
 
 void TextFieldPattern::DumpViewDataPageNode(RefPtr<ViewDataWrap> viewDataWrap, bool needsRecordData)
 {
-    CHECK_NULL_VOID(viewDataWrap);
-    auto host = GetHost();
-    CHECK_NULL_VOID(host);
-    auto layoutProperty = host->GetLayoutProperty<TextFieldLayoutProperty>();
-    CHECK_NULL_VOID(layoutProperty);
-    auto autoFillTypeAndMetaData = GetAutoFillTypeAndMetaData();
-    auto info = PageNodeInfoWrap::CreatePageNodeInfoWrap();
-    CHECK_NULL_VOID(info);
-    info->SetId(host->GetId());
-    info->SetDepth(host->GetDepth());
-    info->SetAutoFillType(autoFillTypeAndMetaData.autoFillType);
-    info->SetMetadata(autoFillTypeAndMetaData.metadata);
-    info->SetTag(host->GetTag());
-    if (autoFillOtherAccount_) {
-        viewDataWrap->SetOtherAccount(true);
-        info->SetValue(contentController_->GetTextValue());
-        autoFillOtherAccount_ = false;
-    } else {
-        info->SetValue(contentController_->GetTextValue());
-    }
-    if (needsRecordData) {
-        lastAutoFillTextValue_ = contentController_->GetTextValue();
-    }
-    info->SetPlaceholder(GetPlaceHolder());
-    info->SetPasswordRules(layoutProperty->GetPasswordRulesValue(""));
-    info->SetEnableAutoFill(layoutProperty->GetEnableAutoFillValue(true));
-    auto offsetToWindow = host->GetOffsetRelativeToWindow();
-    auto geometryNode = host->GetGeometryNode();
-    CHECK_NULL_VOID(geometryNode);
-    auto pageNodeRect = geometryNode->GetFrameRect();
-    pageNodeRect.SetLeft(offsetToWindow.GetX());
-    pageNodeRect.SetTop(offsetToWindow.GetY());
-    info->SetPageNodeRect(pageNodeRect);
-    info->SetIsFocus(HasFocus());
-    viewDataWrap->AddPageNodeInfoWrap(info);
-    auto pipeline = PipelineContext::GetCurrentContext();
-    CHECK_NULL_VOID(pipeline);
-    viewDataWrap->SetPageRect(pipeline->GetRootRect());
+    // CHECK_NULL_VOID(viewDataWrap);
+    // auto host = GetHost();
+    // CHECK_NULL_VOID(host);
+    // auto layoutProperty = host->GetLayoutProperty<TextFieldLayoutProperty>();
+    // CHECK_NULL_VOID(layoutProperty);
+    // auto autoFillTypeAndMetaData = GetAutoFillTypeAndMetaData();
+    // auto info = PageNodeInfoWrap::CreatePageNodeInfoWrap();
+    // CHECK_NULL_VOID(info);
+    // info->SetId(host->GetId());
+    // info->SetDepth(host->GetDepth());
+    // info->SetAutoFillType(autoFillTypeAndMetaData.autoFillType);
+    // info->SetMetadata(autoFillTypeAndMetaData.metadata);
+    // info->SetTag(host->GetTag());
+    // if (autoFillOtherAccount_) {
+    //     viewDataWrap->SetOtherAccount(true);
+    //     info->SetValue(contentController_->GetTextValue());
+    //     autoFillOtherAccount_ = false;
+    // } else {
+    //     info->SetValue(contentController_->GetTextValue());
+    // }
+    // if (needsRecordData) {
+    //     lastAutoFillTextValue_ = contentController_->GetTextValue();
+    // }
+    // info->SetPlaceholder(GetPlaceHolder());
+    // info->SetPasswordRules(layoutProperty->GetPasswordRulesValue(""));
+    // info->SetEnableAutoFill(layoutProperty->GetEnableAutoFillValue(true));
+    // auto offsetToWindow = host->GetOffsetRelativeToWindow();
+    // auto geometryNode = host->GetGeometryNode();
+    // CHECK_NULL_VOID(geometryNode);
+    // auto pageNodeRect = geometryNode->GetFrameRect();
+    // pageNodeRect.SetLeft(offsetToWindow.GetX());
+    // pageNodeRect.SetTop(offsetToWindow.GetY());
+    // info->SetPageNodeRect(pageNodeRect);
+    // info->SetIsFocus(HasFocus());
+    // viewDataWrap->AddPageNodeInfoWrap(info);
+    // auto pipeline = PipelineContext::GetCurrentContext();
+    // CHECK_NULL_VOID(pipeline);
+    // viewDataWrap->SetPageRect(pipeline->GetRootRect());
 }
 
 void TextFieldPattern::NotifyFillRequestSuccess(
@@ -7856,19 +7857,19 @@ void TextFieldPattern::OnTextGenstureSelectionEnd()
 void TextFieldPattern::ReportEvent()
 {
 #if !defined(PREVIEW) && !defined(ACE_UNITTEST) && defined(OHOS_PLATFORM)
-    if (UiSessionManager::GetInstance().GetSearchEventRegistered()) {
-        auto host = GetHost();
-        CHECK_NULL_VOID(host);
-        auto data = JsonUtil::Create();
-        data->Put("event", "onTextSearch");
-        data->Put("id", host->GetId());
-        data->Put("$type", host->GetTag().data());
-        data->Put("inputType", static_cast<int16_t>(GetKeyboard()));
-        data->Put("text", GetTextValue().data());
-        data->Put("position", host->GetGeometryNode()->GetFrameRect().ToString().data());
-        // report all use textfield component unfocus event,more than just the search box
-        UiSessionManager::GetInstance().ReportSearchEvent(data->ToString());
-    }
+    // if (UiSessionManager::GetInstance().GetSearchEventRegistered()) {
+    //     auto host = GetHost();
+    //     CHECK_NULL_VOID(host);
+    //     auto data = JsonUtil::Create();
+    //     data->Put("event", "onTextSearch");
+    //     data->Put("id", host->GetId());
+    //     data->Put("$type", host->GetTag().data());
+    //     data->Put("inputType", static_cast<int16_t>(GetKeyboard()));
+    //     data->Put("text", GetTextValue().data());
+    //     data->Put("position", host->GetGeometryNode()->GetFrameRect().ToString().data());
+    //     // report all use textfield component unfocus event,more than just the search box
+    //     UiSessionManager::GetInstance().ReportSearchEvent(data->ToString());
+    // }
 #endif
 }
 

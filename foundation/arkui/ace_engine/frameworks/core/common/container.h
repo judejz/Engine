@@ -385,7 +385,8 @@ public:
     static bool IsCurrentUseNewPipeline()
     {
         auto container = Current();
-        return container ? container->useNewPipeline_ : AceForwardCompatibility::IsUseNG();
+        // return container ? container->useNewPipeline_ : AceForwardCompatibility::IsUseNG();
+        return container ? container->useNewPipeline_ : false;
     }
 
     // SetCurrentUsePartialUpdate is called when initial render on a page

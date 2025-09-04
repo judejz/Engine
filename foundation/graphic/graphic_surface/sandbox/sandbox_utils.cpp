@@ -29,7 +29,8 @@ pid_t GetRealPid(void)
 #elif defined(OHOS_LITE) || defined(__APPLE__) || defined(__gnu_linux__)
     return getpid();
 #else
-    return getprocpid();
+    // return getprocpid();
+    return getppid();
 #endif
 }
 } // namespace OHOS

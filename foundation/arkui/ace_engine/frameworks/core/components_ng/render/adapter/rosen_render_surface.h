@@ -191,7 +191,8 @@ public:
         : renderSurface_(renderSurface)
     {}
     virtual ~XComponentSurfaceBufferCallback() = default;
-    void OnFinish(uint64_t uid, const std::vector<uint32_t>& surfaceBufferIds) override;
+    // void OnFinish(uint64_t uid, const std::vector<uint32_t>& surfaceBufferIds) override;
+    void OnFinish(const Rosen::FinishCallbackRet& ret) override;
 
 private:
     WeakPtr<NG::RosenRenderSurface> renderSurface_;

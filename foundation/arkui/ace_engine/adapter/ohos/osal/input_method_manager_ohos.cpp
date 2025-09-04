@@ -64,12 +64,12 @@ void InputMethodManager::OnFocusNodeChange(const RefPtr<NG::FrameNode>& curFocus
 
     curFocusNode_ = curFocusNode;
 #ifdef WINDOW_SCENE_SUPPORTED
-    auto isWindowScene = NG::WindowSceneHelper::IsWindowScene(curFocusNode);
-    if (isWindowScene) {
-        ProcessKeyboardInWindowScene(curFocusNode);
-    } else {
-        ProcessKeyboard(curFocusNode);
-    }
+    // auto isWindowScene = NG::WindowSceneHelper::IsWindowScene(curFocusNode);
+    // if (isWindowScene) {
+    //     ProcessKeyboardInWindowScene(curFocusNode);
+    // } else {
+    //     ProcessKeyboard(curFocusNode);
+    // }
 #else
     CloseKeyboard(curFocusNode);
 #endif
@@ -77,7 +77,8 @@ void InputMethodManager::OnFocusNodeChange(const RefPtr<NG::FrameNode>& curFocus
 
 void InputMethodManager::ProcessKeyboardInWindowScene(const RefPtr<NG::FrameNode>& curFocusNode)
 {
-    if (curFocusNode && NG::WindowSceneHelper::IsFocusWindowSceneCloseKeyboard(curFocusNode)) {
+    // if (curFocusNode && NG::WindowSceneHelper::IsFocusWindowSceneCloseKeyboard(curFocusNode)) {
+    if (curFocusNode) {
         lastKeep_ = true;
     } else {
         lastKeep_ = false;
@@ -86,14 +87,14 @@ void InputMethodManager::ProcessKeyboardInWindowScene(const RefPtr<NG::FrameNode
     if ((windowFocus_.has_value() && windowFocus_.value())) {
         TAG_LOGI(AceLogTag::ACE_KEYBOARD, "SCB Window focus first, ready to hide keyboard.");
         windowFocus_.reset();
-        NG::WindowSceneHelper::IsWindowSceneCloseKeyboard(curFocusNode);
+        // NG::WindowSceneHelper::IsWindowSceneCloseKeyboard(curFocusNode);
         return;
     }
     // In window scene, focus change, need close keyboard.
     auto pattern = curFocusNode->GetPattern();
     if (!pattern->NeedSoftKeyboard()) {
         TAG_LOGI(AceLogTag::ACE_KEYBOARD, "SCB WindowscenePage ready to close keyboard.");
-        NG::WindowSceneHelper::IsCloseKeyboard(curFocusNode);
+        // NG::WindowSceneHelper::IsCloseKeyboard(curFocusNode);
     }
 }
 
@@ -181,23 +182,23 @@ void InputMethodManager::CloseKeyboard()
     textFieldManager->SetNeedToRequestKeyboard(false);
 #if defined(ENABLE_STANDARD_INPUT)
     // If pushpage, close it
-    TAG_LOGI(AceLogTag::ACE_KEYBOARD, "PageChange CloseKeyboard FrameNode notNeedSoftKeyboard.");
-    auto inputMethod = MiscServices::InputMethodController::GetInstance();
-    if (inputMethod) {
-        inputMethod->Close();
-        TAG_LOGI(AceLogTag::ACE_KEYBOARD, "PageChange CloseKeyboard SoftKeyboard Closes Successfully.");
-    }
+    // TAG_LOGI(AceLogTag::ACE_KEYBOARD, "PageChange CloseKeyboard FrameNode notNeedSoftKeyboard.");
+    // auto inputMethod = MiscServices::InputMethodController::GetInstance();
+    // if (inputMethod) {
+    //     inputMethod->Close();
+    //     TAG_LOGI(AceLogTag::ACE_KEYBOARD, "PageChange CloseKeyboard SoftKeyboard Closes Successfully.");
+    // }
 #endif
 }
 
 void InputMethodManager::CloseKeyboardInPipelineDestroy()
 {
-    TAG_LOGI(AceLogTag::ACE_KEYBOARD, "Pipeline Destroyed, Ready to close SoftKeyboard.");
-    auto inputMethod = MiscServices::InputMethodController::GetInstance();
-    if (inputMethod) {
-        inputMethod->Close();
-        TAG_LOGI(AceLogTag::ACE_KEYBOARD, "Pipelinne Destroyed, Close SoftKeyboard Successfully.");
-    }
+    // TAG_LOGI(AceLogTag::ACE_KEYBOARD, "Pipeline Destroyed, Ready to close SoftKeyboard.");
+    // auto inputMethod = MiscServices::InputMethodController::GetInstance();
+    // if (inputMethod) {
+    //     inputMethod->Close();
+    //     TAG_LOGI(AceLogTag::ACE_KEYBOARD, "Pipelinne Destroyed, Close SoftKeyboard Successfully.");
+    // }
 }
 
 void InputMethodManager::CloseKeyboard(const RefPtr<NG::FrameNode>& focusNode)
@@ -220,13 +221,13 @@ void InputMethodManager::HideKeyboardAcrossProcesses()
 {
 #if defined(ENABLE_STANDARD_INPUT)
     // If Nav, close it
-    TAG_LOGI(AceLogTag::ACE_KEYBOARD, "Nav CloseKeyboard FrameNode notNeedSoftKeyboard.");
-    auto inputMethod = MiscServices::InputMethodController::GetInstance();
-    if (inputMethod) {
-        inputMethod->RequestHideInput();
-        inputMethod->Close();
-        TAG_LOGI(AceLogTag::ACE_KEYBOARD, "Nav CloseKeyboard SoftKeyboard Closes Successfully.");
-    }
+    // TAG_LOGI(AceLogTag::ACE_KEYBOARD, "Nav CloseKeyboard FrameNode notNeedSoftKeyboard.");
+    // auto inputMethod = MiscServices::InputMethodController::GetInstance();
+    // if (inputMethod) {
+    //     inputMethod->RequestHideInput();
+    //     inputMethod->Close();
+    //     TAG_LOGI(AceLogTag::ACE_KEYBOARD, "Nav CloseKeyboard SoftKeyboard Closes Successfully.");
+    // }
 #endif
 }
 

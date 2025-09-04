@@ -516,10 +516,10 @@ void ImageModelNG::InitImage(FrameNode* frameNode, std::string& src)
 void ImageModelNG::SetPixelMap(FrameNode* frameNode, void* drawableDescriptor)
 {
 #ifndef ACE_UNITTEST
-    CHECK_NULL_VOID(drawableDescriptor);
-    RefPtr<PixelMap> pixelMapPtr = PixelMap::GetFromDrawable(drawableDescriptor);
-    auto srcInfo = CreateSourceInfo("", pixelMapPtr, "", "");
-    ACE_UPDATE_NODE_LAYOUT_PROPERTY(ImageLayoutProperty, ImageSourceInfo, srcInfo, frameNode);
+    // CHECK_NULL_VOID(drawableDescriptor);
+    // RefPtr<PixelMap> pixelMapPtr = PixelMap::GetFromDrawable(drawableDescriptor);
+    // auto srcInfo = CreateSourceInfo("", pixelMapPtr, "", "");
+    // ACE_UPDATE_NODE_LAYOUT_PROPERTY(ImageLayoutProperty, ImageSourceInfo, srcInfo, frameNode);
 #endif
 }
 
@@ -530,9 +530,9 @@ void ImageModelNG::SetPixelMapArray(FrameNode* frameNode, void* animatedDrawable
     std::vector<RefPtr<PixelMap>> pixelMaps;
     int32_t duration = -1;
     int32_t iterations = 1;
-    if (!PixelMap::GetPxielMapListFromAnimatedDrawable(animatedDrawableDescriptor, pixelMaps, duration, iterations)) {
-        return;
-    }
+    // if (!PixelMap::GetPxielMapListFromAnimatedDrawable(animatedDrawableDescriptor, pixelMaps, duration, iterations)) {
+    //     return;
+    // }
     std::vector<ImageProperties> images;
     for (int32_t i = 0; i < static_cast<int32_t>(pixelMaps.size()); i++) {
         ImageProperties image;
@@ -696,9 +696,9 @@ void ImageModelNG::SetAltPixelMap(FrameNode* frameNode, void* pixelMap)
     CHECK_NULL_VOID(frameNode);
     CHECK_NULL_VOID(pixelMap);
 #ifndef ACE_UNITTEST
-    RefPtr<PixelMap> pixelMapPtr = PixelMap::GetFromDrawable(pixelMap);
-    auto srcInfo = CreateSourceInfo("", pixelMapPtr, "", "");
-    ACE_UPDATE_NODE_LAYOUT_PROPERTY(ImageLayoutProperty, Alt, srcInfo, frameNode);
+    // RefPtr<PixelMap> pixelMapPtr = PixelMap::GetFromDrawable(pixelMap);
+    // auto srcInfo = CreateSourceInfo("", pixelMapPtr, "", "");
+    // ACE_UPDATE_NODE_LAYOUT_PROPERTY(ImageLayoutProperty, Alt, srcInfo, frameNode);
 #endif
 }
 

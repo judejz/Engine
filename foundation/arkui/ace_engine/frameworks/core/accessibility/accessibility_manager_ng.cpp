@@ -25,10 +25,10 @@
 namespace OHOS::Ace::NG {
 void AccessibilityManagerNG::HandleAccessibilityHoverEvent(const RefPtr<FrameNode>& root, const MouseEvent& event)
 {
-    if (root == nullptr || !AceApplicationInfo::GetInstance().IsAccessibilityEnabled() ||
-        event.sourceType != SourceType::MOUSE) {
-        return;
-    }
+    // if (root == nullptr || !AceApplicationInfo::GetInstance().IsAccessibilityEnabled() ||
+    //     event.sourceType != SourceType::MOUSE) {
+    //     return;
+    // }
     AccessibilityHoverEventType type = AccessibilityHoverEventType::MOVE;
     switch (event.action) {
         case MouseAction::WINDOW_ENTER:
@@ -49,10 +49,10 @@ void AccessibilityManagerNG::HandleAccessibilityHoverEvent(const RefPtr<FrameNod
 
 void AccessibilityManagerNG::HandleAccessibilityHoverEvent(const RefPtr<FrameNode>& root, const TouchEvent& event)
 {
-    if (root == nullptr || !AceApplicationInfo::GetInstance().IsAccessibilityEnabled() ||
-        event.sourceType == SourceType::MOUSE) {
-        return;
-    }
+    // if (root == nullptr || !AceApplicationInfo::GetInstance().IsAccessibilityEnabled() ||
+    //     event.sourceType == SourceType::MOUSE) {
+    //     return;
+    // }
     AccessibilityHoverEventType type = AccessibilityHoverEventType::MOVE;
     switch (event.type) {
         case TouchType::HOVER_ENTER:
@@ -80,10 +80,10 @@ void AccessibilityManagerNG::HandleAccessibilityHoverEvent(const RefPtr<FrameNod
 void AccessibilityManagerNG::HandleAccessibilityHoverEvent(
     const RefPtr<FrameNode>& root, float pointX, float pointY, int32_t sourceType, int32_t eventType, int64_t timeMs)
 {
-    if (root == nullptr || !AceApplicationInfo::GetInstance().IsAccessibilityEnabled() || eventType < 0 ||
-        eventType >= static_cast<int32_t>(AccessibilityHoverEventType::Count)) {
-        return;
-    }
+    // if (root == nullptr || !AceApplicationInfo::GetInstance().IsAccessibilityEnabled() || eventType < 0 ||
+    //     eventType >= static_cast<int32_t>(AccessibilityHoverEventType::Count)) {
+    //     return;
+    // }
     PointF point(pointX, pointY);
     TimeStamp time((std::chrono::milliseconds(timeMs)));
     HandleAccessibilityHoverEventInner(

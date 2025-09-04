@@ -288,9 +288,9 @@ double PipelineBase::ConvertPxToVp(const Dimension& dimension) const
 
 void PipelineBase::UpdateFontWeightScale()
 {
-    if (fontManager_) {
-        fontManager_->UpdateFontWeightScale();
-    }
+    // if (fontManager_) {
+    //     fontManager_->UpdateFontWeightScale();
+    // }
 }
 
 void PipelineBase::SetTextFieldManager(const RefPtr<ManagerInterface>& manager)
@@ -301,31 +301,31 @@ void PipelineBase::SetTextFieldManager(const RefPtr<ManagerInterface>& manager)
 void PipelineBase::RegisterFont(const std::string& familyName, const std::string& familySrc,
     const std::string& bundleName, const std::string& moduleName)
 {
-    if (fontManager_) {
-        fontManager_->RegisterFont(familyName, familySrc, AceType::Claim(this), bundleName, moduleName);
-    }
+    // if (fontManager_) {
+    //     fontManager_->RegisterFont(familyName, familySrc, AceType::Claim(this), bundleName, moduleName);
+    // }
 }
 
 void PipelineBase::GetSystemFontList(std::vector<std::string>& fontList)
 {
-    if (fontManager_) {
-        fontManager_->GetSystemFontList(fontList);
-    }
+    // if (fontManager_) {
+    //     fontManager_->GetSystemFontList(fontList);
+    // }
 }
 
 bool PipelineBase::GetSystemFont(const std::string& fontName, FontInfo& fontInfo)
 {
-    if (fontManager_) {
-        return fontManager_->GetSystemFont(fontName, fontInfo);
-    }
+    // if (fontManager_) {
+    //     return fontManager_->GetSystemFont(fontName, fontInfo);
+    // }
     return false;
 }
 
 void PipelineBase::GetUIFontConfig(FontConfigJsonInfo& fontConfigJsonInfo)
 {
-    if (fontManager_) {
-        fontManager_->GetUIFontConfig(fontConfigJsonInfo);
-    }
+    // if (fontManager_) {
+    //     fontManager_->GetUIFontConfig(fontConfigJsonInfo);
+    // }
 }
 
 void PipelineBase::HyperlinkStartAbility(const std::string& address) const
@@ -554,7 +554,7 @@ bool PipelineBase::Animate(const AnimationOption& option, const RefPtr<Curve>& c
         return false;
     }
 
-    OpenImplicitAnimation(option, curve, finishCallback);
+    // OpenImplicitAnimation(option, curve, finishCallback);
     propertyCallback();
     return CloseImplicitAnimation();
 }
@@ -646,22 +646,23 @@ void PipelineBase::StartImplicitAnimation(
     const AnimationOption& option, const RefPtr<Curve>& curve, const std::function<void()>& finishCallback)
 {
 #ifdef ENABLE_ROSEN_BACKEND
-    auto wrapFinishCallback = GetWrappedAnimationCallback(finishCallback);
-    if (IsFormRender()) {
-        SetIsFormAnimation(true);
-        if (!IsFormAnimationFinishCallback()) {
-            SetFormAnimationStartTime(GetMicroTickCount());
-        }
-    }
-    AnimationUtils::OpenImplicitAnimation(option, curve, wrapFinishCallback);
+    // auto wrapFinishCallback = GetWrappedAnimationCallback(finishCallback);
+    // if (IsFormRender()) {
+    //     SetIsFormAnimation(true);
+    //     if (!IsFormAnimationFinishCallback()) {
+    //         SetFormAnimationStartTime(GetMicroTickCount());
+    //     }
+    // }
+    // AnimationUtils::OpenImplicitAnimation(option, curve, wrapFinishCallback);
 #endif
 }
 
 bool PipelineBase::CloseImplicitAnimation()
 {
 #ifdef ENABLE_ROSEN_BACKEND
-    PrepareCloseImplicitAnimation();
-    return AnimationUtils::CloseImplicitAnimation();
+    // PrepareCloseImplicitAnimation();
+    // return AnimationUtils::CloseImplicitAnimation();
+    return false;
 #else
     return false;
 #endif

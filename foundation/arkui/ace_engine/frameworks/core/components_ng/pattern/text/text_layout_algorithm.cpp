@@ -476,8 +476,8 @@ bool TextLayoutAlgorithm::UpdateSingleParagraph(LayoutWrapper* layoutWrapper, Pa
             StringUtils::TransformStrCase(value, static_cast<int32_t>(textStyle.GetTextCase()));
             std::u16string result = StringUtils::Str8ToStr16(value);
             if (result.length() == 0 && value.length() != 0) {
-                value = TextEmojiProcessor::ConvertU8stringUnpairedSurrogates(value);
-                result = StringUtils::Str8ToStr16(value);
+                // value = TextEmojiProcessor::ConvertU8stringUnpairedSurrogates(value);
+                // result = StringUtils::Str8ToStr16(value);
             }
             paragraph->AddText(result);
         }

@@ -93,7 +93,7 @@ string GetCurrentProcFullFileName()
     char procFile[PATH_MAX + 1] = {0};
     int ret = readlink("/proc/self/exe", procFile, PATH_MAX);
     if (ret < 0 || ret > PATH_MAX) {
-        UTILS_LOGD("Get proc name failed, ret is: %{public}d!", ret);
+        // UTILS_LOGD("Get proc name failed, ret is: %{public}d!", ret);
         return string();
     }
     procFile[ret] = '\0';
@@ -154,7 +154,7 @@ void GetDirFiles(const string& path, vector<string>& files)
 {
     DIR *dir = opendir(path.c_str());
     if (dir == nullptr) {
-        UTILS_LOGD("Failed to open root dir: %{public}s: %{public}s ", path.c_str(), strerror(errno));
+        // UTILS_LOGD("Failed to open root dir: %{public}s: %{public}s ", path.c_str(), strerror(errno));
         return;
     }
 
@@ -181,18 +181,18 @@ void GetDirFiles(const string& path, vector<string>& files)
         if (ptr->d_type == DT_DIR) {
             int currentFd = dirfd(topNode);
             if (currentFd < 0) {
-                UTILS_LOGD("Failed to get dirfd, fd: %{public}d: %{public}s ", currentFd, strerror(errno));
+                // UTILS_LOGD("Failed to get dirfd, fd: %{public}d: %{public}s ", currentFd, strerror(errno));
                 continue;
             }
             int subFd = openat(currentFd, name.c_str(), O_RDONLY | O_DIRECTORY | O_NOFOLLOW | O_CLOEXEC);
             if (subFd < 0) {
-                UTILS_LOGD("Failed in subFd openat: %{public}s ", name.c_str());
+                // UTILS_LOGD("Failed in subFd openat: %{public}s ", name.c_str());
                 continue;
             }
             DIR *subDir = fdopendir(subFd);
             if (subDir == nullptr) {
                 close(subFd);
-                UTILS_LOGD("Failed in fdopendir: %{public}s", strerror(errno));
+                // UTILS_LOGD("Failed in fdopendir: %{public}s", strerror(errno));
                 continue;
             }
             traverseStack.push(subDir);
@@ -303,7 +303,7 @@ bool ForceRemoveDirectory(const string& path)
         }
     }
     if (!ret) {
-        UTILS_LOGD("Failed to remove some subfile under path: %{public}s", path.c_str());
+        // UTILS_LOGD("Failed to remove some subfile under path: %{public}s", path.c_str());
     }
     while (!removeStack.empty()) {
         DirectoryNode node = removeStack.top();
@@ -395,7 +395,7 @@ bool ChangeModeDirectory(const string& path, const mode_t& mode)
         } else {
             if (access(subPath.c_str(), F_OK) == 0) {
                 if (!ChangeMode(subPath, mode)) {
-                    UTILS_LOGD("Failed to exec ChangeMode");
+                    // UTILS_LOGD("Failed to exec ChangeMode");
                     closedir(dir);
                     return false;
                 }
@@ -406,7 +406,7 @@ bool ChangeModeDirectory(const string& path, const mode_t& mode)
     string currentPath = ExcludeTrailingPathDelimiter(path);
     if (access(currentPath.c_str(), F_OK) == 0) {
         if (!ChangeMode(currentPath, mode)) {
-            UTILS_LOGD("Failed to exec ChangeMode");
+            // UTILS_LOGD("Failed to exec ChangeMode");
             return false;
         }
     }
@@ -416,12 +416,12 @@ bool ChangeModeDirectory(const string& path, const mode_t& mode)
 bool PathToRealPath(const string& path, string& realPath)
 {
     if (path.empty()) {
-        UTILS_LOGD("path is empty!");
+        // UTILS_LOGD("path is empty!");
         return false;
     }
 
     if ((path.length() >= PATH_MAX)) {
-        UTILS_LOGD("path len is error, the len is: [%{public}zu]", path.length());
+        // UTILS_LOGD("path len is error, the len is: [%{public}zu]", path.length());
         return false;
     }
 

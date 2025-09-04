@@ -63,7 +63,7 @@ ohos_source_set("native_drawabledescriptor_static") {
     "//third_party/node/deps/openssl/openssl/include/openssl",
     "//foundation/appframework/ability/ability_runtime/cross_platform/interfaces/inner_api/bundle",
     "//foundation/appframework/ability/ability_runtime/cross_platform/frameworks/native/base/bundle_parser/include",
-    "//foundation/appframework/ability/ability_runtime/cross_platform/interfaces/inner_api/hilog",
+    # "//foundation/appframework/ability/ability_runtime/cross_platform/interfaces/inner_api/hilog",
     "//third_party/json/single_include",
     "//foundation/appframework/ability/ability_runtime/cross_platform/interfaces/inner_api/app_manager",
     "//foundation/multimedia/image_framework/interfaces/innerkits/include",
@@ -72,17 +72,63 @@ ohos_source_set("native_drawabledescriptor_static") {
     "//foundation/arkui/ace_engine/frameworks/core/components_ng/image_provider/adapter/rosen",
     "//foundation/arkui/ace_engine/frameworks/core/interfaces/native/svg",
     "//foundation/appframework/ability/ability_runtime/cross_platform/interfaces/kits/native/appkit",
+    "//foundation/multimedia/image_framework/frameworks/innerkitsimpl/stream/include",
+    "//foundation/multimedia/image_framework/plugins/manager/include",
+    "//foundation/multimedia/image_framework/frameworks/innerkitsimpl/common/include",
+    "//foundation/multimedia/image_framework/frameworks/innerkitsimpl/receiver/include",
+    "//foundation/multimedia/image_framework/frameworks/innerkitsimpl/creator/include",
+    "//foundation/multimedia/image_framework/frameworks/innerkitsimpl/pixelconverter/include",
+    "//foundation/multimedia/image_framework/frameworks/innerkitsimpl/converter/include",
+    "//foundation/multimedia/image_framework/frameworks/innerkitsimpl/codec/include",
+    "//foundation/multimedia/image_framework/frameworks/innerkitsimpl/common/include",
+    "//foundation/multimedia/image_framework/frameworks/innerkitsimpl/stream/include",
+    "//foundation/multimedia/image_framework/frameworks/innerkitsimpl/utils/include",
+    "//foundation/multimedia/image_framework/plugins/manager/include",
+    "//foundation/multimedia/image_framework/plugins/manager/include/image",
+    "//foundation/multimedia/image_framework/interfaces/innerkits/include",
+    "//foundation/multimedia/image_framework/interfaces/kits/native/include",
+    "//foundation/graphic/graphic_2d/rosen/modules/platform/ipc_core",
+    "//foundation/multimedia/image_framework/frameworks/innerkitsimpl/converter/include",
+    "//utils/hiviewdfx/hitrace/interfaces/native/innerkits/include/hitrace_meter",
+    "//third_party/libexif",
   ]
 
   sources = [
     "drawable_descriptor.cpp",
     "image_converter.cpp",
+    # "//foundation/multimedia/image_framework/frameworks/innerkitsimpl/codec/src/image_packer.cpp",
+    # "//foundation/multimedia/image_framework/frameworks/innerkitsimpl/codec/src/image_packer_ex.cpp",
+    # "//foundation/multimedia/image_framework/frameworks/innerkitsimpl/codec/src/image_source.cpp",
+    # "//foundation/multimedia/image_framework/frameworks/innerkitsimpl/common/src/incremental_pixel_map.cpp",
+    # "//foundation/multimedia/image_framework/frameworks/innerkitsimpl/common/src/pixel_map.cpp",
+    # "//foundation/multimedia/image_framework/frameworks/innerkitsimpl/common/src/pixel_map_parcel.cpp",
+    # "//foundation/multimedia/image_framework/frameworks/innerkitsimpl/converter/src/basic_transformer.cpp",
+    # "//foundation/multimedia/image_framework/frameworks/innerkitsimpl/converter/src/matrix.cpp",
+    # "//foundation/multimedia/image_framework/frameworks/innerkitsimpl/converter/src/pixel_convert.cpp",
+    # "//foundation/multimedia/image_framework/frameworks/innerkitsimpl/converter/src/post_proc.cpp",
+    # "//foundation/multimedia/image_framework/frameworks/innerkitsimpl/converter/src/scan_line_filter.cpp",
+    # "//foundation/multimedia/image_framework/frameworks/innerkitsimpl/creator/src/image_creator.cpp",
+    # "//foundation/multimedia/image_framework/frameworks/innerkitsimpl/creator/src/image_creator_manager.cpp",
+    # "//foundation/multimedia/image_framework/frameworks/innerkitsimpl/receiver/src/image_receiver.cpp",
+    # "//foundation/multimedia/image_framework/frameworks/innerkitsimpl/receiver/src/image_receiver_manager.cpp",
+    # "//foundation/multimedia/image_framework/frameworks/innerkitsimpl/stream/src/buffer_packer_stream.cpp",
+    # "//foundation/multimedia/image_framework/frameworks/innerkitsimpl/stream/src/buffer_source_stream.cpp",
+    # "//foundation/multimedia/image_framework/frameworks/innerkitsimpl/stream/src/file_packer_stream.cpp",
+    # "//foundation/multimedia/image_framework/frameworks/innerkitsimpl/stream/src/file_source_stream.cpp",
+    # "//foundation/multimedia/image_framework/frameworks/innerkitsimpl/stream/src/incremental_source_stream.cpp",
+    # "//foundation/multimedia/image_framework/frameworks/innerkitsimpl/stream/src/istream_source_stream.cpp",
+    # "//foundation/multimedia/image_framework/frameworks/innerkitsimpl/stream/src/ostream_packer_stream.cpp",
   ]
+  deps = [
+    # "//foundation/multimedia/image_framework/interfaces/innerkits:image_source",
+  ]
+
+  defines = []
   if (use_clang_android) {
-    defines = image_decode_android_defines
+    defines += image_decode_android_defines
   }
   if (use_clang_ios) {
-    defines = image_decode_ios_defines
+    defines += image_decode_ios_defines
   }
   if (ace_enable_gpu) {
     defines += [ "ACE_ENABLE_GPU" ]

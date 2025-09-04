@@ -169,10 +169,10 @@ void PanRecognizer::UpdateTouchPointInVelocityTracker(const TouchEvent& event, b
     TouchEvent transformEvent = event;
     auto container = Container::Current();
     if (container && container->IsUIExtensionWindow()) {
-        auto historyEvent = Platform::GetTouchEventOriginOffset(end ? lastTouchEvent_ : event);
-        windowPoint.SetX(historyEvent.GetX());
-        windowPoint.SetY(historyEvent.GetY());
-        transformEvent.time = Platform::GetTouchEventOriginTimeStamp(end ? lastTouchEvent_ : event);
+        // auto historyEvent = Platform::GetTouchEventOriginOffset(end ? lastTouchEvent_ : event);
+        // windowPoint.SetX(historyEvent.GetX());
+        // windowPoint.SetY(historyEvent.GetY());
+        // transformEvent.time = Platform::GetTouchEventOriginTimeStamp(end ? lastTouchEvent_ : event);
     }
     NGGestureRecognizer::Transform(windowPoint, GetAttachedNode(), false, isPostEventResult_, event.postEventNodeId);
 

@@ -29,7 +29,7 @@
 #ifdef RES_BASE_SCHED_ENABLE
 #include "qos.h"
 #endif
-
+#include "../../../platform/eventhandler/event_handler.h"
 namespace OHOS::Rosen {
 RSBackgroundThread& RSBackgroundThread::Instance()
 {

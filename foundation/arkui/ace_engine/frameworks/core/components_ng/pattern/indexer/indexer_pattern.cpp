@@ -861,7 +861,7 @@ void IndexerPattern::ApplyIndexChanged(
     if (selectChanged) {
         ShowBubble(fromTouchUp);
         if (enableHapticFeedback_ && selectedChangedForHaptic_ && !fromTouchUp) {
-            VibratorImpl::StartVibraFeedback();
+            // VibratorImpl::StartVibraFeedback();
         }
     }
 }
@@ -1600,7 +1600,7 @@ void IndexerPattern::OnListItemClick(int32_t index)
     if (onPopupSelected) {
         onPopupSelected(index);
 #if !defined(PREVIEW) && !defined(ACE_UNITTEST) && defined(OHOS_PLATFORM)
-        UiSessionManager::GetInstance().ReportComponentChangeEvent("event", "onPopupSelected");
+        // UiSessionManager::GetInstance().ReportComponentChangeEvent("event", "onPopupSelected");
 #endif
     }
     ChangeListItemsSelectedStyle(index);

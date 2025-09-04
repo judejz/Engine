@@ -13,14 +13,13 @@
  * limitations under the License.
  */
 
+#include "core/pipeline_ng/pipeline_context.h"
 #include "core/common/ai/data_detector_adapter.h"
-
 #include "iremote_object.h"
 
-#include "adapter/ohos/entrance/ace_container.h"
+// #include "adapter/ohos/entrance/ace_container.h"
 #include "base/log/log_wrapper.h"
 #include "core/common/ai/data_detector_mgr.h"
-#include "core/pipeline_ng/pipeline_context.h"
 
 namespace OHOS::Ace {
 
@@ -41,7 +40,7 @@ const std::unordered_map<std::string, TextDataDetectType> TEXT_DETECT_MAP_REVERS
 
 void DataDetectorAdapter::GetAIEntityMenu()
 {
-    auto context = PipelineContext::GetCurrentContextSafely();
+    auto context = NG::PipelineContext::GetCurrentContextSafely();
     CHECK_NULL_VOID(context);
     auto uiTaskExecutor = SingleTaskExecutor::Make(context->GetTaskExecutor(), TaskExecutor::TaskType::UI);
     uiTaskExecutor.PostTask(
@@ -110,11 +109,12 @@ void DataDetectorAdapter::OnClickAIMenuOption(const AISpan& aiSpan,
     }
     Container::UpdateCurrent(mainContainerId_);
 
-    auto runtimeContext = Platform::AceContainer::GetRuntimeContext(pipeline->GetInstanceId());
-    CHECK_NULL_VOID(runtimeContext);
-    auto token = runtimeContext->GetToken();
-    auto bundleName = runtimeContext->GetBundleName();
-
+    // auto runtimeContext = Platform::AceContainer::GetRuntimeContext(pipeline->GetInstanceId());
+    // CHECK_NULL_VOID(runtimeContext);
+    // auto token = runtimeContext->GetToken();
+    // auto bundleName = runtimeContext->GetBundleName();
+    sptr<IRemoteObject> token = nullptr;
+    std::string bundleName = "";
     hasClickedMenuOption_ = true;
     if (onClickMenu_ && std::holds_alternative<std::function<std::string()>>(menuOption.second)) {
         onClickMenu_(std::get<std::function<std::string()>>(menuOption.second)());
@@ -170,14 +170,14 @@ void DataDetectorAdapter::SetTextDetectTypes(const std::string& types)
 bool DataDetectorAdapter::ParseOriText(const std::unique_ptr<JsonValue>& entityJson, std::string& text)
 {
     TAG_LOGI(AceLogTag::ACE_TEXT, "Parse origine text entry");
-    auto runtimeContext = Platform::AceContainer::GetRuntimeContext(Container::CurrentId());
-    CHECK_NULL_RETURN(runtimeContext, false);
-    if (runtimeContext->GetBundleName() != entityJson->GetString("bundleName")) {
-        TAG_LOGW(AceLogTag::ACE_TEXT,
-            "Wrong bundleName, the context bundleName is: %{public}s, but your bundleName is: %{public}s",
-            runtimeContext->GetBundleName().c_str(), entityJson->GetString("bundleName").c_str());
-        return false;
-    }
+    // auto runtimeContext = Platform::AceContainer::GetRuntimeContext(Container::CurrentId());
+    // CHECK_NULL_RETURN(runtimeContext, false);
+    // if (runtimeContext->GetBundleName() != entityJson->GetString("bundleName")) {
+    //     TAG_LOGW(AceLogTag::ACE_TEXT,
+    //         "Wrong bundleName, the context bundleName is: %{public}s, but your bundleName is: %{public}s",
+    //         runtimeContext->GetBundleName().c_str(), entityJson->GetString("bundleName").c_str());
+    //     return false;
+    // }
     auto aiSpanArray = entityJson->GetValue("entity");
     if (aiSpanArray->IsNull() || !aiSpanArray->IsArray()) {
         TAG_LOGW(AceLogTag::ACE_TEXT, "Wrong AI entity");
@@ -210,7 +210,7 @@ void DataDetectorAdapter::InitTextDetect(int32_t startPos, std::string detectTex
     info.text = detectText;
     info.module = textDetectTypes_;
 
-    auto context = PipelineContext::GetCurrentContextSafely();
+    auto context = NG::PipelineContext::GetCurrentContextSafely();
     CHECK_NULL_VOID(context);
     int32_t instanceID = context->GetInstanceId();
     auto textFunc = [weak = WeakClaim(this), instanceID, startPos, info](const TextDataDetectResult result) {
@@ -403,7 +403,7 @@ void DataDetectorAdapter::StartAITask()
     typeChanged_ = false;
     lastTextForAI_ = textForAI_;
     startDetectorTimeStamp_ = std::chrono::high_resolution_clock::now();
-    auto context = PipelineContext::GetCurrentContextSafely();
+    auto context = NG::PipelineContext::GetCurrentContextSafely();
     CHECK_NULL_VOID(context);
     auto taskExecutor = context->GetTaskExecutor();
     CHECK_NULL_VOID(taskExecutor);

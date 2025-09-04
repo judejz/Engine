@@ -856,10 +856,11 @@ bool TextPattern::ClickAISpan(const PointF& textOffset, const AISpan& aiSpan)
         if (rect.IsInRegion(textOffset)) {
             dataDetectorAdapter_->hasClickedAISpan_ = true;
             if (leftMousePressed_) {
-                dataDetectorAdapter_->ResponseBestMatchItem(aiSpan);
+                // dataDetectorAdapter_->ResponseBestMatchItem(aiSpan);
                 return true;
             }
-            return ShowAIEntityMenu(aiSpan);
+            // return ShowAIEntityMenu(aiSpan);
+            return true;
         }
     }
     return false;
@@ -935,7 +936,8 @@ bool TextPattern::ShowAIEntityMenu(const AISpan& aiSpan, const CalculateHandleFu
     } else if (mode == TextSelectableMode::UNSELECTABLE) {
         isShowSelectText = false;
     }
-    return dataDetectorAdapter_->ShowAIEntityMenu(aiSpan, aiRect, host, isShowCopy, isShowSelectText);
+    // return dataDetectorAdapter_->ShowAIEntityMenu(aiSpan, aiRect, host, isShowCopy, isShowSelectText);
+    return false;
 }
 
 void TextPattern::HandleDoubleClickEvent(GestureEvent& info)
@@ -1319,11 +1321,11 @@ void TextPattern::HandleSelection(bool isEmojiStart, int32_t end)
     }
     int32_t emojiStartIndex;
     int32_t emojiEndIndex;
-    bool isIndexInEmoji =
-        TextEmojiProcessor::IsIndexInEmoji(end, GetSelectedText(0, lastIndex), emojiStartIndex, emojiEndIndex);
-    if (isIndexInEmoji) {
-        end = isEmojiStart ? emojiStartIndex : emojiEndIndex;
-    }
+    // bool isIndexInEmoji =
+    //     TextEmojiProcessor::IsIndexInEmoji(end, GetSelectedText(0, lastIndex), emojiStartIndex, emojiEndIndex);
+    // if (isIndexInEmoji) {
+    //     end = isEmojiStart ? emojiStartIndex : emojiEndIndex;
+    // }
     HandleSelectionChange(start, end);
     CalculateHandleOffsetAndShowOverlay();
     CloseSelectOverlay(true);

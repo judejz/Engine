@@ -23,14 +23,19 @@ template("pa_backend") {
     configs = [ "$ace_root:ace_config" ]
 
     deps = []
-
+    include_dirs = [
+      "//foundation/distributeddatamgr/relational_store/interfaces/inner_api/rdb/include",
+      "//utils/c_utils/base/include",
+      "//foundation/distributeddatamgr/relational_store/interfaces/inner_api/dataability/include",
+      "//foundation/arkui/ace_engine/adapter/ohos/entrance/pa_engine/engine/common"
+    ]
     external_deps = [
       "ability_base:want",
       "ability_base:zuri",
       "ability_runtime:abilitykit_native",
       "ability_runtime:appkit_native",
       "bundle_framework:appexecfwk_core",
-      "c_utils:utils",
+      # "c_utils:utils",
       "eventhandler:libeventhandler",
       "hilog:libhilog",
       "i18n:intl_util",
@@ -39,6 +44,7 @@ template("pa_backend") {
       "napi:ace_napi",
       "relational_store:native_dataability",
       "relational_store:native_rdb",
+      # "relational_store:native_rdb_static",
       "safwk:system_ability_fwk",
     ]
 

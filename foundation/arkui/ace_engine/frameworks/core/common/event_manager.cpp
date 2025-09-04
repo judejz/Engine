@@ -214,7 +214,7 @@ void EventManager::RecordHitEmptyMessage(
     CHECK_NULL_VOID(container);
     uint32_t windowId = 0;
 #ifdef WINDOW_SCENE_SUPPORTED
-    windowId = static_cast<uint32_t>(NG::WindowSceneHelper::GetWindowIdForWindowScene(frameNode));
+    // windowId = static_cast<uint32_t>(NG::WindowSceneHelper::GetWindowIdForWindowScene(frameNode));
 #endif
     if (windowId == 0) {
         windowId = container->GetWindowId();
@@ -236,7 +236,7 @@ void EventManager::RecordHitEmptyMessage(
     if (frontEnd) {
         hitEmptyMessage->Put("pageInfo", frontEnd->GetCurrentPageUrl().c_str());
     }
-    XcollieInterface::GetInstance().TriggerTimerCount("HIT_EMPTY_WARNING", true, hitEmptyMessage->ToString());
+    // XcollieInterface::GetInstance().TriggerTimerCount("HIT_EMPTY_WARNING", true, hitEmptyMessage->ToString());
 }
 
 void EventManager::LogTouchTestResultRecognizers(const TouchTestResult& result, int32_t touchEventId)
@@ -921,32 +921,32 @@ void EventManager::MouseTest(
     const NG::PointF point { event.x, event.y };
     TouchTestResult testResult;
 
-    if (AceApplicationInfo::GetInstance().GreatOrEqualTargetAPIVersion(PlatformVersion::VERSION_TWELVE)) {
-        if (event.pullAction == MouseAction::PULL_MOVE) {
-            UpdateHoverNode(event, testResult);
-            LogPrintMouseTest();
-            return;
-        } else if ((event.action == MouseAction::MOVE && event.button != MouseButton::NONE_BUTTON)) {
-            testResult = mouseTestResults_[event.GetPointerId(event.id)];
-        } else {
-            ResponseLinkResult responseLinkResult;
-            if (event.action != MouseAction::MOVE) {
-                touchRestrict.touchEvent.isMouseTouchTest = true;
-            }
-            frameNode->TouchTest(
-                point, point, point, touchRestrict, testResult, event.GetPointerId(event.id), responseLinkResult);
-            SetResponseLinkRecognizers(testResult, responseLinkResult);
-            mouseTestResults_[event.GetPointerId(event.id)] = testResult;
-        }
-    } else {
-        ResponseLinkResult responseLinkResult;
-        if (event.action != MouseAction::MOVE) {
-            touchRestrict.touchEvent.isMouseTouchTest = true;
-        }
-        frameNode->TouchTest(
-            point, point, point, touchRestrict, testResult, event.GetPointerId(event.id), responseLinkResult);
-        SetResponseLinkRecognizers(testResult, responseLinkResult);
-    }
+    // if (AceApplicationInfo::GetInstance().GreatOrEqualTargetAPIVersion(PlatformVersion::VERSION_TWELVE)) {
+    //     if (event.pullAction == MouseAction::PULL_MOVE) {
+    //         UpdateHoverNode(event, testResult);
+    //         LogPrintMouseTest();
+    //         return;
+    //     } else if ((event.action == MouseAction::MOVE && event.button != MouseButton::NONE_BUTTON)) {
+    //         testResult = mouseTestResults_[event.GetPointerId(event.id)];
+    //     } else {
+    //         ResponseLinkResult responseLinkResult;
+    //         if (event.action != MouseAction::MOVE) {
+    //             touchRestrict.touchEvent.isMouseTouchTest = true;
+    //         }
+    //         frameNode->TouchTest(
+    //             point, point, point, touchRestrict, testResult, event.GetPointerId(event.id), responseLinkResult);
+    //         SetResponseLinkRecognizers(testResult, responseLinkResult);
+    //         mouseTestResults_[event.GetPointerId(event.id)] = testResult;
+    //     }
+    // } else {
+    //     ResponseLinkResult responseLinkResult;
+    //     if (event.action != MouseAction::MOVE) {
+    //         touchRestrict.touchEvent.isMouseTouchTest = true;
+    //     }
+    //     frameNode->TouchTest(
+    //         point, point, point, touchRestrict, testResult, event.GetPointerId(event.id), responseLinkResult);
+    //     SetResponseLinkRecognizers(testResult, responseLinkResult);
+    // }
     UpdateHoverNode(event, testResult);
     LogPrintMouseTest();
 }

@@ -187,9 +187,9 @@ void RSEffectRenderNode::MarkFilterHasEffectChildren()
         return;
     }
     effectParams->SetHasEffectChildren(ChildHasVisibleEffect());
-    if (!RSProperties::FilterCacheEnabled) {
+    // if (!RSProperties::FilterCacheEnabled) {
         UpdateDirtySlotsAndPendingNodes(RSDrawableSlot::BACKGROUND_FILTER);
-    }
+    // }
 }
 
 bool RSEffectRenderNode::EffectNodeShouldPaint() const

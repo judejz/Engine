@@ -578,10 +578,11 @@ void GestureEventHub::StartDragTaskForWeb()
 
 RefPtr<PixelMap> CreatePixelMapFromString(const std::string& filePath)
 {
-    auto imageSource = ImageSource::Create(filePath);
-    CHECK_NULL_RETURN(imageSource, nullptr);
-    RefPtr<PixelMap> pixelMap = imageSource->CreatePixelMap();
-    return pixelMap;
+    // auto imageSource = ImageSource::Create(filePath);
+    // CHECK_NULL_RETURN(imageSource, nullptr);
+    // RefPtr<PixelMap> pixelMap = imageSource->CreatePixelMap();
+    // return pixelMap;
+    return nullptr;
 }
 
 OffsetF GestureEventHub::GetPixelMapOffset(
@@ -626,14 +627,14 @@ RefPtr<PixelMap> GestureEventHub::GetPreScaledPixelMapIfExist(float targetScale,
         return preScaledPixelMap;
     }
 #if defined(PIXEL_MAP_SUPPORTED)
-    preScaledPixelMap = PixelMap::CopyPixelMap(defaultPixelMap);
-    if (!preScaledPixelMap) {
-        TAG_LOGW(AceLogTag::ACE_DRAG, "duplicate PixelMap failed!");
-        preScaledPixelMap = defaultPixelMap;
-    }
-    if (!NearEqual(targetScale, 1.0f)) {
-        preScaledPixelMap->Scale(targetScale, targetScale, AceAntiAliasingOption::HIGH);
-    }
+    // preScaledPixelMap = PixelMap::CopyPixelMap(defaultPixelMap);
+    // if (!preScaledPixelMap) {
+    //     TAG_LOGW(AceLogTag::ACE_DRAG, "duplicate PixelMap failed!");
+    //     preScaledPixelMap = defaultPixelMap;
+    // }
+    // if (!NearEqual(targetScale, 1.0f)) {
+    //     preScaledPixelMap->Scale(targetScale, targetScale, AceAntiAliasingOption::HIGH);
+    // }
 #endif
     return preScaledPixelMap;
 }
@@ -875,7 +876,8 @@ void GestureEventHub::OnDragStart(const GestureEvent& info, const RefPtr<Pipelin
     }
 
     std::map<std::string, int64_t> summary;
-    ret = UdmfClient::GetInstance()->GetSummary(udKey, summary);
+    // ret = UdmfClient::GetInstance()->GetSummary(udKey, summary);
+    ret = 0;
     if (ret != 0) {
         TAG_LOGI(AceLogTag::ACE_DRAG, "UDMF get summary failed, return value is %{public}d", ret);
     }
@@ -1536,8 +1538,9 @@ bool GestureEventHub::KeyBoardShortCutClick(const KeyEvent& event, const WeakPtr
 
 int32_t GestureEventHub::SetDragData(const RefPtr<UnifiedData>& unifiedData, std::string& udKey)
 {
-    CHECK_NULL_RETURN(unifiedData, -1);
-    return UdmfClient::GetInstance()->SetData(unifiedData, udKey);
+    // CHECK_NULL_RETURN(unifiedData, -1);
+    // return UdmfClient::GetInstance()->SetData(unifiedData, udKey);
+    return 1;
 }
 
 OnDragCallbackCore GestureEventHub::GetDragCallback(const RefPtr<PipelineBase>& context, const WeakPtr<EventHub>& hub)

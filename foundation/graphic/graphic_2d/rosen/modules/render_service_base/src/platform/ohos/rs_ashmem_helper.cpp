@@ -23,7 +23,7 @@
 #include "platform/common/rs_log.h"
 #include "rs_trace.h"
 #include "securec.h"
-#include "sys_binder.h"
+// #include "sys_binder.h"
 #include "sandbox_utils.h"
 
 namespace OHOS {
@@ -181,39 +181,39 @@ void* AshmemAllocator::Realloc(void* data, size_t newSize)
 
 void RSAshmemHelper::CopyFileDescriptor(MessageParcel* ashmemParcel, std::shared_ptr<MessageParcel>& dataParcel)
 {
-    binder_size_t* object = reinterpret_cast<binder_size_t*>(dataParcel->GetObjectOffsets());
-    size_t objectNum = dataParcel->GetOffsetsSize();
-    uintptr_t data = dataParcel->GetData();
-    for (size_t i = 0; i < objectNum; i++) {
-        const flat_binder_object* flat = reinterpret_cast<flat_binder_object*>(data + object[i]);
-        if (flat->hdr.type == BINDER_TYPE_FD) {
-            if (!ashmemParcel->WriteFileDescriptor(flat->handle)) {
-                ROSEN_LOGE("RSAshmemHelper::CopyFileDescriptor failed, fd:%{public}d", flat->handle);
-            }
-        }
-    }
+    // binder_size_t* object = reinterpret_cast<binder_size_t*>(dataParcel->GetObjectOffsets());
+    // size_t objectNum = dataParcel->GetOffsetsSize();
+    // uintptr_t data = dataParcel->GetData();
+    // for (size_t i = 0; i < objectNum; i++) {
+    //     const flat_binder_object* flat = reinterpret_cast<flat_binder_object*>(data + object[i]);
+    //     if (flat->hdr.type == BINDER_TYPE_FD) {
+    //         if (!ashmemParcel->WriteFileDescriptor(flat->handle)) {
+    //             ROSEN_LOGE("RSAshmemHelper::CopyFileDescriptor failed, fd:%{public}d", flat->handle);
+    //         }
+    //     }
+    // }
 }
 
 void RSAshmemHelper::InjectFileDescriptor(std::shared_ptr<MessageParcel>& dataParcel, MessageParcel* ashmemParcel)
 {
-    binder_size_t* object = reinterpret_cast<binder_size_t*>(dataParcel->GetObjectOffsets());
-    size_t objectNum = dataParcel->GetOffsetsSize();
-    uintptr_t data = dataParcel->GetData();
-    for (size_t i = 0; i < objectNum; i++) {
-        if (object[i] + sizeof(flat_binder_object) > dataParcel->GetDataSize()) {
-            ROSEN_LOGW("RSAshmemHelper::InjectFileDescriptor offset invalid");
-            continue;
-        }
-        flat_binder_object* flat = reinterpret_cast<flat_binder_object*>(data + object[i]);
-        if (flat->hdr.type == BINDER_TYPE_FD || flat->hdr.type == BINDER_TYPE_FDR) {
-            int32_t val = ashmemParcel->ReadFileDescriptor();
-            if (val < 0) {
-                ROSEN_LOGW("RSAshmemHelper::InjectFileDescriptor failed, fd:%{public}d", val);
-                continue;
-            }
-            flat->handle = static_cast<uint32_t>(val);
-        }
-    }
+    // binder_size_t* object = reinterpret_cast<binder_size_t*>(dataParcel->GetObjectOffsets());
+    // size_t objectNum = dataParcel->GetOffsetsSize();
+    // uintptr_t data = dataParcel->GetData();
+    // for (size_t i = 0; i < objectNum; i++) {
+    //     if (object[i] + sizeof(flat_binder_object) > dataParcel->GetDataSize()) {
+    //         ROSEN_LOGW("RSAshmemHelper::InjectFileDescriptor offset invalid");
+    //         continue;
+    //     }
+    //     flat_binder_object* flat = reinterpret_cast<flat_binder_object*>(data + object[i]);
+    //     if (flat->hdr.type == BINDER_TYPE_FD || flat->hdr.type == BINDER_TYPE_FDR) {
+    //         int32_t val = ashmemParcel->ReadFileDescriptor();
+    //         if (val < 0) {
+    //             ROSEN_LOGW("RSAshmemHelper::InjectFileDescriptor failed, fd:%{public}d", val);
+    //             continue;
+    //         }
+    //         flat->handle = static_cast<uint32_t>(val);
+    //     }
+    // }
 }
 
 std::shared_ptr<MessageParcel> RSAshmemHelper::CreateAshmemParcel(std::shared_ptr<MessageParcel>& dataParcel)

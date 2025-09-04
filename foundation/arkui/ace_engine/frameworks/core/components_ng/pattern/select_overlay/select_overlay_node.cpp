@@ -143,59 +143,60 @@ float MeasureTextWidth(const TextStyle& textStyle, const std::string& text)
 RefPtr<FrameNode> BuildPasteButton(
     const std::function<void()>& callback, int32_t overlayId, float& buttonWidth, bool isSelectAll = false)
 {
-    auto descriptionId = static_cast<int32_t>(PasteButtonPasteDescription::PASTE);
-    auto pasteButton = PasteButtonModelNG::GetInstance()->CreateNode(descriptionId,
-        static_cast<int32_t>(PasteButtonIconStyle::ICON_NULL), static_cast<int32_t>(ButtonType::CAPSULE), true);
-    CHECK_NULL_RETURN(pasteButton, nullptr);
+    // auto descriptionId = static_cast<int32_t>(PasteButtonPasteDescription::PASTE);
+    // auto pasteButton = PasteButtonModelNG::GetInstance()->CreateNode(descriptionId,
+    //     static_cast<int32_t>(PasteButtonIconStyle::ICON_NULL), static_cast<int32_t>(ButtonType::CAPSULE), true);
+    // CHECK_NULL_RETURN(pasteButton, nullptr);
 
-    auto pipeline = PipelineContext::GetCurrentContext();
-    CHECK_NULL_RETURN(pipeline, pasteButton);
-    auto textOverlayTheme = pipeline->GetTheme<TextOverlayTheme>();
-    CHECK_NULL_RETURN(textOverlayTheme, pasteButton);
-    auto textStyle = textOverlayTheme->GetMenuButtonTextStyle();
+    // auto pipeline = PipelineContext::GetCurrentContext();
+    // CHECK_NULL_RETURN(pipeline, pasteButton);
+    // auto textOverlayTheme = pipeline->GetTheme<TextOverlayTheme>();
+    // CHECK_NULL_RETURN(textOverlayTheme, pasteButton);
+    // auto textStyle = textOverlayTheme->GetMenuButtonTextStyle();
 
-    auto buttonLayoutProperty = pasteButton->GetLayoutProperty<SecurityComponentLayoutProperty>();
-    buttonLayoutProperty->UpdateFontSize(textStyle.GetFontSize());
-    buttonLayoutProperty->UpdateFontWeight(textStyle.GetFontWeight());
+    // auto buttonLayoutProperty = pasteButton->GetLayoutProperty<SecurityComponentLayoutProperty>();
+    // buttonLayoutProperty->UpdateFontSize(textStyle.GetFontSize());
+    // buttonLayoutProperty->UpdateFontWeight(textStyle.GetFontWeight());
 
-    auto buttonPaintProperty = pasteButton->GetPaintProperty<SecurityComponentPaintProperty>();
-    if (callback) {
-        buttonPaintProperty->UpdateFontColor(textStyle.GetTextColor());
-    } else {
-        buttonPaintProperty->UpdateFontColor(
-            textStyle.GetTextColor().BlendOpacity(textOverlayTheme->GetAlphaDisabled()));
-    }
-    const auto& padding = textOverlayTheme->GetMenuButtonPadding();
-    buttonLayoutProperty->UpdateBackgroundLeftPadding(padding.Left());
-    buttonLayoutProperty->UpdateBackgroundRightPadding(padding.Right());
-    std::string buttonContent;
-    PasteButtonModelNG::GetInstance()->GetTextResource(descriptionId, buttonContent);
-    buttonWidth = MeasureTextWidth(textStyle, buttonContent);
-    buttonWidth = buttonWidth + padding.Left().ConvertToPx() + padding.Right().ConvertToPx();
-    if (GreatOrEqual(pipeline->GetFontScale(), AGING_MIN_SCALE)) {
-        buttonLayoutProperty->UpdateUserDefinedIdealSize({ CalcLength(buttonWidth), std::nullopt });
-    } else {
-        buttonLayoutProperty->UpdateUserDefinedIdealSize(
-            { CalcLength(buttonWidth), CalcLength(textOverlayTheme->GetMenuButtonHeight()) });
-    }
-    buttonPaintProperty->UpdateBackgroundColor(Color::TRANSPARENT);
-    if (callback) {
-        pasteButton->GetOrCreateGestureEventHub()->SetUserOnClick([callback](GestureEvent& info) {
-            if (!PasteButtonModelNG::GetInstance()->IsClickResultSuccess(info)) {
-                return;
-            }
-            if (callback) {
-                callback();
-            }
-        });
-    } else {
-        auto buttonEventHub = pasteButton->GetEventHub<OptionEventHub>();
-        CHECK_NULL_RETURN(buttonEventHub, pasteButton);
-        buttonEventHub->SetEnabled(false);
-    }
-    SetResponseRegion(pasteButton);
-    pasteButton->MarkModifyDone();
-    return pasteButton;
+    // auto buttonPaintProperty = pasteButton->GetPaintProperty<SecurityComponentPaintProperty>();
+    // if (callback) {
+    //     buttonPaintProperty->UpdateFontColor(textStyle.GetTextColor());
+    // } else {
+    //     buttonPaintProperty->UpdateFontColor(
+    //         textStyle.GetTextColor().BlendOpacity(textOverlayTheme->GetAlphaDisabled()));
+    // }
+    // const auto& padding = textOverlayTheme->GetMenuButtonPadding();
+    // buttonLayoutProperty->UpdateBackgroundLeftPadding(padding.Left());
+    // buttonLayoutProperty->UpdateBackgroundRightPadding(padding.Right());
+    // std::string buttonContent;
+    // PasteButtonModelNG::GetInstance()->GetTextResource(descriptionId, buttonContent);
+    // buttonWidth = MeasureTextWidth(textStyle, buttonContent);
+    // buttonWidth = buttonWidth + padding.Left().ConvertToPx() + padding.Right().ConvertToPx();
+    // if (GreatOrEqual(pipeline->GetFontScale(), AGING_MIN_SCALE)) {
+    //     buttonLayoutProperty->UpdateUserDefinedIdealSize({ CalcLength(buttonWidth), std::nullopt });
+    // } else {
+    //     buttonLayoutProperty->UpdateUserDefinedIdealSize(
+    //         { CalcLength(buttonWidth), CalcLength(textOverlayTheme->GetMenuButtonHeight()) });
+    // }
+    // buttonPaintProperty->UpdateBackgroundColor(Color::TRANSPARENT);
+    // if (callback) {
+    //     pasteButton->GetOrCreateGestureEventHub()->SetUserOnClick([callback](GestureEvent& info) {
+    //         if (!PasteButtonModelNG::GetInstance()->IsClickResultSuccess(info)) {
+    //             return;
+    //         }
+    //         if (callback) {
+    //             callback();
+    //         }
+    //     });
+    // } else {
+    //     auto buttonEventHub = pasteButton->GetEventHub<OptionEventHub>();
+    //     CHECK_NULL_RETURN(buttonEventHub, pasteButton);
+    //     buttonEventHub->SetEnabled(false);
+    // }
+    // SetResponseRegion(pasteButton);
+    // pasteButton->MarkModifyDone();
+    // return pasteButton;
+    return nullptr;
 }
 
 RefPtr<FrameNode> CreatePasteButtonForCreateMenu(
@@ -997,7 +998,7 @@ void SelectOverlayNode::MoreAnimation(bool noAnimation)
     pipeline->FlushUITasks();
     extensionMenu_->MarkDirtyNode(PROPERTY_UPDATE_MEASURE_SELF);
     pipeline->FlushUITasks();
-    AnimationUtils::OpenImplicitAnimation(selectOption, Curves::FRICTION, callback);
+    // AnimationUtils::OpenImplicitAnimation(selectOption, Curves::FRICTION, callback);
     selectProperty->UpdateUserDefinedIdealSize(frameSize);
     selectMenuInnerContext->UpdateTransformTranslate({ ANIMATION_TEXT_OFFSET.ConvertToPx(), 0.0f, 0.0f });
     selectMenu_->MarkDirtyNode(PROPERTY_UPDATE_LAYOUT);
@@ -1080,7 +1081,7 @@ void SelectOverlayNode::BackAnimation(bool noAnimation)
     selectOption.SetDuration(ANIMATION_DURATION1);
     selectOption.SetCurve(Curves::FRICTION);
     pipeline->FlushUITasks();
-    AnimationUtils::OpenImplicitAnimation(selectOption, Curves::FRICTION, callback);
+    // AnimationUtils::OpenImplicitAnimation(selectOption, Curves::FRICTION, callback);
     if (GreatOrEqual(pipeline->GetFontScale(), AGING_MIN_SCALE)) {
         auto geometryNode = selectMenu_->GetGeometryNode();
         CHECK_NULL_VOID(geometryNode);

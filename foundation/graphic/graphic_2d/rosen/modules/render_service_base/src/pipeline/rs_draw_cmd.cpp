@@ -168,136 +168,136 @@ RSExtendImageObject* RSExtendImageObject::Unmarshalling(Parcel& parcel)
 void RSExtendImageObject::PreProcessPixelMap(
     Drawing::Canvas& canvas, const std::shared_ptr<Media::PixelMap>& pixelMap, const Drawing::SamplingOptions& sampling)
 {
-    if (!pixelMap || !rsImage_) {
-        return;
-    }
-    auto colorSpace = RSPixelMapUtil::GetPixelmapColorSpace(pixelMap);
-#ifdef USE_VIDEO_PROCESSING_ENGINE
-    if (pixelMap->IsHdr()) {
-        colorSpace = Drawing::ColorSpace::CreateSRGB();
-    }
-#endif
-    if (!pixelMap->IsAstc() && RSPixelMapUtil::IsSupportZeroCopy(pixelMap, sampling)) {
-#if defined(RS_ENABLE_GL)
-        if (RSSystemProperties::GetGpuApiType() == GpuApiType::OPENGL) {
-            if (GetDrawingImageFromSurfaceBuffer(canvas, reinterpret_cast<SurfaceBuffer*>(pixelMap->GetFd()))) {
-                rsImage_->SetDmaImage(image_);
-            }
-        }
-#endif
-#if defined(RS_ENABLE_VK)
-        if (RSSystemProperties::IsUseVukan()) {
-            if (MakeFromTextureForVK(canvas, reinterpret_cast<SurfaceBuffer*>(pixelMap->GetFd()), colorSpace)) {
-                rsImage_->SetDmaImage(image_);
-            }
-        }
-#endif
-        return;
-    }
-    if (pixelMap->IsAstc()) {
-        std::shared_ptr<Drawing::Data> fileData = std::make_shared<Drawing::Data>();
-        // After RS is switched to Vulkan, the judgment of GpuApiType can be deleted.
-        if (pixelMap->GetAllocatorType() == Media::AllocatorType::DMA_ALLOC &&
-            RSSystemProperties::GetGpuApiType() == GpuApiType::VULKAN) {
-            if (!nativeWindowBuffer_) {
-                sptr<SurfaceBuffer> surfaceBuf(reinterpret_cast<SurfaceBuffer*>(pixelMap->GetFd()));
-                nativeWindowBuffer_ = CreateNativeWindowBufferFromSurfaceBuffer(&surfaceBuf);
-            }
-            OH_NativeBuffer* nativeBuffer = OH_NativeBufferFromNativeWindowBuffer(nativeWindowBuffer_);
-            if (nativeBuffer == nullptr || !fileData->BuildFromOHNativeBuffer(nativeBuffer, pixelMap->GetCapacity())) {
-                LOGE("PreProcessPixelMap data BuildFromOHNativeBuffer fail");
-                return;
-            }
-        } else {
-            const void* data = pixelMap->GetPixels();
-            if (pixelMap->GetCapacity() > ASTC_HEADER_SIZE &&
-                (data == nullptr || !fileData->BuildWithoutCopy((void*)((char*)data + ASTC_HEADER_SIZE),
-                                        pixelMap->GetCapacity() - ASTC_HEADER_SIZE))) {
-                LOGE("PreProcessPixelMap data BuildWithoutCopy fail");
-                return;
-            }
-        }
-        rsImage_->SetCompressData(fileData);
-        return;
-    }
-    if (RSPixelMapUtil::IsYUVFormat(pixelMap)) {
-        rsImage_->MarkYUVImage();
-    }
+//     if (!pixelMap || !rsImage_) {
+//         return;
+//     }
+//     auto colorSpace = RSPixelMapUtil::GetPixelmapColorSpace(pixelMap);
+// #ifdef USE_VIDEO_PROCESSING_ENGINE
+//     if (pixelMap->IsHdr()) {
+//         colorSpace = Drawing::ColorSpace::CreateSRGB();
+//     }
+// #endif
+//     if (!pixelMap->IsAstc() && RSPixelMapUtil::IsSupportZeroCopy(pixelMap, sampling)) {
+// #if defined(RS_ENABLE_GL)
+//         if (RSSystemProperties::GetGpuApiType() == GpuApiType::OPENGL) {
+//             if (GetDrawingImageFromSurfaceBuffer(canvas, reinterpret_cast<SurfaceBuffer*>(pixelMap->GetFd()))) {
+//                 rsImage_->SetDmaImage(image_);
+//             }
+//         }
+// #endif
+// #if defined(RS_ENABLE_VK)
+//         if (RSSystemProperties::IsUseVukan()) {
+//             if (MakeFromTextureForVK(canvas, reinterpret_cast<SurfaceBuffer*>(pixelMap->GetFd()), colorSpace)) {
+//                 rsImage_->SetDmaImage(image_);
+//             }
+//         }
+// #endif
+//         return;
+//     }
+//     if (pixelMap->IsAstc()) {
+//         std::shared_ptr<Drawing::Data> fileData = std::make_shared<Drawing::Data>();
+//         // After RS is switched to Vulkan, the judgment of GpuApiType can be deleted.
+//         if (pixelMap->GetAllocatorType() == Media::AllocatorType::DMA_ALLOC &&
+//             RSSystemProperties::GetGpuApiType() == GpuApiType::VULKAN) {
+//             if (!nativeWindowBuffer_) {
+//                 sptr<SurfaceBuffer> surfaceBuf(reinterpret_cast<SurfaceBuffer*>(pixelMap->GetFd()));
+//                 nativeWindowBuffer_ = CreateNativeWindowBufferFromSurfaceBuffer(&surfaceBuf);
+//             }
+//             OH_NativeBuffer* nativeBuffer = OH_NativeBufferFromNativeWindowBuffer(nativeWindowBuffer_);
+//             if (nativeBuffer == nullptr || !fileData->BuildFromOHNativeBuffer(nativeBuffer, pixelMap->GetCapacity())) {
+//                 LOGE("PreProcessPixelMap data BuildFromOHNativeBuffer fail");
+//                 return;
+//             }
+//         } else {
+//             const void* data = pixelMap->GetPixels();
+//             if (pixelMap->GetCapacity() > ASTC_HEADER_SIZE &&
+//                 (data == nullptr || !fileData->BuildWithoutCopy((void*)((char*)data + ASTC_HEADER_SIZE),
+//                                         pixelMap->GetCapacity() - ASTC_HEADER_SIZE))) {
+//                 LOGE("PreProcessPixelMap data BuildWithoutCopy fail");
+//                 return;
+//             }
+//         }
+//         rsImage_->SetCompressData(fileData);
+//         return;
+//     }
+//     if (RSPixelMapUtil::IsYUVFormat(pixelMap)) {
+//         rsImage_->MarkYUVImage();
+//     }
 }
 #endif
 
 #if defined(ROSEN_OHOS) && defined(RS_ENABLE_GL)
 bool RSExtendImageObject::GetDrawingImageFromSurfaceBuffer(Drawing::Canvas& canvas, SurfaceBuffer* surfaceBuffer)
 {
-    if (RSSystemProperties::GetGpuApiType() != GpuApiType::OPENGL) {
-        return false;
-    }
-    if (surfaceBuffer == nullptr) {
-        RS_LOGE("GetDrawingImageFromSurfaceBuffer surfaceBuffer is nullptr");
-        return false;
-    }
-    if (nativeWindowBuffer_ == nullptr) {
-        sptr<SurfaceBuffer> sfBuffer(surfaceBuffer);
-        nativeWindowBuffer_ = CreateNativeWindowBufferFromSurfaceBuffer(&sfBuffer);
-        if (!nativeWindowBuffer_) {
-            RS_LOGE("GetDrawingImageFromSurfaceBuffer create native window buffer fail");
-            return false;
-        }
-    }
-    EGLint attrs[] = {
-        EGL_IMAGE_PRESERVED,
-        EGL_TRUE,
-        EGL_NONE,
-    };
+//     if (RSSystemProperties::GetGpuApiType() != GpuApiType::OPENGL) {
+//         return false;
+//     }
+//     if (surfaceBuffer == nullptr) {
+//         RS_LOGE("GetDrawingImageFromSurfaceBuffer surfaceBuffer is nullptr");
+//         return false;
+//     }
+//     if (nativeWindowBuffer_ == nullptr) {
+//         sptr<SurfaceBuffer> sfBuffer(surfaceBuffer);
+//         nativeWindowBuffer_ = CreateNativeWindowBufferFromSurfaceBuffer(&sfBuffer);
+//         if (!nativeWindowBuffer_) {
+//             RS_LOGE("GetDrawingImageFromSurfaceBuffer create native window buffer fail");
+//             return false;
+//         }
+//     }
+//     EGLint attrs[] = {
+//         EGL_IMAGE_PRESERVED,
+//         EGL_TRUE,
+//         EGL_NONE,
+//     };
 
-    auto disp = eglGetDisplay(EGL_DEFAULT_DISPLAY);
-    if (eglImage_ == EGL_NO_IMAGE_KHR) {
-        eglImage_ = eglCreateImageKHR(disp, EGL_NO_CONTEXT, EGL_NATIVE_BUFFER_OHOS, nativeWindowBuffer_, attrs);
-        if (eglImage_ == EGL_NO_IMAGE_KHR) {
-            RS_LOGE("%{public}s create egl image fail %{public}d", __func__, eglGetError());
-            return false;
-        }
-        tid_ = gettid();
-    }
+//     auto disp = eglGetDisplay(EGL_DEFAULT_DISPLAY);
+//     if (eglImage_ == EGL_NO_IMAGE_KHR) {
+//         eglImage_ = eglCreateImageKHR(disp, EGL_NO_CONTEXT, EGL_NATIVE_BUFFER_OHOS, nativeWindowBuffer_, attrs);
+//         if (eglImage_ == EGL_NO_IMAGE_KHR) {
+//             RS_LOGE("%{public}s create egl image fail %{public}d", __func__, eglGetError());
+//             return false;
+//         }
+//         tid_ = gettid();
+//     }
 
-    // Create texture object
-    if (texId_ == 0U) {
-        glGenTextures(1, &texId_);
-        glBindTexture(GL_TEXTURE_2D, texId_);
-        glTexParameteri(GL_TEXTURE_2D, GL_TEXTURE_MIN_FILTER, GL_LINEAR);
-        glTexParameteri(GL_TEXTURE_2D, GL_TEXTURE_MAG_FILTER, GL_LINEAR);
-        glTexParameteri(GL_TEXTURE_2D, GL_TEXTURE_WRAP_S, GL_CLAMP_TO_EDGE);
-        glTexParameteri(GL_TEXTURE_2D, GL_TEXTURE_WRAP_T, GL_CLAMP_TO_EDGE);
-        glEGLImageTargetTexture2DOES(GL_TEXTURE_2D, static_cast<GLeglImageOES>(eglImage_));
-    }
+//     // Create texture object
+//     if (texId_ == 0U) {
+//         glGenTextures(1, &texId_);
+//         glBindTexture(GL_TEXTURE_2D, texId_);
+//         glTexParameteri(GL_TEXTURE_2D, GL_TEXTURE_MIN_FILTER, GL_LINEAR);
+//         glTexParameteri(GL_TEXTURE_2D, GL_TEXTURE_MAG_FILTER, GL_LINEAR);
+//         glTexParameteri(GL_TEXTURE_2D, GL_TEXTURE_WRAP_S, GL_CLAMP_TO_EDGE);
+//         glTexParameteri(GL_TEXTURE_2D, GL_TEXTURE_WRAP_T, GL_CLAMP_TO_EDGE);
+//         glEGLImageTargetTexture2DOES(GL_TEXTURE_2D, static_cast<GLeglImageOES>(eglImage_));
+//     }
 
-    Drawing::TextureInfo externalTextureInfo;
-    externalTextureInfo.SetWidth(surfaceBuffer->GetWidth());
-    externalTextureInfo.SetHeight(surfaceBuffer->GetHeight());
-    externalTextureInfo.SetIsMipMapped(false);
-    externalTextureInfo.SetTarget(GL_TEXTURE_2D);
-    externalTextureInfo.SetID(texId_);
-    externalTextureInfo.SetFormat(GL_RGBA8_OES);
+//     Drawing::TextureInfo externalTextureInfo;
+//     externalTextureInfo.SetWidth(surfaceBuffer->GetWidth());
+//     externalTextureInfo.SetHeight(surfaceBuffer->GetHeight());
+//     externalTextureInfo.SetIsMipMapped(false);
+//     externalTextureInfo.SetTarget(GL_TEXTURE_2D);
+//     externalTextureInfo.SetID(texId_);
+//     externalTextureInfo.SetFormat(GL_RGBA8_OES);
 
-    Drawing::BitmapFormat bitmapFormat = { Drawing::ColorType::COLORTYPE_RGBA_8888,
-        Drawing::AlphaType::ALPHATYPE_PREMUL };
-    if (!canvas.GetGPUContext()) {
-        RS_LOGE("GetDrawingImageFromSurfaceBuffer gpu context is nullptr");
-        return false;
-    }
+//     Drawing::BitmapFormat bitmapFormat = { Drawing::ColorType::COLORTYPE_RGBA_8888,
+//         Drawing::AlphaType::ALPHATYPE_PREMUL };
+//     if (!canvas.GetGPUContext()) {
+//         RS_LOGE("GetDrawingImageFromSurfaceBuffer gpu context is nullptr");
+//         return false;
+//     }
 
-    image_ = std::make_shared<Drawing::Image>();
-#ifndef ROSEN_EMULATOR
-    auto surfaceOrigin = Drawing::TextureOrigin::TOP_LEFT;
-#else
-    auto surfaceOrigin = Drawing::TextureOrigin::BOTTOM_LEFT;
-#endif
-    if (!image_->BuildFromTexture(*(canvas.GetGPUContext()), externalTextureInfo, surfaceOrigin, bitmapFormat,
-            std::make_shared<Drawing::ColorSpace>(Drawing::ColorSpace::ColorSpaceType::SRGB))) {
-        RS_LOGE("BuildFromTexture failed");
-        return false;
-    }
-    return true;
+//     image_ = std::make_shared<Drawing::Image>();
+// #ifndef ROSEN_EMULATOR
+//     auto surfaceOrigin = Drawing::TextureOrigin::TOP_LEFT;
+// #else
+//     auto surfaceOrigin = Drawing::TextureOrigin::BOTTOM_LEFT;
+// #endif
+//     if (!image_->BuildFromTexture(*(canvas.GetGPUContext()), externalTextureInfo, surfaceOrigin, bitmapFormat,
+//             std::make_shared<Drawing::ColorSpace>(Drawing::ColorSpace::ColorSpaceType::SRGB))) {
+//         RS_LOGE("BuildFromTexture failed");
+//         return false;
+//     }
+//     return true;
 }
 #endif
 
@@ -305,56 +305,56 @@ bool RSExtendImageObject::GetDrawingImageFromSurfaceBuffer(Drawing::Canvas& canv
 bool RSExtendImageObject::MakeFromTextureForVK(
     Drawing::Canvas& canvas, SurfaceBuffer* surfaceBuffer, const std::shared_ptr<Drawing::ColorSpace>& colorSpace)
 {
-    if (RSSystemProperties::GetGpuApiType() != GpuApiType::VULKAN &&
-        RSSystemProperties::GetGpuApiType() != GpuApiType::DDGR) {
-        return false;
-    }
-    if (surfaceBuffer == nullptr || surfaceBuffer->GetBufferHandle() == nullptr) {
-        RS_LOGE("MakeFromTextureForVK surfaceBuffer is nullptr or buffer handle is nullptr");
-        return false;
-    }
-    if (nativeWindowBuffer_ == nullptr) {
-        sptr<SurfaceBuffer> sfBuffer(surfaceBuffer);
-        nativeWindowBuffer_ = CreateNativeWindowBufferFromSurfaceBuffer(&sfBuffer);
-        if (!nativeWindowBuffer_) {
-            RS_LOGE("MakeFromTextureForVK create native window buffer fail");
-            return false;
-        }
-    }
-    if (!backendTexture_.IsValid()) {
-        backendTexture_ = NativeBufferUtils::MakeBackendTextureFromNativeBuffer(
-            nativeWindowBuffer_, surfaceBuffer->GetWidth(), surfaceBuffer->GetHeight(), false);
-        if (backendTexture_.IsValid()) {
-            auto vkTextureInfo = backendTexture_.GetTextureInfo().GetVKTextureInfo();
-            if (!vkTextureInfo) {
-                return false;
-            }
-            cleanUpHelper_ = new NativeBufferUtils::VulkanCleanupHelper(
-                RsVulkanContext::GetSingleton(), vkTextureInfo->vkImage, vkTextureInfo->vkAlloc.memory);
-        } else {
-            return false;
-        }
-        tid_ = gettid();
-    }
+    // if (RSSystemProperties::GetGpuApiType() != GpuApiType::VULKAN &&
+    //     RSSystemProperties::GetGpuApiType() != GpuApiType::DDGR) {
+    //     return false;
+    // }
+    // if (surfaceBuffer == nullptr || surfaceBuffer->GetBufferHandle() == nullptr) {
+    //     RS_LOGE("MakeFromTextureForVK surfaceBuffer is nullptr or buffer handle is nullptr");
+    //     return false;
+    // }
+    // if (nativeWindowBuffer_ == nullptr) {
+    //     sptr<SurfaceBuffer> sfBuffer(surfaceBuffer);
+    //     nativeWindowBuffer_ = CreateNativeWindowBufferFromSurfaceBuffer(&sfBuffer);
+    //     if (!nativeWindowBuffer_) {
+    //         RS_LOGE("MakeFromTextureForVK create native window buffer fail");
+    //         return false;
+    //     }
+    // }
+    // if (!backendTexture_.IsValid()) {
+    //     backendTexture_ = NativeBufferUtils::MakeBackendTextureFromNativeBuffer(
+    //         nativeWindowBuffer_, surfaceBuffer->GetWidth(), surfaceBuffer->GetHeight(), false);
+    //     if (backendTexture_.IsValid()) {
+    //         auto vkTextureInfo = backendTexture_.GetTextureInfo().GetVKTextureInfo();
+    //         if (!vkTextureInfo) {
+    //             return false;
+    //         }
+    //         cleanUpHelper_ = new NativeBufferUtils::VulkanCleanupHelper(
+    //             RsVulkanContext::GetSingleton(), vkTextureInfo->vkImage, vkTextureInfo->vkAlloc.memory);
+    //     } else {
+    //         return false;
+    //     }
+    //     tid_ = gettid();
+    // }
 
-    auto context = canvas.GetGPUContext();
-    if (!context) {
-        RS_LOGE("MakeFromTextureForVK gpu context is nullptr");
-        return false;
-    }
-    image_ = std::make_shared<Drawing::Image>();
-    auto vkTextureInfo = backendTexture_.GetTextureInfo().GetVKTextureInfo();
-    if (!vkTextureInfo || !cleanUpHelper_) {
-        return false;
-    }
-    Drawing::ColorType colorType = GetColorTypeFromVKFormat(vkTextureInfo->format);
-    Drawing::BitmapFormat bitmapFormat = { colorType, Drawing::AlphaType::ALPHATYPE_PREMUL };
-    if (!image_->BuildFromTexture(*context, backendTexture_.GetTextureInfo(), Drawing::TextureOrigin::TOP_LEFT,
-            bitmapFormat, colorSpace, NativeBufferUtils::DeleteVkImage, cleanUpHelper_->Ref())) {
-        RS_LOGE("MakeFromTextureForVK build image failed");
-        return false;
-    }
-    return true;
+    // auto context = canvas.GetGPUContext();
+    // if (!context) {
+    //     RS_LOGE("MakeFromTextureForVK gpu context is nullptr");
+    //     return false;
+    // }
+    // image_ = std::make_shared<Drawing::Image>();
+    // auto vkTextureInfo = backendTexture_.GetTextureInfo().GetVKTextureInfo();
+    // if (!vkTextureInfo || !cleanUpHelper_) {
+    //     return false;
+    // }
+    // Drawing::ColorType colorType = GetColorTypeFromVKFormat(vkTextureInfo->format);
+    // Drawing::BitmapFormat bitmapFormat = { colorType, Drawing::AlphaType::ALPHATYPE_PREMUL };
+    // if (!image_->BuildFromTexture(*context, backendTexture_.GetTextureInfo(), Drawing::TextureOrigin::TOP_LEFT,
+    //         bitmapFormat, colorSpace, NativeBufferUtils::DeleteVkImage, cleanUpHelper_->Ref())) {
+    //     RS_LOGE("MakeFromTextureForVK build image failed");
+    //     return false;
+    // }
+    // return true;
 }
 #endif
 
@@ -369,11 +369,11 @@ RSExtendImageObject::~RSExtendImageObject()
                     glDeleteTextures(1, &texId);
                 }
                 if (nativeWindowBuffer != nullptr) {
-                    DestroyNativeWindowBuffer(nativeWindowBuffer);
+                    // DestroyNativeWindowBuffer(nativeWindowBuffer);
                 }
                 if (eglImage != EGL_NO_IMAGE_KHR) {
-                    auto disp = eglGetDisplay(EGL_DEFAULT_DISPLAY);
-                    eglDestroyImageKHR(disp, eglImage);
+                    // auto disp = eglGetDisplay(EGL_DEFAULT_DISPLAY);
+                    // eglDestroyImageKHR(disp, eglImage);
                 }
             });
     }
@@ -652,7 +652,7 @@ DrawSurfaceBufferOpItem::DrawSurfaceBufferOpItem(
           handle->surfaceBufferInfo.width_, handle->surfaceBufferInfo.height_, handle->surfaceBufferInfo.pid_,
           handle->surfaceBufferInfo.uid_)
 {
-    surfaceBufferInfo_.surfaceBuffer_ = CmdListHelper::GetSurfaceBufferFromCmdList(cmdList, handle->surfaceBufferId);
+    // surfaceBufferInfo_.surfaceBuffer_ = CmdListHelper::GetSurfaceBufferFromCmdList(cmdList, handle->surfaceBufferId);
 }
 
 DrawSurfaceBufferOpItem::~DrawSurfaceBufferOpItem()
@@ -671,10 +671,10 @@ void DrawSurfaceBufferOpItem::Marshalling(DrawCmdList& cmdList)
 {
     PaintHandle paintHandle;
     GenerateHandleFromPaint(cmdList, paint_, paintHandle);
-    cmdList.AddOp<ConstructorHandle>(
-        CmdListHelper::AddSurfaceBufferToCmdList(cmdList, surfaceBufferInfo_.surfaceBuffer_),
-        surfaceBufferInfo_.offSetX_, surfaceBufferInfo_.offSetY_, surfaceBufferInfo_.width_, surfaceBufferInfo_.height_,
-        surfaceBufferInfo_.pid_, surfaceBufferInfo_.uid_, paintHandle);
+    // cmdList.AddOp<ConstructorHandle>(
+    //     CmdListHelper::AddSurfaceBufferToCmdList(cmdList, surfaceBufferInfo_.surfaceBuffer_),
+    //     surfaceBufferInfo_.offSetX_, surfaceBufferInfo_.offSetY_, surfaceBufferInfo_.width_, surfaceBufferInfo_.height_,
+    //     surfaceBufferInfo_.pid_, surfaceBufferInfo_.uid_, paintHandle);
 }
 
 namespace {
@@ -699,44 +699,44 @@ void DrawSurfaceBufferOpItem::RegisterSurfaceBufferCallback(std::function<void(p
 
 void DrawSurfaceBufferOpItem::Playback(Canvas* canvas, const Rect* rect)
 {
-    if (auto recordingCanvas = static_cast<ExtendRecordingCanvas*>(canvas->GetRecordingCanvas())) {
-        recordingCanvas->DrawSurfaceBuffer(surfaceBufferInfo_);
-        return;
-    }
-    Clear();
-#if defined(RS_ENABLE_GL) || defined(RS_ENABLE_VK)
-    if (surfaceBufferInfo_.surfaceBuffer_ == nullptr) {
-        LOGE("SurfaceBufferOpItem::Draw surfaceBuffer_ is nullptr");
-        return;
-    }
-    nativeWindowBuffer_ = CreateNativeWindowBufferFromSurfaceBuffer(&(surfaceBufferInfo_.surfaceBuffer_));
-    if (!nativeWindowBuffer_) {
-        LOGE("create nativeWindowBuffer_ fail.");
-        return;
-    }
-#endif
-    canvas->AttachPaint(paint_);
-    Draw(canvas);
+//     if (auto recordingCanvas = static_cast<ExtendRecordingCanvas*>(canvas->GetRecordingCanvas())) {
+//         recordingCanvas->DrawSurfaceBuffer(surfaceBufferInfo_);
+//         return;
+//     }
+//     Clear();
+// #if defined(RS_ENABLE_GL) || defined(RS_ENABLE_VK)
+//     if (surfaceBufferInfo_.surfaceBuffer_ == nullptr) {
+//         LOGE("SurfaceBufferOpItem::Draw surfaceBuffer_ is nullptr");
+//         return;
+//     }
+//     nativeWindowBuffer_ = CreateNativeWindowBufferFromSurfaceBuffer(&(surfaceBufferInfo_.surfaceBuffer_));
+//     if (!nativeWindowBuffer_) {
+//         LOGE("create nativeWindowBuffer_ fail.");
+//         return;
+//     }
+// #endif
+//     canvas->AttachPaint(paint_);
+//     Draw(canvas);
 }
 
 void DrawSurfaceBufferOpItem::Clear()
 {
 #ifdef RS_ENABLE_GL
-    if (SystemProperties::GetGpuApiType() == GpuApiType::OPENGL) {
-        if (texId_ != 0U) {
-            glDeleteTextures(1, &texId_);
-        }
-        if (eglImage_ != EGL_NO_IMAGE_KHR) {
-            auto disp = eglGetDisplay(EGL_DEFAULT_DISPLAY);
-            eglDestroyImageKHR(disp, eglImage_);
-        }
-    }
+    // if (SystemProperties::GetGpuApiType() == GpuApiType::OPENGL) {
+    //     if (texId_ != 0U) {
+    //         glDeleteTextures(1, &texId_);
+    //     }
+    //     if (eglImage_ != EGL_NO_IMAGE_KHR) {
+    //         auto disp = eglGetDisplay(EGL_DEFAULT_DISPLAY);
+    //         eglDestroyImageKHR(disp, eglImage_);
+    //     }
+    // }
 #endif
 #if defined(RS_ENABLE_GL) || defined(RS_ENABLE_VK)
-    if (nativeWindowBuffer_ != nullptr) {
-        DestroyNativeWindowBuffer(nativeWindowBuffer_);
-        nativeWindowBuffer_ = nullptr;
-    }
+    // if (nativeWindowBuffer_ != nullptr) {
+    //     DestroyNativeWindowBuffer(nativeWindowBuffer_);
+    //     nativeWindowBuffer_ = nullptr;
+    // }
 #endif
 }
 
@@ -839,12 +839,12 @@ bool DrawSurfaceBufferOpItem::CreateEglTextureId()
 
     auto disp = eglGetDisplay(EGL_DEFAULT_DISPLAY);
     eglImage_ = eglCreateImageKHR(disp, EGL_NO_CONTEXT, EGL_NATIVE_BUFFER_OHOS, nativeWindowBuffer_, attrs);
-    if (eglImage_ == EGL_NO_IMAGE_KHR) {
-        DestroyNativeWindowBuffer(nativeWindowBuffer_);
-        nativeWindowBuffer_ = nullptr;
-        LOGE("%{public}s create egl image fail %{public}d", __func__, eglGetError());
-        return false;
-    }
+    // if (eglImage_ == EGL_NO_IMAGE_KHR) {
+    //     DestroyNativeWindowBuffer(nativeWindowBuffer_);
+    //     nativeWindowBuffer_ = nullptr;
+    //     LOGE("%{public}s create egl image fail %{public}d", __func__, eglGetError());
+    //     return false;
+    // }
 
     // save
     GLuint originTexture;

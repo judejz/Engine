@@ -15,9 +15,8 @@
 
 #include <dlfcn.h>
 
-#include "frameworks/base/log/log_wrapper.h"
+#include "frameworks/bridge/common/utils/engine_helper.h"
 #include "core/common/ai/image_analyzer_loader.h"
-#include "napi/native_api.h"
 
 namespace OHOS::Ace {
 namespace {
@@ -47,9 +46,9 @@ bool ImageAnalyzerLoader::Init()
         return false;
     }
     createImageAnalyzerInstance_ =
-        (ImageAnalyzerInterface * (*)(napi_env)) dlsym(libraryHandle_, "createImageAnalyzerInstance");
+        (ImageAnalyzerInterface* (*)(napi_env)) dlsym(libraryHandle_, "createImageAnalyzerInstance");
     destroyImageAnalyzerInstance_ =
-        (void (*)(ImageAnalyzerInterface*))dlsym(libraryHandle_, "destroyImageAnalyzerInstance");
+        (void (*)(ImageAnalyzerInterface *)) dlsym(libraryHandle_, "destroyImageAnalyzerInstance");
     if (createImageAnalyzerInstance_ == nullptr || destroyImageAnalyzerInstance_ == nullptr) {
         TAG_LOGE(AceLogTag::ACE_IMAGE, " Could not find engine interface functions in %s", IMAGE_ANALYZER_SO_PATH);
         Close();
@@ -64,10 +63,14 @@ ImageAnalyzerInstance ImageAnalyzerLoader::CreateImageAnalyzer()
         return {};
     }
     auto engine = OHOS::Ace::EngineHelper::GetCurrentEngine();
+    if (!engine) {
+        TAG_LOGW(AceLogTag::ACE_IMAGE, "ImageAnalyzer Create engine null.");
+        return {};
+    }
     NativeEngine* nativeEngine = engine->GetNativeEngine();
     auto env = reinterpret_cast<napi_env>(nativeEngine);
-    return { createImageAnalyzerInstance_(env), [lib = shared_from_this(), destroy = destroyImageAnalyzerInstance_](
-                                                    ImageAnalyzerInterface* e) { destroy(e); } };
+    return { createImageAnalyzerInstance_(env), [lib = shared_from_this(),
+        destroy = destroyImageAnalyzerInstance_](ImageAnalyzerInterface *e) { destroy(e); } };
 }
 
 void ImageAnalyzerLoader::Close()
@@ -79,4 +82,4 @@ void ImageAnalyzerLoader::Close()
     createImageAnalyzerInstance_ = nullptr;
     destroyImageAnalyzerInstance_ = nullptr;
 }
-} // namespace OHOS::Ace
+}

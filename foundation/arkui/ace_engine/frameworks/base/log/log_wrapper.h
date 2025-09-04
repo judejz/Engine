@@ -266,7 +266,7 @@ public:
     {
         va_list args;
         va_start(args, fmt);
-        PrintLog(domain, level, tag, fmt, args);
+        // PrintLog(domain, level, tag, fmt, args);
         va_end(args);
     }
 

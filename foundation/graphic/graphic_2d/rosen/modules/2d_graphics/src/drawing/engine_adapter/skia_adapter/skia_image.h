@@ -31,7 +31,7 @@
 #include "skia_yuv_info.h"
 #include "include/gpu/GrBackendSurface.h"
 
-#include "impl_interface/image_impl.h"
+#include "../impl_interface/image_impl.h"
 
 namespace OHOS {
 namespace Rosen {

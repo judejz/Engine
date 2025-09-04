@@ -147,8 +147,9 @@ public:
     void RemoveSubSurfaceNode(SharedPtr parent);
     void UpdateChildSubSurfaceNode();
     bool GetAbsMatrixReverse(const RSRenderNode& rootNode, Drawing::Matrix& absMatrix);
-    inline static const bool isSubSurfaceEnabled_ =
-        RSSystemProperties::GetSubSurfaceEnabled() && RSSystemProperties::IsPhoneType();
+    // inline static const bool isSubSurfaceEnabled_ =
+    //     RSSystemProperties::GetSubSurfaceEnabled() && RSSystemProperties::IsPhoneType();
+    inline static const bool isSubSurfaceEnabled_ = false;
 
     // flag: isOnTheTree; instanceRootNodeId: displaynode or leash/appnode attached to
     // firstLevelNodeId: surfacenode for uiFirst to assign task; cacheNodeId: drawing cache rootnode attached to

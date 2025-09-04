@@ -243,20 +243,21 @@ RefPtr<CanvasImage> DrawingImage::QueryFromCache(const std::string& key)
 
 RefPtr<PixelMap> DrawingImage::GetPixelMap() const
 {
-    CHECK_NULL_RETURN(GetImage(), nullptr);
-    auto rsImage = GetImage();
-    RSBitmapFormat rsBitmapFormat = { RSColorType::COLORTYPE_BGRA_8888, rsImage->GetAlphaType() };
-    RSBitmap rsBitmap;
-    if (!rsBitmap.Build(rsImage->GetWidth(), rsImage->GetHeight(), rsBitmapFormat)) {
-        LOGW("rsBitmap build fail.");
-        return nullptr;
-    }
-    CHECK_NULL_RETURN(rsImage->ReadPixels(rsBitmap, 0, 0), nullptr);
-    const auto* addr = static_cast<uint32_t*>(rsBitmap.GetPixels());
-    auto width = static_cast<int32_t>(rsBitmap.GetWidth());
-    auto height = static_cast<int32_t>(rsBitmap.GetHeight());
-    int32_t length = width * height;
-    return PixelMap::ConvertSkImageToPixmap(addr, length, width, height);
+    // CHECK_NULL_RETURN(GetImage(), nullptr);
+    // auto rsImage = GetImage();
+    // RSBitmapFormat rsBitmapFormat = { RSColorType::COLORTYPE_BGRA_8888, rsImage->GetAlphaType() };
+    // RSBitmap rsBitmap;
+    // if (!rsBitmap.Build(rsImage->GetWidth(), rsImage->GetHeight(), rsBitmapFormat)) {
+    //     LOGW("rsBitmap build fail.");
+    //     return nullptr;
+    // }
+    // CHECK_NULL_RETURN(rsImage->ReadPixels(rsBitmap, 0, 0), nullptr);
+    // const auto* addr = static_cast<uint32_t*>(rsBitmap.GetPixels());
+    // auto width = static_cast<int32_t>(rsBitmap.GetWidth());
+    // auto height = static_cast<int32_t>(rsBitmap.GetHeight());
+    // int32_t length = width * height;
+    // return PixelMap::ConvertSkImageToPixmap(addr, length, width, height);
+    return nullptr;
 }
 
 void DrawingImage::DrawToRSCanvas(

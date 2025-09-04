@@ -15,7 +15,7 @@
 
 #include "adapter/ohos/entrance/subwindow/subwindow_ohos.h"
 
-#include "dm/display_manager.h"
+#include "display_manager.h"
 #include "interfaces/inner_api/ace/viewport_config.h"
 #include "render_service_client/core/ui/rs_surface_node.h"
 #include "window.h"
@@ -23,7 +23,7 @@
 #include "adapter/ohos/entrance/ace_application_info.h"
 #include "base/geometry/rect.h"
 #include "base/log/log_wrapper.h"
-#include "core/components/root/root_element.h"
+// #include "core/components/root/root_element.h"
 #include "core/components_ng/base/frame_node.h"
 #include "core/components_ng/base/ui_node.h"
 #include "core/components_ng/property/property.h"
@@ -47,7 +47,7 @@
 #include "core/common/hdc_register.h"
 #include "core/common/text_field_manager.h"
 #include "core/components/bubble/bubble_component.h"
-#include "core/components/popup/popup_component.h"
+// #include "core/components/popup/popup_component.h"
 #include "core/components_ng/pattern/menu/menu_view.h"
 #include "core/components_ng/pattern/menu/wrapper/menu_wrapper_pattern.h"
 #include "core/components_ng/pattern/overlay/overlay_manager.h"
@@ -78,23 +78,23 @@ SubwindowOhos::SubwindowOhos(int32_t instanceId) : windowId_(id_), parentContain
         instanceId);
 }
 
-Rosen::WindowType SubwindowOhos::GetToastRosenType(bool IsSceneBoardEnabled)
-{
-    TAG_LOGD(AceLogTag::ACE_SUB_WINDOW,
-        "SubwindowOhos::GetToastRosenType, windowType: %{public}d, IsSceneBoardEnabled: %{public}d",
-        GetToastWindowType(), IsSceneBoardEnabled);
-    if (GetToastWindowType() == ToastWindowType::TOAST_IN_TYPE_APP_SUB_WINDOW) {
-        if (!IsSceneBoardEnabled) {
-            return Rosen::WindowType::WINDOW_TYPE_TOAST;
-        }
-        return Rosen::WindowType::WINDOW_TYPE_APP_SUB_WINDOW;
-    } else if (GetToastWindowType() == ToastWindowType::TOAST_IN_TYPE_SYSTEM_SUB_WINDOW) {
-        return Rosen::WindowType::WINDOW_TYPE_TOAST;
-    } else if (GetToastWindowType() == ToastWindowType::TOAST_IN_TYPE_SYSTEM_FLOAT) {
-        return Rosen::WindowType::WINDOW_TYPE_SYSTEM_FLOAT;
-    }
-    return Rosen::WindowType::WINDOW_TYPE_TOAST;
-}
+// Rosen::WindowType SubwindowOhos::GetToastRosenType(bool IsSceneBoardEnabled)
+// {
+//     TAG_LOGD(AceLogTag::ACE_SUB_WINDOW,
+//         "SubwindowOhos::GetToastRosenType, windowType: %{public}d, IsSceneBoardEnabled: %{public}d",
+//         GetToastWindowType(), IsSceneBoardEnabled);
+//     if (GetToastWindowType() == ToastWindowType::TOAST_IN_TYPE_APP_SUB_WINDOW) {
+//         if (!IsSceneBoardEnabled) {
+//             return Rosen::WindowType::WINDOW_TYPE_TOAST;
+//         }
+//         return Rosen::WindowType::WINDOW_TYPE_APP_SUB_WINDOW;
+//     } else if (GetToastWindowType() == ToastWindowType::TOAST_IN_TYPE_SYSTEM_SUB_WINDOW) {
+//         return Rosen::WindowType::WINDOW_TYPE_TOAST;
+//     } else if (GetToastWindowType() == ToastWindowType::TOAST_IN_TYPE_SYSTEM_FLOAT) {
+//         return Rosen::WindowType::WINDOW_TYPE_SYSTEM_FLOAT;
+//     }
+//     return Rosen::WindowType::WINDOW_TYPE_TOAST;
+// }
 
 void SetToastWindowOption(RefPtr<Platform::AceContainer>& parentContainer,
     OHOS::sptr<OHOS::Rosen::WindowOption>& windowOption, const Rosen::WindowType& toastWindowType,
@@ -130,58 +130,58 @@ void SubwindowOhos::InitContainer()
     CHECK_NULL_VOID(parentContainer);
     auto parentPipeline = parentContainer->GetPipelineContext();
     CHECK_NULL_VOID(parentPipeline);
-    if (!window_) {
-        OHOS::sptr<OHOS::Rosen::WindowOption> windowOption = new OHOS::Rosen::WindowOption();
-        auto parentWindowName = parentContainer->GetWindowName();
-        auto parentWindowId = parentContainer->GetWindowId();
-        sptr<OHOS::Rosen::Window> parentWindow = parentContainer->GetUIWindow(parentContainerId_);
-        CHECK_NULL_VOID(parentWindow);
-        parentWindow_ = parentWindow;
-        auto windowType = parentWindow->GetType();
-        std::string windowTag = "";
-        bool isAppSubwindow = false;
-        if (IsSystemTopMost()) {
-            windowOption->SetWindowType(Rosen::WindowType::WINDOW_TYPE_SYSTEM_TOAST);
-        } else if (GetAboveApps()) {
-            auto toastWindowType = GetToastRosenType(parentContainer->IsSceneBoardEnabled());
-            isAppSubwindow = toastWindowType == Rosen::WindowType::WINDOW_TYPE_APP_SUB_WINDOW;
-            auto mainWindowId = GetMainWindowId();
-            SetToastWindowOption(parentContainer, windowOption, toastWindowType, mainWindowId);
-            windowTag = "TOPMOST_TOAST_";
-        } else if (parentContainer->IsScenceBoardWindow() || windowType == Rosen::WindowType::WINDOW_TYPE_DESKTOP) {
-            windowOption->SetWindowType(Rosen::WindowType::WINDOW_TYPE_SYSTEM_FLOAT);
-        } else if (windowType == Rosen::WindowType::WINDOW_TYPE_UI_EXTENSION) {
-            auto hostWindowId = parentPipeline->GetFocusWindowId();
-            windowOption->SetExtensionTag(true);
-            windowOption->SetWindowType(Rosen::WindowType::WINDOW_TYPE_APP_SUB_WINDOW);
-            windowOption->SetParentId(hostWindowId);
-            SetUIExtensionHostWindowId(hostWindowId);
-            isAppSubwindow = true;
-        } else if (windowType >= Rosen::WindowType::SYSTEM_WINDOW_BASE) {
-            windowOption->SetWindowType(Rosen::WindowType::WINDOW_TYPE_SYSTEM_SUB_WINDOW);
-            windowOption->SetParentId(parentWindowId);
-        } else {
-            windowOption->SetWindowType(Rosen::WindowType::WINDOW_TYPE_APP_SUB_WINDOW);
-            windowOption->SetParentId(parentWindowId);
-            isAppSubwindow = true;
-        }
-        auto defaultDisplay = Rosen::DisplayManager::GetInstance().GetDefaultDisplay();
-        if (!defaultDisplay) {
-            TAG_LOGE(AceLogTag::ACE_SUB_WINDOW, "DisplayManager GetDefaultDisplay failed");
-        }
-        CHECK_NULL_VOID(defaultDisplay);
-        windowOption->SetWindowRect({ 0, 0, defaultDisplay->GetWidth(), defaultDisplay->GetHeight() });
-        windowOption->SetWindowMode(Rosen::WindowMode::WINDOW_MODE_FLOATING);
-        SetUIExtensionSubwindowFlag(windowOption, isAppSubwindow, parentWindow);
-        window_ =
-            OHOS::Rosen::Window::Create("ARK_APP_SUBWINDOW_" + windowTag + parentWindowName + std::to_string(windowId_),
-                windowOption, parentWindow->GetContext());
-        if (!window_) {
-            SetIsRosenWindowCreate(false);
-            TAG_LOGW(AceLogTag::ACE_SUB_WINDOW, "Window create failed");
-        }
-        CHECK_NULL_VOID(window_);
-    }
+    // if (!window_) {
+    //     OHOS::sptr<OHOS::Rosen::WindowOption> windowOption = new OHOS::Rosen::WindowOption();
+    //     auto parentWindowName = parentContainer->GetWindowName();
+    //     auto parentWindowId = parentContainer->GetWindowId();
+    //     sptr<OHOS::Rosen::Window> parentWindow = parentContainer->GetUIWindow(parentContainerId_);
+    //     CHECK_NULL_VOID(parentWindow);
+    //     parentWindow_ = parentWindow;
+    //     auto windowType = parentWindow->GetType();
+    //     std::string windowTag = "";
+    //     bool isAppSubwindow = false;
+    //     if (IsSystemTopMost()) {
+    //         windowOption->SetWindowType(Rosen::WindowType::WINDOW_TYPE_SYSTEM_TOAST);
+    //     } else if (GetAboveApps()) {
+    //         auto toastWindowType = GetToastRosenType(parentContainer->IsSceneBoardEnabled());
+    //         isAppSubwindow = toastWindowType == Rosen::WindowType::WINDOW_TYPE_APP_SUB_WINDOW;
+    //         auto mainWindowId = GetMainWindowId();
+    //         SetToastWindowOption(parentContainer, windowOption, toastWindowType, mainWindowId);
+    //         windowTag = "TOPMOST_TOAST_";
+    //     } else if (parentContainer->IsScenceBoardWindow() || windowType == Rosen::WindowType::WINDOW_TYPE_DESKTOP) {
+    //         windowOption->SetWindowType(Rosen::WindowType::WINDOW_TYPE_SYSTEM_FLOAT);
+    //     } else if (windowType == Rosen::WindowType::WINDOW_TYPE_UI_EXTENSION) {
+    //         auto hostWindowId = parentPipeline->GetFocusWindowId();
+    //         windowOption->SetExtensionTag(true);
+    //         windowOption->SetWindowType(Rosen::WindowType::WINDOW_TYPE_APP_SUB_WINDOW);
+    //         windowOption->SetParentId(hostWindowId);
+    //         SetUIExtensionHostWindowId(hostWindowId);
+    //         isAppSubwindow = true;
+    //     } else if (windowType >= Rosen::WindowType::SYSTEM_WINDOW_BASE) {
+    //         windowOption->SetWindowType(Rosen::WindowType::WINDOW_TYPE_SYSTEM_SUB_WINDOW);
+    //         windowOption->SetParentId(parentWindowId);
+    //     } else {
+    //         windowOption->SetWindowType(Rosen::WindowType::WINDOW_TYPE_APP_SUB_WINDOW);
+    //         windowOption->SetParentId(parentWindowId);
+    //         isAppSubwindow = true;
+    //     }
+    //     auto defaultDisplay = Rosen::DisplayManager::GetInstance().GetDefaultDisplay();
+    //     if (!defaultDisplay) {
+    //         TAG_LOGE(AceLogTag::ACE_SUB_WINDOW, "DisplayManager GetDefaultDisplay failed");
+    //     }
+    //     CHECK_NULL_VOID(defaultDisplay);
+    //     windowOption->SetWindowRect({ 0, 0, defaultDisplay->GetWidth(), defaultDisplay->GetHeight() });
+    //     windowOption->SetWindowMode(Rosen::WindowMode::WINDOW_MODE_FLOATING);
+    //     SetUIExtensionSubwindowFlag(windowOption, isAppSubwindow, parentWindow);
+    //     window_ =
+    //         OHOS::Rosen::Window::Create("ARK_APP_SUBWINDOW_" + windowTag + parentWindowName + std::to_string(windowId_),
+    //             windowOption, parentWindow->GetContext());
+    //     if (!window_) {
+    //         SetIsRosenWindowCreate(false);
+    //         TAG_LOGW(AceLogTag::ACE_SUB_WINDOW, "Window create failed");
+    //     }
+    //     CHECK_NULL_VOID(window_);
+    // }
     std::string url = "";
     auto subSurface = window_->GetSurfaceNode();
     CHECK_NULL_VOID(subSurface);
@@ -326,35 +326,35 @@ NG::RectF SubwindowOhos::GetRect()
     return rect;
 }
 
-void SubwindowOhos::ShowPopup(const RefPtr<Component>& newComponent, bool disableTouchEvent)
-{
-    TAG_LOGD(AceLogTag::ACE_SUB_WINDOW, "show popup enter");
-#ifndef NG_BUILD
-    ShowWindow();
-    auto stack = GetStack();
-    CHECK_NULL_VOID(stack);
-    auto popup = AceType::DynamicCast<TweenComponent>(newComponent);
-    CHECK_NULL_VOID(popup);
-    stack->PopPopup(popup->GetId());
-    stack->PushComponent(newComponent, disableTouchEvent);
-    auto bubble = AceType::DynamicCast<BubbleComponent>(popup->GetChild());
-    if (bubble) {
-        bubble->SetWeakStack(WeakClaim(RawPtr(stack)));
-    }
-#endif
-}
+// void SubwindowOhos::ShowPopup(const RefPtr<Component>& newComponent, bool disableTouchEvent)
+// {
+//     TAG_LOGD(AceLogTag::ACE_SUB_WINDOW, "show popup enter");
+// #ifndef NG_BUILD
+//     ShowWindow();
+//     auto stack = GetStack();
+//     CHECK_NULL_VOID(stack);
+//     auto popup = AceType::DynamicCast<TweenComponent>(newComponent);
+//     CHECK_NULL_VOID(popup);
+//     stack->PopPopup(popup->GetId());
+//     stack->PushComponent(newComponent, disableTouchEvent);
+//     auto bubble = AceType::DynamicCast<BubbleComponent>(popup->GetChild());
+//     if (bubble) {
+//         bubble->SetWeakStack(WeakClaim(RawPtr(stack)));
+//     }
+// #endif
+// }
 
 bool SubwindowOhos::CancelPopup(const std::string& id)
 {
     TAG_LOGD(AceLogTag::ACE_SUB_WINDOW, "cancel popup enter");
 #ifndef NG_BUILD
-    auto stack = GetStack();
-    CHECK_NULL_RETURN(stack, false);
-    stack->PopPopup(id);
-    auto context = stack->GetContext().Upgrade();
-    CHECK_NULL_RETURN(context, false);
-    context->FlushPipelineImmediately();
-    HideWindow();
+    // auto stack = GetStack();
+    // CHECK_NULL_RETURN(stack, false);
+    // stack->PopPopup(id);
+    // auto context = stack->GetContext().Upgrade();
+    // CHECK_NULL_RETURN(context, false);
+    // context->FlushPipelineImmediately();
+    // HideWindow();
 #endif
     return true;
 }
@@ -432,8 +432,10 @@ void SubwindowOhos::ShowWindow(bool needFocus)
         return;
     }
     // Set min window hot area so that sub window can transparent event.
-    std::vector<Rosen::Rect> hotAreas;
-    Rosen::Rect rosenRect {};
+    // std::vector<Rosen::Rect> hotAreas;
+    // Rosen::Rect rosenRect {};
+    std::vector<Rect> hotAreas;
+    Rect rosenRect {};
     RectConverter(MIN_WINDOW_HOT_AREA, rosenRect);
     hotAreas.emplace_back(rosenRect);
     window_->SetTouchHotAreas(hotAreas);
@@ -570,13 +572,13 @@ void SubwindowOhos::AddMenu(const RefPtr<Component>& newComponent)
 {
     TAG_LOGD(AceLogTag::ACE_SUB_WINDOW, "add menu enter");
 #ifndef NG_BUILD
-    TAG_LOGI(AceLogTag::ACE_SUB_WINDOW, "Subwindow push new component start.");
-    auto stack = GetStack();
-    CHECK_NULL_VOID(stack);
-    // Push the component
-    stack->PopMenu();
-    stack->PushComponent(newComponent);
-    popup_ = AceType::DynamicCast<SelectPopupComponent>(newComponent);
+    // TAG_LOGI(AceLogTag::ACE_SUB_WINDOW, "Subwindow push new component start.");
+    // auto stack = GetStack();
+    // CHECK_NULL_VOID(stack);
+    // // Push the component
+    // stack->PopMenu();
+    // stack->PushComponent(newComponent);
+    // popup_ = AceType::DynamicCast<SelectPopupComponent>(newComponent);
 #endif
 }
 
@@ -587,15 +589,15 @@ void SubwindowOhos::ClearMenu()
         return;
     }
 #ifndef NG_BUILD
-    TAG_LOGI(AceLogTag::ACE_SUB_WINDOW, "Subwindow Clear menu start.");
-    auto stack = GetStack();
-    CHECK_NULL_VOID(stack);
-    // Pop the component
-    stack->PopMenu();
-    auto context = stack->GetContext().Upgrade();
-    CHECK_NULL_VOID(context);
-    context->FlushPipelineImmediately();
-    HideWindow();
+    // TAG_LOGI(AceLogTag::ACE_SUB_WINDOW, "Subwindow Clear menu start.");
+    // auto stack = GetStack();
+    // CHECK_NULL_VOID(stack);
+    // // Pop the component
+    // stack->PopMenu();
+    // auto context = stack->GetContext().Upgrade();
+    // CHECK_NULL_VOID(context);
+    // context->FlushPipelineImmediately();
+    // HideWindow();
 #endif
 }
 
@@ -815,12 +817,12 @@ void SubwindowOhos::ClearPopupNG()
     context->FlushPipelineImmediately();
 }
 
-void SubwindowOhos::ShowMenu(const RefPtr<Component>& newComponent)
-{
-    TAG_LOGI(AceLogTag::ACE_SUB_WINDOW, "show menu enter");
-    ShowWindow();
-    AddMenu(newComponent);
-}
+// void SubwindowOhos::ShowMenu(const RefPtr<Component>& newComponent)
+// {
+//     TAG_LOGI(AceLogTag::ACE_SUB_WINDOW, "show menu enter");
+//     ShowWindow();
+//     AddMenu(newComponent);
+// }
 
 void SubwindowOhos::CloseMenu()
 {
@@ -829,9 +831,9 @@ void SubwindowOhos::CloseMenu()
     if (!isShowed_) {
         return;
     }
-    if (popup_) {
-        popup_->CloseContextMenu();
-    }
+    // if (popup_) {
+    //     popup_->CloseContextMenu();
+    // }
 #endif
 }
 
@@ -854,7 +856,8 @@ void SubwindowOhos::DeleteHotAreas(int32_t nodeId)
     TAG_LOGI(AceLogTag::ACE_SUB_WINDOW, "delete hot area %{public}d", nodeId);
     hotAreasMap_.erase(nodeId);
 
-    std::vector<Rosen::Rect> hotAreas;
+    // std::vector<Rosen::Rect> hotAreas;
+    std::vector<Rect> hotAreas;
     for (auto it = hotAreasMap_.begin(); it != hotAreasMap_.end(); it++) {
         hotAreas.insert(hotAreas.end(), it->second.begin(), it->second.end());
     }
@@ -867,9 +870,10 @@ void SubwindowOhos::SetHotAreas(const std::vector<Rect>& rects, int32_t nodeId)
     TAG_LOGD(AceLogTag::ACE_SUB_WINDOW, "set hot areas enter");
     CHECK_NULL_VOID(window_);
 
-    std::vector<Rosen::Rect> hotAreas;
-    Rosen::Rect rosenRect {};
-
+    // std::vector<Rosen::Rect> hotAreas;
+    // Rosen::Rect rosenRect {};
+    std::vector<Rect> hotAreas;
+    Rect rosenRect {};
     TAG_LOGI(AceLogTag::ACE_SUB_WINDOW, "set hot area %{public}d", nodeId);
     for (const auto& rect : rects) {
         TAG_LOGD(AceLogTag::ACE_SUB_WINDOW, "set hot area rect %{public}s", rect.ToString().c_str());
@@ -880,23 +884,24 @@ void SubwindowOhos::SetHotAreas(const std::vector<Rect>& rects, int32_t nodeId)
         hotAreasMap_[nodeId] = hotAreas;
     }
 
-    std::vector<Rosen::Rect> hotAreasNow;
+    // std::vector<Rosen::Rect> hotAreasNow;
+    std::vector<Rect> hotAreasNow;
     for (auto it = hotAreasMap_.begin(); it != hotAreasMap_.end(); it++) {
         hotAreasNow.insert(hotAreasNow.end(), it->second.begin(), it->second.end());
     }
     window_->SetTouchHotAreas(hotAreasNow);
 }
 
-void SubwindowOhos::RectConverter(const Rect& rect, Rosen::Rect& rosenRect)
-{
-    rosenRect.posX_ = static_cast<int>(rect.GetOffset().GetX());
-    rosenRect.posY_ = static_cast<int>(rect.GetOffset().GetY());
-    rosenRect.width_ = static_cast<uint32_t>(rect.GetSize().Width());
-    rosenRect.height_ = static_cast<uint32_t>(rect.GetSize().Height());
-    TAG_LOGI(AceLogTag::ACE_SUB_WINDOW,
-        "Convert rect to rosenRect, x is %{public}d, y is %{public}d, width is %{public}d, height is %{public}d",
-        rosenRect.posX_, rosenRect.posY_, rosenRect.width_, rosenRect.height_);
-}
+// void SubwindowOhos::RectConverter(const Rect& rect, Rosen::Rect& rosenRect)
+// {
+//     rosenRect.posX_ = static_cast<int>(rect.GetOffset().GetX());
+//     rosenRect.posY_ = static_cast<int>(rect.GetOffset().GetY());
+//     rosenRect.width_ = static_cast<uint32_t>(rect.GetSize().Width());
+//     rosenRect.height_ = static_cast<uint32_t>(rect.GetSize().Height());
+//     TAG_LOGI(AceLogTag::ACE_SUB_WINDOW,
+//         "Convert rect to rosenRect, x is %{public}d, y is %{public}d, width is %{public}d, height is %{public}d",
+//         rosenRect.posX_, rosenRect.posY_, rosenRect.width_, rosenRect.height_);
+// }
 
 RefPtr<NG::FrameNode> SubwindowOhos::ShowDialogNG(
     const DialogProperties& dialogProps, std::function<void()>&& buildFunc)

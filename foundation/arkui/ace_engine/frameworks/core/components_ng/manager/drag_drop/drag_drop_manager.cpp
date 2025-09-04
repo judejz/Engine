@@ -880,17 +880,18 @@ void DragDropManager::DoDropAction(const RefPtr<FrameNode>& dragFrameNode, const
 
 RefPtr<UnifiedData> DragDropManager::RequestUDMFDataWithUDKey(const std::string& udKey)
 {
-    if (udKey.empty()) {
-        TAG_LOGI(AceLogTag::ACE_DRAG, "udKey is empty");
-        return nullptr;
-    }
-    RefPtr<UnifiedData> udData = UdmfClient::GetInstance()->CreateUnifiedData();
-    auto ret = UdmfClient::GetInstance()->GetData(udData, udKey);
-    if (ret != 0) {
-        TAG_LOGI(AceLogTag::ACE_DRAG, "Get udmfData failed");
-        return nullptr;
-    }
-    return udData;
+    // if (udKey.empty()) {
+    //     TAG_LOGI(AceLogTag::ACE_DRAG, "udKey is empty");
+    //     return nullptr;
+    // }
+    // RefPtr<UnifiedData> udData = UdmfClient::GetInstance()->CreateUnifiedData();
+    // auto ret = UdmfClient::GetInstance()->GetData(udData, udKey);
+    // if (ret != 0) {
+    //     TAG_LOGI(AceLogTag::ACE_DRAG, "Get udmfData failed");
+    //     return nullptr;
+    // }
+    // return udData;
+    return nullptr;
 }
 
 void DragDropManager::TryGetDataBackGround(
@@ -934,16 +935,17 @@ void DragDropManager::TryGetDataBackGround(
 bool DragDropManager::CheckRemoteData(
     const RefPtr<FrameNode>& dragFrameNode, const PointerEvent& pointerEvent, const std::string& udKey)
 {
-    if (udKey.empty()) {
-        return false;
-    }
-    std::string remoteUdKey = udKey;
-    auto isRemoteData = UdmfClient::GetInstance()->GetRemoteStatus(remoteUdKey);
-    if (isRemoteData) {
-        TAG_LOGI(AceLogTag::ACE_DRAG, "Stop drag with motion drag action.");
-        TryGetDataBackGround(dragFrameNode, pointerEvent, udKey);
-    }
-    return isRemoteData;
+    // if (udKey.empty()) {
+    //     return false;
+    // }
+    // std::string remoteUdKey = udKey;
+    // auto isRemoteData = UdmfClient::GetInstance()->GetRemoteStatus(remoteUdKey);
+    // if (isRemoteData) {
+    //     TAG_LOGI(AceLogTag::ACE_DRAG, "Stop drag with motion drag action.");
+    //     TryGetDataBackGround(dragFrameNode, pointerEvent, udKey);
+    // }
+    // return isRemoteData;
+    return true;
 }
 
 void DragDropManager::OnDragDrop(RefPtr<OHOS::Ace::DragEvent>& event, const RefPtr<FrameNode>& dragFrameNode,
@@ -2015,25 +2017,25 @@ void DragDropManager::PushGatherPixelMap(const RefPtr<PixelMap>& pixelMap)
 
 void DragDropManager::GetGatherPixelMap(DragDataCore& dragData, float scale, float previewWidth, float previewHeight)
 {
-    for (const auto& gatherPixelMap : gatherPixelMaps_) {
-        RefPtr<PixelMap> pixelMapDuplicated = gatherPixelMap;
-#if defined(PIXEL_MAP_SUPPORTED)
-        pixelMapDuplicated = PixelMap::CopyPixelMap(gatherPixelMap);
-        if (!pixelMapDuplicated) {
-            TAG_LOGW(AceLogTag::ACE_DRAG, "Copy PixelMap is failure!");
-            pixelMapDuplicated = gatherPixelMap;
-        }
-#endif
-        auto width = pixelMapDuplicated->GetWidth() * scale;
-        auto height = pixelMapDuplicated->GetHeight() * scale;
-        auto updateScale = scale;
-        if (((width > previewWidth) || (height > previewHeight)) && !NearZero(width) && !NearZero(height)) {
-            updateScale *= std::min(previewWidth / width, previewHeight / height);
-        }
-        pixelMapDuplicated->Scale(updateScale, updateScale, AceAntiAliasingOption::HIGH);
-        dragData.shadowInfos.push_back({ pixelMapDuplicated, 0.0f, 0.0f });
-    }
-    gatherPixelMaps_.clear();
+//     for (const auto& gatherPixelMap : gatherPixelMaps_) {
+//         RefPtr<PixelMap> pixelMapDuplicated = gatherPixelMap;
+// #if defined(PIXEL_MAP_SUPPORTED)
+//         pixelMapDuplicated = PixelMap::CopyPixelMap(gatherPixelMap);
+//         if (!pixelMapDuplicated) {
+//             TAG_LOGW(AceLogTag::ACE_DRAG, "Copy PixelMap is failure!");
+//             pixelMapDuplicated = gatherPixelMap;
+//         }
+// #endif
+//         auto width = pixelMapDuplicated->GetWidth() * scale;
+//         auto height = pixelMapDuplicated->GetHeight() * scale;
+//         auto updateScale = scale;
+//         if (((width > previewWidth) || (height > previewHeight)) && !NearZero(width) && !NearZero(height)) {
+//             updateScale *= std::min(previewWidth / width, previewHeight / height);
+//         }
+//         pixelMapDuplicated->Scale(updateScale, updateScale, AceAntiAliasingOption::HIGH);
+//         dragData.shadowInfos.push_back({ pixelMapDuplicated, 0.0f, 0.0f });
+//     }
+//     gatherPixelMaps_.clear();
     return;
 }
 
@@ -2068,14 +2070,14 @@ void DragDropManager::FireOnDragLeave(
 
 bool DragDropManager::IsUIExtensionShowPlaceholder(const RefPtr<NG::UINode>& node)
 {
-#ifdef WINDOW_SCENE_SUPPORTED
-    CHECK_NULL_RETURN(node, true);
-    auto pipeline = PipelineContext::GetCurrentContext();
-    CHECK_NULL_RETURN(pipeline, true);
-    auto manager = pipeline->GetUIExtensionManager();
-    CHECK_NULL_RETURN(manager, true);
-    return manager->IsShowPlaceholder(node->GetId());
-#endif
+// #ifdef WINDOW_SCENE_SUPPORTED
+//     CHECK_NULL_RETURN(node, true);
+//     auto pipeline = PipelineContext::GetCurrentContext();
+//     CHECK_NULL_RETURN(pipeline, true);
+//     auto manager = pipeline->GetUIExtensionManager();
+//     CHECK_NULL_RETURN(manager, true);
+//     return manager->IsShowPlaceholder(node->GetId());
+// #endif
     return true;
 }
 

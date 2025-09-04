@@ -47,6 +47,10 @@
 #include "core/pipeline_ng/ui_task_scheduler.h"
 #include "interfaces/inner_api/ace/modal_ui_extension_config.h"
 
+#ifndef DIALOG_COMPONENTS_SUPPORTED
+#define DIALOG_COMPONENTS_SUPPORTED
+#endif
+
 namespace OHOS::Ace::NG {
 
 struct PopupInfo {
@@ -92,6 +96,11 @@ struct CustomKeyboardOffsetInfo {
     float finalOffset = 0.0f;
     float inAniStartOffset = 0.0f;
     float outAniEndOffset = 0.0f;
+};
+
+struct OverlayManagerInfo {
+    bool renderRootOverlay = true;
+    bool enableBackPressedEvent = false;
 };
 
 // StageManager is the base class for root render node to perform page switch.

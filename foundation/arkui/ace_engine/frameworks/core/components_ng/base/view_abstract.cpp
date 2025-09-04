@@ -1886,7 +1886,7 @@ void ViewAbstract::DismissDialog()
             overlayManager->PopModalDialog(dialogPattern->GetHost()->GetId());
         }
 #if !defined(PREVIEW) && !defined(ACE_UNITTEST) && defined(OHOS_PLATFORM)
-        UiSessionManager::GetInstance().ReportComponentChangeEvent("onVisibleChange", "destroy");
+        // UiSessionManager::GetInstance().ReportComponentChangeEvent("onVisibleChange", "destroy");
 #endif
     }
 #endif

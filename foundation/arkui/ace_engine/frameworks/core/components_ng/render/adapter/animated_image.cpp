@@ -59,11 +59,11 @@ RefPtr<CanvasImage> AnimatedImage::Create(
     CHECK_NULL_RETURN(skData, nullptr);
     auto codec = SkCodec::MakeFromData(skData);
     CHECK_NULL_RETURN(codec, nullptr);
-    if (SystemProperties::GetImageFrameworkEnabled()) {
-        auto src = ImageSource::Create(skData->bytes(), skData->size());
-        CHECK_NULL_RETURN(src, nullptr);
-        return MakeRefPtr<AnimatedPixmap>(codec, src, size, url);
-    }
+    // if (SystemProperties::GetImageFrameworkEnabled()) {
+    //     auto src = ImageSource::Create(skData->bytes(), skData->size());
+    //     CHECK_NULL_RETURN(src, nullptr);
+    //     return MakeRefPtr<AnimatedPixmap>(codec, src, size, url);
+    // }
     return MakeRefPtr<AnimatedSkImage>(std::move(codec), url);
 }
 #else
@@ -77,11 +77,11 @@ RefPtr<CanvasImage> AnimatedImage::Create(
     auto skData = SkData::MakeWithProc(rsData->GetData(), rsData->GetSize(), RSDataWrapperReleaseProc, wrapper);
     auto codec = SkCodec::MakeFromData(skData);
     CHECK_NULL_RETURN(codec, nullptr);
-    if (SystemProperties::GetImageFrameworkEnabled()) {
-        auto src = ImageSource::Create(static_cast<const uint8_t*>(rsData->GetData()), rsData->GetSize());
-        CHECK_NULL_RETURN(src, nullptr);
-        return MakeRefPtr<AnimatedPixmap>(codec, src, size, url);
-    }
+    // if (SystemProperties::GetImageFrameworkEnabled()) {
+    //     auto src = ImageSource::Create(static_cast<const uint8_t*>(rsData->GetData()), rsData->GetSize());
+    //     CHECK_NULL_RETURN(src, nullptr);
+    //     return MakeRefPtr<AnimatedPixmap>(codec, src, size, url);
+    // }
     return MakeRefPtr<AnimatedRSImage>(std::move(codec), url);
 }
 #endif

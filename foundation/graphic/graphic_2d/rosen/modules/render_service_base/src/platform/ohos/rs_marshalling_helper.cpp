@@ -1572,19 +1572,19 @@ bool RSMarshallingHelper::Marshalling(Parcel& parcel, const std::shared_ptr<Draw
         return ret;
     }
 #ifdef ROSEN_OHOS
-    std::vector<sptr<SurfaceBuffer>> surfaceBufferVec;
-    uint32_t surfaceBufferSize = val->GetAllSurfaceBuffer(surfaceBufferVec);
-    ret = parcel.WriteUint32(surfaceBufferSize);
-    if (surfaceBufferSize > 0) {
-        for (const auto& object : surfaceBufferVec) {
-            if (!object) {
-                ROSEN_LOGE("RSMarshallingHelper::Marshalling DrawCmdList surfaceBufferVec has null object");
-                return false;
-            }
-            MessageParcel* parcelSurfaceBuffer = static_cast<MessageParcel*>(&parcel);
-            WriteSurfaceBufferImpl(*parcelSurfaceBuffer, object->GetSeqNum(), object);
-        }
-    }
+    // std::vector<sptr<SurfaceBuffer>> surfaceBufferVec;
+    // uint32_t surfaceBufferSize = val->GetAllSurfaceBuffer(surfaceBufferVec);
+    // ret = parcel.WriteUint32(surfaceBufferSize);
+    // if (surfaceBufferSize > 0) {
+    //     for (const auto& object : surfaceBufferVec) {
+    //         if (!object) {
+    //             ROSEN_LOGE("RSMarshallingHelper::Marshalling DrawCmdList surfaceBufferVec has null object");
+    //             return false;
+    //         }
+    //         MessageParcel* parcelSurfaceBuffer = static_cast<MessageParcel*>(&parcel);
+    //         WriteSurfaceBufferImpl(*parcelSurfaceBuffer, object->GetSeqNum(), object);
+    //     }
+    // }
 #endif
     return ret;
 }
@@ -1720,27 +1720,27 @@ bool RSMarshallingHelper::Unmarshalling(Parcel& parcel, std::shared_ptr<Drawing:
         return ret;
     }
 #ifdef ROSEN_OHOS
-    uint32_t surfaceBufferSize = parcel.ReadUint32();
-    if (surfaceBufferSize > 0) {
-        if (surfaceBufferSize > PARTICLE_UPPER_LIMIT) {
-            return false;
-        }
-        std::vector<sptr<SurfaceBuffer>> surfaceBufferVec;
-        for (uint32_t i = 0; i < surfaceBufferSize; ++i) {
-            sptr<SurfaceBuffer> surfaceBuffer;
-            MessageParcel* parcelSurfaceBuffer = static_cast<MessageParcel*>(&parcel);
-            uint32_t sequence = 0U;
-            GSError retCode = ReadSurfaceBufferImpl(*parcelSurfaceBuffer, sequence, surfaceBuffer);
-            if (retCode != GSERROR_OK) {
-                ROSEN_LOGE(
-                    "RSMarshallingHelper::Unmarshalling DrawCmdList failed read surfaceBuffer: %{public}d %{public}d",
-                    i, retCode);
-                return false;
-            }
-            surfaceBufferVec.emplace_back(surfaceBuffer);
-        }
-        val->SetupSurfaceBuffer(surfaceBufferVec);
-    }
+    // uint32_t surfaceBufferSize = parcel.ReadUint32();
+    // if (surfaceBufferSize > 0) {
+    //     if (surfaceBufferSize > PARTICLE_UPPER_LIMIT) {
+    //         return false;
+    //     }
+    //     std::vector<sptr<SurfaceBuffer>> surfaceBufferVec;
+    //     for (uint32_t i = 0; i < surfaceBufferSize; ++i) {
+    //         sptr<SurfaceBuffer> surfaceBuffer;
+    //         MessageParcel* parcelSurfaceBuffer = static_cast<MessageParcel*>(&parcel);
+    //         uint32_t sequence = 0U;
+    //         GSError retCode = ReadSurfaceBufferImpl(*parcelSurfaceBuffer, sequence, surfaceBuffer);
+    //         if (retCode != GSERROR_OK) {
+    //             ROSEN_LOGE(
+    //                 "RSMarshallingHelper::Unmarshalling DrawCmdList failed read surfaceBuffer: %{public}d %{public}d",
+    //                 i, retCode);
+    //             return false;
+    //         }
+    //         surfaceBufferVec.emplace_back(surfaceBuffer);
+    //     }
+    //     val->SetupSurfaceBuffer(surfaceBufferVec);
+    // }
 #endif
     val->UnmarshallingDrawOps();
     return ret;

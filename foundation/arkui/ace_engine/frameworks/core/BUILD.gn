@@ -113,12 +113,12 @@ template("ace_core_ng_source_set") {
       "gestures/velocity_tracker.cpp",
 
       # image
-      "image/animated_image_player.cpp",
+      # "image/animated_image_player.cpp",
       "image/image_cache.cpp",
-      "image/image_compressor.cpp",
+      # "image/image_compressor.cpp",
       "image/image_file_cache.cpp",
-      "image/image_provider.cpp",
-      "image/image_loader.cpp",
+      # "image/image_provider.cpp",
+      # "image/image_loader.cpp",
       "image/image_object_animated.cpp",
       "image/image_source_info.cpp",
 
@@ -155,7 +155,7 @@ template("ace_core_ng_source_set") {
       # v1 deps
       "$root_out_dir/arkui/framework/core/components/theme/theme_constants_default.cpp",
       "$root_out_dir/arkui/framework/core/components/theme/theme_constants_tv.cpp",
-      "components/common/painter/rosen_svg_painter.cpp",
+      # "components/common/painter/rosen_svg_painter.cpp",
       "components/custom_paint/render_custom_paint_creator.cpp",
       "components/custom_paint/rosen_render_custom_paint.cpp",
       "components/dialog/dialog_theme.cpp",
@@ -190,16 +190,25 @@ template("ace_core_ng_source_set") {
       "common/recorder/node_data_cache.cpp",
 
       # text
-      "text/text_emoji_processor.cpp",
+      # "text/text_emoji_processor.cpp",
     ]
-    include_dirs = []
-    deps = []
+    include_dirs = ["$ace_root"]
+
     include_dirs += [
       "//foundation/appframework/ability/ability_runtime/cross_platform/frameworks/native/base/event_handler/include",
       "//foundation/appframework/ability/ability_runtime/cross_platform/interfaces/inner_api/error",
       "//foundation/graphic/graphic_2d/utils/color_manager/export",
       "//foundation/multimedia/image_framework/interfaces/innerkits/include",
       "//foundation/graphic/graphic_surface/interfaces/inner_api/surface",
+      "//foundation/graphic/graphic_2d/rosen/modules/platform/eventhandler",
+      "//foundation/graphic/graphic_2d/rosen/modules/2d_graphics/src",
+      "//foundation/graphic/graphic_2d/rosen/modules/2d_graphics/include",
+      "//foundation/graphic/graphic_2d/rosen/modules/2d_graphics/src/drawing/engine_adapter",
+      "//foundation/graphic/graphic_2d/rosen/modules/2d_engine/rosen_text/export",
+      "//foundation/graphic/graphic_surface/interfaces/inner_api/utils",
+      "//foundation/graphic/graphic_2d/rosen/modules/2d_graphics/src/drawing",
+      "//third_party/skia/third_party/externals/harfbuzz/src",
+      "//foundation/graphic/graphic_2d/rosen/modules/texgine/texgine_drawing/src",
     ]
   
     if (defined(grid_components_support) && grid_components_support) {
@@ -218,6 +227,12 @@ template("ace_core_ng_source_set") {
       "components/video/resource/ext_texture.cpp",
       "components/video/resource/resource.cpp",
     ]
+
+    deps = [
+      "//third_party/bounds_checking_function:libsec_static",
+      "//utils/c_utils/base:utilsbase",
+    ]
+
     if (defined(tabs_components_support) && tabs_components_support) {
       deps += [
         "$ace_root/frameworks/core/components/tab_bar:ace_core_components_tab_bar_$platform",
@@ -257,6 +272,7 @@ template("ace_core_ng_source_set") {
       sources -= [ "common/container_scope.cpp" ]
       deps += [ "$ace_interfaces:ace_container_scope_static" ]
     }
+    print("sjq:   cjmp: $platform")
     deps += [
       "$ace_root/frameworks/core/components_ng/animation:ace_core_components_animation_ng_$platform",
       "$ace_root/frameworks/core/components_ng/base:ace_core_components_base_ng_$platform",
@@ -273,30 +289,31 @@ template("ace_core_ng_source_set") {
       "$ace_root/frameworks/core/components_ng/syntax:ace_core_components_syntax_ng_$platform",
     ]
 
-    if (defined(svg_dom_components_support) && svg_dom_components_support) {
+    # if (defined(svg_dom_components_support) && svg_dom_components_support) {
       deps += [
         "$ace_root/frameworks/core/components_ng/svg:ace_core_components_svg_ng_$platform",
       ]
-    }
-    if (defined(patternlock_components_support) && patternlock_components_support) {
+    # }
+    # if (defined(patternlock_components_support) && patternlock_components_support) {
       deps += [
         "$ace_root/frameworks/core/components_ng/pattern/patternlock:ace_core_components_patternlock_pattern_ng_$platform",
       ]
-    }
-    if (defined(qrcode_components_support) && qrcode_components_support) {
+    # }
+    # if (defined(qrcode_components_support) && qrcode_components_support) {
       deps += [
         "$ace_root/frameworks/core/components_ng/pattern/qrcode:ace_core_components_qrcode_pattern_ng_$platform",
       ]
-    }
+    # }
     if (defined(platformview_components_support) && platformview_components_support) {
       deps += [
         "$ace_root/frameworks/core/components_ng/pattern/platformview:ace_core_components_platformview_pattern_ng_$platform",
       ]
     }
-    if (defined(config.enable_ability_component) &&
-        config.enable_ability_component) {
-      deps += [ "$ace_root/frameworks/core/components_ng/pattern/ability_component:ace_core_components_ability_component_pattern_ng_$platform" ]
-    }
+    # SJQ: TODO
+    # if (defined(config.enable_ability_component) &&
+    #     config.enable_ability_component) {
+    #   deps += [ "$ace_root/frameworks/core/components_ng/pattern/ability_component:ace_core_components_ability_component_pattern_ng_$platform" ]
+    # }
     if (defined(config.web_components_support) &&
         config.web_components_support) {
       deps += [ "$ace_root/frameworks/core/components_ng/pattern/web:ace_core_components_web_pattern_ng_$platform" ]
@@ -314,10 +331,10 @@ template("ace_core_ng_source_set") {
         "common/rosen/rosen_convert_helper.cpp",
       ]
       if (is_ohos) {
-        external_deps += [ "graphic_2d:libtexgine" ]
-        if (enable_graphic_text_gine) {
-          external_deps += [ "graphic_2d:rosen_text" ]
-        }
+        # external_deps += [ "graphic_2d:libtexgine" ]
+        # if (enable_graphic_text_gine) {
+        #   external_deps += [ "graphic_2d:rosen_text" ]
+        # }
         defines += [ "TEXGINE_SUPPORT_FOR_OHOS" ]
       }
       deps += [
@@ -327,8 +344,8 @@ template("ace_core_ng_source_set") {
     }
     if (defined(config.window_scene_support) && config.window_scene_support) {
       deps += [
-        "$ace_root/frameworks/core/components_ng/pattern/ui_extension:ace_core_components_ui_extension_pattern_ng_$platform",
-        "$ace_root/frameworks/core/components_ng/pattern/window_scene:ace_core_components_window_scene_$platform",
+        # "$ace_root/frameworks/core/components_ng/pattern/ui_extension:ace_core_components_ui_extension_pattern_ng_$platform",
+        # "$ace_root/frameworks/core/components_ng/pattern/window_scene:ace_core_components_window_scene_$platform",
       ]
     }
 
@@ -354,7 +371,7 @@ template("ace_core_ng_source_set") {
         config.plugin_components_support) {
       deps += [ "$ace_root/frameworks/core/components_ng/pattern/plugin:ace_core_components_plugin_pattern_ng_$platform" ]
       sources += [ "common/plugin_manager.cpp" ]
-      external_deps += [ "c_utils:utils" ]
+      external_deps += [ "c_utils:utilsbase" ]
     }
 
     if (defined(security_components_support) && security_components_support) {
@@ -381,8 +398,9 @@ template("ace_core_ng_source_set") {
     cflags_cc += invoker.cflags_cc
   }
 }
-
+print("sjq: ace_core_ng_source_set end")
 foreach(item, ace_platforms) {
+  print("sjq: ace_core_ng_source_set for platform: " + item.name)
   ace_core_ng_source_set("ace_core_ng_" + item.name) {
     platform = item.name
 

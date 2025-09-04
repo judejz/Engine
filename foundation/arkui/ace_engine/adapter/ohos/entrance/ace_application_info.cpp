@@ -58,14 +58,14 @@ void AceApplicationInfoImpl::ChangeLocale(const std::string& language, const std
     std::string countryOrRegionUpper = countryOrRegion;
     std::transform(countryOrRegion.begin(), countryOrRegion.end(), countryOrRegionUpper.begin(), ::tolower);
 
-    std::unique_ptr<Global::Resource::ResConfig> resConfig(Global::Resource::CreateResConfig());
-    resourceManager_->GetResConfig(*resConfig);
+    // std::unique_ptr<Global::Resource::ResConfig> resConfig(Global::Resource::CreateResConfig());
+    // resourceManager_->GetResConfig(*resConfig);
 
-    auto localeInfo = resConfig->GetLocaleInfo();
-    CHECK_NULL_VOID(localeInfo);
+    // auto localeInfo = resConfig->GetLocaleInfo();
+    // CHECK_NULL_VOID(localeInfo);
     auto script = Localization::ComputeScript(language, countryOrRegion);
-    resConfig->SetLocaleInfo(languageLower.c_str(), script.c_str(), countryOrRegionUpper.c_str());
-    resourceManager_->UpdateResConfig(*resConfig);
+    // resConfig->SetLocaleInfo(languageLower.c_str(), script.c_str(), countryOrRegionUpper.c_str());
+    // resourceManager_->UpdateResConfig(*resConfig);
 
     SetLocale(languageLower, countryOrRegionUpper, (script.empty()) ? "" : script, "");
 }

@@ -17,7 +17,7 @@
 
 #include <hitrace_meter.h>
 #include <hilog/log.h>
-#include "parameters.h"
+// #include "parameters.h"
 
 ScopedBytrace::ScopedBytrace(const std::string& proc) : proc_(proc)
 {
@@ -39,8 +39,10 @@ void ScopedBytrace::End()
     }
 }
 
-bool ScopedDebugTrace::debugTraceEnabled_ =
-    std::atoi((OHOS::system::GetParameter("persist.sys.graphic.openDebugTrace", "0")).c_str()) != 0;
+// bool ScopedDebugTrace::debugTraceEnabled_ =
+//     std::atoi((OHOS::system::GetParameter("persist.sys.graphic.openDebugTrace", "0")).c_str()) != 0;
+bool ScopedDebugTrace::debugTraceEnabled_ = true;
+
 ScopedDebugTrace::ScopedDebugTrace(const std::string& traceStr)
 {
     if (debugTraceEnabled_) {

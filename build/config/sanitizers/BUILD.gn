@@ -620,8 +620,10 @@ config("sanitizer_trap_all_flags") {
 
 config("cfi_trap_function_flags") {
   if (is_ohos && target_cpu == "arm64") {
-    cflags = [ "-fcfi-trap-function=__cfi_fail_report" ]
-    ldflags = [ "-fcfi-trap-function=__cfi_fail_report" ]
+    # cflags = [ "-fcfi-trap-function=__cfi_fail_report" ]
+    # ldflags = [ "-fcfi-trap-function=__cfi_fail_report" ]
+    cflags = []
+    ldflags = []
   }
 }
 

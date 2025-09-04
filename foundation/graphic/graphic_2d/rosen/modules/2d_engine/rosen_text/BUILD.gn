@@ -155,7 +155,10 @@ if (enable_text_gine) {
       "$rosen_root/modules/2d_engine/rosen_text/skia_txt/txt/src",
     ]
 
-    include_dirs += [ "//third_party/bounds_checking_function/include" ]
+    include_dirs += [
+      "//third_party/bounds_checking_function/include",
+      "//foundation/graphic/graphic_2d/rosen/modules/utils",
+    ]
 
     defines += [
       "USE_GRAPHIC_TEXT_GINE",

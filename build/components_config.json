@@ -1,5 +1,5 @@
 {
-  "bubble_popup_support" : true,
+  "bubble_popup_support" : false,
   "calendar_components_support" : false,
   "canvas_components_support" : false,
   "checkbox_components_support" : true,

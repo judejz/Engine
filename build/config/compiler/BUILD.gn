@@ -1260,6 +1260,7 @@ config("optimize") {
     "-fno-unwind-tables",
     "-fno-asynchronous-unwind-tables",
     "-flto=thin",
+    "-fsplit-lto-unit"
   ]
 
   ldflags = common_optimize_on_ldflags

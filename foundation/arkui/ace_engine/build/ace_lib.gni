@@ -32,8 +32,8 @@ template("libace_static") {
     external_deps = []
     if (use_mingw_win || use_mac || use_linux) {
       external_deps += [
-        "icu:shared_icui18n",
-        "icu:shared_icuuc",
+        # "icu:shared_icui18n",
+        # "icu:shared_icuuc",
       ]
     }
     deps += [
@@ -51,7 +51,8 @@ template("libace_static") {
     }
     configs = [ "$ace_root:ace_coverage_config" ]
     if (use_hilog) {
-      external_deps += [ "hilog:libhilog" ]
+      print("sjq: external_deps += ")
+      external_deps += [ "//utils/hiviewdfx/hilog/interfaces/native/innerkits:libhilog_base" ]
     }
     part_name = ace_engine_part
     subsystem_name = ace_engine_subsystem
@@ -59,32 +60,32 @@ template("libace_static") {
 }
 
 # build platform engine sources
-template("ace_bridge_engine") {
-  forward_variables_from(invoker, "*")
+# template("ace_bridge_engine") {
+#   forward_variables_from(invoker, "*")
 
-  ohos_shared_library(target_name) {
-    configs = [ "$ace_root:ace_coverage_config" ]
-    deps = []
+#   ohos_shared_library(target_name) {
+#     configs = [ "$ace_root:ace_coverage_config" ]
+#     deps = []
 
-    assert(defined(platform) && (platform == "ohos" || platform == "ohos_ng"),
-           "Only ohos need separated engine lib")
+#     assert(defined(platform) && (platform == "ohos" || platform == "ohos_ng"),
+#            "Only ohos need separated engine lib")
 
-    if (use_hilog) {
-      external_deps = [ "hilog:libhilog" ]
-    }
-    if (build_type == "engine") {
-      if (use_js_debug) {
-        deps += [ "$ace_root/frameworks/bridge/frontend_delegate/engine:js_engine_${engine_name}_debug_$platform" ]
-      } else {
-        deps += [ "$ace_root/frameworks/bridge/frontend_delegate/engine:js_engine_${engine_name}_$platform" ]
-      }
-    } else if (build_type == "engine_declarative") {
-      deps += [ "$ace_root/frameworks/bridge/declarative_frontend:declarative_js_engine_${engine_name}_$platform" ]
-    } else if (build_type == "engine_pa") {
-      deps += [ "$ace_root/${pa_engine_path}/engine:js_pa_engine_${engine_name}_$platform" ]
-    }
+#     if (use_hilog) {
+#       external_deps = [ "hilog:libhilog" ]
+#     }
+#     if (build_type == "engine") {
+#       if (use_js_debug) {
+#         deps += [ "$ace_root/frameworks/bridge/frontend_delegate/engine:js_engine_${engine_name}_debug_$platform" ]
+#       } else {
+#         deps += [ "$ace_root/frameworks/bridge/frontend_delegate/engine:js_engine_${engine_name}_$platform" ]
+#       }
+#     } else if (build_type == "engine_declarative") {
+#       deps += [ "$ace_root/frameworks/bridge/declarative_frontend:declarative_js_engine_${engine_name}_$platform" ]
+#     } else if (build_type == "engine_pa") {
+#       deps += [ "$ace_root/${pa_engine_path}/engine:js_pa_engine_${engine_name}_$platform" ]
+#     }
 
-    subsystem_name = ace_engine_subsystem
-    part_name = ace_engine_part
-  }
-}
+#     subsystem_name = ace_engine_subsystem
+#     part_name = ace_engine_part
+#   }
+# }

@@ -16,7 +16,7 @@
 #include "txt/platform.h"
 
 #ifndef OHOS_STANDARD_SYSTEM
-#include "third_party/skia/src/ports/SkFontMgr_ohos.h"
+// #include "third_party/skia/src/ports/SkFontMgr_ohos.h"
 #endif
 
 namespace OHOS {
@@ -25,9 +25,10 @@ namespace SPText {
 std::vector<std::string> GetDefaultFontFamilies()
 {
 #ifdef OHOS_STANDARD_SYSTEM
+    // return { "OhosThemeFont", "HarmonyOS-Sans" };
     return { "OhosThemeFont", "HarmonyOS-Sans" };
 #else
-    return "sans-serif";
+    return {"sans-serif"};
 #endif
 }
 

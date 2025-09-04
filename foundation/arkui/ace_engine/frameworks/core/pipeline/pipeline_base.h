@@ -66,20 +66,6 @@ class AvoidArea;
 
 namespace OHOS::Ace {
 
-struct WindowBlurInfo {
-    float progress_;
-    WindowBlurStyle style_;
-    RRect innerRect_;
-    std::vector<RRect> coords_;
-};
-
-struct VisibleCallbackInfo {
-    VisibleRatioCallback callback;
-    double visibleRatio = 1.0;
-    bool isCurrentVisible = false;
-    uint32_t period = 0;
-};
-
 namespace NG {
 class FrameNode;
 } // namespace NG
@@ -313,7 +299,7 @@ public:
 
     virtual void NotifyOnPreDraw() = 0;
 
-    virtual bool CallRouterBackToPopPage() = 0;
+    virtual bool CallRouterBackToPopPage(bool* isUserAccept = nullptr) = 0;
 
     virtual bool PopPageStackOverlay()
     {

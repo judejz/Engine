@@ -17,7 +17,7 @@
 #define INTERFACES_INNERKITS_WINDOW_STAGE_H
 
 #ifndef IOS_PLATFORM
-#include "jni.h"
+// #include "jni.h"
 #endif
 #include <memory>
 #include "ability_context.h"
@@ -59,9 +59,9 @@ public:
      * @param windowStageView the java object of the WindowStageView
      * @return void
      */
-    void Init(const std::shared_ptr<AbilityRuntime::Platform::Context>& context, jobject windowStageView, JNIEnv* env);
+    // void Init(const std::shared_ptr<AbilityRuntime::Platform::Context>& context, jobject windowStageView, JNIEnv* env);
 #endif
-
+    void Init(const std::shared_ptr<AbilityRuntime::Platform::Context>& context, void* windowView);
     /**
      * Get shared pointer of main window.
      *

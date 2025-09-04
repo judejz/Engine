@@ -162,55 +162,55 @@ RefPtr<FrameNode> OptionView::CreateSymbol(const std::function<void(WeakPtr<NG::
 void OptionView::CreatePasteButton(bool optionsHasIcon, const RefPtr<FrameNode>& option, const RefPtr<FrameNode>& row,
     const std::function<void()>& onClickFunc, const std::string& icon)
 {
-    RefPtr<FrameNode> pasteNode;
-    if (optionsHasIcon) {
-        pasteNode =
-            PasteButtonModelNG::GetInstance()->CreateNode(static_cast<int32_t>(PasteButtonPasteDescription::PASTE),
-                static_cast<int32_t>(PasteButtonIconStyle::ICON_LINE), static_cast<int32_t>(ButtonType::NORMAL), true);
-    } else {
-        pasteNode =
-            PasteButtonModelNG::GetInstance()->CreateNode(static_cast<int32_t>(PasteButtonPasteDescription::PASTE),
-                static_cast<int32_t>(PasteButtonIconStyle::ICON_NULL), static_cast<int32_t>(ButtonType::NORMAL), true);
-    }
-    CHECK_NULL_VOID(pasteNode);
-    auto pattern = option->GetPattern<OptionPattern>();
-    CHECK_NULL_VOID(pattern);
+    // RefPtr<FrameNode> pasteNode;
+    // if (optionsHasIcon) {
+    //     pasteNode =
+    //         PasteButtonModelNG::GetInstance()->CreateNode(static_cast<int32_t>(PasteButtonPasteDescription::PASTE),
+    //             static_cast<int32_t>(PasteButtonIconStyle::ICON_LINE), static_cast<int32_t>(ButtonType::NORMAL), true);
+    // } else {
+    //     pasteNode =
+    //         PasteButtonModelNG::GetInstance()->CreateNode(static_cast<int32_t>(PasteButtonPasteDescription::PASTE),
+    //             static_cast<int32_t>(PasteButtonIconStyle::ICON_NULL), static_cast<int32_t>(ButtonType::NORMAL), true);
+    // }
+    // CHECK_NULL_VOID(pasteNode);
+    // auto pattern = option->GetPattern<OptionPattern>();
+    // CHECK_NULL_VOID(pattern);
 
-    auto pasteLayoutProperty = pasteNode->GetLayoutProperty<SecurityComponentLayoutProperty>();
-    CHECK_NULL_VOID(pasteLayoutProperty);
-    auto pastePaintProperty = pasteNode->GetPaintProperty<SecurityComponentPaintProperty>();
-    CHECK_NULL_VOID(pastePaintProperty);
-    auto pipeline = PipelineBase::GetCurrentContext();
-    CHECK_NULL_VOID(pipeline);
-    auto theme = pipeline->GetTheme<SelectTheme>();
-    CHECK_NULL_VOID(theme);
+    // auto pasteLayoutProperty = pasteNode->GetLayoutProperty<SecurityComponentLayoutProperty>();
+    // CHECK_NULL_VOID(pasteLayoutProperty);
+    // auto pastePaintProperty = pasteNode->GetPaintProperty<SecurityComponentPaintProperty>();
+    // CHECK_NULL_VOID(pastePaintProperty);
+    // auto pipeline = PipelineBase::GetCurrentContext();
+    // CHECK_NULL_VOID(pipeline);
+    // auto theme = pipeline->GetTheme<SelectTheme>();
+    // CHECK_NULL_VOID(theme);
 
-    pasteLayoutProperty->UpdateFontSize(theme->GetMenuFontSize());
-    pasteLayoutProperty->UpdateFontWeight(FontWeight::REGULAR);
-    pastePaintProperty->UpdateFontColor(theme->GetMenuFontColor());
-    pastePaintProperty->UpdateBackgroundColor(Color::TRANSPARENT);
-    pasteLayoutProperty->UpdateBackgroundBorderRadius(theme->GetInnerBorderRadius());
-    pasteLayoutProperty->UpdateIconSize(theme->GetIconSideLength());
-    pastePaintProperty->UpdateIconColor(theme->GetMenuIconColor());
-    if (optionsHasIcon) {
-        pasteLayoutProperty->UpdateTextIconSpace(theme->GetIconContentPadding());
-    }
-    pasteNode->MountToParent(row);
-    pasteNode->MarkModifyDone();
+    // pasteLayoutProperty->UpdateFontSize(theme->GetMenuFontSize());
+    // pasteLayoutProperty->UpdateFontWeight(FontWeight::REGULAR);
+    // pastePaintProperty->UpdateFontColor(theme->GetMenuFontColor());
+    // pastePaintProperty->UpdateBackgroundColor(Color::TRANSPARENT);
+    // pasteLayoutProperty->UpdateBackgroundBorderRadius(theme->GetInnerBorderRadius());
+    // pasteLayoutProperty->UpdateIconSize(theme->GetIconSideLength());
+    // pastePaintProperty->UpdateIconColor(theme->GetMenuIconColor());
+    // if (optionsHasIcon) {
+    //     pasteLayoutProperty->UpdateTextIconSpace(theme->GetIconContentPadding());
+    // }
+    // pasteNode->MountToParent(row);
+    // pasteNode->MarkModifyDone();
 
-    row->MountToParent(option);
-    row->MarkModifyDone();
-    auto eventHub = option->GetEventHub<OptionEventHub>();
-    CHECK_NULL_VOID(eventHub);
-    pasteNode->GetOrCreateGestureEventHub()->SetUserOnClick([onClickFunc](GestureEvent& info) {
-        if (!PasteButtonModelNG::GetInstance()->IsClickResultSuccess(info)) {
-            return;
-        }
-        if (onClickFunc) {
-            onClickFunc();
-        }
-    });
-    pattern->SetPasteButton(pasteNode);
+    // row->MountToParent(option);
+    // row->MarkModifyDone();
+    // auto eventHub = option->GetEventHub<OptionEventHub>();
+    // CHECK_NULL_VOID(eventHub);
+    // pasteNode->GetOrCreateGestureEventHub()->SetUserOnClick([onClickFunc](GestureEvent& info) {
+    //     if (!PasteButtonModelNG::GetInstance()->IsClickResultSuccess(info)) {
+    //         return;
+    //     }
+    //     if (onClickFunc) {
+    //         onClickFunc();
+    //     }
+    // });
+    // pattern->SetPasteButton(pasteNode);
 }
 
 void OptionView::CreateOption(bool optionsHasIcon, std::vector<OptionParam>& params, int32_t index,

@@ -22,7 +22,8 @@ config("export_config") {
 ohos_source_set("graphics_effect_src") {
   branch_protector_ret = "pac_ret"
   sanitize = {
-    cfi = true
+    # cfi = true
+    cfi = false
     cfi_cross_dso = true
     debug = false
   }
@@ -40,12 +41,16 @@ ohos_source_set("graphics_effect_src") {
     "-FS",
     "-D_FORTIFY_SOURCE=2",
   ]
-
+  defines = [ "ACE_ENABLE_GPU" ]
   public_configs = [ ":export_config" ]
   include_dirs = [
     "$graphic_2d_root/rosen/modules/graphics_effect/src",
     "$graphic_2d_root/rosen/modules/utils",
     "$graphic_2d_root/utils/color_manager/export",
+    "//foundation/graphic/graphic_2d/rosen/modules/2d_graphics/include",
+    "//foundation/graphic/graphic_2d/rosen/modules/2d_graphics/src",
+    "//foundation/graphic/graphic_2d/rosen/modules/render_service_base/include",
+    "//foundation/graphic/graphic_2d/rosen/modules/2d_graphics/src/drawing/engine_adapter",
   ]
 
   sources = [
@@ -62,15 +67,15 @@ ohos_source_set("graphics_effect_src") {
     "src/ge_water_ripple_filter.cpp",
   ]
 
-  deps = [ "$graphic_2d_root/rosen/modules/2d_graphics:2d_graphics" ]
-  deps += [
+  # deps = [ "$graphic_2d_root/rosen/modules/2d_graphics:2d_graphics" ]
+  deps = [
     "//utils/hiviewdfx/hilog/interfaces/native/innerkits:libhilog_${target_os}",
     "//third_party/bounds_checking_function:libsec_static",
     "//third_party/skia:skia_$target_os",
   ]
   external_deps = [ "hilog:libhilog" ]
   if (current_os == "ohos") {
-    defines = [ "GE_OHOS" ]
+    defines += [ "GE_OHOS" ]
     external_deps += [ "init:libbegetutil" ]
   }
 

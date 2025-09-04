@@ -57,11 +57,11 @@ void* FindFunction(void* library, const char* name)
 #include <dlfcn.h>
 void* FindModule()
 {
-    const char libname[] = "libace_compatible.z.so";
-    void* result = dlopen(libname, RTLD_LAZY | RTLD_LOCAL);
-    if (result) {
-        return result;
-    }
+    // const char libname[] = "libace_compatible.z.so";
+    // void* result = dlopen(libname, RTLD_LAZY | RTLD_LOCAL);
+    // if (result) {
+    //     return result;
+    // }
     TAG_LOGE(AceLogTag::ACE_NATIVE_NODE, "Cannot load libace: %{public}s", dlerror());
     return nullptr;
 }
@@ -74,6 +74,42 @@ void* FindFunction(void* library, const char* name)
 
 ArkUIFullNodeAPI* impl = nullptr;
 
+// bool InitialFullNodeImpl(int version)
+// {
+//     if (!impl) {
+//         if (version != ARKUI_NODE_API_VERSION) {
+//             TAG_LOGE(AceLogTag::ACE_NATIVE_NODE, "Requested version %{public}d is not supported, we're version %{public}d", version, ARKUI_NODE_API_VERSION);
+//             return false;
+//         }
+//         impl = GetArkUIFullNodeAPI();
+//         if (impl->version != version) {
+//             TAG_LOGE(AceLogTag::ACE_NATIVE_NODE,
+//                 "API version mismatch: expected %{public}d, but get the version %{public}d", version, impl->version);
+//         }
+//     }
+//     impl->getBasicAPI()->registerNodeAsyncEventReceiver(OHOS::Ace::NodeModel::HandleInnerEvent);
+//     impl->getExtendedAPI()->registerCustomNodeAsyncEventReceiver(OHOS::Ace::NodeModel::HandleInnerCustomEvent);
+//     return true;
+// }
+bool InitialFullNodeImpl(int version)
+{
+    if (!impl) {
+        typedef ArkUIAnyAPI* (*GetAPI_t)(int);
+        impl = reinterpret_cast<ArkUIFullNodeAPI*>(GetArkUIAnyFullNodeAPI(version));
+        if (!impl) {
+            TAG_LOGE(AceLogTag::ACE_NATIVE_NODE, "getAPI() returned null");
+            return false;
+        }
+        if (impl->version != version) {
+            TAG_LOGE(AceLogTag::ACE_NATIVE_NODE,
+                "API version mismatch: expected %{public}d, but get the version %{public}d", version, impl->version);
+        }
+    }
+    impl->getBasicAPI()->registerNodeAsyncEventReceiver(OHOS::Ace::NodeModel::HandleInnerEvent);
+    impl->getExtendedAPI()->registerCustomNodeAsyncEventReceiver(OHOS::Ace::NodeModel::HandleInnerCustomEvent);
+    return true;
+}
+/*
 bool InitialFullNodeImpl(int version)
 {
     if (!impl) {
@@ -108,6 +144,7 @@ bool InitialFullNodeImpl(int version)
     impl->getExtendedAPI()->registerCustomNodeAsyncEventReceiver(OHOS::Ace::NodeModel::HandleInnerCustomEvent);
     return true;
 }
+*/
 } // namespace
 
 ArkUIFullNodeAPI* GetFullImpl()

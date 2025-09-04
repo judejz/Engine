@@ -24,10 +24,10 @@
 #include "display_manager.h"
 #include "dm_common.h"
 #include "interfaces/inner_api/ace/arkui_rect.h"
-#include "native_engine/native_reference.h"
-#include "native_engine/native_value.h"
+// #include "native_engine/native_reference.h"
+// #include "native_engine/native_value.h"
 
-#include "adapter/ohos/entrance/ace_ability.h"
+// #include "adapter/ohos/entrance/ace_ability.h"
 #include "adapter/ohos/entrance/platform_event_callback.h"
 #include "base/memory/ace_type.h"
 #include "base/resource/asset_manager.h"

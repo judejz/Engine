@@ -353,40 +353,40 @@ static std::shared_ptr<Drawing::ColorSpace> ColorSpaceToDrawingColorSpace(ColorM
 void RSImage::UploadGpu(Drawing::Canvas& canvas)
 {
 #if defined(ROSEN_OHOS) && (defined(RS_ENABLE_GL) || defined(RS_ENABLE_VK))
-    if (compressData_) {
-        auto cache = RSImageCache::Instance().GetRenderDrawingImageCacheByPixelMapId(uniqueId_, gettid());
-        std::lock_guard<std::mutex> lock(mutex_);
-        if (cache) {
-            image_ = cache;
-        } else {
-            if (canvas.GetGPUContext() == nullptr) {
-                return;
-            }
-            Media::ImageInfo imageInfo;
-            pixelMap_->GetImageInfo(imageInfo);
-            Media::Size realSize;
-            pixelMap_->GetAstcRealSize(realSize);
-            auto image = std::make_shared<Drawing::Image>();
-            std::shared_ptr<Drawing::ColorSpace> colorSpace =
-                ColorSpaceToDrawingColorSpace(pixelMap_->InnerGetGrColorSpace().GetColorSpaceName());
-            bool result =
-                image->BuildFromCompressed(*canvas.GetGPUContext(), compressData_, static_cast<int>(realSize.width),
-                    static_cast<int>(realSize.height), PixelFormatToCompressedType(imageInfo.pixelFormat), colorSpace);
-            if (result) {
-                image_ = image;
-                SKResourceManager::Instance().HoldResource(image);
-                RSImageCache::Instance().CacheRenderDrawingImageByPixelMapId(uniqueId_, image, gettid());
-            } else {
-                RS_LOGE("make astc image %{public}d (%{public}d, %{public}d) failed", (int)uniqueId_,
-                    (int)srcRect_.width_, (int)srcRect_.height_);
-            }
-            compressData_ = nullptr;
-        }
-        return;
-    }
-    if (isYUVImage_) {
-        ProcessYUVImage(canvas.GetGPUContext());
-    }
+    // if (compressData_) {
+    //     auto cache = RSImageCache::Instance().GetRenderDrawingImageCacheByPixelMapId(uniqueId_, gettid());
+    //     std::lock_guard<std::mutex> lock(mutex_);
+    //     if (cache) {
+    //         image_ = cache;
+    //     } else {
+    //         if (canvas.GetGPUContext() == nullptr) {
+    //             return;
+    //         }
+    //         Media::ImageInfo imageInfo;
+    //         pixelMap_->GetImageInfo(imageInfo);
+    //         Media::Size realSize;
+    //         pixelMap_->GetAstcRealSize(realSize);
+    //         auto image = std::make_shared<Drawing::Image>();
+    //         std::shared_ptr<Drawing::ColorSpace> colorSpace =
+    //             ColorSpaceToDrawingColorSpace(pixelMap_->InnerGetGrColorSpace().GetColorSpaceName());
+    //         bool result =
+    //             image->BuildFromCompressed(*canvas.GetGPUContext(), compressData_, static_cast<int>(realSize.width),
+    //                 static_cast<int>(realSize.height), PixelFormatToCompressedType(imageInfo.pixelFormat), colorSpace);
+    //         if (result) {
+    //             image_ = image;
+    //             SKResourceManager::Instance().HoldResource(image);
+    //             RSImageCache::Instance().CacheRenderDrawingImageByPixelMapId(uniqueId_, image, gettid());
+    //         } else {
+    //             RS_LOGE("make astc image %{public}d (%{public}d, %{public}d) failed", (int)uniqueId_,
+    //                 (int)srcRect_.width_, (int)srcRect_.height_);
+    //         }
+    //         compressData_ = nullptr;
+    //     }
+    //     return;
+    // }
+    // if (isYUVImage_) {
+    //     ProcessYUVImage(canvas.GetGPUContext());
+    // }
 #endif
 }
 

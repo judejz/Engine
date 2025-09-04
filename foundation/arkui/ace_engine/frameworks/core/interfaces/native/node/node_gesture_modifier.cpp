@@ -233,25 +233,25 @@ void ConvertTouchPointsToPoints(
 void ConvertIMMEventToTouchEvent(
     GestureEvent& info, ArkUITouchEvent& touchEvent, std::array<ArkUITouchPoint, MAX_POINTS>& points)
 {
-    CHECK_NULL_VOID(info.GetPointerEvent());
-    auto tempTouchEvent = NG::ConvertToTouchEvent(info.GetPointerEvent());
-    touchEvent.action = static_cast<int32_t>(tempTouchEvent.type);
-    touchEvent.sourceType = static_cast<int32_t>(tempTouchEvent.sourceType);
-    touchEvent.timeStamp = tempTouchEvent.time.time_since_epoch().count();
-    touchEvent.actionTouchPoint.pressure = tempTouchEvent.force;
-    ConvertTouchPointsToPoints(info, tempTouchEvent.pointers, points);
-    if (tempTouchEvent.pointers.size() > 0) {
-        touchEvent.touchPointes = &(points[0]);
-        touchEvent.actionTouchPoint.nodeX = touchEvent.touchPointes[0].nodeX;
-        touchEvent.actionTouchPoint.nodeY = touchEvent.touchPointes[0].nodeY;
-        touchEvent.actionTouchPoint.windowX = touchEvent.touchPointes[0].windowX;
-        touchEvent.actionTouchPoint.windowY = touchEvent.touchPointes[0].windowY;
-        touchEvent.actionTouchPoint.screenX = touchEvent.touchPointes[0].screenX;
-        touchEvent.actionTouchPoint.screenY = touchEvent.touchPointes[0].screenY;
-        touchEvent.actionTouchPoint.toolType = touchEvent.touchPointes[0].toolType;
-    }
-    touchEvent.touchPointSize =
-        tempTouchEvent.pointers.size() < MAX_POINTS ? tempTouchEvent.pointers.size() : MAX_POINTS;
+    // CHECK_NULL_VOID(info.GetPointerEvent());
+    // auto tempTouchEvent = NG::ConvertToTouchEvent(info.GetPointerEvent());
+    // touchEvent.action = static_cast<int32_t>(tempTouchEvent.type);
+    // touchEvent.sourceType = static_cast<int32_t>(tempTouchEvent.sourceType);
+    // touchEvent.timeStamp = tempTouchEvent.time.time_since_epoch().count();
+    // touchEvent.actionTouchPoint.pressure = tempTouchEvent.force;
+    // ConvertTouchPointsToPoints(info, tempTouchEvent.pointers, points);
+    // if (tempTouchEvent.pointers.size() > 0) {
+    //     touchEvent.touchPointes = &(points[0]);
+    //     touchEvent.actionTouchPoint.nodeX = touchEvent.touchPointes[0].nodeX;
+    //     touchEvent.actionTouchPoint.nodeY = touchEvent.touchPointes[0].nodeY;
+    //     touchEvent.actionTouchPoint.windowX = touchEvent.touchPointes[0].windowX;
+    //     touchEvent.actionTouchPoint.windowY = touchEvent.touchPointes[0].windowY;
+    //     touchEvent.actionTouchPoint.screenX = touchEvent.touchPointes[0].screenX;
+    //     touchEvent.actionTouchPoint.screenY = touchEvent.touchPointes[0].screenY;
+    //     touchEvent.actionTouchPoint.toolType = touchEvent.touchPointes[0].toolType;
+    // }
+    // touchEvent.touchPointSize =
+    //     tempTouchEvent.pointers.size() < MAX_POINTS ? tempTouchEvent.pointers.size() : MAX_POINTS;
 }
 
 void GetGestureEvent(ArkUIAPIEventGestureAsyncEvent& ret, GestureEvent& info)
@@ -363,22 +363,22 @@ void setCancelActionFunc(Gesture* gestureRef, void* extraParam)
 
 void ConvertIMMEventToMouseEvent(GestureEvent& info, ArkUIMouseEvent& mouseEvent)
 {
-    CHECK_NULL_VOID(info.GetPointerEvent());
-    MouseEvent tempMouseEvent;
-    NG::ConvertToMouseEvent(tempMouseEvent, info.GetPointerEvent());
-    auto fingureBegin = std::begin(info.GetFingerList());
-    auto fingureEnd = std::end(info.GetFingerList());
-    mouseEvent.action = static_cast<int32_t>(tempMouseEvent.action);
-    mouseEvent.sourceType = static_cast<int32_t>(tempMouseEvent.sourceType);
-    mouseEvent.timeStamp = tempMouseEvent.time.time_since_epoch().count();
-    mouseEvent.actionTouchPoint.pressure = 0.0f;
-    mouseEvent.actionTouchPoint.nodeX = fingureBegin == fingureEnd ? 0.0f : fingureBegin->localLocation_.GetX();
-    mouseEvent.actionTouchPoint.nodeY = fingureBegin == fingureEnd ? 0.0f : fingureBegin->localLocation_.GetY();
-    mouseEvent.actionTouchPoint.windowX = fingureBegin == fingureEnd ? 0.0f : fingureBegin->globalLocation_.GetX();
-    mouseEvent.actionTouchPoint.windowY = fingureBegin == fingureEnd ? 0.0f : fingureBegin->globalLocation_.GetY();
-    mouseEvent.actionTouchPoint.screenX = tempMouseEvent.screenX;
-    mouseEvent.actionTouchPoint.screenY = tempMouseEvent.screenY;
-    mouseEvent.actionTouchPoint.toolType = static_cast<int32_t>(tempMouseEvent.sourceTool);
+    // CHECK_NULL_VOID(info.GetPointerEvent());
+    // MouseEvent tempMouseEvent;
+    // NG::ConvertToMouseEvent(tempMouseEvent, info.GetPointerEvent());
+    // auto fingureBegin = std::begin(info.GetFingerList());
+    // auto fingureEnd = std::end(info.GetFingerList());
+    // mouseEvent.action = static_cast<int32_t>(tempMouseEvent.action);
+    // mouseEvent.sourceType = static_cast<int32_t>(tempMouseEvent.sourceType);
+    // mouseEvent.timeStamp = tempMouseEvent.time.time_since_epoch().count();
+    // mouseEvent.actionTouchPoint.pressure = 0.0f;
+    // mouseEvent.actionTouchPoint.nodeX = fingureBegin == fingureEnd ? 0.0f : fingureBegin->localLocation_.GetX();
+    // mouseEvent.actionTouchPoint.nodeY = fingureBegin == fingureEnd ? 0.0f : fingureBegin->localLocation_.GetY();
+    // mouseEvent.actionTouchPoint.windowX = fingureBegin == fingureEnd ? 0.0f : fingureBegin->globalLocation_.GetX();
+    // mouseEvent.actionTouchPoint.windowY = fingureBegin == fingureEnd ? 0.0f : fingureBegin->globalLocation_.GetY();
+    // mouseEvent.actionTouchPoint.screenX = tempMouseEvent.screenX;
+    // mouseEvent.actionTouchPoint.screenY = tempMouseEvent.screenY;
+    // mouseEvent.actionTouchPoint.toolType = static_cast<int32_t>(tempMouseEvent.sourceTool);
 }
 
 void SendGestureEvent(GestureEvent& info, int32_t eventKind, void* extraParam)

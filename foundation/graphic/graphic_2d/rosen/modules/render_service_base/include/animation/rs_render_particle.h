@@ -111,12 +111,12 @@ public:
           particleCount_(particleCount), lifeTime_(lifeTime), type_(type), radius_(radius), image_(std::move(image)),
           imageSize_(imageSize)
     {
-        if (image_ != nullptr) {
-            if (const auto& pixelMap = image_->GetPixelMap()) {
-                image_->SetDstRect(RectF(position_.x_, position_.y_, static_cast<float>(pixelMap->GetWidth()),
-                    static_cast<float>(pixelMap->GetHeight())));
-            }
-        }
+        // if (image_ != nullptr) {
+        //     if (const auto& pixelMap = image_->GetPixelMap()) {
+        //         image_->SetDstRect(RectF(position_.x_, position_.y_, static_cast<float>(pixelMap->GetWidth()),
+        //             static_cast<float>(pixelMap->GetHeight())));
+        //     }
+        // }
     }
     EmitterConfig(const EmitterConfig& config) = default;
     EmitterConfig& operator=(const EmitterConfig& config) = default;

@@ -23,7 +23,7 @@ group("ace_skia") {
 
 # eventhandler {{{
 group("eventhandler") {
-  if (platform == "ohos") {
+  if (platform == "ohos" && !is_arkui_x) {
     public_external_deps = [ "eventhandler:libeventhandler" ]
   } else if (cross_platform) {
     public_deps = [ "$appframework_root/ability/ability_runtime/cross_platform/frameworks/native/base/event_handler:cross_platform_event_handler" ]
@@ -106,7 +106,7 @@ ohos_source_set("mock_image_native") {
 
 # ipc_core {{{
 group("ipc_core") {
-  if (platform == "ohos") {
+  if (platform == "ohos" && !is_arkui_x) {
     public_external_deps = [ "ipc:ipc_core" ]
   } else {
     public_deps = [ ":mock_ipc_core" ]
@@ -136,9 +136,9 @@ ohos_source_set("mock_ipc_core") {
 
 # utils {{{
 group("utils") {
-  if (platform == "ohos") {
+  if (platform == "ohos" && !is_arkui_x) {
     public_external_deps = [ "c_utils:utils" ]
-  } else if (platform == "android" || platform == "ios") {
+  } else if (platform == "android" || platform == "ios" || (platform == "ohos" && is_arkui_x)) {
     public_external_deps = [ "c_utils:utilsbase" ]
   } else {
     public_deps = [ ":mock_utils" ]

@@ -24,7 +24,7 @@
 
 #include "include/core/SkSamplingOptions.h"
 #include "third_party/cJSON/cJSON.h"
-
+// #include "image_source_preview.h"
 #ifndef PREVIEW
 #include "image_source.h"
 #endif
@@ -168,25 +168,25 @@ void LayeredDrawableDescriptor::InitialMask(const std::shared_ptr<Global::Resour
 
 bool DrawableDescriptor::GetPixelMapFromBuffer()
 {
-    Media::SourceOptions opts;
-    uint32_t errorCode = 0;
-    std::unique_ptr<Media::ImageSource> imageSource =
-        Media::ImageSource::CreateImageSource(mediaData_.get(), len_, opts, errorCode);
-    if (errorCode != 0) {
-        HILOGE("CreateImageSource from buffer failed");
-        return false;
-    }
-    mediaData_.reset();
-    Media::DecodeOptions decodeOpts;
-    decodeOpts.desiredPixelFormat = Media::PixelFormat::BGRA_8888;
-    if (imageSource) {
-        auto pixelMapPtr = imageSource->CreatePixelMap(decodeOpts, errorCode);
-        pixelMap_ = std::shared_ptr<Media::PixelMap>(pixelMapPtr.release());
-    }
-    if (errorCode != 0 || !pixelMap_) {
-        HILOGE("Get PixelMap from buffer failed");
-        return false;
-    }
+    // Media::SourceOptions opts;
+    // uint32_t errorCode = 0;
+    // std::unique_ptr<Media::ImageSource> imageSource =
+    //     Media::ImageSource::CreateImageSource(mediaData_.get(), len_, opts, errorCode);
+    // if (errorCode != 0) {
+    //     HILOGE("CreateImageSource from buffer failed");
+    //     return false;
+    // }
+    // mediaData_.reset();
+    // Media::DecodeOptions decodeOpts;
+    // decodeOpts.desiredPixelFormat = Media::PixelFormat::BGRA_8888;
+    // if (imageSource) {
+    //     auto pixelMapPtr = imageSource->CreatePixelMap(decodeOpts, errorCode);
+    //     pixelMap_ = std::shared_ptr<Media::PixelMap>(pixelMapPtr.release());
+    // }
+    // if (errorCode != 0 || !pixelMap_) {
+    //     HILOGE("Get PixelMap from buffer failed");
+    //     return false;
+    // }
     return true;
 }
 

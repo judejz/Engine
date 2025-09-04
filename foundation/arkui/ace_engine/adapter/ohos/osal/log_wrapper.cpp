@@ -42,6 +42,17 @@ constexpr const char* INSTANCE_ID_GEN_REASONS[] = {
 #endif
 } // namespace
 
+// constexpr int LOG_LEVEL[] = { LOG_DEBUG, LOG_INFO, LOG_WARN, LOG_ERROR,
+//     LOG_FATAL };
+
+// void LogWrapper::PrintLog(LogDomain domain, LogLevel level, AceLogTag tag, const char* fmt, va_list args)
+// {
+//     std::string newFmt(fmt);
+//     StripFormatString("{public}", newFmt);
+//     StripFormatString("{private}", newFmt);
+//     HILOG_IMPL(LOG_APP, LOG_ERROR, 0xD003900, "CJMP", newFmt.c_str(), args);
+// }
+
 const std::unordered_map<AceLogTag, const char*> g_DOMAIN_CONTENTS_MAP = {
     { AceLogTag::ACE_DEFAULT_DOMAIN, "Ace" },
     { AceLogTag::ACE_ALPHABET_INDEXER, "AceAlphabetIndexer" },

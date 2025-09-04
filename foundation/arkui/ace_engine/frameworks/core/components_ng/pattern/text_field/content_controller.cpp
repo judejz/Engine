@@ -66,8 +66,8 @@ std::string ContentController::PreprocessString(int32_t startIndex, int32_t endI
     auto addLength = static_cast<uint32_t>(wideTmp.length());
     auto delLength = static_cast<uint32_t>(std::abs(endIndex - startIndex));
     addLength = std::min(addLength, maxLength - curLength + delLength);
-    wideTmp = TextEmojiProcessor::SubWstring(0, addLength, wideTmp); // clamp emoji
-    tmp = StringUtils::ToString(wideTmp);
+    // wideTmp = TextEmojiProcessor::SubWstring(0, addLength, wideTmp); // clamp emoji
+    // tmp = StringUtils::ToString(wideTmp);
     return tmp;
 }
 
@@ -186,8 +186,8 @@ void ContentController::FilterValue()
     auto textWidth = static_cast<int32_t>(GetWideText().length());
     if (GreatNotEqual(textWidth, maxLength)) {
         // clamp emoji
-        auto subWstring = TextEmojiProcessor::SubWstring(0, maxLength, GetWideText());
-        content_ = StringUtils::ToString(subWstring);
+        // auto subWstring = TextEmojiProcessor::SubWstring(0, maxLength, GetWideText());
+        // content_ = StringUtils::ToString(subWstring);
     }
 }
 
@@ -344,22 +344,25 @@ void ContentController::erase(int32_t startIndex, int32_t length)
 
 int32_t ContentController::Delete(int32_t startIndex, int32_t length, bool isBackward)
 {
-    return TextEmojiProcessor::Delete(startIndex, length, content_, isBackward);
+    // return TextEmojiProcessor::Delete(startIndex, length, content_, isBackward);
+    return 1;
 }
 
 int32_t ContentController::GetDeleteLength(int32_t startIndex, int32_t length, bool isBackward)
 {
-    auto content = content_;
-    return TextEmojiProcessor::Delete(startIndex, length, content, isBackward);
+    // auto content = content_;
+    // return TextEmojiProcessor::Delete(startIndex, length, content, isBackward);
+    return 1;
 }
 
 bool ContentController::IsIndexBeforeOrInEmoji(int32_t index)
 {
-    int32_t startIndex = index - EMOJI_RANGE_LEFT;
-    int32_t endIndex = index + EMOJI_RANGE_RIGHT;
-    FormatIndex(startIndex, endIndex);
-    index = index - startIndex;
-    return TextEmojiProcessor::IsIndexBeforeOrInEmoji(index, GetSelectedValue(startIndex, endIndex));
+    // int32_t startIndex = index - EMOJI_RANGE_LEFT;
+    // int32_t endIndex = index + EMOJI_RANGE_RIGHT;
+    // FormatIndex(startIndex, endIndex);
+    // index = index - startIndex;
+    // return TextEmojiProcessor::IsIndexBeforeOrInEmoji(index, GetSelectedValue(startIndex, endIndex));
+    return true;
 }
 
 std::string ContentController::GetValueBeforeIndex(int32_t index)

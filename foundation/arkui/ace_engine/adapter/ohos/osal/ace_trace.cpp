@@ -32,72 +32,72 @@ void AceTraceBegin(const char* name)
 {
     CHECK_NULL_VOID(name);
     std::string nameStr(name);
-    StartTrace(HITRACE_TAG_ACE, nameStr);
+    // StartTrace(HITRACE_TAG_ACE, nameStr);
 }
 
 void AceTraceEnd()
 {
-    FinishTrace(HITRACE_TAG_ACE);
+    // FinishTrace(HITRACE_TAG_ACE);
 }
 
 void AceTraceBeginCommercial(const char* name)
 {
-    StartTrace(ACE_TRACE_COMMERCIAL, name);
+    // StartTrace(ACE_TRACE_COMMERCIAL, name);
 }
 
 void AceTraceEndCommercial()
 {
-    FinishTrace(ACE_TRACE_COMMERCIAL);
+    // FinishTrace(ACE_TRACE_COMMERCIAL);
 }
 
 void AceAsyncTraceBegin(int32_t taskId, const char* name, bool isAnimationTrace)
 {
-    CHECK_NULL_VOID(name);
-    std::string nameStr(name);
-    if (isAnimationTrace) {
-        StartAsyncTrace(HITRACE_TAG_ANIMATION, nameStr, taskId);
-    } else {
-        StartAsyncTrace(HITRACE_TAG_ACE, nameStr, taskId);
-    }
+    // CHECK_NULL_VOID(name);
+    // std::string nameStr(name);
+    // if (isAnimationTrace) {
+    //     StartAsyncTrace(HITRACE_TAG_ANIMATION, nameStr, taskId);
+    // } else {
+    //     StartAsyncTrace(HITRACE_TAG_ACE, nameStr, taskId);
+    // }
 }
 
 void AceAsyncTraceEnd(int32_t taskId, const char* name, bool isAnimationTrace)
 {
-    CHECK_NULL_VOID(name);
-    std::string nameStr(name);
-    if (isAnimationTrace) {
-        FinishAsyncTrace(HITRACE_TAG_ANIMATION, nameStr, taskId);
-    } else {
-        FinishAsyncTrace(HITRACE_TAG_ACE, nameStr, taskId);
-    }
+    // CHECK_NULL_VOID(name);
+    // std::string nameStr(name);
+    // if (isAnimationTrace) {
+    //     FinishAsyncTrace(HITRACE_TAG_ANIMATION, nameStr, taskId);
+    // } else {
+    //     FinishAsyncTrace(HITRACE_TAG_ACE, nameStr, taskId);
+    // }
 }
 
 void AceAsyncTraceBeginCommercial(int32_t taskId, const char* name, bool isAnimationTrace)
 {
-    CHECK_NULL_VOID(name);
-    std::string nameStr(name);
-    if (isAnimationTrace) {
-        StartAsyncTrace(ANIMATION_TRACE_COMMERCIAL, nameStr, taskId);
-    } else {
-        StartAsyncTrace(ACE_TRACE_COMMERCIAL, nameStr, taskId);
-    }
+    // CHECK_NULL_VOID(name);
+    // std::string nameStr(name);
+    // if (isAnimationTrace) {
+    //     StartAsyncTrace(ANIMATION_TRACE_COMMERCIAL, nameStr, taskId);
+    // } else {
+    //     StartAsyncTrace(ACE_TRACE_COMMERCIAL, nameStr, taskId);
+    // }
 }
 
 void AceAsyncTraceEndCommercial(int32_t taskId, const char* name, bool isAnimationTrace)
 {
-    CHECK_NULL_VOID(name);
-    std::string nameStr(name);
-    if (isAnimationTrace) {
-        FinishAsyncTrace(ANIMATION_TRACE_COMMERCIAL, nameStr, taskId);
-    } else {
-        FinishAsyncTrace(ACE_TRACE_COMMERCIAL, nameStr, taskId);
-    }
+    // CHECK_NULL_VOID(name);
+    // std::string nameStr(name);
+    // if (isAnimationTrace) {
+    //     FinishAsyncTrace(ANIMATION_TRACE_COMMERCIAL, nameStr, taskId);
+    // } else {
+    //     FinishAsyncTrace(ACE_TRACE_COMMERCIAL, nameStr, taskId);
+    // }
 }
 
 void AceCountTrace(const char* key, int32_t count)
 {
-    CHECK_NULL_VOID(key);
-    std::string keyStr(key);
-    CountTrace(HITRACE_TAG_ACE, keyStr, count);
+    // CHECK_NULL_VOID(key);
+    // std::string keyStr(key);
+    // CountTrace(HITRACE_TAG_ACE, keyStr, count);
 }
 } // namespace OHOS::Ace

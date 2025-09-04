@@ -48,6 +48,7 @@ void NodeContent::DetachFromNode()
 
 void NodeContent::AddNode(UINode* node, int32_t position)
 {
+    LOGE("cjmp:***********************NodeContent::AddNode************************");
     auto slot = nodeSlot_.Upgrade();
     auto child = Claim(node);
     if (slot) {

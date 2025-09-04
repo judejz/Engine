@@ -121,22 +121,22 @@ bool DumpLog::OutPutBySize()
         result_.clear();
         return false;
     }
-    // if current result size > max size, dump will output as file
-    if (result_.size() + 1 > DumpLog::MAX_DUMP_LENGTH) {
-        auto dumpFilePath = AceApplicationInfo::GetInstance().GetDataFileDirPath() + "/arkui.dump";
-        std::unique_ptr<std::ostream> ostream = std::make_unique<std::ofstream>(dumpFilePath);
-        if (!ostream) {
-            result_.clear();
-            result_.append("Dump output failed,please try again");
-            ostream_->write(result_.c_str(), result_.length());
-            result_.clear();
-        }
-        CHECK_NULL_RETURN(ostream, false);
-        DumpLog::GetInstance().SetDumpFile(std::move(ostream));
-    }
-    ostream_->write(result_.c_str(), result_.length());
-    result_.clear();
-    ostream_->flush();
+    // // if current result size > max size, dump will output as file
+    // if (result_.size() + 1 > DumpLog::MAX_DUMP_LENGTH) {
+    //     auto dumpFilePath = AceApplicationInfo::GetInstance().GetDataFileDirPath() + "/arkui.dump";
+    //     std::unique_ptr<std::ostream> ostream = std::make_unique<std::ofstream>(dumpFilePath);
+    //     if (!ostream) {
+    //         result_.clear();
+    //         result_.append("Dump output failed,please try again");
+    //         ostream_->write(result_.c_str(), result_.length());
+    //         result_.clear();
+    //     }
+    //     CHECK_NULL_RETURN(ostream, false);
+    //     DumpLog::GetInstance().SetDumpFile(std::move(ostream));
+    // }
+    // ostream_->write(result_.c_str(), result_.length());
+    // result_.clear();
+    // ostream_->flush();
     return true;
 }
 

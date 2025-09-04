@@ -123,9 +123,12 @@ std::shared_ptr<Drawing::Image> RSPixelMapUtil::ExtractDrawingImage(std::shared_
     }
     ImageInfo imageInfo;
     pixelMap->GetImageInfo(imageInfo);
+    // Drawing::ImageInfo drawingImageInfo { imageInfo.size.width, imageInfo.size.height,
+    //     PixelFormatToDrawingColorType(imageInfo.pixelFormat), AlphaTypeToDrawingAlphaType(imageInfo.alphaType),
+    //     ColorSpaceToDrawingColorSpace(pixelMap->InnerGetGrColorSpace().GetColorSpaceName()) };
     Drawing::ImageInfo drawingImageInfo { imageInfo.size.width, imageInfo.size.height,
         PixelFormatToDrawingColorType(imageInfo.pixelFormat), AlphaTypeToDrawingAlphaType(imageInfo.alphaType),
-        ColorSpaceToDrawingColorSpace(pixelMap->InnerGetGrColorSpace().GetColorSpaceName()) };
+        ColorSpaceToDrawingColorSpace(ColorManager::ColorSpaceName::ADOBE_RGB) };
     Drawing::Pixmap imagePixmap(
         drawingImageInfo, reinterpret_cast<const void*>(pixelMap->GetPixels()), pixelMap->GetRowStride());
     PixelMapReleaseContext* releaseContext = new PixelMapReleaseContext(pixelMap);

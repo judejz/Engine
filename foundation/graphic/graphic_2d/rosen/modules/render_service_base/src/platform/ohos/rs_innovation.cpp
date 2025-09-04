@@ -16,7 +16,9 @@
 #include "platform/common/rs_innovation.h"
 
 #include <dlfcn.h>
+#ifdef NOT_BUILD_FOR_OHOS_SDK
 #include <parameters.h>
+#endif
 
 namespace OHOS {
 namespace Rosen {
@@ -37,8 +39,12 @@ void RSInnovation::CloseInnovationSo()
 // parallel composition
 bool RSInnovation::GetParallelCompositionEnabled(bool isUniRender)
 {
+#ifdef NOT_BUILD_FOR_OHOS_SDK
     static bool parallelcompositionEnabled =
         std::atoi((system::GetParameter("persist.rosen.parallelcomposition.enabled", "0")).c_str()) != 0;
+#else
+    static bool parallelcompositionEnabled = true;
+#endif
     if (isUniRender) {
         return parallelcompositionEnabled;
     }

@@ -17,11 +17,11 @@
 #define FOUNDATION_ACE_ADAPTER_OHOS_ENTRANCE_SUBWINDOW_OHOS_H
 
 #include <unordered_map>
-
+#include <../../../../../../../utils/c_utils/base/include/refbase.h>
 #include "event_handler.h"
 #include "event_runner.h"
 #include "resource_manager.h"
-#include "wm/window.h"
+// #include "wm/window.h"
 
 #include "adapter/ohos/entrance/platform_event_callback.h"
 #include "base/resource/asset_manager.h"
@@ -31,9 +31,9 @@
 #include "core/common/ace_view.h"
 #include "core/common/js_message_dispatcher.h"
 #include "core/components/dialog/dialog_properties.h"
-#include "core/components/select_popup/select_popup_component.h"
-#include "core/components/stack/stack_element.h"
-#include "core/components/tween/tween_component.h"
+// #include "core/components/select_popup/select_popup_component.h"
+// #include "core/components/stack/stack_element.h"
+// #include "core/components/tween/tween_component.h"
 #include "core/components_ng/base/frame_node.h"
 #include "core/components_ng/pattern/overlay/overlay_manager.h"
 #include "core/pipeline/pipeline_base.h"
@@ -57,7 +57,7 @@ public:
     void InitContainer() override;
     void ResizeWindow() override;
     NG::RectF GetRect() override;
-    void ShowMenu(const RefPtr<Component>& newComponent) override;
+    // void ShowMenu(const RefPtr<Component>& newComponent) override;
     void ShowMenuNG(const RefPtr<NG::FrameNode> customNode, const NG::MenuParam& menuParam,
         const RefPtr<NG::FrameNode>& targetNode, const NG::OffsetF& offset) override;
     void ShowMenuNG(std::function<void()>&& buildFunc, std::function<void()>&& previewBuildFunc,
@@ -71,7 +71,7 @@ public:
     bool GetMenuPreviewCenter(NG::OffsetF& offset) override;
     void ContextMenuSwitchDragPreviewAnimationtNG(
         const RefPtr<NG::FrameNode>& dragPreviewNode, const NG::OffsetF& offset) override;
-    void ShowPopup(const RefPtr<Component>& newComponent, bool disableTouchEvent = true) override;
+    // void ShowPopup(const RefPtr<Component>& newComponent, bool disableTouchEvent = true) override;
     void ShowPopupNG(int32_t targetId, const NG::PopupInfo& popupInfo,
         const std::function<void(int32_t)>&& onWillDismiss = nullptr, bool interactiveDismiss = true) override;
     void HidePopupNG(int32_t targetId) override;
@@ -139,10 +139,10 @@ public:
 
     bool IsFocused() override;
     void RequestFocus() override;
-    const sptr<OHOS::Rosen::Window>& GetSubWindow() const
-    {
-        return window_;
-    }
+    // const sptr<OHOS::Rosen::Window>& GetSubWindow() const
+    // {
+    //     return window_;
+    // }
     void ResizeWindowForFoldStatus() override;
     void ResizeWindowForFoldStatus(int32_t parentContainerId) override;
     void MarkDirtyDialogSafeArea() override;
@@ -150,13 +150,14 @@ public:
     bool Close() override;
 
 private:
-    RefPtr<StackElement> GetStack();
+    // RefPtr<StackElement> GetStack();
     void AddMenu(const RefPtr<Component>& newComponent);
     void ShowWindow(bool needFocus = true);
     void HideWindow();
 
     // Convert Rect to Rosen::Rect
-    void RectConverter(const Rect& rect, Rosen::Rect& rosenRect);
+    // void RectConverter(const Rect& rect, Rosen::Rect& rosenRect);
+    void RectConverter(const Rect& rect, Rect& rosenRect);
 
     bool CreateEventRunner();
     void GetToastDialogWindowProperty(
@@ -188,7 +189,7 @@ private:
     void HideFilter(bool isInSubWindow);
     void HidePixelMap(bool startDrag = false, double x = 0, double y = 0, bool showAnimation = true);
     void HideEventColumn();
-    Rosen::WindowType GetToastRosenType(bool IsSceneBoardEnabled);
+    // Rosen::WindowType GetToastRosenType(bool IsSceneBoardEnabled);
 
     static int32_t id_;
     int32_t windowId_ = 0;
@@ -196,8 +197,9 @@ private:
     int32_t childContainerId_ = -1;
     std::shared_ptr<OHOS::Rosen::RSUIDirector> rsUiDirector;
     sptr<OHOS::Rosen::Window> window_ = nullptr;
-    RefPtr<SelectPopupComponent> popup_;
-    std::unordered_map<int32_t, std::vector<Rosen::Rect>> hotAreasMap_;
+    // RefPtr<SelectPopupComponent> popup_;
+    // std::unordered_map<int32_t, std::vector<Rosen::Rect>> hotAreasMap_;
+    std::unordered_map<int32_t, std::vector<Rect>> hotAreasMap_;
 
     sptr<OHOS::Rosen::Window> dialogWindow_;
     std::shared_ptr<AppExecFwk::EventRunner> eventLoop_;

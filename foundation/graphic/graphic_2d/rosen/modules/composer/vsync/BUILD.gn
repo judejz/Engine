@@ -126,6 +126,86 @@ ohos_shared_library("libvsync") {
   subsystem_name = "graphic"
 }
 
+ohos_source_set("vsync_source") {
+  sanitize = {
+    boundary_sanitize = true
+    integer_overflow = true
+    ubsan = true
+  }
+  sources = [
+    "src/vsync_connection_proxy.cpp",
+    "src/vsync_connection_stub.cpp",
+    "src/vsync_controller.cpp",
+    "src/vsync_distributor.cpp",
+    "src/vsync_generator.cpp",
+    "src/vsync_receiver.cpp",
+    "src/vsync_sampler.cpp",
+    # "src/vsync_system_ability_listener.cpp",
+  ]
+
+  include_dirs = [
+    "$graphic_2d_root/utils/log",
+    "$graphic_2d_root/interfaces/inner_api/common",
+    "$graphic_2d_root/rosen/modules/composer/vsync/include",
+    "$graphic_2d_root/utils/rs_frame_report_ext/include",
+    "//utils/c_utils/base/include",
+    "//foundation/graphic/graphic_2d/rosen/modules/platform/ipc_core",
+    "//foundation/graphic/graphic_2d/utils/socketpair/export"
+  ]
+
+  defines = []
+
+  configs = [ ":vsync_config" ]
+
+  public_configs = [ ":vsync_public_config" ]
+
+  deps = [
+    "$graphic_2d_root/utils:rs_frame_report_ext",
+    "$graphic_2d_root/utils:sandbox_utils",
+  ]
+
+  if (graphic_2d_feature_enable_dvsync) {
+    deps += [ "$graphic_2d_ext_root/dvsync:libdvsync" ]
+    include_dirs += [ "$graphic_2d_ext_root/dvsync/include" ]
+  }
+
+  public_deps = [
+    "$graphic_2d_root/utils:scoped_bytrace",
+    # "$graphic_2d_root/utils:socketpair",
+    "//foundation/graphic/graphic_2d/utils/socketpair:socketpair_source"
+  ]
+
+  external_deps = [
+    # "access_token:libaccesstoken_sdk",
+    "c_utils:utilsbase",
+    "eventhandler:libeventhandler",
+    # "hilog:libhilog",
+    # "hitrace:hitrace_meter",
+    # "init:libbegetutil",
+    "ipc:ipc_core",
+    # "qos_manager:qos",
+    # "safwk:system_ability_fwk",
+    # "samgr:samgr_proxy",
+  ]
+  # public_external_deps = [ "c_utils:utils" ]
+
+  if (defined(graphic_2d_ext_configs.vendor_root)) {
+    include_dirs += graphic_2d_ext_configs.libvsync_ext_include_dirs
+
+    sources += graphic_2d_ext_configs.libvsync_ext_sources
+
+    public_deps += [ "//foundation/graphic/graphic_2d_ext/ohcore/graphic_compat_layer:libgraphic_compat_layer" ]
+  }
+
+  if (defined(global_parts_info) &&
+      defined(global_parts_info.resourceschedule_resource_schedule_service)) {
+    external_deps += [ "resource_schedule_service:ressched_client" ]
+    defines += [ "COMPOSER_SCHED_ENABLE" ]
+  }
+
+  part_name = "graphic_2d"
+  subsystem_name = "graphic"
+}
 ## Build libvsync.so
 
 group("test") {

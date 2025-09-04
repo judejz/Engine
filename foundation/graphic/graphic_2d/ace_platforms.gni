@@ -19,6 +19,8 @@ graphic_2d_root = "//foundation/graphic/graphic_2d"
 ace_platforms = []
 
 foreach(item, adapters) {
+  print("sjq: foreach(item, adapters)")
+  print("sjq: ${item}")
   import_var = {
   }
   import_var = {
@@ -27,12 +29,13 @@ foreach(item, adapters) {
 
   if (defined(import_var.platforms)) {
     foreach(platform, import_var.platforms) {
-      if (defined(platform.cross_platform_support) &&
-           platform.cross_platform_support) {
-        if (defined(platform.name)) {
-          ace_platforms += [ platform ]
-        }
-      }
+      ace_platforms += [ platform ]
+      # if (defined(platform.cross_platform_support) &&
+      #      platform.cross_platform_support) {
+      #   if (defined(platform.name)) {
+      #     ace_platforms += [ platform ]
+      #   }
+      # }
     }
   }
 }

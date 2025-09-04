@@ -301,48 +301,48 @@ void AppBarView::DestroyServicePanel()
 
 void AppBarView::CreateServicePanel(bool firstTry)
 {
-#ifndef PREVIEW
-    if (OHOS::Ace::SystemProperties::GetAtomicServiceBundleName().empty() &&
-        OHOS::Ace::AppBarHelper::QueryAppGalleryBundleName().empty()) {
-        LOGE("UIExtension BundleName is empty.");
-        return;
-    }
+// #ifndef PREVIEW
+//     if (OHOS::Ace::SystemProperties::GetAtomicServiceBundleName().empty() &&
+//         OHOS::Ace::AppBarHelper::QueryAppGalleryBundleName().empty()) {
+//         LOGE("UIExtension BundleName is empty.");
+//         return;
+//     }
 
-    auto pipeline = PipelineContext::GetCurrentContext();
-    CHECK_NULL_VOID(pipeline);
-    auto overlayManager = pipeline->GetOverlayManager();
-    CHECK_NULL_VOID(overlayManager);
+//     auto pipeline = PipelineContext::GetCurrentContext();
+//     CHECK_NULL_VOID(pipeline);
+//     auto overlayManager = pipeline->GetOverlayManager();
+//     CHECK_NULL_VOID(overlayManager);
 
-    ModalUIExtensionCallbacks callbacks;
-    callbacks.onRelease = [wp = WeakClaim(this)](int32_t releaseCode) {
-        auto bar = wp.Upgrade();
-        bar->DestroyServicePanel();
-    };
-    callbacks.onError = [wp = WeakClaim(this), firstTry](
-                            int32_t code, const std::string& name, const std::string& message) {
-        auto bar = wp.Upgrade();
-        bar->DestroyServicePanel();
-        if (firstTry) {
-            bar->CreateServicePanel(false);
-        }
-    };
-    std::string abilityName;
-    auto theme = pipeline->GetTheme<AppBarTheme>();
-    if (theme) {
-        abilityName = theme->GetStageAbilityName();
-    }
-    std::string appGalleryBundleName;
-    std::map<std::string, std::string> params;
-    AssembleUiExtensionParams(firstTry, appGalleryBundleName, params);
-    auto wantWrap = WantWrap::CreateWantWrap(appGalleryBundleName, abilityName);
-    wantWrap->SetWantParam(params);
-    LOGI("ServicePanel request bundle: %{public}s, ability: %{public}s. "
-         "UIExtension bundle: %{public}s, ability: %{public}s, module: %{public}s",
-        appGalleryBundleName.c_str(), abilityName.c_str(), params["bundleName"].c_str(), params["abilityName"].c_str(),
-        params["module"].c_str());
-    ModalUIExtensionConfig config;
-    sessionId_ = overlayManager->CreateModalUIExtension(wantWrap, callbacks, config);
-#endif
+//     ModalUIExtensionCallbacks callbacks;
+//     callbacks.onRelease = [wp = WeakClaim(this)](int32_t releaseCode) {
+//         auto bar = wp.Upgrade();
+//         bar->DestroyServicePanel();
+//     };
+//     callbacks.onError = [wp = WeakClaim(this), firstTry](
+//                             int32_t code, const std::string& name, const std::string& message) {
+//         auto bar = wp.Upgrade();
+//         bar->DestroyServicePanel();
+//         if (firstTry) {
+//             bar->CreateServicePanel(false);
+//         }
+//     };
+//     std::string abilityName;
+//     auto theme = pipeline->GetTheme<AppBarTheme>();
+//     if (theme) {
+//         abilityName = theme->GetStageAbilityName();
+//     }
+//     std::string appGalleryBundleName;
+//     std::map<std::string, std::string> params;
+//     AssembleUiExtensionParams(firstTry, appGalleryBundleName, params);
+//     auto wantWrap = WantWrap::CreateWantWrap(appGalleryBundleName, abilityName);
+//     wantWrap->SetWantParam(params);
+//     LOGI("ServicePanel request bundle: %{public}s, ability: %{public}s. "
+//          "UIExtension bundle: %{public}s, ability: %{public}s, module: %{public}s",
+//         appGalleryBundleName.c_str(), abilityName.c_str(), params["bundleName"].c_str(), params["abilityName"].c_str(),
+//         params["module"].c_str());
+//     ModalUIExtensionConfig config;
+//     sessionId_ = overlayManager->CreateModalUIExtension(wantWrap, callbacks, config);
+// #endif
 }
 
 void AppBarView::InitUIExtensionNode(const RefPtr<FrameNode>& uiExtNode)

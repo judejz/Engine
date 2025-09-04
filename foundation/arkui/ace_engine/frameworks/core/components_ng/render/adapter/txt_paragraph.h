@@ -57,15 +57,15 @@ public:
 
     void SetParagraphSymbolAnimation(const RefPtr<FrameNode>& frameNode) override
     {
-        auto context = AceType::DynamicCast<NG::RosenRenderContext>(frameNode->GetRenderContext());
-        auto rsNode = context->GetRSNode();
-        rsSymbolAnimation_ = RSSymbolAnimation();
-        rsSymbolAnimation_.SetNode(rsNode);
+        // auto context = AceType::DynamicCast<NG::RosenRenderContext>(frameNode->GetRenderContext());
+        // auto rsNode = context->GetRSNode();
+        // rsSymbolAnimation_ = RSSymbolAnimation();
+        // rsSymbolAnimation_.SetNode(rsNode);
 
-        std::function<bool(const std::shared_ptr<RSSymbolAnimationConfig>& symbolAnimationConfig)> scaleCallback =
-            std::bind(&RSSymbolAnimation::SetSymbolAnimation, rsSymbolAnimation_, std::placeholders::_1);
+        // std::function<bool(const std::shared_ptr<RSSymbolAnimationConfig>& symbolAnimationConfig)> scaleCallback =
+        //     std::bind(&RSSymbolAnimation::SetSymbolAnimation, rsSymbolAnimation_, std::placeholders::_1);
 
-        SetAnimation(scaleCallback);
+        // SetAnimation(scaleCallback);
     }
 
     void SetAnimation(

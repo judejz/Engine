@@ -59,6 +59,7 @@ if (use_clang_ios) {
     part_name = "image_framework"
   }
 } else {
+  print("sjq: should not include")
   ohos_shared_library("image_utils") {
     if (!use_clang_android) {
       branch_protector_ret = "pac_ret"
@@ -182,7 +183,16 @@ ohos_static_library("image_utils_static") {
     "//foundation/multimedia/image_framework/interfaces/innerkits/include",
   ]
 
-  include_dirs += [ "//utils/c_utils/base/include" ]
+  include_dirs += [
+    "//utils/c_utils/base/include",
+    "//foundation/multimedia/image_framework/mock/native/include/log",
+    "//foundation/graphic/graphic_2d/utils/color_manager/export",
+    "//third_party/bounds_checking_function/include",
+    "//foundation/graphic/graphic_2d/rosen/modules/2d_graphics/include/effect",
+    "//utils/hiviewdfx/hitrace/interfaces/native/innerkits/include/hitrace_meter",
+    "//foundation/graphic/graphic_2d/rosen/modules/platform/image_native",
+    "//utils/hiviewdfx/hitrace/interfaces/native/innerkits/include/hitrace_meter",
+  ]
 
   sources = [
     "src/color_utils.cpp",
@@ -258,6 +268,7 @@ ohos_static_library("image_utils_static") {
     ]
     deps += [ "//third_party/ffmpeg:libohosffmpeg_static" ]
   } else {
+    print("sjq: ohos image_framework")
     sources += [ "//foundation/multimedia/image_framework/frameworks/innerkitsimpl/utils/src/image_trace.cpp" ]
     sources += [
       "src/image_data_statistics.cpp",
@@ -265,8 +276,17 @@ ohos_static_library("image_utils_static") {
       "src/image_func_timer.cpp",
       "src/image_fwk_ext_manager.cpp",
     ]
+    include_dirs += [
+      "//foundation/multimedia/image_framework/mock/native/include/log",
+      "//utils/hiviewdfx/hitrace/interfaces/native/innerkits/include/hitrace_meter",
+      "//foundation/graphic/graphic_2d/utils/color_manager/export",
+      "//foundation/graphic/graphic_2d/rosen/modules/platform/image_native",
+      "//foundation/graphic/graphic_2d/rosen/modules/2d_graphics/include/effect",
+    ]
     deps = [
       "//foundation/multimedia/image_framework/plugins/manager:pluginmanager",
+      "//foundation/graphic/graphic_2d/utils/color_manager:color_manager_source",
+      "//foundation/multimedia/image_framework/mock/native:log_mock_static",
     ]
 
     external_deps = [

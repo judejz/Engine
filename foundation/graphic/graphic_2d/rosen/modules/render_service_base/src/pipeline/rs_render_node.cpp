@@ -24,7 +24,7 @@
 
 #include "benchmarks/file_utils.h"
 #include "rs_trace.h"
-
+#include "property/rs_properties.h"
 #include "animation/rs_render_animation.h"
 #include "common/rs_common_def.h"
 #include "common/rs_obj_abs_geometry.h"
@@ -1788,10 +1788,10 @@ inline static bool IsLargeArea(int width, int height)
 void RSRenderNode::PostPrepareForBlurFilterNode(RSDirtyRegionManager& dirtyManager, bool needRequestNextVsync)
 {
     MarkFilterHasEffectChildren();
-    if (!RSProperties::FilterCacheEnabled) {
-        ROSEN_LOGE("RSRenderNode::PostPrepareForBlurFilterNode filter cache is disabled.");
-        return;
-    }
+    // if (!RSProperties::FilterCacheEnabled) {
+    //     ROSEN_LOGE("RSRenderNode::PostPrepareForBlurFilterNode filter cache is disabled.");
+    //     return;
+    // }
 
     UpdateLastFilterCacheRegion();
 }

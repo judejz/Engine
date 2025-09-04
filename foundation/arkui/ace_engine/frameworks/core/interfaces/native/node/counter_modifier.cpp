@@ -23,52 +23,52 @@
 namespace OHOS::Ace::NG {
 void SetEnableInc(ArkUINodeHandle node, ArkUI_Bool enableInc)
 {
-    auto* frameNode = reinterpret_cast<FrameNode*>(node);
-    CHECK_NULL_VOID(frameNode);
-    CounterModelNG::SetEnableInc(frameNode, enableInc);
+    // auto* frameNode = reinterpret_cast<FrameNode*>(node);
+    // CHECK_NULL_VOID(frameNode);
+    // CounterModelNG::SetEnableInc(frameNode, enableInc);
 }
 void ResetEnableInc(ArkUINodeHandle node)
 {
-    auto* frameNode = reinterpret_cast<FrameNode*>(node);
-    CHECK_NULL_VOID(frameNode);
-    CounterModelNG::SetEnableInc(frameNode, true);
+    // auto* frameNode = reinterpret_cast<FrameNode*>(node);
+    // CHECK_NULL_VOID(frameNode);
+    // CounterModelNG::SetEnableInc(frameNode, true);
 }
 void SetEnableDec(ArkUINodeHandle node, ArkUI_Bool enableDec)
 {
-    auto* frameNode = reinterpret_cast<FrameNode*>(node);
-    CHECK_NULL_VOID(frameNode);
-    CounterModelNG::SetEnableDec(frameNode, enableDec);
+    // auto* frameNode = reinterpret_cast<FrameNode*>(node);
+    // CHECK_NULL_VOID(frameNode);
+    // CounterModelNG::SetEnableDec(frameNode, enableDec);
 }
 void ResetEnableDec(ArkUINodeHandle node)
 {
-    auto* frameNode = reinterpret_cast<FrameNode*>(node);
-    CHECK_NULL_VOID(frameNode);
-    CounterModelNG::SetEnableDec(frameNode, true);
+    // auto* frameNode = reinterpret_cast<FrameNode*>(node);
+    // CHECK_NULL_VOID(frameNode);
+    // CounterModelNG::SetEnableDec(frameNode, true);
 }
 
 void SetCounterHeight(ArkUINodeHandle node, ArkUI_Float32 value, ArkUI_Int32 unit)
 {
-    auto* frameNode = reinterpret_cast<FrameNode*>(node);
-    CHECK_NULL_VOID(frameNode);
-    Dimension height = Dimension(value, static_cast<OHOS::Ace::DimensionUnit>(unit));
-    CounterModelNG::SetHeight(frameNode, height);
+    // auto* frameNode = reinterpret_cast<FrameNode*>(node);
+    // CHECK_NULL_VOID(frameNode);
+    // Dimension height = Dimension(value, static_cast<OHOS::Ace::DimensionUnit>(unit));
+    // CounterModelNG::SetHeight(frameNode, height);
 }
 void ResetCounterHeight(ArkUINodeHandle node) {}
 void SetCounterWidth(ArkUINodeHandle node, ArkUI_Float32 value, ArkUI_Int32 unit)
 {
-    auto* frameNode = reinterpret_cast<FrameNode*>(node);
-    CHECK_NULL_VOID(frameNode);
-    Dimension width = Dimension(value, static_cast<OHOS::Ace::DimensionUnit>(unit));
-    CounterModelNG::SetWidth(frameNode, width);
+    // auto* frameNode = reinterpret_cast<FrameNode*>(node);
+    // CHECK_NULL_VOID(frameNode);
+    // Dimension width = Dimension(value, static_cast<OHOS::Ace::DimensionUnit>(unit));
+    // CounterModelNG::SetWidth(frameNode, width);
 }
 
 void ResetCounterWidth(ArkUINodeHandle node) {}
 
 void SetCounterBackgroundColor(ArkUINodeHandle node, ArkUI_Uint32 color)
 {
-    auto* frameNode = reinterpret_cast<FrameNode*>(node);
-    CHECK_NULL_VOID(frameNode);
-    CounterModelNG::SetBackgroundColor(frameNode, Color(color));
+    // auto* frameNode = reinterpret_cast<FrameNode*>(node);
+    // CHECK_NULL_VOID(frameNode);
+    // CounterModelNG::SetBackgroundColor(frameNode, Color(color));
 }
 void ResetCounterBackgroundColor(ArkUINodeHandle node) {}
 

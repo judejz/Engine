@@ -69,7 +69,7 @@ public:
     void Process(RSContext& context) override
     {
         // expand the tuple to function parameters
-        std::apply([&context](auto&... args) { return (*processFunc)(context, args...); }, params_);
+        // std::apply([&context](auto&... args) { return (*processFunc)(context, args...); }, params_);
     }
 
     bool Marshalling(Parcel& parcel) const override

@@ -31,40 +31,42 @@ config("export_config") {
 }
 
 ohos_source_set("rosen_ohos_sources") {
-branch_protector_ret = "pac_ret"
-sanitize = {
-cfi = false
-cfi_cross_dso = false
-debug = false
-}
-public_configs = [ ":export_config" ]
+  branch_protector_ret = "pac_ret"
+  sanitize = {
+  cfi = false
+  cfi_cross_dso = false
+  debug = false
+  }
+  public_configs = [ ":export_config" ]
 
-defines = [ "ROSEN_OHOS" ]
-defines += gpu_defines
+  defines = [
+    # "ROSEN_OHOS",
+    "NEW_SKIA",
+  ]
+  defines += gpu_defines
 
-sources = [
-#backend
-"rs_ashmem_helper.cpp",
-
-    #overdraw
-    "overdraw/rs_cpu_overdraw_canvas_listener.cpp",
-    "overdraw/rs_gpu_overdraw_canvas_listener.cpp",
-    "overdraw/rs_listened_canvas.cpp",
-    "overdraw/rs_overdraw_controller.cpp",
-    "rs_event_detector.cpp",
-    "rs_event_manager.cpp",
-    "rs_innovation.cpp",
-    "rs_jank_stats.cpp",
-    "rs_log.cpp",
-    "rs_marshalling_helper.cpp",
-    "rs_node_stats.cpp",
-    "rs_render_service_client.cpp",
-    "rs_render_service_connect_hub.cpp",
-    "rs_render_service_connection_proxy.cpp",
-    "rs_render_service_proxy.cpp",
-    "rs_surface_ohos_converter.cpp",
-    "rs_system_properties.cpp",
-    "rs_vsync_client_ohos.cpp",
+  sources = [
+      #backend
+      "rs_ashmem_helper.cpp",
+      #overdraw
+      "overdraw/rs_cpu_overdraw_canvas_listener.cpp",
+      "overdraw/rs_gpu_overdraw_canvas_listener.cpp",
+      "overdraw/rs_listened_canvas.cpp",
+      # "overdraw/rs_overdraw_controller.cpp",
+      # "rs_event_detector.cpp",
+      # "rs_event_manager.cpp",
+      "rs_innovation.cpp",
+      # "rs_jank_stats.cpp",
+      "rs_log.cpp",
+      "rs_marshalling_helper.cpp",
+      "rs_node_stats.cpp",
+      # "rs_render_service_client.cpp",
+      # "rs_render_service_connect_hub.cpp",
+      # "rs_render_service_connection_proxy.cpp",
+      # "rs_render_service_proxy.cpp",
+      # "rs_surface_ohos_converter.cpp",
+      "rs_system_properties.cpp",
+      # "rs_vsync_client_ohos.cpp",
   ]
 
   if (accessibility_enable) {
@@ -90,8 +92,8 @@ sources = [
       }
       if (graphic_2d_feature_enable_opengl) {
         sources += [
-          "backend/rs_surface_frame_ohos_gl.cpp",
-          "backend/rs_surface_ohos_gl.cpp",
+          # "backend/rs_surface_frame_ohos_gl.cpp",
+          # "backend/rs_surface_ohos_gl.cpp",
         ]
       }
 
@@ -99,7 +101,7 @@ sources = [
         "$graphic_2d_root/rosen/modules/2d_graphics/src/render_context/cache_data.cpp",
         "$graphic_2d_root/rosen/modules/2d_graphics/src/render_context/memory_handler.cpp",
         "$graphic_2d_root/rosen/modules/2d_graphics/src/render_context/render_context.cpp",
-        "$graphic_2d_root/rosen/modules/2d_graphics/src/render_context/shader_cache.cpp",
+        # "$graphic_2d_root/rosen/modules/2d_graphics/src/render_context/shader_cache.cpp",
       ]
     }
   }
@@ -110,6 +112,20 @@ sources = [
     "$graphic_2d_root/prebuilts/librarys/gpu/include",
     "$graphic_2d_root/rosen/modules/render_service_client/core",
     "$graphic_2d_root/utils/log",
+    "$graphic_2d_root/utils/sandbox",
+    "//foundation/graphic/graphic_surface/interfaces/inner_api/surface",
+    "//foundation/graphic/graphic_surface/interfaces/inner_api/utils",
+    "//utils/hiviewdfx/hitrace/interfaces/native/innerkits/include/hitrace_meter",
+    "//utils/c_utils/base/src",
+    "//foundation/graphic/graphic_2d/interfaces/inner_api/composer",
+    "//foundation/graphic/graphic_surface/surface/include",
+    "//foundation/multimedia/image_framework/interfaces/innerkits/include",
+    "//foundation/graphic/graphic_2d/rosen/modules/utils",
+    "//foundation/graphic/graphic_2d/rosen/modules/platform/eventhandler",
+    "//foundation/graphic/graphic_2d/rosen/modules/2d_graphics/include",
+    "//foundation/graphic/graphic_2d/rosen/modules/2d_graphics/src",
+    "//third_party/skia",
+    "//foundation/graphic/graphic_2d/rosen/modules/2d_graphics/src/drawing/engine_adapter",
   ]
 
   # profiler
@@ -117,17 +133,29 @@ sources = [
       player_framework_enable) {
     defines += [ "RS_PROFILER_ENABLED" ]
   }
-  include_dirs += [ "$graphic_2d_root/rosen/modules/render_service_profiler" ]
+  include_dirs += [
+    "$graphic_2d_root/rosen/modules/render_service_profiler",
+    "$graphic_2d_root/rosen/modules/platform/ipc_core",
+    "//utils/c_utils/base/include",
+    "//foundation/multimedia/image_framework/mock/native/include/log",
+    "//third_party/bounds_checking_function/include",
+    "//foundation/graphic/graphic_2d/rosen/modules/platform/image_native",
+    "//foundation/distributeddatamgr/relational_store/frameworks/native/rdb/mock/include",
+    "//third_party/openssl/include",
+    "//foundation/appframework/graphic_2d/ohos"
+    # "//foundation/appframework/ability/ability_runtime/cross_platform/frameworks/native/base/event_handler/include",
+    # "//utils/notification/eventhandler/frameworks/eventhandler/BUILD.gn"
+  ]
 
   public_deps = [
-    "$graphic_2d_root/rosen/modules/2d_graphics:2d_graphics",
-    "$graphic_2d_root/rosen/modules/composer/vsync:libvsync",
+    # "$graphic_2d_root/rosen/modules/2d_graphics:2d_graphics",
+    # "$graphic_2d_root/rosen/modules/composer/vsync:vsync_source",
   ]
 
   if (defined(use_new_render_context) && use_new_render_context) {
-    defines += [ "NEW_RENDER_CONTEXT" ]
+    defines += [ "NEW_RENDER_CONTEXT", "ACE_ENABLE_GPU" ]
   }
-
+  defines += ["ACE_ENABLE_GPU"]
   if (rs_enable_gpu) {
     include_dirs += [ "$graphic_2d_root/interfaces/inner_api/common" ]
 
@@ -139,18 +167,22 @@ sources = [
   }
 
   external_deps = [
-    "c_utils:utils",
-    "eventhandler:libeventhandler",
-    "graphic_surface:surface",
-    "graphic_surface:sync_fence",
+    # "c_utils:utils",
+    "c_utils:utilsbase",
+    # "eventhandler:libeventhandler",
+    # "graphic_surface:surface",
+    "graphic_surface:surface_headers",
+    # "graphic_surface:sync_fence",
     "hilog:libhilog",
     "hisysevent:libhisysevent",
-    "hitrace:hitrace_meter",
+    # "//utils/hiviewdfx/hitrace/interfaces/native/innerkits:hitrace_inner",
+    "//utils/hiviewdfx/hitrace/frameworks/native:hitracechain_source",
     "image_framework:image_native",
     "init:libbeget_proxy",
     "init:libbegetutil",
     "ipc:ipc_core",
-    "openssl:libcrypto_shared",
+    # "openssl:libcrypto_shared",
+    "//third_party/openssl:libcrypto_static",
     "samgr:samgr_proxy",
     "skia:skia_canvaskit",
     "window_manager:libwsutils",
@@ -178,7 +210,7 @@ sources = [
 
   if (defined(graphic_2d_ext_configs.vendor_root)) {
     sources -= [
-      "backend/rs_surface_ohos_gl.cpp",
+      # "backend/rs_surface_ohos_gl.cpp",
       "rs_render_service_client.cpp",
       "rs_render_service_connect_hub.cpp",
     ]
@@ -196,7 +228,7 @@ sources = [
     }
   }
   if (is_ohos && is_clang && (target_cpu == "arm" || target_cpu == "arm64")) {
-    cflags = []
+    cflags = ["-fsplit-lto-unit" ]
     if (!use_libfuzzer) {
       cflags += [ "-flto=thin" ]
     }

@@ -21,12 +21,12 @@
 #include <shared_mutex>
 #include <string>
 #include <unistd.h>
-
-#include "locale_config.h"
+// TODO
+// #include "locale_config.h"
 #include "dm_common.h"
 #include "display_manager.h"
 
-#include "parameter.h"
+// #include "parameter.h"
 #include "parameters.h"
 
 #include "adapter/ohos/osal/window_utils.h"
@@ -157,13 +157,13 @@ bool IsHookModeEnabled()
 #ifdef PREVIEW
     return false;
 #endif
-    const int bufferLen = 128;
-    char paramOutBuf[bufferLen] = { 0 };
-    constexpr char hook_mode[] = "startup:";
-    int ret = GetParameter("persist.libc.hook_mode", "", paramOutBuf, bufferLen);
-    if (ret <= 0 || strncmp(paramOutBuf, hook_mode, strlen(hook_mode)) != 0) {
-        return false;
-    }
+    // const int bufferLen = 128;
+    // char paramOutBuf[bufferLen] = { 0 };
+    // constexpr char hook_mode[] = "startup:";
+    // int ret = GetParameter("persist.libc.hook_mode", "", paramOutBuf, bufferLen);
+    // if (ret <= 0 || strncmp(paramOutBuf, hook_mode, strlen(hook_mode)) != 0) {
+    //     return false;
+    // }
     return true;
 }
 
@@ -237,7 +237,8 @@ bool IsGpuUploadEnabled()
 
 bool IsImageFrameworkEnabled()
 {
-    return system::GetBoolParameter("persist.ace.image.framework.enabled", true);
+    // return system::GetBoolParameter("persist.ace.image.framework.enabled", true);
+    return true;
 }
 
 void OnAnimationScaleChanged(const char* key, const char* value, void* context)
@@ -264,8 +265,9 @@ void OnAnimationScaleChanged(const char* key, const char* value, void* context)
 
 uint32_t GetSysDumpFrameCount()
 {
-    return system::GetUintParameter<uint32_t>(
-        "persist.ace.framedumpcount", 10); // 10: Pipeline dump of the last 10 frames' task.
+    // return system::GetUintParameter<uint32_t>(
+    //     "persist.ace.framedumpcount", 10); // 10: Pipeline dump of the last 10 frames' task.
+    return 10;
 }
 
 bool GetAstcEnabled()
@@ -275,12 +277,14 @@ bool GetAstcEnabled()
 
 int32_t GetAstcMaxErrorProp()
 {
-    return system::GetIntParameter<int>("persist.astc.max", 50000); // 50000: Anomaly threshold of astc.
+    // return system::GetIntParameter<int>("persist.astc.max", 50000); // 50000: Anomaly threshold of astc.
+    return 50000;
 }
 
 int32_t GetAstcPsnrProp()
 {
-    return system::GetIntParameter<int>("persist.astc.psnr", 0);
+    // return system::GetIntParameter<int>("persist.astc.psnr", 0);
+    return 0;
 }
 
 bool GetImageFileCacheConvertToAstcEnabled()
@@ -290,7 +294,8 @@ bool GetImageFileCacheConvertToAstcEnabled()
 
 int32_t GetImageFileCacheConvertAstcThresholdProp()
 {
-    return system::GetIntParameter<int>("persist.image.filecache.astc.threshold", CONVERT_ASTC_THRESHOLD);
+    // return system::GetIntParameter<int>("persist.image.filecache.astc.threshold", CONVERT_ASTC_THRESHOLD);
+    return CONVERT_ASTC_THRESHOLD;
 }
 
 bool IsUseMemoryMonitor()
@@ -309,12 +314,14 @@ bool IsExtSurfaceEnabled()
 
 bool IsEnableScrollableItemPool()
 {
-    return system::GetBoolParameter("persist.ace.scrollablepool.enabled", false);
+    // return system::GetBoolParameter("persist.ace.scrollablepool.enabled", false);
+    return false;
 }
 
 bool IsResourceDecoupling()
 {
-    return system::GetBoolParameter("persist.sys.arkui.resource.decoupling", true);
+    // return system::GetBoolParameter("persist.sys.arkui.resource.decoupling", true);
+    return true;
 }
 
 bool IsNavigationBlurEnabled()
@@ -324,7 +331,8 @@ bool IsNavigationBlurEnabled()
 
 bool IsAcePerformanceMonitorEnabled()
 {
-    return system::GetBoolParameter("persist.ace.performance.monitor.enabled", false);
+    // return system::GetBoolParameter("persist.ace.performance.monitor.enabled", false);
+    return false;
 }
 
 bool IsAceCommercialLogEnable()
@@ -335,18 +343,21 @@ bool IsAceCommercialLogEnable()
 
 float ReadDragStartDampingRatio()
 {
-    return system::GetIntParameter("debug.ace.drag.damping.ratio", DEFAULT_DRAG_START_DAMPING_RATIO) / 100.0f;
+    // return system::GetIntParameter("debug.ace.drag.damping.ratio", DEFAULT_DRAG_START_DAMPING_RATIO) / 100.0f;
+    return DEFAULT_DRAG_START_DAMPING_RATIO / 100.0f;
 }
 
 float ReadDragStartPanDistanceThreshold()
 {
-    return system::GetIntParameter("debug.ace.drag.pan.threshold", DEFAULT_DRAG_START_PAN_DISTANCE_THRESHOLD_IN_VP) *
-           1.0f;
+    // return system::GetIntParameter("debug.ace.drag.pan.threshold", DEFAULT_DRAG_START_PAN_DISTANCE_THRESHOLD_IN_VP) *
+    //        1.0f;
+    return DEFAULT_DRAG_START_PAN_DISTANCE_THRESHOLD_IN_VP;
 }
 
 uint32_t ReadCanvasDebugMode()
 {
-    return system::GetUintParameter("persist.ace.canvas.debug.mode", 0u);
+    // return system::GetUintParameter("persist.ace.canvas.debug.mode", 0u);
+    return 0u;
 }
 
 bool IsFaultInjectEnabled()
@@ -359,8 +370,9 @@ std::pair<float, float> GetPercent()
     std::vector<double> result;
     StringUtils::StringSplitter(
         system::GetParameter("const.ace.darkModeAppBGColorBrightness", "0.10,0.05"), ',', result);
-    std::pair<float, float> percent(result.front(), result.back());
-    return percent;
+    // std::pair<float, float> percent(result.front(), result.back());
+    // return percent;
+    return {0.10f, 0.05f};
 }
 
 bool SystemProperties::svgTraceEnable_ = IsSvgTraceEnabled();
@@ -452,7 +464,8 @@ void SystemProperties::InitDeviceType(DeviceType)
 
 int SystemProperties::GetArkProperties()
 {
-    return system::GetIntParameter<int>("persist.ark.properties", -1);
+    // return system::GetIntParameter<int>("persist.ark.properties", -1);
+    return -1;
 }
 
 std::string SystemProperties::GetMemConfigProperty()
@@ -468,13 +481,15 @@ std::string SystemProperties::GetArkBundleName()
 size_t SystemProperties::GetGcThreadNum()
 {
     size_t defaultGcThreadNums = 7;
-    return system::GetUintParameter<size_t>("persist.ark.gcthreads", defaultGcThreadNums);
+    // return system::GetUintParameter<size_t>("persist.ark.gcthreads", defaultGcThreadNums);
+    return defaultGcThreadNums;
 }
 
 size_t SystemProperties::GetLongPauseTime()
 {
     size_t defaultLongPauseTime = 40; // 40ms
-    return system::GetUintParameter<size_t>("persist.ark.longpausetime", defaultLongPauseTime);
+    // return system::GetUintParameter<size_t>("persist.ark.longpausetime", defaultLongPauseTime);
+    return defaultLongPauseTime;
 }
 
 bool SystemProperties::GetAsmInterpreterEnabled()
@@ -546,14 +561,15 @@ void SystemProperties::InitDeviceInfo(
     resolution_ = resolution;
     deviceWidth_ = deviceWidth;
     deviceHeight_ = deviceHeight;
-    brand_ = ::GetBrand();
-    manufacturer_ = ::GetManufacture();
-    model_ = ::GetProductModel();
-    product_ = ::GetMarketName();
-    apiVersion_ = std::to_string(::GetSdkApiVersion());
-    releaseType_ = ::GetOsReleaseType();
-    paramDeviceType_ = ::GetDeviceType();
-    needAvoidWindow_ = system::GetBoolParameter(PROPERTY_NEED_AVOID_WINDOW, false);
+    // brand_ = ::GetBrand();
+    // manufacturer_ = ::GetManufacture();
+    // model_ = ::GetProductModel();
+    // product_ = ::GetMarketName();
+    // apiVersion_ = std::to_string(::GetSdkApiVersion());
+    // releaseType_ = ::GetOsReleaseType();
+    // paramDeviceType_ = ::GetDeviceType();
+    // needAvoidWindow_ = system::GetBoolParameter(PROPERTY_NEED_AVOID_WINDOW, false);
+    needAvoidWindow_ = false;
     debugEnabled_ = IsDebugEnabled();
     layoutDetectEnabled_ = IsLayoutDetectEnabled();
     svgTraceEnable_ = IsSvgTraceEnabled();
@@ -570,7 +586,7 @@ void SystemProperties::InitDeviceInfo(
     debugOffsetLogEnabled_ = system::GetParameter(ENABLE_DEBUG_OFFSET_LOG_KEY, "false") == "true";
     downloadByNetworkEnabled_ = system::GetParameter(ENABLE_DOWNLOAD_BY_NETSTACK_KEY, "true") == "true";
     animationScale_ = std::atof(system::GetParameter(ANIMATION_SCALE_KEY, "1").c_str());
-    WatchParameter(ANIMATION_SCALE_KEY, OnAnimationScaleChanged, nullptr);
+    // WatchParameter(ANIMATION_SCALE_KEY, OnAnimationScaleChanged, nullptr);
     resourceDecoupling_ = IsResourceDecoupling();
     navigationBlurEnabled_ = IsNavigationBlurEnabled();
     sideBarContainerBlurEnable_ = IsSideBarContainerBlurEnable();
@@ -656,25 +672,30 @@ int32_t SystemProperties::GetSvgMode()
 {
 #ifdef NG_BUILD
     // disable ace svg before updated to new pipeline
-    return system::GetIntParameter<int>("persist.ace.svg.mode", 0);
+    // return system::GetIntParameter<int>("persist.ace.svg.mode", 0);
+    return 0;
 #else
-    return system::GetIntParameter<int>("persist.ace.svg.mode", 1);
+    // return system::GetIntParameter<int>("persist.ace.svg.mode", 1);
+    return 1;
 #endif
 }
 
 bool SystemProperties::GetAllowWindowOpenMethodEnabled()
 {
-    return system::GetBoolParameter("persist.web.allowWindowOpenMethod.enabled", false);
+    // return system::GetBoolParameter("persist.web.allowWindowOpenMethod.enabled", false);
+    return false;
 }
 
 bool SystemProperties::GetDebugPixelMapSaveEnabled()
 {
-    return system::GetBoolParameter("persist.ace.save.pixelmap.enabled", false);
+    // return system::GetBoolParameter("persist.ace.save.pixelmap.enabled", false);
+    return false;
 }
 
 bool SystemProperties::IsPixelRoundEnabled()
 {
-    return system::GetBoolParameter("ace.debug.pixelround.enabled", true);
+    // return system::GetBoolParameter("ace.debug.pixelround.enabled", true);
+    return true;
 }
 
 ACE_WEAK_SYM bool SystemProperties::GetIsUseMemoryMonitor()
@@ -685,7 +706,8 @@ ACE_WEAK_SYM bool SystemProperties::GetIsUseMemoryMonitor()
 
 bool SystemProperties::IsFormAnimationLimited()
 {
-    return system::GetBoolParameter("persist.sys.arkui.formAnimationLimit", true);
+    // return system::GetBoolParameter("persist.sys.arkui.formAnimationLimit", true);
+    return true;
 }
 
 bool SystemProperties::GetResourceDecoupling()
@@ -695,17 +717,20 @@ bool SystemProperties::GetResourceDecoupling()
 
 bool SystemProperties::GetTitleStyleEnabled()
 {
-    return system::GetBoolParameter("persist.ace.title.style.enabled", false);
+    // return system::GetBoolParameter("persist.ace.title.style.enabled", false);
+    return true;
 }
 
 int32_t SystemProperties::GetJankFrameThreshold()
 {
-    return system::GetIntParameter<int>("persist.sys.arkui.perf.threshold", DEFAULT_THRESHOLD_JANK);
+    // return system::GetIntParameter<int>("persist.sys.arkui.perf.threshold", DEFAULT_THRESHOLD_JANK);
+    return DEFAULT_THRESHOLD_JANK;
 }
 
 ACE_WEAK_SYM bool SystemProperties::Is24HourClock()
 {
-    return Global::I18n::LocaleConfig::Is24HourClock();
+    // return Global::I18n::LocaleConfig::Is24HourClock();
+    return true;
 }
 
 ACE_WEAK_SYM std::string SystemProperties::GetCustomTitleFilePath()
@@ -726,7 +751,8 @@ std::optional<bool> SystemProperties::GetRtlEnabled()
 
 bool SystemProperties::GetDisplaySyncSkipEnabled()
 {
-    return system::GetBoolParameter("debug.ace.displaySyncSkip.enabled", true);
+    // return system::GetBoolParameter("debug.ace.displaySyncSkip.enabled", true);
+    return true;
 }
 
 bool SystemProperties::GetNavigationBlurEnabled()
@@ -741,7 +767,8 @@ bool SystemProperties::GetSideBarContainerBlurEnable()
 
 bool SystemProperties::WaterFlowUseSegmentedLayout()
 {
-    return system::GetBoolParameter("persist.ace.water.flow.segmented", false);
+    // return system::GetBoolParameter("persist.ace.water.flow.segmented", false);
+    return false;
 }
 
 bool SystemProperties::GetGridIrregularLayoutEnabled()
@@ -756,22 +783,22 @@ bool SystemProperties::GetGridCacheEnabled()
 
 void SystemProperties::AddWatchSystemParameter(const char* key, void* context, EnableSystemParameterCallback callback)
 {
-    WatchParameter(key, callback, context);
+    // WatchParameter(key, callback, context);
 }
 
 void SystemProperties::RemoveWatchSystemParameter(
     const char* key, void* context, EnableSystemParameterCallback callback)
 {
-    RemoveParameterWatcher(key, callback, context);
+    // RemoveParameterWatcher(key, callback, context);
 }
 
 float SystemProperties::GetDefaultResolution()
 {
     float density = 1.0f;
-    auto defaultDisplay = Rosen::DisplayManager::GetInstance().GetDefaultDisplay();
-    if (defaultDisplay) {
-        density = defaultDisplay->GetVirtualPixelRatio();
-    }
+    // auto defaultDisplay = Rosen::DisplayManager::GetInstance().GetDefaultDisplay();
+    // if (defaultDisplay) {
+    //     density = defaultDisplay->GetVirtualPixelRatio();
+    // }
     return density;
 }
 

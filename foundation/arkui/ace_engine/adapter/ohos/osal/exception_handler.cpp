@@ -16,8 +16,8 @@
 #include "base/log/exception_handler.h"
 #include "base/utils/utils.h"
 
-#include "app_mgr_client.h"
-#include "application_data_manager.h"
+// #include "app_mgr_client.h"
+// #include "application_data_manager.h"
 
 #include "core/common/ace_application_info.h"
 
@@ -27,29 +27,31 @@ const std::string MESSAGE = "message";
 const std::string STACK = "stack";
 static void KillApplicationByUid()
 {
-    auto appMgrClient = std::make_unique<AppExecFwk::AppMgrClient>();
-    CHECK_NULL_VOID(appMgrClient);
-    auto result = appMgrClient->ConnectAppMgrService();
-    if (result != AppExecFwk::AppMgrResultCode::RESULT_OK) {
-        LOGE("failed to ConnectAppMgrService %{public}d", result);
-        return;
-    }
-    auto ret = appMgrClient->KillApplicationSelf();
-    if (ret != AppExecFwk::AppMgrResultCode::RESULT_OK) {
-        LOGE("Fail to kill application by uid. %{public}d", ret);
-        return;
-    }
+    LOGE("KillApplicationByUid");
+    // auto appMgrClient = std::make_unique<AppExecFwk::AppMgrClient>();
+    // CHECK_NULL_VOID(appMgrClient);
+    // auto result = appMgrClient->ConnectAppMgrService();
+    // if (result != AppExecFwk::AppMgrResultCode::RESULT_OK) {
+    //     LOGE("failed to ConnectAppMgrService %{public}d", result);
+    //     return;
+    // }
+    // auto ret = appMgrClient->KillApplicationSelf();
+    // if (ret != AppExecFwk::AppMgrResultCode::RESULT_OK) {
+    //     LOGE("Fail to kill application by uid. %{public}d", ret);
+    //     return;
+    // }
 }
 
 void ExceptionHandler::HandleJsException(const std::string& exceptionMsg, const JsErrorObject& errorInfo)
 {
-    AppExecFwk::ErrorObject errorObject = {
-        .name = errorInfo.name, .message = errorInfo.message, .stack = errorInfo.stack
-    };
-    auto hasErrorObserver = AppExecFwk::ApplicationDataManager::GetInstance().NotifyUnhandledException(exceptionMsg);
-    auto isNotifySuccess = AppExecFwk::ApplicationDataManager::GetInstance().NotifyExceptionObject(errorObject);
-    if (!hasErrorObserver && !isNotifySuccess) {
-        KillApplicationByUid();
-    }
+    LOGE("ExceptionHandler::HandleJsException");
+    // AppExecFwk::ErrorObject errorObject = {
+    //     .name = errorInfo.name, .message = errorInfo.message, .stack = errorInfo.stack
+    // };
+    // auto hasErrorObserver = AppExecFwk::ApplicationDataManager::GetInstance().NotifyUnhandledException(exceptionMsg);
+    // auto isNotifySuccess = AppExecFwk::ApplicationDataManager::GetInstance().NotifyExceptionObject(errorObject);
+    // if (!hasErrorObserver && !isNotifySuccess) {
+    //     KillApplicationByUid();
+    // }
 }
 } // namespace OHOS::Ace

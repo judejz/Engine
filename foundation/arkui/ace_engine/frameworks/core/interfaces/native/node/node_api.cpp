@@ -405,7 +405,7 @@ const ComponentAsyncEventHandler refreshNodeAsyncEventHandlers[] = {
 };
 
 const ComponentAsyncEventHandler TOGGLE_NODE_ASYNC_EVENT_HANDLERS[] = {
-    NodeModifier::SetOnToggleChange,
+    // NodeModifier::SetOnToggleChange,
 };
 
 const ComponentAsyncEventHandler imageNodeAsyncEventHandlers[] = {
@@ -416,19 +416,19 @@ const ComponentAsyncEventHandler imageNodeAsyncEventHandlers[] = {
 };
 
 const ComponentAsyncEventHandler DATE_PICKER_NODE_ASYNC_EVENT_HANDLERS[] = {
-    NodeModifier::SetDatePickerOnDateChange,
+    // NodeModifier::SetDatePickerOnDateChange,
 };
 
 const ComponentAsyncEventHandler TIME_PICKER_NODE_ASYNC_EVENT_HANDLERS[] = {
-    NodeModifier::SetTimePickerOnChange,
+    // NodeModifier::SetTimePickerOnChange,
 };
 
 const ComponentAsyncEventHandler TEXT_PICKER_NODE_ASYNC_EVENT_HANDLERS[] = {
-    NodeModifier::SetTextPickerOnChange,
+    // NodeModifier::SetTextPickerOnChange,
 };
 
 const ComponentAsyncEventHandler CALENDAR_PICKER_NODE_ASYNC_EVENT_HANDLERS[] = {
-    NodeModifier::SetCalendarPickerOnChange,
+    // NodeModifier::SetCalendarPickerOnChange,
 };
 
 const ComponentAsyncEventHandler CHECKBOX_NODE_ASYNC_EVENT_HANDLERS[] = {
@@ -448,7 +448,7 @@ const ComponentAsyncEventHandler SWIPER_NODE_ASYNC_EVENT_HANDLERS[] = {
 };
 
 const ComponentAsyncEventHandler CANVAS_NODE_ASYNC_EVENT_HANDLERS[] = {
-    NodeModifier::SetCanvasOnReady,
+    // NodeModifier::SetCanvasOnReady,
 };
 
 const ComponentAsyncEventHandler listNodeAsyncEventHandlers[] = {
@@ -490,11 +490,11 @@ const ComponentAsyncEventHandler GRID_NODE_ASYNC_EVENT_HANDLERS[] = {
 };
 
 const ComponentAsyncEventHandler IMAGE_ANIMATOR_NODE_ASYNC_EVENT_HANDLERS[] = {
-    NodeModifier::SetImageAnimatorOnStart,
-    NodeModifier::SetImageAnimatorOnPause,
-    NodeModifier::SetImageAnimatorOnRepeat,
-    NodeModifier::SetImageAnimatorOnCancel,
-    NodeModifier::SetImageAnimatorOnFinish,
+    // NodeModifier::SetImageAnimatorOnStart,
+    // NodeModifier::SetImageAnimatorOnPause,
+    // NodeModifier::SetImageAnimatorOnRepeat,
+    // NodeModifier::SetImageAnimatorOnCancel,
+    // NodeModifier::SetImageAnimatorOnFinish,
 };
 
 const ComponentAsyncEventHandler SEARCH_NODE_ASYNC_EVENT_HANDLERS[] = {
@@ -584,7 +584,7 @@ const ResetComponentAsyncEventHandler REFRESH_NODE_RESET_ASYNC_EVENT_HANDLERS[] 
 };
 
 const ResetComponentAsyncEventHandler TOGGLE_NODE_RESET_ASYNC_EVENT_HANDLERS[] = {
-    NodeModifier::ResetOnToggleChange,
+    // NodeModifier::ResetOnToggleChange,
 };
 
 const ResetComponentAsyncEventHandler IMAGE_NODE_RESET_ASYNC_EVENT_HANDLERS[] = {
@@ -689,11 +689,11 @@ const ResetComponentAsyncEventHandler SELECT_NODE_RESET_ASYNC_EVENT_HANDLERS[] =
 };
 
 const ResetComponentAsyncEventHandler IMAGE_ANIMATOR_NODE_RESET_ASYNC_EVENT_HANDLERS[] = {
-    NodeModifier::ResetImageAnimatorOnStart,
-    NodeModifier::ResetImageAnimatorOnPause,
-    NodeModifier::ResetImageAnimatorOnRepeat,
-    NodeModifier::ResetImageAnimatorOnCancel,
-    NodeModifier::ResetImageAnimatorOnFinish,
+    // NodeModifier::ResetImageAnimatorOnStart,
+    // NodeModifier::ResetImageAnimatorOnPause,
+    // NodeModifier::ResetImageAnimatorOnRepeat,
+    // NodeModifier::ResetImageAnimatorOnCancel,
+    // NodeModifier::ResetImageAnimatorOnFinish,
 };
 
 /* clang-format on */

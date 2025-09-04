@@ -29,7 +29,7 @@
 #include "core/components_ng/pattern/grid/grid_model_ng.h"
 #include "core/interfaces/native/node/node_api.h"
 #include "frameworks/bridge/common/utils/utils.h"
-#include "core/components/scroll/scroll_position_controller.h"
+// #include "core/components/scroll/scroll_position_controller.h"
 #include "core/animation/curves.h"
 
 namespace OHOS::Ace::NG {
@@ -353,7 +353,8 @@ RefPtr<ScrollControllerBase> GetController(ArkUINodeHandle node)
     } else if (frameNode->GetTag() == V2::LIST_ETS_TAG) {
         return ListModelNG::GetOrCreateController(frameNode);
     } else if (frameNode->GetTag() == V2::WATERFLOW_ETS_TAG) {
-        return WaterFlowModelNG::GetOrCreateController(frameNode);
+        // return WaterFlowModelNG::GetOrCreateController(frameNode);
+        return nullptr;
     } else if (frameNode->GetTag() == V2::GRID_ETS_TAG) {
         return GridModelNG::GetOrCreateController(frameNode);
     }

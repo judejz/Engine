@@ -21,7 +21,7 @@
 #include "core/components_ng/pattern/navrouter/navdestination_pattern.h"
 #include "core/components_ng/pattern/stage/page_pattern.h"
 #ifdef WINDOW_SCENE_SUPPORTED
-#include "core/components_ng/pattern/window_scene/scene/system_window_scene.h"
+// #include "core/components_ng/pattern/window_scene/scene/system_window_scene.h"
 #endif
 #include "core/pipeline_ng/pipeline_context.h"
 
@@ -44,16 +44,17 @@ std::string GetTagFromRootNodeType(RootNodeType rootNodeType)
 #ifdef WINDOW_SCENE_SUPPORTED
 RefPtr<OverlayManager> FindTargetNodeOverlay(RefPtr<UINode>& parent, const RefPtr<FrameNode>& targetNode, bool isShow)
 {
-    auto node = AceType::DynamicCast<FrameNode>(parent);
-    CHECK_NULL_RETURN(node, nullptr);
-    auto pattern = node->GetPattern<SystemWindowScene>();
-    CHECK_NULL_RETURN(pattern, nullptr);
-    pattern->CreateOverlayManager(isShow, targetNode);
-    auto overlay = pattern->GetOverlayManager();
-    CHECK_NULL_RETURN(overlay, nullptr);
-    targetNode->SetRootNodeId(node->GetId());
-    targetNode->SetRootNodeType(RootNodeType::WINDOW_SCENE_ETS_TAG);
-    return overlay;
+    // auto node = AceType::DynamicCast<FrameNode>(parent);
+    // CHECK_NULL_RETURN(node, nullptr);
+    // auto pattern = node->GetPattern<SystemWindowScene>();
+    // CHECK_NULL_RETURN(pattern, nullptr);
+    // pattern->CreateOverlayManager(isShow, targetNode);
+    // auto overlay = pattern->GetOverlayManager();
+    // CHECK_NULL_RETURN(overlay, nullptr);
+    // targetNode->SetRootNodeId(node->GetId());
+    // targetNode->SetRootNodeType(RootNodeType::WINDOW_SCENE_ETS_TAG);
+    // return overlay;
+    return nullptr;
 }
 #endif
 
@@ -228,10 +229,10 @@ RefPtr<OverlayManager> SheetManager::FindPageNodeOverlay(
 #endif
         }
 #ifdef WINDOW_SCENE_SUPPORTED
-        if (parent->GetTag() == V2::WINDOW_SCENE_ETS_TAG) {
-            overlay = FindTargetNodeOverlay(parent, targetNode, isShow);
-            break;
-        }
+        // if (parent->GetTag() == V2::WINDOW_SCENE_ETS_TAG) {
+        //     overlay = FindTargetNodeOverlay(parent, targetNode, isShow);
+        //     break;
+        // }
 #endif
         parent = parent->GetParent();
     }
@@ -262,13 +263,13 @@ RefPtr<OverlayManager> SheetManager::GetOverlayFromPage(int32_t rootNodeId, Root
 #endif
     }
 #ifdef WINDOW_SCENE_SUPPORTED
-    if (tag == V2::WINDOW_SCENE_ETS_TAG) {
-        auto node = AceType::DynamicCast<FrameNode>(frameNode);
-        CHECK_NULL_RETURN(node, nullptr);
-        auto pattern = node->GetPattern<SystemWindowScene>();
-        CHECK_NULL_RETURN(pattern, nullptr);
-        return pattern->GetOverlayManager();
-    }
+    // if (tag == V2::WINDOW_SCENE_ETS_TAG) {
+    //     auto node = AceType::DynamicCast<FrameNode>(frameNode);
+    //     CHECK_NULL_RETURN(node, nullptr);
+    //     auto pattern = node->GetPattern<SystemWindowScene>();
+    //     CHECK_NULL_RETURN(pattern, nullptr);
+    //     return pattern->GetOverlayManager();
+    // }
 #endif
     return nullptr;
 }

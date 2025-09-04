@@ -436,19 +436,19 @@ std::shared_ptr<EventRunner> EventRunner::Current()
         return runner;
     }
 
-    if (PlatformEventRunner::CheckCurrent()) {
-        HILOG_INFO("Current: Create platform event runner on this thread.");
+    // if (PlatformEventRunner::CheckCurrent()) {
+    //     HILOG_INFO("Current: Create platform event runner on this thread.");
 
-        std::shared_ptr<EventRunner> sp(new EventRunner(true));
-        auto innerRunner = std::make_shared<PlatformEventRunner>(sp);
-        sp->innerRunner_ = innerRunner;
-        sp->queue_ = innerRunner->GetEventQueue();
-        if (innerRunner->Init()) {
-            return sp;
-        }
+    //     std::shared_ptr<EventRunner> sp(new EventRunner(true));
+    //     auto innerRunner = std::make_shared<PlatformEventRunner>(sp);
+    //     sp->innerRunner_ = innerRunner;
+    //     sp->queue_ = innerRunner->GetEventQueue();
+    //     if (innerRunner->Init()) {
+    //         return sp;
+    //     }
 
-        HILOG_ERROR("Current: Failed to start platform event runner.");
-    }
+    //     HILOG_ERROR("Current: Failed to start platform event runner.");
+    // }
 
     HILOG_ERROR("return nullptr");
     return nullptr;
