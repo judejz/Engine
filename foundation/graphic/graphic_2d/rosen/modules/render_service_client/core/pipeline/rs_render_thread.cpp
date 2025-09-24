@@ -169,6 +169,11 @@ void StartRSRenderThread()
     RSRenderThread::Instance().Start();
 }
 
+void RSRenderThreadRequestNextVSync()
+{
+    RSRenderThread::Instance().RequestNextVSync();
+}
+
 void RSRenderThread::Start()
 {
     if (running_.load()) {
@@ -318,10 +323,10 @@ void RSRenderThread::RenderLoop()
         return;
     }
     receiver_->Init();
-    if (hasSkipVsync_) {
-        hasSkipVsync_ = false;
-        RSRenderThread::Instance().RequestNextVSync();
-    }
+    //if (hasSkipVsync_) {
+    //    hasSkipVsync_ = false;
+    //    RSRenderThread::Instance().RequestNextVSync();
+    //}
 #ifdef ROSEN_PREVIEW
     static auto onSizeChange = [&](int width, int height) {
         if (isRunning_) {

@@ -16,7 +16,7 @@ if (current_os == "mingw") {
   platform = "windows"
 }
 
-cross_platform = platform == "ios" || platform == "android"
+cross_platform = platform == "ios" || platform == "android" || platform == "ohos_keels"
 
 if (platform == "ohos") {
   eventhandler_deps = [

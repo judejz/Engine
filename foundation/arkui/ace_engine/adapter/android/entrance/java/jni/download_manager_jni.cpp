@@ -32,70 +32,11 @@ jmethodID DownloadManagerJni::downloadMethod_ = nullptr;
 
 bool DownloadManagerJni::Register(const std::shared_ptr<JNIEnv>& env)
 {
-    if (!env) {
-        LOGE("JNIEnv is null when registering DownloadManager jni!");
-        return false;
-    }
-
-    jclass myClass = env->FindClass(DOWNLOAD_MANAGER_CLASS_NAME);
-    if (myClass == nullptr) {
-        LOGE("Failed to find DownloadManager class: %{public}s", DOWNLOAD_MANAGER_CLASS_NAME);
-        return false;
-    }
-
-    downloadMethod_ = env->GetStaticMethodID(myClass, METHOD_DOWNLOAD, SIGNATURE_DOWNLOAD);
-    if (downloadMethod_ == nullptr) {
-        env->DeleteLocalRef(myClass);
-        LOGE("Failed to find method: %{public}s", METHOD_DOWNLOAD);
-        return false;
-    }
-    downloadManagerClass_ = Platform::JniEnvironment::MakeJavaGlobalRef(env, static_cast<jobject>(myClass));
-
-    env->DeleteLocalRef(myClass);
     return true;
 }
 
 bool DownloadManagerJni::Download(const std::string& url, std::vector<uint8_t>& dataOut)
 {
-    auto env = Platform::JniEnvironment::GetInstance().GetJniEnv();
-    if (!env) {
-        LOGE("Download: env is null, url: %{private}s", url.c_str());
-        return false;
-    }
-    if (downloadManagerClass_ == nullptr || downloadMethod_ == nullptr) {
-        LOGE("downloadManagerClass or downloadMethod is null. Stop downloading data, url: %{private}s", url.c_str());
-        return false;
-    }
-    jstring jUrl = env->NewStringUTF(url.c_str());
-    if (jUrl == nullptr) {
-        return false;
-    }
-
-    jobject jRetObj =
-        env->CallStaticObjectMethod(static_cast<jclass>(downloadManagerClass_.get()), downloadMethod_, jUrl);
-    if (env->ExceptionCheck()) {
-        LOGE("Download: has exception, url: %{private}s", url.c_str());
-        env->ExceptionDescribe();
-        env->ExceptionClear();
-        return false;
-    }
-    if (!jRetObj) {
-        LOGE("Download: get null object, url: %{private}s", url.c_str());
-        return false;
-    }
-    jbyteArray jData = static_cast<jbyteArray>(jRetObj);
-    jsize numBytes = env->GetArrayLength(jData);
-    if (numBytes == 0) {
-        LOGW("Download: the returned data length is 0, url: %{private}s", url.c_str());
-        env->DeleteLocalRef(jUrl);
-        env->DeleteLocalRef(jRetObj);
-        return false;
-    }
-    uint8_t* data = reinterpret_cast<uint8_t*>(env->GetByteArrayElements(jData, NULL));
-    std::copy(data, data + numBytes, std::back_inserter(dataOut));
-    env->ReleaseByteArrayElements(jData, reinterpret_cast<jbyte*>(data), JNI_ABORT);
-    env->DeleteLocalRef(jUrl);
-    env->DeleteLocalRef(jRetObj);
     return true;
 }
 

@@ -1,0 +1,443 @@
+diff --git a/BUILD.gn b/BUILD.gn
+index db9d4619..78c5ac35 100644
+--- a/BUILD.gn
++++ b/BUILD.gn
+@@ -11,6 +11,8 @@ import("gn/fuchsia_defines.gni")
+ import("gn/shared_sources.gni")
+ import("gn/skia.gni")
+ 
++is_ohos = true
++
+ if (defined(is_mingw) && is_mingw == true) {
+   is_win = true
+ }
+@@ -778,7 +780,8 @@ optional("fontmgr_win") {
+   }
+ }
+ 
+-if (use_oh_skia && !is_arkui_x) {
++#if (use_oh_skia && !is_arkui_x) {
++if (use_oh_skia) {
+   ohos_prebuilt_etc("ohos_fontconfig.json") {
+     source = "//third_party/skia/src/ports/skia_ohos/config/fontconfig.json"
+     part_name = "skia"
+@@ -815,13 +818,15 @@ if (use_oh_skia && !is_arkui_x) {
+       ":fontmgr_symbol_load",
+       ":typeface_freetype",
+       "${skia_third_party_dir}/expat",
++      "//third_party/jsoncpp:jsoncpp_static",
++      "//third_party/bounds_checking_function:libsec_static"
+     ]
+-    external_deps = [ "jsoncpp:jsoncpp_static" ]
+-    if (is_component_build) {
+-      external_deps += [ "bounds_checking_function:libsec_shared" ]
+-    } else {
+-      external_deps += [ "bounds_checking_function:libsec_static" ]
+-    }
++    #external_deps = [ "jsoncpp:jsoncpp_static" ]
++    #if (is_component_build) {
++    #  external_deps += [ "bounds_checking_function:libsec_shared" ]
++    #} else {
++    #  external_deps += [ "bounds_checking_function:libsec_static" ]
++    #}
+ 
+     deps += [ ":ohos_fontconfig.json" ]
+ 
+@@ -829,9 +834,9 @@ if (use_oh_skia && !is_arkui_x) {
+       deps += [ "$ace_graphic_ext:ohos_fonts_wuji" ]
+     } else if (ace_engine_standard_fonts_enable) {
+       deps += [
+-        "//base/global/system_resources:ohos_fonts",
+-        "//third_party/noto-cjk:fonts_notocjk",
+-        "//third_party/notofonts:fonts_notofonts",
++        "//utils/global/system_resources:ohos_fonts",
++        #"//third_party/noto-cjk:fonts_notocjk",
++        #"//third_party/notofonts:fonts_notofonts",
+       ]
+     }
+ 
+@@ -842,7 +847,7 @@ if (use_oh_skia && !is_arkui_x) {
+     } else if (use_linux) {
+       defines = [ "SK_BUILD_FONT_MGR_FOR_PREVIEW_LINUX" ]
+     } else if (is_ohos) {
+-      external_deps += [ "init:libbegetutil" ]
++      #external_deps += [ "init:libbegetutil" ]
+       defines = [ "SK_BUILD_FONT_MGR_FOR_OHOS" ]
+     }
+   }
+@@ -1172,19 +1177,19 @@ optional("gpu") {
+         "src/gpu/gl/egl/GrGLMakeEGLInterface.cpp",
+         "src/gpu/gl/egl/GrGLMakeNativeInterface_egl.cpp",
+       ]
+-      if (use_oh_skia) {
+-        external_deps = [
+-          "egl:libEGL",
+-          "hitrace:hitrace_meter",
+-          "opengles:libGLES",
+-        ]
+-        external_deps += [
+-          "graphic_2d:EGL",
+-          "graphic_2d:GLESv3",
+-        ]
+-      } else {
++      #if (use_oh_skia) {
++      #  external_deps = [
++      #    "egl:libEGL",
++      #    "hitrace:hitrace_meter",
++      #    "opengles:libGLES",
++      #  ]
++      #  external_deps += [
++      #    "graphic_2d:EGL",
++      #    "graphic_2d:GLESv3",
++      #  ]
++      #} else {
+         libs += [ "EGL" ]
+-      }
++      #}
+     } else if (skia_use_webgl) {
+       sources += [ "src/gpu/gl/webgl/GrGLMakeNativeInterface_webgl.cpp" ]
+     } else if (is_linux && skia_use_x11) {
+@@ -1323,7 +1328,7 @@ optional("gpu") {
+   }
+ 
+   if (is_ohos) {
+-    external_deps += [ "hilog:libhilog" ]
++    #external_deps += [ "hilog:libhilog" ]
+   }
+ }
+ 
+@@ -1656,7 +1661,7 @@ if (use_oh_skia) {
+     configs = skia_library_configs
+     deps = [
+       ":fontmgr_FontConfigInterface",
+-      ":fontmgr_android",
++      ":fontmgr_ohos",
+       ":fontmgr_custom_directory",
+       ":fontmgr_custom_directory_factory",
+       ":fontmgr_custom_embedded",
+diff --git a/gn/core.gni b/gn/core.gni
+index be76593b..90a832d5 100644
+--- a/gn/core.gni
++++ b/gn/core.gni
+@@ -502,6 +502,7 @@ skia_core_sources = [
+   "$_include/private/SkThreadID.h",
+   "$_include/private/SkVx.h",
+   "$_include/private/SkWeakRefCnt.h",
++  "src/ports/SkDebug_ohos.cpp"
+ ]
+ 
+ skia_pathops_public = [ "$_include/pathops/SkPathOps.h" ]
+diff --git a/gn/skia.gni b/gn/skia.gni
+index 07c5a62a..633a4266 100644
+--- a/gn/skia.gni
++++ b/gn/skia.gni
+@@ -125,10 +125,11 @@ declare_args() {
+ 
+ declare_args() {
+   skia_compile_sksl_tests = skia_compile_processors
+-  skia_enable_fontmgr_android = skia_use_expat && skia_use_freetype
+-  if (use_oh_skia) {
+-    skia_enable_fontmgr_ohos = true
+-  }
++  skia_enable_fontmgr_android = false
++  skia_enable_fontmgr_ohos = true
++  #if (use_oh_skia) {
++  #  skia_enable_fontmgr_ohos = true
++  #}
+   skia_enable_fontmgr_custom_directory = skia_use_freetype && !is_fuchsia
+   skia_enable_fontmgr_custom_embedded = skia_use_freetype && !is_fuchsia
+   skia_enable_fontmgr_custom_empty = skia_use_freetype
+diff --git a/include/core/SkImage.h b/include/core/SkImage.h
+index 0c45e22a..1e20cc16 100644
+--- a/include/core/SkImage.h
++++ b/include/core/SkImage.h
+@@ -8,6 +8,8 @@
+ #ifndef SkImage_DEFINED
+ #define SkImage_DEFINED
+ 
++#undef SK_BUILD_FOR_ANDROID
++
+ #include "include/core/SkImageEncoder.h"
+ #include "include/core/SkImageInfo.h"
+ #include "include/core/SkM44.h"
+diff --git a/include/core/SkLog.h b/include/core/SkLog.h
+index ab99129d..db9759fd 100644
+--- a/include/core/SkLog.h
++++ b/include/core/SkLog.h
+@@ -16,24 +16,11 @@
+ #ifndef SKLOG_DEFINED
+ #define SKLOG_DEFINED
+ 
+-#ifdef SKIA_OHOS_FOR_OHOS_LOG
+ #include <hilog/log.h>
+ 
+-#undef LOG_DOMAIN
+-#define LOG_DOMAIN 0xD001406
+-
+-#undef LOG_TAG
+-#define LOG_TAG "skia"
+-
+-#define SK_LOGD(fmt, ...) HILOG_DEBUG(LOG_CORE, fmt, ##__VA_ARGS__)
+-#define SK_LOGI(fmt, ...) HILOG_INFO(LOG_CORE, fmt, ##__VA_ARGS__)
+-#define SK_LOGW(fmt, ...) HILOG_WARN(LOG_CORE, fmt, ##__VA_ARGS__)
+-#define SK_LOGE(fmt, ...) HILOG_ERROR(LOG_CORE, fmt, ##__VA_ARGS__)
+-#else
+ #define SK_LOGD(fmt, ...)
+ #define SK_LOGI(fmt, ...)
+ #define SK_LOGW(fmt, ...)
+ #define SK_LOGE(fmt, ...)
+-#endif
+ 
+ #endif  // SKLOG_DEFINED
+\ No newline at end of file
+diff --git a/src/core/SkPathComplexityDfx.h b/src/core/SkPathComplexityDfx.h
+index a0d7d5fc..9f4cfbcd 100644
+--- a/src/core/SkPathComplexityDfx.h
++++ b/src/core/SkPathComplexityDfx.h
+@@ -23,7 +23,7 @@
+ #include "include/core/SkScalar.h"
+ 
+ #ifdef SK_ENABLE_PATH_COMPLEXITY_DFX
+-#include "hitrace_meter.h"
++#include "hitrace/trace.h"
+ #include <parameters.h>
+ 
+ class SkPathComplexityDfx {
+diff --git a/src/core/SkTraceEventCommon.h b/src/core/SkTraceEventCommon.h
+index 6119f2c6..da523aa5 100644
+--- a/src/core/SkTraceEventCommon.h
++++ b/src/core/SkTraceEventCommon.h
+@@ -7,7 +7,7 @@
+ #include "include/core/SkTypes.h"
+ #include "include/utils/SkTraceEventPhase.h"
+ #ifdef SKIA_OHOS_DEBUG
+-#include "hitrace_meter.h"
++#include "hitrace/trace.h"
+ #endif
+ // Trace events are for tracking application performance and resource usage.
+ // Macros are provided to track:
+@@ -200,6 +200,13 @@ public:
+ // Records a pair of begin and end events called "name" for the current scope, with 0, 1 or 2
+ // associated arguments. If the category is not enabled, then this does nothing.
+ 
++#define HITRACE_TAG_GRAPHIC_AGP 0
++#define IsTagEnabled(x) false
++#define HITRACE_METER_FMT(...)
++#define HITRACE_METER_NAME(...)
++#define StartTrace(...)
++#define FinishTrace(...)
++
+ // print ohos trace without SKIA_OHOS_DEBUG macro
+ #define SKIA_OHOS_TRACE_PRIV(category_group, name) \
+   HitraceScoped _trace(HITRACE_TAG_GRAPHIC_AGP, name); \
+diff --git a/src/gpu/GrGpu.cpp b/src/gpu/GrGpu.cpp
+index 6c75e5f4..34599118 100644
+--- a/src/gpu/GrGpu.cpp
++++ b/src/gpu/GrGpu.cpp
+@@ -33,7 +33,7 @@
+ #include "src/gpu/GrTracing.h"
+ #include "src/sksl/SkSLCompiler.h"
+ #ifdef SKIA_OHOS_FOR_OHOS_TRACE
+-#include "hitrace_meter.h"
++#include "hitrace/trace.h"
+ #endif
+ 
+ ////////////////////////////////////////////////////////////////////////////////
+diff --git a/src/gpu/GrResourceCache.cpp b/src/gpu/GrResourceCache.cpp
+index 0b7bbac0..573ca6d8 100644
+--- a/src/gpu/GrResourceCache.cpp
++++ b/src/gpu/GrResourceCache.cpp
+@@ -14,7 +14,7 @@
+ #include <parameters.h>
+ #endif
+ #ifdef SKIA_OHOS_FOR_OHOS_TRACE
+-#include "hitrace_meter.h"
++#include "hitrace/trace.h"
+ #endif
+ #include "include/core/SkString.h"
+ #include "include/gpu/GrDirectContext.h"
+@@ -143,8 +143,7 @@ void GrResourceCache::setLimit(size_t bytes) {
+ static constexpr int MB = 1024 * 1024;
+ 
+ #ifdef SKIA_OHOS_FOR_OHOS_TRACE
+-bool GrResourceCache::purgeUnlocakedResTraceEnabled_ =
+-    std::atoi((OHOS::system::GetParameter("sys.graphic.skia.cache.debug", "0").c_str())) == 1;
++bool GrResourceCache::purgeUnlocakedResTraceEnabled_ =true;
+ #endif
+ 
+ void GrResourceCache::dumpInfo(SkString* out) {
+diff --git a/src/gpu/glsl/GrGLSLProgramBuilder.cpp b/src/gpu/glsl/GrGLSLProgramBuilder.cpp
+index 28dd303c..75080e6a 100644
+--- a/src/gpu/glsl/GrGLSLProgramBuilder.cpp
++++ b/src/gpu/glsl/GrGLSLProgramBuilder.cpp
+@@ -21,9 +21,10 @@
+ #include "src/gpu/glsl/GrGLSLVarying.h"
+ #include "src/sksl/SkSLCompiler.h"
+ #include "src/sksl/dsl/priv/DSLFPs.h"
++#include "src/core/SkTraceEvent.h"
+ 
+ #ifdef SKIA_OHOS_FOR_OHOS_TRACE
+-#include "hitrace_meter.h"
++#include "hitrace/trace.h"
+ #endif
+ 
+ const int GrGLSLProgramBuilder::kVarsPerBlock = 8;
+diff --git a/src/gpu/vk/GrVkAMDMemoryAllocator.cpp b/src/gpu/vk/GrVkAMDMemoryAllocator.cpp
+index 70d21c6a..d3410bec 100644
+--- a/src/gpu/vk/GrVkAMDMemoryAllocator.cpp
++++ b/src/gpu/vk/GrVkAMDMemoryAllocator.cpp
+@@ -15,7 +15,7 @@
+ #include "src/core/SkUtils.h"
+ 
+ #ifdef SKIA_OHOS_FOR_OHOS_TRACE
+-#include "hitrace_meter.h"
++#include "hitrace/trace.h"
+ #endif
+ 
+ #ifndef SK_USE_VMA
+diff --git a/src/gpu/vk/GrVkGpu.cpp b/src/gpu/vk/GrVkGpu.cpp
+index 22718df3..46ea75cb 100644
+--- a/src/gpu/vk/GrVkGpu.cpp
++++ b/src/gpu/vk/GrVkGpu.cpp
+@@ -54,7 +54,7 @@
+ #include <utility>
+ 
+ #ifdef SKIA_OHOS_FOR_OHOS_TRACE
+-#include "hitrace_meter.h"
++#include "hitrace/trace.h"
+ #endif
+ 
+ #define VK_CALL(X) GR_VK_CALL(this->vkInterface(), X)
+diff --git a/src/gpu/vk/GrVkMemory.cpp b/src/gpu/vk/GrVkMemory.cpp
+index fce97be4..952e9775 100644
+--- a/src/gpu/vk/GrVkMemory.cpp
++++ b/src/gpu/vk/GrVkMemory.cpp
+@@ -16,7 +16,7 @@
+ #include "src/gpu/vk/GrVkUtil.h"
+ 
+ #ifdef SKIA_OHOS_FOR_OHOS_TRACE
+-#include "hitrace_meter.h"
++#include "hitrace/trace.h"
+ #endif
+ 
+ #define VK_CALL(GPU, X) GR_VK_CALL((GPU)->vkInterface(), X)
+diff --git a/src/gpu/vk/GrVkOpsRenderPass.cpp b/src/gpu/vk/GrVkOpsRenderPass.cpp
+index 1458a0e2..ee76cfb5 100644
+--- a/src/gpu/vk/GrVkOpsRenderPass.cpp
++++ b/src/gpu/vk/GrVkOpsRenderPass.cpp
+@@ -31,7 +31,7 @@
+ #include "src/gpu/vk/GrVkSemaphore.h"
+ #include "src/gpu/vk/GrVkTexture.h"
+ #ifdef SKIA_OHOS_FOR_OHOS_TRACE
+-#include "hitrace_meter.h"
++#include "hitrace/trace.h"
+ #endif
+ 
+ /////////////////////////////////////////////////////////////////////////////
+diff --git a/src/gpu/vk/GrVkUtil.cpp b/src/gpu/vk/GrVkUtil.cpp
+index b6877217..c2b02670 100644
+--- a/src/gpu/vk/GrVkUtil.cpp
++++ b/src/gpu/vk/GrVkUtil.cpp
+@@ -13,7 +13,7 @@
+ #include "src/gpu/GrDirectContextPriv.h"
+ #include "src/gpu/vk/GrVkGpu.h"
+ #include "src/sksl/SkSLCompiler.h"
+-#include "hitrace_meter.h"
++#include "hitrace/trace.h"
+ 
+ bool GrVkFormatIsSupported(VkFormat format) {
+     switch (format) {
+diff --git a/src/ports/SkDebug_ohos.cpp b/src/ports/SkDebug_ohos.cpp
+index 48963fd4..034e97c5 100644
+--- a/src/ports/SkDebug_ohos.cpp
++++ b/src/ports/SkDebug_ohos.cpp
+@@ -10,9 +10,12 @@
+ #include "include/core/SkTypes.h"
+ #include <stdio.h>
+ 
+-#ifdef SKIA_OHOS_SHADER_REDUCE
+-#include <parameters.h>
+-#endif
++#include <cstdarg>
++#include <cstdio>
++
++//#ifdef SKIA_OHOS_SHADER_REDUCE
++//#include <parameters.h>
++//#endif
+ 
+ #define LOG_TAG "skia"
+ #include "hilog/log.h"
+@@ -26,24 +29,21 @@ extern "C" {
+ bool gSkDebugToStdOut = false;
+ 
+ void SkDebugf(const char format[], ...) {
+-    va_list args1, args2;
+-    va_start(args1, format);
++    constexpr int BUFFER_SIZE = 1024;
++    char buffer[BUFFER_SIZE];
+ 
+-    if (gSkDebugToStdOut) {
+-        va_copy(args2, args1);
+-        vprintf(format, args2);
+-        va_end(args2);
+-    }
++    va_list args;
++    va_start(args, format);
+ 
+-    HiLogPrintArgs(LOG_CORE, LogLevel::LOG_DEBUG, 0xD001406, LOG_TAG, format, args1);
++    vsnprintf(buffer, BUFFER_SIZE, format, args);
++    va_end(args);
+ 
+-    va_end(args1);
++    OH_LOG_Print(LOG_APP, LOG_DEBUG, 0xD001406, LOG_TAG, "%{public}s", buffer);
+ }
+ 
+ #ifdef SKIA_OHOS_SHADER_REDUCE
+ bool SkShaderReduceProperty()
+ {
+-    static bool debugProp = std::atoi(OHOS::system::GetParameter("persist.sys.skia.shader.reduce", "1").c_str()) != 0;
+-    return debugProp;
++return true;
+ }
+ #endif
+\ No newline at end of file
+diff --git a/src/ports/skia_ohos/FontConfig_ohos.cpp b/src/ports/skia_ohos/FontConfig_ohos.cpp
+index ab527fdb..3ddd6581 100644
+--- a/src/ports/skia_ohos/FontConfig_ohos.cpp
++++ b/src/ports/skia_ohos/FontConfig_ohos.cpp
+@@ -12,9 +12,9 @@
+ #include <sys/types.h>
+ #include <unistd.h>
+ 
+-#ifdef SK_BUILD_FONT_MGR_FOR_OHOS
+-#include <parameters.h>
+-#endif
++//#ifdef SK_BUILD_FONT_MGR_FOR_OHOS
++//#include <parameters.h>
++//#endif
+ 
+ #include "securec.h"
+ 
+@@ -25,8 +25,7 @@ using namespace ErrorCode;
+ static const char* PRODUCT_DEFAULT_CONFIG = "/system/etc/productfontconfig.json";
+ 
+ #ifdef SK_BUILD_FONT_MGR_FOR_OHOS
+-    static const bool G_IS_HMSYMBOL_ENABLE =
+-        (std::atoi(OHOS::system::GetParameter("persist.sys.graphic.hmsymbolcfg.enable", "1").c_str()) != 0);
++    static const bool G_IS_HMSYMBOL_ENABLE =true;
+ #else
+     static const bool G_IS_HMSYMBOL_ENABLE = true;
+ #endif
+diff --git a/third_party/zlib/BUILD.gn b/third_party/zlib/BUILD.gn
+index abe74d02..f2ff9fa0 100644
+--- a/third_party/zlib/BUILD.gn
++++ b/third_party/zlib/BUILD.gn
+@@ -9,6 +9,8 @@ declare_args() {
+ 
+ import("../third_party.gni")
+ 
++is_ohos = true
++
+ if (skia_use_system_zlib) {
+   system("zlib") {
+     libs = [ "z" ]

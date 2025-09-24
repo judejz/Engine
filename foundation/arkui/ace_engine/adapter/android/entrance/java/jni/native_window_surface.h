@@ -16,9 +16,7 @@
 #ifndef FOUNDATION_ACE_ADAPTER_ANDROID_ENTRANCE_JAVA_JNI_NATIVE_WINDOW_SURFACE_H
 #define FOUNDATION_ACE_ADAPTER_ANDROID_ENTRANCE_JAVA_JNI_NATIVE_WINDOW_SURFACE_H
 
-#include "android/native_window.h"
-#include "android/native_window_jni.h"
-#include "jni.h"
+#include "jni_environment.h"
 
 #include "base/utils/macros.h"
 
@@ -28,7 +26,7 @@ class ACE_EXPORT NativeWindowFromSurface {
 public:
     static ANativeWindow* GetWindow(JNIEnv* env, jobject jsurface)
     {
-        return ANativeWindow_fromSurface(env, jsurface);
+        return nullptr;
     }
 };
 

@@ -18,7 +18,7 @@
 #include <string>
 #include <map>
 
-#include "jni.h"
+#include "jni_environment.h"
 #include "base/memory/ace_type.h"
 
 namespace OHOS::Ace::Platform {

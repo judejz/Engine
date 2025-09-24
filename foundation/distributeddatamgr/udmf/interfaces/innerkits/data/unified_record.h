@@ -19,8 +19,8 @@
 #include <memory>
 #include <string>
 #include <vector>
-#include "visibility.h"
-#include "unified_types.h"
+#include "foundation/distributeddatamgr/udmf/interfaces/innerkits/common/visibility.h"
+#include "foundation/distributeddatamgr/udmf/interfaces/innerkits/common/unified_types.h"
 
 namespace OHOS {
 namespace UDMF {

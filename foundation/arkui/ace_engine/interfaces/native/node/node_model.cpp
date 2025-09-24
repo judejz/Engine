@@ -31,6 +31,15 @@
 #include "base/utils/utils.h"
 #include "core/interfaces/arkoala/arkoala_api.h"
 
+#include "frameworks/core/interfaces/native/node/node_api.h"
+
+#include "utils/hiviewdfx/hilog/interfaces/native/kits/include/hilog/log.h"
+
+extern "C" {
+int OH_LOG_Print(LogType type, LogLevel level, unsigned int domain, const char *tag, const char *fmt, ...)
+    __attribute__((__format__(os_log, 5, 6)));
+}
+
 namespace OHOS::Ace::NodeModel {
 namespace {
 #if defined(WINDOWS_PLATFORM)
@@ -78,32 +87,17 @@ bool InitialFullNodeImpl(int version)
 {
     if (!impl) {
         typedef ArkUIAnyAPI* (*GetAPI_t)(int);
-        GetAPI_t getAPI = nullptr;
-        void* module = FindModule();
-        if (module == nullptr) {
-            TAG_LOGE(AceLogTag::ACE_NATIVE_NODE, "fail to get module");
-            return false;
-        }
-        // Note, that RTLD_DEFAULT is ((void *) 0).
-        getAPI = reinterpret_cast<GetAPI_t>(FindFunction(module, "GetArkUIAnyFullNodeAPI"));
-        if (!getAPI) {
-            TAG_LOGE(AceLogTag::ACE_NATIVE_NODE, "Cannot find GetArkUIAnyFullNodeAPI()");
-            return false;
-        }
-
-        impl = reinterpret_cast<ArkUIFullNodeAPI*>((*getAPI)(version));
+        ArkUIAnyAPI* anyApi = GetArkUIAnyFullNodeAPI(version);
+        impl = reinterpret_cast<ArkUIFullNodeAPI*>(anyApi);
         if (!impl) {
             TAG_LOGE(AceLogTag::ACE_NATIVE_NODE, "getAPI() returned null");
             return false;
         }
-
         if (impl->version != version) {
             TAG_LOGE(AceLogTag::ACE_NATIVE_NODE,
                 "API version mismatch: expected %{public}d, but get the version %{public}d", version, impl->version);
-            return false;
         }
     }
-
     impl->getBasicAPI()->registerNodeAsyncEventReceiver(OHOS::Ace::NodeModel::HandleInnerEvent);
     impl->getExtendedAPI()->registerCustomNodeAsyncEventReceiver(OHOS::Ace::NodeModel::HandleInnerCustomEvent);
     return true;

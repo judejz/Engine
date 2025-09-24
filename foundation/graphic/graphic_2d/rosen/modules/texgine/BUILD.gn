@@ -123,7 +123,7 @@ ohos_source_set("libtexgine_source") {
               [ "$graphic_2d_root/rosen/build/icu:rosen_libicu_$platform" ]
         }
       }
-      if (platform == "android") {
+      if (platform == "android" || platform == "ohos_keels") {
         defines += [ "BUILD_SDK_ANDROID" ]
       }
       if (platform == "ios") {
