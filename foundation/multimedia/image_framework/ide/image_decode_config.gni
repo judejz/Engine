@@ -17,7 +17,7 @@ import("//build/ohos_var.gni")
 use_mingw_win = "${current_os}_${current_cpu}" == "mingw_x86_64"
 use_clang_mac = "${current_os}_${current_cpu}" == "mac_x64"
 use_clang_ios = current_os == "ios" || current_os == "tvos"
-use_clang_android = current_os == "android"
+use_clang_android = current_os == "android" || current_os == "ohos_keels"
 
 # Toolchain
 windows_buildtool = "//build/toolchain/mingw:mingw_x86_64"

@@ -67,7 +67,7 @@ ohos_source_set("impl_eventhandler") {
 
 # hilog {{{
 ohos_source_set("hilog") {
-  if (current_os == "android" || current_os == "ios") {
+  if (current_os == "android" || current_os == "ios" || current_os == "ohos_keels") {
     public_deps = hilog_deps
   } else {
     external_deps = [ "hilog:libhilog" ]
@@ -82,7 +82,7 @@ ohos_source_set("hilog") {
 group("image_native") {
   if (platform == "ohos") {
     public_external_deps = [ "image_framework:image_native" ]
-  } else if (platform == "android" || platform == "ios") {
+  } else if (platform == "android" || platform == "ios" || platform == "ohos_keels") {
     public_external_deps = [ "image_framework:image_native" ]
   } else {
     public_deps = [ ":mock_image_native" ]
@@ -138,7 +138,7 @@ ohos_source_set("mock_ipc_core") {
 group("utils") {
   if (platform == "ohos") {
     public_external_deps = [ "c_utils:utils" ]
-  } else if (platform == "android" || platform == "ios") {
+  } else if (platform == "android" || platform == "ios" || platform == "ohos_keels") {
     public_external_deps = [ "c_utils:utilsbase" ]
   } else {
     public_deps = [ ":mock_utils" ]

@@ -33,7 +33,7 @@ if (current_os == "ohos") {
   cj_config.common_defines = [ "__WINDOWS__" ]
 } else if (current_os == "android") {
   cj_config.platform_name = "android"
-  cj_config.common_defines = [ "__ANDROID__" ]
+  #cj_config.common_defines = [ "__ANDROID__" ]
 } else if (current_os == "ios") {
   cj_config.platform_name = "ios"
   cj_config.common_defines = [ "__IOS__" ]
