@@ -18,6 +18,9 @@ if (current_cpu == "arm" || current_cpu == "arm64") {
 if (is_android) {
   import("//build/build_plugins/config/aosp/config.gni")
 }
+if (is_ohos_keels) {
+  import("//build/build_plugins/config/ohos_keels/config.gni")
+}
 if (is_ohos) {
   import("//build/config/ohos/config.gni")
 }
@@ -98,7 +101,7 @@ declare_args() {
   # this by default for all downstream projects, since these profiles are likely
   # nonsensical for said projects.
   clang_use_default_sample_profile =
-      is_official_build && (is_ohos || is_android || is_desktop_linux)
+      is_official_build && (is_ohos || is_android || is_desktop_linux || is_ohos_keels)
 
   # Turn this on to have the compiler output extra timing information.
   compiler_timing = false
@@ -139,10 +142,10 @@ declare_args() {
   #
   # lld doesn't have the bug.
   use_icf = is_posix && !using_sanitizer && !use_clang_coverage &&
-            !((is_ohos || is_android) && use_order_profiling) &&
+            !((is_ohos || is_android || is_ohos_keels) && use_order_profiling) &&
             (use_lld ||
              (use_gold &&
-              ((!(is_ohos || is_android) && linux_use_bundled_binutils) ||
+              ((!(is_ohos || is_android || is_ohos_keels) && linux_use_bundled_binutils) ||
                is_chromeos || !(current_cpu == "x86" || current_cpu == "x64"))))
 }
 
@@ -212,6 +215,8 @@ config("compiler") {
     configs += [ "//build/config/mingw:compiler" ]
   } else if (is_android) {
     configs += [ "//build/build_plugins/config/aosp:compiler" ]
+  } else if (is_ohos_keels) {
+    configs += [ "//build/build_plugins/config/ohos_keels:compiler" ]
   } else if (is_ios) {
     configs += [ "//build/build_plugins/config/ios:compiler" ]
   }
@@ -311,7 +316,7 @@ config("compiler") {
     }
   }
 
-  if (is_linux || is_android || is_ohos) {
+  if (is_linux || is_android || is_ohos || is_ohos_keels) {
     if (use_pic) {
       cflags += [ "-fPIC" ]
       ldflags += [ "-fPIC" ]
@@ -346,7 +351,7 @@ config("compiler") {
 
   # Linux-specific compiler flags setup.
   # ------------------------------------
-  if (is_android && is_clang) {
+  if ((is_android || is_ohos_keels) && is_clang) {
     _rebased_aosp_toolchain_root =
         rebase_path(aosp_toolchain_root, root_build_dir)
 
@@ -726,14 +731,14 @@ config("compiler_cpu_abi") {
         cflags += [ "-mtune=$arm_tune" ]
       }
     } else if (current_cpu == "arm64") {
-      if (is_clang && !is_android && !is_ohos && !is_nacl) {
+      if (is_clang && !is_android && !is_ohos && !is_nacl && !is_ohos_keels) {
         cflags += [ "--target=aarch64-linux-gnu" ]
         ldflags += [ "--target=aarch64-linux-gnu" ]
       }
-      if (is_clang && (is_android || is_ohos)) {
+      if (is_clang && (is_android || is_ohos || is_ohos_keels)) {
         ldflags += [ "-Wl,--hash-style=gnu" ]
       }
-      if (!is_android) {
+      if (!is_android && !is_ohos_keels) {
         cflags += [
           "-march=$arm_arch",
           "-mfloat-abi=$arm_float_abi",
@@ -843,6 +848,8 @@ config("runtime_library") {
     configs += [ "//build/config/ohos:runtime_library" ]
   } else if (is_android) {
     configs += [ "//build/build_plugins/config/aosp:runtime_library" ]
+  } else if (is_ohos_keels) {
+    configs += [ "//build/build_plugins/config/ohos_keels:runtime_library" ]
   } else if (is_ios) {
     configs += [ "//build/build_plugins/config/ios:runtime_library" ]
   }
