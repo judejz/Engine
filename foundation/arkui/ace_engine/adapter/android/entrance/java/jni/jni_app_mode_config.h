@@ -19,7 +19,7 @@
 #include <memory>
 #include <string>
 
-#include "jni.h"
+#include "jni_environment.h"
 
 namespace OHOS::Ace::Platform {
 class JniAppModeConfig {

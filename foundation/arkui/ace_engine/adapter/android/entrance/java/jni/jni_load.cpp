@@ -13,8 +13,6 @@
  * limitations under the License.
  */
 
-#include "jni.h"
-
 #include "adapter/android/entrance/java/jni/jni_environment.h"
 #include "base/log/log.h"
 #include "base/log/ace_trace.h"
@@ -35,24 +33,4 @@ extern void PreloadLibrary();
 // This is called by the VM when the shared library is first loaded.
 jint JNI_OnLoad(JavaVM* vm, void*)
 {
-    if (vm == nullptr) {
-        LOGE("JNI Onload: JavaVm is null");
-        return RET_FAIL;
-    }
-
-    OHOS::Ace::AceScopedTrace aceScopedTrace("JNI_OnLoad");
-    std::shared_ptr<JavaVM> javaVm(vm, DummyRelease<JavaVM>);
-    if (!OHOS::Ace::Platform::JniEnvironment::GetInstance().Initialize(javaVm)) {
-        LOGE("JNI Onload: failed to initialize JniEnvironment");
-        return RET_FAIL;
-    }
-
-    if (!OHOS::Ace::Platform::JniAppModeConfig::Register()) {
-        LOGE("JNI Onload: failed to register JniAppModeConfig");
-        return RET_FAIL;
-    }
-
-    PreloadLibrary();
-    LOGI("JNI Onload: sharedlibrary has been loaded successsfully!");
-    return OHOS::Ace::Platform::JniEnvironment::GetInstance().Version();
 }
