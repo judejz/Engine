@@ -23,6 +23,8 @@
 #include "json_util.h"
 #include "nlohmann/json.hpp"
 
+using uint = unsigned int;
+
 namespace OHOS {
 namespace AppExecFwk {
 namespace {

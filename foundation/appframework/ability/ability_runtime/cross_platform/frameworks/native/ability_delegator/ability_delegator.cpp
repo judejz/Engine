@@ -223,11 +223,11 @@ std::shared_ptr<ADelegatorAbilityProperty> AbilityDelegator::GetCurrentTopAbilit
 {
     HILOG_INFO("GetCurrentTopAbility Enter");
     std::string abilityName;
-#ifdef ANDROID_PLATFORM
+//#ifdef ANDROID_PLATFORM
     abilityName = AbilityRuntime::Platform::ApplicationContextAdapter::GetInstance()->GetTopAbility();
-#else
-    abilityName = AbilityRuntime::Platform::AbilityContextAdapter::GetInstance()->GetTopAbility();
-#endif
+//#else
+//    abilityName = AbilityRuntime::Platform::AbilityContextAdapter::GetInstance()->GetTopAbility();
+//#endif
     if (abilityName.empty()) {
         HILOG_ERROR("Failed to get top ability");
         return {};
@@ -311,11 +311,11 @@ ErrCode AbilityDelegator::StartAbility(const AAFwk::Want& want)
         return AAFwk::ERR_IMPLICIT_START_ABILITY_FAIL;
     }
 
-#ifdef ANDROID_PLATFORM
+//#ifdef ANDROID_PLATFORM
     return AbilityRuntime::Platform::ApplicationContextAdapter::GetInstance()->StartAbility(want);
-#else
-    return AbilityRuntime::Platform::AbilityContextAdapter::GetInstance()->StartAbility("", want);
-#endif
+//#else
+//    return AbilityRuntime::Platform::AbilityContextAdapter::GetInstance()->StartAbility("", want);
+//#endif
 }
 
 bool AbilityDelegator::DoAbilityForeground(const std::string& fullName)
@@ -350,11 +350,11 @@ bool AbilityDelegator::DoAbilityBackground(const std::string& fullName)
 
 void AbilityDelegator::Print(const std::string& msg)
 {
-#ifdef ANDROID_PLATFORM
+//#ifdef ANDROID_PLATFORM
     AbilityRuntime::Platform::ApplicationContextAdapter::GetInstance()->Print(msg);
-#else
-    AbilityRuntime::Platform::AbilityContextAdapter::GetInstance()->print(msg);
-#endif
+//#else
+//    AbilityRuntime::Platform::AbilityContextAdapter::GetInstance()->print(msg);
+//#endif
     return;
 }
 
@@ -651,11 +651,11 @@ void AppExecFwk::AbilityDelegator::FinishUserTest(const std::string& msg, const 
 
     HILOG_INFO("TestFinished-ResultMsg: %{public}s", msg.c_str());
     HILOG_INFO("TestFinished-ResultCode: %{public}d", resultCode);
-#ifdef ANDROID_PLATFORM
+//#ifdef ANDROID_PLATFORM
     auto err = AbilityRuntime::Platform::ApplicationContextAdapter::GetInstance()->FinishUserTest();
-#else
-    auto err = AbilityRuntime::Platform::AbilityContextAdapter::GetInstance()->FinishUserTest();
-#endif
+//#else
+//    auto err = AbilityRuntime::Platform::AbilityContextAdapter::GetInstance()->FinishUserTest();
+//#endif
     if (err) {
         HILOG_ERROR("Failed to call FinishUserTest : %{public}d", err);
         return;

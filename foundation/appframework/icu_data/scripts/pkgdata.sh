@@ -286,6 +286,9 @@ gen_pkgdata_inc() {
     elif [ "$target_os"X = "android"X ]; then
         # mh-darwin && android
         gen_pkgdata_inc_for_android
+    elif [ "$target_os"X = "ohos_keels"X ]; then
+        # mh-darwin && android
+        gen_pkgdata_inc_for_android
     else
         # unknown
         echo "Unsupported this target_os: $target_os"

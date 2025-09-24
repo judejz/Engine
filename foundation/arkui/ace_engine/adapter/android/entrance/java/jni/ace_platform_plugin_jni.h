@@ -19,8 +19,6 @@
 #include <memory>
 #include <map>
 
-#include "jni.h"
-
 #include "adapter/android/entrance/java/jni/ace_resource_register.h"
 #include "base/utils/noncopyable.h"
 

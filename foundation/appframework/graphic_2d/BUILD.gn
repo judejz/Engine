@@ -16,5 +16,7 @@ group("platform") {
     public_deps = [ "android:android" ]
   } else if (current_os == "ios") {
     public_deps = [ "ios:ios" ]
+  } else if (current_os == "ohos_keels") {
+    public_deps = [ "ohos_keels:ohos_keels" ]
   }
 }

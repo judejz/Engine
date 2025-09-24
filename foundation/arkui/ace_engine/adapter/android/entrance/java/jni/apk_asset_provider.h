@@ -38,8 +38,6 @@ public:
 
     void SetAssetManager(AAssetManager* assetManager)
     {
-        LOGD("SetAssetManager %{public}p", assetManager);
-        assetManager_ = assetManager;
     }
 
     std::unique_ptr<AssetMapping> GetAsMapping(const std::string& assetName) const override
@@ -78,77 +76,17 @@ public:
 
     std::string GetAssetPath(const std::string& assetName, bool isAddHapPath) override
     {
-        LOGD("GetAssetPath %{public}s", assetName.c_str());
-        if (assetManager_ == nullptr) {
-            LOGE("Fail to get assetmanager");
-            return "";
-        }
-
-        size_t pos = assetName.find_last_of('/');
-        std::string dirPath;
-        std::string fileName;
-        if (pos == std::string::npos) {
-            dirPath = basePath_;
-            fileName = assetName;
-        } else {
-            dirPath = basePath_ + "/" + assetName.substr(0, pos);
-            fileName = assetName.substr(pos + 1);
-        }
-
-        AAssetDir* dir = AAssetManager_openDir(assetManager_, dirPath.c_str());
-        if (dir == nullptr) {
-            LOGE("Fail to open asset dir: %{public}s", dirPath.c_str());
-            return "";
-        }
-        const char* entry = nullptr;
-        while ((entry = AAssetDir_getNextFileName(dir)) != nullptr) {
-            if (fileName == entry) {
-                AAssetDir_close(dir);
-                return (isAddHapPath ? (appPath_ + "/" + basePath_) : basePath_) + "/";
-            }
-        }
-        AAssetDir_close(dir);
         return "";
     }
 
     void GetAssetList(const std::string& path, std::vector<std::string>& assetList) override
     {
-        LOGD("GetAssetList %{public}s", path.c_str());
-        if (assetManager_ == nullptr) {
-            LOGE("Fail to get assetmanager");
-            return;
-        }
-
-        std::string dirPath;
-        if (path.empty() || path == "." || path == "./") {
-            dirPath = basePath_;
-        } else {
-            if (path.find("./") == 0) {
-                dirPath = basePath_ + "/" + path.substr(2); // 2 for jump ahead of ./
-            } else {
-                dirPath = basePath_ + "/" + path;
-            }
-        }
-
-        AAssetDir* dir = AAssetManager_openDir(assetManager_, dirPath.c_str());
-        if (dir == nullptr) {
-            LOGE("Fail to open asset dir: %{public}s", dirPath.c_str());
-            return;
-        }
-        const char* entry = nullptr;
-        while ((entry = AAssetDir_getNextFileName(dir)) != nullptr) {
-            std::string file = "./";
-            file += entry;
-            assetList.emplace_back(file);
-        }
-        AAssetDir_close(dir);
     }
 
 private:
     std::string basePath_;
     std::unique_ptr<PackAssetProvider> assetProvider_;
     std::string appPath_;
-    AAssetManager* assetManager_ = nullptr;
 };
 
 } // namespace OHOS::Ace
