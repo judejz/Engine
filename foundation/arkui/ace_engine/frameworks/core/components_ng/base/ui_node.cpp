@@ -15,6 +15,7 @@
 #include "core/components_ng/base/ui_node.h"
 
 #include <memory>
+#include <string>
 
 #include "base/geometry/ng/point_t.h"
 #include "base/log/ace_checker.h"
@@ -32,6 +33,8 @@
 #include "core/pipeline/base/element_register.h"
 #include "core/pipeline_ng/pipeline_context.h"
 
+void OhosPrintLog(const char *msg);
+
 namespace OHOS::Ace::NG {
 
 thread_local int64_t currentAccessibilityId_ = 0;
@@ -48,6 +51,8 @@ UINode::UINode(const std::string& tag, int32_t nodeId, bool isRoot)
         distributedUI->AddNewNode(nodeId_);
     } while (false);
 #endif
+    std::string msg = "UINode::UINode tag=" + tag + ",nodeId=" + std::to_string(nodeId);
+    OhosPrintLog(msg.c_str());
     instanceId_ = Container::CurrentId();
     nodeStatus_ = ViewStackProcessor::GetInstance()->IsBuilderNode() ? NodeStatus::BUILDER_NODE_OFF_MAINTREE
                                                                      : NodeStatus::NORMAL_NODE;
@@ -438,6 +443,9 @@ void UINode::DoAddChild(
     if (DetectLoop(child, Claim(this))) {
         return;
     }
+    std::string msg = "UINode::DoAddChild nodeId=" + std::to_string(nodeId_) + ",childId=" + std::to_string(child->nodeId_)
+                      + ",tag=" + tag_ + ",child tag=" + child->tag_;
+    OhosPrintLog(msg.c_str());
     children_.insert(it, child);
     AddChildCallBack(child);
 
@@ -928,6 +936,8 @@ void UINode::GenerateOneDepthVisibleFrame(std::list<RefPtr<FrameNode>>& visibleL
 
 void UINode::GenerateOneDepthVisibleFrameWithTransition(std::list<RefPtr<FrameNode>>& visibleList)
 {
+    std::string msg = "GenerateOneDepthVisibleFrameWithTransition disappearingChildren_.size()=" + std::to_string(disappearingChildren_.size());
+    OhosPrintLog(msg.c_str());
     if (disappearingChildren_.empty()) {
         // normal child
         for (const auto& child : GetChildren()) {

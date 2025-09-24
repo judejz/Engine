@@ -16,7 +16,9 @@
 #include "core/components_ng/base/frame_node.h"
 
 #include <cstdint>
+#include <string>
 #include "base/geometry/ng/rect_t.h"
+#include "core/components_ng/property/layout_constraint.h"
 #include "core/pipeline/base/element_register.h"
 
 #if !defined(PREVIEW) && !defined(ACE_UNITTEST) && defined(OHOS_PLATFORM)
@@ -70,6 +72,16 @@
 #include "core/gestures/gesture_info.h"
 #include "core/pipeline_ng/pipeline_context.h"
 #include "core/pipeline_ng/ui_task_scheduler.h"
+#include "transaction/rs_transaction_proxy.h"
+#include "core/components_ng/pattern/text/text_layout_property.h"
+#include "core/components_ng/pattern/text/text_pattern.h"
+#include "foundation/arkui/ace_engine/frameworks/core/components_ng/pattern/text/text_model_ng.h"
+
+void OhosPrintLog(const char *msg);
+
+namespace OHOS::Ace {
+    void OhosSetLocal();
+}
 
 namespace {
 constexpr double VISIBLE_RATIO_MIN = 0.0;
@@ -104,6 +116,7 @@ constexpr float HIGHT_RATIO_LIMIT = 0.8;
 // Min area for OPINC
 constexpr int32_t MIN_OPINC_AREA = 10000;
 } // namespace
+
 namespace OHOS::Ace::NG {
 
 const std::set<std::string> FrameNode::layoutTags_ = { "Flex", "Stack", "Row", "Column", "WindowScene", "root",
@@ -458,6 +471,59 @@ private:
     bool needResetChild_ = false;
 }; // namespace OHOS::Ace::NG
 
+RefPtr<FrameNode> ohosRoot;
+
+void OhosCreateFrameNodeTree() {
+    OhosPrintLog("In OhosCreateFrameNodeTree");
+    OHOS::Ace::OhosSetLocal();
+    auto tp = AceType::MakeRefPtr<TextPattern>();
+    auto ohosRoot = ElementRegister::GetInstance()->GetUINodeById(0);
+    auto ohosStage = ElementRegister::GetInstance()->GetUINodeById(1);
+
+    auto text = FrameNode::CreateFrameNode("Text", 2, tp, false);
+    auto textLayout = text->GetLayoutPropertyPtr<TextLayoutProperty>();
+    textLayout->UpdateContent("Hello world");
+    TextModelNG::SetFontSize(text.GetRawPtr(), Dimension(100.0));
+    auto textPattern = text->GetPattern<TextPattern>();
+    textPattern->SetTextController(AceType::MakeRefPtr<TextController>());
+    textPattern->GetTextController()->SetPattern(WeakPtr(textPattern));
+    textPattern->ClearSelectionMenu();
+    
+    auto pipeline = PipelineContext::GetCurrentContext();
+    OhosPrintLog("PipelineContext::GetCurrentContext is not null");
+    auto draggable = pipeline->GetDraggable<TextTheme>();
+    text->SetDraggable(draggable);
+    auto gestureHub = text->GetOrCreateGestureEventHub();
+    OhosPrintLog("GetOrCreateGestureEventHub is not null");
+    gestureHub->SetTextDraggable(true);
+
+    text->SetActive(true, true);
+    ohosStage->AddChild(text);
+
+    LayoutConstraintF textConstraint;
+    textConstraint.maxSize.SetWidth(1260);
+    textConstraint.maxSize.SetHeight(2506);
+    textConstraint.percentReference.SetWidth(1260);
+    textConstraint.percentReference.SetHeight(2506);
+    textConstraint.parentIdealSize.SetWidth(1260);
+    textConstraint.parentIdealSize.SetHeight(2506);
+    text->Measure(textConstraint);
+    text->Layout();
+    //text->MarkDirtyNode(true,true,0);
+    text->MarkNeedRender(true);
+
+    //(AceType::DynamicCast<FrameNode>(ohosRoot))->Layout();
+
+    text->RebuildRenderContextTree();
+    ohosStage->RebuildRenderContextTree();
+    ohosRoot->RebuildRenderContextTree();
+    //auto transaction = OHOS::Rosen::RSTransactionProxy::GetInstance();
+    // transaction->FlushImplicitTransaction(0,"");
+    //auto pipeline = PipelineContext::GetCurrentContext();
+    pipeline->FlushVsync(0,0);
+    OhosPrintLog("Out OhosCreateFrameNodeTree");
+}
+
 FrameNode::FrameNode(
     const std::string& tag, int32_t nodeId, const RefPtr<Pattern>& pattern, bool isRoot, bool isLayoutNode)
     : UINode(tag, nodeId, isRoot), LayoutWrapper(WeakClaim(this)), pattern_(pattern)
@@ -568,6 +634,10 @@ RefPtr<FrameNode> FrameNode::GetFrameNode(const std::string& tag, int32_t nodeId
 RefPtr<FrameNode> FrameNode::CreateFrameNode(
     const std::string& tag, int32_t nodeId, const RefPtr<Pattern>& pattern, bool isRoot)
 {
+    std::string msg = "FrameNode::CreateFrameNode tag=" + tag +
+                      ", nodeId=" + std::to_string(nodeId) +
+                      ", isRoot=" + std::to_string((int)isRoot);
+    OhosPrintLog(msg.c_str());
     auto frameNode = MakeRefPtr<FrameNode>(tag, nodeId, pattern, isRoot);
     ElementRegister::GetInstance()->AddUINode(frameNode);
     frameNode->InitializePatternAndContext();
@@ -1972,6 +2042,7 @@ void FrameNode::RebuildRenderContextTree()
     if (pipeline && !pipeline->CheckThreadSafe()) {
         LOGW("RebuildRenderContextTree doesn't run on UI thread!");
     }
+    OhosPrintLog(("FrameNode::RebuildRenderContextTree id=" + std::to_string(GetId())).c_str());
     frameChildren_.clear();
     std::list<RefPtr<FrameNode>> children;
     // generate full children list, including disappear children.
@@ -2149,6 +2220,7 @@ void FrameNode::MarkNeedRender(bool isRenderBoundary)
 {
     auto context = GetContext();
     CHECK_NULL_VOID(context);
+    OhosPrintLog(("FrameNode::MarkNeedRender id=" + std::to_string(GetId()) + ", isRenderBoundary="+ std::to_string((int)isRenderBoundary)).c_str());
     // If it has dirtyLayoutBox, need to mark dirty after layout done.
     paintProperty_->UpdatePropertyChangeFlag(PROPERTY_UPDATE_RENDER);
     if (isRenderDirtyMarked_ || isLayoutDirtyMarked_) {
@@ -2175,6 +2247,11 @@ bool FrameNode::RequestParentDirty()
 
 void FrameNode::MarkDirtyNode(bool isMeasureBoundary, bool isRenderBoundary, PropertyChangeFlag extraFlag)
 {
+    std::string msg = "FrameNode::MarkDirtyNode id=" + std::to_string(GetId()) +
+                      ", isMeasureBoundary=" + std::to_string((int)isMeasureBoundary) +
+                      ", isRenderBoundary=" + std::to_string((int)isRenderBoundary) +
+                      ", extraFlag=" + std::to_string(extraFlag);
+    OhosPrintLog(msg.c_str());
     layoutProperty_->UpdatePropertyChangeFlag(extraFlag);
     paintProperty_->UpdatePropertyChangeFlag(extraFlag);
     auto layoutFlag = layoutProperty_->GetPropertyChangeFlag();
@@ -2184,7 +2261,6 @@ void FrameNode::MarkDirtyNode(bool isMeasureBoundary, bool isRenderBoundary, Pro
     }
     auto context = GetContext();
     CHECK_NULL_VOID(context);
-
     if (CheckNeedRequestMeasureAndLayout(layoutFlag)) {
         if ((!isMeasureBoundary && IsNeedRequestParentMeasure())) {
             if (RequestParentDirty()) {
@@ -2245,6 +2321,11 @@ void FrameNode::OnGenerateOneDepthVisibleFrameWithTransition(std::list<RefPtr<Fr
     }
 
     auto context = GetRenderContext();
+    std::string msg = "FrameNode::OnGenerateOneDepthVisibleFrameWithTransition isActive_=" + std::to_string((int)isActive_) 
+                      + ", IsVisible=" + std::to_string((int)IsVisible())
+                      + ", context=" + std::to_string(reinterpret_cast<int64_t>(context.GetRawPtr()))
+                      + ", context->HasTransitionOutAnimation()" + std::to_string((int)context->HasTransitionOutAnimation());
+    OhosPrintLog(msg.c_str());
     CHECK_NULL_VOID(context);
     // skip if 1.not active or 2.not visible and has no transition out animation.
     if (!isActive_ || (!IsVisible() && !context->HasTransitionOutAnimation())) {
@@ -3461,6 +3542,13 @@ void FrameNode::Measure(const std::optional<LayoutConstraintF>& parentConstraint
 {
     ACE_LAYOUT_TRACE_BEGIN("Measure[%s][self:%d][parent:%d][key:%s]", GetTag().c_str(), GetId(),
         GetAncestorNodeOfFrame() ? GetAncestorNodeOfFrame()->GetId() : 0, GetInspectorIdValue("").c_str());
+    std::string msg = "FrameNode::Measure id=" + std::to_string(GetId());
+    if(parentConstraint.has_value()){
+        msg += ",parentConstraint=" + parentConstraint.value().ToString();
+    }else{
+        msg += ",parentConstraint is null";
+    }
+    OhosPrintLog(msg.c_str());
     ArkUIPerfMonitor::GetInstance().RecordLayoutNode();
     isLayoutComplete_ = false;
     if (!oldGeometryNode_) {
@@ -3502,15 +3590,12 @@ void FrameNode::Measure(const std::optional<LayoutConstraintF>& parentConstraint
     } else {
         CreateRootConstraint();
     }
-
     layoutProperty_->UpdateContentConstraint();
     geometryNode_->UpdateMargin(layoutProperty_->CreateMargin());
     geometryNode_->UpdatePaddingWithBorder(layoutProperty_->CreatePaddingAndBorder());
 
     isConstraintNotChanged_ = layoutProperty_->ConstraintEqual(preConstraint, contentConstraint);
-
     isLayoutDirtyMarked_ = false;
-
     if (isConstraintNotChanged_) {
         if (!CheckNeedForceMeasureAndLayout()) {
             ACE_SCOPED_TRACE("SkipMeasure [%s][self:%d]", GetTag().c_str(), GetId());
@@ -3522,9 +3607,7 @@ void FrameNode::Measure(const std::optional<LayoutConstraintF>& parentConstraint
         contentConstraintChanges_.UpdateFlags(contentConstraint, layoutProperty_->GetContentLayoutConstraint());
         constraintChanges_.UpdateFlags(preConstraint, layoutProperty_->GetLayoutConstraint());
     }
-
     GetPercentSensitive();
-
     if (extensionHandler_ && !extensionHandler_->HasDrawModifier()) {
         auto extensionLayoutConstraint =
             ExtensionLayoutConstraint::Create(GetLayoutProperty()->GetLayoutConstraint().value());
@@ -3566,6 +3649,7 @@ void FrameNode::Measure(const std::optional<LayoutConstraintF>& parentConstraint
 // Called to perform layout children.
 void FrameNode::Layout()
 {
+    OhosPrintLog(("FrameNode::Layout id="+std::to_string(GetId())).c_str());
     ACE_LAYOUT_TRACE_BEGIN("Layout[%s][self:%d][parent:%d][key:%s]", GetTag().c_str(), GetId(),
         GetAncestorNodeOfFrame() ? GetAncestorNodeOfFrame()->GetId() : 0, GetInspectorIdValue("").c_str());
     if (layoutProperty_->GetLayoutRect()) {

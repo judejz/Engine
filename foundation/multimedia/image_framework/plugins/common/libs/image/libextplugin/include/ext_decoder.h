@@ -20,7 +20,7 @@
 #include <string>
 
 #include "abs_image_decoder.h"
-#if !defined(IOS_PLATFORM) && !defined(ANDROID_PLATFORM)
+#if !defined(IOS_PLATFORM) && !defined(ANDROID_PLATFORM) && !defined(OHOS_KEELS_PLATFORM)
 #include "display_type.h"
 #include "hardware/jpeg_hw_decoder.h"
 #endif
@@ -139,7 +139,7 @@ private:
     std::shared_ptr<OHOS::ColorManager::ColorSpace> dstColorSpace_ = nullptr;
 #endif
 
-#if !defined(IOS_PLATFORM) && !defined(ANDROID_PLATFORM)
+#if !defined(IOS_PLATFORM) && !defined(ANDROID_PLATFORM) && !defined(OHOS_KEELS_PLATFORM)
     // hardware
     SkImageInfo hwDstInfo_;
     OHOS::Media::Size orgImgSize_;

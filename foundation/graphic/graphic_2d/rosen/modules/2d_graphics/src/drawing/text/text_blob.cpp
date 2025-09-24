@@ -21,25 +21,32 @@
 #include "static_factory.h"
 #include "utils/log.h"
 
+void OhosPrintLog(const char *msg);
+
 namespace OHOS {
 namespace Rosen {
 namespace Drawing {
-TextBlob::TextBlob(std::shared_ptr<TextBlobImpl> textBlobImpl) noexcept : textBlobImpl_(textBlobImpl) {}
+TextBlob::TextBlob(std::shared_ptr<TextBlobImpl> textBlobImpl) noexcept : textBlobImpl_(textBlobImpl) {
+    OhosPrintLog(__PRETTY_FUNCTION__);
+}
 
 std::shared_ptr<TextBlob> TextBlob::MakeFromText(
     const void* text, size_t byteLength, const Font& font, TextEncoding encoding)
 {
+    OhosPrintLog(__PRETTY_FUNCTION__);
     return StaticFactory::MakeFromText(text, byteLength, font, encoding);
 }
 
 std::shared_ptr<TextBlob> TextBlob::MakeFromPosText(
     const void* text, size_t byteLength, const Point pos[], const Font& font, TextEncoding encoding)
 {
+    OhosPrintLog(__PRETTY_FUNCTION__);
     return StaticFactory::MakeFromPosText(text, byteLength, pos, font, encoding);
 }
 
 std::shared_ptr<TextBlob> TextBlob::MakeFromString(const char* str, const Font& font, TextEncoding encoding)
 {
+    OhosPrintLog(__PRETTY_FUNCTION__);
     if (!str) {
         return nullptr;
     }
@@ -49,6 +56,7 @@ std::shared_ptr<TextBlob> TextBlob::MakeFromString(const char* str, const Font& 
 std::shared_ptr<TextBlob> TextBlob::MakeFromRSXform(
     const void* text, size_t byteLength, const RSXform xform[], const Font& font, TextEncoding encoding)
 {
+    OhosPrintLog(__PRETTY_FUNCTION__);
     return StaticFactory::MakeFromRSXform(text, byteLength, xform, font, encoding);
 }
 

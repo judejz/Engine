@@ -18,6 +18,7 @@ use_mingw_win = "${current_os}_${current_cpu}" == "mingw_x86_64"
 use_clang_mac = "${current_os}_${current_cpu}" == "mac_x64"
 use_clang_ios = current_os == "ios" || current_os == "tvos"
 use_clang_android = current_os == "android"
+use_clang_ohos_keels = current_os == "ohos_keels"
 
 # Toolchain
 windows_buildtool = "//build/toolchain/mingw:mingw_x86_64"
@@ -28,6 +29,7 @@ image_decode_windows_defines = [ "_WIN32" ]
 image_decode_mac_defines = [ "_APPLE" ]
 image_decode_ios_defines = [ "IOS_PLATFORM" ]
 image_decode_android_defines = [ "ANDROID_PLATFORM" ]
+image_decode_ohos_keels_defines = [ "OHOS_KEELS_PLATFORM" ]
 image_sep_f = "/f"
 image_sep_p = "/p"
 image_oundation = "oundation"
@@ -76,6 +78,12 @@ if (use_clang_android) {
     skia_platform = [ "$skia_deps_root/skia:skia_ios" ]
   } else {
     skia_platform = [ "$skia_deps_root/skia:ace_skia_ios" ]
+  }
+} else if (use_clang_ohos_keels) {
+  if (image_use_new_skia) {
+    skia_platform = [ "$skia_deps_root/skia:skia_ohos_keels" ]
+  } else {
+    skia_platform = [ "$skia_deps_root/skia:ace_skia_ohos_keels" ]
   }
 } else if (use_mingw_win) {
   if (image_use_new_skia) {

@@ -23,6 +23,8 @@
 #include "ui/rs_surface_node.h"
 #include "ui/rs_ui_director.h"
 
+void OhosPrintLog(const char *msg);
+
 namespace OHOS {
 namespace Rosen {
 namespace {
@@ -75,11 +77,13 @@ RSRootNode::RSRootNode(bool isRenderServiceNode, bool isSamelayerRender)
 
 void RSRootNode::AttachRSSurfaceNode(std::shared_ptr<RSSurfaceNode> surfaceNode) const
 {
+    OhosPrintLog("RSRootNode::AttachRSSurfaceNode");
     auto transactionProxy = RSTransactionProxy::GetInstance();
     if (transactionProxy == nullptr) {
         return;
     }
     if (!IsUniRenderEnabled() || isTextureExportNode_) {
+        OhosPrintLog("RSRootNode::AttachRSSurfaceNode RSRootNodeAttachRSSurfaceNode");
         std::unique_ptr<RSCommand> command =
             std::make_unique<RSRootNodeAttachRSSurfaceNode>(GetId(), surfaceNode->GetId());
         transactionProxy->AddCommand(command, false);
@@ -101,6 +105,7 @@ void RSRootNode::SetEnableRender(bool flag) const
 
 void RSRootNode::OnBoundsSizeChanged() const
 {
+    OhosPrintLog("RSRootNode::OnBoundsSizeChanged");
     if (IsUniRenderEnabled() && !isTextureExportNode_) {
         return;
     }

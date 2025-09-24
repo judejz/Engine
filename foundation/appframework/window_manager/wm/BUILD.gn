@@ -68,6 +68,9 @@ template("window_manager") {
       deps += [
         "//foundation/arkui/ace_engine/adapter/ios/entrance:ace_ios_entrance",
       ]
+    } else if (current_os == "ohos_keels") {
+      include_dirs += [ "//foundation/arkui/ace_engine/adapter/ohos_keels/entrance" ]
+      deps += [ "//foundation/arkui/ace_engine/adapter/ohos_keels/entrance:ace_common_jni_ohos_keels" ]
     }
 
     deps += [

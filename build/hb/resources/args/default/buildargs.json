@@ -28,7 +28,8 @@
     "arg_attribute": {
       "optional": [
         "android",
-        "ios"
+        "ios",
+        "ohos_keels"
       ]
     },
     "resolve_function": "resolve_target_os",

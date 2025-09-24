@@ -42,6 +42,8 @@ template("ability_runtime_want") {
       defines += [ "ANDROID_PLATFORM" ]
     } else if (target_os == "ios") {
       defines += [ "IOS_PLATFORM" ]
+    } else if (target_os == "ohos_keels") {
+      defines += [ "OHOS_KEELS_PLATFORM" ]
     }
 
     sources = [
@@ -82,6 +84,8 @@ template("ability_runtime_want_params") {
       defines += [ "ANDROID_PLATFORM" ]
     } else if (target_os == "ios") {
       defines += [ "IOS_PLATFORM" ]
+    } else if (target_os == "ohos_keels") {
+      defines += [ "OHOS_KEELS_PLATFORM" ]
     }
 
     sources = [

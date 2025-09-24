@@ -4,6 +4,8 @@
 
 import("//build/toolchain/toolchain.gni")
 
+DEVECO_SDK_HOME = getenv("DEVECO_SDK_HOME")
+
 declare_args() {
   toolchains_dir = "//prebuilts/clang/ohos"
 }
