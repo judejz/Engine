@@ -23,18 +23,11 @@ PackAssetProvider::PackAssetProvider(JNIEnv* env, jobject jassetManager, std::st
           Ace::Platform::JniEnvironment::GetInstance().GetJniEnv(), jassetManager)),
       dir_(std::move(dir))
 {
-    manager_ = AAssetManager_fromJava(env, jassetManager);
+
 }
 
 std::unique_ptr<AssetMapping> PackAssetProvider::GetAsMapping(const std::string& name) const
 {
-    std::stringstream ss;
-    ss << dir_.c_str() << "/" << name;
-    AAsset* asset = AAssetManager_open(manager_, ss.str().c_str(), AASSET_MODE_BUFFER);
-    if (!asset) {
-        return nullptr;
-    }
-
-    return std::make_unique<PackAssetMapping>(asset);
+return nullptr;
 }
 } // namespace OHOS::Ace

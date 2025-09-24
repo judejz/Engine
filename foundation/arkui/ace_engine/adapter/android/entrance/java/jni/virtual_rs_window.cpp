@@ -36,6 +36,8 @@
 #include "base/utils/utils.h"
 #include "core/event/touch_event.h"
 
+#include "jni_environment.h"
+
 using namespace OHOS::Ace::Platform;
 
 namespace OHOS::Rosen {
@@ -1089,27 +1091,12 @@ UIContent* Window::GetUIContent()
 
 void Window::SetWindowView(JNIEnv* env, jobject windowView)
 {
-    if (windowView == nullptr) {
-        LOGE("Window::SetWindowView: jobject of WindowView is nullptr!");
-        return;
-    }
-    if (windowView_ != nullptr) {
-        LOGW("Window::SetWindowView: windowView_ has already been set!");
-        return;
-    }
-    windowView_ = env->NewGlobalRef(windowView);
-    Ace::Platform::WindowViewJni::RegisterWindow(env, this, windowView);
+
 }
 
 void Window::SetSubWindowView(JNIEnv* env, jobject windowView)
 {
-    if (windowView == nullptr) {
-        LOGE("Window::SetWindowView: jobject of WindowView is nullptr!");
-        return;
-    }
-    windowView_ = env->NewGlobalRef(windowView);
-    Ace::Platform::WindowViewJni::RegisterWindow(env, this, windowView);
-    SubWindowManagerJni::RegisterSubWindow(GetWindowName(), this);
+
 }
 
 void Window::ReleaseWindowView()

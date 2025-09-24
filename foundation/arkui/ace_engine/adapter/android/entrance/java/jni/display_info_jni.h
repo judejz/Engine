@@ -16,7 +16,7 @@
 #ifndef FOUNDATION_ACE_ADAPTER_ANDROID_ENTRANCE_JAVA_JNI_DISPLAY_INFO_JNI_H
 #define FOUNDATION_ACE_ADAPTER_ANDROID_ENTRANCE_JAVA_JNI_DISPLAY_INFO_JNI_H
 
-#include "jni.h"
+#include "jni_environment.h"
 #include <memory>
 #include "base/utils/noncopyable.h"
 

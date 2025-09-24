@@ -169,6 +169,11 @@ void StartRSRenderThread()
     RSRenderThread::Instance().Start();
 }
 
+void RSRenderThreadRequestNextVSync()
+{
+    RSRenderThread::Instance().RequestNextVSync();
+}
+
 void RSRenderThread::Start()
 {
     if (running_.load()) {
