@@ -85,7 +85,7 @@
 #include "core/components_ng/render/adapter/pixelmap_image.h"
 #include "core/components_ng/render/adapter/rosen_modifier_adapter.h"
 #include "core/components_ng/render/adapter/rosen_transition_effect.h"
-#if defined(ANDROID_PLATFORM) || defined(IOS_PLATFORM)
+#if defined(IOS_PLATFORM) || defined(ANDROID_PLATFORM) || defined(OHOS_KEELS_PLATFORM)
 #include "render_service_client/core/pipeline/rs_render_thread.h"
 #endif
 #ifndef USE_ROSEN_DRAWING
@@ -104,6 +104,7 @@
 #include "core/components_ng/render/image_painter.h"
 #include "core/pipeline_ng/pipeline_context.h"
 
+void OhosPrintLog(const char *msg);
 namespace OHOS::Ace::NG {
 
 using namespace OHOS::Rosen;
@@ -412,7 +413,7 @@ void RosenRenderContext::SetTransitionPivot(const SizeF& frameSize, bool transit
 
 void RosenRenderContext::SetSurfaceChangedCallBack(const std::function<void(float, float, float, float)>& callback)
 {
-#if defined(ANDROID_PLATFORM) || defined(IOS_PLATFORM)
+#if defined(IOS_PLATFORM) || defined(ANDROID_PLATFORM) || defined(OHOS_KEELS_PLATFORM)
     if (rsNode_) {
         RSRenderThread::Instance().AddSurfaceChangedCallBack(rsNode_->GetId(), callback);
     }
@@ -421,7 +422,7 @@ void RosenRenderContext::SetSurfaceChangedCallBack(const std::function<void(floa
 
 void RosenRenderContext::RemoveSurfaceChangedCallBack()
 {
-#if defined(ANDROID_PLATFORM) || defined(IOS_PLATFORM)
+#if defined(IOS_PLATFORM) || defined(ANDROID_PLATFORM) || defined(OHOS_KEELS_PLATFORM)
     if (rsNode_) {
         RSRenderThread::Instance().RemoveSurfaceChangedCallBack(rsNode_->GetId());
     }
@@ -3754,6 +3755,11 @@ const std::shared_ptr<Rosen::RSNode>& RosenRenderContext::GetRSNode()
 
 void RosenRenderContext::RebuildFrame(FrameNode* /*self*/, const std::list<RefPtr<FrameNode>>& children)
 {
+    std::string msg = "RosenRenderContext::RebuildFrame children=" + std::to_string(children.size());
+    for(auto & child : children) {
+        msg += ",child=" + std::to_string(child->GetId());
+    }
+    OhosPrintLog(msg.c_str());
     ReCreateRsNodeTree(children);
     RequestNextFrame();
 }

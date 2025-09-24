@@ -126,6 +126,9 @@ ohos_source_set("libtexgine_source") {
       if (platform == "android") {
         defines += [ "BUILD_SDK_ANDROID" ]
       }
+      if (platform == "ohos_keels") {
+        defines += [ "BUILD_SDK_OHOS_KEELS" ]
+      }
       if (platform == "ios") {
         defines += [ "BUILD_SDK_IOS" ]
       }

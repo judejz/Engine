@@ -1481,7 +1481,7 @@ void PipelineContext::SetRootRect(double width, double height, double offset)
         rootNode_->MarkForceMeasure();
         isDensityChanged_ = false;
     }
-#if defined(ANDROID_PLATFORM) || defined(IOS_PLATFORM)
+#if defined(IOS_PLATFORM) || defined(ANDROID_PLATFORM) || defined(OHOS_KEELS_PLATFORM)
     // For cross-platform build, flush tasks when first resize, speed up for fisrt frame.
     if (window_ && rootNode_->GetRenderContext() && !NearZero(width) && !NearZero(height)) {
         rootNode_->GetRenderContext()->SetBounds(0.0, 0.0, width, height);
@@ -1759,7 +1759,7 @@ void PipelineContext::OriginalAvoidanceLogic(
         float offsetFix = (rootSize.Height() - positionYWithOffset) > 100.0f
                               ? keyboardHeight - (rootSize.Height() - positionYWithOffset) / 2.0f
                               : keyboardHeight;
-#if defined(ANDROID_PLATFORM) || defined(IOS_PLATFORM)
+#if defined(IOS_PLATFORM) || defined(ANDROID_PLATFORM) || defined(OHOS_KEELS_PLATFORM)
         if (offsetFix > 0.0f && positionYWithOffset < offsetFix) {
             offsetFix = keyboardHeight - (rootSize.Height() - positionYWithOffset - height);
         }

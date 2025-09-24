@@ -27,6 +27,8 @@ if (current_os == target_os && current_cpu == target_cpu &&
 } else if (is_ios) {
   import("//build/build_plugins/config/ios/ios_sdk.gni")
   sysroot = ios_sdk_path
+} else if (is_ohos_keels) {
+  import("//build/build_plugins/config/ohos_keels/sysroot.gni")
 } else {
   sysroot = ""
 }

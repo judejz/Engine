@@ -17,6 +17,7 @@
 
 #include <csignal>
 #include <cstdio>
+#include <string>
 
 #include "base/log/log.h"
 #include "base/memory/memory_monitor.h"
@@ -26,6 +27,8 @@
 #ifdef PLUGIN_COMPONENT_SUPPORTED
 #include "core/common/plugin_manager.h"
 #endif
+
+void OhosPrintLog(const char *msg);
 
 namespace OHOS::Ace {
 namespace {
@@ -111,6 +114,8 @@ void AceEngine::InitJsDumpHeadSignal()
 
 void AceEngine::AddContainer(int32_t instanceId, const RefPtr<Container>& container)
 {
+    std::string msg = "AceEngine::AddContainer instanceId=" + std::to_string(instanceId);
+    OhosPrintLog(msg.c_str());
     std::unique_lock<std::shared_mutex> lock(mutex_);
     containerMap_.try_emplace(instanceId, container);
 }

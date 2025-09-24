@@ -16,6 +16,8 @@
 #include "core/components_ng/base/frame_node.h"
 
 #include <cstdint>
+#include <string>
+
 #include "base/geometry/ng/rect_t.h"
 #include "core/pipeline/base/element_register.h"
 
@@ -70,6 +72,13 @@
 #include "core/gestures/gesture_info.h"
 #include "core/pipeline_ng/pipeline_context.h"
 #include "core/pipeline_ng/ui_task_scheduler.h"
+#include "transaction/rs_transaction_proxy.h"
+#include "core/components_ng/pattern/text/text_layout_property.h"
+#include "core/components_ng/pattern/text/text_pattern.h"
+
+#include "utils/hiviewdfx/hilog/interfaces/native/kits/include/hilog/log.h"
+
+void OhosPrintLog(const char* msg);
 
 namespace {
 constexpr double VISIBLE_RATIO_MIN = 0.0;
@@ -457,6 +466,36 @@ private:
     bool delayReset_ = false;
     bool needResetChild_ = false;
 }; // namespace OHOS::Ace::NG
+
+void OhosCreateFrameNodeTree() {
+    OhosPrintLog("In OhosCreateFrameNodeTree");
+    auto rp = AceType::MakeRefPtr<LinearLayoutPattern>(true);
+    auto tp = AceType::MakeRefPtr<TextPattern>();
+    auto ohosRoot = FrameNode::CreateFrameNode("root", 0, rp, true);
+
+    auto text = FrameNode::CreateFrameNode("Text", 1, tp, false);
+    auto textLayout = text->GetLayoutPropertyPtr<TextLayoutProperty>();
+    textLayout->UpdateContent("Hello");
+    auto textPattern = text->GetPattern<TextPattern>();
+    textPattern->SetTextController(AceType::MakeRefPtr<TextController>());
+    textPattern->GetTextController()->SetPattern(WeakPtr(textPattern));
+    textPattern->ClearSelectionMenu();
+
+    auto pipeline = PipelineContext::GetCurrentContext();
+    OhosPrintLog("PipelineContext::GetCurrentContext is not null");
+    auto draggable = pipeline->GetDraggable<TextTheme>();
+    text->SetDraggable(draggable);
+    auto gestureHub = text->GetOrCreateGestureEventHub();
+    OhosPrintLog("GetOrCreateGestureEventHub is not null");
+    gestureHub->SetTextDraggable(true);
+    ohosRoot->SetActive(true, true);
+    text->SetActive(true, true);
+    ohosRoot->AddChild(text);
+    ohosRoot->RebuildRenderContextTree();
+    auto transaction = OHOS::Rosen::RSTransactionProxy::GetInstance();
+    transaction->FlushImplicitTransaction(0,"");
+    OhosPrintLog("Out OhosCreateFrameNodeTree");
+}
 
 FrameNode::FrameNode(
     const std::string& tag, int32_t nodeId, const RefPtr<Pattern>& pattern, bool isRoot, bool isLayoutNode)
@@ -2246,6 +2285,11 @@ void FrameNode::OnGenerateOneDepthVisibleFrameWithTransition(std::list<RefPtr<Fr
 
     auto context = GetRenderContext();
     CHECK_NULL_VOID(context);
+    std::string msg = "FrameNode::OnGenerateOneDepthVisibleFrameWithTransition isActive_=" + std::to_string((int)isActive_) 
+                      + ", IsVisible=" + std::to_string((int)IsVisible())
+                      + ", context=" + std::to_string(reinterpret_cast<int64_t>(context.GetRawPtr()))
+                      + ", context->HasTransitionOutAnimation()" + std::to_string((int)context->HasTransitionOutAnimation());
+    OhosPrintLog(msg.c_str());
     // skip if 1.not active or 2.not visible and has no transition out animation.
     if (!isActive_ || (!IsVisible() && !context->HasTransitionOutAnimation())) {
         return;

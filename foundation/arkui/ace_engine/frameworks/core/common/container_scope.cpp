@@ -35,7 +35,7 @@ std::atomic<int32_t> recentForegroundId_(DEFAULT_ID);
 
 int32_t ContainerScope::CurrentId()
 {
-    return currentId_;
+    return 1;
 }
 
 int32_t ContainerScope::DefaultId()

@@ -25,8 +25,10 @@
 // use real rs window later
 #ifdef IOS_PLATFORM
 #include "adapter/ios/entrance/virtual_rs_window.h"
-#else
+#elif defined(ANDROID_PLATFORM)
 #include "adapter/android/entrance/java/jni/virtual_rs_window.h"
+#else
+#include "adapter/ohos_keels/entrance/java/jni/virtual_rs_window.h"
 #endif
 #else
 #include "previewer/include/window.h"

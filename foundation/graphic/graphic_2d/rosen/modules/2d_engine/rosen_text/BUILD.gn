@@ -198,7 +198,7 @@ if (enable_text_gine) {
 
     is_cross_platform =
         current_os == "mac" || current_os == "mingw" || current_os == "linux" ||
-        current_os == "android" || current_os == "ios"
+        current_os == "android" || current_os == "ios" || current_os == "ohos_keels"
 
     if (!is_cross_platform) {
       external_deps += [ "hitrace:hitrace_meter" ]

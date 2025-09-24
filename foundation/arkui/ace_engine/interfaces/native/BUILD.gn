@@ -89,6 +89,9 @@ ohos_shared_library("ace_ndk") {
   } else if (target_os == "android") {
     sources += [ "$ace_root/adapter/android/osal/log_wrapper.cpp" ]
     libs = [ "log" ]
+  } else if (target_os == "ohos_keels") {
+    sources += [ "$ace_root/adapter/ohos_keels/osal/log_wrapper.cpp" ]
+    #libs = [ "log" ]
   }
 
   subsystem_name = ace_engine_subsystem
@@ -100,14 +103,63 @@ ohos_source_set("ace_static_ndk") {
     "$ace_root",
     "$ace_root/frameworks",
     "$ace_root/interfaces/native",
+    "//third_party/skia",
+    "//foundation/graphic/graphic_2d/rosen/modules/2d_graphics/drawing_ndk",
+    "//foundation/graphic/graphic_2d/rosen/modules/2d_graphics/drawing_ndk/include",
+    "//foundation/multimedia/image_framework/interfaces/kits/native/include",
+    "//foundation/multimedia/image_framework/interfaces/innerkits/include",
+    "//foundation/graphic/graphic_2d/rosen/modules/platform/image_native",
+    "//foundation/graphic/graphic_2d/rosen/modules/platform/utils",
+    "//foundation/arkui/ace_engine/frameworks/core/common/resource",
+    "//utils/global/resource_management/interfaces/inner_api/include",
+    "//utils/global",
   ]
 
   sources = [
-    "$ace_root/frameworks/core/components/xcomponent/native_interface_xcomponent_impl.cpp",
-    "native_interface_xcomponent.cpp",
+    #"//foundation/arkui/ace_engine/frameworks/core/components/common/properties/color.cpp",
+    "//foundation/arkui/ace_engine/frameworks/core/components/xcomponent/native_interface_xcomponent_impl.cpp",
+    #"event/drag_and_drop_impl.cpp",
+    "event/ui_input_event.cpp",
+    #"native_interface_xcomponent.cpp",
+    "node/animate_impl.cpp",
+    "node/dialog_model.cpp",
+    #"node/drawable_descriptor.cpp",
+    "node/event_converter.cpp",
+    "node/frame_information.cpp",
+    "node/gesture_impl.cpp",
+    "node/list_option.cpp",
+    "node/native_drawable_descriptor.cpp",
+    "node/native_impl.cpp",
+    "node/native_node_extented.cpp",
+    "node/native_node_napi.cpp",
+    "node/node_adapter_impl.cpp",
+    "node/node_animate.cpp",
+    "node/node_extened.cpp",
+    "node/node_model.cpp",
+    "node/node_node_relative_container.cpp",
+    "node/node_transition.cpp",
+    "node/node_transition_imp.cpp",
+    "node/node_utils.cpp",
+    "node/style_modifier.cpp",
+    "node/waterflow_section_option.cpp",
   ]
 
-  deps = [ "//third_party/bounds_checking_function:libsec_static" ]
+  deps = [
+    "//third_party/bounds_checking_function:libsec_static",
+    "//foundation/arkui/ace_engine/interfaces/inner_api/drawable_descriptor:native_drawabledescriptor_static",
+    # "//foundation/distributeddatamgr/udmf/interfaces/innerkits:udmf_client_source",
+  ]
+  if (target_os == "android") {
+    deps += [
+      "//foundation/arkui/ace_engine/frameworks/core/interfaces/native:ace_core_interfaces_native_node_android",
+      "//foundation/graphic/graphic_2d/rosen/modules/2d_graphics/drawing_ndk:drawing_static_ndk",
+    ]
+  } else if (target_os == "ohos_keels") {
+    deps += [
+      "//foundation/arkui/ace_engine/frameworks/core/interfaces/native:ace_core_interfaces_native_node_ohos_keels",
+      "//foundation/graphic/graphic_2d/rosen/modules/2d_graphics/drawing_ndk:drawing_static_ndk",
+    ]
+  }
 
   cflags_cc = [ "-Wno-missing-braces" ]
 

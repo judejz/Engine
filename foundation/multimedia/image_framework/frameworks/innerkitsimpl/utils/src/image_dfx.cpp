@@ -19,7 +19,7 @@
 #include <fstream>
 #include <chrono>
 
-#if !defined(IOS_PLATFORM) && !defined(ANDROID_PLATFORM)
+#if !defined(ANDROID_PLATFORM) && !defined(IOS_PLATFORM) && !defined(OHOS_KEELS_PLATFORM)
 #include "ffrt.h"
 #include "hisysevent.h"
 #endif
@@ -73,7 +73,7 @@ void ImageEvent::ReportDecodeFault()
         default:
             temp = "inner_interface";
     }
-#if !defined(IOS_PLATFORM) && !defined(ANDROID_PLATFORM)
+#if !defined(ANDROID_PLATFORM) && !defined(IOS_PLATFORM) && !defined(OHOS_KEELS_PLATFORM)
     DecodeInfoOptions options = options_;
     ffrt::submit(
         [options, temp] {
@@ -111,7 +111,7 @@ void ImageEvent::ReportDecodeInfo()
 {
     uint64_t costTime = ImageUtils::GetNowTimeMilliSeconds() - startTime_;
     std::string temp = GetInvokeTypeStr(options_.invokeType);
-#if !defined(IOS_PLATFORM) && !defined(ANDROID_PLATFORM)
+#if !defined(ANDROID_PLATFORM) && !defined(IOS_PLATFORM) && !defined(OHOS_KEELS_PLATFORM)
     DecodeInfoOptions options = options_;
     ffrt::submit(
         [options, temp, costTime] {
@@ -166,7 +166,7 @@ void ImageEvent::ReportDecodeInfo()
 
 void ReportCreateImageSourceFault(uint32_t width, uint32_t height, std::string type, std::string message)
 {
-#if !defined(IOS_PLATFORM) && !defined(ANDROID_PLATFORM)
+#if !defined(ANDROID_PLATFORM) && !defined(IOS_PLATFORM) && !defined(OHOS_KEELS_PLATFORM)
     std::string packageName = ImageUtils::GetCurrentProcessName();
     HiSysEventWrite(IMAGE_FWK_UE, "CREATE_IMAGESOURCE_FAULT", OHOS::HiviewDFX::HiSysEvent::EventType::BEHAVIOR,
         "PNAMEID", packageName, "PVERSIONID", DEFAULT_VERSION_ID, "WIDTH", width, "HEIGHT", height, "TYPE", type,
@@ -176,7 +176,7 @@ void ReportCreateImageSourceFault(uint32_t width, uint32_t height, std::string t
 
 void ReportEncodeFault(uint32_t width, uint32_t height, std::string mimeType, std::string message)
 {
-#if !defined(IOS_PLATFORM) && !defined(ANDROID_PLATFORM)
+#if !defined(ANDROID_PLATFORM) && !defined(IOS_PLATFORM) && !defined(OHOS_KEELS_PLATFORM)
     std::string packageName = ImageUtils::GetCurrentProcessName();
     HiSysEventWrite(IMAGE_FWK_UE, "ENCODE_FAULT", OHOS::HiviewDFX::HiSysEvent::EventType::BEHAVIOR, "PNAMEID",
         packageName, "PVERSIONID", DEFAULT_VERSION_ID, "WIDTH", width, "HEIGHT", height, "MIME_TYPE", mimeType,

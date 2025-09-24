@@ -502,7 +502,7 @@ void FfiOHOSAceFrameworkWebOnPageFinish(void (*callback)(const char* url))
 CJ_EXPORT void FfiOHOSAceFrameworkWebJavaScriptProxy(
     VectorInt64Handle funcList, const char* name, VectorStringHandle methodList, int64_t controllerId)
 {
-#if !defined(ANDROID_PLATFORM) && !defined(IOS_PLATFORM)
+#if !defined(ANDROID_PLATFORM) && !defined(IOS_PLATFORM) && !defined(OHOS_KEELS_PLATFORM) && !defined(OHOS_KEELS_PLATFORM)
     auto controller = FFIData::GetData<WebviewControllerImpl>(controllerId);
     if (controller) {
         auto& funcs = *reinterpret_cast<std::vector<int64_t>*>(funcList);

@@ -23,7 +23,7 @@
 
 #include "frameworks/core/interfaces/arkoala/arkoala_api.h"
 #include "interfaces/inner_api/drawable_descriptor/drawable_descriptor.h"
-#include "pixelmap_native_impl.h"
+//#include "pixelmap_native_impl.h"
 
 #ifdef __cplusplus
 extern "C" {

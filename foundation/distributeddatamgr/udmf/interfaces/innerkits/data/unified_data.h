@@ -16,9 +16,9 @@
 #ifndef UDMF_UNIFIED_DATA_H
 #define UDMF_UNIFIED_DATA_H
 
-#include "unified_data_properties.h"
-#include "unified_record.h"
-#include "visibility.h"
+#include "foundation/distributeddatamgr/udmf/interfaces/innerkits/data/unified_data_properties.h"
+#include "foundation/distributeddatamgr/udmf/interfaces/innerkits/data/unified_record.h"
+#include "foundation/distributeddatamgr/udmf/interfaces/innerkits/common/visibility.h"
 namespace OHOS {
 namespace UDMF {
 class API_EXPORT UnifiedData {

@@ -311,11 +311,11 @@ ErrCode AbilityDelegator::StartAbility(const AAFwk::Want& want)
         return AAFwk::ERR_IMPLICIT_START_ABILITY_FAIL;
     }
 
-#ifdef ANDROID_PLATFORM
+//#ifdef ANDROID_PLATFORM
     return AbilityRuntime::Platform::ApplicationContextAdapter::GetInstance()->StartAbility(want);
-#else
-    return AbilityRuntime::Platform::AbilityContextAdapter::GetInstance()->StartAbility("", want);
-#endif
+//#else
+//    return AbilityRuntime::Platform::AbilityContextAdapter::GetInstance()->StartAbility("", want);
+//#endif
 }
 
 bool AbilityDelegator::DoAbilityForeground(const std::string& fullName)
@@ -352,7 +352,7 @@ void AbilityDelegator::Print(const std::string& msg)
 {
 #ifdef ANDROID_PLATFORM
     AbilityRuntime::Platform::ApplicationContextAdapter::GetInstance()->Print(msg);
-#else
+#elif IOS_PLATFORM
     AbilityRuntime::Platform::AbilityContextAdapter::GetInstance()->print(msg);
 #endif
     return;
@@ -653,8 +653,10 @@ void AppExecFwk::AbilityDelegator::FinishUserTest(const std::string& msg, const 
     HILOG_INFO("TestFinished-ResultCode: %{public}d", resultCode);
 #ifdef ANDROID_PLATFORM
     auto err = AbilityRuntime::Platform::ApplicationContextAdapter::GetInstance()->FinishUserTest();
-#else
+#elif IOS_PLATFORM
     auto err = AbilityRuntime::Platform::AbilityContextAdapter::GetInstance()->FinishUserTest();
+#else
+    int32_t err = 0; // TODO: Add implementation for other platforms
 #endif
     if (err) {
         HILOG_ERROR("Failed to call FinishUserTest : %{public}d", err);

@@ -15,6 +15,8 @@
 
 #include "core/components_ng/syntax/node_content.h"
 
+#include "utils/hiviewdfx/hilog/interfaces/native/kits/include/hilog/log.h"
+
 namespace OHOS::Ace::NG {
 
 void NodeContent::AttachToNode(UINode* node)
@@ -51,7 +53,7 @@ void NodeContent::AddNode(UINode* node, int32_t position)
     auto slot = nodeSlot_.Upgrade();
     auto child = Claim(node);
     if (slot) {
-        slot->AddChild(child, position);
+        slot->AddChild2(child, position);
         slot->MarkNeedFrameFlushDirty(PROPERTY_UPDATE_BY_CHILD_REQUEST);
     }
     auto it = std::find(children_.begin(), children_.end(), child);

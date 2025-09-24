@@ -15,8 +15,11 @@
 
 #include "transaction/rs_transaction_proxy.h"
 #include <stdlib.h>
+#include <string>
 
 #include "platform/common/rs_log.h"
+
+void OhosPrintLog(const char *msg);
 
 namespace OHOS {
 namespace Rosen {
@@ -121,6 +124,12 @@ void RSTransactionProxy::FlushImplicitTransaction(uint64_t timestamp, const std:
     if (needSync_) {
         // if (!implicitRemoteTransactionDataStack_.empty() && needSync_) {
         return;
+    }
+    std::string msg = "RSTransactionProxy::FlushImplicitTransaction implicitCommonTransactionData_.GetCommandCount()=" + std::to_string(implicitCommonTransactionData_->GetCommandCount());
+    OhosPrintLog(msg.c_str());
+    for(const auto&[id,type,cmd] : implicitCommonTransactionData_->GetPayload()) {
+        msg = "RSTransactionProxy::FlushImplicitTransaction nodeId=" + std::to_string(id) + ",cmdType=" + std::to_string((int)cmd->GetType()) + ",subType=" + std::to_string((int)cmd->GetSubType());
+        OhosPrintLog(msg.c_str());
     }
     timestamp_ = std::max(timestamp, timestamp_);
     if (renderThreadClient_ != nullptr && !implicitCommonTransactionData_->IsEmpty()) {
