@@ -49,232 +49,50 @@ using namespace JNI_TOOL;
 namespace JNI_TOOL {
 std::string GetStringFromJNI(const jobject& obj, std::string funcName)
 {
-    LOGI("jni call %{public}s", funcName.c_str());
-    auto env = Platform::JniEnvironment::GetInstance().GetJniEnv();
-    if (!env) {
-        LOGE("jni env not ready, env is null");
-        return "";
-    }
-    const jclass clazz = env->GetObjectClass(obj);
-    if (clazz == nullptr) {
-        LOGE("clazz is nullptr");
-        return "";
-    }
 
-    jmethodID method = env->GetMethodID(clazz, funcName.c_str(), "()Ljava/lang/String;");
-    if (method == nullptr) {
-        LOGE("fail to get method id: %{public}s", funcName.c_str());
         return "";
-    }
-    jstring jsReturnString = (jstring)env->CallObjectMethod(obj, method);
-    const char* cReturnString = env->GetStringUTFChars(jsReturnString, JNI_FALSE);
-    std::string returnString(cReturnString);
-    env->ReleaseStringUTFChars(jsReturnString, cReturnString);
-    return returnString;
+
 }
 
 int GetIntFromJNI(const jobject& obj, std::string funcName)
 {
-    LOGI("jni call %{public}s", funcName.c_str());
-    auto env = Platform::JniEnvironment::GetInstance().GetJniEnv();
-    if (!env) {
-        LOGE("jni env not ready, env is null");
-        return -1;
-    }
-    const jclass clazz = env->GetObjectClass(obj);
-    if (clazz == nullptr) {
-        LOGE("clazz is nullptr");
-        return -1;
-    }
-    jmethodID method = env->GetMethodID(clazz, funcName.c_str(), "()I");
-    if (method == nullptr) {
-        LOGE("fail to get method id: %{public}s", funcName.c_str());
-        return -1;
-    }
-    int retValue = env->CallIntMethod(obj, method);
-    return retValue;
+
+    return 0;
 }
 
 long GetLongFromJNI(const jobject& obj, std::string funcName)
 {
-    LOGI("jni call %{public}s", funcName.c_str());
-    auto env = Platform::JniEnvironment::GetInstance().GetJniEnv();
-    if (!env) {
-        LOGE("jni env not ready, env is null");
+
         return 0;
-    }
-    const jclass clazz = env->GetObjectClass(obj);
-    if (clazz == nullptr) {
-        LOGE("clazz is nullptr");
-        return 0;
-    }
-    jmethodID method = env->GetMethodID(clazz, funcName.c_str(), "()J");
-    if (method == nullptr) {
-        LOGE("fail to get method id: %{public}s", funcName.c_str());
-        return 0;
-    }
-    jlong returnValue = env->CallLongMethod(obj, method);
-    return (long)returnValue;
+
 }
 
 float GetFloatFromJNI(const jobject& obj, std::string funcName)
 {
-    LOGI("jni call %{public}s", funcName.c_str());
-    auto env = Platform::JniEnvironment::GetInstance().GetJniEnv();
-    if (!env) {
-        LOGE("jni env not ready, env is null");
+
         return 0.0f;
-    }
-    const jclass clazz = env->GetObjectClass(obj);
-    if (clazz == nullptr) {
-        LOGE("clazz is nullptr");
-        return 0.0f;
-    }
-    jmethodID method = env->GetMethodID(clazz, funcName.c_str(), "()F");
-    if (method == nullptr) {
-        LOGE("fail to get method id: %{public}s", funcName.c_str());
-        return 0.0f;
-    }
-    float retValue = env->CallFloatMethod(obj, method);
-    return retValue;
+
 }
 
 bool GetBoolFromJNI(const jobject& obj, std::string funcName)
 {
-    LOGI("jni call %{public}s", funcName.c_str());
-    auto env = Platform::JniEnvironment::GetInstance().GetJniEnv();
-    if (!env) {
-        LOGE("jni env not ready, env is null");
-        return false;
-    }
-    const jclass clazz = env->GetObjectClass(obj);
-    if (clazz == nullptr) {
-        LOGE("clazz is nullptr");
-        return false;
-    }
-    jmethodID method = env->GetMethodID(clazz, funcName.c_str(), "()Z");
-    if (method == nullptr) {
-        LOGE("fail to get method id: %{public}s", funcName.c_str());
-        return false;
-    }
-    bool returnValue = env->CallBooleanMethod(obj, method);
-    return returnValue;
+
+    return true;
 }
 
 std::map<std::string, std::string> GetStringMapFromJNI(const jobject& obj, std::string funcName)
 {
-    LOGI("jni call %{public}s", funcName.c_str());
-    std::map<std::string, std::string> returnMap;
-    auto env = Platform::JniEnvironment::GetInstance().GetJniEnv();
-    if (!env) {
-        LOGE("jni env not ready, env is null");
-        return returnMap;
-    }
-    const jclass clazz = env->GetObjectClass(obj);
-    if (clazz == nullptr) {
-        LOGE("clazz is nullptr");
-        return returnMap;
-    }
-
-    jmethodID method = env->GetMethodID(clazz, funcName.c_str(), "()Ljava/util/Map;");
-    if (method == nullptr) {
-        LOGE("fail to get method id: %{public}s", funcName.c_str());
-        return returnMap;
-    }
-    jobject jRequestHeaderMap = (jobject)env->CallObjectMethod(obj, method);
-
-    jclass hashmapClass = env->FindClass("java/util/HashMap");
-    jmethodID entrySetMID = env->GetMethodID(hashmapClass, "entrySet", "()Ljava/util/Set;");
-
-    jobject setObj = env->CallObjectMethod(jRequestHeaderMap, entrySetMID);
-
-    jclass setClass = env->FindClass("java/util/Set");
-    jmethodID iteratorMID = env->GetMethodID(setClass, "iterator", "()Ljava/util/Iterator;");
-
-    jobject iteratorObj = env->CallObjectMethod(setObj, iteratorMID);
-
-    jclass iteratorClass = env->FindClass("java/util/Iterator");
-    jmethodID hasNextMID = env->GetMethodID(iteratorClass, "hasNext", "()Z");
-
-    jmethodID nextMID = env->GetMethodID(iteratorClass, "next", "()Ljava/lang/Object;");
-
-    jclass entryClass = env->FindClass("java/util/Map$Entry");
-    jmethodID getKeyMID = env->GetMethodID(entryClass, "getKey", "()Ljava/lang/Object;");
-    jmethodID getValueMID = env->GetMethodID(entryClass, "getValue", "()Ljava/lang/Object;");
-    while (env->CallBooleanMethod(iteratorObj, hasNextMID)) {
-        jobject entryObj = env->CallObjectMethod(iteratorObj, nextMID);
-        jstring jsHeaderKey = (jstring)env->CallObjectMethod(entryObj, getKeyMID);
-        if (jsHeaderKey == NULL) {
-            continue;
-        }
-        const char* cHeaderKey = env->GetStringUTFChars(jsHeaderKey, JNI_FALSE);
-        std::string headerKey(cHeaderKey);
-
-        jstring jsHeaderValue = (jstring)env->CallObjectMethod(entryObj, getValueMID);
-        if (jsHeaderValue == NULL) {
-            continue;
-        }
-        const char* cHeaderValue = env->GetStringUTFChars(jsHeaderValue, JNI_FALSE);
-        std::string headerValue(cHeaderValue);
-        returnMap.insert({ headerKey, headerValue });
-
-        env->ReleaseStringUTFChars(jsHeaderKey, cHeaderKey);
-        env->ReleaseStringUTFChars(jsHeaderValue, cHeaderValue);
-    }
-    return returnMap;
+    return {};
 }
 
 std::vector<std::string> GetStringVectorFromJNI(const jobject& obj, std::string funcName)
 {
-    LOGI("jni call %{public}s", funcName.c_str());
-    auto env = Platform::JniEnvironment::GetInstance().GetJniEnv();
-    if (!env) {
-        LOGE("jni env not ready, env is null");
-        return std::vector<std::string>();
-    }
-    const jclass clazz = env->GetObjectClass(obj);
-    if (clazz == nullptr) {
-        LOGE("clazz is nullptr");
-        return std::vector<std::string>();
-    }
-
-    jmethodID method = env->GetMethodID(clazz, funcName.c_str(), "()[Ljava/lang/String;");
-    if (method == nullptr) {
-        LOGE("fail to get method id: %{public}s", funcName.c_str());
-        return std::vector<std::string>();
-    }
-    std::vector<std::string> strVector;
-    jstring jstr = nullptr;
-    const char* str = nullptr;
-    jobjectArray jsReturnObjectArray = (jobjectArray)env->CallObjectMethod(obj, method);
-    jsize arrayLength = env->GetArrayLength(jsReturnObjectArray);
-    for (int index = 0; index < arrayLength; index++) {
-        jstr = static_cast<jstring>(env->GetObjectArrayElement(jsReturnObjectArray, index));
-        str = env->GetStringUTFChars(jstr, JNI_FALSE);
-        strVector.push_back(str);
-    }
-    return strVector;
+    return {};
 }
 
 void CallVoidMethodFromJNI(const jobject& obj, std::string funcName)
 {
-    LOGI("jni call %{public}s", funcName.c_str());
-    auto env = Platform::JniEnvironment::GetInstance().GetJniEnv();
-    if (!env) {
-        LOGE("jni env not ready, env is null");
-        return;
-    }
-    const jclass clazz = env->GetObjectClass(obj);
-    if (clazz == nullptr) {
-        LOGE("clazz is nullptr");
-        return;
-    }
-    jmethodID method = env->GetMethodID(clazz, funcName.c_str(), "()V");
-    if (method == nullptr) {
-        LOGE("fail to get method id: %{public}s", funcName.c_str());
-        return;
-    }
-    env->CallVoidMethod(obj, method);
+
 }
 } // namespace JNI_TOOL
 
@@ -707,30 +525,8 @@ Platform::JniEnvironment::JavaGlobalRef& JniWebHttpAuthRequestObject::GetGeoloca
 
 bool JniWebHttpAuthRequestObject::Confirm(void* object, std::string& userName, std::string& pwd, int index)
 {
-    auto env = Platform::JniEnvironment::GetInstance().GetJniEnv();
-    if (!env) {
-        LOGE("jni env not ready, env is null");
-        return false;
-    }
-    auto obj = GetGeolocationJobject(index).get();
-    if (!obj) {
-        LOGE("obj is nullptr");
-        return false;
-    }
-    const jclass clazz = env->GetObjectClass(obj);
-    if (clazz == nullptr) {
-        LOGE("clazz is nullptr");
-        return false;
-    }
-    jmethodID method = env->GetMethodID(clazz, "proceed", "(Ljava/lang/String;Ljava/lang/String;)Z");
-    if (method == nullptr) {
-        LOGE("method is nullptr");
-        return false;
-    }
-    jstring juserName = env->NewStringUTF(userName.c_str());
-    jstring jpwd = env->NewStringUTF(pwd.c_str());
-    bool returnValue = env->CallBooleanMethod(obj, method, juserName, jpwd);
-    return returnValue;
+
+    return true;
 }
 
 bool JniWebHttpAuthRequestObject::IsHttpAuthInfoSaved(void* object, int index)
@@ -888,13 +684,7 @@ int JniWebCommonDialogObject::AddObject(void* object)
 
 void JniWebCommonDialogObject::DelObject(int index)
 {
-    std::lock_guard<std::mutex> lock(mutex_);
-    auto iter = objectMap_.find(index);
-    if (iter != objectMap_.end()) {
-        auto obj = iter->second;
-        delete obj;
-        objectMap_.erase(index);
-    }
+
 }
 
 Platform::JniEnvironment::JavaGlobalRef& JniWebCommonDialogObject::GetGeolocationJobject(int index)
@@ -907,146 +697,32 @@ Platform::JniEnvironment::JavaGlobalRef& JniWebCommonDialogObject::GetGeolocatio
 
 void JniWebCommonDialogObject::Confirm(void* object, const std::string& promptResult, int index)
 {
-    auto env = Platform::JniEnvironment::GetInstance().GetJniEnv();
-    if (!env) {
-        LOGE("jni env not ready, env is null");
-        return;
-    }
-    auto obj = GetGeolocationJobject(index).get();
-    if (!obj) {
-        LOGE("obj is nullptr");
-        return;
-    }
-    const jclass clazz = env->GetObjectClass(obj);
-    if (clazz == nullptr) {
-        LOGE("clazz is nullptr");
-        return;
-    }
-    jmethodID method = env->GetMethodID(clazz, "confirm", "(Ljava/lang/String;)V");
-    if (method == nullptr) {
-        LOGE("method is nullptr");
-        return;
-    }
-    jstring jpromptResult = env->NewStringUTF(promptResult.c_str());
-    env->CallVoidMethod(obj, method, jpromptResult);
+
 }
 
 void JniWebCommonDialogObject::Confirm(void* object, int index)
 {
-    auto obj = GetGeolocationJobject(index).get();
-    if (!obj) {
-        LOGE("obj is nullptr");
-        return;
-    }
-    CallVoidMethodFromJNI(obj, "confirm");
+
 }
 
 void JniWebCommonDialogObject::Cancel(void* object, int index)
 {
-    auto obj = GetGeolocationJobject(index).get();
-    if (!obj) {
-        LOGE("obj is nullptr");
-        return;
-    }
-    CallVoidMethodFromJNI(obj, "cancel");
+
 }
 
 bool WebAdapterJni::Register(const std::shared_ptr<JNIEnv>& env)
 {
-    auto JWebResourceRequestObject = Referenced::MakeRefPtr<JniWebResourceRequestObject>();
-    WebObjectEventManager::GetInstance().SetResourceRequestObject(JWebResourceRequestObject);
-    auto JWebResourceErrorObject = Referenced::MakeRefPtr<JniWebResourceErrorObject>();
-    WebObjectEventManager::GetInstance().SetResourceErrorObject(JWebResourceErrorObject);
-    auto JWebOnScrollObject = OHOS::Ace::Referenced::MakeRefPtr<JniWebScrollObjectWrapper>();
-    OHOS::Ace::WebObjectEventManager::GetInstance().SetScrollObject(JWebOnScrollObject);
-    auto JWebResourceResponseObject = OHOS::Ace::Referenced::MakeRefPtr<JniWebResourceResponseObject>();
-    OHOS::Ace::WebObjectEventManager::GetInstance().SetResourceResponseObject(JWebResourceResponseObject);
-    auto JWebConsoleMessageObject = OHOS::Ace::Referenced::MakeRefPtr<JniWebConsoleMessageObject>();
-    OHOS::Ace::WebObjectEventManager::GetInstance().SetConsoleMessageObject(JWebConsoleMessageObject);
-    auto JWebScaleChangeObject = OHOS::Ace::Referenced::MakeRefPtr<JniWebScaleChangeObjectWrapper>();
-    OHOS::Ace::WebObjectEventManager::GetInstance().SetScaleChangeObject(JWebScaleChangeObject);
-    auto JWebFileChooserObject = OHOS::Ace::Referenced::MakeRefPtr<JniWebFileChooserObject>();
-    OHOS::Ace::WebObjectEventManager::GetInstance().SetFileChooserObject(JWebFileChooserObject);
-    auto JWebGeolocationObject = OHOS::Ace::Referenced::MakeRefPtr<JniWebGeolocationObject>();
-    OHOS::Ace::WebObjectEventManager::GetInstance().SetGeolocationObject(JWebGeolocationObject);
-    auto JWebDownloadResponseObject = OHOS::Ace::Referenced::MakeRefPtr<JniWebDownloadResponseObject>();
-    OHOS::Ace::WebObjectEventManager::GetInstance().SetDownloadResponseObject(JWebDownloadResponseObject);
-    auto JWebHttpAuthRequestObject = OHOS::Ace::Referenced::MakeRefPtr<JniWebHttpAuthRequestObject>();
-    OHOS::Ace::WebObjectEventManager::GetInstance().SetHttpAuthRequestObject(JWebHttpAuthRequestObject);
-    auto JWebPermissionRequestObject = OHOS::Ace::Referenced::MakeRefPtr<JniWebPermissionRequestObject>();
-    OHOS::Ace::WebObjectEventManager::GetInstance().SetPermissionRequestObject(JWebPermissionRequestObject);
-    auto JWebCommonDialogObject = OHOS::Ace::Referenced::MakeRefPtr<JniWebCommonDialogObject>();
-    OHOS::Ace::WebObjectEventManager::GetInstance().SetCommonDialogObject(JWebCommonDialogObject);
-
-    static const JNINativeMethod methods[] = {
-        {
-            .name = "nativeOnObjectEvent",
-            .signature = "(Ljava/lang/String;Ljava/lang/String;Ljava/lang/Object;)V",
-            .fnPtr = reinterpret_cast<void*>(&NativeOnObjectEvent),
-        },
-        {
-            .name = "nativeOnObjectEventWithBoolReturn",
-            .signature = "(Ljava/lang/String;Ljava/lang/String;Ljava/lang/Object;)Z",
-            .fnPtr = reinterpret_cast<void*>(&NativeOnObjectEventWithBoolReturn),
-        },
-    };
-
-    if (!env) {
-        LOGE("JNIEnv is null when register FormAdapterJni jni!");
-        return false;
-    }
-
-    const jclass clazz = env->FindClass("ohos/ace/adapter/capability/web/AceWebBase");
-    if (clazz == nullptr) {
-        LOGE("Find AceWebBase class failed!");
-        return false;
-    }
-
-    auto res = env->RegisterNatives(clazz, methods, ArraySize(methods)) == 0;
-    env->DeleteLocalRef(clazz);
-    return res;
+return true;
 }
 
 void WebAdapterJni::NativeOnObjectEvent(JNIEnv* env, jobject clazz, jstring id, jstring param, jobject object)
 {
-    if (!env) {
-        LOGW("env is null");
-        return;
-    }
-    std::string eventId;
-    std::string eventParam;
-    auto idStr = env->GetStringUTFChars(id, nullptr);
-    if (idStr != nullptr) {
-        eventId = idStr;
-        env->ReleaseStringUTFChars(id, idStr);
-    }
-    auto paramStr = env->GetStringUTFChars(param, nullptr);
-    if (paramStr != nullptr) {
-        eventParam = paramStr;
-        env->ReleaseStringUTFChars(param, paramStr);
-    }
-    WebObjectEventManager::GetInstance().OnObjectEvent(eventId, eventParam, (void*)&object);
+
 }
 
 bool WebAdapterJni::NativeOnObjectEventWithBoolReturn(
     JNIEnv* env, jobject clazz, jstring id, jstring param, jobject object)
 {
-    if (!env) {
-        LOGW("env is null");
-        return false;
-    }
-    std::string eventId;
-    std::string eventParam;
-    auto idStr = env->GetStringUTFChars(id, nullptr);
-    if (idStr != nullptr) {
-        eventId = idStr;
-        env->ReleaseStringUTFChars(id, idStr);
-    }
-    auto paramStr = env->GetStringUTFChars(param, nullptr);
-    if (paramStr != nullptr) {
-        eventParam = paramStr;
-        env->ReleaseStringUTFChars(param, paramStr);
-    }
-    return WebObjectEventManager::GetInstance().OnObjectEventWithBoolReturn(eventId, eventParam, (void*)&object);
+return true;
 }
 } // namespace OHOS::Ace::Platform

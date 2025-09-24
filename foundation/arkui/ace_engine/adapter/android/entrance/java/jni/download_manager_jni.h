@@ -18,8 +18,6 @@
 
 #include <memory>
 
-#include "jni.h"
-
 #include "adapter/android/entrance/java/jni/jni_environment.h"
 
 namespace OHOS::Ace::Platform {

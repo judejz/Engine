@@ -1,0 +1,12 @@
+# Copyright 2013 The Chromium Authors. All rights reserved.
+# Use of this source code is governed by a BSD-style license that can be
+# found in the LICENSE file.
+
+# This header file defines the "sysroot" variable which is the absolute path
+# of the sysroot. If no sysroot applies, the variable will be an empty string.
+
+import("//build/build_plugins/config/ohos_keels/config.gni")
+
+sysroot = "/home/jiaojinzhu/command-line-tools/sdk/default/openharmony/native/sysroot"
+
+link_sysroot = sysroot

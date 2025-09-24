@@ -19,8 +19,6 @@
 #include <cstdint>
 #include <memory>
 
-#include "jni.h"
-
 #include "base/utils/macros.h"
 #include "base/utils/noncopyable.h"
 #include "base/utils/singleton.h"
