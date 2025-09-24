@@ -1,0 +1,206 @@
+# Copyright 2014 The Chromium Authors. All rights reserved.
+# Use of this source code is governed by a BSD-style license that can be
+# found in the LICENSE file.
+
+# This file contains common system config stuff for the AOSP build.
+
+# NOTE: Because Chrome OS builds may depend on targets built with the AOSP
+# toolchain, this GNI file may be read and processed from within Chrome OS
+# toolchains. Checking |is_android| here would therefore be too restrictive.
+
+if (is_ohos_keels) {
+  import("//build/misc/overrides/build.gni")
+  import("//build/build_plugins/config/ohos_keels/abi.gni")
+
+  # set Android and Java Env used to build Android Library.
+  ANDROID_HOME = getenv("ANDROID_HOME")
+  JAVA_HOME = getenv("JAVA_HOME") + "/bin"
+
+  # We are using a separate declare_args block for only this argument so that
+  # we can decide if we have to pull in definitions from the internal config
+  # early.
+  declare_args() {
+
+    # AOSP API level
+    ndk_api_level = 31
+  }
+
+  import("//build/build_plugins/config/ohos_keels/sdk.gni")
+  declare_args() {
+    # AOSP SDK release. Currently, only "o_mr1" is publicly supported.
+    aosp_sdk_release = default_aosp_sdk_release
+  }
+
+  default_aosp_ndk_version = "r26d"
+  default_aosp_ndk_major_version = 26
+
+  default_aosp_sdk_root = "/Users/jiaojinzhu/workspace/command-line-tools/sdk/default/openharmony"
+  default_aosp_sdk_version = 26
+  default_aosp_sdk_build_tools_version = "28.0.3"
+  default_aosp_sdk_tools_version_suffix = "-26.0.0-dev"
+  public_aosp_sdk = true
+
+  default_app_public_key_path =
+      "//build/proprietary/sign/huawei_apkkey_11v_testkey.x509.pem"
+  default_app_private_key_path = "huawei_apkkey_11v_testkey.pk8"
+
+  default_hapsigner = "//prebuilts/signcenter/hapsigntool/hapsigntoolv2.jar"
+  default_hap_signature_algorithm = "SHA256withECDSA"
+  default_hap_certificate_profile =
+      "//prebuilts/signcenter/hapsigntool/AppProvision.PROFILE"
+  default_hap_keystore_path = "//prebuilts/signcenter/key/OpenHarmony.p12"
+  default_hap_cert_path =
+      "//prebuilts/signcenter/certificates/OpenHarmonyApplication.pem"
+
+  assert(defined(default_aosp_sdk_root),
+         "SDK release " + aosp_sdk_release + " not recognized.")
+
+  declare_args() {
+    aosp_ndk_root = "/Users/jiaojinzhu/workspace/command-line-tools/sdk/default/openharmony"
+    aosp_ndk_version = default_aosp_ndk_version
+    aosp_ndk_major_version = default_aosp_ndk_major_version
+
+    aosp_sdk_root = default_aosp_sdk_root
+    aosp_sdk_version = default_aosp_sdk_version
+    aosp_sdk_build_tools_version = default_aosp_sdk_build_tools_version
+    aosp_sdk_tools_version_suffix = default_aosp_sdk_tools_version_suffix
+
+    # Libc++ library directory. Override to use a custom libc++ binary.
+    aosp_libcpp_lib_dir = ""
+
+    aosp_default_version_code = "1"
+    aosp_default_version_name = "Developer Build"
+
+    # The public/private key of app signer.
+    hmf_app_public_key_path = default_app_public_key_path
+    hmf_app_private_key_path = default_app_private_key_path
+    hmf_appsigner = "//vendor/huawei/signcenter/z_client/SignApkOnline.jar"
+
+    hmf_hap_private_key_path = "HOS Application Provision Release"
+    hmf_hap_certificate_profile =
+        "//vendor/huawei/signcenter/z_client/components/AppProvision.PROFILE"
+    hmf_hapsigner = "//vendor/huawei/signcenter/z_client/SignClient.jar"
+    hmf_hapsigner_component = "//vendor/huawei/signcenter/z_client/components"
+    hmf_hapsigner_compmentlist =
+        "//vendor/huawei/signcenter/z_client/components/componentlist.json"
+
+    # Java debug on AOSP. Having this on enables multidexing, and turning it
+    # off will enable proguard.
+    is_java_debug = is_debug
+
+    # Report Java assert failure on AOSP. Turning it on will report Java
+    # assert failure without crash.
+    report_java_assert = false
+
+    # Mark APKs as aosp:debuggable="true".
+    debuggable_apps = !is_official_build
+
+    # Set to false to disable the Errorprone compiler
+    use_errorprone_java_compiler = true
+
+    # EMMA filter string consisting of a list of inclusion/exclusion patterns
+    # separated with whitespace and/or comma. Only has effect if
+    # emma_coverage==true
+    emma_filter = ""
+
+    # Disables process isolation when building _incremental targets.
+    # Required for AOSP M+ due to SELinux policies (stronger sandboxing).
+    disable_incremental_isolated_processes = false
+
+    # Speeds up incremental compiles by compiling only changed files.
+    enable_incremental_javac = false
+
+    # Build incremental targets whenever possible.
+    incremental_app_by_default = false
+
+    update_aosp_aar_prebuilts = false
+    disable_aosp_lint = false
+
+    # Location of aapt2 binary used for app bundles. For now, a more recent version
+    # than the one distributed with the AOSP SDK is required.
+    aosp_sdk_tools_bundle_aapt2 = "//third_party/aosp_build_tools/aapt2/aapt2"
+
+    # Path to r8.jar. If specified, will be used instead of ProGuard for optimization.
+    experimental_r8_path = ""
+  }
+
+  # We need a second declare_args block to make sure we are using the overridden
+  # value of the arguments set above.
+  declare_args() {
+    if (defined(default_aosp_sdk_platform_version)) {
+      aosp_sdk_platform_version = default_aosp_sdk_platform_version
+    } else {
+      aosp_sdk_platform_version = aosp_sdk_version
+    }
+
+    # Speed up dexing using dx --incremental.
+    enable_incremental_dx = is_java_debug
+  }
+
+  # Neither of these should ever be used for release builds since they are
+  # somewhat experimental and dx --incremental is known to not produce
+  # byte-for-byte identical output.
+  assert(!(enable_incremental_dx && !is_java_debug))
+  assert(!(enable_incremental_javac && !is_java_debug))
+
+  # Path to where selected build variables are written to.
+  aosp_build_vars = "$root_build_dir/build_vars.txt"
+
+  # Host stuff -----------------------------------------------------------------
+
+  # Defines the name the AOSP build gives to the current host CPU
+  # architecture, which is different than the names GN uses.
+  if (host_cpu == "x64" || host_cpu == "arm64") {
+    aosp_host_arch = "x86_64"
+  } else if (host_cpu == "x86") {
+    aosp_host_arch = "x86"
+  } else {
+    assert(false, "Need AOSP toolchain support for your build CPU arch.")
+  }
+
+  # Defines the name the aosp build gives to the current host CPU
+  # architecture, which is different than the names GN uses.
+  if (host_os == "linux") {
+    aosp_host_os = "linux"
+  } else if (host_os == "mac") {
+    aosp_host_os = "darwin"
+  } else {
+    assert(false, "Need AOSP toolchain support for your build OS.")
+  }
+
+  # Toolchain root directory for each build. The actual binaries are inside
+  # a "bin" directory inside of these.
+  aosp_toolchain_root = "/Users/jiaojinzhu/workspace/command-line-tools/sdk/default/openharmony/native/llvm"
+
+  # This is only needed for the current GN toolchain, so we
+  # only need to define the current one, rather than one for every platform
+  # like the toolchain roots.
+  if (current_cpu == "x86") {
+    aosp_prebuilt_arch = "i686"
+    _binary_prefix = "i686-linux-android"
+  } else if (current_cpu == "arm") {
+    aosp_prebuilt_arch = "arm"
+    _binary_prefix = "arm-linux-androideabi"
+  } else if (current_cpu == "mipsel") {
+    aosp_prebuilt_arch = "mips"
+    _binary_prefix = "mipsel-linux-android"
+  } else if (current_cpu == "x86_64") {
+    aosp_prebuilt_arch = "x86_64"
+    _binary_prefix = "x86_64-linux-android"
+  } else if (current_cpu == "arm64") {
+    aosp_prebuilt_arch = "aarch64"
+    _binary_prefix = "aarch64-linux-android"
+  } else if (current_cpu == "mips64el") {
+    aosp_prebuilt_arch = "mips64"
+    _binary_prefix = "mips64el-linux-android"
+  } else {
+    assert(false, "Need aosp libgcc support for your target arch.")
+  }
+  print("aosp_toolchain_root ${aosp_toolchain_root}")
+  print("aosp_ndk_root ${aosp_ndk_root}")
+  print("jdk_path ${JAVA_HOME}")
+
+  aosp_tool_prefix = "/Users/jiaojinzhu/workspace/command-line-tools/sdk/default/openharmony/native/llvm/bin/llvm-"
+  aosp_readelf = "${aosp_tool_prefix}readelf"
+  aosp_objcopy = "${aosp_tool_prefix}objcopy"
+}
