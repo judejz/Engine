@@ -18,6 +18,7 @@ platforms = [
   "linux",
   "android",
   "ios",
+  "ohos_keels"
 ]
 
 declare_args() {

@@ -19,8 +19,6 @@
 #include <cstdint>
 #include <vector>
 
-#include "jni.h"
-
 #include "adapter/android/entrance/java/jni/jni_environment.h"
 #include "base/thread/task_executor.h"
 #include "core/common/platform_res_register.h"

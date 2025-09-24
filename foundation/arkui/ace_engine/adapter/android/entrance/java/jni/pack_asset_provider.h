@@ -16,12 +16,15 @@
 #ifndef FOUNDATION_ACE_ADAPTER_ANDROID_ENTRANCE_JAVA_JNI_PACK_ASSET_PROVIDER_H
 #define FOUNDATION_ACE_ADAPTER_ANDROID_ENTRANCE_JAVA_JNI_PACK_ASSET_PROVIDER_H
 
-#include <android/asset_manager_jni.h>
-#include <jni.h>
+//#include <android/asset_manager_jni.h>
+//#include <jni.h>
 
 #include "base/log/log.h"
 #include "core/common/asset_mapping.h"
 #include "jni_environment.h"
+
+using AAsset = void;
+using AAssetManager = void;
 
 namespace OHOS::Ace {
 class PackAssetProvider {
@@ -41,15 +44,15 @@ private:
         PackAssetMapping(AAsset* asset) : asset_(asset) {}
         ~PackAssetMapping() override
         {
-            AAsset_close(asset_);
+            //AAsset_close(asset_);
         }
         size_t GetSize() const override
         {
-            return AAsset_getLength(asset_);
+            return 0;
         }
         const uint8_t* GetAsset() const override
         {
-            return reinterpret_cast<const uint8_t*>(AAsset_getBuffer(asset_));
+            return nullptr;
         }
 
     private:

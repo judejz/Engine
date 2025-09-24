@@ -18,8 +18,6 @@
 
 #include <memory>
 
-#include "jni.h"
-
 namespace OHOS::Ace::Platform {
 
 class AceEnvJni {
