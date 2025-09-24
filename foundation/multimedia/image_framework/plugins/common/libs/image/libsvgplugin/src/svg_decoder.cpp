@@ -25,7 +25,7 @@
 #include "image_utils.h"
 #include "media_errors.h"
 #include "securec.h"
-#if !defined(IOS_PLATFORM) && !defined(ANDROID_PLATFORM)
+#if !defined(IOS_PLATFORM) && !defined(ANDROID_PLATFORM) && !defined(OHOS_KEELS_PLATFORM)
 #include "surface_buffer.h"
 #endif
 
@@ -55,7 +55,7 @@ static inline uint32_t Float2UInt32(float val)
 }
 
 // LCOV_EXCL_START
-#if !defined(_WIN32) && !defined(_APPLE) && !defined(ANDROID_PLATFORM) && !defined(IOS_PLATFORM)
+#if !defined(_WIN32) && !defined(_APPLE) && !defined(ANDROID_PLATFORM) && !defined(IOS_PLATFORM) && !defined(OHOS_KEELS_PLATFORM)
 bool AllocShareBufferInner(DecodeContext& context, uint64_t byteCount)
 {
     uint32_t id = context.pixelmapUniqueId_;
@@ -113,7 +113,7 @@ bool AllocShareBuffer(DecodeContext& context, uint64_t byteCount)
             static_cast<unsigned long long>(byteCount));
         return false;
     }
-#if !defined(_WIN32) && !defined(_APPLE) && !defined(ANDROID_PLATFORM) && !defined(IOS_PLATFORM)
+#if !defined(_WIN32) && !defined(_APPLE) && !defined(ANDROID_PLATFORM) && !defined(IOS_PLATFORM) && !defined(OHOS_KEELS_PLATFORM)
     return AllocShareBufferInner(context, byteCount);
 #else
     IMAGE_LOGE("[AllocShareBuffer] Not support Ashmem!");
@@ -130,7 +130,7 @@ bool AllocDmaBuffer(DecodeContext& context, uint64_t byteCount, SkSize& svgSize)
             static_cast<unsigned long long>(byteCount));
         return false;
     }
-#if !defined(_WIN32) && !defined(_APPLE) && !defined(ANDROID_PLATFORM) && !defined(IOS_PLATFORM)
+#if !defined(_WIN32) && !defined(_APPLE) && !defined(ANDROID_PLATFORM) && !defined(IOS_PLATFORM) && !defined(OHOS_KEELS_PLATFORM)
     sptr<SurfaceBuffer> sb = SurfaceBuffer::Create();
     BufferRequestConfig requestConfig = {
         .width = svgSize.width(),

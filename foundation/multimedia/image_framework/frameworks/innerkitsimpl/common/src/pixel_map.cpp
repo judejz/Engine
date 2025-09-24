@@ -51,7 +51,7 @@
 #include "purgeable_resource_manager.h"
 #endif
 
-#if !defined(_WIN32) && !defined(_APPLE) && !defined(IOS_PLATFORM) && !defined(ANDROID_PLATFORM)
+#if !defined(_WIN32) && !defined(_APPLE) && !defined(IOS_PLATFORM) && !defined(ANDROID_PLATFORM) && !defined(OHOS_KEELS_PLATFORM)
 #include <sys/mman.h>
 #include "ashmem.h"
 #include "buffer_handle_parcel.h"
@@ -154,7 +154,7 @@ void PixelMap::FreePixelMap() __attribute__((no_sanitize("cfi")))
             break;
         }
         case AllocatorType::DMA_ALLOC: {
-#if !defined(IOS_PLATFORM) && !defined(ANDROID_PLATFORM)
+#if !defined(IOS_PLATFORM) && !defined(ANDROID_PLATFORM) && !defined(OHOS_KEELS_PLATFORM)
             ImageUtils::SurfaceBuffer_Unreference(static_cast<SurfaceBuffer*>(context_));
             data_ = nullptr;
             context_ = nullptr;
@@ -170,7 +170,7 @@ void PixelMap::FreePixelMap() __attribute__((no_sanitize("cfi")))
 
 void PixelMap::ReleaseSharedMemory(void* addr, void* context, uint32_t size)
 {
-#if !defined(_WIN32) && !defined(_APPLE) && !defined(IOS_PLATFORM) && !defined(ANDROID_PLATFORM)
+#if !defined(_WIN32) && !defined(_APPLE) && !defined(IOS_PLATFORM) && !defined(ANDROID_PLATFORM) && !defined(OHOS_KEELS_PLATFORM)
     int* fd = static_cast<int*>(context);
     if (addr != nullptr) {
         ::munmap(addr, size);
@@ -379,7 +379,7 @@ static int AllocPixelMapMemory(
     }
 
     dstRowStride = dstImageInfo.size.width * ImageUtils::GetPixelBytes(dstImageInfo.pixelFormat);
-#if !defined(_WIN32) && !defined(_APPLE) && !defined(IOS_PLATFORM) && !defined(ANDROID_PLATFORM)
+#if !defined(_WIN32) && !defined(_APPLE) && !defined(IOS_PLATFORM) && !defined(ANDROID_PLATFORM) && !defined(OHOS_KEELS_PLATFORM)
     if (dstMemory->GetType() == AllocatorType::DMA_ALLOC) {
         SurfaceBuffer* sbBuffer = reinterpret_cast<SurfaceBuffer*>(dstMemory->extend.data);
         dstRowStride = sbBuffer->GetStride();
@@ -449,7 +449,7 @@ unique_ptr<PixelMap> PixelMap::Create(
 
 void PixelMap::ReleaseBuffer(AllocatorType allocatorType, int fd, uint64_t dataSize, void** buffer)
 {
-#if !defined(_WIN32) && !defined(_APPLE) && !defined(IOS_PLATFORM) && !defined(ANDROID_PLATFORM)
+#if !defined(_WIN32) && !defined(_APPLE) && !defined(IOS_PLATFORM) && !defined(ANDROID_PLATFORM) && !defined(OHOS_KEELS_PLATFORM)
     if (allocatorType == AllocatorType::SHARE_MEM_ALLOC) {
         if (buffer != nullptr && *buffer != nullptr) {
             ::munmap(*buffer, dataSize);
@@ -470,7 +470,7 @@ void PixelMap::ReleaseBuffer(AllocatorType allocatorType, int fd, uint64_t dataS
 
 void* PixelMap::AllocSharedMemory(const uint64_t bufferSize, int& fd, uint32_t uniqueId)
 {
-#if !defined(_WIN32) && !defined(_APPLE) && !defined(IOS_PLATFORM) && !defined(ANDROID_PLATFORM)
+#if !defined(_WIN32) && !defined(_APPLE) && !defined(IOS_PLATFORM) && !defined(ANDROID_PLATFORM) && !defined(OHOS_KEELS_PLATFORM)
     std::string name = "PixelMap RawData, uniqueId: " + std::to_string(getpid()) + '_' + std::to_string(uniqueId);
     fd = AshmemCreate(name.c_str(), bufferSize);
     if (fd < 0) {
@@ -563,7 +563,7 @@ unique_ptr<PixelMap> PixelMap::Create(const InitializationOptions& opts)
     // update alpha opaque
     UpdatePixelsAlpha(
         dstImageInfo.alphaType, dstImageInfo.pixelFormat, static_cast<uint8_t*>(dstPixels), *dstPixelMap.get());
-#if !defined(IOS_PLATFORM) && !defined(ANDROID_PLATFORM)
+#if !defined(IOS_PLATFORM) && !defined(ANDROID_PLATFORM) && !defined(OHOS_KEELS_PLATFORM)
     void* fdBuffer = new int32_t();
     *static_cast<int32_t*>(fdBuffer) = fd;
     dstPixelMap->SetPixelsAddr(dstPixels, fdBuffer, bufferSize, AllocatorType::SHARE_MEM_ALLOC, nullptr);
@@ -720,7 +720,7 @@ bool PixelMap::SourceCropAndConvert(PixelMap& source, const ImageInfo& srcImageI
         dstPixelMap.SetPixelsAddr(dstPixels, nullptr, bufferSize, AllocatorType::HEAP_ALLOC, nullptr);
         return true;
     }
-#if !defined(IOS_PLATFORM) && !defined(ANDROID_PLATFORM)
+#if !defined(IOS_PLATFORM) && !defined(ANDROID_PLATFORM) && !defined(OHOS_KEELS_PLATFORM)
     void* fdBuffer = new int32_t();
     *static_cast<int32_t*>(fdBuffer) = fd;
     dstPixelMap.SetPixelsAddr(dstPixels, fdBuffer, bufferSize, AllocatorType::SHARE_MEM_ALLOC, nullptr);
@@ -807,7 +807,7 @@ static void SetDstPixelMapInfo(
     if (sourceType == AllocatorType::SHARE_MEM_ALLOC || sourceType == AllocatorType::DMA_ALLOC) {
         dstPixelMap.SetPixelsAddr(dstPixels, memory->extend.data, memory->data.size, sourceType, nullptr);
         if (source.GetAllocatorType() == AllocatorType::DMA_ALLOC && source.IsHdr()) {
-#if !defined(_WIN32) && !defined(_APPLE) && !defined(IOS_PLATFORM) && !defined(ANDROID_PLATFORM)
+#if !defined(_WIN32) && !defined(_APPLE) && !defined(IOS_PLATFORM) && !defined(ANDROID_PLATFORM) && !defined(OHOS_KEELS_PLATFORM)
             sptr<SurfaceBuffer> sourceSurfaceBuffer(reinterpret_cast<SurfaceBuffer*>(source.GetFd()));
             sptr<SurfaceBuffer> dstSurfaceBuffer(reinterpret_cast<SurfaceBuffer*>(dstPixelMap.GetFd()));
             VpeUtils::CopySurfaceBufferInfo(sourceSurfaceBuffer, dstSurfaceBuffer);
@@ -971,7 +971,7 @@ uint32_t PixelMap::SetRowDataSizeForImageInfo(ImageInfo info)
     } else if (info.pixelFormat == PixelFormat::ASTC_8x8) {
         rowDataSize_ = pixelBytes_ * (((infoWidth + NUM_7) >> NUM_3) << NUM_3);
     } else {
-#if !defined(IOS_PLATFORM) && !defined(ANDROID_PLATFORM)
+#if !defined(IOS_PLATFORM) && !defined(ANDROID_PLATFORM) && !defined(OHOS_KEELS_PLATFORM)
         if (allocatorType_ == AllocatorType::DMA_ALLOC) {
             if (context_ == nullptr) {
                 IMAGE_LOGE("set imageInfo failed, context_ is null");
@@ -1038,7 +1038,7 @@ const uint8_t* PixelMap::GetPixel8(int32_t x, int32_t y)
             "get addr8 pixel position:(%{public}d, %{public}d) pixel bytes:%{public}d invalid.", x, y, pixelBytes_);
         return nullptr;
     }
-#if !defined(IOS_PLATFORM) && !defined(ANDROID_PLATFORM)
+#if !defined(IOS_PLATFORM) && !defined(ANDROID_PLATFORM) && !defined(OHOS_KEELS_PLATFORM)
     return (data_ + y * rowStride_ + x);
 #else
     return (data_ + y * rowDataSize_ + x);
@@ -1053,7 +1053,7 @@ const uint16_t* PixelMap::GetPixel16(int32_t x, int32_t y)
         return nullptr;
     }
     // convert uint8_t* to uint16_t*
-#if !defined(IOS_PLATFORM) && !defined(ANDROID_PLATFORM)
+#if !defined(IOS_PLATFORM) && !defined(ANDROID_PLATFORM) && !defined(OHOS_KEELS_PLATFORM)
     return reinterpret_cast<uint16_t*>(data_ + y * rowStride_ + (static_cast<uint32_t>(x) << RGB_565_SHIFT));
 #else
     return reinterpret_cast<uint16_t*>(data_ + y * rowDataSize_ + (static_cast<uint32_t>(x) << RGB_565_SHIFT));
@@ -1068,7 +1068,7 @@ const uint32_t* PixelMap::GetPixel32(int32_t x, int32_t y)
         return nullptr;
     }
     // convert uint8_t* to uint32_t*
-#if !defined(IOS_PLATFORM) && !defined(ANDROID_PLATFORM)
+#if !defined(IOS_PLATFORM) && !defined(ANDROID_PLATFORM) && !defined(OHOS_KEELS_PLATFORM)
     return reinterpret_cast<uint32_t*>(data_ + y * rowStride_ + (static_cast<uint32_t>(x) << ARGB_8888_SHIFT));
 #else
     return reinterpret_cast<uint32_t*>(data_ + y * rowDataSize_ + (static_cast<uint32_t>(x) << ARGB_8888_SHIFT));
@@ -1081,7 +1081,7 @@ const uint8_t* PixelMap::GetPixel(int32_t x, int32_t y)
         IMAGE_LOGE("input pixel position:(%{public}d, %{public}d) invalid.", x, y);
         return nullptr;
     }
-#if !defined(IOS_PLATFORM) && !defined(ANDROID_PLATFORM)
+#if !defined(IOS_PLATFORM) && !defined(ANDROID_PLATFORM) && !defined(OHOS_KEELS_PLATFORM)
     return (data_ + y * rowStride_ + (static_cast<uint32_t>(x) * pixelBytes_));
 #else
     return (data_ + y * rowDataSize_ + (static_cast<uint32_t>(x) * pixelBytes_));
@@ -1745,7 +1745,7 @@ void* PixelMap::GetFd() const
 
 void PixelMap::ReleaseMemory(AllocatorType allocType, void* addr, void* context, uint32_t size)
 {
-#if !defined(_WIN32) && !defined(_APPLE) && !defined(IOS_PLATFORM) && !defined(ANDROID_PLATFORM)
+#if !defined(_WIN32) && !defined(_APPLE) && !defined(IOS_PLATFORM) && !defined(ANDROID_PLATFORM) && !defined(OHOS_KEELS_PLATFORM)
     if (allocType == AllocatorType::SHARE_MEM_ALLOC) {
         if (context != nullptr) {
             int* fd = static_cast<int*>(context);
@@ -1781,7 +1781,7 @@ void PixelMap::ReleaseMemory(AllocatorType allocType, void* addr, void* context,
 // LCOV_EXCL_START
 bool PixelMap::WriteAshmemDataToParcel(Parcel& parcel, size_t size) const
 {
-#if !defined(_WIN32) && !defined(_APPLE) && !defined(IOS_PLATFORM) && !defined(ANDROID_PLATFORM)
+#if !defined(_WIN32) && !defined(_APPLE) && !defined(IOS_PLATFORM) && !defined(ANDROID_PLATFORM) && !defined(OHOS_KEELS_PLATFORM)
     const uint8_t* data = data_;
     uint32_t id = GetUniqueId();
     std::string name = "Parcel ImageData, uniqueId: " + std::to_string(getpid()) + '_' + std::to_string(id);
@@ -1878,7 +1878,7 @@ uint8_t* PixelMap::ReadHeapDataFromParcel(Parcel& parcel, int32_t bufferSize)
 uint8_t* PixelMap::ReadAshmemDataFromParcel(Parcel& parcel, int32_t bufferSize)
 {
     uint8_t* base = nullptr;
-#if !defined(_WIN32) && !defined(_APPLE) && !defined(IOS_PLATFORM) && !defined(ANDROID_PLATFORM)
+#if !defined(_WIN32) && !defined(_APPLE) && !defined(IOS_PLATFORM) && !defined(ANDROID_PLATFORM) && !defined(OHOS_KEELS_PLATFORM)
     int fd = ReadFileDescriptor(parcel);
     if (!CheckAshmemSize(fd, bufferSize)) {
         IMAGE_LOGE("ReadAshmemDataFromParcel check ashmem size failed, fd:[%{public}d].", fd);
@@ -1918,7 +1918,7 @@ uint8_t* PixelMap::ReadAshmemDataFromParcel(Parcel& parcel, int32_t bufferSize)
 
 uint8_t* PixelMap::ReadImageData(Parcel& parcel, int32_t bufferSize)
 {
-#if !defined(_WIN32) && !defined(_APPLE) && !defined(IOS_PLATFORM) && !defined(ANDROID_PLATFORM)
+#if !defined(_WIN32) && !defined(_APPLE) && !defined(IOS_PLATFORM) && !defined(ANDROID_PLATFORM) && !defined(OHOS_KEELS_PLATFORM)
     if (static_cast<unsigned int>(bufferSize) <= MIN_IMAGEDATA_SIZE) {
         return ReadHeapDataFromParcel(parcel, bufferSize);
     } else {
@@ -1931,7 +1931,7 @@ uint8_t* PixelMap::ReadImageData(Parcel& parcel, int32_t bufferSize)
 
 bool PixelMap::WriteFileDescriptor(Parcel& parcel, int fd)
 {
-#if !defined(IOS_PLATFORM) && !defined(ANDROID_PLATFORM)
+#if !defined(IOS_PLATFORM) && !defined(ANDROID_PLATFORM) && !defined(OHOS_KEELS_PLATFORM)
     if (fd < 0) {
         return false;
     }
@@ -1948,7 +1948,7 @@ bool PixelMap::WriteFileDescriptor(Parcel& parcel, int fd)
 
 int PixelMap::ReadFileDescriptor(Parcel& parcel)
 {
-#if !defined(IOS_PLATFORM) && !defined(ANDROID_PLATFORM)
+#if !defined(IOS_PLATFORM) && !defined(ANDROID_PLATFORM) && !defined(OHOS_KEELS_PLATFORM)
     sptr<IPCFileDescriptor> descriptor = parcel.ReadObject<IPCFileDescriptor>();
     if (descriptor == nullptr) {
         return -1;
@@ -2029,7 +2029,7 @@ bool PixelMap::WritePropertiesToParcel(Parcel& parcel) const
 
 bool PixelMap::WriteMemInfoToParcel(Parcel& parcel, const int32_t& bufferSize) const
 {
-#if !defined(_WIN32) && !defined(_APPLE) && !defined(IOS_PLATFORM) && !defined(ANDROID_PLATFORM)
+#if !defined(_WIN32) && !defined(_APPLE) && !defined(IOS_PLATFORM) && !defined(ANDROID_PLATFORM) && !defined(OHOS_KEELS_PLATFORM)
     if (allocatorType_ == AllocatorType::SHARE_MEM_ALLOC) {
         if (!parcel.WriteInt32(bufferSize)) {
             return false;
@@ -2362,7 +2362,7 @@ bool PixelMap::ReadPropertiesFromParcel(
     return true;
 }
 
-#if !defined(_WIN32) && !defined(_APPLE) && !defined(IOS_PLATFORM) && !defined(ANDROID_PLATFORM)
+#if !defined(_WIN32) && !defined(_APPLE) && !defined(IOS_PLATFORM) && !defined(ANDROID_PLATFORM) && !defined(OHOS_KEELS_PLATFORM)
 bool ReadDmaMemInfoFromParcel(Parcel& parcel, PixelMemInfo& pixelMemInfo)
 {
     sptr<SurfaceBuffer> surfaceBuffer = SurfaceBuffer::Create();
@@ -2386,7 +2386,7 @@ bool ReadDmaMemInfoFromParcel(Parcel& parcel, PixelMemInfo& pixelMemInfo)
 
 bool PixelMap::ReadMemInfoFromParcel(Parcel& parcel, PixelMemInfo& pixelMemInfo, PIXEL_MAP_ERR& error)
 {
-#if !defined(_WIN32) && !defined(_APPLE) && !defined(IOS_PLATFORM) && !defined(ANDROID_PLATFORM)
+#if !defined(_WIN32) && !defined(_APPLE) && !defined(IOS_PLATFORM) && !defined(ANDROID_PLATFORM) && !defined(OHOS_KEELS_PLATFORM)
     if (pixelMemInfo.allocatorType == AllocatorType::SHARE_MEM_ALLOC) {
         int fd = ReadFileDescriptor(parcel);
         if (!CheckAshmemSize(fd, pixelMemInfo.bufferSize, pixelMemInfo.isAstc)) {
@@ -3198,7 +3198,7 @@ static inline int FloatToInt(float a)
     return static_cast<int>(a + HALF);
 }
 
-#if !defined(_WIN32) && !defined(_APPLE) && !defined(IOS_PLATFORM) && !defined(ANDROID_PLATFORM)
+#if !defined(_WIN32) && !defined(_APPLE) && !defined(IOS_PLATFORM) && !defined(ANDROID_PLATFORM) && !defined(OHOS_KEELS_PLATFORM)
 static void GenSrcTransInfo(
     SkTransInfo& srcInfo, ImageInfo& imageInfo, PixelMap* pixelmap, sk_sp<SkColorSpace> colorSpace)
 {
@@ -3234,7 +3234,7 @@ static bool GendstTransInfo(SkTransInfo& srcInfo, SkTransInfo& dstInfo, SkMatrix
     }
     dstInfo.info = srcInfo.info.makeWH(width, height);
     PixelFormat format = ImageTypeConverter::ToPixelFormat(srcInfo.info.colorType());
-#if !defined(_WIN32) && !defined(_APPLE) && !defined(IOS_PLATFORM) && !defined(ANDROID_PLATFORM)
+#if !defined(_WIN32) && !defined(_APPLE) && !defined(IOS_PLATFORM) && !defined(ANDROID_PLATFORM) && !defined(OHOS_KEELS_PLATFORM)
     Size desiredSize = { dstInfo.info.width(), dstInfo.info.height() };
     MemoryData memoryData = { nullptr, dstInfo.info.computeMinByteSize(), "Trans ImageData", desiredSize, format };
 #else
@@ -3251,7 +3251,7 @@ static bool GendstTransInfo(SkTransInfo& srcInfo, SkTransInfo& dstInfo, SkMatrix
         memoryInfo.memory->Release();
         return false;
     }
-#if !defined(_WIN32) && !defined(_APPLE) && !defined(IOS_PLATFORM) && !defined(ANDROID_PLATFORM)
+#if !defined(_WIN32) && !defined(_APPLE) && !defined(IOS_PLATFORM) && !defined(ANDROID_PLATFORM) && !defined(OHOS_KEELS_PLATFORM)
     uint64_t rowStride = dstInfo.info.minRowBytes();
     if (memoryInfo.allocType == AllocatorType::DMA_ALLOC) {
         if (memoryInfo.memory->extend.data == nullptr) {
@@ -3314,7 +3314,7 @@ bool PixelMap::DoTranslation(TransInfos& infos, const AntiAliasingOption& option
     // We dont know how custom alloc memory
     dstMemory.allocType = (allocatorType_ == AllocatorType::CUSTOM_ALLOC) ? AllocatorType::DEFAULT : allocatorType_;
     SkTransInfo src;
-#if !defined(_WIN32) && !defined(_APPLE) && !defined(IOS_PLATFORM) && !defined(ANDROID_PLATFORM)
+#if !defined(_WIN32) && !defined(_APPLE) && !defined(IOS_PLATFORM) && !defined(ANDROID_PLATFORM) && !defined(OHOS_KEELS_PLATFORM)
     GenSrcTransInfo(src, imageInfo, this, ToSkColorSpace(this));
 #else
     GenSrcTransInfo(src, imageInfo, data_, ToSkColorSpace(this));
@@ -3343,7 +3343,7 @@ bool PixelMap::DoTranslation(TransInfos& infos, const AntiAliasingOption& option
     DrawImage(infos.matrix.rectStaysRect(), option, canvas, skimage);
     ToImageInfo(imageInfo, dst.info);
     auto m = dstMemory.memory.get();
-#if !defined(_WIN32) && !defined(_APPLE) && !defined(IOS_PLATFORM) && !defined(ANDROID_PLATFORM)
+#if !defined(_WIN32) && !defined(_APPLE) && !defined(IOS_PLATFORM) && !defined(ANDROID_PLATFORM) && !defined(OHOS_KEELS_PLATFORM)
     if (allocatorType_ == AllocatorType::DMA_ALLOC && IsHdr()) {
         sptr<SurfaceBuffer> sourceSurfaceBuffer(reinterpret_cast<SurfaceBuffer*>(GetFd()));
         sptr<SurfaceBuffer> dstSurfaceBuffer(reinterpret_cast<SurfaceBuffer*>(m->extend.data));
@@ -3436,7 +3436,7 @@ uint32_t PixelMap::crop(const Rect& rect)
     GetImageInfo(imageInfo);
 
     SkTransInfo src;
-#if !defined(_WIN32) && !defined(_APPLE) && !defined(IOS_PLATFORM) && !defined(ANDROID_PLATFORM)
+#if !defined(_WIN32) && !defined(_APPLE) && !defined(IOS_PLATFORM) && !defined(ANDROID_PLATFORM) && !defined(OHOS_KEELS_PLATFORM)
     GenSrcTransInfo(src, imageInfo, this, ToSkColorSpace(this));
 #else
     GenSrcTransInfo(src, imageInfo, data_, ToSkColorSpace(this));
@@ -3461,7 +3461,7 @@ uint32_t PixelMap::crop(const Rect& rect)
         return ERR_IMAGE_CROP;
     }
     uint64_t rowStride = dst.info.minRowBytes();
-#if !defined(IOS_PLATFORM) && !defined(ANDROID_PLATFORM)
+#if !defined(IOS_PLATFORM) && !defined(ANDROID_PLATFORM) && !defined(OHOS_KEELS_PLATFORM)
     if (allocatorType_ == AllocatorType::DMA_ALLOC) {
         if (m->extend.data == nullptr) {
             IMAGE_LOGE("GendstTransInfo get surfacebuffer failed");
@@ -3481,7 +3481,7 @@ uint32_t PixelMap::crop(const Rect& rect)
     return SUCCESS;
 }
 
-#if !defined(_WIN32) && !defined(_APPLE) && !defined(IOS_PLATFORM) && !defined(ANDROID_PLATFORM)
+#if !defined(_WIN32) && !defined(_APPLE) && !defined(IOS_PLATFORM) && !defined(ANDROID_PLATFORM) && !defined(OHOS_KEELS_PLATFORM)
 static bool DecomposeImage(sptr<SurfaceBuffer>& hdr, sptr<SurfaceBuffer>& sdr, bool isSRGB = false)
 {
     ImageTrace imageTrace("PixelMap decomposeImage");
@@ -3524,7 +3524,7 @@ uint32_t PixelMap::ToSdr()
 
 uint32_t PixelMap::ToSdr(PixelFormat format, bool toSRGB)
 {
-#if defined(_WIN32) || defined(_APPLE) || defined(IOS_PLATFORM) || defined(ANDROID_PLATFORM)
+#if defined(_WIN32) || defined(_APPLE) || defined(ANDROID_PLATFORM) || defined(IOS_PLATFORM) || defined(OHOS_KEELS_PLATFORM)
     IMAGE_LOGI("tosdr is not supported");
     return ERR_MEDIA_INVALID_OPERATION;
 #else
@@ -3607,7 +3607,7 @@ uint32_t PixelMap::ApplyColorSpace(const OHOS::ColorManager::ColorSpace& grColor
     src.info = ToSkImageInfo(imageInfo, ToSkColorSpace(this));
     uint64_t rowStride = src.info.minRowBytes();
     uint8_t* srcData = data_;
-#if !defined(_WIN32) && !defined(_APPLE) && !defined(IOS_PLATFORM) && !defined(ANDROID_PLATFORM)
+#if !defined(_WIN32) && !defined(_APPLE) && !defined(IOS_PLATFORM) && !defined(ANDROID_PLATFORM) && !defined(OHOS_KEELS_PLATFORM)
     if (GetAllocatorType() == AllocatorType::DMA_ALLOC && GetFd() != nullptr) {
         SurfaceBuffer* sbBuffer = reinterpret_cast<SurfaceBuffer*>(GetFd());
         rowStride = static_cast<uint64_t>(sbBuffer->GetStride());

@@ -34,7 +34,7 @@ ohos_source_set("ace_resource") {
     "shared_image_manager.cpp",
   ]
   if (current_os == "mac" || current_os == "mingw" || current_os == "ios" ||
-      current_os == "linux" || current_os == "android") {
+      current_os == "linux" || current_os == "android" || current_os == "ohos_keels") {
     deps += [ ":binary_resource_mac_and_windows" ]
     sources += [ "internal_resource_previewer.cpp" ]
   } else {

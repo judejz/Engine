@@ -84,6 +84,22 @@ config("pixelconvertadapter_public_config") {
       "//third_party/bounds_checking_function/include",
       "$image_subsystem/mock/native/include/log",
     ]
+  } else if (use_clang_ohos_keels) {
+    include_dirs += [
+      "//utils/c_utils/base/include",
+      "//foundation/communication/ipc/utils/include",
+      "//utils/hiviewdfx/hilog/interfaces/native/innerkits/include",
+      "$skia_root/skia/include/encode",
+      "$skia_root/skia",
+      "$skia_root/skia/src/ports/skia_ohos",
+      "$skia_root/skia/src/ports",
+      "$skia_root/skia/src/images",
+      "//third_party/expat/lib",
+      "$skia_root/skia/include/private",
+      "$skia_root/skia/third_party/externals/freetype/include/freetype",
+      "//third_party/bounds_checking_function/include",
+      "$image_subsystem/mock/native/include/log",
+    ]
   }
 }
 
@@ -106,7 +122,7 @@ if (use_clang_ios) {
   }
 } else {
   ohos_shared_library("pixelconvertadapter") {
-    if (!use_clang_android) {
+    if (!use_clang_android && !use_clang_ohos_keels) {
       branch_protector_ret = "pac_ret"
       sanitize = {
         cfi = true
@@ -133,7 +149,15 @@ if (use_clang_ios) {
         "//foundation/multimedia/image_framework/mock/native:log_mock_static",
       ]
       deps += skia_platform
-    } else if (use_clang_android) {
+    } else if (use_clang_android || use_clang_ohos_keels) {
+      deps = [
+        "../utils:image_utils",
+        "//foundation/graphic/graphic_2d/utils/color_manager:color_manager",
+        "//foundation/multimedia/image_framework/mock/native:log_mock_static",
+      ]
+
+      libs = [ "nativewindow" ]
+    } else if (use_clang_ohos_keels) {
       deps = [
         "../utils:image_utils",
         "//foundation/graphic/graphic_2d/utils/color_manager:color_manager",
@@ -199,7 +223,14 @@ ohos_static_library("pixelconvertadapter_static") {
     deps += skia_platform
 
     libs = [ "nativewindow" ]
-  } else {
+  } else if (use_clang_ohos_keels) {
+    deps = [
+      "../utils:image_utils_static",
+      "//foundation/graphic/graphic_2d/utils/color_manager:color_manager",
+      "//foundation/multimedia/image_framework/mock/native:log_mock_static",
+    ]
+    deps += skia_platform
+  }  else {
     deps = [
       "../utils:image_utils",
       "//foundation/multimedia/image_framework/mock/native:log_mock_static",

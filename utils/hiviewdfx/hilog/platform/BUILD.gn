@@ -28,6 +28,8 @@ template("libhilog_platform_source") {
       defines += [ "ANDROID_PLATFORM" ]
     } else if (target_os == "ios") {
       defines += [ "IOS_PLATFORM" ]
+    } else if (target_os == "ohos_keels") {
+      defines += [ "OHOS_KEELS_PLATFORM" ]
     }
     sources = [
       "hilog.cpp",

@@ -15,7 +15,7 @@ import("//build/ohos.gni")
 import("//foundation/multimedia/image_framework/ide/image_decode_config.gni")
 
 ohos_shared_library("gifplugin") {
-  if (!use_clang_android && !use_clang_ios) {
+  if (!use_clang_android && !use_clang_ios && !use_clang_ohos_keels) {
     sanitize = {
       cfi = true
       cfi_cross_dso = true

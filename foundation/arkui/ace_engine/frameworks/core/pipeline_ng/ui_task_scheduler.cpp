@@ -124,7 +124,7 @@ void UITaskScheduler::FlushLayoutTask(bool forceUseMainThread)
 {
     CHECK_RUN_ON(UI);
     ACE_FUNCTION_TRACE();
-    if (dirtyLayoutNodes_.empty()) {
+    if (dirtyLayoutNodes_.empty() && syncGeometryNodeTasks_.empty()) {
         return;
     }
 #ifdef FFRT_EXISTS

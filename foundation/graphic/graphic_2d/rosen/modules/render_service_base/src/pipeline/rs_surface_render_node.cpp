@@ -1157,7 +1157,7 @@ void RSSurfaceRenderNode::NotifyUIBufferAvailable()
 
 bool RSSurfaceRenderNode::IsNotifyRTBufferAvailable() const
 {
-#if defined(ROSEN_ANDROID) || defined(ROSEN_IOS)
+#if defined(ROSEN_ANDROID) || defined(ROSEN_IOS) || defined(ROSEN_OHOS_KEELS)
     return true;
 #else
     return isNotifyRTBufferAvailable_;
@@ -1166,7 +1166,7 @@ bool RSSurfaceRenderNode::IsNotifyRTBufferAvailable() const
 
 bool RSSurfaceRenderNode::IsNotifyRTBufferAvailablePre() const
 {
-#if defined(ROSEN_ANDROID) || defined(ROSEN_IOS)
+#if defined(ROSEN_ANDROID) || defined(ROSEN_IOS) || defined(ROSEN_OHOS_KEELS)
     return true;
 #else
     return isNotifyRTBufferAvailablePre_;
