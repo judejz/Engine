@@ -14,7 +14,6 @@
  */
 
 #include "adapter/android/entrance/java/jni/ace_env_jni.h"
-#include <jni.h>
 
 #include "jni_environment.h"
 
@@ -24,35 +23,6 @@
 namespace OHOS::Ace::Platform {
 bool AceEnvJni::SetThreadInfo(int32_t threadId)
 {
-    if (threadId < 0) {
-        return false;
-    }
-    auto jniEnv = JniEnvironment::GetInstance().GetJniEnv();
-    CHECK_NULL_RETURN(jniEnv, false);
-
-    const jclass clazz = jniEnv->FindClass("ohos/ace/runtime/AceVipThreadUtility");
-    if (!clazz || jniEnv->ExceptionCheck()) {
-        LOGI("no thread uility, clear exception.");
-        jniEnv->ExceptionDescribe();
-        jniEnv->ExceptionClear();
-        return false;
-    }
-
-    jmethodID setInfoMethod = jniEnv->GetStaticMethodID(clazz, "setHmThreadToRtg", "(II)Z");
-    if (!setInfoMethod || jniEnv->ExceptionCheck()) {
-        jniEnv->ExceptionDescribe();
-        jniEnv->ExceptionClear();
-        return false;
-    }
-
-    jboolean ret = jniEnv->CallStaticBooleanMethod(clazz, setInfoMethod, static_cast<jint>(threadId), 0);
-    jniEnv->DeleteLocalRef(clazz);
-    if (jniEnv->ExceptionCheck()) {
-        LOGE("CallMethod has expection!");
-        jniEnv->ExceptionDescribe();
-        jniEnv->ExceptionClear();
-        return false;
-    }
-    return ret;
+    return true;
 }
 } // namespace OHOS::Ace::Platform

@@ -311,11 +311,11 @@ ErrCode AbilityDelegator::StartAbility(const AAFwk::Want& want)
         return AAFwk::ERR_IMPLICIT_START_ABILITY_FAIL;
     }
 
-#ifdef ANDROID_PLATFORM
+//#ifdef ANDROID_PLATFORM
     return AbilityRuntime::Platform::ApplicationContextAdapter::GetInstance()->StartAbility(want);
-#else
-    return AbilityRuntime::Platform::AbilityContextAdapter::GetInstance()->StartAbility("", want);
-#endif
+//#else
+//    return AbilityRuntime::Platform::AbilityContextAdapter::GetInstance()->StartAbility("", want);
+//#endif
 }
 
 bool AbilityDelegator::DoAbilityForeground(const std::string& fullName)

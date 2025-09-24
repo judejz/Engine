@@ -19,7 +19,7 @@
 #include <memory>
 #include <string>
 
-#include "jni.h"
+#include "jni_environment.h"
 #include "window_option.h"
 
 #include "base/utils/noncopyable.h"
