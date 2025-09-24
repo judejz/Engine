@@ -509,6 +509,10 @@ if (is_standard_system) {
         _default_toolchain = "//build/build_plugins/toolchain/ios:ios_clang_arm64_sim"
       }
     }
+  } else if (target_os == "ohos_keels") {
+    assert(host_os == "linux" || host_os == "mac",
+           "OHOS Keels builds are only supported on Linux and Mac hosts.")
+    _default_toolchain = "//build/build_plugins/toolchain/ohos_keels:aosp_clang_$target_cpu"
   } else {
     assert(false, "Unsupported target_os: $target_os")
   }
@@ -551,6 +555,7 @@ if (current_os == "win" || current_os == "winuwp") {
   is_mingw = false
   is_android = false
   is_ios = false
+  is_ohos_keels = false
 } else if (current_os == "mac") {
   is_aix = false
   is_ohos = false
@@ -563,6 +568,7 @@ if (current_os == "win" || current_os == "winuwp") {
   is_mingw = false
   is_android = false
   is_ios = false
+  is_ohos_keels = false
 } else if (current_os == "ohos") {
   is_aix = false
   is_ohos = true
@@ -575,6 +581,7 @@ if (current_os == "win" || current_os == "winuwp") {
   is_mingw = false
   is_android = false
   is_ios = false
+  is_ohos_keels = false
 } else if (current_os == "linux") {
   is_aix = false
   is_ohos = false
@@ -587,6 +594,7 @@ if (current_os == "win" || current_os == "winuwp") {
   is_mingw = false
   is_android = false
   is_ios = false
+  is_ohos_keels = false
 } else if (current_os == "mingw") {
   is_aix = false
   is_ohos = false
@@ -599,6 +607,7 @@ if (current_os == "win" || current_os == "winuwp") {
   is_mingw = true
   is_android = false
   is_ios = false
+  is_ohos_keels = false
 } else if (current_os == "android") {
   is_aix = false
   is_ohos = false
@@ -611,6 +620,7 @@ if (current_os == "win" || current_os == "winuwp") {
   is_mingw = false
   is_android = true
   is_ios = false
+  is_ohos_keels = false
 } else if (current_os == "ios") {
   is_aix = false
   is_ohos = false
@@ -623,6 +633,20 @@ if (current_os == "win" || current_os == "winuwp") {
   is_mingw = false
   is_android = false
   is_ios = true
+  is_ohos_keels = false
+} else if (current_os == "ohos_keels") {
+  is_aix = false
+  is_ohos = false
+  is_chromeos = false
+  is_linux = false
+  is_mac = false
+  is_nacl = false
+  is_posix = true
+  is_win = false
+  is_mingw = false
+  is_android = false
+  is_ios = false
+  is_ohos_keels = true
 }
 
 # =============================================================================

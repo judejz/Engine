@@ -89,6 +89,9 @@ ohos_shared_library("ace_ndk") {
   } else if (target_os == "android") {
     sources += [ "$ace_root/adapter/android/osal/log_wrapper.cpp" ]
     libs = [ "log" ]
+  } else if (target_os == "ohos_keels") {
+    sources += [ "$ace_root/adapter/ohos_keels/osal/log_wrapper.cpp" ]
+    libs = [ "log" ]
   }
 
   subsystem_name = ace_engine_subsystem

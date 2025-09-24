@@ -134,7 +134,7 @@ if (graphic_2d_feature_parallel_upload_enable &&
   rs_enable_parallel_upload = false
 }
 
-if (graphic_2d_feature_rs_enable_eglimage || current_os == "android") {
+if (graphic_2d_feature_rs_enable_eglimage || current_os == "android" || current_os == "ohos_keels") {
   gpu_defines += [
     "RS_ENABLE_EGLIMAGE",
     "RS_ENABLE_EGLQUERYSURFACE",
