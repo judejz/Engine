@@ -65,6 +65,10 @@ template("display_manager") {
     } else if (current_os == "ios") {
       defines += [ "IOS_PLATFORM" ]
       include_dirs += [ "//foundation/arkui/ace_engine/adapter/ios/entrance" ]
+    } else if (current_os == "ohos_keels") {
+      include_dirs +=
+          [ "//foundation/arkui/ace_engine/adapter/ohos_keels/entrance/java/jni" ]
+      deps += [ "//utils/c_utils/base:utilsbase" ]
     }
   }
 }

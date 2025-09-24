@@ -35,7 +35,11 @@ std::atomic<int32_t> recentForegroundId_(DEFAULT_ID);
 
 int32_t ContainerScope::CurrentId()
 {
+#ifdef OHOS_KEELS_PLATFORM
+    return 1;
+#else
     return currentId_;
+#endif
 }
 
 int32_t ContainerScope::DefaultId()

@@ -116,7 +116,7 @@ RSSurfaceNode::SharedPtr RSSurfaceNode::Create(
         command = std::make_unique<RSSurfaceNodeSetCallbackForRenderThreadRefresh>(node->GetId(), true);
         transactionProxy->AddCommand(command, isWindow);
         node->SetFrameGravity(Gravity::RESIZE);
-#if defined(USE_SURFACE_TEXTURE) && defined(ROSEN_ANDROID)
+#if defined(USE_SURFACE_TEXTURE) && (defined(ROSEN_ANDROID) || defined(ROSEN_OHOS_KEELS))
         if (type == RSSurfaceNodeType::SURFACE_TEXTURE_NODE) {
             RSSurfaceExtConfig config = {
                 .type = RSSurfaceExtType::SURFACE_TEXTURE,
