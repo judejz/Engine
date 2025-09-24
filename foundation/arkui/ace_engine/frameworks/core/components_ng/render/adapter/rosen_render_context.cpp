@@ -85,7 +85,7 @@
 #include "core/components_ng/render/adapter/pixelmap_image.h"
 #include "core/components_ng/render/adapter/rosen_modifier_adapter.h"
 #include "core/components_ng/render/adapter/rosen_transition_effect.h"
-#if defined(ANDROID_PLATFORM) || defined(IOS_PLATFORM)
+#if defined(IOS_PLATFORM) || defined(ANDROID_PLATFORM) || defined(OHOS_KEELS_PLATFORM)
 #include "render_service_client/core/pipeline/rs_render_thread.h"
 #endif
 #ifndef USE_ROSEN_DRAWING
@@ -412,7 +412,7 @@ void RosenRenderContext::SetTransitionPivot(const SizeF& frameSize, bool transit
 
 void RosenRenderContext::SetSurfaceChangedCallBack(const std::function<void(float, float, float, float)>& callback)
 {
-#if defined(ANDROID_PLATFORM) || defined(IOS_PLATFORM)
+#if defined(IOS_PLATFORM) || defined(ANDROID_PLATFORM) || defined(OHOS_KEELS_PLATFORM)
     if (rsNode_) {
         RSRenderThread::Instance().AddSurfaceChangedCallBack(rsNode_->GetId(), callback);
     }
@@ -421,7 +421,7 @@ void RosenRenderContext::SetSurfaceChangedCallBack(const std::function<void(floa
 
 void RosenRenderContext::RemoveSurfaceChangedCallBack()
 {
-#if defined(ANDROID_PLATFORM) || defined(IOS_PLATFORM)
+#if defined(IOS_PLATFORM) || defined(ANDROID_PLATFORM) || defined(OHOS_KEELS_PLATFORM)
     if (rsNode_) {
         RSRenderThread::Instance().RemoveSurfaceChangedCallBack(rsNode_->GetId());
     }

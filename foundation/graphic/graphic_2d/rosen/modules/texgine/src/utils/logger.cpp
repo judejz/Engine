@@ -33,7 +33,7 @@
 #include <stdlib.h>
 #include <sys/syscall.h>
 #define GET_TID() syscall(SYS_thread_selfid)
-#elif defined(BUILD_SDK_ANDROID)
+#elif defined(BUILD_SDK_ANDROID) || defined(BUILD_SDK_OHOS_KEELS)
 #define GET_TID() gettid()
 #else
 #ifdef __gnu_linux__

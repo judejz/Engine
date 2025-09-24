@@ -16,6 +16,8 @@
 #ifndef OHOS_ABILITY_RUNTIME_DYNAMIC_LOADER_H
 #define OHOS_ABILITY_RUNTIME_DYNAMIC_LOADER_H
 
+#undef __OHOS__
+
 #ifdef __OHOS__
 #include <dlfcn.h>
 #endif

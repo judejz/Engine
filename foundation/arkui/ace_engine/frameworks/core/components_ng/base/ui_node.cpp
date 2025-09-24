@@ -32,6 +32,13 @@
 #include "core/pipeline/base/element_register.h"
 #include "core/pipeline_ng/pipeline_context.h"
 
+#include "utils/hiviewdfx/hilog/interfaces/native/kits/include/hilog/log.h"
+
+extern "C" {
+int OH_LOG_Print(LogType type, LogLevel level, unsigned int domain, const char *tag, const char *fmt, ...)
+    __attribute__((__format__(os_log, 5, 6)));
+}
+
 namespace OHOS::Ace::NG {
 
 thread_local int64_t currentAccessibilityId_ = 0;
@@ -109,6 +116,28 @@ void UINode::DetachContext(bool recursive)
             child->DetachContext(recursive);
         }
     }
+}
+
+void UINode::AddChild2(
+    const RefPtr<UINode>& child, int32_t slot, bool silently, bool addDefaultTransition, bool addModalUiextension)
+{
+    CHECK_NULL_VOID(child);
+    if (!addModalUiextension && modalUiextensionCount_ > 0) {
+        LOGW("Current Node(id: %{public}d) is prohibited add child(tag %{public}s, id: %{public}d), "
+             "Current modalUiextension count is : %{public}d",
+            GetId(), child->GetTag().c_str(), child->GetId(), modalUiextensionCount_);
+        return;
+    }
+
+    if (HasChild(child)) {
+        return;
+    }
+
+    // remove from disappearing children
+    RemoveDisappearingChild(child);
+    auto it = children_.begin();
+    std::advance(it, slot);
+    DoAddChild(it, child, silently, addDefaultTransition);
 }
 
 void UINode::AddChild(
@@ -448,13 +477,11 @@ void UINode::DoAddChild(
             child->SetAccessibilityVirtualNodeParent(parentVirtualNode);
         }
     }
-
     child->SetParent(Claim(this));
     child->SetDepth(GetDepth() + 1);
     if (nodeStatus_ != NodeStatus::NORMAL_NODE) {
         child->UpdateNodeStatus(nodeStatus_);
     }
-
     if (!silently && onMainTree_) {
         child->AttachToMainTree(!addDefaultTransition, context_);
     }
