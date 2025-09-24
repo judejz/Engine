@@ -18,6 +18,8 @@
 #include "ability_context_adapter.h"
 #include "hilog.h"
 
+void OhosPrintLog(const char* msg);
+
 namespace OHOS {
 namespace AbilityRuntime {
 namespace Platform {
@@ -101,6 +103,7 @@ void AbilityContextImpl::SetAbilityInfo(const std::shared_ptr<AppExecFwk::Abilit
 
 std::shared_ptr<AppExecFwk::AbilityInfo> AbilityContextImpl::GetAbilityInfo() const
 {
+    OhosPrintLog("AbilityContextImpl::GetAbilityInfo");
     auto platformBundleName = Platform::AbilityContextAdapter::GetInstance()->GetPlatformBundleName();
     if (!platformBundleName.empty() && abilityInfo_ != nullptr) {
         abilityInfo_->bundleName = platformBundleName;

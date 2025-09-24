@@ -40,6 +40,8 @@
 #include "SkOverdrawCanvas.h"
 #include "include/utils/SkNoDrawCanvas.h"
 
+void OhosPrintLog(const char *msg);
+
 namespace OHOS {
 namespace Rosen {
 namespace Drawing {
@@ -826,6 +828,7 @@ void SkiaCanvas::DrawSVGDOM(const sk_sp<SkSVGDOM>& svgDom)
 
 void SkiaCanvas::DrawTextBlob(const TextBlob* blob, const scalar x, const scalar y, const Paint& paint)
 {
+    OhosPrintLog("SkiaCanvas::DrawTextBlob");
     if (!skCanvas_) {
         LOGD("skCanvas_ is null, return on line %{public}d", __LINE__);
         return;

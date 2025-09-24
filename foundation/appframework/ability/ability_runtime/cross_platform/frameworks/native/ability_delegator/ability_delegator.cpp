@@ -350,11 +350,11 @@ bool AbilityDelegator::DoAbilityBackground(const std::string& fullName)
 
 void AbilityDelegator::Print(const std::string& msg)
 {
-#ifdef ANDROID_PLATFORM
+//#ifdef ANDROID_PLATFORM
     AbilityRuntime::Platform::ApplicationContextAdapter::GetInstance()->Print(msg);
-#else
-    AbilityRuntime::Platform::AbilityContextAdapter::GetInstance()->print(msg);
-#endif
+//#else
+//    AbilityRuntime::Platform::AbilityContextAdapter::GetInstance()->print(msg);
+//#endif
     return;
 }
 

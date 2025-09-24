@@ -16,6 +16,8 @@
 #ifndef RENDER_SERVICE_CLIENT_CORE_MODIFIER_RS_EXTENDED_MODIFIER_H
 #define RENDER_SERVICE_CLIENT_CORE_MODIFIER_RS_EXTENDED_MODIFIER_H
 
+#include <cstdint>
+#include <string>
 #include "command/rs_node_command.h"
 #include "common/rs_common_def.h"
 #include "common/rs_macros.h"
@@ -23,6 +25,8 @@
 #include "pipeline/rs_draw_cmd_list.h"
 #include "transaction/rs_transaction_proxy.h"
 #include "ui/rs_canvas_node.h"
+
+void OhosPrintLog(const char *msg);
 
 namespace OHOS {
 namespace Rosen {
@@ -94,6 +98,7 @@ protected:
         if (transactionProxy != nullptr) {
             transactionProxy->AddCommand(command, node->IsRenderServiceNode());
         }
+        OhosPrintLog(("RSExtendedModifier::UpdateToRender RSUpdatePropertyDrawCmdList drawCmdList="+std::to_string(reinterpret_cast<int64_t>(drawCmdList.get()))).c_str());
     }
 
 private:

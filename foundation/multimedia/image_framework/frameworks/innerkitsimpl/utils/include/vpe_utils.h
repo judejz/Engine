@@ -18,7 +18,7 @@
 
 #include <mutex>
 
-#if !defined(IOS_PLATFORM) && !defined(ANDROID_PLATFORM)
+#if !defined(IOS_PLATFORM) && !defined(ANDROID_PLATFORM) && !defined(OHOS_KEELS_PLATFORM)
 #include "v1_0/cm_color_space.h"
 #include "v1_0/hdr_static_metadata.h"
 #include "surface_buffer.h"
@@ -31,7 +31,7 @@ namespace Media {
 constexpr int32_t VPE_ERROR_FAILED = -1;
 constexpr int32_t VPE_ERROR_OK = 0;
 
-#if !defined(IOS_PLATFORM) && !defined(ANDROID_PLATFORM)
+#if !defined(IOS_PLATFORM) && !defined(ANDROID_PLATFORM) && !defined(OHOS_KEELS_PLATFORM)
 struct VpeSurfaceBuffers {
     sptr<SurfaceBuffer> sdr;
     sptr<SurfaceBuffer> gainmap;

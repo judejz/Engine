@@ -14,6 +14,7 @@
  */
 
 #include "core/components_ng/pattern/text/text_content_modifier.h"
+#include <string>
 
 #include "base/log/ace_trace.h"
 #include "base/utils/utils.h"
@@ -25,6 +26,8 @@
 #include "core/components_v2/inspector/utils.h"
 #include "core/pipeline_ng/pipeline_context.h"
 #include "frameworks/core/components_ng/render/adapter/pixelmap_image.h"
+
+void OhosPrintLog(const char *msg);
 
 namespace OHOS::Ace::NG {
 namespace {
@@ -119,6 +122,8 @@ void TextContentModifier::SetDefaultFontSize(const TextStyle& textStyle)
 {
     float fontSizeValue =
         textStyle.GetFontSize().ConvertToPxDistribute(textStyle.GetMinFontScale(), textStyle.GetMaxFontScale());
+    std::string msg = "TextContentModifier::SetDefaultFontSize " + std::to_string(fontSizeValue);
+    OhosPrintLog(msg.c_str());
     fontSizeFloat_ = MakeRefPtr<AnimatablePropertyFloat>(fontSizeValue);
     AttachProperty(fontSizeFloat_);
 }
@@ -158,6 +163,9 @@ void TextContentModifier::SetDefaultFontWeight(const TextStyle& textStyle)
 
 void TextContentModifier::SetDefaultTextColor(const TextStyle& textStyle)
 {
+    std::string msg = "TextContentModifier::SetDefaultTextColor " + std::to_string(textStyle.GetTextColor().GetValue());
+    OhosPrintLog(msg.c_str());
+    //animatableTextColor_ = MakeRefPtr<AnimatablePropertyColor>(LinearColor(textStyle.GetTextColor()));
     animatableTextColor_ = MakeRefPtr<AnimatablePropertyColor>(LinearColor(textStyle.GetTextColor()));
     AttachProperty(animatableTextColor_);
 }
@@ -351,6 +359,7 @@ void TextContentModifier::PaintCustomSpan(DrawingContext& drawingContext)
 
 void TextContentModifier::onDraw(DrawingContext& drawingContext)
 {
+    OhosPrintLog("TextContentModifier::onDraw");
     auto textPattern = DynamicCast<TextPattern>(pattern_.Upgrade());
     CHECK_NULL_VOID(textPattern);
     bool ifPaintObscuration = std::any_of(obscuredReasons_.begin(), obscuredReasons_.end(),
@@ -374,6 +383,8 @@ void TextContentModifier::onDraw(DrawingContext& drawingContext)
         CHECK_NULL_VOID(contentOffset_);
         auto contentSize = contentSize_->Get();
         auto contentOffset = contentOffset_->Get();
+        std::string msg = "TextContentModifier::onDraw contentSize=" + contentSize.ToString() + ",contentOffset=" + contentOffset.ToString();
+        OhosPrintLog(msg.c_str());
         canvas.Save();
         if (clip_ && clip_->Get() &&
             (!fontSize_.has_value() || !fontSizeFloat_ ||

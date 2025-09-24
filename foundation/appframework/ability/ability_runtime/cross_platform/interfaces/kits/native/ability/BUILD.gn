@@ -42,6 +42,11 @@ config("abilitykit_native_config") {
   } else if (target_os == "ios") {
     include_dirs +=
         [ "//foundation/arkui/ace_engine/adapter/ios/stage/ability" ]
+  } else if (target_os == "ohos_keels") {
+    include_dirs += [
+      "//foundation/arkui/ace_engine/adapter/ohos_keels/entrance/java/jni",
+      "//foundation/arkui/ace_engine/adapter/ohos_keels/stage/ability/java/jni",
+    ]
   }
 }
 
@@ -95,6 +100,8 @@ template("ability_runtime_abilitykit_native") {
       defines += [ "ANDROID_PLATFORM" ]
     } else if (target_os == "ios") {
       defines += [ "IOS_PLATFORM" ]
+    } else if (target_os == "ohos_keels") {
+      defines += [ "OHOS_KEELS_PLATFORM" ]
     }
     deps += [ "//foundation/appframework/resource_management:global_resmgr" ]
   }

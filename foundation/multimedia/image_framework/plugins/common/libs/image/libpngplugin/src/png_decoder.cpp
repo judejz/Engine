@@ -21,7 +21,7 @@
 #include "media_errors.h"
 #include "pngpriv.h"
 #include "pngstruct.h"
-#if !defined(IOS_PLATFORM) && !defined(ANDROID_PLATFORM)
+#if !defined(IOS_PLATFORM) && !defined(ANDROID_PLATFORM) && !defined(OHOS_KEELS_PLATFORM)
 #include "surface_buffer.h"
 #endif
 

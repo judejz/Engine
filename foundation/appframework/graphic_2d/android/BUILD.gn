@@ -78,7 +78,7 @@ ohos_source_set("android") {
 
   libs = [
     "EGL",
-    "GLESv2",
+    "GLESv3",
     "android",
     "nativewindow",
   ]

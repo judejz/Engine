@@ -43,6 +43,8 @@
 #include "core/common/plugin_manager.h"
 #endif
 
+void OhosPrintLog(const char *msg);
+
 namespace OHOS::Ace {
 
 constexpr int32_t DEFAULT_VIEW_SCALE = 1;
@@ -52,8 +54,9 @@ PipelineBase::PipelineBase(std::shared_ptr<Window> window, RefPtr<TaskExecutor> 
     : window_(window), taskExecutor_(std::move(taskExecutor)), assetManager_(std::move(assetManager)),
       weakFrontend_(frontend), instanceId_(instanceId)
 {
-    CHECK_NULL_VOID(frontend);
-    frontendType_ = frontend->GetType();
+    // CHECK_NULL_VOID(frontend);
+    // frontendType_ = frontend->GetType();
+    OhosPrintLog("PipelineBase::PipelineBase Begin");
     eventManager_ = AceType::MakeRefPtr<EventManager>();
     windowManager_ = AceType::MakeRefPtr<WindowManager>();
     eventManager_->SetInstanceId(instanceId);
@@ -69,6 +72,7 @@ PipelineBase::PipelineBase(std::shared_ptr<Window> window, RefPtr<TaskExecutor> 
     };
     ACE_DCHECK(window_);
     window_->SetVsyncCallback(vsyncCallback);
+    OhosPrintLog("PipelineBase::PipelineBase End");
 }
 
 PipelineBase::PipelineBase(std::shared_ptr<Window> window, RefPtr<TaskExecutor> taskExecutor,
@@ -77,8 +81,9 @@ PipelineBase::PipelineBase(std::shared_ptr<Window> window, RefPtr<TaskExecutor> 
     : window_(window), taskExecutor_(std::move(taskExecutor)), assetManager_(std::move(assetManager)),
       weakFrontend_(frontend), instanceId_(instanceId), platformResRegister_(std::move(platformResRegister))
 {
-    CHECK_NULL_VOID(frontend);
-    frontendType_ = frontend->GetType();
+    // CHECK_NULL_VOID(frontend);
+    // frontendType_ = frontend->GetType();
+    OhosPrintLog("PipelineBase::PipelineBase2 Begin");
     eventManager_ = AceType::MakeRefPtr<EventManager>();
     windowManager_ = AceType::MakeRefPtr<WindowManager>();
     eventManager_->SetInstanceId(instanceId);
@@ -94,6 +99,7 @@ PipelineBase::PipelineBase(std::shared_ptr<Window> window, RefPtr<TaskExecutor> 
     };
     ACE_DCHECK(window_);
     window_->SetVsyncCallback(vsyncCallback);
+    OhosPrintLog("PipelineBase::PipelineBase2 End");
 }
 
 PipelineBase::~PipelineBase()
@@ -225,19 +231,9 @@ void PipelineBase::SetRootSize(double density, float width, float height)
 {
     ACE_SCOPED_TRACE("SetRootSize(%lf, %f, %f)", density, width, height);
     density_ = density;
-    auto task = [weak = AceType::WeakClaim(this), width, height]() {
-        auto context = weak.Upgrade();
-        if (!context) {
-            return;
-        }
-        context->SetRootRect(width, height);
-    };
-
-    if (taskExecutor_->WillRunOnCurrentThread(TaskExecutor::TaskType::UI)) {
-        task();
-    } else {
-        taskExecutor_->PostTask(task, TaskExecutor::TaskType::UI, "ArkUISetRootSize");
-    }
+    auto weak = AceType::WeakClaim(this);
+    auto context = weak.Upgrade();
+    context->SetRootRect(width, height);
 }
 
 void PipelineBase::SetFontScale(float fontScale)

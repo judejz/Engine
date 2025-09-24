@@ -20,6 +20,12 @@ script_dir = os.path.dirname(script_path)
 
 nghttp2_repo_path = os.path.join(script_dir, '../../third_party/nghttp2')
 nghttp2_patch_file = os.path.join(script_dir, 'nghttp2.patch')
+flutter_repo_path = os.path.join(script_dir, '../../third_party/flutter')
+flutter_patch_file = os.path.join(script_dir, 'flutter.patch')
+skia_repo_path = os.path.join(script_dir, '../../third_party/skia')
+skia_patch_file = os.path.join(script_dir, 'skia.patch')
+curl_repo_path = os.path.join(script_dir, '../../third_party/curl')
+curl_patch_file = os.path.join(script_dir, 'curl.patch')
 
 def apply_patch(repo_path, patch_file):
     try:
@@ -50,3 +56,6 @@ def apply_patch(repo_path, patch_file):
 
 if __name__ == "__main__":
     apply_patch(nghttp2_repo_path, nghttp2_patch_file)
+    apply_patch(flutter_repo_path, flutter_patch_file)
+    apply_patch(skia_repo_path, skia_patch_file)
+    apply_patch(curl_repo_path, curl_patch_file)

@@ -36,6 +36,7 @@
 
 #include <cstdint>
 #include <algorithm>
+#include <string>
 
 #include "draw/canvas.h"
 #include "draw/clip.h"
@@ -45,6 +46,8 @@
 #include "effect/runtime_shader_builder.h"
 #include "utils/rect.h"
 #include "src/image/SkImage_Base.h"
+
+void OhosPrintLog(const char *msg);
 
 namespace OHOS {
 namespace Rosen {
@@ -1119,6 +1122,8 @@ bool RSPropertiesPainter::GetBgAntiAlias()
 void RSPropertiesPainter::DrawFrame(
     const RSProperties& properties, RSPaintFilterCanvas& canvas, Drawing::DrawCmdListPtr& cmds)
 {
+    std::string msg = "RSPropertiesPainter::DrawFrame cmds=" + std::to_string((int)(cmds!=nullptr));
+    OhosPrintLog(msg.c_str());
     if (cmds == nullptr) {
         return;
     }

@@ -14,6 +14,7 @@
  */
 
 #include "ui/rs_ui_director.h"
+#include <string>
 
 #include "rs_trace.h"
 #include "sandbox_utils.h"
@@ -46,6 +47,8 @@
 #ifdef __APPLE__
 #define gettid getpid
 #endif
+
+void OhosPrintLog(const char *msg);
 
 #ifdef __gnu_linux__
 #include <sys/types.h>
@@ -234,6 +237,8 @@ void RSUIDirector::SetContainerWindow(bool hasContainerWindow, float density)
 
 void RSUIDirector::SetRoot(NodeId root)
 {
+    std::string msg = "RSUIDirector::SetRoot root=" + std::to_string(root);
+    OhosPrintLog(msg.c_str());
     if (root_ == root) {
         ROSEN_LOGW("RSUIDirector::SetRoot, root_ is not change");
         return;
@@ -246,7 +251,12 @@ void RSUIDirector::AttachSurface()
 {
     auto node = RSNodeMap::Instance().GetNode<RSRootNode>(root_);
     auto surfaceNode = surfaceNode_.lock();
+    std::string msg = "RSUIDirector::AttachSurface rootId=" + std::to_string(root_) +
+                      ", root_is_null=" + std::to_string((int)(node==nullptr)) +
+                      ", surface_is_null=" + std::to_string((int)(surfaceNode==nullptr));
+    OhosPrintLog(msg.c_str());
     if (node != nullptr && surfaceNode != nullptr) {
+        OhosPrintLog("RSUIDirector::AttachSurface AttachRSSurfaceNode");
         node->AttachRSSurfaceNode(surfaceNode);
         ROSEN_LOGD("RSUIDirector::AttachSurface [%{public}" PRIu64, surfaceNode->GetId());
     } else {
@@ -295,10 +305,13 @@ void RSUIDirector::FlushAnimationStartTime(uint64_t timeStamp)
 
 void RSUIDirector::FlushModifier()
 {
+    OhosPrintLog("RSUIDirector::FlushModifier");
     auto modifierManager = RSModifierManagerMap::Instance()->GetModifierManager(gettid());
     if (modifierManager == nullptr) {
         return;
     }
+
+    OhosPrintLog("RSUIDirector::FlushModifier Draw");
 
     modifierManager->Draw();
     // post animation finish callback(s) to task queue

@@ -16,6 +16,7 @@
 #include "pipeline/rs_render_thread.h"
 
 #include <cstdint>
+#include <string>
 
 #include "rs_trace.h"
 #include "sandbox_utils.h"
@@ -80,6 +81,8 @@ static void SystemCallSetThreadName(const std::string& name)
     }
 #endif
 }
+
+void OhosPrintLog(const char *msg);
 
 namespace OHOS {
 
@@ -167,6 +170,11 @@ RSRenderThread::~RSRenderThread()
 void StartRSRenderThread()
 {
     RSRenderThread::Instance().Start();
+}
+
+void RSRenderThreadRequestNextVSync()
+{
+    RSRenderThread::Instance().RequestNextVSync();
 }
 
 void RSRenderThread::Start()
@@ -318,10 +326,10 @@ void RSRenderThread::RenderLoop()
         return;
     }
     receiver_->Init();
-    if (hasSkipVsync_) {
-        hasSkipVsync_ = false;
-        RSRenderThread::Instance().RequestNextVSync();
-    }
+    //if (hasSkipVsync_) {
+    //    hasSkipVsync_ = false;
+    //    RSRenderThread::Instance().RequestNextVSync();
+    //}
 #ifdef ROSEN_PREVIEW
     static auto onSizeChange = [&](int width, int height) {
         if (isRunning_) {
@@ -351,6 +359,7 @@ void RSRenderThread::RenderLoop()
 
 void RSRenderThread::OnVsync(uint64_t timestamp, int64_t frameCount)
 {
+    OhosPrintLog("RSRenderThread::OnVsync");
     ROSEN_TRACE_BEGIN(HITRACE_TAG_GRAPHIC_AGP, "RSRenderThread::OnVsync");
 #ifdef ROSEN_PREVIEW
     isRunning_ = true;
@@ -359,9 +368,9 @@ void RSRenderThread::OnVsync(uint64_t timestamp, int64_t frameCount)
     mValue = (mValue + 1) % 2; // 1 and 2 is Calculated parameters
     RS_TRACE_INT("Vsync-client", mValue);
     timestamp_ = timestamp;
-    if (activeWindowCnt_.load() > 0) {
+    // if (activeWindowCnt_.load() > 0) {
         mainFunc_(); // start render-loop now
-    }
+    // }
 #ifdef ROSEN_PREVIEW
     isRunning_ = false;
 #endif
@@ -403,6 +412,14 @@ void RSRenderThread::ProcessCommands()
     if (cmds_.empty()) {
         uiTimestamp_ = prevTimestamp_ - 1;
         return;
+    }
+    std::string msg = "RSRenderThread::ProcessCommands cmds.size()=" + std::to_string(cmds_.size());
+    OhosPrintLog(msg.c_str());
+    for(const auto &c : cmds_) {
+        for(const auto&[i,t,c] : c->GetPayload()){
+            std::string msg = "nodeId=" + std::to_string(i) + ", cmdType="+ std::to_string((int)c->GetType()) + ", subType=" + std::to_string((int)c->GetSubType());
+            OhosPrintLog(msg.c_str());
+        }
     }
     if (RsFrameReport::GetInstance().GetEnable()) {
         RsFrameReport::GetInstance().ProcessCommandsStart();
@@ -530,6 +547,13 @@ void RSRenderThread::Render()
         ROSEN_LOGE("RSRenderThread::Render, rootNode is nullptr");
         return;
     }
+
+    std::string msg = "RSRenderThread::Render visit rsnode =" + std::to_string(rootNode->GetId());
+    OhosPrintLog(msg.c_str());
+    std::string dumpTree;
+    rootNode->DumpTree(1,dumpTree);
+    OhosPrintLog(dumpTree.c_str());
+
     if (visitor_ == nullptr) {
         visitor_ = std::make_shared<RSRenderThreadVisitor>();
     }

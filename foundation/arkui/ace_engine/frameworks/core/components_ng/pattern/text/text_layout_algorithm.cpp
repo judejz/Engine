@@ -16,6 +16,7 @@
 #include "core/components_ng/pattern/text/text_layout_algorithm.h"
 
 #include <limits>
+#include <string>
 
 #include "base/geometry/dimension.h"
 #include "base/log/ace_trace.h"
@@ -32,6 +33,8 @@
 #include "core/components_ng/render/font_collection.h"
 #include "core/pipeline_ng/pipeline_context.h"
 #include "core/text/text_emoji_processor.h"
+
+void OhosPrintLog(const char *msg);
 
 namespace OHOS::Ace::NG {
 
@@ -114,6 +117,7 @@ void TextLayoutAlgorithm::OnReset() {}
 std::optional<SizeF> TextLayoutAlgorithm::MeasureContent(
     const LayoutConstraintF& contentConstraint, LayoutWrapper* layoutWrapper)
 {
+    OhosPrintLog(("TextLayoutAlgorithm::MeasureContent "+ contentConstraint.ToString()).c_str());
     auto host = layoutWrapper->GetHostNode();
     CHECK_NULL_RETURN(host, std::nullopt);
     ACE_TEXT_SCOPED_TRACE("TextLayoutAlgorithm::MeasureContent[id:%d]", host->GetId());
@@ -277,6 +281,7 @@ std::string TextLayoutAlgorithm::StringOutBoundProtection(int32_t position, int3
 bool TextLayoutAlgorithm::CreateParagraph(
     const TextStyle& textStyle, std::string content, LayoutWrapper* layoutWrapper, double maxWidth)
 {
+    OhosPrintLog(("TextLayoutAlgorithm::CreateParagraph content="+content).c_str());
     if (!paragraphManager_) {
         paragraphManager_ = AceType::MakeRefPtr<ParagraphManager>();
     }
@@ -387,6 +392,9 @@ bool TextLayoutAlgorithm::CreateParagraphAndLayout(const TextStyle& textStyle, c
         auto paragraph = pIter->paragraph;
         CHECK_NULL_RETURN(paragraph, false);
         paragraph->Layout(maxSize.Width());
+        std::string msg  = "TextLayoutAlgorithm::CreateParagraphAndLayout width=" + std::to_string(paragraph->GetTextWidth()) +
+                           ", height=" + std::to_string(paragraph->GetHeight());
+        OhosPrintLog(msg.c_str());
     }
     return true;
 }

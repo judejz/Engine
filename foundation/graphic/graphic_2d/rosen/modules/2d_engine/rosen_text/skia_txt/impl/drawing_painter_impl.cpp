@@ -25,6 +25,8 @@
 #include "skia_adapter/skia_path.h"
 #include "skia_adapter/skia_text_blob.h"
 
+void OhosPrintLog(const char *msg);
+
 #ifdef HM_SYMBOL_TXT_ENABLE
 #include <parameters.h>
 
@@ -40,6 +42,7 @@ namespace SPText {
 static Drawing::Paint ConvertDecorStyle(const ParagraphPainter::DecorationStyle& decorStyle,
     Drawing::Paint::PaintStyle drawStyle = Drawing::Paint::PAINT_STROKE)
 {
+    OhosPrintLog(__PRETTY_FUNCTION__);
     Drawing::Paint paint;
     paint.SetStyle(drawStyle);
     paint.SetAntiAlias(true);
@@ -60,6 +63,7 @@ static Drawing::Paint ConvertDecorStyle(const ParagraphPainter::DecorationStyle&
 
 static Drawing::Rect ToDrawingRect(const SkRect& skRect)
 {
+    OhosPrintLog(__PRETTY_FUNCTION__);
     Drawing::Rect rect;
     rect.SetLeft(skRect.fLeft);
     rect.SetTop(skRect.fTop);
@@ -70,6 +74,7 @@ static Drawing::Rect ToDrawingRect(const SkRect& skRect)
 
 static Drawing::RoundRect ToDrawingRoundRect(const SkRRect& skRRect)
 {
+    OhosPrintLog(__PRETTY_FUNCTION__);
     Drawing::Rect rect;
     rect.SetLeft(skRRect.rect().fLeft);
     rect.SetTop(skRRect.rect().fTop);
@@ -93,6 +98,7 @@ RSCanvasParagraphPainter::RSCanvasParagraphPainter(Drawing::Canvas* canvas, cons
 
 void RSCanvasParagraphPainter::DrawSymbolSkiaTxt(RSTextBlob* blob, const RSPoint& offset, const PaintRecord& pr)
 {
+    OhosPrintLog(__PRETTY_FUNCTION__);
     HMSymbolRun hmSymbolRun = HMSymbolRun();
     symbolCount_++;
     const uint32_t length32Bit = 32;
@@ -125,6 +131,7 @@ void RSCanvasParagraphPainter::DrawSymbolSkiaTxt(RSTextBlob* blob, const RSPoint
 void RSCanvasParagraphPainter::drawTextBlob(
     const std::shared_ptr<RSTextBlob>& blob, SkScalar x, SkScalar y, const SkPaintOrID& paint)
 {
+    OhosPrintLog(__PRETTY_FUNCTION__);
     SkASSERT(!std::holds_alternative<SkPaint>(paint));
     const PaintRecord& pr = paints_[std::get<PaintID>(paint)];
 
@@ -167,6 +174,7 @@ void RSCanvasParagraphPainter::drawTextBlob(
 
 void RSCanvasParagraphPainter::SymbolAnimation(const PaintRecord& pr)
 {
+    OhosPrintLog(__PRETTY_FUNCTION__);
     auto painterSymbolAnimationConfig = std::make_shared<TextEngine::SymbolAnimationConfig>();
     if (painterSymbolAnimationConfig == nullptr) {
         return;
@@ -180,6 +188,7 @@ void RSCanvasParagraphPainter::SymbolAnimation(const PaintRecord& pr)
 void RSCanvasParagraphPainter::drawTextShadow(
     const std::shared_ptr<RSTextBlob>& blob, SkScalar x, SkScalar y, SkColor color, SkScalar blurSigma)
 {
+    OhosPrintLog(__PRETTY_FUNCTION__);
     Drawing::Filter filter;
     filter.SetMaskFilter(Drawing::MaskFilter::CreateBlurMaskFilter(Drawing::BlurType::NORMAL, blurSigma, false));
 
@@ -195,6 +204,7 @@ void RSCanvasParagraphPainter::drawTextShadow(
 
 void RSCanvasParagraphPainter::drawRect(const SkRect& rect, const SkPaintOrID& paint)
 {
+    OhosPrintLog(__PRETTY_FUNCTION__);
     SkASSERT(!std::holds_alternative<SkPaint>(paint));
     const PaintRecord& pr = paints_[std::get<PaintID>(paint)];
     Drawing::Rect rsRect = ToDrawingRect(rect);
@@ -213,6 +223,7 @@ void RSCanvasParagraphPainter::drawRect(const SkRect& rect, const SkPaintOrID& p
 
 void RSCanvasParagraphPainter::drawRRect(const SkRRect& rrect, const SkColor color)
 {
+    OhosPrintLog(__PRETTY_FUNCTION__);
     Drawing::RoundRect rsRRect = ToDrawingRoundRect(rrect);
     Drawing::Brush brush;
     brush.SetColor(PaintRecord::ToRSColor(color));
@@ -224,6 +235,7 @@ void RSCanvasParagraphPainter::drawRRect(const SkRRect& rrect, const SkColor col
 
 void RSCanvasParagraphPainter::drawFilledRect(const SkRect& rect, const DecorationStyle& decorStyle)
 {
+    OhosPrintLog(__PRETTY_FUNCTION__);
     Drawing::Paint paint = ConvertDecorStyle(decorStyle, Drawing::Paint::PAINT_FILL);
     Drawing::Rect rsRect = ToDrawingRect(rect);
 
@@ -234,6 +246,7 @@ void RSCanvasParagraphPainter::drawFilledRect(const SkRect& rect, const Decorati
 
 void RSCanvasParagraphPainter::drawPath(const RSPath& path, const DecorationStyle& decorStyle)
 {
+    OhosPrintLog(__PRETTY_FUNCTION__);
     Drawing::Paint paint = ConvertDecorStyle(decorStyle);
 
     canvas_->AttachPaint(paint);
@@ -244,6 +257,7 @@ void RSCanvasParagraphPainter::drawPath(const RSPath& path, const DecorationStyl
 void RSCanvasParagraphPainter::drawLine(
     SkScalar x0, SkScalar y0, SkScalar x1, SkScalar y1, const DecorationStyle& decorStyle)
 {
+    OhosPrintLog(__PRETTY_FUNCTION__);
     Drawing::Paint paint = ConvertDecorStyle(decorStyle);
     Drawing::Point point0(x0, y0);
     Drawing::Point point1(x1, y1);
@@ -255,22 +269,26 @@ void RSCanvasParagraphPainter::drawLine(
 
 void RSCanvasParagraphPainter::clipRect(const SkRect& rect)
 {
+    OhosPrintLog(__PRETTY_FUNCTION__);
     Drawing::Rect rsRect = ToDrawingRect(rect);
     canvas_->ClipRect(rsRect);
 }
 
 void RSCanvasParagraphPainter::translate(SkScalar dx, SkScalar dy)
 {
+    OhosPrintLog(__PRETTY_FUNCTION__);
     canvas_->Translate(dx, dy);
 }
 
 void RSCanvasParagraphPainter::save()
 {
+    OhosPrintLog(__PRETTY_FUNCTION__);
     canvas_->Save();
 }
 
 void RSCanvasParagraphPainter::restore()
 {
+    OhosPrintLog(__PRETTY_FUNCTION__);
     canvas_->Restore();
 }
 } // namespace SPText

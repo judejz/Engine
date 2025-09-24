@@ -19,6 +19,8 @@
 #include "property/rs_properties.h"
 #include "property/rs_properties_painter.h"
 
+void OhosPrintLog(const char *msg);
+
 namespace OHOS::Rosen {
 // ============================================================================
 // alias (reference or soft link) of another drawable
@@ -64,6 +66,7 @@ void RSCustomRestoreDrawable::Draw(const RSRenderContent& content, RSPaintFilter
 RSModifierDrawable::RSModifierDrawable(RSModifierType type) : type_(type) {}
 void RSModifierDrawable::Draw(const RSRenderContent& content, RSPaintFilterCanvas& canvas) const
 {
+    OhosPrintLog("RSModifierDrawable::Draw");
     // single-frame-compose needs to access render node & mutable draw cmd list during the render process
     // PLANNING: this is a temporarily workaround, should refactor later
     auto nodePtr = content.GetRenderProperties().backref_.lock();

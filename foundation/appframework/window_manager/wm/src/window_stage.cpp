@@ -24,18 +24,18 @@ namespace OHOS {
 namespace Rosen {
 WindowStage::~WindowStage() {}
 
-#ifdef IOS_PLATFORM
-void WindowStage::Init(const std::shared_ptr<AbilityRuntime::Platform::Context>& context, void* windowView)
-{
-    mainWindow_ = Window::Create(context, windowView);
-    context_ = context;
-    return;
-}
-#else
+#ifdef ANDROID_PLATFORM
 void WindowStage::Init(
     const std::shared_ptr<AbilityRuntime::Platform::Context>& context, jobject windowStageView, JNIEnv* env)
 {
     mainWindow_ = Window::Create(context, env, windowStageView);
+    context_ = context;
+    return;
+}
+#else
+void WindowStage::Init(const std::shared_ptr<AbilityRuntime::Platform::Context>& context, void* windowView)
+{
+    mainWindow_ = Window::Create(context, windowView);
     context_ = context;
     return;
 }

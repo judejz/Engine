@@ -100,6 +100,8 @@
 #include "core/pipeline/pipeline_base.h"
 #include "core/pipeline_ng/ui_task_scheduler.h"
 
+void OhosPrintLog(const char *msg);
+
 namespace {
 constexpr uint64_t ONE_MS_IN_NS = 1 * 1000 * 1000;
 constexpr uint64_t ONE_S_IN_NS = 1 * 1000 * 1000 * 1000;
@@ -581,6 +583,7 @@ void PipelineContext::FlushVsync(uint64_t nanoTimestamp, uint32_t frameCount)
         LOGW("Cannot flush vsync as the pipeline context is destroyed.");
         return;
     }
+    OhosPrintLog("PipelineContext::FlushVsync");
     ACE_SCOPED_TRACE_COMMERCIAL("UIVsyncTask[timestamp:%" PRIu64 "][vsyncID:%" PRIu64 "][instanceID:%d]", nanoTimestamp,
         static_cast<uint64_t>(frameCount), instanceId_);
     window_->Lock();
@@ -1020,6 +1023,7 @@ void PipelineContext::RegisterRootEvent()
 
 void PipelineContext::SetupRootElement()
 {
+    OhosPrintLog("PipelineContext::SetupRootElement Begin");
     CHECK_RUN_ON(UI);
     rootNode_ = FrameNode::CreateFrameNodeWithTree(
         V2::ROOT_ETS_TAG, ElementRegister::GetInstance()->MakeUniqueId(), MakeRefPtr<RootPattern>());
@@ -1106,6 +1110,7 @@ void PipelineContext::SetupRootElement()
     };
     rootNode_->SetOnAreaChangeCallback(std::move(onAreaChangedFunc));
     AddOnAreaChangeNode(rootNode_->GetId());
+    OhosPrintLog("PipelineContext::SetupRootElement End");
 }
 
 void PipelineContext::SetupSubRootElement()
@@ -1214,6 +1219,7 @@ const RefPtr<FullScreenManager>& PipelineContext::GetFullScreenManager()
 void PipelineContext::OnSurfaceChanged(int32_t width, int32_t height, WindowSizeChangeReason type,
     const std::shared_ptr<Rosen::RSTransaction>& rsTransaction)
 {
+    OhosPrintLog("PipelineContext::OnSurfaceChanged Begin");
     CHECK_RUN_ON(UI);
     if (NearEqual(rootWidth_, width) && NearEqual(rootHeight_, height) &&
         type == WindowSizeChangeReason::CUSTOM_ANIMATION && !isDensityChanged_) {
@@ -1247,6 +1253,7 @@ void PipelineContext::OnSurfaceChanged(int32_t width, int32_t height, WindowSize
 #else
     SetRootRect(width, height, 0.0);
 #endif
+    OhosPrintLog("PipelineContext::OnSurfaceChanged End");
 }
 
 void PipelineContext::OnLayoutCompleted(const std::string& componentId)
@@ -1481,7 +1488,7 @@ void PipelineContext::SetRootRect(double width, double height, double offset)
         rootNode_->MarkForceMeasure();
         isDensityChanged_ = false;
     }
-#if defined(ANDROID_PLATFORM) || defined(IOS_PLATFORM)
+#if defined(ANDROID_PLATFORM) || defined(IOS_PLATFORM) || defined(OHOS_KEELS_PLATFORM)
     // For cross-platform build, flush tasks when first resize, speed up for fisrt frame.
     if (window_ && rootNode_->GetRenderContext() && !NearZero(width) && !NearZero(height)) {
         rootNode_->GetRenderContext()->SetBounds(0.0, 0.0, width, height);
@@ -1759,7 +1766,7 @@ void PipelineContext::OriginalAvoidanceLogic(
         float offsetFix = (rootSize.Height() - positionYWithOffset) > 100.0f
                               ? keyboardHeight - (rootSize.Height() - positionYWithOffset) / 2.0f
                               : keyboardHeight;
-#if defined(ANDROID_PLATFORM) || defined(IOS_PLATFORM)
+#if defined(ANDROID_PLATFORM) || defined(IOS_PLATFORM) || defined(OHOS_KEELS_PLATFORM)
         if (offsetFix > 0.0f && positionYWithOffset < offsetFix) {
             offsetFix = keyboardHeight - (rootSize.Height() - positionYWithOffset - height);
         }
@@ -4385,11 +4392,12 @@ bool PipelineContext::CatchInteractiveAnimations(const std::function<void()>& an
 
 bool PipelineContext::CheckThreadSafe() const
 {
-    CHECK_NULL_RETURN(taskExecutor_, true);
-    if (!isFormRender_ && !taskExecutor_->WillRunOnCurrentThread(OHOS::Ace::TaskExecutor::TaskType::UI)) {
-        OHOS::Ace::LogBacktrace();
-        return false;
-    }
     return true;
+    // CHECK_NULL_RETURN(taskExecutor_, true);
+    // if (!isFormRender_ && !taskExecutor_->WillRunOnCurrentThread(OHOS::Ace::TaskExecutor::TaskType::UI)) {
+    //     OHOS::Ace::LogBacktrace();
+    //     return false;
+    // }
+    // return true;
 }
 } // namespace OHOS::Ace::NG

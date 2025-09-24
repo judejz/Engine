@@ -18,7 +18,7 @@
 #include "image_log.h"
 #include "image_trace.h"
 #include "image_utils.h"
-#if !defined(IOS_PLATFORM) && !defined(ANDROID_PLATFORM)
+#if !defined(IOS_PLATFORM) && !defined(ANDROID_PLATFORM) && !defined(OHOS_KEELS_PLATFORM)
 #include "surface_buffer.h"
 #endif
 
@@ -140,7 +140,7 @@ uint32_t GifDecoder::SetDecodeOptions(uint32_t index, const PixelDecodeOptions& 
 uint32_t GifDecoder::Decode(uint32_t index, DecodeContext& context)
 {
     ImageTrace imageTrace("GifDecoder::Decode, index:%u", index);
-#if defined(ANDROID_PLATFORM) || defined(IOS_PLATFORM)
+#if defined(ANDROID_PLATFORM) || defined(IOS_PLATFORM) || defined(OHOS_KEELS_PLATFORM)
     context.allocatorType = Media::AllocatorType::HEAP_ALLOC;
 #endif
     Size imageSize;

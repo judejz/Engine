@@ -17,11 +17,14 @@
 
 #include <cstddef>
 #include <memory>
+#include <string>
 
 #include "recording/draw_cmd.h"
 #include "recording/recording_canvas.h"
 #include "utils/log.h"
 #include "utils/performanceCaculate.h"
+
+void OhosPrintLog(const char *msg);
 
 namespace OHOS {
 namespace Rosen {
@@ -51,7 +54,7 @@ std::shared_ptr<DrawCmdList> DrawCmdList::CreateFromData(const CmdListData& data
 DrawCmdList::DrawCmdList(DrawCmdList::UnmarshalMode mode) : width_(0), height_(0), mode_(mode) {}
 
 DrawCmdList::DrawCmdList(int32_t width, int32_t height, DrawCmdList::UnmarshalMode mode)
-    : width_(width), height_(height), mode_(mode)
+    : width_(272), height_(16), mode_(mode)
 {
     opAllocator_.Add(&width_, sizeof(int32_t));
     opAllocator_.Add(&height_, sizeof(int32_t));
@@ -293,6 +296,7 @@ void DrawCmdList::UnmarshallingDrawOps()
 
 void DrawCmdList::Playback(Canvas& canvas, const Rect* rect)
 {
+    OhosPrintLog(("DrawCmdList::Playback width=" + std::to_string(width_) +  ",height=" + std::to_string(height_)).c_str());
     if (width_ <= 0 || height_ <= 0) {
         return;
     }
