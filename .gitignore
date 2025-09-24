@@ -4,5 +4,5 @@ prebuilts/
 out/
 __pycache__/
 */package.json
-third_party
 download_report.json
+third_party
