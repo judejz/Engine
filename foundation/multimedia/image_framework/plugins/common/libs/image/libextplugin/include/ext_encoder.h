@@ -24,7 +24,7 @@
 #include "ext_wstream.h"
 #include "include/core/SkBitmap.h"
 #include "include/core/SkEncodedImageFormat.h"
-#if !defined(IOS_PLATFORM) && !defined(ANDROID_PLATFORM)
+#if !defined(IOS_PLATFORM) && !defined(ANDROID_PLATFORM) && !defined(OHOS_KEELS_PLATFORM)
 #include "surface_buffer.h"
 #endif
 #include "hdr_type.h"

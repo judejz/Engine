@@ -942,7 +942,7 @@ void WebModelNG::SetOnControllerAttached(std::function<void()>&& callback)
 
 void WebModelNG::NotifyPopupWindowResult(int32_t webId, bool result)
 {
-#if !defined(IOS_PLATFORM) && !defined(ANDROID_PLATFORM)
+#if !defined(IOS_PLATFORM) && !defined(ANDROID_PLATFORM) && !defined(OHOS_KEELS_PLATFORM)
     if (webId != -1) {
         std::shared_ptr<OHOS::NWeb::NWeb> nweb = OHOS::NWeb::NWebHelper::Instance().GetNWeb(webId);
         if (nweb) {

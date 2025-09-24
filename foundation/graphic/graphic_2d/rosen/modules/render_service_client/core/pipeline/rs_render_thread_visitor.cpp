@@ -16,6 +16,7 @@
 #include "pipeline/rs_render_thread_visitor.h"
 
 #include <cmath>
+#include <string>
 #include "draw/color.h"
 #include "drawing/engine_adapter/impl_interface/matrix_impl.h"
 
@@ -58,6 +59,8 @@
 #include "platform/ohos/backend/rs_surface_ohos_vulkan.h"
 #endif
 
+void OhosPrintLog(const char *msg);
+
 namespace OHOS {
 namespace Rosen {
 RSRenderThreadVisitor::RSRenderThreadVisitor()
@@ -70,16 +73,21 @@ bool RSRenderThreadVisitor::IsValidRootRenderNode(RSRootRenderNode& node)
 {
     auto ptr = RSNodeMap::Instance().GetNode<RSSurfaceNode>(node.GetRSSurfaceNodeId());
     if (ptr == nullptr) {
-        ROSEN_LOGE("No valid RSSurfaceNode id");
+        OhosPrintLog("No valid RSSurfaceNode id");
         return false;
     }
     if (!node.enableRender_) {
-        ROSEN_LOGD("RootNode %{public}s: Invisible", ptr->GetName().c_str());
+        std::string msg = "RootNode " + ptr->GetName() + ": Invisible";
+        OhosPrintLog(msg.c_str());
+        // OhosPrintLog("RootNode %{public}s: Invisible", ptr->GetName().c_str());
         return false;
     }
     if (node.GetSuggestedBufferWidth() <= 0 || node.GetSuggestedBufferHeight() <= 0) {
-        ROSEN_LOGD("Root %{public}s: Negative width or height [%{public}f %{public}f]", ptr->GetName().c_str(),
-            node.GetSuggestedBufferWidth(), node.GetSuggestedBufferHeight());
+        std::string msg = "Root " + ptr->GetName() + ": Negative width or height [" + 
+                          std::to_string(node.GetSuggestedBufferWidth()) + " " + std::to_string(node.GetSuggestedBufferHeight()) + "]";
+        OhosPrintLog(msg.c_str());
+        // ROSEN_LOGD("Root %{public}s: Negative width or height [%{public}f %{public}f]", ptr->GetName().c_str(),
+        //     node.GetSuggestedBufferWidth(), node.GetSuggestedBufferHeight());
         return false;
     }
     return true;
@@ -151,6 +159,8 @@ void RSRenderThreadVisitor::PrepareCanvasRenderNode(RSCanvasRenderNode& node)
     if (!node.ShouldPaint() || curDirtyManager_ == nullptr) {
         return;
     }
+
+    OhosPrintLog(("RSRenderThreadVisitor::PrepareCanvasRenderNode id="+std::to_string(node.GetId())).c_str());
     bool dirtyFlag = dirtyFlag_;
     auto nodeParent = node.GetParent().lock();
     dirtyFlag_ = node.Update(*curDirtyManager_, nodeParent, dirtyFlag_);
@@ -425,6 +435,7 @@ void RSRenderThreadVisitor::ProcessRootRenderNode(RSRootRenderNode& node)
         ROSEN_LOGE("ProcessRoot %{public}s: No RSSurface found", ptr->GetName().c_str());
         return;
     }
+
     // Update queue size for each process loop in case it dynamically changes
     queueSize_ = rsSurface->GetQueueSize();
 
@@ -456,6 +467,7 @@ void RSRenderThreadVisitor::ProcessRootRenderNode(RSRootRenderNode& node)
         std::static_pointer_cast<RSSurfaceOhosVulkan>(rsSurface)->SetSkContext(skContext);
     }
 #endif
+
     uiTimestamp_ = RSRenderThread::Instance().GetUITimestamp();
     RS_TRACE_BEGIN(ptr->GetName() + " rsSurface->RequestFrame");
 #ifdef ROSEN_OHOS
@@ -475,15 +487,20 @@ void RSRenderThreadVisitor::ProcessRootRenderNode(RSRootRenderNode& node)
 #endif
         return;
     }
+
     auto surface = surfaceFrame->GetSurface();
+
     if (surface == nullptr) {
         ROSEN_LOGE("surface null.");
         return;
     }
+
     if (surface->GetCanvas() == nullptr) {
         ROSEN_LOGE("surface.GetCanvas is null.");
         return;
     }
+
+    OhosPrintLog("RSRenderThreadVisitor::ProcessRootRenderNode");
 
 #ifdef ROSEN_OHOS
     // if listenedCanvas is nullptr, that means disabled or listen failed
@@ -616,6 +633,7 @@ void RSRenderThreadVisitor::ProcessCanvasRenderNode(RSCanvasRenderNode& node)
         return;
     }
 #endif
+    OhosPrintLog(("RSRenderThreadVisitor::ProcessCanvasRenderNode id="+std::to_string(node.GetId())).c_str());
     const auto& property = node.GetRenderProperties();
     if (property.IsSpherizeValid()) {
         if (node.GetCacheType() != CacheType::ANIMATE_PROPERTY) {

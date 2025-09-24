@@ -39,7 +39,7 @@ ohos_shared_library("ace_ndk") {
     "//foundation/arkui/ace_engine/frameworks/core/components/xcomponent/native_interface_xcomponent_impl.cpp",
     "event/drag_and_drop_impl.cpp",
     "event/ui_input_event.cpp",
-    "native_interface_xcomponent.cpp",
+    #"native_interface_xcomponent.cpp",
     "node/animate_impl.cpp",
     "node/dialog_model.cpp",
     "node/drawable_descriptor.cpp",
@@ -89,6 +89,8 @@ ohos_shared_library("ace_ndk") {
   } else if (target_os == "android") {
     sources += [ "$ace_root/adapter/android/osal/log_wrapper.cpp" ]
     libs = [ "log" ]
+  } else if (target_os == "ohos_keels") {
+    sources += [ "$ace_root/adapter/ohos_keels/osal/log_wrapper.cpp" ]
   }
 
   subsystem_name = ace_engine_subsystem

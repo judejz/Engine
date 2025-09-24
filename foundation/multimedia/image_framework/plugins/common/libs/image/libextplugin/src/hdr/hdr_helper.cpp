@@ -29,7 +29,7 @@
 #ifdef HEIF_HW_DECODE_ENABLE
 #include "heif_impl/HeifDecoder.h"
 #endif
-#if !defined(IOS_PLATFORM) && !defined(ANDROID_PLATFORM)
+#if !defined(IOS_PLATFORM) && !defined(ANDROID_PLATFORM) && !defined(OHOS_KEELS_PLATFORM)
 #include "v1_0/hdr_static_metadata.h"
 #endif
 
@@ -43,7 +43,7 @@ namespace OHOS {
 namespace ImagePlugin {
 using namespace std;
 using namespace Media;
-#if !defined(IOS_PLATFORM) && !defined(ANDROID_PLATFORM)
+#if !defined(IOS_PLATFORM) && !defined(ANDROID_PLATFORM) && !defined(OHOS_KEELS_PLATFORM)
 using namespace HDI::Display::Graphic::Common::V1_0;
 #endif
 constexpr uint8_t JPEG_MARKER_PREFIX = 0xFF;

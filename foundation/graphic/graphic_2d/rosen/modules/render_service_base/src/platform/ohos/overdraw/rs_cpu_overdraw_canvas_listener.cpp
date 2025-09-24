@@ -19,6 +19,8 @@
 
 #include "platform/ohos/overdraw/rs_overdraw_controller.h"
 
+void OhosPrintLog(const char *msg);
+
 namespace OHOS {
 namespace Rosen {
 RSCPUOverdrawCanvasListener::RSCPUOverdrawCanvasListener(Drawing::Canvas& canvas) : RSCanvasListener(canvas) {}
@@ -145,6 +147,7 @@ void RSCPUOverdrawCanvasListener::DrawRegion(const Drawing::Region& region)
 void RSCPUOverdrawCanvasListener::DrawTextBlob(
     const Drawing::TextBlob* blob, const Drawing::scalar x, const Drawing::scalar y)
 {
+    OhosPrintLog("RSCPUOverdrawCanvasListener::DrawTextBlob");
     if (blob == nullptr) {
         return;
     }

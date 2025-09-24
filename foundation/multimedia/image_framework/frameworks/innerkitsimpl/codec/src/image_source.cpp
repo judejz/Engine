@@ -55,7 +55,7 @@
 #include "securec.h"
 #include "source_stream.h"
 #include "image_dfx.h"
-#if defined(ANDROID_PLATFORM) || defined(IOS_PLATFORM)
+#if defined(ANDROID_PLATFORM) || defined(IOS_PLATFORM) || defined(OHOS_KEELS_PLATFORM)
 #include "include/jpeg_decoder.h"
 #else
 #include "surface_buffer.h"
@@ -1189,7 +1189,7 @@ unique_ptr<PixelMap> ImageSource::CreatePixelMap(uint32_t index, const DecodeOpt
             context.allocatorType = AllocatorType::SHARE_MEM_ALLOC;
         }
     }
-#if defined(ANDROID_PLATFORM) || defined(IOS_PLATFORM)
+#if defined(ANDROID_PLATFORM) || defined(IOS_PLATFORM) || defined(OHOS_KEELS_PLATFORM)
     context.allocatorType = AllocatorType::HEAP_ALLOC;
 #endif
     errorCode = mainDecoder_->Decode(index, context);
@@ -1501,7 +1501,7 @@ uint32_t ImageSource::ModifyImageProperty(
 {
     ImageDataStatistics imageDataStatistics("[ImageSource]ModifyImageProperty by path.");
 
-#if !defined(IOS_PLATFORM) && !defined(ANDROID_PLATFORM)
+#if !defined(IOS_PLATFORM) && !defined(ANDROID_PLATFORM) && !defined(OHOS_KEELS_PLATFORM)
     if (!std::filesystem::exists(path)) {
         return ERR_IMAGE_SOURCE_DATA;
     }
@@ -1844,7 +1844,7 @@ NATIVEEXPORT void ImageSource::SetExifMetadata(std::shared_ptr<ExifMetadata>& pt
 
 uint32_t ImageSource::RemoveImageProperties(uint32_t index, const std::set<std::string>& keys, const std::string& path)
 {
-#if !defined(IOS_PLATFORM) && !defined(ANDROID_PLATFORM)
+#if !defined(IOS_PLATFORM) && !defined(ANDROID_PLATFORM) && !defined(OHOS_KEELS_PLATFORM)
     if (!std::filesystem::exists(path)) {
         return ERR_IMAGE_SOURCE_DATA;
     }
@@ -3108,7 +3108,7 @@ static bool ReadFileAndResoveAstc(
 }
 
 unique_ptr<PixelMap> ImageSource::CreatePixelMapForASTC(uint32_t& errorCode, bool fastAstc)
-#if defined(ANDROID_PLATFORM) || defined(IOS_PLATFORM)
+#if defined(ANDROID_PLATFORM) || defined(IOS_PLATFORM) || defined(OHOS_KEELS_PLATFORM)
 {
     errorCode = ERROR;
     return nullptr;

@@ -15,6 +15,8 @@
 
 #include "texgine_canvas.h"
 
+void OhosPrintLog(const char *msg);
+
 namespace OHOS {
 namespace Rosen {
 namespace TextEngine {
@@ -89,6 +91,7 @@ void TexgineCanvas::DrawRRect(const TexgineRect& rect, const TexginePaint& paint
 void TexgineCanvas::DrawTextBlob(
     const std::shared_ptr<TexgineTextBlob>& blob, float x, float y, const TexginePaint& paint)
 {
+    OhosPrintLog("TexgineCanvas::DrawTextBlob");
     if (canvas_ == nullptr || blob == nullptr) {
         return;
     }

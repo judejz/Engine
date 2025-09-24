@@ -29,6 +29,8 @@
 #include "utils/log.h"
 #include "sandbox_utils.h"
 
+void OhosPrintLog(const char *msg);
+
 namespace OHOS {
 namespace Rosen {
 namespace Drawing {
@@ -369,6 +371,7 @@ void RecordingCanvas::DrawPicture(const Picture& picture)
 
 void RecordingCanvas::DrawTextBlob(const TextBlob* blob, const scalar x, const scalar y)
 {
+    OhosPrintLog("RecordingCanvas::DrawTextBlob");
     static uint64_t shiftedPid = static_cast<uint64_t>(GetRealPid()) << 32; // 32 for 64-bit unsignd number shift
     if (!blob) {
         return;

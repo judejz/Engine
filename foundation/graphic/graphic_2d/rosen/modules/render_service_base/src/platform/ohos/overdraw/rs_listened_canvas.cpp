@@ -18,6 +18,8 @@
 #include "platform/common/rs_log.h"
 #include "platform/ohos/overdraw/rs_canvas_listener.h"
 
+void OhosPrintLog(const char *msg);
+
 namespace OHOS {
 namespace Rosen {
 RSListenedCanvas::RSListenedCanvas(Drawing::Canvas& canvas) : RSPaintFilterCanvas(&canvas) {}
@@ -149,6 +151,7 @@ void RSListenedCanvas::DrawRegion(const Drawing::Region& region)
 
 void RSListenedCanvas::DrawTextBlob(const Drawing::TextBlob* blob, const Drawing::scalar x, const Drawing::scalar y)
 {
+    OhosPrintLog("RSListenedCanvas::DrawTextBlob");
     RSPaintFilterCanvas::DrawTextBlob(blob, x, y);
     if (listener_ != nullptr) {
         listener_->DrawTextBlob(blob, x, y);

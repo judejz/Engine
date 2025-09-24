@@ -20,6 +20,7 @@
 #include <memory>
 #include <mutex>
 #include <set>
+#include <string>
 #include <utility>
 
 #include "benchmarks/file_utils.h"
@@ -48,6 +49,8 @@
 #include "render/rs_foreground_effect_filter.h"
 #include "transaction/rs_transaction_proxy.h"
 #include "visitor/rs_node_visitor.h"
+
+void OhosPrintLog(const char *msg);
 
 #ifdef RS_ENABLE_VK
 #include "include/gpu/GrBackendSurface.h"
@@ -212,12 +215,18 @@ const std::set<RSModifierType> BASIC_GEOTRANSFORM_ANIMATION_TYPE = {
 
 RSRenderNode::RSRenderNode(NodeId id, const std::weak_ptr<RSContext>& context, bool isTextureExportNode)
     : id_(id), context_(context), isTextureExportNode_(isTextureExportNode)
-{}
+{
+    std::string msg = "RSRenderNode::RSRenderNode1 id=" + std::to_string(id);
+    OhosPrintLog(msg.c_str());
+}
 
 RSRenderNode::RSRenderNode(
     NodeId id, bool isOnTheTree, const std::weak_ptr<RSContext>& context, bool isTextureExportNode)
     : isOnTheTree_(isOnTheTree), id_(id), context_(context), isTextureExportNode_(isTextureExportNode)
-{}
+{
+    std::string msg = "RSRenderNode::RSRenderNode2 id=" + std::to_string(id);
+    OhosPrintLog(msg.c_str());
+}
 
 void RSRenderNode::AddChild(SharedPtr child, int index)
 {
@@ -225,6 +234,9 @@ void RSRenderNode::AddChild(SharedPtr child, int index)
     if (child == nullptr || child->GetId() == GetId()) {
         return;
     }
+    std::string msg = "RSRenderNode::AddChild id=" + std::to_string(id_) + ",child=" + std::to_string(child->id_);
+    OhosPrintLog(msg.c_str());
+
     // if child already has a parent, remove it from its previous parent
     if (auto prevParent = child->GetParent().lock()) {
         prevParent->RemoveChild(child, true);

@@ -36,10 +36,16 @@
 #include "base/utils/string_utils.h"
 #include "base/thread/background_task_executor.h"
 
+// ohos platform
+#include <napi/native_api.h>
+#include <hilog/log.h>
+#include <ace/xcomponent/native_interface_xcomponent.h>
+
 namespace OHOS {
 
 namespace Rosen {
 void ClearRSImageCache();
+void CreateOhosWindow(void*);
 }
 
 namespace Ace {
@@ -55,6 +61,8 @@ void PreloadPatterMap(const std::string& appRes, const std::string& sysRes);
 
 namespace NG {
 void TxtFontCollectionWarmup();
+class FrameNode;
+void OhosCreateFrameNodeTree();
 }
 
 } // namespace Ace
@@ -547,3 +555,87 @@ void AppMain::ParseHspModuleJson(const std::string& moduleName)
 } // namespace Platform
 } // namespace AbilityRuntime
 } // namespace OHOS
+
+// ohos platform
+void OhosPrintLog(const char *msg) {
+    OH_LOG_Print(LOG_APP, LOG_ERROR, LOG_DOMAIN, "[cjmp]", msg);
+}
+
+static OH_NativeXComponent* nativeXComponent = nullptr;
+
+static OH_NativeXComponent* GetNativeXComponent() {
+    return nativeXComponent;
+}
+
+static napi_value ohosOnCreate(napi_env env, napi_callback_info info) {
+    OH_LOG_Print(LOG_APP, LOG_ERROR, LOG_DOMAIN, "[cjmp]", "ohosOnCreate");
+    return 0;
+}
+
+static void ohosOnSurfaceCreated(OH_NativeXComponent *component, void *window) {
+    uint64_t width, height;
+    OH_NativeXComponent_GetXComponentSize(component, window, &width, &height);
+    OH_LOG_Print(LOG_APP, LOG_ERROR, LOG_DOMAIN, "[cjmp]", "ohosOnSurfaceCreated, width=%{public}ld, height=%{public}ld, windows=%{public}ld",
+                 width, height, reinterpret_cast<int64_t>(window));
+    OHOS::Rosen::CreateOhosWindow(window);
+    OHOS::Rosen::StartRSRenderThread();
+    std::this_thread::sleep_for(std::chrono::milliseconds(100));
+    OHOS::Ace::NG::OhosCreateFrameNodeTree();
+}
+
+static void ohosOnSurfaceChanged(OH_NativeXComponent *component, void *window) {
+    OH_LOG_Print(LOG_APP, LOG_ERROR, LOG_DOMAIN, "[cjmp]", "ohosOnSurfaceChanged");
+}
+
+static void ohosOnSurfaceDestroyed(OH_NativeXComponent *component, void *window) {
+    OH_LOG_Print(LOG_APP, LOG_ERROR, LOG_DOMAIN, "[cjmp]", "ohosOnSurfaceDestroyed");
+}
+
+static void ohosDispatchTouchEvent(OH_NativeXComponent *component, void *window) {
+    OH_LOG_Print(LOG_APP, LOG_ERROR, LOG_DOMAIN, "[cjmp]", "ohosDispatchTouchEvent");
+}
+
+OH_NativeXComponent_Callback ohos_cb;
+
+extern "C" {
+static napi_value Init(napi_env env, napi_value exports) {
+    napi_property_descriptor desc[] = {
+        {"onCreate", nullptr, ohosOnCreate, nullptr, nullptr, nullptr, napi_default, nullptr},
+    };
+    napi_define_properties(env, exports, sizeof(desc) / sizeof(desc[0]), desc);
+
+    napi_value exportInstance = nullptr;
+    OH_NativeXComponent *xComponent = nullptr;
+
+    auto status = napi_get_named_property(env, exports, OH_NATIVE_XCOMPONENT_OBJ, &exportInstance);
+    if (status != napi_ok) {
+        return exports;
+    }
+    status = napi_unwrap(env, exportInstance, reinterpret_cast<void **>(&xComponent));
+    if (status != napi_ok || xComponent == nullptr) {
+        return exports;
+    }
+    nativeXComponent = xComponent;
+    ohos_cb.OnSurfaceCreated = ohosOnSurfaceCreated;
+    ohos_cb.OnSurfaceChanged = ohosOnSurfaceChanged;
+    ohos_cb.OnSurfaceDestroyed = ohosOnSurfaceDestroyed;
+    ohos_cb.DispatchTouchEvent = ohosDispatchTouchEvent;
+
+    auto ret = OH_NativeXComponent_RegisterCallback(xComponent, &ohos_cb);
+    OH_LOG_Print(LOG_APP, LOG_ERROR, LOG_DOMAIN, "[cjmp]", "OH_NativeXComponent_RegisterCallback error code = %{public}d", ret);
+
+    return exports;
+}
+}
+
+static napi_module ohosModule = {
+    .nm_version = 1,
+    .nm_flags = 0,
+    .nm_filename = nullptr,
+    .nm_register_func = Init,
+    .nm_modname = "frame",
+    .nm_priv = ((void *)0),
+    .reserved = { 0 },
+};
+
+extern "C" __attribute__((constructor)) void RegisterEntryModule(void) { napi_module_register(&ohosModule); }
