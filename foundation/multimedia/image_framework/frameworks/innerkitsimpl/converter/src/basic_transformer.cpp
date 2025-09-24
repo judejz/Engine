@@ -27,7 +27,7 @@
 #include "memory.h"
 #endif
 
-#if !defined(_WIN32) && !defined(_APPLE) && !defined(IOS_PLATFORM) && !defined(ANDROID_PLATFORM)
+#if !defined(_WIN32) && !defined(_APPLE) && !defined(ANDROID_PLATFORM) && !defined(IOS_PLATFORM) && !defined(OHOS_KEELS_PLATFORM)
 #include "ashmem.h"
 #include <sys/mman.h>
 #endif
@@ -140,7 +140,7 @@ bool BasicTransformer::CheckAllocateBuffer(
 
 void BasicTransformer::ReleaseBuffer(AllocatorType allocatorType, int fd, int dataSize, uint8_t* buffer)
 {
-#if !defined(_WIN32) && !defined(_APPLE) && !defined(IOS_PLATFORM) && !defined(ANDROID_PLATFORM)
+#if !defined(_WIN32) && !defined(_APPLE) && !defined(ANDROID_PLATFORM) && !defined(IOS_PLATFORM) && !defined(OHOS_KEELS_PLATFORM)
     if (allocatorType == AllocatorType::SHARE_MEM_ALLOC) {
         if (buffer != nullptr) {
             ::munmap(buffer, dataSize);

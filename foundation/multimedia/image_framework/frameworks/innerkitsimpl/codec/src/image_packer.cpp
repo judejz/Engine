@@ -26,7 +26,7 @@
 #include "ostream_packer_stream.h"
 #include "plugin_server.h"
 #include "string_ex.h"
-#if defined(ANDROID_PLATFORM) || defined(IOS_PLATFORM)
+#if defined(IOS_PLATFORM) || defined(ANDROID_PLATFORM) || defined(OHOS_KEELS_PLATFORM)
 #include "include/jpeg_encoder.h"
 #endif
 #ifdef HEIF_HW_ENCODE_ENABLE

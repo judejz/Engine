@@ -21,7 +21,7 @@
 #include "hilog/log.h"
 #include "log_tags.h"
 #include "image_log.h"
-#if !defined(_WIN32) && !defined(_APPLE) && !defined(IOS_PLATFORM) && !defined(ANDROID_PLATFORM)
+#if !defined(_WIN32) && !defined(_APPLE) && !defined(ANDROID_PLATFORM) && !defined(IOS_PLATFORM) && !defined(OHOS_KEELS_PLATFORM)
 #include "v1_0/buffer_handle_meta_key_type.h"
 #include "metadata_convertor.h"
 #include "external_window.h"
@@ -36,7 +36,7 @@
 
 namespace OHOS {
 namespace Media {
-#if !defined(_WIN32) && !defined(_APPLE) && !defined(IOS_PLATFORM) && !defined(ANDROID_PLATFORM)
+#if !defined(_WIN32) && !defined(_APPLE) && !defined(ANDROID_PLATFORM) && !defined(IOS_PLATFORM) && !defined(OHOS_KEELS_PLATFORM)
 using namespace OHOS::HDI::Display::Graphic::Common::V1_0;
 static constexpr uint32_t TRANSFUNC_OFFSET = 8;
 static constexpr uint32_t MATRIX_OFFSET = 16;
@@ -55,7 +55,7 @@ __attribute__((destructor)) void VpeUtilsDeinitLibVpe()
 using CreateT = int32_t (*)(int32_t*);
 using DestoryT = int32_t (*)(int32_t*);
 
-#if !defined(_WIN32) && !defined(_APPLE) && !defined(IOS_PLATFORM) && !defined(ANDROID_PLATFORM)
+#if !defined(_WIN32) && !defined(_APPLE) && !defined(ANDROID_PLATFORM) && !defined(IOS_PLATFORM) && !defined(OHOS_KEELS_PLATFORM)
 using ComposeImageT = int32_t (*)(int32_t, OHNativeWindowBuffer*, OHNativeWindowBuffer*, OHNativeWindowBuffer*, bool);
 using DecomposeImageT = int32_t (*)(int32_t, OHNativeWindowBuffer*, OHNativeWindowBuffer*, OHNativeWindowBuffer*);
 using HdrProcessImageT = int32_t (*)(int32_t, OHNativeWindowBuffer*, OHNativeWindowBuffer*);
@@ -138,7 +138,7 @@ int32_t VpeUtils::DetailEnhancerDestory(void* handle, int32_t* instanceId)
     return destory(instanceId);
 }
 
-#if !defined(_WIN32) && !defined(_APPLE) && !defined(IOS_PLATFORM) && !defined(ANDROID_PLATFORM)
+#if !defined(_WIN32) && !defined(_APPLE) && !defined(ANDROID_PLATFORM) && !defined(IOS_PLATFORM) && !defined(OHOS_KEELS_PLATFORM)
 int32_t VpeUtils::ColorSpaceConverterComposeImage(VpeSurfaceBuffers& sb, bool legacy)
 {
     std::lock_guard<std::mutex> lock(vpeMtx_);

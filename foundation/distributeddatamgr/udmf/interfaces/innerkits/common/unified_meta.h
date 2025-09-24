@@ -26,8 +26,8 @@
 #include <vector>
 #include "visibility.h"
 #include "pixel_map.h"
-#include "string_ex.h"
-#include "want.h"
+#include "utils/c_utils/base/include/string_ex.h"
+#include "foundation/appframework/ability/ability_runtime/cross_platform/interfaces/inner_api/want/want.h"
 
 namespace OHOS {
 namespace UDMF {

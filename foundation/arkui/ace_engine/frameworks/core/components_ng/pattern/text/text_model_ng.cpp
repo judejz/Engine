@@ -111,10 +111,10 @@ RefPtr<FrameNode> TextModelNG::CreateFrameNode(int32_t nodeId, const std::string
     }
     // set draggable for framenode
     if (frameNode->IsFirstBuilding()) {
-        auto pipeline = PipelineContext::GetCurrentContextSafelyWithCheck();
-        CHECK_NULL_RETURN(pipeline, nullptr);
-        auto draggable = pipeline->GetDraggable<TextTheme>();
-        frameNode->SetDraggable(draggable);
+        //auto pipeline = PipelineContext::GetCurrentContextSafelyWithCheck();
+        //CHECK_NULL_RETURN(pipeline, nullptr);
+        //auto draggable = pipeline->GetDraggable<TextTheme>();
+        //frameNode->SetDraggable(draggable);
         auto gestureHub = frameNode->GetOrCreateGestureEventHub();
         CHECK_NULL_RETURN(gestureHub, nullptr);
         gestureHub->SetTextDraggable(true);

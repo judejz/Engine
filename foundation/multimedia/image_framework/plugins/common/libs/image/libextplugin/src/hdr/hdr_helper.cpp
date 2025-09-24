@@ -29,7 +29,7 @@
 #ifdef HEIF_HW_DECODE_ENABLE
 #include "heif_impl/HeifDecoder.h"
 #endif
-#if !defined(IOS_PLATFORM) && !defined(ANDROID_PLATFORM)
+#if !defined(ANDROID_PLATFORM) && !defined(IOS_PLATFORM) && !defined(OHOS_KEELS_PLATFORM)
 #include "v1_0/hdr_static_metadata.h"
 #endif
 
@@ -43,7 +43,7 @@ namespace OHOS {
 namespace ImagePlugin {
 using namespace std;
 using namespace Media;
-#if !defined(IOS_PLATFORM) && !defined(ANDROID_PLATFORM)
+#if !defined(ANDROID_PLATFORM) && !defined(IOS_PLATFORM) && !defined(OHOS_KEELS_PLATFORM)
 using namespace HDI::Display::Graphic::Common::V1_0;
 #endif
 constexpr uint8_t JPEG_MARKER_PREFIX = 0xFF;
@@ -372,7 +372,7 @@ ImageHdrType HdrHelper::CheckHdrType(SkCodec* codec, uint32_t& offset) __attribu
 
 static bool ParseVividJpegStaticMetadata(uint8_t* data, uint32_t& offset, uint32_t size, vector<uint8_t>& staticMetaVec)
 {
-#if defined(_WIN32) || defined(_APPLE) || defined(IOS_PLATFORM) || defined(ANDROID_PLATFORM)
+#if defined(_WIN32) || defined(_APPLE) || defined(IOS_PLATFORM) || defined(ANDROID_PLATFORM) || defined(OHOS_KEELS_PLATFORM)
     return false;
 #else
     uint16_t staticMetadataSize = ImageUtils::BytesToUint16(data, offset);
@@ -802,7 +802,7 @@ static bool GetJpegGainMapMetadata(SkJpegCodec* codec, ImageHdrType type, HdrMet
 #ifdef HEIF_HW_DECODE_ENABLE
 static vector<uint8_t> ParseHeifStaticMetadata(const vector<uint8_t>& displayInfo, const vector<uint8_t>& lightInfo)
 {
-#if defined(_WIN32) || defined(_APPLE) || defined(IOS_PLATFORM) || defined(ANDROID_PLATFORM)
+#if defined(_WIN32) || defined(_APPLE) || defined(IOS_PLATFORM) || defined(ANDROID_PLATFORM) || defined(OHOS_KEELS_PLATFORM)
     return {};
 #else
     HDI::Display::Graphic::Common::V1_0::HdrStaticMetadata staticMetadata {};
@@ -1081,7 +1081,7 @@ static void PackExtendMetadata(vector<uint8_t>& bytes, uint32_t& index, HDRVivid
 // LCOV_EXCL_START
 static bool PackVividStaticMetadata(vector<uint8_t>& bytes, uint32_t& index, vector<uint8_t>& staticVec)
 {
-#if defined(_WIN32) || defined(_APPLE) || defined(IOS_PLATFORM) || defined(ANDROID_PLATFORM)
+#if defined(_WIN32) || defined(_APPLE) || defined(IOS_PLATFORM) || defined(ANDROID_PLATFORM) || defined(OHOS_KEELS_PLATFORM)
     return false;
 #else
     HdrStaticMetadata staticMeta;
