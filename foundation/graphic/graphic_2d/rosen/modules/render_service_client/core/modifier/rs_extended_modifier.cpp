@@ -176,6 +176,7 @@ RSDrawingContext RSExtendedModifierHelper::CreateDrawingContext(NodeId nodeId)
     if (!node) {
         return { nullptr };
     }
+    
     auto recordingCanvas = new ExtendRecordingCanvas(node->GetPaintWidth(), node->GetPaintHeight());
     recordingCanvas->SetIsCustomTextType(node->GetIsCustomTextType());
     recordingCanvas->SetIsCustomTypeface(node->GetIsCustomTypeface());
@@ -196,12 +197,12 @@ std::shared_ptr<Drawing::DrawCmdList> RSExtendedModifierHelper::FinishDrawing(RS
 {
     auto recordingCanvas = static_cast<ExtendRecordingCanvas*>(ctx.canvas);
     if (!recordingCanvas) {
-        RS_LOGW("RSExtendedModifierHelper::FinishDrawing recordingCanvas is nullptr");
+        RS_LOGE("RSExtendedModifierHelper::FinishDrawing recordingCanvas is nullptr");
         return nullptr;
     }
     auto recording = recordingCanvas->GetDrawCmdList();
     if (!recording) {
-        RS_LOGW("RSExtendedModifierHelper::FinishDrawing recording is nullptr");
+        RS_LOGE("RSExtendedModifierHelper::FinishDrawing recording is nullptr");
         delete ctx.canvas;
         ctx.canvas = nullptr;
         return nullptr;

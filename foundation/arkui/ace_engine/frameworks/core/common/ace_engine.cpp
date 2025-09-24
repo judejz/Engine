@@ -17,6 +17,7 @@
 
 #include <csignal>
 #include <cstdio>
+#include <string>
 
 #include "base/log/log.h"
 #include "base/memory/memory_monitor.h"

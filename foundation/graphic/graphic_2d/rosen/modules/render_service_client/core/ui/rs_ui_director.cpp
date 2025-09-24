@@ -14,6 +14,7 @@
  */
 
 #include "ui/rs_ui_director.h"
+#include <string>
 
 #include "rs_trace.h"
 #include "sandbox_utils.h"

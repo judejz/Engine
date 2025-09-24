@@ -16,6 +16,7 @@
 #include "core/components_ng/pattern/text/text_layout_algorithm.h"
 
 #include <limits>
+#include <string>
 
 #include "base/geometry/dimension.h"
 #include "base/log/ace_trace.h"

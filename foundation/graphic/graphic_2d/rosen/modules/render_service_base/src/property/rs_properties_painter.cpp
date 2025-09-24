@@ -36,6 +36,7 @@
 
 #include <cstdint>
 #include <algorithm>
+#include <string>
 
 #include "draw/canvas.h"
 #include "draw/clip.h"

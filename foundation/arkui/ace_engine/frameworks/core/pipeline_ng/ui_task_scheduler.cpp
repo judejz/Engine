@@ -29,6 +29,7 @@
 #include "core/components_ng/pattern/custom/custom_node.h"
 #include "core/components_v2/inspector/inspector_constants.h"
 #include "core/pipeline_ng/pipeline_context.h"
+#include <string>
 
 namespace OHOS::Ace::NG {
 namespace {
@@ -124,7 +125,7 @@ void UITaskScheduler::FlushLayoutTask(bool forceUseMainThread)
 {
     CHECK_RUN_ON(UI);
     ACE_FUNCTION_TRACE();
-    if (dirtyLayoutNodes_.empty()) {
+    if (dirtyLayoutNodes_.empty() && syncGeometryNodeTasks_.empty()) {
         return;
     }
 #ifdef FFRT_EXISTS

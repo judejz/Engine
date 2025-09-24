@@ -15,6 +15,7 @@
 
 #include "transaction/rs_transaction_proxy.h"
 #include <stdlib.h>
+#include <string>
 
 #include "platform/common/rs_log.h"
 

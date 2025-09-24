@@ -16,6 +16,7 @@
 #include "pipeline/rs_render_thread_visitor.h"
 
 #include <cmath>
+#include <string>
 #include "draw/color.h"
 #include "drawing/engine_adapter/impl_interface/matrix_impl.h"
 
@@ -74,12 +75,12 @@ bool RSRenderThreadVisitor::IsValidRootRenderNode(RSRootRenderNode& node)
         return false;
     }
     if (!node.enableRender_) {
-        ROSEN_LOGD("RootNode %{public}s: Invisible", ptr->GetName().c_str());
+        ROSEN_LOGE("RootNode %{public}s: Invisible", ptr->GetName().c_str());
         return false;
     }
     if (node.GetSuggestedBufferWidth() <= 0 || node.GetSuggestedBufferHeight() <= 0) {
         ROSEN_LOGD("Root %{public}s: Negative width or height [%{public}f %{public}f]", ptr->GetName().c_str(),
-            node.GetSuggestedBufferWidth(), node.GetSuggestedBufferHeight());
+             node.GetSuggestedBufferWidth(), node.GetSuggestedBufferHeight());
         return false;
     }
     return true;
@@ -151,6 +152,7 @@ void RSRenderThreadVisitor::PrepareCanvasRenderNode(RSCanvasRenderNode& node)
     if (!node.ShouldPaint() || curDirtyManager_ == nullptr) {
         return;
     }
+
     bool dirtyFlag = dirtyFlag_;
     auto nodeParent = node.GetParent().lock();
     dirtyFlag_ = node.Update(*curDirtyManager_, nodeParent, dirtyFlag_);
@@ -425,6 +427,7 @@ void RSRenderThreadVisitor::ProcessRootRenderNode(RSRootRenderNode& node)
         ROSEN_LOGE("ProcessRoot %{public}s: No RSSurface found", ptr->GetName().c_str());
         return;
     }
+
     // Update queue size for each process loop in case it dynamically changes
     queueSize_ = rsSurface->GetQueueSize();
 
@@ -456,6 +459,7 @@ void RSRenderThreadVisitor::ProcessRootRenderNode(RSRootRenderNode& node)
         std::static_pointer_cast<RSSurfaceOhosVulkan>(rsSurface)->SetSkContext(skContext);
     }
 #endif
+
     uiTimestamp_ = RSRenderThread::Instance().GetUITimestamp();
     RS_TRACE_BEGIN(ptr->GetName() + " rsSurface->RequestFrame");
 #ifdef ROSEN_OHOS
@@ -475,11 +479,14 @@ void RSRenderThreadVisitor::ProcessRootRenderNode(RSRootRenderNode& node)
 #endif
         return;
     }
+
     auto surface = surfaceFrame->GetSurface();
+
     if (surface == nullptr) {
         ROSEN_LOGE("surface null.");
         return;
     }
+
     if (surface->GetCanvas() == nullptr) {
         ROSEN_LOGE("surface.GetCanvas is null.");
         return;

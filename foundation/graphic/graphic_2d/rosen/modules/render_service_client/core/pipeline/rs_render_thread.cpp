@@ -16,6 +16,7 @@
 #include "pipeline/rs_render_thread.h"
 
 #include <cstdint>
+#include <string>
 
 #include "rs_trace.h"
 #include "sandbox_utils.h"
@@ -169,6 +170,11 @@ void StartRSRenderThread()
     RSRenderThread::Instance().Start();
 }
 
+void RSRenderThreadRequestNextVSync()
+{
+    RSRenderThread::Instance().RequestNextVSync();
+}
+
 void RSRenderThread::Start()
 {
     if (running_.load()) {
@@ -318,10 +324,10 @@ void RSRenderThread::RenderLoop()
         return;
     }
     receiver_->Init();
-    if (hasSkipVsync_) {
-        hasSkipVsync_ = false;
-        RSRenderThread::Instance().RequestNextVSync();
-    }
+    //if (hasSkipVsync_) {
+    //    hasSkipVsync_ = false;
+    //    RSRenderThread::Instance().RequestNextVSync();
+    //}
 #ifdef ROSEN_PREVIEW
     static auto onSizeChange = [&](int width, int height) {
         if (isRunning_) {
@@ -359,9 +365,9 @@ void RSRenderThread::OnVsync(uint64_t timestamp, int64_t frameCount)
     mValue = (mValue + 1) % 2; // 1 and 2 is Calculated parameters
     RS_TRACE_INT("Vsync-client", mValue);
     timestamp_ = timestamp;
-    if (activeWindowCnt_.load() > 0) {
+    // if (activeWindowCnt_.load() > 0) {
         mainFunc_(); // start render-loop now
-    }
+    // }
 #ifdef ROSEN_PREVIEW
     isRunning_ = false;
 #endif
@@ -530,6 +536,7 @@ void RSRenderThread::Render()
         ROSEN_LOGE("RSRenderThread::Render, rootNode is nullptr");
         return;
     }
+
     if (visitor_ == nullptr) {
         visitor_ = std::make_shared<RSRenderThreadVisitor>();
     }

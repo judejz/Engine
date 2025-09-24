@@ -14,6 +14,7 @@
  */
 
 #include "core/components_ng/pattern/text/text_content_modifier.h"
+#include <string>
 
 #include "base/log/ace_trace.h"
 #include "base/utils/utils.h"
@@ -158,6 +159,7 @@ void TextContentModifier::SetDefaultFontWeight(const TextStyle& textStyle)
 
 void TextContentModifier::SetDefaultTextColor(const TextStyle& textStyle)
 {
+    //animatableTextColor_ = MakeRefPtr<AnimatablePropertyColor>(LinearColor(textStyle.GetTextColor()));
     animatableTextColor_ = MakeRefPtr<AnimatablePropertyColor>(LinearColor(textStyle.GetTextColor()));
     AttachProperty(animatableTextColor_);
 }

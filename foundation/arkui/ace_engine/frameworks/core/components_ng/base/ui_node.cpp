@@ -15,6 +15,7 @@
 #include "core/components_ng/base/ui_node.h"
 
 #include <memory>
+#include <string>
 
 #include "base/geometry/ng/point_t.h"
 #include "base/log/ace_checker.h"

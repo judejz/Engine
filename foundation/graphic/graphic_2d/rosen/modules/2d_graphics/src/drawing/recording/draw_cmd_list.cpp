@@ -17,6 +17,7 @@
 
 #include <cstddef>
 #include <memory>
+#include <string>
 
 #include "recording/draw_cmd.h"
 #include "recording/recording_canvas.h"

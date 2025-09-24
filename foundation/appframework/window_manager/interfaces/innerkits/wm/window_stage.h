@@ -16,7 +16,7 @@
 #ifndef INTERFACES_INNERKITS_WINDOW_STAGE_H
 #define INTERFACES_INNERKITS_WINDOW_STAGE_H
 
-#ifndef IOS_PLATFORM
+#ifdef ANDROID_PLATFORM
 #include "jni.h"
 #endif
 #include <memory>
@@ -41,16 +41,7 @@ public:
      */
     ~WindowStage();
 
-#ifdef IOS_PLATFORM
-    /**
-     * Init a WindowStage instance based on the parameters displayId, context, listener and option.
-     *
-     * @param context current ability context
-     * @param view the object of the WindowStageView
-     * @return void
-     */
-    void Init(const std::shared_ptr<AbilityRuntime::Platform::Context>& context, void* windowView);
-#else
+#ifdef ANDROID_PLATFORM
     /**
      * Init a WindowStage instance based on the parameters displayId, context, listener and option.
      *
@@ -60,6 +51,15 @@ public:
      * @return void
      */
     void Init(const std::shared_ptr<AbilityRuntime::Platform::Context>& context, jobject windowStageView, JNIEnv* env);
+ #else
+    /**
+     * Init a WindowStage instance based on the parameters displayId, context, listener and option.
+     *
+     * @param context current ability context
+     * @param view the object of the WindowStageView
+     * @return void
+     */
+    void Init(const std::shared_ptr<AbilityRuntime::Platform::Context>& context, void* windowView);
 #endif
 
     /**

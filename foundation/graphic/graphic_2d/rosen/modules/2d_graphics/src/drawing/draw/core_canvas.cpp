@@ -338,7 +338,54 @@ void CoreCanvas::DrawSVGDOM(const sk_sp<SkSVGDOM>& svgDom)
 
 void CoreCanvas::DrawTextBlob(const TextBlob* blob, const scalar x, const scalar y)
 {
-    DRAW_API_WITH_PAINT_LOOPER(DrawTextBlob, blob, x, y);
+    //DRAW_API_WITH_PAINT_LOOPER(DrawTextBlob, blob, x, y);
+        do {
+        bool brushValid = paintBrush_.IsValid();
+        bool penValid = paintPen_.IsValid();
+        if (!brushValid && !penValid) {
+            impl_->DrawTextBlob(blob,x,y, defaultPaint_);
+            return;
+        }
+        if (brushValid && penValid && Paint::CanCombinePaint(paintBrush_, paintPen_)) {
+            paintPen_.SetStyle(Paint::PaintStyle::PAINT_FILL_STROKE);
+            std::shared_ptr looper = paintPen_.GetLooper();
+            if (looper != nullptr) {
+                Paint looperPaint;
+                GetLooperPaint(paintPen_, looperPaint);
+                impl_->Save();
+                impl_->Translate(looper->GetXOffset(), looper->GetYOffset());
+                impl_->DrawTextBlob(blob,x,y, looperPaint);
+                impl_->Restore();
+            }
+            impl_->DrawTextBlob(blob,x,y, paintPen_);
+            paintPen_.SetStyle(Paint::PaintStyle::PAINT_STROKE);
+            return;
+        }
+        if (brushValid) {
+            std::shared_ptr looper = paintBrush_.GetLooper();
+            if (looper != nullptr) {
+                Paint looperPaint;
+                GetLooperPaint(paintBrush_, looperPaint);
+                impl_->Save();
+                impl_->Translate(looper->GetXOffset(), looper->GetYOffset());
+                impl_->DrawTextBlob(blob,x,y, looperPaint);
+                impl_->Restore();
+            }
+            impl_->DrawTextBlob(blob,x,y, paintBrush_);
+        }
+        if (penValid) {
+            std::shared_ptr looper = paintPen_.GetLooper();
+            if (looper != nullptr) {
+                Paint looperPaint;
+                GetLooperPaint(paintPen_, looperPaint);
+                impl_->Save();
+                impl_->Translate(looper->GetXOffset(), looper->GetYOffset());
+                impl_->DrawTextBlob(blob,x,y, looperPaint);
+                impl_->Restore();
+            }
+            impl_->DrawTextBlob(blob,x,y, paintPen_);
+        }
+    } while (0);
 }
 
 void CoreCanvas::DrawSingleCharacter(int32_t unicode, const Font& font, scalar x, scalar y)
