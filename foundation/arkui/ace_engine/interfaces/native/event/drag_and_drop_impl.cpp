@@ -19,8 +19,8 @@
 #include "interfaces/native/node/node_model.h"
 #include "native_node.h"
 #include "native_type.h"
-#include "ndk_data_conversion.h"
-#include "pixelmap_native_impl.h"
+//#include "ndk_data_conversion.h"
+//#include "pixelmap_native_impl.h"
 #include "securec.h"
 
 #include "base/error/error_code.h"
@@ -30,6 +30,9 @@
 #include "frameworks/core/common/ace_engine.h"
 #include "frameworks/core/common/container.h"
 #include "frameworks/core/interfaces/native/node/node_api.h"
+
+#include "foundation/distributeddatamgr/udmf/interfaces/innerkits/common/unified_meta.h"
+#include "foundation/distributeddatamgr/udmf/interfaces/innerkits/data/unified_data.h"
 
 #ifdef __cplusplus
 extern "C" {
@@ -76,10 +79,10 @@ int32_t OH_ArkUI_DragEvent_GetUdmfData(ArkUI_DragEvent* event, OH_UdmfData* data
     auto unifiedData =
         std::make_shared<OHOS::UDMF::UnifiedData>(*reinterpret_cast<OHOS::UDMF::UnifiedData*>(dragEvent->unifiedData));
 
-    auto status = OHOS::UDMF::NdkDataConversion::GetNdkUnifiedData(unifiedData, data);
+    /*auto status = OHOS::UDMF::NdkDataConversion::GetNdkUnifiedData(unifiedData, data);
     if (status) {
         return ARKUI_ERROR_CODE_PARAM_INVALID;
-    }
+    }*/
     return ARKUI_ERROR_CODE_NO_ERROR;
 }
 
@@ -287,24 +290,24 @@ ArkUI_DragEvent* OH_ArkUI_DragAndDropInfo_GetDragEvent(ArkUI_DragAndDropInfo* dr
 
 int32_t OH_ArkUI_StartDrag(ArkUI_DragAction* dragAction)
 {
-    if (!dragAction) {
-        return ARKUI_ERROR_CODE_PARAM_INVALID;
-    }
-    auto* dragActions = reinterpret_cast<ArkUIDragAction*>(dragAction);
-    auto* impl = OHOS::Ace::NodeModel::GetFullImpl();
-    if (!dragActions || !impl) {
-        return ARKUI_ERROR_CODE_PARAM_INVALID;
-    }
-    std::vector<std::shared_ptr<OHOS::Media::PixelMap>> pixelMapList;
-    auto pixelmapArray = reinterpret_cast<OH_PixelmapNative**>(dragActions->pixelmapNativeList);
-    for (int32_t index = 0; index < dragActions->size; index++) {
-        if (!pixelmapArray[index]) {
-            continue;
-        }
-        pixelMapList.push_back(pixelmapArray[index]->GetInnerPixelmap());
-    }
-    dragActions->pixelmapArray = reinterpret_cast<void**>(pixelMapList.data());
-    impl->getDragAdapterAPI()->startDrag(dragActions);
+    //if (!dragAction) {
+    //    return ARKUI_ERROR_CODE_PARAM_INVALID;
+    //}
+    //auto* dragActions = reinterpret_cast<ArkUIDragAction*>(dragAction);
+    //auto* impl = OHOS::Ace::NodeModel::GetFullImpl();
+    //if (!dragActions || !impl) {
+    //    return ARKUI_ERROR_CODE_PARAM_INVALID;
+    //}
+    //std::vector<std::shared_ptr<OHOS::Media::PixelMap>> pixelMapList;
+    //auto pixelmapArray = reinterpret_cast<OH_PixelmapNative**>(dragActions->pixelmapNativeList);
+    //for (int32_t index = 0; index < dragActions->size; index++) {
+    //    if (!pixelmapArray[index]) {
+    //        continue;
+    //    }
+    //    pixelMapList.push_back(pixelmapArray[index]->GetInnerPixelmap());
+    //}
+    //dragActions->pixelmapArray = reinterpret_cast<void**>(pixelMapList.data());
+    //impl->getDragAdapterAPI()->startDrag(dragActions);
     return ARKUI_ERROR_CODE_NO_ERROR;
 }
 

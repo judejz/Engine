@@ -41,9 +41,11 @@
 #include "image/bitmap.h"
 #include "image/image_info.h"
 #endif
-#include "resource_manager.h"
+#include "resource_management/interfaces/inner_api/include/resource_manager.h"
 
 #include "drawable_descriptor_log.h"
+
+#include "rstate.h"
 
 namespace OHOS::Ace::Napi {
 using OptionalPixelMap = std::optional<std::shared_ptr<Media::PixelMap>>;

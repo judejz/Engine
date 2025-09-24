@@ -15,9 +15,9 @@
 #ifndef UDMF_UNIFIED_DATA_PROPERTIES_H
 #define UDMF_UNIFIED_DATA_PROPERTIES_H
 
-#include "want_params.h"
-#include "unified_meta.h"
-#include "visibility.h"
+#include "foundation/appframework/ability/ability_runtime/cross_platform/interfaces/inner_api/want/want_params.h"
+#include "foundation/distributeddatamgr/udmf/interfaces/innerkits/common/unified_meta.h"
+#include "foundation/distributeddatamgr/udmf/interfaces/innerkits/common/visibility.h"
 namespace OHOS {
 namespace UDMF {
 class API_EXPORT UnifiedDataProperties {
