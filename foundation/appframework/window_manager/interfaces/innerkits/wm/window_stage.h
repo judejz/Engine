@@ -17,7 +17,8 @@
 #define INTERFACES_INNERKITS_WINDOW_STAGE_H
 
 #ifndef IOS_PLATFORM
-#include "jni.h"
+//#include "jni.h"
+#include "jni_environment.h"
 #endif
 #include <memory>
 #include "ability_context.h"
