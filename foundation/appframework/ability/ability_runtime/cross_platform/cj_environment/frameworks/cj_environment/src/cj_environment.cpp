@@ -19,6 +19,8 @@
 
 #include "hilog.h"
 #include "cj_invoker.h"
+
+#undef __OHOS__
 #ifdef __OHOS__
 #include <dlfcn.h>
 #endif

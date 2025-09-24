@@ -33,9 +33,11 @@ std::atomic<int32_t> recentActiveId_(DEFAULT_ID);
 std::atomic<int32_t> recentForegroundId_(DEFAULT_ID);
 } // namespace
 
+//TODO container scope
 int32_t ContainerScope::CurrentId()
 {
-    return currentId_;
+    return 1;
+    //return currentId_;
 }
 
 int32_t ContainerScope::DefaultId()

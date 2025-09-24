@@ -1,0 +1,438 @@
+diff --git a/BUILD.gn b/BUILD.gn
+index db9d4619..4d668ced 100644
+--- a/BUILD.gn
++++ b/BUILD.gn
+@@ -43,7 +43,7 @@ config("skia_wno") {
+     "-Wno-unused-variable",
+     "-Wno-c++17-extensions",
+   ]
+-  if (is_ohos && is_clang && (target_cpu == "arm" || target_cpu == "arm64")) {
++  if (is_ohos_keels && is_clang && (target_cpu == "arm" || target_cpu == "arm64")) {
+     cflags += [ "-flto=thin" ]
+     if (enhanced_opt) {
+       cflags += [ "-fwhole-program-vtables" ]
+@@ -82,12 +82,12 @@ config("skia_public") {
+   if (defined(skia_use_xeg) && skia_use_xeg) {
+     defines += [ "SKIA_USE_XEG" ]
+   }
+-  if (is_ohos && (target_cpu == "arm" || target_cpu == "arm64")) {
++  if (is_ohos_keels && (target_cpu == "arm" || target_cpu == "arm64")) {
+     defines += [
+       "SKIA_OHOS",
+-      "SKIA_OHOS_FOR_OHOS_TRACE",
++      #"SKIA_OHOS_FOR_OHOS_TRACE",
+       "SKIA_OHOS_FOR_OHOS_LOG",
+-      "SKIA_OHOS_SHADER_REDUCE",
++      #"SKIA_OHOS_SHADER_REDUCE",
+       "SKIA_DFX_FOR_OHOS",
+     ]
+   }
+@@ -130,7 +130,7 @@ config("skia_public") {
+   if (!skia_enable_skgpu_v1) {
+     defines += [ "SK_GPU_V1=0" ]
+   }
+-  if (ace_enable_skia_small_page_texture && is_ohos) {
++  if (ace_enable_skia_small_page_texture && is_ohos_keels) {
+     defines += [ "SK_ENABLE_SMALL_PAGE" ]
+   }
+ 
+@@ -769,6 +769,8 @@ optional("fontmgr_win") {
+     deps = [
+       ":fontmgr_symbol_load",
+       "${skia_third_party_dir}/expat",
++      "//third_party/jsoncpp:jsoncpp_static",
++      "//third_party/bounds_checking_function:libsec_static",
+     ]
+     if (is_arkui_x) {
+       deps += [ "//third_party/jsoncpp:jsoncpp_static" ]
+@@ -778,7 +780,7 @@ optional("fontmgr_win") {
+   }
+ }
+ 
+-if (use_oh_skia && !is_arkui_x) {
++if (use_oh_skia && is_ohos_keels) {
+   ohos_prebuilt_etc("ohos_fontconfig.json") {
+     source = "//third_party/skia/src/ports/skia_ohos/config/fontconfig.json"
+     part_name = "skia"
+@@ -809,6 +811,8 @@ if (use_oh_skia && !is_arkui_x) {
+       "//third_party/skia/src/core",
+       "//third_party/skia/src/ports",
+       "//third_party/skia/src/ports/skia_ohos",
++      "//third_party/bounds_checking_function/include",
++      "//third_party/jsoncpp/include"
+     ]
+ 
+     deps = [
+@@ -816,11 +820,13 @@ if (use_oh_skia && !is_arkui_x) {
+       ":typeface_freetype",
+       "${skia_third_party_dir}/expat",
+     ]
+-    external_deps = [ "jsoncpp:jsoncpp_static" ]
+-    if (is_component_build) {
+-      external_deps += [ "bounds_checking_function:libsec_shared" ]
+-    } else {
+-      external_deps += [ "bounds_checking_function:libsec_static" ]
++    if (!is_ohos_keels) {
++      external_deps = [ "jsoncpp:jsoncpp_static" ]
++      if (is_component_build) {
++        external_deps += [ "bounds_checking_function:libsec_shared" ]
++      } else {
++        external_deps += [ "bounds_checking_function:libsec_static" ]
++      }
+     }
+ 
+     deps += [ ":ohos_fontconfig.json" ]
+@@ -828,11 +834,17 @@ if (use_oh_skia && !is_arkui_x) {
+     if (graphic_2d_feature_wuji_enable) {
+       deps += [ "$ace_graphic_ext:ohos_fonts_wuji" ]
+     } else if (ace_engine_standard_fonts_enable) {
+-      deps += [
+-        "//base/global/system_resources:ohos_fonts",
+-        "//third_party/noto-cjk:fonts_notocjk",
+-        "//third_party/notofonts:fonts_notofonts",
+-      ]
++      if (is_ohos_keels) {
++        deps += [
++          "//utils/global/system_resources:ohos_fonts",
++        ]
++      } else {
++        deps += [
++          "//base/global/system_resources:ohos_fonts",
++          "//third_party/noto-cjk:fonts_notocjk",
++          "//third_party/notofonts:fonts_notofonts",
++        ]
++      }
+     }
+ 
+     if (use_mingw_win) {
+@@ -841,11 +853,15 @@ if (use_oh_skia && !is_arkui_x) {
+       defines = [ "SK_BUILD_FONT_MGR_FOR_PREVIEW_MAC" ]
+     } else if (use_linux) {
+       defines = [ "SK_BUILD_FONT_MGR_FOR_PREVIEW_LINUX" ]
+-    } else if (is_ohos) {
+-      external_deps += [ "init:libbegetutil" ]
++    } else if (is_ohos_keels) {
+       defines = [ "SK_BUILD_FONT_MGR_FOR_OHOS" ]
+     }
+   }
++  optional("fontmgr_ohos_factory") {
++    enabled = skia_enable_fontmgr_ohos
++    deps = [ ":fontmgr_ohos" ]
++    sources = [ "src/ports/skia_ohos/SkFontMgr_ohos_factory.cpp" ]
++  }
+ }
+ 
+ optional("fontmgr_win_factory") {
+@@ -1167,12 +1183,12 @@ optional("gpu") {
+ 
+       # this lib is required to link against AHardwareBuffer
+       libs += [ "android" ]
+-    } else if (skia_use_egl || is_ohos) {
++    } else if (skia_use_egl || is_ohos_keels) {
+       sources += [
+         "src/gpu/gl/egl/GrGLMakeEGLInterface.cpp",
+         "src/gpu/gl/egl/GrGLMakeNativeInterface_egl.cpp",
+       ]
+-      if (use_oh_skia) {
++      if (use_oh_skia && !is_ohos_keels) {
+         external_deps = [
+           "egl:libEGL",
+           "hitrace:hitrace_meter",
+@@ -1821,7 +1837,7 @@ if (use_oh_skia) {
+   }
+ 
+   config("skia_canvaskit_link_config") {
+-    if (is_ohos && is_clang && (target_cpu == "arm" || target_cpu == "arm64")) {
++    if (is_ohos_keels && is_clang && (target_cpu == "arm" || target_cpu == "arm64")) {
+       ldflags = [
+         "-Wl,--lto-O2",
+         "-Wl,-mllvm",
+@@ -1870,7 +1886,7 @@ if (use_oh_skia) {
+       ":xps",
+     ]
+ 
+-    if (is_arkui_x) {
++    if (is_arkui_x && !is_ohos_keels) {
+       deps -= [ ":fontmgr_ohos" ]
+     }
+ 
+@@ -2026,7 +2042,7 @@ if (use_oh_skia) {
+       ]
+       libs += [ "dl" ]
+     }
+-    if (is_ohos) {
++    if (is_ohos_keels) {
+       sources += [ "//third_party/skia/src/ports/SkDebug_ohos.cpp" ]
+       external_deps = [
+         "bounds_checking_function:libsec_shared",
+@@ -2512,10 +2528,10 @@ if (skia_enable_tools) {
+     # We need the GLTestContext on Vulkan-only builds for the persistent GL context workaround in
+     # in GrContextFactory. This only matters for OSes that can run Vulkan.
+     if ((skia_use_gl || skia_use_vulkan) && target_cpu != "wasm") {
+-      if (is_android || skia_use_egl || is_ohos) {
++      if (is_android || skia_use_egl || is_ohos_keels) {
+         sources += [ "tools/gpu/gl/egl/CreatePlatformGLTestContext_egl.cpp" ]
+ 
+-        if (is_ohos) {
++        if (is_ohos_keels) {
+           include_dirs = [ "//third_party/EGL/api" ]
+           external_deps = [
+             "graphic_2d:EGL",
+@@ -2744,7 +2760,7 @@ if (skia_enable_tools) {
+       "modules/skparagraph:gm",
+       "modules/skshaper",
+     ]
+-    if (is_ohos) {
++    if (is_ohos_keels) {
+       external_deps = [ "hitrace:hitrace_meter" ]
+     }
+     if (use_oh_skia) {
+diff --git a/experimental/skrive/BUILD.gn b/experimental/skrive/BUILD.gn
+index d6749487..4a3b4235 100644
+--- a/experimental/skrive/BUILD.gn
++++ b/experimental/skrive/BUILD.gn
+@@ -19,7 +19,7 @@ if (skia_enable_skrive) {
+     sources = skia_skrive_sources
+     configs += [ "../../:skia_private" ]
+     deps = [ "../..:skia" ]
+-    if (is_ohos) {
++    if (is_ohos_keels) {
+       external_deps = [ "hitrace:hitrace_meter" ]
+     }
+     if (use_oh_skia) {
+@@ -43,7 +43,7 @@ if (skia_enable_skrive) {
+           "tests/JsonReader.cpp",
+         ]
+ 
+-        if (is_ohos) {
++        if (is_ohos_keels) {
+           external_deps = [ "hitrace:hitrace_meter" ]
+         }
+         deps = [
+diff --git a/experimental/sktext/BUILD.gn b/experimental/sktext/BUILD.gn
+index 472c3966..4b7e4bf8 100644
+--- a/experimental/sktext/BUILD.gn
++++ b/experimental/sktext/BUILD.gn
+@@ -21,7 +21,7 @@ if (skia_enable_sktext && skia_enable_skshaper && skia_use_icu &&
+     public_configs = [ ":public_config" ]
+     public = sktext_public
+     sources = sktext_sources
+-    if (is_ohos) {
++    if (is_ohos_keels) {
+       external_deps = [ "hitrace:hitrace_meter" ]
+     }
+     if (use_oh_skia) {
+@@ -65,7 +65,7 @@ if (skia_enable_sktext && skia_enable_skshaper && skia_use_icu &&
+           "tests/UnicodeText.cpp",
+           "tests/WrappedText.cpp",
+         ]
+-        if (is_ohos) {
++        if (is_ohos_keels) {
+           external_deps = [ "hitrace:hitrace_meter" ]
+         }
+         if (use_oh_skia) {
+diff --git a/gn/core.gni b/gn/core.gni
+index be76593b..ef0f7b75 100644
+--- a/gn/core.gni
++++ b/gn/core.gni
+@@ -595,6 +595,12 @@ skia_skpicture_sources = [
+ skia_core_sources += skia_pathops_sources
+ skia_core_sources += skia_skpicture_sources
+ 
++if (is_ohos_keels) {
++  skia_core_sources += [
++    "src/ports/SkDebug_ohos.cpp",
++  ]
++}
++
+ skia_core_public += skia_pathops_public
+ skia_core_public += skia_skpicture_public
+ 
+diff --git a/gn/oh_skia.gni b/gn/oh_skia.gni
+index c3a5c841..6f100510 100644
+--- a/gn/oh_skia.gni
++++ b/gn/oh_skia.gni
+@@ -49,7 +49,7 @@ skia_common_cflags = [
+   "-Wno-unknown-warning-option",
+ ]
+ 
+-if (is_ohos && is_clang && (target_cpu == "arm" || target_cpu == "arm64")) {
++if (is_ohos_keels && is_clang && (target_cpu == "arm" || target_cpu == "arm64")) {
+   skia_common_cflags += [ "-flto=thin" ]
+   if (enhanced_opt) {
+     skia_common_cflags += [ "-fwhole-program-vtables" ]
+diff --git a/gn/platform.gni b/gn/platform.gni
+index 246f85f0..66a3aa0d 100644
+--- a/gn/platform.gni
++++ b/gn/platform.gni
+@@ -54,7 +54,7 @@ if (defined(is_arkui_x) && is_arkui_x) {
+   is_android = host_os == "android"
+   is_mingw = current_os == "mingw"
+   is_ios = current_os == "ios" || current_os == "tvos"
+-  is_ohos = current_os == "ohos"
++  is_ohos_keels = current_os == "ohos_keels"
+   is_tvos = current_os == "tvos"
+   is_linux = current_os == "linux"
+   is_mac = host_os == "mac"
+diff --git a/gn/skia.gni b/gn/skia.gni
+index 07c5a62a..b4aab84f 100644
+--- a/gn/skia.gni
++++ b/gn/skia.gni
+@@ -153,6 +153,8 @@ declare_args() {
+     skia_fontmgr_factory = ":fontmgr_empty_factory"
+   } else if (is_android && skia_enable_fontmgr_android) {
+     skia_fontmgr_factory = ":fontmgr_android_factory"
++  } else if (is_ohos_keels && skia_enable_fontmgr_ohos) {
++    skia_fontmgr_factory = ":fontmgr_ohos_factory"
+   } else if ((is_win || is_mingw) && skia_enable_fontmgr_win) {
+     skia_fontmgr_factory = ":fontmgr_win_factory"
+   } else if ((is_mac || is_ios) && skia_use_fonthost_mac) {
+diff --git a/include/core/SkLog.h b/include/core/SkLog.h
+index ab99129d..9585c31f 100644
+--- a/include/core/SkLog.h
++++ b/include/core/SkLog.h
+@@ -25,10 +25,10 @@
+ #undef LOG_TAG
+ #define LOG_TAG "skia"
+ 
+-#define SK_LOGD(fmt, ...) HILOG_DEBUG(LOG_CORE, fmt, ##__VA_ARGS__)
+-#define SK_LOGI(fmt, ...) HILOG_INFO(LOG_CORE, fmt, ##__VA_ARGS__)
+-#define SK_LOGW(fmt, ...) HILOG_WARN(LOG_CORE, fmt, ##__VA_ARGS__)
+-#define SK_LOGE(fmt, ...) HILOG_ERROR(LOG_CORE, fmt, ##__VA_ARGS__)
++#define SK_LOGD(fmt, ...) // HILOG_DEBUG(LOG_CORE, fmt, ##__VA_ARGS__)
++#define SK_LOGI(fmt, ...) // HILOG_INFO(LOG_CORE, fmt, ##__VA_ARGS__)
++#define SK_LOGW(fmt, ...) // HILOG_WARN(LOG_CORE, fmt, ##__VA_ARGS__)
++#define SK_LOGE(fmt, ...) // HILOG_ERROR(LOG_CORE, fmt, ##__VA_ARGS__)
+ #else
+ #define SK_LOGD(fmt, ...)
+ #define SK_LOGI(fmt, ...)
+diff --git a/modules/skottie/BUILD.gn b/modules/skottie/BUILD.gn
+index 2d126f4d..f971c1cc 100644
+--- a/modules/skottie/BUILD.gn
++++ b/modules/skottie/BUILD.gn
+@@ -25,7 +25,7 @@ if (skia_enable_skottie) {
+       "../skshaper",
+       "../skunicode",
+     ]
+-    if (is_ohos) {
++    if (is_ohos_keels) {
+       external_deps = [ "hitrace:hitrace_meter" ]
+     }
+     if (use_oh_skia) {
+@@ -71,7 +71,7 @@ if (skia_enable_skottie) {
+           "tests/Text.cpp",
+         ]
+ 
+-        if (is_ohos) {
++        if (is_ohos_keels) {
+           external_deps = [ "hitrace:hitrace_meter" ]
+         }
+         deps = [
+diff --git a/modules/skparagraph/BUILD.gn b/modules/skparagraph/BUILD.gn
+index 1ecf0641..00b9fa5a 100644
+--- a/modules/skparagraph/BUILD.gn
++++ b/modules/skparagraph/BUILD.gn
+@@ -85,7 +85,7 @@ if (skia_enable_skparagraph && skia_enable_skshaper && skia_enable_skunicode &&
+       if (paragraph_tests_enabled && skia_use_icu) {
+         testonly = true
+         sources = skparagraph_tests
+-        if (is_ohos) {
++        if (is_ohos_keels) {
+           external_deps = [ "hitrace:hitrace_meter" ]
+         }
+         if (use_oh_skia) {
+diff --git a/modules/sksg/BUILD.gn b/modules/sksg/BUILD.gn
+index 62b104b1..bb0cdec5 100644
+--- a/modules/sksg/BUILD.gn
++++ b/modules/sksg/BUILD.gn
+@@ -27,7 +27,7 @@ if (defined(is_skia_standalone) && skia_enable_tools) {
+     testonly = true
+ 
+     configs = [ "../..:skia_private" ]
+-    if (is_ohos) {
++    if (is_ohos_keels) {
+       external_deps = [ "hitrace:hitrace_meter" ]
+     }
+     sources = [ "tests/SGTest.cpp" ]
+diff --git a/modules/svg/BUILD.gn b/modules/svg/BUILD.gn
+index 81501abb..1ef6299b 100644
+--- a/modules/svg/BUILD.gn
++++ b/modules/svg/BUILD.gn
+@@ -33,7 +33,7 @@ if (skia_enable_svg && skia_use_expat) {
+         "../skresources",
+         "../skshaper",
+       ]
+-      if (is_ohos) {
++      if (is_ohos_keels) {
+         external_deps = [ "hitrace:hitrace_meter" ]
+       }
+     } else {
+diff --git a/src/ports/SkDebug_ohos.cpp b/src/ports/SkDebug_ohos.cpp
+index 48963fd4..4af38898 100644
+--- a/src/ports/SkDebug_ohos.cpp
++++ b/src/ports/SkDebug_ohos.cpp
+@@ -35,7 +35,7 @@ void SkDebugf(const char format[], ...) {
+         va_end(args2);
+     }
+ 
+-    HiLogPrintArgs(LOG_CORE, LogLevel::LOG_DEBUG, 0xD001406, LOG_TAG, format, args1);
++    // HiLogPrintArgs(LOG_CORE, LogLevel::LOG_DEBUG, 0xD001406, LOG_TAG, format, args1);
+ 
+     va_end(args1);
+ }
+diff --git a/src/ports/skia_ohos/FontConfig_ohos.cpp b/src/ports/skia_ohos/FontConfig_ohos.cpp
+index ab527fdb..bcc39cb9 100644
+--- a/src/ports/skia_ohos/FontConfig_ohos.cpp
++++ b/src/ports/skia_ohos/FontConfig_ohos.cpp
+@@ -12,10 +12,6 @@
+ #include <sys/types.h>
+ #include <unistd.h>
+ 
+-#ifdef SK_BUILD_FONT_MGR_FOR_OHOS
+-#include <parameters.h>
+-#endif
+-
+ #include "securec.h"
+ 
+ #include "SkFontStyle.h"
+@@ -24,12 +20,7 @@
+ using namespace ErrorCode;
+ static const char* PRODUCT_DEFAULT_CONFIG = "/system/etc/productfontconfig.json";
+ 
+-#ifdef SK_BUILD_FONT_MGR_FOR_OHOS
+-    static const bool G_IS_HMSYMBOL_ENABLE =
+-        (std::atoi(OHOS::system::GetParameter("persist.sys.graphic.hmsymbolcfg.enable", "1").c_str()) != 0);
+-#else
+-    static const bool G_IS_HMSYMBOL_ENABLE = true;
+-#endif
++static const bool G_IS_HMSYMBOL_ENABLE = true;
+ 
+ #if defined(SK_BUILD_FONT_MGR_FOR_PREVIEW_WIN) or defined(SK_BUILD_FONT_MGR_FOR_PREVIEW_MAC) or defined(SK_BUILD_FONT_MGR_FOR_PREVIEW_LINUX)
+ static const char* OHOS_DEFAULT_CONFIG = "fontconfig.json";
+diff --git a/src/ports/skia_ohos/FontConfig_ohos.h b/src/ports/skia_ohos/FontConfig_ohos.h
+index dbf730a4..826d7533 100644
+--- a/src/ports/skia_ohos/FontConfig_ohos.h
++++ b/src/ports/skia_ohos/FontConfig_ohos.h
+@@ -5,7 +5,9 @@
+ #ifndef FONTCONFIG_OHOS_H
+ #define FONTCONFIG_OHOS_H
+ 
++#ifndef SK_BUILD_FONT_MGR_FOR_OHOS
+ #include <json/json.h>
++#endif
+ #include <vector>
+ #include <mutex>
+ 
+diff --git a/third_party/libjpeg-turbo/BUILD.gn b/third_party/libjpeg-turbo/BUILD.gn
+index 1d0991ee..cb62cc99 100644
+--- a/third_party/libjpeg-turbo/BUILD.gn
++++ b/third_party/libjpeg-turbo/BUILD.gn
+@@ -23,7 +23,7 @@ if (skia_use_system_libjpeg_turbo) {
+   }
+ } else {
+   third_party("libjpeg") {
+-    if (is_ohos && is_clang && (target_cpu == "arm" || target_cpu == "arm64") &&
++    if (is_ohos_keels && is_clang && (target_cpu == "arm" || target_cpu == "arm64") &&
+         enhanced_opt) {
+       configs = [ ":libjpeg-turbo-inline" ]
+     }
