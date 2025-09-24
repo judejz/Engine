@@ -22,7 +22,6 @@
 #include <string>
 #include <vector>
 
-#include "jni.h"
 #include "resource_manager.h"
 
 #include "adapter/android/entrance/java/jni/jni_environment.h"

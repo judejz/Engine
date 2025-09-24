@@ -17,8 +17,8 @@
 #define UDMF_UNIFIED_DATA_HELPER_H
 
 #include <sys/stat.h>
-#include "unified_data.h"
-#include "visibility.h"
+#include "foundation/distributeddatamgr/udmf/interfaces/innerkits/data/unified_data.h"
+#include "foundation/distributeddatamgr/udmf/interfaces/innerkits/common/visibility.h"
 namespace OHOS {
 namespace UDMF {
 class API_EXPORT UnifiedDataHelper {

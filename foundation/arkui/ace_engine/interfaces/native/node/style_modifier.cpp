@@ -3711,6 +3711,8 @@ const ArkUI_AttributeItem* GetUniqueID(ArkUI_NodeHandle node)
     return &g_attributeItem;
 }
 
+void OhosPrintLog(const char* msg);
+
 // Text
 int32_t SetFontColor(ArkUI_NodeHandle node, const ArkUI_AttributeItem* item)
 {
@@ -3725,6 +3727,7 @@ int32_t SetFontColor(ArkUI_NodeHandle node, const ArkUI_AttributeItem* item)
                 node->uiNodeHandle, item->value[0].u32);
             break;
         case ARKUI_NODE_TEXT:
+            LOGKEELS("keels set font color.");
             fullImpl->getNodeModifiers()->getTextModifier()->setFontColor(node->uiNodeHandle, item->value[0].u32);
             break;
         case ARKUI_NODE_SPAN:

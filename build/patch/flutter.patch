@@ -1,0 +1,90 @@
+diff --git a/build/BUILD.gn b/build/BUILD.gn
+index 3324f3da..a82aed88 100644
+--- a/build/BUILD.gn
++++ b/build/BUILD.gn
+@@ -16,6 +16,8 @@ import("//foundation/arkui/ace_engine/ace_config.gni")
+ import("//foundation/arkui/ace_engine/build/ace_ext.gni")
+ import("//third_party/flutter/flutter_config.gni")
+ 
++is_ohos = true
++
+ # ------------------------------------------------
+ #      Flutter engine config begin
+ # ------------------------------------------------
+diff --git a/engine/flutter/fml/platform/android/jni_util.cc b/engine/flutter/fml/platform/android/jni_util.cc
+index b84a351f..ce5713c8 100644
+--- a/engine/flutter/fml/platform/android/jni_util.cc
++++ b/engine/flutter/fml/platform/android/jni_util.cc
+@@ -17,23 +17,14 @@ static JavaVM* g_jvm = nullptr;
+ #define ASSERT_NO_EXCEPTION() FML_CHECK(env->ExceptionCheck() == JNI_FALSE);
+ 
+ void InitJavaVM(JavaVM* vm) {
+-  FML_DCHECK(g_jvm == nullptr);
+-  g_jvm = vm;
++
+ }
+ 
+ JNIEnv* AttachCurrentThread() {
+-  FML_DCHECK(g_jvm != nullptr)
+-      << "Trying to attach to current thread without calling InitJavaVM first.";
+-  JNIEnv* env = nullptr;
+-  jint ret = g_jvm->AttachCurrentThread(&env, nullptr);
+-  FML_DCHECK(JNI_OK == ret);
+-  return env;
++  return nullptr;
+ }
+ 
+ void DetachFromVM() {
+-  if (g_jvm) {
+-    g_jvm->DetachCurrentThread();
+-  }
+ }
+ 
+ static std::string UTF16StringToUTF8String(const char16_t* chars, size_t len) {
+diff --git a/engine/flutter/fml/platform/android/jni_util.h b/engine/flutter/fml/platform/android/jni_util.h
+index 9fe32242..81219aac 100644
+--- a/engine/flutter/fml/platform/android/jni_util.h
++++ b/engine/flutter/fml/platform/android/jni_util.h
+@@ -5,13 +5,15 @@
+ #ifndef FLUTTER_FML_PLATFORM_ANDROID_JNI_UTIL_H_
+ #define FLUTTER_FML_PLATFORM_ANDROID_JNI_UTIL_H_
+ 
+-#include <jni.h>
++#include <jni_environment.h>
+ 
+ #include <vector>
+ 
+ #include "flutter/fml/macros.h"
+ #include "flutter/fml/platform/android/scoped_java_ref.h"
+ 
++using jthrowable = void*;
++
+ namespace fml {
+ namespace jni {
+ 
+diff --git a/engine/flutter/fml/platform/android/jni_weak_ref.h b/engine/flutter/fml/platform/android/jni_weak_ref.h
+index 8162c3f4..ce1e69da 100644
+--- a/engine/flutter/fml/platform/android/jni_weak_ref.h
++++ b/engine/flutter/fml/platform/android/jni_weak_ref.h
+@@ -5,7 +5,7 @@
+ #ifndef FLUTTER_FML_PLATFORM_ANDROID_JNI_WEAK_REF_H_
+ #define FLUTTER_FML_PLATFORM_ANDROID_JNI_WEAK_REF_H_
+ 
+-#include <jni.h>
++//#include <jni.h>
+ 
+ #include "flutter/fml/platform/android/scoped_java_ref.h"
+ 
+diff --git a/engine/flutter/fml/platform/android/scoped_java_ref.h b/engine/flutter/fml/platform/android/scoped_java_ref.h
+index 7fe8828e..8426818b 100644
+--- a/engine/flutter/fml/platform/android/scoped_java_ref.h
++++ b/engine/flutter/fml/platform/android/scoped_java_ref.h
+@@ -5,7 +5,7 @@
+ #ifndef FLUTTER_FML_PLATFORM_ANDROID_SCOPED_JAVA_REF_H_
+ #define FLUTTER_FML_PLATFORM_ANDROID_SCOPED_JAVA_REF_H_
+ 
+-#include <jni.h>
++//#include "jni.h"
+ #include <stddef.h>
+ 
+ #include "flutter/fml/macros.h"

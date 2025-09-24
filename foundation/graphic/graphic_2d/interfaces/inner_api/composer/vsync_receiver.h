@@ -28,6 +28,8 @@
 #include <string>
 #include <vector>
 
+#undef __OHOS__
+
 namespace OHOS {
 namespace Rosen {
 class VSyncCallBackListener : public OHOS::AppExecFwk::FileDescriptorListener {

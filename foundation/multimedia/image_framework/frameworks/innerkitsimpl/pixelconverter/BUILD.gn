@@ -198,7 +198,7 @@ ohos_static_library("pixelconvertadapter_static") {
     ]
     deps += skia_platform
 
-    libs = [ "nativewindow" ]
+    #libs = [ "nativewindow" ]
   } else {
     deps = [
       "../utils:image_utils",

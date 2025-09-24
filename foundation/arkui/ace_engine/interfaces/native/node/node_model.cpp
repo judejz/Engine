@@ -31,6 +31,8 @@
 #include "base/utils/utils.h"
 #include "core/interfaces/arkoala/arkoala_api.h"
 
+#include "frameworks/core/interfaces/native/node/node_api.h"
+
 namespace OHOS::Ace::NodeModel {
 namespace {
 #if defined(WINDOWS_PLATFORM)
@@ -78,32 +80,17 @@ bool InitialFullNodeImpl(int version)
 {
     if (!impl) {
         typedef ArkUIAnyAPI* (*GetAPI_t)(int);
-        GetAPI_t getAPI = nullptr;
-        void* module = FindModule();
-        if (module == nullptr) {
-            TAG_LOGE(AceLogTag::ACE_NATIVE_NODE, "fail to get module");
-            return false;
-        }
-        // Note, that RTLD_DEFAULT is ((void *) 0).
-        getAPI = reinterpret_cast<GetAPI_t>(FindFunction(module, "GetArkUIAnyFullNodeAPI"));
-        if (!getAPI) {
-            TAG_LOGE(AceLogTag::ACE_NATIVE_NODE, "Cannot find GetArkUIAnyFullNodeAPI()");
-            return false;
-        }
-
-        impl = reinterpret_cast<ArkUIFullNodeAPI*>((*getAPI)(version));
+        ArkUIAnyAPI* anyApi = GetArkUIAnyFullNodeAPI(version);
+        impl = reinterpret_cast<ArkUIFullNodeAPI*>(anyApi);
         if (!impl) {
             TAG_LOGE(AceLogTag::ACE_NATIVE_NODE, "getAPI() returned null");
             return false;
         }
-
         if (impl->version != version) {
             TAG_LOGE(AceLogTag::ACE_NATIVE_NODE,
                 "API version mismatch: expected %{public}d, but get the version %{public}d", version, impl->version);
-            return false;
         }
     }
-
     impl->getBasicAPI()->registerNodeAsyncEventReceiver(OHOS::Ace::NodeModel::HandleInnerEvent);
     impl->getExtendedAPI()->registerCustomNodeAsyncEventReceiver(OHOS::Ace::NodeModel::HandleInnerCustomEvent);
     return true;
@@ -142,6 +129,7 @@ bool IsValidArkUINode(ArkUI_NodeHandle nodePtr)
 
 ArkUI_NodeHandle CreateNode(ArkUI_NodeType type)
 {
+    LOGD("ArkUI_NodeHandle CreateNode.");
     static const ArkUINodeType nodes[] = { ARKUI_CUSTOM, ARKUI_TEXT, ARKUI_SPAN, ARKUI_IMAGE_SPAN, ARKUI_IMAGE,
         ARKUI_TOGGLE, ARKUI_LOADING_PROGRESS, ARKUI_TEXT_INPUT, ARKUI_TEXTAREA, ARKUI_BUTTON, ARKUI_PROGRESS,
         ARKUI_CHECKBOX, KEELSCOMPONENT, ARKUI_DATE_PICKER, ARKUI_TIME_PICKER, ARKUI_TEXT_PICKER, ARKUI_CALENDAR_PICKER,
@@ -685,6 +673,7 @@ extern "C" {
 
 int32_t OH_ArkUI_NodeContent_AddNode(ArkUI_NodeContentHandle content, ArkUI_NodeHandle node)
 {
+    LOGKEELS("keels OH_ArkUI_NodeContent_AddNode.");
     auto* impl = OHOS::Ace::NodeModel::GetFullImpl();
     CHECK_NULL_RETURN(impl, OHOS::Ace::ERROR_CODE_NATIVE_IMPL_LIBRARY_NOT_FOUND);
     CHECK_NULL_RETURN(node, OHOS::Ace::ERROR_CODE_PARAM_INVALID);

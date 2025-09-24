@@ -15,4 +15,6 @@ if (target_os == "android") {
   import("//build/build_plugins/config/aosp/config.gni")
 } else if (target_os == "ios") {
   import("//build/build_plugins/config/ios/rules.gni")
+} else if (target_os == "ohos_keels") {
+  import("//build/build_plugins/config/ohos_keels/config.gni")
 }

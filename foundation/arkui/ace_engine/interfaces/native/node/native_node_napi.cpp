@@ -136,6 +136,7 @@ int32_t OH_ArkUI_GetContextFromNapiValue(napi_env env, napi_value value, ArkUI_C
 
 int32_t OH_ArkUI_GetNodeContentFromNapiValue(napi_env env, napi_value value, ArkUI_NodeContentHandle* content)
 {
+    LOGKEELS("keels OH_ArkUI_GetNodeContentFromNapiValue.");
     bool hasProperty = false;
     auto result = napi_has_named_property(env, value, "nativePtr_", &hasProperty);
     if (result != napi_ok || !hasProperty) {

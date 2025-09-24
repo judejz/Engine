@@ -18,8 +18,8 @@
 #include <map>
 #include <set>
 #include <vector>
-#include "base_interfaces.h"
-#include "refbase.h"
+#include "foundation/appframework/ability/ability_runtime/cross_platform/frameworks/native/base/base/include/base_interfaces.h"
+#include "utils/c_utils/base/include/refbase.h"
 
 namespace OHOS {
 namespace AAFwk {

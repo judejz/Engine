@@ -19,9 +19,9 @@
 
 #include "drawing_canvas_utils.h"
 #include "image_pixel_map_mdk.h"
-#include "native_pixel_map.h"
+//#include "native_pixel_map.h"
 #include "native_pixel_map_manager.h"
-#include "pixelmap_native_impl.h"
+//#include "pixelmap_native_impl.h"
 #include "recording/recording_canvas.h"
 #include "utils/log.h"
 

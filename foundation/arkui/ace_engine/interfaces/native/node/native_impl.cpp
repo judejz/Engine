@@ -214,6 +214,7 @@ void* OH_ArkUI_QueryModuleInterfaceByName(ArkUI_NativeAPIVariantKind type, const
             "fail to get %{public}d node api family, impl library is not found", type);
         return nullptr;
     }
+    LOGKEELS("keels OH_ArkUI_QueryModuleInterfaceByName ArkUI_NativeNodeAPI_1.");
     switch (type) {
         case ARKUI_NATIVE_NODE:
             if (strcmp(structName, "ArkUI_NativeNodeAPI_1") == 0) {
