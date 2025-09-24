@@ -72,11 +72,11 @@ void CJAbility::OnCreate(const Want& want)
             HILOG_ERROR("windowStage_ is nullptr");
             return;
         }
-#ifdef IOS_PLATFORM
-        windowStage_->Init(GetAbilityContext(), WindowViewAdapter::GetInstance()->GetWindowView(GetInstanceName()));
-#else
+#ifdef ANDROID_PLATFORM
         windowStage_->Init(GetAbilityContext(), WindowViewAdapter::GetInstance()->GetWindowView(GetInstanceName()),
             WindowViewAdapter::GetInstance()->GetJniEnv().get());
+#else
+        windowStage_->Init(GetAbilityContext(), WindowViewAdapter::GetInstance()->GetWindowView(GetInstanceName()));
 #endif
         isDispatchOnWindowStageCreated_ = true;
     }

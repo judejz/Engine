@@ -74,7 +74,7 @@ bool RSRenderThreadVisitor::IsValidRootRenderNode(RSRootRenderNode& node)
         return false;
     }
     if (!node.enableRender_) {
-        ROSEN_LOGD("RootNode %{public}s: Invisible", ptr->GetName().c_str());
+        ROSEN_LOGW("RootNode %{public}s: Invisible", ptr->GetName().c_str());
         return false;
     }
     if (node.GetSuggestedBufferWidth() <= 0 || node.GetSuggestedBufferHeight() <= 0) {

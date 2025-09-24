@@ -101,7 +101,7 @@ ohos_unittest("imagepixelmaptest") {
     "graphic_2d:color_manager",
     "hilog:libhilog",
   ]
-  if (use_clang_android || use_clang_ios) {
+  if (use_clang_android || use_clang_ios || use_clang_ohos_keels) {
     external_deps -= [ "graphic_2d:color_manager" ]
   }
 }
@@ -426,7 +426,7 @@ ohos_unittest("transformtest") {
     "//foundation/multimedia/image_framework/interfaces/innerkits:image_native",
   ]
 
-  if (use_clang_android || use_clang_ios) {
+  if (use_clang_android || use_clang_ios || use_clang_ohos_keels) {
     include_dirs -=
         [ "//base/hiviewdfx/hilog/interfaces/native/innerkits/include" ]
   }
@@ -472,7 +472,7 @@ ohos_unittest("imagecolorspacetest") {
     "hilog:libhilog",
   ]
 
-  if (use_clang_android || use_clang_ios) {
+  if (use_clang_android || use_clang_ios || use_clang_ohos_keels) {
     external_deps -= [ "graphic_2d:color_manager" ]
   }
 }

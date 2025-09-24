@@ -64,7 +64,7 @@ template("rosen_libharfbuzz") {
     cflags_cc += invoker.cflags_cc
 
     configs = [ ":libharfbuzz_compile_flags" ]
-    if (platform == "android") {
+    if (platform == "android" || platform == "ohos_keels") {
       configs += [ "$ace_root/build:reduce_eh_frame_config" ]
     }
 

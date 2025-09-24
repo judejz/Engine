@@ -217,6 +217,76 @@ gen_pkgdata_inc_for_android() {
     echo "INSTALL_CMD=$INSTALL" >> $pkg_inc_path
 }
 
+gen_pkgdata_inc_for_ohos_keels() {
+    echo "gen_pkgdata_inc_for_ohos_keels start."
+
+    top_srcdir=$icu_source_path/source
+    top_builddir=$host_build_dir
+    #linux-x86_64 darwin-x86_64 darwin-arm64
+    host_os_arch=$host_platform_dir
+    target_os_arch=$current_cpu
+
+    if [ "$target_os_arch"X = "arm64"X ]; then
+        target_type="aarch64-linux-ohos"
+        RANLIB=aarch64-linux-ohos-ranlib
+    elif [ "$target_os_arch"X = "x86_64"X ]; then
+        target_type="x86_64-linux-ohos"
+        RANLIB=ranlib
+    else
+        # unknown
+        echo "Unsupported this target_os_arch: $target_os_arch"
+        return 1
+    fi
+
+    GENCCODE_ASSEMBLY="-a gcc"
+    SO="so"
+    SOBJ="so"
+    A="a"
+    LIBPREFIX="lib"
+    FINAL_SO_TARGET="."
+    RPATH_FLAGS=""
+    BIR_LDFLAGS="-Wl,-Bsymbolic"
+    AR=$TOOLCHAIN/bin/llvm-ar
+    ARFLAGS=r
+    LDFLAGSICUDT=""
+    LD_SONAME=""
+    INSTALL=""
+
+    SHAREDLIBCPPFLAGS="-DPIC"
+    SHAREDLIBCFLAGS="-fPIC"
+
+        THREADSCPPFLAGS="-D_REENTRANT"
+        THREADSCFLAGS=""
+        LD_SOOPTIONS="-Wl,-Bsymbolic"
+
+        CC=$TOOLCHAIN/bin/$target_type$API-clang
+        CPPFLAGS="-ffunction-sections -fdata-sections $THREADSCPPFLAGS  -DU_HAVE_ELF_H=1 -DU_HAVE_STRTOD_L=1 -DU_HAVE_XLOCALE_H=1 -DU_HAVE_STRING_VIEW=1 "
+        DEFS=-DU_ATTRIBUTE_DEPRECATED=
+        CFLAGS=-O2 $THREADSCFLAGS
+        LDFLAGS=""
+
+    COMPILE="$CC $CPPFLAGS $DEFS $CFLAGS -c"
+    SHLIB="$CC $CFLAGS $LDFLAGS -shared $LD_SOOPTIONS"
+
+    echo "GENCCODE_ASSEMBLY_TYPE=$GENCCODE_ASSEMBLY" >> $pkg_inc_path
+    echo "SO=$SO" >> $pkg_inc_path
+    echo "SOBJ=$SOBJ" >> $pkg_inc_path
+    echo "A=$A" >> $pkg_inc_path
+    echo "LIBPREFIX=$LIBPREFIX" >> $pkg_inc_path
+    echo "LIB_EXT_ORDER=$FINAL_SO_TARGET" >> $pkg_inc_path
+    echo "COMPILE=$COMPILE" >> $pkg_inc_path
+    echo "LIBFLAGS="-I$top_srcdir/common -I$top_builddir/common $SHAREDLIBCPPFLAGS $SHAREDLIBCFLAGS"" >> $pkg_inc_path
+    echo "GENLIB=$SHLIB" >> $pkg_inc_path
+    echo "LDICUDTFLAGS=$LDFLAGSICUDT" >> $pkg_inc_path
+    echo "LD_SONAME=$LD_SONAME" >> $pkg_inc_path
+    echo "RPATH_FLAGS=$RPATH_FLAGS" >> $pkg_inc_path
+    echo "BIR_LDFLAGS=$BIR_LDFLAGS" >> $pkg_inc_path
+    echo "AR=$AR" >> $pkg_inc_path
+    echo "ARFLAGS=$ARFLAGS" >> $pkg_inc_path
+    echo "RANLIB=$RANLIB" >> $pkg_inc_path
+    echo "INSTALL_CMD=$INSTALL" >> $pkg_inc_path
+}
+
 gen_pkgdata_inc_for_ios() {
     top_srcdir=$icu_source_path/source
     top_builddir=$host_build_dir
@@ -286,6 +356,9 @@ gen_pkgdata_inc() {
     elif [ "$target_os"X = "android"X ]; then
         # mh-darwin && android
         gen_pkgdata_inc_for_android
+    elif [ "$target_os"X = "ohos_keels"X ]; then
+        # mh-darwin && ohos
+        gen_pkgdata_inc_for_ohos_keels
     else
         # unknown
         echo "Unsupported this target_os: $target_os"

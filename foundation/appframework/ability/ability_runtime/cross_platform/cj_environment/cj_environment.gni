@@ -37,4 +37,7 @@ if (current_os == "ohos") {
 } else if (current_os == "ios") {
   cj_config.platform_name = "ios"
   cj_config.common_defines = [ "__IOS__" ]
+} else if (current_os == "ohos_keels") {
+  cj_config.platform_name = "ohos_keels"
+  cj_config.common_defines = [ "__OHOS_KEELS__" ]
 }
