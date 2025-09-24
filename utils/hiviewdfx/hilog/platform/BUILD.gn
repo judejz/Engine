@@ -24,7 +24,7 @@ template("libhilog_platform_source") {
       "${PLATFORM_HILOG_PATH}/interfaces/native/innerkits/include",
       "${PLATFORM_ACE_ENGINE_ROOT}/frameworks",
     ]
-    if (target_os == "android") {
+    if (target_os == "android" || target_os == "ohos_keels") {
       defines += [ "ANDROID_PLATFORM" ]
     } else if (target_os == "ios") {
       defines += [ "IOS_PLATFORM" ]

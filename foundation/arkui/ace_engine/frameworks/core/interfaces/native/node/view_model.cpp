@@ -45,7 +45,9 @@
 #include "core/components_ng/pattern/text/span_model_ng.h"
 #include "core/components_ng/pattern/text_picker/textpicker_model_ng.h"
 #include "core/components_ng/pattern/time_picker/timepicker_model_ng.h"
+#ifdef TOGGLE_SUPPORTED
 #include "core/components_ng/pattern/toggle/toggle_model_ng.h"
+#endif
 #include "core/components_ng/pattern/image/image_model_ng.h"
 #include "core/components_ng/pattern/list/list_model_ng.h"
 #include "core/components_ng/pattern/loading_progress/loading_progress_model_ng.h"
@@ -113,7 +115,7 @@ void* createImageNode(ArkUI_Int32 nodeId)
     frameNode->IncRefCount();
     return AceType::RawPtr(frameNode);
 }
-
+#ifdef TOGGLE_SUPPORTED
 void* createToggleNode(ArkUI_Int32 nodeId)
 {
     auto frameNode = ToggleModelNG::CreateFrameNode(nodeId, NG::ToggleType::SWITCH, false);
@@ -121,7 +123,7 @@ void* createToggleNode(ArkUI_Int32 nodeId)
     frameNode->IncRefCount();
     return AceType::RawPtr(frameNode);
 }
-
+#endif
 void* createLoadingProgress(ArkUI_Int32 nodeId)
 {
     auto frameNode = LoadingProgressModelNG::CreateFrameNode(nodeId);
@@ -501,62 +503,66 @@ using createArkUIFrameNode = void*(ArkUI_Int32 nodeId);
 static createArkUIFrameNode* createArkUIFrameNodes[] = {
     nullptr,
     createTextNode,
-    createSpanNode,
-    createImageSpanNode,
-    createImageNode,
+    nullptr, // createSpanNode,
+    nullptr, // createImageSpanNode,
+    createImageNode, // createImageNode,
+#ifdef TOGGLE_SUPPORTED
     createToggleNode,
-    createLoadingProgress,
-    createTextInputNode,
+#else
+    nullptr,
+#endif
+    nullptr, // createLoadingProgress,
+    nullptr, // createTextInputNode,
     createStackNode,
-    createScrollNode,
-    createListNode,
-    createSwiperNode,
-    createTextAreaNode,
-    createButtonNode,
-    createProgressNode,
-    createCheckBoxNode,
-    createColumnNode,
-    createRowNode,
-    createFlexNode,
-    createListItemNode,
-    createTabsNode,
+    nullptr, // createScrollNode,
+    createListNode, // createListNode,
+    nullptr, // createSwiperNode,
+    nullptr, // createTextAreaNode,
+    nullptr, // createButtonNode,
+    nullptr, // createProgressNode,
+    nullptr, // createCheckBoxNode,
+    nullptr, // createColumnNode,
+    nullptr, // createRowNode,
+    nullptr, // createFlexNode,
+    nullptr, // createListItemNode,
+    nullptr, // createTabsNode,
     nullptr,
     nullptr,
-    createSliderNode,
-    createCanvasNode,
-    createRadioNode, // Radio
-    createGridNode,
+    nullptr, // createSliderNode,
+    nullptr, // createCanvasNode,
+    nullptr, // createRadioNode, // Radio
+    nullptr, // createGridNode,
 #ifdef XCOMPONENT_SUPPORTED
     createXComponentNode,
 #else
     nullptr,
 #endif
     nullptr,
-    createRefreshNode,
-    createRootNode,
-    createComponentRootNode,
-    createListItemGroupNode,
-    createDatePickerNode,
-    createTimePickerNode,
-    createTextPickerNode,
-    createCalendarPickerNode,
-    createGridItemNode,
-    createCustomNode,
-    createWaterFlowNode,
-    createFlowItemNode,
-    createRelativeContainerNode,
-    createBlankNode,
-    createDividerNode,
-    createSearchNode,
-    createGridRowNode,
-    createGridColNode,
-    createImageAnimatorNode,
-    createCircleNode,
-    createTabContentNode,
-    createAlphabetIndexerNode,
-    createSelectNode,
-    createNavigationNode,
-    createCustomSpanNode,
+    nullptr, // createRefreshNode,
+    nullptr, // createRootNode,
+    nullptr, // createComponentRootNode,
+    nullptr, // createListItemGroupNode,
+    nullptr, // createDatePickerNode,
+    nullptr, // createTimePickerNode,
+    nullptr, // createTextPickerNode,
+    nullptr, // createCalendarPickerNode,
+    nullptr, // createGridItemNode,
+    nullptr, // createCustomNode,
+    nullptr, // createWaterFlowNode,
+    nullptr, // createFlowItemNode,
+    nullptr, // createRelativeContainerNode,
+    nullptr, // createBlankNode,
+    nullptr, // createDividerNode,
+    nullptr, // createSearchNode,
+    nullptr, // createGridRowNode,
+    nullptr, // createGridColNode,
+    nullptr, // createImageAnimatorNode,
+    nullptr, // createCircleNode,
+    nullptr, // createTabContentNode,
+    nullptr, // createAlphabetIndexerNode,
+    nullptr, // createSelectNode,
+    nullptr, // createNavigationNode,
+    nullptr, // createCustomSpanNode,
 };
 
 void* CreateNode(ArkUINodeType tag, ArkUI_Int32 nodeId)

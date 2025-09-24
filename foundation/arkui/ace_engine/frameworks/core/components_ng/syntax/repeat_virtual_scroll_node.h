@@ -71,7 +71,7 @@ public:
      * function returns children_
      * function runs as part of idle task
      */
-    const std::list<RefPtr<UINode>>& GetChildren(bool notDetach = false) const override;
+    const std::list<RefPtr<UINode>>& GetChildren(bool notDetach = false) const;
 
     /**
      * scenario: called by layout informs:

@@ -71,6 +71,8 @@
 #include "core/pipeline_ng/pipeline_context.h"
 #include "core/pipeline_ng/ui_task_scheduler.h"
 
+#include "utils/hiviewdfx/hilog/interfaces/native/kits/include/hilog/log.h"
+
 namespace {
 constexpr double VISIBLE_RATIO_MIN = 0.0;
 constexpr double VISIBLE_RATIO_MAX = 1.0;
@@ -3998,6 +4000,14 @@ float FrameNode::GetBaselineDistance() const
 }
 
 void FrameNode::MarkNeedSyncRenderTree(bool needRebuild)
+{
+    if (needRebuild) {
+        frameProxy_->ResetChildren(true);
+    }
+    needSyncRenderTree_ = true;
+}
+
+void FrameNode::MarkNeedSyncRenderTree2(bool needRebuild)
 {
     if (needRebuild) {
         frameProxy_->ResetChildren(true);
