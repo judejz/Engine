@@ -28,7 +28,7 @@
 #include "image_log.h"
 #include "image_mdk_common.h"
 #include "image_system_properties.h"
-#if !defined(IOS_PLATFORM) && !defined(ANDROID_PLATFORM)
+#if !defined(ANDROID_PLATFORM) && !defined(IOS_PLATFORM) && !defined(OHOS_KEELS_PLATFORM)
 #include "surface_buffer.h"
 #endif
 
@@ -207,7 +207,7 @@ bool PixelYuv::YuvRotateConvert(
     }
 }
 
-#if !defined(_WIN32) && !defined(_APPLE) && !defined(IOS_PLATFORM) && !defined(ANDROID_PLATFORM)
+#if !defined(_WIN32) && !defined(_APPLE) && !defined(ANDROID_PLATFORM) && !defined(IOS_PLATFORM) && !defined(OHOS_KEELS_PLATFORM)
 static void GetYUVStrideInfo(int32_t pixelFmt, OH_NativeBuffer_Planes* planes, YUVStrideInfo& dstStrides)
 {
     if (pixelFmt == GRAPHIC_PIXEL_FMT_YCBCR_420_SP || pixelFmt == GRAPHIC_PIXEL_FMT_YCBCR_P010) {
@@ -255,7 +255,7 @@ std::unique_ptr<AbsMemory> PixelYuv::CreateMemory(
         return m;
     }
     IMAGE_LOGE("CreateMemory allocatorType: %{public}d", allocatorType_);
-#if !defined(IOS_PLATFORM) && !defined(ANDROID_PLATFORM)
+#if !defined(ANDROID_PLATFORM) && !defined(IOS_PLATFORM) && !defined(OHOS_KEELS_PLATFORM)
     if (allocatorType_ == AllocatorType::DMA_ALLOC) {
         if (m->extend.data == nullptr) {
             IMAGE_LOGE("CreateMemory get surfacebuffer failed");
@@ -946,7 +946,7 @@ uint32_t PixelYuv::ApplyColorSpace(const OHOS::ColorManager::ColorSpace& grColor
     src.info = ToSkImageInfo(imageInfo_, ToSkColorSpace(this));
     uint64_t rowStride = src.info.minRowBytes();
     uint8_t* srcData = data_;
-#if !defined(_WIN32) && !defined(_APPLE) && !defined(IOS_PLATFORM) && !defined(ANDROID_PLATFORM)
+#if !defined(_WIN32) && !defined(_APPLE) && !defined(ANDROID_PLATFORM) && !defined(IOS_PLATFORM) && !defined(OHOS_KEELS_PLATFORM)
     if (GetAllocatorType() == AllocatorType::DMA_ALLOC && GetFd() != nullptr) {
         SurfaceBuffer* sbBuffer = reinterpret_cast<SurfaceBuffer*>(GetFd());
         rowStride = static_cast<uint64_t>(sbBuffer->GetStride());

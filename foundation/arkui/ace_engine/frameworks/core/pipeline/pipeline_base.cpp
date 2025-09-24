@@ -225,19 +225,9 @@ void PipelineBase::SetRootSize(double density, float width, float height)
 {
     ACE_SCOPED_TRACE("SetRootSize(%lf, %f, %f)", density, width, height);
     density_ = density;
-    auto task = [weak = AceType::WeakClaim(this), width, height]() {
-        auto context = weak.Upgrade();
-        if (!context) {
-            return;
-        }
-        context->SetRootRect(width, height);
-    };
-
-    if (taskExecutor_->WillRunOnCurrentThread(TaskExecutor::TaskType::UI)) {
-        task();
-    } else {
-        taskExecutor_->PostTask(task, TaskExecutor::TaskType::UI, "ArkUISetRootSize");
-    }
+    auto weak = AceType::WeakClaim(this);
+    auto context = weak.Upgrade();
+    context->SetRootRect(width, height);
 }
 
 void PipelineBase::SetFontScale(float fontScale)

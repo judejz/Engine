@@ -68,7 +68,7 @@ config("pixelconvertadapter_public_config") {
       "//third_party/bounds_checking_function/include",
       "$image_subsystem/mock/native/include/log",
     ]
-  } else if (use_clang_android) {
+  } else if (use_clang_android || use_clang_ohos_keels) {
     include_dirs += [
       "//utils/c_utils/base/include",
       "//foundation/communication/ipc/utils/include",
@@ -106,7 +106,7 @@ if (use_clang_ios) {
   }
 } else {
   ohos_shared_library("pixelconvertadapter") {
-    if (!use_clang_android) {
+    if (!use_clang_android && !use_clang_ohos_keels) {
       branch_protector_ret = "pac_ret"
       sanitize = {
         cfi = true
@@ -133,7 +133,7 @@ if (use_clang_ios) {
         "//foundation/multimedia/image_framework/mock/native:log_mock_static",
       ]
       deps += skia_platform
-    } else if (use_clang_android) {
+    } else if (use_clang_android || use_clang_ohos_keels) {
       deps = [
         "../utils:image_utils",
         "//foundation/graphic/graphic_2d/utils/color_manager:color_manager",
@@ -190,7 +190,7 @@ ohos_static_library("pixelconvertadapter_static") {
       "//foundation/multimedia/image_framework/mock/native:log_mock_static",
     ]
     deps += skia_platform
-  } else if (use_clang_android) {
+  } else if (use_clang_android || use_clang_ohos_keels) {
     deps = [
       "../utils:image_utils_static",
       "//foundation/graphic/graphic_2d/utils/color_manager:color_manager",
@@ -198,7 +198,7 @@ ohos_static_library("pixelconvertadapter_static") {
     ]
     deps += skia_platform
 
-    libs = [ "nativewindow" ]
+    #libs = [ "nativewindow" ]
   } else {
     deps = [
       "../utils:image_utils",

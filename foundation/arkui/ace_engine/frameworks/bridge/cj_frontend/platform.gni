@@ -20,7 +20,7 @@ platform_config = {
 }
 
 if (current_os != "ohos") {
-  print("----------------------------------------")
+  print("------------------- keels ---------------------")
   print("current_os:" + current_os)
   platform_config.is_ohos = false
   platform_config.common_defines += [ "_NON_OHOS_" ]
@@ -35,7 +35,7 @@ if (current_os != "ohos") {
     platform_config.common_deps +=
         [ "$ace_root/adapter/preview/build:libace_engine_linux" ]
     platform_config.common_defines += [ "PREVIEW" ]
-  } else if (current_os != "android" && current_os != "ios") {
+  } else if (current_os != "android" && current_os != "ios" && current_os != "ohos_keels") {
     assert(false && "platform not supported: ${current_os}")
   }
 } else {

@@ -31,6 +31,14 @@ group("image_framework") {
       "interfaces/innerkits:image_native",
       "interfaces/kits/js/common:multimedia_image",
     ]
+  } else if (use_clang_ohos_keels) {
+    defines = image_decode_ohos_keels_defines
+    deps = [
+      "frameworks/innerkitsimpl/utils:image_utils",
+      "frameworks/kits/cj:cj_image_ffi",
+      "interfaces/innerkits:image_native",
+      "interfaces/kits/js/common:multimedia_image",
+    ]    
   } else {
     deps = [
       "frameworks/innerkitsimpl/utils:image_utils",
@@ -51,7 +59,7 @@ group("image_framework") {
 group("plugins") {
   deps = [ "plugins/manager:pluginmanager" ]
 
-  if (!use_clang_android && !use_clang_ios) {
+  if (!use_clang_android && !use_clang_ios && !use_clang_ohos_keels) {
     deps += [ "plugins/common/libs:multimediaplugin" ]
     if (enable_jpeg_hw_decode) {
       deps += [ "frameworks/innerkitsimpl/test/unittest/jpeg_hw_decode/demo:jpeg_hw_decoder_demo" ]
@@ -66,7 +74,7 @@ group("image_test_list") {
   testonly = true
 
   # image
-  if (!use_clang_android && !use_clang_ios) {
+  if (!use_clang_android && !use_clang_ios && !use_clang_ohos_keels) {
     deps = [
       "frameworks/innerkitsimpl/test:unittest",
       "frameworks/innerkitsimpl/test/fuzztest:fuzztest",

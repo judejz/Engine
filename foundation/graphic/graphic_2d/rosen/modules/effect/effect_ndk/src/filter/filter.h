@@ -21,7 +21,7 @@
 #include <vector>
 
 #include "include/core/SkImageFilter.h"
-#include "pixelmap_native_impl.h"
+//#include "pixelmap_native_impl.h"
 #include "sk_image_filter_factory.h"
 
 namespace OHOS {

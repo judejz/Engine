@@ -115,7 +115,7 @@ public:
     void DoRemoveChildInRenderTree(uint32_t index, bool isAll) override;
     void DoSetActiveChildRange(int32_t start, int32_t end, int32_t cacheStart, int32_t cacheEnd) override;
 
-    const std::list<RefPtr<UINode>>& GetChildren(bool notDetach = false) const override;
+    const std::list<RefPtr<UINode>>& GetChildren(bool notDetach = false) const;
     void LoadChildren(bool notDetach) const;
 
     void OnSetCacheCount(int32_t cacheCount, const std::optional<LayoutConstraintF>& itemConstraint) override

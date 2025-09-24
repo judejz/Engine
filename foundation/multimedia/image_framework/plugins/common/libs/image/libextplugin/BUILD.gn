@@ -22,7 +22,7 @@ if (use_clang_mac) {
 }
 
 ohos_static_library("exifhelper") {
-  if (!use_clang_android && !use_clang_ios) {
+  if (!use_clang_android && !use_clang_ios && !use_clang_ohos_keels) {
     branch_protector_ret = "pac_ret"
     sanitize = {
       cfi = true
@@ -101,7 +101,7 @@ config("ext_public_config") {
 }
 
 ohos_shared_library("textureEncoderCL") {
-  if (!use_clang_android && !use_clang_ios) {
+  if (!use_clang_android && !use_clang_ios && !use_clang_ohos_keels) {
     branch_protector_ret = "pac_ret"
     sanitize = {
       cfi = true
@@ -135,7 +135,7 @@ ohos_shared_library("textureEncoderCL") {
 }
 
 ohos_shared_library("extplugin") {
-  if (!use_clang_android && !use_clang_ios) {
+  if (!use_clang_android && !use_clang_ios && !use_clang_ohos_keels) {
     branch_protector_ret = "pac_ret"
     sanitize = {
       cfi = true
@@ -306,7 +306,7 @@ ohos_prebuilt_etc("extpluginmetadata") {
 }
 
 ohos_source_set("heifparser") {
-  if (!use_clang_android && !use_clang_ios) {
+  if (!use_clang_android && !use_clang_ios && !use_clang_ohos_keels) {
     sanitize = {
       cfi = true
       cfi_cross_dso = true
@@ -355,7 +355,7 @@ config("heif_hw_decoder_cfg") {
 }
 
 ohos_shared_library("heifimpl") {
-  if (!use_clang_android && !use_clang_ios) {
+  if (!use_clang_android && !use_clang_ios && !use_clang_ohos_keels) {
     branch_protector_ret = "pac_ret"
     sanitize = {
       cfi = true

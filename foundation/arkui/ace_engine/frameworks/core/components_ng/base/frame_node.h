@@ -372,6 +372,8 @@ public:
 
     void MarkNeedSyncRenderTree(bool needRebuild = false) override;
 
+    void MarkNeedSyncRenderTree2(bool needRebuild = false) override;
+
     void RebuildRenderContextTree() override;
 
     bool IsContextTransparent() override;
