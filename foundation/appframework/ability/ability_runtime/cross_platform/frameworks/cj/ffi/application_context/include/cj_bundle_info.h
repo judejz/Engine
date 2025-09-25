@@ -25,32 +25,44 @@ struct RetMetadata {
     char* name;
     char* value;
     char* resource;
+
+    RetMetadata() : name(nullptr), value(nullptr), resource(nullptr) {}
 };
 
 struct CArrMetadata {
     RetMetadata* head;
     int64_t size;
+
+    CArrMetadata() : head(nullptr), size(0) {}
 };
 
 struct ModuleMetadata {
     char* moduleName;
     CArrMetadata metadata;
+
+    ModuleMetadata() : moduleName(nullptr), metadata() {}
 };
 
 struct CArrMoMeta {
     ModuleMetadata* head;
     int64_t size;
+
+    CArrMoMeta() : head(nullptr), size(0) {}
 };
 
 struct CResource {
     char* bundleName;
     char* moduleName;
     uint32_t id;
+
+    CResource() : bundleName(nullptr), moduleName(nullptr), id(0) {}
 };
 
 struct MultiAppMode {
     uint8_t multiAppModeType;
     int32_t count;
+
+    MultiAppMode() : multiAppModeType(0), count(0) {}
 };
 
 struct RetApplicationInfoV2 {
@@ -84,11 +96,40 @@ struct RetApplicationInfoV2 {
     int32_t appIndex;
     char* installSource;
     char* releaseType;
+
+    RetApplicationInfoV2() :
+        name(nullptr),
+        description(nullptr),
+        descriptionId(0),
+        enabled(true),
+        label(nullptr),
+        labelId(0),
+        icon(nullptr),
+        iconId(0),
+        process(nullptr),
+        codePath(nullptr),
+        removable(false),
+        accessTokenId(0),
+        uid(-1),
+        appDistributionType(nullptr),
+        appProvisionType(nullptr),
+        systemApp(false),
+        bundleType(0),
+        debug(false),
+        dataUnclearable(false),
+        cloudFileSyncEnabled(false),
+        nativeLibraryPath(nullptr),
+        appIndex(0),
+        installSource(nullptr),
+        releaseType(nullptr)
+    {}
 };
 
 struct CArrInt32 {
     int32_t* head;
     int64_t size;
+
+    CArrInt32() : head(nullptr), size(0) {}
 };
 
 struct RetWindowSize {
@@ -111,11 +152,26 @@ struct RetSkillUri {
     char* utd;
     int32_t maxFileSupported;
     char* linkFeature;
+
+    RetSkillUri() :
+        scheme(nullptr),
+        host(nullptr),
+        port(nullptr),
+        path(nullptr),
+        pathStartWith(nullptr),
+        pathRegex(nullptr),
+        type(nullptr),
+        utd(nullptr),
+        maxFileSupported(0),
+        linkFeature(nullptr)
+    {}
 };
 
 struct RetCArrSkillUri {
     RetSkillUri* head;
     int64_t size;
+
+    RetCArrSkillUri() : head(nullptr), size(0) {}
 };
 
 struct RetSkill {
@@ -128,6 +184,8 @@ struct RetSkill {
 struct RetCArrSkill {
     RetSkill* head;
     int64_t size;
+
+    RetCArrSkill() : head(nullptr), size(0) {}
 };
 
 struct RetAbilityInfoV2 {
@@ -154,11 +212,32 @@ struct RetAbilityInfoV2 {
     bool excludeFromDock;
     RetCArrSkill skills;
     int32_t appIndex;
+
+    RetAbilityInfoV2() :
+        bundleName(nullptr),
+        moduleName(nullptr),
+        name(nullptr),
+        label(nullptr),
+        labelId(0),
+        description(nullptr),
+        descriptionId(0),
+        icon(nullptr),
+        iconId(0),
+        process(nullptr),
+        exported(false),
+        orientation(0),
+        launchType(0),
+        enabled(true),
+        excludeFromDock(false),
+        appIndex(0)
+    {}
 };
 
 struct CArrRetAbilityInfoV2 {
     RetAbilityInfoV2* head;
     int64_t size;
+
+    CArrRetAbilityInfoV2() : head(nullptr), size(0) {}
 };
 
 struct RetExtensionAbilityInfoV2 {
@@ -179,41 +258,70 @@ struct RetExtensionAbilityInfoV2 {
     char* extensionAbilityTypeName;
     RetCArrSkill skills;
     int32_t appIndex;
+
+    RetExtensionAbilityInfoV2() :
+        bundleName(nullptr),
+        moduleName(nullptr),
+        name(nullptr),
+        labelId(0),
+        descriptionId(0),
+        iconId(0),
+        extensionAbilityType(0),
+        enabled(false),
+        readPermission(nullptr),
+        writePermission(nullptr),
+        extensionAbilityTypeName(nullptr),
+        appIndex(0)
+    {}
 };
 
 struct CArrRetExtensionAbilityInfoV2 {
     RetExtensionAbilityInfoV2* head;
     int64_t size;
+
+    CArrRetExtensionAbilityInfoV2() : head(nullptr), size(0) {}
 };
 
 struct RetPreloadItem {
     char* moduleName;
+
+    RetPreloadItem() : moduleName(nullptr) {}
 };
 
 struct CArrRetPreloadItem {
     RetPreloadItem* head;
     int64_t size;
+
+    CArrRetPreloadItem() : head(nullptr), size(0) {}
 };
 
 struct RetDependency {
     char* bundleName;
     char* moduleName;
     uint32_t versionCode;
+
+    RetDependency() : bundleName(nullptr), moduleName(nullptr), versionCode(0) {}
 };
 
 struct CArrRetDependency {
     RetDependency* head;
     int64_t size;
+
+    CArrRetDependency() : head(nullptr), size(0) {}
 };
 
 struct CDataItem {
     char* key;
     char* value;
+
+    CDataItem() : key(nullptr), value(nullptr) {}
 };
 
 struct CArrDataItem {
     CDataItem* head;
     int64_t size;
+
+    CArrDataItem() : head(nullptr), size(0) {}
 };
 
 struct CRouterItem {
@@ -222,11 +330,15 @@ struct CRouterItem {
     char* buildFunction;
     CArrDataItem data;
     char* customData;
+
+    CRouterItem() : name(nullptr), pageSourceFile(nullptr), buildFunction(nullptr), data(), customData(nullptr) {}
 };
 
 struct CArrRouterItem {
     CRouterItem* head;
     int64_t size;
+
+    CArrRouterItem() : head(nullptr), size(0) {}
 };
 
 struct RetHapModuleInfoV2 {
@@ -251,6 +363,23 @@ struct RetHapModuleInfoV2 {
     CArrRouterItem routerMap;
     char* codePath;
     char* nativeLibraryPath;
+
+    RetHapModuleInfoV2() :
+        name(nullptr),
+        icon(nullptr),
+        iconId(0),
+        label(nullptr),
+        labelId(0),
+        description(nullptr),
+        descriptionId(0),
+        mainElementName(nullptr),
+        installationFree(false),
+        hashValue(nullptr),
+        moduleType(0),
+        fileContextMenuConfig(nullptr),
+        codePath(nullptr),
+        nativeLibraryPath(nullptr)
+    {}
 };
 } // namespace Platform
 } // namespace AbilityRuntime
