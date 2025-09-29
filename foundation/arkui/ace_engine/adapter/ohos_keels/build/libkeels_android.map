@@ -252,6 +252,9 @@
       Ffi*;
       RegisterCJAbilityStageFuncs;
       RegisterCJAbilityFuncs;
+      OH_ArkUI_*;
+      OH_Drawing_*;
+      OH_Drawing_DestroyTypographyHandler;
     };
   local:
     *;
