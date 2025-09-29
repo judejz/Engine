@@ -38,29 +38,29 @@ ArcOfZorro::ArcOfZorro()
 
 ArcOfZorro::~ArcOfZorro() {}
 
-void ArcOfZorro::OnTestFunction(OH_Drawing_Canvas* canvas)
+void ArcOfZorro::OnTestFunction(Keels_Drawing_Canvas* canvas)
 {
-    // 用例名: arcofzorro 测试 OH_Drawing_CanvasDrawArc
+    // 用例名: arcofzorro 测试 Keels_Drawing_CanvasDrawArc
     // 迁移基于源码arcofzorro->arcofzorro
     DRAWING_LOGI("ArcOfZorro::OnTestFunction start");
     // 使用指定颜色设置清空画布底色
-    OH_Drawing_CanvasClear(canvas, 0xFFCCCCCC);
+    Keels_Drawing_CanvasClear(canvas, 0xFFCCCCCC);
     // 创建一个矩形对象
     TestRend rand;
-    OH_Drawing_Rect* rect = OH_Drawing_RectCreate(x, y, x + w, y + h);
+    Keels_Drawing_Rect* rect = Keels_Drawing_RectCreate(x, y, x + w, y + h);
     // 创建画笔pen对象
-    OH_Drawing_Pen* pen = OH_Drawing_PenCreate();
-    OH_Drawing_PenSetWidth(pen, 35); // stroke width is 35
+    Keels_Drawing_Pen* pen = Keels_Drawing_PenCreate();
+    Keels_Drawing_PenSetWidth(pen, 35); // stroke width is 35
     for (float arc = 134.0f; arc < 136.0f; arc += 0.01f) {
         DRAWING_LOGI("ArcOfZorro::arc");
         uint32_t color = rand.nextU();
         color |= 0xff000000;
-        OH_Drawing_PenSetColor(pen, color);
-        OH_Drawing_CanvasSave(canvas);
-        OH_Drawing_CanvasTranslate(canvas, xOffset, yOffset);
-        OH_Drawing_CanvasAttachPen(canvas, pen);
-        OH_Drawing_CanvasDrawArc(canvas, rect, 0, arc);
-        OH_Drawing_CanvasRestore(canvas);
+        Keels_Drawing_PenSetColor(pen, color);
+        Keels_Drawing_CanvasSave(canvas);
+        Keels_Drawing_CanvasTranslate(canvas, xOffset, yOffset);
+        Keels_Drawing_CanvasAttachPen(canvas, pen);
+        Keels_Drawing_CanvasDrawArc(canvas, rect, 0, arc);
+        Keels_Drawing_CanvasRestore(canvas);
 
         switch (direction) {
             case 0:
@@ -88,7 +88,7 @@ void ArcOfZorro::OnTestFunction(OH_Drawing_Canvas* canvas)
         }
     }
     DRAWING_LOGI("ArcOfZorro::OnTestFunction end");
-    OH_Drawing_CanvasDetachPen(canvas);
-    OH_Drawing_RectDestroy(rect);
-    OH_Drawing_PenDestroy(pen);
+    Keels_Drawing_CanvasDetachPen(canvas);
+    Keels_Drawing_RectDestroy(rect);
+    Keels_Drawing_PenDestroy(pen);
 }

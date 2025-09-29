@@ -36,24 +36,24 @@ SkBug8955::SkBug8955()
     fileName_ = "skbug_8955";
 }
 
-void SkBug8955::OnTestFunction(OH_Drawing_Canvas* canvas)
+void SkBug8955::OnTestFunction(Keels_Drawing_Canvas* canvas)
 {
-    OH_Drawing_Brush* brush = OH_Drawing_BrushCreate();
-    OH_Drawing_Font* font = OH_Drawing_FontCreate();
+    Keels_Drawing_Brush* brush = Keels_Drawing_BrushCreate();
+    Keels_Drawing_Font* font = Keels_Drawing_FontCreate();
     float fSize = 50.f;
-    OH_Drawing_FontSetTextSize(font, fSize);
-    auto blob = OH_Drawing_TextBlobCreateFromText("+", 1, font, TEXT_ENCODING_UTF8); // 1 为字符串长度
-    OH_Drawing_CanvasSave(canvas);
-    OH_Drawing_CanvasScale(canvas, 0, 0);
-    OH_Drawing_CanvasAttachBrush(canvas, brush);
+    Keels_Drawing_FontSetTextSize(font, fSize);
+    auto blob = Keels_Drawing_TextBlobCreateFromText("+", 1, font, KEELS_TEXT_ENCODING_UTF8); // 1 为字符串长度
+    Keels_Drawing_CanvasSave(canvas);
+    Keels_Drawing_CanvasScale(canvas, 0, 0);
+    Keels_Drawing_CanvasAttachBrush(canvas, brush);
     float x = 30.f;
     float y = 60.f;
-    OH_Drawing_CanvasDrawTextBlob(canvas, blob, x, y);
-    OH_Drawing_CanvasRestore(canvas);
-    OH_Drawing_CanvasDrawTextBlob(canvas, blob, x, y);
+    Keels_Drawing_CanvasDrawTextBlob(canvas, blob, x, y);
+    Keels_Drawing_CanvasRestore(canvas);
+    Keels_Drawing_CanvasDrawTextBlob(canvas, blob, x, y);
 
-    OH_Drawing_CanvasDetachBrush(canvas);
-    OH_Drawing_FontDestroy(font);
-    OH_Drawing_BrushDestroy(brush);
-    OH_Drawing_TextBlobDestroy(blob);
+    Keels_Drawing_CanvasDetachBrush(canvas);
+    Keels_Drawing_FontDestroy(font);
+    Keels_Drawing_BrushDestroy(brush);
+    Keels_Drawing_TextBlobDestroy(blob);
 }

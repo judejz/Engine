@@ -20,22 +20,22 @@ using namespace Keels;
 using namespace Rosen;
 using namespace Drawing;
 
-static ColorSpace* CastToColorSpace(OH_Drawing_ColorSpace* colorSpace)
+static ColorSpace* CastToColorSpace(Keels_Drawing_ColorSpace* colorSpace)
 {
     return reinterpret_cast<ColorSpace*>(colorSpace);
 }
 
-OH_Drawing_ColorSpace* OH_Drawing_ColorSpaceCreateSrgb()
+Keels_Drawing_ColorSpace* Keels_Drawing_ColorSpaceCreateSrgb()
 {
-    return (OH_Drawing_ColorSpace*)new ColorSpace(ColorSpace::ColorSpaceType::SRGB);
+    return (Keels_Drawing_ColorSpace*)new ColorSpace(ColorSpace::ColorSpaceType::SRGB);
 }
 
-OH_Drawing_ColorSpace* OH_Drawing_ColorSpaceCreateSrgbLinear()
+Keels_Drawing_ColorSpace* Keels_Drawing_ColorSpaceCreateSrgbLinear()
 {
-    return (OH_Drawing_ColorSpace*)new ColorSpace(ColorSpace::ColorSpaceType::SRGB_LINEAR);
+    return (Keels_Drawing_ColorSpace*)new ColorSpace(ColorSpace::ColorSpaceType::SRGB_LINEAR);
 }
 
-void OH_Drawing_ColorSpaceDestroy(OH_Drawing_ColorSpace* colorSpace)
+void Keels_Drawing_ColorSpaceDestroy(Keels_Drawing_ColorSpace* colorSpace)
 {
     if (colorSpace == nullptr) {
         return;

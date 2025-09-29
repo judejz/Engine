@@ -24,7 +24,7 @@ class LargeClippedPath : public TestBase {
     uint32_t defaultBitmapHeight = 1000; // 1000是位图高度
 
 public:
-    explicit LargeClippedPath(OH_Drawing_PathFillType type) : fType(type)
+    explicit LargeClippedPath(Keels_Drawing_PathFillType type) : fType(type)
     {
         bitmapWidth_ = defaultBitmapWidth;
         bitmapHeight_ = defaultBitmapHeight;
@@ -34,7 +34,7 @@ public:
     ~LargeClippedPath() override {};
 
 protected:
-    void OnTestFunction(OH_Drawing_Canvas* canvas) override;
-    OH_Drawing_PathFillType fType;
+    void OnTestFunction(Keels_Drawing_Canvas* canvas) override;
+    Keels_Drawing_PathFillType fType;
 };
 #endif // LARGE_CLIPPED_PATH_H

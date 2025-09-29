@@ -35,77 +35,77 @@ ClipCubic::ClipCubic()
     fileName_ = "clipcubic";
 }
 
-void DoDraw(OH_Drawing_Canvas* canvas, const OH_Drawing_Path* path)
+void DoDraw(Keels_Drawing_Canvas* canvas, const Keels_Drawing_Path* path)
 {
-    OH_Drawing_Brush* brush = OH_Drawing_BrushCreate();
-    OH_Drawing_Pen* pen = OH_Drawing_PenCreate();
+    Keels_Drawing_Brush* brush = Keels_Drawing_BrushCreate();
+    Keels_Drawing_Pen* pen = Keels_Drawing_PenCreate();
 
-    OH_Drawing_BrushSetAntiAlias(brush, true);
-    OH_Drawing_PenSetAntiAlias(pen, true);
-    OH_Drawing_BrushSetColor(brush, OH_Drawing_ColorSetArgb(0xFF, 0xCC, 0xCC, 0xCC));
-    OH_Drawing_CanvasAttachBrush(canvas, brush);
-    OH_Drawing_CanvasDrawPath(canvas, path);
-    OH_Drawing_CanvasDetachBrush(canvas);
+    Keels_Drawing_BrushSetAntiAlias(brush, true);
+    Keels_Drawing_PenSetAntiAlias(pen, true);
+    Keels_Drawing_BrushSetColor(brush, Keels_Drawing_ColorSetArgb(0xFF, 0xCC, 0xCC, 0xCC));
+    Keels_Drawing_CanvasAttachBrush(canvas, brush);
+    Keels_Drawing_CanvasDrawPath(canvas, path);
+    Keels_Drawing_CanvasDetachBrush(canvas);
 
-    OH_Drawing_PenSetColor(pen, OH_Drawing_ColorSetArgb(0xFF, 0xFF, 0x00, 0x00));
-    OH_Drawing_PenSetAntiAlias(pen, true);
-    OH_Drawing_CanvasAttachPen(canvas, pen);
-    OH_Drawing_CanvasDrawPath(canvas, path);
-    OH_Drawing_CanvasDetachPen(canvas);
+    Keels_Drawing_PenSetColor(pen, Keels_Drawing_ColorSetArgb(0xFF, 0xFF, 0x00, 0x00));
+    Keels_Drawing_PenSetAntiAlias(pen, true);
+    Keels_Drawing_CanvasAttachPen(canvas, pen);
+    Keels_Drawing_CanvasDrawPath(canvas, path);
+    Keels_Drawing_CanvasDetachPen(canvas);
 
-    OH_Drawing_PenDestroy(pen);
-    OH_Drawing_BrushDestroy(brush);
+    Keels_Drawing_PenDestroy(pen);
+    Keels_Drawing_BrushDestroy(brush);
 }
 
-void DrawAndClip(OH_Drawing_Canvas* canvas, const OH_Drawing_Path* path, float dx, float dy)
+void DrawAndClip(Keels_Drawing_Canvas* canvas, const Keels_Drawing_Path* path, float dx, float dy)
 {
     uint32_t fSaveCount = 0;
-    fSaveCount = OH_Drawing_CanvasGetSaveCount(canvas);
+    fSaveCount = Keels_Drawing_CanvasGetSaveCount(canvas);
     DRAWING_LOGI("get fSaveCount=%{public}d ", fSaveCount);
-    OH_Drawing_CanvasSave(canvas);
+    Keels_Drawing_CanvasSave(canvas);
 
-    OH_Drawing_Rect* rect = OH_Drawing_RectCreate(0, H / 4, W, H / 4 + H / 2); // 4,2正方形
-    OH_Drawing_Brush* brush = OH_Drawing_BrushCreate();
-    OH_Drawing_BrushSetColor(brush, color_to_565(0xFF8888FF));
-    OH_Drawing_CanvasAttachBrush(canvas, brush);
+    Keels_Drawing_Rect* rect = Keels_Drawing_RectCreate(0, H / 4, W, H / 4 + H / 2); // 4,2正方形
+    Keels_Drawing_Brush* brush = Keels_Drawing_BrushCreate();
+    Keels_Drawing_BrushSetColor(brush, color_to_565(0xFF8888FF));
+    Keels_Drawing_CanvasAttachBrush(canvas, brush);
 
-    OH_Drawing_CanvasDrawRect(canvas, rect);
-    OH_Drawing_CanvasDetachBrush(canvas);
+    Keels_Drawing_CanvasDrawRect(canvas, rect);
+    Keels_Drawing_CanvasDetachBrush(canvas);
     DoDraw(canvas, path);
 
-    OH_Drawing_CanvasTranslate(canvas, dx, dy);
+    Keels_Drawing_CanvasTranslate(canvas, dx, dy);
 
-    OH_Drawing_CanvasAttachBrush(canvas, brush);
-    OH_Drawing_CanvasDrawRect(canvas, rect);
-    OH_Drawing_CanvasClipRect(canvas, rect, OH_Drawing_CanvasClipOp::INTERSECT, false);
-    OH_Drawing_CanvasDetachBrush(canvas);
+    Keels_Drawing_CanvasAttachBrush(canvas, brush);
+    Keels_Drawing_CanvasDrawRect(canvas, rect);
+    Keels_Drawing_CanvasClipRect(canvas, rect, Keels_Drawing_CanvasClipOp::KEELS_INTERSECT, false);
+    Keels_Drawing_CanvasDetachBrush(canvas);
     DoDraw(canvas, path);
 
-    OH_Drawing_CanvasRestoreToCount(canvas, fSaveCount);
+    Keels_Drawing_CanvasRestoreToCount(canvas, fSaveCount);
     DRAWING_LOGI("ClipCubicGm::GetSaveCount count=%{public}d", fSaveCount);
 
-    OH_Drawing_RectDestroy(rect);
-    OH_Drawing_BrushDestroy(brush);
+    Keels_Drawing_RectDestroy(rect);
+    Keels_Drawing_BrushDestroy(brush);
 }
 
-void ClipCubic::OnTestFunction(OH_Drawing_Canvas* canvas)
+void ClipCubic::OnTestFunction(Keels_Drawing_Canvas* canvas)
 {
-    OH_Drawing_Path* fVPath = OH_Drawing_PathCreate();
-    OH_Drawing_Path* fHPath = OH_Drawing_PathCreate();
+    Keels_Drawing_Path* fVPath = Keels_Drawing_PathCreate();
+    Keels_Drawing_Path* fHPath = Keels_Drawing_PathCreate();
 
-    OH_Drawing_PathMoveTo(fVPath, W, 0);
-    OH_Drawing_PathCubicTo(fVPath, W, H - 10, 0, 10, 0, H); // 10坐标
-    OH_Drawing_Matrix* matrix = OH_Drawing_MatrixCreate();
-    OH_Drawing_MatrixRotate(matrix, 90, W / 2, H / 2); // 90 2 坐标
+    Keels_Drawing_PathMoveTo(fVPath, W, 0);
+    Keels_Drawing_PathCubicTo(fVPath, W, H - 10, 0, 10, 0, H); // 10坐标
+    Keels_Drawing_Matrix* matrix = Keels_Drawing_MatrixCreate();
+    Keels_Drawing_MatrixRotate(matrix, 90, W / 2, H / 2); // 90 2 坐标
 
-    OH_Drawing_PathTransformWithPerspectiveClip(fVPath, matrix, fHPath, true);
+    Keels_Drawing_PathTransformWithPerspectiveClip(fVPath, matrix, fHPath, true);
 
-    OH_Drawing_CanvasTranslate(canvas, 80, 10); // 80,10距离
+    Keels_Drawing_CanvasTranslate(canvas, 80, 10); // 80,10距离
     DrawAndClip(canvas, fVPath, 200, 0);        // 200坐标
-    OH_Drawing_CanvasTranslate(canvas, 0, 200); // 200距离
+    Keels_Drawing_CanvasTranslate(canvas, 0, 200); // 200距离
     DrawAndClip(canvas, fHPath, 200, 0);        // 200坐标
 
-    OH_Drawing_PathDestroy(fVPath);
-    OH_Drawing_PathDestroy(fHPath);
-    OH_Drawing_MatrixDestroy(matrix);
+    Keels_Drawing_PathDestroy(fVPath);
+    Keels_Drawing_PathDestroy(fHPath);
+    Keels_Drawing_MatrixDestroy(matrix);
 }

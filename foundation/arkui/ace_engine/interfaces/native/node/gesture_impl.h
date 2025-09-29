@@ -23,46 +23,46 @@
 
 namespace Keels::Ace::GestureModel {
 
-ArkUI_GestureRecognizer* CreateTapGesture(int32_t count, int32_t fingers);
+Keels_ArkUI_GestureRecognizer* CreateTapGesture(int32_t count, int32_t fingers);
 
-ArkUI_GestureRecognizer* CreateTapGestureWithDistanceThreshold(
+Keels_ArkUI_GestureRecognizer* CreateTapGestureWithDistanceThreshold(
     int32_t count, int32_t fingers, double distanceThreshold);
 
-ArkUI_GestureRecognizer* CreateLongPressGesture(int32_t fingers, bool repeatResult, int32_t duration);
+Keels_ArkUI_GestureRecognizer* CreateLongPressGesture(int32_t fingers, bool repeatResult, int32_t duration);
 
-ArkUI_GestureRecognizer* CreatePanGesture(int32_t fingersNum, ArkUI_GestureDirectionMask mask, double distanceNum);
+Keels_ArkUI_GestureRecognizer* CreatePanGesture(int32_t fingersNum, Keels_ArkUI_GestureDirectionMask mask, double distanceNum);
 
-ArkUI_GestureRecognizer* CreatePinchGesture(int32_t fingersNum, double distanceNum);
+Keels_ArkUI_GestureRecognizer* CreatePinchGesture(int32_t fingersNum, double distanceNum);
 
-ArkUI_GestureRecognizer* CreateRotationGesture(int32_t fingersNum, double angleNum);
+Keels_ArkUI_GestureRecognizer* CreateRotationGesture(int32_t fingersNum, double angleNum);
 
-ArkUI_GestureRecognizer* CreateSwipeGesture(int32_t fingersNum, ArkUI_GestureDirectionMask directions, double speedNum);
+Keels_ArkUI_GestureRecognizer* CreateSwipeGesture(int32_t fingersNum, Keels_ArkUI_GestureDirectionMask directions, double speedNum);
 
-void DisposeGesture(ArkUI_GestureRecognizer* recognizer);
+void DisposeGesture(Keels_ArkUI_GestureRecognizer* recognizer);
 
-int32_t SetGestureEventTarget(ArkUI_GestureRecognizer* recognizer, ArkUI_GestureEventActionTypeMask mask,
-    void* extraParam, void (*targetReceiver)(ArkUI_GestureEvent* event, void* extraParam));
+int32_t SetGestureEventTarget(Keels_ArkUI_GestureRecognizer* recognizer, Keels_ArkUI_GestureEventActionTypeMask mask,
+    void* extraParam, void (*targetReceiver)(Keels_ArkUI_GestureEvent* event, void* extraParam));
 
-int32_t AddGestureToNode(ArkUI_NodeHandle node, ArkUI_GestureRecognizer* recognizer, ArkUI_GesturePriority priorityNum,
-    ArkUI_GestureMask mask);
+int32_t AddGestureToNode(Keels_ArkUI_NodeHandle node, Keels_ArkUI_GestureRecognizer* recognizer, Keels_ArkUI_GesturePriority priorityNum,
+    Keels_ArkUI_GestureMask mask);
 
-int32_t RemoveGestureFromNode(ArkUI_NodeHandle node, ArkUI_GestureRecognizer* recognizer);
+int32_t RemoveGestureFromNode(Keels_ArkUI_NodeHandle node, Keels_ArkUI_GestureRecognizer* recognizer);
 
-ArkUI_GestureRecognizerType GetGestureType(ArkUI_GestureRecognizer* recognizer);
+Keels_ArkUI_GestureRecognizerType GetGestureType(Keels_ArkUI_GestureRecognizer* recognizer);
 
-ArkUI_GestureRecognizer* CreateGroupGesture(ArkUI_GroupGestureMode gestureMode);
+Keels_ArkUI_GestureRecognizer* CreateGroupGesture(Keels_ArkUI_GroupGestureMode gestureMode);
 
-int32_t AddChildGesture(ArkUI_GestureRecognizer* group, ArkUI_GestureRecognizer* child);
+int32_t AddChildGesture(Keels_ArkUI_GestureRecognizer* group, Keels_ArkUI_GestureRecognizer* child);
 
-int32_t RemoveChildGesture(ArkUI_GestureRecognizer* group, ArkUI_GestureRecognizer* child);
+int32_t RemoveChildGesture(Keels_ArkUI_GestureRecognizer* group, Keels_ArkUI_GestureRecognizer* child);
 
 void HandleGestureEvent(ArkUINodeEvent* event);
 
 int32_t SetGestureInterrupterToNode(
-    ArkUI_NodeHandle node, ArkUI_GestureInterruptResult (*interrupter)(ArkUI_GestureInterruptInfo* info));
+    Keels_ArkUI_NodeHandle node, Keels_ArkUI_GestureInterruptResult (*interrupter)(Keels_ArkUI_GestureInterruptInfo* info));
 
-int32_t SetInnerGestureParallelTo(ArkUI_NodeHandle node, void* userData,
-    ArkUI_GestureRecognizer* (*parallelInnerGesture)(ArkUI_ParallelInnerGestureEvent* event));
+int32_t SetInnerGestureParallelTo(Keels_ArkUI_NodeHandle node, void* userData,
+    Keels_ArkUI_GestureRecognizer* (*parallelInnerGesture)(Keels_ArkUI_ParallelInnerGestureEvent* event));
 
 }; // namespace Keels::Ace::GestureModel
 #endif

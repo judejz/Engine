@@ -48,8 +48,8 @@ extern "C" {
  *
  * @since 12
  */
-struct OH_PixelmapNative;
-typedef struct OH_PixelmapNative OH_PixelmapNative;
+struct Keels_PixelmapNative;
+typedef struct Keels_PixelmapNative Keels_PixelmapNative;
 
 /**
  * @brief Define a native buffer type, used for retrieving a native buffer.
@@ -596,7 +596,7 @@ Image_ErrorCode OH_PixelmapImageInfo_Release(OH_Pixelmap_ImageInfo* info);
  * @since 12
  */
 Image_ErrorCode OH_PixelmapNative_CreatePixelmap(
-    uint8_t* data, size_t dataLength, OH_Pixelmap_InitializationOptions* options, OH_PixelmapNative** pixelmap);
+    uint8_t* data, size_t dataLength, OH_Pixelmap_InitializationOptions* options, Keels_PixelmapNative** pixelmap);
 
 /**
  * @brief Convert a native <b>PixelMap</b> object to <b>PixelMap</b> napi object.
@@ -610,7 +610,7 @@ Image_ErrorCode OH_PixelmapNative_CreatePixelmap(
  * @since 12
  */
 Image_ErrorCode OH_PixelmapNative_ConvertPixelmapNativeToNapi(
-    napi_env env, OH_PixelmapNative* pixelmapNative, napi_value* pixelmapNapi);
+    napi_env env, Keels_PixelmapNative* pixelmapNative, napi_value* pixelmapNapi);
 
 /**
  * @brief Convert a <b>PixelMap</b> napi object to native <b>PixelMap</b> object.
@@ -624,7 +624,7 @@ Image_ErrorCode OH_PixelmapNative_ConvertPixelmapNativeToNapi(
  * @since 12
  */
 Image_ErrorCode OH_PixelmapNative_ConvertPixelmapNativeFromNapi(
-    napi_env env, napi_value pixelmapNapi, OH_PixelmapNative** pixelmapNative);
+    napi_env env, napi_value pixelmapNapi, Keels_PixelmapNative** pixelmapNative);
 
 /**
  * @brief Reads data of this pixel map to an Buffer. If this pixel map is created in the BGRA_8888 format,
@@ -634,10 +634,10 @@ Image_ErrorCode OH_PixelmapNative_ConvertPixelmapNativeFromNapi(
  * @param destination Buffer to which the image pixel map data will be written.
  * @param bufferSize Buffer size to which the image pixel map data will be written.
  * @return Returns {@link Image_ErrorCode}
- * @see OH_PixelmapNative
+ * @see Keels_PixelmapNative
  * @since 12
  */
-Image_ErrorCode OH_PixelmapNative_ReadPixels(OH_PixelmapNative* pixelmap, uint8_t* destination, size_t* bufferSize);
+Image_ErrorCode OH_PixelmapNative_ReadPixels(Keels_PixelmapNative* pixelmap, uint8_t* destination, size_t* bufferSize);
 
 /**
  * @brief Reads image data in an Buffer and writes the data to a Pixelmap object.
@@ -646,13 +646,13 @@ Image_ErrorCode OH_PixelmapNative_ReadPixels(OH_PixelmapNative* pixelmap, uint8_
  * @param source Buffer from which the image data will be read.
  * @param bufferSize Buffer size from which the image data will be read.
  * @return Returns {@link Image_ErrorCode}
- * @see OH_PixelmapNative
+ * @see Keels_PixelmapNative
  * @since 12
  */
-Image_ErrorCode OH_PixelmapNative_WritePixels(OH_PixelmapNative* pixelmap, uint8_t* source, size_t bufferSize);
+Image_ErrorCode OH_PixelmapNative_WritePixels(Keels_PixelmapNative* pixelmap, uint8_t* source, size_t bufferSize);
 
 /**
- * @brief Convert {@link OH_PixelmapNative} to standard dynamic range.
+ * @brief Convert {@link Keels_PixelmapNative} to standard dynamic range.
  *
  * @param pixelmap The Pixelmap pointer will be operated. Pointer connot be null.
  * @return Returns {@link Image_ErrorCode} IMAGE_SUCCESS - The operation is successful.
@@ -660,7 +660,7 @@ Image_ErrorCode OH_PixelmapNative_WritePixels(OH_PixelmapNative* pixelmap, uint8
  * returns {@link Image_ErrorCode} IMAGE_UNSUPPORTED_OPERATION - Unsupported operation.Pixelmap can't be converted.
  * @since 12
  */
-Image_ErrorCode OH_PixelmapNative_ToSdr(OH_PixelmapNative* pixelmap);
+Image_ErrorCode OH_PixelmapNative_ToSdr(Keels_PixelmapNative* pixelmap);
 
 /**
  * @brief Obtains pixel map information of this image.
@@ -668,10 +668,10 @@ Image_ErrorCode OH_PixelmapNative_ToSdr(OH_PixelmapNative* pixelmap);
  * @param pixelmap The Pixelmap pointer will be operated.
  * @param imageInfo Indicates the pointer to the image information.
  * @return Returns {@link Image_ErrorCode}
- * @see OH_PixelmapNative OH_Pixelmap_ImageInfo
+ * @see Keels_PixelmapNative OH_Pixelmap_ImageInfo
  * @since 12
  */
-Image_ErrorCode OH_PixelmapNative_GetImageInfo(OH_PixelmapNative* pixelmap, OH_Pixelmap_ImageInfo* imageInfo);
+Image_ErrorCode OH_PixelmapNative_GetImageInfo(Keels_PixelmapNative* pixelmap, OH_Pixelmap_ImageInfo* imageInfo);
 
 /**
  * @brief Sets an opacity rate for this image pixel map.
@@ -679,10 +679,10 @@ Image_ErrorCode OH_PixelmapNative_GetImageInfo(OH_PixelmapNative* pixelmap, OH_P
  * @param pixelmap The Pixelmap pointer will be operated.
  * @param rate Opacity rate to set. The value ranges from 0 to 1.
  * @return Returns {@link Image_ErrorCode}
- * @see OH_PixelmapNative
+ * @see Keels_PixelmapNative
  * @since 12
  */
-Image_ErrorCode OH_PixelmapNative_Opacity(OH_PixelmapNative* pixelmap, float rate);
+Image_ErrorCode OH_PixelmapNative_Opacity(Keels_PixelmapNative* pixelmap, float rate);
 
 /**
  * @brief Scales this image based on the input width and height.
@@ -691,10 +691,10 @@ Image_ErrorCode OH_PixelmapNative_Opacity(OH_PixelmapNative* pixelmap, float rat
  * @param scaleX Scaling ratio of the width.
  * @param scaleY Scaling ratio of the height.
  * @return Returns {@link Image_ErrorCode}
- * @see OH_PixelmapNative
+ * @see Keels_PixelmapNative
  * @since 12
  */
-Image_ErrorCode OH_PixelmapNative_Scale(OH_PixelmapNative* pixelmap, float scaleX, float scaleY);
+Image_ErrorCode OH_PixelmapNative_Scale(Keels_PixelmapNative* pixelmap, float scaleX, float scaleY);
 
 /**
  * @brief Scales this image based on the input width and height with anti-aliasing.
@@ -708,11 +708,11 @@ Image_ErrorCode OH_PixelmapNative_Scale(OH_PixelmapNative* pixelmap, float scale
  * returns {@link Image_ErrorCode} IMAGE_TOO_LARGE - if image is too large.
  * returns {@link Image_ErrorCode} IMAGE_ALLOC_FAILED - if device has no memory.
  * returns {@link Image_ErrorCode} IMAGE_UNKNOWN_ERROR - inner unknown error, maybe source pixelmap is released.
- * @see OH_PixelmapNative
+ * @see Keels_PixelmapNative
  * @since 12
  */
 Image_ErrorCode OH_PixelmapNative_ScaleWithAntiAliasing(
-    OH_PixelmapNative* pixelmap, float scaleX, float scaleY, OH_PixelmapNative_AntiAliasingLevel level);
+    Keels_PixelmapNative* pixelmap, float scaleX, float scaleY, OH_PixelmapNative_AntiAliasingLevel level);
 
 /**
  * @brief Translates this image based on the input coordinates.
@@ -721,10 +721,10 @@ Image_ErrorCode OH_PixelmapNative_ScaleWithAntiAliasing(
  * @param x The distance to be translate in the X direction.
  * @param y The distance to be translate in the Y direction.
  * @return Returns {@link Image_ErrorCode}
- * @see OH_PixelmapNative
+ * @see Keels_PixelmapNative
  * @since 12
  */
-Image_ErrorCode OH_PixelmapNative_Translate(OH_PixelmapNative* pixelmap, float x, float y);
+Image_ErrorCode OH_PixelmapNative_Translate(Keels_PixelmapNative* pixelmap, float x, float y);
 
 /**
  * @brief Rotates this image based on the input angle.
@@ -732,10 +732,10 @@ Image_ErrorCode OH_PixelmapNative_Translate(OH_PixelmapNative* pixelmap, float x
  * @param pixelmap The Pixelmap pointer will be operated.
  * @param angle Angle to rotate.
  * @return Returns {@link Image_ErrorCode}
- * @see OH_PixelmapNative
+ * @see Keels_PixelmapNative
  * @since 12
  */
-Image_ErrorCode OH_PixelmapNative_Rotate(OH_PixelmapNative* pixelmap, float angle);
+Image_ErrorCode OH_PixelmapNative_Rotate(Keels_PixelmapNative* pixelmap, float angle);
 
 /**
  * @brief Flips this image horizontally or vertically, or both.
@@ -744,11 +744,11 @@ Image_ErrorCode OH_PixelmapNative_Rotate(OH_PixelmapNative* pixelmap, float angl
  * @param shouldFilpHorizontally Whether to flip the image horizontally.
  * @param shouldFilpVertically Whether to flip the image vertically.
  * @return Returns {@link Image_ErrorCode}
- * @see OH_PixelmapNative
+ * @see Keels_PixelmapNative
  * @since 12
  */
 Image_ErrorCode OH_PixelmapNative_Flip(
-    OH_PixelmapNative* pixelmap, bool shouldFilpHorizontally, bool shouldFilpVertically);
+    Keels_PixelmapNative* pixelmap, bool shouldFilpHorizontally, bool shouldFilpVertically);
 
 /**
  * @brief Crops this image based on the input size.
@@ -756,20 +756,20 @@ Image_ErrorCode OH_PixelmapNative_Flip(
  * @param pixelmap The Pixelmap pointer will be operated.
  * @param region Area size, read according to area.
  * @return Returns {@link Image_ErrorCode}
- * @see OH_PixelmapNative
+ * @see Keels_PixelmapNative
  * @since 12
  */
-Image_ErrorCode OH_PixelmapNative_Crop(OH_PixelmapNative* pixelmap, Image_Region* region);
+Image_ErrorCode OH_PixelmapNative_Crop(Keels_PixelmapNative* pixelmap, Image_Region* region);
 
 /**
- * @brief Releases an <b>OH_PixelmapNative</b> object.
+ * @brief Releases an <b>Keels_PixelmapNative</b> object.
  *
  * @param pixelmap The Pixelmap pointer will be operated.
  * @return Returns {@link Image_ErrorCode}
- * @see OH_PixelmapNative
+ * @see Keels_PixelmapNative
  * @since 12
  */
-Image_ErrorCode OH_PixelmapNative_Release(OH_PixelmapNative* pixelmap);
+Image_ErrorCode OH_PixelmapNative_Release(Keels_PixelmapNative* pixelmap);
 
 /**
  * @brief Converting images to alpha format
@@ -781,7 +781,7 @@ Image_ErrorCode OH_PixelmapNative_Release(OH_PixelmapNative* pixelmap);
  * @since 12
  */
 Image_ErrorCode OH_PixelmapNative_ConvertAlphaFormat(
-    OH_PixelmapNative* srcpixelmap, OH_PixelmapNative* dstpixelmap, const bool isPremul);
+    Keels_PixelmapNative* srcpixelmap, Keels_PixelmapNative* dstpixelmap, const bool isPremul);
 
 /**
  * @brief Create a empty <b>PixelMap</b> object.
@@ -792,7 +792,7 @@ Image_ErrorCode OH_PixelmapNative_ConvertAlphaFormat(
  * @since 12
  */
 Image_ErrorCode OH_PixelmapNative_CreateEmptyPixelmap(
-    OH_Pixelmap_InitializationOptions* options, OH_PixelmapNative** pixelmap);
+    OH_Pixelmap_InitializationOptions* options, Keels_PixelmapNative** pixelmap);
 
 /**
  * @brief Convert the image format based on the input target pixel format.
@@ -804,7 +804,7 @@ Image_ErrorCode OH_PixelmapNative_CreateEmptyPixelmap(
  * @since 12
  */
 Image_ErrorCode OH_PixelMapNative_ConvertPixelFormat(
-    OH_PixelmapNative* srcPixelMap, OH_PixelmapNative** destPixelMap, int32_t destPixelFormat);
+    Keels_PixelmapNative* srcPixelMap, Keels_PixelmapNative** destPixelMap, int32_t destPixelFormat);
 
 /**
  * @brief Get metadata.
@@ -820,7 +820,7 @@ Image_ErrorCode OH_PixelMapNative_ConvertPixelFormat(
  * @since 12
  */
 Image_ErrorCode OH_PixelmapNative_GetMetadata(
-    OH_PixelmapNative* pixelmap, OH_Pixelmap_HdrMetadataKey key, OH_Pixelmap_HdrMetadataValue** value);
+    Keels_PixelmapNative* pixelmap, OH_Pixelmap_HdrMetadataKey key, OH_Pixelmap_HdrMetadataValue** value);
 
 /**
  * @brief Set metadata.
@@ -836,7 +836,7 @@ Image_ErrorCode OH_PixelmapNative_GetMetadata(
  * @since 12
  */
 Image_ErrorCode OH_PixelmapNative_SetMetadata(
-    OH_PixelmapNative* pixelmap, OH_Pixelmap_HdrMetadataKey key, OH_Pixelmap_HdrMetadataValue* value);
+    Keels_PixelmapNative* pixelmap, OH_Pixelmap_HdrMetadataKey key, OH_Pixelmap_HdrMetadataValue* value);
 
 /**
  * @brief Get the native buffer from the PixelMap.
@@ -847,10 +847,10 @@ Image_ErrorCode OH_PixelmapNative_SetMetadata(
  * returns {@link Image_ErrorCode} IMAGE_BAD_PARAMETER - if invalid parameter, pixelmap or nativeBuffer is null.
  * returns {@link Image_ErrorCode} IMAGE_DMA_NOT_EXIST - if DMA memory dose not exist.
  * returns {@link Image_ErrorCode} IMAGE_DMA_OPERATION_FAILED - if operations related to DMA memory has failed.
- * @see OH_PixelmapNative
+ * @see Keels_PixelmapNative
  * @since 12
  */
-Image_ErrorCode OH_PixelmapNative_GetNativeBuffer(OH_PixelmapNative* pixelmap, OH_NativeBuffer** nativeBuffer);
+Image_ErrorCode OH_PixelmapNative_GetNativeBuffer(Keels_PixelmapNative* pixelmap, OH_NativeBuffer** nativeBuffer);
 
 #ifdef __cplusplus
 };
