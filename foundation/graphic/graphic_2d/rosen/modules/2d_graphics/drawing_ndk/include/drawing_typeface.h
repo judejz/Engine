@@ -13,8 +13,8 @@
  * limitations under the License.
  */
 
-#ifndef C_INCLUDE_DRAWING_TYPEFACE_H
-#define C_INCLUDE_DRAWING_TYPEFACE_H
+#ifndef KEELS_C_INCLUDE_DRAWING_TYPEFACE_H
+#define KEELS_C_INCLUDE_DRAWING_TYPEFACE_H
 
 /**
  * @addtogroup Drawing
@@ -44,50 +44,50 @@ extern "C" {
 #endif
 
 /**
- * @brief Creates a default <b>OH_Drawing_Typeface</b> object.
+ * @brief Creates a default <b>Keels_Drawing_Typeface</b> object.
  *
  * @syscap SystemCapability.Graphic.Graphic2D.NativeDrawing
- * @return Returns the pointer to the <b>OH_Drawing_Typeface</b> object created.
+ * @return Returns the pointer to the <b>Keels_Drawing_Typeface</b> object created.
  * @since 11
  * @version 1.0
  */
-OH_Drawing_Typeface* OH_Drawing_TypefaceCreateDefault(void);
+Keels_Drawing_Typeface* Keels_Drawing_TypefaceCreateDefault(void);
 
 /**
- * @brief Creates a <b>OH_Drawing_Typeface</b> object by file.
+ * @brief Creates a <b>Keels_Drawing_Typeface</b> object by file.
  *
  * @syscap SystemCapability.Graphic.Graphic2D.NativeDrawing
  * @param path  file path.
  * @param index  file index.
- * @return Returns the pointer to the <b>OH_Drawing_Typeface</b> object created.
+ * @return Returns the pointer to the <b>Keels_Drawing_Typeface</b> object created.
  * @since 12
  * @version 1.0
  */
-OH_Drawing_Typeface* OH_Drawing_TypefaceCreateFromFile(const char* path, int index);
+Keels_Drawing_Typeface* Keels_Drawing_TypefaceCreateFromFile(const char* path, int index);
 
 /**
- * @brief Creates a <b>OH_Drawing_Typeface</b> object by given a stream. If the stream is not a valid
+ * @brief Creates a <b>Keels_Drawing_Typeface</b> object by given a stream. If the stream is not a valid
  * font file, returns nullptr. Ownership of the stream is transferred, so the caller must not reference
  * it or free it again.
  *
  * @syscap SystemCapability.Graphic.Graphic2D.NativeDrawing
- * @param OH_Drawing_MemoryStream Indicates the pointer to an <b>OH_Drawing_MemoryStream</b> object.
+ * @param Keels_Drawing_MemoryStream Indicates the pointer to an <b>Keels_Drawing_MemoryStream</b> object.
  * @param index  memory stream index.
- * @return Returns the pointer to the <b>OH_Drawing_Typeface</b> object created.
+ * @return Returns the pointer to the <b>Keels_Drawing_Typeface</b> object created.
  * @since 12
  * @version 1.0
  */
-OH_Drawing_Typeface* OH_Drawing_TypefaceCreateFromStream(OH_Drawing_MemoryStream*, int32_t index);
+Keels_Drawing_Typeface* Keels_Drawing_TypefaceCreateFromStream(Keels_Drawing_MemoryStream*, int32_t index);
 
 /**
- * @brief Destroys an <b>OH_Drawing_Typeface</b> object and reclaims the memory occupied by the object.
+ * @brief Destroys an <b>Keels_Drawing_Typeface</b> object and reclaims the memory occupied by the object.
  *
  * @syscap SystemCapability.Graphic.Graphic2D.NativeDrawing
- * @param OH_Drawing_Typeface Indicates the pointer to an <b>OH_Drawing_Typeface</b> object.
+ * @param Keels_Drawing_Typeface Indicates the pointer to an <b>Keels_Drawing_Typeface</b> object.
  * @since 11
  * @version 1.0
  */
-void OH_Drawing_TypefaceDestroy(OH_Drawing_Typeface*);
+void Keels_Drawing_TypefaceDestroy(Keels_Drawing_Typeface*);
 
 #ifdef __cplusplus
 }

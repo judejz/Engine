@@ -49,7 +49,7 @@ napi_value MyXNode::NapiFunction(napi_env env, napi_callback_info info)
     }
     void* contex;
     napi_unwrap(env, argv[0], &contex);
-    OH_Drawing_Canvas* canvas = reinterpret_cast<OH_Drawing_Canvas*>(contex);
+    Keels_Drawing_Canvas* canvas = reinterpret_cast<Keels_Drawing_Canvas*>(contex);
     if (canvas == nullptr) {
         DRAWING_LOGE("NapiFunction: MyXNode get canvas fail");
         return nullptr;
@@ -81,7 +81,7 @@ napi_value MyXNode::NapiPerformance(napi_env env, napi_callback_info info)
     }
     void* contex;
     napi_unwrap(env, argv[0], &contex);
-    OH_Drawing_Canvas* canvas = reinterpret_cast<OH_Drawing_Canvas*>(contex);
+    Keels_Drawing_Canvas* canvas = reinterpret_cast<Keels_Drawing_Canvas*>(contex);
     if (canvas == nullptr) {
         DRAWING_LOGE("NapiFunction: get canvas fail");
         return nullptr;
@@ -173,7 +173,7 @@ napi_value MyXNode::NapiGetPixelMapHeight(napi_env env, napi_callback_info info)
     return value;
 }
 
-void MyXNode::TestFunction(OH_Drawing_Canvas* canvas, std::string caseName)
+void MyXNode::TestFunction(Keels_Drawing_Canvas* canvas, std::string caseName)
 {
     DRAWING_LOGI("MyXNode TestFunction start %{public}s", caseName.c_str());
     auto testCase = TestCaseFactory::GetFunctionCpuCase(caseName);
@@ -181,13 +181,13 @@ void MyXNode::TestFunction(OH_Drawing_Canvas* canvas, std::string caseName)
         DRAWING_LOGE("failed to get testcase");
         return;
     }
-    OH_Drawing_CanvasSave(canvas);
+    Keels_Drawing_CanvasSave(canvas);
     testCase->ClipCanvasToDrawSize(canvas);
     testCase->TestFunctionGpu(canvas);
-    OH_Drawing_CanvasRestore(canvas);
+    Keels_Drawing_CanvasRestore(canvas);
 }
 
-uint32_t MyXNode::TestPerformance(OH_Drawing_Canvas* canvas, std::string caseName, uint32_t testCount)
+uint32_t MyXNode::TestPerformance(Keels_Drawing_Canvas* canvas, std::string caseName, uint32_t testCount)
 {
     auto testCase = TestCaseFactory::GetPerformanceCpuCase(caseName);
     if (testCase == nullptr) {

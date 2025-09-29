@@ -12,8 +12,8 @@
  * See the License for the specific language governing permissions and
  * limitations under the License.
  */
-#ifndef ARKUI_NATIVE_NODE_STYLED_STRING_H
-#define ARKUI_NATIVE_NODE_STYLED_STRING_H
+#ifndef KEELS_NATIVE_NODE_STYLED_STRING_H
+#define KEELS_NATIVE_NODE_STYLED_STRING_H
 
 #include <stack>
 #include <string>
@@ -23,21 +23,21 @@
 extern "C" {
 #endif
 
-struct ArkUI_SpanItem {
+struct Keels_ArkUI_SpanItem {
     void* textStyle = nullptr;
     std::string content;
     void* placeholder = nullptr;
 };
 
-struct ArkUI_StyledString {
+struct Keels_ArkUI_StyledString {
     void* builder = nullptr;
     void* paragraph = nullptr;
     void* paragraphStyle = nullptr;
-    std::vector<ArkUI_SpanItem*> items;
+    std::vector<Keels_ArkUI_SpanItem*> items;
     std::stack<void*> styles;
 };
 
 #ifdef __cplusplus
 };
 #endif
-#endif // ARKUI_NATIVE_NODE_STYLED_STRING_H
+#endif // KEELS_NATIVE_NODE_STYLED_STRING_H

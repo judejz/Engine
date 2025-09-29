@@ -23,36 +23,36 @@ using namespace Keels;
 using namespace Rosen;
 using namespace Drawing;
 
-static Filter* CastToFilter(OH_Drawing_Filter* cFilter)
+static Filter* CastToFilter(Keels_Drawing_Filter* cFilter)
 {
     return reinterpret_cast<Filter*>(cFilter);
 }
 
-static ImageFilter* CastToImageFilter(OH_Drawing_ImageFilter* cImageFilter)
+static ImageFilter* CastToImageFilter(Keels_Drawing_ImageFilter* cImageFilter)
 {
     return reinterpret_cast<ImageFilter*>(cImageFilter);
 }
 
-static MaskFilter* CastToMaskFilter(OH_Drawing_MaskFilter* cMaskFilter)
+static MaskFilter* CastToMaskFilter(Keels_Drawing_MaskFilter* cMaskFilter)
 {
     return reinterpret_cast<MaskFilter*>(cMaskFilter);
 }
 
-static ColorFilter* CastToColorFilter(OH_Drawing_ColorFilter* cColorFilter)
+static ColorFilter* CastToColorFilter(Keels_Drawing_ColorFilter* cColorFilter)
 {
     return reinterpret_cast<ColorFilter*>(cColorFilter);
 }
 
-OH_Drawing_Filter* OH_Drawing_FilterCreate()
+Keels_Drawing_Filter* Keels_Drawing_FilterCreate()
 {
-    return (OH_Drawing_Filter*)new Filter();
+    return (Keels_Drawing_Filter*)new Filter();
 }
 
-void OH_Drawing_FilterSetImageFilter(OH_Drawing_Filter* cFliter, OH_Drawing_ImageFilter* cImageFilter)
+void Keels_Drawing_FilterSetImageFilter(Keels_Drawing_Filter* cFliter, Keels_Drawing_ImageFilter* cImageFilter)
 {
     Filter* filter = CastToFilter(cFliter);
     if (filter == nullptr) {
-        g_drawingErrorCode = OH_DRAWING_ERROR_INVALID_PARAMETER;
+        g_drawingErrorCode = KEELS_DRAWING_ERROR_INVALID_PARAMETER;
         return;
     }
     if (cImageFilter == nullptr) {
@@ -62,11 +62,11 @@ void OH_Drawing_FilterSetImageFilter(OH_Drawing_Filter* cFliter, OH_Drawing_Imag
     filter->SetImageFilter(std::shared_ptr<ImageFilter> { CastToImageFilter(cImageFilter), [](auto p) {} });
 }
 
-void OH_Drawing_FilterSetMaskFilter(OH_Drawing_Filter* cFliter, OH_Drawing_MaskFilter* cMaskFilter)
+void Keels_Drawing_FilterSetMaskFilter(Keels_Drawing_Filter* cFliter, Keels_Drawing_MaskFilter* cMaskFilter)
 {
     Filter* filter = CastToFilter(cFliter);
     if (filter == nullptr) {
-        g_drawingErrorCode = OH_DRAWING_ERROR_INVALID_PARAMETER;
+        g_drawingErrorCode = KEELS_DRAWING_ERROR_INVALID_PARAMETER;
         return;
     }
     if (cMaskFilter == nullptr) {
@@ -76,11 +76,11 @@ void OH_Drawing_FilterSetMaskFilter(OH_Drawing_Filter* cFliter, OH_Drawing_MaskF
     filter->SetMaskFilter(std::shared_ptr<MaskFilter> { CastToMaskFilter(cMaskFilter), [](auto p) {} });
 }
 
-void OH_Drawing_FilterSetColorFilter(OH_Drawing_Filter* cFliter, OH_Drawing_ColorFilter* cColorFilter)
+void Keels_Drawing_FilterSetColorFilter(Keels_Drawing_Filter* cFliter, Keels_Drawing_ColorFilter* cColorFilter)
 {
     Filter* filter = CastToFilter(cFliter);
     if (filter == nullptr) {
-        g_drawingErrorCode = OH_DRAWING_ERROR_INVALID_PARAMETER;
+        g_drawingErrorCode = KEELS_DRAWING_ERROR_INVALID_PARAMETER;
         return;
     }
     if (cColorFilter == nullptr) {
@@ -90,16 +90,16 @@ void OH_Drawing_FilterSetColorFilter(OH_Drawing_Filter* cFliter, OH_Drawing_Colo
     filter->SetColorFilter(std::shared_ptr<ColorFilter> { CastToColorFilter(cColorFilter), [](auto p) {} });
 }
 
-void OH_Drawing_FilterGetColorFilter(OH_Drawing_Filter* cFliter, OH_Drawing_ColorFilter* cColorFilter)
+void Keels_Drawing_FilterGetColorFilter(Keels_Drawing_Filter* cFliter, Keels_Drawing_ColorFilter* cColorFilter)
 {
     Filter* filter = CastToFilter(cFliter);
     if (filter == nullptr) {
-        g_drawingErrorCode = OH_DRAWING_ERROR_INVALID_PARAMETER;
+        g_drawingErrorCode = KEELS_DRAWING_ERROR_INVALID_PARAMETER;
         return;
     }
     ColorFilter* colorFilter = CastToColorFilter(cColorFilter);
     if (colorFilter == nullptr) {
-        g_drawingErrorCode = OH_DRAWING_ERROR_INVALID_PARAMETER;
+        g_drawingErrorCode = KEELS_DRAWING_ERROR_INVALID_PARAMETER;
         return;
     }
     std::shared_ptr<ColorFilter> colorFilterPtr = filter->GetColorFilter();
@@ -110,7 +110,7 @@ void OH_Drawing_FilterGetColorFilter(OH_Drawing_Filter* cFliter, OH_Drawing_Colo
     *colorFilter = *(colorFilterPtr.get());
 }
 
-void OH_Drawing_FilterDestroy(OH_Drawing_Filter* cFilter)
+void Keels_Drawing_FilterDestroy(Keels_Drawing_Filter* cFilter)
 {
     if (!cFilter) {
         return;

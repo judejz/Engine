@@ -37,12 +37,12 @@ public:
     void Makepath();
 
 protected:
-    void OnTestFunction(OH_Drawing_Canvas* canvas) override;
-    std::vector<OH_Drawing_Path*> fPaths;
+    void OnTestFunction(Keels_Drawing_Canvas* canvas) override;
+    std::vector<Keels_Drawing_Path*> fPaths;
     //    const float w = sqrt(2.0f) / 2; // 2被除数
     void Makepath1();
     void Makepath2();
-    void DrawSence(OH_Drawing_Canvas* canvas, OH_Drawing_Pen* pen, OH_Drawing_Brush* brush, uint8_t a, int p);
+    void DrawSence(Keels_Drawing_Canvas* canvas, Keels_Drawing_Pen* pen, Keels_Drawing_Brush* brush, uint8_t a, int p);
 };
 
 #endif // MyApplication_conic_paths_H

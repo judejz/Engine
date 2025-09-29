@@ -480,7 +480,7 @@ ArkUI_Int32 SetSystemFontStyleChangeEvent(ArkUINodeHandle node, void* userData, 
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_RETURN(frameNode, 0);
     auto onFontChange = [userData, onFontStyleChange](float fontSize, float fontWeight) {
-        ArkUISystemFontStyleEvent fontStyle = new ArkUI_SystemFontStyleEvent();
+        ArkUISystemFontStyleEvent fontStyle = new Keels_ArkUI_SystemFontStyleEvent();
         fontStyle->fontSize = fontSize;
         fontStyle->fontWeight = fontWeight;
         using FuncType = float (*)(ArkUISystemFontStyleEvent, void*);

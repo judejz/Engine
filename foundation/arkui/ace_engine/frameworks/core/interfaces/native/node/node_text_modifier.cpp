@@ -1003,7 +1003,7 @@ ArkUI_Int32 GetTextLineBreakStrategy(ArkUINodeHandle node)
     return static_cast<ArkUI_Int32>(TextModelNG::GetLineBreakStrategy(frameNode));
 }
 
-void SetTextContentWithStyledString(ArkUINodeHandle node, ArkUI_StyledString* styledString)
+void SetTextContentWithStyledString(ArkUINodeHandle node, Keels_ArkUI_StyledString* styledString)
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_VOID(frameNode);
