@@ -149,27 +149,27 @@ void MyXComponent::InitScreenCanvas()
     }
 
     if (screenCanvas_) {
-        OH_Drawing_CanvasDestroy(screenCanvas_);
+        Keels_Drawing_CanvasDestroy(screenCanvas_);
         screenCanvas_ = nullptr;
     }
     if (screenBitmap_) {
-        OH_Drawing_BitmapDestroy(screenBitmap_);
+        Keels_Drawing_BitmapDestroy(screenBitmap_);
         screenBitmap_ = nullptr;
     }
     screenImageInfo_ = { static_cast<int32_t>(screenWidth_), static_cast<int32_t>(screenHeight_),
-        COLOR_FORMAT_RGBA_8888, ALPHA_FORMAT_OPAQUE };
-    screenBitmap_ = OH_Drawing_BitmapCreateFromPixels(&screenImageInfo_, mappedAddr_, bufferHandle_->stride);
-    screenCanvas_ = OH_Drawing_CanvasCreate();
-    OH_Drawing_CanvasBind(screenCanvas_, screenBitmap_);
-    OH_Drawing_CanvasClear(screenCanvas_, OH_Drawing_ColorSetArgb(0x00, 0x00, 0x00, 0x00));
+        KEELS_COLOR_FORMAT_RGBA_8888, KEELS_ALPHA_FORMAT_OPAQUE };
+    screenBitmap_ = Keels_Drawing_BitmapCreateFromPixels(&screenImageInfo_, mappedAddr_, bufferHandle_->stride);
+    screenCanvas_ = Keels_Drawing_CanvasCreate();
+    Keels_Drawing_CanvasBind(screenCanvas_, screenBitmap_);
+    Keels_Drawing_CanvasClear(screenCanvas_, Keels_Drawing_ColorSetArgb(0x00, 0x00, 0x00, 0x00));
 }
 
-void MyXComponent::BitmapToScreenCanvas(OH_Drawing_Bitmap* bitmap)
+void MyXComponent::BitmapToScreenCanvas(Keels_Drawing_Bitmap* bitmap)
 {
     if (screenCanvas_ == nullptr || bitmap == nullptr) {
         return;
     }
-    OH_Drawing_CanvasDrawBitmap(screenCanvas_, bitmap, 0, 0);
+    Keels_Drawing_CanvasDrawBitmap(screenCanvas_, bitmap, 0, 0);
     FlushScreen();
 
     int result = munmap(mappedAddr_, bufferHandle_->size);
@@ -774,11 +774,11 @@ napi_value MyXComponent::NapiPerformanceGpu(napi_env env, napi_callback_info inf
 MyXComponent::~MyXComponent()
 {
     if (screenCanvas_) {
-        OH_Drawing_CanvasDestroy(screenCanvas_);
+        Keels_Drawing_CanvasDestroy(screenCanvas_);
         screenCanvas_ = nullptr;
     }
     if (screenBitmap_) {
-        OH_Drawing_BitmapDestroy(screenBitmap_);
+        Keels_Drawing_BitmapDestroy(screenBitmap_);
         screenBitmap_ = nullptr;
     }
 

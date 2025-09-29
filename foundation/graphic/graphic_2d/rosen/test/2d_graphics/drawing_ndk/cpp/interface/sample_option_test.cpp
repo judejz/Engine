@@ -32,24 +32,24 @@
 
 #include "common/log_common.h"
 
-void SamplingOptionsCreate::OnTestPerformance(OH_Drawing_Canvas* canvas)
+void SamplingOptionsCreate::OnTestPerformance(Keels_Drawing_Canvas* canvas)
 {
-    OH_Drawing_Bitmap* bitmap = OH_Drawing_BitmapCreate();
-    OH_Drawing_BitmapFormat cFormat { COLOR_FORMAT_BGRA_8888, ALPHA_FORMAT_OPAQUE };
-    OH_Drawing_BitmapBuild(bitmap, 256, 256, &cFormat); // 256, 256 创建位图大小
-    OH_Drawing_Canvas* bitmapCanvas = OH_Drawing_CanvasCreate();
-    OH_Drawing_CanvasBind(bitmapCanvas, bitmap);
-    OH_Drawing_CanvasClear(bitmapCanvas, OH_Drawing_ColorSetArgb(0xff, 0x00, 0xff, 0x00));
-    OH_Drawing_Rect* dst = OH_Drawing_RectCreate(0, 0, 256, 256); // 0, 0, 256, 256 创建矩形
-    OH_Drawing_SamplingOptions* sampling = nullptr;
+    Keels_Drawing_Bitmap* bitmap = Keels_Drawing_BitmapCreate();
+    Keels_Drawing_BitmapFormat cFormat { KEELS_COLOR_FORMAT_BGRA_8888, KEELS_ALPHA_FORMAT_OPAQUE };
+    Keels_Drawing_BitmapBuild(bitmap, 256, 256, &cFormat); // 256, 256 创建位图大小
+    Keels_Drawing_Canvas* bitmapCanvas = Keels_Drawing_CanvasCreate();
+    Keels_Drawing_CanvasBind(bitmapCanvas, bitmap);
+    Keels_Drawing_CanvasClear(bitmapCanvas, Keels_Drawing_ColorSetArgb(0xff, 0x00, 0xff, 0x00));
+    Keels_Drawing_Rect* dst = Keels_Drawing_RectCreate(0, 0, 256, 256); // 0, 0, 256, 256 创建矩形
+    Keels_Drawing_SamplingOptions* sampling = nullptr;
     for (int i = 0; i < testCount_; i++) {
-        sampling = OH_Drawing_SamplingOptionsCreate(filterMode, mipmapMode);
-        OH_Drawing_SamplingOptionsDestroy(sampling);
+        sampling = Keels_Drawing_SamplingOptionsCreate(filterMode, mipmapMode);
+        Keels_Drawing_SamplingOptionsDestroy(sampling);
     }
-    sampling = OH_Drawing_SamplingOptionsCreate(filterMode, mipmapMode);
-    OH_Drawing_CanvasDrawBitmapRect(canvas, bitmap, nullptr, dst, sampling);
-    OH_Drawing_SamplingOptionsDestroy(sampling);
-    OH_Drawing_RectDestroy(dst);
-    OH_Drawing_BitmapDestroy(bitmap);
-    OH_Drawing_CanvasDestroy(bitmapCanvas);
+    sampling = Keels_Drawing_SamplingOptionsCreate(filterMode, mipmapMode);
+    Keels_Drawing_CanvasDrawBitmapRect(canvas, bitmap, nullptr, dst, sampling);
+    Keels_Drawing_SamplingOptionsDestroy(sampling);
+    Keels_Drawing_RectDestroy(dst);
+    Keels_Drawing_BitmapDestroy(bitmap);
+    Keels_Drawing_CanvasDestroy(bitmapCanvas);
 }

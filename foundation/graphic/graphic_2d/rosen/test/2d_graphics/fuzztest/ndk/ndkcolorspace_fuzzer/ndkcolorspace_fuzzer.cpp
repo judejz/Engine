@@ -42,12 +42,12 @@ void NativeDrawingColorSpaceTest(const uint8_t* data, size_t size)
     g_size = size;
     g_pos = 0;
 
-    OH_Drawing_ColorSpace* colorSpaceOne = OH_Drawing_ColorSpaceCreateSrgb();
-    OH_Drawing_ColorSpace* colorSpaceTwo = OH_Drawing_ColorSpaceCreateSrgbLinear();
+    Keels_Drawing_ColorSpace* colorSpaceOne = Keels_Drawing_ColorSpaceCreateSrgb();
+    Keels_Drawing_ColorSpace* colorSpaceTwo = Keels_Drawing_ColorSpaceCreateSrgbLinear();
 
-    OH_Drawing_ColorSpaceDestroy(colorSpaceOne);
-    OH_Drawing_ColorSpaceDestroy(colorSpaceTwo);
-    OH_Drawing_ColorSpaceDestroy(nullptr);
+    Keels_Drawing_ColorSpaceDestroy(colorSpaceOne);
+    Keels_Drawing_ColorSpaceDestroy(colorSpaceTwo);
+    Keels_Drawing_ColorSpaceDestroy(nullptr);
 }
 
 } // namespace Drawing

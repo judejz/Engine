@@ -31,21 +31,21 @@ public:
     ~PathTransformWithPerspectiveClip() override {};
 
 protected:
-    void OnTestPerformance(OH_Drawing_Canvas* canvas) override; // 358 ms 100次
+    void OnTestPerformance(Keels_Drawing_Canvas* canvas) override; // 358 ms 100次
     bool applyPerspectiveClip;
 };
 
 class PathSetFillType : public TestBase {
 public:
-    PathSetFillType(int type, OH_Drawing_PathFillType fillType) : TestBase(type), fType(fillType)
+    PathSetFillType(int type, Keels_Drawing_PathFillType fillType) : TestBase(type), fType(fillType)
     {
         fileName_ = "PathSetFillType";
     }
     ~PathSetFillType() override {};
 
 protected:
-    void OnTestPerformance(OH_Drawing_Canvas* canvas) override; // 712 ms 100次
-    OH_Drawing_PathFillType fType;
+    void OnTestPerformance(Keels_Drawing_Canvas* canvas) override; // 712 ms 100次
+    Keels_Drawing_PathFillType fType;
 };
 
 class PathGetLength : public TestBase {
@@ -57,7 +57,7 @@ public:
     ~PathGetLength() override {};
 
 protected:
-    void OnTestPerformance(OH_Drawing_Canvas* canvas) override; // 768 ms 100次
+    void OnTestPerformance(Keels_Drawing_Canvas* canvas) override; // 768 ms 100次
     bool bClosed;
 };
 
@@ -70,7 +70,7 @@ public:
     ~PathClose() override {};
 
 protected:
-    void OnTestPerformance(OH_Drawing_Canvas* canvas) override; // 1544 ms 100次
+    void OnTestPerformance(Keels_Drawing_Canvas* canvas) override; // 1544 ms 100次
 };
 
 class PathOffset : public TestBase {
@@ -82,7 +82,7 @@ public:
     ~PathOffset() override {};
 
 protected:
-    void OnTestPerformance(OH_Drawing_Canvas* canvas) override; // 454 ms 100次
+    void OnTestPerformance(Keels_Drawing_Canvas* canvas) override; // 454 ms 100次
 };
 
 class PathReset : public TestBase {
@@ -94,7 +94,7 @@ public:
     ~PathReset() override {};
 
 protected:
-    void OnTestPerformance(OH_Drawing_Canvas* canvas) override; // 2613 ms 100次
+    void OnTestPerformance(Keels_Drawing_Canvas* canvas) override; // 2613 ms 100次
 };
 
 class PathCubicTo : public TestBase {
@@ -106,7 +106,7 @@ public:
     ~PathCubicTo() override {};
 
 protected:
-    void OnTestPerformance(OH_Drawing_Canvas* canvas) override; // 2041 ms 100次
+    void OnTestPerformance(Keels_Drawing_Canvas* canvas) override; // 2041 ms 100次
 };
 
 class PathRMoveTo : public TestBase {
@@ -118,7 +118,7 @@ public:
     ~PathRMoveTo() override {};
 
 protected:
-    void OnTestPerformance(OH_Drawing_Canvas* canvas) override; // 1299 ms 100次
+    void OnTestPerformance(Keels_Drawing_Canvas* canvas) override; // 1299 ms 100次
 };
 
 class PathRLineTo : public TestBase {
@@ -130,7 +130,7 @@ public:
     ~PathRLineTo() override {};
 
 protected:
-    void OnTestPerformance(OH_Drawing_Canvas* canvas) override; // 767 ms 100次
+    void OnTestPerformance(Keels_Drawing_Canvas* canvas) override; // 767 ms 100次
 };
 
 class PathRQuadTo : public TestBase {
@@ -142,7 +142,7 @@ public:
     ~PathRQuadTo() override {};
 
 protected:
-    void OnTestPerformance(OH_Drawing_Canvas* canvas) override; // 1184 ms 100次
+    void OnTestPerformance(Keels_Drawing_Canvas* canvas) override; // 1184 ms 100次
 };
 
 class PathRConicTo : public TestBase {
@@ -154,7 +154,7 @@ public:
     ~PathRConicTo() override {};
 
 protected:
-    void OnTestPerformance(OH_Drawing_Canvas* canvas) override; // 931 ms 100次
+    void OnTestPerformance(Keels_Drawing_Canvas* canvas) override; // 931 ms 100次
 };
 
 class PathRCubicTo : public TestBase {
@@ -166,7 +166,7 @@ public:
     ~PathRCubicTo() override {};
 
 protected:
-    void OnTestPerformance(OH_Drawing_Canvas* canvas) override; // 1124 ms 100次
+    void OnTestPerformance(Keels_Drawing_Canvas* canvas) override; // 1124 ms 100次
 };
 
 class PathAddRect : public TestBase {
@@ -178,7 +178,7 @@ public:
     ~PathAddRect() override {};
 
 protected:
-    void OnTestPerformance(OH_Drawing_Canvas* canvas) override; // 727 ms 100次
+    void OnTestPerformance(Keels_Drawing_Canvas* canvas) override; // 727 ms 100次
 };
 
 class PathAddRectWithInitialCorner : public TestBase {
@@ -190,7 +190,7 @@ public:
     ~PathAddRectWithInitialCorner() override {};
 
 protected:
-    void OnTestPerformance(OH_Drawing_Canvas* canvas) override; // 739 ms 100次
+    void OnTestPerformance(Keels_Drawing_Canvas* canvas) override; // 739 ms 100次
 };
 
 class PathAddRoundRect : public TestBase {
@@ -202,7 +202,7 @@ public:
     ~PathAddRoundRect() override {};
 
 protected:
-    void OnTestPerformance(OH_Drawing_Canvas* canvas) override; // 783 ms 100次
+    void OnTestPerformance(Keels_Drawing_Canvas* canvas) override; // 783 ms 100次
 };
 
 class PathAddPath : public TestBase {
@@ -214,33 +214,33 @@ public:
     ~PathAddPath() override {};
 
 protected:
-    void OnTestPerformance(OH_Drawing_Canvas* canvas) override; // 2348 ms 100次
+    void OnTestPerformance(Keels_Drawing_Canvas* canvas) override; // 2348 ms 100次
 };
 
 class PathAddPathWithMode : public TestBase {
 public:
-    PathAddPathWithMode(int type, OH_Drawing_PathAddMode mode) : TestBase(type), addMode(mode)
+    PathAddPathWithMode(int type, Keels_Drawing_PathAddMode mode) : TestBase(type), addMode(mode)
     {
         fileName_ = "PathAddPathWithMode";
     }
     ~PathAddPathWithMode() override {};
 
 protected:
-    void OnTestPerformance(OH_Drawing_Canvas* canvas) override; // 2133 ms 100次
-    OH_Drawing_PathAddMode addMode;
+    void OnTestPerformance(Keels_Drawing_Canvas* canvas) override; // 2133 ms 100次
+    Keels_Drawing_PathAddMode addMode;
 };
 
 class PathAddPathWithOffsetAndMode : public TestBase {
 public:
-    PathAddPathWithOffsetAndMode(int type, OH_Drawing_PathAddMode mode) : TestBase(type), addMode(mode)
+    PathAddPathWithOffsetAndMode(int type, Keels_Drawing_PathAddMode mode) : TestBase(type), addMode(mode)
     {
         fileName_ = "PathAddPathWithOffsetAndMode";
     }
     ~PathAddPathWithOffsetAndMode() override {};
 
 protected:
-    void OnTestPerformance(OH_Drawing_Canvas* canvas) override; // 3547 ms 100次
-    OH_Drawing_PathAddMode addMode;
+    void OnTestPerformance(Keels_Drawing_Canvas* canvas) override; // 3547 ms 100次
+    Keels_Drawing_PathAddMode addMode;
 };
 
 class PathEffectCreateDashPathEffect : public TestBase {
@@ -251,7 +251,7 @@ public:
 protected:
     int rectWidth_ = 0;  // 0 矩形宽度
     int rectHeight_ = 0; // 0 矩形高度
-    void OnTestPerformance(OH_Drawing_Canvas* canvas) override;
+    void OnTestPerformance(Keels_Drawing_Canvas* canvas) override;
 };
 
 class PathCreate : public TestBase {
@@ -262,7 +262,7 @@ public:
 protected:
     int rectWidth_ = 0;  // 0 矩形宽度
     int rectHeight_ = 0; // 0 矩形高度
-    void OnTestPerformance(OH_Drawing_Canvas* canvas) override;
+    void OnTestPerformance(Keels_Drawing_Canvas* canvas) override;
 };
 
 class PathLineTo : public TestBase {
@@ -273,7 +273,7 @@ public:
 protected:
     int rectWidth_ = 0;  // 0 矩形宽度
     int rectHeight_ = 0; // 0 矩形高度
-    void OnTestPerformance(OH_Drawing_Canvas* canvas) override;
+    void OnTestPerformance(Keels_Drawing_Canvas* canvas) override;
 };
 
 class PathArcTo : public TestBase {
@@ -284,7 +284,7 @@ public:
 protected:
     int rectWidth_ = 0;  // 0 矩形宽度
     int rectHeight_ = 0; // 0 矩形高度
-    void OnTestPerformance(OH_Drawing_Canvas* canvas) override;
+    void OnTestPerformance(Keels_Drawing_Canvas* canvas) override;
 };
 
 class PathQuadTo : public TestBase {
@@ -295,7 +295,7 @@ public:
 protected:
     int rectWidth_ = 0;  // 0 矩形宽度
     int rectHeight_ = 0; // 0 矩形高度
-    void OnTestPerformance(OH_Drawing_Canvas* canvas) override;
+    void OnTestPerformance(Keels_Drawing_Canvas* canvas) override;
 };
 
 class PathCopy : public TestBase {
@@ -306,7 +306,7 @@ public:
 protected:
     int rectWidth_ = 0;  // 0 矩形宽度
     int rectHeight_ = 0; // 0 矩形高度
-    void OnTestPerformance(OH_Drawing_Canvas* canvas) override;
+    void OnTestPerformance(Keels_Drawing_Canvas* canvas) override;
 };
 
 class PathConicTo : public TestBase {
@@ -317,7 +317,7 @@ public:
 protected:
     int rectWidth_ = 0;  // 0 矩形宽度
     int rectHeight_ = 0; // 0 矩形高度
-    void OnTestPerformance(OH_Drawing_Canvas* canvas) override;
+    void OnTestPerformance(Keels_Drawing_Canvas* canvas) override;
 };
 
 class PathAddPathWithMatrixAndMode : public TestBase {
@@ -328,7 +328,7 @@ public:
 protected:
     int rectWidth_ = 0;  // 0 矩形宽度
     int rectHeight_ = 0; // 0 矩形高度
-    void OnTestPerformance(OH_Drawing_Canvas* canvas) override;
+    void OnTestPerformance(Keels_Drawing_Canvas* canvas) override;
 };
 class PathAddOvalWithInitialPoint : public TestBase {
 public:
@@ -338,7 +338,7 @@ public:
 protected:
     int rectWidth_ = 0;  // 0 矩形宽度
     int rectHeight_ = 0; // 0 矩形高度
-    void OnTestPerformance(OH_Drawing_Canvas* canvas) override;
+    void OnTestPerformance(Keels_Drawing_Canvas* canvas) override;
 
 private:
     TestRend renderer;
@@ -352,7 +352,7 @@ public:
 protected:
     int rectWidth_ = 0;  // 0 矩形宽度
     int rectHeight_ = 0; // 0 矩形高度
-    void OnTestPerformance(OH_Drawing_Canvas* canvas) override;
+    void OnTestPerformance(Keels_Drawing_Canvas* canvas) override;
 
 private:
     TestRend renderer;
@@ -363,7 +363,7 @@ public:
     ~PathTransform() override {};
 
 protected:
-    void OnTestPerformance(OH_Drawing_Canvas* canvas) override;
+    void OnTestPerformance(Keels_Drawing_Canvas* canvas) override;
 };
 
 class PathAddOval : public TestBase {
@@ -372,7 +372,7 @@ public:
     ~PathAddOval() override {};
 
 protected:
-    void OnTestPerformance(OH_Drawing_Canvas* canvas) override;
+    void OnTestPerformance(Keels_Drawing_Canvas* canvas) override;
 };
 
 class PathContains : public TestBase {
@@ -381,7 +381,7 @@ public:
     ~PathContains() override {};
 
 protected:
-    void OnTestPerformance(OH_Drawing_Canvas* canvas) override;
+    void OnTestPerformance(Keels_Drawing_Canvas* canvas) override;
 };
 
 #endif // PATH_TEST_H

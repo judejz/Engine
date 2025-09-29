@@ -13,8 +13,8 @@
  * limitations under the License.
  */
 
-#ifndef C_INCLUDE_DRAWING_MATRIX_H
-#define C_INCLUDE_DRAWING_MATRIX_H
+#ifndef KEELS_C_INCLUDE_DRAWING_MATRIX_H
+#define KEELS_C_INCLUDE_DRAWING_MATRIX_H
 
 /**
  * @addtogroup Drawing
@@ -45,63 +45,63 @@ extern "C" {
 #endif
 
 /**
- * @brief Creates an <b>OH_Drawing_Matrix</b> object.
+ * @brief Creates an <b>Keels_Drawing_Matrix</b> object.
  *
  * @syscap SystemCapability.Graphic.Graphic2D.NativeDrawing
- * @return Returns the pointer to the <b>OH_Drawing_Matrix</b> object created.
+ * @return Returns the pointer to the <b>Keels_Drawing_Matrix</b> object created.
  * @since 11
  * @version 1.0
  */
-OH_Drawing_Matrix* OH_Drawing_MatrixCreate(void);
+Keels_Drawing_Matrix* Keels_Drawing_MatrixCreate(void);
 
 /**
- * @brief Creates an <b>OH_Drawing_Matrix</b> object with rotation. Sets matrix to
+ * @brief Creates an <b>Keels_Drawing_Matrix</b> object with rotation. Sets matrix to
  * rotate by degrees about a pivot point at (px, py).
  *
  * @syscap SystemCapability.Graphic.Graphic2D.NativeDrawing
- * @param OH_Drawing_Matrix Indicates the pointer to an <b>OH_Drawing_Matrix</b> object.
+ * @param Keels_Drawing_Matrix Indicates the pointer to an <b>Keels_Drawing_Matrix</b> object.
  * @param deg  angle of axes relative to upright axes
  * @param x  pivot on x-axis.
  * @param y  pivot on y-axis.
  * @since 12
  * @version 1.0
  */
-OH_Drawing_Matrix* OH_Drawing_MatrixCreateRotation(float deg, float x, float y);
+Keels_Drawing_Matrix* Keels_Drawing_MatrixCreateRotation(float deg, float x, float y);
 
 /**
- * @brief Creates an <b>OH_Drawing_Matrix</b> object with scale. Sets matrix to scale
+ * @brief Creates an <b>Keels_Drawing_Matrix</b> object with scale. Sets matrix to scale
  * by sx and sy, about a pivot point at (px, py).
  *
  * @syscap SystemCapability.Graphic.Graphic2D.NativeDrawing
- * @param OH_Drawing_Matrix Indicates the pointer to an <b>OH_Drawing_Matrix</b> object.
+ * @param Keels_Drawing_Matrix Indicates the pointer to an <b>Keels_Drawing_Matrix</b> object.
  * @param sx  horizontal scale factor.
  * @param sy  vertical scale factor.
  * @param px  pivot on x-axis.
  * @param py  pivot on y-axis.
- * @return Returns the pointer to the <b>OH_Drawing_Matrix</b> object created.
+ * @return Returns the pointer to the <b>Keels_Drawing_Matrix</b> object created.
  * @since 12
  * @version 1.0
  */
-OH_Drawing_Matrix* OH_Drawing_MatrixCreateScale(float sx, float sy, float px, float py);
+Keels_Drawing_Matrix* Keels_Drawing_MatrixCreateScale(float sx, float sy, float px, float py);
 
 /**
- * @brief Creates an <b>OH_Drawing_Matrix</b> object with translation.
+ * @brief Creates an <b>Keels_Drawing_Matrix</b> object with translation.
  *
  * @syscap SystemCapability.Graphic.Graphic2D.NativeDrawing
- * @param OH_Drawing_Matrix Indicates the pointer to an <b>OH_Drawing_Matrix</b> object.
+ * @param Keels_Drawing_Matrix Indicates the pointer to an <b>Keels_Drawing_Matrix</b> object.
  * @param dx  horizontal translation.
  * @param dy  vertical translation.
- * @return Returns the pointer to the <b>OH_Drawing_Matrix</b> object created.
+ * @return Returns the pointer to the <b>Keels_Drawing_Matrix</b> object created.
  * @since 12
  * @version 1.0
  */
-OH_Drawing_Matrix* OH_Drawing_MatrixCreateTranslation(float dx, float dy);
+Keels_Drawing_Matrix* Keels_Drawing_MatrixCreateTranslation(float dx, float dy);
 
 /**
  * @brief Sets the params for a matrix.
  *
  * @syscap SystemCapability.Graphic.Graphic2D.NativeDrawing
- * @param OH_Drawing_Matrix Indicates the pointer to an <b>OH_Drawing_Matrix</b> object.
+ * @param Keels_Drawing_Matrix Indicates the pointer to an <b>Keels_Drawing_Matrix</b> object.
  * @param scaleX  horizontal scale factor to store
  * @param skewX   horizontal skew factor to store
  * @param transX  horizontal translation to store
@@ -114,7 +114,7 @@ OH_Drawing_Matrix* OH_Drawing_MatrixCreateTranslation(float dx, float dy);
  * @since 11
  * @version 1.0
  */
-void OH_Drawing_MatrixSetMatrix(OH_Drawing_Matrix*, float scaleX, float skewX, float transX, float skewY, float scaleY,
+void Keels_Drawing_MatrixSetMatrix(Keels_Drawing_Matrix*, float scaleX, float skewX, float transX, float skewY, float scaleY,
     float transY, float persp0, float persp1, float persp2);
 
 /**
@@ -127,28 +127,28 @@ typedef enum {
     /**
      * Scales in x and y to fill destination rect.
      */
-    SCALE_TO_FIT_FILL,
+    KEELS_SCALE_TO_FIT_FILL,
     /**
      * Scales and aligns to left and top.
      */
-    SCALE_TO_FIT_START,
+    KEELS_SCALE_TO_FIT_START,
     /**
      * Scales and aligns to center.
      */
-    SCALE_TO_FIT_CENTER,
+    KEELS_SCALE_TO_FIT_CENTER,
     /**
      * Scales and aligns to right and bottom.
      */
-    SCALE_TO_FIT_END,
-} OH_Drawing_ScaleToFit;
+    KEELS_SCALE_TO_FIT_END,
+} Keels_Drawing_ScaleToFit;
 
 /**
  * @brief Sets matrix to scale and translate src rect to dst rect.
  *
  * @syscap SystemCapability.Graphic.Graphic2D.NativeDrawing
- * @param OH_Drawing_Matrix Indicates the pointer to an <b>OH_Drawing_Matrix</b> object.
- * @param src Indicates the pointer to an <b>OH_Drawing_Rect</b> object rect to map from.
- * @param dst Indicates the pointer to an <b>OH_Drawing_Rect</b> object rect to map to.
+ * @param Keels_Drawing_Matrix Indicates the pointer to an <b>Keels_Drawing_Matrix</b> object.
+ * @param src Indicates the pointer to an <b>Keels_Drawing_Rect</b> object rect to map from.
+ * @param dst Indicates the pointer to an <b>Keels_Drawing_Rect</b> object rect to map to.
  * @param stf Scales to fit enum method.
  * @return Returns true if dst is empty, and sets matrix to:
  *         | 0 0 0 |
@@ -158,8 +158,8 @@ typedef enum {
  * @since 12
  * @version 1.0
  */
-bool OH_Drawing_MatrixSetRectToRect(
-    OH_Drawing_Matrix*, const OH_Drawing_Rect* src, const OH_Drawing_Rect* dst, OH_Drawing_ScaleToFit stf);
+bool Keels_Drawing_MatrixSetRectToRect(
+    Keels_Drawing_Matrix*, const Keels_Drawing_Rect* src, const Keels_Drawing_Rect* dst, Keels_Drawing_ScaleToFit stf);
 
 /**
  * @brief Sets matrix to matrix multiplied by matrix constructed from rotating by degrees
@@ -184,14 +184,14 @@ bool OH_Drawing_MatrixSetRectToRect(
  *                                          | G H I | | 0  0  1 |   | Gc+Hs -Gs+Hc G*dx+H*dy+I |
  *
  * @syscap SystemCapability.Graphic.Graphic2D.NativeDrawing
- * @param OH_Drawing_Matrix Indicates the pointer to an <b>OH_Drawing_Matrix</b> object.
+ * @param Keels_Drawing_Matrix Indicates the pointer to an <b>Keels_Drawing_Matrix</b> object.
  * @param degree Indicates the angle of axes relative to upright axes.
  * @param px Indicates the pivot on x-axis.
  * @param py Indicates the pivot on y-axis.
  * @since 12
  * @version 1.0
  */
-void OH_Drawing_MatrixPreRotate(OH_Drawing_Matrix*, float degree, float px, float py);
+void Keels_Drawing_MatrixPreRotate(Keels_Drawing_Matrix*, float degree, float px, float py);
 
 /**
  * @brief Sets matrix to forward scale by sx and sy, about a pivot point at (px, py).
@@ -213,7 +213,7 @@ void OH_Drawing_MatrixPreRotate(OH_Drawing_Matrix*, float degree, float px, floa
  *                                         | G H I | |  0  0  1 |   | G*sx H*sy G*dx+H*dy+I |
  *
  * @syscap SystemCapability.Graphic.Graphic2D.NativeDrawing
- * @param OH_Drawing_Matrix Indicates the pointer to an <b>OH_Drawing_Matrix</b> object.
+ * @param Keels_Drawing_Matrix Indicates the pointer to an <b>Keels_Drawing_Matrix</b> object.
  * @param sx Horizontal scale factor.
  * @param sy Vertical scale factor.
  * @param px Pivot on x-axis.
@@ -221,7 +221,7 @@ void OH_Drawing_MatrixPreRotate(OH_Drawing_Matrix*, float degree, float px, floa
  * @since 12
  * @version 1.0
  */
-void OH_Drawing_MatrixPreScale(OH_Drawing_Matrix*, float sx, float sy, float px, float py);
+void Keels_Drawing_MatrixPreScale(Keels_Drawing_Matrix*, float sx, float sy, float px, float py);
 
 /**
  * @brief Sets forward matrix to translate by dx and dy.
@@ -235,13 +235,13 @@ void OH_Drawing_MatrixPreScale(OH_Drawing_Matrix*, float sx, float sy, float px,
  *                                 | G H I | | 0 0  1 |   | G H G*dx+H*dy+I |
  *
  * @syscap SystemCapability.Graphic.Graphic2D.NativeDrawing
- * @param OH_Drawing_Matrix Indicates the pointer to an <b>OH_Drawing_Matrix</b> object.
+ * @param Keels_Drawing_Matrix Indicates the pointer to an <b>Keels_Drawing_Matrix</b> object.
  * @param dx Indicates the horizontal translation.
  * @param dy Indicates the vertical translation.
  * @since 12
  * @version 1.0
  */
-void OH_Drawing_MatrixPreTranslate(OH_Drawing_Matrix*, float dx, float dy);
+void Keels_Drawing_MatrixPreTranslate(Keels_Drawing_Matrix*, float dx, float dy);
 
 /**
  * @brief Sets matrix to matrix constructed from rotating by degrees about pivot point(px, py),
@@ -266,14 +266,14 @@ void OH_Drawing_MatrixPreTranslate(OH_Drawing_Matrix*, float dx, float dy);
  *                                          |0  0  1| |P Q R|   |         P          Q          R|
  *
  * @syscap SystemCapability.Graphic.Graphic2D.NativeDrawing
- * @param OH_Drawing_Matrix Indicates the pointer to an <b>OH_Drawing_Matrix</b> object.
+ * @param Keels_Drawing_Matrix Indicates the pointer to an <b>Keels_Drawing_Matrix</b> object.
  * @param degree Indicates the angle of axes relative to upright axes.
  * @param px Indicates the pivot on x-axis.
  * @param py Indicates the pivot on y-axis.
  * @since 12
  * @version 1.0
  */
-void OH_Drawing_MatrixPostRotate(OH_Drawing_Matrix*, float degree, float px, float py);
+void Keels_Drawing_MatrixPostRotate(Keels_Drawing_Matrix*, float degree, float px, float py);
 
 /**
  * @brief Sets matrix to backward scale by sx and sy, about a pivot point at (px, py).
@@ -290,7 +290,7 @@ void OH_Drawing_MatrixPostRotate(OH_Drawing_Matrix*, float degree, float px, flo
  *                                         |  0  0  1 | | P Q R |   |         P         Q         R |
  *
  * @syscap SystemCapability.Graphic.Graphic2D.NativeDrawing
- * @param OH_Drawing_Matrix Indicates the pointer to an <b>OH_Drawing_Matrix</b> object.
+ * @param Keels_Drawing_Matrix Indicates the pointer to an <b>Keels_Drawing_Matrix</b> object.
  * @param sx Horizontal scale factor.
  * @param sy Vertical scale factor.
  * @param px Pivot on x-axis.
@@ -298,7 +298,7 @@ void OH_Drawing_MatrixPostRotate(OH_Drawing_Matrix*, float degree, float px, flo
  * @since 12
  * @version 1.0
  */
-void OH_Drawing_MatrixPostScale(OH_Drawing_Matrix*, float sx, float sy, float px, float py);
+void Keels_Drawing_MatrixPostScale(Keels_Drawing_Matrix*, float sx, float sy, float px, float py);
 
 /**
  * @brief Sets backward matrix to translate by (dx, dy).
@@ -315,13 +315,13 @@ void OH_Drawing_MatrixPostScale(OH_Drawing_Matrix*, float sx, float sy, float px
  *                                 | 0 0  1 | | P Q R |   |      P      Q      R |
  *
  * @syscap SystemCapability.Graphic.Graphic2D.NativeDrawing
- * @param OH_Drawing_Matrix Indicates the pointer to an <b>OH_Drawing_Matrix</b> object.
+ * @param Keels_Drawing_Matrix Indicates the pointer to an <b>Keels_Drawing_Matrix</b> object.
  * @param dx Indicates the horizontal translation.
  * @param dy Indicates the vertical translation.
  * @since 12
  * @version 1.0
  */
-void OH_Drawing_MatrixPostTranslate(OH_Drawing_Matrix*, float dx, float dy);
+void Keels_Drawing_MatrixPostTranslate(Keels_Drawing_Matrix*, float dx, float dy);
 
 /**
  * @brief Reset matrix to identity, which has no effect on mapped point, sets matrix to:
@@ -330,11 +330,11 @@ void OH_Drawing_MatrixPostTranslate(OH_Drawing_Matrix*, float dx, float dy);
  *        | 0 0 1 |
  *
  * @syscap SystemCapability.Graphic.Graphic2D.NativeDrawing
- * @param OH_Drawing_Matrix Indicates the pointer to an <b>OH_Drawing_Matrix</b> object.
+ * @param Keels_Drawing_Matrix Indicates the pointer to an <b>Keels_Drawing_Matrix</b> object.
  * @since 12
  * @version 1.0
  */
-void OH_Drawing_MatrixReset(OH_Drawing_Matrix*);
+void Keels_Drawing_MatrixReset(Keels_Drawing_Matrix*);
 
 /**
  * @brief Sets matrix total to matrix a multiplied by matrix b.
@@ -347,70 +347,70 @@ void OH_Drawing_MatrixReset(OH_Drawing_Matrix*);
  *           total = a * b =  | D E F | * | M N O | = | DJ+EM+FP DK+EN+FQ DL+EO+FR |
  *                            | G H I |   | P Q R |   | GJ+HM+IP GK+HN+IQ GL+HO+IR |
  * @syscap SystemCapability.Graphic.Graphic2D.NativeDrawing
- * @param total Indicates the pointer to an <b>OH_Drawing_Matrix</b> object that a * b.
- * @param a Indicates the pointer to an <b>OH_Drawing_Matrix</b> object.
- * @param b Indicates the pointer to an <b>OH_Drawing_Matrix</b> object.
+ * @param total Indicates the pointer to an <b>Keels_Drawing_Matrix</b> object that a * b.
+ * @param a Indicates the pointer to an <b>Keels_Drawing_Matrix</b> object.
+ * @param b Indicates the pointer to an <b>Keels_Drawing_Matrix</b> object.
  * @since 12
  * @version 1.0
  */
-void OH_Drawing_MatrixConcat(OH_Drawing_Matrix* total, const OH_Drawing_Matrix* a, const OH_Drawing_Matrix* b);
+void Keels_Drawing_MatrixConcat(Keels_Drawing_Matrix* total, const Keels_Drawing_Matrix* a, const Keels_Drawing_Matrix* b);
 
 /**
  * @brief Gets nine matrix values contained by matrix into array.
  *
  * @syscap SystemCapability.Graphic.Graphic2D.NativeDrawing
- * @param matrix Indicates the pointer to an <b>OH_Drawing_Matrix</b> object.
+ * @param matrix Indicates the pointer to an <b>Keels_Drawing_Matrix</b> object.
  * @param value Storages for nine matrix values.
  * @return Returns the error code.
- *         Returns {@link OH_DRAWING_SUCCESS} if the operation is successful.
- *         Returns {@link OH_DRAWING_ERROR_INVALID_PARAMETER} if matrix or value is nullptr.
+ *         Returns {@link KEELS_DRAWING_SUCCESS} if the operation is successful.
+ *         Returns {@link KEELS_DRAWING_ERROR_INVALID_PARAMETER} if matrix or value is nullptr.
  * @since 12
  * @version 1.0
  */
-OH_Drawing_ErrorCode OH_Drawing_MatrixGetAll(OH_Drawing_Matrix* matrix, float value[9]);
+Keels_Drawing_ErrorCode Keels_Drawing_MatrixGetAll(Keels_Drawing_Matrix* matrix, float value[9]);
 
 /**
  * @brief Get one matrix value. Index is between the range of 0-8.
  * @syscap SystemCapability.Graphic.Graphic2D.NativeDrawing
- * @param OH_Drawing_Matrix Indicates the pointer to an <b>OH_Drawing_Matrix</b> object.
+ * @param Keels_Drawing_Matrix Indicates the pointer to an <b>Keels_Drawing_Matrix</b> object.
  * @param index one of 0-8.
  * @return Returns value corresponding to index.Returns 0 if out of range.
  * @since 12
  * @version 1.0
  */
-float OH_Drawing_MatrixGetValue(OH_Drawing_Matrix*, int index);
+float Keels_Drawing_MatrixGetValue(Keels_Drawing_Matrix*, int index);
 
 /**
  * @brief Sets matrix to rotate by degrees about a pivot point at (px, py). The pivot point is unchanged
  * when mapped with matrix. Positive degrees rotates clockwise.
  *
  * @syscap SystemCapability.Graphic.Graphic2D.NativeDrawing
- * @param OH_Drawing_Matrix Indicates the pointer to an <b>OH_Drawing_Matrix</b> object.
+ * @param Keels_Drawing_Matrix Indicates the pointer to an <b>Keels_Drawing_Matrix</b> object.
  * @param degree Indicates the angle of axes relative to upright axes.
  * @param px Indicates the pivot on x-axis.
  * @param py Indicates the pivot on y-axis.
  * @since 12
  * @version 1.0
  */
-void OH_Drawing_MatrixRotate(OH_Drawing_Matrix*, float degree, float px, float py);
+void Keels_Drawing_MatrixRotate(Keels_Drawing_Matrix*, float degree, float px, float py);
 
 /**
  * @brief Sets matrix to translate by (dx, dy)
  *
  * @syscap SystemCapability.Graphic.Graphic2D.NativeDrawing
- * @param OH_Drawing_Matrix Indicates the pointer to an <b>OH_Drawing_Matrix</b> object.
+ * @param Keels_Drawing_Matrix Indicates the pointer to an <b>Keels_Drawing_Matrix</b> object.
  * @param dx Indicates the horizontal translation.
  * @param dy Indicates the vertical translation.
  * @since 12
  * @version 1.0
  */
-void OH_Drawing_MatrixTranslate(OH_Drawing_Matrix*, float dx, float dy);
+void Keels_Drawing_MatrixTranslate(Keels_Drawing_Matrix*, float dx, float dy);
 
 /**
  * @brief Sets matrix to scale by sx and sy, about a pivot point at (px, py).
  *
  * @syscap SystemCapability.Graphic.Graphic2D.NativeDrawing
- * @param OH_Drawing_Matrix Indicates the pointer to an <b>OH_Drawing_Matrix</b> object.
+ * @param Keels_Drawing_Matrix Indicates the pointer to an <b>Keels_Drawing_Matrix</b> object.
  * @param sx Indicates the horizontal scale factor.
  * @param sy Indicates the vertical scale factor.
  * @param px Indicates the pivot on x-axis.
@@ -418,26 +418,26 @@ void OH_Drawing_MatrixTranslate(OH_Drawing_Matrix*, float dx, float dy);
  * @since 12
  * @version 1.0
  */
-void OH_Drawing_MatrixScale(OH_Drawing_Matrix*, float sx, float sy, float px, float py);
+void Keels_Drawing_MatrixScale(Keels_Drawing_Matrix*, float sx, float sy, float px, float py);
 
 /**
  * @brief Sets inverse to reciprocal matrix, returning true if matrix can be inverted.
  *
  * @syscap SystemCapability.Graphic.Graphic2D.NativeDrawing
- * @param OH_Drawing_Matrix Indicates the pointer to an <b>OH_Drawing_Matrix</b> object.
- * @param inverse Indicates the pointer to an <b>OH_Drawing_Matrix</b> object.
+ * @param Keels_Drawing_Matrix Indicates the pointer to an <b>Keels_Drawing_Matrix</b> object.
+ * @param inverse Indicates the pointer to an <b>Keels_Drawing_Matrix</b> object.
  * @return Returns true if matrix can be inverted, or false.
  * @since 12
  * @version 1.0
  */
-bool OH_Drawing_MatrixInvert(OH_Drawing_Matrix*, OH_Drawing_Matrix* inverse);
+bool Keels_Drawing_MatrixInvert(Keels_Drawing_Matrix*, Keels_Drawing_Matrix* inverse);
 
 /**
  * @brief Sets the params of matrix to map src to dst.
  * Count must greater than or equal to zero, and less than or equal to four.
  *
  * @syscap SystemCapability.Graphic.Graphic2D.NativeDrawing
- * @param OH_Drawing_Matrix Indicates the pointer to an <b>OH_Drawing_Matrix</b> object.
+ * @param Keels_Drawing_Matrix Indicates the pointer to an <b>Keels_Drawing_Matrix</b> object.
  * @param src Points to map from.
  * @param dst Points to map to.
  * @param count Number of point in src and dst.
@@ -445,47 +445,47 @@ bool OH_Drawing_MatrixInvert(OH_Drawing_Matrix*, OH_Drawing_Matrix* inverse);
  * @since 12
  * @version 1.0
  */
-bool OH_Drawing_MatrixSetPolyToPoly(
-    OH_Drawing_Matrix*, const OH_Drawing_Point2D* src, const OH_Drawing_Point2D* dst, uint32_t count);
+bool Keels_Drawing_MatrixSetPolyToPoly(
+    Keels_Drawing_Matrix*, const Keels_Drawing_Point2D* src, const Keels_Drawing_Point2D* dst, uint32_t count);
 
 /**
  * @brief Maps the src point array to the dst point array by matrix transformation.
  *
  * @syscap SystemCapability.Graphic.Graphic2D.NativeDrawing
- * @param OH_Drawing_Matrix Indicates the pointer to an <b>OH_Drawing_Matrix</b> object.
+ * @param Keels_Drawing_Matrix Indicates the pointer to an <b>Keels_Drawing_Matrix</b> object.
  * @param src Points to map from.
  * @param dst Points to map to.
  * @param count Number of point in src and dst.
  * @since 12
  * @version 1.0
  */
-void OH_Drawing_MatrixMapPoints(
-    const OH_Drawing_Matrix*, const OH_Drawing_Point2D* src, OH_Drawing_Point2D* dst, int count);
+void Keels_Drawing_MatrixMapPoints(
+    const Keels_Drawing_Matrix*, const Keels_Drawing_Point2D* src, Keels_Drawing_Point2D* dst, int count);
 
 /**
  * @brief Sets dst to bounds of src corners mapped by matrix transformation.
  *
  * @syscap SystemCapability.Graphic.Graphic2D.NativeDrawing
- * @param OH_Drawing_Matrix Indicates the pointer to an <b>OH_Drawing_Matrix</b> object.
+ * @param Keels_Drawing_Matrix Indicates the pointer to an <b>Keels_Drawing_Matrix</b> object.
  * @param src Rect to map from.
  * @param dst Rect to map to.
  * @return Returns true if the mapped src is equal to the dst.
  * @since 12
  * @version 1.0
  */
-bool OH_Drawing_MatrixMapRect(const OH_Drawing_Matrix*, const OH_Drawing_Rect* src, OH_Drawing_Rect* dst);
+bool Keels_Drawing_MatrixMapRect(const Keels_Drawing_Matrix*, const Keels_Drawing_Rect* src, Keels_Drawing_Rect* dst);
 
 /**
  * @brief Returns true if the first matrix equals the second matrix.
  *
  * @syscap SystemCapability.Graphic.Graphic2D.NativeDrawing
- * @param OH_Drawing_Matrix Indicates the pointer to an <b>OH_Drawing_Matrix</b> object.
- * @param other Indicates the pointer to an <b>OH_Drawing_Matrix</b> object.
+ * @param Keels_Drawing_Matrix Indicates the pointer to an <b>Keels_Drawing_Matrix</b> object.
+ * @param other Indicates the pointer to an <b>Keels_Drawing_Matrix</b> object.
  * @return Returns true if the two matrices are equal, or false.
  * @since 12
  * @version 1.0
  */
-bool OH_Drawing_MatrixIsEqual(OH_Drawing_Matrix*, OH_Drawing_Matrix* other);
+bool Keels_Drawing_MatrixIsEqual(Keels_Drawing_Matrix*, Keels_Drawing_Matrix* other);
 
 /**
  * @brief Returns true if matrix is identity.
@@ -494,22 +494,22 @@ bool OH_Drawing_MatrixIsEqual(OH_Drawing_Matrix*, OH_Drawing_Matrix* other);
  *                       | 0 0 1 |
  *
  * @syscap SystemCapability.Graphic.Graphic2D.NativeDrawing
- * @param OH_Drawing_Matrix Indicates the pointer to an <b>OH_Drawing_Matrix</b> object.
+ * @param Keels_Drawing_Matrix Indicates the pointer to an <b>Keels_Drawing_Matrix</b> object.
  * @return Returns true if matrix is identity, or false.
  * @since 12
  * @version 1.0
  */
-bool OH_Drawing_MatrixIsIdentity(OH_Drawing_Matrix*);
+bool Keels_Drawing_MatrixIsIdentity(Keels_Drawing_Matrix*);
 
 /**
- * @brief Destroys an <b>OH_Drawing_Matrix</b> object and reclaims the memory occupied by the object.
+ * @brief Destroys an <b>Keels_Drawing_Matrix</b> object and reclaims the memory occupied by the object.
  *
  * @syscap SystemCapability.Graphic.Graphic2D.NativeDrawing
- * @param OH_Drawing_Matrix Indicates the pointer to an <b>OH_Drawing_Matrix</b> object.
+ * @param Keels_Drawing_Matrix Indicates the pointer to an <b>Keels_Drawing_Matrix</b> object.
  * @since 11
  * @version 1.0
  */
-void OH_Drawing_MatrixDestroy(OH_Drawing_Matrix*);
+void Keels_Drawing_MatrixDestroy(Keels_Drawing_Matrix*);
 
 #ifdef __cplusplus
 }

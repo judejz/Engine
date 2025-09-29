@@ -28,18 +28,18 @@
 #include "common/log_common.h"
 
 enum { WIDTH = 512, HEIGHT = 512, N = 10 };
-OH_Drawing_TextBlob* make_blob(const std::string& text, OH_Drawing_Font* font)
+Keels_Drawing_TextBlob* make_blob(const std::string& text, Keels_Drawing_Font* font)
 {
     size_t len = text.length();
     std::array<float, N> pos;
-    OH_Drawing_TextBlobBuilder* builder = OH_Drawing_TextBlobBuilderCreate();
-    OH_Drawing_Rect* rect = OH_Drawing_RectCreate(0, 0, WIDTH, HEIGHT); // 0, 0 矩阵对象创建参数
+    Keels_Drawing_TextBlobBuilder* builder = Keels_Drawing_TextBlobBuilderCreate();
+    Keels_Drawing_Rect* rect = Keels_Drawing_RectCreate(0, 0, WIDTH, HEIGHT); // 0, 0 矩阵对象创建参数
 
-    int count = OH_Drawing_FontCountText(font, text.c_str(), len, OH_Drawing_TextEncoding::TEXT_ENCODING_UTF8);
-    OH_Drawing_TextBlobBuilderAllocRunPos(builder, font, count, rect);
-    OH_Drawing_TextBlob* blob = OH_Drawing_TextBlobBuilderMake(builder);
-    OH_Drawing_TextBlobBuilderDestroy(builder);
-    OH_Drawing_RectDestroy(rect);
+    int count = Keels_Drawing_FontCountText(font, text.c_str(), len, Keels_Drawing_TextEncoding::KEELS_TEXT_ENCODING_UTF8);
+    Keels_Drawing_TextBlobBuilderAllocRunPos(builder, font, count, rect);
+    Keels_Drawing_TextBlob* blob = Keels_Drawing_TextBlobBuilderMake(builder);
+    Keels_Drawing_TextBlobBuilderDestroy(builder);
+    Keels_Drawing_RectDestroy(rect);
     return blob;
 }
 
@@ -50,28 +50,28 @@ BadApple::BadApple()
     fileName_ = "badapple";
 }
 
-void BadApple::OnTestFunction(OH_Drawing_Canvas* canvas)
+void BadApple::OnTestFunction(Keels_Drawing_Canvas* canvas)
 {
     static const std::string kTexts[] = {
         ("Meet"),
         ("iPad Pro"),
     };
-    OH_Drawing_Font* font = OH_Drawing_FontCreate();
+    Keels_Drawing_Font* font = Keels_Drawing_FontCreate();
     float textSize = 256; //  256 FontSetTextSize 参数
-    OH_Drawing_FontSetTextSize(font, textSize);
-    OH_Drawing_TextBlob* fBlobs[3];         // OH_Drawing_TextBlob* 3个元素
-    fBlobs[0] = make_blob(kTexts[0], font); // return OH_Drawing_TextBlobBuilderMake(builder)
-    fBlobs[1] = make_blob(kTexts[1], font); // return OH_Drawing_TextBlobBuilderMake(builder)
+    Keels_Drawing_FontSetTextSize(font, textSize);
+    Keels_Drawing_TextBlob* fBlobs[3];         // Keels_Drawing_TextBlob* 3个元素
+    fBlobs[0] = make_blob(kTexts[0], font); // return Keels_Drawing_TextBlobBuilderMake(builder)
+    fBlobs[1] = make_blob(kTexts[1], font); // return Keels_Drawing_TextBlobBuilderMake(builder)
 
-    OH_Drawing_Pen* pen = OH_Drawing_PenCreate();
-    OH_Drawing_PenSetColor(pen, 0xFF111111);
-    OH_Drawing_CanvasAttachPen(canvas, pen);
-    OH_Drawing_CanvasDrawTextBlob(canvas, fBlobs[0], 10, 260); // 10, 260 CanvasDrawTextBlob参数
-    OH_Drawing_CanvasDrawTextBlob(canvas, fBlobs[1], 10, 500); // 10, 500 CanvasDrawTextBlob参数
+    Keels_Drawing_Pen* pen = Keels_Drawing_PenCreate();
+    Keels_Drawing_PenSetColor(pen, 0xFF111111);
+    Keels_Drawing_CanvasAttachPen(canvas, pen);
+    Keels_Drawing_CanvasDrawTextBlob(canvas, fBlobs[0], 10, 260); // 10, 260 CanvasDrawTextBlob参数
+    Keels_Drawing_CanvasDrawTextBlob(canvas, fBlobs[1], 10, 500); // 10, 500 CanvasDrawTextBlob参数
 
-    OH_Drawing_CanvasDetachPen(canvas);
-    OH_Drawing_PenDestroy(pen);
-    OH_Drawing_TextBlobDestroy(fBlobs[0]);
-    OH_Drawing_TextBlobDestroy(fBlobs[1]);
-    OH_Drawing_FontDestroy(font);
+    Keels_Drawing_CanvasDetachPen(canvas);
+    Keels_Drawing_PenDestroy(pen);
+    Keels_Drawing_TextBlobDestroy(fBlobs[0]);
+    Keels_Drawing_TextBlobDestroy(fBlobs[1]);
+    Keels_Drawing_FontDestroy(font);
 }

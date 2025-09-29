@@ -26,75 +26,75 @@
 
 #include "common/log_common.h"
 
-void drawRect(OH_Drawing_Canvas* canvas, OH_Drawing_Pen* pen, bool aa)
+void drawRect(Keels_Drawing_Canvas* canvas, Keels_Drawing_Pen* pen, bool aa)
 {
     float kPad = 20;
     float kSize = 100;
     float fWidth = 10.f;
     float fMiter = 0.01f;
-    OH_Drawing_Rect* kRect = OH_Drawing_RectCreate(0, 0, kSize, kSize);
+    Keels_Drawing_Rect* kRect = Keels_Drawing_RectCreate(0, 0, kSize, kSize);
 
-    OH_Drawing_PenSetAntiAlias(pen, aa);
-    OH_Drawing_CanvasSave(canvas);
-    OH_Drawing_PenSetWidth(pen, fWidth);
-    OH_Drawing_PenSetJoin(pen, OH_Drawing_PenLineJoinStyle::LINE_BEVEL_JOIN);
-    OH_Drawing_CanvasAttachPen(canvas, pen);
-    OH_Drawing_CanvasDrawRect(canvas, kRect);
-    OH_Drawing_CanvasTranslate(canvas, kSize + kPad, 0);
+    Keels_Drawing_PenSetAntiAlias(pen, aa);
+    Keels_Drawing_CanvasSave(canvas);
+    Keels_Drawing_PenSetWidth(pen, fWidth);
+    Keels_Drawing_PenSetJoin(pen, Keels_Drawing_PenLineJoinStyle::KEELS_LINE_BEVEL_JOIN);
+    Keels_Drawing_CanvasAttachPen(canvas, pen);
+    Keels_Drawing_CanvasDrawRect(canvas, kRect);
+    Keels_Drawing_CanvasTranslate(canvas, kSize + kPad, 0);
 
-    OH_Drawing_PenSetJoin(pen, OH_Drawing_PenLineJoinStyle::LINE_MITER_JOIN);
-    OH_Drawing_CanvasAttachPen(canvas, pen);
-    OH_Drawing_CanvasDrawRect(canvas, kRect);
-    OH_Drawing_CanvasTranslate(canvas, kSize + kPad, 0);
+    Keels_Drawing_PenSetJoin(pen, Keels_Drawing_PenLineJoinStyle::KEELS_LINE_MITER_JOIN);
+    Keels_Drawing_CanvasAttachPen(canvas, pen);
+    Keels_Drawing_CanvasDrawRect(canvas, kRect);
+    Keels_Drawing_CanvasTranslate(canvas, kSize + kPad, 0);
 
-    OH_Drawing_PenSetMiterLimit(pen, fMiter);
-    OH_Drawing_CanvasAttachPen(canvas, pen);
-    OH_Drawing_CanvasDrawRect(canvas, kRect);
-    OH_Drawing_CanvasTranslate(canvas, kSize + kPad, 0);
+    Keels_Drawing_PenSetMiterLimit(pen, fMiter);
+    Keels_Drawing_CanvasAttachPen(canvas, pen);
+    Keels_Drawing_CanvasDrawRect(canvas, kRect);
+    Keels_Drawing_CanvasTranslate(canvas, kSize + kPad, 0);
 
-    OH_Drawing_PenSetJoin(pen, OH_Drawing_PenLineJoinStyle::LINE_ROUND_JOIN);
-    OH_Drawing_CanvasAttachPen(canvas, pen);
-    OH_Drawing_CanvasDrawRect(canvas, kRect);
-    OH_Drawing_CanvasTranslate(canvas, kSize + kPad, 0);
+    Keels_Drawing_PenSetJoin(pen, Keels_Drawing_PenLineJoinStyle::KEELS_LINE_ROUND_JOIN);
+    Keels_Drawing_CanvasAttachPen(canvas, pen);
+    Keels_Drawing_CanvasDrawRect(canvas, kRect);
+    Keels_Drawing_CanvasTranslate(canvas, kSize + kPad, 0);
 
-    OH_Drawing_PenSetWidth(pen, 0);
-    OH_Drawing_CanvasAttachPen(canvas, pen);
-    OH_Drawing_CanvasDrawRect(canvas, kRect);
+    Keels_Drawing_PenSetWidth(pen, 0);
+    Keels_Drawing_CanvasAttachPen(canvas, pen);
+    Keels_Drawing_CanvasDrawRect(canvas, kRect);
 
-    OH_Drawing_CanvasRestore(canvas);
-    OH_Drawing_CanvasTranslate(canvas, 0, kSize + kPad);
+    Keels_Drawing_CanvasRestore(canvas);
+    Keels_Drawing_CanvasTranslate(canvas, 0, kSize + kPad);
 
-    OH_Drawing_RectDestroy(kRect);
+    Keels_Drawing_RectDestroy(kRect);
 }
 
-void StrokeRectShader::OnTestFunction(OH_Drawing_Canvas* canvas)
+void StrokeRectShader::OnTestFunction(Keels_Drawing_Canvas* canvas)
 {
     float kSize = 100;
     DrawRect Rect = { 0, 0, kSize, kSize };
-    OH_Drawing_Point* startPts = OH_Drawing_PointCreate(Rect.left, Rect.top);
-    OH_Drawing_Point* endPts = OH_Drawing_PointCreate(Rect.right, Rect.bottom);
+    Keels_Drawing_Point* startPts = Keels_Drawing_PointCreate(Rect.left, Rect.top);
+    Keels_Drawing_Point* endPts = Keels_Drawing_PointCreate(Rect.right, Rect.bottom);
     const uint32_t kColors[] = {
         DRAW_COLORRED,  // 0xFFFF0000
         DRAW_COLORBLUE, // 0xFF0000FF
     };
 
     int nCount = 2;
-    OH_Drawing_Pen* pen = OH_Drawing_PenCreate();
-    OH_Drawing_ShaderEffect* shaderEffect = OH_Drawing_ShaderEffectCreateLinearGradient(
-        startPts, endPts, kColors, nullptr, nCount, OH_Drawing_TileMode::CLAMP);
-    OH_Drawing_PenSetShaderEffect(pen, shaderEffect);
+    Keels_Drawing_Pen* pen = Keels_Drawing_PenCreate();
+    Keels_Drawing_ShaderEffect* shaderEffect = Keels_Drawing_ShaderEffectCreateLinearGradient(
+        startPts, endPts, kColors, nullptr, nCount, Keels_Drawing_TileMode::CLAMP);
+    Keels_Drawing_PenSetShaderEffect(pen, shaderEffect);
 
     float fHalf = 0.5f;
 
-    OH_Drawing_CanvasTranslate(canvas, fHalf * (Rect.left + Rect.right), fHalf * (Rect.top + Rect.bottom));
+    Keels_Drawing_CanvasTranslate(canvas, fHalf * (Rect.left + Rect.right), fHalf * (Rect.top + Rect.bottom));
     float kPad = 20;
     for (auto aa : { false, true }) {
         drawRect(canvas, pen, aa);
     }
 
-    OH_Drawing_CanvasDetachPen(canvas);
-    OH_Drawing_ShaderEffectDestroy(shaderEffect);
-    OH_Drawing_PenDestroy(pen);
-    OH_Drawing_PointDestroy(startPts);
-    OH_Drawing_PointDestroy(endPts);
+    Keels_Drawing_CanvasDetachPen(canvas);
+    Keels_Drawing_ShaderEffectDestroy(shaderEffect);
+    Keels_Drawing_PenDestroy(pen);
+    Keels_Drawing_PointDestroy(startPts);
+    Keels_Drawing_PointDestroy(endPts);
 }

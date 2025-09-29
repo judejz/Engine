@@ -22,7 +22,7 @@
 extern "C" {
 #endif
 
-struct ArkUI_ListItemSwipeActionItem {
+struct Keels_ArkUI_ListItemSwipeActionItem {
     void* node;
 
     float actionAreaDistance;
@@ -36,15 +36,15 @@ struct ArkUI_ListItemSwipeActionItem {
     void* onStateChangeUserData;
 };
 
-struct ArkUI_ListItemSwipeActionOption {
-    ArkUI_ListItemSwipeActionItem* start;
-    ArkUI_ListItemSwipeActionItem* end;
+struct Keels_ArkUI_ListItemSwipeActionOption {
+    Keels_ArkUI_ListItemSwipeActionItem* start;
+    Keels_ArkUI_ListItemSwipeActionItem* end;
     ArkUI_Int32 edgeEffect;
     void* onOffsetChange;
     void* userData;
 };
 
-struct ArkUI_ListChildrenMainSize {
+struct Keels_ArkUI_ListChildrenMainSize {
     float defaultMainSize;
     std::vector<float> mainSize;
 };

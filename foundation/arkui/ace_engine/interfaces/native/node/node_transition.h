@@ -26,25 +26,25 @@ extern "C" {
 #endif
 
 typedef enum {
-    ARKUI_TRANSITION_EFFECT_OPACITY = 0,
-    ARKUI_TRANSITION_EFFECT_TRANSLATE,
-    ARKUI_TRANSITION_EFFECT_SCALE,
-    ARKUI_TRANSITION_EFFECT_ROTATE,
-    ARKUI_TRANSITION_EFFECT_MOVE,
-    ARKUI_TRANSITION_EFFECT_ASYMMETRIC,
-} ArkUI_TransitionEffectType;
+    KEELS_ARKUI_TRANSITION_EFFECT_OPACITY = 0,
+    KEELS_ARKUI_TRANSITION_EFFECT_TRANSLATE,
+    KEELS_ARKUI_TRANSITION_EFFECT_SCALE,
+    KEELS_ARKUI_TRANSITION_EFFECT_ROTATE,
+    KEELS_ARKUI_TRANSITION_EFFECT_MOVE,
+    KEELS_ARKUI_TRANSITION_EFFECT_ASYMMETRIC,
+} Keels_ArkUI_TransitionEffectType;
 
-struct ArkUI_TransitionEffect {
-    ArkUI_TransitionEffectType type;
+struct Keels_ArkUI_TransitionEffect {
+    Keels_ArkUI_TransitionEffectType type;
     float opacity;
-    ArkUI_TranslationOptions* translate;
-    ArkUI_ScaleOptions* scale;
-    ArkUI_RotationOptions* rotate;
-    ArkUI_TransitionEdge move;
-    ArkUI_TransitionEffect* appear;
-    ArkUI_TransitionEffect* disappear;
-    ArkUI_TransitionEffect* combine;
-    ArkUI_AnimateOption* animation;
+    Keels_ArkUI_TranslationOptions* translate;
+    Keels_ArkUI_ScaleOptions* scale;
+    Keels_ArkUI_RotationOptions* rotate;
+    Keels_ArkUI_TransitionEdge move;
+    Keels_ArkUI_TransitionEffect* appear;
+    Keels_ArkUI_TransitionEffect* disappear;
+    Keels_ArkUI_TransitionEffect* combine;
+    Keels_ArkUI_AnimateOption* animation;
     ArkUITransitionEffectOption* toEffectOption;
 };
 
@@ -53,7 +53,7 @@ struct ArkUI_TransitionEffect {
 #endif
 
 namespace Keels::Ace::TransitionModel {
-ArkUITransitionEffectOption* ConvertToEffectOption(ArkUI_TransitionEffect* effectOption);
+ArkUITransitionEffectOption* ConvertToEffectOption(Keels_ArkUI_TransitionEffect* effectOption);
 }; // namespace Keels::Ace::TransitionModel
 
 #endif
