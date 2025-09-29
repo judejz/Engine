@@ -276,6 +276,10 @@
       Ffi*;
       RegisterCJAbilityStageFuncs;
       RegisterCJAbilityFuncs;
+
+      Keels_ArkUI_*;
+      Keels_Drawing_*;
+      Keels_StartRenderPipeline;
     };
   local:
     *;

@@ -165,7 +165,7 @@ void ParseDialogProperties(DialogProperties& dialogProperties, ArkUIDialogHandle
 
     if (controllerHandler->onWillDismissCallByNDK) {
         dialogProperties.onWillDismissCallByNDK = [controllerHandler](int32_t reason) {
-            ArkUI_DialogDismissEvent event = { controllerHandler->userData, reason, false };
+            Keels_ArkUI_DialogDismissEvent event = { controllerHandler->userData, reason, false };
             controllerHandler->onWillDismissCallByNDK(&event);
             return event.BlockDismiss;
         };
@@ -326,7 +326,7 @@ ArkUI_Int32 RegisterOnWillDialogDismiss(ArkUIDialogHandle controllerHandler, boo
 }
 
 ArkUI_Int32 RegisterOnWillDialogDismissWithUserData(
-    ArkUIDialogHandle controllerHandler, void* userData, void (*callback)(ArkUI_DialogDismissEvent* event))
+    ArkUIDialogHandle controllerHandler, void* userData, void (*callback)(Keels_ArkUI_DialogDismissEvent* event))
 {
     CHECK_NULL_RETURN(controllerHandler, ERROR_CODE_PARAM_INVALID);
     controllerHandler->onWillDismissCallByNDK = callback;

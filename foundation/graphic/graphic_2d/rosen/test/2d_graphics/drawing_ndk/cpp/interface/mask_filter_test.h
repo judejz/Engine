@@ -31,7 +31,7 @@ public:
     ~MaskFilterCreateBlur() override {};
 
 protected:
-    void OnTestPerformance(OH_Drawing_Canvas* canvas) override;
+    void OnTestPerformance(Keels_Drawing_Canvas* canvas) override;
 };
 
 #endif // MASK_FILTER_TEST_H
