@@ -13,8 +13,8 @@
  * limitations under the License.
  */
 
-#ifndef C_INCLUDE_DRAWING_IMAGE_H
-#define C_INCLUDE_DRAWING_IMAGE_H
+#ifndef KEELS_C_INCLUDE_DRAWING_IMAGE_H
+#define KEELS_C_INCLUDE_DRAWING_IMAGE_H
 
 /**
  * @addtogroup Drawing
@@ -44,69 +44,69 @@ extern "C" {
 #endif
 
 /**
- * @brief Creates an <b>OH_Drawing_Image</b> object.
+ * @brief Creates an <b>Keels_Drawing_Image</b> object.
  *
  * @syscap SystemCapability.Graphic.Graphic2D.NativeDrawing
- * @return Returns the pointer to the <b>OH_Drawing_Image</b> object created.
+ * @return Returns the pointer to the <b>Keels_Drawing_Image</b> object created.
  * @since 12
  * @version 1.0
  */
-OH_Drawing_Image* OH_Drawing_ImageCreate(void);
+Keels_Drawing_Image* Keels_Drawing_ImageCreate(void);
 
 /**
- * @brief Destroys an <b>OH_Drawing_Image</b> object and reclaims the memory occupied by the object.
+ * @brief Destroys an <b>Keels_Drawing_Image</b> object and reclaims the memory occupied by the object.
  *
  * @syscap SystemCapability.Graphic.Graphic2D.NativeDrawing
- * @param OH_Drawing_Image Indicates the pointer to an <b>OH_Drawing_Image</b> object.
+ * @param Keels_Drawing_Image Indicates the pointer to an <b>Keels_Drawing_Image</b> object.
  * @since 12
  * @version 1.0
  */
-void OH_Drawing_ImageDestroy(OH_Drawing_Image*);
+void Keels_Drawing_ImageDestroy(Keels_Drawing_Image*);
 
 /**
- * @brief Rebuilds an <b>OH_Drawing_Image</b> object, sharing or copying bitmap pixels.
+ * @brief Rebuilds an <b>Keels_Drawing_Image</b> object, sharing or copying bitmap pixels.
  *
  * @syscap SystemCapability.Graphic.Graphic2D.NativeDrawing
- * @param OH_Drawing_Image Indicates the pointer to an <b>OH_Drawing_Image</b> object.
- * @param OH_Drawing_Bitmap Indicates the pointer to an <b>OH_Drawing_Bitmap</b> object.
+ * @param Keels_Drawing_Image Indicates the pointer to an <b>Keels_Drawing_Image</b> object.
+ * @param Keels_Drawing_Bitmap Indicates the pointer to an <b>Keels_Drawing_Bitmap</b> object.
  * @return Returns true if successed.
  * @since 12
  * @version 1.0
  */
-bool OH_Drawing_ImageBuildFromBitmap(OH_Drawing_Image*, OH_Drawing_Bitmap*);
+bool Keels_Drawing_ImageBuildFromBitmap(Keels_Drawing_Image*, Keels_Drawing_Bitmap*);
 
 /**
  * @brief Gets pixel count in each row of image.
  *
  * @syscap SystemCapability.Graphic.Graphic2D.NativeDrawing
- * @param OH_Drawing_Image Indicates the pointer to an <b>OH_Drawing_Image</b> object.
+ * @param Keels_Drawing_Image Indicates the pointer to an <b>Keels_Drawing_Image</b> object.
  * @return Returns the width.
  * @since 12
  * @version 1.0
  */
-int32_t OH_Drawing_ImageGetWidth(OH_Drawing_Image*);
+int32_t Keels_Drawing_ImageGetWidth(Keels_Drawing_Image*);
 
 /**
  * @brief Gets pixel row count of image.
  *
  * @syscap SystemCapability.Graphic.Graphic2D.NativeDrawing
- * @param OH_Drawing_Image Indicates the pointer to an <b>OH_Drawing_Image</b> object.
+ * @param Keels_Drawing_Image Indicates the pointer to an <b>Keels_Drawing_Image</b> object.
  * @return Returns the height.
  * @since 12
  * @version 1.0
  */
-int32_t OH_Drawing_ImageGetHeight(OH_Drawing_Image*);
+int32_t Keels_Drawing_ImageGetHeight(Keels_Drawing_Image*);
 
 /**
  * @brief Gets the image info.
  *
  * @syscap SystemCapability.Graphic.Graphic2D.NativeDrawing
- * @param OH_Drawing_Image Indicates the pointer to an <b>OH_Drawing_Image</b> object.
- * @param OH_Drawing_Image_Info Indicates the pointer to an <b>OH_Drawing_Image_Info</b> object.
+ * @param Keels_Drawing_Image Indicates the pointer to an <b>Keels_Drawing_Image</b> object.
+ * @param Keels_Drawing_Image_Info Indicates the pointer to an <b>Keels_Drawing_Image_Info</b> object.
  * @since 12
  * @version 1.0
  */
-void OH_Drawing_ImageGetImageInfo(OH_Drawing_Image*, OH_Drawing_Image_Info*);
+void Keels_Drawing_ImageGetImageInfo(Keels_Drawing_Image*, Keels_Drawing_Image_Info*);
 
 #ifdef __cplusplus
 }

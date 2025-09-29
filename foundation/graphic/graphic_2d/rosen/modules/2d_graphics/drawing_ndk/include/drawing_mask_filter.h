@@ -13,8 +13,8 @@
  * limitations under the License.
  */
 
-#ifndef C_INCLUDE_DRAWING_MASK_FILTER_H
-#define C_INCLUDE_DRAWING_MASK_FILTER_H
+#ifndef KEELS_C_INCLUDE_DRAWING_MASK_FILTER_H
+#define KEELS_C_INCLUDE_DRAWING_MASK_FILTER_H
 
 /**
  * @addtogroup Drawing
@@ -53,43 +53,43 @@ typedef enum {
     /**
      * Fuzzy inside and outside.
      */
-    NORMAL,
+    KEELS_NORMAL,
     /**
      * Solid inside, fuzzy outside.
      */
-    SOLID,
+    KEELS_SOLID,
     /**
      * Nothing inside, fuzzy outside.
      */
-    OUTER,
+    KEELS_OUTER,
     /**
      * Fuzzy inside, nothing outside.
      */
-    INNER,
-} OH_Drawing_BlurType;
+    KEELS_INNER,
+} Keels_Drawing_BlurType;
 
 /**
- * @brief Creates an <b>OH_Drawing_MaskFilter</b> with a blur effect.
+ * @brief Creates an <b>Keels_Drawing_MaskFilter</b> with a blur effect.
  *
  * @syscap SystemCapability.Graphic.Graphic2D.NativeDrawing
  * @param blurType Indicates the blur type.
  * @param sigma Indicates the standard deviation of the Gaussian blur to apply. Must be > 0.
  * @param respectCTM Indicates the blur's sigma is modified by the CTM, default is true.
- * @return Returns the pointer to the <b>OH_Drawing_MaskFilter</b> object created.
+ * @return Returns the pointer to the <b>Keels_Drawing_MaskFilter</b> object created.
  * @since 11
  * @version 1.0
  */
-OH_Drawing_MaskFilter* OH_Drawing_MaskFilterCreateBlur(OH_Drawing_BlurType blurType, float sigma, bool respectCTM);
+Keels_Drawing_MaskFilter* Keels_Drawing_MaskFilterCreateBlur(Keels_Drawing_BlurType blurType, float sigma, bool respectCTM);
 
 /**
- * @brief Destroys an <b>OH_Drawing_MaskFilter</b> object and reclaims the memory occupied by the object.
+ * @brief Destroys an <b>Keels_Drawing_MaskFilter</b> object and reclaims the memory occupied by the object.
  *
  * @syscap SystemCapability.Graphic.Graphic2D.NativeDrawing
- * @param OH_Drawing_MaskFilter Indicates the pointer to an <b>OH_Drawing_MaskFilter</b> object.
+ * @param Keels_Drawing_MaskFilter Indicates the pointer to an <b>Keels_Drawing_MaskFilter</b> object.
  * @since 11
  * @version 1.0
  */
-void OH_Drawing_MaskFilterDestroy(OH_Drawing_MaskFilter*);
+void Keels_Drawing_MaskFilterDestroy(Keels_Drawing_MaskFilter*);
 
 #ifdef __cplusplus
 }

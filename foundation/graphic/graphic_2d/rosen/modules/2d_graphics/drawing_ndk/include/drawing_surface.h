@@ -13,8 +13,8 @@
  * limitations under the License.
  */
 
-#ifndef C_INCLUDE_DRAWING_GPU_SURFACE_H
-#define C_INCLUDE_DRAWING_GPU_SURFACE_H
+#ifndef KEELS_C_INCLUDE_DRAWING_GPU_SURFACE_H
+#define KEELS_C_INCLUDE_DRAWING_GPU_SURFACE_H
 
 /**
  * @addtogroup Drawing
@@ -31,7 +31,7 @@
 /**
  * @file drawing_surface.h
  *
- * @brief Declares functions related to the <b>OH_Drawing_Surface</b> object in the drawing module.
+ * @brief Declares functions related to the <b>Keels_Drawing_Surface</b> object in the drawing module.
  *
  * @since 12
  * @version 1.0
@@ -44,39 +44,39 @@ extern "C" {
 #endif
 
 /**
- * @brief Creates an <b>OH_Drawing_Surface</b> object on GPU indicated by context.
+ * @brief Creates an <b>Keels_Drawing_Surface</b> object on GPU indicated by context.
  *
  * @syscap SystemCapability.Graphic.Graphic2D.NativeDrawing
- * @param OH_Drawing_GpuContext Indicates the pointer to an <b>OH_Drawing_GpuContext</b> object.
+ * @param Keels_Drawing_GpuContext Indicates the pointer to an <b>Keels_Drawing_GpuContext</b> object.
  * @param bool Indicates whether an allocation should count against a cache budget.
- * @param OH_Drawing_Image_Info Indicates the image info.
- * @return Returns the pointer to the <b>OH_Drawing_Surface</b> object created.
+ * @param Keels_Drawing_Image_Info Indicates the image info.
+ * @return Returns the pointer to the <b>Keels_Drawing_Surface</b> object created.
  * @since 12
  * @version 1.0
  */
-OH_Drawing_Surface* OH_Drawing_SurfaceCreateFromGpuContext(OH_Drawing_GpuContext*, bool, OH_Drawing_Image_Info);
+Keels_Drawing_Surface* Keels_Drawing_SurfaceCreateFromGpuContext(Keels_Drawing_GpuContext*, bool, Keels_Drawing_Image_Info);
 
 /**
  * @brief Gets the canvas that draws into surface.
  *
  * @syscap SystemCapability.Graphic.Graphic2D.NativeDrawing
- * @param OH_Drawing_Surface Indicates the pointer to an <b>OH_Drawing_Surface</b> object.
- * @return Returns the pointer to the <b>OH_Drawing_Canvas</b> object. The returned pointer does not need to be managed
+ * @param Keels_Drawing_Surface Indicates the pointer to an <b>Keels_Drawing_Surface</b> object.
+ * @return Returns the pointer to the <b>Keels_Drawing_Canvas</b> object. The returned pointer does not need to be managed
  *         by the caller.
  * @since 12
  * @version 1.0
  */
-OH_Drawing_Canvas* OH_Drawing_SurfaceGetCanvas(OH_Drawing_Surface*);
+Keels_Drawing_Canvas* Keels_Drawing_SurfaceGetCanvas(Keels_Drawing_Surface*);
 
 /**
- * @brief Destroys an <b>OH_Drawing_Surface</b> object and reclaims the memory occupied by the object.
+ * @brief Destroys an <b>Keels_Drawing_Surface</b> object and reclaims the memory occupied by the object.
  *
  * @syscap SystemCapability.Graphic.Graphic2D.NativeDrawing
- * @param OH_Drawing_Surface Indicates the pointer to an <b>OH_Drawing_Surface</b> object.
+ * @param Keels_Drawing_Surface Indicates the pointer to an <b>Keels_Drawing_Surface</b> object.
  * @since 12
  * @version 1.0
  */
-void OH_Drawing_SurfaceDestroy(OH_Drawing_Surface*);
+void Keels_Drawing_SurfaceDestroy(Keels_Drawing_Surface*);
 
 #ifdef __cplusplus
 }

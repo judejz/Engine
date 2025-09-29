@@ -33,8 +33,8 @@
  * @since 12
  */
 
-#ifndef ARKUI_NATIVE_DRAWABLE_DESCRIPTOR_H
-#define ARKUI_NATIVE_DRAWABLE_DESCRIPTOR_H
+#ifndef KEELS_NATIVE_DRAWABLE_DESCRIPTOR_H
+#define KEELS_NATIVE_DRAWABLE_DESCRIPTOR_H
 
 #include <stdint.h>
 
@@ -47,21 +47,21 @@ extern "C" {
  *
  * @since 12
  */
-typedef struct ArkUI_DrawableDescriptor ArkUI_DrawableDescriptor;
+typedef struct Keels_ArkUI_DrawableDescriptor Keels_ArkUI_DrawableDescriptor;
 
 /**
  * @brief Introduces the native pixel map information defined by Image Kit.
  *
  * @since 12
  */
-struct OH_PixelmapNative;
+struct Keels_PixelmapNative;
 
 /**
- * @brief Defines the pointer to OH_PixelmapNative.
+ * @brief Defines the pointer to Keels_PixelmapNative.
  *
  * @since 12
  */
-typedef struct OH_PixelmapNative* OH_PixelmapNativeHandle;
+typedef struct Keels_PixelmapNative* Keels_OH_PixelmapNativeHandle;
 
 /**
  * @brief Creates a DrawableDescriptor from a Pixelmap.
@@ -70,7 +70,7 @@ typedef struct OH_PixelmapNative* OH_PixelmapNativeHandle;
  * @return Returns the pointer to the drawableDescriptor.
  * @since 12
  */
-ArkUI_DrawableDescriptor* OH_ArkUI_DrawableDescriptor_CreateFromPixelMap(OH_PixelmapNativeHandle pixelMap);
+Keels_ArkUI_DrawableDescriptor* Keels_ArkUI_DrawableDescriptor_CreateFromPixelMap(Keels_OH_PixelmapNativeHandle pixelMap);
 
 /**
  * @brief Creates a DrawableDescriptor from a Pixelmap array.
@@ -80,8 +80,8 @@ ArkUI_DrawableDescriptor* OH_ArkUI_DrawableDescriptor_CreateFromPixelMap(OH_Pixe
  * @return Returns the pointer to the drawableDescriptor.
  * @since 12
  */
-ArkUI_DrawableDescriptor* OH_ArkUI_DrawableDescriptor_CreateFromAnimatedPixelMap(
-    OH_PixelmapNativeHandle* array, int32_t size);
+Keels_ArkUI_DrawableDescriptor* Keels_ArkUI_DrawableDescriptor_CreateFromAnimatedPixelMap(
+    Keels_OH_PixelmapNativeHandle* array, int32_t size);
 
 /**
  * @brief Destroys the pointer to the drawableDescriptor.
@@ -89,7 +89,7 @@ ArkUI_DrawableDescriptor* OH_ArkUI_DrawableDescriptor_CreateFromAnimatedPixelMap
  * @param drawableDescriptor Indicates the pointer to the drawableDescriptor.
  * @since 12
  */
-void OH_ArkUI_DrawableDescriptor_Dispose(ArkUI_DrawableDescriptor* drawableDescriptor);
+void Keels_ArkUI_DrawableDescriptor_Dispose(Keels_ArkUI_DrawableDescriptor* drawableDescriptor);
 
 /**
  * @brief Obtains the Pixelmap object.
@@ -98,7 +98,7 @@ void OH_ArkUI_DrawableDescriptor_Dispose(ArkUI_DrawableDescriptor* drawableDescr
  * @return Returns the pointer to the PixelMap.
  * @since 12
  */
-OH_PixelmapNativeHandle OH_ArkUI_DrawableDescriptor_GetStaticPixelMap(ArkUI_DrawableDescriptor* drawableDescriptor);
+Keels_OH_PixelmapNativeHandle Keels_ArkUI_DrawableDescriptor_GetStaticPixelMap(Keels_ArkUI_DrawableDescriptor* drawableDescriptor);
 
 /**
  * @brief Obtains the Pixelmap array used to play the animation.
@@ -107,8 +107,8 @@ OH_PixelmapNativeHandle OH_ArkUI_DrawableDescriptor_GetStaticPixelMap(ArkUI_Draw
  * @return Returns the pointer to the PixelMap array.
  * @since 12
  */
-OH_PixelmapNativeHandle* OH_ArkUI_DrawableDescriptor_GetAnimatedPixelMapArray(
-    ArkUI_DrawableDescriptor* drawableDescriptor);
+Keels_OH_PixelmapNativeHandle* Keels_ArkUI_DrawableDescriptor_GetAnimatedPixelMapArray(
+    Keels_ArkUI_DrawableDescriptor* drawableDescriptor);
 
 /**
  * @brief Obtains the size of the Pixelmap array used to play the animation.
@@ -117,7 +117,7 @@ OH_PixelmapNativeHandle* OH_ArkUI_DrawableDescriptor_GetAnimatedPixelMapArray(
  * @return Returns the size of the Pixelmap array.
  * @since 12
  */
-int32_t OH_ArkUI_DrawableDescriptor_GetAnimatedPixelMapArraySize(ArkUI_DrawableDescriptor* drawableDescriptor);
+int32_t Keels_ArkUI_DrawableDescriptor_GetAnimatedPixelMapArraySize(Keels_ArkUI_DrawableDescriptor* drawableDescriptor);
 
 /**
  * @brief Sets the total playback duration.
@@ -126,7 +126,7 @@ int32_t OH_ArkUI_DrawableDescriptor_GetAnimatedPixelMapArraySize(ArkUI_DrawableD
  * @param duration Indicates the total playback duration. The unit is millisecond.
  * @since 12
  */
-void OH_ArkUI_DrawableDescriptor_SetAnimationDuration(ArkUI_DrawableDescriptor* drawableDescriptor, int32_t duration);
+void Keels_ArkUI_DrawableDescriptor_SetAnimationDuration(Keels_ArkUI_DrawableDescriptor* drawableDescriptor, int32_t duration);
 
 /**
  * @brief Obtains the total playback duration.
@@ -135,7 +135,7 @@ void OH_ArkUI_DrawableDescriptor_SetAnimationDuration(ArkUI_DrawableDescriptor* 
  * @return Return the total playback duration. The unit is millisecond.
  * @since 12
  */
-int32_t OH_ArkUI_DrawableDescriptor_GetAnimationDuration(ArkUI_DrawableDescriptor* drawableDescriptor);
+int32_t Keels_ArkUI_DrawableDescriptor_GetAnimationDuration(Keels_ArkUI_DrawableDescriptor* drawableDescriptor);
 
 /**
  * @brief Sets the number of playback times.
@@ -144,7 +144,7 @@ int32_t OH_ArkUI_DrawableDescriptor_GetAnimationDuration(ArkUI_DrawableDescripto
  * @param iterations Indicates the number of playback times.
  * @since 12
  */
-void OH_ArkUI_DrawableDescriptor_SetAnimationIteration(ArkUI_DrawableDescriptor* drawableDescriptor, int32_t iteration);
+void Keels_ArkUI_DrawableDescriptor_SetAnimationIteration(Keels_ArkUI_DrawableDescriptor* drawableDescriptor, int32_t iteration);
 
 /**
  * @brief Obtains the number of playback times.
@@ -153,10 +153,10 @@ void OH_ArkUI_DrawableDescriptor_SetAnimationIteration(ArkUI_DrawableDescriptor*
  * @return Returns the number of playback times.
  * @since 12
  */
-int32_t OH_ArkUI_DrawableDescriptor_GetAnimationIteration(ArkUI_DrawableDescriptor* drawableDescriptor);
+int32_t Keels_ArkUI_DrawableDescriptor_GetAnimationIteration(Keels_ArkUI_DrawableDescriptor* drawableDescriptor);
 #ifdef __cplusplus
 };
 #endif
 
-#endif // ARKUI_NATIVE_DRAWABLE_DESCRIPTOR_H
+#endif // KEELS_NATIVE_DRAWABLE_DESCRIPTOR_H
 /** @} */
