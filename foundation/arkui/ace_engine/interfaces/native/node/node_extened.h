@@ -23,7 +23,11 @@
 
 #include "frameworks/core/interfaces/arkoala/arkoala_api.h"
 #include "interfaces/inner_api/drawable_descriptor/drawable_descriptor.h"
+#ifdef OHOS_PLATFORM
 #include "pixelmap_native_impl.h"
+#else
+#include "drawable_descriptor.h"
+#endif
 
 #ifdef __cplusplus
 extern "C" {
