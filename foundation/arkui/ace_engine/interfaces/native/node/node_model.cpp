@@ -30,7 +30,7 @@
 #include "base/log/log_wrapper.h"
 #include "base/utils/utils.h"
 #include "core/interfaces/arkoala/arkoala_api.h"
-
+#include "frameworks/core/interfaces/native/node/node_api.h"
 namespace OHOS::Ace::NodeModel {
 namespace {
 #if defined(WINDOWS_PLATFORM)
@@ -57,11 +57,13 @@ void* FindFunction(void* library, const char* name)
 #include <dlfcn.h>
 void* FindModule()
 {
+/*
     const char libname[] = "libace_compatible.z.so";
     void* result = dlopen(libname, RTLD_LAZY | RTLD_LOCAL);
     if (result) {
         return result;
     }
+*/
     TAG_LOGE(AceLogTag::ACE_NATIVE_NODE, "Cannot load libace: %{public}s", dlerror());
     return nullptr;
 }
@@ -72,6 +74,7 @@ void* FindFunction(void* library, const char* name)
 }
 #endif
 
+/* // TODO: TO BE DELETED
 ArkUIFullNodeAPI* impl = nullptr;
 
 bool InitialFullNodeImpl(int version)
@@ -104,6 +107,28 @@ bool InitialFullNodeImpl(int version)
         }
     }
 
+    impl->getBasicAPI()->registerNodeAsyncEventReceiver(OHOS::Ace::NodeModel::HandleInnerEvent);
+    impl->getExtendedAPI()->registerCustomNodeAsyncEventReceiver(OHOS::Ace::NodeModel::HandleInnerCustomEvent);
+    return true;
+}
+*/
+ArkUIFullNodeAPI* impl = nullptr;
+
+bool InitialFullNodeImpl(int version)
+{
+    if (!impl) {
+        typedef ArkUIAnyAPI* (*GetAPI_t)(int);
+        ArkUIAnyAPI* anyApi = GetArkUIAnyFullNodeAPI(version);
+        impl = reinterpret_cast<ArkUIFullNodeAPI*>(anyApi);
+        if (!impl) {
+            TAG_LOGE(AceLogTag::ACE_NATIVE_NODE, "getAPI() returned null");
+            return false;
+        }
+        if (impl->version != version) {
+            TAG_LOGE(AceLogTag::ACE_NATIVE_NODE,
+                "API version mismatch: expected %{public}d, but get the version %{public}d", version, impl->version);
+        }
+    }
     impl->getBasicAPI()->registerNodeAsyncEventReceiver(OHOS::Ace::NodeModel::HandleInnerEvent);
     impl->getExtendedAPI()->registerCustomNodeAsyncEventReceiver(OHOS::Ace::NodeModel::HandleInnerCustomEvent);
     return true;
@@ -142,6 +167,7 @@ bool IsValidArkUINode(ArkUI_NodeHandle nodePtr)
 
 ArkUI_NodeHandle CreateNode(ArkUI_NodeType type)
 {
+    TAG_LOGE(AceLogTag::ACE_NATIVE_NODE, "CreateNode %{public}d ", type);
     static const ArkUINodeType nodes[] = { ARKUI_CUSTOM, ARKUI_TEXT, ARKUI_SPAN, ARKUI_IMAGE_SPAN, ARKUI_IMAGE,
         ARKUI_TOGGLE, ARKUI_LOADING_PROGRESS, ARKUI_TEXT_INPUT, ARKUI_TEXTAREA, ARKUI_BUTTON, ARKUI_PROGRESS,
         ARKUI_CHECKBOX, KEELSCOMPONENT, ARKUI_DATE_PICKER, ARKUI_TIME_PICKER, ARKUI_TEXT_PICKER, ARKUI_CALENDAR_PICKER,
