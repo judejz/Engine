@@ -19,8 +19,10 @@
 #include "interfaces/native/node/node_model.h"
 #include "native_node.h"
 #include "native_type.h"
-#include "ndk_data_conversion.h"
-#include "pixelmap_native_impl.h"
+// TODO: NOT USED
+// #include "ndk_data_conversion.h"
+// TODO: NOT USED
+// #include "pixelmap_native_impl.h"
 #include "securec.h"
 
 #include "base/error/error_code.h"
@@ -64,6 +66,7 @@ int32_t OH_ArkUI_DragEvent_SetData(ArkUI_DragEvent* event, OH_UdmfData* data)
 
 int32_t OH_ArkUI_DragEvent_GetUdmfData(ArkUI_DragEvent* event, OH_UdmfData* data)
 {
+/*  // TODO: NOT USED
     auto dragEvent = reinterpret_cast<ArkUIDragEvent*>(event);
 
     if (!event || !dragEvent || (dragEvent->unifiedData == nullptr) || !data) {
@@ -80,6 +83,7 @@ int32_t OH_ArkUI_DragEvent_GetUdmfData(ArkUI_DragEvent* event, OH_UdmfData* data
     if (status) {
         return ARKUI_ERROR_CODE_PARAM_INVALID;
     }
+*/
     return ARKUI_ERROR_CODE_NO_ERROR;
 }
 
@@ -166,7 +170,7 @@ int32_t OH_ArkUI_DragAction_SetPointerId(ArkUI_DragAction* dragAction, int32_t p
     dragActions->pointerId = pointer;
     return ARKUI_ERROR_CODE_NO_ERROR;
 }
-
+/* // TODO: NOT USED
 int32_t OH_ArkUI_DragAction_SetPixelMaps(ArkUI_DragAction* dragAction, OH_PixelmapNative* pixelmapArray[], int32_t size)
 {
     if (!dragAction || !pixelmapArray) {
@@ -190,7 +194,7 @@ int32_t OH_ArkUI_DragAction_SetPixelMaps(ArkUI_DragAction* dragAction, OH_Pixelm
     dragActions->size = size;
     return ARKUI_ERROR_CODE_NO_ERROR;
 }
-
+*/
 int32_t OH_ArkUI_DragAction_SetTouchPointX(ArkUI_DragAction* dragAction, float x)
 {
     if (!dragAction) {
@@ -284,7 +288,7 @@ ArkUI_DragEvent* OH_ArkUI_DragAndDropInfo_GetDragEvent(ArkUI_DragAndDropInfo* dr
     auto* dragAndDropInfos = reinterpret_cast<ArkUIDragAndDropInfo*>(dragAndDropInfo);
     return reinterpret_cast<ArkUI_DragEvent*>(dragAndDropInfos->dragEvent);
 }
-
+/*  // TODO: NOT USED
 int32_t OH_ArkUI_StartDrag(ArkUI_DragAction* dragAction)
 {
     if (!dragAction) {
@@ -307,7 +311,7 @@ int32_t OH_ArkUI_StartDrag(ArkUI_DragAction* dragAction)
     impl->getDragAdapterAPI()->startDrag(dragActions);
     return ARKUI_ERROR_CODE_NO_ERROR;
 }
-
+*/
 ArkUI_PreDragStatus OH_ArkUI_NodeEvent_GetPreDragStatus(ArkUI_NodeEvent* nodeEvent)
 {
     if (!nodeEvent || nodeEvent->category != static_cast<int32_t>(NODE_EVENT_CATEGORY_COMPONENT_EVENT)) {
@@ -464,7 +468,7 @@ int32_t OH_ArkUI_SetNodeDragPreviewOption(ArkUI_NodeHandle node, ArkUI_DragPrevi
 
     return ARKUI_ERROR_CODE_NO_ERROR;
 }
-
+/*  // TODO: NOT USED
 int32_t OH_ArkUI_SetNodeDragPreview(ArkUI_NodeHandle node, OH_PixelmapNative* preview)
 {
     auto* impl = Keels::Ace::NodeModel::GetFullImpl();
@@ -480,7 +484,7 @@ int32_t OH_ArkUI_SetNodeDragPreview(ArkUI_NodeHandle node, OH_PixelmapNative* pr
     impl->getDragAdapterAPI()->setDragPreview(node->uiNodeHandle, &pixelMap);
     return ARKUI_ERROR_CODE_NO_ERROR;
 }
-
+*/
 int32_t OH_ArkUI_SetNodeAllowedDropDataTypes(ArkUI_NodeHandle node, const char* typesArray[], int32_t count)
 {
     auto* fullImpl = Keels::Ace::NodeModel::GetFullImpl();

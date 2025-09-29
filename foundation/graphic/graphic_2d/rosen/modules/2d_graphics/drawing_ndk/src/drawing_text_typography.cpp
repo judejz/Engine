@@ -96,11 +96,13 @@ OH_Drawing_TypographyStyle* OH_Drawing_CreateTypographyStyle(void)
 
 void OH_Drawing_DestroyTypographyStyle(OH_Drawing_TypographyStyle* style)
 {
+    // __android_log_print(ANDROID_LOG_ERROR, "[CJMP]", "%s", "OH_Drawing_DestroyTypographyStyle");
     delete ConvertToOriginalText<TypographyStyle>(style);
 }
 
 void OH_Drawing_SetTypographyTextDirection(OH_Drawing_TypographyStyle* style, int direction)
 {
+    // __android_log_print(ANDROID_LOG_ERROR, "[CJMP]", "%s", "OH_Drawing_SetTypographyTextDirection");
     TextDirection textDirection;
     switch (direction) {
         case TEXT_DIRECTION_RTL: {
@@ -125,6 +127,7 @@ void OH_Drawing_SetTypographyTextDirection(OH_Drawing_TypographyStyle* style, in
 
 void OH_Drawing_SetTypographyTextAlign(OH_Drawing_TypographyStyle* style, int align)
 {
+    // __android_log_print(ANDROID_LOG_ERROR, "[CJMP]", "%s", "OH_Drawing_SetTypographyTextAlign");
     TextAlign textAlign;
     switch (align) {
         case TEXT_ALIGN_LEFT: {
@@ -164,6 +167,7 @@ void OH_Drawing_SetTypographyTextAlign(OH_Drawing_TypographyStyle* style, int al
 
 void OH_Drawing_SetTypographyTextMaxLines(OH_Drawing_TypographyStyle* style, int lineNumber)
 {
+    // __android_log_print(ANDROID_LOG_ERROR, "[CJMP]", "%s", "OH_Drawing_SetTypographyTextMaxLines");
     if (!style) {
         return;
     }
@@ -426,6 +430,7 @@ OH_Drawing_TypographyCreate* OH_Drawing_CreateTypographyHandler(
 
 void OH_Drawing_DestroyTypographyHandler(OH_Drawing_TypographyCreate* handler)
 {
+    // __android_log_print(ANDROID_LOG_ERROR, "[CJMP]", "%s", "OH_Drawing_DestroyTypographyHandler");
     delete ConvertToOriginalText<TypographyCreate>(handler);
 }
 
@@ -556,7 +561,13 @@ double OH_Drawing_TypographyGetLongestLine(OH_Drawing_Typography* typography)
     return ConvertToOriginalText<Typography>(typography)->GetActualWidth();
 #endif
 }
-
+double OH_Drawing_TypographyGetLongestLineWithIndent(OH_Drawing_Typography* typography)
+{
+    if (typography == nullptr) {
+        return 0.0;
+    }
+    return ConvertToOriginalText<Typography>(typography)->GetLongestLineWithIndent();
+}
 double OH_Drawing_TypographyGetMinIntrinsicWidth(OH_Drawing_Typography* typography)
 {
     return ConvertToOriginalText<Typography>(typography)->GetMinIntrinsicWidth();
@@ -1026,6 +1037,7 @@ void OH_Drawing_SetTypographyTextBreakStrategy(OH_Drawing_TypographyStyle* style
 
 void OH_Drawing_SetTypographyTextWordBreakType(OH_Drawing_TypographyStyle* style, int wordBreakType)
 {
+    // __android_log_print(ANDROID_LOG_ERROR, "[CJMP]", "%s", "OH_Drawing_SetTypographyTextWordBreakType");
     WordBreakType rosenWordBreakType;
 #ifndef USE_GRAPHIC_TEXT_GINE
     switch (wordBreakType) {
@@ -1070,6 +1082,7 @@ void OH_Drawing_SetTypographyTextWordBreakType(OH_Drawing_TypographyStyle* style
 
 void OH_Drawing_SetTypographyTextEllipsisModal(OH_Drawing_TypographyStyle* style, int ellipsisModal)
 {
+    // __android_log_print(ANDROID_LOG_ERROR, "[CJMP]", "%s", "OH_Drawing_SetTypographyTextEllipsisModal");
     EllipsisModal rosenEllipsisModal;
     switch (ellipsisModal) {
         case ELLIPSIS_MODAL_HEAD: {
@@ -1814,6 +1827,7 @@ void OH_Drawing_SetTypographyTextLocale(OH_Drawing_TypographyStyle* style, const
 
 void OH_Drawing_SetTypographyTextSplitRatio(OH_Drawing_TypographyStyle* style, float textSplitRatio)
 {
+    // __android_log_print(ANDROID_LOG_ERROR, "[CJMP]", "%s", "OH_Drawing_SetTypographyTextSplitRatio");
     ConvertToOriginalText<TypographyStyle>(style)->textSplitRatio = textSplitRatio;
 }
 
@@ -1859,6 +1873,7 @@ bool OH_Drawing_TypographyIsEllipsized(OH_Drawing_TypographyStyle* style)
 
 void OH_Drawing_SetTypographyTextEllipsis(OH_Drawing_TypographyStyle* style, const char* ellipsis)
 {
+    // __android_log_print(ANDROID_LOG_ERROR, "[CJMP]", "%s", "OH_Drawing_SetTypographyTextEllipsis");
     std::wstring_convert<std::codecvt_utf8_utf16<char16_t>, char16_t> converter;
     std::u16string u16Ellipsis = converter.from_bytes(ellipsis);
 #ifndef USE_GRAPHIC_TEXT_GINE
