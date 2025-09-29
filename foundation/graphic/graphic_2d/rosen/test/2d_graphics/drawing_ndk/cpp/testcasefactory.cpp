@@ -92,9 +92,9 @@ std::unordered_map<std::string, std::function<std::shared_ptr<TestBase>()>> Func
         []() -> std::shared_ptr<TestBase> { return std::make_shared<CircularArcStrokeMatrix>(); } },
     { "clippedcubic", []() -> std::shared_ptr<TestBase> { return std::make_shared<ClippedCubic>(); } },
     { "largeclippedpath_winding",
-        []() -> std::shared_ptr<TestBase> { return std::make_shared<LargeClippedPath>(PATH_FILL_TYPE_WINDING); } },
+        []() -> std::shared_ptr<TestBase> { return std::make_shared<LargeClippedPath>(KEELS_PATH_FILL_TYPE_WINDING); } },
     { "largeclippedpath_evenodd",
-        []() -> std::shared_ptr<TestBase> { return std::make_shared<LargeClippedPath>(PATH_FILL_TYPE_EVEN_ODD); } },
+        []() -> std::shared_ptr<TestBase> { return std::make_shared<LargeClippedPath>(KEELS_PATH_FILL_TYPE_EVEN_ODD); } },
     { "filltypes", []() -> std::shared_ptr<TestBase> { return std::make_shared<FillType>(); } },
     { "dashing", []() -> std::shared_ptr<TestBase> { return std::make_shared<Dashing>(); } },
     { "pathinterior", []() -> std::shared_ptr<TestBase> { return std::make_shared<PathInterior>(); } },
@@ -133,12 +133,12 @@ std::unordered_map<std::string, std::function<std::shared_ptr<TestBase>()>> Func
     { "bitmaprect",
         []() -> std::shared_ptr<TestBase> {
             return std::make_shared<DrawBitmapRect2>();
-        } }, // OH_Drawing_CanvasDrawRect接口有问题内部逻辑并未用画笔而是用画刷
+        } }, // Keels_Drawing_CanvasDrawRect接口有问题内部逻辑并未用画笔而是用画刷
     { "bigbitmaprect", []() -> std::shared_ptr<TestBase> { return std::make_shared<DrawBitmapRect4>(false); } },
     { "anisotropic_hq",
         []() -> std::shared_ptr<TestBase> {
             return std::make_shared<Anisotropic>();
-        } }, // 该用例OH_Drawing_SamplingOptionsCreate接口mode对应内容未开放,无法实现
+        } }, // 该用例Keels_Drawing_SamplingOptionsCreate接口mode对应内容未开放,无法实现
 };
 
 std::unordered_map<std::string, std::function<std::shared_ptr<TestBase>()>> PerformanceCpuMap = {
@@ -299,7 +299,7 @@ std::unordered_map<std::string, std::function<std::shared_ptr<TestBase>()>> Perf
     { "path_setfilltype",
         []() -> std::shared_ptr<TestBase> {
             return std::make_shared<PathSetFillType>(
-                TestBase::DRAW_STYLE_COMPLEX, OH_Drawing_PathFillType::PATH_FILL_TYPE_WINDING);
+                TestBase::DRAW_STYLE_COMPLEX, Keels_Drawing_PathFillType::KEELS_PATH_FILL_TYPE_WINDING);
         } },
     { "path_getlength",
         []() -> std::shared_ptr<TestBase> {
@@ -344,12 +344,12 @@ std::unordered_map<std::string, std::function<std::shared_ptr<TestBase>()>> Perf
     { "path_addpathwithmode",
         []() -> std::shared_ptr<TestBase> {
             return std::make_shared<PathAddPathWithMode>(
-                TestBase::DRAW_STYLE_COMPLEX, OH_Drawing_PathAddMode::PATH_ADD_MODE_APPEND);
+                TestBase::DRAW_STYLE_COMPLEX, Keels_Drawing_PathAddMode::KEELS_PATH_ADD_MODE_APPEND);
         } },
     { "path_addpathwithoffsetmode",
         []() -> std::shared_ptr<TestBase> {
             return std::make_shared<PathAddPathWithOffsetAndMode>(
-                TestBase::DRAW_STYLE_COMPLEX, OH_Drawing_PathAddMode::PATH_ADD_MODE_APPEND);
+                TestBase::DRAW_STYLE_COMPLEX, Keels_Drawing_PathAddMode::KEELS_PATH_ADD_MODE_APPEND);
         } },
 
     // textblob
@@ -476,7 +476,7 @@ std::unordered_map<std::string, std::function<std::shared_ptr<TestBase>()>> Perf
     { "bitmap_readpixels",
         []() -> std::shared_ptr<TestBase> {
             return std::make_shared<BitmapReadPixels>(
-                TestBase::DRAW_STYLE_COMPLEX, COLOR_FORMAT_RGBA_8888, ALPHA_FORMAT_OPAQUE);
+                TestBase::DRAW_STYLE_COMPLEX, KEELS_COLOR_FORMAT_RGBA_8888, KEELS_ALPHA_FORMAT_OPAQUE);
         } },
     { "image_buildfrombitmap",
         []() -> std::shared_ptr<TestBase> {
@@ -503,7 +503,7 @@ std::unordered_map<std::string, std::function<std::shared_ptr<TestBase>()>> Perf
     { "sampling_options_create",
         []() -> std::shared_ptr<TestBase> {
             return std::make_shared<SamplingOptionsCreate>(TestBase::DRAW_STYLE_COMPLEX,
-                OH_Drawing_FilterMode::FILTER_MODE_LINEAR, OH_Drawing_MipmapMode::MIPMAP_MODE_NEAREST);
+                Keels_Drawing_FilterMode::KEELS_FILTER_MODE_LINEAR, Keels_Drawing_MipmapMode::KEELS_MIPMAP_MODE_NEAREST);
         } },
 
     // memory_stream

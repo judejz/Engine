@@ -32,24 +32,24 @@
 
 #include "common/log_common.h"
 
-void SurfaceCreateFromGpuContext::OnTestPerformance(OH_Drawing_Canvas* canvas)
+void SurfaceCreateFromGpuContext::OnTestPerformance(Keels_Drawing_Canvas* canvas)
 {
     // 只能用gpu来画，用cpu会闪退
     const int32_t width = 256;  // 256 绘图表面的宽度
     const int32_t height = 256; // 256 绘图表面的高度
-    OH_Drawing_GpuContextOptions options;
+    Keels_Drawing_GpuContextOptions options;
     options.allowPathMaskCaching = false;
-    OH_Drawing_GpuContext* gpuContext = OH_Drawing_GpuContextCreateFromGL(options);
-    OH_Drawing_Image_Info imageInfo = { width, height, COLOR_FORMAT_RGBA_8888,
-        ALPHA_FORMAT_OPAQUE }; // COLOR_FORMAT_RGBA_8888, ALPHA_FORMAT_OPAQUE 绘图表面的颜色和透明度
-    OH_Drawing_Rect* dst = OH_Drawing_RectCreate(0, 0, 256, 256); // 0, 0, 256, 256 创建矩形
-    OH_Drawing_Surface* surface = nullptr;
+    Keels_Drawing_GpuContext* gpuContext = Keels_Drawing_GpuContextCreateFromGL(options);
+    Keels_Drawing_Image_Info imageInfo = { width, height, KEELS_COLOR_FORMAT_RGBA_8888,
+        KEELS_ALPHA_FORMAT_OPAQUE }; // KEELS_COLOR_FORMAT_RGBA_8888, KEELS_ALPHA_FORMAT_OPAQUE 绘图表面的颜色和透明度
+    Keels_Drawing_Rect* dst = Keels_Drawing_RectCreate(0, 0, 256, 256); // 0, 0, 256, 256 创建矩形
+    Keels_Drawing_Surface* surface = nullptr;
     for (int i = 0; i < testCount_; i++) {
-        surface = OH_Drawing_SurfaceCreateFromGpuContext(gpuContext, budgeted, imageInfo);
-        OH_Drawing_SurfaceDestroy(surface);
+        surface = Keels_Drawing_SurfaceCreateFromGpuContext(gpuContext, budgeted, imageInfo);
+        Keels_Drawing_SurfaceDestroy(surface);
     }
 
-    OH_Drawing_CanvasDrawRect(canvas, dst);
-    OH_Drawing_RectDestroy(dst);
-    OH_Drawing_GpuContextDestroy(gpuContext);
+    Keels_Drawing_CanvasDrawRect(canvas, dst);
+    Keels_Drawing_RectDestroy(dst);
+    Keels_Drawing_GpuContextDestroy(gpuContext);
 }

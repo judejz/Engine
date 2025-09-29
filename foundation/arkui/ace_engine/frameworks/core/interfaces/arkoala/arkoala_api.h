@@ -70,11 +70,11 @@ struct _ArkUIPaint;
 struct _ArkUIFont;
 struct _KeelsComponentController;
 struct _ArkUINodeAdapter;
-struct ArkUI_SystemFontStyleEvent;
-struct ArkUI_WaterFlowSectionOption;
-struct ArkUI_ListItemSwipeActionOption;
-struct ArkUI_ListItemSwipeActionItem;
-struct ArkUI_ListChildrenMainSize;
+struct Keels_ArkUI_SystemFontStyleEvent;
+struct Keels_ArkUI_WaterFlowSectionOption;
+struct Keels_ArkUI_ListItemSwipeActionOption;
+struct Keels_ArkUI_ListItemSwipeActionItem;
+struct Keels_ArkUI_ListChildrenMainSize;
 struct _ArkUINodeContent;
 
 typedef _ArkUINode* ArkUINodeHandle;
@@ -86,10 +86,10 @@ typedef _ArkUIPaint* ArkUIPaintHandle;
 typedef _ArkUIFont* ArkUIFontHandle;
 typedef _KeelsComponentController* KeelsComponentControllerHandle;
 typedef _ArkUINodeAdapter* ArkUINodeAdapterHandle;
-typedef ArkUI_WaterFlowSectionOption* ArkUIWaterFlowSectionOption;
-typedef ArkUI_ListItemSwipeActionOption* ArkUIListItemSwipeActionOptionHandle;
-typedef ArkUI_ListItemSwipeActionItem* ArkUIListItemSwipeActionItemHandle;
-typedef ArkUI_ListChildrenMainSize* ArkUIListChildrenMainSize;
+typedef Keels_ArkUI_WaterFlowSectionOption* ArkUIWaterFlowSectionOption;
+typedef Keels_ArkUI_ListItemSwipeActionOption* ArkUIListItemSwipeActionOptionHandle;
+typedef Keels_ArkUI_ListItemSwipeActionItem* ArkUIListItemSwipeActionItemHandle;
+typedef Keels_ArkUI_ListChildrenMainSize* ArkUIListChildrenMainSize;
 typedef _ArkUINodeContent* ArkUINodeContentHandle;
 
 struct ArkUICanvasArcOptions {
@@ -623,11 +623,11 @@ struct ArkUIScrollerAnimationType {
     ArkUI_Int32 curve;
 };
 
-struct ArkUI_AnimatorEvent {
+struct Keels_ArkUI_AnimatorEvent {
     void* userData;
 };
 
-struct ArkUI_AnimatorOnFrameEvent {
+struct Keels_ArkUI_AnimatorOnFrameEvent {
     float progress;
     void* userData;
 };
@@ -1223,7 +1223,7 @@ struct ArkUIRadioStyleOption {
     ArkUI_Uint32 indicatorColor;
 };
 
-struct ArkUI_StyledString;
+struct Keels_ArkUI_StyledString;
 
 struct ArkUISliderValidSlideRange {
     ArkUI_Float32 from;
@@ -1268,13 +1268,13 @@ struct ArkUIAnimatorOption {
     ArkUIExpectedFrameRateRange expectedFrameRateRange;
     ArkUIKeyframe* keyframes;
     ArkUI_Int32 keyframeSize;
-    void (*onFrame)(ArkUI_AnimatorOnFrameEvent* event);
+    void (*onFrame)(Keels_ArkUI_AnimatorOnFrameEvent* event);
     void* frameUserData;
-    void (*onFinish)(ArkUI_AnimatorEvent* event);
+    void (*onFinish)(Keels_ArkUI_AnimatorEvent* event);
     void* finishUserData;
-    void (*onCancel)(ArkUI_AnimatorEvent* event);
+    void (*onCancel)(Keels_ArkUI_AnimatorEvent* event);
     void* cancelUserData;
-    void (*onRepeat)(ArkUI_AnimatorEvent* event);
+    void (*onRepeat)(Keels_ArkUI_AnimatorEvent* event);
     void* repeatUserData;
 };
 
@@ -1385,8 +1385,8 @@ struct ArkUIDragPreViewAndInteractionOptions {
     bool isShowBadge = true;
 };
 
-struct ArkUI_DialogDismissEvent;
-typedef ArkUI_DialogDismissEvent* ArkUIDialogDismissEvent;
+struct Keels_ArkUI_DialogDismissEvent;
+typedef Keels_ArkUI_DialogDismissEvent* ArkUIDialogDismissEvent;
 
 struct ArkUIDragAction {
     ArkUI_Int32 instanceId = -1;
@@ -1403,11 +1403,11 @@ struct ArkUIDragAction {
     void** pixelmapNativeList;
 };
 
-struct ArkUI_SystemFontStyleEvent {
+struct Keels_ArkUI_SystemFontStyleEvent {
     ArkUI_Float64 fontSize;
     ArkUI_Float64 fontWeight;
 };
-typedef ArkUI_SystemFontStyleEvent* ArkUISystemFontStyleEvent;
+typedef Keels_ArkUI_SystemFontStyleEvent* ArkUISystemFontStyleEvent;
 
 typedef struct ArkUI_Params {
     ArkUINodeType nodeType;
@@ -2030,7 +2030,7 @@ struct ArkUITextModifier {
     void (*setLineBreakStrategy)(ArkUINodeHandle node, ArkUI_Uint32 lineBreakStrategy);
     void (*resetLineBreakStrategy)(ArkUINodeHandle node);
     ArkUI_Int32 (*getTextLineBreakStrategy)(ArkUINodeHandle node);
-    void (*setTextContentWithStyledString)(ArkUINodeHandle node, ArkUI_StyledString* styledString);
+    void (*setTextContentWithStyledString)(ArkUINodeHandle node, Keels_ArkUI_StyledString* styledString);
     void (*resetTextContentWithStyledString)(ArkUINodeHandle node);
     void (*setTextSelection)(ArkUINodeHandle node, ArkUI_Int32 startIndex, ArkUI_Int32 endIndex);
     void (*resetTextSelection)(ArkUINodeHandle node);
@@ -3473,7 +3473,7 @@ struct ArkUIWaterFlowModifier {
     ArkUI_Int32 (*getEdgeEffect)(ArkUINodeHandle node, ArkUI_Int32 (*values)[2]);
     void (*setSectionOption)(ArkUINodeHandle node, ArkUI_Int32 start, ArkUIWaterFlowSectionOption option);
     void (*resetSectionOption)(ArkUINodeHandle node);
-    ArkUI_WaterFlowSectionOption (*getSectionOption)(ArkUINodeHandle node);
+    Keels_ArkUI_WaterFlowSectionOption (*getSectionOption)(ArkUINodeHandle node);
     ArkUI_Float32 (*getItemMinWidth)(ArkUINodeHandle node, ArkUI_Int32 unit);
     ArkUI_Float32 (*getItemMaxWidth)(ArkUINodeHandle node, ArkUI_Int32 unit);
     ArkUI_Float32 (*getItemMinHeight)(ArkUINodeHandle node, ArkUI_Int32 unit);
@@ -4881,7 +4881,7 @@ struct ArkUIDialogAPI {
     ArkUI_Int32 (*close)(ArkUIDialogHandle handle);
     ArkUI_Int32 (*registerOnWillDismiss)(ArkUIDialogHandle handle, bool (*eventHandler)(ArkUI_Int32));
     ArkUI_Int32 (*registerOnWillDismissWithUserData)(
-        ArkUIDialogHandle handler, void* userData, void (*callback)(ArkUI_DialogDismissEvent* event));
+        ArkUIDialogHandle handler, void* userData, void (*callback)(Keels_ArkUI_DialogDismissEvent* event));
 };
 
 struct ArkUIBasicNodeAPI {

@@ -25,6 +25,6 @@ public:
     ~ClippedCubic() override {};
 
 protected:
-    void OnTestFunction(OH_Drawing_Canvas* canvas) override;
+    void OnTestFunction(Keels_Drawing_Canvas* canvas) override;
 };
 #endif // CLIPPED_CUBIC_H

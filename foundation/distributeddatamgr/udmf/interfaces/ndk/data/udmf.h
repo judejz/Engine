@@ -95,7 +95,7 @@ typedef enum Udmf_ShareOption {
  *
  * @since 12
  */
-typedef struct OH_UdmfData OH_UdmfData;
+typedef struct KEELS_OH_UdmfData KEELS_OH_UdmfData;
 
 /**
  * @brief Describes the record type in the unified data.
@@ -112,72 +112,72 @@ typedef struct OH_UdmfRecord OH_UdmfRecord;
 typedef struct OH_UdmfProperty OH_UdmfProperty;
 
 /**
- * @brief Creation a pointer to the instance of the {@link OH_UdmfData}.
+ * @brief Creation a pointer to the instance of the {@link KEELS_OH_UdmfData}.
  *
- * @return If the operation is successful, a pointer to the instance of the {@link OH_UdmfData}
+ * @return If the operation is successful, a pointer to the instance of the {@link KEELS_OH_UdmfData}
  * structure is returned. If the operation is failed, nullptr is returned.
- * @see OH_UdmfData.
+ * @see KEELS_OH_UdmfData.
  * @since 12
  */
-OH_UdmfData* OH_UdmfData_Create();
+KEELS_OH_UdmfData* OH_UdmfData_Create();
 
 /**
- * @brief Destroy a pointer that points to the {@link OH_UdmfData} instance.
+ * @brief Destroy a pointer that points to the {@link KEELS_OH_UdmfData} instance.
  *
- * @param pThis Represents a pointer to an instance of {@link OH_UdmfData}.
- * @see OH_UdmfData.
+ * @param pThis Represents a pointer to an instance of {@link KEELS_OH_UdmfData}.
+ * @see KEELS_OH_UdmfData.
  * @since 12
  */
-void OH_UdmfData_Destroy(OH_UdmfData* pThis);
+void OH_UdmfData_Destroy(KEELS_OH_UdmfData* pThis);
 
 /**
- * @brief Add one {OH_UdmfRecord} record to the {@link OH_UdmfData} data.
+ * @brief Add one {OH_UdmfRecord} record to the {@link KEELS_OH_UdmfData} data.
  *
- * @param pThis Represents a pointer to an instance of {@link OH_UdmfData}.
+ * @param pThis Represents a pointer to an instance of {@link KEELS_OH_UdmfData}.
  * @param record Represents a pointer to an instance of {@link OH_UdmfRecord}.
  * @return Returns the status code of the execution. See {@link Udmf_ErrCode}.
  *         {@link UDMF_E_OK} success.
  *         {@link UDMF_E_INVALID_PARAM} The error code for common invalid args.
- * @see OH_UdmfData Udmf_ErrCode.
+ * @see KEELS_OH_UdmfData Udmf_ErrCode.
  * @since 12
  */
-int OH_UdmfData_AddRecord(OH_UdmfData* pThis, OH_UdmfRecord* record);
+int OH_UdmfData_AddRecord(KEELS_OH_UdmfData* pThis, OH_UdmfRecord* record);
 
 /**
- * @brief Check whether the type exists in the {@link OH_UdmfData} data.
+ * @brief Check whether the type exists in the {@link KEELS_OH_UdmfData} data.
  *
- * @param pThis Represents a pointer to an instance of {@link OH_UdmfData}.
+ * @param pThis Represents a pointer to an instance of {@link KEELS_OH_UdmfData}.
  * @param type Represents a string pointer of the type.
  * @return Returns the status of finding type.
  *         {@code false} is not existed.
  *         {@code true} is existed.
- * @see OH_UdmfData.
+ * @see KEELS_OH_UdmfData.
  * @since 12
  */
-bool OH_UdmfData_HasType(OH_UdmfData* pThis, const char* type);
+bool OH_UdmfData_HasType(KEELS_OH_UdmfData* pThis, const char* type);
 
 /**
- * @brief Get all types in the {@link OH_UdmfData} data.
+ * @brief Get all types in the {@link KEELS_OH_UdmfData} data.
  *
- * @param pThis Represents a pointer to an instance of {@link OH_UdmfData}.
+ * @param pThis Represents a pointer to an instance of {@link KEELS_OH_UdmfData}.
  * @param count Represents the types count that is a output param.
- * @return Returns string array that in {@link OH_UdmfData} when input parameters valid,
+ * @return Returns string array that in {@link KEELS_OH_UdmfData} when input parameters valid,
  * otherwise return nullptr.
- * @see OH_UdmfData.
+ * @see KEELS_OH_UdmfData.
  * @since 12
  */
-char** OH_UdmfData_GetTypes(OH_UdmfData* pThis, unsigned int* count);
+char** OH_UdmfData_GetTypes(KEELS_OH_UdmfData* pThis, unsigned int* count);
 
 /**
- * @brief Get all records in the {@link OH_UdmfData} data.
+ * @brief Get all records in the {@link KEELS_OH_UdmfData} data.
  *
- * @param pThis Represents a pointer to an instance of {@link OH_UdmfData}.
+ * @param pThis Represents a pointer to an instance of {@link KEELS_OH_UdmfData}.
  * @param count Represents the records count that is a output param.
  * @return Returns {@link OH_UdmfRecord} pointer array when input parameters valid, otherwise return nullptr.
- * @see OH_UdmfData OH_UdmfRecord.
+ * @see KEELS_OH_UdmfData OH_UdmfRecord.
  * @since 12
  */
-OH_UdmfRecord** OH_UdmfData_GetRecords(OH_UdmfData* pThis, unsigned int* count);
+OH_UdmfRecord** OH_UdmfData_GetRecords(KEELS_OH_UdmfData* pThis, unsigned int* count);
 
 /**
  * @brief Creation a pointer to the instance of the {@link OH_UdmfRecord}, it's relate with UDS data.
@@ -351,15 +351,15 @@ int OH_UdmfRecord_GetAppItem(OH_UdmfRecord* pThis, OH_UdsAppItem* appItem);
 
 /**
  * @brief Creation a pointer to the instance of the {@link OH_UdmfProperty}
- * from a {@link OH_UdmfData} data.
+ * from a {@link KEELS_OH_UdmfData} data.
  *
- * @param unifiedData Represents a pointer to an instance of {@link OH_UdmfData}.
+ * @param unifiedData Represents a pointer to an instance of {@link KEELS_OH_UdmfData}.
  * @return If the operation is successful, a pointer to the instance of the {@link OH_UdmfProperty}
  * structure is returned. If the operation is failed, nullptr is returned.
- * @see OH_UdmfData OH_UdmfProperty.
+ * @see KEELS_OH_UdmfData OH_UdmfProperty.
  * @since 12
  */
-OH_UdmfProperty* OH_UdmfProperty_Create(OH_UdmfData* unifiedData);
+OH_UdmfProperty* OH_UdmfProperty_Create(KEELS_OH_UdmfData* unifiedData);
 
 /**
  * @brief Destroy a pointer that points to the {@link OH_UdmfProperty} instance.
@@ -478,11 +478,11 @@ int OH_UdmfProperty_SetExtrasIntParam(OH_UdmfProperty* pThis, const char* key, i
 int OH_UdmfProperty_SetExtrasStringParam(OH_UdmfProperty* pThis, const char* key, const char* param);
 
 /**
- * @brief Get {@link OH_UdmfData} data from udmf database.
+ * @brief Get {@link KEELS_OH_UdmfData} data from udmf database.
  *
  * @param key Represents database store's key value.
  * @param intention Represents data type {@link Udmf_Intention}
- * @param unifiedData Represents output params of {@link OH_UdmfData};
+ * @param unifiedData Represents output params of {@link KEELS_OH_UdmfData};
  * @return Returns the status code of the execution. See {@link Udmf_ErrCode}.
  *         {@link UDMF_E_OK} success.
  *         {@link UDMF_E_INVALID_PARAM} The error code for common invalid args.
@@ -490,13 +490,13 @@ int OH_UdmfProperty_SetExtrasStringParam(OH_UdmfProperty* pThis, const char* key
  * @see OH_UdmfProperty Udmf_Intention Udmf_ErrCode.
  * @since 12
  */
-int OH_Udmf_GetUnifiedData(const char* key, Udmf_Intention intention, OH_UdmfData* unifiedData);
+int OH_Udmf_GetUnifiedData(const char* key, Udmf_Intention intention, KEELS_OH_UdmfData* unifiedData);
 
 /**
- * @brief Set {@link OH_UdmfData} data to database.
+ * @brief Set {@link KEELS_OH_UdmfData} data to database.
  *
  * @param intention Represents data type {@link Udmf_Intention}.
- * @param unifiedData Represents a pointer to an instance of {@link OH_UdmfData}.
+ * @param unifiedData Represents a pointer to an instance of {@link KEELS_OH_UdmfData}.
  * @param key Represents return value after set data to database successfully,
  * it's memory size not less than {@link UDMF_KEY_BUFFER_LEN}.
  * @param keyLen Represents size of key param.
@@ -507,7 +507,7 @@ int OH_Udmf_GetUnifiedData(const char* key, Udmf_Intention intention, OH_UdmfDat
  * @see OH_UdmfProperty Udmf_Intention Udmf_ErrCode.
  * @since 12
  */
-int OH_Udmf_SetUnifiedData(Udmf_Intention intention, OH_UdmfData* unifiedData, char* key, unsigned int keyLen);
+int OH_Udmf_SetUnifiedData(Udmf_Intention intention, KEELS_OH_UdmfData* unifiedData, char* key, unsigned int keyLen);
 
 #ifdef __cplusplus
 };

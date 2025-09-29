@@ -29,6 +29,6 @@ public:
     ~BlurLargeRrects() override;
 
 protected:
-    void OnTestFunction(OH_Drawing_Canvas* canvas) override;
+    void OnTestFunction(Keels_Drawing_Canvas* canvas) override;
 };
 #endif // BLUR_LARGE_RRECTS_H

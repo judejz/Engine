@@ -55,7 +55,7 @@ void TestBase::SetTestCount(uint32_t testCount)
     testCount_ = testCount;
 }
 
-OH_Drawing_Bitmap* TestBase::GetBitmap()
+Keels_Drawing_Bitmap* TestBase::GetBitmap()
 {
     return bitmap_;
 }
@@ -65,11 +65,11 @@ uint32_t TestBase::GetTime()
     return usedTime_;
 }
 
-void TestBase::ClipCanvasToDrawSize(OH_Drawing_Canvas* canvas)
+void TestBase::ClipCanvasToDrawSize(Keels_Drawing_Canvas* canvas)
 {
-    OH_Drawing_Rect* rect = OH_Drawing_RectCreate(0, 0, bitmapWidth_, bitmapHeight_);
-    OH_Drawing_CanvasClipRect(canvas, rect, OH_Drawing_CanvasClipOp::INTERSECT, false);
-    OH_Drawing_RectDestroy(rect);
+    Keels_Drawing_Rect* rect = Keels_Drawing_RectCreate(0, 0, bitmapWidth_, bitmapHeight_);
+    Keels_Drawing_CanvasClipRect(canvas, rect, Keels_Drawing_CanvasClipOp::KEELS_INTERSECT, false);
+    Keels_Drawing_RectDestroy(rect);
 }
 
 void TestBase::TestFunctionCpu(napi_env env)
@@ -94,7 +94,7 @@ void TestBase::TestStabilityCpu()
     BitmapCanvasToFile();
 }
 
-void TestBase::TestFunctionGpu(OH_Drawing_Canvas* canvas)
+void TestBase::TestFunctionGpu(Keels_Drawing_Canvas* canvas)
 {
     OnTestFunction(canvas);
 }
@@ -122,7 +122,7 @@ void TestBase::LogEnd(unsigned long long start)
     DRAWING_LOGE("DrawingApiTest TotalApiCallTime: [%{public}u]", usedTime_);
 }
 
-void TestBase::TestPerformanceGpu(OH_Drawing_Canvas* canvas)
+void TestBase::TestPerformanceGpu(Keels_Drawing_Canvas* canvas)
 {
     StyleSettings(canvas, styleType_);
     auto start = LogStart();
@@ -161,35 +161,35 @@ void TestBase::CreateBitmapCanvas()
 {
     // 创建一个bitmap对象
     if (bitmap_) {
-        OH_Drawing_BitmapDestroy(bitmap_);
+        Keels_Drawing_BitmapDestroy(bitmap_);
     }
-    bitmap_ = OH_Drawing_BitmapCreate();
+    bitmap_ = Keels_Drawing_BitmapCreate();
     // 定义bitmap的像素格式
-    OH_Drawing_BitmapFormat cFormat { COLOR_FORMAT_RGBA_8888, ALPHA_FORMAT_PREMUL };
+    Keels_Drawing_BitmapFormat cFormat { KEELS_COLOR_FORMAT_RGBA_8888, KEELS_ALPHA_FORMAT_PREMUL };
     // 构造对应格式的bitmap
-    OH_Drawing_BitmapBuild(bitmap_, bitmapWidth_, bitmapHeight_, &cFormat);
+    Keels_Drawing_BitmapBuild(bitmap_, bitmapWidth_, bitmapHeight_, &cFormat);
 
     // 创建一个canvas对象
     if (bitmapCanvas_) {
-        OH_Drawing_CanvasDestroy(bitmapCanvas_);
+        Keels_Drawing_CanvasDestroy(bitmapCanvas_);
     }
-    bitmapCanvas_ = OH_Drawing_CanvasCreate();
+    bitmapCanvas_ = Keels_Drawing_CanvasCreate();
     // 将画布与bitmap绑定，画布画的内容会输出到绑定的bitmap内存中
-    OH_Drawing_CanvasBind(bitmapCanvas_, bitmap_);
+    Keels_Drawing_CanvasBind(bitmapCanvas_, bitmap_);
     // 使用白色清除画布内容
-    OH_Drawing_CanvasClear(
-        bitmapCanvas_, OH_Drawing_ColorSetArgb(backgroundA_, backgroundR_, backgroundG_, backgroundB_));
+    Keels_Drawing_CanvasClear(
+        bitmapCanvas_, Keels_Drawing_ColorSetArgb(backgroundA_, backgroundR_, backgroundG_, backgroundB_));
 }
 
 void TestBase::CreateGpuCanvas()
 {
-    OH_Drawing_GpuContextOptions options { false };
-    imageInfo_ = { static_cast<int32_t>(bitmapWidth_), static_cast<int32_t>(bitmapHeight_), COLOR_FORMAT_RGBA_8888,
-        ALPHA_FORMAT_PREMUL };
-    gpuContext_ = OH_Drawing_GpuContextCreateFromGL(options);
-    surface_ = OH_Drawing_SurfaceCreateFromGpuContext(gpuContext_, true, imageInfo_);
-    gpuCanvas_ = OH_Drawing_SurfaceGetCanvas(surface_);
-    OH_Drawing_CanvasClear(gpuCanvas_, OH_Drawing_ColorSetArgb(backgroundA_, backgroundR_, backgroundG_, backgroundB_));
+    Keels_Drawing_GpuContextOptions options { false };
+    imageInfo_ = { static_cast<int32_t>(bitmapWidth_), static_cast<int32_t>(bitmapHeight_), KEELS_COLOR_FORMAT_RGBA_8888,
+        KEELS_ALPHA_FORMAT_PREMUL };
+    gpuContext_ = Keels_Drawing_GpuContextCreateFromGL(options);
+    surface_ = Keels_Drawing_SurfaceCreateFromGpuContext(gpuContext_, true, imageInfo_);
+    gpuCanvas_ = Keels_Drawing_SurfaceGetCanvas(surface_);
+    Keels_Drawing_CanvasClear(gpuCanvas_, Keels_Drawing_ColorSetArgb(backgroundA_, backgroundR_, backgroundG_, backgroundB_));
 }
 
 void TestBase::BitmapCanvasToFile()
@@ -207,11 +207,11 @@ void TestBase::BitmapCanvasToFile()
     OH_PixelmapInitializationOptions_SetHeight(createOps, bitmapHeight_);
     OH_PixelmapInitializationOptions_SetPixelFormat(createOps, 3);    // 3 is RGBA fromat
     OH_PixelmapInitializationOptions_SetSrcPixelFormat(createOps, 3); // 3 is RGBA fromat
-    OH_PixelmapInitializationOptions_SetAlphaType(createOps, 2);      // 2 is ALPHA_FORMAT_PREMUL
+    OH_PixelmapInitializationOptions_SetAlphaType(createOps, 2);      // 2 is KEELS_ALPHA_FORMAT_PREMUL
 
     size_t bufferSize = bitmapWidth_ * bitmapHeight_ * 4;
-    void* bitmapAddr = OH_Drawing_BitmapGetPixels(bitmap_);
-    OH_PixelmapNative* pixelMap = nullptr;
+    void* bitmapAddr = Keels_Drawing_BitmapGetPixels(bitmap_);
+    Keels_PixelmapNative* pixelMap = nullptr;
     ret = OH_PixelmapNative_CreatePixelmap((uint8_t*)bitmapAddr, bufferSize, createOps, &pixelMap);
     if (ret != IMAGE_SUCCESS || pixelMap == nullptr) {
         DRAWING_LOGE(" failed to OH_PixelMap_CreatePixelMap width = %{public}u, height = %{public}u", bitmapWidth_,
@@ -242,7 +242,7 @@ void TestBase::GpuCanvasToFile(napi_env env, bool saveFile)
     OH_PixelmapInitializationOptions_SetHeight(createOps, bitmapHeight_);
     OH_PixelmapInitializationOptions_SetPixelFormat(createOps, 3);    // 3 is RGBA fromat
     OH_PixelmapInitializationOptions_SetSrcPixelFormat(createOps, 3); // 3 is RGBA fromat
-    OH_PixelmapInitializationOptions_SetAlphaType(createOps, 2);      // 2 is ALPHA_FORMAT_PREMUL
+    OH_PixelmapInitializationOptions_SetAlphaType(createOps, 2);      // 2 is KEELS_ALPHA_FORMAT_PREMUL
 
     size_t bufferSize = bitmapWidth_ * bitmapHeight_ * 4;
     if (dstPixels_) {
@@ -255,18 +255,18 @@ void TestBase::GpuCanvasToFile(napi_env env, bool saveFile)
         OH_PixelmapInitializationOptions_Release(createOps);
         return;
     }
-    bool output = OH_Drawing_CanvasReadPixels(gpuCanvas_, &imageInfo_, dstPixels_, 4 * bitmapWidth_, 0, 0);
+    bool output = Keels_Drawing_CanvasReadPixels(gpuCanvas_, &imageInfo_, dstPixels_, 4 * bitmapWidth_, 0, 0);
     if (!output) {
         DRAWING_LOGE("read pixels failed");
         OH_PixelmapInitializationOptions_Release(createOps);
         return;
     }
     if (bitmap_) {
-        OH_Drawing_BitmapDestroy(bitmap_);
+        Keels_Drawing_BitmapDestroy(bitmap_);
     }
-    bitmap_ = OH_Drawing_BitmapCreateFromPixels(&imageInfo_, dstPixels_, 4 * bitmapWidth_); // 4 for rgba
+    bitmap_ = Keels_Drawing_BitmapCreateFromPixels(&imageInfo_, dstPixels_, 4 * bitmapWidth_); // 4 for rgba
 
-    OH_PixelmapNative* pixelMap = nullptr;
+    Keels_PixelmapNative* pixelMap = nullptr;
     ret = OH_PixelmapNative_CreatePixelmap((uint8_t*)dstPixels_, bufferSize, createOps, &pixelMap);
     if (ret != IMAGE_SUCCESS || pixelMap == nullptr) {
         DRAWING_LOGE("failed to CreatePixelMap width = %{public}u, height = %{public}u", bitmapWidth_, bitmapHeight_);
@@ -301,7 +301,7 @@ void TestBase::Pixmap2RawFile(void* pixelmap, uint32_t pixelMapSize)
     close(fd);
 }
 
-void TestBase::Pixmap2ImageFile(OH_PixelmapNative* pixelMap)
+void TestBase::Pixmap2ImageFile(Keels_PixelmapNative* pixelMap)
 {
     OH_ImagePackerNative* packer = nullptr;
     auto result = OH_ImagePackerNative_Create(&packer);
@@ -356,60 +356,60 @@ void TestBase::Pixmap2ImageFile(OH_PixelmapNative* pixelMap)
 void TestBase::Destroy()
 {
     if (surface_) {
-        OH_Drawing_SurfaceDestroy(surface_);
+        Keels_Drawing_SurfaceDestroy(surface_);
         surface_ = nullptr;
     }
     if (gpuContext_) {
-        OH_Drawing_GpuContextDestroy(gpuContext_);
+        Keels_Drawing_GpuContextDestroy(gpuContext_);
         gpuContext_ = nullptr;
     }
 }
 
-void TestBase::StyleSettings(OH_Drawing_Canvas* canvas, int32_t type)
+void TestBase::StyleSettings(Keels_Drawing_Canvas* canvas, int32_t type)
 {
     if (canvas == nullptr) {
         return;
     }
     StyleSettingsDestroy(canvas);
     if (type == DRAW_STYLE_COMPLEX) {
-        styleBrush_ = OH_Drawing_BrushCreate();
-        OH_Drawing_BrushSetColor(styleBrush_, 0xFFFF0000);
-        OH_Drawing_CanvasAttachBrush(canvas, styleBrush_);
+        styleBrush_ = Keels_Drawing_BrushCreate();
+        Keels_Drawing_BrushSetColor(styleBrush_, 0xFFFF0000);
+        Keels_Drawing_CanvasAttachBrush(canvas, styleBrush_);
     }
 }
 
-void TestBase::StyleSettingsDestroy(OH_Drawing_Canvas* canvas)
+void TestBase::StyleSettingsDestroy(Keels_Drawing_Canvas* canvas)
 {
     if (canvas != nullptr) {
-        OH_Drawing_CanvasDetachPen(canvas);
-        OH_Drawing_CanvasDetachBrush(canvas);
+        Keels_Drawing_CanvasDetachPen(canvas);
+        Keels_Drawing_CanvasDetachBrush(canvas);
     }
     if (stylePen_ != nullptr) {
-        OH_Drawing_PenDestroy(stylePen_);
+        Keels_Drawing_PenDestroy(stylePen_);
         stylePen_ = nullptr;
     }
     if (styleBrush_ != nullptr) {
-        OH_Drawing_BrushDestroy(styleBrush_);
+        Keels_Drawing_BrushDestroy(styleBrush_);
         styleBrush_ = nullptr;
     }
     if (styleMask_ != nullptr) {
-        OH_Drawing_MaskFilterDestroy(styleMask_);
+        Keels_Drawing_MaskFilterDestroy(styleMask_);
         styleMask_ = nullptr;
     }
     if (styleFilter_ != nullptr) {
-        OH_Drawing_FilterDestroy(styleFilter_);
+        Keels_Drawing_FilterDestroy(styleFilter_);
         styleFilter_ = nullptr;
     }
     if (styleCenter_ != nullptr) {
-        OH_Drawing_PointDestroy(styleCenter_);
+        Keels_Drawing_PointDestroy(styleCenter_);
         styleCenter_ = nullptr;
     }
     if (styleEffect_ != nullptr) {
-        OH_Drawing_ShaderEffectDestroy(styleEffect_);
+        Keels_Drawing_ShaderEffectDestroy(styleEffect_);
         styleEffect_ = nullptr;
     }
     if (stylePathEffect_ != nullptr) {
-        OH_Drawing_PathEffectDestroy(stylePathEffect_);
+        Keels_Drawing_PathEffectDestroy(stylePathEffect_);
         stylePathEffect_ = nullptr;
     }
 }

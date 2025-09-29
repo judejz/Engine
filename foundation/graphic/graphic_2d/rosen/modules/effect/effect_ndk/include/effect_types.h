@@ -57,7 +57,7 @@ typedef struct OH_Filter OH_Filter;
  * @since 12
  * @version 1.0
  */
-typedef struct OH_PixelmapNative OH_PixelmapNative;
+typedef struct Keels_PixelmapNative Keels_PixelmapNative;
 
 /**
  * @brief Defines a matrix for create effect filter.

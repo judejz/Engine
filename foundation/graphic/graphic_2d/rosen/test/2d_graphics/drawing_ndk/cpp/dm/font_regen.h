@@ -27,6 +27,6 @@ public:
     ~BadApple() override {};
 
 protected:
-    void OnTestFunction(OH_Drawing_Canvas* canvas) override;
+    void OnTestFunction(Keels_Drawing_Canvas* canvas) override;
 };
 #endif // AA_RECT_MODES_H
