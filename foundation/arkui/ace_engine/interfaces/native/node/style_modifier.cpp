@@ -3671,12 +3671,14 @@ const ArkUI_AttributeItem* GetExpandSafeArea(ArkUI_NodeHandle node)
 
 int32_t SetTransition(ArkUI_NodeHandle node, const ArkUI_AttributeItem* item)
 {
+/*  // TODO: MOCK
     CHECK_NULL_RETURN(item->object, ERROR_CODE_PARAM_INVALID);
     auto fullImpl = GetFullImpl();
     node->transitionOption = item->object;
     auto effectOption = reinterpret_cast<ArkUI_TransitionEffect*>(item->object);
     auto toEffectOption = Keels::Ace::TransitionModel::ConvertToEffectOption(effectOption);
     fullImpl->getNodeModifiers()->getCommonModifier()->setTransition(node->uiNodeHandle, toEffectOption);
+*/
     return ERROR_CODE_NO_ERROR;
 }
 
