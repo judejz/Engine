@@ -27,10 +27,10 @@ public:
     ~AlphaImage() override;
 
 protected:
-    void OnTestFunction(OH_Drawing_Canvas* canvas) override;
+    void OnTestFunction(Keels_Drawing_Canvas* canvas) override;
     float kSize = 96;
-    OH_Drawing_Brush* brush = OH_Drawing_BrushCreate();
-    OH_Drawing_Filter* filter = OH_Drawing_FilterCreate();
+    Keels_Drawing_Brush* brush = Keels_Drawing_BrushCreate();
+    Keels_Drawing_Filter* filter = Keels_Drawing_FilterCreate();
 };
 
 class AlphaImageAlphaTint : public TestBase {
@@ -39,6 +39,6 @@ public:
     ~AlphaImageAlphaTint() override;
 
 protected:
-    void OnTestFunction(OH_Drawing_Canvas* canvas) override;
+    void OnTestFunction(Keels_Drawing_Canvas* canvas) override;
 };
 #endif // AA_RECT_MODES_H

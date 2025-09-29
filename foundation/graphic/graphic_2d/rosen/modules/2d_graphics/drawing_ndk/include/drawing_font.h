@@ -13,8 +13,8 @@
  * limitations under the License.
  */
 
-#ifndef C_INCLUDE_DRAWING_FONT_H
-#define C_INCLUDE_DRAWING_FONT_H
+#ifndef KEELS_C_INCLUDE_DRAWING_FONT_H
+#define KEELS_C_INCLUDE_DRAWING_FONT_H
 
 /**
  * @addtogroup Drawing
@@ -45,14 +45,14 @@ extern "C" {
 #endif
 
 /**
- * @brief Creates an <b>OH_Drawing_Font</b> object.
+ * @brief Creates an <b>Keels_Drawing_Font</b> object.
  *
  * @syscap SystemCapability.Graphic.Graphic2D.NativeDrawing
- * @return Returns the pointer to the <b>OH_Drawing_Font</b> object created.
+ * @return Returns the pointer to the <b>Keels_Drawing_Font</b> object created.
  * @since 11
  * @version 1.0
  */
-OH_Drawing_Font* OH_Drawing_FontCreate(void);
+Keels_Drawing_Font* Keels_Drawing_FontCreate(void);
 
 /**
  * @brief Enumerates font hinting pattern.
@@ -62,14 +62,14 @@ OH_Drawing_Font* OH_Drawing_FontCreate(void);
  */
 typedef enum {
     /** glyph outlines unchanged */
-    FONT_HINTING_NONE,
+    KEELS_FONT_HINTING_NONE,
     /** minimal modification to improve contrast */
-    FONT_HINTING_SLIGHT,
+    KEELS_FONT_HINTING_SLIGHT,
     /** glyph outlines modified to improve contrast */
-    FONT_HINTING_NORMAL,
+    KEELS_FONT_HINTING_NORMAL,
     /** modifies glyph outlines for maximum contrast */
-    FONT_HINTING_FULL,
-} OH_Drawing_FontHinting;
+    KEELS_FONT_HINTING_FULL,
+} Keels_Drawing_FontHinting;
 
 /**
  * @brief Enumerates font edging effect.
@@ -79,141 +79,141 @@ typedef enum {
  */
 typedef enum {
     /** no transparent pixels on glyph edges */
-    FONT_EDGING_ALIAS,
+    KEELS_FONT_EDGING_ALIAS,
     /** may have transparent pixels on glyph edges */
-    FONT_EDGING_ANTI_ALIAS,
+    KEELS_FONT_EDGING_ANTI_ALIAS,
     /** glyph positioned in pixel using transparency */
-    FONT_EDGING_SUBPIXEL_ANTI_ALIAS,
-} OH_Drawing_FontEdging;
+    KEELS_FONT_EDGING_SUBPIXEL_ANTI_ALIAS,
+} Keels_Drawing_FontEdging;
 
 /**
  * @brief Sets whether the font baselines and pixels alignment when the transformation matrix is ​​axis aligned.
  *
  * @syscap SystemCapability.Graphic.Graphic2D.NativeDrawing
- * @param OH_Drawing_Font Indicates the pointer to an <b>OH_Drawing_Font</b> object.
+ * @param Keels_Drawing_Font Indicates the pointer to an <b>Keels_Drawing_Font</b> object.
  * @param baselineSnap Indicates whether the font baselines and pixels alignment.
  * @since 12
  * @version 1.0
  */
-void OH_Drawing_FontSetBaselineSnap(OH_Drawing_Font*, bool baselineSnap);
+void Keels_Drawing_FontSetBaselineSnap(Keels_Drawing_Font*, bool baselineSnap);
 
 /**
  * @brief Gets whether the font baselines and pixels alignment when the transformation matrix is ​​axis aligned.
  *
  * @syscap SystemCapability.Graphic.Graphic2D.NativeDrawing
- * @param OH_Drawing_Font Indicates the pointer to an <b>OH_Drawing_Font</b> object.
+ * @param Keels_Drawing_Font Indicates the pointer to an <b>Keels_Drawing_Font</b> object.
  * @return Returns <b>true</b> if the font baselines and pixels alignment; returns <b>false</b> otherwise.
  * @since 12
  * @version 1.0
  */
-bool OH_Drawing_FontIsBaselineSnap(const OH_Drawing_Font*);
+bool Keels_Drawing_FontIsBaselineSnap(const Keels_Drawing_Font*);
 
 /**
  * @brief Sets whether the font uses sub-pixel rendering.
  *
  * @syscap SystemCapability.Graphic.Graphic2D.NativeDrawing
- * @param OH_Drawing_Font Indicates the pointer to an <b>OH_Drawing_Font</b> object.
+ * @param Keels_Drawing_Font Indicates the pointer to an <b>Keels_Drawing_Font</b> object.
  * @param isSubpixel Indicates whether the font uses sub-pixel rendering.
  * @since 12
  * @version 1.0
  */
-void OH_Drawing_FontSetSubpixel(OH_Drawing_Font*, bool isSubpixel);
+void Keels_Drawing_FontSetSubpixel(Keels_Drawing_Font*, bool isSubpixel);
 
 /**
  * @brief Gets whether the font uses sub-pixel rendering.
  *
  * @syscap SystemCapability.Graphic.Graphic2D.NativeDrawing
- * @param OH_Drawing_Font Indicates the pointer to an <b>OH_Drawing_Font</b> object.
+ * @param Keels_Drawing_Font Indicates the pointer to an <b>Keels_Drawing_Font</b> object.
  * @return Returns <b>true</b> if the font uses sub-pixel rendering; returns <b>false</b> otherwise.
  * @since 12
  * @version 1.0
  */
-bool OH_Drawing_FontIsSubpixel(const OH_Drawing_Font*);
+bool Keels_Drawing_FontIsSubpixel(const Keels_Drawing_Font*);
 
 /**
  * @brief Sets whether the font outline is automatically adjusted.
  *
  * @syscap SystemCapability.Graphic.Graphic2D.NativeDrawing
- * @param OH_Drawing_Font Indicates the pointer to an <b>OH_Drawing_Font</b> object.
+ * @param Keels_Drawing_Font Indicates the pointer to an <b>Keels_Drawing_Font</b> object.
  * @param isForceAutoHinting Indicates whether the font outline is automatically adjusted.
  * @since 12
  * @version 1.0
  */
-void OH_Drawing_FontSetForceAutoHinting(OH_Drawing_Font*, bool isForceAutoHinting);
+void Keels_Drawing_FontSetForceAutoHinting(Keels_Drawing_Font*, bool isForceAutoHinting);
 
 /**
  * @brief Gets whether the font outline is automatically adjusted.
  *
  * @syscap SystemCapability.Graphic.Graphic2D.NativeDrawing
- * @param OH_Drawing_Font Indicates the pointer to an <b>OH_Drawing_Font</b> object.
+ * @param Keels_Drawing_Font Indicates the pointer to an <b>Keels_Drawing_Font</b> object.
  * @return Returns <b>true</b> if the font outline is automatically adjusted; returns <b>false</b> otherwise.
  * @since 12
  * @version 1.0
  */
-bool OH_Drawing_FontIsForceAutoHinting(const OH_Drawing_Font*);
+bool Keels_Drawing_FontIsForceAutoHinting(const Keels_Drawing_Font*);
 
 /**
- * @brief Sets an <b>OH_Drawing_Typeface</b> object for an <b>OH_Drawing_Font</b> object.
+ * @brief Sets an <b>Keels_Drawing_Typeface</b> object for an <b>Keels_Drawing_Font</b> object.
  *
  * @syscap SystemCapability.Graphic.Graphic2D.NativeDrawing
- * @param OH_Drawing_Font Indicates the pointer to an <b>OH_Drawing_Font</b> object.
- * @param OH_Drawing_Typeface Indicates the pointer to an <b>OH_Drawing_Typeface</b> object.
+ * @param Keels_Drawing_Font Indicates the pointer to an <b>Keels_Drawing_Font</b> object.
+ * @param Keels_Drawing_Typeface Indicates the pointer to an <b>Keels_Drawing_Typeface</b> object.
  * @since 11
  * @version 1.0
  */
-void OH_Drawing_FontSetTypeface(OH_Drawing_Font*, OH_Drawing_Typeface*);
+void Keels_Drawing_FontSetTypeface(Keels_Drawing_Font*, Keels_Drawing_Typeface*);
 
 /**
- * @brief Gets an <b>OH_Drawing_Typeface</b> object from the <b>OH_Drawing_Typeface</b> object.
+ * @brief Gets an <b>Keels_Drawing_Typeface</b> object from the <b>Keels_Drawing_Typeface</b> object.
  *
  * @syscap SystemCapability.Graphic.Graphic2D.NativeDrawing
- * @param OH_Drawing_Font Indicates the pointer to an <b>OH_Drawing_Font</b> object.
- * @return OH_Drawing_Typeface Indicates the pointer to an <b>OH_Drawing_Typeface</b> object.
+ * @param Keels_Drawing_Font Indicates the pointer to an <b>Keels_Drawing_Font</b> object.
+ * @return Keels_Drawing_Typeface Indicates the pointer to an <b>Keels_Drawing_Typeface</b> object.
  * @since 12
  * @version 1.0
  */
-OH_Drawing_Typeface* OH_Drawing_FontGetTypeface(OH_Drawing_Font*);
+Keels_Drawing_Typeface* Keels_Drawing_FontGetTypeface(Keels_Drawing_Font*);
 
 /**
- * @brief Sets text size for an <b>OH_Drawing_Font</b> object.
+ * @brief Sets text size for an <b>Keels_Drawing_Font</b> object.
  *
  * @syscap SystemCapability.Graphic.Graphic2D.NativeDrawing
- * @param OH_Drawing_Font Indicates the pointer to an <b>OH_Drawing_Font</b> object.
+ * @param Keels_Drawing_Font Indicates the pointer to an <b>Keels_Drawing_Font</b> object.
  * @param textSize Indicates the text size.
  * @since 11
  * @version 1.0
  */
-void OH_Drawing_FontSetTextSize(OH_Drawing_Font*, float textSize);
+void Keels_Drawing_FontSetTextSize(Keels_Drawing_Font*, float textSize);
 
 /**
- * @brief Gets text size for an <b>OH_Drawing_Font</b> object.
+ * @brief Gets text size for an <b>Keels_Drawing_Font</b> object.
  *
  * @syscap SystemCapability.Graphic.Graphic2D.NativeDrawing
- * @param OH_Drawing_Font Indicates the pointer to an <b>OH_Drawing_Font</b> object.
+ * @param Keels_Drawing_Font Indicates the pointer to an <b>Keels_Drawing_Font</b> object.
  * @return Returns the size of text.
  * @since 12
  * @version 1.0
  */
-float OH_Drawing_FontGetTextSize(const OH_Drawing_Font*);
+float Keels_Drawing_FontGetTextSize(const Keels_Drawing_Font*);
 
 /**
  * @brief Calculate number of glyphs represented by text.
  *
  * @syscap SystemCapability.Graphic.Graphic2D.NativeDrawing
- * @param OH_Drawing_Font Indicates the pointer to an <b>OH_Drawing_Font</b> object.
+ * @param Keels_Drawing_Font Indicates the pointer to an <b>Keels_Drawing_Font</b> object.
  * @param text Indicates the character storage encoded with text encoding.
  * @param byteLength Indicates the text length in bytes.
  * @param encoding Indicates the text encoding.
  * @since 12
  * @version 1.0
  */
-int OH_Drawing_FontCountText(OH_Drawing_Font*, const void* text, size_t byteLength, OH_Drawing_TextEncoding encoding);
+int Keels_Drawing_FontCountText(Keels_Drawing_Font*, const void* text, size_t byteLength, Keels_Drawing_TextEncoding encoding);
 
 /**
  * @brief Converts text into glyph indices.
  *
  * @syscap SystemCapability.Graphic.Graphic2D.NativeDrawing
- * @param OH_Drawing_Font Indicates the pointer to an <b>OH_Drawing_Font</b> object.
+ * @param Keels_Drawing_Font Indicates the pointer to an <b>Keels_Drawing_Font</b> object.
  * @param text Indicates the character storage encoded with text encoding.
  * @param byteLength Indicates the text length in bytes.
  * @param encoding Indicates the text encoding.
@@ -223,225 +223,225 @@ int OH_Drawing_FontCountText(OH_Drawing_Font*, const void* text, size_t byteLeng
  * @since 12
  * @version 1.0
  */
-uint32_t OH_Drawing_FontTextToGlyphs(const OH_Drawing_Font*, const void* text, uint32_t byteLength,
-    OH_Drawing_TextEncoding encoding, uint16_t* glyphs, int maxGlyphCount);
+uint32_t Keels_Drawing_FontTextToGlyphs(const Keels_Drawing_Font*, const void* text, uint32_t byteLength,
+    Keels_Drawing_TextEncoding encoding, uint16_t* glyphs, int maxGlyphCount);
 
 /**
  * @brief Retrieves the advance for each glyph in glyphs.
  *
  * @syscap SystemCapability.Graphic.Graphic2D.NativeDrawing
- * @param OH_Drawing_Font Indicates the pointer to an <b>OH_Drawing_Font</b> object.
+ * @param Keels_Drawing_Font Indicates the pointer to an <b>Keels_Drawing_Font</b> object.
  * @param glyphs Indicates the array of glyph indices to be measured.
  * @param count Indicates the number of glyphs.
  * @param widths Indicates the text advances for each glyph returned to the caller.
  * @since 12
  * @version 1.0
  */
-void OH_Drawing_FontGetWidths(const OH_Drawing_Font*, const uint16_t* glyphs, int count, float* widths);
+void Keels_Drawing_FontGetWidths(const Keels_Drawing_Font*, const uint16_t* glyphs, int count, float* widths);
 
 /**
  * @brief Measures the width of a single character.
  *
  * @syscap SystemCapability.Graphic.Graphic2D.NativeDrawing
- * @param font Indicates the pointer to an <b>OH_Drawing_Font</b> object.
+ * @param font Indicates the pointer to an <b>Keels_Drawing_Font</b> object.
  * @param str Indicates the single character encoded in UTF-8.
  * @param textWidth Indicates the width of the single character.
  * @return Returns the error code.
- *         Returns {@link OH_DRAWING_SUCCESS} if the operation is successful.
- *         Returns {@link OH_DRAWING_ERROR_INVALID_PARAMETER} if any of font, str
+ *         Returns {@link KEELS_DRAWING_SUCCESS} if the operation is successful.
+ *         Returns {@link KEELS_DRAWING_ERROR_INVALID_PARAMETER} if any of font, str
  *                 and textWidth is nullptr or strlen(str) is 0.
  * @since 12
  * @version 1.0
  */
-OH_Drawing_ErrorCode OH_Drawing_FontMeasureSingleCharacter(
-    const OH_Drawing_Font* font, const char* str, float* textWidth);
+Keels_Drawing_ErrorCode Keels_Drawing_FontMeasureSingleCharacter(
+    const Keels_Drawing_Font* font, const char* str, float* textWidth);
 
 /**
  * @brief Measures the width of text.
  *
  * @syscap SystemCapability.Graphic.Graphic2D.NativeDrawing
- * @param font Indicates the pointer to an <b>OH_Drawing_Font</b> object.
+ * @param font Indicates the pointer to an <b>Keels_Drawing_Font</b> object.
  * @param text Indicates the character storage encoded with text encoding.
  * @param byteLength Indicates the text length in bytes.
  * @param encoding Indicates the text encoding.
  * @param bounds Gets the bounding box relative to (0, 0) if not nullptr.
  * @param textWidth Indicates the width of text.
  * @return Returns the error code.
- *         Returns {@link OH_DRAWING_SUCCESS} if the operation is successful.
- *         Returns {@link OH_DRAWING_ERROR_INVALID_PARAMETER} if any of font, text
+ *         Returns {@link KEELS_DRAWING_SUCCESS} if the operation is successful.
+ *         Returns {@link KEELS_DRAWING_ERROR_INVALID_PARAMETER} if any of font, text
  *                 and textWidth is nullptr or byteLength is 0.
  * @since 12
  * @version 1.0
  */
-OH_Drawing_ErrorCode OH_Drawing_FontMeasureText(const OH_Drawing_Font* font, const void* text, size_t byteLength,
-    OH_Drawing_TextEncoding encoding, OH_Drawing_Rect* bounds, float* textWidth);
+Keels_Drawing_ErrorCode Keels_Drawing_FontMeasureText(const Keels_Drawing_Font* font, const void* text, size_t byteLength,
+    Keels_Drawing_TextEncoding encoding, Keels_Drawing_Rect* bounds, float* textWidth);
 
 /**
- * @brief Enables or disables linearly scalable font for an <b>OH_Drawing_Font</b> object.
+ * @brief Enables or disables linearly scalable font for an <b>Keels_Drawing_Font</b> object.
  *
  * @syscap SystemCapability.Graphic.Graphic2D.NativeDrawing
- * @param OH_Drawing_Font Indicates the pointer to an <b>OH_Drawing_Font</b> object.
+ * @param Keels_Drawing_Font Indicates the pointer to an <b>Keels_Drawing_Font</b> object.
  * @param isLinearText Indicates whether to enable linearly scalable font.
  * @since 11
  * @version 1.0
  */
-void OH_Drawing_FontSetLinearText(OH_Drawing_Font*, bool isLinearText);
+void Keels_Drawing_FontSetLinearText(Keels_Drawing_Font*, bool isLinearText);
 
 /**
  * @brief Gets whether the font is linearly scalable.
  *
  * @syscap SystemCapability.Graphic.Graphic2D.NativeDrawing
- * @param OH_Drawing_Font Indicates the pointer to an <b>OH_Drawing_Font</b> object.
+ * @param Keels_Drawing_Font Indicates the pointer to an <b>Keels_Drawing_Font</b> object.
  * @return Returns <b>true</b> if the font is linearly scalable; returns <b>false</b> otherwise.
  * @since 12
  * @version 1.0
  */
-bool OH_Drawing_FontIsLinearText(const OH_Drawing_Font*);
+bool Keels_Drawing_FontIsLinearText(const Keels_Drawing_Font*);
 
 /**
- * @brief Sets text skew on x-axis for an <b>OH_Drawing_Font</b> object.
+ * @brief Sets text skew on x-axis for an <b>Keels_Drawing_Font</b> object.
  *
  * @syscap SystemCapability.Graphic.Graphic2D.NativeDrawing
- * @param OH_Drawing_Font Indicates the pointer to an <b>OH_Drawing_Font</b> object.
+ * @param Keels_Drawing_Font Indicates the pointer to an <b>Keels_Drawing_Font</b> object.
  * @param skewX Indicates the additional shear on x-axis relative to y-axis.
  * @since 11
  * @version 1.0
  */
-void OH_Drawing_FontSetTextSkewX(OH_Drawing_Font*, float skewX);
+void Keels_Drawing_FontSetTextSkewX(Keels_Drawing_Font*, float skewX);
 
 /**
- * @brief Gets text skew on x-axis for an <b>OH_Drawing_Font</b> object.
+ * @brief Gets text skew on x-axis for an <b>Keels_Drawing_Font</b> object.
  *
  * @syscap SystemCapability.Graphic.Graphic2D.NativeDrawing
- * @param OH_Drawing_Font Indicates the pointer to an <b>OH_Drawing_Font</b> object.
+ * @param Keels_Drawing_Font Indicates the pointer to an <b>Keels_Drawing_Font</b> object.
  * @return Returns additional skew on x-axis relative to y-axis.
  * @since 12
  * @version 1.0
  */
-float OH_Drawing_FontGetTextSkewX(const OH_Drawing_Font*);
+float Keels_Drawing_FontGetTextSkewX(const Keels_Drawing_Font*);
 
 /**
- * @brief Enables or disables to increase stroke width to approximate bold fonts for an <b>OH_Drawing_Font</b> object.
+ * @brief Enables or disables to increase stroke width to approximate bold fonts for an <b>Keels_Drawing_Font</b> object.
  *
  * @syscap SystemCapability.Graphic.Graphic2D.NativeDrawing
- * @param OH_Drawing_Font Indicates the pointer to an <b>OH_Drawing_Font</b> object.
+ * @param Keels_Drawing_Font Indicates the pointer to an <b>Keels_Drawing_Font</b> object.
  * @param isFakeBoldText Indicates whether to enable to increase stroke width.
  * @since 11
  * @version 1.0
  */
-void OH_Drawing_FontSetFakeBoldText(OH_Drawing_Font*, bool isFakeBoldText);
+void Keels_Drawing_FontSetFakeBoldText(Keels_Drawing_Font*, bool isFakeBoldText);
 
 /**
  * @brief Gets whether to increase the stroke width to approximate bold fonts.
  *
  * @syscap SystemCapability.Graphic.Graphic2D.NativeDrawing
- * @param OH_Drawing_Font Indicates the pointer to an <b>OH_Drawing_Font</b> object.
+ * @param Keels_Drawing_Font Indicates the pointer to an <b>Keels_Drawing_Font</b> object.
  * @return Returns <b>true</b> to increase the stroke width to approximate bold fonts; returns <b>false</b> otherwise.
  * @since 12
  * @version 1.0
  */
-bool OH_Drawing_FontIsFakeBoldText(const OH_Drawing_Font*);
+bool Keels_Drawing_FontIsFakeBoldText(const Keels_Drawing_Font*);
 
 /**
- * @brief Sets text scale on x-axis for an <b>OH_Drawing_Font</b> object.
+ * @brief Sets text scale on x-axis for an <b>Keels_Drawing_Font</b> object.
  *
  * @syscap SystemCapability.Graphic.Graphic2D.NativeDrawing
- * @param OH_Drawing_Font Indicates the pointer to an <b>OH_Drawing_Font</b> object.
+ * @param Keels_Drawing_Font Indicates the pointer to an <b>Keels_Drawing_Font</b> object.
  * @param scaleX Indicates the text horizontal scale.
  * @since 12
  * @version 1.0
  */
-void OH_Drawing_FontSetScaleX(OH_Drawing_Font*, float scaleX);
+void Keels_Drawing_FontSetScaleX(Keels_Drawing_Font*, float scaleX);
 
 /**
- * @brief Gets text scale on x-axis from an <b>OH_Drawing_Font</b> object.
+ * @brief Gets text scale on x-axis from an <b>Keels_Drawing_Font</b> object.
  *
  * @syscap SystemCapability.Graphic.Graphic2D.NativeDrawing
- * @param OH_Drawing_Font Indicates the pointer to an <b>OH_Drawing_Font</b> object.
+ * @param Keels_Drawing_Font Indicates the pointer to an <b>Keels_Drawing_Font</b> object.
  * @return Returns text horizontal scale on x-axis.
  * @since 12
  * @version 1.0
  */
-float OH_Drawing_FontGetScaleX(const OH_Drawing_Font*);
+float Keels_Drawing_FontGetScaleX(const Keels_Drawing_Font*);
 
 /**
- * @brief Sets hinting pattern for an <b>OH_Drawing_Font</b> object.
+ * @brief Sets hinting pattern for an <b>Keels_Drawing_Font</b> object.
  *
  * @syscap SystemCapability.Graphic.Graphic2D.NativeDrawing
- * @param OH_Drawing_Font Indicates the pointer to an <b>OH_Drawing_Font</b> object.
- * @param OH_Drawing_FontHinting Indicates the font hinting pattern.
+ * @param Keels_Drawing_Font Indicates the pointer to an <b>Keels_Drawing_Font</b> object.
+ * @param Keels_Drawing_FontHinting Indicates the font hinting pattern.
  * @since 12
  * @version 1.0
  */
-void OH_Drawing_FontSetHinting(OH_Drawing_Font*, OH_Drawing_FontHinting);
+void Keels_Drawing_FontSetHinting(Keels_Drawing_Font*, Keels_Drawing_FontHinting);
 
 /**
- * @brief Gets hinting pattern from an <b>OH_Drawing_Font</b> object.
+ * @brief Gets hinting pattern from an <b>Keels_Drawing_Font</b> object.
  *
  * @syscap SystemCapability.Graphic.Graphic2D.NativeDrawing
- * @param OH_Drawing_Font Indicates the pointer to an <b>OH_Drawing_Font</b> object.
+ * @param Keels_Drawing_Font Indicates the pointer to an <b>Keels_Drawing_Font</b> object.
  * @return Returns the font hinting pattern.
  * @since 12
  * @version 1.0
  */
-OH_Drawing_FontHinting OH_Drawing_FontGetHinting(const OH_Drawing_Font*);
+Keels_Drawing_FontHinting Keels_Drawing_FontGetHinting(const Keels_Drawing_Font*);
 
 /**
- * @brief Sets whether to use bitmaps instead of outlines in the <b>OH_Drawing_Font</b> object.
+ * @brief Sets whether to use bitmaps instead of outlines in the <b>Keels_Drawing_Font</b> object.
  *
  * @syscap SystemCapability.Graphic.Graphic2D.NativeDrawing
- * @param OH_Drawing_Font Indicates the pointer to an <b>OH_Drawing_Font</b> object.
+ * @param Keels_Drawing_Font Indicates the pointer to an <b>Keels_Drawing_Font</b> object.
  * @param isEmbeddedBitmaps Indicates whether to use bitmaps instead of outlines.
  * @since 12
  * @version 1.0
  */
-void OH_Drawing_FontSetEmbeddedBitmaps(OH_Drawing_Font*, bool isEmbeddedBitmaps);
+void Keels_Drawing_FontSetEmbeddedBitmaps(Keels_Drawing_Font*, bool isEmbeddedBitmaps);
 
 /**
- * @brief Gets whether to use bitmaps instead of outlines in the <b>OH_Drawing_Font</b> object.
+ * @brief Gets whether to use bitmaps instead of outlines in the <b>Keels_Drawing_Font</b> object.
  *
  * @syscap SystemCapability.Graphic.Graphic2D.NativeDrawing
- * @param OH_Drawing_Font Indicates the pointer to an <b>OH_Drawing_Font</b> object.
+ * @param Keels_Drawing_Font Indicates the pointer to an <b>Keels_Drawing_Font</b> object.
  * @return Returns <b>true</b> if using bitmaps instead of outlines; returns <b>false</b> otherwise.
  * @since 12
  * @version 1.0
  */
-bool OH_Drawing_FontIsEmbeddedBitmaps(const OH_Drawing_Font*);
+bool Keels_Drawing_FontIsEmbeddedBitmaps(const Keels_Drawing_Font*);
 
 /**
- * @brief Sets the font edging effect for an <b>OH_Drawing_Font</b> object.
+ * @brief Sets the font edging effect for an <b>Keels_Drawing_Font</b> object.
  *
  * @syscap SystemCapability.Graphic.Graphic2D.NativeDrawing
- * @param OH_Drawing_Font Indicates the pointer to an <b>OH_Drawing_Font</b> object.
- * @param OH_Drawing_FontEdging Indicates the font edging effect.
+ * @param Keels_Drawing_Font Indicates the pointer to an <b>Keels_Drawing_Font</b> object.
+ * @param Keels_Drawing_FontEdging Indicates the font edging effect.
  * @since 12
  * @version 1.0
  */
-void OH_Drawing_FontSetEdging(OH_Drawing_Font*, OH_Drawing_FontEdging);
+void Keels_Drawing_FontSetEdging(Keels_Drawing_Font*, Keels_Drawing_FontEdging);
 
 /**
- * @brief Gets the font edging effect from an <b>OH_Drawing_Font</b> object.
+ * @brief Gets the font edging effect from an <b>Keels_Drawing_Font</b> object.
  *
  * @syscap SystemCapability.Graphic.Graphic2D.NativeDrawing
- * @param OH_Drawing_Font Indicates the pointer to an <b>OH_Drawing_Font</b> object.
+ * @param Keels_Drawing_Font Indicates the pointer to an <b>Keels_Drawing_Font</b> object.
  * @return Returns the font edging effect.
  * @since 12
  * @version 1.0
  */
-OH_Drawing_FontEdging OH_Drawing_FontGetEdging(const OH_Drawing_Font*);
+Keels_Drawing_FontEdging Keels_Drawing_FontGetEdging(const Keels_Drawing_Font*);
 
 /**
- * @brief Destroys an <b>OH_Drawing_Font</b> object and reclaims the memory occupied by the object.
+ * @brief Destroys an <b>Keels_Drawing_Font</b> object and reclaims the memory occupied by the object.
  *
  * @syscap SystemCapability.Graphic.Graphic2D.NativeDrawing
- * @param OH_Drawing_Font Indicates the pointer to an <b>OH_Drawing_Font</b> object.
+ * @param Keels_Drawing_Font Indicates the pointer to an <b>Keels_Drawing_Font</b> object.
  * @since 11
  * @version 1.0
  */
-void OH_Drawing_FontDestroy(OH_Drawing_Font*);
+void Keels_Drawing_FontDestroy(Keels_Drawing_Font*);
 
 /**
- * @brief Defines a run, supplies storage for the metrics of an <b>OH_Drawing_Font</b>.
+ * @brief Defines a run, supplies storage for the metrics of an <b>Keels_Drawing_Font</b>.
  *
  * @since 12
  * @version 1.0
@@ -483,20 +483,20 @@ typedef struct {
     float strikeoutThickness;
     /** Distance from baseline to bottom of stroke, typically negative */
     float strikeoutPosition;
-} OH_Drawing_Font_Metrics;
+} Keels_Drawing_Font_Metrics;
 
 /**
  * @brief Obtains the metrics of a font.
  *
  * @syscap SystemCapability.Graphic.Graphic2D.NativeDrawing
- * @param OH_Drawing_Font Indicates the pointer to an <b>OH_Drawing_Font</b> object.
- * @param OH_Drawing_Font_Metrics Indicates the pointer to an <b>OH_Drawing_Font_Metrics</b> object.
+ * @param Keels_Drawing_Font Indicates the pointer to an <b>Keels_Drawing_Font</b> object.
+ * @param Keels_Drawing_Font_Metrics Indicates the pointer to an <b>Keels_Drawing_Font_Metrics</b> object.
  * @return Returns a float variable that recommended spacing between lines.
- * Returns -1 if OH_Drawing_Font or OH_Drawing_Font_Metrics is nullptr.
+ * Returns -1 if Keels_Drawing_Font or Keels_Drawing_Font_Metrics is nullptr.
  * @since 12
  * @version 1.0
  */
-float OH_Drawing_FontGetMetrics(OH_Drawing_Font*, OH_Drawing_Font_Metrics*);
+float Keels_Drawing_FontGetMetrics(Keels_Drawing_Font*, Keels_Drawing_Font_Metrics*);
 
 #ifdef __cplusplus
 }

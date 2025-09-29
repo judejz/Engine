@@ -24,47 +24,47 @@ using namespace Keels;
 using namespace Rosen;
 using namespace Drawing;
 
-static Brush* CastToBrush(OH_Drawing_Brush* cBrush)
+static Brush* CastToBrush(Keels_Drawing_Brush* cBrush)
 {
     return reinterpret_cast<Brush*>(cBrush);
 }
 
-static const Brush& CastToBrush(const OH_Drawing_Brush& cBrush)
+static const Brush& CastToBrush(const Keels_Drawing_Brush& cBrush)
 {
     return reinterpret_cast<const Brush&>(cBrush);
 }
 
-static ShaderEffect* CastToShaderEffect(OH_Drawing_ShaderEffect* cShaderEffect)
+static ShaderEffect* CastToShaderEffect(Keels_Drawing_ShaderEffect* cShaderEffect)
 {
     return reinterpret_cast<ShaderEffect*>(cShaderEffect);
 }
 
-static const Filter& CastToFilter(const OH_Drawing_Filter& cFilter)
+static const Filter& CastToFilter(const Keels_Drawing_Filter& cFilter)
 {
     return reinterpret_cast<const Filter&>(cFilter);
 }
 
-static const Filter* CastToFilter(const OH_Drawing_Filter* cFilter)
+static const Filter* CastToFilter(const Keels_Drawing_Filter* cFilter)
 {
     return reinterpret_cast<const Filter*>(cFilter);
 }
 
-OH_Drawing_Brush* OH_Drawing_BrushCreate()
+Keels_Drawing_Brush* Keels_Drawing_BrushCreate()
 {
-    return (OH_Drawing_Brush*)new Brush;
+    return (Keels_Drawing_Brush*)new Brush;
 }
 
-OH_Drawing_Brush* OH_Drawing_BrushCopy(OH_Drawing_Brush* cBrush)
+Keels_Drawing_Brush* Keels_Drawing_BrushCopy(Keels_Drawing_Brush* cBrush)
 {
     Brush* brush = CastToBrush(cBrush);
     if (brush == nullptr) {
-        g_drawingErrorCode = OH_DRAWING_ERROR_INVALID_PARAMETER;
+        g_drawingErrorCode = KEELS_DRAWING_ERROR_INVALID_PARAMETER;
         return nullptr;
     }
-    return (OH_Drawing_Brush*)new Brush(*brush);
+    return (Keels_Drawing_Brush*)new Brush(*brush);
 }
 
-void OH_Drawing_BrushDestroy(OH_Drawing_Brush* cBrush)
+void Keels_Drawing_BrushDestroy(Keels_Drawing_Brush* cBrush)
 {
     if (!cBrush) {
         return;
@@ -72,68 +72,68 @@ void OH_Drawing_BrushDestroy(OH_Drawing_Brush* cBrush)
     delete CastToBrush(cBrush);
 }
 
-bool OH_Drawing_BrushIsAntiAlias(const OH_Drawing_Brush* cBrush)
+bool Keels_Drawing_BrushIsAntiAlias(const Keels_Drawing_Brush* cBrush)
 {
     if (cBrush == nullptr) {
-        g_drawingErrorCode = OH_DRAWING_ERROR_INVALID_PARAMETER;
+        g_drawingErrorCode = KEELS_DRAWING_ERROR_INVALID_PARAMETER;
         return false;
     }
     return CastToBrush(*cBrush).IsAntiAlias();
 }
 
-void OH_Drawing_BrushSetAntiAlias(OH_Drawing_Brush* cBrush, bool aa)
+void Keels_Drawing_BrushSetAntiAlias(Keels_Drawing_Brush* cBrush, bool aa)
 {
     Brush* brush = CastToBrush(cBrush);
     if (brush == nullptr) {
-        g_drawingErrorCode = OH_DRAWING_ERROR_INVALID_PARAMETER;
+        g_drawingErrorCode = KEELS_DRAWING_ERROR_INVALID_PARAMETER;
         return;
     }
     brush->SetAntiAlias(aa);
 }
 
-uint32_t OH_Drawing_BrushGetColor(const OH_Drawing_Brush* cBrush)
+uint32_t Keels_Drawing_BrushGetColor(const Keels_Drawing_Brush* cBrush)
 {
     if (cBrush == nullptr) {
-        g_drawingErrorCode = OH_DRAWING_ERROR_INVALID_PARAMETER;
+        g_drawingErrorCode = KEELS_DRAWING_ERROR_INVALID_PARAMETER;
         return 0;
     }
     return CastToBrush(*cBrush).GetColor().CastToColorQuad();
 }
 
-void OH_Drawing_BrushSetColor(OH_Drawing_Brush* cBrush, uint32_t color)
+void Keels_Drawing_BrushSetColor(Keels_Drawing_Brush* cBrush, uint32_t color)
 {
     Brush* brush = CastToBrush(cBrush);
     if (brush == nullptr) {
-        g_drawingErrorCode = OH_DRAWING_ERROR_INVALID_PARAMETER;
+        g_drawingErrorCode = KEELS_DRAWING_ERROR_INVALID_PARAMETER;
         return;
     }
     brush->SetColor(color);
 }
 
-uint8_t OH_Drawing_BrushGetAlpha(const OH_Drawing_Brush* cBrush)
+uint8_t Keels_Drawing_BrushGetAlpha(const Keels_Drawing_Brush* cBrush)
 {
     if (cBrush == nullptr) {
-        g_drawingErrorCode = OH_DRAWING_ERROR_INVALID_PARAMETER;
+        g_drawingErrorCode = KEELS_DRAWING_ERROR_INVALID_PARAMETER;
         return 0;
     }
     return CastToBrush(*cBrush).GetAlpha();
 }
 
-void OH_Drawing_BrushSetAlpha(OH_Drawing_Brush* cBrush, uint8_t alpha)
+void Keels_Drawing_BrushSetAlpha(Keels_Drawing_Brush* cBrush, uint8_t alpha)
 {
     Brush* brush = CastToBrush(cBrush);
     if (brush == nullptr) {
-        g_drawingErrorCode = OH_DRAWING_ERROR_INVALID_PARAMETER;
+        g_drawingErrorCode = KEELS_DRAWING_ERROR_INVALID_PARAMETER;
         return;
     }
     brush->SetAlpha(alpha);
 }
 
-void OH_Drawing_BrushSetShaderEffect(OH_Drawing_Brush* cBrush, OH_Drawing_ShaderEffect* cShaderEffect)
+void Keels_Drawing_BrushSetShaderEffect(Keels_Drawing_Brush* cBrush, Keels_Drawing_ShaderEffect* cShaderEffect)
 {
     Brush* brush = CastToBrush(cBrush);
     if (brush == nullptr) {
-        g_drawingErrorCode = OH_DRAWING_ERROR_INVALID_PARAMETER;
+        g_drawingErrorCode = KEELS_DRAWING_ERROR_INVALID_PARAMETER;
         return;
     }
     if (cShaderEffect == nullptr) {
@@ -143,26 +143,26 @@ void OH_Drawing_BrushSetShaderEffect(OH_Drawing_Brush* cBrush, OH_Drawing_Shader
     brush->SetShaderEffect(std::shared_ptr<ShaderEffect> { CastToShaderEffect(cShaderEffect), [](auto p) {} });
 }
 
-void OH_Drawing_BrushSetShadowLayer(OH_Drawing_Brush* cBrush, OH_Drawing_ShadowLayer* cShadowLayer)
+void Keels_Drawing_BrushSetShadowLayer(Keels_Drawing_Brush* cBrush, Keels_Drawing_ShadowLayer* cShadowLayer)
 {
     Brush* brush = CastToBrush(cBrush);
     if (brush == nullptr) {
-        g_drawingErrorCode = OH_DRAWING_ERROR_INVALID_PARAMETER;
+        g_drawingErrorCode = KEELS_DRAWING_ERROR_INVALID_PARAMETER;
         return;
     }
     if (cShadowLayer == nullptr) {
         brush->SetLooper(nullptr);
         return;
     }
-    auto blurDrawLooperHandle = Helper::CastTo<OH_Drawing_ShadowLayer*, NativeHandle<BlurDrawLooper>*>(cShadowLayer);
+    auto blurDrawLooperHandle = Helper::CastTo<Keels_Drawing_ShadowLayer*, NativeHandle<BlurDrawLooper>*>(cShadowLayer);
     brush->SetLooper(blurDrawLooperHandle->value);
 }
 
-void OH_Drawing_BrushSetFilter(OH_Drawing_Brush* cBrush, OH_Drawing_Filter* cFilter)
+void Keels_Drawing_BrushSetFilter(Keels_Drawing_Brush* cBrush, Keels_Drawing_Filter* cFilter)
 {
     Brush* brush = CastToBrush(cBrush);
     if (brush == nullptr) {
-        g_drawingErrorCode = OH_DRAWING_ERROR_INVALID_PARAMETER;
+        g_drawingErrorCode = KEELS_DRAWING_ERROR_INVALID_PARAMETER;
         return;
     }
     if (cFilter == nullptr) {
@@ -173,40 +173,40 @@ void OH_Drawing_BrushSetFilter(OH_Drawing_Brush* cBrush, OH_Drawing_Filter* cFil
     brush->SetFilter(CastToFilter(*cFilter));
 }
 
-void OH_Drawing_BrushGetFilter(OH_Drawing_Brush* cBrush, OH_Drawing_Filter* cFilter)
+void Keels_Drawing_BrushGetFilter(Keels_Drawing_Brush* cBrush, Keels_Drawing_Filter* cFilter)
 {
     Brush* brush = CastToBrush(cBrush);
     if (brush == nullptr) {
-        g_drawingErrorCode = OH_DRAWING_ERROR_INVALID_PARAMETER;
+        g_drawingErrorCode = KEELS_DRAWING_ERROR_INVALID_PARAMETER;
         return;
     }
     Filter* filter = const_cast<Filter*>(CastToFilter(cFilter));
     if (filter == nullptr) {
-        g_drawingErrorCode = OH_DRAWING_ERROR_INVALID_PARAMETER;
+        g_drawingErrorCode = KEELS_DRAWING_ERROR_INVALID_PARAMETER;
         return;
     }
     *filter = brush->GetFilter();
 }
 
-void OH_Drawing_BrushSetBlendMode(OH_Drawing_Brush* cBrush, OH_Drawing_BlendMode cBlendMode)
+void Keels_Drawing_BrushSetBlendMode(Keels_Drawing_Brush* cBrush, Keels_Drawing_BlendMode cBlendMode)
 {
     Brush* brush = CastToBrush(cBrush);
     if (brush == nullptr) {
-        g_drawingErrorCode = OH_DRAWING_ERROR_INVALID_PARAMETER;
+        g_drawingErrorCode = KEELS_DRAWING_ERROR_INVALID_PARAMETER;
         return;
     }
-    if (cBlendMode < BLEND_MODE_CLEAR || cBlendMode > BLEND_MODE_LUMINOSITY) {
-        g_drawingErrorCode = OH_DRAWING_ERROR_PARAMETER_OUT_OF_RANGE;
+    if (cBlendMode < KEELS_BLEND_MODE_CLEAR || cBlendMode > KEELS_BLEND_MODE_LUMINOSITY) {
+        g_drawingErrorCode = KEELS_DRAWING_ERROR_PARAMETER_OUT_OF_RANGE;
         return;
     }
     brush->SetBlendMode(static_cast<BlendMode>(cBlendMode));
 }
 
-void OH_Drawing_BrushReset(OH_Drawing_Brush* cBrush)
+void Keels_Drawing_BrushReset(Keels_Drawing_Brush* cBrush)
 {
     Brush* brush = CastToBrush(cBrush);
     if (brush == nullptr) {
-        g_drawingErrorCode = OH_DRAWING_ERROR_INVALID_PARAMETER;
+        g_drawingErrorCode = KEELS_DRAWING_ERROR_INVALID_PARAMETER;
         return;
     }
     brush->Reset();

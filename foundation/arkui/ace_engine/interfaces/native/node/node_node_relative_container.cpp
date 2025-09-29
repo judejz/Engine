@@ -22,14 +22,14 @@
 extern "C" {
 #endif
 
-ArkUI_GuidelineOption* OH_ArkUI_GuidelineOption_Create(int32_t size)
+Keels_ArkUI_GuidelineOption* Keels_ArkUI_GuidelineOption_Create(int32_t size)
 {
-    ArkUI_GuidelineOption* guidelinePtr = new ArkUI_GuidelineOption;
+    Keels_ArkUI_GuidelineOption* guidelinePtr = new Keels_ArkUI_GuidelineOption;
     guidelinePtr->styles.resize(size);
     return guidelinePtr;
 }
 
-void OH_ArkUI_GuidelineOption_Dispose(ArkUI_GuidelineOption* guideline)
+void Keels_ArkUI_GuidelineOption_Dispose(Keels_ArkUI_GuidelineOption* guideline)
 {
     if (guideline == nullptr) {
         return;
@@ -37,7 +37,7 @@ void OH_ArkUI_GuidelineOption_Dispose(ArkUI_GuidelineOption* guideline)
     delete guideline;
 }
 
-void OH_ArkUI_GuidelineOption_SetId(ArkUI_GuidelineOption* guideline, const char* value, int32_t index)
+void Keels_ArkUI_GuidelineOption_SetId(Keels_ArkUI_GuidelineOption* guideline, const char* value, int32_t index)
 {
     if (guideline == nullptr || index < 0 || index >= static_cast<int32_t>(guideline->styles.size())) {
         return;
@@ -45,7 +45,7 @@ void OH_ArkUI_GuidelineOption_SetId(ArkUI_GuidelineOption* guideline, const char
     guideline->styles[index].id = value;
 }
 
-void OH_ArkUI_GuidelineOption_SetDirection(ArkUI_GuidelineOption* guideline, ArkUI_Axis value, int32_t index)
+void Keels_ArkUI_GuidelineOption_SetDirection(Keels_ArkUI_GuidelineOption* guideline, Keels_ArkUI_Axis value, int32_t index)
 {
     if (guideline == nullptr || index < 0 || index >= static_cast<int32_t>(guideline->styles.size())) {
         return;
@@ -53,7 +53,7 @@ void OH_ArkUI_GuidelineOption_SetDirection(ArkUI_GuidelineOption* guideline, Ark
     guideline->styles[index].direction = value;
 }
 
-void OH_ArkUI_GuidelineOption_SetPositionStart(ArkUI_GuidelineOption* guideline, float value, int32_t index)
+void Keels_ArkUI_GuidelineOption_SetPositionStart(Keels_ArkUI_GuidelineOption* guideline, float value, int32_t index)
 {
     if (guideline == nullptr || index < 0 || index >= static_cast<int32_t>(guideline->styles.size())) {
         return;
@@ -62,7 +62,7 @@ void OH_ArkUI_GuidelineOption_SetPositionStart(ArkUI_GuidelineOption* guideline,
     guideline->styles[index].start = value;
 }
 
-void OH_ArkUI_GuidelineOption_SetPositionEnd(ArkUI_GuidelineOption* guideline, float value, int32_t index)
+void Keels_ArkUI_GuidelineOption_SetPositionEnd(Keels_ArkUI_GuidelineOption* guideline, float value, int32_t index)
 {
     if (guideline == nullptr || index < 0 || index >= static_cast<int32_t>(guideline->styles.size())) {
         return;
@@ -71,7 +71,7 @@ void OH_ArkUI_GuidelineOption_SetPositionEnd(ArkUI_GuidelineOption* guideline, f
     guideline->styles[index].end = value;
 }
 
-const char* OH_ArkUI_GuidelineOption_GetId(ArkUI_GuidelineOption* guideline, int32_t index)
+const char* Keels_ArkUI_GuidelineOption_GetId(Keels_ArkUI_GuidelineOption* guideline, int32_t index)
 {
     if (guideline == nullptr || index < 0 || index >= static_cast<int32_t>(guideline->styles.size())) {
         return nullptr;
@@ -79,15 +79,15 @@ const char* OH_ArkUI_GuidelineOption_GetId(ArkUI_GuidelineOption* guideline, int
     return guideline->styles[index].id.c_str();
 }
 
-ArkUI_Axis OH_ArkUI_GuidelineOption_GetDirection(ArkUI_GuidelineOption* guideline, int32_t index)
+Keels_ArkUI_Axis Keels_ArkUI_GuidelineOption_GetDirection(Keels_ArkUI_GuidelineOption* guideline, int32_t index)
 {
     if (guideline == nullptr || index < 0 || index >= static_cast<int32_t>(guideline->styles.size())) {
-        return static_cast<ArkUI_Axis>(-1);
+        return static_cast<Keels_ArkUI_Axis>(-1);
     }
     return guideline->styles[index].direction;
 }
 
-float OH_ArkUI_GuidelineOption_GetPositionStart(ArkUI_GuidelineOption* guideline, int32_t index)
+float Keels_ArkUI_GuidelineOption_GetPositionStart(Keels_ArkUI_GuidelineOption* guideline, int32_t index)
 {
     if (guideline == nullptr || index < 0 || index >= static_cast<int32_t>(guideline->styles.size())) {
         return 0.0f;
@@ -95,7 +95,7 @@ float OH_ArkUI_GuidelineOption_GetPositionStart(ArkUI_GuidelineOption* guideline
     return guideline->styles[index].start;
 }
 
-float OH_ArkUI_GuidelineOption_GetPositionEnd(ArkUI_GuidelineOption* guideline, int32_t index)
+float Keels_ArkUI_GuidelineOption_GetPositionEnd(Keels_ArkUI_GuidelineOption* guideline, int32_t index)
 {
     if (guideline == nullptr || index < 0 || index >= static_cast<int32_t>(guideline->styles.size())) {
         return 0.0f;
@@ -103,9 +103,9 @@ float OH_ArkUI_GuidelineOption_GetPositionEnd(ArkUI_GuidelineOption* guideline, 
     return guideline->styles[index].end;
 }
 
-ArkUI_BarrierOption* OH_ArkUI_BarrierOption_Create(int32_t size)
+Keels_ArkUI_BarrierOption* Keels_ArkUI_BarrierOption_Create(int32_t size)
 {
-    ArkUI_BarrierOption* barrierStylePtr = new ArkUI_BarrierOption;
+    Keels_ArkUI_BarrierOption* barrierStylePtr = new Keels_ArkUI_BarrierOption;
     if (size < 0) {
         return barrierStylePtr;
     }
@@ -113,7 +113,7 @@ ArkUI_BarrierOption* OH_ArkUI_BarrierOption_Create(int32_t size)
     return barrierStylePtr;
 }
 
-void OH_ArkUI_BarrierOption_Dispose(ArkUI_BarrierOption* barrierStyle)
+void Keels_ArkUI_BarrierOption_Dispose(Keels_ArkUI_BarrierOption* barrierStyle)
 {
     if (barrierStyle == nullptr) {
         return;
@@ -121,7 +121,7 @@ void OH_ArkUI_BarrierOption_Dispose(ArkUI_BarrierOption* barrierStyle)
     delete barrierStyle;
 }
 
-void OH_ArkUI_BarrierOption_SetId(ArkUI_BarrierOption* barrierStyle, const char* value, int32_t index)
+void Keels_ArkUI_BarrierOption_SetId(Keels_ArkUI_BarrierOption* barrierStyle, const char* value, int32_t index)
 {
     if (barrierStyle == nullptr || index < 0 || index >= static_cast<int32_t>(barrierStyle->styles.size())) {
         return;
@@ -129,7 +129,7 @@ void OH_ArkUI_BarrierOption_SetId(ArkUI_BarrierOption* barrierStyle, const char*
     barrierStyle->styles[index].id = value;
 }
 
-void OH_ArkUI_BarrierOption_SetDirection(ArkUI_BarrierOption* barrierStyle, ArkUI_BarrierDirection value, int32_t index)
+void Keels_ArkUI_BarrierOption_SetDirection(Keels_ArkUI_BarrierOption* barrierStyle, Keels_ArkUI_BarrierDirection value, int32_t index)
 {
     if (barrierStyle == nullptr || index < 0 || index >= static_cast<int32_t>(barrierStyle->styles.size())) {
         return;
@@ -137,7 +137,7 @@ void OH_ArkUI_BarrierOption_SetDirection(ArkUI_BarrierOption* barrierStyle, ArkU
     barrierStyle->styles[index].direction = value;
 }
 
-void OH_ArkUI_BarrierOption_SetReferencedId(ArkUI_BarrierOption* barrierStyle, const char* value, int32_t index)
+void Keels_ArkUI_BarrierOption_SetReferencedId(Keels_ArkUI_BarrierOption* barrierStyle, const char* value, int32_t index)
 {
     if (barrierStyle == nullptr || index < 0 || index >= static_cast<int32_t>(barrierStyle->styles.size())) {
         return;
@@ -145,7 +145,7 @@ void OH_ArkUI_BarrierOption_SetReferencedId(ArkUI_BarrierOption* barrierStyle, c
     barrierStyle->styles[index].referencedId.push_back(value);
 }
 
-const char* OH_ArkUI_BarrierOption_GetId(ArkUI_BarrierOption* barrierStyle, int32_t index)
+const char* Keels_ArkUI_BarrierOption_GetId(Keels_ArkUI_BarrierOption* barrierStyle, int32_t index)
 {
     if (barrierStyle == nullptr || index < 0 || index >= static_cast<int32_t>(barrierStyle->styles.size())) {
         return nullptr;
@@ -153,16 +153,16 @@ const char* OH_ArkUI_BarrierOption_GetId(ArkUI_BarrierOption* barrierStyle, int3
     return barrierStyle->styles[index].id.c_str();
 }
 
-ArkUI_BarrierDirection OH_ArkUI_BarrierOption_GetDirection(ArkUI_BarrierOption* barrierStyle, int32_t index)
+Keels_ArkUI_BarrierDirection Keels_ArkUI_BarrierOption_GetDirection(Keels_ArkUI_BarrierOption* barrierStyle, int32_t index)
 {
     if (barrierStyle == nullptr || index < 0 || index >= static_cast<int32_t>(barrierStyle->styles.size())) {
-        return ARKUI_BARRIER_DIRECTION_TOP; // or any default value
+        return KEELS_ARKUI_BARRIER_DIRECTION_TOP; // or any default value
     }
     return barrierStyle->styles[index].direction;
 }
 
-const char* OH_ArkUI_BarrierOption_GetReferencedId(
-    ArkUI_BarrierOption* barrierStyle, int32_t index, int32_t referencedIndex)
+const char* Keels_ArkUI_BarrierOption_GetReferencedId(
+    Keels_ArkUI_BarrierOption* barrierStyle, int32_t index, int32_t referencedIndex)
 {
     if (barrierStyle == nullptr || index < 0 || index >= static_cast<int32_t>(barrierStyle->styles.size()) ||
         referencedIndex < 0 ||
@@ -172,7 +172,7 @@ const char* OH_ArkUI_BarrierOption_GetReferencedId(
     return barrierStyle->styles[index].referencedId[referencedIndex].c_str();
 }
 
-int32_t OH_ArkUI_BarrierOption_GetReferencedIdSize(ArkUI_BarrierOption* barrierStyle, int32_t index)
+int32_t Keels_ArkUI_BarrierOption_GetReferencedIdSize(Keels_ArkUI_BarrierOption* barrierStyle, int32_t index)
 {
     if (barrierStyle == nullptr || index < 0 || index >= static_cast<int32_t>(barrierStyle->styles.size())) {
         return 0;
@@ -180,21 +180,21 @@ int32_t OH_ArkUI_BarrierOption_GetReferencedIdSize(ArkUI_BarrierOption* barrierS
     return static_cast<int32_t>(barrierStyle->styles[index].referencedId.size());
 }
 
-ArkUI_AlignmentRuleOption* OH_ArkUI_AlignmentRuleOption_Create()
+Keels_ArkUI_AlignmentRuleOption* Keels_ArkUI_AlignmentRuleOption_Create()
 {
-    ArkUI_AlignmentRuleOption* option = new ArkUI_AlignmentRuleOption { .biasHorizontal = 0.5, .biasVertical = 0.5 };
+    Keels_ArkUI_AlignmentRuleOption* option = new Keels_ArkUI_AlignmentRuleOption { .biasHorizontal = 0.5, .biasVertical = 0.5 };
     return option;
 }
 
-void OH_ArkUI_AlignmentRuleOption_Dispose(ArkUI_AlignmentRuleOption* option)
+void Keels_ArkUI_AlignmentRuleOption_Dispose(Keels_ArkUI_AlignmentRuleOption* option)
 {
     if (option == nullptr) {
         return;
     }
     delete option;
 }
-void OH_ArkUI_AlignmentRuleOption_SetStart(
-    ArkUI_AlignmentRuleOption* option, const char* id, ArkUI_HorizontalAlignment alignment)
+void Keels_ArkUI_AlignmentRuleOption_SetStart(
+    Keels_ArkUI_AlignmentRuleOption* option, const char* id, Keels_ArkUI_HorizontalAlignment alignment)
 {
     if (option == nullptr) {
         return;
@@ -208,8 +208,8 @@ void OH_ArkUI_AlignmentRuleOption_SetStart(
     option->left.align = alignment;
 }
 
-void OH_ArkUI_AlignmentRuleOption_SetEnd(
-    ArkUI_AlignmentRuleOption* option, const char* id, ArkUI_HorizontalAlignment alignment)
+void Keels_ArkUI_AlignmentRuleOption_SetEnd(
+    Keels_ArkUI_AlignmentRuleOption* option, const char* id, Keels_ArkUI_HorizontalAlignment alignment)
 {
     if (option == nullptr) {
         return;
@@ -223,8 +223,8 @@ void OH_ArkUI_AlignmentRuleOption_SetEnd(
     option->right.align = alignment;
 }
 
-void OH_ArkUI_AlignmentRuleOption_SetCenterHorizontal(
-    ArkUI_AlignmentRuleOption* option, const char* id, ArkUI_HorizontalAlignment alignment)
+void Keels_ArkUI_AlignmentRuleOption_SetCenterHorizontal(
+    Keels_ArkUI_AlignmentRuleOption* option, const char* id, Keels_ArkUI_HorizontalAlignment alignment)
 {
     if (option == nullptr) {
         return;
@@ -238,8 +238,8 @@ void OH_ArkUI_AlignmentRuleOption_SetCenterHorizontal(
     option->middle.align = alignment;
 }
 
-void OH_ArkUI_AlignmentRuleOption_SetTop(
-    ArkUI_AlignmentRuleOption* option, const char* id, ArkUI_VerticalAlignment alignment)
+void Keels_ArkUI_AlignmentRuleOption_SetTop(
+    Keels_ArkUI_AlignmentRuleOption* option, const char* id, Keels_ArkUI_VerticalAlignment alignment)
 {
     if (option == nullptr) {
         return;
@@ -253,8 +253,8 @@ void OH_ArkUI_AlignmentRuleOption_SetTop(
     option->top.align = alignment;
 }
 
-void OH_ArkUI_AlignmentRuleOption_SetBottom(
-    ArkUI_AlignmentRuleOption* option, const char* id, ArkUI_VerticalAlignment alignment)
+void Keels_ArkUI_AlignmentRuleOption_SetBottom(
+    Keels_ArkUI_AlignmentRuleOption* option, const char* id, Keels_ArkUI_VerticalAlignment alignment)
 {
     if (option == nullptr) {
         return;
@@ -268,8 +268,8 @@ void OH_ArkUI_AlignmentRuleOption_SetBottom(
     option->bottom.align = alignment;
 }
 
-void OH_ArkUI_AlignmentRuleOption_SetCenterVertical(
-    ArkUI_AlignmentRuleOption* option, const char* id, ArkUI_VerticalAlignment alignment)
+void Keels_ArkUI_AlignmentRuleOption_SetCenterVertical(
+    Keels_ArkUI_AlignmentRuleOption* option, const char* id, Keels_ArkUI_VerticalAlignment alignment)
 {
     if (option == nullptr) {
         return;
@@ -283,7 +283,7 @@ void OH_ArkUI_AlignmentRuleOption_SetCenterVertical(
     option->center.align = alignment;
 }
 
-void OH_ArkUI_AlignmentRuleOption_SetBiasHorizontal(ArkUI_AlignmentRuleOption* option, float horizontal)
+void Keels_ArkUI_AlignmentRuleOption_SetBiasHorizontal(Keels_ArkUI_AlignmentRuleOption* option, float horizontal)
 {
     if (option == nullptr) {
         return;
@@ -291,7 +291,7 @@ void OH_ArkUI_AlignmentRuleOption_SetBiasHorizontal(ArkUI_AlignmentRuleOption* o
     option->biasHorizontal = horizontal;
 }
 
-void OH_ArkUI_AlignmentRuleOption_SetBiasVertical(ArkUI_AlignmentRuleOption* option, float vertical)
+void Keels_ArkUI_AlignmentRuleOption_SetBiasVertical(Keels_ArkUI_AlignmentRuleOption* option, float vertical)
 {
     if (option == nullptr) {
         return;
@@ -299,7 +299,7 @@ void OH_ArkUI_AlignmentRuleOption_SetBiasVertical(ArkUI_AlignmentRuleOption* opt
     option->biasVertical = vertical;
 }
 
-const char* OH_ArkUI_AlignmentRuleOption_GetStartId(ArkUI_AlignmentRuleOption* option)
+const char* Keels_ArkUI_AlignmentRuleOption_GetStartId(Keels_ArkUI_AlignmentRuleOption* option)
 {
     if (option == nullptr || !option->left.hasValue) {
         return nullptr;
@@ -307,15 +307,15 @@ const char* OH_ArkUI_AlignmentRuleOption_GetStartId(ArkUI_AlignmentRuleOption* o
     return option->left.anchor.c_str();
 }
 
-ArkUI_HorizontalAlignment OH_ArkUI_AlignmentRuleOption_GetStartAlignment(ArkUI_AlignmentRuleOption* option)
+Keels_ArkUI_HorizontalAlignment Keels_ArkUI_AlignmentRuleOption_GetStartAlignment(Keels_ArkUI_AlignmentRuleOption* option)
 {
     if (option == nullptr || !option->left.hasValue) {
-        return static_cast<ArkUI_HorizontalAlignment>(-1);
+        return static_cast<Keels_ArkUI_HorizontalAlignment>(-1);
     }
     return option->left.align;
 }
 
-const char* OH_ArkUI_AlignmentRuleOption_GetEndId(ArkUI_AlignmentRuleOption* option)
+const char* Keels_ArkUI_AlignmentRuleOption_GetEndId(Keels_ArkUI_AlignmentRuleOption* option)
 {
     if (option == nullptr || !option->right.hasValue) {
         return nullptr;
@@ -323,15 +323,15 @@ const char* OH_ArkUI_AlignmentRuleOption_GetEndId(ArkUI_AlignmentRuleOption* opt
     return option->right.anchor.c_str();
 }
 
-ArkUI_HorizontalAlignment OH_ArkUI_AlignmentRuleOption_GetEndAlignment(ArkUI_AlignmentRuleOption* option)
+Keels_ArkUI_HorizontalAlignment Keels_ArkUI_AlignmentRuleOption_GetEndAlignment(Keels_ArkUI_AlignmentRuleOption* option)
 {
     if (option == nullptr || !option->right.hasValue) {
-        return static_cast<ArkUI_HorizontalAlignment>(-1);
+        return static_cast<Keels_ArkUI_HorizontalAlignment>(-1);
     }
     return option->right.align;
 }
 
-const char* OH_ArkUI_AlignmentRuleOption_GetCenterIdHorizontal(ArkUI_AlignmentRuleOption* option)
+const char* Keels_ArkUI_AlignmentRuleOption_GetCenterIdHorizontal(Keels_ArkUI_AlignmentRuleOption* option)
 {
     if (option == nullptr || !option->middle.hasValue) {
         return nullptr;
@@ -339,15 +339,15 @@ const char* OH_ArkUI_AlignmentRuleOption_GetCenterIdHorizontal(ArkUI_AlignmentRu
     return option->middle.anchor.c_str();
 }
 
-ArkUI_HorizontalAlignment OH_ArkUI_AlignmentRuleOption_GetCenterAlignmentHorizontal(ArkUI_AlignmentRuleOption* option)
+Keels_ArkUI_HorizontalAlignment Keels_ArkUI_AlignmentRuleOption_GetCenterAlignmentHorizontal(Keels_ArkUI_AlignmentRuleOption* option)
 {
     if (option == nullptr || !option->middle.hasValue) {
-        return static_cast<ArkUI_HorizontalAlignment>(-1);
+        return static_cast<Keels_ArkUI_HorizontalAlignment>(-1);
     }
     return option->middle.align;
 }
 
-const char* OH_ArkUI_AlignmentRuleOption_GetTopId(ArkUI_AlignmentRuleOption* option)
+const char* Keels_ArkUI_AlignmentRuleOption_GetTopId(Keels_ArkUI_AlignmentRuleOption* option)
 {
     if (option == nullptr || !option->top.hasValue) {
         return nullptr;
@@ -355,14 +355,14 @@ const char* OH_ArkUI_AlignmentRuleOption_GetTopId(ArkUI_AlignmentRuleOption* opt
     return option->top.anchor.c_str();
 }
 
-ArkUI_VerticalAlignment OH_ArkUI_AlignmentRuleOption_GetTopAlignment(ArkUI_AlignmentRuleOption* option)
+Keels_ArkUI_VerticalAlignment Keels_ArkUI_AlignmentRuleOption_GetTopAlignment(Keels_ArkUI_AlignmentRuleOption* option)
 {
     if (option == nullptr || !option->top.hasValue) {
-        return static_cast<ArkUI_VerticalAlignment>(-1);
+        return static_cast<Keels_ArkUI_VerticalAlignment>(-1);
     }
     return option->top.align;
 }
-const char* OH_ArkUI_AlignmentRuleOption_GetBottomId(ArkUI_AlignmentRuleOption* option)
+const char* Keels_ArkUI_AlignmentRuleOption_GetBottomId(Keels_ArkUI_AlignmentRuleOption* option)
 {
     if (option == nullptr || !option->bottom.hasValue) {
         return nullptr;
@@ -370,15 +370,15 @@ const char* OH_ArkUI_AlignmentRuleOption_GetBottomId(ArkUI_AlignmentRuleOption* 
     return option->bottom.anchor.c_str();
 }
 
-ArkUI_VerticalAlignment OH_ArkUI_AlignmentRuleOption_GetBottomAlignment(ArkUI_AlignmentRuleOption* option)
+Keels_ArkUI_VerticalAlignment Keels_ArkUI_AlignmentRuleOption_GetBottomAlignment(Keels_ArkUI_AlignmentRuleOption* option)
 {
     if (option == nullptr || !option->bottom.hasValue) {
-        return static_cast<ArkUI_VerticalAlignment>(-1);
+        return static_cast<Keels_ArkUI_VerticalAlignment>(-1);
     }
     return option->bottom.align;
 }
 
-const char* OH_ArkUI_AlignmentRuleOption_GetCenterIdVertical(ArkUI_AlignmentRuleOption* option)
+const char* Keels_ArkUI_AlignmentRuleOption_GetCenterIdVertical(Keels_ArkUI_AlignmentRuleOption* option)
 {
     if (option == nullptr || !option->center.hasValue) {
         return nullptr;
@@ -386,15 +386,15 @@ const char* OH_ArkUI_AlignmentRuleOption_GetCenterIdVertical(ArkUI_AlignmentRule
     return option->center.anchor.c_str();
 }
 
-ArkUI_VerticalAlignment OH_ArkUI_AlignmentRuleOption_GetCenterAlignmentVertical(ArkUI_AlignmentRuleOption* option)
+Keels_ArkUI_VerticalAlignment Keels_ArkUI_AlignmentRuleOption_GetCenterAlignmentVertical(Keels_ArkUI_AlignmentRuleOption* option)
 {
     if (option == nullptr || !option->center.hasValue) {
-        return static_cast<ArkUI_VerticalAlignment>(-1);
+        return static_cast<Keels_ArkUI_VerticalAlignment>(-1);
     }
     return option->center.align;
 }
 
-float OH_ArkUI_AlignmentRuleOption_GetBiasHorizontal(ArkUI_AlignmentRuleOption* option)
+float Keels_ArkUI_AlignmentRuleOption_GetBiasHorizontal(Keels_ArkUI_AlignmentRuleOption* option)
 {
     if (option == nullptr) {
         return -1.0f;
@@ -402,7 +402,7 @@ float OH_ArkUI_AlignmentRuleOption_GetBiasHorizontal(ArkUI_AlignmentRuleOption* 
     return option->biasHorizontal;
 }
 
-float OH_ArkUI_AlignmentRuleOption_GetBiasVertical(ArkUI_AlignmentRuleOption* option)
+float Keels_ArkUI_AlignmentRuleOption_GetBiasVertical(Keels_ArkUI_AlignmentRuleOption* option)
 {
     if (option == nullptr) {
         return -1.0f;

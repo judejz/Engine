@@ -96,8 +96,8 @@ public:
     static void ClearOnClick(UINode* uiNode);
 #ifdef USE_GRAPHIC_TEXT_GINE
     // impl in render/adapter/span_model_adapter.cpp
-    static RefPtr<SpanItem> CreateSpanItem(ArkUI_SpanItem* item);
-    static ParagraphStyle CreateParagraphStyle(ArkUI_StyledString* styledString);
+    static RefPtr<SpanItem> CreateSpanItem(Keels_ArkUI_SpanItem* item);
+    static ParagraphStyle CreateParagraphStyle(Keels_ArkUI_StyledString* styledString);
 #endif
 };
 } // namespace Keels::Ace::NG

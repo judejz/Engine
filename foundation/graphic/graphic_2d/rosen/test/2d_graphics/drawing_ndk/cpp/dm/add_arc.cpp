@@ -55,38 +55,38 @@ AddArcMeas::AddArcMeas()
 
 AddArcMeas::~AddArcMeas() {}
 
-void AddArcMeas::OnTestFunction(OH_Drawing_Canvas* canvas)
+void AddArcMeas::OnTestFunction(Keels_Drawing_Canvas* canvas)
 {
-    OH_Drawing_CanvasTranslate(canvas, R + 20, R + 20); // 20距离
-    OH_Drawing_Pen* pen = OH_Drawing_PenCreate();
-    OH_Drawing_PenSetAntiAlias(pen, true);
+    Keels_Drawing_CanvasTranslate(canvas, R + 20, R + 20); // 20距离
+    Keels_Drawing_Pen* pen = Keels_Drawing_PenCreate();
+    Keels_Drawing_PenSetAntiAlias(pen, true);
 
-    OH_Drawing_Pen* measPen = OH_Drawing_PenCreate();
-    OH_Drawing_PenSetAntiAlias(measPen, true);
-    OH_Drawing_PenSetColor(measPen, 0xFFFF0000);
+    Keels_Drawing_Pen* measPen = Keels_Drawing_PenCreate();
+    Keels_Drawing_PenSetAntiAlias(measPen, true);
+    Keels_Drawing_PenSetColor(measPen, 0xFFFF0000);
 
-    OH_Drawing_Rect* oval = OH_Drawing_RectCreate(-R, -R, R, R);
-    OH_Drawing_CanvasAttachPen(canvas, pen);
-    OH_Drawing_CanvasDrawOval(canvas, oval);
-    OH_Drawing_CanvasDetachPen(canvas);
+    Keels_Drawing_Rect* oval = Keels_Drawing_RectCreate(-R, -R, R, R);
+    Keels_Drawing_CanvasAttachPen(canvas, pen);
+    Keels_Drawing_CanvasDrawOval(canvas, oval);
+    Keels_Drawing_CanvasDetachPen(canvas);
 
     for (float deg = 0; deg < 360; deg += 10) { // 360,10 cout
         const float rad = (deg) * (FLOAT_PI / 180);
         float rx = cosf(rad) * R;
         float ry = sinf(rad) * R;
-        OH_Drawing_CanvasAttachPen(canvas, pen);
-        OH_Drawing_CanvasDrawLine(canvas, 0, 0, rx, ry);
-        OH_Drawing_CanvasDetachPen(canvas);
+        Keels_Drawing_CanvasAttachPen(canvas, pen);
+        Keels_Drawing_CanvasDrawLine(canvas, 0, 0, rx, ry);
+        Keels_Drawing_CanvasDetachPen(canvas);
 
         if (deg != 0) {
-            OH_Drawing_CanvasAttachPen(canvas, measPen);
-            OH_Drawing_CanvasDrawLine(canvas, 0, 0, rx, ry);
-            OH_Drawing_CanvasDetachPen(canvas);
+            Keels_Drawing_CanvasAttachPen(canvas, measPen);
+            Keels_Drawing_CanvasDrawLine(canvas, 0, 0, rx, ry);
+            Keels_Drawing_CanvasDetachPen(canvas);
         }
     }
-    OH_Drawing_PenDestroy(pen);
-    OH_Drawing_PenDestroy(measPen);
-    OH_Drawing_RectDestroy(oval);
+    Keels_Drawing_PenDestroy(pen);
+    Keels_Drawing_PenDestroy(measPen);
+    Keels_Drawing_RectDestroy(oval);
     pen = nullptr;
     measPen = nullptr;
 }
@@ -100,38 +100,38 @@ AddArc::AddArc()
 
 AddArc::~AddArc() {}
 
-void AddArc::OnTestFunction(OH_Drawing_Canvas* canvas)
+void AddArc::OnTestFunction(Keels_Drawing_Canvas* canvas)
 {
-    OH_Drawing_CanvasTranslate(canvas, 20, 20); // 20距离
+    Keels_Drawing_CanvasTranslate(canvas, 20, 20); // 20距离
     RECT rc = { 0, 0, 1000, 1000 };
 
-    OH_Drawing_Pen* pen = OH_Drawing_PenCreate();
-    OH_Drawing_PenSetAntiAlias(pen, true);
-    OH_Drawing_PenSetWidth(pen, 15); // 15宽度
+    Keels_Drawing_Pen* pen = Keels_Drawing_PenCreate();
+    Keels_Drawing_PenSetAntiAlias(pen, true);
+    Keels_Drawing_PenSetWidth(pen, 15); // 15宽度
 
-    const float inset = OH_Drawing_PenGetWidth(pen) + 4; // 4 cout
+    const float inset = Keels_Drawing_PenGetWidth(pen) + 4; // 4 cout
     const float sweepAngle = 345;
     TestRend rand;
     float sign = 1;
 
-    while (rc.w > OH_Drawing_PenGetWidth(pen) * 3) {                            // 3 cout
-        OH_Drawing_PenSetColor(pen, color_to_565(rand.nextU() | (0xFF << 24))); // 24颜色偏移
-        OH_Drawing_CanvasAttachPen(canvas, pen);
+    while (rc.w > Keels_Drawing_PenGetWidth(pen) * 3) {                            // 3 cout
+        Keels_Drawing_PenSetColor(pen, color_to_565(rand.nextU() | (0xFF << 24))); // 24颜色偏移
+        Keels_Drawing_CanvasAttachPen(canvas, pen);
         float startAngle = rand.nextUScalar1() * 360;
 
         float speed = sqrtf(16 / rc.w) * 0.5f;
         OnAnimate();
         startAngle += fRotate * 360 * speed * sign; // 360 cout
-        OH_Drawing_Path* path = OH_Drawing_PathCreate();
-        OH_Drawing_Rect* r = OH_Drawing_RectCreate(rc.x, rc.y, rc.x + rc.w, rc.y + rc.h);
-        OH_Drawing_PathAddArc(path, r, startAngle, sweepAngle);
-        OH_Drawing_CanvasDrawPath(canvas, path);
+        Keels_Drawing_Path* path = Keels_Drawing_PathCreate();
+        Keels_Drawing_Rect* r = Keels_Drawing_RectCreate(rc.x, rc.y, rc.x + rc.w, rc.y + rc.h);
+        Keels_Drawing_PathAddArc(path, r, startAngle, sweepAngle);
+        Keels_Drawing_CanvasDrawPath(canvas, path);
         rc.Inset(inset, inset);
         sign = -sign;
-        OH_Drawing_RectDestroy(r);
-        OH_Drawing_PathDestroy(path);
+        Keels_Drawing_RectDestroy(r);
+        Keels_Drawing_PathDestroy(path);
     }
-    OH_Drawing_PenDestroy(pen);
+    Keels_Drawing_PenDestroy(pen);
     pen = nullptr;
 }
 

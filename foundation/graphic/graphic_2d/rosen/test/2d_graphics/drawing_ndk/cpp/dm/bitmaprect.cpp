@@ -31,18 +31,18 @@ enum {
     K_H = 480,
 };
 
-OH_Drawing_Bitmap* make_big_bitmap()
+Keels_Drawing_Bitmap* make_big_bitmap()
 {
     int gXSize = 4096;
     int gYSize = 4096;
     int gBorderWidth = 10;
 
-    OH_Drawing_Bitmap* bm = OH_Drawing_BitmapCreate();
-    OH_Drawing_BitmapFormat format = { OH_Drawing_ColorFormat::COLOR_FORMAT_RGBA_8888,
-        OH_Drawing_AlphaFormat::ALPHA_FORMAT_OPAQUE };
-    OH_Drawing_BitmapBuild(bm, gXSize, gXSize, &format);
+    Keels_Drawing_Bitmap* bm = Keels_Drawing_BitmapCreate();
+    Keels_Drawing_BitmapFormat format = { Keels_Drawing_ColorFormat::KEELS_COLOR_FORMAT_RGBA_8888,
+        Keels_Drawing_AlphaFormat::KEELS_ALPHA_FORMAT_OPAQUE };
+    Keels_Drawing_BitmapBuild(bm, gXSize, gXSize, &format);
 
-    void* pixel = OH_Drawing_BitmapGetPixels(bm);
+    void* pixel = Keels_Drawing_BitmapGetPixels(bm);
     uint32_t* ptr = (uint32_t*)pixel;
 
     for (int y = 0; y < gYSize; ++y) {
@@ -72,11 +72,11 @@ DrawBitmapRect4::DrawBitmapRect4(bool useIRect) : fUseIRect(useIRect)
 
 DrawBitmapRect4::~DrawBitmapRect4() {}
 
-void DrawBitmapRect4::OnTestFunction(OH_Drawing_Canvas* canvas)
+void DrawBitmapRect4::OnTestFunction(Keels_Drawing_Canvas* canvas)
 {
-    OH_Drawing_CanvasClear(canvas, 0xFF444444);
-    OH_Drawing_Brush* brush = OH_Drawing_BrushCreate();
-    OH_Drawing_BrushSetBlendMode(brush, OH_Drawing_BlendMode::BLEND_MODE_XOR);
+    Keels_Drawing_CanvasClear(canvas, 0xFF444444);
+    Keels_Drawing_Brush* brush = Keels_Drawing_BrushCreate();
+    Keels_Drawing_BrushSetBlendMode(brush, Keels_Drawing_BlendMode::KEELS_BLEND_MODE_XOR);
 
     DrawRect srcR1 = { 0.0f, 0.0f, 4096.0f, 2040.0f };
     DrawRect dstR1 = { 10.1f, 10.1f, 629.9f, 400.9f };
@@ -84,17 +84,17 @@ void DrawBitmapRect4::OnTestFunction(OH_Drawing_Canvas* canvas)
     DrawRect srcR2 = { 4085.0f, 10.0f, 4087.0f, 12.0f };
     DrawRect dstR2 = { 10, 410, 30, 430 };
 
-    OH_Drawing_SamplingOptions* option = OH_Drawing_SamplingOptionsCreate(
-        OH_Drawing_FilterMode::FILTER_MODE_NEAREST, OH_Drawing_MipmapMode::MIPMAP_MODE_NONE);
-    OH_Drawing_CanvasAttachBrush(canvas, brush);
+    Keels_Drawing_SamplingOptions* option = Keels_Drawing_SamplingOptionsCreate(
+        Keels_Drawing_FilterMode::KEELS_FILTER_MODE_NEAREST, Keels_Drawing_MipmapMode::KEELS_MIPMAP_MODE_NONE);
+    Keels_Drawing_CanvasAttachBrush(canvas, brush);
     if (!fUseIRect) {
-        OH_Drawing_CanvasDrawBitmapRect(canvas, fBigBitmap, DrawCreateRect(srcR1), DrawCreateRect(dstR1), option);
-        OH_Drawing_CanvasDrawBitmapRect(canvas, fBigBitmap, DrawCreateRect(srcR2), DrawCreateRect(dstR2), option);
+        Keels_Drawing_CanvasDrawBitmapRect(canvas, fBigBitmap, DrawCreateRect(srcR1), DrawCreateRect(dstR1), option);
+        Keels_Drawing_CanvasDrawBitmapRect(canvas, fBigBitmap, DrawCreateRect(srcR2), DrawCreateRect(dstR2), option);
     } else {
         DRAWING_LOGI("OnTestFunction  DrawBitmapRect4 Rect::roundOut接口缺失");
     }
-    OH_Drawing_CanvasDetachBrush(canvas);
-    OH_Drawing_BrushDestroy(brush);
-    OH_Drawing_BitmapDestroy(fBigBitmap);
-    OH_Drawing_SamplingOptionsDestroy(option);
+    Keels_Drawing_CanvasDetachBrush(canvas);
+    Keels_Drawing_BrushDestroy(brush);
+    Keels_Drawing_BitmapDestroy(fBigBitmap);
+    Keels_Drawing_SamplingOptionsDestroy(option);
 }
