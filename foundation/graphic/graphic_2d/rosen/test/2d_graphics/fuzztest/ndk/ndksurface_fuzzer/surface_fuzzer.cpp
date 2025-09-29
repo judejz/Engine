@@ -38,8 +38,8 @@ void SurfaceFuzzTest000(const uint8_t* data, size_t size)
     g_pos = 0;
 
     // Due to conflicts between libfuzzer and dlclose, effective use cases cannot be provided.
-    OH_Drawing_SurfaceGetCanvas(nullptr);
-    OH_Drawing_SurfaceDestroy(nullptr);
+    Keels_Drawing_SurfaceGetCanvas(nullptr);
+    Keels_Drawing_SurfaceDestroy(nullptr);
 
     return;
 }

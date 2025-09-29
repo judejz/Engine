@@ -33,7 +33,7 @@ public:
 protected:
     int rectWidth_ = 0;
     int rectHeight_ = 0;
-    void OnTestPerformance(OH_Drawing_Canvas* canvas) override;
+    void OnTestPerformance(Keels_Drawing_Canvas* canvas) override;
 };
 
 class ColorFilterCreateCompose : public TestBase {
@@ -47,7 +47,7 @@ public:
 protected:
     int rectWidth_ = 0;
     int rectHeight_ = 0;
-    void OnTestPerformance(OH_Drawing_Canvas* canvas) override;
+    void OnTestPerformance(Keels_Drawing_Canvas* canvas) override;
 };
 
 class ColorFilterCreateMatrix : public TestBase {
@@ -61,7 +61,7 @@ public:
 protected:
     int rectWidth_ = 0;
     int rectHeight_ = 0;
-    void OnTestPerformance(OH_Drawing_Canvas* canvas) override;
+    void OnTestPerformance(Keels_Drawing_Canvas* canvas) override;
 };
 
 class ColorFilterCreateLinearToSrgbGamma : public TestBase {
@@ -75,7 +75,7 @@ public:
 protected:
     int rectWidth_ = 0;
     int rectHeight_ = 0;
-    void OnTestPerformance(OH_Drawing_Canvas* canvas) override;
+    void OnTestPerformance(Keels_Drawing_Canvas* canvas) override;
 };
 
 class ColorFilterCreateSrgbGammaToLinear : public TestBase {
@@ -89,7 +89,7 @@ public:
 protected:
     int rectWidth_ = 0;
     int rectHeight_ = 0;
-    void OnTestPerformance(OH_Drawing_Canvas* canvas) override;
+    void OnTestPerformance(Keels_Drawing_Canvas* canvas) override;
 };
 
 class ColorFilterCreateLuma : public TestBase {
@@ -103,7 +103,7 @@ public:
 protected:
     int rectWidth_ = 0;
     int rectHeight_ = 0;
-    void OnTestPerformance(OH_Drawing_Canvas* canvas) override;
+    void OnTestPerformance(Keels_Drawing_Canvas* canvas) override;
 };
 
 class ColorSpaceCreateSrgb : public TestBase {
@@ -117,7 +117,7 @@ public:
 protected:
     int rectWidth_ = 0;
     int rectHeight_ = 0;
-    void OnTestPerformance(OH_Drawing_Canvas* canvas) override;
+    void OnTestPerformance(Keels_Drawing_Canvas* canvas) override;
 };
 
 class ColorSpaceCreateSrgbLinear : public TestBase {
@@ -131,6 +131,6 @@ public:
 protected:
     int rectWidth_ = 0;
     int rectHeight_ = 0;
-    void OnTestPerformance(OH_Drawing_Canvas* canvas) override;
+    void OnTestPerformance(Keels_Drawing_Canvas* canvas) override;
 };
 #endif // INTERFACE_COLOR_TEST_H

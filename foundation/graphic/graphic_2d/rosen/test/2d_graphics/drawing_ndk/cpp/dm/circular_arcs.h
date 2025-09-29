@@ -26,10 +26,10 @@ public:
     ~CircularArcStrokeMatrix() override {};
 
 protected:
-    void OnTestFunction(OH_Drawing_Canvas* canvas) override;
+    void OnTestFunction(Keels_Drawing_Canvas* canvas) override;
 
 private:
-    std::vector<OH_Drawing_Matrix*> CreateMatrices(float coordinate);
-    void ApplyRotations(std::vector<OH_Drawing_Matrix*>& matrices, int baseMatrixCnt, float coordinate);
+    std::vector<Keels_Drawing_Matrix*> CreateMatrices(float coordinate);
+    void ApplyRotations(std::vector<Keels_Drawing_Matrix*>& matrices, int baseMatrixCnt, float coordinate);
 };
 #endif // CIRCULAR_ARCS_H

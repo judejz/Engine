@@ -31,7 +31,7 @@ struct ArkUIWaterFlowSection {
     void* userData;
 };
 
-struct ArkUI_WaterFlowSectionOption {
+struct Keels_ArkUI_WaterFlowSectionOption {
     std::vector<ArkUIWaterFlowSection> sections;
 };
 

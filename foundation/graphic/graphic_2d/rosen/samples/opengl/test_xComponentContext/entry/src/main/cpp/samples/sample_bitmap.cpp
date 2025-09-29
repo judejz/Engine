@@ -59,18 +59,18 @@ void SampleBitMap::Create() // 创建bitmap 和 canvas 并把它们关联
 {
     uint32_t width = static_cast<uint32_t>(bufferHandle_->stride / 4);
     // 创建一个bitmap对象
-    cBitmap_ = OH_Drawing_BitmapCreate();
+    cBitmap_ = Keels_Drawing_BitmapCreate();
     // 定义bitmap的像素格式
-    OH_Drawing_BitmapFormat cFormat { COLOR_FORMAT_RGBA_8888, ALPHA_FORMAT_OPAQUE };
+    Keels_Drawing_BitmapFormat cFormat { KEELS_COLOR_FORMAT_RGBA_8888, KEELS_ALPHA_FORMAT_OPAQUE };
     // 构造对应格式的bitmap
-    OH_Drawing_BitmapBuild(cBitmap_, width, height_, &cFormat);
+    Keels_Drawing_BitmapBuild(cBitmap_, width, height_, &cFormat);
 
     // 创建一个canvas对象
-    cCanvas_ = OH_Drawing_CanvasCreate();
+    cCanvas_ = Keels_Drawing_CanvasCreate();
     // 将画布与bitmap绑定，画布画的内容会输出到绑定的bitmap内存中
-    OH_Drawing_CanvasBind(cCanvas_, cBitmap_);
+    Keels_Drawing_CanvasBind(cCanvas_, cBitmap_);
     // 使用白色清除画布内容
-    OH_Drawing_CanvasClear(cCanvas_, OH_Drawing_ColorSetArgb(0xFF, 0xCD, 0xCD, 0x0));
+    Keels_Drawing_CanvasClear(cCanvas_, Keels_Drawing_ColorSetArgb(0xFF, 0xCD, 0xCD, 0x0));
 }
 
 void SampleBitMap::ConstructPath()
@@ -104,23 +104,23 @@ void SampleBitMap::ConstructPath()
     float x12 = width_ / blockSize * x2Offset;
     float y12 = height_ / blockSize * x2Offset;
 
-    cPath_ = OH_Drawing_PathCreate();
+    cPath_ = Keels_Drawing_PathCreate();
     // 指定path的起始位置
-    OH_Drawing_PathMoveTo(cPath_, x1, y1);
+    Keels_Drawing_PathMoveTo(cPath_, x1, y1);
     // 用直线连接到目标点
-    OH_Drawing_PathLineTo(cPath_, x2, y2);
-    OH_Drawing_PathLineTo(cPath_, x3, y3);
-    OH_Drawing_PathLineTo(cPath_, x4, y4);
-    OH_Drawing_PathLineTo(cPath_, x5, y5);
-    OH_Drawing_PathLineTo(cPath_, x6, y6);
-    OH_Drawing_PathLineTo(cPath_, x7, y7);
-    OH_Drawing_PathLineTo(cPath_, x8, y8);
-    OH_Drawing_PathLineTo(cPath_, x9, y9);
-    OH_Drawing_PathLineTo(cPath_, x10, y10);
-    OH_Drawing_PathLineTo(cPath_, x11, y11);
-    OH_Drawing_PathLineTo(cPath_, x12, y12);
+    Keels_Drawing_PathLineTo(cPath_, x2, y2);
+    Keels_Drawing_PathLineTo(cPath_, x3, y3);
+    Keels_Drawing_PathLineTo(cPath_, x4, y4);
+    Keels_Drawing_PathLineTo(cPath_, x5, y5);
+    Keels_Drawing_PathLineTo(cPath_, x6, y6);
+    Keels_Drawing_PathLineTo(cPath_, x7, y7);
+    Keels_Drawing_PathLineTo(cPath_, x8, y8);
+    Keels_Drawing_PathLineTo(cPath_, x9, y9);
+    Keels_Drawing_PathLineTo(cPath_, x10, y10);
+    Keels_Drawing_PathLineTo(cPath_, x11, y11);
+    Keels_Drawing_PathLineTo(cPath_, x12, y12);
     // 闭合形状，path绘制完毕
-    OH_Drawing_PathClose(cPath_);
+    Keels_Drawing_PathClose(cPath_);
 }
 
 // 设置画笔的宽度和颜色
@@ -128,26 +128,26 @@ void SampleBitMap::SetPenAndBrush()
 {
     constexpr float penWidth = 40.0f; // pen width 40.0
 
-    cPen_ = OH_Drawing_PenCreate(); // 创建一个画笔Pen对象，Pen对象用于形状的边框线绘制
-    OH_Drawing_PenSetAntiAlias(cPen_, true);
-    OH_Drawing_PenSetColor(cPen_, OH_Drawing_ColorSetArgb(0xFF, 0x0, 0x0, 0xCD));
-    OH_Drawing_PenSetWidth(cPen_, penWidth);
-    OH_Drawing_PenSetJoin(cPen_, LINE_ROUND_JOIN);
+    cPen_ = Keels_Drawing_PenCreate(); // 创建一个画笔Pen对象，Pen对象用于形状的边框线绘制
+    Keels_Drawing_PenSetAntiAlias(cPen_, true);
+    Keels_Drawing_PenSetColor(cPen_, Keels_Drawing_ColorSetArgb(0xFF, 0x0, 0x0, 0xCD));
+    Keels_Drawing_PenSetWidth(cPen_, penWidth);
+    Keels_Drawing_PenSetJoin(cPen_, KEELS_LINE_ROUND_JOIN);
 
     // 将Pen画笔设置到canvas中
-    OH_Drawing_CanvasAttachPen(cCanvas_, cPen_);
+    Keels_Drawing_CanvasAttachPen(cCanvas_, cPen_);
 }
 
 void SampleBitMap::DrawPath()
 {
     // 在画布上画path的形状，边框样式为pen设置，颜色填充为Brush设置
-    OH_Drawing_CanvasDrawPath(cCanvas_, cPath_);
+    Keels_Drawing_CanvasDrawPath(cCanvas_, cPath_);
 }
 
 void SampleBitMap::DisPlay()
 {
     // 画完后获取像素地址，地址指向的内存包含画布画的像素数据
-    void* bitmapAddr = OH_Drawing_BitmapGetPixels(cBitmap_);
+    void* bitmapAddr = Keels_Drawing_BitmapGetPixels(cBitmap_);
     uint32_t* value = static_cast<uint32_t*>(bitmapAddr);
 
     uint32_t* pixel = static_cast<uint32_t*>(mappedAddr_); // 使用mmap获取到的地址来访问内存
@@ -177,15 +177,15 @@ void SampleBitMap::DisPlay()
 void SampleBitMap::Destroy()
 {
     // 销毁创建的对象
-    OH_Drawing_PenDestroy(cPen_);
+    Keels_Drawing_PenDestroy(cPen_);
     cPen_ = nullptr;
-    OH_Drawing_PathDestroy(cPath_);
+    Keels_Drawing_PathDestroy(cPath_);
     cPath_ = nullptr;
     // 销毁canvas对象
-    OH_Drawing_CanvasDestroy(cCanvas_);
+    Keels_Drawing_CanvasDestroy(cCanvas_);
     cCanvas_ = nullptr;
     // 销毁bitmap对象
-    OH_Drawing_BitmapDestroy(cBitmap_);
+    Keels_Drawing_BitmapDestroy(cBitmap_);
 }
 
 napi_value SampleBitMap::NapiDrawPattern(napi_env env, napi_callback_info info)
@@ -247,15 +247,15 @@ void SampleBitMap::Export(napi_env env, napi_value exports) // 定义并导出�
 SampleBitMap::~SampleBitMap()
 {
     // 销毁创建的对象
-    OH_Drawing_PenDestroy(cPen_);
+    Keels_Drawing_PenDestroy(cPen_);
     cPen_ = nullptr;
-    OH_Drawing_PathDestroy(cPath_);
+    Keels_Drawing_PathDestroy(cPath_);
     cPath_ = nullptr;
     // 销毁canvas对象
-    OH_Drawing_CanvasDestroy(cCanvas_);
+    Keels_Drawing_CanvasDestroy(cCanvas_);
     cCanvas_ = nullptr;
     // 销毁bitmap对象
-    OH_Drawing_BitmapDestroy(cBitmap_);
+    Keels_Drawing_BitmapDestroy(cBitmap_);
     cBitmap_ = nullptr;
 
     buffer_ = nullptr;

@@ -32,7 +32,7 @@ public:
     ~StrokeRectShader() override {};
 
 protected:
-    void OnTestFunction(OH_Drawing_Canvas* canvas) override;
+    void OnTestFunction(Keels_Drawing_Canvas* canvas) override;
 };
 
 #endif // STROKE_RECT_SHADER

@@ -275,7 +275,7 @@ HWTEST_F(ImagSourceNdk2Test, OH_ImageSourceNative_CreatePixelmap, TestSize.Level
     GTEST_LOG_(INFO) << "ImagSourceNdk2Test: OH_ImageSourceNative_CreatePixelmap start";
     OH_ImageSourceNative* imageSource = nullptr;
     OH_DecodingOptions* ops = nullptr;
-    OH_PixelmapNative* resPixMap = nullptr;
+    Keels_PixelmapNative* resPixMap = nullptr;
     Image_ErrorCode ret = OH_ImageSourceNative_CreatePixelmap(imageSource, ops, &resPixMap);
     ASSERT_EQ(ret, IMAGE_BAD_PARAMETER);
     GTEST_LOG_(INFO) << "ImagSourceNdk2Test: OH_ImageSourceNative_CreatePixelmap end";
@@ -291,7 +291,7 @@ HWTEST_F(ImagSourceNdk2Test, OH_ImageSourceNative_CreatePixelmapList, TestSize.L
     GTEST_LOG_(INFO) << "ImagSourceNdk2Test: OH_ImageSourceNative_CreatePixelmapList start";
     OH_DecodingOptions* ops = nullptr;
     OH_ImageSourceNative* imageSource = nullptr;
-    OH_PixelmapNative** resVecPixMap = nullptr;
+    Keels_PixelmapNative** resVecPixMap = nullptr;
     size_t outSize = 0;
     Image_ErrorCode ret = OH_ImageSourceNative_CreatePixelmapList(imageSource, ops, resVecPixMap, outSize);
     ASSERT_EQ(ret, IMAGE_BAD_PARAMETER);

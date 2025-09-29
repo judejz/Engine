@@ -274,6 +274,9 @@ if (defined(components_config.web_components_support) &&
 if (defined(bubble_popup_support) && bubble_popup_support == true) {
   defines += [ "BUBBLE_POPUP_SUPPORTED" ]
 }
+if (defined(calendar_components_support) && calendar_components_support == true) {
+  defines += [ "CALENDAR_COMPONENTS_SUPPORTED" ]
+}
 if (defined(canvas_components_support) && canvas_components_support == true) {
   defines += [ "CANVAS_COMPONENTS_SUPPORTED" ]
 }
