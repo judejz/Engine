@@ -464,6 +464,7 @@ RefPtr<FrameNode> OhosCreateFrameNodeTree() {
     auto root = FrameNode::CreateFrameNode("root", 0, rp, true);
     auto text = FrameNode::CreateFrameNode("Text", 1, tp, false);
     root->AddChild(text);
+    root->RebuildRenderContextTree();
     return root;
 }
 
