@@ -458,6 +458,15 @@ private:
     bool needResetChild_ = false;
 }; // namespace OHOS::Ace::NG
 
+RefPtr<FrameNode> OhosCreateFrameNodeTree() {
+    auto rp = AceType::MakeRefPtr<LinearLayoutPattern>(true);
+    auto tp = AceType::MakeRefPtr<LinearLayoutPattern>(true);
+    auto root = FrameNode::CreateFrameNode("root", 0, rp, true);
+    auto text = FrameNode::CreateFrameNode("Text", 1, tp, false);
+    root->AddChild(text);
+    return root;
+}
+
 FrameNode::FrameNode(
     const std::string& tag, int32_t nodeId, const RefPtr<Pattern>& pattern, bool isRoot, bool isLayoutNode)
     : UINode(tag, nodeId, isRoot), LayoutWrapper(WeakClaim(this)), pattern_(pattern)
