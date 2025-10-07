@@ -15,6 +15,7 @@
 #include "core/components_ng/base/ui_node.h"
 
 #include <memory>
+#include <string>
 
 #include "base/geometry/ng/point_t.h"
 #include "base/log/ace_checker.h"
@@ -31,6 +32,8 @@
 #include "core/components_v2/inspector/inspector_constants.h"
 #include "core/pipeline/base/element_register.h"
 #include "core/pipeline_ng/pipeline_context.h"
+
+void OhosPrintLog(const char *msg);
 
 namespace OHOS::Ace::NG {
 
@@ -438,6 +441,9 @@ void UINode::DoAddChild(
     if (DetectLoop(child, Claim(this))) {
         return;
     }
+    std::string msg = "UINode::DoAddChild nodeId=" + std::to_string(nodeId_) + ",childId=" + std::to_string(child->nodeId_)
+                      + ",tag=" + tag_ + ",child tag=" + child->tag_;
+    OhosPrintLog(msg.c_str());
     children_.insert(it, child);
     AddChildCallBack(child);
 
