@@ -104,6 +104,8 @@
 #include "core/components_ng/render/image_painter.h"
 #include "core/pipeline_ng/pipeline_context.h"
 
+void OhosPrintLog(const char *msg);
+
 namespace OHOS::Ace::NG {
 
 using namespace OHOS::Rosen;
@@ -3754,6 +3756,11 @@ const std::shared_ptr<Rosen::RSNode>& RosenRenderContext::GetRSNode()
 
 void RosenRenderContext::RebuildFrame(FrameNode* /*self*/, const std::list<RefPtr<FrameNode>>& children)
 {
+    std::string msg = "RosenRenderContext::RebuildFrame children=" + std::to_string(children.size());
+    for(auto & child : children) {
+        msg += ",child=" + std::to_string(child->GetId());
+    }
+    OhosPrintLog(msg.c_str());
     ReCreateRsNodeTree(children);
     RequestNextFrame();
 }
