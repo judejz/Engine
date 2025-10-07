@@ -2259,6 +2259,7 @@ void FrameNode::OnGenerateOneDepthVisibleFrameWithTransition(std::list<RefPtr<Fr
         }
         return;
     }
+    OhosPrintLog("FrameNode::OnGenerateOneDepthVisibleFrameWithTransition");
 
     auto context = GetRenderContext();
     CHECK_NULL_VOID(context);

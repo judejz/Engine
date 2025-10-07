@@ -934,6 +934,8 @@ void UINode::GenerateOneDepthVisibleFrame(std::list<RefPtr<FrameNode>>& visibleL
 
 void UINode::GenerateOneDepthVisibleFrameWithTransition(std::list<RefPtr<FrameNode>>& visibleList)
 {
+    std::string msg = "GenerateOneDepthVisibleFrameWithTransition disappearingChildren_.size()=" + std::to_string(disappearingChildren_.size());
+    OhosPrintLog(msg.c_str());
     if (disappearingChildren_.empty()) {
         // normal child
         for (const auto& child : GetChildren()) {
