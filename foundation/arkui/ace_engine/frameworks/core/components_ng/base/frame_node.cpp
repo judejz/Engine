@@ -71,6 +71,8 @@
 #include "core/pipeline_ng/pipeline_context.h"
 #include "core/pipeline_ng/ui_task_scheduler.h"
 
+void OhosPrintLog(const char *msg);
+
 namespace {
 constexpr double VISIBLE_RATIO_MIN = 0.0;
 constexpr double VISIBLE_RATIO_MAX = 1.0;
@@ -458,14 +460,17 @@ private:
     bool needResetChild_ = false;
 }; // namespace OHOS::Ace::NG
 
-RefPtr<FrameNode> OhosCreateFrameNodeTree() {
+RefPtr<FrameNode> ohosRoot;
+
+void OhosCreateFrameNodeTree() {
+    OhosPrintLog("In OhosCreateFrameNodeTree");
     auto rp = AceType::MakeRefPtr<LinearLayoutPattern>(true);
     auto tp = AceType::MakeRefPtr<LinearLayoutPattern>(true);
-    auto root = FrameNode::CreateFrameNode("root", 0, rp, true);
+    auto ohosRoot = FrameNode::CreateFrameNode("root", 0, rp, true);
     auto text = FrameNode::CreateFrameNode("Text", 1, tp, false);
-    root->AddChild(text);
-    root->RebuildRenderContextTree();
-    return root;
+    ohosRoot->AddChild(text);
+    ohosRoot->RebuildRenderContextTree();
+    OhosPrintLog("Out OhosCreateFrameNodeTree");
 }
 
 FrameNode::FrameNode(

@@ -62,7 +62,7 @@ void PreloadPatterMap(const std::string& appRes, const std::string& sysRes);
 namespace NG {
 void TxtFontCollectionWarmup();
 class FrameNode;
-RefPtr<FrameNode> OhosCreateFrameNodeTree();
+void OhosCreateFrameNodeTree();
 }
 
 } // namespace Ace
@@ -579,7 +579,7 @@ static void ohosOnSurfaceCreated(OH_NativeXComponent *component, void *window) {
                  width, height, reinterpret_cast<int64_t>(window));
     OHOS::Rosen::CreateOhosWindow(window);
     OHOS::Rosen::StartRSRenderThread();
-    auto root = OhosCreateFrameNodeTree();
+    OHOS::Ace::NG::OhosCreateFrameNodeTree();
 }
 
 static void ohosOnSurfaceChanged(OH_NativeXComponent *component, void *window) {
