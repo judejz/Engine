@@ -16,6 +16,7 @@
 #include "core/components_ng/base/frame_node.h"
 
 #include <cstdint>
+#include <string>
 #include "base/geometry/ng/rect_t.h"
 #include "core/pipeline/base/element_register.h"
 
@@ -2259,9 +2260,13 @@ void FrameNode::OnGenerateOneDepthVisibleFrameWithTransition(std::list<RefPtr<Fr
         }
         return;
     }
-    OhosPrintLog("FrameNode::OnGenerateOneDepthVisibleFrameWithTransition");
 
     auto context = GetRenderContext();
+    std::string msg = "FrameNode::OnGenerateOneDepthVisibleFrameWithTransition isActive_=" + std::to_string((int)isActive_) 
+                      + ", IsVisible=" + std::to_string((int)IsVisible())
+                      + ", context=" + std::to_string(reinterpret_cast<int64_t>(context))
+                      + ", context->HasTransitionOutAnimation()" + std::to_string((int)context->HasTransitionOutAnimation());
+    OhosPrintLog(msg.c_str());
     CHECK_NULL_VOID(context);
     // skip if 1.not active or 2.not visible and has no transition out animation.
     if (!isActive_ || (!IsVisible() && !context->HasTransitionOutAnimation())) {
