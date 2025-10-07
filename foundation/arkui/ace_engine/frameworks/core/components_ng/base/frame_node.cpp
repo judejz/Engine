@@ -475,6 +475,7 @@ void OhosCreateFrameNodeTree() {
     ohosRoot->AddChild(text);
     ohosRoot->RebuildRenderContextTree();
     auto transaction = OHOS::Rosen::RSTransactionProxy::GetInstance();
+    transaction->FlushImplicitTransaction(0,"");
     OhosPrintLog("Out OhosCreateFrameNodeTree");
 }
 

@@ -579,6 +579,7 @@ static void ohosOnSurfaceCreated(OH_NativeXComponent *component, void *window) {
                  width, height, reinterpret_cast<int64_t>(window));
     OHOS::Rosen::CreateOhosWindow(window);
     OHOS::Rosen::StartRSRenderThread();
+    std::this_thread::sleep_for(std::chrono::milliseconds(100));
     OHOS::Ace::NG::OhosCreateFrameNodeTree();
 }
 
