@@ -469,6 +469,8 @@ void OhosCreateFrameNodeTree() {
     auto tp = AceType::MakeRefPtr<LinearLayoutPattern>(true);
     auto ohosRoot = FrameNode::CreateFrameNode("root", 0, rp, true);
     auto text = FrameNode::CreateFrameNode("Text", 1, tp, false);
+    ohosRoot->SetActive(true, true);
+    text->SetActive(true, true);
     ohosRoot->AddChild(text);
     ohosRoot->RebuildRenderContextTree();
     OhosPrintLog("Out OhosCreateFrameNodeTree");
@@ -2264,7 +2266,7 @@ void FrameNode::OnGenerateOneDepthVisibleFrameWithTransition(std::list<RefPtr<Fr
     auto context = GetRenderContext();
     std::string msg = "FrameNode::OnGenerateOneDepthVisibleFrameWithTransition isActive_=" + std::to_string((int)isActive_) 
                       + ", IsVisible=" + std::to_string((int)IsVisible())
-                      + ", context=" + std::to_string(reinterpret_cast<int64_t>(context))
+                      + ", context=" + std::to_string(reinterpret_cast<int64_t>(context.GetRawPtr()))
                       + ", context->HasTransitionOutAnimation()" + std::to_string((int)context->HasTransitionOutAnimation());
     OhosPrintLog(msg.c_str());
     CHECK_NULL_VOID(context);
