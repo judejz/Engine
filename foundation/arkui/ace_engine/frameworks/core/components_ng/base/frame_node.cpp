@@ -1987,6 +1987,7 @@ void FrameNode::RebuildRenderContextTree()
     if (pipeline && !pipeline->CheckThreadSafe()) {
         LOGW("RebuildRenderContextTree doesn't run on UI thread!");
     }
+    OhosPrintLog("FrameNode::RebuildRenderContextTree");
     frameChildren_.clear();
     std::list<RefPtr<FrameNode>> children;
     // generate full children list, including disappear children.
