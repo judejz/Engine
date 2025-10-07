@@ -71,6 +71,7 @@
 #include "core/gestures/gesture_info.h"
 #include "core/pipeline_ng/pipeline_context.h"
 #include "core/pipeline_ng/ui_task_scheduler.h"
+#include "transaction/rs_transaction_proxy.h"
 
 void OhosPrintLog(const char *msg);
 
@@ -473,6 +474,7 @@ void OhosCreateFrameNodeTree() {
     text->SetActive(true, true);
     ohosRoot->AddChild(text);
     ohosRoot->RebuildRenderContextTree();
+    auto transaction = OHOS::Rosen::RSTransactionProxy::GetInstance();
     OhosPrintLog("Out OhosCreateFrameNodeTree");
 }
 
