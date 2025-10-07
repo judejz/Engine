@@ -237,6 +237,7 @@ void RenderContext::SwapBuffers(EGLSurface surface) const
     } else {
         ROSEN_LOGD("SwapBuffers successfully, surface is %p", surface);
     }
+    OhosPrintLog("RenderContext::SwapBuffers");
 }
 
 void RenderContext::DestroyEGLSurface(EGLSurface surface)
