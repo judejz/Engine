@@ -16,6 +16,7 @@
 #include "pipeline/rs_render_thread.h"
 
 #include <cstdint>
+#include <string>
 
 #include "rs_trace.h"
 #include "sandbox_utils.h"
@@ -80,6 +81,8 @@ static void SystemCallSetThreadName(const std::string& name)
     }
 #endif
 }
+
+void OhosPrintLog(const char *msg);
 
 namespace OHOS {
 
@@ -409,6 +412,8 @@ void RSRenderThread::ProcessCommands()
         uiTimestamp_ = prevTimestamp_ - 1;
         return;
     }
+    std::string msg = "RSRenderThread::ProcessCommands cmds.size()=" + std::to_string(cmds_.size());
+    OhosPrintLog(msg.c_str());
     if (RsFrameReport::GetInstance().GetEnable()) {
         RsFrameReport::GetInstance().ProcessCommandsStart();
     }
