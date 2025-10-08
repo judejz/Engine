@@ -415,6 +415,12 @@ void RSRenderThread::ProcessCommands()
     }
     std::string msg = "RSRenderThread::ProcessCommands cmds.size()=" + std::to_string(cmds_.size());
     OhosPrintLog(msg.c_str());
+    for(const auto &c : cmds_) {
+        for(const auto&[i,t,c] : c->GetPayload()){
+            std::string msg = "nodeId=" + std::to_string(i) + ", cmdType="+ std::to_string((int)c->GetType()) + ", subType=" + std::to_string((int)c->GetSubType());
+            OhosPrintLog(msg.c_str());
+        }
+    }
     if (RsFrameReport::GetInstance().GetEnable()) {
         RsFrameReport::GetInstance().ProcessCommandsStart();
     }
@@ -542,7 +548,7 @@ void RSRenderThread::Render()
         return;
     }
 
-    OhosPrintLog(3,"[cjmp]","RSRenderThread::Render visit rsnode");
+    OhosPrintLog("RSRenderThread::Render visit rsnode");
 
     if (visitor_ == nullptr) {
         visitor_ = std::make_shared<RSRenderThreadVisitor>();
