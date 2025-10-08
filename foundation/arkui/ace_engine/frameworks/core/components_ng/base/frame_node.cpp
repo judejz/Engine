@@ -467,9 +467,25 @@ RefPtr<FrameNode> ohosRoot;
 void OhosCreateFrameNodeTree() {
     OhosPrintLog("In OhosCreateFrameNodeTree");
     auto rp = AceType::MakeRefPtr<LinearLayoutPattern>(true);
-    auto tp = AceType::MakeRefPtr<LinearLayoutPattern>(true);
+    auto tp = AceType::MakeRefPtr<TextPattern>();
     auto ohosRoot = FrameNode::CreateFrameNode("root", 0, rp, true);
+
     auto text = FrameNode::CreateFrameNode("Text", 1, tp, false);
+    auto textLayout = text->GetLayoutPropertyPtr<TextLayoutProperty>();
+    textLayout->UpdateContent("Hello");
+    auto textPattern = text->GetPattern<TextPattern>();
+    textPattern->SetTextController(AceType::MakeRefPtr<TextController>());
+    textPattern->GetTextController()->SetPattern(WeakPtr(textPattern));
+    textPattern->ClearSelectionMenu();
+
+    auto pipeline = PipelineContext::GetCurrentContext();
+    OhosPrintLog("PipelineContext::GetCurrentContext is not null");
+    auto draggable = pipeline->GetDraggable<TextTheme>();
+    text->SetDraggable(draggable);
+    auto gestureHub = text->GetOrCreateGestureEventHub();
+    OhosPrintLog("GetOrCreateGestureEventHub is not null");
+    gestureHub->SetTextDraggable(true);
+
     ohosRoot->SetActive(true, true);
     text->SetActive(true, true);
     ohosRoot->AddChild(text);

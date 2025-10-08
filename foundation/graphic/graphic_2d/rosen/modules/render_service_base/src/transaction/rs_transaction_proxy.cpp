@@ -127,6 +127,10 @@ void RSTransactionProxy::FlushImplicitTransaction(uint64_t timestamp, const std:
     }
     std::string msg = "RSTransactionProxy::FlushImplicitTransaction implicitCommonTransactionData_->GetCommandCount()=" + std::to_string(implicitCommonTransactionData_->GetCommandCount());
     OhosPrintLog(msg.c_str());
+    for(const auto&[id,type,cmd] : implicitCommonTransactionData_->GetPayload()) {
+        msg = "RSTransactionProxy::FlushImplicitTransaction nodeId=" + std::to_string(id) + ",cmdType=" + std::to_string((int)cmd->GetType()) + ",subType=" + std::to_string((int)cmd->GetSubType());
+        OhosPrintLog(msg.c_str());
+    }
     timestamp_ = std::max(timestamp, timestamp_);
     if (renderThreadClient_ != nullptr && !implicitCommonTransactionData_->IsEmpty()) {
         implicitCommonTransactionData_->timestamp_ = timestamp_;
