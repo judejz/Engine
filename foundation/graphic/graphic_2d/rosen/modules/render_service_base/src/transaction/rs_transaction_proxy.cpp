@@ -125,7 +125,7 @@ void RSTransactionProxy::FlushImplicitTransaction(uint64_t timestamp, const std:
         // if (!implicitRemoteTransactionDataStack_.empty() && needSync_) {
         return;
     }
-    std::string msg = "RSTransactionProxy::FlushImplicitTransaction implicitCommonTransactionData_.GetCommandCount()=" + std::to_string(implicitCommonTransactionData_.GetCommandCount())
+    std::string msg = "RSTransactionProxy::FlushImplicitTransaction implicitCommonTransactionData_->GetCommandCount()=" + std::to_string(implicitCommonTransactionData_->GetCommandCount());
     OhosPrintLog(msg.c_str());
     timestamp_ = std::max(timestamp, timestamp_);
     if (renderThreadClient_ != nullptr && !implicitCommonTransactionData_->IsEmpty()) {
