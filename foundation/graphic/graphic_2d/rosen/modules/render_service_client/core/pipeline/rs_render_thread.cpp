@@ -368,9 +368,9 @@ void RSRenderThread::OnVsync(uint64_t timestamp, int64_t frameCount)
     mValue = (mValue + 1) % 2; // 1 and 2 is Calculated parameters
     RS_TRACE_INT("Vsync-client", mValue);
     timestamp_ = timestamp;
-    if (activeWindowCnt_.load() > 0) {
+    // if (activeWindowCnt_.load() > 0) {
         mainFunc_(); // start render-loop now
-    }
+    // }
 #ifdef ROSEN_PREVIEW
     isRunning_ = false;
 #endif
@@ -541,6 +541,9 @@ void RSRenderThread::Render()
         ROSEN_LOGE("RSRenderThread::Render, rootNode is nullptr");
         return;
     }
+
+    OhosPrintLog(3,"[cjmp]","RSRenderThread::Render visit rsnode");
+
     if (visitor_ == nullptr) {
         visitor_ = std::make_shared<RSRenderThreadVisitor>();
     }

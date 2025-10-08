@@ -47,6 +47,8 @@
 #define gettid getpid
 #endif
 
+void OhosPrintLog(const char *msg);
+
 #ifdef __gnu_linux__
 #include <sys/types.h>
 #include <sys/syscall.h>
@@ -299,6 +301,8 @@ void RSUIDirector::FlushModifier()
     if (modifierManager == nullptr) {
         return;
     }
+
+    OhosPrintLog("RSUIDirector::FlushModifier");
 
     modifierManager->Draw();
     // post animation finish callback(s) to task queue
