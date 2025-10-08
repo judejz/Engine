@@ -359,6 +359,7 @@ void RSRenderThread::RenderLoop()
 
 void RSRenderThread::OnVsync(uint64_t timestamp, int64_t frameCount)
 {
+    OhosPrintLog("RSRenderThread::OnVsync");
     ROSEN_TRACE_BEGIN(HITRACE_TAG_GRAPHIC_AGP, "RSRenderThread::OnVsync");
 #ifdef ROSEN_PREVIEW
     isRunning_ = true;
