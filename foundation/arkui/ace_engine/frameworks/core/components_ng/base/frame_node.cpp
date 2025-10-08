@@ -481,17 +481,12 @@ void OhosCreateFrameNodeTree() {
     textPattern->ClearSelectionMenu();
 
     auto pipeline = PipelineContext::GetCurrentContext();
-    if(pipeline) {
-        OhosPrintLog("=========================== pipeline is not null");
-    } else {
-        OhosPrintLog("=========================== pipeline is null");
-    }
-    // OhosPrintLog("PipelineContext::GetCurrentContext is not null");
-    // auto draggable = pipeline->GetDraggable<TextTheme>();
-    // text->SetDraggable(draggable);
-    // auto gestureHub = text->GetOrCreateGestureEventHub();
-    // OhosPrintLog("GetOrCreateGestureEventHub is not null");
-    // gestureHub->SetTextDraggable(true);
+    OhosPrintLog("PipelineContext::GetCurrentContext is not null");
+    auto draggable = pipeline->GetDraggable<TextTheme>();
+    text->SetDraggable(draggable);
+    auto gestureHub = text->GetOrCreateGestureEventHub();
+    OhosPrintLog("GetOrCreateGestureEventHub is not null");
+    gestureHub->SetTextDraggable(true);
 
     ohosRoot->SetActive(true, true);
     text->SetActive(true, true);
