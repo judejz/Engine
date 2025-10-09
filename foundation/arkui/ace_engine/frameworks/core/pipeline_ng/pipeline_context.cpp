@@ -100,6 +100,8 @@
 #include "core/pipeline/pipeline_base.h"
 #include "core/pipeline_ng/ui_task_scheduler.h"
 
+void OhosPrintLog(const char *msg);
+
 namespace {
 constexpr uint64_t ONE_MS_IN_NS = 1 * 1000 * 1000;
 constexpr uint64_t ONE_S_IN_NS = 1 * 1000 * 1000 * 1000;
@@ -1020,6 +1022,7 @@ void PipelineContext::RegisterRootEvent()
 
 void PipelineContext::SetupRootElement()
 {
+    OhosPrintLog("PipelineContext::SetupRootElement Begin");
     CHECK_RUN_ON(UI);
     rootNode_ = FrameNode::CreateFrameNodeWithTree(
         V2::ROOT_ETS_TAG, ElementRegister::GetInstance()->MakeUniqueId(), MakeRefPtr<RootPattern>());
@@ -1106,6 +1109,7 @@ void PipelineContext::SetupRootElement()
     };
     rootNode_->SetOnAreaChangeCallback(std::move(onAreaChangedFunc));
     AddOnAreaChangeNode(rootNode_->GetId());
+    OhosPrintLog("PipelineContext::SetupRootElement End");
 }
 
 void PipelineContext::SetupSubRootElement()

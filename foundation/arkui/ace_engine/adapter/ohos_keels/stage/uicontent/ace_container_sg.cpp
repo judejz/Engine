@@ -549,6 +549,7 @@ bool AceContainerSG::Dump(const std::vector<std::string>& params, std::vector<st
 void AceContainerSG::SetView(
     AceView* view, double density, int32_t width, int32_t height, OHOS::Rosen::Window* rsWindow)
 {
+    OhosPrintLog("AceContainerSG::SetView Begin");
     CHECK_NULL_VOID(view);
     auto container = AceType::DynamicCast<AceContainerSG>(AceEngine::Get().GetContainer(view->GetInstanceId()));
     CHECK_NULL_VOID(container);
@@ -562,11 +563,13 @@ void AceContainerSG::SetView(
     AceContainerSG::SetUIWindow(1/*view->GetInstanceId()*/, rsWindow);
     container->AttachView(std::move(window), view, density, width, height);
 #endif
+    OhosPrintLog("AceContainerSG::SetView End");
 }
 
 void AceContainerSG::AttachView(
     std::unique_ptr<Window> window, AceView* view, double density, int32_t width, int32_t height)
 {
+    OhosPrintLog("AceContainerSG::AttachView Begin");
     aceView_ = view;
     auto instanceId = 1;//aceView_->GetInstanceId();
 #ifdef ENABLE_ROSEN_BACKEND
@@ -612,6 +615,7 @@ void AceContainerSG::AttachView(
     if (!isSubContainer_) {
         //frontend_->AttachPipelineContext(pipelineContext_);
     }
+    OhosPrintLog("AceContainerSG::AttachView End");
 }
 
 void AceContainerSG::UpdateConfiguration(const std::string& colorMode, const std::string& direction,
@@ -763,7 +767,8 @@ void AceContainerSG::InitThemeManager()
 
 void AceContainerSG::SetupRootElement()
 {
-    LOGI("Setup Root Element.");
+    //LOGI("Setup Root Element.");
+    OhosPrintLog("AceContainerSG::SetupRootElement Begin");
     ContainerScope scope(instanceId_);
     auto weakContext = AceType::WeakClaim(AceType::RawPtr(pipelineContext_));
     auto setupRootElementTask = [weakContext, isSubContainer = isSubContainer_]() {
@@ -782,6 +787,7 @@ void AceContainerSG::SetupRootElement()
         taskExecutor_->PostTask(
             setupRootElementTask, TaskExecutor::TaskType::UI, "KeelsAceContainerSGSetupRootElement");
     }
+    OhosPrintLog("AceContainerSG::SetupRootElement End");
 }
 
 void AceContainerSG::SetInstanceName(const std::string& name)
