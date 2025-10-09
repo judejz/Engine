@@ -743,7 +743,7 @@ void UIContentImpl::NotifyMemoryLevel(int32_t level)
 
 void UIContentImpl::NotifySurfaceCreated()
 {
-    LOGI("UIContentImpl: NotifySurfaceCreated called.");
+    OhosPrintLog("UIContentImpl: NotifySurfaceCreated called.");
     auto container = AceEngine::Get().GetContainer(instanceId_);
     CHECK_NULL_VOID(container);
     auto pipeline = container->GetPipelineContext();
@@ -751,6 +751,7 @@ void UIContentImpl::NotifySurfaceCreated()
     ContainerScope scope(instanceId_);
     auto* window = pipeline->GetWindow();
     CHECK_NULL_VOID(window);
+    OhosPrintLog("UIContentImpl::NotifySurfaceCreated Init Window");
     window->Init();
     window->RequestFrame();
 }
