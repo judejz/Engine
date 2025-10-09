@@ -33,7 +33,7 @@ namespace Rosen {
 RSRootRenderNode::RSRootRenderNode(NodeId id, const std::weak_ptr<RSContext>& context, bool isTextureExportNode)
     : RSCanvasRenderNode(id, context, isTextureExportNode), dirtyManager_(std::make_shared<RSDirtyRegionManager>())
 {
-    std::string msg = "RSRootRenderNode::RSRootRenderNode id=" + std::string((int)id);
+    std::string msg = "RSRootRenderNode::RSRootRenderNode id=" + std::to_string((int)id);
     OhosPrintLog(msg.c_str());
 #ifndef ROSEN_KEELS
     MemoryInfo info = { sizeof(*this), ExtractPid(id), id, MEMORY_TYPE::MEM_RENDER_NODE };
