@@ -67,6 +67,7 @@ std::unique_ptr<RSSurfaceFrame> RSSurfaceOhos::RequestFrame(
     if (!SetupGrContext()) {
         return nullptr;
     }
+    OhosPrintLog("RSSurfaceOhos::RequestFrame");
     //ANativeWindow_setBuffersGeometry(nativeWindow_, width, height, WINDOW_FORMAT_RGBA_8888);
     if (eglSurface_ == nullptr) {
         eglSurface_ = renderContext_->CreateEGLSurface(static_cast<EGLNativeWindowType>(nativeWindow_));
@@ -89,6 +90,8 @@ bool RSSurfaceOhos::FlushFrame(std::unique_ptr<RSSurfaceFrame>& frame, uint64_t 
         ROSEN_LOGE("RSSurfaceOhos::FlushFrame, GetRenderContext failed!");
         return false;
     }
+
+    OhosPrintLog("RSSurfaceOhos::FlushFrame");
 
     // gpu render flush
     renderContext_->RenderFrame();
