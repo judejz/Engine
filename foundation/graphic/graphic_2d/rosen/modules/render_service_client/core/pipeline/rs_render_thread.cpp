@@ -548,7 +548,8 @@ void RSRenderThread::Render()
         return;
     }
 
-    OhosPrintLog("RSRenderThread::Render visit rsnode");
+    std::string msg = "RSRenderThread::Render visit rsnode =" + std::to_string(rootNode->GetId());
+    OhosPrintLog(msg.c_str());
 
     if (visitor_ == nullptr) {
         visitor_ = std::make_shared<RSRenderThreadVisitor>();
