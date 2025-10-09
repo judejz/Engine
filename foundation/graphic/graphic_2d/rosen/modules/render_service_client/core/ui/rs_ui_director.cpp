@@ -14,6 +14,7 @@
  */
 
 #include "ui/rs_ui_director.h"
+#include <string>
 
 #include "rs_trace.h"
 #include "sandbox_utils.h"
@@ -236,6 +237,8 @@ void RSUIDirector::SetContainerWindow(bool hasContainerWindow, float density)
 
 void RSUIDirector::SetRoot(NodeId root)
 {
+    std::string msg = "RSUIDirector::SetRoot root=" + std::to_string(root);
+    OhosPrintLog(msg.c_str());
     if (root_ == root) {
         ROSEN_LOGW("RSUIDirector::SetRoot, root_ is not change");
         return;
@@ -246,9 +249,12 @@ void RSUIDirector::SetRoot(NodeId root)
 
 void RSUIDirector::AttachSurface()
 {
-    OhosPrintLog("RSUIDirector::AttachSurface");
     auto node = RSNodeMap::Instance().GetNode<RSRootNode>(root_);
     auto surfaceNode = surfaceNode_.lock();
+    std::string msg = "RSUIDirector::AttachSurface rootId=" + std::to_string(root_) +
+                      ", root_is_null=" + std::to_string((int)(node==nullptr)) +
+                      ", surface_is_null=" + std::to_string((int)(surfaceNode==nullptr));
+    OhosPrintLog(msg.c_str());
     if (node != nullptr && surfaceNode != nullptr) {
         OhosPrintLog("RSUIDirector::AttachSurface AttachRSSurfaceNode");
         node->AttachRSSurfaceNode(surfaceNode);
