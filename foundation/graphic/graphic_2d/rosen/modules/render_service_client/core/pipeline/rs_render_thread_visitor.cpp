@@ -58,6 +58,8 @@
 #include "platform/ohos/backend/rs_surface_ohos_vulkan.h"
 #endif
 
+void OhosPrintLog(const char *msg);
+
 namespace OHOS {
 namespace Rosen {
 RSRenderThreadVisitor::RSRenderThreadVisitor()
@@ -484,6 +486,8 @@ void RSRenderThreadVisitor::ProcessRootRenderNode(RSRootRenderNode& node)
         ROSEN_LOGE("surface.GetCanvas is null.");
         return;
     }
+
+    OhosPrintLog("RSRenderThreadVisitor::ProcessRootRenderNode");
 
 #ifdef ROSEN_OHOS
     // if listenedCanvas is nullptr, that means disabled or listen failed
