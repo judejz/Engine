@@ -26,11 +26,15 @@
 #include <surface.h>
 #endif
 
+void OhosPrintLog(const char *msg);
+
 namespace OHOS {
 namespace Rosen {
 RSRootRenderNode::RSRootRenderNode(NodeId id, const std::weak_ptr<RSContext>& context, bool isTextureExportNode)
     : RSCanvasRenderNode(id, context, isTextureExportNode), dirtyManager_(std::make_shared<RSDirtyRegionManager>())
 {
+    std::string msg = "RSRootRenderNode::RSRootRenderNode id=" + std::string((int)id);
+    OhosPrintLog(msg.c_str());
 #ifndef ROSEN_KEELS
     MemoryInfo info = { sizeof(*this), ExtractPid(id), id, MEMORY_TYPE::MEM_RENDER_NODE };
     MemoryTrack::Instance().AddNodeRecord(id, info);
