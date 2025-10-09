@@ -389,6 +389,7 @@ void RSRenderThreadVisitor::ProcessChildren(RSRenderNode& node)
 
 void RSRenderThreadVisitor::ProcessRootRenderNode(RSRootRenderNode& node)
 {
+    OhosPrintLog("RSRenderThreadVisitor::ProcessRootRenderNode - 1");
     if (!isIdle_) {
         ProcessCanvasRenderNode(node);
         return;
@@ -417,6 +418,8 @@ void RSRenderThreadVisitor::ProcessRootRenderNode(RSRootRenderNode& node)
         return;
     }
 
+    OhosPrintLog("RSRenderThreadVisitor::ProcessRootRenderNode - 2");
+
     auto surfaceNodeColorSpace = ptr->GetColorSpace();
 #ifdef NEW_RENDER_CONTEXT
     std::shared_ptr<RSRenderSurface> rsSurface = RSSurfaceExtractor::ExtractRSSurface(ptr);
@@ -427,6 +430,9 @@ void RSRenderThreadVisitor::ProcessRootRenderNode(RSRootRenderNode& node)
         ROSEN_LOGE("ProcessRoot %{public}s: No RSSurface found", ptr->GetName().c_str());
         return;
     }
+
+    OhosPrintLog("RSRenderThreadVisitor::ProcessRootRenderNode - 3");
+
     // Update queue size for each process loop in case it dynamically changes
     queueSize_ = rsSurface->GetQueueSize();
 
@@ -435,6 +441,8 @@ void RSRenderThreadVisitor::ProcessRootRenderNode(RSRootRenderNode& node)
         ROSEN_LOGD("Set new colorspace %{public}d to rsSurface", surfaceNodeColorSpace);
         rsSurface->SetColorSpace(surfaceNodeColorSpace);
     }
+
+    OhosPrintLog("RSRenderThreadVisitor::ProcessRootRenderNode - 4");
 
 #if defined(ACE_ENABLE_GL) || defined(ACE_ENABLE_VK)
 #if defined(NEW_RENDER_CONTEXT)
@@ -458,6 +466,9 @@ void RSRenderThreadVisitor::ProcessRootRenderNode(RSRootRenderNode& node)
         std::static_pointer_cast<RSSurfaceOhosVulkan>(rsSurface)->SetSkContext(skContext);
     }
 #endif
+
+    OhosPrintLog("RSRenderThreadVisitor::ProcessRootRenderNode - 5");
+
     uiTimestamp_ = RSRenderThread::Instance().GetUITimestamp();
     RS_TRACE_BEGIN(ptr->GetName() + " rsSurface->RequestFrame");
 #ifdef ROSEN_OHOS
@@ -477,11 +488,17 @@ void RSRenderThreadVisitor::ProcessRootRenderNode(RSRootRenderNode& node)
 #endif
         return;
     }
+
+    OhosPrintLog("RSRenderThreadVisitor::ProcessRootRenderNode - 6");
+
     auto surface = surfaceFrame->GetSurface();
     if (surface == nullptr) {
         ROSEN_LOGE("surface null.");
         return;
     }
+
+    OhosPrintLog("RSRenderThreadVisitor::ProcessRootRenderNode - 7");
+
     if (surface->GetCanvas() == nullptr) {
         ROSEN_LOGE("surface.GetCanvas is null.");
         return;
