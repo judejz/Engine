@@ -246,9 +246,11 @@ void RSUIDirector::SetRoot(NodeId root)
 
 void RSUIDirector::AttachSurface()
 {
+    OhosPrintLog("RSUIDirector::AttachSurface");
     auto node = RSNodeMap::Instance().GetNode<RSRootNode>(root_);
     auto surfaceNode = surfaceNode_.lock();
     if (node != nullptr && surfaceNode != nullptr) {
+        OhosPrintLog("RSUIDirector::AttachSurface AttachRSSurfaceNode");
         node->AttachRSSurfaceNode(surfaceNode);
         ROSEN_LOGD("RSUIDirector::AttachSurface [%{public}" PRIu64, surfaceNode->GetId());
     } else {

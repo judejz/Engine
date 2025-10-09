@@ -32,6 +32,8 @@
 #include "core/components_ng/base/frame_node.h"
 #include "core/components_ng/render/adapter/rosen_render_context.h"
 
+void OhosPrintLog(const char *msg);
+
 namespace {
 constexpr int32_t IDLE_TASK_DELAY_MILLISECOND = 51;
 constexpr float ONE_SECOND_IN_NANO = 1000000000.0f;
@@ -107,8 +109,10 @@ RosenWindow::RosenWindow(const OHOS::sptr<OHOS::Rosen::Window>& window, RefPtr<T
 void RosenWindow::Init()
 {
     CHECK_NULL_VOID(rsWindow_);
+    OhosPrintLog("RosenWindow::Init");
     auto surfaceNode = rsWindow_->GetSurfaceNode();
     if (rsUIDirector_ && surfaceNode) {
+        OhosPrintLog("RosenWindow::Init SetRSSurfaceNode");
         rsUIDirector_->SetRSSurfaceNode(surfaceNode);
     }
 }
