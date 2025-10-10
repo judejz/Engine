@@ -377,13 +377,13 @@ void RenderContext::RenderFrame()
 bool RenderContext::SetUpGpuContext(std::shared_ptr<Drawing::GPUContext> drawingContext)
 {
     if (drGPUContext_ != nullptr) {
-        ROSEN_LOGE("Drawing GPUContext has already created!!");
+        OhosPrintLog("Drawing GPUContext has already created!!");
         return true;
     }
     Drawing::GPUContextOptions options;
     auto drGPUContext = std::make_shared<Drawing::GPUContext>();
     if (!drGPUContext->BuildFromGL(options)) {
-        ROSEN_LOGE("SetUpGpuContext drGPUContext is null");
+        OhosPrintLog("SetUpGpuContext drGPUContext is null");
         return false;
     }
     int maxResources = 0;
