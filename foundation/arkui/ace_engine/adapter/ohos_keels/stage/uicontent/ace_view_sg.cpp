@@ -350,6 +350,7 @@ void AceViewSG::NotifySurfaceChanged(int32_t width, int32_t height, WindowSizeCh
 {
     OhosPrintLog("AceViewSG::NotifySurfaceChanged Begin");
     if (viewChangeCallback_) {
+        OhosPrintLog("AceViewSG::NotifySurfaceChanged viewChangeCallback_");
         viewChangeCallback_(width, height, type, nullptr);
     }
     width_ = width;

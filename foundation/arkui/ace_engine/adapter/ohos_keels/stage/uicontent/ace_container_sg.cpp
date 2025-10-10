@@ -243,6 +243,7 @@ void AceContainerSG::InitPiplineContext(std::unique_ptr<Window> window, double d
 
 void AceContainerSG::InitializeCallback()
 {
+    OhosPrintLog("AceContainerSG::InitializeCallback Begin");
     ACE_FUNCTION_TRACE();
     ACE_DCHECK(aceView_ && taskExecutor_ && pipelineContext_);
     auto weak = AceType::WeakClaim(AceType::RawPtr(pipelineContext_));
@@ -315,6 +316,7 @@ void AceContainerSG::InitializeCallback()
 
     auto&& viewChangeCallback = [weak, instanceId](int32_t width, int32_t height, WindowSizeChangeReason reason,
                                     const std::shared_ptr<Rosen::RSTransaction> rsTransaction) {
+        OhosPrintLog("AceContainerSG::InitializeCallback viewChangeCallback Begin");
         ACE_SCOPED_TRACE("ViewChangeCallback(%d, %d)", width, height);
         auto context = weak.Upgrade();
         CHECK_NULL_VOID(context);
@@ -329,12 +331,13 @@ void AceContainerSG::InitializeCallback()
                 subwindow->ResizeWindow();
             }
         };
-        if (Container::Current()->GetSettings().usePlatformAsUIThread) {
+        // if (Container::Current()->GetSettings().usePlatformAsUIThread) {
             task();
-        } else {
-            context->GetTaskExecutor()->PostTask(
-                task, TaskExecutor::TaskType::UI, "KeelsAceContainerSGViewChangeCallback");
-        }
+        // } else {
+        //     context->GetTaskExecutor()->PostTask(
+        //         task, TaskExecutor::TaskType::UI, "KeelsAceContainerSGViewChangeCallback");
+        // }
+        OhosPrintLog("AceContainerSG::InitializeCallback viewChangeCallback End");
     };
     aceView_->RegisterViewChangeCallback(viewChangeCallback);
 
@@ -443,6 +446,7 @@ void AceContainerSG::InitializeCallback()
         taskExecutor->PostTask(callback, TaskExecutor::TaskType::UI, "KeelsAceContainerDragEvent", PriorityType::VIP);
     };
     aceView_->RegisterDragEventCallback(dragEventCallback);
+    OhosPrintLog("AceContainerSG::InitializeCallback End");
 }
 
 void AceContainerSG::InitializeEventHandler()
