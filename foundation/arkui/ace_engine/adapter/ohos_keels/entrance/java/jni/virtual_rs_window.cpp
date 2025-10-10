@@ -198,6 +198,7 @@ void CreateOhosWindow(void* window)
     ohosWindow = Window::Create("dev.cjmp.example");
     ohosWindow->SetUIContent("EntryView", false, nullptr, false);
     ohosWindow->CreateSurfaceNode(window);
+    ohosWindow->NotifySurfaceChanged(1260, 2506, 3.25);
 }
 
 Window::Window(std::shared_ptr<AbilityRuntime::Platform::Context> context, uint32_t windowId)
