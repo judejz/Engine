@@ -67,7 +67,6 @@ std::unique_ptr<RSSurfaceFrame> RSSurfaceOhos::RequestFrame(
     if (!SetupGrContext()) {
         return nullptr;
     }
-    OhosPrintLog("RSSurfaceOhos::RequestFrame");
     //ANativeWindow_setBuffersGeometry(nativeWindow_, width, height, WINDOW_FORMAT_RGBA_8888);
     if (eglSurface_ == nullptr) {
         eglSurface_ = renderContext_->CreateEGLSurface(static_cast<EGLNativeWindowType>(nativeWindow_));
@@ -76,8 +75,11 @@ std::unique_ptr<RSSurfaceFrame> RSSurfaceOhos::RequestFrame(
     auto frame = std::make_unique<RSSurfaceFrameAndroid>(width, height);
     renderContext_->MakeCurrent(eglSurface_);
 
-    ROSEN_LOGD("RSSurfaceOhos:RequestFrame, eglsurface is %p, width is %d, height is %d, renderContext_ %p",
-        eglSurface_, width, height, renderContext_);
+    std::string msg = "RSSurfaceOhos::RequestFrame, eglsurface is" + std::to_string(reinterpret_cast<int64_t>(eglSurface_)) +
+                      ", width is " + std::to_string(width) +
+                      ", height is " + std::to_string(height) +
+                      ", renderContext_ is" + std::to_string(reinterpret_cast<int64_t>(renderContext_));
+    OhosPrintLog(msg.c_str());
 
     frame->SetRenderContext(renderContext_);
 

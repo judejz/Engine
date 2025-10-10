@@ -402,8 +402,9 @@ bool RenderContext::SetUpGpuContext(std::shared_ptr<Drawing::GPUContext> drawing
 
 std::shared_ptr<Drawing::Surface> RenderContext::AcquireSurface(int width, int height)
 {
+    OhosPrintLog("RenderContext::AcquireSurface");
     if (!SetUpGpuContext()) {
-        ROSEN_LOGE("GPUContext is not ready!!!");
+        OhosPrintLog("GPUContext is not ready!!!");
         return nullptr;
     }
     std::shared_ptr<Drawing::ColorSpace> colorSpace = nullptr;

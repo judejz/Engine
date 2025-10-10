@@ -19,9 +19,13 @@
 #include "render_context/render_context.h"
 #include "rs_trace.h"
 
+void OhosPrintLog(const char *msg);
+
 namespace OHOS {
 namespace Rosen {
-RSSurfaceFrameAndroid::RSSurfaceFrameAndroid(int32_t width, int32_t height) : width_(width), height_(height) {}
+RSSurfaceFrameAndroid::RSSurfaceFrameAndroid(int32_t width, int32_t height) : width_(width), height_(height) {
+    OhosPrintLog("RSSurfaceFrameAndroid::RSSurfaceFrameAndroid");
+}
 
 void RSSurfaceFrameAndroid::SetDamageRegion(int32_t left, int32_t top, int32_t width, int32_t height)
 {

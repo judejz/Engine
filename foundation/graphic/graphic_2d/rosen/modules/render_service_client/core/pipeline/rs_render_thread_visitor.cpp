@@ -500,9 +500,13 @@ void RSRenderThreadVisitor::ProcessRootRenderNode(RSRootRenderNode& node)
         return;
     }
 
-    OhosPrintLog("RSRenderThreadVisitor::ProcessRootRenderNode - 6");
-
     auto surface = surfaceFrame->GetSurface();
+
+    std::string msg = "RSRenderThreadVisitor::ProcessRootRenderNode - 6 surface_is_null=" +
+                      std::to_string((int)(surface==nullptr));
+
+    OhosPrintLog(msg.c_str());
+
     if (surface == nullptr) {
         ROSEN_LOGE("surface null.");
         return;
