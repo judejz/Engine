@@ -772,7 +772,7 @@ void AceContainerSG::SetupRootElement()
     ContainerScope scope(instanceId_);
     auto weakContext = AceType::WeakClaim(AceType::RawPtr(pipelineContext_));
     auto setupRootElementTask = [weakContext, isSubContainer = isSubContainer_]() {
-        OhosPrintLog("execute SetupRootElement task start";)
+        OhosPrintLog("execute SetupRootElement task start");
         auto context = weakContext.Upgrade();
         CHECK_NULL_VOID(context);
         if (!isSubContainer) {
