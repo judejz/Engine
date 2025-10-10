@@ -105,6 +105,7 @@ void RSRootNode::SetEnableRender(bool flag) const
 
 void RSRootNode::OnBoundsSizeChanged() const
 {
+    OhosPrintLog("RSRootNode::OnBoundsSizeChanged");
     if (IsUniRenderEnabled() && !isTextureExportNode_) {
         return;
     }

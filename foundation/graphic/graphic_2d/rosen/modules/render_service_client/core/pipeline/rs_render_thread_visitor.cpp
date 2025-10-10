@@ -16,6 +16,7 @@
 #include "pipeline/rs_render_thread_visitor.h"
 
 #include <cmath>
+#include <string>
 #include "draw/color.h"
 #include "drawing/engine_adapter/impl_interface/matrix_impl.h"
 
@@ -72,16 +73,21 @@ bool RSRenderThreadVisitor::IsValidRootRenderNode(RSRootRenderNode& node)
 {
     auto ptr = RSNodeMap::Instance().GetNode<RSSurfaceNode>(node.GetRSSurfaceNodeId());
     if (ptr == nullptr) {
-        ROSEN_LOGE("No valid RSSurfaceNode id");
+        OhosPrintLog("No valid RSSurfaceNode id");
         return false;
     }
     if (!node.enableRender_) {
-        ROSEN_LOGD("RootNode %{public}s: Invisible", ptr->GetName().c_str());
+        std::string msg = "RootNode " + ptr->GetName() + ": Invisible";
+        OhosPrintLog(msg.c_str());
+        // OhosPrintLog("RootNode %{public}s: Invisible", ptr->GetName().c_str());
         return false;
     }
     if (node.GetSuggestedBufferWidth() <= 0 || node.GetSuggestedBufferHeight() <= 0) {
-        ROSEN_LOGD("Root %{public}s: Negative width or height [%{public}f %{public}f]", ptr->GetName().c_str(),
-            node.GetSuggestedBufferWidth(), node.GetSuggestedBufferHeight());
+        std::string msg = "Root " + ptr->GetName() + ": Negative width or height [" + 
+                          std::to_string(node.GetSuggestedBufferWidth()) + " " + std::to_string(node.GetSuggestedBufferHeight()) + "]";
+        OhosPrintLog(msg.c_str());
+        // ROSEN_LOGD("Root %{public}s: Negative width or height [%{public}f %{public}f]", ptr->GetName().c_str(),
+        //     node.GetSuggestedBufferWidth(), node.GetSuggestedBufferHeight());
         return false;
     }
     return true;
@@ -394,10 +400,12 @@ void RSRenderThreadVisitor::ProcessRootRenderNode(RSRootRenderNode& node)
         ProcessCanvasRenderNode(node);
         return;
     }
+    OhosPrintLog("RSRenderThreadVisitor::ProcessRootRenderNode - 1.1");
     auto ptr = RSNodeMap::Instance().GetNode<RSSurfaceNode>(node.GetRSSurfaceNodeId());
     if (!IsValidRootRenderNode(node)) {
         return;
     }
+    OhosPrintLog("RSRenderThreadVisitor::ProcessRootRenderNode - 1.2");
 #ifndef ROSEN_CROSS_PLATFORM
     RS_OPTIONAL_TRACE_NAME_FMT("RSRenderThreadVisitor::ProcessRootRenderNode nodeId is %" PRIu64
                                " GetIsTextureExportNode is %d",
@@ -408,11 +416,14 @@ void RSRenderThreadVisitor::ProcessRootRenderNode(RSRootRenderNode& node)
     const auto& property = node.GetRenderProperties();
     const float bufferWidth = node.GetSuggestedBufferWidth() * property.GetScaleX();
     const float bufferHeight = node.GetSuggestedBufferHeight() * property.GetScaleY();
+    OhosPrintLog("RSRenderThreadVisitor::ProcessRootRenderNode - 1.3");
     // node's surface size already check, so here we do not need to check return
     // attention: currently surfaceW/H are float values transformed into int implicitly
     (void)curDirtyManager_->SetSurfaceSize(bufferWidth, bufferHeight);
+    OhosPrintLog("RSRenderThreadVisitor::ProcessRootRenderNode - 1.4");
     // keep non-negative rect region within surface
     curDirtyManager_->ClipDirtyRectWithinSurface();
+    OhosPrintLog("RSRenderThreadVisitor::ProcessRootRenderNode - 1.5");
     if (isOpDropped_ && !isRenderForced_ && curDirtyManager_->GetCurrentFrameDirtyRegion().IsEmpty()) {
         RS_TRACE_NAME_FMT("RSRenderThreadVisitor::ProcessRootRenderNode quick skip");
         return;
