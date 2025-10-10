@@ -51,6 +51,8 @@ UINode::UINode(const std::string& tag, int32_t nodeId, bool isRoot)
         distributedUI->AddNewNode(nodeId_);
     } while (false);
 #endif
+    std::string msg = "UINode::UINode tag=" + tag + ",nodeId=" + std::to_string(nodeId);
+    OhosPrintLog(msg.c_str());
     instanceId_ = Container::CurrentId();
     nodeStatus_ = ViewStackProcessor::GetInstance()->IsBuilderNode() ? NodeStatus::BUILDER_NODE_OFF_MAINTREE
                                                                      : NodeStatus::NORMAL_NODE;

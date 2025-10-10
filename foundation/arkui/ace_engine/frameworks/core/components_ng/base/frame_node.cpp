@@ -468,9 +468,8 @@ RefPtr<FrameNode> ohosRoot;
 
 void OhosCreateFrameNodeTree() {
     OhosPrintLog("In OhosCreateFrameNodeTree");
-    auto rp = AceType::MakeRefPtr<LinearLayoutPattern>(true);
     auto tp = AceType::MakeRefPtr<TextPattern>();
-    auto ohosRoot = FrameNode::CreateFrameNode("root", 0, rp, true);
+    auto ohosRoot = ElementRegister::GetInstance()->GetUINodeById(0);
 
     auto text = FrameNode::CreateFrameNode("Text", 1, tp, false);
     auto textLayout = text->GetLayoutPropertyPtr<TextLayoutProperty>();
