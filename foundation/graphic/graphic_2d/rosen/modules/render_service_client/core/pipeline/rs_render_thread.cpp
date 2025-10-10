@@ -551,8 +551,8 @@ void RSRenderThread::Render()
     std::string msg = "RSRenderThread::Render visit rsnode =" + std::to_string(rootNode->GetId());
     OhosPrintLog(msg.c_str());
     std::string dumpTree;
-    rootNode->DumpTree(1,dumpTree.c_str());
-    OhosPrintLog(msg.c_str);
+    rootNode->DumpTree(1,dumpTree);
+    OhosPrintLog(dumpTree.c_str());
 
     if (visitor_ == nullptr) {
         visitor_ = std::make_shared<RSRenderThreadVisitor>();
