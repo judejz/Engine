@@ -217,6 +217,7 @@ void UIContentImpl::Initialize(OHOS::Rosen::Window* window, const std::string& u
 
 void UIContentImpl::CommonInitialize(OHOS::Rosen::Window* window, const std::string& url)
 {
+    OhosPrintLog("UIContentImpl::CommonInitialize Begin");
     ACE_FUNCTION_TRACE();
     window_ = window;
     startUrl_ = url;
@@ -408,6 +409,7 @@ void UIContentImpl::CommonInitialize(OHOS::Rosen::Window* window, const std::str
             pipeline->SetMinPlatformVersion(appInfo->apiCompatibleVersion);
         }
     }
+    OhosPrintLog("UIContentImpl::CommonInitialize End");
 }
 
 void UIContentImpl::InitOnceAceInfo()

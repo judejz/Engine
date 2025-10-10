@@ -1092,7 +1092,7 @@ void Window::DelayNotifyUIContentIfNeeded()
 WMError Window::SetUIContent(const std::string& contentInfo, bool isdistributed,
     AbilityRuntime::Platform::Ability* ability, bool loadContentByName)
 {
-    OhosPrintLog("Window::SetUIContent");
+    OhosPrintLog("Window::SetUIContent Begin");
     using namespace OHOS::Ace::Platform;
     (void)ability;
     if (uiContent_) {
@@ -1113,7 +1113,7 @@ WMError Window::SetUIContent(const std::string& contentInfo, bool isdistributed,
     uiContent_ = std::move(uiContent);
     DelayNotifyUIContentIfNeeded();
     uiContent_->Foreground();
-    OhosPrintLog("Window::SetUIContent successful.");
+    OhosPrintLog("Window::SetUIContent End");
     return WMError::WM_OK;
 }
 
