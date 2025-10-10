@@ -666,7 +666,9 @@ void UIContentImpl::UpdateConfiguration(const std::shared_ptr<OHOS::AbilityRunti
 
 void UIContentImpl::UpdateViewportConfig(const ViewportConfig& config, OHOS::Rosen::WindowSizeChangeReason reason)
 {
-    LOGI("UIContentImpl: UpdateViewportConfig %{public}s", config.ToString().c_str());
+    std::string msg = "UIContentImpl::UpdateViewportConfig: UpdateViewportConfig " + config.ToString() + " Begin";
+    OhosPrintLog(msg.c_str());
+    //LOGI("UIContentImpl: UpdateViewportConfig %{public}s", config.ToString().c_str());
     ACE_SCOPED_TRACE("UpdateViewportConfig %s", config.ToString().c_str());
 
     auto orientation = config.Height() >= config.Width() ? ORIENTATION_PORTRAIT : ORIENTATION_LANDSCAPE;
@@ -691,6 +693,7 @@ void UIContentImpl::UpdateViewportConfig(const ViewportConfig& config, OHOS::Ros
         aceView, config.Width(), config.Height(), config.Orientation(), static_cast<WindowSizeChangeReason>(reason));
     Platform::AceViewSG::SurfacePositionChanged(aceView, config.Left(), config.Top());
     SubwindowManager::GetInstance()->ClearToastInSubwindow();
+    OhosPrintLog("UIContentImpl::UpdateViewportConfig End");
 }
 
 // Control filtering

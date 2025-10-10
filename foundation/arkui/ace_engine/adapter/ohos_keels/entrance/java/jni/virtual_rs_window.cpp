@@ -863,6 +863,7 @@ void Window::CreateSurfaceNode(void* nativeWindow)
 
 void Window::NotifySurfaceChanged(int32_t width, int32_t height, float density)
 {
+    OhosPrintLog("Window::NotifySurfaceChanged Begin");
     rect_.width_ = width;
     rect_.height_ = height;
     NotifySizeChange(rect_);
@@ -893,6 +894,7 @@ void Window::NotifySurfaceChanged(int32_t width, int32_t height, float density)
             listener->OnSurfaceNodeChanged(width, height, density);
         }
     }
+    OhosPrintLog("Window::NotifySurfaceChanged End");
 }
 
 void Window::NotifyKeyboardHeightChanged(int32_t height)

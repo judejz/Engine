@@ -1218,6 +1218,7 @@ const RefPtr<FullScreenManager>& PipelineContext::GetFullScreenManager()
 void PipelineContext::OnSurfaceChanged(int32_t width, int32_t height, WindowSizeChangeReason type,
     const std::shared_ptr<Rosen::RSTransaction>& rsTransaction)
 {
+    OhosPrintLog("PipelineContext::OnSurfaceChanged Begin");
     CHECK_RUN_ON(UI);
     if (NearEqual(rootWidth_, width) && NearEqual(rootHeight_, height) &&
         type == WindowSizeChangeReason::CUSTOM_ANIMATION && !isDensityChanged_) {
@@ -1251,6 +1252,7 @@ void PipelineContext::OnSurfaceChanged(int32_t width, int32_t height, WindowSize
 #else
     SetRootRect(width, height, 0.0);
 #endif
+    OhosPrintLog("PipelineContext::OnSurfaceChanged End");
 }
 
 void PipelineContext::OnLayoutCompleted(const std::string& componentId)

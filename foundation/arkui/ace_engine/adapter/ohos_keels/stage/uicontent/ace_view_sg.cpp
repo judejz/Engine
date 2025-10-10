@@ -35,6 +35,8 @@
 #include "core/event/touch_event.h"
 #include "core/image/image_cache.h"
 
+void OhosPrintLog(const char *msg);
+
 namespace OHOS::Ace::Platform {
 AceViewSG* AceViewSG::CreateView(int32_t instanceId)
 {
@@ -346,11 +348,13 @@ void AceViewSG::NotifySurfaceDestroyed() const
 
 void AceViewSG::NotifySurfaceChanged(int32_t width, int32_t height, WindowSizeChangeReason type)
 {
+    OhosPrintLog("AceViewSG::NotifySurfaceChanged Begin");
     if (viewChangeCallback_) {
         viewChangeCallback_(width, height, type, nullptr);
     }
     width_ = width;
     height_ = height;
+    OhosPrintLog("AceViewSG::NotifySurfaceChanged End");
 }
 
 void AceViewSG::NotifyDensityChanged(double density)
@@ -368,6 +372,7 @@ void AceViewSG::SetViewportMetrics(AceViewSG* view, const ViewportConfig& config
 void AceViewSG::SurfaceChanged(
     AceViewSG* view, int32_t width, int32_t height, int32_t orientation, WindowSizeChangeReason type)
 {
+    OhosPrintLog("AceViewSG::SurfaceChanged Begin");
     CHECK_NULL_VOID(view);
     view->NotifySurfaceChanged(width, height, type);
 
@@ -378,6 +383,7 @@ void AceViewSG::SurfaceChanged(
         CHECK_NULL_VOID(pipelineContext);
         pipelineContext->HideOverlays();
     }
+    OhosPrintLog("AceViewSG::SurfaceChanged End");
 }
 
 void AceViewSG::SurfacePositionChanged(AceViewSG* view, int32_t posX, int32_t posY)
