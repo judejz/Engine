@@ -772,21 +772,21 @@ void AceContainerSG::SetupRootElement()
     ContainerScope scope(instanceId_);
     auto weakContext = AceType::WeakClaim(AceType::RawPtr(pipelineContext_));
     auto setupRootElementTask = [weakContext, isSubContainer = isSubContainer_]() {
-        LOGI("execute SetupRootElement task start.");
+        OhosPrintLog("execute SetupRootElement task start";)
         auto context = weakContext.Upgrade();
         CHECK_NULL_VOID(context);
         if (!isSubContainer) {
             context->SetupRootElement();
         }
-        LOGI("execute SetupRootElement task end.");
+        OhosPrintLog("execute SetupRootElement task end");
     };
 
-    if (GetSettings().usePlatformAsUIThread) {
+    // if (GetSettings().usePlatformAsUIThread) {
         setupRootElementTask();
-    } else {
-        taskExecutor_->PostTask(
-            setupRootElementTask, TaskExecutor::TaskType::UI, "KeelsAceContainerSGSetupRootElement");
-    }
+    // } else {
+    //     taskExecutor_->PostTask(
+    //         setupRootElementTask, TaskExecutor::TaskType::UI, "KeelsAceContainerSGSetupRootElement");
+    // }
     OhosPrintLog("AceContainerSG::SetupRootElement End");
 }
 
