@@ -469,7 +469,8 @@ RefPtr<FrameNode> ohosRoot;
 void OhosCreateFrameNodeTree() {
     OhosPrintLog("In OhosCreateFrameNodeTree");
     auto tp = AceType::MakeRefPtr<TextPattern>();
-    auto ohosRoot = ElementRegister::GetInstance()->GetUINodeById(1);
+    auto ohosRoot = ElementRegister::GetInstance()->GetUINodeById(0);
+    auto ohosStage = ElementRegister::GetInstance()->GetUINodeById(1);
 
     auto text = FrameNode::CreateFrameNode("Text", 2, tp, false);
     auto textLayout = text->GetLayoutPropertyPtr<TextLayoutProperty>();
@@ -478,6 +479,7 @@ void OhosCreateFrameNodeTree() {
     textPattern->SetTextController(AceType::MakeRefPtr<TextController>());
     textPattern->GetTextController()->SetPattern(WeakPtr(textPattern));
     textPattern->ClearSelectionMenu();
+    text->MarkDirtyNode(true,true,64);
 
     auto pipeline = PipelineContext::GetCurrentContext();
     OhosPrintLog("PipelineContext::GetCurrentContext is not null");
@@ -487,10 +489,10 @@ void OhosCreateFrameNodeTree() {
     OhosPrintLog("GetOrCreateGestureEventHub is not null");
     gestureHub->SetTextDraggable(true);
 
-    ohosRoot->SetActive(true, true);
     text->SetActive(true, true);
-    ohosRoot->AddChild(text);
-    ohosRoot->RebuildRenderContextTree();
+    ohosStage->AddChild(text);
+    text->RebuildRenderContextTree();
+    //ohosRoot->RebuildRenderContextTree();
     auto transaction = OHOS::Rosen::RSTransactionProxy::GetInstance();
     transaction->FlushImplicitTransaction(0,"");
     OhosPrintLog("Out OhosCreateFrameNodeTree");
