@@ -606,6 +606,10 @@ RefPtr<FrameNode> FrameNode::GetFrameNode(const std::string& tag, int32_t nodeId
 RefPtr<FrameNode> FrameNode::CreateFrameNode(
     const std::string& tag, int32_t nodeId, const RefPtr<Pattern>& pattern, bool isRoot)
 {
+    std::string msg = "FrameNode::CreateFrameNode tag=" + tag +
+                      ", nodeId=" + std::to_string(nodeId) +
+                      ", isRoot=" + std::to_string((int)isRoot);
+    OhosPrintLog(msg.c_str());
     auto frameNode = MakeRefPtr<FrameNode>(tag, nodeId, pattern, isRoot);
     ElementRegister::GetInstance()->AddUINode(frameNode);
     frameNode->InitializePatternAndContext();
@@ -2010,7 +2014,7 @@ void FrameNode::RebuildRenderContextTree()
     if (pipeline && !pipeline->CheckThreadSafe()) {
         LOGW("RebuildRenderContextTree doesn't run on UI thread!");
     }
-    OhosPrintLog("FrameNode::RebuildRenderContextTree");
+    OhosPrintLog(("FrameNode::RebuildRenderContextTree id=" + std::to_string(GetId())).c_str());
     frameChildren_.clear();
     std::list<RefPtr<FrameNode>> children;
     // generate full children list, including disappear children.
@@ -2214,6 +2218,11 @@ bool FrameNode::RequestParentDirty()
 
 void FrameNode::MarkDirtyNode(bool isMeasureBoundary, bool isRenderBoundary, PropertyChangeFlag extraFlag)
 {
+    std::string msg = "FrameNode::MarkDirtyNode id=" + std::to_string(GetId()) +
+                      ", isMeasureBoundary=" + std::to_string((int)isMeasureBoundary) +
+                      ", isRenderBoundary=" + std::to_string((int)isRenderBoundary) +
+                      ", extraFlag=" + std::to_string(extraFlag);
+    OhosPrintLog(msg.c_str());
     layoutProperty_->UpdatePropertyChangeFlag(extraFlag);
     paintProperty_->UpdatePropertyChangeFlag(extraFlag);
     auto layoutFlag = layoutProperty_->GetPropertyChangeFlag();
@@ -3610,6 +3619,7 @@ void FrameNode::Measure(const std::optional<LayoutConstraintF>& parentConstraint
 // Called to perform layout children.
 void FrameNode::Layout()
 {
+    OhosPrintLog(("FrameNode::Layout id="+std::to_string(GetId())).c_str());
     ACE_LAYOUT_TRACE_BEGIN("Layout[%s][self:%d][parent:%d][key:%s]", GetTag().c_str(), GetId(),
         GetAncestorNodeOfFrame() ? GetAncestorNodeOfFrame()->GetId() : 0, GetInspectorIdValue("").c_str());
     if (layoutProperty_->GetLayoutRect()) {
