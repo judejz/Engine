@@ -395,17 +395,14 @@ void RSRenderThreadVisitor::ProcessChildren(RSRenderNode& node)
 
 void RSRenderThreadVisitor::ProcessRootRenderNode(RSRootRenderNode& node)
 {
-    OhosPrintLog("RSRenderThreadVisitor::ProcessRootRenderNode - 1");
     if (!isIdle_) {
         ProcessCanvasRenderNode(node);
         return;
     }
-    OhosPrintLog("RSRenderThreadVisitor::ProcessRootRenderNode - 1.1");
     auto ptr = RSNodeMap::Instance().GetNode<RSSurfaceNode>(node.GetRSSurfaceNodeId());
     if (!IsValidRootRenderNode(node)) {
         return;
     }
-    OhosPrintLog("RSRenderThreadVisitor::ProcessRootRenderNode - 1.2");
 #ifndef ROSEN_CROSS_PLATFORM
     RS_OPTIONAL_TRACE_NAME_FMT("RSRenderThreadVisitor::ProcessRootRenderNode nodeId is %" PRIu64
                                " GetIsTextureExportNode is %d",
@@ -416,20 +413,15 @@ void RSRenderThreadVisitor::ProcessRootRenderNode(RSRootRenderNode& node)
     const auto& property = node.GetRenderProperties();
     const float bufferWidth = node.GetSuggestedBufferWidth() * property.GetScaleX();
     const float bufferHeight = node.GetSuggestedBufferHeight() * property.GetScaleY();
-    OhosPrintLog("RSRenderThreadVisitor::ProcessRootRenderNode - 1.3");
     // node's surface size already check, so here we do not need to check return
     // attention: currently surfaceW/H are float values transformed into int implicitly
     (void)curDirtyManager_->SetSurfaceSize(bufferWidth, bufferHeight);
-    OhosPrintLog("RSRenderThreadVisitor::ProcessRootRenderNode - 1.4");
     // keep non-negative rect region within surface
     curDirtyManager_->ClipDirtyRectWithinSurface();
-    OhosPrintLog("RSRenderThreadVisitor::ProcessRootRenderNode - 1.5");
     if (isOpDropped_ && !isRenderForced_ && curDirtyManager_->GetCurrentFrameDirtyRegion().IsEmpty()) {
         RS_TRACE_NAME_FMT("RSRenderThreadVisitor::ProcessRootRenderNode quick skip");
         return;
     }
-
-    OhosPrintLog("RSRenderThreadVisitor::ProcessRootRenderNode - 2");
 
     auto surfaceNodeColorSpace = ptr->GetColorSpace();
 #ifdef NEW_RENDER_CONTEXT
@@ -442,8 +434,6 @@ void RSRenderThreadVisitor::ProcessRootRenderNode(RSRootRenderNode& node)
         return;
     }
 
-    OhosPrintLog("RSRenderThreadVisitor::ProcessRootRenderNode - 3");
-
     // Update queue size for each process loop in case it dynamically changes
     queueSize_ = rsSurface->GetQueueSize();
 
@@ -452,8 +442,6 @@ void RSRenderThreadVisitor::ProcessRootRenderNode(RSRootRenderNode& node)
         ROSEN_LOGD("Set new colorspace %{public}d to rsSurface", surfaceNodeColorSpace);
         rsSurface->SetColorSpace(surfaceNodeColorSpace);
     }
-
-    OhosPrintLog("RSRenderThreadVisitor::ProcessRootRenderNode - 4");
 
 #if defined(ACE_ENABLE_GL) || defined(ACE_ENABLE_VK)
 #if defined(NEW_RENDER_CONTEXT)
@@ -478,8 +466,6 @@ void RSRenderThreadVisitor::ProcessRootRenderNode(RSRootRenderNode& node)
     }
 #endif
 
-    OhosPrintLog("RSRenderThreadVisitor::ProcessRootRenderNode - 5");
-
     uiTimestamp_ = RSRenderThread::Instance().GetUITimestamp();
     RS_TRACE_BEGIN(ptr->GetName() + " rsSurface->RequestFrame");
 #ifdef ROSEN_OHOS
@@ -502,17 +488,12 @@ void RSRenderThreadVisitor::ProcessRootRenderNode(RSRootRenderNode& node)
 
     auto surface = surfaceFrame->GetSurface();
 
-    std::string msg = "RSRenderThreadVisitor::ProcessRootRenderNode - 6 surface_is_null=" +
-                      std::to_string((int)(surface==nullptr));
-
     OhosPrintLog(msg.c_str());
 
     if (surface == nullptr) {
         ROSEN_LOGE("surface null.");
         return;
     }
-
-    OhosPrintLog("RSRenderThreadVisitor::ProcessRootRenderNode - 7");
 
     if (surface->GetCanvas() == nullptr) {
         ROSEN_LOGE("surface.GetCanvas is null.");
