@@ -20,6 +20,8 @@
 #include "modifier/rs_modifier_manager_map.h"
 #include "platform/common/rs_log.h"
 
+void OhosPrintLog(const char *msg);
+
 namespace OHOS {
 namespace Rosen {
 void RSModifier::AttachProperty(const std::shared_ptr<RSPropertyBase>& property)
@@ -48,6 +50,8 @@ void RSModifier::SetDirty(const bool isDirty)
         ROSEN_LOGE("Modifier manager is null while mark modifier dirty Id: %{public}" PRIu64 "!", GetPropertyId());
         return;
     }
+
+    OhosPrintLog("RSModifier::SetDirty");
 
     modifierManager->AddModifier(shared_from_this());
 }

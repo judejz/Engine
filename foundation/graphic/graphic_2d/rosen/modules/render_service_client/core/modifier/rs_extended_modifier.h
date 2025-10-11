@@ -24,6 +24,8 @@
 #include "transaction/rs_transaction_proxy.h"
 #include "ui/rs_canvas_node.h"
 
+void OhosPrintLog(const char *msg);
+
 namespace OHOS {
 namespace Rosen {
 struct RSDrawingContext {
@@ -94,6 +96,7 @@ protected:
         if (transactionProxy != nullptr) {
             transactionProxy->AddCommand(command, node->IsRenderServiceNode());
         }
+        OhosPrintLog("RSExtendedModifier::UpdateToRender RSUpdatePropertyDrawCmdList");
     }
 
 private:
