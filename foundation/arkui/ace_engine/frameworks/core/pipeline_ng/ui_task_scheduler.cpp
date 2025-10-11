@@ -29,6 +29,9 @@
 #include "core/components_ng/pattern/custom/custom_node.h"
 #include "core/components_v2/inspector/inspector_constants.h"
 #include "core/pipeline_ng/pipeline_context.h"
+#include <string>
+
+void OhosPrintLog(const char *msg);
 
 namespace OHOS::Ace::NG {
 namespace {
@@ -54,6 +57,7 @@ void UITaskScheduler::AddDirtyLayoutNode(const RefPtr<FrameNode>& dirty)
 {
     CHECK_RUN_ON(UI);
     CHECK_NULL_VOID(dirty);
+    OhosPrintLog(("UITaskScheduler::AddDirtyLayoutNode id=" + std::to_string(dirty->GetId())).c_str());
     dirtyLayoutNodes_.emplace_back(dirty);
 }
 
@@ -61,6 +65,7 @@ void UITaskScheduler::AddLayoutNode(const RefPtr<FrameNode>& layoutNode)
 {
     CHECK_RUN_ON(UI);
     CHECK_NULL_VOID(layoutNode);
+    OhosPrintLog(("UITaskScheduler::AddLayoutNode id=" + std::to_string(layoutNode->GetId())).c_str());
     layoutNodes_.emplace_back(layoutNode);
 }
 
@@ -69,6 +74,7 @@ void UITaskScheduler::SetLayoutNodeRect()
     if (layoutNodes_.empty()) {
         return;
     }
+    OhosPrintLog("UITaskScheduler::SetLayoutNodeRect");
     auto layoutNodes = std::move(layoutNodes_);
     LayoutNodesSet layoutNodesSet(layoutNodes.begin(), layoutNodes.end());
 
@@ -92,6 +98,7 @@ void UITaskScheduler::AddDirtyRenderNode(const RefPtr<FrameNode>& dirty)
 {
     CHECK_RUN_ON(UI);
     CHECK_NULL_VOID(dirty);
+    OhosPrintLog(("UITaskScheduler::AddDirtyRenderNode id=" + std::to_string(dirty->GetId())).c_str());
     auto result = dirtyRenderNodes_[dirty->GetPageId()].emplace(dirty);
     if (!result.second) {
         LOGW("Fail to emplace %{public}s render node", dirty->GetTag().c_str());
@@ -124,6 +131,11 @@ void UITaskScheduler::FlushLayoutTask(bool forceUseMainThread)
 {
     CHECK_RUN_ON(UI);
     ACE_FUNCTION_TRACE();
+    std::string msg = "UITaskScheduler::FlushLayoutTask layout nodes:";
+    for(const auto& n : dirtyLayoutNodes_) {
+        msg += " " + std::to_string(n->GetId());
+    }
+    OhosPrintLog(msg.c_str());
     if (dirtyLayoutNodes_.empty()) {
         return;
     }
@@ -168,6 +180,14 @@ void UITaskScheduler::FlushLayoutTask(bool forceUseMainThread)
 void UITaskScheduler::FlushRenderTask(bool forceUseMainThread)
 {
     CHECK_RUN_ON(UI);
+    std::string msg = "UITaskScheduler::FlushRenderTask render nodes:";
+    for(const auto& n: dirtyRenderNodes_) {
+        for(const auto &d: n.second){
+            msg += " " + std::to_string(d->GetId());
+        }
+    }
+    OhosPrintLog(msg.c_str());
+
     if (FrameReport::GetInstance().GetEnable()) {
         FrameReport::GetInstance().BeginFlushRender();
     }
@@ -226,6 +246,7 @@ void UITaskScheduler::FlushTask(bool triggeredByImplicitAnimation)
 {
     CHECK_RUN_ON(UI);
     ACE_SCOPED_TRACE("UITaskScheduler::FlushTask");
+    OhosPrintLog("UITaskScheduler::FlushTask");
     FlushLayoutTask();
     if (NeedAdditionalLayout()) {
         FlushLayoutTask();
