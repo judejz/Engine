@@ -101,7 +101,8 @@ void UITaskScheduler::AddDirtyRenderNode(const RefPtr<FrameNode>& dirty)
     OhosPrintLog(("UITaskScheduler::AddDirtyRenderNode id=" + std::to_string(dirty->GetId())).c_str());
     auto result = dirtyRenderNodes_[dirty->GetPageId()].emplace(dirty);
     if (!result.second) {
-        LOGW("Fail to emplace %{public}s render node", dirty->GetTag().c_str());
+        OhosPrintLog(("UITaskScheduler::AddDirtyRenderNode Failed to emplace render node id=" + std::to_string(dirty->GetId())).c_str());
+        //LOGW("Fail to emplace %{public}s render node", dirty->GetTag().c_str());
     }
 }
 
@@ -180,7 +181,7 @@ void UITaskScheduler::FlushLayoutTask(bool forceUseMainThread)
 void UITaskScheduler::FlushRenderTask(bool forceUseMainThread)
 {
     CHECK_RUN_ON(UI);
-    std::string msg = "UITaskScheduler::FlushRenderTask render nodes:";
+    std::string msg = "UITaskScheduler::FlushRenderTask render nodes size = " + std::to_string(dirtyRenderNodes_.size()) + ", ids =";
     for(const auto& n: dirtyRenderNodes_) {
         for(const auto &d: n.second){
             msg += " " + std::to_string(d->GetId());

@@ -507,7 +507,7 @@ void OhosCreateFrameNodeTree() {
     textConstraint.parentIdealSize.SetHeight(2506);
     text->Measure(textConstraint);
     text->Layout();
-    text->MarkDirtyNode(true,true,0);
+    //text->MarkDirtyNode(true,true,0);
     text->MarkNeedRender(true);
 
     //(AceType::DynamicCast<FrameNode>(ohosRoot))->Layout();
@@ -518,6 +518,9 @@ void OhosCreateFrameNodeTree() {
     auto transaction = OHOS::Rosen::RSTransactionProxy::GetInstance();
     transaction->FlushImplicitTransaction(0,"");
     OhosPrintLog("Out OhosCreateFrameNodeTree");
+
+    //auto pipeline = PipelineContext::GetCurrentContext();
+    pipeline->FlushVsync(0,0);
 }
 
 FrameNode::FrameNode(
@@ -2255,28 +2258,21 @@ void FrameNode::MarkDirtyNode(bool isMeasureBoundary, bool isRenderBoundary, Pro
     if (CheckNoChanged(layoutFlag | paintFlag)) {
         return;
     }
-    OhosPrintLog("FrameNode::MarkDirtyNode -1");
     auto context = GetContext();
     CHECK_NULL_VOID(context);
-
-    OhosPrintLog("FrameNode::MarkDirtyNode -2");
     if (CheckNeedRequestMeasureAndLayout(layoutFlag)) {
-        OhosPrintLog("FrameNode::MarkDirtyNode -3");
         if ((!isMeasureBoundary && IsNeedRequestParentMeasure())) {
             if (RequestParentDirty()) {
                 return;
             }
         }
-        OhosPrintLog("FrameNode::MarkDirtyNode -4");
         if (isLayoutDirtyMarked_) {
             return;
         }
-        OhosPrintLog("FrameNode::MarkDirtyNode -5");
         isLayoutDirtyMarked_ = true;
         context->AddDirtyLayoutNode(Claim(this));
         return;
     }
-    OhosPrintLog("FrameNode::MarkDirtyNode -6");
     layoutProperty_->CleanDirty();
     MarkNeedRender(isRenderBoundary);
 }
@@ -3598,10 +3594,7 @@ void FrameNode::Measure(const std::optional<LayoutConstraintF>& parentConstraint
     geometryNode_->UpdatePaddingWithBorder(layoutProperty_->CreatePaddingAndBorder());
 
     isConstraintNotChanged_ = layoutProperty_->ConstraintEqual(preConstraint, contentConstraint);
-
     isLayoutDirtyMarked_ = false;
-
-    OhosPrintLog("FrameNode::Measure -4");
     if (isConstraintNotChanged_) {
         if (!CheckNeedForceMeasureAndLayout()) {
             ACE_SCOPED_TRACE("SkipMeasure [%s][self:%d]", GetTag().c_str(), GetId());
@@ -3613,14 +3606,8 @@ void FrameNode::Measure(const std::optional<LayoutConstraintF>& parentConstraint
         contentConstraintChanges_.UpdateFlags(contentConstraint, layoutProperty_->GetContentLayoutConstraint());
         constraintChanges_.UpdateFlags(preConstraint, layoutProperty_->GetLayoutConstraint());
     }
-    OhosPrintLog("FrameNode::Measure -5");
-
     GetPercentSensitive();
-
-    OhosPrintLog("FrameNode::Measure -5.1");
-
     if (extensionHandler_ && !extensionHandler_->HasDrawModifier()) {
-        OhosPrintLog("FrameNode::Measure -5.2");
         auto extensionLayoutConstraint =
             ExtensionLayoutConstraint::Create(GetLayoutProperty()->GetLayoutConstraint().value());
         extensionHandler_->SetInnerMeasureImpl([this](const ExtensionLayoutConstraint&) {
@@ -3631,20 +3618,13 @@ void FrameNode::Measure(const std::optional<LayoutConstraintF>& parentConstraint
             layoutAlgorithm_->Measure(this);
         });
         extensionHandler_->Measure(extensionLayoutConstraint);
-        OhosPrintLog("FrameNode::Measure -5.3");
     } else {
-        OhosPrintLog("FrameNode::Measure -5.4");
         auto size = layoutAlgorithm_->MeasureContent(layoutProperty_->CreateContentConstraint(), this);
-        OhosPrintLog("FrameNode::Measure -5.4.1");
         if (size.has_value()) {
-            OhosPrintLog("FrameNode::Measure -5.4.2");
             geometryNode_->SetContentSize(size.value());
-            OhosPrintLog("FrameNode::Measure -5.4.3");
         }
-        OhosPrintLog("FrameNode::Measure -5.5"); 
         layoutAlgorithm_->Measure(this);
     }
-    OhosPrintLog("FrameNode::Measure -6");
 
     if (overlayNode_) {
         overlayNode_->Measure(layoutProperty_->CreateChildConstraint());
@@ -3660,7 +3640,6 @@ void FrameNode::Measure(const std::optional<LayoutConstraintF>& parentConstraint
         auto height = width / aspectRatio;
         geometryNode_->SetFrameSize(SizeF({ width, height }));
     }
-    OhosPrintLog("FrameNode::Measure -7");
 
     layoutProperty_->UpdatePropertyChangeFlag(PROPERTY_UPDATE_LAYOUT);
     ACE_LAYOUT_TRACE_END()
