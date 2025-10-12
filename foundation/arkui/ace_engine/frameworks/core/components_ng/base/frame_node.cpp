@@ -78,6 +78,10 @@
 
 void OhosPrintLog(const char *msg);
 
+namespace OHOS::Ace {
+    void OhosSetLocal();
+}
+
 namespace {
 constexpr double VISIBLE_RATIO_MIN = 0.0;
 constexpr double VISIBLE_RATIO_MAX = 1.0;
@@ -111,6 +115,7 @@ constexpr float HIGHT_RATIO_LIMIT = 0.8;
 // Min area for OPINC
 constexpr int32_t MIN_OPINC_AREA = 10000;
 } // namespace
+
 namespace OHOS::Ace::NG {
 
 const std::set<std::string> FrameNode::layoutTags_ = { "Flex", "Stack", "Row", "Column", "WindowScene", "root",
@@ -469,6 +474,7 @@ RefPtr<FrameNode> ohosRoot;
 
 void OhosCreateFrameNodeTree() {
     OhosPrintLog("In OhosCreateFrameNodeTree");
+    OHOS::Ace::OhosSetLocal();
     auto tp = AceType::MakeRefPtr<TextPattern>();
     auto ohosRoot = ElementRegister::GetInstance()->GetUINodeById(0);
     auto ohosStage = ElementRegister::GetInstance()->GetUINodeById(1);
@@ -3557,7 +3563,6 @@ void FrameNode::Measure(const std::optional<LayoutConstraintF>& parentConstraint
         ACE_LAYOUT_TRACE_END()
         return;
     }
-    OhosPrintLog("FrameNode::Measure -1");
     if (!isActive_) {
         layoutProperty_->UpdatePropertyChangeFlag(PROPERTY_UPDATE_MEASURE);
     }
@@ -3567,7 +3572,6 @@ void FrameNode::Measure(const std::optional<LayoutConstraintF>& parentConstraint
         ACE_LAYOUT_TRACE_END()
         return;
     }
-    OhosPrintLog("FrameNode::Measure -2");
 
     const auto& geometryTransition = layoutProperty_->GetGeometryTransition();
     if (geometryTransition != nullptr && geometryTransition->IsRunning(WeakClaim(this))) {
@@ -3584,9 +3588,6 @@ void FrameNode::Measure(const std::optional<LayoutConstraintF>& parentConstraint
     } else {
         CreateRootConstraint();
     }
-
-    OhosPrintLog("FrameNode::Measure -3");
-
     layoutProperty_->UpdateContentConstraint();
     geometryNode_->UpdateMargin(layoutProperty_->CreateMargin());
     geometryNode_->UpdatePaddingWithBorder(layoutProperty_->CreatePaddingAndBorder());
