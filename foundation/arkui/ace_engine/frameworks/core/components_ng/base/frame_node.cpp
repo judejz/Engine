@@ -479,6 +479,7 @@ void OhosCreateFrameNodeTree() {
     textPattern->SetTextController(AceType::MakeRefPtr<TextController>());
     textPattern->GetTextController()->SetPattern(WeakPtr(textPattern));
     textPattern->ClearSelectionMenu();
+    text->Layout();
     text->MarkDirtyNode(true,true,64);
 
     auto pipeline = PipelineContext::GetCurrentContext();
