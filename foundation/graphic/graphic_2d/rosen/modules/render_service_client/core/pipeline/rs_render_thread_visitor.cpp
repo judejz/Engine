@@ -159,6 +159,8 @@ void RSRenderThreadVisitor::PrepareCanvasRenderNode(RSCanvasRenderNode& node)
     if (!node.ShouldPaint() || curDirtyManager_ == nullptr) {
         return;
     }
+
+    OhosPrintLog(("RSRenderThreadVisitor::PrepareCanvasRenderNode id="+std::to_string(node.GetId())).c_str());
     bool dirtyFlag = dirtyFlag_;
     auto nodeParent = node.GetParent().lock();
     dirtyFlag_ = node.Update(*curDirtyManager_, nodeParent, dirtyFlag_);
@@ -631,6 +633,7 @@ void RSRenderThreadVisitor::ProcessCanvasRenderNode(RSCanvasRenderNode& node)
         return;
     }
 #endif
+    OhosPrintLog(("RSRenderThreadVisitor::ProcessCanvasRenderNode id="+std::to_string(node.GetId())).c_str());
     const auto& property = node.GetRenderProperties();
     if (property.IsSpherizeValid()) {
         if (node.GetCacheType() != CacheType::ANIMATE_PROPERTY) {

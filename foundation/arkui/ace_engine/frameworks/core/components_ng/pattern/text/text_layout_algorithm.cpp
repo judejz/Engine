@@ -280,6 +280,7 @@ std::string TextLayoutAlgorithm::StringOutBoundProtection(int32_t position, int3
 bool TextLayoutAlgorithm::CreateParagraph(
     const TextStyle& textStyle, std::string content, LayoutWrapper* layoutWrapper, double maxWidth)
 {
+    OhosPrintLog(("TextLayoutAlgorithm::CreateParagraph content="+content).c_str());
     if (!paragraphManager_) {
         paragraphManager_ = AceType::MakeRefPtr<ParagraphManager>();
     }
