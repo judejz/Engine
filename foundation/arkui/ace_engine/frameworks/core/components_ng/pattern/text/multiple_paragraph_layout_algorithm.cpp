@@ -33,8 +33,6 @@
 #include "core/pipeline_ng/pipeline_context.h"
 #include "frameworks/bridge/common/utils/utils.h"
 
-void OhosPrintLog(const char *msg);
-
 namespace OHOS::Ace::NG {
 namespace {
 constexpr int32_t SYMBOL_SPAN_LENGTH = 2;
@@ -340,7 +338,6 @@ OffsetF MultipleParagraphLayoutAlgorithm::SetContentOffset(LayoutWrapper* layout
 ParagraphStyle MultipleParagraphLayoutAlgorithm::GetParagraphStyle(
     const TextStyle& textStyle, const std::string& content, LayoutWrapper* layoutWrapper) const
 {
-    OhosPrintLog("MultipleParagraphLayoutAlgorithm::GetParagraphStyle");
     return { .direction = GetTextDirection(content, layoutWrapper),
         .align = textStyle.GetTextAlign(),
         .maxLines = static_cast<int32_t>(textStyle.GetMaxLines()) < 0 ? UINT32_MAX : textStyle.GetMaxLines(),
@@ -355,19 +352,16 @@ ParagraphStyle MultipleParagraphLayoutAlgorithm::GetParagraphStyle(
 TextDirection MultipleParagraphLayoutAlgorithm::GetTextDirection(
     const std::string& content, LayoutWrapper* layoutWrapper)
 {
-    OhosPrintLog("MultipleParagraphLayoutAlgorithm::GetTextDirection");
     auto textLayoutProperty = DynamicCast<TextLayoutProperty>(layoutWrapper->GetLayoutProperty());
     CHECK_NULL_RETURN(textLayoutProperty, TextDirection::LTR);
 
     auto direction = textLayoutProperty->GetLayoutDirection();
     if (direction == TextDirection::LTR || direction == TextDirection::RTL) {
-        OhosPrintLog("MultipleParagraphLayoutAlgorithm::GetTextDirection-1");
         return direction;
     }
 
     bool isRtl = AceApplicationInfo::GetInstance().IsRightToLeft();
     if (isRtl) {
-        OhosPrintLog("MultipleParagraphLayoutAlgorithm::GetTextDirection-2");
         return TextDirection::RTL;
     }
 
@@ -375,17 +369,13 @@ TextDirection MultipleParagraphLayoutAlgorithm::GetTextDirection(
     auto showingTextForWString = StringUtils::ToWstring(content);
     for (const auto& charOfShowingText : showingTextForWString) {
         if (TextLayoutadapter::IsLeftToRight(charOfShowingText)) {
-            OhosPrintLog("MultipleParagraphLayoutAlgorithm::GetTextDirection-3");
             return TextDirection::LTR;
         } else if (TextLayoutadapter::IsRightToLeft(charOfShowingText)) {
-            OhosPrintLog("MultipleParagraphLayoutAlgorithm::GetTextDirection-4");
             return TextDirection::RTL;
         } else if (TextLayoutadapter::IsRightTOLeftArabic(charOfShowingText)) {
-            OhosPrintLog("MultipleParagraphLayoutAlgorithm::GetTextDirection-5");
             return TextDirection::RTL;
         }
     }
-    OhosPrintLog("MultipleParagraphLayoutAlgorithm::GetTextDirection-6");
     return textDirection;
 }
 

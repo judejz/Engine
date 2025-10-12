@@ -128,24 +128,18 @@ std::optional<SizeF> TextLayoutAlgorithm::MeasureContent(
         isMarquee_ = true;
         return BuildTextRaceParagraph(textStyle, textLayoutProperty, contentConstraint, layoutWrapper);
     }
-    OhosPrintLog("TextLayoutAlgorithm::MeasureContent -1");
     if (isSpanStringMode_) {
         if (spanStringHasMaxLines_) {
-            OhosPrintLog("TextLayoutAlgorithm::MeasureContent -1.1");
             textStyle.SetMaxLines(UINT32_MAX);
         }
-        OhosPrintLog("TextLayoutAlgorithm::MeasureContent -1.2");
         textStyle_ = textStyle;
         BuildParagraph(textStyle, textLayoutProperty, contentConstraint, layoutWrapper);
     } else {
         textStyle_ = textStyle;
-        OhosPrintLog("TextLayoutAlgorithm::MeasureContent -1.3");
         if (!AddPropertiesAndAnimations(textStyle, textLayoutProperty, contentConstraint, layoutWrapper)) {
-            OhosPrintLog("TextLayoutAlgorithm::MeasureContent -1.4");
             return std::nullopt;
         }
     }
-    OhosPrintLog("TextLayoutAlgorithm::MeasureContent -2");
     textStyle_ = textStyle;
     baselineOffset_ =
         textStyle.GetBaselineOffset().ConvertToPxDistribute(textStyle.GetMinFontScale(), textStyle.GetMaxFontScale());
@@ -157,13 +151,11 @@ std::optional<SizeF> TextLayoutAlgorithm::MeasureContent(
     auto maxWidth = paragraphManager_->GetMaxWidth();
     auto longestLine = paragraphManager_->GetLongestLine();
     auto heightFinal = static_cast<float>(height + std::fabs(baselineOffset_));
-    OhosPrintLog("TextLayoutAlgorithm::MeasureContent -3");
     if (contentConstraint.selfIdealSize.Height().has_value()) {
         heightFinal = std::min(heightFinal, contentConstraint.selfIdealSize.Height().value());
     } else {
         heightFinal = std::min(heightFinal, contentConstraint.maxSize.Height());
     }
-    OhosPrintLog("TextLayoutAlgorithm::MeasureContent -3");
     if (SystemProperties::GetDebugEnabled()) {
         TAG_LOGI(AceLogTag::ACE_TEXT, "MeasureContent[id:%d][w:%f][h:%f][lineW:%f][height:%f]", host->GetId(), maxWidth,
             heightFinal, longestLine, height);
@@ -174,7 +166,6 @@ std::optional<SizeF> TextLayoutAlgorithm::MeasureContent(
             textStyle.GetFontSize().ConvertToPxDistribute(textStyle.GetMinFontScale(), textStyle.GetMaxFontScale()));
         return SizeF {};
     }
-    OhosPrintLog("TextLayoutAlgorithm::MeasureContent -5");
     return SizeF(maxWidth, heightFinal);
 }
 
@@ -182,19 +173,15 @@ bool TextLayoutAlgorithm::AddPropertiesAndAnimations(TextStyle& textStyle,
     const RefPtr<TextLayoutProperty>& textLayoutProperty, const LayoutConstraintF& contentConstraint,
     LayoutWrapper* layoutWrapper)
 {
-    OhosPrintLog("TextLayoutAlgorithm::AddPropertiesAndAnimations");
     bool result = false;
     switch (textLayoutProperty->GetHeightAdaptivePolicyValue(TextHeightAdaptivePolicy::MAX_LINES_FIRST)) {
         case TextHeightAdaptivePolicy::MAX_LINES_FIRST:
-            OhosPrintLog("TextLayoutAlgorithm::AddPropertiesAndAnimations-1");
             result = BuildParagraph(textStyle, textLayoutProperty, contentConstraint, layoutWrapper);
             break;
         case TextHeightAdaptivePolicy::MIN_FONT_SIZE_FIRST:
-            OhosPrintLog("TextLayoutAlgorithm::AddPropertiesAndAnimations-2");
             result = BuildParagraphAdaptUseMinFontSize(textStyle, textLayoutProperty, contentConstraint, layoutWrapper);
             break;
         case TextHeightAdaptivePolicy::LAYOUT_CONSTRAINT_FIRST:
-            OhosPrintLog("TextLayoutAlgorithm::AddPropertiesAndAnimations-3");
             result =
                 BuildParagraphAdaptUseLayoutConstraint(textStyle, textLayoutProperty, contentConstraint, layoutWrapper);
             break;
@@ -293,7 +280,6 @@ std::string TextLayoutAlgorithm::StringOutBoundProtection(int32_t position, int3
 bool TextLayoutAlgorithm::CreateParagraph(
     const TextStyle& textStyle, std::string content, LayoutWrapper* layoutWrapper, double maxWidth)
 {
-    OhosPrintLog(("TextLayoutAlgorithm::CreateParagraph content=" + content).c_str());
     if (!paragraphManager_) {
         paragraphManager_ = AceType::MakeRefPtr<ParagraphManager>();
     }
@@ -302,43 +288,31 @@ bool TextLayoutAlgorithm::CreateParagraph(
     CHECK_NULL_RETURN(frameNode, false);
     auto pattern = frameNode->GetPattern<TextPattern>();
     CHECK_NULL_RETURN(pattern, false);
-    OhosPrintLog("TextLayoutAlgorithm::CreateParagraph -1");
     pattern->ClearCustomSpanPlaceholderInfo();
-    OhosPrintLog("TextLayoutAlgorithm::CreateParagraph -1.1");
     if (pattern->IsSensitiveEnalbe()) {
-        OhosPrintLog("TextLayoutAlgorithm::CreateParagraph -1.2");
         UpdateSensitiveContent(content);
     }
-    OhosPrintLog("TextLayoutAlgorithm::CreateParagraph -1.3");
     auto useExternalParagraph = pattern->GetExternalParagraph() && !pattern->NeedShowAIDetect();
-    OhosPrintLog("TextLayoutAlgorithm::CreateParagraph -1.4");
     auto externalParagraphStyle = pattern->GetExternalParagraphStyle();
-    OhosPrintLog("TextLayoutAlgorithm::CreateParagraph -1.5");
     auto paraStyle = GetParagraphStyle(textStyle, content, layoutWrapper);
-    OhosPrintLog("TextLayoutAlgorithm::CreateParagraph -2");
     if (pattern->GetExternalParagraph()) {
         if (!useExternalParagraph && externalParagraphStyle) {
             paraStyle = externalParagraphStyle.value();
         }
     }
-    OhosPrintLog("TextLayoutAlgorithm::CreateParagraph -3");
     if (Container::GreatOrEqualAPIVersion(PlatformVersion::VERSION_ELEVEN) || isSpanStringMode_) {
         paraStyle.fontSize =
             textStyle.GetFontSize().ConvertToPxDistribute(textStyle.GetMinFontScale(), textStyle.GetMaxFontScale());
     }
-    OhosPrintLog("TextLayoutAlgorithm::CreateParagraph -4");
     paraStyle.leadingMarginAlign = Alignment::CENTER;
     // SymbolGlyph
     if (frameNode->GetTag() == V2::SYMBOL_ETS_TAG) {
         return UpdateSymbolTextStyle(textStyle, paraStyle, layoutWrapper, frameNode);
     }
-    OhosPrintLog("TextLayoutAlgorithm::CreateParagraph -5");
     if (spans_.empty() || useExternalParagraph) {
-        OhosPrintLog("TextLayoutAlgorithm::CreateParagraph -6");
         // only use for text.
         return UpdateSingleParagraph(layoutWrapper, paraStyle, textStyle, content, maxWidth);
     } else {
-        OhosPrintLog("TextLayoutAlgorithm::CreateParagraph -7");
         return UpdateParagraphBySpan(layoutWrapper, paraStyle, maxWidth, textStyle);
     }
 }
@@ -404,25 +378,19 @@ void TextLayoutAlgorithm::CreateParagraphDrag(
 bool TextLayoutAlgorithm::CreateParagraphAndLayout(const TextStyle& textStyle, const std::string& content,
     const LayoutConstraintF& contentConstraint, LayoutWrapper* layoutWrapper, bool needLayout)
 {
-    OhosPrintLog("TextLayoutAlgorithm::CreateParagraphAndLayout");
     auto maxSize = MultipleParagraphLayoutAlgorithm::GetMaxMeasureSize(contentConstraint);
     ACE_TEXT_SCOPED_TRACE("CreateParagraphAndLayout[maxSize:%s][Len:%d]", maxSize.ToString().c_str(),
         static_cast<int32_t>(content.length()));
-    OhosPrintLog("TextLayoutAlgorithm::CreateParagraphAndLayout -1");
     if (!CreateParagraph(textStyle, content, layoutWrapper, maxSize.Width())) {
         return false;
     }
-    OhosPrintLog("TextLayoutAlgorithm::CreateParagraphAndLayout -2");
     CHECK_NULL_RETURN(paragraphManager_, false);
     auto paragraphInfo = paragraphManager_->GetParagraphs();
-    OhosPrintLog("TextLayoutAlgorithm::CreateParagraphAndLayout -3");
     for (auto pIter = paragraphInfo.begin(); pIter != paragraphInfo.end(); pIter++) {
-        OhosPrintLog("TextLayoutAlgorithm::CreateParagraphAndLayout -4");
         auto paragraph = pIter->paragraph;
         CHECK_NULL_RETURN(paragraph, false);
         paragraph->Layout(maxSize.Width());
     }
-    OhosPrintLog("TextLayoutAlgorithm::CreateParagraphAndLayout -5");
     return true;
 }
 
@@ -529,29 +497,22 @@ bool TextLayoutAlgorithm::UpdateSingleParagraph(LayoutWrapper* layoutWrapper, Pa
 bool TextLayoutAlgorithm::BuildParagraph(TextStyle& textStyle, const RefPtr<TextLayoutProperty>& layoutProperty,
     const LayoutConstraintF& contentConstraint, LayoutWrapper* layoutWrapper)
 {
-    OhosPrintLog("TextLayoutAlgorithm::BuildParagraph");
     auto host = layoutWrapper->GetHostNode();
     CHECK_NULL_RETURN(host, false);
     auto pattern = host->GetPattern<TextPattern>();
     CHECK_NULL_RETURN(pattern, false);
     pattern->DumpRecord(",BuildParagraph id:" + std::to_string(host->GetId()));
-    OhosPrintLog("TextLayoutAlgorithm::BuildParagraph-1");
     if (!textStyle.GetAdaptTextSize() || !spans_.empty()) {
-        OhosPrintLog("TextLayoutAlgorithm::BuildParagraph-2");
         if (!CreateParagraphAndLayout(
                 textStyle, layoutProperty->GetContent().value_or(""), contentConstraint, layoutWrapper)) {
             TAG_LOGE(AceLogTag::ACE_TEXT, "create paragraph error");
-            OhosPrintLog("TextLayoutAlgorithm::BuildParagraph-3");
             return false;
         }
     } else {
-        OhosPrintLog("TextLayoutAlgorithm::BuildParagraph-4");
         if (!AdaptMinTextSize(textStyle, layoutProperty->GetContent().value_or(""), contentConstraint, layoutWrapper)) {
-            OhosPrintLog("TextLayoutAlgorithm::BuildParagraph-5");
             return false;
         }
     }
-    OhosPrintLog("TextLayoutAlgorithm::BuildParagraph-6");
     return ParagraphReLayout(contentConstraint);
 }
 

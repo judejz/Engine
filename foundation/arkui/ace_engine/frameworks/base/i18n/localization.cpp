@@ -53,8 +53,6 @@
 #include "base/utils/string_utils.h"
 #include "base/utils/utils.h"
 
-void OhosPrintLog(const char *msg);
-
 namespace OHOS::Ace {
 
 using namespace icu;
@@ -267,7 +265,6 @@ std::string Localization::GetLanguageTag()
 
 std::string Localization::GetFontLocale()
 {
-    OhosPrintLog("Localization::GetFontLocale");
     WaitingForInit();
     return fontLocale_;
 }
