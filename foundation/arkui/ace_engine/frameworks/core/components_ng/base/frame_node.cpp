@@ -516,11 +516,10 @@ void OhosCreateFrameNodeTree() {
     ohosStage->RebuildRenderContextTree();
     ohosRoot->RebuildRenderContextTree();
     auto transaction = OHOS::Rosen::RSTransactionProxy::GetInstance();
-    transaction->FlushImplicitTransaction(0,"");
-    OhosPrintLog("Out OhosCreateFrameNodeTree");
-
+    // transaction->FlushImplicitTransaction(0,"");
     //auto pipeline = PipelineContext::GetCurrentContext();
     pipeline->FlushVsync(0,0);
+    OhosPrintLog("Out OhosCreateFrameNodeTree");
 }
 
 FrameNode::FrameNode(
