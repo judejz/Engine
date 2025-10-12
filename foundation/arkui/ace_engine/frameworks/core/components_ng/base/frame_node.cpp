@@ -2195,7 +2195,7 @@ void FrameNode::MarkNeedRender(bool isRenderBoundary)
 {
     auto context = GetContext();
     CHECK_NULL_VOID(context);
-    OhosPrintLog(("FrameNode::MarkNeedRender id=" + std::to_string(GetId()) + ", isRenderBoundary="+ std::to_string(int)isRenderBoundary).c_str());
+    OhosPrintLog(("FrameNode::MarkNeedRender id=" + std::to_string(GetId()) + ", isRenderBoundary="+ std::to_string((int)isRenderBoundary)).c_str());
     // If it has dirtyLayoutBox, need to mark dirty after layout done.
     paintProperty_->UpdatePropertyChangeFlag(PROPERTY_UPDATE_RENDER);
     if (isRenderDirtyMarked_ || isLayoutDirtyMarked_) {
