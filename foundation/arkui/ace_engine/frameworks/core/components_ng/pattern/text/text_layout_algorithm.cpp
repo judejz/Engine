@@ -33,6 +33,8 @@
 #include "core/pipeline_ng/pipeline_context.h"
 #include "core/text/text_emoji_processor.h"
 
+void OhosPrintLog(const char *msg);
+
 namespace OHOS::Ace::NG {
 
 TextLayoutAlgorithm::TextLayoutAlgorithm(
@@ -114,6 +116,7 @@ void TextLayoutAlgorithm::OnReset() {}
 std::optional<SizeF> TextLayoutAlgorithm::MeasureContent(
     const LayoutConstraintF& contentConstraint, LayoutWrapper* layoutWrapper)
 {
+    OhosPrintLog(("TextLayoutAlgorithm::MeasureContent "+ contentConstraint.ToString()).c_str());
     auto host = layoutWrapper->GetHostNode();
     CHECK_NULL_RETURN(host, std::nullopt);
     ACE_TEXT_SCOPED_TRACE("TextLayoutAlgorithm::MeasureContent[id:%d]", host->GetId());
