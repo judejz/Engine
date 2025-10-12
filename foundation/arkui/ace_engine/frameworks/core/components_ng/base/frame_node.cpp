@@ -2234,22 +2234,28 @@ void FrameNode::MarkDirtyNode(bool isMeasureBoundary, bool isRenderBoundary, Pro
     if (CheckNoChanged(layoutFlag | paintFlag)) {
         return;
     }
+    OhosPrintLog("FrameNode::MarkDirtyNode -1");
     auto context = GetContext();
     CHECK_NULL_VOID(context);
 
+    OhosPrintLog("FrameNode::MarkDirtyNode -2");
     if (CheckNeedRequestMeasureAndLayout(layoutFlag)) {
+        OhosPrintLog("FrameNode::MarkDirtyNode -3");
         if ((!isMeasureBoundary && IsNeedRequestParentMeasure())) {
             if (RequestParentDirty()) {
                 return;
             }
         }
+        OhosPrintLog("FrameNode::MarkDirtyNode -4");
         if (isLayoutDirtyMarked_) {
             return;
         }
+        OhosPrintLog("FrameNode::MarkDirtyNode -5");
         isLayoutDirtyMarked_ = true;
         context->AddDirtyLayoutNode(Claim(this));
         return;
     }
+    OhosPrintLog("FrameNode::MarkDirtyNode -6");
     layoutProperty_->CleanDirty();
     MarkNeedRender(isRenderBoundary);
 }
