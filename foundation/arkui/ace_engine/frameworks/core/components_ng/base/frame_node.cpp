@@ -486,17 +486,7 @@ void OhosCreateFrameNodeTree() {
     textPattern->SetTextController(AceType::MakeRefPtr<TextController>());
     textPattern->GetTextController()->SetPattern(WeakPtr(textPattern));
     textPattern->ClearSelectionMenu();
-    LayoutConstraintF textConstraint;
-    textConstraint.maxSize.SetWidth(1260);
-    textConstraint.maxSize.SetHeight(2506);
-    textConstraint.percentReference.SetWidth(1260);
-    textConstraint.percentReference.SetHeight(2506);
-    textConstraint.parentIdealSize.SetWidth(1260);
-    textConstraint.parentIdealSize.SetHeight(2506);
-    text->Measure(textConstraint);
-    text->Layout();
-    text->MarkDirtyNode(true,true,64);
-
+    
     auto pipeline = PipelineContext::GetCurrentContext();
     OhosPrintLog("PipelineContext::GetCurrentContext is not null");
     auto draggable = pipeline->GetDraggable<TextTheme>();
@@ -507,9 +497,24 @@ void OhosCreateFrameNodeTree() {
 
     text->SetActive(true, true);
     ohosStage->AddChild(text);
-    //text->RebuildRenderContextTree();
-    //ohosRoot->RebuildRenderContextTree();
+
+    LayoutConstraintF textConstraint;
+    textConstraint.maxSize.SetWidth(1260);
+    textConstraint.maxSize.SetHeight(2506);
+    textConstraint.percentReference.SetWidth(1260);
+    textConstraint.percentReference.SetHeight(2506);
+    textConstraint.parentIdealSize.SetWidth(1260);
+    textConstraint.parentIdealSize.SetHeight(2506);
+    text->Measure(textConstraint);
+    text->Layout();
+    text->MarkDirtyNode(true,true,0);
+    text->MarkNeedRender(true);
+
+    //(AceType::DynamicCast<FrameNode>(ohosRoot))->Layout();
+
+    text->RebuildRenderContextTree();
     ohosStage->RebuildRenderContextTree();
+    ohosRoot->RebuildRenderContextTree();
     auto transaction = OHOS::Rosen::RSTransactionProxy::GetInstance();
     transaction->FlushImplicitTransaction(0,"");
     OhosPrintLog("Out OhosCreateFrameNodeTree");
