@@ -18,6 +18,7 @@
 #include <cstdint>
 #include <string>
 #include "base/geometry/ng/rect_t.h"
+#include "core/components_ng/property/layout_constraint.h"
 #include "core/pipeline/base/element_register.h"
 
 #if !defined(PREVIEW) && !defined(ACE_UNITTEST) && defined(OHOS_PLATFORM)
@@ -479,6 +480,14 @@ void OhosCreateFrameNodeTree() {
     textPattern->SetTextController(AceType::MakeRefPtr<TextController>());
     textPattern->GetTextController()->SetPattern(WeakPtr(textPattern));
     textPattern->ClearSelectionMenu();
+    LayoutConstraintF textConstraint;
+    textConstraint.maxSize.SetWidth(1260);
+    textConstraint.maxSize.SetHeight(2506);
+    textConstraint.percentReference.SetWidth(1260);
+    textConstraint.percentReference.SetHeight(2506);
+    textConstraint.parentIdealSize.SetWidth(1260);
+    textConstraint.parentIdealSize.SetHeight(2506);
+    text->Measure(textConstraint);
     text->Layout();
     text->MarkDirtyNode(true,true,64);
 
@@ -3525,6 +3534,13 @@ void FrameNode::Measure(const std::optional<LayoutConstraintF>& parentConstraint
 {
     ACE_LAYOUT_TRACE_BEGIN("Measure[%s][self:%d][parent:%d][key:%s]", GetTag().c_str(), GetId(),
         GetAncestorNodeOfFrame() ? GetAncestorNodeOfFrame()->GetId() : 0, GetInspectorIdValue("").c_str());
+    std::string msg = "FrameNode::Measure id=" + std::to_string(GetId());
+    if(parentConstraint.has_value()){
+        msg += ",parentConstraint=" + parentConstraint.value().ToString();
+    }else{
+        msg += ",parentConstraint is null";
+    }
+    OhosPrintLog(msg.c_str());
     ArkUIPerfMonitor::GetInstance().RecordLayoutNode();
     isLayoutComplete_ = false;
     if (!oldGeometryNode_) {
@@ -3541,6 +3557,7 @@ void FrameNode::Measure(const std::optional<LayoutConstraintF>& parentConstraint
         ACE_LAYOUT_TRACE_END()
         return;
     }
+    OhosPrintLog("FrameNode::Measure -1");
     if (!isActive_) {
         layoutProperty_->UpdatePropertyChangeFlag(PROPERTY_UPDATE_MEASURE);
     }
@@ -3550,6 +3567,7 @@ void FrameNode::Measure(const std::optional<LayoutConstraintF>& parentConstraint
         ACE_LAYOUT_TRACE_END()
         return;
     }
+    OhosPrintLog("FrameNode::Measure -2");
 
     const auto& geometryTransition = layoutProperty_->GetGeometryTransition();
     if (geometryTransition != nullptr && geometryTransition->IsRunning(WeakClaim(this))) {
@@ -3567,6 +3585,8 @@ void FrameNode::Measure(const std::optional<LayoutConstraintF>& parentConstraint
         CreateRootConstraint();
     }
 
+    OhosPrintLog("FrameNode::Measure -3");
+
     layoutProperty_->UpdateContentConstraint();
     geometryNode_->UpdateMargin(layoutProperty_->CreateMargin());
     geometryNode_->UpdatePaddingWithBorder(layoutProperty_->CreatePaddingAndBorder());
@@ -3575,6 +3595,7 @@ void FrameNode::Measure(const std::optional<LayoutConstraintF>& parentConstraint
 
     isLayoutDirtyMarked_ = false;
 
+    OhosPrintLog("FrameNode::Measure -4");
     if (isConstraintNotChanged_) {
         if (!CheckNeedForceMeasureAndLayout()) {
             ACE_SCOPED_TRACE("SkipMeasure [%s][self:%d]", GetTag().c_str(), GetId());
@@ -3586,10 +3607,14 @@ void FrameNode::Measure(const std::optional<LayoutConstraintF>& parentConstraint
         contentConstraintChanges_.UpdateFlags(contentConstraint, layoutProperty_->GetContentLayoutConstraint());
         constraintChanges_.UpdateFlags(preConstraint, layoutProperty_->GetLayoutConstraint());
     }
+    OhosPrintLog("FrameNode::Measure -5");
 
     GetPercentSensitive();
 
+    OhosPrintLog("FrameNode::Measure -5.1");
+
     if (extensionHandler_ && !extensionHandler_->HasDrawModifier()) {
+        OhosPrintLog("FrameNode::Measure -5.2");
         auto extensionLayoutConstraint =
             ExtensionLayoutConstraint::Create(GetLayoutProperty()->GetLayoutConstraint().value());
         extensionHandler_->SetInnerMeasureImpl([this](const ExtensionLayoutConstraint&) {
@@ -3600,13 +3625,20 @@ void FrameNode::Measure(const std::optional<LayoutConstraintF>& parentConstraint
             layoutAlgorithm_->Measure(this);
         });
         extensionHandler_->Measure(extensionLayoutConstraint);
+        OhosPrintLog("FrameNode::Measure -5.3");
     } else {
+        OhosPrintLog("FrameNode::Measure -5.4");
         auto size = layoutAlgorithm_->MeasureContent(layoutProperty_->CreateContentConstraint(), this);
+        OhosPrintLog("FrameNode::Measure -5.4.1");
         if (size.has_value()) {
+            OhosPrintLog("FrameNode::Measure -5.4.2");
             geometryNode_->SetContentSize(size.value());
+            OhosPrintLog("FrameNode::Measure -5.4.3");
         }
+        OhosPrintLog("FrameNode::Measure -5.5"); 
         layoutAlgorithm_->Measure(this);
     }
+    OhosPrintLog("FrameNode::Measure -6");
 
     if (overlayNode_) {
         overlayNode_->Measure(layoutProperty_->CreateChildConstraint());
@@ -3622,6 +3654,7 @@ void FrameNode::Measure(const std::optional<LayoutConstraintF>& parentConstraint
         auto height = width / aspectRatio;
         geometryNode_->SetFrameSize(SizeF({ width, height }));
     }
+    OhosPrintLog("FrameNode::Measure -7");
 
     layoutProperty_->UpdatePropertyChangeFlag(PROPERTY_UPDATE_LAYOUT);
     ACE_LAYOUT_TRACE_END()
