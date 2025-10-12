@@ -31,6 +31,8 @@
 #include "surface_buffer.h"
 #endif
 
+void OhosPrintLog(const char *msg);
+
 namespace OHOS {
 namespace Rosen {
 
@@ -196,12 +198,12 @@ std::shared_ptr<Drawing::DrawCmdList> RSExtendedModifierHelper::FinishDrawing(RS
 {
     auto recordingCanvas = static_cast<ExtendRecordingCanvas*>(ctx.canvas);
     if (!recordingCanvas) {
-        RS_LOGW("RSExtendedModifierHelper::FinishDrawing recordingCanvas is nullptr");
+        OhosPrintLog("RSExtendedModifierHelper::FinishDrawing recordingCanvas is nullptr");
         return nullptr;
     }
     auto recording = recordingCanvas->GetDrawCmdList();
     if (!recording) {
-        RS_LOGW("RSExtendedModifierHelper::FinishDrawing recording is nullptr");
+        OhosPrintLog("RSExtendedModifierHelper::FinishDrawing recording is nullptr");
         delete ctx.canvas;
         ctx.canvas = nullptr;
         return nullptr;

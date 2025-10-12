@@ -305,12 +305,13 @@ void RSUIDirector::FlushAnimationStartTime(uint64_t timeStamp)
 
 void RSUIDirector::FlushModifier()
 {
+    OhosPrintLog("RSUIDirector::FlushModifier");
     auto modifierManager = RSModifierManagerMap::Instance()->GetModifierManager(gettid());
     if (modifierManager == nullptr) {
         return;
     }
 
-    OhosPrintLog("RSUIDirector::FlushModifier");
+    OhosPrintLog("RSUIDirector::FlushModifier Draw");
 
     modifierManager->Draw();
     // post animation finish callback(s) to task queue
