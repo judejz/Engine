@@ -1193,7 +1193,7 @@ void DrawTextBlobOpItem::Playback(Canvas* canvas, const Rect* rect)
         canvas->SetMatrix(m);
         auto bounds = textBlob_->Bounds();
         if (bounds && bounds->IsValid()) {
-            canvas->ClipRect(*bounds, ClipOp::INTERSECT, true);
+            canvas->ClipRect(*bounds, ClipOp::CJMP_INTERSECT, true);
         }
         saveFlag = true;
     }
@@ -1335,7 +1335,7 @@ bool DrawTextBlobOpItem::ConstructorHandle::GenerateCachedOpItem(
     fakePaintHandle.isAntiAlias = true;
     fakePaintHandle.style = Paint::PaintStyle::PAINT_FILL;
     cmdList.AddOp<DrawImageRectOpItem::ConstructorHandle>(
-        imageHandle, src, dst, sampling, SrcRectConstraint::STRICT_SRC_RECT_CONSTRAINT, fakePaintHandle, isForeground);
+        imageHandle, src, dst, sampling, SrcRectConstraint::CJMP_STRICT_SRC_RECT_CONSTRAINT, fakePaintHandle, isForeground);
     return true;
 }
 
@@ -1396,7 +1396,7 @@ bool DrawTextBlobOpItem::ConstructorHandle::GenerateCachedOpItem(DrawCmdList& cm
     fakePaintHandle.isAntiAlias = true;
     fakePaintHandle.style = Paint::PaintStyle::PAINT_FILL;
     cmdList.AddOp<DrawImageRectOpItem::ConstructorHandle>(
-        imageHandle, src, dst, sampling, SrcRectConstraint::FAST_SRC_RECT_CONSTRAINT, fakePaintHandle);
+        imageHandle, src, dst, sampling, SrcRectConstraint::CJMP_FAST_SRC_RECT_CONSTRAINT, fakePaintHandle);
     return true;
 }
 
@@ -1450,7 +1450,7 @@ std::shared_ptr<DrawImageRectOpItem> DrawTextBlobOpItem::GenerateCachedOpItem(Ca
     fakePaint.SetStyle(Paint::PaintStyle::PAINT_FILL);
     fakePaint.SetAntiAlias(true);
     return std::make_shared<DrawImageRectOpItem>(
-        *image, src, dst, SamplingOptions(), SrcRectConstraint::FAST_SRC_RECT_CONSTRAINT, fakePaint);
+        *image, src, dst, SamplingOptions(), SrcRectConstraint::CJMP_FAST_SRC_RECT_CONSTRAINT, fakePaint);
 }
 
 /* DrawSymbolOpItem */
@@ -1533,7 +1533,7 @@ void DrawSymbolOpItem::MergeDrawingPath(
                 continue;
             }
             Drawing::Path outPath;
-            auto isOk = outPath.Op(pathTemp, pathLayers[h], Drawing::PathOp::DIFFERENCE);
+            auto isOk = outPath.Op(pathTemp, pathLayers[h], Drawing::PathOp::CJMP_DIFFERENCE);
             if (isOk) {
                 pathTemp = outPath;
             }

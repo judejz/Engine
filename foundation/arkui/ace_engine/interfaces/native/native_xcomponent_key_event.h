@@ -27,8 +27,8 @@
  * @version 1.0
  */
 
-#ifndef _NATIVE_INTERFACE_XCOMPONENT_KEY_EVENT_H_
-#define _NATIVE_INTERFACE_XCOMPONENT_KEY_EVENT_H_
+#ifndef _CJMP_NATIVE_INTERFACE_XCOMPONENT_KEY_EVENT_H_
+#define _CJMP_NATIVE_INTERFACE_XCOMPONENT_KEY_EVENT_H_
 
 #ifdef __cplusplus
 extern "C" {
@@ -371,7 +371,7 @@ typedef enum {
     KEY_BTN_7 = 3107,
     KEY_BTN_8 = 3108,
     KEY_BTN_9 = 3109,
-} OH_NativeXComponent_KeyCode;
+} CJMP_NativeXComponent_KeyCode;
 
 /**
  * @brief Represents the key event action.
@@ -380,12 +380,12 @@ typedef enum {
  * @version 1.0
  */
 typedef enum {
-    OH_NATIVEXCOMPONENT_KEY_ACTION_UNKNOWN = -1,
-    OH_NATIVEXCOMPONENT_KEY_ACTION_DOWN = 0,
-    OH_NATIVEXCOMPONENT_KEY_ACTION_UP,
-} OH_NativeXComponent_KeyAction;
+    CJMP_NATIVEXCOMPONENT_KEY_ACTION_UNKNOWN = -1,
+    CJMP_NATIVEXCOMPONENT_KEY_ACTION_DOWN = 0,
+    CJMP_NATIVEXCOMPONENT_KEY_ACTION_UP,
+} CJMP_NativeXComponent_KeyAction;
 
 #ifdef __cplusplus
 };
 #endif
-#endif // _NATIVE_INTERFACE_XCOMPONENT_KEY_EVENT_H_
+#endif // _CJMP_NATIVE_INTERFACE_XCOMPONENT_KEY_EVENT_H_

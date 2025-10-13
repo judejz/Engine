@@ -21,11 +21,11 @@
 namespace OHOS::Ace::NG::NodeModifier {
 const ArkUIAlphabetIndexerModifier* GetAlphabetIndexerModifier();
 const CJUIAlphabetIndexerModifier* GetCJUIAlphabetIndexerModifier();
-void SetOnIndexerSelected(ArkUINodeHandle node, void* extraParam);
-void SetOnIndexerRequestPopupData(ArkUINodeHandle node, void* extraParam);
-void SetOnIndexerPopupSelected(ArkUINodeHandle node, void* extraParam);
-void SetIndexerChangeEvent(ArkUINodeHandle node, void* extraParam);
-void SetIndexerCreatChangeEvent(ArkUINodeHandle node, void* extraParam);
+void SetOnIndexerSelected(CJMP_ArkUINodeHandle node, void* extraParam);
+void SetOnIndexerRequestPopupData(CJMP_ArkUINodeHandle node, void* extraParam);
+void SetOnIndexerPopupSelected(CJMP_ArkUINodeHandle node, void* extraParam);
+void SetIndexerChangeEvent(CJMP_ArkUINodeHandle node, void* extraParam);
+void SetIndexerCreatChangeEvent(CJMP_ArkUINodeHandle node, void* extraParam);
 } // namespace OHOS::Ace::NG::NodeModifier
 
 #endif // FRAMEWORKS_INTERFACE_INNER_API_NATIVE_NODE_ALPHABET_INDEXER_MODIFIER_H

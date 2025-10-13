@@ -32,8 +32,8 @@
  * @since 12
  */
 
-#ifndef _ARKUI_UI_INPUT_EVENT_H_
-#define _ARKUI_UI_INPUT_EVENT_H_
+#ifndef _CJMP_ARKUI_UI_INPUT_EVENT_H_
+#define _CJMP_ARKUI_UI_INPUT_EVENT_H_
 
 #include <cstdint>
 
@@ -46,7 +46,7 @@ extern "C" {
  *
  * @since 12
  */
-typedef struct ArkUI_UIInputEvent ArkUI_UIInputEvent;
+typedef struct CJMP_ArkUI_UIInputEvent CJMP_ArkUI_UIInputEvent;
 
 /**
  * @brief Enumerates the UI input event types.
@@ -54,11 +54,11 @@ typedef struct ArkUI_UIInputEvent ArkUI_UIInputEvent;
  * @since 12
  */
 typedef enum {
-    ARKUI_UIINPUTEVENT_TYPE_UNKNOWN = 0,
-    ARKUI_UIINPUTEVENT_TYPE_TOUCH = 1,
-    ARKUI_UIINPUTEVENT_TYPE_AXIS = 2,
-    ARKUI_UIINPUTEVENT_TYPE_MOUSE = 3,
-} ArkUI_UIInputEvent_Type;
+    CJMP_ARKUI_UIINPUTEVENT_TYPE_UNKNOWN = 0,
+    CJMP_ARKUI_UIINPUTEVENT_TYPE_TOUCH = 1,
+    CJMP_ARKUI_UIINPUTEVENT_TYPE_AXIS = 2,
+    CJMP_ARKUI_UIINPUTEVENT_TYPE_MOUSE = 3,
+} CJMP_ArkUI_UIInputEvent_Type;
 
 /**
  * @brief Defines the action code of the input event.
@@ -67,13 +67,13 @@ typedef enum {
  */
 enum {
     /** Cancellation of touch. */
-    UI_TOUCH_EVENT_ACTION_CANCEL = 0,
+    CJMP_UI_TOUCH_EVENT_ACTION_CANCEL = 0,
     /** Pressing of a touch point. */
-    UI_TOUCH_EVENT_ACTION_DOWN = 1,
+    CJMP_UI_TOUCH_EVENT_ACTION_DOWN = 1,
     /** Moving of a touch point. */
-    UI_TOUCH_EVENT_ACTION_MOVE = 2,
+    CJMP_UI_TOUCH_EVENT_ACTION_MOVE = 2,
     /** Lifting of a touch point. */
-    UI_TOUCH_EVENT_ACTION_UP = 3,
+    CJMP_UI_TOUCH_EVENT_ACTION_UP = 3,
 };
 
 /**
@@ -83,22 +83,22 @@ enum {
  */
 enum {
     /** Unknown tool type. */
-    UI_INPUT_EVENT_TOOL_TYPE_UNKNOWN = 0,
+    CJMP_UI_INPUT_EVENT_TOOL_TYPE_UNKNOWN = 0,
 
     /** Finger. */
-    UI_INPUT_EVENT_TOOL_TYPE_FINGER = 1,
+    CJMP_UI_INPUT_EVENT_TOOL_TYPE_FINGER = 1,
 
     /** Pen. */
-    UI_INPUT_EVENT_TOOL_TYPE_PEN = 2,
+    CJMP_UI_INPUT_EVENT_TOOL_TYPE_PEN = 2,
 
     /** Mouse. */
-    UI_INPUT_EVENT_TOOL_TYPE_MOUSE = 3,
+    CJMP_UI_INPUT_EVENT_TOOL_TYPE_MOUSE = 3,
 
     /** TouchPad. */
-    UI_INPUT_EVENT_TOOL_TYPE_TOUCHPAD = 4,
+    CJMP_UI_INPUT_EVENT_TOOL_TYPE_TOUCHPAD = 4,
 
     /** JoyStick. */
-    UI_INPUT_EVENT_TOOL_TYPE_JOYSTICK = 5,
+    CJMP_UI_INPUT_EVENT_TOOL_TYPE_JOYSTICK = 5,
 };
 
 /**
@@ -108,11 +108,11 @@ enum {
  */
 enum {
     /** Unknown source type. */
-    UI_INPUT_EVENT_SOURCE_TYPE_UNKNOWN = 0,
+    CJMP_UI_INPUT_EVENT_SOURCE_TYPE_UNKNOWN = 0,
     /** Mouse. */
-    UI_INPUT_EVENTT_SOURCE_TYPE_MOUSE = 1,
+    CJMP_UI_INPUT_EVENTT_SOURCE_TYPE_MOUSE = 1,
     /** Touchscreen. */
-    UI_INPUT_EVENTT_SOURCE_TYPE_TOUCH_SCREEN = 2,
+    CJMP_UI_INPUT_EVENTT_SOURCE_TYPE_TOUCH_SCREEN = 2,
 };
 
 /**
@@ -124,23 +124,23 @@ typedef enum {
     /** Both the node and its child node respond to the hit test of a touch event, but its sibling node is blocked from
      *  the hit test.
      */
-    HTM_DEFAULT = 0,
+    CJMP_HTM_DEFAULT = 0,
 
     /** The node responds to the hit test of a touch event, but its child node and sibling node are blocked from the hit
      *  test.
      */
-    HTM_BLOCK,
+    CJMP_HTM_BLOCK,
 
     /** Both the node and its child node respond to the hit test of a touch event, and its sibling node is also
      *  considered during the hit test.
      */
-    HTM_TRANSPARENT,
+    CJMP_HTM_TRANSPARENT,
 
     /** The node does not respond to the hit test of a touch event, but its child node and sibling node are considered
      *  during the hit test.
      */
-    HTM_NONE,
-} HitTestMode;
+    CJMP_HTM_NONE,
+} CJMP_HitTestMode;
 
 /**
  * @brief 定义鼠标事件的Action Code。
@@ -149,13 +149,13 @@ typedef enum {
  */
 enum {
     /** 无效行为 */
-    UI_MOUSE_EVENT_ACTION_UNKNOWN = 0,
+    CJMP_UI_MOUSE_EVENT_ACTION_UNKNOWN = 0,
     /** 鼠标按键按下。 */
-    UI_MOUSE_EVENT_ACTION_PRESS = 1,
+    CJMP_UI_MOUSE_EVENT_ACTION_PRESS = 1,
     /** 鼠标按键松开。 */
-    UI_MOUSE_EVENT_ACTION_RELEASE = 2,
+    CJMP_UI_MOUSE_EVENT_ACTION_RELEASE = 2,
     /** 鼠标移动。 */
-    UI_MOUSE_EVENT_ACTION_MOVE = 3,
+    CJMP_UI_MOUSE_EVENT_ACTION_MOVE = 3,
 };
 
 /**
@@ -165,17 +165,17 @@ enum {
  */
 enum {
     /** 无按键。 */
-    UI_MOUSE_EVENT_BUTTON_NONE = 0,
+    CJMP_UI_MOUSE_EVENT_BUTTON_NONE = 0,
     /** 鼠标左键。 */
-    UI_MOUSE_EVENT_BUTTON_LEFT = 1,
+    CJMP_UI_MOUSE_EVENT_BUTTON_LEFT = 1,
     /** 鼠标右键。 */
-    UI_MOUSE_EVENT_BUTTON_RIGHT = 2,
+    CJMP_UI_MOUSE_EVENT_BUTTON_RIGHT = 2,
     /** 鼠标中键。 */
-    UI_MOUSE_EVENT_BUTTON_MIDDLE = 3,
+    CJMP_UI_MOUSE_EVENT_BUTTON_MIDDLE = 3,
     /** 鼠标左侧后退键。 */
-    UI_MOUSE_EVENT_BUTTON_BACK = 4,
+    CJMP_UI_MOUSE_EVENT_BUTTON_BACK = 4,
     /** 鼠标左侧前进键。 */
-    UI_MOUSE_EVENT_BUTTON_FORWARD = 5,
+    CJMP_UI_MOUSE_EVENT_BUTTON_FORWARD = 5,
 };
 
 /**
@@ -185,14 +185,14 @@ enum {
  */
 typedef enum {
     /** Ctrl. */
-    ARKUI_MODIFIER_KEY_CTRL = 1 << 0,
+    CJMP_ARKUI_MODIFIER_KEY_CTRL = 1 << 0,
     /** Shift. */
-    ARKUI_MODIFIER_KEY_SHIFT = 1 << 1,
+    CJMP_ARKUI_MODIFIER_KEY_SHIFT = 1 << 1,
     /** Alt. */
-    ARKUI_MODIFIER_KEY_ALT = 1 << 2,
+    CJMP_ARKUI_MODIFIER_KEY_ALT = 1 << 2,
     /** Fn. */
-    ARKUI_MODIFIER_KEY_FN = 1 << 3,
-} ArkUI_ModifierKeyName;
+    CJMP_ARKUI_MODIFIER_KEY_FN = 1 << 3,
+} CJMP_ArkUI_ModifierKeyName;
 
 /**
  * @brief Obtains the type of this UI input event.
@@ -201,7 +201,7 @@ typedef enum {
  * @return Returns the type of the current UI input event; returns <b>0</b> if any parameter error occurs.
  * @since 12
  */
-int32_t OH_ArkUI_UIInputEvent_GetType(const ArkUI_UIInputEvent* event);
+int32_t CJMP_ArkUI_UIInputEvent_GetType(const CJMP_ArkUI_UIInputEvent* event);
 
 /**
  * @brief Obtains the action type of this UI input event.
@@ -210,7 +210,7 @@ int32_t OH_ArkUI_UIInputEvent_GetType(const ArkUI_UIInputEvent* event);
  * @return Returns the action type of the current UI input event; returns <b>0</b> if any parameter error occurs.
  * @since 12
  */
-int32_t OH_ArkUI_UIInputEvent_GetAction(const ArkUI_UIInputEvent* event);
+int32_t CJMP_ArkUI_UIInputEvent_GetAction(const CJMP_ArkUI_UIInputEvent* event);
 
 /**
  * @brief Obtains the source type of this UI input event.
@@ -219,7 +219,7 @@ int32_t OH_ArkUI_UIInputEvent_GetAction(const ArkUI_UIInputEvent* event);
  * @return Returns the source type of the current UI input event.
  * @since 12
  */
-int32_t OH_ArkUI_UIInputEvent_GetSourceType(const ArkUI_UIInputEvent* event);
+int32_t CJMP_ArkUI_UIInputEvent_GetSourceType(const CJMP_ArkUI_UIInputEvent* event);
 
 /**
  * @brief Obtains the tool type of this UI input event.
@@ -228,7 +228,7 @@ int32_t OH_ArkUI_UIInputEvent_GetSourceType(const ArkUI_UIInputEvent* event);
  * @return Returns the tool type of the current UI input event.
  * @since 12
  */
-int32_t OH_ArkUI_UIInputEvent_GetToolType(const ArkUI_UIInputEvent* event);
+int32_t CJMP_ArkUI_UIInputEvent_GetToolType(const CJMP_ArkUI_UIInputEvent* event);
 
 /**
  * @brief Obtains the time when this UI input event occurs.
@@ -237,7 +237,7 @@ int32_t OH_ArkUI_UIInputEvent_GetToolType(const ArkUI_UIInputEvent* event);
  * @return Returns the time when the UI input event occurs; returns <b>0</b> if any parameter error occurs.
  * @since 12
  */
-int64_t OH_ArkUI_UIInputEvent_GetEventTime(const ArkUI_UIInputEvent* event);
+int64_t CJMP_ArkUI_UIInputEvent_GetEventTime(const CJMP_ArkUI_UIInputEvent* event);
 
 /**
  * @brief Obtains the number of touch points from a directional input event (such as a touch event, mouse event,
@@ -247,7 +247,7 @@ int64_t OH_ArkUI_UIInputEvent_GetEventTime(const ArkUI_UIInputEvent* event);
  * @return Returns the number of touch points for the directional input event.
  * @since 12
  */
-uint32_t OH_ArkUI_PointerEvent_GetPointerCount(const ArkUI_UIInputEvent* event);
+uint32_t CJMP_ArkUI_PointerEvent_GetPointerCount(const CJMP_ArkUI_UIInputEvent* event);
 
 /**
  * @brief Obtains the ID of a touch point from a directional input event (such as a touch event, mouse event,
@@ -258,7 +258,7 @@ uint32_t OH_ArkUI_PointerEvent_GetPointerCount(const ArkUI_UIInputEvent* event);
  * @return Returns the ID of the corresponding touch point.
  * @since 12
  */
-int32_t OH_ArkUI_PointerEvent_GetPointerId(const ArkUI_UIInputEvent* event, uint32_t pointerIndex);
+int32_t CJMP_ArkUI_PointerEvent_GetPointerId(const CJMP_ArkUI_UIInputEvent* event, uint32_t pointerIndex);
 
 /**
  * @brief Obtains the X coordinate relative to the upper left corner of the current component from a directional
@@ -269,7 +269,7 @@ int32_t OH_ArkUI_PointerEvent_GetPointerId(const ArkUI_UIInputEvent* event, uint
  * returns <b>0</b> if any parameter error occurs.
  * @since 12
  */
-float OH_ArkUI_PointerEvent_GetX(const ArkUI_UIInputEvent* event);
+float CJMP_ArkUI_PointerEvent_GetX(const CJMP_ArkUI_UIInputEvent* event);
 
 /**
  * @brief Obtains the X coordinate of a specific touch point relative to the upper left corner of the current component
@@ -281,7 +281,7 @@ float OH_ArkUI_PointerEvent_GetX(const ArkUI_UIInputEvent* event);
  * returns <b>0.0f</b> if any parameter error occurs.
  * @since 12
  */
-float OH_ArkUI_PointerEvent_GetXByIndex(const ArkUI_UIInputEvent* event, uint32_t pointerIndex);
+float CJMP_ArkUI_PointerEvent_GetXByIndex(const CJMP_ArkUI_UIInputEvent* event, uint32_t pointerIndex);
 
 /**
  * @brief Obtains the Y coordinate relative to the upper left corner of the current component from a directional
@@ -292,7 +292,7 @@ float OH_ArkUI_PointerEvent_GetXByIndex(const ArkUI_UIInputEvent* event, uint32_
  * returns <b>0</b> if any parameter error occurs.
  * @since 12
  */
-float OH_ArkUI_PointerEvent_GetY(const ArkUI_UIInputEvent* event);
+float CJMP_ArkUI_PointerEvent_GetY(const CJMP_ArkUI_UIInputEvent* event);
 
 /**
  * @brief Obtains the Y coordinate of a specific touch point relative to the upper left corner of the current component
@@ -304,7 +304,7 @@ float OH_ArkUI_PointerEvent_GetY(const ArkUI_UIInputEvent* event);
  * returns <b>0.0f</b> if any parameter error occurs.
  * @since 12
  */
-float OH_ArkUI_PointerEvent_GetYByIndex(const ArkUI_UIInputEvent* event, uint32_t pointerIndex);
+float CJMP_ArkUI_PointerEvent_GetYByIndex(const CJMP_ArkUI_UIInputEvent* event, uint32_t pointerIndex);
 
 /**
  * @brief Obtains the X coordinate relative to the upper left corner of the current application window from a
@@ -315,7 +315,7 @@ float OH_ArkUI_PointerEvent_GetYByIndex(const ArkUI_UIInputEvent* event, uint32_
  * returns <b>0</b> if any parameter error occurs.
  * @since 12
  */
-float OH_ArkUI_PointerEvent_GetWindowX(const ArkUI_UIInputEvent* event);
+float CJMP_ArkUI_PointerEvent_GetWindowX(const CJMP_ArkUI_UIInputEvent* event);
 
 /**
  * @brief Obtains the X coordinate of a specific touch point relative to the upper left corner of the current
@@ -327,7 +327,7 @@ float OH_ArkUI_PointerEvent_GetWindowX(const ArkUI_UIInputEvent* event);
  * returns <b>0.0f</b> if any parameter error occurs.
  * @since 12
  */
-float OH_ArkUI_PointerEvent_GetWindowXByIndex(const ArkUI_UIInputEvent* event, uint32_t pointerIndex);
+float CJMP_ArkUI_PointerEvent_GetWindowXByIndex(const CJMP_ArkUI_UIInputEvent* event, uint32_t pointerIndex);
 
 /**
  * @brief Obtains the Y coordinate relative to the upper left corner of the current application window from a
@@ -338,7 +338,7 @@ float OH_ArkUI_PointerEvent_GetWindowXByIndex(const ArkUI_UIInputEvent* event, u
  * returns <b>0</b> if any parameter error occurs.
  * @since 12
  */
-float OH_ArkUI_PointerEvent_GetWindowY(const ArkUI_UIInputEvent* event);
+float CJMP_ArkUI_PointerEvent_GetWindowY(const CJMP_ArkUI_UIInputEvent* event);
 
 /**
  * @brief Obtains the Y coordinate of a specific touch point relative to the upper left corner of the current
@@ -350,7 +350,7 @@ float OH_ArkUI_PointerEvent_GetWindowY(const ArkUI_UIInputEvent* event);
  * returns <b>0.0f</b> if any parameter error occurs.
  * @since 12
  */
-float OH_ArkUI_PointerEvent_GetWindowYByIndex(const ArkUI_UIInputEvent* event, uint32_t pointerIndex);
+float CJMP_ArkUI_PointerEvent_GetWindowYByIndex(const CJMP_ArkUI_UIInputEvent* event, uint32_t pointerIndex);
 
 /**
  * @brief Obtains the X coordinate relative to the upper left corner of the current screen from a directional input
@@ -361,7 +361,7 @@ float OH_ArkUI_PointerEvent_GetWindowYByIndex(const ArkUI_UIInputEvent* event, u
  * returns <b>0</b> if any parameter error occurs.
  * @since 12
  */
-float OH_ArkUI_PointerEvent_GetDisplayX(const ArkUI_UIInputEvent* event);
+float CJMP_ArkUI_PointerEvent_GetDisplayX(const CJMP_ArkUI_UIInputEvent* event);
 
 /**
  * @brief Obtains the X coordinate of a specific touch point relative to the upper left corner of the current screen
@@ -373,7 +373,7 @@ float OH_ArkUI_PointerEvent_GetDisplayX(const ArkUI_UIInputEvent* event);
  * returns <b>0.0f</b> if any parameter error occurs.
  * @since 12
  */
-float OH_ArkUI_PointerEvent_GetDisplayXByIndex(const ArkUI_UIInputEvent* event, uint32_t pointerIndex);
+float CJMP_ArkUI_PointerEvent_GetDisplayXByIndex(const CJMP_ArkUI_UIInputEvent* event, uint32_t pointerIndex);
 
 /**
  * @brief Obtains the Y coordinate relative to the upper left corner of the current screen from a directional input
@@ -384,7 +384,7 @@ float OH_ArkUI_PointerEvent_GetDisplayXByIndex(const ArkUI_UIInputEvent* event, 
  * returns <b>0</b> if any parameter error occurs.
  * @since 12
  */
-float OH_ArkUI_PointerEvent_GetDisplayY(const ArkUI_UIInputEvent* event);
+float CJMP_ArkUI_PointerEvent_GetDisplayY(const CJMP_ArkUI_UIInputEvent* event);
 
 /**
  * @brief Obtains the Y coordinate of a specific touch point relative to the upper left corner of the current screen
@@ -396,7 +396,7 @@ float OH_ArkUI_PointerEvent_GetDisplayY(const ArkUI_UIInputEvent* event);
  * returns <b>0.0f</b> if any parameter error occurs.
  * @since 12
  */
-float OH_ArkUI_PointerEvent_GetDisplayYByIndex(const ArkUI_UIInputEvent* event, uint32_t pointerIndex);
+float CJMP_ArkUI_PointerEvent_GetDisplayYByIndex(const CJMP_ArkUI_UIInputEvent* event, uint32_t pointerIndex);
 
 /**
  * @brief Obtains the pressure applied to the touchscreen from a directional input event (for example, a touch event).
@@ -406,7 +406,7 @@ float OH_ArkUI_PointerEvent_GetDisplayYByIndex(const ArkUI_UIInputEvent* event, 
  * @return Returns the pressure applied to the touchscreen; returns <b>0.0f</b> if any parameter error occurs.
  * @since 12
  */
-float OH_ArkUI_PointerEvent_GetPressure(const ArkUI_UIInputEvent* event, uint32_t pointerIndex);
+float CJMP_ArkUI_PointerEvent_GetPressure(const CJMP_ArkUI_UIInputEvent* event, uint32_t pointerIndex);
 
 /**
  * @brief Obtains the angle relative to the YZ plane from a directional input event (for example, a touch event).
@@ -417,7 +417,7 @@ float OH_ArkUI_PointerEvent_GetPressure(const ArkUI_UIInputEvent* event, uint32_
  * @return Returns the angle relative to the YZ plane.
  * @since 12
  */
-float OH_ArkUI_PointerEvent_GetTiltX(const ArkUI_UIInputEvent* event, uint32_t pointerIndex);
+float CJMP_ArkUI_PointerEvent_GetTiltX(const CJMP_ArkUI_UIInputEvent* event, uint32_t pointerIndex);
 
 /**
  * @brief Obtains the angle relative to the XZ plane from a directional input event (for example, a touch event).
@@ -428,7 +428,7 @@ float OH_ArkUI_PointerEvent_GetTiltX(const ArkUI_UIInputEvent* event, uint32_t p
  * @return Returns the angle relative to the XZ plane.
  * @since 12
  */
-float OH_ArkUI_PointerEvent_GetTiltY(const ArkUI_UIInputEvent* event, uint32_t pointerIndex);
+float CJMP_ArkUI_PointerEvent_GetTiltY(const CJMP_ArkUI_UIInputEvent* event, uint32_t pointerIndex);
 
 /**
  * @brief Obtains the width of the touch area from a directional input event (for example, a touch event).
@@ -438,7 +438,7 @@ float OH_ArkUI_PointerEvent_GetTiltY(const ArkUI_UIInputEvent* event, uint32_t p
  * @return Returns the width of the touch area.
  * @since 12
  */
-float OH_ArkUI_PointerEvent_GetTouchAreaWidth(const ArkUI_UIInputEvent* event, uint32_t pointerIndex);
+float CJMP_ArkUI_PointerEvent_GetTouchAreaWidth(const CJMP_ArkUI_UIInputEvent* event, uint32_t pointerIndex);
 
 /**
  * @brief Obtains the height of the touch area from a directional input event (for example, a touch event).
@@ -448,7 +448,7 @@ float OH_ArkUI_PointerEvent_GetTouchAreaWidth(const ArkUI_UIInputEvent* event, u
  * @return Returns the height of the touch area.
  * @since 12
  */
-float OH_ArkUI_PointerEvent_GetTouchAreaHeight(const ArkUI_UIInputEvent* event, uint32_t pointerIndex);
+float CJMP_ArkUI_PointerEvent_GetTouchAreaHeight(const CJMP_ArkUI_UIInputEvent* event, uint32_t pointerIndex);
 
 /**
  * @brief Obtains the number of historical events from a directional input event (such as a touch event, mouse event,
@@ -458,7 +458,7 @@ float OH_ArkUI_PointerEvent_GetTouchAreaHeight(const ArkUI_UIInputEvent* event, 
  * @return Returns the number of historical events.
  * @since 12
  */
-uint32_t OH_ArkUI_PointerEvent_GetHistorySize(const ArkUI_UIInputEvent* event);
+uint32_t CJMP_ArkUI_PointerEvent_GetHistorySize(const CJMP_ArkUI_UIInputEvent* event);
 
 /**
  * @brief Obtains the occurrence time of a historical event from a directional input event (such as a touch event,
@@ -469,7 +469,7 @@ uint32_t OH_ArkUI_PointerEvent_GetHistorySize(const ArkUI_UIInputEvent* event);
  * @return Returns the time when the UI input event occurs; returns <b>0</b> if any parameter error occurs.
  * @since 12
  */
-int64_t OH_ArkUI_PointerEvent_GetHistoryEventTime(const ArkUI_UIInputEvent* event, uint32_t historyIndex);
+int64_t CJMP_ArkUI_PointerEvent_GetHistoryEventTime(const CJMP_ArkUI_UIInputEvent* event, uint32_t historyIndex);
 
 /**
  * @brief Obtains the number of touch points in a specific historical event from a directional input event (such as
@@ -480,7 +480,7 @@ int64_t OH_ArkUI_PointerEvent_GetHistoryEventTime(const ArkUI_UIInputEvent* even
  * @return Returns the number of touch points in the specified historical event
  * @since 12
  */
-uint32_t OH_ArkUI_PointerEvent_GetHistoryPointerCount(const ArkUI_UIInputEvent* event, uint32_t historyIndex);
+uint32_t CJMP_ArkUI_PointerEvent_GetHistoryPointerCount(const CJMP_ArkUI_UIInputEvent* event, uint32_t historyIndex);
 
 /**
  * @brief Obtains the ID of a touch point in a specific historical event from a directional input event (such as
@@ -492,8 +492,8 @@ uint32_t OH_ArkUI_PointerEvent_GetHistoryPointerCount(const ArkUI_UIInputEvent* 
  * @return Returns the ID of the corresponding touch point in the specified historical event.
  * @since 12
  */
-int32_t OH_ArkUI_PointerEvent_GetHistoryPointerId(
-    const ArkUI_UIInputEvent* event, uint32_t pointerIndex, uint32_t historyIndex);
+int32_t CJMP_ArkUI_PointerEvent_GetHistoryPointerId(
+    const CJMP_ArkUI_UIInputEvent* event, uint32_t pointerIndex, uint32_t historyIndex);
 
 /**
  * @brief Obtains the X coordinate of a specific touch point in a historical event relative to the upper left corner
@@ -506,7 +506,7 @@ int32_t OH_ArkUI_PointerEvent_GetHistoryPointerId(
  * returns <b>0.0f</b> if any parameter error occurs.
  * @since 12
  */
-float OH_ArkUI_PointerEvent_GetHistoryX(const ArkUI_UIInputEvent* event, uint32_t pointerIndex, uint32_t historyIndex);
+float CJMP_ArkUI_PointerEvent_GetHistoryX(const CJMP_ArkUI_UIInputEvent* event, uint32_t pointerIndex, uint32_t historyIndex);
 
 /**
  * @brief Obtains the Y coordinate of a specific touch point in a historical event relative to the upper left corner
@@ -519,7 +519,7 @@ float OH_ArkUI_PointerEvent_GetHistoryX(const ArkUI_UIInputEvent* event, uint32_
  * returns <b>0.0f</b> if any parameter error occurs.
  * @since 12
  */
-float OH_ArkUI_PointerEvent_GetHistoryY(const ArkUI_UIInputEvent* event, uint32_t pointerIndex, uint32_t historyIndex);
+float CJMP_ArkUI_PointerEvent_GetHistoryY(const CJMP_ArkUI_UIInputEvent* event, uint32_t pointerIndex, uint32_t historyIndex);
 
 /**
  * @brief Obtains the X coordinate of a specific touch point in a historical event relative to the upper left corner
@@ -532,8 +532,8 @@ float OH_ArkUI_PointerEvent_GetHistoryY(const ArkUI_UIInputEvent* event, uint32_
  * returns <b>0.0f</b> if any parameter error occurs.
  * @since 12
  */
-float OH_ArkUI_PointerEvent_GetHistoryWindowX(
-    const ArkUI_UIInputEvent* event, uint32_t pointerIndex, uint32_t historyIndex);
+float CJMP_ArkUI_PointerEvent_GetHistoryWindowX(
+    const CJMP_ArkUI_UIInputEvent* event, uint32_t pointerIndex, uint32_t historyIndex);
 
 /**
  * @brief Obtains the Y coordinate of a specific touch point in a historical event relative to the upper left corner
@@ -546,8 +546,8 @@ float OH_ArkUI_PointerEvent_GetHistoryWindowX(
  * returns <b>0.0f</b> if any parameter error occurs.
  * @since 12
  */
-float OH_ArkUI_PointerEvent_GetHistoryWindowY(
-    const ArkUI_UIInputEvent* event, uint32_t pointerIndex, uint32_t historyIndex);
+float CJMP_ArkUI_PointerEvent_GetHistoryWindowY(
+    const CJMP_ArkUI_UIInputEvent* event, uint32_t pointerIndex, uint32_t historyIndex);
 
 /**
  * @brief Obtains the X coordinate of a specific touch point in a historical event relative to the upper left corner
@@ -560,8 +560,8 @@ float OH_ArkUI_PointerEvent_GetHistoryWindowY(
  * returns <b>0.0f</b> if any parameter error occurs.
  * @since 12
  */
-float OH_ArkUI_PointerEvent_GetHistoryDisplayX(
-    const ArkUI_UIInputEvent* event, uint32_t pointerIndex, uint32_t historyIndex);
+float CJMP_ArkUI_PointerEvent_GetHistoryDisplayX(
+    const CJMP_ArkUI_UIInputEvent* event, uint32_t pointerIndex, uint32_t historyIndex);
 
 /**
  * @brief Obtains the Y coordinate of a specific touch point in a historical event relative to the upper left corner
@@ -574,8 +574,8 @@ float OH_ArkUI_PointerEvent_GetHistoryDisplayX(
  * returns <b>0.0f</b> if any parameter error occurs.
  * @since 12
  */
-float OH_ArkUI_PointerEvent_GetHistoryDisplayY(
-    const ArkUI_UIInputEvent* event, uint32_t pointerIndex, uint32_t historyIndex);
+float CJMP_ArkUI_PointerEvent_GetHistoryDisplayY(
+    const CJMP_ArkUI_UIInputEvent* event, uint32_t pointerIndex, uint32_t historyIndex);
 
 /**
  * @brief Obtains the pressure applied to the touchscreen in a specific historical event from a directional input event
@@ -587,8 +587,8 @@ float OH_ArkUI_PointerEvent_GetHistoryDisplayY(
  * @return Returns the pressure applied to the touchscreen; returns <b>0.0f</b> if any parameter error occurs.
  * @since 12
  */
-float OH_ArkUI_PointerEvent_GetHistoryPressure(
-    const ArkUI_UIInputEvent* event, uint32_t pointerIndex, uint32_t historyIndex);
+float CJMP_ArkUI_PointerEvent_GetHistoryPressure(
+    const CJMP_ArkUI_UIInputEvent* event, uint32_t pointerIndex, uint32_t historyIndex);
 
 /**
  * @brief Obtains the angle relative to the YZ plane in a specific historical event from a directional input event
@@ -600,8 +600,8 @@ float OH_ArkUI_PointerEvent_GetHistoryPressure(
  * @return Returns the angle relative to the YZ plane.
  * @since 12
  */
-float OH_ArkUI_PointerEvent_GetHistoryTiltX(
-    const ArkUI_UIInputEvent* event, uint32_t pointerIndex, uint32_t historyIndex);
+float CJMP_ArkUI_PointerEvent_GetHistoryTiltX(
+    const CJMP_ArkUI_UIInputEvent* event, uint32_t pointerIndex, uint32_t historyIndex);
 
 /**
  * @brief Obtains the angle relative to the XZ plane in a specific historical event from a directional input event
@@ -613,8 +613,8 @@ float OH_ArkUI_PointerEvent_GetHistoryTiltX(
  * @return Returns the angle relative to the XZ plane.
  * @since 12
  */
-float OH_ArkUI_PointerEvent_GetHistoryTiltY(
-    const ArkUI_UIInputEvent* event, uint32_t pointerIndex, uint32_t historyIndex);
+float CJMP_ArkUI_PointerEvent_GetHistoryTiltY(
+    const CJMP_ArkUI_UIInputEvent* event, uint32_t pointerIndex, uint32_t historyIndex);
 
 /**
  * @brief Obtains the width of the touch area in a specific historical event from a directional input event
@@ -626,8 +626,8 @@ float OH_ArkUI_PointerEvent_GetHistoryTiltY(
  * @return Returns the width of the touch area.
  * @since 12
  */
-float OH_ArkUI_PointerEvent_GetHistoryTouchAreaWidth(
-    const ArkUI_UIInputEvent* event, uint32_t pointerIndex, uint32_t historyIndex);
+float CJMP_ArkUI_PointerEvent_GetHistoryTouchAreaWidth(
+    const CJMP_ArkUI_UIInputEvent* event, uint32_t pointerIndex, uint32_t historyIndex);
 
 /**
  * @brief Obtains the height of the touch area in a specific historical event from a directional input event
@@ -639,8 +639,8 @@ float OH_ArkUI_PointerEvent_GetHistoryTouchAreaWidth(
  * @return Returns the height of the touch area.
  * @since 12
  */
-float OH_ArkUI_PointerEvent_GetHistoryTouchAreaHeight(
-    const ArkUI_UIInputEvent* event, uint32_t pointerIndex, uint32_t historyIndex);
+float CJMP_ArkUI_PointerEvent_GetHistoryTouchAreaHeight(
+    const CJMP_ArkUI_UIInputEvent* event, uint32_t pointerIndex, uint32_t historyIndex);
 
 /**
  * @brief Obtains the value of the vertical scroll axis for this axis event.
@@ -650,7 +650,7 @@ float OH_ArkUI_PointerEvent_GetHistoryTouchAreaHeight(
  * returns <b>0</b> if any parameter error occurs.
  * @since 12
  */
-double OH_ArkUI_AxisEvent_GetVerticalAxisValue(const ArkUI_UIInputEvent* event);
+double CJMP_ArkUI_AxisEvent_GetVerticalAxisValue(const CJMP_ArkUI_UIInputEvent* event);
 
 /**
  * @brief Obtains the value of the horizontal scroll axis for this axis event.
@@ -660,7 +660,7 @@ double OH_ArkUI_AxisEvent_GetVerticalAxisValue(const ArkUI_UIInputEvent* event);
  * returns <b>0</b> if any parameter error occurs.
  * @since 12
  */
-double OH_ArkUI_AxisEvent_GetHorizontalAxisValue(const ArkUI_UIInputEvent* event);
+double CJMP_ArkUI_AxisEvent_GetHorizontalAxisValue(const CJMP_ArkUI_UIInputEvent* event);
 
 /**
  * @brief Obtains the scale value of the pinch axis for this axis event.
@@ -670,17 +670,17 @@ double OH_ArkUI_AxisEvent_GetHorizontalAxisValue(const ArkUI_UIInputEvent* event
  * returns <b>0</b> if any parameter error occurs.
  * @since 12
  */
-double OH_ArkUI_AxisEvent_GetPinchAxisScaleValue(const ArkUI_UIInputEvent* event);
+double CJMP_ArkUI_AxisEvent_GetPinchAxisScaleValue(const CJMP_ArkUI_UIInputEvent* event);
 
 /**
  * @brief Sets how the component behaves during hit testing.
  *
  * @param event Indicates the pointer to the current UI input event.
- * @param mode Indicates how the component behaves during hit testing. The parameter type is {@link HitTestMode}.
+ * @param mode Indicates how the component behaves during hit testing. The parameter type is {@link CJMP_HitTestMode}.
  * @return Returns the status code of the execution.
  * @since 12
  */
-int32_t OH_ArkUI_PointerEvent_SetInterceptHitTestMode(const ArkUI_UIInputEvent* event, HitTestMode mode);
+int32_t CJMP_ArkUI_PointerEvent_SetInterceptHitTestMode(const CJMP_ArkUI_UIInputEvent* event, CJMP_HitTestMode mode);
 
 /**
  * @brief 获取鼠标事件的按键类型的值。
@@ -689,7 +689,7 @@ int32_t OH_ArkUI_PointerEvent_SetInterceptHitTestMode(const ArkUI_UIInputEvent* 
  * @return 返回鼠标按键类型，1为左键，2为右键，3为中键，4为后退键，5为前进键。
  * @since 12
  */
-int32_t OH_ArkUI_MouseEvent_GetMouseButton(const ArkUI_UIInputEvent* event);
+int32_t CJMP_ArkUI_MouseEvent_GetMouseButton(const CJMP_ArkUI_UIInputEvent* event);
 
 /**
  * @brief 获取鼠标事件的鼠标动作类型的值。
@@ -698,7 +698,7 @@ int32_t OH_ArkUI_MouseEvent_GetMouseButton(const ArkUI_UIInputEvent* event);
  * @return 返回鼠标动作类型，1表示按键按下，2表示按键松开，3表示鼠标移动。
  * @since 12
  */
-int32_t OH_ArkUI_MouseEvent_GetMouseAction(const ArkUI_UIInputEvent* event);
+int32_t CJMP_ArkUI_MouseEvent_GetMouseAction(const CJMP_ArkUI_UIInputEvent* event);
 
 /**
  * @brief Sets whether to prevent event bubbling.
@@ -710,11 +710,11 @@ int32_t OH_ArkUI_MouseEvent_GetMouseAction(const ArkUI_UIInputEvent* event);
  *         The possible cause of the failure is that the event parameter is abnormal, such as a null pointer.
  * @since 12
  */
-int32_t OH_ArkUI_PointerEvent_SetStopPropagation(const ArkUI_UIInputEvent* event, bool stopPropagation);
+int32_t CJMP_ArkUI_PointerEvent_SetStopPropagation(const CJMP_ArkUI_UIInputEvent* event, bool stopPropagation);
 
 #ifdef __cplusplus
 };
 #endif
 
-#endif // _ARKUI_UI_INPUT_EVENT_H_
+#endif // _CJMP_ARKUI_UI_INPUT_EVENT_H_
 /** @} */

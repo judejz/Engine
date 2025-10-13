@@ -13,8 +13,8 @@
  * limitations under the License.
  */
 
-#ifndef C_INCLUDE_DRAWING_IMAGE_FILTER_H
-#define C_INCLUDE_DRAWING_IMAGE_FILTER_H
+#ifndef CJMP_C_INCLUDE_DRAWING_IMAGE_FILTER_H
+#define CJMP_C_INCLUDE_DRAWING_IMAGE_FILTER_H
 
 /**
  * @addtogroup Drawing
@@ -44,41 +44,41 @@ extern "C" {
 #endif
 
 /**
- * @brief Creates an <b>OH_Drawing_ImageFilter</b> object that blurs its input by the separate x and y sigmas.
+ * @brief Creates an <b>CJMP_Drawing_ImageFilter</b> object that blurs its input by the separate x and y sigmas.
  *
  * @syscap SystemCapability.Graphic.Graphic2D.NativeDrawing
  * @param sigmaX Indicates the Gaussian sigma value for blurring along the x axis.
  * @param sigmaY Indicates the Gaussian sigma value for blurring along the y axis.
- * @param OH_Drawing_TileMode Indicates the tile mode applied at edges.
- * @param OH_Drawing_ImageFilter Indicates the input filter that is blurred, uses source bitmap if this is null.
- * @return Returns the pointer to the <b>OH_Drawing_ImageFilter</b> object created.
+ * @param CJMP_Drawing_TileMode Indicates the tile mode applied at edges.
+ * @param CJMP_Drawing_ImageFilter Indicates the input filter that is blurred, uses source bitmap if this is null.
+ * @return Returns the pointer to the <b>CJMP_Drawing_ImageFilter</b> object created.
  * @since 12
  * @version 1.0
  */
-OH_Drawing_ImageFilter* OH_Drawing_ImageFilterCreateBlur(
-    float sigmaX, float sigmaY, OH_Drawing_TileMode, OH_Drawing_ImageFilter*);
+CJMP_Drawing_ImageFilter* CJMP_Drawing_ImageFilterCreateBlur(
+    float sigmaX, float sigmaY, CJMP_Drawing_TileMode, CJMP_Drawing_ImageFilter*);
 
 /**
- * @brief Creates an <b>OH_Drawing_ImageFilter</b> object that applies the color filter to the input.
+ * @brief Creates an <b>CJMP_Drawing_ImageFilter</b> object that applies the color filter to the input.
  *
  * @syscap SystemCapability.Graphic.Graphic2D.NativeDrawing
- * @param OH_Drawing_ColorFilter Indicates the color filter that transforms the input image.
- * @param OH_Drawing_ImageFilter Indicates the input filter, or uses the source bitmap if this is null.
- * @return Returns the pointer to the <b>OH_Drawing_ImageFilter</b> object created.
+ * @param CJMP_Drawing_ColorFilter Indicates the color filter that transforms the input image.
+ * @param CJMP_Drawing_ImageFilter Indicates the input filter, or uses the source bitmap if this is null.
+ * @return Returns the pointer to the <b>CJMP_Drawing_ImageFilter</b> object created.
  * @since 12
  * @version 1.0
  */
-OH_Drawing_ImageFilter* OH_Drawing_ImageFilterCreateFromColorFilter(OH_Drawing_ColorFilter*, OH_Drawing_ImageFilter*);
+CJMP_Drawing_ImageFilter* CJMP_Drawing_ImageFilterCreateFromColorFilter(CJMP_Drawing_ColorFilter*, CJMP_Drawing_ImageFilter*);
 
 /**
- * @brief Destroys an <b>OH_Drawing_ImageFilter</b> object and reclaims the memory occupied by the object.
+ * @brief Destroys an <b>CJMP_Drawing_ImageFilter</b> object and reclaims the memory occupied by the object.
  *
  * @syscap SystemCapability.Graphic.Graphic2D.NativeDrawing
- * @param OH_Drawing_ImageFilter Indicates the pointer to an <b>OH_Drawing_ImageFilter</b> object.
+ * @param CJMP_Drawing_ImageFilter Indicates the pointer to an <b>CJMP_Drawing_ImageFilter</b> object.
  * @since 12
  * @version 1.0
  */
-void OH_Drawing_ImageFilterDestroy(OH_Drawing_ImageFilter*);
+void CJMP_Drawing_ImageFilterDestroy(CJMP_Drawing_ImageFilter*);
 
 #ifdef __cplusplus
 }

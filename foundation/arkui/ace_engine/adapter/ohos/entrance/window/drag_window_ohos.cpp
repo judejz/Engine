@@ -183,7 +183,7 @@ void DrawDrawingImage(RSCanvas* canvas, const std::shared_ptr<RSImage>& drawingI
     RSSamplingOptions sampling;
     canvas->AttachBrush(brush);
     canvas->DrawImageRect(
-        *drawingImage, srcRect, dstRect, sampling, Drawing::SrcRectConstraint::FAST_SRC_RECT_CONSTRAINT);
+        *drawingImage, srcRect, dstRect, sampling, Drawing::SrcRectConstraint::CJMP_FAST_SRC_RECT_CONSTRAINT);
     canvas->DetachBrush();
 }
 #endif

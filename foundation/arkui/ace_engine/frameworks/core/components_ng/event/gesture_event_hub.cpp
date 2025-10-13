@@ -76,10 +76,10 @@ constexpr float PIXELMAP_OPACITY_RATE = 0.95f;
 } // namespace
 const std::string DEFAULT_MOUSE_DRAG_IMAGE { "/system/etc/device_status/drag_icon/Copy_Drag.svg" };
 constexpr const char* HIT_TEST_MODE[] = {
-    "HitTestMode.Default",
-    "HitTestMode.Block",
-    "HitTestMode.Transparent",
-    "HitTestMode.None",
+    "CJMP_HitTestMode.Default",
+    "CJMP_HitTestMode.Block",
+    "CJMP_HitTestMode.Transparent",
+    "CJMP_HitTestMode.None",
 };
 
 GestureEventHub::GestureEventHub(const WeakPtr<EventHub>& eventHub) : eventHub_(eventHub) {}

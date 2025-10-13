@@ -1286,7 +1286,7 @@ void ViewAbstract::SetMonopolizeEvents(bool monopolizeEvents)
     gestureHub->SetMonopolizeEvents(monopolizeEvents);
 }
 
-void ViewAbstract::SetHitTestMode(HitTestMode hitTestMode)
+void ViewAbstract::SetHitTestMode(CJMP_HitTestMode hitTestMode)
 {
     auto gestureHub = ViewStackProcessor::GetInstance()->GetMainFrameNodeGestureEventHub();
     CHECK_NULL_VOID(gestureHub);
@@ -2914,7 +2914,7 @@ void ViewAbstract::SetTransformMatrix(FrameNode* frameNode, const Matrix4& matri
     ACE_UPDATE_NODE_RENDER_CONTEXT(TransformMatrix, matrix, frameNode);
 }
 
-void ViewAbstract::SetHitTestMode(FrameNode* frameNode, HitTestMode hitTestMode)
+void ViewAbstract::SetHitTestMode(FrameNode* frameNode, CJMP_HitTestMode hitTestMode)
 {
     CHECK_NULL_VOID(frameNode);
     auto gestureHub = frameNode->GetOrCreateGestureEventHub();
@@ -3958,7 +3958,7 @@ Matrix4 ViewAbstract::GetTransform(FrameNode* frameNode)
     return target->GetTransformMatrixValue(value);
 }
 
-HitTestMode ViewAbstract::GetHitTestBehavior(FrameNode* frameNode)
+CJMP_HitTestMode ViewAbstract::GetHitTestBehavior(FrameNode* frameNode)
 {
     auto gestureHub = frameNode->GetHitTestMode();
     return gestureHub;

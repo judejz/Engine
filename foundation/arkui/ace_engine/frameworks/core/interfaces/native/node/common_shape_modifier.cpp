@@ -32,49 +32,49 @@ constexpr int DEFAULT_STROKE_DASH_OFFSET = 0;
 constexpr int DEFAULT_STROKE_LINE_CAPS = 0;
 constexpr int DEFAULT_STROKE_LINE_JOIN = 0;
 
-void SetStrokeMiterLimit(ArkUINodeHandle node, ArkUI_Float32 miterLimit)
+void SetStrokeMiterLimit(CJMP_ArkUINodeHandle node, ArkUI_Float32 miterLimit)
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_VOID(frameNode);
     ShapeModelNG::SetStrokeMiterLimit(frameNode, miterLimit);
 }
 
-void ResetStrokeMiterLimit(ArkUINodeHandle node)
+void ResetStrokeMiterLimit(CJMP_ArkUINodeHandle node)
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_VOID(frameNode);
     ShapeModelNG::SetStrokeMiterLimit(frameNode, DEFAULT_MITER_LIMIT);
 }
 
-void SetFillOpacity(ArkUINodeHandle node, ArkUI_Float32 fillOpacity)
+void SetFillOpacity(CJMP_ArkUINodeHandle node, ArkUI_Float32 fillOpacity)
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_VOID(frameNode);
     ShapeModelNG::SetFillOpacity(frameNode, fillOpacity);
 }
 
-void ResetFillOpacity(ArkUINodeHandle node)
+void ResetFillOpacity(CJMP_ArkUINodeHandle node)
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_VOID(frameNode);
     ShapeModelNG::SetFillOpacity(frameNode, DEFAULT_FILL_OPACITY);
 }
 
-void SetStrokeOpacity(ArkUINodeHandle node, ArkUI_Float32 strokeOpacity)
+void SetStrokeOpacity(CJMP_ArkUINodeHandle node, ArkUI_Float32 strokeOpacity)
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_VOID(frameNode);
     ShapeModelNG::SetStrokeOpacity(frameNode, strokeOpacity);
 }
 
-void ResetStrokeOpacity(ArkUINodeHandle node)
+void ResetStrokeOpacity(CJMP_ArkUINodeHandle node)
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_VOID(frameNode);
     ShapeModelNG::SetStrokeOpacity(frameNode, DEFAULT_STROKE_OPACITY);
 }
 
-void SetStrokeWidth(ArkUINodeHandle node, ArkUI_Float32 value, int unit)
+void SetStrokeWidth(CJMP_ArkUINodeHandle node, ArkUI_Float32 value, int unit)
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_VOID(frameNode);
@@ -82,56 +82,56 @@ void SetStrokeWidth(ArkUINodeHandle node, ArkUI_Float32 value, int unit)
     ShapeModelNG::SetStrokeWidth(frameNode, Dimension(value, unitEnum));
 }
 
-void ResetStrokeWidth(ArkUINodeHandle node)
+void ResetStrokeWidth(CJMP_ArkUINodeHandle node)
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_VOID(frameNode);
     ShapeModelNG::SetStrokeWidth(frameNode, Dimension(DEFAULT_STROKE_WIDTH, DimensionUnit::VP));
 }
 
-void SetAntiAlias(ArkUINodeHandle node, ArkUI_Bool antiAlias)
+void SetAntiAlias(CJMP_ArkUINodeHandle node, ArkUI_Bool antiAlias)
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_VOID(frameNode);
     ShapeModelNG::SetAntiAlias(frameNode, antiAlias);
 }
 
-void ResetAntiAlias(ArkUINodeHandle node)
+void ResetAntiAlias(CJMP_ArkUINodeHandle node)
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_VOID(frameNode);
     ShapeModelNG::SetAntiAlias(frameNode, true);
 }
 
-void SetStroke(ArkUINodeHandle node, uint32_t stroke)
+void SetStroke(CJMP_ArkUINodeHandle node, uint32_t stroke)
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_VOID(frameNode);
     ShapeModelNG::SetStroke(frameNode, Color(stroke));
 }
 
-void ResetStroke(ArkUINodeHandle node)
+void ResetStroke(CJMP_ArkUINodeHandle node)
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_VOID(frameNode);
     ShapeModelNG::SetStroke(frameNode, Color::TRANSPARENT);
 }
 
-void SetFill(ArkUINodeHandle node, uint32_t fill)
+void SetFill(CJMP_ArkUINodeHandle node, uint32_t fill)
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_VOID(frameNode);
     ShapeModelNG::SetFill(frameNode, Color(fill));
 }
 
-void ResetFill(ArkUINodeHandle node)
+void ResetFill(CJMP_ArkUINodeHandle node)
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_VOID(frameNode);
     ShapeModelNG::SetFill(frameNode, Color::BLACK);
 }
 
-void SetStrokeDashOffset(ArkUINodeHandle node, ArkUI_Float32 value, int unit)
+void SetStrokeDashOffset(CJMP_ArkUINodeHandle node, ArkUI_Float32 value, int unit)
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_VOID(frameNode);
@@ -139,42 +139,42 @@ void SetStrokeDashOffset(ArkUINodeHandle node, ArkUI_Float32 value, int unit)
     ShapeModelNG::SetStrokeDashOffset(frameNode, Dimension(value, unitEnum));
 }
 
-void ResetStrokeDashOffset(ArkUINodeHandle node)
+void ResetStrokeDashOffset(CJMP_ArkUINodeHandle node)
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_VOID(frameNode);
     ShapeModelNG::SetStrokeDashOffset(frameNode, Dimension(DEFAULT_STROKE_DASH_OFFSET));
 }
 
-void SetStrokeLineCap(ArkUINodeHandle node, int strokeLineCap)
+void SetStrokeLineCap(CJMP_ArkUINodeHandle node, int strokeLineCap)
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_VOID(frameNode);
     ShapeModelNG::SetStrokeLineCap(frameNode, strokeLineCap);
 }
 
-void ResetStrokeLineCap(ArkUINodeHandle node)
+void ResetStrokeLineCap(CJMP_ArkUINodeHandle node)
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_VOID(frameNode);
     ShapeModelNG::SetStrokeLineCap(frameNode, DEFAULT_STROKE_LINE_CAPS);
 }
 
-void SetStrokeLineJoin(ArkUINodeHandle node, int lineJoinStyle)
+void SetStrokeLineJoin(CJMP_ArkUINodeHandle node, int lineJoinStyle)
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_VOID(frameNode);
     ShapeModelNG::SetStrokeLineJoin(frameNode, lineJoinStyle);
 }
 
-void ResetStrokeLineJoin(ArkUINodeHandle node)
+void ResetStrokeLineJoin(CJMP_ArkUINodeHandle node)
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_VOID(frameNode);
     ShapeModelNG::SetStrokeLineJoin(frameNode, DEFAULT_STROKE_LINE_JOIN);
 }
 
-void SetStrokeDashArray(ArkUINodeHandle node, const ArkUI_Float32* dashArrayArray, int32_t* dimUnits, int32_t size)
+void SetStrokeDashArray(CJMP_ArkUINodeHandle node, const ArkUI_Float32* dashArrayArray, int32_t* dimUnits, int32_t size)
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_VOID(frameNode);
@@ -185,7 +185,7 @@ void SetStrokeDashArray(ArkUINodeHandle node, const ArkUI_Float32* dashArrayArra
     ShapeModelNG::SetStrokeDashArray(frameNode, dashArray);
 }
 
-void ResetStrokeDashArray(ArkUINodeHandle node)
+void ResetStrokeDashArray(CJMP_ArkUINodeHandle node)
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_VOID(frameNode);
@@ -193,7 +193,7 @@ void ResetStrokeDashArray(ArkUINodeHandle node)
     ShapeModelNG::SetStrokeDashArray(frameNode, dashArray);
 }
 
-void SetShapeWidth(ArkUINodeHandle node, ArkUI_Float32 value, int32_t unit)
+void SetShapeWidth(CJMP_ArkUINodeHandle node, ArkUI_Float32 value, int32_t unit)
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_VOID(frameNode);
@@ -202,14 +202,14 @@ void SetShapeWidth(ArkUINodeHandle node, ArkUI_Float32 value, int32_t unit)
     ShapeAbstractModelNG::SetWidth(frameNode, width);
 }
 
-void ResetShapeWidth(ArkUINodeHandle node)
+void ResetShapeWidth(CJMP_ArkUINodeHandle node)
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_VOID(frameNode);
     ShapeAbstractModelNG::ResetWidth(frameNode);
 }
 
-void SetShapeHeight(ArkUINodeHandle node, ArkUI_Float32 value, int32_t unit)
+void SetShapeHeight(CJMP_ArkUINodeHandle node, ArkUI_Float32 value, int32_t unit)
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_VOID(frameNode);
@@ -218,14 +218,14 @@ void SetShapeHeight(ArkUINodeHandle node, ArkUI_Float32 value, int32_t unit)
     ShapeAbstractModelNG::SetHeight(frameNode, height);
 }
 
-void ResetShapeHeight(ArkUINodeHandle node)
+void ResetShapeHeight(CJMP_ArkUINodeHandle node)
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_VOID(frameNode);
     ShapeAbstractModelNG::ResetHeight(frameNode);
 }
 
-void SetShapeForegroundColor(ArkUINodeHandle node, ArkUI_Bool isColor, uint32_t color)
+void SetShapeForegroundColor(CJMP_ArkUINodeHandle node, ArkUI_Bool isColor, uint32_t color)
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_VOID(frameNode);
@@ -239,7 +239,7 @@ void SetShapeForegroundColor(ArkUINodeHandle node, ArkUI_Bool isColor, uint32_t 
     }
 }
 
-void ResetShapeForegroundColor(ArkUINodeHandle node)
+void ResetShapeForegroundColor(CJMP_ArkUINodeHandle node)
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_VOID(frameNode);

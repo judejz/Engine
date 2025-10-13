@@ -13,21 +13,21 @@
  * limitations under the License.
  */
 
-#ifndef FOUNDATION_ACE_FRAMEWORKS_CORE_INTERFACES_NATIVE_NODE_STYLE_MODIFIER_H
-#define FOUNDATION_ACE_FRAMEWORKS_CORE_INTERFACES_NATIVE_NODE_STYLE_MODIFIER_H
+#ifndef CJMP_FOUNDATION_ACE_FRAMEWORKS_CORE_INTERFACES_NATIVE_NODE_STYLE_MODIFIER_H
+#define CJMP_FOUNDATION_ACE_FRAMEWORKS_CORE_INTERFACES_NATIVE_NODE_STYLE_MODIFIER_H
 
 #include "native_node.h"
 #include "native_type.h"
 
 namespace OHOS::Ace::NodeModel {
 
-[[deprecated]] void SetNodeAttribute(ArkUI_NodeHandle node, ArkUI_NodeAttributeType type, const char* value);
+[[deprecated]] void SetNodeAttribute(CJMP_ArkUI_NodeHandle node, CJMP_ArkUI_NodeAttributeType type, const char* value);
 
-int32_t SetNodeAttribute(ArkUI_NodeHandle node, ArkUI_NodeAttributeType type, const ArkUI_AttributeItem* item);
+int32_t SetNodeAttribute(CJMP_ArkUI_NodeHandle node, CJMP_ArkUI_NodeAttributeType type, const CJMP_ArkUI_AttributeItem* item);
 
-const ArkUI_AttributeItem* GetNodeAttribute(ArkUI_NodeHandle node, ArkUI_NodeAttributeType type);
+const CJMP_ArkUI_AttributeItem* GetNodeAttribute(CJMP_ArkUI_NodeHandle node, CJMP_ArkUI_NodeAttributeType type);
 
-int32_t ResetNodeAttribute(ArkUI_NodeHandle node, ArkUI_NodeAttributeType type);
+int32_t ResetNodeAttribute(CJMP_ArkUI_NodeHandle node, CJMP_ArkUI_NodeAttributeType type);
 
 };     // namespace OHOS::Ace::NodeModel
-#endif // FOUNDATION_ACE_FRAMEWORKS_CORE_INTERFACES_NATIVE_NODE_STYLE_MODIFIER_H
+#endif // CJMP_FOUNDATION_ACE_FRAMEWORKS_CORE_INTERFACES_NATIVE_NODE_STYLE_MODIFIER_H

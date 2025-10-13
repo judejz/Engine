@@ -58,7 +58,7 @@ void RichEditorDragOverlayModifier::onDraw(DrawingContext& context)
     PaintBackground(*path, canvas, textDragPattern, richEditor);
     CHECK_NULL_VOID(hostPattern);
     canvas.Save();
-    canvas.ClipPath(*pattern->GetClipPath(), RSClipOp::INTERSECT, true);
+    canvas.ClipPath(*pattern->GetClipPath(), RSClipOp::CJMP_INTERSECT, true);
     OffsetF offset = { pattern->GetTextRect().GetX(), pattern->GetTextRect().GetY() };
     for (auto&& info : hostPattern->GetParagraphs()) {
         info.paragraph->Paint(canvas, offset.GetX(), offset.GetY());
@@ -67,7 +67,7 @@ void RichEditorDragOverlayModifier::onDraw(DrawingContext& context)
     PaintImage(context);
     canvas.Restore();
     canvas.Save();
-    canvas.ClipPath(*path, RSClipOp::INTERSECT, true);
+    canvas.ClipPath(*path, RSClipOp::CJMP_INTERSECT, true);
     PaintSelBackground(canvas, textDragPattern, richEditor);
     canvas.Restore();
 
@@ -125,7 +125,7 @@ void RichEditorDragOverlayModifier::PaintImageNode(DrawingContext& context, cons
     float posY = offset.GetY() + marginTop;
     RectF clipRect(posX, posY, frameSize.Width(), frameSize.Height());
     canvas.Save();
-    canvas.ClipRect(ToRSRect(clipRect), RSClipOp::INTERSECT, true);
+    canvas.ClipRect(ToRSRect(clipRect), RSClipOp::CJMP_INTERSECT, true);
     float pixelMapWidth = pixelMapImage->GetWidth();
     float pixelMapHeight = pixelMapImage->GetHeight();
     float finalWidth = frameSize.Width();
@@ -180,7 +180,7 @@ void RichEditorDragOverlayModifier::PaintBackground(const RSPath& path, RSCanvas
         return;
     }
     canvas.Save();
-    canvas.ClipPath(path, RSClipOp::INTERSECT, true);
+    canvas.ClipPath(path, RSClipOp::CJMP_INTERSECT, true);
     std::shared_ptr<RSPath> selPath = textDragPattern->GetSelBackgroundPath();
     RSBrush selBrush;
     Color selColor = color;

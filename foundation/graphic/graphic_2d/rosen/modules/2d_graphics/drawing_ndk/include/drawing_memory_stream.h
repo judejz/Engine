@@ -13,8 +13,8 @@
  * limitations under the License.
  */
 
-#ifndef C_INCLUDE_DRAWING_MEMORY_STREAM_H
-#define C_INCLUDE_DRAWING_MEMORY_STREAM_H
+#ifndef CJMP_C_INCLUDE_DRAWING_MEMORY_STREAM_H
+#define CJMP_C_INCLUDE_DRAWING_MEMORY_STREAM_H
 
 /**
  * @addtogroup Drawing
@@ -44,27 +44,27 @@ extern "C" {
 #endif
 
 /**
- * @brief Creates a <b>OH_Drawing_MemoryStream</b> object.
+ * @brief Creates a <b>CJMP_Drawing_MemoryStream</b> object.
  *
  * @syscap SystemCapability.Graphic.Graphic2D.NativeDrawing
- * @return Returns the pointer to the <b>OH_Drawing_MemoryStream</b> object created.
+ * @return Returns the pointer to the <b>CJMP_Drawing_MemoryStream</b> object created.
  * @param data  file path.
  * @param length  Data length.
  * @param copyData  Copy data or not.
  * @since 12
  * @version 1.0
  */
-OH_Drawing_MemoryStream* OH_Drawing_MemoryStreamCreate(const void* data, size_t length, bool copyData);
+CJMP_Drawing_MemoryStream* CJMP_Drawing_MemoryStreamCreate(const void* data, size_t length, bool copyData);
 
 /**
- * @brief Destroys an <b>OH_Drawing_MemoryStream</b> object and reclaims the memory occupied by the object.
+ * @brief Destroys an <b>CJMP_Drawing_MemoryStream</b> object and reclaims the memory occupied by the object.
  *
  * @syscap SystemCapability.Graphic.Graphic2D.NativeDrawing
- * @param OH_Drawing_MemoryStream Indicates the pointer to an <b>OH_Drawing_MemoryStream</b> object.
+ * @param CJMP_Drawing_MemoryStream Indicates the pointer to an <b>CJMP_Drawing_MemoryStream</b> object.
  * @since 12
  * @version 1.0
  */
-void OH_Drawing_MemoryStreamDestroy(OH_Drawing_MemoryStream*);
+void CJMP_Drawing_MemoryStreamDestroy(CJMP_Drawing_MemoryStream*);
 
 #ifdef __cplusplus
 }

@@ -98,7 +98,7 @@ protected:
     void OnTouch(const TouchEventInfo& info);
     bool OnDirtyLayoutWrapperSwap(const RefPtr<LayoutWrapper>& dirty, const DirtySwapConfig& config) override;
     void OnModifyDone() override;
-    void SetNodeHitTestMode(RefPtr<FrameNode>& node, HitTestMode mode);
+    void SetNodeHitTestMode(RefPtr<FrameNode>& node, CJMP_HitTestMode mode);
     void InitOnClick(
         RefPtr<FrameNode>& secCompNode, RefPtr<FrameNode>& icon, RefPtr<FrameNode>& text, RefPtr<FrameNode>& button);
     void InitAppearCallback(RefPtr<FrameNode>& frameNode);

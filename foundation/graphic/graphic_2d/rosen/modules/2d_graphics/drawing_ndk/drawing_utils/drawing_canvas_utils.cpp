@@ -29,7 +29,7 @@ void DrawingCanvasUtils::DrawPixelMapRect(Drawing::Canvas* canvas, std::shared_p
 {
 #ifdef OHOS_PLATFORM
     if (!canvas || !pixelMap || !dst) {
-        g_drawingErrorCode = OH_DRAWING_ERROR_INVALID_PARAMETER;
+        g_drawingErrorCode = CJMP_DRAWING_ERROR_INVALID_PARAMETER;
         return;
     }
     if (canvas->GetDrawingType() == Drawing::DrawingType::RECORDING) {
@@ -41,7 +41,7 @@ void DrawingCanvasUtils::DrawPixelMapRect(Drawing::Canvas* canvas, std::shared_p
     }
     std::shared_ptr<Drawing::Image> image = RSPixelMapUtil::ExtractDrawingImage(pixelMap);
     if (!image) {
-        g_drawingErrorCode = OH_DRAWING_ERROR_INVALID_PARAMETER;
+        g_drawingErrorCode = CJMP_DRAWING_ERROR_INVALID_PARAMETER;
         return;
     }
     canvas->DrawImageRect(*image, src ? *src : Drawing::Rect(0, 0, pixelMap->GetWidth(), pixelMap->GetHeight()), *dst,

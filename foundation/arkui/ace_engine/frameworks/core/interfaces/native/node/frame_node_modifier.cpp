@@ -25,7 +25,7 @@
 #include "core/components_ng/base/view_abstract.h"
 
 namespace OHOS::Ace::NG {
-ArkUI_Bool IsModifiable(ArkUINodeHandle node)
+ArkUI_Bool IsModifiable(CJMP_ArkUINodeHandle node)
 {
     auto* currentNode = reinterpret_cast<UINode*>(node);
     CHECK_NULL_RETURN(currentNode, false);
@@ -34,16 +34,16 @@ ArkUI_Bool IsModifiable(ArkUINodeHandle node)
     return frameNode->GetTag() == "CustomFrameNode";
 }
 
-ArkUINodeHandle CreateFrameNode()
+CJMP_ArkUINodeHandle CreateFrameNode()
 {
     auto nodeId = ElementRegister::GetInstance()->MakeUniqueId();
     auto node = NG::CustomFrameNode::GetOrCreateCustomFrameNode(nodeId);
     node->SetExclusiveEventForChild(true);
     node->SetIsArkTsFrameNode(true);
-    return reinterpret_cast<ArkUINodeHandle>(OHOS::Ace::AceType::RawPtr(node));
+    return reinterpret_cast<CJMP_ArkUINodeHandle>(OHOS::Ace::AceType::RawPtr(node));
 }
 
-void InvalidateInFrameNode(ArkUINodeHandle node)
+void InvalidateInFrameNode(CJMP_ArkUINodeHandle node)
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_VOID(frameNode);
@@ -68,7 +68,7 @@ RefPtr<FrameNode> GetParentNode(UINode* node)
                : AceType::DynamicCast<FrameNode>(parent);
 }
 
-ArkUI_Bool AppendChildInFrameNode(ArkUINodeHandle node, ArkUINodeHandle child)
+ArkUI_Bool AppendChildInFrameNode(CJMP_ArkUINodeHandle node, CJMP_ArkUINodeHandle child)
 {
     auto* currentNode = reinterpret_cast<UINode*>(node);
     CHECK_NULL_RETURN(currentNode, true);
@@ -83,7 +83,7 @@ ArkUI_Bool AppendChildInFrameNode(ArkUINodeHandle node, ArkUINodeHandle child)
     return true;
 }
 
-ArkUI_Bool InsertChildAfterInFrameNode(ArkUINodeHandle node, ArkUINodeHandle child, ArkUINodeHandle sibling)
+ArkUI_Bool InsertChildAfterInFrameNode(CJMP_ArkUINodeHandle node, CJMP_ArkUINodeHandle child, CJMP_ArkUINodeHandle sibling)
 {
     auto* currentNode = reinterpret_cast<UINode*>(node);
     CHECK_NULL_RETURN(currentNode, true);
@@ -100,7 +100,7 @@ ArkUI_Bool InsertChildAfterInFrameNode(ArkUINodeHandle node, ArkUINodeHandle chi
     return true;
 }
 
-void RemoveChildInFrameNode(ArkUINodeHandle node, ArkUINodeHandle child)
+void RemoveChildInFrameNode(CJMP_ArkUINodeHandle node, CJMP_ArkUINodeHandle child)
 {
     auto* currentNode = reinterpret_cast<UINode*>(node);
     CHECK_NULL_VOID(currentNode);
@@ -109,7 +109,7 @@ void RemoveChildInFrameNode(ArkUINodeHandle node, ArkUINodeHandle child)
     currentNode->MarkNeedFrameFlushDirty(NG::PROPERTY_UPDATE_MEASURE);
 }
 
-void ClearChildrenInFrameNode(ArkUINodeHandle node)
+void ClearChildrenInFrameNode(CJMP_ArkUINodeHandle node)
 {
     auto* currentNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_VOID(currentNode);
@@ -117,7 +117,7 @@ void ClearChildrenInFrameNode(ArkUINodeHandle node)
     currentNode->MarkNeedFrameFlushDirty(NG::PROPERTY_UPDATE_MEASURE);
 }
 
-ArkUI_Uint32 GetChildrenCount(ArkUINodeHandle node, ArkUI_Bool isExpanded)
+ArkUI_Uint32 GetChildrenCount(CJMP_ArkUINodeHandle node, ArkUI_Bool isExpanded)
 {
     auto* currentNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_RETURN(currentNode, 0);
@@ -130,7 +130,7 @@ ArkUI_Uint32 GetChildrenCount(ArkUINodeHandle node, ArkUI_Bool isExpanded)
                       : frameNode->GetTotalChildCountWithoutExpanded();
 }
 
-ArkUINodeHandle GetChild(ArkUINodeHandle node, ArkUI_Int32 index, ArkUI_Bool isExpanded)
+CJMP_ArkUINodeHandle GetChild(CJMP_ArkUINodeHandle node, CJMP_ArkUI_Int32 index, ArkUI_Bool isExpanded)
 {
     auto* currentNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_RETURN(currentNode, nullptr);
@@ -141,10 +141,10 @@ ArkUINodeHandle GetChild(ArkUINodeHandle node, ArkUI_Int32 index, ArkUI_Bool isE
         frameNode->GetAllChildrenWithBuild(false);
     }
     auto child = frameNode->GetFrameNodeChildByIndex(index, false, isExpanded);
-    return reinterpret_cast<ArkUINodeHandle>(child);
+    return reinterpret_cast<CJMP_ArkUINodeHandle>(child);
 }
 
-ArkUINodeHandle GetFirst(ArkUINodeHandle node, ArkUI_Bool isExpanded)
+CJMP_ArkUINodeHandle GetFirst(CJMP_ArkUINodeHandle node, ArkUI_Bool isExpanded)
 {
     auto* currentNode = reinterpret_cast<FrameNode*>(node);
     auto* frameNode = AceType::DynamicCast<FrameNode>(currentNode);
@@ -153,10 +153,10 @@ ArkUINodeHandle GetFirst(ArkUINodeHandle node, ArkUI_Bool isExpanded)
         frameNode->GetAllChildrenWithBuild(false);
     }
     auto child = frameNode->GetFrameNodeChildByIndex(0, false, isExpanded);
-    return reinterpret_cast<ArkUINodeHandle>(child);
+    return reinterpret_cast<CJMP_ArkUINodeHandle>(child);
 }
 
-ArkUINodeHandle GetNextSibling(ArkUINodeHandle node, ArkUI_Bool isExpanded)
+CJMP_ArkUINodeHandle GetNextSibling(CJMP_ArkUINodeHandle node, ArkUI_Bool isExpanded)
 {
     auto* currentNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_RETURN(currentNode, nullptr);
@@ -171,10 +171,10 @@ ArkUINodeHandle GetNextSibling(ArkUINodeHandle node, ArkUI_Bool isExpanded)
     }
     CHECK_NULL_RETURN(index > -1, nullptr);
     auto sibling = parent->GetFrameNodeChildByIndex(index + 1, false, isExpanded);
-    return reinterpret_cast<ArkUINodeHandle>(sibling);
+    return reinterpret_cast<CJMP_ArkUINodeHandle>(sibling);
 }
 
-ArkUINodeHandle GetPreviousSibling(ArkUINodeHandle node, ArkUI_Bool isExpanded)
+CJMP_ArkUINodeHandle GetPreviousSibling(CJMP_ArkUINodeHandle node, ArkUI_Bool isExpanded)
 {
     auto* currentNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_RETURN(currentNode, nullptr);
@@ -188,18 +188,18 @@ ArkUINodeHandle GetPreviousSibling(ArkUINodeHandle node, ArkUI_Bool isExpanded)
     }
     CHECK_NULL_RETURN(index > 0, nullptr);
     auto sibling = parent->GetFrameNodeChildByIndex(index - 1, false, isExpanded);
-    return reinterpret_cast<ArkUINodeHandle>(sibling);
+    return reinterpret_cast<CJMP_ArkUINodeHandle>(sibling);
 }
 
-ArkUINodeHandle GetParent(ArkUINodeHandle node)
+CJMP_ArkUINodeHandle GetParent(CJMP_ArkUINodeHandle node)
 {
     auto* currentNode = reinterpret_cast<UINode*>(node);
     CHECK_NULL_RETURN(currentNode, nullptr);
     auto parent = GetParentNode(currentNode);
-    return reinterpret_cast<ArkUINodeHandle>(OHOS::Ace::AceType::RawPtr(parent));
+    return reinterpret_cast<CJMP_ArkUINodeHandle>(OHOS::Ace::AceType::RawPtr(parent));
 }
 
-ArkUI_Int32 GetIdByNodePtr(ArkUINodeHandle node)
+CJMP_ArkUI_Int32 GetIdByNodePtr(CJMP_ArkUINodeHandle node)
 {
     auto* currentNode = reinterpret_cast<UINode*>(node);
     CHECK_NULL_RETURN(currentNode, -1);
@@ -207,7 +207,7 @@ ArkUI_Int32 GetIdByNodePtr(ArkUINodeHandle node)
     return nodeId;
 }
 
-void PropertyUpdate(ArkUINodeHandle node)
+void PropertyUpdate(CJMP_ArkUINodeHandle node)
 {
     auto* uiNode = reinterpret_cast<UINode*>(node);
     if (uiNode) {
@@ -215,7 +215,7 @@ void PropertyUpdate(ArkUINodeHandle node)
     }
 }
 
-ArkUINodeHandle GetLast(ArkUINodeHandle node, ArkUI_Bool isExpanded)
+CJMP_ArkUINodeHandle GetLast(CJMP_ArkUINodeHandle node, ArkUI_Bool isExpanded)
 {
     auto* currentNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_RETURN(currentNode, nullptr);
@@ -225,10 +225,10 @@ ArkUINodeHandle GetLast(ArkUINodeHandle node, ArkUI_Bool isExpanded)
                              : static_cast<size_t>(frameNode->GetTotalChildCountWithoutExpanded());
     CHECK_NULL_RETURN(size > 0, nullptr);
     auto child = frameNode->GetFrameNodeChildByIndex(size - 1, false, isExpanded);
-    return reinterpret_cast<ArkUINodeHandle>(child);
+    return reinterpret_cast<CJMP_ArkUINodeHandle>(child);
 }
 
-void GetPositionToParent(ArkUINodeHandle node, ArkUI_Float32 (*parentOffset)[2], ArkUI_Bool useVp)
+void GetPositionToParent(CJMP_ArkUINodeHandle node, ArkUI_Float32 (*parentOffset)[2], ArkUI_Bool useVp)
 {
     auto* currentNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_VOID(currentNode);
@@ -243,7 +243,7 @@ void GetPositionToParent(ArkUINodeHandle node, ArkUI_Float32 (*parentOffset)[2],
     }
 }
 
-void GetPositionToScreen(ArkUINodeHandle node, ArkUI_Float32 (*screenPosition)[2], ArkUI_Bool useVp)
+void GetPositionToScreen(CJMP_ArkUINodeHandle node, ArkUI_Float32 (*screenPosition)[2], ArkUI_Bool useVp)
 {
     auto* currentNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_VOID(currentNode);
@@ -257,7 +257,7 @@ void GetPositionToScreen(ArkUINodeHandle node, ArkUI_Float32 (*screenPosition)[2
     }
 }
 
-void GetPositionToWindow(ArkUINodeHandle node, ArkUI_Float32 (*windowOffset)[2], ArkUI_Bool useVp)
+void GetPositionToWindow(CJMP_ArkUINodeHandle node, ArkUI_Float32 (*windowOffset)[2], ArkUI_Bool useVp)
 {
     auto* currentNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_VOID(currentNode);
@@ -271,7 +271,7 @@ void GetPositionToWindow(ArkUINodeHandle node, ArkUI_Float32 (*windowOffset)[2],
     }
 }
 
-void GetPositionToParentWithTransform(ArkUINodeHandle node, ArkUI_Float32 (*parentPosition)[2], ArkUI_Bool useVp)
+void GetPositionToParentWithTransform(CJMP_ArkUINodeHandle node, ArkUI_Float32 (*parentPosition)[2], ArkUI_Bool useVp)
 {
     auto* currentNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_VOID(currentNode);
@@ -285,7 +285,7 @@ void GetPositionToParentWithTransform(ArkUINodeHandle node, ArkUI_Float32 (*pare
     }
 }
 
-void GetPositionToScreenWithTransform(ArkUINodeHandle node, ArkUI_Float32 (*screenPosition)[2], ArkUI_Bool useVp)
+void GetPositionToScreenWithTransform(CJMP_ArkUINodeHandle node, ArkUI_Float32 (*screenPosition)[2], ArkUI_Bool useVp)
 {
     auto* currentNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_VOID(currentNode);
@@ -299,7 +299,7 @@ void GetPositionToScreenWithTransform(ArkUINodeHandle node, ArkUI_Float32 (*scre
     }
 }
 
-void GetPositionToWindowWithTransform(ArkUINodeHandle node, ArkUI_Float32 (*windowPosition)[2], ArkUI_Bool useVp)
+void GetPositionToWindowWithTransform(CJMP_ArkUINodeHandle node, ArkUI_Float32 (*windowPosition)[2], ArkUI_Bool useVp)
 {
     auto* currentNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_VOID(currentNode);
@@ -313,7 +313,7 @@ void GetPositionToWindowWithTransform(ArkUINodeHandle node, ArkUI_Float32 (*wind
     }
 }
 
-ArkUI_Float32* GetMeasuredSize(ArkUINodeHandle node)
+ArkUI_Float32* GetMeasuredSize(CJMP_ArkUINodeHandle node)
 {
     auto* currentNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_RETURN(currentNode, nullptr);
@@ -324,7 +324,7 @@ ArkUI_Float32* GetMeasuredSize(ArkUINodeHandle node)
     return ret;
 }
 
-ArkUI_Float32* GetLayoutPosition(ArkUINodeHandle node)
+ArkUI_Float32* GetLayoutPosition(CJMP_ArkUINodeHandle node)
 {
     auto* currentNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_RETURN(currentNode, nullptr);
@@ -335,7 +335,7 @@ ArkUI_Float32* GetLayoutPosition(ArkUINodeHandle node)
     return ret;
 }
 
-ArkUI_CharPtr GetInspectorId(ArkUINodeHandle node)
+ArkUI_CharPtr GetInspectorId(CJMP_ArkUINodeHandle node)
 {
     auto* currentNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_RETURN(currentNode, "");
@@ -349,7 +349,7 @@ ArkUI_CharPtr GetInspectorId(ArkUINodeHandle node)
     return "";
 }
 
-ArkUI_CharPtr GetNodeType(ArkUINodeHandle node)
+ArkUI_CharPtr GetNodeType(CJMP_ArkUINodeHandle node)
 {
     auto* currentNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_RETURN(currentNode, "");
@@ -358,7 +358,7 @@ ArkUI_CharPtr GetNodeType(ArkUINodeHandle node)
     return nodeType.c_str();
 }
 
-ArkUI_Bool IsVisible(ArkUINodeHandle node)
+ArkUI_Bool IsVisible(CJMP_ArkUINodeHandle node)
 {
     auto* currentNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_RETURN(currentNode, false);
@@ -371,14 +371,14 @@ ArkUI_Bool IsVisible(ArkUINodeHandle node)
     return isVisible;
 }
 
-ArkUI_Bool IsAttached(ArkUINodeHandle node)
+ArkUI_Bool IsAttached(CJMP_ArkUINodeHandle node)
 {
     auto* currentNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_RETURN(currentNode, false);
     return currentNode->IsOnMainTree();
 }
 
-ArkUI_CharPtr GetInspectorInfo(ArkUINodeHandle node)
+ArkUI_CharPtr GetInspectorInfo(CJMP_ArkUINodeHandle node)
 {
     auto* currentNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_RETURN(currentNode, "{}");
@@ -387,13 +387,13 @@ ArkUI_CharPtr GetInspectorInfo(ArkUINodeHandle node)
     return inspectorInfo.c_str();
 }
 
-ArkUINodeHandle GetFrameNodeById(ArkUI_Int32 nodeId)
+CJMP_ArkUINodeHandle GetFrameNodeById(CJMP_ArkUI_Int32 nodeId)
 {
     auto node = OHOS::Ace::ElementRegister::GetInstance()->GetNodeById(nodeId);
-    return reinterpret_cast<ArkUINodeHandle>(OHOS::Ace::AceType::RawPtr(node));
+    return reinterpret_cast<CJMP_ArkUINodeHandle>(OHOS::Ace::AceType::RawPtr(node));
 }
 
-ArkUINodeHandle GetFrameNodeByUniqueId(ArkUI_Int32 uniqueId)
+CJMP_ArkUINodeHandle GetFrameNodeByUniqueId(CJMP_ArkUI_Int32 uniqueId)
 {
     auto node = AceType::DynamicCast<NG::UINode>(OHOS::Ace::ElementRegister::GetInstance()->GetNodeById(uniqueId));
     CHECK_NULL_RETURN(node, nullptr);
@@ -410,30 +410,30 @@ ArkUINodeHandle GetFrameNodeByUniqueId(ArkUI_Int32 uniqueId)
         }
     }
 
-    return reinterpret_cast<ArkUINodeHandle>(OHOS::Ace::AceType::RawPtr(node));
+    return reinterpret_cast<CJMP_ArkUINodeHandle>(OHOS::Ace::AceType::RawPtr(node));
 }
 
-ArkUINodeHandle GetFrameNodeByKey(ArkUI_CharPtr key)
+CJMP_ArkUINodeHandle GetFrameNodeByKey(ArkUI_CharPtr key)
 {
     auto node = NG::Inspector::GetFrameNodeByKey(key, true);
-    return reinterpret_cast<ArkUINodeHandle>(OHOS::Ace::AceType::RawPtr(node));
+    return reinterpret_cast<CJMP_ArkUINodeHandle>(OHOS::Ace::AceType::RawPtr(node));
 }
 
-ArkUINodeHandle GetAttachedFrameNodeById(ArkUI_CharPtr key)
+CJMP_ArkUINodeHandle GetAttachedFrameNodeById(ArkUI_CharPtr key)
 {
     auto node = ElementRegister::GetInstance()->GetAttachedFrameNodeById(key);
-    return reinterpret_cast<ArkUINodeHandle>(OHOS::Ace::AceType::RawPtr(node));
+    return reinterpret_cast<CJMP_ArkUINodeHandle>(OHOS::Ace::AceType::RawPtr(node));
 }
 
-ArkUINodeHandle GetFirstUINode(ArkUINodeHandle node)
+CJMP_ArkUINodeHandle GetFirstUINode(CJMP_ArkUINodeHandle node)
 {
     auto* currentNode = reinterpret_cast<UINode*>(node);
     CHECK_NULL_RETURN(currentNode, nullptr);
     auto child = currentNode->GetFirstChild();
-    return reinterpret_cast<ArkUINodeHandle>(AceType::RawPtr(child));
+    return reinterpret_cast<CJMP_ArkUINodeHandle>(AceType::RawPtr(child));
 }
 
-void GetLayoutSize(ArkUINodeHandle node, ArkUI_Int32* size)
+void GetLayoutSize(CJMP_ArkUINodeHandle node, CJMP_ArkUI_Int32* size)
 {
     auto* currentNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_VOID(currentNode);
@@ -444,7 +444,7 @@ void GetLayoutSize(ArkUINodeHandle node, ArkUI_Int32* size)
     size[1] = rectSize.Height();
 }
 
-ArkUI_Float32* GetLayoutPositionWithoutMargin(ArkUINodeHandle node)
+ArkUI_Float32* GetLayoutPositionWithoutMargin(CJMP_ArkUINodeHandle node)
 {
     auto* currentNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_RETURN(currentNode, nullptr);
@@ -455,7 +455,7 @@ ArkUI_Float32* GetLayoutPositionWithoutMargin(ArkUINodeHandle node)
     return ret;
 }
 
-ArkUI_Int32 SetSystemColorModeChangeEvent(ArkUINodeHandle node, void* userData, void* onColorModeChange)
+CJMP_ArkUI_Int32 SetSystemColorModeChangeEvent(CJMP_ArkUINodeHandle node, void* userData, void* onColorModeChange)
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_RETURN(frameNode, 0);
@@ -468,19 +468,19 @@ ArkUI_Int32 SetSystemColorModeChangeEvent(ArkUINodeHandle node, void* userData, 
     return 0;
 }
 
-void ResetSystemColorModeChangeEvent(ArkUINodeHandle node)
+void ResetSystemColorModeChangeEvent(CJMP_ArkUINodeHandle node)
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_VOID(frameNode);
     ViewAbstract::SetSystemColorModeChangeEvent(frameNode, nullptr);
 }
 
-ArkUI_Int32 SetSystemFontStyleChangeEvent(ArkUINodeHandle node, void* userData, void* onFontStyleChange)
+CJMP_ArkUI_Int32 SetSystemFontStyleChangeEvent(CJMP_ArkUINodeHandle node, void* userData, void* onFontStyleChange)
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_RETURN(frameNode, 0);
     auto onFontChange = [userData, onFontStyleChange](float fontSize, float fontWeight) {
-        ArkUISystemFontStyleEvent fontStyle = new ArkUI_SystemFontStyleEvent();
+        ArkUISystemFontStyleEvent fontStyle = new CJMP_ArkUI_SystemFontStyleEvent();
         fontStyle->fontSize = fontSize;
         fontStyle->fontWeight = fontWeight;
         using FuncType = float (*)(ArkUISystemFontStyleEvent, void*);
@@ -491,7 +491,7 @@ ArkUI_Int32 SetSystemFontStyleChangeEvent(ArkUINodeHandle node, void* userData, 
     return 0;
 }
 
-void ResetSystemFontStyleChangeEvent(ArkUINodeHandle node)
+void ResetSystemFontStyleChangeEvent(CJMP_ArkUINodeHandle node)
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_VOID(frameNode);

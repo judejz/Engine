@@ -809,7 +809,7 @@ void ProgressModifier::PaintLinearSweeping(
         ToRSPoint(PointF(rightBottomX, rightBottomY)), colors, pos, RSTileMode::CLAMP));
 #endif
     canvas.Save();
-    canvas.ClipPath(path, RSClipOp::INTERSECT, true);
+    canvas.ClipPath(path, RSClipOp::CJMP_INTERSECT, true);
     canvas.AttachBrush(brush);
     canvas.DrawRect(rect);
     canvas.DetachBrush();
@@ -1201,8 +1201,8 @@ void ProgressModifier::PaintRingSweeping(RSCanvas& canvas, const RingProgressDat
             float x = centerPt.GetX() + sin(radArc) * radius;
             float y = centerPt.GetY() - cos(radArc) * radius;
             path2.AddCircle(x, y, halfThickness);
-            path3.Op(path, path2, RSPathOp::INTERSECT);
-            path.Op(path, path3, RSPathOp::DIFFERENCE);
+            path3.Op(path, path2, RSPathOp::CJMP_INTERSECT);
+            path.Op(path, path3, RSPathOp::CJMP_DIFFERENCE);
         } else if (GreatNotEqual(angleArc, ANGLE_180)) {
             path.ArcTo(centerPt.GetX() - radius - halfThickness, centerPt.GetY() - radius - halfThickness,
                 centerPt.GetX() + radius + halfThickness, centerPt.GetY() + radius + halfThickness, -ANGLE_90,
@@ -1234,7 +1234,7 @@ void ProgressModifier::PaintRingSweeping(RSCanvas& canvas, const RingProgressDat
     }
 
     canvas.Save();
-    canvas.ClipPath(path, RSClipOp::INTERSECT, true);
+    canvas.ClipPath(path, RSClipOp::CJMP_INTERSECT, true);
 
     float rotateAngle = -ANGLE_90 + startSweepAngle;
     canvas.Rotate(rotateAngle, centerPt.GetX(), centerPt.GetY());
@@ -1633,7 +1633,7 @@ void ProgressModifier::PaintCapsuleLightSweep(
     auto offsetX = offset.GetX();
     auto offsetY = offset.GetY();
     canvas.Save();
-    canvas.ClipPath(path, RSClipOp::INTERSECT, true);
+    canvas.ClipPath(path, RSClipOp::CJMP_INTERSECT, true);
     canvas.AttachBrush(brush);
     if (isVertical) {
         canvas.DrawRect(

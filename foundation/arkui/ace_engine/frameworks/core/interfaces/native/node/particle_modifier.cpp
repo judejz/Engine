@@ -19,12 +19,12 @@
 
 namespace OHOS::Ace::NG {
 namespace {
-void SetDisturbanceField(ArkUINodeHandle node, const ArkUIInt32orFloat32* values, ArkUI_Int32 length)
+void SetDisturbanceField(CJMP_ArkUINodeHandle node, const ArkUIInt32orFloat32* values, CJMP_ArkUI_Int32 length)
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_VOID(frameNode);
     std::vector<ParticleDisturbance> dataArray;
-    for (ArkUI_Int32 i = 0; i < length / 10; i++) {
+    for (CJMP_ArkUI_Int32 i = 0; i < length / 10; i++) {
         ParticleDisturbance disturbanceField;
         disturbanceField.strength = values[i * 10].f32;
         disturbanceField.shape = static_cast<ParticleDisturbanceShapeType>(values[i * 10 + 1].i32);
@@ -39,7 +39,7 @@ void SetDisturbanceField(ArkUINodeHandle node, const ArkUIInt32orFloat32* values
     ParticleModelNG::DisturbanceField(dataArray, frameNode);
 }
 
-void ResetDisturbanceField(ArkUINodeHandle node)
+void ResetDisturbanceField(CJMP_ArkUINodeHandle node)
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_VOID(frameNode);
@@ -47,12 +47,12 @@ void ResetDisturbanceField(ArkUINodeHandle node)
     ParticleModelNG::DisturbanceField(dataArray, frameNode);
 }
 
-void setEmitter(ArkUINodeHandle node, const ArkUIInt32orFloat32* values, ArkUI_Int32 length)
+void setEmitter(CJMP_ArkUINodeHandle node, const ArkUIInt32orFloat32* values, CJMP_ArkUI_Int32 length)
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_VOID(frameNode);
     std::vector<EmitterProperty> emitterProperties;
-    for (ArkUI_Int32 i = 0; i < length / 9; i++) {
+    for (CJMP_ArkUI_Int32 i = 0; i < length / 9; i++) {
         EmitterProperty prop;
 
         // The numbers 0-9 represent each attribute in the object, corresponding to index，hasEmitRate，emitRate,
@@ -73,7 +73,7 @@ void setEmitter(ArkUINodeHandle node, const ArkUIInt32orFloat32* values, ArkUI_I
     ParticleModelNG::updateEmitter(emitterProperties, frameNode);
 }
 
-void resetEmitter(ArkUINodeHandle node)
+void resetEmitter(CJMP_ArkUINodeHandle node)
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_VOID(frameNode);

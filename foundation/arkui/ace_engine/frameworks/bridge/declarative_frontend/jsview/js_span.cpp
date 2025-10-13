@@ -76,7 +76,7 @@ namespace {
 
 const std::vector<FontStyle> FONT_STYLES = { FontStyle::NORMAL, FontStyle::ITALIC };
 const std::vector<TextCase> TEXT_CASES = { TextCase::NORMAL, TextCase::LOWERCASE, TextCase::UPPERCASE };
-constexpr TextDecorationStyle DEFAULT_TEXT_DECORATION_STYLE = TextDecorationStyle::SOLID;
+constexpr TextDecorationStyle DEFAULT_CJMP_TEXT_DECORATION_STYLE = TextDecorationStyle::SOLID;
 
 } // namespace
 
@@ -206,7 +206,7 @@ void JSSpan::SetDecoration(const JSCallbackInfo& info)
     if (styleValue->IsNumber()) {
         textDecorationStyle = static_cast<TextDecorationStyle>(styleValue->ToNumber<int32_t>());
     } else {
-        textDecorationStyle = DEFAULT_TEXT_DECORATION_STYLE;
+        textDecorationStyle = DEFAULT_CJMP_TEXT_DECORATION_STYLE;
     }
     std::optional<Color> colorVal;
     Color result;

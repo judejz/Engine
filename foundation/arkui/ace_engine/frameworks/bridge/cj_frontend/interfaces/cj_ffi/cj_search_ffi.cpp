@@ -44,7 +44,7 @@ const std::vector<CopyOptions> COPY_OPTION = {
 const std::vector<TextDecoration> TEXT_DECORATIONS = { TextDecoration::NONE, TextDecoration::UNDERLINE,
     TextDecoration::OVERLINE, TextDecoration::LINE_THROUGH };
 
-const std::vector<TextDecorationStyle> TEXT_DECORATION_STYLES = { TextDecorationStyle::SOLID,
+const std::vector<TextDecorationStyle> CJMP_TEXT_DECORATION_STYLES = { TextDecorationStyle::SOLID,
     TextDecorationStyle::DOUBLE, TextDecorationStyle::DOTTED, TextDecorationStyle::DASHED, TextDecorationStyle::WAVY };
 
 const std::vector<TextInputAction> TEXT_INPUT_ACTIONS = { TextInputAction::UNSPECIFIED, TextInputAction::NONE,
@@ -349,13 +349,13 @@ void FfiOHOSAceFrameworkSearchSetLetterSpacing(double space, int32_t unit)
 void FfiOHOSAceFrameworkSearchSetDecoration(int32_t type, uint32_t color, int32_t style)
 {
     if (!Utils::CheckParamsValid(type, TEXT_DECORATIONS.size()) ||
-        !Utils::CheckParamsValid(style, TEXT_DECORATION_STYLES.size())) {
+        !Utils::CheckParamsValid(style, CJMP_TEXT_DECORATION_STYLES.size())) {
         LOGE("invalid value for searchDirection");
         return;
     }
     SearchModel::GetInstance()->SetTextDecoration(TEXT_DECORATIONS[type]);
     SearchModel::GetInstance()->SetTextDecorationColor(Color(color));
-    SearchModel::GetInstance()->SetTextDecorationStyle(TEXT_DECORATION_STYLES[style]);
+    SearchModel::GetInstance()->SetTextDecorationStyle(CJMP_TEXT_DECORATION_STYLES[style]);
 }
 
 void FfiOHOSAceFrameworkSearchSetEnterKeyType(int32_t type)

@@ -37,58 +37,58 @@ constexpr static int32_t HEIGHT = 1280;
 namespace {
 void DoDraw(uint8_t* addr, uint32_t width, uint32_t height, size_t index)
 {
-    OH_Drawing_Bitmap* cBitmap = OH_Drawing_BitmapCreate();
-    OH_Drawing_BitmapFormat cFormat { COLOR_FORMAT_RGBA_8888, ALPHA_FORMAT_OPAQUE };
-    OH_Drawing_BitmapBuild(cBitmap, width, height, &cFormat);
+    CJMP_Drawing_Bitmap* cBitmap = CJMP_Drawing_BitmapCreate();
+    CJMP_Drawing_BitmapFormat cFormat { CJMP_COLOR_FORMAT_RGBA_8888, CJMP_ALPHA_FORMAT_OPAQUE };
+    CJMP_Drawing_BitmapBuild(cBitmap, width, height, &cFormat);
 
-    OH_Drawing_Canvas* cCanvas = OH_Drawing_CanvasCreate();
-    OH_Drawing_CanvasBind(cCanvas, cBitmap);
-    OH_Drawing_CanvasClear(cCanvas, OH_Drawing_ColorSetArgb(0xFF, 0xFF, 0xFF, 0xFF));
+    CJMP_Drawing_Canvas* cCanvas = CJMP_Drawing_CanvasCreate();
+    CJMP_Drawing_CanvasBind(cCanvas, cBitmap);
+    CJMP_Drawing_CanvasClear(cCanvas, CJMP_Drawing_ColorSetArgb(0xFF, 0xFF, 0xFF, 0xFF));
 
-    OH_Drawing_TypographyStyle* typoStyle = OH_Drawing_CreateTypographyStyle();
-    OH_Drawing_SetTypographyTextDirection(typoStyle, TEXT_DIRECTION_LTR);
-    OH_Drawing_SetTypographyTextAlign(typoStyle, TEXT_ALIGN_LEFT);
+    CJMP_Drawing_TypographyStyle* typoStyle = CJMP_Drawing_CreateTypographyStyle();
+    CJMP_Drawing_SetTypographyTextDirection(typoStyle, CJMP_TEXT_DIRECTION_LTR);
+    CJMP_Drawing_SetTypographyTextAlign(typoStyle, CJMP_TEXT_ALIGN_LEFT);
 
-    OH_Drawing_TypographyCreate* handler =
-        OH_Drawing_CreateTypographyHandler(typoStyle, OH_Drawing_CreateFontCollection());
+    CJMP_Drawing_TypographyCreate* handler =
+        CJMP_Drawing_CreateTypographyHandler(typoStyle, CJMP_Drawing_CreateFontCollection());
 
-    OH_Drawing_TextStyle* txtStyle = OH_Drawing_CreateTextStyle();
-    OH_Drawing_SetTextStyleColor(txtStyle, OH_Drawing_ColorSetArgb(0xFF, 0x00, 0x00, 0x00));
+    CJMP_Drawing_TextStyle* txtStyle = CJMP_Drawing_CreateTextStyle();
+    CJMP_Drawing_SetTextStyleColor(txtStyle, CJMP_Drawing_ColorSetArgb(0xFF, 0x00, 0x00, 0x00));
     double fontSize = 80;
-    OH_Drawing_SetTextStyleFontSize(txtStyle, fontSize);
-    OH_Drawing_SetTextStyleFontWeight(txtStyle, FONT_WEIGHT_400);
-    OH_Drawing_SetTextStyleBaseLine(txtStyle, TEXT_BASELINE_ALPHABETIC);
-    OH_Drawing_SetTextStyleFontHeight(txtStyle, 1);
+    CJMP_Drawing_SetTextStyleFontSize(txtStyle, fontSize);
+    CJMP_Drawing_SetTextStyleFontWeight(txtStyle, CJMP_FONT_WEIGHT_400);
+    CJMP_Drawing_SetTextStyleBaseLine(txtStyle, CJMP_TEXT_BASELINE_ALPHABETIC);
+    CJMP_Drawing_SetTextStyleFontHeight(txtStyle, 1);
     const char* fontFamilies[] = { "Roboto" };
-    OH_Drawing_SetTextStyleFontFamilies(txtStyle, 1, fontFamilies);
-    OH_Drawing_SetTextStyleFontStyle(txtStyle, FONT_STYLE_NORMAL);
-    OH_Drawing_SetTextStyleLocale(txtStyle, "en");
+    CJMP_Drawing_SetTextStyleFontFamilies(txtStyle, 1, fontFamilies);
+    CJMP_Drawing_SetTextStyleFontStyle(txtStyle, CJMP_FONT_STYLE_NORMAL);
+    CJMP_Drawing_SetTextStyleLocale(txtStyle, "en");
 
-    OH_Drawing_TypographyHandlerPushTextStyle(handler, txtStyle);
+    CJMP_Drawing_TypographyHandlerPushTextStyle(handler, txtStyle);
 
     const char* text = "OpenHarmony\n";
-    OH_Drawing_TypographyHandlerAddText(handler, text);
-    OH_Drawing_TypographyHandlerPopTextStyle(handler);
+    CJMP_Drawing_TypographyHandlerAddText(handler, text);
+    CJMP_Drawing_TypographyHandlerPopTextStyle(handler);
 
-    OH_Drawing_Typography* typography = OH_Drawing_CreateTypography(handler);
+    CJMP_Drawing_Typography* typography = CJMP_Drawing_CreateTypography(handler);
     double maxWidth = 800.0;
-    OH_Drawing_TypographyLayout(typography, maxWidth);
+    CJMP_Drawing_TypographyLayout(typography, maxWidth);
     double position[2] = { 10.0, 15.0 };
-    OH_Drawing_TypographyPaint(typography, cCanvas, position[0], position[1]);
+    CJMP_Drawing_TypographyPaint(typography, cCanvas, position[0], position[1]);
 
     constexpr uint32_t stride = 4;
     int32_t addrSize = width * height * stride;
-    void* bitmapAddr = OH_Drawing_BitmapGetPixels(cBitmap);
+    void* bitmapAddr = CJMP_Drawing_BitmapGetPixels(cBitmap);
     auto ret = memcpy_s(addr, addrSize, bitmapAddr, addrSize);
     if (ret != EOK) {
         LOGI("memcpy_s failed");
     }
-    OH_Drawing_CanvasDestroy(cCanvas);
-    OH_Drawing_BitmapDestroy(cBitmap);
-    OH_Drawing_DestroyTypographyStyle(typoStyle);
-    OH_Drawing_DestroyTextStyle(txtStyle);
-    OH_Drawing_DestroyTypographyHandler(handler);
-    OH_Drawing_DestroyTypography(typography);
+    CJMP_Drawing_CanvasDestroy(cCanvas);
+    CJMP_Drawing_BitmapDestroy(cBitmap);
+    CJMP_Drawing_DestroyTypographyStyle(typoStyle);
+    CJMP_Drawing_DestroyTextStyle(txtStyle);
+    CJMP_Drawing_DestroyTypographyHandler(handler);
+    CJMP_Drawing_DestroyTypography(typography);
 }
 
 void DrawSurface(std::shared_ptr<RSSurfaceNode> surfaceNode, int32_t width, int32_t height, size_t index)

@@ -13,8 +13,8 @@
  * limitations under the License.
  */
 
-#ifndef C_INCLUDE_DRAWING_FILTER_H
-#define C_INCLUDE_DRAWING_FILTER_H
+#ifndef CJMP_C_INCLUDE_DRAWING_FILTER_H
+#define CJMP_C_INCLUDE_DRAWING_FILTER_H
 
 /**
  * @addtogroup Drawing
@@ -44,68 +44,68 @@ extern "C" {
 #endif
 
 /**
- * @brief Creates an <b>OH_Drawing_Filter</b> object.
+ * @brief Creates an <b>CJMP_Drawing_Filter</b> object.
  *
  * @syscap SystemCapability.Graphic.Graphic2D.NativeDrawing
- * @return Returns the pointer to the <b>OH_Drawing_Filter</b> object created.
+ * @return Returns the pointer to the <b>CJMP_Drawing_Filter</b> object created.
  * @since 11
  * @version 1.0
  */
-OH_Drawing_Filter* OH_Drawing_FilterCreate(void);
+CJMP_Drawing_Filter* CJMP_Drawing_FilterCreate(void);
 
 /**
- * @brief Sets an <b>OH_Drawing_ImageFilter</b> object for an <b>OH_Drawing_Filter</b> object.
+ * @brief Sets an <b>CJMP_Drawing_ImageFilter</b> object for an <b>CJMP_Drawing_Filter</b> object.
  *
  * @syscap SystemCapability.Graphic.Graphic2D.NativeDrawing
- * @param OH_Drawing_Filter Indicates the pointer to an <b>OH_Drawing_Filter</b> object.
- * @param OH_Drawing_ImageFilter Indicates the pointer to an <b>OH_Drawing_ImageFilter</b> object.
+ * @param CJMP_Drawing_Filter Indicates the pointer to an <b>CJMP_Drawing_Filter</b> object.
+ * @param CJMP_Drawing_ImageFilter Indicates the pointer to an <b>CJMP_Drawing_ImageFilter</b> object.
  * @since 12
  * @version 1.0
  */
-void OH_Drawing_FilterSetImageFilter(OH_Drawing_Filter*, OH_Drawing_ImageFilter*);
+void CJMP_Drawing_FilterSetImageFilter(CJMP_Drawing_Filter*, CJMP_Drawing_ImageFilter*);
 
 /**
- * @brief Sets an <b>OH_Drawing_MaskFilter</b> object for an <b>OH_Drawing_Filter</b> object.
+ * @brief Sets an <b>CJMP_Drawing_MaskFilter</b> object for an <b>CJMP_Drawing_Filter</b> object.
  *
  * @syscap SystemCapability.Graphic.Graphic2D.NativeDrawing
- * @param OH_Drawing_Filter Indicates the pointer to an <b>OH_Drawing_Filter</b> object.
- * @param OH_Drawing_MaskFilter Indicates the pointer to an <b>OH_Drawing_MaskFilter</b> object.
+ * @param CJMP_Drawing_Filter Indicates the pointer to an <b>CJMP_Drawing_Filter</b> object.
+ * @param CJMP_Drawing_MaskFilter Indicates the pointer to an <b>CJMP_Drawing_MaskFilter</b> object.
  * @since 11
  * @version 1.0
  */
-void OH_Drawing_FilterSetMaskFilter(OH_Drawing_Filter*, OH_Drawing_MaskFilter*);
+void CJMP_Drawing_FilterSetMaskFilter(CJMP_Drawing_Filter*, CJMP_Drawing_MaskFilter*);
 
 /**
- * @brief Sets an <b>OH_Drawing_ColorFilter</b> object for an <b>OH_Drawing_Filter</b> object.
+ * @brief Sets an <b>CJMP_Drawing_ColorFilter</b> object for an <b>CJMP_Drawing_Filter</b> object.
  *
  * @syscap SystemCapability.Graphic.Graphic2D.NativeDrawing
- * @param OH_Drawing_Filter Indicates the pointer to an <b>OH_Drawing_Filter</b> object.
- * @param OH_Drawing_ColorFilter Indicates the pointer to an <b>OH_Drawing_ColorFilter</b> object.
+ * @param CJMP_Drawing_Filter Indicates the pointer to an <b>CJMP_Drawing_Filter</b> object.
+ * @param CJMP_Drawing_ColorFilter Indicates the pointer to an <b>CJMP_Drawing_ColorFilter</b> object.
  * @since 11
  * @version 1.0
  */
-void OH_Drawing_FilterSetColorFilter(OH_Drawing_Filter*, OH_Drawing_ColorFilter*);
+void CJMP_Drawing_FilterSetColorFilter(CJMP_Drawing_Filter*, CJMP_Drawing_ColorFilter*);
 
 /**
- * @brief Gets an <b>OH_Drawing_ColorFilter</b> object from an <b>OH_Drawing_Filter</b> object.
+ * @brief Gets an <b>CJMP_Drawing_ColorFilter</b> object from an <b>CJMP_Drawing_Filter</b> object.
  *
  * @syscap SystemCapability.Graphic.Graphic2D.NativeDrawing
- * @param OH_Drawing_Filter Indicates the pointer to an <b>OH_Drawing_Filter</b> object.
- * @param OH_Drawing_ColorFilter Indicates the pointer to an <b>OH_Drawing_ColorFilter</b> object.
+ * @param CJMP_Drawing_Filter Indicates the pointer to an <b>CJMP_Drawing_Filter</b> object.
+ * @param CJMP_Drawing_ColorFilter Indicates the pointer to an <b>CJMP_Drawing_ColorFilter</b> object.
  * @since 12
  * @version 1.0
  */
-void OH_Drawing_FilterGetColorFilter(OH_Drawing_Filter*, OH_Drawing_ColorFilter*);
+void CJMP_Drawing_FilterGetColorFilter(CJMP_Drawing_Filter*, CJMP_Drawing_ColorFilter*);
 
 /**
- * @brief Destroys an <b>OH_Drawing_Filter</b> object and reclaims the memory occupied by the object.
+ * @brief Destroys an <b>CJMP_Drawing_Filter</b> object and reclaims the memory occupied by the object.
  *
  * @syscap SystemCapability.Graphic.Graphic2D.NativeDrawing
- * @param OH_Drawing_Filter Indicates the pointer to an <b>OH_Drawing_Filter</b> object.
+ * @param CJMP_Drawing_Filter Indicates the pointer to an <b>CJMP_Drawing_Filter</b> object.
  * @since 11
  * @version 1.0
  */
-void OH_Drawing_FilterDestroy(OH_Drawing_Filter*);
+void CJMP_Drawing_FilterDestroy(CJMP_Drawing_Filter*);
 
 #ifdef __cplusplus
 }

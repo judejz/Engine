@@ -76,7 +76,7 @@ void PatternLockPattern::InitTouchEvent(RefPtr<GestureEventHub>& gestureHub, Ref
     };
     touchDownListener = MakeRefPtr<TouchEventImpl>(std::move(touchDownTask));
     gestureHub->AddTouchEvent(touchDownListener);
-    gestureHub->SetHitTestMode(HitTestMode::HTMBLOCK);
+    gestureHub->SetHitTestMode(CJMP_HitTestMode::HTMBLOCK);
 }
 
 void PatternLockPattern::SetChallengeResult(V2::PatternLockChallengeResult challengeResult)

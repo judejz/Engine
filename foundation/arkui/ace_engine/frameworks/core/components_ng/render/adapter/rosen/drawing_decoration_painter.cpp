@@ -914,7 +914,7 @@ void DrawingDecorationPainter::PaintGrayScale(const RSRoundRect& rRect, RSCanvas
     if (GreatNotEqual(scale, 0.0)) {
         if (canvas) {
             RSAutoCanvasRestore acr(*canvas, true);
-            canvas->ClipRoundRect(rRect, RSClipOp::INTERSECT, true);
+            canvas->ClipRoundRect(rRect, RSClipOp::CJMP_INTERSECT, true);
             RSBrush brush;
             brush.SetAntiAlias(true);
             float matrix[20] = { 0.0f };
@@ -940,7 +940,7 @@ void DrawingDecorationPainter::PaintBrightness(const RSRoundRect& rRect, RSCanva
     CHECK_NULL_VOID(!NearEqual(bright, 1.0));
     if (canvas) {
         RSAutoCanvasRestore acr(*canvas, true);
-        canvas->ClipRoundRect(rRect, RSClipOp::INTERSECT, true);
+        canvas->ClipRoundRect(rRect, RSClipOp::CJMP_INTERSECT, true);
         RSBrush brush;
         brush.SetAntiAlias(true);
         float matrix[20] = { 0.0f };
@@ -964,7 +964,7 @@ void DrawingDecorationPainter::PaintContrast(const RSRoundRect& rRect, RSCanvas*
     CHECK_NULL_VOID(!NearEqual(contrasts, 1.0));
     if (canvas) {
         RSAutoCanvasRestore acr(*canvas, true);
-        canvas->ClipRoundRect(rRect, RSClipOp::INTERSECT, true);
+        canvas->ClipRoundRect(rRect, RSClipOp::CJMP_INTERSECT, true);
         RSBrush brush;
         brush.SetAntiAlias(true);
         float matrix[20] = { 0.0f };
@@ -986,7 +986,7 @@ void DrawingDecorationPainter::PaintColorBlend(const RSRoundRect& rRect, RSCanva
     if (colorBlend.GetValue() != COLOR_MASK) {
         if (canvas) {
             RSAutoCanvasRestore acr(*canvas, true);
-            canvas->ClipRoundRect(rRect, RSClipOp::INTERSECT, true);
+            canvas->ClipRoundRect(rRect, RSClipOp::CJMP_INTERSECT, true);
             RSBrush brush;
             brush.SetAntiAlias(true);
             RSFilter filter;
@@ -1006,7 +1006,7 @@ void DrawingDecorationPainter::PaintSaturate(const RSRoundRect& rRect, RSCanvas*
     if (!NearEqual(saturates, 1.0) && GreatOrEqual(saturates, 0.0)) {
         if (canvas) {
             RSAutoCanvasRestore acr(*canvas, true);
-            canvas->ClipRoundRect(rRect, RSClipOp::INTERSECT, true);
+            canvas->ClipRoundRect(rRect, RSClipOp::CJMP_INTERSECT, true);
             RSBrush brush;
             brush.SetAntiAlias(true);
             float matrix[20] = { 0.0f };
@@ -1036,7 +1036,7 @@ void DrawingDecorationPainter::PaintSepia(const RSRoundRect& rRect, RSCanvas* ca
     if (GreatNotEqual(sepias, 0.0)) {
         if (canvas) {
             RSAutoCanvasRestore acr(*canvas, true);
-            canvas->ClipRoundRect(rRect, RSClipOp::INTERSECT, true);
+            canvas->ClipRoundRect(rRect, RSClipOp::CJMP_INTERSECT, true);
             RSBrush brush;
             brush.SetAntiAlias(true);
             float matrix[20] = { 0.0f };
@@ -1068,7 +1068,7 @@ void DrawingDecorationPainter::PaintInvert(const RSRoundRect& rRect, RSCanvas* c
     if (GreatNotEqual(inverts, 0.0)) {
         if (canvas) {
             RSAutoCanvasRestore acr(*canvas, true);
-            canvas->ClipRoundRect(rRect, RSClipOp::INTERSECT, true);
+            canvas->ClipRoundRect(rRect, RSClipOp::CJMP_INTERSECT, true);
             RSBrush brush;
             brush.SetAntiAlias(true);
             float matrix[20] = { 0.0f };
@@ -1097,7 +1097,7 @@ void DrawingDecorationPainter::PaintHueRotate(const RSRoundRect& rRect, RSCanvas
     if (GreatNotEqual(hueRotate, 0.0)) {
         if (canvas) {
             RSAutoCanvasRestore acr(*canvas, true);
-            canvas->ClipRoundRect(rRect, RSClipOp::INTERSECT, true);
+            canvas->ClipRoundRect(rRect, RSClipOp::CJMP_INTERSECT, true);
             RSBrush brush;
             brush.SetAntiAlias(true);
             while (GreatOrEqual(hueRotate, 360)) {

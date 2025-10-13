@@ -124,19 +124,19 @@ AccessibilityHoverTestPath AccessibilityProperty::HoverTest(
     return path;
 }
 
-void GetHitTestModeStr(HitTestMode hitTestMode, std::string& testModeStr)
+void GetHitTestModeStr(CJMP_HitTestMode hitTestMode, std::string& testModeStr)
 {
     switch (hitTestMode) {
-        case HitTestMode::HTMDEFAULT:
+        case CJMP_HitTestMode::HTMDEFAULT:
             testModeStr = "Default";
             break;
-        case HitTestMode::HTMBLOCK:
+        case CJMP_HitTestMode::HTMBLOCK:
             testModeStr = "Block";
             break;
-        case HitTestMode::HTMTRANSPARENT:
+        case CJMP_HitTestMode::HTMTRANSPARENT:
             testModeStr = "Transparent";
             break;
-        case HitTestMode::HTMNONE:
+        case CJMP_HitTestMode::HTMNONE:
             testModeStr = "None";
             break;
         default:
@@ -266,15 +266,15 @@ bool AccessibilityProperty::HoverTestRecursive(const PointF& parentPoint, const 
     return hitTarget;
 }
 
-void UpdateSearchStrategyByHitTestMode(HitTestMode hitTestMode, bool& shouldSearchSelf, bool& shouldSearchChildren)
+void UpdateSearchStrategyByHitTestMode(CJMP_HitTestMode hitTestMode, bool& shouldSearchSelf, bool& shouldSearchChildren)
 {
     switch (hitTestMode) {
-        case HitTestMode::HTMBLOCK:
+        case CJMP_HitTestMode::HTMBLOCK:
             shouldSearchChildren = false;
             break;
-        case HitTestMode::HTMTRANSPARENT:
+        case CJMP_HitTestMode::HTMTRANSPARENT:
             break;
-        case HitTestMode::HTMNONE:
+        case CJMP_HitTestMode::HTMNONE:
             shouldSearchSelf = false;
             break;
         default:
@@ -318,7 +318,7 @@ std::tuple<bool, bool, bool> AccessibilityProperty::GetSearchStrategy(
             shouldSearchChildren = false;
             // Fall through to update `shouldSearchSelf`
         }
-        HitTestMode hitTestMode = node->GetHitTestMode();
+        CJMP_HitTestMode hitTestMode = node->GetHitTestMode();
         UpdateSearchStrategyByHitTestMode(hitTestMode, shouldSearchSelf, shouldSearchChildren);
         if (accessibilityProperty != nullptr && accessibilityProperty->HasAccessibilityVirtualNode() &&
             accessibilityProperty->GetAccessibilityLevel() != AccessibilityProperty::Level::NO_HIDE_DESCENDANTS) {

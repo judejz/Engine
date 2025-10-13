@@ -24,11 +24,11 @@
 
 extern "C" {
 
-ArkUI_DrawableDescriptor* OH_ArkUI_CreateFromNapiDrawable(OHOS::Ace::Napi::DrawableDescriptor* napiDrawable)
+CJMP_ArkUI_DrawableDescriptor* CJMP_ArkUI_CreateFromNapiDrawable(OHOS::Ace::Napi::DrawableDescriptor* napiDrawable)
 {
     auto pixelMap = napiDrawable->GetPixelMap();
     auto drawable = std::make_shared<OHOS::Ace::Napi::DrawableDescriptor>(pixelMap);
-    return new ArkUI_DrawableDescriptor { nullptr, nullptr, 0, drawable };
+    return new CJMP_ArkUI_DrawableDescriptor { nullptr, nullptr, 0, drawable };
 }
 
 } // namespace OHOS::Ace::Drawable

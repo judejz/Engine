@@ -35,9 +35,9 @@ void OnSurfaceCreatedCB(OH_NativeXComponent* component, void* window)
         return;
     }
 
-    char idStr[OH_XCOMPONENT_ID_LEN_MAX + 1] = { '\0' };
-    uint64_t idSize = OH_XCOMPONENT_ID_LEN_MAX + 1;
-    if (OH_NativeXComponent_GetXComponentId(component, idStr, &idSize) != OH_NATIVEXCOMPONENT_RESULT_SUCCESS) {
+    char idStr[CJMP_XCOMPONENT_ID_LEN_MAX + 1] = { '\0' };
+    uint64_t idSize = CJMP_XCOMPONENT_ID_LEN_MAX + 1;
+    if (OH_NativeXComponent_GetXComponentId(component, idStr, &idSize) != CJMP_NATIVEXCOMPONENT_RESULT_SUCCESS) {
         OH_LOG_Print(
             LOG_APP, LOG_ERROR, LOG_PRINT_DOMAIN, "Callback", "OnSurfaceCreatedCB: Unable to get XComponent id");
         return;
@@ -48,7 +48,7 @@ void OnSurfaceCreatedCB(OH_NativeXComponent* component, void* window)
     uint64_t width;
     uint64_t height;
     int32_t xSize = OH_NativeXComponent_GetXComponentSize(component, window, &width, &height);
-    if ((xSize == OH_NATIVEXCOMPONENT_RESULT_SUCCESS) && (render != nullptr)) {
+    if ((xSize == CJMP_NATIVEXCOMPONENT_RESULT_SUCCESS) && (render != nullptr)) {
         render->eglcore_->EglContextInit(window, width, height);
     }
 }
@@ -62,9 +62,9 @@ void OnSurfaceDestroyedCB(OH_NativeXComponent* component, void* window)
         return;
     }
 
-    char idStr[OH_XCOMPONENT_ID_LEN_MAX + 1] = { '\0' };
-    uint64_t idSize = OH_XCOMPONENT_ID_LEN_MAX + 1;
-    if (OH_NativeXComponent_GetXComponentId(component, idStr, &idSize) != OH_NATIVEXCOMPONENT_RESULT_SUCCESS) {
+    char idStr[CJMP_XCOMPONENT_ID_LEN_MAX + 1] = { '\0' };
+    uint64_t idSize = CJMP_XCOMPONENT_ID_LEN_MAX + 1;
+    if (OH_NativeXComponent_GetXComponentId(component, idStr, &idSize) != CJMP_NATIVEXCOMPONENT_RESULT_SUCCESS) {
         OH_LOG_Print(
             LOG_APP, LOG_ERROR, LOG_PRINT_DOMAIN, "Callback", "OnSurfaceDestroyedCB: Unable to get XComponent id");
         return;
@@ -122,9 +122,9 @@ napi_value PluginRender::NapiDrawRectangle(napi_env env, napi_callback_info info
         return nullptr;
     }
 
-    char idStr[OH_XCOMPONENT_ID_LEN_MAX + 1] = { '\0' };
-    uint64_t idSize = OH_XCOMPONENT_ID_LEN_MAX + 1;
-    if (OH_NativeXComponent_GetXComponentId(nativeXComponent, idStr, &idSize) != OH_NATIVEXCOMPONENT_RESULT_SUCCESS) {
+    char idStr[CJMP_XCOMPONENT_ID_LEN_MAX + 1] = { '\0' };
+    uint64_t idSize = CJMP_XCOMPONENT_ID_LEN_MAX + 1;
+    if (OH_NativeXComponent_GetXComponentId(nativeXComponent, idStr, &idSize) != CJMP_NATIVEXCOMPONENT_RESULT_SUCCESS) {
         OH_LOG_Print(
             LOG_APP, LOG_ERROR, LOG_PRINT_DOMAIN, "PluginRender", "NapiDrawRectangle: Unable to get XComponent id");
         return nullptr;
