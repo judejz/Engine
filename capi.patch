@@ -1,0 +1,1235 @@
+diff --git a/silkTaroNativeLib/src/main/cpp/taro-native/CMakeLists.txt b/silkTaroNativeLib/src/main/cpp/taro-native/CMakeLists.txt
+index f2e6a6c8..adf52cad 100644
+--- a/silkTaroNativeLib/src/main/cpp/taro-native/CMakeLists.txt
++++ b/silkTaroNativeLib/src/main/cpp/taro-native/CMakeLists.txt
+@@ -170,17 +170,27 @@ find_library(
+     ace_napi.z
+ )
+ 
++set(keels_sdk keels_ohos)
++set(LIBKEELS_PATH "${CMAKE_CURRENT_SOURCE_DIR}/libs/libkeels_ohos_keels.so")
++if(NOT EXISTS ${LIBKEELS_PATH})
++    message(FATAL_ERROR "❌ libkeels_ohos_keels.so not found at ${LIBKEELS_PATH}")
++endif()
++add_library(keels_ohos_keels SHARED IMPORTED)
++set_target_properties(keels_ohos_keels PROPERTIES
++    IMPORTED_LOCATION ${LIBKEELS_PATH}
++)
++
+ add_definitions(${OUTPUT_MODE_MACRO_DEFINE})
+ # 指定要链接的库目录
+ add_library(libjdsecurity SHARED IMPORTED)
+ set_target_properties(libjdsecurity PROPERTIES IMPORTED_LOCATION ${PACKAGE_PATH}/@jd-oh/security_cxx_core/libs/${OHOS_ARCH}/libjdsecurity.so)
+ target_link_libraries(JDSilkTaroNativeOH PUBLIC
+-    ${hilog-lib} ${libace-lib} ${libnapi-lib} taro_native_core libnative_display_manager.so libdeviceinfo_ndk.z.so libpixelmap_ndk.z.so libpixelmap.so libnative_rdb_ndk.z.so libjdsecurity SilkTaroKit zlibstatic)
++    ${hilog-lib} ${libace-lib} keels_ohos_keels ${libnapi-lib} taro_native_core libnative_display_manager.so libdeviceinfo_ndk.z.so libpixelmap_ndk.z.so libpixelmap.so libnative_rdb_ndk.z.so libjdsecurity SilkTaroKit zlibstatic)
+ 
+ target_include_directories(JDSilkTaroNativeOH PUBLIC . wrapper utils arkui tnui tnapi core common differentiator taro-c sourcemanager security/include ${MINIZIP_SRC_DIR})
+ 
+ # Self-Rendering(CJMP) for TN
+-option(ALWAYS_ENABLE_CJMP_BACKEND "Always enable CJMP backend" OFF)
++option(ALWAYS_ENABLE_CJMP_BACKEND "Always enable CJMP backend" ON)
+ if(ALWAYS_ENABLE_CJMP_BACKEND)
+     add_definitions(-DALWAYS_ENABLE_CJMP)
+ endif()
+diff --git a/silkTaroNativeLib/src/main/cpp/taro-native/core b/silkTaroNativeLib/src/main/cpp/taro-native/core
+index 93de267c..05c49949 160000
+--- a/silkTaroNativeLib/src/main/cpp/taro-native/core
++++ b/silkTaroNativeLib/src/main/cpp/taro-native/core
+@@ -1 +1 @@
+-Subproject commit 93de267caecd5b943ec4fce3384895eb9f91d3db
++Subproject commit 05c49949321247f4b642c6d5869c4baac179ef92
+diff --git a/silkTaroNativeLib/src/main/cpp/taro-native/tn2cjmp/render_tree_manager.cpp b/silkTaroNativeLib/src/main/cpp/taro-native/tn2cjmp/render_tree_manager.cpp
+index 696ae403..15f6b373 100644
+--- a/silkTaroNativeLib/src/main/cpp/taro-native/tn2cjmp/render_tree_manager.cpp
++++ b/silkTaroNativeLib/src/main/cpp/taro-native/tn2cjmp/render_tree_manager.cpp
+@@ -12,7 +12,7 @@
+ 
+ namespace Silk::TN2CJMP {
+ RenderTreeManager::RenderTreeManager() : cardRootContainer_(
+-    TNFrontend::NativeNodeApi::CreateNode(ARKUI_NODE_STACK)
++    TNFrontend::NativeNodeApi::CreateNode(CJMP_ARKUI_NODE_STACK)
+ ) {}
+ 
+ void RenderTreeManager::SetTemplateInstance(std::shared_ptr<Silk::TemplateInstance>& templateInst)
+@@ -22,6 +22,7 @@ void RenderTreeManager::SetTemplateInstance(std::shared_ptr<Silk::TemplateInstan
+ 
+ void RenderTreeManager::ConsumeCommands(const std::vector<Silk::Render::Command::Ptr>& taroNativeRenderCommands)
+ {
++    OH_LOG_Print(LOG_APP, LOG_DEBUG, 0x000, "", "RenderTreeManager::ConsumeCommands ");
+     HI_TRACE_SYNC("[TN&CJMP]CommandProcessor::ConsumeCommands");
+     for (int i = 0; i < taroNativeRenderCommands.size(); ++i) {
+         ConsumeCommand(taroNativeRenderCommands[i]);
+@@ -127,7 +128,7 @@ void RenderTreeManager::MountRoot()
+     TNFrontend::NativeNodeApi::AddChild(cardRootContainer_, cardRoot);
+ }
+ 
+-ArkUI_NodeHandle RenderTreeManager::GetCardRootContainer() const
++CJMP_ArkUI_NodeHandle RenderTreeManager::GetCardRootContainer() const
+ {
+     return cardRootContainer_;
+ }
+diff --git a/silkTaroNativeLib/src/main/cpp/taro-native/tn2cjmp/render_tree_manager.h b/silkTaroNativeLib/src/main/cpp/taro-native/tn2cjmp/render_tree_manager.h
+index 2e0ca870..31b4fdaa 100644
+--- a/silkTaroNativeLib/src/main/cpp/taro-native/tn2cjmp/render_tree_manager.h
++++ b/silkTaroNativeLib/src/main/cpp/taro-native/tn2cjmp/render_tree_manager.h
+@@ -24,7 +24,7 @@ public:
+     void UpdateLayout(Silk::Render::UpdateLayoutCommand::Ptr updateLayoutCommand) const;
+ 
+     void MountRoot();
+-    ArkUI_NodeHandle GetCardRootContainer() const;
++    CJMP_ArkUI_NodeHandle GetCardRootContainer() const;
+     void SetRoot(ElementID id);
+     void SetChildren(ElementID parentId, const std::vector<ElementID>& childrenIds);
+ 
+@@ -36,7 +36,7 @@ private:
+                            Silk::Style::ConstPtr style);
+     void AddEvents(std::shared_ptr<TNFrontend::RenderNode> node, Silk::EventMap::ConstPtr events);
+ 
+-    ArkUI_NodeHandle cardRootContainer_ = nullptr;
++    CJMP_ArkUI_NodeHandle cardRootContainer_ = nullptr;
+     std::shared_ptr<Silk::TemplateInstance> templateInst_ = nullptr;
+     std::shared_ptr<TNFrontend::RenderNode> cardRoot_ = nullptr; // card TML root view
+     std::unordered_set<Silk::EventMap::ConstPtr> eventsSet_{};
+diff --git a/silkTaroNativeLib/src/main/cpp/taro-native/tn_frontend/event/click_obj.cpp b/silkTaroNativeLib/src/main/cpp/taro-native/tn_frontend/event/click_obj.cpp
+index 897f53e0..f840928b 100644
+--- a/silkTaroNativeLib/src/main/cpp/taro-native/tn_frontend/event/click_obj.cpp
++++ b/silkTaroNativeLib/src/main/cpp/taro-native/tn_frontend/event/click_obj.cpp
+@@ -4,9 +4,9 @@
+ #include "folly/json.h"
+ 
+ namespace OHOS::Ace::Framework::TNFrontend {
+-void ClickObj::ParseEventParams(ArkUI_NodeEvent* event)
++void ClickObj::ParseEventParams(CJMP_ArkUI_NodeEvent* event)
+ {
+-    auto params = OH_ArkUI_NodeEvent_GetNodeComponentEvent(event);
++    auto params = CJMP_ArkUI_NodeEvent_GetNodeComponentEvent(event);
+     if (params == nullptr) {
+         // [TODO] log error
+         return;
+diff --git a/silkTaroNativeLib/src/main/cpp/taro-native/tn_frontend/event/click_obj.h b/silkTaroNativeLib/src/main/cpp/taro-native/tn_frontend/event/click_obj.h
+index a9af410a..ff03e02e 100644
+--- a/silkTaroNativeLib/src/main/cpp/taro-native/tn_frontend/event/click_obj.h
++++ b/silkTaroNativeLib/src/main/cpp/taro-native/tn_frontend/event/click_obj.h
+@@ -9,7 +9,7 @@ public:
+     ClickObj() = default;
+     ~ClickObj() = default;
+ 
+-    void ParseEventParams(ArkUI_NodeEvent* event) override;
++    void ParseEventParams(CJMP_ArkUI_NodeEvent* event) override;
+     std::string ParamsToJsonString() override;
+ 
+ private:
+diff --git a/silkTaroNativeLib/src/main/cpp/taro-native/tn_frontend/event/event_factory.cpp b/silkTaroNativeLib/src/main/cpp/taro-native/tn_frontend/event/event_factory.cpp
+index 36fba866..39f25808 100644
+--- a/silkTaroNativeLib/src/main/cpp/taro-native/tn_frontend/event/event_factory.cpp
++++ b/silkTaroNativeLib/src/main/cpp/taro-native/tn_frontend/event/event_factory.cpp
+@@ -12,7 +12,7 @@ static FactoryRegister g_factoryRegister{};
+ FactoryRegister::FactoryRegister()
+ {
+     // [TODO] register other events
+-    REGISTER_EVENT_INFO(EventKind::ON_CLICK, ArkUI_NodeEventType::NODE_ON_CLICK, ClickObj);
++    REGISTER_EVENT_INFO(EventKind::ON_CLICK, CJMP_ArkUI_NodeEventType::CJMP_NODE_ON_CLICK, ClickObj);
+ }
+ 
+ EventFactory& EventFactory::GetInstance()
+@@ -21,10 +21,10 @@ EventFactory& EventFactory::GetInstance()
+     return instance;
+ }
+ 
+-EventKind EventFactory::ToEventKind(ArkUI_NodeEventType type) const
++EventKind EventFactory::ToEventKind(CJMP_ArkUI_NodeEventType type) const
+ {
+-    static const std::unordered_map<ArkUI_NodeEventType, EventKind> toEventKindMap = {
+-        {ArkUI_NodeEventType::NODE_ON_CLICK, EventKind::ON_CLICK},
++    static const std::unordered_map<CJMP_ArkUI_NodeEventType, EventKind> toEventKindMap = {
++        {CJMP_ArkUI_NodeEventType::CJMP_NODE_ON_CLICK, EventKind::ON_CLICK},
+     };
+     auto it = toEventKindMap.find(type);
+     if (it == toEventKindMap.end()) {
+@@ -34,12 +34,12 @@ EventKind EventFactory::ToEventKind(ArkUI_NodeEventType type) const
+     return it->second;
+ }
+ 
+-std::pair<ArkUI_NodeEventType, bool> EventFactory::ToArkUIEventType(EventKind kind) const
++std::pair<CJMP_ArkUI_NodeEventType, bool> EventFactory::ToArkUIEventType(EventKind kind) const
+ {
+     auto idx = static_cast<std::underlying_type_t<EventKind>>(kind);
+     if (idx == 0 || idx >= factory_.size()) {
+         // [TODO] log error
+-        ArkUI_NodeEventType dummy{};
++        CJMP_ArkUI_NodeEventType dummy{};
+         return {dummy, false};
+     }
+     return {factory_[idx].type, true};
+@@ -55,7 +55,7 @@ std::shared_ptr<EventObj> EventFactory::GenEventObj(EventKind kind)
+     return factory_[idx].generator();
+ }
+ 
+-void EventFactory::RegisterEventInfo(EventKind kind, ArkUI_NodeEventType type, const EventObjGenerator& generator)
++void EventFactory::RegisterEventInfo(EventKind kind, CJMP_ArkUI_NodeEventType type, const EventObjGenerator& generator)
+ {
+     auto idx = static_cast<std::underlying_type_t<EventKind>>(kind);
+     if (idx >= factory_.size()) {
+diff --git a/silkTaroNativeLib/src/main/cpp/taro-native/tn_frontend/event/event_factory.h b/silkTaroNativeLib/src/main/cpp/taro-native/tn_frontend/event/event_factory.h
+index de84b84e..0c54d2b2 100644
+--- a/silkTaroNativeLib/src/main/cpp/taro-native/tn_frontend/event/event_factory.h
++++ b/silkTaroNativeLib/src/main/cpp/taro-native/tn_frontend/event/event_factory.h
+@@ -21,20 +21,20 @@ public:
+ 
+     static EventFactory& GetInstance();
+ 
+-    EventKind ToEventKind(ArkUI_NodeEventType type) const;
+-    std::pair<ArkUI_NodeEventType, bool> ToArkUIEventType(EventKind kind) const;
++    EventKind ToEventKind(CJMP_ArkUI_NodeEventType type) const;
++    std::pair<CJMP_ArkUI_NodeEventType, bool> ToArkUIEventType(EventKind kind) const;
+     std::shared_ptr<EventObj> GenEventObj(EventKind kind);
+ 
+ private:
+     friend class FactoryRegister;
+     using EventObjGenerator = std::function<std::shared_ptr<EventObj>()>;
+     struct EventInfo {
+-        ArkUI_NodeEventType type;
++        CJMP_ArkUI_NodeEventType type;
+         EventObjGenerator generator;
+     };
+     EventFactory() = default;
+     ~EventFactory() = default;
+-    void RegisterEventInfo(EventKind kind, ArkUI_NodeEventType type, const EventObjGenerator& generator);
++    void RegisterEventInfo(EventKind kind, CJMP_ArkUI_NodeEventType type, const EventObjGenerator& generator);
+ 
+     std::vector<EventInfo> factory_{static_cast<std::underlying_type_t<EventKind>>(EventKind::END)};
+ };
+diff --git a/silkTaroNativeLib/src/main/cpp/taro-native/tn_frontend/event/event_obj.h b/silkTaroNativeLib/src/main/cpp/taro-native/tn_frontend/event/event_obj.h
+index fa898cba..2e50a220 100644
+--- a/silkTaroNativeLib/src/main/cpp/taro-native/tn_frontend/event/event_obj.h
++++ b/silkTaroNativeLib/src/main/cpp/taro-native/tn_frontend/event/event_obj.h
+@@ -10,7 +10,7 @@ public:
+     EventObj() = default;
+     virtual ~EventObj() = default;
+ 
+-    virtual void ParseEventParams(ArkUI_NodeEvent* event) = 0;
++    virtual void ParseEventParams(CJMP_ArkUI_NodeEvent* event) = 0;
+     virtual std::string ParamsToJsonString() = 0;
+ };
+ } // namespace OHOS::Ace::Framework::TNFrontend
+diff --git a/silkTaroNativeLib/src/main/cpp/taro-native/tn_frontend/event/event_receiver.cpp b/silkTaroNativeLib/src/main/cpp/taro-native/tn_frontend/event/event_receiver.cpp
+index b420d38b..1b517fe1 100644
+--- a/silkTaroNativeLib/src/main/cpp/taro-native/tn_frontend/event/event_receiver.cpp
++++ b/silkTaroNativeLib/src/main/cpp/taro-native/tn_frontend/event/event_receiver.cpp
+@@ -4,11 +4,11 @@
+ #include "event_factory.h"
+ 
+ namespace OHOS::Ace::Framework::TNFrontend {
+-void EventReceiver::ReceiveEvent(ArkUI_NodeEvent* event)
++void EventReceiver::ReceiveEvent(CJMP_ArkUI_NodeEvent* event)
+ {
+-    auto nodeHandle = OH_ArkUI_NodeEvent_GetNodeHandle(event);
+-    auto arkEventTy = OH_ArkUI_NodeEvent_GetEventType(event);
+-    auto eventId = OH_ArkUI_NodeEvent_GetTargetId(event);
++    auto nodeHandle = CJMP_ArkUI_NodeEvent_GetNodeHandle(event);
++    auto arkEventTy = CJMP_ArkUI_NodeEvent_GetEventType(event);
++    auto eventId = CJMP_ArkUI_NodeEvent_GetTargetId(event);
+     auto renderNode = RenderNodeRegister::GetInstance().GetRenderNodeByNodeHandle(nodeHandle);
+     if (renderNode == nullptr) {
+         return;
+diff --git a/silkTaroNativeLib/src/main/cpp/taro-native/tn_frontend/event/event_receiver.h b/silkTaroNativeLib/src/main/cpp/taro-native/tn_frontend/event/event_receiver.h
+index 60412d52..3dcfa17e 100644
+--- a/silkTaroNativeLib/src/main/cpp/taro-native/tn_frontend/event/event_receiver.h
++++ b/silkTaroNativeLib/src/main/cpp/taro-native/tn_frontend/event/event_receiver.h
+@@ -13,7 +13,7 @@ public:
+ 
+     static EventReceiver& GetInstance();
+ 
+-    static void ReceiveEvent(ArkUI_NodeEvent* event);
++    static void ReceiveEvent(CJMP_ArkUI_NodeEvent* event);
+ 
+ private:
+     EventReceiver() = default;
+diff --git a/silkTaroNativeLib/src/main/cpp/taro-native/tn_frontend/event/node_event_handler.cpp b/silkTaroNativeLib/src/main/cpp/taro-native/tn_frontend/event/node_event_handler.cpp
+index 659bc28f..abeb07dc 100644
+--- a/silkTaroNativeLib/src/main/cpp/taro-native/tn_frontend/event/node_event_handler.cpp
++++ b/silkTaroNativeLib/src/main/cpp/taro-native/tn_frontend/event/node_event_handler.cpp
+@@ -9,7 +9,7 @@ bool NodeEventHandler::IsRegistered(EventKind kind) const
+     return registeredEvents_.count(kind) != 0;
+ }
+ 
+-void NodeEventHandler::Register(ArkUI_NodeHandle handle, EventKind kind, EventID id, const EventCallBack& cb)
++void NodeEventHandler::Register(CJMP_ArkUI_NodeHandle handle, EventKind kind, EventID id, const EventCallBack& cb)
+ {
+     if (IsRegistered(kind)) {
+         // [TODO] log warn
+diff --git a/silkTaroNativeLib/src/main/cpp/taro-native/tn_frontend/event/node_event_handler.h b/silkTaroNativeLib/src/main/cpp/taro-native/tn_frontend/event/node_event_handler.h
+index ec395c8a..0d3cf63c 100644
+--- a/silkTaroNativeLib/src/main/cpp/taro-native/tn_frontend/event/node_event_handler.h
++++ b/silkTaroNativeLib/src/main/cpp/taro-native/tn_frontend/event/node_event_handler.h
+@@ -14,7 +14,7 @@ public:
+     ~NodeEventHandler() = default;
+ 
+     bool IsRegistered(EventKind kind) const;
+-    void Register(ArkUI_NodeHandle handle, EventKind kind, EventID id, const EventCallBack& cb);
++    void Register(CJMP_ArkUI_NodeHandle handle, EventKind kind, EventID id, const EventCallBack& cb);
+     void Trigger(EventID id, const std::string& params);
+ 
+ private:
+diff --git a/silkTaroNativeLib/src/main/cpp/taro-native/tn_frontend/font_collector.cpp b/silkTaroNativeLib/src/main/cpp/taro-native/tn_frontend/font_collector.cpp
+index ffafe6b0..7f74cc38 100644
+--- a/silkTaroNativeLib/src/main/cpp/taro-native/tn_frontend/font_collector.cpp
++++ b/silkTaroNativeLib/src/main/cpp/taro-native/tn_frontend/font_collector.cpp
+@@ -1,12 +1,12 @@
+ #include "font_collector.h"
+ 
+-#include <native_drawing/drawing_font_collection.h>
+-#include <native_drawing/drawing_register_font.h>
++#include <cjmp_native_drawing/drawing_font_collection.h>
++#include <cjmp_native_drawing/drawing_register_font.h>
+ 
+ namespace OHOS::Ace::Framework::TNFrontend {
+ FontCollector::FontCollector() noexcept 
+ {
+-    fontCollection_ = OH_Drawing_CreateSharedFontCollection();
++    fontCollection_ = CJMP_Drawing_CreateSharedFontCollection();
+ }
+ 
+ FontCollector::~FontCollector()
+@@ -14,7 +14,7 @@ FontCollector::~FontCollector()
+     if (fontCollection_ == nullptr) {
+         return;
+     }
+-    OH_Drawing_DestroyFontCollection(fontCollection_);
++    CJMP_Drawing_DestroyFontCollection(fontCollection_);
+     fontCollection_ = nullptr;
+ }
+ 
+@@ -26,7 +26,7 @@ FontCollector& FontCollector::GetInstance()
+ 
+ void FontCollector::SetFont(const std::string& fontName, const std::string& fontPath)
+ {
+-    auto errCode = OH_Drawing_RegisterFont(GetFontCollection(), fontName.c_str(), fontPath.c_str());
++    auto errCode = CJMP_Drawing_RegisterFont(GetFontCollection(), fontName.c_str(), fontPath.c_str());
+     if (errCode != 0) {
+         // [TODO] log error
+         return;
+@@ -39,7 +39,7 @@ bool FontCollector::HasFont(const std::string& fontName)
+     return GetInstance().fontMap_.find(fontName) != GetInstance().fontMap_.end();
+ }
+ 
+-OH_Drawing_FontCollection* FontCollector::GetFontCollection()
++CJMP_Drawing_FontCollection* FontCollector::GetFontCollection()
+ {
+     return GetInstance().fontCollection_;
+ }
+diff --git a/silkTaroNativeLib/src/main/cpp/taro-native/tn_frontend/font_collector.h b/silkTaroNativeLib/src/main/cpp/taro-native/tn_frontend/font_collector.h
+index 04678fff..f8ed78ac 100644
+--- a/silkTaroNativeLib/src/main/cpp/taro-native/tn_frontend/font_collector.h
++++ b/silkTaroNativeLib/src/main/cpp/taro-native/tn_frontend/font_collector.h
+@@ -1,7 +1,7 @@
+ #ifndef TNFRONTEND_FONTCOLLECTOR_H
+ #define TNFRONTEND_FONTCOLLECTOR_H
+ 
+-#include <native_drawing/drawing_text_declaration.h>
++#include <cjmp_native_drawing/drawing_text_declaration.h>
+ #include <string>
+ 
+ namespace OHOS::Ace::Framework::TNFrontend {
+@@ -14,7 +14,7 @@ public:
+ 
+     static void SetFont(const std::string& fontName, const std::string& fontPath);
+     static bool HasFont(const std::string& fontName);
+-    static OH_Drawing_FontCollection* GetFontCollection();
++    static CJMP_Drawing_FontCollection* GetFontCollection();
+ 
+ private:
+     FontCollector() noexcept;
+@@ -22,7 +22,7 @@ private:
+     static FontCollector& GetInstance();
+ 
+     std::unordered_map<std::string, std::string> fontMap_;
+-    OH_Drawing_FontCollection* fontCollection_ = nullptr;
++    CJMP_Drawing_FontCollection* fontCollection_ = nullptr;
+ };
+ } // namespace OHOS::Ace::Framework::TNFrontend
+ 
+diff --git a/silkTaroNativeLib/src/main/cpp/taro-native/tn_frontend/native_node_api.cpp b/silkTaroNativeLib/src/main/cpp/taro-native/tn_frontend/native_node_api.cpp
+index ed11b5b4..3a11a797 100644
+--- a/silkTaroNativeLib/src/main/cpp/taro-native/tn_frontend/native_node_api.cpp
++++ b/silkTaroNativeLib/src/main/cpp/taro-native/tn_frontend/native_node_api.cpp
+@@ -1,16 +1,17 @@
+ 
+ #include "native_node_api.h"
+-// #include <hilog/log.h>
++#include <hilog/log.h>
+ 
+ namespace OHOS::Ace::Framework::TNFrontend {
+ NativeNodeApi NativeNodeApi::instance_{};
+ 
+ NativeNodeApi::NativeNodeApi() noexcept
+ {
+-    OH_ArkUI_GetModuleInterface(ARKUI_NATIVE_NODE, ArkUI_NativeNodeAPI_1, api_);
++    OH_LOG_ERROR(LOG_APP, "[CJMP] NativeNodeApi::NativeNodeApi()");
++    CJMP_ArkUI_GetModuleInterface(ARKUI_NATIVE_NODE, CJMP_ArkUI_NativeNodeAPI_1, api_);
+ }
+ 
+-ArkUI_NodeHandle NativeNodeApi::CreateNode(ArkUI_NodeType type)
++CJMP_ArkUI_NodeHandle NativeNodeApi::CreateNode(CJMP_ArkUI_NodeType type)
+ {
+     auto node = instance_.api_->createNode(type);
+     if (node == nullptr) {
+@@ -19,7 +20,7 @@ ArkUI_NodeHandle NativeNodeApi::CreateNode(ArkUI_NodeType type)
+     return node;
+ }
+ 
+-void NativeNodeApi::DisposeNode(ArkUI_NodeHandle node)
++void NativeNodeApi::DisposeNode(CJMP_ArkUI_NodeHandle node)
+ {
+     if (node == nullptr) {
+         return;
+@@ -27,20 +28,20 @@ void NativeNodeApi::DisposeNode(ArkUI_NodeHandle node)
+     instance_.api_->disposeNode(node);
+ }
+ 
+-void NativeNodeApi::SetAttribute(ArkUI_NodeHandle node, ArkUI_NodeAttributeType attribute,
+-        const ArkUI_AttributeItem* item)
++void NativeNodeApi::SetAttribute(CJMP_ArkUI_NodeHandle node, CJMP_ArkUI_NodeAttributeType attribute,
++        const CJMP_ArkUI_AttributeItem* item)
+ {
+     auto errCode = instance_.api_->setAttribute(node, attribute, item);
+     // [TODO] warn or error
+ }
+ 
+-void NativeNodeApi::ResetAttribute(ArkUI_NodeHandle node, ArkUI_NodeAttributeType attribute)
++void NativeNodeApi::ResetAttribute(CJMP_ArkUI_NodeHandle node, CJMP_ArkUI_NodeAttributeType attribute)
+ {
+     auto errCode = instance_.api_->resetAttribute(node, attribute);
+     // [TODO] warn or error
+ }
+ 
+-void NativeNodeApi::AddChild(ArkUI_NodeHandle parent, ArkUI_NodeHandle child)
++void NativeNodeApi::AddChild(CJMP_ArkUI_NodeHandle parent, CJMP_ArkUI_NodeHandle child)
+ {
+     auto errCode = instance_.api_->addChild(parent, child);
+     if (errCode) {
+@@ -49,7 +50,7 @@ void NativeNodeApi::AddChild(ArkUI_NodeHandle parent, ArkUI_NodeHandle child)
+ }
+ 
+ void NativeNodeApi::RegisterNodeEvent(
+-    ArkUI_NodeHandle node, ArkUI_NodeEventType eventType, int32_t targetId, void* userData)
++    CJMP_ArkUI_NodeHandle node, CJMP_ArkUI_NodeEventType eventType, int32_t targetId, void* userData)
+ {
+     auto errCode = instance_.api_->registerNodeEvent(node, eventType, targetId, userData);
+     if (errCode) {
+@@ -57,7 +58,7 @@ void NativeNodeApi::RegisterNodeEvent(
+     }
+ }
+ 
+-void NativeNodeApi::AddNodeEventReceiver(ArkUI_NodeHandle node, void (*eventReceiver)(ArkUI_NodeEvent* event))
++void NativeNodeApi::AddNodeEventReceiver(CJMP_ArkUI_NodeHandle node, void (*eventReceiver)(CJMP_ArkUI_NodeEvent* event))
+ {
+     auto errCode = instance_.api_->addNodeEventReceiver(node, eventReceiver);
+     if (errCode) {
+@@ -65,7 +66,7 @@ void NativeNodeApi::AddNodeEventReceiver(ArkUI_NodeHandle node, void (*eventRece
+     }
+ }
+ 
+-ArkUI_NativeNodeAPI_1& NativeNodeApi::GetApi()
++CJMP_ArkUI_NativeNodeAPI_1& NativeNodeApi::GetApi()
+ {
+    return *instance_.api_;
+ }
+diff --git a/silkTaroNativeLib/src/main/cpp/taro-native/tn_frontend/native_node_api.h b/silkTaroNativeLib/src/main/cpp/taro-native/tn_frontend/native_node_api.h
+index 785f34e4..e8e13832 100644
+--- a/silkTaroNativeLib/src/main/cpp/taro-native/tn_frontend/native_node_api.h
++++ b/silkTaroNativeLib/src/main/cpp/taro-native/tn_frontend/native_node_api.h
+@@ -1,30 +1,30 @@
+ #ifndef TNFRONTEND_RENDER_NATIVENODEAPI_H
+ #define TNFRONTEND_RENDER_NATIVENODEAPI_H
+ 
+-#include <arkui/native_interface.h>
+-#include <arkui/native_node.h>
++#include <cjmp_arkui/native_interface.h>
++#include <cjmp_arkui/native_node.h>
+ 
+ namespace OHOS::Ace::Framework::TNFrontend {
+ class NativeNodeApi {
+ public:
+-    static ArkUI_NodeHandle CreateNode(ArkUI_NodeType type);
+-    static void DisposeNode(ArkUI_NodeHandle node);
++    static CJMP_ArkUI_NodeHandle CreateNode(CJMP_ArkUI_NodeType type);
++    static void DisposeNode(CJMP_ArkUI_NodeHandle node);
+     static void SetAttribute(
+-        ArkUI_NodeHandle node, ArkUI_NodeAttributeType attribute, const ArkUI_AttributeItem* item);
+-    static void ResetAttribute(ArkUI_NodeHandle node, ArkUI_NodeAttributeType attribute);
+-    static void AddChild(ArkUI_NodeHandle parent, ArkUI_NodeHandle child);
++        CJMP_ArkUI_NodeHandle node, CJMP_ArkUI_NodeAttributeType attribute, const CJMP_ArkUI_AttributeItem* item);
++    static void ResetAttribute(CJMP_ArkUI_NodeHandle node, CJMP_ArkUI_NodeAttributeType attribute);
++    static void AddChild(CJMP_ArkUI_NodeHandle parent, CJMP_ArkUI_NodeHandle child);
+     static void RegisterNodeEvent(
+-        ArkUI_NodeHandle node, ArkUI_NodeEventType eventType, int32_t targetId, void* userData);
+-    static void AddNodeEventReceiver(ArkUI_NodeHandle node, void (*eventReceiver)(ArkUI_NodeEvent* event));
++        CJMP_ArkUI_NodeHandle node, CJMP_ArkUI_NodeEventType eventType, int32_t targetId, void* userData);
++    static void AddNodeEventReceiver(CJMP_ArkUI_NodeHandle node, void (*eventReceiver)(CJMP_ArkUI_NodeEvent* event));
+ 
+-    static ArkUI_NativeNodeAPI_1& GetApi();
++    static CJMP_ArkUI_NativeNodeAPI_1& GetApi();
+ 
+ private:
+     NativeNodeApi() noexcept;
+     ~NativeNodeApi() = default;
+     static NativeNodeApi instance_; // eager initialization
+ 
+-    ArkUI_NativeNodeAPI_1* api_ = nullptr;
++    CJMP_ArkUI_NativeNodeAPI_1* api_ = nullptr;
+ };
+ } // namespace OHOS::Ace::Framework::TNFrontend
+ 
+diff --git a/silkTaroNativeLib/src/main/cpp/taro-native/tn_frontend/render/image_node.cpp b/silkTaroNativeLib/src/main/cpp/taro-native/tn_frontend/render/image_node.cpp
+index 95949f78..650bf363 100644
+--- a/silkTaroNativeLib/src/main/cpp/taro-native/tn_frontend/render/image_node.cpp
++++ b/silkTaroNativeLib/src/main/cpp/taro-native/tn_frontend/render/image_node.cpp
+@@ -9,7 +9,7 @@
+ 
+ namespace OHOS::Ace::Framework::TNFrontend {
+ ImageNode::ImageNode(NodeID id) : RenderNode(
+-    id, NativeNodeApi::CreateNode(ArkUI_NodeType::ARKUI_NODE_IMAGE)) {}
++    id, NativeNodeApi::CreateNode(CJMP_ArkUI_NodeType::CJMP_ARKUI_NODE_IMAGE)) {}
+ 
+ NodeKind ImageNode::GetKind() const
+ {
+@@ -19,16 +19,16 @@ NodeKind ImageNode::GetKind() const
+ void ImageNode::Build()
+ {
+     auto draggableItem = Utils::GetAttributeItemByNumberValue(false);
+-    NativeNodeApi::SetAttribute(GetNodeHandle(), NODE_IMAGE_DRAGGABLE, &draggableItem);
++    NativeNodeApi::SetAttribute(GetNodeHandle(), CJMP_NODE_IMAGE_DRAGGABLE, &draggableItem);
+ 
+     auto objectFitItem = Utils::GetAttributeItemByNumberValue(GetObjectFit());
+-    NativeNodeApi::SetAttribute(GetNodeHandle(), NODE_IMAGE_OBJECT_FIT, &objectFitItem);
++    NativeNodeApi::SetAttribute(GetNodeHandle(), CJMP_NODE_IMAGE_OBJECT_FIT, &objectFitItem);
+ 
+-    ArkUI_AttributeItem srcItem = {.string = this->src_.c_str()};
+-    NativeNodeApi::SetAttribute(GetNodeHandle(), NODE_IMAGE_SRC, &srcItem);
++    CJMP_ArkUI_AttributeItem srcItem = {.string = this->src_.c_str()};
++    NativeNodeApi::SetAttribute(GetNodeHandle(), CJMP_NODE_IMAGE_SRC, &srcItem);
+     
+-    ArkUI_AttributeItem altItem = {.string = this->placeholder_.c_str()};
+-    NativeNodeApi::SetAttribute(GetNodeHandle(), NODE_IMAGE_ALT, &altItem);
++    CJMP_ArkUI_AttributeItem altItem = {.string = this->placeholder_.c_str()};
++    NativeNodeApi::SetAttribute(GetNodeHandle(), CJMP_NODE_IMAGE_ALT, &altItem);
+ }
+ 
+ int32_t ImageNode::GetObjectFit() {
+diff --git a/silkTaroNativeLib/src/main/cpp/taro-native/tn_frontend/render/render_node.cpp b/silkTaroNativeLib/src/main/cpp/taro-native/tn_frontend/render/render_node.cpp
+index fa88bae3..85ce22b5 100644
+--- a/silkTaroNativeLib/src/main/cpp/taro-native/tn_frontend/render/render_node.cpp
++++ b/silkTaroNativeLib/src/main/cpp/taro-native/tn_frontend/render/render_node.cpp
+@@ -6,12 +6,12 @@ NodeID RenderNode::GetID() const
+     return id_;
+ }
+ 
+-ArkUI_NodeHandle RenderNode::GetNodeHandle() const
++CJMP_ArkUI_NodeHandle RenderNode::GetNodeHandle() const
+ {
+     return nodeHandle_;
+ }
+ 
+-void RenderNode::SetNodeHandle(ArkUI_NodeHandle handle)
++void RenderNode::SetNodeHandle(CJMP_ArkUI_NodeHandle handle)
+ {
+     nodeHandle_ = handle;
+ }
+@@ -58,7 +58,7 @@ void RenderNode::SetStyle(const Style& style)
+         style.borderBottomLeftRadius > 0.0f) {
+         auto item = Utils::GetAttributeItemByNumberValue(style.borderTopLeftRadius,
+             style.borderTopRightRadius, style.borderBottomLeftRadius, style.borderBottomRightRadius);
+-        NativeNodeApi::SetAttribute(nodeHandle_, NODE_BORDER_RADIUS, &item);
++        NativeNodeApi::SetAttribute(nodeHandle_, CJMP_NODE_BORDER_RADIUS, &item);
+     }
+     // border width
+     if (style.borderTopWidth > 0.0f ||
+@@ -67,7 +67,7 @@ void RenderNode::SetStyle(const Style& style)
+         style.borderLeftWidth > 0.0f) {
+         auto item = Utils::GetAttributeItemByNumberValue(style.borderTopWidth,
+             style.borderRightWidth, style.borderBottomWidth, style.borderLeftWidth);
+-        NativeNodeApi::SetAttribute(nodeHandle_, NODE_BORDER_WIDTH, &item);
++        NativeNodeApi::SetAttribute(nodeHandle_, CJMP_NODE_BORDER_WIDTH, &item);
+     }
+     // border color
+     if (style.borderTopColor != 0 ||
+@@ -76,17 +76,17 @@ void RenderNode::SetStyle(const Style& style)
+         style.borderLeftColor != 0) {
+         auto item = Utils::GetAttributeItemByNumberValue(style.borderTopColor,
+             style.borderRightColor, style.borderBottomColor, style.borderLeftColor);
+-        NativeNodeApi::SetAttribute(nodeHandle_, NODE_BORDER_COLOR, &item);
++        NativeNodeApi::SetAttribute(nodeHandle_, CJMP_NODE_BORDER_COLOR, &item);
+     }
+     // background color
+     if (style.backgroundColor != 0) {
+         auto bgColorItem = Utils::GetAttributeItemByNumberValue(style.backgroundColor);
+-        NativeNodeApi::SetAttribute(nodeHandle_, NODE_BACKGROUND_COLOR, &bgColorItem);
++        NativeNodeApi::SetAttribute(nodeHandle_, CJMP_NODE_BACKGROUND_COLOR, &bgColorItem);
+     }
+     // opacity
+     if (!std::isnan(style.opacity)) {
+         auto opacityItem = Utils::GetAttributeItemByNumberValue(style.opacity);
+-        NativeNodeApi::SetAttribute(nodeHandle_, NODE_OPACITY, &opacityItem);
++        NativeNodeApi::SetAttribute(nodeHandle_, CJMP_NODE_OPACITY, &opacityItem);
+     }
+ }
+ 
+@@ -138,25 +138,25 @@ void RenderNode::SetNativeLayout()
+ void RenderNode::SetNativeWidth()
+ {
+     auto item = Utils::GetAttributeItemByNumberValue(layout_.width);
+-    NativeNodeApi::SetAttribute(nodeHandle_, NODE_WIDTH, &item);
++    NativeNodeApi::SetAttribute(nodeHandle_, CJMP_NODE_WIDTH, &item);
+ }
+ 
+ void RenderNode::SetNativeHeight()
+ {
+     auto item = Utils::GetAttributeItemByNumberValue(layout_.height);
+-    NativeNodeApi::SetAttribute(nodeHandle_, NODE_HEIGHT, &item);
++    NativeNodeApi::SetAttribute(nodeHandle_, CJMP_NODE_HEIGHT, &item);
+ }
+ 
+ void RenderNode::SetNativePosition()
+ {
+     auto item = Utils::GetAttributeItemByNumberValue(layout_.left, layout_.top);
+-    NativeNodeApi::SetAttribute(nodeHandle_, NODE_POSITION, &item);
++    NativeNodeApi::SetAttribute(nodeHandle_, CJMP_NODE_POSITION, &item);
+ }
+ 
+ void RenderNode::SetNativePadding()
+ {
+     auto item = Utils::GetAttributeItemByNumberValue(
+         layout_.paddingTop, layout_.paddingRight, layout_.paddingBottom, layout_.paddingLeft);
+-    NativeNodeApi::SetAttribute(nodeHandle_, NODE_PADDING, &item);
++    NativeNodeApi::SetAttribute(nodeHandle_, CJMP_NODE_PADDING, &item);
+ }
+ } // namespace OHOS::Ace::Framework::TNFrontend
+diff --git a/silkTaroNativeLib/src/main/cpp/taro-native/tn_frontend/render/render_node.h b/silkTaroNativeLib/src/main/cpp/taro-native/tn_frontend/render/render_node.h
+index 20bfe149..4cc22080 100644
+--- a/silkTaroNativeLib/src/main/cpp/taro-native/tn_frontend/render/render_node.h
++++ b/silkTaroNativeLib/src/main/cpp/taro-native/tn_frontend/render/render_node.h
+@@ -1,7 +1,7 @@
+ #ifndef TNFRONTEND_RENDER_RENDERNODE_H
+ #define TNFRONTEND_RENDER_RENDERNODE_H
+ 
+-#include <arkui/native_node.h>
++#include <cjmp_arkui/native_node.h>
+ // #include <hilog/log.h>
+ #include <string>
+ 
+@@ -14,13 +14,13 @@
+ namespace OHOS::Ace::Framework::TNFrontend {
+ class RenderNode : public NodeEventHandler, public std::enable_shared_from_this<RenderNode> {
+ public:
+-    RenderNode(NodeID id, ArkUI_NodeHandle handle) : id_(id), nodeHandle_(handle) {}
++    RenderNode(NodeID id, CJMP_ArkUI_NodeHandle handle) : id_(id), nodeHandle_(handle) {}
+     virtual ~RenderNode() = default; // [TODO] destroy nodeHandle_
+ 
+     virtual NodeKind GetKind() const = 0;
+     NodeID GetID() const;
+-    ArkUI_NodeHandle GetNodeHandle() const;
+-    void SetNodeHandle(ArkUI_NodeHandle handle);
++    CJMP_ArkUI_NodeHandle GetNodeHandle() const;
++    void SetNodeHandle(CJMP_ArkUI_NodeHandle handle);
+ 
+     virtual void Build() {};
+     virtual void SetTextAttributes(const TextAttributes& attrs) {}
+@@ -44,7 +44,7 @@ protected:
+ private:
+     NodeID id_ = 0;
+     Layout layout_{};
+-    ArkUI_NodeHandle nodeHandle_ = nullptr;
++    CJMP_ArkUI_NodeHandle nodeHandle_ = nullptr;
+     std::weak_ptr<RenderNode> parent_{};
+     std::vector<std::shared_ptr<RenderNode>> children_{};
+ };
+diff --git a/silkTaroNativeLib/src/main/cpp/taro-native/tn_frontend/render/render_node_register.cpp b/silkTaroNativeLib/src/main/cpp/taro-native/tn_frontend/render/render_node_register.cpp
+index b3f7512b..22671103 100644
+--- a/silkTaroNativeLib/src/main/cpp/taro-native/tn_frontend/render/render_node_register.cpp
++++ b/silkTaroNativeLib/src/main/cpp/taro-native/tn_frontend/render/render_node_register.cpp
+@@ -48,7 +48,7 @@ std::shared_ptr<RenderNode> RenderNodeRegister::GetRenderNodeByID(NodeID id) con
+     return it == idToRenderNodeMap_.end() ? nullptr : it->second;
+ }
+ 
+-std::shared_ptr<RenderNode> RenderNodeRegister::GetRenderNodeByNodeHandle(ArkUI_NodeHandle handle) const
++std::shared_ptr<RenderNode> RenderNodeRegister::GetRenderNodeByNodeHandle(CJMP_ArkUI_NodeHandle handle) const
+ {
+     auto it = handleToRenderNodeMap_.find(handle);
+     return it == handleToRenderNodeMap_.end() ? nullptr : it->second;
+diff --git a/silkTaroNativeLib/src/main/cpp/taro-native/tn_frontend/render/render_node_register.h b/silkTaroNativeLib/src/main/cpp/taro-native/tn_frontend/render/render_node_register.h
+index de2b4540..29845df4 100644
+--- a/silkTaroNativeLib/src/main/cpp/taro-native/tn_frontend/render/render_node_register.h
++++ b/silkTaroNativeLib/src/main/cpp/taro-native/tn_frontend/render/render_node_register.h
+@@ -23,7 +23,7 @@ public:
+ 
+     std::shared_ptr<RenderNode> Create(NodeID id, NodeKind kind, bool isFirstBuild = true);
+     std::shared_ptr<RenderNode> GetRenderNodeByID(NodeID id) const;
+-    std::shared_ptr<RenderNode> GetRenderNodeByNodeHandle(ArkUI_NodeHandle handle) const;
++    std::shared_ptr<RenderNode> GetRenderNodeByNodeHandle(CJMP_ArkUI_NodeHandle handle) const;
+     void RegisterRenderNode(std::shared_ptr<RenderNode> node);
+ 
+ private:
+@@ -35,7 +35,7 @@ private:
+ 
+     std::vector<NodeCreator> nodeCreator_{static_cast<std::underlying_type_t<NodeKind>>(NodeKind::LAST_KIND)};
+     std::unordered_map<NodeID, std::shared_ptr<RenderNode>> idToRenderNodeMap_{};
+-    std::unordered_map<ArkUI_NodeHandle, std::shared_ptr<RenderNode>> handleToRenderNodeMap_{};
++    std::unordered_map<CJMP_ArkUI_NodeHandle, std::shared_ptr<RenderNode>> handleToRenderNodeMap_{};
+ };
+ } // namespace OHOS::Ace::Framework::TNFrontend
+ 
+diff --git a/silkTaroNativeLib/src/main/cpp/taro-native/tn_frontend/render/rich_text_node.cpp b/silkTaroNativeLib/src/main/cpp/taro-native/tn_frontend/render/rich_text_node.cpp
+index 47de8572..09d4cb12 100644
+--- a/silkTaroNativeLib/src/main/cpp/taro-native/tn_frontend/render/rich_text_node.cpp
++++ b/silkTaroNativeLib/src/main/cpp/taro-native/tn_frontend/render/rich_text_node.cpp
+@@ -8,7 +8,7 @@
+ 
+ namespace OHOS::Ace::Framework::TNFrontend {
+ RichTextNode::RichTextNode(NodeID id) : TextBaseNode(
+-    id, NativeNodeApi::CreateNode(ArkUI_NodeType::ARKUI_NODE_STACK)) {}
++    id, NativeNodeApi::CreateNode(CJMP_ArkUI_NodeType::CJMP_ARKUI_NODE_STACK)) {}
+ 
+ RichTextNode::~RichTextNode()
+ {
+@@ -34,7 +34,7 @@ void RichTextNode::SetTextAttributes(const TextAttributes& attrs)
+ void RichTextNode::Build()
+ {
+     if (hasText_) {
+-        childTextHandle_ = NativeNodeApi::CreateNode(ArkUI_NodeType::ARKUI_NODE_TEXT);
++        childTextHandle_ = NativeNodeApi::CreateNode(CJMP_ArkUI_NodeType::CJMP_ARKUI_NODE_TEXT);
+         NativeNodeApi::AddChild(GetNodeHandle(), childTextHandle_);
+     }
+ }
+@@ -46,9 +46,9 @@ void RichTextNode::LayoutAndPaint()
+     SetTextAlign();
+     SetNativeLayout();    
+     if (childTextHandle_ && GetStyledString() != nullptr) {
+-        NativeNodeApi::ResetAttribute(childTextHandle_, NODE_TEXT_CONTENT_WITH_STYLED_STRING);
+-        ArkUI_AttributeItem content = {.object = static_cast<void*>(GetStyledString())};
+-        NativeNodeApi::SetAttribute(childTextHandle_, NODE_TEXT_CONTENT_WITH_STYLED_STRING, &content);
++        NativeNodeApi::ResetAttribute(childTextHandle_, CJMP_NODE_TEXT_CONTENT_WITH_STYLED_STRING);
++        CJMP_ArkUI_AttributeItem content = {.object = static_cast<void*>(GetStyledString())};
++        NativeNodeApi::SetAttribute(childTextHandle_, CJMP_NODE_TEXT_CONTENT_WITH_STYLED_STRING, &content);
+     }
+ }
+ 
+@@ -151,7 +151,7 @@ void RichTextNode::ParseNodes(const char* nodes)
+     }
+ }
+ 
+-ArkUI_NodeHandle RichTextNode::GetChildTextHandle()
++CJMP_ArkUI_NodeHandle RichTextNode::GetChildTextHandle()
+ {
+     return childTextHandle_;
+ }
+diff --git a/silkTaroNativeLib/src/main/cpp/taro-native/tn_frontend/render/rich_text_node.h b/silkTaroNativeLib/src/main/cpp/taro-native/tn_frontend/render/rich_text_node.h
+index 3495e0a8..6607bfe8 100644
+--- a/silkTaroNativeLib/src/main/cpp/taro-native/tn_frontend/render/rich_text_node.h
++++ b/silkTaroNativeLib/src/main/cpp/taro-native/tn_frontend/render/rich_text_node.h
+@@ -1,8 +1,6 @@
+ #ifndef TNFRONTEND_RENDER_RICHTEXTNODE_H
+ #define TNFRONTEND_RENDER_RICHTEXTNODE_H
+ 
+-#include <arkui/styled_string.h>
+-
+ #include "json.hpp"
+ #include "render_node.h"
+ #include "text_base_node.h"
+@@ -44,14 +42,14 @@ private:
+     void ParseNodes(const char* nodes);
+     void MeasureAndSetNodes() override;
+     TextAttributes CombineTextAttributes(const Node& node);
+-    ArkUI_NodeHandle GetChildTextHandle() override;
++    CJMP_ArkUI_NodeHandle GetChildTextHandle() override;
+     void LayoutAndPaint() override;
+ 
+     bool hasText_ = false;
+     std::vector<Node> nodes_{};
+ 
+-    ArkUI_NodeHandle childTextHandle_ = nullptr;
+-    std::vector<ArkUI_NodeHandle> childImageHandles_{};
++    CJMP_ArkUI_NodeHandle childTextHandle_ = nullptr;
++    std::vector<CJMP_ArkUI_NodeHandle> childImageHandles_{};
+ };
+ } // namespace OHOS::Ace::Framework::TNFrontend
+ 
+diff --git a/silkTaroNativeLib/src/main/cpp/taro-native/tn_frontend/render/stack_node.cpp b/silkTaroNativeLib/src/main/cpp/taro-native/tn_frontend/render/stack_node.cpp
+index cf9a8ebf..effc0a6d 100644
+--- a/silkTaroNativeLib/src/main/cpp/taro-native/tn_frontend/render/stack_node.cpp
++++ b/silkTaroNativeLib/src/main/cpp/taro-native/tn_frontend/render/stack_node.cpp
+@@ -2,7 +2,7 @@
+ 
+ namespace OHOS::Ace::Framework::TNFrontend {
+ StackNode::StackNode(NodeID id) : RenderNode(
+-    id, NativeNodeApi::CreateNode(ArkUI_NodeType::ARKUI_NODE_STACK)) {}
++    id, NativeNodeApi::CreateNode(CJMP_ArkUI_NodeType::CJMP_ARKUI_NODE_STACK)) {}
+ 
+ NodeKind StackNode::GetKind() const
+ {
+@@ -17,6 +17,6 @@ void StackNode::SetStyle(const Style& style)
+         is_overflow_hidden = true;
+     }
+     auto clipItem = Utils::GetAttributeItemByNumberValue(is_overflow_hidden ? 1 : 0);
+-    NativeNodeApi::SetAttribute(GetNodeHandle(), NODE_CLIP, &clipItem);
++    NativeNodeApi::SetAttribute(GetNodeHandle(), CJMP_NODE_CLIP, &clipItem);
+ }
+ } // namespace OHOS::Ace::Framework::TNFrontend
+diff --git a/silkTaroNativeLib/src/main/cpp/taro-native/tn_frontend/render/text_base_node.cpp b/silkTaroNativeLib/src/main/cpp/taro-native/tn_frontend/render/text_base_node.cpp
+index c82a168d..11013264 100644
+--- a/silkTaroNativeLib/src/main/cpp/taro-native/tn_frontend/render/text_base_node.cpp
++++ b/silkTaroNativeLib/src/main/cpp/taro-native/tn_frontend/render/text_base_node.cpp
+@@ -14,13 +14,13 @@ TextBaseNode::~TextBaseNode()
+ void TextBaseNode::ReleaseTypography()
+ {
+     if (typographyStyle_ != nullptr) {
+-        OH_Drawing_DestroyTypographyStyle(typographyStyle_);
++        CJMP_Drawing_DestroyTypographyStyle(typographyStyle_);
+     }
+     if (styledString_ != nullptr) {
+-        OH_ArkUI_StyledString_Destroy(styledString_);
++        CJMP_ArkUI_StyledString_Destroy(styledString_);
+     }
+     if (typography_ != nullptr) {
+-        OH_Drawing_DestroyTypography(typography_);
++        CJMP_Drawing_DestroyTypography(typography_);
+     }
+ }
+ 
+@@ -102,47 +102,47 @@ void TextBaseNode::InitStyledString()
+ {
+     ReleaseTypography();
+     InitTypographyStyle();
+-    styledString_ = OH_ArkUI_StyledString_Create(typographyStyle_, FontCollector::GetFontCollection());
++    styledString_ = CJMP_ArkUI_StyledString_Create(typographyStyle_, FontCollector::GetFontCollection());
+ }
+ 
+ void TextBaseNode::InitTypographyStyle()
+ {
+-    typographyStyle_ = OH_Drawing_CreateTypographyStyle();
+-    OH_Drawing_SetTypographyTextSplitRatio(typographyStyle_, 0.0);
+-    OH_Drawing_SetTypographyTextWordBreakType(typographyStyle_, ARKUI_WORD_BREAK_BREAK_ALL);
++    typographyStyle_ = CJMP_Drawing_CreateTypographyStyle();
++    CJMP_Drawing_SetTypographyTextSplitRatio(typographyStyle_, 0.0);
++    CJMP_Drawing_SetTypographyTextWordBreakType(typographyStyle_, CJMP_ARKUI_WORD_BREAK_BREAK_ALL);
+     if (!updatingGlobalFontSize_ && attrs_.maxLines > 0) {
+-        OH_Drawing_SetTypographyTextMaxLines(typographyStyle_, attrs_.maxLines);
++        CJMP_Drawing_SetTypographyTextMaxLines(typographyStyle_, attrs_.maxLines);
+     }
+     if (isMeasurementOnly_) {
+         return;
+     }
+     // text ellipsis overflow
+     if (attrs_.maxLines == 1 && style_.overflow == Overflow::HIDDEN && attrs_.textOverflow == TextOverflow::ELLIPSIS) {
+-        OH_Drawing_SetTypographyTextEllipsis(typographyStyle_, PUNCTUATION_ELLIPSIS);
+-        OH_Drawing_SetTypographyTextEllipsisModal(typographyStyle_, ELLIPSIS_MODAL_TAIL);
++        CJMP_Drawing_SetTypographyTextEllipsis(typographyStyle_, PUNCTUATION_ELLIPSIS);
++        CJMP_Drawing_SetTypographyTextEllipsisModal(typographyStyle_, CJMP_ELLIPSIS_MODAL_TAIL);
+     }
+     // [TODO] text direction
+-    OH_Drawing_SetTypographyTextDirection(typographyStyle_, TEXT_DIRECTION_LTR);
++    CJMP_Drawing_SetTypographyTextDirection(typographyStyle_, CJMP_TEXT_DIRECTION_LTR);
+     // text align
+     switch (attrs_.textAlign) {
+         case TextAlign::START:
+-            OH_Drawing_SetTypographyTextAlign(typographyStyle_, TEXT_ALIGN_START);
++            CJMP_Drawing_SetTypographyTextAlign(typographyStyle_, CJMP_TEXT_ALIGN_START);
+             break;
+         case TextAlign::END:
+-            OH_Drawing_SetTypographyTextAlign(typographyStyle_, TEXT_ALIGN_END);
++            CJMP_Drawing_SetTypographyTextAlign(typographyStyle_, CJMP_TEXT_ALIGN_END);
+             break;
+         case TextAlign::CENTER:
+-            OH_Drawing_SetTypographyTextAlign(typographyStyle_, TEXT_ALIGN_CENTER);
++            CJMP_Drawing_SetTypographyTextAlign(typographyStyle_, CJMP_TEXT_ALIGN_CENTER);
+             break;
+         case TextAlign::RIGHT:
+-            OH_Drawing_SetTypographyTextAlign(typographyStyle_, TEXT_ALIGN_RIGHT);
++            CJMP_Drawing_SetTypographyTextAlign(typographyStyle_, CJMP_TEXT_ALIGN_RIGHT);
+             break;
+         case TextAlign::JUSTIFY:
+         case TextAlign::JUSTIFY_ALL:
+-            OH_Drawing_SetTypographyTextAlign(typographyStyle_, TEXT_ALIGN_JUSTIFY);
++            CJMP_Drawing_SetTypographyTextAlign(typographyStyle_, CJMP_TEXT_ALIGN_JUSTIFY);
+             break;
+         default:
+-            OH_Drawing_SetTypographyTextAlign(typographyStyle_, TEXT_ALIGN_LEFT);
++            CJMP_Drawing_SetTypographyTextAlign(typographyStyle_, CJMP_TEXT_ALIGN_LEFT);
+     }
+ }
+ 
+@@ -153,67 +153,67 @@ void TextBaseNode::MeasureAndSetEachText(const TextAttributes& attrs)
+     }
+     auto textStyle = CreateTextStyle(attrs);
+ 
+-    OH_ArkUI_StyledString_PushTextStyle(styledString_, textStyle);
+-    OH_ArkUI_StyledString_AddText(styledString_, attrs.text.c_str());
+-    OH_ArkUI_StyledString_PopTextStyle(styledString_);
++    CJMP_ArkUI_StyledString_PushTextStyle(styledString_, textStyle);
++    CJMP_ArkUI_StyledString_AddText(styledString_, attrs.text.c_str());
++    CJMP_ArkUI_StyledString_PopTextStyle(styledString_);
+     if (textStyle != nullptr) {
+-        OH_Drawing_DestroyTextStyle(textStyle);
++        CJMP_Drawing_DestroyTextStyle(textStyle);
+     }
+ }
+ 
+-OH_Drawing_TextStyle* TextBaseNode::CreateTextStyle(const TextAttributes& attrs)
++CJMP_Drawing_TextStyle* TextBaseNode::CreateTextStyle(const TextAttributes& attrs)
+ {
+-    auto textStyle = OH_Drawing_CreateTextStyle();
++    auto textStyle = CJMP_Drawing_CreateTextStyle();
+     // font size
+     int32_t adjustedFontSize = static_cast<int32_t>(attrs.fontSize) * globalFontSize_ / attrs_.fontSize;
+-    OH_Drawing_SetTextStyleFontSize(textStyle, Utils::VPToPX(adjustedFontSize));
++    CJMP_Drawing_SetTextStyleFontSize(textStyle, Utils::VPToPX(adjustedFontSize));
+     // font style struct
+-    OH_Drawing_FontStyleStruct fontStyleStruct;
++    CJMP_Drawing_FontStyleStruct fontStyleStruct;
+     switch (attrs.fontWeight) {
+         case FontWeight::BOLD:
+-            fontStyleStruct.weight = FONT_WEIGHT_700;
++            fontStyleStruct.weight = CJMP_FONT_WEIGHT_700;
+             break;
+         case FontWeight::SEMIBOLD:
+-            fontStyleStruct.weight = FONT_WEIGHT_600;
++            fontStyleStruct.weight = CJMP_FONT_WEIGHT_600;
+             break;
+         case FontWeight::MEDIUM:
+-            fontStyleStruct.weight = FONT_WEIGHT_500;
++            fontStyleStruct.weight = CJMP_FONT_WEIGHT_500;
+             break;
+         case FontWeight::LIGHTER:
+-            fontStyleStruct.weight = FONT_WEIGHT_300;
++            fontStyleStruct.weight = CJMP_FONT_WEIGHT_300;
+             break;
+         case FontWeight::HEAVY:
+-            fontStyleStruct.weight = FONT_WEIGHT_800;
++            fontStyleStruct.weight = CJMP_FONT_WEIGHT_800;
+             break;
+         default:
+-            fontStyleStruct.weight = FONT_WEIGHT_400;
++            fontStyleStruct.weight = CJMP_FONT_WEIGHT_400;
+     }
+-    fontStyleStruct.slant = FONT_STYLE_NORMAL;
+-    fontStyleStruct.width = FONT_WIDTH_NORMAL;
+-    OH_Drawing_SetTextStyleFontStyleStruct(textStyle, fontStyleStruct);
++    fontStyleStruct.slant = CJMP_FONT_STYLE_NORMAL;
++    fontStyleStruct.width = CJMP_FONT_WIDTH_NORMAL;
++    CJMP_Drawing_SetTextStyleFontStyleStruct(textStyle, fontStyleStruct);
+     // font family
+     const char* fontFamilies[] = {attrs.fontFamily.c_str()};
+-    OH_Drawing_SetTextStyleFontFamilies(textStyle, 1, fontFamilies);
++    CJMP_Drawing_SetTextStyleFontFamilies(textStyle, 1, fontFamilies);
+     // decoration, only support "line-through"
+     if (attrs.textDecoration == "line-through") {
+-        OH_Drawing_SetTextStyleDecoration(textStyle, TEXT_DECORATION_LINE_THROUGH);
++        CJMP_Drawing_SetTextStyleDecoration(textStyle, CJMP_TEXT_DECORATION_LINE_THROUGH);
+     } else {
+-        OH_Drawing_SetTextStyleDecoration(textStyle, TEXT_DECORATION_NONE);
++        CJMP_Drawing_SetTextStyleDecoration(textStyle, CJMP_TEXT_DECORATION_NONE);
+     }
+     // line height
+     if (!isnan(attrs.lineHeight)) {
+         if (attrs.lineHeight > 0) {
+-            OH_Drawing_SetTextStyleFontHeight(textStyle, attrs.lineHeight / adjustedFontSize);
++            CJMP_Drawing_SetTextStyleFontHeight(textStyle, attrs.lineHeight / adjustedFontSize);
+         } else {
+-            OH_Drawing_SetTextStyleFontHeight(textStyle, -attrs.lineHeight);
++            CJMP_Drawing_SetTextStyleFontHeight(textStyle, -attrs.lineHeight);
+         }
+     }
+     // half leading
+-    OH_Drawing_SetTextStyleHalfLeading(textStyle, true);
++    CJMP_Drawing_SetTextStyleHalfLeading(textStyle, true);
+ 
+     if (!isMeasurementOnly_) {
+         // font color
+-        OH_Drawing_SetTextStyleColor(textStyle, attrs.color);
++        CJMP_Drawing_SetTextStyleColor(textStyle, attrs.color);
+         // [TODO] letter spacing
+     }
+     return textStyle;
+@@ -221,70 +221,70 @@ OH_Drawing_TextStyle* TextBaseNode::CreateTextStyle(const TextAttributes& attrs)
+ 
+ void TextBaseNode::LayoutTypograpyh()
+ {
+-    typography_ = OH_ArkUI_StyledString_CreateTypography(styledString_);
+-    OH_Drawing_TypographyLayout(typography_, Utils::VPToPX(GetLayout().width));
++    typography_ = CJMP_ArkUI_StyledString_CreateTypography(styledString_);
++    CJMP_Drawing_TypographyLayout(typography_, Utils::VPToPX(GetLayout().width));
+ }
+ 
+ void TextBaseNode::SetTextAlign()
+ {
+-    ArkUI_Alignment alignment{};
++    CJMP_ArkUI_Alignment alignment{};
+     switch (attrs_.textAlign) {
+         case TextAlign::CENTER:
+             switch (attrs_.textVerticalAlign) {
+                 case TextVerticalAlign::MIDDLE:
+-                    alignment = ARKUI_ALIGNMENT_CENTER;
++                    alignment = CJMP_ARKUI_ALIGNMENT_CENTER;
+                     break;
+                 case TextVerticalAlign::BOTTOM:
+-                    alignment = ARKUI_ALIGNMENT_BOTTOM;
++                    alignment = CJMP_ARKUI_ALIGNMENT_BOTTOM;
+                     break;
+                 default:
+-                    alignment = ARKUI_ALIGNMENT_TOP;
++                    alignment = CJMP_ARKUI_ALIGNMENT_TOP;
+             }
+             break;
+         case (TextAlign::RIGHT):
+             switch (attrs_.textVerticalAlign) {
+                 case TextVerticalAlign::MIDDLE:
+-                    alignment = ARKUI_ALIGNMENT_END;
++                    alignment = CJMP_ARKUI_ALIGNMENT_END;
+                     break;
+                 case TextVerticalAlign::BOTTOM:
+-                    alignment = ARKUI_ALIGNMENT_BOTTOM_END;
++                    alignment = CJMP_ARKUI_ALIGNMENT_BOTTOM_END;
+                     break;
+                 default:
+-                    alignment = ARKUI_ALIGNMENT_TOP_END;
++                    alignment = CJMP_ARKUI_ALIGNMENT_TOP_END;
+             }
+             break;
+         default:
+             switch (attrs_.textVerticalAlign) {
+                 case TextVerticalAlign::MIDDLE:
+-                    alignment = ARKUI_ALIGNMENT_START;
++                    alignment = CJMP_ARKUI_ALIGNMENT_START;
+                     break;
+                 case TextVerticalAlign::BOTTOM:
+-                    alignment = ARKUI_ALIGNMENT_BOTTOM_START;
++                    alignment = CJMP_ARKUI_ALIGNMENT_BOTTOM_START;
+                     break;
+                 default:
+-                    alignment = ARKUI_ALIGNMENT_TOP_START;
++                    alignment = CJMP_ARKUI_ALIGNMENT_TOP_START;
+             }
+     }
+     auto item = Utils::GetAttributeItemByNumberValue(static_cast<int32_t>(alignment));
+     if (GetChildTextHandle() != nullptr) {
+-        NativeNodeApi::SetAttribute(GetChildTextHandle(), NODE_ALIGNMENT, &item);
++        NativeNodeApi::SetAttribute(GetChildTextHandle(), CJMP_NODE_ALIGNMENT, &item);
+     }
+-    NativeNodeApi::SetAttribute(GetNodeHandle(), NODE_ALIGNMENT, &item);
++    NativeNodeApi::SetAttribute(GetNodeHandle(), CJMP_NODE_ALIGNMENT, &item);
+ }
+ 
+-ArkUI_NodeHandle TextBaseNode::GetChildTextHandle()
++CJMP_ArkUI_NodeHandle TextBaseNode::GetChildTextHandle()
+ {
+     return nullptr;
+ }
+ 
+ void TextBaseNode::UpdateResult()
+ {
+-    result_.height = OH_Drawing_TypographyGetHeight(typography_);
+-    result_.width = ceil(OH_Drawing_TypographyGetLongestLineWithIndent(typography_));
+-    result_.maxLines = OH_Drawing_TypographyGetLineCount(typography_);
++    result_.height = CJMP_Drawing_TypographyGetHeight(typography_);
++    result_.width = ceil(CJMP_Drawing_TypographyGetLongestLineWithIndent(typography_));
++    result_.maxLines = CJMP_Drawing_TypographyGetLineCount(typography_);
+ }
+ 
+-ArkUI_StyledString* TextBaseNode::GetStyledString() const
++CJMP_ArkUI_StyledString* TextBaseNode::GetStyledString() const
+ {
+     return styledString_;
+ }
+diff --git a/silkTaroNativeLib/src/main/cpp/taro-native/tn_frontend/render/text_base_node.h b/silkTaroNativeLib/src/main/cpp/taro-native/tn_frontend/render/text_base_node.h
+index 66ed0d3d..c9732974 100644
+--- a/silkTaroNativeLib/src/main/cpp/taro-native/tn_frontend/render/text_base_node.h
++++ b/silkTaroNativeLib/src/main/cpp/taro-native/tn_frontend/render/text_base_node.h
+@@ -1,14 +1,15 @@
+ #ifndef TNFRONTEND_RENDER_TEXTBASENODE_H
+ #define TNFRONTEND_RENDER_TEXTBASENODE_H
+ 
+-#include <arkui/styled_string.h>
+-
++#include "cjmp_native_drawing/drawing_text_declaration.h"
++#include "cjmp_native_drawing/drawing_text_typography.h"
++#include "cjmp_arkui/native_styled_string.h"
+ #include "render_node.h"
+ 
+ namespace OHOS::Ace::Framework::TNFrontend {
+ class TextBaseNode : public RenderNode {
+ public:
+-    TextBaseNode(NodeID id, ArkUI_NodeHandle handle) : RenderNode(id, handle) {}
++    TextBaseNode(NodeID id, CJMP_ArkUI_NodeHandle handle) : RenderNode(id, handle) {}
+     virtual ~TextBaseNode();
+ 
+     void SetStyle(const Style& style) override;
+@@ -24,7 +25,7 @@ protected:
+     void SetTextAlign();
+     void UpdateResult();
+ 
+-    ArkUI_StyledString* GetStyledString() const;
++    CJMP_ArkUI_StyledString* GetStyledString() const;
+     const TextAttributes& GetTextAttributes() const;
+ 
+ private:
+@@ -35,8 +36,8 @@ private:
+     void ReleaseTypography();
+     virtual void MeasureAndSetNodes() {}
+     void InitTypographyStyle();
+-    OH_Drawing_TextStyle* CreateTextStyle(const TextAttributes& attrs);
+-    virtual ArkUI_NodeHandle GetChildTextHandle();
++    CJMP_Drawing_TextStyle* CreateTextStyle(const TextAttributes& attrs);
++    virtual CJMP_ArkUI_NodeHandle GetChildTextHandle();
+     virtual void LayoutAndPaint() {}
+ 
+     bool updatingGlobalFontSize_ = false;
+@@ -46,9 +47,9 @@ private:
+     RelatedStyle style_{};
+     TextAttributes attrs_{};
+ 
+-    OH_Drawing_TypographyStyle* typographyStyle_ = nullptr;
+-    ArkUI_StyledString* styledString_ = nullptr;
+-    OH_Drawing_Typography* typography_ = nullptr;
++    CJMP_Drawing_TypographyStyle* typographyStyle_ = nullptr;
++    CJMP_ArkUI_StyledString* styledString_ = nullptr;
++    CJMP_Drawing_Typography* typography_ = nullptr;
+ };
+ } // namespace OHOS::Ace::Framework::TNFrontend
+ 
+diff --git a/silkTaroNativeLib/src/main/cpp/taro-native/tn_frontend/render/text_node.cpp b/silkTaroNativeLib/src/main/cpp/taro-native/tn_frontend/render/text_node.cpp
+index e774d821..1bfad3b6 100644
+--- a/silkTaroNativeLib/src/main/cpp/taro-native/tn_frontend/render/text_node.cpp
++++ b/silkTaroNativeLib/src/main/cpp/taro-native/tn_frontend/render/text_node.cpp
+@@ -6,7 +6,7 @@
+ 
+ namespace OHOS::Ace::Framework::TNFrontend {
+ TextNode::TextNode(NodeID id) : TextBaseNode(
+-    id, NativeNodeApi::CreateNode(ArkUI_NodeType::ARKUI_NODE_TEXT)) {}
++    id, NativeNodeApi::CreateNode(CJMP_ArkUI_NodeType::CJMP_ARKUI_NODE_TEXT)) {}
+ 
+ NodeKind TextNode::GetKind() const
+ {
+@@ -20,9 +20,9 @@ void TextNode::LayoutAndPaint()
+     SetTextAlign();
+     SetNativeLayout();
+     if (GetStyledString() != nullptr) {
+-        NativeNodeApi::ResetAttribute(GetNodeHandle(), NODE_TEXT_CONTENT_WITH_STYLED_STRING);
+-        ArkUI_AttributeItem content = {.object = static_cast<void*>(GetStyledString())};
+-        NativeNodeApi::SetAttribute(GetNodeHandle(), NODE_TEXT_CONTENT_WITH_STYLED_STRING, &content);
++        NativeNodeApi::ResetAttribute(GetNodeHandle(), CJMP_NODE_TEXT_CONTENT_WITH_STYLED_STRING);
++        CJMP_ArkUI_AttributeItem content = {.object = static_cast<void*>(GetStyledString())};
++        NativeNodeApi::SetAttribute(GetNodeHandle(), CJMP_NODE_TEXT_CONTENT_WITH_STYLED_STRING, &content);
+     }
+ }
+ 
+diff --git a/silkTaroNativeLib/src/main/cpp/taro-native/tn_frontend/utils.cpp b/silkTaroNativeLib/src/main/cpp/taro-native/tn_frontend/utils.cpp
+index 61f412b9..d24fc1e1 100644
+--- a/silkTaroNativeLib/src/main/cpp/taro-native/tn_frontend/utils.cpp
++++ b/silkTaroNativeLib/src/main/cpp/taro-native/tn_frontend/utils.cpp
+@@ -6,7 +6,7 @@
+ #include "font_collector.h"
+ 
+ namespace OHOS::Ace::Framework::TNFrontend {
+-ArkUI_NumberValue Utils::arkUINumberValueArray[NUMBER_VALUE_ARRAY_MAX_LENGTH]{};
++CJMP_ArkUI_NumberValue Utils::arkUINumberValueArray[NUMBER_VALUE_ARRAY_MAX_LENGTH]{};
+ 
+ Color Utils::StringToColor(const std::string& str)
+ {
+diff --git a/silkTaroNativeLib/src/main/cpp/taro-native/tn_frontend/utils.h b/silkTaroNativeLib/src/main/cpp/taro-native/tn_frontend/utils.h
+index 605adb95..08191a0c 100644
+--- a/silkTaroNativeLib/src/main/cpp/taro-native/tn_frontend/utils.h
++++ b/silkTaroNativeLib/src/main/cpp/taro-native/tn_frontend/utils.h
+@@ -15,11 +15,11 @@ public:
+     static float VPToPX(float vpVal);
+ 
+     template <typename... Args>
+-    static ArkUI_AttributeItem GetAttributeItemByNumberValue(Args... args)
++    static CJMP_ArkUI_AttributeItem GetAttributeItemByNumberValue(Args... args)
+     {
+         constexpr size_t size = sizeof...(args);
+         ProcessArgs<0>(args...);
+-        ArkUI_AttributeItem item = {
++        CJMP_ArkUI_AttributeItem item = {
+             .value = arkUINumberValueArray,
+             .size = size,
+         };
+@@ -28,7 +28,7 @@ public:
+ 
+ private:
+     static const constexpr size_t NUMBER_VALUE_ARRAY_MAX_LENGTH = 128L;
+-    static ArkUI_NumberValue arkUINumberValueArray[NUMBER_VALUE_ARRAY_MAX_LENGTH]; // make it full lifetime
++    static CJMP_ArkUI_NumberValue arkUINumberValueArray[NUMBER_VALUE_ARRAY_MAX_LENGTH]; // make it full lifetime
+ 
+     template <int N>
+     static void ProcessArgs() {}
+diff --git a/silkTaroNativeLib/src/main/cpp/taro-native/wrapper/SilkCallback.cpp b/silkTaroNativeLib/src/main/cpp/taro-native/wrapper/SilkCallback.cpp
+index 35497e64..9ae84e10 100644
+--- a/silkTaroNativeLib/src/main/cpp/taro-native/wrapper/SilkCallback.cpp
++++ b/silkTaroNativeLib/src/main/cpp/taro-native/wrapper/SilkCallback.cpp
+@@ -493,7 +493,7 @@ void SilkCallback::postCommands(std::vector<Silk::Render::Command::Ptr> commands
+         return;
+     }
+ #ifdef DEBUG
+-    RenderCommandUtil::DumpCommands(commands);
++//    RenderCommandUtil::DumpCommands(commands);
+ #endif
+     
+     std::size_t commandSize = commands.size();
+@@ -536,6 +536,7 @@ bool SilkCallback::CheckHandleRefCommandOrNot(std::vector<Silk::Render::Command:
+ }
+ 
+ void SilkCallback::CreateOrRefreshUI(const std::vector<Silk::Render::Command::Ptr> &allCommands) {
++    OH_LOG_Print(LOG_APP, LOG_DEBUG, LOG_PRINT_DOMAIN, "", "SilkCallback::CreateOrRefreshUI ");
+     if (isReleased_) {
+         return;
+     }
+diff --git a/silkTaroNativeLib/src/main/cpp/taro-native/wrapper/TNCardContainer.cpp b/silkTaroNativeLib/src/main/cpp/taro-native/wrapper/TNCardContainer.cpp
+index b893b872..21e7c1e7 100644
+--- a/silkTaroNativeLib/src/main/cpp/taro-native/wrapper/TNCardContainer.cpp
++++ b/silkTaroNativeLib/src/main/cpp/taro-native/wrapper/TNCardContainer.cpp
+@@ -15,7 +15,7 @@
+ // for self-rendering
+ #include "MobileConfigUtil.h"
+ #include "render_tree_manager.h"
+-
++#include "cjmp_arkui/native_node.h"
+ namespace Silk {
+ 
+ std::atomic<int64_t> TNCardContainer::cardContainerIdGenerator_(1);
+@@ -244,11 +244,11 @@ void TNCardContainer::SetExtra() {
+     templateInstance_->setExtra(extraData_);
+ }
+ 
+-void TNCardContainer::PrepareToLoadDataForSelfRendering(ArkUI_NodeContentHandle nodeContentHandle) {
++void TNCardContainer::PrepareToLoadDataForSelfRendering(CJMP_ArkUI_NodeContentHandle nodeContentHandle) {
+     if (silkCallback_->renderTreeManager_ == nullptr) {
+         silkCallback_->renderTreeManager_ = std::make_shared<TN2CJMP::RenderTreeManager>();
+     }
+-    OH_ArkUI_NodeContent_AddNode(nodeContentHandle, silkCallback_->renderTreeManager_->GetCardRootContainer());
++    CJMP_ArkUI_NodeContent_AddNode(nodeContentHandle, silkCallback_->renderTreeManager_->GetCardRootContainer());
+     tnContext_->templateInfo_->isSelfRenderingEnabled = true;
+ #ifdef DEBUG
+     OH_LOG_Print(LOG_APP, LOG_DEBUG, LOG_PRINT_DOMAIN, "[TN&CJMP]",
+@@ -260,7 +260,7 @@ void TNCardContainer::PrepareToLoadDataForSelfRendering(ArkUI_NodeContentHandle
+ ArkUI_NodeHandle TNCardContainer::loadData(const std::string &data, const int64_t dataWrapId, ArkUI_NodeContentHandle nodeContentHandle) {
+     HI_TRACE_SYNC("[TN&CJMP]TNCardContainer::createTaroNativeArkUINode");
+     if (MobileConfigUtil::IsSelfRenderingEnabledForTemplate(tnContext_->templateInfo_->templateId)) {
+-        PrepareToLoadDataForSelfRendering(nodeContentHandle);  // for self-rendering
++        PrepareToLoadDataForSelfRendering((CJMP_ArkUI_NodeContentHandle)nodeContentHandle);  // for self-rendering
+     } else {
+         OH_ArkUI_NodeContent_AddNode(nodeContentHandle, silkCallback_->taroNativeComponent_->GetRoot());
+     }
+diff --git a/silkTaroNativeLib/src/main/cpp/taro-native/wrapper/TNCardContainer.h b/silkTaroNativeLib/src/main/cpp/taro-native/wrapper/TNCardContainer.h
+index 6749b059..9861eed5 100644
+--- a/silkTaroNativeLib/src/main/cpp/taro-native/wrapper/TNCardContainer.h
++++ b/silkTaroNativeLib/src/main/cpp/taro-native/wrapper/TNCardContainer.h
+@@ -75,7 +75,7 @@ private:
+     void InitJSMethodCallback();
+     void postUniqueTask(const std::string &data, nlohmann::json &env);
+     /******** for self-rendering start ********/
+-    void PrepareToLoadDataForSelfRendering(ArkUI_NodeContentHandle nodeContentHandle);
++    void PrepareToLoadDataForSelfRendering(CJMP_ArkUI_NodeContentHandle nodeContentHandle);
+     void SetSizeForSelfRendering(double width, double height);
+     /********* for self-rendering end *********/
+     static std::atomic<int64_t> cardContainerIdGenerator_;
