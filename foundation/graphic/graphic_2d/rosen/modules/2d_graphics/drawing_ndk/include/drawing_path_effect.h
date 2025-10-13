@@ -13,8 +13,8 @@
  * limitations under the License.
  */
 
-#ifndef C_INCLUDE_DRAWING_PATH_EFFECT_H
-#define C_INCLUDE_DRAWING_PATH_EFFECT_H
+#ifndef CJMP_C_INCLUDE_DRAWING_PATH_EFFECT_H
+#define CJMP_C_INCLUDE_DRAWING_PATH_EFFECT_H
 
 /**
  * @addtogroup Drawing
@@ -44,27 +44,27 @@ extern "C" {
 #endif
 
 /**
- * @brief Creates an <b>OH_Drawing_PathEffect</b> object.
+ * @brief Creates an <b>CJMP_Drawing_PathEffect</b> object.
  *
  * @syscap SystemCapability.Graphic.Graphic2D.NativeDrawing
  * @param intervals Indicates a array which contain an even number of entries.
  * @param count Indicates the number of elements of the intervals array.
  * @param phase Indicates the offset into intervals array.
- * @return Returns the pointer to the <b>OH_Drawing_PathEffect</b> object created.
+ * @return Returns the pointer to the <b>CJMP_Drawing_PathEffect</b> object created.
  * @since 12
  * @version 1.0
  */
-OH_Drawing_PathEffect* OH_Drawing_CreateDashPathEffect(float* intervals, int count, float phase);
+CJMP_Drawing_PathEffect* CJMP_Drawing_CreateDashPathEffect(float* intervals, int count, float phase);
 
 /**
- * @brief Destroys an <b>OH_Drawing_PathEffect</b> object and reclaims the memory occupied by the object.
+ * @brief Destroys an <b>CJMP_Drawing_PathEffect</b> object and reclaims the memory occupied by the object.
  *
  * @syscap SystemCapability.Graphic.Graphic2D.NativeDrawing
- * @param OH_Drawing_PathEffect Indicates the pointer to an <b>OH_Drawing_PathEffect</b> object.
+ * @param CJMP_Drawing_PathEffect Indicates the pointer to an <b>CJMP_Drawing_PathEffect</b> object.
  * @since 12
  * @version 1.0
  */
-void OH_Drawing_PathEffectDestroy(OH_Drawing_PathEffect*);
+void CJMP_Drawing_PathEffectDestroy(CJMP_Drawing_PathEffect*);
 
 #ifdef __cplusplus
 }

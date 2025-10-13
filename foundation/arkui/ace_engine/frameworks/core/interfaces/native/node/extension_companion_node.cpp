@@ -48,19 +48,19 @@ ArkUIEventCallbackArg ExtensionCompanionNode::Arg(ArkUI_Float32 f32)
     return result;
 }
 
-ArkUIEventCallbackArg ExtensionCompanionNode::Arg(ArkUI_Int32 i32)
+ArkUIEventCallbackArg ExtensionCompanionNode::Arg(CJMP_ArkUI_Int32 i32)
 {
     ArkUIEventCallbackArg result;
     result.i32 = i32;
     return result;
 }
 
-ArkUI_Int32 ExtensionCompanionNode::GetPeerId() const
+CJMP_ArkUI_Int32 ExtensionCompanionNode::GetPeerId() const
 {
     return peerId_;
 }
 
-ArkUI_Int32 ExtensionCompanionNode::GetCallbackId() const
+CJMP_ArkUI_Int32 ExtensionCompanionNode::GetCallbackId() const
 {
     return customCallbackId_;
 }
@@ -71,7 +71,7 @@ void ExtensionCompanionNode::SetCallbackId(ArkUIVMContext context, int id)
     customCallbackId_ = id;
 }
 
-void ExtensionCompanionNode::SetExtraParam(ArkUI_Int32 type, void* extraParam)
+void ExtensionCompanionNode::SetExtraParam(CJMP_ArkUI_Int32 type, void* extraParam)
 {
     for (const auto& flag : NODE_FLAGS) {
         if (static_cast<uint32_t>(type) & flag) {
@@ -85,7 +85,7 @@ void ExtensionCompanionNode::SetExtraParam(ArkUI_Int32 type, void* extraParam)
     }
 }
 
-ArkUI_Int64 ExtensionCompanionNode::GetExtraParam(ArkUI_Int32 type)
+ArkUI_Int64 ExtensionCompanionNode::GetExtraParam(CJMP_ArkUI_Int32 type)
 {
     auto it = extraParamMap_.find(type);
     if (it != extraParamMap_.end()) {
@@ -94,7 +94,7 @@ ArkUI_Int64 ExtensionCompanionNode::GetExtraParam(ArkUI_Int32 type)
     return reinterpret_cast<ArkUI_Int64>(nullptr);
 }
 
-void ExtensionCompanionNode::EraseExtraParam(ArkUI_Int32 type)
+void ExtensionCompanionNode::EraseExtraParam(CJMP_ArkUI_Int32 type)
 {
     for (const auto& flag : NODE_FLAGS) {
         if (static_cast<uint32_t>(type) & flag) {
@@ -110,9 +110,9 @@ void ExtensionCompanionNode::OnMeasure(const ExtensionLayoutConstraint& layoutCo
 {
     if (flags_ & ArkUIAPINodeFlags::CUSTOM_MEASURE) {
         // call extension logic to manager side.
-        ArkUICustomNodeEvent event;
+        CJMP_ArkUICustomNodeEvent event;
         event.kind = ArkUIAPINodeFlags::CUSTOM_MEASURE;
-        event.extraParam = GetExtraParam(static_cast<ArkUI_Int32>(ArkUIAPINodeFlags::CUSTOM_MEASURE));
+        event.extraParam = GetExtraParam(static_cast<CJMP_ArkUI_Int32>(ArkUIAPINodeFlags::CUSTOM_MEASURE));
         event.data[NUM_0] = layoutConstraint.minWidth;
         event.data[NUM_1] = layoutConstraint.minHeight;
         event.data[NUM_2] = layoutConstraint.maxWidth;
@@ -129,9 +129,9 @@ void ExtensionCompanionNode::OnMeasure(const ExtensionLayoutConstraint& layoutCo
 void ExtensionCompanionNode::OnLayout(int32_t width, int32_t height, int32_t positionX, int32_t positionY)
 {
     if (flags_ & ArkUIAPINodeFlags::CUSTOM_LAYOUT) {
-        ArkUICustomNodeEvent event;
+        CJMP_ArkUICustomNodeEvent event;
         event.kind = ArkUIAPINodeFlags::CUSTOM_LAYOUT;
-        event.extraParam = GetExtraParam(static_cast<ArkUI_Int32>(ArkUIAPINodeFlags::CUSTOM_LAYOUT));
+        event.extraParam = GetExtraParam(static_cast<CJMP_ArkUI_Int32>(ArkUIAPINodeFlags::CUSTOM_LAYOUT));
         event.data[NUM_0] = positionX;
         event.data[NUM_1] = positionY;
         event.data[NUM_2] = width;
@@ -147,11 +147,11 @@ void ExtensionCompanionNode::OnDraw(DrawingContext& context)
     if (flags_ & ArkUIAPINodeFlags::CUSTOM_DRAW) {
         // call extension logic to manager side.
         auto canvas = reinterpret_cast<uintptr_t>(&context.canvas);
-        ArkUICustomNodeEvent event;
+        CJMP_ArkUICustomNodeEvent event;
         event.kind = ArkUIAPINodeFlags::CUSTOM_DRAW;
-        event.extraParam = GetExtraParam(static_cast<ArkUI_Int32>(ArkUIAPINodeFlags::CUSTOM_DRAW));
-        event.data[NUM_0] = (ArkUI_Int32)(canvas & 0xffffffff);
-        event.data[NUM_1] = (ArkUI_Int32)((static_cast<uint64_t>(canvas) >> NUM_32) & 0xffffffff);
+        event.extraParam = GetExtraParam(static_cast<CJMP_ArkUI_Int32>(ArkUIAPINodeFlags::CUSTOM_DRAW));
+        event.data[NUM_0] = (CJMP_ArkUI_Int32)(canvas & 0xffffffff);
+        event.data[NUM_1] = (CJMP_ArkUI_Int32)((static_cast<uint64_t>(canvas) >> NUM_32) & 0xffffffff);
         event.data[NUM_2] = context.width;
         event.data[NUM_3] = context.height;
         event.canvas = reinterpret_cast<intptr_t>(&context.canvas);
@@ -166,11 +166,11 @@ void ExtensionCompanionNode::OnForegroundDraw(DrawingContext& context)
     if (flags_ & ArkUIAPINodeFlags::CUSTOM_FOREGROUND_DRAW) {
         // call extension logic to manager side.
         auto canvas = reinterpret_cast<uintptr_t>(&context.canvas);
-        ArkUICustomNodeEvent event;
+        CJMP_ArkUICustomNodeEvent event;
         event.kind = ArkUIAPINodeFlags::CUSTOM_FOREGROUND_DRAW;
-        event.extraParam = GetExtraParam(static_cast<ArkUI_Int32>(ArkUIAPINodeFlags::CUSTOM_FOREGROUND_DRAW));
-        event.data[NUM_0] = (ArkUI_Int32)(canvas & 0xffffffff);
-        event.data[NUM_1] = (ArkUI_Int32)((static_cast<uint64_t>(canvas) >> NUM_32) & 0xffffffff);
+        event.extraParam = GetExtraParam(static_cast<CJMP_ArkUI_Int32>(ArkUIAPINodeFlags::CUSTOM_FOREGROUND_DRAW));
+        event.data[NUM_0] = (CJMP_ArkUI_Int32)(canvas & 0xffffffff);
+        event.data[NUM_1] = (CJMP_ArkUI_Int32)((static_cast<uint64_t>(canvas) >> NUM_32) & 0xffffffff);
         event.data[NUM_2] = context.width;
         event.data[NUM_3] = context.height;
         event.canvas = reinterpret_cast<intptr_t>(&context.canvas);
@@ -185,11 +185,11 @@ void ExtensionCompanionNode::OnOverlayDraw(DrawingContext& context)
     if (flags_ & ArkUIAPINodeFlags::CUSTOM_OVERLAY_DRAW) {
         // call extension logic to manager side.
         auto canvas = reinterpret_cast<uintptr_t>(&context.canvas);
-        ArkUICustomNodeEvent event;
+        CJMP_ArkUICustomNodeEvent event;
         event.kind = ArkUIAPINodeFlags::CUSTOM_OVERLAY_DRAW;
-        event.extraParam = GetExtraParam(static_cast<ArkUI_Int32>(ArkUIAPINodeFlags::CUSTOM_OVERLAY_DRAW));
-        event.data[NUM_0] = (ArkUI_Int32)(canvas & 0xffffffff);
-        event.data[NUM_1] = (ArkUI_Int32)((static_cast<uint64_t>(canvas) >> NUM_32) & 0xffffffff);
+        event.extraParam = GetExtraParam(static_cast<CJMP_ArkUI_Int32>(ArkUIAPINodeFlags::CUSTOM_OVERLAY_DRAW));
+        event.data[NUM_0] = (CJMP_ArkUI_Int32)(canvas & 0xffffffff);
+        event.data[NUM_1] = (CJMP_ArkUI_Int32)((static_cast<uint64_t>(canvas) >> NUM_32) & 0xffffffff);
         event.data[NUM_2] = context.width;
         event.data[NUM_3] = context.height;
         event.canvas = reinterpret_cast<intptr_t>(&context.canvas);

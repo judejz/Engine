@@ -229,7 +229,7 @@ public:
     void SetRestoreId(int32_t restoreId) override;
     void SetDebugLine(const std::string& line) override;
     void SetHoverEffect(HoverEffectType hoverEffect) override;
-    void SetHitTestMode(NG::HitTestMode hitTestMode) override;
+    void SetHitTestMode(NG::CJMP_HitTestMode hitTestMode) override;
     void SetOnTouchTestFunc(NG::OnChildTouchTestFunc&& onChildTouchTest) override {};
     void SetKeyboardShortcut(const std::string& value, const std::vector<ModifierKey>& keys,
         std::function<void()>&& onKeyboardShortcutAction) override {};

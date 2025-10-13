@@ -34,7 +34,7 @@ constexpr int NUM_6 = 6;
 constexpr int NUM_7 = 7;
 constexpr int NUM_8 = 8;
 constexpr int32_t DEFAULT_ALIGNMENT_INDEX = 4;
-void SetAlignContent(ArkUINodeHandle node, ArkUI_Int32 align)
+void SetAlignContent(CJMP_ArkUINodeHandle node, CJMP_ArkUI_Int32 align)
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_VOID(frameNode);
@@ -73,7 +73,7 @@ void SetAlignContent(ArkUINodeHandle node, ArkUI_Int32 align)
     StackModelNG::SetAlignment(frameNode, alignment);
 }
 
-void ResetAlignContent(ArkUINodeHandle node)
+void ResetAlignContent(CJMP_ArkUINodeHandle node)
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_VOID(frameNode);
@@ -100,7 +100,7 @@ int32_t findAlignmentIndex(Alignment& alignment)
     return iterator - alignMents.begin();
 }
 
-int32_t GetAlignContent(ArkUINodeHandle node)
+int32_t GetAlignContent(CJMP_ArkUINodeHandle node)
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_RETURN(frameNode, DEFAULT_ALIGNMENT_INDEX);

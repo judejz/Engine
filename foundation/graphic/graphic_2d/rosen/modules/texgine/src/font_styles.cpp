@@ -23,7 +23,7 @@ namespace OHOS {
 namespace Rosen {
 namespace TextEngine {
 #define MULTIPLE 100
-#define DIFFERENCE 1
+#define CJMP_DIFFERENCE 1
 
 namespace {
 FontStyles::Slant ToSlant(const FontStyle style)
@@ -57,7 +57,7 @@ FontStyles::FontStyles(FontWeight weight, FontStyle style)
     }
 
     slant_ = ToSlant(style);
-    weight_ = static_cast<Weight>(static_cast<int>(weight) + DIFFERENCE);
+    weight_ = static_cast<Weight>(static_cast<int>(weight) + CJMP_DIFFERENCE);
 }
 
 FontStyles::FontStyles(FontStyles::Weight weight, FontStyles::Width width, FontStyles::Slant slant)
@@ -85,7 +85,7 @@ FontStyles::FontStyles(FontStyles::Weight weight, FontStyles::Width width, FontS
 TexgineFontStyle FontStyles::ToTexgineFontStyle() const
 {
     return TexgineFontStyle(
-        static_cast<int>(weight_) * MULTIPLE, static_cast<int>(width_) + DIFFERENCE, ToTexgineSlant(slant_));
+        static_cast<int>(weight_) * MULTIPLE, static_cast<int>(width_) + CJMP_DIFFERENCE, ToTexgineSlant(slant_));
 }
 
 int FontStyles::GetWeight() const

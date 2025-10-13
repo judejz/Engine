@@ -13,8 +13,8 @@
  * limitations under the License.
  */
 
-#ifndef ARKUI_NATIVE_NODE_EVENT_CONVERTER_H
-#define ARKUI_NATIVE_NODE_EVENT_CONVERTER_H
+#ifndef CJMP_ARKUI_NATIVE_NODE_EVENT_CONVERTER_H
+#define CJMP_ARKUI_NATIVE_NODE_EVENT_CONVERTER_H
 
 #include "native_compatible.h"
 #include "native_node.h"
@@ -22,17 +22,17 @@
 
 #include "core/interfaces/arkoala/arkoala_api.h"
 
-struct ArkUI_NodeEvent {
+struct CJMP_ArkUI_NodeEvent {
     int32_t category;
     int32_t kind;
     int32_t targetId;
-    ArkUI_NodeHandle node;
+    CJMP_ArkUI_NodeHandle node;
     void* userData;
     void* origin;
     int32_t eventId;
 };
 
-enum NodeEventCategory {
+enum CJMP_NodeEventCategory {
     NODE_EVENT_CATEGORY_UNKOWN = -1,
     NODE_EVENT_CATEGORY_INPUT_EVENT,
     NODE_EVENT_CATEGORY_COMPONENT_EVENT,
@@ -42,22 +42,22 @@ enum NodeEventCategory {
 
 namespace OHOS::Ace::NodeModel {
 // for error info, use int instead of ArkUINodeEventType
-ArkUI_Int32 ConvertOriginEventType(ArkUI_NodeEventType type, int32_t nodeType);
-ArkUI_Int32 ConvertToNodeEventType(ArkUIEventSubKind type);
-bool IsStringEvent(ArkUI_Int32 type);
-bool IsTouchEvent(ArkUI_Int32 type);
+CJMP_ArkUI_Int32 ConvertOriginEventType(CJMP_ArkUI_NodeEventType type, int32_t nodeType);
+CJMP_ArkUI_Int32 ConvertToNodeEventType(CJMP_ArkUIEventSubKind type);
+bool IsStringEvent(CJMP_ArkUI_Int32 type);
+bool IsTouchEvent(CJMP_ArkUI_Int32 type);
 
-bool ConvertEvent(ArkUINodeEvent* origin, ArkUI_NodeEvent* event);
+bool ConvertEvent(CJMP_ArkUINodeEvent* origin, CJMP_ArkUI_NodeEvent* event);
 
-void HandleInnerEvent(ArkUINodeEvent* innerEvent);
+void HandleInnerEvent(CJMP_ArkUINodeEvent* innerEvent);
 int32_t ConvertToCTouchActionType(int32_t originActionType);
 int32_t ConvertToCInputEventToolType(int32_t originSourceType);
 
-bool ConvertEvent(ArkUINodeEvent* origin, ArkUI_CompatibleNodeEvent* event);
-bool ConvertEventResult(ArkUI_CompatibleNodeEvent* event, ArkUINodeEvent* origin);
+bool ConvertEvent(CJMP_ArkUINodeEvent* origin, CJMP_ArkUI_CompatibleNodeEvent* event);
+bool ConvertEventResult(CJMP_ArkUI_CompatibleNodeEvent* event, CJMP_ArkUINodeEvent* origin);
 
 int32_t ConvertToCMouseActionType(int32_t originActionType);
 int32_t ConvertToCMouseEventButtonType(int32_t originButtonType);
 
 };     // namespace OHOS::Ace::NodeModel
-#endif // ARKUI_NATIVE_NODE_EVENT_CONVERTER_H
+#endif // CJMP_ARKUI_NATIVE_NODE_EVENT_CONVERTER_H

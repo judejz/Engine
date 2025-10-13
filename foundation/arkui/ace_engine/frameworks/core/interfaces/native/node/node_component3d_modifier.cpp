@@ -25,7 +25,7 @@
 
 namespace OHOS::Ace::NG {
 namespace {
-void SetShaderInputBuffer(ArkUINodeHandle node, ArkUI_Float32* buffer, ArkUI_Int32 size)
+void SetShaderInputBuffer(CJMP_ArkUINodeHandle node, ArkUI_Float32* buffer, CJMP_ArkUI_Int32 size)
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_VOID(frameNode);
@@ -44,7 +44,7 @@ void SetShaderInputBuffer(ArkUINodeHandle node, ArkUI_Float32* buffer, ArkUI_Int
     ModelViewNG::AddShaderInputBuffer(frameNode, bufferArray);
 }
 
-void ResetShaderInputBuffer(ArkUINodeHandle node)
+void ResetShaderInputBuffer(CJMP_ArkUINodeHandle node)
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_VOID(frameNode);

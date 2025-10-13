@@ -30,28 +30,28 @@ const std::string DEFAULT_FONT_WEIGHT = "normal";
 const std::string DEFAULT_FONT_FAMILY = "HarmonyOS Sans";
 const Ace::FontStyle DEFAULT_FONT_STYLE = Ace::FontStyle::NORMAL;
 const std::vector<OHOS::Ace::FontStyle> FONT_STYLES = { OHOS::Ace::FontStyle::NORMAL, OHOS::Ace::FontStyle::ITALIC };
-void SetMenuItemSelected(ArkUINodeHandle node, ArkUI_Bool value)
+void SetMenuItemSelected(CJMP_ArkUINodeHandle node, ArkUI_Bool value)
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_VOID(frameNode);
     MenuItemModelNG::SetSelected(frameNode, value);
 }
 
-void ResetMenuItemSelected(ArkUINodeHandle node)
+void ResetMenuItemSelected(CJMP_ArkUINodeHandle node)
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_VOID(frameNode);
     MenuItemModelNG::SetSelected(frameNode, false);
 }
 
-void SetLabelFontColor(ArkUINodeHandle node, const uint32_t color)
+void SetLabelFontColor(CJMP_ArkUINodeHandle node, const uint32_t color)
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_VOID(frameNode);
     MenuItemModelNG::SetLabelFontColor(frameNode, Color(color));
 }
 
-void ResetLabelFontColor(ArkUINodeHandle node)
+void ResetLabelFontColor(CJMP_ArkUINodeHandle node)
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_VOID(frameNode);
@@ -59,14 +59,14 @@ void ResetLabelFontColor(ArkUINodeHandle node)
     MenuItemModelNG::SetLabelFontColor(frameNode, color);
 }
 
-void SetContentFontColor(ArkUINodeHandle node, const uint32_t color)
+void SetContentFontColor(CJMP_ArkUINodeHandle node, const uint32_t color)
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_VOID(frameNode);
     MenuItemModelNG::SetFontColor(frameNode, Color(color));
 }
 
-void ResetContentFontColor(ArkUINodeHandle node)
+void ResetContentFontColor(CJMP_ArkUINodeHandle node)
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_VOID(frameNode);
@@ -74,7 +74,7 @@ void ResetContentFontColor(ArkUINodeHandle node)
     MenuItemModelNG::SetFontColor(frameNode, color);
 }
 
-void SetLabelFont(ArkUINodeHandle node, const char* fontInfo, int32_t styleVal)
+void SetLabelFont(CJMP_ArkUINodeHandle node, const char* fontInfo, int32_t styleVal)
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_VOID(frameNode);
@@ -110,7 +110,7 @@ void SetLabelFont(ArkUINodeHandle node, const char* fontInfo, int32_t styleVal)
     }
 }
 
-void ResetLabelFont(ArkUINodeHandle node)
+void ResetLabelFont(CJMP_ArkUINodeHandle node)
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_VOID(frameNode);
@@ -122,7 +122,7 @@ void ResetLabelFont(ArkUINodeHandle node)
     MenuItemModelNG::SetLabelFontStyle(frameNode, DEFAULT_FONT_STYLE);
 }
 
-void SetContentFont(ArkUINodeHandle node, const char* fontInfo, int32_t styleVal)
+void SetContentFont(CJMP_ArkUINodeHandle node, const char* fontInfo, int32_t styleVal)
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_VOID(frameNode);
@@ -159,7 +159,7 @@ void SetContentFont(ArkUINodeHandle node, const char* fontInfo, int32_t styleVal
     }
 }
 
-void ResetContentFont(ArkUINodeHandle node)
+void ResetContentFont(CJMP_ArkUINodeHandle node)
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_VOID(frameNode);
@@ -171,21 +171,21 @@ void ResetContentFont(ArkUINodeHandle node)
     MenuItemModelNG::SetFontStyle(frameNode, DEFAULT_FONT_STYLE);
 }
 
-void SetSelectIcon(ArkUINodeHandle node, ArkUI_Bool showIcon)
+void SetSelectIcon(CJMP_ArkUINodeHandle node, ArkUI_Bool showIcon)
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_VOID(frameNode);
     MenuItemModelNG::SetSelectIcon(frameNode, showIcon);
 }
 
-void ResetSelectIcon(ArkUINodeHandle node)
+void ResetSelectIcon(CJMP_ArkUINodeHandle node)
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_VOID(frameNode);
     MenuItemModelNG::SetSelectIcon(frameNode, false);
 }
 
-void SetSelectIconSrc(ArkUINodeHandle node, const char* iconSrc)
+void SetSelectIconSrc(CJMP_ArkUINodeHandle node, const char* iconSrc)
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_VOID(frameNode);
@@ -196,7 +196,7 @@ void SetSelectIconSrc(ArkUINodeHandle node, const char* iconSrc)
     MenuItemModelNG::SetSelectIconSrc(frameNode, iconPathStr);
 }
 
-void ResetSelectIconSrc(ArkUINodeHandle node)
+void ResetSelectIconSrc(CJMP_ArkUINodeHandle node)
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_VOID(frameNode);
@@ -204,7 +204,7 @@ void ResetSelectIconSrc(ArkUINodeHandle node)
     MenuItemModelNG::SetSelectIconSrc(frameNode, iconPathStr);
 }
 
-void SetSelectIconSymbol(ArkUINodeHandle node, void* symbolFunction)
+void SetSelectIconSymbol(CJMP_ArkUINodeHandle node, void* symbolFunction)
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_VOID(frameNode);
@@ -216,7 +216,7 @@ void SetSelectIconSymbol(ArkUINodeHandle node, void* symbolFunction)
     }
 }
 
-void ResetSelectIconSymbol(ArkUINodeHandle node)
+void ResetSelectIconSymbol(CJMP_ArkUINodeHandle node)
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_VOID(frameNode);

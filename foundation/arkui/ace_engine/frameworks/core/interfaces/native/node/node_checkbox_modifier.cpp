@@ -28,28 +28,28 @@ const uint32_t ERROR_UINT_CODE = -1;
 const float ERROR_FLOAT_CODE = -1.0f;
 const int32_t ERROR_INT_CODE = -1;
 
-void SetSelect(ArkUINodeHandle node, ArkUI_Bool isSelected)
+void SetSelect(CJMP_ArkUINodeHandle node, ArkUI_Bool isSelected)
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_VOID(frameNode);
     CheckBoxModelNG::SetSelect(frameNode, static_cast<bool>(isSelected));
 }
 
-void SetSelectedColor(ArkUINodeHandle node, ArkUI_Uint32 color)
+void SetSelectedColor(CJMP_ArkUINodeHandle node, ArkUI_Uint32 color)
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_VOID(frameNode);
     CheckBoxModelNG::SetSelectedColor(frameNode, Color(color));
 }
 
-void SetUnSelectedColor(ArkUINodeHandle node, ArkUI_Uint32 color)
+void SetUnSelectedColor(CJMP_ArkUINodeHandle node, ArkUI_Uint32 color)
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_VOID(frameNode);
     CheckBoxModelNG::SetUnSelectedColor(frameNode, Color(color));
 }
 
-void SetCheckboxWidth(ArkUINodeHandle node, float value, int unit)
+void SetCheckboxWidth(CJMP_ArkUINodeHandle node, float value, int unit)
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_VOID(frameNode);
@@ -57,7 +57,7 @@ void SetCheckboxWidth(ArkUINodeHandle node, float value, int unit)
     CheckBoxModelNG::SetWidth(frameNode, width);
 }
 
-void SetCheckboxHeight(ArkUINodeHandle node, float value, int unit)
+void SetCheckboxHeight(CJMP_ArkUINodeHandle node, float value, int unit)
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_VOID(frameNode);
@@ -65,7 +65,7 @@ void SetCheckboxHeight(ArkUINodeHandle node, float value, int unit)
     CheckBoxModelNG::SetHeight(frameNode, height);
 }
 
-void SetMark(ArkUINodeHandle node, uint32_t color, float sizeValue, int sizeUnit, float widthValue, int widthUnit)
+void SetMark(CJMP_ArkUINodeHandle node, uint32_t color, float sizeValue, int sizeUnit, float widthValue, int widthUnit)
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_VOID(frameNode);
@@ -78,7 +78,7 @@ void SetMark(ArkUINodeHandle node, uint32_t color, float sizeValue, int sizeUnit
     CheckBoxModelNG::SetCheckMarkWidth(frameNode, width);
 }
 
-void SetCheckboxPadding(ArkUINodeHandle node, const float* values, const int* units, uint32_t length)
+void SetCheckboxPadding(CJMP_ArkUINodeHandle node, const float* values, const int* units, uint32_t length)
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_VOID(frameNode);
@@ -102,7 +102,7 @@ void SetCheckboxPadding(ArkUINodeHandle node, const float* values, const int* un
     CheckBoxModelNG::SetPadding(frameNode, padding);
 }
 
-void SetCheckboxResponseRegion(ArkUINodeHandle node, const float* values, const int32_t* units, uint32_t length)
+void SetCheckboxResponseRegion(CJMP_ArkUINodeHandle node, const float* values, const int32_t* units, uint32_t length)
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_VOID(frameNode);
@@ -124,7 +124,7 @@ void SetCheckboxResponseRegion(ArkUINodeHandle node, const float* values, const 
     CheckBoxModelNG::SetResponseRegion(frameNode, region);
 }
 
-void ResetCheckboxPadding(ArkUINodeHandle node)
+void ResetCheckboxPadding(CJMP_ArkUINodeHandle node)
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_VOID(frameNode);
@@ -137,16 +137,16 @@ void ResetCheckboxPadding(ArkUINodeHandle node)
     CheckBoxModelNG::SetPadding(frameNode, padding);
 }
 
-void ResetCheckboxResponseRegion(ArkUINodeHandle node) {}
+void ResetCheckboxResponseRegion(CJMP_ArkUINodeHandle node) {}
 
-void ResetSelect(ArkUINodeHandle node)
+void ResetSelect(CJMP_ArkUINodeHandle node)
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_VOID(frameNode);
     CheckBoxModelNG::SetSelect(frameNode, false);
 }
 
-void ResetSelectedColor(ArkUINodeHandle node)
+void ResetSelectedColor(CJMP_ArkUINodeHandle node)
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_VOID(frameNode);
@@ -157,7 +157,7 @@ void ResetSelectedColor(ArkUINodeHandle node)
     CheckBoxModelNG::SetSelectedColor(frameNode, checkBoxTheme->GetActiveColor());
 }
 
-void ResetUnSelectedColor(ArkUINodeHandle node)
+void ResetUnSelectedColor(CJMP_ArkUINodeHandle node)
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_VOID(frameNode);
@@ -167,7 +167,7 @@ void ResetUnSelectedColor(ArkUINodeHandle node)
     CheckBoxModelNG::SetUnSelectedColor(frameNode, checkBoxTheme->GetInactiveColor());
 }
 
-void ResetCheckboxWidth(ArkUINodeHandle node)
+void ResetCheckboxWidth(CJMP_ArkUINodeHandle node)
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_VOID(frameNode);
@@ -181,7 +181,7 @@ void ResetCheckboxWidth(ArkUINodeHandle node)
     CheckBoxModelNG::SetWidth(frameNode, width);
 }
 
-void ResetCheckboxHeight(ArkUINodeHandle node)
+void ResetCheckboxHeight(CJMP_ArkUINodeHandle node)
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_VOID(frameNode);
@@ -196,7 +196,7 @@ void ResetCheckboxHeight(ArkUINodeHandle node)
     CheckBoxModelNG::SetHeight(frameNode, height);
 }
 
-void ResetMark(ArkUINodeHandle node)
+void ResetMark(CJMP_ArkUINodeHandle node)
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_VOID(frameNode);
@@ -209,67 +209,67 @@ void ResetMark(ArkUINodeHandle node)
     CheckBoxModelNG::SetCheckMarkWidth(frameNode, checkBoxTheme->GetCheckStroke());
 }
 
-void SetCheckboxShape(ArkUINodeHandle node, ArkUI_Int32 value)
+void SetCheckboxShape(CJMP_ArkUINodeHandle node, CJMP_ArkUI_Int32 value)
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_VOID(frameNode);
     CheckBoxModelNG::SetCheckboxStyle(frameNode, static_cast<CheckBoxStyle>(value));
 }
 
-void ResetCheckboxShape(ArkUINodeHandle node)
+void ResetCheckboxShape(CJMP_ArkUINodeHandle node)
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_VOID(frameNode);
     CheckBoxModelNG::SetCheckboxStyle(frameNode, CheckBoxStyle::CIRCULAR_STYLE);
 }
 
-ArkUI_Bool GetSelect(ArkUINodeHandle node)
+ArkUI_Bool GetSelect(CJMP_ArkUINodeHandle node)
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_RETURN(frameNode, ERROR_INT_CODE);
     return static_cast<ArkUI_Bool>(CheckBoxModelNG::GetSelect(frameNode));
 }
 
-ArkUI_Uint32 GetSelectedColor(ArkUINodeHandle node)
+ArkUI_Uint32 GetSelectedColor(CJMP_ArkUINodeHandle node)
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_RETURN(frameNode, ERROR_UINT_CODE);
     return CheckBoxModelNG::GetSelectedColor(frameNode).GetValue();
 }
 
-ArkUI_Uint32 GetUnSelectedColor(ArkUINodeHandle node)
+ArkUI_Uint32 GetUnSelectedColor(CJMP_ArkUINodeHandle node)
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_RETURN(frameNode, ERROR_UINT_CODE);
     return CheckBoxModelNG::GetUnSelectedColor(frameNode).GetValue();
 }
 
-ArkUI_Uint32 GetCheckMarkColor(ArkUINodeHandle node)
+ArkUI_Uint32 GetCheckMarkColor(CJMP_ArkUINodeHandle node)
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_RETURN(frameNode, ERROR_UINT_CODE);
     return CheckBoxModelNG::GetCheckMarkColor(frameNode).GetValue();
 }
 
-ArkUI_Float64 GetCheckMarkSize(ArkUINodeHandle node)
+ArkUI_Float64 GetCheckMarkSize(CJMP_ArkUINodeHandle node)
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_RETURN(frameNode, ERROR_FLOAT_CODE);
     return CheckBoxModelNG::GetCheckMarkSize(frameNode).Value();
 }
 
-ArkUI_Float64 GetCheckMarkWidth(ArkUINodeHandle node)
+ArkUI_Float64 GetCheckMarkWidth(CJMP_ArkUINodeHandle node)
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_RETURN(frameNode, ERROR_FLOAT_CODE);
     return CheckBoxModelNG::GetCheckMarkWidth(frameNode).Value();
 }
 
-ArkUI_Int32 GetCheckboxShape(ArkUINodeHandle node)
+CJMP_ArkUI_Int32 GetCheckboxShape(CJMP_ArkUINodeHandle node)
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_RETURN(frameNode, ERROR_INT_CODE);
-    return static_cast<ArkUI_Int32>(CheckBoxModelNG::GetCheckboxStyle(frameNode));
+    return static_cast<CJMP_ArkUI_Int32>(CheckBoxModelNG::GetCheckboxStyle(frameNode));
 }
 
 namespace NodeModifier {
@@ -315,12 +315,12 @@ const CJUICheckboxModifier* GetCJUICheckboxModifier()
     return &modifier;
 }
 
-void SetCheckboxChange(ArkUINodeHandle node, void* extraParam)
+void SetCheckboxChange(CJMP_ArkUINodeHandle node, void* extraParam)
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_VOID(frameNode);
     auto onEvent = [node, extraParam](const bool value) {
-        ArkUINodeEvent event;
+        CJMP_ArkUINodeEvent event;
         event.kind = COMPONENT_ASYNC_EVENT;
         event.extraParam = reinterpret_cast<intptr_t>(extraParam);
         event.componentAsyncEvent.subKind = ON_CHECKBOX_CHANGE;

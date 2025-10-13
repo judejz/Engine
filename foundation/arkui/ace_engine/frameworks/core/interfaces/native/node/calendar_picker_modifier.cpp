@@ -28,7 +28,7 @@ constexpr int NUM_0 = 0;
 constexpr int NUM_1 = 1;
 constexpr int NUM_2 = 2;
 } // namespace
-void SetHintRadius(ArkUINodeHandle node, float radius, int32_t unit)
+void SetHintRadius(CJMP_ArkUINodeHandle node, float radius, int32_t unit)
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_VOID(frameNode);
@@ -36,21 +36,21 @@ void SetHintRadius(ArkUINodeHandle node, float radius, int32_t unit)
     CalendarPickerModelNG::SetHintRadiusWithNode(frameNode, radiusDimension);
 }
 
-float GetHintRadius(ArkUINodeHandle node)
+float GetHintRadius(CJMP_ArkUINodeHandle node)
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_RETURN(frameNode, 0.0f);
     return CalendarPickerModelNG::GetHintRadius(frameNode).Value();
 }
 
-void SetSelectedDate(ArkUINodeHandle node, uint32_t year, uint32_t month, uint32_t day)
+void SetSelectedDate(CJMP_ArkUINodeHandle node, uint32_t year, uint32_t month, uint32_t day)
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_VOID(frameNode);
     CalendarPickerModelNG::SetSelectDateWithNode(frameNode, year, month, day);
 }
 
-ArkUISelectedDateType GetSelectedDate(ArkUINodeHandle node)
+ArkUISelectedDateType GetSelectedDate(CJMP_ArkUINodeHandle node)
 {
     ArkUISelectedDateType selectedDate = { 0, 0, 0 };
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
@@ -62,7 +62,7 @@ ArkUISelectedDateType GetSelectedDate(ArkUINodeHandle node)
     return selectedDate;
 }
 
-void ResetSelectedDate(ArkUINodeHandle node)
+void ResetSelectedDate(CJMP_ArkUINodeHandle node)
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_VOID(frameNode);
@@ -72,7 +72,7 @@ void ResetSelectedDate(ArkUINodeHandle node)
 }
 
 void SetTextStyleWithWeightEnum(
-    ArkUINodeHandle node, uint32_t color, float fontSize, int32_t fontSizeUnit, int32_t fontWeight)
+    CJMP_ArkUINodeHandle node, uint32_t color, float fontSize, int32_t fontSizeUnit, int32_t fontWeight)
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_VOID(frameNode);
@@ -84,7 +84,7 @@ void SetTextStyleWithWeightEnum(
     CalendarPickerModelNG::SetTextStyle(frameNode, textStyle);
 }
 
-void SetTextStyle(ArkUINodeHandle node, uint32_t color, const char* fontSize, const char* fontweight)
+void SetTextStyle(CJMP_ArkUINodeHandle node, uint32_t color, const char* fontSize, const char* fontweight)
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_VOID(frameNode);
@@ -101,7 +101,7 @@ void SetTextStyle(ArkUINodeHandle node, uint32_t color, const char* fontSize, co
     CalendarPickerModelNG::SetTextStyle(frameNode, textStyle);
 }
 
-ArkUICalendarTextStyleType GetTextStyle(ArkUINodeHandle node)
+ArkUICalendarTextStyleType GetTextStyle(CJMP_ArkUINodeHandle node)
 {
     ArkUICalendarTextStyleType textStyle = { Color::BLACK.GetValue(), 0.0f, 0 };
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
@@ -116,7 +116,7 @@ ArkUICalendarTextStyleType GetTextStyle(ArkUINodeHandle node)
     return textStyle;
 }
 
-void ResetTextStyle(ArkUINodeHandle node)
+void ResetTextStyle(CJMP_ArkUINodeHandle node)
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_VOID(frameNode);
@@ -131,7 +131,7 @@ void ResetTextStyle(ArkUINodeHandle node)
     CalendarPickerModelNG::SetTextStyle(frameNode, textStyle);
 }
 
-void SetEdgeAlign(ArkUINodeHandle node, const ArkUI_Float32* values, const int* units, int32_t size, int32_t alignType)
+void SetEdgeAlign(CJMP_ArkUINodeHandle node, const ArkUI_Float32* values, const int* units, int32_t size, int32_t alignType)
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_VOID(frameNode);
@@ -146,7 +146,7 @@ void SetEdgeAlign(ArkUINodeHandle node, const ArkUI_Float32* values, const int* 
     CalendarPickerModelNG::SetEdgeAlign(frameNode, align, offset);
 }
 
-ArkUIEdgeAlignType GetEdgeAlign(ArkUINodeHandle node)
+ArkUIEdgeAlignType GetEdgeAlign(CJMP_ArkUINodeHandle node)
 {
     ArkUIEdgeAlignType align = { 0, 0.0f, 0.0f };
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
@@ -158,7 +158,7 @@ ArkUIEdgeAlignType GetEdgeAlign(ArkUINodeHandle node)
     return align;
 }
 
-void ResetEdgeAlign(ArkUINodeHandle node)
+void ResetEdgeAlign(CJMP_ArkUINodeHandle node)
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_VOID(frameNode);
@@ -167,7 +167,7 @@ void ResetEdgeAlign(ArkUINodeHandle node)
     CalendarPickerModelNG::SetEdgeAlign(frameNode, alignType, offset);
 }
 
-void SetCalendarPickerPadding(ArkUINodeHandle node, const struct ArkUISizeType* top, const struct ArkUISizeType* right,
+void SetCalendarPickerPadding(CJMP_ArkUINodeHandle node, const struct ArkUISizeType* top, const struct ArkUISizeType* right,
     const struct ArkUISizeType* bottom, const struct ArkUISizeType* left)
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
@@ -216,7 +216,7 @@ void SetCalendarPickerPadding(ArkUINodeHandle node, const struct ArkUISizeType* 
     CalendarPickerModelNG::SetPadding(frameNode, paddings);
 }
 
-void ResetCalendarPickerPadding(ArkUINodeHandle node)
+void ResetCalendarPickerPadding(CJMP_ArkUINodeHandle node)
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_VOID(frameNode);
@@ -228,7 +228,7 @@ void ResetCalendarPickerPadding(ArkUINodeHandle node)
     CalendarPickerModelNG::SetPadding(frameNode, paddings);
 }
 
-void SetCalendarPickerBorder(ArkUINodeHandle node, uint32_t color)
+void SetCalendarPickerBorder(CJMP_ArkUINodeHandle node, uint32_t color)
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_VOID(frameNode);
@@ -236,7 +236,7 @@ void SetCalendarPickerBorder(ArkUINodeHandle node, uint32_t color)
     ViewAbstract::SetBorderColor(frameNode, Color(color));
 }
 
-void ResetCalendarPickerBorder(ArkUINodeHandle node)
+void ResetCalendarPickerBorder(CJMP_ArkUINodeHandle node)
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_VOID(frameNode);
@@ -295,12 +295,12 @@ void ParseDateByStr(const std::string& date, ArkUISelectedDateType& selectedDate
     }
 }
 
-void SetCalendarPickerOnChange(ArkUINodeHandle node, void* extraParam)
+void SetCalendarPickerOnChange(CJMP_ArkUINodeHandle node, void* extraParam)
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_VOID(frameNode);
     auto onEvent = [node, extraParam](const std::string& dateStr) {
-        ArkUINodeEvent event;
+        CJMP_ArkUINodeEvent event;
         event.kind = COMPONENT_ASYNC_EVENT;
         event.extraParam = reinterpret_cast<intptr_t>(extraParam);
         ArkUISelectedDateType selectedDate;

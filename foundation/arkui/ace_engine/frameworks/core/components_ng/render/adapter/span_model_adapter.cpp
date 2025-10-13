@@ -28,11 +28,11 @@ namespace OHOS::Ace::NG {
 
 #ifdef USE_GRAPHIC_TEXT_GINE
 
-#define UPDATE_SPAN_FONT_STYLE_ITEM(item, name, value) (item)->fontStyle->Update##name(value)
+#define UPDATE_SPAN_CJMP_FONT_STYLE_ITEM(item, name, value) (item)->fontStyle->Update##name(value)
 
 #define UPDATE_SPAN_TEXT_LINE_STYLE_ITEM(item, name, value) (item)->textLineStyle->Update##name(value)
 
-RefPtr<SpanItem> SpanModelNG::CreateSpanItem(ArkUI_SpanItem* item)
+RefPtr<SpanItem> SpanModelNG::CreateSpanItem(CJMP_ArkUI_SpanItem* item)
 {
     if (!item) {
         return nullptr;
@@ -55,13 +55,13 @@ RefPtr<SpanItem> SpanModelNG::CreateSpanItem(ArkUI_SpanItem* item)
     }
     spanItem->fontStyle = std::make_unique<FontStyle>();
     spanItem->textLineStyle = std::make_unique<TextLineStyle>();
-    UPDATE_SPAN_FONT_STYLE_ITEM(spanItem, FontSize, Dimension(textStyle->fontSize));
-    UPDATE_SPAN_FONT_STYLE_ITEM(spanItem, TextColor,
+    UPDATE_SPAN_CJMP_FONT_STYLE_ITEM(spanItem, FontSize, Dimension(textStyle->fontSize));
+    UPDATE_SPAN_CJMP_FONT_STYLE_ITEM(spanItem, TextColor,
         Color::FromARGB(textStyle->color.GetAlpha(), textStyle->color.GetRed(), textStyle->color.GetGreen(),
             textStyle->color.GetBlue()));
-    UPDATE_SPAN_FONT_STYLE_ITEM(spanItem, ItalicFontStyle, static_cast<Ace::FontStyle>(textStyle->fontStyle));
-    UPDATE_SPAN_FONT_STYLE_ITEM(spanItem, FontWeight, static_cast<FontWeight>(textStyle->fontWeight));
-    UPDATE_SPAN_FONT_STYLE_ITEM(spanItem, FontFamily, textStyle->fontFamilies);
+    UPDATE_SPAN_CJMP_FONT_STYLE_ITEM(spanItem, ItalicFontStyle, static_cast<Ace::FontStyle>(textStyle->fontStyle));
+    UPDATE_SPAN_CJMP_FONT_STYLE_ITEM(spanItem, FontWeight, static_cast<FontWeight>(textStyle->fontWeight));
+    UPDATE_SPAN_CJMP_FONT_STYLE_ITEM(spanItem, FontFamily, textStyle->fontFamilies);
     auto decoration = TextDecoration::INHERIT;
     switch (textStyle->decoration) {
         case Rosen::NONE:
@@ -78,10 +78,10 @@ RefPtr<SpanItem> SpanModelNG::CreateSpanItem(ArkUI_SpanItem* item)
             break;
             break;
     }
-    UPDATE_SPAN_FONT_STYLE_ITEM(spanItem, TextDecoration, decoration);
-    UPDATE_SPAN_FONT_STYLE_ITEM(
+    UPDATE_SPAN_CJMP_FONT_STYLE_ITEM(spanItem, TextDecoration, decoration);
+    UPDATE_SPAN_CJMP_FONT_STYLE_ITEM(
         spanItem, TextDecorationStyle, static_cast<TextDecorationStyle>(textStyle->decorationStyle));
-    UPDATE_SPAN_FONT_STYLE_ITEM(spanItem, TextDecorationColor,
+    UPDATE_SPAN_CJMP_FONT_STYLE_ITEM(spanItem, TextDecorationColor,
         Color::FromARGB(textStyle->decorationColor.GetAlpha(), textStyle->decorationColor.GetRed(),
             textStyle->decorationColor.GetGreen(), textStyle->decorationColor.GetBlue()));
     const auto& fontFeatures = textStyle->fontFeatures.GetFontFeatures();
@@ -89,7 +89,7 @@ RefPtr<SpanItem> SpanModelNG::CreateSpanItem(ArkUI_SpanItem* item)
     for (const auto& item : fontFeatures) {
         list.emplace_back(item.first, item.second);
     }
-    UPDATE_SPAN_FONT_STYLE_ITEM(spanItem, FontFeature, list);
+    UPDATE_SPAN_CJMP_FONT_STYLE_ITEM(spanItem, FontFeature, list);
     std::vector<Shadow> shadows;
     shadows.reserve(textStyle->shadows.size());
     for (const auto& shadow : textStyle->shadows) {
@@ -97,15 +97,15 @@ RefPtr<SpanItem> SpanModelNG::CreateSpanItem(ArkUI_SpanItem* item)
             Color::FromARGB(
                 shadow.color.GetAlpha(), shadow.color.GetRed(), shadow.color.GetGreen(), shadow.color.GetBlue()));
     }
-    UPDATE_SPAN_FONT_STYLE_ITEM(spanItem, TextShadow, shadows);
-    UPDATE_SPAN_FONT_STYLE_ITEM(spanItem, LetterSpacing, Dimension(textStyle->letterSpacing));
+    UPDATE_SPAN_CJMP_FONT_STYLE_ITEM(spanItem, TextShadow, shadows);
+    UPDATE_SPAN_CJMP_FONT_STYLE_ITEM(spanItem, LetterSpacing, Dimension(textStyle->letterSpacing));
     UPDATE_SPAN_TEXT_LINE_STYLE_ITEM(spanItem, TextBaseline, static_cast<TextBaseline>(textStyle->baseline));
     UPDATE_SPAN_TEXT_LINE_STYLE_ITEM(spanItem, BaselineOffset, Dimension(textStyle->baseLineShift));
     UPDATE_SPAN_TEXT_LINE_STYLE_ITEM(spanItem, EllipsisMode, static_cast<EllipsisMode>(textStyle->ellipsisModal));
     return spanItem;
 }
 
-ParagraphStyle SpanModelNG::CreateParagraphStyle(ArkUI_StyledString* styledString)
+ParagraphStyle SpanModelNG::CreateParagraphStyle(CJMP_ArkUI_StyledString* styledString)
 {
     auto typoStyle = reinterpret_cast<Rosen::TypographyStyle*>(styledString->paragraphStyle);
     TextDirection textDirection;

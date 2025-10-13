@@ -275,7 +275,7 @@ Image_ErrorCode OH_ImagePackerNative_PackToDataFromImageSource(OH_ImagePackerNat
  * @since 12
  */
 Image_ErrorCode OH_ImagePackerNative_PackToDataFromPixelmap(OH_ImagePackerNative* imagePacker,
-    OH_PackingOptions* options, OH_PixelmapNative* pixelmap, uint8_t* outData, size_t* size);
+    OH_PackingOptions* options, CJMP_PixelmapNative* pixelmap, uint8_t* outData, size_t* size);
 
 /**
  * @brief Encoding a <b>PixelMap</b> list into the a file with fd with required format
@@ -290,7 +290,7 @@ Image_ErrorCode OH_ImagePackerNative_PackToDataFromPixelmap(OH_ImagePackerNative
  * @since 12
  */
 Image_ErrorCode OH_ImagePacker_PackToDataMultiFrames(OH_ImagePackerNative* imagePacker, OH_PackingOptions* options,
-    OH_PixelmapNative** pixelmaps, int32_t mapSize, uint8_t* outData, size_t* outDataSize);
+    CJMP_PixelmapNative** pixelmaps, int32_t mapSize, uint8_t* outData, size_t* outDataSize);
 
 /**
  * @brief Encoding an <b>ImageSource</b> into the a file with fd with required format.
@@ -316,7 +316,7 @@ Image_ErrorCode OH_ImagePackerNative_PackToFileFromImageSource(
  * @since 12
  */
 Image_ErrorCode OH_ImagePackerNative_PackToFileFromPixelmap(
-    OH_ImagePackerNative* imagePacker, OH_PackingOptions* options, OH_PixelmapNative* pixelmap, int32_t fd);
+    OH_ImagePackerNative* imagePacker, OH_PackingOptions* options, CJMP_PixelmapNative* pixelmap, int32_t fd);
 
 /**
  * @brief Encoding a <b>PixelMap</b> list into the a file with fd with required format
@@ -331,7 +331,7 @@ Image_ErrorCode OH_ImagePackerNative_PackToFileFromPixelmap(
   * @since 12
  */
 Image_ErrorCode OH_ImagePacker_PackToFileMultiFrames(OH_ImagePackerNative* imagePacker, OH_PackingOptions* options,
-    OH_PixelmapNative** pixelmaps, int32_t mapSize, int32_t fd);
+    CJMP_PixelmapNative** pixelmaps, int32_t mapSize, int32_t fd);
 
 /**
  * @brief Releases an imagePacker object.

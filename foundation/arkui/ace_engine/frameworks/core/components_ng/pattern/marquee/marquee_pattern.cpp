@@ -132,7 +132,7 @@ void MarqueePattern::OnModifyDone()
     CHECK_NULL_VOID(textLayoutProperty);
     auto gestureHub = textChild->GetOrCreateGestureEventHub();
     CHECK_NULL_VOID(gestureHub);
-    gestureHub->SetHitTestMode(HitTestMode::HTMNONE);
+    gestureHub->SetHitTestMode(CJMP_HitTestMode::HTMNONE);
     auto src = layoutProperty->GetSrc().value_or(" ");
     textLayoutProperty->UpdateContent(src);
     auto pipelineContext = PipelineContext::GetCurrentContext();

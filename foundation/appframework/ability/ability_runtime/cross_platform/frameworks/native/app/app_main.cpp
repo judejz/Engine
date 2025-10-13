@@ -558,7 +558,7 @@ void AppMain::ParseHspModuleJson(const std::string& moduleName)
 
 // ohos platform
 void OhosPrintLog(const char *msg) {
-    OH_LOG_Print(LOG_APP, LOG_ERROR, LOG_DOMAIN, "[cjmp]", msg);
+    OH_LOG_Print(LOG_APP, LOG_ERROR, LOG_DOMAIN, "[cjmp]", "%{public}s", msg);
 }
 
 static OH_NativeXComponent* nativeXComponent = nullptr;
@@ -622,7 +622,7 @@ static napi_value Init(napi_env env, napi_value exports) {
     ohos_cb.DispatchTouchEvent = ohosDispatchTouchEvent;
 
     auto ret = OH_NativeXComponent_RegisterCallback(xComponent, &ohos_cb);
-    OH_LOG_Print(LOG_APP, LOG_ERROR, LOG_DOMAIN, "[cjmp]", "OH_NativeXComponent_RegisterCallback error code = %{public}d", ret);
+    OH_LOG_Print(LOG_APP, LOG_ERROR, LOG_DOMAIN, "[cjmp]", "CJMP_NativeXComponent_RegisterCallback error code = %{public}d", ret);
 
     return exports;
 }

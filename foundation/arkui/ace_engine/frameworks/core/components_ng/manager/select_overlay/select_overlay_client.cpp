@@ -74,7 +74,7 @@ void SelectOverlayClient::InitSelectOverlay()
     selectOverlayInfo_.callerFrameNode = GetClientHost();
     selectOverlayInfo_.firstHandle.isShow = false;
     selectOverlayInfo_.secondHandle.isShow = false;
-    selectOverlayInfo_.hitTestMode = HitTestMode::HTMDEFAULT;
+    selectOverlayInfo_.hitTestMode = CJMP_HitTestMode::HTMDEFAULT;
 }
 
 void SelectOverlayClient::RequestOpenSelectOverlay(ClientOverlayInfo& showOverlayInfo)

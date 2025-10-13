@@ -1394,9 +1394,9 @@ void ViewAbstractModelImpl::SetHoverEffect(HoverEffectType hoverEffect)
     boxComponent->SetMouseAnimationType(static_cast<HoverAnimationType>(hoverEffect));
 }
 
-void ViewAbstractModelImpl::SetHitTestMode(NG::HitTestMode hitTestMode)
+void ViewAbstractModelImpl::SetHitTestMode(NG::CJMP_HitTestMode hitTestMode)
 {
-    auto mode = static_cast<HitTestMode>(hitTestMode);
+    auto mode = static_cast<CJMP_HitTestMode>(hitTestMode);
     auto component = ViewStackProcessor::GetInstance()->GetMainComponent();
     if (component) {
         component->SetHitTestMode(mode);

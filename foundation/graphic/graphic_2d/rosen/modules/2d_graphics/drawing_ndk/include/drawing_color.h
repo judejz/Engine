@@ -13,8 +13,8 @@
  * limitations under the License.
  */
 
-#ifndef C_INCLUDE_DRAWING_COLOR_H
-#define C_INCLUDE_DRAWING_COLOR_H
+#ifndef CJMP_C_INCLUDE_DRAWING_COLOR_H
+#define CJMP_C_INCLUDE_DRAWING_COLOR_H
 
 /**
  * @addtogroup Drawing
@@ -55,7 +55,7 @@ extern "C" {
  * @since 8
  * @version 1.0
  */
-uint32_t OH_Drawing_ColorSetArgb(uint32_t alpha, uint32_t red, uint32_t green, uint32_t blue);
+uint32_t CJMP_Drawing_ColorSetArgb(uint32_t alpha, uint32_t red, uint32_t green, uint32_t blue);
 
 #ifdef __cplusplus
 }

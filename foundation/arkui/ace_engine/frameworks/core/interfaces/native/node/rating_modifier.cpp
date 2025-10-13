@@ -22,20 +22,20 @@
 namespace OHOS::Ace::NG {
 constexpr int32_t STARS_DEFAULT = 5;
 constexpr double STEPS_DEFAULT = 0.5;
-void SetStars(ArkUINodeHandle node, int32_t value)
+void SetStars(CJMP_ArkUINodeHandle node, int32_t value)
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_VOID(frameNode);
     RatingModelNG::SetStars(frameNode, value);
 }
 
-void SetRatingStepSize(ArkUINodeHandle node, ArkUI_Float32 value)
+void SetRatingStepSize(CJMP_ArkUINodeHandle node, ArkUI_Float32 value)
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_VOID(frameNode);
     RatingModelNG::SetStepSize(frameNode, value);
 }
-void SetStarStyle(ArkUINodeHandle node, const char* backgroundUri, const char* foregroundUri, const char* secondaryUri)
+void SetStarStyle(CJMP_ArkUINodeHandle node, const char* backgroundUri, const char* foregroundUri, const char* secondaryUri)
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_VOID(frameNode);
@@ -63,21 +63,21 @@ void SetStarStyle(ArkUINodeHandle node, const char* backgroundUri, const char* f
     }
 }
 
-void ResetStars(ArkUINodeHandle node)
+void ResetStars(CJMP_ArkUINodeHandle node)
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_VOID(frameNode);
     RatingModelNG::SetStars(frameNode, STARS_DEFAULT);
 }
 
-void ResetRatingStepSize(ArkUINodeHandle node)
+void ResetRatingStepSize(CJMP_ArkUINodeHandle node)
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_VOID(frameNode);
     RatingModelNG::SetStepSize(frameNode, STEPS_DEFAULT);
 }
 
-void ResetStarStyle(ArkUINodeHandle node)
+void ResetStarStyle(CJMP_ArkUINodeHandle node)
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_VOID(frameNode);

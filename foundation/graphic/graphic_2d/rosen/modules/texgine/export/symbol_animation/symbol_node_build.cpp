@@ -33,7 +33,7 @@ static void MergePath(RSPath& multPath, const std::vector<RSGroupInfo>& groupInf
                 continue;
             }
             RSPath outPath;
-            auto isOk = outPath.Op(pathTemp, pathLayers[h], RSPathOp::DIFFERENCE);
+            auto isOk = outPath.Op(pathTemp, pathLayers[h], RSPathOp::CJMP_DIFFERENCE);
             if (isOk) {
                 pathTemp = outPath;
             }

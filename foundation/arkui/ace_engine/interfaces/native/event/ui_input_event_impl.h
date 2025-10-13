@@ -12,8 +12,8 @@
  * See the License for the specific language governing permissions and
  * limitations under the License.
  */
-#ifndef ARKUI_NATIVE_EVENT_UI_INPUT_EVENT_IMPL_H
-#define ARKUI_NATIVE_EVENT_UI_INPUT_EVENT_IMPL_H
+#ifndef CJMP_ARKUI_NATIVE_EVENT_UI_INPUT_EVENT_IMPL_H
+#define CJMP_ARKUI_NATIVE_EVENT_UI_INPUT_EVENT_IMPL_H
 #pragma once
 
 #include "interfaces/native/ui_input_event.h"
@@ -27,15 +27,15 @@ typedef enum {
     TOUCH_EVENT_ID = 1,   // defined in ace_engine/frameworks/core/event/touch_event.h
     C_TOUCH_EVENT_ID = 2, // defined in ace_engine/frameworks/core/interfaces/arkoala/arkoala_api.h
     C_MOUSE_EVENT_ID = 3, // defined in ace_engine/frameworks/core/interfaces/arkoala/arkoala_api.h
-} ArkUIEventTypeId;
+} CJMP_ArkUIEventTypeId;
 
-struct ArkUI_UIInputEvent {
-    ArkUI_UIInputEvent_Type inputType;
-    ArkUIEventTypeId eventTypeId;
+struct CJMP_ArkUI_UIInputEvent {
+    CJMP_ArkUI_UIInputEvent_Type inputType;
+    CJMP_ArkUIEventTypeId eventTypeId;
     void* inputEvent;
 };
 
 #ifdef __cplusplus
 };
 #endif
-#endif // ARKUI_NATIVE_EVENT_UI_INPUT_EVENT_IMPL_H
+#endif // CJMP_ARKUI_NATIVE_EVENT_UI_INPUT_EVENT_IMPL_H

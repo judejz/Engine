@@ -30,14 +30,14 @@ const std::string DEFAULT_FORMAT = "HH:mm:ss.SS";
 constexpr Ace::FontWeight DEFAULT_FONT_WEIGHT = Ace::FontWeight::NORMAL;
 
 namespace TextTimerModifier {
-void SetFontColor(ArkUINodeHandle node, ArkUI_Uint32 color)
+void SetFontColor(CJMP_ArkUINodeHandle node, ArkUI_Uint32 color)
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_VOID(frameNode);
     TextTimerModelNG::SetFontColor(frameNode, Color(color));
 }
 
-void ResetFontColor(ArkUINodeHandle node)
+void ResetFontColor(CJMP_ArkUINodeHandle node)
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_VOID(frameNode);
@@ -48,35 +48,35 @@ void ResetFontColor(ArkUINodeHandle node)
     TextTimerModelNG::SetFontColor(frameNode, theme->GetTextStyle().GetTextColor());
 }
 
-void SetFontSize(ArkUINodeHandle node, ArkUI_Float32 value, ArkUI_Int32 unit)
+void SetFontSize(CJMP_ArkUINodeHandle node, ArkUI_Float32 value, CJMP_ArkUI_Int32 unit)
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_VOID(frameNode);
     TextTimerModelNG::SetFontSize(frameNode, Dimension(value, static_cast<DimensionUnit>(unit)));
 }
 
-void ResetFontSize(ArkUINodeHandle node)
+void ResetFontSize(CJMP_ArkUINodeHandle node)
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_VOID(frameNode);
     TextTimerModelNG::SetFontSize(frameNode, DEFAULT_FONT_SIZE);
 }
 
-void SetFontStyle(ArkUINodeHandle node, ArkUI_Uint32 value)
+void SetFontStyle(CJMP_ArkUINodeHandle node, ArkUI_Uint32 value)
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_VOID(frameNode);
     TextTimerModelNG::SetFontStyle(frameNode, static_cast<Ace::FontStyle>(value));
 }
 
-void ResetFontStyle(ArkUINodeHandle node)
+void ResetFontStyle(CJMP_ArkUINodeHandle node)
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_VOID(frameNode);
     TextTimerModelNG::SetFontStyle(frameNode, OHOS::Ace::FontStyle::NORMAL);
 }
 
-void SetFontWeight(ArkUINodeHandle node, ArkUI_CharPtr fontWeight)
+void SetFontWeight(CJMP_ArkUINodeHandle node, ArkUI_CharPtr fontWeight)
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_VOID(frameNode);
@@ -84,14 +84,14 @@ void SetFontWeight(ArkUINodeHandle node, ArkUI_CharPtr fontWeight)
     TextTimerModelNG::SetFontWeight(frameNode, Framework::ConvertStrToFontWeight(fontWeightStr));
 }
 
-void ResetFontWeight(ArkUINodeHandle node)
+void ResetFontWeight(CJMP_ArkUINodeHandle node)
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_VOID(frameNode);
     TextTimerModelNG::SetFontWeight(frameNode, DEFAULT_FONT_WEIGHT);
 }
 
-void SetFontFamily(ArkUINodeHandle node, ArkUI_CharPtr fontFamily)
+void SetFontFamily(CJMP_ArkUINodeHandle node, ArkUI_CharPtr fontFamily)
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_VOID(frameNode);
@@ -100,14 +100,14 @@ void SetFontFamily(ArkUINodeHandle node, ArkUI_CharPtr fontFamily)
     TextTimerModelNG::SetFontFamily(frameNode, fontFamilyResult);
 }
 
-void ResetFontFamily(ArkUINodeHandle node)
+void ResetFontFamily(CJMP_ArkUINodeHandle node)
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_VOID(frameNode);
     TextTimerModelNG::SetFontFamily(frameNode, DEFAULT_FONT_FAMILY);
 }
 
-void SetFormat(ArkUINodeHandle node, ArkUI_CharPtr format)
+void SetFormat(CJMP_ArkUINodeHandle node, ArkUI_CharPtr format)
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_VOID(frameNode);
@@ -134,14 +134,14 @@ void SetFormat(ArkUINodeHandle node, ArkUI_CharPtr format)
     TextTimerModelNG::SetFormat(frameNode, formatStr);
 }
 
-void ResetFormat(ArkUINodeHandle node)
+void ResetFormat(CJMP_ArkUINodeHandle node)
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_VOID(frameNode);
     TextTimerModelNG::SetFormat(frameNode, DEFAULT_FORMAT);
 }
 
-void SetTextShadow(ArkUINodeHandle node, struct ArkUITextShadowStruct* shadows, ArkUI_Uint32 length)
+void SetTextShadow(CJMP_ArkUINodeHandle node, struct ArkUITextShadowStruct* shadows, ArkUI_Uint32 length)
 {
     CHECK_NULL_VOID(shadows);
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
@@ -161,7 +161,7 @@ void SetTextShadow(ArkUINodeHandle node, struct ArkUITextShadowStruct* shadows, 
     TextTimerModelNG::SetTextShadow(frameNode, shadowList);
 }
 
-void ResetTextShadow(ArkUINodeHandle node)
+void ResetTextShadow(CJMP_ArkUINodeHandle node)
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_VOID(frameNode);

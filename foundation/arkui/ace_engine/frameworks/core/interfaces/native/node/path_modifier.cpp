@@ -21,14 +21,14 @@
 
 namespace OHOS::Ace::NG {
 
-void SetPathCommands(ArkUINodeHandle node, ArkUI_CharPtr commands)
+void SetPathCommands(CJMP_ArkUINodeHandle node, ArkUI_CharPtr commands)
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_VOID(frameNode);
     PathModelNG::SetCommands(frameNode, std::string(commands));
 }
 
-void ResetPathCommands(ArkUINodeHandle node)
+void ResetPathCommands(CJMP_ArkUINodeHandle node)
 {
     std::string outCommands = "";
     auto* frameNode = reinterpret_cast<FrameNode*>(node);

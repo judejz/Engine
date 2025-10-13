@@ -25,9 +25,9 @@
 extern "C" {
 #endif
 
-ArkUI_TransitionEffect* OH_ArkUI_CreateOpacityTransitionEffect(float opacity)
+CJMP_ArkUI_TransitionEffect* CJMP_ArkUI_CreateOpacityTransitionEffect(float opacity)
 {
-    ArkUI_TransitionEffect* option = new ArkUI_TransitionEffect { ARKUI_TRANSITION_EFFECT_OPACITY };
+    CJMP_ArkUI_TransitionEffect* option = new CJMP_ArkUI_TransitionEffect { ARKUI_TRANSITION_EFFECT_OPACITY };
     option->translate = nullptr;
     option->scale = nullptr;
     option->rotate = nullptr;
@@ -39,10 +39,10 @@ ArkUI_TransitionEffect* OH_ArkUI_CreateOpacityTransitionEffect(float opacity)
     return option;
 }
 
-ArkUI_TransitionEffect* OH_ArkUI_CreateTranslationTransitionEffect(ArkUI_TranslationOptions* translate)
+CJMP_ArkUI_TransitionEffect* CJMP_ArkUI_CreateTranslationTransitionEffect(CJMP_ArkUI_TranslationOptions* translate)
 {
     CHECK_NULL_RETURN(translate, nullptr);
-    ArkUI_TransitionEffect* option = new ArkUI_TransitionEffect { ARKUI_TRANSITION_EFFECT_TRANSLATE };
+    CJMP_ArkUI_TransitionEffect* option = new CJMP_ArkUI_TransitionEffect { ARKUI_TRANSITION_EFFECT_TRANSLATE };
     option->scale = nullptr;
     option->rotate = nullptr;
     option->appear = nullptr;
@@ -53,10 +53,10 @@ ArkUI_TransitionEffect* OH_ArkUI_CreateTranslationTransitionEffect(ArkUI_Transla
     return option;
 }
 
-ArkUI_TransitionEffect* OH_ArkUI_CreateScaleTransitionEffect(ArkUI_ScaleOptions* scale)
+CJMP_ArkUI_TransitionEffect* CJMP_ArkUI_CreateScaleTransitionEffect(CJMP_ArkUI_ScaleOptions* scale)
 {
     CHECK_NULL_RETURN(scale, nullptr);
-    ArkUI_TransitionEffect* option = new ArkUI_TransitionEffect { ARKUI_TRANSITION_EFFECT_SCALE };
+    CJMP_ArkUI_TransitionEffect* option = new CJMP_ArkUI_TransitionEffect { ARKUI_TRANSITION_EFFECT_SCALE };
     option->translate = nullptr;
     option->rotate = nullptr;
     option->appear = nullptr;
@@ -67,10 +67,10 @@ ArkUI_TransitionEffect* OH_ArkUI_CreateScaleTransitionEffect(ArkUI_ScaleOptions*
     return option;
 }
 
-ArkUI_TransitionEffect* OH_ArkUI_CreateRotationTransitionEffect(ArkUI_RotationOptions* rotate)
+CJMP_ArkUI_TransitionEffect* CJMP_ArkUI_CreateRotationTransitionEffect(CJMP_ArkUI_RotationOptions* rotate)
 {
     CHECK_NULL_RETURN(rotate, nullptr);
-    ArkUI_TransitionEffect* option = new ArkUI_TransitionEffect { ARKUI_TRANSITION_EFFECT_ROTATE };
+    CJMP_ArkUI_TransitionEffect* option = new CJMP_ArkUI_TransitionEffect { ARKUI_TRANSITION_EFFECT_ROTATE };
     option->translate = nullptr;
     option->scale = nullptr;
     option->appear = nullptr;
@@ -81,12 +81,12 @@ ArkUI_TransitionEffect* OH_ArkUI_CreateRotationTransitionEffect(ArkUI_RotationOp
     return option;
 }
 
-ArkUI_TransitionEffect* OH_ArkUI_CreateMovementTransitionEffect(ArkUI_TransitionEdge move)
+CJMP_ArkUI_TransitionEffect* CJMP_ArkUI_CreateMovementTransitionEffect(CJMP_ArkUI_TransitionEdge move)
 {
-    if (move < ARKUI_TRANSITION_EDGE_TOP || move > ARKUI_TRANSITION_EDGE_END) {
-        move = ARKUI_TRANSITION_EDGE_START;
+    if (move < CJMP_ARKUI_TRANSITION_EDGE_TOP || move > CJMP_ARKUI_TRANSITION_EDGE_END) {
+        move = CJMP_ARKUI_TRANSITION_EDGE_START;
     }
-    ArkUI_TransitionEffect* option = new ArkUI_TransitionEffect { ARKUI_TRANSITION_EFFECT_MOVE };
+    CJMP_ArkUI_TransitionEffect* option = new CJMP_ArkUI_TransitionEffect { ARKUI_TRANSITION_EFFECT_MOVE };
     option->translate = nullptr;
     option->scale = nullptr;
     option->rotate = nullptr;
@@ -98,13 +98,13 @@ ArkUI_TransitionEffect* OH_ArkUI_CreateMovementTransitionEffect(ArkUI_Transition
     return option;
 }
 
-ArkUI_TransitionEffect* OH_ArkUI_CreateAsymmetricTransitionEffect(
-    ArkUI_TransitionEffect* appear, ArkUI_TransitionEffect* disappear)
+CJMP_ArkUI_TransitionEffect* CJMP_ArkUI_CreateAsymmetricTransitionEffect(
+    CJMP_ArkUI_TransitionEffect* appear, CJMP_ArkUI_TransitionEffect* disappear)
 {
     if (!appear && !disappear) {
         return nullptr;
     }
-    ArkUI_TransitionEffect* option = new ArkUI_TransitionEffect { ARKUI_TRANSITION_EFFECT_ASYMMETRIC };
+    CJMP_ArkUI_TransitionEffect* option = new CJMP_ArkUI_TransitionEffect { ARKUI_TRANSITION_EFFECT_ASYMMETRIC };
     option->translate = nullptr;
     option->scale = nullptr;
     option->rotate = nullptr;
@@ -115,7 +115,7 @@ ArkUI_TransitionEffect* OH_ArkUI_CreateAsymmetricTransitionEffect(
     return option;
 }
 
-void OH_ArkUI_TransitionEffect_Dispose(ArkUI_TransitionEffect* option)
+void CJMP_ArkUI_TransitionEffect_Dispose(CJMP_ArkUI_TransitionEffect* option)
 {
     CHECK_NULL_VOID(option);
     if (option->toEffectOption) {
@@ -125,22 +125,22 @@ void OH_ArkUI_TransitionEffect_Dispose(ArkUI_TransitionEffect* option)
     delete option;
 }
 
-int32_t OH_ArkUI_TransitionEffect_Combine(ArkUI_TransitionEffect* option, ArkUI_TransitionEffect* combine)
+int32_t CJMP_ArkUI_TransitionEffect_Combine(CJMP_ArkUI_TransitionEffect* option, CJMP_ArkUI_TransitionEffect* combine)
 {
-    CHECK_NULL_RETURN(option, ARKUI_ERROR_CODE_PARAM_INVALID);
+    CHECK_NULL_RETURN(option, CJMP_ARKUI_ERROR_CODE_PARAM_INVALID);
     auto* currentOption = option;
     while (currentOption->combine) {
         currentOption = currentOption->combine;
     }
     currentOption->combine = combine;
-    return ARKUI_ERROR_CODE_NO_ERROR;
+    return CJMP_ARKUI_ERROR_CODE_NO_ERROR;
 }
 
-int32_t OH_ArkUI_TransitionEffect_SetAnimation(ArkUI_TransitionEffect* option, ArkUI_AnimateOption* animation)
+int32_t CJMP_ArkUI_TransitionEffect_SetAnimation(CJMP_ArkUI_TransitionEffect* option, CJMP_ArkUI_AnimateOption* animation)
 {
-    CHECK_NULL_RETURN(option, ARKUI_ERROR_CODE_PARAM_INVALID);
+    CHECK_NULL_RETURN(option, CJMP_ARKUI_ERROR_CODE_PARAM_INVALID);
     option->animation = animation;
-    return ARKUI_ERROR_CODE_NO_ERROR;
+    return CJMP_ARKUI_ERROR_CODE_NO_ERROR;
 }
 #ifdef __cplusplus
 };

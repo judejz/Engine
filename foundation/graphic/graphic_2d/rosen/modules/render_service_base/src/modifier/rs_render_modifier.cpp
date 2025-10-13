@@ -205,7 +205,7 @@ Color RSEnvForegroundColorStrategyRenderModifier::GetInvertBackgroundColor(RSMod
         RS_LOGI("RSRenderModifier::GetInvertBackgroundColor not GetClipToBounds");
         Vector4f clipRegion = context.properties_.GetBounds();
         Drawing::Rect rect = Drawing::Rect(0, 0, clipRegion.z_, clipRegion.w_);
-        context.canvas_->ClipRect(rect, Drawing::ClipOp::INTERSECT, false);
+        context.canvas_->ClipRect(rect, Drawing::ClipOp::CJMP_INTERSECT, false);
     }
     Color backgroundColor = context.properties_.GetBackgroundColor();
     if (backgroundColor.GetAlpha() == 0xff) {

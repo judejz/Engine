@@ -137,12 +137,12 @@ void AnimateTo(ArkUIContext* context, ArkUIAnimateOption option, void (*event)(v
         animationOption.SetCurve(AceType::Claim(curve));
     } else {
         animationOption.SetCurve(
-            CURVES_LIST[option.curve > static_cast<ArkUI_Int32>(CURVES_LIST.size()) ? 0 : option.curve]);
+            CURVES_LIST[option.curve > static_cast<CJMP_ArkUI_Int32>(CURVES_LIST.size()) ? 0 : option.curve]);
     }
     animationOption.SetDelay(option.delay);
     animationOption.SetIteration(option.iterations);
     animationOption.SetAnimationDirection(
-        DIRECTION_LIST[option.playMode > static_cast<ArkUI_Int32>(DIRECTION_LIST.size()) ? 0 : option.playMode]);
+        DIRECTION_LIST[option.playMode > static_cast<CJMP_ArkUI_Int32>(DIRECTION_LIST.size()) ? 0 : option.playMode]);
     animationOption.SetFinishCallbackType(static_cast<FinishCallbackType>(option.finishCallbackType));
 
     if (option.expectedFrameRateRange) {
@@ -222,7 +222,7 @@ void KeyframeAnimateTo(ArkUIContext* context, ArkUIKeyframeAnimateOption* animat
     pipelineContext->FlushAfterLayoutCallbackInImplicitAnimationTask();
 }
 
-RefPtr<Animation<double>> ParseAnimatorAnimation(const ArkUIAnimatorOption* option)
+RefPtr<Animation<double>> ParseAnimatorAnimation(const CJMP_ArkUIAnimatorOption* option)
 {
     if (option->keyframeSize > 0) {
         auto keyframeAnimation = AceType::MakeRefPtr<KeyframeAnimation<double>>();
@@ -250,12 +250,12 @@ RefPtr<Animation<double>> ParseAnimatorAnimation(const ArkUIAnimatorOption* opti
     }
 }
 
-void ParseAnimatorOption(const RefPtr<Animator>& animator, ArkUIAnimatorOption* option)
+void ParseAnimatorOption(const RefPtr<Animator>& animator, CJMP_ArkUIAnimatorOption* option)
 {
     animator->SetDuration(option->duration);
     animator->SetIteration(option->iterations);
     animator->SetAnimationDirection(
-        DIRECTION_LIST[option->direction > static_cast<ArkUI_Int32>(DIRECTION_LIST.size()) ? 0 : option->direction]);
+        DIRECTION_LIST[option->direction > static_cast<CJMP_ArkUI_Int32>(DIRECTION_LIST.size()) ? 0 : option->direction]);
     animator->SetStartDelay(option->delay);
     animator->SetFillMode(static_cast<FillMode>(option->fill));
 
@@ -266,13 +266,13 @@ void ParseAnimatorOption(const RefPtr<Animator>& animator, ArkUIAnimatorOption* 
     }
 }
 
-void RegisterAnimatorOnFrameEvent(const RefPtr<Animator>& animator, ArkUIAnimatorOption* option)
+void RegisterAnimatorOnFrameEvent(const RefPtr<Animator>& animator, CJMP_ArkUIAnimatorOption* option)
 {
     animator->ClearInterpolators();
     // onframe
     auto onFrameCallback = [callback = option->onFrame, userData = option->frameUserData](double value) {
         if (callback) {
-            ArkUI_AnimatorOnFrameEvent event;
+            CJMP_ArkUI_AnimatorOnFrameEvent event;
             event.progress = static_cast<ArkUI_Float32>(value);
             event.userData = userData;
             callback(&event);
@@ -285,7 +285,7 @@ void RegisterAnimatorOnFrameEvent(const RefPtr<Animator>& animator, ArkUIAnimato
     }
 }
 
-void RegisterAnimatorEvent(const RefPtr<Animator>& animator, ArkUIAnimatorOption* option)
+void RegisterAnimatorEvent(const RefPtr<Animator>& animator, CJMP_ArkUIAnimatorOption* option)
 {
     animator->ClearStopListeners();
     animator->ClearIdleListeners();
@@ -296,7 +296,7 @@ void RegisterAnimatorEvent(const RefPtr<Animator>& animator, ArkUIAnimatorOption
     // onfinish
     animator->AddStopListener([callback = option->onFinish, userData = option->finishUserData] {
         if (callback) {
-            ArkUI_AnimatorEvent event;
+            CJMP_ArkUI_AnimatorEvent event;
             event.userData = userData;
             callback(&event);
         }
@@ -305,7 +305,7 @@ void RegisterAnimatorEvent(const RefPtr<Animator>& animator, ArkUIAnimatorOption
     // oncancel
     animator->AddIdleListener([callback = option->onCancel, userData = option->cancelUserData] {
         if (callback) {
-            ArkUI_AnimatorEvent event;
+            CJMP_ArkUI_AnimatorEvent event;
             event.userData = userData;
             callback(&event);
         }
@@ -314,14 +314,14 @@ void RegisterAnimatorEvent(const RefPtr<Animator>& animator, ArkUIAnimatorOption
     // onRepeat
     animator->AddRepeatListener([callback = option->onRepeat, userData = option->repeatUserData] {
         if (callback) {
-            ArkUI_AnimatorEvent event;
+            CJMP_ArkUI_AnimatorEvent event;
             event.userData = userData;
             callback(&event);
         }
     });
 }
 
-ArkUIAnimatorHandle CreateAnimator(ArkUIContext* context, ArkUIAnimatorOption* option)
+CJMP_ArkUIAnimatorHandle CreateAnimator(ArkUIContext* context, CJMP_ArkUIAnimatorOption* option)
 {
     CHECK_NULL_RETURN(context, nullptr);
     ContainerScope scope(context->id);
@@ -342,7 +342,7 @@ ArkUIAnimatorHandle CreateAnimator(ArkUIContext* context, ArkUIAnimatorOption* o
     return result;
 }
 
-void DisposeAnimator(ArkUIAnimatorHandle animatorHandle)
+void DisposeAnimator(CJMP_ArkUIAnimatorHandle animatorHandle)
 {
     if (animatorHandle->animator) {
         auto* animator = reinterpret_cast<Animator*>(animatorHandle->animator);
@@ -353,7 +353,7 @@ void DisposeAnimator(ArkUIAnimatorHandle animatorHandle)
     delete animatorHandle;
 }
 
-int32_t AnimatorReset(ArkUIAnimatorHandle animatorHandle, ArkUIAnimatorOption* option)
+int32_t AnimatorReset(CJMP_ArkUIAnimatorHandle animatorHandle, CJMP_ArkUIAnimatorOption* option)
 {
     CHECK_NULL_RETURN(animatorHandle, ERROR_CODE_PARAM_INVALID);
     CHECK_NULL_RETURN(animatorHandle->animator, ERROR_CODE_PARAM_INVALID);
@@ -366,7 +366,7 @@ int32_t AnimatorReset(ArkUIAnimatorHandle animatorHandle, ArkUIAnimatorOption* o
     return ERROR_CODE_NO_ERROR;
 }
 
-int32_t AnimatorPlay(ArkUIAnimatorHandle animatorHandle)
+int32_t AnimatorPlay(CJMP_ArkUIAnimatorHandle animatorHandle)
 {
     CHECK_NULL_RETURN(animatorHandle, ERROR_CODE_PARAM_INVALID);
     CHECK_NULL_RETURN(animatorHandle->animator, ERROR_CODE_PARAM_INVALID);
@@ -375,7 +375,7 @@ int32_t AnimatorPlay(ArkUIAnimatorHandle animatorHandle)
     return ERROR_CODE_NO_ERROR;
 }
 
-int32_t AnimatorFinish(ArkUIAnimatorHandle animatorHandle)
+int32_t AnimatorFinish(CJMP_ArkUIAnimatorHandle animatorHandle)
 {
     CHECK_NULL_RETURN(animatorHandle, ERROR_CODE_PARAM_INVALID);
     CHECK_NULL_RETURN(animatorHandle->animator, ERROR_CODE_PARAM_INVALID);
@@ -384,7 +384,7 @@ int32_t AnimatorFinish(ArkUIAnimatorHandle animatorHandle)
     return ERROR_CODE_NO_ERROR;
 }
 
-int32_t AnimatorPause(ArkUIAnimatorHandle animatorHandle)
+int32_t AnimatorPause(CJMP_ArkUIAnimatorHandle animatorHandle)
 {
     CHECK_NULL_RETURN(animatorHandle, ERROR_CODE_PARAM_INVALID);
     CHECK_NULL_RETURN(animatorHandle->animator, ERROR_CODE_PARAM_INVALID);
@@ -393,7 +393,7 @@ int32_t AnimatorPause(ArkUIAnimatorHandle animatorHandle)
     return ERROR_CODE_NO_ERROR;
 }
 
-int32_t AnimatorCancel(ArkUIAnimatorHandle animatorHandle)
+int32_t AnimatorCancel(CJMP_ArkUIAnimatorHandle animatorHandle)
 {
     CHECK_NULL_RETURN(animatorHandle, ERROR_CODE_PARAM_INVALID);
     CHECK_NULL_RETURN(animatorHandle->animator, ERROR_CODE_PARAM_INVALID);
@@ -402,7 +402,7 @@ int32_t AnimatorCancel(ArkUIAnimatorHandle animatorHandle)
     return ERROR_CODE_NO_ERROR;
 }
 
-int32_t AnimatorReverse(ArkUIAnimatorHandle animatorHandle)
+int32_t AnimatorReverse(CJMP_ArkUIAnimatorHandle animatorHandle)
 {
     CHECK_NULL_RETURN(animatorHandle, ERROR_CODE_PARAM_INVALID);
     CHECK_NULL_RETURN(animatorHandle->animator, ERROR_CODE_PARAM_INVALID);
@@ -411,60 +411,60 @@ int32_t AnimatorReverse(ArkUIAnimatorHandle animatorHandle)
     return ERROR_CODE_NO_ERROR;
 }
 
-ArkUICurveHandle CreateCurve(ArkUI_Int32 curve)
+CJMP_ArkUICurveHandle CreateCurve(CJMP_ArkUI_Int32 curve)
 {
-    auto iCurve = AceType::RawPtr(CURVES_LIST[curve > static_cast<ArkUI_Int32>(CURVES_LIST.size()) ? 0 : curve]);
+    auto iCurve = AceType::RawPtr(CURVES_LIST[curve > static_cast<CJMP_ArkUI_Int32>(CURVES_LIST.size()) ? 0 : curve]);
     iCurve->IncRefCount();
-    return reinterpret_cast<ArkUICurveHandle>(iCurve);
+    return reinterpret_cast<CJMP_ArkUICurveHandle>(iCurve);
 }
 
-ArkUICurveHandle CreateStepsCurve(ArkUI_Int32 count, ArkUI_Bool end)
+CJMP_ArkUICurveHandle CreateStepsCurve(CJMP_ArkUI_Int32 count, ArkUI_Bool end)
 {
     auto curve = AceType::MakeRefPtr<StepsCurve>(count, static_cast<StepsCurvePosition>(end));
     curve->IncRefCount();
-    return reinterpret_cast<ArkUICurveHandle>(AceType::RawPtr(curve));
+    return reinterpret_cast<CJMP_ArkUICurveHandle>(AceType::RawPtr(curve));
 }
 
-ArkUICurveHandle CreateCubicBezierCurve(ArkUI_Float32 x1, ArkUI_Float32 y1, ArkUI_Float32 x2, ArkUI_Float32 y2)
+CJMP_ArkUICurveHandle CreateCubicBezierCurve(ArkUI_Float32 x1, ArkUI_Float32 y1, ArkUI_Float32 x2, ArkUI_Float32 y2)
 {
     auto curve = AceType::MakeRefPtr<CubicCurve>(x1, y1, x2, y2);
     curve->IncRefCount();
-    return reinterpret_cast<ArkUICurveHandle>(AceType::RawPtr(curve));
+    return reinterpret_cast<CJMP_ArkUICurveHandle>(AceType::RawPtr(curve));
 }
 
-ArkUICurveHandle CreateSpringCurve(
+CJMP_ArkUICurveHandle CreateSpringCurve(
     ArkUI_Float32 velocity, ArkUI_Float32 mass, ArkUI_Float32 stiffness, ArkUI_Float32 damping)
 {
     auto curve = AceType::MakeRefPtr<SpringCurve>(velocity, mass, stiffness, damping);
     curve->IncRefCount();
-    return reinterpret_cast<ArkUICurveHandle>(AceType::RawPtr(curve));
+    return reinterpret_cast<CJMP_ArkUICurveHandle>(AceType::RawPtr(curve));
 }
 
-ArkUICurveHandle CreateSpringMotion(
+CJMP_ArkUICurveHandle CreateSpringMotion(
     ArkUI_Float32 response, ArkUI_Float32 dampingFraction, ArkUI_Float32 overlapDuration)
 {
     auto curve = AceType::MakeRefPtr<ResponsiveSpringMotion>(response, dampingFraction, overlapDuration);
     curve->IncRefCount();
-    return reinterpret_cast<ArkUICurveHandle>(AceType::RawPtr(curve));
+    return reinterpret_cast<CJMP_ArkUICurveHandle>(AceType::RawPtr(curve));
 }
 
-ArkUICurveHandle CreateResponsiveSpringMotion(
+CJMP_ArkUICurveHandle CreateResponsiveSpringMotion(
     ArkUI_Float32 response, ArkUI_Float32 dampingFraction, ArkUI_Float32 overlapDuration)
 {
     auto curve = AceType::MakeRefPtr<ResponsiveSpringMotion>(response, dampingFraction, overlapDuration);
     curve->IncRefCount();
-    return reinterpret_cast<ArkUICurveHandle>(AceType::RawPtr(curve));
+    return reinterpret_cast<CJMP_ArkUICurveHandle>(AceType::RawPtr(curve));
 }
 
-ArkUICurveHandle CreateInterpolatingSpring(
+CJMP_ArkUICurveHandle CreateInterpolatingSpring(
     ArkUI_Float32 velocity, ArkUI_Float32 mass, ArkUI_Float32 stiffness, ArkUI_Float32 damping)
 {
     auto curve = AceType::MakeRefPtr<InterpolatingSpring>(velocity, mass, stiffness, damping);
     curve->IncRefCount();
-    return reinterpret_cast<ArkUICurveHandle>(AceType::RawPtr(curve));
+    return reinterpret_cast<CJMP_ArkUICurveHandle>(AceType::RawPtr(curve));
 }
 
-ArkUICurveHandle CreateCustomCurve(ArkUI_Float32 (*interpolate)(ArkUI_Float32 fraction, void* userData), void* userData)
+CJMP_ArkUICurveHandle CreateCustomCurve(ArkUI_Float32 (*interpolate)(ArkUI_Float32 fraction, void* userData), void* userData)
 {
     auto func = [interpolate, userData](float value) -> float {
         if (interpolate) {
@@ -474,10 +474,10 @@ ArkUICurveHandle CreateCustomCurve(ArkUI_Float32 (*interpolate)(ArkUI_Float32 fr
     };
     auto curve = AceType::MakeRefPtr<CustomCurve>(func);
     curve->IncRefCount();
-    return reinterpret_cast<ArkUICurveHandle>(AceType::RawPtr(curve));
+    return reinterpret_cast<CJMP_ArkUICurveHandle>(AceType::RawPtr(curve));
 }
 
-void DisposeCurve(ArkUICurveHandle curve)
+void DisposeCurve(CJMP_ArkUICurveHandle curve)
 {
     CHECK_NULL_VOID(curve);
     auto* curvePtr = reinterpret_cast<Curve*>(curve);

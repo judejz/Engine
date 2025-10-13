@@ -26,20 +26,20 @@
 extern "C" {
 #endif
 
-int32_t OH_ArkUI_NodeUtils_GetLayoutSize(ArkUI_NodeHandle node, ArkUI_IntSize* size)
+int32_t CJMP_ArkUI_NodeUtils_GetLayoutSize(CJMP_ArkUI_NodeHandle node, CJMP_ArkUI_IntSize* size)
 {
     if (node == nullptr) {
         return OHOS::Ace::ERROR_CODE_PARAM_INVALID;
     }
     auto* impl = OHOS::Ace::NodeModel::GetFullImpl();
-    ArkUI_Int32* tempSize = new ArkUI_Int32[2];
+    CJMP_ArkUI_Int32* tempSize = new CJMP_ArkUI_Int32[2];
     impl->getNodeModifiers()->getFrameNodeModifier()->getLayoutSize(node->uiNodeHandle, tempSize);
     size->width = tempSize[0];
     size->height = tempSize[1];
     return OHOS::Ace::ERROR_CODE_NO_ERROR;
 }
 
-int32_t OH_ArkUI_NodeUtils_GetLayoutPosition(ArkUI_NodeHandle node, ArkUI_IntOffset* localOffset)
+int32_t CJMP_ArkUI_NodeUtils_GetLayoutPosition(CJMP_ArkUI_NodeHandle node, CJMP_ArkUI_IntOffset* localOffset)
 {
     if (node == nullptr) {
         return OHOS::Ace::ERROR_CODE_PARAM_INVALID;
@@ -52,7 +52,7 @@ int32_t OH_ArkUI_NodeUtils_GetLayoutPosition(ArkUI_NodeHandle node, ArkUI_IntOff
     return OHOS::Ace::ERROR_CODE_NO_ERROR;
 }
 
-int32_t OH_ArkUI_NodeUtils_GetLayoutPositionInWindow(ArkUI_NodeHandle node, ArkUI_IntOffset* globalOffset)
+int32_t CJMP_ArkUI_NodeUtils_GetLayoutPositionInWindow(CJMP_ArkUI_NodeHandle node, CJMP_ArkUI_IntOffset* globalOffset)
 {
     if (node == nullptr) {
         return OHOS::Ace::ERROR_CODE_PARAM_INVALID;
@@ -66,7 +66,7 @@ int32_t OH_ArkUI_NodeUtils_GetLayoutPositionInWindow(ArkUI_NodeHandle node, ArkU
     return OHOS::Ace::ERROR_CODE_NO_ERROR;
 }
 
-int32_t OH_ArkUI_NodeUtils_GetLayoutPositionInScreen(ArkUI_NodeHandle node, ArkUI_IntOffset* screenOffset)
+int32_t CJMP_ArkUI_NodeUtils_GetLayoutPositionInScreen(CJMP_ArkUI_NodeHandle node, CJMP_ArkUI_IntOffset* screenOffset)
 {
     if (node == nullptr) {
         return OHOS::Ace::ERROR_CODE_PARAM_INVALID;
@@ -80,7 +80,7 @@ int32_t OH_ArkUI_NodeUtils_GetLayoutPositionInScreen(ArkUI_NodeHandle node, ArkU
     return OHOS::Ace::ERROR_CODE_NO_ERROR;
 }
 
-int32_t OH_ArkUI_NodeUtils_GetPositionWithTranslateInWindow(ArkUI_NodeHandle node, ArkUI_IntOffset* translateOffset)
+int32_t CJMP_ArkUI_NodeUtils_GetPositionWithTranslateInWindow(CJMP_ArkUI_NodeHandle node, CJMP_ArkUI_IntOffset* translateOffset)
 {
     if (node == nullptr) {
         return OHOS::Ace::ERROR_CODE_PARAM_INVALID;
@@ -95,7 +95,7 @@ int32_t OH_ArkUI_NodeUtils_GetPositionWithTranslateInWindow(ArkUI_NodeHandle nod
     return OHOS::Ace::ERROR_CODE_NO_ERROR;
 }
 
-int32_t OH_ArkUI_NodeUtils_GetPositionWithTranslateInScreen(ArkUI_NodeHandle node, ArkUI_IntOffset* translateOffset)
+int32_t CJMP_ArkUI_NodeUtils_GetPositionWithTranslateInScreen(CJMP_ArkUI_NodeHandle node, CJMP_ArkUI_IntOffset* translateOffset)
 {
     if (node == nullptr) {
         return OHOS::Ace::ERROR_CODE_PARAM_INVALID;
@@ -110,8 +110,8 @@ int32_t OH_ArkUI_NodeUtils_GetPositionWithTranslateInScreen(ArkUI_NodeHandle nod
     return OHOS::Ace::ERROR_CODE_NO_ERROR;
 }
 
-int32_t OH_ArkUI_RegisterSystemColorModeChangeEvent(
-    ArkUI_NodeHandle node, void* userData, void (*onColorModeChange)(ArkUI_SystemColorMode colorMode, void* userData))
+int32_t CJMP_ArkUI_RegisterSystemColorModeChangeEvent(
+    CJMP_ArkUI_NodeHandle node, void* userData, void (*onColorModeChange)(CJMP_ArkUI_SystemColorMode colorMode, void* userData))
 {
     if (node == nullptr) {
         return OHOS::Ace::ERROR_CODE_PARAM_INVALID;
@@ -123,7 +123,7 @@ int32_t OH_ArkUI_RegisterSystemColorModeChangeEvent(
     return OHOS::Ace::ERROR_CODE_NO_ERROR;
 }
 
-void OH_ArkUI_UnregisterSystemColorModeChangeEvent(ArkUI_NodeHandle node)
+void CJMP_ArkUI_UnregisterSystemColorModeChangeEvent(CJMP_ArkUI_NodeHandle node)
 {
     if (node == nullptr) {
         return;
@@ -132,8 +132,8 @@ void OH_ArkUI_UnregisterSystemColorModeChangeEvent(ArkUI_NodeHandle node)
     impl->getNodeModifiers()->getFrameNodeModifier()->resetSystemColorModeChangeEvent(node->uiNodeHandle);
 }
 
-int32_t OH_ArkUI_RegisterSystemFontStyleChangeEvent(
-    ArkUI_NodeHandle node, void* userData, void (*onFontStyleChange)(ArkUI_SystemFontStyleEvent* event, void* userData))
+int32_t CJMP_ArkUI_RegisterSystemFontStyleChangeEvent(
+    CJMP_ArkUI_NodeHandle node, void* userData, void (*onFontStyleChange)(CJMP_ArkUI_SystemFontStyleEvent* event, void* userData))
 {
     if (node == nullptr) {
         return OHOS::Ace::ERROR_CODE_PARAM_INVALID;
@@ -145,7 +145,7 @@ int32_t OH_ArkUI_RegisterSystemFontStyleChangeEvent(
     return OHOS::Ace::ERROR_CODE_NO_ERROR;
 }
 
-void OH_ArkUI_UnregisterSystemFontStyleChangeEvent(ArkUI_NodeHandle node)
+void CJMP_ArkUI_UnregisterSystemFontStyleChangeEvent(CJMP_ArkUI_NodeHandle node)
 {
     if (node == nullptr) {
         return;
@@ -154,12 +154,12 @@ void OH_ArkUI_UnregisterSystemFontStyleChangeEvent(ArkUI_NodeHandle node)
     impl->getNodeModifiers()->getFrameNodeModifier()->resetSystemFontStyleChangeEvent(node->uiNodeHandle);
 }
 
-float OH_ArkUI_SystemFontStyleEvent_GetFontSizeScale(const ArkUI_SystemFontStyleEvent* event)
+float CJMP_ArkUI_SystemFontStyleEvent_GetFontSizeScale(const CJMP_ArkUI_SystemFontStyleEvent* event)
 {
     return event->fontSize;
 }
 
-float OH_ArkUI_SystemFontStyleEvent_GetFontWeightScale(const ArkUI_SystemFontStyleEvent* event)
+float CJMP_ArkUI_SystemFontStyleEvent_GetFontWeightScale(const CJMP_ArkUI_SystemFontStyleEvent* event)
 {
     return event->fontWeight;
 }

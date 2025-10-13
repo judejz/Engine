@@ -30,7 +30,7 @@ constexpr int NUM_3 = 3;
 constexpr int DEFAULT_LENGTH = 4;
 
 void SetContainerSpanTextBackgroundStyle(
-    ArkUINodeHandle node, ArkUI_Uint32 color, const ArkUI_Float32* values, const ArkUI_Int32* units, ArkUI_Int32 length)
+    CJMP_ArkUINodeHandle node, ArkUI_Uint32 color, const ArkUI_Float32* values, const CJMP_ArkUI_Int32* units, CJMP_ArkUI_Int32 length)
 {
     auto* uiNode = reinterpret_cast<UINode*>(node);
     CHECK_NULL_VOID(uiNode);
@@ -49,7 +49,7 @@ void SetContainerSpanTextBackgroundStyle(
     SpanModelNG::SetTextBackgroundStyleByBaseSpan(uiNode, font);
 }
 
-void ResetContainerSpanTextBackgroundStyle(ArkUINodeHandle node)
+void ResetContainerSpanTextBackgroundStyle(CJMP_ArkUINodeHandle node)
 {
     auto* uiNode = reinterpret_cast<UINode*>(node);
     CHECK_NULL_VOID(uiNode);

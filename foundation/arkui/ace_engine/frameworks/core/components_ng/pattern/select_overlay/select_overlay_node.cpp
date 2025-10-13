@@ -1897,7 +1897,7 @@ RefPtr<FrameNode> SelectOverlayNode::CreateMenuNode(const std::shared_ptr<Select
 
     auto gestureEventHub = menuWrapper->GetOrCreateGestureEventHub();
     if (gestureEventHub) {
-        gestureEventHub->SetHitTestMode(HitTestMode::HTMDEFAULT);
+        gestureEventHub->SetHitTestMode(CJMP_HitTestMode::HTMDEFAULT);
     }
     return menuWrapper;
 }

@@ -31,7 +31,7 @@ namespace OHOS::Ace::NG {
 namespace {
 constexpr TextCase DEFAULT_TEXT_CASE = TextCase::NORMAL;
 constexpr FontWeight DEFAULT_FONT_WEIGHT = FontWeight::NORMAL;
-constexpr Ace::FontStyle DEFAULT_FONT_STYLE_VALUE = Ace::FontStyle::NORMAL;
+constexpr Ace::FontStyle DEFAULT_CJMP_FONT_STYLE_VALUE = Ace::FontStyle::NORMAL;
 constexpr Dimension DEFAULT_FONT_SIZE = Dimension(16.0, DimensionUnit::FP);
 constexpr Dimension DEFAULT_BASELINE_OFFSET { 0.0, DimensionUnit::FP };
 std::string g_strValue;
@@ -41,7 +41,7 @@ constexpr int NUM_2 = 2;
 constexpr int NUM_3 = 3;
 constexpr int NUM_32 = 32;
 constexpr int DEFAULT_LENGTH = 4;
-void SetSpanContent(ArkUINodeHandle node, const char* value)
+void SetSpanContent(CJMP_ArkUINodeHandle node, const char* value)
 {
     auto* uiNode = reinterpret_cast<UINode*>(node);
     CHECK_NULL_VOID(uiNode);
@@ -49,7 +49,7 @@ void SetSpanContent(ArkUINodeHandle node, const char* value)
     SpanModelNG::InitSpan(uiNode, content);
 }
 
-const char* GetSpanContent(ArkUINodeHandle node)
+const char* GetSpanContent(CJMP_ArkUINodeHandle node)
 {
     auto* uiNode = reinterpret_cast<UINode*>(node);
     CHECK_NULL_RETURN(uiNode, nullptr);
@@ -57,21 +57,21 @@ const char* GetSpanContent(ArkUINodeHandle node)
     return g_strValue.c_str();
 }
 
-void SetSpanSrc(ArkUINodeHandle node, ArkUI_CharPtr src)
+void SetSpanSrc(CJMP_ArkUINodeHandle node, ArkUI_CharPtr src)
 {
     auto* uiNode = reinterpret_cast<UINode*>(node);
     CHECK_NULL_VOID(uiNode);
     SpanModelNG::InitSpan(uiNode, src);
 }
 
-void SetSpanTextCase(ArkUINodeHandle node, int32_t value)
+void SetSpanTextCase(CJMP_ArkUINodeHandle node, int32_t value)
 {
     auto* uiNode = reinterpret_cast<UINode*>(node);
     CHECK_NULL_VOID(uiNode);
     SpanModelNG::SetTextCase(uiNode, static_cast<TextCase>(value));
 }
 
-int32_t GetSpanTextCase(ArkUINodeHandle node)
+int32_t GetSpanTextCase(CJMP_ArkUINodeHandle node)
 {
     auto defaultTextCase = static_cast<int32_t>(DEFAULT_TEXT_CASE);
     auto* uiNode = reinterpret_cast<UINode*>(node);
@@ -79,28 +79,28 @@ int32_t GetSpanTextCase(ArkUINodeHandle node)
     return static_cast<int32_t>(SpanModelNG::GetTextCase(uiNode));
 }
 
-void ResetSpanTextCase(ArkUINodeHandle node)
+void ResetSpanTextCase(CJMP_ArkUINodeHandle node)
 {
     auto* uiNode = reinterpret_cast<UINode*>(node);
     CHECK_NULL_VOID(uiNode);
     SpanModelNG::ResetTextCase(uiNode);
 }
 
-void SetSpanFontWeightStr(ArkUINodeHandle node, const char* value)
+void SetSpanFontWeightStr(CJMP_ArkUINodeHandle node, const char* value)
 {
     auto* uiNode = reinterpret_cast<UINode*>(node);
     CHECK_NULL_VOID(uiNode);
     SpanModelNG::SetFontWeight(uiNode, Framework::ConvertStrToFontWeight(value));
 }
 
-void SetSpanFontWeight(ArkUINodeHandle node, ArkUI_Int32 fontWeight)
+void SetSpanFontWeight(CJMP_ArkUINodeHandle node, CJMP_ArkUI_Int32 fontWeight)
 {
     auto* uiNode = reinterpret_cast<UINode*>(node);
     CHECK_NULL_VOID(uiNode);
     SpanModelNG::SetFontWeight(uiNode, static_cast<FontWeight>(fontWeight));
 }
 
-int32_t GetSpanFontWeight(ArkUINodeHandle node)
+int32_t GetSpanFontWeight(CJMP_ArkUINodeHandle node)
 {
     int32_t defaultFontWeight = static_cast<int32_t>(DEFAULT_FONT_WEIGHT);
     auto* uiNode = reinterpret_cast<UINode*>(node);
@@ -108,78 +108,78 @@ int32_t GetSpanFontWeight(ArkUINodeHandle node)
     return static_cast<int32_t>(SpanModelNG::GetFontWeight(uiNode));
 }
 
-void ResetSpanFontWeight(ArkUINodeHandle node)
+void ResetSpanFontWeight(CJMP_ArkUINodeHandle node)
 {
     auto* uiNode = reinterpret_cast<UINode*>(node);
     CHECK_NULL_VOID(uiNode);
     SpanModelNG::ResetFontWeight(uiNode);
 }
 
-void SetSpanLineHeight(ArkUINodeHandle node, ArkUI_Float32 number, ArkUI_Int32 unit)
+void SetSpanLineHeight(CJMP_ArkUINodeHandle node, ArkUI_Float32 number, CJMP_ArkUI_Int32 unit)
 {
     auto* uiNode = reinterpret_cast<UINode*>(node);
     CHECK_NULL_VOID(uiNode);
     SpanModelNG::SetLineHeight(uiNode, Dimension(number, static_cast<DimensionUnit>(unit)));
 }
 
-float GetSpanLineHeight(ArkUINodeHandle node)
+float GetSpanLineHeight(CJMP_ArkUINodeHandle node)
 {
     auto* uiNode = reinterpret_cast<UINode*>(node);
     CHECK_NULL_RETURN(uiNode, 0.0f);
     return SpanModelNG::GetTextLineHeight(uiNode).ConvertToVp();
 }
 
-void ResetSpanLineHeight(ArkUINodeHandle node)
+void ResetSpanLineHeight(CJMP_ArkUINodeHandle node)
 {
     auto* uiNode = reinterpret_cast<UINode*>(node);
     CHECK_NULL_VOID(uiNode);
     SpanModelNG::ResetLineHeight(uiNode);
 }
 
-void SetSpanFontStyle(ArkUINodeHandle node, int32_t value)
+void SetSpanFontStyle(CJMP_ArkUINodeHandle node, int32_t value)
 {
     auto* uiNode = reinterpret_cast<UINode*>(node);
     CHECK_NULL_VOID(uiNode);
     SpanModelNG::SetItalicFontStyle(uiNode, static_cast<Ace::FontStyle>(value));
 }
 
-int32_t GetSpanFontStyle(ArkUINodeHandle node)
+int32_t GetSpanFontStyle(CJMP_ArkUINodeHandle node)
 {
-    int32_t defaultFontStyle = static_cast<int32_t>(DEFAULT_FONT_STYLE_VALUE);
+    int32_t defaultFontStyle = static_cast<int32_t>(DEFAULT_CJMP_FONT_STYLE_VALUE);
     auto* uiNode = reinterpret_cast<UINode*>(node);
     CHECK_NULL_RETURN(uiNode, defaultFontStyle);
     return static_cast<int32_t>(SpanModelNG::GetFontStyle(uiNode));
 }
 
-void ResetSpanFontStyle(ArkUINodeHandle node)
+void ResetSpanFontStyle(CJMP_ArkUINodeHandle node)
 {
     auto* uiNode = reinterpret_cast<UINode*>(node);
     CHECK_NULL_VOID(uiNode);
     SpanModelNG::ResetItalicFontStyle(uiNode);
 }
 
-void SetSpanFontSize(ArkUINodeHandle node, ArkUI_Float32 number, ArkUI_Int32 unit)
+void SetSpanFontSize(CJMP_ArkUINodeHandle node, ArkUI_Float32 number, CJMP_ArkUI_Int32 unit)
 {
     auto* uiNode = reinterpret_cast<UINode*>(node);
     CHECK_NULL_VOID(uiNode);
     SpanModelNG::SetFontSize(uiNode, Dimension(number, static_cast<DimensionUnit>(unit)));
 }
 
-float GetSpanFontSize(ArkUINodeHandle node, ArkUI_Int32 unit)
+float GetSpanFontSize(CJMP_ArkUINodeHandle node, CJMP_ArkUI_Int32 unit)
 {
     auto* uiNode = reinterpret_cast<UINode*>(node);
     CHECK_NULL_RETURN(uiNode, DEFAULT_FONT_SIZE.Value());
     return SpanModelNG::GetFontSize(uiNode).GetNativeValue(static_cast<DimensionUnit>(unit));
 }
 
-void ResetSpanFontSize(ArkUINodeHandle node)
+void ResetSpanFontSize(CJMP_ArkUINodeHandle node)
 {
     auto* uiNode = reinterpret_cast<UINode*>(node);
     CHECK_NULL_VOID(uiNode);
     SpanModelNG::ResetFontSize(uiNode);
 }
 
-void SetSpanFontFamily(ArkUINodeHandle node, const char** fontFamilies, uint32_t length)
+void SetSpanFontFamily(CJMP_ArkUINodeHandle node, const char** fontFamilies, uint32_t length)
 {
     CHECK_NULL_VOID(fontFamilies);
     if (length <= 0) {
@@ -197,14 +197,14 @@ void SetSpanFontFamily(ArkUINodeHandle node, const char** fontFamilies, uint32_t
     SpanModelNG::SetFontFamily(uiNode, families);
 }
 
-void ResetSpanFontFamily(ArkUINodeHandle node)
+void ResetSpanFontFamily(CJMP_ArkUINodeHandle node)
 {
     auto* uiNode = reinterpret_cast<UINode*>(node);
     CHECK_NULL_VOID(uiNode);
     SpanModelNG::ResetFontFamily(uiNode);
 }
 
-void SetSpanDecoration(ArkUINodeHandle node, ArkUI_Int32 decoration, ArkUI_Uint32 color, ArkUI_Int32 style)
+void SetSpanDecoration(CJMP_ArkUINodeHandle node, CJMP_ArkUI_Int32 decoration, ArkUI_Uint32 color, CJMP_ArkUI_Int32 style)
 {
     auto* uiNode = reinterpret_cast<UINode*>(node);
     CHECK_NULL_VOID(uiNode);
@@ -213,7 +213,7 @@ void SetSpanDecoration(ArkUINodeHandle node, ArkUI_Int32 decoration, ArkUI_Uint3
     SpanModelNG::SetTextDecorationColor(uiNode, Color(color));
 }
 
-void GetSpanDecoration(ArkUINodeHandle node, ArkUITextDecorationType* decoration)
+void GetSpanDecoration(CJMP_ArkUINodeHandle node, ArkUITextDecorationType* decoration)
 {
     CHECK_NULL_VOID(decoration);
     auto* uiNode = reinterpret_cast<UINode*>(node);
@@ -223,7 +223,7 @@ void GetSpanDecoration(ArkUINodeHandle node, ArkUITextDecorationType* decoration
     decoration->style = static_cast<int32_t>(SpanModelNG::GetTextDecorationStyle(uiNode));
 }
 
-void ResetSpanDecoration(ArkUINodeHandle node)
+void ResetSpanDecoration(CJMP_ArkUINodeHandle node)
 {
     auto* uiNode = reinterpret_cast<UINode*>(node);
     CHECK_NULL_VOID(uiNode);
@@ -232,28 +232,28 @@ void ResetSpanDecoration(ArkUINodeHandle node)
     SpanModelNG::ResetTextDecorationColor(uiNode);
 }
 
-void SetSpanFontColor(ArkUINodeHandle node, uint32_t textColor)
+void SetSpanFontColor(CJMP_ArkUINodeHandle node, uint32_t textColor)
 {
     auto* uiNode = reinterpret_cast<UINode*>(node);
     CHECK_NULL_VOID(uiNode);
     SpanModelNG::SetTextColor(uiNode, Color(textColor));
 }
 
-uint32_t GetSpanFontColor(ArkUINodeHandle node)
+uint32_t GetSpanFontColor(CJMP_ArkUINodeHandle node)
 {
     auto* uiNode = reinterpret_cast<UINode*>(node);
     CHECK_NULL_RETURN(uiNode, Color::BLACK.GetValue());
     return SpanModelNG::GetFontColor(uiNode).GetValue();
 }
 
-void ResetSpanFontColor(ArkUINodeHandle node)
+void ResetSpanFontColor(CJMP_ArkUINodeHandle node)
 {
     auto* uiNode = reinterpret_cast<UINode*>(node);
     CHECK_NULL_VOID(uiNode);
     SpanModelNG::ResetTextColor(uiNode);
 }
 
-void SetSpanLetterSpacing(ArkUINodeHandle node, const struct ArkUIStringAndFloat* letterSpacingValue)
+void SetSpanLetterSpacing(CJMP_ArkUINodeHandle node, const struct ArkUIStringAndFloat* letterSpacingValue)
 {
     auto* uiNode = reinterpret_cast<UINode*>(node);
     CHECK_NULL_VOID(uiNode);
@@ -266,42 +266,42 @@ void SetSpanLetterSpacing(ArkUINodeHandle node, const struct ArkUIStringAndFloat
     SpanModelNG::SetLetterSpacing(uiNode, result);
 }
 
-float GetSpanLetterSpacing(ArkUINodeHandle node)
+float GetSpanLetterSpacing(CJMP_ArkUINodeHandle node)
 {
     auto* uiNode = reinterpret_cast<UINode*>(node);
     CHECK_NULL_RETURN(uiNode, 0.0f);
     return SpanModelNG::GetLetterSpacing(uiNode).ConvertToVp();
 }
 
-void ResetSpanLetterSpacing(ArkUINodeHandle node)
+void ResetSpanLetterSpacing(CJMP_ArkUINodeHandle node)
 {
     auto* uiNode = reinterpret_cast<UINode*>(node);
     CHECK_NULL_VOID(uiNode);
     SpanModelNG::ResetLetterSpacing(uiNode);
 }
 
-void SetSpanBaselineOffset(ArkUINodeHandle node, ArkUI_Float32 value, ArkUI_Int32 unit)
+void SetSpanBaselineOffset(CJMP_ArkUINodeHandle node, ArkUI_Float32 value, CJMP_ArkUI_Int32 unit)
 {
     auto* uiNode = reinterpret_cast<UINode*>(node);
     CHECK_NULL_VOID(uiNode);
     SpanModelNG::SetBaselineOffset(uiNode, CalcDimension(value, (DimensionUnit)unit));
 }
 
-float GetSpanBaselineOffset(ArkUINodeHandle node)
+float GetSpanBaselineOffset(CJMP_ArkUINodeHandle node)
 {
     auto* uiNode = reinterpret_cast<UINode*>(node);
     CHECK_NULL_RETURN(uiNode, 0.0f);
     return SpanModelNG::GetBaselineOffset(uiNode).ConvertToVp();
 }
 
-void ResetSpanBaselineOffset(ArkUINodeHandle node)
+void ResetSpanBaselineOffset(CJMP_ArkUINodeHandle node)
 {
     auto* uiNode = reinterpret_cast<UINode*>(node);
     CHECK_NULL_VOID(uiNode);
     SpanModelNG::SetBaselineOffset(uiNode, DEFAULT_BASELINE_OFFSET);
 }
 
-void SetSpanFont(ArkUINodeHandle node, const struct ArkUIFontStruct* fontInfo)
+void SetSpanFont(CJMP_ArkUINodeHandle node, const struct ArkUIFontStruct* fontInfo)
 {
     CHECK_NULL_VOID(fontInfo);
     auto* uiNode = reinterpret_cast<UINode*>(node);
@@ -321,7 +321,7 @@ void SetSpanFont(ArkUINodeHandle node, const struct ArkUIFontStruct* fontInfo)
     SpanModelNG::SetFont(uiNode, font);
 }
 
-void ResetSpanFont(ArkUINodeHandle node)
+void ResetSpanFont(CJMP_ArkUINodeHandle node)
 {
     auto* uiNode = reinterpret_cast<UINode*>(node);
     CHECK_NULL_VOID(uiNode);
@@ -329,7 +329,7 @@ void ResetSpanFont(ArkUINodeHandle node)
 }
 
 void SetSpanTextBackgroundStyle(
-    ArkUINodeHandle node, ArkUI_Uint32 color, const ArkUI_Float32* values, const ArkUI_Int32* units, ArkUI_Int32 length)
+    CJMP_ArkUINodeHandle node, ArkUI_Uint32 color, const ArkUI_Float32* values, const CJMP_ArkUI_Int32* units, CJMP_ArkUI_Int32 length)
 {
     auto* uiNode = reinterpret_cast<UINode*>(node);
     CHECK_NULL_VOID(uiNode);
@@ -348,7 +348,7 @@ void SetSpanTextBackgroundStyle(
     SpanModelNG::SetTextBackgroundStyle(uiNode, font);
 }
 
-void ResetSpanTextBackgroundStyle(ArkUINodeHandle node)
+void ResetSpanTextBackgroundStyle(CJMP_ArkUINodeHandle node)
 {
     auto* uiNode = reinterpret_cast<UINode*>(node);
     CHECK_NULL_VOID(uiNode);
@@ -364,7 +364,7 @@ void ResetSpanTextBackgroundStyle(ArkUINodeHandle node)
     SpanModelNG::SetTextBackgroundStyle(uiNode, font);
 }
 
-void GetSpanTextBackgroundStyle(ArkUINodeHandle node, ArkUITextBackgroundStyleOptions* options)
+void GetSpanTextBackgroundStyle(CJMP_ArkUINodeHandle node, ArkUITextBackgroundStyleOptions* options)
 {
     auto* uiNode = reinterpret_cast<UINode*>(node);
     CHECK_NULL_VOID(uiNode);
@@ -376,7 +376,7 @@ void GetSpanTextBackgroundStyle(ArkUINodeHandle node, ArkUITextBackgroundStyleOp
     options->bottomLeft = styleOptions.backgroundRadius->radiusBottomLeft->Value();
 }
 
-void SetTextTextShadow(ArkUINodeHandle node, struct ArkUITextShadowStruct* shadows, ArkUI_Uint32 length)
+void SetTextTextShadow(CJMP_ArkUINodeHandle node, struct ArkUITextShadowStruct* shadows, ArkUI_Uint32 length)
 {
     CHECK_NULL_VOID(shadows);
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
@@ -396,7 +396,7 @@ void SetTextTextShadow(ArkUINodeHandle node, struct ArkUITextShadowStruct* shado
     SpanModelNG::SetTextShadow(frameNode, shadowList);
 }
 
-void GetTextShadow(ArkUINodeHandle node, ArkUITextShadowStruct* shadow, uint32_t size)
+void GetTextShadow(CJMP_ArkUINodeHandle node, ArkUITextShadowStruct* shadow, uint32_t size)
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_VOID(frameNode);
@@ -415,7 +415,7 @@ void GetTextShadow(ArkUINodeHandle node, ArkUITextShadowStruct* shadow, uint32_t
     }
 }
 
-void ResetTextTextShadow(ArkUINodeHandle node)
+void ResetTextTextShadow(CJMP_ArkUINodeHandle node)
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_VOID(frameNode);
@@ -451,13 +451,13 @@ const CJUISpanModifier* GetCJUISpanModifier()
     return &modifier;
 }
 
-void SetCustomSpanOnMeasure(ArkUINodeHandle node, void* extraParam)
+void SetCustomSpanOnMeasure(CJMP_ArkUINodeHandle node, void* extraParam)
 {
     auto* frameNode = reinterpret_cast<CustomSpanNode*>(node);
     CHECK_NULL_VOID(frameNode);
     std::function<CustomSpanMetrics(CustomSpanMeasureInfo)> onMeasureFunc =
         [node, extraParam](CustomSpanMeasureInfo customSpanMeasureInfo) -> CustomSpanMetrics {
-        ArkUICustomNodeEvent event;
+        CJMP_ArkUICustomNodeEvent event;
         event.kind = ArkUIAPINodeFlags::CUSTOM_MEASURE;
         event.extraParam = reinterpret_cast<intptr_t>(extraParam);
         event.numberData[0].f32 = customSpanMeasureInfo.fontSize;
@@ -471,18 +471,18 @@ void SetCustomSpanOnMeasure(ArkUINodeHandle node, void* extraParam)
     frameNode->GetSpanItem()->onMeasure = onMeasureFunc;
 }
 
-void SetCustomSpanOnDraw(ArkUINodeHandle node, void* extraParam)
+void SetCustomSpanOnDraw(CJMP_ArkUINodeHandle node, void* extraParam)
 {
     auto* frameNode = reinterpret_cast<CustomSpanNode*>(node);
     CHECK_NULL_VOID(frameNode);
     std::function<void(NG::DrawingContext&, CustomSpanOptions)> onDrawFunc =
         [node, extraParam](NG::DrawingContext& context, CustomSpanOptions customSpanOptions) {
             auto canvas = reinterpret_cast<uintptr_t>(&context.canvas);
-            ArkUICustomNodeEvent event;
+            CJMP_ArkUICustomNodeEvent event;
             event.kind = ArkUIAPINodeFlags::CUSTOM_DRAW;
             event.extraParam = reinterpret_cast<intptr_t>(extraParam);
-            event.data[NUM_0] = (ArkUI_Int32)(canvas & 0xffffffff);
-            event.data[NUM_1] = (ArkUI_Int32)((static_cast<uint64_t>(canvas) >> NUM_32) & 0xffffffff);
+            event.data[NUM_0] = (CJMP_ArkUI_Int32)(canvas & 0xffffffff);
+            event.data[NUM_1] = (CJMP_ArkUI_Int32)((static_cast<uint64_t>(canvas) >> NUM_32) & 0xffffffff);
             event.data[NUM_2] = context.width;
             event.data[NUM_3] = context.height;
             event.canvas = reinterpret_cast<intptr_t>(&context.canvas);
@@ -493,7 +493,7 @@ void SetCustomSpanOnDraw(ArkUINodeHandle node, void* extraParam)
             // clip
             context.canvas.Save();
             auto clipInnerRect = RSRect(0, 0, context.width, context.height);
-            context.canvas.ClipRect(clipInnerRect, RSClipOp::INTERSECT);
+            context.canvas.ClipRect(clipInnerRect, RSClipOp::CJMP_INTERSECT);
             SendArkUIAsyncCustomEvent(&event);
             context.canvas.Restore();
         };

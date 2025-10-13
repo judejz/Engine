@@ -249,7 +249,7 @@ void RSSurfaceRenderNode::PrepareRenderBeforeChildren(RSPaintFilterCanvas& canva
     // Clip by bounds
     canvas.ClipRect(
         Drawing::Rect(0, 0, std::floor(properties.GetBoundsWidth()), std::floor(properties.GetBoundsHeight())),
-        Drawing::ClipOp::INTERSECT, false);
+        Drawing::ClipOp::CJMP_INTERSECT, false);
 
     // Extract srcDest and dstRect from Drawing::Canvas, localCLipBounds as SrcRect, deviceClipBounds as DstRect
     auto deviceClipRect = canvas.GetDeviceClipBounds();
@@ -586,10 +586,10 @@ void RSSurfaceRenderNode::ProcessAnimatePropertyBeforeChildren(RSPaintFilterCanv
     RSPropertiesPainter::DrawOutline(property, canvas);
 
     if (!property.GetCornerRadius().IsZero()) {
-        canvas.ClipRoundRect(RSPropertiesPainter::RRect2DrawingRRect(absClipRRect), Drawing::ClipOp::INTERSECT, true);
+        canvas.ClipRoundRect(RSPropertiesPainter::RRect2DrawingRRect(absClipRRect), Drawing::ClipOp::CJMP_INTERSECT, true);
     } else {
         canvas.ClipRect(Drawing::Rect(0, 0, property.GetBoundsWidth(), property.GetBoundsHeight()),
-            Drawing::ClipOp::INTERSECT, false);
+            Drawing::ClipOp::CJMP_INTERSECT, false);
     }
 
 #ifndef ROSEN_CROSS_PLATFORM

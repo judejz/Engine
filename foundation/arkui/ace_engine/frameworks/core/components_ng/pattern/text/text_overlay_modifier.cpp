@@ -50,7 +50,7 @@ void TextOverlayModifier::onDraw(DrawingContext& drawingContext)
     drawingContext.canvas.AttachBrush(brush);
 
     if (contentRect_.has_value() && isClip_ && isClip_->Get()) {
-        drawingContext.canvas.ClipRect(ToRSRect(contentRect_.value()), RSClipOp::INTERSECT);
+        drawingContext.canvas.ClipRect(ToRSRect(contentRect_.value()), RSClipOp::CJMP_INTERSECT);
     }
 
     auto paintOffset = paintOffset_->Get();

@@ -49,7 +49,7 @@ void SelectOverlayPattern::OnAttachToFrameNode()
     UpdateHandleHotZone();
     auto gesture = host->GetOrCreateGestureEventHub();
     if (overlayMode_ == SelectOverlayMode::MENU_ONLY) {
-        gesture->SetHitTestMode(HitTestMode::HTMTRANSPARENT_SELF);
+        gesture->SetHitTestMode(CJMP_HitTestMode::HTMTRANSPARENT_SELF);
         return;
     }
     gesture->SetHitTestMode(info_->hitTestMode);
@@ -706,7 +706,7 @@ void SelectOverlayPattern::HiddenHandle()
     secondHandleRegion_.Reset();
     std::vector<DimensionRect> responseRegion;
     host->GetOrCreateGestureEventHub()->SetResponseRegion(responseRegion);
-    host->GetOrCreateGestureEventHub()->SetHitTestMode(HitTestMode::HTMNONE);
+    host->GetOrCreateGestureEventHub()->SetHitTestMode(CJMP_HitTestMode::HTMNONE);
     host->GetOrCreateGestureEventHub()->RemoveClickEvent(clickEvent_);
     host->GetOrCreateGestureEventHub()->RemovePanEvent(panEvent_);
     host->MarkDirtyNode(PROPERTY_UPDATE_RENDER);

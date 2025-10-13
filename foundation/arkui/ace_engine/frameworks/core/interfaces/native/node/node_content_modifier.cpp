@@ -23,7 +23,7 @@
 namespace OHOS::Ace::NG {
 namespace {
 
-ArkUI_Int32 AddChild(ArkUINodeContentHandle content, ArkUINodeHandle child)
+CJMP_ArkUI_Int32 AddChild(ArkUINodeContentHandle content, CJMP_ArkUINodeHandle child)
 {
     CHECK_NULL_RETURN(content, ERROR_CODE_PARAM_INVALID);
     CHECK_NULL_RETURN(child, ERROR_CODE_PARAM_INVALID);
@@ -33,7 +33,7 @@ ArkUI_Int32 AddChild(ArkUINodeContentHandle content, ArkUINodeHandle child)
     return ERROR_CODE_NO_ERROR;
 }
 
-ArkUI_Int32 InsertChild(ArkUINodeContentHandle content, ArkUINodeHandle child, ArkUI_Int32 position)
+CJMP_ArkUI_Int32 InsertChild(ArkUINodeContentHandle content, CJMP_ArkUINodeHandle child, CJMP_ArkUI_Int32 position)
 {
     CHECK_NULL_RETURN(content, ERROR_CODE_PARAM_INVALID);
     CHECK_NULL_RETURN(child, ERROR_CODE_PARAM_INVALID);
@@ -43,7 +43,7 @@ ArkUI_Int32 InsertChild(ArkUINodeContentHandle content, ArkUINodeHandle child, A
     return ERROR_CODE_NO_ERROR;
 }
 
-ArkUI_Int32 RemoveChild(ArkUINodeContentHandle content, ArkUINodeHandle child)
+CJMP_ArkUI_Int32 RemoveChild(ArkUINodeContentHandle content, CJMP_ArkUINodeHandle child)
 {
     CHECK_NULL_RETURN(content, ERROR_CODE_PARAM_INVALID);
     CHECK_NULL_RETURN(child, ERROR_CODE_PARAM_INVALID);
@@ -53,7 +53,7 @@ ArkUI_Int32 RemoveChild(ArkUINodeContentHandle content, ArkUINodeHandle child)
     return ERROR_CODE_NO_ERROR;
 }
 
-ArkUI_Int32 RegisterEvent(
+CJMP_ArkUI_Int32 RegisterEvent(
     ArkUINodeContentHandle content, void* userData, void (*receiver)(ArkUINodeContentEvent* event))
 {
     CHECK_NULL_RETURN(content, ERROR_CODE_PARAM_INVALID);
@@ -72,7 +72,7 @@ ArkUI_Int32 RegisterEvent(
     return ERROR_CODE_NO_ERROR;
 }
 
-ArkUI_Int32 SetUserData(ArkUINodeContentHandle content, void* userData)
+CJMP_ArkUI_Int32 SetUserData(ArkUINodeContentHandle content, void* userData)
 {
     CHECK_NULL_RETURN(content, ERROR_CODE_PARAM_INVALID);
     auto* nodeContent = reinterpret_cast<NodeContent*>(content);

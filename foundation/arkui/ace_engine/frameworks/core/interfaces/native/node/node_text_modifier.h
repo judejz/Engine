@@ -23,9 +23,9 @@
 namespace OHOS::Ace::NG::NodeModifier {
 const ArkUITextModifier* GetTextModifier();
 const CJUITextModifier* GetCJUITextModifier();
-void SetOnDetectResultUpdate(ArkUINodeHandle node, void* extraParam);
+void SetOnDetectResultUpdate(CJMP_ArkUINodeHandle node, void* extraParam);
 
-void ResetOnDetectResultUpdate(ArkUINodeHandle node);
+void ResetOnDetectResultUpdate(CJMP_ArkUINodeHandle node);
 } // namespace OHOS::Ace::NG::NodeModifier
 
 #endif // FRAMEWORKS_INTERFACE_INNER_API_NATIVE_NODE_TEXT_MODIFIER_H

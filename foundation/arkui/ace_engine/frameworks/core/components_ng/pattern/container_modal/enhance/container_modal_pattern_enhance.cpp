@@ -115,7 +115,7 @@ void ContainerModalPatternEnhance::ShowTitle(bool isShow, bool hasDeco, bool nee
     AddOrRemovePanEvent(gestureRow);
     UpdateGestureRowVisible();
     InitColumnTouchTestFunc();
-    controlButtonsNode->SetHitTestMode(HitTestMode::HTMTRANSPARENT_SELF);
+    controlButtonsNode->SetHitTestMode(CJMP_HitTestMode::HTMTRANSPARENT_SELF);
     auto stack = GetStackNode();
     CHECK_NULL_VOID(stack);
     stack->UpdateInspectorId(CONTAINER_MODAL_STACK_ID);

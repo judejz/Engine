@@ -51,7 +51,7 @@ SubMenuExpandingMode ParseSubMenuExpandingMode(int32_t subMenuExpandingMode)
     return mode;
 }
 
-void SetMenuDivider(ArkUINodeHandle node, ArkUIMenuDividerOptions* dividerInfo, bool isGroupDivider)
+void SetMenuDivider(CJMP_ArkUINodeHandle node, ArkUIMenuDividerOptions* dividerInfo, bool isGroupDivider)
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_VOID(frameNode);
@@ -73,7 +73,7 @@ void SetMenuDivider(ArkUINodeHandle node, ArkUIMenuDividerOptions* dividerInfo, 
     }
 }
 
-void ResetMenuDivider(ArkUINodeHandle node, bool isGroupDivider)
+void ResetMenuDivider(CJMP_ArkUINodeHandle node, bool isGroupDivider)
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_VOID(frameNode);
@@ -89,14 +89,14 @@ void ResetMenuDivider(ArkUINodeHandle node, bool isGroupDivider)
     }
 }
 
-void SetMenuFontColor(ArkUINodeHandle node, uint32_t color)
+void SetMenuFontColor(CJMP_ArkUINodeHandle node, uint32_t color)
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_VOID(frameNode);
     MenuModelNG::SetFontColor(frameNode, Color(color));
 }
 
-void ResetMenuFontColor(ArkUINodeHandle node)
+void ResetMenuFontColor(CJMP_ArkUINodeHandle node)
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_VOID(frameNode);
@@ -104,7 +104,7 @@ void ResetMenuFontColor(ArkUINodeHandle node)
     MenuModelNG::SetFontColor(frameNode, color);
 }
 
-void SetMenuFont(ArkUINodeHandle node, const char* fontInfo, int32_t styleVal)
+void SetMenuFont(CJMP_ArkUINodeHandle node, const char* fontInfo, int32_t styleVal)
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_VOID(frameNode);
@@ -141,7 +141,7 @@ void SetMenuFont(ArkUINodeHandle node, const char* fontInfo, int32_t styleVal)
     }
 }
 
-void ResetMenuFont(ArkUINodeHandle node)
+void ResetMenuFont(CJMP_ArkUINodeHandle node)
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_VOID(frameNode);
@@ -153,7 +153,7 @@ void ResetMenuFont(ArkUINodeHandle node)
     MenuModelNG::SetFontFamily(frameNode, Framework::ConvertStrToFontFamilies(DEFAULT_FONT_FAMILY));
 }
 
-void SetRadius(ArkUINodeHandle node, const ArkUI_Float32* values, const int32_t* units)
+void SetRadius(CJMP_ArkUINodeHandle node, const ArkUI_Float32* values, const int32_t* units)
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_VOID(frameNode);
@@ -167,14 +167,14 @@ void SetRadius(ArkUINodeHandle node, const ArkUI_Float32* values, const int32_t*
     MenuModelNG::SetBorderRadius(frameNode, topLeft, topRight, bottomLeft, bottomRight);
 }
 
-void ResetRadius(ArkUINodeHandle node)
+void ResetRadius(CJMP_ArkUINodeHandle node)
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_VOID(frameNode);
     MenuModelNG::ResetBorderRadius(frameNode);
 }
 
-void SetMenuWidth(ArkUINodeHandle node, ArkUI_Float32 value, int32_t unit)
+void SetMenuWidth(CJMP_ArkUINodeHandle node, ArkUI_Float32 value, int32_t unit)
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_VOID(frameNode);
@@ -182,7 +182,7 @@ void SetMenuWidth(ArkUINodeHandle node, ArkUI_Float32 value, int32_t unit)
     MenuModelNG::SetWidth(frameNode, width);
 }
 
-void ResetMenuWidth(ArkUINodeHandle node)
+void ResetMenuWidth(CJMP_ArkUINodeHandle node)
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_VOID(frameNode);
@@ -190,27 +190,27 @@ void ResetMenuWidth(ArkUINodeHandle node)
     MenuModelNG::SetWidth(frameNode, reset);
 }
 
-void SetMenuItemDivider(ArkUINodeHandle node, ArkUIMenuDividerOptions* menuItemDividerInfo)
+void SetMenuItemDivider(CJMP_ArkUINodeHandle node, ArkUIMenuDividerOptions* menuItemDividerInfo)
 {
     SetMenuDivider(node, menuItemDividerInfo, false);
 }
 
-void ResetMenuItemDivider(ArkUINodeHandle node)
+void ResetMenuItemDivider(CJMP_ArkUINodeHandle node)
 {
     ResetMenuDivider(node, false);
 }
 
-void SetMenuItemGroupDivider(ArkUINodeHandle node, ArkUIMenuDividerOptions* menuItemGroupDividerInfo)
+void SetMenuItemGroupDivider(CJMP_ArkUINodeHandle node, ArkUIMenuDividerOptions* menuItemGroupDividerInfo)
 {
     SetMenuDivider(node, menuItemGroupDividerInfo, true);
 }
 
-void ResetMenuItemGroupDivider(ArkUINodeHandle node)
+void ResetMenuItemGroupDivider(CJMP_ArkUINodeHandle node)
 {
     ResetMenuDivider(node, true);
 }
 
-void SetSubMenuExpandingMode(ArkUINodeHandle node, ArkUI_Int32 modeParam)
+void SetSubMenuExpandingMode(CJMP_ArkUINodeHandle node, CJMP_ArkUI_Int32 modeParam)
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_VOID(frameNode);
@@ -219,7 +219,7 @@ void SetSubMenuExpandingMode(ArkUINodeHandle node, ArkUI_Int32 modeParam)
     MenuModelNG::SetExpandingMode(frameNode, subMenuExpandingMode);
 }
 
-void ResetSubMenuExpandingMode(ArkUINodeHandle node)
+void ResetSubMenuExpandingMode(CJMP_ArkUINodeHandle node)
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_VOID(frameNode);

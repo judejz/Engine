@@ -22,42 +22,42 @@
 #include "core/components_ng/base/view_abstract.h"
 
 namespace OHOS::Ace::NG {
-void SetColor(ArkUINodeHandle node, ArkUI_Uint32 value)
+void SetColor(CJMP_ArkUINodeHandle node, ArkUI_Uint32 value)
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_VOID(frameNode);
     BlankModelNG::SetColor(frameNode, Color(value));
 }
 
-void ResetColor(ArkUINodeHandle node)
+void ResetColor(CJMP_ArkUINodeHandle node)
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_VOID(frameNode);
     BlankModelNG::SetColor(frameNode, Color::TRANSPARENT);
 }
 
-void SetBlankHeight(ArkUINodeHandle node, ArkUI_Float32 heightValue, ArkUI_Int32 heightUnit)
+void SetBlankHeight(CJMP_ArkUINodeHandle node, ArkUI_Float32 heightValue, CJMP_ArkUI_Int32 heightUnit)
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_VOID(frameNode);
     BlankModelNG::SetHeight(frameNode, CalcDimension(heightValue, (DimensionUnit)heightUnit));
 }
 
-void ResetBlankHeight(ArkUINodeHandle node)
+void ResetBlankHeight(CJMP_ArkUINodeHandle node)
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_VOID(frameNode);
     ViewAbstract::ClearWidthOrHeight(frameNode, false);
 }
 
-void SetBlankMin(ArkUINodeHandle node, ArkUI_Float32 minValue, ArkUI_Int32 minUnit)
+void SetBlankMin(CJMP_ArkUINodeHandle node, ArkUI_Float32 minValue, CJMP_ArkUI_Int32 minUnit)
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_VOID(frameNode);
     BlankModelNG::SetBlankMin(frameNode, CalcDimension(minValue, (DimensionUnit)minUnit));
 }
 
-void ResetBlankMin(ArkUINodeHandle node)
+void ResetBlankMin(CJMP_ArkUINodeHandle node)
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_VOID(frameNode);

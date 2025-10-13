@@ -13,8 +13,8 @@
  * limitations under the License.
  */
 
-#ifndef C_INCLUDE_DRAWING_GPU_SURFACE_H
-#define C_INCLUDE_DRAWING_GPU_SURFACE_H
+#ifndef CJMP_C_INCLUDE_DRAWING_GPU_SURFACE_H
+#define CJMP_C_INCLUDE_DRAWING_GPU_SURFACE_H
 
 /**
  * @addtogroup Drawing
@@ -31,7 +31,7 @@
 /**
  * @file drawing_surface.h
  *
- * @brief Declares functions related to the <b>OH_Drawing_Surface</b> object in the drawing module.
+ * @brief Declares functions related to the <b>CJMP_Drawing_Surface</b> object in the drawing module.
  *
  * @since 12
  * @version 1.0
@@ -44,39 +44,39 @@ extern "C" {
 #endif
 
 /**
- * @brief Creates an <b>OH_Drawing_Surface</b> object on GPU indicated by context.
+ * @brief Creates an <b>CJMP_Drawing_Surface</b> object on GPU indicated by context.
  *
  * @syscap SystemCapability.Graphic.Graphic2D.NativeDrawing
- * @param OH_Drawing_GpuContext Indicates the pointer to an <b>OH_Drawing_GpuContext</b> object.
+ * @param CJMP_Drawing_GpuContext Indicates the pointer to an <b>CJMP_Drawing_GpuContext</b> object.
  * @param bool Indicates whether an allocation should count against a cache budget.
- * @param OH_Drawing_Image_Info Indicates the image info.
- * @return Returns the pointer to the <b>OH_Drawing_Surface</b> object created.
+ * @param CJMP_Drawing_Image_Info Indicates the image info.
+ * @return Returns the pointer to the <b>CJMP_Drawing_Surface</b> object created.
  * @since 12
  * @version 1.0
  */
-OH_Drawing_Surface* OH_Drawing_SurfaceCreateFromGpuContext(OH_Drawing_GpuContext*, bool, OH_Drawing_Image_Info);
+CJMP_Drawing_Surface* CJMP_Drawing_SurfaceCreateFromGpuContext(CJMP_Drawing_GpuContext*, bool, CJMP_Drawing_Image_Info);
 
 /**
  * @brief Gets the canvas that draws into surface.
  *
  * @syscap SystemCapability.Graphic.Graphic2D.NativeDrawing
- * @param OH_Drawing_Surface Indicates the pointer to an <b>OH_Drawing_Surface</b> object.
- * @return Returns the pointer to the <b>OH_Drawing_Canvas</b> object. The returned pointer does not need to be managed
+ * @param CJMP_Drawing_Surface Indicates the pointer to an <b>CJMP_Drawing_Surface</b> object.
+ * @return Returns the pointer to the <b>CJMP_Drawing_Canvas</b> object. The returned pointer does not need to be managed
  *         by the caller.
  * @since 12
  * @version 1.0
  */
-OH_Drawing_Canvas* OH_Drawing_SurfaceGetCanvas(OH_Drawing_Surface*);
+CJMP_Drawing_Canvas* CJMP_Drawing_SurfaceGetCanvas(CJMP_Drawing_Surface*);
 
 /**
- * @brief Destroys an <b>OH_Drawing_Surface</b> object and reclaims the memory occupied by the object.
+ * @brief Destroys an <b>CJMP_Drawing_Surface</b> object and reclaims the memory occupied by the object.
  *
  * @syscap SystemCapability.Graphic.Graphic2D.NativeDrawing
- * @param OH_Drawing_Surface Indicates the pointer to an <b>OH_Drawing_Surface</b> object.
+ * @param CJMP_Drawing_Surface Indicates the pointer to an <b>CJMP_Drawing_Surface</b> object.
  * @since 12
  * @version 1.0
  */
-void OH_Drawing_SurfaceDestroy(OH_Drawing_Surface*);
+void CJMP_Drawing_SurfaceDestroy(CJMP_Drawing_Surface*);
 
 #ifdef __cplusplus
 }

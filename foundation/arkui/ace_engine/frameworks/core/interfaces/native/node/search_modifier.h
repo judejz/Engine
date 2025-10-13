@@ -21,11 +21,11 @@
 namespace OHOS::Ace::NG::NodeModifier {
 const ArkUISearchModifier* GetSearchModifier();
 const CJUISearchModifier* GetCJUISearchModifier();
-void SetOnSearchSubmit(ArkUINodeHandle node, void* extraParam);
-void SetOnSearchChange(ArkUINodeHandle node, void* extraParam);
-void SetOnSearchCopy(ArkUINodeHandle node, void* extraParam);
-void SetOnSearchCut(ArkUINodeHandle node, void* extraParam);
-void SetOnSearchPaste(ArkUINodeHandle node, void* extraParam);
+void SetOnSearchSubmit(CJMP_ArkUINodeHandle node, void* extraParam);
+void SetOnSearchChange(CJMP_ArkUINodeHandle node, void* extraParam);
+void SetOnSearchCopy(CJMP_ArkUINodeHandle node, void* extraParam);
+void SetOnSearchCut(CJMP_ArkUINodeHandle node, void* extraParam);
+void SetOnSearchPaste(CJMP_ArkUINodeHandle node, void* extraParam);
 } // namespace OHOS::Ace::NG::NodeModifier
 
 #endif // FRAMEWORKS_INTERFACE_INNER_API_NATIVE_NODE_SEARCH_MODIFIER_H

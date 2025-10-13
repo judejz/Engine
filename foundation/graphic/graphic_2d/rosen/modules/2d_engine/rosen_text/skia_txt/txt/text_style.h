@@ -13,8 +13,8 @@
  * limitations under the License.
  */
 
-#ifndef ROSEN_MODULES_SPTEXT_TEXT_STYLE_H
-#define ROSEN_MODULES_SPTEXT_TEXT_STYLE_H
+#ifndef ROSEN_MODULES_SPTEXT_CJMP_TEXT_STYLE_H
+#define ROSEN_MODULES_SPTEXT_CJMP_TEXT_STYLE_H
 
 #include <map>
 #include <optional>
@@ -144,4 +144,4 @@ public:
 } // namespace Rosen
 } // namespace OHOS
 
-#endif // ROSEN_MODULES_SPTEXT_TEXT_STYLE_H
+#endif // ROSEN_MODULES_SPTEXT_CJMP_TEXT_STYLE_H

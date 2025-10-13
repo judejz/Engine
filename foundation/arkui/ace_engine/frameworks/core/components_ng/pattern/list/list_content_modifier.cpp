@@ -47,7 +47,7 @@ void ListContentModifier::onDraw(DrawingContext& context)
         auto size = clipSize_->Get();
         auto clipRect =
             RSRect(offset.GetX(), offset.GetY(), offset.GetX() + size.Width(), offset.GetY() + size.Height());
-        context.canvas.ClipRect(clipRect, RSClipOp::INTERSECT);
+        context.canvas.ClipRect(clipRect, RSClipOp::CJMP_INTERSECT);
     }
 
     CHECK_NULL_VOID(dividerList_);

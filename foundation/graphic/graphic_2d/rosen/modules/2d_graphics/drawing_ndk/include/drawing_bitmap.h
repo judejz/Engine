@@ -13,8 +13,8 @@
  * limitations under the License.
  */
 
-#ifndef C_INCLUDE_DRAWING_BITMAP_H
-#define C_INCLUDE_DRAWING_BITMAP_H
+#ifndef CJMP_C_INCLUDE_DRAWING_BITMAP_H
+#define CJMP_C_INCLUDE_DRAWING_BITMAP_H
 
 /**
  * @addtogroup Drawing
@@ -51,134 +51,134 @@ extern "C" {
  */
 typedef struct {
     /** Storage format of bitmap pixels */
-    OH_Drawing_ColorFormat colorFormat;
+    CJMP_Drawing_ColorFormat colorFormat;
     /** Alpha format of bitmap pixels */
-    OH_Drawing_AlphaFormat alphaFormat;
-} OH_Drawing_BitmapFormat;
+    CJMP_Drawing_AlphaFormat alphaFormat;
+} CJMP_Drawing_BitmapFormat;
 
 /**
- * @brief Creates an <b>OH_Drawing_Bitmap</b> object.
+ * @brief Creates an <b>CJMP_Drawing_Bitmap</b> object.
  *
  * @syscap SystemCapability.Graphic.Graphic2D.NativeDrawing
- * @return Returns the pointer to the <b>OH_Drawing_Bitmap</b> object created.
+ * @return Returns the pointer to the <b>CJMP_Drawing_Bitmap</b> object created.
  * @since 8
  * @version 1.0
  */
-OH_Drawing_Bitmap* OH_Drawing_BitmapCreate(void);
+CJMP_Drawing_Bitmap* CJMP_Drawing_BitmapCreate(void);
 
 /**
- * @brief Destroys an <b>OH_Drawing_Bitmap</b> object and reclaims the memory occupied by the object.
+ * @brief Destroys an <b>CJMP_Drawing_Bitmap</b> object and reclaims the memory occupied by the object.
  *
  * @syscap SystemCapability.Graphic.Graphic2D.NativeDrawing
- * @param OH_Drawing_Bitmap Indicates the pointer to an <b>OH_Drawing_Bitmap</b> object.
+ * @param CJMP_Drawing_Bitmap Indicates the pointer to an <b>CJMP_Drawing_Bitmap</b> object.
  * @since 8
  * @version 1.0
  */
-void OH_Drawing_BitmapDestroy(OH_Drawing_Bitmap*);
+void CJMP_Drawing_BitmapDestroy(CJMP_Drawing_Bitmap*);
 
 /**
- * @brief Creates an <b>OH_Drawing_Bitmap</b> object with <b>OH_Drawing_Image_Info</b> object
+ * @brief Creates an <b>CJMP_Drawing_Bitmap</b> object with <b>CJMP_Drawing_Image_Info</b> object
  * and sets the mem address or pixel storage.
  *
  * @syscap SystemCapability.Graphic.Graphic2D.NativeDrawing
- * @param OH_Drawing_Image_Info Indicates the pointer to an <b>OH_Drawing_Image_Info</b> object.
+ * @param CJMP_Drawing_Image_Info Indicates the pointer to an <b>CJMP_Drawing_Image_Info</b> object.
  * @param pixels the pointer to memory address or pixel storage.
  * @param rowBytes size of pixel row or larger.
- * @return Returns the pointer to the <b>OH_Drawing_Bitmap</b> object created.
+ * @return Returns the pointer to the <b>CJMP_Drawing_Bitmap</b> object created.
  * @since 12
  * @version 1.0
  */
-OH_Drawing_Bitmap* OH_Drawing_BitmapCreateFromPixels(OH_Drawing_Image_Info*, void* pixels, uint32_t rowBytes);
+CJMP_Drawing_Bitmap* CJMP_Drawing_BitmapCreateFromPixels(CJMP_Drawing_Image_Info*, void* pixels, uint32_t rowBytes);
 
 /**
- * @brief Initializes the width and height of an <b>OH_Drawing_Bitmap</b> object
+ * @brief Initializes the width and height of an <b>CJMP_Drawing_Bitmap</b> object
  * and sets the pixel format for the bitmap.
  *
  * @syscap SystemCapability.Graphic.Graphic2D.NativeDrawing
- * @param OH_Drawing_Bitmap Indicates the pointer to an <b>OH_Drawing_Bitmap</b> object.
+ * @param CJMP_Drawing_Bitmap Indicates the pointer to an <b>CJMP_Drawing_Bitmap</b> object.
  * @param width Indicates the width of the bitmap to be initialized.
  * @param height Indicates the height of the bitmap to be initialized.
- * @param OH_Drawing_BitmapFormat Indicates the pixel format of the bitmap to be initialized,
+ * @param CJMP_Drawing_BitmapFormat Indicates the pixel format of the bitmap to be initialized,
  *                                including the pixel color type and alpha type.
  * @since 8
  * @version 1.0
  */
-void OH_Drawing_BitmapBuild(
-    OH_Drawing_Bitmap*, const uint32_t width, const uint32_t height, const OH_Drawing_BitmapFormat*);
+void CJMP_Drawing_BitmapBuild(
+    CJMP_Drawing_Bitmap*, const uint32_t width, const uint32_t height, const CJMP_Drawing_BitmapFormat*);
 
 /**
  * @brief Obtains the width of a bitmap.
  *
  * @syscap SystemCapability.Graphic.Graphic2D.NativeDrawing
- * @param OH_Drawing_Bitmap Indicates the pointer to an <b>OH_Drawing_Bitmap</b> object.
+ * @param CJMP_Drawing_Bitmap Indicates the pointer to an <b>CJMP_Drawing_Bitmap</b> object.
  * @return Returns the width.
  * @since 8
  * @version 1.0
  */
-uint32_t OH_Drawing_BitmapGetWidth(OH_Drawing_Bitmap*);
+uint32_t CJMP_Drawing_BitmapGetWidth(CJMP_Drawing_Bitmap*);
 
 /**
  * @brief Obtains the height of a bitmap.
  *
  * @syscap SystemCapability.Graphic.Graphic2D.NativeDrawing
- * @param OH_Drawing_Bitmap Indicates the pointer to an <b>OH_Drawing_Bitmap</b> object.
+ * @param CJMP_Drawing_Bitmap Indicates the pointer to an <b>CJMP_Drawing_Bitmap</b> object.
  * @return Returns the height.
  * @since 8
  * @version 1.0
  */
-uint32_t OH_Drawing_BitmapGetHeight(OH_Drawing_Bitmap*);
+uint32_t CJMP_Drawing_BitmapGetHeight(CJMP_Drawing_Bitmap*);
 
 /**
  * @brief Obtains the color format of a bitmap.
  *
  * @syscap SystemCapability.Graphic.Graphic2D.NativeDrawing
- * @param OH_Drawing_Bitmap Indicates the pointer to an <b>OH_Drawing_Bitmap</b> object.
+ * @param CJMP_Drawing_Bitmap Indicates the pointer to an <b>CJMP_Drawing_Bitmap</b> object.
  * @return Returns the bitmap color format.
  * @since 12
  * @version 1.0
  */
-OH_Drawing_ColorFormat OH_Drawing_BitmapGetColorFormat(OH_Drawing_Bitmap*);
+CJMP_Drawing_ColorFormat CJMP_Drawing_BitmapGetColorFormat(CJMP_Drawing_Bitmap*);
 
 /**
  * @brief Obtains the alpha format of a bitmap.
  *
  * @syscap SystemCapability.Graphic.Graphic2D.NativeDrawing
- * @param OH_Drawing_Bitmap Indicates the pointer to an <b>OH_Drawing_Bitmap</b> object.
+ * @param CJMP_Drawing_Bitmap Indicates the pointer to an <b>CJMP_Drawing_Bitmap</b> object.
  * @return Returns the bitmap alpha format.
  * @since 12
  * @version 1.0
  */
-OH_Drawing_AlphaFormat OH_Drawing_BitmapGetAlphaFormat(OH_Drawing_Bitmap*);
+CJMP_Drawing_AlphaFormat CJMP_Drawing_BitmapGetAlphaFormat(CJMP_Drawing_Bitmap*);
 
 /**
  * @brief Obtains the pixel address of a bitmap. You can use this address to obtain the pixel data of the bitmap.
  *
  * @syscap SystemCapability.Graphic.Graphic2D.NativeDrawing
- * @param OH_Drawing_Bitmap Indicates the pointer to an <b>OH_Drawing_Bitmap</b> object.
+ * @param CJMP_Drawing_Bitmap Indicates the pointer to an <b>CJMP_Drawing_Bitmap</b> object.
  * @return Returns the pixel address.
  * @since 8
  * @version 1.0
  */
-void* OH_Drawing_BitmapGetPixels(OH_Drawing_Bitmap*);
+void* CJMP_Drawing_BitmapGetPixels(CJMP_Drawing_Bitmap*);
 
 /**
  * @brief Gets the image info.
  *
  * @syscap SystemCapability.Graphic.Graphic2D.NativeDrawing
- * @param OH_Drawing_Bitmap Indicates the pointer to an <b>OH_Drawing_Bitmap</b> object.
- * @param OH_Drawing_Image_Info Indicates the pointer to an <b>OH_Drawing_Image_Info</b> object.
+ * @param CJMP_Drawing_Bitmap Indicates the pointer to an <b>CJMP_Drawing_Bitmap</b> object.
+ * @param CJMP_Drawing_Image_Info Indicates the pointer to an <b>CJMP_Drawing_Image_Info</b> object.
  * @since 12
  * @version 1.0
  */
-void OH_Drawing_BitmapGetImageInfo(OH_Drawing_Bitmap*, OH_Drawing_Image_Info*);
+void CJMP_Drawing_BitmapGetImageInfo(CJMP_Drawing_Bitmap*, CJMP_Drawing_Image_Info*);
 
 /**
  * @brief Copies a rect of pixels from bitmap to dstPixels. Copy starts at (srcX, srcY),
  * and does not exceed bitmap width and height.
  *
  * @syscap SystemCapability.Graphic.Graphic2D.NativeDrawing
- * @param OH_Drawing_Bitmap Indicates the pointer to an <b>OH_Drawing_Bitmap</b> object.
- * @param dstInfo Indicates the pointer to an <b>OH_Drawing_Image_Info</b> object.
+ * @param CJMP_Drawing_Bitmap Indicates the pointer to an <b>CJMP_Drawing_Bitmap</b> object.
+ * @param dstInfo Indicates the pointer to an <b>CJMP_Drawing_Image_Info</b> object.
  * @param dstPixels Destination pixel storage.
  * @param dstRowBytes Destination row length.
  * @param srcX Column index whose absolute value is less than width.
@@ -187,7 +187,7 @@ void OH_Drawing_BitmapGetImageInfo(OH_Drawing_Bitmap*, OH_Drawing_Image_Info*);
  * @since 12
  * @version 1.0
  */
-bool OH_Drawing_BitmapReadPixels(OH_Drawing_Bitmap*, const OH_Drawing_Image_Info* dstInfo, void* dstPixels,
+bool CJMP_Drawing_BitmapReadPixels(CJMP_Drawing_Bitmap*, const CJMP_Drawing_Image_Info* dstInfo, void* dstPixels,
     size_t dstRowBytes, int32_t srcX, int32_t srcY);
 #ifdef __cplusplus
 }
