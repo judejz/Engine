@@ -21,17 +21,17 @@
 namespace OHOS::Ace::NG::NodeModifier {
 const ArkUIImageAnimatorModifier* GetImageAnimatorModifier();
 const CJUIImageAnimatorModifier* GetCJUIImageAnimatorModifier();
-void SetImageAnimatorOnStart(ArkUINodeHandle node, void* extraParam);
-void SetImageAnimatorOnPause(ArkUINodeHandle node, void* extraParam);
-void SetImageAnimatorOnRepeat(ArkUINodeHandle node, void* extraParam);
-void SetImageAnimatorOnCancel(ArkUINodeHandle node, void* extraParam);
-void SetImageAnimatorOnFinish(ArkUINodeHandle node, void* extraParam);
+void SetImageAnimatorOnStart(CJMP_ArkUINodeHandle node, void* extraParam);
+void SetImageAnimatorOnPause(CJMP_ArkUINodeHandle node, void* extraParam);
+void SetImageAnimatorOnRepeat(CJMP_ArkUINodeHandle node, void* extraParam);
+void SetImageAnimatorOnCancel(CJMP_ArkUINodeHandle node, void* extraParam);
+void SetImageAnimatorOnFinish(CJMP_ArkUINodeHandle node, void* extraParam);
 
-void ResetImageAnimatorOnStart(ArkUINodeHandle node);
-void ResetImageAnimatorOnPause(ArkUINodeHandle node);
-void ResetImageAnimatorOnRepeat(ArkUINodeHandle node);
-void ResetImageAnimatorOnCancel(ArkUINodeHandle node);
-void ResetImageAnimatorOnFinish(ArkUINodeHandle node);
+void ResetImageAnimatorOnStart(CJMP_ArkUINodeHandle node);
+void ResetImageAnimatorOnPause(CJMP_ArkUINodeHandle node);
+void ResetImageAnimatorOnRepeat(CJMP_ArkUINodeHandle node);
+void ResetImageAnimatorOnCancel(CJMP_ArkUINodeHandle node);
+void ResetImageAnimatorOnFinish(CJMP_ArkUINodeHandle node);
 } // namespace OHOS::Ace::NG::NodeModifier
 
 #endif // FRAMEWORKS_INTERFACE_INNER_API_NATIVE_NODE_IMAGE_ANIMATOR_MODIFIER_H

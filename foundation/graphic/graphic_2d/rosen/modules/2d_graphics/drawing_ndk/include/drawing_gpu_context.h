@@ -13,8 +13,8 @@
  * limitations under the License.
  */
 
-#ifndef C_INCLUDE_DRAWING_GPU_CONTEXT_H
-#define C_INCLUDE_DRAWING_GPU_CONTEXT_H
+#ifndef CJMP_C_INCLUDE_DRAWING_GPU_CONTEXT_H
+#define CJMP_C_INCLUDE_DRAWING_GPU_CONTEXT_H
 
 /**
  * @addtogroup Drawing
@@ -31,7 +31,7 @@
 /**
  * @file drawing_gpu_context.h
  *
- * @brief Declares functions related to the <b>OH_Drawing_GpuContext</b> object in the drawing module.
+ * @brief Declares functions related to the <b>CJMP_Drawing_GpuContext</b> object in the drawing module.
  *
  * @since 12
  * @version 1.0
@@ -52,28 +52,28 @@ extern "C" {
 typedef struct {
     /** If true this allows path mask textures to be cached */
     bool allowPathMaskCaching;
-} OH_Drawing_GpuContextOptions;
+} CJMP_Drawing_GpuContextOptions;
 
 /**
- * @brief Creates an <b>OH_Drawing_GpuContext</b> object, whose GPU backend context is GL.
+ * @brief Creates an <b>CJMP_Drawing_GpuContext</b> object, whose GPU backend context is GL.
  *
  * @syscap SystemCapability.Graphic.Graphic2D.NativeDrawing
- * @param OH_Drawing_GpuContextOptions Indicates the GPU context options.
- * @return Returns the pointer to the <b>OH_Drawing_GpuContext</b> object created.
+ * @param CJMP_Drawing_GpuContextOptions Indicates the GPU context options.
+ * @return Returns the pointer to the <b>CJMP_Drawing_GpuContext</b> object created.
  * @since 12
  * @version 1.0
  */
-OH_Drawing_GpuContext* OH_Drawing_GpuContextCreateFromGL(OH_Drawing_GpuContextOptions);
+CJMP_Drawing_GpuContext* CJMP_Drawing_GpuContextCreateFromGL(CJMP_Drawing_GpuContextOptions);
 
 /**
- * @brief Destroys an <b>OH_Drawing_GpuContext</b> object and reclaims the memory occupied by the object.
+ * @brief Destroys an <b>CJMP_Drawing_GpuContext</b> object and reclaims the memory occupied by the object.
  *
  * @syscap SystemCapability.Graphic.Graphic2D.NativeDrawing
- * @param OH_Drawing_GpuContext Indicates the pointer to an <b>OH_Drawing_GpuContext</b> object.
+ * @param CJMP_Drawing_GpuContext Indicates the pointer to an <b>CJMP_Drawing_GpuContext</b> object.
  * @since 12
  * @version 1.0
  */
-void OH_Drawing_GpuContextDestroy(OH_Drawing_GpuContext*);
+void CJMP_Drawing_GpuContextDestroy(CJMP_Drawing_GpuContext*);
 
 #ifdef __cplusplus
 }

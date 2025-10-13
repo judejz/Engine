@@ -3347,7 +3347,7 @@ void WebPattern::UpdateRunQuickMenuSelectInfo(SelectOverlayInfo& selectInfo,
     std::shared_ptr<OHOS::NWeb::NWebTouchHandleState> beginTouchHandle,
     std::shared_ptr<OHOS::NWeb::NWebTouchHandleState> endTouchHandle)
 {
-    selectInfo.hitTestMode = HitTestMode::HTMDEFAULT;
+    selectInfo.hitTestMode = CJMP_HitTestMode::HTMDEFAULT;
     isQuickMenuMouseTrigger_ = false;
     if (selectInfo.isSingleHandle) {
         selectInfo.firstHandle.isShow = IsTouchHandleShow(insertTouchHandle);
@@ -3517,7 +3517,7 @@ void WebPattern::DragDropSelectionMenu()
     CHECK_NULL_VOID(dropParams_);
     CHECK_NULL_VOID(quickMenuCallback_);
     SelectOverlayInfo selectInfo;
-    selectInfo.hitTestMode = HitTestMode::HTMDEFAULT;
+    selectInfo.hitTestMode = CJMP_HitTestMode::HTMDEFAULT;
     selectInfo.firstHandle.isShow = IsTouchHandleShow(startSelectionHandle_);
     selectInfo.firstHandle.paintRect = ComputeTouchHandleRect(startSelectionHandle_);
     selectInfo.secondHandle.isShow = IsTouchHandleShow(endSelectionHandle_);
@@ -3967,7 +3967,7 @@ void WebPattern::OnTouchSelectionChanged(std::shared_ptr<OHOS::NWeb::NWebTouchHa
             selectInfo.secondHandle.isShow = false;
             selectInfo.menuInfo.menuDisable = true;
             selectInfo.menuInfo.menuIsShow = false;
-            selectInfo.hitTestMode = HitTestMode::HTMDEFAULT;
+            selectInfo.hitTestMode = CJMP_HitTestMode::HTMDEFAULT;
             selectInfo.isHandleLineShow = false;
             RegisterSelectOverlayEvent(selectInfo);
             selectOverlayProxy_ =

@@ -19,12 +19,12 @@
 #include "core/interfaces/native/node/node_api.h"
 
 namespace OHOS::Ace::NG::NodeModifier {
-void SetOnDragStart(ArkUINodeHandle node, void* extraParam);
-void SetOnDragDrop(ArkUINodeHandle node, void* extraParam);
-void SetOnDragEnter(ArkUINodeHandle node, void* extraParam);
-void SetOnDragMove(ArkUINodeHandle node, void* extraParam);
-void SetOnDragLeave(ArkUINodeHandle node, void* extraParam);
-void SetOnDragEnd(ArkUINodeHandle node, void* extraParam);
-void SetOnPreDrag(ArkUINodeHandle node, void* extraParam);
+void SetOnDragStart(CJMP_ArkUINodeHandle node, void* extraParam);
+void SetOnDragDrop(CJMP_ArkUINodeHandle node, void* extraParam);
+void SetOnDragEnter(CJMP_ArkUINodeHandle node, void* extraParam);
+void SetOnDragMove(CJMP_ArkUINodeHandle node, void* extraParam);
+void SetOnDragLeave(CJMP_ArkUINodeHandle node, void* extraParam);
+void SetOnDragEnd(CJMP_ArkUINodeHandle node, void* extraParam);
+void SetOnPreDrag(CJMP_ArkUINodeHandle node, void* extraParam);
 } // namespace OHOS::Ace::NG::NodeModifier
 #endif // FRAMEWORKS_INTERFACE_INNER_API_NATIVE_NODE_NODE_DRAG_MODIFIER_H

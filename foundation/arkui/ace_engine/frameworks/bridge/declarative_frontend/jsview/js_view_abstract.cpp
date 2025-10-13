@@ -9590,8 +9590,8 @@ void JSViewAbstract::JsOnTouchIntercept(const JSCallbackInfo& info)
     auto jsOnTouchInterceptFunc = AceType::MakeRefPtr<JsTouchInterceptFunction>(JSRef<JSFunc>::Cast(info[0]));
     auto frameNode = AceType::WeakClaim(NG::ViewStackProcessor::GetInstance()->GetMainFrameNode());
     auto onTouchInterceptfunc = [execCtx = info.GetExecutionContext(), func = jsOnTouchInterceptFunc, node = frameNode](
-                                    TouchEventInfo& info) -> NG::HitTestMode {
-        JAVASCRIPT_EXECUTION_SCOPE_WITH_CHECK(execCtx, NG::HitTestMode::HTMDEFAULT);
+                                    TouchEventInfo& info) -> NG::CJMP_HitTestMode {
+        JAVASCRIPT_EXECUTION_SCOPE_WITH_CHECK(execCtx, NG::CJMP_HitTestMode::HTMDEFAULT);
         ACE_SCORING_EVENT("onTouchIntercept");
         PipelineContext::SetCallBackNode(node);
         return func->Execute(info);
@@ -9738,8 +9738,8 @@ void JSViewAbstract::JsHitTestBehavior(const JSCallbackInfo& info)
         return;
     }
 
-    NG::HitTestMode hitTestModeNG = NG::HitTestMode::HTMDEFAULT;
-    hitTestModeNG = static_cast<NG::HitTestMode>(info[0]->ToNumber<int32_t>());
+    NG::CJMP_HitTestMode hitTestModeNG = NG::CJMP_HitTestMode::HTMDEFAULT;
+    hitTestModeNG = static_cast<NG::CJMP_HitTestMode>(info[0]->ToNumber<int32_t>());
     ViewAbstractModel::GetInstance()->SetHitTestMode(hitTestModeNG);
 }
 
@@ -10661,7 +10661,7 @@ JSRef<JSVal> JSViewAbstract::CreateJsTextRange(const NG::MenuItemParam& menuItem
 extern "C" ACE_FORCE_EXPORT void OHOS_ACE_ParseJsMedia(void* value, void* resource)
 {
     napi_value napiValue = reinterpret_cast<napi_value>(value);
-    ArkUI_Resource* res = reinterpret_cast<ArkUI_Resource*>(resource);
+    CJMP_ArkUI_Resource* res = reinterpret_cast<CJMP_ArkUI_Resource*>(resource);
     if (!napiValue || !res) {
         return;
     }

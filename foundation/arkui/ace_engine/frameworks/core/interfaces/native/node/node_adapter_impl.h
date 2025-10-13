@@ -60,7 +60,7 @@ public:
         receiver_ = receiver;
     }
 
-    ArkUI_Int32 NotifyItemReloaded()
+    CJMP_ArkUI_Int32 NotifyItemReloaded()
     {
         if (listener_) {
             listener_->OnDataReloaded();
@@ -69,7 +69,7 @@ public:
         return ERROR_CODE_NATIVE_IMPL_NODE_ADAPTER_NO_LISTENER_ERROR;
     }
 
-    ArkUI_Int32 NotifyItemChanged(ArkUI_Uint32 startPosition, ArkUI_Uint32 itemCount)
+    CJMP_ArkUI_Int32 NotifyItemChanged(ArkUI_Uint32 startPosition, ArkUI_Uint32 itemCount)
     {
         if (listener_) {
             listener_->OnDataBulkChanged(startPosition, itemCount);
@@ -78,7 +78,7 @@ public:
         return ERROR_CODE_NATIVE_IMPL_NODE_ADAPTER_NO_LISTENER_ERROR;
     }
 
-    ArkUI_Int32 NotifyItemRemoved(ArkUI_Uint32 startPosition, ArkUI_Uint32 itemCount)
+    CJMP_ArkUI_Int32 NotifyItemRemoved(ArkUI_Uint32 startPosition, ArkUI_Uint32 itemCount)
     {
         if (listener_) {
             listener_->OnDataBulkDeleted(startPosition, itemCount);
@@ -86,7 +86,7 @@ public:
         }
         return ERROR_CODE_NATIVE_IMPL_NODE_ADAPTER_NO_LISTENER_ERROR;
     }
-    ArkUI_Int32 NotifyItemInserted(ArkUI_Uint32 startPosition, ArkUI_Uint32 itemCount)
+    CJMP_ArkUI_Int32 NotifyItemInserted(ArkUI_Uint32 startPosition, ArkUI_Uint32 itemCount)
     {
         if (listener_) {
             listener_->OnDataBulkAdded(startPosition, itemCount);
@@ -94,7 +94,7 @@ public:
         }
         return ERROR_CODE_NATIVE_IMPL_NODE_ADAPTER_NO_LISTENER_ERROR;
     }
-    ArkUI_Int32 NotifyItemMoved(ArkUI_Uint32 from, ArkUI_Uint32 to)
+    CJMP_ArkUI_Int32 NotifyItemMoved(ArkUI_Uint32 from, ArkUI_Uint32 to)
     {
         if (listener_) {
             listener_->OnDataMoveToNewPlace(from, to);
@@ -104,7 +104,7 @@ public:
     }
 
     // should manager the array memory.
-    ArkUI_Int32 GetAllItem(ArkUINodeHandle** items, ArkUI_Uint32* size);
+    CJMP_ArkUI_Int32 GetAllItem(CJMP_ArkUINodeHandle** items, ArkUI_Uint32* size);
 
     void SetHostHandle(ArkUINodeAdapterHandle handle)
     {
@@ -176,7 +176,7 @@ public:
 
     void OnEventReceived(ArkUINodeAdapterEvent* event);
 
-    void SetOnAttachToNodeFunc(std::function<void(ArkUINodeHandle)>&& func)
+    void SetOnAttachToNodeFunc(std::function<void(CJMP_ArkUINodeHandle)>&& func)
     {
         attachToNodeFunc_ = func;
     }
@@ -191,17 +191,17 @@ public:
         getChildIdFunc_ = func;
     }
 
-    void SetOnCreateNewChild(std::function<ArkUINodeHandle(uint32_t)>&& func)
+    void SetOnCreateNewChild(std::function<CJMP_ArkUINodeHandle(uint32_t)>&& func)
     {
         createNewChildFunc_ = func;
     }
 
-    void SetOnDisposeChild(std::function<void(ArkUINodeHandle, int32_t)>&& func)
+    void SetOnDisposeChild(std::function<void(CJMP_ArkUINodeHandle, int32_t)>&& func)
     {
         disposeChildFunc_ = func;
     }
 
-    void SetOnUpdateChind(std::function<void(ArkUINodeHandle, int32_t)>&& func)
+    void SetOnUpdateChind(std::function<void(CJMP_ArkUINodeHandle, int32_t)>&& func)
     {
         updateChildFunc_ = func;
     }
@@ -218,16 +218,16 @@ public:
     void NotifyItemRemoved(uint32_t start, uint32_t count);
     void NotifyItemInserted(uint32_t start, uint32_t count);
     void NotifyItemMoved(uint32_t from, uint32_t to);
-    std::vector<ArkUINodeHandle> GetAllItems();
+    std::vector<CJMP_ArkUINodeHandle> GetAllItems();
 
 private:
     ArkUINodeAdapterHandle handle_;
-    std::function<void(ArkUINodeHandle)> attachToNodeFunc_;
+    std::function<void(CJMP_ArkUINodeHandle)> attachToNodeFunc_;
     std::function<void()> detachFromNodeFunc_;
     std::function<int32_t(uint32_t)> getChildIdFunc_;
-    std::function<ArkUINodeHandle(uint32_t)> createNewChildFunc_;
-    std::function<void(ArkUINodeHandle, int32_t)> disposeChildFunc_;
-    std::function<void(ArkUINodeHandle, int32_t)> updateChildFunc_;
+    std::function<CJMP_ArkUINodeHandle(uint32_t)> createNewChildFunc_;
+    std::function<void(CJMP_ArkUINodeHandle, int32_t)> disposeChildFunc_;
+    std::function<void(CJMP_ArkUINodeHandle, int32_t)> updateChildFunc_;
 };
 
 } // namespace OHOS::Ace::NG

@@ -21,14 +21,14 @@
 #include "core/components/theme/theme_manager.h"
 
 namespace OHOS::Ace::NG {
-void SetHyperlinkColor(ArkUINodeHandle node, uint32_t color)
+void SetHyperlinkColor(CJMP_ArkUINodeHandle node, uint32_t color)
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_VOID(frameNode);
     HyperlinkModelNG::SetColor(frameNode, Color(color));
 }
 
-void ResetHyperlinkColor(ArkUINodeHandle node)
+void ResetHyperlinkColor(CJMP_ArkUINodeHandle node)
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_VOID(frameNode);
@@ -42,14 +42,14 @@ void ResetHyperlinkColor(ArkUINodeHandle node)
     HyperlinkModelNG::SetColor(frameNode, Color(hyperlinkTheme->GetTextColor()));
 }
 
-void SetHyperlinkDraggable(ArkUINodeHandle node, ArkUI_Bool draggable)
+void SetHyperlinkDraggable(CJMP_ArkUINodeHandle node, ArkUI_Bool draggable)
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_VOID(frameNode);
     HyperlinkModelNG::SetDraggable(frameNode, draggable);
 }
 
-void ResetHyperlinkDraggable(ArkUINodeHandle node)
+void ResetHyperlinkDraggable(CJMP_ArkUINodeHandle node)
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_VOID(frameNode);

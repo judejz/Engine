@@ -538,9 +538,9 @@ void RSRenderThreadVisitor::ProcessRootRenderNode(RSRootRenderNode& node)
     if (isOpDropped_) {
         canvas_->ClipRect(Drawing::Rect(curDirtyRegion_.GetLeft(), curDirtyRegion_.GetTop(), curDirtyRegion_.GetRight(),
                               curDirtyRegion_.GetBottom()),
-            Drawing::ClipOp::INTERSECT, false);
+            Drawing::ClipOp::CJMP_INTERSECT, false);
     } else {
-        canvas_->ClipRect(Drawing::Rect(0, 0, bufferWidth, bufferHeight), Drawing::ClipOp::INTERSECT, false);
+        canvas_->ClipRect(Drawing::Rect(0, 0, bufferWidth, bufferHeight), Drawing::ClipOp::CJMP_INTERSECT, false);
     }
     canvas_->Clear(Drawing::Color::COLOR_TRANSPARENT);
     isIdle_ = false;
@@ -966,7 +966,7 @@ void RSRenderThreadVisitor::ClipHoleForSurfaceNode(RSSurfaceRenderNode& node)
     auto height = std::floor(node.GetRenderProperties().GetBoundsHeight() - (2 * pixel)); // height decrease 2 pixels
     canvas_->Save();
     Drawing::Rect originRect = Drawing::Rect(x, y, width + x, height + y);
-    canvas_->ClipRect(originRect, Drawing::ClipOp::INTERSECT, false);
+    canvas_->ClipRect(originRect, Drawing::ClipOp::CJMP_INTERSECT, false);
     auto iter = surfaceCallbacks_.find(node.GetId());
     if (iter != surfaceCallbacks_.end()) {
         (iter->second)(canvas_->GetTotalMatrix().Get(Drawing::Matrix::TRANS_X),

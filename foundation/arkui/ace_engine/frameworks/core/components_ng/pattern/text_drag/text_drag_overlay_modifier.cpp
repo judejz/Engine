@@ -81,7 +81,7 @@ void TextDragOverlayModifier::PaintBackground(
         return;
     }
     canvas.Save();
-    canvas.ClipPath(path, RSClipOp::INTERSECT, true);
+    canvas.ClipPath(path, RSClipOp::CJMP_INTERSECT, true);
     std::shared_ptr<RSPath> selPath = textDragPattern->GetSelBackgroundPath();
     RSBrush selBrush;
     Color selColor = Color::WHITE;
@@ -108,7 +108,7 @@ void TextDragOverlayModifier::onDraw(DrawingContext& context)
         path = pattern->GenerateBackgroundPath(backgroundOffset_->Get(), 1 - selectedBackgroundOpacity_->Get());
     }
     PaintBackground(*path, canvas, pattern);
-    canvas.ClipPath(*pattern->GetClipPath(), RSClipOp::INTERSECT, true);
+    canvas.ClipPath(*pattern->GetClipPath(), RSClipOp::CJMP_INTERSECT, true);
     auto paragraph = pattern->GetParagraph().Upgrade();
     if (paragraph) {
         paragraph->Paint(canvas, pattern->GetTextRect().GetX(), pattern->GetTextRect().GetY());

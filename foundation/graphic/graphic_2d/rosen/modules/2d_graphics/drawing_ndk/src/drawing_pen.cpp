@@ -24,54 +24,54 @@ using namespace OHOS;
 using namespace Rosen;
 using namespace Drawing;
 
-static const Matrix* CastToMatrix(const OH_Drawing_Matrix* cMatrix)
+static const Matrix* CastToMatrix(const CJMP_Drawing_Matrix* cMatrix)
 {
     return reinterpret_cast<const Matrix*>(cMatrix);
 }
 
-static const Path* CastToPath(const OH_Drawing_Path* cPath)
+static const Path* CastToPath(const CJMP_Drawing_Path* cPath)
 {
     return reinterpret_cast<const Path*>(cPath);
 }
 
-static Path* CastToPath(OH_Drawing_Path* cPath)
+static Path* CastToPath(CJMP_Drawing_Path* cPath)
 {
     return reinterpret_cast<Path*>(cPath);
 }
 
-static Pen* CastToPen(OH_Drawing_Pen* cPen)
+static Pen* CastToPen(CJMP_Drawing_Pen* cPen)
 {
     return reinterpret_cast<Pen*>(cPen);
 }
 
-static const Pen& CastToPen(const OH_Drawing_Pen& cPen)
+static const Pen& CastToPen(const CJMP_Drawing_Pen& cPen)
 {
     return reinterpret_cast<const Pen&>(cPen);
 }
 
-static const Rect* CastToRect(const OH_Drawing_Rect* cRect)
+static const Rect* CastToRect(const CJMP_Drawing_Rect* cRect)
 {
     return reinterpret_cast<const Rect*>(cRect);
 }
 
-static ShaderEffect* CastToShaderEffect(OH_Drawing_ShaderEffect* cShaderEffect)
+static ShaderEffect* CastToShaderEffect(CJMP_Drawing_ShaderEffect* cShaderEffect)
 {
     return reinterpret_cast<ShaderEffect*>(cShaderEffect);
 }
 
-static const Filter& CastToFilter(const OH_Drawing_Filter& cFilter)
+static const Filter& CastToFilter(const CJMP_Drawing_Filter& cFilter)
 {
     return reinterpret_cast<const Filter&>(cFilter);
 }
 
-static const Filter* CastToFilter(const OH_Drawing_Filter* cFilter)
+static const Filter* CastToFilter(const CJMP_Drawing_Filter* cFilter)
 {
     return reinterpret_cast<const Filter*>(cFilter);
 }
 
-static OH_Drawing_PenLineCapStyle CapCastToCCap(Pen::CapStyle cap)
+static CJMP_Drawing_PenLineCapStyle CapCastToCCap(Pen::CapStyle cap)
 {
-    OH_Drawing_PenLineCapStyle cCap = LINE_FLAT_CAP;
+    CJMP_Drawing_PenLineCapStyle cCap = LINE_FLAT_CAP;
     switch (cap) {
         case Pen::CapStyle::FLAT_CAP:
             cCap = LINE_FLAT_CAP;
@@ -88,7 +88,7 @@ static OH_Drawing_PenLineCapStyle CapCastToCCap(Pen::CapStyle cap)
     return cCap;
 }
 
-static Pen::CapStyle CCapCastToCap(OH_Drawing_PenLineCapStyle cCap)
+static Pen::CapStyle CCapCastToCap(CJMP_Drawing_PenLineCapStyle cCap)
 {
     Pen::CapStyle cap = Pen::CapStyle::FLAT_CAP;
     switch (cCap) {
@@ -107,22 +107,22 @@ static Pen::CapStyle CCapCastToCap(OH_Drawing_PenLineCapStyle cCap)
     return cap;
 }
 
-OH_Drawing_Pen* OH_Drawing_PenCreate()
+CJMP_Drawing_Pen* CJMP_Drawing_PenCreate()
 {
-    return (OH_Drawing_Pen*)new Pen;
+    return (CJMP_Drawing_Pen*)new Pen;
 }
 
-OH_Drawing_Pen* OH_Drawing_PenCopy(OH_Drawing_Pen* cPen)
+CJMP_Drawing_Pen* CJMP_Drawing_PenCopy(CJMP_Drawing_Pen* cPen)
 {
     Pen* pen = CastToPen(cPen);
     if (pen == nullptr) {
-        g_drawingErrorCode = OH_DRAWING_ERROR_INVALID_PARAMETER;
+        g_drawingErrorCode = CJMP_DRAWING_ERROR_INVALID_PARAMETER;
         return nullptr;
     }
-    return (OH_Drawing_Pen*)new Pen(*pen);
+    return (CJMP_Drawing_Pen*)new Pen(*pen);
 }
 
-void OH_Drawing_PenDestroy(OH_Drawing_Pen* cPen)
+void CJMP_Drawing_PenDestroy(CJMP_Drawing_Pen* cPen)
 {
     if (!cPen) {
         return;
@@ -130,158 +130,158 @@ void OH_Drawing_PenDestroy(OH_Drawing_Pen* cPen)
     delete CastToPen(cPen);
 }
 
-bool OH_Drawing_PenIsAntiAlias(const OH_Drawing_Pen* cPen)
+bool CJMP_Drawing_PenIsAntiAlias(const CJMP_Drawing_Pen* cPen)
 {
     if (cPen == nullptr) {
-        g_drawingErrorCode = OH_DRAWING_ERROR_INVALID_PARAMETER;
+        g_drawingErrorCode = CJMP_DRAWING_ERROR_INVALID_PARAMETER;
         return false;
     }
     return CastToPen(*cPen).IsAntiAlias();
 }
 
-void OH_Drawing_PenSetAntiAlias(OH_Drawing_Pen* cPen, bool aa)
+void CJMP_Drawing_PenSetAntiAlias(CJMP_Drawing_Pen* cPen, bool aa)
 {
     Pen* pen = CastToPen(cPen);
     if (pen == nullptr) {
-        g_drawingErrorCode = OH_DRAWING_ERROR_INVALID_PARAMETER;
+        g_drawingErrorCode = CJMP_DRAWING_ERROR_INVALID_PARAMETER;
         return;
     }
     pen->SetAntiAlias(aa);
 }
 
-uint32_t OH_Drawing_PenGetColor(const OH_Drawing_Pen* cPen)
+uint32_t CJMP_Drawing_PenGetColor(const CJMP_Drawing_Pen* cPen)
 {
     if (cPen == nullptr) {
-        g_drawingErrorCode = OH_DRAWING_ERROR_INVALID_PARAMETER;
+        g_drawingErrorCode = CJMP_DRAWING_ERROR_INVALID_PARAMETER;
         return 0;
     }
     return CastToPen(*cPen).GetColor().CastToColorQuad();
 }
 
-void OH_Drawing_PenSetColor(OH_Drawing_Pen* cPen, uint32_t color)
+void CJMP_Drawing_PenSetColor(CJMP_Drawing_Pen* cPen, uint32_t color)
 {
     Pen* pen = CastToPen(cPen);
     if (pen == nullptr) {
-        g_drawingErrorCode = OH_DRAWING_ERROR_INVALID_PARAMETER;
+        g_drawingErrorCode = CJMP_DRAWING_ERROR_INVALID_PARAMETER;
         return;
     }
     pen->SetColor(color);
 }
 
-uint8_t OH_Drawing_PenGetAlpha(const OH_Drawing_Pen* cPen)
+uint8_t CJMP_Drawing_PenGetAlpha(const CJMP_Drawing_Pen* cPen)
 {
     if (cPen == nullptr) {
-        g_drawingErrorCode = OH_DRAWING_ERROR_INVALID_PARAMETER;
+        g_drawingErrorCode = CJMP_DRAWING_ERROR_INVALID_PARAMETER;
         return 0;
     }
     return CastToPen(*cPen).GetAlpha();
 }
 
-void OH_Drawing_PenSetAlpha(OH_Drawing_Pen* cPen, uint8_t alpha)
+void CJMP_Drawing_PenSetAlpha(CJMP_Drawing_Pen* cPen, uint8_t alpha)
 {
     Pen* pen = CastToPen(cPen);
     if (pen == nullptr) {
-        g_drawingErrorCode = OH_DRAWING_ERROR_INVALID_PARAMETER;
+        g_drawingErrorCode = CJMP_DRAWING_ERROR_INVALID_PARAMETER;
         return;
     }
     pen->SetAlpha(alpha);
 }
 
-float OH_Drawing_PenGetWidth(const OH_Drawing_Pen* cPen)
+float CJMP_Drawing_PenGetWidth(const CJMP_Drawing_Pen* cPen)
 {
     if (cPen == nullptr) {
-        g_drawingErrorCode = OH_DRAWING_ERROR_INVALID_PARAMETER;
+        g_drawingErrorCode = CJMP_DRAWING_ERROR_INVALID_PARAMETER;
         return 0.f;
     }
     return CastToPen(*cPen).GetWidth();
 }
 
-void OH_Drawing_PenSetWidth(OH_Drawing_Pen* cPen, float width)
+void CJMP_Drawing_PenSetWidth(CJMP_Drawing_Pen* cPen, float width)
 {
     Pen* pen = CastToPen(cPen);
     if (pen == nullptr) {
-        g_drawingErrorCode = OH_DRAWING_ERROR_INVALID_PARAMETER;
+        g_drawingErrorCode = CJMP_DRAWING_ERROR_INVALID_PARAMETER;
         return;
     }
     pen->SetWidth(width);
 }
 
-float OH_Drawing_PenGetMiterLimit(const OH_Drawing_Pen* cPen)
+float CJMP_Drawing_PenGetMiterLimit(const CJMP_Drawing_Pen* cPen)
 {
     if (cPen == nullptr) {
-        g_drawingErrorCode = OH_DRAWING_ERROR_INVALID_PARAMETER;
+        g_drawingErrorCode = CJMP_DRAWING_ERROR_INVALID_PARAMETER;
         return 0.f;
     }
     return CastToPen(*cPen).GetMiterLimit();
 }
 
-void OH_Drawing_PenSetMiterLimit(OH_Drawing_Pen* cPen, float miter)
+void CJMP_Drawing_PenSetMiterLimit(CJMP_Drawing_Pen* cPen, float miter)
 {
     Pen* pen = CastToPen(cPen);
     if (pen == nullptr) {
-        g_drawingErrorCode = OH_DRAWING_ERROR_INVALID_PARAMETER;
+        g_drawingErrorCode = CJMP_DRAWING_ERROR_INVALID_PARAMETER;
         return;
     }
     pen->SetMiterLimit(miter);
 }
 
-OH_Drawing_PenLineCapStyle OH_Drawing_PenGetCap(const OH_Drawing_Pen* cPen)
+CJMP_Drawing_PenLineCapStyle CJMP_Drawing_PenGetCap(const CJMP_Drawing_Pen* cPen)
 {
     if (cPen == nullptr) {
-        g_drawingErrorCode = OH_DRAWING_ERROR_INVALID_PARAMETER;
+        g_drawingErrorCode = CJMP_DRAWING_ERROR_INVALID_PARAMETER;
         return LINE_FLAT_CAP;
     }
     Pen::CapStyle cap = CastToPen(*cPen).GetCapStyle();
-    OH_Drawing_PenLineCapStyle cCap = CapCastToCCap(cap);
+    CJMP_Drawing_PenLineCapStyle cCap = CapCastToCCap(cap);
     return cCap;
 }
 
-void OH_Drawing_PenSetCap(OH_Drawing_Pen* cPen, OH_Drawing_PenLineCapStyle cCap)
+void CJMP_Drawing_PenSetCap(CJMP_Drawing_Pen* cPen, CJMP_Drawing_PenLineCapStyle cCap)
 {
     if (cCap < LINE_FLAT_CAP || cCap > LINE_ROUND_CAP) {
-        g_drawingErrorCode = OH_DRAWING_ERROR_PARAMETER_OUT_OF_RANGE;
+        g_drawingErrorCode = CJMP_DRAWING_ERROR_PARAMETER_OUT_OF_RANGE;
         return;
     }
     Pen* pen = CastToPen(cPen);
     if (pen == nullptr) {
-        g_drawingErrorCode = OH_DRAWING_ERROR_INVALID_PARAMETER;
+        g_drawingErrorCode = CJMP_DRAWING_ERROR_INVALID_PARAMETER;
         return;
     }
     Pen::CapStyle cap = CCapCastToCap(cCap);
     pen->SetCapStyle(cap);
 }
 
-OH_Drawing_PenLineJoinStyle OH_Drawing_PenGetJoin(const OH_Drawing_Pen* cPen)
+CJMP_Drawing_PenLineJoinStyle CJMP_Drawing_PenGetJoin(const CJMP_Drawing_Pen* cPen)
 {
     if (cPen == nullptr) {
-        g_drawingErrorCode = OH_DRAWING_ERROR_INVALID_PARAMETER;
+        g_drawingErrorCode = CJMP_DRAWING_ERROR_INVALID_PARAMETER;
         return LINE_MITER_JOIN;
     }
     Pen::JoinStyle join = CastToPen(*cPen).GetJoinStyle();
-    OH_Drawing_PenLineJoinStyle cJoin = static_cast<OH_Drawing_PenLineJoinStyle>(join);
+    CJMP_Drawing_PenLineJoinStyle cJoin = static_cast<CJMP_Drawing_PenLineJoinStyle>(join);
     return cJoin;
 }
 
-void OH_Drawing_PenSetJoin(OH_Drawing_Pen* cPen, OH_Drawing_PenLineJoinStyle cJoin)
+void CJMP_Drawing_PenSetJoin(CJMP_Drawing_Pen* cPen, CJMP_Drawing_PenLineJoinStyle cJoin)
 {
     if (cJoin < LINE_MITER_JOIN || cJoin > LINE_BEVEL_JOIN) {
-        g_drawingErrorCode = OH_DRAWING_ERROR_PARAMETER_OUT_OF_RANGE;
+        g_drawingErrorCode = CJMP_DRAWING_ERROR_PARAMETER_OUT_OF_RANGE;
         return;
     }
     Pen* pen = CastToPen(cPen);
     if (pen == nullptr) {
-        g_drawingErrorCode = OH_DRAWING_ERROR_INVALID_PARAMETER;
+        g_drawingErrorCode = CJMP_DRAWING_ERROR_INVALID_PARAMETER;
         return;
     }
     Pen::JoinStyle join = static_cast<Pen::JoinStyle>(cJoin);
     pen->SetJoinStyle(join);
 }
 
-void OH_Drawing_PenSetShaderEffect(OH_Drawing_Pen* cPen, OH_Drawing_ShaderEffect* cShaderEffect)
+void CJMP_Drawing_PenSetShaderEffect(CJMP_Drawing_Pen* cPen, CJMP_Drawing_ShaderEffect* cShaderEffect)
 {
     Pen* pen = CastToPen(cPen);
     if (pen == nullptr) {
-        g_drawingErrorCode = OH_DRAWING_ERROR_INVALID_PARAMETER;
+        g_drawingErrorCode = CJMP_DRAWING_ERROR_INVALID_PARAMETER;
         return;
     }
     if (cShaderEffect == nullptr) {
@@ -291,41 +291,41 @@ void OH_Drawing_PenSetShaderEffect(OH_Drawing_Pen* cPen, OH_Drawing_ShaderEffect
     pen->SetShaderEffect(std::shared_ptr<ShaderEffect> { CastToShaderEffect(cShaderEffect), [](auto p) {} });
 }
 
-void OH_Drawing_PenSetPathEffect(OH_Drawing_Pen* cPen, OH_Drawing_PathEffect* cPathEffect)
+void CJMP_Drawing_PenSetPathEffect(CJMP_Drawing_Pen* cPen, CJMP_Drawing_PathEffect* cPathEffect)
 {
     Pen* pen = CastToPen(cPen);
     if (pen == nullptr) {
-        g_drawingErrorCode = OH_DRAWING_ERROR_INVALID_PARAMETER;
+        g_drawingErrorCode = CJMP_DRAWING_ERROR_INVALID_PARAMETER;
         return;
     }
     if (cPathEffect == nullptr) {
         pen->SetPathEffect(nullptr);
         return;
     }
-    auto pathEffectHandle = Helper::CastTo<OH_Drawing_PathEffect*, NativeHandle<PathEffect>*>(cPathEffect);
+    auto pathEffectHandle = Helper::CastTo<CJMP_Drawing_PathEffect*, NativeHandle<PathEffect>*>(cPathEffect);
     pen->SetPathEffect(pathEffectHandle->value);
 }
 
-void OH_Drawing_PenSetShadowLayer(OH_Drawing_Pen* cPen, OH_Drawing_ShadowLayer* cShadowlayer)
+void CJMP_Drawing_PenSetShadowLayer(CJMP_Drawing_Pen* cPen, CJMP_Drawing_ShadowLayer* cShadowlayer)
 {
     Pen* pen = CastToPen(cPen);
     if (pen == nullptr) {
-        g_drawingErrorCode = OH_DRAWING_ERROR_INVALID_PARAMETER;
+        g_drawingErrorCode = CJMP_DRAWING_ERROR_INVALID_PARAMETER;
         return;
     }
     if (cShadowlayer == nullptr) {
         pen->SetLooper(nullptr);
         return;
     }
-    auto blurDrawLooperHandle = Helper::CastTo<OH_Drawing_ShadowLayer*, NativeHandle<BlurDrawLooper>*>(cShadowlayer);
+    auto blurDrawLooperHandle = Helper::CastTo<CJMP_Drawing_ShadowLayer*, NativeHandle<BlurDrawLooper>*>(cShadowlayer);
     pen->SetLooper(blurDrawLooperHandle->value);
 }
 
-void OH_Drawing_PenSetFilter(OH_Drawing_Pen* cPen, OH_Drawing_Filter* cFilter)
+void CJMP_Drawing_PenSetFilter(CJMP_Drawing_Pen* cPen, CJMP_Drawing_Filter* cFilter)
 {
     Pen* pen = CastToPen(cPen);
     if (pen == nullptr) {
-        g_drawingErrorCode = OH_DRAWING_ERROR_INVALID_PARAMETER;
+        g_drawingErrorCode = CJMP_DRAWING_ERROR_INVALID_PARAMETER;
         return;
     }
     if (cFilter == nullptr) {
@@ -336,50 +336,50 @@ void OH_Drawing_PenSetFilter(OH_Drawing_Pen* cPen, OH_Drawing_Filter* cFilter)
     pen->SetFilter(CastToFilter(*cFilter));
 }
 
-void OH_Drawing_PenGetFilter(OH_Drawing_Pen* cPen, OH_Drawing_Filter* cFilter)
+void CJMP_Drawing_PenGetFilter(CJMP_Drawing_Pen* cPen, CJMP_Drawing_Filter* cFilter)
 {
     Pen* pen = CastToPen(cPen);
     Filter* filter = const_cast<Filter*>(CastToFilter(cFilter));
     if (pen == nullptr || filter == nullptr) {
-        g_drawingErrorCode = OH_DRAWING_ERROR_INVALID_PARAMETER;
+        g_drawingErrorCode = CJMP_DRAWING_ERROR_INVALID_PARAMETER;
         return;
     }
     *filter = pen->GetFilter();
 }
 
-void OH_Drawing_PenSetBlendMode(OH_Drawing_Pen* cPen, OH_Drawing_BlendMode cBlendMode)
+void CJMP_Drawing_PenSetBlendMode(CJMP_Drawing_Pen* cPen, CJMP_Drawing_BlendMode cBlendMode)
 {
-    if (cBlendMode < BLEND_MODE_CLEAR || cBlendMode > BLEND_MODE_LUMINOSITY) {
-        g_drawingErrorCode = OH_DRAWING_ERROR_PARAMETER_OUT_OF_RANGE;
+    if (cBlendMode < CJMP_BLEND_MODE_CLEAR || cBlendMode > CJMP_BLEND_MODE_LUMINOSITY) {
+        g_drawingErrorCode = CJMP_DRAWING_ERROR_PARAMETER_OUT_OF_RANGE;
         return;
     }
     Pen* pen = CastToPen(cPen);
     if (pen == nullptr) {
-        g_drawingErrorCode = OH_DRAWING_ERROR_INVALID_PARAMETER;
+        g_drawingErrorCode = CJMP_DRAWING_ERROR_INVALID_PARAMETER;
         return;
     }
     pen->SetBlendMode(static_cast<BlendMode>(cBlendMode));
 }
 
-bool OH_Drawing_PenGetFillPath(OH_Drawing_Pen* cPen, const OH_Drawing_Path* src, OH_Drawing_Path* dst,
-    const OH_Drawing_Rect* cRect, const OH_Drawing_Matrix* cMatrix)
+bool CJMP_Drawing_PenGetFillPath(CJMP_Drawing_Pen* cPen, const CJMP_Drawing_Path* src, CJMP_Drawing_Path* dst,
+    const CJMP_Drawing_Rect* cRect, const CJMP_Drawing_Matrix* cMatrix)
 {
     Pen* pen = CastToPen(cPen);
     const Path* srcPath = CastToPath(src);
     Path* dstPath = CastToPath(dst);
     if (!pen || !srcPath || !dstPath) {
-        g_drawingErrorCode = OH_DRAWING_ERROR_INVALID_PARAMETER;
+        g_drawingErrorCode = CJMP_DRAWING_ERROR_INVALID_PARAMETER;
         return false;
     }
     return pen->GetFillPath(
         *srcPath, *dstPath, cRect ? CastToRect(cRect) : nullptr, cMatrix ? *CastToMatrix(cMatrix) : Matrix());
 }
 
-void OH_Drawing_PenReset(OH_Drawing_Pen* cPen)
+void CJMP_Drawing_PenReset(CJMP_Drawing_Pen* cPen)
 {
     Pen* pen = CastToPen(cPen);
     if (pen == nullptr) {
-        g_drawingErrorCode = OH_DRAWING_ERROR_INVALID_PARAMETER;
+        g_drawingErrorCode = CJMP_DRAWING_ERROR_INVALID_PARAMETER;
         return;
     }
     pen->Reset();

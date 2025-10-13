@@ -59,27 +59,27 @@ private:
     uint64_t width_ = 0;
     uint64_t height_ = 0;
 
-    OH_Drawing_Bitmap* cBitmap_ = nullptr;
-    OH_Drawing_Canvas* cCanvas_ = nullptr;
+    CJMP_Drawing_Bitmap* cBitmap_ = nullptr;
+    CJMP_Drawing_Canvas* cCanvas_ = nullptr;
 
-    OH_Drawing_Path* cPath_ = nullptr;
-    OH_Drawing_Brush* cBrush_ = nullptr;
-    OH_Drawing_Pen* cPen_ = nullptr;
+    CJMP_Drawing_Path* cPath_ = nullptr;
+    CJMP_Drawing_Brush* cBrush_ = nullptr;
+    CJMP_Drawing_Pen* cPen_ = nullptr;
     OHNativeWindow* nativeWindow_ = nullptr;
     uint32_t* mappedAddr_ = nullptr;
     BufferHandle* bufferHandle_ = nullptr;
     struct NativeWindowBuffer* buffer_ = nullptr;
     int fenceFd_ = 0;
-    OH_Drawing_ShaderEffect* shaderEffect_ = nullptr;
-    OH_Drawing_Rect* cRect_ = nullptr;
-    OH_Drawing_Point* startPt_ = nullptr;
-    OH_Drawing_Point* endPt_ = nullptr;
-    OH_Drawing_Rect* cRect2_ = nullptr;
-    OH_Drawing_Image* cImage_ = nullptr;
-    OH_Drawing_Bitmap* cBitmap2_ = nullptr;
-    OH_Drawing_SamplingOptions* cOptions_ = nullptr;
-    OH_Drawing_Point* cCenter_ = nullptr;
-    OH_Drawing_RoundRect* cRRect_ = nullptr;
+    CJMP_Drawing_ShaderEffect* shaderEffect_ = nullptr;
+    CJMP_Drawing_Rect* cRect_ = nullptr;
+    CJMP_Drawing_Point* startPt_ = nullptr;
+    CJMP_Drawing_Point* endPt_ = nullptr;
+    CJMP_Drawing_Rect* cRect2_ = nullptr;
+    CJMP_Drawing_Image* cImage_ = nullptr;
+    CJMP_Drawing_Bitmap* cBitmap2_ = nullptr;
+    CJMP_Drawing_SamplingOptions* cOptions_ = nullptr;
+    CJMP_Drawing_Point* cCenter_ = nullptr;
+    CJMP_Drawing_RoundRect* cRRect_ = nullptr;
 };
 
 #endif

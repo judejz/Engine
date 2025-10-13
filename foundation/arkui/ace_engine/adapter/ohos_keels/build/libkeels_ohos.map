@@ -252,6 +252,9 @@
       OH_ArkUI_*;
       OH_Drawing_*;
       OH_Drawing_DestroyTypographyHandler;
+      CJMP_ArkUI_*;
+      CJMP_Drawing_*;
+      CJMP_Drawing_DestroyTypographyHandler;
     };
   local:
     *;

@@ -36,7 +36,7 @@ constexpr int DEFAULT_LENGTH_OF_BAR_GRID_ALIGN = 5;
 constexpr int DEFAULT_LENGTH_OF_BAR_GRID_ALIGN_VALUES = 2;
 constexpr int DEFAULT_ANIMATION_DURATION = 300;
 
-void SetTabBarMode(ArkUINodeHandle node, ArkUI_Int32 tabsBarMode)
+void SetTabBarMode(CJMP_ArkUINodeHandle node, CJMP_ArkUI_Int32 tabsBarMode)
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_VOID(frameNode);
@@ -44,7 +44,7 @@ void SetTabBarMode(ArkUINodeHandle node, ArkUI_Int32 tabsBarMode)
     TabsModelNG::SetTabBarMode(frameNode, barMode);
 }
 void SetScrollableBarModeOptions(
-    ArkUINodeHandle node, const ArkUI_Float32 value, ArkUI_Int32 unit, ArkUI_Int32 layoutStyle)
+    CJMP_ArkUINodeHandle node, const ArkUI_Float32 value, CJMP_ArkUI_Int32 unit, CJMP_ArkUI_Int32 layoutStyle)
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_VOID(frameNode);
@@ -54,8 +54,8 @@ void SetScrollableBarModeOptions(
     option.nonScrollableLayoutStyle = (static_cast<LayoutStyle>(layoutStyle));
     TabsModelNG::SetScrollableBarModeOptions(frameNode, option);
 }
-void SetBarGridAlign(ArkUINodeHandle node, const ArkUI_Float32* values, ArkUI_Int32 valuesLength,
-    const ArkUI_Int32* units, ArkUI_Int32 unitsLength)
+void SetBarGridAlign(CJMP_ArkUINodeHandle node, const ArkUI_Float32* values, CJMP_ArkUI_Int32 valuesLength,
+    const CJMP_ArkUI_Int32* units, CJMP_ArkUI_Int32 unitsLength)
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_VOID(frameNode);
@@ -73,7 +73,7 @@ void SetBarGridAlign(ArkUINodeHandle node, const ArkUI_Float32* values, ArkUI_In
     TabsModelNG::SetBarGridAlign(frameNode, columnOption);
 }
 void SetDivider(
-    ArkUINodeHandle node, ArkUI_Uint32 color, const ArkUI_Float32* values, const ArkUI_Int32* units, ArkUI_Int32 length)
+    CJMP_ArkUINodeHandle node, ArkUI_Uint32 color, const ArkUI_Float32* values, const CJMP_ArkUI_Int32* units, CJMP_ArkUI_Int32 length)
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_VOID(frameNode);
@@ -89,62 +89,62 @@ void SetDivider(
 
     TabsModelNG::SetDivider(frameNode, divider);
 }
-void SetFadingEdge(ArkUINodeHandle node, ArkUI_Bool fadingEdge)
+void SetFadingEdge(CJMP_ArkUINodeHandle node, ArkUI_Bool fadingEdge)
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_VOID(frameNode);
     TabsModelNG::SetFadingEdge(frameNode, fadingEdge);
 }
-void SetBarBackgroundColor(ArkUINodeHandle node, ArkUI_Uint32 color)
+void SetBarBackgroundColor(CJMP_ArkUINodeHandle node, ArkUI_Uint32 color)
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_VOID(frameNode);
     TabsModelNG::SetBarBackgroundColor(frameNode, Color(color));
 }
-void SetBarBackgroundBlurStyle(ArkUINodeHandle node, ArkUI_Int32 blurStyle)
+void SetBarBackgroundBlurStyle(CJMP_ArkUINodeHandle node, CJMP_ArkUI_Int32 blurStyle)
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_VOID(frameNode);
     TabsModelNG::SetBarBackgroundBlurStyle(frameNode, static_cast<BlurStyle>(blurStyle));
 }
-void SetBarOverlap(ArkUINodeHandle node, ArkUI_Bool barOverlap)
+void SetBarOverlap(CJMP_ArkUINodeHandle node, ArkUI_Bool barOverlap)
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_VOID(frameNode);
     TabsModelNG::SetBarOverlap(frameNode, barOverlap);
 }
-void SetIsVertical(ArkUINodeHandle node, ArkUI_Bool isVertical)
+void SetIsVertical(CJMP_ArkUINodeHandle node, ArkUI_Bool isVertical)
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_VOID(frameNode);
     TabsModelNG::SetIsVertical(frameNode, isVertical);
 }
-void SetTabBarPosition(ArkUINodeHandle node, ArkUI_Int32 barVal)
+void SetTabBarPosition(CJMP_ArkUINodeHandle node, CJMP_ArkUI_Int32 barVal)
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_VOID(frameNode);
     TabsModelNG::SetTabBarPosition(frameNode, static_cast<BarPosition>(barVal));
 }
-void SetScrollable(ArkUINodeHandle node, ArkUI_Bool scrollable)
+void SetScrollable(CJMP_ArkUINodeHandle node, ArkUI_Bool scrollable)
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_VOID(frameNode);
     TabsModelNG::SetScrollable(frameNode, scrollable);
 }
-void SetBarAdaptiveHeight(ArkUINodeHandle node, ArkUI_Bool value)
+void SetBarAdaptiveHeight(CJMP_ArkUINodeHandle node, ArkUI_Bool value)
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_VOID(frameNode);
     TabsModelNG::SetBarAdaptiveHeight(frameNode, value);
 }
-void SetTabBarWidth(ArkUINodeHandle node, ArkUI_Float32 value, ArkUI_Int32 unit)
+void SetTabBarWidth(CJMP_ArkUINodeHandle node, ArkUI_Float32 value, CJMP_ArkUI_Int32 unit)
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_VOID(frameNode);
     CalcDimension width = Dimension(value, static_cast<OHOS::Ace::DimensionUnit>(unit));
     TabsModelNG::SetTabBarWidth(frameNode, width);
 }
-void SetTabBarHeight(ArkUINodeHandle node, ArkUI_Float32 value, ArkUI_Int32 unit)
+void SetTabBarHeight(CJMP_ArkUINodeHandle node, ArkUI_Float32 value, CJMP_ArkUI_Int32 unit)
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_VOID(frameNode);
@@ -152,7 +152,7 @@ void SetTabBarHeight(ArkUINodeHandle node, ArkUI_Float32 value, ArkUI_Int32 unit
     TabsModelNG::SetTabBarHeight(frameNode, width);
 }
 
-void SetAnimationDuration(ArkUINodeHandle node, ArkUI_Float32 duration)
+void SetAnimationDuration(CJMP_ArkUINodeHandle node, ArkUI_Float32 duration)
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_VOID(frameNode);
@@ -166,14 +166,14 @@ void SetAnimationDuration(ArkUINodeHandle node, ArkUI_Float32 duration)
     }
     TabsModelNG::SetAnimationDuration(frameNode, duration);
 }
-void ResetTabBarMode(ArkUINodeHandle node)
+void ResetTabBarMode(CJMP_ArkUINodeHandle node)
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_VOID(frameNode);
     TabBarMode barMode = TabBarMode::FIXED;
     TabsModelNG::SetTabBarMode(frameNode, barMode);
 }
-void ResetScrollableBarModeOptions(ArkUINodeHandle node)
+void ResetScrollableBarModeOptions(CJMP_ArkUINodeHandle node)
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_VOID(frameNode);
@@ -183,14 +183,14 @@ void ResetScrollableBarModeOptions(ArkUINodeHandle node)
     defaultOption.nonScrollableLayoutStyle = LayoutStyle::ALWAYS_CENTER;
     TabsModelNG::SetScrollableBarModeOptions(frameNode, defaultOption);
 }
-void ResetBarGridAlign(ArkUINodeHandle node)
+void ResetBarGridAlign(CJMP_ArkUINodeHandle node)
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_VOID(frameNode);
     BarGridColumnOptions columnOption;
     TabsModelNG::SetBarGridAlign(frameNode, columnOption);
 }
-void ResetDivider(ArkUINodeHandle node)
+void ResetDivider(CJMP_ArkUINodeHandle node)
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_VOID(frameNode);
@@ -201,58 +201,58 @@ void ResetDivider(ArkUINodeHandle node)
     TabsModelNG::SetDivider(frameNode, divider);
 }
 
-void ResetFadingEdge(ArkUINodeHandle node)
+void ResetFadingEdge(CJMP_ArkUINodeHandle node)
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_VOID(frameNode);
     TabsModelNG::SetFadingEdge(frameNode, true);
 }
-void ResetBarBackgroundColor(ArkUINodeHandle node)
+void ResetBarBackgroundColor(CJMP_ArkUINodeHandle node)
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_VOID(frameNode);
     TabsModelNG::SetBarBackgroundColor(frameNode, Color::BLACK.BlendOpacity(0.0f));
 }
-void ResetBarBackgroundBlurStyle(ArkUINodeHandle node)
+void ResetBarBackgroundBlurStyle(CJMP_ArkUINodeHandle node)
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_VOID(frameNode);
     TabsModelNG::SetBarBackgroundBlurStyle(frameNode, BlurStyle::NO_MATERIAL);
 }
-void ResetBarOverlap(ArkUINodeHandle node)
+void ResetBarOverlap(CJMP_ArkUINodeHandle node)
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_VOID(frameNode);
     TabsModelNG::SetBarOverlap(frameNode, false);
 }
-void ResetIsVertical(ArkUINodeHandle node)
+void ResetIsVertical(CJMP_ArkUINodeHandle node)
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_VOID(frameNode);
     TabsModelNG::SetIsVertical(frameNode, false);
 }
 
-void ResetTabBarPosition(ArkUINodeHandle node)
+void ResetTabBarPosition(CJMP_ArkUINodeHandle node)
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_VOID(frameNode);
     TabsModelNG::SetTabBarPosition(frameNode, BarPosition::START);
 }
 
-void ResetScrollable(ArkUINodeHandle node)
+void ResetScrollable(CJMP_ArkUINodeHandle node)
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_VOID(frameNode);
     TabsModelNG::SetScrollable(frameNode, true);
 }
-void ResetTabBarWidth(ArkUINodeHandle node)
+void ResetTabBarWidth(CJMP_ArkUINodeHandle node)
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_VOID(frameNode);
     CalcDimension width = Dimension(-1.0, DimensionUnit::VP);
     TabsModelNG::SetTabBarWidth(frameNode, width);
 }
-void ResetTabBarHeight(ArkUINodeHandle node)
+void ResetTabBarHeight(CJMP_ArkUINodeHandle node)
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_VOID(frameNode);
@@ -260,49 +260,49 @@ void ResetTabBarHeight(ArkUINodeHandle node)
     TabsModelNG::SetTabBarHeight(frameNode, width);
 }
 
-void ResetAnimationDuration(ArkUINodeHandle node)
+void ResetAnimationDuration(CJMP_ArkUINodeHandle node)
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_VOID(frameNode);
     TabsModelNG::SetAnimationDuration(frameNode, DEFAULT_ANIMATION_DURATION);
 }
 
-void ResetBarAdaptiveHeight(ArkUINodeHandle node)
+void ResetBarAdaptiveHeight(CJMP_ArkUINodeHandle node)
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_VOID(frameNode);
     TabsModelNG::SetBarAdaptiveHeight(frameNode, false);
 }
 
-void SetTabClip(ArkUINodeHandle node, ArkUI_Bool clipEdge)
+void SetTabClip(CJMP_ArkUINodeHandle node, ArkUI_Bool clipEdge)
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_VOID(frameNode);
     TabsModelNG::SetClipEdge(frameNode, clipEdge);
 }
 
-void ResetTabClip(ArkUINodeHandle node)
+void ResetTabClip(CJMP_ArkUINodeHandle node)
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_VOID(frameNode);
     TabsModelNG::SetClipEdge(frameNode, false);
 }
 
-void SetTabEdgeEffect(ArkUINodeHandle node, ArkUI_Uint32 edgeEffect)
+void SetTabEdgeEffect(CJMP_ArkUINodeHandle node, ArkUI_Uint32 edgeEffect)
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_VOID(frameNode);
     TabsModelNG::SetEdgeEffect(frameNode, edgeEffect);
 }
 
-void ResetTabEdgeEffect(ArkUINodeHandle node)
+void ResetTabEdgeEffect(CJMP_ArkUINodeHandle node)
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_VOID(frameNode);
     TabsModelNG::SetEdgeEffect(frameNode, NUM_0);
 }
 
-void SetTabWidthAuto(ArkUINodeHandle node)
+void SetTabWidthAuto(CJMP_ArkUINodeHandle node)
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_VOID(frameNode);
@@ -310,14 +310,14 @@ void SetTabWidthAuto(ArkUINodeHandle node)
     TabsModelNG::SetWidthAuto(frameNode, true);
 }
 
-void ResetTabWidthAuto(ArkUINodeHandle node)
+void ResetTabWidthAuto(CJMP_ArkUINodeHandle node)
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_VOID(frameNode);
     TabsModelNG::SetWidthAuto(frameNode, false);
 }
 
-void SetTabHeightAuto(ArkUINodeHandle node)
+void SetTabHeightAuto(CJMP_ArkUINodeHandle node)
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_VOID(frameNode);
@@ -325,21 +325,21 @@ void SetTabHeightAuto(ArkUINodeHandle node)
     TabsModelNG::SetHeightAuto(frameNode, true);
 }
 
-void ResetTabHeightAuto(ArkUINodeHandle node)
+void ResetTabHeightAuto(CJMP_ArkUINodeHandle node)
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_VOID(frameNode);
     TabsModelNG::SetHeightAuto(frameNode, false);
 }
 
-void SetAnimateMode(ArkUINodeHandle node, ArkUI_Uint32 mode)
+void SetAnimateMode(CJMP_ArkUINodeHandle node, ArkUI_Uint32 mode)
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_VOID(frameNode);
     TabsModelNG::SetAnimateMode(frameNode, static_cast<TabAnimateMode>(mode));
 }
 
-void ResetAnimateMode(ArkUINodeHandle node)
+void ResetAnimateMode(CJMP_ArkUINodeHandle node)
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_VOID(frameNode);

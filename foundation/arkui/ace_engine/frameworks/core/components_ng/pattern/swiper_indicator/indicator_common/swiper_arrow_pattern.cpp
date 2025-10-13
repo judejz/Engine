@@ -145,7 +145,7 @@ void SwiperArrowPattern::InitButtonEvent()
     };
     buttonTouchListenr_ = MakeRefPtr<TouchEventImpl>(std::move(touchCallback));
     arrowGestureHub->AddTouchEvent(buttonTouchListenr_);
-    arrowGestureHub->SetHitTestMode(HitTestMode::HTMBLOCK);
+    arrowGestureHub->SetHitTestMode(CJMP_HitTestMode::HTMBLOCK);
 
     auto hoverCallback = [weak = WeakClaim(this), buttonNode](bool isHovered) {
         auto pattern = weak.Upgrade();

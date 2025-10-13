@@ -29,77 +29,77 @@ constexpr ArkUI_Bool DEFAULT_LOOP = false;
 constexpr ArkUI_Bool DEFAULT_MUTED = false;
 constexpr ImageFit DEFAULT_OBJECT_FIT = ImageFit::COVER;
 
-void SetAutoPlay(ArkUINodeHandle node, ArkUI_Uint32 autoPlay)
+void SetAutoPlay(CJMP_ArkUINodeHandle node, ArkUI_Uint32 autoPlay)
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_VOID(frameNode);
     VideoModelNG::SetAutoPlay(frameNode, static_cast<ArkUI_Bool>(autoPlay));
 }
 
-void ResetAutoPlay(ArkUINodeHandle node)
+void ResetAutoPlay(CJMP_ArkUINodeHandle node)
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_VOID(frameNode);
     VideoModelNG::SetAutoPlay(frameNode, false);
 }
 
-void SetVideoObjectFit(ArkUINodeHandle node, ArkUI_Int32 objectFit)
+void SetVideoObjectFit(CJMP_ArkUINodeHandle node, CJMP_ArkUI_Int32 objectFit)
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_VOID(frameNode);
     VideoModelNG::SetObjectFit(frameNode, static_cast<ImageFit>(objectFit));
 }
 
-void ResetVideoObjectFit(ArkUINodeHandle node)
+void ResetVideoObjectFit(CJMP_ArkUINodeHandle node)
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_VOID(frameNode);
     VideoModelNG::SetObjectFit(frameNode, DEFAULT_OBJECT_FIT);
 }
 
-void SetVideoControls(ArkUINodeHandle node, ArkUI_Uint32 controlsValue)
+void SetVideoControls(CJMP_ArkUINodeHandle node, ArkUI_Uint32 controlsValue)
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_VOID(frameNode);
     VideoModelNG::SetControls(frameNode, static_cast<ArkUI_Bool>(controlsValue));
 }
 
-void ResetVideoControls(ArkUINodeHandle node)
+void ResetVideoControls(CJMP_ArkUINodeHandle node)
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_VOID(frameNode);
     VideoModelNG::SetControls(frameNode, DEFAULT_CONTROLS_VALUE);
 }
 
-void SetVideoLoop(ArkUINodeHandle node, ArkUI_Uint32 value)
+void SetVideoLoop(CJMP_ArkUINodeHandle node, ArkUI_Uint32 value)
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_VOID(frameNode);
     VideoModelNG::SetLoop(frameNode, static_cast<ArkUI_Bool>(value));
 }
 
-void ResetVideoLoop(ArkUINodeHandle node)
+void ResetVideoLoop(CJMP_ArkUINodeHandle node)
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_VOID(frameNode);
     VideoModelNG::SetLoop(frameNode, DEFAULT_LOOP);
 }
 
-void SetVideoMuted(ArkUINodeHandle node, ArkUI_Uint32 value)
+void SetVideoMuted(CJMP_ArkUINodeHandle node, ArkUI_Uint32 value)
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_VOID(frameNode);
     VideoModelNG::SetMuted(frameNode, static_cast<ArkUI_Bool>(value));
 }
 
-void ResetVideoMuted(ArkUINodeHandle node)
+void ResetVideoMuted(CJMP_ArkUINodeHandle node)
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_VOID(frameNode);
     VideoModelNG::SetMuted(frameNode, DEFAULT_MUTED);
 }
 
-void SetVideoOpacity(ArkUINodeHandle node, ArkUI_Float32 opacity)
+void SetVideoOpacity(CJMP_ArkUINodeHandle node, ArkUI_Float32 opacity)
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_VOID(frameNode);
@@ -109,7 +109,7 @@ void SetVideoOpacity(ArkUINodeHandle node, ArkUI_Float32 opacity)
     ViewAbstract::SetOpacity(frameNode, opacity);
 }
 
-void ResetVideoOpacity(ArkUINodeHandle node)
+void ResetVideoOpacity(CJMP_ArkUINodeHandle node)
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_VOID(frameNode);

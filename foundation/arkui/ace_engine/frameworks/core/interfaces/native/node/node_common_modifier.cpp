@@ -257,7 +257,7 @@ int32_t ParseAlignmentToIndex(Alignment align)
  * ...
  * @param colorsLength colors length
  */
-void SetGradientColors(NG::Gradient& gradient, const ArkUIInt32orFloat32* colors, ArkUI_Int32 colorsLength)
+void SetGradientColors(NG::Gradient& gradient, const ArkUIInt32orFloat32* colors, CJMP_ArkUI_Int32 colorsLength)
 {
     if ((colors == nullptr) || (colorsLength % NUM_3) != 0) {
         return;
@@ -354,7 +354,7 @@ GradientDirection convertToLinearGradientDirection(std::shared_ptr<LinearGradien
  * values[3] : repeating
  * @param valuesLength values length
  */
-void SetLinearGradientValues(NG::Gradient& gradient, const ArkUIInt32orFloat32* values, ArkUI_Int32 valuesLength)
+void SetLinearGradientValues(NG::Gradient& gradient, const ArkUIInt32orFloat32* values, CJMP_ArkUI_Int32 valuesLength)
 {
     if ((values == nullptr) || (valuesLength != NUM_4)) {
         return;
@@ -395,7 +395,7 @@ ArkUI_Float32 CheckAngle(const ArkUI_Float32 angle)
  * values[12] : repeating
  * @param valuesLength values length
  */
-void SetSweepGradientValues(NG::Gradient& gradient, const ArkUIInt32orFloat32* values, ArkUI_Int32 valuesLength)
+void SetSweepGradientValues(NG::Gradient& gradient, const ArkUIInt32orFloat32* values, CJMP_ArkUI_Int32 valuesLength)
 {
     if ((values == nullptr) || (valuesLength != NUM_13)) {
         return;
@@ -443,7 +443,7 @@ void SetSweepGradientValues(NG::Gradient& gradient, const ArkUIInt32orFloat32* v
  * values[9] : repeating
  * @param valuesLength values length
  */
-void SetRadialGradientValues(NG::Gradient& gradient, const ArkUIInt32orFloat32* values, ArkUI_Int32 valuesLength)
+void SetRadialGradientValues(NG::Gradient& gradient, const ArkUIInt32orFloat32* values, CJMP_ArkUI_Int32 valuesLength)
 {
     if ((values == nullptr) || (valuesLength != NUM_10)) {
         return;
@@ -480,7 +480,7 @@ void SetRadialGradientValues(NG::Gradient& gradient, const ArkUIInt32orFloat32* 
 }
 
 bool SetCalcDimension(std::optional<CalcDimension>& optDimension, const ArkUIStringAndFloat* options,
-    ArkUI_Int32 optionsLength, ArkUI_Int32 offset)
+    CJMP_ArkUI_Int32 optionsLength, CJMP_ArkUI_Int32 offset)
 {
     if ((options == nullptr) || (offset < 0) || ((offset + NUM_3) >= optionsLength)) {
         return false;
@@ -505,8 +505,8 @@ bool SetCalcDimension(std::optional<CalcDimension>& optDimension, const ArkUIStr
     return true;
 }
 
-void SetOptionalBorder(std::optional<Dimension>& optionalDimension, const ArkUI_Float32* values, ArkUI_Int32 valuesSize,
-    ArkUI_Int32& offset)
+void SetOptionalBorder(std::optional<Dimension>& optionalDimension, const ArkUI_Float32* values, CJMP_ArkUI_Int32 valuesSize,
+    CJMP_ArkUI_Int32& offset)
 {
     bool hasValue = static_cast<bool>(values[offset]);
     if (hasValue) {
@@ -517,7 +517,7 @@ void SetOptionalBorder(std::optional<Dimension>& optionalDimension, const ArkUI_
 }
 
 void SetOptionalBorderColor(
-    std::optional<Color>& optionalColor, const uint32_t* values, ArkUI_Int32 valuesSize, ArkUI_Int32& offset)
+    std::optional<Color>& optionalColor, const uint32_t* values, CJMP_ArkUI_Int32 valuesSize, CJMP_ArkUI_Int32& offset)
 {
     auto hasValue = values[offset];
     if (static_cast<bool>(hasValue)) {
@@ -527,7 +527,7 @@ void SetOptionalBorderColor(
 }
 
 void SetOptionalBorderStyle(
-    std::optional<BorderStyle>& optionalStyle, const uint32_t* values, ArkUI_Int32 valuesSize, ArkUI_Int32& offset)
+    std::optional<BorderStyle>& optionalStyle, const uint32_t* values, CJMP_ArkUI_Int32 valuesSize, CJMP_ArkUI_Int32& offset)
 {
     auto hasValue = values[offset];
     if (static_cast<bool>(hasValue)) {
@@ -537,7 +537,7 @@ void SetOptionalBorderStyle(
 }
 
 void SetBorderImageSlice(RefPtr<BorderImage>& borderImage, const std::vector<BorderImageDirection>& directions,
-    const ArkUIStringAndFloat* options, ArkUI_Int32 optionsLength, ArkUI_Int32& offset)
+    const ArkUIStringAndFloat* options, CJMP_ArkUI_Int32 optionsLength, CJMP_ArkUI_Int32& offset)
 {
     for (unsigned int index = 0; index < NUM_12; index += NUM_3) {
         std::optional<CalcDimension> optDimension;
@@ -551,7 +551,7 @@ void SetBorderImageSlice(RefPtr<BorderImage>& borderImage, const std::vector<Bor
 }
 
 void SetBorderImageRepeat(RefPtr<BorderImage>& borderImage, const ArkUIStringAndFloat* options,
-    ArkUI_Int32 optionsLength, ArkUI_Int32& offset)
+    CJMP_ArkUI_Int32 optionsLength, CJMP_ArkUI_Int32& offset)
 {
     if ((options == nullptr) || (offset < 0) || ((offset + NUM_2) >= optionsLength)) {
         return;
@@ -566,7 +566,7 @@ void SetBorderImageRepeat(RefPtr<BorderImage>& borderImage, const ArkUIStringAnd
 }
 
 void SetBorderImageWidth(RefPtr<BorderImage>& borderImage, const std::vector<BorderImageDirection>& directions,
-    const ArkUIStringAndFloat* options, ArkUI_Int32 optionsLength, ArkUI_Int32& offset)
+    const ArkUIStringAndFloat* options, CJMP_ArkUI_Int32 optionsLength, CJMP_ArkUI_Int32& offset)
 {
     for (int32_t index = 0; index < NUM_12; index += NUM_3) {
         std::optional<CalcDimension> optDimension;
@@ -580,7 +580,7 @@ void SetBorderImageWidth(RefPtr<BorderImage>& borderImage, const std::vector<Bor
 }
 
 void SetBorderImageOutset(RefPtr<BorderImage>& borderImage, const std::vector<BorderImageDirection>& directions,
-    const ArkUIStringAndFloat* options, ArkUI_Int32 optionsLength, ArkUI_Int32& offset)
+    const ArkUIStringAndFloat* options, CJMP_ArkUI_Int32 optionsLength, CJMP_ArkUI_Int32& offset)
 {
     for (unsigned int index = 0; index < NUM_12; index += NUM_3) {
         std::optional<CalcDimension> optDimension;
@@ -593,8 +593,8 @@ void SetBorderImageOutset(RefPtr<BorderImage>& borderImage, const std::vector<Bo
     offset += NUM_12;
 }
 
-void SetBorderImageFill(RefPtr<BorderImage>& borderImage, const ArkUIStringAndFloat* options, ArkUI_Int32 optionsLength,
-    ArkUI_Int32& offset)
+void SetBorderImageFill(RefPtr<BorderImage>& borderImage, const ArkUIStringAndFloat* options, CJMP_ArkUI_Int32 optionsLength,
+    CJMP_ArkUI_Int32& offset)
 {
     if ((options == nullptr) || (offset < 0) || ((offset + NUM_2) >= optionsLength)) {
         return;
@@ -636,7 +636,7 @@ void SetBorderImage(FrameNode* frameNode, const RefPtr<BorderImage>& borderImage
  * values[3] : repeating
  * @param valuesLength values length
  */
-void SetBorderImageGradientValues(NG::Gradient& gradient, const ArkUIInt32orFloat32* values, ArkUI_Int32 valuesLength)
+void SetBorderImageGradientValues(NG::Gradient& gradient, const ArkUIInt32orFloat32* values, CJMP_ArkUI_Int32 valuesLength)
 {
     if ((values == nullptr) || (valuesLength != NUM_4)) {
         return;
@@ -674,21 +674,21 @@ void SetBgImgPosition(const DimensionUnit& typeX, const DimensionUnit& typeY, Ar
     bgImgPosition.SetSizeY(animatableDimensionY);
 }
 
-void SetBackgroundColor(ArkUINodeHandle node, uint32_t color)
+void SetBackgroundColor(CJMP_ArkUINodeHandle node, uint32_t color)
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_VOID(frameNode);
     ViewAbstract::SetBackgroundColor(frameNode, Color(color));
 }
 
-void ResetBackgroundColor(ArkUINodeHandle node)
+void ResetBackgroundColor(CJMP_ArkUINodeHandle node)
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_VOID(frameNode);
     ViewAbstract::SetBackgroundColor(frameNode, Color(Color::TRANSPARENT));
 }
 
-void SetWidth(ArkUINodeHandle node, ArkUI_Float32 value, ArkUI_Int32 unit, ArkUI_CharPtr calcValue)
+void SetWidth(CJMP_ArkUINodeHandle node, ArkUI_Float32 value, CJMP_ArkUI_Int32 unit, ArkUI_CharPtr calcValue)
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_VOID(frameNode);
@@ -700,13 +700,13 @@ void SetWidth(ArkUINodeHandle node, ArkUI_Float32 value, ArkUI_Int32 unit, ArkUI
     }
 }
 
-void ResetWidth(ArkUINodeHandle node)
+void ResetWidth(CJMP_ArkUINodeHandle node)
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_VOID(frameNode);
     ViewAbstract::ClearWidthOrHeight(frameNode, true);
 }
-void SetHeight(ArkUINodeHandle node, ArkUI_Float32 value, ArkUI_Int32 unit, ArkUI_CharPtr calcValue)
+void SetHeight(CJMP_ArkUINodeHandle node, ArkUI_Float32 value, CJMP_ArkUI_Int32 unit, ArkUI_CharPtr calcValue)
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_VOID(frameNode);
@@ -717,7 +717,7 @@ void SetHeight(ArkUINodeHandle node, ArkUI_Float32 value, ArkUI_Int32 unit, ArkU
         ViewAbstract::SetHeight(frameNode, CalcLength(value, unitEnum));
     }
 }
-void ResetHeight(ArkUINodeHandle node)
+void ResetHeight(CJMP_ArkUINodeHandle node)
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_VOID(frameNode);
@@ -731,7 +731,7 @@ void ResetHeight(ArkUINodeHandle node)
  * units[0]: radius unit for TopLeft, units[1] : radius unit for TopRight
  * units[2]: radius unit for BottomLeft, units[3] : radius unit for TopRight
  */
-void SetBorderRadius(ArkUINodeHandle node, const ArkUI_Float32* values, const ArkUI_Int32* units, ArkUI_Int32 length)
+void SetBorderRadius(CJMP_ArkUINodeHandle node, const ArkUI_Float32* values, const CJMP_ArkUI_Int32* units, CJMP_ArkUI_Int32 length)
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_VOID(frameNode);
@@ -747,7 +747,7 @@ void SetBorderRadius(ArkUINodeHandle node, const ArkUI_Float32* values, const Ar
     ViewAbstract::SetBorderRadius(frameNode, borderRadius);
 }
 
-void ResetBorderRadius(ArkUINodeHandle node)
+void ResetBorderRadius(CJMP_ArkUINodeHandle node)
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_VOID(frameNode);
@@ -763,7 +763,7 @@ void ResetBorderRadius(ArkUINodeHandle node)
  * units[0]: BorderWidth unit for left, units[1] : BorderWidth unit for right
  * units[2]: BorderWidth unit for top, units[3] : BorderWidth unit for bottom
  */
-void SetBorderWidth(ArkUINodeHandle node, const ArkUI_Float32* values, const ArkUI_Int32* units, ArkUI_Int32 length)
+void SetBorderWidth(CJMP_ArkUINodeHandle node, const ArkUI_Float32* values, const CJMP_ArkUI_Int32* units, CJMP_ArkUI_Int32 length)
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_VOID(frameNode);
@@ -801,7 +801,7 @@ void SetBorderWidth(ArkUINodeHandle node, const ArkUI_Float32* values, const Ark
     ViewAbstract::SetBorderWidth(frameNode, borderWidth);
 }
 
-void ResetBorderWidth(ArkUINodeHandle node)
+void ResetBorderWidth(CJMP_ArkUINodeHandle node)
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_VOID(frameNode);
@@ -809,7 +809,7 @@ void ResetBorderWidth(ArkUINodeHandle node)
     ViewAbstract::SetBorderWidth(frameNode, borderWidth);
 }
 
-void SetTransform(ArkUINodeHandle node, const ArkUI_Float32* matrix, ArkUI_Int32 length)
+void SetTransform(CJMP_ArkUINodeHandle node, const ArkUI_Float32* matrix, CJMP_ArkUI_Int32 length)
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_VOID(frameNode);
@@ -823,7 +823,7 @@ void SetTransform(ArkUINodeHandle node, const ArkUI_Float32* matrix, ArkUI_Int32
                        matrix[NUM_3], matrix[NUM_7], matrix[NUM_11], matrix[NUM_15]));
 }
 
-void ResetTransform(ArkUINodeHandle node)
+void ResetTransform(CJMP_ArkUINodeHandle node)
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_VOID(frameNode);
@@ -841,7 +841,7 @@ void ResetTransform(ArkUINodeHandle node)
 }
 
 void SetBorderColor(
-    ArkUINodeHandle node, uint32_t topColorInt, uint32_t rightColorInt, uint32_t bottomColorInt, uint32_t leftColorInt)
+    CJMP_ArkUINodeHandle node, uint32_t topColorInt, uint32_t rightColorInt, uint32_t bottomColorInt, uint32_t leftColorInt)
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_VOID(frameNode);
@@ -855,7 +855,7 @@ void SetBorderColor(
     ViewAbstract::SetBorderColor(frameNode, borderColors);
 }
 
-void ResetBorderColor(ArkUINodeHandle node)
+void ResetBorderColor(CJMP_ArkUINodeHandle node)
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_VOID(frameNode);
@@ -868,7 +868,7 @@ void ResetBorderColor(ArkUINodeHandle node)
  * @param yValue position y unit
  * @param yUnit position y unit
  */
-void SetPosition(ArkUINodeHandle node, ArkUI_Float32 xValue, ArkUI_Int32 xUnit, ArkUI_Float32 yValue, ArkUI_Int32 yUnit)
+void SetPosition(CJMP_ArkUINodeHandle node, ArkUI_Float32 xValue, CJMP_ArkUI_Int32 xUnit, ArkUI_Float32 yValue, CJMP_ArkUI_Int32 yUnit)
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_VOID(frameNode);
@@ -877,7 +877,7 @@ void SetPosition(ArkUINodeHandle node, ArkUI_Float32 xValue, ArkUI_Int32 xUnit, 
                                              Dimension(yValue, static_cast<OHOS::Ace::DimensionUnit>(yUnit)) });
 }
 
-void ResetPosition(ArkUINodeHandle node)
+void ResetPosition(CJMP_ArkUINodeHandle node)
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_VOID(frameNode);
@@ -914,7 +914,7 @@ bool ParseEdges(OHOS::Ace::EdgesParam& edges, const ArkUIStringAndFloat* options
     return result;
 }
 
-void SetPositionEdges(ArkUINodeHandle node, const int32_t useEdges, const ArkUIStringAndFloat* options)
+void SetPositionEdges(CJMP_ArkUINodeHandle node, const int32_t useEdges, const ArkUIStringAndFloat* options)
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_VOID(frameNode);
@@ -949,7 +949,7 @@ void SetPositionEdges(ArkUINodeHandle node, const int32_t useEdges, const ArkUIS
     }
 }
 
-void ResetPositionEdges(ArkUINodeHandle node)
+void ResetPositionEdges(CJMP_ArkUINodeHandle node)
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_VOID(frameNode);
@@ -965,7 +965,7 @@ void ResetPositionEdges(ArkUINodeHandle node)
  * styles[0] : styleLeft, styles[1] : styleRight, styles[2] : styleTop, styles[3] : styleBottom
  * @param length styles length
  */
-void SetBorderStyle(ArkUINodeHandle node, const ArkUI_Int32* styles, ArkUI_Int32 length)
+void SetBorderStyle(CJMP_ArkUINodeHandle node, const CJMP_ArkUI_Int32* styles, CJMP_ArkUI_Int32 length)
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_VOID(frameNode);
@@ -984,7 +984,7 @@ void SetBorderStyle(ArkUINodeHandle node, const ArkUI_Int32* styles, ArkUI_Int32
     }
 }
 
-void ResetBorderStyle(ArkUINodeHandle node)
+void ResetBorderStyle(CJMP_ArkUINodeHandle node)
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_VOID(frameNode);
@@ -1016,7 +1016,7 @@ bool GetShadowFromTheme(ShadowStyle shadowStyle, Shadow& shadow)
  * shadows[4] : ShadowType, shadows[5] : Color, shadows[6] : IsFilled
  * @param length shadows length
  */
-void SetBackShadow(ArkUINodeHandle node, const ArkUIInt32orFloat32* shadows, ArkUI_Int32 length)
+void SetBackShadow(CJMP_ArkUINodeHandle node, const ArkUIInt32orFloat32* shadows, CJMP_ArkUI_Int32 length)
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_VOID(frameNode);
@@ -1052,7 +1052,7 @@ void SetBackShadow(ArkUINodeHandle node, const ArkUIInt32orFloat32* shadows, Ark
     ViewAbstract::SetBackShadow(frameNode, shadow);
 }
 
-void ResetBackShadow(ArkUINodeHandle node)
+void ResetBackShadow(CJMP_ArkUINodeHandle node)
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_VOID(frameNode);
@@ -1060,36 +1060,36 @@ void ResetBackShadow(ArkUINodeHandle node)
     ViewAbstract::SetBackShadow(frameNode, shadow);
 }
 
-void SetHitTestBehavior(ArkUINodeHandle node, uint32_t value)
+void SetHitTestBehavior(CJMP_ArkUINodeHandle node, uint32_t value)
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_VOID(frameNode);
-    NG::HitTestMode hitTestModeNG = static_cast<NG::HitTestMode>(value);
+    NG::CJMP_HitTestMode hitTestModeNG = static_cast<NG::CJMP_HitTestMode>(value);
     ViewAbstract::SetHitTestMode(frameNode, hitTestModeNG);
 }
 
-void ResetHitTestBehavior(ArkUINodeHandle node)
+void ResetHitTestBehavior(CJMP_ArkUINodeHandle node)
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_VOID(frameNode);
-    ViewAbstract::SetHitTestMode(frameNode, NG::HitTestMode::HTMDEFAULT);
+    ViewAbstract::SetHitTestMode(frameNode, NG::CJMP_HitTestMode::HTMDEFAULT);
 }
 
-void SetZIndex(ArkUINodeHandle node, ArkUI_Int32 value)
+void SetZIndex(CJMP_ArkUINodeHandle node, CJMP_ArkUI_Int32 value)
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_VOID(frameNode);
     ViewAbstract::SetZIndex(frameNode, value);
 }
 
-void ResetZIndex(ArkUINodeHandle node)
+void ResetZIndex(CJMP_ArkUINodeHandle node)
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_VOID(frameNode);
     ViewAbstract::SetZIndex(frameNode, 0);
 }
 
-void SetOpacity(ArkUINodeHandle node, ArkUI_Float32 opacity)
+void SetOpacity(CJMP_ArkUINodeHandle node, ArkUI_Float32 opacity)
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_VOID(frameNode);
@@ -1103,14 +1103,14 @@ void SetOpacity(ArkUINodeHandle node, ArkUI_Float32 opacity)
     ViewAbstract::SetOpacity(frameNode, opacity);
 }
 
-void ResetOpacity(ArkUINodeHandle node)
+void ResetOpacity(CJMP_ArkUINodeHandle node)
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_VOID(frameNode);
     ViewAbstract::SetOpacity(frameNode, 1.0f);
 }
 
-void SetAlign(ArkUINodeHandle node, ArkUI_Int32 align)
+void SetAlign(CJMP_ArkUINodeHandle node, CJMP_ArkUI_Int32 align)
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_VOID(frameNode);
@@ -1118,7 +1118,7 @@ void SetAlign(ArkUINodeHandle node, ArkUI_Int32 align)
     ViewAbstract::SetAlign(frameNode, alignment);
 }
 
-void ResetAlign(ArkUINodeHandle node)
+void ResetAlign(CJMP_ArkUINodeHandle node)
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_VOID(frameNode);
@@ -1126,7 +1126,7 @@ void ResetAlign(ArkUINodeHandle node)
 }
 
 void SetBackdropBlur(
-    ArkUINodeHandle node, ArkUI_Float32 value, const ArkUI_Float32* blurValues, ArkUI_Int32 blurValuesSize)
+    CJMP_ArkUINodeHandle node, ArkUI_Float32 value, const ArkUI_Float32* blurValues, CJMP_ArkUI_Int32 blurValuesSize)
 {
     ArkUI_Float32 blur = 0.0f;
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
@@ -1140,7 +1140,7 @@ void SetBackdropBlur(
     ViewAbstract::SetBackdropBlur(frameNode, dimensionRadius, blurOption);
 }
 
-void ResetBackdropBlur(ArkUINodeHandle node)
+void ResetBackdropBlur(CJMP_ArkUINodeHandle node)
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_VOID(frameNode);
@@ -1150,7 +1150,7 @@ void ResetBackdropBlur(ArkUINodeHandle node)
     ViewAbstract::SetBackdropBlur(frameNode, dimensionRadius, option);
 }
 
-void SetHueRotate(ArkUINodeHandle node, ArkUI_Float32 deg)
+void SetHueRotate(CJMP_ArkUINodeHandle node, ArkUI_Float32 deg)
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_VOID(frameNode);
@@ -1161,7 +1161,7 @@ void SetHueRotate(ArkUINodeHandle node, ArkUI_Float32 deg)
     ViewAbstract::SetHueRotate(frameNode, deg);
 }
 
-void ResetHueRotate(ArkUINodeHandle node)
+void ResetHueRotate(CJMP_ArkUINodeHandle node)
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_VOID(frameNode);
@@ -1169,7 +1169,7 @@ void ResetHueRotate(ArkUINodeHandle node)
     ViewAbstract::SetHueRotate(frameNode, deg);
 }
 
-void SetInvert(ArkUINodeHandle node, ArkUI_Float32* invert, ArkUI_Int32 length)
+void SetInvert(CJMP_ArkUINodeHandle node, ArkUI_Float32* invert, CJMP_ArkUI_Int32 length)
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_VOID(frameNode);
@@ -1187,7 +1187,7 @@ void SetInvert(ArkUINodeHandle node, ArkUI_Float32* invert, ArkUI_Int32 length)
     ViewAbstract::SetInvert(frameNode, invertVariant);
 }
 
-void ResetInvert(ArkUINodeHandle node)
+void ResetInvert(CJMP_ArkUINodeHandle node)
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_VOID(frameNode);
@@ -1195,7 +1195,7 @@ void ResetInvert(ArkUINodeHandle node)
     ViewAbstract::SetInvert(frameNode, invert);
 }
 
-void SetSepia(ArkUINodeHandle node, ArkUI_Float32 sepia)
+void SetSepia(CJMP_ArkUINodeHandle node, ArkUI_Float32 sepia)
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_VOID(frameNode);
@@ -1206,7 +1206,7 @@ void SetSepia(ArkUINodeHandle node, ArkUI_Float32 sepia)
     ViewAbstract::SetSepia(frameNode, value);
 }
 
-void ResetSepia(ArkUINodeHandle node)
+void ResetSepia(CJMP_ArkUINodeHandle node)
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_VOID(frameNode);
@@ -1214,7 +1214,7 @@ void ResetSepia(ArkUINodeHandle node)
     ViewAbstract::SetSepia(frameNode, value);
 }
 
-void SetSaturate(ArkUINodeHandle node, ArkUI_Float32 saturate)
+void SetSaturate(CJMP_ArkUINodeHandle node, ArkUI_Float32 saturate)
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_VOID(frameNode);
@@ -1225,7 +1225,7 @@ void SetSaturate(ArkUINodeHandle node, ArkUI_Float32 saturate)
     ViewAbstract::SetSaturate(frameNode, value);
 }
 
-void ResetSaturate(ArkUINodeHandle node)
+void ResetSaturate(CJMP_ArkUINodeHandle node)
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_VOID(frameNode);
@@ -1233,14 +1233,14 @@ void ResetSaturate(ArkUINodeHandle node)
     ViewAbstract::SetSaturate(frameNode, value);
 }
 
-void SetColorBlend(ArkUINodeHandle node, uint32_t color)
+void SetColorBlend(CJMP_ArkUINodeHandle node, uint32_t color)
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_VOID(frameNode);
     ViewAbstract::SetColorBlend(frameNode, Color(color));
 }
 
-void ResetColorBlend(ArkUINodeHandle node)
+void ResetColorBlend(CJMP_ArkUINodeHandle node)
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_VOID(frameNode);
@@ -1248,14 +1248,14 @@ void ResetColorBlend(ArkUINodeHandle node)
     ViewAbstract::SetColorBlend(frameNode, colorBlend);
 }
 
-ArkUI_Uint32 GetColorBlend(ArkUINodeHandle node)
+ArkUI_Uint32 GetColorBlend(CJMP_ArkUINodeHandle node)
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_RETURN(frameNode, ERROR_INT_CODE);
     return ViewAbstract::GetColorBlend(frameNode).GetValue();
 }
 
-void SetGrayscale(ArkUINodeHandle node, ArkUI_Float64 grayScale)
+void SetGrayscale(CJMP_ArkUINodeHandle node, ArkUI_Float64 grayScale)
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_VOID(frameNode);
@@ -1269,7 +1269,7 @@ void SetGrayscale(ArkUINodeHandle node, ArkUI_Float64 grayScale)
     ViewAbstract::SetGrayScale(frameNode, value);
 }
 
-void ResetGrayscale(ArkUINodeHandle node)
+void ResetGrayscale(CJMP_ArkUINodeHandle node)
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_VOID(frameNode);
@@ -1277,7 +1277,7 @@ void ResetGrayscale(ArkUINodeHandle node)
     ViewAbstract::SetGrayScale(frameNode, value);
 }
 
-void SetContrast(ArkUINodeHandle node, ArkUI_Float64 contrast)
+void SetContrast(CJMP_ArkUINodeHandle node, ArkUI_Float64 contrast)
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_VOID(frameNode);
@@ -1288,7 +1288,7 @@ void SetContrast(ArkUINodeHandle node, ArkUI_Float64 contrast)
     ViewAbstract::SetContrast(frameNode, value);
 }
 
-void ResetContrast(ArkUINodeHandle node)
+void ResetContrast(CJMP_ArkUINodeHandle node)
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_VOID(frameNode);
@@ -1296,7 +1296,7 @@ void ResetContrast(ArkUINodeHandle node)
     ViewAbstract::SetContrast(frameNode, value);
 }
 
-void SetBrightness(ArkUINodeHandle node, ArkUI_Float64 brightness)
+void SetBrightness(CJMP_ArkUINodeHandle node, ArkUI_Float64 brightness)
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_VOID(frameNode);
@@ -1307,7 +1307,7 @@ void SetBrightness(ArkUINodeHandle node, ArkUI_Float64 brightness)
     ViewAbstract::SetBrightness(frameNode, value);
 }
 
-void ResetBrightness(ArkUINodeHandle node)
+void ResetBrightness(CJMP_ArkUINodeHandle node)
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_VOID(frameNode);
@@ -1315,7 +1315,7 @@ void ResetBrightness(ArkUINodeHandle node)
     ViewAbstract::SetBrightness(frameNode, value);
 }
 
-void SetBlur(ArkUINodeHandle node, ArkUI_Float32 value, const ArkUI_Float32* blurValues, ArkUI_Int32 blurValuesSize)
+void SetBlur(CJMP_ArkUINodeHandle node, ArkUI_Float32 value, const ArkUI_Float32* blurValues, CJMP_ArkUI_Int32 blurValuesSize)
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_VOID(frameNode);
@@ -1329,7 +1329,7 @@ void SetBlur(ArkUINodeHandle node, ArkUI_Float32 value, const ArkUI_Float32* blu
     ViewAbstract::SetFrontBlur(frameNode, dimensionBlur, blurOption);
 }
 
-void ResetBlur(ArkUINodeHandle node)
+void ResetBlur(CJMP_ArkUINodeHandle node)
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_VOID(frameNode);
@@ -1351,8 +1351,8 @@ void ResetBlur(ArkUINodeHandle node)
  * ...
  * @param colorsLength colors length
  */
-void SetLinearGradient(ArkUINodeHandle node, const ArkUIInt32orFloat32* values, ArkUI_Int32 valuesLength,
-    const ArkUIInt32orFloat32* colors, ArkUI_Int32 colorsLength)
+void SetLinearGradient(CJMP_ArkUINodeHandle node, const ArkUIInt32orFloat32* values, CJMP_ArkUI_Int32 valuesLength,
+    const ArkUIInt32orFloat32* colors, CJMP_ArkUI_Int32 colorsLength)
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_VOID(frameNode);
@@ -1366,7 +1366,7 @@ void SetLinearGradient(ArkUINodeHandle node, const ArkUIInt32orFloat32* values, 
     ViewAbstract::SetLinearGradient(frameNode, gradient);
 }
 
-void ResetLinearGradient(ArkUINodeHandle node)
+void ResetLinearGradient(CJMP_ArkUINodeHandle node)
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_VOID(frameNode);
@@ -1390,8 +1390,8 @@ void ResetLinearGradient(ArkUINodeHandle node)
  * ...
  * @param colorsLength colors length
  */
-void SetSweepGradient(ArkUINodeHandle node, const ArkUIInt32orFloat32* values, ArkUI_Int32 valuesLength,
-    const ArkUIInt32orFloat32* colors, ArkUI_Int32 colorsLength)
+void SetSweepGradient(CJMP_ArkUINodeHandle node, const ArkUIInt32orFloat32* values, CJMP_ArkUI_Int32 valuesLength,
+    const ArkUIInt32orFloat32* colors, CJMP_ArkUI_Int32 colorsLength)
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_VOID(frameNode);
@@ -1405,7 +1405,7 @@ void SetSweepGradient(ArkUINodeHandle node, const ArkUIInt32orFloat32* values, A
     ViewAbstract::SetSweepGradient(frameNode, gradient);
 }
 
-void ResetSweepGradient(ArkUINodeHandle node)
+void ResetSweepGradient(CJMP_ArkUINodeHandle node)
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_VOID(frameNode);
@@ -1427,8 +1427,8 @@ void ResetSweepGradient(ArkUINodeHandle node)
  * ...
  * @param colorsLength colors length
  */
-void SetRadialGradient(ArkUINodeHandle node, const ArkUIInt32orFloat32* values, ArkUI_Int32 valuesLength,
-    const ArkUIInt32orFloat32* colors, ArkUI_Int32 colorsLength)
+void SetRadialGradient(CJMP_ArkUINodeHandle node, const ArkUIInt32orFloat32* values, CJMP_ArkUI_Int32 valuesLength,
+    const ArkUIInt32orFloat32* colors, CJMP_ArkUI_Int32 colorsLength)
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_VOID(frameNode);
@@ -1442,7 +1442,7 @@ void SetRadialGradient(ArkUINodeHandle node, const ArkUIInt32orFloat32* values, 
     ViewAbstract::SetRadialGradient(frameNode, gradient);
 }
 
-void ResetRadialGradient(ArkUINodeHandle node)
+void ResetRadialGradient(CJMP_ArkUINodeHandle node)
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_VOID(frameNode);
@@ -1461,7 +1461,7 @@ void ResetRadialGradient(ArkUINodeHandle node)
  * option[9]: hasOffset
  * @param optionsLength options length
  */
-void SetOverlay(ArkUINodeHandle node, ArkUI_CharPtr text, const ArkUI_Float32* options, ArkUI_Int32 optionsLength)
+void SetOverlay(CJMP_ArkUINodeHandle node, ArkUI_CharPtr text, const ArkUI_Float32* options, CJMP_ArkUI_Int32 optionsLength)
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_VOID(frameNode);
@@ -1504,7 +1504,7 @@ void SetOverlay(ArkUINodeHandle node, ArkUI_CharPtr text, const ArkUI_Float32* o
     ViewAbstract::SetOverlay(frameNode, overlay);
 }
 
-void ResetOverlay(ArkUINodeHandle node)
+void ResetOverlay(CJMP_ArkUINodeHandle node)
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_VOID(frameNode);
@@ -1536,7 +1536,7 @@ void ResetOverlay(ArkUINodeHandle node)
  * @param optionsLength options length
  */
 void SetBorderImage(
-    ArkUINodeHandle node, ArkUI_CharPtr src, const ArkUIStringAndFloat* options, ArkUI_Int32 optionsLength)
+    CJMP_ArkUINodeHandle node, ArkUI_CharPtr src, const ArkUIStringAndFloat* options, CJMP_ArkUI_Int32 optionsLength)
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_VOID(frameNode);
@@ -1561,7 +1561,7 @@ void SetBorderImage(
     SetBorderImage(frameNode, borderImage, static_cast<uint8_t>(bitsetValue));
 }
 
-void ResetBorderImage(ArkUINodeHandle node)
+void ResetBorderImage(CJMP_ArkUINodeHandle node)
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_VOID(frameNode);
@@ -1570,8 +1570,8 @@ void ResetBorderImage(ArkUINodeHandle node)
     SetBorderImage(frameNode, borderImage, imageBorderBitsets);
 }
 
-void SetBorderImageGradient(ArkUINodeHandle node, const ArkUIInt32orFloat32* values, ArkUI_Int32 valuesLength,
-    const ArkUIInt32orFloat32* colors, ArkUI_Int32 colorsLength)
+void SetBorderImageGradient(CJMP_ArkUINodeHandle node, const ArkUIInt32orFloat32* values, CJMP_ArkUI_Int32 valuesLength,
+    const ArkUIInt32orFloat32* colors, CJMP_ArkUI_Int32 colorsLength)
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_VOID(frameNode);
@@ -1585,14 +1585,14 @@ void SetBorderImageGradient(ArkUINodeHandle node, const ArkUIInt32orFloat32* val
     ViewAbstract::SetBorderImageGradient(frameNode, gradient);
 }
 
-void SetForegroundBlurStyle(ArkUINodeHandle node, ArkUI_Int32 (*intArray)[3], ArkUI_Float32 scale,
-    const ArkUI_Float32* blurValues, ArkUI_Int32 blurValuesSize)
+void SetForegroundBlurStyle(CJMP_ArkUINodeHandle node, CJMP_ArkUI_Int32 (*intArray)[3], ArkUI_Float32 scale,
+    const ArkUI_Float32* blurValues, CJMP_ArkUI_Int32 blurValuesSize)
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_VOID(frameNode);
-    ArkUI_Int32 blurStyle = (*intArray)[NUM_0];
-    ArkUI_Int32 colorMode = (*intArray)[NUM_1];
-    ArkUI_Int32 adaptiveColor = (*intArray)[NUM_2];
+    CJMP_ArkUI_Int32 blurStyle = (*intArray)[NUM_0];
+    CJMP_ArkUI_Int32 colorMode = (*intArray)[NUM_1];
+    CJMP_ArkUI_Int32 adaptiveColor = (*intArray)[NUM_2];
     BlurStyleOption fgBlurStyle;
     if (blurStyle >= 0) {
         if (blurStyle >= static_cast<int>(BlurStyle::NO_MATERIAL) &&
@@ -1620,7 +1620,7 @@ void SetForegroundBlurStyle(ArkUINodeHandle node, ArkUI_Int32 (*intArray)[3], Ar
     ViewAbstract::SetForegroundBlurStyle(frameNode, fgBlurStyle);
 }
 
-void ResetForegroundBlurStyle(ArkUINodeHandle node)
+void ResetForegroundBlurStyle(CJMP_ArkUINodeHandle node)
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_VOID(frameNode);
@@ -1628,7 +1628,7 @@ void ResetForegroundBlurStyle(ArkUINodeHandle node)
     ViewAbstract::SetForegroundBlurStyle(frameNode, styleOption);
 }
 
-ArkUIBlurStyleOptionType GetForegroundBlurStyle(ArkUINodeHandle node)
+ArkUIBlurStyleOptionType GetForegroundBlurStyle(CJMP_ArkUINodeHandle node)
 {
     ArkUIBlurStyleOptionType styleOptionType = { 0, 0, 0, 1.0f, 0, 0 };
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
@@ -1656,8 +1656,8 @@ ArkUIBlurStyleOptionType GetForegroundBlurStyle(ArkUINodeHandle node)
  * @param stopsLength stops length
  * @param directionValue direction value
  */
-void SetLinearGradientBlur(ArkUINodeHandle node, ArkUI_Float32 blurRadius, const ArkUI_Float32* stops,
-    ArkUI_Uint32 stopsLength, ArkUI_Int32 directionValue)
+void SetLinearGradientBlur(CJMP_ArkUINodeHandle node, ArkUI_Float32 blurRadius, const ArkUI_Float32* stops,
+    ArkUI_Uint32 stopsLength, CJMP_ArkUI_Int32 directionValue)
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_VOID(frameNode);
@@ -1694,7 +1694,7 @@ void SetLinearGradientBlur(ArkUINodeHandle node, ArkUI_Float32 blurRadius, const
     ViewAbstract::SetLinearGradientBlur(frameNode, blurPara);
 }
 
-void ResetLinearGradientBlur(ArkUINodeHandle node)
+void ResetLinearGradientBlur(CJMP_ArkUINodeHandle node)
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_VOID(frameNode);
@@ -1706,14 +1706,14 @@ void ResetLinearGradientBlur(ArkUINodeHandle node)
     ViewAbstract::SetLinearGradientBlur(frameNode, blurPara);
 }
 
-void SetBackgroundBlurStyle(ArkUINodeHandle node, ArkUI_Int32 (*intArray)[3], ArkUI_Float32 scale,
-    const ArkUI_Float32* blurValues, ArkUI_Int32 blurValuesSize)
+void SetBackgroundBlurStyle(CJMP_ArkUINodeHandle node, CJMP_ArkUI_Int32 (*intArray)[3], ArkUI_Float32 scale,
+    const ArkUI_Float32* blurValues, CJMP_ArkUI_Int32 blurValuesSize)
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_VOID(frameNode);
-    ArkUI_Int32 blurStyle = (*intArray)[NUM_0];
-    ArkUI_Int32 colorMode = (*intArray)[NUM_1];
-    ArkUI_Int32 adaptiveColor = (*intArray)[NUM_2];
+    CJMP_ArkUI_Int32 blurStyle = (*intArray)[NUM_0];
+    CJMP_ArkUI_Int32 colorMode = (*intArray)[NUM_1];
+    CJMP_ArkUI_Int32 adaptiveColor = (*intArray)[NUM_2];
     BlurStyleOption bgBlurStyle;
     if (blurStyle >= 0) {
         if (blurStyle >= static_cast<int>(BlurStyle::NO_MATERIAL) &&
@@ -1739,7 +1739,7 @@ void SetBackgroundBlurStyle(ArkUINodeHandle node, ArkUI_Int32 (*intArray)[3], Ar
     ViewAbstract::SetBackgroundBlurStyle(frameNode, bgBlurStyle);
 }
 
-ArkUIBlurStyleOptionType GetBackgroundBlurStyle(ArkUINodeHandle node)
+ArkUIBlurStyleOptionType GetBackgroundBlurStyle(CJMP_ArkUINodeHandle node)
 {
     ArkUIBlurStyleOptionType styleOptionType = { 0, 0, 0, 1.0f };
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
@@ -1760,7 +1760,7 @@ ArkUIBlurStyleOptionType GetBackgroundBlurStyle(ArkUINodeHandle node)
     return styleOptionType;
 }
 
-void ResetBackgroundBlurStyle(ArkUINodeHandle node)
+void ResetBackgroundBlurStyle(CJMP_ArkUINodeHandle node)
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_VOID(frameNode);
@@ -1791,7 +1791,7 @@ void ResetBackgroundBlurStyle(ArkUINodeHandle node)
  * colorAndStyle[offset + 14], option[offset + 15]: borderStyles styleBottom(hasValue, value)
  * @param optionsLength options colorAndStyleSize
  */
-void SetBorder(ArkUINodeHandle node, const ArkUI_Float32* values, ArkUI_Int32 valuesSize, const uint32_t* colorAndStyle,
+void SetBorder(CJMP_ArkUINodeHandle node, const ArkUI_Float32* values, CJMP_ArkUI_Int32 valuesSize, const uint32_t* colorAndStyle,
     int32_t colorAndStyleSize)
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
@@ -1843,7 +1843,7 @@ void SetBorder(ArkUINodeHandle node, const ArkUI_Float32* values, ArkUI_Int32 va
     ViewAbstract::SetBorderStyle(frameNode, borderStyles);
 }
 
-void ResetBorder(ArkUINodeHandle node)
+void ResetBorder(CJMP_ArkUINodeHandle node)
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_VOID(frameNode);
@@ -1857,7 +1857,7 @@ void ResetBorder(ArkUINodeHandle node)
 }
 
 void SetBackgroundImagePosition(
-    ArkUINodeHandle node, const ArkUI_Float32* values, const ArkUI_Int32* types, ArkUI_Bool isAlign, ArkUI_Int32 size)
+    CJMP_ArkUINodeHandle node, const ArkUI_Float32* values, const CJMP_ArkUI_Int32* types, ArkUI_Bool isAlign, CJMP_ArkUI_Int32 size)
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_VOID(frameNode);
@@ -1874,7 +1874,7 @@ void SetBackgroundImagePosition(
     ViewAbstract::SetBackgroundImagePosition(frameNode, bgImgPosition);
 }
 
-void ResetBackgroundImagePosition(ArkUINodeHandle node)
+void ResetBackgroundImagePosition(CJMP_ArkUINodeHandle node)
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_VOID(frameNode);
@@ -1897,7 +1897,7 @@ void SetResizableFromVec(ImageResizableSlice& resizable, const ArkUIStringAndFlo
     }
 }
 
-void SetBackgroundImageResizable(ArkUINodeHandle node, ArkUIStringAndFloat* options)
+void SetBackgroundImageResizable(CJMP_ArkUINodeHandle node, ArkUIStringAndFloat* options)
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_VOID(frameNode);
@@ -1906,7 +1906,7 @@ void SetBackgroundImageResizable(ArkUINodeHandle node, ArkUIStringAndFloat* opti
     ViewAbstract::SetBackgroundImageResizableSlice(frameNode, resizable);
 }
 
-void ResetBackgroundImageResizable(ArkUINodeHandle node)
+void ResetBackgroundImageResizable(CJMP_ArkUINodeHandle node)
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_VOID(frameNode);
@@ -1914,8 +1914,8 @@ void ResetBackgroundImageResizable(ArkUINodeHandle node)
     ViewAbstract::SetBackgroundImageResizableSlice(frameNode, resizable);
 }
 
-void SetBackgroundImageSize(ArkUINodeHandle node, ArkUI_Float32 valueWidth, ArkUI_Float32 valueHeight,
-    ArkUI_Int32 typeWidth, ArkUI_Int32 typeHeight)
+void SetBackgroundImageSize(CJMP_ArkUINodeHandle node, ArkUI_Float32 valueWidth, ArkUI_Float32 valueHeight,
+    CJMP_ArkUI_Int32 typeWidth, CJMP_ArkUI_Int32 typeHeight)
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_VOID(frameNode);
@@ -1927,7 +1927,7 @@ void SetBackgroundImageSize(ArkUINodeHandle node, ArkUI_Float32 valueWidth, ArkU
     ViewAbstract::SetBackgroundImageSize(frameNode, bgImgSize);
 }
 
-ArkUIImageSizeType GetBackgroundImageSize(ArkUINodeHandle node, ArkUI_Int32 unit)
+ArkUIImageSizeType GetBackgroundImageSize(CJMP_ArkUINodeHandle node, CJMP_ArkUI_Int32 unit)
 {
     ArkUIImageSizeType imageSizeType = { 0, 0, 0, 0 };
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
@@ -1936,7 +1936,7 @@ ArkUIImageSizeType GetBackgroundImageSize(ArkUINodeHandle node, ArkUI_Int32 unit
     CHECK_NULL_RETURN(renderContext, imageSizeType);
     CHECK_NULL_RETURN(renderContext->GetBackground(), imageSizeType);
     auto imageSize = renderContext->GetBackground()->GetBackgroundImageSize();
-    double density = unit == static_cast<ArkUI_Int32>(DimensionUnit::PX) ? 1 : PipelineBase::GetCurrentDensity();
+    double density = unit == static_cast<CJMP_ArkUI_Int32>(DimensionUnit::PX) ? 1 : PipelineBase::GetCurrentDensity();
     CHECK_NULL_RETURN(imageSize, imageSizeType);
     imageSizeType.xValue = imageSize->GetSizeValueX() / density;
     imageSizeType.yValue = imageSize->GetSizeValueY() / density;
@@ -1945,7 +1945,7 @@ ArkUIImageSizeType GetBackgroundImageSize(ArkUINodeHandle node, ArkUI_Int32 unit
     return imageSizeType;
 }
 
-int32_t GetBackgroundImageSizeWidthStyle(ArkUINodeHandle node)
+int32_t GetBackgroundImageSizeWidthStyle(CJMP_ArkUINodeHandle node)
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_RETURN(frameNode, 0);
@@ -1957,7 +1957,7 @@ int32_t GetBackgroundImageSizeWidthStyle(ArkUINodeHandle node)
     return static_cast<int32_t>(imageSize->GetSizeTypeX());
 }
 
-void ResetBackgroundImageSize(ArkUINodeHandle node)
+void ResetBackgroundImageSize(CJMP_ArkUINodeHandle node)
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_VOID(frameNode);
@@ -1968,7 +1968,7 @@ void ResetBackgroundImageSize(ArkUINodeHandle node)
 }
 
 void SetBackgroundImage(
-    ArkUINodeHandle node, ArkUI_CharPtr src, ArkUI_CharPtr bundle, ArkUI_CharPtr module, ArkUI_Int32 repeatIndex)
+    CJMP_ArkUINodeHandle node, ArkUI_CharPtr src, ArkUI_CharPtr bundle, ArkUI_CharPtr module, CJMP_ArkUI_Int32 repeatIndex)
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_VOID(frameNode);
@@ -1984,7 +1984,7 @@ void SetBackgroundImage(
     }
 }
 
-void SetBackgroundImagePixelMap(ArkUINodeHandle node, void* drawableDescriptor, ArkUI_Int32 repeatIndex)
+void SetBackgroundImagePixelMap(CJMP_ArkUINodeHandle node, void* drawableDescriptor, CJMP_ArkUI_Int32 repeatIndex)
 {
 #ifndef ACE_UNITTEST
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
@@ -2000,7 +2000,7 @@ void SetBackgroundImagePixelMap(ArkUINodeHandle node, void* drawableDescriptor, 
 #endif
 }
 
-void SetBackgroundImagePixelMapByPixelMapPtr(ArkUINodeHandle node, void* pixelMapPtr, ArkUI_Int32 repeatIndex)
+void SetBackgroundImagePixelMapByPixelMapPtr(CJMP_ArkUINodeHandle node, void* pixelMapPtr, CJMP_ArkUI_Int32 repeatIndex)
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_VOID(frameNode);
@@ -2014,7 +2014,7 @@ void SetBackgroundImagePixelMapByPixelMapPtr(ArkUINodeHandle node, void* pixelMa
     }
 }
 
-void ResetBackgroundImage(ArkUINodeHandle node)
+void ResetBackgroundImage(CJMP_ArkUINodeHandle node)
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_VOID(frameNode);
@@ -2025,7 +2025,7 @@ void ResetBackgroundImage(ArkUINodeHandle node)
     ViewAbstract::SetBackgroundImageRepeat(frameNode, OHOS::Ace::ImageRepeat::NO_REPEAT);
 }
 
-void SetTranslate(ArkUINodeHandle node, const ArkUI_Float32* values, const ArkUI_Int32* units, ArkUI_Int32 length)
+void SetTranslate(CJMP_ArkUINodeHandle node, const ArkUI_Float32* values, const CJMP_ArkUI_Int32* units, CJMP_ArkUI_Int32 length)
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_VOID(frameNode);
@@ -2042,7 +2042,7 @@ void SetTranslate(ArkUINodeHandle node, const ArkUI_Float32* values, const ArkUI
     ViewAbstract::SetTranslate(frameNode, TranslateOptions(translateX, translateY, translateZ));
 }
 
-void ResetTranslate(ArkUINodeHandle node)
+void ResetTranslate(CJMP_ArkUINodeHandle node)
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_VOID(frameNode);
@@ -2058,8 +2058,8 @@ void ResetTranslate(ArkUINodeHandle node)
  * values[2]: scaleX;values[3]: scaleY;values[4]: scaleZ
  * @param length shadows length
  */
-void SetScale(ArkUINodeHandle node, const ArkUI_Float32* values, ArkUI_Int32 valLength, const ArkUI_Int32* units,
-    ArkUI_Int32 unitLength)
+void SetScale(CJMP_ArkUINodeHandle node, const ArkUI_Float32* values, CJMP_ArkUI_Int32 valLength, const CJMP_ArkUI_Int32* units,
+    CJMP_ArkUI_Int32 unitLength)
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_VOID(frameNode);
@@ -2085,7 +2085,7 @@ void SetScale(ArkUINodeHandle node, const ArkUI_Float32* values, ArkUI_Int32 val
     ViewAbstract::SetPivot(frameNode, center);
 }
 
-void GetScale(ArkUINodeHandle node, ArkUIScaleType* scaleType)
+void GetScale(CJMP_ArkUINodeHandle node, ArkUIScaleType* scaleType)
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_VOID(frameNode);
@@ -2094,7 +2094,7 @@ void GetScale(ArkUINodeHandle node, ArkUIScaleType* scaleType)
     scaleType->yValue = scale.y;
 }
 
-void GetRotate(ArkUINodeHandle node, ArkUIRotateType* rotateType)
+void GetRotate(CJMP_ArkUINodeHandle node, ArkUIRotateType* rotateType)
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_VOID(frameNode);
@@ -2106,21 +2106,21 @@ void GetRotate(ArkUINodeHandle node, ArkUIRotateType* rotateType)
     rotateType->sightDistance = rotate.v;
 }
 
-ArkUI_Float32 GetBrightness(ArkUINodeHandle node)
+ArkUI_Float32 GetBrightness(CJMP_ArkUINodeHandle node)
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_RETURN(frameNode, DEFAULT_BRIGHTNESS);
     return ViewAbstract::GetBrightness(frameNode).Value();
 }
 
-ArkUI_Float32 GetSaturate(ArkUINodeHandle node)
+ArkUI_Float32 GetSaturate(CJMP_ArkUINodeHandle node)
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_RETURN(frameNode, DEFAULT_SATURATE);
     return ViewAbstract::GetSaturate(frameNode).Value();
 }
 
-void GetBackgroundImagePosition(ArkUINodeHandle node, ArkUIPositionOptions* position, ArkUI_Int32 unit)
+void GetBackgroundImagePosition(CJMP_ArkUINodeHandle node, ArkUIPositionOptions* position, CJMP_ArkUI_Int32 unit)
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_VOID(frameNode);
@@ -2134,7 +2134,7 @@ void GetBackgroundImagePosition(ArkUINodeHandle node, ArkUIPositionOptions* posi
  * values[0]: scaleX;values[1]: scaleY;values[2]: scaleZ
  * @param length shadows length
  */
-void SetScaleWithoutTransformCenter(ArkUINodeHandle node, const ArkUI_Float32* values, ArkUI_Int32 valLength)
+void SetScaleWithoutTransformCenter(CJMP_ArkUINodeHandle node, const ArkUI_Float32* values, CJMP_ArkUI_Int32 valLength)
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_VOID(frameNode);
@@ -2154,7 +2154,7 @@ void SetScaleWithoutTransformCenter(ArkUINodeHandle node, const ArkUI_Float32* v
     ViewAbstract::SetScale(frameNode, scale);
 }
 
-void ResetScale(ArkUINodeHandle node)
+void ResetScale(CJMP_ArkUINodeHandle node)
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_VOID(frameNode);
@@ -2178,8 +2178,8 @@ void ResetScale(ArkUINodeHandle node)
  * values[7]: angle;values[8]:perspective
  * @param length shadows length
  */
-void SetRotate(ArkUINodeHandle node, const ArkUI_Float32* values, ArkUI_Int32 valLength, const ArkUI_Int32* units,
-    ArkUI_Int32 unitLength)
+void SetRotate(CJMP_ArkUINodeHandle node, const ArkUI_Float32* values, CJMP_ArkUI_Int32 valLength, const CJMP_ArkUI_Int32* units,
+    CJMP_ArkUI_Int32 unitLength)
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_VOID(frameNode);
@@ -2209,7 +2209,7 @@ void SetRotate(ArkUINodeHandle node, const ArkUI_Float32* values, ArkUI_Int32 va
  * values[3]: angle;values[4]:perspective
  * @param length shadows length
  */
-void SetRotateWithoutTransformCenter(ArkUINodeHandle node, const ArkUI_Float32* values, ArkUI_Int32 valLength)
+void SetRotateWithoutTransformCenter(CJMP_ArkUINodeHandle node, const ArkUI_Float32* values, CJMP_ArkUI_Int32 valLength)
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_VOID(frameNode);
@@ -2225,7 +2225,7 @@ void SetRotateWithoutTransformCenter(ArkUINodeHandle node, const ArkUI_Float32* 
     ViewAbstract::SetRotate(frameNode, NG::Vector5F(xDirection, yDirection, zDirection, angle, perspective));
 }
 
-void ResetRotate(ArkUINodeHandle node)
+void ResetRotate(CJMP_ArkUINodeHandle node)
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_VOID(frameNode);
@@ -2240,7 +2240,7 @@ void ResetRotate(ArkUINodeHandle node)
     ViewAbstract::SetPivot(frameNode, center);
 }
 
-void SetGeometryTransition(ArkUINodeHandle node, ArkUI_CharPtr id, const ArkUIGeometryTransitionOptions* options)
+void SetGeometryTransition(CJMP_ArkUINodeHandle node, ArkUI_CharPtr id, const ArkUIGeometryTransitionOptions* options)
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_VOID(frameNode);
@@ -2249,7 +2249,7 @@ void SetGeometryTransition(ArkUINodeHandle node, ArkUI_CharPtr id, const ArkUIGe
         frameNode, idStr, static_cast<bool>(options->follow), static_cast<bool>(options->hierarchyStrategy));
 }
 
-ArkUI_CharPtr GetGeometryTransition(ArkUINodeHandle node, ArkUIGeometryTransitionOptions* options)
+ArkUI_CharPtr GetGeometryTransition(CJMP_ArkUINodeHandle node, ArkUIGeometryTransitionOptions* options)
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_RETURN(frameNode, nullptr);
@@ -2261,14 +2261,14 @@ ArkUI_CharPtr GetGeometryTransition(ArkUINodeHandle node, ArkUIGeometryTransitio
     return g_strValue.c_str();
 }
 
-void ResetGeometryTransition(ArkUINodeHandle node)
+void ResetGeometryTransition(CJMP_ArkUINodeHandle node)
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_VOID(frameNode);
     ViewAbstract::SetGeometryTransition(frameNode, "", false, true);
 }
 
-void SetOffset(ArkUINodeHandle node, const ArkUI_Float32* number, const ArkUI_Int32* unit)
+void SetOffset(CJMP_ArkUINodeHandle node, const ArkUI_Float32* number, const CJMP_ArkUI_Int32* unit)
 {
     CHECK_NULL_VOID(number);
     CHECK_NULL_VOID(unit);
@@ -2279,7 +2279,7 @@ void SetOffset(ArkUINodeHandle node, const ArkUI_Float32* number, const ArkUI_In
     ViewAbstract::SetOffset(frameNode, { xVal, yVal });
 }
 
-void SetOffsetEdges(ArkUINodeHandle node, ArkUI_Bool useEdges, const ArkUIStringAndFloat* options)
+void SetOffsetEdges(CJMP_ArkUINodeHandle node, ArkUI_Bool useEdges, const ArkUIStringAndFloat* options)
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_VOID(frameNode);
@@ -2304,7 +2304,7 @@ void SetOffsetEdges(ArkUINodeHandle node, ArkUI_Bool useEdges, const ArkUIString
     }
 }
 
-ArkUIOffsetType GetOffset(ArkUINodeHandle node)
+ArkUIOffsetType GetOffset(CJMP_ArkUINodeHandle node)
 {
     ArkUIOffsetType offsetVp = { 0.0f, 0.0f };
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
@@ -2320,7 +2320,7 @@ ArkUIOffsetType GetOffset(ArkUINodeHandle node)
     return offsetVp;
 }
 
-void ResetOffset(ArkUINodeHandle node)
+void ResetOffset(CJMP_ArkUINodeHandle node)
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_VOID(frameNode);
@@ -2329,7 +2329,7 @@ void ResetOffset(ArkUINodeHandle node)
     ViewAbstract::SetOffset(frameNode, { xVal, yVal });
 }
 
-void SetPadding(ArkUINodeHandle node, const struct ArkUISizeType* top, const struct ArkUISizeType* right,
+void SetPadding(CJMP_ArkUINodeHandle node, const struct ArkUISizeType* top, const struct ArkUISizeType* right,
     const struct ArkUISizeType* bottom, const struct ArkUISizeType* left)
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
@@ -2366,7 +2366,7 @@ void SetPadding(ArkUINodeHandle node, const struct ArkUISizeType* top, const str
     ViewAbstract::SetPadding(frameNode, paddings);
 }
 
-void ResetPadding(ArkUINodeHandle node)
+void ResetPadding(CJMP_ArkUINodeHandle node)
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_VOID(frameNode);
@@ -2386,7 +2386,7 @@ void ResetPadding(ArkUINodeHandle node)
  * @param length values length
  */
 void SetPixelStretchEffect(
-    ArkUINodeHandle node, const ArkUI_Float32* values, const ArkUI_Int32* units, ArkUI_Int32 length)
+    CJMP_ArkUINodeHandle node, const ArkUI_Float32* values, const CJMP_ArkUI_Int32* units, CJMP_ArkUI_Int32 length)
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_VOID(frameNode);
@@ -2436,7 +2436,7 @@ void SetPixelStretchEffect(
     ViewAbstract::SetPixelStretchEffect(frameNode, option);
 }
 
-void ResetPixelStretchEffect(ArkUINodeHandle node)
+void ResetPixelStretchEffect(CJMP_ArkUINodeHandle node)
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_VOID(frameNode);
@@ -2445,7 +2445,7 @@ void ResetPixelStretchEffect(ArkUINodeHandle node)
     ViewAbstract::SetPixelStretchEffect(frameNode, option);
 }
 
-void SetLightUpEffect(ArkUINodeHandle node, ArkUI_Float32 radio)
+void SetLightUpEffect(CJMP_ArkUINodeHandle node, ArkUI_Float32 radio)
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_VOID(frameNode);
@@ -2453,14 +2453,14 @@ void SetLightUpEffect(ArkUINodeHandle node, ArkUI_Float32 radio)
     ViewAbstract::SetLightUpEffect(frameNode, radio);
 }
 
-void ResetLightUpEffect(ArkUINodeHandle node)
+void ResetLightUpEffect(CJMP_ArkUINodeHandle node)
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_VOID(frameNode);
     ViewAbstract::SetLightUpEffect(frameNode, 1.0);
 }
 
-void SetSphericalEffect(ArkUINodeHandle node, ArkUI_Float64 radio)
+void SetSphericalEffect(CJMP_ArkUINodeHandle node, ArkUI_Float64 radio)
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_VOID(frameNode);
@@ -2468,28 +2468,28 @@ void SetSphericalEffect(ArkUINodeHandle node, ArkUI_Float64 radio)
     ViewAbstract::SetSphericalEffect(frameNode, radio);
 }
 
-void ResetSphericalEffect(ArkUINodeHandle node)
+void ResetSphericalEffect(CJMP_ArkUINodeHandle node)
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_VOID(frameNode);
     ViewAbstract::SetSphericalEffect(frameNode, 0.0);
 }
 
-void SetRenderGroup(ArkUINodeHandle node, ArkUI_Bool isRenderGroup)
+void SetRenderGroup(CJMP_ArkUINodeHandle node, ArkUI_Bool isRenderGroup)
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_VOID(frameNode);
     ViewAbstract::SetRenderGroup(frameNode, isRenderGroup);
 }
 
-void ResetRenderGroup(ArkUINodeHandle node)
+void ResetRenderGroup(CJMP_ArkUINodeHandle node)
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_VOID(frameNode);
     ViewAbstract::SetRenderGroup(frameNode, false);
 }
 
-void SetRenderFit(ArkUINodeHandle node, ArkUI_Int32 renderFitNumber)
+void SetRenderFit(CJMP_ArkUINodeHandle node, CJMP_ArkUI_Int32 renderFitNumber)
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_VOID(frameNode);
@@ -2501,35 +2501,35 @@ void SetRenderFit(ArkUINodeHandle node, ArkUI_Int32 renderFitNumber)
     ViewAbstract::SetRenderFit(frameNode, renderFit);
 }
 
-void ResetRenderFit(ArkUINodeHandle node)
+void ResetRenderFit(CJMP_ArkUINodeHandle node)
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_VOID(frameNode);
     ViewAbstract::SetRenderFit(frameNode, RenderFit::TOP_LEFT);
 }
 
-ArkUI_Int32 GetRenderFit(ArkUINodeHandle node)
+CJMP_ArkUI_Int32 GetRenderFit(CJMP_ArkUINodeHandle node)
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_RETURN(frameNode, ERROR_FLOAT_CODE);
-    return static_cast<ArkUI_Int32>(ViewAbstract::GetRenderFit(frameNode));
+    return static_cast<CJMP_ArkUI_Int32>(ViewAbstract::GetRenderFit(frameNode));
 }
 
-void SetUseEffect(ArkUINodeHandle node, ArkUI_Bool useEffect)
+void SetUseEffect(CJMP_ArkUINodeHandle node, ArkUI_Bool useEffect)
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_VOID(frameNode);
     ViewAbstract::SetUseEffect(frameNode, useEffect);
 }
 
-void ResetUseEffect(ArkUINodeHandle node)
+void ResetUseEffect(CJMP_ArkUINodeHandle node)
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_VOID(frameNode);
     ViewAbstract::SetUseEffect(frameNode, false);
 }
 
-void SetForegroundColor(ArkUINodeHandle node, ArkUI_Bool isColor, uint32_t color)
+void SetForegroundColor(CJMP_ArkUINodeHandle node, ArkUI_Bool isColor, uint32_t color)
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_VOID(frameNode);
@@ -2541,13 +2541,13 @@ void SetForegroundColor(ArkUINodeHandle node, ArkUI_Bool isColor, uint32_t color
     }
 }
 
-void ResetForegroundColor(ArkUINodeHandle node)
+void ResetForegroundColor(CJMP_ArkUINodeHandle node)
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_VOID(frameNode);
 }
 
-void SetMotionPath(ArkUINodeHandle node, ArkUI_CharPtr path, ArkUI_Float32 from, ArkUI_Float32 to, ArkUI_Bool rotatable)
+void SetMotionPath(CJMP_ArkUINodeHandle node, ArkUI_CharPtr path, ArkUI_Float32 from, ArkUI_Float32 to, ArkUI_Bool rotatable)
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_VOID(frameNode);
@@ -2560,7 +2560,7 @@ void SetMotionPath(ArkUINodeHandle node, ArkUI_CharPtr path, ArkUI_Float32 from,
     ViewAbstract::SetMotionPath(frameNode, motionPathOption);
 }
 
-void ResetMotionPath(ArkUINodeHandle node)
+void ResetMotionPath(CJMP_ArkUINodeHandle node)
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_VOID(frameNode);
@@ -2568,7 +2568,7 @@ void ResetMotionPath(ArkUINodeHandle node)
     ViewAbstract::SetMotionPath(frameNode, motionPathOption);
 }
 
-void SetMotionBlur(ArkUINodeHandle node, ArkUI_Float32 radius, ArkUI_Float32 anchorX, ArkUI_Float32 anchorY)
+void SetMotionBlur(CJMP_ArkUINodeHandle node, ArkUI_Float32 radius, ArkUI_Float32 anchorX, ArkUI_Float32 anchorY)
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_VOID(frameNode);
@@ -2579,7 +2579,7 @@ void SetMotionBlur(ArkUINodeHandle node, ArkUI_Float32 radius, ArkUI_Float32 anc
     ViewAbstract::SetMotionBlur(frameNode, motionBlurOption);
 }
 
-void ResetMotionBlur(ArkUINodeHandle node)
+void ResetMotionBlur(CJMP_ArkUINodeHandle node)
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_VOID(frameNode);
@@ -2590,14 +2590,14 @@ void ResetMotionBlur(ArkUINodeHandle node)
     ViewAbstract::SetMotionBlur(frameNode, motionBlurOption);
 }
 
-void SetGroupDefaultFocus(ArkUINodeHandle node, ArkUI_Bool groupDefaultFocus)
+void SetGroupDefaultFocus(CJMP_ArkUINodeHandle node, ArkUI_Bool groupDefaultFocus)
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_VOID(frameNode);
     ViewAbstract::SetGroupDefaultFocus(frameNode, groupDefaultFocus);
 }
 
-void ResetGroupDefaultFocus(ArkUINodeHandle node)
+void ResetGroupDefaultFocus(CJMP_ArkUINodeHandle node)
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_VOID(frameNode);
@@ -2605,14 +2605,14 @@ void ResetGroupDefaultFocus(ArkUINodeHandle node)
     ViewAbstract::SetGroupDefaultFocus(frameNode, groupDefaultFocus);
 }
 
-void SetFocusOnTouch(ArkUINodeHandle node, ArkUI_Bool focusOnTouch)
+void SetFocusOnTouch(CJMP_ArkUINodeHandle node, ArkUI_Bool focusOnTouch)
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_VOID(frameNode);
     ViewAbstract::SetFocusOnTouch(frameNode, focusOnTouch);
 }
 
-void ResetFocusOnTouch(ArkUINodeHandle node)
+void ResetFocusOnTouch(CJMP_ArkUINodeHandle node)
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_VOID(frameNode);
@@ -2620,14 +2620,14 @@ void ResetFocusOnTouch(ArkUINodeHandle node)
     ViewAbstract::SetFocusOnTouch(frameNode, focusOnTouch);
 }
 
-ArkUI_Bool GetFocusOnTouch(ArkUINodeHandle node)
+ArkUI_Bool GetFocusOnTouch(CJMP_ArkUINodeHandle node)
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_RETURN(frameNode, ERROR_INT_CODE);
     return static_cast<ArkUI_Bool>(ViewAbstract::GetFocusOnTouch(frameNode));
 }
 
-void SetFocusable(ArkUINodeHandle node, ArkUI_Bool focusable)
+void SetFocusable(CJMP_ArkUINodeHandle node, ArkUI_Bool focusable)
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_VOID(frameNode);
@@ -2637,7 +2637,7 @@ void SetFocusable(ArkUINodeHandle node, ArkUI_Bool focusable)
     ViewAbstract::SetFocusable(frameNode, focusable);
 }
 
-void ResetFocusable(ArkUINodeHandle node)
+void ResetFocusable(CJMP_ArkUINodeHandle node)
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_VOID(frameNode);
@@ -2645,14 +2645,14 @@ void ResetFocusable(ArkUINodeHandle node)
     ViewAbstract::SetFocusable(frameNode, focusable);
 }
 
-void SetTouchable(ArkUINodeHandle node, ArkUI_Bool touchable)
+void SetTouchable(CJMP_ArkUINodeHandle node, ArkUI_Bool touchable)
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_VOID(frameNode);
     ViewAbstract::SetTouchable(frameNode, touchable);
 }
 
-void ResetTouchable(ArkUINodeHandle node)
+void ResetTouchable(CJMP_ArkUINodeHandle node)
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_VOID(frameNode);
@@ -2660,14 +2660,14 @@ void ResetTouchable(ArkUINodeHandle node)
     ViewAbstract::SetTouchable(frameNode, touchable);
 }
 
-void SetDefaultFocus(ArkUINodeHandle node, ArkUI_Bool defaultFocus)
+void SetDefaultFocus(CJMP_ArkUINodeHandle node, ArkUI_Bool defaultFocus)
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_VOID(frameNode);
     ViewAbstract::SetDefaultFocus(frameNode, defaultFocus);
 }
 
-void ResetDefaultFocus(ArkUINodeHandle node)
+void ResetDefaultFocus(CJMP_ArkUINodeHandle node)
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_VOID(frameNode);
@@ -2675,28 +2675,28 @@ void ResetDefaultFocus(ArkUINodeHandle node)
     ViewAbstract::SetDefaultFocus(frameNode, defaultFocus);
 }
 
-void SetDisplayPriority(ArkUINodeHandle node, ArkUI_Float32 value)
+void SetDisplayPriority(CJMP_ArkUINodeHandle node, ArkUI_Float32 value)
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_VOID(frameNode);
     ViewAbstract::SetDisplayIndex(frameNode, static_cast<int32_t>(value));
 }
 
-void ResetDisplayPriority(ArkUINodeHandle node)
+void ResetDisplayPriority(CJMP_ArkUINodeHandle node)
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_VOID(frameNode);
     ViewAbstract::SetDisplayIndex(frameNode, DEFAULT_DISPLAY_PRIORITY);
 }
 
-ArkUI_Int32 GetDisplayPriority(ArkUINodeHandle node)
+CJMP_ArkUI_Int32 GetDisplayPriority(CJMP_ArkUINodeHandle node)
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_RETURN(frameNode, DEFAULT_DISPLAY_PRIORITY);
     return ViewAbstract::GetDisplayIndex(frameNode);
 }
 
-void SetMargin(ArkUINodeHandle node, const struct ArkUISizeType* top, const struct ArkUISizeType* right,
+void SetMargin(CJMP_ArkUINodeHandle node, const struct ArkUISizeType* top, const struct ArkUISizeType* right,
     const struct ArkUISizeType* bottom, const struct ArkUISizeType* left)
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
@@ -2733,7 +2733,7 @@ void SetMargin(ArkUINodeHandle node, const struct ArkUISizeType* top, const stru
     ViewAbstract::SetMargin(frameNode, paddings);
 }
 
-void ResetMargin(ArkUINodeHandle node)
+void ResetMargin(CJMP_ArkUINodeHandle node)
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_VOID(frameNode);
@@ -2741,7 +2741,7 @@ void ResetMargin(ArkUINodeHandle node)
 }
 
 void SetMarkAnchor(
-    ArkUINodeHandle node, ArkUI_Float32 xValue, ArkUI_Int32 xUnit, ArkUI_Float32 yValue, ArkUI_Int32 yUnit)
+    CJMP_ArkUINodeHandle node, ArkUI_Float32 xValue, CJMP_ArkUI_Int32 xUnit, ArkUI_Float32 yValue, CJMP_ArkUI_Int32 yUnit)
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_VOID(frameNode);
@@ -2751,7 +2751,7 @@ void SetMarkAnchor(
     ViewAbstract::MarkAnchor(frameNode, value);
 }
 
-ArkUIAnchorType GetMarkAnchor(ArkUINodeHandle node)
+ArkUIAnchorType GetMarkAnchor(CJMP_ArkUINodeHandle node)
 {
     ArkUIAnchorType anchorType = { 0.0f, 0.0f };
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
@@ -2767,14 +2767,14 @@ ArkUIAnchorType GetMarkAnchor(ArkUINodeHandle node)
     return anchorType;
 }
 
-void ResetMarkAnchor(ArkUINodeHandle node)
+void ResetMarkAnchor(CJMP_ArkUINodeHandle node)
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_VOID(frameNode);
     ViewAbstract::MarkAnchor(frameNode, { Dimension(0.0_vp), Dimension(0.0_vp) });
 }
 
-void SetVisibility(ArkUINodeHandle node, ArkUI_Int32 value)
+void SetVisibility(CJMP_ArkUINodeHandle node, CJMP_ArkUI_Int32 value)
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_VOID(frameNode);
@@ -2782,14 +2782,14 @@ void SetVisibility(ArkUINodeHandle node, ArkUI_Int32 value)
     ViewAbstract::SetVisibility(frameNode, value_visibleType);
 }
 
-void ResetVisibility(ArkUINodeHandle node)
+void ResetVisibility(CJMP_ArkUINodeHandle node)
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_VOID(frameNode);
     ViewAbstract::SetVisibility(frameNode, DEFAULT_VISIBILITY);
 }
 
-void SetAccessibilityText(ArkUINodeHandle node, ArkUI_CharPtr value)
+void SetAccessibilityText(CJMP_ArkUINodeHandle node, ArkUI_CharPtr value)
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_VOID(frameNode);
@@ -2797,14 +2797,14 @@ void SetAccessibilityText(ArkUINodeHandle node, ArkUI_CharPtr value)
     ViewAbstractModelNG::SetAccessibilityText(frameNode, valueStr);
 }
 
-void ResetAccessibilityText(ArkUINodeHandle node)
+void ResetAccessibilityText(CJMP_ArkUINodeHandle node)
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_VOID(frameNode);
     ViewAbstractModelNG::SetAccessibilityText(frameNode, "");
 }
 
-void SetAllowDrop(ArkUINodeHandle node, ArkUI_CharPtr* allowDropCharArray, ArkUI_Int32 length)
+void SetAllowDrop(CJMP_ArkUINodeHandle node, ArkUI_CharPtr* allowDropCharArray, CJMP_ArkUI_Int32 length)
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_VOID(frameNode);
@@ -2819,7 +2819,7 @@ void SetAllowDrop(ArkUINodeHandle node, ArkUI_CharPtr* allowDropCharArray, ArkUI
     ViewAbstract::SetAllowDrop(frameNode, allowDropSet);
 }
 
-void ResetAllowDrop(ArkUINodeHandle node)
+void ResetAllowDrop(CJMP_ArkUINodeHandle node)
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_VOID(frameNode);
@@ -2828,14 +2828,14 @@ void ResetAllowDrop(ArkUINodeHandle node)
     ViewAbstract::SetAllowDrop(frameNode, allowDrop);
 }
 
-void SetDisAllowDrop(ArkUINodeHandle node)
+void SetDisAllowDrop(CJMP_ArkUINodeHandle node)
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_VOID(frameNode);
     frameNode->SetDisallowDropForcedly(true);
 }
 
-void SetAccessibilityLevel(ArkUINodeHandle node, ArkUI_CharPtr value)
+void SetAccessibilityLevel(CJMP_ArkUINodeHandle node, ArkUI_CharPtr value)
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_VOID(frameNode);
@@ -2844,49 +2844,49 @@ void SetAccessibilityLevel(ArkUINodeHandle node, ArkUI_CharPtr value)
     ViewAbstractModelNG::SetAccessibilityImportance(frameNode, valueStr);
 }
 
-void ResetAccessibilityLevel(ArkUINodeHandle node)
+void ResetAccessibilityLevel(CJMP_ArkUINodeHandle node)
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_VOID(frameNode);
     ViewAbstractModelNG::SetAccessibilityImportance(frameNode, "");
 }
 
-void SetDirection(ArkUINodeHandle node, ArkUI_Int32 direction)
+void SetDirection(CJMP_ArkUINodeHandle node, CJMP_ArkUI_Int32 direction)
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_VOID(frameNode);
     ViewAbstract::SetLayoutDirection(frameNode, static_cast<TextDirection>(direction));
 }
 
-void ResetDirection(ArkUINodeHandle node)
+void ResetDirection(CJMP_ArkUINodeHandle node)
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_VOID(frameNode);
     ViewAbstract::SetLayoutDirection(frameNode, DEFAULT_COMMON_DIRECTION);
 }
 
-void SetLayoutWeight(ArkUINodeHandle node, ArkUI_Int32 layoutWeight)
+void SetLayoutWeight(CJMP_ArkUINodeHandle node, CJMP_ArkUI_Int32 layoutWeight)
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_VOID(frameNode);
     ViewAbstract::SetLayoutWeight(frameNode, layoutWeight);
 }
 
-void ResetLayoutWeight(ArkUINodeHandle node)
+void ResetLayoutWeight(CJMP_ArkUINodeHandle node)
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_VOID(frameNode);
     ViewAbstract::SetLayoutWeight(frameNode, DEFAULT_COMMON_LAYOUTWEIGHT);
 }
 
-ArkUI_Float32 GetLayoutWeight(ArkUINodeHandle node)
+ArkUI_Float32 GetLayoutWeight(CJMP_ArkUINodeHandle node)
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_RETURN(frameNode, 0.0f);
     return ViewAbstract::GetLayoutWeight(frameNode);
 }
 
-void SetMinWidth(ArkUINodeHandle node, const struct ArkUISizeType* minWidth)
+void SetMinWidth(CJMP_ArkUINodeHandle node, const struct ArkUISizeType* minWidth)
 {
     CHECK_NULL_VOID(minWidth);
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
@@ -2901,14 +2901,14 @@ void SetMinWidth(ArkUINodeHandle node, const struct ArkUISizeType* minWidth)
     }
 }
 
-void ResetMinWidth(ArkUINodeHandle node)
+void ResetMinWidth(CJMP_ArkUINodeHandle node)
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_VOID(frameNode);
     ViewAbstract::ResetMinSize(frameNode, true);
 }
 
-void SetMaxWidth(ArkUINodeHandle node, const struct ArkUISizeType* maxWidth)
+void SetMaxWidth(CJMP_ArkUINodeHandle node, const struct ArkUISizeType* maxWidth)
 {
     CHECK_NULL_VOID(maxWidth);
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
@@ -2923,14 +2923,14 @@ void SetMaxWidth(ArkUINodeHandle node, const struct ArkUISizeType* maxWidth)
     }
 }
 
-void ResetMaxWidth(ArkUINodeHandle node)
+void ResetMaxWidth(CJMP_ArkUINodeHandle node)
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_VOID(frameNode);
     ViewAbstract::ResetMaxSize(frameNode, true);
 }
 
-void SetMinHeight(ArkUINodeHandle node, const struct ArkUISizeType* minHeight)
+void SetMinHeight(CJMP_ArkUINodeHandle node, const struct ArkUISizeType* minHeight)
 {
     CHECK_NULL_VOID(minHeight);
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
@@ -2945,14 +2945,14 @@ void SetMinHeight(ArkUINodeHandle node, const struct ArkUISizeType* minHeight)
     }
 }
 
-void ResetMinHeight(ArkUINodeHandle node)
+void ResetMinHeight(CJMP_ArkUINodeHandle node)
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_VOID(frameNode);
     ViewAbstract::ResetMinSize(frameNode, false);
 }
 
-void SetMaxHeight(ArkUINodeHandle node, const struct ArkUISizeType* maxHeight)
+void SetMaxHeight(CJMP_ArkUINodeHandle node, const struct ArkUISizeType* maxHeight)
 {
     CHECK_NULL_VOID(maxHeight);
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
@@ -2967,14 +2967,14 @@ void SetMaxHeight(ArkUINodeHandle node, const struct ArkUISizeType* maxHeight)
     }
 }
 
-void ResetMaxHeight(ArkUINodeHandle node)
+void ResetMaxHeight(CJMP_ArkUINodeHandle node)
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_VOID(frameNode);
     ViewAbstract::ResetMaxSize(frameNode, false);
 }
 
-void SetSize(ArkUINodeHandle node, const ArkUI_Float32* number, const ArkUI_Int32* unit, ArkUI_CharPtr* calc)
+void SetSize(CJMP_ArkUINodeHandle node, const ArkUI_Float32* number, const CJMP_ArkUI_Int32* unit, ArkUI_CharPtr* calc)
 {
     CHECK_NULL_VOID(number);
     CHECK_NULL_VOID(unit);
@@ -2996,7 +2996,7 @@ void SetSize(ArkUINodeHandle node, const ArkUI_Float32* number, const ArkUI_Int3
     }
 }
 
-void ResetSize(ArkUINodeHandle node)
+void ResetSize(CJMP_ArkUINodeHandle node)
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_VOID(frameNode);
@@ -3004,14 +3004,14 @@ void ResetSize(ArkUINodeHandle node)
     ViewAbstract::SetHeight(frameNode, CalcLength(0.0, DimensionUnit::VP));
 }
 
-void ClearWidthOrHeight(ArkUINodeHandle node, ArkUI_Bool isWidth)
+void ClearWidthOrHeight(CJMP_ArkUINodeHandle node, ArkUI_Bool isWidth)
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_VOID(frameNode);
     ViewAbstract::ClearWidthOrHeight(frameNode, isWidth);
 }
 
-void SetAlignSelf(ArkUINodeHandle node, ArkUI_Int32 value)
+void SetAlignSelf(CJMP_ArkUINodeHandle node, CJMP_ArkUI_Int32 value)
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_VOID(frameNode);
@@ -3022,14 +3022,14 @@ void SetAlignSelf(ArkUINodeHandle node, ArkUI_Int32 value)
     }
 }
 
-void ResetAlignSelf(ArkUINodeHandle node)
+void ResetAlignSelf(CJMP_ArkUINodeHandle node)
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_VOID(frameNode);
     ViewAbstract::SetAlignSelf(frameNode, FlexAlign::AUTO);
 }
 
-void SetAspectRatio(ArkUINodeHandle node, ArkUI_Float32 value)
+void SetAspectRatio(CJMP_ArkUINodeHandle node, ArkUI_Float32 value)
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_VOID(frameNode);
@@ -3047,7 +3047,7 @@ void SetAspectRatio(ArkUINodeHandle node, ArkUI_Float32 value)
     ViewAbstract::SetAspectRatio(frameNode, static_cast<float>(result));
 }
 
-void ResetAspectRatio(ArkUINodeHandle node)
+void ResetAspectRatio(CJMP_ArkUINodeHandle node)
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_VOID(frameNode);
@@ -3059,7 +3059,7 @@ void ResetAspectRatio(ArkUINodeHandle node)
     }
 }
 
-void SetFlexGrow(ArkUINodeHandle node, ArkUI_Float32 value)
+void SetFlexGrow(CJMP_ArkUINodeHandle node, ArkUI_Float32 value)
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_VOID(frameNode);
@@ -3071,14 +3071,14 @@ void SetFlexGrow(ArkUINodeHandle node, ArkUI_Float32 value)
     ViewAbstract::SetFlexGrow(frameNode, static_cast<float>(result));
 }
 
-void ResetFlexGrow(ArkUINodeHandle node)
+void ResetFlexGrow(CJMP_ArkUINodeHandle node)
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_VOID(frameNode);
     ViewAbstract::SetFlexGrow(frameNode, static_cast<float>(0.0));
 }
 
-void SetFlexShrink(ArkUINodeHandle node, ArkUI_Float32 value)
+void SetFlexShrink(CJMP_ArkUINodeHandle node, ArkUI_Float32 value)
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_VOID(frameNode);
@@ -3090,42 +3090,42 @@ void SetFlexShrink(ArkUINodeHandle node, ArkUI_Float32 value)
     ViewAbstract::SetFlexShrink(frameNode, static_cast<float>(value));
 }
 
-void ResetFlexShrink(ArkUINodeHandle node)
+void ResetFlexShrink(CJMP_ArkUINodeHandle node)
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_VOID(frameNode);
     ViewAbstract::ResetFlexShrink(frameNode);
 }
 
-void SetGridOffset(ArkUINodeHandle node, ArkUI_Int32 offset)
+void SetGridOffset(CJMP_ArkUINodeHandle node, CJMP_ArkUI_Int32 offset)
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_VOID(frameNode);
     ViewAbstract::SetGrid(frameNode, std::nullopt, offset, GridSizeType::UNDEFINED);
 }
 
-void ResetGridOffset(ArkUINodeHandle node)
+void ResetGridOffset(CJMP_ArkUINodeHandle node)
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_VOID(frameNode);
     ViewAbstract::SetGrid(frameNode, std::nullopt, DEFAULT_GRID_OFFSET, GridSizeType::UNDEFINED);
 }
 
-void SetGridSpan(ArkUINodeHandle node, ArkUI_Int32 value)
+void SetGridSpan(CJMP_ArkUINodeHandle node, CJMP_ArkUI_Int32 value)
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_VOID(frameNode);
     ViewAbstract::SetGrid(frameNode, value, std::nullopt);
 }
 
-void ResetGridSpan(ArkUINodeHandle node)
+void ResetGridSpan(CJMP_ArkUINodeHandle node)
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_VOID(frameNode);
     ViewAbstract::SetGrid(frameNode, DEFAULT_GRIDSPAN, std::nullopt);
 }
 
-void SetExpandSafeArea(ArkUINodeHandle node, ArkUI_Uint32 safeAreaType, ArkUI_Uint32 safeAreaEdge)
+void SetExpandSafeArea(CJMP_ArkUINodeHandle node, ArkUI_Uint32 safeAreaType, ArkUI_Uint32 safeAreaEdge)
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_VOID(frameNode);
@@ -3135,7 +3135,7 @@ void SetExpandSafeArea(ArkUINodeHandle node, ArkUI_Uint32 safeAreaType, ArkUI_Ui
     ViewAbstract::UpdateSafeAreaExpandOpts(frameNode, opts);
 }
 
-void ResetExpandSafeArea(ArkUINodeHandle node)
+void ResetExpandSafeArea(CJMP_ArkUINodeHandle node)
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_VOID(frameNode);
@@ -3145,7 +3145,7 @@ void ResetExpandSafeArea(ArkUINodeHandle node)
     ViewAbstract::UpdateSafeAreaExpandOpts(frameNode, opts);
 }
 
-void SetFlexBasis(ArkUINodeHandle node, const struct ArkUIStringAndFloat* flexBasisValue)
+void SetFlexBasis(CJMP_ArkUINodeHandle node, const struct ArkUIStringAndFloat* flexBasisValue)
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_VOID(frameNode);
@@ -3162,14 +3162,14 @@ void SetFlexBasis(ArkUINodeHandle node, const struct ArkUIStringAndFloat* flexBa
     ViewAbstract::SetFlexBasis(frameNode, result);
 }
 
-void ResetFlexBasis(ArkUINodeHandle node)
+void ResetFlexBasis(CJMP_ArkUINodeHandle node)
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_VOID(frameNode);
     ViewAbstract::SetFlexBasis(frameNode, DEFAULT_FLEX_BASIS);
 }
 
-void SetAlignRules(ArkUINodeHandle node, char** anchors, const ArkUI_Int32* direction, ArkUI_Int32 length)
+void SetAlignRules(CJMP_ArkUINodeHandle node, char** anchors, const CJMP_ArkUI_Int32* direction, CJMP_ArkUI_Int32 length)
 {
     CHECK_NULL_VOID(anchors);
     CHECK_NULL_VOID(direction);
@@ -3194,7 +3194,7 @@ void SetAlignRules(ArkUINodeHandle node, char** anchors, const ArkUI_Int32* dire
     ViewAbstract::SetBias(frameNode, biasPair);
 }
 
-void SetAlignRulesWidthType(ArkUINodeHandle node, const ArkUIAlignRulesType* alignRulesType)
+void SetAlignRulesWidthType(CJMP_ArkUINodeHandle node, const ArkUIAlignRulesType* alignRulesType)
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_VOID(frameNode);
@@ -3219,20 +3219,20 @@ void SetAlignRulesWidthType(ArkUINodeHandle node, const ArkUIAlignRulesType* ali
     ViewAbstract::SetBias(frameNode, biasPair);
 }
 
-void ResetAlignRules(ArkUINodeHandle node)
+void ResetAlignRules(CJMP_ArkUINodeHandle node)
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_VOID(frameNode);
     ViewAbstract::ResetAlignRules(frameNode);
 }
 
-void GetAlignRules(ArkUINodeHandle node, ArkUI_CharPtr* anchors, ArkUI_Int32* direction, ArkUI_Int32 length)
+void GetAlignRules(CJMP_ArkUINodeHandle node, ArkUI_CharPtr* anchors, CJMP_ArkUI_Int32* direction, CJMP_ArkUI_Int32 length)
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_VOID(frameNode);
     auto alignRules = ViewAbstract::GetAlignRules(frameNode);
 
-    ArkUI_Int32 index = 0;
+    CJMP_ArkUI_Int32 index = 0;
     for (const AlignDirection alignDirection :
         { AlignDirection::LEFT, AlignDirection::MIDDLE, AlignDirection::RIGHT, AlignDirection::TOP,
             AlignDirection::CENTER, AlignDirection::BOTTOM, AlignDirection::START, AlignDirection::END }) {
@@ -3248,12 +3248,12 @@ void GetAlignRules(ArkUINodeHandle node, ArkUI_CharPtr* anchors, ArkUI_Int32* di
                 case AlignDirection::CENTER:
                 case AlignDirection::START:
                 case AlignDirection::END:
-                    direction[index] = static_cast<ArkUI_Int32>(it->second.horizontal) - 1;
+                    direction[index] = static_cast<CJMP_ArkUI_Int32>(it->second.horizontal) - 1;
                     break;
                 case AlignDirection::TOP:
                 case AlignDirection::MIDDLE:
                 case AlignDirection::BOTTOM:
-                    direction[index] = static_cast<ArkUI_Int32>(it->second.vertical) - 1;
+                    direction[index] = static_cast<CJMP_ArkUI_Int32>(it->second.vertical) - 1;
                     break;
             }
         } else {
@@ -3264,7 +3264,7 @@ void GetAlignRules(ArkUINodeHandle node, ArkUI_CharPtr* anchors, ArkUI_Int32* di
     }
 }
 
-void SetAccessibilityDescription(ArkUINodeHandle node, ArkUI_CharPtr value)
+void SetAccessibilityDescription(CJMP_ArkUINodeHandle node, ArkUI_CharPtr value)
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_VOID(frameNode);
@@ -3273,14 +3273,14 @@ void SetAccessibilityDescription(ArkUINodeHandle node, ArkUI_CharPtr value)
     ViewAbstractModelNG::SetAccessibilityDescription(frameNode, valueStr);
 }
 
-void ResetAccessibilityDescription(ArkUINodeHandle node)
+void ResetAccessibilityDescription(CJMP_ArkUINodeHandle node)
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_VOID(frameNode);
     ViewAbstractModelNG::SetAccessibilityDescription(frameNode, "");
 }
 
-void SetId(ArkUINodeHandle node, ArkUI_CharPtr id)
+void SetId(CJMP_ArkUINodeHandle node, ArkUI_CharPtr id)
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_VOID(frameNode);
@@ -3288,7 +3288,7 @@ void SetId(ArkUINodeHandle node, ArkUI_CharPtr id)
     ViewAbstract::SetInspectorId(frameNode, valueStr);
 }
 
-void ResetId(ArkUINodeHandle node)
+void ResetId(CJMP_ArkUINodeHandle node)
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_VOID(frameNode);
@@ -3296,7 +3296,7 @@ void ResetId(ArkUINodeHandle node)
     ViewAbstract::SetInspectorId(frameNode, id);
 }
 
-void SetKey(ArkUINodeHandle node, ArkUI_CharPtr key)
+void SetKey(CJMP_ArkUINodeHandle node, ArkUI_CharPtr key)
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_VOID(frameNode);
@@ -3304,7 +3304,7 @@ void SetKey(ArkUINodeHandle node, ArkUI_CharPtr key)
     ViewAbstract::SetInspectorId(frameNode, valueStr);
 }
 
-void ResetKey(ArkUINodeHandle node)
+void ResetKey(CJMP_ArkUINodeHandle node)
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_VOID(frameNode);
@@ -3312,28 +3312,28 @@ void ResetKey(ArkUINodeHandle node)
     ViewAbstract::SetInspectorId(frameNode, defaultStr);
 }
 
-void SetRestoreId(ArkUINodeHandle node, uint32_t id)
+void SetRestoreId(CJMP_ArkUINodeHandle node, uint32_t id)
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_VOID(frameNode);
     ViewAbstract::SetRestoreId(frameNode, id);
 }
 
-void ResetRestoreId(ArkUINodeHandle node)
+void ResetRestoreId(CJMP_ArkUINodeHandle node)
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_VOID(frameNode);
     ViewAbstract::SetRestoreId(frameNode, DEFAULT_ID);
 }
 
-void SetTabIndex(ArkUINodeHandle node, ArkUI_Int32 index)
+void SetTabIndex(CJMP_ArkUINodeHandle node, CJMP_ArkUI_Int32 index)
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_VOID(frameNode);
     ViewAbstract::SetTabIndex(frameNode, index);
 }
 
-void ResetTabIndex(ArkUINodeHandle node)
+void ResetTabIndex(CJMP_ArkUINodeHandle node)
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_VOID(frameNode);
@@ -3341,7 +3341,7 @@ void ResetTabIndex(ArkUINodeHandle node)
     ViewAbstract::SetTabIndex(frameNode, index);
 }
 
-void SetObscured(ArkUINodeHandle node, const ArkUI_Int32* reason, ArkUI_Int32 length)
+void SetObscured(CJMP_ArkUINodeHandle node, const CJMP_ArkUI_Int32* reason, CJMP_ArkUI_Int32 length)
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_VOID(frameNode);
@@ -3354,7 +3354,7 @@ void SetObscured(ArkUINodeHandle node, const ArkUI_Int32* reason, ArkUI_Int32 le
     ViewAbstract::SetObscured(frameNode, reasons);
 }
 
-void ResetObscured(ArkUINodeHandle node)
+void ResetObscured(CJMP_ArkUINodeHandle node)
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_VOID(frameNode);
@@ -3362,7 +3362,7 @@ void ResetObscured(ArkUINodeHandle node)
     ViewAbstract::SetObscured(frameNode, reasons);
 }
 
-void SetResponseRegion(ArkUINodeHandle node, const ArkUI_Float32* values, const ArkUI_Int32* units, ArkUI_Int32 length)
+void SetResponseRegion(CJMP_ArkUINodeHandle node, const ArkUI_Float32* values, const CJMP_ArkUI_Int32* units, CJMP_ArkUI_Int32 length)
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_VOID(frameNode);
@@ -3387,7 +3387,7 @@ void SetResponseRegion(ArkUINodeHandle node, const ArkUI_Float32* values, const 
     }
 }
 
-void ResetResponseRegion(ArkUINodeHandle node)
+void ResetResponseRegion(CJMP_ArkUINodeHandle node)
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_VOID(frameNode);
@@ -3406,7 +3406,7 @@ void ResetResponseRegion(ArkUINodeHandle node)
     ViewAbstract::SetResponseRegion(frameNode, region);
 }
 
-void SetForegroundEffect(ArkUINodeHandle node, ArkUI_Float32 radius)
+void SetForegroundEffect(CJMP_ArkUINodeHandle node, ArkUI_Float32 radius)
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_VOID(frameNode);
@@ -3414,16 +3414,16 @@ void SetForegroundEffect(ArkUINodeHandle node, ArkUI_Float32 radius)
     ViewAbstract::SetForegroundEffect(frameNode, static_cast<float>(radius));
 }
 
-void ResetForegroundEffect(ArkUINodeHandle node)
+void ResetForegroundEffect(CJMP_ArkUINodeHandle node)
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_VOID(frameNode);
     ViewAbstract::SetForegroundEffect(frameNode, 0.0f);
 }
 
-void SetBackgroundEffect(ArkUINodeHandle node, ArkUI_Float32 radiusArg, ArkUI_Float32 saturationArg,
-    ArkUI_Float32 brightnessArg, ArkUI_Uint32 colorArg, ArkUI_Int32 adaptiveColorArg, const ArkUI_Float32* blurValues,
-    ArkUI_Int32 blurValuesSize)
+void SetBackgroundEffect(CJMP_ArkUINodeHandle node, ArkUI_Float32 radiusArg, ArkUI_Float32 saturationArg,
+    ArkUI_Float32 brightnessArg, ArkUI_Uint32 colorArg, CJMP_ArkUI_Int32 adaptiveColorArg, const ArkUI_Float32* blurValues,
+    CJMP_ArkUI_Int32 blurValuesSize)
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
 
@@ -3441,7 +3441,7 @@ void SetBackgroundEffect(ArkUINodeHandle node, ArkUI_Float32 radiusArg, ArkUI_Fl
     ViewAbstract::SetBackgroundEffect(frameNode, option);
 }
 
-void ResetBackgroundEffect(ArkUINodeHandle node)
+void ResetBackgroundEffect(CJMP_ArkUINodeHandle node)
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_VOID(frameNode);
@@ -3457,14 +3457,14 @@ void ResetBackgroundEffect(ArkUINodeHandle node)
     ViewAbstract::SetBackgroundEffect(frameNode, effectOption);
 }
 
-void SetBackgroundBrightness(ArkUINodeHandle node, ArkUI_Float32 rate, ArkUI_Float32 lightUpDegree)
+void SetBackgroundBrightness(CJMP_ArkUINodeHandle node, ArkUI_Float32 rate, ArkUI_Float32 lightUpDegree)
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_VOID(frameNode);
     ViewAbstract::SetDynamicLightUp(frameNode, rate, lightUpDegree);
 }
 
-void ResetBackgroundBrightness(ArkUINodeHandle node)
+void ResetBackgroundBrightness(CJMP_ArkUINodeHandle node)
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_VOID(frameNode);
@@ -3473,9 +3473,9 @@ void ResetBackgroundBrightness(ArkUINodeHandle node)
     ViewAbstract::SetDynamicLightUp(frameNode, rate, lightUpDegree);
 }
 
-void SetBackgroundBrightnessInternal(ArkUINodeHandle node, ArkUI_Float32 rate, ArkUI_Float32 lightUpDegree,
+void SetBackgroundBrightnessInternal(CJMP_ArkUINodeHandle node, ArkUI_Float32 rate, ArkUI_Float32 lightUpDegree,
     ArkUI_Float32 cubicCoeff, ArkUI_Float32 quadCoeff, ArkUI_Float32 saturation, const ArkUI_Float32* posRGBValues,
-    ArkUI_Int32 posRGBValuesSize, const ArkUI_Float32* negRGBValues, ArkUI_Int32 negRGBValuesSize,
+    CJMP_ArkUI_Int32 posRGBValuesSize, const ArkUI_Float32* negRGBValues, CJMP_ArkUI_Int32 negRGBValuesSize,
     ArkUI_Float32 fraction)
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
@@ -3489,7 +3489,7 @@ void SetBackgroundBrightnessInternal(ArkUINodeHandle node, ArkUI_Float32 rate, A
     ViewAbstract::SetBgDynamicBrightness(frameNode, brightnessOption);
 }
 
-void ResetBackgroundBrightnessInternal(ArkUINodeHandle node)
+void ResetBackgroundBrightnessInternal(CJMP_ArkUINodeHandle node)
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_VOID(frameNode);
@@ -3506,9 +3506,9 @@ void ResetBackgroundBrightnessInternal(ArkUINodeHandle node)
     ViewAbstract::SetBgDynamicBrightness(frameNode, brightnessOption);
 }
 
-void SetForegroundBrightness(ArkUINodeHandle node, ArkUI_Float32 rate, ArkUI_Float32 lightUpDegree,
+void SetForegroundBrightness(CJMP_ArkUINodeHandle node, ArkUI_Float32 rate, ArkUI_Float32 lightUpDegree,
     ArkUI_Float32 cubicCoeff, ArkUI_Float32 quadCoeff, ArkUI_Float32 saturation, const ArkUI_Float32* posRGBValues,
-    ArkUI_Int32 posRGBValuesSize, const ArkUI_Float32* negRGBValues, ArkUI_Int32 negRGBValuesSize,
+    CJMP_ArkUI_Int32 posRGBValuesSize, const ArkUI_Float32* negRGBValues, CJMP_ArkUI_Int32 negRGBValuesSize,
     ArkUI_Float32 fraction)
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
@@ -3522,7 +3522,7 @@ void SetForegroundBrightness(ArkUINodeHandle node, ArkUI_Float32 rate, ArkUI_Flo
     ViewAbstract::SetFgDynamicBrightness(frameNode, brightnessOption);
 }
 
-void ResetForegroundBrightness(ArkUINodeHandle node)
+void ResetForegroundBrightness(CJMP_ArkUINodeHandle node)
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_VOID(frameNode);
@@ -3555,7 +3555,7 @@ void ParseDragPreviewMode(NG::DragPreviewOption& previewOption, int32_t modeValu
     isAuto = false;
 }
 
-void SetDragPreviewOptions(ArkUINodeHandle node, ArkUIDragPreViewOptions dragPreviewOptions,
+void SetDragPreviewOptions(CJMP_ArkUINodeHandle node, ArkUIDragPreViewOptions dragPreviewOptions,
     ArkUIDragInteractionOptions dragInteractionOptions)
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
@@ -3584,7 +3584,7 @@ void SetDragPreviewOptions(ArkUINodeHandle node, ArkUIDragPreViewOptions dragPre
     ViewAbstract::SetDragPreviewOptions(frameNode, option);
 }
 
-void ResetDragPreviewOptions(ArkUINodeHandle node)
+void ResetDragPreviewOptions(CJMP_ArkUINodeHandle node)
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_VOID(frameNode);
@@ -3593,7 +3593,7 @@ void ResetDragPreviewOptions(ArkUINodeHandle node)
 }
 
 void SetMouseResponseRegion(
-    ArkUINodeHandle node, const ArkUI_Float32* values, const ArkUI_Int32* units, ArkUI_Int32 length)
+    CJMP_ArkUINodeHandle node, const ArkUI_Float32* values, const CJMP_ArkUI_Int32* units, CJMP_ArkUI_Int32 length)
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_VOID(frameNode);
@@ -3614,7 +3614,7 @@ void SetMouseResponseRegion(
     ViewAbstract::SetMouseResponseRegion(frameNode, region);
 }
 
-void ResetMouseResponseRegion(ArkUINodeHandle node)
+void ResetMouseResponseRegion(CJMP_ArkUINodeHandle node)
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_VOID(frameNode);
@@ -3629,63 +3629,63 @@ void ResetMouseResponseRegion(ArkUINodeHandle node)
     ViewAbstract::SetMouseResponseRegion(frameNode, region);
 }
 
-void SetEnabled(ArkUINodeHandle node, ArkUI_Bool value)
+void SetEnabled(CJMP_ArkUINodeHandle node, ArkUI_Bool value)
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_VOID(frameNode);
     ViewAbstract::SetEnabled(frameNode, value);
 }
 
-void ResetEnabled(ArkUINodeHandle node)
+void ResetEnabled(CJMP_ArkUINodeHandle node)
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_VOID(frameNode);
     ViewAbstract::SetEnabled(frameNode, true);
 }
 
-void SetUseShadowBatching(ArkUINodeHandle node, ArkUI_Bool value)
+void SetUseShadowBatching(CJMP_ArkUINodeHandle node, ArkUI_Bool value)
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_VOID(frameNode);
     ViewAbstractModelNG::SetUseShadowBatching(frameNode, value);
 }
 
-void ResetUseShadowBatching(ArkUINodeHandle node)
+void ResetUseShadowBatching(CJMP_ArkUINodeHandle node)
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_VOID(frameNode);
     ViewAbstractModelNG::SetUseShadowBatching(frameNode, false);
 }
 
-void SetDraggable(ArkUINodeHandle node, ArkUI_Bool value)
+void SetDraggable(CJMP_ArkUINodeHandle node, ArkUI_Bool value)
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_VOID(frameNode);
     ViewAbstract::SetDraggable(frameNode, value);
 }
 
-void ResetDraggable(ArkUINodeHandle node)
+void ResetDraggable(CJMP_ArkUINodeHandle node)
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_VOID(frameNode);
     ViewAbstract::SetDraggable(frameNode, false);
 }
 
-void SetAccessibilityGroup(ArkUINodeHandle node, ArkUI_Bool value)
+void SetAccessibilityGroup(CJMP_ArkUINodeHandle node, ArkUI_Bool value)
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_VOID(frameNode);
     ViewAbstractModelNG::SetAccessibilityGroup(frameNode, value);
 }
 
-void ResetAccessibilityGroup(ArkUINodeHandle node)
+void ResetAccessibilityGroup(CJMP_ArkUINodeHandle node)
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_VOID(frameNode);
     ViewAbstractModelNG::SetAccessibilityGroup(frameNode, false);
 }
 
-void SetHoverEffect(ArkUINodeHandle node, ArkUI_Int32 hoverEffectValue)
+void SetHoverEffect(CJMP_ArkUINodeHandle node, CJMP_ArkUI_Int32 hoverEffectValue)
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_VOID(frameNode);
@@ -3694,14 +3694,14 @@ void SetHoverEffect(ArkUINodeHandle node, ArkUI_Int32 hoverEffectValue)
     ViewAbstract::SetHoverEffect(frameNode, hoverEffect);
 }
 
-void ResetHoverEffect(ArkUINodeHandle node)
+void ResetHoverEffect(CJMP_ArkUINodeHandle node)
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_VOID(frameNode);
     ViewAbstract::SetHoverEffect(frameNode, OHOS::Ace::HoverEffectType::AUTO);
 }
 
-void SetClickEffect(ArkUINodeHandle node, const int32_t levelValue, ArkUI_Float32 scaleValue)
+void SetClickEffect(CJMP_ArkUINodeHandle node, const int32_t levelValue, ArkUI_Float32 scaleValue)
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_VOID(frameNode);
@@ -3710,14 +3710,14 @@ void SetClickEffect(ArkUINodeHandle node, const int32_t levelValue, ArkUI_Float3
     ViewAbstract::SetClickEffectLevel(frameNode, level, scaleValue);
 }
 
-void ResetClickEffect(ArkUINodeHandle node)
+void ResetClickEffect(CJMP_ArkUINodeHandle node)
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_VOID(frameNode);
     ViewAbstract::SetClickEffectLevel(frameNode, OHOS::Ace::ClickEffectLevel::UNDEFINED, 0.9f);
 }
 
-void SetKeyBoardShortCut(ArkUINodeHandle node, ArkUI_CharPtr value, const ArkUI_Int32* keysIntArray, ArkUI_Int32 length)
+void SetKeyBoardShortCut(CJMP_ArkUINodeHandle node, ArkUI_CharPtr value, const CJMP_ArkUI_Int32* keysIntArray, CJMP_ArkUI_Int32 length)
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_VOID(frameNode);
@@ -3730,14 +3730,14 @@ void SetKeyBoardShortCut(ArkUINodeHandle node, ArkUI_CharPtr value, const ArkUI_
     ViewAbstractModelNG::SetKeyboardShortcut(frameNode, valueStr, keysVector, nullptr);
 }
 
-void ResetKeyBoardShortCut(ArkUINodeHandle node)
+void ResetKeyBoardShortCut(CJMP_ArkUINodeHandle node)
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_VOID(frameNode);
     ViewAbstractModelNG::SetKeyboardShortcut(frameNode, "", std::vector<OHOS::Ace::ModifierKey>(), nullptr);
 }
 
-void SetPointLightPosition(ArkUINodeHandle node, const struct ArkUISizeType* positionX,
+void SetPointLightPosition(CJMP_ArkUINodeHandle node, const struct ArkUISizeType* positionX,
     const struct ArkUISizeType* positionY, const struct ArkUISizeType* positionZ)
 {
 #ifdef POINT_LIGHT_ENABLE
@@ -3753,7 +3753,7 @@ void SetPointLightPosition(ArkUINodeHandle node, const struct ArkUISizeType* pos
 #endif
 }
 
-void ResetPointLightPosition(ArkUINodeHandle node)
+void ResetPointLightPosition(CJMP_ArkUINodeHandle node)
 {
 #ifdef POINT_LIGHT_ENABLE
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
@@ -3765,7 +3765,7 @@ void ResetPointLightPosition(ArkUINodeHandle node)
 #endif
 }
 
-void SetPointLightIntensity(ArkUINodeHandle node, ArkUI_Float32 intensity)
+void SetPointLightIntensity(CJMP_ArkUINodeHandle node, ArkUI_Float32 intensity)
 {
 #ifdef POINT_LIGHT_ENABLE
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
@@ -3774,7 +3774,7 @@ void SetPointLightIntensity(ArkUINodeHandle node, ArkUI_Float32 intensity)
 #endif
 }
 
-void ResetPointLightIntensity(ArkUINodeHandle node)
+void ResetPointLightIntensity(CJMP_ArkUINodeHandle node)
 {
 #ifdef POINT_LIGHT_ENABLE
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
@@ -3783,7 +3783,7 @@ void ResetPointLightIntensity(ArkUINodeHandle node)
 #endif
 }
 
-void SetPointLightColor(ArkUINodeHandle node, ArkUI_Uint32 color)
+void SetPointLightColor(CJMP_ArkUINodeHandle node, ArkUI_Uint32 color)
 {
 #ifdef POINT_LIGHT_ENABLE
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
@@ -3793,7 +3793,7 @@ void SetPointLightColor(ArkUINodeHandle node, ArkUI_Uint32 color)
 #endif
 }
 
-void ResetPointLightColor(ArkUINodeHandle node)
+void ResetPointLightColor(CJMP_ArkUINodeHandle node)
 {
 #ifdef POINT_LIGHT_ENABLE
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
@@ -3803,7 +3803,7 @@ void ResetPointLightColor(ArkUINodeHandle node)
 }
 
 void SetPointLightIlluminated(
-    ArkUINodeHandle node, ArkUI_Uint32 illuminated, const struct ArkUISizeType* illuminatedBorderWidth)
+    CJMP_ArkUINodeHandle node, ArkUI_Uint32 illuminated, const struct ArkUISizeType* illuminatedBorderWidth)
 {
 #ifdef POINT_LIGHT_ENABLE
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
@@ -3814,7 +3814,7 @@ void SetPointLightIlluminated(
 #endif
 }
 
-void ResetPointLightIlluminated(ArkUINodeHandle node)
+void ResetPointLightIlluminated(CJMP_ArkUINodeHandle node)
 {
 #ifdef POINT_LIGHT_ENABLE
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
@@ -3825,7 +3825,7 @@ void ResetPointLightIlluminated(ArkUINodeHandle node)
 #endif
 }
 
-void SetPointLightBloom(ArkUINodeHandle node, ArkUI_Float32 bloom, ArkUI_Float32 bloomRadius, ArkUI_Uint32 bloomColor)
+void SetPointLightBloom(CJMP_ArkUINodeHandle node, ArkUI_Float32 bloom, ArkUI_Float32 bloomRadius, ArkUI_Uint32 bloomColor)
 {
 #ifdef POINT_LIGHT_ENABLE
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
@@ -3839,7 +3839,7 @@ void SetPointLightBloom(ArkUINodeHandle node, ArkUI_Float32 bloom, ArkUI_Float32
 #endif
 }
 
-void ResetPointLightBloom(ArkUINodeHandle node)
+void ResetPointLightBloom(CJMP_ArkUINodeHandle node)
 {
 #ifdef POINT_LIGHT_ENABLE
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
@@ -3851,7 +3851,7 @@ void ResetPointLightBloom(ArkUINodeHandle node)
 #endif
 }
 
-void SetClip(ArkUINodeHandle node, ArkUI_Int32 isClip)
+void SetClip(CJMP_ArkUINodeHandle node, CJMP_ArkUI_Int32 isClip)
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_VOID(frameNode);
@@ -3859,7 +3859,7 @@ void SetClip(ArkUINodeHandle node, ArkUI_Int32 isClip)
 }
 
 void SetClipShape(
-    ArkUINodeHandle node, ArkUI_CharPtr type, const ArkUI_Float32* attribute, ArkUI_Int32 length, ArkUI_Int32 unit)
+    CJMP_ArkUINodeHandle node, ArkUI_CharPtr type, const ArkUI_Float32* attribute, CJMP_ArkUI_Int32 length, CJMP_ArkUI_Int32 unit)
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_VOID(frameNode);
@@ -3911,8 +3911,8 @@ void SetClipShape(
     }
 }
 
-void SetClipPath(ArkUINodeHandle node, ArkUI_CharPtr type, const ArkUI_Float32 (*attribute)[2], ArkUI_CharPtr commands,
-    ArkUI_Int32 unit)
+void SetClipPath(CJMP_ArkUINodeHandle node, ArkUI_CharPtr type, const ArkUI_Float32 (*attribute)[2], ArkUI_CharPtr commands,
+    CJMP_ArkUI_Int32 unit)
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_VOID(frameNode);
@@ -3926,7 +3926,7 @@ void SetClipPath(ArkUINodeHandle node, ArkUI_CharPtr type, const ArkUI_Float32 (
     ViewAbstract::SetClipShape(frameNode, path);
 }
 
-void ResetClip(ArkUINodeHandle node)
+void ResetClip(CJMP_ArkUINodeHandle node)
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_VOID(frameNode);
@@ -3943,8 +3943,8 @@ void SetAnimationOption(std::shared_ptr<AnimationOption>& option, const ArkUIAni
     option->SetTempo(animationOption->tempo);
 }
 
-void SetTransitionCenter(ArkUINodeHandle node, ArkUI_Float32 centerXValue, ArkUI_Int32 centerXUnit,
-    ArkUI_Float32 centerYValue, int32_t centerYUnit, ArkUI_Float32 centerZValue, ArkUI_Int32 centerZUnit)
+void SetTransitionCenter(CJMP_ArkUINodeHandle node, ArkUI_Float32 centerXValue, CJMP_ArkUI_Int32 centerXUnit,
+    ArkUI_Float32 centerYValue, int32_t centerYUnit, ArkUI_Float32 centerZValue, CJMP_ArkUI_Int32 centerZUnit)
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_VOID(frameNode);
@@ -3989,7 +3989,7 @@ void SetTransitionCenter(ArkUINodeHandle node, ArkUI_Float32 centerXValue, ArkUI
     ViewAbstract::SetPivot(frameNode, offset);
 }
 
-ArkUITransformCenterType GetTransformCenter(ArkUINodeHandle node)
+ArkUITransformCenterType GetTransformCenter(CJMP_ArkUINodeHandle node)
 {
     ArkUITransformCenterType transformCenter = { 0.0f, 0.0f, 0.0f };
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
@@ -4041,7 +4041,7 @@ void ResetTransformCenter(RefPtr<OneCenterTransitionOptionType>& oneCenterTransi
     oneCenterTransition->SetCenterZ(centerZDimension);
 }
 
-void SetOpacityTransition(ArkUINodeHandle node, ArkUI_Float32 value, const ArkUIAnimationOptionType* animationOption)
+void SetOpacityTransition(CJMP_ArkUINodeHandle node, ArkUI_Float32 value, const ArkUIAnimationOptionType* animationOption)
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_VOID(frameNode);
@@ -4104,7 +4104,7 @@ void ParseAnimationOptionToStruct(
     animationType.tempo = animationOption->GetTempo();
 }
 
-ArkUIOpacityTransitionType GetOpacityTransition(ArkUINodeHandle node)
+ArkUIOpacityTransitionType GetOpacityTransition(CJMP_ArkUINodeHandle node)
 {
     ArkUIAnimationOptionType animationType = { DEFAULT_DURATION, 0, 0, 1, 0, 1.0f };
     ArkUIOpacityTransitionType opacityAnimationStruct = { 1.0f, animationType };
@@ -4131,7 +4131,7 @@ ArkUIOpacityTransitionType GetOpacityTransition(ArkUINodeHandle node)
     return opacityAnimationStruct;
 }
 
-void SetRotateTransition(ArkUINodeHandle node, ArkUI_Float32* arrayValue, ArkUI_Int32 length, ArkUI_Float32 perspective,
+void SetRotateTransition(CJMP_ArkUINodeHandle node, ArkUI_Float32* arrayValue, CJMP_ArkUI_Int32 length, ArkUI_Float32 perspective,
     ArkUI_Float32 angle, const ArkUIAnimationOptionType* animationOption)
 {
     CHECK_NULL_VOID(arrayValue);
@@ -4176,7 +4176,7 @@ void SetRotateTransition(ArkUINodeHandle node, ArkUI_Float32* arrayValue, ArkUI_
     ViewAbstract::SetChainedTransition(frameNode, oneCenterTransition->GetTransitionEffect());
 }
 
-ArkUIRotateTransitionType GetRotateTransition(ArkUINodeHandle node)
+ArkUIRotateTransitionType GetRotateTransition(CJMP_ArkUINodeHandle node)
 {
     ArkUIAnimationOptionType animationType = { DEFAULT_DURATION, 0, 0, 1, 0, 1.0f };
     ArkUIRotateTransitionType rotateAnimationStruct = { 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, animationType };
@@ -4212,7 +4212,7 @@ ArkUIRotateTransitionType GetRotateTransition(ArkUINodeHandle node)
     return rotateAnimationStruct;
 }
 
-void SetScaleTransition(ArkUINodeHandle node, ArkUI_Float32* arrayValue, ArkUI_Int32 length,
+void SetScaleTransition(CJMP_ArkUINodeHandle node, ArkUI_Float32* arrayValue, CJMP_ArkUI_Int32 length,
     const ArkUIAnimationOptionType* animationOption)
 {
     CHECK_NULL_VOID(arrayValue);
@@ -4256,7 +4256,7 @@ void SetScaleTransition(ArkUINodeHandle node, ArkUI_Float32* arrayValue, ArkUI_I
     ViewAbstract::SetChainedTransition(frameNode, oneCenterTransition->GetTransitionEffect());
 }
 
-ArkUIScaleTransitionType GetScaleTransition(ArkUINodeHandle node)
+ArkUIScaleTransitionType GetScaleTransition(CJMP_ArkUINodeHandle node)
 {
     ArkUIAnimationOptionType animationType = { DEFAULT_DURATION, 0, 0, 1, 0, 1.0f };
     ArkUIScaleTransitionType scaleAnimationStruct = { 1.0f, 1.0f, 1.0f, animationType };
@@ -4288,8 +4288,8 @@ ArkUIScaleTransitionType GetScaleTransition(ArkUINodeHandle node)
     return scaleAnimationStruct;
 }
 
-void SetTranslateTransition(ArkUINodeHandle node, ArkUI_Float32 xValue, ArkUI_Int32 xUnit, ArkUI_Float32 yValue,
-    ArkUI_Int32 yUnit, ArkUI_Float32 zValue, ArkUI_Int32 zUnit, const ArkUIAnimationOptionType* animationOption)
+void SetTranslateTransition(CJMP_ArkUINodeHandle node, ArkUI_Float32 xValue, CJMP_ArkUI_Int32 xUnit, ArkUI_Float32 yValue,
+    CJMP_ArkUI_Int32 yUnit, ArkUI_Float32 zValue, CJMP_ArkUI_Int32 zUnit, const ArkUIAnimationOptionType* animationOption)
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_VOID(frameNode);
@@ -4331,7 +4331,7 @@ void SetTranslateTransition(ArkUINodeHandle node, ArkUI_Float32 xValue, ArkUI_In
     ViewAbstract::SetChainedTransition(frameNode, oneCenterTransition->GetTransitionEffect());
 }
 
-ArkUITranslateTransitionType GetTranslateTransition(ArkUINodeHandle node)
+ArkUITranslateTransitionType GetTranslateTransition(CJMP_ArkUINodeHandle node)
 {
     ArkUIAnimationOptionType animationType = { DEFAULT_DURATION, 0, 0, 1, 0, 1.0f };
     ArkUITranslateTransitionType translateAnimationStruct = { 0.0f, 0.0f, 0.0f, animationType };
@@ -4363,7 +4363,7 @@ ArkUITranslateTransitionType GetTranslateTransition(ArkUINodeHandle node)
     return translateAnimationStruct;
 }
 
-void SetMoveTransition(ArkUINodeHandle node, ArkUI_Int32 value, const ArkUIAnimationOptionType* animationOption)
+void SetMoveTransition(CJMP_ArkUINodeHandle node, CJMP_ArkUI_Int32 value, const ArkUIAnimationOptionType* animationOption)
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_VOID(frameNode);
@@ -4400,7 +4400,7 @@ void SetMoveTransition(ArkUINodeHandle node, ArkUI_Int32 value, const ArkUIAnima
     ViewAbstract::SetChainedTransition(frameNode, oneCenterTransition->GetTransitionEffect());
 }
 
-ArkUIMoveTransitionType GetMoveTransition(ArkUINodeHandle node)
+ArkUIMoveTransitionType GetMoveTransition(CJMP_ArkUINodeHandle node)
 {
     ArkUIAnimationOptionType animationType = { DEFAULT_DURATION, 0, 0, 1, 0, 1.0f };
     ArkUIMoveTransitionType moveAnimationStruct = { 0, animationType };
@@ -4422,13 +4422,13 @@ ArkUIMoveTransitionType GetMoveTransition(ArkUINodeHandle node)
         chainEffect = chainEffect->GetNext();
     }
     CHECK_NULL_RETURN(moveEffect, moveAnimationStruct);
-    moveAnimationStruct.edgeType = static_cast<ArkUI_Int32>(moveEffect->GetEffect());
+    moveAnimationStruct.edgeType = static_cast<CJMP_ArkUI_Int32>(moveEffect->GetEffect());
     ParseAnimationOptionToStruct(moveEffect->GetAnimationOption(), moveAnimationStruct.animation);
     return moveAnimationStruct;
 }
 
-void SetMaskShape(ArkUINodeHandle node, ArkUI_CharPtr type, ArkUI_Uint32 fill, ArkUI_Uint32 stroke,
-    ArkUI_Float32 strokeWidth, const ArkUI_Float32* attribute, ArkUI_Int32 length, ArkUI_Int32 unit)
+void SetMaskShape(CJMP_ArkUINodeHandle node, ArkUI_CharPtr type, ArkUI_Uint32 fill, ArkUI_Uint32 stroke,
+    ArkUI_Float32 strokeWidth, const ArkUI_Float32* attribute, CJMP_ArkUI_Int32 length, CJMP_ArkUI_Int32 unit)
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_VOID(frameNode);
@@ -4492,8 +4492,8 @@ void SetMaskShape(ArkUINodeHandle node, ArkUI_CharPtr type, ArkUI_Uint32 fill, A
     }
 }
 
-void SetMaskPath(ArkUINodeHandle node, ArkUI_CharPtr type, ArkUI_Uint32 fill, ArkUI_Uint32 stroke,
-    ArkUI_Float32 strokeWidth, const ArkUI_Float32 (*attribute)[2], ArkUI_CharPtr commands, ArkUI_Int32 unit)
+void SetMaskPath(CJMP_ArkUINodeHandle node, ArkUI_CharPtr type, ArkUI_Uint32 fill, ArkUI_Uint32 stroke,
+    ArkUI_Float32 strokeWidth, const ArkUI_Float32 (*attribute)[2], ArkUI_CharPtr commands, CJMP_ArkUI_Int32 unit)
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     auto strokeWidth_ = Dimension(strokeWidth, static_cast<OHOS::Ace::DimensionUnit>(unit));
@@ -4511,7 +4511,7 @@ void SetMaskPath(ArkUINodeHandle node, ArkUI_CharPtr type, ArkUI_Uint32 fill, Ar
     ViewAbstract::SetMask(frameNode, path);
 }
 
-void SetProgressMask(ArkUINodeHandle node, const ArkUI_Float32* attribute, ArkUI_Uint32 color)
+void SetProgressMask(CJMP_ArkUINodeHandle node, const ArkUI_Float32* attribute, ArkUI_Uint32 color)
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_VOID(frameNode);
@@ -4524,14 +4524,14 @@ void SetProgressMask(ArkUINodeHandle node, const ArkUI_Float32* attribute, ArkUI
     ViewAbstract::SetProgressMask(frameNode, progressMask);
 }
 
-void ResetMask(ArkUINodeHandle node)
+void ResetMask(CJMP_ArkUINodeHandle node)
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_VOID(frameNode);
     ViewAbstract::SetMask(frameNode, nullptr);
 }
 
-void SetOutlineColor(ArkUINodeHandle node, const uint32_t* values, int32_t valuesSize)
+void SetOutlineColor(CJMP_ArkUINodeHandle node, const uint32_t* values, int32_t valuesSize)
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_VOID(frameNode);
@@ -4545,14 +4545,14 @@ void SetOutlineColor(ArkUINodeHandle node, const uint32_t* values, int32_t value
     ViewAbstract::SetOuterBorderColor(frameNode, borderColors);
 }
 
-void ResetOutlineColor(ArkUINodeHandle node)
+void ResetOutlineColor(CJMP_ArkUINodeHandle node)
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_VOID(frameNode);
     ViewAbstract::SetOuterBorderColor(frameNode, Color::BLACK);
 }
 
-void GetOutlineColor(ArkUINodeHandle node, ArkUI_Uint32 (*values)[4])
+void GetOutlineColor(CJMP_ArkUINodeHandle node, ArkUI_Uint32 (*values)[4])
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_VOID(frameNode);
@@ -4563,7 +4563,7 @@ void GetOutlineColor(ArkUINodeHandle node, ArkUI_Uint32 (*values)[4])
     (*values)[NUM_3] = colors.leftColor->GetValue();
 }
 
-void GetSize(ArkUINodeHandle node, ArkUI_Float32 (*values)[2], ArkUI_Int32 unit)
+void GetSize(CJMP_ArkUINodeHandle node, ArkUI_Float32 (*values)[2], CJMP_ArkUI_Int32 unit)
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_VOID(frameNode);
@@ -4571,14 +4571,14 @@ void GetSize(ArkUINodeHandle node, ArkUI_Float32 (*values)[2], ArkUI_Int32 unit)
     (*values)[NUM_1] = ViewAbstract::GetHeight(frameNode).GetNativeValue(static_cast<DimensionUnit>(unit));
 }
 
-ArkUI_Bool GetRenderGroup(ArkUINodeHandle node)
+ArkUI_Bool GetRenderGroup(CJMP_ArkUINodeHandle node)
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_RETURN(frameNode, ERROR_INT_CODE);
     return static_cast<ArkUI_Bool>(ViewAbstract::GetRenderGroup(frameNode));
 }
 
-void SetOutlineRadius(ArkUINodeHandle node, const ArkUI_Float32* values, int32_t valuesSize)
+void SetOutlineRadius(CJMP_ArkUINodeHandle node, const ArkUI_Float32* values, int32_t valuesSize)
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_VOID(frameNode);
@@ -4593,7 +4593,7 @@ void SetOutlineRadius(ArkUINodeHandle node, const ArkUI_Float32* values, int32_t
     ViewAbstract::SetOuterBorderRadius(frameNode, borderRadius);
 }
 
-void ResetOutlineRadius(ArkUINodeHandle node)
+void ResetOutlineRadius(CJMP_ArkUINodeHandle node)
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_VOID(frameNode);
@@ -4601,7 +4601,7 @@ void ResetOutlineRadius(ArkUINodeHandle node)
     ViewAbstract::SetOuterBorderRadius(frameNode, value);
 }
 
-void SetOutlineWidth(ArkUINodeHandle node, const ArkUI_Float32* values, int32_t valuesSize)
+void SetOutlineWidth(CJMP_ArkUINodeHandle node, const ArkUI_Float32* values, int32_t valuesSize)
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_VOID(frameNode);
@@ -4617,7 +4617,7 @@ void SetOutlineWidth(ArkUINodeHandle node, const ArkUI_Float32* values, int32_t 
 }
 
 void SetOutlineWidthFloat(
-    ArkUINodeHandle node, ArkUI_Float32 left, ArkUI_Float32 top, ArkUI_Float32 right, ArkUI_Float32 bottom)
+    CJMP_ArkUINodeHandle node, ArkUI_Float32 left, ArkUI_Float32 top, ArkUI_Float32 right, ArkUI_Float32 bottom)
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_VOID(frameNode);
@@ -4630,7 +4630,7 @@ void SetOutlineWidthFloat(
     ViewAbstract::SetOuterBorderWidth(frameNode, borderWidth);
 }
 
-void GetOutlineWidthFloat(ArkUINodeHandle node, ArkUI_Float32* borderWidthVector, ArkUI_Int32 borderWidthSize)
+void GetOutlineWidthFloat(CJMP_ArkUINodeHandle node, ArkUI_Float32* borderWidthVector, CJMP_ArkUI_Int32 borderWidthSize)
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_VOID(frameNode);
@@ -4648,7 +4648,7 @@ void GetOutlineWidthFloat(ArkUINodeHandle node, ArkUI_Float32* borderWidthVector
         borderWidth.bottomDimen.has_value() ? borderWidth.bottomDimen->Value() : 0.0f;
 }
 
-void ResetOutlineWidth(ArkUINodeHandle node)
+void ResetOutlineWidth(CJMP_ArkUINodeHandle node)
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_VOID(frameNode);
@@ -4656,7 +4656,7 @@ void ResetOutlineWidth(ArkUINodeHandle node)
     ViewAbstract::SetOuterBorderWidth(frameNode, value);
 }
 
-void SetOutlineStyle(ArkUINodeHandle node, const uint32_t* values, int32_t valuesSize)
+void SetOutlineStyle(CJMP_ArkUINodeHandle node, const uint32_t* values, int32_t valuesSize)
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_VOID(frameNode);
@@ -4670,7 +4670,7 @@ void SetOutlineStyle(ArkUINodeHandle node, const uint32_t* values, int32_t value
     ViewAbstract::SetOuterBorderStyle(frameNode, borderStyles);
 }
 
-void ResetOutlineStyle(ArkUINodeHandle node)
+void ResetOutlineStyle(CJMP_ArkUINodeHandle node)
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_VOID(frameNode);
@@ -4699,7 +4699,7 @@ void ResetOutlineStyle(ArkUINodeHandle node)
  * colorAndStyle[offset + 14], option[offset + 15]: OutlineStyles styleBottom(hasValue, value)
  * @param optionsLength options colorAndStyleSize
  */
-void SetOutline(ArkUINodeHandle node, const ArkUI_Float32* values, int32_t valuesSize, const uint32_t* colorAndStyle,
+void SetOutline(CJMP_ArkUINodeHandle node, const ArkUI_Float32* values, int32_t valuesSize, const uint32_t* colorAndStyle,
     int32_t colorAndStyleSize)
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
@@ -4743,7 +4743,7 @@ void SetOutline(ArkUINodeHandle node, const ArkUI_Float32* values, int32_t value
     ViewAbstract::SetOuterBorderStyle(frameNode, borderStyles);
 }
 
-void ResetOutline(ArkUINodeHandle node)
+void ResetOutline(CJMP_ArkUINodeHandle node)
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_VOID(frameNode);
@@ -4753,21 +4753,21 @@ void ResetOutline(ArkUINodeHandle node)
     ViewAbstract::SetOuterBorderRadius(frameNode, borderWidth);
     ViewAbstract::SetOuterBorderStyle(frameNode, BorderStyle::SOLID);
 }
-ArkUI_Bool GetFocusable(ArkUINodeHandle node)
+ArkUI_Bool GetFocusable(CJMP_ArkUINodeHandle node)
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_RETURN(frameNode, ERROR_INT_CODE);
     return static_cast<ArkUI_Bool>(ViewAbstract::GetFocusable(frameNode));
 }
 
-ArkUI_Bool GetDefaultFocus(ArkUINodeHandle node)
+ArkUI_Bool GetDefaultFocus(CJMP_ArkUINodeHandle node)
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_RETURN(frameNode, ERROR_INT_CODE);
     return static_cast<ArkUI_Bool>(ViewAbstract::GetDefaultFocus(frameNode));
 }
 
-ArkUI_Int32 GetResponseRegion(ArkUINodeHandle node, ArkUI_Float32 (*values)[32])
+CJMP_ArkUI_Int32 GetResponseRegion(CJMP_ArkUINodeHandle node, ArkUI_Float32 (*values)[32])
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_RETURN(frameNode, ERROR_INT_CODE);
@@ -4784,7 +4784,7 @@ ArkUI_Int32 GetResponseRegion(ArkUINodeHandle node, ArkUI_Float32 (*values)[32])
     return index;
 }
 
-ArkUI_CharPtr GetOverlay(ArkUINodeHandle node, ArkUIOverlayOptions* options, ArkUI_Int32 unit)
+ArkUI_CharPtr GetOverlay(CJMP_ArkUINodeHandle node, ArkUIOverlayOptions* options, CJMP_ArkUI_Int32 unit)
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_RETURN(frameNode, nullptr);
@@ -4797,14 +4797,14 @@ ArkUI_CharPtr GetOverlay(ArkUINodeHandle node, ArkUIOverlayOptions* options, Ark
     return g_strValue.c_str();
 }
 
-ArkUI_Bool GetAccessibilityGroup(ArkUINodeHandle node)
+ArkUI_Bool GetAccessibilityGroup(CJMP_ArkUINodeHandle node)
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_RETURN(frameNode, false);
     return static_cast<ArkUI_Bool>(ViewAbstractModelNG::GetAccessibilityGroup(frameNode));
 }
 
-ArkUI_CharPtr GetAccessibilityText(ArkUINodeHandle node)
+ArkUI_CharPtr GetAccessibilityText(CJMP_ArkUINodeHandle node)
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_RETURN(frameNode, nullptr);
@@ -4812,7 +4812,7 @@ ArkUI_CharPtr GetAccessibilityText(ArkUINodeHandle node)
     return g_strValue.c_str();
 }
 
-ArkUI_CharPtr GetAccessibilityDescription(ArkUINodeHandle node)
+ArkUI_CharPtr GetAccessibilityDescription(CJMP_ArkUINodeHandle node)
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_RETURN(frameNode, nullptr);
@@ -4820,7 +4820,7 @@ ArkUI_CharPtr GetAccessibilityDescription(ArkUINodeHandle node)
     return g_strValue.c_str();
 }
 
-ArkUI_CharPtr GetAccessibilityLevel(ArkUINodeHandle node)
+ArkUI_CharPtr GetAccessibilityLevel(CJMP_ArkUINodeHandle node)
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_RETURN(frameNode, nullptr);
@@ -4828,21 +4828,21 @@ ArkUI_CharPtr GetAccessibilityLevel(ArkUINodeHandle node)
     return g_strValue.c_str();
 }
 
-void SetNeedFocus(ArkUINodeHandle node, ArkUI_Bool value)
+void SetNeedFocus(CJMP_ArkUINodeHandle node, ArkUI_Bool value)
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_VOID(frameNode);
     ViewAbstract::SetNeedFocus(frameNode, value);
 }
 
-ArkUI_Bool GetNeedFocus(ArkUINodeHandle node)
+ArkUI_Bool GetNeedFocus(CJMP_ArkUINodeHandle node)
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_RETURN(frameNode, false);
     return static_cast<ArkUI_Bool>(ViewAbstract::GetNeedFocus(frameNode));
 }
 
-void SetBlendMode(ArkUINodeHandle node, int32_t blendMode, ArkUI_Int32 blendApplyTypeValue)
+void SetBlendMode(CJMP_ArkUINodeHandle node, int32_t blendMode, CJMP_ArkUI_Int32 blendApplyTypeValue)
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_VOID(frameNode);
@@ -4850,7 +4850,7 @@ void SetBlendMode(ArkUINodeHandle node, int32_t blendMode, ArkUI_Int32 blendAppl
     ViewAbstractModelNG::SetBlendApplyType(frameNode, static_cast<OHOS::Ace::BlendApplyType>(blendApplyTypeValue));
 }
 
-void ResetBlendMode(ArkUINodeHandle node)
+void ResetBlendMode(CJMP_ArkUINodeHandle node)
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_VOID(frameNode);
@@ -4858,21 +4858,21 @@ void ResetBlendMode(ArkUINodeHandle node)
     ViewAbstractModelNG::SetBlendApplyType(frameNode, OHOS::Ace::BlendApplyType::FAST);
 }
 
-void SetMonopolizeEvents(ArkUINodeHandle node, ArkUI_Bool value)
+void SetMonopolizeEvents(CJMP_ArkUINodeHandle node, ArkUI_Bool value)
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_VOID(frameNode);
     ViewAbstractModelNG::SetMonopolizeEvents(frameNode, value);
 }
 
-void ResetMonopolizeEvents(ArkUINodeHandle node)
+void ResetMonopolizeEvents(CJMP_ArkUINodeHandle node)
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_VOID(frameNode);
     ViewAbstractModelNG::SetMonopolizeEvents(frameNode, false);
 }
 
-void SetConstraintSize(ArkUINodeHandle node, const ArkUI_Float32* values, const ArkUI_Int32* units)
+void SetConstraintSize(CJMP_ArkUINodeHandle node, const ArkUI_Float32* values, const CJMP_ArkUI_Int32* units)
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_VOID(frameNode);
@@ -4882,7 +4882,7 @@ void SetConstraintSize(ArkUINodeHandle node, const ArkUI_Float32* values, const 
     ViewAbstract::SetMaxHeight(frameNode, CalcLength(values[NUM_3], static_cast<DimensionUnit>(units[NUM_3])));
 }
 
-void ResetConstraintSize(ArkUINodeHandle node)
+void ResetConstraintSize(CJMP_ArkUINodeHandle node)
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_VOID(frameNode);
@@ -4971,7 +4971,7 @@ void BindBasePopup(FrameNode* frameNode, ArkUIPopupParam* value)
     ViewAbstract::BindPopup(popupParam, AceType::Claim(frameNode), nullptr);
 }
 
-void SetBindPopup(ArkUINodeHandle node, ArkUIPopupParam* value, ArkUINodeHandle customNode)
+void SetBindPopup(CJMP_ArkUINodeHandle node, ArkUIPopupParam* value, CJMP_ArkUINodeHandle customNode)
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_VOID(frameNode);
@@ -4983,7 +4983,7 @@ void SetBindPopup(ArkUINodeHandle node, ArkUIPopupParam* value, ArkUINodeHandle 
     }
 }
 
-void ResetBindPopup(ArkUINodeHandle node)
+void ResetBindPopup(CJMP_ArkUINodeHandle node)
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_VOID(frameNode);
@@ -4992,14 +4992,14 @@ void ResetBindPopup(ArkUINodeHandle node)
     ViewAbstract::BindPopup(popupParam, AceType::Claim(frameNode), nullptr);
 }
 
-ArkUI_Float32 GetOpacity(ArkUINodeHandle node)
+ArkUI_Float32 GetOpacity(CJMP_ArkUINodeHandle node)
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_RETURN(frameNode, ERROR_FLOAT_CODE);
     return ViewAbstract::GetOpacity(frameNode);
 }
 
-void GetBorderWidth(ArkUINodeHandle node, ArkUI_Float32 (*values)[4], ArkUI_Int32 unit)
+void GetBorderWidth(CJMP_ArkUINodeHandle node, ArkUI_Float32 (*values)[4], CJMP_ArkUI_Int32 unit)
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_VOID(frameNode);
@@ -5010,22 +5010,22 @@ void GetBorderWidth(ArkUINodeHandle node, ArkUI_Float32 (*values)[4], ArkUI_Int3
     (*values)[NUM_3] = width.leftDimen->GetNativeValue(static_cast<DimensionUnit>(unit));
 }
 
-void GetBorderWidthDimension(ArkUINodeHandle node, ArkUI_Float32 (*values)[4], ArkUI_Int32 (*units)[4])
+void GetBorderWidthDimension(CJMP_ArkUINodeHandle node, ArkUI_Float32 (*values)[4], CJMP_ArkUI_Int32 (*units)[4])
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_VOID(frameNode);
     auto borderWidth = ViewAbstract::GetLayoutBorderWidth(frameNode);
     (*values)[NUM_0] = borderWidth.topDimen->Value();
-    (*units)[NUM_0] = static_cast<ArkUI_Int32>(borderWidth.topDimen->Unit());
+    (*units)[NUM_0] = static_cast<CJMP_ArkUI_Int32>(borderWidth.topDimen->Unit());
     (*values)[NUM_1] = borderWidth.rightDimen->Value();
-    (*units)[NUM_1] = static_cast<ArkUI_Int32>(borderWidth.rightDimen->Unit());
+    (*units)[NUM_1] = static_cast<CJMP_ArkUI_Int32>(borderWidth.rightDimen->Unit());
     (*values)[NUM_2] = borderWidth.bottomDimen->Value();
-    (*units)[NUM_2] = static_cast<ArkUI_Int32>(borderWidth.bottomDimen->Unit());
+    (*units)[NUM_2] = static_cast<CJMP_ArkUI_Int32>(borderWidth.bottomDimen->Unit());
     (*values)[NUM_3] = borderWidth.leftDimen->Value();
-    (*units)[NUM_3] = static_cast<ArkUI_Int32>(borderWidth.leftDimen->Unit());
+    (*units)[NUM_3] = static_cast<CJMP_ArkUI_Int32>(borderWidth.leftDimen->Unit());
 }
 
-void GetBorderRadius(ArkUINodeHandle node, ArkUI_Float32 (*values)[4], ArkUI_Int32 unit)
+void GetBorderRadius(CJMP_ArkUINodeHandle node, ArkUI_Float32 (*values)[4], CJMP_ArkUI_Int32 unit)
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_VOID(frameNode);
@@ -5036,7 +5036,7 @@ void GetBorderRadius(ArkUINodeHandle node, ArkUI_Float32 (*values)[4], ArkUI_Int
     (*values)[NUM_3] = radius.radiusBottomRight->GetNativeValue(static_cast<DimensionUnit>(unit));
 }
 
-void GetBorderColor(ArkUINodeHandle node, ArkUI_Uint32 (*values)[4])
+void GetBorderColor(CJMP_ArkUINodeHandle node, ArkUI_Uint32 (*values)[4])
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_VOID(frameNode);
@@ -5047,46 +5047,46 @@ void GetBorderColor(ArkUINodeHandle node, ArkUI_Uint32 (*values)[4])
     (*values)[NUM_3] = colors.leftColor->GetValue();
 }
 
-void GetBorderStyle(ArkUINodeHandle node, ArkUI_Int32 (*values)[4])
+void GetBorderStyle(CJMP_ArkUINodeHandle node, CJMP_ArkUI_Int32 (*values)[4])
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_VOID(frameNode);
     auto styles = ViewAbstract::GetBorderStyle(frameNode);
-    (*values)[NUM_0] = static_cast<ArkUI_Int32>(styles.styleTop.value());
-    (*values)[NUM_1] = static_cast<ArkUI_Int32>(styles.styleRight.value());
-    (*values)[NUM_2] = static_cast<ArkUI_Int32>(styles.styleBottom.value());
-    (*values)[NUM_3] = static_cast<ArkUI_Int32>(styles.styleLeft.value());
+    (*values)[NUM_0] = static_cast<CJMP_ArkUI_Int32>(styles.styleTop.value());
+    (*values)[NUM_1] = static_cast<CJMP_ArkUI_Int32>(styles.styleRight.value());
+    (*values)[NUM_2] = static_cast<CJMP_ArkUI_Int32>(styles.styleBottom.value());
+    (*values)[NUM_3] = static_cast<CJMP_ArkUI_Int32>(styles.styleLeft.value());
 }
 
-ArkUI_Int32 GetZIndex(ArkUINodeHandle node)
+CJMP_ArkUI_Int32 GetZIndex(CJMP_ArkUINodeHandle node)
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_RETURN(frameNode, ERROR_FLOAT_CODE);
     return ViewAbstract::GetZIndex(frameNode);
 }
 
-ArkUI_Int32 GetVisibility(ArkUINodeHandle node)
+CJMP_ArkUI_Int32 GetVisibility(CJMP_ArkUINodeHandle node)
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_RETURN(frameNode, ERROR_FLOAT_CODE);
-    return static_cast<ArkUI_Int32>(ViewAbstract::GetVisibility(frameNode));
+    return static_cast<CJMP_ArkUI_Int32>(ViewAbstract::GetVisibility(frameNode));
 }
 
-ArkUI_Int32 GetClip(ArkUINodeHandle node)
+CJMP_ArkUI_Int32 GetClip(CJMP_ArkUINodeHandle node)
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_RETURN(frameNode, ERROR_FLOAT_CODE);
-    return static_cast<ArkUI_Int32>(ViewAbstract::GetClip(frameNode));
+    return static_cast<CJMP_ArkUI_Int32>(ViewAbstract::GetClip(frameNode));
 }
 
-void GetClipShape(ArkUINodeHandle node, ArkUIClipShapeOptions* options, ArkUI_Int32 unit)
+void GetClipShape(CJMP_ArkUINodeHandle node, ArkUIClipShapeOptions* options, CJMP_ArkUI_Int32 unit)
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_VOID(frameNode);
     auto basicShape = ViewAbstract::GetClipShape(frameNode);
     options->width = basicShape->GetWidth().GetNativeValue(static_cast<DimensionUnit>(unit));
     options->height = basicShape->GetHeight().GetNativeValue(static_cast<DimensionUnit>(unit));
-    options->type = static_cast<ArkUI_Int32>(basicShape->GetBasicShapeType());
+    options->type = static_cast<CJMP_ArkUI_Int32>(basicShape->GetBasicShapeType());
     switch (basicShape->GetBasicShapeType()) {
         case BasicShapeType::PATH: {
             auto path = AceType::DynamicCast<Path>(basicShape);
@@ -5120,7 +5120,7 @@ void GetClipShape(ArkUINodeHandle node, ArkUIClipShapeOptions* options, ArkUI_In
     }
 }
 
-void GetTransform(ArkUINodeHandle node, ArkUI_Float32 (*values)[16])
+void GetTransform(CJMP_ArkUINodeHandle node, ArkUI_Float32 (*values)[16])
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_VOID(frameNode);
@@ -5130,14 +5130,14 @@ void GetTransform(ArkUINodeHandle node, ArkUI_Float32 (*values)[16])
     }
 }
 
-ArkUI_Int32 GetHitTestBehavior(ArkUINodeHandle node)
+CJMP_ArkUI_Int32 GetHitTestBehavior(CJMP_ArkUINodeHandle node)
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_RETURN(frameNode, ERROR_INT_CODE);
-    return static_cast<ArkUI_Int32>(ViewAbstract::GetHitTestBehavior(frameNode));
+    return static_cast<CJMP_ArkUI_Int32>(ViewAbstract::GetHitTestBehavior(frameNode));
 }
 
-void GetPosition(ArkUINodeHandle node, ArkUIPositionOptions* values, ArkUI_Int32 unit)
+void GetPosition(CJMP_ArkUINodeHandle node, ArkUIPositionOptions* values, CJMP_ArkUI_Int32 unit)
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_VOID(frameNode);
@@ -5146,30 +5146,30 @@ void GetPosition(ArkUINodeHandle node, ArkUIPositionOptions* values, ArkUI_Int32
     values->y = positions.GetY().GetNativeValue(static_cast<DimensionUnit>(unit));
 }
 
-ArkUI_Int32 GetShadow(ArkUINodeHandle node)
+CJMP_ArkUI_Int32 GetShadow(CJMP_ArkUINodeHandle node)
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_RETURN(frameNode, ERROR_INT_CODE);
-    int style = static_cast<ArkUI_Int32>(ViewAbstract::GetShadow(frameNode)->GetStyle());
+    int style = static_cast<CJMP_ArkUI_Int32>(ViewAbstract::GetShadow(frameNode)->GetStyle());
     return style;
 }
 
-void GetCustomShadow(ArkUINodeHandle node, ArkUICustomShadowOptions* options)
+void GetCustomShadow(CJMP_ArkUINodeHandle node, ArkUICustomShadowOptions* options)
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_VOID(frameNode);
     auto shadow = ViewAbstract::GetShadow(frameNode);
     options->color = shadow->GetColor().GetValue();
-    options->shadowType = static_cast<ArkUI_Int32>(shadow->GetShadowType());
-    options->colorStrategy = static_cast<ArkUI_Int32>(shadow->GetShadowColorStrategy());
+    options->shadowType = static_cast<CJMP_ArkUI_Int32>(shadow->GetShadowType());
+    options->colorStrategy = static_cast<CJMP_ArkUI_Int32>(shadow->GetShadowColorStrategy());
     options->offsetX = shadow->GetOffset().GetX();
     options->offsetY = shadow->GetOffset().GetY();
     options->radius = shadow->GetBlurRadius();
-    options->fill = static_cast<ArkUI_Int32>(shadow->GetIsFilled());
+    options->fill = static_cast<CJMP_ArkUI_Int32>(shadow->GetIsFilled());
 }
 
-ArkUI_Int32 GetSweepGradient(ArkUINodeHandle node, ArkUI_Float32 (*values)[6], ArkUI_Uint32 (*colors)[10],
-    ArkUI_Float32 (*stops)[10], ArkUI_Int32 unit)
+CJMP_ArkUI_Int32 GetSweepGradient(CJMP_ArkUINodeHandle node, ArkUI_Float32 (*values)[6], ArkUI_Uint32 (*colors)[10],
+    ArkUI_Float32 (*stops)[10], CJMP_ArkUI_Int32 unit)
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_RETURN(frameNode, ERROR_INT_CODE);
@@ -5194,8 +5194,8 @@ ArkUI_Int32 GetSweepGradient(ArkUINodeHandle node, ArkUI_Float32 (*values)[6], A
     return index;
 }
 
-ArkUI_Int32 GetRadialGradient(ArkUINodeHandle node, ArkUI_Float32 (*values)[4], ArkUI_Uint32 (*colors)[10],
-    ArkUI_Float32 (*stops)[10], ArkUI_Int32 unit)
+CJMP_ArkUI_Int32 GetRadialGradient(CJMP_ArkUINodeHandle node, ArkUI_Float32 (*values)[4], ArkUI_Uint32 (*colors)[10],
+    ArkUI_Float32 (*stops)[10], CJMP_ArkUI_Int32 unit)
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_RETURN(frameNode, ERROR_INT_CODE);
@@ -5220,12 +5220,12 @@ ArkUI_Int32 GetRadialGradient(ArkUINodeHandle node, ArkUI_Float32 (*values)[4], 
     return index;
 }
 
-void GetMask(ArkUINodeHandle node, ArkUIMaskOptions* options, ArkUI_Int32 unit)
+void GetMask(CJMP_ArkUINodeHandle node, ArkUIMaskOptions* options, CJMP_ArkUI_Int32 unit)
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_VOID(frameNode);
     auto basicShape = ViewAbstract::GetMask(frameNode);
-    options->type = static_cast<ArkUI_Int32>(basicShape->GetBasicShapeType());
+    options->type = static_cast<CJMP_ArkUI_Int32>(basicShape->GetBasicShapeType());
     options->fill = basicShape->GetColor().GetValue();
     options->strokeColor = basicShape->GetStrokeColor();
     options->strokeWidth = basicShape->GetStrokeWidth();
@@ -5253,52 +5253,52 @@ void GetMask(ArkUINodeHandle node, ArkUIMaskOptions* options, ArkUI_Int32 unit)
     }
 }
 
-void GetBlendMode(ArkUINodeHandle node, ArkUIBlendModeOptions* options)
+void GetBlendMode(CJMP_ArkUINodeHandle node, ArkUIBlendModeOptions* options)
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_VOID(frameNode);
-    options->blendMode = static_cast<ArkUI_Int32>(ViewAbstract::GetBlendMode(frameNode));
-    options->blendApplyType = static_cast<ArkUI_Int32>(ViewAbstract::GetBlendApplyType(frameNode));
+    options->blendMode = static_cast<CJMP_ArkUI_Int32>(ViewAbstract::GetBlendMode(frameNode));
+    options->blendApplyType = static_cast<CJMP_ArkUI_Int32>(ViewAbstract::GetBlendApplyType(frameNode));
 }
 
-ArkUI_Int32 GetDirection(ArkUINodeHandle node)
+CJMP_ArkUI_Int32 GetDirection(CJMP_ArkUINodeHandle node)
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_RETURN(frameNode, ERROR_INT_CODE);
-    int direction = static_cast<ArkUI_Int32>(ViewAbstract::GetDirection(frameNode));
+    int direction = static_cast<CJMP_ArkUI_Int32>(ViewAbstract::GetDirection(frameNode));
     return direction;
 }
 
-ArkUI_Int32 GetAlignSelf(ArkUINodeHandle node)
+CJMP_ArkUI_Int32 GetAlignSelf(CJMP_ArkUINodeHandle node)
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_RETURN(frameNode, ERROR_INT_CODE);
-    int alignSelf = static_cast<ArkUI_Int32>(ViewAbstract::GetAlignSelf(frameNode));
+    int alignSelf = static_cast<CJMP_ArkUI_Int32>(ViewAbstract::GetAlignSelf(frameNode));
     return alignSelf;
 }
 
-ArkUI_Float32 GetFlexGrow(ArkUINodeHandle node)
+ArkUI_Float32 GetFlexGrow(CJMP_ArkUINodeHandle node)
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_RETURN(frameNode, ERROR_FLOAT_CODE);
     return ViewAbstract::GetFlexGrow(frameNode);
 }
 
-ArkUI_Float32 GetFlexShrink(ArkUINodeHandle node)
+ArkUI_Float32 GetFlexShrink(CJMP_ArkUINodeHandle node)
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_RETURN(frameNode, ERROR_FLOAT_CODE);
     return ViewAbstract::GetFlexShrink(frameNode);
 }
 
-ArkUI_Float32 GetFlexBasis(ArkUINodeHandle node)
+ArkUI_Float32 GetFlexBasis(CJMP_ArkUINodeHandle node)
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_RETURN(frameNode, ERROR_FLOAT_CODE);
     return ViewAbstract::GetFlexBasis(frameNode).Value();
 }
 
-void GetConstraintSize(ArkUINodeHandle node, ArkUIConstraintSizeOptions* options, ArkUI_Int32 unit)
+void GetConstraintSize(CJMP_ArkUINodeHandle node, ArkUIConstraintSizeOptions* options, CJMP_ArkUI_Int32 unit)
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_VOID(frameNode);
@@ -5308,50 +5308,50 @@ void GetConstraintSize(ArkUINodeHandle node, ArkUIConstraintSizeOptions* options
     options->maxHeight = ViewAbstract::GetMaxHeight(frameNode).GetNativeValue(static_cast<DimensionUnit>(unit));
 }
 
-ArkUI_Float32 GetGrayScale(ArkUINodeHandle node)
+ArkUI_Float32 GetGrayScale(CJMP_ArkUINodeHandle node)
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_RETURN(frameNode, ERROR_FLOAT_CODE);
     return ViewAbstract::GetGrayScale(frameNode).Value();
 }
 
-ArkUI_Float32 GetInvert(ArkUINodeHandle node)
+ArkUI_Float32 GetInvert(CJMP_ArkUINodeHandle node)
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_RETURN(frameNode, ERROR_FLOAT_CODE);
     return std::get<float>(ViewAbstract::GetInvert(frameNode));
 }
 
-ArkUI_Float32 GetSepia(ArkUINodeHandle node)
+ArkUI_Float32 GetSepia(CJMP_ArkUINodeHandle node)
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_RETURN(frameNode, ERROR_FLOAT_CODE);
     return ViewAbstract::GetSepia(frameNode).Value();
 }
 
-ArkUI_Float32 GetContrast(ArkUINodeHandle node)
+ArkUI_Float32 GetContrast(CJMP_ArkUINodeHandle node)
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_RETURN(frameNode, ERROR_FLOAT_CODE);
     return ViewAbstract::GetContrast(frameNode).Value();
 }
 
-ArkUI_Uint32 GetForegroundColor(ArkUINodeHandle node)
+ArkUI_Uint32 GetForegroundColor(CJMP_ArkUINodeHandle node)
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_RETURN(frameNode, ERROR_FLOAT_CODE);
     return ViewAbstract::GetForegroundColor(frameNode).GetValue();
 }
 
-ArkUI_Float32 GetBlur(ArkUINodeHandle node)
+ArkUI_Float32 GetBlur(CJMP_ArkUINodeHandle node)
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_RETURN(frameNode, ERROR_FLOAT_CODE);
     return ViewAbstract::GetFrontBlur(frameNode).Value();
 }
 
-ArkUI_Int32 GetLinearGradient(
-    ArkUINodeHandle node, ArkUI_Float32 (*values)[3], ArkUI_Uint32 (*colors)[10], ArkUI_Float32 (*stop)[10])
+CJMP_ArkUI_Int32 GetLinearGradient(
+    CJMP_ArkUINodeHandle node, ArkUI_Float32 (*values)[3], ArkUI_Uint32 (*colors)[10], ArkUI_Float32 (*stop)[10])
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_RETURN(frameNode, ERROR_INT_CODE);
@@ -5375,35 +5375,35 @@ ArkUI_Int32 GetLinearGradient(
     return index;
 }
 
-ArkUI_Int32 GetAlign(ArkUINodeHandle node)
+CJMP_ArkUI_Int32 GetAlign(CJMP_ArkUINodeHandle node)
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_RETURN(frameNode, ERROR_INT_CODE);
     return ConvertAlignmentToInt(ViewAbstract::GetAlign(frameNode));
 }
 
-ArkUI_Float32 GetWidth(ArkUINodeHandle node, ArkUI_Int32 unit)
+ArkUI_Float32 GetWidth(CJMP_ArkUINodeHandle node, CJMP_ArkUI_Int32 unit)
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_RETURN(frameNode, ERROR_FLOAT_CODE);
     return ViewAbstract::GetWidth(frameNode).GetNativeValue(static_cast<DimensionUnit>(unit));
 }
 
-ArkUI_Float32 GetHeight(ArkUINodeHandle node, ArkUI_Int32 unit)
+ArkUI_Float32 GetHeight(CJMP_ArkUINodeHandle node, CJMP_ArkUI_Int32 unit)
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_RETURN(frameNode, ERROR_FLOAT_CODE);
     return ViewAbstract::GetHeight(frameNode).GetNativeValue(static_cast<DimensionUnit>(unit));
 }
 
-ArkUI_Uint32 GetBackgroundColor(ArkUINodeHandle node)
+ArkUI_Uint32 GetBackgroundColor(CJMP_ArkUINodeHandle node)
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_RETURN(frameNode, ERROR_FLOAT_CODE);
     return ViewAbstract::GetBackgroundColor(frameNode).GetValue();
 }
 
-void GetBackgroundImage(ArkUINodeHandle node, ArkUIBackgroundImage* options)
+void GetBackgroundImage(CJMP_ArkUINodeHandle node, ArkUIBackgroundImage* options)
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_VOID(frameNode);
@@ -5412,7 +5412,7 @@ void GetBackgroundImage(ArkUINodeHandle node, ArkUIBackgroundImage* options)
     options->repeat = static_cast<int>(ViewAbstract::GetBackgroundImageRepeat(frameNode));
 }
 
-void GetPadding(ArkUINodeHandle node, ArkUI_Float32 (*values)[4], ArkUI_Int32 length, ArkUI_Int32 unit)
+void GetPadding(CJMP_ArkUINodeHandle node, ArkUI_Float32 (*values)[4], CJMP_ArkUI_Int32 length, CJMP_ArkUI_Int32 unit)
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_VOID(frameNode);
@@ -5424,33 +5424,33 @@ void GetPadding(ArkUINodeHandle node, ArkUI_Float32 (*values)[4], ArkUI_Int32 le
     length = NUM_4;
 }
 
-void GetPaddingDimension(ArkUINodeHandle node, ArkUI_Float32 (*values)[4], ArkUI_Int32 (*units)[4])
+void GetPaddingDimension(CJMP_ArkUINodeHandle node, ArkUI_Float32 (*values)[4], CJMP_ArkUI_Int32 (*units)[4])
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_VOID(frameNode);
     auto padding = ViewAbstract::GetPadding(frameNode);
     (*values)[NUM_0] = padding.top->GetDimension().Value();
-    (*units)[NUM_0] = static_cast<ArkUI_Int32>(padding.top->GetDimension().Unit());
+    (*units)[NUM_0] = static_cast<CJMP_ArkUI_Int32>(padding.top->GetDimension().Unit());
     (*values)[NUM_1] = padding.right->GetDimension().Value();
-    (*units)[NUM_1] = static_cast<ArkUI_Int32>(padding.right->GetDimension().Unit());
+    (*units)[NUM_1] = static_cast<CJMP_ArkUI_Int32>(padding.right->GetDimension().Unit());
     (*values)[NUM_2] = padding.bottom->GetDimension().Value();
-    (*units)[NUM_2] = static_cast<ArkUI_Int32>(padding.bottom->GetDimension().Unit());
+    (*units)[NUM_2] = static_cast<CJMP_ArkUI_Int32>(padding.bottom->GetDimension().Unit());
     (*values)[NUM_3] = padding.left->GetDimension().Value();
-    (*units)[NUM_3] = static_cast<ArkUI_Int32>(padding.left->GetDimension().Unit());
+    (*units)[NUM_3] = static_cast<CJMP_ArkUI_Int32>(padding.left->GetDimension().Unit());
 }
 
-void GetConfigSize(ArkUINodeHandle node, ArkUI_Float32 (*values)[2], ArkUI_Int32 (*units)[2])
+void GetConfigSize(CJMP_ArkUINodeHandle node, ArkUI_Float32 (*values)[2], CJMP_ArkUI_Int32 (*units)[2])
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_VOID(frameNode);
     auto size = ViewAbstract::GetConfigSize(frameNode);
     (*values)[NUM_0] = size->Width()->GetDimension().Value();
-    (*units)[NUM_0] = static_cast<ArkUI_Int32>(size->Width()->GetDimension().Unit());
+    (*units)[NUM_0] = static_cast<CJMP_ArkUI_Int32>(size->Width()->GetDimension().Unit());
     (*values)[NUM_1] = size->Height()->GetDimension().Value();
-    (*units)[NUM_1] = static_cast<ArkUI_Int32>(size->Height()->GetDimension().Unit());
+    (*units)[NUM_1] = static_cast<CJMP_ArkUI_Int32>(size->Height()->GetDimension().Unit());
 }
 
-ArkUI_CharPtr GetKey(ArkUINodeHandle node)
+ArkUI_CharPtr GetKey(CJMP_ArkUINodeHandle node)
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_RETURN(frameNode, nullptr);
@@ -5458,14 +5458,14 @@ ArkUI_CharPtr GetKey(ArkUINodeHandle node)
     return g_strValue.c_str();
 }
 
-int GetEnabled(ArkUINodeHandle node)
+int GetEnabled(CJMP_ArkUINodeHandle node)
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_RETURN(frameNode, ERROR_INT_CODE);
-    return static_cast<ArkUI_Int32>(ViewAbstract::GetEnabled(frameNode));
+    return static_cast<CJMP_ArkUI_Int32>(ViewAbstract::GetEnabled(frameNode));
 }
 
-void GetMargin(ArkUINodeHandle node, ArkUI_Float32 (*values)[4], ArkUI_Int32 length, ArkUI_Int32 unit)
+void GetMargin(CJMP_ArkUINodeHandle node, ArkUI_Float32 (*values)[4], CJMP_ArkUI_Int32 length, CJMP_ArkUI_Int32 unit)
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_VOID(frameNode);
@@ -5477,22 +5477,22 @@ void GetMargin(ArkUINodeHandle node, ArkUI_Float32 (*values)[4], ArkUI_Int32 len
     length = NUM_4;
 }
 
-void GetMarginDimension(ArkUINodeHandle node, ArkUI_Float32 (*values)[4], ArkUI_Int32 (*units)[4])
+void GetMarginDimension(CJMP_ArkUINodeHandle node, ArkUI_Float32 (*values)[4], CJMP_ArkUI_Int32 (*units)[4])
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_VOID(frameNode);
     auto margin = ViewAbstract::GetMargin(frameNode);
     (*values)[NUM_0] = margin.top->GetDimension().Value();
-    (*units)[NUM_0] = static_cast<ArkUI_Int32>(margin.top->GetDimension().Unit());
+    (*units)[NUM_0] = static_cast<CJMP_ArkUI_Int32>(margin.top->GetDimension().Unit());
     (*values)[NUM_1] = margin.right->GetDimension().Value();
-    (*units)[NUM_1] = static_cast<ArkUI_Int32>(margin.right->GetDimension().Unit());
+    (*units)[NUM_1] = static_cast<CJMP_ArkUI_Int32>(margin.right->GetDimension().Unit());
     (*values)[NUM_2] = margin.bottom->GetDimension().Value();
-    (*units)[NUM_2] = static_cast<ArkUI_Int32>(margin.bottom->GetDimension().Unit());
+    (*units)[NUM_2] = static_cast<CJMP_ArkUI_Int32>(margin.bottom->GetDimension().Unit());
     (*values)[NUM_3] = margin.left->GetDimension().Value();
-    (*units)[NUM_3] = static_cast<ArkUI_Int32>(margin.left->GetDimension().Unit());
+    (*units)[NUM_3] = static_cast<CJMP_ArkUI_Int32>(margin.left->GetDimension().Unit());
 }
 
-void GetTranslate(ArkUINodeHandle node, ArkUI_Float32 (*values)[3], ArkUI_Int32 unit)
+void GetTranslate(CJMP_ArkUINodeHandle node, ArkUI_Float32 (*values)[3], CJMP_ArkUI_Int32 unit)
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_VOID(frameNode);
@@ -5502,7 +5502,7 @@ void GetTranslate(ArkUINodeHandle node, ArkUI_Float32 (*values)[3], ArkUI_Int32 
     (*values)[NUM_2] = translate.z.GetNativeValue(static_cast<DimensionUnit>(unit));
 }
 
-ArkUI_Float32 GetAspectRatio(ArkUINodeHandle node)
+ArkUI_Float32 GetAspectRatio(CJMP_ArkUINodeHandle node)
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_RETURN(frameNode, ERROR_FLOAT_CODE);
@@ -5510,7 +5510,7 @@ ArkUI_Float32 GetAspectRatio(ArkUINodeHandle node)
 }
 
 void SetBackgroundImageSizeWithUnit(
-    ArkUINodeHandle node, ArkUI_Float32 valueWidth, ArkUI_Float32 valueHeight, ArkUI_Int32 unit)
+    CJMP_ArkUINodeHandle node, ArkUI_Float32 valueWidth, ArkUI_Float32 valueHeight, CJMP_ArkUI_Int32 unit)
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_VOID(frameNode);
@@ -5524,7 +5524,7 @@ void SetBackgroundImageSizeWithUnit(
     ViewAbstract::SetBackgroundImageSize(frameNode, bgImgSize);
 }
 
-void SetChainStyle(ArkUINodeHandle node, ArkUI_Int32 direction, ArkUI_Int32 style)
+void SetChainStyle(CJMP_ArkUINodeHandle node, CJMP_ArkUI_Int32 direction, CJMP_ArkUI_Int32 style)
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_VOID(frameNode);
@@ -5534,33 +5534,33 @@ void SetChainStyle(ArkUINodeHandle node, ArkUI_Int32 direction, ArkUI_Int32 styl
     ViewAbstract::SetChainStyle(frameNode, chainInfo);
 }
 
-void GetChainStyle(ArkUINodeHandle node, ArkUI_Int32 (*values)[2])
+void GetChainStyle(CJMP_ArkUINodeHandle node, CJMP_ArkUI_Int32 (*values)[2])
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_VOID(frameNode);
     auto chainInfo = ViewAbstract::GetChainStyle(frameNode);
     // 0 index is direction
     if (chainInfo.direction.has_value()) {
-        (*values)[0] = static_cast<ArkUI_Int32>(chainInfo.direction.value());
+        (*values)[0] = static_cast<CJMP_ArkUI_Int32>(chainInfo.direction.value());
     } else {
         (*values)[0] = -1;
     }
     // 1 index is style
     if (chainInfo.style.has_value()) {
-        (*values)[1] = static_cast<ArkUI_Int32>(chainInfo.style.value());
+        (*values)[1] = static_cast<CJMP_ArkUI_Int32>(chainInfo.style.value());
     } else {
         (*values)[1] = -1;
     }
 }
 
-void ResetChainStyle(ArkUINodeHandle node)
+void ResetChainStyle(CJMP_ArkUINodeHandle node)
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_VOID(frameNode);
     ViewAbstract::ResetChainStyle(frameNode);
 }
 
-void SetBias(ArkUINodeHandle node, ArkUI_Float32 horizontal, ArkUI_Float32 vertical)
+void SetBias(CJMP_ArkUINodeHandle node, ArkUI_Float32 horizontal, ArkUI_Float32 vertical)
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_VOID(frameNode);
@@ -5568,7 +5568,7 @@ void SetBias(ArkUINodeHandle node, ArkUI_Float32 horizontal, ArkUI_Float32 verti
     ViewAbstract::SetBias(frameNode, pair1);
 }
 
-void GetBias(ArkUINodeHandle node, ArkUI_Float32* values)
+void GetBias(CJMP_ArkUINodeHandle node, ArkUI_Float32* values)
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_VOID(frameNode);
@@ -5579,20 +5579,20 @@ void GetBias(ArkUINodeHandle node, ArkUI_Float32* values)
     values[1] = bias.second;
 }
 
-void ResetBias(ArkUINodeHandle node)
+void ResetBias(CJMP_ArkUINodeHandle node)
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_VOID(frameNode);
     ViewAbstract::ResetBias(frameNode);
 }
-void SetOnVisibleAreaChange(ArkUINodeHandle node, ArkUI_Int64 extraParam, ArkUI_Float32* values, ArkUI_Int32 size)
+void SetOnVisibleAreaChange(CJMP_ArkUINodeHandle node, ArkUI_Int64 extraParam, ArkUI_Float32* values, CJMP_ArkUI_Int32 size)
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_VOID(frameNode);
     int32_t nodeId = frameNode->GetId();
     std::vector<double> ratioList(values, values + size);
     auto onEvent = [nodeId, extraParam](bool visible, double ratio) {
-        ArkUINodeEvent event;
+        CJMP_ArkUINodeEvent event;
         event.kind = COMPONENT_ASYNC_EVENT;
         event.nodeId = nodeId;
         event.extraParam = static_cast<intptr_t>(extraParam);
@@ -5604,7 +5604,7 @@ void SetOnVisibleAreaChange(ArkUINodeHandle node, ArkUI_Int64 extraParam, ArkUI_
     ViewAbstract::SetOnVisibleChange(frameNode, onEvent, ratioList);
 }
 
-void SetLayoutRect(ArkUINodeHandle node, ArkUI_Int32 (*values)[4])
+void SetLayoutRect(CJMP_ArkUINodeHandle node, CJMP_ArkUI_Int32 (*values)[4])
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     auto rect =
@@ -5612,7 +5612,7 @@ void SetLayoutRect(ArkUINodeHandle node, ArkUI_Int32 (*values)[4])
     ViewAbstract::SetLayoutRect(frameNode, rect);
 }
 
-void GetLayoutRect(ArkUINodeHandle node, ArkUI_Int32 (*values)[4])
+void GetLayoutRect(CJMP_ArkUINodeHandle node, CJMP_ArkUI_Int32 (*values)[4])
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     auto rect = ViewAbstract::GetLayoutRect(frameNode);
@@ -5622,20 +5622,20 @@ void GetLayoutRect(ArkUINodeHandle node, ArkUI_Int32 (*values)[4])
     (*values)[3] = rect.Height(); // 3:index of height
 }
 
-void ResetLayoutRect(ArkUINodeHandle node)
+void ResetLayoutRect(CJMP_ArkUINodeHandle node)
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     ViewAbstract::ResetLayoutRect(frameNode);
 }
 
-void SetSystemBarEffect(ArkUINodeHandle node, ArkUI_Bool enable)
+void SetSystemBarEffect(CJMP_ArkUINodeHandle node, ArkUI_Bool enable)
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_VOID(frameNode);
     ViewAbstract::SetSystemBarEffect(frameNode, enable);
 }
 
-void SetFocusScopeId(ArkUINodeHandle node, ArkUI_CharPtr id, ArkUI_Bool isGroup)
+void SetFocusScopeId(CJMP_ArkUINodeHandle node, ArkUI_CharPtr id, ArkUI_Bool isGroup)
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_VOID(frameNode);
@@ -5643,7 +5643,7 @@ void SetFocusScopeId(ArkUINodeHandle node, ArkUI_CharPtr id, ArkUI_Bool isGroup)
     ViewAbstract::SetFocusScopeId(frameNode, idStr, isGroup);
 }
 
-void ResetFocusScopeId(ArkUINodeHandle node)
+void ResetFocusScopeId(CJMP_ArkUINodeHandle node)
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_VOID(frameNode);
@@ -5652,7 +5652,7 @@ void ResetFocusScopeId(ArkUINodeHandle node)
     ViewAbstract::SetFocusScopeId(frameNode, id, isGroup);
 }
 
-void SetFocusScopePriority(ArkUINodeHandle node, ArkUI_CharPtr scopeId, ArkUI_Int32 priority)
+void SetFocusScopePriority(CJMP_ArkUINodeHandle node, ArkUI_CharPtr scopeId, CJMP_ArkUI_Int32 priority)
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_VOID(frameNode);
@@ -5660,7 +5660,7 @@ void SetFocusScopePriority(ArkUINodeHandle node, ArkUI_CharPtr scopeId, ArkUI_In
     ViewAbstract::SetFocusScopePriority(frameNode, scopeIdStr, priority);
 }
 
-void ResetFocusScopePriority(ArkUINodeHandle node)
+void ResetFocusScopePriority(CJMP_ArkUINodeHandle node)
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_VOID(frameNode);
@@ -5669,7 +5669,7 @@ void ResetFocusScopePriority(ArkUINodeHandle node)
     ViewAbstract::SetFocusScopePriority(frameNode, scopeId, priority);
 }
 
-PixelRoundPolicy ConvertCeilPixelRoundPolicy(ArkUI_Int32 index)
+PixelRoundPolicy ConvertCeilPixelRoundPolicy(CJMP_ArkUI_Int32 index)
 {
     PixelRoundPolicy ret = static_cast<PixelRoundPolicy>(0);
     switch (index) {
@@ -5691,7 +5691,7 @@ PixelRoundPolicy ConvertCeilPixelRoundPolicy(ArkUI_Int32 index)
     return ret;
 }
 
-PixelRoundPolicy ConvertFloorPixelRoundPolicy(ArkUI_Int32 index)
+PixelRoundPolicy ConvertFloorPixelRoundPolicy(CJMP_ArkUI_Int32 index)
 {
     PixelRoundPolicy ret = static_cast<PixelRoundPolicy>(0);
     switch (index) {
@@ -5713,7 +5713,7 @@ PixelRoundPolicy ConvertFloorPixelRoundPolicy(ArkUI_Int32 index)
     return ret;
 }
 
-uint8_t ConvertPixelRoundPolicy(ArkUI_Int32 value, ArkUI_Int32 index)
+uint8_t ConvertPixelRoundPolicy(CJMP_ArkUI_Int32 value, CJMP_ArkUI_Int32 index)
 {
     auto tmp = static_cast<PixelRoundCalcPolicy>(value);
     PixelRoundPolicy ret = static_cast<PixelRoundPolicy>(0);
@@ -5725,34 +5725,34 @@ uint8_t ConvertPixelRoundPolicy(ArkUI_Int32 value, ArkUI_Int32 index)
     return static_cast<uint8_t>(ret);
 }
 
-void SetPixelRound(ArkUINodeHandle node, const ArkUI_Int32* values, ArkUI_Int32 length)
+void SetPixelRound(CJMP_ArkUINodeHandle node, const CJMP_ArkUI_Int32* values, CJMP_ArkUI_Int32 length)
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_VOID(frameNode);
 
     uint8_t value = 0;
-    for (ArkUI_Int32 index = 0; index < length; index++) {
+    for (CJMP_ArkUI_Int32 index = 0; index < length; index++) {
         value |= ConvertPixelRoundPolicy(values[index], index);
     }
     ViewAbstract::SetPixelRound(frameNode, value);
 }
 
-void ResetPixelRound(ArkUINodeHandle node)
+void ResetPixelRound(CJMP_ArkUINodeHandle node)
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_VOID(frameNode);
     ViewAbstract::SetPixelRound(frameNode, static_cast<uint8_t>(PixelRoundCalcPolicy::NO_FORCE_ROUND));
 }
 
-ArkUI_Int32 GetAccessibilityID(ArkUINodeHandle node)
+CJMP_ArkUI_Int32 GetAccessibilityID(CJMP_ArkUINodeHandle node)
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_RETURN(frameNode, ERROR_INT_CODE);
-    ArkUI_Int32 value = frameNode->GetAccessibilityId();
+    CJMP_ArkUI_Int32 value = frameNode->GetAccessibilityId();
     return value;
 }
 
-void SetAccessibilityState(ArkUINodeHandle node, const ArkUIAccessibilityState& state)
+void SetAccessibilityState(CJMP_ArkUINodeHandle node, const ArkUIAccessibilityState& state)
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_VOID(frameNode);
@@ -5769,7 +5769,7 @@ void SetAccessibilityState(ArkUINodeHandle node, const ArkUIAccessibilityState& 
     }
 }
 
-void GetAccessibilityState(ArkUINodeHandle node, ArkUIAccessibilityState& state)
+void GetAccessibilityState(CJMP_ArkUINodeHandle node, ArkUIAccessibilityState& state)
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_VOID(frameNode);
@@ -5783,7 +5783,7 @@ void GetAccessibilityState(ArkUINodeHandle node, ArkUIAccessibilityState& state)
     state.checkedType.value = accessibilityProperty->GetUserCheckedType();
 }
 
-void ResetAccessibilityState(ArkUINodeHandle node)
+void ResetAccessibilityState(CJMP_ArkUINodeHandle node)
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_VOID(frameNode);
@@ -5800,7 +5800,7 @@ void ResetAccessibilityState(ArkUINodeHandle node)
     }
 }
 
-void SetAccessibilityValue(ArkUINodeHandle node, const ArkUIAccessibilityValue& value)
+void SetAccessibilityValue(CJMP_ArkUINodeHandle node, const ArkUIAccessibilityValue& value)
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_VOID(frameNode);
@@ -5820,7 +5820,7 @@ void SetAccessibilityValue(ArkUINodeHandle node, const ArkUIAccessibilityValue& 
     }
 }
 
-void GetAccessibilityValue(ArkUINodeHandle node, ArkUIAccessibilityValue& value)
+void GetAccessibilityValue(CJMP_ArkUINodeHandle node, ArkUIAccessibilityValue& value)
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_VOID(frameNode);
@@ -5837,7 +5837,7 @@ void GetAccessibilityValue(ArkUINodeHandle node, ArkUIAccessibilityValue& value)
     value.text.value = g_strValue.c_str();
 }
 
-void ResetAccessibilityValue(ArkUINodeHandle node)
+void ResetAccessibilityValue(CJMP_ArkUINodeHandle node)
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_VOID(frameNode);
@@ -5857,7 +5857,7 @@ void ResetAccessibilityValue(ArkUINodeHandle node)
     }
 }
 
-void SetAccessibilityActions(ArkUINodeHandle node, ArkUI_Uint32 actions)
+void SetAccessibilityActions(CJMP_ArkUINodeHandle node, ArkUI_Uint32 actions)
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_VOID(frameNode);
@@ -5865,7 +5865,7 @@ void SetAccessibilityActions(ArkUINodeHandle node, ArkUI_Uint32 actions)
     accessibilityProperty->SetAccessibilityActions(actions);
 }
 
-void ResetAccessibilityActions(ArkUINodeHandle node)
+void ResetAccessibilityActions(CJMP_ArkUINodeHandle node)
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_VOID(frameNode);
@@ -5873,7 +5873,7 @@ void ResetAccessibilityActions(ArkUINodeHandle node)
     accessibilityProperty->ResetAccessibilityActions();
 }
 
-ArkUI_Uint32 GetAccessibilityActions(ArkUINodeHandle node)
+ArkUI_Uint32 GetAccessibilityActions(CJMP_ArkUINodeHandle node)
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_RETURN(frameNode, ERROR_INT_CODE);
@@ -5881,7 +5881,7 @@ ArkUI_Uint32 GetAccessibilityActions(ArkUINodeHandle node)
     return accessibilityProperty->GetAccessibilityActions();
 }
 
-void SetAccessibilityRole(ArkUINodeHandle node, ArkUI_CharPtr role)
+void SetAccessibilityRole(CJMP_ArkUINodeHandle node, ArkUI_CharPtr role)
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_VOID(frameNode);
@@ -5889,7 +5889,7 @@ void SetAccessibilityRole(ArkUINodeHandle node, ArkUI_CharPtr role)
     accessibilityProperty->SetAccessibilityRole(std::string(role));
 }
 
-void ResetAccessibilityRole(ArkUINodeHandle node)
+void ResetAccessibilityRole(CJMP_ArkUINodeHandle node)
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_VOID(frameNode);
@@ -5897,7 +5897,7 @@ void ResetAccessibilityRole(ArkUINodeHandle node)
     accessibilityProperty->ResetAccessibilityRole();
 }
 
-ArkUI_CharPtr GetAccessibilityRole(ArkUINodeHandle node)
+ArkUI_CharPtr GetAccessibilityRole(CJMP_ArkUINodeHandle node)
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_RETURN(frameNode, nullptr);
@@ -5906,7 +5906,7 @@ ArkUI_CharPtr GetAccessibilityRole(ArkUINodeHandle node)
     return g_strValue.c_str();
 }
 
-RefPtr<NG::ChainedTransitionEffect> ParseTransition(ArkUITransitionEffectOption* option)
+RefPtr<NG::ChainedTransitionEffect> ParseTransition(CJMP_ArkUITransitionEffectOption* option)
 {
     CHECK_NULL_RETURN(option, nullptr);
     auto type = static_cast<TransitionEffectType>(option->type);
@@ -6005,7 +6005,7 @@ RefPtr<NG::ChainedTransitionEffect> ParseTransition(ArkUITransitionEffectOption*
     return transitionEffect;
 }
 
-void SetTransition(ArkUINodeHandle node, ArkUITransitionEffectOption* option)
+void SetTransition(CJMP_ArkUINodeHandle node, CJMP_ArkUITransitionEffectOption* option)
 {
     CHECK_NULL_VOID(option);
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
@@ -6016,7 +6016,7 @@ void SetTransition(ArkUINodeHandle node, ArkUITransitionEffectOption* option)
     ViewAbstract::SetChainedTransition(frameNode, transitionEffectOption);
 }
 
-void SetDragPreview(ArkUINodeHandle node, ArkUIDragPreview dragPreview)
+void SetDragPreview(CJMP_ArkUINodeHandle node, ArkUIDragPreview dragPreview)
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_VOID(frameNode);
@@ -6025,7 +6025,7 @@ void SetDragPreview(ArkUINodeHandle node, ArkUIDragPreview dragPreview)
     ViewAbstract::SetDragPreview(frameNode, dragPreviewInfo);
 }
 
-void ResetDragPreview(ArkUINodeHandle node)
+void ResetDragPreview(CJMP_ArkUINodeHandle node)
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_VOID(frameNode);
@@ -6033,7 +6033,7 @@ void ResetDragPreview(ArkUINodeHandle node)
     ViewAbstract::SetDragPreview(frameNode, dragPreviewInfo);
 }
 
-void SetBorderDashParams(ArkUINodeHandle node, const ArkUI_Float32* values, ArkUI_Int32 valuesSize)
+void SetBorderDashParams(CJMP_ArkUINodeHandle node, const ArkUI_Float32* values, CJMP_ArkUI_Int32 valuesSize)
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_VOID(frameNode);
@@ -6065,7 +6065,7 @@ void SetBorderDashParams(ArkUINodeHandle node, const ArkUI_Float32* values, ArkU
     }
 }
 
-void GetExpandSafeArea(ArkUINodeHandle node, ArkUI_Uint32 (*values)[2])
+void GetExpandSafeArea(CJMP_ArkUINodeHandle node, ArkUI_Uint32 (*values)[2])
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_VOID(frameNode);
@@ -6073,8 +6073,8 @@ void GetExpandSafeArea(ArkUINodeHandle node, ArkUI_Uint32 (*values)[2])
     (*values)[NUM_1] = ViewAbstract::GetSafeAreaExpandEdges(frameNode);
 }
 
-void SetFocusBoxStyle(ArkUINodeHandle node, ArkUI_Float32 valueMargin, ArkUI_Int32 marginUnit,
-    ArkUI_Float32 valueStrokeWidth, ArkUI_Int32 widthUnit, ArkUI_Uint32 valueColor, ArkUI_Uint32 hasValue)
+void SetFocusBoxStyle(CJMP_ArkUINodeHandle node, ArkUI_Float32 valueMargin, CJMP_ArkUI_Int32 marginUnit,
+    ArkUI_Float32 valueStrokeWidth, CJMP_ArkUI_Int32 widthUnit, ArkUI_Uint32 valueColor, ArkUI_Uint32 hasValue)
 {
     CHECK_NULL_VOID(node);
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
@@ -6104,7 +6104,7 @@ void SetFocusBoxStyle(ArkUINodeHandle node, ArkUI_Float32 valueMargin, ArkUI_Int
     ViewAbstract::SetFocusBoxStyle(frameNode, style);
 }
 
-void ResetFocusBoxStyle(ArkUINodeHandle node)
+void ResetFocusBoxStyle(CJMP_ArkUINodeHandle node)
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_VOID(frameNode);
@@ -6112,7 +6112,7 @@ void ResetFocusBoxStyle(ArkUINodeHandle node)
     ViewAbstract::SetFocusBoxStyle(frameNode, style);
 }
 
-ArkUI_Int32 GetNodeUniqueId(ArkUINodeHandle node)
+CJMP_ArkUI_Int32 GetNodeUniqueId(CJMP_ArkUINodeHandle node)
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_RETURN(frameNode, -1);
@@ -6269,13 +6269,13 @@ const CJUICommonModifier* GetCJUICommonModifier()
     return &modifier;
 }
 
-void SetOnAppear(ArkUINodeHandle node, void* extraParam)
+void SetOnAppear(CJMP_ArkUINodeHandle node, void* extraParam)
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_VOID(frameNode);
     int32_t nodeId = frameNode->GetId();
     auto onAppear = [frameNode, nodeId, extraParam]() {
-        ArkUINodeEvent event;
+        CJMP_ArkUINodeEvent event;
         event.kind = COMPONENT_ASYNC_EVENT;
         event.extraParam = reinterpret_cast<intptr_t>(extraParam);
         event.nodeId = nodeId;
@@ -6286,13 +6286,13 @@ void SetOnAppear(ArkUINodeHandle node, void* extraParam)
     ViewAbstract::SetOnAppear(frameNode, std::move(onAppear));
 }
 
-void SetOnDisappear(ArkUINodeHandle node, void* extraParam)
+void SetOnDisappear(CJMP_ArkUINodeHandle node, void* extraParam)
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_VOID(frameNode);
     int32_t nodeId = frameNode->GetId();
     auto onDisappear = [frameNode, nodeId, extraParam]() {
-        ArkUINodeEvent event;
+        CJMP_ArkUINodeEvent event;
         event.kind = COMPONENT_ASYNC_EVENT;
         event.extraParam = reinterpret_cast<intptr_t>(extraParam);
         event.nodeId = nodeId;
@@ -6303,13 +6303,13 @@ void SetOnDisappear(ArkUINodeHandle node, void* extraParam)
     ViewAbstract::SetOnDisappear(frameNode, std::move(onDisappear));
 }
 
-void SetOnAttach(ArkUINodeHandle node, void* extraParam)
+void SetOnAttach(CJMP_ArkUINodeHandle node, void* extraParam)
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_VOID(frameNode);
     int32_t nodeId = frameNode->GetId();
     auto onAttach = [frameNode, nodeId, extraParam]() {
-        ArkUINodeEvent event;
+        CJMP_ArkUINodeEvent event;
         event.kind = COMPONENT_ASYNC_EVENT;
         event.extraParam = reinterpret_cast<intptr_t>(extraParam);
         event.nodeId = nodeId;
@@ -6320,13 +6320,13 @@ void SetOnAttach(ArkUINodeHandle node, void* extraParam)
     ViewAbstract::SetOnAttach(frameNode, std::move(onAttach));
 }
 
-void SetOnDetach(ArkUINodeHandle node, void* extraParam)
+void SetOnDetach(CJMP_ArkUINodeHandle node, void* extraParam)
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_VOID(frameNode);
     int32_t nodeId = frameNode->GetId();
     auto onDetach = [frameNode, nodeId, extraParam]() {
-        ArkUINodeEvent event;
+        CJMP_ArkUINodeEvent event;
         event.kind = COMPONENT_ASYNC_EVENT;
         event.extraParam = reinterpret_cast<intptr_t>(extraParam);
         event.nodeId = nodeId;
@@ -6337,13 +6337,13 @@ void SetOnDetach(ArkUINodeHandle node, void* extraParam)
     ViewAbstract::SetOnDetach(frameNode, std::move(onDetach));
 }
 
-void SetOnFocus(ArkUINodeHandle node, void* extraParam)
+void SetOnFocus(CJMP_ArkUINodeHandle node, void* extraParam)
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_VOID(frameNode);
     int32_t nodeId = frameNode->GetId();
     auto onEvent = [nodeId, extraParam]() {
-        ArkUINodeEvent event;
+        CJMP_ArkUINodeEvent event;
         event.kind = COMPONENT_ASYNC_EVENT;
         event.nodeId = nodeId;
         event.extraParam = reinterpret_cast<intptr_t>(extraParam);
@@ -6353,13 +6353,13 @@ void SetOnFocus(ArkUINodeHandle node, void* extraParam)
     ViewAbstract::SetOnFocus(frameNode, std::move(onEvent));
 }
 
-void SetOnBlur(ArkUINodeHandle node, void* extraParam)
+void SetOnBlur(CJMP_ArkUINodeHandle node, void* extraParam)
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_VOID(frameNode);
     int32_t nodeId = frameNode->GetId();
     auto onEvent = [nodeId, extraParam]() {
-        ArkUINodeEvent event;
+        CJMP_ArkUINodeEvent event;
         event.kind = COMPONENT_ASYNC_EVENT;
         event.nodeId = nodeId;
         event.extraParam = reinterpret_cast<intptr_t>(extraParam);
@@ -6369,14 +6369,14 @@ void SetOnBlur(ArkUINodeHandle node, void* extraParam)
     ViewAbstract::SetOnBlur(frameNode, std::move(onEvent));
 }
 
-void SetOnAreaChange(ArkUINodeHandle node, void* extraParam)
+void SetOnAreaChange(CJMP_ArkUINodeHandle node, void* extraParam)
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_VOID(frameNode);
     int32_t nodeId = frameNode->GetId();
     auto onAreaChanged = [nodeId, frameNode, extraParam](
                              const Rect& oldRect, const Offset& oldOrigin, const Rect& rect, const Offset& origin) {
-        ArkUINodeEvent event;
+        CJMP_ArkUINodeEvent event;
         event.kind = COMPONENT_ASYNC_EVENT;
         event.nodeId = nodeId;
         event.extraParam = reinterpret_cast<intptr_t>(extraParam);
@@ -6412,29 +6412,29 @@ void SetOnAreaChange(ArkUINodeHandle node, void* extraParam)
     ViewAbstract::SetOnAreaChanged(frameNode, std::move(areaChangeCallback));
 }
 
-void SetOnClick(ArkUINodeHandle node, void* extraParam)
+void SetOnClick(CJMP_ArkUINodeHandle node, void* extraParam)
 {
     auto* uiNode = reinterpret_cast<UINode*>(node);
     CHECK_NULL_VOID(uiNode);
     int32_t nodeId = uiNode->GetId();
     auto onEvent = [nodeId, extraParam](GestureEvent& info) {
-        ArkUINodeEvent event;
+        CJMP_ArkUINodeEvent event;
         event.kind = COMPONENT_ASYNC_EVENT;
         event.extraParam = reinterpret_cast<intptr_t>(extraParam);
         event.nodeId = nodeId;
         event.componentAsyncEvent.subKind = ON_CLICK;
         auto target = info.GetTarget();
         event.touchEvent.target = { target.id.c_str(), target.type.c_str(),
-            { static_cast<ArkUI_Int32>(target.area.GetOffset().GetX().Value()),
-                static_cast<ArkUI_Int32>(target.area.GetOffset().GetY().Value()),
-                static_cast<ArkUI_Int32>(target.area.GetWidth().Value()),
-                static_cast<ArkUI_Int32>(target.area.GetHeight().Value()) },
-            { static_cast<ArkUI_Int32>(target.origin.GetX().Value()),
-                static_cast<ArkUI_Int32>(target.origin.GetY().Value()) } };
+            { static_cast<CJMP_ArkUI_Int32>(target.area.GetOffset().GetX().Value()),
+                static_cast<CJMP_ArkUI_Int32>(target.area.GetOffset().GetY().Value()),
+                static_cast<CJMP_ArkUI_Int32>(target.area.GetWidth().Value()),
+                static_cast<CJMP_ArkUI_Int32>(target.area.GetHeight().Value()) },
+            { static_cast<CJMP_ArkUI_Int32>(target.origin.GetX().Value()),
+                static_cast<CJMP_ArkUI_Int32>(target.origin.GetY().Value()) } };
         Offset globalOffset = info.GetGlobalLocation();
         Offset localOffset = info.GetLocalLocation();
         Offset screenOffset = info.GetScreenLocation();
-        bool usePx = NodeModel::UsePXUnit(reinterpret_cast<ArkUI_Node*>(extraParam));
+        bool usePx = NodeModel::UsePXUnit(reinterpret_cast<CJMP_ArkUI_Node*>(extraParam));
         // x
         event.componentAsyncEvent.data[0].f32 =
             usePx ? PipelineBase::Px2VpWithCurrentDensity(localOffset.GetX()) : localOffset.GetX();
@@ -6520,27 +6520,27 @@ void ConvertTouchPointsToPoints(std::vector<TouchPoint>& touchPointes, std::arra
     }
 }
 
-void SetOnTouch(ArkUINodeHandle node, void* extraParam)
+void SetOnTouch(CJMP_ArkUINodeHandle node, void* extraParam)
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_VOID(frameNode);
     int32_t nodeId = frameNode->GetId();
     auto onEvent = [nodeId, extraParam](TouchEventInfo& eventInfo) {
         globalEventInfo = eventInfo;
-        ArkUINodeEvent event;
+        CJMP_ArkUINodeEvent event;
         event.kind = TOUCH_EVENT;
         event.extraParam = reinterpret_cast<intptr_t>(extraParam);
         event.nodeId = nodeId;
-        bool usePx = NodeModel::UsePXUnit(reinterpret_cast<ArkUI_Node*>(extraParam));
+        bool usePx = NodeModel::UsePXUnit(reinterpret_cast<CJMP_ArkUI_Node*>(extraParam));
         auto target = eventInfo.GetTarget();
         event.touchEvent.target.id = target.id.c_str();
         event.touchEvent.target.type = target.type.c_str();
-        event.touchEvent.target.area = { static_cast<ArkUI_Int32>(target.area.GetOffset().GetX().Value()),
-            static_cast<ArkUI_Int32>(target.area.GetOffset().GetY().Value()),
-            static_cast<ArkUI_Int32>(target.area.GetWidth().Value()),
-            static_cast<ArkUI_Int32>(target.area.GetHeight().Value()) };
-        event.touchEvent.target.origin = { static_cast<ArkUI_Int32>(target.origin.GetX().Value()),
-            static_cast<ArkUI_Int32>(target.origin.GetY().Value()) };
+        event.touchEvent.target.area = { static_cast<CJMP_ArkUI_Int32>(target.area.GetOffset().GetX().Value()),
+            static_cast<CJMP_ArkUI_Int32>(target.area.GetOffset().GetY().Value()),
+            static_cast<CJMP_ArkUI_Int32>(target.area.GetWidth().Value()),
+            static_cast<CJMP_ArkUI_Int32>(target.area.GetHeight().Value()) };
+        event.touchEvent.target.origin = { static_cast<CJMP_ArkUI_Int32>(target.origin.GetX().Value()),
+            static_cast<CJMP_ArkUI_Int32>(target.origin.GetY().Value()) };
         const std::list<TouchLocationInfo>& changeTouch = eventInfo.GetChangedTouches();
         if (changeTouch.size() > 0) {
             TouchLocationInfo front = changeTouch.front();
@@ -6619,18 +6619,18 @@ void SetOnTouch(ArkUINodeHandle node, void* extraParam)
     ViewAbstract::SetOnTouch(frameNode, std::move(onEvent));
 }
 
-void SetOnTouchIntercept(ArkUINodeHandle node, void* extraParam)
+void SetOnTouchIntercept(CJMP_ArkUINodeHandle node, void* extraParam)
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_VOID(frameNode);
     int32_t nodeId = frameNode->GetId();
-    auto onTouchIntercept = [nodeId, extraParam](TouchEventInfo& eventInfo) -> NG::HitTestMode {
+    auto onTouchIntercept = [nodeId, extraParam](TouchEventInfo& eventInfo) -> NG::CJMP_HitTestMode {
         globalEventInfo = eventInfo;
-        ArkUINodeEvent touchEvent;
+        CJMP_ArkUINodeEvent touchEvent;
         touchEvent.kind = TOUCH_EVENT;
         touchEvent.extraParam = reinterpret_cast<intptr_t>(extraParam);
         touchEvent.nodeId = nodeId;
-        bool usePx = NodeModel::UsePXUnit(reinterpret_cast<ArkUI_Node*>(extraParam));
+        bool usePx = NodeModel::UsePXUnit(reinterpret_cast<CJMP_ArkUI_Node*>(extraParam));
         const std::list<TouchLocationInfo>& changeTouch = eventInfo.GetChangedTouches();
         if (changeTouch.size() > 0) {
             TouchLocationInfo front = changeTouch.front();
@@ -6660,18 +6660,18 @@ void SetOnTouchIntercept(ArkUINodeHandle node, void* extraParam)
         touchEvent.touchEvent.subKind = ON_TOUCH_INTERCEPT;
         touchEvent.touchEvent.interceptResult = 0;
         SendArkUIAsyncEvent(&touchEvent);
-        return static_cast<NG::HitTestMode>(touchEvent.touchEvent.interceptResult);
+        return static_cast<NG::CJMP_HitTestMode>(touchEvent.touchEvent.interceptResult);
     };
     ViewAbstract::SetOnTouchIntercept(frameNode, std::move(onTouchIntercept));
 }
 
-void SetOnHover(ArkUINodeHandle node, void* extraParam)
+void SetOnHover(CJMP_ArkUINodeHandle node, void* extraParam)
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_VOID(frameNode);
     int32_t nodeId = frameNode->GetId();
     auto onEvent = [nodeId, extraParam](bool isHover, HoverInfo& info) {
-        ArkUINodeEvent event;
+        CJMP_ArkUINodeEvent event;
         event.kind = COMPONENT_ASYNC_EVENT;
         event.nodeId = nodeId;
         event.extraParam = reinterpret_cast<intptr_t>(extraParam);
@@ -6682,17 +6682,17 @@ void SetOnHover(ArkUINodeHandle node, void* extraParam)
     ViewAbstract::SetOnHover(frameNode, onEvent);
 }
 
-void SetOnMouse(ArkUINodeHandle node, void* extraParam)
+void SetOnMouse(CJMP_ArkUINodeHandle node, void* extraParam)
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_VOID(frameNode);
     int32_t nodeId = frameNode->GetId();
     auto onEvent = [nodeId, extraParam](MouseInfo& info) {
-        ArkUINodeEvent event;
+        CJMP_ArkUINodeEvent event;
         event.kind = MOUSE_INPUT_EVENT;
         event.nodeId = nodeId;
         event.extraParam = reinterpret_cast<intptr_t>(extraParam);
-        bool usePx = NodeModel::UsePXUnit(reinterpret_cast<ArkUI_Node*>(extraParam));
+        bool usePx = NodeModel::UsePXUnit(reinterpret_cast<CJMP_ArkUI_Node*>(extraParam));
         double density = usePx ? 1 : PipelineBase::GetCurrentDensity();
         event.mouseEvent.subKind = ON_MOUSE;
         event.mouseEvent.actionTouchPoint.nodeX = info.GetLocalLocation().GetX() / density;
@@ -6709,13 +6709,13 @@ void SetOnMouse(ArkUINodeHandle node, void* extraParam)
     ViewAbstract::SetOnMouse(frameNode, onEvent);
 }
 
-void SetOnAccessibilityActions(ArkUINodeHandle node, void* extraParam)
+void SetOnAccessibilityActions(CJMP_ArkUINodeHandle node, void* extraParam)
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_VOID(frameNode);
     int32_t nodeId = frameNode->GetId();
     auto onEvent = [nodeId, extraParam](uint32_t actionType) {
-        ArkUINodeEvent event;
+        CJMP_ArkUINodeEvent event;
         event.kind = COMPONENT_ASYNC_EVENT;
         event.nodeId = nodeId;
         event.extraParam = reinterpret_cast<intptr_t>(extraParam);
@@ -6727,63 +6727,63 @@ void SetOnAccessibilityActions(ArkUINodeHandle node, void* extraParam)
     accessibilityProperty->SetActions(onEvent);
 }
 
-void ResetOnAppear(ArkUINodeHandle node)
+void ResetOnAppear(CJMP_ArkUINodeHandle node)
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_VOID(frameNode);
     ViewAbstract::DisableOnAppear(frameNode);
 }
 
-void ResetOnDisappear(ArkUINodeHandle node)
+void ResetOnDisappear(CJMP_ArkUINodeHandle node)
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_VOID(frameNode);
     ViewAbstract::DisableOnDisappear(frameNode);
 }
 
-void ResetOnAttach(ArkUINodeHandle node)
+void ResetOnAttach(CJMP_ArkUINodeHandle node)
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_VOID(frameNode);
     ViewAbstract::DisableOnAttach(frameNode);
 }
 
-void ResetOnDetach(ArkUINodeHandle node)
+void ResetOnDetach(CJMP_ArkUINodeHandle node)
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_VOID(frameNode);
     ViewAbstract::DisableOnDetach(frameNode);
 }
 
-void ResetOnFocus(ArkUINodeHandle node)
+void ResetOnFocus(CJMP_ArkUINodeHandle node)
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_VOID(frameNode);
     ViewAbstract::DisableOnFocus(frameNode);
 }
 
-void ResetOnBlur(ArkUINodeHandle node)
+void ResetOnBlur(CJMP_ArkUINodeHandle node)
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_VOID(frameNode);
     ViewAbstract::DisableOnBlur(frameNode);
 }
 
-void ResetOnAreaChange(ArkUINodeHandle node)
+void ResetOnAreaChange(CJMP_ArkUINodeHandle node)
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_VOID(frameNode);
     ViewAbstract::ResetAreaChanged(frameNode);
 }
 
-void ResetOnVisibleAreaChange(ArkUINodeHandle node)
+void ResetOnVisibleAreaChange(CJMP_ArkUINodeHandle node)
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_VOID(frameNode);
     ViewAbstract::ResetVisibleChange(frameNode);
 }
 
-void ResetOnClick(ArkUINodeHandle node)
+void ResetOnClick(CJMP_ArkUINodeHandle node)
 {
     auto* uiNode = reinterpret_cast<UINode*>(node);
     CHECK_NULL_VOID(uiNode);
@@ -6798,28 +6798,28 @@ void ResetOnClick(ArkUINodeHandle node)
     }
 }
 
-void ResetOnTouch(ArkUINodeHandle node)
+void ResetOnTouch(CJMP_ArkUINodeHandle node)
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_VOID(frameNode);
     ViewAbstract::DisableOnTouch(frameNode);
 }
 
-void ResetOnTouchIntercept(ArkUINodeHandle node)
+void ResetOnTouchIntercept(CJMP_ArkUINodeHandle node)
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_VOID(frameNode);
     ViewAbstract::SetOnTouchIntercept(frameNode, nullptr);
 }
 
-void ResetOnHover(ArkUINodeHandle node)
+void ResetOnHover(CJMP_ArkUINodeHandle node)
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_VOID(frameNode);
     ViewAbstract::DisableOnHover(frameNode);
 }
 
-void ResetOnMouse(ArkUINodeHandle node)
+void ResetOnMouse(CJMP_ArkUINodeHandle node)
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_VOID(frameNode);

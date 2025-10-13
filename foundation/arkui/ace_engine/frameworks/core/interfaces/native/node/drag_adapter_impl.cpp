@@ -64,7 +64,7 @@ static void DragActionConvert(
     internalDragAction->hasTouchPoint = dragAction->hasTouchPoint;
 }
 
-ArkUI_Int32 StartDrag(ArkUIDragAction* dragAction)
+CJMP_ArkUI_Int32 StartDrag(ArkUIDragAction* dragAction)
 {
     CHECK_NULL_RETURN(dragAction, -1);
     auto internalDragAction = std::make_shared<OHOS::Ace::NG::ArkUIInteralDragAction>();
@@ -110,7 +110,7 @@ void UnRegisterStatusListener(ArkUIDragAction* dragAction)
     dragAction->userData = nullptr;
 }
 
-ArkUIDragAction* CreateDragActionWithNode(ArkUINodeHandle node)
+ArkUIDragAction* CreateDragActionWithNode(CJMP_ArkUINodeHandle node)
 {
     CHECK_NULL_RETURN(node, nullptr);
     auto* frameNode = reinterpret_cast<NG::FrameNode*>(node);
@@ -132,7 +132,7 @@ ArkUIDragAction* CreateDragActionWithContext(ArkUIContext* context)
     return dragAction;
 }
 
-void SetDragPreview(ArkUINodeHandle node, void* dragPreview)
+void SetDragPreview(CJMP_ArkUINodeHandle node, void* dragPreview)
 {
     auto* frameNode = reinterpret_cast<NG::FrameNode*>(node);
     CHECK_NULL_VOID(frameNode);
@@ -146,7 +146,7 @@ void SetDragEventStrictReportingEnabledWithNode(bool enabled)
     NG::ViewAbstract::SetDragEventStrictReportingEnabled(enabled);
 }
 
-void SetDragEventStrictReportingEnabledWithContext(ArkUI_Int32 instanceId, bool enabled)
+void SetDragEventStrictReportingEnabledWithContext(CJMP_ArkUI_Int32 instanceId, bool enabled)
 {
     NG::ViewAbstract::SetDragEventStrictReportingEnabled(instanceId, enabled);
 }

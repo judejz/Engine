@@ -13,8 +13,8 @@
  * limitations under the License.
  */
 
-#ifndef FONT_STYLE_SET_IMPL_H
-#define FONT_STYLE_SET_IMPL_H
+#ifndef CJMP_FONT_STYLE_SET_IMPL_H
+#define CJMP_FONT_STYLE_SET_IMPL_H
 
 #include <string>
 

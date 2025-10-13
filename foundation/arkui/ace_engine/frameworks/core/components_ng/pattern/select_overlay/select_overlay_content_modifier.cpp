@@ -261,7 +261,7 @@ void SelectOverlayContentModifier::ClipViewPort(RSCanvas& canvas)
     }
     auto strokeWidth = handleStrokeWidth_->Get();
     RSRect clipInnerRect = RSRect(left - strokeWidth, top - strokeWidth, right + strokeWidth, bottom + strokeWidth);
-    canvas.ClipRect(clipInnerRect, RSClipOp::INTERSECT);
+    canvas.ClipRect(clipInnerRect, RSClipOp::CJMP_INTERSECT);
 }
 
 RectF SelectOverlayContentModifier::ConvertPointsToRect(const SelectHandlePaintInfo& paintInfo) const
@@ -411,7 +411,7 @@ void SelectOverlayContentModifier::ClipHandleDrawRect(
         RSRect draggingRect = RSRect(handleRect.Left(), handleRect.Top(), handleRect.Right(), handleRect.Bottom());
         clipInnerRect.Join(draggingRect);
     }
-    canvas.ClipRect(clipInnerRect, RSClipOp::INTERSECT);
+    canvas.ClipRect(clipInnerRect, RSClipOp::CJMP_INTERSECT);
 }
 
 bool SelectOverlayContentModifier::IsDraggingHandle(bool isFirst)

@@ -25,14 +25,14 @@ namespace OHOS::Ace::NG {
 constexpr uint32_t DEFAULT_BG_COLOR = 0xffffffff;
 constexpr double DEFAULT_OPACITY = 1.0;
 
-void SetQRColor(ArkUINodeHandle node, uint32_t color)
+void SetQRColor(CJMP_ArkUINodeHandle node, uint32_t color)
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_VOID(frameNode);
     QRCodeModelNG::SetQRCodeColor(frameNode, Color(color));
 }
 
-void ResetQRColor(ArkUINodeHandle node)
+void ResetQRColor(CJMP_ArkUINodeHandle node)
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_VOID(frameNode);
@@ -42,21 +42,21 @@ void ResetQRColor(ArkUINodeHandle node)
     QRCodeModelNG::SetQRCodeColor(frameNode, qrcodeColor);
 }
 
-void SetQRBackgroundColor(ArkUINodeHandle node, uint32_t color)
+void SetQRBackgroundColor(CJMP_ArkUINodeHandle node, uint32_t color)
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_VOID(frameNode);
     QRCodeModelNG::SetQRBackgroundColor(frameNode, Color(color));
 }
 
-void ResetQRBackgroundColor(ArkUINodeHandle node)
+void ResetQRBackgroundColor(CJMP_ArkUINodeHandle node)
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_VOID(frameNode);
     QRCodeModelNG::SetQRBackgroundColor(frameNode, Color(DEFAULT_BG_COLOR));
 }
 
-void SetContentOpacity(ArkUINodeHandle node, ArkUI_Float32 opacity)
+void SetContentOpacity(CJMP_ArkUINodeHandle node, ArkUI_Float32 opacity)
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_VOID(frameNode);
@@ -68,7 +68,7 @@ void SetContentOpacity(ArkUINodeHandle node, ArkUI_Float32 opacity)
     }
 }
 
-void ResetContentOpacity(ArkUINodeHandle node)
+void ResetContentOpacity(CJMP_ArkUINodeHandle node)
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_VOID(frameNode);

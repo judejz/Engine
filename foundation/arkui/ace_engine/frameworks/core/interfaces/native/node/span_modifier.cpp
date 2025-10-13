@@ -29,7 +29,7 @@
 namespace OHOS::Ace::NG {
 constexpr TextCase DEFAULT_TEXT_CASE = TextCase::NORMAL;
 constexpr FontWeight DEFAULT_FONT_WEIGHT = FontWeight::NORMAL;
-constexpr Ace::FontStyle DEFAULT_FONT_STYLE_VALUE = Ace::FontStyle::NORMAL;
+constexpr Ace::FontStyle DEFAULT_CJMP_FONT_STYLE_VALUE = Ace::FontStyle::NORMAL;
 constexpr Dimension DEFAULT_FONT_SIZE = Dimension(16.0, DimensionUnit::FP);
 constexpr TextDecoration DEFAULT_TEXT_DECORATION = TextDecoration::NONE;
 constexpr Color DEFAULT_DECORATION_COLOR = Color(0xff000000);
@@ -89,7 +89,7 @@ void ReSetSpanFontStyle(NodeHandle node)
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_VOID(frameNode);
-    SpanModelNG::SetItalicFontStyle(frameNode, DEFAULT_FONT_STYLE_VALUE);
+    SpanModelNG::SetItalicFontStyle(frameNode, DEFAULT_CJMP_FONT_STYLE_VALUE);
 }
 
 void SetSpanFontSize(NodeHandle node, const double number, const int8_t unit)

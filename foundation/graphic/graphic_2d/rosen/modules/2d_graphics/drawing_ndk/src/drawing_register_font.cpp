@@ -65,7 +65,7 @@ inline T1* ConvertToOriginalText(T2* ptr)
 }
 
 static uint32_t LoadFromFontCollection(
-    OH_Drawing_FontCollection* fontCollection, const std::string& familyName, const uint8_t* data, size_t dataLength)
+    CJMP_Drawing_FontCollection* fontCollection, const std::string& familyName, const uint8_t* data, size_t dataLength)
 {
     if (fontCollection == nullptr) {
         return ERROR_NULL_FONT_COLLECTION;
@@ -85,8 +85,8 @@ static uint32_t LoadFromFontCollection(
     return 0;
 }
 
-uint32_t OH_Drawing_RegisterFont(
-    OH_Drawing_FontCollection* fontCollection, const char* fontFamily, const char* familySrc)
+uint32_t CJMP_Drawing_RegisterFont(
+    CJMP_Drawing_FontCollection* fontCollection, const char* fontFamily, const char* familySrc)
 {
     const std::string path = familySrc;
 #ifdef BUILD_NON_SDK_VER
@@ -143,8 +143,8 @@ uint32_t OH_Drawing_RegisterFont(
     return LoadFromFontCollection(fontCollection, familyName, data, size);
 }
 
-uint32_t OH_Drawing_RegisterFontBuffer(
-    OH_Drawing_FontCollection* fontCollection, const char* fontFamily, uint8_t* fontBuffer, size_t length)
+uint32_t CJMP_Drawing_RegisterFontBuffer(
+    CJMP_Drawing_FontCollection* fontCollection, const char* fontFamily, uint8_t* fontBuffer, size_t length)
 {
     if (fontBuffer == nullptr) {
         return ERROR_NULL_FONT_BUFFER;

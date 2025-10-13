@@ -140,7 +140,7 @@ void RSImage::CanvasDrawImage(Drawing::Canvas& canvas, const Drawing::Rect& rect
                 canvas.DrawRect(dst_);
             } else {
                 canvas.DrawImageRect(
-                    *image_, src_, dst_, samplingOptions, Drawing::SrcRectConstraint::FAST_SRC_RECT_CONSTRAINT);
+                    *image_, src_, dst_, samplingOptions, Drawing::SrcRectConstraint::CJMP_FAST_SRC_RECT_CONSTRAINT);
             }
         }
         if (pixelMap_ != nullptr && pixelMap_->IsAstc()) {
@@ -316,7 +316,7 @@ void RSImage::ApplyCanvasClip(Drawing::Canvas& canvas)
     }
     auto rect = (imageRepeat_ == ImageRepeat::NO_REPEAT) ? dstRect_.IntersectRect(frameRect_) : frameRect_;
     Drawing::RoundRect rrect(RSPropertiesPainter::Rect2DrawingRect(rect), radius_);
-    canvas.ClipRoundRect(rrect, Drawing::ClipOp::INTERSECT, true);
+    canvas.ClipRoundRect(rrect, Drawing::ClipOp::CJMP_INTERSECT, true);
 }
 
 #if defined(ROSEN_OHOS) && (defined(RS_ENABLE_GL) || defined(RS_ENABLE_VK))
@@ -465,7 +465,7 @@ void RSImage::DrawImageOnCanvas(
         canvas.DrawRect(dst_);
     } else {
         canvas.DrawImageRect(
-            *image_, src_, dst_, samplingOptions, Drawing::SrcRectConstraint::FAST_SRC_RECT_CONSTRAINT);
+            *image_, src_, dst_, samplingOptions, Drawing::SrcRectConstraint::CJMP_FAST_SRC_RECT_CONSTRAINT);
     }
 }
 

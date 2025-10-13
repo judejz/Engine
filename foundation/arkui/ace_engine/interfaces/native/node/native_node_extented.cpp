@@ -33,16 +33,16 @@ constexpr int NUM_5 = 5;
 constexpr int32_t MAX_DISPLAY_COUNT_MIN = 6;
 constexpr int32_t MAX_DISPLAY_COUNT_MAX = 9;
 
-ArkUI_LayoutConstraint* OH_ArkUI_LayoutConstraint_Create()
+CJMP_ArkUI_LayoutConstraint* CJMP_ArkUI_LayoutConstraint_Create()
 {
-    ArkUI_LayoutConstraint* layoutConstraint = new ArkUI_LayoutConstraint { 0, 0, 0, 0, 0, 0 };
+    CJMP_ArkUI_LayoutConstraint* layoutConstraint = new CJMP_ArkUI_LayoutConstraint { 0, 0, 0, 0, 0, 0 };
     return layoutConstraint;
 }
 
-ArkUI_LayoutConstraint* OH_ArkUI_LayoutConstraint_Copy(const ArkUI_LayoutConstraint* constraint)
+CJMP_ArkUI_LayoutConstraint* CJMP_ArkUI_LayoutConstraint_Copy(const CJMP_ArkUI_LayoutConstraint* constraint)
 {
     CHECK_NULL_RETURN(constraint, nullptr);
-    ArkUI_LayoutConstraint* layoutConstraint = new ArkUI_LayoutConstraint { 0, 0, 0, 0, 0, 0 };
+    CJMP_ArkUI_LayoutConstraint* layoutConstraint = new CJMP_ArkUI_LayoutConstraint { 0, 0, 0, 0, 0, 0 };
     layoutConstraint->minWidth = constraint->minWidth;
     layoutConstraint->maxWidth = constraint->maxWidth;
     layoutConstraint->minHeight = constraint->minHeight;
@@ -52,16 +52,16 @@ ArkUI_LayoutConstraint* OH_ArkUI_LayoutConstraint_Copy(const ArkUI_LayoutConstra
     return layoutConstraint;
 }
 
-void* OH_ArkUI_LayoutConstraint_Dispose(ArkUI_LayoutConstraint* constraint)
+void* CJMP_ArkUI_LayoutConstraint_Dispose(CJMP_ArkUI_LayoutConstraint* constraint)
 {
     delete constraint;
     return nullptr;
 }
 
-ArkUI_LayoutConstraint* OH_ArkUI_NodeCustomEvent_GetLayoutConstraintInMeasure(ArkUI_NodeCustomEvent* event)
+CJMP_ArkUI_LayoutConstraint* CJMP_ArkUI_NodeCustomEvent_GetLayoutConstraintInMeasure(CJMP_ArkUI_NodeCustomEvent* event)
 {
     CHECK_NULL_RETURN(event, nullptr);
-    ArkUI_LayoutConstraint* layoutConstraint = new ArkUI_LayoutConstraint;
+    CJMP_ArkUI_LayoutConstraint* layoutConstraint = new CJMP_ArkUI_LayoutConstraint;
     layoutConstraint->minWidth = event->event->data[NUM_0];
     layoutConstraint->minHeight = event->event->data[NUM_1];
     layoutConstraint->maxWidth = event->event->data[NUM_2];
@@ -71,88 +71,88 @@ ArkUI_LayoutConstraint* OH_ArkUI_NodeCustomEvent_GetLayoutConstraintInMeasure(Ar
     return layoutConstraint;
 }
 
-ArkUI_IntOffset OH_ArkUI_NodeCustomEvent_GetPositionInLayout(ArkUI_NodeCustomEvent* event)
+CJMP_ArkUI_IntOffset CJMP_ArkUI_NodeCustomEvent_GetPositionInLayout(CJMP_ArkUI_NodeCustomEvent* event)
 {
-    ArkUI_IntOffset intOffset;
+    CJMP_ArkUI_IntOffset intOffset;
     CHECK_NULL_RETURN(event, intOffset);
     intOffset.x = event->event->data[NUM_0];
     intOffset.y = event->event->data[NUM_1];
     return intOffset;
 }
 
-ArkUI_DrawContext* OH_ArkUI_NodeCustomEvent_GetDrawContextInDraw(ArkUI_NodeCustomEvent* event)
+CJMP_ArkUI_DrawContext* CJMP_ArkUI_NodeCustomEvent_GetDrawContextInDraw(CJMP_ArkUI_NodeCustomEvent* event)
 {
     CHECK_NULL_RETURN(event, nullptr);
-    ArkUI_DrawContext* drawContext = new ArkUI_DrawContext();
+    CJMP_ArkUI_DrawContext* drawContext = new CJMP_ArkUI_DrawContext();
     drawContext->width = event->event->data[NUM_2];
     drawContext->height = event->event->data[NUM_3];
     drawContext->canvas = reinterpret_cast<void*>(event->event->canvas);
     return drawContext;
 }
 
-int32_t OH_ArkUI_NodeCustomEvent_GetEventTargetId(ArkUI_NodeCustomEvent* event)
+int32_t CJMP_ArkUI_NodeCustomEvent_GetEventTargetId(CJMP_ArkUI_NodeCustomEvent* event)
 {
     CHECK_NULL_RETURN(event, -1);
     return event->targetId;
 }
 
-void* OH_ArkUI_NodeCustomEvent_GetUserData(ArkUI_NodeCustomEvent* event)
+void* CJMP_ArkUI_NodeCustomEvent_GetUserData(CJMP_ArkUI_NodeCustomEvent* event)
 {
     CHECK_NULL_RETURN(event, nullptr);
     return event->userData;
 }
 
-ArkUI_NodeHandle OH_ArkUI_NodeCustomEvent_GetNodeHandle(ArkUI_NodeCustomEvent* event)
+CJMP_ArkUI_NodeHandle CJMP_ArkUI_NodeCustomEvent_GetNodeHandle(CJMP_ArkUI_NodeCustomEvent* event)
 {
     CHECK_NULL_RETURN(event, nullptr);
     return event->node;
 }
 
-ArkUI_NodeCustomEventType OH_ArkUI_NodeCustomEvent_GetEventType(ArkUI_NodeCustomEvent* event)
+CJMP_ArkUI_NodeCustomEventType CJMP_ArkUI_NodeCustomEvent_GetEventType(CJMP_ArkUI_NodeCustomEvent* event)
 {
-    CHECK_NULL_RETURN(event, static_cast<ArkUI_NodeCustomEventType>(-1));
-    return static_cast<ArkUI_NodeCustomEventType>(event->event->kind);
+    CHECK_NULL_RETURN(event, static_cast<CJMP_ArkUI_NodeCustomEventType>(-1));
+    return static_cast<CJMP_ArkUI_NodeCustomEventType>(event->event->kind);
 }
 
-int32_t OH_ArkUI_NodeCustomEvent_GetCustomSpanMeasureInfo(
-    ArkUI_NodeCustomEvent* event, ArkUI_CustomSpanMeasureInfo* info)
+int32_t CJMP_ArkUI_NodeCustomEvent_GetCustomSpanMeasureInfo(
+    CJMP_ArkUI_NodeCustomEvent* event, CJMP_ArkUI_CustomSpanMeasureInfo* info)
 {
     if (!event || !info || !event->event) {
-        return ARKUI_ERROR_CODE_PARAM_INVALID;
+        return CJMP_ARKUI_ERROR_CODE_PARAM_INVALID;
     }
     info->fontSize = event->event->numberData[0].f32;
-    return ARKUI_ERROR_CODE_NO_ERROR;
+    return CJMP_ARKUI_ERROR_CODE_NO_ERROR;
 }
 
-int32_t OH_ArkUI_NodeCustomEvent_SetCustomSpanMetrics(ArkUI_NodeCustomEvent* event, ArkUI_CustomSpanMetrics* metrics)
+int32_t CJMP_ArkUI_NodeCustomEvent_SetCustomSpanMetrics(CJMP_ArkUI_NodeCustomEvent* event, CJMP_ArkUI_CustomSpanMetrics* metrics)
 {
     if (!event || !metrics || !event->event) {
-        return ARKUI_ERROR_CODE_PARAM_INVALID;
+        return CJMP_ARKUI_ERROR_CODE_PARAM_INVALID;
     }
     event->event->numberReturnData[0].f32 = metrics->width;
     event->event->numberReturnData[1].f32 = metrics->height;
-    return ARKUI_ERROR_CODE_NO_ERROR;
+    return CJMP_ARKUI_ERROR_CODE_NO_ERROR;
 }
 
-int32_t OH_ArkUI_NodeCustomEvent_GetCustomSpanDrawInfo(ArkUI_NodeCustomEvent* event, ArkUI_CustomSpanDrawInfo* info)
+int32_t CJMP_ArkUI_NodeCustomEvent_GetCustomSpanDrawInfo(CJMP_ArkUI_NodeCustomEvent* event, CJMP_ArkUI_CustomSpanDrawInfo* info)
 {
     if (!event || !info || !event->event) {
-        return ARKUI_ERROR_CODE_PARAM_INVALID;
+        return CJMP_ARKUI_ERROR_CODE_PARAM_INVALID;
     }
     info->optionsX = event->event->numberData[0].f32;          // 0: x offset
     info->optionsLineTop = event->event->numberData[1].f32;    // 1: LineTop value
     info->optionsLineBottom = event->event->numberData[2].f32; // 2: LineBottom value
     info->optionsBaseLine = event->event->numberData[3].f32;   // 3: BaseLine value
-    return ARKUI_ERROR_CODE_NO_ERROR;
+    return CJMP_ARKUI_ERROR_CODE_NO_ERROR;
 }
 
-ArkUI_CustomSpanMeasureInfo* OH_ArkUI_CustomSpanMeasureInfo_Create(void)
+CJMP_ArkUI_CustomSpanMeasureInfo* CJMP_ArkUI_CustomSpanMeasureInfo_Create(void)
 {
-    ArkUI_CustomSpanMeasureInfo* info = new ArkUI_CustomSpanMeasureInfo { 0 };
+    CJMP_ArkUI_CustomSpanMeasureInfo* info = new CJMP_ArkUI_CustomSpanMeasureInfo { 0 };
     return info;
 }
 
-void OH_ArkUI_CustomSpanMeasureInfo_Dispose(ArkUI_CustomSpanMeasureInfo* info)
+void CJMP_ArkUI_CustomSpanMeasureInfo_Dispose(CJMP_ArkUI_CustomSpanMeasureInfo* info)
 {
     if (!info) {
         return;
@@ -161,7 +161,7 @@ void OH_ArkUI_CustomSpanMeasureInfo_Dispose(ArkUI_CustomSpanMeasureInfo* info)
     info = nullptr;
 }
 
-float OH_ArkUI_CustomSpanMeasureInfo_GetFontSize(ArkUI_CustomSpanMeasureInfo* info)
+float CJMP_ArkUI_CustomSpanMeasureInfo_GetFontSize(CJMP_ArkUI_CustomSpanMeasureInfo* info)
 {
     if (!info) {
         return 0.0f;
@@ -169,13 +169,13 @@ float OH_ArkUI_CustomSpanMeasureInfo_GetFontSize(ArkUI_CustomSpanMeasureInfo* in
     return info->fontSize;
 }
 
-ArkUI_CustomSpanMetrics* OH_ArkUI_CustomSpanMetrics_Create(void)
+CJMP_ArkUI_CustomSpanMetrics* CJMP_ArkUI_CustomSpanMetrics_Create(void)
 {
-    ArkUI_CustomSpanMetrics* metrics = new ArkUI_CustomSpanMetrics { 0, 0 };
+    CJMP_ArkUI_CustomSpanMetrics* metrics = new CJMP_ArkUI_CustomSpanMetrics { 0, 0 };
     return metrics;
 }
 
-void OH_ArkUI_CustomSpanMetrics_Dispose(ArkUI_CustomSpanMetrics* metrics)
+void CJMP_ArkUI_CustomSpanMetrics_Dispose(CJMP_ArkUI_CustomSpanMetrics* metrics)
 {
     if (!metrics) {
         return;
@@ -184,31 +184,31 @@ void OH_ArkUI_CustomSpanMetrics_Dispose(ArkUI_CustomSpanMetrics* metrics)
     metrics = nullptr;
 }
 
-int32_t OH_ArkUI_CustomSpanMetrics_SetWidth(ArkUI_CustomSpanMetrics* metrics, float width)
+int32_t CJMP_ArkUI_CustomSpanMetrics_SetWidth(CJMP_ArkUI_CustomSpanMetrics* metrics, float width)
 {
     if (!metrics) {
-        return ARKUI_ERROR_CODE_PARAM_INVALID;
+        return CJMP_ARKUI_ERROR_CODE_PARAM_INVALID;
     }
     metrics->width = width;
-    return ARKUI_ERROR_CODE_NO_ERROR;
+    return CJMP_ARKUI_ERROR_CODE_NO_ERROR;
 }
 
-int32_t OH_ArkUI_CustomSpanMetrics_SetHeight(ArkUI_CustomSpanMetrics* metrics, float height)
+int32_t CJMP_ArkUI_CustomSpanMetrics_SetHeight(CJMP_ArkUI_CustomSpanMetrics* metrics, float height)
 {
     if (!metrics) {
-        return ARKUI_ERROR_CODE_PARAM_INVALID;
+        return CJMP_ARKUI_ERROR_CODE_PARAM_INVALID;
     }
     metrics->height = height;
-    return ARKUI_ERROR_CODE_NO_ERROR;
+    return CJMP_ARKUI_ERROR_CODE_NO_ERROR;
 }
 
-ArkUI_CustomSpanDrawInfo* OH_ArkUI_CustomSpanDrawInfo_Create(void)
+CJMP_ArkUI_CustomSpanDrawInfo* CJMP_ArkUI_CustomSpanDrawInfo_Create(void)
 {
-    ArkUI_CustomSpanDrawInfo* info = new ArkUI_CustomSpanDrawInfo { 0, 0, 0, 0 };
+    CJMP_ArkUI_CustomSpanDrawInfo* info = new CJMP_ArkUI_CustomSpanDrawInfo { 0, 0, 0, 0 };
     return info;
 }
 
-void OH_ArkUI_CustomSpanDrawInfo_Dispose(ArkUI_CustomSpanDrawInfo* info)
+void CJMP_ArkUI_CustomSpanDrawInfo_Dispose(CJMP_ArkUI_CustomSpanDrawInfo* info)
 {
     if (!info) {
         return;
@@ -217,7 +217,7 @@ void OH_ArkUI_CustomSpanDrawInfo_Dispose(ArkUI_CustomSpanDrawInfo* info)
     info = nullptr;
 }
 
-float OH_ArkUI_CustomSpanDrawInfo_GetXOffset(ArkUI_CustomSpanDrawInfo* info)
+float CJMP_ArkUI_CustomSpanDrawInfo_GetXOffset(CJMP_ArkUI_CustomSpanDrawInfo* info)
 {
     if (!info) {
         return 0.0f;
@@ -225,7 +225,7 @@ float OH_ArkUI_CustomSpanDrawInfo_GetXOffset(ArkUI_CustomSpanDrawInfo* info)
     return info->optionsX;
 }
 
-float OH_ArkUI_CustomSpanDrawInfo_GetLineTop(ArkUI_CustomSpanDrawInfo* info)
+float CJMP_ArkUI_CustomSpanDrawInfo_GetLineTop(CJMP_ArkUI_CustomSpanDrawInfo* info)
 {
     if (!info) {
         return 0.0f;
@@ -233,7 +233,7 @@ float OH_ArkUI_CustomSpanDrawInfo_GetLineTop(ArkUI_CustomSpanDrawInfo* info)
     return info->optionsLineTop;
 }
 
-float OH_ArkUI_CustomSpanDrawInfo_GetLineBottom(ArkUI_CustomSpanDrawInfo* info)
+float CJMP_ArkUI_CustomSpanDrawInfo_GetLineBottom(CJMP_ArkUI_CustomSpanDrawInfo* info)
 {
     if (!info) {
         return 0.0f;
@@ -241,7 +241,7 @@ float OH_ArkUI_CustomSpanDrawInfo_GetLineBottom(ArkUI_CustomSpanDrawInfo* info)
     return info->optionsLineBottom;
 }
 
-float OH_ArkUI_CustomSpanDrawInfo_GetBaseline(ArkUI_CustomSpanDrawInfo* info)
+float CJMP_ArkUI_CustomSpanDrawInfo_GetBaseline(CJMP_ArkUI_CustomSpanDrawInfo* info)
 {
     if (!info) {
         return 0.0f;
@@ -249,76 +249,76 @@ float OH_ArkUI_CustomSpanDrawInfo_GetBaseline(ArkUI_CustomSpanDrawInfo* info)
     return info->optionsBaseLine;
 }
 
-int32_t OH_ArkUI_LayoutConstraint_GetMaxWidth(const ArkUI_LayoutConstraint* constraint)
+int32_t CJMP_ArkUI_LayoutConstraint_GetMaxWidth(const CJMP_ArkUI_LayoutConstraint* constraint)
 {
     CHECK_NULL_RETURN(constraint, -1);
     return constraint->maxWidth;
 }
-int32_t OH_ArkUI_LayoutConstraint_GetMinWidth(const ArkUI_LayoutConstraint* constraint)
+int32_t CJMP_ArkUI_LayoutConstraint_GetMinWidth(const CJMP_ArkUI_LayoutConstraint* constraint)
 {
     CHECK_NULL_RETURN(constraint, -1);
     return constraint->minWidth;
 }
-int32_t OH_ArkUI_LayoutConstraint_GetMaxHeight(const ArkUI_LayoutConstraint* constraint)
+int32_t CJMP_ArkUI_LayoutConstraint_GetMaxHeight(const CJMP_ArkUI_LayoutConstraint* constraint)
 {
     CHECK_NULL_RETURN(constraint, -1);
     return constraint->maxHeight;
 }
-int32_t OH_ArkUI_LayoutConstraint_GetMinHeight(const ArkUI_LayoutConstraint* constraint)
+int32_t CJMP_ArkUI_LayoutConstraint_GetMinHeight(const CJMP_ArkUI_LayoutConstraint* constraint)
 {
     CHECK_NULL_RETURN(constraint, -1);
     return constraint->minHeight;
 }
-int32_t OH_ArkUI_LayoutConstraint_GetPercentReferenceWidth(const ArkUI_LayoutConstraint* constraint)
+int32_t CJMP_ArkUI_LayoutConstraint_GetPercentReferenceWidth(const CJMP_ArkUI_LayoutConstraint* constraint)
 {
     CHECK_NULL_RETURN(constraint, -1);
     return constraint->percentReferWidth;
 }
-int32_t OH_ArkUI_LayoutConstraint_GetPercentReferenceHeight(const ArkUI_LayoutConstraint* constraint)
+int32_t CJMP_ArkUI_LayoutConstraint_GetPercentReferenceHeight(const CJMP_ArkUI_LayoutConstraint* constraint)
 {
     CHECK_NULL_RETURN(constraint, -1);
     return constraint->percentReferHeight;
 }
 
-void OH_ArkUI_LayoutConstraint_SetMinWidth(ArkUI_LayoutConstraint* constraint, int32_t value)
+void CJMP_ArkUI_LayoutConstraint_SetMinWidth(CJMP_ArkUI_LayoutConstraint* constraint, int32_t value)
 {
     CHECK_NULL_VOID(constraint);
     constraint->minWidth = value;
 }
-void OH_ArkUI_LayoutConstraint_SetMaxWidth(ArkUI_LayoutConstraint* constraint, int32_t value)
+void CJMP_ArkUI_LayoutConstraint_SetMaxWidth(CJMP_ArkUI_LayoutConstraint* constraint, int32_t value)
 {
     CHECK_NULL_VOID(constraint);
     constraint->maxWidth = value;
 }
 
-void OH_ArkUI_LayoutConstraint_SetMaxHeight(ArkUI_LayoutConstraint* constraint, int32_t value)
+void CJMP_ArkUI_LayoutConstraint_SetMaxHeight(CJMP_ArkUI_LayoutConstraint* constraint, int32_t value)
 {
     CHECK_NULL_VOID(constraint);
     constraint->maxHeight = value;
 }
-void OH_ArkUI_LayoutConstraint_SetMinHeight(ArkUI_LayoutConstraint* constraint, int32_t value)
+void CJMP_ArkUI_LayoutConstraint_SetMinHeight(CJMP_ArkUI_LayoutConstraint* constraint, int32_t value)
 {
     CHECK_NULL_VOID(constraint);
     constraint->minHeight = value;
 }
-void OH_ArkUI_LayoutConstraint_SetPercentReferenceWidth(ArkUI_LayoutConstraint* constraint, int32_t value)
+void CJMP_ArkUI_LayoutConstraint_SetPercentReferenceWidth(CJMP_ArkUI_LayoutConstraint* constraint, int32_t value)
 {
     CHECK_NULL_VOID(constraint);
     constraint->percentReferWidth = value;
 }
-void OH_ArkUI_LayoutConstraint_SetPercentReferenceHeight(ArkUI_LayoutConstraint* constraint, int32_t value)
+void CJMP_ArkUI_LayoutConstraint_SetPercentReferenceHeight(CJMP_ArkUI_LayoutConstraint* constraint, int32_t value)
 {
     CHECK_NULL_VOID(constraint);
     constraint->percentReferHeight = value;
 }
 
-void* OH_ArkUI_DrawContext_GetCanvas(ArkUI_DrawContext* context)
+void* CJMP_ArkUI_DrawContext_GetCanvas(CJMP_ArkUI_DrawContext* context)
 {
     return context ? context->canvas : nullptr;
 }
-ArkUI_IntSize OH_ArkUI_DrawContext_GetSize(ArkUI_DrawContext* context)
+CJMP_ArkUI_IntSize CJMP_ArkUI_DrawContext_GetSize(CJMP_ArkUI_DrawContext* context)
 {
-    ArkUI_IntSize intSize;
+    CJMP_ArkUI_IntSize intSize;
     if (context == nullptr) {
         return intSize;
     }
@@ -327,250 +327,250 @@ ArkUI_IntSize OH_ArkUI_DrawContext_GetSize(ArkUI_DrawContext* context)
     return intSize;
 }
 
-ArkUI_SwiperIndicator* OH_ArkUI_SwiperIndicator_Create(ArkUI_SwiperIndicatorType indicatorType)
+CJMP_ArkUI_SwiperIndicator* CJMP_ArkUI_SwiperIndicator_Create(CJMP_ArkUI_SwiperIndicatorType indicatorType)
 {
-    if (indicatorType != ARKUI_SWIPER_INDICATOR_TYPE_DOT) {
+    if (indicatorType != CJMP_ARKUI_SWIPER_INDICATOR_TYPE_DOT) {
         return nullptr;
     }
-    ArkUI_SwiperIndicator* indicator = new ArkUI_SwiperIndicator;
+    CJMP_ArkUI_SwiperIndicator* indicator = new CJMP_ArkUI_SwiperIndicator;
     indicator->type = indicatorType;
-    indicator->dimLeft = ArkUI_OptionalFloat { 0, 0.0f };
-    indicator->dimRight = ArkUI_OptionalFloat { 0, 0.0f };
-    indicator->dimTop = ArkUI_OptionalFloat { 0, 0.0f };
-    indicator->dimBottom = ArkUI_OptionalFloat { 0, 0.0f };
-    if (indicatorType == ARKUI_SWIPER_INDICATOR_TYPE_DOT) {
-        indicator->itemWidth = ArkUI_OptionalFloat { 0, 0.0f };
-        indicator->itemHeight = ArkUI_OptionalFloat { 0, 0.0f };
-        indicator->selectedItemWidth = ArkUI_OptionalFloat { 0, 0.0f };
-        indicator->selectedItemHeight = ArkUI_OptionalFloat { 0, 0.0f };
-        indicator->maskValue = ArkUI_OptionalInt { 0, 0 };
-        indicator->colorValue = ArkUI_OptionalUint { 0, 0xFF000000 };
-        indicator->selectedColorValue = ArkUI_OptionalUint { 0, 0xFF000000 };
-        indicator->maxDisplayCount = ArkUI_OptionalInt { 0, 0 };
+    indicator->dimLeft = CJMP_ArkUI_OptionalFloat { 0, 0.0f };
+    indicator->dimRight = CJMP_ArkUI_OptionalFloat { 0, 0.0f };
+    indicator->dimTop = CJMP_ArkUI_OptionalFloat { 0, 0.0f };
+    indicator->dimBottom = CJMP_ArkUI_OptionalFloat { 0, 0.0f };
+    if (indicatorType == CJMP_ARKUI_SWIPER_INDICATOR_TYPE_DOT) {
+        indicator->itemWidth = CJMP_ArkUI_OptionalFloat { 0, 0.0f };
+        indicator->itemHeight = CJMP_ArkUI_OptionalFloat { 0, 0.0f };
+        indicator->selectedItemWidth = CJMP_ArkUI_OptionalFloat { 0, 0.0f };
+        indicator->selectedItemHeight = CJMP_ArkUI_OptionalFloat { 0, 0.0f };
+        indicator->maskValue = CJMP_ArkUI_OptionalInt { 0, 0 };
+        indicator->colorValue = CJMP_ArkUI_OptionalUint { 0, 0xFF000000 };
+        indicator->selectedColorValue = CJMP_ArkUI_OptionalUint { 0, 0xFF000000 };
+        indicator->maxDisplayCount = CJMP_ArkUI_OptionalInt { 0, 0 };
     } else {
         return nullptr;
     }
     return indicator;
 }
 
-void OH_ArkUI_SwiperIndicator_Dispose(ArkUI_SwiperIndicator* indicator)
+void CJMP_ArkUI_SwiperIndicator_Dispose(CJMP_ArkUI_SwiperIndicator* indicator)
 {
     delete indicator;
 }
 
-void OH_ArkUI_SwiperIndicator_SetStartPosition(ArkUI_SwiperIndicator* indicator, float value)
+void CJMP_ArkUI_SwiperIndicator_SetStartPosition(CJMP_ArkUI_SwiperIndicator* indicator, float value)
 {
     CHECK_NULL_VOID(indicator);
     indicator->dimLeft.isSet = 1;
     indicator->dimLeft.value = value;
 }
 
-float OH_ArkUI_SwiperIndicator_GetStartPosition(ArkUI_SwiperIndicator* indicator)
+float CJMP_ArkUI_SwiperIndicator_GetStartPosition(CJMP_ArkUI_SwiperIndicator* indicator)
 {
     CHECK_NULL_RETURN(indicator, 0.0f);
     return indicator->dimLeft.value;
 }
 
-void OH_ArkUI_SwiperIndicator_SetTopPosition(ArkUI_SwiperIndicator* indicator, float value)
+void CJMP_ArkUI_SwiperIndicator_SetTopPosition(CJMP_ArkUI_SwiperIndicator* indicator, float value)
 {
     CHECK_NULL_VOID(indicator);
     indicator->dimTop.isSet = 1;
     indicator->dimTop.value = value;
 }
 
-float OH_ArkUI_SwiperIndicator_GetTopPosition(ArkUI_SwiperIndicator* indicator)
+float CJMP_ArkUI_SwiperIndicator_GetTopPosition(CJMP_ArkUI_SwiperIndicator* indicator)
 {
     CHECK_NULL_RETURN(indicator, 0.0f);
     return indicator->dimTop.value;
 }
 
-void OH_ArkUI_SwiperIndicator_SetEndPosition(ArkUI_SwiperIndicator* indicator, float value)
+void CJMP_ArkUI_SwiperIndicator_SetEndPosition(CJMP_ArkUI_SwiperIndicator* indicator, float value)
 {
     CHECK_NULL_VOID(indicator);
     indicator->dimRight.isSet = 1;
     indicator->dimRight.value = value;
 }
 
-float OH_ArkUI_SwiperIndicator_GetEndPosition(ArkUI_SwiperIndicator* indicator)
+float CJMP_ArkUI_SwiperIndicator_GetEndPosition(CJMP_ArkUI_SwiperIndicator* indicator)
 {
     CHECK_NULL_RETURN(indicator, 0.0f);
     return indicator->dimRight.value;
 }
 
-void OH_ArkUI_SwiperIndicator_SetBottomPosition(ArkUI_SwiperIndicator* indicator, float value)
+void CJMP_ArkUI_SwiperIndicator_SetBottomPosition(CJMP_ArkUI_SwiperIndicator* indicator, float value)
 {
     CHECK_NULL_VOID(indicator);
     indicator->dimBottom.isSet = 1;
     indicator->dimBottom.value = value;
 }
 
-float OH_ArkUI_SwiperIndicator_GetBottomPosition(ArkUI_SwiperIndicator* indicator)
+float CJMP_ArkUI_SwiperIndicator_GetBottomPosition(CJMP_ArkUI_SwiperIndicator* indicator)
 {
     CHECK_NULL_RETURN(indicator, 0.0f);
     return indicator->dimBottom.value;
 }
 
-void OH_ArkUI_SwiperIndicator_SetItemWidth(ArkUI_SwiperIndicator* indicator, float value)
+void CJMP_ArkUI_SwiperIndicator_SetItemWidth(CJMP_ArkUI_SwiperIndicator* indicator, float value)
 {
     CHECK_NULL_VOID(indicator);
     indicator->itemWidth.isSet = 1;
     indicator->itemWidth.value = value;
 }
 
-float OH_ArkUI_SwiperIndicator_GetItemWidth(ArkUI_SwiperIndicator* indicator)
+float CJMP_ArkUI_SwiperIndicator_GetItemWidth(CJMP_ArkUI_SwiperIndicator* indicator)
 {
     CHECK_NULL_RETURN(indicator, 0.0f);
     return indicator->itemWidth.value;
 }
 
-void OH_ArkUI_SwiperIndicator_SetItemHeight(ArkUI_SwiperIndicator* indicator, float value)
+void CJMP_ArkUI_SwiperIndicator_SetItemHeight(CJMP_ArkUI_SwiperIndicator* indicator, float value)
 {
     CHECK_NULL_VOID(indicator);
     indicator->itemHeight.isSet = 1;
     indicator->itemHeight.value = value;
 }
 
-float OH_ArkUI_SwiperIndicator_GetItemHeight(ArkUI_SwiperIndicator* indicator)
+float CJMP_ArkUI_SwiperIndicator_GetItemHeight(CJMP_ArkUI_SwiperIndicator* indicator)
 {
     CHECK_NULL_RETURN(indicator, 0.0f);
     return indicator->itemHeight.value;
 }
 
-void OH_ArkUI_SwiperIndicator_SetSelectedItemWidth(ArkUI_SwiperIndicator* indicator, float value)
+void CJMP_ArkUI_SwiperIndicator_SetSelectedItemWidth(CJMP_ArkUI_SwiperIndicator* indicator, float value)
 {
     CHECK_NULL_VOID(indicator);
     indicator->selectedItemWidth.isSet = 1;
     indicator->selectedItemWidth.value = value;
 }
 
-float OH_ArkUI_SwiperIndicator_GetSelectedItemWidth(ArkUI_SwiperIndicator* indicator)
+float CJMP_ArkUI_SwiperIndicator_GetSelectedItemWidth(CJMP_ArkUI_SwiperIndicator* indicator)
 {
     CHECK_NULL_RETURN(indicator, 0.0f);
     return indicator->selectedItemWidth.value;
 }
 
-void OH_ArkUI_SwiperIndicator_SetSelectedItemHeight(ArkUI_SwiperIndicator* indicator, float value)
+void CJMP_ArkUI_SwiperIndicator_SetSelectedItemHeight(CJMP_ArkUI_SwiperIndicator* indicator, float value)
 {
     CHECK_NULL_VOID(indicator);
     indicator->selectedItemHeight.isSet = 1;
     indicator->selectedItemHeight.value = value;
 }
 
-float OH_ArkUI_SwiperIndicator_GetSelectedItemHeight(ArkUI_SwiperIndicator* indicator)
+float CJMP_ArkUI_SwiperIndicator_GetSelectedItemHeight(CJMP_ArkUI_SwiperIndicator* indicator)
 {
     CHECK_NULL_RETURN(indicator, 0.0f);
     return indicator->selectedItemHeight.value;
 }
 
-void OH_ArkUI_SwiperIndicator_SetMask(ArkUI_SwiperIndicator* indicator, int32_t mask)
+void CJMP_ArkUI_SwiperIndicator_SetMask(CJMP_ArkUI_SwiperIndicator* indicator, int32_t mask)
 {
     CHECK_NULL_VOID(indicator);
     indicator->maskValue.isSet = 1;
     indicator->maskValue.value = mask;
 }
 
-int32_t OH_ArkUI_SwiperIndicator_GetMask(ArkUI_SwiperIndicator* indicator)
+int32_t CJMP_ArkUI_SwiperIndicator_GetMask(CJMP_ArkUI_SwiperIndicator* indicator)
 {
     CHECK_NULL_RETURN(indicator, 0);
     return indicator->maskValue.value;
 }
 
-void OH_ArkUI_SwiperIndicator_SetColor(ArkUI_SwiperIndicator* indicator, uint32_t color)
+void CJMP_ArkUI_SwiperIndicator_SetColor(CJMP_ArkUI_SwiperIndicator* indicator, uint32_t color)
 {
     CHECK_NULL_VOID(indicator);
     indicator->colorValue.isSet = 1;
     indicator->colorValue.value = color;
 }
 
-uint32_t OH_ArkUI_SwiperIndicator_GetColor(ArkUI_SwiperIndicator* indicator)
+uint32_t CJMP_ArkUI_SwiperIndicator_GetColor(CJMP_ArkUI_SwiperIndicator* indicator)
 {
     CHECK_NULL_RETURN(indicator, 0);
     return indicator->colorValue.value;
 }
 
-void OH_ArkUI_SwiperIndicator_SetSelectedColor(ArkUI_SwiperIndicator* indicator, uint32_t selectedColor)
+void CJMP_ArkUI_SwiperIndicator_SetSelectedColor(CJMP_ArkUI_SwiperIndicator* indicator, uint32_t selectedColor)
 {
     CHECK_NULL_VOID(indicator);
     indicator->selectedColorValue.isSet = 1;
     indicator->selectedColorValue.value = selectedColor;
 }
 
-uint32_t OH_ArkUI_SwiperIndicator_GetSelectedColor(ArkUI_SwiperIndicator* indicator)
+uint32_t CJMP_ArkUI_SwiperIndicator_GetSelectedColor(CJMP_ArkUI_SwiperIndicator* indicator)
 {
     CHECK_NULL_RETURN(indicator, 0);
     return indicator->selectedColorValue.value;
 }
 
-int32_t OH_ArkUI_SwiperIndicator_SetMaxDisplayCount(ArkUI_SwiperIndicator* indicator, int32_t maxDisplayCount)
+int32_t CJMP_ArkUI_SwiperIndicator_SetMaxDisplayCount(CJMP_ArkUI_SwiperIndicator* indicator, int32_t maxDisplayCount)
 {
-    CHECK_NULL_RETURN(indicator, ARKUI_ERROR_CODE_PARAM_INVALID);
+    CHECK_NULL_RETURN(indicator, CJMP_ARKUI_ERROR_CODE_PARAM_INVALID);
     if (maxDisplayCount < MAX_DISPLAY_COUNT_MIN || maxDisplayCount > MAX_DISPLAY_COUNT_MAX) {
-        return ARKUI_ERROR_CODE_PARAM_INVALID;
+        return CJMP_ARKUI_ERROR_CODE_PARAM_INVALID;
     }
     indicator->maxDisplayCount.isSet = 1;
     indicator->maxDisplayCount.value = maxDisplayCount;
-    return ARKUI_ERROR_CODE_NO_ERROR;
+    return CJMP_ARKUI_ERROR_CODE_NO_ERROR;
 }
 
-int32_t OH_ArkUI_SwiperIndicator_GetMaxDisplayCount(ArkUI_SwiperIndicator* indicator)
+int32_t CJMP_ArkUI_SwiperIndicator_GetMaxDisplayCount(CJMP_ArkUI_SwiperIndicator* indicator)
 {
     CHECK_NULL_RETURN(indicator, 0);
     return indicator->maxDisplayCount.value;
 }
 
-ArkUI_StyledString* OH_ArkUI_StyledString_Create(
-    OH_Drawing_TypographyStyle* typoStyle, OH_Drawing_FontCollection* collection)
+CJMP_ArkUI_StyledString* CJMP_ArkUI_StyledString_Create(
+    CJMP_Drawing_TypographyStyle* typoStyle, CJMP_Drawing_FontCollection* collection)
 {
-    ArkUI_StyledString* storage = new ArkUI_StyledString;
-    storage->builder = OH_Drawing_CreateTypographyHandler(typoStyle, collection);
-    OH_Drawing_TypographyStyle* typographyStyle = OH_Drawing_CreateTypographyStyle();
+    CJMP_ArkUI_StyledString* storage = new CJMP_ArkUI_StyledString;
+    storage->builder = CJMP_Drawing_CreateTypographyHandler(typoStyle, collection);
+    CJMP_Drawing_TypographyStyle* typographyStyle = CJMP_Drawing_CreateTypographyStyle();
     storage->paragraphStyle = typographyStyle;
     return storage;
 }
 
-void OH_ArkUI_StyledString_Destroy(ArkUI_StyledString* storage)
+void CJMP_ArkUI_StyledString_Destroy(CJMP_ArkUI_StyledString* storage)
 {
-    OH_Drawing_DestroyTypographyHandler(reinterpret_cast<OH_Drawing_TypographyCreate*>(storage->builder));
+    CJMP_Drawing_DestroyTypographyHandler(reinterpret_cast<CJMP_Drawing_TypographyCreate*>(storage->builder));
     for (auto item : storage->items) {
         if (item->placeholder) {
-            delete reinterpret_cast<OH_Drawing_PlaceholderSpan*>(item->placeholder);
+            delete reinterpret_cast<CJMP_Drawing_PlaceholderSpan*>(item->placeholder);
             item->placeholder = nullptr;
         }
         delete item;
     }
     while (!storage->styles.empty()) {
-        auto style = reinterpret_cast<OH_Drawing_TextStyle*>(storage->styles.top());
-        OH_Drawing_DestroyTextStyle(style);
+        auto style = reinterpret_cast<CJMP_Drawing_TextStyle*>(storage->styles.top());
+        CJMP_Drawing_DestroyTextStyle(style);
         storage->styles.pop();
     }
     storage->styles = std::stack<void*>();
     storage->items.clear();
-    OH_Drawing_TypographyStyle* paragraphStyle = reinterpret_cast<OH_Drawing_TypographyStyle*>(storage->paragraphStyle);
-    OH_Drawing_DestroyTypographyStyle(paragraphStyle);
+    CJMP_Drawing_TypographyStyle* paragraphStyle = reinterpret_cast<CJMP_Drawing_TypographyStyle*>(storage->paragraphStyle);
+    CJMP_Drawing_DestroyTypographyStyle(paragraphStyle);
     delete storage;
 }
 
-void OH_ArkUI_StyledString_PushTextStyle(ArkUI_StyledString* storage, OH_Drawing_TextStyle* style)
+void CJMP_ArkUI_StyledString_PushTextStyle(CJMP_ArkUI_StyledString* storage, CJMP_Drawing_TextStyle* style)
 {
-    OH_Drawing_TypographyHandlerPushTextStyle(reinterpret_cast<OH_Drawing_TypographyCreate*>(storage->builder), style);
-    OH_Drawing_TextStyle* textStyle = OH_Drawing_CreateTextStyle();
+    CJMP_Drawing_TypographyHandlerPushTextStyle(reinterpret_cast<CJMP_Drawing_TypographyCreate*>(storage->builder), style);
+    CJMP_Drawing_TextStyle* textStyle = CJMP_Drawing_CreateTextStyle();
     // copy text style
     if (style) {
-        OH_Drawing_SetTextStyleColor(textStyle, OH_Drawing_TextStyleGetColor(style));
-        OH_Drawing_SetTextStyleFontSize(textStyle, OH_Drawing_TextStyleGetFontSize(style));
-        OH_Drawing_SetTextStyleFontWeight(textStyle, OH_Drawing_TextStyleGetFontWeight(style));
-        OH_Drawing_SetTextStyleBaseLine(textStyle, OH_Drawing_TextStyleGetBaseline(style));
-        OH_Drawing_SetTextStyleFontHeight(textStyle, OH_Drawing_TextStyleGetFontHeight(style));
-        OH_Drawing_SetTextStyleFontStyle(textStyle, OH_Drawing_TextStyleGetFontStyle(style));
+        CJMP_Drawing_SetTextStyleColor(textStyle, CJMP_Drawing_TextStyleGetColor(style));
+        CJMP_Drawing_SetTextStyleFontSize(textStyle, CJMP_Drawing_TextStyleGetFontSize(style));
+        CJMP_Drawing_SetTextStyleFontWeight(textStyle, CJMP_Drawing_TextStyleGetFontWeight(style));
+        CJMP_Drawing_SetTextStyleBaseLine(textStyle, CJMP_Drawing_TextStyleGetBaseline(style));
+        CJMP_Drawing_SetTextStyleFontHeight(textStyle, CJMP_Drawing_TextStyleGetFontHeight(style));
+        CJMP_Drawing_SetTextStyleFontStyle(textStyle, CJMP_Drawing_TextStyleGetFontStyle(style));
     }
     storage->styles.push(textStyle);
 }
 
-void OH_ArkUI_StyledString_AddText(ArkUI_StyledString* storage, const char* content)
+void CJMP_ArkUI_StyledString_AddText(CJMP_ArkUI_StyledString* storage, const char* content)
 {
-    OH_Drawing_TypographyHandlerAddText(reinterpret_cast<OH_Drawing_TypographyCreate*>(storage->builder), content);
+    CJMP_Drawing_TypographyHandlerAddText(reinterpret_cast<CJMP_Drawing_TypographyCreate*>(storage->builder), content);
 
-    ArkUI_SpanItem* spanItem = new ArkUI_SpanItem;
+    CJMP_ArkUI_SpanItem* spanItem = new CJMP_ArkUI_SpanItem;
     spanItem->content = content;
     if (storage->styles.empty()) {
         spanItem->textStyle = nullptr;
@@ -580,152 +580,152 @@ void OH_ArkUI_StyledString_AddText(ArkUI_StyledString* storage, const char* cont
     storage->items.emplace_back(spanItem);
 }
 
-void OH_ArkUI_StyledString_PopTextStyle(ArkUI_StyledString* storage)
+void CJMP_ArkUI_StyledString_PopTextStyle(CJMP_ArkUI_StyledString* storage)
 {
-    OH_Drawing_TypographyHandlerPopTextStyle(reinterpret_cast<OH_Drawing_TypographyCreate*>(storage->builder));
+    CJMP_Drawing_TypographyHandlerPopTextStyle(reinterpret_cast<CJMP_Drawing_TypographyCreate*>(storage->builder));
     if (storage->styles.empty()) {
         return;
     }
     storage->styles.pop();
 }
 
-OH_Drawing_Typography* OH_ArkUI_StyledString_CreateTypography(ArkUI_StyledString* storage)
+CJMP_Drawing_Typography* CJMP_ArkUI_StyledString_CreateTypography(CJMP_ArkUI_StyledString* storage)
 {
-    OH_Drawing_Typography* paragraph =
-        OH_Drawing_CreateTypography(reinterpret_cast<OH_Drawing_TypographyCreate*>(storage->builder));
+    CJMP_Drawing_Typography* paragraph =
+        CJMP_Drawing_CreateTypography(reinterpret_cast<CJMP_Drawing_TypographyCreate*>(storage->builder));
     storage->paragraph = paragraph;
-    return reinterpret_cast<OH_Drawing_Typography*>(paragraph);
+    return reinterpret_cast<CJMP_Drawing_Typography*>(paragraph);
 }
 
-void OH_ArkUI_StyledString_AddPlaceholder(ArkUI_StyledString* storage, OH_Drawing_PlaceholderSpan* placeholder)
+void CJMP_ArkUI_StyledString_AddPlaceholder(CJMP_ArkUI_StyledString* storage, CJMP_Drawing_PlaceholderSpan* placeholder)
 {
-    OH_Drawing_TypographyHandlerAddPlaceholder(
-        reinterpret_cast<OH_Drawing_TypographyCreate*>(storage->builder), placeholder);
-    ArkUI_SpanItem* spanItem = new ArkUI_SpanItem;
+    CJMP_Drawing_TypographyHandlerAddPlaceholder(
+        reinterpret_cast<CJMP_Drawing_TypographyCreate*>(storage->builder), placeholder);
+    CJMP_ArkUI_SpanItem* spanItem = new CJMP_ArkUI_SpanItem;
     if (placeholder) {
-        spanItem->placeholder = new OH_Drawing_PlaceholderSpan { placeholder->width, placeholder->height,
+        spanItem->placeholder = new CJMP_Drawing_PlaceholderSpan { placeholder->width, placeholder->height,
             placeholder->alignment, placeholder->baseline, placeholder->baselineOffset };
     } else {
-        spanItem->placeholder = new OH_Drawing_PlaceholderSpan();
+        spanItem->placeholder = new CJMP_Drawing_PlaceholderSpan();
     }
     storage->items.emplace_back(spanItem);
 }
 
-ArkUI_AccessibilityState* OH_ArkUI_AccessibilityState_Create()
+CJMP_ArkUI_AccessibilityState* CJMP_ArkUI_AccessibilityState_Create()
 {
-    ArkUI_AccessibilityState* state = new ArkUI_AccessibilityState;
-    state->isDisabled = ArkUI_OptionalInt { 0, 0 };
-    state->isSelected = ArkUI_OptionalInt { 0, 0 };
-    state->checkedType = ArkUI_OptionalInt { 0, 0 };
+    CJMP_ArkUI_AccessibilityState* state = new CJMP_ArkUI_AccessibilityState;
+    state->isDisabled = CJMP_ArkUI_OptionalInt { 0, 0 };
+    state->isSelected = CJMP_ArkUI_OptionalInt { 0, 0 };
+    state->checkedType = CJMP_ArkUI_OptionalInt { 0, 0 };
     return state;
 }
 
-void OH_ArkUI_AccessibilityState_Dispose(ArkUI_AccessibilityState* state)
+void CJMP_ArkUI_AccessibilityState_Dispose(CJMP_ArkUI_AccessibilityState* state)
 {
     delete state;
 }
 
-void OH_ArkUI_AccessibilityState_SetDisabled(ArkUI_AccessibilityState* state, int32_t isDisabled)
+void CJMP_ArkUI_AccessibilityState_SetDisabled(CJMP_ArkUI_AccessibilityState* state, int32_t isDisabled)
 {
     CHECK_NULL_VOID(state);
     state->isDisabled.isSet = 1;
     state->isDisabled.value = isDisabled;
 }
 
-int32_t OH_ArkUI_AccessibilityState_IsDisabled(ArkUI_AccessibilityState* state)
+int32_t CJMP_ArkUI_AccessibilityState_IsDisabled(CJMP_ArkUI_AccessibilityState* state)
 {
     CHECK_NULL_RETURN(state, 0);
     return state->isDisabled.value;
 }
 
-void OH_ArkUI_AccessibilityState_SetSelected(ArkUI_AccessibilityState* state, int32_t isSelected)
+void CJMP_ArkUI_AccessibilityState_SetSelected(CJMP_ArkUI_AccessibilityState* state, int32_t isSelected)
 {
     CHECK_NULL_VOID(state);
     state->isSelected.isSet = 1;
     state->isSelected.value = isSelected;
 }
 
-int32_t OH_ArkUI_AccessibilityState_IsSelected(ArkUI_AccessibilityState* state)
+int32_t CJMP_ArkUI_AccessibilityState_IsSelected(CJMP_ArkUI_AccessibilityState* state)
 {
     CHECK_NULL_RETURN(state, 0);
     return state->isSelected.value;
 }
 
-void OH_ArkUI_AccessibilityState_SetCheckedState(ArkUI_AccessibilityState* state, int32_t checkedState)
+void CJMP_ArkUI_AccessibilityState_SetCheckedState(CJMP_ArkUI_AccessibilityState* state, int32_t checkedState)
 {
     CHECK_NULL_VOID(state);
     state->checkedType.isSet = 1;
     state->checkedType.value = checkedState;
 }
 
-int32_t OH_ArkUI_AccessibilityState_GetCheckedState(ArkUI_AccessibilityState* state)
+int32_t CJMP_ArkUI_AccessibilityState_GetCheckedState(CJMP_ArkUI_AccessibilityState* state)
 {
     CHECK_NULL_RETURN(state, 0);
     return state->checkedType.value;
 }
 
-ArkUI_AccessibilityValue* OH_ArkUI_AccessibilityValue_Create()
+CJMP_ArkUI_AccessibilityValue* CJMP_ArkUI_AccessibilityValue_Create()
 {
-    ArkUI_AccessibilityValue* value = new ArkUI_AccessibilityValue;
-    value->min = ArkUI_OptionalInt { 0, -1 };
-    value->max = ArkUI_OptionalInt { 0, -1 };
-    value->current = ArkUI_OptionalInt { 0, -1 };
-    value->text = ArkUI_OptionalCharPtr { 0, "" };
+    CJMP_ArkUI_AccessibilityValue* value = new CJMP_ArkUI_AccessibilityValue;
+    value->min = CJMP_ArkUI_OptionalInt { 0, -1 };
+    value->max = CJMP_ArkUI_OptionalInt { 0, -1 };
+    value->current = CJMP_ArkUI_OptionalInt { 0, -1 };
+    value->text = CJMP_ArkUI_OptionalCharPtr { 0, "" };
     return value;
 }
 
-void OH_ArkUI_AccessibilityValue_Dispose(ArkUI_AccessibilityValue* value)
+void CJMP_ArkUI_AccessibilityValue_Dispose(CJMP_ArkUI_AccessibilityValue* value)
 {
     delete value;
 }
 
-void OH_ArkUI_AccessibilityValue_SetMin(ArkUI_AccessibilityValue* value, int32_t min)
+void CJMP_ArkUI_AccessibilityValue_SetMin(CJMP_ArkUI_AccessibilityValue* value, int32_t min)
 {
     CHECK_NULL_VOID(value);
     value->min.isSet = 1;
     value->min.value = min;
 }
 
-int32_t OH_ArkUI_AccessibilityValue_GetMin(ArkUI_AccessibilityValue* value)
+int32_t CJMP_ArkUI_AccessibilityValue_GetMin(CJMP_ArkUI_AccessibilityValue* value)
 {
     CHECK_NULL_RETURN(value, -1);
     return value->min.value;
 }
 
-void OH_ArkUI_AccessibilityValue_SetMax(ArkUI_AccessibilityValue* value, int32_t max)
+void CJMP_ArkUI_AccessibilityValue_SetMax(CJMP_ArkUI_AccessibilityValue* value, int32_t max)
 {
     CHECK_NULL_VOID(value);
     value->max.isSet = 1;
     value->max.value = max;
 }
 
-int32_t OH_ArkUI_AccessibilityValue_GetMax(ArkUI_AccessibilityValue* value)
+int32_t CJMP_ArkUI_AccessibilityValue_GetMax(CJMP_ArkUI_AccessibilityValue* value)
 {
     CHECK_NULL_RETURN(value, -1);
     return value->max.value;
 }
 
-void OH_ArkUI_AccessibilityValue_SetCurrent(ArkUI_AccessibilityValue* value, int32_t current)
+void CJMP_ArkUI_AccessibilityValue_SetCurrent(CJMP_ArkUI_AccessibilityValue* value, int32_t current)
 {
     CHECK_NULL_VOID(value);
     value->current.isSet = 1;
     value->current.value = current;
 }
 
-int32_t OH_ArkUI_AccessibilityValue_GetCurrent(ArkUI_AccessibilityValue* value)
+int32_t CJMP_ArkUI_AccessibilityValue_GetCurrent(CJMP_ArkUI_AccessibilityValue* value)
 {
     CHECK_NULL_RETURN(value, -1);
     return value->current.value;
 }
 
-void OH_ArkUI_AccessibilityValue_SetText(ArkUI_AccessibilityValue* value, const char* text)
+void CJMP_ArkUI_AccessibilityValue_SetText(CJMP_ArkUI_AccessibilityValue* value, const char* text)
 {
     CHECK_NULL_VOID(value);
     value->text.isSet = 1;
     value->text.value = text;
 }
 
-const char* OH_ArkUI_AccessibilityValue_GetText(ArkUI_AccessibilityValue* value)
+const char* CJMP_ArkUI_AccessibilityValue_GetText(CJMP_ArkUI_AccessibilityValue* value)
 {
     CHECK_NULL_RETURN(value, "");
     return value->text.value;

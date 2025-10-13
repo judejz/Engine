@@ -29,7 +29,7 @@ constexpr int CALL_ARG_2 = 2;
 constexpr int32_t DEFAULT_GROUP_DIVIDER_VALUES_COUNT = 3;
 
 void ListItemGroupSetDivider(
-    ArkUINodeHandle node, ArkUI_Uint32 color, const ArkUI_Float32* values, const ArkUI_Int32* units, ArkUI_Int32 length)
+    CJMP_ArkUINodeHandle node, ArkUI_Uint32 color, const ArkUI_Float32* values, const CJMP_ArkUI_Int32* units, CJMP_ArkUI_Int32 length)
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_VOID(frameNode);
@@ -47,7 +47,7 @@ void ListItemGroupSetDivider(
     ListItemGroupModelNG::SetDivider(frameNode, divider);
 }
 
-void ListItemGroupResetDivider(ArkUINodeHandle node)
+void ListItemGroupResetDivider(CJMP_ArkUINodeHandle node)
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_VOID(frameNode);
@@ -55,7 +55,7 @@ void ListItemGroupResetDivider(ArkUINodeHandle node)
     ListItemGroupModelNG::SetDivider(frameNode, divider);
 }
 
-void ListItemGroupSetHeader(ArkUINodeHandle node, ArkUINodeHandle header)
+void ListItemGroupSetHeader(CJMP_ArkUINodeHandle node, CJMP_ArkUINodeHandle header)
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_VOID(frameNode);
@@ -64,7 +64,7 @@ void ListItemGroupSetHeader(ArkUINodeHandle node, ArkUINodeHandle header)
     ListItemGroupModelNG::SetHeader(frameNode, headerNode);
 }
 
-void ListItemGroupSetFooter(ArkUINodeHandle node, ArkUINodeHandle footer)
+void ListItemGroupSetFooter(CJMP_ArkUINodeHandle node, CJMP_ArkUINodeHandle footer)
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_VOID(frameNode);
@@ -73,7 +73,7 @@ void ListItemGroupSetFooter(ArkUINodeHandle node, ArkUINodeHandle footer)
     ListItemGroupModelNG::SetFooter(frameNode, footerNode);
 }
 
-void SetListItemGroupChildrenMainSize(ArkUINodeHandle node, ArkUIListChildrenMainSize option, int32_t unit)
+void SetListItemGroupChildrenMainSize(CJMP_ArkUINodeHandle node, ArkUIListChildrenMainSize option, int32_t unit)
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_VOID(frameNode);
@@ -90,14 +90,14 @@ void SetListItemGroupChildrenMainSize(ArkUINodeHandle node, ArkUIListChildrenMai
     ListItemGroupModelNG::SetListChildrenMainSize(frameNode, option->defaultMainSize, option->mainSize);
 }
 
-void ResetListItemGroupChildrenMainSize(ArkUINodeHandle node)
+void ResetListItemGroupChildrenMainSize(CJMP_ArkUINodeHandle node)
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_VOID(frameNode);
     ListItemGroupModelNG::ResetListChildrenMainSize(frameNode);
 }
 
-void GetlistDivider(ArkUINodeHandle node, ArkUIdividerOptions* option, ArkUI_Int32 unit)
+void GetlistDivider(CJMP_ArkUINodeHandle node, ArkUIdividerOptions* option, CJMP_ArkUI_Int32 unit)
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_VOID(frameNode);
@@ -108,28 +108,28 @@ void GetlistDivider(ArkUINodeHandle node, ArkUIdividerOptions* option, ArkUI_Int
     option->endMargin = divider.endMargin.GetNativeValue(static_cast<DimensionUnit>(unit));
 }
 
-void SetListItemGroupSpace(ArkUINodeHandle node, ArkUI_Float64 space)
+void SetListItemGroupSpace(CJMP_ArkUINodeHandle node, ArkUI_Float64 space)
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_VOID(frameNode);
     ListItemGroupModelNG::SetSpace(frameNode, Dimension(space, DimensionUnit::VP));
 }
 
-void ResetListItemGroupSpace(ArkUINodeHandle node)
+void ResetListItemGroupSpace(CJMP_ArkUINodeHandle node)
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_VOID(frameNode);
     ListItemGroupModelNG::SetSpace(frameNode, Dimension(0.0, DimensionUnit::VP));
 }
 
-void SetListItemGroupStyle(ArkUINodeHandle node, ArkUI_Uint32 style)
+void SetListItemGroupStyle(CJMP_ArkUINodeHandle node, ArkUI_Uint32 style)
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_VOID(frameNode);
     ListItemGroupModelNG::SetStyle(frameNode, static_cast<V2::ListItemGroupStyle>(style));
 }
 
-void ResetListItemGroupStyle(ArkUINodeHandle node)
+void ResetListItemGroupStyle(CJMP_ArkUINodeHandle node)
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_VOID(frameNode);

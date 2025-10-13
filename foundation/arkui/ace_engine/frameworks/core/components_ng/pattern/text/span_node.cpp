@@ -665,7 +665,7 @@ RefPtr<SpanItem> SpanItem::GetSameStyleSpanItem() const
     return sameSpan;
 }
 
-#define WRITE_TEXT_STYLE_TLV(group, name, tag, type)                 \
+#define WRITE_CJMP_TEXT_STYLE_TLV(group, name, tag, type)                 \
     do {                                                             \
         if ((group)->Has##name()) {                                  \
             TLVUtil::WriteUint8(buff, (tag));                        \
@@ -673,7 +673,7 @@ RefPtr<SpanItem> SpanItem::GetSameStyleSpanItem() const
         }                                                            \
     } while (false)
 
-#define READ_TEXT_STYLE_TLV(group, func, tag, type)               \
+#define READ_CJMP_TEXT_STYLE_TLV(group, func, tag, type)               \
     case tag: {                                                   \
         sameSpan->group->func(TLVUtil::Read##type(buff, cursor)); \
         break;                                                    \
@@ -686,37 +686,37 @@ bool SpanItem::EncodeTlv(std::vector<uint8_t>& buff)
     TLVUtil::WriteInt32(buff, interval.second);
     TLVUtil::WriteString(buff, content);
     // encode fontStyle
-    WRITE_TEXT_STYLE_TLV(fontStyle, FontSize, TLV_SPAN_FONT_STYLE_FONTSIZE, Dimension);
-    WRITE_TEXT_STYLE_TLV(fontStyle, TextColor, TLV_SPAN_FONT_STYLE_TEXTCOLOR, Color);
-    WRITE_TEXT_STYLE_TLV(fontStyle, TextShadow, TLV_SPAN_FONT_STYLE_TEXTSHADOW, TextShadows);
-    WRITE_TEXT_STYLE_TLV(fontStyle, ItalicFontStyle, TLV_SPAN_FONT_STYLE_ITALICFONTSTYLE, FontStyle);
-    WRITE_TEXT_STYLE_TLV(fontStyle, FontWeight, TLV_SPAN_FONT_STYLE_FONTWEIGHT, FontWeight);
-    WRITE_TEXT_STYLE_TLV(fontStyle, FontFamily, TLV_SPAN_FONT_STYLE_FONTFAMILY, FontFamily);
-    WRITE_TEXT_STYLE_TLV(fontStyle, FontFeature, TLV_SPAN_FONT_STYLE_FONTFEATURE, FontFeature);
-    WRITE_TEXT_STYLE_TLV(fontStyle, TextDecoration, TLV_SPAN_FONT_STYLE_TEXTDECORATION, TextDecoration);
-    WRITE_TEXT_STYLE_TLV(fontStyle, TextDecorationColor, TLV_SPAN_FONT_STYLE_TEXTDECORATIONCOLOR, Color);
-    WRITE_TEXT_STYLE_TLV(fontStyle, TextDecorationStyle, TLV_SPAN_FONT_STYLE_TEXTDECORATIONSTYLE, TextDecorationStyle);
-    WRITE_TEXT_STYLE_TLV(fontStyle, TextCase, TLV_SPAN_FONT_STYLE_TEXTCASE, TextCase);
-    WRITE_TEXT_STYLE_TLV(fontStyle, AdaptMinFontSize, TLV_SPAN_FONT_STYLE_ADPATMINFONTSIZE, Dimension);
-    WRITE_TEXT_STYLE_TLV(fontStyle, AdaptMaxFontSize, TLV_SPAN_FONT_STYLE_ADPATMAXFONTSIZE, Dimension);
-    WRITE_TEXT_STYLE_TLV(fontStyle, LetterSpacing, TLV_SPAN_FONT_STYLE_LETTERSPACING, Dimension);
+    WRITE_CJMP_TEXT_STYLE_TLV(fontStyle, FontSize, TLV_SPAN_CJMP_FONT_STYLE_FONTSIZE, Dimension);
+    WRITE_CJMP_TEXT_STYLE_TLV(fontStyle, TextColor, TLV_SPAN_CJMP_FONT_STYLE_TEXTCOLOR, Color);
+    WRITE_CJMP_TEXT_STYLE_TLV(fontStyle, TextShadow, TLV_SPAN_CJMP_FONT_STYLE_TEXTSHADOW, TextShadows);
+    WRITE_CJMP_TEXT_STYLE_TLV(fontStyle, ItalicFontStyle, TLV_SPAN_CJMP_FONT_STYLE_ITALICFONTSTYLE, FontStyle);
+    WRITE_CJMP_TEXT_STYLE_TLV(fontStyle, FontWeight, TLV_SPAN_CJMP_FONT_STYLE_FONTWEIGHT, FontWeight);
+    WRITE_CJMP_TEXT_STYLE_TLV(fontStyle, FontFamily, TLV_SPAN_CJMP_FONT_STYLE_FONTFAMILY, FontFamily);
+    WRITE_CJMP_TEXT_STYLE_TLV(fontStyle, FontFeature, TLV_SPAN_CJMP_FONT_STYLE_FONTFEATURE, FontFeature);
+    WRITE_CJMP_TEXT_STYLE_TLV(fontStyle, TextDecoration, TLV_SPAN_CJMP_FONT_STYLE_TEXTDECORATION, TextDecoration);
+    WRITE_CJMP_TEXT_STYLE_TLV(fontStyle, TextDecorationColor, TLV_SPAN_CJMP_FONT_STYLE_TEXTDECORATIONCOLOR, Color);
+    WRITE_CJMP_TEXT_STYLE_TLV(fontStyle, TextDecorationStyle, TLV_SPAN_CJMP_FONT_STYLE_TEXTDECORATIONSTYLE, TextDecorationStyle);
+    WRITE_CJMP_TEXT_STYLE_TLV(fontStyle, TextCase, TLV_SPAN_CJMP_FONT_STYLE_TEXTCASE, TextCase);
+    WRITE_CJMP_TEXT_STYLE_TLV(fontStyle, AdaptMinFontSize, TLV_SPAN_CJMP_FONT_STYLE_ADPATMINFONTSIZE, Dimension);
+    WRITE_CJMP_TEXT_STYLE_TLV(fontStyle, AdaptMaxFontSize, TLV_SPAN_CJMP_FONT_STYLE_ADPATMAXFONTSIZE, Dimension);
+    WRITE_CJMP_TEXT_STYLE_TLV(fontStyle, LetterSpacing, TLV_SPAN_CJMP_FONT_STYLE_LETTERSPACING, Dimension);
 
-    WRITE_TEXT_STYLE_TLV(textLineStyle, LineHeight, TLV_SPAN_TEXT_LINE_STYLE_LINEHEIGHT, Dimension);
-    WRITE_TEXT_STYLE_TLV(textLineStyle, LineSpacing, TLV_SPAN_TEXT_LINE_STYLE_LINESPACING, Dimension);
-    WRITE_TEXT_STYLE_TLV(textLineStyle, TextBaseline, TLV_SPAN_TEXT_LINE_STYLE_TEXTBASELINE, TextBaseline);
-    WRITE_TEXT_STYLE_TLV(textLineStyle, BaselineOffset, TLV_SPAN_TEXT_LINE_STYLE_BASELINEOFFSET, Dimension);
-    WRITE_TEXT_STYLE_TLV(textLineStyle, TextOverflow, TLV_SPAN_TEXT_LINE_STYLE_TEXTOVERFLOW, TextOverflow);
-    WRITE_TEXT_STYLE_TLV(textLineStyle, TextAlign, TLV_SPAN_TEXT_LINE_STYLE_TEXTALIGN, TextAlign);
-    WRITE_TEXT_STYLE_TLV(textLineStyle, MaxLength, TLV_SPAN_TEXT_LINE_STYLE_MAXLENGTH, Int32);
-    WRITE_TEXT_STYLE_TLV(textLineStyle, MaxLines, TLV_SPAN_TEXT_LINE_STYLE_MAXLINES, Int32);
-    WRITE_TEXT_STYLE_TLV(
+    WRITE_CJMP_TEXT_STYLE_TLV(textLineStyle, LineHeight, TLV_SPAN_TEXT_LINE_STYLE_LINEHEIGHT, Dimension);
+    WRITE_CJMP_TEXT_STYLE_TLV(textLineStyle, LineSpacing, TLV_SPAN_TEXT_LINE_STYLE_LINESPACING, Dimension);
+    WRITE_CJMP_TEXT_STYLE_TLV(textLineStyle, TextBaseline, TLV_SPAN_TEXT_LINE_STYLE_TEXTBASELINE, TextBaseline);
+    WRITE_CJMP_TEXT_STYLE_TLV(textLineStyle, BaselineOffset, TLV_SPAN_TEXT_LINE_STYLE_BASELINEOFFSET, Dimension);
+    WRITE_CJMP_TEXT_STYLE_TLV(textLineStyle, TextOverflow, TLV_SPAN_TEXT_LINE_STYLE_TEXTOVERFLOW, TextOverflow);
+    WRITE_CJMP_TEXT_STYLE_TLV(textLineStyle, TextAlign, TLV_SPAN_TEXT_LINE_STYLE_TEXTALIGN, TextAlign);
+    WRITE_CJMP_TEXT_STYLE_TLV(textLineStyle, MaxLength, TLV_SPAN_TEXT_LINE_STYLE_MAXLENGTH, Int32);
+    WRITE_CJMP_TEXT_STYLE_TLV(textLineStyle, MaxLines, TLV_SPAN_TEXT_LINE_STYLE_MAXLINES, Int32);
+    WRITE_CJMP_TEXT_STYLE_TLV(
         textLineStyle, HeightAdaptivePolicy, TLV_SPAN_TEXT_LINE_STYLE_HEIGHTADAPTIVEPOLICY, TextHeightAdaptivePolicy);
-    WRITE_TEXT_STYLE_TLV(textLineStyle, TextIndent, TLV_SPAN_TEXT_LINE_STYLE_TEXTINDENT, Dimension);
-    WRITE_TEXT_STYLE_TLV(textLineStyle, LeadingMargin, TLV_SPAN_TEXT_LINE_STYLE_LEADINGMARGIN, LeadingMargin);
-    WRITE_TEXT_STYLE_TLV(textLineStyle, WordBreak, TLV_SPAN_TEXT_LINE_STYLE_WORDBREAK, WordBreak);
-    WRITE_TEXT_STYLE_TLV(
+    WRITE_CJMP_TEXT_STYLE_TLV(textLineStyle, TextIndent, TLV_SPAN_TEXT_LINE_STYLE_TEXTINDENT, Dimension);
+    WRITE_CJMP_TEXT_STYLE_TLV(textLineStyle, LeadingMargin, TLV_SPAN_TEXT_LINE_STYLE_LEADINGMARGIN, LeadingMargin);
+    WRITE_CJMP_TEXT_STYLE_TLV(textLineStyle, WordBreak, TLV_SPAN_TEXT_LINE_STYLE_WORDBREAK, WordBreak);
+    WRITE_CJMP_TEXT_STYLE_TLV(
         textLineStyle, LineBreakStrategy, TLV_SPAN_TEXT_LINE_STYLE_LINEBREAKSTRATEGY, LineBreakStrategy);
-    WRITE_TEXT_STYLE_TLV(textLineStyle, EllipsisMode, TLV_SPAN_TEXT_LINE_STYLE_ELLIPSISMODE, EllipsisMode);
+    WRITE_CJMP_TEXT_STYLE_TLV(textLineStyle, EllipsisMode, TLV_SPAN_TEXT_LINE_STYLE_ELLIPSISMODE, EllipsisMode);
     if (backgroundStyle.has_value()) {
         if (backgroundStyle->backgroundColor.has_value()) {
             TLVUtil::WriteUint8(buff, TLV_SPAN_BACKGROUND_BACKGROUNDCOLOR);
@@ -748,40 +748,40 @@ RefPtr<SpanItem> SpanItem::DecodeTlv(std::vector<uint8_t>& buff, int32_t& cursor
     for (uint8_t tag = TLVUtil::ReadUint8(buff, cursor); tag != TLV_SPANITEM_END_TAG;
          tag = TLVUtil::ReadUint8(buff, cursor)) {
         switch (tag) {
-            READ_TEXT_STYLE_TLV(fontStyle, UpdateFontSize, TLV_SPAN_FONT_STYLE_FONTSIZE, Dimension);
-            READ_TEXT_STYLE_TLV(fontStyle, UpdateTextColor, TLV_SPAN_FONT_STYLE_TEXTCOLOR, Color);
-            READ_TEXT_STYLE_TLV(fontStyle, UpdateTextShadow, TLV_SPAN_FONT_STYLE_TEXTSHADOW, TextShadows);
-            READ_TEXT_STYLE_TLV(fontStyle, UpdateItalicFontStyle, TLV_SPAN_FONT_STYLE_ITALICFONTSTYLE, FontStyle);
-            READ_TEXT_STYLE_TLV(fontStyle, UpdateFontWeight, TLV_SPAN_FONT_STYLE_FONTWEIGHT, FontWeight);
-            READ_TEXT_STYLE_TLV(fontStyle, UpdateFontFamily, TLV_SPAN_FONT_STYLE_FONTFAMILY, FontFamily);
-            READ_TEXT_STYLE_TLV(fontStyle, UpdateFontFeature, TLV_SPAN_FONT_STYLE_FONTFEATURE, FontFeature);
-            READ_TEXT_STYLE_TLV(fontStyle, UpdateTextDecoration, TLV_SPAN_FONT_STYLE_TEXTDECORATION, TextDecoration);
-            READ_TEXT_STYLE_TLV(fontStyle, UpdateTextDecorationColor, TLV_SPAN_FONT_STYLE_TEXTDECORATIONCOLOR, Color);
-            READ_TEXT_STYLE_TLV(
-                fontStyle, UpdateTextDecorationStyle, TLV_SPAN_FONT_STYLE_TEXTDECORATIONSTYLE, TextDecorationStyle);
-            READ_TEXT_STYLE_TLV(fontStyle, UpdateTextCase, TLV_SPAN_FONT_STYLE_TEXTCASE, TextCase);
-            READ_TEXT_STYLE_TLV(fontStyle, UpdateAdaptMinFontSize, TLV_SPAN_FONT_STYLE_ADPATMINFONTSIZE, Dimension);
-            READ_TEXT_STYLE_TLV(fontStyle, UpdateAdaptMaxFontSize, TLV_SPAN_FONT_STYLE_ADPATMAXFONTSIZE, Dimension);
-            READ_TEXT_STYLE_TLV(fontStyle, UpdateLetterSpacing, TLV_SPAN_FONT_STYLE_LETTERSPACING, Dimension);
+            READ_CJMP_TEXT_STYLE_TLV(fontStyle, UpdateFontSize, TLV_SPAN_CJMP_FONT_STYLE_FONTSIZE, Dimension);
+            READ_CJMP_TEXT_STYLE_TLV(fontStyle, UpdateTextColor, TLV_SPAN_CJMP_FONT_STYLE_TEXTCOLOR, Color);
+            READ_CJMP_TEXT_STYLE_TLV(fontStyle, UpdateTextShadow, TLV_SPAN_CJMP_FONT_STYLE_TEXTSHADOW, TextShadows);
+            READ_CJMP_TEXT_STYLE_TLV(fontStyle, UpdateItalicFontStyle, TLV_SPAN_CJMP_FONT_STYLE_ITALICFONTSTYLE, FontStyle);
+            READ_CJMP_TEXT_STYLE_TLV(fontStyle, UpdateFontWeight, TLV_SPAN_CJMP_FONT_STYLE_FONTWEIGHT, FontWeight);
+            READ_CJMP_TEXT_STYLE_TLV(fontStyle, UpdateFontFamily, TLV_SPAN_CJMP_FONT_STYLE_FONTFAMILY, FontFamily);
+            READ_CJMP_TEXT_STYLE_TLV(fontStyle, UpdateFontFeature, TLV_SPAN_CJMP_FONT_STYLE_FONTFEATURE, FontFeature);
+            READ_CJMP_TEXT_STYLE_TLV(fontStyle, UpdateTextDecoration, TLV_SPAN_CJMP_FONT_STYLE_TEXTDECORATION, TextDecoration);
+            READ_CJMP_TEXT_STYLE_TLV(fontStyle, UpdateTextDecorationColor, TLV_SPAN_CJMP_FONT_STYLE_TEXTDECORATIONCOLOR, Color);
+            READ_CJMP_TEXT_STYLE_TLV(
+                fontStyle, UpdateTextDecorationStyle, TLV_SPAN_CJMP_FONT_STYLE_TEXTDECORATIONSTYLE, TextDecorationStyle);
+            READ_CJMP_TEXT_STYLE_TLV(fontStyle, UpdateTextCase, TLV_SPAN_CJMP_FONT_STYLE_TEXTCASE, TextCase);
+            READ_CJMP_TEXT_STYLE_TLV(fontStyle, UpdateAdaptMinFontSize, TLV_SPAN_CJMP_FONT_STYLE_ADPATMINFONTSIZE, Dimension);
+            READ_CJMP_TEXT_STYLE_TLV(fontStyle, UpdateAdaptMaxFontSize, TLV_SPAN_CJMP_FONT_STYLE_ADPATMAXFONTSIZE, Dimension);
+            READ_CJMP_TEXT_STYLE_TLV(fontStyle, UpdateLetterSpacing, TLV_SPAN_CJMP_FONT_STYLE_LETTERSPACING, Dimension);
 
-            READ_TEXT_STYLE_TLV(textLineStyle, UpdateLineHeight, TLV_SPAN_TEXT_LINE_STYLE_LINEHEIGHT, Dimension);
-            READ_TEXT_STYLE_TLV(textLineStyle, UpdateLineSpacing, TLV_SPAN_TEXT_LINE_STYLE_LINESPACING, Dimension);
-            READ_TEXT_STYLE_TLV(textLineStyle, UpdateTextBaseline, TLV_SPAN_TEXT_LINE_STYLE_TEXTBASELINE, TextBaseline);
-            READ_TEXT_STYLE_TLV(
+            READ_CJMP_TEXT_STYLE_TLV(textLineStyle, UpdateLineHeight, TLV_SPAN_TEXT_LINE_STYLE_LINEHEIGHT, Dimension);
+            READ_CJMP_TEXT_STYLE_TLV(textLineStyle, UpdateLineSpacing, TLV_SPAN_TEXT_LINE_STYLE_LINESPACING, Dimension);
+            READ_CJMP_TEXT_STYLE_TLV(textLineStyle, UpdateTextBaseline, TLV_SPAN_TEXT_LINE_STYLE_TEXTBASELINE, TextBaseline);
+            READ_CJMP_TEXT_STYLE_TLV(
                 textLineStyle, UpdateBaselineOffset, TLV_SPAN_TEXT_LINE_STYLE_BASELINEOFFSET, Dimension);
-            READ_TEXT_STYLE_TLV(textLineStyle, UpdateTextOverflow, TLV_SPAN_TEXT_LINE_STYLE_TEXTOVERFLOW, TextOverflow);
-            READ_TEXT_STYLE_TLV(textLineStyle, UpdateTextAlign, TLV_SPAN_TEXT_LINE_STYLE_TEXTALIGN, TextAlign);
-            READ_TEXT_STYLE_TLV(textLineStyle, UpdateMaxLength, TLV_SPAN_TEXT_LINE_STYLE_MAXLENGTH, Int32);
-            READ_TEXT_STYLE_TLV(textLineStyle, UpdateMaxLines, TLV_SPAN_TEXT_LINE_STYLE_MAXLINES, Int32);
-            READ_TEXT_STYLE_TLV(textLineStyle, UpdateHeightAdaptivePolicy,
+            READ_CJMP_TEXT_STYLE_TLV(textLineStyle, UpdateTextOverflow, TLV_SPAN_TEXT_LINE_STYLE_TEXTOVERFLOW, TextOverflow);
+            READ_CJMP_TEXT_STYLE_TLV(textLineStyle, UpdateTextAlign, TLV_SPAN_TEXT_LINE_STYLE_TEXTALIGN, TextAlign);
+            READ_CJMP_TEXT_STYLE_TLV(textLineStyle, UpdateMaxLength, TLV_SPAN_TEXT_LINE_STYLE_MAXLENGTH, Int32);
+            READ_CJMP_TEXT_STYLE_TLV(textLineStyle, UpdateMaxLines, TLV_SPAN_TEXT_LINE_STYLE_MAXLINES, Int32);
+            READ_CJMP_TEXT_STYLE_TLV(textLineStyle, UpdateHeightAdaptivePolicy,
                 TLV_SPAN_TEXT_LINE_STYLE_HEIGHTADAPTIVEPOLICY, TextHeightAdaptivePolicy);
-            READ_TEXT_STYLE_TLV(textLineStyle, UpdateTextIndent, TLV_SPAN_TEXT_LINE_STYLE_TEXTINDENT, Dimension);
-            READ_TEXT_STYLE_TLV(
+            READ_CJMP_TEXT_STYLE_TLV(textLineStyle, UpdateTextIndent, TLV_SPAN_TEXT_LINE_STYLE_TEXTINDENT, Dimension);
+            READ_CJMP_TEXT_STYLE_TLV(
                 textLineStyle, UpdateLeadingMargin, TLV_SPAN_TEXT_LINE_STYLE_LEADINGMARGIN, LeadingMargin);
-            READ_TEXT_STYLE_TLV(textLineStyle, UpdateWordBreak, TLV_SPAN_TEXT_LINE_STYLE_WORDBREAK, WordBreak);
-            READ_TEXT_STYLE_TLV(
+            READ_CJMP_TEXT_STYLE_TLV(textLineStyle, UpdateWordBreak, TLV_SPAN_TEXT_LINE_STYLE_WORDBREAK, WordBreak);
+            READ_CJMP_TEXT_STYLE_TLV(
                 textLineStyle, UpdateLineBreakStrategy, TLV_SPAN_TEXT_LINE_STYLE_LINEBREAKSTRATEGY, LineBreakStrategy);
-            READ_TEXT_STYLE_TLV(textLineStyle, UpdateEllipsisMode, TLV_SPAN_TEXT_LINE_STYLE_ELLIPSISMODE, EllipsisMode);
+            READ_CJMP_TEXT_STYLE_TLV(textLineStyle, UpdateEllipsisMode, TLV_SPAN_TEXT_LINE_STYLE_ELLIPSISMODE, EllipsisMode);
 
             case TLV_SPAN_BACKGROUND_BACKGROUNDCOLOR: {
                 sameSpan->backgroundStyle->backgroundColor = TLVUtil::ReadColor(buff, cursor);

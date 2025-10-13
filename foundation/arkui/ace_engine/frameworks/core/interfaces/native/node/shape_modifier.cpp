@@ -21,7 +21,7 @@
 #include "core/pipeline/base/element_register.h"
 
 namespace OHOS::Ace::NG {
-void SetShapeViewPort(ArkUINodeHandle node, const ArkUI_Float32* dimValues, const ArkUI_Int32* dimUnits)
+void SetShapeViewPort(CJMP_ArkUINodeHandle node, const ArkUI_Float32* dimValues, const CJMP_ArkUI_Int32* dimUnits)
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_VOID(frameNode);
@@ -32,7 +32,7 @@ void SetShapeViewPort(ArkUINodeHandle node, const ArkUI_Float32* dimValues, cons
     ShapeModelNG::SetViewPort(frameNode, dimLeft, dimTop, dimWidth, dimHeight);
 }
 
-void ResetShapeViewPort(ArkUINodeHandle node)
+void ResetShapeViewPort(CJMP_ArkUINodeHandle node)
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_VOID(frameNode);
@@ -44,7 +44,7 @@ void ResetShapeViewPort(ArkUINodeHandle node)
 }
 
 void SetShapeMesh(
-    ArkUINodeHandle node, const ArkUI_Float32* mesh, ArkUI_Uint32 arrayItemCount, ArkUI_Int32 column, ArkUI_Int32 row)
+    CJMP_ArkUINodeHandle node, const ArkUI_Float32* mesh, ArkUI_Uint32 arrayItemCount, CJMP_ArkUI_Int32 column, CJMP_ArkUI_Int32 row)
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_VOID(frameNode);
@@ -52,7 +52,7 @@ void SetShapeMesh(
     ShapeModelNG::SetBitmapMesh(frameNode, meshValues, column, row);
 }
 
-void ResetShapeMesh(ArkUINodeHandle node)
+void ResetShapeMesh(CJMP_ArkUINodeHandle node)
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_VOID(frameNode);

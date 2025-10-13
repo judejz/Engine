@@ -27,7 +27,7 @@
 
 namespace OHOS::Ace::NG {
 namespace {
-const FontWeight FONT_WEIGHT_CONVERT_MAP[] = {
+const FontWeight CJMP_FONT_WEIGHT_CONVERT_MAP[] = {
     FontWeight::W100,
     FontWeight::W200,
     FontWeight::W300,
@@ -50,7 +50,7 @@ constexpr float ROUND_VALUE = 0.5f;
 
 inline FontWeight ConvertFontWeight(FontWeight fontWeight)
 {
-    return FONT_WEIGHT_CONVERT_MAP[(int)fontWeight];
+    return CJMP_FONT_WEIGHT_CONVERT_MAP[(int)fontWeight];
 }
 
 float CalCounterWidth(const RefPtr<TextFieldPattern>& textFieldPattern)
@@ -105,7 +105,7 @@ void TextFieldContentModifier::onDraw(DrawingContext& context)
     canvas.Save();
     RSRect clipInnerRect = RSRect(contentRect.GetX(), contentRect.GetY(),
         contentRect.Width() + contentRect.GetX() + textFieldPattern->GetInlinePadding(), clipRectHeight);
-    canvas.ClipRect(clipInnerRect, RSClipOp::INTERSECT);
+    canvas.ClipRect(clipInnerRect, RSClipOp::CJMP_INTERSECT);
     if (paragraph) {
         if (Container::GreatOrEqualAPIVersion(PlatformVersion::VERSION_ELEVEN)) {
             canvas.Save();

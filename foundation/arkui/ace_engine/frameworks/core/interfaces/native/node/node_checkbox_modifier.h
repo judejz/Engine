@@ -21,6 +21,6 @@
 namespace OHOS::Ace::NG::NodeModifier {
 const ArkUICheckboxModifier* GetCheckboxModifier();
 const CJUICheckboxModifier* GetCJUICheckboxModifier();
-void SetCheckboxChange(ArkUINodeHandle node, void* extraParam);
+void SetCheckboxChange(CJMP_ArkUINodeHandle node, void* extraParam);
 } // namespace OHOS::Ace::NG::NodeModifier
 #endif

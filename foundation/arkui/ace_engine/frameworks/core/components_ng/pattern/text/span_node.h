@@ -38,7 +38,7 @@
 #include "core/components_v2/inspector/utils.h"
 #include "core/components_ng/pattern/symbol/symbol_effect_options.h"
 
-#define DEFINE_SPAN_FONT_STYLE_ITEM(name, type)                              \
+#define DEFINE_SPAN_CJMP_FONT_STYLE_ITEM(name, type)                              \
 public:                                                                      \
     std::optional<type> Get##name() const                                    \
     {                                                                        \
@@ -434,26 +434,26 @@ public:
         spanItem_->SetHasUserFontWeight(hasUserFontWeight);
     }
 
-    DEFINE_SPAN_FONT_STYLE_ITEM(FontSize, Dimension);
-    DEFINE_SPAN_FONT_STYLE_ITEM(TextColor, Color);
-    DEFINE_SPAN_FONT_STYLE_ITEM(ItalicFontStyle, Ace::FontStyle);
-    DEFINE_SPAN_FONT_STYLE_ITEM(FontWeight, FontWeight);
-    DEFINE_SPAN_FONT_STYLE_ITEM(FontFamily, std::vector<std::string>);
-    DEFINE_SPAN_FONT_STYLE_ITEM(TextDecoration, TextDecoration);
-    DEFINE_SPAN_FONT_STYLE_ITEM(TextDecorationStyle, TextDecorationStyle);
-    DEFINE_SPAN_FONT_STYLE_ITEM(TextDecorationColor, Color);
-    DEFINE_SPAN_FONT_STYLE_ITEM(FontFeature, FONT_FEATURES_LIST);
-    DEFINE_SPAN_FONT_STYLE_ITEM(TextCase, TextCase);
-    DEFINE_SPAN_FONT_STYLE_ITEM(TextShadow, std::vector<Shadow>);
-    DEFINE_SPAN_FONT_STYLE_ITEM(LetterSpacing, Dimension);
-    DEFINE_SPAN_FONT_STYLE_ITEM(SymbolColorList, std::vector<Color>);
-    DEFINE_SPAN_FONT_STYLE_ITEM(SymbolRenderingStrategy, uint32_t);
-    DEFINE_SPAN_FONT_STYLE_ITEM(SymbolEffectStrategy, uint32_t);
-    DEFINE_SPAN_FONT_STYLE_ITEM(SymbolEffectOptions, SymbolEffectOptions);
-    DEFINE_SPAN_FONT_STYLE_ITEM(MinFontScale, float);
-    DEFINE_SPAN_FONT_STYLE_ITEM(MaxFontScale, float);
-    DEFINE_SPAN_FONT_STYLE_ITEM(VariableFontWeight, int32_t);
-    DEFINE_SPAN_FONT_STYLE_ITEM(EnableVariableFontWeight, bool);
+    DEFINE_SPAN_CJMP_FONT_STYLE_ITEM(FontSize, Dimension);
+    DEFINE_SPAN_CJMP_FONT_STYLE_ITEM(TextColor, Color);
+    DEFINE_SPAN_CJMP_FONT_STYLE_ITEM(ItalicFontStyle, Ace::FontStyle);
+    DEFINE_SPAN_CJMP_FONT_STYLE_ITEM(FontWeight, FontWeight);
+    DEFINE_SPAN_CJMP_FONT_STYLE_ITEM(FontFamily, std::vector<std::string>);
+    DEFINE_SPAN_CJMP_FONT_STYLE_ITEM(TextDecoration, TextDecoration);
+    DEFINE_SPAN_CJMP_FONT_STYLE_ITEM(TextDecorationStyle, TextDecorationStyle);
+    DEFINE_SPAN_CJMP_FONT_STYLE_ITEM(TextDecorationColor, Color);
+    DEFINE_SPAN_CJMP_FONT_STYLE_ITEM(FontFeature, FONT_FEATURES_LIST);
+    DEFINE_SPAN_CJMP_FONT_STYLE_ITEM(TextCase, TextCase);
+    DEFINE_SPAN_CJMP_FONT_STYLE_ITEM(TextShadow, std::vector<Shadow>);
+    DEFINE_SPAN_CJMP_FONT_STYLE_ITEM(LetterSpacing, Dimension);
+    DEFINE_SPAN_CJMP_FONT_STYLE_ITEM(SymbolColorList, std::vector<Color>);
+    DEFINE_SPAN_CJMP_FONT_STYLE_ITEM(SymbolRenderingStrategy, uint32_t);
+    DEFINE_SPAN_CJMP_FONT_STYLE_ITEM(SymbolEffectStrategy, uint32_t);
+    DEFINE_SPAN_CJMP_FONT_STYLE_ITEM(SymbolEffectOptions, SymbolEffectOptions);
+    DEFINE_SPAN_CJMP_FONT_STYLE_ITEM(MinFontScale, float);
+    DEFINE_SPAN_CJMP_FONT_STYLE_ITEM(MaxFontScale, float);
+    DEFINE_SPAN_CJMP_FONT_STYLE_ITEM(VariableFontWeight, int32_t);
+    DEFINE_SPAN_CJMP_FONT_STYLE_ITEM(EnableVariableFontWeight, bool);
     DEFINE_SPAN_TEXT_LINE_STYLE_ITEM(LineHeight, Dimension);
     DEFINE_SPAN_TEXT_LINE_STYLE_ITEM(BaselineOffset, Dimension);
     DEFINE_SPAN_TEXT_LINE_STYLE_ITEM(TextAlign, TextAlign);

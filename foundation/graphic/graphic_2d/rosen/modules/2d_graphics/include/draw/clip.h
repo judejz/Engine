@@ -17,8 +17,8 @@
 #define CLIP_H
 
 #ifdef WINDOWS_PLATFORM
-#ifdef DIFFERENCE
-#undef DIFFERENCE
+#ifdef CJMP_DIFFERENCE
+#undef CJMP_DIFFERENCE
 #endif
 #endif
 
@@ -26,8 +26,8 @@ namespace OHOS {
 namespace Rosen {
 namespace Drawing {
 enum class ClipOp {
-    DIFFERENCE,
-    INTERSECT,
+    CJMP_DIFFERENCE,
+    CJMP_INTERSECT,
 };
 } // namespace Drawing
 } // namespace Rosen

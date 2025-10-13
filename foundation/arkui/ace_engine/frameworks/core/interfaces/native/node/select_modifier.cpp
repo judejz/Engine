@@ -32,7 +32,7 @@ const int32_t SIZE_OF_FONT_INFO = 3;
 const int32_t SIZE_OF_TWO = 2;
 const int32_t DEFAULT_SELECT = 0;
 
-void SetSpace(ArkUINodeHandle node, ArkUI_Float32 value, ArkUI_Int32 unit)
+void SetSpace(CJMP_ArkUINodeHandle node, ArkUI_Float32 value, CJMP_ArkUI_Int32 unit)
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_VOID(frameNode);
@@ -40,14 +40,14 @@ void SetSpace(ArkUINodeHandle node, ArkUI_Float32 value, ArkUI_Int32 unit)
     SelectModelNG::SetSpace(frameNode, space);
 }
 
-void SetValue(ArkUINodeHandle node, ArkUI_CharPtr value)
+void SetValue(CJMP_ArkUINodeHandle node, ArkUI_CharPtr value)
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_VOID(frameNode);
     SelectModelNG::SetValue(frameNode, value);
 }
 
-void SetSelected(ArkUINodeHandle node, ArkUI_Int32 idx)
+void SetSelected(CJMP_ArkUINodeHandle node, CJMP_ArkUI_Int32 idx)
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_VOID(frameNode);
@@ -57,42 +57,42 @@ void SetSelected(ArkUINodeHandle node, ArkUI_Int32 idx)
     SelectModelNG::SetSelected(frameNode, idx);
 }
 
-void SetSelectFontColor(ArkUINodeHandle node, ArkUI_Uint32 color)
+void SetSelectFontColor(CJMP_ArkUINodeHandle node, ArkUI_Uint32 color)
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_VOID(frameNode);
     SelectModelNG::SetFontColor(frameNode, Color(color));
 }
 
-void SetSelectedOptionBgColor(ArkUINodeHandle node, ArkUI_Uint32 color)
+void SetSelectedOptionBgColor(CJMP_ArkUINodeHandle node, ArkUI_Uint32 color)
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_VOID(frameNode);
     SelectModelNG::SetSelectedOptionBgColor(frameNode, Color(color));
 }
 
-void SetOptionBgColor(ArkUINodeHandle node, ArkUI_Uint32 color)
+void SetOptionBgColor(CJMP_ArkUINodeHandle node, ArkUI_Uint32 color)
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_VOID(frameNode);
     SelectModelNG::SetOptionBgColor(frameNode, Color(color));
 }
 
-void SetOptionFontColor(ArkUINodeHandle node, ArkUI_Uint32 color)
+void SetOptionFontColor(CJMP_ArkUINodeHandle node, ArkUI_Uint32 color)
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_VOID(frameNode);
     SelectModelNG::SetOptionFontColor(frameNode, Color(color));
 }
 
-void SetSelectedOptionFontColor(ArkUINodeHandle node, ArkUI_Uint32 color)
+void SetSelectedOptionFontColor(CJMP_ArkUINodeHandle node, ArkUI_Uint32 color)
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_VOID(frameNode);
     SelectModelNG::SetSelectedOptionFontColor(frameNode, Color(color));
 }
 
-void SetArrowPosition(ArkUINodeHandle node, ArkUI_Int32 arrowPosition)
+void SetArrowPosition(CJMP_ArkUINodeHandle node, CJMP_ArkUI_Int32 arrowPosition)
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_VOID(frameNode);
@@ -103,8 +103,8 @@ void SetArrowPosition(ArkUINodeHandle node, ArkUI_Int32 arrowPosition)
     SelectModelNG::SetArrowPosition(frameNode, static_cast<ArrowPosition>(arrowPosition));
 }
 
-void SetMenuAlign(ArkUINodeHandle node, ArkUI_Int32 alignType, const ArkUI_Float32* values, const ArkUI_Int32* units,
-    ArkUI_Int32 size)
+void SetMenuAlign(CJMP_ArkUINodeHandle node, CJMP_ArkUI_Int32 alignType, const ArkUI_Float32* values, const CJMP_ArkUI_Int32* units,
+    CJMP_ArkUI_Int32 size)
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_VOID(frameNode);
@@ -119,7 +119,7 @@ void SetMenuAlign(ArkUINodeHandle node, ArkUI_Int32 alignType, const ArkUI_Float
     SelectModelNG::SetMenuAlign(frameNode, menuAlignObj);
 }
 
-void SetFont(ArkUINodeHandle node, ArkUI_CharPtr fontInfo, ArkUI_Int32 styleVal)
+void SetFont(CJMP_ArkUINodeHandle node, ArkUI_CharPtr fontInfo, CJMP_ArkUI_Int32 styleVal)
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_VOID(frameNode);
@@ -158,7 +158,7 @@ void SetFont(ArkUINodeHandle node, ArkUI_CharPtr fontInfo, ArkUI_Int32 styleVal)
     SelectModelNG::SetItalicFontStyle(frameNode, style);
 }
 
-void SetOptionFont(ArkUINodeHandle node, ArkUI_CharPtr fontInfo, ArkUI_Int32 styleVal)
+void SetOptionFont(CJMP_ArkUINodeHandle node, ArkUI_CharPtr fontInfo, CJMP_ArkUI_Int32 styleVal)
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_VOID(frameNode);
@@ -196,7 +196,7 @@ void SetOptionFont(ArkUINodeHandle node, ArkUI_CharPtr fontInfo, ArkUI_Int32 sty
     SelectModelNG::SetOptionItalicFontStyle(frameNode, style);
 }
 
-void SetSelectedOptionFont(ArkUINodeHandle node, ArkUI_CharPtr fontInfo, ArkUI_Int32 styleVal)
+void SetSelectedOptionFont(CJMP_ArkUINodeHandle node, ArkUI_CharPtr fontInfo, CJMP_ArkUI_Int32 styleVal)
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_VOID(frameNode);
@@ -234,7 +234,7 @@ void SetSelectedOptionFont(ArkUINodeHandle node, ArkUI_CharPtr fontInfo, ArkUI_I
     SelectModelNG::SetSelectedOptionItalicFontStyle(frameNode, style);
 }
 
-void ResetSpace(ArkUINodeHandle node)
+void ResetSpace(CJMP_ArkUINodeHandle node)
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_VOID(frameNode);
@@ -244,21 +244,21 @@ void ResetSpace(ArkUINodeHandle node)
     SelectModelNG::SetSpace(frameNode, space);
 }
 
-void ResetValue(ArkUINodeHandle node)
+void ResetValue(CJMP_ArkUINodeHandle node)
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_VOID(frameNode);
     SelectModelNG::SetValue(frameNode, "");
 }
 
-void ResetSelected(ArkUINodeHandle node)
+void ResetSelected(CJMP_ArkUINodeHandle node)
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_VOID(frameNode);
     SelectModelNG::SetSelected(frameNode, DEFAULT_SELECT);
 }
 
-void ResetSelectFontColor(ArkUINodeHandle node)
+void ResetSelectFontColor(CJMP_ArkUINodeHandle node)
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_VOID(frameNode);
@@ -267,7 +267,7 @@ void ResetSelectFontColor(ArkUINodeHandle node)
     SelectModelNG::SetFontColor(frameNode, selectTheme->GetFontColor());
 }
 
-void ResetSelectedOptionBgColor(ArkUINodeHandle node)
+void ResetSelectedOptionBgColor(CJMP_ArkUINodeHandle node)
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_VOID(frameNode);
@@ -276,7 +276,7 @@ void ResetSelectedOptionBgColor(ArkUINodeHandle node)
     SelectModelNG::SetSelectedOptionBgColor(frameNode, selectTheme->GetSelectedColor());
 }
 
-void ResetOptionBgColor(ArkUINodeHandle node)
+void ResetOptionBgColor(CJMP_ArkUINodeHandle node)
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_VOID(frameNode);
@@ -285,7 +285,7 @@ void ResetOptionBgColor(ArkUINodeHandle node)
     SelectModelNG::SetOptionBgColor(frameNode, selectTheme->GetBackgroundColor());
 }
 
-void ResetOptionFontColor(ArkUINodeHandle node)
+void ResetOptionFontColor(CJMP_ArkUINodeHandle node)
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_VOID(frameNode);
@@ -294,7 +294,7 @@ void ResetOptionFontColor(ArkUINodeHandle node)
     SelectModelNG::SetOptionFontColor(frameNode, selectTheme->GetMenuFontColor());
 }
 
-void ResetSelectedOptionFontColor(ArkUINodeHandle node)
+void ResetSelectedOptionFontColor(CJMP_ArkUINodeHandle node)
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_VOID(frameNode);
@@ -303,14 +303,14 @@ void ResetSelectedOptionFontColor(ArkUINodeHandle node)
     SelectModelNG::SetSelectedOptionFontColor(frameNode, selectTheme->GetSelectedColorText());
 }
 
-void ResetArrowPosition(ArkUINodeHandle node)
+void ResetArrowPosition(CJMP_ArkUINodeHandle node)
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_VOID(frameNode);
     SelectModelNG::SetArrowPosition(frameNode, ArrowPosition::END);
 }
 
-void ResetMenuAlign(ArkUINodeHandle node)
+void ResetMenuAlign(CJMP_ArkUINodeHandle node)
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_VOID(frameNode);
@@ -318,7 +318,7 @@ void ResetMenuAlign(ArkUINodeHandle node)
     SelectModelNG::SetMenuAlign(frameNode, menuAlignObj);
 }
 
-void ResetFont(ArkUINodeHandle node)
+void ResetFont(CJMP_ArkUINodeHandle node)
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_VOID(frameNode);
@@ -335,7 +335,7 @@ void ResetFont(ArkUINodeHandle node)
     SelectModelNG::SetItalicFontStyle(frameNode, textTheme->GetTextStyle().GetFontStyle());
 }
 
-void ResetOptionFont(ArkUINodeHandle node)
+void ResetOptionFont(CJMP_ArkUINodeHandle node)
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_VOID(frameNode);
@@ -351,7 +351,7 @@ void ResetOptionFont(ArkUINodeHandle node)
     SelectModelNG::SetOptionItalicFontStyle(frameNode, textTheme->GetTextStyle().GetFontStyle());
 }
 
-void ResetSelectedOptionFont(ArkUINodeHandle node)
+void ResetSelectedOptionFont(CJMP_ArkUINodeHandle node)
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_VOID(frameNode);
@@ -367,14 +367,14 @@ void ResetSelectedOptionFont(ArkUINodeHandle node)
     SelectModelNG::SetSelectedOptionItalicFontStyle(frameNode, textTheme->GetTextStyle().GetFontStyle());
 }
 
-void SetSelectOptionWidthFitTrigger(ArkUINodeHandle node, ArkUI_Bool trigger)
+void SetSelectOptionWidthFitTrigger(CJMP_ArkUINodeHandle node, ArkUI_Bool trigger)
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_VOID(frameNode);
     SelectModelNG::SetOptionWidthFitTrigger(frameNode, trigger);
 }
 
-void SetSelectOptionWidth(ArkUINodeHandle node, ArkUI_Float32 value, ArkUI_Int32 unit)
+void SetSelectOptionWidth(CJMP_ArkUINodeHandle node, ArkUI_Float32 value, CJMP_ArkUI_Int32 unit)
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_VOID(frameNode);
@@ -383,7 +383,7 @@ void SetSelectOptionWidth(ArkUINodeHandle node, ArkUI_Float32 value, ArkUI_Int32
     SelectModelNG::SetOptionWidth(frameNode, optionWidth);
 }
 
-void ResetSelectOptionWidth(ArkUINodeHandle node)
+void ResetSelectOptionWidth(CJMP_ArkUINodeHandle node)
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_VOID(frameNode);
@@ -392,7 +392,7 @@ void ResetSelectOptionWidth(ArkUINodeHandle node)
     SelectModelNG::SetOptionWidth(frameNode, optionWidth);
 }
 
-void SetSelectOptionHeight(ArkUINodeHandle node, ArkUI_Float32 value, ArkUI_Int32 unit)
+void SetSelectOptionHeight(CJMP_ArkUINodeHandle node, ArkUI_Float32 value, CJMP_ArkUI_Int32 unit)
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_VOID(frameNode);
@@ -400,9 +400,9 @@ void SetSelectOptionHeight(ArkUINodeHandle node, ArkUI_Float32 value, ArkUI_Int3
     SelectModelNG::SetOptionHeight(frameNode, optionHeight);
 }
 
-void ResetSelectOptionHeight(ArkUINodeHandle node) {}
+void ResetSelectOptionHeight(CJMP_ArkUINodeHandle node) {}
 
-void SetSelectWidth(ArkUINodeHandle node, ArkUI_Float32 value, ArkUI_Int32 unit, ArkUI_CharPtr calcValue)
+void SetSelectWidth(CJMP_ArkUINodeHandle node, ArkUI_Float32 value, CJMP_ArkUI_Int32 unit, ArkUI_CharPtr calcValue)
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_VOID(frameNode);
@@ -414,14 +414,14 @@ void SetSelectWidth(ArkUINodeHandle node, ArkUI_Float32 value, ArkUI_Int32 unit,
     }
 }
 
-void ResetSelectWidth(ArkUINodeHandle node)
+void ResetSelectWidth(CJMP_ArkUINodeHandle node)
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_VOID(frameNode);
     ViewAbstract::ClearWidthOrHeight(frameNode, true);
 }
 
-void SetSelectHeight(ArkUINodeHandle node, ArkUI_Float32 value, ArkUI_Int32 unit, ArkUI_CharPtr calcValue)
+void SetSelectHeight(CJMP_ArkUINodeHandle node, ArkUI_Float32 value, CJMP_ArkUI_Int32 unit, ArkUI_CharPtr calcValue)
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_VOID(frameNode);
@@ -433,14 +433,14 @@ void SetSelectHeight(ArkUINodeHandle node, ArkUI_Float32 value, ArkUI_Int32 unit
     }
 }
 
-void ResetSelectHeight(ArkUINodeHandle node)
+void ResetSelectHeight(CJMP_ArkUINodeHandle node)
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_VOID(frameNode);
     ViewAbstract::ClearWidthOrHeight(frameNode, false);
 }
 
-void SetSelectSize(ArkUINodeHandle node, const ArkUI_Float32* number, const ArkUI_Int32* unit, ArkUI_CharPtr* calc)
+void SetSelectSize(CJMP_ArkUINodeHandle node, const ArkUI_Float32* number, const CJMP_ArkUI_Int32* unit, ArkUI_CharPtr* calc)
 {
     CHECK_NULL_VOID(number);
     CHECK_NULL_VOID(unit);
@@ -462,7 +462,7 @@ void SetSelectSize(ArkUINodeHandle node, const ArkUI_Float32* number, const ArkU
     }
 }
 
-void ResetSelectSize(ArkUINodeHandle node)
+void ResetSelectSize(CJMP_ArkUINodeHandle node)
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_VOID(frameNode);
@@ -470,7 +470,7 @@ void ResetSelectSize(ArkUINodeHandle node)
     ViewAbstract::ClearWidthOrHeight(frameNode, false);
 }
 
-void SetControlSize(ArkUINodeHandle node, ArkUI_Int32 value)
+void SetControlSize(CJMP_ArkUINodeHandle node, CJMP_ArkUI_Int32 value)
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_VOID(frameNode);
@@ -478,16 +478,16 @@ void SetControlSize(ArkUINodeHandle node, ArkUI_Int32 value)
     SelectModelNG::SetControlSize(frameNode, controlSize);
 }
 
-void ResetControlSize(ArkUINodeHandle node) {}
+void ResetControlSize(CJMP_ArkUINodeHandle node) {}
 
-void SetMenuBgColor(ArkUINodeHandle node, ArkUI_Uint32 color)
+void SetMenuBgColor(CJMP_ArkUINodeHandle node, ArkUI_Uint32 color)
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_VOID(frameNode);
     SelectModelNG::SetMenuBackgroundColor(frameNode, Color(color));
 }
 
-void ResetMenuBgColor(ArkUINodeHandle node)
+void ResetMenuBgColor(CJMP_ArkUINodeHandle node)
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_VOID(frameNode);
@@ -496,7 +496,7 @@ void ResetMenuBgColor(ArkUINodeHandle node)
     SelectModelNG::SetMenuBackgroundColor(frameNode, selectTheme->GetBackgroundColor());
 }
 
-void SetMenuBgBlurStyle(ArkUINodeHandle node, ArkUI_Int32 style)
+void SetMenuBgBlurStyle(CJMP_ArkUINodeHandle node, CJMP_ArkUI_Int32 style)
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_VOID(frameNode);
@@ -505,7 +505,7 @@ void SetMenuBgBlurStyle(ArkUINodeHandle node, ArkUI_Int32 style)
     SelectModelNG::SetMenuBackgroundBlurStyle(frameNode, styleOption);
 }
 
-void ResetMenuBgBlurStyle(ArkUINodeHandle node)
+void ResetMenuBgBlurStyle(CJMP_ArkUINodeHandle node)
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_VOID(frameNode);
@@ -513,7 +513,7 @@ void ResetMenuBgBlurStyle(ArkUINodeHandle node)
     SelectModelNG::SetMenuBackgroundBlurStyle(frameNode, styleOption);
 }
 
-void SetSelectValue(ArkUINodeHandle node, ArkUI_CharPtr* values, ArkUI_CharPtr* icons, ArkUI_Uint32 length)
+void SetSelectValue(CJMP_ArkUINodeHandle node, ArkUI_CharPtr* values, ArkUI_CharPtr* icons, ArkUI_Uint32 length)
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_VOID(frameNode);
@@ -529,7 +529,7 @@ void SetSelectValue(ArkUINodeHandle node, ArkUI_CharPtr* values, ArkUI_CharPtr* 
     SelectModelNG::InitSelect(frameNode, params);
 }
 
-void ResetSelectValue(ArkUINodeHandle node)
+void ResetSelectValue(CJMP_ArkUINodeHandle node)
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_VOID(frameNode);
@@ -538,7 +538,7 @@ void ResetSelectValue(ArkUINodeHandle node)
 }
 
 void SetSelectDivider(
-    ArkUINodeHandle node, ArkUI_Uint32 color, const ArkUI_Float32* values, const ArkUI_Int32* units, ArkUI_Int32 length)
+    CJMP_ArkUINodeHandle node, ArkUI_Uint32 color, const ArkUI_Float32* values, const CJMP_ArkUI_Int32* units, CJMP_ArkUI_Int32 length)
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_VOID(frameNode);
@@ -556,7 +556,7 @@ void SetSelectDivider(
     SelectModelNG::SetDivider(frameNode, divider);
 }
 
-void ResetSelectDivider(ArkUINodeHandle node)
+void ResetSelectDivider(CJMP_ArkUINodeHandle node)
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_VOID(frameNode);
@@ -580,7 +580,7 @@ void ResetSelectDivider(ArkUINodeHandle node)
     SelectModelNG::SetDivider(frameNode, divider);
 }
 
-void ResetSelectDividerNull(ArkUINodeHandle node)
+void ResetSelectDividerNull(CJMP_ArkUINodeHandle node)
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_VOID(frameNode);
@@ -636,12 +636,12 @@ const CJUISelectModifier* GetCJUISelectModifier()
     return &modifier;
 }
 
-void SetOnSelectSelect(ArkUINodeHandle node, void* extraParam)
+void SetOnSelectSelect(CJMP_ArkUINodeHandle node, void* extraParam)
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_VOID(frameNode);
     auto onEvent = [node, extraParam](int32_t index, const std::string& value) {
-        ArkUINodeEvent event;
+        CJMP_ArkUINodeEvent event;
         event.kind = TEXT_ARRAY;
         event.extraParam = reinterpret_cast<intptr_t>(extraParam);
         auto indexStr = std::to_string(index);
