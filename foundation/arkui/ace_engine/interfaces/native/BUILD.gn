@@ -110,8 +110,8 @@ ohos_source_set("ace_static_ndk") {
   ]
   include_dirs += native_include_dirs
   sources = [
-    "$ace_root/frameworks/core/components/xcomponent/native_interface_xcomponent_impl.cpp",
-    "native_interface_xcomponent.cpp",
+    # "$ace_root/frameworks/core/components/xcomponent/native_interface_xcomponent_impl.cpp",
+    # "native_interface_xcomponent.cpp",
     # "$ace_root/frameworks/core/components/common/properties/color.cpp",
     "event/drag_and_drop_impl.cpp",
     "event/ui_input_event.cpp",
