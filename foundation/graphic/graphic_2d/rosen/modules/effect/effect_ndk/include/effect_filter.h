@@ -51,7 +51,7 @@ extern "C" {
  * @since 12
  * @version 1.0
  */
-EffectErrorCode OH_Filter_CreateEffect(OH_PixelmapNative* pixelmap, OH_Filter** filter);
+EffectErrorCode OH_Filter_CreateEffect(CJMP_PixelmapNative* pixelmap, OH_Filter** filter);
 
 /**
  * @brief Release an <b>OH_Filter</b> object.
@@ -132,7 +132,7 @@ EffectErrorCode OH_Filter_SetColorMatrix(OH_Filter* filter, OH_Filter_ColorMatri
  * @since 12
  * @version 1.0
  */
-EffectErrorCode OH_Filter_GetEffectPixelMap(OH_Filter* filter, OH_PixelmapNative** pixelmap);
+EffectErrorCode OH_Filter_GetEffectPixelMap(OH_Filter* filter, CJMP_PixelmapNative** pixelmap);
 
 #ifdef __cplusplus
 }

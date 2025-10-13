@@ -21,15 +21,15 @@
 namespace OHOS::Ace::NG::NodeModifier {
 const ArkUIRefreshModifier* GetRefreshModifier();
 const CJUIRefreshModifier* GetCJUIRefreshModifier();
-void SetRefreshOnStateChange(ArkUINodeHandle node, void* extraParam);
-void SetOnRefreshing(ArkUINodeHandle node, void* extraParam);
-void SetRefreshOnOffsetChange(ArkUINodeHandle node, void* extraParam);
-void SetRefreshChangeEvent(ArkUINodeHandle node, void* extraParam);
+void SetRefreshOnStateChange(CJMP_ArkUINodeHandle node, void* extraParam);
+void SetOnRefreshing(CJMP_ArkUINodeHandle node, void* extraParam);
+void SetRefreshOnOffsetChange(CJMP_ArkUINodeHandle node, void* extraParam);
+void SetRefreshChangeEvent(CJMP_ArkUINodeHandle node, void* extraParam);
 
-void ResetRefreshOnStateChange(ArkUINodeHandle node);
-void ResetOnRefreshing(ArkUINodeHandle node);
-void ResetRefreshOnOffsetChange(ArkUINodeHandle node);
-void ResetRefreshChangeEvent(ArkUINodeHandle node);
+void ResetRefreshOnStateChange(CJMP_ArkUINodeHandle node);
+void ResetOnRefreshing(CJMP_ArkUINodeHandle node);
+void ResetRefreshOnOffsetChange(CJMP_ArkUINodeHandle node);
+void ResetRefreshChangeEvent(CJMP_ArkUINodeHandle node);
 } // namespace OHOS::Ace::NG::NodeModifier
 
 #endif // FRAMEWORKS_INTERFACE_INNER_API_NATIVE_NODE_REFRESH_MODIFIER_H

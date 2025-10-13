@@ -27,268 +27,268 @@ using namespace OHOS;
 using namespace Rosen;
 using namespace Drawing;
 
-static Matrix* CastToMatrix(OH_Drawing_Matrix* cMatrix)
+static Matrix* CastToMatrix(CJMP_Drawing_Matrix* cMatrix)
 {
     return reinterpret_cast<Matrix*>(cMatrix);
 }
 
-static const Matrix* CastToMatrix(const OH_Drawing_Matrix* cMatrix)
+static const Matrix* CastToMatrix(const CJMP_Drawing_Matrix* cMatrix)
 {
     return reinterpret_cast<const Matrix*>(cMatrix);
 }
 
-static Point* CastToPoint(OH_Drawing_Point2D* cPoint)
+static Point* CastToPoint(CJMP_Drawing_Point2D* cPoint)
 {
     return reinterpret_cast<Point*>(cPoint);
 }
 
-static const Point* CastToPoint(const OH_Drawing_Point2D* cPoint)
+static const Point* CastToPoint(const CJMP_Drawing_Point2D* cPoint)
 {
     return reinterpret_cast<const Point*>(cPoint);
 }
 
-static Rect& CastToRect(OH_Drawing_Rect& cRect)
+static Rect& CastToRect(CJMP_Drawing_Rect& cRect)
 {
     return reinterpret_cast<Rect&>(cRect);
 }
 
-static const Rect& CastToRect(const OH_Drawing_Rect& cRect)
+static const Rect& CastToRect(const CJMP_Drawing_Rect& cRect)
 {
     return reinterpret_cast<const Rect&>(cRect);
 }
 
-OH_Drawing_Matrix* OH_Drawing_MatrixCreate()
+CJMP_Drawing_Matrix* CJMP_Drawing_MatrixCreate()
 {
-    return (OH_Drawing_Matrix*)new Matrix();
+    return (CJMP_Drawing_Matrix*)new Matrix();
 }
 
-OH_Drawing_Matrix* OH_Drawing_MatrixCreateRotation(float deg, float x, float y)
+CJMP_Drawing_Matrix* CJMP_Drawing_MatrixCreateRotation(float deg, float x, float y)
 {
     Matrix* matrix = new Matrix();
     matrix->Rotate(deg, x, y);
-    return (OH_Drawing_Matrix*)matrix;
+    return (CJMP_Drawing_Matrix*)matrix;
 }
 
-OH_Drawing_Matrix* OH_Drawing_MatrixCreateScale(float sx, float sy, float px, float py)
+CJMP_Drawing_Matrix* CJMP_Drawing_MatrixCreateScale(float sx, float sy, float px, float py)
 {
     Matrix* matrix = new Matrix();
     matrix->Scale(sx, sy, px, py);
-    return (OH_Drawing_Matrix*)matrix;
+    return (CJMP_Drawing_Matrix*)matrix;
 }
 
-OH_Drawing_Matrix* OH_Drawing_MatrixCreateTranslation(float dx, float dy)
+CJMP_Drawing_Matrix* CJMP_Drawing_MatrixCreateTranslation(float dx, float dy)
 {
     Matrix* matrix = new Matrix();
     matrix->Translate(dx, dy);
-    return (OH_Drawing_Matrix*)matrix;
+    return (CJMP_Drawing_Matrix*)matrix;
 }
 
-void OH_Drawing_MatrixSetMatrix(OH_Drawing_Matrix* cMatrix, float scaleX, float skewX, float transX, float skewY,
+void CJMP_Drawing_MatrixSetMatrix(CJMP_Drawing_Matrix* cMatrix, float scaleX, float skewX, float transX, float skewY,
     float scaleY, float transY, float persp0, float persp1, float persp2)
 {
     Matrix* matrix = CastToMatrix(cMatrix);
     if (matrix == nullptr) {
-        g_drawingErrorCode = OH_DRAWING_ERROR_INVALID_PARAMETER;
+        g_drawingErrorCode = CJMP_DRAWING_ERROR_INVALID_PARAMETER;
         return;
     }
     matrix->SetMatrix(scaleX, skewX, transX, skewY, scaleY, transY, persp0, persp1, persp2);
 }
 
-bool OH_Drawing_MatrixSetRectToRect(
-    OH_Drawing_Matrix* cMatrix, const OH_Drawing_Rect* src, const OH_Drawing_Rect* dst, OH_Drawing_ScaleToFit stf)
+bool CJMP_Drawing_MatrixSetRectToRect(
+    CJMP_Drawing_Matrix* cMatrix, const CJMP_Drawing_Rect* src, const CJMP_Drawing_Rect* dst, CJMP_Drawing_ScaleToFit stf)
 {
     Matrix* matrix = CastToMatrix(cMatrix);
     if (matrix == nullptr || src == nullptr || dst == nullptr) {
-        g_drawingErrorCode = OH_DRAWING_ERROR_INVALID_PARAMETER;
+        g_drawingErrorCode = CJMP_DRAWING_ERROR_INVALID_PARAMETER;
         return false;
     }
     return matrix->SetRectToRect(CastToRect(*src), CastToRect(*dst), static_cast<ScaleToFit>(stf));
 }
 
-void OH_Drawing_MatrixPreScale(OH_Drawing_Matrix* cMatrix, float sx, float sy, float px, float py)
+void CJMP_Drawing_MatrixPreScale(CJMP_Drawing_Matrix* cMatrix, float sx, float sy, float px, float py)
 {
     Matrix* matrix = CastToMatrix(cMatrix);
     if (matrix == nullptr) {
-        g_drawingErrorCode = OH_DRAWING_ERROR_INVALID_PARAMETER;
+        g_drawingErrorCode = CJMP_DRAWING_ERROR_INVALID_PARAMETER;
         return;
     }
     matrix->PreScale(sx, sy, px, py);
 }
 
-void OH_Drawing_MatrixPreTranslate(OH_Drawing_Matrix* cMatrix, float dx, float dy)
+void CJMP_Drawing_MatrixPreTranslate(CJMP_Drawing_Matrix* cMatrix, float dx, float dy)
 {
     Matrix* matrix = CastToMatrix(cMatrix);
     if (matrix == nullptr) {
-        g_drawingErrorCode = OH_DRAWING_ERROR_INVALID_PARAMETER;
+        g_drawingErrorCode = CJMP_DRAWING_ERROR_INVALID_PARAMETER;
         return;
     }
     matrix->PreTranslate(dx, dy);
 }
 
-void OH_Drawing_MatrixPreRotate(OH_Drawing_Matrix* cMatrix, float degree, float px, float py)
+void CJMP_Drawing_MatrixPreRotate(CJMP_Drawing_Matrix* cMatrix, float degree, float px, float py)
 {
     Matrix* matrix = CastToMatrix(cMatrix);
     if (matrix == nullptr) {
-        g_drawingErrorCode = OH_DRAWING_ERROR_INVALID_PARAMETER;
+        g_drawingErrorCode = CJMP_DRAWING_ERROR_INVALID_PARAMETER;
         return;
     }
     matrix->PreRotate(degree, px, py);
 }
 
-void OH_Drawing_MatrixPostScale(OH_Drawing_Matrix* cMatrix, float sx, float sy, float px, float py)
+void CJMP_Drawing_MatrixPostScale(CJMP_Drawing_Matrix* cMatrix, float sx, float sy, float px, float py)
 {
     Matrix* matrix = CastToMatrix(cMatrix);
     if (matrix == nullptr) {
-        g_drawingErrorCode = OH_DRAWING_ERROR_INVALID_PARAMETER;
+        g_drawingErrorCode = CJMP_DRAWING_ERROR_INVALID_PARAMETER;
         return;
     }
     matrix->PostScale(sx, sy, px, py);
 }
 
-void OH_Drawing_MatrixPostTranslate(OH_Drawing_Matrix* cMatrix, float dx, float dy)
+void CJMP_Drawing_MatrixPostTranslate(CJMP_Drawing_Matrix* cMatrix, float dx, float dy)
 {
     Matrix* matrix = CastToMatrix(cMatrix);
     if (matrix == nullptr) {
-        g_drawingErrorCode = OH_DRAWING_ERROR_INVALID_PARAMETER;
+        g_drawingErrorCode = CJMP_DRAWING_ERROR_INVALID_PARAMETER;
         return;
     }
     matrix->PostTranslate(dx, dy);
 }
 
-void OH_Drawing_MatrixPostRotate(OH_Drawing_Matrix* cMatrix, float degree, float px, float py)
+void CJMP_Drawing_MatrixPostRotate(CJMP_Drawing_Matrix* cMatrix, float degree, float px, float py)
 {
     Matrix* matrix = CastToMatrix(cMatrix);
     if (matrix == nullptr) {
-        g_drawingErrorCode = OH_DRAWING_ERROR_INVALID_PARAMETER;
+        g_drawingErrorCode = CJMP_DRAWING_ERROR_INVALID_PARAMETER;
         return;
     }
     matrix->PostRotate(degree, px, py);
 }
 
-void OH_Drawing_MatrixReset(OH_Drawing_Matrix* cMatrix)
+void CJMP_Drawing_MatrixReset(CJMP_Drawing_Matrix* cMatrix)
 {
     Matrix* matrix = CastToMatrix(cMatrix);
     if (matrix == nullptr) {
-        g_drawingErrorCode = OH_DRAWING_ERROR_INVALID_PARAMETER;
+        g_drawingErrorCode = CJMP_DRAWING_ERROR_INVALID_PARAMETER;
         return;
     }
     matrix->Reset();
 }
 
-void OH_Drawing_MatrixConcat(OH_Drawing_Matrix* cTotal, const OH_Drawing_Matrix* cA, const OH_Drawing_Matrix* cB)
+void CJMP_Drawing_MatrixConcat(CJMP_Drawing_Matrix* cTotal, const CJMP_Drawing_Matrix* cA, const CJMP_Drawing_Matrix* cB)
 {
     if (cTotal == nullptr || cA == nullptr || cB == nullptr) {
-        g_drawingErrorCode = OH_DRAWING_ERROR_INVALID_PARAMETER;
+        g_drawingErrorCode = CJMP_DRAWING_ERROR_INVALID_PARAMETER;
         return;
     }
     Matrix* total = CastToMatrix(cTotal);
-    Matrix* a = CastToMatrix(const_cast<OH_Drawing_Matrix*>(cA));
-    Matrix* b = CastToMatrix(const_cast<OH_Drawing_Matrix*>(cB));
+    Matrix* a = CastToMatrix(const_cast<CJMP_Drawing_Matrix*>(cA));
+    Matrix* b = CastToMatrix(const_cast<CJMP_Drawing_Matrix*>(cB));
     *total = *a;
     total->PreConcat(*b);
 }
 
-float OH_Drawing_MatrixGetValue(OH_Drawing_Matrix* cMatrix, int index)
+float CJMP_Drawing_MatrixGetValue(CJMP_Drawing_Matrix* cMatrix, int index)
 {
     if (cMatrix == nullptr) {
-        g_drawingErrorCode = OH_DRAWING_ERROR_INVALID_PARAMETER;
+        g_drawingErrorCode = CJMP_DRAWING_ERROR_INVALID_PARAMETER;
         return 0;
     }
 
     // 3x3 matrix index is between 0-8
     if (index < 0 || index > 8) {
-        g_drawingErrorCode = OH_DRAWING_ERROR_PARAMETER_OUT_OF_RANGE;
+        g_drawingErrorCode = CJMP_DRAWING_ERROR_PARAMETER_OUT_OF_RANGE;
         return 0;
     }
     Matrix* matrix = CastToMatrix(cMatrix);
     return matrix->Get(index);
 }
 
-void OH_Drawing_MatrixRotate(OH_Drawing_Matrix* cMatrix, float degree, float px, float py)
+void CJMP_Drawing_MatrixRotate(CJMP_Drawing_Matrix* cMatrix, float degree, float px, float py)
 {
     Matrix* matrix = CastToMatrix(cMatrix);
     if (matrix == nullptr) {
-        g_drawingErrorCode = OH_DRAWING_ERROR_INVALID_PARAMETER;
+        g_drawingErrorCode = CJMP_DRAWING_ERROR_INVALID_PARAMETER;
         return;
     }
     matrix->Rotate(degree, px, py);
 }
 
-void OH_Drawing_MatrixTranslate(OH_Drawing_Matrix* cMatrix, float dx, float dy)
+void CJMP_Drawing_MatrixTranslate(CJMP_Drawing_Matrix* cMatrix, float dx, float dy)
 {
     Matrix* matrix = CastToMatrix(cMatrix);
     if (matrix == nullptr) {
-        g_drawingErrorCode = OH_DRAWING_ERROR_INVALID_PARAMETER;
+        g_drawingErrorCode = CJMP_DRAWING_ERROR_INVALID_PARAMETER;
         return;
     }
     matrix->Translate(dx, dy);
 }
 
-void OH_Drawing_MatrixScale(OH_Drawing_Matrix* cMatrix, float sx, float sy, float px, float py)
+void CJMP_Drawing_MatrixScale(CJMP_Drawing_Matrix* cMatrix, float sx, float sy, float px, float py)
 {
     Matrix* matrix = CastToMatrix(cMatrix);
     if (matrix == nullptr) {
-        g_drawingErrorCode = OH_DRAWING_ERROR_INVALID_PARAMETER;
+        g_drawingErrorCode = CJMP_DRAWING_ERROR_INVALID_PARAMETER;
         return;
     }
     matrix->Scale(sx, sy, px, py);
 }
 
-bool OH_Drawing_MatrixInvert(OH_Drawing_Matrix* cMatrix, OH_Drawing_Matrix* inverse)
+bool CJMP_Drawing_MatrixInvert(CJMP_Drawing_Matrix* cMatrix, CJMP_Drawing_Matrix* inverse)
 {
     Matrix* matrix = CastToMatrix(cMatrix);
     if (matrix == nullptr) {
-        g_drawingErrorCode = OH_DRAWING_ERROR_INVALID_PARAMETER;
+        g_drawingErrorCode = CJMP_DRAWING_ERROR_INVALID_PARAMETER;
         return false;
     }
     Matrix* inverseMatrix = CastToMatrix(inverse);
     if (inverseMatrix == nullptr) {
-        g_drawingErrorCode = OH_DRAWING_ERROR_INVALID_PARAMETER;
+        g_drawingErrorCode = CJMP_DRAWING_ERROR_INVALID_PARAMETER;
         return false;
     }
     return matrix->Invert(*inverseMatrix);
 }
 
-bool OH_Drawing_MatrixIsEqual(OH_Drawing_Matrix* cMatrix, OH_Drawing_Matrix* other)
+bool CJMP_Drawing_MatrixIsEqual(CJMP_Drawing_Matrix* cMatrix, CJMP_Drawing_Matrix* other)
 {
     Matrix* matrix = CastToMatrix(cMatrix);
     if (matrix == nullptr) {
-        g_drawingErrorCode = OH_DRAWING_ERROR_INVALID_PARAMETER;
+        g_drawingErrorCode = CJMP_DRAWING_ERROR_INVALID_PARAMETER;
         return false;
     }
     Matrix* otherMatrix = CastToMatrix(other);
     if (otherMatrix == nullptr) {
-        g_drawingErrorCode = OH_DRAWING_ERROR_INVALID_PARAMETER;
+        g_drawingErrorCode = CJMP_DRAWING_ERROR_INVALID_PARAMETER;
         return false;
     }
     return (*matrix == *otherMatrix);
 }
 
-bool OH_Drawing_MatrixSetPolyToPoly(
-    OH_Drawing_Matrix* cMatrix, const OH_Drawing_Point2D* src, const OH_Drawing_Point2D* dst, uint32_t count)
+bool CJMP_Drawing_MatrixSetPolyToPoly(
+    CJMP_Drawing_Matrix* cMatrix, const CJMP_Drawing_Point2D* src, const CJMP_Drawing_Point2D* dst, uint32_t count)
 {
     Matrix* matrix = CastToMatrix(cMatrix);
     if (matrix == nullptr) {
-        g_drawingErrorCode = OH_DRAWING_ERROR_INVALID_PARAMETER;
+        g_drawingErrorCode = CJMP_DRAWING_ERROR_INVALID_PARAMETER;
         return false;
     }
     if (count > POLY_POINT_COUNT_MAX) {
-        g_drawingErrorCode = OH_DRAWING_ERROR_PARAMETER_OUT_OF_RANGE;
+        g_drawingErrorCode = CJMP_DRAWING_ERROR_PARAMETER_OUT_OF_RANGE;
         return false;
     }
     return matrix->SetPolyToPoly(CastToPoint(src), CastToPoint(dst), count);
 }
 
-void OH_Drawing_MatrixMapPoints(
-    const OH_Drawing_Matrix* cMatrix, const OH_Drawing_Point2D* src, OH_Drawing_Point2D* dst, int count)
+void CJMP_Drawing_MatrixMapPoints(
+    const CJMP_Drawing_Matrix* cMatrix, const CJMP_Drawing_Point2D* src, CJMP_Drawing_Point2D* dst, int count)
 {
     if (src == nullptr || dst == nullptr || count <= 0) {
-        g_drawingErrorCode = OH_DRAWING_ERROR_INVALID_PARAMETER;
+        g_drawingErrorCode = CJMP_DRAWING_ERROR_INVALID_PARAMETER;
         return;
     }
     const Matrix* matrix = CastToMatrix(cMatrix);
     if (matrix == nullptr) {
-        g_drawingErrorCode = OH_DRAWING_ERROR_INVALID_PARAMETER;
+        g_drawingErrorCode = CJMP_DRAWING_ERROR_INVALID_PARAMETER;
         return;
     }
     const Point* srcTemp = CastToPoint(src);
@@ -305,45 +305,45 @@ void OH_Drawing_MatrixMapPoints(
     }
 }
 
-bool OH_Drawing_MatrixMapRect(const OH_Drawing_Matrix* cMatrix, const OH_Drawing_Rect* src, OH_Drawing_Rect* dst)
+bool CJMP_Drawing_MatrixMapRect(const CJMP_Drawing_Matrix* cMatrix, const CJMP_Drawing_Rect* src, CJMP_Drawing_Rect* dst)
 {
     if (src == nullptr || dst == nullptr) {
-        g_drawingErrorCode = OH_DRAWING_ERROR_INVALID_PARAMETER;
+        g_drawingErrorCode = CJMP_DRAWING_ERROR_INVALID_PARAMETER;
         return false;
     }
     const Matrix* matrix = CastToMatrix(cMatrix);
     if (matrix == nullptr) {
-        g_drawingErrorCode = OH_DRAWING_ERROR_INVALID_PARAMETER;
+        g_drawingErrorCode = CJMP_DRAWING_ERROR_INVALID_PARAMETER;
         return false;
     }
     return matrix->MapRect(CastToRect(*dst), CastToRect(*src));
 }
 
-bool OH_Drawing_MatrixIsIdentity(OH_Drawing_Matrix* cMatrix)
+bool CJMP_Drawing_MatrixIsIdentity(CJMP_Drawing_Matrix* cMatrix)
 {
     Matrix* matrix = CastToMatrix(cMatrix);
     if (matrix == nullptr) {
-        g_drawingErrorCode = OH_DRAWING_ERROR_INVALID_PARAMETER;
+        g_drawingErrorCode = CJMP_DRAWING_ERROR_INVALID_PARAMETER;
         return false;
     }
     return matrix->IsIdentity();
 }
 
-OH_Drawing_ErrorCode OH_Drawing_MatrixGetAll(OH_Drawing_Matrix* cMatrix, float value[9])
+CJMP_Drawing_ErrorCode CJMP_Drawing_MatrixGetAll(CJMP_Drawing_Matrix* cMatrix, float value[9])
 {
     Matrix* matrix = CastToMatrix(cMatrix);
     if (matrix == nullptr || value == nullptr) {
-        return OH_DRAWING_ERROR_INVALID_PARAMETER;
+        return CJMP_DRAWING_ERROR_INVALID_PARAMETER;
     }
     std::array<float, 9> buffer; // 9:size of buffer
     matrix->GetAll(buffer);
     for (int i = 0; i < 9; ++i) { // 9:size of value
         value[i] = buffer[i];
     }
-    return OH_DRAWING_SUCCESS;
+    return CJMP_DRAWING_SUCCESS;
 }
 
-void OH_Drawing_MatrixDestroy(OH_Drawing_Matrix* cMatrix)
+void CJMP_Drawing_MatrixDestroy(CJMP_Drawing_Matrix* cMatrix)
 {
     if (!cMatrix) {
         return;

@@ -249,7 +249,7 @@ void MoonProgressModifier::PaintSquareMoon(RSCanvas& canvas)
             CalculateSquareMoonPath(path, centerPt, angle);
         } else {
             clipPath.AddCircle(centerPt.GetX(), centerPt.GetY(), smallRadius_, RSPathDirection::CW_DIRECTION);
-            canvas.ClipPath(clipPath, RSClipOp::DIFFERENCE, true);
+            canvas.ClipPath(clipPath, RSClipOp::CJMP_DIFFERENCE, true);
         }
         canvas.DrawPath(path);
     } else {
@@ -284,7 +284,7 @@ void MoonProgressModifier::PaintSquareMoonShadow(RSCanvas& canvas, RSBrush& brus
     canvas.AttachBrush(brush);
     PointF centerPt = PointF(frameSize_.Width() / INT32_TWO, frameSize_.Height() / INT32_TWO);
     path.AddCircle(centerPt.GetX(), centerPt.GetY(), smallRadius_, RSPathDirection::CW_DIRECTION);
-    canvas.ClipPath(path, RSClipOp::DIFFERENCE, true);
+    canvas.ClipPath(path, RSClipOp::CJMP_DIFFERENCE, true);
     canvas.DrawPath(path);
     canvas.DetachBrush();
     canvas.Restore();

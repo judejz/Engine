@@ -30,49 +30,49 @@ namespace OHOS::Ace::NG {
 namespace {
 const float ERROR_FLOAT_CODE = -1.0f;
 
-void SetRefreshing(ArkUINodeHandle node, ArkUI_Bool value)
+void SetRefreshing(CJMP_ArkUINodeHandle node, ArkUI_Bool value)
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_VOID(frameNode);
     RefreshModelNG::SetRefreshing(frameNode, static_cast<bool>(value));
 }
 
-ArkUI_Bool GetRefreshing(ArkUINodeHandle node)
+ArkUI_Bool GetRefreshing(CJMP_ArkUINodeHandle node)
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_RETURN(frameNode, false);
     return static_cast<ArkUI_Bool>(RefreshModelNG::GetRefreshing(frameNode));
 }
 
-void SetRefreshOffset(ArkUINodeHandle node, ArkUI_Float32 value, ArkUI_Int32 unit)
+void SetRefreshOffset(CJMP_ArkUINodeHandle node, ArkUI_Float32 value, CJMP_ArkUI_Int32 unit)
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_VOID(frameNode);
     RefreshModelNG::SetRefreshOffset(frameNode, Dimension(value, static_cast<OHOS::Ace::DimensionUnit>(unit)));
 }
 
-void ResetRefreshOffset(ArkUINodeHandle node)
+void ResetRefreshOffset(CJMP_ArkUINodeHandle node)
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_VOID(frameNode);
     RefreshModelNG::SetRefreshOffset(frameNode, Dimension(0.0f, DimensionUnit::VP));
 }
 
-void SetPullToRefresh(ArkUINodeHandle node, ArkUI_Bool value)
+void SetPullToRefresh(CJMP_ArkUINodeHandle node, ArkUI_Bool value)
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_VOID(frameNode);
     RefreshModelNG::SetPullToRefresh(frameNode, value);
 }
 
-void ResetPullToRefresh(ArkUINodeHandle node)
+void ResetPullToRefresh(CJMP_ArkUINodeHandle node)
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_VOID(frameNode);
     RefreshModelNG::SetPullToRefresh(frameNode, true);
 }
 
-void SetRefreshContent(ArkUINodeHandle node, ArkUINodeHandle content)
+void SetRefreshContent(CJMP_ArkUINodeHandle node, CJMP_ArkUINodeHandle content)
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_VOID(frameNode);
@@ -81,7 +81,7 @@ void SetRefreshContent(ArkUINodeHandle node, ArkUINodeHandle content)
     RefreshModelNG::SetCustomBuilder(frameNode, contentNode);
 }
 
-void SetPullDownRatio(ArkUINodeHandle node, ArkUI_Float32 ratio)
+void SetPullDownRatio(CJMP_ArkUINodeHandle node, ArkUI_Float32 ratio)
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_VOID(frameNode);
@@ -96,7 +96,7 @@ void SetPullDownRatio(ArkUINodeHandle node, ArkUI_Float32 ratio)
     RefreshModelNG::SetPullDownRatio(frameNode, ratioValue);
 }
 
-void ResetPullDownRatio(ArkUINodeHandle node)
+void ResetPullDownRatio(CJMP_ArkUINodeHandle node)
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_VOID(frameNode);
@@ -104,21 +104,21 @@ void ResetPullDownRatio(ArkUINodeHandle node)
     RefreshModelNG::SetPullDownRatio(frameNode, ratioValue);
 }
 
-ArkUI_Float32 GetPullDownRatio(ArkUINodeHandle node)
+ArkUI_Float32 GetPullDownRatio(CJMP_ArkUINodeHandle node)
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_RETURN(frameNode, ERROR_FLOAT_CODE);
     return RefreshModelNG::GetPullDownRatio(frameNode);
 }
 
-ArkUI_Float32 GetRefreshOffset(ArkUINodeHandle node, ArkUI_Int32 unit)
+ArkUI_Float32 GetRefreshOffset(CJMP_ArkUINodeHandle node, CJMP_ArkUI_Int32 unit)
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_RETURN(frameNode, ERROR_FLOAT_CODE);
     return RefreshModelNG::GetRefreshOffset(frameNode).GetNativeValue(static_cast<DimensionUnit>(unit));
 }
 
-ArkUI_Bool GetPullToRefresh(ArkUINodeHandle node)
+ArkUI_Bool GetPullToRefresh(CJMP_ArkUINodeHandle node)
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_RETURN(frameNode, false);
@@ -143,12 +143,12 @@ const CJUIRefreshModifier* GetCJUIRefreshModifier()
     return &modifier;
 }
 
-void SetRefreshOnStateChange(ArkUINodeHandle node, void* extraParam)
+void SetRefreshOnStateChange(CJMP_ArkUINodeHandle node, void* extraParam)
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_VOID(frameNode);
     auto onEvent = [node, extraParam](const int32_t value) {
-        ArkUINodeEvent event;
+        CJMP_ArkUINodeEvent event;
         event.kind = COMPONENT_ASYNC_EVENT;
         event.extraParam = reinterpret_cast<intptr_t>(extraParam);
         event.componentAsyncEvent.subKind = ON_REFRESH_STATE_CHANGE;
@@ -158,12 +158,12 @@ void SetRefreshOnStateChange(ArkUINodeHandle node, void* extraParam)
     RefreshModelNG::SetOnStateChange(frameNode, std::move(onEvent));
 }
 
-void SetOnRefreshing(ArkUINodeHandle node, void* extraParam)
+void SetOnRefreshing(CJMP_ArkUINodeHandle node, void* extraParam)
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_VOID(frameNode);
     auto onEvent = [node, extraParam]() {
-        ArkUINodeEvent event;
+        CJMP_ArkUINodeEvent event;
         event.kind = COMPONENT_ASYNC_EVENT;
         event.extraParam = reinterpret_cast<intptr_t>(extraParam);
         event.componentAsyncEvent.subKind = ON_REFRESH_REFRESHING;
@@ -172,12 +172,12 @@ void SetOnRefreshing(ArkUINodeHandle node, void* extraParam)
     RefreshModelNG::SetOnRefreshing(frameNode, std::move(onEvent));
 }
 
-void SetRefreshOnOffsetChange(ArkUINodeHandle node, void* extraParam)
+void SetRefreshOnOffsetChange(CJMP_ArkUINodeHandle node, void* extraParam)
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_VOID(frameNode);
     auto onEvent = [node, extraParam](const float value) {
-        ArkUINodeEvent event;
+        CJMP_ArkUINodeEvent event;
         event.kind = COMPONENT_ASYNC_EVENT;
         event.extraParam = reinterpret_cast<intptr_t>(extraParam);
         event.componentAsyncEvent.subKind = ON_REFRESH_ON_OFFSET_CHANGE;
@@ -187,12 +187,12 @@ void SetRefreshOnOffsetChange(ArkUINodeHandle node, void* extraParam)
     RefreshModelNG::SetOnOffsetChange(frameNode, std::move(onEvent));
 }
 
-void SetRefreshChangeEvent(ArkUINodeHandle node, void* extraParam)
+void SetRefreshChangeEvent(CJMP_ArkUINodeHandle node, void* extraParam)
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_VOID(frameNode);
     auto onEvent = [node, extraParam](const std::string& value) {
-        ArkUINodeEvent event;
+        CJMP_ArkUINodeEvent event;
         event.kind = COMPONENT_ASYNC_EVENT;
         event.extraParam = reinterpret_cast<intptr_t>(extraParam);
         event.componentAsyncEvent.subKind = ON_REFRESH_CHANGE_EVENT;
@@ -203,25 +203,25 @@ void SetRefreshChangeEvent(ArkUINodeHandle node, void* extraParam)
     RefreshModelNG::SetChangeEvent(frameNode, std::move(onEvent));
 }
 
-void ResetRefreshOnStateChange(ArkUINodeHandle node)
+void ResetRefreshOnStateChange(CJMP_ArkUINodeHandle node)
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_VOID(frameNode);
     RefreshModelNG::SetOnStateChange(frameNode, nullptr);
 }
-void ResetOnRefreshing(ArkUINodeHandle node)
+void ResetOnRefreshing(CJMP_ArkUINodeHandle node)
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_VOID(frameNode);
     RefreshModelNG::SetOnRefreshing(frameNode, nullptr);
 }
-void ResetRefreshOnOffsetChange(ArkUINodeHandle node)
+void ResetRefreshOnOffsetChange(CJMP_ArkUINodeHandle node)
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_VOID(frameNode);
     RefreshModelNG::SetOnOffsetChange(frameNode, nullptr);
 }
-void ResetRefreshChangeEvent(ArkUINodeHandle node)
+void ResetRefreshChangeEvent(CJMP_ArkUINodeHandle node)
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_VOID(frameNode);

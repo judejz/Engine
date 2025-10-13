@@ -21,6 +21,6 @@
 namespace OHOS::Ace::NG::NodeModifier {
 const ArkUISliderModifier* GetSliderModifier();
 const CJUISliderModifier* GetCJUISliderModifier();
-void SetSliderChange(ArkUINodeHandle node, void* extraParam);
+void SetSliderChange(CJMP_ArkUINodeHandle node, void* extraParam);
 } // namespace OHOS::Ace::NG::NodeModifier
 #endif

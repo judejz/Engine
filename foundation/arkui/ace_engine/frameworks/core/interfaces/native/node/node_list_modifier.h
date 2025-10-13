@@ -21,25 +21,25 @@
 namespace OHOS::Ace::NG::NodeModifier {
 const ArkUIListModifier* GetListModifier();
 const CJUIListModifier* GetCJUIListModifier();
-void SetOnListScroll(ArkUINodeHandle node, void* extraParam);
-void SetOnListScrollIndex(ArkUINodeHandle node, void* extraParam);
-void SetOnListScrollStart(ArkUINodeHandle node, void* extraParam);
-void SetOnListScrollStop(ArkUINodeHandle node, void* extraParam);
-void SetOnListScrollFrameBegin(ArkUINodeHandle node, void* extraParam);
-void SetOnListWillScroll(ArkUINodeHandle node, void* extraParam);
-void SetOnListDidScroll(ArkUINodeHandle node, void* extraParam);
-void SetOnListReachStart(ArkUINodeHandle node, void* extraParam);
-void SetOnListReachEnd(ArkUINodeHandle node, void* extraParam);
+void SetOnListScroll(CJMP_ArkUINodeHandle node, void* extraParam);
+void SetOnListScrollIndex(CJMP_ArkUINodeHandle node, void* extraParam);
+void SetOnListScrollStart(CJMP_ArkUINodeHandle node, void* extraParam);
+void SetOnListScrollStop(CJMP_ArkUINodeHandle node, void* extraParam);
+void SetOnListScrollFrameBegin(CJMP_ArkUINodeHandle node, void* extraParam);
+void SetOnListWillScroll(CJMP_ArkUINodeHandle node, void* extraParam);
+void SetOnListDidScroll(CJMP_ArkUINodeHandle node, void* extraParam);
+void SetOnListReachStart(CJMP_ArkUINodeHandle node, void* extraParam);
+void SetOnListReachEnd(CJMP_ArkUINodeHandle node, void* extraParam);
 
-void ResetOnListScroll(ArkUINodeHandle node);
-void ResetOnListScrollIndex(ArkUINodeHandle node);
-void ResetOnListScrollStart(ArkUINodeHandle node);
-void ResetOnListScrollStop(ArkUINodeHandle node);
-void ResetOnListScrollFrameBegin(ArkUINodeHandle node);
-void ResetOnListWillScroll(ArkUINodeHandle node);
-void ResetOnListDidScroll(ArkUINodeHandle node);
-void ResetOnListReachStart(ArkUINodeHandle node);
-void ResetOnListReachEnd(ArkUINodeHandle node);
+void ResetOnListScroll(CJMP_ArkUINodeHandle node);
+void ResetOnListScrollIndex(CJMP_ArkUINodeHandle node);
+void ResetOnListScrollStart(CJMP_ArkUINodeHandle node);
+void ResetOnListScrollStop(CJMP_ArkUINodeHandle node);
+void ResetOnListScrollFrameBegin(CJMP_ArkUINodeHandle node);
+void ResetOnListWillScroll(CJMP_ArkUINodeHandle node);
+void ResetOnListDidScroll(CJMP_ArkUINodeHandle node);
+void ResetOnListReachStart(CJMP_ArkUINodeHandle node);
+void ResetOnListReachEnd(CJMP_ArkUINodeHandle node);
 } // namespace OHOS::Ace::NG::NodeModifier
 
 #endif // FRAMEWORKS_INTERFACE_INNER_API_NATIVE_NODE_LIST_MODIFIER_H

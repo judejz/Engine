@@ -31,21 +31,21 @@ using namespace Drawing;
 static std::mutex g_surfaceMutex;
 static std::unordered_map<void*, std::shared_ptr<Surface>> g_surfaceMap;
 
-static Surface* CastToSurface(OH_Drawing_Surface* cSurface)
+static Surface* CastToSurface(CJMP_Drawing_Surface* cSurface)
 {
     return reinterpret_cast<Surface*>(cSurface);
 }
 
-static GPUContext* CastToGpuContext(OH_Drawing_GpuContext* cGpuContext)
+static GPUContext* CastToGpuContext(CJMP_Drawing_GpuContext* cGpuContext)
 {
     return reinterpret_cast<GPUContext*>(cGpuContext);
 }
 
-OH_Drawing_Surface* OH_Drawing_SurfaceCreateFromGpuContext(
-    OH_Drawing_GpuContext* cGpuContext, bool budgeted, OH_Drawing_Image_Info cImageInfo)
+CJMP_Drawing_Surface* CJMP_Drawing_SurfaceCreateFromGpuContext(
+    CJMP_Drawing_GpuContext* cGpuContext, bool budgeted, CJMP_Drawing_Image_Info cImageInfo)
 {
     if (cGpuContext == nullptr) {
-        g_drawingErrorCode = OH_DRAWING_ERROR_INVALID_PARAMETER;
+        g_drawingErrorCode = CJMP_DRAWING_ERROR_INVALID_PARAMETER;
         return nullptr;
     }
     ImageInfo imageInfo(cImageInfo.width, cImageInfo.height, static_cast<ColorType>(cImageInfo.colorType),
@@ -56,20 +56,20 @@ OH_Drawing_Surface* OH_Drawing_SurfaceCreateFromGpuContext(
     }
     std::lock_guard<std::mutex> lock(g_surfaceMutex);
     g_surfaceMap.insert({ surface.get(), surface });
-    return (OH_Drawing_Surface*)(surface.get());
+    return (CJMP_Drawing_Surface*)(surface.get());
 }
 
-OH_Drawing_Canvas* OH_Drawing_SurfaceGetCanvas(OH_Drawing_Surface* cSurface)
+CJMP_Drawing_Canvas* CJMP_Drawing_SurfaceGetCanvas(CJMP_Drawing_Surface* cSurface)
 {
     Surface* surface = CastToSurface(cSurface);
     if (surface == nullptr) {
-        g_drawingErrorCode = OH_DRAWING_ERROR_INVALID_PARAMETER;
+        g_drawingErrorCode = CJMP_DRAWING_ERROR_INVALID_PARAMETER;
         return nullptr;
     }
-    return (OH_Drawing_Canvas*)(surface->GetCanvas().get());
+    return (CJMP_Drawing_Canvas*)(surface->GetCanvas().get());
 }
 
-void OH_Drawing_SurfaceDestroy(OH_Drawing_Surface* cSurface)
+void CJMP_Drawing_SurfaceDestroy(CJMP_Drawing_Surface* cSurface)
 {
     if (cSurface == nullptr) {
         return;

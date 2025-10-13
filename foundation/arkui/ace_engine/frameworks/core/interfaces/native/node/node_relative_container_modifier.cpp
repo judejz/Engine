@@ -20,7 +20,7 @@
 namespace OHOS::Ace::NG {
 namespace {
 
-void SetGuideLine(ArkUINodeHandle node, ArkUIGuidelineStyle* values, ArkUI_Int32 size)
+void SetGuideLine(CJMP_ArkUINodeHandle node, ArkUIGuidelineStyle* values, CJMP_ArkUI_Int32 size)
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_VOID(frameNode);
@@ -48,7 +48,7 @@ void SetGuideLine(ArkUINodeHandle node, ArkUIGuidelineStyle* values, ArkUI_Int32
     RelativeContainerModelNG::SetGuideline(frameNode, guidelineInfos);
 }
 
-void SetBarrier(ArkUINodeHandle node, ArkUIBarrierStyle* values, ArkUI_Int32 size)
+void SetBarrier(CJMP_ArkUINodeHandle node, ArkUIBarrierStyle* values, CJMP_ArkUI_Int32 size)
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_VOID(frameNode);
@@ -71,7 +71,7 @@ void SetBarrier(ArkUINodeHandle node, ArkUIBarrierStyle* values, ArkUI_Int32 siz
     RelativeContainerModelNG::SetBarrier(frameNode, barrierInfos);
 }
 
-void GetGuideLine(ArkUINodeHandle node, ArkUIGuidelineStyle* values, ArkUI_Int32* size)
+void GetGuideLine(CJMP_ArkUINodeHandle node, ArkUIGuidelineStyle* values, CJMP_ArkUI_Int32* size)
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_VOID(frameNode);
@@ -79,7 +79,7 @@ void GetGuideLine(ArkUINodeHandle node, ArkUIGuidelineStyle* values, ArkUI_Int32
     int32_t index = 0;
     for (auto info : guidelineInfos) {
         values[index].id = info.id.c_str();
-        values[index].direction = static_cast<ArkUI_Int32>(info.direction);
+        values[index].direction = static_cast<CJMP_ArkUI_Int32>(info.direction);
         values[index].start = static_cast<ArkUI_Float32>(info.start.has_value() ? info.start.value().Value() : 0);
         values[index].end = static_cast<ArkUI_Float32>(info.end.has_value() ? info.end.value().Value() : 0);
         index++;
@@ -87,7 +87,7 @@ void GetGuideLine(ArkUINodeHandle node, ArkUIGuidelineStyle* values, ArkUI_Int32
     *size = index;
 }
 
-void GetBarrier(ArkUINodeHandle node, ArkUIBarrierStyle* values, ArkUI_Int32* size)
+void GetBarrier(CJMP_ArkUINodeHandle node, ArkUIBarrierStyle* values, CJMP_ArkUI_Int32* size)
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_VOID(frameNode);
@@ -98,7 +98,7 @@ void GetBarrier(ArkUINodeHandle node, ArkUIBarrierStyle* values, ArkUI_Int32* si
             break;
         }
         values[index].id = info.id.c_str();
-        values[index].direction = static_cast<ArkUI_Int32>(info.direction);
+        values[index].direction = static_cast<CJMP_ArkUI_Int32>(info.direction);
         values[index].referencedId = new ArkUI_CharPtr[info.referencedId.size()];
         int j = 0;
         for (auto str : info.referencedId) {
@@ -110,14 +110,14 @@ void GetBarrier(ArkUINodeHandle node, ArkUIBarrierStyle* values, ArkUI_Int32* si
     *size = index;
 }
 
-void ResetGuideline(ArkUINodeHandle node)
+void ResetGuideline(CJMP_ArkUINodeHandle node)
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_VOID(frameNode);
     RelativeContainerModelNG::ResetGuideline(frameNode);
 }
 
-void ResetBarrier(ArkUINodeHandle node)
+void ResetBarrier(CJMP_ArkUINodeHandle node)
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_VOID(frameNode);

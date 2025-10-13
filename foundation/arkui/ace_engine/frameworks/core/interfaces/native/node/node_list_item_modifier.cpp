@@ -63,7 +63,7 @@ void SetOptionBuilder(FrameNode* frameNode, ArkUIListItemSwipeActionItemHandle i
     }
 }
 
-void SetListItemSwiperAction(ArkUINodeHandle node, ArkUIListItemSwipeActionOptionHandle option)
+void SetListItemSwiperAction(CJMP_ArkUINodeHandle node, ArkUIListItemSwipeActionOptionHandle option)
 {
     CHECK_NULL_VOID(option);
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
@@ -82,7 +82,7 @@ void SetListItemSwiperAction(ArkUINodeHandle node, ArkUIListItemSwipeActionOptio
     ListItemModelNG::SetSwiperAction(frameNode, nullptr, nullptr, onOffsetChange, edgeEffect);
 }
 
-void ResetListItemSwiperAction(ArkUINodeHandle node)
+void ResetListItemSwiperAction(CJMP_ArkUINodeHandle node)
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_VOID(frameNode);
@@ -92,28 +92,28 @@ void ResetListItemSwiperAction(ArkUINodeHandle node)
     ListItemModelNG::SetSwiperAction(frameNode, nullptr, nullptr, nullptr, V2::SwipeEdgeEffect::None);
 }
 
-void SetListItemSelected(ArkUINodeHandle node, ArkUI_Bool selected)
+void SetListItemSelected(CJMP_ArkUINodeHandle node, ArkUI_Bool selected)
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_VOID(frameNode);
     ListItemModelNG::SetSelected(frameNode, selected);
 }
 
-void ResetListItemSelected(ArkUINodeHandle node)
+void ResetListItemSelected(CJMP_ArkUINodeHandle node)
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_VOID(frameNode);
     ListItemModelNG::SetSelected(frameNode, false);
 }
 
-void SetSelectable(ArkUINodeHandle node, ArkUI_Bool selectable)
+void SetSelectable(CJMP_ArkUINodeHandle node, ArkUI_Bool selectable)
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_VOID(frameNode);
     ListItemModelNG::SetSelectable(frameNode, selectable);
 }
 
-void ResetSelectable(ArkUINodeHandle node)
+void ResetSelectable(CJMP_ArkUINodeHandle node)
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_VOID(frameNode);
@@ -135,12 +135,12 @@ const CJUIListItemModifier* GetCJUIListItemModifier()
     return &modifier;
 }
 
-void SetListItemOnSelect(ArkUINodeHandle node, void* extraParam)
+void SetListItemOnSelect(CJMP_ArkUINodeHandle node, void* extraParam)
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_VOID(frameNode);
     auto onEvent = [node, extraParam](bool isSelected) {
-        ArkUINodeEvent event;
+        CJMP_ArkUINodeEvent event;
         event.kind = COMPONENT_ASYNC_EVENT;
         event.extraParam = reinterpret_cast<intptr_t>(extraParam);
         event.componentAsyncEvent.subKind = ON_LIST_ITEM_SELECTED;
@@ -150,7 +150,7 @@ void SetListItemOnSelect(ArkUINodeHandle node, void* extraParam)
     ListItemModelNG::SetSelectCallback(frameNode, std::move(onEvent));
 }
 
-void ResetListItemOnSelect(ArkUINodeHandle node)
+void ResetListItemOnSelect(CJMP_ArkUINodeHandle node)
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_VOID(frameNode);

@@ -31,7 +31,7 @@ FontWeight ConvertStrToFontWeight(ArkUI_CharPtr weight, FontWeight defaultFontWe
     return StringUtils::StringToFontWeight(weightStr, defaultFontWeight);
 }
 
-void SetSymbolSpanFontColor(ArkUINodeHandle node, ArkUI_Uint32* color, int32_t size)
+void SetSymbolSpanFontColor(CJMP_ArkUINodeHandle node, ArkUI_Uint32* color, int32_t size)
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_VOID(frameNode);
@@ -42,7 +42,7 @@ void SetSymbolSpanFontColor(ArkUINodeHandle node, ArkUI_Uint32* color, int32_t s
     SymbolSpanModelNG::SetFontColor(frameNode, colorArray);
 }
 
-void ResetSymbolSpanFontColor(ArkUINodeHandle node)
+void ResetSymbolSpanFontColor(CJMP_ArkUINodeHandle node)
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_VOID(frameNode);
@@ -53,7 +53,7 @@ void ResetSymbolSpanFontColor(ArkUINodeHandle node)
     SymbolSpanModelNG::SetFontColor(frameNode, colorArray);
 }
 
-void SetSymbolSpanFontSize(ArkUINodeHandle node, ArkUI_Float32 fontSize, ArkUI_Int32 unit)
+void SetSymbolSpanFontSize(CJMP_ArkUINodeHandle node, ArkUI_Float32 fontSize, CJMP_ArkUI_Int32 unit)
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_VOID(frameNode);
@@ -70,7 +70,7 @@ void SetSymbolSpanFontSize(ArkUINodeHandle node, ArkUI_Float32 fontSize, ArkUI_I
     }
 }
 
-void ResetSymbolSpanFontSize(ArkUINodeHandle node)
+void ResetSymbolSpanFontSize(CJMP_ArkUINodeHandle node)
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_VOID(frameNode);
@@ -80,56 +80,56 @@ void ResetSymbolSpanFontSize(ArkUINodeHandle node)
     SymbolSpanModelNG::SetFontSize(frameNode, fontSize);
 }
 
-void SetSymbolSpanFontWeightStr(ArkUINodeHandle node, ArkUI_CharPtr weight)
+void SetSymbolSpanFontWeightStr(CJMP_ArkUINodeHandle node, ArkUI_CharPtr weight)
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_VOID(frameNode);
     SymbolSpanModelNG::SetFontWeight(frameNode, ConvertStrToFontWeight(weight));
 }
 
-void SetSymbolSpanFontWeight(ArkUINodeHandle node, ArkUI_Int32 weight)
+void SetSymbolSpanFontWeight(CJMP_ArkUINodeHandle node, CJMP_ArkUI_Int32 weight)
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_VOID(frameNode);
     SymbolSpanModelNG::SetFontWeight(frameNode, static_cast<FontWeight>(weight));
 }
 
-void ResetSymbolSpanFontWeight(ArkUINodeHandle node)
+void ResetSymbolSpanFontWeight(CJMP_ArkUINodeHandle node)
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_VOID(frameNode);
     SymbolSpanModelNG::SetFontWeight(frameNode, Ace::FontWeight::NORMAL);
 }
 
-void SetSymbolSpanRenderingStrategy(ArkUINodeHandle node, ArkUI_Uint32 renderingStrategy)
+void SetSymbolSpanRenderingStrategy(CJMP_ArkUINodeHandle node, ArkUI_Uint32 renderingStrategy)
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_VOID(frameNode);
     SymbolSpanModelNG::SetSymbolRenderingStrategy(frameNode, renderingStrategy);
 }
 
-void ResetSymbolSpanRenderingStrategy(ArkUINodeHandle node)
+void ResetSymbolSpanRenderingStrategy(CJMP_ArkUINodeHandle node)
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_VOID(frameNode);
     SymbolSpanModelNG::SetSymbolRenderingStrategy(frameNode, 0);
 }
 
-void SetSymbolSpanEffectStrategy(ArkUINodeHandle node, ArkUI_Uint32 effectStrategy)
+void SetSymbolSpanEffectStrategy(CJMP_ArkUINodeHandle node, ArkUI_Uint32 effectStrategy)
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_VOID(frameNode);
     SymbolSpanModelNG::SetSymbolEffect(frameNode, effectStrategy);
 }
 
-void ResetSymbolSpanEffectStrategy(ArkUINodeHandle node)
+void ResetSymbolSpanEffectStrategy(CJMP_ArkUINodeHandle node)
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_VOID(frameNode);
     SymbolSpanModelNG::SetSymbolEffect(frameNode, 0);
 }
 
-void SetSymbolSpanId(ArkUINodeHandle node, ArkUI_Uint32 symbolId)
+void SetSymbolSpanId(CJMP_ArkUINodeHandle node, ArkUI_Uint32 symbolId)
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_VOID(frameNode);

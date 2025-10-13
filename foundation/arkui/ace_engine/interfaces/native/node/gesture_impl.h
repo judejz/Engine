@@ -12,8 +12,8 @@
  * See the License for the specific language governing permissions and
  * limitations under the License.
  */
-#ifndef ARKUI_NATIVE_GESTTURE_IMPL_H
-#define ARKUI_NATIVE_GESTTURE_IMPL_H
+#ifndef CJMP_ARKUI_NATIVE_GESTTURE_IMPL_H
+#define CJMP_ARKUI_NATIVE_GESTTURE_IMPL_H
 
 #include <cstdint>
 
@@ -23,46 +23,46 @@
 
 namespace OHOS::Ace::GestureModel {
 
-ArkUI_GestureRecognizer* CreateTapGesture(int32_t count, int32_t fingers);
+CJMP_ArkUI_GestureRecognizer* CreateTapGesture(int32_t count, int32_t fingers);
 
-ArkUI_GestureRecognizer* CreateTapGestureWithDistanceThreshold(
+CJMP_ArkUI_GestureRecognizer* CreateTapGestureWithDistanceThreshold(
     int32_t count, int32_t fingers, double distanceThreshold);
 
-ArkUI_GestureRecognizer* CreateLongPressGesture(int32_t fingers, bool repeatResult, int32_t duration);
+CJMP_ArkUI_GestureRecognizer* CreateLongPressGesture(int32_t fingers, bool repeatResult, int32_t duration);
 
-ArkUI_GestureRecognizer* CreatePanGesture(int32_t fingersNum, ArkUI_GestureDirectionMask mask, double distanceNum);
+CJMP_ArkUI_GestureRecognizer* CreatePanGesture(int32_t fingersNum, CJMP_ArkUI_GestureDirectionMask mask, double distanceNum);
 
-ArkUI_GestureRecognizer* CreatePinchGesture(int32_t fingersNum, double distanceNum);
+CJMP_ArkUI_GestureRecognizer* CreatePinchGesture(int32_t fingersNum, double distanceNum);
 
-ArkUI_GestureRecognizer* CreateRotationGesture(int32_t fingersNum, double angleNum);
+CJMP_ArkUI_GestureRecognizer* CreateRotationGesture(int32_t fingersNum, double angleNum);
 
-ArkUI_GestureRecognizer* CreateSwipeGesture(int32_t fingersNum, ArkUI_GestureDirectionMask directions, double speedNum);
+CJMP_ArkUI_GestureRecognizer* CreateSwipeGesture(int32_t fingersNum, CJMP_ArkUI_GestureDirectionMask directions, double speedNum);
 
-void DisposeGesture(ArkUI_GestureRecognizer* recognizer);
+void DisposeGesture(CJMP_ArkUI_GestureRecognizer* recognizer);
 
-int32_t SetGestureEventTarget(ArkUI_GestureRecognizer* recognizer, ArkUI_GestureEventActionTypeMask mask,
-    void* extraParam, void (*targetReceiver)(ArkUI_GestureEvent* event, void* extraParam));
+int32_t SetGestureEventTarget(CJMP_ArkUI_GestureRecognizer* recognizer, CJMP_ArkUI_GestureEventActionTypeMask mask,
+    void* extraParam, void (*targetReceiver)(CJMP_ArkUI_GestureEvent* event, void* extraParam));
 
-int32_t AddGestureToNode(ArkUI_NodeHandle node, ArkUI_GestureRecognizer* recognizer, ArkUI_GesturePriority priorityNum,
-    ArkUI_GestureMask mask);
+int32_t AddGestureToNode(CJMP_ArkUI_NodeHandle node, CJMP_ArkUI_GestureRecognizer* recognizer, CJMP_ArkUI_GesturePriority priorityNum,
+    CJMP_ArkUI_GestureMask mask);
 
-int32_t RemoveGestureFromNode(ArkUI_NodeHandle node, ArkUI_GestureRecognizer* recognizer);
+int32_t RemoveGestureFromNode(CJMP_ArkUI_NodeHandle node, CJMP_ArkUI_GestureRecognizer* recognizer);
 
-ArkUI_GestureRecognizerType GetGestureType(ArkUI_GestureRecognizer* recognizer);
+CJMP_ArkUI_GestureRecognizerType GetGestureType(CJMP_ArkUI_GestureRecognizer* recognizer);
 
-ArkUI_GestureRecognizer* CreateGroupGesture(ArkUI_GroupGestureMode gestureMode);
+CJMP_ArkUI_GestureRecognizer* CreateGroupGesture(CJMP_ArkUI_GroupGestureMode gestureMode);
 
-int32_t AddChildGesture(ArkUI_GestureRecognizer* group, ArkUI_GestureRecognizer* child);
+int32_t AddChildGesture(CJMP_ArkUI_GestureRecognizer* group, CJMP_ArkUI_GestureRecognizer* child);
 
-int32_t RemoveChildGesture(ArkUI_GestureRecognizer* group, ArkUI_GestureRecognizer* child);
+int32_t RemoveChildGesture(CJMP_ArkUI_GestureRecognizer* group, CJMP_ArkUI_GestureRecognizer* child);
 
-void HandleGestureEvent(ArkUINodeEvent* event);
+void HandleGestureEvent(CJMP_ArkUINodeEvent* event);
 
 int32_t SetGestureInterrupterToNode(
-    ArkUI_NodeHandle node, ArkUI_GestureInterruptResult (*interrupter)(ArkUI_GestureInterruptInfo* info));
+    CJMP_ArkUI_NodeHandle node, CJMP_ArkUI_GestureInterruptResult (*interrupter)(CJMP_ArkUI_GestureInterruptInfo* info));
 
-int32_t SetInnerGestureParallelTo(ArkUI_NodeHandle node, void* userData,
-    ArkUI_GestureRecognizer* (*parallelInnerGesture)(ArkUI_ParallelInnerGestureEvent* event));
+int32_t SetInnerGestureParallelTo(CJMP_ArkUI_NodeHandle node, void* userData,
+    CJMP_ArkUI_GestureRecognizer* (*parallelInnerGesture)(CJMP_ArkUI_ParallelInnerGestureEvent* event));
 
 }; // namespace OHOS::Ace::GestureModel
 #endif

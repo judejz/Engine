@@ -65,7 +65,7 @@ public:
 
         // transparent touch event
         auto gestureHub = wrapperNode->GetOrCreateGestureEventHub();
-        gestureHub->SetHitTestMode(HitTestMode::HTMTRANSPARENT_SELF);
+        gestureHub->SetHitTestMode(CJMP_HitTestMode::HTMTRANSPARENT_SELF);
         return wrapperNode;
     };
 };

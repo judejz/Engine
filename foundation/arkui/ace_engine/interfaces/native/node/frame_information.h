@@ -12,8 +12,8 @@
  * See the License for the specific language governing permissions and
  * limitations under the License.
  */
-#ifndef ARKUI_NATIVE_FRAME_INFORMATION_H
-#define ARKUI_NATIVE_FRAME_INFORMATION_H
+#ifndef CJMP_ARKUI_NATIVE_FRAME_INFORMATION_H
+#define CJMP_ARKUI_NATIVE_FRAME_INFORMATION_H
 
 #include <string>
 
@@ -24,9 +24,9 @@
 extern "C" {
 #endif
 
-struct ArkUI_ImageAnimatorFrameInfo {
+struct CJMP_ArkUI_ImageAnimatorFrameInfo {
     std::string src;
-    ArkUI_DrawableDescriptor* drawableDescriptor;
+    CJMP_ArkUI_DrawableDescriptor* drawableDescriptor;
     std::optional<int32_t> width;
     std::optional<int32_t> height;
     std::optional<int32_t> top;

@@ -23,8 +23,8 @@ namespace OHOS {
 namespace Rosen {
 namespace Drawing {
 enum class RegionOp {
-    DIFFERENCE,
-    INTERSECT,
+    CJMP_DIFFERENCE,
+    CJMP_INTERSECT,
     UNION,
     XOR,
     REVERSE_DIFFERENCE,

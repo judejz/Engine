@@ -30,27 +30,27 @@ using namespace Drawing;
 
 static const std::string G_SYSTEM_FONT_DIR = "/system/fonts/";
 
-static MemoryStream* CastToMemoryStream(OH_Drawing_MemoryStream* cCanvas)
+static MemoryStream* CastToMemoryStream(CJMP_Drawing_MemoryStream* cCanvas)
 {
     return reinterpret_cast<MemoryStream*>(cCanvas);
 }
 
-OH_Drawing_Typeface* OH_Drawing_TypefaceCreateDefault()
+CJMP_Drawing_Typeface* CJMP_Drawing_TypefaceCreateDefault()
 {
     std::shared_ptr<Typeface> typeface = g_LoadZhCnTypeface();
     if (typeface == nullptr) {
-        LOGE("OH_Drawing_TypefaceCreateDefault: create failed.");
+        LOGE("CJMP_Drawing_TypefaceCreateDefault: create failed.");
         return nullptr;
     }
-    OH_Drawing_Typeface* drawingTypeface = reinterpret_cast<OH_Drawing_Typeface*>(typeface.get());
+    CJMP_Drawing_Typeface* drawingTypeface = reinterpret_cast<CJMP_Drawing_Typeface*>(typeface.get());
     TypefaceMgr::GetInstance().Insert(drawingTypeface, typeface);
     return drawingTypeface;
 }
 
-OH_Drawing_Typeface* OH_Drawing_TypefaceCreateFromFile(const char* path, int index)
+CJMP_Drawing_Typeface* CJMP_Drawing_TypefaceCreateFromFile(const char* path, int index)
 {
     if (path == nullptr) {
-        g_drawingErrorCode = OH_DRAWING_ERROR_INVALID_PARAMETER;
+        g_drawingErrorCode = CJMP_DRAWING_ERROR_INVALID_PARAMETER;
         return nullptr;
     }
     std::shared_ptr<Typeface> typeface = Typeface::MakeFromFile(path, index);
@@ -63,19 +63,19 @@ OH_Drawing_Typeface* OH_Drawing_TypefaceCreateFromFile(const char* path, int ind
         Drawing::Typeface::GetTypefaceRegisterCallBack() != nullptr) {
         bool ret = Drawing::Typeface::GetTypefaceRegisterCallBack()(typeface);
         if (!ret) {
-            LOGE("OH_Drawing_TypefaceCreateFromFile: register typeface failed.");
+            LOGE("CJMP_Drawing_TypefaceCreateFromFile: register typeface failed.");
             return nullptr;
         }
     }
-    OH_Drawing_Typeface* drawingTypeface = reinterpret_cast<OH_Drawing_Typeface*>(typeface.get());
+    CJMP_Drawing_Typeface* drawingTypeface = reinterpret_cast<CJMP_Drawing_Typeface*>(typeface.get());
     TypefaceMgr::GetInstance().Insert(drawingTypeface, typeface);
     return drawingTypeface;
 }
 
-OH_Drawing_Typeface* OH_Drawing_TypefaceCreateFromStream(OH_Drawing_MemoryStream* cMemoryStream, int32_t index)
+CJMP_Drawing_Typeface* CJMP_Drawing_TypefaceCreateFromStream(CJMP_Drawing_MemoryStream* cMemoryStream, int32_t index)
 {
     if (cMemoryStream == nullptr) {
-        g_drawingErrorCode = OH_DRAWING_ERROR_INVALID_PARAMETER;
+        g_drawingErrorCode = CJMP_DRAWING_ERROR_INVALID_PARAMETER;
         return nullptr;
     }
     std::unique_ptr<MemoryStream> memoryStream(CastToMemoryStream(cMemoryStream));
@@ -86,16 +86,16 @@ OH_Drawing_Typeface* OH_Drawing_TypefaceCreateFromStream(OH_Drawing_MemoryStream
     if (Drawing::Typeface::GetTypefaceRegisterCallBack() != nullptr) {
         bool ret = Drawing::Typeface::GetTypefaceRegisterCallBack()(typeface);
         if (!ret) {
-            LOGE("OH_Drawing_TypefaceCreateFromStream: register typeface failed.");
+            LOGE("CJMP_Drawing_TypefaceCreateFromStream: register typeface failed.");
             return nullptr;
         }
     }
-    OH_Drawing_Typeface* drawingTypeface = reinterpret_cast<OH_Drawing_Typeface*>(typeface.get());
+    CJMP_Drawing_Typeface* drawingTypeface = reinterpret_cast<CJMP_Drawing_Typeface*>(typeface.get());
     TypefaceMgr::GetInstance().Insert(drawingTypeface, typeface);
     return drawingTypeface;
 }
 
-void OH_Drawing_TypefaceDestroy(OH_Drawing_Typeface* cTypeface)
+void CJMP_Drawing_TypefaceDestroy(CJMP_Drawing_Typeface* cTypeface)
 {
     if (cTypeface == nullptr) {
         return;

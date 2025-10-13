@@ -71,7 +71,7 @@ RefPtr<RenderContext> GetRenderContext(UINode* node)
     return context;
 }
 
-void AppendChild(ArkUINodeHandle node, ArkUINodeHandle child)
+void AppendChild(CJMP_ArkUINodeHandle node, CJMP_ArkUINodeHandle child)
 {
     auto* currentNode = reinterpret_cast<UINode*>(node);
     auto* childNode = reinterpret_cast<UINode*>(child);
@@ -80,7 +80,7 @@ void AppendChild(ArkUINodeHandle node, ArkUINodeHandle child)
     currentNode->MarkNeedFrameFlushDirty(NG::PROPERTY_UPDATE_MEASURE);
 }
 
-void InsertChildAfter(ArkUINodeHandle node, ArkUINodeHandle child, ArkUINodeHandle sibling)
+void InsertChildAfter(CJMP_ArkUINodeHandle node, CJMP_ArkUINodeHandle child, CJMP_ArkUINodeHandle sibling)
 {
     auto* currentNode = reinterpret_cast<UINode*>(node);
     auto* childNode = reinterpret_cast<UINode*>(child);
@@ -91,7 +91,7 @@ void InsertChildAfter(ArkUINodeHandle node, ArkUINodeHandle child, ArkUINodeHand
     currentNode->MarkNeedFrameFlushDirty(NG::PROPERTY_UPDATE_MEASURE);
 }
 
-void RemoveChild(ArkUINodeHandle node, ArkUINodeHandle child)
+void RemoveChild(CJMP_ArkUINodeHandle node, CJMP_ArkUINodeHandle child)
 {
     auto* currentNode = reinterpret_cast<UINode*>(node);
     auto* childNode = reinterpret_cast<UINode*>(child);
@@ -99,14 +99,14 @@ void RemoveChild(ArkUINodeHandle node, ArkUINodeHandle child)
     currentNode->MarkNeedFrameFlushDirty(NG::PROPERTY_UPDATE_MEASURE);
 }
 
-void ClearChildren(ArkUINodeHandle node)
+void ClearChildren(CJMP_ArkUINodeHandle node)
 {
     auto* currentNode = reinterpret_cast<UINode*>(node);
     currentNode->Clean();
     currentNode->MarkNeedFrameFlushDirty(NG::PROPERTY_UPDATE_MEASURE);
 }
 
-void SetClipToFrame(ArkUINodeHandle node, ArkUI_Bool useClip)
+void SetClipToFrame(CJMP_ArkUINodeHandle node, ArkUI_Bool useClip)
 {
     auto* currentNode = reinterpret_cast<UINode*>(node);
     auto renderContext = GetRenderContext(currentNode);
@@ -115,8 +115,8 @@ void SetClipToFrame(ArkUINodeHandle node, ArkUI_Bool useClip)
     renderContext->RequestNextFrame();
 }
 
-void SetRotation(ArkUINodeHandle node, ArkUI_Float32 rotationX, ArkUI_Float32 rotationY, ArkUI_Float32 rotationZ,
-    ArkUI_Int32 unitValue)
+void SetRotation(CJMP_ArkUINodeHandle node, ArkUI_Float32 rotationX, ArkUI_Float32 rotationY, ArkUI_Float32 rotationZ,
+    CJMP_ArkUI_Int32 unitValue)
 {
     auto* currentNode = reinterpret_cast<UINode*>(node);
     auto renderContext = GetRenderContext(currentNode);
@@ -129,7 +129,7 @@ void SetRotation(ArkUINodeHandle node, ArkUI_Float32 rotationX, ArkUI_Float32 ro
     renderContext->RequestNextFrame();
 }
 
-void SetShadowColor(ArkUINodeHandle node, uint32_t color)
+void SetShadowColor(CJMP_ArkUINodeHandle node, uint32_t color)
 {
     auto* currentNode = reinterpret_cast<UINode*>(node);
     auto renderContext = GetRenderContext(currentNode);
@@ -138,7 +138,7 @@ void SetShadowColor(ArkUINodeHandle node, uint32_t color)
     renderContext->RequestNextFrame();
 }
 
-void SetShadowOffset(ArkUINodeHandle node, ArkUI_Float32 offsetX, ArkUI_Float32 offsetY, ArkUI_Int32 unitValue)
+void SetShadowOffset(CJMP_ArkUINodeHandle node, ArkUI_Float32 offsetX, ArkUI_Float32 offsetY, CJMP_ArkUI_Int32 unitValue)
 {
     auto* currentNode = reinterpret_cast<UINode*>(node);
     auto renderContext = GetRenderContext(currentNode);
@@ -150,7 +150,7 @@ void SetShadowOffset(ArkUINodeHandle node, ArkUI_Float32 offsetX, ArkUI_Float32 
     renderContext->RequestNextFrame();
 }
 
-void SetLabel(ArkUINodeHandle node, ArkUI_CharPtr label)
+void SetLabel(CJMP_ArkUINodeHandle node, ArkUI_CharPtr label)
 {
     auto* currentNode = AceType::DynamicCast<FrameNode>(reinterpret_cast<UINode*>(node));
     CHECK_NULL_VOID(currentNode);
@@ -159,7 +159,7 @@ void SetLabel(ArkUINodeHandle node, ArkUI_CharPtr label)
     pattern->SetLabel(std::string(label));
 }
 
-void SetShadowAlpha(ArkUINodeHandle node, ArkUI_Float32 alpha)
+void SetShadowAlpha(CJMP_ArkUINodeHandle node, ArkUI_Float32 alpha)
 {
     auto* currentNode = reinterpret_cast<UINode*>(node);
     auto renderContext = GetRenderContext(currentNode);
@@ -168,7 +168,7 @@ void SetShadowAlpha(ArkUINodeHandle node, ArkUI_Float32 alpha)
     renderContext->RequestNextFrame();
 }
 
-void SetShadowElevation(ArkUINodeHandle node, ArkUI_Float32 elevation)
+void SetShadowElevation(CJMP_ArkUINodeHandle node, ArkUI_Float32 elevation)
 {
     auto* currentNode = reinterpret_cast<UINode*>(node);
     auto renderContext = GetRenderContext(currentNode);
@@ -177,7 +177,7 @@ void SetShadowElevation(ArkUINodeHandle node, ArkUI_Float32 elevation)
     renderContext->RequestNextFrame();
 }
 
-void SetShadowRadius(ArkUINodeHandle node, ArkUI_Float32 radius)
+void SetShadowRadius(CJMP_ArkUINodeHandle node, ArkUI_Float32 radius)
 {
     auto* currentNode = reinterpret_cast<UINode*>(node);
     auto renderContext = GetRenderContext(currentNode);
@@ -186,7 +186,7 @@ void SetShadowRadius(ArkUINodeHandle node, ArkUI_Float32 radius)
     renderContext->RequestNextFrame();
 }
 
-void Invalidate(ArkUINodeHandle node)
+void Invalidate(CJMP_ArkUINodeHandle node)
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_VOID(frameNode);
@@ -198,7 +198,7 @@ void Invalidate(ArkUINodeHandle node)
     renderContext->RequestNextFrame();
 }
 
-void SetScale(ArkUINodeHandle node, ArkUI_Float32 scaleX, ArkUI_Float32 scaleY)
+void SetScale(CJMP_ArkUINodeHandle node, ArkUI_Float32 scaleX, ArkUI_Float32 scaleY)
 {
     auto* currentNode = reinterpret_cast<UINode*>(node);
     auto renderContext = GetRenderContext(currentNode);
@@ -207,7 +207,7 @@ void SetScale(ArkUINodeHandle node, ArkUI_Float32 scaleX, ArkUI_Float32 scaleY)
     renderContext->RequestNextFrame();
 }
 
-void SetRenderNodeBackgroundColor(ArkUINodeHandle node, uint32_t colorValue)
+void SetRenderNodeBackgroundColor(CJMP_ArkUINodeHandle node, uint32_t colorValue)
 {
     auto* currentNode = reinterpret_cast<UINode*>(node);
     auto renderContext = GetRenderContext(currentNode);
@@ -216,7 +216,7 @@ void SetRenderNodeBackgroundColor(ArkUINodeHandle node, uint32_t colorValue)
     renderContext->RequestNextFrame();
 }
 
-void SetPivot(ArkUINodeHandle node, ArkUI_Float32 pivotX, ArkUI_Float32 pivotY)
+void SetPivot(CJMP_ArkUINodeHandle node, ArkUI_Float32 pivotX, ArkUI_Float32 pivotY)
 {
     auto* currentNode = reinterpret_cast<UINode*>(node);
     auto renderContext = GetRenderContext(currentNode);
@@ -226,7 +226,7 @@ void SetPivot(ArkUINodeHandle node, ArkUI_Float32 pivotX, ArkUI_Float32 pivotY)
 }
 
 void SetFrame(
-    ArkUINodeHandle node, ArkUI_Float32 positionX, ArkUI_Float32 positionY, ArkUI_Float32 width, ArkUI_Float32 height)
+    CJMP_ArkUINodeHandle node, ArkUI_Float32 positionX, ArkUI_Float32 positionY, ArkUI_Float32 width, ArkUI_Float32 height)
 {
     auto* currentNode = reinterpret_cast<UINode*>(node);
     auto renderContext = GetRenderContext(currentNode);
@@ -237,7 +237,7 @@ void SetFrame(
     renderContext->RequestNextFrame();
 }
 
-void SetSize(ArkUINodeHandle node, ArkUI_Float32 width, ArkUI_Float32 height, ArkUI_Int32 unitValue)
+void SetSize(CJMP_ArkUINodeHandle node, ArkUI_Float32 width, ArkUI_Float32 height, CJMP_ArkUI_Int32 unitValue)
 {
     auto* currentNode = reinterpret_cast<UINode*>(node);
     auto* frameNode = AceType::DynamicCast<FrameNode>(currentNode);
@@ -250,7 +250,7 @@ void SetSize(ArkUINodeHandle node, ArkUI_Float32 width, ArkUI_Float32 height, Ar
     frameNode->MarkDirtyNode(NG::PROPERTY_UPDATE_MEASURE);
 }
 
-void SetPosition(ArkUINodeHandle node, ArkUI_Float32 xAxis, ArkUI_Float32 yAxis, ArkUI_Int32 unitValue)
+void SetPosition(CJMP_ArkUINodeHandle node, ArkUI_Float32 xAxis, ArkUI_Float32 yAxis, CJMP_ArkUI_Int32 unitValue)
 {
     auto* currentNode = reinterpret_cast<UINode*>(node);
     auto* frameNode = AceType::DynamicCast<FrameNode>(currentNode);
@@ -268,7 +268,7 @@ void SetPosition(ArkUINodeHandle node, ArkUI_Float32 xAxis, ArkUI_Float32 yAxis,
     renderContext->RequestNextFrame();
 }
 
-void SetOpacity(ArkUINodeHandle node, ArkUI_Float32 opacity)
+void SetOpacity(CJMP_ArkUINodeHandle node, ArkUI_Float32 opacity)
 {
     auto* currentNode = reinterpret_cast<UINode*>(node);
     auto renderContext = GetRenderContext(currentNode);
@@ -277,7 +277,7 @@ void SetOpacity(ArkUINodeHandle node, ArkUI_Float32 opacity)
     renderContext->RequestNextFrame();
 }
 
-void SetTranslate(ArkUINodeHandle node, ArkUI_Float32 translateX, ArkUI_Float32 translateY, ArkUI_Float32 translateZ)
+void SetTranslate(CJMP_ArkUINodeHandle node, ArkUI_Float32 translateX, ArkUI_Float32 translateY, ArkUI_Float32 translateZ)
 {
     auto* currentNode = reinterpret_cast<UINode*>(node);
     auto renderContext = GetRenderContext(currentNode);
@@ -286,7 +286,7 @@ void SetTranslate(ArkUINodeHandle node, ArkUI_Float32 translateX, ArkUI_Float32 
     renderContext->RequestNextFrame();
 }
 
-void SetBorderStyle(ArkUINodeHandle node, ArkUI_Int32 left, ArkUI_Int32 top, ArkUI_Int32 right, ArkUI_Int32 bottom)
+void SetBorderStyle(CJMP_ArkUINodeHandle node, CJMP_ArkUI_Int32 left, CJMP_ArkUI_Int32 top, CJMP_ArkUI_Int32 right, CJMP_ArkUI_Int32 bottom)
 {
     auto* currentNode = reinterpret_cast<UINode*>(node);
     auto renderContext = GetRenderContext(currentNode);
@@ -299,8 +299,8 @@ void SetBorderStyle(ArkUINodeHandle node, ArkUI_Int32 left, ArkUI_Int32 top, Ark
     renderContext->UpdateBorderStyle(borderStyleProperty);
 }
 
-void SetBorderWidth(ArkUINodeHandle node, ArkUI_Float32 left, ArkUI_Float32 top, ArkUI_Float32 right,
-    ArkUI_Float32 bottom, ArkUI_Int32 unitValue)
+void SetBorderWidth(CJMP_ArkUINodeHandle node, ArkUI_Float32 left, ArkUI_Float32 top, ArkUI_Float32 right,
+    ArkUI_Float32 bottom, CJMP_ArkUI_Int32 unitValue)
 {
     auto* currentNode = reinterpret_cast<UINode*>(node);
     CHECK_NULL_VOID(currentNode);
@@ -318,7 +318,7 @@ void SetBorderWidth(ArkUINodeHandle node, ArkUI_Float32 left, ArkUI_Float32 top,
     layoutProperty->UpdateBorderWidth(borderWidthProperty);
 }
 
-void SetBorderColor(ArkUINodeHandle node, uint32_t left, uint32_t top, uint32_t right, uint32_t bottom)
+void SetBorderColor(CJMP_ArkUINodeHandle node, uint32_t left, uint32_t top, uint32_t right, uint32_t bottom)
 {
     auto* currentNode = reinterpret_cast<UINode*>(node);
     CHECK_NULL_VOID(currentNode);
@@ -333,8 +333,8 @@ void SetBorderColor(ArkUINodeHandle node, uint32_t left, uint32_t top, uint32_t 
     renderContext->UpdateBorderColor(borderColorProperty);
 }
 
-void SetBorderRadius(ArkUINodeHandle node, ArkUI_Float32 topLeft, ArkUI_Float32 topRight, ArkUI_Float32 bottomLeft,
-    ArkUI_Float32 bottomRight, ArkUI_Int32 unitValue)
+void SetBorderRadius(CJMP_ArkUINodeHandle node, ArkUI_Float32 topLeft, ArkUI_Float32 topRight, ArkUI_Float32 bottomLeft,
+    ArkUI_Float32 bottomRight, CJMP_ArkUI_Int32 unitValue)
 {
     auto* currentNode = reinterpret_cast<UINode*>(node);
     CHECK_NULL_VOID(currentNode);
@@ -346,7 +346,7 @@ void SetBorderRadius(ArkUINodeHandle node, ArkUI_Float32 topLeft, ArkUI_Float32 
     renderContext->UpdateBorderRadius(borderRadiusProperty);
 }
 
-void SetRectMask(ArkUINodeHandle node, ArkUI_Float32 rectX, ArkUI_Float32 rectY, ArkUI_Float32 rectW,
+void SetRectMask(CJMP_ArkUINodeHandle node, ArkUI_Float32 rectX, ArkUI_Float32 rectY, ArkUI_Float32 rectW,
     ArkUI_Float32 rectH, ArkUI_Uint32 fillColor, ArkUI_Uint32 strokeColor, ArkUI_Float32 strokeWidth)
 {
     auto* currentNode = reinterpret_cast<UINode*>(node);
@@ -360,7 +360,7 @@ void SetRectMask(ArkUINodeHandle node, ArkUI_Float32 rectX, ArkUI_Float32 rectY,
     renderContext->RequestNextFrame();
 }
 
-void SetCircleMask(ArkUINodeHandle node, ArkUI_Float32 centerXValue, ArkUI_Float32 centerYValue,
+void SetCircleMask(CJMP_ArkUINodeHandle node, ArkUI_Float32 centerXValue, ArkUI_Float32 centerYValue,
     ArkUI_Float32 radiusValue, ArkUI_Uint32 fillColor, ArkUI_Uint32 strokeColor, ArkUI_Float32 strokeWidth)
 {
     auto* currentNode = reinterpret_cast<UINode*>(node);
@@ -382,7 +382,7 @@ void SetCircleMask(ArkUINodeHandle node, ArkUI_Float32 centerXValue, ArkUI_Float
     renderContext->RequestNextFrame();
 }
 
-void SetRoundRectMask(ArkUINodeHandle node, const ArkUI_Float32* roundRect, const ArkUI_Uint32 roundRectSize,
+void SetRoundRectMask(CJMP_ArkUINodeHandle node, const ArkUI_Float32* roundRect, const ArkUI_Uint32 roundRectSize,
     ArkUI_Uint32 fillColor, ArkUI_Uint32 strokeColor, ArkUI_Float32 strokeWidth)
 {
     auto* currentNode = reinterpret_cast<UINode*>(node);
@@ -409,7 +409,7 @@ void SetRoundRectMask(ArkUINodeHandle node, const ArkUI_Float32* roundRect, cons
     renderContext->RequestNextFrame();
 }
 
-void SetOvalMask(ArkUINodeHandle node, ArkUI_Float32 rectX, ArkUI_Float32 rectY, ArkUI_Float32 rectW,
+void SetOvalMask(CJMP_ArkUINodeHandle node, ArkUI_Float32 rectX, ArkUI_Float32 rectY, ArkUI_Float32 rectW,
     ArkUI_Float32 rectH, ArkUI_Uint32 fillColor, ArkUI_Uint32 strokeColor, ArkUI_Float32 strokeWidth)
 {
     auto* currentNode = reinterpret_cast<UINode*>(node);
@@ -423,7 +423,7 @@ void SetOvalMask(ArkUINodeHandle node, ArkUI_Float32 rectX, ArkUI_Float32 rectY,
     renderContext->RequestNextFrame();
 }
 
-void SetCommandPathMask(ArkUINodeHandle node, ArkUI_CharPtr commands, ArkUI_Uint32 fillColor, ArkUI_Uint32 strokeColor,
+void SetCommandPathMask(CJMP_ArkUINodeHandle node, ArkUI_CharPtr commands, ArkUI_Uint32 fillColor, ArkUI_Uint32 strokeColor,
     ArkUI_Float32 strokeWidth)
 {
     auto* currentNode = reinterpret_cast<UINode*>(node);
@@ -437,7 +437,7 @@ void SetCommandPathMask(ArkUINodeHandle node, ArkUI_CharPtr commands, ArkUI_Uint
 }
 
 void SetRectClip(
-    ArkUINodeHandle node, ArkUI_Float32 rectX, ArkUI_Float32 rectY, ArkUI_Float32 rectW, ArkUI_Float32 rectH)
+    CJMP_ArkUINodeHandle node, ArkUI_Float32 rectX, ArkUI_Float32 rectY, ArkUI_Float32 rectW, ArkUI_Float32 rectH)
 {
     auto* currentNode = reinterpret_cast<UINode*>(node);
     CHECK_NULL_VOID(currentNode);
@@ -450,7 +450,7 @@ void SetRectClip(
 }
 
 void SetCircleClip(
-    ArkUINodeHandle node, ArkUI_Float32 centerXValue, ArkUI_Float32 centerYValue, ArkUI_Float32 radiusValue)
+    CJMP_ArkUINodeHandle node, ArkUI_Float32 centerXValue, ArkUI_Float32 centerYValue, ArkUI_Float32 radiusValue)
 {
     auto* currentNode = reinterpret_cast<UINode*>(node);
     CHECK_NULL_VOID(currentNode);
@@ -469,7 +469,7 @@ void SetCircleClip(
     renderContext->RequestNextFrame();
 }
 
-void SetRoundRectClip(ArkUINodeHandle node, const ArkUI_Float32* roundRect, const ArkUI_Uint32 roundRectSize)
+void SetRoundRectClip(CJMP_ArkUINodeHandle node, const ArkUI_Float32* roundRect, const ArkUI_Uint32 roundRectSize)
 {
     auto* currentNode = reinterpret_cast<UINode*>(node);
     CHECK_NULL_VOID(currentNode);
@@ -494,7 +494,7 @@ void SetRoundRectClip(ArkUINodeHandle node, const ArkUI_Float32* roundRect, cons
 }
 
 void SetOvalClip(
-    ArkUINodeHandle node, ArkUI_Float32 rectX, ArkUI_Float32 rectY, ArkUI_Float32 rectW, ArkUI_Float32 rectH)
+    CJMP_ArkUINodeHandle node, ArkUI_Float32 rectX, ArkUI_Float32 rectY, ArkUI_Float32 rectW, ArkUI_Float32 rectH)
 {
     auto* currentNode = reinterpret_cast<UINode*>(node);
     CHECK_NULL_VOID(currentNode);
@@ -506,7 +506,7 @@ void SetOvalClip(
     renderContext->RequestNextFrame();
 }
 
-void SetCommandPathClip(ArkUINodeHandle node, ArkUI_CharPtr commands)
+void SetCommandPathClip(CJMP_ArkUINodeHandle node, ArkUI_CharPtr commands)
 {
     auto* currentNode = reinterpret_cast<UINode*>(node);
     CHECK_NULL_VOID(currentNode);
@@ -517,7 +517,7 @@ void SetCommandPathClip(ArkUINodeHandle node, ArkUI_CharPtr commands)
     renderContext->RequestNextFrame();
 }
 
-void SetMarkNodeGroup(ArkUINodeHandle node, ArkUI_Bool isNodeGroup)
+void SetMarkNodeGroup(CJMP_ArkUINodeHandle node, ArkUI_Bool isNodeGroup)
 {
     auto* currentNode = reinterpret_cast<UINode*>(node);
     CHECK_NULL_VOID(currentNode);

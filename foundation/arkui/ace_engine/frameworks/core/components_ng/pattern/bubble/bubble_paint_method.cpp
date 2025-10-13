@@ -344,7 +344,7 @@ void BubblePaintMethod::PaintDefaultBubble(RSCanvas& canvas)
     path_.AddRoundRect(
         rect.GetRect(), border_.TopLeftRadius().GetX().ConvertToPx(), border_.TopRightRadius().GetX().ConvertToPx());
     canvas.Save();
-    canvas.ClipPath(path_, RSClipOp::DIFFERENCE, true);
+    canvas.ClipPath(path_, RSClipOp::CJMP_DIFFERENCE, true);
     PaintShadow(path_, ShadowConfig::DefaultShadowM, canvas);
     canvas.Restore();
     canvas.DrawRoundRect(rect);
@@ -371,7 +371,7 @@ void BubblePaintMethod::PaintBubbleWithArrow(RSCanvas& canvas, PaintWrapper* pai
 {
     BuildCompletePath(path_);
     canvas.Save();
-    canvas.ClipPath(path_, RSClipOp::DIFFERENCE, true);
+    canvas.ClipPath(path_, RSClipOp::CJMP_DIFFERENCE, true);
     if (!needPaintOuterBorder_) {
         PaintShadow(path_, ShadowConfig::DefaultShadowM, canvas);
     }

@@ -18,8 +18,8 @@
 #define BLEND_MODE_H
 
 #ifdef WINDOWS_PLATFORM
-#ifdef DIFFERENCE
-#undef DIFFERENCE
+#ifdef CJMP_DIFFERENCE
+#undef CJMP_DIFFERENCE
 #endif
 #endif
 
@@ -49,7 +49,7 @@ enum class BlendMode {
     COLOR_BURN,
     HARD_LIGHT,
     SOFT_LIGHT,
-    DIFFERENCE,
+    CJMP_DIFFERENCE,
     EXCLUSION,
     MULTIPLY,
     HUE,

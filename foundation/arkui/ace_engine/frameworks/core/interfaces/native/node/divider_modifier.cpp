@@ -28,7 +28,7 @@ constexpr bool DEFAULT_DIVIDER_VERTICAL = false;
 const Dimension DEFAULT_DIVIDER_STROKE_WIDTH(1, DimensionUnit::PX);
 const LineCap DEFAULT_DIVIDER_LINE_CAP = LineCap::BUTT;
 
-void SetDividerStrokeWidth(ArkUINodeHandle node, ArkUI_Float32 value, int32_t unit)
+void SetDividerStrokeWidth(CJMP_ArkUINodeHandle node, ArkUI_Float32 value, int32_t unit)
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_VOID(frameNode);
@@ -36,14 +36,14 @@ void SetDividerStrokeWidth(ArkUINodeHandle node, ArkUI_Float32 value, int32_t un
     DividerModelNG::StrokeWidth(frameNode, strokeWidthDimension);
 }
 
-void ResetDividerStrokeWidth(ArkUINodeHandle node)
+void ResetDividerStrokeWidth(CJMP_ArkUINodeHandle node)
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_VOID(frameNode);
     DividerModelNG::StrokeWidth(frameNode, DEFAULT_DIVIDER_STROKE_WIDTH);
 }
 
-void SetDividerLineCap(ArkUINodeHandle node, int32_t lineCap)
+void SetDividerLineCap(CJMP_ArkUINodeHandle node, int32_t lineCap)
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_VOID(frameNode);
@@ -58,21 +58,21 @@ void SetDividerLineCap(ArkUINodeHandle node, int32_t lineCap)
     DividerModelNG::LineCap(frameNode, lineCapStyle);
 }
 
-void ResetDividerLineCap(ArkUINodeHandle node)
+void ResetDividerLineCap(CJMP_ArkUINodeHandle node)
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_VOID(frameNode);
     DividerModelNG::LineCap(frameNode, DEFAULT_DIVIDER_LINE_CAP);
 }
 
-void SetDividerColor(ArkUINodeHandle node, uint32_t color)
+void SetDividerColor(CJMP_ArkUINodeHandle node, uint32_t color)
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_VOID(frameNode);
     DividerModelNG::SetDividerColor(frameNode, Color(color));
 }
 
-void ResetDividerColor(ArkUINodeHandle node)
+void ResetDividerColor(CJMP_ArkUINodeHandle node)
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_VOID(frameNode);
@@ -82,14 +82,14 @@ void ResetDividerColor(ArkUINodeHandle node)
     DividerModelNG::SetDividerColor(frameNode, dividerColor);
 }
 
-void SetDividerVertical(ArkUINodeHandle node, ArkUI_Bool value)
+void SetDividerVertical(CJMP_ArkUINodeHandle node, ArkUI_Bool value)
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_VOID(frameNode);
     DividerModelNG::SetVertical(frameNode, value);
 }
 
-void ResetDividerVertical(ArkUINodeHandle node)
+void ResetDividerVertical(CJMP_ArkUINodeHandle node)
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_VOID(frameNode);

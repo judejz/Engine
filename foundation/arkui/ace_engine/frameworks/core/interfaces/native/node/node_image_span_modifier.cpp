@@ -32,35 +32,35 @@ constexpr VerticalAlign DEFAULT_VERTICAL_ALIGN = VerticalAlign::BOTTOM;
 constexpr ImageFit DEFAULT_OBJECT_FIT = ImageFit::COVER;
 constexpr Dimension DEFAULT_BASELINE_OFFSET { 0.0, DimensionUnit::FP };
 
-void SetImageSpanVerticalAlign(ArkUINodeHandle node, int32_t value)
+void SetImageSpanVerticalAlign(CJMP_ArkUINodeHandle node, int32_t value)
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_VOID(frameNode);
     ImageSpanView::SetVerticalAlign(frameNode, static_cast<VerticalAlign>(value));
 }
 
-int32_t GetImageSpanVerticalAlign(ArkUINodeHandle node)
+int32_t GetImageSpanVerticalAlign(CJMP_ArkUINodeHandle node)
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_RETURN(frameNode, static_cast<int32_t>(DEFAULT_VERTICAL_ALIGN));
     return static_cast<int32_t>(ImageSpanView::GetVerticalAlign(frameNode));
 }
 
-void ResetImageSpanVerticalAlign(ArkUINodeHandle node)
+void ResetImageSpanVerticalAlign(CJMP_ArkUINodeHandle node)
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_VOID(frameNode);
     ImageSpanView::SetVerticalAlign(frameNode, DEFAULT_VERTICAL_ALIGN);
 }
 
-void SetImageSpanObjectFit(ArkUINodeHandle node, int32_t value)
+void SetImageSpanObjectFit(CJMP_ArkUINodeHandle node, int32_t value)
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_VOID(frameNode);
     ImageModelNG::SetImageFit(frameNode, static_cast<ImageFit>(value));
 }
 
-int32_t GetImageSpanObjectFit(ArkUINodeHandle node)
+int32_t GetImageSpanObjectFit(CJMP_ArkUINodeHandle node)
 {
     int32_t defaultObjectFit = static_cast<int32_t>(DEFAULT_OBJECT_FIT);
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
@@ -68,7 +68,7 @@ int32_t GetImageSpanObjectFit(ArkUINodeHandle node)
     return static_cast<int32_t>(ImageModelNG::GetObjectFit(frameNode));
 }
 
-void ResetImageSpanObjectFit(ArkUINodeHandle node)
+void ResetImageSpanObjectFit(CJMP_ArkUINodeHandle node)
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_VOID(frameNode);
@@ -76,7 +76,7 @@ void ResetImageSpanObjectFit(ArkUINodeHandle node)
 }
 
 void SetImageSpanTextBackgroundStyle(
-    ArkUINodeHandle node, ArkUI_Uint32 color, const ArkUI_Float32* values, const ArkUI_Int32* units, ArkUI_Int32 length)
+    CJMP_ArkUINodeHandle node, ArkUI_Uint32 color, const ArkUI_Float32* values, const CJMP_ArkUI_Int32* units, CJMP_ArkUI_Int32 length)
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_VOID(frameNode);
@@ -95,7 +95,7 @@ void SetImageSpanTextBackgroundStyle(
     ImageSpanView::SetPlaceHolderStyle(frameNode, font);
 }
 
-void ResetImageSpanTextBackgroundStyle(ArkUINodeHandle node)
+void ResetImageSpanTextBackgroundStyle(CJMP_ArkUINodeHandle node)
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_VOID(frameNode);
@@ -111,7 +111,7 @@ void ResetImageSpanTextBackgroundStyle(ArkUINodeHandle node)
     ImageSpanView::SetPlaceHolderStyle(frameNode, font);
 }
 
-void GetImageSpanTextBackgroundStyle(ArkUINodeHandle node, ArkUITextBackgroundStyleOptions* options)
+void GetImageSpanTextBackgroundStyle(CJMP_ArkUINodeHandle node, ArkUITextBackgroundStyleOptions* options)
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_VOID(frameNode);
@@ -123,21 +123,21 @@ void GetImageSpanTextBackgroundStyle(ArkUINodeHandle node, ArkUITextBackgroundSt
     options->bottomLeft = styleOptions.backgroundRadius->radiusBottomLeft->Value();
 }
 
-void SetImageSpanBaselineOffset(ArkUINodeHandle node, ArkUI_Float32 value, ArkUI_Int32 unit)
+void SetImageSpanBaselineOffset(CJMP_ArkUINodeHandle node, ArkUI_Float32 value, CJMP_ArkUI_Int32 unit)
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_VOID(frameNode);
     ImageSpanView::SetBaselineOffset(frameNode, CalcDimension(value, (DimensionUnit)unit));
 }
 
-void ResetImageSpanBaselineOffset(ArkUINodeHandle node)
+void ResetImageSpanBaselineOffset(CJMP_ArkUINodeHandle node)
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_VOID(frameNode);
     ImageSpanView::SetBaselineOffset(frameNode, DEFAULT_BASELINE_OFFSET);
 }
 
-void SetImageSpanOnComplete(ArkUINodeHandle node, void* callback)
+void SetImageSpanOnComplete(CJMP_ArkUINodeHandle node, void* callback)
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_VOID(frameNode);
@@ -149,14 +149,14 @@ void SetImageSpanOnComplete(ArkUINodeHandle node, void* callback)
     }
 }
 
-void ResetImageSpanOnComplete(ArkUINodeHandle node)
+void ResetImageSpanOnComplete(CJMP_ArkUINodeHandle node)
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_VOID(frameNode);
     ImageSpanView::SetOnComplete(frameNode, nullptr);
 }
 
-void SetImageSpanOnError(ArkUINodeHandle node, void* callback)
+void SetImageSpanOnError(CJMP_ArkUINodeHandle node, void* callback)
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_VOID(frameNode);
@@ -168,7 +168,7 @@ void SetImageSpanOnError(ArkUINodeHandle node, void* callback)
     }
 }
 
-void ResetImageSpanOnError(ArkUINodeHandle node)
+void ResetImageSpanOnError(CJMP_ArkUINodeHandle node)
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_VOID(frameNode);

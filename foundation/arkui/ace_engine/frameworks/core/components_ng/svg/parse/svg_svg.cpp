@@ -63,12 +63,12 @@ void SvgSvg::AdjustContentAreaByViewBox(RSCanvas& canvas, const Size& viewPort)
     if (LessOrEqual(viewBox.Width(), 0.0) || LessOrEqual(viewBox.Height(), 0.0)) {
         RSRect clipRect(0.0f, 0.0f, LessNotEqual(svgSize.Width(), 0.0) ? viewPort.Width() : svgSize.Width(),
             LessNotEqual(svgSize.Height(), 0.0) ? viewPort.Height() : svgSize.Height());
-        canvas.ClipRect(clipRect, RSClipOp::INTERSECT);
+        canvas.ClipRect(clipRect, RSClipOp::CJMP_INTERSECT);
         return;
     }
     if (LessNotEqual(svgSize.Width(), 0.0) && LessNotEqual(svgSize.Height(), 0.0)) {
         RSRect clipRect(0.0f, 0.0f, viewPort.Width(), viewPort.Height());
-        canvas.ClipRect(clipRect, RSClipOp::INTERSECT);
+        canvas.ClipRect(clipRect, RSClipOp::CJMP_INTERSECT);
         auto scale = std::min(viewPort.Width() / viewBox.Width(), viewPort.Height() / viewBox.Height());
         auto translateX = (viewPort.Width() - viewBox.Width() * scale) * HALF;
         auto translateY = (viewPort.Height() - viewBox.Height() * scale) * HALF;
@@ -79,7 +79,7 @@ void SvgSvg::AdjustContentAreaByViewBox(RSCanvas& canvas, const Size& viewPort)
     }
     if (LessNotEqual(svgSize.Width(), 0.0)) {
         RSRect clipRect(0.0f, 0.0f, viewBox.Width() / viewBox.Height() * svgSize.Height(), svgSize.Height());
-        canvas.ClipRect(clipRect, RSClipOp::INTERSECT);
+        canvas.ClipRect(clipRect, RSClipOp::CJMP_INTERSECT);
         auto scaleY = svgSize.Height() / viewBox.Height();
         canvas.Scale(scaleY, scaleY);
         canvas.Translate(-1 * viewBox.Left(), -1 * viewBox.Top());
@@ -87,14 +87,14 @@ void SvgSvg::AdjustContentAreaByViewBox(RSCanvas& canvas, const Size& viewPort)
     }
     if (LessNotEqual(svgSize.Height(), 0.0)) {
         RSRect clipRect(0.0f, 0.0f, svgSize.Width(), viewBox.Height() / viewBox.Width() * svgSize.Width());
-        canvas.ClipRect(clipRect, RSClipOp::INTERSECT);
+        canvas.ClipRect(clipRect, RSClipOp::CJMP_INTERSECT);
         auto scaleX = svgSize.Width() / viewBox.Width();
         canvas.Scale(scaleX, scaleX);
         canvas.Translate(-1 * viewBox.Left(), -1 * viewBox.Top());
         return;
     }
     RSRect clipRect(0.0f, 0.0f, svgSize.Width(), svgSize.Height());
-    canvas.ClipRect(clipRect, RSClipOp::INTERSECT);
+    canvas.ClipRect(clipRect, RSClipOp::CJMP_INTERSECT);
     auto scale = std::min(svgSize.Width() / viewBox.Width(), svgSize.Height() / viewBox.Height());
     auto translateX = (svgSize.Width() - viewBox.Width() * scale) * HALF;
     auto translateY = (svgSize.Height() - viewBox.Height() * scale) * HALF;

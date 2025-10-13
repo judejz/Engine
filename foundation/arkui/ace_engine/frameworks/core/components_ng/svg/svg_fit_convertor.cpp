@@ -138,6 +138,6 @@ void SvgFitConvertor::AdjustContentFit(
 void SvgFitConvertor::DrawNothing(RSCanvas& canvas)
 {
     RSRect clipRect(0.0f, 0.0f, 0.0f, 0.0f);
-    canvas.ClipRect(clipRect, RSClipOp::INTERSECT);
+    canvas.ClipRect(clipRect, RSClipOp::CJMP_INTERSECT);
 }
 } // namespace OHOS::Ace::NG

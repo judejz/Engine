@@ -82,7 +82,7 @@ RefPtr<UnifiedData> UdmfClientImpl::TransformUnifiedDataForNative(void* rawData)
 {
     CHECK_NULL_RETURN(rawData, nullptr);
     auto udData = AceType::MakeRefPtr<UnifiedDataImpl>();
-    auto udmfData = static_cast<OH_UdmfData*>(rawData);
+    auto udmfData = static_cast<CJMP_UdmfData*>(rawData);
     CHECK_NULL_RETURN(udmfData, nullptr);
     auto unifiedData = std::make_shared<UDMF::UnifiedData>();
     auto status = OHOS::UDMF::NdkDataConversion::GetNativeUnifiedData(udmfData, unifiedData);

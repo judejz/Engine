@@ -200,7 +200,7 @@ void CanvasPaintMethod::DrawPixelMap(RefPtr<PixelMap> pixelMap, const Ace::Canva
                 canvasImage.dy + canvasImage.dHeight);
             recordingCanvas->AttachBrush(imageBrush_);
             recordingCanvas->DrawPixelMapRect(
-                tempPixelMap, srcRect, dstRect, sampleOptions_, RSSrcRectConstraint::STRICT_SRC_RECT_CONSTRAINT);
+                tempPixelMap, srcRect, dstRect, sampleOptions_, RSSrcRectConstraint::CJMP_STRICT_SRC_RECT_CONSTRAINT);
             recordingCanvas->DetachBrush();
             break;
         }

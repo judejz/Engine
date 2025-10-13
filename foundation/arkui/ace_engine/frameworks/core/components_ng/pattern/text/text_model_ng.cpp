@@ -1004,7 +1004,7 @@ LineBreakStrategy TextModelNG::GetLineBreakStrategy(FrameNode* frameNode)
     return value;
 }
 
-void TextModelNG::SetTextContentWithStyledString(FrameNode* frameNode, ArkUI_StyledString* value)
+void TextModelNG::SetTextContentWithStyledString(FrameNode* frameNode, CJMP_ArkUI_StyledString* value)
 {
     CHECK_NULL_VOID(frameNode);
     auto textPattern = frameNode->GetPattern<TextPattern>();

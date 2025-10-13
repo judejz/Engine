@@ -23,84 +23,84 @@ namespace OHOS::Ace::NG {
 
 constexpr int32_t DEFAULT_GRID_ITEM_VALUE = 0;
 
-void SetGridItemSelectable(ArkUINodeHandle node, ArkUI_Bool selectable)
+void SetGridItemSelectable(CJMP_ArkUINodeHandle node, ArkUI_Bool selectable)
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_VOID(frameNode);
     GridItemModelNG::SetSelectable(frameNode, selectable);
 }
 
-void ResetGridItemSelectable(ArkUINodeHandle node)
+void ResetGridItemSelectable(CJMP_ArkUINodeHandle node)
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_VOID(frameNode);
     GridItemModelNG::SetSelectable(frameNode, true);
 }
 
-void SetGridItemSelected(ArkUINodeHandle node, ArkUI_Bool selected)
+void SetGridItemSelected(CJMP_ArkUINodeHandle node, ArkUI_Bool selected)
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_VOID(frameNode);
     GridItemModelNG::SetSelected(frameNode, selected);
 }
 
-void ResetGridItemSelected(ArkUINodeHandle node)
+void ResetGridItemSelected(CJMP_ArkUINodeHandle node)
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_VOID(frameNode);
     GridItemModelNG::SetSelected(frameNode, false);
 }
 
-void SetGridItemRowStart(ArkUINodeHandle node, int32_t rowStart)
+void SetGridItemRowStart(CJMP_ArkUINodeHandle node, int32_t rowStart)
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_VOID(frameNode);
     GridItemModelNG::SetRowStart(frameNode, rowStart);
 }
 
-void ResetGridItemRowStart(ArkUINodeHandle node)
+void ResetGridItemRowStart(CJMP_ArkUINodeHandle node)
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_VOID(frameNode);
     GridItemModelNG::SetRowStart(frameNode, DEFAULT_GRID_ITEM_VALUE);
 }
 
-void SetGridItemRowEnd(ArkUINodeHandle node, int32_t rowEnd)
+void SetGridItemRowEnd(CJMP_ArkUINodeHandle node, int32_t rowEnd)
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_VOID(frameNode);
     GridItemModelNG::SetRowEnd(frameNode, rowEnd);
 }
 
-void ResetGridItemRowEnd(ArkUINodeHandle node)
+void ResetGridItemRowEnd(CJMP_ArkUINodeHandle node)
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_VOID(frameNode);
     GridItemModelNG::SetRowEnd(frameNode, DEFAULT_GRID_ITEM_VALUE);
 }
 
-void SetGridItemColumnStart(ArkUINodeHandle node, int32_t columnStart)
+void SetGridItemColumnStart(CJMP_ArkUINodeHandle node, int32_t columnStart)
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_VOID(frameNode);
     GridItemModelNG::SetColumnStart(frameNode, columnStart);
 }
 
-void ResetGridItemColumnStart(ArkUINodeHandle node)
+void ResetGridItemColumnStart(CJMP_ArkUINodeHandle node)
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_VOID(frameNode);
     GridItemModelNG::SetColumnStart(frameNode, DEFAULT_GRID_ITEM_VALUE);
 }
 
-void SetGridItemColumnEnd(ArkUINodeHandle node, int32_t columnEnd)
+void SetGridItemColumnEnd(CJMP_ArkUINodeHandle node, int32_t columnEnd)
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_VOID(frameNode);
     GridItemModelNG::SetColumnEnd(frameNode, columnEnd);
 }
 
-void ResetGridItemColumnEnd(ArkUINodeHandle node)
+void ResetGridItemColumnEnd(CJMP_ArkUINodeHandle node)
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_VOID(frameNode);

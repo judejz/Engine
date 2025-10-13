@@ -63,27 +63,27 @@ uint64_t CalculateModifierKeyState(const std::vector<OHOS::Ace::KeyCode>& status
     // check ctrl
     if ((std::find(status.begin(), status.end(), OHOS::Ace::KeyCode::KEY_CTRL_LEFT) != std::end(status)) ||
         (std::find(status.begin(), status.end(), OHOS::Ace::KeyCode::KEY_CTRL_RIGHT) != std::end(status))) {
-        modifierKeysState |= ARKUI_MODIFIER_KEY_CTRL;
+        modifierKeysState |= CJMP_ARKUI_MODIFIER_KEY_CTRL;
     }
     // check alt
     if ((std::find(status.begin(), status.end(), OHOS::Ace::KeyCode::KEY_ALT_LEFT) != std::end(status)) ||
         (std::find(status.begin(), status.end(), OHOS::Ace::KeyCode::KEY_ALT_RIGHT) != std::end(status))) {
-        modifierKeysState |= ARKUI_MODIFIER_KEY_ALT;
+        modifierKeysState |= CJMP_ARKUI_MODIFIER_KEY_ALT;
     }
     // check shift
     if ((std::find(status.begin(), status.end(), OHOS::Ace::KeyCode::KEY_SHIFT_LEFT) != std::end(status)) ||
         (std::find(status.begin(), status.end(), OHOS::Ace::KeyCode::KEY_SHIFT_RIGHT) != std::end(status))) {
-        modifierKeysState |= ARKUI_MODIFIER_KEY_SHIFT;
+        modifierKeysState |= CJMP_ARKUI_MODIFIER_KEY_SHIFT;
     }
     // check fn
     if (std::find(status.begin(), status.end(), OHOS::Ace::KeyCode::KEY_FN) != std::end(status)) {
-        modifierKeysState |= ARKUI_MODIFIER_KEY_FN;
+        modifierKeysState |= CJMP_ARKUI_MODIFIER_KEY_FN;
     }
 
     return modifierKeysState;
 }
 
-void SetDragEventProperty(const RefPtr<OHOS::Ace::DragEvent>& info, ArkUINodeEvent& event,
+void SetDragEventProperty(const RefPtr<OHOS::Ace::DragEvent>& info, CJMP_ArkUINodeEvent& event,
     std::vector<const char*>& strList, std::vector<std::string>& keepStr)
 {
     event.dragEvent.touchPointX = info->GetPreviewRect().GetOffset().GetX();
@@ -118,14 +118,14 @@ void SetDragEventProperty(const RefPtr<OHOS::Ace::DragEvent>& info, ArkUINodeEve
     event.dragEvent.dataTypesMaxStrLength = maxLength + 1;
 }
 
-void SetOnDragDrop(ArkUINodeHandle node, void* extraParam)
+void SetOnDragDrop(CJMP_ArkUINodeHandle node, void* extraParam)
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_VOID(frameNode);
     int32_t nodeId = frameNode->GetId();
     auto onDragDrop = [frameNode, nodeId, extraParam](
                           const RefPtr<OHOS::Ace::DragEvent>& info, const std::string& extraParams) -> void {
-        ArkUINodeEvent event;
+        CJMP_ArkUINodeEvent event;
         event.kind = ArkUIEventCategory::DRAG_EVENT;
         event.nodeId = nodeId;
         event.extraParam = reinterpret_cast<intptr_t>(extraParam);
@@ -140,7 +140,7 @@ void SetOnDragDrop(ArkUINodeHandle node, void* extraParam)
         auto unifiedData = UdmfClient::GetInstance()->TransformUnifiedDataPtr(info->GetData());
 
         event.dragEvent.unifiedData = unifiedData;
-        event.dragEvent.dragBehavior = static_cast<ArkUI_Int32>(DragBehavior::UNKNOWN);
+        event.dragEvent.dragBehavior = static_cast<CJMP_ArkUI_Int32>(DragBehavior::UNKNOWN);
         PipelineContext::SetCallBackNode(AceType::WeakClaim(frameNode));
         SendArkUIAsyncEvent(&event);
         info->UseCustomAnimation(event.dragEvent.useCustomDropAnimation);
@@ -151,14 +151,14 @@ void SetOnDragDrop(ArkUINodeHandle node, void* extraParam)
     ViewAbstract::SetOnDrop(frameNode, onDragDrop);
 }
 
-void SetOnDragStart(ArkUINodeHandle node, void* extraParam)
+void SetOnDragStart(CJMP_ArkUINodeHandle node, void* extraParam)
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_VOID(frameNode);
     int32_t nodeId = frameNode->GetId();
     auto onDragStart = [frameNode, nodeId, extraParam](const RefPtr<OHOS::Ace::DragEvent>& info,
                            const std::string& extraParams) -> NG::DragDropBaseInfo {
-        ArkUINodeEvent event;
+        CJMP_ArkUINodeEvent event;
         event.kind = ArkUIEventCategory::DRAG_EVENT;
         event.nodeId = nodeId;
         event.extraParam = reinterpret_cast<intptr_t>(extraParam);
@@ -182,14 +182,14 @@ void SetOnDragStart(ArkUINodeHandle node, void* extraParam)
     ViewAbstractModelNG::SetOnDragStart(frameNode, onDragStart);
 }
 
-void SetOnDragEnter(ArkUINodeHandle node, void* extraParam)
+void SetOnDragEnter(CJMP_ArkUINodeHandle node, void* extraParam)
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_VOID(frameNode);
     int32_t nodeId = frameNode->GetId();
     auto onDragEnter = [frameNode, nodeId, extraParam](
                            const RefPtr<OHOS::Ace::DragEvent>& info, const std::string& extraParams) {
-        ArkUINodeEvent event;
+        CJMP_ArkUINodeEvent event;
         event.kind = ArkUIEventCategory::DRAG_EVENT;
         event.nodeId = nodeId;
         event.extraParam = reinterpret_cast<intptr_t>(extraParam);
@@ -201,7 +201,7 @@ void SetOnDragEnter(ArkUINodeHandle node, void* extraParam)
 
         SetDragEventProperty(info, event, strList, keepStr);
         auto unifiedData = UdmfClient::GetInstance()->TransformUnifiedDataPtr(info->GetData());
-        event.dragEvent.dragBehavior = static_cast<ArkUI_Int32>(DragBehavior::UNKNOWN);
+        event.dragEvent.dragBehavior = static_cast<CJMP_ArkUI_Int32>(DragBehavior::UNKNOWN);
         event.dragEvent.unifiedData = unifiedData;
         event.dragEvent.isSuitGetData = false;
 
@@ -214,14 +214,14 @@ void SetOnDragEnter(ArkUINodeHandle node, void* extraParam)
     ViewAbstract::SetOnDragEnter(frameNode, onDragEnter);
 }
 
-void SetOnDragMove(ArkUINodeHandle node, void* extraParam)
+void SetOnDragMove(CJMP_ArkUINodeHandle node, void* extraParam)
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_VOID(frameNode);
     int32_t nodeId = frameNode->GetId();
     auto onDragMove = [frameNode, nodeId, extraParam](
                           const RefPtr<OHOS::Ace::DragEvent>& info, const std::string& extraParams) {
-        ArkUINodeEvent event;
+        CJMP_ArkUINodeEvent event;
         event.kind = ArkUIEventCategory::DRAG_EVENT;
         event.nodeId = nodeId;
         event.extraParam = reinterpret_cast<intptr_t>(extraParam);
@@ -232,7 +232,7 @@ void SetOnDragMove(ArkUINodeHandle node, void* extraParam)
 
         SetDragEventProperty(info, event, strList, keepStr);
         auto unifiedData = UdmfClient::GetInstance()->TransformUnifiedDataPtr(info->GetData());
-        event.dragEvent.dragBehavior = static_cast<ArkUI_Int32>(DragBehavior::UNKNOWN);
+        event.dragEvent.dragBehavior = static_cast<CJMP_ArkUI_Int32>(DragBehavior::UNKNOWN);
         event.dragEvent.unifiedData = unifiedData;
         event.dragEvent.isSuitGetData = false;
 
@@ -245,14 +245,14 @@ void SetOnDragMove(ArkUINodeHandle node, void* extraParam)
     ViewAbstract::SetOnDragMove(frameNode, onDragMove);
 }
 
-void SetOnDragLeave(ArkUINodeHandle node, void* extraParam)
+void SetOnDragLeave(CJMP_ArkUINodeHandle node, void* extraParam)
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_VOID(frameNode);
     int32_t nodeId = frameNode->GetId();
     auto onDragLeave = [frameNode, nodeId, extraParam](
                            const RefPtr<OHOS::Ace::DragEvent>& info, const std::string& extraParams) {
-        ArkUINodeEvent event;
+        CJMP_ArkUINodeEvent event;
         event.kind = ArkUIEventCategory::DRAG_EVENT;
         event.nodeId = nodeId;
         event.extraParam = reinterpret_cast<intptr_t>(extraParam);
@@ -264,7 +264,7 @@ void SetOnDragLeave(ArkUINodeHandle node, void* extraParam)
 
         SetDragEventProperty(info, event, strList, keepStr);
         auto unifiedData = UdmfClient::GetInstance()->TransformUnifiedDataPtr(info->GetData());
-        event.dragEvent.dragBehavior = static_cast<ArkUI_Int32>(DragBehavior::UNKNOWN);
+        event.dragEvent.dragBehavior = static_cast<CJMP_ArkUI_Int32>(DragBehavior::UNKNOWN);
         event.dragEvent.unifiedData = unifiedData;
         event.dragEvent.isSuitGetData = false;
 
@@ -277,13 +277,13 @@ void SetOnDragLeave(ArkUINodeHandle node, void* extraParam)
     ViewAbstract::SetOnDragLeave(frameNode, onDragLeave);
 }
 
-void SetOnDragEnd(ArkUINodeHandle node, void* extraParam)
+void SetOnDragEnd(CJMP_ArkUINodeHandle node, void* extraParam)
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_VOID(frameNode);
     int32_t nodeId = frameNode->GetId();
     auto onDragEnd = [frameNode, nodeId, extraParam](const RefPtr<OHOS::Ace::DragEvent>& info) -> void {
-        ArkUINodeEvent event;
+        CJMP_ArkUINodeEvent event;
         event.kind = ArkUIEventCategory::DRAG_EVENT;
         event.nodeId = nodeId;
         event.extraParam = reinterpret_cast<intptr_t>(extraParam);
@@ -311,8 +311,8 @@ void SetOnDragEnd(ArkUINodeHandle node, void* extraParam)
         event.dragEvent.isSuitGetData = false;
 
         // Did NOT define pressCode, so will NOT pass presscode to UI.
-        event.dragEvent.dragResult = static_cast<ArkUI_Int32>(info->GetResult());
-        event.dragEvent.dragBehavior = static_cast<ArkUI_Int32>(info->GetDragBehavior());
+        event.dragEvent.dragResult = static_cast<CJMP_ArkUI_Int32>(info->GetResult());
+        event.dragEvent.dragBehavior = static_cast<CJMP_ArkUI_Int32>(info->GetDragBehavior());
 
         PipelineContext::SetCallBackNode(AceType::WeakClaim(frameNode));
         SendArkUIAsyncEvent(&event);
@@ -320,20 +320,20 @@ void SetOnDragEnd(ArkUINodeHandle node, void* extraParam)
     ViewAbstract::SetOnDragEnd(frameNode, onDragEnd);
 }
 
-void SetOnPreDrag(ArkUINodeHandle node, void* extraParam)
+void SetOnPreDrag(CJMP_ArkUINodeHandle node, void* extraParam)
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_VOID(frameNode);
     int32_t nodeId = frameNode->GetId();
     auto onPreDrag = [frameNode, nodeId, extraParam](const PreDragStatus preDragStatus) -> void {
-        ArkUINodeEvent event;
+        CJMP_ArkUINodeEvent event;
         event.kind = ArkUIEventCategory::COMPONENT_ASYNC_EVENT;
         event.nodeId = nodeId;
         event.extraParam = reinterpret_cast<intptr_t>(extraParam);
         event.componentAsyncEvent.subKind = ON_PRE_DRAG;
 
         // Did NOT define pressCode, so will NOT pass presscode to UI.
-        event.componentAsyncEvent.data[0].i32 = static_cast<ArkUI_Int32>(preDragStatus);
+        event.componentAsyncEvent.data[0].i32 = static_cast<CJMP_ArkUI_Int32>(preDragStatus);
         event.dragEvent.isSuitGetData = false;
 
         PipelineContext::SetCallBackNode(AceType::WeakClaim(frameNode));

@@ -31,21 +31,21 @@ constexpr bool DEFAULT_CHECKED = false;
 const int32_t ERROR_INT_CODE = -1;
 std::string g_radioStrValue;
 
-void SetRadioChecked(ArkUINodeHandle node, ArkUI_Bool isCheck)
+void SetRadioChecked(CJMP_ArkUINodeHandle node, ArkUI_Bool isCheck)
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_VOID(frameNode);
     RadioModelNG::SetChecked(frameNode, isCheck);
 }
 
-void ResetRadioChecked(ArkUINodeHandle node)
+void ResetRadioChecked(CJMP_ArkUINodeHandle node)
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_VOID(frameNode);
     RadioModelNG::SetChecked(frameNode, DEFAULT_CHECKED);
 }
 
-void SetRadioStyle(ArkUINodeHandle node, ArkUI_Uint32 checkedBackgroundColor, ArkUI_Uint32 uncheckedBorderColor,
+void SetRadioStyle(CJMP_ArkUINodeHandle node, ArkUI_Uint32 checkedBackgroundColor, ArkUI_Uint32 uncheckedBorderColor,
     ArkUI_Uint32 indicatorColor)
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
@@ -56,7 +56,7 @@ void SetRadioStyle(ArkUINodeHandle node, ArkUI_Uint32 checkedBackgroundColor, Ar
     RadioModelNG::SetIndicatorColor(frameNode, Color(indicatorColor));
 }
 
-void ResetRadioStyle(ArkUINodeHandle node)
+void ResetRadioStyle(CJMP_ArkUINodeHandle node)
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_VOID(frameNode);
@@ -73,7 +73,7 @@ void ResetRadioStyle(ArkUINodeHandle node)
     RadioModelNG::SetIndicatorColor(frameNode, theme->GetPointColor());
 }
 
-void SetRadioWidth(ArkUINodeHandle node, ArkUI_Float32 value, ArkUI_Int32 unit, ArkUI_CharPtr calcValue)
+void SetRadioWidth(CJMP_ArkUINodeHandle node, ArkUI_Float32 value, CJMP_ArkUI_Int32 unit, ArkUI_CharPtr calcValue)
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_VOID(frameNode);
@@ -85,14 +85,14 @@ void SetRadioWidth(ArkUINodeHandle node, ArkUI_Float32 value, ArkUI_Int32 unit, 
     }
 }
 
-void ResetRadioWidth(ArkUINodeHandle node)
+void ResetRadioWidth(CJMP_ArkUINodeHandle node)
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_VOID(frameNode);
     ViewAbstract::ClearWidthOrHeight(frameNode, true);
 }
 
-void SetRadioHeight(ArkUINodeHandle node, ArkUI_Float32 value, ArkUI_Int32 unit, ArkUI_CharPtr calcValue)
+void SetRadioHeight(CJMP_ArkUINodeHandle node, ArkUI_Float32 value, CJMP_ArkUI_Int32 unit, ArkUI_CharPtr calcValue)
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_VOID(frameNode);
@@ -104,15 +104,15 @@ void SetRadioHeight(ArkUINodeHandle node, ArkUI_Float32 value, ArkUI_Int32 unit,
     }
 }
 
-void ResetRadioHeight(ArkUINodeHandle node)
+void ResetRadioHeight(CJMP_ArkUINodeHandle node)
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_VOID(frameNode);
     ViewAbstract::ClearWidthOrHeight(frameNode, false);
 }
 
-void SetRadioSize(ArkUINodeHandle node, ArkUI_Float32 widthValue, ArkUI_Int32 widthUnit, ArkUI_Float32 heightValue,
-    ArkUI_Int32 heightUnit)
+void SetRadioSize(CJMP_ArkUINodeHandle node, ArkUI_Float32 widthValue, CJMP_ArkUI_Int32 widthUnit, ArkUI_Float32 heightValue,
+    CJMP_ArkUI_Int32 heightUnit)
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_VOID(frameNode);
@@ -120,7 +120,7 @@ void SetRadioSize(ArkUINodeHandle node, ArkUI_Float32 widthValue, ArkUI_Int32 wi
     RadioModelNG::SetHeight(frameNode, Dimension(heightValue, static_cast<OHOS::Ace::DimensionUnit>(heightUnit)));
 }
 
-void ResetRadioSize(ArkUINodeHandle node)
+void ResetRadioSize(CJMP_ArkUINodeHandle node)
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_VOID(frameNode);
@@ -139,7 +139,7 @@ void ResetRadioSize(ArkUINodeHandle node)
     RadioModelNG::SetHeight(frameNode, height);
 }
 
-void SetRadioHoverEffect(ArkUINodeHandle node, ArkUI_Int32 hoverEffectValue)
+void SetRadioHoverEffect(CJMP_ArkUINodeHandle node, CJMP_ArkUI_Int32 hoverEffectValue)
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_VOID(frameNode);
@@ -148,14 +148,14 @@ void SetRadioHoverEffect(ArkUINodeHandle node, ArkUI_Int32 hoverEffectValue)
     RadioModelNG::SetHoverEffect(frameNode, hoverEffect);
 }
 
-void ResetRadioHoverEffect(ArkUINodeHandle node)
+void ResetRadioHoverEffect(CJMP_ArkUINodeHandle node)
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_VOID(frameNode);
     RadioModelNG::SetHoverEffect(frameNode, OHOS::Ace::HoverEffectType::AUTO);
 }
 
-void SetRadioPadding(ArkUINodeHandle node, const struct ArkUISizeType* top, const struct ArkUISizeType* right,
+void SetRadioPadding(CJMP_ArkUINodeHandle node, const struct ArkUISizeType* top, const struct ArkUISizeType* right,
     const struct ArkUISizeType* bottom, const struct ArkUISizeType* left)
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
@@ -192,7 +192,7 @@ void SetRadioPadding(ArkUINodeHandle node, const struct ArkUISizeType* top, cons
     RadioModelNG::SetPadding(frameNode, paddings);
 }
 
-void ResetRadioPadding(ArkUINodeHandle node)
+void ResetRadioPadding(CJMP_ArkUINodeHandle node)
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_VOID(frameNode);
@@ -205,7 +205,7 @@ void ResetRadioPadding(ArkUINodeHandle node)
 }
 
 void SetRadioResponseRegion(
-    ArkUINodeHandle node, const ArkUI_Float32* values, const ArkUI_Int32* units, ArkUI_Uint32 length)
+    CJMP_ArkUINodeHandle node, const ArkUI_Float32* values, const CJMP_ArkUI_Int32* units, ArkUI_Uint32 length)
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_VOID(frameNode);
@@ -226,7 +226,7 @@ void SetRadioResponseRegion(
     RadioModelNG::SetResponseRegion(frameNode, region);
 }
 
-void ResetRadioResponseRegion(ArkUINodeHandle node)
+void ResetRadioResponseRegion(CJMP_ArkUINodeHandle node)
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_VOID(frameNode);
@@ -241,14 +241,14 @@ void ResetRadioResponseRegion(ArkUINodeHandle node)
     RadioModelNG::SetResponseRegion(frameNode, region);
 }
 
-ArkUI_Bool GetRadioChecked(ArkUINodeHandle node)
+ArkUI_Bool GetRadioChecked(CJMP_ArkUINodeHandle node)
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_RETURN(frameNode, ERROR_INT_CODE);
     return static_cast<ArkUI_Bool>(RadioModelNG::GetChecked(frameNode));
 }
 
-void GetRadioStyle(ArkUINodeHandle node, ArkUIRadioStyleOption* options)
+void GetRadioStyle(CJMP_ArkUINodeHandle node, ArkUIRadioStyleOption* options)
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_VOID(frameNode);
@@ -257,21 +257,21 @@ void GetRadioStyle(ArkUINodeHandle node, ArkUIRadioStyleOption* options)
     options->indicatorColor = RadioModelNG::GetIndicatorColor(frameNode).GetValue();
 }
 
-void SetRadioValue(ArkUINodeHandle node, ArkUI_CharPtr value)
+void SetRadioValue(CJMP_ArkUINodeHandle node, ArkUI_CharPtr value)
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_VOID(frameNode);
     RadioModelNG::SetRadioValue(frameNode, std::string(value));
 }
 
-void ResetRadioValue(ArkUINodeHandle node)
+void ResetRadioValue(CJMP_ArkUINodeHandle node)
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_VOID(frameNode);
     RadioModelNG::SetRadioValue(frameNode, "");
 }
 
-ArkUI_CharPtr GetSetRadioValue(ArkUINodeHandle node)
+ArkUI_CharPtr GetSetRadioValue(CJMP_ArkUINodeHandle node)
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_RETURN(frameNode, nullptr);
@@ -279,21 +279,21 @@ ArkUI_CharPtr GetSetRadioValue(ArkUINodeHandle node)
     return g_radioStrValue.c_str();
 }
 
-void SetRadioGroup(ArkUINodeHandle node, ArkUI_CharPtr value)
+void SetRadioGroup(CJMP_ArkUINodeHandle node, ArkUI_CharPtr value)
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_VOID(frameNode);
     RadioModelNG::SetRadioGroup(frameNode, std::string(value));
 }
 
-void ResetRadioGroup(ArkUINodeHandle node)
+void ResetRadioGroup(CJMP_ArkUINodeHandle node)
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_VOID(frameNode);
     RadioModelNG::SetRadioGroup(frameNode, "");
 }
 
-ArkUI_CharPtr GetRadioGroup(ArkUINodeHandle node)
+ArkUI_CharPtr GetRadioGroup(CJMP_ArkUINodeHandle node)
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_RETURN(frameNode, nullptr);
@@ -325,12 +325,12 @@ const CJUIRadioModifier* GetCJUIRadioModifier()
     return &modifier;
 }
 
-void SetOnRadioChange(ArkUINodeHandle node, void* extraParam)
+void SetOnRadioChange(CJMP_ArkUINodeHandle node, void* extraParam)
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_VOID(frameNode);
     auto onChange = [node, extraParam](const bool value) {
-        ArkUINodeEvent event;
+        CJMP_ArkUINodeEvent event;
         event.kind = COMPONENT_ASYNC_EVENT;
         event.extraParam = reinterpret_cast<intptr_t>(extraParam);
         event.componentAsyncEvent.subKind = ON_RADIO_CHANGE;

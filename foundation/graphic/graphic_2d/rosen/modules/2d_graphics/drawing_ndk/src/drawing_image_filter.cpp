@@ -23,35 +23,35 @@ using namespace OHOS;
 using namespace Rosen;
 using namespace Drawing;
 
-static ColorFilter* CastToColorFilter(OH_Drawing_ColorFilter* cColorFilter)
+static ColorFilter* CastToColorFilter(CJMP_Drawing_ColorFilter* cColorFilter)
 {
     return reinterpret_cast<ColorFilter*>(cColorFilter);
 }
 
-static std::shared_ptr<ImageFilter> CastToImageFilter(OH_Drawing_ImageFilter* cImageFilter)
+static std::shared_ptr<ImageFilter> CastToImageFilter(CJMP_Drawing_ImageFilter* cImageFilter)
 {
     return std::shared_ptr<ImageFilter> { reinterpret_cast<ImageFilter*>(cImageFilter), [](auto p) {} };
 }
 
-OH_Drawing_ImageFilter* OH_Drawing_ImageFilterCreateBlur(
-    float sigmaX, float sigmaY, OH_Drawing_TileMode cTileMode, OH_Drawing_ImageFilter* input)
+CJMP_Drawing_ImageFilter* CJMP_Drawing_ImageFilterCreateBlur(
+    float sigmaX, float sigmaY, CJMP_Drawing_TileMode cTileMode, CJMP_Drawing_ImageFilter* input)
 {
-    return (OH_Drawing_ImageFilter*)new ImageFilter(ImageFilter::FilterType::BLUR, sigmaX, sigmaY,
+    return (CJMP_Drawing_ImageFilter*)new ImageFilter(ImageFilter::FilterType::BLUR, sigmaX, sigmaY,
         static_cast<TileMode>(cTileMode), CastToImageFilter(input), ImageBlurType::GAUSS);
 }
 
-OH_Drawing_ImageFilter* OH_Drawing_ImageFilterCreateFromColorFilter(
-    OH_Drawing_ColorFilter* cf, OH_Drawing_ImageFilter* input)
+CJMP_Drawing_ImageFilter* CJMP_Drawing_ImageFilterCreateFromColorFilter(
+    CJMP_Drawing_ColorFilter* cf, CJMP_Drawing_ImageFilter* input)
 {
     if (cf == nullptr) {
-        g_drawingErrorCode = OH_DRAWING_ERROR_INVALID_PARAMETER;
+        g_drawingErrorCode = CJMP_DRAWING_ERROR_INVALID_PARAMETER;
         return nullptr;
     }
-    return (OH_Drawing_ImageFilter*)new ImageFilter(
+    return (CJMP_Drawing_ImageFilter*)new ImageFilter(
         ImageFilter::FilterType::COLOR_FILTER, *CastToColorFilter(cf), CastToImageFilter(input));
 }
 
-void OH_Drawing_ImageFilterDestroy(OH_Drawing_ImageFilter* cImageFilter)
+void CJMP_Drawing_ImageFilterDestroy(CJMP_Drawing_ImageFilter* cImageFilter)
 {
     if (!cImageFilter) {
         return;

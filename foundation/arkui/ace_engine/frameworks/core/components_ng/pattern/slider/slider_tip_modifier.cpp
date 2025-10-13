@@ -372,7 +372,7 @@ void SliderTipModifier::PaintBubble(DrawingContext& context)
     auto& canvas = context.canvas;
     canvas.AttachPen(pen);
     canvas.AttachBrush(brush);
-    canvas.ClipPath(path, RSClipOp::INTERSECT, true);
+    canvas.ClipPath(path, RSClipOp::CJMP_INTERSECT, true);
     canvas.DrawPath(path);
     canvas.DetachBrush();
     canvas.DetachPen();

@@ -43,7 +43,7 @@ const int32_t ERROR_INT_CODE = -1;
 std::string g_strValue;
 const std::vector<OHOS::Ace::FontStyle> FONT_STYLES = { OHOS::Ace::FontStyle::NORMAL, OHOS::Ace::FontStyle::ITALIC };
 
-ArkUI_CharPtr GetSelectedTextStyle(ArkUINodeHandle node)
+ArkUI_CharPtr GetSelectedTextStyle(CJMP_ArkUINodeHandle node)
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_RETURN(frameNode, "");
@@ -70,7 +70,7 @@ ArkUI_CharPtr GetSelectedTextStyle(ArkUINodeHandle node)
     return g_strValue.c_str();
 }
 
-void SetSelectedTextStyle(ArkUINodeHandle node, const char* fontInfo, uint32_t color, int32_t style)
+void SetSelectedTextStyle(CJMP_ArkUINodeHandle node, const char* fontInfo, uint32_t color, int32_t style)
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_VOID(frameNode);
@@ -97,7 +97,7 @@ void SetSelectedTextStyle(ArkUINodeHandle node, const char* fontInfo, uint32_t c
     DatePickerModelNG::SetSelectedTextStyle(frameNode, theme, textStyle);
 }
 
-void ResetSelectedTextStyle(ArkUINodeHandle node)
+void ResetSelectedTextStyle(CJMP_ArkUINodeHandle node)
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_VOID(frameNode);
@@ -116,7 +116,7 @@ void ResetSelectedTextStyle(ArkUINodeHandle node)
     DatePickerModelNG::SetSelectedTextStyle(frameNode, theme, textStyle);
 }
 
-ArkUI_CharPtr GetDatePickerTextStyle(ArkUINodeHandle node)
+ArkUI_CharPtr GetDatePickerTextStyle(CJMP_ArkUINodeHandle node)
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_RETURN(frameNode, "");
@@ -143,7 +143,7 @@ ArkUI_CharPtr GetDatePickerTextStyle(ArkUINodeHandle node)
     return g_strValue.c_str();
 }
 
-void SetDatePickerTextStyle(ArkUINodeHandle node, const char* fontInfo, uint32_t color, int32_t style)
+void SetDatePickerTextStyle(CJMP_ArkUINodeHandle node, const char* fontInfo, uint32_t color, int32_t style)
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_VOID(frameNode);
@@ -171,7 +171,7 @@ void SetDatePickerTextStyle(ArkUINodeHandle node, const char* fontInfo, uint32_t
     DatePickerModelNG::SetNormalTextStyle(frameNode, theme, textStyle);
 }
 
-void ResetDatePickerTextStyle(ArkUINodeHandle node)
+void ResetDatePickerTextStyle(CJMP_ArkUINodeHandle node)
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_VOID(frameNode);
@@ -190,7 +190,7 @@ void ResetDatePickerTextStyle(ArkUINodeHandle node)
     DatePickerModelNG::SetNormalTextStyle(frameNode, theme, textStyle);
 }
 
-ArkUI_CharPtr GetDisappearTextStyle(ArkUINodeHandle node)
+ArkUI_CharPtr GetDisappearTextStyle(CJMP_ArkUINodeHandle node)
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_RETURN(frameNode, "");
@@ -217,7 +217,7 @@ ArkUI_CharPtr GetDisappearTextStyle(ArkUINodeHandle node)
     return g_strValue.c_str();
 }
 
-void SetDisappearTextStyle(ArkUINodeHandle node, const char* fontInfo, uint32_t color, int32_t style)
+void SetDisappearTextStyle(CJMP_ArkUINodeHandle node, const char* fontInfo, uint32_t color, int32_t style)
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_VOID(frameNode);
@@ -245,7 +245,7 @@ void SetDisappearTextStyle(ArkUINodeHandle node, const char* fontInfo, uint32_t 
     DatePickerModelNG::SetDisappearTextStyle(frameNode, theme, textStyle);
 }
 
-void ResetDisappearTextStyle(ArkUINodeHandle node)
+void ResetDisappearTextStyle(CJMP_ArkUINodeHandle node)
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_VOID(frameNode);
@@ -264,49 +264,49 @@ void ResetDisappearTextStyle(ArkUINodeHandle node)
     DatePickerModelNG::SetDisappearTextStyle(frameNode, theme, textStyle);
 }
 
-ArkUI_Int32 GetLunar(ArkUINodeHandle node)
+CJMP_ArkUI_Int32 GetLunar(CJMP_ArkUINodeHandle node)
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_RETURN(frameNode, ERROR_INT_CODE);
     return DatePickerModelNG::getLunar(frameNode);
 }
 
-void SetLunar(ArkUINodeHandle node, int lunar)
+void SetLunar(CJMP_ArkUINodeHandle node, int lunar)
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_VOID(frameNode);
     DatePickerModelNG::SetShowLunar(frameNode, lunar);
 }
 
-void ResetLunar(ArkUINodeHandle node)
+void ResetLunar(CJMP_ArkUINodeHandle node)
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_VOID(frameNode);
     DatePickerModelNG::SetShowLunar(frameNode, false);
 }
 
-ArkUI_Uint32 GetDatePickerBackgroundColor(ArkUINodeHandle node)
+ArkUI_Uint32 GetDatePickerBackgroundColor(CJMP_ArkUINodeHandle node)
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_RETURN(frameNode, ERROR_INT_CODE);
     return DatePickerModelNG::getBackgroundColor(frameNode);
 }
 
-void SetDatePickerBackgroundColor(ArkUINodeHandle node, uint32_t color)
+void SetDatePickerBackgroundColor(CJMP_ArkUINodeHandle node, uint32_t color)
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_VOID(frameNode);
     DatePickerModelNG::SetBackgroundColor(frameNode, Color(color));
 }
 
-void ResetDatePickerBackgroundColor(ArkUINodeHandle node)
+void ResetDatePickerBackgroundColor(CJMP_ArkUINodeHandle node)
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_VOID(frameNode);
     DatePickerModelNG::SetBackgroundColor(frameNode, Color(Color::TRANSPARENT));
 }
 
-ArkUI_CharPtr GetStartDate(ArkUINodeHandle node)
+ArkUI_CharPtr GetStartDate(CJMP_ArkUINodeHandle node)
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_RETURN(frameNode, "");
@@ -317,7 +317,7 @@ ArkUI_CharPtr GetStartDate(ArkUINodeHandle node)
     return g_strValue.c_str();
 }
 
-void SetStartDate(ArkUINodeHandle node, uint32_t year, uint32_t month, uint32_t day)
+void SetStartDate(CJMP_ArkUINodeHandle node, uint32_t year, uint32_t month, uint32_t day)
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_VOID(frameNode);
@@ -330,14 +330,14 @@ void SetStartDate(ArkUINodeHandle node, uint32_t year, uint32_t month, uint32_t 
     DatePickerModelNG::SetStartDate(frameNode, pickerDate);
 }
 
-void ResetStartDate(ArkUINodeHandle node)
+void ResetStartDate(CJMP_ArkUINodeHandle node)
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_VOID(frameNode);
     DatePickerModelNG::SetStartDate(frameNode, PickerDate(1970, 1, 1));
 }
 
-ArkUI_CharPtr GetEndDate(ArkUINodeHandle node)
+ArkUI_CharPtr GetEndDate(CJMP_ArkUINodeHandle node)
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_RETURN(frameNode, "");
@@ -348,21 +348,21 @@ ArkUI_CharPtr GetEndDate(ArkUINodeHandle node)
     return g_strValue.c_str();
 }
 
-void SetEndDate(ArkUINodeHandle node, uint32_t year, uint32_t month, uint32_t day)
+void SetEndDate(CJMP_ArkUINodeHandle node, uint32_t year, uint32_t month, uint32_t day)
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_VOID(frameNode);
     DatePickerModelNG::SetEndDate(frameNode, PickerDate(year, month, day));
 }
 
-void ResetEndDate(ArkUINodeHandle node)
+void ResetEndDate(CJMP_ArkUINodeHandle node)
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_VOID(frameNode);
     DatePickerModelNG::SetEndDate(frameNode, PickerDate(2100, 12, 31));
 }
 
-ArkUI_CharPtr GetSelectedDate(ArkUINodeHandle node)
+ArkUI_CharPtr GetSelectedDate(CJMP_ArkUINodeHandle node)
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_RETURN(frameNode, "");
@@ -373,14 +373,14 @@ ArkUI_CharPtr GetSelectedDate(ArkUINodeHandle node)
     return g_strValue.c_str();
 }
 
-void SetSelectedDate(ArkUINodeHandle node, uint32_t year, uint32_t month, uint32_t day)
+void SetSelectedDate(CJMP_ArkUINodeHandle node, uint32_t year, uint32_t month, uint32_t day)
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_VOID(frameNode);
     DatePickerModelNG::SetSelectedDate(frameNode, PickerDate(year, month, day));
 }
 
-void ResetSelectedDate(ArkUINodeHandle node)
+void ResetSelectedDate(CJMP_ArkUINodeHandle node)
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_VOID(frameNode);
@@ -417,12 +417,12 @@ const CJUIDatePickerModifier* GetCJUIDatePickerModifier()
     return &modifier;
 }
 
-void SetDatePickerOnDateChange(ArkUINodeHandle node, void* extraParam)
+void SetDatePickerOnDateChange(CJMP_ArkUINodeHandle node, void* extraParam)
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_VOID(frameNode);
     auto onDateChange = [extraParam](const BaseEventInfo* info) {
-        ArkUINodeEvent event;
+        CJMP_ArkUINodeEvent event;
         event.kind = COMPONENT_ASYNC_EVENT;
         event.extraParam = reinterpret_cast<intptr_t>(extraParam);
         event.componentAsyncEvent.subKind = ON_DATE_PICKER_DATE_CHANGE;

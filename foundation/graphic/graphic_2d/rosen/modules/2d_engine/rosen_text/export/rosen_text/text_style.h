@@ -13,8 +13,8 @@
  * limitations under the License.
  */
 
-#ifndef ROSEN_TEXT_EXPORT_ROSEN_TEXT_TEXT_STYLE_H
-#define ROSEN_TEXT_EXPORT_ROSEN_TEXT_TEXT_STYLE_H
+#ifndef ROSEN_TEXT_EXPORT_ROSEN_TEXT_CJMP_TEXT_STYLE_H
+#define ROSEN_TEXT_EXPORT_ROSEN_TEXT_CJMP_TEXT_STYLE_H
 
 #include <map>
 #include <optional>
@@ -120,4 +120,4 @@ struct TextStyle {
 } // namespace Rosen
 } // namespace OHOS
 
-#endif // ROSEN_TEXT_EXPORT_ROSEN_TEXT_TEXT_STYLE_H
+#endif // ROSEN_TEXT_EXPORT_ROSEN_TEXT_CJMP_TEXT_STYLE_H

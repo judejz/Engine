@@ -199,7 +199,7 @@ void SliderContentModifier::DrawBackground(DrawingContext& context)
     canvas.DrawRoundRect(roundRect);
     canvas.DetachBrush();
     canvas.Save();
-    canvas.ClipRoundRect(roundRect, RSClipOp::INTERSECT, true);
+    canvas.ClipRoundRect(roundRect, RSClipOp::CJMP_INTERSECT, true);
 }
 
 void SliderContentModifier::DrawStep(DrawingContext& context)
@@ -868,7 +868,7 @@ void SliderContentModifier::SetBlockClip(DrawingContext& context)
     auto blockSize = blockSize_->Get();
     RectF rect(blockCenter.GetX() - blockSize.Width() * HALF, blockCenter.GetY() - blockSize.Height() * HALF,
         blockSize.Width(), blockSize.Height());
-    canvas.ClipRect(ToRSRect(rect), RSClipOp::INTERSECT);
+    canvas.ClipRect(ToRSRect(rect), RSClipOp::CJMP_INTERSECT);
 }
 
 std::vector<GradientColor> SliderContentModifier::GetTrackBackgroundColor() const

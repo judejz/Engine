@@ -67,7 +67,7 @@ int ParseFlexToWrap(int align)
     return static_cast<int32_t>(alignment);
 }
 
-void SetFlexOptions(ArkUINodeHandle node, int* options, int length)
+void SetFlexOptions(CJMP_ArkUINodeHandle node, int* options, int length)
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_VOID(frameNode);
@@ -117,7 +117,7 @@ void SetFlexOptions(ArkUINodeHandle node, int* options, int length)
     }
 }
 
-void ResetFlexOptions(ArkUINodeHandle node)
+void ResetFlexOptions(CJMP_ArkUINodeHandle node)
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_VOID(frameNode);
@@ -128,7 +128,7 @@ void ResetFlexOptions(ArkUINodeHandle node)
     FlexModelNG::SetFlexAlignContent(frameNode, NUM_1);
 }
 
-void GetFlexOptions(ArkUINodeHandle node, ArkUIFlexOptions* options)
+void GetFlexOptions(CJMP_ArkUINodeHandle node, ArkUIFlexOptions* options)
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_VOID(frameNode);
@@ -145,14 +145,14 @@ void GetFlexOptions(ArkUINodeHandle node, ArkUIFlexOptions* options)
     }
 }
 
-void setFlexCrossSpace(ArkUINodeHandle node, ArkUI_Float32 value, ArkUI_Int32 unit)
+void setFlexCrossSpace(CJMP_ArkUINodeHandle node, ArkUI_Float32 value, CJMP_ArkUI_Int32 unit)
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_VOID(frameNode);
     FlexModelNG::SetCrossSpace(frameNode, CalcDimension(value, (DimensionUnit)unit));
 }
 
-void SetMainSpace(ArkUINodeHandle node, ArkUI_Float32 value, ArkUI_Int32 unit)
+void SetMainSpace(CJMP_ArkUINodeHandle node, ArkUI_Float32 value, CJMP_ArkUI_Int32 unit)
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_VOID(frameNode);

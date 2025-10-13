@@ -56,7 +56,7 @@ bool SecurityComponentPattern::OnDirtyLayoutWrapperSwap(
     return !(config.skipMeasure || dirty->SkipMeasureContent());
 }
 
-void SecurityComponentPattern::SetNodeHitTestMode(RefPtr<FrameNode>& node, HitTestMode mode)
+void SecurityComponentPattern::SetNodeHitTestMode(RefPtr<FrameNode>& node, CJMP_HitTestMode mode)
 {
     if (node == nullptr) {
         return;
@@ -240,8 +240,8 @@ void SecurityComponentPattern::InitOnClick(
 
     clickListener_ = MakeRefPtr<ClickEvent>(std::move(clickCallback));
     secCompGesture->AddClickEvent(clickListener_);
-    SetNodeHitTestMode(icon, HitTestMode::HTMTRANSPARENT);
-    SetNodeHitTestMode(text, HitTestMode::HTMTRANSPARENT);
+    SetNodeHitTestMode(icon, CJMP_HitTestMode::HTMTRANSPARENT);
+    SetNodeHitTestMode(text, CJMP_HitTestMode::HTMTRANSPARENT);
 }
 
 void SecurityComponentPattern::ToJsonValue(std::unique_ptr<JsonValue>& json, const InspectorFilter& filter) const

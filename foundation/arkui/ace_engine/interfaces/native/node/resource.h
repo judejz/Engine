@@ -12,13 +12,13 @@
  * See the License for the specific language governing permissions and
  * limitations under the License.
  */
-#ifndef ARKUI_NATIVE_RESOURCE_H
-#define ARKUI_NATIVE_RESOURCE_H
+#ifndef CJMP_ARKUI_NATIVE_RESOURCE_H
+#define CJMP_ARKUI_NATIVE_RESOURCE_H
 
 #include <cstdint>
 #include <string>
 
-struct ArkUI_Resource {
+struct CJMP_ArkUI_Resource {
     int32_t resId;
     std::string src;
     std::string bundleName;

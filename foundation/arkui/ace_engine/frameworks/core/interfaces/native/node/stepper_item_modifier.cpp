@@ -20,7 +20,7 @@
 #include "core/pipeline/base/element_register.h"
 
 namespace OHOS::Ace::NG {
-void SetNextLabel(ArkUINodeHandle node, ArkUI_CharPtr value)
+void SetNextLabel(CJMP_ArkUINodeHandle node, ArkUI_CharPtr value)
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_VOID(frameNode);
@@ -28,14 +28,14 @@ void SetNextLabel(ArkUINodeHandle node, ArkUI_CharPtr value)
     StepperItemModelNG::SetNextLabel(frameNode, rightLabel);
 }
 
-void ResetNextLabel(ArkUINodeHandle node)
+void ResetNextLabel(CJMP_ArkUINodeHandle node)
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_VOID(frameNode);
     StepperItemModelNG::ResetNextLabel(frameNode);
 }
 
-void SetPrevLabel(ArkUINodeHandle node, ArkUI_CharPtr value)
+void SetPrevLabel(CJMP_ArkUINodeHandle node, ArkUI_CharPtr value)
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_VOID(frameNode);
@@ -43,14 +43,14 @@ void SetPrevLabel(ArkUINodeHandle node, ArkUI_CharPtr value)
     StepperItemModelNG::SetPrevLabel(frameNode, leftLabel);
 }
 
-void ResetPrevLabel(ArkUINodeHandle node)
+void ResetPrevLabel(CJMP_ArkUINodeHandle node)
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_VOID(frameNode);
     StepperItemModelNG::ResetPrevLabel(frameNode);
 }
 
-void SetStatus(ArkUINodeHandle node, ArkUI_CharPtr value)
+void SetStatus(CJMP_ArkUINodeHandle node, ArkUI_CharPtr value)
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_VOID(frameNode);
@@ -58,7 +58,7 @@ void SetStatus(ArkUINodeHandle node, ArkUI_CharPtr value)
     StepperItemModelNG::SetStatus(frameNode, labelStatus);
 }
 
-void ResetStatus(ArkUINodeHandle node)
+void ResetStatus(CJMP_ArkUINodeHandle node)
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_VOID(frameNode);
