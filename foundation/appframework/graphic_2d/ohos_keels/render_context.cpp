@@ -199,11 +199,11 @@ void RenderContext::MakeCurrent(EGLSurface surface, EGLContext context)
     OhosPrintLog(msg.c_str());
     if (surface == EGL_NO_SURFACE) {
         if (!eglMakeCurrent(eglDisplay_, EGL_NO_SURFACE, EGL_NO_SURFACE, context)) {
-            ROSEN_LOGE("Failed to make current on surface %p, error is %x", surface, eglGetError());
+            OhosPrintLog(("Failed to make current on surface error is " + std::to_string(eglGetError())).c_str());
         }
     } else {
         if (!eglMakeCurrent(eglDisplay_, surface, surface, eglContext_)) {
-            ROSEN_LOGE("Failed to make current on surface %p, error is %x", surface, eglGetError());
+            OhosPrintLog(("Failed to make current on surface error is " + std::to_string(eglGetError())).c_str());
         }
     }
 }
