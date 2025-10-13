@@ -26,6 +26,8 @@
 #include "core/pipeline_ng/pipeline_context.h"
 #include "frameworks/core/components_ng/render/adapter/pixelmap_image.h"
 
+void OhosPrintLog(const char *msg);
+
 namespace OHOS::Ace::NG {
 namespace {
 constexpr float RACE_MOVE_PERCENT_MIN = 0.0f;
@@ -351,6 +353,7 @@ void TextContentModifier::PaintCustomSpan(DrawingContext& drawingContext)
 
 void TextContentModifier::onDraw(DrawingContext& drawingContext)
 {
+    OhosPrintLog("TextContentModifier::onDraw");
     auto textPattern = DynamicCast<TextPattern>(pattern_.Upgrade());
     CHECK_NULL_VOID(textPattern);
     bool ifPaintObscuration = std::any_of(obscuredReasons_.begin(), obscuredReasons_.end(),
@@ -374,6 +377,8 @@ void TextContentModifier::onDraw(DrawingContext& drawingContext)
         CHECK_NULL_VOID(contentOffset_);
         auto contentSize = contentSize_->Get();
         auto contentOffset = contentOffset_->Get();
+        std::string msg = "TextContentModifier::onDraw contentSize=" + contentSize.ToString() + ",contentOffset=" + contentOffset.ToString();
+        OhosPrintLog(msg.c_str());
         canvas.Save();
         if (clip_ && clip_->Get() &&
             (!fontSize_.has_value() || !fontSizeFloat_ ||

@@ -68,6 +68,8 @@
 #define gettid []() -> int32_t { return static_cast<int32_t>(syscall(SYS_gettid)); }
 #endif
 
+void OhosPrintLog(const char *msg);
+
 namespace OHOS {
 namespace Rosen {
 namespace {
@@ -510,6 +512,8 @@ std::vector<AnimationId> RSNode::GetAnimationByPropertyId(const PropertyId& id)
 template<typename ModifierName, typename PropertyName, typename T>
 void RSNode::SetProperty(RSModifierType modifierType, T value)
 {
+    std::string msg = "RSNode::SetProperty successful id : " + std::to_string(GetId()) + " , framenode id : " + std::to_string(GetFrameNodeId());
+    OhosPrintLog(msg.c_str());
     std::unique_lock<std::recursive_mutex> lock(propertyMutex_);
     auto iter = propertyModifiers_.find(modifierType);
     if (iter != propertyModifiers_.end()) {
