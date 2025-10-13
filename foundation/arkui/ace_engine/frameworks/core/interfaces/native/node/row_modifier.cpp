@@ -23,49 +23,49 @@ constexpr FlexAlign DEFAULT_ROW_JUSTIFY_CONTENT = FlexAlign::FLEX_START;
 constexpr FlexAlign DEFAULT_ROW_ALIGN_ITEMS = FlexAlign::CENTER;
 const int32_t ERROR_INT_CODE = -1;
 
-void SetRowJustifyContent(ArkUINodeHandle node, int32_t flexAlign)
+void SetRowJustifyContent(CJMP_ArkUINodeHandle node, int32_t flexAlign)
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_VOID(frameNode);
     RowModelNG::SetJustifyContent(frameNode, static_cast<FlexAlign>(flexAlign));
 }
 
-void ResetRowJustifyContent(ArkUINodeHandle node)
+void ResetRowJustifyContent(CJMP_ArkUINodeHandle node)
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_VOID(frameNode);
     RowModelNG::SetJustifyContent(frameNode, DEFAULT_ROW_JUSTIFY_CONTENT);
 }
 
-void SetRowAlignItems(ArkUINodeHandle node, int32_t verticalAlign)
+void SetRowAlignItems(CJMP_ArkUINodeHandle node, int32_t verticalAlign)
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_VOID(frameNode);
     RowModelNG::SetAlignItems(frameNode, static_cast<FlexAlign>(verticalAlign));
 }
 
-void ResetRowAlignItems(ArkUINodeHandle node)
+void ResetRowAlignItems(CJMP_ArkUINodeHandle node)
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_VOID(frameNode);
     RowModelNG::SetAlignItems(frameNode, DEFAULT_ROW_ALIGN_ITEMS);
 }
 
-ArkUI_Int32 GetRowJustifyContent(ArkUINodeHandle node)
+CJMP_ArkUI_Int32 GetRowJustifyContent(CJMP_ArkUINodeHandle node)
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_RETURN(frameNode, ERROR_INT_CODE);
-    return static_cast<ArkUI_Int32>(RowModelNG::GetJustifyContent(frameNode));
+    return static_cast<CJMP_ArkUI_Int32>(RowModelNG::GetJustifyContent(frameNode));
 }
 
-ArkUI_Int32 GetRowAlignItems(ArkUINodeHandle node)
+CJMP_ArkUI_Int32 GetRowAlignItems(CJMP_ArkUINodeHandle node)
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_RETURN(frameNode, ERROR_INT_CODE);
-    return static_cast<ArkUI_Int32>(RowModelNG::GetAlignItems(frameNode));
+    return static_cast<CJMP_ArkUI_Int32>(RowModelNG::GetAlignItems(frameNode));
 }
 
-void SetRowSpace(ArkUINodeHandle node, ArkUI_Float32 value, ArkUI_Int32 unit)
+void SetRowSpace(CJMP_ArkUINodeHandle node, ArkUI_Float32 value, CJMP_ArkUI_Int32 unit)
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_VOID(frameNode);
@@ -73,7 +73,7 @@ void SetRowSpace(ArkUINodeHandle node, ArkUI_Float32 value, ArkUI_Int32 unit)
     RowModelNG::SetSpace(frameNode, space);
 }
 
-void ResetRowSpace(ArkUINodeHandle node)
+void ResetRowSpace(CJMP_ArkUINodeHandle node)
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_VOID(frameNode);
@@ -81,14 +81,14 @@ void ResetRowSpace(ArkUINodeHandle node)
     RowModelNG::SetSpace(frameNode, space);
 }
 
-void SetRowReverse(ArkUINodeHandle node, ArkUI_Bool value)
+void SetRowReverse(CJMP_ArkUINodeHandle node, ArkUI_Bool value)
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_VOID(frameNode);
     RowModelNG::SetIsReverse(frameNode, value);
 }
 
-void ResetRowReverse(ArkUINodeHandle node)
+void ResetRowReverse(CJMP_ArkUINodeHandle node)
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_VOID(frameNode);

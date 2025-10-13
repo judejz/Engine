@@ -12,8 +12,8 @@
  * See the License for the specific language governing permissions and
  * limitations under the License.
  */
-#ifndef NODE_TRANSITION_H
-#define NODE_TRANSITION_H
+#ifndef CJMP_NODE_TRANSITION_H
+#define CJMP_NODE_TRANSITION_H
 
 #include "animate_impl.h"
 #include "native_node.h"
@@ -32,20 +32,20 @@ typedef enum {
     ARKUI_TRANSITION_EFFECT_ROTATE,
     ARKUI_TRANSITION_EFFECT_MOVE,
     ARKUI_TRANSITION_EFFECT_ASYMMETRIC,
-} ArkUI_TransitionEffectType;
+} CJMP_ArkUI_TransitionEffectType;
 
-struct ArkUI_TransitionEffect {
-    ArkUI_TransitionEffectType type;
+struct CJMP_ArkUI_TransitionEffect {
+    CJMP_ArkUI_TransitionEffectType type;
     float opacity;
-    ArkUI_TranslationOptions* translate;
-    ArkUI_ScaleOptions* scale;
-    ArkUI_RotationOptions* rotate;
-    ArkUI_TransitionEdge move;
-    ArkUI_TransitionEffect* appear;
-    ArkUI_TransitionEffect* disappear;
-    ArkUI_TransitionEffect* combine;
-    ArkUI_AnimateOption* animation;
-    ArkUITransitionEffectOption* toEffectOption;
+    CJMP_ArkUI_TranslationOptions* translate;
+    CJMP_ArkUI_ScaleOptions* scale;
+    CJMP_ArkUI_RotationOptions* rotate;
+    CJMP_ArkUI_TransitionEdge move;
+    CJMP_ArkUI_TransitionEffect* appear;
+    CJMP_ArkUI_TransitionEffect* disappear;
+    CJMP_ArkUI_TransitionEffect* combine;
+    CJMP_ArkUI_AnimateOption* animation;
+    CJMP_ArkUITransitionEffectOption* toEffectOption;
 };
 
 #ifdef __cplusplus
@@ -53,7 +53,7 @@ struct ArkUI_TransitionEffect {
 #endif
 
 namespace OHOS::Ace::TransitionModel {
-ArkUITransitionEffectOption* ConvertToEffectOption(ArkUI_TransitionEffect* effectOption);
+CJMP_ArkUITransitionEffectOption* ConvertToEffectOption(CJMP_ArkUI_TransitionEffect* effectOption);
 }; // namespace OHOS::Ace::TransitionModel
 
 #endif

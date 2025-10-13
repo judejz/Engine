@@ -46,7 +46,7 @@ constexpr uint32_t INLINE_DEFAULT_VIEW_MAXLINE = 3;
 constexpr uint32_t COUNTER_TEXT_MAXLINE = 1;
 constexpr int32_t DEFAULT_MODE = -1;
 constexpr int32_t SHOW_COUNTER_PERCENT = 100;
-constexpr double TEXT_DECORATION_DISABLED_COLOR_ALPHA = 0.2;
+constexpr double CJMP_TEXT_DECORATION_DISABLED_COLOR_ALPHA = 0.2;
 constexpr Dimension INLINE_MIN_WITH = 16.0_vp;
 } // namespace
 void TextFieldLayoutAlgorithm::ConstructTextStyles(
@@ -1164,7 +1164,7 @@ void TextFieldLayoutAlgorithm::UpdateTextStyleMore(const RefPtr<FrameNode>& fram
     if (layoutProperty->HasTextDecorationColor()) {
         if (isDisabled) {
             textStyle.SetTextDecorationColor(
-                layoutProperty->GetTextDecorationColor().value().BlendOpacity(TEXT_DECORATION_DISABLED_COLOR_ALPHA));
+                layoutProperty->GetTextDecorationColor().value().BlendOpacity(CJMP_TEXT_DECORATION_DISABLED_COLOR_ALPHA));
         } else {
             textStyle.SetTextDecorationColor(layoutProperty->GetTextDecorationColor().value());
         }

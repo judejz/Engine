@@ -230,7 +230,7 @@ void RichEditorOverlayModifier::onDraw(DrawingContext& drawingContext)
         if (contentRect.Height() < defaultCaretHeight) {
             contentRect.SetHeight(defaultCaretHeight);
         }
-        drawingContext.canvas.ClipRect(ToRSRect(contentRect), RSClipOp::INTERSECT);
+        drawingContext.canvas.ClipRect(ToRSRect(contentRect), RSClipOp::CJMP_INTERSECT);
     }
     PaintCaret(drawingContext);
     PaintPreviewTextDecoration(drawingContext);

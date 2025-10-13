@@ -21,7 +21,7 @@
 #include "base/geometry/shape.h"
 
 namespace OHOS::Ace::NG {
-void SetPolygonPoints(ArkUINodeHandle node, const ArkUI_Float32* pointX, const ArkUI_Float32* pointY, int32_t length)
+void SetPolygonPoints(CJMP_ArkUINodeHandle node, const ArkUI_Float32* pointX, const ArkUI_Float32* pointY, int32_t length)
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_VOID(frameNode);
@@ -38,7 +38,7 @@ void SetPolygonPoints(ArkUINodeHandle node, const ArkUI_Float32* pointX, const A
     PolygonModelNG::SetPoints(frameNode, shapePoints);
 }
 
-void ResetPolygonPoints(ArkUINodeHandle node)
+void ResetPolygonPoints(CJMP_ArkUINodeHandle node)
 {
     ShapePoints points;
     auto* frameNode = reinterpret_cast<FrameNode*>(node);

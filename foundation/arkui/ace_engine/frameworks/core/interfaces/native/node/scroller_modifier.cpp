@@ -23,28 +23,28 @@
 
 namespace OHOS::Ace::NG {
 
-ArkUINodeHandle GetScroller(ArkUINodeHandle node, ArkUINodeHandle proxy)
+CJMP_ArkUINodeHandle GetScroller(CJMP_ArkUINodeHandle node, CJMP_ArkUINodeHandle proxy)
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_RETURN(frameNode, nullptr);
     auto controller = ScrollModelNG::GetOrCreateController(frameNode);
-    return reinterpret_cast<ArkUINodeHandle>(AceType::RawPtr(controller));
+    return reinterpret_cast<CJMP_ArkUINodeHandle>(AceType::RawPtr(controller));
 }
 
-ArkUINodeHandle GetScrollerProxy(ArkUINodeHandle node)
+CJMP_ArkUINodeHandle GetScrollerProxy(CJMP_ArkUINodeHandle node)
 {
     TAG_LOGE(AceLogTag::ACE_SCROLL, "GetScrollerProxy not implemented");
     return node;
 }
 
-void SetScrollToIndex(ArkUINodeHandle node, ArkUI_Int32 index, ArkUI_Bool smooth, ArkUIScrollAlign align)
+void SetScrollToIndex(CJMP_ArkUINodeHandle node, CJMP_ArkUI_Int32 index, ArkUI_Bool smooth, ArkUIScrollAlign align)
 {
     auto* scrollController = reinterpret_cast<NG::ScrollableController*>(node);
     CHECK_NULL_VOID(scrollController);
     scrollController->ScrollToIndex(index, smooth, static_cast<ScrollAlign>(align), std::nullopt);
 }
 
-void ScrollBy(ArkUINodeHandle node, ArkUI_Float32* values, ArkUI_Int32* units)
+void ScrollBy(CJMP_ArkUINodeHandle node, ArkUI_Float32* values, CJMP_ArkUI_Int32* units)
 {
     auto* scrollController = reinterpret_cast<NG::ScrollableController*>(node);
     CHECK_NULL_VOID(scrollController);
@@ -53,7 +53,7 @@ void ScrollBy(ArkUINodeHandle node, ArkUI_Float32* values, ArkUI_Int32* units)
     scrollController->ScrollBy(deltaX.Value(), deltaY.Value(), false);
 }
 
-void GetCurrentOffset(ArkUINodeHandle node, ArkUI_Float32* out)
+void GetCurrentOffset(CJMP_ArkUINodeHandle node, ArkUI_Float32* out)
 {
     auto* scrollController = reinterpret_cast<NG::ScrollableController*>(node);
     CHECK_NULL_VOID(scrollController);
@@ -62,7 +62,7 @@ void GetCurrentOffset(ArkUINodeHandle node, ArkUI_Float32* out)
     out[1] = offset.GetY();
 }
 
-void ScrollTo(ArkUINodeHandle node, ArkUI_Float32* xOffsetArray, ArkUI_Float32* yOffsetArray, ArkUI_Bool animation,
+void ScrollTo(CJMP_ArkUINodeHandle node, ArkUI_Float32* xOffsetArray, ArkUI_Float32* yOffsetArray, ArkUI_Bool animation,
     const struct ArkUIScrollerAnimationType* animationType)
 {
     auto* controller = reinterpret_cast<NG::ScrollableController*>(node);

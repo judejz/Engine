@@ -13,8 +13,8 @@
  * limitations under the License.
  */
 
-#ifndef C_INCLUDE_DRAWING_MASK_FILTER_H
-#define C_INCLUDE_DRAWING_MASK_FILTER_H
+#ifndef CJMP_C_INCLUDE_DRAWING_MASK_FILTER_H
+#define CJMP_C_INCLUDE_DRAWING_MASK_FILTER_H
 
 /**
  * @addtogroup Drawing
@@ -66,30 +66,30 @@ typedef enum {
      * Fuzzy inside, nothing outside.
      */
     INNER,
-} OH_Drawing_BlurType;
+} CJMP_Drawing_BlurType;
 
 /**
- * @brief Creates an <b>OH_Drawing_MaskFilter</b> with a blur effect.
+ * @brief Creates an <b>CJMP_Drawing_MaskFilter</b> with a blur effect.
  *
  * @syscap SystemCapability.Graphic.Graphic2D.NativeDrawing
  * @param blurType Indicates the blur type.
  * @param sigma Indicates the standard deviation of the Gaussian blur to apply. Must be > 0.
  * @param respectCTM Indicates the blur's sigma is modified by the CTM, default is true.
- * @return Returns the pointer to the <b>OH_Drawing_MaskFilter</b> object created.
+ * @return Returns the pointer to the <b>CJMP_Drawing_MaskFilter</b> object created.
  * @since 11
  * @version 1.0
  */
-OH_Drawing_MaskFilter* OH_Drawing_MaskFilterCreateBlur(OH_Drawing_BlurType blurType, float sigma, bool respectCTM);
+CJMP_Drawing_MaskFilter* CJMP_Drawing_MaskFilterCreateBlur(CJMP_Drawing_BlurType blurType, float sigma, bool respectCTM);
 
 /**
- * @brief Destroys an <b>OH_Drawing_MaskFilter</b> object and reclaims the memory occupied by the object.
+ * @brief Destroys an <b>CJMP_Drawing_MaskFilter</b> object and reclaims the memory occupied by the object.
  *
  * @syscap SystemCapability.Graphic.Graphic2D.NativeDrawing
- * @param OH_Drawing_MaskFilter Indicates the pointer to an <b>OH_Drawing_MaskFilter</b> object.
+ * @param CJMP_Drawing_MaskFilter Indicates the pointer to an <b>CJMP_Drawing_MaskFilter</b> object.
  * @since 11
  * @version 1.0
  */
-void OH_Drawing_MaskFilterDestroy(OH_Drawing_MaskFilter*);
+void CJMP_Drawing_MaskFilterDestroy(CJMP_Drawing_MaskFilter*);
 
 #ifdef __cplusplus
 }

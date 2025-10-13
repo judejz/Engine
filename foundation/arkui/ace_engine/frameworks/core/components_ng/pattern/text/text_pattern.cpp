@@ -2136,7 +2136,7 @@ void TextPattern::UpdateSelectOverlayOrCreate(SelectOverlayInfo& selectInfo, boo
         CHECK_NULL_VOID(host);
         pipeline->AddOnAreaChangeNode(host->GetId());
         selectInfo.callerFrameNode = GetHost();
-        selectInfo.hitTestMode = HitTestMode::HTMDEFAULT;
+        selectInfo.hitTestMode = CJMP_HitTestMode::HTMDEFAULT;
         if (!selectInfo.isUsingMouse) {
             CheckHandles(selectInfo.firstHandle);
             CheckHandles(selectInfo.secondHandle);
@@ -2512,7 +2512,7 @@ void TextPattern::AddImageToSpanItem(const RefPtr<UINode>& child)
             }
             auto gesture = imageSpanNode->GetOrCreateGestureEventHub();
             CHECK_NULL_VOID(gesture);
-            gesture->SetHitTestMode(HitTestMode::HTMNONE);
+            gesture->SetHitTestMode(CJMP_HitTestMode::HTMNONE);
         }
         imageSpanItem->UpdatePlaceholderBackgroundStyle(imageSpanNode);
         spans_.emplace_back(imageSpanItem);
@@ -2533,7 +2533,7 @@ void TextPattern::AddImageToSpanItem(const RefPtr<UINode>& child)
         spans_.emplace_back(imageSpanItem);
         auto gesture = imageNode->GetOrCreateGestureEventHub();
         CHECK_NULL_VOID(gesture);
-        gesture->SetHitTestMode(HitTestMode::HTMNONE);
+        gesture->SetHitTestMode(CJMP_HitTestMode::HTMNONE);
         return;
     }
 }
@@ -3432,7 +3432,7 @@ void TextPattern::MountImageNode(const RefPtr<ImageSpanItem>& imageItem)
     imageNode->MountToParent(host, index);
     auto gesture = imageNode->GetOrCreateGestureEventHub();
     CHECK_NULL_VOID(gesture);
-    gesture->SetHitTestMode(HitTestMode::HTMNONE);
+    gesture->SetHitTestMode(CJMP_HitTestMode::HTMNONE);
     if (options.imageAttribute.has_value()) {
         auto imgAttr = options.imageAttribute.value();
         if (imgAttr.size.has_value()) {

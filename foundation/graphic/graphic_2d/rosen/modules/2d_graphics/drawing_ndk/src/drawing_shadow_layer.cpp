@@ -24,10 +24,10 @@ using namespace OHOS;
 using namespace Rosen;
 using namespace Drawing;
 
-OH_Drawing_ShadowLayer* OH_Drawing_ShadowLayerCreate(float blurRadius, float x, float y, uint32_t color)
+CJMP_Drawing_ShadowLayer* CJMP_Drawing_ShadowLayerCreate(float blurRadius, float x, float y, uint32_t color)
 {
     if (blurRadius <= 0.f) {
-        g_drawingErrorCode = OH_DRAWING_ERROR_PARAMETER_OUT_OF_RANGE;
+        g_drawingErrorCode = CJMP_DRAWING_ERROR_PARAMETER_OUT_OF_RANGE;
         return nullptr;
     }
     NativeHandle<BlurDrawLooper>* blurDrawLooperHandle = new NativeHandle<BlurDrawLooper>;
@@ -36,13 +36,13 @@ OH_Drawing_ShadowLayer* OH_Drawing_ShadowLayerCreate(float blurRadius, float x, 
         delete blurDrawLooperHandle;
         return nullptr;
     }
-    return Helper::CastTo<NativeHandle<BlurDrawLooper>*, OH_Drawing_ShadowLayer*>(blurDrawLooperHandle);
+    return Helper::CastTo<NativeHandle<BlurDrawLooper>*, CJMP_Drawing_ShadowLayer*>(blurDrawLooperHandle);
 }
 
-void OH_Drawing_ShadowLayerDestroy(OH_Drawing_ShadowLayer* cShadowLayer)
+void CJMP_Drawing_ShadowLayerDestroy(CJMP_Drawing_ShadowLayer* cShadowLayer)
 {
     if (!cShadowLayer) {
         return;
     }
-    delete Helper::CastTo<OH_Drawing_ShadowLayer*, NativeHandle<BlurDrawLooper>*>(cShadowLayer);
+    delete Helper::CastTo<CJMP_Drawing_ShadowLayer*, NativeHandle<BlurDrawLooper>*>(cShadowLayer);
 }

@@ -394,7 +394,7 @@ bool PixelMapFromSurface::DrawImageRectVK(const std::shared_ptr<Drawing::Image>&
         OHOS::Rosen::Drawing::Rect(srcRect.left, srcRect.top, srcRect.width, srcRect.height),
         OHOS::Rosen::Drawing::Rect(0, 0, srcRect.width, srcRect.height),
         Drawing::SamplingOptions(Drawing::FilterMode::NEAREST),
-        OHOS::Rosen::Drawing::SrcRectConstraint::STRICT_SRC_RECT_CONSTRAINT);
+        OHOS::Rosen::Drawing::SrcRectConstraint::CJMP_STRICT_SRC_RECT_CONSTRAINT);
     {
         ScopedBytrace trace2("FlushAndSubmit");
         drawingSurface->FlushAndSubmit(true);

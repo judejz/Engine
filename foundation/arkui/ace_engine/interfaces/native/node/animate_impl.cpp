@@ -22,8 +22,8 @@
 
 namespace OHOS::Ace::AnimateModel {
 
-int32_t AnimateTo(ArkUI_ContextHandle context, ArkUI_AnimateOption* option, ArkUI_ContextCallback* update,
-    ArkUI_AnimateCompleteCallback* complete)
+int32_t AnimateTo(CJMP_ArkUI_ContextHandle context, CJMP_ArkUI_AnimateOption* option, CJMP_ArkUI_ContextCallback* update,
+    CJMP_ArkUI_AnimateCompleteCallback* complete)
 {
     auto* impl = OHOS::Ace::NodeModel::GetFullImpl();
     if (!impl || !context || !option || !update || !update->callback) {
@@ -33,14 +33,14 @@ int32_t AnimateTo(ArkUI_ContextHandle context, ArkUI_AnimateOption* option, ArkU
     ArkUIAnimateOption animateOption {};
     animateOption.duration = option->duration;
     animateOption.tempo = option->tempo;
-    animateOption.curve = static_cast<ArkUI_Int32>(option->curve);
+    animateOption.curve = static_cast<CJMP_ArkUI_Int32>(option->curve);
     animateOption.delay = option->delay;
     animateOption.iterations = option->iterations;
     if (option->iCurve) {
         animateOption.iCurve = option->iCurve->curve;
         animateOption.curveType = option->iCurve->baseCurveType;
     }
-    animateOption.playMode = static_cast<ArkUI_Int32>(option->playMode);
+    animateOption.playMode = static_cast<CJMP_ArkUI_Int32>(option->playMode);
     if (option->expectedFrameRateRange) {
         animateOption.expectedFrameRateRange =
             reinterpret_cast<ArkUIExpectedFrameRateRange*>(option->expectedFrameRateRange);
@@ -53,9 +53,9 @@ int32_t AnimateTo(ArkUI_ContextHandle context, ArkUI_AnimateOption* option, ArkU
     if (complete && complete->userData) {
         animateOption.user = complete->userData;
     }
-    auto finishCallbackType = static_cast<ArkUI_Int32>(ARKUI_FINISH_CALLBACK_REMOVED);
-    if (complete && complete->type == ARKUI_FINISH_CALLBACK_LOGICALLY) {
-        finishCallbackType = static_cast<ArkUI_Int32>(ARKUI_FINISH_CALLBACK_LOGICALLY);
+    auto finishCallbackType = static_cast<CJMP_ArkUI_Int32>(CJMP_ARKUI_FINISH_CALLBACK_REMOVED);
+    if (complete && complete->type == CJMP_ARKUI_FINISH_CALLBACK_LOGICALLY) {
+        finishCallbackType = static_cast<CJMP_ArkUI_Int32>(CJMP_ARKUI_FINISH_CALLBACK_LOGICALLY);
     }
     animateOption.finishCallbackType = finishCallbackType;
 
@@ -64,7 +64,7 @@ int32_t AnimateTo(ArkUI_ContextHandle context, ArkUI_AnimateOption* option, ArkU
     return ERROR_CODE_NO_ERROR;
 }
 
-int32_t KeyframeAnimateTo(ArkUI_ContextHandle context, ArkUI_KeyframeAnimateOption* option)
+int32_t KeyframeAnimateTo(CJMP_ArkUI_ContextHandle context, CJMP_ArkUI_KeyframeAnimateOption* option)
 {
     auto* impl = OHOS::Ace::NodeModel::GetFullImpl();
     if (!impl || !context || !option || option->keyframes.size() == 0) {
@@ -87,8 +87,8 @@ int32_t KeyframeAnimateTo(ArkUI_ContextHandle context, ArkUI_KeyframeAnimateOpti
             continue;
         }
         //不支持当前curve
-        if (curve->type == ARKUI_CURVE_TYPE_SPRING_MOTION || curve->type == ARKUI_CURVE_TYPE_RESPONSIVE_SPRING_MOTION ||
-            curve->type == ARKUI_CURVE_TYPE_INTERPOLATING_SPRING) {
+        if (curve->type == CJMP_ARKUI_CURVE_TYPE_SPRING_MOTION || curve->type == CJMP_ARKUI_CURVE_TYPE_RESPONSIVE_SPRING_MOTION ||
+            curve->type == CJMP_ARKUI_CURVE_TYPE_INTERPOLATING_SPRING) {
             continue;
         }
         keyframes[i].curve = curve->curve;
@@ -101,9 +101,9 @@ int32_t KeyframeAnimateTo(ArkUI_ContextHandle context, ArkUI_KeyframeAnimateOpti
     return ERROR_CODE_NO_ERROR;
 }
 
-ArkUIAnimatorOption* ConvertAnimatorOption(ArkUI_AnimatorOption* option)
+CJMP_ArkUIAnimatorOption* ConvertAnimatorOption(CJMP_ArkUI_AnimatorOption* option)
 {
-    ArkUIAnimatorOption* animatorOption = new ArkUIAnimatorOption;
+    CJMP_ArkUIAnimatorOption* animatorOption = new CJMP_ArkUIAnimatorOption;
     animatorOption->duration = option->duration;
     animatorOption->delay = option->delay;
     animatorOption->iterations = option->iterations;
@@ -157,7 +157,7 @@ ArkUIAnimatorOption* ConvertAnimatorOption(ArkUI_AnimatorOption* option)
     return animatorOption;
 }
 
-ArkUI_AnimatorHandle CreateAnimator(ArkUI_ContextHandle context, ArkUI_AnimatorOption* option)
+CJMP_ArkUI_AnimatorHandle CreateAnimator(CJMP_ArkUI_ContextHandle context, CJMP_ArkUI_AnimatorOption* option)
 {
     auto* impl = OHOS::Ace::NodeModel::GetFullImpl();
     if (!impl || !context || !option) {
@@ -166,11 +166,11 @@ ArkUI_AnimatorHandle CreateAnimator(ArkUI_ContextHandle context, ArkUI_AnimatorO
 
     auto animatorOption = ConvertAnimatorOption(option);
     auto animator = impl->getAnimation()->createAnimator(reinterpret_cast<ArkUIContext*>(context), animatorOption);
-    ArkUI_Animator* animatorHandle = new ArkUI_Animator { animator, option, animatorOption };
+    CJMP_ArkUI_Animator* animatorHandle = new CJMP_ArkUI_Animator { animator, option, animatorOption };
     return animatorHandle;
 }
 
-void DisposeAnimator(ArkUI_AnimatorHandle animatorHandle)
+void DisposeAnimator(CJMP_ArkUI_AnimatorHandle animatorHandle)
 {
     auto* impl = OHOS::Ace::NodeModel::GetFullImpl();
     if (!animatorHandle || !animatorHandle->animator) {
@@ -178,7 +178,7 @@ void DisposeAnimator(ArkUI_AnimatorHandle animatorHandle)
     }
     impl->getAnimation()->disposeAnimator(animatorHandle->animator);
     if (animatorHandle->animatorOption) {
-        auto* animatorOption = reinterpret_cast<ArkUIAnimatorOption*>(animatorHandle->animatorOption);
+        auto* animatorOption = reinterpret_cast<CJMP_ArkUIAnimatorOption*>(animatorHandle->animatorOption);
         if (animatorOption->keyframes) {
             delete[] animatorOption->keyframes;
             animatorOption->keyframes = nullptr;
@@ -189,7 +189,7 @@ void DisposeAnimator(ArkUI_AnimatorHandle animatorHandle)
     delete animatorHandle;
 }
 
-int32_t AnimatorReset(ArkUI_AnimatorHandle animatorHandle, ArkUI_AnimatorOption* option)
+int32_t AnimatorReset(CJMP_ArkUI_AnimatorHandle animatorHandle, CJMP_ArkUI_AnimatorOption* option)
 {
     auto* impl = OHOS::Ace::NodeModel::GetFullImpl();
     if (!impl || !animatorHandle || !animatorHandle->animator || !option) {
@@ -199,7 +199,7 @@ int32_t AnimatorReset(ArkUI_AnimatorHandle animatorHandle, ArkUI_AnimatorOption*
     auto animatorOption = ConvertAnimatorOption(option);
     impl->getAnimation()->animatorReset(animatorHandle->animator, animatorOption);
     if (animatorHandle->animatorOption) {
-        auto* animatorOption = reinterpret_cast<ArkUIAnimatorOption*>(animatorHandle->animatorOption);
+        auto* animatorOption = reinterpret_cast<CJMP_ArkUIAnimatorOption*>(animatorHandle->animatorOption);
         if (animatorOption->keyframes) {
             delete[] animatorOption->keyframes;
             animatorOption->keyframes = nullptr;
@@ -211,7 +211,7 @@ int32_t AnimatorReset(ArkUI_AnimatorHandle animatorHandle, ArkUI_AnimatorOption*
     return ERROR_CODE_NO_ERROR;
 }
 
-int32_t AnimatorPlay(ArkUI_AnimatorHandle animatorHandle)
+int32_t AnimatorPlay(CJMP_ArkUI_AnimatorHandle animatorHandle)
 {
     auto* impl = OHOS::Ace::NodeModel::GetFullImpl();
     if (!impl || !animatorHandle || !animatorHandle->animator) {
@@ -221,7 +221,7 @@ int32_t AnimatorPlay(ArkUI_AnimatorHandle animatorHandle)
     return ERROR_CODE_NO_ERROR;
 }
 
-int32_t AnimatorFinish(ArkUI_AnimatorHandle animatorHandle)
+int32_t AnimatorFinish(CJMP_ArkUI_AnimatorHandle animatorHandle)
 {
     auto* impl = OHOS::Ace::NodeModel::GetFullImpl();
     if (!impl || !animatorHandle || !animatorHandle->animator) {
@@ -231,7 +231,7 @@ int32_t AnimatorFinish(ArkUI_AnimatorHandle animatorHandle)
     return ERROR_CODE_NO_ERROR;
 }
 
-int32_t AnimatorPause(ArkUI_AnimatorHandle animatorHandle)
+int32_t AnimatorPause(CJMP_ArkUI_AnimatorHandle animatorHandle)
 {
     auto* impl = OHOS::Ace::NodeModel::GetFullImpl();
     if (!impl || !animatorHandle || !animatorHandle->animator) {
@@ -241,7 +241,7 @@ int32_t AnimatorPause(ArkUI_AnimatorHandle animatorHandle)
     return ERROR_CODE_NO_ERROR;
 }
 
-int32_t AnimatorCancel(ArkUI_AnimatorHandle animatorHandle)
+int32_t AnimatorCancel(CJMP_ArkUI_AnimatorHandle animatorHandle)
 {
     auto* impl = OHOS::Ace::NodeModel::GetFullImpl();
     if (!impl || !animatorHandle || !animatorHandle->animator) {
@@ -251,7 +251,7 @@ int32_t AnimatorCancel(ArkUI_AnimatorHandle animatorHandle)
     return ERROR_CODE_NO_ERROR;
 }
 
-int32_t AnimatorReverse(ArkUI_AnimatorHandle animatorHandle)
+int32_t AnimatorReverse(CJMP_ArkUI_AnimatorHandle animatorHandle)
 {
     auto* impl = OHOS::Ace::NodeModel::GetFullImpl();
     if (!impl || !animatorHandle || !animatorHandle->animator) {
@@ -261,29 +261,29 @@ int32_t AnimatorReverse(ArkUI_AnimatorHandle animatorHandle)
     return ERROR_CODE_NO_ERROR;
 }
 
-ArkUI_CurveHandle InitCurve(ArkUI_AnimationCurve animationCurve)
+CJMP_ArkUI_CurveHandle InitCurve(CJMP_ArkUI_AnimationCurve animationCurve)
 {
     auto* impl = OHOS::Ace::NodeModel::GetFullImpl();
     if (!impl) {
         return nullptr;
     }
     auto curve = impl->getAnimation()->initCurve(animationCurve);
-    ArkUI_Curve* iCurve = new ArkUI_Curve({ ARKUI_CURVE_TYPE_BASE, curve, animationCurve });
+    CJMP_ArkUI_Curve* iCurve = new CJMP_ArkUI_Curve({ CJMP_ARKUI_CURVE_TYPE_BASE, curve, animationCurve });
     return iCurve;
 }
 
-ArkUI_CurveHandle StepsCurve(int32_t count, bool end)
+CJMP_ArkUI_CurveHandle StepsCurve(int32_t count, bool end)
 {
     auto* impl = OHOS::Ace::NodeModel::GetFullImpl();
     if (!impl || count < 1) {
         return nullptr;
     }
     auto curve = impl->getAnimation()->stepsCurve(count, end);
-    ArkUI_Curve* iCurve = new ArkUI_Curve({ ARKUI_CURVE_TYPE_STEPS, curve });
+    CJMP_ArkUI_Curve* iCurve = new CJMP_ArkUI_Curve({ CJMP_ARKUI_CURVE_TYPE_STEPS, curve });
     return iCurve;
 }
 
-ArkUI_CurveHandle CubicBezierCurve(float x1, float y1, float x2, float y2)
+CJMP_ArkUI_CurveHandle CubicBezierCurve(float x1, float y1, float x2, float y2)
 {
     auto* impl = OHOS::Ace::NodeModel::GetFullImpl();
     if (!impl) {
@@ -292,11 +292,11 @@ ArkUI_CurveHandle CubicBezierCurve(float x1, float y1, float x2, float y2)
     x1 = std::clamp(x1, 0.0f, 1.0f);
     x2 = std::clamp(x2, 0.0f, 1.0f);
     auto curve = impl->getAnimation()->cubicBezierCurve(x1, y1, x2, y2);
-    ArkUI_Curve* iCurve = new ArkUI_Curve({ ARKUI_CURVE_TYPE_CUBIC_BEZIER, curve });
+    CJMP_ArkUI_Curve* iCurve = new CJMP_ArkUI_Curve({ CJMP_ARKUI_CURVE_TYPE_CUBIC_BEZIER, curve });
     return iCurve;
 }
 
-ArkUI_CurveHandle SpringCurve(float velocity, float mass, float stiffness, float damping)
+CJMP_ArkUI_CurveHandle SpringCurve(float velocity, float mass, float stiffness, float damping)
 {
     auto* impl = OHOS::Ace::NodeModel::GetFullImpl();
     if (!impl) {
@@ -312,11 +312,11 @@ ArkUI_CurveHandle SpringCurve(float velocity, float mass, float stiffness, float
         damping = 1;
     }
     auto curve = impl->getAnimation()->springCurve(velocity, mass, stiffness, damping);
-    ArkUI_Curve* iCurve = new ArkUI_Curve({ ARKUI_CURVE_TYPE_SPRING, curve });
+    CJMP_ArkUI_Curve* iCurve = new CJMP_ArkUI_Curve({ CJMP_ARKUI_CURVE_TYPE_SPRING, curve });
     return iCurve;
 }
 
-ArkUI_CurveHandle SpringMotion(float response, float dampingFraction, float overlapDuration)
+CJMP_ArkUI_CurveHandle SpringMotion(float response, float dampingFraction, float overlapDuration)
 {
     auto* impl = OHOS::Ace::NodeModel::GetFullImpl();
     if (!impl) {
@@ -335,11 +335,11 @@ ArkUI_CurveHandle SpringMotion(float response, float dampingFraction, float over
         overlapDuration = 0;
     }
     auto curve = impl->getAnimation()->springMotion(response, dampingFraction, overlapDuration);
-    ArkUI_Curve* iCurve = new ArkUI_Curve({ ARKUI_CURVE_TYPE_SPRING_MOTION, curve });
+    CJMP_ArkUI_Curve* iCurve = new CJMP_ArkUI_Curve({ CJMP_ARKUI_CURVE_TYPE_SPRING_MOTION, curve });
     return iCurve;
 }
 
-ArkUI_CurveHandle ResponsiveSpringMotion(float response, float dampingFraction, float overlapDuration)
+CJMP_ArkUI_CurveHandle ResponsiveSpringMotion(float response, float dampingFraction, float overlapDuration)
 {
     auto* impl = OHOS::Ace::NodeModel::GetFullImpl();
     if (!impl) {
@@ -358,11 +358,11 @@ ArkUI_CurveHandle ResponsiveSpringMotion(float response, float dampingFraction, 
         overlapDuration = 0.25f;
     }
     auto curve = impl->getAnimation()->responsiveSpringMotion(response, dampingFraction, overlapDuration);
-    ArkUI_Curve* iCurve = new ArkUI_Curve({ ARKUI_CURVE_TYPE_RESPONSIVE_SPRING_MOTION, curve });
+    CJMP_ArkUI_Curve* iCurve = new CJMP_ArkUI_Curve({ CJMP_ARKUI_CURVE_TYPE_RESPONSIVE_SPRING_MOTION, curve });
     return iCurve;
 }
 
-ArkUI_CurveHandle InterpolatingSpring(float velocity, float mass, float stiffness, float damping)
+CJMP_ArkUI_CurveHandle InterpolatingSpring(float velocity, float mass, float stiffness, float damping)
 {
     auto* impl = OHOS::Ace::NodeModel::GetFullImpl();
     if (!impl) {
@@ -378,22 +378,22 @@ ArkUI_CurveHandle InterpolatingSpring(float velocity, float mass, float stiffnes
         damping = 1;
     }
     auto curve = impl->getAnimation()->interpolatingSpring(velocity, mass, stiffness, damping);
-    ArkUI_Curve* iCurve = new ArkUI_Curve({ ARKUI_CURVE_TYPE_INTERPOLATING_SPRING, curve });
+    CJMP_ArkUI_Curve* iCurve = new CJMP_ArkUI_Curve({ CJMP_ARKUI_CURVE_TYPE_INTERPOLATING_SPRING, curve });
     return iCurve;
 }
 
-ArkUI_CurveHandle CustomCurve(void* userData, float (*interpolate)(float fraction, void* userdata))
+CJMP_ArkUI_CurveHandle CustomCurve(void* userData, float (*interpolate)(float fraction, void* userdata))
 {
     auto* impl = OHOS::Ace::NodeModel::GetFullImpl();
     if (!impl) {
         return nullptr;
     }
     auto curve = impl->getAnimation()->customCurve(interpolate, userData);
-    ArkUI_Curve* iCurve = new ArkUI_Curve({ ARKUI_CURVE_TYPE_CUSTOM, curve });
+    CJMP_ArkUI_Curve* iCurve = new CJMP_ArkUI_Curve({ CJMP_ARKUI_CURVE_TYPE_CUSTOM, curve });
     return iCurve;
 }
 
-void DisposeCurve(ArkUI_CurveHandle curveHandle)
+void DisposeCurve(CJMP_ArkUI_CurveHandle curveHandle)
 {
     auto* impl = OHOS::Ace::NodeModel::GetFullImpl();
     if (!impl || !curveHandle) {

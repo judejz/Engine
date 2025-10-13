@@ -35,7 +35,7 @@ constexpr int32_t ARKUI_ALIGNMENT_BOTTOM_INDEX = 7;
 constexpr int32_t ARKUI_ALIGNMENT_BOTTOM_END_INDEX = 8;
 } // namespace
 
-ArkUIDialogHandle CreateDialog()
+CJMP_ArkUIDialogHandle CreateDialog()
 {
     return new _ArkUIDialog({ .dialogHandle = nullptr,
         .contentHandle = nullptr,
@@ -57,7 +57,7 @@ ArkUIDialogHandle CreateDialog()
         .userData = nullptr });
 }
 
-void DisposeDialog(ArkUIDialogHandle controllerHandler)
+void DisposeDialog(CJMP_ArkUIDialogHandle controllerHandler)
 {
     CHECK_NULL_VOID(controllerHandler);
     auto* dialog = reinterpret_cast<FrameNode*>(controllerHandler->dialogHandle);
@@ -111,7 +111,7 @@ DialogAlignment GetDialogAlignment(int32_t alignment)
     return DialogAlignment::DEFAULT;
 }
 
-void ParseDialogMask(DialogProperties& dialogProperties, ArkUIDialogHandle controllerHandler)
+void ParseDialogMask(DialogProperties& dialogProperties, CJMP_ArkUIDialogHandle controllerHandler)
 {
     CHECK_NULL_VOID(controllerHandler);
     dialogProperties.maskColor = Color(controllerHandler->maskColor);
@@ -126,7 +126,7 @@ void ParseDialogMask(DialogProperties& dialogProperties, ArkUIDialogHandle contr
     dialogProperties.maskRect = maskRect;
 }
 
-void ParseDialogCornerRadiusRect(DialogProperties& dialogProperties, ArkUIDialogHandle controllerHandler)
+void ParseDialogCornerRadiusRect(DialogProperties& dialogProperties, CJMP_ArkUIDialogHandle controllerHandler)
 {
     CHECK_NULL_VOID(controllerHandler);
     if (!controllerHandler->cornerRadiusRect) {
@@ -141,7 +141,7 @@ void ParseDialogCornerRadiusRect(DialogProperties& dialogProperties, ArkUIDialog
     dialogProperties.borderRadius = radius;
 }
 
-void ParseDialogProperties(DialogProperties& dialogProperties, ArkUIDialogHandle controllerHandler)
+void ParseDialogProperties(DialogProperties& dialogProperties, CJMP_ArkUIDialogHandle controllerHandler)
 {
     CHECK_NULL_VOID(controllerHandler);
     dialogProperties.autoCancel = controllerHandler->autoCancel;
@@ -165,7 +165,7 @@ void ParseDialogProperties(DialogProperties& dialogProperties, ArkUIDialogHandle
 
     if (controllerHandler->onWillDismissCallByNDK) {
         dialogProperties.onWillDismissCallByNDK = [controllerHandler](int32_t reason) {
-            ArkUI_DialogDismissEvent event = { controllerHandler->userData, reason, false };
+            CJMP_ArkUI_DialogDismissEvent event = { controllerHandler->userData, reason, false };
             controllerHandler->onWillDismissCallByNDK(&event);
             return event.BlockDismiss;
         };
@@ -181,7 +181,7 @@ void ParseDialogProperties(DialogProperties& dialogProperties, ArkUIDialogHandle
     }
 }
 
-ArkUI_Int32 SetDialogContent(ArkUIDialogHandle controllerHandler, ArkUINodeHandle contentNode)
+CJMP_ArkUI_Int32 SetDialogContent(CJMP_ArkUIDialogHandle controllerHandler, CJMP_ArkUINodeHandle contentNode)
 {
     CHECK_NULL_RETURN(controllerHandler, ERROR_CODE_PARAM_INVALID);
     CHECK_NULL_RETURN(contentNode, ERROR_CODE_PARAM_INVALID);
@@ -192,7 +192,7 @@ ArkUI_Int32 SetDialogContent(ArkUIDialogHandle controllerHandler, ArkUINodeHandl
     return ERROR_CODE_NO_ERROR;
 }
 
-ArkUI_Int32 RemoveDialogContent(ArkUIDialogHandle controllerHandler)
+CJMP_ArkUI_Int32 RemoveDialogContent(CJMP_ArkUIDialogHandle controllerHandler)
 {
     CHECK_NULL_RETURN(controllerHandler, ERROR_CODE_PARAM_INVALID);
     if (controllerHandler->contentHandle) {
@@ -204,8 +204,8 @@ ArkUI_Int32 RemoveDialogContent(ArkUIDialogHandle controllerHandler)
     return ERROR_CODE_NO_ERROR;
 }
 
-ArkUI_Int32 SetDialogContentAlignment(
-    ArkUIDialogHandle controllerHandler, ArkUI_Int32 alignment, ArkUI_Float32 offsetX, ArkUI_Float32 offsetY)
+CJMP_ArkUI_Int32 SetDialogContentAlignment(
+    CJMP_ArkUIDialogHandle controllerHandler, CJMP_ArkUI_Int32 alignment, ArkUI_Float32 offsetX, ArkUI_Float32 offsetY)
 {
     CHECK_NULL_RETURN(controllerHandler, ERROR_CODE_PARAM_INVALID);
     if (alignment < DEFAULT_DIALOG_ALIGNMENT || alignment > ARKUI_ALIGNMENT_BOTTOM_END_INDEX) {
@@ -217,7 +217,7 @@ ArkUI_Int32 SetDialogContentAlignment(
     return ERROR_CODE_NO_ERROR;
 }
 
-ArkUI_Int32 ResetDialogContentAlignment(ArkUIDialogHandle controllerHandler)
+CJMP_ArkUI_Int32 ResetDialogContentAlignment(CJMP_ArkUIDialogHandle controllerHandler)
 {
     CHECK_NULL_RETURN(controllerHandler, ERROR_CODE_PARAM_INVALID);
     controllerHandler->alignment = DEFAULT_DIALOG_ALIGNMENT;
@@ -226,21 +226,21 @@ ArkUI_Int32 ResetDialogContentAlignment(ArkUIDialogHandle controllerHandler)
     return ERROR_CODE_NO_ERROR;
 }
 
-ArkUI_Int32 SetDialogModalMode(ArkUIDialogHandle controllerHandler, bool isModal)
+CJMP_ArkUI_Int32 SetDialogModalMode(CJMP_ArkUIDialogHandle controllerHandler, bool isModal)
 {
     CHECK_NULL_RETURN(controllerHandler, ERROR_CODE_PARAM_INVALID);
     controllerHandler->isModal = isModal;
     return ERROR_CODE_NO_ERROR;
 }
 
-ArkUI_Int32 SetDialogAutoCancel(ArkUIDialogHandle controllerHandler, bool autoCancel)
+CJMP_ArkUI_Int32 SetDialogAutoCancel(CJMP_ArkUIDialogHandle controllerHandler, bool autoCancel)
 {
     CHECK_NULL_RETURN(controllerHandler, ERROR_CODE_PARAM_INVALID);
     controllerHandler->autoCancel = autoCancel;
     return ERROR_CODE_NO_ERROR;
 }
 
-ArkUI_Int32 SetDialogMask(ArkUIDialogHandle controllerHandler, ArkUI_Uint32 maskColor, ArkUIRect* rect)
+CJMP_ArkUI_Int32 SetDialogMask(CJMP_ArkUIDialogHandle controllerHandler, ArkUI_Uint32 maskColor, ArkUIRect* rect)
 {
     CHECK_NULL_RETURN(controllerHandler, ERROR_CODE_PARAM_INVALID);
     controllerHandler->maskColor = maskColor;
@@ -251,14 +251,14 @@ ArkUI_Int32 SetDialogMask(ArkUIDialogHandle controllerHandler, ArkUI_Uint32 mask
     return ERROR_CODE_NO_ERROR;
 }
 
-ArkUI_Int32 SetDialogBackgroundColor(ArkUIDialogHandle controllerHandler, ArkUI_Uint32 backgroundColor)
+CJMP_ArkUI_Int32 SetDialogBackgroundColor(CJMP_ArkUIDialogHandle controllerHandler, ArkUI_Uint32 backgroundColor)
 {
     CHECK_NULL_RETURN(controllerHandler, ERROR_CODE_PARAM_INVALID);
     controllerHandler->backgroundColor = backgroundColor;
     return ERROR_CODE_NO_ERROR;
 }
 
-ArkUI_Int32 SetDialogCornerRadius(ArkUIDialogHandle controllerHandler, ArkUI_Float32 topLeft, ArkUI_Float32 topRight,
+CJMP_ArkUI_Int32 SetDialogCornerRadius(CJMP_ArkUIDialogHandle controllerHandler, ArkUI_Float32 topLeft, ArkUI_Float32 topRight,
     ArkUI_Float32 bottomLeft, ArkUI_Float32 bottomRight)
 {
     CHECK_NULL_RETURN(controllerHandler, ERROR_CODE_PARAM_INVALID);
@@ -267,28 +267,28 @@ ArkUI_Int32 SetDialogCornerRadius(ArkUIDialogHandle controllerHandler, ArkUI_Flo
     return ERROR_CODE_NO_ERROR;
 }
 
-ArkUI_Int32 SetDialogGridColumnCount(ArkUIDialogHandle controllerHandler, ArkUI_Int32 gridCount)
+CJMP_ArkUI_Int32 SetDialogGridColumnCount(CJMP_ArkUIDialogHandle controllerHandler, CJMP_ArkUI_Int32 gridCount)
 {
     CHECK_NULL_RETURN(controllerHandler, ERROR_CODE_PARAM_INVALID);
     controllerHandler->gridCount = gridCount;
     return ERROR_CODE_NO_ERROR;
 }
 
-ArkUI_Int32 EnableDialogCustomStyle(ArkUIDialogHandle controllerHandler, bool enableCustomStyle)
+CJMP_ArkUI_Int32 EnableDialogCustomStyle(CJMP_ArkUIDialogHandle controllerHandler, bool enableCustomStyle)
 {
     CHECK_NULL_RETURN(controllerHandler, ERROR_CODE_PARAM_INVALID);
     controllerHandler->enableCustomStyle = enableCustomStyle;
     return ERROR_CODE_NO_ERROR;
 }
 
-ArkUI_Int32 EnableDialogCustomAnimation(ArkUIDialogHandle controllerHandler, bool enableCustomAnimation)
+CJMP_ArkUI_Int32 EnableDialogCustomAnimation(CJMP_ArkUIDialogHandle controllerHandler, bool enableCustomAnimation)
 {
     CHECK_NULL_RETURN(controllerHandler, ERROR_CODE_PARAM_INVALID);
     controllerHandler->enableCustomAnimation = enableCustomAnimation;
     return ERROR_CODE_NO_ERROR;
 }
 
-ArkUI_Int32 ShowDialog(ArkUIDialogHandle controllerHandler, bool showInSubWindow)
+CJMP_ArkUI_Int32 ShowDialog(CJMP_ArkUIDialogHandle controllerHandler, bool showInSubWindow)
 {
     CHECK_NULL_RETURN(controllerHandler, ERROR_CODE_PARAM_INVALID);
     controllerHandler->showInSubWindow = showInSubWindow;
@@ -305,7 +305,7 @@ ArkUI_Int32 ShowDialog(ArkUIDialogHandle controllerHandler, bool showInSubWindow
     return ERROR_CODE_NO_ERROR;
 }
 
-ArkUI_Int32 CloseDialog(ArkUIDialogHandle controllerHandler)
+CJMP_ArkUI_Int32 CloseDialog(CJMP_ArkUIDialogHandle controllerHandler)
 {
     CHECK_NULL_RETURN(controllerHandler, ERROR_CODE_PARAM_INVALID);
     auto* dialogNode = reinterpret_cast<FrameNode*>(controllerHandler->dialogHandle);
@@ -318,15 +318,15 @@ ArkUI_Int32 CloseDialog(ArkUIDialogHandle controllerHandler)
     return ERROR_CODE_NO_ERROR;
 }
 
-ArkUI_Int32 RegisterOnWillDialogDismiss(ArkUIDialogHandle controllerHandler, bool (*eventHandler)(ArkUI_Int32))
+CJMP_ArkUI_Int32 RegisterOnWillDialogDismiss(CJMP_ArkUIDialogHandle controllerHandler, bool (*eventHandler)(CJMP_ArkUI_Int32))
 {
     CHECK_NULL_RETURN(controllerHandler, ERROR_CODE_PARAM_INVALID);
     controllerHandler->onWillDismissCall = eventHandler;
     return ERROR_CODE_NO_ERROR;
 }
 
-ArkUI_Int32 RegisterOnWillDialogDismissWithUserData(
-    ArkUIDialogHandle controllerHandler, void* userData, void (*callback)(ArkUI_DialogDismissEvent* event))
+CJMP_ArkUI_Int32 RegisterOnWillDialogDismissWithUserData(
+    CJMP_ArkUIDialogHandle controllerHandler, void* userData, void (*callback)(CJMP_ArkUI_DialogDismissEvent* event))
 {
     CHECK_NULL_RETURN(controllerHandler, ERROR_CODE_PARAM_INVALID);
     controllerHandler->onWillDismissCallByNDK = callback;

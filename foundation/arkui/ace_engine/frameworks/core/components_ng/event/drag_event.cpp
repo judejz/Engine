@@ -1412,7 +1412,7 @@ void DragEventActuator::BindClickEvent(const RefPtr<FrameNode>& columnNode)
     auto clickListener = MakeRefPtr<ClickEvent>(std::move(callback));
     columnGestureHub->AddClickEvent(clickListener);
     if (!GetIsBindOverlayValue(Claim(this))) {
-        columnGestureHub->SetHitTestMode(HitTestMode::HTMBLOCK);
+        columnGestureHub->SetHitTestMode(CJMP_HitTestMode::HTMBLOCK);
     }
 }
 

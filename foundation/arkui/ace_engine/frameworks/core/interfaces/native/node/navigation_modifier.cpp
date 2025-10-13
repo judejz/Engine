@@ -28,21 +28,21 @@ constexpr int32_t NAVIGATION_MODE_RANGE_MODIFIER = 2;
 constexpr int32_t DEFAULT_NAV_BAR_WIDTH_FOR_MODIFIER = 240;
 constexpr int32_t DEFAULT_SAFE_AREA_TYPE = 0b1;
 constexpr int32_t DEFAULT_SAFE_AREA_EDGE = 0b1111;
-void SetHideToolBar(ArkUINodeHandle node, ArkUI_Bool hide)
+void SetHideToolBar(CJMP_ArkUINodeHandle node, ArkUI_Bool hide)
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_VOID(frameNode);
     NavigationModelNG::SetHideToolBar(frameNode, hide);
 }
 
-void ResetHideToolBar(ArkUINodeHandle node)
+void ResetHideToolBar(CJMP_ArkUINodeHandle node)
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_VOID(frameNode);
     NavigationModelNG::SetHideToolBar(frameNode, false);
 }
 
-void SetMinContentWidth(ArkUINodeHandle node, ArkUI_Float32 value, int unit)
+void SetMinContentWidth(CJMP_ArkUINodeHandle node, ArkUI_Float32 value, int unit)
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_VOID(frameNode);
@@ -50,14 +50,14 @@ void SetMinContentWidth(ArkUINodeHandle node, ArkUI_Float32 value, int unit)
     NavigationModelNG::SetMinContentWidth(frameNode, width);
 }
 
-void ResetMinContentWidth(ArkUINodeHandle node)
+void ResetMinContentWidth(CJMP_ArkUINodeHandle node)
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_VOID(frameNode);
     NavigationModelNG::SetMinContentWidth(frameNode, DEFAULT_MIN_CONTENT_WIDTH);
 }
 
-void SetMinNavBarWidth(ArkUINodeHandle node, ArkUI_Float32 minValue, int minUnit)
+void SetMinNavBarWidth(CJMP_ArkUINodeHandle node, ArkUI_Float32 minValue, int minUnit)
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_VOID(frameNode);
@@ -69,7 +69,7 @@ void SetMinNavBarWidth(ArkUINodeHandle node, ArkUI_Float32 minValue, int minUnit
     NavigationModelNG::SetMinNavBarWidth(frameNode, minNavBarWidth);
 }
 
-void ResetMinNavBarWidth(ArkUINodeHandle node)
+void ResetMinNavBarWidth(CJMP_ArkUINodeHandle node)
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_VOID(frameNode);
@@ -77,7 +77,7 @@ void ResetMinNavBarWidth(ArkUINodeHandle node)
     NavigationModelNG::SetMinNavBarWidth(frameNode, minNavBarWidth);
 }
 
-void SetMaxNavBarWidth(ArkUINodeHandle node, ArkUI_Float32 maxValue, int maxUnit)
+void SetMaxNavBarWidth(CJMP_ArkUINodeHandle node, ArkUI_Float32 maxValue, int maxUnit)
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_VOID(frameNode);
@@ -89,7 +89,7 @@ void SetMaxNavBarWidth(ArkUINodeHandle node, ArkUI_Float32 maxValue, int maxUnit
     NavigationModelNG::SetMaxNavBarWidth(frameNode, maxNavBarWidth);
 }
 
-void ResetMaxNavBarWidth(ArkUINodeHandle node)
+void ResetMaxNavBarWidth(CJMP_ArkUINodeHandle node)
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_VOID(frameNode);
@@ -97,7 +97,7 @@ void ResetMaxNavBarWidth(ArkUINodeHandle node)
     NavigationModelNG::SetMaxNavBarWidth(frameNode, maxNavBarWidth);
 }
 
-void SetNavBarWidth(ArkUINodeHandle node, ArkUI_Float32 value, int unit)
+void SetNavBarWidth(CJMP_ArkUINodeHandle node, ArkUI_Float32 value, int unit)
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_VOID(frameNode);
@@ -105,7 +105,7 @@ void SetNavBarWidth(ArkUINodeHandle node, ArkUI_Float32 value, int unit)
     NavigationModelNG::SetNavBarWidth(frameNode, width);
 }
 
-void ResetNavBarWidth(ArkUINodeHandle node)
+void ResetNavBarWidth(CJMP_ArkUINodeHandle node)
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_VOID(frameNode);
@@ -114,7 +114,7 @@ void ResetNavBarWidth(ArkUINodeHandle node)
     NavigationModelNG::SetNavBarWidth(frameNode, navBarWidth);
 }
 
-void SetNavBarPosition(ArkUINodeHandle node, int32_t value)
+void SetNavBarPosition(CJMP_ArkUINodeHandle node, int32_t value)
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_VOID(frameNode);
@@ -125,28 +125,28 @@ void SetNavBarPosition(ArkUINodeHandle node, int32_t value)
     }
 }
 
-void ResetNavBarPosition(ArkUINodeHandle node)
+void ResetNavBarPosition(CJMP_ArkUINodeHandle node)
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_VOID(frameNode);
     NavigationModelNG::SetNavBarPosition(frameNode, NG::NavBarPosition::START);
 }
 
-void SetHideNavBar(ArkUINodeHandle node, ArkUI_Bool hideNavBar)
+void SetHideNavBar(CJMP_ArkUINodeHandle node, ArkUI_Bool hideNavBar)
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_VOID(frameNode);
     NavigationModelNG::SetHideNavBar(frameNode, hideNavBar);
 }
 
-void ResetHideNavBar(ArkUINodeHandle node)
+void ResetHideNavBar(CJMP_ArkUINodeHandle node)
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_VOID(frameNode);
     NavigationModelNG::SetHideNavBar(frameNode, false);
 }
 
-void SetSubtitle(ArkUINodeHandle node, const char* subtitle)
+void SetSubtitle(CJMP_ArkUINodeHandle node, const char* subtitle)
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_VOID(frameNode);
@@ -154,42 +154,42 @@ void SetSubtitle(ArkUINodeHandle node, const char* subtitle)
     NavigationModelNG::SetSubtitle(frameNode, value);
 }
 
-void ResetSubtitle(ArkUINodeHandle node)
+void ResetSubtitle(CJMP_ArkUINodeHandle node)
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_VOID(frameNode);
     NavigationModelNG::SetSubtitle(frameNode, "");
 }
 
-void SetHideBackButton(ArkUINodeHandle node, ArkUI_Bool hideBackButton)
+void SetHideBackButton(CJMP_ArkUINodeHandle node, ArkUI_Bool hideBackButton)
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_VOID(frameNode);
     NavigationModelNG::SetHideBackButton(frameNode, hideBackButton);
 }
 
-void ResetHideBackButton(ArkUINodeHandle node)
+void ResetHideBackButton(CJMP_ArkUINodeHandle node)
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_VOID(frameNode);
     NavigationModelNG::SetHideBackButton(frameNode, false);
 }
 
-void SetTitleMode(ArkUINodeHandle node, int32_t value)
+void SetTitleMode(CJMP_ArkUINodeHandle node, int32_t value)
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_VOID(frameNode);
     NavigationModelNG::SetTitleMode(frameNode, static_cast<NG::NavigationTitleMode>(value));
 }
 
-void ResetTitleMode(ArkUINodeHandle node)
+void ResetTitleMode(CJMP_ArkUINodeHandle node)
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_VOID(frameNode);
     NavigationModelNG::SetTitleMode(frameNode, NG::NavigationTitleMode::FREE);
 }
 
-void SetUsrNavigationMode(ArkUINodeHandle node, int32_t value)
+void SetUsrNavigationMode(CJMP_ArkUINodeHandle node, int32_t value)
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_VOID(frameNode);
@@ -199,28 +199,28 @@ void SetUsrNavigationMode(ArkUINodeHandle node, int32_t value)
         NavigationModelNG::SetUsrNavigationMode(frameNode, NG::NavigationMode::AUTO);
     }
 }
-void ResetUsrNavigationMode(ArkUINodeHandle node)
+void ResetUsrNavigationMode(CJMP_ArkUINodeHandle node)
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_VOID(frameNode);
     NavigationModelNG::SetUsrNavigationMode(frameNode, NG::NavigationMode::AUTO);
 }
 
-void SetNavHideTitleBar(ArkUINodeHandle node, ArkUI_Bool hideBackButton)
+void SetNavHideTitleBar(CJMP_ArkUINodeHandle node, ArkUI_Bool hideBackButton)
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_VOID(frameNode);
     NavigationModelNG::SetHideTitleBar(frameNode, hideBackButton);
 }
 
-void ResetNavHideTitleBar(ArkUINodeHandle node)
+void ResetNavHideTitleBar(CJMP_ArkUINodeHandle node)
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_VOID(frameNode);
     NavigationModelNG::SetHideTitleBar(frameNode, false);
 }
 
-void SetNavIgnoreLayoutSafeArea(ArkUINodeHandle node, const char* typeStr, const char* edgesStr)
+void SetNavIgnoreLayoutSafeArea(CJMP_ArkUINodeHandle node, const char* typeStr, const char* edgesStr)
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_VOID(frameNode);
@@ -256,7 +256,7 @@ void SetNavIgnoreLayoutSafeArea(ArkUINodeHandle node, const char* typeStr, const
     NavigationModelNG::SetIgnoreLayoutSafeArea(frameNode, opts);
 }
 
-void ResetNavIgnoreLayoutSafeArea(ArkUINodeHandle node)
+void ResetNavIgnoreLayoutSafeArea(CJMP_ArkUINodeHandle node)
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_VOID(frameNode);

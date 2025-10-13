@@ -21,16 +21,16 @@
 
 namespace OHOS::Ace::TransitionModel {
 
-ArkUITransitionEffectOption* CreateEffectOption()
+CJMP_ArkUITransitionEffectOption* CreateEffectOption()
 {
-    ArkUITransitionEffectOption* effectOption = new ArkUITransitionEffectOption;
+    CJMP_ArkUITransitionEffectOption* effectOption = new CJMP_ArkUITransitionEffectOption;
     effectOption->appear = nullptr;
     effectOption->disappear = nullptr;
     effectOption->combine = nullptr;
     return effectOption;
 }
 
-ArkUITransitionEffectOption* ConvertToEffectOption(ArkUI_TransitionEffect* effectOption)
+CJMP_ArkUITransitionEffectOption* ConvertToEffectOption(CJMP_ArkUI_TransitionEffect* effectOption)
 {
     CHECK_NULL_RETURN(effectOption, nullptr);
     auto* toEffectOption = CreateEffectOption();

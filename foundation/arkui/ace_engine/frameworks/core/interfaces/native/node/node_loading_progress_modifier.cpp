@@ -23,21 +23,21 @@
 
 namespace OHOS::Ace::NG {
 namespace {
-ArkUI_Uint32 GetLoadingProgressColor(ArkUINodeHandle node)
+ArkUI_Uint32 GetLoadingProgressColor(CJMP_ArkUINodeHandle node)
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_RETURN(frameNode, 0x0);
     return LoadingProgressModelNG::GetColor(frameNode);
 }
 
-void SetLoadingProgressColor(ArkUINodeHandle node, uint32_t colorValue)
+void SetLoadingProgressColor(CJMP_ArkUINodeHandle node, uint32_t colorValue)
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_VOID(frameNode);
     LoadingProgressModelNG::SetColor(frameNode, Color(colorValue));
 }
 
-void ResetLoadingProgressColor(ArkUINodeHandle node)
+void ResetLoadingProgressColor(CJMP_ArkUINodeHandle node)
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_VOID(frameNode);
@@ -50,35 +50,35 @@ void ResetLoadingProgressColor(ArkUINodeHandle node)
     }
 }
 
-ArkUI_Bool GetEnableLoading(ArkUINodeHandle node)
+ArkUI_Bool GetEnableLoading(CJMP_ArkUINodeHandle node)
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_RETURN(frameNode, ERROR_CODE_PARAM_INVALID);
     return LoadingProgressModelNG::GetEnableLoading(frameNode);
 }
 
-void SetEnableLoading(ArkUINodeHandle node, ArkUI_Bool enableLoadingValue)
+void SetEnableLoading(CJMP_ArkUINodeHandle node, ArkUI_Bool enableLoadingValue)
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_VOID(frameNode);
     LoadingProgressModelNG::SetEnableLoading(frameNode, enableLoadingValue);
 }
 
-void ResetEnableLoading(ArkUINodeHandle node)
+void ResetEnableLoading(CJMP_ArkUINodeHandle node)
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_VOID(frameNode);
     LoadingProgressModelNG::SetEnableLoading(frameNode, true);
 }
 
-void SetLoadingProgressForegroundColor(ArkUINodeHandle node, ArkUI_Uint32 colorValue)
+void SetLoadingProgressForegroundColor(CJMP_ArkUINodeHandle node, ArkUI_Uint32 colorValue)
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_VOID(frameNode);
     LoadingProgressModelNG::SetForegroundColor(frameNode, Color(colorValue));
 }
 
-void ResetLoadingProgressForegroundColor(ArkUINodeHandle node)
+void ResetLoadingProgressForegroundColor(CJMP_ArkUINodeHandle node)
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_VOID(frameNode);

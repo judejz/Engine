@@ -27,7 +27,7 @@ constexpr bool DEFAULT_ALLOW_SCALE = true;
 constexpr Ace::FontWeight DEFAULT_FONT_WEIGHT = Ace::FontWeight::NORMAL;
 const std::string DEFAULT_FONT_FAMILY = "cursive";
 
-void SetMarqueeFontSize(ArkUINodeHandle node, ArkUI_Float32 fontSize, int unit)
+void SetMarqueeFontSize(CJMP_ArkUINodeHandle node, ArkUI_Float32 fontSize, int unit)
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_VOID(frameNode);
@@ -46,7 +46,7 @@ void SetMarqueeFontSize(ArkUINodeHandle node, ArkUI_Float32 fontSize, int unit)
     }
 }
 
-void ResetMarqueeFontSize(ArkUINodeHandle node)
+void ResetMarqueeFontSize(CJMP_ArkUINodeHandle node)
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_VOID(frameNode);
@@ -58,48 +58,48 @@ void ResetMarqueeFontSize(ArkUINodeHandle node)
     MarqueeModelNG::SetFontSize(frameNode, fontSize);
 }
 
-void SetMarqueeFontColor(ArkUINodeHandle node, uint32_t color)
+void SetMarqueeFontColor(CJMP_ArkUINodeHandle node, uint32_t color)
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_VOID(frameNode);
     MarqueeModelNG::SetTextColor(frameNode, Color(color));
 }
-void ResetMarqueeFontColor(ArkUINodeHandle node)
+void ResetMarqueeFontColor(CJMP_ArkUINodeHandle node)
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_VOID(frameNode);
     std::optional<Color> colorOpt;
     MarqueeModelNG::SetTextColor(frameNode, colorOpt);
 }
-void SetMarqueeAllowScale(ArkUINodeHandle node, ArkUI_Bool allowScale)
+void SetMarqueeAllowScale(CJMP_ArkUINodeHandle node, ArkUI_Bool allowScale)
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_VOID(frameNode);
     MarqueeModelNG::SetAllowScale(frameNode, allowScale);
 }
 
-void ResetMarqueeAllowScale(ArkUINodeHandle node)
+void ResetMarqueeAllowScale(CJMP_ArkUINodeHandle node)
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_VOID(frameNode);
     MarqueeModelNG::SetAllowScale(frameNode, DEFAULT_ALLOW_SCALE);
 }
 
-void SetMarqueeFontWeight(ArkUINodeHandle node, const char* fontWeight)
+void SetMarqueeFontWeight(CJMP_ArkUINodeHandle node, const char* fontWeight)
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_VOID(frameNode);
     MarqueeModelNG::SetFontWeight(frameNode, Framework::ConvertStrToFontWeight(fontWeight));
 }
 
-void ResetMarqueeFontWeight(ArkUINodeHandle node)
+void ResetMarqueeFontWeight(CJMP_ArkUINodeHandle node)
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_VOID(frameNode);
     MarqueeModelNG::SetFontWeight(frameNode, DEFAULT_FONT_WEIGHT);
 }
 
-void SetMarqueeFontFamily(ArkUINodeHandle node, const char* fontFamily)
+void SetMarqueeFontFamily(CJMP_ArkUINodeHandle node, const char* fontFamily)
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_VOID(frameNode);
@@ -108,7 +108,7 @@ void SetMarqueeFontFamily(ArkUINodeHandle node, const char* fontFamily)
     MarqueeModelNG::SetFontFamily(frameNode, fontFamilyResult);
 }
 
-void ResetMarqueeFontFamily(ArkUINodeHandle node)
+void ResetMarqueeFontFamily(CJMP_ArkUINodeHandle node)
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_VOID(frameNode);
@@ -117,21 +117,21 @@ void ResetMarqueeFontFamily(ArkUINodeHandle node)
     MarqueeModelNG::SetFontFamily(frameNode, fontFamilyResult);
 }
 
-void SetMarqueeUpdateStrategy(ArkUINodeHandle node, ArkUI_Uint32 value)
+void SetMarqueeUpdateStrategy(CJMP_ArkUINodeHandle node, ArkUI_Uint32 value)
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_VOID(frameNode);
     MarqueeModelNG::SetMarqueeUpdateStrategy(frameNode, static_cast<OHOS::Ace::MarqueeUpdateStrategy>(value));
 }
 
-void ResetMarqueeUpdateStrategy(ArkUINodeHandle node)
+void ResetMarqueeUpdateStrategy(CJMP_ArkUINodeHandle node)
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_VOID(frameNode);
     MarqueeModelNG::SetMarqueeUpdateStrategy(frameNode, OHOS::Ace::MarqueeUpdateStrategy::DEFAULT);
 }
 
-void SetMarqueeOnStart(ArkUINodeHandle node, void* callback)
+void SetMarqueeOnStart(CJMP_ArkUINodeHandle node, void* callback)
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_VOID(frameNode);
@@ -143,14 +143,14 @@ void SetMarqueeOnStart(ArkUINodeHandle node, void* callback)
     }
 }
 
-void ResetMarqueeOnStart(ArkUINodeHandle node)
+void ResetMarqueeOnStart(CJMP_ArkUINodeHandle node)
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_VOID(frameNode);
     MarqueeModelNG::SetOnStart(frameNode, nullptr);
 }
 
-void SetMarqueeOnBounce(ArkUINodeHandle node, void* callback)
+void SetMarqueeOnBounce(CJMP_ArkUINodeHandle node, void* callback)
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_VOID(frameNode);
@@ -162,14 +162,14 @@ void SetMarqueeOnBounce(ArkUINodeHandle node, void* callback)
     }
 }
 
-void ResetMarqueeOnBounce(ArkUINodeHandle node)
+void ResetMarqueeOnBounce(CJMP_ArkUINodeHandle node)
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_VOID(frameNode);
     MarqueeModelNG::SetOnBounce(frameNode, nullptr);
 }
 
-void SetMarqueeOnFinish(ArkUINodeHandle node, void* callback)
+void SetMarqueeOnFinish(CJMP_ArkUINodeHandle node, void* callback)
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_VOID(frameNode);
@@ -181,7 +181,7 @@ void SetMarqueeOnFinish(ArkUINodeHandle node, void* callback)
     }
 }
 
-void ResetMarqueeOnFinish(ArkUINodeHandle node)
+void ResetMarqueeOnFinish(CJMP_ArkUINodeHandle node)
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_VOID(frameNode);

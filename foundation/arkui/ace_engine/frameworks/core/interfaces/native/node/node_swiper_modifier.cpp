@@ -400,29 +400,29 @@ SwiperDigitalParameters GetDigitIndicatorInfo(const std::vector<std::string>& di
     return digitalParameters;
 }
 
-void SetIndicatorInteractive(ArkUINodeHandle node, ArkUI_Bool value)
+void SetIndicatorInteractive(CJMP_ArkUINodeHandle node, ArkUI_Bool value)
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_VOID(frameNode);
     SwiperModelNG::SetIndicatorInteractive(frameNode, static_cast<bool>(value));
 }
 
-void ResetIndicatorInteractive(ArkUINodeHandle node)
+void ResetIndicatorInteractive(CJMP_ArkUINodeHandle node)
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_VOID(frameNode);
     SwiperModelNG::SetIndicatorInteractive(frameNode, true);
 }
 
-ArkUI_Int32 GetIndicatorInteractive(ArkUINodeHandle node)
+CJMP_ArkUI_Int32 GetIndicatorInteractive(CJMP_ArkUINodeHandle node)
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_RETURN(frameNode, ERROR_INT_CODE);
-    return static_cast<ArkUI_Int32>(SwiperModelNG::GetIndicatorInteractive(frameNode));
+    return static_cast<CJMP_ArkUI_Int32>(SwiperModelNG::GetIndicatorInteractive(frameNode));
 }
 
 void SetSwiperNextMargin(
-    ArkUINodeHandle node, ArkUI_Float32 nextMarginValue, ArkUI_Int32 nextMarginUnit, ArkUI_Bool ignoreBlank)
+    CJMP_ArkUINodeHandle node, ArkUI_Float32 nextMarginValue, CJMP_ArkUI_Int32 nextMarginUnit, ArkUI_Bool ignoreBlank)
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_VOID(frameNode);
@@ -430,7 +430,7 @@ void SetSwiperNextMargin(
         frameNode, CalcDimension(nextMarginValue, (DimensionUnit)nextMarginUnit), static_cast<bool>(ignoreBlank));
 }
 
-void ResetSwiperNextMargin(ArkUINodeHandle node)
+void ResetSwiperNextMargin(CJMP_ArkUINodeHandle node)
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_VOID(frameNode);
@@ -439,7 +439,7 @@ void ResetSwiperNextMargin(ArkUINodeHandle node)
 }
 
 void SetSwiperPrevMargin(
-    ArkUINodeHandle node, ArkUI_Float32 prevMarginValue, ArkUI_Int32 prevMarginUnit, ArkUI_Bool ignoreBlank)
+    CJMP_ArkUINodeHandle node, ArkUI_Float32 prevMarginValue, CJMP_ArkUI_Int32 prevMarginUnit, ArkUI_Bool ignoreBlank)
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_VOID(frameNode);
@@ -447,7 +447,7 @@ void SetSwiperPrevMargin(
         frameNode, CalcDimension(prevMarginValue, (DimensionUnit)prevMarginUnit), static_cast<bool>(ignoreBlank));
 }
 
-void ResetSwiperPrevMargin(ArkUINodeHandle node)
+void ResetSwiperPrevMargin(CJMP_ArkUINodeHandle node)
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_VOID(frameNode);
@@ -455,7 +455,7 @@ void ResetSwiperPrevMargin(ArkUINodeHandle node)
     SwiperModelNG::SetPreviousMargin(frameNode, value);
 }
 
-void SetSwiperDisplayCount(ArkUINodeHandle node, ArkUI_CharPtr displayCountChar, ArkUI_CharPtr displayCountType)
+void SetSwiperDisplayCount(CJMP_ArkUINodeHandle node, ArkUI_CharPtr displayCountChar, ArkUI_CharPtr displayCountType)
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_VOID(frameNode);
@@ -480,28 +480,28 @@ void SetSwiperDisplayCount(ArkUINodeHandle node, ArkUI_CharPtr displayCountChar,
     }
 }
 
-void ResetSwiperDisplayCount(ArkUINodeHandle node)
+void ResetSwiperDisplayCount(CJMP_ArkUINodeHandle node)
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_VOID(frameNode);
     SwiperModelNG::SetDisplayCount(frameNode, DEFAULT_DISPLAY_COUNT);
 }
 
-void SetSwiperSwipeByGroup(ArkUINodeHandle node, ArkUI_Bool swipeByGroup)
+void SetSwiperSwipeByGroup(CJMP_ArkUINodeHandle node, ArkUI_Bool swipeByGroup)
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_VOID(frameNode);
     SwiperModelNG::SetSwipeByGroup(frameNode, swipeByGroup);
 }
 
-void ResetSwiperSwipeByGroup(ArkUINodeHandle node)
+void ResetSwiperSwipeByGroup(CJMP_ArkUINodeHandle node)
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_VOID(frameNode);
     SwiperModelNG::SetSwipeByGroup(frameNode, DEFAULT_SWIPE_BY_GROUP);
 }
 
-void SetSwiperDisplayArrow(ArkUINodeHandle node, ArkUI_CharPtr displayArrowStr)
+void SetSwiperDisplayArrow(CJMP_ArkUINodeHandle node, ArkUI_CharPtr displayArrowStr)
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_VOID(frameNode);
@@ -549,14 +549,14 @@ void SetSwiperDisplayArrow(ArkUINodeHandle node, ArkUI_CharPtr displayArrowStr)
     }
 }
 
-void ResetSwiperDisplayArrow(ArkUINodeHandle node)
+void ResetSwiperDisplayArrow(CJMP_ArkUINodeHandle node)
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_VOID(frameNode);
     SwiperModelNG::SetDisplayArrow(frameNode, false);
 }
 
-void SetSwiperCurve(ArkUINodeHandle node, ArkUI_CharPtr curveChar)
+void SetSwiperCurve(CJMP_ArkUINodeHandle node, ArkUI_CharPtr curveChar)
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_VOID(frameNode);
@@ -565,7 +565,7 @@ void SetSwiperCurve(ArkUINodeHandle node, ArkUI_CharPtr curveChar)
     SwiperModelNG::SetCurve(frameNode, curve);
 }
 
-void ResetSwiperCurve(ArkUINodeHandle node)
+void ResetSwiperCurve(CJMP_ArkUINodeHandle node)
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_VOID(frameNode);
@@ -573,21 +573,21 @@ void ResetSwiperCurve(ArkUINodeHandle node)
     SwiperModelNG::SetCurve(frameNode, curve);
 }
 
-void SetSwiperDisableSwipe(ArkUINodeHandle node, ArkUI_Bool disableSwipe)
+void SetSwiperDisableSwipe(CJMP_ArkUINodeHandle node, ArkUI_Bool disableSwipe)
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_VOID(frameNode);
     SwiperModelNG::SetDisableSwipe(frameNode, disableSwipe);
 }
 
-void ResetSwiperDisableSwipe(ArkUINodeHandle node)
+void ResetSwiperDisableSwipe(CJMP_ArkUINodeHandle node)
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_VOID(frameNode);
     SwiperModelNG::SetDisableSwipe(frameNode, DEAFULT_DISABLE_SWIPE);
 }
 
-void SetSwiperEffectMode(ArkUINodeHandle node, ArkUI_Int32 edgeEffect)
+void SetSwiperEffectMode(CJMP_ArkUINodeHandle node, CJMP_ArkUI_Int32 edgeEffect)
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_VOID(frameNode);
@@ -597,14 +597,14 @@ void SetSwiperEffectMode(ArkUINodeHandle node, ArkUI_Int32 edgeEffect)
     SwiperModelNG::SetEdgeEffect(frameNode, EDGE_EFFECT[edgeEffect]);
 }
 
-void ResetSwiperEffectMode(ArkUINodeHandle node)
+void ResetSwiperEffectMode(CJMP_ArkUINodeHandle node)
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_VOID(frameNode);
     SwiperModelNG::SetEdgeEffect(frameNode, EdgeEffect::SPRING);
 }
 
-void SetSwiperCachedCount(ArkUINodeHandle node, ArkUI_Int32 cachedCount)
+void SetSwiperCachedCount(CJMP_ArkUINodeHandle node, CJMP_ArkUI_Int32 cachedCount)
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_VOID(frameNode);
@@ -614,7 +614,7 @@ void SetSwiperCachedCount(ArkUINodeHandle node, ArkUI_Int32 cachedCount)
     SwiperModelNG::SetCachedCount(frameNode, cachedCount);
 }
 
-void ResetSwiperCachedCount(ArkUINodeHandle node)
+void ResetSwiperCachedCount(CJMP_ArkUINodeHandle node)
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_VOID(frameNode);
@@ -622,7 +622,7 @@ void ResetSwiperCachedCount(ArkUINodeHandle node)
     SwiperModelNG::SetCachedCount(frameNode, value);
 }
 
-void SetSwiperDisplayMode(ArkUINodeHandle node, ArkUI_Int32 displayMode)
+void SetSwiperDisplayMode(CJMP_ArkUINodeHandle node, CJMP_ArkUI_Int32 displayMode)
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_VOID(frameNode);
@@ -632,21 +632,21 @@ void SetSwiperDisplayMode(ArkUINodeHandle node, ArkUI_Int32 displayMode)
     SwiperModelNG::SetDisplayMode(frameNode, DISPLAY_MODE[displayMode]);
 }
 
-void ResetSwiperDisplayMode(ArkUINodeHandle node)
+void ResetSwiperDisplayMode(CJMP_ArkUINodeHandle node)
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_VOID(frameNode);
     SwiperModelNG::SetDisplayMode(frameNode, SwiperDisplayMode::STRETCH);
 }
 
-void SetSwiperItemSpace(ArkUINodeHandle node, ArkUI_Float32 itemSpaceValue, ArkUI_Int32 itemSpaceUnit)
+void SetSwiperItemSpace(CJMP_ArkUINodeHandle node, ArkUI_Float32 itemSpaceValue, CJMP_ArkUI_Int32 itemSpaceUnit)
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_VOID(frameNode);
     SwiperModelNG::SetItemSpace(frameNode, CalcDimension(itemSpaceValue, (DimensionUnit)itemSpaceUnit));
 }
 
-void ResetSwiperItemSpace(ArkUINodeHandle node)
+void ResetSwiperItemSpace(CJMP_ArkUINodeHandle node)
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_VOID(frameNode);
@@ -654,35 +654,35 @@ void ResetSwiperItemSpace(ArkUINodeHandle node)
     SwiperModelNG::SetItemSpace(frameNode, value);
 }
 
-void SetSwiperVertical(ArkUINodeHandle node, ArkUI_Bool isVertical)
+void SetSwiperVertical(CJMP_ArkUINodeHandle node, ArkUI_Bool isVertical)
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_VOID(frameNode);
     SwiperModelNG::SetDirection(frameNode, isVertical ? Axis::VERTICAL : Axis::HORIZONTAL);
 }
 
-void ResetSwiperVertical(ArkUINodeHandle node)
+void ResetSwiperVertical(CJMP_ArkUINodeHandle node)
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_VOID(frameNode);
     SwiperModelNG::SetDirection(frameNode, Axis::HORIZONTAL);
 }
 
-void SetSwiperLoop(ArkUINodeHandle node, ArkUI_Bool loop)
+void SetSwiperLoop(CJMP_ArkUINodeHandle node, ArkUI_Bool loop)
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_VOID(frameNode);
     SwiperModelNG::SetLoop(frameNode, loop);
 }
 
-void ResetSwiperLoop(ArkUINodeHandle node)
+void ResetSwiperLoop(CJMP_ArkUINodeHandle node)
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_VOID(frameNode);
     SwiperModelNG::SetLoop(frameNode, DEFAULT_LOOP);
 }
 
-void SetSwiperInterval(ArkUINodeHandle node, ArkUI_Int32 interval)
+void SetSwiperInterval(CJMP_ArkUINodeHandle node, CJMP_ArkUI_Int32 interval)
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_VOID(frameNode);
@@ -692,28 +692,28 @@ void SetSwiperInterval(ArkUINodeHandle node, ArkUI_Int32 interval)
     SwiperModelNG::SetAutoPlayInterval(frameNode, interval);
 }
 
-void ResetSwiperInterval(ArkUINodeHandle node)
+void ResetSwiperInterval(CJMP_ArkUINodeHandle node)
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_VOID(frameNode);
     SwiperModelNG::SetAutoPlayInterval(frameNode, DEFAULT_INTERVAL);
 }
 
-void SetSwiperAutoPlay(ArkUINodeHandle node, ArkUI_Bool autoPlay)
+void SetSwiperAutoPlay(CJMP_ArkUINodeHandle node, ArkUI_Bool autoPlay)
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_VOID(frameNode);
     SwiperModelNG::SetAutoPlay(frameNode, autoPlay);
 }
 
-void ResetSwiperAutoPlay(ArkUINodeHandle node)
+void ResetSwiperAutoPlay(CJMP_ArkUINodeHandle node)
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_VOID(frameNode);
     SwiperModelNG::SetAutoPlay(frameNode, DEFAULT_AUTO_PLAY);
 }
 
-void SetSwiperIndex(ArkUINodeHandle node, ArkUI_Int32 index)
+void SetSwiperIndex(CJMP_ArkUINodeHandle node, CJMP_ArkUI_Int32 index)
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_VOID(frameNode);
@@ -721,7 +721,7 @@ void SetSwiperIndex(ArkUINodeHandle node, ArkUI_Int32 index)
     SwiperModelNG::SetIndex(frameNode, index);
 }
 
-void ResetSwiperIndex(ArkUINodeHandle node)
+void ResetSwiperIndex(CJMP_ArkUINodeHandle node)
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_VOID(frameNode);
@@ -729,7 +729,7 @@ void ResetSwiperIndex(ArkUINodeHandle node)
     SwiperModelNG::SetIndex(frameNode, value);
 }
 
-void SetSwiperIndicator(ArkUINodeHandle node, ArkUI_CharPtr indicatorStr)
+void SetSwiperIndicator(CJMP_ArkUINodeHandle node, ArkUI_CharPtr indicatorStr)
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_VOID(frameNode);
@@ -761,14 +761,14 @@ void SetSwiperIndicator(ArkUINodeHandle node, ArkUI_CharPtr indicatorStr)
     }
 }
 
-void ResetSwiperIndicator(ArkUINodeHandle node)
+void ResetSwiperIndicator(CJMP_ArkUINodeHandle node)
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_VOID(frameNode);
     SwiperModelNG::SetShowIndicator(frameNode, true);
 }
 
-void SetSwiperDuration(ArkUINodeHandle node, ArkUI_Float32 duration)
+void SetSwiperDuration(CJMP_ArkUINodeHandle node, ArkUI_Float32 duration)
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_VOID(frameNode);
@@ -778,7 +778,7 @@ void SetSwiperDuration(ArkUINodeHandle node, ArkUI_Float32 duration)
     SwiperModelNG::SetDuration(frameNode, duration);
 }
 
-void ResetSwiperDuration(ArkUINodeHandle node)
+void ResetSwiperDuration(CJMP_ArkUINodeHandle node)
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_VOID(frameNode);
@@ -786,63 +786,63 @@ void ResetSwiperDuration(ArkUINodeHandle node)
     SwiperModelNG::SetDuration(frameNode, value);
 }
 
-void SetSwiperEnabled(ArkUINodeHandle node, ArkUI_Bool enabled)
+void SetSwiperEnabled(CJMP_ArkUINodeHandle node, ArkUI_Bool enabled)
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_VOID(frameNode);
     SwiperModelNG::SetEnabled(frameNode, enabled);
 }
 
-void ResetSwiperEnabled(ArkUINodeHandle node)
+void ResetSwiperEnabled(CJMP_ArkUINodeHandle node)
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_VOID(frameNode);
     SwiperModelNG::SetEnabled(frameNode, false);
 }
 
-ArkUI_Int32 GetSwiperLoop(ArkUINodeHandle node)
+CJMP_ArkUI_Int32 GetSwiperLoop(CJMP_ArkUINodeHandle node)
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_RETURN(frameNode, ERROR_INT_CODE);
-    return static_cast<ArkUI_Int32>(SwiperModelNG::GetLoop(frameNode));
+    return static_cast<CJMP_ArkUI_Int32>(SwiperModelNG::GetLoop(frameNode));
 }
 
-ArkUI_Int32 GetSwiperAutoPlay(ArkUINodeHandle node)
+CJMP_ArkUI_Int32 GetSwiperAutoPlay(CJMP_ArkUINodeHandle node)
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_RETURN(frameNode, ERROR_INT_CODE);
-    return static_cast<ArkUI_Int32>(SwiperModelNG::GetAutoPlay(frameNode));
+    return static_cast<CJMP_ArkUI_Int32>(SwiperModelNG::GetAutoPlay(frameNode));
 }
 
-ArkUI_Int32 GetSwiperIndex(ArkUINodeHandle node)
+CJMP_ArkUI_Int32 GetSwiperIndex(CJMP_ArkUINodeHandle node)
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_RETURN(frameNode, ERROR_INT_CODE);
-    return static_cast<ArkUI_Int32>(SwiperModelNG::GetIndex(frameNode));
+    return static_cast<CJMP_ArkUI_Int32>(SwiperModelNG::GetIndex(frameNode));
 }
 
-ArkUI_Int32 GetSwiperVertical(ArkUINodeHandle node)
+CJMP_ArkUI_Int32 GetSwiperVertical(CJMP_ArkUINodeHandle node)
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_RETURN(frameNode, ERROR_INT_CODE);
-    return static_cast<ArkUI_Int32>(SwiperModelNG::GetDirection(frameNode) == Axis::VERTICAL ? true : false);
+    return static_cast<CJMP_ArkUI_Int32>(SwiperModelNG::GetDirection(frameNode) == Axis::VERTICAL ? true : false);
 }
 
-ArkUI_Float32 GetSwiperDuration(ArkUINodeHandle node)
+ArkUI_Float32 GetSwiperDuration(CJMP_ArkUINodeHandle node)
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_RETURN(frameNode, ERROR_INT_CODE);
     return static_cast<ArkUI_Float32>(SwiperModelNG::GetDuration(frameNode));
 }
 
-ArkUI_Int32 GetSwiperDisplayCount(ArkUINodeHandle node)
+CJMP_ArkUI_Int32 GetSwiperDisplayCount(CJMP_ArkUINodeHandle node)
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_RETURN(frameNode, ERROR_INT_CODE);
     return SwiperModelNG::GetDisplayCount(frameNode);
 }
 
-ArkUI_Float32 GetSwiperInterval(ArkUINodeHandle node)
+ArkUI_Float32 GetSwiperInterval(CJMP_ArkUINodeHandle node)
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_RETURN(frameNode, ERROR_INT_CODE);
@@ -859,49 +859,49 @@ int32_t findCurveIndex(const RefPtr<Curve> curve)
     return iterator - CURVES.begin();
 }
 
-ArkUI_Int32 GetSwiperCurve(ArkUINodeHandle node)
+CJMP_ArkUI_Int32 GetSwiperCurve(CJMP_ArkUINodeHandle node)
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_RETURN(frameNode, ERROR_INT_CODE);
     return findCurveIndex(SwiperModelNG::GetCurve(frameNode));
 }
 
-ArkUI_Int32 GetSwiperDisableSwipe(ArkUINodeHandle node)
+CJMP_ArkUI_Int32 GetSwiperDisableSwipe(CJMP_ArkUINodeHandle node)
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_RETURN(frameNode, ERROR_INT_CODE);
-    return static_cast<ArkUI_Int32>(SwiperModelNG::GetDisableSwipe(frameNode));
+    return static_cast<CJMP_ArkUI_Int32>(SwiperModelNG::GetDisableSwipe(frameNode));
 }
 
-ArkUI_Float32 GetSwiperItemSpace(ArkUINodeHandle node)
+ArkUI_Float32 GetSwiperItemSpace(CJMP_ArkUINodeHandle node)
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_RETURN(frameNode, ERROR_INT_CODE);
     return SwiperModelNG::GetItemSpace(frameNode);
 }
 
-ArkUI_Int32 GetSwiperShowIndicator(ArkUINodeHandle node)
+CJMP_ArkUI_Int32 GetSwiperShowIndicator(CJMP_ArkUINodeHandle node)
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_RETURN(frameNode, ERROR_INT_CODE);
-    return static_cast<ArkUI_Int32>(SwiperModelNG::GetShowIndicator(frameNode));
+    return static_cast<CJMP_ArkUI_Int32>(SwiperModelNG::GetShowIndicator(frameNode));
 }
 
-ArkUI_Int32 GetSwiperShowDisplayArrow(ArkUINodeHandle node)
+CJMP_ArkUI_Int32 GetSwiperShowDisplayArrow(CJMP_ArkUINodeHandle node)
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_RETURN(frameNode, ERROR_INT_CODE);
-    return static_cast<ArkUI_Int32>(SwiperModelNG::GetShowDisplayArrow(frameNode));
+    return static_cast<CJMP_ArkUI_Int32>(SwiperModelNG::GetShowDisplayArrow(frameNode));
 }
 
-ArkUI_Int32 GetSwiperEffectMode(ArkUINodeHandle node)
+CJMP_ArkUI_Int32 GetSwiperEffectMode(CJMP_ArkUINodeHandle node)
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_RETURN(frameNode, ERROR_INT_CODE);
-    return static_cast<ArkUI_Int32>(SwiperModelNG::GetEffectMode(frameNode));
+    return static_cast<CJMP_ArkUI_Int32>(SwiperModelNG::GetEffectMode(frameNode));
 }
 
-ArkUI_Int32 SetNodeAdapter(ArkUINodeHandle node, ArkUINodeAdapterHandle handle)
+CJMP_ArkUI_Int32 SetNodeAdapter(CJMP_ArkUINodeHandle node, ArkUINodeAdapterHandle handle)
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_RETURN(frameNode, ERROR_CODE_PARAM_INVALID);
@@ -913,52 +913,52 @@ ArkUI_Int32 SetNodeAdapter(ArkUINodeHandle node, ArkUINodeAdapterHandle handle)
     return ERROR_CODE_NO_ERROR;
 }
 
-void ResetNodeAdapter(ArkUINodeHandle node)
+void ResetNodeAdapter(CJMP_ArkUINodeHandle node)
 {
     NodeAdapter::GetNodeAdapterAPI()->detachHostNode(node);
 }
 
-ArkUINodeAdapterHandle GetNodeAdapter(ArkUINodeHandle node)
+ArkUINodeAdapterHandle GetNodeAdapter(CJMP_ArkUINodeHandle node)
 {
     return NodeAdapter::GetNodeAdapterAPI()->getNodeAdapter(node);
 }
 
-ArkUI_Int32 GetCachedCount(ArkUINodeHandle node)
+CJMP_ArkUI_Int32 GetCachedCount(CJMP_ArkUINodeHandle node)
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_RETURN(frameNode, 1);
     return SwiperModelNG::GetCachedCount(frameNode);
 }
 
-void SetSwiperNestedScroll(ArkUINodeHandle node, ArkUI_Int32 (*values)[1])
+void SetSwiperNestedScroll(CJMP_ArkUINodeHandle node, CJMP_ArkUI_Int32 (*values)[1])
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_VOID(frameNode);
     SwiperModelNG::SetNestedScroll(frameNode, (*values)[0]);
 }
 
-void ResetSwiperNestedScroll(ArkUINodeHandle node)
+void ResetSwiperNestedScroll(CJMP_ArkUINodeHandle node)
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_VOID(frameNode);
     SwiperModelNG::SetNestedScroll(frameNode, 0);
 }
 
-ArkUI_Int32 GetSwiperNestedScroll(ArkUINodeHandle node)
+CJMP_ArkUI_Int32 GetSwiperNestedScroll(CJMP_ArkUINodeHandle node)
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_RETURN(frameNode, ERROR_CODE_PARAM_INVALID);
     return SwiperModelNG::GetNestedScroll(frameNode);
 }
 
-void SetSwiperToIndex(ArkUINodeHandle node, ArkUI_Int32 (*values)[2])
+void SetSwiperToIndex(CJMP_ArkUINodeHandle node, CJMP_ArkUI_Int32 (*values)[2])
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_VOID(frameNode);
     SwiperModelNG::SetSwiperToIndex(frameNode, (*values)[0], (*values)[1]);
 }
 
-void GetSwiperPrevMargin(ArkUINodeHandle node, ArkUI_Int32 unit, ArkUISwiperMarginOptions* options)
+void GetSwiperPrevMargin(CJMP_ArkUINodeHandle node, CJMP_ArkUI_Int32 unit, ArkUISwiperMarginOptions* options)
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_VOID(frameNode);
@@ -969,7 +969,7 @@ void GetSwiperPrevMargin(ArkUINodeHandle node, ArkUI_Int32 unit, ArkUISwiperMarg
     options->ignoreBlank = static_cast<ArkUI_Bool>(marginOptions.ignoreBlank);
 }
 
-void GetSwiperNextMargin(ArkUINodeHandle node, ArkUI_Int32 unit, ArkUISwiperMarginOptions* options)
+void GetSwiperNextMargin(CJMP_ArkUINodeHandle node, CJMP_ArkUI_Int32 unit, ArkUISwiperMarginOptions* options)
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_VOID(frameNode);
@@ -980,7 +980,7 @@ void GetSwiperNextMargin(ArkUINodeHandle node, ArkUI_Int32 unit, ArkUISwiperMarg
     options->ignoreBlank = static_cast<ArkUI_Bool>(marginOptions.ignoreBlank);
 }
 
-void SetSwiperIndicatorStyle(ArkUINodeHandle node, ArkUISwiperIndicator* indicator)
+void SetSwiperIndicatorStyle(CJMP_ArkUINodeHandle node, ArkUISwiperIndicator* indicator)
 {
     CHECK_NULL_VOID(indicator);
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
@@ -994,7 +994,7 @@ void SetSwiperIndicatorStyle(ArkUINodeHandle node, ArkUISwiperIndicator* indicat
     SwiperModelNG::SetShowIndicator(frameNode, true);
 }
 
-void GetSwiperIndicator(ArkUINodeHandle node, ArkUISwiperIndicator* props)
+void GetSwiperIndicator(CJMP_ArkUINodeHandle node, ArkUISwiperIndicator* props)
 {
     CHECK_NULL_VOID(props);
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
@@ -1030,17 +1030,17 @@ void GetSwiperIndicator(ArkUINodeHandle node, ArkUISwiperIndicator* props)
     }
 }
 
-ArkUINodeHandle GetSwiperController(ArkUINodeHandle node)
+CJMP_ArkUINodeHandle GetSwiperController(CJMP_ArkUINodeHandle node)
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_RETURN(frameNode, nullptr);
     auto controller = SwiperModelNG::GetSwiperController(frameNode);
     CHECK_NULL_RETURN(controller, nullptr);
-    auto nodecontroller = reinterpret_cast<ArkUINodeHandle>(OHOS::Ace::AceType::RawPtr(controller));
+    auto nodecontroller = reinterpret_cast<CJMP_ArkUINodeHandle>(OHOS::Ace::AceType::RawPtr(controller));
     return nodecontroller;
 }
 
-void SetSwiperOnChange(ArkUINodeHandle node, void* callback)
+void SetSwiperOnChange(CJMP_ArkUINodeHandle node, void* callback)
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_VOID(frameNode);
@@ -1052,14 +1052,14 @@ void SetSwiperOnChange(ArkUINodeHandle node, void* callback)
     }
 }
 
-void ResetSwiperOnChange(ArkUINodeHandle node)
+void ResetSwiperOnChange(CJMP_ArkUINodeHandle node)
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_VOID(frameNode);
     SwiperModelNG::SetOnChange(frameNode, nullptr);
 }
 
-void SetSwiperOnAnimationStart(ArkUINodeHandle node, void* callback)
+void SetSwiperOnAnimationStart(CJMP_ArkUINodeHandle node, void* callback)
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_VOID(frameNode);
@@ -1071,14 +1071,14 @@ void SetSwiperOnAnimationStart(ArkUINodeHandle node, void* callback)
     }
 }
 
-void ResetSwiperOnAnimationStart(ArkUINodeHandle node)
+void ResetSwiperOnAnimationStart(CJMP_ArkUINodeHandle node)
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_VOID(frameNode);
     SwiperModelNG::SetOnAnimationStart(frameNode, nullptr);
 }
 
-void SetSwiperOnAnimationEnd(ArkUINodeHandle node, void* callback)
+void SetSwiperOnAnimationEnd(CJMP_ArkUINodeHandle node, void* callback)
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_VOID(frameNode);
@@ -1090,14 +1090,14 @@ void SetSwiperOnAnimationEnd(ArkUINodeHandle node, void* callback)
     }
 }
 
-void ResetSwiperOnAnimationEnd(ArkUINodeHandle node)
+void ResetSwiperOnAnimationEnd(CJMP_ArkUINodeHandle node)
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_VOID(frameNode);
     SwiperModelNG::SetOnAnimationEnd(frameNode, nullptr);
 }
 
-void SetSwiperOnGestureSwipe(ArkUINodeHandle node, void* callback)
+void SetSwiperOnGestureSwipe(CJMP_ArkUINodeHandle node, void* callback)
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_VOID(frameNode);
@@ -1109,14 +1109,14 @@ void SetSwiperOnGestureSwipe(ArkUINodeHandle node, void* callback)
     }
 }
 
-void ResetSwiperOnGestureSwipe(ArkUINodeHandle node)
+void ResetSwiperOnGestureSwipe(CJMP_ArkUINodeHandle node)
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_VOID(frameNode);
     SwiperModelNG::SetOnGestureSwipe(frameNode, nullptr);
 }
 
-void SetOnContentDidScroll(ArkUINodeHandle node, void* callback)
+void SetOnContentDidScroll(CJMP_ArkUINodeHandle node, void* callback)
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_VOID(frameNode);
@@ -1128,7 +1128,7 @@ void SetOnContentDidScroll(ArkUINodeHandle node, void* callback)
     }
 }
 
-void ResetOnContentDidScroll(ArkUINodeHandle node)
+void ResetOnContentDidScroll(CJMP_ArkUINodeHandle node)
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_VOID(frameNode);
@@ -1180,7 +1180,7 @@ const CJUISwiperModifier* GetCJUISwiperModifier()
     return &modifier;
 }
 
-void SetSwiperChange(ArkUINodeHandle node, void* extraParam)
+void SetSwiperChange(CJMP_ArkUINodeHandle node, void* extraParam)
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_VOID(frameNode);
@@ -1191,7 +1191,7 @@ void SetSwiperChange(ArkUINodeHandle node, void* extraParam)
             return;
         }
         int32_t index = swiperInfo->GetIndex();
-        ArkUINodeEvent event;
+        CJMP_ArkUINodeEvent event;
         event.kind = COMPONENT_ASYNC_EVENT;
         event.extraParam = reinterpret_cast<intptr_t>(extraParam);
         event.componentAsyncEvent.subKind = ON_SWIPER_CHANGE;
@@ -1201,12 +1201,12 @@ void SetSwiperChange(ArkUINodeHandle node, void* extraParam)
     SwiperModelNG::SetOnChange(frameNode, std::move(onEvent));
 }
 
-void SetSwiperAnimationStart(ArkUINodeHandle node, void* extraParam)
+void SetSwiperAnimationStart(CJMP_ArkUINodeHandle node, void* extraParam)
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_VOID(frameNode);
     auto onEvent = [node, extraParam](int32_t index, int32_t targetIndex, const AnimationCallbackInfo& info) {
-        ArkUINodeEvent event;
+        CJMP_ArkUINodeEvent event;
         event.kind = COMPONENT_ASYNC_EVENT;
         event.extraParam = reinterpret_cast<intptr_t>(extraParam);
         event.componentAsyncEvent.subKind = ON_SWIPER_ANIMATION_START;
@@ -1220,12 +1220,12 @@ void SetSwiperAnimationStart(ArkUINodeHandle node, void* extraParam)
     SwiperModelNG::SetOnAnimationStart(frameNode, std::move(onEvent));
 }
 
-void SetSwiperAnimationEnd(ArkUINodeHandle node, void* extraParam)
+void SetSwiperAnimationEnd(CJMP_ArkUINodeHandle node, void* extraParam)
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_VOID(frameNode);
     auto onEvent = [node, extraParam](int32_t index, const AnimationCallbackInfo& info) {
-        ArkUINodeEvent event;
+        CJMP_ArkUINodeEvent event;
         event.kind = COMPONENT_ASYNC_EVENT;
         event.extraParam = reinterpret_cast<intptr_t>(extraParam);
         event.componentAsyncEvent.subKind = ON_SWIPER_ANIMATION_END;
@@ -1236,12 +1236,12 @@ void SetSwiperAnimationEnd(ArkUINodeHandle node, void* extraParam)
     SwiperModelNG::SetOnAnimationEnd(frameNode, std::move(onEvent));
 }
 
-void SetSwiperGestureSwipe(ArkUINodeHandle node, void* extraParam)
+void SetSwiperGestureSwipe(CJMP_ArkUINodeHandle node, void* extraParam)
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_VOID(frameNode);
     auto onEvent = [node, extraParam](int32_t index, const AnimationCallbackInfo& info) {
-        ArkUINodeEvent event;
+        CJMP_ArkUINodeEvent event;
         event.kind = COMPONENT_ASYNC_EVENT;
         event.extraParam = reinterpret_cast<intptr_t>(extraParam);
         event.componentAsyncEvent.subKind = ON_SWIPER_GESTURE_SWIPE;
@@ -1252,15 +1252,15 @@ void SetSwiperGestureSwipe(ArkUINodeHandle node, void* extraParam)
     SwiperModelNG::SetOnGestureSwipe(frameNode, std::move(onEvent));
 }
 
-void SetSwiperOnContentDidScroll(ArkUINodeHandle node, void* extraParam)
+void SetSwiperOnContentDidScroll(CJMP_ArkUINodeHandle node, void* extraParam)
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_VOID(frameNode);
     auto onEvent = [node, extraParam](int32_t selectedIndex, int32_t index, float position, float mainAxisLength) {
-        ArkUINodeEvent event;
+        CJMP_ArkUINodeEvent event;
         event.kind = COMPONENT_ASYNC_EVENT;
         event.extraParam = reinterpret_cast<intptr_t>(extraParam);
-        bool usePx = NodeModel::UsePXUnit(reinterpret_cast<ArkUI_Node*>(extraParam));
+        bool usePx = NodeModel::UsePXUnit(reinterpret_cast<CJMP_ArkUI_Node*>(extraParam));
         double density = usePx ? 1 : PipelineBase::GetCurrentDensity();
         event.componentAsyncEvent.subKind = ON_SWIPER_DID_CONTENT_SCROLL;
         event.componentAsyncEvent.data[NUM_0].i32 = selectedIndex;

@@ -131,7 +131,7 @@ bool RSFilterCacheManager::DrawFilterWithoutSnapshot(RSPaintFilterCanvas& canvas
     auto visibleIRect = Drawing::RectI(static_cast<int>(visibleRect.GetLeft()), static_cast<int>(visibleRect.GetTop()),
         static_cast<int>(visibleRect.GetRight()), static_cast<int>(visibleRect.GetBottom()));
     if (!visibleIRect.IsEmpty()) {
-        canvas.ClipIRect(visibleIRect, Drawing::ClipOp::INTERSECT);
+        canvas.ClipIRect(visibleIRect, Drawing::ClipOp::CJMP_INTERSECT);
     }
     Drawing::Rect srcRect =
         Drawing::Rect(0, 0, cachedSnapshot_->cachedImage_->GetWidth(), cachedSnapshot_->cachedImage_->GetHeight());
@@ -308,7 +308,7 @@ void RSFilterCacheManager::DrawCachedFilteredSnapshot(RSPaintFilterCanvas& canva
     brush.SetForceBrightnessDisable(true);
     canvas.AttachBrush(brush);
     canvas.DrawImageRect(*cachedFilteredSnapshot_->cachedImage_, src, dst, Drawing::SamplingOptions(),
-        Drawing::SrcRectConstraint::FAST_SRC_RECT_CONSTRAINT);
+        Drawing::SrcRectConstraint::CJMP_FAST_SRC_RECT_CONSTRAINT);
     canvas.DetachBrush();
 }
 
@@ -371,7 +371,7 @@ inline void RSFilterCacheManager::ClipVisibleRect(RSPaintFilterCanvas& canvas)
         (int)visibleRectF.GetRight(), (int)visibleRectF.GetBottom() };
     auto deviceClipRect = canvas.GetDeviceClipBounds();
     if (!visibleIRect.IsEmpty() && deviceClipRect.Intersect(visibleIRect)) {
-        canvas.ClipIRect(visibleIRect, Drawing::ClipOp::INTERSECT);
+        canvas.ClipIRect(visibleIRect, Drawing::ClipOp::CJMP_INTERSECT);
     }
 }
 

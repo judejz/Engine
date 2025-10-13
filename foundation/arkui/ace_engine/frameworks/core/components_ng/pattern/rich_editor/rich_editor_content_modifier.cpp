@@ -46,7 +46,7 @@ void RichEditorContentModifier::onDraw(DrawingContext& drawingContext)
     auto contentRect = richEditorPattern->GetTextContentRect();
     RSRect clipInnerRect = RSRect(contentRect.GetX(), contentRect.GetY(), contentRect.GetX() + contentRect.Width(),
         contentRect.GetY() + contentRect.Height());
-    canvas.ClipRect(clipInnerRect, RSClipOp::INTERSECT);
+    canvas.ClipRect(clipInnerRect, RSClipOp::CJMP_INTERSECT);
     auto&& paragraphs = pManager_->GetParagraphs();
     auto offset = richEditorPattern->GetTextRect().GetOffset();
     for (auto&& info : paragraphs) {
@@ -59,7 +59,7 @@ void RichEditorContentModifier::onDraw(DrawingContext& drawingContext)
     auto size = clipSize_->Get();
     auto clipRect = RSRect(
         clipOffset.GetX(), clipOffset.GetY(), clipOffset.GetX() + size.Width(), clipOffset.GetY() + size.Height());
-    drawingContext.canvas.ClipRect(clipRect, RSClipOp::INTERSECT);
+    drawingContext.canvas.ClipRect(clipRect, RSClipOp::CJMP_INTERSECT);
     PaintCustomSpan(drawingContext);
 }
 

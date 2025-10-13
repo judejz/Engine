@@ -37,49 +37,49 @@ constexpr int32_t INDEX_1 = 1;
 constexpr int32_t INDEX_2 = 2;
 std::string g_strValue;
 
-void ResetColumnsTemplate(ArkUINodeHandle node)
+void ResetColumnsTemplate(CJMP_ArkUINodeHandle node)
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_VOID(frameNode);
     WaterFlowModelNG::SetColumnsTemplate(frameNode, "");
 }
 
-void SetColumnsTemplate(ArkUINodeHandle node, ArkUI_CharPtr value)
+void SetColumnsTemplate(CJMP_ArkUINodeHandle node, ArkUI_CharPtr value)
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_VOID(frameNode);
     WaterFlowModelNG::SetColumnsTemplate(frameNode, value);
 }
 
-void ResetRowsTemplate(ArkUINodeHandle node)
+void ResetRowsTemplate(CJMP_ArkUINodeHandle node)
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_VOID(frameNode);
     WaterFlowModelNG::SetRowsTemplate(frameNode, "");
 }
 
-void SetRowsTemplate(ArkUINodeHandle node, ArkUI_CharPtr value)
+void SetRowsTemplate(CJMP_ArkUINodeHandle node, ArkUI_CharPtr value)
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_VOID(frameNode);
     WaterFlowModelNG::SetRowsTemplate(frameNode, value);
 }
 
-void ResetWaterFlowEnableScrollInteraction(ArkUINodeHandle node)
+void ResetWaterFlowEnableScrollInteraction(CJMP_ArkUINodeHandle node)
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_VOID(frameNode);
     WaterFlowModelNG::SetScrollEnabled(frameNode, true);
 }
 
-void SetWaterFlowEnableScrollInteraction(ArkUINodeHandle node, ArkUI_Bool value)
+void SetWaterFlowEnableScrollInteraction(CJMP_ArkUINodeHandle node, ArkUI_Bool value)
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_VOID(frameNode);
     WaterFlowModelNG::SetScrollEnabled(frameNode, value);
 }
 
-void SetColumnsGap(ArkUINodeHandle node, ArkUI_Float32 value, ArkUI_Int32 unit, ArkUI_CharPtr calcValue)
+void SetColumnsGap(CJMP_ArkUINodeHandle node, ArkUI_Float32 value, CJMP_ArkUI_Int32 unit, ArkUI_CharPtr calcValue)
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_VOID(frameNode);
@@ -93,14 +93,14 @@ void SetColumnsGap(ArkUINodeHandle node, ArkUI_Float32 value, ArkUI_Int32 unit, 
     WaterFlowModelNG::SetColumnsGap(frameNode, columnsGapDimension);
 }
 
-void ResetColumnsGap(ArkUINodeHandle node)
+void ResetColumnsGap(CJMP_ArkUINodeHandle node)
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_VOID(frameNode);
     WaterFlowModelNG::SetColumnsGap(frameNode, CalcDimension(DIMENSION_DEFAULT));
 }
 
-void SetRowsGap(ArkUINodeHandle node, ArkUI_Float32 value, ArkUI_Int32 unit, ArkUI_CharPtr calcValue)
+void SetRowsGap(CJMP_ArkUINodeHandle node, ArkUI_Float32 value, CJMP_ArkUI_Int32 unit, ArkUI_CharPtr calcValue)
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_VOID(frameNode);
@@ -114,14 +114,14 @@ void SetRowsGap(ArkUINodeHandle node, ArkUI_Float32 value, ArkUI_Int32 unit, Ark
     WaterFlowModelNG::SetRowsGap(frameNode, rowsGapDimension);
 }
 
-void ResetRowsGap(ArkUINodeHandle node)
+void ResetRowsGap(CJMP_ArkUINodeHandle node)
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_VOID(frameNode);
     WaterFlowModelNG::SetRowsGap(frameNode, CalcDimension(DIMENSION_DEFAULT));
 }
 
-void SetItemMinWidth(ArkUINodeHandle node, ArkUI_Float32 value, ArkUI_Int32 unit, ArkUI_CharPtr calcValue)
+void SetItemMinWidth(CJMP_ArkUINodeHandle node, ArkUI_Float32 value, CJMP_ArkUI_Int32 unit, ArkUI_CharPtr calcValue)
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_VOID(frameNode);
@@ -135,9 +135,9 @@ void SetItemMinWidth(ArkUINodeHandle node, ArkUI_Float32 value, ArkUI_Int32 unit
     WaterFlowModelNG::SetItemMinWidth(frameNode, minWidthDimension);
 }
 
-void ResetItemMinWidth(ArkUINodeHandle node) {}
+void ResetItemMinWidth(CJMP_ArkUINodeHandle node) {}
 
-void SetItemMinHeight(ArkUINodeHandle node, ArkUI_Float32 value, ArkUI_Int32 unit, ArkUI_CharPtr calcValue)
+void SetItemMinHeight(CJMP_ArkUINodeHandle node, ArkUI_Float32 value, CJMP_ArkUI_Int32 unit, ArkUI_CharPtr calcValue)
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_VOID(frameNode);
@@ -151,9 +151,9 @@ void SetItemMinHeight(ArkUINodeHandle node, ArkUI_Float32 value, ArkUI_Int32 uni
     WaterFlowModelNG::SetItemMinHeight(frameNode, minHeightDimension);
 }
 
-void ResetItemMinHeight(ArkUINodeHandle node) {}
+void ResetItemMinHeight(CJMP_ArkUINodeHandle node) {}
 
-void SetItemMaxWidth(ArkUINodeHandle node, ArkUI_Float32 value, ArkUI_Int32 unit, ArkUI_CharPtr calcValue)
+void SetItemMaxWidth(CJMP_ArkUINodeHandle node, ArkUI_Float32 value, CJMP_ArkUI_Int32 unit, ArkUI_CharPtr calcValue)
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_VOID(frameNode);
@@ -167,9 +167,9 @@ void SetItemMaxWidth(ArkUINodeHandle node, ArkUI_Float32 value, ArkUI_Int32 unit
     WaterFlowModelNG::SetItemMaxWidth(frameNode, maxWidthDimension);
 }
 
-void ResetItemMaxWidth(ArkUINodeHandle node) {}
+void ResetItemMaxWidth(CJMP_ArkUINodeHandle node) {}
 
-void SetItemMaxHeight(ArkUINodeHandle node, ArkUI_Float32 value, ArkUI_Int32 unit, ArkUI_CharPtr calcValue)
+void SetItemMaxHeight(CJMP_ArkUINodeHandle node, ArkUI_Float32 value, CJMP_ArkUI_Int32 unit, ArkUI_CharPtr calcValue)
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_VOID(frameNode);
@@ -183,23 +183,23 @@ void SetItemMaxHeight(ArkUINodeHandle node, ArkUI_Float32 value, ArkUI_Int32 uni
     WaterFlowModelNG::SetItemMaxHeight(frameNode, maxHeightDimension);
 }
 
-void ResetItemMaxHeight(ArkUINodeHandle node) {}
+void ResetItemMaxHeight(CJMP_ArkUINodeHandle node) {}
 
-void SetLayoutDirection(ArkUINodeHandle node, ArkUI_Int32 direction)
+void SetLayoutDirection(CJMP_ArkUINodeHandle node, CJMP_ArkUI_Int32 direction)
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_VOID(frameNode);
     WaterFlowModelNG::SetLayoutDirection(frameNode, static_cast<FlexDirection>(direction));
 }
 
-void ResetLayoutDirection(ArkUINodeHandle node)
+void ResetLayoutDirection(CJMP_ArkUINodeHandle node)
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_VOID(frameNode);
     WaterFlowModelNG::SetLayoutDirection(frameNode, FlexDirection::COLUMN);
 }
 
-void SetWaterFlowNestedScroll(ArkUINodeHandle node, ArkUI_Int32 scrollForward, ArkUI_Int32 scrollBackward)
+void SetWaterFlowNestedScroll(CJMP_ArkUINodeHandle node, CJMP_ArkUI_Int32 scrollForward, CJMP_ArkUI_Int32 scrollBackward)
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_VOID(frameNode);
@@ -212,7 +212,7 @@ void SetWaterFlowNestedScroll(ArkUINodeHandle node, ArkUI_Int32 scrollForward, A
     WaterFlowModelNG::SetNestedScroll(frameNode, nestedOpt);
 }
 
-void ResetWaterFlowNestedScroll(ArkUINodeHandle node)
+void ResetWaterFlowNestedScroll(CJMP_ArkUINodeHandle node)
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_VOID(frameNode);
@@ -223,28 +223,28 @@ void ResetWaterFlowNestedScroll(ArkUINodeHandle node)
     WaterFlowModelNG::SetNestedScroll(frameNode, nestedOpt);
 }
 
-void SetWaterFlowFriction(ArkUINodeHandle node, ArkUI_Float32 friction)
+void SetWaterFlowFriction(CJMP_ArkUINodeHandle node, ArkUI_Float32 friction)
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_VOID(frameNode);
     WaterFlowModelNG::SetFriction(frameNode, friction);
 }
 
-void ResetWaterFlowFriction(ArkUINodeHandle node)
+void ResetWaterFlowFriction(CJMP_ArkUINodeHandle node)
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_VOID(frameNode);
     WaterFlowModelNG::SetFriction(frameNode, FRICTION_DEFAULT);
 }
 
-void SetEdgeEffect(ArkUINodeHandle node, int32_t edgeEffect, ArkUI_Bool alwaysEnabled)
+void SetEdgeEffect(CJMP_ArkUINodeHandle node, int32_t edgeEffect, ArkUI_Bool alwaysEnabled)
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_VOID(frameNode);
     WaterFlowModelNG::SetEdgeEffect(frameNode, static_cast<EdgeEffect>(edgeEffect), alwaysEnabled);
 }
 
-void ResetEdgeEffect(ArkUINodeHandle node)
+void ResetEdgeEffect(CJMP_ArkUINodeHandle node)
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_VOID(frameNode);
@@ -253,14 +253,14 @@ void ResetEdgeEffect(ArkUINodeHandle node)
     WaterFlowModelNG::SetEdgeEffect(frameNode, edgeEffect, alwaysEnabled);
 }
 
-ArkUI_Int32 GetLayoutDirection(ArkUINodeHandle node)
+CJMP_ArkUI_Int32 GetLayoutDirection(CJMP_ArkUINodeHandle node)
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_RETURN(frameNode, ERROR_INT_CODE);
-    return static_cast<ArkUI_Int32>(WaterFlowModelNG::GetLayoutDirection(frameNode));
+    return static_cast<CJMP_ArkUI_Int32>(WaterFlowModelNG::GetLayoutDirection(frameNode));
 }
 
-ArkUI_CharPtr GetColumnsTemplate(ArkUINodeHandle node)
+ArkUI_CharPtr GetColumnsTemplate(CJMP_ArkUINodeHandle node)
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_RETURN(frameNode, nullptr);
@@ -268,7 +268,7 @@ ArkUI_CharPtr GetColumnsTemplate(ArkUINodeHandle node)
     return g_strValue.c_str();
 }
 
-ArkUI_CharPtr GetRowsTemplate(ArkUINodeHandle node)
+ArkUI_CharPtr GetRowsTemplate(CJMP_ArkUINodeHandle node)
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_RETURN(frameNode, nullptr);
@@ -276,30 +276,30 @@ ArkUI_CharPtr GetRowsTemplate(ArkUINodeHandle node)
     return g_strValue.c_str();
 }
 
-ArkUI_Float32 GetColumnsGap(ArkUINodeHandle node)
+ArkUI_Float32 GetColumnsGap(CJMP_ArkUINodeHandle node)
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_RETURN(frameNode, ERROR_FLOAT_CODE);
     return WaterFlowModelNG::GetColumnsGap(frameNode);
 }
 
-ArkUI_Float32 GetRowsGap(ArkUINodeHandle node)
+ArkUI_Float32 GetRowsGap(CJMP_ArkUINodeHandle node)
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_RETURN(frameNode, ERROR_FLOAT_CODE);
     return WaterFlowModelNG::GetRowsGap(frameNode);
 }
 
-void GetWaterFlowNestedScroll(ArkUINodeHandle node, ArkUI_Int32 (*values)[2])
+void GetWaterFlowNestedScroll(CJMP_ArkUINodeHandle node, CJMP_ArkUI_Int32 (*values)[2])
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_VOID(frameNode);
     NestedScrollOptions options = WaterFlowModelNG::GetNestedScroll(frameNode);
-    (*values)[0] = static_cast<ArkUI_Int32>(options.forward);
-    (*values)[1] = static_cast<ArkUI_Int32>(options.backward);
+    (*values)[0] = static_cast<CJMP_ArkUI_Int32>(options.forward);
+    (*values)[1] = static_cast<CJMP_ArkUI_Int32>(options.backward);
 }
 
-ArkUI_Int32 SetNodeAdapter(ArkUINodeHandle node, ArkUINodeAdapterHandle handle)
+CJMP_ArkUI_Int32 SetNodeAdapter(CJMP_ArkUINodeHandle node, ArkUINodeAdapterHandle handle)
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_RETURN(frameNode, ERROR_CODE_PARAM_INVALID);
@@ -312,59 +312,59 @@ ArkUI_Int32 SetNodeAdapter(ArkUINodeHandle node, ArkUINodeAdapterHandle handle)
     return ERROR_CODE_NO_ERROR;
 }
 
-void ResetNodeAdapter(ArkUINodeHandle node)
+void ResetNodeAdapter(CJMP_ArkUINodeHandle node)
 {
     NodeAdapter::GetNodeAdapterAPI()->detachHostNode(node);
 }
 
-ArkUINodeAdapterHandle GetNodeAdapter(ArkUINodeHandle node)
+ArkUINodeAdapterHandle GetNodeAdapter(CJMP_ArkUINodeHandle node)
 {
     return NodeAdapter::GetNodeAdapterAPI()->getNodeAdapter(node);
 }
 
-void SetCachedCount(ArkUINodeHandle node, ArkUI_Int32 cachedCount)
+void SetCachedCount(CJMP_ArkUINodeHandle node, CJMP_ArkUI_Int32 cachedCount)
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_VOID(frameNode);
     WaterFlowModelNG::SetCachedCount(frameNode, cachedCount);
 }
 
-void ResetCachedCount(ArkUINodeHandle node)
+void ResetCachedCount(CJMP_ArkUINodeHandle node)
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_VOID(frameNode);
     WaterFlowModelNG::SetCachedCount(frameNode, 1);
 }
 
-ArkUI_Int32 GetCachedCount(ArkUINodeHandle node)
+CJMP_ArkUI_Int32 GetCachedCount(CJMP_ArkUINodeHandle node)
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_RETURN(frameNode, 1);
     return WaterFlowModelNG::GetCachedCount(frameNode);
 }
 
-void SetWaterFlowScrollBar(ArkUINodeHandle node, ArkUI_Int32 barState)
+void SetWaterFlowScrollBar(CJMP_ArkUINodeHandle node, CJMP_ArkUI_Int32 barState)
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_VOID(frameNode);
     WaterFlowModelNG::SetScrollBarMode(frameNode, static_cast<DisplayMode>(barState));
 }
 
-void ResetWaterFlowScrollBar(ArkUINodeHandle node)
+void ResetWaterFlowScrollBar(CJMP_ArkUINodeHandle node)
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_VOID(frameNode);
     WaterFlowModelNG::SetScrollBarMode(frameNode, DisplayMode::AUTO);
 }
 
-ArkUI_Int32 GetWaterFlowScrollBar(ArkUINodeHandle node)
+CJMP_ArkUI_Int32 GetWaterFlowScrollBar(CJMP_ArkUINodeHandle node)
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_RETURN(frameNode, ERROR_INT_CODE);
     return WaterFlowModelNG::GetScrollBarMode(frameNode);
 }
 
-void SetWaterFlowBarWidth(ArkUINodeHandle node, ArkUI_CharPtr value)
+void SetWaterFlowBarWidth(CJMP_ArkUINodeHandle node, ArkUI_CharPtr value)
 {
     CHECK_NULL_VOID(value);
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
@@ -372,21 +372,21 @@ void SetWaterFlowBarWidth(ArkUINodeHandle node, ArkUI_CharPtr value)
     WaterFlowModelNG::SetScrollBarWidth(frameNode, value);
 }
 
-void ResetWaterFlowBarWidth(ArkUINodeHandle node)
+void ResetWaterFlowBarWidth(CJMP_ArkUINodeHandle node)
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_VOID(frameNode);
     WaterFlowModelNG::SetScrollBarWidth(frameNode, "0vp");
 }
 
-ArkUI_Float32 GetWaterFlowBarWidth(ArkUINodeHandle node)
+ArkUI_Float32 GetWaterFlowBarWidth(CJMP_ArkUINodeHandle node)
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_RETURN(frameNode, ERROR_INT_CODE);
     return WaterFlowModelNG::GetScrollBarWidth(frameNode);
 }
 
-void SetWaterFlowScrollBarColor(ArkUINodeHandle node, ArkUI_CharPtr value)
+void SetWaterFlowScrollBarColor(CJMP_ArkUINodeHandle node, ArkUI_CharPtr value)
 {
     CHECK_NULL_VOID(value);
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
@@ -394,21 +394,21 @@ void SetWaterFlowScrollBarColor(ArkUINodeHandle node, ArkUI_CharPtr value)
     WaterFlowModelNG::SetScrollBarColor(frameNode, value);
 }
 
-void ResetWaterFlowScrollBarColor(ArkUINodeHandle node)
+void ResetWaterFlowScrollBarColor(CJMP_ArkUINodeHandle node)
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_VOID(frameNode);
     WaterFlowModelNG::SetScrollBarColor(frameNode, "#FF000000");
 }
 
-ArkUI_Uint32 GetWaterFlowScrollBarColor(ArkUINodeHandle node)
+ArkUI_Uint32 GetWaterFlowScrollBarColor(CJMP_ArkUINodeHandle node)
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_RETURN(frameNode, ERROR_INT_CODE);
     return WaterFlowModelNG::GetScrollBarColor(frameNode);
 }
 
-ArkUI_Int32 GetEdgeEffect(ArkUINodeHandle node, ArkUI_Int32 (*values)[2])
+CJMP_ArkUI_Int32 GetEdgeEffect(CJMP_ArkUINodeHandle node, CJMP_ArkUI_Int32 (*values)[2])
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_RETURN(frameNode, ERROR_INT_CODE);
@@ -417,7 +417,7 @@ ArkUI_Int32 GetEdgeEffect(ArkUINodeHandle node, ArkUI_Int32 (*values)[2])
     return INDEX_2;
 }
 
-void SetWaterFlowSectionOptions(ArkUINodeHandle node, ArkUI_Int32 start, ArkUIWaterFlowSectionOption option)
+void SetWaterFlowSectionOptions(CJMP_ArkUINodeHandle node, CJMP_ArkUI_Int32 start, ArkUIWaterFlowSectionOption option)
 {
     CHECK_NULL_VOID(option);
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
@@ -460,16 +460,16 @@ void SetWaterFlowSectionOptions(ArkUINodeHandle node, ArkUI_Int32 start, ArkUIWa
     waterFlowSections->ReplaceFrom(start, newSections);
 }
 
-void ResetWaterFlowSectionOptions(ArkUINodeHandle node)
+void ResetWaterFlowSectionOptions(CJMP_ArkUINodeHandle node)
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_VOID(frameNode);
     WaterFlowModelNG::ResetSections(frameNode);
 }
 
-ArkUI_WaterFlowSectionOption GetWaterFlowSectionOptions(ArkUINodeHandle node)
+CJMP_ArkUI_WaterFlowSectionOption GetWaterFlowSectionOptions(CJMP_ArkUINodeHandle node)
 {
-    ArkUI_WaterFlowSectionOption option;
+    CJMP_ArkUI_WaterFlowSectionOption option;
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_RETURN(frameNode, option);
     auto newSection = WaterFlowModelNG::GetOrCreateWaterFlowSections(frameNode)->GetSectionInfo();
@@ -492,49 +492,49 @@ ArkUI_WaterFlowSectionOption GetWaterFlowSectionOptions(ArkUINodeHandle node)
     return option;
 }
 
-ArkUI_Float32 GetItemMinWidth(ArkUINodeHandle node, ArkUI_Int32 unit)
+ArkUI_Float32 GetItemMinWidth(CJMP_ArkUINodeHandle node, CJMP_ArkUI_Int32 unit)
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_RETURN(frameNode, 1);
     return WaterFlowModelNG::GetItemMinWidth(frameNode).GetNativeValue(static_cast<DimensionUnit>(unit));
 }
 
-ArkUI_Float32 GetItemMaxWidth(ArkUINodeHandle node, ArkUI_Int32 unit)
+ArkUI_Float32 GetItemMaxWidth(CJMP_ArkUINodeHandle node, CJMP_ArkUI_Int32 unit)
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_RETURN(frameNode, 1);
     return WaterFlowModelNG::GetItemMaxWidth(frameNode).GetNativeValue(static_cast<DimensionUnit>(unit));
 }
 
-ArkUI_Float32 GetItemMinHeight(ArkUINodeHandle node, ArkUI_Int32 unit)
+ArkUI_Float32 GetItemMinHeight(CJMP_ArkUINodeHandle node, CJMP_ArkUI_Int32 unit)
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_RETURN(frameNode, 1);
     return WaterFlowModelNG::GetItemMinHeight(frameNode).GetNativeValue(static_cast<DimensionUnit>(unit));
 }
 
-ArkUI_Float32 GetItemMaxHeight(ArkUINodeHandle node, ArkUI_Int32 unit)
+ArkUI_Float32 GetItemMaxHeight(CJMP_ArkUINodeHandle node, CJMP_ArkUI_Int32 unit)
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_RETURN(frameNode, 1);
     return WaterFlowModelNG::GetItemMaxHeight(frameNode).GetNativeValue(static_cast<DimensionUnit>(unit));
 }
 
-ArkUI_Int32 GetWaterFlowEnableScrollInteraction(ArkUINodeHandle node)
+CJMP_ArkUI_Int32 GetWaterFlowEnableScrollInteraction(CJMP_ArkUINodeHandle node)
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_RETURN(frameNode, 1);
     return WaterFlowModelNG::GetScrollEnabled(frameNode);
 }
 
-ArkUI_Float32 GetWaterFlowFriction(ArkUINodeHandle node)
+ArkUI_Float32 GetWaterFlowFriction(CJMP_ArkUINodeHandle node)
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_RETURN(frameNode, 1);
     return WaterFlowModelNG::GetFriction(frameNode);
 }
 
-void SetWaterflowFooter(ArkUINodeHandle node, ArkUINodeHandle footer)
+void SetWaterflowFooter(CJMP_ArkUINodeHandle node, CJMP_ArkUINodeHandle footer)
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_VOID(frameNode);
@@ -543,42 +543,42 @@ void SetWaterflowFooter(ArkUINodeHandle node, ArkUINodeHandle footer)
     WaterFlowModelNG::SetWaterflowFooter(frameNode, footerNode);
 }
 
-void ResetWaterflowFooter(ArkUINodeHandle node)
+void ResetWaterflowFooter(CJMP_ArkUINodeHandle node)
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_VOID(frameNode);
     WaterFlowModelNG::SetWaterflowFooter(frameNode, nullptr);
 }
-void SetScrollToIndex(ArkUINodeHandle node, ArkUI_Int32 index, ArkUI_Int32 animation, ArkUI_Int32 alignment)
+void SetScrollToIndex(CJMP_ArkUINodeHandle node, CJMP_ArkUI_Int32 index, CJMP_ArkUI_Int32 animation, CJMP_ArkUI_Int32 alignment)
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_VOID(frameNode);
     WaterFlowModelNG::SetScrollToIndex(frameNode, index, animation, alignment);
 }
 
-void SetWaterFlowFlingSpeedLimit(ArkUINodeHandle node, ArkUI_Float32 maxSpeed)
+void SetWaterFlowFlingSpeedLimit(CJMP_ArkUINodeHandle node, ArkUI_Float32 maxSpeed)
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_VOID(frameNode);
     WaterFlowModelNG::SetFlingSpeedLimit(frameNode, maxSpeed);
 }
 
-void ResetWaterFlowFlingSpeedLimit(ArkUINodeHandle node)
+void ResetWaterFlowFlingSpeedLimit(CJMP_ArkUINodeHandle node)
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_VOID(frameNode);
     WaterFlowModelNG::SetFlingSpeedLimit(frameNode, -1.0);
 }
 
-ArkUINodeHandle GetScrollController(ArkUINodeHandle node)
+CJMP_ArkUINodeHandle GetScrollController(CJMP_ArkUINodeHandle node)
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_RETURN(frameNode, nullptr);
     auto controller = WaterFlowModelNG::GetOrCreateController(frameNode);
-    return reinterpret_cast<ArkUINodeHandle>(AceType::RawPtr(controller));
+    return reinterpret_cast<CJMP_ArkUINodeHandle>(AceType::RawPtr(controller));
 }
 
-void SetWaterFlowScroller(ArkUINodeHandle node, ArkUINodeHandle controller, ArkUINodeHandle proxy)
+void SetWaterFlowScroller(CJMP_ArkUINodeHandle node, CJMP_ArkUINodeHandle controller, CJMP_ArkUINodeHandle proxy)
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_VOID(frameNode);
@@ -589,7 +589,7 @@ void SetWaterFlowScroller(ArkUINodeHandle node, ArkUINodeHandle controller, ArkU
     WaterFlowModelNG::SetScroller(frameNode, scrollController, scrollProxy);
 }
 
-void SetWaterFlowLayoutMode(ArkUINodeHandle node, ArkUI_Uint32 layoutMode)
+void SetWaterFlowLayoutMode(CJMP_ArkUINodeHandle node, ArkUI_Uint32 layoutMode)
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_VOID(frameNode);
@@ -601,7 +601,7 @@ void SetWaterFlowLayoutMode(ArkUINodeHandle node, ArkUI_Uint32 layoutMode)
     WaterFlowModelNG::SetLayoutMode(frameNode, mode);
 }
 
-void ResetWaterFlowLayoutMode(ArkUINodeHandle node)
+void ResetWaterFlowLayoutMode(CJMP_ArkUINodeHandle node)
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_VOID(frameNode);
@@ -609,7 +609,7 @@ void ResetWaterFlowLayoutMode(ArkUINodeHandle node)
     WaterFlowModelNG::SetLayoutMode(frameNode, mode);
 }
 
-void ResetWaterFlowSections(ArkUINodeHandle node)
+void ResetWaterFlowSections(CJMP_ArkUINodeHandle node)
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_VOID(frameNode);
@@ -706,7 +706,7 @@ const CJUIWaterFlowModifier* GetCJUIWaterFlowModifier()
     return &modifier;
 }
 
-void SetOnWillScroll(ArkUINodeHandle node, void* extraParam)
+void SetOnWillScroll(CJMP_ArkUINodeHandle node, void* extraParam)
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_VOID(frameNode);
@@ -714,11 +714,11 @@ void SetOnWillScroll(ArkUINodeHandle node, void* extraParam)
     auto onWillScroll = [nodeId, node, extraParam](const Dimension& offset, const ScrollState& state,
                             ScrollSource source) -> ScrollFrameResult {
         ScrollFrameResult scrollRes { .offset = offset };
-        ArkUINodeEvent event;
+        CJMP_ArkUINodeEvent event;
         event.kind = COMPONENT_ASYNC_EVENT;
         event.extraParam = reinterpret_cast<intptr_t>(extraParam);
         event.componentAsyncEvent.subKind = ON_WATER_FLOW_WILL_SCROLL;
-        bool usePx = NodeModel::UsePXUnit(reinterpret_cast<ArkUI_Node*>(extraParam));
+        bool usePx = NodeModel::UsePXUnit(reinterpret_cast<CJMP_ArkUI_Node*>(extraParam));
         event.componentAsyncEvent.data[0].f32 =
             usePx ? static_cast<float>(offset.ConvertToPx()) : static_cast<float>(offset.Value());
         event.componentAsyncEvent.data[1].i32 = static_cast<int>(state);
@@ -730,12 +730,12 @@ void SetOnWillScroll(ArkUINodeHandle node, void* extraParam)
     ScrollableModelNG::SetOnWillScroll(frameNode, std::move(onWillScroll));
 }
 
-void SetOnWaterFlowReachEnd(ArkUINodeHandle node, void* extraParam)
+void SetOnWaterFlowReachEnd(CJMP_ArkUINodeHandle node, void* extraParam)
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_VOID(frameNode);
     auto onReachEnd = [node, extraParam]() -> void {
-        ArkUINodeEvent event;
+        CJMP_ArkUINodeEvent event;
         event.kind = COMPONENT_ASYNC_EVENT;
         event.extraParam = reinterpret_cast<intptr_t>(extraParam);
         event.componentAsyncEvent.subKind = ON_WATER_FLOW_REACH_END;
@@ -744,16 +744,16 @@ void SetOnWaterFlowReachEnd(ArkUINodeHandle node, void* extraParam)
     WaterFlowModelNG::SetOnReachEnd(frameNode, std::move(onReachEnd));
 }
 
-void SetOnDidScroll(ArkUINodeHandle node, void* extraParam)
+void SetOnDidScroll(CJMP_ArkUINodeHandle node, void* extraParam)
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_VOID(frameNode);
     int32_t nodeId = frameNode->GetId();
     auto setOnDidScroll = [nodeId, node, extraParam](const Dimension& offset, const ScrollState& state) -> void {
-        ArkUINodeEvent event;
+        CJMP_ArkUINodeEvent event;
         event.kind = COMPONENT_ASYNC_EVENT;
         event.extraParam = reinterpret_cast<intptr_t>(extraParam);
-        bool usePx = NodeModel::UsePXUnit(reinterpret_cast<ArkUI_Node*>(extraParam));
+        bool usePx = NodeModel::UsePXUnit(reinterpret_cast<CJMP_ArkUI_Node*>(extraParam));
         event.componentAsyncEvent.subKind = ON_WATER_FLOW_DID_SCROLL;
         event.componentAsyncEvent.data[0].f32 =
             usePx ? static_cast<float>(offset.ConvertToPx()) : static_cast<float>(offset.Value());
@@ -763,13 +763,13 @@ void SetOnDidScroll(ArkUINodeHandle node, void* extraParam)
     ScrollableModelNG::SetOnDidScroll(frameNode, std::move(setOnDidScroll));
 }
 
-void SetOnWaterFlowScrollStart(ArkUINodeHandle node, void* extraParam)
+void SetOnWaterFlowScrollStart(CJMP_ArkUINodeHandle node, void* extraParam)
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_VOID(frameNode);
     int32_t nodeId = frameNode->GetId();
     auto onScrollStart = [nodeId, node, extraParam]() -> void {
-        ArkUINodeEvent event;
+        CJMP_ArkUINodeEvent event;
         event.kind = COMPONENT_ASYNC_EVENT;
         event.extraParam = reinterpret_cast<intptr_t>(extraParam);
         event.componentAsyncEvent.subKind = ON_WATER_FLOW_SCROLL_START;
@@ -778,13 +778,13 @@ void SetOnWaterFlowScrollStart(ArkUINodeHandle node, void* extraParam)
     WaterFlowModelNG::SetOnScrollStart(frameNode, std::move(onScrollStart));
 }
 
-void SetOnWaterFlowScrollStop(ArkUINodeHandle node, void* extraParam)
+void SetOnWaterFlowScrollStop(CJMP_ArkUINodeHandle node, void* extraParam)
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_VOID(frameNode);
     int32_t nodeId = frameNode->GetId();
     auto onScrollStop = [nodeId, node, extraParam]() -> void {
-        ArkUINodeEvent event;
+        CJMP_ArkUINodeEvent event;
         event.kind = COMPONENT_ASYNC_EVENT;
         event.extraParam = reinterpret_cast<intptr_t>(extraParam);
         event.componentAsyncEvent.subKind = ON_WATER_FLOW_SCROLL_STOP;
@@ -793,7 +793,7 @@ void SetOnWaterFlowScrollStop(ArkUINodeHandle node, void* extraParam)
     WaterFlowModelNG::SetOnScrollStop(frameNode, std::move(onScrollStop));
 }
 
-void SetOnWaterFlowScrollFrameBegin(ArkUINodeHandle node, void* extraParam)
+void SetOnWaterFlowScrollFrameBegin(CJMP_ArkUINodeHandle node, void* extraParam)
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_VOID(frameNode);
@@ -801,11 +801,11 @@ void SetOnWaterFlowScrollFrameBegin(ArkUINodeHandle node, void* extraParam)
     auto onScrollFrameBegin = [nodeId, node, extraParam](
                                   const Dimension& offset, const ScrollState& state) -> ScrollFrameResult {
         ScrollFrameResult scrollRes { .offset = offset };
-        ArkUINodeEvent event;
+        CJMP_ArkUINodeEvent event;
         event.kind = COMPONENT_ASYNC_EVENT;
         event.extraParam = reinterpret_cast<intptr_t>(extraParam);
         event.componentAsyncEvent.subKind = ON_WATER_FLOW_SCROLL_FRAME_BEGIN;
-        bool usePx = NodeModel::UsePXUnit(reinterpret_cast<ArkUI_Node*>(extraParam));
+        bool usePx = NodeModel::UsePXUnit(reinterpret_cast<CJMP_ArkUI_Node*>(extraParam));
         event.componentAsyncEvent.data[0].f32 =
             usePx ? static_cast<float>(offset.ConvertToPx()) : static_cast<float>(offset.Value());
         event.componentAsyncEvent.data[1].i32 = static_cast<int>(state);
@@ -817,13 +817,13 @@ void SetOnWaterFlowScrollFrameBegin(ArkUINodeHandle node, void* extraParam)
     WaterFlowModelNG::SetOnScrollFrameBegin(frameNode, std::move(onScrollFrameBegin));
 }
 
-void SetOnWaterFlowScrollIndex(ArkUINodeHandle node, void* extraParam)
+void SetOnWaterFlowScrollIndex(CJMP_ArkUINodeHandle node, void* extraParam)
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_VOID(frameNode);
     int32_t nodeId = frameNode->GetId();
     auto onScrollIndex = [nodeId, node, extraParam](int32_t first, int32_t last) -> void {
-        ArkUINodeEvent event;
+        CJMP_ArkUINodeEvent event;
         event.kind = COMPONENT_ASYNC_EVENT;
         event.extraParam = reinterpret_cast<intptr_t>(extraParam);
         event.componentAsyncEvent.subKind = ON_WATER_FLOW_SCROLL_INDEX;
@@ -834,12 +834,12 @@ void SetOnWaterFlowScrollIndex(ArkUINodeHandle node, void* extraParam)
     WaterFlowModelNG::SetOnScrollIndex(frameNode, std::move(onScrollIndex));
 }
 
-void SetOnWaterFlowReachStart(ArkUINodeHandle node, void* extraParam)
+void SetOnWaterFlowReachStart(CJMP_ArkUINodeHandle node, void* extraParam)
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_VOID(frameNode);
     auto onReachStart = [node, extraParam]() -> void {
-        ArkUINodeEvent event;
+        CJMP_ArkUINodeEvent event;
         event.kind = COMPONENT_ASYNC_EVENT;
         event.extraParam = reinterpret_cast<intptr_t>(extraParam);
         event.componentAsyncEvent.subKind = ON_WATER_FLOW_REACH_START;
@@ -848,49 +848,49 @@ void SetOnWaterFlowReachStart(ArkUINodeHandle node, void* extraParam)
     WaterFlowModelNG::SetOnReachStart(frameNode, std::move(onReachStart));
 }
 
-void ResetOnWillScroll(ArkUINodeHandle node)
+void ResetOnWillScroll(CJMP_ArkUINodeHandle node)
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_VOID(frameNode);
     ScrollableModelNG::SetOnWillScroll(frameNode, nullptr);
 }
-void ResetOnWaterFlowReachEnd(ArkUINodeHandle node)
+void ResetOnWaterFlowReachEnd(CJMP_ArkUINodeHandle node)
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_VOID(frameNode);
     WaterFlowModelNG::SetOnReachEnd(frameNode, nullptr);
 }
-void ResetOnDidScroll(ArkUINodeHandle node)
+void ResetOnDidScroll(CJMP_ArkUINodeHandle node)
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_VOID(frameNode);
     ScrollableModelNG::SetOnDidScroll(frameNode, nullptr);
 }
-void ResetOnWaterFlowScrollStart(ArkUINodeHandle node)
+void ResetOnWaterFlowScrollStart(CJMP_ArkUINodeHandle node)
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_VOID(frameNode);
     WaterFlowModelNG::SetOnScrollStart(frameNode, nullptr);
 }
-void ResetOnWaterFlowScrollStop(ArkUINodeHandle node)
+void ResetOnWaterFlowScrollStop(CJMP_ArkUINodeHandle node)
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_VOID(frameNode);
     WaterFlowModelNG::SetOnScrollStop(frameNode, nullptr);
 }
-void ResetOnWaterFlowScrollFrameBegin(ArkUINodeHandle node)
+void ResetOnWaterFlowScrollFrameBegin(CJMP_ArkUINodeHandle node)
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_VOID(frameNode);
     WaterFlowModelNG::SetOnScrollFrameBegin(frameNode, nullptr);
 }
-void ResetOnWaterFlowScrollIndex(ArkUINodeHandle node)
+void ResetOnWaterFlowScrollIndex(CJMP_ArkUINodeHandle node)
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_VOID(frameNode);
     WaterFlowModelNG::SetOnScrollIndex(frameNode, nullptr);
 }
-void ResetOnWaterFlowReachStart(ArkUINodeHandle node)
+void ResetOnWaterFlowReachStart(CJMP_ArkUINodeHandle node)
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_VOID(frameNode);

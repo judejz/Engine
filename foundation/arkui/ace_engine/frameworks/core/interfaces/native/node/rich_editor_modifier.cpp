@@ -24,14 +24,14 @@
 namespace OHOS::Ace::NG {
 constexpr bool DEFAULT_ENABLE_TEXT_DETECTOR = false;
 
-void SetRichEditorDetectEnable(ArkUINodeHandle node, ArkUI_Uint32 value)
+void SetRichEditorDetectEnable(CJMP_ArkUINodeHandle node, ArkUI_Uint32 value)
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_VOID(frameNode);
     RichEditorModelNG::SetTextDetectEnable(frameNode, static_cast<bool>(value));
 }
 
-void ResetRichEditorDetectEnable(ArkUINodeHandle node)
+void ResetRichEditorDetectEnable(CJMP_ArkUINodeHandle node)
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_VOID(frameNode);
@@ -39,7 +39,7 @@ void ResetRichEditorDetectEnable(ArkUINodeHandle node)
 }
 
 void SetRichEditorDataDetectorConfigWithEvent(
-    ArkUINodeHandle node, const struct ArkUITextDetectConfigStruct* arkUITextDetectConfig)
+    CJMP_ArkUINodeHandle node, const struct ArkUITextDetectConfigStruct* arkUITextDetectConfig)
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_VOID(frameNode);
@@ -56,7 +56,7 @@ void SetRichEditorDataDetectorConfigWithEvent(
     RichEditorModelNG::SetTextDetectConfig(frameNode, textDetectConfig);
 }
 
-void ResetRichEditorDataDetectorConfigWithEvent(ArkUINodeHandle node)
+void ResetRichEditorDataDetectorConfigWithEvent(CJMP_ArkUINodeHandle node)
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_VOID(frameNode);
@@ -64,7 +64,7 @@ void ResetRichEditorDataDetectorConfigWithEvent(ArkUINodeHandle node)
     RichEditorModelNG::SetTextDetectConfig(frameNode, textDetectConfig);
 }
 
-void SetRichEditorOnIMEInputComplete(ArkUINodeHandle node, void* callback)
+void SetRichEditorOnIMEInputComplete(CJMP_ArkUINodeHandle node, void* callback)
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_VOID(frameNode);
@@ -76,14 +76,14 @@ void SetRichEditorOnIMEInputComplete(ArkUINodeHandle node, void* callback)
     }
 }
 
-void ResetRichEditorOnIMEInputComplete(ArkUINodeHandle node)
+void ResetRichEditorOnIMEInputComplete(CJMP_ArkUINodeHandle node)
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_VOID(frameNode);
     RichEditorModelNG::SetOnIMEInputComplete(frameNode, nullptr);
 }
 
-void SetRichEditorCopyOptions(ArkUINodeHandle node, ArkUI_Int32 copyOptionsValue)
+void SetRichEditorCopyOptions(CJMP_ArkUINodeHandle node, CJMP_ArkUI_Int32 copyOptionsValue)
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CopyOptions copyOptions = static_cast<CopyOptions>(copyOptionsValue);
@@ -91,7 +91,7 @@ void SetRichEditorCopyOptions(ArkUINodeHandle node, ArkUI_Int32 copyOptionsValue
     RichEditorModelNG::SetCopyOption(frameNode, copyOptions);
 }
 
-void ResetRichEditorCopyOptions(ArkUINodeHandle node)
+void ResetRichEditorCopyOptions(CJMP_ArkUINodeHandle node)
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_VOID(frameNode);
@@ -99,7 +99,7 @@ void ResetRichEditorCopyOptions(ArkUINodeHandle node)
     RichEditorModelNG::SetCopyOption(frameNode, defaultCopyOptions);
 }
 
-void SetRichEditorOnSelectionChange(ArkUINodeHandle node, void* callback)
+void SetRichEditorOnSelectionChange(CJMP_ArkUINodeHandle node, void* callback)
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_VOID(frameNode);
@@ -111,21 +111,21 @@ void SetRichEditorOnSelectionChange(ArkUINodeHandle node, void* callback)
     }
 }
 
-void ResetRichEditorOnSelectionChange(ArkUINodeHandle node)
+void ResetRichEditorOnSelectionChange(CJMP_ArkUINodeHandle node)
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_VOID(frameNode);
     RichEditorModelNG::SetOnSelectionChange(frameNode, nullptr);
 }
 
-void SetRichEditorCaretColor(ArkUINodeHandle node, ArkUI_Uint32 color)
+void SetRichEditorCaretColor(CJMP_ArkUINodeHandle node, ArkUI_Uint32 color)
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_VOID(frameNode);
     RichEditorModelNG::SetCaretColor(frameNode, Color(color));
 }
 
-void ResetRichEditorCaretColor(ArkUINodeHandle node)
+void ResetRichEditorCaretColor(CJMP_ArkUINodeHandle node)
 {
     auto pipeline = PipelineContext::GetCurrentContext();
     CHECK_NULL_VOID(pipeline);
@@ -137,7 +137,7 @@ void ResetRichEditorCaretColor(ArkUINodeHandle node)
     RichEditorModelNG::SetCaretColor(frameNode, caretColor);
 }
 
-void SetRichEditorOnSelect(ArkUINodeHandle node, void* callback)
+void SetRichEditorOnSelect(CJMP_ArkUINodeHandle node, void* callback)
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_VOID(frameNode);
@@ -149,14 +149,14 @@ void SetRichEditorOnSelect(ArkUINodeHandle node, void* callback)
     }
 }
 
-void ResetRichEditorOnSelect(ArkUINodeHandle node)
+void ResetRichEditorOnSelect(CJMP_ArkUINodeHandle node)
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_VOID(frameNode);
     RichEditorModelNG::SetOnSelect(frameNode, nullptr);
 }
 
-void SetRichEditorOnSubmit(ArkUINodeHandle node, void* callback)
+void SetRichEditorOnSubmit(CJMP_ArkUINodeHandle node, void* callback)
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_VOID(frameNode);
@@ -168,14 +168,14 @@ void SetRichEditorOnSubmit(ArkUINodeHandle node, void* callback)
     }
 }
 
-void ResetRichEditorOnSubmit(ArkUINodeHandle node)
+void ResetRichEditorOnSubmit(CJMP_ArkUINodeHandle node)
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_VOID(frameNode);
     RichEditorModelNG::SetOnSubmit(frameNode, nullptr);
 }
 
-void SetRichEditorAboutToIMEInput(ArkUINodeHandle node, void* callback)
+void SetRichEditorAboutToIMEInput(CJMP_ArkUINodeHandle node, void* callback)
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_VOID(frameNode);
@@ -187,14 +187,14 @@ void SetRichEditorAboutToIMEInput(ArkUINodeHandle node, void* callback)
     }
 }
 
-void ResetRichEditorAboutToIMEInput(ArkUINodeHandle node)
+void ResetRichEditorAboutToIMEInput(CJMP_ArkUINodeHandle node)
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_VOID(frameNode);
     RichEditorModelNG::SetAboutToIMEInput(frameNode, nullptr);
 }
 
-void SetRichEditorOnReady(ArkUINodeHandle node, void* callback)
+void SetRichEditorOnReady(CJMP_ArkUINodeHandle node, void* callback)
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_VOID(frameNode);
@@ -206,14 +206,14 @@ void SetRichEditorOnReady(ArkUINodeHandle node, void* callback)
     }
 }
 
-void ResetRichEditorOnReady(ArkUINodeHandle node)
+void ResetRichEditorOnReady(CJMP_ArkUINodeHandle node)
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_VOID(frameNode);
     RichEditorModelNG::SetOnReady(frameNode, nullptr);
 }
 
-void SetRichEditorOnDeleteComplete(ArkUINodeHandle node, void* callback)
+void SetRichEditorOnDeleteComplete(CJMP_ArkUINodeHandle node, void* callback)
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_VOID(frameNode);
@@ -225,14 +225,14 @@ void SetRichEditorOnDeleteComplete(ArkUINodeHandle node, void* callback)
     }
 }
 
-void ResetRichEditorOnDeleteComplete(ArkUINodeHandle node)
+void ResetRichEditorOnDeleteComplete(CJMP_ArkUINodeHandle node)
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_VOID(frameNode);
     RichEditorModelNG::SetOnDeleteComplete(frameNode, nullptr);
 }
 
-void SetRichEditorOnEditingChange(ArkUINodeHandle node, void* callback)
+void SetRichEditorOnEditingChange(CJMP_ArkUINodeHandle node, void* callback)
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_VOID(frameNode);
@@ -244,21 +244,21 @@ void SetRichEditorOnEditingChange(ArkUINodeHandle node, void* callback)
     }
 }
 
-void ResetRichEditorOnEditingChange(ArkUINodeHandle node)
+void ResetRichEditorOnEditingChange(CJMP_ArkUINodeHandle node)
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_VOID(frameNode);
     RichEditorModelNG::SetOnEditingChange(frameNode, nullptr);
 }
 
-void SetRichEditorSelectedBackgroundColor(ArkUINodeHandle node, ArkUI_Uint32 color)
+void SetRichEditorSelectedBackgroundColor(CJMP_ArkUINodeHandle node, ArkUI_Uint32 color)
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_VOID(frameNode);
     RichEditorModelNG::SetSelectedBackgroundColor(frameNode, Color(color));
 }
 
-void ResetRichEditorSelectedBackgroundColor(ArkUINodeHandle node)
+void ResetRichEditorSelectedBackgroundColor(CJMP_ArkUINodeHandle node)
 {
     auto pipeline = PipelineContext::GetCurrentContext();
     CHECK_NULL_VOID(pipeline);
@@ -270,7 +270,7 @@ void ResetRichEditorSelectedBackgroundColor(ArkUINodeHandle node)
     RichEditorModelNG::SetSelectedBackgroundColor(frameNode, selectedBackgroundColor);
 }
 
-void SetRichEditorOnPaste(ArkUINodeHandle node, void* callback)
+void SetRichEditorOnPaste(CJMP_ArkUINodeHandle node, void* callback)
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_VOID(frameNode);
@@ -282,14 +282,14 @@ void SetRichEditorOnPaste(ArkUINodeHandle node, void* callback)
     }
 }
 
-void ResetRichEditorOnPaste(ArkUINodeHandle node)
+void ResetRichEditorOnPaste(CJMP_ArkUINodeHandle node)
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_VOID(frameNode);
     RichEditorModelNG::SetOnPaste(frameNode, nullptr);
 }
 
-void SetRichEditorOnCut(ArkUINodeHandle node, void* callback)
+void SetRichEditorOnCut(CJMP_ArkUINodeHandle node, void* callback)
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_VOID(frameNode);
@@ -301,14 +301,14 @@ void SetRichEditorOnCut(ArkUINodeHandle node, void* callback)
     }
 }
 
-void ResetRichEditorOnCut(ArkUINodeHandle node)
+void ResetRichEditorOnCut(CJMP_ArkUINodeHandle node)
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_VOID(frameNode);
     RichEditorModelNG::SetOnCut(frameNode, nullptr);
 }
 
-void SetRichEditorOnCopy(ArkUINodeHandle node, void* callback)
+void SetRichEditorOnCopy(CJMP_ArkUINodeHandle node, void* callback)
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_VOID(frameNode);
@@ -320,21 +320,21 @@ void SetRichEditorOnCopy(ArkUINodeHandle node, void* callback)
     }
 }
 
-void ResetRichEditorOnCopy(ArkUINodeHandle node)
+void ResetRichEditorOnCopy(CJMP_ArkUINodeHandle node)
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_VOID(frameNode);
     RichEditorModelNG::SetOnCopy(frameNode, nullptr);
 }
 
-void SetRichEditorEnterKeyType(ArkUINodeHandle node, ArkUI_Uint32 enterKeyType)
+void SetRichEditorEnterKeyType(CJMP_ArkUINodeHandle node, ArkUI_Uint32 enterKeyType)
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_VOID(frameNode);
     RichEditorModelNG::SetEnterKeyType(frameNode, TextInputAction(enterKeyType));
 }
 
-void ResetRichEditorEnterKeyType(ArkUINodeHandle node)
+void ResetRichEditorEnterKeyType(CJMP_ArkUINodeHandle node)
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_VOID(frameNode);

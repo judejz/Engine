@@ -23,149 +23,149 @@ using namespace OHOS;
 using namespace Rosen;
 using namespace Drawing;
 
-static Rect* CastToRect(OH_Drawing_Rect* cRect)
+static Rect* CastToRect(CJMP_Drawing_Rect* cRect)
 {
     return reinterpret_cast<Rect*>(cRect);
 }
 
-OH_Drawing_Rect* OH_Drawing_RectCreate(float left, float top, float right, float bottom)
+CJMP_Drawing_Rect* CJMP_Drawing_RectCreate(float left, float top, float right, float bottom)
 {
-    return (OH_Drawing_Rect*)new Rect(left, top, right, bottom);
+    return (CJMP_Drawing_Rect*)new Rect(left, top, right, bottom);
 }
 
-bool OH_Drawing_RectIntersect(OH_Drawing_Rect* cRect, const OH_Drawing_Rect* other)
+bool CJMP_Drawing_RectIntersect(CJMP_Drawing_Rect* cRect, const CJMP_Drawing_Rect* other)
 {
     Rect* rect = CastToRect(cRect);
     const Rect* otherRect = reinterpret_cast<const Rect*>(other);
     if (rect == nullptr || otherRect == nullptr) {
-        g_drawingErrorCode = OH_DRAWING_ERROR_INVALID_PARAMETER;
+        g_drawingErrorCode = CJMP_DRAWING_ERROR_INVALID_PARAMETER;
         return false;
     }
     return rect->Intersect(*otherRect);
 }
 
-bool OH_Drawing_RectJoin(OH_Drawing_Rect* cRect, const OH_Drawing_Rect* other)
+bool CJMP_Drawing_RectJoin(CJMP_Drawing_Rect* cRect, const CJMP_Drawing_Rect* other)
 {
     Rect* rect = CastToRect(cRect);
     const Rect* otherRect = reinterpret_cast<const Rect*>(other);
     if (rect == nullptr || otherRect == nullptr) {
-        g_drawingErrorCode = OH_DRAWING_ERROR_INVALID_PARAMETER;
+        g_drawingErrorCode = CJMP_DRAWING_ERROR_INVALID_PARAMETER;
         return false;
     }
     return rect->Join(*otherRect);
 }
 
-void OH_Drawing_RectSetTop(OH_Drawing_Rect* cRect, float top)
+void CJMP_Drawing_RectSetTop(CJMP_Drawing_Rect* cRect, float top)
 {
     Rect* rect = CastToRect(cRect);
     if (rect == nullptr) {
-        g_drawingErrorCode = OH_DRAWING_ERROR_INVALID_PARAMETER;
+        g_drawingErrorCode = CJMP_DRAWING_ERROR_INVALID_PARAMETER;
         return;
     }
     rect->SetTop(top);
 }
 
-void OH_Drawing_RectSetBottom(OH_Drawing_Rect* cRect, float bottom)
+void CJMP_Drawing_RectSetBottom(CJMP_Drawing_Rect* cRect, float bottom)
 {
     Rect* rect = CastToRect(cRect);
     if (rect == nullptr) {
-        g_drawingErrorCode = OH_DRAWING_ERROR_INVALID_PARAMETER;
+        g_drawingErrorCode = CJMP_DRAWING_ERROR_INVALID_PARAMETER;
         return;
     }
     rect->SetBottom(bottom);
 }
 
-void OH_Drawing_RectSetLeft(OH_Drawing_Rect* cRect, float left)
+void CJMP_Drawing_RectSetLeft(CJMP_Drawing_Rect* cRect, float left)
 {
     Rect* rect = CastToRect(cRect);
     if (rect == nullptr) {
-        g_drawingErrorCode = OH_DRAWING_ERROR_INVALID_PARAMETER;
+        g_drawingErrorCode = CJMP_DRAWING_ERROR_INVALID_PARAMETER;
         return;
     }
     rect->SetLeft(left);
 }
 
-void OH_Drawing_RectSetRight(OH_Drawing_Rect* cRect, float right)
+void CJMP_Drawing_RectSetRight(CJMP_Drawing_Rect* cRect, float right)
 {
     Rect* rect = CastToRect(cRect);
     if (rect == nullptr) {
-        g_drawingErrorCode = OH_DRAWING_ERROR_INVALID_PARAMETER;
+        g_drawingErrorCode = CJMP_DRAWING_ERROR_INVALID_PARAMETER;
         return;
     }
     rect->SetRight(right);
 }
 
-float OH_Drawing_RectGetTop(OH_Drawing_Rect* cRect)
+float CJMP_Drawing_RectGetTop(CJMP_Drawing_Rect* cRect)
 {
     Rect* rect = CastToRect(cRect);
     if (rect == nullptr) {
-        g_drawingErrorCode = OH_DRAWING_ERROR_INVALID_PARAMETER;
+        g_drawingErrorCode = CJMP_DRAWING_ERROR_INVALID_PARAMETER;
         return 0.f;
     }
     return rect->GetTop();
 }
 
-float OH_Drawing_RectGetBottom(OH_Drawing_Rect* cRect)
+float CJMP_Drawing_RectGetBottom(CJMP_Drawing_Rect* cRect)
 {
     Rect* rect = CastToRect(cRect);
     if (rect == nullptr) {
-        g_drawingErrorCode = OH_DRAWING_ERROR_INVALID_PARAMETER;
+        g_drawingErrorCode = CJMP_DRAWING_ERROR_INVALID_PARAMETER;
         return 0.f;
     }
     return rect->GetBottom();
 }
 
-float OH_Drawing_RectGetLeft(OH_Drawing_Rect* cRect)
+float CJMP_Drawing_RectGetLeft(CJMP_Drawing_Rect* cRect)
 {
     Rect* rect = CastToRect(cRect);
     if (rect == nullptr) {
-        g_drawingErrorCode = OH_DRAWING_ERROR_INVALID_PARAMETER;
+        g_drawingErrorCode = CJMP_DRAWING_ERROR_INVALID_PARAMETER;
         return 0.f;
     }
     return rect->GetLeft();
 }
 
-float OH_Drawing_RectGetRight(OH_Drawing_Rect* cRect)
+float CJMP_Drawing_RectGetRight(CJMP_Drawing_Rect* cRect)
 {
     Rect* rect = CastToRect(cRect);
     if (rect == nullptr) {
-        g_drawingErrorCode = OH_DRAWING_ERROR_INVALID_PARAMETER;
+        g_drawingErrorCode = CJMP_DRAWING_ERROR_INVALID_PARAMETER;
         return 0.f;
     }
     return rect->GetRight();
 }
 
-float OH_Drawing_RectGetHeight(OH_Drawing_Rect* cRect)
+float CJMP_Drawing_RectGetHeight(CJMP_Drawing_Rect* cRect)
 {
     Rect* rect = CastToRect(cRect);
     if (rect == nullptr) {
-        g_drawingErrorCode = OH_DRAWING_ERROR_INVALID_PARAMETER;
+        g_drawingErrorCode = CJMP_DRAWING_ERROR_INVALID_PARAMETER;
         return 0.f;
     }
     return rect->GetHeight();
 }
 
-float OH_Drawing_RectGetWidth(OH_Drawing_Rect* cRect)
+float CJMP_Drawing_RectGetWidth(CJMP_Drawing_Rect* cRect)
 {
     Rect* rect = CastToRect(cRect);
     if (rect == nullptr) {
-        g_drawingErrorCode = OH_DRAWING_ERROR_INVALID_PARAMETER;
+        g_drawingErrorCode = CJMP_DRAWING_ERROR_INVALID_PARAMETER;
         return 0.f;
     }
     return rect->GetWidth();
 }
 
-void OH_Drawing_RectCopy(OH_Drawing_Rect* sRect, OH_Drawing_Rect* dRect)
+void CJMP_Drawing_RectCopy(CJMP_Drawing_Rect* sRect, CJMP_Drawing_Rect* dRect)
 {
     Rect* rectSrc = CastToRect(dRect);
     if (rectSrc == nullptr) {
-        g_drawingErrorCode = OH_DRAWING_ERROR_INVALID_PARAMETER;
+        g_drawingErrorCode = CJMP_DRAWING_ERROR_INVALID_PARAMETER;
         return;
     }
 
     Rect* rectDst = CastToRect(sRect);
     if (rectDst == nullptr) {
-        g_drawingErrorCode = OH_DRAWING_ERROR_INVALID_PARAMETER;
+        g_drawingErrorCode = CJMP_DRAWING_ERROR_INVALID_PARAMETER;
         return;
     }
 
@@ -175,7 +175,7 @@ void OH_Drawing_RectCopy(OH_Drawing_Rect* sRect, OH_Drawing_Rect* dRect)
     rectSrc->SetBottom(rectDst->GetBottom());
 }
 
-void OH_Drawing_RectDestroy(OH_Drawing_Rect* cRect)
+void CJMP_Drawing_RectDestroy(CJMP_Drawing_Rect* cRect)
 {
     if (!cRect) {
         return;

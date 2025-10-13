@@ -252,11 +252,11 @@ void PipelineBase::SetFontScale(float fontScale)
 
 void PipelineBase::SetFontWeightScale(float fontWeightScale)
 {
-    const static float CARD_MAX_FONT_WEIGHT_SCALE = 1.25f;
+    const static float CARD_MAX_CJMP_FONT_WEIGHT_SCALE = 1.25f;
     if (!NearEqual(fontWeightScale_, fontWeightScale)) {
         fontWeightScale_ = fontWeightScale;
-        if (isJsCard_ && GreatOrEqual(fontWeightScale_, CARD_MAX_FONT_WEIGHT_SCALE)) {
-            fontWeightScale_ = CARD_MAX_FONT_WEIGHT_SCALE;
+        if (isJsCard_ && GreatOrEqual(fontWeightScale_, CARD_MAX_CJMP_FONT_WEIGHT_SCALE)) {
+            fontWeightScale_ = CARD_MAX_CJMP_FONT_WEIGHT_SCALE;
         }
         auto pipelineContext = NG::PipelineContext::GetCurrentContext();
         CHECK_NULL_VOID(pipelineContext);

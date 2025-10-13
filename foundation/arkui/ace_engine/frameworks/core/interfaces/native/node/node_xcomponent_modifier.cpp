@@ -27,21 +27,21 @@ namespace {
 const uint32_t ERROR_UINT_CODE = -1;
 std::string g_strValue;
 
-void SetXComponentEnableAnalyzer(ArkUINodeHandle node, ArkUI_Bool enable)
+void SetXComponentEnableAnalyzer(CJMP_ArkUINodeHandle node, ArkUI_Bool enable)
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_VOID(frameNode);
     XComponentModelNG::EnableAnalyzer(frameNode, enable);
 }
 
-void ResetXComponentEnableAnalyzer(ArkUINodeHandle node)
+void ResetXComponentEnableAnalyzer(CJMP_ArkUINodeHandle node)
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_VOID(frameNode);
     XComponentModelNG::EnableAnalyzer(frameNode, false);
 }
 
-void SetXComponentBackgroundColor(ArkUINodeHandle node, uint32_t color)
+void SetXComponentBackgroundColor(CJMP_ArkUINodeHandle node, uint32_t color)
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_VOID(frameNode);
@@ -52,7 +52,7 @@ void SetXComponentBackgroundColor(ArkUINodeHandle node, uint32_t color)
     ViewAbstract::SetBackgroundColor(frameNode, Color(color));
 }
 
-void ResetXComponentBackgroundColor(ArkUINodeHandle node)
+void ResetXComponentBackgroundColor(CJMP_ArkUINodeHandle node)
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_VOID(frameNode);
@@ -63,7 +63,7 @@ void ResetXComponentBackgroundColor(ArkUINodeHandle node)
     ViewAbstract::SetBackgroundColor(frameNode, (type == XComponentType::SURFACE) ? Color::BLACK : Color::TRANSPARENT);
 }
 
-void SetXComponentOpacity(ArkUINodeHandle node, ArkUI_Float32 opacity)
+void SetXComponentOpacity(CJMP_ArkUINodeHandle node, ArkUI_Float32 opacity)
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_VOID(frameNode);
@@ -76,7 +76,7 @@ void SetXComponentOpacity(ArkUINodeHandle node, ArkUI_Float32 opacity)
     ViewAbstract::SetOpacity(frameNode, opacity);
 }
 
-void ResetXComponentOpacity(ArkUINodeHandle node)
+void ResetXComponentOpacity(CJMP_ArkUINodeHandle node)
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_VOID(frameNode);
@@ -86,28 +86,28 @@ void ResetXComponentOpacity(ArkUINodeHandle node)
     ViewAbstract::SetOpacity(frameNode, 1.0f);
 }
 
-void SetXComponentId(ArkUINodeHandle node, const char* id)
+void SetXComponentId(CJMP_ArkUINodeHandle node, const char* id)
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_VOID(frameNode);
     XComponentModelNG::SetXComponentId(frameNode, id);
 }
 
-void SetXComponentType(ArkUINodeHandle node, uint32_t type)
+void SetXComponentType(CJMP_ArkUINodeHandle node, uint32_t type)
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_VOID(frameNode);
     XComponentModelNG::SetXComponentType(frameNode, static_cast<XComponentType>(type));
 }
 
-void SetXComponentSurfaceSize(ArkUINodeHandle node, uint32_t width, uint32_t height)
+void SetXComponentSurfaceSize(CJMP_ArkUINodeHandle node, uint32_t width, uint32_t height)
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_VOID(frameNode);
     XComponentModelNG::SetXComponentSurfaceSize(frameNode, width, height);
 }
 
-ArkUI_CharPtr GetXComponentId(ArkUINodeHandle node)
+ArkUI_CharPtr GetXComponentId(CJMP_ArkUINodeHandle node)
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_RETURN(frameNode, "");
@@ -115,28 +115,28 @@ ArkUI_CharPtr GetXComponentId(ArkUINodeHandle node)
     return g_strValue.c_str();
 }
 
-ArkUI_Int32 GetXComponentType(ArkUINodeHandle node)
+CJMP_ArkUI_Int32 GetXComponentType(CJMP_ArkUINodeHandle node)
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_RETURN(frameNode, ERROR_UINT_CODE);
-    return static_cast<ArkUI_Int32>(XComponentModelNG::GetXComponentType(frameNode));
+    return static_cast<CJMP_ArkUI_Int32>(XComponentModelNG::GetXComponentType(frameNode));
 }
 
-ArkUI_Uint32 GetXComponentSurfaceWidth(ArkUINodeHandle node)
+ArkUI_Uint32 GetXComponentSurfaceWidth(CJMP_ArkUINodeHandle node)
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_RETURN(frameNode, ERROR_UINT_CODE);
     return XComponentModelNG::GetXComponentSurfaceWidth(frameNode);
 }
 
-ArkUI_Uint32 GetXComponentSurfaceHeight(ArkUINodeHandle node)
+ArkUI_Uint32 GetXComponentSurfaceHeight(CJMP_ArkUINodeHandle node)
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_RETURN(frameNode, ERROR_UINT_CODE);
     return XComponentModelNG::GetXComponentSurfaceHeight(frameNode);
 }
 
-void* GetNativeXComponent(ArkUINodeHandle node)
+void* GetNativeXComponent(CJMP_ArkUINodeHandle node)
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_RETURN(frameNode, nullptr);
@@ -146,21 +146,21 @@ void* GetNativeXComponent(ArkUINodeHandle node)
     return reinterpret_cast<void*>(pair.second.lock().get());
 }
 
-void SetXComponentLibraryname(ArkUINodeHandle node, const char* libraryname)
+void SetXComponentLibraryname(CJMP_ArkUINodeHandle node, const char* libraryname)
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_VOID(frameNode);
     XComponentModelNG::SetXComponentLibraryname(frameNode, libraryname);
 }
 
-void SetImageAIOptions(ArkUINodeHandle node, void* options)
+void SetImageAIOptions(CJMP_ArkUINodeHandle node, void* options)
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_VOID(frameNode);
     XComponentModelNG::SetImageAIOptions(frameNode, options);
 }
 
-void InitXComponent(ArkUINodeHandle node)
+void InitXComponent(CJMP_ArkUINodeHandle node)
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_VOID(frameNode);
