@@ -16,6 +16,7 @@
 #include "core/components_ng/pattern/text/text_layout_algorithm.h"
 
 #include <limits>
+#include <string>
 
 #include "base/geometry/dimension.h"
 #include "base/log/ace_trace.h"
@@ -391,6 +392,9 @@ bool TextLayoutAlgorithm::CreateParagraphAndLayout(const TextStyle& textStyle, c
         auto paragraph = pIter->paragraph;
         CHECK_NULL_RETURN(paragraph, false);
         paragraph->Layout(maxSize.Width());
+        std::string msg  = "TextLayoutAlgorithm::CreateParagraphAndLayout width=" + std::to_string(paragraph->GetTextWidth()) +
+                           ", height=" + std::to_string(paragraph->GetHeight());
+        OhosPrintLog(msg.c_str());
     }
     return true;
 }
