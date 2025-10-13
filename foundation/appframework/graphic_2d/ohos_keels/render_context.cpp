@@ -194,6 +194,9 @@ void RenderContext::InitializeEglContext()
 
 void RenderContext::MakeCurrent(EGLSurface surface, EGLContext context)
 {
+    std::string msg = "RenderContext::MakeCurrent surface=" + std::to_string(reinterpret_cast<int64_t>(surface)) +
+                      ", context=" + std::to_string(reinterpret_cast<int64_t>(context));
+    OhosPrintLog(msg.c_str());
     if (surface == EGL_NO_SURFACE) {
         if (!eglMakeCurrent(eglDisplay_, EGL_NO_SURFACE, EGL_NO_SURFACE, context)) {
             ROSEN_LOGE("Failed to make current on surface %p, error is %x", surface, eglGetError());
@@ -437,7 +440,7 @@ std::shared_ptr<Drawing::Surface> RenderContext::AcquireSurface(int width, int h
         return nullptr;
     }
 
-    ROSEN_LOGD("CreateCanvas successfully!!!");
+    OhosPrintLog("CreateCanvas successfully!!!");
     return surface_;
 }
 

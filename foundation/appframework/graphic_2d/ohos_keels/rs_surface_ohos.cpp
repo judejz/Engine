@@ -75,7 +75,7 @@ std::unique_ptr<RSSurfaceFrame> RSSurfaceOhos::RequestFrame(
     auto frame = std::make_unique<RSSurfaceFrameAndroid>(width, height);
     renderContext_->MakeCurrent(eglSurface_);
 
-    std::string msg = "RSSurfaceOhos::RequestFrame, eglsurface is" + std::to_string(reinterpret_cast<int64_t>(eglSurface_)) +
+    std::string msg = "RSSurfaceOhos::RequestFrame, eglsurface is " + std::to_string(reinterpret_cast<int64_t>(eglSurface_)) +
                       ", width is " + std::to_string(width) +
                       ", height is " + std::to_string(height) +
                       ", renderContext_ is" + std::to_string(reinterpret_cast<int64_t>(renderContext_));
