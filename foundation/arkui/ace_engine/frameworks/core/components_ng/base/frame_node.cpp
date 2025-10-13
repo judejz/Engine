@@ -481,7 +481,7 @@ void OhosCreateFrameNodeTree() {
 
     auto text = FrameNode::CreateFrameNode("Text", 2, tp, false);
     auto textLayout = text->GetLayoutPropertyPtr<TextLayoutProperty>();
-    textLayout->UpdateContent("Hello world aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa");
+    textLayout->UpdateContent("Hello world AAAAAAAAAAAAAAAAAAAAA");
     auto textPattern = text->GetPattern<TextPattern>();
     textPattern->SetTextController(AceType::MakeRefPtr<TextController>());
     textPattern->GetTextController()->SetPattern(WeakPtr(textPattern));

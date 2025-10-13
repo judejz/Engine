@@ -14,6 +14,7 @@
  */
 
 #include "core/components_ng/pattern/text/text_content_modifier.h"
+#include <string>
 
 #include "base/log/ace_trace.h"
 #include "base/utils/utils.h"
@@ -121,6 +122,8 @@ void TextContentModifier::SetDefaultFontSize(const TextStyle& textStyle)
 {
     float fontSizeValue =
         textStyle.GetFontSize().ConvertToPxDistribute(textStyle.GetMinFontScale(), textStyle.GetMaxFontScale());
+    std::string msg = "TextContentModifier::SetDefaultFontSize " + std::to_string(fontSizeValue);
+    OhosPrintLog(msg.c_str());
     fontSizeFloat_ = MakeRefPtr<AnimatablePropertyFloat>(fontSizeValue);
     AttachProperty(fontSizeFloat_);
 }
@@ -160,6 +163,9 @@ void TextContentModifier::SetDefaultFontWeight(const TextStyle& textStyle)
 
 void TextContentModifier::SetDefaultTextColor(const TextStyle& textStyle)
 {
+    std::string msg = "TextContentModifier::SetDefaultTextColor " + std::to_string(textStyle.GetTextColor().GetValue());
+    OhosPrintLog(msg.c_str());
+    //animatableTextColor_ = MakeRefPtr<AnimatablePropertyColor>(LinearColor(textStyle.GetTextColor()));
     animatableTextColor_ = MakeRefPtr<AnimatablePropertyColor>(LinearColor(textStyle.GetTextColor()));
     AttachProperty(animatableTextColor_);
 }
