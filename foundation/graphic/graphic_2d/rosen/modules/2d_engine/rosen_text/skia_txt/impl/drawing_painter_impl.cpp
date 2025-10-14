@@ -136,7 +136,6 @@ void RSCanvasParagraphPainter::drawTextBlob(
     const PaintRecord& pr = paints_[std::get<PaintID>(paint)];
 
     if (pr.isSymbolGlyph && G_IS_HM_SYMBOL_TXT_ENABLE) {
-        OhosPrintLog("RSCanvasParagraphPainter::drawTextBlob -1");
         std::vector<RSPoint> points;
         RSTextBlob::GetDrawingPointsForTextBlob(blob.get(), points);
         RSPoint offset;
@@ -147,7 +146,6 @@ void RSCanvasParagraphPainter::drawTextBlob(
         }
         DrawSymbolSkiaTxt(blob.get(), offset, pr);
     } else if (pr.pen.has_value() && pr.brush.has_value()) {
-        OhosPrintLog("RSCanvasParagraphPainter::drawTextBlob -2");
         canvas_->AttachPen(pr.pen.value());
         canvas_->DrawTextBlob(blob.get(), x, y);
         canvas_->DetachPen();
@@ -155,26 +153,21 @@ void RSCanvasParagraphPainter::drawTextBlob(
         canvas_->DrawTextBlob(blob.get(), x, y);
         canvas_->DetachBrush();
     } else if (pr.pen.has_value() && !pr.brush.has_value()) {
-        OhosPrintLog("RSCanvasParagraphPainter::drawTextBlob -3");
         canvas_->AttachPen(pr.pen.value());
         canvas_->DrawTextBlob(blob.get(), x, y);
         canvas_->DetachPen();
     } else if (!pr.pen.has_value() && pr.brush.has_value()) {
-        OhosPrintLog("RSCanvasParagraphPainter::drawTextBlob -4");
         canvas_->AttachBrush(pr.brush.value());
         canvas_->DrawTextBlob(blob.get(), x, y);
         canvas_->DetachBrush();
     } else {
-        OhosPrintLog("RSCanvasParagraphPainter::drawTextBlob -5");
         Drawing::Brush brush;
         if (blob != nullptr && blob->IsEmoji()) {
             brush.SetBlenderEnabled(false);
         }
         brush.SetColor(pr.color);
         canvas_->AttachBrush(brush);
-        OhosPrintLog("RSCanvasParagraphPainter::drawTextBlob -5.1");
         canvas_->DrawTextBlob(blob.get(), x, y);
-        OhosPrintLog("RSCanvasParagraphPainter::drawTextBlob -5.2");
         canvas_->DetachBrush();
     }
 }
