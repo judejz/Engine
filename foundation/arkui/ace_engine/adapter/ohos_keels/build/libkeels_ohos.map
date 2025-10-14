@@ -255,6 +255,7 @@
       CJMP_ArkUI_*;
       CJMP_Drawing_*;
       CJMP_Drawing_DestroyTypographyHandler;
+      CJMP_StartRenderPipeline;
     };
   local:
     *;
