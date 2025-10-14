@@ -137,9 +137,9 @@ void UITaskScheduler::FlushLayoutTask(bool forceUseMainThread)
         msg += " " + std::to_string(n->GetId());
     }
     OhosPrintLog(msg.c_str());
-    if (dirtyLayoutNodes_.empty()) {
-        return;
-    }
+    // if (dirtyLayoutNodes_.empty()) {
+    //     return;
+    // }
 #ifdef FFRT_EXISTS
     // Pause GC during long frame
     std::unique_ptr<ILongFrame> longFrame = std::make_unique<ILongFrame>();

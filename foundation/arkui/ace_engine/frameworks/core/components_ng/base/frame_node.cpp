@@ -3720,6 +3720,7 @@ void FrameNode::Layout()
         CHECK_NULL_VOID(frameNode);
         frameNode->SyncGeometryNode(needSync, dirtyConfig);
     };
+    OhosPrintLog("FrameNode::Layout AddSyncGeometryNodeTask");
     pipeline->AddSyncGeometryNodeTask(task);
     if (SelfOrParentExpansive()) {
         auto pipeline = GetContext();
