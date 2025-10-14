@@ -28,6 +28,8 @@
 #include "transaction/rs_transaction_proxy.h"
 #include "ui/rs_hdr_manager.h"
 
+void OhosPrintLog(const char *msg);
+
 namespace OHOS {
 namespace Rosen {
 RSCanvasNode::SharedPtr RSCanvasNode::Create(bool isRenderServiceNode, bool isTextureExportNode)
@@ -140,12 +142,18 @@ void RSCanvasNode::DrawOnNode(RSModifierType type, DrawFunc func)
 float RSCanvasNode::GetPaintWidth() const
 {
     auto frame = GetStagingProperties().GetFrame();
+    std::string msg = "RSCanvasNode::GetPaintWidth frame.z=" + std::to_string(frame.z_) +
+                      ", GetStagingProperties().GetBounds().z=" + std::to_string( GetStagingProperties().GetBounds().z_);
+    OhosPrintLog(msg.c_str());
     return frame.z_ <= 0.f ? GetStagingProperties().GetBounds().z_ : frame.z_;
 }
 
 float RSCanvasNode::GetPaintHeight() const
 {
     auto frame = GetStagingProperties().GetFrame();
+    std::string msg = "RSCanvasNode::GetPaintHeight frame.w=" + std::to_string(frame.w_) +
+                      ", GetStagingProperties().GetBounds().w=" + std::to_string( GetStagingProperties().GetBounds().w_);
+    OhosPrintLog(msg.c_str());
     return frame.w_ <= 0.f ? GetStagingProperties().GetBounds().w_ : frame.w_;
 }
 
