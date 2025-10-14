@@ -561,10 +561,6 @@ void OhosPrintLog(const char *msg) {
     OH_LOG_Print(LOG_APP, LOG_ERROR, LOG_DOMAIN, "[cjmp]", msg);
 }
 
-void OhosPrintLog(const std::string& msg) {
-    OhosPrintLog(msg.c_str());
-}
-
 static OH_NativeXComponent* nativeXComponent = nullptr;
 
 static OH_NativeXComponent* GetNativeXComponent() {
