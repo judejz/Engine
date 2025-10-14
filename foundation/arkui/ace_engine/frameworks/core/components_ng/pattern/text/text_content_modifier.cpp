@@ -400,9 +400,6 @@ void TextContentModifier::onDraw(DrawingContext& drawingContext)
             for (auto&& info : paragraphs) {
                 auto paragraph = info.paragraph;
                 CHECK_NULL_VOID(paragraph);
-                std::string msg = "TextContentModifier::onDraw paragraph.width=" + std::to_string(paragraph->GetTextWidth()) +
-                                  ", paragraph.height=" + std::to_string(paragraph->GetHeight());
-                OhosPrintLog(msg.c_str());
                 paragraph->Paint(canvas, paintOffset_.GetX(), paintOffsetY);
                 paintOffsetY += paragraph->GetHeight();
             }

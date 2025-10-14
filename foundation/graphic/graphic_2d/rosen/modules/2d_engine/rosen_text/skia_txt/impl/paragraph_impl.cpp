@@ -26,8 +26,6 @@
 #include "text_line_impl.h"
 #include "utils/txt_log.h"
 
-void OhosPrintLog(const char *msg);
-
 namespace OHOS {
 namespace Rosen {
 namespace SPText {
@@ -205,7 +203,6 @@ OHOS::Rosen::Drawing::FontMetrics ParagraphImpl::MeasureText()
 void ParagraphImpl::Paint(SkCanvas* canvas, double x, double y)
 {
     RecordDifferentPthreadCall(__FUNCTION__);
-    OhosPrintLog(__PRETTY_FUNCTION__);
     paragraph_->paint(canvas, x, y);
 }
 
@@ -215,7 +212,6 @@ void ParagraphImpl::Paint(Drawing::Canvas* canvas, double x, double y)
     RSCanvasParagraphPainter painter(canvas, paints_);
     painter.SetAnimation(animationFunc_);
     painter.SetParagraphId(id_);
-    OhosPrintLog(__PRETTY_FUNCTION__);
     paragraph_->paint(&painter, x, y);
 }
 
