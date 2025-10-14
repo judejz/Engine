@@ -17,11 +17,14 @@
 
 #include <cstddef>
 #include <memory>
+#include <string>
 
 #include "recording/draw_cmd.h"
 #include "recording/recording_canvas.h"
 #include "utils/log.h"
 #include "utils/performanceCaculate.h"
+
+void OhosPrintLog(const char *msg);
 
 namespace OHOS {
 namespace Rosen {
@@ -293,16 +296,22 @@ void DrawCmdList::UnmarshallingDrawOps()
 
 void DrawCmdList::Playback(Canvas& canvas, const Rect* rect)
 {
+    OhosPrintLog("DrawCmdList::Playback");
     if (width_ <= 0 || height_ <= 0) {
+        OhosPrintLog(("DrawCmdList::Playback -1 width=" + std::to_string(width_) +  ",height=" + std::to_string(height_)).c_str());
         return;
     }
+    OhosPrintLog("DrawCmdList::Playback -2");
     if (performanceCaculateOpType_ != 0) {
+        OhosPrintLog("DrawCmdList::Playback -3");
         LOGI("Drawing Performance Playback begin %{public}lld", PerformanceCaculate::GetUpTime());
     }
     if (canvas.GetDrawingType() == DrawingType::RECORDING) {
+        OhosPrintLog("DrawCmdList::Playback -4");
         PlaybackToDrawCmdList(static_cast<RecordingCanvas&>(canvas).GetDrawCmdList());
         return;
     }
+    OhosPrintLog("DrawCmdList::Playback -5");
     std::lock_guard<std::recursive_mutex> lock(mutex_);
 #ifdef ROSEN_OHOS
     // invalidate cache if high contrast flag changed

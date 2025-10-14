@@ -172,7 +172,9 @@ void RSCanvasParagraphPainter::drawTextBlob(
         }
         brush.SetColor(pr.color);
         canvas_->AttachBrush(brush);
+        OhosPrintLog("RSCanvasParagraphPainter::drawTextBlob -5.1");
         canvas_->DrawTextBlob(blob.get(), x, y);
+        OhosPrintLog("RSCanvasParagraphPainter::drawTextBlob -5.2");
         canvas_->DetachBrush();
     }
 }

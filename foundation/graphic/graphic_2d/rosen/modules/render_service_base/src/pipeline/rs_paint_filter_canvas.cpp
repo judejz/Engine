@@ -22,6 +22,8 @@
 
 #include "platform/common/rs_log.h"
 
+void OhosPrintLog(const char *msg);
+
 namespace OHOS {
 namespace Rosen {
 
@@ -515,6 +517,7 @@ void RSPaintFilterCanvasBase::DrawPicture(const Picture& picture)
 void RSPaintFilterCanvasBase::DrawTextBlob(
     const Drawing::TextBlob* blob, const Drawing::scalar x, const Drawing::scalar y)
 {
+    OhosPrintLog("RSPaintFilterCanvasBase::DrawTextBlob");
 #ifdef ENABLE_RECORDING_DCL
     for (auto iter = pCanvasList_.begin(); iter != pCanvasList_.end(); ++iter) {
         if ((*iter) != nullptr && OnFilter()) {

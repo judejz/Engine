@@ -18,6 +18,8 @@
 #include "impl_factory.h"
 #include "utils/log.h"
 
+void OhosPrintLog(const char *msg);
+
 namespace OHOS {
 namespace Rosen {
 #define DRAW_API_WITH_PAINT(func, ...)                                                  \
@@ -338,7 +340,67 @@ void CoreCanvas::DrawSVGDOM(const sk_sp<SkSVGDOM>& svgDom)
 
 void CoreCanvas::DrawTextBlob(const TextBlob* blob, const scalar x, const scalar y)
 {
-    DRAW_API_WITH_PAINT_LOOPER(DrawTextBlob, blob, x, y);
+    //DRAW_API_WITH_PAINT_LOOPER(DrawTextBlob, blob, x, y);
+    OhosPrintLog("CoreCanvas::DrawTextBlob -1");
+        do {
+        bool brushValid = paintBrush_.IsValid();
+        bool penValid = paintPen_.IsValid();
+        OhosPrintLog("CoreCanvas::DrawTextBlob -2");
+        if (!brushValid && !penValid) {
+            impl_->DrawTextBlob(blob,x,y, defaultPaint_);
+            OhosPrintLog("CoreCanvas::DrawTextBlob -3");
+            return;
+        }
+        OhosPrintLog("CoreCanvas::DrawTextBlob -4");
+        if (brushValid && penValid && Paint::CanCombinePaint(paintBrush_, paintPen_)) {
+            OhosPrintLog("CoreCanvas::DrawTextBlob -5");
+            paintPen_.SetStyle(Paint::PaintStyle::PAINT_FILL_STROKE);
+            std::shared_ptr looper = paintPen_.GetLooper();
+            if (looper != nullptr) {
+                OhosPrintLog("CoreCanvas::DrawTextBlob -6");
+                Paint looperPaint;
+                GetLooperPaint(paintPen_, looperPaint);
+                impl_->Save();
+                impl_->Translate(looper->GetXOffset(), looper->GetYOffset());
+                impl_->DrawTextBlob(blob,x,y, looperPaint);
+                impl_->Restore();
+            }
+            impl_->DrawTextBlob(blob,x,y, paintPen_);
+            paintPen_.SetStyle(Paint::PaintStyle::PAINT_STROKE);
+            return;
+        }
+        OhosPrintLog("CoreCanvas::DrawTextBlob -7");
+        if (brushValid) {
+            OhosPrintLog("CoreCanvas::DrawTextBlob -8");
+            std::shared_ptr looper = paintBrush_.GetLooper();
+            if (looper != nullptr) {
+                OhosPrintLog("CoreCanvas::DrawTextBlob -9");
+                Paint looperPaint;
+                GetLooperPaint(paintBrush_, looperPaint);
+                impl_->Save();
+                impl_->Translate(looper->GetXOffset(), looper->GetYOffset());
+                impl_->DrawTextBlob(blob,x,y, looperPaint);
+                impl_->Restore();
+            }
+            impl_->DrawTextBlob(blob,x,y, paintBrush_);
+        }
+        OhosPrintLog("CoreCanvas::DrawTextBlob -10");
+        if (penValid) {
+            OhosPrintLog("CoreCanvas::DrawTextBlob -11");
+            std::shared_ptr looper = paintPen_.GetLooper();
+            if (looper != nullptr) {
+                OhosPrintLog("CoreCanvas::DrawTextBlob -12");
+                Paint looperPaint;
+                GetLooperPaint(paintPen_, looperPaint);
+                impl_->Save();
+                impl_->Translate(looper->GetXOffset(), looper->GetYOffset());
+                impl_->DrawTextBlob(blob,x,y, looperPaint);
+                impl_->Restore();
+            }
+            impl_->DrawTextBlob(blob,x,y, paintPen_);
+        }
+    } while (0);
+    OhosPrintLog("CoreCanvas::DrawTextBlob -13");
 }
 
 void CoreCanvas::DrawSingleCharacter(int32_t unicode, const Font& font, scalar x, scalar y)
