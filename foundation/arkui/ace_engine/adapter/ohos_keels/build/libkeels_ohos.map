@@ -252,6 +252,10 @@
       OH_ArkUI_*;
       OH_Drawing_*;
       OH_Drawing_DestroyTypographyHandler;
+      Keels_ArkUI_*;
+      Keels_Drawing_*;
+      Keels_Drawing_DestroyTypographyHandler;
+      Keels_StartRenderPipeline;
     };
   local:
     *;

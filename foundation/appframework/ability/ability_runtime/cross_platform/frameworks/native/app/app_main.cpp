@@ -706,6 +706,22 @@ static napi_value Init(napi_env env, napi_value exports) {
 
     return exports;
 }
+
+void CJMP_StartRenderPipeline(OH_NativeXComponent* component)
+{
+    OH_LOG_Print(LOG_APP, LOG_ERROR, LOG_DOMAIN, "[cjmp]", "CJMP_StartRenderPipeline");
+    if (component == nullptr) {
+        OH_LOG_Print(LOG_APP, LOG_ERROR, LOG_DOMAIN, "[cjmp]", "CJMP_StartRenderPipeline failed: component is null");
+        return;
+    }
+    nativeXComponent = component;
+    ohos_cb.OnSurfaceCreated = ohosOnSurfaceCreated;
+    ohos_cb.OnSurfaceChanged = ohosOnSurfaceChanged;
+    ohos_cb.OnSurfaceDestroyed = ohosOnSurfaceDestroyed;
+    ohos_cb.DispatchTouchEvent = ohosDispatchTouchEvent;
+    auto ret = OH_NativeXComponent_RegisterCallback(component, &ohos_cb);
+    OH_LOG_Print(LOG_APP, LOG_ERROR, LOG_DOMAIN, "[cjmp]", "CJMP_NativeXComponent_RegisterCallback result code = %{public}d", ret);
+}
 }
 
 static napi_module ohosModule = {
