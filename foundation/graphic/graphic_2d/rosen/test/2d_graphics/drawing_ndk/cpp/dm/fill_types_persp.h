@@ -25,7 +25,7 @@ class FillTypePersp : public TestBase {
     typedef struct {
         int x;
         int y;
-        OH_Drawing_PathFillType ft;
+        Keels_Drawing_PathFillType ft;
         float scale;
     } DATA_PARAM;
 
@@ -35,9 +35,9 @@ public:
 
 protected:
     void MakePath();
-    void ShowPath(OH_Drawing_Canvas* canvas, DATA_PARAM param, OH_Drawing_Brush* brush);
-    void ShowFour(OH_Drawing_Canvas* canvas, float scale, bool aa);
-    void OnTestFunction(OH_Drawing_Canvas* canvas) override;
-    OH_Drawing_Path* fPath = nullptr;
+    void ShowPath(Keels_Drawing_Canvas* canvas, DATA_PARAM param, Keels_Drawing_Brush* brush);
+    void ShowFour(Keels_Drawing_Canvas* canvas, float scale, bool aa);
+    void OnTestFunction(Keels_Drawing_Canvas* canvas) override;
+    Keels_Drawing_Path* fPath = nullptr;
 };
 #endif // AA_RECT_MODES_H

@@ -33,7 +33,7 @@ public:
 protected:
     int rectWidth_ = 0;
     int rectHeight_ = 0;
-    void OnTestPerformance(OH_Drawing_Canvas* canvas) override;
+    void OnTestPerformance(Keels_Drawing_Canvas* canvas) override;
 };
 class ShaderEffectCreateRadialGradient : public TestBase {
 public:
@@ -46,7 +46,7 @@ public:
 protected:
     int rectWidth_ = 0;
     int rectHeight_ = 0;
-    void OnTestPerformance(OH_Drawing_Canvas* canvas) override;
+    void OnTestPerformance(Keels_Drawing_Canvas* canvas) override;
 };
 class ShaderEffectCreateImageShader : public TestBase {
 public:
@@ -59,7 +59,7 @@ public:
 protected:
     int rectWidth_ = 0;
     int rectHeight_ = 0;
-    void OnTestPerformance(OH_Drawing_Canvas* canvas) override;
+    void OnTestPerformance(Keels_Drawing_Canvas* canvas) override;
 };
 class ShaderEffectCreateSweepGradient : public TestBase {
 public:
@@ -72,6 +72,6 @@ public:
 protected:
     int rectWidth_ = 0;
     int rectHeight_ = 0;
-    void OnTestPerformance(OH_Drawing_Canvas* canvas) override;
+    void OnTestPerformance(Keels_Drawing_Canvas* canvas) override;
 };
 #endif // INTERFACE_SHADER_EFFECT_TEST_H

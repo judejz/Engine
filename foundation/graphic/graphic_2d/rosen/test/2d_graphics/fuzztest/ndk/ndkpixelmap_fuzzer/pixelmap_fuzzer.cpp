@@ -38,11 +38,11 @@ void NativeDrawingPixelMapTest001(const uint8_t* data, size_t size)
     g_size = size;
     g_pos = 0;
 
-    OH_Drawing_PixelMap* pixelMap = OH_Drawing_PixelMapGetFromNativePixelMap(nullptr);
-    OH_Drawing_PixelMap* pixelMap2 = OH_Drawing_PixelMapGetFromOhPixelMapNative(nullptr);
+    Keels_Drawing_PixelMap* pixelMap = Keels_Drawing_PixelMapGetFromNativePixelMap(nullptr);
+    Keels_Drawing_PixelMap* pixelMap2 = Keels_Drawing_PixelMapGetFromOhPixelMapNative(nullptr);
 
-    OH_Drawing_PixelMapDissolve(pixelMap);
-    OH_Drawing_PixelMapDissolve(pixelMap2);
+    Keels_Drawing_PixelMapDissolve(pixelMap);
+    Keels_Drawing_PixelMapDissolve(pixelMap2);
 }
 } // namespace Drawing
 } // namespace Rosen

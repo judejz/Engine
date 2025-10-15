@@ -76,6 +76,7 @@ template("ability_runtime_appkit_native") {
       "${ability_runtime_cross_platform_path}/frameworks/native/app/ability_stage.cpp",
       "${ability_runtime_cross_platform_path}/frameworks/native/app/ability_stage_context.cpp",
       "${ability_runtime_cross_platform_path}/frameworks/native/app/app_main.cpp",
+      "${ability_runtime_cross_platform_path}/frameworks/native/app/keels_render.cpp",
       "${ability_runtime_cross_platform_path}/frameworks/native/app/application.cpp",
       "${ability_runtime_cross_platform_path}/frameworks/native/app/application_context.cpp",
       "${ability_runtime_cross_platform_path}/frameworks/native/app/stage_asset_manager.cpp",
