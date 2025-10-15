@@ -13,6 +13,17 @@ extern "C" {
  */
 void CJMP_StartRenderPipeline(OH_NativeXComponent* component);
 
+/**
+ * @brief 请求一次帧渲染
+ * @param None
+ */
+void CJMP_RequestFrame();
+
+/**
+ * @brief 挂载TN根结点
+ * @param id 从TN侧创建的树的根节点
+ */
+void CJMP_MountRoot(size_t id);
 #ifdef __cplusplus
 }
 #endif

@@ -59,6 +59,9 @@ namespace NG {
 void TxtFontCollectionWarmup();
 class FrameNode;
 void OhosCreateFrameNodeTree();
+void OhosInitializeRenderPipeline();
+void OhosRequestFrame();
+void OhosMountRoot(size_t id);
 }
 
 } // namespace Ace
@@ -582,9 +585,20 @@ static void ohosOnSurfaceCreated(OH_NativeXComponent *component, void *window) {
                  width, height, reinterpret_cast<int64_t>(window));
     OHOS::Rosen::CreateOhosWindow(window);
     OHOS::Rosen::StartRSRenderThread();
+    std::this_thread::sleep_for(std::chrono::milliseconds(100));
+    // OHOS::Ace::NG::OhosCreateFrameNodeTree();
+    OHOS::Ace::NG::OhosInitializeRenderPipeline();
+}
+static void ohosOnSurfaceCreated_cyf(OH_NativeXComponent *component, void *window) {
+    uint64_t width, height;
+    OH_NativeXComponent_GetXComponentSize(component, window, &width, &height);
+    OH_LOG_Print(LOG_APP, LOG_ERROR, LOG_DOMAIN, "[cjmp]", "ohosOnSurfaceCreated, width=%{public}ld, height=%{public}ld, windows=%{public}ld",
+                 width, height, reinterpret_cast<int64_t>(window));
+    OHOS::Rosen::CreateOhosWindow(window);
+    OHOS::Rosen::StartRSRenderThread();
+    std::this_thread::sleep_for(std::chrono::milliseconds(100));
     OHOS::Ace::NG::OhosCreateFrameNodeTree();
 }
-
 static void ohosOnSurfaceChanged(OH_NativeXComponent *component, void *window) {
     OH_LOG_Print(LOG_APP, LOG_ERROR, LOG_DOMAIN, "[cjmp]", "ohosOnSurfaceChanged");
 }
@@ -598,7 +612,7 @@ static void ohosDispatchTouchEvent(OH_NativeXComponent *component, void *window)
 }
 
 OH_NativeXComponent_Callback ohos_cb;
-
+OH_NativeXComponent_Callback ohos_cbcyf;
 extern "C" {
 static napi_value Init(napi_env env, napi_value exports) {
     napi_property_descriptor desc[] = {
@@ -618,12 +632,11 @@ static napi_value Init(napi_env env, napi_value exports) {
         return exports;
     }
     nativeXComponent = xComponent;
-    ohos_cb.OnSurfaceCreated = ohosOnSurfaceCreated;
-    ohos_cb.OnSurfaceChanged = ohosOnSurfaceChanged;
-    ohos_cb.OnSurfaceDestroyed = ohosOnSurfaceDestroyed;
-    ohos_cb.DispatchTouchEvent = ohosDispatchTouchEvent;
-
-    auto ret = OH_NativeXComponent_RegisterCallback(xComponent, &ohos_cb);
+    ohos_cbcyf.OnSurfaceCreated = ohosOnSurfaceCreated_cyf;
+    ohos_cbcyf.OnSurfaceChanged = ohosOnSurfaceChanged;
+    ohos_cbcyf.OnSurfaceDestroyed = ohosOnSurfaceDestroyed;
+    ohos_cbcyf.DispatchTouchEvent = ohosDispatchTouchEvent;
+    auto ret = OH_NativeXComponent_RegisterCallback(xComponent, &ohos_cbcyf);
     OH_LOG_Print(LOG_APP, LOG_ERROR, LOG_DOMAIN, "[cjmp]", "CJMP_NativeXComponent_RegisterCallback error code = %{public}d", ret);
 
     return exports;
@@ -644,6 +657,17 @@ void CJMP_StartRenderPipeline(OH_NativeXComponent* component)
     auto ret = OH_NativeXComponent_RegisterCallback(component, &ohos_cb);
     OH_LOG_Print(LOG_APP, LOG_ERROR, LOG_DOMAIN, "[cjmp]", "CJMP_NativeXComponent_RegisterCallback result code = %{public}d", ret);
 }
+
+void CJMP_RequestFrame()
+{
+    OHOS::Ace::NG::OhosRequestFrame();
+}
+
+void CJMP_MountRoot(size_t id)
+{
+    OHOS::Ace::NG::OhosMountRoot(id);
+}
+
 }
 
 static napi_module ohosModule = {

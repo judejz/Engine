@@ -569,7 +569,7 @@ static createArkUIFrameNode* createArkUIFrameNodes[] = {
 
 void* CreateNode(ArkUINodeType tag, CJMP_ArkUI_Int32 nodeId)
 {
-    OH_LOG_Print(LOG_APP, LOG_ERROR, LOG_DOMAIN, "[CJMP]", "view_model.cpp: CreateNode 1 %{public}d", tag);
+    OH_LOG_Print(LOG_APP, LOG_ERROR, LOG_DOMAIN, "[CJMP]", "[cjmp] In CreateNode tag: %{public}d, nodeId: %{public}d", tag, nodeId);
     TAG_LOGE(AceLogTag::ACE_NATIVE_NODE, "CreateNode %{public}d", tag);
     if (tag >= sizeof(createArkUIFrameNodes) / sizeof(createArkUIFrameNode*)) {
         TAG_LOGE(AceLogTag::ACE_NATIVE_NODE, "fail to create %{public}d type of node", tag);
@@ -579,7 +579,7 @@ void* CreateNode(ArkUINodeType tag, CJMP_ArkUI_Int32 nodeId)
     if (nodeId == ARKUI_AUTO_GENERATE_NODE_ID) {
         nodeId = ElementRegister::GetInstance()->MakeUniqueId();
     }
-    OH_LOG_Print(LOG_APP, LOG_ERROR, LOG_DOMAIN, "[CJMP]", "view_model.cpp: CreateNode 2 %{public}d", tag);
+    OH_LOG_Print(LOG_APP, LOG_ERROR, LOG_DOMAIN, "[CJMP]", "[cjmp] Begin CreateNode tag: %{public}d, nodeId: %{public}d", tag, nodeId);
     return createArkUIFrameNodes[tag](nodeId);
 }
 
