@@ -154,7 +154,7 @@ const ArkUINodeModifiers impl = {
     nullptr, // NodeModifier::GetNavigationModifier,
     NodeModifier::GetColumnModifier,
     nullptr, // NodeModifier::GetRichEditorModifier,
-    nullptr, // NodeModifier::GetImageModifier,
+    NodeModifier::GetImageModifier,
     nullptr, // NodeModifier::GetVideoModifier,
     nullptr,
     nullptr, // NodeModifier::GetNavigatorModifier,
