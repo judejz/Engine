@@ -42,6 +42,7 @@ void RSVsyncClientOhos::OnVsync(long long frameTimeNanos, void* data)
 
 void RSVsyncClientOhos::RequestNextVsync()
 {
+    OhosPrintLog("RSVsyncClientOhos::RequestNextVsync");
     if (!running_) {
         return;
     }
