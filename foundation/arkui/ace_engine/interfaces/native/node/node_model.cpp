@@ -32,8 +32,6 @@
 #include "core/interfaces/arkoala/arkoala_api.h"
 #include "frameworks/core/interfaces/native/node/node_api.h"
 
-void OhosPrintLog(const char *msg);
-
 namespace OHOS::Ace::NodeModel {
 namespace {
 #if defined(WINDOWS_PLATFORM)
@@ -132,8 +130,6 @@ bool IsValidArkUINode(CJMP_ArkUI_NodeHandle nodePtr)
 
 CJMP_ArkUI_NodeHandle CreateNode(CJMP_ArkUI_NodeType type)
 {
-    std::string msg = "CreateNode type: " + std::to_string(type);
-    OhosPrintLog(msg.c_str());
     static const ArkUINodeType nodes[] = { ARKUI_CUSTOM, ARKUI_TEXT, ARKUI_SPAN, ARKUI_IMAGE_SPAN, ARKUI_IMAGE,
         ARKUI_TOGGLE, ARKUI_LOADING_PROGRESS, ARKUI_TEXT_INPUT, ARKUI_TEXTAREA, ARKUI_BUTTON, ARKUI_PROGRESS,
         ARKUI_CHECKBOX, KEELSCOMPONENT, ARKUI_DATE_PICKER, ARKUI_TIME_PICKER, ARKUI_TEXT_PICKER, ARKUI_CALENDAR_PICKER,
@@ -149,8 +145,6 @@ CJMP_ArkUI_NodeHandle CreateNode(CJMP_ArkUI_NodeType type)
     }
 
     CJMP_ArkUI_Int32 id = ARKUI_AUTO_GENERATE_NODE_ID;
-    msg = "nodeType: " + std::to_string(nodeType);
-    OhosPrintLog(msg.c_str());
     auto* uiNode = impl->getBasicAPI()->createNode(nodes[nodeType], id, ARKUI_NODE_FLAG_C);
     if (!uiNode) {
         TAG_LOGE(AceLogTag::ACE_NATIVE_NODE, "node type: %{public}d can not find in full impl", type);

@@ -514,14 +514,11 @@ void OhosCreateFrameNodeTree() {
 
 void OhosInitializeRenderPipeline()
 {
-    OhosPrintLog("In OhosInitializeRenderPipeline");
     OHOS::Ace::OhosSetLocal();
-    OhosPrintLog("Out OhosInitializeRenderPipeline");
 }
 
 void OhosRequestFrame()
 {
-    OhosPrintLog("in OhosRequestFrame");
     auto pipeline = PipelineContext::GetCurrentContext();
     if (pipeline) {
         // 找到 Root 节点，从它开始进行测量和布局
@@ -535,18 +532,14 @@ void OhosRequestFrame()
         
         // 刷新渲染
         pipeline->FlushVsync(0, 0);
-        OhosPrintLog("CJMP_RequestFrame: VSync flushed");
     }
-    OhosPrintLog("out OhosRequestFrame");
 }
 
 void OhosMountRoot(size_t id)
 {
-    OhosPrintLog("in OhosMountRoot");
     auto ohosStage = OHOS::Ace::ElementRegister::GetInstance()->GetUINodeById(1);
     auto tnNode = OHOS::Ace::ElementRegister::GetInstance()->GetUINodeById(id);
     ohosStage->AddChild(tnNode);
-    OhosPrintLog("out OhosMountRoot");
 }
 
 FrameNode::FrameNode(
