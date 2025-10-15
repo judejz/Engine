@@ -516,15 +516,6 @@ void OhosInitializeRenderPipeline()
 {
     OhosPrintLog("In OhosInitializeRenderPipeline");
     OHOS::Ace::OhosSetLocal();
-    auto ohosRoot = OHOS::Ace::ElementRegister::GetInstance()->GetUINodeById(0);
-    auto ohosStage = OHOS::Ace::ElementRegister::GetInstance()->GetUINodeById(1);
-    ohosStage->RebuildRenderContextTree();
-    ohosRoot->RebuildRenderContextTree();
-    auto pipeline = PipelineContext::GetCurrentContext();
-    if (pipeline) {
-        pipeline->FlushVsync(0, 0);
-        OhosPrintLog("Render Pipeline Initialized and Flushed.");
-    }
     OhosPrintLog("Out OhosInitializeRenderPipeline");
 }
 
