@@ -167,7 +167,8 @@ bool IsValidArkUINode(ArkUI_NodeHandle nodePtr)
 
 ArkUI_NodeHandle CreateNode(ArkUI_NodeType type)
 {
-    TAG_LOGE(AceLogTag::ACE_NATIVE_NODE, "CreateNode %{public}d ", type);
+    std::string msg = "CreateNode type: " + std::to_string(type);
+    OhosPrintLog(msg.c_str());
     static const ArkUINodeType nodes[] = { ARKUI_CUSTOM, ARKUI_TEXT, ARKUI_SPAN, ARKUI_IMAGE_SPAN, ARKUI_IMAGE,
         ARKUI_TOGGLE, ARKUI_LOADING_PROGRESS, ARKUI_TEXT_INPUT, ARKUI_TEXTAREA, ARKUI_BUTTON, ARKUI_PROGRESS,
         ARKUI_CHECKBOX, KEELSCOMPONENT, ARKUI_DATE_PICKER, ARKUI_TIME_PICKER, ARKUI_TEXT_PICKER, ARKUI_CALENDAR_PICKER,

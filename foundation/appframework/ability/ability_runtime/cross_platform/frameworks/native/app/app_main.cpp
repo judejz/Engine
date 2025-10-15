@@ -59,6 +59,9 @@ namespace NG {
 void TxtFontCollectionWarmup();
 class FrameNode;
 void OhosCreateFrameNodeTree();
+void OhosInitializeRenderPipeline();
+void OhosRequestFrame();
+void OhosMountRoot(size_t id);
 }
 
 } // namespace Ace
@@ -667,7 +670,6 @@ static void ohosOnSurfaceCreated(OH_NativeXComponent *component, void *window) {
     Keels::Rosen::WaitForRSRenderThreadInit();
     Keels::Ace::NG::OhosCreateFrameNodeTree();
 }
-
 static void ohosOnSurfaceChanged(OH_NativeXComponent *component, void *window) {
     OH_LOG_Print(LOG_APP, LOG_DEBUG, LOG_DOMAIN, "[keels]", "ohosOnSurfaceChanged");
 }
@@ -681,7 +683,7 @@ static void ohosDispatchTouchEvent(OH_NativeXComponent *component, void *window)
 }
 
 OH_NativeXComponent_Callback ohos_cb;
-
+OH_NativeXComponent_Callback ohos_cbcyf;
 extern "C" {
 static napi_value Init(napi_env env, napi_value exports) {
     napi_property_descriptor desc[] = {
@@ -727,6 +729,17 @@ void CJMP_StartRenderPipeline(OH_NativeXComponent* component)
     auto ret = OH_NativeXComponent_RegisterCallback(component, &ohos_cb);
     OH_LOG_Print(LOG_APP, LOG_ERROR, LOG_DOMAIN, "[cjmp]", "CJMP_NativeXComponent_RegisterCallback result code = %{public}d", ret);
 }
+
+void CJMP_RequestFrame()
+{
+    OHOS::Ace::NG::OhosRequestFrame();
+}
+
+void CJMP_MountRoot(size_t id)
+{
+    OHOS::Ace::NG::OhosMountRoot(id);
+}
+
 }
 
 static napi_module ohosModule = {
