@@ -26,7 +26,7 @@ config("drawable_config") {
     ]
   }
 }
-config("cjmp_drawable_config") {
+config("keels_drawable_config") {
   include_dirs = [
     "${ace_root}/interfaces/napi/kits/utils",
     "${ace_root}/interfaces/inner_api/drawable_descriptor",
@@ -68,7 +68,7 @@ ohos_source_set("native_drawabledescriptor_static") {
     "$ace_root:ace_config",
     "$ace_root:ace_coverage_config",
   ]
-  public_configs = [":cjmp_drawable_config"]
+  public_configs = [":keels_drawable_config"]
   cflags_cc = [
     "-std=c++17",
     "-fno-rtti",

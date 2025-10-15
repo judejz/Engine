@@ -272,7 +272,7 @@ void RegisterAnimatorOnFrameEvent(const RefPtr<Animator>& animator, ArkUIAnimato
     // onframe
     auto onFrameCallback = [callback = option->onFrame, userData = option->frameUserData](double value) {
         if (callback) {
-            ArkUI_AnimatorOnFrameEvent event;
+            Keels_ArkUI_AnimatorOnFrameEvent event;
             event.progress = static_cast<ArkUI_Float32>(value);
             event.userData = userData;
             callback(&event);
@@ -296,7 +296,7 @@ void RegisterAnimatorEvent(const RefPtr<Animator>& animator, ArkUIAnimatorOption
     // onfinish
     animator->AddStopListener([callback = option->onFinish, userData = option->finishUserData] {
         if (callback) {
-            ArkUI_AnimatorEvent event;
+            Keels_ArkUI_AnimatorEvent event;
             event.userData = userData;
             callback(&event);
         }
@@ -305,7 +305,7 @@ void RegisterAnimatorEvent(const RefPtr<Animator>& animator, ArkUIAnimatorOption
     // oncancel
     animator->AddIdleListener([callback = option->onCancel, userData = option->cancelUserData] {
         if (callback) {
-            ArkUI_AnimatorEvent event;
+            Keels_ArkUI_AnimatorEvent event;
             event.userData = userData;
             callback(&event);
         }
@@ -314,7 +314,7 @@ void RegisterAnimatorEvent(const RefPtr<Animator>& animator, ArkUIAnimatorOption
     // onRepeat
     animator->AddRepeatListener([callback = option->onRepeat, userData = option->repeatUserData] {
         if (callback) {
-            ArkUI_AnimatorEvent event;
+            Keels_ArkUI_AnimatorEvent event;
             event.userData = userData;
             callback(&event);
         }

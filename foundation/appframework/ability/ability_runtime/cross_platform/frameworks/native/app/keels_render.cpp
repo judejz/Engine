@@ -1,0 +1,216 @@
+// ohos platform
+#ifdef OHOS_KEELS_PLATFORM
+#include <napi/native_api.h>
+#include <hilog/log.h>
+#include <ace/xcomponent/native_interface_xcomponent.h>
+#include "foundation/arkui/ace_engine/frameworks/base/utils/system_properties.h"
+#include "base/thread/background_task_executor.h"
+#include "app_main.h"
+namespace Keels {
+namespace Rosen {
+void CreateOhosWindow(void* window, uint64_t width, uint64_t height);
+void StartRSRenderThread();
+} // namespace Rosen
+namespace Ace {
+namespace NG {
+class FrameNode;
+void OhosCreateFrameNodeTree();
+void OhosInitializeRenderPipeline();
+void OhosRequestFrame();
+void OhosMountRoot(size_t id);
+}
+}
+}
+
+class KeelsGlue {
+public:
+    KeelsGlue(napi_env env, napi_value glue): 
+        env_(env),
+        glue_(glue),
+        displayDensity_(0)
+        {}
+    double GetDisplayDensity() {
+        if(displayDensity_ != 0) {
+            return displayDensity_;
+        }
+        auto val = GetProperty("displayDensity");
+        if(val == nullptr){
+            return defaultValue_; 
+        }
+        napi_valuetype valType;
+        auto ret = napi_typeof(env_, val, &valType);
+        if(ret != napi_ok){
+            OH_LOG_Print(LOG_APP, LOG_ERROR, LOG_DOMAIN, "[keels]", "failed to get displayDensity's value type");
+            return defaultValue_;
+        }
+        if(valType != napi_number) {
+            OH_LOG_Print(LOG_APP, LOG_ERROR, LOG_DOMAIN, "[keels]", "displayDensity should be type of number");
+            return defaultValue_;
+        }
+        double dbVal;
+        ret = napi_get_value_double(env_, val, &dbVal);
+        if(ret != napi_ok){
+            OH_LOG_Print(LOG_APP, LOG_ERROR, LOG_DOMAIN, "[keels]", "failed to get displayDensity's value");
+            return defaultValue_;
+        }
+        displayDensity_ = dbVal;
+        return displayDensity_;
+    }
+private:
+    napi_value GetProperty(const char* name){
+        napi_value val;
+        auto ret = napi_get_named_property(env_, glue_, name, &val);
+        if(ret != napi_ok){
+            OH_LOG_Print(LOG_APP, LOG_ERROR, LOG_DOMAIN, "[keels]", "failed to get property from KeelsGlue, name = %{public}s errocde=%{public}d", name, ret);
+            return nullptr;
+        }
+        return val;
+    } 
+private:
+    napi_env env_;
+    napi_value glue_;
+    double displayDensity_;
+    static constexpr double defaultValue_ = 3.25;
+};
+
+static OH_NativeXComponent* nativeXComponent = nullptr;
+
+static OH_NativeXComponent* GetNativeXComponent() {
+    return nativeXComponent;
+}
+
+static napi_value ohosOnCreate(napi_env env, napi_callback_info info) {
+    OH_LOG_Print(LOG_APP, LOG_DEBUG, LOG_DOMAIN, "[keels]", "ohosOnCreate");
+    size_t argc = 1;
+    napi_value glue = nullptr;
+    
+    napi_get_cb_info(env, info, &argc, &glue, nullptr, nullptr);
+    if(argc != 1) {
+        OH_LOG_Print(LOG_APP, LOG_ERROR, LOG_DOMAIN, "[keels]", "napi_get_cb_info failed");
+        return 0;
+    }
+    if(glue==nullptr){
+        OH_LOG_Print(LOG_APP, LOG_ERROR, LOG_DOMAIN, "[keels]", "failed to get argument glue");
+        return 0;
+    }
+    napi_valuetype glueType;
+    auto ret = napi_typeof(env, glue, &glueType);
+    if(ret != napi_ok){
+        OH_LOG_Print(LOG_APP, LOG_ERROR, LOG_DOMAIN, "[keels]", "failed to get glue type, error code=%{public}d", ret);
+        return 0;
+    }
+    if(glueType != napi_object) {
+        OH_LOG_Print(LOG_APP, LOG_ERROR, LOG_DOMAIN, "[keels]", "glue type should be object");
+        return 0;
+    }
+    KeelsGlue keels(env, glue);
+    Keels::Ace::SystemProperties::SetResolution(keels.GetDisplayDensity());
+    OH_LOG_Print(LOG_APP, LOG_DEBUG, LOG_DOMAIN, "[keels]", "displayDensity=%{public}f", Keels::Ace::SystemProperties::GetResolution());
+    
+    return 0;
+}
+
+static void ohosOnSurfaceCreated(OH_NativeXComponent *component, void *window) {
+    uint64_t width, height;
+    OH_NativeXComponent_GetXComponentSize(component, window, &width, &height);
+    OH_LOG_Print(LOG_APP, LOG_DEBUG, LOG_DOMAIN, "[keels]", "ohosOnSurfaceCreated, width=%{public}ld, height=%{public}ld, windows=%{public}ld",
+                 width, height, reinterpret_cast<int64_t>(window));
+    Keels::Rosen::CreateOhosWindow(window, width, height);
+    Keels::AbilityRuntime::Platform::AppMain::GetInstance()->DispatchOnCreate("keels", "");
+    Keels::Ace::NG::OhosInitializeRenderPipeline();
+}
+
+static void ohosOnSurfaceCreated_x(OH_NativeXComponent *component, void *window) {
+    uint64_t width, height;
+    OH_NativeXComponent_GetXComponentSize(component, window, &width, &height);
+    OH_LOG_Print(LOG_APP, LOG_DEBUG, LOG_DOMAIN, "[keels]", "ohosOnSurfaceCreated, width=%{public}ld, height=%{public}ld, windows=%{public}ld",
+                 width, height, reinterpret_cast<int64_t>(window));
+    Keels::Rosen::CreateOhosWindow(window, width, height);
+    Keels::AbilityRuntime::Platform::AppMain::GetInstance()->DispatchOnCreate("keels", "");
+    Keels::Ace::NG::OhosCreateFrameNodeTree();
+}
+
+static void ohosOnSurfaceChanged(OH_NativeXComponent *component, void *window) {
+    OH_LOG_Print(LOG_APP, LOG_DEBUG, LOG_DOMAIN, "[keels]", "ohosOnSurfaceChanged");
+}
+
+static void ohosOnSurfaceDestroyed(OH_NativeXComponent *component, void *window) {
+    OH_LOG_Print(LOG_APP, LOG_DEBUG, LOG_DOMAIN, "[keels]", "ohosOnSurfaceDestroyed");
+}
+
+static void ohosDispatchTouchEvent(OH_NativeXComponent *component, void *window) {
+    OH_LOG_Print(LOG_APP, LOG_DEBUG, LOG_DOMAIN, "[keels]", "ohosDispatchTouchEvent");
+}
+OH_NativeXComponent_Callback ohos_cb;
+OH_NativeXComponent_Callback ohosx_cb;
+extern "C" {
+static napi_value Init(napi_env env, napi_value exports) {
+    napi_property_descriptor desc[] = {
+        {"onCreate", nullptr, ohosOnCreate, nullptr, nullptr, nullptr, napi_default, nullptr},
+    };
+    napi_define_properties(env, exports, sizeof(desc) / sizeof(desc[0]), desc);
+
+    napi_value exportInstance = nullptr;
+    OH_NativeXComponent *xComponent = nullptr;
+
+    auto status = napi_get_named_property(env, exports, OH_NATIVE_XCOMPONENT_OBJ, &exportInstance);
+    if (status != napi_ok) {
+        return exports;
+    }
+    status = napi_unwrap(env, exportInstance, reinterpret_cast<void **>(&xComponent));
+    if (status != napi_ok || xComponent == nullptr) {
+        return exports;
+    }
+    nativeXComponent = xComponent;
+    ohosx_cb.OnSurfaceCreated = ohosOnSurfaceCreated_x;
+    ohosx_cb.OnSurfaceChanged = ohosOnSurfaceChanged;
+    ohosx_cb.OnSurfaceDestroyed = ohosOnSurfaceDestroyed;
+    ohosx_cb.DispatchTouchEvent = ohosDispatchTouchEvent;
+
+    auto ret = OH_NativeXComponent_RegisterCallback(xComponent, &ohosx_cb);
+    OH_LOG_Print(LOG_APP, LOG_DEBUG, LOG_DOMAIN, "[keels]", "OH_NativeXComponent_RegisterCallback error code = %{public}d", ret);
+
+    return exports;
+}
+
+void Keels_StartRenderPipeline(OH_NativeXComponent* component)
+{
+    OH_LOG_Print(LOG_APP, LOG_ERROR, LOG_DOMAIN, "[keels]", "Keels_StartRenderPipeline");
+    if (component == nullptr) {
+        OH_LOG_Print(LOG_APP, LOG_ERROR, LOG_DOMAIN, "[keels]", "Keels_StartRenderPipeline failed: component is null");
+        return;
+    }
+    nativeXComponent = component;
+    ohos_cb.OnSurfaceCreated = ohosOnSurfaceCreated;
+    ohos_cb.OnSurfaceChanged = ohosOnSurfaceChanged;
+    ohos_cb.OnSurfaceDestroyed = ohosOnSurfaceDestroyed;
+    ohos_cb.DispatchTouchEvent = ohosDispatchTouchEvent;
+    auto ret = OH_NativeXComponent_RegisterCallback(component, &ohos_cb);
+    OH_LOG_Print(LOG_APP, LOG_ERROR, LOG_DOMAIN, "[keels]", "OH_NativeXComponent_RegisterCallback result code = %{public}d", ret);
+}
+
+void Keels_RequestFrame()
+{
+    Keels::Ace::NG::OhosRequestFrame();
+}
+
+void Keels_MountRoot(size_t id)
+{
+    Keels::Ace::NG::OhosMountRoot(id);
+}
+
+}
+
+static napi_module ohosModule = {
+    .nm_version = 1,
+    .nm_flags = 0,
+    .nm_filename = nullptr,
+    .nm_register_func = Init,
+    .nm_modname = "frame",
+    .nm_priv = ((void *)0),
+    .reserved = { 0 },
+};
+
+extern "C" __attribute__((constructor)) void RegisterEntryModule(void) { napi_module_register(&ohosModule); }
+
+#endif

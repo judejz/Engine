@@ -127,7 +127,6 @@ PipelineContext::PipelineContext(std::shared_ptr<Window> window, RefPtr<TaskExec
     const RefPtr<Frontend>& frontend, int32_t instanceId)
     : PipelineBase(window, std::move(taskExecutor), std::move(assetManager), frontend, instanceId, platformResRegister)
 {
-    TAG_LOGI(AceLogTag::ACE_KEYBOARD, "[CJMP] PipelineContext::PipelineContext 1");
     window_->OnHide();
 }
 
@@ -135,16 +134,13 @@ PipelineContext::PipelineContext(std::shared_ptr<Window> window, RefPtr<TaskExec
     RefPtr<AssetManager> assetManager, const RefPtr<Frontend>& frontend, int32_t instanceId)
     : PipelineBase(window, std::move(taskExecutor), std::move(assetManager), frontend, instanceId)
 {
-    TAG_LOGI(AceLogTag::ACE_KEYBOARD, "[CJMP] PipelineContext::PipelineContext 1");
     window_->OnHide();
 }
 
 RefPtr<PipelineContext> PipelineContext::GetCurrentContext()
 {
-    TAG_LOGI(AceLogTag::ACE_KEYBOARD, "[CJMP] PipelineContext::GetCurrentContext 1");
     auto currentContainer = Container::Current();
     CHECK_NULL_RETURN(currentContainer, nullptr);
-    TAG_LOGI(AceLogTag::ACE_KEYBOARD, "[CJMP] PipelineContext::GetCurrentContext 2");
     return DynamicCast<PipelineContext>(currentContainer->GetPipelineContext());
 }
 
@@ -157,10 +153,8 @@ RefPtr<PipelineContext> PipelineContext::GetCurrentContextSafely()
 
 RefPtr<PipelineContext> PipelineContext::GetCurrentContextSafelyWithCheck()
 {
-    TAG_LOGI(AceLogTag::ACE_KEYBOARD, "[CJMP] PipelineContext::GetCurrentContextSafelyWithCheck 1");
     auto currentContainer = Container::CurrentSafelyWithCheck();
     CHECK_NULL_RETURN(currentContainer, nullptr);
-    TAG_LOGI(AceLogTag::ACE_KEYBOARD, "[CJMP] PipelineContext::GetCurrentContextSafelyWithCheck 2");
     return DynamicCast<PipelineContext>(currentContainer->GetPipelineContext());
 }
 

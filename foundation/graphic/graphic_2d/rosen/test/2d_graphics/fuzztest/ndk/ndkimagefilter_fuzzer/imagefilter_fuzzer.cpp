@@ -41,18 +41,18 @@ void NativeImageFilterTest(const uint8_t* data, size_t size)
     g_size = size;
     g_pos = 0;
 
-    OH_Drawing_ColorFilter* colorFilter = OH_Drawing_ColorFilterCreateLinearToSrgbGamma();
+    Keels_Drawing_ColorFilter* colorFilter = Keels_Drawing_ColorFilterCreateLinearToSrgbGamma();
     float sigmaX = GetObject<float>();
     float sigmaY = GetObject<float>();
     uint32_t tileMode = GetObject<uint32_t>();
-    OH_Drawing_ImageFilter* imageFilter = OH_Drawing_ImageFilterCreateBlur(
-        sigmaX, sigmaY, static_cast<OH_Drawing_TileMode>(tileMode % TILE_MODE_ENUM_SIZE), nullptr);
-    OH_Drawing_ImageFilter* imageFilterTwo = OH_Drawing_ImageFilterCreateFromColorFilter(colorFilter, imageFilter);
-    OH_Drawing_ImageFilter* imageFilterThree = OH_Drawing_ImageFilterCreateFromColorFilter(nullptr, imageFilter);
-    OH_Drawing_ColorFilterDestroy(colorFilter);
-    OH_Drawing_ImageFilterDestroy(imageFilter);
-    OH_Drawing_ImageFilterDestroy(imageFilterTwo);
-    OH_Drawing_ImageFilterDestroy(imageFilterThree);
+    Keels_Drawing_ImageFilter* imageFilter = Keels_Drawing_ImageFilterCreateBlur(
+        sigmaX, sigmaY, static_cast<Keels_Drawing_TileMode>(tileMode % TILE_MODE_ENUM_SIZE), nullptr);
+    Keels_Drawing_ImageFilter* imageFilterTwo = Keels_Drawing_ImageFilterCreateFromColorFilter(colorFilter, imageFilter);
+    Keels_Drawing_ImageFilter* imageFilterThree = Keels_Drawing_ImageFilterCreateFromColorFilter(nullptr, imageFilter);
+    Keels_Drawing_ColorFilterDestroy(colorFilter);
+    Keels_Drawing_ImageFilterDestroy(imageFilter);
+    Keels_Drawing_ImageFilterDestroy(imageFilterTwo);
+    Keels_Drawing_ImageFilterDestroy(imageFilterThree);
 }
 
 } // namespace Drawing

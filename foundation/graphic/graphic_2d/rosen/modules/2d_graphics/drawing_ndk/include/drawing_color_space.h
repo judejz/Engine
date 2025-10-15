@@ -13,8 +13,8 @@
  * limitations under the License.
  */
 
-#ifndef C_INCLUDE_DRAWING_COLOR_SPACE_H
-#define C_INCLUDE_DRAWING_COLOR_SPACE_H
+#ifndef KEELS_C_INCLUDE_DRAWING_COLOR_SPACE_H
+#define KEELS_C_INCLUDE_DRAWING_COLOR_SPACE_H
 
 /**
  * @addtogroup Drawing
@@ -44,34 +44,34 @@ extern "C" {
 #endif
 
 /**
- * @brief Creates an <b>OH_Drawing_ColorSpace</b> object that represents the SRGB color space.
+ * @brief Creates an <b>Keels_Drawing_ColorSpace</b> object that represents the SRGB color space.
  *
  * @syscap SystemCapability.Graphic.Graphic2D.NativeDrawing
- * @return Returns the pointer to the <b>OH_Drawing_ColorSpace</b> object created.
+ * @return Returns the pointer to the <b>Keels_Drawing_ColorSpace</b> object created.
  * @since 12
  * @version 1.0
  */
-OH_Drawing_ColorSpace* OH_Drawing_ColorSpaceCreateSrgb(void);
+Keels_Drawing_ColorSpace* Keels_Drawing_ColorSpaceCreateSrgb(void);
 
 /**
- * @brief Creates an <b>OH_Drawing_ColorSpace</b> object with the SRGB primaries, but a linear (1.0) gamma.
+ * @brief Creates an <b>Keels_Drawing_ColorSpace</b> object with the SRGB primaries, but a linear (1.0) gamma.
  *
  * @syscap SystemCapability.Graphic.Graphic2D.NativeDrawing
- * @return Returns the pointer to the <b>OH_Drawing_ColorSpace</b> object created.
+ * @return Returns the pointer to the <b>Keels_Drawing_ColorSpace</b> object created.
  * @since 12
  * @version 1.0
  */
-OH_Drawing_ColorSpace* OH_Drawing_ColorSpaceCreateSrgbLinear(void);
+Keels_Drawing_ColorSpace* Keels_Drawing_ColorSpaceCreateSrgbLinear(void);
 
 /**
- * @brief Destroy an <b>OH_Drawing_ColorSpace</b> object.
+ * @brief Destroy an <b>Keels_Drawing_ColorSpace</b> object.
  *
  * @syscap SystemCapability.Graphic.Graphic2D.NativeDrawing
- * @param OH_Drawing_ColorSpace Indicates the pointer to an <b>OH_Drawing_ColorSpace</b> object.
+ * @param Keels_Drawing_ColorSpace Indicates the pointer to an <b>Keels_Drawing_ColorSpace</b> object.
  * @since 12
  * @version 1.0
  */
-void OH_Drawing_ColorSpaceDestroy(OH_Drawing_ColorSpace*);
+void Keels_Drawing_ColorSpaceDestroy(Keels_Drawing_ColorSpace*);
 
 #ifdef __cplusplus
 }
