@@ -259,6 +259,8 @@
       CJMP_Drawing_*;
       CJMP_Drawing_DestroyTypographyHandler;
       CJMP_StartRenderPipeline;
+      CJMP_RequestFrame;
+      CJMP_MountRoot;
     };
   local:
     *;
