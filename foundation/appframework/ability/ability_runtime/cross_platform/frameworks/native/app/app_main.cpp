@@ -57,9 +57,7 @@ void PreloadPatterMap(const std::string& appRes, const std::string& sysRes);
 
 namespace NG {
 void TxtFontCollectionWarmup();
-class FrameNode;
 void OhosCreateFrameNodeTree();
-void OhosResetNodeId();
 }
 
 } // namespace Ace
@@ -552,4 +550,3 @@ void AppMain::ParseHspModuleJson(const std::string& moduleName)
 } // namespace Platform
 } // namespace AbilityRuntime
 } // namespace Keels
-

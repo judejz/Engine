@@ -23,7 +23,7 @@ class FrameNode;
 void OhosCreateFrameNodeTree();
 void OhosInitializeRenderPipeline();
 void OhosRequestFrame();
-void OhosMountRoot(size_t id);
+void OhosMountTNRoot(void* tnRootFrameNode);
 void OhosResetNodeId();
 }
 }
@@ -208,9 +208,9 @@ void KeelsRequestFrame()
     Keels::Ace::NG::OhosRequestFrame();
 }
 
-void KeelsMountRoot(size_t id)
+void KeelsMountTNRoot(void* tnRootFrameNode)
 {
-    Keels::Ace::NG::OhosMountRoot(id);
+    Keels::Ace::NG::OhosMountTNRoot(tnRootFrameNode);
 }
 
 void KeelsSetDisplayDensity(double displayDensity)

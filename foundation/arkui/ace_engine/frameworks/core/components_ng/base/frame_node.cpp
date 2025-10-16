@@ -532,11 +532,14 @@ void OhosRequestFrame()
     }
 }
 
-void OhosMountRoot(size_t id)
+void OhosMountTNRoot(void* tnRootFrameNode)
 {
-    auto ohosStage = Keels::Ace::ElementRegister::GetInstance()->GetUINodeById(1);
-    auto tnNode = Keels::Ace::ElementRegister::GetInstance()->GetUINodeById(id);
-    ohosStage->AddChild(tnNode);
+    if (tnRootFrameNode == nullptr) {
+        // [TODO] log warn
+        return;
+    }
+    auto ohosStage = OHOS::Ace::ElementRegister::GetInstance()->GetUINodeById(1);
+    ohosStage->AddChild(reinterpret_cast<FrameNode*>(tnRootFrameNode));
 }
 
 FrameNode::FrameNode(
