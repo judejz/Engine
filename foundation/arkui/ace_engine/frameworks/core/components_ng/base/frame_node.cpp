@@ -81,6 +81,8 @@ namespace OHOS::Ace {
     void OhosSetLocal();
 }
 
+void OhosLogPrint(const std::string&);
+
 namespace {
 constexpr double VISIBLE_RATIO_MIN = 0.0;
 constexpr double VISIBLE_RATIO_MAX = 1.0;

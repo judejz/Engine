@@ -41,6 +41,8 @@
 #include <hilog/log.h>
 #include <ace/xcomponent/native_interface_xcomponent.h>
 
+#include <hilog/log.h>
+
 namespace OHOS {
 
 namespace Rosen {
@@ -562,15 +564,19 @@ static OH_NativeXComponent* GetNativeXComponent() {
     return nativeXComponent;
 }
 
+void OhosLogPrint(const std::string &msg) {
+    OH_LOG_Print(LOG_APP, LOG_DEBUG, LOG_DOMAIN, "[cjmp]", msg.c_str());
+}
+
 static napi_value ohosOnCreate(napi_env env, napi_callback_info info) {
-    OH_LOG_Print(LOG_APP, LOG_ERROR, LOG_DOMAIN, "[cjmp]", "ohosOnCreate");
+    OH_LOG_Print(LOG_APP, LOG_DEBUG, LOG_DOMAIN, "[cjmp]", "ohosOnCreate");
     return 0;
 }
 
 static void ohosOnSurfaceCreated(OH_NativeXComponent *component, void *window) {
     uint64_t width, height;
     OH_NativeXComponent_GetXComponentSize(component, window, &width, &height);
-    OH_LOG_Print(LOG_APP, LOG_ERROR, LOG_DOMAIN, "[cjmp]", "ohosOnSurfaceCreated, width=%{public}ld, height=%{public}ld, windows=%{public}ld",
+    OH_LOG_Print(LOG_APP, LOG_DEBUG, LOG_DOMAIN, "[cjmp]", "ohosOnSurfaceCreated, width=%{public}ld, height=%{public}ld, windows=%{public}ld",
                  width, height, reinterpret_cast<int64_t>(window));
     OHOS::Rosen::CreateOhosWindow(window);
     OHOS::Rosen::StartRSRenderThread();
@@ -579,15 +585,15 @@ static void ohosOnSurfaceCreated(OH_NativeXComponent *component, void *window) {
 }
 
 static void ohosOnSurfaceChanged(OH_NativeXComponent *component, void *window) {
-    OH_LOG_Print(LOG_APP, LOG_ERROR, LOG_DOMAIN, "[cjmp]", "ohosOnSurfaceChanged");
+    OH_LOG_Print(LOG_APP, LOG_DEBUG, LOG_DOMAIN, "[cjmp]", "ohosOnSurfaceChanged");
 }
 
 static void ohosOnSurfaceDestroyed(OH_NativeXComponent *component, void *window) {
-    OH_LOG_Print(LOG_APP, LOG_ERROR, LOG_DOMAIN, "[cjmp]", "ohosOnSurfaceDestroyed");
+    OH_LOG_Print(LOG_APP, LOG_DEBUG, LOG_DOMAIN, "[cjmp]", "ohosOnSurfaceDestroyed");
 }
 
 static void ohosDispatchTouchEvent(OH_NativeXComponent *component, void *window) {
-    OH_LOG_Print(LOG_APP, LOG_ERROR, LOG_DOMAIN, "[cjmp]", "ohosDispatchTouchEvent");
+    OH_LOG_Print(LOG_APP, LOG_DEBUG, LOG_DOMAIN, "[cjmp]", "ohosDispatchTouchEvent");
 }
 
 OH_NativeXComponent_Callback ohos_cb;
@@ -617,7 +623,7 @@ static napi_value Init(napi_env env, napi_value exports) {
     ohos_cb.DispatchTouchEvent = ohosDispatchTouchEvent;
 
     auto ret = OH_NativeXComponent_RegisterCallback(xComponent, &ohos_cb);
-    OH_LOG_Print(LOG_APP, LOG_ERROR, LOG_DOMAIN, "[cjmp]", "OH_NativeXComponent_RegisterCallback error code = %{public}d", ret);
+    OH_LOG_Print(LOG_APP, LOG_DEBUG, LOG_DOMAIN, "[cjmp]", "OH_NativeXComponent_RegisterCallback error code = %{public}d", ret);
 
     return exports;
 }
