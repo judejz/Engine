@@ -49,6 +49,8 @@ config("ace_interfaces_config") {
     defines += [ "IOS_PLATFORM" ]
   } else if (target_os == "android") {
     defines += [ "ANDROID_PLATFORM" ]
+  } else if (target_os == "ohos_keels") {
+    defines += [ "OHOS_KEELS_PLATFORM" ]
   }
 }
 
@@ -107,6 +109,7 @@ config("container_scope_config") {
 
 ohos_shared_library("ace_container_scope") {
   public_configs = [ ":container_scope_config" ]
+  public_configs += [ ":ace_interfaces_config" ]
 
   configs = [ "$ace_root:ace_config" ]
 
@@ -191,6 +194,7 @@ ohos_shared_library("cj_bind_ffi") {
 
 ohos_source_set("ace_container_scope_static") {
   public_configs = [ ":container_scope_config" ]
+  public_configs += [ ":ace_interfaces_config" ]
 
   configs = [ "$ace_root:ace_config" ]
 

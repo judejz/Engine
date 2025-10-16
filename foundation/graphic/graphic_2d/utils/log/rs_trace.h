@@ -30,7 +30,7 @@
 #define RS_TRACE_INT(name, value) CountTrace(HITRACE_TAG_GRAPHIC_AGP | HITRACE_TAG_COMMERCIAL, name, value)
 #define RS_TRACE_FUNC() RS_TRACE_NAME(__func__)
 
-#elif defined(ROSEN_ANDROID) && !defined(RUNTIME_MODE_RELEASE)
+#elif (defined(ROSEN_ANDROID) || defined(ROSEN_OHOS_KEELS)) && !defined(RUNTIME_MODE_RELEASE)
 #include "rs_trace_crossplatform.h"
 #else
 

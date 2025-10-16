@@ -19,7 +19,7 @@ ohos_executable("heif_hw_decoder_demo") {
   subsystem_name = "multimedia"
   part_name = "image_framework"
 
-  if (!use_clang_android && !use_clang_ios) {
+  if (!use_clang_android && !use_clang_ios && !use_clang_ohos_keels && !use_clang_ohos_keels) {
     sanitize = {
       cfi = true
       cfi_cross_dso = true

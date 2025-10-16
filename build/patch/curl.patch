@@ -1,0 +1,13 @@
+diff --git a/BUILD.gn b/BUILD.gn
+index 3e8bef3..1fff680 100644
+--- a/BUILD.gn
++++ b/BUILD.gn
+@@ -185,7 +185,7 @@ curl_source = [
+ ]
+ 
+ is_cares_on = !is_mingw && !is_mac && current_os != "ios" && host_os != "mac" &&
+-              current_os != "mac" && current_os != "android"
++              current_os != "mac" && current_os != "android" && current_os != "ohos_keels"
+ print("Build curl is_cares_on: $is_cares_on")
+ 
+ if (defined(ohos_lite)) {

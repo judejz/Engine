@@ -44,7 +44,7 @@
 #ifdef IOS_PLATFORM
 #include <sys/syscall.h>
 #endif
-#if !defined(IOS_PLATFORM) && !defined(ANDROID_PLATFORM)
+#if !defined(IOS_PLATFORM) && !defined(ANDROID_PLATFORM) && !defined(OHOS_KEELS_PLATFORM)
 #include "surface_buffer.h"
 #else
 #include "refbase.h"
@@ -283,7 +283,7 @@ AlphaType ImageUtils::GetValidAlphaTypeByFormat(const AlphaType& dstType, const 
 
 AllocatorType ImageUtils::GetPixelMapAllocatorType(const Size& size, const PixelFormat& format, bool useDMA)
 {
-#if !defined(_WIN32) && !defined(_APPLE) && !defined(IOS_PLATFORM) && !defined(ANDROID_PLATFORM)
+#if !defined(_WIN32) && !defined(_APPLE) && !defined(IOS_PLATFORM) && !defined(ANDROID_PLATFORM) && !defined(OHOS_KEELS_PLATFORM)
     return useDMA && format == PixelFormat::RGBA_8888 && size.width * size.height >= DMA_SIZE
                ? AllocatorType::DMA_ALLOC
                : AllocatorType::SHARE_MEM_ALLOC;
@@ -398,7 +398,7 @@ void ImageUtils::DumpPixelMap(PixelMap* pixelMap, std::string customFileName, ui
                            GetPixelMapName(pixelMap) + ".dat";
     int32_t totalSize = pixelMap->GetRowStride() * pixelMap->GetHeight();
     if (pixelMap->GetPixelFormat() == PixelFormat::NV12 || pixelMap->GetPixelFormat() == PixelFormat::NV21) {
-#if !defined(IOS_PLATFORM) && !defined(ANDROID_PLATFORM)
+#if !defined(IOS_PLATFORM) && !defined(ANDROID_PLATFORM) && !defined(OHOS_KEELS_PLATFORM)
         if (pixelMap->GetAllocatorType() == AllocatorType::DMA_ALLOC) {
             auto sbBuffer = reinterpret_cast<SurfaceBuffer*>(pixelMap->GetFd());
             totalSize = static_cast<int32_t>(sbBuffer->GetSize());
@@ -670,7 +670,7 @@ void ImageUtils::ArrayToBytes(const uint8_t* data, uint32_t length, vector<uint8
 
 void ImageUtils::FlushSurfaceBuffer(PixelMap* pixelMap)
 {
-#if !defined(IOS_PLATFORM) && !defined(ANDROID_PLATFORM)
+#if !defined(IOS_PLATFORM) && !defined(ANDROID_PLATFORM) && !defined(OHOS_KEELS_PLATFORM)
     if (!pixelMap || pixelMap->GetAllocatorType() != AllocatorType::DMA_ALLOC) {
         return;
     }

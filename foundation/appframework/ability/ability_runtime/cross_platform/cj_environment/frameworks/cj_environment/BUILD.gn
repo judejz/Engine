@@ -47,8 +47,10 @@ ohos_source_set("cj_environment_source_set") {
     sources += [ "src/dynamic_loader_linux.cpp" ]
   } else if (current_os == "ios") {
     sources += [ "src/dynamic_loader_linux.cpp" ]
+  } else if (current_os == "ohos_keels") {
+    sources += [ "src/dynamic_loader_linux.cpp" ]
   } else {
-    # assert("unsupport platform: ${current_os}")
+    assert("unsupport platform: ${current_os}")
   }
 
   part_name = ability_part_name

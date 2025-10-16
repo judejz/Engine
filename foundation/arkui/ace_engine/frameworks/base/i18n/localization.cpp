@@ -1017,6 +1017,11 @@ std::mutex Localization::mutex_;
 std::shared_ptr<Localization> Localization::instance_;
 bool Localization::firstInstance_ = true;
 
+void OhosSetLocal()
+{
+    Localization::GetInstance()->SetLocale("zh", "CN", "Hans", "", "");
+}
+
 std::shared_ptr<Localization> Localization::GetInstance()
 {
     std::lock_guard<std::mutex> lock(mutex_);
