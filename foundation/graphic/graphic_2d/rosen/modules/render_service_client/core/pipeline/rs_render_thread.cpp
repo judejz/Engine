@@ -167,6 +167,9 @@ RSRenderThread::~RSRenderThread()
 void StartRSRenderThread()
 {
     RSRenderThread::Instance().Start();
+#ifdef ROSEN_OHOS_KEELS
+    RSRenderThread::Instance().WaitForInit();
+#endif
 }
 
 void RSRenderThread::Start()
@@ -346,6 +349,9 @@ void RSRenderThread::RenderLoop()
     RS_LOGI("RSRenderThread: SetThreadQos retcode = %{public}d", ret);
 #endif
 
+#ifdef ROSEN_OHOS_KEELS
+    OnInitFinished();
+#endif
     if (runner_) {
         runner_->Run();
     }
