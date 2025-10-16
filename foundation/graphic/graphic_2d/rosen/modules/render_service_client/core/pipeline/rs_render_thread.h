@@ -18,6 +18,7 @@
 #include <atomic>
 #include <condition_variable>
 #include <functional>
+#include <future>
 #include <mutex>
 #include <thread>
 #include <unordered_map>
@@ -123,6 +124,16 @@ public:
         }
     }
 
+#ifdef ROSEN_OHOS_KEELS
+    bool WaitForInit(){
+        bool ret = waitInitFuture_.get();
+        return ret;
+    }
+    void OnInitFinished(){
+        waitInitPromise_.set_value(true);
+    }
+#endif
+
 private:
     RSRenderThread();
     ~RSRenderThread();
@@ -190,6 +201,12 @@ private:
 #ifdef ROSEN_PREVIEW
     std::atomic_bool isRunning_ = false;
 #endif
+
+#ifdef ROSEN_OHOS_KEELS
+    std::promise<bool> waitInitPromise_;
+    std::shared_future<bool> waitInitFuture_ = waitInitPromise_.get_future();
+#endif
+
 };
 } // namespace Rosen
 } // namespace OHOS
