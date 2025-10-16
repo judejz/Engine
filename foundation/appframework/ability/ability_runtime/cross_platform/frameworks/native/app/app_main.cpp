@@ -15,6 +15,8 @@
 
 #include "app_main.h"
 
+#include <cstddef>
+#include <memory>
 #include <string>
 
 #ifdef ANDROID_PLATFORM
@@ -558,41 +560,118 @@ void AppMain::ParseHspModuleJson(const std::string& moduleName)
 
 namespace OHOS {
 namespace Rosen {
-void CreateOhosWindow(void*);
+void CreateOhosWindow(void* window, uint64_t width, uint64_t height, double density);
 }
 }
 
+class KeelsGlue {
+public:
+    KeelsGlue(napi_env env, napi_value glue): 
+        env_(env),
+        glue_(glue),
+        displayDensity_(0)
+        {}
+    double getDisplayDensity() {
+        if(displayDensity_ != 0) {
+            return displayDensity_;
+        }
+        auto val = getProperty("displayDensity");
+        if(val == nullptr){
+            return defaultValue_; 
+        }
+        napi_valuetype valType;
+        auto ret = napi_typeof(env_, val, &valType);
+        if(ret != napi_ok){
+            OH_LOG_Print(LOG_APP, LOG_ERROR, LOG_DOMAIN, "[keels]", "failed to get displayDensity's value type");
+            return defaultValue_;
+        }
+        if(valType != napi_number) {
+            OH_LOG_Print(LOG_APP, LOG_ERROR, LOG_DOMAIN, "[keels]", "displayDensity should be type of number");
+            return defaultValue_;
+        }
+        double dbVal;
+        ret = napi_get_value_double(env_, val, &dbVal);
+        if(ret != napi_ok){
+            OH_LOG_Print(LOG_APP, LOG_ERROR, LOG_DOMAIN, "[keels]", "failed to get displayDensity's value");
+            return defaultValue_;
+        }
+        displayDensity_ = dbVal;
+        return displayDensity_;
+    }
+private:
+    napi_value getProperty(const char* name){
+        napi_value val;
+        auto ret = napi_get_named_property(env_, glue_, name, &val);
+        if(ret != napi_ok){
+            OH_LOG_Print(LOG_APP, LOG_ERROR, LOG_DOMAIN, "[keels]", "failed to get property from KeelsGlue, name = %{public}s errocde=%{public}d", name, ret);
+            return nullptr;
+        }
+        return val;
+    } 
+private:
+    napi_env env_;
+    napi_value glue_;
+    double displayDensity_;
+    static constexpr double defaultValue_ = 3.25;
+};
+
 static OH_NativeXComponent* nativeXComponent = nullptr;
+static std::shared_ptr<KeelsGlue> keelsGlue = nullptr;
 
 static OH_NativeXComponent* GetNativeXComponent() {
     return nativeXComponent;
 }
 
 static napi_value ohosOnCreate(napi_env env, napi_callback_info info) {
-    OH_LOG_Print(LOG_APP, LOG_ERROR, LOG_DOMAIN, "[cjmp]", "ohosOnCreate");
+    OH_LOG_Print(LOG_APP, LOG_DEBUG, LOG_DOMAIN, "[keels]", "ohosOnCreate");
+    size_t argc = 1;
+    napi_value glue = nullptr;
+    
+    napi_get_cb_info(env, info, &argc, &glue, nullptr, nullptr);
+    if(argc != 1) {
+        OH_LOG_Print(LOG_APP, LOG_ERROR, LOG_DOMAIN, "[keels]", "napi_get_cb_info failed");
+        return 0;
+    }
+    if(glue==nullptr){
+        OH_LOG_Print(LOG_APP, LOG_ERROR, LOG_DOMAIN, "[keels]", "failed to get argument glue");
+        return 0;
+    }
+    napi_valuetype glueType;
+    auto ret = napi_typeof(env, glue, &glueType);
+    if(ret != napi_ok){
+        OH_LOG_Print(LOG_APP, LOG_ERROR, LOG_DOMAIN, "[keels]", "failed to get glue type, error code=%{public}d", ret);
+        return 0;
+    }
+    if(glueType != napi_object) {
+        OH_LOG_Print(LOG_APP, LOG_ERROR, LOG_DOMAIN, "[keels]", "glue type should be object");
+        return 0;
+    }
+    keelsGlue = std::make_shared<KeelsGlue>(env, glue);
+    OH_LOG_Print(LOG_APP, LOG_DEBUG, LOG_DOMAIN, "[keels]", "displayDensity=%{public}f", keelsGlue->getDisplayDensity());
+    
     return 0;
 }
 
 static void ohosOnSurfaceCreated(OH_NativeXComponent *component, void *window) {
     uint64_t width, height;
     OH_NativeXComponent_GetXComponentSize(component, window, &width, &height);
-    OH_LOG_Print(LOG_APP, LOG_ERROR, LOG_DOMAIN, "[cjmp]", "ohosOnSurfaceCreated, width=%{public}ld, height=%{public}ld, windows=%{public}ld",
+    OH_LOG_Print(LOG_APP, LOG_DEBUG, LOG_DOMAIN, "[keels]", "ohosOnSurfaceCreated, width=%{public}ld, height=%{public}ld, windows=%{public}ld",
                  width, height, reinterpret_cast<int64_t>(window));
-    OHOS::Rosen::CreateOhosWindow(window);
+    OHOS::Rosen::CreateOhosWindow(window, width, height, keelsGlue->getDisplayDensity());
     OHOS::Rosen::StartRSRenderThread();
     OHOS::Ace::NG::OhosCreateFrameNodeTree();
 }
 
 static void ohosOnSurfaceChanged(OH_NativeXComponent *component, void *window) {
-    OH_LOG_Print(LOG_APP, LOG_ERROR, LOG_DOMAIN, "[cjmp]", "ohosOnSurfaceChanged");
+    OH_LOG_Print(LOG_APP, LOG_DEBUG, LOG_DOMAIN, "[keels]", "ohosOnSurfaceChanged");
 }
 
 static void ohosOnSurfaceDestroyed(OH_NativeXComponent *component, void *window) {
-    OH_LOG_Print(LOG_APP, LOG_ERROR, LOG_DOMAIN, "[cjmp]", "ohosOnSurfaceDestroyed");
+    OH_LOG_Print(LOG_APP, LOG_DEBUG, LOG_DOMAIN, "[keels]", "ohosOnSurfaceDestroyed");
 }
 
 static void ohosDispatchTouchEvent(OH_NativeXComponent *component, void *window) {
-    OH_LOG_Print(LOG_APP, LOG_ERROR, LOG_DOMAIN, "[cjmp]", "ohosDispatchTouchEvent");
+    OH_LOG_Print(LOG_APP, LOG_DEBUG, LOG_DOMAIN, "[keels]", "ohosDispatchTouchEvent");
 }
 
 OH_NativeXComponent_Callback ohos_cb;
@@ -622,7 +701,7 @@ static napi_value Init(napi_env env, napi_value exports) {
     ohos_cb.DispatchTouchEvent = ohosDispatchTouchEvent;
 
     auto ret = OH_NativeXComponent_RegisterCallback(xComponent, &ohos_cb);
-    OH_LOG_Print(LOG_APP, LOG_ERROR, LOG_DOMAIN, "[cjmp]", "OH_NativeXComponent_RegisterCallback error code = %{public}d", ret);
+    OH_LOG_Print(LOG_APP, LOG_DEBUG, LOG_DOMAIN, "[keels]", "OH_NativeXComponent_RegisterCallback error code = %{public}d", ret);
 
     return exports;
 }
