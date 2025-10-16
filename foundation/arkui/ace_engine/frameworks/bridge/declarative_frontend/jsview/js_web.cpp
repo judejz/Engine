@@ -3117,7 +3117,7 @@ void JSWeb::JsEnabled(bool isJsEnabled)
 
 void JSWeb::ContentAccessEnabled(bool isContentAccessEnabled)
 {
-#if !defined(NG_BUILD) && !defined(ANDROID_PLATFORM) && !defined(IOS_PLATFORM)
+#if !defined(NG_BUILD) && !defined(ANDROID_PLATFORM) && !defined(IOS_PLATFORM) && !defined(OHOS_KEELS_PLATFORM)
     auto stack = ViewStackProcessor::GetInstance();
     auto webComponent = AceType::DynamicCast<WebComponent>(stack->GetMainComponent());
     if (!webComponent) {
@@ -3188,7 +3188,7 @@ void JSWeb::GeolocationAccessEnabled(bool isGeolocationAccessEnabled)
 
 void JSWeb::JavaScriptProxy(const JSCallbackInfo& args)
 {
-#if !defined(ANDROID_PLATFORM) && !defined(IOS_PLATFORM)
+#if !defined(ANDROID_PLATFORM) && !defined(IOS_PLATFORM) && !defined(OHOS_KEELS_PLATFORM)
     if (args.Length() < 1 || !args[0]->IsObject()) {
         return;
     }

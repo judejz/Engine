@@ -16,7 +16,9 @@
 #include "core/components_ng/base/frame_node.h"
 
 #include <cstdint>
+#include <string>
 #include "base/geometry/ng/rect_t.h"
+#include "core/components_ng/property/layout_constraint.h"
 #include "core/pipeline/base/element_register.h"
 
 #if !defined(PREVIEW) && !defined(ACE_UNITTEST) && defined(OHOS_PLATFORM)
@@ -70,6 +72,14 @@
 #include "core/gestures/gesture_info.h"
 #include "core/pipeline_ng/pipeline_context.h"
 #include "core/pipeline_ng/ui_task_scheduler.h"
+#include "transaction/rs_transaction_proxy.h"
+#include "core/components_ng/pattern/text/text_layout_property.h"
+#include "core/components_ng/pattern/text/text_pattern.h"
+#include "foundation/arkui/ace_engine/frameworks/core/components_ng/pattern/text/text_model_ng.h"
+
+namespace OHOS::Ace {
+    void OhosSetLocal();
+}
 
 namespace {
 constexpr double VISIBLE_RATIO_MIN = 0.0;
@@ -104,6 +114,7 @@ constexpr float HIGHT_RATIO_LIMIT = 0.8;
 // Min area for OPINC
 constexpr int32_t MIN_OPINC_AREA = 10000;
 } // namespace
+
 namespace OHOS::Ace::NG {
 
 const std::set<std::string> FrameNode::layoutTags_ = { "Flex", "Stack", "Row", "Column", "WindowScene", "root",
@@ -457,6 +468,49 @@ private:
     bool delayReset_ = false;
     bool needResetChild_ = false;
 }; // namespace OHOS::Ace::NG
+
+RefPtr<FrameNode> ohosRoot;
+
+void OhosCreateFrameNodeTree() {
+    OHOS::Ace::OhosSetLocal();
+    auto tp = AceType::MakeRefPtr<TextPattern>();
+    auto ohosRoot = ElementRegister::GetInstance()->GetUINodeById(0);
+    auto ohosStage = ElementRegister::GetInstance()->GetUINodeById(1);
+
+    auto text = FrameNode::CreateFrameNode("Text", 2, tp, false);
+    auto textLayout = text->GetLayoutPropertyPtr<TextLayoutProperty>();
+    textLayout->UpdateContent("Hello world 1735");
+    TextModelNG::SetFontSize(text.GetRawPtr(), Dimension(100.0));
+    auto textPattern = text->GetPattern<TextPattern>();
+    textPattern->SetTextController(AceType::MakeRefPtr<TextController>());
+    textPattern->GetTextController()->SetPattern(WeakPtr(textPattern));
+    textPattern->ClearSelectionMenu();
+    
+    auto pipeline = PipelineContext::GetCurrentContext();
+    auto draggable = pipeline->GetDraggable<TextTheme>();
+    text->SetDraggable(draggable);
+    auto gestureHub = text->GetOrCreateGestureEventHub();
+    gestureHub->SetTextDraggable(true);
+
+    text->SetActive(true, true);
+    ohosStage->AddChild(text);
+
+    LayoutConstraintF textConstraint;
+    textConstraint.maxSize.SetWidth(1260);
+    textConstraint.maxSize.SetHeight(2506);
+    textConstraint.percentReference.SetWidth(1260);
+    textConstraint.percentReference.SetHeight(2506);
+    textConstraint.parentIdealSize.SetWidth(1260);
+    textConstraint.parentIdealSize.SetHeight(2506);
+    text->Measure(textConstraint);
+    text->Layout();
+    text->MarkNeedRender(true);
+
+    text->RebuildRenderContextTree();
+    ohosStage->RebuildRenderContextTree();
+    ohosRoot->RebuildRenderContextTree();
+    pipeline->FlushVsync(0,0);
+}
 
 FrameNode::FrameNode(
     const std::string& tag, int32_t nodeId, const RefPtr<Pattern>& pattern, bool isRoot, bool isLayoutNode)
@@ -3448,6 +3502,7 @@ void FrameNode::UpdatePercentSensitive()
             parent->layoutAlgorithm_->SetPercentWidth(true);
         }
     }
+
     if (res.second) {
         auto parent = GetAncestorNodeOfFrame();
         if (parent && parent->layoutAlgorithm_) {
@@ -3502,19 +3557,18 @@ void FrameNode::Measure(const std::optional<LayoutConstraintF>& parentConstraint
     } else {
         CreateRootConstraint();
     }
-
     layoutProperty_->UpdateContentConstraint();
     geometryNode_->UpdateMargin(layoutProperty_->CreateMargin());
     geometryNode_->UpdatePaddingWithBorder(layoutProperty_->CreatePaddingAndBorder());
 
     isConstraintNotChanged_ = layoutProperty_->ConstraintEqual(preConstraint, contentConstraint);
-
     isLayoutDirtyMarked_ = false;
-
     if (isConstraintNotChanged_) {
         if (!CheckNeedForceMeasureAndLayout()) {
             ACE_SCOPED_TRACE("SkipMeasure [%s][self:%d]", GetTag().c_str(), GetId());
+
             layoutAlgorithm_->SetSkipMeasure();
+
             ACE_LAYOUT_TRACE_END()
             return;
         }

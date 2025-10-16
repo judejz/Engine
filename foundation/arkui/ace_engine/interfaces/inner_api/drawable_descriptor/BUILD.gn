@@ -84,6 +84,9 @@ ohos_source_set("native_drawabledescriptor_static") {
   if (use_clang_ios) {
     defines = image_decode_ios_defines
   }
+  if (use_clang_ohos_keels) {
+    defines = image_decode_ohos_keels_defines
+  }
   if (ace_enable_gpu) {
     defines += [ "ACE_ENABLE_GPU" ]
   }

@@ -318,10 +318,12 @@ void RSRenderThread::RenderLoop()
         return;
     }
     receiver_->Init();
+#ifndef ROSEN_OHOS_KEELS
     if (hasSkipVsync_) {
         hasSkipVsync_ = false;
         RSRenderThread::Instance().RequestNextVSync();
     }
+#endif
 #ifdef ROSEN_PREVIEW
     static auto onSizeChange = [&](int width, int height) {
         if (isRunning_) {
@@ -359,9 +361,13 @@ void RSRenderThread::OnVsync(uint64_t timestamp, int64_t frameCount)
     mValue = (mValue + 1) % 2; // 1 and 2 is Calculated parameters
     RS_TRACE_INT("Vsync-client", mValue);
     timestamp_ = timestamp;
+#ifdef ROSEN_OHOS_KEELS
+    mainFunc_(); // start render-loop now
+#else
     if (activeWindowCnt_.load() > 0) {
         mainFunc_(); // start render-loop now
     }
+#endif
 #ifdef ROSEN_PREVIEW
     isRunning_ = false;
 #endif

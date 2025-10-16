@@ -60,7 +60,7 @@ if (use_clang_ios) {
   }
 } else {
   ohos_shared_library("image_utils") {
-    if (!use_clang_android) {
+    if (!use_clang_android && !use_clang_ohos_keels) {
       branch_protector_ret = "pac_ret"
       sanitize = {
         cfi = true
@@ -114,8 +114,12 @@ if (use_clang_ios) {
         "//third_party/bounds_checking_function:libsec_static",
       ]
       deps += [ "//third_party/ffmpeg:libohosffmpeg" ]
-    } else if (use_clang_android) {
-      defines = image_decode_android_defines
+    } else if (use_clang_android || use_clang_ohos_keels) {
+      if (use_clang_android) {
+        defines = image_decode_android_defines
+      } else {
+        defines = image_decode_ohos_keels_defines
+      }
       include_dirs += [ "//third_party/ffmpeg" ]
       sources -= [ "//foundation/multimedia/image_framework/frameworks/innerkitsimpl/utils/src/image_trace.cpp" ]
       include_dirs += [ "$image_subsystem/mock/native/include/log" ]
@@ -237,8 +241,12 @@ ohos_static_library("image_utils_static") {
       "src/image_fwk_ext_manager.cpp",
     ]
     deps += [ "//third_party/ffmpeg:libohosffmpeg_static" ]
-  } else if (use_clang_android) {
-    defines = image_decode_android_defines
+  } else if (use_clang_android || use_clang_ohos_keels) {
+    if (use_clang_android) {
+      defines = image_decode_android_defines
+    } else {
+      defines = image_decode_ohos_keels_defines
+    }
     include_dirs += [
       "$image_subsystem/mock/native/include/log",
       "//third_party/bounds_checking_function/include",

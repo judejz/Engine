@@ -70,7 +70,7 @@ if (use_clang_ios) {
   }
 } else {
   ohos_shared_library("pluginmanager") {
-    if (!use_clang_android) {
+    if (!use_clang_android && !use_clang_ohos_keels) {
       branch_protector_ret = "pac_ret"
       sanitize = {
         cfi = true
@@ -129,7 +129,7 @@ if (use_clang_ios) {
         "//foundation/multimedia/image_framework/mock/native:log_mock_static",
         "//third_party/bounds_checking_function:libsec_static",
       ]
-    } else if (use_clang_android) {
+    } else if (use_clang_android || use_clang_ohos_keels) {
       include_dirs += [ "//utils/c_utils/base/include" ]
       cflags -= [ "-DIMAGE_COLORSPACE_FLAG" ]
 
@@ -206,7 +206,7 @@ ohos_static_library("pluginmanager_static") {
     defines = image_decode_ios_defines
     include_dirs += [ "$image_subsystem/mock/native/include/log" ]
     deps = [ "$image_subsystem/mock/native:log_mock_static" ]
-  } else if (use_clang_android) {
+  } else if (use_clang_android || use_clang_ohos_keels) {
     include_dirs += [
       "//utils/c_utils/base/include",
       "$image_subsystem/mock/native/include/log",

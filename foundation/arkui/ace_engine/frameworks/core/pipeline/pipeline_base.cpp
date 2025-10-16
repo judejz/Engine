@@ -52,8 +52,9 @@ PipelineBase::PipelineBase(std::shared_ptr<Window> window, RefPtr<TaskExecutor> 
     : window_(window), taskExecutor_(std::move(taskExecutor)), assetManager_(std::move(assetManager)),
       weakFrontend_(frontend), instanceId_(instanceId)
 {
-    CHECK_NULL_VOID(frontend);
-    frontendType_ = frontend->GetType();
+    if (frontend != nullptr) {
+        frontendType_ = frontend->GetType();
+    }
     eventManager_ = AceType::MakeRefPtr<EventManager>();
     windowManager_ = AceType::MakeRefPtr<WindowManager>();
     eventManager_->SetInstanceId(instanceId);
@@ -77,8 +78,9 @@ PipelineBase::PipelineBase(std::shared_ptr<Window> window, RefPtr<TaskExecutor> 
     : window_(window), taskExecutor_(std::move(taskExecutor)), assetManager_(std::move(assetManager)),
       weakFrontend_(frontend), instanceId_(instanceId), platformResRegister_(std::move(platformResRegister))
 {
-    CHECK_NULL_VOID(frontend);
-    frontendType_ = frontend->GetType();
+    if (frontend != nullptr) {
+        frontendType_ = frontend->GetType();
+    }
     eventManager_ = AceType::MakeRefPtr<EventManager>();
     windowManager_ = AceType::MakeRefPtr<WindowManager>();
     eventManager_->SetInstanceId(instanceId);
@@ -233,11 +235,15 @@ void PipelineBase::SetRootSize(double density, float width, float height)
         context->SetRootRect(width, height);
     };
 
+#ifdef OHOS_KEELS_PLATFORM
+    task();
+#else
     if (taskExecutor_->WillRunOnCurrentThread(TaskExecutor::TaskType::UI)) {
         task();
     } else {
         taskExecutor_->PostTask(task, TaskExecutor::TaskType::UI, "ArkUISetRootSize");
     }
+#endif
 }
 
 void PipelineBase::SetFontScale(float fontScale)
