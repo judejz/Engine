@@ -324,12 +324,12 @@ void AceContainerSG::InitializeCallback()
                 subwindow->ResizeWindow();
             }
         };
-        // if (Container::Current()->GetSettings().usePlatformAsUIThread) {
+        if (Container::Current()->GetSettings().usePlatformAsUIThread) {
             task();
-        // } else {
-        //     context->GetTaskExecutor()->PostTask(
-        //         task, TaskExecutor::TaskType::UI, "KeelsAceContainerSGViewChangeCallback");
-        // }
+        } else {
+            context->GetTaskExecutor()->PostTask(
+                task, TaskExecutor::TaskType::UI, "KeelsAceContainerSGViewChangeCallback");
+        }
     };
     aceView_->RegisterViewChangeCallback(viewChangeCallback);
 
@@ -754,6 +754,9 @@ void AceContainerSG::InitThemeManager()
         taskExecutor_->PostTask(
             initThemeManagerTask, TaskExecutor::TaskType::UI, "KeelsAceContainerSGInitThemeManager");
     }
+#ifdef OHOS_KEELS_PLATFORM
+    GetSettings().usePlatformAsUIThread = true;
+#endif
 }
 
 void AceContainerSG::SetupRootElement()
@@ -769,12 +772,12 @@ void AceContainerSG::SetupRootElement()
         }
     };
 
-    // if (GetSettings().usePlatformAsUIThread) {
+    if (GetSettings().usePlatformAsUIThread) {
         setupRootElementTask();
-    // } else {
-    //     taskExecutor_->PostTask(
-    //         setupRootElementTask, TaskExecutor::TaskType::UI, "KeelsAceContainerSGSetupRootElement");
-    // }
+    } else {
+        taskExecutor_->PostTask(
+            setupRootElementTask, TaskExecutor::TaskType::UI, "KeelsAceContainerSGSetupRootElement");
+    }
 }
 
 void AceContainerSG::SetInstanceName(const std::string& name)
