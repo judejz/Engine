@@ -557,6 +557,7 @@ void AppMain::ParseHspModuleJson(const std::string& moduleName)
 #include <napi/native_api.h>
 #include <hilog/log.h>
 #include <ace/xcomponent/native_interface_xcomponent.h>
+#include "foundation/arkui/ace_engine/frameworks/base/utils/system_properties.h"
 
 namespace OHOS {
 namespace Rosen {
@@ -647,7 +648,8 @@ static napi_value ohosOnCreate(napi_env env, napi_callback_info info) {
         return 0;
     }
     keelsGlue = std::make_shared<KeelsGlue>(env, glue);
-    OH_LOG_Print(LOG_APP, LOG_DEBUG, LOG_DOMAIN, "[keels]", "displayDensity=%{public}f", keelsGlue->GetDisplayDensity());
+    OHOS::Ace::SystemProperties::SetResolution(keelsGlue->GetDisplayDensity());
+    OH_LOG_Print(LOG_APP, LOG_DEBUG, LOG_DOMAIN, "[keels]", "displayDensity=%{public}f", OHOS::Ace::SystemProperties::GetResolution());
     
     return 0;
 }
@@ -657,7 +659,7 @@ static void ohosOnSurfaceCreated(OH_NativeXComponent *component, void *window) {
     OH_NativeXComponent_GetXComponentSize(component, window, &width, &height);
     OH_LOG_Print(LOG_APP, LOG_DEBUG, LOG_DOMAIN, "[keels]", "ohosOnSurfaceCreated, width=%{public}ld, height=%{public}ld, windows=%{public}ld",
                  width, height, reinterpret_cast<int64_t>(window));
-    OHOS::Rosen::CreateOhosWindow(window, width, height, keelsGlue->GetDisplayDensity());
+    OHOS::Rosen::CreateOhosWindow(window, width, height, OHOS::Ace::SystemProperties::GetResolution());
     OHOS::Rosen::StartRSRenderThread();
     OHOS::Ace::NG::OhosCreateFrameNodeTree();
 }
