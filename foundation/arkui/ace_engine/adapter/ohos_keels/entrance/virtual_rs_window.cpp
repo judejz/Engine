@@ -31,6 +31,8 @@
 #include "base/utils/utils.h"
 #include "core/event/touch_event.h"
 
+void OhosLogPrint(const std::string& msg);
+
 using namespace OHOS::Ace::Platform;
 
 namespace OHOS::Rosen {
@@ -354,13 +356,19 @@ std::shared_ptr<Window> Window::CreateSubWindow(
 
 WMError Window::Destroy()
 {
+    OhosLogPrint("Window::Destroy -1");
     LOGI("Window::Destroy: %s", this->GetWindowName().c_str());
     if (uiContent_ != nullptr) {
+        OhosLogPrint("Window::Destroy -1.1");
         uiContent_->Destroy();
         uiContent_ = nullptr;
     }
 
+    OhosLogPrint("Window::Destroy -2");
+
     NotifyBeforeDestroy(GetWindowName());
+
+    OhosLogPrint("Window::Destroy -3");
 
     // Remove subWindows of current window from subWindowMap_
     if (subWindowMap_.count(GetWindowId()) > 0) {
@@ -381,6 +389,8 @@ WMError Window::Destroy()
         subWindowMap_.erase(GetWindowId());
     }
 
+    OhosLogPrint("Window::Destroy -4");
+
     // Rmove current window from subWindowMap_ of parent window
     if (subWindowMap_.count(GetParentId()) > 0) {
         auto& subWindows = subWindowMap_.at(GetParentId());
@@ -395,14 +405,21 @@ WMError Window::Destroy()
         }
     }
 
+    OhosLogPrint("Window::Destroy -5");
+
     // Remove current window from windowMap_
     if (windowMap_.count(GetWindowName()) > 0) {
         DeleteFromWindowMap(this);
     }
 
+    OhosLogPrint("Window::Destroy -6");
+
     NotifyAfterBackground();
     ReleaseWindowView();
     ClearListenersById(GetWindowId());
+
+    OhosLogPrint("Window::Destroy -7");
+
     return WMError::WM_OK;
 }
 

@@ -56,6 +56,9 @@
 #include "frameworks/bridge/declarative_frontend/declarative_frontend.h"
 #endif
 
+
+void OhosLogPrint(const std::string& msg);
+
 namespace OHOS::Ace::Platform {
 namespace {
 const std::string ORI_MODE_KEY { "orientation" };
@@ -123,23 +126,27 @@ void AceContainerSG::Initialize() {}
 
 void AceContainerSG::Destroy()
 {
+    OhosLogPrint("AceContainerSG::Destroy -1");
     LOGI("AceContainerSG::Destroy start");
     ContainerScope scope(instanceId_);
+    OhosLogPrint("AceContainerSG::Destroy -2");
     if (pipelineContext_ && taskExecutor_) {
+        OhosLogPrint("AceContainerSG::Destroy -3");
         // 1. Destroy Pipeline on UI thread.
-        RefPtr<PipelineBase> context;
-        {
-            std::lock_guard<std::mutex> lock(pipelineMutex_);
-            context.Swap(pipelineContext_);
-            LOGI("AceContainerSG::Destroy pipelineContext_ start");
-        }
-        auto uiTask = [context]() { context->Destroy(); };
-        if (GetSettings().usePlatformAsUIThread) {
-            uiTask();
-            LOGI("AceContainerSG::Destroy pipelineContext_ end");
-        } else {
-            taskExecutor_->PostTask(uiTask, TaskExecutor::TaskType::UI, "KeelsAceContainerSGDestroyPipeline");
-        }
+        // RefPtr<PipelineBase> context;
+        // {
+        //     std::lock_guard<std::mutex> lock(pipelineMutex_);
+        //     context.Swap(pipelineContext_);
+        //     LOGI("AceContainerSG::Destroy pipelineContext_ start");
+        // }
+        // auto uiTask = [context]() { context->Destroy(); };
+        // if (GetSettings().usePlatformAsUIThread) {
+        //     uiTask();
+        //     LOGI("AceContainerSG::Destroy pipelineContext_ end");
+        // } else {
+        //     taskExecutor_->PostTask(uiTask, TaskExecutor::TaskType::UI, "KeelsAceContainerSGDestroyPipeline");
+        // }
+        OhosLogPrint("AceContainerSG::Destroy -4");
 
         if (isSubContainer_) {
             // SubAceContainerSG just return.
@@ -148,29 +155,39 @@ void AceContainerSG::Destroy()
         }
 
         // 2. Destroy Frontend on JS thread.
-        RefPtr<Frontend> frontend;
-        {
-            std::lock_guard<std::mutex> lock(frontendMutex_);
-            frontend.Swap(frontend_);
-        }
-        auto jsTask = [frontend]() {
-            auto lock = frontend->GetLock();
-            LOGI("AceContainerSG::Destroy frontend start");
-            frontend->Destroy();
-        };
-        frontend->UpdateState(Frontend::State::ON_DESTROY);
+        // RefPtr<Frontend> frontend;
+        // {
+        //     std::lock_guard<std::mutex> lock(frontendMutex_);
+        //     frontend.Swap(frontend_);
+        // }
+        // auto jsTask = [frontend]() {
+        //     auto lock = frontend->GetLock();
+        //     LOGI("AceContainerSG::Destroy frontend start");
+        //     frontend->Destroy();
+        // };
+        //OhosLogPrint("AceContainerSG::Destroy -5, frontend=" + std::to_string(frontend!=nullptr));
+        //frontend->UpdateState(Frontend::State::ON_DESTROY);
+        OhosLogPrint("AceContainerSG::Destroy -5.1");
         if (GetSettings().usePlatformAsUIThread && GetSettings().useUIAsJSThread) {
-            jsTask();
+            OhosLogPrint("AceContainerSG::Destroy -5.2");
+            //jsTask();
             LOGI("AceContainerSG::Destroy frontend end");
         } else {
-            taskExecutor_->PostTask(jsTask, TaskExecutor::TaskType::JS, "KeelsAceContainerSGDestroyFrontend");
+            OhosLogPrint("AceContainerSG::Destroy -5.3");
+            //taskExecutor_->PostTask(jsTask, TaskExecutor::TaskType::JS, "KeelsAceContainerSGDestroyFrontend");
         }
+        OhosLogPrint("AceContainerSG::Destroy -6");
     }
     // Clear the data of this container
+    OhosLogPrint("AceContainerSG::Destroy -6.0 messageBridge_=" + std::to_string(messageBridge_!=nullptr));
     messageBridge_.Reset();
+    OhosLogPrint("AceContainerSG::Destroy -6.1 resRegister_=" + std::to_string(resRegister_!=nullptr));
     resRegister_.Reset();
+    OhosLogPrint("AceContainerSG::Destroy -6.2 assetManager_=" + std::to_string(assetManager_!=nullptr));
     assetManager_.Reset();
+    OhosLogPrint("AceContainerSG::Destroy -6.3 pipelineContext_=" + std::to_string(pipelineContext_!=nullptr));
     pipelineContext_.Reset();
+    OhosLogPrint("AceContainerSG::Destroy -7");
     LOGI("AceContainerSG::Destroy end");
 }
 
@@ -1002,16 +1019,23 @@ void AceContainerSG::DestroyView()
 
 void AceContainerSG::DestroyContainer(int32_t instanceId, const std::function<void()>& destroyCallback)
 {
+    OhosLogPrint("AceContainerSG::DestroyContainer id=" + std::to_string(instanceId) + ", callback="+std::to_string((int)(destroyCallback!=nullptr)));
     auto container = AceEngine::Get().GetContainer(instanceId);
+    OhosLogPrint("AceContainerSG::DestroyContainer -1");
     CHECK_NULL_VOID(container);
+    OhosLogPrint("AceContainerSG::DestroyContainer -2");
     container->Destroy();
+    OhosLogPrint("AceContainerSG::DestroyContainer -3");
     // unregister watchdog before stop thread to avoid UI_BLOCK report
     AceEngine::Get().UnRegisterFromWatchDog(instanceId);
+    OhosLogPrint("AceContainerSG::DestroyContainer -4");
     auto taskExecutor = container->GetTaskExecutor();
+    OhosLogPrint("AceContainerSG::DestroyContainer -5");
     if (taskExecutor) {
         taskExecutor->PostSyncTask(
             [] { LOGI("Wait UI thread..."); }, TaskExecutor::TaskType::UI, "KeelsAceContainerSGDestroyContainerWaitUI");
     }
+    OhosLogPrint("AceContainerSG::DestroyContainer -6");
     taskExecutor->PostSyncTask(
         [] { LOGI("Wait JS thread..."); }, TaskExecutor::TaskType::JS, "KeelsAceContainerSGDestroyContainerWaitJS");
     container->DestroyView(); // Stop all threads(ui,gpu,io) for current ability.
@@ -1022,12 +1046,14 @@ void AceContainerSG::DestroyContainer(int32_t instanceId, const std::function<vo
             destroyCallback();
         }
     };
+    OhosLogPrint("AceContainerSG::DestroyContainer -7");
     if (container->GetSettings().usePlatformAsUIThread) {
         removeContainerTask();
     } else {
         taskExecutor->PostTask(
             removeContainerTask, TaskExecutor::TaskType::PLATFORM, "KeelsAceContainerSGDestroyContainer");
     }
+    OhosLogPrint("AceContainerSG::DestroyContainer -8");
 }
 
 RefPtr<AceContainerSG> AceContainerSG::GetContainer(int32_t instanceId)
