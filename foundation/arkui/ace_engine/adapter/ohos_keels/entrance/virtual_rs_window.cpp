@@ -194,7 +194,7 @@ void CreateOhosWindow(void* window, uint64_t width, uint64_t height)
 }
 
 void DestroyOhosWindow(){
-    
+    ohosWindow->Destroy();
 }
 
 Window::Window(std::shared_ptr<AbilityRuntime::Platform::Context> context, uint32_t windowId)
