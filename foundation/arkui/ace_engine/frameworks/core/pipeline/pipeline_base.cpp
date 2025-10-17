@@ -890,6 +890,9 @@ void PipelineBase::RemoveJsFormVsyncCallback(int32_t subWindowId)
 
 bool PipelineBase::MaybeRelease()
 {
+#ifdef OHOS_KEELS_PLATFORM
+    return true;
+#else
     CHECK_NULL_RETURN(taskExecutor_, true);
     if (taskExecutor_->WillRunOnCurrentThread(TaskExecutor::TaskType::UI)) {
         LOGI("Destroy Pipeline on UI thread.");
@@ -899,6 +902,7 @@ bool PipelineBase::MaybeRelease()
         LOGI("Post Destroy Pipeline Task to UI thread.");
         return !taskExecutor_->PostTask([this] { delete this; }, TaskExecutor::TaskType::UI, "ArkUIDestroyPipeline");
     }
+#endif
 }
 
 void PipelineBase::Destroy()

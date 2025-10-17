@@ -471,6 +471,10 @@ private:
 
 RefPtr<FrameNode> ohosRoot;
 
+void OhosResetNodeId() {
+    ElementRegister::GetInstance()->ResetUniqueId();
+}
+
 void OhosCreateFrameNodeTree() {
     Keels::Ace::OhosSetLocal();
     auto tp = AceType::MakeRefPtr<TextPattern>();

@@ -148,6 +148,9 @@ void AceContainerSG::Destroy()
         }
 
         // 2. Destroy Frontend on JS thread.
+#ifdef OHOS_KEELS_PLATFORM
+
+#else
         RefPtr<Frontend> frontend;
         {
             std::lock_guard<std::mutex> lock(frontendMutex_);
@@ -165,6 +168,7 @@ void AceContainerSG::Destroy()
         } else {
             taskExecutor_->PostTask(jsTask, TaskExecutor::TaskType::JS, "KeelsAceContainerSGDestroyFrontend");
         }
+#endif
     }
     // Clear the data of this container
     messageBridge_.Reset();
@@ -1008,12 +1012,16 @@ void AceContainerSG::DestroyContainer(int32_t instanceId, const std::function<vo
     // unregister watchdog before stop thread to avoid UI_BLOCK report
     AceEngine::Get().UnRegisterFromWatchDog(instanceId);
     auto taskExecutor = container->GetTaskExecutor();
+#ifdef OHOS_KEELS_PLATFORM
+
+#else
     if (taskExecutor) {
         taskExecutor->PostSyncTask(
             [] { LOGI("Wait UI thread..."); }, TaskExecutor::TaskType::UI, "KeelsAceContainerSGDestroyContainerWaitUI");
     }
     taskExecutor->PostSyncTask(
         [] { LOGI("Wait JS thread..."); }, TaskExecutor::TaskType::JS, "KeelsAceContainerSGDestroyContainerWaitJS");
+#endif
     container->DestroyView(); // Stop all threads(ui,gpu,io) for current ability.
     auto removeContainerTask = [instanceId, destroyCallback] {
         LOGI("Remove on Platform thread...");
@@ -1075,6 +1083,9 @@ void AceContainerSG::SetResPaths(
 
 bool AceContainerSG::MaybeRelease()
 {
+#ifdef OHOS_KEELS_PLATFORM
+    return true;
+#else    
     CHECK_NULL_RETURN(taskExecutor_, true);
     if (taskExecutor_->WillRunOnCurrentThread(TaskExecutor::TaskType::PLATFORM)) {
         LOGI("Destroy AceContainer on PLATFORM thread.");
@@ -1084,6 +1095,7 @@ bool AceContainerSG::MaybeRelease()
         return !taskExecutor_->PostTask(
             [this] { delete this; }, TaskExecutor::TaskType::PLATFORM, "KeelsAceContainerSGMaybeRelease");
     }
+#endif
 }
 
 void AceContainerSG::SetUIWindow(int32_t instanceId, sptr<Keels::Rosen::Window> uiWindow)
