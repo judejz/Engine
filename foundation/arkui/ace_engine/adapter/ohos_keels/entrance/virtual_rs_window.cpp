@@ -193,6 +193,10 @@ void CreateOhosWindow(void* window, uint64_t width, uint64_t height)
     ohosWindow->NotifySurfaceChanged(width, height, Keels::Ace::SystemProperties::GetResolution());
 }
 
+void DestroyOhosWindow(){
+    ohosWindow->Destroy();
+}
+
 Window::Window(std::shared_ptr<AbilityRuntime::Platform::Context> context, uint32_t windowId)
     : context_(context), windowId_(windowId), brightness_(0.0f)
 {}
