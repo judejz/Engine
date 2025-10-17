@@ -565,6 +565,7 @@ namespace Rosen {
 void CreateOhosWindow(void* window, uint64_t width, uint64_t height);
 void DestroyOhosWindow();
 }
+}
 
 class KeelsGlue {
 public:
@@ -671,7 +672,7 @@ static void ohosOnSurfaceChanged(OH_NativeXComponent *component, void *window) {
 static void ohosOnSurfaceDestroyed(OH_NativeXComponent *component, void *window) {
     OH_LOG_Print(LOG_APP, LOG_DEBUG, LOG_DOMAIN, "[keels]", "ohosOnSurfaceDestroyed");
     OHOS::Rosen::StopRSRenderThread();
-    DestroyOhosWindow();
+    OHOS::Rosen::DestroyOhosWindow();
 }
 
 static void ohosDispatchTouchEvent(OH_NativeXComponent *component, void *window) {
