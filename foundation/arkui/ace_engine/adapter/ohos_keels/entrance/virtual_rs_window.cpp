@@ -185,12 +185,12 @@ bool g_IsNavigationIndicatorShow = false;
 
 std::shared_ptr<Window> ohosWindow;
 
-void CreateOhosWindow(void* window)
+void CreateOhosWindow(void* window, uint64_t width, uint64_t height)
 {
     ohosWindow = Window::Create("dev.cjmp.example");
     ohosWindow->SetUIContent("EntryView", false, nullptr, false);
     ohosWindow->CreateSurfaceNode(window);
-    ohosWindow->NotifySurfaceChanged(1260, 2506, 3.25);
+    ohosWindow->NotifySurfaceChanged(width, height, OHOS::Ace::SystemProperties::GetResolution());
 }
 
 Window::Window(std::shared_ptr<AbilityRuntime::Platform::Context> context, uint32_t windowId)
