@@ -48,6 +48,8 @@
 #include <cassert>
 #include <string>
 
+void OhosLogPrint(const std::string &);
+
 
 namespace OHOS::Ace::Platform {
 namespace {
@@ -500,10 +502,15 @@ void UIContentImpl::UnFocus()
 void UIContentImpl::Destroy()
 {
     LOGI("UIContentImpl: window destroy");
+    OhosLogPrint("UIContentImpl::Destroy instanceId=" + std::to_string(instanceId_));
     auto container = AceEngine::Get().GetContainer(instanceId_);
+    OhosLogPrint("UIContentImpl::Destroy -2");
     CHECK_NULL_VOID(container);
+    OhosLogPrint("UIContentImpl::Destroy -3");
     Platform::AceContainerSG::DestroyContainer(instanceId_);
+    OhosLogPrint("UIContentImpl::Destroy -4");
     ContainerScope::RemoveAndCheck(instanceId_);
+    OhosLogPrint("UIContentImpl::Destroy -5");
 }
 
 void UIContentImpl::OnNewWant(const OHOS::AAFwk::Want& want)
