@@ -80,10 +80,11 @@ private:
     static constexpr double defaultValue_ = 3.25;
 };
 
-static OH_NativeXComponent* nativeXComponent = nullptr;
+static OH_NativeXComponent* g_nativeXComponent = nullptr;
+bool g_isSelfRenderingReady = false;
 
 static OH_NativeXComponent* GetNativeXComponent() {
-    return nativeXComponent;
+    return g_nativeXComponent;
 }
 
 static napi_value ohosOnCreate(napi_env env, napi_callback_info info) {
@@ -127,6 +128,7 @@ static void ohosOnSurfaceCreated(OH_NativeXComponent *component, void *window) {
     Keels::AbilityRuntime::Platform::AppMain::GetInstance()->DispatchOnCreate("keels", "");
     Keels::Rosen::WaitForRSRenderThreadInit();
     Keels::Ace::NG::OhosInitializeRenderPipeline();
+    g_isSelfRenderingReady = true;
 }
 
 static void ohosOnSurfaceCreatedx(OH_NativeXComponent *component, void *window) {
@@ -175,7 +177,7 @@ static napi_value Init(napi_env env, napi_value exports) {
     if (status != napi_ok || xComponent == nullptr) {
         return exports;
     }
-    nativeXComponent = xComponent;
+    g_nativeXComponent = xComponent;
     ohosx_cb.OnSurfaceCreated = ohosOnSurfaceCreatedx;
     ohosx_cb.OnSurfaceChanged = ohosOnSurfaceChanged;
     ohosx_cb.OnSurfaceDestroyed = ohosOnSurfaceDestroyed;
@@ -194,7 +196,7 @@ void KeelsStartRenderPipeline(OH_NativeXComponent* component)
         OH_LOG_Print(LOG_APP, LOG_ERROR, LOG_DOMAIN, "[keels]", "Keels_StartRenderPipeline failed: component is null");
         return;
     }
-    nativeXComponent = component;
+    g_nativeXComponent = component;
     ohos_cb.OnSurfaceCreated = ohosOnSurfaceCreated;
     ohos_cb.OnSurfaceChanged = ohosOnSurfaceChanged;
     ohos_cb.OnSurfaceDestroyed = ohosOnSurfaceDestroyed;
@@ -211,6 +213,11 @@ void KeelsRequestFrame()
 void KeelsMountTNRoot(void* tnRootFrameNode)
 {
     Keels::Ace::NG::OhosMountTNRoot(tnRootFrameNode);
+}
+
+bool KeelsIsSelfRenderingReady()
+{
+    return g_isSelfRenderingReady;
 }
 
 void KeelsSetDisplayDensity(double displayDensity)

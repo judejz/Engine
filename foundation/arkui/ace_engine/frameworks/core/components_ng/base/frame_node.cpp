@@ -539,7 +539,12 @@ void OhosMountTNRoot(void* tnRootFrameNode)
         return;
     }
     auto ohosStage = OHOS::Ace::ElementRegister::GetInstance()->GetUINodeById(1);
-    ohosStage->AddChild(reinterpret_cast<FrameNode*>(tnRootFrameNode));
+    if (ohosStage == nullptr) {
+        // [TODO] log error
+        return;
+    }
+    auto tnRoot = Referenced::Claim(static_cast<UINode*>(reinterpret_cast<FrameNode*>(tnRootFrameNode)));
+    ohosStage->AddChild(tnRoot);
 }
 
 FrameNode::FrameNode(
