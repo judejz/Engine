@@ -125,6 +125,9 @@ public:
     }
 
 #ifdef ROSEN_OHOS_KEELS
+    void ResetWaiting(){
+        waitInitFuture_ = waitInitPromise_.get_future();
+    }
     bool WaitForInit(){
         bool ret = waitInitFuture_.get();
         return ret;
@@ -204,7 +207,7 @@ private:
 
 #ifdef ROSEN_OHOS_KEELS
     std::promise<bool> waitInitPromise_;
-    std::shared_future<bool> waitInitFuture_ = waitInitPromise_.get_future();
+    std::shared_future<bool> waitInitFuture_;
 #endif
 
 };
