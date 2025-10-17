@@ -567,6 +567,10 @@ void DestroyOhosWindow();
 }
 }
 
+void OhosLogPrint(const std::string& msg) {
+    OH_LOG_Print(LOG_APP, LOG_DEBUG, LOG_DOMAIN, "[keels]", msg.c_str());
+}
+
 class KeelsGlue {
 public:
     KeelsGlue(napi_env env, napi_value glue): 
