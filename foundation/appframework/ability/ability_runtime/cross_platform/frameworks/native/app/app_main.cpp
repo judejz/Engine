@@ -571,11 +571,11 @@ public:
         glue_(glue),
         displayDensity_(0)
         {}
-    double getDisplayDensity() {
+    double GetDisplayDensity() {
         if(displayDensity_ != 0) {
             return displayDensity_;
         }
-        auto val = getProperty("displayDensity");
+        auto val = GetProperty("displayDensity");
         if(val == nullptr){
             return defaultValue_; 
         }
@@ -599,7 +599,7 @@ public:
         return displayDensity_;
     }
 private:
-    napi_value getProperty(const char* name){
+    napi_value GetProperty(const char* name){
         napi_value val;
         auto ret = napi_get_named_property(env_, glue_, name, &val);
         if(ret != napi_ok){
@@ -647,7 +647,7 @@ static napi_value ohosOnCreate(napi_env env, napi_callback_info info) {
         return 0;
     }
     keelsGlue = std::make_shared<KeelsGlue>(env, glue);
-    OH_LOG_Print(LOG_APP, LOG_DEBUG, LOG_DOMAIN, "[keels]", "displayDensity=%{public}f", keelsGlue->getDisplayDensity());
+    OH_LOG_Print(LOG_APP, LOG_DEBUG, LOG_DOMAIN, "[keels]", "displayDensity=%{public}f", keelsGlue->GetDisplayDensity());
     
     return 0;
 }
@@ -657,7 +657,7 @@ static void ohosOnSurfaceCreated(OH_NativeXComponent *component, void *window) {
     OH_NativeXComponent_GetXComponentSize(component, window, &width, &height);
     OH_LOG_Print(LOG_APP, LOG_DEBUG, LOG_DOMAIN, "[keels]", "ohosOnSurfaceCreated, width=%{public}ld, height=%{public}ld, windows=%{public}ld",
                  width, height, reinterpret_cast<int64_t>(window));
-    OHOS::Rosen::CreateOhosWindow(window, width, height, keelsGlue->getDisplayDensity());
+    OHOS::Rosen::CreateOhosWindow(window, width, height, keelsGlue->GetDisplayDensity());
     OHOS::Rosen::StartRSRenderThread();
     OHOS::Ace::NG::OhosCreateFrameNodeTree();
 }
