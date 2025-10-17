@@ -18,6 +18,7 @@
 #include <cstddef>
 #include <cstring>
 #include <map>
+#include <mutex>
 #include <type_traits>
 #include <unordered_map>
 #include <utility>
@@ -1019,7 +1020,8 @@ bool Localization::firstInstance_ = true;
 
 void OhosSetLocal()
 {
-    Localization::GetInstance()->SetLocale("zh", "CN", "Hans", "", "");
+    static std::once_flag flag;
+    std::call_once(flag ,[&](){Localization::GetInstance()->SetLocale("zh", "CN", "Hans", "", "");});
 }
 
 std::shared_ptr<Localization> Localization::GetInstance()

@@ -59,6 +59,7 @@ namespace NG {
 void TxtFontCollectionWarmup();
 class FrameNode;
 void OhosCreateFrameNodeTree();
+void OhosResetNodeId();
 }
 
 } // namespace Ace
@@ -69,6 +70,7 @@ void InitExifMetadatFormatterValueFormatConvertConfig();
 } // namespace Media
 namespace Rosen {
 void StartRSRenderThread();
+void StopRSRenderThread();
 
 #ifdef OHOS_KEELS_PLATFORM
 void WaitForRSRenderThreadInit();
@@ -281,7 +283,11 @@ void AppMain::DispatchOnCreate(const std::string& instanceName, const std::strin
         HILOG_ERROR("eventHandler_ is nullptr");
         return;
     }
+#ifdef OHOS_KEELS_PLATFORM
+    Keels::Rosen::StartRSRenderThread();
+#else
     eventHandler_->PostTask([]() { Keels::Rosen::StartRSRenderThread(); });
+#endif
     auto task = [instanceName, params]() { AppMain::GetInstance()->HandleDispatchOnCreate(instanceName, params); };
     eventHandler_->PostTask(task);
 }
@@ -566,6 +572,7 @@ void AppMain::ParseHspModuleJson(const std::string& moduleName)
 namespace Keels {
 namespace Rosen {
 void CreateOhosWindow(void* window, uint64_t width, uint64_t height);
+void DestroyOhosWindow();
 }
 }
 
@@ -674,6 +681,9 @@ static void ohosOnSurfaceChanged(OH_NativeXComponent *component, void *window) {
 
 static void ohosOnSurfaceDestroyed(OH_NativeXComponent *component, void *window) {
     OH_LOG_Print(LOG_APP, LOG_DEBUG, LOG_DOMAIN, "[keels]", "ohosOnSurfaceDestroyed");
+    Keels::Rosen::StopRSRenderThread();
+    Keels::Rosen::DestroyOhosWindow();
+    Keels::Ace::NG::OhosResetNodeId();
 }
 
 static void ohosDispatchTouchEvent(OH_NativeXComponent *component, void *window) {
