@@ -344,8 +344,7 @@ void UIContentImpl::CommonInitialize(OHOS::Rosen::Window* window, const std::str
         front->SetJsMessageDispatcher(container);
     }
 
-    double density = 3.25;
-    // double density = SystemProperties::GetResolution();
+    double density = SystemProperties::GetResolution();
     // auto aceResCfg = container->GetResourceConfiguration();
     // aceResCfg.SetOrientation(SystemProperties::GetDeviceOrientation());
     // aceResCfg.SetDensity(density);
