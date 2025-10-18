@@ -22,7 +22,7 @@
 
 #include "securec.h"
 
-namespace OHOS {
+namespace Keels {
 namespace Rosen {
 static constexpr HiviewDFX::HiLogLabel TAG = { LOG_CORE, 0, "StringUtils" };
 constexpr int STRING_BUFFER_SIZE = 4096;
@@ -38,5 +38,5 @@ void AppendFormat(std::string& out, const char* fmt, Args&&... args)
     out += buf;
 }
 } // namespace Rosen
-} // namespace OHOS
+} // namespace Keels
 #endif

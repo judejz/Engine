@@ -23,7 +23,7 @@
 #include "common_event_sys_errors.h"
 #include "io_event_epoll.h"
 
-namespace OHOS {
+namespace Keels {
 namespace Utils {
 IOEventEpoll::IOEventEpoll()
     : epollFd_(epoll_create1(EPOLL_CLOEXEC)), maxEvents_(EPOLL_MAX_EVENTS_INIT) {}
@@ -166,4 +166,4 @@ EPEventId IOEventEpoll::Reactor2Epoll(REventId reactorEvent)
 }
 
 } // namespace Utils
-} // namespace OHOS
+} // namespace Keels

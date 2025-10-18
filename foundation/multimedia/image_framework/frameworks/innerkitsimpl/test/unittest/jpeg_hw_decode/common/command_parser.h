@@ -18,7 +18,7 @@
 
 #include <string>
 
-namespace OHOS::ImagePlugin {
+namespace Keels::ImagePlugin {
 enum class UserColorFormat { YUV = 1, RGB = 2 };
 
 struct CommandOpt {
@@ -34,6 +34,6 @@ struct CommandOpt {
 
 CommandOpt Parse(int argc, char* argv[]);
 void ShowUsage();
-} // namespace OHOS::ImagePlugin
+} // namespace Keels::ImagePlugin
 
 #endif // JPEG_COMMAND_PARSER_H

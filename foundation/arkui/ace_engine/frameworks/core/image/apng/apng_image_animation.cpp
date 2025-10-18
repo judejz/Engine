@@ -14,7 +14,7 @@
  */
 
 #include "core/image/apng/apng_image_animation.h"
-namespace OHOS::Ace {
+namespace Keels::Ace {
 /**
  * add image to list
  * only key index and duration
@@ -86,4 +86,4 @@ void APngImageAnimation::OnNormalizedTimestampChanged(float normalized, bool rev
     currentIndex_ = index;
     lastFrameTime_ = totalTime_;
 }
-} // namespace OHOS::Ace
+} // namespace Keels::Ace

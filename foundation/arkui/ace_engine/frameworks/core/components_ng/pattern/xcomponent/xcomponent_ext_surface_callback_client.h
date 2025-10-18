@@ -20,7 +20,7 @@
 #include "core/components_ng/pattern/xcomponent/xcomponent_pattern.h"
 #include "core/components_ng/render/ext_surface_callback_interface.h"
 
-namespace OHOS::Ace::NG {
+namespace Keels::Ace::NG {
 class XComponentExtSurfaceCallbackClient : public ExtSurfaceCallbackInterface {
 public:
     explicit XComponentExtSurfaceCallbackClient(const WeakPtr<XComponentPattern>& pattern)
@@ -37,6 +37,6 @@ public:
 private:
     WeakPtr<XComponentPattern> weakXComponentPattern_;
 };
-} // namespace OHOS::Ace::NG
+} // namespace Keels::Ace::NG
 
 #endif // FOUNDATION_ACE_FRAMEWORKS_CORE_COMPONENTS_NG_PATTERN_XCOMPONENT_XCOMPONENT_EXT_SURFACE_CALLBACK_CLIENT_H

@@ -22,7 +22,7 @@
 #include "core/components_ng/pattern/navrouter/navdestination_layout_property.h"
 #include "core/components_ng/pattern/navrouter/navdestination_pattern.h"
 
-namespace OHOS::Ace::NG {
+namespace Keels::Ace::NG {
 namespace {
 bool CheckTopEdgeOverlap(const RefPtr<NavDestinationLayoutProperty>& navDestinationLayoutProperty,
     const RefPtr<NavDestinationGroupNode>& hostNode, SafeAreaExpandOpts opts)
@@ -362,4 +362,4 @@ void NavDestinationLayoutAlgorithm::Layout(LayoutWrapper* layoutWrapper)
     LayoutSheet(hostNode);
 }
 
-} // namespace OHOS::Ace::NG
+} // namespace Keels::Ace::NG

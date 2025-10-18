@@ -28,11 +28,11 @@
 #include "core/common/ace_page.h"
 #include "core/common/platform_window.h"
 
-namespace OHOS::Rosen {
+namespace Keels::Rosen {
 class RSUIDirector;
 }
 
-namespace OHOS::Ace {
+namespace Keels::Ace {
 
 namespace NG {
 class FrameNode;
@@ -224,6 +224,6 @@ private:
     ACE_DISALLOW_COPY_AND_MOVE(Window);
 };
 
-} // namespace OHOS::Ace
+} // namespace Keels::Ace
 
 #endif // FOUNDATION_ACE_FRAMEWORKS_CORE_COMMON_WINDOW_H

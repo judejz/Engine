@@ -21,7 +21,7 @@
 #include "core/components_ng/pattern/container_modal/container_modal_view.h"
 #include "core/components_ng/pattern/container_modal/enhance/container_modal_view_enhance.h"
 
-namespace OHOS::Ace::NG {
+namespace Keels::Ace::NG {
 class ACE_EXPORT ContainerModalViewFactory {
 public:
     static RefPtr<FrameNode> GetView(RefPtr<FrameNode>& content, MaximizeMode mode)
@@ -33,5 +33,5 @@ public:
         }
     }
 };
-} // namespace OHOS::Ace::NG
+} // namespace Keels::Ace::NG
 #endif // FOUNDATION_ACE_FRAMEWORKS_CORE_COMPONENTS_NG_PATTERNS_CONTAINER_MODAL_CONTAINER_MODAL_VIEW_FACTORY_H

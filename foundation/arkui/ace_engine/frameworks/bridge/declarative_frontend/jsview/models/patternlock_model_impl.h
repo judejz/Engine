@@ -18,9 +18,9 @@
 
 #include "core/components_ng/pattern/patternlock/patternlock_model.h"
 
-namespace OHOS::Ace::Framework {
+namespace Keels::Ace::Framework {
 
-class ACE_EXPORT PatternLockModelImpl : public OHOS::Ace::PatternLockModel {
+class ACE_EXPORT PatternLockModelImpl : public Keels::Ace::PatternLockModel {
 public:
     RefPtr<V2::PatternLockController> Create() override;
     void SetPatternComplete(std::function<void(const BaseEventInfo* info)>&& onComplete) override;
@@ -38,6 +38,6 @@ public:
     void SetEnableWaveEffect(bool enableWaveEffect) override;
 };
 
-} // namespace OHOS::Ace::Framework
+} // namespace Keels::Ace::Framework
 
 #endif // FRAMEWORKS_BRIDGE_DECLARATIVE_FRONTEND_JS_VIEW_MODELS_PATTERNLOCK_MODEL_IMPL_H

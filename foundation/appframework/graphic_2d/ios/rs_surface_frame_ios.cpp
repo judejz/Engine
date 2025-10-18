@@ -19,7 +19,7 @@
 #include "platform/common/rs_log.h"
 #include "render_context/render_context.h"
 
-namespace OHOS {
+namespace Keels {
 namespace Rosen {
 RSSurfaceFrameIOS::RSSurfaceFrameIOS(int32_t width, int32_t height) : width_(width), height_(height) {}
 
@@ -97,4 +97,4 @@ void RSSurfaceFrameIOS::CreateSurface()
 #endif
 }
 } // namespace Rosen
-} // namespace OHOS
+} // namespace Keels

@@ -41,7 +41,7 @@
 #include "core/components_ng/pattern/swiper/swiper_model_ng.h"
 #include "bridge/declarative_frontend/engine/jsi/js_ui_index.h"
 
-namespace OHOS::Ace {
+namespace Keels::Ace {
 namespace {
 constexpr float ARROW_SIZE_COEFFICIENT = 0.75f;
 constexpr int32_t DEFAULT_CUSTOM_ANIMATION_TIMEOUT = 0;
@@ -69,8 +69,8 @@ SwiperModel* SwiperModel::GetInstance()
     return instance_.get();
 }
 
-} // namespace OHOS::Ace
-namespace OHOS::Ace::Framework {
+} // namespace Keels::Ace
+namespace Keels::Ace::Framework {
 namespace {
 
 const std::vector<EdgeEffect> EDGE_EFFECT = { EdgeEffect::SPRING, EdgeEffect::FADE, EdgeEffect::NONE };
@@ -1264,4 +1264,4 @@ void JSSwiper::SetOnContentDidScroll(const JSCallbackInfo& info)
     };
     SwiperModel::GetInstance()->SetOnContentDidScroll(std::move(onContentDidScroll));
 }
-} // namespace OHOS::Ace::Framework
+} // namespace Keels::Ace::Framework

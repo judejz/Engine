@@ -20,7 +20,7 @@
 #include "core/components_ng/pattern/grid/grid_constants.h"
 #include "core/components_ng/pattern/grid/grid_layout_options.h"
 
-namespace OHOS::Ace::NG {
+namespace Keels::Ace::NG {
 class InspectorFilter;
 
 class ACE_EXPORT GridLayoutProperty : public LayoutProperty {
@@ -160,5 +160,5 @@ private:
 
     void UpdateIrregularFlag(const GridLayoutOptions& layoutOptions) const;
 };
-} // namespace OHOS::Ace::NG
+} // namespace Keels::Ace::NG
 #endif // FOUNDATION_ACE_FRAMEWORKS_CORE_COMPONENTS_NG_PATTERN_GRID_GRID_LAYOUT_PROPERTY_H

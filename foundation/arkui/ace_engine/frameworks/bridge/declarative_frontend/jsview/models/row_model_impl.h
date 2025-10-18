@@ -19,7 +19,7 @@
 #include "base/utils/macros.h"
 #include "core/components_ng/pattern/linear_layout/row_model.h"
 
-namespace OHOS::Ace::Framework {
+namespace Keels::Ace::Framework {
 
 class RowModelImpl : public RowModel {
 public:
@@ -30,5 +30,5 @@ public:
     void CreateWithWrap() override;
 };
 
-} // namespace OHOS::Ace::Framework
+} // namespace Keels::Ace::Framework
 #endif // FRAMEWORKS_BRIDGE_DECLARATIVE_FRONTEND_JS_VIEW_MODELS_ROW_MODEL_IMPL_H

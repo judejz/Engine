@@ -25,7 +25,7 @@
 #include "core/components_ng/property/property.h"
 #include "core/pipeline/base/element_register.h"
 
-namespace OHOS::Ace::NG {
+namespace Keels::Ace::NG {
 
 class CustomNodeBase;
 
@@ -196,5 +196,5 @@ private:
     bool needRemoveInPush_ = false;
 };
 
-} // namespace OHOS::Ace::NG
+} // namespace Keels::Ace::NG
 #endif // FOUNDATION_ACE_FRAMEWORKS_CORE_COMPONENTS_NG_PATTERNS_NAVROUTER_NAVDESTINATION_GROUP_NODE_H

@@ -23,7 +23,7 @@
 
 #include "draw/canvas.h"
 
-namespace OHOS {
+namespace Keels {
 namespace Rosen {
 namespace Drawing {
 enum LayerType : uint32_t { LAYER_STATUS, LAYER_LAUNCHER, LAYER_NAVIGATION };
@@ -52,9 +52,9 @@ private:
     GraphicIRect src_;
     uint32_t zorder_ = 0;
     sptr<SyncFence> prevFence_;
-    OHOS::sptr<Surface> pSurface_;
-    OHOS::sptr<IConsumerSurface> cSurface_;
-    OHOS::sptr<SurfaceBuffer> prevBuffer_;
+    Keels::sptr<Surface> pSurface_;
+    Keels::sptr<IConsumerSurface> cSurface_;
+    Keels::sptr<SurfaceBuffer> prevBuffer_;
     std::shared_ptr<HdiLayerInfo> hdiLayer_;
     LayerType layerType_ = LayerType::LAYER_STATUS;
 
@@ -62,5 +62,5 @@ private:
 };
 } // namespace Drawing
 } // namespace Rosen
-} // namespace OHOS
+} // namespace Keels
 #endif // LAYER_CONTEXT_H

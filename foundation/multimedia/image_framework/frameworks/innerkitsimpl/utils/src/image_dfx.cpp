@@ -26,7 +26,7 @@
 #include "image_utils.h"
 #include "image_log.h"
 
-namespace OHOS {
+namespace Keels {
 namespace Media {
 static constexpr char IMAGE_FWK_UE[] = "IMAGE_FWK_UE";
 const static std::string DEFAULT_VERSION_ID = "1";
@@ -78,7 +78,7 @@ void ImageEvent::ReportDecodeFault()
     ffrt::submit(
         [options, temp] {
             std::string packageName = ImageUtils::GetCurrentProcessName();
-            HiSysEventWrite(IMAGE_FWK_UE, "DECODE_FAULT", OHOS::HiviewDFX::HiSysEvent::EventType::BEHAVIOR, "PNAMEID",
+            HiSysEventWrite(IMAGE_FWK_UE, "DECODE_FAULT", Keels::HiviewDFX::HiSysEvent::EventType::BEHAVIOR, "PNAMEID",
                 packageName, "PVERSIONID", DEFAULT_VERSION_ID, "APPLICATION_NAME", packageName, "ROTATE",
                 options.rotate, "EDITABLE", options.editable, "SAMPLE_SIZE", options.sampleSize, "SOURCE_WIDTH",
                 options.sourceWidth, "SOURCE_HEIGHT", options.sourceHeight, "DESIRE_SIZE_WIDTH",
@@ -168,7 +168,7 @@ void ReportCreateImageSourceFault(uint32_t width, uint32_t height, std::string t
 {
 #if !defined(IOS_PLATFORM) && !defined(ANDROID_PLATFORM) && !defined(OHOS_KEELS_PLATFORM)
     std::string packageName = ImageUtils::GetCurrentProcessName();
-    HiSysEventWrite(IMAGE_FWK_UE, "CREATE_IMAGESOURCE_FAULT", OHOS::HiviewDFX::HiSysEvent::EventType::BEHAVIOR,
+    HiSysEventWrite(IMAGE_FWK_UE, "CREATE_IMAGESOURCE_FAULT", Keels::HiviewDFX::HiSysEvent::EventType::BEHAVIOR,
         "PNAMEID", packageName, "PVERSIONID", DEFAULT_VERSION_ID, "WIDTH", width, "HEIGHT", height, "TYPE", type,
         "ERROR_MSG", message);
 #endif
@@ -178,10 +178,10 @@ void ReportEncodeFault(uint32_t width, uint32_t height, std::string mimeType, st
 {
 #if !defined(IOS_PLATFORM) && !defined(ANDROID_PLATFORM) && !defined(OHOS_KEELS_PLATFORM)
     std::string packageName = ImageUtils::GetCurrentProcessName();
-    HiSysEventWrite(IMAGE_FWK_UE, "ENCODE_FAULT", OHOS::HiviewDFX::HiSysEvent::EventType::BEHAVIOR, "PNAMEID",
+    HiSysEventWrite(IMAGE_FWK_UE, "ENCODE_FAULT", Keels::HiviewDFX::HiSysEvent::EventType::BEHAVIOR, "PNAMEID",
         packageName, "PVERSIONID", DEFAULT_VERSION_ID, "WIDTH", width, "HEIGHT", height, "MIME_TYPE", mimeType,
         "ERROR_MSG", message);
 #endif
 }
 } // namespace Media
-} // namespace OHOS
+} // namespace Keels

@@ -19,11 +19,11 @@
 #include "bridge/declarative_frontend/view_stack_processor.h"
 #include "core/components/shape/shape_component.h"
 
-namespace OHOS::Ace::Framework {
+namespace Keels::Ace::Framework {
 
 void PathModelImpl::Create()
 {
-    RefPtr<Component> component = AceType::MakeRefPtr<OHOS::Ace::ShapeComponent>(ShapeType::PATH);
+    RefPtr<Component> component = AceType::MakeRefPtr<Keels::Ace::ShapeComponent>(ShapeType::PATH);
     ViewStackProcessor::GetInstance()->ClaimElementId(component);
     ViewStackProcessor::GetInstance()->Push(component);
 }
@@ -31,11 +31,11 @@ void PathModelImpl::Create()
 void PathModelImpl::SetCommands(const std::string& pathCmd)
 {
     auto stack = ViewStackProcessor::GetInstance();
-    auto component = AceType::DynamicCast<OHOS::Ace::ShapeComponent>(stack->GetMainComponent());
+    auto component = AceType::DynamicCast<Keels::Ace::ShapeComponent>(stack->GetMainComponent());
     if (component) {
         AnimationOption option = stack->GetImplicitAnimationOption();
         component->SetPathCmd(pathCmd, option);
     }
 }
 
-} // namespace OHOS::Ace::Framework
+} // namespace Keels::Ace::Framework

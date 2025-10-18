@@ -20,7 +20,7 @@
 //  #include "hilog_tag_wrapper.h"
 #include "hilog.h"
  
-using OHOS::AppExecFwk::ElementName;
+using Keels::AppExecFwk::ElementName;
 
 extern "C" {
 ElementNameHandle FFICJElementNameCreateWithContent(

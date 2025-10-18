@@ -32,7 +32,7 @@
 #include "core/components_ng/pattern/swiper_indicator/indicator_common/swiper_indicator_utils.h"
 #include "core/components_v2/inspector/inspector_constants.h"
 
-namespace OHOS::Ace {
+namespace Keels::Ace {
 std::unique_ptr<SwiperModel> SwiperModel::instance_ = nullptr;
 std::mutex SwiperModel::mutex_;
 
@@ -55,9 +55,9 @@ SwiperModel* SwiperModel::GetInstance()
     return instance_.get();
 }
 
-} // namespace OHOS::Ace
+} // namespace Keels::Ace
 
-namespace OHOS::Ace::NG {
+namespace Keels::Ace::NG {
 typedef enum {
     ARKUI_SWIPER_ARROW_HIDE = 0,
     ARKUI_SWIPER_ARROW_SHOW,
@@ -737,7 +737,7 @@ int SwiperModelNG::GetAutoPlayInterval(FrameNode* frameNode)
 
 RefPtr<Curve> SwiperModelNG::GetCurve(FrameNode* frameNode)
 {
-    RefPtr<Curve> value = OHOS::Ace::Curves::LINEAR;
+    RefPtr<Curve> value = Keels::Ace::Curves::LINEAR;
     ACE_GET_NODE_PAINT_PROPERTY_WITH_DEFAULT_VALUE(SwiperPaintProperty, Curve, value, frameNode, value);
     return value;
 }
@@ -876,4 +876,4 @@ bool SwiperModelNG::GetIndicatorInteractive(FrameNode* frameNode)
     CHECK_NULL_RETURN(pattern, false);
     return pattern->IsIndicatorInteractive();
 }
-} // namespace OHOS::Ace::NG
+} // namespace Keels::Ace::NG

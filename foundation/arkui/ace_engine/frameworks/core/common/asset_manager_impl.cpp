@@ -16,7 +16,7 @@
 #include "core/common/asset_manager_impl.h"
 #include "base/utils/utils.h"
 
-namespace OHOS::Ace {
+namespace Keels::Ace {
 size_t AssetImpl::GetSize() const
 {
     CHECK_NULL_RETURN(assetMapping_, 0);
@@ -139,4 +139,4 @@ void AssetManagerImpl::ReloadProvider()
         assetProvider->Reload();
     }
 }
-} // namespace OHOS::Ace
+} // namespace Keels::Ace

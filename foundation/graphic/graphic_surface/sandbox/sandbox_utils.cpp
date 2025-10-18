@@ -21,7 +21,7 @@
 #include <windows.h>
 #endif
 
-namespace OHOS {
+namespace Keels {
 pid_t GetRealPid(void)
 {
 #ifdef _WIN32
@@ -32,4 +32,4 @@ pid_t GetRealPid(void)
     return getprocpid();
 #endif
 }
-} // namespace OHOS
+} // namespace Keels

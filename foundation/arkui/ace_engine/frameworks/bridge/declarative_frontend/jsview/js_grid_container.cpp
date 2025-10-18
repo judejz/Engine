@@ -20,7 +20,7 @@
 #include "frameworks/core/components/common/layout/grid_system_manager.h"
 #include "frameworks/core/components_ng/pattern/grid_container/grid_container_model_ng.h"
 
-namespace OHOS::Ace {
+namespace Keels::Ace {
 std::unique_ptr<GridContainerModel> GridContainerModel::instance_;
 std::mutex GridContainerModel::mutex_;
 GridContainerModel* GridContainerModel::GetInstance()
@@ -42,9 +42,9 @@ GridContainerModel* GridContainerModel::GetInstance()
     return instance_.get();
 }
 
-} // namespace OHOS::Ace
+} // namespace Keels::Ace
 
-namespace OHOS::Ace::Framework {
+namespace Keels::Ace::Framework {
 
 void JSGridContainer::Create(const JSCallbackInfo& info)
 {
@@ -95,4 +95,4 @@ void JSGridContainer::JSBind(BindingTarget globalObj)
     JSClass<JSGridContainer>::InheritAndBind<JSColumn>(globalObj);
 }
 
-} // namespace OHOS::Ace::Framework
+} // namespace Keels::Ace::Framework

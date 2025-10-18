@@ -21,7 +21,7 @@
 
 #include "base/utils/macros.h"
 
-namespace OHOS::Ace::Platform {
+namespace Keels::Ace::Platform {
 using CallbackTypeIsCurrentRunnerThread = std::function<bool(void)>;
 using CallbackTypePostTask = std::function<void(const std::function<void()>&, int64_t)>;
 using CallbackTypeHspBufferTracker = std::function<bool(const std::string&, uint8_t**, size_t*, std::string&)>;
@@ -105,5 +105,5 @@ private:
     CallbackTypeGetClipboardData getClipboardData_ = nullptr;
     CallbackFlushEmpty flushEmpty_ = nullptr;
 };
-} // namespace OHOS::Ace::Platform
+} // namespace Keels::Ace::Platform
 #endif // FOUNDATION_ACE_ADAPTER_PREVIEW_ACE_PREVIEW_HELPER_H

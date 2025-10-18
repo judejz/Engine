@@ -18,7 +18,7 @@
 
 #include "frameworks/bridge/declarative_frontend/jsview/js_container_base.h"
 
-namespace OHOS::Ace::Framework {
+namespace Keels::Ace::Framework {
 
 enum class ToggleType {
     CHECKBOX = 0,
@@ -54,5 +54,5 @@ private:
     static int32_t toggleType_;
 };
 
-} // namespace OHOS::Ace::Framework
+} // namespace Keels::Ace::Framework
 #endif // FRAMEWORKS_BRIDGE_DECLARATIVE_FRONTEND_JS_VIEW_JS_TOGGLE_H

@@ -14,7 +14,7 @@
  */
 #include "core/components_ng/svg/svg_fit_convertor.h"
 
-namespace OHOS::Ace::NG {
+namespace Keels::Ace::NG {
 const std::vector<void (*)(RSCanvas& canvas, const Size& layoutSize, const Size& svgSize)>
     SvgFitConvertor::FIT_OPERATIONS = {
         ApplyFill,
@@ -61,4 +61,4 @@ void SvgFitConvertor::AdjustContentFit(
 {}
 
 void SvgFitConvertor::DrawNothing(RSCanvas& canvas) {}
-} // namespace OHOS::Ace::NG
+} // namespace Keels::Ace::NG

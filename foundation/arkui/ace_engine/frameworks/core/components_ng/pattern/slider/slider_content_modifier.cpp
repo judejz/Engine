@@ -25,7 +25,7 @@
 #include "core/components_ng/render/path_painter.h"
 #include "core/pipeline/pipeline_base.h"
 
-namespace OHOS::Ace::NG {
+namespace Keels::Ace::NG {
 namespace {
 constexpr float HALF = 0.5f;
 constexpr float SPRING_MOTION_RESPONSE = 0.314f;
@@ -946,4 +946,4 @@ void SliderContentModifier::DrawSelectColor(RSBrush& brush, RSRect& rect)
 #endif
     }
 }
-} // namespace OHOS::Ace::NG
+} // namespace Keels::Ace::NG

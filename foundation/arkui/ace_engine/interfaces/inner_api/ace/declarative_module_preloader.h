@@ -24,7 +24,7 @@
 
 class NativeEngine;
 
-namespace OHOS::Ace {
+namespace Keels::Ace {
 
 class ACE_FORCE_EXPORT DeclarativeModulePreloader {
 public:
@@ -40,6 +40,6 @@ public:
     static void PreloadWorker(NativeEngine& runtime);
 };
 
-} // namespace OHOS::Ace
+} // namespace Keels::Ace
 
 #endif // FOUNDATION_ACE_INTERFACE_INNERKITS_ACE_DECLARATIVE_MODULE_PRELOADER_H

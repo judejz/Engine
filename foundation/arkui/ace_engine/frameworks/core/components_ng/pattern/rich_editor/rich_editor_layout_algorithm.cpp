@@ -25,7 +25,7 @@
 #include "core/components_ng/render/paragraph.h"
 #include "core/components_v2/inspector/inspector_constants.h"
 
-namespace OHOS::Ace::NG {
+namespace Keels::Ace::NG {
 RichEditorLayoutAlgorithm::RichEditorLayoutAlgorithm(std::list<RefPtr<SpanItem>> spans, ParagraphManager* paragraphs)
     : pManager_(paragraphs)
 {
@@ -324,4 +324,4 @@ RefPtr<SpanItem> RichEditorLayoutAlgorithm::GetParagraphStyleSpanItem(const std:
     return *spanGroup.begin();
 }
 
-} // namespace OHOS::Ace::NG
+} // namespace Keels::Ace::NG

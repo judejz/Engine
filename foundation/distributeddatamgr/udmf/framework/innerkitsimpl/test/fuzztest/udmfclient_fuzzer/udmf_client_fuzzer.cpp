@@ -34,11 +34,11 @@
 #include "system_defined_appitem.h"
 #include "system_defined_pixelmap.h"
 
-using namespace OHOS;
-using namespace OHOS::Security::AccessToken;
-using namespace OHOS::UDMF;
+using namespace Keels;
+using namespace Keels::Security::AccessToken;
+using namespace Keels::UDMF;
 
-namespace OHOS {
+namespace Keels {
 void AllocHapToken()
 {
     HapInfoParams info = {
@@ -614,30 +614,30 @@ void UpdateDataFuzz(const uint8_t* data, size_t size)
     QueryOption option3 = { .key = skey };
     UdmfClient::GetInstance().UpdateData(option3, data3);
 }
-} // namespace OHOS
+} // namespace Keels
 
 /* Fuzzer entry point */
 extern "C" int LLVMFuzzerTestOneInput(const uint8_t* data, size_t size)
 {
     /* Run your code on data */
-    OHOS::SetUpTestCase();
-    OHOS::SetDataFileFuzz(data, size);
-    OHOS::SetDataHtmlFuzz(data, size);
-    OHOS::SetDataImageFuzz(data, size);
-    OHOS::SetDataLinkFuzz(data, size);
-    OHOS::SetDataPlainTextFuzz(data, size);
-    OHOS::SetDataSystemDefinedAppItemFuzz(data, size);
-    OHOS::SetDataSystemDefinedFormFuzz(data, size);
-    OHOS::SetDataSystemDefinedPixelMapFuzz(data, size);
-    OHOS::SetDataSystemDefinedRecordFuzz(data, size);
-    OHOS::SetDataTextFuzz(data, size);
-    OHOS::SetDataVideoFuzz(data, size);
-    OHOS::GetSummaryFuzz(data, size);
-    OHOS::GetBatchDataByKeyFuzz(data, size);
-    OHOS::GetBatchDataByIntentionFuzz(data, size);
-    OHOS::DeleteDataByKeyFuzz(data, size);
-    OHOS::DeleteDataByIntentionFuzz(data, size);
-    OHOS::UpdateDataFuzz(data, size);
-    OHOS::TearDown();
+    Keels::SetUpTestCase();
+    Keels::SetDataFileFuzz(data, size);
+    Keels::SetDataHtmlFuzz(data, size);
+    Keels::SetDataImageFuzz(data, size);
+    Keels::SetDataLinkFuzz(data, size);
+    Keels::SetDataPlainTextFuzz(data, size);
+    Keels::SetDataSystemDefinedAppItemFuzz(data, size);
+    Keels::SetDataSystemDefinedFormFuzz(data, size);
+    Keels::SetDataSystemDefinedPixelMapFuzz(data, size);
+    Keels::SetDataSystemDefinedRecordFuzz(data, size);
+    Keels::SetDataTextFuzz(data, size);
+    Keels::SetDataVideoFuzz(data, size);
+    Keels::GetSummaryFuzz(data, size);
+    Keels::GetBatchDataByKeyFuzz(data, size);
+    Keels::GetBatchDataByIntentionFuzz(data, size);
+    Keels::DeleteDataByKeyFuzz(data, size);
+    Keels::DeleteDataByIntentionFuzz(data, size);
+    Keels::UpdateDataFuzz(data, size);
+    Keels::TearDown();
     return 0;
 }

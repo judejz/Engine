@@ -28,7 +28,7 @@
 #include "base/utils/singleton.h"
 #include "base/utils/system_properties.h"
 
-namespace OHOS::Ace {
+namespace Keels::Ace {
 using parse_key_function = std::function<bool(const std::string&, std::vector<KeyParam>&)>;
 
 class AceResKeyParser final : public Singleton<AceResKeyParser> {
@@ -64,6 +64,6 @@ private:
     static bool ParseDeclarativeColorMode(const std::string& key, std::vector<KeyParam>& keyParams);
 };
 
-} // namespace OHOS::Ace
+} // namespace Keels::Ace
 
 #endif // FOUNDATION_ACE_FRAMEWORKS_BASE_RESOURCE_ACE_RES_KEY_PARSER_H

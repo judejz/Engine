@@ -20,7 +20,7 @@
 #include "core/components_ng/event/event_hub.h"
 #include "core/components_ng/pattern/folder_stack/folder_stack_event_info.h"
 
-namespace OHOS::Ace::NG {
+namespace Keels::Ace::NG {
 using ChangeEvent = std::function<void(const FolderEventInfo& folderEventInfo)>;
 using HoverStatusChangeEvent = std::function<void(const FolderEventInfo& folderEventInfo)>;
 
@@ -56,6 +56,6 @@ private:
     ChangeEvent changeEvent_;
     HoverStatusChangeEvent hoverStatusChangeEvent_;
 };
-} // namespace OHOS::Ace::NG
+} // namespace Keels::Ace::NG
 
 #endif // FOUNDATION_ACE_FRAMEWORKS_CORE_COMPONENTS_NG_PATTERN_FOLDER_STACK_EVENT_HUB.H

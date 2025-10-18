@@ -48,7 +48,7 @@
 
 using namespace testing;
 using namespace testing::ext;
-namespace OHOS::Ace::NG {
+namespace Keels::Ace::NG {
 namespace {
 const std::string CHECKBOXGROUP_NAME = "checkboxGroup";
 const Color DEFAULT_COLOR = Color::BLACK;
@@ -466,4 +466,4 @@ HWTEST_F(CheckBoxGroupPatternTestNG, CheckBoxGroupPatternTest008, TestSize.Level
     pattern->GetInnerFocusPaintRect(paintRect);
     AceApplicationInfo::GetInstance().SetApiTargetVersion(backupApiVersion);
 }
-} // namespace OHOS::Ace::NG
+} // namespace Keels::Ace::NG

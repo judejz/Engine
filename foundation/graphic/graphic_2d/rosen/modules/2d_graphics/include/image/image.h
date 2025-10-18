@@ -26,7 +26,7 @@
 
 #include "yuv_info.h"
 
-namespace OHOS {
+namespace Keels {
 namespace Rosen {
 namespace Drawing {
 enum class BitDepth {
@@ -447,5 +447,5 @@ private:
 };
 } // namespace Drawing
 } // namespace Rosen
-} // namespace OHOS
+} // namespace Keels
 #endif

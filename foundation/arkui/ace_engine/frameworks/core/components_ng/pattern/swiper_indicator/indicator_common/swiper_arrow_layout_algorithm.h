@@ -23,7 +23,7 @@
 #include "core/components_ng/layout/layout_algorithm.h"
 #include "core/components_ng/layout/layout_wrapper.h"
 
-namespace OHOS::Ace::NG {
+namespace Keels::Ace::NG {
 class ACE_EXPORT SwiperArrowLayoutAlgorithm : public BoxLayoutAlgorithm {
     DECLARE_ACE_TYPE(SwiperArrowLayoutAlgorithm, BoxLayoutAlgorithm);
 
@@ -34,5 +34,5 @@ public:
     void Measure(LayoutWrapper* layoutWrapper) override;
     void Layout(LayoutWrapper* layoutWrapper) override;
 };
-} // namespace OHOS::Ace::NG
+} // namespace Keels::Ace::NG
 #endif // FOUNDATION_ACE_FRAMEWORKS_CORE_COMPONENTS_NG_PATTERN_SWIPER_INDICATOR_SWIPER_ARROW_LAYOUT_ALGORITHM_H

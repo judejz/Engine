@@ -16,7 +16,7 @@
 #ifndef FOUNDATION_ACE_FRAMEWORKS_CORE_COMPONENTS_V2_PATTERN_LOCK_PATTERN_LOCK_CONTROLLER_H
 #define FOUNDATION_ACE_FRAMEWORKS_CORE_COMPONENTS_V2_PATTERN_LOCK_PATTERN_LOCK_CONTROLLER_H
 #include "base/memory/ace_type.h"
-namespace OHOS::Ace::V2 {
+namespace Keels::Ace::V2 {
 enum class PatternLockChallengeResult {
     CORRECT = 1,
     WRONG = 2,
@@ -54,5 +54,5 @@ private:
     V2::ResetImpl resetImpl_;
     V2::SetChallengeResultImpl setChallengeResultImpl_;
 };
-} // namespace OHOS::Ace::V2
+} // namespace Keels::Ace::V2
 #endif // FOUNDATION_ACE_FRAMEWORKS_CORE_COMPONENTS_V2_PATTERN_LOCK_PATTERN_LOCK_CONTROLLER_H

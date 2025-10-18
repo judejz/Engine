@@ -22,7 +22,7 @@
 #include "core/components_ng/base/frame_node.h"
 #include "core/interfaces/arkoala/arkoala_api.h"
 
-namespace OHOS::Ace::NG {
+namespace Keels::Ace::NG {
 class FrameNode;
 
 class KeelsComponent_Params final : public ArkUI_Params {
@@ -34,7 +34,7 @@ public:
     void* aiOptions = nullptr;
 };
 
-class ACE_EXPORT XComponentModelNG : public OHOS::Ace::XComponentModel {
+class ACE_EXPORT XComponentModelNG : public Keels::Ace::XComponentModel {
 public:
     void Create(const std::optional<std::string>& id, XComponentType type,
         const std::optional<std::string>& libraryname,
@@ -85,5 +85,5 @@ private:
     static XComponentType GetTypeImpl(const RefPtr<FrameNode>& frameNode);
 };
 
-} // namespace OHOS::Ace::NG
+} // namespace Keels::Ace::NG
 #endif // FOUNDATION_ACE_FRAMEWORKS_CORE_COMPONENTS_NG_PATTERN_XCOMPONENT_XCOMPONENT_MODEL_NG_H

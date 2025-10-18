@@ -18,7 +18,7 @@
 #include "core/components/counter/counter_component.h"
 #include "frameworks/bridge/declarative_frontend/view_stack_processor.h"
 
-namespace OHOS::Ace::Framework {
+namespace Keels::Ace::Framework {
 
 namespace {
 
@@ -32,7 +32,7 @@ constexpr Dimension COUNTER_DEFAULT_RADIUS = 4.0_vp;
 void CounterModelImpl::Create()
 {
     std::list<RefPtr<Component>> children;
-    RefPtr<OHOS::Ace::CounterComponent> component = AceType::MakeRefPtr<CounterComponent>(children);
+    RefPtr<Keels::Ace::CounterComponent> component = AceType::MakeRefPtr<CounterComponent>(children);
     ViewStackProcessor::GetInstance()->ClaimElementId(component);
     ViewStackProcessor::GetInstance()->Push(component);
 
@@ -85,4 +85,4 @@ void CounterModelImpl::SetBackgroundColor(const Color& value)
 }
 void CounterModelImpl::SetEnableDec(bool enableDec) {};
 void CounterModelImpl::SetEnableInc(bool enableInc) {};
-} // namespace OHOS::Ace::Framework
+} // namespace Keels::Ace::Framework

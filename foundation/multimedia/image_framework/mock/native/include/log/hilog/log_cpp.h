@@ -20,7 +20,7 @@
 
 #ifdef __cplusplus
 
-namespace OHOS {
+namespace Keels {
 namespace HiviewDFX {
 typedef struct HiLogLabel {
     LogType type;
@@ -37,6 +37,6 @@ public:
     static int Fatal(const HiLogLabel& label, const char* fmt, ...) __attribute__((__format__(os_log, 2, 3)));
 };
 } // namespace HiviewDFX
-} // namespace OHOS
+} // namespace Keels
 #endif // __cplusplus
 #endif // MOCK_NATIVE_INCLUDE_HILOG_LOG_CPP_H

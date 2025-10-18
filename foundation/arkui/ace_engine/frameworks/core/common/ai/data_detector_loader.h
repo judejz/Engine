@@ -18,7 +18,7 @@
 
 #include <memory>
 #include "interfaces/inner_api/ace/ai/data_detector_interface.h"
-namespace OHOS::Ace {
+namespace Keels::Ace {
 using DataDetectorInstance = std::unique_ptr<DataDetectorInterface, std::function<void(DataDetectorInterface*)>>;
 
 class DataDetectorLoader : public std::enable_shared_from_this<DataDetectorLoader> {
@@ -42,5 +42,5 @@ private:
     DataDetectorInterface* (*mCreateDataDetectorInstance_)() = nullptr;
     void (*mDestoryDataDetectorInstance_)(DataDetectorInterface*) = nullptr;
 };
-} // namespace OHOS::Ace
+} // namespace Keels::Ace
 #endif // FOUNDATION_ACE_INTERFACE_INNERKITS_DATA_DETECTOR_LOADER_H

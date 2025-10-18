@@ -25,7 +25,7 @@
 #include "bridge/declarative_frontend/view_stack_processor.h"
 #include "core/common/container.h"
 
-namespace OHOS::Ace {
+namespace Keels::Ace {
 ForEachModel* ForEachModel::GetInstance()
 {
 #ifdef NG_BUILD
@@ -41,7 +41,7 @@ ForEachModel* ForEachModel::GetInstance()
     }
 #endif
 }
-} // namespace OHOS::Ace
+} // namespace Keels::Ace
 
 namespace {
 
@@ -55,7 +55,7 @@ enum {
 };
 } // namespace
 
-namespace OHOS::Ace::Framework {
+namespace Keels::Ace::Framework {
 // Create(...)
 // NG:       no params
 // Classic:  cmpilerGenId, array, itemGenFunc, idGenFunction
@@ -84,7 +84,7 @@ void JSForEach::Create(const JSCallbackInfo& info)
         jsForEachFunction = AceType::MakeRefPtr<JsForEachFunction>(jsArray, JSRef<JSFunc>::Cast(jsViewMapperFunc));
     }
 
-    OHOS::Ace::ForEachFunc forEachFunc = { [jsForEachFunction]() { return jsForEachFunction->ExecuteIdentityMapper(); },
+    Keels::Ace::ForEachFunc forEachFunc = { [jsForEachFunction]() { return jsForEachFunction->ExecuteIdentityMapper(); },
         [jsForEachFunction](int32_t index) { jsForEachFunction->ExecuteBuilderForIndex(index); } };
     ForEachModel::GetInstance()->Create(info[0]->ToString(), forEachFunc);
 }
@@ -246,4 +246,4 @@ void JSForEach::JSBind(BindingTarget globalObj)
     JSClass<JSForEach>::Bind<>(globalObj);
 }
 
-} // namespace OHOS::Ace::Framework
+} // namespace Keels::Ace::Framework

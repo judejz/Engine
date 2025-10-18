@@ -18,7 +18,7 @@
 
 #include <string>
 
-namespace OHOS {
+namespace Keels {
 namespace Rosen {
 namespace TextEngine {
 class ScopedTrace;
@@ -81,6 +81,6 @@ private:
 };
 } // namespace TextEngine
 } // namespace Rosen
-} // namespace OHOS
+} // namespace Keels
 
 #endif // ROSEN_MODULES_TEXGINE_EXPORT_TEXGINE_UTILS_TRACE_H

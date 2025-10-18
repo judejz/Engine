@@ -19,7 +19,7 @@
 #include "get_object.h"
 #include "effect/image_filter.h"
 
-namespace OHOS {
+namespace Keels {
 namespace Rosen {
 namespace {
 constexpr size_t FILTERTYPE_SIZE = 9;
@@ -206,16 +206,16 @@ bool ImageFilterFuzzTest005(const uint8_t* data, size_t size)
 }
 } // namespace Drawing
 } // namespace Rosen
-} // namespace OHOS
+} // namespace Keels
 
 /* Fuzzer entry point */
 extern "C" int LLVMFuzzerTestOneInput(const uint8_t* data, size_t size)
 {
     /* Run your code on data */
-    OHOS::Rosen::Drawing::ImageFilterFuzzTest001(data, size);
-    OHOS::Rosen::Drawing::ImageFilterFuzzTest002(data, size);
-    OHOS::Rosen::Drawing::ImageFilterFuzzTest003(data, size);
-    OHOS::Rosen::Drawing::ImageFilterFuzzTest004(data, size);
-    OHOS::Rosen::Drawing::ImageFilterFuzzTest005(data, size);
+    Keels::Rosen::Drawing::ImageFilterFuzzTest001(data, size);
+    Keels::Rosen::Drawing::ImageFilterFuzzTest002(data, size);
+    Keels::Rosen::Drawing::ImageFilterFuzzTest003(data, size);
+    Keels::Rosen::Drawing::ImageFilterFuzzTest004(data, size);
+    Keels::Rosen::Drawing::ImageFilterFuzzTest005(data, size);
     return 0;
 }

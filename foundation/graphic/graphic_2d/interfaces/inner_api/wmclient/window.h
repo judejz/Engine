@@ -22,7 +22,7 @@
 
 #include "window_manager_type.h"
 
-namespace OHOS {
+namespace Keels {
 class Window : public RefBase {
 public:
     virtual sptr<Surface> GetSurface() const = 0;
@@ -77,6 +77,6 @@ public:
         return GSERROR_NOT_SUPPORT;
     }
 };
-} // namespace OHOS
+} // namespace Keels
 
 #endif // INTERFACES_INNERKITS_WMCLIENT_WINDOW_H

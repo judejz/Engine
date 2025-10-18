@@ -26,7 +26,7 @@
 #include "text_merger.h"
 #include "text_span.h"
 
-namespace OHOS {
+namespace Keels {
 namespace Rosen {
 namespace TextEngine {
 #define FAILED 1
@@ -268,4 +268,4 @@ void LineBreaker::ProcessHardBreak(std::vector<LineMetrics>& lineMetrics)
 }
 } // namespace TextEngine
 } // namespace Rosen
-} // namespace OHOS
+} // namespace Keels

@@ -17,7 +17,7 @@
 
 #include "frameworks/bridge/common/utils/utils.h"
 
-namespace OHOS::Ace::Framework {
+namespace Keels::Ace::Framework {
 
 DOMSvgPolygon::DOMSvgPolygon(NodeId nodeId, const std::string& nodeName) : DOMSvgBase(nodeId, nodeName) {}
 
@@ -47,4 +47,4 @@ void DOMSvgPolygon::PrepareSpecializedComponent()
     }
 }
 
-} // namespace OHOS::Ace::Framework
+} // namespace Keels::Ace::Framework

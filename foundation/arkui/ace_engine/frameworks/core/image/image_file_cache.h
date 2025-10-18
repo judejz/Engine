@@ -25,7 +25,7 @@
 #include "base/utils/singleton.h"
 #include "core/components_ng/image_provider/image_data.h"
 
-namespace OHOS::Ace {
+namespace Keels::Ace {
 struct FileInfo {
     FileInfo(std::string name, size_t size, time_t time, size_t cnt)
         : fileName(std::move(name)), fileSize(size), accessTime(time), accessCount(cnt)
@@ -93,5 +93,5 @@ private:
 
     bool hasSetCacheFileInfo_ = false;
 };
-} // namespace OHOS::Ace
+} // namespace Keels::Ace
 #endif // FOUNDATION_ACE_FRAMEWORKS_CORE_IMAGE_IMAGE_FILE_CACHE_H

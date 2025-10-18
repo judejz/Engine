@@ -38,7 +38,7 @@
 
 using namespace testing;
 using namespace testing::ext;
-namespace OHOS::Ace::NG {
+namespace Keels::Ace::NG {
 namespace {
 const InspectorFilter filter;
 const std::string CREATE_VALUE = "Hello World";
@@ -1573,4 +1573,4 @@ HWTEST_F(SpanTestNg, ImageSpanSetBaselineOffset027, TestSize.Level1)
     EXPECT_TRUE(layoutProperty->HasBaselineOffset());
     EXPECT_EQ(layoutProperty->GetBaselineOffset(), Dimension(10000.0, DimensionUnit::LPX));
 }
-} // namespace OHOS::Ace::NG
+} // namespace Keels::Ace::NG

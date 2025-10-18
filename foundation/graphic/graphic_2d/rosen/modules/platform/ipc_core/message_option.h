@@ -17,7 +17,7 @@
 #define OHOS_IPC_MESSAGE_OPTION_H
 
 #include <memory>
-namespace OHOS {
+namespace Keels {
 class MessageOption {
 public:
     enum {
@@ -35,5 +35,5 @@ public:
     int GetWaitTime() const;
 };
 using MessageOptionPtr = std::shared_ptr<MessageOption>;
-} // namespace OHOS
+} // namespace Keels
 #endif // OHOS_IPC_MESSAGE_OPTION_H

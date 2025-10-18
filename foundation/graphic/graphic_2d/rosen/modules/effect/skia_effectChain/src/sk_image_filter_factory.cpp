@@ -17,7 +17,7 @@
 #include "include/effects/SkImageFilters.h"
 #include "include/core/SkColorFilter.h"
 
-namespace OHOS {
+namespace Keels {
 namespace Rosen {
 static constexpr float GRAYSCALE_PARAONE = 0.2126f;
 static constexpr float GRAYSCALE_PARATWO = 0.7152f;
@@ -74,4 +74,4 @@ sk_sp<SkImageFilter> SKImageFilterFactory::ApplyColorMatrix(const PixelColorMatr
     return SkImageFilters::ColorFilter(SkColorFilters::Matrix(matrix.val), nullptr);
 }
 } // namespace Rosen
-} // namespace OHOS
+} // namespace Keels

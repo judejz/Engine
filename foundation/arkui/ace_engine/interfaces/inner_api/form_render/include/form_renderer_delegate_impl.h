@@ -18,7 +18,7 @@
 
 #include "form_renderer_delegate_stub.h"
 
-namespace OHOS {
+namespace Keels {
 namespace Ace {
 /**
  * @class FormRendererDelegate
@@ -35,7 +35,7 @@ public:
      * @param want The want.
      */
     int32_t OnSurfaceCreate(const std::shared_ptr<Rosen::RSSurfaceNode>& surfaceNode,
-        const OHOS::AppExecFwk::FormJsInfo& formJsInfo, const AAFwk::Want& want) override;
+        const Keels::AppExecFwk::FormJsInfo& formJsInfo, const AAFwk::Want& want) override;
     /**
      * @brief OnActionEvent.
      * @param action The action.
@@ -64,7 +64,7 @@ public:
     int32_t OnGetRectRelativeToWindow(int32_t& top, int32_t& left) override;
 
     void SetSurfaceCreateEventHandler(std::function<void(const std::shared_ptr<Rosen::RSSurfaceNode>&,
-            const OHOS::AppExecFwk::FormJsInfo&, const AAFwk::Want&)>&& listener);
+            const Keels::AppExecFwk::FormJsInfo&, const AAFwk::Want&)>&& listener);
     void SetActionEventHandler(std::function<void(const std::string&)>&& listener);
     void SetErrorEventHandler(std::function<void(const std::string&, const std::string&)>&& listener);
     void SetSurfaceChangeEventHandler(std::function<void(float width, float height, float borderWidth)>&& listener);
@@ -74,7 +74,7 @@ public:
 
 private:
     std::function<void(
-        const std::shared_ptr<Rosen::RSSurfaceNode>&, const OHOS::AppExecFwk::FormJsInfo&, const AAFwk::Want&)>
+        const std::shared_ptr<Rosen::RSSurfaceNode>&, const Keels::AppExecFwk::FormJsInfo&, const AAFwk::Want&)>
         surfaceCreateEventHandler_;
     std::function<void(const std::string&)> actionEventHandler_;
     std::function<void(const std::string&, const std::string&)> errorEventHandler_;
@@ -84,5 +84,5 @@ private:
     std::function<void(int32_t&, int32_t&)> getRectRelativeToWindowHandler_;
 };
 } // namespace Ace
-} // namespace OHOS
+} // namespace Keels
 #endif // FOUNDATION_ACE_INTERFACE_INNERKITS_FORM_RENDERER_DELEGATE_IMPL_H

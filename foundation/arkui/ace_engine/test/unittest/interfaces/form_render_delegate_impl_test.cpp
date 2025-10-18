@@ -19,7 +19,7 @@
 using namespace testing;
 using namespace testing::ext;
 
-namespace OHOS::Ace {
+namespace Keels::Ace {
 namespace {
 constexpr double FORM_WIDTH = 100.0f;
 constexpr double FORM_HEIGHT = 100.0f;
@@ -38,9 +38,9 @@ public:
         constexpr uint32_t createCode = static_cast<uint32_t>(IFormRendererDelegate::Message::ON_SURFACE_CREATE);
         std::string surfaceNodeName = "ArkTSCardNode";
         struct Rosen::RSSurfaceNodeConfig surfaceNodeConfig = { .SurfaceNodeName = surfaceNodeName };
-        OHOS::AppExecFwk::FormJsInfo formJsInfo;
-        OHOS::AAFwk::Want want;
-        std::shared_ptr<Rosen::RSSurfaceNode> rsNode = OHOS::Rosen::RSSurfaceNode::Create(surfaceNodeConfig, true);
+        Keels::AppExecFwk::FormJsInfo formJsInfo;
+        Keels::AAFwk::Want want;
+        std::shared_ptr<Rosen::RSSurfaceNode> rsNode = Keels::Rosen::RSSurfaceNode::Create(surfaceNodeConfig, true);
         MessageParcel createData;
         createData.WriteInterfaceToken(FormRendererDelegateImpl::GetDescriptor());
         rsNode->SetId(1);
@@ -64,8 +64,8 @@ HWTEST_F(FormRenderDelegateImplTest, FormRenderDelegateImplTest_001, TestSize.Le
 {
     GTEST_LOG_(INFO) << "FormRenderDelegateImplTest_001 start";
     sptr<FormRendererDelegateImpl> renderDelegate = new FormRendererDelegateImpl();
-    OHOS::AAFwk::Want want;
-    OHOS::AppExecFwk::FormJsInfo formJsInfo;
+    Keels::AAFwk::Want want;
+    Keels::AppExecFwk::FormJsInfo formJsInfo;
     formJsInfo.bundleName = "bundleName";
     formJsInfo.moduleName = "moduleName";
     formJsInfo.formId = -1;
@@ -73,7 +73,7 @@ HWTEST_F(FormRenderDelegateImplTest, FormRenderDelegateImplTest_001, TestSize.Le
 
     std::string surfaceNodeName = "ArkTSCardNode";
     struct Rosen::RSSurfaceNodeConfig surfaceNodeConfig = { .SurfaceNodeName = surfaceNodeName };
-    std::shared_ptr<Rosen::RSSurfaceNode> rsNode = OHOS::Rosen::RSSurfaceNode::Create(surfaceNodeConfig, true);
+    std::shared_ptr<Rosen::RSSurfaceNode> rsNode = Keels::Rosen::RSSurfaceNode::Create(surfaceNodeConfig, true);
     EXPECT_EQ(renderDelegate->OnSurfaceCreate(rsNode, formJsInfo, want), ERR_INVALID_DATA);
 
     formJsInfo.formId = 1;
@@ -81,7 +81,7 @@ HWTEST_F(FormRenderDelegateImplTest, FormRenderDelegateImplTest_001, TestSize.Le
 
     std::string onSurfaceCreateKey;
     auto onSurfaceCreate = [&onSurfaceCreateKey](const std::shared_ptr<Rosen::RSSurfaceNode>& /* surfaceNode */,
-                               const OHOS::AppExecFwk::FormJsInfo& /* info */,
+                               const Keels::AppExecFwk::FormJsInfo& /* info */,
                                const AAFwk::Want& /* want */) { onSurfaceCreateKey = CHECK_KEY; };
     renderDelegate->SetSurfaceCreateEventHandler(std::move(onSurfaceCreate));
     EXPECT_EQ(renderDelegate->OnSurfaceCreate(rsNode, formJsInfo, want), ERR_OK);
@@ -216,11 +216,11 @@ HWTEST_F(FormRenderDelegateImplTest, FormRenderDelegateImplTest_008, TestSize.Le
 {
     auto renderDelegate = SurfaceCreateOnFormRendererDelegateImpl();
     uint64_t surfaceId = 1;
-    OHOS::AppExecFwk::FormJsInfo formJsInfo;
+    Keels::AppExecFwk::FormJsInfo formJsInfo;
 
     constexpr uint32_t reUseCode = static_cast<uint32_t>(IFormRendererDelegate::Message::ON_SURFACE_REUSE);
     MessageParcel reUseData;
-    OHOS::AAFwk::Want want;
+    Keels::AAFwk::Want want;
     reUseData.WriteInterfaceToken(FormRendererDelegateImpl::GetDescriptor());
     reUseData.WriteUint64(surfaceId);
     reUseData.WriteParcelable(&formJsInfo);
@@ -260,7 +260,7 @@ HWTEST_F(FormRenderDelegateImplTest, FormRenderDelegateImplTest_010, TestSize.Le
     constexpr uint32_t code = static_cast<uint32_t>(IFormRendererDelegate::Message::ON_SURFACE_CREATE);
     std::string surfaceNodeName = "ArkTSCardNode";
     struct Rosen::RSSurfaceNodeConfig surfaceNodeConfig = { .SurfaceNodeName = surfaceNodeName };
-    std::shared_ptr<Rosen::RSSurfaceNode> rsNode = OHOS::Rosen::RSSurfaceNode::Create(surfaceNodeConfig, true);
+    std::shared_ptr<Rosen::RSSurfaceNode> rsNode = Keels::Rosen::RSSurfaceNode::Create(surfaceNodeConfig, true);
 
     MessageParcel data;
     data.WriteInterfaceToken(FormRendererDelegateImpl::GetDescriptor());
@@ -282,8 +282,8 @@ HWTEST_F(FormRenderDelegateImplTest, FormRenderDelegateImplTest_011, TestSize.Le
     constexpr uint32_t code = static_cast<uint32_t>(IFormRendererDelegate::Message::ON_SURFACE_CREATE);
     std::string surfaceNodeName = "ArkTSCardNode";
     struct Rosen::RSSurfaceNodeConfig surfaceNodeConfig = { .SurfaceNodeName = surfaceNodeName };
-    OHOS::AppExecFwk::FormJsInfo formJsInfo;
-    std::shared_ptr<Rosen::RSSurfaceNode> rsNode = OHOS::Rosen::RSSurfaceNode::Create(surfaceNodeConfig, true);
+    Keels::AppExecFwk::FormJsInfo formJsInfo;
+    std::shared_ptr<Rosen::RSSurfaceNode> rsNode = Keels::Rosen::RSSurfaceNode::Create(surfaceNodeConfig, true);
 
     MessageParcel data;
     data.WriteInterfaceToken(FormRendererDelegateImpl::GetDescriptor());
@@ -304,11 +304,11 @@ HWTEST_F(FormRenderDelegateImplTest, FormRenderDelegateImplTest_012, TestSize.Le
 {
     auto renderDelegate = SurfaceCreateOnFormRendererDelegateImpl();
     uint64_t surfaceId = 2;
-    OHOS::AppExecFwk::FormJsInfo formJsInfo;
+    Keels::AppExecFwk::FormJsInfo formJsInfo;
 
     constexpr uint32_t reUseCode = static_cast<uint32_t>(IFormRendererDelegate::Message::ON_SURFACE_REUSE);
     MessageParcel reUseData;
-    OHOS::AAFwk::Want want;
+    Keels::AAFwk::Want want;
     reUseData.WriteInterfaceToken(FormRendererDelegateImpl::GetDescriptor());
     reUseData.WriteUint64(surfaceId);
     reUseData.WriteParcelable(&formJsInfo);
@@ -348,7 +348,7 @@ HWTEST_F(FormRenderDelegateImplTest, FormRenderDelegateImplTest_014, TestSize.Le
 {
     auto renderDelegate = SurfaceCreateOnFormRendererDelegateImpl();
     uint64_t surfaceId = 2;
-    OHOS::AppExecFwk::FormJsInfo formJsInfo;
+    Keels::AppExecFwk::FormJsInfo formJsInfo;
 
     constexpr uint32_t reUseCode = static_cast<uint32_t>(IFormRendererDelegate::Message::ON_SURFACE_REUSE);
     MessageParcel reUseData;
@@ -370,7 +370,7 @@ HWTEST_F(FormRenderDelegateImplTest, FormRenderDelegateImplTest_015, TestSize.Le
 {
     auto renderDelegate = SurfaceCreateOnFormRendererDelegateImpl();
     uint64_t surfaceId = 2;
-    OHOS::AppExecFwk::FormJsInfo formJsInfo;
+    Keels::AppExecFwk::FormJsInfo formJsInfo;
 
     constexpr uint32_t reUseCode = static_cast<uint32_t>(IFormRendererDelegate::Message::ON_SURFACE_REUSE);
     MessageParcel reUseData;
@@ -532,4 +532,4 @@ HWTEST_F(FormRenderDelegateImplTest, FormRenderDelegateImplTest_022, TestSize.Le
     EXPECT_EQ(reUseAns, ERR_OK);
 }
 
-} // namespace OHOS::Ace
+} // namespace Keels::Ace

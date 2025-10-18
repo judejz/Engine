@@ -22,7 +22,7 @@
 #include "core/components_ng/layout/layout_algorithm.h"
 #include "core/components_ng/layout/layout_wrapper.h"
 
-namespace OHOS::Ace::NG {
+namespace Keels::Ace::NG {
 
 class ACE_EXPORT NavBarLayoutAlgorithm : public LayoutAlgorithm {
     DECLARE_ACE_TYPE(NavBarLayoutAlgorithm, LayoutAlgorithm);
@@ -37,6 +37,6 @@ private:
     ACE_DISALLOW_COPY_AND_MOVE(NavBarLayoutAlgorithm);
 };
 
-} // namespace OHOS::Ace::NG
+} // namespace Keels::Ace::NG
 
 #endif // FOUNDATION_ACE_FRAMEWORKS_CORE_COMPONENTS_NG_PATTERN_NAVIGATION_NAV_BAR_LAYOUT_ALGORITHM_H

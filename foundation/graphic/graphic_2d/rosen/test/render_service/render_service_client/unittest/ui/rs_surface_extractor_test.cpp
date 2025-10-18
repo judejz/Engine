@@ -20,7 +20,7 @@
 using namespace testing;
 using namespace testing::ext;
 
-namespace OHOS::Rosen {
+namespace Keels::Rosen {
 class RSSurfaceExtractorTest : public testing::Test {
 public:
     static void SetUpTestCase();
@@ -53,4 +53,4 @@ HWTEST_F(RSSurfaceExtractorTest, ExtractRSSurface001, TestSize.Level1)
     auto node = RSSurfaceExtractor::ExtractRSSurface(nullptr);
     ASSERT_TRUE(node == nullptr);
 }
-} // namespace OHOS::Rosen
+} // namespace Keels::Rosen

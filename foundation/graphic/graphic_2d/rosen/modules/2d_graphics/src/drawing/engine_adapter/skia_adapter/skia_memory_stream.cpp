@@ -17,7 +17,7 @@
 
 #include "include/core/SkStream.h"
 
-namespace OHOS {
+namespace Keels {
 namespace Rosen {
 namespace Drawing {
 SkiaMemoryStream::SkiaMemoryStream() : skMemoryStream_(std::make_unique<SkMemoryStream>()) {}
@@ -32,4 +32,4 @@ std::unique_ptr<SkMemoryStream> SkiaMemoryStream::GetSkMemoryStream()
 }
 } // namespace Drawing
 } // namespace Rosen
-} // namespace OHOS
+} // namespace Keels

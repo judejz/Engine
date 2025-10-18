@@ -18,7 +18,7 @@
 
 #include "core/components_ng/syntax/if_else_model.h"
 
-namespace OHOS::Ace::Framework {
+namespace Keels::Ace::Framework {
 
 class IfElseModelImpl : public IfElseModel {
 public:
@@ -33,5 +33,5 @@ public:
     }
 };
 
-} // namespace OHOS::Ace::Framework
+} // namespace Keels::Ace::Framework
 #endif // FRAMEWORKS_BRIDGE_DECLARATIVE_FRONTEND_MODEL_IF_ELSE_IMPL_H

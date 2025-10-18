@@ -25,7 +25,7 @@
 #include "ffi_remote_data.h"
 #include "hap_module_info.h"
 
-namespace OHOS {
+namespace Keels {
 namespace AbilityRuntime {
 namespace Platform {
 
@@ -51,5 +51,5 @@ private:
 CConfiguration CallConvertConfig(std::shared_ptr<Configuration> configuration);
 } // namespace Platform
 } // namespace AbilityRuntime
-} // namespace OHOS
+} // namespace Keels
 #endif // FOUNDATION_ABILITY_RUNTIME_CROSS_PLATFORM_INTERFACES_KITS_NATIVE_APPKIT_CJ_ABILITY_STAGE_CONTEXT_H

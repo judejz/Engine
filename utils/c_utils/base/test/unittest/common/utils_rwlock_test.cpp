@@ -21,7 +21,7 @@
 using namespace testing::ext;
 using namespace std;
 
-namespace OHOS {
+namespace Keels {
 namespace {
 
 class UtilsRWLockTest : public testing::Test {};
@@ -118,4 +118,4 @@ HWTEST_F(UtilsRWLockTest, testRWLock002, TestSize.Level1)
     EXPECT_EQ(readOut1, readOut2);
 }
 }  // namespace
-}  // namespace OHOS
+}  // namespace Keels

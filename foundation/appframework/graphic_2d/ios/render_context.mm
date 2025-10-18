@@ -30,7 +30,7 @@
 #include "platform/common/rs_system_properties.h"
 #endif
 
-namespace OHOS {
+namespace Keels {
 namespace Rosen {
 constexpr int32_t EGL_CONTEXT_CLIENT_VERSION_NUM = 2;
 constexpr char CHARACTER_WHITESPACE = ' ';
@@ -398,4 +398,4 @@ RenderContextFactory& RenderContextFactory::GetInstance()
     return rf;
 }
 } // namespace Rosen
-} // namespace OHOS
+} // namespace Keels

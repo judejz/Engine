@@ -21,7 +21,7 @@
 #include "core/components_ng/syntax/if_else_node.h"
 #include "core/components_ng/syntax/syntax_item.h"
 
-namespace OHOS::Ace {
+namespace Keels::Ace {
 
 IfElseModel* IfElseModel::GetInstance()
 {
@@ -80,4 +80,4 @@ bool IfElseModelNG::CanRetake(const std::string& id)
 
 } // namespace NG
 
-} // namespace OHOS::Ace
+} // namespace Keels::Ace

@@ -20,8 +20,8 @@
 #include "core/components_ng/pattern/flex/flex_model.h"
 #include "core/components_ng/pattern/linear_layout/row_model_ng.h"
 
-using namespace OHOS::Ace;
-using namespace OHOS::Ace::Framework;
+using namespace Keels::Ace;
+using namespace Keels::Ace::Framework;
 
 namespace {
 constexpr FlexAlign FLEX_ALIGNS[] = { FlexAlign::AUTO, FlexAlign::FLEX_START, FlexAlign::CENTER, FlexAlign::FLEX_END,

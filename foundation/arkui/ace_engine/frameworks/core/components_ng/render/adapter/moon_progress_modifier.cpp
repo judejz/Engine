@@ -25,7 +25,7 @@
 #include "core/components_ng/render/drawing_prop_convertor.h"
 #include "core/pipeline_ng/pipeline_context.h"
 
-namespace OHOS::Ace::NG {
+namespace Keels::Ace::NG {
 namespace {
 constexpr int32_t DIFFUSE_DURATION = 300;
 constexpr float INITIAL_RATIO = 1.0f;
@@ -324,4 +324,4 @@ void MoonProgressModifier::RemoveVisibleChange()
     pipeline->RemoveWindowStateChangedCallback(node->GetId());
     hasVisibleChangeRegister_ = false;
 }
-} // namespace OHOS::Ace::NG
+} // namespace Keels::Ace::NG

@@ -33,7 +33,7 @@
 using namespace testing;
 using namespace testing::ext;
 
-namespace OHOS::Ace::NG {
+namespace Keels::Ace::NG {
 namespace {
 const std::string TEST_TAG("test");
 constexpr int32_t CHILD_COUNT_0 = 0;
@@ -1541,4 +1541,4 @@ HWTEST_F(CustomTestNg, CustomTest037, TestSize.Level1)
     test.Measure(AceType::RawPtr(layoutWrapper));
     EXPECT_FALSE(measureFuncFlag);
 }
-} // namespace OHOS::Ace::NG
+} // namespace Keels::Ace::NG

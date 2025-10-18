@@ -19,7 +19,7 @@
 #include <sys/time.h>
 #include "platform/common/rs_log.h"
 
-namespace OHOS {
+namespace Keels {
 namespace Rosen {
 std::unique_ptr<RSVsyncClient> RSVsyncClient::Create()
 {
@@ -75,4 +75,4 @@ void RSVsyncClientWindows::VsyncThreadMain()
     }
 }
 } // namespace Rosen
-} // namespace OHOS
+} // namespace Keels

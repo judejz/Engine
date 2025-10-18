@@ -122,7 +122,7 @@ def build_header(file_path):
         '#ifndef {}\n'\
         '#define {}\n'\
         '\n'\
-        'namespace OHOS::Ace {{\n'\
+        'namespace Keels::Ace {{\n'\
         '\n'
 
     new_content = begin_str.format(define, define)
@@ -138,7 +138,7 @@ def build_header(file_path):
             row = ''.join((row, str(values['offset'])))
         row = ''.join((row, ';\n'))
         new_content = ''.join((new_content, row))
-    end_str = '{}constexpr uint32_t THEME_SELECT_CLICKED_COLOR = THEME_PICKER_PRESS_COLOR;\n}} // namespace OHOS::Ace\n\n'\
+    end_str = '{}constexpr uint32_t THEME_SELECT_CLICKED_COLOR = THEME_PICKER_PRESS_COLOR;\n}} // namespace Keels::Ace\n\n'\
         '#endif // {}'
     write_file(file_path, end_str.format(new_content, define))
 
@@ -196,7 +196,7 @@ def build_cpp(file_path, platform):
         '#include \"core/components/theme/theme_constants_defines.h\"\n'\
         '\n'\
         '\n'\
-        'namespace OHOS::Ace {\n\n'
+        'namespace Keels::Ace {\n\n'
     fun_str = 'const ResValueWrapper ThemeConstants::get{}style(const uint32_t key) {{\n'.format(platform)
     fun_str = fun_str + '    switch(key) {\n'
     end_str = '        default: return ResValueWrapper { .type = ThemeConstantsType::ERROR };\n    }\n}\n}'

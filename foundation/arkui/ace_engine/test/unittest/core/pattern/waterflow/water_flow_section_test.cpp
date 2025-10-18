@@ -17,7 +17,7 @@
 
 #include "frameworks/core/components_ng/pattern/waterflow/water_flow_sections.h"
 
-namespace OHOS::Ace::NG {
+namespace Keels::Ace::NG {
 using namespace testing;
 using namespace testing::ext;
 
@@ -107,4 +107,4 @@ HWTEST_F(WaterFlowSectionTest, CAPI001, TestSize.Level1)
     EXPECT_EQ(startIdx, 7);
     EXPECT_EQ(s.sections_.size(), 11);
 }
-} // namespace OHOS::Ace::NG
+} // namespace Keels::Ace::NG

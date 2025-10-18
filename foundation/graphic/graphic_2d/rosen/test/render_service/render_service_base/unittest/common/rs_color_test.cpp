@@ -22,7 +22,7 @@
 using namespace testing;
 using namespace testing::ext;
 
-namespace OHOS::Rosen {
+namespace Keels::Rosen {
 class RSColorTest : public testing::Test {
 public:
     static void SetUpTestCase();
@@ -278,4 +278,4 @@ HWTEST_F(RSColorTest, MultiplyAlphaTest, TestSize.Level1)
     color.MultiplyAlpha(1.0f);
     EXPECT_EQ(color.GetAlpha(), 0);
 }
-} // namespace OHOS::Rosen
+} // namespace Keels::Rosen

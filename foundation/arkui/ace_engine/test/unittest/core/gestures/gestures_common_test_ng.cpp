@@ -17,4 +17,4 @@
 using namespace testing;
 using namespace testing::ext;
 
-namespace OHOS::Ace::NG {} // namespace OHOS::Ace::NG
+namespace Keels::Ace::NG {} // namespace Keels::Ace::NG

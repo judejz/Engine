@@ -25,7 +25,7 @@
 #include "core/components_ng/pattern/text_drag/text_drag_overlay_modifier.h"
 #include "core/components_ng/pattern/text_drag/text_drag_pattern.h"
 
-namespace OHOS::Ace::NG {
+namespace Keels::Ace::NG {
 class TextDragPattern;
 
 class RichEditorDragOverlayModifier : public TextDragOverlayModifier {
@@ -33,7 +33,7 @@ class RichEditorDragOverlayModifier : public TextDragOverlayModifier {
 
 public:
     RichEditorDragOverlayModifier(
-        const WeakPtr<OHOS::Ace::NG::Pattern>& pattern, const WeakPtr<TextPattern>& hostPattern)
+        const WeakPtr<Keels::Ace::NG::Pattern>& pattern, const WeakPtr<TextPattern>& hostPattern)
         : TextDragOverlayModifier(pattern), hostPattern_(hostPattern)
     {
         firstHandle_ = AceType::MakeRefPtr<PropertyRectF>(RectF(0, 0, 0, 0));
@@ -145,6 +145,6 @@ private:
     RefPtr<PropertyInt> selectedColor_;
     ACE_DISALLOW_COPY_AND_MOVE(RichEditorDragOverlayModifier);
 };
-} // namespace OHOS::Ace::NG
+} // namespace Keels::Ace::NG
 
 #endif // FOUNDATION_ACE_FRAMEWORKS_CORE_COMPONENTS_NG_PATTERNS_RICH_EDITOR_DRAG_RICH_EDITOR_DRAG_OVERLAY_MODIFIER_H

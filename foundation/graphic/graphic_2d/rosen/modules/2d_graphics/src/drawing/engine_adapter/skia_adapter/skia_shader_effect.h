@@ -20,7 +20,7 @@
 
 #include "impl_interface/shader_effect_impl.h"
 
-namespace OHOS {
+namespace Keels {
 namespace Rosen {
 namespace Drawing {
 class SkiaShaderEffect : public ShaderEffectImpl {
@@ -77,5 +77,5 @@ private:
 };
 } // namespace Drawing
 } // namespace Rosen
-} // namespace OHOS
+} // namespace Keels
 #endif

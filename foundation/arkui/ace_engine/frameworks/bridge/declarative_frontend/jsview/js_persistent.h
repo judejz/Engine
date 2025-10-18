@@ -20,7 +20,7 @@
 #include "bridge/declarative_frontend/engine/bindings.h"
 #include "frameworks/bridge/declarative_frontend/engine/js_types.h"
 
-namespace OHOS::Ace::Framework {
+namespace Keels::Ace::Framework {
 
 class JSPersistent final : public Referenced {
 public:
@@ -46,5 +46,5 @@ private:
     bool needCrossThread_ = false;
 };
 
-} // namespace OHOS::Ace::Framework
+} // namespace Keels::Ace::Framework
 #endif // FRAMEWORKS_BRIDGE_DECLARATIVE_FRONTEND_JS_VIEW_JS_PERSISTENT_H

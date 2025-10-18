@@ -54,7 +54,7 @@
 #include "core/components/toast/toast_theme.h"
 #include "core/components/text_field/textfield_theme.h"
 #include "core/components_ng/pattern/app_bar/app_bar_theme.h"
-namespace OHOS::Ace::NG {
+namespace Keels::Ace::NG {
 namespace {
 constexpr int8_t LEFT_GRADIENT = 0;
 constexpr int8_t RIGHT_GRADIENT = 1;
@@ -3004,4 +3004,4 @@ bool TabBarPattern::IsValidIndex(int32_t index)
     }
     return true;
 }
-} // namespace OHOS::Ace::NG
+} // namespace Keels::Ace::NG

@@ -19,8 +19,8 @@
 #include "frameworks/core/common/container.h"
 #include "frameworks/core/common/container_scope.h"
 
-using namespace OHOS::Ace;
-using namespace OHOS::Ace::Framework;
+using namespace Keels::Ace;
+using namespace Keels::Ace::Framework;
 
 extern "C" {
 void FfiOHOSAceFrameworkPostTaskToMainThread(void (*callback)())

@@ -20,7 +20,7 @@
 #include <memory>
 #include <pthread.h>
 
-namespace OHOS {
+namespace Keels {
 
 ThreadPool::ThreadPool(const std::string& name)
     : myName_(name), maxTaskNum_(0), running_(false)
@@ -127,4 +127,4 @@ void ThreadPool::WorkInThread()
     }
 }
 
-} // namespace OHOS
+} // namespace Keels

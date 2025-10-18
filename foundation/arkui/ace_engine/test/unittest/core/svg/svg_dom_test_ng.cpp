@@ -29,7 +29,7 @@
 using namespace testing;
 using namespace testing::ext;
 
-namespace OHOS::Ace::NG {
+namespace Keels::Ace::NG {
 namespace {
 const Size LAYOUT = { 400, 500 };
 const Size SVG_SIZE = { 50, 50 };
@@ -67,4 +67,4 @@ HWTEST_F(SvgDomTestNg, SvgDom002, TestSize.Level1)
     EXPECT_FLOAT_EQ(svgContentSize.Width(), SVG_SIZE.Width());
     EXPECT_FLOAT_EQ(svgContentSize.Height(), SVG_SIZE.Height());
 }
-} // namespace OHOS::Ace::NG
+} // namespace Keels::Ace::NG

@@ -21,7 +21,7 @@
 #include <include/core/SkSurface.h>
 #include <memory>
 
-namespace OHOS {
+namespace Keels {
 namespace Rosen {
 class RSSurfaceFrameWindows : public RSSurfaceFrame {
 public:
@@ -49,6 +49,6 @@ private:
 };
 
 } // namespace Rosen
-} // namespace OHOS
+} // namespace Keels
 
 #endif // RENDER_SERVICE_BASE_SRC_PLATFORM_WINDOWS_RS_SURFACE_FRAME_WINDOWS_H

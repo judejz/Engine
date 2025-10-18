@@ -33,7 +33,7 @@
 #include "base/want/want_wrap.h"
 #include "core/components_ng/property/measure_property.h"
 
-namespace OHOS::Ace {
+namespace Keels::Ace {
 enum class ImageAnalyzerState;
 using OnAnalyzedCallback = std::optional<std::function<void(ImageAnalyzerState)>>;
 using OnTextSelectedCallback = std::function<void()>;
@@ -94,7 +94,7 @@ struct ImageAnalyzerInnerConfig {
     Status menuStatus = Status::MENU_SHOW;
     OnTextSelectedCallback onTextSelected;
     void* pixelmapNapiVal = nullptr;
-    OHOS::Ace::TouchInfo touchInfo;
+    Keels::Ace::TouchInfo touchInfo;
 
     void UpdateFromInfo(const PixelMapInfo& info)
     {
@@ -105,5 +105,5 @@ struct ImageAnalyzerInnerConfig {
         overlayOffset = info.overlayOffset;
     }
 };
-} // namespace OHOS::Ace
+} // namespace Keels::Ace
 #endif // FOUNDATION_ACE_INTERFACE_INNERKITS_PROPERTIES_IMAGE_ANALYZER_H

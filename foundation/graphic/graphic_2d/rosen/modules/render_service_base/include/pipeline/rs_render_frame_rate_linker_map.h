@@ -21,7 +21,7 @@
 #include "common/rs_macros.h"
 #include "pipeline/rs_render_frame_rate_linker.h"
 
-namespace OHOS {
+namespace Keels {
 namespace Rosen {
 class RSRenderFrameRateLinker;
 class RSB_EXPORT RSRenderFrameRateLinkerMap final {
@@ -51,6 +51,6 @@ private:
     friend class RSMainThread;
 };
 } // namespace Rosen
-} // namespace OHOS
+} // namespace Keels
 
 #endif // RENDER_SERVICE_CLIENT_CORE_PIPELINE_RS_RENDER_FRAME_RATE_LINKER_MAP_H

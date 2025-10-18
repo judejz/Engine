@@ -30,7 +30,7 @@
 using namespace testing;
 using namespace testing::ext;
 
-namespace OHOS::Ace::NG {
+namespace Keels::Ace::NG {
 namespace {
 const std::string NODE_TAG("node");
 const std::string LIST_TAG("List");
@@ -664,4 +664,4 @@ HWTEST_F(ForEachSyntaxTestNg, ForEachInitAllChildrenDragManagerTest001, TestSize
     forEachNode->SetOnMove(SetOnMoveTestNg);
     forEachNode->InitAllChildrenDragManager(true);
 }
-} // namespace OHOS::Ace::NG
+} // namespace Keels::Ace::NG

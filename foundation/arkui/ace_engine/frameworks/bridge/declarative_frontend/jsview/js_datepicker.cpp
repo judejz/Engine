@@ -41,7 +41,7 @@
 #include "frameworks/bridge/declarative_frontend/ark_theme/theme_apply/js_date_picker_theme.h"
 #include "frameworks/bridge/declarative_frontend/ark_theme/theme_apply/js_time_picker_theme.h"
 
-namespace OHOS::Ace {
+namespace Keels::Ace {
 namespace {
 const DimensionOffset DATEPICKER_OFFSET_DEFAULT_TOP = DimensionOffset(0.0_vp, 40.0_vp);
 const std::vector<DialogAlignment> DIALOG_ALIGNMENT = { DialogAlignment::TOP, DialogAlignment::CENTER,
@@ -139,9 +139,9 @@ TimePickerDialogModel* TimePickerDialogModel::GetInstance()
     }
     return timePickerDialogInstance_.get();
 }
-} // namespace OHOS::Ace
+} // namespace Keels::Ace
 
-namespace OHOS::Ace::Framework {
+namespace Keels::Ace::Framework {
 namespace {
 JSRef<JSVal> DatePickerChangeEventToJSValue(const DatePickerChangeEvent& eventInfo)
 {
@@ -1853,4 +1853,4 @@ PickerDate JSTimePickerDialog::ParseDate(const JSRef<JSVal>& dateVal)
     }
     return pickerDate;
 }
-} // namespace OHOS::Ace::Framework
+} // namespace Keels::Ace::Framework

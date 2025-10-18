@@ -18,9 +18,9 @@
 #include "common.h"
 #include "texture_encoder.h"
 
-namespace OHOS {
+namespace Keels {
 namespace ImagePlugin {
 bool CheckValidParam(const TextureEncodeOptions* encodeParams);
 } // namespace ImagePlugin
-} // namespace OHOS
+} // namespace Keels
 #endif // CHECKPARA_H

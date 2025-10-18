@@ -31,7 +31,7 @@
 using namespace testing;
 using namespace testing::ext;
 
-namespace OHOS::Ace {
+namespace Keels::Ace {
 namespace {
 constexpr double STROKE_OPACITY = 1.0;
 constexpr double STROKE_MITER_LIMIT = 1.0;
@@ -272,4 +272,4 @@ HWTEST_F(ShapePainterTestNg, ShapePainterTestNg006, TestSize.Level1)
     EXPECT_TRUE(shapePaintProperty.HasFill());
     EXPECT_TRUE(shapePaintProperty.HasFillOpacity());
 }
-} // namespace OHOS::Ace
+} // namespace Keels::Ace

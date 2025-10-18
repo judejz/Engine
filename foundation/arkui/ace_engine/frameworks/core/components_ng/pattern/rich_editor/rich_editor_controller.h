@@ -20,7 +20,7 @@
 #include "core/components_ng/pattern/rich_editor/rich_editor_model.h"
 #include "core/components_ng/pattern/rich_editor/rich_editor_base_controller.h"
 
-namespace OHOS::Ace::NG {
+namespace Keels::Ace::NG {
 class RichEditorPattern;
 
 class ACE_EXPORT RichEditorController : public RichEditorBaseController, public RichEditorControllerBase {
@@ -44,5 +44,5 @@ public:
 private:
     struct UpdateSpanStyle updateSpanStyle_;
 };
-} // namespace OHOS::Ace::NG
+} // namespace Keels::Ace::NG
 #endif // FOUNDATION_ACE_FRAMEWORKS_CORE_COMPONENTS_NG_PATTERN_RICH_EDITOR_RICH_EDITOR_CONTROLLER_H

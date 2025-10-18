@@ -18,8 +18,8 @@
 #include "core/components_ng/base/inspector_filter.h"
 #include "core/components_v2/grid_layout/grid_container_utils.h"
 
-namespace OHOS::Ace::NG {
-using OHOS::Ace::V2::GridContainerUtils;
+namespace Keels::Ace::NG {
+using Keels::Ace::V2::GridContainerUtils;
 void GridRowLayoutProperty::ToJsonValue(std::unique_ptr<JsonValue>& json, const InspectorFilter& filter) const
 {
     LayoutProperty::ToJsonValue(json, filter);
@@ -61,4 +61,4 @@ void GridRowLayoutProperty::ToJsonValue(std::unique_ptr<JsonValue>& json, const 
     }
     json->PutExtAttr("direction", std::to_string(columns).c_str(), filter);
 }
-} // namespace OHOS::Ace::NG
+} // namespace Keels::Ace::NG

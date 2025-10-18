@@ -20,7 +20,7 @@
 #include "image_plugin_type.h"
 #include "input_data_stream.h"
 
-namespace OHOS {
+namespace Keels {
 namespace ImagePlugin {
 class HeifDecoderInterface {
 public:
@@ -32,6 +32,6 @@ public:
     virtual uint32_t OnGetPixels(const Size& dstSize, const uint32_t dstRowBytes, DecodeContext& context) = 0;
 };
 } // namespace ImagePlugin
-} // namespace OHOS
+} // namespace Keels
 
 #endif // HEIF_DECODER_INTERFACE_H

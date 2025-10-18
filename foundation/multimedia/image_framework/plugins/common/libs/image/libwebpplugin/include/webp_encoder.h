@@ -20,9 +20,9 @@
 #include "webp/encode.h"
 #include "src/images/SkImageEncoderFns.h"
 #include "include/core/SkStream.h"
-namespace OHOS {
+namespace Keels {
 namespace ImagePlugin {
-class WebpEncoder : public AbsImageEncoder, public OHOS::MultimediaPlugin::PluginClassBase {
+class WebpEncoder : public AbsImageEncoder, public Keels::MultimediaPlugin::PluginClassBase {
 public:
     WebpEncoder();
     ~WebpEncoder() override;
@@ -78,6 +78,6 @@ private:
     size_t iccSize_ { 0 };
 };
 } // namespace ImagePlugin
-} // namespace OHOS
+} // namespace Keels
 
 #endif // WEBP_ENCODER_H

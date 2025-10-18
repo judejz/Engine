@@ -21,7 +21,7 @@
 
 #include "common/rs_macros.h"
 
-namespace OHOS {
+namespace Keels {
 namespace Rosen {
 
 // Used for refresh rate decisions in the HGM module
@@ -34,6 +34,6 @@ struct EventInfo {
 };
 
 } // namespace Rosen
-} // namespace OHOS
+} // namespace Keels
 
 #endif

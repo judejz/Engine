@@ -23,7 +23,7 @@
 #include "core/pipeline_ng/pipeline_context.h"
 #include "core/interfaces/native/node/node_adapter_impl.h"
 
-namespace OHOS::Ace::NG {
+namespace Keels::Ace::NG {
 const std::string DEFAULT_ROWS_TEMPLATE = "1fr";
 const std::string DEFAULT_COLUMNS_TEMPLATE = "1fr";
 constexpr Dimension DEFAULT_COLUMNS_GAP = 0.0_fp;
@@ -71,7 +71,7 @@ void SetGridColumnsGap(ArkUINodeHandle node, const struct ArkUIResourceLength* c
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_VOID(frameNode);
-    auto unitEnum = static_cast<OHOS::Ace::DimensionUnit>(columnsGap->unit);
+    auto unitEnum = static_cast<Keels::Ace::DimensionUnit>(columnsGap->unit);
     Dimension gap;
     if (unitEnum == DimensionUnit::CALC) {
         gap = CalcDimension(columnsGap->string, DimensionUnit::CALC);
@@ -95,7 +95,7 @@ void SetGridRowsGap(ArkUINodeHandle node, const struct ArkUIResourceLength* rows
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_VOID(frameNode);
-    auto unitEnum = static_cast<OHOS::Ace::DimensionUnit>(rowsGap->unit);
+    auto unitEnum = static_cast<Keels::Ace::DimensionUnit>(rowsGap->unit);
     Dimension gap;
     if (unitEnum == DimensionUnit::CALC) {
         gap = CalcDimension(rowsGap->string, DimensionUnit::CALC);
@@ -134,7 +134,7 @@ void SetGridScrollBarWidth(ArkUINodeHandle node, ArkUI_Float32 value, int32_t un
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_VOID(frameNode);
-    Dimension scrollBarWidth = Dimension(value, static_cast<OHOS::Ace::DimensionUnit>(unit));
+    Dimension scrollBarWidth = Dimension(value, static_cast<Keels::Ace::DimensionUnit>(unit));
     GridModelNG::SetScrollBarWidth(frameNode, scrollBarWidth);
 }
 
@@ -502,4 +502,4 @@ void ResetOnGridScrollIndex(ArkUINodeHandle node)
     GridModelNG::SetOnScrollIndex(frameNode, nullptr);
 }
 } // namespace NodeModifier
-} // namespace OHOS::Ace::NG
+} // namespace Keels::Ace::NG

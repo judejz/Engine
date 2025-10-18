@@ -17,7 +17,7 @@
 using namespace testing;
 using namespace testing::ext;
 
-namespace OHOS::Ace::NG {
+namespace Keels::Ace::NG {
 class RecognizerGroupTestNg : public GesturesCommonTestNg {
 public:
     static void SetUpTestSuite();
@@ -332,4 +332,4 @@ HWTEST_F(RecognizerGroupTestNg, RecognizerGroupTest012, TestSize.Level1)
     auto result = recognizerTest->IsReady();
     EXPECT_EQ(result, false);
 }
-}; // namespace OHOS::Ace::NG
+}; // namespace Keels::Ace::NG

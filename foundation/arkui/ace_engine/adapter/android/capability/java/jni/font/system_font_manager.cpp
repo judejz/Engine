@@ -16,7 +16,7 @@
 
 #include "adapter/android/capability/java/jni/font/system_font_jni.h"
 
-namespace OHOS::Ace::Platform {
+namespace Keels::Ace::Platform {
 
 std::unique_ptr<FontInfoMap> SystemFontManager::fontInfoMap_ = nullptr;
 
@@ -66,4 +66,4 @@ void SystemFontManager::GetSystemFontInfoMap()
         }
     }
 }
-} // namespace OHOS::Ace::Platform
+} // namespace Keels::Ace::Platform

@@ -19,7 +19,7 @@
 #include "base/memory/ace_type.h"
 #include "core/components_ng/event/event_hub.h"
 
-namespace OHOS::Ace::NG {
+namespace Keels::Ace::NG {
 class TabContentEventHub : public EventHub {
     DECLARE_ACE_TYPE(TabContentEventHub, EventHub)
 public:
@@ -54,6 +54,6 @@ private:
     std::function<void()> onWillShowEvent_;
     std::function<void()> onWillHideEvent_;
 };
-} // namespace OHOS::Ace::NG
+} // namespace Keels::Ace::NG
 
 #endif // FOUNDATION_ACE_FRAMEWORKS_CORE_COMPONENTS_NG_PATTERNS_TABS_TAB_CONTENT_EVENT_HUB_H

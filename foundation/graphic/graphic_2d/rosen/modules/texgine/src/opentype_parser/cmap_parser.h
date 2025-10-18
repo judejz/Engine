@@ -21,7 +21,7 @@
 
 #include "ranges.h"
 
-namespace OHOS {
+namespace Keels {
 namespace Rosen {
 namespace TextEngine {
 struct CmapSubtable;
@@ -57,6 +57,6 @@ private:
 };
 } // namespace TextEngine
 } // namespace Rosen
-} // namespace OHOS
+} // namespace Keels
 
 #endif // ROSEN_MODULES_TEXGINE_SRC_OPENTYPE_PARSER_CMAP_PARSER_H

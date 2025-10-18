@@ -18,7 +18,7 @@
 #include "filter_para.h"
 #include "common/rs_vector2.h"
 
-namespace OHOS {
+namespace Keels {
 namespace Rosen {
 class FlyOutPara : public FilterPara {
 public:
@@ -53,5 +53,5 @@ private:
     uint32_t flyMode_ = 0;
 };
 } // namespace Rosen
-} // namespace OHOS
+} // namespace Keels
 #endif // UIEFFECT_FILTER_FLY_OUT_PARA_H

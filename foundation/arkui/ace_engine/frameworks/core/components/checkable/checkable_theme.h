@@ -22,7 +22,7 @@
 #include "core/components/theme/theme_constants.h"
 #include "core/components/theme/theme_constants_defines.h"
 
-namespace OHOS::Ace {
+namespace Keels::Ace {
 
 class CheckableTheme : public virtual Theme {
     DECLARE_ACE_TYPE(CheckableTheme, Theme);
@@ -487,6 +487,6 @@ public:
     };
 };
 
-} // namespace OHOS::Ace
+} // namespace Keels::Ace
 
 #endif // FOUNDATION_ACE_FRAMEWORKS_CORE_COMPONENTS_CHECKABLE_CHECKABLE_THEME_H

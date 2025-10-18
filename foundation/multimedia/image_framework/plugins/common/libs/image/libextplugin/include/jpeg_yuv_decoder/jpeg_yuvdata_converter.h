@@ -18,7 +18,7 @@
 
 #include <cstdint>
 
-namespace OHOS {
+namespace Keels {
 namespace ImagePlugin {
 
 #define YUVCOMPONENT_MAX 4
@@ -46,5 +46,5 @@ int I411ToNV21_wrapper(const YuvPlaneInfo& src, const YuvPlaneInfo& dest);
 
 int I400ToI420_wrapper(const YuvPlaneInfo& src, const YuvPlaneInfo& dest);
 } // namespace ImagePlugin
-} // namespace OHOS
+} // namespace Keels
 #endif

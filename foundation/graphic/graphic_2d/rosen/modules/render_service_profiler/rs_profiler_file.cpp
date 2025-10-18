@@ -26,7 +26,7 @@
 
 #include "rs_profiler_cache.h"
 
-namespace OHOS::Rosen {
+namespace Keels::Rosen {
 
 RSFile::RSFile() = default;
 
@@ -639,4 +639,4 @@ void RSFile::AddHeaderFirstFrame(const std::string& dataFirstFrame)
     wasChanged_ = true;
 }
 
-} // namespace OHOS::Rosen
+} // namespace Keels::Rosen

@@ -21,7 +21,7 @@
 #include "core/pipeline/base/element_register.h"
 #include "core/pipeline_ng/pipeline_context.h"
 
-namespace OHOS::Ace::NG {
+namespace Keels::Ace::NG {
 
 // REPEAT
 RefPtr<RepeatNode> RepeatNode::GetOrCreateRepeatNode(int32_t nodeId)
@@ -131,4 +131,4 @@ void RepeatNode::InitAllChildrenDragManager(bool init)
     // To do
 }
 
-} // namespace OHOS::Ace::NG
+} // namespace Keels::Ace::NG

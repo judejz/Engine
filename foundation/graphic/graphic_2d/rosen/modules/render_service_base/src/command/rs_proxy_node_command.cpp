@@ -20,7 +20,7 @@
 #include "pipeline/rs_render_node_gc.h"
 #include "platform/common/rs_log.h"
 
-namespace OHOS {
+namespace Keels {
 namespace Rosen {
 void ProxyNodeCommandHelper::Create(RSContext& context, NodeId id, NodeId targetId)
 {
@@ -38,4 +38,4 @@ void ProxyNodeCommandHelper::ResetContextVariableCache(RSContext& context, NodeI
     }
 }
 } // namespace Rosen
-} // namespace OHOS
+} // namespace Keels

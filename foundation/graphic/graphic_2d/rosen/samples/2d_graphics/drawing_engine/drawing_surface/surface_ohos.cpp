@@ -24,7 +24,7 @@
 #endif
 #include "surface_ohos_raster.h"
 
-namespace OHOS {
+namespace Keels {
 namespace Rosen {
 SurfaceOhos::SurfaceOhos(const sptr<Surface>& producer) : producer_(producer)
 {
@@ -63,4 +63,4 @@ std::shared_ptr<SurfaceBase> SurfaceOhos::CreateSurface(sptr<Surface> surface)
     return producer;
 }
 } // namespace Rosen
-} // namespace OHOS
+} // namespace Keels

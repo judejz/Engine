@@ -32,7 +32,7 @@
 using namespace testing;
 using namespace testing::ext;
 
-namespace OHOS {
+namespace Keels {
 namespace Rosen {
 class RSPropertiesPainterTest : public testing::Test {
 public:
@@ -1651,4 +1651,4 @@ HWTEST_F(RSPropertiesPainterTest, DrawForegroundFilter002, TestSize.Level1)
     RSPropertiesPainter::DrawForegroundFilter(properties, canvas);
 }
 } // namespace Rosen
-} // namespace OHOS
+} // namespace Keels

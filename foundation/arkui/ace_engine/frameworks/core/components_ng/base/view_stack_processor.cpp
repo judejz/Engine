@@ -24,7 +24,7 @@
 #include "core/components_ng/syntax/if_else_node.h"
 #include "core/components_v2/inspector/inspector_constants.h"
 
-namespace OHOS::Ace::NG {
+namespace Keels::Ace::NG {
 namespace {
 const RefPtr<UINode> INVALID_NODE = nullptr;
 }
@@ -255,7 +255,7 @@ ScopedViewStackProcessor::ScopedViewStackProcessor(int32_t containerId)
 
 ScopedViewStackProcessor::~ScopedViewStackProcessor()
 {
-    ViewStackProcessor::GetInstance()->SetRebuildContainerId(OHOS::Ace::INSTANCE_ID_UNDEFINED);
+    ViewStackProcessor::GetInstance()->SetRebuildContainerId(Keels::Ace::INSTANCE_ID_UNDEFINED);
     std::swap(instance_, ViewStackProcessor::instance);
 }
-} // namespace OHOS::Ace::NG
+} // namespace Keels::Ace::NG

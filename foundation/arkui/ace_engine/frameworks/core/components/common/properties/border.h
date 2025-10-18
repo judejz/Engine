@@ -23,7 +23,7 @@
 #include "core/components/common/properties/border_image_edge.h"
 #include "core/components/common/properties/radius.h"
 
-namespace OHOS::Ace {
+namespace Keels::Ace {
 
 // Border of a box, contains four borderEdges: left, top, right, bottom.
 // And four radius: topLeftRadius, topRightRadius, bottomLeftRadius, bottomRightRadius.
@@ -345,6 +345,6 @@ private:
     Radius bottomRightRadius_;
 };
 
-} // namespace OHOS::Ace
+} // namespace Keels::Ace
 
 #endif // FOUNDATION_ACE_FRAMEWORKS_CORE_COMPONENTS_BASE_PROPERTIES_BORDER_H

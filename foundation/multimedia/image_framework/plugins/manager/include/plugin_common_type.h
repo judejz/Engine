@@ -20,7 +20,7 @@
 #include <string>
 #include "attr_data.h"
 
-namespace OHOS {
+namespace Keels {
 namespace MultimediaPlugin {
 struct ClassInfo {
     std::string packageName;
@@ -32,6 +32,6 @@ struct ClassInfo {
 constexpr uint32_t UINT16_MAX_VALUE = 0xFFFFUL;
 constexpr uint32_t UINT32_MAX_VALUE = 0xFFFFFFFFUL;
 } // namespace MultimediaPlugin
-} // namespace OHOS
+} // namespace Keels
 
 #endif // PLUGIN_COMMON_TYPE_H

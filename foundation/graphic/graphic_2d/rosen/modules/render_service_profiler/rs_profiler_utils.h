@@ -26,7 +26,7 @@
 #include "common/rs_macros.h"
 #endif // REPLAY_TOOL_CLIENT
 
-namespace OHOS::Rosen {
+namespace Keels::Rosen {
 
 class RSB_EXPORT Utils final {
 public:
@@ -284,6 +284,6 @@ public:
 protected:
     std::vector<std::string> args_;
 };
-} // namespace OHOS::Rosen
+} // namespace Keels::Rosen
 
 #endif // RS_PROFILER_UTILS_H

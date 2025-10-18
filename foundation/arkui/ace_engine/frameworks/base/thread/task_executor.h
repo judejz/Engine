@@ -24,7 +24,7 @@
 #include "base/utils/noncopyable.h"
 #include "base/log/log.h"
 
-namespace OHOS::Ace {
+namespace Keels::Ace {
 
 // 1. Must be consistent with AppExecFwk::EventQueue::Priority.
 // 2. Do not use this ability arbitrarily.
@@ -467,6 +467,6 @@ private:
     TaskExecutor::TaskType type_;
 };
 
-} // namespace OHOS::Ace
+} // namespace Keels::Ace
 
 #endif // FOUNDATION_ACE_FRAMEWORKS_BASE_THREAD_TASK_EXECUTOR_H

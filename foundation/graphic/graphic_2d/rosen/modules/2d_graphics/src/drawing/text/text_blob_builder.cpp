@@ -18,7 +18,7 @@
 #include "impl_factory.h"
 #include "impl_interface/text_blob_builder_impl.h"
 
-namespace OHOS {
+namespace Keels {
 namespace Rosen {
 namespace Drawing {
 TextBlobBuilder::TextBlobBuilder() : textBlobBuilderImpl_(ImplFactory::CreateTextBlobBuilderImpl()) {}
@@ -39,4 +39,4 @@ const TextBlobBuilder::RunBuffer& TextBlobBuilder::AllocRunRSXform(const Font& f
 }
 } // namespace Drawing
 } // namespace Rosen
-} // namespace OHOS
+} // namespace Keels

@@ -22,7 +22,7 @@
 #include "core/components_ng/base/ui_node.h"
 #include "core/components_v2/inspector/inspector_constants.h"
 
-namespace OHOS::Ace::NG {
+namespace Keels::Ace::NG {
 
 class ACE_EXPORT IfElseNode : public UINode {
     DECLARE_ACE_TYPE(IfElseNode, UINode);
@@ -62,6 +62,6 @@ private:
     ACE_DISALLOW_COPY_AND_MOVE(IfElseNode);
 };
 
-} // namespace OHOS::Ace::NG
+} // namespace Keels::Ace::NG
 
 #endif // FOUNDATION_ACE_FRAMEWORKS_CORE_COMPONENTS_NG_SYNTAX_IF_ELSE_NODE_H

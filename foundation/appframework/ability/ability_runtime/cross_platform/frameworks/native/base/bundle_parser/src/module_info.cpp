@@ -18,7 +18,7 @@
 #include "json_util.h"
 #include "nlohmann/json.hpp"
 
-namespace OHOS {
+namespace Keels {
 namespace AppExecFwk {
 namespace {
 const std::string MODULE_INFO_MODULE_SOURCE_DIR = "moduleSourceDir";
@@ -42,4 +42,4 @@ void from_json(const nlohmann::json& jsonObject, ModuleInfo& moduleInfo)
         JsonType::STRING, false, parseResult, ArrayType::NOT_ARRAY);
 }
 } // namespace AppExecFwk
-} // namespace OHOS
+} // namespace Keels

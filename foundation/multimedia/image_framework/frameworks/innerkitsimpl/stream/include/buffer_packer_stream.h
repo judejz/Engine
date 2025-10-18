@@ -20,7 +20,7 @@
 #include "nocopyable.h"
 #include "packer_stream.h"
 
-namespace OHOS {
+namespace Keels {
 namespace Media {
 class BufferPackerStream : public PackerStream {
 public:
@@ -50,6 +50,6 @@ private:
     int64_t offset_ = 0;
 };
 } // namespace Media
-} // namespace OHOS
+} // namespace Keels
 
 #endif // FRAMEWORKS_INNERKITSIMPL_STREAM_INCLUDE_BUFFER_PACKER_STREAM_H

@@ -32,7 +32,7 @@
 
 #include "hilog/log.h"
 
-namespace OHOS::HiviewDFX {
+namespace Keels::HiviewDFX {
     #define RESMGR_HILOGE(tag, fmt, ...) HILOG_IMPL(LOG_CORE, LOG_ERROR, 0xD001E00, tag, fmt, ##__VA_ARGS__)
     #define RESMGR_HILOGW(tag, fmt, ...) HILOG_IMPL(LOG_CORE, LOG_WARN, 0xD001E00, tag, fmt, ##__VA_ARGS__)
     #define RESMGR_HILOGI(tag, fmt, ...) HILOG_IMPL(LOG_CORE, LOG_INFO, 0xD001E00, tag, fmt, ##__VA_ARGS__)
@@ -40,13 +40,13 @@ namespace OHOS::HiviewDFX {
     #define RESMGR_HILOGF(tag, fmt, ...) HILOG_IMPL(LOG_CORE, LOG_FATAL, 0xD001E00, tag, fmt, ##__VA_ARGS__)
 }
 
-namespace OHOS {
+namespace Keels {
 namespace Global {
 namespace Resource {
 extern LogLevel g_logLevel;
 } // namespace Resource
 } // namespace Global
-} // namespace OHOS
+} // namespace Keels
 
 #else
 

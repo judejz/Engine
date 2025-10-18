@@ -28,7 +28,7 @@ using namespace testing::ext;
 
 class BorderPropertyTestNg : public testing::Test {};
 
-namespace OHOS::Ace::NG {
+namespace Keels::Ace::NG {
 namespace {
 const InspectorFilter filter;
 }
@@ -318,4 +318,4 @@ HWTEST_F(BorderPropertyTestNg, BorderPropertyTestNg007, TestSize.Level1)
     borderWidthProperty2.SetBorderWidth(dimenTemp);
     EXPECT_EQ(borderWidthProperty, borderWidthProperty2);
 }
-} // namespace OHOS::Ace::NG
+} // namespace Keels::Ace::NG

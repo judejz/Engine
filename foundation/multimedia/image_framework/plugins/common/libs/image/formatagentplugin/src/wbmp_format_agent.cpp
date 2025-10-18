@@ -26,7 +26,7 @@
 #undef LOG_TAG
 #define LOG_TAG "WbmpFormatAgent"
 
-namespace OHOS {
+namespace Keels {
 namespace ImagePlugin {
 using namespace ImagePlugin;
 using namespace MultimediaPlugin;
@@ -123,4 +123,4 @@ bool WbmpFormatAgent::CheckFormat(const void* headerData, uint32_t dataSize)
     return true;
 }
 } // namespace ImagePlugin
-} // namespace OHOS
+} // namespace Keels

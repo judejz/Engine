@@ -27,7 +27,7 @@
 #include "core/interfaces/native/node/node_textpicker_modifier.h"
 #include "core/pipeline/base/element_register.h"
 
-namespace OHOS::Ace::NG {
+namespace Keels::Ace::NG {
 namespace {
 constexpr uint32_t DEFAULT_BG_COLOR = 0xFF007DFF;
 const int32_t ERROR_INT_CODE = -1;
@@ -36,7 +36,7 @@ constexpr int32_t POS_1 = 1;
 constexpr int32_t POS_2 = 2;
 constexpr int NUM_3 = 3;
 const char DEFAULT_DELIMITER = '|';
-const std::vector<OHOS::Ace::FontStyle> FONT_STYLES = { OHOS::Ace::FontStyle::NORMAL, OHOS::Ace::FontStyle::ITALIC };
+const std::vector<Keels::Ace::FontStyle> FONT_STYLES = { Keels::Ace::FontStyle::NORMAL, Keels::Ace::FontStyle::ITALIC };
 std::string g_strValue;
 
 void SetTimepickerSelected(ArkUINodeHandle node, ArkUI_Uint32 hour, ArkUI_Uint32 minute)
@@ -277,7 +277,7 @@ ArkUI_CharPtr GetTimepickerSelectedTextStyle(ArkUINodeHandle node)
     g_strValue = g_strValue + StringUtils::ToString(pickerTextStyle.fontWeight.value_or(FontWeight::W100)) + ";";
     g_strValue = g_strValue + families + ";";
     g_strValue =
-        g_strValue + StringUtils::ToStringNDK(pickerTextStyle.fontStyle.value_or(OHOS::Ace::FontStyle::NORMAL));
+        g_strValue + StringUtils::ToStringNDK(pickerTextStyle.fontStyle.value_or(Keels::Ace::FontStyle::NORMAL));
     return g_strValue.c_str();
 }
 
@@ -305,7 +305,7 @@ ArkUI_CharPtr GetTimepickerTextStyle(ArkUINodeHandle node)
     g_strValue = g_strValue + StringUtils::ToString(pickerTextStyle.fontWeight.value_or(FontWeight::W100)) + ";";
     g_strValue = g_strValue + families + ";";
     g_strValue =
-        g_strValue + StringUtils::ToStringNDK(pickerTextStyle.fontStyle.value_or(OHOS::Ace::FontStyle::NORMAL));
+        g_strValue + StringUtils::ToStringNDK(pickerTextStyle.fontStyle.value_or(Keels::Ace::FontStyle::NORMAL));
     return g_strValue.c_str();
 }
 
@@ -333,7 +333,7 @@ ArkUI_CharPtr GetTimepickerDisappearTextStyle(ArkUINodeHandle node)
     g_strValue = g_strValue + StringUtils::ToString(pickerTextStyle.fontWeight.value_or(FontWeight::W100)) + ";";
     g_strValue = g_strValue + families + ";";
     g_strValue =
-        g_strValue + StringUtils::ToStringNDK(pickerTextStyle.fontStyle.value_or(OHOS::Ace::FontStyle::NORMAL));
+        g_strValue + StringUtils::ToStringNDK(pickerTextStyle.fontStyle.value_or(Keels::Ace::FontStyle::NORMAL));
     return g_strValue.c_str();
 }
 
@@ -421,4 +421,4 @@ void SetTimePickerOnChange(ArkUINodeHandle node, void* extraParam)
     TimePickerModelNG::SetOnChange(frameNode, std::move(onChange));
 }
 } // namespace NodeModifier
-} // namespace OHOS::Ace::NG
+} // namespace Keels::Ace::NG

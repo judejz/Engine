@@ -19,7 +19,7 @@
 #include <functional>
 #include <string>
 
-namespace OHOS::Ace {
+namespace Keels::Ace {
 class FrameTraceAdapter {
 public:
     FrameTraceAdapter() = default;
@@ -37,5 +37,5 @@ public:
     }
     virtual void SetFrameTraceLimit() {}
 };
-} // namespace OHOS::Ace
+} // namespace Keels::Ace
 #endif

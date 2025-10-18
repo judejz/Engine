@@ -26,9 +26,9 @@
 #include "memory_manager.h"
 
 using namespace testing::ext;
-using namespace OHOS::Media;
+using namespace Keels::Media;
 
-namespace OHOS {
+namespace Keels {
 namespace Multimedia {
 static const std::string IMAGE_INPUT_JPEG_PATH = "/data/local/tmp/image/test.jpg";
 class PostProcTest : public testing::Test {
@@ -1030,4 +1030,4 @@ HWTEST_F(PostProcTest, ScalePixelMapExTest001, TestSize.Level3)
     GTEST_LOG_(INFO) << "PostProcTest: ScalePixelMapExTest001 end";
 }
 } // namespace Multimedia
-} // namespace OHOS
+} // namespace Keels

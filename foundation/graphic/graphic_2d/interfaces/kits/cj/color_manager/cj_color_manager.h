@@ -20,9 +20,9 @@
 #include "color_space.h"
 #include "ffi_remote_data.h"
 
-namespace OHOS {
+namespace Keels {
 namespace ColorManager {
-class CjColorManager : public OHOS::FFI::FFIData {
+class CjColorManager : public Keels::FFI::FFIData {
 public:
     explicit CjColorManager(std::shared_ptr<ColorSpace> ptr);
     ~CjColorManager() override
@@ -39,23 +39,23 @@ public:
     uint32_t GetColorSpaceName(int32_t* errCode);
     std::array<float, DIMES_2> GetWhitePoint(int32_t* errCode);
     float GetGamma(int32_t* errCode);
-    OHOS::FFI::RuntimeType* GetRuntimeType() override
+    Keels::FFI::RuntimeType* GetRuntimeType() override
     {
         return GetClassType();
     }
 
 private:
-    friend class OHOS::FFI::RuntimeType;
-    friend class OHOS::FFI::TypeBase;
-    static OHOS::FFI::RuntimeType* GetClassType()
+    friend class Keels::FFI::RuntimeType;
+    friend class Keels::FFI::TypeBase;
+    static Keels::FFI::RuntimeType* GetClassType()
     {
-        static OHOS::FFI::RuntimeType runtimeType =
-            OHOS::FFI::RuntimeType::Create<OHOS::FFI::FFIData>("CjColorManager");
+        static Keels::FFI::RuntimeType runtimeType =
+            Keels::FFI::RuntimeType::Create<Keels::FFI::FFIData>("CjColorManager");
         return &runtimeType;
     }
     std::shared_ptr<ColorSpace> colorSpaceToken_;
 };
 } // namespace ColorManager
-} // namespace OHOS
+} // namespace Keels
 
 #endif // OHOS_CJ_COLOR_MANAGER_H

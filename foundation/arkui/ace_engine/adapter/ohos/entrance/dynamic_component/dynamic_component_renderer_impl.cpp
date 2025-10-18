@@ -36,7 +36,7 @@
 #include "core/pipeline/pipeline_context.h"
 #include "core/pipeline_ng/pipeline_context.h"
 
-namespace OHOS::Ace::NG {
+namespace Keels::Ace::NG {
 namespace {
 constexpr int32_t WORKER_ERROR = 10002;
 constexpr char PARAM_NAME_RESTRICTED_WORKER_ERROR[] = "restrictedWorkerError";
@@ -165,7 +165,7 @@ void DynamicComponentRendererImpl::RegisterSizeChangedCallback()
     CHECK_NULL_VOID(uiContent_);
     auto container = Container::GetContainer(uiContent_->GetInstanceId());
     CHECK_NULL_VOID(container);
-    auto frontend = AceType::DynamicCast<OHOS::Ace::FormFrontendDeclarative>(container->GetFrontend());
+    auto frontend = AceType::DynamicCast<Keels::Ace::FormFrontendDeclarative>(container->GetFrontend());
     CHECK_NULL_VOID(frontend);
     auto delegate = frontend->GetDelegate();
     CHECK_NULL_VOID(delegate);
@@ -535,4 +535,4 @@ void DynamicComponentRendererImpl::Dump(RendererDumpInfo& rendererDumpInfo)
 {
     rendererDumpInfo = rendererDumpInfo_;
 }
-} // namespace OHOS::Ace::NG
+} // namespace Keels::Ace::NG

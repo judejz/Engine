@@ -17,7 +17,7 @@
 
 #include "base/memory/referenced.h"
 
-namespace OHOS::Ace::NG {
+namespace Keels::Ace::NG {
 
 RefPtr<ColorFilter> ColorFilter::MakeFromMatrix(const float rowMajor[20])
 {
@@ -34,4 +34,4 @@ sk_sp<SkColorFilter> SkiaColorFilter::GetSkColorFilter() const
     return rawColorFilter_;
 }
 
-} // namespace OHOS::Ace::NG
+} // namespace Keels::Ace::NG

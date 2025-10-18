@@ -17,7 +17,7 @@
 #include "base/geometry/dimension.h"
 #include "core/components_ng/pattern/particle/particle_model_ng.h"
 
-namespace OHOS::Ace::NG {
+namespace Keels::Ace::NG {
 namespace {
 void SetDisturbanceField(ArkUINodeHandle node, const ArkUIInt32orFloat32* values, ArkUI_Int32 length)
 {
@@ -97,4 +97,4 @@ const CJUIParticleModifier* GetCJUIParticleModifier()
     return &modifier;
 }
 } // namespace NodeModifier
-} // namespace OHOS::Ace::NG
+} // namespace Keels::Ace::NG

@@ -20,12 +20,12 @@
 #include "core/accessibility/accessibility_node.h"
 #include "core/accessibility/accessibility_utils.h"
 
-namespace OHOS::Accessibility {
+namespace Keels::Accessibility {
 class AccessibilityElementInfo;
 class AccessibilityEventInfo;
-} // namespace OHOS::Accessibility
+} // namespace Keels::Accessibility
 
-namespace OHOS::Ace {
+namespace Keels::Ace {
 
 struct AccessibilityEvent {
     int64_t nodeId = 0;
@@ -183,6 +183,6 @@ private:
     bool isReg_ = false;
 };
 
-} // namespace OHOS::Ace
+} // namespace Keels::Ace
 
 #endif // FOUNDATION_ACE_FRAMEWORKS_CORE_ACCESSIBILITY_ACCESSIBILITY_MANAGER_H

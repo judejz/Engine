@@ -30,7 +30,7 @@
 #undef LOG_TAG
 #define LOG_TAG "BmpDecoder"
 
-namespace OHOS {
+namespace Keels {
 namespace ImagePlugin {
 using namespace Media;
 using namespace std;
@@ -169,7 +169,7 @@ static uint32_t DmaMemAlloc(uint64_t count, DecodeContext& context, SkImageInfo&
     }
     void* nativeBuffer = sb.GetRefPtr();
     int32_t err = ImageUtils::SurfaceBuffer_Reference(nativeBuffer);
-    if (err != OHOS::GSERROR_OK) {
+    if (err != Keels::GSERROR_OK) {
         IMAGE_LOGE("NativeBufferReference failed");
         return ERR_DMA_DATA_ABNORMAL;
     }
@@ -393,4 +393,4 @@ SkColorType BmpDecoder::ConvertToColorType(PixelFormat format, PixelFormat& outp
     return kRGBA_8888_SkColorType;
 }
 } // namespace ImagePlugin
-} // namespace OHOS
+} // namespace Keels

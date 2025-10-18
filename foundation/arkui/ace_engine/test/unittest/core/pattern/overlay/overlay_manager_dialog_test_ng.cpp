@@ -78,7 +78,7 @@
 
 using namespace testing;
 using namespace testing::ext;
-namespace OHOS::Ace::NG {
+namespace Keels::Ace::NG {
 namespace {
 const std::string TEXT_TAG = "text";
 const OffsetF MENU_OFFSET(10.0, 10.0);
@@ -1556,4 +1556,4 @@ HWTEST_F(OverlayManagerDialogTestNg, DismissDialogTest013, TestSize.Level1)
     EXPECT_EQ(overlayManager->dialogMap_.size(), 4);
     EXPECT_FALSE(overlayManager->DialogInMapHoldingFocus());
 }
-} // namespace OHOS::Ace::NG
+} // namespace Keels::Ace::NG

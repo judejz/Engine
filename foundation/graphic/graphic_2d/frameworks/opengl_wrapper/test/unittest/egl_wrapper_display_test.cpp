@@ -23,7 +23,7 @@
 using namespace testing;
 using namespace testing::ext;
 
-namespace OHOS::Rosen {
+namespace Keels::Rosen {
 class EglWrapperDisplayTest : public testing::Test {
 public:
     static void SetUpTestCase() {}
@@ -829,4 +829,4 @@ HWTEST_F(EglWrapperDisplayTest, SwapBuffersWithDamageEXT002, Level1)
     ASSERT_EQ(EGL_FALSE, result);
 }
 
-} // namespace OHOS::Rosen
+} // namespace Keels::Rosen

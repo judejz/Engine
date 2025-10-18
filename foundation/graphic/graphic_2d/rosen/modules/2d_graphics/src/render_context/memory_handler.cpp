@@ -18,7 +18,7 @@
 #include <set>
 #include <cmath>
 
-namespace OHOS {
+namespace Keels {
 namespace Rosen {
 void MemoryHandler::ConfigureContext(Drawing::GPUContextOptions* context, const char* identity, const size_t size,
     const std::string& cacheFilePath, bool isUni)
@@ -61,4 +61,4 @@ std::string MemoryHandler::ClearShader()
     return "All shaders are cleaned, RAM freed: 0";
 }
 } // namespace Rosen
-} // namespace OHOS
+} // namespace Keels

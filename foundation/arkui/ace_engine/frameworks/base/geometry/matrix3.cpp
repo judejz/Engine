@@ -17,7 +17,7 @@
 
 #include "base/utils/utils.h"
 
-namespace OHOS::Ace {
+namespace Keels::Ace {
 void Matrix3::SetEntry(int32_t row, int32_t col, double value)
 {
     if ((row < 0 || row >= DIMENSION) || (col < 0 || col >= DIMENSION)) {
@@ -237,4 +237,4 @@ std::vector<double> MatrixN3::MapScalars(const std::vector<double>& src) const
     }
     return value;
 }
-} // namespace OHOS::Ace
+} // namespace Keels::Ace

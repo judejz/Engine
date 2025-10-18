@@ -23,7 +23,7 @@
 #include "core/components/video/video_utils.h"
 #include "core/components_ng/render/render_surface.h"
 
-namespace OHOS::Ace::NG {
+namespace Keels::Ace::NG {
 using PositionUpdatedEvent = std::function<void(uint32_t)>;
 using SeekDoneEvent = std::function<void(uint32_t)>;
 using StateChangedEvent = std::function<void(PlaybackStatus)>;
@@ -140,6 +140,6 @@ public:
 protected:
     ACE_DISALLOW_COPY_AND_MOVE(MediaPlayer);
 };
-} // namespace OHOS::Ace::NG
+} // namespace Keels::Ace::NG
 
 #endif // FOUNDATION_ACE_FRAMEWORKS_CORE_COMPONENTS_NG_PAINTS_MEDIA_PLAYER_H

@@ -18,7 +18,7 @@
 #include "base/log/log.h"
 #include "base/utils/utils.h"
 
-namespace OHOS::Ace {
+namespace Keels::Ace {
 namespace {
 
 const std::string CONFIGURATION_COLOR_MODE = "colorMode";
@@ -85,4 +85,4 @@ bool ResourceConfiguration::UpdateFromJsonString(const std::string jsonStr, uint
     return true;
 }
 
-} // namespace OHOS::Ace
+} // namespace Keels::Ace

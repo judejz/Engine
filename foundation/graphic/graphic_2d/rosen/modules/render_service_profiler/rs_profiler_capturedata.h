@@ -20,7 +20,7 @@
 #include <string>
 #include <vector>
 
-namespace OHOS::Rosen {
+namespace Keels::Rosen {
 
 class RSCaptureData final {
 public:
@@ -85,6 +85,6 @@ private:
     std::map<std::string, std::string> properties_;
 };
 
-} // namespace OHOS::Rosen
+} // namespace Keels::Rosen
 
 #endif // RS_PROFILER_CAPTUREDATA_H

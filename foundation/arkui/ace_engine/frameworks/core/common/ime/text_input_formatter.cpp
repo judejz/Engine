@@ -20,7 +20,7 @@
 #include "base/utils/string_utils.h"
 #include "core/common/ime/text_editing_value.h"
 
-namespace OHOS::Ace {
+namespace Keels::Ace {
 
 BlackListCharsFormatter::BlackListCharsFormatter(std::wregex&& regex) : regex_(regex) {}
 
@@ -85,4 +85,4 @@ void LengthLimitingFormatter::Format(const TextEditingValue& oldValue, TextEditi
     }
 }
 
-} // namespace OHOS::Ace
+} // namespace Keels::Ace

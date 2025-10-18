@@ -19,7 +19,7 @@
 #include "include/core/SkData.h"
 #include "impl_interface/data_impl.h"
 
-namespace OHOS {
+namespace Keels {
 namespace Rosen {
 namespace Drawing {
 class DRAWING_API SkiaData : public DataImpl {
@@ -65,6 +65,6 @@ private:
 };
 } // namespace Drawing
 } // namespace Rosen
-} // namespace OHOS
+} // namespace Keels
 
 #endif

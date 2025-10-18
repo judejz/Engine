@@ -18,7 +18,7 @@
 
 #include <cstdint>
 
-namespace OHOS::Ace {
+namespace Keels::Ace {
 
 struct TextRange {
     int32_t start = -1;
@@ -35,6 +35,6 @@ struct TextRange {
     }
 };
 
-} // namespace OHOS::Ace
+} // namespace Keels::Ace
 
 #endif // FOUNDATION_ACE_FRAMEWORKS_CORE_COMMON_IME_TEXT_RANGE_H

@@ -28,7 +28,7 @@ using namespace testing;
 using namespace testing::ext;
 using namespace std;
 
-namespace OHOS::Rosen {
+namespace Keels::Rosen {
 using GetPlatformDisplayExt = PFNEGLGETPLATFORMDISPLAYEXTPROC;
 constexpr const char* EGL_EXT_PLATFORM_WAYLAND = "EGL_EXT_platform_wayland";
 constexpr const char* EGL_KHR_PLATFORM_WAYLAND = "EGL_KHR_platform_wayland";
@@ -1164,4 +1164,4 @@ HWTEST_F(NativeImageTest, OH_ConsumerSurface_Create002, Function | MediumTest | 
     }
     std::cout << "10000 count total time, OH_ConsumerSurface_Create: " << totalTime << " us" << std::endl;
 }
-} // namespace OHOS::Rosen
+} // namespace Keels::Rosen

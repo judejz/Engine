@@ -23,7 +23,7 @@
 
 #include "base/utils/utils.h"
 
-namespace OHOS::Ace {
+namespace Keels::Ace {
 
 class Size {
 public:
@@ -234,6 +234,6 @@ private:
     double width_ = 0.0;
     double height_ = 0.0;
 };
-} // namespace OHOS::Ace
+} // namespace Keels::Ace
 
 #endif // FOUNDATION_ACE_FRAMEWORKS_BASE_GEOMETRY_SIZE_H

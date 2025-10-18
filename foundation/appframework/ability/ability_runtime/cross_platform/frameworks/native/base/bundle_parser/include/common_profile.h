@@ -18,7 +18,7 @@
 
 #include <string>
 
-namespace OHOS {
+namespace Keels {
 namespace AppExecFwk {
 namespace ProfileReader {
 // common tag
@@ -454,5 +454,5 @@ constexpr const char* PRELOADS_MODULE_NAME = "moduleName";
 extern thread_local int32_t parseResult;
 } // namespace Profile
 } // namespace AppExecFwk
-} // namespace OHOS
+} // namespace Keels
 #endif // FOUNDATION_APPEXECFWK_SERVICES_BUNDLEMGR_INCLUDE_COMMON_PROFILE_H

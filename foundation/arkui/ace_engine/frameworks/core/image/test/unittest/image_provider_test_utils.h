@@ -24,7 +24,7 @@
 #include "core/image/image_loader.h"
 #include "core/image/image_provider.h"
 
-namespace OHOS::Ace {
+namespace Keels::Ace {
 
 const std::string ASSET_IMAGE = "gifs/unbroken.gif";
 
@@ -80,6 +80,6 @@ std::vector<uint8_t> ReadFromFile(std::unique_ptr<FILE, decltype(&fclose)> file)
     return result;
 }
 
-} // namespace OHOS::Ace
+} // namespace Keels::Ace
 
 #endif // FOUNDATION_ACE_FRAMEWORKS_CORE_IMAGE_TEST_UNITTEST_IMAGE_PROVIDER_TEST_UTILS_H

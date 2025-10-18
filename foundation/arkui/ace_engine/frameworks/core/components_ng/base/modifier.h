@@ -47,7 +47,7 @@ enum class PropertyUnit {
     PIXEL_POSITION, // animatable properties are related to position of the object, the unit is pixels
 };
 
-namespace OHOS::Ace::NG {
+namespace Keels::Ace::NG {
 
 class ExtensionHandler;
 
@@ -438,6 +438,6 @@ private:
 using NodeAnimatablePropertyFloat = NodeAnimatableProperty<float, AnimatablePropertyFloat>;
 using NodeAnimatableArithmeticProperty =
     NodeAnimatableProperty<RefPtr<CustomAnimatableArithmetic>, AnimatableArithmeticProperty>;
-} // namespace OHOS::Ace::NG
+} // namespace Keels::Ace::NG
 
 #endif // FOUNDATION_ACE_FRAMEWORKS_CORE_COMPONENTS_NG_MODIFIER_H

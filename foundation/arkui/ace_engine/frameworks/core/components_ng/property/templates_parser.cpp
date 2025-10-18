@@ -21,7 +21,7 @@
 #include "base/utils/utils.h"
 #include "core/pipeline/pipeline_base.h"
 
-namespace OHOS::Ace::NG {
+namespace Keels::Ace::NG {
 namespace {
 constexpr double FULL_PERCENT = 100.0;
 constexpr uint32_t REPEAT_MIN_SIZE = 6;
@@ -503,4 +503,4 @@ std::pair<std::vector<double>, double> ParseTemplateArgs(
     }
     return NG::ParseArgsWithoutAutoFill(args, size, gap);
 }
-} // namespace OHOS::Ace::NG
+} // namespace Keels::Ace::NG

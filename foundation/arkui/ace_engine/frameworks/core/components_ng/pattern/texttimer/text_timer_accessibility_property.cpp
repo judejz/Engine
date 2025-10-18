@@ -19,7 +19,7 @@
 #include "core/components_ng/base/frame_node.h"
 #include "core/components_ng/pattern/texttimer/text_timer_pattern.h"
 
-namespace OHOS::Ace::NG {
+namespace Keels::Ace::NG {
 std::string TextTimerAccessibilityProperty::GetText() const
 {
     auto frameNode = host_.Upgrade();
@@ -28,4 +28,4 @@ std::string TextTimerAccessibilityProperty::GetText() const
     CHECK_NULL_RETURN(textLayoutProperty, "");
     return textLayoutProperty->GetContentValue("");
 }
-} // namespace OHOS::Ace::NG
+} // namespace Keels::Ace::NG

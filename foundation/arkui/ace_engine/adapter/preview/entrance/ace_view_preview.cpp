@@ -27,7 +27,7 @@
 #include "core/event/touch_event.h"
 #include "core/image/image_cache.h"
 
-namespace OHOS::Ace::Platform {
+namespace Keels::Ace::Platform {
 AceViewPreview* AceViewPreview::CreateView(int32_t instanceId, bool useCurrentEventRunner, bool usePlatformThread)
 {
     auto* aceView =
@@ -106,4 +106,4 @@ std::unique_ptr<DrawDelegate> AceViewPreview::GetDrawDelegate()
 
     return drawDelegate;
 }
-} // namespace OHOS::Ace::Platform
+} // namespace Keels::Ace::Platform

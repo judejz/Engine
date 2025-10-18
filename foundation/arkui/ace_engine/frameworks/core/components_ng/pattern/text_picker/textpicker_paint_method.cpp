@@ -23,7 +23,7 @@
 #include "core/components_ng/render/drawing_prop_convertor.h"
 #include "core/pipeline_ng/pipeline_context.h"
 
-namespace OHOS::Ace::NG {
+namespace Keels::Ace::NG {
 
 namespace {
 constexpr uint8_t ENABLED_ALPHA = 255;
@@ -235,4 +235,4 @@ void TextPickerPaintMethod::PaintDisable(RSCanvas& canvas, double X, double Y)
     canvas.DetachPen();
     canvas.DetachBrush();
 }
-} // namespace OHOS::Ace::NG
+} // namespace Keels::Ace::NG

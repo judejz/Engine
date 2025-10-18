@@ -22,13 +22,13 @@
 #include "priority_scheme.h"
 #include "vector"
 
-using OHOS::DelayedRefSingleton;
+using Keels::DelayedRefSingleton;
 using std::string;
 using std::vector;
 using namespace testing::ext;
-using namespace OHOS::MultimediaPlugin;
+using namespace Keels::MultimediaPlugin;
 
-namespace OHOS {
+namespace Keels {
 namespace Multimedia {
 class GstPluginFwTest : public testing::Test {
 public:
@@ -107,4 +107,4 @@ HWTEST_F(GstPluginFwTest, GstPluginFwTest004, TestSize.Level3)
     GTEST_LOG_(INFO) << "GstPluginFwTest: GstPluginFwTest004 end";
 }
 } // namespace Multimedia
-} // namespace OHOS
+} // namespace Keels

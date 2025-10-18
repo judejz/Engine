@@ -20,7 +20,7 @@
 #include "hilog.h"
 #include "stage_asset_provider.h"
 
-namespace OHOS {
+namespace Keels {
 namespace AbilityRuntime {
 namespace Platform {
 std::shared_ptr<StageAssetManager> StageAssetManager::GetInstance()
@@ -128,4 +128,4 @@ std::vector<uint8_t> StageAssetManager::GetAotBuffer(const std::string& fileName
 }
 } // namespace Platform
 } // namespace AbilityRuntime
-} // namespace OHOS
+} // namespace Keels

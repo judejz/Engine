@@ -22,7 +22,7 @@
 #include "base/memory/ace_type.h"
 #include "core/common/udmf/udmf_client.h"
 
-namespace OHOS::Ace {
+namespace Keels::Ace {
 class MockUdmfClient : public UdmfClient {
     DECLARE_ACE_TYPE(MockUdmfClient, UdmfClient);
 
@@ -74,5 +74,5 @@ public:
     ~MockUnifiedData() = default;
     MOCK_METHOD(int64_t, GetSize, (), (override));
 };
-} // namespace OHOS::Ace
+} // namespace Keels::Ace
 #endif // FOUNDATION_ACE_TEST_MOCK_CORE_COMMON_MOCK_UDMF_H

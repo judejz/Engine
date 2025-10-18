@@ -19,10 +19,10 @@
 #include "rosen_text/run.h"
 #include "txt/run.h"
 
-namespace OHOS {
+namespace Keels {
 namespace Rosen {
 namespace AdapterTxt {
-class RunImpl : public ::OHOS::Rosen::Run {
+class RunImpl : public ::Keels::Rosen::Run {
 public:
     explicit RunImpl(std::unique_ptr<SPText::Run> run);
 
@@ -38,6 +38,6 @@ private:
 };
 } // namespace AdapterTxt
 } // namespace Rosen
-} // namespace OHOS
+} // namespace Keels
 
 #endif // ROSEN_TEXT_ADAPTER_TXT_RUN_IMPL_H

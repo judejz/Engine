@@ -22,7 +22,7 @@
 #include "core/components_ng/property/property.h"
 #include "core/components_v2/inspector/inspector_constants.h"
 
-namespace OHOS::Ace {
+namespace Keels::Ace {
 
 std::unique_ptr<GridColModel> GridColModel::instance_;
 std::mutex GridColModel::mutex_;
@@ -46,9 +46,9 @@ GridColModel* GridColModel::GetInstance()
     return instance_.get();
 }
 
-} // namespace OHOS::Ace
+} // namespace Keels::Ace
 
-namespace OHOS::Ace::NG {
+namespace Keels::Ace::NG {
 
 void GridColModelNG::Create()
 {
@@ -109,4 +109,4 @@ void GridColModelNG::SetOrder(FrameNode* frameNode, const RefPtr<V2::GridContain
 {
     ACE_UPDATE_NODE_LAYOUT_PROPERTY(GridColLayoutProperty, Order, *order, frameNode);
 }
-} // namespace OHOS::Ace::NG
+} // namespace Keels::Ace::NG

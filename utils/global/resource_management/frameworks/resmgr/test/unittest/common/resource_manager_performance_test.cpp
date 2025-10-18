@@ -32,7 +32,7 @@
 #include "test_common.h"
 #include "utils/errors.h"
 
-using namespace OHOS::Global::Resource;
+using namespace Keels::Global::Resource;
 using namespace testing::ext;
 using namespace std;
 namespace {

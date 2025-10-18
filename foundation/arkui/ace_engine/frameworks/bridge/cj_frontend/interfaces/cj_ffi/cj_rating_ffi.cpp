@@ -31,8 +31,8 @@ constexpr double STEPS_DEFAULT = 0.5;
 } // namespace
 #endif
 
-using namespace OHOS::Ace;
-using namespace OHOS::Ace::Framework;
+using namespace Keels::Ace;
+using namespace Keels::Ace::Framework;
 
 extern "C" {
 void FfiOHOSAceFrameworkRatingCreate(double rating, bool indicator)

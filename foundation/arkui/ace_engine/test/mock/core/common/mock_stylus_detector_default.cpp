@@ -15,7 +15,7 @@
 
 #include "core/common/stylus/stylus_detector_default.h"
 
-namespace OHOS::Ace {
+namespace Keels::Ace {
 StylusDetectorDefault* StylusDetectorDefault::GetInstance()
 {
     static StylusDetectorDefault instance;
@@ -42,4 +42,4 @@ bool StylusDetectorDefault::Notify(const NotifyInfo& notifyInfo)
 }
 
 void StylusDetectorDefault::ExecuteCommand(const std::vector<std::string>& params) {}
-} // namespace OHOS::Ace
+} // namespace Keels::Ace

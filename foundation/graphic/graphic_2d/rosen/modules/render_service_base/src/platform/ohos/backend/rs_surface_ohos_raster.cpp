@@ -20,7 +20,7 @@
 #include "platform/common/rs_log.h"
 #include "rs_surface_frame_ohos_raster.h"
 
-namespace OHOS {
+namespace Keels {
 namespace Rosen {
 
 RSSurfaceOhosRaster::RSSurfaceOhosRaster(const sptr<Surface>& producer) : RSSurfaceOhos(producer) {}
@@ -118,4 +118,4 @@ void RSSurfaceOhosRaster::ResetBufferAge()
     ROSEN_LOGD("RSSurfaceOhosRaster: Reset Buffer Age!");
 }
 } // namespace Rosen
-} // namespace OHOS
+} // namespace Keels

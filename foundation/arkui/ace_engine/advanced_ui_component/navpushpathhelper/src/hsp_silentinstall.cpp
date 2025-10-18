@@ -26,30 +26,30 @@
 #include "core/components_ng/manager/navigation/navigation_manager.h"
 #include "core/components_ng/pattern/image/image_pattern.h"
 
-namespace OHOS::NavPushPathHelper {
+namespace Keels::NavPushPathHelper {
 
-OHOS::sptr<OHOS::AppExecFwk::IBundleMgr> HspSilentInstall::GetBundleManager()
+Keels::sptr<Keels::AppExecFwk::IBundleMgr> HspSilentInstall::GetBundleManager()
 {
-    auto systemAbilityMgr = OHOS::SystemAbilityManagerClient::GetInstance().GetSystemAbilityManager();
+    auto systemAbilityMgr = Keels::SystemAbilityManagerClient::GetInstance().GetSystemAbilityManager();
     if (!systemAbilityMgr) {
-        TAG_LOGE(OHOS::Ace::AceLogTag::ACE_DEFAULT_DOMAIN, "get system ability failed");
+        TAG_LOGE(Keels::Ace::AceLogTag::ACE_DEFAULT_DOMAIN, "get system ability failed");
         return nullptr;
     }
-    auto bundleObj = systemAbilityMgr->GetSystemAbility(OHOS::BUNDLE_MGR_SERVICE_SYS_ABILITY_ID);
+    auto bundleObj = systemAbilityMgr->GetSystemAbility(Keels::BUNDLE_MGR_SERVICE_SYS_ABILITY_ID);
     if (!bundleObj) {
-        TAG_LOGE(OHOS::Ace::AceLogTag::ACE_DEFAULT_DOMAIN, "get bundle service failed");
+        TAG_LOGE(Keels::Ace::AceLogTag::ACE_DEFAULT_DOMAIN, "get bundle service failed");
         return nullptr;
     }
-    return OHOS::iface_cast<OHOS::AppExecFwk::IBundleMgr>(bundleObj);
+    return Keels::iface_cast<Keels::AppExecFwk::IBundleMgr>(bundleObj);
 }
 
 int32_t HspSilentInstall::SilentInstall(const std::string& moduleName, const std::function<void()>& callback,
     const std::function<void(int32_t, const std::string&)>& silentInstallErrorCallBack)
 {
-    auto pipeline = OHOS::Ace::NG::PipelineContext::GetCurrentContextSafely();
+    auto pipeline = Keels::Ace::NG::PipelineContext::GetCurrentContextSafely();
     CHECK_NULL_RETURN(pipeline, -1);
 
-    auto runtimeContext = OHOS::Ace::Platform::AceContainer::GetRuntimeContext(pipeline->GetInstanceId());
+    auto runtimeContext = Keels::Ace::Platform::AceContainer::GetRuntimeContext(pipeline->GetInstanceId());
     CHECK_NULL_RETURN(runtimeContext, -1);
 
     auto bundleName = runtimeContext->GetBundleName();
@@ -64,14 +64,14 @@ int32_t HspSilentInstall::SilentInstall(const std::string& moduleName, const std
     auto bms = GetBundleManager();
     CHECK_NULL_RETURN(bms, -1);
 
-    OHOS::AAFwk::Want want;
+    Keels::AAFwk::Want want;
     want.SetBundle(bundleName);
     want.SetModuleName(moduleName);
-    OHOS::sptr<AtomicServiceStatusCallback> routerCallback = new AtomicServiceStatusCallback();
+    Keels::sptr<AtomicServiceStatusCallback> routerCallback = new AtomicServiceStatusCallback();
     routerCallback->SetActionEventHandler(callback);
     routerCallback->SetErrorEventHandler(silentInstallErrorCallBack);
-    if (bms->SilentInstall(want, appInfo->uid / OHOS::AppExecFwk::Constants::BASE_USER_RANGE, routerCallback)) {
-        TAG_LOGI(OHOS::Ace::AceLogTag::ACE_DEFAULT_DOMAIN, "Begin to silent install");
+    if (bms->SilentInstall(want, appInfo->uid / Keels::AppExecFwk::Constants::BASE_USER_RANGE, routerCallback)) {
+        TAG_LOGI(Keels::Ace::AceLogTag::ACE_DEFAULT_DOMAIN, "Begin to silent install");
         return 0;
     }
     return -1;
@@ -79,9 +79,9 @@ int32_t HspSilentInstall::SilentInstall(const std::string& moduleName, const std
 
 bool HspSilentInstall::IsHspExist(const std::string& moduleName, const std::string& pathName)
 {
-    auto pipeline = OHOS::Ace::NG::PipelineContext::GetCurrentContextSafely();
+    auto pipeline = Keels::Ace::NG::PipelineContext::GetCurrentContextSafely();
     CHECK_NULL_RETURN(pipeline, false);
-    auto container = OHOS::Ace::Container::Current();
+    auto container = Keels::Ace::Container::Current();
     CHECK_NULL_RETURN(container, false);
     auto navigationRoute = container->GetNavigationRoute();
     CHECK_NULL_RETURN(navigationRoute, false);
@@ -89,14 +89,14 @@ bool HspSilentInstall::IsHspExist(const std::string& moduleName, const std::stri
         return true;
     }
 
-    auto runtimeContext = OHOS::Ace::Platform::AceContainer::GetRuntimeContext(pipeline->GetInstanceId());
+    auto runtimeContext = Keels::Ace::Platform::AceContainer::GetRuntimeContext(pipeline->GetInstanceId());
     CHECK_NULL_RETURN(runtimeContext, false);
 
     auto appInfo = runtimeContext->GetApplicationInfo();
     if (!appInfo) {
         return false;
     }
-    std::vector<OHOS::AppExecFwk::ModuleInfo> moduleList = appInfo->moduleInfos;
+    std::vector<Keels::AppExecFwk::ModuleInfo> moduleList = appInfo->moduleInfos;
     auto res = std::any_of(moduleList.begin(), moduleList.end(),
         [moduleName](const auto& module) { return module.moduleName == moduleName; });
     if (res) {
@@ -104,4 +104,4 @@ bool HspSilentInstall::IsHspExist(const std::string& moduleName, const std::stri
     }
     return false;
 }
-} // namespace OHOS::NavPushPathHelper
+} // namespace Keels::NavPushPathHelper

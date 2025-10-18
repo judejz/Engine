@@ -21,7 +21,7 @@
 #include "core/components/theme/theme_constants.h"
 #include "core/components/theme/theme_constants_defines.h"
 
-namespace OHOS::Ace::NG {
+namespace Keels::Ace::NG {
 /**
  * TextTheme defines color and styles of ThemeComponent. RichEditorTheme should be built
  * using RichEditorTheme::Builder.
@@ -214,6 +214,6 @@ private:
     Dimension previewUnderlineWidth_ = 2.0_vp;
     bool richeditorShowHandle_ = false;
 };
-} // namespace OHOS::Ace::NG
+} // namespace Keels::Ace::NG
 
 #endif // FOUNDATION_ACE_FRAMEWORKS_CORE_COMPONENTS_RICH_EDITOR_RICH_EDITOR_THEME_H

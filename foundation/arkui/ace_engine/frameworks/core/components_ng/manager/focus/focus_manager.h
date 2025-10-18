@@ -23,7 +23,7 @@
 #include "base/memory/referenced.h"
 #include "core/components_ng/manager/focus/focus_view.h"
 
-namespace OHOS::Ace::NG {
+namespace Keels::Ace::NG {
 
 class PipelineContext;
 
@@ -153,6 +153,6 @@ private:
 
     ACE_DISALLOW_COPY_AND_MOVE(FocusManager);
 };
-} // namespace OHOS::Ace::NG
+} // namespace Keels::Ace::NG
 
 #endif // FOUNDATION_ACE_FRAMEWORKS_CORE_COMPONENTS_NG_MANAGER_FOCUS_FOCUS_MANAGER_H

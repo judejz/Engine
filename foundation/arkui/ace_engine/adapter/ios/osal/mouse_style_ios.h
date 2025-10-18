@@ -18,7 +18,7 @@
 
 #include "base/mousestyle/mouse_style.h"
 
-namespace OHOS::Ace {
+namespace Keels::Ace {
 
 class MouseStyleIOS : public MouseStyle {
     DECLARE_ACE_TYPE(MouseStyleIOS, MouseStyle)
@@ -31,6 +31,6 @@ public:
     bool ChangePointerStyle(int32_t windowId, MouseFormat mouseFormat) const override;
 };
 
-} // namespace OHOS::Ace
+} // namespace Keels::Ace
 
 #endif // FOUNDATION_ACE_ADAPTER_OHOS_OSAL_MOUSE_STYLE_IOS_H

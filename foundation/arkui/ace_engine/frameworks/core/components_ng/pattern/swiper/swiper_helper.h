@@ -18,7 +18,7 @@
 #include "swiper_pattern.h"
 
 #include "core/components/swiper/swiper_controller.h"
-namespace OHOS::Ace::NG {
+namespace Keels::Ace::NG {
 /* implements helper functions for SwiperPattern */
 class SwiperHelper {
 public:
@@ -28,5 +28,5 @@ public:
     static void SaveDigitIndicatorProperty(const RefPtr<FrameNode>& indicatorNode, SwiperPattern& swiper);
     static void SaveDotIndicatorProperty(const RefPtr<FrameNode>& indicatorNode, SwiperPattern& swiper);
 };
-} // namespace OHOS::Ace::NG
+} // namespace Keels::Ace::NG
 #endif // FOUNDATION_ACE_FRAMEWORKS_CORE_COMPONENTS_NG_PATTERN_SWIPER_SWIPER_HELPER_H

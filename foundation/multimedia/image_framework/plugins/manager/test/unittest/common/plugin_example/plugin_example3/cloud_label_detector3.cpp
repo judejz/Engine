@@ -23,7 +23,7 @@
 #undef LOG_TAG
 #define LOG_TAG "CloudLabelDetector3"
 
-namespace OHOS {
+namespace Keels {
 namespace PluginExample {
 using std::string;
 const string CloudLabelDetector3::RESULT_STR = "CloudLabelDetector3";
@@ -50,4 +50,4 @@ string CloudLabelDetector3::Process()
     return RESULT_STR;
 }
 } // namespace PluginExample
-} // namespace OHOS
+} // namespace Keels

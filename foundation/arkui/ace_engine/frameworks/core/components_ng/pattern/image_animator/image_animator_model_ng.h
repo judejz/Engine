@@ -19,8 +19,8 @@
 #include "core/components_ng/pattern/image_animator/image_animator_model.h"
 #include "core/components_ng/pattern/image_animator/image_animator_pattern.h"
 
-namespace OHOS::Ace::NG {
-class ACE_EXPORT ImageAnimatorModelNG : public OHOS::Ace::ImageAnimatorModel {
+namespace Keels::Ace::NG {
+class ACE_EXPORT ImageAnimatorModelNG : public Keels::Ace::ImageAnimatorModel {
 public:
     void Create() override;
     void SetImages(const std::vector<ImageProperties>& images) override;
@@ -62,6 +62,6 @@ private:
     static RefPtr<ImageAnimatorPattern> GetImageAnimatorPattern();
     static RefPtr<ImageAnimatorPattern> GetImageAnimatorPattern(FrameNode* frameNode);
 };
-} // namespace OHOS::Ace::NG
+} // namespace Keels::Ace::NG
 
 #endif // FOUNDATION_ACE_FRAMEWORKS_CORE_COMPONENTS_NG_PATTERN_IMAGE_ANIMATOR_IMAGE_ANIMATOR_MODEL_NG_H

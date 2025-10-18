@@ -25,7 +25,7 @@
 #include "bridge/declarative_frontend/jsview/js_view.h"
 #include "core/components_v2/foreach/lazy_foreach_component.h"
 
-namespace OHOS::Ace::Framework {
+namespace Keels::Ace::Framework {
 
 class DefaultDataChangeListener : public V2::DataChangeListener {
     DECLARE_ACE_TYPE(DefaultDataChangeListener, DataChangeListener)
@@ -189,6 +189,6 @@ private:
     ACE_DISALLOW_COPY_AND_MOVE(JSLazyForEachComponent);
 };
 
-} // namespace OHOS::Ace::Framework
+} // namespace Keels::Ace::Framework
 
 #endif // FRAMEWORKS_BRIDGE_DECLARATIVE_FRONTEND_JS_VIEW_JS_LAZY_FOREACH_COMPONENT_H

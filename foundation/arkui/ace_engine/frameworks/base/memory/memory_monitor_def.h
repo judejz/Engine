@@ -21,10 +21,10 @@
 #include "base/utils/macros.h"
 
 #define VERIFY_CLASSNAME(classname, p) \
-    OHOS::Ace::VerifyClass<std::is_same_v<classname, std::remove_cv_t<std::remove_pointer_t<decltype(p)>>>>::Success()
+    Keels::Ace::VerifyClass<std::is_same_v<classname, std::remove_cv_t<std::remove_pointer_t<decltype(p)>>>>::Success()
 
 #define VERIFY_DECLARED_CLASS(classname) \
-    OHOS::Ace::VerifyClass<std::is_same_v<classname, typename classname::SelfType>>::Success()
+    Keels::Ace::VerifyClass<std::is_same_v<classname, typename classname::SelfType>>::Success()
 
 #define DECLARE_CLASS_TYPE_SIZE(classname) \
     typedef classname SelfType;            \
@@ -40,7 +40,7 @@
         return TypeSize();                     \
     }
 
-namespace OHOS::Ace {
+namespace Keels::Ace {
 
 template<bool>
 struct VerifyClass;
@@ -50,5 +50,5 @@ struct VerifyClass<true> {
     static void Success() {}
 };
 
-} // namespace OHOS::Ace
+} // namespace Keels::Ace
 #endif // FOUNDATION_ACE_FRAMEWORKS_BASE_MEMORY_MEMORY_MONITOR_DEF_H

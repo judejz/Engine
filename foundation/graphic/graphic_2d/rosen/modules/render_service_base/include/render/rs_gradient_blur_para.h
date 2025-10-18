@@ -20,7 +20,7 @@
 #include "platform/common/rs_system_properties.h"
 #include "render/rs_filter.h"
 
-namespace OHOS {
+namespace Keels {
 namespace Rosen {
 
 enum class GradientDirection {
@@ -64,6 +64,6 @@ public:
     ~RSLinearGradientBlurPara() = default;
 };
 } // namespace Rosen
-} // namespace OHOS
+} // namespace Keels
 
 #endif // RENDER_SERVICE_CLIENT_CORE_RENDER_RS_GRADIENT_BLUR_PARA_H

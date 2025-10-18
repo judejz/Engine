@@ -22,11 +22,11 @@
 #include "core/components_ng/base/frame_node.h"
 #include "core/components_ng/pattern/ui_extension/ui_extension_model.h"
 
-namespace OHOS::Ace {
+namespace Keels::Ace {
 struct ModalUIExtensionCallbacks;
-} // namespace OHOS::Ace
+} // namespace Keels::Ace
 
-namespace OHOS::Ace::NG {
+namespace Keels::Ace::NG {
 class ACE_EXPORT UIExtensionModelNG : public UIExtensionModel {
 public:
     static RefPtr<FrameNode> Create(const std::string& bundleName, const std::string& abilityName,
@@ -35,17 +35,17 @@ public:
     static RefPtr<FrameNode> Create(const AAFwk::Want& want, const ModalUIExtensionCallbacks& callbacks,
         bool isAsyncModalBinding = false, bool isModal = true);
 
-    void Create(const RefPtr<OHOS::Ace::WantWrap>& wantWrap, const RefPtr<NG::FrameNode>& placeholderNode = nullptr,
+    void Create(const RefPtr<Keels::Ace::WantWrap>& wantWrap, const RefPtr<NG::FrameNode>& placeholderNode = nullptr,
         bool transferringCaller = false, bool densityDpi = true) override;
     // for Embedded Component
-    void Create(const RefPtr<OHOS::Ace::WantWrap>& wantWrap, SessionType sessionType) override;
+    void Create(const RefPtr<Keels::Ace::WantWrap>& wantWrap, SessionType sessionType) override;
     // for dynamic component
     void Create() override;
     void Create(const UIExtensionConfig& config) override;
     void InitializeDynamicComponent(const RefPtr<FrameNode>& frameNode, const std::string& hapPath,
         const std::string& abcPath, const std::string& entryPoint, void* runtime) override;
     void InitializeIsolatedComponent(
-        const RefPtr<NG::FrameNode>& frameNode, const RefPtr<OHOS::Ace::WantWrap>& wantWrap, void* runtime) override;
+        const RefPtr<NG::FrameNode>& frameNode, const RefPtr<Keels::Ace::WantWrap>& wantWrap, void* runtime) override;
     void SetPlatformOnError(
         std::function<void(int32_t code, const std::string& name, const std::string& message)>&& onError) override;
     void SetAdaptiveWidth(bool state) override;
@@ -66,5 +66,5 @@ public:
 private:
     void CreateSecurityUIExtension(const UIExtensionConfig& config);
 };
-} // namespace OHOS::Ace::NG
+} // namespace Keels::Ace::NG
 #endif // FOUNDATION_ACE_FRAMEWORKS_CORE_COMPONENTS_NG_PATTERN_UI_EXTENSION_UI_EXTENSION_MODEL_NG_H

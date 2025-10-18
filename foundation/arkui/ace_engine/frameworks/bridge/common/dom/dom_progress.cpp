@@ -21,7 +21,7 @@
 #include "core/components/theme/theme_manager.h"
 #include "frameworks/bridge/common/utils/utils.h"
 
-namespace OHOS::Ace::Framework {
+namespace Keels::Ace::Framework {
 
 bool IsGradient(const std::string& value)
 {
@@ -343,4 +343,4 @@ void DOMProgress::InitProgressIfNeed()
     }
 }
 
-} // namespace OHOS::Ace::Framework
+} // namespace Keels::Ace::Framework

@@ -18,7 +18,7 @@
 
 #include "base/image/drawing_color_filter.h"
 
-namespace OHOS::Ace {
+namespace Keels::Ace {
 class DrawingColorFilterAndroid : public DrawingColorFilter {
 public:
     explicit DrawingColorFilterAndroid(std::shared_ptr<Rosen::Drawing::ColorFilter> colorFilter)
@@ -31,6 +31,6 @@ private:
     std::shared_ptr<Rosen::Drawing::ColorFilter> colorFilter_;
 };
 
-} // namespace OHOS::Ace
+} // namespace Keels::Ace
 
 #endif // FOUNDATION_ACE_ADAPTER_OHOS_OSAL_DRAWING_COLOR_FILTER_ANDROID_H

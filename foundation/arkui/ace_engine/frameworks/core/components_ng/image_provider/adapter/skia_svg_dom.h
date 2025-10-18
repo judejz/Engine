@@ -22,7 +22,7 @@
 
 #include "core/components_ng/image_provider/svg_dom_base.h"
 
-namespace OHOS::Ace::NG {
+namespace Keels::Ace::NG {
 
 class SkiaSvgDom : public SvgDomBase {
     DECLARE_ACE_TYPE(SkiaSvgDom, SvgDomBase);
@@ -57,6 +57,6 @@ private:
     sk_sp<SkSVGDOM> skiaDom_;
 };
 
-} // namespace OHOS::Ace::NG
+} // namespace Keels::Ace::NG
 
 #endif // FOUNDATION_ACE_FRAMEWORKS_CORE_COMPONENTS_NG_IMAGE_PROVIDER_ADAPTER_SKIA_SVG_DOM_H

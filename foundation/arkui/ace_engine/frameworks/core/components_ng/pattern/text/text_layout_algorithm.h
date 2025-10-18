@@ -31,7 +31,7 @@
 #include "core/components_ng/pattern/text/text_layout_property.h"
 #include "core/components_ng/render/paragraph.h"
 
-namespace OHOS::Ace::NG {
+namespace Keels::Ace::NG {
 class PipelineContext;
 class TextContentModifier;
 
@@ -118,6 +118,6 @@ private:
     RefPtr<PropertyBool> showSelect_;
     ACE_DISALLOW_COPY_AND_MOVE(TextLayoutAlgorithm);
 };
-} // namespace OHOS::Ace::NG
+} // namespace Keels::Ace::NG
 
 #endif // FOUNDATION_ACE_FRAMEWORKS_CORE_COMPONENTS_NG_PATTERN_TEXT_TEXT_LAYOUT_ALGORITHM_H

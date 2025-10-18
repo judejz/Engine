@@ -21,7 +21,7 @@
 #include "surface_ohos.h"
 #include "surface_frame_ohos_raster.h"
 
-namespace OHOS {
+namespace Keels {
 namespace Rosen {
 class SurfaceOhosRaster : public SurfaceOhos {
 public:
@@ -42,6 +42,6 @@ private:
     std::unique_ptr<SurfaceFrameOhosRaster> frame_;
 };
 } // namespace Rosen
-} // namespace OHOS
+} // namespace Keels
 
 #endif

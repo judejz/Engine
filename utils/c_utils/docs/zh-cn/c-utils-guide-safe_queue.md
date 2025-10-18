@@ -12,7 +12,7 @@
 
 ### 接口说明
 
-### OHOS::SafeQueueInner 
+### Keels::SafeQueueInner 
 
 | 返回值 | 名称                                                         |
 | ------ | ------------------------------------------------------------ |
@@ -27,7 +27,7 @@
 | bool   | **Pop**(T& pt)<br/>出队操作                                  |
 | bool   | virtual **DoPop**(T& pt) = 0<br/>Push底层调用DoPop，需要重写 |
 
-### OHOS::SafeQueue 
+### Keels::SafeQueue 
 #### class SafeQueue : public SafeQueueInner 
 
 | 返回值 | 名称                        |
@@ -35,7 +35,7 @@
 | void   | **DoPush**(const T& pt)<br/>入队操作 |
 | bool   | **DoPop**(T& pt)<br/>出队操作        |
 
-### OHOS::SafeStack 
+### Keels::SafeStack 
 #### class SafeStack : public SafeQueueInner
 
 | 返回值 | 名称                                 |
@@ -53,7 +53,7 @@
 #include <functional>
 #include "../include/safe_queue.h"
 
-using namespace OHOS;
+using namespace Keels;
 using namespace std;
 
 constexpr int SIZE = 4;

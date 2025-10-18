@@ -19,8 +19,8 @@
 #include "rwlock.h"
 
 using namespace testing::ext;
-using namespace OHOS::Utils;
-namespace OHOS {
+using namespace Keels::Utils;
+namespace Keels {
 namespace Multimedia {
 class MockRwlockTest : public testing::Test {
 public:
@@ -84,4 +84,4 @@ HWTEST_F(MockRwlockTest, UnLockWrite001, TestSize.Level3)
     GTEST_LOG_(INFO) << "MockRwlockTest: UnLockWrite001 end";
 }
 } // namespace Multimedia
-} // namespace OHOS
+} // namespace Keels

@@ -37,7 +37,7 @@ static constexpr uint32_t SUB_VALUE_SHIFT = 12;
 static constexpr uint8_t COLOR_DEFAULT = 0;
 static constexpr int32_t RGB888_BYTE = 3;
 
-namespace OHOS {
+namespace Keels {
 namespace Media {
 struct BilinearPixelProcArgs;
 using BilinearPixelProcArgs = struct BilinearPixelProcArgs;
@@ -195,5 +195,5 @@ private:
     float minY_ = 0.0f;
 };
 } // namespace Media
-} // namespace OHOS
+} // namespace Keels
 #endif // FRAMEWORKS_INNERKITSIMPL_CONVERTER_INCLUDE_BASIC_TRANSFORMER_H

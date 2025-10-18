@@ -19,7 +19,7 @@
 #include "core/components/common/layout/constants.h"
 #include "core/components_ng/layout/layout_property.h"
 
-namespace OHOS::Ace::NG {
+namespace Keels::Ace::NG {
 class InspectorFilter;
 
 class ACE_EXPORT WaterFlowLayoutProperty : public LayoutProperty {
@@ -136,5 +136,5 @@ private:
     std::string GetWaterflowDirectionStr() const;
     std::unique_ptr<MeasureProperty> itemLayoutConstraint_;
 };
-} // namespace OHOS::Ace::NG
+} // namespace Keels::Ace::NG
 #endif // FOUNDATION_ACE_FRAMEWORKS_CORE_COMPONENTS_NG_PATTERN_WATERFLOW_WATER_FLOW_LAYOUT_PROPERTY_H

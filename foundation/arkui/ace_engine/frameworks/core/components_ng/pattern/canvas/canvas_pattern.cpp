@@ -27,7 +27,7 @@
 #include "core/components_ng/pattern/canvas/canvas_paint_op.h"
 #include "core/components_ng/pattern/canvas/offscreen_canvas_pattern.h"
 
-namespace OHOS::Ace::NG {
+namespace Keels::Ace::NG {
 CanvasPattern::~CanvasPattern()
 {
     if (IsSupportImageAnalyzerFeature()) {
@@ -1060,4 +1060,4 @@ void CanvasPattern::SetDensity(double density)
 {
     paintMethod_->SetDensity(density);
 }
-} // namespace OHOS::Ace::NG
+} // namespace Keels::Ace::NG

@@ -21,7 +21,7 @@
 #include "base/memory/referenced.h"
 #include "core/components/ability_component/ability_component_controller.h"
 
-namespace OHOS::Ace::Framework {
+namespace Keels::Ace::Framework {
 
 class JSAbilityComponentController : public Referenced {
 public:
@@ -47,6 +47,6 @@ private:
     ACE_DISALLOW_COPY_AND_MOVE(JSAbilityComponentController);
 };
 
-} // namespace OHOS::Ace::Framework
+} // namespace Keels::Ace::Framework
 
 #endif // FRAMEWORKS_BRIDGE_DECLARATIVE_FRONTEND_JS_VIEW_JS_ABILITY_COMPONENT_CONTROLLER_H

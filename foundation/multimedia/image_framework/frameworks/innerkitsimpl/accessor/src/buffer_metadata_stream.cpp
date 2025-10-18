@@ -33,7 +33,7 @@
 #undef LOG_TAG
 #define LOG_TAG "BufferMetadataStream"
 
-namespace OHOS {
+namespace Keels {
 namespace Media {
 BufferMetadataStream::BufferMetadataStream()
 {
@@ -361,4 +361,4 @@ long BufferMetadataStream::CalculateNewCapacity(long currentOffset, ssize_t size
     return newCapacity;
 }
 } // namespace Media
-} // namespace OHOS
+} // namespace Keels

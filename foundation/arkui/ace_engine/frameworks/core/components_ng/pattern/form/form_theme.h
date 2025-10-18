@@ -23,7 +23,7 @@
 #include "core/components/theme/theme_constants.h"
 #include "core/components/theme/theme_constants_defines.h"
 
-namespace OHOS::Ace::NG {
+namespace Keels::Ace::NG {
 /**
  * FormTheme defines color and styles of FormPattern. FormTheme should be built
  * using FormTheme::Builder.
@@ -71,5 +71,5 @@ protected:
 private:
     Color unTrustBackgroundColor_ = Color::BLUE;
 };
-} // namespace OHOS::Ace::NG
+} // namespace Keels::Ace::NG
 #endif // FOUNDATION_ACE_FRAMEWORKS_CORE_COMPONENTS_NG_PATTERN_FORM_FORM_THEME_H

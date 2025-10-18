@@ -24,7 +24,7 @@
 #include "core/common/container_scope.h"
 #include "core/pipeline/pipeline_base.h"
 
-namespace OHOS::Ace::Platform {
+namespace Keels::Ace::Platform {
 
 AceResourceRegister::AceResourceRegister(jobject object, int32_t instanceId)
     : object_(JniEnvironment::MakeJavaGlobalRef(JniEnvironment::GetInstance().GetJniEnv(), object)),
@@ -218,4 +218,4 @@ bool AceResourceRegister::IsRunOnPlatfromThread()
     return taskExecutor.IsRunOnCurrentThread();
 }
 
-} // namespace OHOS::Ace::Platform
+} // namespace Keels::Ace::Platform

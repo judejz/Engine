@@ -20,8 +20,8 @@
 #include "core/components_ng/pattern/shape/line_model.h"
 #include "core/components_ng/pattern/shape/line_model_ng.h"
 
-using namespace OHOS::Ace;
-using namespace OHOS::Ace::Framework;
+using namespace Keels::Ace;
+using namespace Keels::Ace::Framework;
 
 extern "C" {
 void FfiOHOSAceFrameworkLineCreate(double width, int32_t widthUnit, double height, int32_t heightUnit)

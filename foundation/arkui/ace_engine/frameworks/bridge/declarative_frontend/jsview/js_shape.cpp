@@ -23,7 +23,7 @@
 #include "core/components_ng/pattern/shape/shape_model_ng.h"
 #include "frameworks/bridge/declarative_frontend/jsview/js_utils.h"
 
-namespace OHOS::Ace {
+namespace Keels::Ace {
 namespace {
 constexpr double DEFAULT_OPACITY = 1.0;
 constexpr double STROKE_MITERLIMIT_DEFAULT = 4.0f;
@@ -50,9 +50,9 @@ ShapeModel* ShapeModel::GetInstance()
     return instance_.get();
 }
 
-} // namespace OHOS::Ace
+} // namespace Keels::Ace
 
-namespace OHOS::Ace::Framework {
+namespace Keels::Ace::Framework {
 
 void JSShape::Create(const JSCallbackInfo& info)
 {
@@ -391,4 +391,4 @@ void JSShape::JSBind(BindingTarget globalObj)
     JSClass<JSShape>::InheritAndBind<JSContainerBase>(globalObj);
 }
 
-} // namespace OHOS::Ace::Framework
+} // namespace Keels::Ace::Framework

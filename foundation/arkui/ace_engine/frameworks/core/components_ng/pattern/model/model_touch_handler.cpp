@@ -16,7 +16,7 @@
 #include "core/components_ng/pattern/model/model_touch_handler.h"
 #include "core/event/touch_event.h"
 
-namespace OHOS::Ace::NG {
+namespace Keels::Ace::NG {
 
 bool ModelTouchHandler::HandleTouchEvent(const TouchEventInfo& info, uint32_t viewWidth, uint32_t viewHeight)
 {
@@ -126,4 +126,4 @@ Render3D::PointerEvent ModelTouchHandler::CreateSceneTouchEvent(
 
     return pointerEvent;
 }
-} // namespace OHOS::Ace::NG
+} // namespace Keels::Ace::NG

@@ -24,7 +24,7 @@
 #include "core/components_ng/pattern/text/base_text_select_overlay.h"
 #include "core/components_ng/pattern/text/text_base.h"
 
-namespace OHOS::Ace::NG {
+namespace Keels::Ace::NG {
 class TextSelectOverlay : public BaseTextSelectOverlay {
     DECLARE_ACE_TYPE(TextSelectOverlay, BaseTextSelectOverlay);
 
@@ -101,5 +101,5 @@ private:
     ACE_DISALLOW_COPY_AND_MOVE(TextSelectOverlay);
 };
 
-} // namespace OHOS::Ace::NG
+} // namespace Keels::Ace::NG
 #endif // FOUNDATION_ACE_FRAMEWORKS_CORE_COMPONENTS_NG_PATTERN_TEXT_TEXT_SELECT_OVERLAY_H

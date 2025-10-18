@@ -34,14 +34,14 @@
 #include "core/common/container_scope.h"
 #include "core/components_ng/pattern/canvas/canvas_rendering_context_2d_model_ng.h"
 
-namespace OHOS::Ace {
+namespace Keels::Ace {
 struct CanvasAsyncCxt {
     napi_env env = nullptr;
     napi_deferred deferred = nullptr;
 };
-} // namespace OHOS::Ace
+} // namespace Keels::Ace
 
-namespace OHOS::Ace::Framework {
+namespace Keels::Ace::Framework {
 
 JSRenderingContext::JSRenderingContext()
 {
@@ -367,4 +367,4 @@ void JSRenderingContext::JsStopImageAnalyzer(const JSCallbackInfo& info)
     CHECK_NULL_VOID(canvasRenderingContext2DModel);
     canvasRenderingContext2DModel->StopImageAnalyzer(canvasPattern_);
 }
-} // namespace OHOS::Ace::Framework
+} // namespace Keels::Ace::Framework

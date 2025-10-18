@@ -21,7 +21,7 @@
 
 #include "frameworks/core/components_ng/pattern/select/select_model.h"
 
-namespace OHOS::Ace::Framework {
+namespace Keels::Ace::Framework {
 class SelectModelImpl : public SelectModel {
 public:
     void Create(const std::vector<SelectParam>& params) override;
@@ -74,5 +74,5 @@ public:
         return ControlSize {};
     }
 };
-} // namespace OHOS::Ace::Framework
+} // namespace Keels::Ace::Framework
 #endif // FRAMEWORKS_BRIDGE_DECLARATIVE_FRONTEND_JS_VIEW_MODELS_SELECT_MODEL_IMPL_H

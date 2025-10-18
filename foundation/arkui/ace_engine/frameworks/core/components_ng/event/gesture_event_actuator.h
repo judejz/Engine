@@ -22,7 +22,7 @@
 #include "core/accessibility/accessibility_utils.h"
 #include "core/event/touch_event.h"
 
-namespace OHOS::Ace::NG {
+namespace Keels::Ace::NG {
 
 using OnAccessibilityEventFunc = std::function<void(AccessibilityEventType)>;
 
@@ -47,6 +47,6 @@ protected:
     OnAccessibilityEventFunc onAccessibilityEventFunc_ = nullptr;
 };
 
-} // namespace OHOS::Ace::NG
+} // namespace Keels::Ace::NG
 
 #endif // FOUNDATION_ACE_FRAMEWORKS_CORE_COMPONENTS_NG_EVENT_GESTURE_EVENT_ACTUATOR_H

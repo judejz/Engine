@@ -22,7 +22,7 @@
 #include "core/components/swiper/swiper_controller.h"
 #include "core/components/tab_bar/tab_controller.h"
 
-namespace OHOS::Ace::Framework {
+namespace Keels::Ace::Framework {
 
 class JSTabsController : public Referenced {
 public:
@@ -66,6 +66,6 @@ private:
     ACE_DISALLOW_COPY_AND_MOVE(JSTabsController);
 };
 
-} // namespace OHOS::Ace::Framework
+} // namespace Keels::Ace::Framework
 
 #endif // FOUNDATION_ACE_ACE_ENGINE_FRAMEWORKS_BRIDGE_DECLARATIVE_FRONTEND_JSVIEW_JS_TABS_CONTROLLER_H

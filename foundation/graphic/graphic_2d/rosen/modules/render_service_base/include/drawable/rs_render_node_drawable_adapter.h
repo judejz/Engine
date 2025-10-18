@@ -32,7 +32,7 @@
 #include <iconsumer_surface.h>
 #endif
 
-namespace OHOS::Rosen {
+namespace Keels::Rosen {
 class RSRenderNode;
 class RSRenderParams;
 class RSDisplayRenderNode;
@@ -254,14 +254,14 @@ private:
     void UpdateFilterInfoForNodeGroup(RSPaintFilterCanvas* curCanvas);
     NodeId lastDrawnFilterNodeId_ = 0;
 
-    friend class OHOS::Rosen::RSRenderNode;
-    friend class OHOS::Rosen::RSDisplayRenderNode;
-    friend class OHOS::Rosen::RSSurfaceRenderNode;
+    friend class Keels::Rosen::RSRenderNode;
+    friend class Keels::Rosen::RSDisplayRenderNode;
+    friend class Keels::Rosen::RSSurfaceRenderNode;
     friend class RSRenderNodeShadowDrawable;
     friend class RSUseEffectDrawable;
     friend class RSRenderNodeDrawable;
 };
 
 } // namespace DrawableV2
-} // namespace OHOS::Rosen
+} // namespace Keels::Rosen
 #endif // RENDER_SERVICE_BASE_DRAWABLE_RS_RENDER_NODE_DRAWABLE_ADAPTER_H

@@ -33,7 +33,7 @@
 #include "core/common/ace_engine.h"
 #include "core/components_ng/render/drawing.h"
 
-namespace OHOS::Ace {
+namespace Keels::Ace {
 
 RosenFontCollection RosenFontCollection::instance;
 
@@ -268,4 +268,4 @@ void RosenFontCollection::SetIsZawgyiMyanmar(bool isZawgyiMyanmar)
     });
 }
 
-} // namespace OHOS::Ace
+} // namespace Keels::Ace

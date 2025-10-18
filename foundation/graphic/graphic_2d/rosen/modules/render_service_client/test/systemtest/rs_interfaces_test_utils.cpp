@@ -17,7 +17,7 @@
 
 #include "platform/common/rs_log.h"
 
-namespace OHOS {
+namespace Keels {
 namespace Rosen {
 RSInterfacesTestUtils::~RSInterfacesTestUtils()
 {
@@ -74,14 +74,14 @@ void RSInterfacesTestUtils::OnVsync()
     sptr<SurfaceBuffer> cbuffer = nullptr;
     int32_t fence = -1;
     int64_t timestamp = 0;
-    OHOS::Rect damage;
+    Keels::Rect damage;
     if (cSurface_ == nullptr) {
         ROSEN_LOGE("cSurface_ is null");
         return;
     }
     auto sret = cSurface_->AcquireBuffer(cbuffer, fence, timestamp, damage);
     UniqueFd fenceFd(fence);
-    if (cbuffer == nullptr || sret != OHOS::SURFACE_ERROR_OK) {
+    if (cbuffer == nullptr || sret != Keels::SURFACE_ERROR_OK) {
         ROSEN_LOGE("acquire buffer failed");
         return;
     }
@@ -135,4 +135,4 @@ sptr<Window> RSInterfacesTestUtils::CreateWindowByDisplayParam(DisplayId display
     return window;
 }
 } // namespace Rosen
-} // namespace OHOS
+} // namespace Keels

@@ -20,7 +20,7 @@
 #include "core/animation/interpolator.h"
 #include "core/animation/spring_motion.h"
 
-namespace OHOS::Ace {
+namespace Keels::Ace {
 
 // Spring interpolator for elastic animation. Reference config:Mass(1.0) stiffness(100.0) damping(15.0).
 class SpringAnimation : public Animation<float> {
@@ -67,6 +67,6 @@ private:
     RefPtr<SpringModel> solution_;    // Maybe: CriticalDamped or Overdamped or Underdamped
 };
 
-} // namespace OHOS::Ace
+} // namespace Keels::Ace
 
 #endif // FOUNDATION_ACE_FRAMEWORKS_CORE_ANIMATION_SPRING_ANIMATION_H

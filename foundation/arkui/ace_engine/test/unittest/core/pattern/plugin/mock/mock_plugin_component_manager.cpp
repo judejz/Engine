@@ -20,7 +20,7 @@
 
 #include "core/components/plugin/plugin_component_manager.h"
 
-namespace OHOS::AppExecFwk {
+namespace Keels::AppExecFwk {
 sptr<AppExecFwk::IBundleMgr> bms = nullptr;
 
 void MOCKIBundleMgr::ReleaseInstance()
@@ -37,9 +37,9 @@ sptr<IBundleMgr> MOCKIBundleMgr::GetInstance()
 {
     return bms;
 }
-} // namespace OHOS::AppExecFwk
+} // namespace Keels::AppExecFwk
 
-namespace OHOS::Ace {
+namespace Keels::Ace {
 std::shared_ptr<PluginComponentManager> PluginComponentManager::instance_ = nullptr;
 std::mutex PluginComponentManager::mutex_;
 
@@ -96,4 +96,4 @@ std::string PluginComponentManager::GetPackagePath(const AAFwk::Want& want) cons
     std::string packagePathStr;
     return packagePathStr;
 }
-} // namespace OHOS::Ace
+} // namespace Keels::Ace

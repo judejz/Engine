@@ -24,7 +24,7 @@
 #include "core/components/common/properties/scroll_bar.h"
 #include "core/components_ng/pattern/grid/grid_event_hub.h"
 
-namespace OHOS::Ace::NG {
+namespace Keels::Ace::NG {
 class ACE_EXPORT GridView {
 public:
     static void Create();
@@ -54,6 +54,6 @@ public:
 private:
     static void AddDragFrameNodeToManager();
 };
-} // namespace OHOS::Ace::NG
+} // namespace Keels::Ace::NG
 
 #endif // FOUNDATION_ACE_FRAMEWORKS_CORE_COMPONENTS_NG_PATTERNS_GRIF_GRID_VIEW_H

@@ -15,7 +15,7 @@
 
 #include "core/common/stylus/stylus_detector_mgr.h"
 
-namespace OHOS::Ace {
+namespace Keels::Ace {
 void StylusDetectorMgr::StylusDetectorCallBack::RequestFocus(int32_t nodeId) {}
 
 void StylusDetectorMgr::StylusDetectorCallBack::SetText(int32_t nodeId, std::string args) {}
@@ -68,4 +68,4 @@ bool StylusDetectorMgr::IsStylusTouchEvent(const TouchEvent& touchEvent) const
 {
     return false;
 }
-} // namespace OHOS::Ace
+} // namespace Keels::Ace

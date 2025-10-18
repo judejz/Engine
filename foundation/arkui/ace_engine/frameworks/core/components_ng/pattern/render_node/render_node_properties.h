@@ -18,7 +18,7 @@
 
 #include <cstdint>
 
-namespace OHOS::Ace::NG {
+namespace Keels::Ace::NG {
 const uint32_t SHAPE_MASK_DEFAULT_COLOR = 0xFF000000;
 
 struct ShapeMaskProperty {
@@ -26,6 +26,6 @@ struct ShapeMaskProperty {
     uint32_t strokeColor = SHAPE_MASK_DEFAULT_COLOR;
     float strokeWidth = 0.0f;
 };
-} // namespace OHOS::Ace::NG
+} // namespace Keels::Ace::NG
 
 #endif

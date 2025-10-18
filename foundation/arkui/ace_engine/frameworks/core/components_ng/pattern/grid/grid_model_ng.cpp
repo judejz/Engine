@@ -28,7 +28,7 @@
 #include "core/components_v2/inspector/inspector_constants.h"
 #include "core/pipeline_ng/pipeline_context.h"
 
-namespace OHOS::Ace {
+namespace Keels::Ace {
 
 std::unique_ptr<GridModel> GridModel::instance_ = nullptr;
 std::mutex GridModel::mutex_;
@@ -52,9 +52,9 @@ GridModel* GridModel::GetInstance()
     return instance_.get();
 }
 
-} // namespace OHOS::Ace
+} // namespace Keels::Ace
 
-namespace OHOS::Ace::NG {
+namespace Keels::Ace::NG {
 
 void GridModelNG::Create(const RefPtr<ScrollControllerBase>& positionController, const RefPtr<ScrollProxy>& scrollProxy)
 {
@@ -593,4 +593,4 @@ int32_t GridModelNG::GetCachedCount(FrameNode* frameNode)
     ACE_GET_NODE_LAYOUT_PROPERTY_WITH_DEFAULT_VALUE(GridLayoutProperty, CachedCount, cachedCount, frameNode, 1);
     return cachedCount;
 }
-} // namespace OHOS::Ace::NG
+} // namespace Keels::Ace::NG

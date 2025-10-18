@@ -24,9 +24,9 @@
 #endif
 #include "bridge/cj_frontend/cppview/shape_abstract.h"
 
-using namespace OHOS::Ace;
-using namespace OHOS::FFI;
-using namespace OHOS::Ace::Framework;
+using namespace Keels::Ace;
+using namespace Keels::FFI;
+using namespace Keels::Ace::Framework;
 
 extern "C" {
 void FfiOHOSAceFrameworkRowSplitCreate()

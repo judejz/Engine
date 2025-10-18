@@ -25,18 +25,18 @@
 #include "core/components_ng/base/frame_node.h"
 #include "core/components_ng/pattern/ui_extension/session_wrapper.h"
 
-namespace OHOS::AAFwk {
+namespace Keels::AAFwk {
 class Want;
 class WantParams;
-} // namespace OHOS::AAFwk
+} // namespace Keels::AAFwk
 
-namespace OHOS::Ace {
+namespace Keels::Ace {
 namespace NG {
 class SecurityUIExtensionProxy;
 class UIExtensionProxy;
 
 struct UIExtensionConfig {
-    RefPtr<OHOS::Ace::WantWrap> wantWrap = nullptr;
+    RefPtr<Keels::Ace::WantWrap> wantWrap = nullptr;
     RefPtr<NG::FrameNode> placeholderNode = nullptr;
     bool transferringCaller = false;
     bool densityDpi = false;
@@ -49,18 +49,18 @@ public:
     static UIExtensionModel* GetInstance();
     virtual ~UIExtensionModel() = default;
 
-    virtual void Create(const RefPtr<OHOS::Ace::WantWrap>& wantWrap,
+    virtual void Create(const RefPtr<Keels::Ace::WantWrap>& wantWrap,
         const RefPtr<NG::FrameNode>& placeholderNode = nullptr, bool transferringCaller = false,
         bool densityDpi = false);
     // for Embedded Component
-    virtual void Create(const RefPtr<OHOS::Ace::WantWrap>& wantWrap, NG::SessionType sessionType);
+    virtual void Create(const RefPtr<Keels::Ace::WantWrap>& wantWrap, NG::SessionType sessionType);
     // for DynamicComponent
     virtual void Create();
     virtual void Create(const NG::UIExtensionConfig& config) {}
     virtual void InitializeDynamicComponent(const RefPtr<NG::FrameNode>& frameNode, const std::string& hapPath,
         const std::string& abcPath, const std::string& entryPoint, void* runtime);
     virtual void InitializeIsolatedComponent(
-        const RefPtr<NG::FrameNode>& frameNode, const RefPtr<OHOS::Ace::WantWrap>& wantWrap, void* runtime);
+        const RefPtr<NG::FrameNode>& frameNode, const RefPtr<Keels::Ace::WantWrap>& wantWrap, void* runtime);
     virtual void SetAdaptiveWidth(bool state);
     virtual void SetAdaptiveHeight(bool state);
 
@@ -82,5 +82,5 @@ public:
     virtual void SetPlatformOnError(
         std::function<void(int32_t code, const std::string& name, const std::string& message)>&& onError);
 };
-} // namespace OHOS::Ace
+} // namespace Keels::Ace
 #endif // FOUNDATION_ACE_FRAMEWORKS_CORE_COMPONENTS_NG_PATTERN_UI_EXTENSION_UI_EXTENSION_MODEL_H

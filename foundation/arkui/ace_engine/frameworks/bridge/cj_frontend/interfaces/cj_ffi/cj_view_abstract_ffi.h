@@ -30,7 +30,7 @@ using VectorMenuValuePtr = void*;
 using VectorStringPtr = void*;
 using VectorNativeRectangleHandle = void*;
 
-namespace OHOS::Ace::Framework {
+namespace Keels::Ace::Framework {
 
 static RefPtr<PipelineBase> GetPipelineContext()
 {
@@ -48,7 +48,7 @@ static RefPtr<T> GetTheme()
     CHECK_NULL_RETURN(themeManager, nullptr);
     return themeManager->GetTheme<T>();
 }
-} // namespace OHOS::Ace::Framework
+} // namespace Keels::Ace::Framework
 
 extern "C" {
 struct NativeRectangle {
@@ -566,7 +566,7 @@ CJ_EXPORT RetDimension FFIGetResourceDimension(NativeResourceObject obj);
 CJ_EXPORT void FfiOHOSAceFrameworkPopupDismiss();
 }
 
-namespace OHOS::Ace {
+namespace Keels::Ace {
 bool ParseCjMedia(int64_t id, ResourceType type, const std::string& params, std::string& result);
 bool ParseCjString(int64_t id, ResourceType type, const std::string& params, std::string& result);
 bool ParseCjString(int64_t id, ResourceType type, int64_t count, const std::string& plural, std::string& result);
@@ -574,6 +574,6 @@ bool ParseCjDimension(int64_t id, Dimension& result);
 bool ParseColorById(int64_t id, Color& color);
 void ParseCJResponseRegion(CJResponseRegion value, std::vector<DimensionRect>& result);
 void ParseVectorStringPtr(VectorStringPtr value, std::vector<DimensionRect>& result);
-} // namespace OHOS::Ace
+} // namespace Keels::Ace
 
 #endif // OHOS_ACE_FRAMEWORK_CJ_VIEW_ABSTRACT_FFI_H

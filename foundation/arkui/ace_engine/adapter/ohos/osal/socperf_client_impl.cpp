@@ -19,7 +19,7 @@
 #include "socperf_client.h"
 #endif
 
-namespace OHOS::Ace {
+namespace Keels::Ace {
 SocPerfClient& SocPerfClient::GetInstance()
 {
     static SocPerfClientImpl instace;
@@ -29,7 +29,7 @@ SocPerfClient& SocPerfClient::GetInstance()
 void SocPerfClientImpl::PerfRequest(int32_t cmdId, const std::string& msg)
 {
 #ifdef SOC_PERF_ENABLE
-    OHOS::SOCPERF::SocPerfClient::GetInstance().PerfRequest(cmdId, msg);
+    Keels::SOCPERF::SocPerfClient::GetInstance().PerfRequest(cmdId, msg);
 #endif
 };
-} // namespace OHOS::Ace
+} // namespace Keels::Ace

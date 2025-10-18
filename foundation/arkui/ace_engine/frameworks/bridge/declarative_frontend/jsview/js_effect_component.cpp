@@ -19,7 +19,7 @@
 #include "core/components_ng/pattern/effect_component/effect_component_model_ng.h"
 #include "frameworks/bridge/declarative_frontend/jsview/js_utils.h"
 
-namespace OHOS::Ace {
+namespace Keels::Ace {
 std::unique_ptr<EffectComponentModel> EffectComponentModel::instance_ = nullptr;
 std::mutex EffectComponentModel::mutex_;
 
@@ -42,9 +42,9 @@ EffectComponentModel* EffectComponentModel::GetInstance()
     }
     return instance_.get();
 }
-} // namespace OHOS::Ace
+} // namespace Keels::Ace
 
-namespace OHOS::Ace::Framework {
+namespace Keels::Ace::Framework {
 void JSEffectComponent::Create()
 {
     EffectComponentModel::GetInstance()->Create();
@@ -58,4 +58,4 @@ void JSEffectComponent::JSBind(BindingTarget globalObj)
 
     JSClass<JSEffectComponent>::InheritAndBind<JSViewAbstract>(globalObj);
 }
-} // namespace OHOS::Ace::Framework
+} // namespace Keels::Ace::Framework

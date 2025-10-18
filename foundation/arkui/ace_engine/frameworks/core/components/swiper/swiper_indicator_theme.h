@@ -20,7 +20,7 @@
 #include "core/components/theme/theme_constants.h"
 #include "core/components/theme/theme_constants_defines.h"
 
-namespace OHOS::Ace {
+namespace Keels::Ace {
 namespace {
 constexpr double SWIPER_ARROW_ALPHA_DISABLED = 0.4;
 constexpr Dimension SWIPER_ARROW_SCALE = 24.0_vp;
@@ -452,6 +452,6 @@ private:
     uint32_t downSymbolId_ = 0;
 };
 
-} // namespace OHOS::Ace
+} // namespace Keels::Ace
 
 #endif // FOUNDATION_ACE_FRAMEWORKS_CORE_COMPONENTS_SWIPER_SWIPER_INDICATOR_THEME_H

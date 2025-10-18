@@ -20,7 +20,7 @@
 #include "core/components/theme/theme_constants.h"
 #include "core/components/theme/theme_constants_defines.h"
 
-namespace OHOS::Ace {
+namespace Keels::Ace {
 namespace {
 constexpr int TEXT_FIELD_FONT_WEIGHT = 3;
 } // namespace
@@ -132,6 +132,6 @@ private:
     Color backgroundColor_;
 };
 
-} // namespace OHOS::Ace
+} // namespace Keels::Ace
 
 #endif // FOUNDATION_ACE_FRAMEWORKS_CORE_COMPONENTS_REFRESH_REFRESH_THEME_H

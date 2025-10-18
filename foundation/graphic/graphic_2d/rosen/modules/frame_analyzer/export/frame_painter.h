@@ -23,7 +23,7 @@
 #include "draw/canvas.h"
 #include "draw/color.h"
 
-namespace OHOS {
+namespace Keels {
 namespace Rosen {
 class FramePainter {
 public:
@@ -48,6 +48,6 @@ private:
     FrameCollector& collector_;
 };
 } // namespace Rosen
-} // namespace OHOS
+} // namespace Keels
 
 #endif // ROSEN_MODULE_FRAME_ANALYZER_EXPORT_FRAME_PAINTER_H

@@ -22,7 +22,7 @@
 #include "get_object.h"
 #include "utils/point3.h"
 
-namespace OHOS {
+namespace Keels {
 namespace Rosen {
 namespace Drawing {
 void Point3FuzzTest000(const uint8_t* data, size_t size)
@@ -67,12 +67,12 @@ void Point3FuzzTest000(const uint8_t* data, size_t size)
 }
 } // namespace Drawing
 } // namespace Rosen
-} // namespace OHOS
+} // namespace Keels
 
 /* Fuzzer entry point */
 extern "C" int LLVMFuzzerTestOneInput(const uint8_t* data, size_t size)
 {
     /* Run your code on data */
-    OHOS::Rosen::Drawing::Point3FuzzTest000(data, size);
+    Keels::Rosen::Drawing::Point3FuzzTest000(data, size);
     return 0;
 }

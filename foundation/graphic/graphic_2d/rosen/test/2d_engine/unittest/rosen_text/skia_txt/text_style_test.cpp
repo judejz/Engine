@@ -18,7 +18,7 @@
 
 using namespace testing;
 using namespace testing::ext;
-using namespace OHOS::Rosen::SPText;
+using namespace Keels::Rosen::SPText;
 
 namespace txt {
 class TextStyleTest : public testing::Test {

@@ -25,7 +25,7 @@
 #include "napi_common_want.h"
 #include "napi/native_common.h"
 
-namespace OHOS {
+namespace Keels {
 namespace AbilityRuntime {
 namespace Platform {
 namespace {
@@ -61,7 +61,7 @@ napi_value JsAbilityContext::OnStartAbility(napi_env env, napi_callback_info inf
     }
 
     AAFwk::Want want;
-    OHOS::AppExecFwk::UnwrapWant(env, argv[0], want);
+    Keels::AppExecFwk::UnwrapWant(env, argv[0], want);
     decltype(argc) unwrapArgc = 1;
 
     auto innerErrorCode = std::make_shared<int>(ERR_OK);
@@ -390,4 +390,4 @@ napi_value JsAbilityContext::OnReportDrawnCompleted(napi_env env, napi_callback_
 }
 } // namespace Platform
 } // namespace AbilityRuntime
-} // namespace OHOS
+} // namespace Keels

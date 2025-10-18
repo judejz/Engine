@@ -20,7 +20,7 @@
 #include "frameworks/core/components_ng/pattern/navigation/navigation_declaration.h"
 #include "frameworks/core/components_ng/pattern/navrouter/navdestination_group_node.h"
 #include "frameworks/core/components_ng/pattern/navrouter/navdestination_pattern.h"
-namespace OHOS::Ace::NG {
+namespace Keels::Ace::NG {
 
 using namespace Framework;
 class NavigationTransitionProxy : public AceType {
@@ -234,5 +234,5 @@ struct NavigationTransition {
     bool isValid = true;
     bool interactive = false;
 };
-} // namespace OHOS::Ace::NG
+} // namespace Keels::Ace::NG
 #endif

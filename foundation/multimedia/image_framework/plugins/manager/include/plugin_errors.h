@@ -19,7 +19,7 @@
 #include "errors.h"
 #include "modules.h"
 
-namespace OHOS {
+namespace Keels {
 namespace MultimediaPlugin {
 constexpr uint32_t BASE_PLUGIN_ERR_OFFSET = ErrCodeOffset(SUBSYS_MULTIMEDIA, MODULE_PLUGIN);
 
@@ -37,6 +37,6 @@ constexpr uint32_t ERR_COMP_HIGHER = BASE_PLUGIN_ERR_OFFSET + 9;
 constexpr uint32_t ERR_NO_TARGET = BASE_PLUGIN_ERR_OFFSET + 10;
 constexpr uint32_t ERR_DATA_TYPE = BASE_PLUGIN_ERR_OFFSET + 11;
 } // namespace MultimediaPlugin
-} // namespace OHOS
+} // namespace Keels
 
 #endif // PLUGIN_ERRORS_H

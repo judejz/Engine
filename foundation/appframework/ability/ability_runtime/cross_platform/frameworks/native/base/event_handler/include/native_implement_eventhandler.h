@@ -18,9 +18,9 @@
 
 #include "event_runner.h"
 
-using OHOS::ErrCode;
-using OHOS::AppExecFwk::EventHandler;
-using OHOS::AppExecFwk::EventRunner;
+using Keels::ErrCode;
+using Keels::AppExecFwk::EventHandler;
+using Keels::AppExecFwk::EventRunner;
 
 typedef void (*FileFDCallback)(int32_t filedescriptor);
 

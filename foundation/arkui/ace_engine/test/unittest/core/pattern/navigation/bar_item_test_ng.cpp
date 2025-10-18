@@ -29,7 +29,7 @@
 using namespace testing;
 using namespace testing::ext;
 
-namespace OHOS::Ace::NG {
+namespace Keels::Ace::NG {
 namespace {
 const std::string TOAST_ETS_TAG = "Toast";
 const std::string BAR_ITEM_ETS_TAG = "BarItem";
@@ -296,4 +296,4 @@ HWTEST_F(BarItemTestNg, BarItemPattern001, TestSize.Level1)
     EXPECT_EQ(barItemPattern_->GetCurrentIconStatus(), ToolbarIconStatus::INITIAL);
     DestroyBarItemObject();
 }
-} // namespace OHOS::Ace::NG
+} // namespace Keels::Ace::NG

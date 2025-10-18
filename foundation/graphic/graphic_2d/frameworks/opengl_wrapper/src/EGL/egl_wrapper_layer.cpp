@@ -24,7 +24,7 @@
 #include "directory_ex.h"
 #include "egl_bundle_mgr_helper.h"
 
-namespace OHOS {
+namespace Keels {
 namespace {
 #if (defined(__aarch64__) || defined(__x86_64__))
 constexpr const char* DEBUG_LAYERS_LIB_DIR = "/system/lib64/";
@@ -346,4 +346,4 @@ void EglWrapperLayer::InitLayers(EglWrapperDispatchTable* table)
     }
 #endif
 }
-} // namespace OHOS
+} // namespace Keels

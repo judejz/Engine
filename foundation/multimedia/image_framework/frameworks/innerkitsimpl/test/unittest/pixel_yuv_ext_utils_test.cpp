@@ -17,9 +17,9 @@
 #include <string>
 #include "pixel_yuv_ext_utils.h"
 
-using namespace OHOS::Media;
+using namespace Keels::Media;
 using namespace testing::ext;
-namespace OHOS {
+namespace Keels {
 namespace Media {
 static const std::string ERROR_MESSAGE = "PixelYuvExtUtilsTest SetDecodeErrorMsg";
 class PixelYuvExtUtilsTest : public testing::Test {
@@ -263,4 +263,4 @@ HWTEST_F(PixelYuvExtUtilsTest, YuvRotate004, TestSize.Level3)
 }
 #endif
 } // namespace Media
-} // namespace OHOS
+} // namespace Keels

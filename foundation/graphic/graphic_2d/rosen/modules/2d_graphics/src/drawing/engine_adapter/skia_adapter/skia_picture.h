@@ -20,7 +20,7 @@
 
 #include "impl_interface/picture_impl.h"
 
-namespace OHOS {
+namespace Keels {
 namespace Rosen {
 namespace Drawing {
 class SkiaPicture : public PictureImpl {
@@ -45,5 +45,5 @@ private:
 };
 } // namespace Drawing
 } // namespace Rosen
-} // namespace OHOS
+} // namespace Keels
 #endif

@@ -20,7 +20,7 @@
 #include "core/components_ng/layout/layout_algorithm.h"
 #include "core/components_ng/pattern/linear_layout/linear_layout_algorithm.h"
 
-namespace OHOS::Ace::NG {
+namespace Keels::Ace::NG {
 class MenuPreviewLayoutAlgorithm : public LinearLayoutAlgorithm {
     DECLARE_ACE_TYPE(MenuPreviewLayoutAlgorithm, LayoutAlgorithm)
 public:
@@ -33,5 +33,5 @@ public:
 private:
     ACE_DISALLOW_COPY_AND_MOVE(MenuPreviewLayoutAlgorithm);
 };
-} // namespace OHOS::Ace::NG
+} // namespace Keels::Ace::NG
 #endif // FOUNDATION_ACE_FRAMEWORKS_CORE_COMPONENTS_NG_PATTERN_MENU_MENU_PREVIEW_LAYOUT_ALGORITHM_H

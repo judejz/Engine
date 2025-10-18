@@ -33,7 +33,7 @@
 #include "core/components_ng/pattern/canvas/canvas_paint_op.h"
 #include "core/components_ng/render/drawing.h"
 
-namespace OHOS::Ace::NG {
+namespace Keels::Ace::NG {
 constexpr Dimension DEFAULT_FONT_SIZE = 14.0_px;
 CanvasPaintMethod::CanvasPaintMethod(RefPtr<CanvasModifier> contentModifier, const RefPtr<FrameNode>& frameNode)
     : frameNode_(frameNode)
@@ -439,4 +439,4 @@ std::string CanvasPaintMethod::GetDumpInfo()
                        std::to_string(rsCanvas_->GetTotalMatrix().Get(RSMatrix::SKEW_Y)) + "; ";
     return trans.append(scale).append(skew);
 }
-} // namespace OHOS::Ace::NG
+} // namespace Keels::Ace::NG

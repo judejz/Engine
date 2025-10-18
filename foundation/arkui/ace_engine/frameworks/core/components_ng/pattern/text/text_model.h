@@ -35,7 +35,7 @@
 #include "core/components_ng/pattern/text_field/text_field_model.h"
 #include "core/components_ng/pattern/text_field/text_selector.h"
 
-namespace OHOS::Ace {
+namespace Keels::Ace {
 struct TextDetectConfig {
     std::string types;
     std::function<void(const std::string&)> onResult;
@@ -152,6 +152,6 @@ private:
     static std::unique_ptr<TextModel> instance_;
     static std::mutex mutex_;
 };
-} // namespace OHOS::Ace
+} // namespace Keels::Ace
 
 #endif // FOUNDATION_ACE_FRAMEWORKS_CORE_COMPONENTS_NG_PATTERNS_TEXT_TEXT_MODEL_H

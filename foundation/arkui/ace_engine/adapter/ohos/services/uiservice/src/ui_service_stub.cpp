@@ -14,7 +14,7 @@
  */
 #include "ui_service_stub.h"
 
-namespace OHOS {
+namespace Keels {
 namespace Ace {
 UIServiceStub::UIServiceStub()
 {
@@ -96,4 +96,4 @@ UIServiceCallbackRecipient::UIServiceCallbackRecipient(RemoteDiedHandler handler
 
 UIServiceCallbackRecipient::~UIServiceCallbackRecipient() = default;
 } // namespace Ace
-} // namespace OHOS
+} // namespace Keels

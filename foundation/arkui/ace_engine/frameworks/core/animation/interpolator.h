@@ -22,7 +22,7 @@
 #include "core/animation/time_event.h"
 #include "core/components/common/properties/animation_option.h"
 
-namespace OHOS::Ace {
+namespace Keels::Ace {
 
 class ACE_FORCE_EXPORT Interpolator : public TimeEvent {
     DECLARE_ACE_TYPE(Interpolator, TimeEvent);
@@ -103,6 +103,6 @@ protected:
     float duration_ { NORMALIZED_DURATION_MAX };
 };
 
-} // namespace OHOS::Ace
+} // namespace Keels::Ace
 
 #endif // FOUNDATION_ACE_FRAMEWORKS_CORE_ANIMATION_INTERPOLATOR_H

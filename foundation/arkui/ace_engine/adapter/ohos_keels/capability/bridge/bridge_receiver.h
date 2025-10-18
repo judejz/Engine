@@ -22,7 +22,7 @@
 #include "base/utils/macros.h"
 #include "buffer_mapping.h"
 
-namespace OHOS::Ace::Platform {
+namespace Keels::Ace::Platform {
 using AceCallMethodCallback = std::function<void(const std::string& methodName, const std::string& parameter)>;
 using AceMethodResultCallback = std::function<void(const std::string& methodName, const std::string& resultValue)>;
 using AceSendMessageCallback = std::function<void(const std::string& data)>;
@@ -52,5 +52,5 @@ struct ACE_EXPORT BridgeReceiver {
     AceCallMethodBinaryCallback callMethodBinaryCallback_ = nullptr;
     AceSendMessageBinaryCallback sendMessageBinaryCallback_ = nullptr;
 };
-} // namespace OHOS::Ace::Platform
+} // namespace Keels::Ace::Platform
 #endif // FOUNDATION_ACE_ADAPTER_CAPABILITY_BRIDGE_RECEIVER_H

@@ -15,7 +15,7 @@
 #ifndef UIEFFECT_EFFECT_VISUAL_EFFECT_PARA_H
 #define UIEFFECT_EFFECT_VISUAL_EFFECT_PARA_H
 
-namespace OHOS {
+namespace Keels {
 namespace Rosen {
 class VisualEffectPara {
 public:
@@ -35,5 +35,5 @@ protected:
     ParaType type_;
 };
 } // namespace Rosen
-} // namespace OHOS
+} // namespace Keels
 #endif // UIEFFECT_EFFECT_VISUAL_EFFECT_PARA_H

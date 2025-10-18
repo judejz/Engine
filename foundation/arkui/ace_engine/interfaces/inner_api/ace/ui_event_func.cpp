@@ -18,7 +18,7 @@
 #include "ace_forward_compatibility.h"
 #include "utils.h"
 
-namespace OHOS::Ace {
+namespace Keels::Ace {
 constexpr char REGISTER_UI_EVENT_OBSERVER_FUNC[] = "OHOS_ACE_RegisterUIEventObserver";
 constexpr char UNREGISTER_UI_EVENT_OBSERVER_FUNC[] = "OHOS_ACE_UnregisterUIEventObserver";
 constexpr char GET_NODE_PROPERTY_FUNC[] = "OHOS_ACE_GetNodeProperty";
@@ -99,4 +99,4 @@ void UIEventFunc::GetSimplifiedInspectorTree(std::string& tree)
         UIEventFunc::Get().getTreeFunc_(tree);
     }
 }
-} // namespace OHOS::Ace
+} // namespace Keels::Ace

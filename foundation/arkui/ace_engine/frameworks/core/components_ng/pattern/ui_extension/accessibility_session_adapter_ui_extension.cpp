@@ -21,7 +21,7 @@
 #include "core/components_ng/pattern/ui_extension/session_wrapper.h"
 #include "core/event/ace_events.h"
 
-namespace OHOS::Ace::NG {
+namespace Keels::Ace::NG {
 void AccessibilitySessionAdapterUIExtension::TransferHoverEvent(
     const PointF& point, SourceType source, AccessibilityHoverEventType eventType, TimeStamp time)
 {
@@ -35,4 +35,4 @@ void AccessibilitySessionAdapterUIExtension::TransferHoverEvent(
     sessionWrapper->TransferAccessibilityHoverEvent(
         point.GetX(), point.GetY(), static_cast<int32_t>(source), static_cast<int32_t>(eventType), timeMs);
 }
-} // namespace OHOS::Ace::NG
+} // namespace Keels::Ace::NG

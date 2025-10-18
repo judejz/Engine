@@ -19,9 +19,9 @@
 #include "napi/native_api.h"
 #include "napi/native_node_api.h"
 
-namespace OHOS::Ace {
+namespace Keels::Ace {
 napi_value JsCreate(napi_env env, napi_callback_info info);
 napi_value JsColor(napi_env env, napi_callback_info info);
 napi_value JsBackgroundColor(napi_env env, napi_callback_info info);
-} // namespace OHOS::Ace
+} // namespace Keels::Ace
 #endif // FOUNDATION_ACE_FRAMEWORKS_CORE_COMPONENTS_NG_PATTERNS_QRCODE_QRCODE_NAPI_H

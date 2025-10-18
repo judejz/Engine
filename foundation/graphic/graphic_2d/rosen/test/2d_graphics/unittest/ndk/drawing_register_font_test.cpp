@@ -23,7 +23,7 @@
 using namespace testing;
 using namespace testing::ext;
 
-namespace OHOS {
+namespace Keels {
 static const char* g_fontFamily = "Roboto-Black";
 static const char* g_fontPath = "/data/Roboto-Black.ttf";
 
@@ -47,4 +47,4 @@ HWTEST_F(NativeDrawingRegisterFontTest, NativeDrawingRegisterFontTest001, TestSi
     }
     OH_Drawing_DestroyFontCollection(fontCollection);
 }
-} // namespace OHOS
+} // namespace Keels

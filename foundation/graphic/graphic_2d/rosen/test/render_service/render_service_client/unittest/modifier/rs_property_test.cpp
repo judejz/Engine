@@ -25,7 +25,7 @@
 using namespace testing;
 using namespace testing::ext;
 
-namespace OHOS::Rosen {
+namespace Keels::Rosen {
 class RSPropertyTest : public testing::Test {
 public:
     constexpr static float floatData[] = {
@@ -438,4 +438,4 @@ HWTEST_F(RSPropertyTest, Unlikeness001, TestSize.Level1)
     propOne = std::make_shared<RSPropertyBase>();
     EXPECT_TRUE(propOne != propTwo);
 }
-} // namespace OHOS::Rosen
+} // namespace Keels::Rosen

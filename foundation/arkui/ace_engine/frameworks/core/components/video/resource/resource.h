@@ -21,7 +21,7 @@
 #include "base/memory/ace_type.h"
 #include "core/pipeline/pipeline_base.h"
 
-namespace OHOS::Ace {
+namespace Keels::Ace {
 
 constexpr int64_t INVALID_ID = -1;
 
@@ -85,6 +85,6 @@ protected:
     ErrorCallback onError_;
 };
 
-} // namespace OHOS::Ace
+} // namespace Keels::Ace
 
 #endif // FOUNDATION_ACE_FRAMEWORKS_CORE_COMPONENTS_VIDEO_RESOURCE_RESOURCE_H

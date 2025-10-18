@@ -18,7 +18,7 @@
 
 #include "core/interfaces/native/node/node_api.h"
 
-namespace OHOS::Ace::NG::NodeModifier {
+namespace Keels::Ace::NG::NodeModifier {
 void SetOnDragStart(ArkUINodeHandle node, void* extraParam);
 void SetOnDragDrop(ArkUINodeHandle node, void* extraParam);
 void SetOnDragEnter(ArkUINodeHandle node, void* extraParam);
@@ -26,5 +26,5 @@ void SetOnDragMove(ArkUINodeHandle node, void* extraParam);
 void SetOnDragLeave(ArkUINodeHandle node, void* extraParam);
 void SetOnDragEnd(ArkUINodeHandle node, void* extraParam);
 void SetOnPreDrag(ArkUINodeHandle node, void* extraParam);
-} // namespace OHOS::Ace::NG::NodeModifier
+} // namespace Keels::Ace::NG::NodeModifier
 #endif // FRAMEWORKS_INTERFACE_INNER_API_NATIVE_NODE_NODE_DRAG_MODIFIER_H

@@ -22,7 +22,7 @@
 #include "modifier/rs_render_property.h"
 #include "platform/common/rs_log.h"
 
-namespace OHOS {
+namespace Keels {
 namespace Rosen {
 constexpr int32_t DEFAULT_PREFERRED_FPS = 120;
 
@@ -157,4 +157,4 @@ int32_t RSAnimationRateDecider::ProcessFloat(const PropertyValue& property, cons
     return func(propertyUnit, propertyValue);
 }
 } // namespace Rosen
-} // namespace OHOS
+} // namespace Keels

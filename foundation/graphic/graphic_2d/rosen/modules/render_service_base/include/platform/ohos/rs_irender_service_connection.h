@@ -43,7 +43,7 @@
 #include "ipc_callbacks/rs_iocclusion_change_callback.h"
 #include "vsync_iconnection_token.h"
 
-namespace OHOS {
+namespace Keels {
 namespace Rosen {
 
 class RSIRenderServiceConnection : public IRemoteBroker {
@@ -273,6 +273,6 @@ public:
     virtual void UnregisterSurfaceBufferCallback(pid_t pid, uint64_t uid) = 0;
 };
 } // namespace Rosen
-} // namespace OHOS
+} // namespace Keels
 
 #endif // ROSEN_RENDER_SERVICE_BASE_TRANSACTION_RS_IRENDER_SERVICE_CONNECTION_H

@@ -19,7 +19,7 @@
 #include "core/components_ng/base/extension_handler.h"
 #include "core/interfaces/arkoala/arkoala_api.h"
 
-namespace OHOS::Ace::NG {
+namespace Keels::Ace::NG {
 
 class ExtensionCompanionNode : public ExtensionHandler {
     DECLARE_ACE_TYPE(ExtensionCompanionNode, ExtensionHandler);
@@ -89,6 +89,6 @@ private:
     std::unordered_map<ArkUI_Int32, void*> extraParamMap_;
 };
 
-} // namespace OHOS::Ace::NG
+} // namespace Keels::Ace::NG
 
 #endif // FOUNDATION_ACE_FRAMEWORKS_CORE_INTERFACES_EXTENSION_COMPANION_NODE_H

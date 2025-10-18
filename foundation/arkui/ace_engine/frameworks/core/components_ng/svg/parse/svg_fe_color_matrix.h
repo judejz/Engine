@@ -18,7 +18,7 @@
 
 #include "frameworks/core/components_ng/svg/parse/svg_fe.h"
 
-namespace OHOS::Ace::NG {
+namespace Keels::Ace::NG {
 
 class SvgFeColorMatrix : public SvgFe {
     DECLARE_ACE_TYPE(SvgFeColorMatrix, SvgFe);
@@ -52,6 +52,6 @@ private:
     SvgFeColorMatrixAttribute matrixAttr_;
 };
 
-} // namespace OHOS::Ace::NG
+} // namespace Keels::Ace::NG
 
 #endif // FOUNDATION_ACE_FRAMEWORKS_CORE_COMPONENTS_NG_SVG_PARSE_SVG_FE_COLOR_MATRIX_H

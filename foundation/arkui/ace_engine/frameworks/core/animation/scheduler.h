@@ -22,7 +22,7 @@
 #include "core/components/common/properties/animation_option.h"
 #include "core/components_ng/manager/display_sync/ui_display_sync.h"
 
-namespace OHOS::Ace {
+namespace Keels::Ace {
 
 class PipelineBase;
 
@@ -94,6 +94,6 @@ public:
     }
 };
 
-} // namespace OHOS::Ace
+} // namespace Keels::Ace
 
 #endif // FOUNDATION_ACE_FRAMEWORKS_CORE_ANIMATION_SCHEDULER_H

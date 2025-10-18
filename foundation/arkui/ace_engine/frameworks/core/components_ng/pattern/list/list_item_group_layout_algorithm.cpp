@@ -23,7 +23,7 @@
 #include "core/components_ng/pattern/list/list_lanes_layout_algorithm.h"
 #include "core/components_ng/property/measure_utils.h"
 
-namespace OHOS::Ace::NG {
+namespace Keels::Ace::NG {
 
 namespace {
 constexpr uint32_t GRID_COUNTS_4 = 4;
@@ -1123,11 +1123,11 @@ float ListItemGroupLayoutAlgorithm::CalculateLaneCrossOffset(float crossSize, fl
         return 0.0f;
     }
     switch (itemAlign_) {
-        case OHOS::Ace::V2::ListItemAlign::START:
+        case Keels::Ace::V2::ListItemAlign::START:
             return 0.0f;
-        case OHOS::Ace::V2::ListItemAlign::CENTER:
+        case Keels::Ace::V2::ListItemAlign::CENTER:
             return delta / 2; /* 2:average */
-        case OHOS::Ace::V2::ListItemAlign::END:
+        case Keels::Ace::V2::ListItemAlign::END:
             return delta;
         default:
             LOGW("Invalid ListItemAlign: %{public}d", itemAlign_);
@@ -1266,4 +1266,4 @@ void ListItemGroupLayoutAlgorithm::LayoutCacheItem(LayoutWrapper* layoutWrapper)
         }
     }
 }
-} // namespace OHOS::Ace::NG
+} // namespace Keels::Ace::NG

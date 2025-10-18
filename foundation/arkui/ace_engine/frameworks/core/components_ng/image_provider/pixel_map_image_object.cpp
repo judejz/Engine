@@ -20,7 +20,7 @@
 #include "core/components_ng/image_provider/image_utils.h"
 #include "core/components_ng/render/canvas_image.h"
 
-namespace OHOS::Ace::NG {
+namespace Keels::Ace::NG {
 
 void PixelMapImageObject::MakeCanvasImage(const RefPtr<ImageLoadingContext>& ctx, const SizeF& /*resizeTarget*/,
     bool /*forceResize*/, bool syncLoad, bool loadInVipChannel)
@@ -60,4 +60,4 @@ RefPtr<PixelMapImageObject> PixelMapImageObject::Create(const ImageSourceInfo& s
         pixelMap, src, SizeF(pixelMap->GetWidth(), pixelMap->GetHeight()));
 }
 
-} // namespace OHOS::Ace::NG
+} // namespace Keels::Ace::NG

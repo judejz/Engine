@@ -21,7 +21,7 @@
 using namespace testing;
 using namespace testing::ext;
 
-namespace OHOS::Ace {
+namespace Keels::Ace {
 
 class ImageCacheTest : public testing::Test {
 public:
@@ -297,4 +297,4 @@ HWTEST_F(ImageCacheTest, FileCache004, TestSize.Level1)
     ASSERT_LE(ImageCache::cacheFileSize_, FILE_SIZE);
 }
 
-} // namespace OHOS::Ace
+} // namespace Keels::Ace

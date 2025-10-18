@@ -15,7 +15,7 @@
 
 #include "core/components/common/properties/motion_path_evaluator.h"
 
-namespace OHOS::Ace {
+namespace Keels::Ace {
 MotionPathEvaluator::MotionPathEvaluator(
     const MotionPathOption& option, const Offset& start, const Offset& end, PositionType type)
     : motionPathOption_(option), startPoint_(start), endPoint_(end), positionType_(type)
@@ -31,4 +31,4 @@ float RotateEvaluator::Evaluate(const float& start, const float& end, float frac
 {
     return 0.0f;
 }
-} // namespace OHOS::Ace
+} // namespace Keels::Ace

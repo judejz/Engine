@@ -22,7 +22,7 @@
 
 #include "base/utils/noncopyable.h"
 
-namespace OHOS::Ace::Platform {
+namespace Keels::Ace::Platform {
 
 class EnvironmentJni final {
 public:
@@ -39,6 +39,6 @@ private:
     static void OnJniRegistered();
 };
 
-} // namespace OHOS::Ace::Platform
+} // namespace Keels::Ace::Platform
 
 #endif // FOUNDATION_ACE_ADAPTER_ANDROID_CAPABILITY_JAVA_JNI_ENVIRONMENT_ENVIRONMENT_JNI_H

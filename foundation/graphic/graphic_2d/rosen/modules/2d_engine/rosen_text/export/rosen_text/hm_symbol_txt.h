@@ -22,7 +22,7 @@
 
 #include "text/hm_symbol.h"
 
-namespace OHOS {
+namespace Keels {
 namespace Rosen {
 
 enum VisualMode { VISUAL_MEDIUM = 0, VISUAL_SMALL = 1, VISUAL_LARGER = 2 };
@@ -87,5 +87,5 @@ private:
     Drawing::DrawingCommonSubType commonSubType_ = Drawing::DrawingCommonSubType::DOWN;
 };
 } // namespace Rosen
-} // namespace OHOS
+} // namespace Keels
 #endif

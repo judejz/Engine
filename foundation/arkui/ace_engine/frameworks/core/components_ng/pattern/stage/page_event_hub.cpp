@@ -25,9 +25,9 @@
 #include "core/pipeline/base/element_register.h"
 #include "core/pipeline_ng/ui_task_scheduler.h"
 
-namespace OHOS::Ace::NG {
+namespace Keels::Ace::NG {
 const RefPtr<GroupManager>& PageEventHub::GetGroupManager() const
 {
     return groupManager_;
 }
-} // namespace OHOS::Ace::NG
+} // namespace Keels::Ace::NG

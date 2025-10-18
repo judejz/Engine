@@ -19,7 +19,7 @@
 using namespace testing;
 using namespace testing::ext;
 
-namespace OHOS::Rosen {
+namespace Keels::Rosen {
 class RSStepsInterpolatorTest : public testing::Test {
 public:
     static void SetUpTestCase();
@@ -172,4 +172,4 @@ HWTEST_F(RSStepsInterpolatorTest, UnmarshallingTest, TestSize.Level1)
     step = stepsCurveStart.Unmarshalling(parcel);
     ASSERT_EQ(step, nullptr);
 }
-} // namespace OHOS::Rosen
+} // namespace Keels::Rosen

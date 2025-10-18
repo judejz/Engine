@@ -20,7 +20,7 @@
 #include "render/rs_material_filter.h"
 #include "render/rs_light_up_effect_filter.h"
 
-namespace OHOS {
+namespace Keels {
 namespace Rosen {
 RSFilter::RSFilter() : type_(FilterType::NONE) {}
 
@@ -94,4 +94,4 @@ std::shared_ptr<RSFilter> operator*(const std::shared_ptr<RSFilter>& lhs, float 
     return lhs->Multiply(rhs);
 }
 } // namespace Rosen
-} // namespace OHOS
+} // namespace Keels

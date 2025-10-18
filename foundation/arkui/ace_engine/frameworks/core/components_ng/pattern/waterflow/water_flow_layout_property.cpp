@@ -23,7 +23,7 @@
 #include "core/components_ng/pattern/waterflow/water_flow_pattern.h"
 #include "core/components_v2/inspector/utils.h"
 
-namespace OHOS::Ace::NG {
+namespace Keels::Ace::NG {
 void WaterFlowLayoutProperty::ResetWaterflowLayoutInfoAndMeasure() const
 {
     auto host = GetHost();
@@ -127,4 +127,4 @@ void WaterFlowLayoutProperty::OnColumnsGapUpdate(Dimension /* columnsGap */) con
         ResetWaterflowLayoutInfoAndMeasure();
     }
 }
-} // namespace OHOS::Ace::NG
+} // namespace Keels::Ace::NG

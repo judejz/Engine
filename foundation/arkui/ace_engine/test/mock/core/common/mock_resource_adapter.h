@@ -20,7 +20,7 @@
 
 #include "core/components/theme/resource_adapter.h"
 
-namespace OHOS::Ace {
+namespace Keels::Ace {
 class MockResourceAdapter : public ResourceAdapter {
     DECLARE_ACE_TYPE(MockResourceAdapter, ResourceAdapter);
 
@@ -50,5 +50,5 @@ public:
     MOCK_CONST_METHOD3(GetIdByName, bool(const std::string& resName, const std::string& resType, uint32_t& resId));
     MOCK_CONST_METHOD1(GetStringArray, std::vector<std::string>(uint32_t resId));
 };
-} // namespace OHOS::Ace
+} // namespace Keels::Ace
 #endif // FOUNDATION_ACE_FRAMEWORKS_CORE_COMPONENTS_NG_TEST_MOCK_RESOURCE_MOCK_RESOURCE_ADAPTER_H

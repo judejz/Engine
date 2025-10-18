@@ -17,7 +17,7 @@
 
 #include "platform/common/rs_log.h"
 
-namespace OHOS {
+namespace Keels {
 namespace Rosen {
 
 RSHDRManager::RSHDRManager() {}
@@ -95,4 +95,4 @@ void RSHDRManager::UnRegisterSetHDRPresent(NodeId id)
 }
 
 } // namespace Rosen
-} // namespace OHOS
+} // namespace Keels

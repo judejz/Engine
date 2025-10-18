@@ -21,7 +21,7 @@
 #include "base/geometry/rect.h"
 #include "base/image/pixel_map.h"
 
-namespace OHOS::Ace {
+namespace Keels::Ace {
 
 class PixelMapOhos : public PixelMap {
     DECLARE_ACE_TYPE(PixelMapOhos, PixelMap)
@@ -56,6 +56,6 @@ private:
     std::shared_ptr<Media::PixelMap> pixmap_;
 };
 
-} // namespace OHOS::Ace
+} // namespace Keels::Ace
 
 #endif // FOUNDATION_ACE_ADAPTER_OHOS_OSAL_PIXEL_MAP_OHOS_H

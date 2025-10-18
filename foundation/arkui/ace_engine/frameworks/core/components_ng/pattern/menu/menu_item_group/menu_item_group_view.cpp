@@ -24,7 +24,7 @@
 #include "core/components_ng/property/calc_length.h"
 #include "core/components_v2/inspector/inspector_constants.h"
 
-namespace OHOS::Ace::NG {
+namespace Keels::Ace::NG {
 namespace {
 void UpdateRowPadding(const RefPtr<FrameNode>& row)
 {
@@ -137,4 +137,4 @@ void MenuItemGroupView::SetFooter(const std::string& footerStr)
     pattern->AddFooterContent(content);
     pattern->AddFooter(row);
 }
-} // namespace OHOS::Ace::NG
+} // namespace Keels::Ace::NG

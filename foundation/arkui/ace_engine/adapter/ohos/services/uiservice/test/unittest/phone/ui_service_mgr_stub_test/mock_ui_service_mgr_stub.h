@@ -22,15 +22,15 @@
 #include "ui_service_mgr_stub.h"
 #include "ui_service_stub.h"
 
-namespace OHOS {
+namespace Keels {
 int IPCObjectStub::OnRemoteRequest(uint32_t code, MessageParcel& data, MessageParcel& reply, MessageOption& option)
 {
     int TEST_RETVAL_ONREMOTEREQUEST = 1000;
     return TEST_RETVAL_ONREMOTEREQUEST;
 }
-} // namespace OHOS
+} // namespace Keels
 
-namespace OHOS {
+namespace Keels {
 namespace Ace {
 class MockUIServiceMgrStub : public UIServiceMgrStub {
 public:
@@ -54,5 +54,5 @@ public:
                                       const std::string& extraData));
 };
 } // namespace Ace
-} // namespace OHOS
+} // namespace Keels
 #endif /* MOCK_UI_SERVICE_MGR_STUB_H */

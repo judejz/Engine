@@ -35,7 +35,7 @@
 #include "core/pipeline/pipeline_base.h"
 
 class SkSVGDOM;
-namespace OHOS::Ace {
+namespace Keels::Ace {
 
 class ImageObject;
 
@@ -177,6 +177,6 @@ private:
     static std::unordered_map<std::string, std::vector<LoadCallback>> uploadingImage_;
 };
 
-} // namespace OHOS::Ace
+} // namespace Keels::Ace
 
 #endif // FOUNDATION_ACE_FRAMEWORKS_CORE_IMAGE_IMAGE_PROVIDER_H

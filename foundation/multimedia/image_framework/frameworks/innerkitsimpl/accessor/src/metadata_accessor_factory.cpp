@@ -31,7 +31,7 @@
 #undef LOG_TAG
 #define LOG_TAG "MetadataAccessorFactory"
 
-namespace OHOS {
+namespace Keels {
 namespace Media {
 const int IMAGE_HEADER_SIZE = 12;
 const int WEBP_HEADER_OFFSET = 8;
@@ -127,4 +127,4 @@ EncodedFormat MetadataAccessorFactory::GetImageType(std::shared_ptr<MetadataStre
     return EncodedFormat::UNKNOWN;
 }
 } // namespace Media
-} // namespace OHOS
+} // namespace Keels

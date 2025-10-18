@@ -18,7 +18,7 @@
 
 #include <stdint.h>
 
-namespace OHOS::Ace::NG {
+namespace Keels::Ace::NG {
 enum class LoadingProgressBase : int32_t {
     BASE16 = 0,
     BASE24 = 1,
@@ -26,7 +26,7 @@ enum class LoadingProgressBase : int32_t {
     BASE40 = 3,
     BASE48 = 4,
     BASE76 = 5
-}; // namespace OHOS::Ace::NG
+}; // namespace Keels::Ace::NG
 struct CometParam {
     float radius = 0.0f;
     float alphaScale = 1.0f;
@@ -41,5 +41,5 @@ struct RingParam {
     float darkBackgroundWidth = 1.0f;
     float darkBackgroundRadius = 1.0f;
 };
-} // namespace OHOS::Ace::NG
+} // namespace Keels::Ace::NG
 #endif // FOUNDATION_ACE_FRAMEWORKS_CORE_COMPONENTS_NG_PATTERNS_LOADING_PROGRESS_LOADING_PROGRESS_BASE_H

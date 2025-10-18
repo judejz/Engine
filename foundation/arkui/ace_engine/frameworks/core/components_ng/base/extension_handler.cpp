@@ -17,7 +17,7 @@
 
 #include "core/components_ng/base/frame_node.h"
 
-namespace OHOS::Ace::NG {
+namespace Keels::Ace::NG {
 
 ExtensionLayoutConstraint ExtensionLayoutConstraint::Create(const LayoutConstraintF& layoutConstraintF)
 {
@@ -169,4 +169,4 @@ void ExtensionHandler::ForegroundRender()
     needRender_ = true;
 }
 
-} // namespace OHOS::Ace::NG
+} // namespace Keels::Ace::NG

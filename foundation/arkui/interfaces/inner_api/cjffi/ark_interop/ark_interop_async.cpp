@@ -23,7 +23,7 @@
 using namespace panda::ecmascript;
 
 #ifdef __OHOS__
-using namespace OHOS::AppExecFwk;
+using namespace Keels::AppExecFwk;
 
 namespace {
 std::unordered_map<ARKTS_Env, ARKTS_Loop> g_eventHandlers_;

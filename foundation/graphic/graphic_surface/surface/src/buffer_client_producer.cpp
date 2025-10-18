@@ -42,7 +42,7 @@
         }                                                             \
     } while (0)
 
-namespace OHOS {
+namespace Keels {
 namespace {
 constexpr size_t MATRIX4_SIZE = 16;
 }
@@ -235,8 +235,8 @@ GSError BufferClientProducer::FlushBuffer(
         return ret;
     }
 
-    if (OHOS::RsFrameReportExt::GetInstance().GetEnable()) {
-        OHOS::RsFrameReportExt::GetInstance().HandleSwapBuffer();
+    if (Keels::RsFrameReportExt::GetInstance().GetEnable()) {
+        Keels::RsFrameReportExt::GetInstance().HandleSwapBuffer();
     }
     return GSERROR_OK;
 }
@@ -712,4 +712,4 @@ GSError BufferClientProducer::ReleaseLastFlushedBuffer(uint32_t sequence)
     SEND_REQUEST(BUFFER_PRODUCER_RELEASE_LAST_FLUSHED_BUFFER, arguments, reply, option);
     return CheckRetval(reply);
 }
-}; // namespace OHOS
+}; // namespace Keels

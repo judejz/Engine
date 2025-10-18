@@ -37,9 +37,9 @@
 #include "ui/rs_surface_extractor.h"
 #include "window.h"
 
-using namespace OHOS;
-using namespace OHOS::Rosen;
-using namespace OHOS::Rosen::Drawing;
+using namespace Keels;
+using namespace Keels::Rosen;
+using namespace Keels::Rosen::Drawing;
 using namespace std;
 
 using WriteToPngParam = struct {

@@ -20,7 +20,7 @@
 
 #include "coordination_listener_impl.h"
 
-namespace OHOS::Ace {
+namespace Keels::Ace {
 class InteractionImpl : public InteractionInterface {
     DECLARE_ACE_TYPE(InteractionImpl, InteractionInterface);
 
@@ -32,7 +32,7 @@ public:
     int32_t SetMouseDragMonitorState(bool state) override;
 
     int32_t StartDrag(
-        const DragDataCore& dragData, std::function<void(const OHOS::Ace::DragNotifyMsg&)> callback) override;
+        const DragDataCore& dragData, std::function<void(const Keels::Ace::DragNotifyMsg&)> callback) override;
 
     int32_t UpdateDragStyle(DragCursorStyleCore style, const int32_t eventId = -1) override;
 
@@ -64,5 +64,5 @@ public:
 private:
     std::shared_ptr<CoordinationListenerImpl> consumer_;
 };
-} // namespace OHOS::Ace
+} // namespace Keels::Ace
 #endif // FOUNDATION_ACE_ACE_ENGINE_ADAPTER_OHOS_CAPABILITY_INTERACTION_IMPL_H

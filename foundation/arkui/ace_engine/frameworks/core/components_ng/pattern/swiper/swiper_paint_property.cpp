@@ -19,7 +19,7 @@
 #include "base/utils/string_utils.h"
 #include "core/components_ng/base/inspector_filter.h"
 
-namespace OHOS::Ace::NG {
+namespace Keels::Ace::NG {
 const int32_t SwiperAnimationStyle::DEFAULT_INTERVAL = 3000;
 const int32_t SwiperAnimationStyle::DEFAULT_DURATION = 400;
 
@@ -62,4 +62,4 @@ void SwiperPaintProperty::FromJson(const std::unique_ptr<JsonValue>& json)
     UpdateEdgeEffect(edgeEffect);
     PaintProperty::FromJson(json);
 }
-} // namespace OHOS::Ace::NG
+} // namespace Keels::Ace::NG

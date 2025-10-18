@@ -32,7 +32,7 @@
 
 #include "platform/common/rs_log.h"
 
-namespace OHOS {
+namespace Keels {
 namespace Rosen {
 
 std::shared_ptr<RSColorPicker> RSColorPicker::CreateColorPicker(
@@ -287,4 +287,4 @@ uint32_t RSColorPicker::HSVtoRGB(HSV hsv) const
     return rgb;
 }
 } // namespace Rosen
-} // namespace OHOS
+} // namespace Keels

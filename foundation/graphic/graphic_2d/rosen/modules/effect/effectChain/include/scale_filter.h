@@ -19,7 +19,7 @@
 #include <cmath>
 #include "algo_filter.h"
 
-namespace OHOS {
+namespace Keels {
 namespace Rosen {
 class ScaleFilter : public AlgoFilter {
 public:
@@ -37,5 +37,5 @@ private:
     float scale_ = DEFAULT_SACLE;
 };
 } // namespace Rosen
-} // namespace OHOS
+} // namespace Keels
 #endif // SCALE_FILTER_H

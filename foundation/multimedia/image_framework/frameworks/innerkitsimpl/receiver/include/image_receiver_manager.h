@@ -24,7 +24,7 @@
 #include "image_receiver.h"
 #include "image_holder_manager.h"
 
-namespace OHOS {
+namespace Keels {
 namespace Media {
 using namespace std;
 class ImageReceiverManager {
@@ -43,6 +43,6 @@ private:
     ImageHolderManager<ImageReceiver> receiverManager_;
 };
 } // namespace Media
-} // namespace OHOS
+} // namespace Keels
 
 #endif // FRAMEWORKS_INNERKITSIMPL_RECEIVER_INCLUDE_IMAGE_RECEIVER_MANAGER_H

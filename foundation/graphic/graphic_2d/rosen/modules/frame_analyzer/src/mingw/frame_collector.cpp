@@ -15,7 +15,7 @@
 
 #include "frame_collector.h"
 
-namespace OHOS {
+namespace Keels {
 namespace Rosen {
 FrameCollector& FrameCollector::GetInstance()
 {
@@ -42,4 +42,4 @@ FrameCollector::FrameCollector() {}
 
 void FrameCollector::SwitchFunction(const char* key, const char* value, void* context) {}
 } // namespace Rosen
-} // namespace OHOS
+} // namespace Keels

@@ -21,7 +21,7 @@
 
 #include "common/rs_common_def.h"
 
-namespace OHOS {
+namespace Keels {
 namespace Rosen {
 static const size_t HWC_DISABLED_REASON_INFO_OFFSET = 4;
 
@@ -67,6 +67,6 @@ private:
     mutable std::mutex hwcDisabledReasonMtx_;
 };
 } // namespace Rosen
-} // namespace OHOS
+} // namespace Keels
 
 #endif // RS_HARDWARE_COMPOSE_DISABLED_REASON_COLLECTION_H

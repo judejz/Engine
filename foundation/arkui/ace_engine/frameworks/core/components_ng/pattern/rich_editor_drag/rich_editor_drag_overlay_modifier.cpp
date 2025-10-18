@@ -28,7 +28,7 @@
 #include "core/components_ng/render/drawing_prop_convertor.h"
 #include "core/components_ng/pattern/rich_editor/rich_editor_theme.h"
 
-namespace OHOS::Ace::NG {
+namespace Keels::Ace::NG {
 constexpr int32_t HANDLE_RING_DEGREE = 360;
 constexpr int32_t FLOATING_ANIMATE_TOTAL_DURATION = 300;
 constexpr int32_t FLOATING_ANIMATE_HANDLE_OPACITY_DURATION = 150;
@@ -379,4 +379,4 @@ Color RichEditorDragOverlayModifier::GetDragBackgroundColor(const Color& default
     CHECK_NULL_RETURN(richEditorTheme, defaultColor);
     return richEditorTheme->GetDragBackgroundColor();
 }
-} // namespace OHOS::Ace::NG
+} // namespace Keels::Ace::NG

@@ -15,7 +15,7 @@
 #include "egl_wrapper_context.h"
 
 #include "wrapper_log.h"
-namespace OHOS {
+namespace Keels {
 EglWrapperContext::EglWrapperContext(EglWrapperDisplay* disp, EGLContext context, EGLint version)
     : EglWrapperObject(disp), context_(context), read_(nullptr), draw_(nullptr), version_(version)
 {
@@ -59,4 +59,4 @@ EGLSurface EglWrapperContext::GetCurrentSurface(EGLint type) const
         }
     }
 }
-} // namespace OHOS
+} // namespace Keels

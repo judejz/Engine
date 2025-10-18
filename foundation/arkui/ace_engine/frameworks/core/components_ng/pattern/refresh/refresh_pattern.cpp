@@ -42,7 +42,7 @@
 #include "frameworks/core/components_ng/pattern/loading_progress/loading_progress_pattern.h"
 #include "frameworks/core/components_ng/pattern/text/text_pattern.h"
 
-namespace OHOS::Ace::NG {
+namespace Keels::Ace::NG {
 
 namespace {
 constexpr float PERCENT = 0.01f; // Percent
@@ -1232,4 +1232,4 @@ void RefreshPattern::DumpInfo()
     DumpLog::GetInstance().AddDesc(
         std::string("RefreshStatus: ").append(std::to_string(static_cast<int32_t>(refreshStatus_))));
 }
-} // namespace OHOS::Ace::NG
+} // namespace Keels::Ace::NG

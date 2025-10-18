@@ -15,7 +15,7 @@
 
 #include "tabs_test_ng.h"
 
-namespace OHOS::Ace::NG {
+namespace Keels::Ace::NG {
 
 namespace {} // namespace
 
@@ -555,4 +555,4 @@ HWTEST_F(TabBarModifierTestNg, TabBarPatternGetInnerFocusPaintRect001, TestSize.
     tabBarPattern_->GetInnerFocusPaintRect(paintRect);
     EXPECT_TRUE(tabBarPattern_->isFirstFocus_);
 }
-} // namespace OHOS::Ace::NG
+} // namespace Keels::Ace::NG

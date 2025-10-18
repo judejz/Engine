@@ -23,7 +23,7 @@
 #include "core/components/common/properties/edge.h"
 #include "core/components/common/properties/radius.h"
 
-namespace OHOS::Ace {
+namespace Keels::Ace {
 
 class BorderEdgeHelper {
 public:
@@ -143,6 +143,6 @@ private:
     Getter getter_ = nullptr;
 };
 
-} // namespace OHOS::Ace
+} // namespace Keels::Ace
 
 #endif // FOUNDATION_ACE_FRAMEWORKS_CORE_ANIMATION_PROPERTY_ANIMATABLE_HELPER_H

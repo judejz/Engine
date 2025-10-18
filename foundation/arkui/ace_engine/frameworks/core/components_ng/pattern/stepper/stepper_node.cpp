@@ -15,7 +15,7 @@
 
 #include "core/components_ng/pattern/stepper/stepper_node.h"
 
-namespace OHOS::Ace::NG {
+namespace Keels::Ace::NG {
 
 RefPtr<StepperNode> StepperNode::GetOrCreateStepperNode(
     const std::string& tag, int32_t nodeId, const std::function<RefPtr<Pattern>(void)>& patternCreator)
@@ -56,4 +56,4 @@ void StepperNode::DeleteChildFromGroup(int32_t slot)
     swiper->RemoveChildAtIndex(slot);
 }
 
-} // namespace OHOS::Ace::NG
+} // namespace Keels::Ace::NG

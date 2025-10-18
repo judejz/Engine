@@ -19,7 +19,7 @@
 #include "render_service_client/core/ui/rs_ui_director.h"
 #include "transaction/rs_transaction_proxy.h"
 
-namespace OHOS::Ace::Platform {
+namespace Keels::Ace::Platform {
 
 class AceRosenSyncTask : public Rosen::RSSyncTask {
 public:
@@ -55,6 +55,6 @@ public:
 private:
     std::function<void()> task_;
 };
-} // namespace OHOS::Ace::Platform
+} // namespace Keels::Ace::Platform
 
 #endif // FOUNDATION_ACE_ADAPTER_OHOS_CPP_ACE_ROSEN_SYNC_TASK_H

@@ -20,7 +20,7 @@
 #endif
 #include "utils/performanceCaculate.h"
 
-namespace OHOS {
+namespace Keels {
 namespace Rosen {
 namespace Drawing {
 
@@ -33,7 +33,7 @@ bool PerformanceCaculate::performanceCaculateSwitch_ = false;
 
 #ifdef ROSEN_OHOS
 PerformanceCaculate::TestFlag PerformanceCaculate::drawingTestFlag_ = static_cast<PerformanceCaculate::TestFlag>(
-    std::atoi(OHOS::system::GetParameter("persist.sys.graphic.drawing.test", "0").c_str()));
+    std::atoi(Keels::system::GetParameter("persist.sys.graphic.drawing.test", "0").c_str()));
 #else
 PerformanceCaculate::TestFlag PerformanceCaculate::drawingTestFlag_ = PerformanceCaculate::TestFlag::TSET_ALL;
 #endif
@@ -92,11 +92,11 @@ void PerformanceCaculate::SetCaculateSwitch(bool start)
 #ifdef ROSEN_OHOS
     if (performanceCaculateSwitch_) {
         drawingTestFlag_ = static_cast<PerformanceCaculate::TestFlag>(
-            std::atoi(OHOS::system::GetParameter("persist.sys.graphic.drawing.test", "0").c_str()));
+            std::atoi(Keels::system::GetParameter("persist.sys.graphic.drawing.test", "0").c_str()));
     }
 #endif
 }
 
 } // namespace Drawing
 } // namespace Rosen
-} // namespace OHOS
+} // namespace Keels

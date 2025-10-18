@@ -51,9 +51,9 @@
 
 using namespace testing;
 using namespace testing::ext;
-using namespace OHOS::Ace::Framework;
+using namespace Keels::Ace::Framework;
 
-namespace OHOS::Ace::NG {
+namespace Keels::Ace::NG {
 namespace {
 const std::string SELECT_TEXT = "select";
 const std::string OPTION_TEXT = "aaa";
@@ -283,7 +283,7 @@ HWTEST_F(SelectPatternTestControlSizeNg, SetControlSize004, TestSize.Level1)
      * @tc.expected: SelectPattern's ControlSize and the set value are equal. Restore the default value.
      */
     auto backupControlSize = pattern->GetControlSize();
-    auto settingControlSize = (OHOS::Ace::ControlSize)2; // invalid value
+    auto settingControlSize = (Keels::Ace::ControlSize)2; // invalid value
     pattern->SetControlSize(settingControlSize);
     EXPECT_EQ(pattern->GetControlSize(), ControlSize::NORMAL);
     pattern->SetControlSize(backupControlSize);
@@ -317,7 +317,7 @@ HWTEST_F(SelectPatternTestControlSizeNg, SetControlSize005, TestSize.Level1)
      * @tc.expected: SelectPattern's ControlSize and the set value are equal. Restore the default value.
      */
     auto backupControlSize = pattern->GetControlSize();
-    auto settingControlSize = (OHOS::Ace::ControlSize)-1; // invalid value
+    auto settingControlSize = (Keels::Ace::ControlSize)-1; // invalid value
     pattern->SetControlSize(settingControlSize);
     EXPECT_EQ(pattern->GetControlSize(), ControlSize::NORMAL);
     pattern->SetControlSize(backupControlSize);
@@ -737,4 +737,4 @@ HWTEST_F(SelectPatternTestControlSizeNg, SelectPatternExTest007, TestSize.Level1
     EXPECT_EQ(selectNode->GetFirstChild()->GetTag(), V2::ROW_ETS_TAG);
     EXPECT_EQ(childnode->GetFirstChild()->GetTag(), V2::TEXT_ETS_TAG);
 }
-} // namespace OHOS::Ace::NG
+} // namespace Keels::Ace::NG

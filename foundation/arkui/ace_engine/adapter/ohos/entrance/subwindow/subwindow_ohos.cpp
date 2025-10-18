@@ -55,7 +55,7 @@
 #include "core/components_ng/render/adapter/rosen_window.h"
 #include "frameworks/bridge/declarative_frontend/declarative_frontend.h"
 
-namespace OHOS::Ace {
+namespace Keels::Ace {
 namespace {
 const Rect MIN_WINDOW_HOT_AREA = Rect(0.0f, 0.0f, 1.0f, 1.0f);
 #ifndef NG_BUILD
@@ -97,7 +97,7 @@ Rosen::WindowType SubwindowOhos::GetToastRosenType(bool IsSceneBoardEnabled)
 }
 
 void SetToastWindowOption(RefPtr<Platform::AceContainer>& parentContainer,
-    OHOS::sptr<OHOS::Rosen::WindowOption>& windowOption, const Rosen::WindowType& toastWindowType,
+    Keels::sptr<Keels::Rosen::WindowOption>& windowOption, const Rosen::WindowType& toastWindowType,
     uint32_t mainWindowId)
 {
     if (toastWindowType == Rosen::WindowType::WINDOW_TYPE_APP_SUB_WINDOW) {
@@ -117,7 +117,7 @@ void SetToastWindowOption(RefPtr<Platform::AceContainer>& parentContainer,
 }
 
 void SetUIExtensionSubwindowFlag(
-    OHOS::sptr<OHOS::Rosen::WindowOption>& windowOption, bool isAppSubwindow, sptr<OHOS::Rosen::Window>& parentWindow)
+    Keels::sptr<Keels::Rosen::WindowOption>& windowOption, bool isAppSubwindow, sptr<Keels::Rosen::Window>& parentWindow)
 {
     if (isAppSubwindow && (parentWindow->GetIsUIExtensionFlag() || parentWindow->GetIsUIExtensionSubWindowFlag())) {
         windowOption->SetIsUIExtensionSubWindowFlag(true);
@@ -131,10 +131,10 @@ void SubwindowOhos::InitContainer()
     auto parentPipeline = parentContainer->GetPipelineContext();
     CHECK_NULL_VOID(parentPipeline);
     if (!window_) {
-        OHOS::sptr<OHOS::Rosen::WindowOption> windowOption = new OHOS::Rosen::WindowOption();
+        Keels::sptr<Keels::Rosen::WindowOption> windowOption = new Keels::Rosen::WindowOption();
         auto parentWindowName = parentContainer->GetWindowName();
         auto parentWindowId = parentContainer->GetWindowId();
-        sptr<OHOS::Rosen::Window> parentWindow = parentContainer->GetUIWindow(parentContainerId_);
+        sptr<Keels::Rosen::Window> parentWindow = parentContainer->GetUIWindow(parentContainerId_);
         CHECK_NULL_VOID(parentWindow);
         parentWindow_ = parentWindow;
         auto windowType = parentWindow->GetType();
@@ -174,7 +174,7 @@ void SubwindowOhos::InitContainer()
         windowOption->SetWindowMode(Rosen::WindowMode::WINDOW_MODE_FLOATING);
         SetUIExtensionSubwindowFlag(windowOption, isAppSubwindow, parentWindow);
         window_ =
-            OHOS::Rosen::Window::Create("ARK_APP_SUBWINDOW_" + windowTag + parentWindowName + std::to_string(windowId_),
+            Keels::Rosen::Window::Create("ARK_APP_SUBWINDOW_" + windowTag + parentWindowName + std::to_string(windowId_),
                 windowOption, parentWindow->GetContext());
         if (!window_) {
             SetIsRosenWindowCreate(false);
@@ -235,7 +235,7 @@ void SubwindowOhos::InitContainer()
 #ifndef NG_BUILD
 #ifdef ENABLE_ROSEN_BACKEND
     if (SystemProperties::GetRosenBackendEnabled()) {
-        rsUiDirector = OHOS::Rosen::RSUIDirector::Create();
+        rsUiDirector = Keels::Rosen::RSUIDirector::Create();
         if (rsUiDirector != nullptr) {
             rsUiDirector->SetRSSurfaceNode(window_->GetSurfaceNode());
             auto context = DynamicCast<PipelineContext>(container->GetPipelineContext());
@@ -440,13 +440,13 @@ void SubwindowOhos::ShowWindow(bool needFocus)
 
     window_->SetNeedDefaultAnimation(false);
     auto ret = window_->SetFocusable(needFocus);
-    if (ret != OHOS::Rosen::WMError::WM_OK) {
+    if (ret != Keels::Rosen::WMError::WM_OK) {
         TAG_LOGE(AceLogTag::ACE_SUB_WINDOW,
             "subwindow id:%{public}u set focusable %{public}d failed with WMError: %{public}d", window_->GetWindowId(),
             needFocus, static_cast<int32_t>(ret));
     }
     ret = window_->Show();
-    if (ret != OHOS::Rosen::WMError::WM_OK) {
+    if (ret != Keels::Rosen::WMError::WM_OK) {
         TAG_LOGE(AceLogTag::ACE_SUB_WINDOW, "Show subwindow id:%{public}u failed with WMError: %{public}d",
             window_->GetWindowId(), static_cast<int32_t>(ret));
         return;
@@ -487,8 +487,8 @@ void SubwindowOhos::HideWindow()
         auto iter = hotAreasMap_.find(lastChildId);
         if (iter != hotAreasMap_.end()) {
             auto hotAreaRect = iter->second;
-            OHOS::Rosen::WMError ret = window_->SetTouchHotAreas(hotAreaRect);
-            if (ret != OHOS::Rosen::WMError::WM_OK) {
+            Keels::Rosen::WMError ret = window_->SetTouchHotAreas(hotAreaRect);
+            if (ret != Keels::Rosen::WMError::WM_OK) {
                 TAG_LOGW(AceLogTag::ACE_SUB_WINDOW, "Set hot areas failed with errCode: %{public}d",
                     static_cast<int32_t>(ret));
             }
@@ -528,14 +528,14 @@ void SubwindowOhos::HideWindow()
         ContainerModalUnFocus();
     }
 
-    OHOS::Rosen::WMError ret = window_->Hide();
+    Keels::Rosen::WMError ret = window_->Hide();
     auto parentContainer = Platform::AceContainer::GetContainer(parentContainerId_);
     CHECK_NULL_VOID(parentContainer);
     if (parentContainer->IsScenceBoardWindow()) {
         window_->SetTouchable(true);
     }
 
-    if (ret != OHOS::Rosen::WMError::WM_OK) {
+    if (ret != Keels::Rosen::WMError::WM_OK) {
         TAG_LOGE(AceLogTag::ACE_SUB_WINDOW, "Hide window failed with errCode: %{public}d", static_cast<int32_t>(ret));
         return;
     }
@@ -557,7 +557,7 @@ void SubwindowOhos::ContainerModalUnFocus()
     auto parentContainer = Platform::AceContainer::GetContainer(parentContainerId_);
     CHECK_NULL_VOID(parentContainer);
     auto parentWindowName = parentContainer->GetWindowName();
-    sptr<OHOS::Rosen::Window> parentWindow = OHOS::Rosen::Window::Find(parentWindowName);
+    sptr<Keels::Rosen::Window> parentWindow = Keels::Rosen::Window::Find(parentWindowName);
     CHECK_NULL_VOID(parentWindow);
     if (parentWindow->GetFocusable() && !parentWindow->IsFocused()) {
         auto pipelineContext = parentContainer->GetPipelineContext();
@@ -1088,7 +1088,7 @@ void SubwindowOhos::GetToastDialogWindowProperty(
 bool SubwindowOhos::InitToastDialogWindow(int32_t width, int32_t height, int32_t posX, int32_t posY, bool isToast)
 {
     TAG_LOGD(AceLogTag::ACE_SUB_WINDOW, "init toast dialog window enter");
-    OHOS::sptr<OHOS::Rosen::WindowOption> windowOption = new OHOS::Rosen::WindowOption();
+    Keels::sptr<Keels::Rosen::WindowOption> windowOption = new Keels::Rosen::WindowOption();
     if (isToast) {
         auto windowType =
             IsSystemTopMost() ? Rosen::WindowType::WINDOW_TYPE_SYSTEM_TOAST : Rosen::WindowType::WINDOW_TYPE_TOAST;
@@ -1101,7 +1101,7 @@ bool SubwindowOhos::InitToastDialogWindow(int32_t width, int32_t height, int32_t
     windowOption->SetFocusable(!isToast);
     int32_t dialogId = gToastDialogId.fetch_add(1, std::memory_order_relaxed);
     std::string windowName = "ARK_APP_SUBWINDOW_TOAST_DIALOG_" + std::to_string(dialogId);
-    dialogWindow_ = OHOS::Rosen::Window::Create(windowName, windowOption);
+    dialogWindow_ = Keels::Rosen::Window::Create(windowName, windowOption);
     CHECK_NULL_RETURN(dialogWindow_, false);
     dialogWindow_->SetLayoutFullScreen(true);
     return true;
@@ -1130,7 +1130,7 @@ bool SubwindowOhos::InitToastDialogView(int32_t width, int32_t height, float den
 
 #ifdef ENABLE_ROSEN_BACKEND
     if (SystemProperties::GetRosenBackendEnabled()) {
-        rsUiDirector = OHOS::Rosen::RSUIDirector::Create();
+        rsUiDirector = Keels::Rosen::RSUIDirector::Create();
         if (rsUiDirector != nullptr) {
             rsUiDirector->SetRSSurfaceNode(dialogWindow_->GetSurfaceNode());
             auto context = DynamicCast<PipelineContext>(container->GetPipelineContext());
@@ -1558,8 +1558,8 @@ void SubwindowOhos::RequestFocus()
         // already focused, no need to focus
         return;
     }
-    OHOS::Rosen::WMError ret = window_->RequestFocus();
-    if (ret != OHOS::Rosen::WMError::WM_OK) {
+    Keels::Rosen::WMError ret = window_->RequestFocus();
+    if (ret != Keels::Rosen::WMError::WM_OK) {
         TAG_LOGW(AceLogTag::ACE_SUB_WINDOW, "subindow id:%{public}u request focus failed with WMError: %{public}d",
             window_->GetWindowId(), static_cast<int32_t>(ret));
         return;
@@ -1692,7 +1692,7 @@ bool SubwindowOhos::CheckHostWindowStatus() const
 {
     auto parentContainer = Platform::AceContainer::GetContainer(parentContainerId_);
     CHECK_NULL_RETURN(parentContainer, false);
-    sptr<OHOS::Rosen::Window> parentWindow = parentContainer->GetUIWindow(parentContainerId_);
+    sptr<Keels::Rosen::Window> parentWindow = parentContainer->GetUIWindow(parentContainerId_);
     CHECK_NULL_RETURN(parentWindow, false);
     if (parentWindow->GetType() == Rosen::WindowType::WINDOW_TYPE_UI_EXTENSION) {
         auto parentPipeline = parentContainer->GetPipelineContext();
@@ -1712,13 +1712,13 @@ bool SubwindowOhos::CheckHostWindowStatus() const
 bool SubwindowOhos::Close()
 {
     CHECK_NULL_RETURN(window_, false);
-    OHOS::Rosen::WMError ret = window_->Close();
-    if (ret != OHOS::Rosen::WMError::WM_OK) {
+    Keels::Rosen::WMError ret = window_->Close();
+    if (ret != Keels::Rosen::WMError::WM_OK) {
         TAG_LOGE(AceLogTag::ACE_SUB_WINDOW, "SubwindowOhos fail to close the dialog subwindow.");
         return false;
     }
-    sptr<OHOS::Rosen::Window> uiWindow = nullptr;
+    sptr<Keels::Rosen::Window> uiWindow = nullptr;
     Ace::Platform::DialogContainer::SetUIWindow(childContainerId_, uiWindow);
     return true;
 }
-} // namespace OHOS::Ace
+} // namespace Keels::Ace

@@ -18,7 +18,7 @@
 
 #include <cstdint>
 
-namespace OHOS::Ace {
+namespace Keels::Ace {
 enum class OutlineStyle : int16_t { SOLID = 0, DASHED = 1, DOTTED = 2 };
-} // namespace OHOS::Ace
+} // namespace Keels::Ace
 #endif // FOUNDATION_ACE_FRAMEWORKS_CORE_COMPONENTS_BASE_PROPERTIES_OUTLINE_STYLE_H

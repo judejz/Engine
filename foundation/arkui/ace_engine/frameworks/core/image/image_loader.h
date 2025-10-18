@@ -33,7 +33,7 @@
 #include "core/image/image_source_info.h"
 #include "core/pipeline/pipeline_base.h"
 
-namespace OHOS::Ace {
+namespace Keels::Ace {
 
 class ImageLoader : public virtual AceType {
     DECLARE_ACE_TYPE(ImageLoader, AceType);
@@ -243,5 +243,5 @@ public:
 private:
     static std::string GetThumbnailOrientation(const ImageSourceInfo& src);
 };
-} // namespace OHOS::Ace
+} // namespace Keels::Ace
 #endif // FOUNDATION_ACE_FRAMEWORKS_CORE_IMAGE_IMAGE_LOADER_H

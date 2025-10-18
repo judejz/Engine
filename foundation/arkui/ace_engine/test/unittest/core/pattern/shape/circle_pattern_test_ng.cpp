@@ -31,7 +31,7 @@
 using namespace testing;
 using namespace testing::ext;
 
-namespace OHOS::Ace::NG {
+namespace Keels::Ace::NG {
 
 class CirclePatternTestNg : public BaseShapePatternTestNg {
     RefPtr<FrameNode> CreadFrameNode() override
@@ -336,4 +336,4 @@ HWTEST_F(CirclePatternTestNg, PaintStrokeMiterLimit002, TestSize.Level1)
     CheckStrokeMiterLimit(false);
 }
 
-} // namespace OHOS::Ace::NG
+} // namespace Keels::Ace::NG

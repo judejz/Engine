@@ -59,7 +59,7 @@
 #include "core/image/image_file_cache.h"
 #include "core/pipeline_ng/pipeline_context.h"
 
-namespace OHOS::Ace {
+namespace Keels::Ace {
 namespace {
 #ifdef USE_ROSEN_DRAWING
 struct SkDataWrapper {
@@ -921,4 +921,4 @@ void ImageLoader::WriteCacheToFile(const std::string& uri, const std::string& im
         },
         BgTaskPriority::LOW);
 }
-} // namespace OHOS::Ace
+} // namespace Keels::Ace

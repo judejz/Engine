@@ -24,7 +24,7 @@
 #include "core/components/common/layout/constants.h"
 #include "core/components_ng/pattern/xcomponent/inner_xcomponent_controller.h"
 
-namespace OHOS::Ace {
+namespace Keels::Ace {
 using LoadEvent = std::function<void(const std::string&)>;
 using DestroyEvent = std::function<void()>;
 using DetachCallback = std::function<void(const std::string&)>;
@@ -86,5 +86,5 @@ private:
     static std::mutex mutex_;
 };
 
-} // namespace OHOS::Ace
+} // namespace Keels::Ace
 #endif // FOUNDATION_ACE_FRAMEWORKS_CORE_COMPONENTS_NG_PATTERN_XCOMPONENT_XCOMPONENT_MODEL_H

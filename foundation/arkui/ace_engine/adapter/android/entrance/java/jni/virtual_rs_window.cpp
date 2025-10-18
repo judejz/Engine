@@ -36,9 +36,9 @@
 #include "base/utils/utils.h"
 #include "core/event/touch_event.h"
 
-using namespace OHOS::Ace::Platform;
+using namespace Keels::Ace::Platform;
 
-namespace OHOS::Rosen {
+namespace Keels::Rosen {
 namespace {
 static constexpr Rect EMPTY_RECT = { 0, 0, 0, 0 };
 static constexpr int32_t ORIENTATION_LANDSCAPE = 0;
@@ -234,7 +234,7 @@ void Window::AddToSubWindowMap(std::shared_ptr<Window> window)
         LOGE("window is null");
         return;
     }
-    if (window->GetType() != OHOS::Rosen::WindowType::WINDOW_TYPE_APP_SUB_WINDOW ||
+    if (window->GetType() != Keels::Rosen::WindowType::WINDOW_TYPE_APP_SUB_WINDOW ||
         window->GetParentId() == INVALID_WINDOW_ID) {
         LOGE("window is not subwindow");
         return;
@@ -270,7 +270,7 @@ void Window::DeleteFromSubWindowMap(std::shared_ptr<Window> window)
 }
 
 std::shared_ptr<Window> Window::Create(
-    std::shared_ptr<OHOS::AbilityRuntime::Platform::Context> context, JNIEnv* env, jobject windowView)
+    std::shared_ptr<Keels::AbilityRuntime::Platform::Context> context, JNIEnv* env, jobject windowView)
 {
     std::string windowName = AbilityRuntime::Platform::WindowViewAdapter::GetInstance()->GetWindowName(windowView);
     if (windowName.empty()) {
@@ -285,8 +285,8 @@ std::shared_ptr<Window> Window::Create(
     window->SetWindowName(windowName);
 
     auto abilityContext =
-        OHOS::AbilityRuntime::Platform::Context::ConvertTo<OHOS::AbilityRuntime::Platform::AbilityContext>(context);
-    std::shared_ptr<OHOS::AppExecFwk::AbilityInfo> info;
+        Keels::AbilityRuntime::Platform::Context::ConvertTo<Keels::AbilityRuntime::Platform::AbilityContext>(context);
+    std::shared_ptr<Keels::AppExecFwk::AbilityInfo> info;
     CHECK_NULL_RETURN(abilityContext, nullptr);
     info = abilityContext->GetAbilityInfo();
     if (info) {
@@ -298,20 +298,20 @@ std::shared_ptr<Window> Window::Create(
     return window;
 }
 
-std::shared_ptr<Window> Window::CreateDragWindow(std::shared_ptr<OHOS::AbilityRuntime::Platform::Context> context)
+std::shared_ptr<Window> Window::CreateDragWindow(std::shared_ptr<Keels::AbilityRuntime::Platform::Context> context)
 {
     LOGI("CreateDragWindow");
-    auto mainWindow = OHOS::Rosen::Window::GetTopWindow(context);
+    auto mainWindow = Keels::Rosen::Window::GetTopWindow(context);
     CHECK_NULL_RETURN(mainWindow, nullptr);
 
     std::string windowName = mainWindow->GetWindowName() + ":Drag";
-    std::shared_ptr<OHOS::Rosen::WindowOption> option = std::make_shared<OHOS::Rosen::WindowOption>();
-    option->SetWindowType(OHOS::Rosen::WindowType::WINDOW_TYPE_APP_SUB_WINDOW);
-    option->SetWindowMode(OHOS::Rosen::WindowMode::WINDOW_MODE_FLOATING);
+    std::shared_ptr<Keels::Rosen::WindowOption> option = std::make_shared<Keels::Rosen::WindowOption>();
+    option->SetWindowType(Keels::Rosen::WindowType::WINDOW_TYPE_APP_SUB_WINDOW);
+    option->SetWindowMode(Keels::Rosen::WindowMode::WINDOW_MODE_FLOATING);
     option->SetParentId(mainWindow->GetWindowId());
     option->SetWindowName(windowName);
 
-    std::shared_ptr<OHOS::Rosen::Window> window = OHOS::Rosen::Window::CreateSubWindow(context, option);
+    std::shared_ptr<Keels::Rosen::Window> window = Keels::Rosen::Window::CreateSubWindow(context, option);
     CHECK_NULL_RETURN(window, nullptr);
 
     window->SetFocusable(false);
@@ -323,7 +323,7 @@ std::shared_ptr<Window> Window::CreateDragWindow(std::shared_ptr<OHOS::AbilityRu
 }
 
 std::shared_ptr<Window> Window::CreateSubWindow(
-    std::shared_ptr<OHOS::AbilityRuntime::Platform::Context> context, std::shared_ptr<OHOS::Rosen::WindowOption> option)
+    std::shared_ptr<Keels::AbilityRuntime::Platform::Context> context, std::shared_ptr<Keels::Rosen::WindowOption> option)
 {
     if (option == nullptr) {
         LOGE("Window::CreateSubWindow called failed due to null option");
@@ -364,7 +364,7 @@ WMError Window::Destroy()
         uiContent_ = nullptr;
     }
 
-    if (GetType() == OHOS::Rosen::WindowType::WINDOW_TYPE_APP_SUB_WINDOW && !GetWindowName().empty()) {
+    if (GetType() == Keels::Rosen::WindowType::WINDOW_TYPE_APP_SUB_WINDOW && !GetWindowName().empty()) {
         SubWindowManagerJni::DestroyWindow(GetWindowName());
     }
 
@@ -467,7 +467,7 @@ std::shared_ptr<Window> Window::FindWindow(const std::string& name)
     return iter->second.second;
 }
 
-std::shared_ptr<Window> Window::GetTopWindow(const std::shared_ptr<OHOS::AbilityRuntime::Platform::Context>& context)
+std::shared_ptr<Window> Window::GetTopWindow(const std::shared_ptr<Keels::AbilityRuntime::Platform::Context>& context)
 {
     LOGI("Window::GetTopWindow");
 
@@ -476,7 +476,7 @@ std::shared_ptr<Window> Window::GetTopWindow(const std::shared_ptr<OHOS::Ability
         std::pair<uint32_t, std::shared_ptr<Window>> pair = iter->second;
         std::shared_ptr<Window> window = pair.second;
         if (context.get() == window->GetContext().get() &&
-            window->GetType() != OHOS::Rosen::WindowType::WINDOW_TYPE_APP_SUB_WINDOW) {
+            window->GetType() != Keels::Rosen::WindowType::WINDOW_TYPE_APP_SUB_WINDOW) {
             return window;
         }
 
@@ -998,7 +998,7 @@ bool Window::ProcessPointerEvent(const std::vector<uint8_t>& data)
         LOGW("Window::ProcessPointerEvent uiContent_ is nullptr");
         return false;
     }
-    std::shared_ptr<OHOS::MMI::PointerEvent> pointerEvent = OHOS::MMI::PointerEvent::Create();
+    std::shared_ptr<Keels::MMI::PointerEvent> pointerEvent = Keels::MMI::PointerEvent::Create();
     CreatePointerEventFromBytes(pointerEvent, data);
 #ifdef ENABLE_DRAG_FRAMEWORK
     Ace::DragState dragState;
@@ -1060,7 +1060,7 @@ void Window::DelayNotifyUIContentIfNeeded()
 WMError Window::SetUIContent(const std::string& contentInfo, bool isdistributed,
     AbilityRuntime::Platform::Ability* ability, bool loadContentByName)
 {
-    using namespace OHOS::Ace::Platform;
+    using namespace Keels::Ace::Platform;
     (void)ability;
     if (uiContent_) {
         uiContent_->Destroy();
@@ -1126,7 +1126,7 @@ void Window::ReleaseWindowView()
     windowView_ = nullptr;
 }
 
-void Window::UpdateConfiguration(const std::shared_ptr<OHOS::AbilityRuntime::Platform::Configuration>& config)
+void Window::UpdateConfiguration(const std::shared_ptr<Keels::AbilityRuntime::Platform::Configuration>& config)
 {
     if (uiContent_ != nullptr) {
         LOGI("Window::UpdateConfiguration called.");
@@ -1405,4 +1405,4 @@ WMError Window::SetOnTop(bool status)
     }
 }
 
-} // namespace OHOS::Rosen
+} // namespace Keels::Rosen

@@ -43,7 +43,7 @@
 
 using namespace testing;
 using namespace testing::ext;
-namespace OHOS::Ace::NG {
+namespace Keels::Ace::NG {
 namespace {
 const InspectorFilter filter;
 const std::string EMPTY_TEXT = "";
@@ -158,13 +158,13 @@ HWTEST_F(OptionTestNg, OptionAccessibilityPropertyGetSupportAction001, TestSize.
  */
 HWTEST_F(OptionTestNg, OptionLayoutTest001, TestSize.Level1)
 {
-    OHOS::Ace::NG::OptionLayoutAlgorithm rosenOptionLayoutAlgorithm;
+    Keels::Ace::NG::OptionLayoutAlgorithm rosenOptionLayoutAlgorithm;
     rosenOptionLayoutAlgorithm.horInterval_ = 2.0;
     EXPECT_FLOAT_EQ(rosenOptionLayoutAlgorithm.horInterval_, 2.0);
-    auto rosenMakeRefPtr = AceType::MakeRefPtr<OHOS::Ace::NG::LayoutProperty>();
-    auto rosenRefPtr = AceType::MakeRefPtr<OHOS::Ace::NG::GeometryNode>();
+    auto rosenMakeRefPtr = AceType::MakeRefPtr<Keels::Ace::NG::LayoutProperty>();
+    auto rosenRefPtr = AceType::MakeRefPtr<Keels::Ace::NG::GeometryNode>();
     rosenRefPtr->margin_ = nullptr;
-    OHOS::Ace::NG::LayoutWrapperNode* rosenLayoutWrapper = new LayoutWrapperNode(nullptr, rosenRefPtr, rosenMakeRefPtr);
+    Keels::Ace::NG::LayoutWrapperNode* rosenLayoutWrapper = new LayoutWrapperNode(nullptr, rosenRefPtr, rosenMakeRefPtr);
     auto childWrapper = AceType::MakeRefPtr<LayoutWrapperNode>(nullptr, rosenRefPtr, rosenMakeRefPtr);
     rosenLayoutWrapper->AppendChild(childWrapper);
     rosenOptionLayoutAlgorithm.Layout(rosenLayoutWrapper);
@@ -262,8 +262,8 @@ HWTEST_F(OptionTestNg, OptionLayoutTest002, TestSize.Level1)
     OptionLayoutAlgorithm rosenOptionLayoutAlgorithm;
     rosenOptionLayoutAlgorithm.horInterval_ = 2.0;
     EXPECT_FLOAT_EQ(rosenOptionLayoutAlgorithm.horInterval_, 2.0);
-    auto rosenMakeRefPtr = AceType::MakeRefPtr<OHOS::Ace::NG::LayoutProperty>();
-    auto rosenRefPtr = AceType::MakeRefPtr<OHOS::Ace::NG::GeometryNode>();
+    auto rosenMakeRefPtr = AceType::MakeRefPtr<Keels::Ace::NG::LayoutProperty>();
+    auto rosenRefPtr = AceType::MakeRefPtr<Keels::Ace::NG::GeometryNode>();
     rosenRefPtr->margin_ = nullptr;
     LayoutWrapperNode* rosenLayoutWrapper = new LayoutWrapperNode(nullptr, rosenRefPtr, rosenMakeRefPtr);
     auto childWrapper = AceType::MakeRefPtr<LayoutWrapperNode>(nullptr, rosenRefPtr, rosenMakeRefPtr);
@@ -528,8 +528,8 @@ HWTEST_F(OptionTestNg, OptionLayoutTest003, TestSize.Level1)
      * geometry node to be null.
      * @tc.expected: the value of horInterval_ is updated
      */
-    auto rosenMakeRefPtr = AceType::MakeRefPtr<OHOS::Ace::NG::LayoutProperty>();
-    auto rosenRefPtr = AceType::MakeRefPtr<OHOS::Ace::NG::GeometryNode>();
+    auto rosenMakeRefPtr = AceType::MakeRefPtr<Keels::Ace::NG::LayoutProperty>();
+    auto rosenRefPtr = AceType::MakeRefPtr<Keels::Ace::NG::GeometryNode>();
     rosenRefPtr->margin_ = nullptr;
     /**
      * @tc.steps: step3. Construct a layout wrapper node with the previous reference pointers and set another
@@ -627,8 +627,8 @@ HWTEST_F(OptionTestNg, OptionLayoutTest005, TestSize.Level1)
     OptionLayoutAlgorithm rosenOptionLayoutAlgorithm;
     rosenOptionLayoutAlgorithm.horInterval_ = 2.0;
     EXPECT_FLOAT_EQ(rosenOptionLayoutAlgorithm.horInterval_, 2.0);
-    auto rosenMakeRefPtr = AceType::MakeRefPtr<OHOS::Ace::NG::LayoutProperty>();
-    auto rosenRefPtr = AceType::MakeRefPtr<OHOS::Ace::NG::GeometryNode>();
+    auto rosenMakeRefPtr = AceType::MakeRefPtr<Keels::Ace::NG::LayoutProperty>();
+    auto rosenRefPtr = AceType::MakeRefPtr<Keels::Ace::NG::GeometryNode>();
     rosenRefPtr->margin_ = nullptr;
     SelectParam param = { "optiontest", " " };
     RefPtr<FrameNode> optionNode = OptionView::CreateSelectOption(param, 2);
@@ -798,4 +798,4 @@ HWTEST_F(OptionTestNg, OptionPaintMethodTestNg005, TestSize.Level1)
     delete paintWrapper;
     paintWrapper = nullptr;
 }
-} // namespace OHOS::Ace::NG
+} // namespace Keels::Ace::NG

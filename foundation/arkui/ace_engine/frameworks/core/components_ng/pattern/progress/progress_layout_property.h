@@ -24,7 +24,7 @@
 #include "core/components_ng/pattern/progress/progress_date.h"
 #include "core/pipeline/pipeline_base.h"
 
-namespace OHOS::Ace::NG {
+namespace Keels::Ace::NG {
 class ACE_EXPORT ProgressLayoutProperty : public LayoutProperty {
     DECLARE_ACE_TYPE(ProgressLayoutProperty, LayoutProperty);
 
@@ -73,6 +73,6 @@ public:
 private:
     ACE_DISALLOW_COPY_AND_MOVE(ProgressLayoutProperty);
 };
-} // namespace OHOS::Ace::NG
+} // namespace Keels::Ace::NG
 
 #endif // FOUNDATION_ACE_FRAMEWORKS_CORE_COMPONENTS_NG_PATTERNS_PROGRESS_PROGRESS_LAYOUT_PROPERTY_H

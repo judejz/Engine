@@ -22,7 +22,7 @@
 #include "platform/common/rs_log.h"
 #include "rs_surface_frame_darwin.h"
 
-namespace OHOS {
+namespace Keels {
 namespace Rosen {
 RSSurfaceDarwin::RSSurfaceDarwin(OnRenderFunc onRender) : onRender_(onRender) {}
 
@@ -187,4 +187,4 @@ void RSSurfaceDarwin::ResetBufferAge()
     ROSEN_LOGD("RSSurfaceDarwin: Reset Buffer Age!");
 }
 } // namespace Rosen
-} // namespace OHOS
+} // namespace Keels

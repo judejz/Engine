@@ -24,7 +24,7 @@
 #include "testing_point.h"
 #include "testing_sampling_options.h"
 
-namespace OHOS::Ace::Testing {
+namespace Keels::Ace::Testing {
 enum class TileMode {
     CLAMP,
     REPEAT,
@@ -76,5 +76,5 @@ public:
         return std::make_shared<TestingShaderEffect>();
     }
 };
-} // namespace OHOS::Ace::Testing
+} // namespace Keels::Ace::Testing
 #endif // FOUNDATION_ACE_FRAMEWORKS_CORE_COMPONENTS_NG_MOCK_ROSEN_TEST_TESTING_SHADER_EFFECT_H

@@ -15,7 +15,7 @@
 
 #include "scroll_test_ng.h"
 
-namespace OHOS::Ace::NG {
+namespace Keels::Ace::NG {
 namespace {
 constexpr float BAR_WIDTH = 10.f;
 } // namespace
@@ -867,4 +867,4 @@ HWTEST_F(ScrollBarTestNg, AttrScrollBarColorWidth001, TestSize.Level1)
     CreateDone(frameNode_);
     EXPECT_EQ(paintProperty_->GetBarWidth(), Dimension(10));
 }
-} // namespace OHOS::Ace::NG
+} // namespace Keels::Ace::NG

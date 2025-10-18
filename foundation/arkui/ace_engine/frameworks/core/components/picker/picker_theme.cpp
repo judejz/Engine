@@ -18,7 +18,7 @@
 // In landscape mode, if the height is below 640, no aging adaptation will be performed
 constexpr double DEFAULT_LIMIT_WIDTH = 640.0;
 
-namespace OHOS::Ace {
+namespace Keels::Ace {
 void PickerTheme::Builder::Parse(const RefPtr<ThemeStyle>& style, const RefPtr<PickerTheme>& theme) const
 {
     if (!style || !theme) {
@@ -92,4 +92,4 @@ void PickerTheme::Builder::Parse(const RefPtr<ThemeStyle>& style, const RefPtr<P
     theme->pickerDialogMaxThirdFontScale_ = pattern->GetAttr<double>("picker_dialog_maxthird", 3.2f);
     theme->titleFontScaleLimit_ = pattern->GetAttr<double>("picker_dialog_max", 1.45f);
 }
-} // namespace OHOS::Ace
+} // namespace Keels::Ace

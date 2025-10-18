@@ -23,7 +23,7 @@
 #include "base/json/json_util.h"
 #include "base/memory/ace_type.h"
 
-namespace OHOS::Ace {
+namespace Keels::Ace {
 class StagePkgContextInfo : public AceType {
     DECLARE_ACE_TYPE(StagePkgContextInfo, AceType);
 
@@ -43,6 +43,6 @@ private:
     std::map<std::string, std::string> pkgAliasMap_;
     std::map<std::string, std::vector<std::vector<std::string>>> pkgContextInfoMap_;
 };
-} // namespace OHOS::Ace
+} // namespace Keels::Ace
 
 #endif // FOUNDATION_ACE_ADAPTER_PREVIEW_EXTERNAL_ABILITY_STAGE_PKG_CONTEXT_INFO_H

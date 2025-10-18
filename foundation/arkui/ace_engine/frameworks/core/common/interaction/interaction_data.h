@@ -19,7 +19,7 @@
 #include "base/image/pixel_map.h"
 #include "core/gestures/drag_event.h"
 
-namespace OHOS::Ace {
+namespace Keels::Ace {
 constexpr float PERCISION { 1E-6 };
 enum class DragCursorStyleCore { DEFAULT = 0, FORBIDDEN, COPY, MOVE };
 
@@ -97,5 +97,5 @@ struct PreviewAnimation {
     std::string curveName;
     std::vector<float> curve;
 };
-} // namespace OHOS::Ace
+} // namespace Keels::Ace
 #endif // FOUNDATION_ACE_FRAMEWORKS_CORE_COMMON_INTERACTION_DATA_H

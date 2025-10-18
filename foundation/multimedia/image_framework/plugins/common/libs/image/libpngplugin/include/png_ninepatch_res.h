@@ -19,7 +19,7 @@
 #include <cstdint>
 #include <cstdio>
 
-namespace OHOS {
+namespace Keels {
 namespace ImagePlugin {
 struct alignas(uintptr_t) PngNinePatchRes {
     PngNinePatchRes() : wasDeserialized(false), xDivsOffset(0), yDivsOffset(0), colorsOffset(0) {}
@@ -54,5 +54,5 @@ struct alignas(uintptr_t) PngNinePatchRes {
     uint32_t colorsOffset;
 } __attribute__((packed));
 } // namespace ImagePlugin
-} // namespace OHOS
+} // namespace Keels
 #endif // PNG_NINEPATCH_RES_H

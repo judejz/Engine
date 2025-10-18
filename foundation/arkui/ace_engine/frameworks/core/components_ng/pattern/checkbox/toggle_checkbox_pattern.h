@@ -19,7 +19,7 @@
 #include "core/components_ng/pattern/checkbox/checkbox_pattern.h"
 #include "core/components_ng/pattern/checkbox/toggle_checkbox_accessibility_property.h"
 
-namespace OHOS::Ace::NG {
+namespace Keels::Ace::NG {
 
 class ToggleCheckBoxPattern : public CheckBoxPattern {
     DECLARE_ACE_TYPE(ToggleCheckBoxPattern, CheckBoxPattern);
@@ -41,6 +41,6 @@ public:
 private:
     ACE_DISALLOW_COPY_AND_MOVE(ToggleCheckBoxPattern);
 };
-} // namespace OHOS::Ace::NG
+} // namespace Keels::Ace::NG
 
 #endif // FOUNDATION_ACE_FRAMEWORKS_CORE_COMPONENTS_NG_PATTERNS_CHECKBOX_TOGGLE_CHECKBOX_PATTERN_H

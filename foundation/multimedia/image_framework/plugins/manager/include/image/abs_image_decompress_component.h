@@ -22,7 +22,7 @@
 #include "media_errors.h"
 #include "pixel_map.h"
 
-namespace OHOS {
+namespace Keels {
 namespace ImagePlugin {
 class AbsImageDecompressComponent {
 public:
@@ -33,8 +33,8 @@ public:
     static constexpr uint16_t SERVICE_DEFAULT = 0;
 };
 } // namespace ImagePlugin
-} // namespace OHOS
+} // namespace Keels
 
-DECLARE_INTERFACE(OHOS::ImagePlugin::AbsImageDecompressComponent, IMAGE_DECOMPRESS_COMP_IID)
+DECLARE_INTERFACE(Keels::ImagePlugin::AbsImageDecompressComponent, IMAGE_DECOMPRESS_COMP_IID)
 
 #endif // ABS_IMAGE_DECOMPRESS_H

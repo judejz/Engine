@@ -20,7 +20,7 @@
 #include "platform/common/rs_log.h"
 #include "visitor/rs_node_visitor.h"
 
-namespace OHOS {
+namespace Keels {
 namespace Rosen {
 RSProxyRenderNode::RSProxyRenderNode(
     NodeId id, std::weak_ptr<RSSurfaceRenderNode> target, NodeId targetId, const std::weak_ptr<RSContext>& context)
@@ -137,4 +137,4 @@ void RSProxyRenderNode::CleanUp(bool removeModifiers)
     target->GetAnimationManager().FilterAnimationByPid(pid_of_this_node);
 }
 } // namespace Rosen
-} // namespace OHOS
+} // namespace Keels

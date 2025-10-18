@@ -19,7 +19,7 @@
 #include "frameworks/core/components_ng/svg/parse/svg_attributes_parser.h"
 #include "frameworks/core/components_ng/svg/parse/svg_graphic.h"
 
-namespace OHOS::Ace::NG {
+namespace Keels::Ace::NG {
 
 class SvgEllipse : public SvgGraphic {
     DECLARE_ACE_TYPE(SvgEllipse, SvgGraphic);
@@ -40,6 +40,6 @@ private:
     SvgEllipseAttribute ellipseAttr_;
 };
 
-} // namespace OHOS::Ace::NG
+} // namespace Keels::Ace::NG
 
 #endif // FOUNDATION_ACE_FRAMEWORKS_CORE_COMPONENTS_NG_SVG_PARSE_SVG_ELLIPSE_H

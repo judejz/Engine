@@ -33,9 +33,9 @@
 #undef LOG_TAG
 #define LOG_TAG "PNG_PLUGIN_FUZZ"
 
-namespace OHOS {
+namespace Keels {
 namespace Media {
-using namespace OHOS::ImagePlugin;
+using namespace Keels::ImagePlugin;
 
 const std::string NINE_PATCH = "ninepatch";
 
@@ -135,13 +135,13 @@ void CreateImageSourceByNinePatchFuzz001(const uint8_t* data, size_t size)
 }
 
 } // namespace Media
-} // namespace OHOS
+} // namespace Keels
 
 /* Fuzzer entry point */
 extern "C" int LLVMFuzzerTestOneInput(const uint8_t* data, size_t size)
 {
     /* Run your code on data */
-    OHOS::Media::CreateImageSourceByFDFuzz001(data, size);
-    OHOS::Media::CreateImageSourceByNinePatchFuzz001(data, size);
+    Keels::Media::CreateImageSourceByFDFuzz001(data, size);
+    Keels::Media::CreateImageSourceByNinePatchFuzz001(data, size);
     return 0;
 }

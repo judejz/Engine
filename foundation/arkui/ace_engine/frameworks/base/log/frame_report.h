@@ -21,7 +21,7 @@
 #include "base/utils/macros.h"
 #include "base/utils/noncopyable.h"
 
-namespace OHOS::Ace {
+namespace Keels::Ace {
 using FrameInitFunc = void (*)();
 using FrameGetEnableFunc = int (*)();
 using BeginFlushAnimationFunc = void (*)();
@@ -100,5 +100,5 @@ private:
     ACE_EXPORT EnableSelfRenderFunc enableSelfRenderFunc_ = nullptr;
     ACE_EXPORT DisableSelfRenderFunc disableSelfRenderFunc_ = nullptr;
 };
-} // namespace OHOS::Ace
+} // namespace Keels::Ace
 #endif // FOUNDATION_ACE_FRAMEWORKS_BASE_LOG_FRAME_REPORT_H

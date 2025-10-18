@@ -33,7 +33,7 @@
 #include "core/components_ng/render/drawing_prop_convertor.h"
 #include "core/pipeline/pipeline_base.h"
 
-namespace OHOS::Ace::NG {
+namespace Keels::Ace::NG {
 namespace {
 constexpr float FIXED_WIDTH = 1.0f;
 constexpr float HALF_CIRCLE = 180.0f;
@@ -749,4 +749,4 @@ Gradient DataPanelModifier::SortGradientColorsOffset(const Gradient& srcGradient
 
     return gradient;
 }
-} // namespace OHOS::Ace::NG
+} // namespace Keels::Ace::NG

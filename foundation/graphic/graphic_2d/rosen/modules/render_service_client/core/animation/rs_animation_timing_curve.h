@@ -22,7 +22,7 @@
 
 #include "common/rs_macros.h"
 
-namespace OHOS {
+namespace Keels {
 namespace Rosen {
 class RSInterpolator;
 enum class StepsCurvePosition;
@@ -97,6 +97,6 @@ private:
     friend class Change;
 };
 } // namespace Rosen
-} // namespace OHOS
+} // namespace Keels
 
 #endif // RENDER_SERVICE_CLIENT_CORE_ANIMATION_RS_ANIMATION_TIMING_CURVE_H

@@ -20,7 +20,7 @@
 #include "base/geometry/ng/size_t.h"
 #include "base/utils/utils.h"
 
-namespace OHOS::Ace::NG {
+namespace Keels::Ace::NG {
 struct ACE_EXPORT ScaleProperty {
     float vpScale = 0.0f;
     float fpScale = 0.0f;
@@ -128,6 +128,6 @@ private:
     std::string calcValue_;
     Dimension dimension_;
 };
-} // namespace OHOS::Ace::NG
+} // namespace Keels::Ace::NG
 
 #endif // FOUNDATION_ACE_FRAMEWORKS_COMPONENTS_NG_PROPERTIES_CALC_LENGTH_H

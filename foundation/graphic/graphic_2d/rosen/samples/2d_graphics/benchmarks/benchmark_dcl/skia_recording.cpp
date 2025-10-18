@@ -19,7 +19,7 @@
 
 #include "parameters.h"
 
-namespace OHOS::Rosen {
+namespace Keels::Rosen {
 bool SkiaRecording::GetCaptureEnabled() const
 {
     return captureEnabled_;
@@ -183,4 +183,4 @@ void SkiaRecording::SavePicture(const sk_sp<SkData>& data, const std::string& fi
         std::cout << "Save picture failed. " << filename << " is not valid for frame." << filename << std::endl;
     }
 }
-} // namespace OHOS::Rosen
+} // namespace Keels::Rosen

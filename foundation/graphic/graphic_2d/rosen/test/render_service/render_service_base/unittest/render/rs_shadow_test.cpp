@@ -19,7 +19,7 @@
 using namespace testing;
 using namespace testing::ext;
 
-namespace OHOS::Rosen {
+namespace Keels::Rosen {
 class RSShadowTest : public testing::Test {
 public:
     static void SetUpTestCase();
@@ -291,4 +291,4 @@ HWTEST_F(RSShadowTest, TestRSShadow003, TestSize.Level1)
     shadow.SetColorStrategy(SHADOW_COLOR_STRATEGY::COLOR_STRATEGY_AVERAGE);
     EXPECT_EQ(shadow.GetColorStrategy(), 1);
 }
-} // namespace OHOS::Rosen
+} // namespace Keels::Rosen

@@ -22,7 +22,7 @@
 #include "core/components/web/web_component.h"
 #include "frameworks/bridge/declarative_frontend/jsview/js_container_base.h"
 
-namespace OHOS::Ace::Framework {
+namespace Keels::Ace::Framework {
 using JSwebEventCallback = std::function<void()>;
 class JSWeb : public JSContainerBase {
 public:
@@ -173,5 +173,5 @@ protected:
 private:
     static void ParseScriptItems(const JSCallbackInfo& args, ScriptItems& scriptItems);
 };
-} // namespace OHOS::Ace::Framework
+} // namespace Keels::Ace::Framework
 #endif // FRAMEWORKS_BRIDGE_DECLARATIVE_FRONTEND_JS_VIEW_JS_WEB_H

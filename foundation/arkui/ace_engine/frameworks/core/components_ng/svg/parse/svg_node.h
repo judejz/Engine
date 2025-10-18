@@ -34,7 +34,7 @@
 #endif
 #include "core/components_ng/svg/svg_context.h"
 
-namespace OHOS::Ace::NG {
+namespace Keels::Ace::NG {
 enum class SvgLengthType {
     HORIZONTAL,
     VERTICAL,
@@ -250,6 +250,6 @@ protected:
     ACE_DISALLOW_COPY_AND_MOVE(SvgNode);
 };
 
-} // namespace OHOS::Ace::NG
+} // namespace Keels::Ace::NG
 
 #endif // FOUNDATION_ACE_FRAMEWORKS_CORE_COMPONENTS_NG_SVG_PARSE_SVG_NODE_H

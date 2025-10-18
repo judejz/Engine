@@ -19,9 +19,9 @@
 #include "frameworks/bridge/declarative_frontend/view_stack_processor.h"
 #include "core/components_ng/base/view_stack_processor.h"
 
-namespace OHOS::Ace::Framework {
+namespace Keels::Ace::Framework {
 
-RefPtr<OHOS::Ace::SingleChild> JSPanHandler::CreateComponent(const JSCallbackInfo& args)
+RefPtr<Keels::Ace::SingleChild> JSPanHandler::CreateComponent(const JSCallbackInfo& args)
 {
     auto gestureComponent = ViewStackProcessor::GetInstance()->GetPanGestureListenerComponent();
     WeakPtr<NG::FrameNode> frameNode = AceType::WeakClaim(NG::ViewStackProcessor::GetInstance()->GetMainFrameNode());
@@ -152,4 +152,4 @@ void JSPanHandler::JSBind(BindingTarget globalObj)
     JSClass<JSPanHandler>::CustomMethod("onCancel", &JSPanHandler::JsHandlerOnCancel);
     JSClass<JSPanHandler>::Bind<>(globalObj);
 }
-}; // namespace OHOS::Ace::Framework
+}; // namespace Keels::Ace::Framework

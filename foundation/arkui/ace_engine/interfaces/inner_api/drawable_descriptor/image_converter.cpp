@@ -22,7 +22,7 @@
 #include "platform/image_native/image_type.h"
 #endif
 
-namespace OHOS::Ace::Napi {
+namespace Keels::Ace::Napi {
 #ifndef USE_ROSEN_DRAWING
 SkColorType ImageConverter::PixelFormatToSkColorType(Media::PixelFormat pixelFormat)
 {
@@ -153,4 +153,4 @@ std::shared_ptr<Media::PixelMap> ImageConverter::BitmapToPixelMap(
     return pixelMap;
 }
 #endif
-} // namespace OHOS::Ace::Napi
+} // namespace Keels::Ace::Napi

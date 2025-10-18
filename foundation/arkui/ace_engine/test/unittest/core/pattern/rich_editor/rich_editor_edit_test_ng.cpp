@@ -17,7 +17,7 @@
 using namespace testing;
 using namespace testing::ext;
 
-namespace OHOS::Ace::NG {
+namespace Keels::Ace::NG {
 namespace {
 int32_t testOnReadyEvent = 0;
 int32_t testAboutToIMEInput = 0;
@@ -336,7 +336,7 @@ HWTEST_F(RichEditorEditTestNg, TestRichEditorBeforeChangeText001, TestSize.Level
     EXPECT_NE(richEditorPattern->overlayMod_, nullptr);
     RichEditorChangeValue changeValue;
     RichEditorPattern::OperationRecord operationRecord;
-    OHOS::Ace::NG::RecordType recodrType = OHOS::Ace::NG::RecordType::DEL_BACKWARD;
+    Keels::Ace::NG::RecordType recodrType = Keels::Ace::NG::RecordType::DEL_BACKWARD;
     auto ret = richEditorPattern->BeforeChangeText(changeValue, operationRecord, recodrType, 100);
     EXPECT_EQ(ret, true);
 }
@@ -478,11 +478,11 @@ HWTEST_F(RichEditorEditTestNg, UpdateChildrenOffset002, TestSize.Level1)
      * @tc.steps: step2. change parameter and call function.
      */
     AddSpan(INIT_VALUE_1);
-    OHOS::Ace::RefPtr<OHOS::Ace::NG::SpanItem> spanItem1 = AceType::MakeRefPtr<ImageSpanItem>();
+    Keels::Ace::RefPtr<Keels::Ace::NG::SpanItem> spanItem1 = AceType::MakeRefPtr<ImageSpanItem>();
     richEditorPattern->spans_.emplace_back(spanItem1);
-    OHOS::Ace::RefPtr<OHOS::Ace::NG::SpanItem> spanItem2 = AceType::MakeRefPtr<PlaceholderSpanItem>();
+    Keels::Ace::RefPtr<Keels::Ace::NG::SpanItem> spanItem2 = AceType::MakeRefPtr<PlaceholderSpanItem>();
     richEditorPattern->spans_.emplace_back(spanItem2);
-    OHOS::Ace::RefPtr<OHOS::Ace::NG::SpanItem> spanItem3 = nullptr;
+    Keels::Ace::RefPtr<Keels::Ace::NG::SpanItem> spanItem3 = nullptr;
     richEditorPattern->spans_.emplace_back(spanItem3);
     TestParagraphRect paragraphRect = { .start = 0, .end = 6, .rects = { { -400.0, -400.0, 200.0, 200.0 } } };
     TestParagraphItem paragraphItem = { .start = 0,
@@ -2302,12 +2302,12 @@ HWTEST_F(RichEditorEditTestNg, HandleOnDragDrop001, TestSize.Level1)
     ASSERT_NE(themeManager, nullptr);
     EXPECT_CALL(*themeManager, GetTheme(_)).WillRepeatedly(Return(AceType::MakeRefPtr<RichEditorTheme>()));
     PipelineBase::GetCurrentContext()->themeManager_ = themeManager;
-    RefPtr<OHOS::Ace::DragEvent> event = AceType::MakeRefPtr<OHOS::Ace::DragEvent>();
+    RefPtr<Keels::Ace::DragEvent> event = AceType::MakeRefPtr<Keels::Ace::DragEvent>();
     ASSERT_NE(event, nullptr);
     RefPtr<UnifiedData> unifiedData = AceType::MakeRefPtr<MockUnifiedData>();
     ASSERT_NE(unifiedData, nullptr);
     std::string selectedStr = "test123";
-    OHOS::Ace::UdmfClient::GetInstance()->AddPlainTextRecord(unifiedData, selectedStr);
+    Keels::Ace::UdmfClient::GetInstance()->AddPlainTextRecord(unifiedData, selectedStr);
     event->SetData(unifiedData);
     richEditorPattern->HandleOnDragDrop(event);
     EXPECT_NE(event->GetData(), nullptr);
@@ -2375,19 +2375,19 @@ HWTEST_F(RichEditorEditTestNg, GetChangeSpanStyle001, TestSize.Level1)
     lastInfo.SetEraseLength(lastLength);
 
     std::optional<TextStyle> spanTextStyle;
-    RefPtr<SpanNode> spanNode = OHOS::Ace::NG::SpanNode::CreateSpanNode(1);
+    RefPtr<SpanNode> spanNode = Keels::Ace::NG::SpanNode::CreateSpanNode(1);
     int32_t spanIndex = 0;
     richEditorPattern->spans_.clear();
-    OHOS::Ace::RefPtr<OHOS::Ace::NG::SpanItem> spanItem1 = AceType::MakeRefPtr<ImageSpanItem>();
+    Keels::Ace::RefPtr<Keels::Ace::NG::SpanItem> spanItem1 = AceType::MakeRefPtr<ImageSpanItem>();
     richEditorPattern->spans_.emplace_back(spanItem1);
-    OHOS::Ace::RefPtr<OHOS::Ace::NG::SpanItem> spanItem2 = AceType::MakeRefPtr<PlaceholderSpanItem>();
+    Keels::Ace::RefPtr<Keels::Ace::NG::SpanItem> spanItem2 = AceType::MakeRefPtr<PlaceholderSpanItem>();
     richEditorPattern->spans_.emplace_back(spanItem2);
     richEditorPattern->GetChangeSpanStyle(changeValue, spanTextStyle, spanParaStyle, spanNode, spanIndex);
     EXPECT_FALSE(spanTextStyle.has_value());
     /**
      * @tc.steps: step2. change parameter and call function.
      */
-    OHOS::Ace::RefPtr<OHOS::Ace::NG::SpanItem> spanItem3 = AceType::MakeRefPtr<ImageSpanItem>();
+    Keels::Ace::RefPtr<Keels::Ace::NG::SpanItem> spanItem3 = AceType::MakeRefPtr<ImageSpanItem>();
     richEditorPattern->spans_.emplace_back(spanItem3);
     lastInfo.SetSpanIndex(richEditorPattern->spans_.size() - 1);
     richEditorPattern->GetChangeSpanStyle(changeValue, spanTextStyle, spanParaStyle, spanNode, spanIndex);
@@ -2483,4 +2483,4 @@ HWTEST_F(RichEditorEditTestNg, RichEditorPatternTestGetPreviewTextStyle001, Test
     property->UpdatePreviewTextStyle("unknown");
     EXPECT_EQ(richEditorPattern->GetPreviewTextStyle(), PreviewTextStyle::UNDERLINE);
 }
-} // namespace OHOS::Ace::NG
+} // namespace Keels::Ace::NG

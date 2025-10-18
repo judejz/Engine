@@ -30,7 +30,7 @@
         }                                                           \
     } while (0)
 
-namespace OHOS {
+namespace Keels {
 namespace Rosen {
 
 std::unique_ptr<HdiScreen> HdiScreen::CreateHdiScreen(uint32_t screenId)
@@ -249,4 +249,4 @@ int32_t HdiScreen::SetScreenConstraint(uint64_t frameId, uint64_t timestamp, uin
 }
 
 } // namespace Rosen
-} // namespace OHOS
+} // namespace Keels

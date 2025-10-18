@@ -26,7 +26,7 @@
 #include "jpeglib.h"
 #include "output_data_stream.h"
 
-namespace OHOS {
+namespace Keels {
 namespace ImagePlugin {
 static constexpr uint8_t SET_JUMP_VALUE = 1;
 static constexpr uint8_t RW_LINE_NUM = 1;
@@ -77,6 +77,6 @@ boolean EmptyOutputBuffer(j_compress_ptr cinfo);
 void TermDstStream(j_compress_ptr cinfo);
 std::string DoubleToString(double num);
 } // namespace ImagePlugin
-} // namespace OHOS
+} // namespace Keels
 
 #endif // JPEG_UTILS_H

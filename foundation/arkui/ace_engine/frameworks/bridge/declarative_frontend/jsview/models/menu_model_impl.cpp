@@ -15,7 +15,7 @@
 
 #include "bridge/declarative_frontend/jsview/models/menu_model_impl.h"
 
-namespace OHOS::Ace::Framework {
+namespace Keels::Ace::Framework {
 void MenuModelImpl::Create() {}
 void MenuModelImpl::SetFontSize(const Dimension& fontSize) {}
 void MenuModelImpl::SetFontWeight(FontWeight weight) {}
@@ -30,4 +30,4 @@ void MenuModelImpl::SetBorderRadius(const std::optional<Dimension>& radiusTopLef
 {}
 void MenuModelImpl::SetItemDivider(const V2::ItemDivider& divider) {}
 void MenuModelImpl::SetItemGroupDivider(const V2::ItemDivider& divider) {}
-} // namespace OHOS::Ace::Framework
+} // namespace Keels::Ace::Framework

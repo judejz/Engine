@@ -16,7 +16,7 @@
 #ifndef THEME_CONFIG_TEST_H
 #define THEME_CONFIG_TEST_H
 
-namespace OHOS {
+namespace Keels {
 namespace Global {
 namespace Resource {
 int ThemeConfigSetThemeDirectionTest001(void);
@@ -34,5 +34,5 @@ int ThemeConfigBestMatchTest004(void);
 int ThemeConfigBestMatchTest005(void);
 } // namespace Resource
 } // namespace Global
-} // namespace OHOS
+} // namespace Keels
 #endif

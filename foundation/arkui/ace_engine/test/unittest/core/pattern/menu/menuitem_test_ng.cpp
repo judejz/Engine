@@ -61,9 +61,9 @@
 
 using namespace testing;
 using namespace testing::ext;
-using namespace OHOS::Ace::Framework;
+using namespace Keels::Ace::Framework;
 
-namespace OHOS::Ace::NG {
+namespace Keels::Ace::NG {
 namespace {
 const InspectorFilter filter;
 constexpr int32_t DEFAULT_SYMBOL_ID = 983242;
@@ -1608,4 +1608,4 @@ HWTEST_F(MenuItemTestNg, MenuItemTestNgText001, TestSize.Level1)
     ASSERT_NE(menuItemLayoutProperty, nullptr);
     itemPattern->UpdateNeedDivider(true);
 }
-} // namespace OHOS::Ace::NG
+} // namespace Keels::Ace::NG

@@ -23,7 +23,7 @@
 using namespace testing;
 using namespace testing::ext;
 
-namespace OHOS {
+namespace Keels {
 namespace GraphicsEffectEngine {
 
 using namespace Rosen;
@@ -193,4 +193,4 @@ HWTEST_F(GEKawaseBlurShaderFilterTest, InitBlurEffectForAdvancedFilter001, TestS
 }
 
 } // namespace GraphicsEffectEngine
-} // namespace OHOS
+} // namespace Keels

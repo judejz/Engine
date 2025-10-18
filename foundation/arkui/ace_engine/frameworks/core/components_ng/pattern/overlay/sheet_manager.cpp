@@ -25,7 +25,7 @@
 #endif
 #include "core/pipeline_ng/pipeline_context.h"
 
-namespace OHOS::Ace::NG {
+namespace Keels::Ace::NG {
 namespace {
 std::string GetTagFromRootNodeType(RootNodeType rootNodeType)
 {
@@ -272,4 +272,4 @@ RefPtr<OverlayManager> SheetManager::GetOverlayFromPage(int32_t rootNodeId, Root
 #endif
     return nullptr;
 }
-} // namespace OHOS::Ace::NG
+} // namespace Keels::Ace::NG

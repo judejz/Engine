@@ -25,7 +25,7 @@
 
 struct cJSON;
 
-namespace OHOS::Ace {
+namespace Keels::Ace {
 
 using JsonObject = cJSON;
 
@@ -129,6 +129,6 @@ public:
     static std::unique_ptr<JsonValue> CreateArray(bool isRoot = true);
 };
 
-} // namespace OHOS::Ace
+} // namespace Keels::Ace
 
 #endif // FOUNDATION_ACE_FRAMEWORKS_BASE_JSON_JSON_UTIL_H

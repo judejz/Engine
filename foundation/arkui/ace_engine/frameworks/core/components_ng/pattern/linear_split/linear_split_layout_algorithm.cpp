@@ -26,7 +26,7 @@
 #include "core/components_ng/property/measure_utils.h"
 #include "core/pipeline_ng/pipeline_context.h"
 
-namespace OHOS::Ace::NG {
+namespace Keels::Ace::NG {
 namespace {
 constexpr double SPLIT_HEIGHT_RATE = 2.0;
 constexpr double DEFAULT_DRAG_REGION_RATE = 2.0;
@@ -585,4 +585,4 @@ float LinearSplitLayoutAlgorithm::GetItemMinSize(const RefPtr<LayoutWrapper>& it
     return splitType_ == SplitType::ROW_SPLIT ? std::max(minSizeF, paddingWithBorder.Width())
                                               : std::max(minSizeF, paddingWithBorder.Height());
 }
-} // namespace OHOS::Ace::NG
+} // namespace Keels::Ace::NG

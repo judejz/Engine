@@ -43,7 +43,7 @@
 #include "core/components_ng/pattern/text/text_pattern.h"
 #include "core/components_v2/inspector/inspector_constants.h"
 
-namespace OHOS::Ace::NG {
+namespace Keels::Ace::NG {
 
 /**
  * The structure of menu is designed as follows :
@@ -985,7 +985,7 @@ RefPtr<FrameNode> MenuView::Create(std::vector<OptionParam>&& params, int32_t ta
         menuProperty->UpdateTitle(menuParam.title);
         menuProperty->UpdatePositionOffset(menuParam.positionOffset);
         if (menuParam.placement.has_value()) {
-            menuProperty->UpdateMenuPlacement(menuParam.placement.value_or(OHOS::Ace::Placement::BOTTOM));
+            menuProperty->UpdateMenuPlacement(menuParam.placement.value_or(Keels::Ace::Placement::BOTTOM));
         }
         menuProperty->UpdateShowInSubWindow(menuParam.isShowInSubWindow);
     }
@@ -1288,4 +1288,4 @@ void MenuView::NeedAgingUpdateNode(const RefPtr<FrameNode>& optionNode)
         textLayoutProperty->UpdateMaxLines(menuTheme->GetTextMaxLines());
     }
 }
-} // namespace OHOS::Ace::NG
+} // namespace Keels::Ace::NG

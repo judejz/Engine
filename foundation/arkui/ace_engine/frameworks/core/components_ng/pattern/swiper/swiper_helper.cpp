@@ -17,7 +17,7 @@
 
 #include "core/components_ng/pattern/swiper_indicator/indicator_common/swiper_indicator_pattern.h"
 
-namespace OHOS::Ace::NG {
+namespace Keels::Ace::NG {
 void SwiperHelper::InitSwiperController(const RefPtr<SwiperController>& controller, const WeakPtr<SwiperPattern>& weak)
 {
     controller->SetSwipeToImpl([weak](int32_t index, bool reverse) {
@@ -145,4 +145,4 @@ void SwiperHelper::SaveDotIndicatorProperty(const RefPtr<FrameNode>& indicatorNo
 
     swiper.UpdatePaintProperty(indicatorNode);
 }
-} // namespace OHOS::Ace::NG
+} // namespace Keels::Ace::NG

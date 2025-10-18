@@ -19,7 +19,7 @@
 #include "adapter/ohos/entrance/timepicker/timepicker_haptic_controller.h"
 #include "core/components_ng/pattern/time_picker/timepicker_haptic_interface.h"
 
-namespace OHOS::Ace::NG {
+namespace Keels::Ace::NG {
 class TimepickerAudioHapticImpl : public ITimepickerAudioHaptic {
 public:
     TimepickerAudioHapticImpl();
@@ -32,5 +32,5 @@ public:
 private:
     std::unique_ptr<TimePickerHapticController> handler_ = nullptr;
 };
-} // namespace OHOS::Ace::NG
+} // namespace Keels::Ace::NG
 #endif // FOUNDATION_ACE_ENGINE_ADAPTER_OHOS_TIMEPICKER_AUDIO_HAPTIC_IMPL_H

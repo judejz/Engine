@@ -26,7 +26,7 @@
 #include "image_converter.h"
 #include "pixel_yuv_utils.h"
 
-namespace OHOS {
+namespace Keels {
 namespace Media {
 struct YuvPixels {
     uint8_t* srcPixels;
@@ -58,5 +58,5 @@ public:
         uint8_t* dst, YUVStrideInfo& dstStrides);
 };
 } // namespace Media
-} // namespace OHOS
+} // namespace Keels
 #endif // RAMEWORKS_INNERKITSIMPL_UTILS_INCLUDE_PIXEL_YUV_EXT_UTILS_H

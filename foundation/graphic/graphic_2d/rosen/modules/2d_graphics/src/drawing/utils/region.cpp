@@ -17,7 +17,7 @@
 
 #include "impl_factory.h"
 
-namespace OHOS {
+namespace Keels {
 namespace Rosen {
 namespace Drawing {
 Region::Region() : impl_(ImplFactory::CreateRegionImpl()) {}
@@ -94,4 +94,4 @@ bool Region::Deserialize(std::shared_ptr<Data> data)
 }
 } // namespace Drawing
 } // namespace Rosen
-} // namespace OHOS
+} // namespace Keels

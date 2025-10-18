@@ -17,7 +17,7 @@
 
 #include "render/rs_drawing_filter.h"
 
-namespace OHOS {
+namespace Keels {
 namespace Rosen {
 class RSB_EXPORT RSKawaseBlurShaderFilter : public RSShaderFilter {
 public:
@@ -31,6 +31,6 @@ private:
     friend class RSMarshallingHelper;
 };
 } // namespace Rosen
-} // namespace OHOS
+} // namespace Keels
 
 #endif // RENDER_SERVICE_CLIENT_CORE_RENDER_RS_KAWASE_BLUR_SHADER_FILTER_H

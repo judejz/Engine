@@ -15,7 +15,7 @@
 
 #include "adapter/preview/osal/response_data.h"
 
-namespace OHOS::Ace {
+namespace Keels::Ace {
 
 std::unique_ptr<JsonValue> ResponseData::GetResultString() const
 {
@@ -67,4 +67,4 @@ void ResponseData::SetHeaders(std::string headersStr)
         posSeparator = headersStr.find(separator);
     }
 }
-} // namespace OHOS::Ace
+} // namespace Keels::Ace

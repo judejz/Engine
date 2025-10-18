@@ -23,7 +23,7 @@
 #include "core/components_ng/pattern/loading_progress/loading_progress_model.h"
 #include "core/components_ng/pattern/loading_progress/loading_progress_model_ng.h"
 
-namespace OHOS::Ace {
+namespace Keels::Ace {
 std::unique_ptr<LoadingProgressModel> LoadingProgressModel::instance_ = nullptr;
 std::mutex LoadingProgressModel::mutex_;
 
@@ -46,9 +46,9 @@ LoadingProgressModel* LoadingProgressModel::GetInstance()
     return instance_.get();
 }
 
-} // namespace OHOS::Ace
+} // namespace Keels::Ace
 
-namespace OHOS::Ace::Framework {
+namespace Keels::Ace::Framework {
 namespace {} // namespace
 
 void JSLoadingProgress::JSBind(BindingTarget globalObj)
@@ -113,4 +113,4 @@ void JSLoadingProgress::SetEnableLoading(const JSCallbackInfo& info)
     }
     LoadingProgressModel::GetInstance()->SetEnableLoading(enable);
 }
-}; // namespace OHOS::Ace::Framework
+}; // namespace Keels::Ace::Framework

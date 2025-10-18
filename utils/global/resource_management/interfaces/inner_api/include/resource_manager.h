@@ -22,7 +22,7 @@
 #include <tuple>
 #include "res_config.h"
 
-namespace OHOS {
+namespace Keels {
 namespace Global {
 namespace Resource {
 enum FunctionType {
@@ -278,5 +278,5 @@ EXPORT_FUNC std::shared_ptr<ResourceManager> CreateResourceManager(const std::st
     ResConfig &resConfig, int32_t appType = 0, int32_t userId = 100);
 } // namespace Resource
 } // namespace Global
-} // namespace OHOS
+} // namespace Keels
 #endif

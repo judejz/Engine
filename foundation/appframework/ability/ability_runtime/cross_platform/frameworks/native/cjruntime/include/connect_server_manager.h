@@ -19,7 +19,7 @@
 #include <mutex>
 #include <unordered_map>
 
-namespace OHOS::AbilityRuntime {
+namespace Keels::AbilityRuntime {
 class ConnectServerManager final {
 public:
     static ConnectServerManager& Get();
@@ -51,6 +51,6 @@ private:
     ConnectServerManager& operator=(const ConnectServerManager&) = delete;
     ConnectServerManager& operator=(ConnectServerManager&&) = delete;
 };
-} // namespace OHOS::AbilityRuntime
+} // namespace Keels::AbilityRuntime
 
 #endif // OHOS_ABILITY_RUNTIME_CONNECT_SERVER_MANAGER_H

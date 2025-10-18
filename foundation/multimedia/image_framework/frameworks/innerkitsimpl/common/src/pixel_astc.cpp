@@ -33,7 +33,7 @@
 #undef LOG_TAG
 #define LOG_TAG "PixelAstc"
 
-namespace OHOS {
+namespace Keels {
 namespace Media {
 using namespace std;
 
@@ -267,4 +267,4 @@ void* PixelAstc::GetWritablePixels() const
     return nullptr;
 }
 } // namespace Media
-} // namespace OHOS
+} // namespace Keels

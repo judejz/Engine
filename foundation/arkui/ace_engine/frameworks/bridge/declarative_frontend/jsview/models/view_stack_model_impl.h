@@ -22,7 +22,7 @@
 #include "core/components_ng/base/view_stack_model.h"
 #include "core/pipeline/base/component.h"
 
-namespace OHOS::Ace::Framework {
+namespace Keels::Ace::Framework {
 
 class ViewStackModelImpl : public ViewStackModel {
 public:
@@ -132,5 +132,5 @@ private:
     std::unique_ptr<ScopedViewStackProcessor> scopeStack_;
 };
 
-} // namespace OHOS::Ace::Framework
+} // namespace Keels::Ace::Framework
 #endif // FRAMEWORKS_BRIDGE_DECLARATIVE_FRONTEND_JS_VIEW_MODELS_VIEW_STACK_MODEL_IMPL_H

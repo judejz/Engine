@@ -37,7 +37,7 @@ pub const S_IROTH: u32 = 0o004;
 /// Maximum length of a file path in characters
 pub const PATH_MAX: usize = 4096;
 
-#[cxx::bridge(namespace = "OHOS")]
+#[cxx::bridge(namespace = "Keels")]
 /// Module directory_ex::ffi. Includes interfaces which will call c++
 /// counterparts via FFI.
 pub mod ffi {

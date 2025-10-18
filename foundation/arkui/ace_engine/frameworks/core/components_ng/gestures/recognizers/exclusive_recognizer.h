@@ -22,7 +22,7 @@
 #include "core/components_ng/gestures/gesture_info.h"
 #include "core/components_ng/gestures/recognizers/recognizer_group.h"
 
-namespace OHOS::Ace::NG {
+namespace Keels::Ace::NG {
 
 // ExclusiveRecognizer identifies gesture exclusive.
 class ACE_EXPORT ExclusiveRecognizer : public RecognizerGroup {
@@ -75,6 +75,6 @@ private:
     RefPtr<NGGestureRecognizer> activeRecognizer_;
 };
 
-} // namespace OHOS::Ace::NG
+} // namespace Keels::Ace::NG
 
 #endif // FOUNDATION_ACE_FRAMEWORKS_CORE_COMPONENTS_NG_GESTURES_RECOGNIZERS_EXCLUSIVE_RECOGNIZER_H

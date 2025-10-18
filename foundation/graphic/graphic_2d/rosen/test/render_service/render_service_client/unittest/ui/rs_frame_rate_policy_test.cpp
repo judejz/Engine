@@ -22,7 +22,7 @@
 using namespace testing;
 using namespace testing::ext;
 
-namespace OHOS {
+namespace Keels {
 namespace Rosen {
 
 class RSFrameRatePolicyTest : public testing::Test {
@@ -189,4 +189,4 @@ HWTEST_F(RSFrameRatePolicyTest, GetExpectedFrameRate, TestSize.Level1)
     EXPECT_TRUE(res == 0);
 }
 } // namespace Rosen
-} // namespace OHOS
+} // namespace Keels

@@ -17,7 +17,7 @@
 using namespace testing;
 using namespace testing::ext;
 
-namespace OHOS::Ace::NG {
+namespace Keels::Ace::NG {
 void ViewAbstractTestNg::SetUpTestSuite()
 {
     MockPipelineContext::SetUp();
@@ -612,15 +612,15 @@ HWTEST_F(ViewAbstractTestNg, ViewAbstractTest011, TestSize.Level1)
     std::vector<DimensionRect> responseRegion;
     ViewAbstract::SetResponseRegion(std::move(responseRegion));
     ViewAbstract::SetResponseRegion(AceType::RawPtr(FRAME_NODE_REGISTER), std::move(responseRegion));
-    std::function<DragDropInfo(const RefPtr<OHOS::Ace::DragEvent>&, const std::string&)> onDragStart;
+    std::function<DragDropInfo(const RefPtr<Keels::Ace::DragEvent>&, const std::string&)> onDragStart;
     ViewAbstract::SetOnDragStart(std::move(onDragStart));
-    std::function<void(const RefPtr<OHOS::Ace::DragEvent>&, const std::string&)> onDragEnter;
+    std::function<void(const RefPtr<Keels::Ace::DragEvent>&, const std::string&)> onDragEnter;
     ViewAbstract::SetOnDragEnter(std::move(onDragEnter));
-    std::function<void(const RefPtr<OHOS::Ace::DragEvent>&, const std::string&)> onDragLeave;
+    std::function<void(const RefPtr<Keels::Ace::DragEvent>&, const std::string&)> onDragLeave;
     ViewAbstract::SetOnDragLeave(std::move(onDragLeave));
-    std::function<void(const RefPtr<OHOS::Ace::DragEvent>&, const std::string&)> onDragMove;
+    std::function<void(const RefPtr<Keels::Ace::DragEvent>&, const std::string&)> onDragMove;
     ViewAbstract::SetOnDragMove(std::move(onDragMove));
-    std::function<void(const RefPtr<OHOS::Ace::DragEvent>&, const std::string&)> onDrop;
+    std::function<void(const RefPtr<Keels::Ace::DragEvent>&, const std::string&)> onDrop;
     ViewAbstract::SetOnDrop(std::move(onDrop));
     Alignment alignment;
     ViewAbstract::SetAlign(std::move(alignment));
@@ -658,15 +658,15 @@ HWTEST_F(ViewAbstractTestNg, ViewAbstractTest012, TestSize.Level1)
 
     std::vector<DimensionRect> responseRegion;
     ViewAbstract::SetResponseRegion(std::move(responseRegion));
-    std::function<DragDropInfo(const RefPtr<OHOS::Ace::DragEvent>&, const std::string&)> onDragStart;
+    std::function<DragDropInfo(const RefPtr<Keels::Ace::DragEvent>&, const std::string&)> onDragStart;
     ViewAbstract::SetOnDragStart(std::move(onDragStart));
-    std::function<void(const RefPtr<OHOS::Ace::DragEvent>&, const std::string&)> onDragEnter;
+    std::function<void(const RefPtr<Keels::Ace::DragEvent>&, const std::string&)> onDragEnter;
     ViewAbstract::SetOnDragEnter(std::move(onDragEnter));
-    std::function<void(const RefPtr<OHOS::Ace::DragEvent>&, const std::string&)> onDragLeave;
+    std::function<void(const RefPtr<Keels::Ace::DragEvent>&, const std::string&)> onDragLeave;
     ViewAbstract::SetOnDragLeave(std::move(onDragLeave));
-    std::function<void(const RefPtr<OHOS::Ace::DragEvent>&, const std::string&)> onDragMove;
+    std::function<void(const RefPtr<Keels::Ace::DragEvent>&, const std::string&)> onDragMove;
     ViewAbstract::SetOnDragMove(std::move(onDragMove));
-    std::function<void(const RefPtr<OHOS::Ace::DragEvent>&, const std::string&)> onDrop;
+    std::function<void(const RefPtr<Keels::Ace::DragEvent>&, const std::string&)> onDrop;
     ViewAbstract::SetOnDrop(std::move(onDrop));
     Alignment alignment;
     ViewAbstract::SetAlign(std::move(alignment));
@@ -1217,7 +1217,7 @@ HWTEST_F(ViewAbstractTestNg, ViewAbstractTest023, TestSize.Level1)
     const std::vector<double> ratios;
     ViewAbstract::SetOnVisibleChange(std::move(onVisibleChange), ratios);
 
-    std::function<void(const RefPtr<OHOS::Ace::DragEvent>&)> onDragEnd;
+    std::function<void(const RefPtr<Keels::Ace::DragEvent>&)> onDragEnd;
     ViewAbstract::SetOnDragEnd(std::move(onDragEnd));
     std::set<std::string> allowDrop;
     ViewAbstract::SetAllowDrop(std::move(allowDrop));
@@ -1252,7 +1252,7 @@ HWTEST_F(ViewAbstractTestNg, ViewAbstractTest024, TestSize.Level1)
     std::function<void(bool, double)> onVisibleChange;
     const std::vector<double> ratios;
     ViewAbstract::SetOnVisibleChange(std::move(onVisibleChange), ratios);
-    std::function<void(const RefPtr<OHOS::Ace::DragEvent>&)> onDragEnd;
+    std::function<void(const RefPtr<Keels::Ace::DragEvent>&)> onDragEnd;
     ViewAbstract::SetOnDragEnd(std::move(onDragEnd));
     std::set<std::string> allowDrop;
     ViewAbstract::SetAllowDrop(std::move(allowDrop));
@@ -1568,4 +1568,4 @@ HWTEST_F(ViewAbstractTestNg, ViewAbstractTest030, TestSize.Level1)
     bool result = ViewStackProcessor::GetInstance()->IsCurrentVisualStateProcess();
     EXPECT_FALSE(result);
 }
-} // namespace OHOS::Ace::NG
+} // namespace Keels::Ace::NG

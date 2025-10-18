@@ -27,7 +27,7 @@
 #include "frameworks/core/components_ng/pattern/text/text_model_ng.h"
 #include "core/components/common/properties/text_style_parser.h"
 
-namespace OHOS::Ace::NG {
+namespace Keels::Ace::NG {
 constexpr int DEFAULT_SELECTION = -1;
 constexpr Dimension DEFAULT_LINE_HEIGHT = Dimension(0.0, DimensionUnit::PX);
 constexpr Dimension DEFAULT_LINE_SPACING = Dimension(0.0, DimensionUnit::PX);
@@ -50,9 +50,9 @@ constexpr int32_t DEFAULT_VARIABLE_FONT_WEIGHT = 400;
 constexpr Ace::FontStyle DEFAULT_FONT_STYLE = Ace::FontStyle::NORMAL;
 const std::string DEFAULT_FAMILY = "HarmonyOS Sans";
 const std::string EMPTY_STRING = "";
-const std::vector<OHOS::Ace::FontStyle> FONT_STYLES = { OHOS::Ace::FontStyle::NORMAL, OHOS::Ace::FontStyle::ITALIC };
-const std::vector<OHOS::Ace::TextAlign> TEXT_ALIGNS = { OHOS::Ace::TextAlign::START, OHOS::Ace::TextAlign::CENTER,
-    OHOS::Ace::TextAlign::END, OHOS::Ace::TextAlign::JUSTIFY, OHOS::Ace::TextAlign::LEFT, OHOS::Ace::TextAlign::RIGHT };
+const std::vector<Keels::Ace::FontStyle> FONT_STYLES = { Keels::Ace::FontStyle::NORMAL, Keels::Ace::FontStyle::ITALIC };
+const std::vector<Keels::Ace::TextAlign> TEXT_ALIGNS = { Keels::Ace::TextAlign::START, Keels::Ace::TextAlign::CENTER,
+    Keels::Ace::TextAlign::END, Keels::Ace::TextAlign::JUSTIFY, Keels::Ace::TextAlign::LEFT, Keels::Ace::TextAlign::RIGHT };
 const std::vector<TextHeightAdaptivePolicy> HEIGHT_ADAPTIVE_POLICY = { TextHeightAdaptivePolicy::MAX_LINES_FIRST,
     TextHeightAdaptivePolicy::MIN_FONT_SIZE_FIRST, TextHeightAdaptivePolicy::LAYOUT_CONSTRAINT_FIRST };
 const std::vector<EllipsisMode> ELLIPSIS_MODALS = { EllipsisMode::HEAD, EllipsisMode::MIDDLE, EllipsisMode::TAIL };
@@ -191,7 +191,7 @@ void ResetFontStyle(ArkUINodeHandle node)
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_VOID(frameNode);
-    TextModelNG::SetItalicFontStyle(frameNode, OHOS::Ace::FontStyle::NORMAL);
+    TextModelNG::SetItalicFontStyle(frameNode, Keels::Ace::FontStyle::NORMAL);
 }
 
 void SetTextAlign(ArkUINodeHandle node, ArkUI_Uint32 testAlign)
@@ -206,7 +206,7 @@ void SetTextAlign(ArkUINodeHandle node, ArkUI_Uint32 testAlign)
 
 int32_t GetTextAlign(ArkUINodeHandle node)
 {
-    auto defaultTextAlign = static_cast<int32_t>(OHOS::Ace::TextAlign::START);
+    auto defaultTextAlign = static_cast<int32_t>(Keels::Ace::TextAlign::START);
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_RETURN(frameNode, defaultTextAlign);
     return static_cast<int32_t>(TextModelNG::GetTextAlign(frameNode));
@@ -216,7 +216,7 @@ void ResetTextAlign(ArkUINodeHandle node)
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_VOID(frameNode);
-    TextModelNG::SetTextAlign(frameNode, OHOS::Ace::TextAlign::START);
+    TextModelNG::SetTextAlign(frameNode, Keels::Ace::TextAlign::START);
 }
 
 void SetFontColor(ArkUINodeHandle node, ArkUI_Uint32 color)
@@ -266,16 +266,16 @@ void SetFontSize(ArkUINodeHandle node, ArkUI_Float32 fontSize, ArkUI_Int32 unit)
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_VOID(frameNode);
-    auto unitEnum = static_cast<OHOS::Ace::DimensionUnit>(unit);
+    auto unitEnum = static_cast<Keels::Ace::DimensionUnit>(unit);
 
-    if (fontSize < 0 || unitEnum < OHOS::Ace::DimensionUnit::PX || unitEnum > OHOS::Ace::DimensionUnit::CALC ||
-        unitEnum == OHOS::Ace::DimensionUnit::PERCENT) {
+    if (fontSize < 0 || unitEnum < Keels::Ace::DimensionUnit::PX || unitEnum > Keels::Ace::DimensionUnit::CALC ||
+        unitEnum == Keels::Ace::DimensionUnit::PERCENT) {
         auto theme = GetTheme<TextTheme>();
         CHECK_NULL_VOID(theme);
         CalcDimension fontSize = theme->GetTextStyle().GetFontSize();
         TextModelNG::SetFontSize(frameNode, fontSize);
     } else {
-        TextModelNG::SetFontSize(frameNode, Dimension(fontSize, static_cast<OHOS::Ace::DimensionUnit>(unit)));
+        TextModelNG::SetFontSize(frameNode, Dimension(fontSize, static_cast<Keels::Ace::DimensionUnit>(unit)));
     }
 }
 
@@ -1250,4 +1250,4 @@ void ResetOnDetectResultUpdate(ArkUINodeHandle node)
     TextModelNG::SetOnDetectResultUpdate(frameNode, nullptr);
 }
 } // namespace NodeModifier
-} // namespace OHOS::Ace::NG
+} // namespace Keels::Ace::NG

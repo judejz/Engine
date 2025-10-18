@@ -24,7 +24,7 @@ int HiLogPrint(LogType type, LogLevel level, unsigned int domain, const char* ta
     return 0;
 }
 
-namespace OHOS {
+namespace Keels {
 namespace HiviewDFX {
 using namespace std;
 int HiLog::Debug(const HiLogLabel& label, const char* fmt, ...)
@@ -52,4 +52,4 @@ int HiLog::Fatal(const HiLogLabel& label, const char* fmt, ...)
     return 0;
 }
 } // namespace HiviewDFX
-} // namespace OHOS
+} // namespace Keels

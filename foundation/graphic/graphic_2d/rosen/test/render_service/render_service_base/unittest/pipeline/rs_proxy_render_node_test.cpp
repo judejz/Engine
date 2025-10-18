@@ -22,7 +22,7 @@
 using namespace testing;
 using namespace testing::ext;
 
-namespace OHOS {
+namespace Keels {
 namespace Rosen {
 class RSProxyRenderNodeTest : public testing::Test {
 public:
@@ -198,4 +198,4 @@ HWTEST_F(RSProxyRenderNodeTest, CleanUp, TestSize.Level1)
     ASSERT_EQ(node->target_.lock()->contextAlpha_, 1.0f);
 }
 } // namespace Rosen
-} // namespace OHOS
+} // namespace Keels

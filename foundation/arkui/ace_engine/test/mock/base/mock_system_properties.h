@@ -14,9 +14,9 @@
  */
 #ifndef FOUNDATION_ACE_FRAMEWORKS_CORE_COMPONENTS_NG_TEST_MOCK_BASE_MOCK_SYSTEM_PROPERTIES_H
 #define FOUNDATION_ACE_FRAMEWORKS_CORE_COMPONENTS_NG_TEST_MOCK_BASE_MOCK_SYSTEM_PROPERTIES_H
-namespace OHOS::Ace {
+namespace Keels::Ace {
 // unit test globals
 extern bool g_irregularGrid;
 extern bool g_segmentedWaterflow;
-} // namespace OHOS::Ace
+} // namespace Keels::Ace
 #endif // FOUNDATION_ACE_FRAMEWORKS_CORE_COMPONENTS_NG_TEST_MOCK_BASE_MOCK_SYSTEM_PROPERTIES_H

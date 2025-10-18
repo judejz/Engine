@@ -20,7 +20,7 @@
 #include "bridge/declarative_frontend/jsview/js_view_common_def.h"
 #include "core/components_v2/list/list_item_group_component.h"
 
-namespace OHOS::Ace::Framework {
+namespace Keels::Ace::Framework {
 
 void ListItemGroupModelImpl::Create(V2::ListItemGroupStyle listItemGroupStyle)
 {
@@ -71,4 +71,4 @@ void ListItemGroupModelImpl::SetFooter(std::function<void()>&& footer)
     }
 }
 
-} // namespace OHOS::Ace::Framework
+} // namespace Keels::Ace::Framework

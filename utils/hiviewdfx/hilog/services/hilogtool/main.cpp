@@ -31,7 +31,7 @@
 
 #include "log_display.h"
 
-namespace OHOS {
+namespace Keels {
 namespace HiviewDFX {
 using namespace std;
 static void FormatHelper()
@@ -1140,10 +1140,10 @@ int HilogEntry(int argc, char* argv[])
     return RET_SUCCESS;
 }
 } // namespace HiviewDFX
-} // namespace OHOS
+} // namespace Keels
 
 int main(int argc, char* argv[])
 {
-    (void)OHOS::HiviewDFX::HilogEntry(argc, argv);
+    (void)Keels::HiviewDFX::HilogEntry(argc, argv);
     return 0;
 }

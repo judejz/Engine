@@ -33,8 +33,8 @@ const std::string PACKAGE_NAME = ("plugin_example2");
 
 // register implement classes of this plugin.
 PLUGIN_EXPORT_REGISTER_CLASS_BEGIN
-PLUGIN_EXPORT_REGISTER_CLASS(OHOS::PluginExample::LabelDetector2)
-PLUGIN_EXPORT_REGISTER_CLASS(OHOS::PluginExample::CloudLabelDetector2)
+PLUGIN_EXPORT_REGISTER_CLASS(Keels::PluginExample::LabelDetector2)
+PLUGIN_EXPORT_REGISTER_CLASS(Keels::PluginExample::CloudLabelDetector2)
 PLUGIN_EXPORT_REGISTER_CLASS_END
 
 using std::string;
@@ -42,7 +42,7 @@ using std::string;
 // define the external interface of this plugin
 PLUGIN_EXPORT_DEFAULT_EXTERNAL_START()
 PLUGIN_EXPORT_DEFAULT_EXTERNAL_STOP()
-OHOS::MultimediaPlugin::PluginClassBase* PluginExternalCreate(const string& className)
+Keels::MultimediaPlugin::PluginClassBase* PluginExternalCreate(const string& className)
 {
     IMAGE_LOGD("PluginExternalCreate: create object for package: %{public}s, class: %{public}s.", PACKAGE_NAME.c_str(),
         className.c_str());

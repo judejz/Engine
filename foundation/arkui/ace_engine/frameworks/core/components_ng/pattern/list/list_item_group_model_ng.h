@@ -25,7 +25,7 @@
 #include "core/components_ng/pattern/list/list_item_group_model.h"
 #include "core/components_v2/list/list_properties.h"
 
-namespace OHOS::Ace::NG {
+namespace Keels::Ace::NG {
 
 class ACE_EXPORT ListItemGroupModelNG : public ListItemGroupModel {
 public:
@@ -47,5 +47,5 @@ public:
     static void SetStyle(FrameNode* frameNode, V2::ListItemGroupStyle style);
 };
 
-} // namespace OHOS::Ace::NG
+} // namespace Keels::Ace::NG
 #endif // FOUNDATION_ACE_FRAMEWORKS_CORE_COMPONENTS_NG_PATTERN_LIST_LIST_ITEM_MODEL_H

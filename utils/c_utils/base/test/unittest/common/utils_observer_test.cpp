@@ -20,7 +20,7 @@
 using namespace testing::ext;
 using namespace std;
 
-namespace OHOS {
+namespace Keels {
 namespace {
 class BookList: public Observable {
 public:
@@ -163,4 +163,4 @@ HWTEST_F(UtilsObserverTest, test_RemoveAllObserver, TestSize.Level0)
     EXPECT_EQ(bookList.GetObserversCount(), 0);
 }
 }  // namespace
-}  // namespace OHOS
+}  // namespace Keels

@@ -23,7 +23,7 @@
 #include "core/common/ime/text_input_client.h"
 #include "core/common/ime/text_input_connection.h"
 
-namespace OHOS::Ace::Platform {
+namespace Keels::Ace::Platform {
 
 class TextInputConnectionImpl : public TextInputConnection {
     DECLARE_ACE_TYPE(TextInputConnectionImpl, TextInputConnection);
@@ -43,6 +43,6 @@ private:
     bool Attached();
 };
 
-} // namespace OHOS::Ace::Platform
+} // namespace Keels::Ace::Platform
 
 #endif // FOUNDATION_ACE_ADAPTER_PREVIEW_ENTRANCE_EDITING_TEXT_INPUT_CONNECTION_IMPL_H

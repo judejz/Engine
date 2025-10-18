@@ -23,7 +23,7 @@
 #include "singleton_delegator.h"
 #include "window_hilog.h"
 
-namespace OHOS::Rosen {
+namespace Keels::Rosen {
 namespace {
 const static uint32_t MAX_INTERVAL_US = 5000;
 }
@@ -123,4 +123,4 @@ bool DisplayManager::Impl::UpdateDisplayInfoLocked(sptr<DisplayInfo> displayInfo
     displayMap_[displayId] = display;
     return true;
 }
-} // namespace OHOS::Rosen
+} // namespace Keels::Rosen

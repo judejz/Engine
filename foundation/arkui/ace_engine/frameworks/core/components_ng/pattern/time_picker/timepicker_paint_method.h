@@ -24,7 +24,7 @@
 #include "core/components_ng/render/divider_painter.h"
 #include "core/components_ng/render/node_paint_method.h"
 
-namespace OHOS::Ace::NG {
+namespace Keels::Ace::NG {
 
 class ACE_EXPORT TimePickerPaintMethod : public NodePaintMethod {
     DECLARE_ACE_TYPE(TimePickerPaintMethod, NodePaintMethod)
@@ -49,5 +49,5 @@ private:
     bool enabled_ = true;
     Color backgroundColor_ = Color::WHITE;
 };
-} // namespace OHOS::Ace::NG
+} // namespace Keels::Ace::NG
 #endif // FOUNDATION_ACE_FRAMEWORKS_CORE_COMPONENTS_NG_PATTERN_TIME_PICKER_TIME_PICKER_PAINT_METHOD_H

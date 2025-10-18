@@ -28,7 +28,7 @@
 
 #include "input_event.h"
 
-namespace OHOS {
+namespace Keels {
 namespace MMI {
 class PointerEvent : public InputEvent {
 public:
@@ -1595,5 +1595,5 @@ inline uint32_t PointerEvent::GetAxes() const
     return axes_;
 }
 } // namespace MMI
-} // namespace OHOS
+} // namespace Keels
 #endif // POINTER_EVENT_H

@@ -18,7 +18,7 @@
 #include "utils/utils.h"
 #include <dirent.h>
 #include <tuple>
-namespace OHOS {
+namespace Keels {
 namespace Global {
 namespace Resource {
 constexpr int FIRST_ELEMENT = 0;
@@ -428,4 +428,4 @@ bool ThemeResource::HasIconInTheme(const std::string &bundleName)
 }
 } // namespace Resource
 } // namespace Global
-} // namespace OHOS
+} // namespace Keels

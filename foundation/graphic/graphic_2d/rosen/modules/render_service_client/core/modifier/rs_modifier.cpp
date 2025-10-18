@@ -20,7 +20,7 @@
 #include "modifier/rs_modifier_manager_map.h"
 #include "platform/common/rs_log.h"
 
-namespace OHOS {
+namespace Keels {
 namespace Rosen {
 void RSModifier::AttachProperty(const std::shared_ptr<RSPropertyBase>& property)
 {
@@ -62,4 +62,4 @@ void RSModifier::ResetRSNodeExtendModifierDirty()
     target->ResetExtendModifierDirty();
 }
 } // namespace Rosen
-} // namespace OHOS
+} // namespace Keels

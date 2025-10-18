@@ -33,7 +33,7 @@
 using namespace testing;
 using namespace testing::ext;
 
-namespace OHOS::Ace::NG {
+namespace Keels::Ace::NG {
 
 class RepeatNodeCacheSyntaxTest : public testing::Test {
 public:
@@ -360,4 +360,4 @@ HWTEST_F(RepeatNodeCacheSyntaxTest, RepeatNodeCacheTest009, TestSize.Level1)
     EXPECT_EQ(frameCount, totalCount);
 }
 
-} // namespace OHOS::Ace::NG
+} // namespace Keels::Ace::NG

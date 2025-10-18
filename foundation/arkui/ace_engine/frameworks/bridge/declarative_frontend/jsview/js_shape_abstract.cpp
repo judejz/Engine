@@ -22,7 +22,7 @@
 #include "core/components_ng/pattern/shape/shape_abstract_model_ng.h"
 #include "frameworks/bridge/declarative_frontend/view_stack_processor.h"
 
-namespace OHOS::Ace {
+namespace Keels::Ace {
 
 std::unique_ptr<ShapeAbstractModel> ShapeAbstractModel::instance_ = nullptr;
 std::mutex ShapeAbstractModel::mutex_;
@@ -46,9 +46,9 @@ ShapeAbstractModel* ShapeAbstractModel::GetInstance()
     return instance_.get();
 }
 
-} // namespace OHOS::Ace
+} // namespace Keels::Ace
 
-namespace OHOS::Ace::Framework {
+namespace Keels::Ace::Framework {
 namespace {
 constexpr double DEFAULT_OPACITY = 1.0;
 constexpr double MIN_OPACITY = 0.0;
@@ -471,4 +471,4 @@ void JSShapeAbstract::SetForegroundColor(const JSCallbackInfo& info)
     ShapeAbstractModel::GetInstance()->SetFill(foregroundColor);
     ViewAbstractModel::GetInstance()->SetForegroundColor(foregroundColor);
 }
-} // namespace OHOS::Ace::Framework
+} // namespace Keels::Ace::Framework

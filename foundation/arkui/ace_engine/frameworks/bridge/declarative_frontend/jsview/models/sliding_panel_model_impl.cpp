@@ -23,7 +23,7 @@
 #include "core/components/panel/sliding_events.h"
 #include "core/components/panel/sliding_panel_component_v2.h"
 
-namespace OHOS::Ace::Framework {
+namespace Keels::Ace::Framework {
 
 void SlidingPanelModelImpl::Create(bool isShow)
 {
@@ -261,4 +261,4 @@ RefPtr<Decoration> SlidingPanelModelImpl::GetPanelDecoration()
     }
     return decoration;
 }
-} // namespace OHOS::Ace::Framework
+} // namespace Keels::Ace::Framework

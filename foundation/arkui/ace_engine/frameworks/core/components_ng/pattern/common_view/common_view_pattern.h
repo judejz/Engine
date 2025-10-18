@@ -21,7 +21,7 @@
 #include "core/components_ng/pattern/common_view/common_view_layout_algorithm.h"
 #include "core/components_ng/pattern/pattern.h"
 
-namespace OHOS::Ace::NG {
+namespace Keels::Ace::NG {
 
 class CommonViewPattern : public Pattern {
     DECLARE_ACE_TYPE(CommonViewPattern, Pattern);
@@ -39,6 +39,6 @@ public:
     }
 };
 
-} // namespace OHOS::Ace::NG
+} // namespace Keels::Ace::NG
 
 #endif // FOUNDATION_ACE_FRAMEWORKS_CORE_COMPONENTS_NG_PATTERNS_COMMON_VIEW_COMMON_VIEW_PATTERN_H

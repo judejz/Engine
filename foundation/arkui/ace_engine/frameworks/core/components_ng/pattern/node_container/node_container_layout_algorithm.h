@@ -19,7 +19,7 @@
 #include "core/components/common/properties/alignment.h"
 #include "core/components_ng/pattern/stack/stack_layout_algorithm.h"
 
-namespace OHOS::Ace::NG {
+namespace Keels::Ace::NG {
 class ACE_EXPORT NodeContainerLayoutAlgorithm : public StackLayoutAlgorithm {
     DECLARE_ACE_TYPE(NodeContainerLayoutAlgorithm, StackLayoutAlgorithm);
 
@@ -38,6 +38,6 @@ public:
 private:
     ACE_DISALLOW_COPY_AND_MOVE(NodeContainerLayoutAlgorithm);
 };
-} // namespace OHOS::Ace::NG
+} // namespace Keels::Ace::NG
 
 #endif

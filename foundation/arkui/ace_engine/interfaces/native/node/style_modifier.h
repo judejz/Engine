@@ -19,7 +19,7 @@
 #include "native_node.h"
 #include "native_type.h"
 
-namespace OHOS::Ace::NodeModel {
+namespace Keels::Ace::NodeModel {
 
 [[deprecated]] void SetNodeAttribute(ArkUI_NodeHandle node, ArkUI_NodeAttributeType type, const char* value);
 
@@ -29,5 +29,5 @@ const ArkUI_AttributeItem* GetNodeAttribute(ArkUI_NodeHandle node, ArkUI_NodeAtt
 
 int32_t ResetNodeAttribute(ArkUI_NodeHandle node, ArkUI_NodeAttributeType type);
 
-};     // namespace OHOS::Ace::NodeModel
+};     // namespace Keels::Ace::NodeModel
 #endif // FOUNDATION_ACE_FRAMEWORKS_CORE_INTERFACES_NATIVE_NODE_STYLE_MODIFIER_H

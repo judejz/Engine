@@ -17,7 +17,7 @@
 
 #include "core/components/font/rosen_font_collection.h"
 
-namespace OHOS::Ace {
+namespace Keels::Ace {
 
 void RosenFontManager::VaryFontCollectionWithFontWeightScale()
 {
@@ -32,4 +32,4 @@ void RosenFontManager::LoadSystemFont()
     RosenFontCollection::GetInstance().LoadSystemFont();
 }
 
-} // namespace OHOS::Ace
+} // namespace Keels::Ace

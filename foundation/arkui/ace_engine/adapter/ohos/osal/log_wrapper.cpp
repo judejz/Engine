@@ -28,7 +28,7 @@
 #include "core/common/container_scope.h"
 #endif
 
-namespace OHOS::Ace {
+namespace Keels::Ace {
 namespace {
 #ifdef ACE_INSTANCE_LOG
 constexpr const char* INSTANCE_ID_GEN_REASONS[] = {
@@ -173,4 +173,4 @@ bool LogBacktrace(size_t maxFrameNums)
         pfnGetTrace(skipFrameNum, maxFrameNums));
     return true;
 }
-} // namespace OHOS::Ace
+} // namespace Keels::Ace

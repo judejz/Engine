@@ -25,7 +25,7 @@
 #include "securec.h"
 #include "image_source.h"
 
-namespace OHOS {
+namespace Keels {
 namespace Media {
 void ImageSourceFuncTest001(std::unique_ptr<ImageSource>& imageSource)
 {
@@ -176,17 +176,17 @@ void CreateImageSourceByPathname(const uint8_t* data, size_t size)
     std::unique_ptr<ImageSource> imageSource = ImageSource::CreateImageSource(FuzzString(data, size), opts, errCode);
 }
 } // namespace Media
-} // namespace OHOS
+} // namespace Keels
 
 /* Fuzzer entry point */
 extern "C" int LLVMFuzzerTestOneInput(const uint8_t* data, size_t size)
 {
     /* Run your code on data */
-    OHOS::Media::CreateImageSourceByDataFuzz(data, size);
-    OHOS::Media::CreateImageSourceByFDEXFuzz(data, size);
-    OHOS::Media::CreateImageSourceByIstreamFuzz(data, size);
-    OHOS::Media::CreateImageSourceByPathNameFuzz(data, size);
-    OHOS::Media::CreateIncrementalPixelMapFuzz(data, size);
-    OHOS::Media::CreateImageSourceByPathname(data, size);
+    Keels::Media::CreateImageSourceByDataFuzz(data, size);
+    Keels::Media::CreateImageSourceByFDEXFuzz(data, size);
+    Keels::Media::CreateImageSourceByIstreamFuzz(data, size);
+    Keels::Media::CreateImageSourceByPathNameFuzz(data, size);
+    Keels::Media::CreateIncrementalPixelMapFuzz(data, size);
+    Keels::Media::CreateImageSourceByPathname(data, size);
     return 0;
 }

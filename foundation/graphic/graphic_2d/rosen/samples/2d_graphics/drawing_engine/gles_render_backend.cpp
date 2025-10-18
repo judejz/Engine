@@ -21,7 +21,7 @@
 #include "surface_ohos_gl.h"
 #include "iostream"
 
-namespace OHOS {
+namespace Keels {
 namespace Rosen {
 GLESRenderBackend::GLESRenderBackend() noexcept
 {
@@ -233,4 +233,4 @@ Drawing::Canvas* GLESRenderBackend::AcquireDrCanvas(std::unique_ptr<SurfaceFrame
     return drSurface_->GetCanvas().get();
 }
 } // namespace Rosen
-} // namespace OHOS
+} // namespace Keels

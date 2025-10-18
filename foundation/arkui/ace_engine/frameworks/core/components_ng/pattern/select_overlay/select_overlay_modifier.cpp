@@ -25,7 +25,7 @@
 #include "core/components_ng/render/drawing.h"
 #include "core/pipeline_ng/pipeline_context.h"
 
-namespace OHOS::Ace::NG {
+namespace Keels::Ace::NG {
 namespace {
 constexpr Dimension COORDINATE_X = 8.13_vp;
 constexpr Dimension COORDINATE_Y = 8.13_vp;
@@ -307,4 +307,4 @@ void SelectOverlayModifier::DrawbCircles(DrawingContext& drawingContext)
         canvas.Restore();
     }
 }
-} // namespace OHOS::Ace::NG
+} // namespace Keels::Ace::NG

@@ -18,7 +18,7 @@
 #include <mutex>
 #include <vector>
 
-namespace OHOS {
+namespace Keels {
 namespace Rosen {
 class RSJankDetector final {
 public:
@@ -44,6 +44,6 @@ private:
     std::vector<UiDrawFrameMsg> uiDrawFrames_;
 };
 } // namespace Rosen
-} // namespace OHOS
+} // namespace Keels
 
 #endif // RENDER_SERVICE_CLIENT_CORE_JANK_DETECTOR_RS_JANK_DETECTOR_H

@@ -14,7 +14,7 @@
  */
 #include "ui/rs_ext_node_operation.h"
 
-namespace OHOS {
+namespace Keels {
 namespace Rosen {
 RSExtNodeOperation& RSExtNodeOperation::GetInstance()
 {
@@ -38,4 +38,4 @@ void RSExtNodeOperation::ProcessRSExtNode(
     (void)surfaceNode;
 }
 } // namespace Rosen
-} // namespace OHOS
+} // namespace Keels

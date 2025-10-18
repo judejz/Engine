@@ -21,7 +21,7 @@
 #include "core/components_ng/pattern/slider/slider_event_hub.h"
 #include "core/components_ng/pattern/slider/slider_model.h"
 
-namespace OHOS::Ace::NG {
+namespace Keels::Ace::NG {
 class SliderConfiguration : public CommonConfiguration {
 public:
     SliderConfiguration(double value, double min, double max, double step, bool enabled)
@@ -135,7 +135,7 @@ public:
     static float GetSliderValue(FrameNode* frameNode);
     static float GetMinLabel(FrameNode* frameNode);
     static float GetMaxLabel(FrameNode* frameNode);
-    static OHOS::Ace::Axis GetDirection(FrameNode* frameNode);
+    static Keels::Ace::Axis GetDirection(FrameNode* frameNode);
     static float GetStep(FrameNode* frameNode);
     static bool GetReverse(FrameNode* frameNode);
     static SliderModel::SliderMode GetSliderMode(FrameNode* frameNode);
@@ -151,5 +151,5 @@ private:
     void SetSliderValue(float value);
 };
 
-} // namespace OHOS::Ace::NG
+} // namespace Keels::Ace::NG
 #endif // FOUNDATION_ACE_FRAMEWORKS_CORE_COMPONENTS_NG_PATTERNS_SLIDER_SLIDER_MODEL_NG_H

@@ -29,7 +29,7 @@
 #undef LOG_TAG
 #define LOG_TAG "JpegExifMetadataAccessor"
 
-namespace OHOS {
+namespace Keels {
 namespace Media {
 namespace {
 using uint_8 = byte;
@@ -76,7 +76,7 @@ uint32_t JpegExifMetadataAccessor::Read()
         return ERR_EXIF_DECODE_FAILED;
     }
 
-    exifMetadata_ = std::make_shared<OHOS::Media::ExifMetadata>(exifData);
+    exifMetadata_ = std::make_shared<Keels::Media::ExifMetadata>(exifData);
 
     return SUCCESS;
 }
@@ -418,4 +418,4 @@ uint32_t JpegExifMetadataAccessor::UpdateData(uint8_t* dataBlob, uint32_t size)
     return SUCCESS;
 }
 } // namespace Media
-} // namespace OHOS
+} // namespace Keels

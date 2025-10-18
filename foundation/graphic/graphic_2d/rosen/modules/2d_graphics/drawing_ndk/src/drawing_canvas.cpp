@@ -25,7 +25,7 @@
 #include "recording/recording_canvas.h"
 #include "utils/log.h"
 
-using namespace OHOS;
+using namespace Keels;
 using namespace Rosen;
 using namespace Drawing;
 
@@ -49,9 +49,9 @@ static const Pen& CastToPen(const OH_Drawing_Pen& cPen)
     return reinterpret_cast<const Pen&>(cPen);
 }
 
-static const OHOS::Rosen::Drawing::Region& CastToRegion(const OH_Drawing_Region& cRegion)
+static const Keels::Rosen::Drawing::Region& CastToRegion(const OH_Drawing_Region& cRegion)
 {
-    return reinterpret_cast<const OHOS::Rosen::Drawing::Region&>(cRegion);
+    return reinterpret_cast<const Keels::Rosen::Drawing::Region&>(cRegion);
 }
 
 static const Bitmap& CastToBitmap(const OH_Drawing_Bitmap& cBitmap)

@@ -25,7 +25,7 @@
 #include "core/components_ng/base/group_node.h"
 #include "core/components_ng/pattern/folder_stack/hover_stack_pattern.h"
 #include "core/components_ng/pattern/linear_layout/linear_layout_pattern.h"
-namespace OHOS::Ace::NG {
+namespace Keels::Ace::NG {
 class ACE_EXPORT HoverStackNode : public GroupNode {
     DECLARE_ACE_TYPE(HoverStackNode, GroupNode)
 public:
@@ -36,5 +36,5 @@ public:
     static RefPtr<HoverStackNode> GetOrCreateHoverStackNode(
         const std::string& tag, int32_t nodeId, const std::function<RefPtr<Pattern>(void)>& patternCreator);
 };
-} // namespace OHOS::Ace::NG
+} // namespace Keels::Ace::NG
 #endif

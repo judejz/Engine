@@ -18,7 +18,7 @@
 
 #include <chrono>
 
-namespace OHOS {
+namespace Keels {
 namespace MMI {
 
 enum class SourceType : int32_t { NONE = 0, MOUSE = 1, TOUCH = 2, TOUCH_PAD = 3, KEYBOARD = 4 };
@@ -38,5 +38,5 @@ enum class SourceTool : int32_t {
 using TimeStamp = std::chrono::high_resolution_clock::time_point;
 
 } // namespace MMI
-} // namespace OHOS
+} // namespace Keels
 #endif // FOUNDATION_ACE_ADAPTER_PREVIEW_EXTERNAL_MULTIMODALINPUT_COMMON_TYPE_H

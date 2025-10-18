@@ -21,7 +21,7 @@
 using namespace testing;
 using namespace testing::ext;
 
-namespace OHOS {
+namespace Keels {
 namespace Rosen {
 class RSRenderServiceConnectHubTest : public testing::Test {
 public:
@@ -77,4 +77,4 @@ HWTEST_F(RSRenderServiceConnectHubTest, ConnectDiedTest, TestSize.Level1)
     RSRenderServiceConnectHub::GetInstance()->ConnectDied();
 }
 } // namespace Rosen
-} // namespace OHOS
+} // namespace Keels

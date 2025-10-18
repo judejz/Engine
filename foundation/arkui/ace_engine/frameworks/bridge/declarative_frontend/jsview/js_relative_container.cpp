@@ -22,7 +22,7 @@
 #include "frameworks/bridge/declarative_frontend/jsview/js_view_common_def.h"
 #include "frameworks/bridge/declarative_frontend/view_stack_processor.h"
 
-namespace OHOS::Ace {
+namespace Keels::Ace {
 
 std::unique_ptr<RelativeContainerModel> RelativeContainerModel::instance_ = nullptr;
 std::mutex RelativeContainerModel::mutex_;
@@ -47,9 +47,9 @@ RelativeContainerModel* RelativeContainerModel::GetInstance()
     return instance_.get();
 }
 
-} // namespace OHOS::Ace
+} // namespace Keels::Ace
 
-namespace OHOS::Ace::Framework {
+namespace Keels::Ace::Framework {
 
 void JSRelativeContainer::JSBind(BindingTarget globalObj)
 {
@@ -197,4 +197,4 @@ void JSRelativeContainer::JsGuideline(const JSCallbackInfo& info)
     }
     RelativeContainerModel::GetInstance()->SetGuideline(guidelineInfos);
 }
-} // namespace OHOS::Ace::Framework
+} // namespace Keels::Ace::Framework

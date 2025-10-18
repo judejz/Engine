@@ -19,7 +19,7 @@
 #include "core/components_ng/pattern/shape/polygon_model.h"
 #include "frameworks/base/memory/referenced.h"
 
-namespace OHOS::Ace::Framework {
+namespace Keels::Ace::Framework {
 
 void JSPolyline::Create(const JSCallbackInfo& info)
 {
@@ -83,4 +83,4 @@ void JSPolyline::JSPoints(const JSCallbackInfo& info)
     PolygonModel::GetInstance()->SetPoints(points);
 }
 
-} // namespace OHOS::Ace::Framework
+} // namespace Keels::Ace::Framework

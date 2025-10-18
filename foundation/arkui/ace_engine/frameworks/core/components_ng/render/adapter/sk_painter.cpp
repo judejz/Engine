@@ -24,7 +24,7 @@
 #include "core/components/common/layout/constants.h"
 #include "core/components_ng/pattern/shape/path_paint_property.h"
 
-namespace OHOS::Ace::NG {
+namespace Keels::Ace::NG {
 void SkPainter::DrawPath(RSCanvas& canvas, const std::string& commands, const ShapePaintProperty& shapePaintProperty)
 {
 #ifndef USE_ROSEN_DRAWING
@@ -280,4 +280,4 @@ SizeF SkPainter::GetPathSize(const std::string& commands)
     auto skRect = skPath.getBounds();
     return SizeF(skRect.right(), skRect.bottom());
 }
-} // namespace OHOS::Ace::NG
+} // namespace Keels::Ace::NG

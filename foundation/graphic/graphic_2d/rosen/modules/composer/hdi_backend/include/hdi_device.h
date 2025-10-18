@@ -22,7 +22,7 @@
 #include <sync_fence.h>
 #include "hdi_display_type.h"
 
-namespace OHOS {
+namespace Keels {
 namespace Rosen {
 class HdiDevice {
 public:
@@ -112,5 +112,5 @@ private:
     HdiDevice& operator=(HdiDevice&& rhs) = delete;
 };
 } // namespace Rosen
-} // namespace OHOS
+} // namespace Keels
 #endif // HDI_BACKEND_HDI_DEVICE_H

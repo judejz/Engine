@@ -18,7 +18,7 @@
 
 #include "frameworks/core/components_ng/svg/parse/svg_fe.h"
 
-namespace OHOS::Ace::NG {
+namespace Keels::Ace::NG {
 
 class SvgFeGaussianBlur : public SvgFe {
     DECLARE_ACE_TYPE(SvgFeGaussianBlur, SvgFe);
@@ -37,6 +37,6 @@ private:
     SvgFeGaussianBlurAttribute gaussianBlurAttr_;
 };
 
-} // namespace OHOS::Ace::NG
+} // namespace Keels::Ace::NG
 
 #endif // FOUNDATION_ACE_FRAMEWORKS_CORE_COMPONENTS_NG_SVG_PARSE_SVG_FE_GAUSSIAN_BLUR_H

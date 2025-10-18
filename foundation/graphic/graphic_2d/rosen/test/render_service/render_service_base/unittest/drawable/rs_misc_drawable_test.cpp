@@ -22,7 +22,7 @@
 using namespace testing;
 using namespace testing::ext;
 
-namespace OHOS::Rosen {
+namespace Keels::Rosen {
 class RSChildrenDrawableTest : public testing::Test {
 public:
     static void SetUpTestCase();
@@ -209,4 +209,4 @@ HWTEST_F(RSChildrenDrawableTest, RSEnvFGColorStrategyDrawable, TestSize.Level1)
     drawable->OnSync();
     ASSERT_FALSE(drawable->needSync_);
 }
-} // namespace OHOS::Rosen
+} // namespace Keels::Rosen

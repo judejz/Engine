@@ -19,7 +19,7 @@
 #include "base/geometry/ng/size_t.h"
 #include "core/components_ng/base/ui_node.h"
 
-namespace OHOS::Ace {
+namespace Keels::Ace {
 class ACE_EXPORT NodeContainerModel {
 public:
     static NodeContainerModel* GetInstance();
@@ -39,6 +39,6 @@ private:
     static std::unique_ptr<NodeContainerModel> instance_;
     static std::mutex mutex_;
 };
-} // namespace OHOS::Ace
+} // namespace Keels::Ace
 
 #endif // FOUNDATION_ACE_FRAMEWORKS_CORE_COMPONENTS_NG_PATTERNS_NODE_CONTAINER_NODE_CONTAINER_MODEL_H

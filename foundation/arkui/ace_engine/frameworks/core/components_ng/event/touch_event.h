@@ -21,7 +21,7 @@
 #include "base/memory/referenced.h"
 #include "core/components_ng/event/gesture_event_actuator.h"
 
-namespace OHOS::Ace::NG {
+namespace Keels::Ace::NG {
 
 struct TouchTestResultInfo {
     int32_t nodeId = 0;
@@ -168,6 +168,6 @@ private:
     std::map<int32_t, TimeStamp> firstInputTimeWithId_;
 };
 
-} // namespace OHOS::Ace::NG
+} // namespace Keels::Ace::NG
 
 #endif // FOUNDATION_ACE_FRAMEWORKS_CORE_COMPONENTS_NG_EVENT_TOUCH_EVENT_H

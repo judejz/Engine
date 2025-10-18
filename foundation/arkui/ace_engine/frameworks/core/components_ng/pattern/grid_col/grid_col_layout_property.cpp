@@ -20,9 +20,9 @@
 #include "core/components_ng/base/inspector_filter.h"
 #include "core/components_v2/grid_layout/grid_container_utils.h"
 
-namespace OHOS::Ace::NG {
+namespace Keels::Ace::NG {
 
-using OHOS::Ace::V2::GridContainerUtils;
+using Keels::Ace::V2::GridContainerUtils;
 
 void GridColLayoutProperty::ToJsonValue(std::unique_ptr<JsonValue>& json, const InspectorFilter& filter) const
 {
@@ -68,4 +68,4 @@ int32_t GridColLayoutProperty::GetPropValue(const V2::GridContainerSize& prop, V
     }
 }
 
-} // namespace OHOS::Ace::NG
+} // namespace Keels::Ace::NG

@@ -24,7 +24,7 @@
 #include "core/components_ng/base/frame_node.h"
 #include "core/pipeline/base/render_node.h"
 
-namespace OHOS::Ace {
+namespace Keels::Ace {
 class ACE_EXPORT WindowExtensionConnectionAdapter : public AceType {
     DECLARE_ACE_TYPE(WindowExtensionConnectionAdapter, AceType);
 
@@ -37,6 +37,6 @@ public:
     virtual void UpdateRect(const Rect& rect) = 0;
     virtual void RemoveExtension() = 0;
 };
-} // namespace OHOS::Ace
+} // namespace Keels::Ace
 
 #endif // FOUNDATION_ACE_FRAMEWORKS_CORE_COMMON_WINDOW_WINDOW_EXTENSION_CONNECTION_ADAPTER_H

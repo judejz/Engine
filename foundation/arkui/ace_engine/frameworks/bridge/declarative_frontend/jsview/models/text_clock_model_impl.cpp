@@ -17,7 +17,7 @@
 
 #include "bridge/declarative_frontend/view_stack_processor.h"
 
-namespace OHOS::Ace::Framework {
+namespace Keels::Ace::Framework {
 RefPtr<TextClockController> TextClockModelImpl::Create()
 {
     auto clockComponent = AceType::MakeRefPtr<TextClockComponent>(std::string(""));
@@ -115,4 +115,4 @@ RefPtr<TextClockComponent> TextClockModelImpl::GetComponent()
     auto component = AceType::DynamicCast<TextClockComponent>(stack->GetMainComponent());
     return component;
 }
-} // namespace OHOS::Ace::Framework
+} // namespace Keels::Ace::Framework

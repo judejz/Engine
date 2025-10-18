@@ -22,7 +22,7 @@
 #include "common/rs_rect.h"
 #include "surface_type.h"
 
-namespace OHOS {
+namespace Keels {
 namespace Rosen {
 
 struct ActiveDirtyRegionInfo {
@@ -77,6 +77,6 @@ private:
     mutable std::mutex globalMtx_;
 };
 } // namespace Rosen
-} // namespace OHOS
+} // namespace Keels
 
 #endif // RS_GPU_DIRTY_REGION_COLLECTION_H

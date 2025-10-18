@@ -15,7 +15,7 @@
 
 #include "texgine_mask_filter.h"
 
-namespace OHOS {
+namespace Keels {
 namespace Rosen {
 namespace TextEngine {
 std::shared_ptr<RSMaskFilter> TexgineMaskFilter::GetMaskFilter() const
@@ -38,4 +38,4 @@ std::shared_ptr<TexgineMaskFilter> TexgineMaskFilter::MakeBlur(TexgineBlurStyle 
 }
 } // namespace TextEngine
 } // namespace Rosen
-} // namespace OHOS
+} // namespace Keels

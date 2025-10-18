@@ -42,7 +42,7 @@
 using namespace testing;
 using namespace testing::ext;
 
-namespace OHOS::Ace::NG {
+namespace Keels::Ace::NG {
 namespace {
 constexpr int32_t NODE_ID_OF_PLUGIN_NODE = 123456;
 constexpr int32_t NODE_ID_OF_PARENT_NODE = 654321;
@@ -125,4 +125,4 @@ HWTEST_F(PluginNodeTestNg, GetOrCreatePluginNode, TestSize.Level1)
     auto pattrn = PluginNode->GetPattern();
     ASSERT_EQ(AceType::TypeName(pattrn), "Pattern");
 }
-} // namespace OHOS::Ace::NG
+} // namespace Keels::Ace::NG

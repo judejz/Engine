@@ -69,7 +69,7 @@
 #include "core/pipeline/base/element_register.h"
 #include "core/pipeline_ng/ui_task_scheduler.h"
 
-namespace OHOS::Ace::NG {
+namespace Keels::Ace::NG {
 namespace {
 constexpr int32_t TEXT_MAX_LINES_TWO = 2;
 RefPtr<FrameNode> CreateBarItemTextNode(const std::string& text)
@@ -2075,4 +2075,4 @@ void NavigationModelNG::SetNavigationStack(FrameNode* frameNode)
     }
 }
 
-} // namespace OHOS::Ace::NG
+} // namespace Keels::Ace::NG

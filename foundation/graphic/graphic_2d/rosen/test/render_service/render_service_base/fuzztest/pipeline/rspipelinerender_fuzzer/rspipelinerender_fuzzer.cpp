@@ -22,7 +22,7 @@
 #include "pipeline/rs_paint_filter_canvas.h"
 #include "pipeline/rs_recording_canvas.h"
 
-namespace OHOS {
+namespace Keels {
 namespace Rosen {
 namespace {
 const uint8_t* g_data = nullptr;
@@ -74,13 +74,13 @@ bool RSRecordingCanvasFuzzTest(const uint8_t* data, size_t size)
 }
 
 } // namespace Rosen
-} // namespace OHOS
+} // namespace Keels
 
 /* Fuzzer entry point */
 extern "C" int LLVMFuzzerTestOneInput(const uint8_t* data, size_t size)
 {
     /* Run your code on data */
-    OHOS::Rosen::RSPaintFilterCanvasFuzzTest(data, size);
-    OHOS::Rosen::RSRecordingCanvasFuzzTest(data, size);
+    Keels::Rosen::RSPaintFilterCanvasFuzzTest(data, size);
+    Keels::Rosen::RSRecordingCanvasFuzzTest(data, size);
     return 0;
 }

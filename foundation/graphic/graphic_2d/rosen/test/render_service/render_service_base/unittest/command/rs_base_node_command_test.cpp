@@ -19,7 +19,7 @@
 using namespace testing;
 using namespace testing::ext;
 
-namespace OHOS::Rosen {
+namespace Keels::Rosen {
 class RSBaseNodeCommandText : public testing::Test {
 public:
     static void SetUpTestCase();
@@ -333,4 +333,4 @@ HWTEST_F(RSBaseNodeCommandText, ClearChildren001, TestSize.Level1)
     BaseNodeCommandHelper::ClearChildren(context, nodeId);
     EXPECT_TRUE(!nodeId);
 }
-} // namespace OHOS::Rosen
+} // namespace Keels::Rosen

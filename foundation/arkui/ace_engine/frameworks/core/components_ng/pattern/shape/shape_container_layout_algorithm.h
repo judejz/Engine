@@ -18,7 +18,7 @@
 #include "core/components_ng/layout/box_layout_algorithm.h"
 #include "core/components_ng/layout/layout_wrapper.h"
 
-namespace OHOS::Ace::NG {
+namespace Keels::Ace::NG {
 class ACE_EXPORT ShapeContainerLayoutAlgorithm : public BoxLayoutAlgorithm {
     DECLARE_ACE_TYPE(ShapeContainerLayoutAlgorithm, BoxLayoutAlgorithm);
 
@@ -33,5 +33,5 @@ private:
     SizeF GetChildrenSize(LayoutWrapper* layoutWrapper, SizeF maxSize);
     ACE_DISALLOW_COPY_AND_MOVE(ShapeContainerLayoutAlgorithm);
 };
-} // namespace OHOS::Ace::NG
+} // namespace Keels::Ace::NG
 #endif // FOUNDATION_ACE_FRAMEWORKS_CORE_COMPONENTS_NG_PATTERN_SHAPE_CONTAINER_LAYOUT_ALGORITHM_H

@@ -30,7 +30,7 @@
 #include "shadow_test.h"
 #include "pen_test.h"
 
-using namespace OHOS;
+using namespace Keels;
 using namespace Rosen;
 using namespace Drawing;
 using namespace std;

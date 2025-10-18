@@ -18,7 +18,7 @@
 #include "base_obj.h"
 #include "refbase.h"
 
-namespace OHOS {
+namespace Keels {
 namespace AAFwk {
 class String final : public Object, public IString {
 public:
@@ -47,5 +47,5 @@ private:
     std::string string_;
 };
 } // namespace AAFwk
-} // namespace OHOS
+} // namespace Keels
 #endif // OHOS_ABILITY_BASE_STRING_WRAPPER_H

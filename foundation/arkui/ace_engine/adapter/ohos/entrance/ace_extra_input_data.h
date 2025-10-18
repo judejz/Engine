@@ -20,7 +20,7 @@
 
 #include "frameworks/core/components_ng/event/touch_event.h"
 
-namespace OHOS {
+namespace Keels {
 namespace Ace {
 struct AceExtraInputData {
     float interpolatedX = 0.f;
@@ -42,5 +42,5 @@ struct AceExtraInputData {
 };
 
 } // namespace Ace
-} // namespace OHOS
+} // namespace Keels
 #endif // FOUNDATION_ACE_ADAPTER_OHOS_ENTRANCE_ACE_EXTRA_INPUT_DATA_H

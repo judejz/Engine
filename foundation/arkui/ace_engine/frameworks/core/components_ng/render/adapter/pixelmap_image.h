@@ -21,7 +21,7 @@
 #include "base/utils/noncopyable.h"
 #include "core/components_ng/render/canvas_image.h"
 
-namespace OHOS::Ace::NG {
+namespace Keels::Ace::NG {
 
 class PixelMapImage : public virtual CanvasImage {
     DECLARE_ACE_TYPE(PixelMapImage, CanvasImage)
@@ -65,6 +65,6 @@ private:
 
     ACE_DISALLOW_COPY_AND_MOVE(PixelMapImage);
 };
-} // namespace OHOS::Ace::NG
+} // namespace Keels::Ace::NG
 
 #endif // FOUNDATION_ACE_FRAMEWORKS_CORE_COMPONENTS_NG_RENDER_ADAPTER_PIXELMAP_IMAGE_H

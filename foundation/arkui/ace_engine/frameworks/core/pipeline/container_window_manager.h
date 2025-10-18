@@ -22,7 +22,7 @@
 #include "base/system_bar/system_bar_style.h"
 #include "core/components/common/layout/constants.h"
 
-namespace OHOS::Ace {
+namespace Keels::Ace {
 
 using WindowCallback = std::function<void(void)>;
 using WindowModeCallback = std::function<WindowMode(void)>;
@@ -255,6 +255,6 @@ private:
     SetSystemBarStyleCallback setSystemBarStyleCallback_;
 };
 
-} // namespace OHOS::Ace
+} // namespace Keels::Ace
 
 #endif // FOUNDATION_ACE_FRAMEWORKS_CORE_PIPELINE_CONTAINER_WINDOW_MANAGER_H

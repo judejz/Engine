@@ -26,7 +26,7 @@ pub const PROT_WRITE: i32 = 2;
 /// Memory protection corresponding to PROT_EXEC in C code.
 pub const PROT_EXEC: i32 = 4;
 
-#[cxx::bridge(namespace = "OHOS")]
+#[cxx::bridge(namespace = "Keels")]
 /// Module Ashmem::ffi. Includes interfaces which will call c++ counterparts via
 /// FFI.
 pub mod ffi {

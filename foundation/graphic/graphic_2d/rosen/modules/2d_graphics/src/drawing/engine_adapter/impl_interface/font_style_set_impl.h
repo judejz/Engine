@@ -23,7 +23,7 @@
 #include "text/typeface.h"
 #include "utils/scalar.h"
 
-namespace OHOS {
+namespace Keels {
 namespace Rosen {
 namespace Drawing {
 class FontStyleSetImpl : public BaseImpl {
@@ -43,5 +43,5 @@ protected:
 };
 } // namespace Drawing
 } // namespace Rosen
-} // namespace OHOS
+} // namespace Keels
 #endif

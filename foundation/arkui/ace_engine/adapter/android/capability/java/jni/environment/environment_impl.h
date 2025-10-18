@@ -18,7 +18,7 @@
 
 #include "core/common/environment/environment.h"
 
-namespace OHOS::Ace::Platform {
+namespace Keels::Ace::Platform {
 
 class EnvironmentImpl : public Environment {
 public:
@@ -28,6 +28,6 @@ public:
     std::string GetAccessibilityEnabled() override;
 };
 
-} // namespace OHOS::Ace::Platform
+} // namespace Keels::Ace::Platform
 
 #endif // FOUNDATION_ACE_ADAPTER_ANDROID_CAPABILITY_JAVA_JNI_ENVIRONMENT_ENVIRONMENT_IMPL_H

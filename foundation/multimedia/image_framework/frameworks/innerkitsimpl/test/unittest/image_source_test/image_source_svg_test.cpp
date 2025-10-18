@@ -19,10 +19,10 @@
 #include "media_errors.h"
 
 using namespace testing::ext;
-using namespace OHOS::Media;
-using namespace OHOS::ImageSourceUtil;
+using namespace Keels::Media;
+using namespace Keels::ImageSourceUtil;
 
-namespace OHOS {
+namespace Keels {
 namespace Multimedia {
 namespace {
 static const std::string SVG_FORMAT_TYPE = "image/svg+xml";
@@ -360,4 +360,4 @@ HWTEST_F(ImageSourceSvgTest, SvgGetEncodedFormat002, TestSize.Level3)
     GTEST_LOG_(INFO) << "ImageSourceSvgTest: SvgGetEncodedFormat002 end";
 }
 } // namespace Multimedia
-} // namespace OHOS
+} // namespace Keels

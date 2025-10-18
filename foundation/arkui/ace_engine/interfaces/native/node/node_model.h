@@ -108,7 +108,7 @@ struct ArkUI_AlignmentRuleOption {
 
 struct ArkUIFullNodeAPI;
 
-namespace OHOS::Ace::NodeModel {
+namespace Keels::Ace::NodeModel {
 
 inline bool UsePXUnit(ArkUI_NodeHandle nodePtr)
 {
@@ -154,5 +154,5 @@ int32_t SetLengthMetricUnit(ArkUI_NodeHandle nodePtr, ArkUI_LengthMetricUnit uni
 int32_t AddNodeEventReceiver(ArkUI_NodeHandle node, void (*eventReceiver)(ArkUI_NodeEvent* event));
 int32_t RemoveNodeEventReceiver(ArkUI_NodeHandle node, void (*eventReceiver)(ArkUI_NodeEvent* event));
 void* GetParseJsMedia();
-};     // namespace OHOS::Ace::NodeModel
+};     // namespace Keels::Ace::NodeModel
 #endif // FOUNDATION_ACE_FRAMEWORKS_CORE_INTERFACES_NATIVE_NODE_NODE_MODEL_H

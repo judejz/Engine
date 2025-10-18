@@ -20,7 +20,7 @@
 
 #include "base/thread/task_executor.h"
 
-namespace OHOS::Ace {
+namespace Keels::Ace {
 class ThreadWatcher;
 
 struct Watchers {
@@ -44,6 +44,6 @@ private:
     ACE_DISALLOW_COPY_AND_MOVE(WatchDog);
 };
 
-} // namespace OHOS::Ace
+} // namespace Keels::Ace
 
 #endif // FOUNDATION_ACE_FRAMEWORKS_CORE_COMMON_WATCH_DOG_H

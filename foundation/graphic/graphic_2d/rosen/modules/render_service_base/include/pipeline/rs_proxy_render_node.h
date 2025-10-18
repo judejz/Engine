@@ -19,7 +19,7 @@
 #include "modifier/rs_modifier_type.h"
 #include "pipeline/rs_render_node.h"
 
-namespace OHOS {
+namespace Keels {
 namespace Rosen {
 class RSSurfaceRenderNode;
 class RSB_EXPORT RSProxyRenderNode : public RSRenderNode {
@@ -77,6 +77,6 @@ private:
     friend class RSUniRenderVisitor;
 };
 } // namespace Rosen
-} // namespace OHOS
+} // namespace Keels
 
 #endif // RENDER_SERVICE_CLIENT_CORE_PIPELINE_RS_PROXY_RENDER_NODE_H

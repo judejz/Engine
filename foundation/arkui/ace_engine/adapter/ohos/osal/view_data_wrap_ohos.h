@@ -23,7 +23,7 @@
 
 #include "view_data.h"
 
-namespace OHOS::Ace {
+namespace Keels::Ace {
 class PageNodeInfoWrapOhos : public PageNodeInfoWrap {
     DECLARE_ACE_TYPE(PageNodeInfoWrapOhos, PageNodeInfoWrap)
 
@@ -252,5 +252,5 @@ private:
     AbilityBase::ViewData viewData_;
     NG::RectF pageRect_;
 };
-} // namespace OHOS::Ace
+} // namespace Keels::Ace
 #endif // FOUNDATION_ACE_ADAPTER_OHOS_OSAL_VIEW_DATA_WRAP_OHOS_H

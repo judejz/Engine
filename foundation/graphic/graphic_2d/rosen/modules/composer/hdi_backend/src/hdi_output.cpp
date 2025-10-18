@@ -24,7 +24,7 @@
 // DISPLAYENGINE
 #include "syspara/parameters.h"
 
-using namespace OHOS::HDI::Display::Graphic::Common::V1_0;
+using namespace Keels::HDI::Display::Graphic::Common::V1_0;
 
 #define CHECK_DEVICE_NULL(device)                                 \
     do {                                                          \
@@ -34,7 +34,7 @@ using namespace OHOS::HDI::Display::Graphic::Common::V1_0;
         }                                                         \
     } while (0)
 
-namespace OHOS {
+namespace Keels {
 namespace Rosen {
 static constexpr uint32_t NUMBER_OF_HISTORICAL_FRAMES = 2;
 static const std::string GENERIC_METADATA_KEY_ARSR_PRE_NEEDED = "ArsrDoEnhance";
@@ -590,7 +590,7 @@ void HdiOutput::ReleaseSurfaceBuffer(sptr<SyncFence>& releaseFence)
         }
         RS_TRACE_NAME("HdiOutput::ReleaseBuffer");
         auto ret = cSurface->ReleaseBuffer(buffer, releaseFence);
-        if (ret == OHOS::SURFACE_ERROR_OK) {
+        if (ret == Keels::SURFACE_ERROR_OK) {
             // reset prevBuffer if we release it successfully,
             // to avoid releasing the same buffer next frame in some situations.
             buffer = nullptr;
@@ -857,4 +857,4 @@ void HdiOutput::ClearBufferCache()
     bufferCache_.clear();
 }
 } // namespace Rosen
-} // namespace OHOS
+} // namespace Keels

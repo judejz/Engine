@@ -16,7 +16,7 @@
 #include "core/components_ng/pattern/rich_editor/rich_editor_styled_string_controller.h"
 
 #include "core/components_ng/pattern/rich_editor/rich_editor_pattern.h"
-namespace OHOS::Ace::NG {
+namespace Keels::Ace::NG {
 void RichEditorStyledStringController::SetStyledString(const RefPtr<SpanStringBase>& value)
 {
     auto richEditorPattern = pattern_.Upgrade();
@@ -74,4 +74,4 @@ void RichEditorStyledStringController::SetOnDidChange(std::function<void(const S
     CHECK_NULL_VOID(eventHub);
     eventHub->SetOnStyledStringDidChange(std::move(func));
 }
-} // namespace OHOS::Ace::NG
+} // namespace Keels::Ace::NG

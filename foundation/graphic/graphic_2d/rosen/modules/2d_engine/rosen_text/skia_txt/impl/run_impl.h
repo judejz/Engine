@@ -20,7 +20,7 @@
 #include "txt/paint_record.h"
 #include "txt/run.h"
 
-namespace OHOS {
+namespace Keels {
 namespace Rosen {
 namespace SPText {
 class RunImpl : public Run {
@@ -42,6 +42,6 @@ private:
 };
 } // namespace SPText
 } // namespace Rosen
-} // namespace OHOS
+} // namespace Keels
 
 #endif // ROSEN_MODULES_SPTEXT_RUN_IMPL_H

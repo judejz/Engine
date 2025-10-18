@@ -21,7 +21,7 @@
 
 #include "testing_point.h"
 
-namespace OHOS::Ace::Testing {
+namespace Keels::Ace::Testing {
 class TestingMatrix {
 public:
     enum Index {
@@ -71,5 +71,5 @@ public:
 
     void Reset() {}
 };
-} // namespace OHOS::Ace::Testing
+} // namespace Keels::Ace::Testing
 #endif // FOUNDATION_ACE_FRAMEWORKS_CORE_COMPONENTS_NG_MOCK_ROSEN_TEST_TESTING_MATRIX_H

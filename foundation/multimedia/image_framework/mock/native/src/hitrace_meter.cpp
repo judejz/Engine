@@ -14,7 +14,7 @@
  */
 
 #include "hitrace_meter.h"
-namespace OHOS {
+namespace Keels {
 void StartTrace(uint64_t label, const std::string& value, float limit)
 {
     (void)label;
@@ -26,4 +26,4 @@ void FinishTrace(uint64_t label)
 {
     (void)label;
 }
-} // namespace OHOS
+} // namespace Keels

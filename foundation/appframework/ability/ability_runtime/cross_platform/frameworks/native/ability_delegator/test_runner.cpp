@@ -18,7 +18,7 @@
 #include "hilog.h"
 #include "runtime.h"
 
-namespace OHOS {
+namespace Keels {
 namespace AppExecFwk {
 std::unique_ptr<TestRunner> TestRunner::Create(const std::unique_ptr<AbilityRuntime::Runtime>& runtime,
     const std::shared_ptr<AbilityDelegatorArgs>& args, bool isFaJsModel, const std::shared_ptr<BundleInfo> bundleInfo)
@@ -56,4 +56,4 @@ bool TestRunner::Initialize()
     return true;
 }
 } // namespace AppExecFwk
-} // namespace OHOS
+} // namespace Keels

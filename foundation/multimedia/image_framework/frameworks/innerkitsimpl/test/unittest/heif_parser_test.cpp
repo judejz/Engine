@@ -21,7 +21,7 @@
 #include "heif_utils.h"
 
 using namespace testing::ext;
-namespace OHOS {
+namespace Keels {
 namespace ImagePlugin {
 class HeifParserTest : public testing::Test {
 public:
@@ -506,4 +506,4 @@ HWTEST_F(HeifParserTest, SetPrimaryImageTest001, TestSize.Level3)
     GTEST_LOG_(INFO) << "HeifParserTest: SetPrimaryImageTest001 end";
 }
 } // namespace ImagePlugin
-} // namespace OHOS
+} // namespace Keels

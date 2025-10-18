@@ -23,7 +23,7 @@
 #include <hilog/log.h>
 #endif
 
-namespace OHOS {
+namespace Keels {
 namespace Rosen {
 
 #ifndef LOGD
@@ -47,5 +47,5 @@ namespace Rosen {
 #endif
 #endif
 } // namespace Rosen
-} // namespace OHOS
+} // namespace Keels
 #endif

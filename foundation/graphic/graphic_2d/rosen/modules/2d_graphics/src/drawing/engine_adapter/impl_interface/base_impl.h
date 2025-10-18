@@ -21,7 +21,7 @@
 #include "adapter_type.h"
 #include "utils/drawing_macros.h"
 
-namespace OHOS {
+namespace Keels {
 namespace Rosen {
 namespace Drawing {
 class BaseImpl {
@@ -45,5 +45,5 @@ public:
 };
 } // namespace Drawing
 } // namespace Rosen
-} // namespace OHOS
+} // namespace Keels
 #endif

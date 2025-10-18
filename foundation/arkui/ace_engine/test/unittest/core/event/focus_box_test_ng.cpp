@@ -26,7 +26,7 @@
 #include "core/components_ng/pattern/pattern.h"
 #include "core/pipeline_ng/pipeline_context.h"
 
-namespace OHOS::Ace::NG {
+namespace Keels::Ace::NG {
 namespace {
 const std::string RESULT_SUCCESS_ONE = "sucess1";
 const std::string RESULT_SUCCESS_TWO = "sucess2";
@@ -39,12 +39,12 @@ public:
     void SetUp() override;
     void TearDown() override;
 };
-} // namespace OHOS::Ace::NG
+} // namespace Keels::Ace::NG
 
 using namespace testing;
 using namespace testing::ext;
 
-namespace OHOS::Ace::NG {
+namespace Keels::Ace::NG {
 void FocusBoxTestNg::SetUpTestSuite()
 {
     MockPipelineContext::SetUp();
@@ -211,4 +211,4 @@ HWTEST_F(FocusBoxTestNg, FocusBoxTest010, TestSize.Level1)
     focusBox->ToJsonValue(*focusBox);
     EXPECT_EQ(RESULT_SUCCESS_ONE, "sucess1");
 }
-} // namespace OHOS::Ace::NG
+} // namespace Keels::Ace::NG

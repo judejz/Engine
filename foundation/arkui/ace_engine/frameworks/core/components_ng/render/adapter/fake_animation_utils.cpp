@@ -15,7 +15,7 @@
 
 #include "core/components_ng/render/animation_utils.h"
 
-namespace OHOS::Ace {
+namespace Keels::Ace {
 #ifndef ENABLE_ROSEN_BACKEND
 void AnimationUtils::OpenImplicitAnimation(
     const AnimationOption& option, const RefPtr<Curve>& curve, const std::function<void()>& wrapFinishCallback)
@@ -44,4 +44,4 @@ std::shared_ptr<AnimationUtils::Animation> AnimationUtils::StartAnimation(
 
 void AnimationUtils::StopAnimation(const std::shared_ptr<AnimationUtils::Animation>& animation) {}
 #endif
-} // namespace OHOS::Ace
+} // namespace Keels::Ace

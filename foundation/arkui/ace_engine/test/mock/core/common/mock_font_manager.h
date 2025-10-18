@@ -20,7 +20,7 @@
 
 #include "core/common/font_manager.h"
 
-namespace OHOS::Ace {
+namespace Keels::Ace {
 class MockFontManager : public FontManager {
     DECLARE_ACE_TYPE(MockFontManager, FontManager);
 
@@ -29,5 +29,5 @@ public:
     MOCK_METHOD0(VaryFontCollectionWithFontWeightScaleNG, void());
     MOCK_METHOD0(LoadSystemFont, void());
 };
-} // namespace OHOS::Ace
+} // namespace Keels::Ace
 #endif // FOUNDATION_ACE_TEST_MOCK_CORE_COMMON_MOCK_FONT_MANAGER_H

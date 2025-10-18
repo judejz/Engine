@@ -15,7 +15,7 @@
 
 #include "core/components_ng/pattern/remote_window/remote_window_layout_algorithm.h"
 
-namespace OHOS::Ace::NG {
+namespace Keels::Ace::NG {
 
 std::optional<SizeF> RemoteWindowLayoutAlgorithm::MeasureContent(
     const LayoutConstraintF& contentConstraint, LayoutWrapper* /*layoutWrapper*/)
@@ -35,4 +35,4 @@ std::optional<SizeF> RemoteWindowLayoutAlgorithm::MeasureContent(
     return contentSize.ConvertToSizeT();
 }
 
-} // namespace OHOS::Ace::NG
+} // namespace Keels::Ace::NG

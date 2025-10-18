@@ -22,7 +22,7 @@
 #include "bridge/declarative_frontend/jsview/js_view_common_def.h"
 #include "core/components_ng/base/view_stack_processor.h"
 
-namespace OHOS::Ace::Framework {
+namespace Keels::Ace::Framework {
 namespace {
 panda::Local<panda::JSValueRef> ToJsValueHelper(const EcmaVM* vm, std::shared_ptr<WebJSValue> argument)
 {
@@ -1149,4 +1149,4 @@ void JSWebController::GetUrl(const JSCallbackInfo& args)
     }
 }
 
-} // namespace OHOS::Ace::Framework
+} // namespace Keels::Ace::Framework

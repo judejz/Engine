@@ -24,7 +24,7 @@
 #include "core/components_ng/render/paint_wrapper.h"
 #include "core/components_ng/render/render_context.h"
 
-namespace OHOS::Ace::NG {
+namespace Keels::Ace::NG {
 enum class PointAnimationStage { STATE_SHRINKT_TO_BLACK_POINT, STATE_EXPAND_TO_LONG_POINT };
 
 class ACE_EXPORT DotIndicatorPaintMethod : public NodePaintMethod {
@@ -166,7 +166,7 @@ protected:
         const LinearVector<float>& itemHalfSizes, float startCenterX, float endCenterX, float space, int32_t index);
     std::pair<float, float> BackwardCalculation(
         const LinearVector<float>& itemHalfSizes, float startCenterX, float endCenterX, float space, int32_t index);
-    static RefPtr<OHOS::Ace::SwiperIndicatorTheme> GetSwiperIndicatorTheme()
+    static RefPtr<Keels::Ace::SwiperIndicatorTheme> GetSwiperIndicatorTheme()
     {
         auto pipelineContext = PipelineBase::GetCurrentContext();
         CHECK_NULL_RETURN(pipelineContext, nullptr);
@@ -213,6 +213,6 @@ protected:
     TouchBottomType touchBottomType_ = TouchBottomType::NONE;
     ACE_DISALLOW_COPY_AND_MOVE(DotIndicatorPaintMethod);
 };
-} // namespace OHOS::Ace::NG
+} // namespace Keels::Ace::NG
 
 #endif // FOUNDATION_ACE_FRAMEWORKS_CORE_COMPONENTS_NG_PATTERN_SWIPER_INDICATOR_DOT_INDICATOR_PAINT_METHOD_H

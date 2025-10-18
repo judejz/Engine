@@ -26,7 +26,7 @@
 #include "core/interfaces/native/node/node_refresh_modifier.h"
 #include "core/pipeline/base/element_register.h"
 
-namespace OHOS::Ace::NG {
+namespace Keels::Ace::NG {
 namespace {
 const float ERROR_FLOAT_CODE = -1.0f;
 
@@ -48,7 +48,7 @@ void SetRefreshOffset(ArkUINodeHandle node, ArkUI_Float32 value, ArkUI_Int32 uni
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_VOID(frameNode);
-    RefreshModelNG::SetRefreshOffset(frameNode, Dimension(value, static_cast<OHOS::Ace::DimensionUnit>(unit)));
+    RefreshModelNG::SetRefreshOffset(frameNode, Dimension(value, static_cast<Keels::Ace::DimensionUnit>(unit)));
 }
 
 void ResetRefreshOffset(ArkUINodeHandle node)
@@ -228,4 +228,4 @@ void ResetRefreshChangeEvent(ArkUINodeHandle node)
     RefreshModelNG::SetChangeEvent(frameNode, nullptr);
 }
 } // namespace NodeModifier
-} // namespace OHOS::Ace::NG
+} // namespace Keels::Ace::NG

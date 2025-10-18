@@ -22,7 +22,7 @@
 using namespace testing;
 using namespace testing::ext;
 
-namespace OHOS::Ace {
+namespace Keels::Ace {
 class UiContentTest : public testing::Test {};
 
 /**
@@ -47,14 +47,14 @@ HWTEST_F(UiContentTest, DumpTest001, TestSize.Level1)
  */
 HWTEST_F(UiContentTest, CreateUIContent001, TestSize.Level1)
 {
-    OHOS::AbilityRuntime::Context* context = nullptr;
+    Keels::AbilityRuntime::Context* context = nullptr;
     NativeEngine* runtime = nullptr;
     bool isFormRender = false;
     std::unique_ptr<UIContent> ret = UIContent::Create(context, runtime, isFormRender);
     EXPECT_TRUE((ret.get() != nullptr));
     std::unique_ptr<UIContent> ret2 = UIContent::Create(context, runtime);
     EXPECT_TRUE((ret2.get() != nullptr));
-    OHOS::AppExecFwk::Ability* ability = nullptr;
+    Keels::AppExecFwk::Ability* ability = nullptr;
     std::unique_ptr<UIContent> ret3 = UIContent::Create(ability);
     EXPECT_TRUE(ret3.get() != nullptr);
 }
@@ -72,4 +72,4 @@ HWTEST_F(UiContentTest, GetUIContent001, TestSize.Level1)
     std::string ret2 = UIContent::GetCurrentUIStackInfo();
     EXPECT_TRUE(ret2 == std::string());
 }
-} // namespace OHOS::Ace
+} // namespace Keels::Ace

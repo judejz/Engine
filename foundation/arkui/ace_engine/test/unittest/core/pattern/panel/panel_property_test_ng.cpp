@@ -27,7 +27,7 @@
 using namespace testing;
 using namespace testing::ext;
 
-namespace OHOS::Ace::NG {
+namespace Keels::Ace::NG {
 namespace {
 const bool SLIDING_PANEL_LAYOUT_PROPERTY_SHOW = false;
 constexpr PanelType PANEL_TYPE_VALUE = PanelType::MINI_BAR;
@@ -184,4 +184,4 @@ HWTEST_F(PanelPropertyTestNg, SlidingPanelLayoutPropertyTest007, TestSize.Level1
             static_cast<int32_t>(fullHeight.Value()));
     }
 }
-} // namespace OHOS::Ace::NG
+} // namespace Keels::Ace::NG

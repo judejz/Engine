@@ -23,11 +23,11 @@
 #include "core/common/asset_manager_impl.h"
 #include "core/components_ng/property/safe_area_insets.h"
 
-namespace OHOS::Rosen {
+namespace Keels::Rosen {
 class AvoidArea;
 struct DMRect;
-} // namespace OHOS::Rosen
-namespace OHOS::Ace {
+} // namespace Keels::Rosen
+namespace Keels::Ace {
 
 std::string GetStringFromFile(const std::string& packagePathStr, const std::string& fileName);
 std::string GetStringFromHap(const std::string& hapPath, const std::string& fileName);
@@ -54,8 +54,8 @@ inline const std::string GenerateFullPath(const std::string& prePath, const std:
     return fullPath;
 }
 
-NG::SafeAreaInsets ConvertAvoidArea(const OHOS::Rosen::AvoidArea& avoidArea);
-Rect ConvertDMRect2Rect(const OHOS::Rosen::DMRect& displayAvailableRect);
-} // namespace OHOS::Ace
+NG::SafeAreaInsets ConvertAvoidArea(const Keels::Rosen::AvoidArea& avoidArea);
+Rect ConvertDMRect2Rect(const Keels::Rosen::DMRect& displayAvailableRect);
+} // namespace Keels::Ace
 
 #endif // FOUNDATION_ACE_ACE_ENGINE_ADAPTER_OHOS_ENTRANCE_UTILS_H

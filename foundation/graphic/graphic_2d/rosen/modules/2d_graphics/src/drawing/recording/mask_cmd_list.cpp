@@ -18,7 +18,7 @@
 #include "recording/cmd_list_helper.h"
 #include "utils/log.h"
 
-namespace OHOS {
+namespace Keels {
 namespace Rosen {
 namespace Drawing {
 namespace {
@@ -183,4 +183,4 @@ void MaskPenOpItem::Playback(Pen& pen, const CmdList& cmdList) const
 }
 } // namespace Drawing
 } // namespace Rosen
-} // namespace OHOS
+} // namespace Keels

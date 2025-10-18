@@ -22,7 +22,7 @@
 #include "base/utils/type_definition.h"
 #include "core/gestures/gesture_event.h"
 
-namespace OHOS::Ace::NG {
+namespace Keels::Ace::NG {
 class MultipleClickRecognizer : public AceType {
     DECLARE_ACE_TYPE(MultipleClickRecognizer, AceType);
 
@@ -82,5 +82,5 @@ private:
     Offset beginLocalLocation_;
     Offset beginGlobalLocation_;
 };
-} // namespace OHOS::Ace::NG
+} // namespace Keels::Ace::NG
 #endif // FOUNDATION_ACE_FRAMEWORKS_CORE_COMPONENTS_NG_PATTERN_TEXT_MULTIPLE_CLICK_RECOGNIZER_H

@@ -379,7 +379,7 @@ TextDirection TxtConvertRosenTextDirection(const txt::TextDirection& txtTextBox)
 
 TypographyProperties::TextBox TxtConvertRosenTextBox(txt::Paragraph::TextBox& txtTextBox)
 {
-    OHOS::Rosen::Drawing::Rect textRect(
+    Keels::Rosen::Drawing::Rect textRect(
         txtTextBox.rect.left(), txtTextBox.rect.top(), txtTextBox.rect.right(), txtTextBox.rect.bottom());
     TypographyProperties::TextBox rosenTextBox =
         TypographyProperties::TextBox(textRect, TxtConvertRosenTextDirection(txtTextBox.direction));

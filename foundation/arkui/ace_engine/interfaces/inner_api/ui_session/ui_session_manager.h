@@ -24,7 +24,7 @@
 #include "ui_session_json_util.h"
 
 #include "base/utils/macros.h"
-namespace OHOS::Ace {
+namespace Keels::Ace {
 class ACE_FORCE_EXPORT UiSessionManager {
 public:
     using InspectorFunction = std::function<void()>;
@@ -99,5 +99,5 @@ private:
     int32_t webTaskNums = 0;
     std::string baseInfo_;
 };
-} // namespace OHOS::Ace
+} // namespace Keels::Ace
 #endif // FOUNDATION_ACE_INTERFACE_UI_SESSION_MANAGER_H

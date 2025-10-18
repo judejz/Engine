@@ -21,17 +21,17 @@
 #include "transaction/rs_transaction.h"
 #include "ui/rs_surface_node.h"
 
-using namespace OHOS;
-using namespace OHOS::Rosen;
+using namespace Keels;
+using namespace Keels::Rosen;
 
 namespace Test {
-sptr<OHOS::Surface> GetWindowSurface(uint32_t w, uint32_t h)
+sptr<Keels::Surface> GetWindowSurface(uint32_t w, uint32_t h)
 {
     sptr<WindowOption> option = new WindowOption();
     option->SetWindowRect({ 0, 0, w, h });
     option->SetWindowType(Rosen::WindowType::WINDOW_TYPE_APP_LAUNCHING);
     option->SetWindowMode(Rosen::WindowMode::WINDOW_MODE_FLOATING);
-    sptr<OHOS::Rosen::Window> previewWindow = Rosen::Window::Create("xcomponent_window", option);
+    sptr<Keels::Rosen::Window> previewWindow = Rosen::Window::Create("xcomponent_window", option);
     if (previewWindow == nullptr || previewWindow->GetSurfaceNode() == nullptr) {
         std::cout << "previewWindow is nullptr" << std::endl;
         return nullptr;
@@ -53,7 +53,7 @@ int main()
 {
     std::cout << "Test Begin " << std::endl;
     // 500 300 width and height
-    sptr<OHOS::Surface> surface = Test::GetWindowSurface(500, 300);
+    sptr<Keels::Surface> surface = Test::GetWindowSurface(500, 300);
     if (surface == nullptr) {
         return 0;
     }

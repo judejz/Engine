@@ -22,7 +22,7 @@
 #include "image_log.h"
 #include "log_tags.h"
 
-namespace OHOS {
+namespace Keels {
 namespace Media {
 namespace {
 #if (defined(__aarch64__) || defined(__x86_64__))
@@ -34,7 +34,7 @@ const std::string GET_IMAGE_CONVERTER_FUNC = "GetImageYuvConverter";
 } // namespace
 
 #ifdef EXT_PIXEL
-using GetImageConverterFunc = OHOS::OpenSourceLibyuv::ImageYuvConverter (*)();
+using GetImageConverterFunc = Keels::OpenSourceLibyuv::ImageYuvConverter (*)();
 #endif
 
 #ifdef EXT_PIXEL
@@ -72,7 +72,7 @@ void ConverterHandle::DeInitConverter()
     isInited_.store(false);
 }
 
-const OHOS::OpenSourceLibyuv::ImageYuvConverter& ConverterHandle::GetHandle()
+const Keels::OpenSourceLibyuv::ImageYuvConverter& ConverterHandle::GetHandle()
 {
     if (!isInited_.load()) {
         InitConverter();
@@ -81,4 +81,4 @@ const OHOS::OpenSourceLibyuv::ImageYuvConverter& ConverterHandle::GetHandle()
 }
 #endif
 } // namespace Media
-} // namespace OHOS
+} // namespace Keels

@@ -23,7 +23,7 @@
 #include "core/components_ng/manager/focus/focus_view.h"
 #include "core/components_ng/pattern/stack/stack_pattern.h"
 
-namespace OHOS::Ace::NG {
+namespace Keels::Ace::NG {
 class SystemWindowScene : public StackPattern, public FocusView {
     DECLARE_ACE_TYPE(SystemWindowScene, StackPattern, FocusView);
 
@@ -84,6 +84,6 @@ private:
 
     ACE_DISALLOW_COPY_AND_MOVE(SystemWindowScene);
 };
-} // namespace OHOS::Ace::NG
+} // namespace Keels::Ace::NG
 
 #endif // FOUNDATION_ACE_FRAMEWORKS_CORE_COMPONENTS_NG_PATTERN_SYSTEM_WINDOW_SCENE_H

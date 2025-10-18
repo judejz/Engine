@@ -19,7 +19,7 @@
 #include <memory>
 #include <map>
 
-namespace OHOS::Ace::Platform {
+namespace Keels::Ace::Platform {
 class AceDownloadBridge {
 public:
     AceDownloadBridge() = delete;
@@ -27,5 +27,5 @@ public:
 
     static bool download(const std::string& url, std::vector<uint8_t>& dataOut);
 };
-} // namespace OHOS::Ace::Platform
+} // namespace Keels::Ace::Platform
 #endif // FOUNDATION_ACE_ADAPTER_IOS_ACE_DOWNLOAD_BRIDGE_H

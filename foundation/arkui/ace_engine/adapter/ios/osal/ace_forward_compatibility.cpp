@@ -15,7 +15,7 @@
 
 #include "ace_forward_compatibility.h"
 
-namespace OHOS {
+namespace Keels {
 namespace Ace {
 
 bool AceForwardCompatibility::IsUseNG()
@@ -24,4 +24,4 @@ bool AceForwardCompatibility::IsUseNG()
 }
 
 } // namespace Ace
-} // namespace OHOS
+} // namespace Keels

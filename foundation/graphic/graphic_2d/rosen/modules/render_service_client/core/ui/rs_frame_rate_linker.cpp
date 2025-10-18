@@ -21,7 +21,7 @@
 #include "transaction/rs_transaction_proxy.h"
 #include "transaction/rs_interfaces.h"
 
-namespace OHOS {
+namespace Keels {
 namespace Rosen {
 static bool g_isUniRenderEnabled = false;
 FrameRateLinkerId RSFrameRateLinker::GenerateId()
@@ -113,4 +113,4 @@ void RSFrameRateLinker::InitUniRenderEnabled()
     }
 }
 } // namespace Rosen
-} // namespace OHOS
+} // namespace Keels

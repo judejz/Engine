@@ -26,7 +26,7 @@
 using namespace testing;
 using namespace testing::ext;
 
-namespace OHOS::Rosen {
+namespace Keels::Rosen {
 class RSCurveAnimationTest : public testing::Test {
 public:
     static void SetUpTestCase();
@@ -55,4 +55,4 @@ HWTEST_F(RSCurveAnimationTest, StartRenderAnimationTest, Level1)
     rsCurveAnimation.StartRenderAnimation(animation);
     ASSERT_NE(animation, nullptr);
 }
-} // namespace OHOS::Rosen
+} // namespace Keels::Rosen

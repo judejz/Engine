@@ -42,7 +42,7 @@
 using namespace testing;
 using namespace testing::ext;
 
-namespace OHOS::Ace::NG {
+namespace Keels::Ace::NG {
 namespace {
 const float LEFT = -20.0f;
 const float TOP = -30.0f;
@@ -234,4 +234,4 @@ HWTEST_F(ShapeContainerPatternTestNg, OnModifyDone001, TestSize.Level1)
     EXPECT_EQ(paintProperty01->GetStrokeMiterLimitValue(), ShapePaintProperty::STROKE_MITERLIMIT_DEFAULT);
     EXPECT_NE(paintProperty01->GetStrokeMiterLimitValue(), ShapePaintProperty::STROKE_MITERLIMIT_MIN);
 }
-} // namespace OHOS::Ace::NG
+} // namespace Keels::Ace::NG

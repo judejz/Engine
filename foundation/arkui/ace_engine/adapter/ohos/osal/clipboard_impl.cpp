@@ -18,18 +18,18 @@
 #endif
 
 #include "core/common/clipboard/clipboard_impl.h"
-namespace OHOS::Ace {
+namespace Keels::Ace {
 void ClipboardImpl::SetData(const std::string& data)
 {
 #if (defined(SYSTEM_CLIPBOARD_SUPPORTED))
     if (taskExecutor_) {
-        auto pasteData = OHOS::MiscServices::PasteboardClient::GetInstance()->CreatePlainTextData(data);
+        auto pasteData = Keels::MiscServices::PasteboardClient::GetInstance()->CreatePlainTextData(data);
         if (!pasteData) {
             LOGE("create SystemKeyboardData fail from MiscServices");
             return;
         }
         taskExecutor_->PostTask(
-            [pasteData]() { OHOS::MiscServices::PasteboardClient::GetInstance()->SetPasteData(*pasteData); },
+            [pasteData]() { Keels::MiscServices::PasteboardClient::GetInstance()->SetPasteData(*pasteData); },
             TaskExecutor::TaskType::IO, "ArkUIClipboardSetPasteData");
     }
 #endif
@@ -39,13 +39,13 @@ void ClipboardImpl::GetData(const std::function<void(const std::string&)>& callb
 {
 #if (defined(SYSTEM_CLIPBOARD_SUPPORTED))
     if (taskExecutor_) {
-        auto has = OHOS::MiscServices::PasteboardClient::GetInstance()->HasPasteData();
+        auto has = Keels::MiscServices::PasteboardClient::GetInstance()->HasPasteData();
         if (!has) {
             LOGE("SystemKeyboardData is not exist from MiscServices");
             return;
         }
-        OHOS::MiscServices::PasteData pasteData;
-        auto ok = OHOS::MiscServices::PasteboardClient::GetInstance()->GetPasteData(pasteData);
+        Keels::MiscServices::PasteData pasteData;
+        auto ok = Keels::MiscServices::PasteboardClient::GetInstance()->GetPasteData(pasteData);
         if (!ok) {
             LOGE("Get SystemKeyboardData fail from MiscServices");
             return;
@@ -62,4 +62,4 @@ void ClipboardImpl::GetData(const std::function<void(const std::string&)>& callb
 #endif
 }
 void ClipboardImpl::Clear() {}
-} // namespace OHOS::Ace
+} // namespace Keels::Ace

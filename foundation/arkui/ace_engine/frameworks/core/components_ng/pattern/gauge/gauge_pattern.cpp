@@ -21,7 +21,7 @@
 #include "core/components_ng/pattern/text/text_layout_property.h"
 #include "core/components_ng/pattern/text/text_pattern.h"
 
-namespace OHOS::Ace::NG {
+namespace Keels::Ace::NG {
 bool GaugePattern::OnDirtyLayoutWrapperSwap(const RefPtr<LayoutWrapper>& dirty, bool skipMeasure, bool /*skipLayout*/)
 {
     if (skipMeasure || dirty->SkipMeasureContent()) {
@@ -348,4 +348,4 @@ void GaugePattern::OnSensitiveStyleChange(bool isSensitive)
     gaugePaintProperty->UpdateIsSensitive(isSensitive);
     frameNode->MarkDirtyNode(PROPERTY_UPDATE_MEASURE);
 }
-} // namespace OHOS::Ace::NG
+} // namespace Keels::Ace::NG

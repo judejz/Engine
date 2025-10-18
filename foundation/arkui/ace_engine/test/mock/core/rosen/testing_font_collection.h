@@ -22,7 +22,7 @@
 #include "testing_text_style.h"
 #include "testing_typography.h"
 
-namespace OHOS::Ace::Testing {
+namespace Keels::Ace::Testing {
 class TestingFontCollection {
 public:
     TestingFontCollection() = default;
@@ -43,5 +43,5 @@ private:
     static std::shared_ptr<TestingFontCollection> instance;
 #endif
 };
-} // namespace OHOS::Ace::Testing
+} // namespace Keels::Ace::Testing
 #endif // FOUNDATION_ACE_FRAMEWORKS_CORE_COMPONENTS_NG_MOCK_ROSEN_TEST_TESTING_FONT_COLLECTION_H

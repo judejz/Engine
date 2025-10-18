@@ -23,7 +23,7 @@
 #define __has_builtin(x) 0
 #endif
 
-namespace OHOS {
+namespace Keels {
 namespace AppExecFwk {
 enum class EventType {
     SYNC_EVENT = 0,
@@ -955,6 +955,6 @@ private:
 };
 } // namespace AppExecFwk
 namespace EventHandling = AppExecFwk;
-} // namespace OHOS
+} // namespace Keels
 
 #endif // #ifndef BASE_EVENTHANDLER_INTERFACES_INNER_API_EVENT_HANDLER_H

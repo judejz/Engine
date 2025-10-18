@@ -24,9 +24,9 @@
 #include "cj_color_manager.h"
 #include "image_type.h"
 
-using namespace OHOS::FFI;
+using namespace Keels::FFI;
 
-namespace OHOS {
+namespace Keels {
 namespace Media {
 extern "C" {
 static Rect ParseCRegion(CRegion region)
@@ -1356,4 +1356,4 @@ void FFiOHOSImageCreatorRelease(int64_t id)
 }
 }
 } // namespace Media
-} // namespace OHOS
+} // namespace Keels

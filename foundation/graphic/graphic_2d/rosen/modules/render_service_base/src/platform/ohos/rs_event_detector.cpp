@@ -15,7 +15,7 @@
 
 #include "platform/common/rs_event_manager.h"
 
-namespace OHOS {
+namespace Keels {
 namespace Rosen {
 uint64_t RSEventTimer::GetSysTimeMs()
 {
@@ -78,11 +78,11 @@ void RSTimeOutDetector::SetLoopFinishTag(
 void RSTimeOutDetector::EventReport(uint64_t costTimeMs)
 {
     std::string msg = "RS TimeOut: one loop cost " + std::to_string(costTimeMs) + "ms";
-    RSSysEventMsg eventMsg = { stringId_, msg, OHOS::HiviewDFX::HiSysEvent::EventType::STATISTIC, focusAppPid_,
+    RSSysEventMsg eventMsg = { stringId_, msg, Keels::HiviewDFX::HiSysEvent::EventType::STATISTIC, focusAppPid_,
         focusAppUid_, focusAppBundleName_, focusAppAbilityName_ };
     if (eventCallback_ != nullptr) {
         eventCallback_(eventMsg);
     }
 }
 } // namespace Rosen
-} // namespace OHOS
+} // namespace Keels

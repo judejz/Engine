@@ -23,7 +23,7 @@
 #include "core/components_ng/render/drawing_forward.h"
 #include "core/components_ng/render/node_paint_method.h"
 
-namespace OHOS::Ace::NG {
+namespace Keels::Ace::NG {
 
 PaintWrapper::PaintWrapper(WeakPtr<RenderContext> renderContext, RefPtr<GeometryNode> geometryNode,
     RefPtr<PaintProperty> layoutProperty, RefPtr<ExtensionHandler> handler)
@@ -174,4 +174,4 @@ void PaintWrapper::FlushRender()
 
     renderContext->StopRecordingIfNeeded();
 }
-} // namespace OHOS::Ace::NG
+} // namespace Keels::Ace::NG

@@ -25,7 +25,7 @@
 #include "base/utils/utils.h"
 #include "core/pipeline/base/constants.h"
 
-namespace OHOS::Ace {
+namespace Keels::Ace {
 
 // Types of padding and margin. Contains four directions: left, top, right and bottom.
 class ACE_EXPORT Edge {
@@ -335,6 +335,6 @@ public:
     }
 };
 
-} // namespace OHOS::Ace
+} // namespace Keels::Ace
 
 #endif // FOUNDATION_ACE_FRAMEWORKS_CORE_COMPONENTS_BASE_PROPERTIES_EDGE_H

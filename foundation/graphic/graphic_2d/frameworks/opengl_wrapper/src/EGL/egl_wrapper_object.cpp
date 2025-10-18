@@ -17,7 +17,7 @@
 
 #include "egl_wrapper_display.h"
 #include "wrapper_log.h"
-namespace OHOS {
+namespace Keels {
 EglWrapperObject::EglWrapperObject(EglWrapperDisplay* disp) : display_(disp)
 {
     WLOGD("");
@@ -52,4 +52,4 @@ void EglWrapperObject::Release()
     WLOGD("");
     delete this;
 }
-} // namespace OHOS
+} // namespace Keels

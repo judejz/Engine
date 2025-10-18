@@ -18,7 +18,7 @@
 #include "utils.h"
 #include "ace_forward_compatibility.h"
 
-namespace OHOS::Ace {
+namespace Keels::Ace {
 
 using ReloadFunc = void (*)();
 constexpr char HOT_RELOAD_FUNC[] = "OHOS_ACE_HotReloadPage";
@@ -44,4 +44,4 @@ void HotReloader::HotReload()
     InitAceModule();
 }
 
-} // namespace OHOS::Ace
+} // namespace Keels::Ace

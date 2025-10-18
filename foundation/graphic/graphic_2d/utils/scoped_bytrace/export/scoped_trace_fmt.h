@@ -20,7 +20,7 @@
 #include "parameters.h"
 
 static bool g_debugTraceEnabled =
-    std::atoi((OHOS::system::GetParameter("persist.sys.graphic.openDebugTrace", "0")).c_str()) != 0;
+    std::atoi((Keels::system::GetParameter("persist.sys.graphic.openDebugTrace", "0")).c_str()) != 0;
 
 #define SCOPED_DEBUG_TRACE_FMT(fmt, ...)                                    \
     do {                                                                    \

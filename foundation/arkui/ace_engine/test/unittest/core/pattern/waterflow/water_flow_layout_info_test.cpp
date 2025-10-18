@@ -28,7 +28,7 @@
 
 using namespace testing;
 using namespace testing::ext;
-namespace OHOS::Ace::NG {
+namespace Keels::Ace::NG {
 class WaterFlowLayoutInfoTest : public TestNG {};
 
 /**
@@ -297,4 +297,4 @@ HWTEST_F(WaterFlowLayoutInfoTest, InitSegments001, TestSize.Level1)
     EXPECT_EQ(info.items_.size(), 5);
     EXPECT_EQ(info.items_[1].size(), 2);
 }
-} // namespace OHOS::Ace::NG
+} // namespace Keels::Ace::NG

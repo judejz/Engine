@@ -22,7 +22,7 @@
 #include "core/components/web/web_component.h"
 #include "frameworks/bridge/declarative_frontend/jsview/js_web.h"
 
-namespace OHOS::Ace::Framework {
+namespace Keels::Ace::Framework {
 class JSWebController : public Referenced {
 public:
     JSWebController();
@@ -98,5 +98,5 @@ private:
     JSRef<JSObject> jsWebCookie_;
     bool jsWebCookieInit_ = false;
 };
-} // namespace OHOS::Ace::Framework
+} // namespace Keels::Ace::Framework
 #endif // FRAMEWORKS_BRIDGE_DECLARATIVE_FRONTEND_JS_VIEW_JS_WEB_CONTROLLER_H

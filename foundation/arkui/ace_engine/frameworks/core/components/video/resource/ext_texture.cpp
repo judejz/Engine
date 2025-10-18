@@ -18,7 +18,7 @@
 #include "base/log/log.h"
 #include "base/utils/utils.h"
 
-namespace OHOS::Ace {
+namespace Keels::Ace {
 const char TEXTURE_ERRORCODE_CREATEFAIL[] = "error_texture_000001";
 const char TEXTURE_ERRORMSG_CREATEFAIL[] = "Unable to initialize texture.";
 
@@ -145,4 +145,4 @@ void ExtTexture::UpdateTextureImage(std::vector<float>& matrix)
     CallSyncResRegisterMethod(MakeMethodHash(UPDATE_TEXTURE_IMAGE), PARAM_NONE,
         [this, &matrix](std::string& result) mutable { GetFloatArrayParam(result, "transform", matrix); });
 }
-} // namespace OHOS::Ace
+} // namespace Keels::Ace

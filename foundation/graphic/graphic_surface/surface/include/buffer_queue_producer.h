@@ -28,7 +28,7 @@
 
 #include "buffer_queue.h"
 
-namespace OHOS {
+namespace Keels {
 class BufferQueueProducer : public IRemoteStub<IBufferProducer> {
 public:
     BufferQueueProducer(sptr<BufferQueue> bufferQueue);
@@ -196,6 +196,6 @@ private:
     std::string name_ = "not init";
     std::mutex mutex_;
 };
-}; // namespace OHOS
+}; // namespace Keels
 
 #endif // FRAMEWORKS_SURFACE_INCLUDE_BUFFER_QUEUE_PRODUCER_H

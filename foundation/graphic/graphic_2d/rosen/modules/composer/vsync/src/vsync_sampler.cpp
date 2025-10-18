@@ -23,11 +23,11 @@
 #include <string>
 #include <rs_trace.h>
 
-namespace OHOS {
+namespace Keels {
 namespace Rosen {
 namespace impl {
 std::once_flag VSyncSampler::createFlag_;
-sptr<OHOS::Rosen::VSyncSampler> VSyncSampler::instance_ = nullptr;
+sptr<Keels::Rosen::VSyncSampler> VSyncSampler::instance_ = nullptr;
 
 namespace {
 constexpr double PI = 3.1415926;
@@ -38,7 +38,7 @@ constexpr uint32_t SAMPLES_INTERVAL_DIFF_NUMS = 2;
 constexpr int64_t MAX_IDLE_TIME_THRESHOLD = 900000000;       // 900000000ns == 900ms
 constexpr double SAMPLE_VARIANCE_THRESHOLD = 250000000000.0; // 500 usec squared
 } // namespace
-sptr<OHOS::Rosen::VSyncSampler> VSyncSampler::GetInstance() noexcept
+sptr<Keels::Rosen::VSyncSampler> VSyncSampler::GetInstance() noexcept
 {
     std::call_once(createFlag_, []() {
         auto vsyncSampler = new VSyncSampler();
@@ -367,4 +367,4 @@ sptr<VSyncSampler> CreateVSyncSampler()
     return impl::VSyncSampler::GetInstance();
 }
 } // namespace Rosen
-} // namespace OHOS
+} // namespace Keels

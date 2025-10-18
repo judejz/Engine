@@ -74,9 +74,9 @@ int32_t OH_ArkUI_DragEvent_GetUdmfData(ArkUI_DragEvent* event, OH_UdmfData* data
         return ARKUI_ERROR_CODE_PARAM_INVALID;
     }
     auto unifiedData =
-        std::make_shared<OHOS::UDMF::UnifiedData>(*reinterpret_cast<OHOS::UDMF::UnifiedData*>(dragEvent->unifiedData));
+        std::make_shared<Keels::UDMF::UnifiedData>(*reinterpret_cast<Keels::UDMF::UnifiedData*>(dragEvent->unifiedData));
 
-    auto status = OHOS::UDMF::NdkDataConversion::GetNdkUnifiedData(unifiedData, data);
+    auto status = Keels::UDMF::NdkDataConversion::GetNdkUnifiedData(unifiedData, data);
     if (status) {
         return ARKUI_ERROR_CODE_PARAM_INVALID;
     }
@@ -122,7 +122,7 @@ int32_t OH_ArkUI_DragEvent_GetDataTypes(
 
 ArkUI_DragAction* OH_ArkUI_CreateDragActionWithNode(ArkUI_NodeHandle node)
 {
-    auto* impl = OHOS::Ace::NodeModel::GetFullImpl();
+    auto* impl = Keels::Ace::NodeModel::GetFullImpl();
     if (!impl || !node) {
         return nullptr;
     }
@@ -132,7 +132,7 @@ ArkUI_DragAction* OH_ArkUI_CreateDragActionWithNode(ArkUI_NodeHandle node)
 
 ArkUI_DragAction* OH_ArkUI_CreateDragActionWithContext(ArkUI_ContextHandle uiContext)
 {
-    auto* impl = OHOS::Ace::NodeModel::GetFullImpl();
+    auto* impl = Keels::Ace::NodeModel::GetFullImpl();
     if (!impl || !uiContext) {
         return nullptr;
     }
@@ -246,7 +246,7 @@ int32_t OH_ArkUI_DragAction_SetDragPreviewOption(ArkUI_DragAction* dragAction, A
 int32_t OH_ArkUI_DragAction_RegisterStatusListener(ArkUI_DragAction* dragAction, void* userData,
     void (*listener)(ArkUI_DragAndDropInfo* dragAndDropInfo, void* userData))
 {
-    auto* impl = OHOS::Ace::NodeModel::GetFullImpl();
+    auto* impl = Keels::Ace::NodeModel::GetFullImpl();
     if (!impl || !dragAction) {
         return ARKUI_ERROR_CODE_PARAM_INVALID;
     }
@@ -257,7 +257,7 @@ int32_t OH_ArkUI_DragAction_RegisterStatusListener(ArkUI_DragAction* dragAction,
 
 void OH_ArkUI_DragAction_UnregisterStatusListener(ArkUI_DragAction* dragAction)
 {
-    auto* impl = OHOS::Ace::NodeModel::GetFullImpl();
+    auto* impl = Keels::Ace::NodeModel::GetFullImpl();
     if (!impl || !dragAction) {
         return;
     }
@@ -291,11 +291,11 @@ int32_t OH_ArkUI_StartDrag(ArkUI_DragAction* dragAction)
         return ARKUI_ERROR_CODE_PARAM_INVALID;
     }
     auto* dragActions = reinterpret_cast<ArkUIDragAction*>(dragAction);
-    auto* impl = OHOS::Ace::NodeModel::GetFullImpl();
+    auto* impl = Keels::Ace::NodeModel::GetFullImpl();
     if (!dragActions || !impl) {
         return ARKUI_ERROR_CODE_PARAM_INVALID;
     }
-    std::vector<std::shared_ptr<OHOS::Media::PixelMap>> pixelMapList;
+    std::vector<std::shared_ptr<Keels::Media::PixelMap>> pixelMapList;
     auto pixelmapArray = reinterpret_cast<OH_PixelmapNative**>(dragActions->pixelmapNativeList);
     for (int32_t index = 0; index < dragActions->size; index++) {
         if (!pixelmapArray[index]) {
@@ -333,7 +333,7 @@ int32_t OH_ArkUI_DragEvent_DisableDefaultDropAnimation(ArkUI_DragEvent* event, b
 
 int32_t OH_ArkUI_SetNodeDraggable(ArkUI_NodeHandle node, bool enabled)
 {
-    auto* impl = OHOS::Ace::NodeModel::GetFullImpl();
+    auto* impl = Keels::Ace::NodeModel::GetFullImpl();
     if (!impl || !node) {
         return ARKUI_ERROR_CODE_PARAM_INVALID;
     }
@@ -424,7 +424,7 @@ int32_t OH_ArkUI_DragPreviewOption_SetDefaultAnimationBeforeLiftingEnabled(
 
 int32_t OH_ArkUI_SetNodeDragPreviewOption(ArkUI_NodeHandle node, ArkUI_DragPreviewOption* option)
 {
-    auto* impl = OHOS::Ace::NodeModel::GetFullImpl();
+    auto* impl = Keels::Ace::NodeModel::GetFullImpl();
     if (!impl || !node) {
         return ARKUI_ERROR_CODE_PARAM_INVALID;
     }
@@ -467,7 +467,7 @@ int32_t OH_ArkUI_SetNodeDragPreviewOption(ArkUI_NodeHandle node, ArkUI_DragPrevi
 
 int32_t OH_ArkUI_SetNodeDragPreview(ArkUI_NodeHandle node, OH_PixelmapNative* preview)
 {
-    auto* impl = OHOS::Ace::NodeModel::GetFullImpl();
+    auto* impl = Keels::Ace::NodeModel::GetFullImpl();
     if (!impl || !node) {
         return ARKUI_ERROR_CODE_PARAM_INVALID;
     }
@@ -483,7 +483,7 @@ int32_t OH_ArkUI_SetNodeDragPreview(ArkUI_NodeHandle node, OH_PixelmapNative* pr
 
 int32_t OH_ArkUI_SetNodeAllowedDropDataTypes(ArkUI_NodeHandle node, const char* typesArray[], int32_t count)
 {
-    auto* fullImpl = OHOS::Ace::NodeModel::GetFullImpl();
+    auto* fullImpl = Keels::Ace::NodeModel::GetFullImpl();
     if (!fullImpl || !node || !typesArray) {
         return ARKUI_ERROR_CODE_PARAM_INVALID;
     }
@@ -493,7 +493,7 @@ int32_t OH_ArkUI_SetNodeAllowedDropDataTypes(ArkUI_NodeHandle node, const char* 
 
 int32_t OH_ArkUI_SetDragEventStrictReportWithNode(ArkUI_NodeHandle node, bool enabled)
 {
-    auto* fullImpl = OHOS::Ace::NodeModel::GetFullImpl();
+    auto* fullImpl = Keels::Ace::NodeModel::GetFullImpl();
     if (!fullImpl || !node) {
         return ARKUI_ERROR_CODE_PARAM_INVALID;
     }
@@ -503,7 +503,7 @@ int32_t OH_ArkUI_SetDragEventStrictReportWithNode(ArkUI_NodeHandle node, bool en
 
 int32_t OH_ArkUI_SetDragEventStrictReportWithContext(ArkUI_ContextHandle uiContext, bool enabled)
 {
-    auto* fullImpl = OHOS::Ace::NodeModel::GetFullImpl();
+    auto* fullImpl = Keels::Ace::NodeModel::GetFullImpl();
     if (!fullImpl || !uiContext) {
         return ARKUI_ERROR_CODE_PARAM_INVALID;
     }
@@ -515,7 +515,7 @@ int32_t OH_ArkUI_SetDragEventStrictReportWithContext(ArkUI_ContextHandle uiConte
 
 int32_t OH_ArkUI_DisallowNodeAnyDropDataTypes(ArkUI_NodeHandle node)
 {
-    auto* fullImpl = OHOS::Ace::NodeModel::GetFullImpl();
+    auto* fullImpl = Keels::Ace::NodeModel::GetFullImpl();
     if (!fullImpl || !node) {
         return ARKUI_ERROR_CODE_PARAM_INVALID;
     }
@@ -525,7 +525,7 @@ int32_t OH_ArkUI_DisallowNodeAnyDropDataTypes(ArkUI_NodeHandle node)
 
 int32_t OH_ArkUI_AllowNodeAllDropDataTypes(ArkUI_NodeHandle node)
 {
-    auto* fullImpl = OHOS::Ace::NodeModel::GetFullImpl();
+    auto* fullImpl = Keels::Ace::NodeModel::GetFullImpl();
     if (!fullImpl || !node) {
         return ARKUI_ERROR_CODE_PARAM_INVALID;
     }

@@ -18,7 +18,7 @@
 #include "core/common/ai/image_analyzer_mgr.h"
 #include "core/common/ai/image_analyzer_default.h"
 
-namespace OHOS::Ace {
+namespace Keels::Ace {
 ImageAnalyzerMgr& ImageAnalyzerMgr::GetInstance()
 {
     static ImageAnalyzerMgr instance;
@@ -101,4 +101,4 @@ void ImageAnalyzerMgr::UpdateAIButtonConfig(void** overlayData, AIButtonConfig* 
         return engine_->UpdateAIButtonConfig(overlayData, config);
     }
 }
-} // namespace OHOS::Ace
+} // namespace Keels::Ace

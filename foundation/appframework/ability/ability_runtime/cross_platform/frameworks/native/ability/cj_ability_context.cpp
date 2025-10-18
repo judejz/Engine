@@ -19,7 +19,7 @@
 // #include "hilog_tag_wrapper.h"
 // #include "cj_ability_connect_callback_object.h"
 
-namespace OHOS {
+namespace Keels {
 namespace AbilityRuntime {
 namespace Platform {
 std::shared_ptr<AbilityContext> CJAbilityContext::GetAbilityContext()
@@ -291,7 +291,7 @@ int32_t CJAbilityContext::TerminateSelf()
 //     return context_->SetMissionLabel(label);
 // }
 
-// int32_t CJAbilityContext::SetMissionIcon(const std::shared_ptr<OHOS::Media::PixelMap>& icon)
+// int32_t CJAbilityContext::SetMissionIcon(const std::shared_ptr<Keels::Media::PixelMap>& icon)
 // {
 //     if (context_ == nullptr) {
 //         TAG_LOGE(AAFwkTag::CONTEXT, "null context");
@@ -327,4 +327,4 @@ int32_t CJAbilityContext::TerminateSelf()
 // }
 } // namespace Platform
 } // namespace AbilityRuntime
-} // namespace OHOS
+} // namespace Keels

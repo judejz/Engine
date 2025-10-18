@@ -28,7 +28,7 @@
 #include "core/components_ng/pattern/flex/flex_layout_styles.h"
 #include "core/components_ng/pattern/text/text_layout_property.h"
 
-namespace OHOS::Ace::NG {
+namespace Keels::Ace::NG {
 
 struct ContentInfo {
     ContentInfo(float main, float cross, int32_t total, const std::list<RefPtr<LayoutWrapper>>& nodeList)
@@ -142,6 +142,6 @@ private:
 
     ACE_DISALLOW_COPY_AND_MOVE(WrapLayoutAlgorithm);
 };
-} // namespace OHOS::Ace::NG
+} // namespace Keels::Ace::NG
 
 #endif // FOUNDATION_ACE_FRAMEWORKS_CORE_COMPONENTS_NG_PATTERN_WRAP_WRAP_LAYOUT_ALGORITHM_H

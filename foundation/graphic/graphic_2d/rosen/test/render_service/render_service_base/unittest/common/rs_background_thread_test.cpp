@@ -19,7 +19,7 @@
 using namespace testing;
 using namespace testing::ext;
 
-namespace OHOS::Rosen {
+namespace Keels::Rosen {
 class RSBackgroundThreadTest : public testing::Test {
 public:
     static void SetUpTestCase();
@@ -57,4 +57,4 @@ HWTEST_F(RSBackgroundThreadTest, PostSyncTaskTest, TestSize.Level1)
     RSBackgroundThread::Instance().PostSyncTask(func);
     EXPECT_TRUE(RSBackgroundThread::Instance().handler_ != nullptr);
 }
-} // namespace OHOS::Rosen
+} // namespace Keels::Rosen

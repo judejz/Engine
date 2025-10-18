@@ -20,7 +20,7 @@
 #include "pixel_map_from_surface.h"
 #include "iconsumer_surface.h"
 
-namespace OHOS {
+namespace Keels {
 namespace {
 const uint8_t* data_ = nullptr;
 size_t size_ = 0;
@@ -59,7 +59,7 @@ bool DoSomethingInterestingWithMyAPI(const uint8_t* data, size_t size)
     pos = 0;
 
     // get data
-    OHOS::Media::Rect rect = {
+    Keels::Media::Rect rect = {
         .left = GetData<uint32_t>(),
         .top = GetData<uint32_t>(),
         .width = GetData<uint32_t>(),
@@ -68,16 +68,16 @@ bool DoSomethingInterestingWithMyAPI(const uint8_t* data, size_t size)
 
     // test
     auto cSurface = IConsumerSurface::Create();
-    OHOS::Rosen::CreatePixelMapFromSurface(cSurface, rect);
+    Keels::Rosen::CreatePixelMapFromSurface(cSurface, rect);
 
     return true;
 }
-} // namespace OHOS
+} // namespace Keels
 
 /* Fuzzer entry point */
 extern "C" int LLVMFuzzerTestOneInput(const uint8_t* data, size_t size)
 {
     /* Run your code on data */
-    OHOS::DoSomethingInterestingWithMyAPI(data, size);
+    Keels::DoSomethingInterestingWithMyAPI(data, size);
     return 0;
 }

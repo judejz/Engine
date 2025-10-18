@@ -19,7 +19,7 @@
 #include "core/pipeline/base/component.h"
 #include "frameworks/bridge/declarative_frontend/jsview/js_container_base.h"
 
-namespace OHOS::Ace::Framework {
+namespace Keels::Ace::Framework {
 
 class JSRowSplit : public JSContainerBase {
 public:
@@ -29,5 +29,5 @@ public:
     static void JsClip(const JSCallbackInfo& info);
 };
 
-} // namespace OHOS::Ace::Framework
+} // namespace Keels::Ace::Framework
 #endif // FRAMEWORKS_BRIDGE_DECLARATIVE_FRONTEND_JS_VIEW_JS_ROW_SPLIT_H

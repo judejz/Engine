@@ -38,11 +38,11 @@
 #include "base/utils/noncopyable.h"
 #include "core/common/window.h"
 
-namespace OHOS::Ace::NG {
+namespace Keels::Ace::NG {
 
 class RosenWindow : public Window {
 public:
-    RosenWindow(const OHOS::sptr<OHOS::Rosen::Window>& window, RefPtr<TaskExecutor> taskExecutor, int32_t id);
+    RosenWindow(const Keels::sptr<Keels::Rosen::Window>& window, RefPtr<TaskExecutor> taskExecutor, int32_t id);
     ~RosenWindow() override = default;
 
     void RequestFrame() override;
@@ -121,16 +121,16 @@ public:
     void OnVsync(uint64_t nanoTimestamp, uint32_t frameCount) override;
 
 private:
-    OHOS::sptr<OHOS::Rosen::Window> rsWindow_;
+    Keels::sptr<Keels::Rosen::Window> rsWindow_;
     WeakPtr<TaskExecutor> taskExecutor_;
     int32_t id_ = 0;
-    std::shared_ptr<OHOS::Rosen::RSUIDirector> rsUIDirector_;
-    std::shared_ptr<OHOS::Rosen::VsyncCallback> vsyncCallback_;
+    std::shared_ptr<Keels::Rosen::RSUIDirector> rsUIDirector_;
+    std::shared_ptr<Keels::Rosen::VsyncCallback> vsyncCallback_;
     bool isFirstRequestVsync_ = true;
 
     ACE_DISALLOW_COPY_AND_MOVE(RosenWindow);
 };
 
-} // namespace OHOS::Ace::NG
+} // namespace Keels::Ace::NG
 
 #endif // FOUNDATION_ACE_FRAMEWORKS_CORE_COMPONENTS_NG_PAINTS_ADAPTER_ROSEN_WINDOW_H

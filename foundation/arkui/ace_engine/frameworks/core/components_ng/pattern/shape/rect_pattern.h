@@ -23,7 +23,7 @@
 #include "core/components_ng/pattern/shape/rect_paint_property.h"
 #include "core/components_ng/pattern/shape/shape_pattern.h"
 
-namespace OHOS::Ace::NG {
+namespace Keels::Ace::NG {
 
 class RectPattern : public ShapePattern {
     DECLARE_ACE_TYPE(RectPattern, ShapePattern);
@@ -61,6 +61,6 @@ private:
     ACE_DISALLOW_COPY_AND_MOVE(RectPattern);
 };
 
-} // namespace OHOS::Ace::NG
+} // namespace Keels::Ace::NG
 
 #endif // FOUNDATION_ACE_FRAMEWORKS_CORE_COMPONENTS_NG_PATTERNS_SHAPE_RECT_PATTERN_H

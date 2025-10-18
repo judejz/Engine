@@ -19,7 +19,7 @@
 #include "core/components_ng/base/frame_node.h"
 #include "core/components_ng/pattern/dialog/dialog_pattern.h"
 
-namespace OHOS::Ace::NG {
+namespace Keels::Ace::NG {
 std::string DialogAccessibilityProperty::GetText() const
 {
     auto frameNode = host_.Upgrade();
@@ -30,4 +30,4 @@ std::string DialogAccessibilityProperty::GetText() const
     std::string message = dialogPattern->GetMessage();
     return title.append(message);
 }
-} // namespace OHOS::Ace::NG
+} // namespace Keels::Ace::NG

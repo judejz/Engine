@@ -22,7 +22,7 @@
 #include "core/components_ng/property/gradient_property.h"
 #include "core/components_ng/render/adapter/rosen_modifier_adapter.h"
 
-namespace OHOS::Ace::NG {
+namespace Keels::Ace::NG {
 
 using RSModifierType = Rosen::RSModifierType;
 using RSExtendedModifier = Rosen::RSExtendedModifier;
@@ -131,6 +131,6 @@ private:
 
     ACE_DISALLOW_COPY_AND_MOVE(FocusStateModifier);
 };
-} // namespace OHOS::Ace::NG
+} // namespace Keels::Ace::NG
 
 #endif // FOUNDATION_ACE_FRAMEWORKS_CORE_COMPONENTS_NG_RENDER_ADAPTER_FOCUS_STATE_MODIFIER_H

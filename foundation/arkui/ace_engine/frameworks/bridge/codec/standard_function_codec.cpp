@@ -17,7 +17,7 @@
 #include "base/log/log.h"
 #include "frameworks/bridge/codec/standard_codec_buffer_operator.h"
 
-namespace OHOS::Ace::Framework {
+namespace Keels::Ace::Framework {
 
 bool StandardFunctionCodec::EncodeFunctionCall(const FunctionCall& functionCall, std::vector<uint8_t>& resultBuffer)
 {
@@ -62,4 +62,4 @@ bool StandardFunctionCodec::DecodePlatformMessage(const std::vector<uint8_t>& bu
     return true;
 }
 
-} // namespace OHOS::Ace::Framework
+} // namespace Keels::Ace::Framework

@@ -20,7 +20,7 @@
 #include "core/components_ng/pattern/slider/slider_content_modifier.h"
 #include "core/components_ng/render/paragraph.h"
 
-namespace OHOS::Ace::NG {
+namespace Keels::Ace::NG {
 class SliderTipModifier : public OverlayModifier {
     DECLARE_ACE_TYPE(SliderTipModifier, OverlayModifier);
 
@@ -163,5 +163,5 @@ private:
 
     ACE_DISALLOW_COPY_AND_MOVE(SliderTipModifier);
 };
-} // namespace OHOS::Ace::NG
+} // namespace Keels::Ace::NG
 #endif // FOUNDATION_ACE_FRAMEWORKS_CORE_COMPONENTS_NG_PATTERNS_SLIDER_TIP_MODIFIER_H

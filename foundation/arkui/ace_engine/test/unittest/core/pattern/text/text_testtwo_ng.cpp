@@ -15,7 +15,7 @@
 
 #include "text_base.h"
 
-namespace OHOS::Ace::NG {
+namespace Keels::Ace::NG {
 
 namespace {} // namespace
 
@@ -2333,4 +2333,4 @@ HWTEST_F(TextTestTwoNg, TextPaintMethodTest004, TestSize.Level1)
     ASSERT_NE(OverlayModifier, nullptr);
     EXPECT_EQ(textOverlayModifier->isClip_->Get(), true);
 }
-} // namespace OHOS::Ace::NG
+} // namespace Keels::Ace::NG

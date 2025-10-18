@@ -19,11 +19,11 @@
 #include "core/components/camera/camera_component.h"
 #include "frameworks/bridge/declarative_frontend/view_stack_processor.h"
 
-namespace OHOS::Ace::Framework {
+namespace Keels::Ace::Framework {
 
 void JSCamera::Create(const JSCallbackInfo& info)
 {
-    RefPtr<CameraComponent> cameraComponent = AceType::MakeRefPtr<OHOS::Ace::CameraComponent>();
+    RefPtr<CameraComponent> cameraComponent = AceType::MakeRefPtr<Keels::Ace::CameraComponent>();
     if (info.Length() > 0 && info[0]->IsObject()) {
         JSRef<JSObject> sizeObj = JSRef<JSObject>::Cast(info[0]);
         JSRef<JSVal> idValue = sizeObj->GetProperty("id");
@@ -82,4 +82,4 @@ void JSCamera::JSBind(BindingTarget globalObj)
     JSClass<JSCamera>::InheritAndBind<JSViewAbstract>(globalObj);
 }
 
-} // namespace OHOS::Ace::Framework
+} // namespace Keels::Ace::Framework

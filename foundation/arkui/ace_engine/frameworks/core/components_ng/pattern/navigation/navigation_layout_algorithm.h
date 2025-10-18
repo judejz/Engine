@@ -25,7 +25,7 @@
 #include "core/components_ng/pattern/navigation/navigation_group_node.h"
 #include "core/components_ng/pattern/navigation/navigation_layout_property.h"
 
-namespace OHOS::Ace::NG {
+namespace Keels::Ace::NG {
 
 class ACE_EXPORT NavigationLayoutAlgorithm : public LayoutAlgorithm {
     DECLARE_ACE_TYPE(NavigationLayoutAlgorithm, LayoutAlgorithm);
@@ -99,6 +99,6 @@ private:
     SizeF dividerSize_ = SizeF(0.0f, 0.0f);
 };
 
-} // namespace OHOS::Ace::NG
+} // namespace Keels::Ace::NG
 
 #endif // FOUNDATION_ACE_FRAMEWORKS_CORE_COMPONENTS_NG_PATTERN_NAVIGATION_NAVIGATION_LAYOUT_ALGORITHM_H

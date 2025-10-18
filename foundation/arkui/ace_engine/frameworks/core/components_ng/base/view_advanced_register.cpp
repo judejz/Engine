@@ -15,7 +15,7 @@
 
 #include "frameworks/core/components_ng/base/view_advanced_register.h"
 
-namespace OHOS::Ace::NG {
+namespace Keels::Ace::NG {
 thread_local ViewAdvancedRegister* ViewAdvancedRegister::instance_ = nullptr;
 
 ViewAdvancedRegister* ViewAdvancedRegister::GetInstance()
@@ -43,4 +43,4 @@ RefPtr<StageManager> ViewAdvancedRegister::GenerateStageManager(const RefPtr<Fra
 {
     return AceType::MakeRefPtr<StageManager>(stage);
 }
-} // namespace OHOS::Ace::NG
+} // namespace Keels::Ace::NG

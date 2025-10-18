@@ -51,7 +51,7 @@
 using namespace testing;
 using namespace testing::ext;
 
-namespace OHOS::Ace::NG {
+namespace Keels::Ace::NG {
 namespace {
 const InspectorFilter filter;
 const std::string NODE_TAG_ONE("111");
@@ -2737,4 +2737,4 @@ HWTEST_F(FrameNodeDropTestNg, FrameNodeDropTestNg055, TestSize.Level1)
      */
     ASSERT_FALSE(dragDropManager->IsDropAllowed(frameNode));
 }
-} // namespace OHOS::Ace::NG
+} // namespace Keels::Ace::NG

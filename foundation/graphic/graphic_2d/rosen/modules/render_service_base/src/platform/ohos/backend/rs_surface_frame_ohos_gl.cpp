@@ -20,7 +20,7 @@
 #include <hilog/log.h>
 #include "pipeline/rs_render_thread.h"
 
-namespace OHOS {
+namespace Keels {
 namespace Rosen {
 
 RSSurfaceFrameOhosGl::RSSurfaceFrameOhosGl(int32_t width, int32_t height) : width_(width), height_(height) {}
@@ -75,4 +75,4 @@ void RSSurfaceFrameOhosGl::CreateSurface()
     surface_ = renderContext_->AcquireSurface(width_, height_);
 }
 } // namespace Rosen
-} // namespace OHOS
+} // namespace Keels

@@ -25,9 +25,9 @@
 
 using namespace testing::ext;
 
-namespace OHOS {
+namespace Keels {
 namespace Rosen {
-class BufferConsumerTestListener : public ::OHOS::IBufferConsumerListener {
+class BufferConsumerTestListener : public ::Keels::IBufferConsumerListener {
 public:
     void OnBufferAvailable() override {}
 };
@@ -1460,12 +1460,12 @@ HWTEST_F(RSInterfacesTest, CreatePixelMapFromSurfaceId001, Function | SmallTest 
                                           .h = 0x100,
                                       } };
     GSError ret = pSurface->RequestBuffer(buffer, releaseFence, requestConfig);
-    ASSERT_EQ(ret, OHOS::GSERROR_OK);
+    ASSERT_EQ(ret, Keels::GSERROR_OK);
     ASSERT_NE(buffer, nullptr);
     ret = pSurface->FlushBuffer(buffer, releaseFence, flushConfig);
-    ASSERT_EQ(ret, OHOS::GSERROR_OK);
+    ASSERT_EQ(ret, Keels::GSERROR_OK);
 
-    OHOS::Rect rect = {
+    Keels::Rect rect = {
         .x = 0,
         .y = 0,
         .w = 0x100,
@@ -1744,4 +1744,4 @@ HWTEST_F(RSInterfacesTest, SetVirtualScreenSecurityExemptionList_005, Function |
     EXPECT_EQ(res, RS_CONNECTION_ERROR); // Unable to access IPC due to lack of permissions.
 }
 } // namespace Rosen
-} // namespace OHOS
+} // namespace Keels

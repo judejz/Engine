@@ -20,7 +20,7 @@
 using namespace testing;
 using namespace testing::ext;
 
-namespace OHOS {
+namespace Keels {
 namespace Rosen {
 
 class AnimationCallbackTest : public testing::Test {
@@ -78,4 +78,4 @@ HWTEST_F(AnimationCallbackTest, Execute002, TestSize.Level1)
     GTEST_LOG_(INFO) << "AnimationCallbackTest Execute002 end";
 }
 } // namespace Rosen
-} // namespace OHOS
+} // namespace Keels

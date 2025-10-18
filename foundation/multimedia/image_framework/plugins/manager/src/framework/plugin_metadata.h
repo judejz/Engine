@@ -16,7 +16,7 @@
 #ifndef PLUGIN_METADATA_H
 #define PLUGIN_METADATA_H
 
-namespace OHOS {
+namespace Keels {
 namespace MultimediaPlugin {
 const std::vector<std::string> META_DATA = {
     R"(
@@ -27,7 +27,7 @@ const std::vector<std::string> META_DATA = {
           "libraryPath":"libjpegplugin.z.so",
           "classes": [
             {
-              "className":"OHOS::ImagePlugin::JpegDecoder",
+              "className":"Keels::ImagePlugin::JpegDecoder",
               "services": [
                 {
                   "interfaceID":2,
@@ -44,7 +44,7 @@ const std::vector<std::string> META_DATA = {
               ]
             },
             {
-              "className":"OHOS::ImagePlugin::JpegEncoder",
+              "className":"Keels::ImagePlugin::JpegEncoder",
               "services": [
                 {
                   "interfaceID":3,
@@ -71,7 +71,7 @@ const std::vector<std::string> META_DATA = {
           "libraryPath":"libpngplugin.z.so",
           "classes": [
             {
-              "className":"OHOS::ImagePlugin::PngDecoder",
+              "className":"Keels::ImagePlugin::PngDecoder",
               "services": [
                 {
                   "interfaceID":2,
@@ -98,7 +98,7 @@ const std::vector<std::string> META_DATA = {
           "libraryPath":"librawplugin.z.so",
           "classes": [
             {
-              "className":"OHOS::ImagePlugin::RawDecoder",
+              "className":"Keels::ImagePlugin::RawDecoder",
               "services": [
                 {
                   "interfaceID":2,
@@ -125,7 +125,7 @@ const std::vector<std::string> META_DATA = {
           "libraryPath":"libsvgplugin.z.so",
           "classes": [
             {
-              "className":"OHOS::ImagePlugin::SvgDecoder",
+              "className":"Keels::ImagePlugin::SvgDecoder",
               "services": [
                 {
                   "interfaceID":2,
@@ -152,7 +152,7 @@ const std::vector<std::string> META_DATA = {
           "libraryPath":"libwebpplugin.z.so",
           "classes": [
             {
-              "className":"OHOS::ImagePlugin::WebpDecoder",
+              "className":"Keels::ImagePlugin::WebpDecoder",
               "services": [
                 {
                   "interfaceID":2,
@@ -169,7 +169,7 @@ const std::vector<std::string> META_DATA = {
               ]
             },
             {
-              "className":"OHOS::ImagePlugin::WebpEncoder",
+              "className":"Keels::ImagePlugin::WebpEncoder",
               "services": [
                 {
                   "interfaceID":3,
@@ -196,7 +196,7 @@ const std::vector<std::string> META_DATA = {
           "libraryPath":"libbmpplugin.z.so",
           "classes": [
             {
-              "className":"OHOS::ImagePlugin::BmpDecoder",
+              "className":"Keels::ImagePlugin::BmpDecoder",
               "services": [
                 {
                   "interfaceID":2,
@@ -223,7 +223,7 @@ const std::vector<std::string> META_DATA = {
           "libraryPath":"libgifplugin.z.so",
           "classes": [
             {
-              "className":"OHOS::ImagePlugin::GifEncoder",
+              "className":"Keels::ImagePlugin::GifEncoder",
               "services": [
                 {
                   "interfaceID":3,
@@ -250,7 +250,7 @@ const std::vector<std::string> META_DATA = {
           "libraryPath":"libextplugin.z.so",
           "classes": [
             {
-              "className":"OHOS::ImagePlugin::ExtDecoder",
+              "className":"Keels::ImagePlugin::ExtDecoder",
               "services": [
                 {
                   "interfaceID":2,
@@ -267,7 +267,7 @@ const std::vector<std::string> META_DATA = {
               ]
             },
             {
-              "className":"OHOS::ImagePlugin::ExtEncoder",
+              "className":"Keels::ImagePlugin::ExtEncoder",
               "services": [
                 {
                   "interfaceID":3,
@@ -296,7 +296,7 @@ const std::vector<std::string> META_DATA = {
           "libraryPath":"libimageformatagent.z.so",
           "classes": [
             {
-              "className":"OHOS::ImagePlugin::JpegFormatAgent",
+              "className":"Keels::ImagePlugin::JpegFormatAgent",
               "services": [
                 {
                   "interfaceID":1,
@@ -313,7 +313,7 @@ const std::vector<std::string> META_DATA = {
               ]
             },
             {
-              "className":"OHOS::ImagePlugin::PngFormatAgent",
+              "className":"Keels::ImagePlugin::PngFormatAgent",
               "services": [
                 {
                   "interfaceID":1,
@@ -330,7 +330,7 @@ const std::vector<std::string> META_DATA = {
               ]
             },
             {
-              "className":"OHOS::ImagePlugin::GifFormatAgent",
+              "className":"Keels::ImagePlugin::GifFormatAgent",
               "services": [
                 {
                   "interfaceID":1,
@@ -347,7 +347,7 @@ const std::vector<std::string> META_DATA = {
               ]
             },
             {
-              "className":"OHOS::ImagePlugin::HeifFormatAgent",
+              "className":"Keels::ImagePlugin::HeifFormatAgent",
               "services": [
                 {
                   "interfaceID":1,
@@ -364,7 +364,7 @@ const std::vector<std::string> META_DATA = {
               ]
             },
             {
-              "className":"OHOS::ImagePlugin::WebpFormatAgent",
+              "className":"Keels::ImagePlugin::WebpFormatAgent",
               "services": [
                 {
                   "interfaceID":1,
@@ -381,7 +381,7 @@ const std::vector<std::string> META_DATA = {
               ]
             },
             {
-              "className":"OHOS::ImagePlugin::BmpFormatAgent",
+              "className":"Keels::ImagePlugin::BmpFormatAgent",
               "services": [
                 {
                   "interfaceID":1,
@@ -398,7 +398,7 @@ const std::vector<std::string> META_DATA = {
               ]
             },
             {
-              "className":"OHOS::ImagePlugin::WbmpFormatAgent",
+              "className":"Keels::ImagePlugin::WbmpFormatAgent",
               "services": [
                 {
                   "interfaceID":1,
@@ -415,7 +415,7 @@ const std::vector<std::string> META_DATA = {
               ]
             },
             {
-              "className":"OHOS::ImagePlugin::SvgFormatAgent",
+              "className":"Keels::ImagePlugin::SvgFormatAgent",
               "services": [
                 {
                   "interfaceID":1,
@@ -432,7 +432,7 @@ const std::vector<std::string> META_DATA = {
               ]
             },
             {
-              "className":"OHOS::ImagePlugin::RawFormatAgent",
+              "className":"Keels::ImagePlugin::RawFormatAgent",
               "services": [
                 {
                   "interfaceID":1,
@@ -453,6 +453,6 @@ const std::vector<std::string> META_DATA = {
     )"
 };
 } // namespace MultimediaPlugin
-} // namespace OHOS
+} // namespace Keels
 
 #endif // PLUGIN_METADATA_H

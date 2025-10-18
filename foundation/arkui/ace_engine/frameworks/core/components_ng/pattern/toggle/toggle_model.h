@@ -24,7 +24,7 @@
 #include "core/components_ng/pattern/toggle/switch_event_hub.h"
 #include "frameworks/core/components_ng/property/measure_property.h"
 
-namespace OHOS::Ace::NG {
+namespace Keels::Ace::NG {
 
 enum class ToggleType {
     CHECKBOX = 0,
@@ -32,9 +32,9 @@ enum class ToggleType {
     BUTTON,
 };
 
-} // namespace OHOS::Ace::NG
+} // namespace Keels::Ace::NG
 
-namespace OHOS::Ace {
+namespace Keels::Ace {
 
 class ACE_FORCE_EXPORT ToggleModel {
 public:
@@ -65,5 +65,5 @@ private:
     static std::mutex mutex_;
 };
 
-} // namespace OHOS::Ace
+} // namespace Keels::Ace
 #endif // FOUNDATION_ACE_FRAMEWORKS_CORE_COMPONENTS_NG_PATTERNS_TOGGLE_TOGGLE_MODEL_H

@@ -23,7 +23,7 @@
 using namespace testing;
 using namespace testing::ext;
 
-namespace OHOS {
+namespace Keels {
 namespace Rosen {
 
 class RSFlyOutShaderFilterTest : public testing::Test {
@@ -211,4 +211,4 @@ HWTEST_F(RSFlyOutShaderFilterTest, GetBrush001, TestSize.Level1)
     EXPECT_TRUE(brush.GetShaderEffect());
 }
 } // namespace Rosen
-} // namespace OHOS
+} // namespace Keels

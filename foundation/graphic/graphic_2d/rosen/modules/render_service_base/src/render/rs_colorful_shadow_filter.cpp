@@ -19,7 +19,7 @@
 #include "platform/common/rs_log.h"
 #include "src/core/SkOpts.h"
 
-namespace OHOS {
+namespace Keels {
 namespace Rosen {
 RSColorfulShadowFilter::RSColorfulShadowFilter(float blurRadius, float offsetX, float offsetY)
     : RSForegroundEffectFilter(blurRadius), blurRadius_(blurRadius), offsetX_(offsetX), offsetY_(offsetY)
@@ -57,4 +57,4 @@ void RSColorfulShadowFilter::DrawImageRect(Drawing::Canvas& canvas, const std::s
     canvas.DrawImage(*image, 0.f, 0.f, samplingOptions);
 }
 } // namespace Rosen
-} // namespace OHOS
+} // namespace Keels

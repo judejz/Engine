@@ -27,7 +27,7 @@
 
 #include "common/rs_color.h"
 
-namespace OHOS {
+namespace Keels {
 namespace Rosen {
 namespace {
 const uint8_t* g_data = nullptr;
@@ -159,15 +159,15 @@ bool DoNoParameters(const uint8_t* data, size_t size)
     return true;
 }
 } // namespace Rosen
-} // namespace OHOS
+} // namespace Keels
 
 /* Fuzzer entry point */
 extern "C" int LLVMFuzzerTestOneInput(const uint8_t* data, size_t size)
 {
     /* Run your code on data */
-    OHOS::Rosen::DoRSColor(data, size);        // RSColor
-    OHOS::Rosen::DoOperator(data, size);       // operator
-    OHOS::Rosen::DoHaveParameters(data, size); // Have Parameters
-    OHOS::Rosen::DoNoParameters(data, size);   // NoParameters
+    Keels::Rosen::DoRSColor(data, size);        // RSColor
+    Keels::Rosen::DoOperator(data, size);       // operator
+    Keels::Rosen::DoHaveParameters(data, size); // Have Parameters
+    Keels::Rosen::DoNoParameters(data, size);   // NoParameters
     return 0;
 }

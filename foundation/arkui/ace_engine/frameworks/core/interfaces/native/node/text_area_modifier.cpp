@@ -24,7 +24,7 @@
 #include "core/components_ng/pattern/text_field/text_field_model_ng.h"
 #include "core/pipeline/base/element_register.h"
 
-namespace OHOS::Ace::NG {
+namespace Keels::Ace::NG {
 constexpr InputStyle DEFAULT_TEXT_AREA_STYLE = InputStyle::DEFAULT;
 constexpr bool DEFAULT_SELECTION_MENU_HIDDEN = false;
 constexpr uint32_t DEFAULT_MAX_VIEW_LINE = 3;
@@ -130,7 +130,7 @@ void SetTextAreaPlaceholderFont(
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_VOID(frameNode);
     Font font;
-    auto unitEnum = static_cast<OHOS::Ace::DimensionUnit>(size->unit);
+    auto unitEnum = static_cast<Keels::Ace::DimensionUnit>(size->unit);
     if (size->unit >= 0) {
         if (unitEnum == DimensionUnit::CALC) {
             font.fontSize = CalcDimension(size->string, DimensionUnit::CALC);
@@ -298,7 +298,7 @@ void ResetTextAreaFontStyle(NodeHandle node)
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_VOID(frameNode);
-    TextFieldModelNG::SetFontStyle(frameNode, OHOS::Ace::FontStyle::NORMAL);
+    TextFieldModelNG::SetFontStyle(frameNode, Keels::Ace::FontStyle::NORMAL);
 }
 
 void SetTextAreaFontWeight(NodeHandle node, const char* fontWeight)
@@ -312,14 +312,14 @@ void ResetTextAreaFontWeight(NodeHandle node)
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_VOID(frameNode);
-    TextFieldModelNG::SetFontWeight(frameNode, OHOS::Ace::FontWeight::NORMAL);
+    TextFieldModelNG::SetFontWeight(frameNode, Keels::Ace::FontWeight::NORMAL);
 }
 
 void SetTextAreaFontSize(NodeHandle node, const struct ArkUIResourceLength* size)
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_VOID(frameNode);
-    auto unitEnum = static_cast<OHOS::Ace::DimensionUnit>(size->unit);
+    auto unitEnum = static_cast<Keels::Ace::DimensionUnit>(size->unit);
     if (unitEnum == DimensionUnit::CALC) {
         TextFieldModelNG::SetFontSize(frameNode, CalcDimension(size->string, DimensionUnit::CALC));
     } else {
@@ -351,4 +351,4 @@ ArkUITextAreaModifierAPI GetTextAreaModifier()
 
     return modifier;
 }
-} // namespace OHOS::Ace::NG
+} // namespace Keels::Ace::NG

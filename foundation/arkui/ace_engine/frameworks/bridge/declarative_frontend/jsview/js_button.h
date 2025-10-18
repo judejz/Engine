@@ -26,7 +26,7 @@
 #include "frameworks/bridge/declarative_frontend/engine/bindings_defines.h"
 #include "frameworks/bridge/declarative_frontend/jsview/js_container_base.h"
 
-namespace OHOS::Ace::Framework {
+namespace Keels::Ace::Framework {
 class JSButton : public JSContainerBase {
 public:
     static void SetFontSize(const JSCallbackInfo& info);
@@ -73,5 +73,5 @@ private:
     static void ParseButtonRole(const JSRef<JSObject>& optionObj, CreateWithPara& param);
     static bool isLabelButton_;
 };
-} // namespace OHOS::Ace::Framework
+} // namespace Keels::Ace::Framework
 #endif // FRAMEWORKS_BRIDGE_DECLARATIVE_FRONTEND_JS_VIEW_JS_BUTTON_H

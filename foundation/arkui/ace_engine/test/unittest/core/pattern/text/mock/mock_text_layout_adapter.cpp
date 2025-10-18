@@ -15,7 +15,7 @@
 
 #include "core/components_ng/pattern/text/text_layout_adapter.h"
 
-namespace OHOS::Ace::NG {
+namespace Keels::Ace::NG {
 bool TextLayoutadapter::IsLeftToRight(int32_t charOfShowingText)
 {
     return true;
@@ -28,4 +28,4 @@ bool TextLayoutadapter::IsRightTOLeftArabic(int32_t charOfShowingText)
 {
     return false;
 }
-} // namespace OHOS::Ace::NG
+} // namespace Keels::Ace::NG

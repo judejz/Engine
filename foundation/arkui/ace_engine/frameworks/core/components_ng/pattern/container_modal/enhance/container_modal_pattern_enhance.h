@@ -17,7 +17,7 @@
 #define FOUNDATION_ACE_FRAMEWORKS_CORE_COMPONENTS_NG_PATTERNS_CONTAINER_MODAL_CONTAINER_MODAL_PATTERN_ENHANCE_H
 
 #include "core/components_ng/pattern/container_modal/container_modal_pattern.h"
-namespace OHOS::Ace::NG {
+namespace Keels::Ace::NG {
 class ACE_EXPORT ContainerModalPatternEnhance : public ContainerModalPattern {
     DECLARE_ACE_TYPE(ContainerModalPatternEnhance, ContainerModalPattern);
 
@@ -54,5 +54,5 @@ protected:
 private:
     VisibleType controlButtonVisibleBeforeAnim_;
 };
-} // namespace OHOS::Ace::NG
+} // namespace Keels::Ace::NG
 #endif // FOUNDATION_ACE_FRAMEWORKS_CORE_COMPONENTS_NG_PATTERNS_CONTAINER_MODAL_CONTAINER_MODAL_PATTERN_ENHANCE_H

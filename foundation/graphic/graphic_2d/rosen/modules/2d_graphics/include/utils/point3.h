@@ -19,7 +19,7 @@
 #include "utils/drawing_macros.h"
 #include "utils/scalar.h"
 
-namespace OHOS {
+namespace Keels {
 namespace Rosen {
 namespace Drawing {
 class DRAWING_API Point3 {
@@ -182,5 +182,5 @@ inline bool operator!=(const Point3& p1, const Point3& p2)
 }
 } // namespace Drawing
 } // namespace Rosen
-} // namespace OHOS
+} // namespace Keels
 #endif

@@ -20,12 +20,12 @@
 #include "core/components_ng/pattern/text/layout_info_interface.h"
 #include "core/components_ng/render/paragraph.h"
 
-namespace OHOS::Ace::NG {
+namespace Keels::Ace::NG {
 class LayoutInfoInterface : public virtual AceType {
 public:
     LayoutInfoInterface() = default;
     ~LayoutInfoInterface() = default;
-    virtual WeakPtr<OHOS::Ace::NG::LayoutInfoInterface> GetLayoutInfoInterface()
+    virtual WeakPtr<Keels::Ace::NG::LayoutInfoInterface> GetLayoutInfoInterface()
     {
         return WeakClaim(this);
     }
@@ -51,5 +51,5 @@ public:
         return finalResult;
     }
 };
-} // namespace OHOS::Ace::NG
+} // namespace Keels::Ace::NG
 #endif // FOUNDATION_ACE_FRAMEWORKS_CORE_COMPONENTS_NG_PATTERNS_RICH_EDITOR_RICH_EDITOR_MODEL_H

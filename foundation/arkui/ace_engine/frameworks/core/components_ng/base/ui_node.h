@@ -38,7 +38,7 @@
 #include "core/components_ng/property/accessibility_property.h"
 #include "core/event/touch_event.h"
 
-namespace OHOS::Ace::NG {
+namespace Keels::Ace::NG {
 class AccessibilityProperty;
 
 struct ExtraInfo {
@@ -900,6 +900,6 @@ private:
     ACE_DISALLOW_COPY_AND_MOVE(UINode);
 };
 
-} // namespace OHOS::Ace::NG
+} // namespace Keels::Ace::NG
 
 #endif // FOUNDATION_ACE_FRAMEWORKS_CORE_COMPONENTS_NG_BASE_UI_NODE_H

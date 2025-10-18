@@ -17,7 +17,7 @@
 
 #include "core/components_ng/gestures/recognizers/click_recognizer.h"
 
-namespace OHOS::Ace::NG {
+namespace Keels::Ace::NG {
 
 RefPtr<NGGestureRecognizer> TapGesture::CreateRecognizer()
 {
@@ -35,4 +35,4 @@ RefPtr<NGGestureRecognizer> TapGesture::CreateRecognizer()
     return clickRecognizer;
 }
 
-} // namespace OHOS::Ace::NG
+} // namespace Keels::Ace::NG

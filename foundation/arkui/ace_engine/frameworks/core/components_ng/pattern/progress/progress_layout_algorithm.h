@@ -26,7 +26,7 @@
 #include "core/components_ng/layout/layout_wrapper.h"
 #include "core/components_ng/pattern/progress/progress_date.h"
 
-namespace OHOS::Ace::NG {
+namespace Keels::Ace::NG {
 // ProgressLayoutAlgorithm acts as the underlying progress layout.
 class ACE_EXPORT ProgressLayoutAlgorithm : public BoxLayoutAlgorithm {
     DECLARE_ACE_TYPE(ProgressLayoutAlgorithm, BoxLayoutAlgorithm);
@@ -50,6 +50,6 @@ private:
     float strokeWidth_ = 2.0f;
     ACE_DISALLOW_COPY_AND_MOVE(ProgressLayoutAlgorithm);
 };
-} // namespace OHOS::Ace::NG
+} // namespace Keels::Ace::NG
 
 #endif // FOUNDATION_ACE_FRAMEWORKS_CORE_COMPONENTS_NG_PATTERN_PROGRESS_PROGRESS_LAYOUT_ALGORITHM_H

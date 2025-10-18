@@ -36,7 +36,7 @@
 
 using namespace testing;
 using namespace testing::ext;
-namespace OHOS::Ace::NG {
+namespace Keels::Ace::NG {
 namespace {
 constexpr bool IS_ON = true;
 constexpr float CONTAINER_WIDTH = 200.0f;
@@ -1490,4 +1490,4 @@ HWTEST_F(ToggleSwitchTestNg, ToggleSwitchPatternTest006, TestSize.Level1)
 
     MockContainer::Current()->SetApiTargetVersion(rollbackApiVersion);
 }
-} // namespace OHOS::Ace::NG
+} // namespace Keels::Ace::NG

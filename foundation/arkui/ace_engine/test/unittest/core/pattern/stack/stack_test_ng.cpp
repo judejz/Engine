@@ -31,7 +31,7 @@
 
 using namespace testing;
 using namespace testing::ext;
-namespace OHOS::Ace::NG {
+namespace Keels::Ace::NG {
 namespace {
 constexpr float ZERO = 0.0f;
 const OffsetF ORIGIN_POINT(ZERO, ZERO);
@@ -310,4 +310,4 @@ HWTEST_F(StackTestNg, StackTestNgTest003, TestSize.Level1)
     EXPECT_EQ(firstChildWrapper->GetGeometryNode()->GetFrameOffset(),
         OffsetF(HALF_PERCENT_WIDTH, STACK_HEIGHT - SMALL_ITEM_HEIGHT));
 }
-} // namespace OHOS::Ace::NG
+} // namespace Keels::Ace::NG

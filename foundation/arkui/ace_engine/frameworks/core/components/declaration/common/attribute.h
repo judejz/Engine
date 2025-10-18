@@ -20,7 +20,7 @@
 #include "core/event/multimodal/voice_event.h"
 #include "frameworks/core/components/transform/click_spring_effect.h"
 
-namespace OHOS::Ace {
+namespace Keels::Ace {
 
 enum class AttributeTag {
     COMMON_ATTR = 0,
@@ -51,6 +51,6 @@ struct Attribute {
     AttributeTag tag = AttributeTag::DEFAULT;
 };
 
-} // namespace OHOS::Ace
+} // namespace Keels::Ace
 
 #endif // FOUNDATION_ACE_FRAMEWORKS_CORE_COMPONENTS_DECLARATION_COMMON_ATTRIBUTE_H

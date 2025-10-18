@@ -18,7 +18,7 @@
 
 #include "core/components/picker/picker_theme.h"
 
-namespace OHOS::Ace {
+namespace Keels::Ace {
 class ACE_EXPORT MockThemeDefault {
 public:
     MockThemeDefault() = delete;
@@ -53,5 +53,5 @@ public:
         return pickerTheme;
     }
 };
-} // namespace OHOS::Ace
+} // namespace Keels::Ace
 #endif // FOUNDATION_ACE_FRAMEWORKS_CORE_COMPONENTS_NG_TEST_MOCK_THEME_MOCK_THEME_DEFAULT_H

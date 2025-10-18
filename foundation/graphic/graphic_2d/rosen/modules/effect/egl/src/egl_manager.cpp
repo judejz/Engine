@@ -19,7 +19,7 @@
 extern "C" {
 #endif
 
-namespace OHOS {
+namespace Keels {
 namespace Rosen {
 using namespace std;
 
@@ -145,7 +145,7 @@ EGLBoolean EglManager::IsEGLContextInCurrentThread(EGLDisplay display, EGLContex
     return isContextInCurrent;
 }
 } // namespace Rosen
-} // namespace OHOS
+} // namespace Keels
 
 #ifdef __cplusplus
 }

@@ -25,7 +25,7 @@
 #include "base/utils/macros.h"
 #include "core/components/common/layout/constants.h"
 
-namespace OHOS::Ace {
+namespace Keels::Ace {
 
 class ACE_FORCE_EXPORT Alignment final {
 public:
@@ -86,6 +86,6 @@ private:
     double vertical_ = 0.0;
 };
 
-} // namespace OHOS::Ace
+} // namespace Keels::Ace
 
 #endif // FOUNDATION_ACE_FRAMEWORKS_CORE_COMPONENTS_BASE_PROPERTIES_ALIGNMENT_H

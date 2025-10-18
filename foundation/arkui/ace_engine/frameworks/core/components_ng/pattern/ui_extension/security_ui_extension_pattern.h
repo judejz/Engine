@@ -22,7 +22,7 @@
 #include "core/components_ng/pattern/ui_extension/ui_extension_hub.h"
 #include "core/components_ng/pattern/ui_extension/ui_extension_model_ng.h"
 
-namespace OHOS::Ace::NG {
+namespace Keels::Ace::NG {
 class SecurityUIExtensionPattern : public PlatformPattern {
     DECLARE_ACE_TYPE(SecurityUIExtensionPattern, PlatformPattern);
 
@@ -46,10 +46,10 @@ public:
 
     void Initialize(const NG::UIExtensionConfig& config);
     void UnregisterResources();
-    void UpdateWant(const RefPtr<OHOS::Ace::WantWrap>& wantWrap);
+    void UpdateWant(const RefPtr<Keels::Ace::WantWrap>& wantWrap);
     void UpdateWant(const AAFwk::Want& want);
-    void SetWantWrap(const RefPtr<OHOS::Ace::WantWrap>& wantWrap);
-    RefPtr<OHOS::Ace::WantWrap> GetWantWrap();
+    void SetWantWrap(const RefPtr<Keels::Ace::WantWrap>& wantWrap);
+    RefPtr<Keels::Ace::WantWrap> GetWantWrap();
     void MountPlaceholderNode();
     void RemovePlaceholderNode();
     void OnConnect();
@@ -116,7 +116,7 @@ private:
     bool CheckConstraint();
 
     RefPtr<FrameNode> placeholderNode_ = nullptr;
-    RefPtr<OHOS::Ace::WantWrap> curWant_;
+    RefPtr<Keels::Ace::WantWrap> curWant_;
     RefPtr<FrameNode> contentNode_;
     RefPtr<SessionWrapper> sessionWrapper_;
     RefPtr<AccessibilitySessionAdapterUIExtension> accessibilitySessionAdapter_;
@@ -134,5 +134,5 @@ private:
 
     ACE_DISALLOW_COPY_AND_MOVE(SecurityUIExtensionPattern);
 };
-} // namespace OHOS::Ace::NG
+} // namespace Keels::Ace::NG
 #endif // FOUNDATION_ACE_FRAMEWORKS_CORE_COMPONENTS_NG_PATTERN_UI_EXTENSION_SECURITY_UI_EXTENSION_PATTERN_H

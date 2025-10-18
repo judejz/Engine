@@ -21,7 +21,7 @@
 #include "core/components_ng/render/drawing_prop_convertor.h"
 #include "core/pipeline_ng/pipeline_context.h"
 
-namespace OHOS::Ace::NG {
+namespace Keels::Ace::NG {
 
 namespace {
 
@@ -438,4 +438,4 @@ SizeF ImagePainter::CalculateBgImageSize(
     return sizeRet;
 }
 
-} // namespace OHOS::Ace::NG
+} // namespace Keels::Ace::NG

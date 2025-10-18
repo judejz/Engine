@@ -30,7 +30,7 @@
 #include "core/components_ng/pattern/ui_extension/ui_extension_model_ng.h"
 #include "interfaces/include/ws_common.h"
 
-namespace OHOS::Ace {
+namespace Keels::Ace {
 UIExtensionModel* UIExtensionModel::GetInstance()
 {
     if (!Container::IsCurrentUseNewPipeline()) {
@@ -39,9 +39,9 @@ UIExtensionModel* UIExtensionModel::GetInstance()
     static NG::UIExtensionModelNG instance;
     return &instance;
 }
-} // namespace OHOS::Ace
+} // namespace Keels::Ace
 
-namespace OHOS::Ace::Framework {
+namespace Keels::Ace::Framework {
 void JSUIExtensionProxy::JSBind(BindingTarget globalObj)
 {
     JSClass<JSUIExtensionProxy>::Declare("UIExtensionProxy ");
@@ -338,7 +338,7 @@ void JSUIExtension::Create(const JSCallbackInfo& info)
         return;
     }
     auto wantObj = JSRef<JSObject>::Cast(info[0]);
-    RefPtr<OHOS::Ace::WantWrap> want = CreateWantWrapFromNapiValue(wantObj);
+    RefPtr<Keels::Ace::WantWrap> want = CreateWantWrapFromNapiValue(wantObj);
 
     bool transferringCaller = false;
     bool densityDpi = false;
@@ -546,4 +546,4 @@ void JSUIExtension::OnTerminated(const JSCallbackInfo& info)
     };
     UIExtensionModel::GetInstance()->SetOnTerminated(std::move(onTerminated));
 }
-} // namespace OHOS::Ace::Framework
+} // namespace Keels::Ace::Framework

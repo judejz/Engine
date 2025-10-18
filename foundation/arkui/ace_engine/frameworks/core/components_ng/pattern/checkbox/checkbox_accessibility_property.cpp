@@ -19,7 +19,7 @@
 #include "core/components_ng/base/frame_node.h"
 #include "core/components_ng/pattern/checkbox/checkbox_pattern.h"
 
-namespace OHOS::Ace::NG {
+namespace Keels::Ace::NG {
 bool CheckBoxAccessibilityProperty::IsCheckable() const
 {
     return true;
@@ -42,4 +42,4 @@ std::string CheckBoxAccessibilityProperty::GetText() const
     auto checkBoxEventHub = frameNode->GetEventHub<NG::CheckBoxEventHub>();
     return checkBoxEventHub ? checkBoxEventHub->GetName() : "";
 }
-} // namespace OHOS::Ace::NG
+} // namespace Keels::Ace::NG

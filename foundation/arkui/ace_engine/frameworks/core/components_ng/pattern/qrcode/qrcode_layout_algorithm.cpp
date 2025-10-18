@@ -26,7 +26,7 @@
 #include "core/components_ng/property/measure_utils.h"
 #include "core/pipeline_ng/pipeline_context.h"
 
-namespace OHOS::Ace::NG {
+namespace Keels::Ace::NG {
 namespace {
 constexpr Dimension DEFAULT_SIZE = 240.0_vp;
 constexpr int32_t PLATFORM_VERSION_11 = 11;
@@ -81,4 +81,4 @@ std::optional<SizeF> QRCodeLayoutAlgorithm::MeasureContent(
         return idealSize;
     }
 }
-} // namespace OHOS::Ace::NG
+} // namespace Keels::Ace::NG

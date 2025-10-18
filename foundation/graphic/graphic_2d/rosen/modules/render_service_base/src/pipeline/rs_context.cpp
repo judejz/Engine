@@ -18,7 +18,7 @@
 #include "pipeline/rs_render_node.h"
 #include "platform/common/rs_log.h"
 
-namespace OHOS::Rosen {
+namespace Keels::Rosen {
 void RSContext::RegisterAnimatingRenderNode(const std::shared_ptr<RSRenderNode>& nodePtr)
 {
     NodeId id = nodePtr->GetId();
@@ -87,4 +87,4 @@ void RSContext::AddSyncFinishAnimationList(NodeId nodeId, AnimationId animationI
 {
     needSyncFinishAnimationList_.push_back({ nodeId, animationId });
 }
-} // namespace OHOS::Rosen
+} // namespace Keels::Rosen

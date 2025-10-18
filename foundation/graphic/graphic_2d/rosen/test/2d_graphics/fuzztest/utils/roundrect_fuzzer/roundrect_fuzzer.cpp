@@ -22,7 +22,7 @@
 #include "get_object.h"
 #include "utils/round_rect.h"
 
-namespace OHOS {
+namespace Keels {
 namespace Rosen {
 namespace Drawing {
 namespace {
@@ -84,14 +84,14 @@ void RoundRectFuzzTest001(const uint8_t* data, size_t size)
 }
 } // namespace Drawing
 } // namespace Rosen
-} // namespace OHOS
+} // namespace Keels
 
 /* Fuzzer entry point */
 extern "C" int LLVMFuzzerTestOneInput(const uint8_t* data, size_t size)
 {
     /* Run your code on data */
-    OHOS::Rosen::Drawing::RoundRectFuzzTest000(data, size);
-    OHOS::Rosen::Drawing::RoundRectFuzzTest001(data, size);
+    Keels::Rosen::Drawing::RoundRectFuzzTest000(data, size);
+    Keels::Rosen::Drawing::RoundRectFuzzTest001(data, size);
 
     return 0;
 }

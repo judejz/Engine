@@ -32,7 +32,7 @@
 using namespace testing;
 using namespace testing::ext;
 
-namespace OHOS::Ace {
+namespace Keels::Ace {
 namespace {
 const Dimension TEST { 0.0, DimensionUnit::PX };
 const std::pair<Dimension, Dimension> START_POINT = { 10.0_vp, 10.0_vp };
@@ -117,4 +117,4 @@ HWTEST_F(PolygonPainterTestNg, PolygonPainterTestNg002, TestSize.Level1)
     EXPECT_TRUE(polygonPaintProperty.HasStrokeWidth());
     EXPECT_FALSE(polygonPaintProperty.GetPointsValue().empty());
 }
-} // namespace OHOS::Ace
+} // namespace Keels::Ace

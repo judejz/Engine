@@ -37,7 +37,7 @@
 #undef LOG_TAG
 #define LOG_TAG "PngDecoder"
 
-namespace OHOS {
+namespace Keels {
 namespace ImagePlugin {
 using namespace MultimediaPlugin;
 using namespace Media;
@@ -271,7 +271,7 @@ bool AllocBufferForDmaType(DecodeContext& context, uint64_t byteCount, PngImageI
     }
     void* nativeBuffer = sb.GetRefPtr();
     int32_t err = ImageUtils::SurfaceBuffer_Reference(nativeBuffer);
-    if (err != OHOS::GSERROR_OK) {
+    if (err != Keels::GSERROR_OK) {
         IMAGE_LOGE("NativeBufferReference failed");
         return false;
     }
@@ -1133,4 +1133,4 @@ void PngDecoder::DealNinePatch(const PixelDecodeOptions& opts)
     }
 }
 } // namespace ImagePlugin
-} // namespace OHOS
+} // namespace Keels

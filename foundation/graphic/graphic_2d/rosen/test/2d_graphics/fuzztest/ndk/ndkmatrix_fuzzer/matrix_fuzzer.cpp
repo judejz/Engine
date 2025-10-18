@@ -24,7 +24,7 @@
 #include "drawing_rect.h"
 #include "drawing_types.h"
 
-namespace OHOS {
+namespace Keels {
 namespace Rosen {
 namespace {
 constexpr size_t DATA_MIN_SIZE = 2;
@@ -247,16 +247,16 @@ void NativeMatrixTest005(const uint8_t* data, size_t size)
 
 } // namespace Drawing
 } // namespace Rosen
-} // namespace OHOS
+} // namespace Keels
 
 /* Fuzzer entry point */
 extern "C" int LLVMFuzzerTestOneInput(const uint8_t* data, size_t size)
 {
     /* Run your code on data */
-    OHOS::Rosen::Drawing::NativeMatrixTest001(data, size);
-    OHOS::Rosen::Drawing::NativeMatrixTest002(data, size);
-    OHOS::Rosen::Drawing::NativeMatrixTest003(data, size);
-    OHOS::Rosen::Drawing::NativeMatrixTest004(data, size);
-    OHOS::Rosen::Drawing::NativeMatrixTest005(data, size);
+    Keels::Rosen::Drawing::NativeMatrixTest001(data, size);
+    Keels::Rosen::Drawing::NativeMatrixTest002(data, size);
+    Keels::Rosen::Drawing::NativeMatrixTest003(data, size);
+    Keels::Rosen::Drawing::NativeMatrixTest004(data, size);
+    Keels::Rosen::Drawing::NativeMatrixTest005(data, size);
     return 0;
 }

@@ -18,7 +18,7 @@
 
 #include "core/components_ng/property/accessibility_property.h"
 
-namespace OHOS::Ace::NG {
+namespace Keels::Ace::NG {
 class SliderAccessibilityProperty : public AccessibilityProperty {
     DECLARE_ACE_TYPE(SliderAccessibilityProperty, AccessibilityProperty);
 
@@ -46,6 +46,6 @@ public:
 private:
     ACE_DISALLOW_COPY_AND_MOVE(SliderAccessibilityProperty);
 };
-} // namespace OHOS::Ace::NG
+} // namespace Keels::Ace::NG
 
 #endif

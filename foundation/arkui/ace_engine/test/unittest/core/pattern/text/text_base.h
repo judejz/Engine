@@ -70,7 +70,7 @@
 #undef private
 #undef protected
 
-namespace OHOS::Ace::NG {
+namespace Keels::Ace::NG {
 using namespace testing;
 using namespace testing::ext;
 
@@ -171,7 +171,7 @@ const std::string MULTIPLE_SPAN2 = "Span2\n";
 const std::string MULTIPLE_SPAN3 = "Span3\n";
 const std::string MULTIPLE_SPAN4 = "Span4";
 using OnClickCallback = std::function<void(const BaseEventInfo* info)>;
-using DragDropBaseCallback = std::function<DragDropBaseInfo(const RefPtr<OHOS::Ace::DragEvent>&, const std::string&)>;
+using DragDropBaseCallback = std::function<DragDropBaseInfo(const RefPtr<Keels::Ace::DragEvent>&, const std::string&)>;
 constexpr uint32_t CODE1 = 6;
 constexpr uint32_t CODE2 = 10000;
 constexpr uint32_t CODE3 = 111888;
@@ -221,8 +221,8 @@ public:
 protected:
     static void onClickFunc(const BaseEventInfo* info);
     static void onRemoteMessage();
-    static void OnDragDropFunction(const RefPtr<OHOS::Ace::DragEvent>&, const std::string&);
-    static DragDropBaseInfo OnDragStartFunction(const RefPtr<OHOS::Ace::DragEvent>&, const std::string&);
+    static void OnDragDropFunction(const RefPtr<Keels::Ace::DragEvent>&, const std::string&);
+    static DragDropBaseInfo OnDragStartFunction(const RefPtr<Keels::Ace::DragEvent>&, const std::string&);
     static void SuppressMockParagraph();
     static std::pair<RefPtr<FrameNode>, RefPtr<TextPattern>> Init();
     static void TestUpdateScenario(const RefPtr<TextPattern>& pattern);
@@ -232,6 +232,6 @@ protected:
     static void SetPaintMethodModifier(TextPaintMethod& textPaintMethod);
     static void UpdateTextLayoutProperty(RefPtr<TextLayoutProperty> textLayoutProperty);
 };
-} // namespace OHOS::Ace::NG
+} // namespace Keels::Ace::NG
 
 #endif // FOUNDATION_ACE_TEST_UNITTEST_CORE_PATTERN_TEXTFIELD_TEXTINPUT_TEST_NG_H

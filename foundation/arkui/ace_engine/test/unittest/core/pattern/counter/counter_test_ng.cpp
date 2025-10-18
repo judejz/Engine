@@ -34,7 +34,7 @@
 using namespace testing;
 using namespace testing::ext;
 
-namespace OHOS::Ace::NG {
+namespace Keels::Ace::NG {
 namespace {
 constexpr Dimension WIDTH = 10.0_vp;
 constexpr Dimension HEIGHT = 10.0_vp;
@@ -306,4 +306,4 @@ HWTEST_F(CounterTestNg, CounterPatternTest011, TestSize.Level1)
     EXPECT_EQ(addRenderContext->GetOpacityValue(-1), BUTTON_ALPHA_DISABLED);
     EXPECT_EQ(subRenderContext->GetOpacityValue(-1), BUTTON_ALPHA_DISABLED);
 }
-} // namespace OHOS::Ace::NG
+} // namespace Keels::Ace::NG

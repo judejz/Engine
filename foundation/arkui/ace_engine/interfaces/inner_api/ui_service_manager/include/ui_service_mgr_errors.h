@@ -18,7 +18,7 @@
 
 #include "errors.h"
 
-namespace OHOS {
+namespace Keels {
 namespace Ace {
 enum {
     /**
@@ -41,5 +41,5 @@ enum UiServiceErrorCode {
     NO_CALLBACK_FOR_KEY,
 };
 } // namespace Ace
-} // namespace OHOS
+} // namespace Keels
 #endif // OHOS_AAFWK_UI_SERVICE_MANAGER_ERRORS_H

@@ -25,7 +25,7 @@
 using namespace testing;
 using namespace testing::ext;
 
-namespace OHOS {
+namespace Keels {
 namespace Rosen {
 namespace {
 sptr<VSyncGenerator> vsyncGenerator = CreateVSyncGenerator();
@@ -95,4 +95,4 @@ HWTEST_F(HgmVSyncGeneratorControllerTest, GetCurrentRate, TestSize.Level1)
     EXPECT_EQ(controller->GetCurrentRate(), 60);
 }
 } // namespace Rosen
-} // namespace OHOS
+} // namespace Keels

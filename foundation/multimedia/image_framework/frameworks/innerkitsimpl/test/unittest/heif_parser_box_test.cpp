@@ -26,7 +26,7 @@
 #include "item_property_hvcc_box.h"
 
 using namespace testing::ext;
-namespace OHOS {
+namespace Keels {
 namespace ImagePlugin {
 class HeifParserBoxTest : public testing::Test {
 public:
@@ -441,4 +441,4 @@ HWTEST_F(HeifParserBoxTest, ReadDataTest001, TestSize.Level3)
     GTEST_LOG_(INFO) << "HeifParserBoxTest: ReadDataTest001 end";
 }
 } // namespace ImagePlugin
-} // namespace OHOS
+} // namespace Keels

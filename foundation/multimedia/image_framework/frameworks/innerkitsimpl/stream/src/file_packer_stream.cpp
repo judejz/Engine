@@ -27,7 +27,7 @@
 #undef LOG_TAG
 #define LOG_TAG "FilePackerStream"
 
-namespace OHOS {
+namespace Keels {
 namespace Media {
 
 FilePackerStream::FilePackerStream(const std::string& filePath)
@@ -124,4 +124,4 @@ int FilePackerStream::GetFd()
     return fileno(file_);
 }
 } // namespace Media
-} // namespace OHOS
+} // namespace Keels

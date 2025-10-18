@@ -24,7 +24,7 @@ constexpr uint32_t RENDERINGSTRATEGY_MULTIPLE_COLOR = 1;
 constexpr uint32_t RENDERINGSTRATEGY_MULTIPLE_OPACITY = 2;
 }; // namespace
 
-namespace OHOS::Ace::NG {
+namespace Keels::Ace::NG {
 #define UPDATE_TEXT_STYLE(group, name, func)             \
     do {                                                 \
         if ((group)->prop##name.has_value()) {           \
@@ -221,4 +221,4 @@ void FontStyle::UpdateColorByResourceId()
         std::for_each(colors.begin(), colors.end(), [](Color& cl) { cl.UpdateColorByResourceId(); });
     }
 }
-} // namespace OHOS::Ace::NG
+} // namespace Keels::Ace::NG

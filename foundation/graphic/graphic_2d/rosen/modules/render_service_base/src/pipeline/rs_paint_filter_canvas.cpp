@@ -22,7 +22,7 @@
 
 #include "platform/common/rs_log.h"
 
-namespace OHOS {
+namespace Keels {
 namespace Rosen {
 
 using namespace Drawing;
@@ -1557,4 +1557,4 @@ void RSPaintFilterCanvas::SetBrightnessRatio(float brightnessRatio)
     brightnessRatio_ = brightnessRatio;
 }
 } // namespace Rosen
-} // namespace OHOS
+} // namespace Keels

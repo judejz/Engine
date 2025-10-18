@@ -17,7 +17,7 @@
 #define FOUNDATION_ACE_FRAMEWORKS_CORE_COMPONENTS_NG_PATTERN_TEXT_AREA_TEXT_AREA_PATTERN_H
 
 #include "core/components_ng/pattern/text_field/text_field_layout_algorithm.h"
-namespace OHOS::Ace::NG {
+namespace Keels::Ace::NG {
 class TextAreaLayoutAlgorithm : public TextFieldLayoutAlgorithm {
     DECLARE_ACE_TYPE(TextAreaLayoutAlgorithm, TextFieldLayoutAlgorithm);
 
@@ -35,6 +35,6 @@ protected:
     bool CreateParagraphEx(const TextStyle& textStyle, const std::string& content,
         const LayoutConstraintF& contentConstraint, LayoutWrapper* layoutWrapper) override;
 };
-} // namespace OHOS::Ace::NG
+} // namespace Keels::Ace::NG
 
 #endif // FOUNDATION_ACE_FRAMEWORKS_CORE_COMPONENTS_NG_PATTERN_TEXT_AREA_TEXT_AREA_PATTERN_H

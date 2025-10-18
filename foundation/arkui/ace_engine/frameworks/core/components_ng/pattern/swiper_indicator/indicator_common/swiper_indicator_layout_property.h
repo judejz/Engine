@@ -20,7 +20,7 @@
 #include "core/components/common/layout/constants.h"
 #include "core/components_ng/layout/layout_property.h"
 
-namespace OHOS::Ace::NG {
+namespace Keels::Ace::NG {
 struct IndicatorLayoutStyle {
     ACE_DEFINE_PROPERTY_GROUP_ITEM(Left, Dimension);
     ACE_DEFINE_PROPERTY_GROUP_ITEM(Top, Dimension);
@@ -77,6 +77,6 @@ public:
     ACE_DEFINE_PROPERTY_ITEM_WITH_GROUP(
         DigitIndicatorLayoutStyle, SelectedFontWeight, FontWeight, PROPERTY_UPDATE_MEASURE_SELF);
 };
-} // namespace OHOS::Ace::NG
+} // namespace Keels::Ace::NG
 
 #endif // FOUNDATION_ACE_FRAMEWORKS_CORE_COMPONENTS_NG_PATTERN_SWIPER_INDICATOR_SWIPER_INDICATOR_LAYOUT_PROPERTY_H

@@ -19,7 +19,7 @@
 #include "base/memory/referenced.h"
 #include "core/components_ng/image_provider/image_object.h"
 
-namespace OHOS::Ace::NG {
+namespace Keels::Ace::NG {
 
 class StaticImageObject : public ImageObject {
     DECLARE_ACE_TYPE(StaticImageObject, ImageObject);
@@ -39,6 +39,6 @@ private:
     ACE_DISALLOW_COPY_AND_MOVE(StaticImageObject);
 };
 
-} // namespace OHOS::Ace::NG
+} // namespace Keels::Ace::NG
 
 #endif // FOUNDATION_ACE_FRAMEWORKS_CORE_COMPONENTS_NG_IMAGE_PROVIDER_STATIC_IMAGE_OBJECT_NG_H

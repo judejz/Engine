@@ -20,7 +20,7 @@
 
 #include "base/geometry/ng/offset_t.h"
 
-namespace OHOS::Ace::NG {
+namespace Keels::Ace::NG {
 template<typename T>
 class PointT {
 public:
@@ -96,6 +96,6 @@ private:
 };
 
 using PointF = PointT<float>;
-} // namespace OHOS::Ace::NG
+} // namespace Keels::Ace::NG
 
 #endif // FOUNDATION_ACE_FRAMEWORKS_BASE_GEOMETRY_NG_PointT_H

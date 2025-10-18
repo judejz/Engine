@@ -22,8 +22,8 @@
 #include "pixel_convert_adapter.h"
 
 using namespace testing::ext;
-using namespace OHOS::Media;
-namespace OHOS {
+using namespace Keels::Media;
+namespace Keels {
 namespace Multimedia {
 const uint8_t red = 0xFF;
 const uint8_t green = 0x8F;
@@ -1726,10 +1726,10 @@ HWTEST_F(PixelMapTest, PixelMapTest030, TestSize.Level3)
     info.pixelFormat = PixelFormat::ALPHA_8;
     info.colorSpace = ColorSpace::SRGB;
     pixelMap.SetImageInfo(info);
-    OHOS::ColorManager::ColorSpace grColorSpace =
-        OHOS::ColorManager::ColorSpace(OHOS::ColorManager::ColorSpaceName::SRGB);
+    Keels::ColorManager::ColorSpace grColorSpace =
+        Keels::ColorManager::ColorSpace(Keels::ColorManager::ColorSpaceName::SRGB);
     pixelMap.InnerSetColorSpace(grColorSpace);
-    OHOS::ColorManager::ColorSpace outColorSpace = pixelMap.InnerGetGrColorSpace();
+    Keels::ColorManager::ColorSpace outColorSpace = pixelMap.InnerGetGrColorSpace();
     pixelMap.InnerSetColorSpace(outColorSpace);
     ASSERT_NE(&outColorSpace, nullptr);
     GTEST_LOG_(INFO) << "ImagePixelMapTest: ImagePixelMap039 InnerSetColorSpace end";
@@ -1751,10 +1751,10 @@ HWTEST_F(PixelMapTest, InnerGetGrColorSpacePtrTest, TestSize.Level3)
     info.pixelFormat = PixelFormat::ALPHA_8;
     info.colorSpace = ColorSpace::SRGB;
     pixelMap.SetImageInfo(info);
-    OHOS::ColorManager::ColorSpace grColorSpace =
-        OHOS::ColorManager::ColorSpace(OHOS::ColorManager::ColorSpaceName::SRGB);
+    Keels::ColorManager::ColorSpace grColorSpace =
+        Keels::ColorManager::ColorSpace(Keels::ColorManager::ColorSpaceName::SRGB);
     pixelMap.InnerSetColorSpace(grColorSpace);
-    std::shared_ptr<OHOS::ColorManager::ColorSpace> outColorSpace = pixelMap.InnerGetGrColorSpacePtr();
+    std::shared_ptr<Keels::ColorManager::ColorSpace> outColorSpace = pixelMap.InnerGetGrColorSpacePtr();
     ASSERT_NE(outColorSpace, nullptr);
     GTEST_LOG_(INFO) << "ImagePixelMapTest: InnerGetGrColorSpacePtrTest InnerSetColorSpace end";
 }
@@ -2272,4 +2272,4 @@ HWTEST_F(PixelMapTest, ConvertAlphaFormatTest008, TestSize.Level3)
     GTEST_LOG_(INFO) << "ImagePixelMapTest: ConvertAlphaFormatTest008 end";
 }
 } // namespace Multimedia
-} // namespace OHOS
+} // namespace Keels

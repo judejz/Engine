@@ -19,27 +19,27 @@
 #include "core/pipeline/container_window_manager.h"
 #include "core/pipeline_ng/pipeline_context.h"
 
-namespace OHOS::Rosen {
+namespace Keels::Rosen {
 // defined in js_window_utils.cpp
 void ConvertJSSystemBarStyleToSystemBarProperties(napi_env env, napi_value jsObject,
     std::map<WindowType, SystemBarProperty>& properties, std::map<WindowType, SystemBarPropertyFlag>& propertyFlags);
-} // namespace OHOS::Rosen
+} // namespace Keels::Rosen
 
 namespace {
 std::string GetStatusBarContentColor(
-    const std::map<OHOS::Rosen::WindowType, OHOS::Rosen::SystemBarProperty>& properties)
+    const std::map<Keels::Rosen::WindowType, Keels::Rosen::SystemBarProperty>& properties)
 {
-    auto it = properties.find(OHOS::Rosen::WindowType::WINDOW_TYPE_STATUS_BAR);
+    auto it = properties.find(Keels::Rosen::WindowType::WINDOW_TYPE_STATUS_BAR);
     if (it == properties.end()) {
         return "None";
     }
-    return OHOS::Ace::Color(it->second.contentColor_).ToString();
+    return Keels::Ace::Color(it->second.contentColor_).ToString();
 }
 
 std::string GetStatusBarContentColorFlag(
-    const std::map<OHOS::Rosen::WindowType, OHOS::Rosen::SystemBarPropertyFlag>& propertyFlags)
+    const std::map<Keels::Rosen::WindowType, Keels::Rosen::SystemBarPropertyFlag>& propertyFlags)
 {
-    auto it = propertyFlags.find(OHOS::Rosen::WindowType::WINDOW_TYPE_STATUS_BAR);
+    auto it = propertyFlags.find(Keels::Rosen::WindowType::WINDOW_TYPE_STATUS_BAR);
     if (it == propertyFlags.end()) {
         return "None";
     }
@@ -47,7 +47,7 @@ std::string GetStatusBarContentColorFlag(
 }
 } // namespace
 
-namespace OHOS::Ace {
+namespace Keels::Ace {
 RefPtr<SystemBarStyle> SystemBarStyle::CreateStyleFromJsObj(void* env, void* value)
 {
     auto style = AceType::MakeRefPtr<SystemBarStyleOhos>();
@@ -85,4 +85,4 @@ void SystemBarStyleOhos::SetSystemBarStyle(const sptr<Rosen::Window>& window, co
         GetStatusBarContentColor(tempStyle->properties_).c_str(),
         GetStatusBarContentColorFlag(tempStyle->propertyFlags_).c_str());
 }
-} // namespace OHOS::Ace
+} // namespace Keels::Ace

@@ -26,7 +26,7 @@
 using namespace testing;
 using namespace testing::ext;
 
-namespace OHOS::Rosen {
+namespace Keels::Rosen {
 class RSRenderServiceStubTest : public testing::Test {
 public:
     static void SetUpTestCase();
@@ -101,4 +101,4 @@ HWTEST_F(RSRenderServiceStubTest, TestRSRenderServiceStub003, TestSize.Level1)
     int res = stub_->OnRemoteRequest(-1, data, reply, option);
     ASSERT_EQ(res, IPC_STUB_UNKNOW_TRANS_ERR);
 }
-} // namespace OHOS::Rosen
+} // namespace Keels::Rosen

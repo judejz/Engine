@@ -13,11 +13,11 @@
  * limitations under the License.
  */
 #include "image_packer_ex.h"
-namespace OHOS {
+namespace Keels {
 namespace Media {
 uint32_t ImagePackerEx::StartPacking(PackerStream& outputStream, const PackOption& option)
 {
     return StartPackingAdapter(outputStream, option);
 }
 } // namespace Media
-} // namespace OHOS
+} // namespace Keels

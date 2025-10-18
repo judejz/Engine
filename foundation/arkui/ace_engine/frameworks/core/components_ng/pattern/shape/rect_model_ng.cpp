@@ -24,7 +24,7 @@
 #include "core/components_ng/pattern/shape/rect_pattern.h"
 #include "core/components_v2/inspector/inspector_constants.h"
 
-namespace OHOS::Ace {
+namespace Keels::Ace {
 
 std::unique_ptr<RectModel> RectModel::instance_ = nullptr;
 std::mutex RectModel::mutex_;
@@ -48,9 +48,9 @@ RectModel* RectModel::GetInstance()
     return instance_.get();
 }
 
-} // namespace OHOS::Ace
+} // namespace Keels::Ace
 
-namespace OHOS::Ace::NG {
+namespace Keels::Ace::NG {
 
 void RectModelNG::Create()
 {
@@ -220,5 +220,5 @@ void RectModelNG::UpdateRadius(FrameNode* frameNode, const Radius& radius)
         castRectPaintProperty->UpdateBottomRightRadius(radius);
     }
 }
-} // namespace OHOS::Ace::NG
+} // namespace Keels::Ace::NG
 #endif // FOUNDATION_ACE_FRAMEWORKS_CORE_COMPONENTS_NG_PATTERNS_SHAPE_RECT_MODEL_NG_CPP

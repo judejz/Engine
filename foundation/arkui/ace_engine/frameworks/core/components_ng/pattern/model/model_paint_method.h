@@ -26,7 +26,7 @@
 #include "core/components_ng/render/drawing.h"
 #include "core/components_ng/render/node_paint_method.h"
 
-namespace OHOS::Ace::NG {
+namespace Keels::Ace::NG {
 
 class ACE_EXPORT ModelPaintMethod : public NodePaintMethod {
     DECLARE_ACE_TYPE(ModelPaintMethod, NodePaintMethod)
@@ -44,6 +44,6 @@ private:
     ACE_DISALLOW_COPY_AND_MOVE(ModelPaintMethod);
 };
 
-} // namespace OHOS::Ace::NG
+} // namespace Keels::Ace::NG
 
 #endif // FOUNDATION_ACE_FRAMEWORKS_CORE_COMPONENTS_NG_PATTERN_MODEL_MODEL_PAINT_METHOD_H

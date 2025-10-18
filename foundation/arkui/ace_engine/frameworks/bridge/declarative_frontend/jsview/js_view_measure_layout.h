@@ -23,7 +23,7 @@
 #include "core/components_ng/pattern/custom/custom_measure_layout_param.h"
 #include "frameworks/bridge/declarative_frontend/engine/js_ref_ptr.h"
 
-namespace OHOS::Ace::Framework {
+namespace Keels::Ace::Framework {
 
 // used for deprecated ets interface onMeasure and onLayout
 class JSMeasureLayoutParam : public NG::MeasureLayoutParam {
@@ -85,6 +85,6 @@ public:
 #endif
 };
 
-} // namespace OHOS::Ace::Framework
+} // namespace Keels::Ace::Framework
 
 #endif // FRAMEWORKS_BRIDGE_DECLARATIVE_FRONTEND_JS_VIEW_JS_VIEW_MEASURE_LAYOUT_H

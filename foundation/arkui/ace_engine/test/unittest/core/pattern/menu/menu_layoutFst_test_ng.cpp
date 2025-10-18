@@ -60,9 +60,9 @@
 
 using namespace testing;
 using namespace testing::ext;
-using namespace OHOS::Ace::Framework;
+using namespace Keels::Ace::Framework;
 
-namespace OHOS::Ace::NG {
+namespace Keels::Ace::NG {
 namespace {
 const InspectorFilter filter;
 constexpr int32_t TARGET_ID = 3;
@@ -1829,4 +1829,4 @@ HWTEST_F(MenuLayout1TestNg, MenuLayoutAlgorithmTestNg045, TestSize.Level1)
     CHECK_NULL_VOID(menuPattern);
     layoutAlgorithm->InitHierarchicalParameters(false, menuPattern);
 }
-} // namespace OHOS::Ace::NG
+} // namespace Keels::Ace::NG

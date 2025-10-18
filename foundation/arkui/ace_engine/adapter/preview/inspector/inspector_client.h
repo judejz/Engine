@@ -21,7 +21,7 @@
 #include <utility>
 #include <vector>
 
-namespace OHOS::Ace::Framework {
+namespace Keels::Ace::Framework {
 using AssembleJSONTreeCallback = std::function<bool(std::string& jsonTreeStr)>;
 using AssembleDefaultJSONTreeCallback = std::function<bool(std::string& jsonTreeStr)>;
 using OperateComponentCallback = std::function<bool(const std::string& attrsJson)>;
@@ -56,6 +56,6 @@ private:
     FastPreviewErrorCallback onError_;
 };
 
-} // namespace OHOS::Ace::Framework
+} // namespace Keels::Ace::Framework
 
 #endif // FOUNDATION_ACE_ADAPTER_PREVIEW_INSPECTOR_INSPECTOR_CLIENT_H

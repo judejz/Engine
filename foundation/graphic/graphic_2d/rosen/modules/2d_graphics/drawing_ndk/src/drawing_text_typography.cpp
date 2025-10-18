@@ -40,7 +40,7 @@
 #ifndef USE_GRAPHIC_TEXT_GINE
 using namespace rosen;
 #else
-using namespace OHOS::Rosen;
+using namespace Keels::Rosen;
 
 namespace {
 __attribute__((constructor)) void init()
@@ -54,7 +54,7 @@ __attribute__((constructor)) void init()
 } // namespace
 #endif
 
-static std::shared_ptr<OHOS::Rosen::Drawing::ObjectMgr> objectMgr = OHOS::Rosen::Drawing::ObjectMgr::GetInstance();
+static std::shared_ptr<Keels::Rosen::Drawing::ObjectMgr> objectMgr = Keels::Rosen::Drawing::ObjectMgr::GetInstance();
 static std::map<void*, size_t> arrSizeMgr;
 static std::shared_mutex arrSizeMgrMutex;
 
@@ -403,7 +403,7 @@ OH_Drawing_TypographyCreate* OH_Drawing_CreateTypographyHandler(
     std::unique_ptr<TypographyCreate> handler;
     const TypographyStyle* typoStyle = ConvertToOriginalText<TypographyStyle>(style);
 
-    if (auto fc = OHOS::Rosen::Drawing::FontCollectionMgr::GetInstance().Find(fontCollection)) {
+    if (auto fc = Keels::Rosen::Drawing::FontCollectionMgr::GetInstance().Find(fontCollection)) {
 #ifndef USE_GRAPHIC_TEXT_GINE
         handler = TypographyCreate::CreateRosenBuilder(*typoStyle, fc);
 #else
@@ -521,19 +521,19 @@ void OH_Drawing_TypographyPaint(
     OH_Drawing_Typography* typography, OH_Drawing_Canvas* canvas, double potisionX, double potisionY)
 {
     ConvertToOriginalText<Typography>(typography)
-        ->Paint(reinterpret_cast<OHOS::Rosen::Drawing::Canvas*>(canvas), potisionX, potisionY);
+        ->Paint(reinterpret_cast<Keels::Rosen::Drawing::Canvas*>(canvas), potisionX, potisionY);
 }
 
 void OH_Drawing_TypographyPaintOnPath(
     OH_Drawing_Typography* typography, OH_Drawing_Canvas* canvas, OH_Drawing_Path* path, double hOffset, double vOffset)
 {
-    auto drawingCanvas = reinterpret_cast<OHOS::Rosen::Drawing::Canvas*>(canvas);
+    auto drawingCanvas = reinterpret_cast<Keels::Rosen::Drawing::Canvas*>(canvas);
     if (!path) {
         return;
     }
-    auto drawingpath = reinterpret_cast<OHOS::Rosen::Drawing::Path*>(path);
-    if (drawingCanvas && drawingCanvas->GetDrawingType() == OHOS::Rosen::Drawing::DrawingType::RECORDING) {
-        (static_cast<OHOS::Rosen::Drawing::RecordingCanvas*>(drawingCanvas))->SetIsCustomTypeface(true);
+    auto drawingpath = reinterpret_cast<Keels::Rosen::Drawing::Path*>(path);
+    if (drawingCanvas && drawingCanvas->GetDrawingType() == Keels::Rosen::Drawing::DrawingType::RECORDING) {
+        (static_cast<Keels::Rosen::Drawing::RecordingCanvas*>(drawingCanvas))->SetIsCustomTypeface(true);
     }
     ConvertToOriginalText<Typography>(typography)->Paint(drawingCanvas, drawingpath, hOffset, vOffset);
 }
@@ -1784,9 +1784,9 @@ bool OH_Drawing_TextStyleGetFontMetrics(
     if (!typography || !style || !fontmetrics) {
         return false;
     }
-    auto textstyle = ConvertToOriginalText<const OHOS::Rosen::TextStyle>(style);
+    auto textstyle = ConvertToOriginalText<const Keels::Rosen::TextStyle>(style);
     auto txtSKTypograph = ConvertToOriginalText<Typography>(typography);
-    const OHOS::Rosen::Drawing::FontMetrics fontmetricsResult = txtSKTypograph->GetFontMetrics(*textstyle);
+    const Keels::Rosen::Drawing::FontMetrics fontmetricsResult = txtSKTypograph->GetFontMetrics(*textstyle);
     ConvertFontMetrics(fontmetricsResult, *fontmetrics);
     startGetMetrics = true;
     return startGetMetrics;
@@ -1797,8 +1797,8 @@ void OH_Drawing_SetTypographyTextStyle(OH_Drawing_TypographyStyle* handler, OH_D
     if (!handler || !style) {
         return;
     }
-    auto rosenTypographStyle = ConvertToOriginalText<OHOS::Rosen::TypographyStyle>(handler);
-    auto rosenTextStyle = ConvertToOriginalText<OHOS::Rosen::TextStyle>(style);
+    auto rosenTypographStyle = ConvertToOriginalText<Keels::Rosen::TypographyStyle>(handler);
+    auto rosenTextStyle = ConvertToOriginalText<Keels::Rosen::TextStyle>(style);
     rosenTypographStyle->SetTextStyle(*rosenTextStyle);
     return;
 }
@@ -3052,8 +3052,8 @@ void OH_Drawing_DestroySystemFontConfigInfo(OH_Drawing_FontConfigInfo* drawFontC
 
 bool OH_Drawing_TextStyleIsEqual(const OH_Drawing_TextStyle* style, const OH_Drawing_TextStyle* comparedStyle)
 {
-    auto convertStyle = ConvertToOriginalText<const OHOS::Rosen::TextStyle>(style);
-    auto convertComparedStyle = ConvertToOriginalText<const OHOS::Rosen::TextStyle>(comparedStyle);
+    auto convertStyle = ConvertToOriginalText<const Keels::Rosen::TextStyle>(style);
+    auto convertComparedStyle = ConvertToOriginalText<const Keels::Rosen::TextStyle>(comparedStyle);
     if ((convertStyle == nullptr && convertComparedStyle != nullptr) ||
         (convertStyle != nullptr && convertComparedStyle == nullptr)) {
         return false;
@@ -3066,8 +3066,8 @@ bool OH_Drawing_TextStyleIsEqual(const OH_Drawing_TextStyle* style, const OH_Dra
 
 bool OH_Drawing_TextStyleIsEqualByFont(const OH_Drawing_TextStyle* style, const OH_Drawing_TextStyle* comparedStyle)
 {
-    auto convertStyle = ConvertToOriginalText<const OHOS::Rosen::TextStyle>(style);
-    auto convertComparedStyle = ConvertToOriginalText<const OHOS::Rosen::TextStyle>(comparedStyle);
+    auto convertStyle = ConvertToOriginalText<const Keels::Rosen::TextStyle>(style);
+    auto convertComparedStyle = ConvertToOriginalText<const Keels::Rosen::TextStyle>(comparedStyle);
     if (convertStyle == nullptr || convertComparedStyle == nullptr) {
         return false;
     }
@@ -3077,8 +3077,8 @@ bool OH_Drawing_TextStyleIsEqualByFont(const OH_Drawing_TextStyle* style, const 
 bool OH_Drawing_TextStyleIsAttributeMatched(const OH_Drawing_TextStyle* style,
     const OH_Drawing_TextStyle* comparedStyle, OH_Drawing_TextStyleType textStyleType)
 {
-    auto convertStyle = ConvertToOriginalText<const OHOS::Rosen::TextStyle>(style);
-    auto convertComparedStyle = ConvertToOriginalText<const OHOS::Rosen::TextStyle>(comparedStyle);
+    auto convertStyle = ConvertToOriginalText<const Keels::Rosen::TextStyle>(style);
+    auto convertComparedStyle = ConvertToOriginalText<const Keels::Rosen::TextStyle>(comparedStyle);
     if (convertStyle == nullptr || convertComparedStyle == nullptr) {
         return false;
     }

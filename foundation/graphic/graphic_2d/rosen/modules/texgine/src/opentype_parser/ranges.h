@@ -21,7 +21,7 @@
 #include <string>
 #include <vector>
 
-namespace OHOS {
+namespace Keels {
 namespace Rosen {
 namespace TextEngine {
 class Ranges {
@@ -56,6 +56,6 @@ private:
 };
 } // namespace TextEngine
 } // namespace Rosen
-} // namespace OHOS
+} // namespace Keels
 
 #endif // ROSEN_MODULES_TEXGINE_SRC_OPENTYPE_PARSER_RANGES_H

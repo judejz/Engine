@@ -29,7 +29,7 @@
 #undef LOG_TAG
 #define LOG_TAG "PlatformAdp"
 
-namespace OHOS {
+namespace Keels {
 namespace MultimediaPlugin {
 using std::string;
 
@@ -93,4 +93,4 @@ PlatformAdp::PlatformAdp() {}
 
 PlatformAdp::~PlatformAdp() {}
 } // namespace MultimediaPlugin
-} // namespace OHOS
+} // namespace Keels

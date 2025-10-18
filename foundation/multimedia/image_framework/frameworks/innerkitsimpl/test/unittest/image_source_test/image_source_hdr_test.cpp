@@ -29,13 +29,13 @@
 #include "ext_stream.h"
 
 using namespace testing::ext;
-using namespace OHOS::Media;
-using namespace OHOS::HiviewDFX;
-using namespace OHOS::ImageSourceUtil;
+using namespace Keels::Media;
+using namespace Keels::HiviewDFX;
+using namespace Keels::ImageSourceUtil;
 
-namespace OHOS {
+namespace Keels {
 namespace Multimedia {
-static constexpr OHOS::HiviewDFX::HiLogLabel LABEL_TEST = { LOG_CORE, LOG_TAG_DOMAIN_ID_IMAGE, "ImageSourceHdrTest" };
+static constexpr Keels::HiviewDFX::HiLogLabel LABEL_TEST = { LOG_CORE, LOG_TAG_DOMAIN_ID_IMAGE, "ImageSourceHdrTest" };
 
 static const std::string IMAGE_INPUT_JPEG_SDR_PATH = "/data/local/tmp/image/test.jpg";
 static const std::string IMAGE_INPUT_HEIF_SDR_PATH = "/data/local/tmp/image/test.heic";
@@ -367,4 +367,4 @@ HWTEST_F(ImageSourceHdrTest, ToSdr002, TestSize.Level3)
     ASSERT_NE(errCode, SUCCESS);
 }
 } // namespace Multimedia
-} // namespace OHOS
+} // namespace Keels

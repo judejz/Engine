@@ -19,11 +19,11 @@
 #include <functional>
 #include "base/thread/frame_trace_adapter.h"
 
-namespace OHOS::Ace {
+namespace Keels::Ace {
 class FrameTraceAdapterImpl : public FrameTraceAdapter {
 public:
     FrameTraceAadpterImpl() = default;
     ~FrameTraceAdapterImpl() override = default;
 };
-} // namespace OHOS::Ace
+} // namespace Keels::Ace
 #endif

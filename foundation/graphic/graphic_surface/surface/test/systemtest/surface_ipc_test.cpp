@@ -26,15 +26,15 @@
 using namespace testing;
 using namespace testing::ext;
 
-namespace OHOS::Rosen {
+namespace Keels::Rosen {
 class SurfaceIPCTest : public testing::Test, public IBufferConsumerListenerClazz {
 public:
     static void SetUpTestCase();
     void OnBufferAvailable() override;
-    OHOS::GSError SetData(sptr<SurfaceBuffer>& buffer, sptr<Surface>& pSurface);
+    Keels::GSError SetData(sptr<SurfaceBuffer>& buffer, sptr<Surface>& pSurface);
     bool GetData(sptr<SurfaceBuffer>& buffer);
     pid_t ChildProcessMain();
-    sptr<OHOS::Surface> CreateSurface();
+    sptr<Keels::Surface> CreateSurface();
 
     static inline sptr<IConsumerSurface> cSurface = nullptr;
     static inline int32_t pipeFd[2] = {};
@@ -67,7 +67,7 @@ static inline GSError OnBufferRelease(sptr<SurfaceBuffer>& buffer)
     return GSERROR_OK;
 }
 
-OHOS::GSError SurfaceIPCTest::SetData(sptr<SurfaceBuffer>& buffer, sptr<Surface>& pSurface)
+Keels::GSError SurfaceIPCTest::SetData(sptr<SurfaceBuffer>& buffer, sptr<Surface>& pSurface)
 {
     buffer->GetExtraData()->ExtraSet("123", 0x123);
     buffer->GetExtraData()->ExtraSet("345", (int64_t)0x345);
@@ -76,7 +76,7 @@ OHOS::GSError SurfaceIPCTest::SetData(sptr<SurfaceBuffer>& buffer, sptr<Surface>
     uint32_t reserveInts = 1;
     GraphicExtDataHandle* handle = AllocExtDataHandle(reserveInts);
     handle->reserve[0] = 1;
-    OHOS::GSError ret = pSurface->SetTunnelHandle(handle);
+    Keels::GSError ret = pSurface->SetTunnelHandle(handle);
     FreeExtDataHandle(handle);
     handle = nullptr;
     return ret;
@@ -103,10 +103,10 @@ bool SurfaceIPCTest::GetData(sptr<SurfaceBuffer>& buffer)
 
     GraphicPresentTimestamp timestamp = { GRAPHIC_DISPLAY_PTS_DELAY, 1 }; // mock data for test
     auto sRet = cSurface->SetPresentTimestamp(buffer->GetSeqNum(), timestamp);
-    return (sRet == OHOS::GSERROR_OK);
+    return (sRet == Keels::GSERROR_OK);
 }
 
-sptr<OHOS::Surface> SurfaceIPCTest::CreateSurface()
+sptr<Keels::Surface> SurfaceIPCTest::CreateSurface()
 {
     sptr<IRemoteObject> robj = nullptr;
     while (true) {
@@ -138,13 +138,13 @@ pid_t SurfaceIPCTest::ChildProcessMain()
     sptr<SurfaceBuffer> buffer = nullptr;
     int releaseFence = -1;
     auto sRet = pSurface->RequestBuffer(buffer, releaseFence, requestConfig);
-    if (sRet != OHOS::GSERROR_OK) {
+    if (sRet != Keels::GSERROR_OK) {
         data = sRet;
         write(pipeFd[1], &data, sizeof(data));
         exit(0);
     }
     sRet = SetData(buffer, pSurface);
-    if (sRet != OHOS::GSERROR_OK) {
+    if (sRet != Keels::GSERROR_OK) {
         data = sRet;
         write(pipeFd[1], &data, sizeof(data));
         exit(0);
@@ -159,7 +159,7 @@ pid_t SurfaceIPCTest::ChildProcessMain()
     GraphicPresentTimestampType type = GraphicPresentTimestampType::GRAPHIC_DISPLAY_PTS_DELAY;
     int64_t time = 0;
     sRet = pSurface->GetPresentTimestamp(buffer->GetSeqNum(), type, time);
-    if (sRet != OHOS::GSERROR_OK || time != 1) {
+    if (sRet != Keels::GSERROR_OK || time != 1) {
         data = sRet;
         write(pipeFd[1], &data, sizeof(data));
         exit(0);
@@ -214,19 +214,19 @@ HWTEST_F(SurfaceIPCTest, BufferIPC001, Function | MediumTest | Level2)
     write(pipeFd[1], &data, sizeof(data));
     usleep(1000); // sleep 1000 microseconds (equals 1 milliseconds)
     read(pipeFd[0], &data, sizeof(data));
-    EXPECT_EQ(data, OHOS::GSERROR_OK);
+    EXPECT_EQ(data, Keels::GSERROR_OK);
 
     sptr<SurfaceBuffer> buffer = nullptr;
     int32_t fence = -1;
     int64_t timestamp;
     Rect damage;
     auto sRet = cSurface->AcquireBuffer(buffer, fence, timestamp, damage);
-    EXPECT_EQ(sRet, OHOS::GSERROR_OK);
+    EXPECT_EQ(sRet, Keels::GSERROR_OK);
     EXPECT_NE(buffer, nullptr);
     EXPECT_EQ(GetData(buffer), true);
 
     sRet = cSurface->ReleaseBuffer(buffer, -1);
-    EXPECT_EQ(sRet, OHOS::GSERROR_OK);
+    EXPECT_EQ(sRet, Keels::GSERROR_OK);
 
     // RequestBuffer cannot be called in two processes
     auto pSurfaceSecond = Surface::CreateSurfaceAsProducer(producer);
@@ -262,4 +262,4 @@ HWTEST_F(SurfaceIPCTest, Disconnect001, Function | MediumTest | Level1)
     auto sRet = pSurface->Disconnect();
     ASSERT_EQ(sRet, GSERROR_CONSUMER_DISCONNECTED); // Disconnect cannot be called in two processes
 }
-} // namespace OHOS::Rosen
+} // namespace Keels::Rosen

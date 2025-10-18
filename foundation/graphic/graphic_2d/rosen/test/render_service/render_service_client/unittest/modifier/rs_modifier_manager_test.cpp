@@ -24,7 +24,7 @@
 using namespace testing;
 using namespace testing::ext;
 
-namespace OHOS::Rosen {
+namespace Keels::Rosen {
 class RSModifierManagerTest : public testing::Test {
 public:
     static void SetUpTestCase();
@@ -133,4 +133,4 @@ HWTEST_F(RSModifierManagerTest, UnregisterSpringAnimationTest001, TestSize.Level
     rsModifierManager.UnregisterSpringAnimation(propertyId, animId);
     ASSERT_NE(propertyId, 10);
 }
-} // namespace OHOS::Rosen
+} // namespace Keels::Rosen

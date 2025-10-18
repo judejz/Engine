@@ -24,7 +24,7 @@
 #include <vulkan/vulkan.h>
 #include <vulkan/vulkan_ohos.h>
 
-namespace OHOS {
+namespace Keels {
 namespace {
 void* g_libVulkan = nullptr;
 VkInstance instance = nullptr;
@@ -145,12 +145,12 @@ bool DoSomethingInterestingWithMyAPI(const uint8_t* data, size_t size)
 
     return true;
 }
-} // namespace OHOS
+} // namespace Keels
 
 /* Fuzzer entry point */
 extern "C" int LLVMFuzzerTestOneInput(const uint8_t* data, size_t size)
 {
     /* Run your code on data */
-    OHOS::DoSomethingInterestingWithMyAPI(data, size);
+    Keels::DoSomethingInterestingWithMyAPI(data, size);
     return 0;
 }

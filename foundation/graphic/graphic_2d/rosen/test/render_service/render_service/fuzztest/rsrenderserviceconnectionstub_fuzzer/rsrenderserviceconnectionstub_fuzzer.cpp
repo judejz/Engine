@@ -31,7 +31,7 @@
 #include "message_parcel.h"
 #include "securec.h"
 
-namespace OHOS {
+namespace Keels {
 namespace Rosen {
 constexpr size_t MAX_SIZE = 4;
 DECLARE_INTERFACE_DESCRIPTOR(u"ohos.rosen.RenderServiceConnection");
@@ -1001,35 +1001,35 @@ bool DoGetHwcDisabledReasonInfo(const uint8_t* data, size_t size)
     return true;
 }
 } // namespace Rosen
-} // namespace OHOS
+} // namespace Keels
 
 /* Fuzzer entry point */
 extern "C" int LLVMFuzzerTestOneInput(const uint8_t* data, size_t size)
 {
     /* Run your code on data */
-    OHOS::Rosen::DoOnRemoteRequest(data, size);
-    OHOS::Rosen::DoSetScreenGamutMap(data, size);
-    OHOS::Rosen::DoGetScreenGamutMap(data, size);
-    OHOS::Rosen::DoGetScreenHDRCapability(data, size);
-    OHOS::Rosen::DoGetScreenType(data, size);
-    OHOS::Rosen::DoGetBitmap(data, size);
-    OHOS::Rosen::DoSetAppWindowNum(data, size);
-    OHOS::Rosen::DoShowWatermark(data, size);
-    OHOS::Rosen::DoSetScreenPowerStatus(data, size);
-    OHOS::Rosen::DoSetScreenActiveMode(data, size);
-    OHOS::Rosen::DoGetScreenActiveMode(data, size);
-    OHOS::Rosen::DoSetRefreshRateMode(data, size);
-    OHOS::Rosen::DoGetScreenSupportedRefreshRates(data, size);
-    OHOS::Rosen::DoGetScreenSupportedModes(data, size);
-    OHOS::Rosen::DoGetScreenCapability(data, size);
-    OHOS::Rosen::DoGetMemoryGraphic(data, size);
-    OHOS::Rosen::DoCreateVirtualScreen(data, size);
-    OHOS::Rosen::DoRemoveVirtualScreen(data, size);
-    OHOS::Rosen::DoGetScreenData(data, size);
-    OHOS::Rosen::DoGetScreenBacklight(data, size);
-    OHOS::Rosen::DoSetScreenBacklight(data, size);
-    OHOS::Rosen::DoGetScreenColorGamut(data, size);
-    OHOS::Rosen::DoSetScreenColorGamut(data, size);
+    Keels::Rosen::DoOnRemoteRequest(data, size);
+    Keels::Rosen::DoSetScreenGamutMap(data, size);
+    Keels::Rosen::DoGetScreenGamutMap(data, size);
+    Keels::Rosen::DoGetScreenHDRCapability(data, size);
+    Keels::Rosen::DoGetScreenType(data, size);
+    Keels::Rosen::DoGetBitmap(data, size);
+    Keels::Rosen::DoSetAppWindowNum(data, size);
+    Keels::Rosen::DoShowWatermark(data, size);
+    Keels::Rosen::DoSetScreenPowerStatus(data, size);
+    Keels::Rosen::DoSetScreenActiveMode(data, size);
+    Keels::Rosen::DoGetScreenActiveMode(data, size);
+    Keels::Rosen::DoSetRefreshRateMode(data, size);
+    Keels::Rosen::DoGetScreenSupportedRefreshRates(data, size);
+    Keels::Rosen::DoGetScreenSupportedModes(data, size);
+    Keels::Rosen::DoGetScreenCapability(data, size);
+    Keels::Rosen::DoGetMemoryGraphic(data, size);
+    Keels::Rosen::DoCreateVirtualScreen(data, size);
+    Keels::Rosen::DoRemoveVirtualScreen(data, size);
+    Keels::Rosen::DoGetScreenData(data, size);
+    Keels::Rosen::DoGetScreenBacklight(data, size);
+    Keels::Rosen::DoSetScreenBacklight(data, size);
+    Keels::Rosen::DoGetScreenColorGamut(data, size);
+    Keels::Rosen::DoSetScreenColorGamut(data, size);
 
     return 0;
 }

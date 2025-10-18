@@ -15,10 +15,10 @@
 
 #include "adapter/preview/osal/socperf_client_impl.h"
 
-namespace OHOS::Ace {
+namespace Keels::Ace {
 SocPerfClient& SocPerfClient::GetInstance()
 {
     static SocPerfClient instace;
     return instace;
 }
-} // namespace OHOS::Ace
+} // namespace Keels::Ace

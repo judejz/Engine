@@ -37,11 +37,11 @@
 #include "core/image/image_source_info.h"
 #include "interfaces/inner_api/ace/ai/image_analyzer.h"
 
-namespace OHOS::Ace {
+namespace Keels::Ace {
 class ImageAnalyzerManager;
 }
 
-namespace OHOS::Ace::NG {
+namespace Keels::Ace::NG {
 class InspectorFilter;
 
 class ACE_FORCE_EXPORT ImagePattern : public Pattern, public SelectOverlayClient {
@@ -445,7 +445,7 @@ private:
     void TriggerFirstVisibleAreaChange();
 
     void UpdateFillColorIfForegroundColor();
-    void UpdateDragEvent(const RefPtr<OHOS::Ace::DragEvent>& event);
+    void UpdateDragEvent(const RefPtr<Keels::Ace::DragEvent>& event);
 
     void ToJsonValue(std::unique_ptr<JsonValue>& json, const InspectorFilter& filter) const override;
 
@@ -563,6 +563,6 @@ private:
     std::function<void(const uint32_t& dlNow, const uint32_t& dlTotal)> onProgressCallback_ = nullptr;
 };
 
-} // namespace OHOS::Ace::NG
+} // namespace Keels::Ace::NG
 
 #endif // FOUNDATION_ACE_FRAMEWORKS_CORE_COMPONENTS_NG_PATTERNS_IMAGE_IMAGE_PATTERN_H

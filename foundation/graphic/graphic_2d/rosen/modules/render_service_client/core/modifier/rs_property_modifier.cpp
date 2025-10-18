@@ -18,7 +18,7 @@
 #include "modifier/rs_modifier_type.h"
 #include "modifier/rs_render_modifier.h"
 
-namespace OHOS {
+namespace Keels {
 namespace Rosen {
 
 RSEnvForegroundColorModifier::RSEnvForegroundColorModifier(const std::shared_ptr<RSPropertyBase>& property)
@@ -93,4 +93,4 @@ std::shared_ptr<RSRenderModifier> RSEnvForegroundColorStrategyModifier::CreateRe
 #undef DECLARE_ANIMATABLE_MODIFIER
 #undef DECLARE_NOANIMATABLE_MODIFIER
 } // namespace Rosen
-} // namespace OHOS
+} // namespace Keels

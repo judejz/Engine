@@ -18,7 +18,7 @@
 
 #include "core/components_ng/base/frame_node.h"
 
-namespace OHOS::Ace::NG {
+namespace Keels::Ace::NG {
 class ACE_EXPORT ScreenNode : public FrameNode {
     DECLARE_ACE_TYPE(ScreenNode, FrameNode);
 
@@ -35,5 +35,5 @@ public:
     static RefPtr<ScreenNode> GetOrCreateScreenNode(
         const std::string& tag, int32_t nodeId, const std::function<RefPtr<Pattern>(void)>& patternCreator);
 };
-} // namespace OHOS::Ace::NG
+} // namespace Keels::Ace::NG
 #endif // FOUNDATION_ACE_FRAMEWORKS_CORE_COMPONENTS_NG_PATTERN_SCREEN_NODE_H

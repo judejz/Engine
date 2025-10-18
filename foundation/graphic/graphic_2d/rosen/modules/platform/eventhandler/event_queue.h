@@ -28,7 +28,7 @@
 #include "dumper.h"
 #include "logger.h"
 
-namespace OHOS {
+namespace Keels {
 namespace AppExecFwk {
 class IoWaiter;
 
@@ -261,6 +261,6 @@ private:
     std::map<int32_t, std::shared_ptr<FileDescriptorListener>> listeners_;
 };
 } // namespace AppExecFwk
-} // namespace OHOS
+} // namespace Keels
 
 #endif // #ifndef BASE_EVENTHANDLER_INTERFACES_INNER_API_EVENT_QUEUE_H

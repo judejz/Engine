@@ -21,13 +21,13 @@
 
 #include "macros.h"
 
-namespace OHOS::Ace {
+namespace Keels::Ace {
 
 class ACE_FORCE_EXPORT HotReloader {
 public:
     static void HotReload();
 };
 
-} // namespace OHOS::Ace
+} // namespace Keels::Ace
 
 #endif // FOUNDATION_ACE_INTERFACE_INNERKITS_ACE_HOT_RELOADER_H

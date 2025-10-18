@@ -39,7 +39,7 @@ float GetDisplayRefreshRate()
 #endif
 } // namespace
 
-namespace OHOS::Ace {
+namespace Keels::Ace {
 
 #ifdef ENABLE_ROSEN_BACKEND
 std::recursive_mutex FormRenderWindow::globalMutex_;
@@ -95,7 +95,7 @@ FormRenderWindow::FormRenderWindow(RefPtr<TaskExecutor> taskExecutor, int32_t id
 
     receiver_->RequestNextVSync(frameCallback_);
 
-    rsUIDirector_ = OHOS::Rosen::RSUIDirector::Create();
+    rsUIDirector_ = Keels::Rosen::RSUIDirector::Create();
     {
         std::lock_guard<std::recursive_mutex> lock(globalMutex_);
         rsUIDirector_->Init(); // Func Init Thread unsafe.
@@ -103,7 +103,7 @@ FormRenderWindow::FormRenderWindow(RefPtr<TaskExecutor> taskExecutor, int32_t id
 
     std::string surfaceNodeName = "ArkTSCardNode";
     struct Rosen::RSSurfaceNodeConfig surfaceNodeConfig = { .SurfaceNodeName = surfaceNodeName, .isSync = true };
-    rsSurfaceNode_ = OHOS::Rosen::RSSurfaceNode::Create(surfaceNodeConfig, true);
+    rsSurfaceNode_ = Keels::Rosen::RSSurfaceNode::Create(surfaceNodeConfig, true);
     rsUIDirector_->SetRSSurfaceNode(rsSurfaceNode_);
 
     rsUIDirector_->SetUITaskRunner(
@@ -200,4 +200,4 @@ void FormRenderWindow::FlushFrameRate(int32_t rate, int32_t animatorExpectedFram
     }
 #endif
 }
-} // namespace OHOS::Ace
+} // namespace Keels::Ace

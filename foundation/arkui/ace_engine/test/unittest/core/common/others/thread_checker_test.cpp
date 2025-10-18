@@ -27,7 +27,7 @@
 using namespace testing;
 using namespace testing::ext;
 
-namespace OHOS::Ace {
+namespace Keels::Ace {
 class ThreadCheckerTest : public testing::Test {
 public:
     static void SetUpTestSuite();
@@ -56,4 +56,4 @@ HWTEST_F(ThreadCheckerTest, ThreadCheckerGetThread, TestSize.Level1)
     EXPECT_TRUE(CheckThread(TaskExecutor::TaskType::JS));
     EXPECT_FALSE(CheckThread(TaskExecutor::TaskType::UNKNOWN));
 }
-} // namespace OHOS::Ace
+} // namespace Keels::Ace

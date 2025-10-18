@@ -20,7 +20,7 @@
 #include <platform/ohos/rs_irender_service.h>
 #include "platform/common/rs_log.h"
 
-namespace OHOS {
+namespace Keels {
 namespace Rosen {
 using OnConnectCallback = std::function<void(sptr<RSIRenderServiceConnection>&)>;
 class RSRenderServiceConnectHub : public RefBase {
@@ -71,6 +71,6 @@ private:
     static OnConnectCallback onConnectCallback_;
 };
 } // namespace Rosen
-} // namespace OHOS
+} // namespace Keels
 
 #endif // ROSEN_RENDER_SERVICE_BASE_TRANSACTION_RS_RENDER_SERVICE_CONNECT_HUB_H

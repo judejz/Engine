@@ -27,7 +27,7 @@
 #include "core/components_ng/event/input_event_hub.h"
 #include "core/components_ng/event/state_style_manager.h"
 
-namespace OHOS::Ace::NG {
+namespace Keels::Ace::NG {
 
 class FrameNode;
 class InspectorFilter;
@@ -235,9 +235,9 @@ public:
     void SetJSFrameNodeOnSizeChangeCallback(OnSizeChangedFunc&& onSizeChanged);
     void FireJSFrameNodeOnSizeChanged(const RectF& oldRect, const RectF& rect);
     void ClearJSFrameNodeOnSizeChange();
-    using OnDragFunc = std::function<void(const RefPtr<OHOS::Ace::DragEvent>&, const std::string&)>;
-    using OnNewDragFunc = std::function<void(const RefPtr<OHOS::Ace::DragEvent>&)>;
-    using OnDragStartFunc = std::function<DragDropInfo(const RefPtr<OHOS::Ace::DragEvent>&, const std::string&)>;
+    using OnDragFunc = std::function<void(const RefPtr<Keels::Ace::DragEvent>&, const std::string&)>;
+    using OnNewDragFunc = std::function<void(const RefPtr<Keels::Ace::DragEvent>&)>;
+    using OnDragStartFunc = std::function<DragDropInfo(const RefPtr<Keels::Ace::DragEvent>&, const std::string&)>;
 
     void SetOnPreDrag(OnPreDragFunc&& onPreDragFunc)
     {
@@ -269,21 +269,21 @@ public:
         onDragEnter_ = std::move(onDragEnter);
     }
 
-    void FireOnDragEnter(const RefPtr<OHOS::Ace::DragEvent>& info, const std::string& extraParams);
+    void FireOnDragEnter(const RefPtr<Keels::Ace::DragEvent>& info, const std::string& extraParams);
 
     void SetOnDragLeave(OnDragFunc&& onDragLeave)
     {
         onDragLeave_ = std::move(onDragLeave);
     }
 
-    void FireOnDragLeave(const RefPtr<OHOS::Ace::DragEvent>& info, const std::string& extraParams);
+    void FireOnDragLeave(const RefPtr<Keels::Ace::DragEvent>& info, const std::string& extraParams);
 
     void SetOnDragMove(OnDragFunc&& onDragMove)
     {
         onDragMove_ = std::move(onDragMove);
     }
 
-    void FireOnDragMove(const RefPtr<OHOS::Ace::DragEvent>& info, const std::string& extraParams);
+    void FireOnDragMove(const RefPtr<Keels::Ace::DragEvent>& info, const std::string& extraParams);
 
     bool HasOnDragMove() const
     {
@@ -330,7 +330,7 @@ public:
         return false;
     }
 
-    void FireOnDrop(const RefPtr<OHOS::Ace::DragEvent>& info, const std::string& extraParams);
+    void FireOnDrop(const RefPtr<Keels::Ace::DragEvent>& info, const std::string& extraParams);
 
     bool HasOnDrop() const
     {
@@ -506,11 +506,11 @@ public:
     void ClearCustomerOnDragFunc();
 
     void FireCustomerOnDragFunc(
-        DragFuncType dragFuncType, const RefPtr<OHOS::Ace::DragEvent>& info, const std::string& extraParams = "");
+        DragFuncType dragFuncType, const RefPtr<Keels::Ace::DragEvent>& info, const std::string& extraParams = "");
 
-    bool IsFireOnDrop(const RefPtr<OHOS::Ace::DragEvent>& info);
+    bool IsFireOnDrop(const RefPtr<Keels::Ace::DragEvent>& info);
 
-    void HandleInternalOnDrop(const RefPtr<OHOS::Ace::DragEvent>& info, const std::string& extraParams);
+    void HandleInternalOnDrop(const RefPtr<Keels::Ace::DragEvent>& info, const std::string& extraParams);
 
     void PostEnabledTask();
 
@@ -669,6 +669,6 @@ public:
     ~TextCommonEvent() override = default;
 };
 
-} // namespace OHOS::Ace::NG
+} // namespace Keels::Ace::NG
 
 #endif // FOUNDATION_ACE_FRAMEWORKS_CORE_COMPONENTS_NG_EVENT_EVENT_HUB_H

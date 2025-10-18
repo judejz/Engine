@@ -19,7 +19,7 @@
 #include "bridge/declarative_frontend/jsview/canvas/js_canvas_renderer.h"
 #include "bridge/declarative_frontend/jsview/canvas/js_rendering_context_settings.h"
 
-namespace OHOS::Ace::Framework {
+namespace Keels::Ace::Framework {
 
 class JSOffscreenRenderingContext : public JSCanvasRenderer {
 public:
@@ -80,5 +80,5 @@ private:
     static std::unordered_map<uint32_t, RefPtr<AceType>> offscreenPatternMap_;
     static uint32_t offscreenPatternCount_;
 };
-} // namespace OHOS::Ace::Framework
+} // namespace Keels::Ace::Framework
 #endif // FOUNDATION_ACE_FRAMEWORK_JAVASCRIPT_BRIDGE_JS_VIEW_JS_OFFSCREEN_RENDERING_CONTEXT_H

@@ -27,7 +27,7 @@
 #include "cj_common_ffi.h"
 #include "hilog.h"
 
-namespace OHOS {
+namespace Keels {
 namespace AbilityRuntime {
 namespace Platform {
 extern "C" {
@@ -69,4 +69,4 @@ int64_t FFIAbilityGetAbilityContext(AbilityHandle abilityHandle)
 }
 } // namespace Platform
 } // namespace AbilityRuntime
-} // namespace OHOS
+} // namespace Keels

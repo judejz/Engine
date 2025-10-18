@@ -24,7 +24,7 @@
 
 #include "utils/log.h"
 
-namespace OHOS {
+namespace Keels {
 namespace Rosen {
 namespace Drawing {
 SkiaVertices::SkiaVertices() noexcept : skiaVertices_(nullptr) {}
@@ -189,4 +189,4 @@ std::shared_ptr<VerticesImpl> SkiaVertices::SkiaBuilder::Detach()
 
 } // namespace Drawing
 } // namespace Rosen
-} // namespace OHOS
+} // namespace Keels

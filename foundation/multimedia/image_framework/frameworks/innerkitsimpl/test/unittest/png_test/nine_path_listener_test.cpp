@@ -21,7 +21,7 @@
 #include "nine_patch_listener.h"
 
 using namespace testing::ext;
-namespace OHOS {
+namespace Keels {
 namespace Multimedia {
 class NinePathListenerTest : public testing::Test {
 public:
@@ -83,4 +83,4 @@ HWTEST_F(NinePathListenerTest, ReadChunk002, TestSize.Level3)
     GTEST_LOG_(INFO) << "NinePathListenerTest: ReadChunk002 end";
 }
 } // namespace Multimedia
-} // namespace OHOS
+} // namespace Keels

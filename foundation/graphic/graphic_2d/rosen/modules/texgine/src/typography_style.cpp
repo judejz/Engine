@@ -15,7 +15,7 @@
 
 #include "texgine/typography_style.h"
 
-namespace OHOS {
+namespace Keels {
 namespace Rosen {
 namespace TextEngine {
 TextStyle TypographyStyle::ConvertToTextStyle() const
@@ -49,4 +49,4 @@ TextAlign TypographyStyle::GetEquivalentAlign() const
 }
 } // namespace TextEngine
 } // namespace Rosen
-} // namespace OHOS
+} // namespace Keels

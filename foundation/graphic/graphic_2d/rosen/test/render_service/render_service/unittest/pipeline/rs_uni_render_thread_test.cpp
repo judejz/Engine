@@ -28,9 +28,9 @@
 
 using namespace testing;
 using namespace testing::ext;
-using namespace OHOS::Rosen::DrawableV2;
+using namespace Keels::Rosen::DrawableV2;
 
-namespace OHOS::Rosen {
+namespace Keels::Rosen {
 class RSUniRenderThreadTest : public testing::Test {
 public:
     static void SetUpTestCase();
@@ -512,4 +512,4 @@ HWTEST_F(RSUniRenderThreadTest, ReleaseSelfDrawingNodeBuffer001, TestSize.Level1
     instance.ReleaseSelfDrawingNodeBuffer();
     EXPECT_TRUE(params->isHardwareEnabled_);
 }
-} // namespace OHOS::Rosen
+} // namespace Keels::Rosen

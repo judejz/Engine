@@ -19,7 +19,7 @@
 #include "core/components_ng/base/group_node.h"
 #include "core/components_ng/pattern/stepper/stepper_pattern.h"
 
-namespace OHOS::Ace::NG {
+namespace Keels::Ace::NG {
 
 class ACE_EXPORT StepperNode : public GroupNode {
     DECLARE_ACE_TYPE(StepperNode, GroupNode);
@@ -96,6 +96,6 @@ private:
     ACE_DISALLOW_COPY_AND_MOVE(StepperNode);
 };
 
-} // namespace OHOS::Ace::NG
+} // namespace Keels::Ace::NG
 
 #endif // FOUNDATION_ACE_FRAMEWORKS_CORE_COMPONENTS_NG_PATTERNS_STEPPER_STEPPER_NODE_H

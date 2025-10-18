@@ -25,7 +25,7 @@
 namespace rosen {
 class TypographyCreateBase;
 
-using namespace OHOS::Rosen::Drawing;
+using namespace Keels::Rosen::Drawing;
 class TypographyBase {
 public:
     TypographyBase() {};

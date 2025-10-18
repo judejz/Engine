@@ -19,7 +19,7 @@
 #include "core/components_ng/base/frame_node.h"
 #include "core/components_ng/pattern/text/text_pattern.h"
 
-namespace OHOS::Ace::NG {
+namespace Keels::Ace::NG {
 std::string TextAccessibilityProperty::GetText() const
 {
     std::string value = "";
@@ -79,4 +79,4 @@ void TextAccessibilityProperty::SetSpecificSupportAction()
         AddSupportAction(AceAction::ACTION_CLEAR_SELECTION);
     }
 }
-} // namespace OHOS::Ace::NG
+} // namespace Keels::Ace::NG

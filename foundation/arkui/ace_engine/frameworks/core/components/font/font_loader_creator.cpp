@@ -23,7 +23,7 @@
 #include "core/components/font/rosen_font_loader.h"
 #endif
 
-namespace OHOS::Ace {
+namespace Keels::Ace {
 
 const char FONT_SRC_NETWORK[] = "http";
 const char FONT_SRC_RESOURCE[] = "resource";
@@ -47,4 +47,4 @@ RefPtr<FontLoader> FontLoader::Create(const std::string& familyName, const std::
     }
 }
 
-} // namespace OHOS::Ace
+} // namespace Keels::Ace

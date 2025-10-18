@@ -19,7 +19,7 @@ const int ROTATE_90_DEGRESS = 90;
 const int ROTATE_270_DEGRESS = 270;
 static const std::string HEVC_ALPHA_AUX_TYPE = "urn:mpeg:hevc:2015:auxid:1";
 
-namespace OHOS {
+namespace Keels {
 namespace ImagePlugin {
 HeifImage::HeifImage(heif_item_id itemId) : itemId_(itemId) {}
 
@@ -283,4 +283,4 @@ std::vector<uint8_t> HeifImage::GetISOMetadata()
     return isoMetadata_;
 }
 } // namespace ImagePlugin
-} // namespace OHOS
+} // namespace Keels

@@ -21,9 +21,9 @@
 #include "core/components_ng/base/view_abstract_model_ng.h"
 #include "core/components_ng/pattern/toggle/toggle_model_ng.h"
 
-using namespace OHOS::Ace;
-using namespace OHOS::Ace::NG;
-using namespace OHOS::Ace::Framework;
+using namespace Keels::Ace;
+using namespace Keels::Ace::NG;
+using namespace Keels::Ace::Framework;
 
 #ifdef TOGGLE_SUPPORTED
 namespace {

@@ -18,7 +18,7 @@
 
 #include <cstring>
 #include <vector>
-namespace OHOS::Ace::Platform {
+namespace Keels::Ace::Platform {
 struct alignas(8) AcePointerData {
     enum class PointerAction : int64_t {
         kCanceled,
@@ -59,6 +59,6 @@ struct alignas(8) AcePointerData {
     bool actionPoint { true };
 
     void Clear();
-}; // namespace OHOS::Ace::Platform
-} // namespace OHOS::Ace::Platform
+}; // namespace Keels::Ace::Platform
+} // namespace Keels::Ace::Platform
 #endif // FOUNDATION_ADAPTER_IOS_ENTRANCE_ACE_POINTER_DATA_H

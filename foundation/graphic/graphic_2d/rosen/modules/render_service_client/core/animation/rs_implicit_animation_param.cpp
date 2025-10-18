@@ -26,7 +26,7 @@
 #include "platform/common/rs_log.h"
 #include "command/rs_node_showing_command.h"
 
-namespace OHOS {
+namespace Keels {
 namespace Rosen {
 RSImplicitAnimationParam::RSImplicitAnimationParam(
     const RSAnimationTimingProtocol& timingProtocol, ImplicitAnimationParamType type)
@@ -304,4 +304,4 @@ std::shared_ptr<RSAnimation> RSImplicitTransitionParam::CreateAnimation(const st
     return transition_;
 }
 } // namespace Rosen
-} // namespace OHOS
+} // namespace Keels

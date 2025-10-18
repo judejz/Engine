@@ -17,7 +17,7 @@
 #include "render/rs_particles_drawable.h"
 #include "render/rs_pixel_map_util.h"
 
-namespace OHOS {
+namespace Keels {
 namespace Rosen {
 constexpr float DEGREE_TO_RADIAN = M_PI / 180;
 constexpr float DOUBLE = 2.f;
@@ -262,4 +262,4 @@ void RSParticlesDrawable::DrawImages(Drawing::Canvas& canvas)
 }
 
 } // namespace Rosen
-} // namespace OHOS
+} // namespace Keels

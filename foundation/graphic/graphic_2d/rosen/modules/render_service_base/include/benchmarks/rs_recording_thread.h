@@ -35,7 +35,7 @@
 #include "recording/draw_cmd_list.h"
 #include "render_context/render_context.h"
 
-namespace OHOS::Rosen {
+namespace Keels::Rosen {
 class RSB_EXPORT RSRecordingThread {
 public:
     enum class RecordingMode {
@@ -85,7 +85,7 @@ private:
     int dumpFrameNum_ = 0;
     int curDumpFrame_ = 0;
 };
-} // namespace OHOS::Rosen
+} // namespace Keels::Rosen
 
 #endif // ENABLE_RECORDING_DCL
 #endif // ROSEN_RENDER_SERVICE_BASE_BENCHMARKS_RS_RECORDING_THREAD_H

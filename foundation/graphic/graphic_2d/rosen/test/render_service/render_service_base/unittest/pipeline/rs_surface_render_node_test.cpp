@@ -24,7 +24,7 @@
 using namespace testing;
 using namespace testing::ext;
 
-namespace OHOS {
+namespace Keels {
 namespace Rosen {
 class RSSurfaceRenderNodeTest : public testing::Test {
 public:
@@ -2561,4 +2561,4 @@ HWTEST_F(RSSurfaceRenderNodeTest, MarkBlurIntersectDRMTest, TestSize.Level1)
     nodeTest->MarkBlurIntersectWithDRM(true, true);
 }
 } // namespace Rosen
-} // namespace OHOS
+} // namespace Keels

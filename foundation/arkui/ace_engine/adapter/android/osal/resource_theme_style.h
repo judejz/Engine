@@ -21,7 +21,7 @@
 #include "core/components/theme/theme_style.h"
 #include "core/components/theme/resource_adapter.h"
 
-namespace OHOS::Ace {
+namespace Keels::Ace {
 class ResourceThemeStyle : public ThemeStyle {
     DECLARE_ACE_TYPE(ResourceThemeStyle, ThemeStyle);
 
@@ -44,6 +44,6 @@ private:
     RawPatternMap patternAttrs_;
     RefPtr<ResourceAdapter> resAdapter_;
 };
-} // namespace OHOS::Ace
+} // namespace Keels::Ace
 
 #endif // FOUNDATION_ACE_ADAPTER_ANDROID_OSAL_RESOURCE_THEME_STYLE_H

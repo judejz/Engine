@@ -19,7 +19,7 @@
 #include "frameworks/bridge/common/dom/dom_svg_base.h"
 #include "frameworks/core/components/svg/svg_polygon_component.h"
 
-namespace OHOS::Ace::Framework {
+namespace Keels::Ace::Framework {
 
 class ACE_EXPORT DOMSvgPolyline final : public DOMSvgBase {
     DECLARE_ACE_TYPE(DOMSvgPolyline, DOMSvgBase);
@@ -38,6 +38,6 @@ private:
     RefPtr<SvgPolygonComponent> polygonComponent_;
 };
 
-} // namespace OHOS::Ace::Framework
+} // namespace Keels::Ace::Framework
 
 #endif // FOUNDATION_ACE_FRAMEWORKS_BRIDGE_COMMON_DOM_DOM_POLYLINE_H

@@ -18,7 +18,7 @@
 
 #include "source_stream.h"
 
-namespace OHOS {
+namespace Keels {
 namespace ImagePlugin {
 static constexpr size_t NUMBER_ONE = 1;
 static constexpr size_t NUMBER_TWO = 2;
@@ -118,6 +118,6 @@ private:
     bool bool_;
 };
 } // namespace ImagePlugin
-} // namespace OHOS
+} // namespace Keels
 
 #endif // MOCK_DATA_STREAM_H

@@ -22,7 +22,7 @@
 #include "get_object.h"
 #include "utils/resource_holder.h"
 
-namespace OHOS {
+namespace Keels {
 namespace Rosen {
 namespace Drawing {
 void ResourceHolderFuzzTest000(const uint8_t* data, size_t size)
@@ -40,13 +40,13 @@ void ResourceHolderFuzzTest000(const uint8_t* data, size_t size)
 }
 } // namespace Drawing
 } // namespace Rosen
-} // namespace OHOS
+} // namespace Keels
 
 /* Fuzzer entry point */
 extern "C" int LLVMFuzzerTestOneInput(const uint8_t* data, size_t size)
 {
     /* Run your code on data */
-    OHOS::Rosen::Drawing::ResourceHolderFuzzTest000(data, size);
+    Keels::Rosen::Drawing::ResourceHolderFuzzTest000(data, size);
 
     return 0;
 }

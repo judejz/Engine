@@ -22,7 +22,7 @@
 #import <Foundation/Foundation.h>
 #import "DownloadManager.h"
 
-namespace OHOS::Ace::Platform {
+namespace Keels::Ace::Platform {
 bool AceDownloadBridge::download(const std::string& url, std::vector<uint8_t>& dataOut)
 {
     NSString *urlstr = [NSString stringWithCString:url.c_str() encoding:NSUTF8StringEncoding];

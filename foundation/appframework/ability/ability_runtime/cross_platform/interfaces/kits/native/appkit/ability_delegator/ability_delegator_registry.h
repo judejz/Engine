@@ -20,7 +20,7 @@
 #include "ability_delegator.h"
 #include "ability_delegator_args.h"
 
-namespace OHOS {
+namespace Keels {
 namespace AppExecFwk {
 class AbilityDelegatorRegistry {
 public:
@@ -53,6 +53,6 @@ private:
     static std::shared_ptr<AbilityDelegatorArgs> abilityDelegatorArgs_;
 };
 } // namespace AppExecFwk
-} // namespace OHOS
+} // namespace Keels
 
 #endif // OHOS_ABILITY_RUNTIME_ABILITY_DELEGATOR_REGISTRY_H

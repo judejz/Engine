@@ -17,7 +17,7 @@
 #include "securec.h"
 #include "cj_color_mgr_utils.h"
 
-namespace OHOS {
+namespace Keels {
 namespace Media {
 
 const int32_t CAMERA_APP_INNER_ENCODING_FORMAT = 4;
@@ -150,4 +150,4 @@ void ImageReceiverImpl::Release()
     imageReceiver_ = nullptr;
 }
 } // namespace Media
-} // namespace OHOS
+} // namespace Keels

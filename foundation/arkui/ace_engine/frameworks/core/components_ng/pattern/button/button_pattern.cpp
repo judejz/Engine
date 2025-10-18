@@ -27,7 +27,7 @@
 #include "core/event/mouse_event.h"
 #include "core/pipeline/pipeline_base.h"
 
-namespace OHOS::Ace::NG {
+namespace Keels::Ace::NG {
 namespace {
 constexpr int32_t TOUCH_DURATION = 100;
 constexpr int32_t MOUSE_HOVER_DURATION = 250;
@@ -556,4 +556,4 @@ void ButtonPattern::SetBuilderFunc(ButtonMakeCallback&& makeFunc)
     }
     makeFunc_ = std::move(makeFunc);
 }
-} // namespace OHOS::Ace::NG
+} // namespace Keels::Ace::NG

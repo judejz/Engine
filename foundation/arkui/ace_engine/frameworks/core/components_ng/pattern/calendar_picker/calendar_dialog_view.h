@@ -26,7 +26,7 @@
 #include "core/components_ng/pattern/calendar_picker/calendar_dialog_pattern.h"
 #include "core/components_ng/pattern/calendar_picker/calendar_type_define.h"
 
-namespace OHOS::Ace::NG {
+namespace Keels::Ace::NG {
 class ACE_EXPORT CalendarDialogView {
 public:
     static RefPtr<FrameNode> Show(const DialogProperties& dialogProperties, const CalendarSettingData& settingData,
@@ -113,6 +113,6 @@ private:
     static constexpr double deviceHeightLimit = 640.0;
     static DeviceOrientation previousOrientation_;
 };
-} // namespace OHOS::Ace::NG
+} // namespace Keels::Ace::NG
 
 #endif // FOUNDATION_ACE_FRAMEWORKS_CORE_COMPONENTS_NG_PATTERNS_CALENDAR_PICKER_CALENDAR_DIALOG_VIEW_H

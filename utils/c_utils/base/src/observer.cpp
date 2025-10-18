@@ -17,7 +17,7 @@
 
 using namespace std;
 
-namespace OHOS {
+namespace Keels {
 
 void Observable::AddObserver(const shared_ptr<Observer>& o)
 {

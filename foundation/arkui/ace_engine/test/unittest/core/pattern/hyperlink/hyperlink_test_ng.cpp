@@ -38,7 +38,7 @@
 using namespace testing;
 using namespace testing::ext;
 
-namespace OHOS::Ace::NG {
+namespace Keels::Ace::NG {
 namespace {
 constexpr double RADIUS_DEFAULT = 300.0;
 const std::string HYPERLINK_ADDRESS = "https://www.baidu.com";
@@ -104,7 +104,7 @@ HWTEST_F(HyperlinkTestNg, HyperlinkDrag001, TestSize.Level1)
     ASSERT_NE(eventHub->GetDefaultOnDragStart(), nullptr);
     auto extraParams =
         eventHub->GetDragExtraParams(std::string(), Point(RADIUS_DEFAULT, RADIUS_DEFAULT), DragEventType::START);
-    RefPtr<OHOS::Ace::DragEvent> dragEvent = AceType::MakeRefPtr<OHOS::Ace::DragEvent>();
+    RefPtr<Keels::Ace::DragEvent> dragEvent = AceType::MakeRefPtr<Keels::Ace::DragEvent>();
     ASSERT_NE(dragEvent, nullptr);
     auto dragDropInfo = (eventHub->GetDefaultOnDragStart())(dragEvent, extraParams);
 
@@ -436,4 +436,4 @@ HWTEST_F(HyperlinkTestNg, HyperlinkPatternTest008, TestSize.Level1)
     hyperlinkPattern->OnHoverEvent(false);
     EXPECT_EQ(hyperlinkLayoutProperty->GetTextDecoration().value(), TextDecoration::NONE);
 }
-} // namespace OHOS::Ace::NG
+} // namespace Keels::Ace::NG

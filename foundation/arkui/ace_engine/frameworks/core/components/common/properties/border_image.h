@@ -27,7 +27,7 @@
 #include "core/components/common/properties/color.h"
 #include "core/components/common/properties/radius.h"
 
-namespace OHOS::Ace {
+namespace Keels::Ace {
 
 class ACE_EXPORT BorderImage final : public AceType {
     DECLARE_ACE_TYPE(BorderImage, AceType);
@@ -162,6 +162,6 @@ private:
     bool hasBorderImageWidth_ = false;
 };
 
-} // namespace OHOS::Ace
+} // namespace Keels::Ace
 
 #endif // FOUNDATION_ACE_FRAMEWORKS_CORE_COMPONENTS_CORE_PROPERTIES_BORDER_IMAGE_H

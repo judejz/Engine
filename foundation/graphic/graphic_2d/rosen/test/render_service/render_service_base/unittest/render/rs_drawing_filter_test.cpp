@@ -21,7 +21,7 @@
 using namespace testing;
 using namespace testing::ext;
 
-namespace OHOS::Rosen {
+namespace Keels::Rosen {
 
 class RSDrawingFilterTest : public testing::Test {
 public:
@@ -228,4 +228,4 @@ HWTEST_F(RSDrawingFilterTest, DrawImageRect001, TestSize.Level1)
     drawingFilter.DrawImageRect(canvas, image, src, dst);
     EXPECT_TRUE(image != nullptr);
 }
-} // namespace OHOS::Rosen
+} // namespace Keels::Rosen

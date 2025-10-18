@@ -28,7 +28,7 @@
 #include "surface_type.h"
 #include "external_window.h"
 
-namespace OHOS {
+namespace Keels {
 class SyncFence;
 class IBufferProducerToken : public IRemoteBroker {
 public:
@@ -187,6 +187,6 @@ protected:
         BUFFER_PRODUCER_RELEASE_LAST_FLUSHED_BUFFER,
     };
 };
-} // namespace OHOS
+} // namespace Keels
 
 #endif // INTERFACES_INNERKITS_SURFACE_IBUFFER_PRODUCER_H

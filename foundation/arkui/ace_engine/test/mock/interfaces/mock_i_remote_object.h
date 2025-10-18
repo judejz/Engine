@@ -19,7 +19,7 @@
 #include "iremote_broker.h"
 #include "iremote_object.h"
 
-namespace OHOS {
+namespace Keels {
 class MockIRemoteObject : public IRemoteObject {
 public:
     MockIRemoteObject() : IRemoteObject(u"mock_i_remote_object") {}
@@ -77,5 +77,5 @@ public:
         return descriptor;
     }
 };
-} // namespace OHOS
+} // namespace Keels
 #endif // TEST_FUZZTEST_MOCK_MOCK_I_REMOTE_OBJECT_H

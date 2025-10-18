@@ -15,7 +15,7 @@
 
 #include "cj_color_manager.h"
 
-namespace OHOS {
+namespace Keels {
 namespace ColorManager {
 CjColorManager::CjColorManager(std::shared_ptr<ColorSpace> ptr) : colorSpaceToken_(ptr) {}
 
@@ -91,4 +91,4 @@ float CjColorManager::GetGamma(int32_t* errCode)
     return gamma;
 }
 } // namespace ColorManager
-} // namespace OHOS
+} // namespace Keels

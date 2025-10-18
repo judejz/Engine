@@ -20,7 +20,7 @@
 #include "modifier/rs_property.h"
 #include "ui/rs_node.h"
 
-namespace OHOS {
+namespace Keels {
 namespace Rosen {
 static constexpr int NUMBER_FOR_HALF = 2;
 
@@ -166,4 +166,4 @@ void RSPropertyAnimation::InitAdditiveMode()
     }
 }
 } // namespace Rosen
-} // namespace OHOS
+} // namespace Keels

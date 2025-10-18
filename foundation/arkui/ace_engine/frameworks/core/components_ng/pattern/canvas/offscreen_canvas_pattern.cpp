@@ -19,7 +19,7 @@
 #include "core/common/ace_application_info.h"
 #include "core/components_ng/pattern/canvas/offscreen_canvas_paint_method.h"
 
-namespace OHOS::Ace::NG {
+namespace Keels::Ace::NG {
 OffscreenCanvasPattern::OffscreenCanvasPattern(int32_t width, int32_t height)
 {
     offscreenPaintMethod_ = MakeRefPtr<OffscreenCanvasPaintMethod>(std::max(width, 0), std::max(height, 0));
@@ -447,4 +447,4 @@ void OffscreenCanvasPattern::SetDensity(double density)
 {
     offscreenPaintMethod_->SetDensity(density);
 }
-} // namespace OHOS::Ace::NG
+} // namespace Keels::Ace::NG

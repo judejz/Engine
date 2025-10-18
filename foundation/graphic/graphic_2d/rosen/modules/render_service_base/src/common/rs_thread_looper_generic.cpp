@@ -15,7 +15,7 @@
 
 #include "rs_thread_looper_generic.h"
 
-namespace OHOS {
+namespace Keels {
 namespace Rosen {
 std::unique_ptr<RSThreadLooper> RSThreadLooper::Create()
 {
@@ -42,4 +42,4 @@ void RSThreadLooperGeneric::WakeUp()
     looper_->WakeUp();
 }
 } // namespace Rosen
-} // namespace OHOS
+} // namespace Keels

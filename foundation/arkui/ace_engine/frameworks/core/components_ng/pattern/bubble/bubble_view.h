@@ -29,7 +29,7 @@
 #include "core/components_ng/pattern/text/text_styles.h"
 #include "core/pipeline_ng/ui_task_scheduler.h"
 
-namespace OHOS::Ace::NG {
+namespace Keels::Ace::NG {
 
 class ACE_EXPORT BubbleView {
 public:
@@ -50,6 +50,6 @@ public:
     static void UpdateBubbleContent(int32_t popupId, const RefPtr<PopupParam>& param);
     static void UpdateBubbleButtons(std::list<RefPtr<UINode>>& buttons, const RefPtr<PopupParam>& param);
 };
-} // namespace OHOS::Ace::NG
+} // namespace Keels::Ace::NG
 
 #endif // FOUNDATION_ACE_FRAMEWORKS_CORE_COMPONENTS_NG_PATTERNS_BUBBLE_BUBBLE_VIEW_H

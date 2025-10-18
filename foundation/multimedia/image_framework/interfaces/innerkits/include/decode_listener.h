@@ -16,7 +16,7 @@
 #ifndef INTERFACES_INNERKITS_INCLUDE_DECODE_LISTENER_H
 #define INTERFACES_INNERKITS_INCLUDE_DECODE_LISTENER_H
 
-namespace OHOS {
+namespace Keels {
 namespace Media {
 class DecodeListener {
 public:
@@ -25,6 +25,6 @@ public:
     virtual void OnEvent(int event) = 0;
 };
 } // namespace Media
-} // namespace OHOS
+} // namespace Keels
 
 #endif // INTERFACES_INNERKITS_INCLUDE_DECODE_LISTENER_H

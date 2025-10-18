@@ -22,7 +22,7 @@
 #include "property/rs_property_drawable_frame_geometry.h"
 #include "property/rs_property_drawable_utilities.h"
 
-namespace OHOS::Rosen {
+namespace Keels::Rosen {
 namespace {
 template<RSModifierType T>
 inline RSModifierDrawable::DrawablePtr CustomModifierAdapter(const RSRenderContent&)
@@ -503,4 +503,4 @@ void RSPropertyDrawable::UpdateSaveRestore(
     drawableVecStatus = drawableVecStatusNew;
 }
 
-} // namespace OHOS::Rosen
+} // namespace Keels::Rosen

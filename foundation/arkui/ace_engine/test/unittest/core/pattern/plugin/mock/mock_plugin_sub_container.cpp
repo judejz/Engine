@@ -15,7 +15,7 @@
 
 #include "core/components/plugin/plugin_sub_container.h"
 
-namespace OHOS::Ace {
+namespace Keels::Ace {
 namespace {
 constexpr char DECLARATIVE_ARK_ENGINE_SHARED_LIB[] = "libace_engine_declarative_ark.z.so";
 } // namespace
@@ -64,4 +64,4 @@ RefPtr<AssetManager> PluginSubContainer::SetAssetManager(const std::string& path
 }
 
 void PluginSubContainer::UpdatePlugin(const std::string& content) {}
-} // namespace OHOS::Ace
+} // namespace Keels::Ace

@@ -20,9 +20,9 @@
 #include "core/components_ng/pattern/canvas/canvas_pattern.h"
 #include "core/components_ng/pattern/canvas/rendering_context_2d_model.h"
 
-namespace OHOS::Ace::NG {
+namespace Keels::Ace::NG {
 
-class ACE_FORCE_EXPORT CanvasRenderingContext2DModelNG : public OHOS::Ace::CanvasRenderingContext2DModel {
+class ACE_FORCE_EXPORT CanvasRenderingContext2DModelNG : public Keels::Ace::CanvasRenderingContext2DModel {
     DECLARE_ACE_TYPE(CanvasRenderingContext2DModelNG, CanvasRenderingContext2DModel)
 
 public:
@@ -125,5 +125,5 @@ private:
 
     ACE_DISALLOW_COPY_AND_MOVE(CanvasRenderingContext2DModelNG);
 };
-} // namespace OHOS::Ace::NG
+} // namespace Keels::Ace::NG
 #endif // FRAMEWORKS_CORE_COMPONENTS_NG_PATTERN_CANVAS_CANVAS_RENDERING_CONTEXT_2D_MODEL_NG_H

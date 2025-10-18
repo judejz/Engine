@@ -27,11 +27,11 @@
 #include "core/components_ng/pattern/tabs/tabs_node.h"
 #include "core/components_ng/pattern/text/text_layout_property.h"
 
-namespace OHOS::Ace::NG {
+namespace Keels::Ace::NG {
 
 using TabBarBuilderFunc = std::function<void()>;
 
-class ACE_EXPORT TabContentModelNG : public OHOS::Ace::TabContentModel {
+class ACE_EXPORT TabContentModelNG : public Keels::Ace::TabContentModel {
 public:
     void Create(std::function<void()>&& deepRenderFunc) override;
     void Create() override;
@@ -69,5 +69,5 @@ private:
     static void UpdateLabelStyle(const LabelStyle& labelStyle, RefPtr<TextLayoutProperty> textLayoutProperty);
 };
 
-} // namespace OHOS::Ace::NG
+} // namespace Keels::Ace::NG
 #endif // FOUNDATION_ACE_FRAMEWORKS_CORE_COMPONENTS_NG_PATTERNS_TABS_TAB_CONTENT_MODEL_NG_H

@@ -19,7 +19,7 @@
 
 #include "hilog_common.h"
 
-namespace OHOS {
+namespace Keels {
 namespace HiviewDFX {
 static HilogInputSocketClient g_hilogInputSocketClient;
 extern "C" int HilogWriteLogMessage(HilogMsg *header, const char *tag, uint16_t tagLen, const char *fmt,
@@ -55,4 +55,4 @@ int HilogInputSocketClient::WriteLogMessage(HilogMsg *header, const char *tag, u
     return ret;
 }
 } // namespace HiviewDFX
-} // namespace OHOS
+} // namespace Keels

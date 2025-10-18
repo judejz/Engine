@@ -18,7 +18,7 @@
 using namespace testing;
 using namespace testing::ext;
 
-namespace OHOS {
+namespace Keels {
 namespace Rosen {
 class NativeVsyncTest : public testing::Test {
 public:
@@ -275,4 +275,4 @@ HWTEST_F(NativeVsyncTest, OH_NativeVSync_GetPeriod002, Function | MediumTest | L
 
 } // namespace
 } // namespace Rosen
-} // namespace OHOS
+} // namespace Keels

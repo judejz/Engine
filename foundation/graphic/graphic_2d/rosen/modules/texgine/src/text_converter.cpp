@@ -17,7 +17,7 @@
 
 #include <unicode/utf8.h>
 
-namespace OHOS {
+namespace Keels {
 namespace Rosen {
 namespace TextEngine {
 UTF8String TextConverter::ToUTF8(const UTF16String& utf16Text)
@@ -114,4 +114,4 @@ UTF32String TextConverter::ToUTF32(const UTF16String& utf16Text)
 }
 } // namespace TextEngine
 } // namespace Rosen
-} // namespace OHOS
+} // namespace Keels

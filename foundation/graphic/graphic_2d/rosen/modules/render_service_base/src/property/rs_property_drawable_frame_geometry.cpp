@@ -23,7 +23,7 @@
 
 #include "src/image/SkImage_Base.h"
 
-namespace OHOS::Rosen {
+namespace Keels::Rosen {
 void RSFrameGeometryDrawable::Draw(const RSRenderContent& content, RSPaintFilterCanvas& canvas) const
 {
     canvas.Translate(content.GetRenderProperties().GetFrameOffsetX(), content.GetRenderProperties().GetFrameOffsetY());
@@ -94,4 +94,4 @@ void RSClipFrameDrawable::Draw(const RSRenderContent& content, RSPaintFilterCanv
     canvas.ClipRect(RSPropertiesPainter::Rect2DrawingRect(content.GetRenderProperties().GetFrameRect()),
         Drawing::ClipOp::INTERSECT, false);
 }
-} // namespace OHOS::Rosen
+} // namespace Keels::Rosen

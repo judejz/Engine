@@ -73,7 +73,7 @@
 using namespace testing;
 using namespace testing::ext;
 
-namespace OHOS::Ace::NG {
+namespace Keels::Ace::NG {
 namespace {
 int32_t testOnReadyEvent = 0;
 int32_t testAboutToIMEInput = 0;
@@ -4068,7 +4068,7 @@ HWTEST_F(RichEditorTestNg, RichEditorDragTest003, TestSize.Level1)
     auto index = controller->AddTextSpan(options);
     EXPECT_EQ(index, 0);
     pattern->textSelector_.Update(0, 6);
-    auto event = AceType::MakeRefPtr<OHOS::Ace::DragEvent>();
+    auto event = AceType::MakeRefPtr<Keels::Ace::DragEvent>();
     eventHub->FireOnDrop(event, "");
     EXPECT_EQ(pattern->status_, Status::NONE);
     while (!ViewStackProcessor::GetInstance()->elementsStack_.empty()) {
@@ -4153,7 +4153,7 @@ HWTEST_F(RichEditorTestNg, RichEditorDragTest001, TestSize.Level1)
     controller->AddImageSpan(imageOptions);
     pattern->textSelector_.Update(0, 6);
     auto onDragStart = eventHub->GetDefaultOnDragStart();
-    auto event = AceType::MakeRefPtr<OHOS::Ace::DragEvent>();
+    auto event = AceType::MakeRefPtr<Keels::Ace::DragEvent>();
     auto dragDropInfo = onDragStart(event, "");
     EXPECT_EQ(dragDropInfo.extraInfo, "");
     EXPECT_EQ(pattern->textSelector_.GetTextStart(), -1);
@@ -4188,7 +4188,7 @@ HWTEST_F(RichEditorTestNg, RichEditorDragTest002, TestSize.Level1)
     ASSERT_NE(gesture, nullptr);
     EXPECT_TRUE(gesture->GetTextDraggable());
     gesture->SetIsTextDraggable(true);
-    auto dragStart = [](const RefPtr<OHOS::Ace::DragEvent>& event, const std::string& extraParams) -> NG::DragDropInfo {
+    auto dragStart = [](const RefPtr<Keels::Ace::DragEvent>& event, const std::string& extraParams) -> NG::DragDropInfo {
         NG::DragDropInfo info;
         info.extraInfo = INIT_VALUE_1;
         return info;
@@ -4207,7 +4207,7 @@ HWTEST_F(RichEditorTestNg, RichEditorDragTest002, TestSize.Level1)
     controller->AddImageSpan(imageOptions);
     pattern->textSelector_.Update(0, 6);
     auto onDragStart = eventHub->GetOnDragStart();
-    auto event = AceType::MakeRefPtr<OHOS::Ace::DragEvent>();
+    auto event = AceType::MakeRefPtr<Keels::Ace::DragEvent>();
     auto dragDropInfo = onDragStart(event, "");
     EXPECT_EQ(dragDropInfo.extraInfo, INIT_VALUE_1);
     EXPECT_EQ(pattern->textSelector_.GetTextStart(), 0);
@@ -6535,4 +6535,4 @@ HWTEST_F(RichEditorTestNg, StyledString002, TestSize.Level1)
     EXPECT_EQ(richEditorNode_->GetChildren().size(), 2);
     EXPECT_EQ(richEditorPattern->spans_.size(), 3);
 }
-} // namespace OHOS::Ace::NG
+} // namespace Keels::Ace::NG

@@ -22,7 +22,7 @@
 #include "adapter/android/entrance/java/jni/jni_environment.h"
 #include "base/utils/macros.h"
 
-namespace OHOS::Ace::Platform {
+namespace Keels::Ace::Platform {
 class ACE_EXPORT JavaEventCallback {
 public:
     explicit JavaEventCallback(jobject object);
@@ -40,6 +40,6 @@ private:
     jmethodID onStatusBarBgColorMethodId_ = nullptr;
 };
 
-} // namespace OHOS::Ace::Platform
+} // namespace Keels::Ace::Platform
 
 #endif // FOUNDATION_ACE_ADAPTER_ANDROID_ENTRANCE_JAVA_JNI_JAVA_EVENT_CALLBACK_H

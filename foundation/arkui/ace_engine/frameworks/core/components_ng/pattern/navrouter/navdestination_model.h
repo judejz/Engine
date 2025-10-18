@@ -23,7 +23,7 @@
 #include "core/components_ng/pattern/navigation/navigation_options.h"
 #include "core/components_ng/pattern/navrouter/navdestination_context.h"
 
-namespace OHOS::Ace {
+namespace Keels::Ace {
 class NavDestinationModel {
 public:
     static NavDestinationModel* GetInstance();
@@ -71,6 +71,6 @@ private:
     static std::unique_ptr<NavDestinationModel> instance_;
     static std::mutex mutex_;
 };
-} // namespace OHOS::Ace
+} // namespace Keels::Ace
 
 #endif // FRAMEWORKS_CORE_COMPONENTS_NG_PATTERNS_NAVDESTINATION_NAVDESTINATION_MODEL_H

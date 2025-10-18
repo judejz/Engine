@@ -37,7 +37,7 @@
 
 using namespace testing;
 using namespace testing::ext;
-namespace OHOS::Ace::NG {
+namespace Keels::Ace::NG {
 namespace {
 const std::string TITLE_BAR_NODE_MENU = "menu";
 } // namespace
@@ -1125,4 +1125,4 @@ HWTEST_F(NavrouterPatternTestNg, NavrouterTestNg0033, TestSize.Level1)
     res = pattern->OnDirtyLayoutWrapperSwap(layoutWrapper, config);
     ASSERT_FALSE(res);
 }
-} // namespace OHOS::Ace::NG
+} // namespace Keels::Ace::NG

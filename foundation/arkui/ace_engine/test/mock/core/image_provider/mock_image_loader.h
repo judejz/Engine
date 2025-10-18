@@ -18,7 +18,7 @@
 
 #include "core/image/image_loader.h"
 
-namespace OHOS::Ace {
+namespace Keels::Ace {
 class MockImageLoader : public ImageLoader {
 public:
 #ifndef USE_ROSEN_DRAWING
@@ -34,5 +34,5 @@ public:
 // unit test globals
 extern std::vector<std::thread> g_threads;
 extern RefPtr<MockImageLoader> g_loader;
-} // namespace OHOS::Ace
+} // namespace Keels::Ace
 #endif // FOUNDATION_ACE_FRAMEWORKS_CORE_COMPONENTS_NG_TEST_MOCK_IMAGE_PROVIDER_MOCK_IMAGE_LOADER_H

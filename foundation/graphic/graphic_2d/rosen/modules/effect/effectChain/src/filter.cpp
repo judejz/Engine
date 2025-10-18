@@ -16,7 +16,7 @@
 #include "rs_trace.h"
 #include "filter.h"
 
-namespace OHOS {
+namespace Keels {
 namespace Rosen {
 bool Filter::Process(ProcessData& data)
 {
@@ -87,4 +87,4 @@ int Filter::GetMaxOutputNumber()
     return nextPtrMax_;
 }
 } // namespace Rosen
-} // namespace OHOS
+} // namespace Keels

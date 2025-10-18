@@ -21,7 +21,7 @@
 #include "core/components_ng/pattern/rich_editor/rich_editor_theme.h"
 #include "core/components_ng/pattern/text/text_layout_property.h"
 
-namespace OHOS::Ace::NG {
+namespace Keels::Ace::NG {
 void RichEditorModelNG::Create(bool isStyledStringMode)
 {
     auto* stack = ViewStackProcessor::GetInstance();
@@ -460,4 +460,4 @@ void RichEditorModelNG::SetRequestKeyboardOnFocus(FrameNode* frameNode, bool nee
     richEditorPattern->SetRequestKeyboardOnFocus(needToRequest);
 }
 
-} // namespace OHOS::Ace::NG
+} // namespace Keels::Ace::NG

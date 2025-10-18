@@ -34,7 +34,7 @@
 #include "os_account_manager.h"
 #endif
 
-namespace OHOS::Ace {
+namespace Keels::Ace {
 class NGConnectionCallback : public Rosen::IWindowExtensionCallback {
 public:
     ACE_DISALLOW_COPY_AND_MOVE(NGConnectionCallback);
@@ -217,4 +217,4 @@ void WindowExtensionConnectionAdapterOhosNG::UpdateRect(const Rect& rect)
         windowExtension_->SetBounds(rosenRect);
     }
 }
-} // namespace OHOS::Ace
+} // namespace Keels::Ace

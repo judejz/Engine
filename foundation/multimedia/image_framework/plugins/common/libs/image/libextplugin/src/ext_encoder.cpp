@@ -69,7 +69,7 @@
 #undef LOG_TAG
 #define LOG_TAG "ExtEncoder"
 
-namespace OHOS {
+namespace Keels {
 namespace ImagePlugin {
 using namespace Media;
 #if !defined(IOS_PLATFORM) && !defined(ANDROID_PLATFORM) && !defined(OHOS_KEELS_PLATFORM)
@@ -128,12 +128,12 @@ static const uint8_t NUM_3 = 3;
 static const uint8_t NUM_4 = 4;
 
 #ifdef HEIF_HW_ENCODE_ENABLE
-using namespace OHOS::HDI::Codec::Image::V2_0;
+using namespace Keels::HDI::Codec::Image::V2_0;
 static std::mutex g_codecMtx;
 static sptr<ICodecImage> g_codecMgr;
 class CodecHeifDeathRecipient : public IRemoteObject::DeathRecipient {
 public:
-    void OnRemoteDied(const wptr<OHOS::IRemoteObject>& object) override
+    void OnRemoteDied(const wptr<Keels::IRemoteObject>& object) override
     {
         IMAGE_LOGW("codec_image_service died");
         std::lock_guard<std::mutex> lk(g_codecMtx);
@@ -154,7 +154,7 @@ static sptr<ICodecImage> GetCodecManager()
         return nullptr;
     }
     bool isDeathRecipientAdded = false;
-    const sptr<OHOS::IRemoteObject>& remote = OHOS::HDI::hdi_objcast<ICodecImage>(g_codecMgr);
+    const sptr<Keels::IRemoteObject>& remote = Keels::HDI::hdi_objcast<ICodecImage>(g_codecMgr);
     if (remote) {
         sptr<CodecHeifDeathRecipient> deathCallBack(new CodecHeifDeathRecipient());
         isDeathRecipientAdded = remote->AddDeathRecipient(deathCallBack);
@@ -607,7 +607,7 @@ static sptr<SurfaceBuffer> AllocSurfaceBuffer(
     }
     void* nativeBuffer = sb.GetRefPtr();
     int32_t err = ImageUtils::SurfaceBuffer_Reference(nativeBuffer);
-    if (err != OHOS::GSERROR_OK) {
+    if (err != Keels::GSERROR_OK) {
         return nullptr;
     }
     return sb;
@@ -1460,4 +1460,4 @@ bool ExtEncoder::AssembleExifMetaItem(std::vector<MetaItem>& metaItems)
 }
 #endif
 } // namespace ImagePlugin
-} // namespace OHOS
+} // namespace Keels

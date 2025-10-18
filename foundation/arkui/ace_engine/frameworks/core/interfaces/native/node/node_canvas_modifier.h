@@ -18,7 +18,7 @@
 
 #include "core/interfaces/native/node/node_api.h"
 
-namespace OHOS::Ace::NG::NodeModifier {
+namespace Keels::Ace::NG::NodeModifier {
 void SetCanvasOnReady(ArkUINodeHandle node, void* extraParam);
 }
 #endif

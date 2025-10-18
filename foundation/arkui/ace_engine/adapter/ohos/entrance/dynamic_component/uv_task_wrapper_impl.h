@@ -21,7 +21,7 @@
 
 #include "base/thread/task_executor.h"
 
-namespace OHOS::Ace::NG {
+namespace Keels::Ace::NG {
 
 class UVTaskWrapperImpl : public TaskWrapper {
 public:
@@ -48,5 +48,5 @@ public:
 private:
     TaskExecutor::Task task_;
 };
-} // namespace OHOS::Ace::NG
+} // namespace Keels::Ace::NG
 #endif // FOUNDATION_ACE_ADAPTER_OHOS_ENTRANCE_DYNAMIC_COMPONENT_UV_TASK_WRAPPER_H

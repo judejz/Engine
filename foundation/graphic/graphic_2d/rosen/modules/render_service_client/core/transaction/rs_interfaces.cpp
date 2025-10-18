@@ -27,7 +27,7 @@
 #include "platform/common/rs_log.h"
 #include "render/rs_typeface_cache.h"
 
-namespace OHOS {
+namespace Keels {
 namespace Rosen {
 RSInterfaces& RSInterfaces::GetInstance()
 {
@@ -214,13 +214,13 @@ RSScreenData RSInterfaces::GetScreenData(ScreenId id)
 #endif // !ROSEN_KEELS
 
 std::shared_ptr<VSyncReceiver> RSInterfaces::CreateVSyncReceiver(
-    const std::string& name, const std::shared_ptr<OHOS::AppExecFwk::EventHandler>& looper)
+    const std::string& name, const std::shared_ptr<Keels::AppExecFwk::EventHandler>& looper)
 {
     return renderServiceClient_->CreateVSyncReceiver(name, looper);
 }
 
 std::shared_ptr<VSyncReceiver> RSInterfaces::CreateVSyncReceiver(const std::string& name, uint64_t id,
-    const std::shared_ptr<OHOS::AppExecFwk::EventHandler>& looper, NodeId windowNodeId)
+    const std::shared_ptr<Keels::AppExecFwk::EventHandler>& looper, NodeId windowNodeId)
 {
     return renderServiceClient_->CreateVSyncReceiver(name, looper, id, windowNodeId);
 }
@@ -244,4 +244,4 @@ void RSInterfaces::SetTpFeatureConfig(int32_t feature, const char* config)
 }
 #endif
 } // namespace Rosen
-} // namespace OHOS
+} // namespace Keels

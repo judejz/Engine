@@ -15,7 +15,7 @@
 
 #include "base/log/ace_trace.h"
 
-namespace OHOS::Ace {
+namespace Keels::Ace {
 
 void AceTraceBegin(const char* name) {}
 
@@ -73,4 +73,4 @@ std::atomic<std::int32_t> AceAsyncScopedTrace::id_ = 0;
 AceAsyncScopedTrace::AceAsyncScopedTrace(const char* /* format */, ...) {}
 
 AceAsyncScopedTrace::~AceAsyncScopedTrace() = default;
-} // namespace OHOS::Ace
+} // namespace Keels::Ace

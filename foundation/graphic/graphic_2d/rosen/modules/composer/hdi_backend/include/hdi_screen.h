@@ -24,7 +24,7 @@
 #include "hdi_layer.h"
 #include "hdi_device.h"
 
-namespace OHOS {
+namespace Keels {
 namespace Rosen {
 
 using OnVsyncFunc = std::function<void()>;
@@ -73,6 +73,6 @@ private:
 };
 
 } // namespace Rosen
-} // namespace OHOS
+} // namespace Keels
 
 #endif // HDI_BACKEND_HDI_SCREEN_H

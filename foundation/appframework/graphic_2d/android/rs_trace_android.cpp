@@ -17,7 +17,7 @@
 #include "platform/common/rs_log.h"
 #include "rs_trace_crossplatform.h"
 
-namespace OHOS {
+namespace Keels {
 namespace Rosen {
 void RosenTraceBegin(const char* name)
 {
@@ -54,4 +54,4 @@ ScopedTrace::~ScopedTrace()
 }
 
 } // namespace Rosen
-} // namespace OHOS
+} // namespace Keels

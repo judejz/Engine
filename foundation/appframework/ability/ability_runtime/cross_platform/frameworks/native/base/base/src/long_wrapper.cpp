@@ -15,7 +15,7 @@
 
 #include "long_wrapper.h"
 
-namespace OHOS {
+namespace Keels {
 namespace AAFwk {
 IINTERFACE_IMPL_1(Long, Object, ILong);
 
@@ -62,4 +62,4 @@ sptr<ILong> Long::Parse(const std::string& str) /* [in] */
     return object;
 }
 } // namespace AAFwk
-} // namespace OHOS
+} // namespace Keels

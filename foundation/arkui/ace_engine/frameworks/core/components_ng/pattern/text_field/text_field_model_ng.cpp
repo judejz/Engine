@@ -33,7 +33,7 @@
 #include "core/components_ng/property/measure_property.h"
 #include "core/components_v2/inspector/inspector_constants.h"
 
-namespace OHOS::Ace {
+namespace Keels::Ace {
 
 std::unique_ptr<TextFieldModel> TextFieldModel::instance_ = nullptr;
 std::mutex TextFieldModel::mutex_;
@@ -57,9 +57,9 @@ TextFieldModel* TextFieldModel::GetInstance()
     return instance_.get();
 }
 
-} // namespace OHOS::Ace
+} // namespace Keels::Ace
 
-namespace OHOS::Ace::NG {
+namespace Keels::Ace::NG {
 namespace {
 const std::string DROP_TYPE_STYLED_STRING = "ApplicationDefinedType";
 }
@@ -664,7 +664,7 @@ void TextFieldModelNG::SetShowCounterBorder(FrameNode* frameNode, bool value)
     ACE_UPDATE_NODE_LAYOUT_PROPERTY(TextFieldLayoutProperty, ShowHighlightBorder, value, frameNode);
 }
 
-void TextFieldModelNG::SetBarState(OHOS::Ace::DisplayMode value)
+void TextFieldModelNG::SetBarState(Keels::Ace::DisplayMode value)
 {
     ACE_UPDATE_LAYOUT_PROPERTY(TextFieldLayoutProperty, DisplayMode, value);
 }
@@ -942,7 +942,7 @@ void TextFieldModelNG::RequestKeyboardOnFocus(FrameNode* frameNode, bool needToR
     pattern->SetNeedToRequestKeyboardOnFocus(needToRequest);
 }
 
-void TextFieldModelNG::SetBarState(FrameNode* frameNode, OHOS::Ace::DisplayMode value)
+void TextFieldModelNG::SetBarState(FrameNode* frameNode, Keels::Ace::DisplayMode value)
 {
     ACE_UPDATE_NODE_LAYOUT_PROPERTY(TextFieldLayoutProperty, DisplayMode, value, frameNode);
 }
@@ -2033,4 +2033,4 @@ PaddingProperty TextFieldModelNG::GetPadding(FrameNode* frameNode)
     }
     return paddings;
 }
-} // namespace OHOS::Ace::NG
+} // namespace Keels::Ace::NG

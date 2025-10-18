@@ -21,7 +21,7 @@
 
 #include "core/event/key_event.h"
 
-namespace OHOS::Ace {
+namespace Keels::Ace {
 
 class KeyEventRecognizer {
 public:
@@ -42,6 +42,6 @@ private:
     std::vector<int32_t> keys_;
 };
 
-} // namespace OHOS::Ace
+} // namespace Keels::Ace
 
 #endif // FOUNDATION_ACE_FRAMEWORKS_CORE_EVENT_KEY_EVENT_RECOGNIZER_H

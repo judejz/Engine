@@ -26,7 +26,7 @@
 #include "bridge/declarative_frontend/engine/js_ref_ptr.h"
 #include "core/components_ng/pattern/navrouter/navdestination_context.h"
 
-namespace OHOS::Ace::Framework {
+namespace Keels::Ace::Framework {
 class JSNavPathInfo : public NG::NavPathInfo {
     DECLARE_ACE_TYPE(JSNavPathInfo, NG::NavPathInfo)
 public:
@@ -94,6 +94,6 @@ private:
     static void Destructor(JSNavDestinationContext* context);
     RefPtr<NG::NavDestinationContext> context_;
 };
-} // namespace OHOS::Ace::Framework
+} // namespace Keels::Ace::Framework
 
 #endif // FRAMEWORKS_BRIDGE_DECLARATIVE_FRONTEND_JS_VIEW_JS_NAVDESTINATION_CONTEXT_H

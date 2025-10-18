@@ -16,7 +16,7 @@
 #ifndef RESOURCE_MANAGER_RES_CONFIG_IMPL_TEST_H
 #define RESOURCE_MANAGER_RES_CONFIG_IMPL_TEST_H
 
-namespace OHOS {
+namespace Keels {
 namespace Global {
 namespace Resource {
 int ResConfigImplMatchTest001(void);
@@ -119,5 +119,5 @@ int ResConfigImplIsMoreSuitableTest060(void);
 int ResConfigImplIsMoreSuitableTest061(void);
 } // namespace Resource
 } // namespace Global
-} // namespace OHOS
+} // namespace Keels
 #endif

@@ -20,7 +20,7 @@
 using namespace testing;
 using namespace testing::ext;
 
-namespace OHOS {
+namespace Keels {
 namespace Rosen {
 class PixelMapFromSurfaceTest : public testing::Test {
 public:
@@ -47,22 +47,22 @@ namespace {
  */
 HWTEST_F(PixelMapFromSurfaceTest, CreatePixelMapFromSurface001, Function | MediumTest | Level3)
 {
-    OHOS::Media::Rect srcRect = { 0, 0, 100, 100 };
-    ASSERT_EQ(OHOS::Rosen::CreatePixelMapFromSurface(nullptr, srcRect), nullptr);
+    Keels::Media::Rect srcRect = { 0, 0, 100, 100 };
+    ASSERT_EQ(Keels::Rosen::CreatePixelMapFromSurface(nullptr, srcRect), nullptr);
     auto cSurface = IConsumerSurface::Create();
     ASSERT_NE(cSurface, nullptr);
     auto producer = cSurface->GetProducer();
     auto pSurface = Surface::CreateSurfaceAsProducer(producer);
     ASSERT_NE(pSurface, nullptr);
     srcRect = { -1, 0, 100, 100 };
-    ASSERT_EQ(OHOS::Rosen::CreatePixelMapFromSurface(pSurface, srcRect), nullptr);
+    ASSERT_EQ(Keels::Rosen::CreatePixelMapFromSurface(pSurface, srcRect), nullptr);
     srcRect = { 0, -1, 100, 100 };
-    ASSERT_EQ(OHOS::Rosen::CreatePixelMapFromSurface(pSurface, srcRect), nullptr);
+    ASSERT_EQ(Keels::Rosen::CreatePixelMapFromSurface(pSurface, srcRect), nullptr);
     srcRect = { 0, 0, 0, 100 };
-    ASSERT_EQ(OHOS::Rosen::CreatePixelMapFromSurface(pSurface, srcRect), nullptr);
+    ASSERT_EQ(Keels::Rosen::CreatePixelMapFromSurface(pSurface, srcRect), nullptr);
     srcRect = { 0, 0, 100, 0 };
-    ASSERT_EQ(OHOS::Rosen::CreatePixelMapFromSurface(pSurface, srcRect), nullptr);
+    ASSERT_EQ(Keels::Rosen::CreatePixelMapFromSurface(pSurface, srcRect), nullptr);
 }
 } // namespace
 } // namespace Rosen
-} // namespace OHOS
+} // namespace Keels

@@ -68,7 +68,7 @@
 #define gettid []() -> int32_t { return static_cast<int32_t>(syscall(SYS_gettid)); }
 #endif
 
-namespace OHOS {
+namespace Keels {
 namespace Rosen {
 namespace {
 static bool g_isUniRenderEnabled = false;
@@ -1281,7 +1281,7 @@ void RSNode::SetOutlineRadius(const Vector4f& radius)
     SetProperty<RSOutlineRadiusModifier, RSAnimatableProperty<Vector4f>>(RSModifierType::OUTLINE_RADIUS, radius);
 }
 
-void RSNode::SetUIBackgroundFilter(const OHOS::Rosen::Filter* backgroundFilter)
+void RSNode::SetUIBackgroundFilter(const Keels::Rosen::Filter* backgroundFilter)
 {
     if (backgroundFilter == nullptr) {
         ROSEN_LOGE("Failed to set backgroundFilter, backgroundFilter is null!");
@@ -1309,7 +1309,7 @@ void RSNode::SetUIBackgroundFilter(const OHOS::Rosen::Filter* backgroundFilter)
     }
 }
 
-void RSNode::SetUICompositingFilter(const OHOS::Rosen::Filter* compositingFilter)
+void RSNode::SetUICompositingFilter(const Keels::Rosen::Filter* compositingFilter)
 {
     if (compositingFilter == nullptr) {
         ROSEN_LOGE("Failed to set compositingFilter, compositingFilter is null!");
@@ -1332,7 +1332,7 @@ void RSNode::SetUICompositingFilter(const OHOS::Rosen::Filter* compositingFilter
     }
 }
 
-void RSNode::SetUIForegroundFilter(const OHOS::Rosen::Filter* foregroundFilter)
+void RSNode::SetUIForegroundFilter(const Keels::Rosen::Filter* foregroundFilter)
 {
     if (foregroundFilter == nullptr) {
         ROSEN_LOGE("Failed to set foregroundFilter, foregroundFilter is null!");
@@ -2644,4 +2644,4 @@ void RSNode::SetInstanceId(int32_t instanceId)
 }
 
 } // namespace Rosen
-} // namespace OHOS
+} // namespace Keels

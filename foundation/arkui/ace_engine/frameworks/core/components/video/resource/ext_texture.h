@@ -20,7 +20,7 @@
 #include "core/components/video/resource/resource.h"
 #include "core/pipeline/pipeline_base.h"
 
-namespace OHOS::Ace {
+namespace Keels::Ace {
 class ACE_EXPORT ExtTexture : public Resource {
     DECLARE_ACE_TYPE(ExtTexture, Resource);
 
@@ -62,6 +62,6 @@ private:
     std::function<void()> onSurfaceCreated_;
     std::function<void(int32_t, int32_t)> onSurfaceChanged_;
 };
-} // namespace OHOS::Ace
+} // namespace Keels::Ace
 
 #endif // FOUNDATION_ACE_FRAMEWORKS_CORE_COMPONENTS_VIDEO_RESOURCE_EXT_TEXTURE_H

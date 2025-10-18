@@ -20,7 +20,7 @@
 #include "data_buf.h"
 #include "metadata_stream.h"
 
-namespace OHOS {
+namespace Keels {
 namespace Media {
 class DngExifMetadataAccessor : public AbstractExifMetadataAccessor {
 public:
@@ -33,6 +33,6 @@ public:
     uint32_t WriteBlob(DataBuf& blob) override;
 };
 } // namespace Media
-} // namespace OHOS
+} // namespace Keels
 
 #endif // FRAMEWORKS_INNERKITSIMPL_ACCESSOR_INCLUDE_DNG_EXIF_METADATA_ACCESSOR_H

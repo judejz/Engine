@@ -18,7 +18,7 @@
 #include "bridge/declarative_frontend/view_stack_processor.h"
 #include "core/components_v2/grid_layout/grid_row_component.h"
 
-namespace OHOS::Ace::Framework {
+namespace Keels::Ace::Framework {
 
 void GridRowModelImpl::Create()
 {
@@ -53,4 +53,4 @@ void GridRowModelImpl::SetHeight()
     }
 }
 
-} // namespace OHOS::Ace::Framework
+} // namespace Keels::Ace::Framework

@@ -16,7 +16,7 @@
 #include "grid_test_ng.h"
 
 #include "core/components_ng/pattern/grid/grid_layout_info.h"
-namespace OHOS::Ace::NG {
+namespace Keels::Ace::NG {
 
 namespace {} // namespace
 
@@ -1840,4 +1840,4 @@ HWTEST_F(GridScrollerEventTestNg, onWillScrollAndOnDidScroll006, TestSize.Level1
     EXPECT_EQ(willScrollState, ScrollState::SCROLL);
     EXPECT_EQ(scrollState, didScrollState);
 }
-} // namespace OHOS::Ace::NG
+} // namespace Keels::Ace::NG

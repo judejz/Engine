@@ -19,7 +19,7 @@
 #include "core/components_ng/base/frame_node.h"
 #include "core/components_ng/property/property.h"
 
-namespace OHOS::Ace::NG {
+namespace Keels::Ace::NG {
 class ACE_EXPORT NavToolbarNode : public FrameNode {
     DECLARE_ACE_TYPE(NavToolbarNode, FrameNode)
 public:
@@ -71,6 +71,6 @@ private:
     bool isNewToolbar_ = false;
     bool hasValidContent_ = false;
 };
-} // namespace OHOS::Ace::NG
+} // namespace Keels::Ace::NG
 
 #endif // FOUNDATION_ACE_FRAMEWORKS_CORE_COMPONENTS_NG_PATTERNS_NAVIGATION_TOOL_BAR_NODE_H

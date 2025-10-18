@@ -24,7 +24,7 @@
 #include "base/image/image_packer.h"
 #include "base/utils/macros.h"
 
-namespace OHOS::Ace {
+namespace Keels::Ace {
 const constexpr char* CONVERT_PNG_FORMAT = "image/png";
 const constexpr char* DEFAULT_SUFFIX = ".png";
 const mode_t CHOWN_RW_UG = 0660;
@@ -37,7 +37,7 @@ extern "C" ACE_FORCE_EXPORT int OHOS_ACE_ConvertHmtlToSpanString(std::vector<uin
     return 0;
 }
 
-using namespace OHOS::Ace::NG;
+using namespace Keels::Ace::NG;
 std::string SpanToHtml::FontStyleToHtml(const std::optional<Ace::FontStyle>& value)
 {
     return ToHtmlStyleFormat(
@@ -281,7 +281,7 @@ std::string SpanToHtml::ToHtml(const std::optional<ImageFit>& objectFit)
     return ToHtmlStyleFormat("object-fit", table[index].value);
 }
 
-std::string SpanToHtml::ToHtml(const std::string& key, const std::optional<OHOS::Ace::NG::MarginProperty>& prop)
+std::string SpanToHtml::ToHtml(const std::string& key, const std::optional<Keels::Ace::NG::MarginProperty>& prop)
 {
     if (!prop) {
         return "";
@@ -302,7 +302,7 @@ std::string SpanToHtml::ToHtml(const std::string& key, const std::optional<OHOS:
     return ToHtmlStyleFormat(key, padding);
 }
 
-std::string SpanToHtml::ToHtml(const std::optional<OHOS::Ace::NG::BorderRadiusProperty>& borderRadius)
+std::string SpanToHtml::ToHtml(const std::optional<Keels::Ace::NG::BorderRadiusProperty>& borderRadius)
 {
     if (!borderRadius) {
         return "";
@@ -432,7 +432,7 @@ std::string SpanToHtml::ImageToHtml(RefPtr<NG::SpanItem> item)
 }
 
 std::string SpanToHtml::NormalStyleToHtml(
-    const NG::FontStyle& fontStyle, const OHOS::Ace::NG::TextLineStyle& textLineStyle)
+    const NG::FontStyle& fontStyle, const Keels::Ace::NG::TextLineStyle& textLineStyle)
 {
     std::string style = FontSizeToHtml(fontStyle.GetFontSize());
     style += FontStyleToHtml(fontStyle.GetItalicFontStyle());
@@ -450,7 +450,7 @@ std::string SpanToHtml::NormalStyleToHtml(
     return "style=\"" + style + "\"";
 }
 
-std::string SpanToHtml::ToHtml(const std::optional<OHOS::Ace::TextAlign>& object)
+std::string SpanToHtml::ToHtml(const std::optional<Keels::Ace::TextAlign>& object)
 {
     if (!object.has_value()) {
         return "";
@@ -470,7 +470,7 @@ std::string SpanToHtml::ToHtml(const std::optional<OHOS::Ace::TextAlign>& object
     return ToHtmlStyleFormat("text-align", table[index].value);
 }
 
-std::string SpanToHtml::ToHtml(const std::optional<OHOS::Ace::WordBreak>& object)
+std::string SpanToHtml::ToHtml(const std::optional<Keels::Ace::WordBreak>& object)
 {
     if (!object.has_value()) {
         return "";
@@ -490,7 +490,7 @@ std::string SpanToHtml::ToHtml(const std::optional<OHOS::Ace::WordBreak>& object
     return ToHtmlStyleFormat("word-break", table[index].value);
 }
 
-std::string SpanToHtml::ToHtml(const std::optional<OHOS::Ace::TextOverflow>& object)
+std::string SpanToHtml::ToHtml(const std::optional<Keels::Ace::TextOverflow>& object)
 {
     if (!object.has_value()) {
         return "";
@@ -509,7 +509,7 @@ std::string SpanToHtml::ToHtml(const std::optional<OHOS::Ace::TextOverflow>& obj
     return ToHtmlStyleFormat("text-overflow", table[index].value);
 }
 
-std::string SpanToHtml::LeadingMarginToHtml(const OHOS::Ace::NG::TextLineStyle& style)
+std::string SpanToHtml::LeadingMarginToHtml(const Keels::Ace::NG::TextLineStyle& style)
 {
     auto object = style.GetLeadingMargin();
     if (!object) {
@@ -523,7 +523,7 @@ std::string SpanToHtml::LeadingMarginToHtml(const OHOS::Ace::NG::TextLineStyle& 
     return "";
 }
 
-std::string SpanToHtml::ParagraphStyleToHtml(const OHOS::Ace::NG::TextLineStyle& textLineStyle)
+std::string SpanToHtml::ParagraphStyleToHtml(const Keels::Ace::NG::TextLineStyle& textLineStyle)
 {
     auto details = ToHtml(textLineStyle.GetTextAlign());
     details += ToHtml("text-indent", textLineStyle.GetTextIndent());
@@ -547,7 +547,7 @@ std::string SpanToHtml::ToHtml(const SpanString& spanString)
             out += "<p " + paragraphStyle + ">";
             newLine = false;
         }
-        if (item->spanItemType == OHOS::Ace::NG::SpanItemType::NORMAL) {
+        if (item->spanItemType == Keels::Ace::NG::SpanItemType::NORMAL) {
             if (paragrapStart == 0) {
                 paragrapStart = out.length();
             }
@@ -566,7 +566,7 @@ std::string SpanToHtml::ToHtml(const SpanString& spanString)
             } else {
                 out += content + "</span>";
             }
-        } else if (item->spanItemType == OHOS::Ace::NG::SpanItemType::IMAGE) {
+        } else if (item->spanItemType == Keels::Ace::NG::SpanItemType::IMAGE) {
             out += ImageToHtml(item);
         }
     }
@@ -584,4 +584,4 @@ std::string SpanToHtml::ToHtml(std::vector<uint8_t>& values)
     auto spanString = SpanString::DecodeTlv(values);
     return ToHtml(*spanString);
 }
-} // namespace OHOS::Ace
+} // namespace Keels::Ace

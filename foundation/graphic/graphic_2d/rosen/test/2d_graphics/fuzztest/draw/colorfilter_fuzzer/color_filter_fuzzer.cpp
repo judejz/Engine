@@ -19,7 +19,7 @@
 #include "get_object.h"
 #include "effect/color_filter.h"
 
-namespace OHOS {
+namespace Keels {
 namespace Rosen {
 namespace {
 constexpr size_t BLENDMODE_SIZE = 29;
@@ -95,13 +95,13 @@ bool ColorFilterFuzzTest002(const uint8_t* data, size_t size)
 
 } // namespace Drawing
 } // namespace Rosen
-} // namespace OHOS
+} // namespace Keels
 
 /* Fuzzer entry point */
 extern "C" int LLVMFuzzerTestOneInput(const uint8_t* data, size_t size)
 {
     /* Run your code on data */
-    OHOS::Rosen::Drawing::ColorFilterFuzzTest001(data, size);
-    OHOS::Rosen::Drawing::ColorFilterFuzzTest002(data, size);
+    Keels::Rosen::Drawing::ColorFilterFuzzTest001(data, size);
+    Keels::Rosen::Drawing::ColorFilterFuzzTest002(data, size);
     return 0;
 }

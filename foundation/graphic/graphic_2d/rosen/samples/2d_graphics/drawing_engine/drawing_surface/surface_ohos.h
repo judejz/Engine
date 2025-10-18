@@ -23,7 +23,7 @@
 #include "drawing_utils.h"
 #include "drawing_proxy.h"
 
-namespace OHOS {
+namespace Keels {
 namespace Rosen {
 class SurfaceOhos : public SurfaceBase {
 public:
@@ -47,5 +47,5 @@ protected:
     GraphicColorGamut colorSpace_ = GraphicColorGamut::GRAPHIC_COLOR_GAMUT_SRGB;
 };
 } // namespace Rosen
-} // namespace OHOS
+} // namespace Keels
 #endif

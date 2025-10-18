@@ -20,7 +20,7 @@
 #include "core/components/theme/theme_constants.h"
 #include "core/components/theme/theme_constants_defines.h"
 
-namespace OHOS::Ace {
+namespace Keels::Ace {
 /**
  * IconTheme defines base icon. using IconTheme::Builder.
  */
@@ -49,6 +49,6 @@ protected:
 private:
     RefPtr<ThemeStyle> pattern_;
 };
-} // namespace OHOS::Ace
+} // namespace Keels::Ace
 
 #endif // FOUNDATION_ACE_FRAMEWORKS_CORE_COMPONENTS_THEME_ICON_THEME_H

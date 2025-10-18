@@ -22,7 +22,7 @@
 #include "plugin_class_base.h"
 #include "png.h"
 
-namespace OHOS {
+namespace Keels {
 namespace ImagePlugin {
 using namespace Media;
 
@@ -45,7 +45,7 @@ struct PngImageInfo {
     int32_t numberPasses = 0; // interlace is 7 otherwise is 1.
 };
 
-class PngDecoder : public AbsImageDecoder, public OHOS::MultimediaPlugin::PluginClassBase {
+class PngDecoder : public AbsImageDecoder, public Keels::MultimediaPlugin::PluginClassBase {
 public:
     PngDecoder();
     ~PngDecoder() override;
@@ -119,6 +119,6 @@ private:
     NinePatchListener ninePatch_;
 };
 } // namespace ImagePlugin
-} // namespace OHOS
+} // namespace Keels
 
 #endif // PNG_DECODER_H

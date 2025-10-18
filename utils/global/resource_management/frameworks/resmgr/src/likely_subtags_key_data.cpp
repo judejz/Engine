@@ -15,7 +15,7 @@
 
 #include <cstdint>
 
-namespace OHOS {
+namespace Keels {
 namespace Global {
 namespace Resource {
 const uint64_t LIKELY_TAGS_CODES_KEY[] = {
@@ -1434,4 +1434,4 @@ const uint64_t LIKELY_TAGS_CODES_KEY[] = {
 };
 } // namespace Resource
 } // namespace Global
-} // namespace OHOS
+} // namespace Keels

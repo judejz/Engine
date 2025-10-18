@@ -27,7 +27,7 @@
 #include "base/geometry/offset.h"
 #include "core/components_ng/pattern/stage/page_pattern.h"
 
-namespace OHOS::Ace::NG {
+namespace Keels::Ace::NG {
 using namespace testing;
 using namespace testing::ext;
 struct AvoidConfig {
@@ -73,5 +73,5 @@ protected:
     RefPtr<FrameNode> frameNode_;
     RefPtr<Pattern> pagePattern_;
 };
-} // namespace OHOS::Ace::NG
+} // namespace Keels::Ace::NG
 #endif // FOUNDATION_ACE_FRAMEWORKS_CORE_COMPONENTS_NG_TEST_LAYOUT_SAFE_AREA_TEST_NG_H

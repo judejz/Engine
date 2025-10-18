@@ -27,7 +27,7 @@
 
 #include "transaction/rs_hgm_config_data.h"
 
-namespace OHOS {
+namespace Keels {
 namespace Rosen {
 namespace {
 const uint8_t* g_data = nullptr;
@@ -124,15 +124,15 @@ bool DoGetSet(const uint8_t* data, size_t size)
     return true;
 }
 } // namespace Rosen
-} // namespace OHOS
+} // namespace Keels
 
 /* Fuzzer entry point */
 extern "C" int LLVMFuzzerTestOneInput(const uint8_t* data, size_t size)
 {
     /* Run your code on data */
-    OHOS::Rosen::DoUnmarshalling(data, size);      // Unmarshalling
-    OHOS::Rosen::DoMarshalling(data, size);        // Marshalling
-    OHOS::Rosen::DoAddAnimDynamicItem(data, size); // AddAnimDynamicItem
-    OHOS::Rosen::DoGetSet(data, size);             // GetSet
+    Keels::Rosen::DoUnmarshalling(data, size);      // Unmarshalling
+    Keels::Rosen::DoMarshalling(data, size);        // Marshalling
+    Keels::Rosen::DoAddAnimDynamicItem(data, size); // AddAnimDynamicItem
+    Keels::Rosen::DoGetSet(data, size);             // GetSet
     return 0;
 }

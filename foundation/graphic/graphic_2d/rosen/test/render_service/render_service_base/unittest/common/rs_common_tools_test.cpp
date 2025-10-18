@@ -21,7 +21,7 @@
 using namespace testing;
 using namespace testing::ext;
 
-namespace OHOS::Rosen {
+namespace Keels::Rosen {
 class RSCommonToolsTest : public testing::Test {
 public:
     static void SetUpTestCase();
@@ -68,4 +68,4 @@ HWTEST_F(RSCommonToolsTest, SavePixelmapToFileTest, TestSize.Level1)
     CommonTools::SavePixelmapToFile(shpPixelMap, dst);
     EXPECT_FALSE(shpPixelMap == nullptr);
 }
-} // namespace OHOS::Rosen
+} // namespace Keels::Rosen

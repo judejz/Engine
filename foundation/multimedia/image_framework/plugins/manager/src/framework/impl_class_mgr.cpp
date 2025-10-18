@@ -25,7 +25,7 @@
 #undef LOG_TAG
 #define LOG_TAG "ImplClassMgr"
 
-namespace OHOS {
+namespace Keels {
 namespace MultimediaPlugin {
 using nlohmann::json;
 using std::list;
@@ -447,4 +447,4 @@ uint32_t ImplClassMgr::CompareStringPriority(const AttrData& lhs, const AttrData
     return ERR_COMP_HIGHER;
 }
 } // namespace MultimediaPlugin
-} // namespace OHOS
+} // namespace Keels

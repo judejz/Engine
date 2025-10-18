@@ -15,7 +15,7 @@
 
 #include "text_input_base.h"
 
-namespace OHOS::Ace::NG {
+namespace Keels::Ace::NG {
 void TextInputBases::SetUpTestSuite()
 {
     TestNG::SetUpTestSuite();
@@ -105,4 +105,4 @@ RefPtr<TextFieldTheme> TextInputBases::GetTheme()
     auto theme = context->GetTheme<TextFieldTheme>();
     return theme;
 }
-} // namespace OHOS::Ace::NG
+} // namespace Keels::Ace::NG

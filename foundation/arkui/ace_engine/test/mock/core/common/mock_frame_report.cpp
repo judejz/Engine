@@ -15,7 +15,7 @@
 
 #include "base/log/frame_report.h"
 
-namespace OHOS::Ace {
+namespace Keels::Ace {
 
 FrameReport::FrameReport() {}
 FrameReport::~FrameReport() {}
@@ -38,4 +38,4 @@ void FrameReport::BeginListFling() {}
 void FrameReport::EnableSelfRender() {}
 
 void FrameReport::DisableSelfRender() {}
-} // namespace OHOS::Ace
+} // namespace Keels::Ace

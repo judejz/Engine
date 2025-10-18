@@ -25,8 +25,8 @@
 #include "jpeg_encoder.h"
 
 using namespace testing::ext;
-using namespace OHOS::Media;
-namespace OHOS {
+using namespace Keels::Media;
+namespace Keels {
 namespace ImagePlugin {
 constexpr unsigned char HW_MNOTE_HEADER[] = { 'H', 'U', 'A', 'W', 'E', 'I', '\0', '\0' };
 constexpr unsigned char EXIF_HEADER[] = { 'E', 'x', 'i', 'f', '\0', '\0' };
@@ -992,4 +992,4 @@ HWTEST_F(ExifMakerNoteTest, ParserIFDTest002, TestSize.Level3)
     GTEST_LOG_(INFO) << "ExifMakerNoteTest: ParserIFDTest002 end";
 }
 } // namespace ImagePlugin
-} // namespace OHOS
+} // namespace Keels

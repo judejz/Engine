@@ -65,7 +65,7 @@
 using namespace testing;
 using namespace testing::ext;
 
-namespace OHOS::Ace::NG {
+namespace Keels::Ace::NG {
 namespace {
 const InspectorFilter filter;
 constexpr int32_t START_YEAR_BEFORE = 1990;
@@ -1988,4 +1988,4 @@ HWTEST_F(DatePickerOrderTest, DatePickerOrder031, TestSize.Level1)
     datePickerPattern->HandleReduceLunarDayChange(0);
     EXPECT_NE(datePickerPattern, nullptr);
 }
-} // namespace OHOS::Ace::NG
+} // namespace Keels::Ace::NG

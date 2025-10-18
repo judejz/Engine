@@ -23,7 +23,7 @@
 #include "core/common/ime/text_input_configuration.h"
 #include "core/common/ime/text_input_connection.h"
 
-namespace OHOS::Ace::Platform {
+namespace Keels::Ace::Platform {
 
 class TextInputImpl : public TextInput {
 public:
@@ -34,6 +34,6 @@ public:
         const RefPtr<TaskExecutor>& taskExecutor, int32_t instanceId) override;
 };
 
-} // namespace OHOS::Ace::Platform
+} // namespace Keels::Ace::Platform
 
 #endif // FOUNDATION_ACE_ADAPTER_PREVIEW_ENTRANCE_EDITING_TEXT_INPUT_IMPL_H

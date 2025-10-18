@@ -22,7 +22,7 @@
 #include "frameworks/core/components/refresh/refresh_component.h"
 #include "frameworks/core/components_ng/pattern/refresh/refresh_model.h"
 
-namespace OHOS::Ace::Framework {
+namespace Keels::Ace::Framework {
 
 class ACE_EXPORT RefreshModelImpl : public RefreshModel {
 public:
@@ -57,5 +57,5 @@ private:
     static RefPtr<RefreshComponent> GetComponent();
 };
 
-} // namespace OHOS::Ace::Framework
+} // namespace Keels::Ace::Framework
 #endif // FRAMEWORKS_BRIDGE_DECLARATIVE_FRONTEND_JS_VIEW_MODELS_REFRESH_MODEL_IMPL_H

@@ -24,14 +24,14 @@
 using namespace testing;
 using namespace testing::ext;
 
-namespace OHOS::Rosen {
+namespace Keels::Rosen {
 class RSDrawCmdTest : public testing::Test {
 public:
     static void SetUpTestCase();
     static void TearDownTestCase();
     void SetUp() override;
     void TearDown() override;
-    static inline std::shared_ptr<OHOS::Media::PixelMap> pixelMap;
+    static inline std::shared_ptr<Keels::Media::PixelMap> pixelMap;
     static inline Drawing::AdaptiveImageInfo imageInfo;
     static inline NodeId id = 1;
 };
@@ -85,7 +85,7 @@ HWTEST_F(RSDrawCmdTest, GetDrawingImageFromSurfaceBuffer, TestSize.Level1)
 {
     RSExtendImageObject extendImageObject(pixelMap, imageInfo);
     Drawing::Canvas canvas(1, 1);
-    OHOS::SurfaceBuffer* surfaceBuffer = SurfaceBuffer::Create().GetRefPtr();
+    Keels::SurfaceBuffer* surfaceBuffer = SurfaceBuffer::Create().GetRefPtr();
     ASSERT_FALSE(extendImageObject.GetDrawingImageFromSurfaceBuffer(canvas, surfaceBuffer));
     ASSERT_FALSE(extendImageObject.GetDrawingImageFromSurfaceBuffer(canvas, nullptr));
     extendImageObject.eglImage_ = EGL_NO_IMAGE_KHR;
@@ -486,4 +486,4 @@ HWTEST_F(RSDrawCmdTest, Playback009, TestSize.Level1)
     ASSERT_EQ(bitmapFormat.colorType, Drawing::ColorType::COLORTYPE_RGB_888X);
     ASSERT_EQ(bitmapFormat.alphaType, Drawing::AlphaType::ALPHATYPE_OPAQUE);
 }
-} // namespace OHOS::Rosen
+} // namespace Keels::Rosen

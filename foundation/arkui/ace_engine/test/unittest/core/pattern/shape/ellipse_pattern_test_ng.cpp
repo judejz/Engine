@@ -24,7 +24,7 @@
 using namespace testing;
 using namespace testing::ext;
 
-namespace OHOS::Ace::NG {
+namespace Keels::Ace::NG {
 
 class EllipsePatternTestNg : public BaseShapePatternTestNg {
 public:
@@ -90,4 +90,4 @@ HWTEST_F(EllipsePatternTestNg, LAYOUTALGORITHOM001, TestSize.Level1)
     CheckStroke(true);
 }
 
-} // namespace OHOS::Ace::NG
+} // namespace Keels::Ace::NG

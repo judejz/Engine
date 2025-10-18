@@ -18,7 +18,7 @@
 
 #include "frameworks/bridge/declarative_frontend/jsview/js_container_base.h"
 
-namespace OHOS::Ace::Framework {
+namespace Keels::Ace::Framework {
 class JSFolderStack : public JSContainerBase {
 public:
     static void Create(const JSCallbackInfo& info);
@@ -30,5 +30,5 @@ public:
     static void JSOnHoverStatusChange(const JSCallbackInfo& info);
     static WindowStatus NotifyWindowStatusChange(WindowMode mode);
 };
-} // namespace OHOS::Ace::Framework
+} // namespace Keels::Ace::Framework
 #endif // FOUNDATION_ACE_FRAMEWORK_JAVASCRIPT_BRIDGE_JS_VIEW_JS_FOLDER_STACK_H

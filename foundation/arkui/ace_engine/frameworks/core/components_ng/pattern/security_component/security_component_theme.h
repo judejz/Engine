@@ -26,7 +26,7 @@
 #include "core/components/theme/theme_constants.h"
 #include "core/components/theme/theme_style.h"
 
-namespace OHOS::Ace::NG {
+namespace Keels::Ace::NG {
 class SecurityComponentTheme : public virtual Theme {
     DECLARE_ACE_TYPE(SecurityComponentTheme, Theme);
 
@@ -290,5 +290,5 @@ private:
     std::vector<std::string> saveDescriptions_;
     std::string emptyString_;
 };
-} // namespace OHOS::Ace::NG
+} // namespace Keels::Ace::NG
 #endif // FOUNDATION_ACE_FRAMEWORKS_CORE_COMPONENTS_NG_APP_BAR_THEME_H

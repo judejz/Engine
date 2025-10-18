@@ -25,14 +25,14 @@
 #include "texgine/typography.h"
 #include "texgine/typography_style.h"
 
-namespace OHOS {
+namespace Keels {
 namespace Rosen {
 namespace AdapterTextEngine {
 #define DEFINE_CONVERT_FUNC(from, to) to Convert(const from&)
 
-#define FONT_COLLECTION_RET std::shared_ptr<OHOS::Rosen::AdapterTextEngine::FontCollection>
+#define FONT_COLLECTION_RET std::shared_ptr<Keels::Rosen::AdapterTextEngine::FontCollection>
 // from interface to adapter txt
-DEFINE_CONVERT_FUNC(std::shared_ptr<OHOS::Rosen::FontCollection>, FONT_COLLECTION_RET);
+DEFINE_CONVERT_FUNC(std::shared_ptr<Keels::Rosen::FontCollection>, FONT_COLLECTION_RET);
 #undef FONT_COLLECTION_RET
 
 // from texgine to rosen_text
@@ -63,6 +63,6 @@ DEFINE_CONVERT_FUNC(RectStyle, TextEngine::RectStyle);
 #undef DEFINE_CONVERT_FUNC
 } // namespace AdapterTextEngine
 } // namespace Rosen
-} // namespace OHOS
+} // namespace Keels
 
 #endif // ROSEN_TEXT_ADAPTER_TEXGINE_CONVERT_H

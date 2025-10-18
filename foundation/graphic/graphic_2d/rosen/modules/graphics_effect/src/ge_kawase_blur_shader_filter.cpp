@@ -21,7 +21,7 @@
 
 #include "effect/color_matrix.h"
 
-namespace OHOS {
+namespace Keels {
 namespace Rosen {
 // Advanced Filter
 #define PROPERTY_HIGPU_VERSION "const.gpu.vendor"
@@ -259,7 +259,7 @@ void GEKawaseBlurShaderFilter::SetBlurBuilderParam(Drawing::RuntimeShaderBuilder
     }
 }
 
-const OHOS::Rosen::Drawing::Matrix GEKawaseBlurShaderFilter::BuildMatrix(
+const Keels::Rosen::Drawing::Matrix GEKawaseBlurShaderFilter::BuildMatrix(
     const Drawing::Rect& src, const Drawing::ImageInfo& scaledInfo, const std::shared_ptr<Drawing::Image>& input)
 {
     Drawing::Matrix blurMatrix;
@@ -523,4 +523,4 @@ std::string GEKawaseBlurShaderFilter::GetDescription() const
 }
 
 } // namespace Rosen
-} // namespace OHOS
+} // namespace Keels

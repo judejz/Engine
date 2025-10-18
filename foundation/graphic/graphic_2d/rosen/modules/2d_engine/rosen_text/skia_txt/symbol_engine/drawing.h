@@ -23,7 +23,7 @@
 #include "text/hm_symbol.h"
 #include "text/hm_symbol_config_ohos.h"
 
-namespace RSDrawing = OHOS::Rosen::Drawing;
+namespace RSDrawing = Keels::Rosen::Drawing;
 using RSBrush = RSDrawing::Brush;
 using RSCanvas = RSDrawing::Canvas;
 using RSColor = RSDrawing::Color;

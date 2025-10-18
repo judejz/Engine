@@ -48,7 +48,7 @@
 #include "core/pipeline/base/element_register.h"
 #include "core/pipeline_ng/pipeline_context.h"
 
-namespace OHOS::Ace::NG {
+namespace Keels::Ace::NG {
 namespace {
 const char DISTRIBUTE_UI_TYPE[] = "$type";
 const char DISTRIBUTE_UI_ID[] = "$ID";
@@ -695,4 +695,4 @@ bool DistributedUI::IsInCurrentPage(RefPtr<NG::UINode> node, int32_t pageId)
     }
     return true;
 }
-} // namespace OHOS::Ace::NG
+} // namespace Keels::Ace::NG

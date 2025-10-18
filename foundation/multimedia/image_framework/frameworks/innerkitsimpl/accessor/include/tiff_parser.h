@@ -28,7 +28,7 @@
 
 #include "data_buf.h"
 
-namespace OHOS {
+namespace Keels {
 namespace Media {
 namespace {
 using uint_8 = byte;
@@ -51,5 +51,5 @@ public:
 };
 
 } // namespace Media
-} // namespace OHOS
+} // namespace Keels
 #endif // FRAMEWORKS_INNERKITSIMPL_ACCESSOR_INCLUDE_TIFF_PARSER_H

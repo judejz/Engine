@@ -21,9 +21,9 @@
 #include "base/log/log_wrapper.h"
 #include "core/common/container.h"
 
-using namespace OHOS;
+using namespace Keels;
 
-namespace OHOS::Ace::Framework {
+namespace Keels::Ace::Framework {
 
 namespace {
 const int EVEN_CHECK = 2;
@@ -385,7 +385,7 @@ void NativeCanvasRenderer::DrawImage(const CanvasImage& image)
 }
 
 // [TODO] support pixelMap
-// void NativeCanvasRenderer::DrawImage(const RefPtr<OHOS::Ace::PixelMap>& pixelMap, const CanvasImage& image)
+// void NativeCanvasRenderer::DrawImage(const RefPtr<Keels::Ace::PixelMap>& pixelMap, const CanvasImage& image)
 // {
 //     ImageInfo imageInfo;
 //     imageInfo.image = image;
@@ -422,11 +422,11 @@ std::unique_ptr<ImageData> NativeCanvasRenderer::GetImageData(
 //     imageSize.height = finalHeight;
 //     auto pixelmap = renderingContext2DModel_->GetPixelMap(imageSize);
 //     if (pixelmap) {
-//         auto ret = FFIData::Create<OHOS::Media::PixelMapImpl>(pixelmap->GetPixelMapSharedPtr());
+//         auto ret = FFIData::Create<Keels::Media::PixelMapImpl>(pixelmap->GetPixelMapSharedPtr());
 //         return ret->GetID();
 //     } else {
 //         LOGE("NativeCanvasRenderer GetPixelMap failed");
 //         return 0;
 //     }
 // }
-} // namespace OHOS::Ace::Framework
+} // namespace Keels::Ace::Framework

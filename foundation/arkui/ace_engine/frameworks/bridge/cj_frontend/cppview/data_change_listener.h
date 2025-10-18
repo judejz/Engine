@@ -24,10 +24,10 @@
 #include "core/common/container_scope.h"
 #include "bridge/cj_frontend/interfaces/cj_ffi/cj_macro.h"
 
-namespace OHOS::Ace::Framework {
+namespace Keels::Ace::Framework {
 
-class ACE_EXPORT CJDataChangeListener : public OHOS::FFI::FFIData {
-    DECL_TYPE(CJDataChangeListener, OHOS::FFI::FFIData)
+class ACE_EXPORT CJDataChangeListener : public Keels::FFI::FFIData {
+    DECL_TYPE(CJDataChangeListener, Keels::FFI::FFIData)
 public:
     CJDataChangeListener();
     void AddListener(const WeakPtr<V2::DataChangeListener>& listener);
@@ -73,5 +73,5 @@ private:
     std::set<WeakPtr<V2::DataChangeListener>> listeners_;
     int32_t instanceId_ = -1;
 };
-} // namespace OHOS::Ace::Framework
+} // namespace Keels::Ace::Framework
 #endif // FRAMEWORKS_BRIDGE_CJ_FRONTEND_CPP_VIEW_DATA_CHANGE_LISTENER_H

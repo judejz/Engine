@@ -23,7 +23,7 @@
 #include "core/components_ng/pattern/navigation/navigation_pattern.h"
 #include "core/components_ng/pattern/navigation/navigation_stack.h"
 
-namespace OHOS::Ace::NG {
+namespace Keels::Ace::NG {
 void NavigationManager::AddNavigationDumpCallback(int32_t nodeId, int32_t depth, const DumpCallback& callback)
 {
     CHECK_RUN_ON(UI);
@@ -111,4 +111,4 @@ bool NavigationManager::AddInteractiveAnimation(const std::function<void()>& add
     proxy->AddInteractiveAnimation(addCallback);
     return true;
 }
-} // namespace OHOS::Ace::NG
+} // namespace Keels::Ace::NG

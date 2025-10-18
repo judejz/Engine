@@ -25,7 +25,7 @@
 #include "base/utils/device_type.h"
 #include "base/utils/macros.h"
 
-namespace OHOS::Ace {
+namespace Keels::Ace {
 
 enum class ResolutionType : int32_t {
     RESOLUTION_NONE = -2,
@@ -636,6 +636,6 @@ private:
     static float fontWeightScale_;
 };
 
-} // namespace OHOS::Ace
+} // namespace Keels::Ace
 
 #endif // FOUNDATION_ACE_FRAMEWORKS_BASE_UTILS_SYSTEM_PROPERTIES_H

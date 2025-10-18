@@ -26,7 +26,7 @@
 #undef LOG_TAG
 #define LOG_TAG "GifFormatAgent"
 
-namespace OHOS {
+namespace Keels {
 namespace ImagePlugin {
 using namespace MultimediaPlugin;
 
@@ -64,4 +64,4 @@ bool GifFormatAgent::CheckFormat(const void* headerData, uint32_t dataSize)
     return true;
 }
 } // namespace ImagePlugin
-} // namespace OHOS
+} // namespace Keels

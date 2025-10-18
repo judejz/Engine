@@ -15,7 +15,7 @@
 
 #include "core/common/stylus/stylus_detector_loader.h"
 
-namespace OHOS::Ace {
+namespace Keels::Ace {
 std::shared_ptr<StylusDetectorLoader> StylusDetectorLoader::Load()
 {
     return nullptr;
@@ -38,4 +38,4 @@ StylusDetectorInstance StylusDetectorLoader::CreateStylusDetector()
 }
 
 void StylusDetectorLoader::Close() {}
-} // namespace OHOS::Ace
+} // namespace Keels::Ace

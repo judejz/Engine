@@ -20,7 +20,7 @@
 #include <string>
 #include <map>
 
-namespace OHOS {
+namespace Keels {
 namespace Rosen {
 using DisplayId = uint64_t;
 using ScreenId = uint64_t;
@@ -230,5 +230,5 @@ enum class DisplayType : uint32_t {
     DEFAULT = 0,
 };
 } // namespace Rosen
-} // namespace OHOS
+} // namespace Keels
 #endif // OHOS_ROSEN_DM_COMMON_H

@@ -22,7 +22,7 @@
 #include "core/pipeline/base/element_register.h"
 #include "core/components/common/properties/color.h"
 
-namespace OHOS::Ace::NG {
+namespace Keels::Ace::NG {
 constexpr double DEFAULT_MITER_LIMIT = 4.0f;
 constexpr double DEFAULT_FILL_OPACITY = 1.0f;
 constexpr double DEFAULT_STROKE_OPACITY = 1.0f;
@@ -78,7 +78,7 @@ void SetStrokeWidth(ArkUINodeHandle node, ArkUI_Float32 value, int unit)
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_VOID(frameNode);
-    auto unitEnum = static_cast<OHOS::Ace::DimensionUnit>(unit);
+    auto unitEnum = static_cast<Keels::Ace::DimensionUnit>(unit);
     ShapeModelNG::SetStrokeWidth(frameNode, Dimension(value, unitEnum));
 }
 
@@ -135,7 +135,7 @@ void SetStrokeDashOffset(ArkUINodeHandle node, ArkUI_Float32 value, int unit)
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_VOID(frameNode);
-    auto unitEnum = static_cast<OHOS::Ace::DimensionUnit>(unit);
+    auto unitEnum = static_cast<Keels::Ace::DimensionUnit>(unit);
     ShapeModelNG::SetStrokeDashOffset(frameNode, Dimension(value, unitEnum));
 }
 
@@ -197,7 +197,7 @@ void SetShapeWidth(ArkUINodeHandle node, ArkUI_Float32 value, int32_t unit)
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_VOID(frameNode);
-    DimensionUnit unitEnum = static_cast<OHOS::Ace::DimensionUnit>(unit);
+    DimensionUnit unitEnum = static_cast<Keels::Ace::DimensionUnit>(unit);
     Dimension width = Dimension(value, unitEnum);
     ShapeAbstractModelNG::SetWidth(frameNode, width);
 }
@@ -213,7 +213,7 @@ void SetShapeHeight(ArkUINodeHandle node, ArkUI_Float32 value, int32_t unit)
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_VOID(frameNode);
-    DimensionUnit unitEnum = static_cast<OHOS::Ace::DimensionUnit>(unit);
+    DimensionUnit unitEnum = static_cast<Keels::Ace::DimensionUnit>(unit);
     Dimension height = Dimension(value, unitEnum);
     ShapeAbstractModelNG::SetHeight(frameNode, height);
 }
@@ -268,4 +268,4 @@ const CJUICommonShapeModifier* GetCJUICommonShapeModifier()
     return &modifier;
 }
 } // namespace NodeModifier
-} // namespace OHOS::Ace::NG
+} // namespace Keels::Ace::NG

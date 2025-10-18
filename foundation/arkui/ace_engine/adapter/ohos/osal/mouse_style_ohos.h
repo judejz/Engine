@@ -18,7 +18,7 @@
 
 #include "base/mousestyle/mouse_style.h"
 
-namespace OHOS::Ace {
+namespace Keels::Ace {
 
 class MouseStyleOhos : public MouseStyle {
     DECLARE_ACE_TYPE(MouseStyleOhos, MouseStyle)
@@ -36,6 +36,6 @@ public:
     void SetPointerVisible(MouseFormat pointerStyle) const override;
 };
 
-} // namespace OHOS::Ace
+} // namespace Keels::Ace
 
 #endif // FOUNDATION_ACE_ADAPTER_OHOS_OSAL_MOUSE_STYLE_OHOS_H

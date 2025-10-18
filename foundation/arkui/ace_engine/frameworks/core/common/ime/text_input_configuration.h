@@ -21,7 +21,7 @@
 #include "core/common/ime/text_input_action.h"
 #include "core/common/ime/text_input_type.h"
 
-namespace OHOS::Ace {
+namespace Keels::Ace {
 
 struct TextInputConfiguration {
     std::string ToJsonString() const;
@@ -41,6 +41,6 @@ struct TextInputConfiguration {
     std::string keyboardAppearance;
 };
 
-} // namespace OHOS::Ace
+} // namespace Keels::Ace
 
 #endif // FOUNDATION_ACE_FRAMEWORKS_CORE_COMMON_IME_TEXT_INPUT_CONFIGURATION_H

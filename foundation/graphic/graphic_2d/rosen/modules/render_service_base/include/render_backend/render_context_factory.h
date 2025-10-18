@@ -20,12 +20,12 @@
 
 #include <memory>
 
-namespace OHOS {
+namespace Keels {
 namespace Rosen {
 class RenderContextBaseFactory {
 public:
     static std::shared_ptr<RenderContextBase> CreateRenderContext(RenderType renderType = RenderType::GLES);
 };
 } // namespace Rosen
-} // namespace OHOS
+} // namespace Keels
 #endif

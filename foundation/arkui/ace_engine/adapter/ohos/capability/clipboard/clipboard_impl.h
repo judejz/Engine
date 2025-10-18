@@ -23,7 +23,7 @@
 #include "core/common/clipboard/clipboard_interface.h"
 #include "core/common/clipboard/paste_data.h"
 
-namespace OHOS::Ace {
+namespace Keels::Ace {
 class PasteDataImpl;
 class ClipboardImpl : public Clipboard {
 public:
@@ -69,7 +69,7 @@ private:
     void GetSpanStringDataHelper(
         const std::function<void(std::vector<uint8_t>&, const std::string&)>& callback, bool syncMode = false);
     void ProcessSpanStringData(
-        std::vector<uint8_t>& arr, const OHOS::MiscServices::PasteData& pasteData, std::string& text);
+        std::vector<uint8_t>& arr, const Keels::MiscServices::PasteData& pasteData, std::string& text);
 #endif
 };
 
@@ -93,13 +93,13 @@ public:
     ~PasteDataImpl() = default;
 
 #ifdef SYSTEM_CLIPBOARD_SUPPORTED
-    std::shared_ptr<OHOS::MiscServices::PasteData> GetPasteDataData();
-    void SetUnifiedData(std::shared_ptr<OHOS::MiscServices::PasteData> pasteData);
+    std::shared_ptr<Keels::MiscServices::PasteData> GetPasteDataData();
+    void SetUnifiedData(std::shared_ptr<Keels::MiscServices::PasteData> pasteData);
 
 private:
-    std::shared_ptr<OHOS::MiscServices::PasteData> pasteData_;
+    std::shared_ptr<Keels::MiscServices::PasteData> pasteData_;
 #endif
 };
-} // namespace OHOS::Ace
+} // namespace Keels::Ace
 
 #endif // FOUNDATION_ACE_ACE_ENGINE_ADAPTER_OHOS_CAPABILITY_CLIPBOARD_CLIPBOARD_IMPL_H

@@ -18,8 +18,8 @@
 
 #include "core/components_ng/pattern/checkboxgroup/checkboxgroup_model.h"
 
-namespace OHOS::Ace::NG {
-class ACE_EXPORT CheckBoxGroupModelNG : public OHOS::Ace::CheckBoxGroupModel {
+namespace Keels::Ace::NG {
+class ACE_EXPORT CheckBoxGroupModelNG : public Keels::Ace::CheckBoxGroupModel {
 public:
     void Create(const std::optional<std::string>& groupName) override;
     void SetSelectAll(bool isSelected) override;
@@ -45,5 +45,5 @@ public:
     static void SetCheckMarkWidth(FrameNode* frameNode, const Dimension& width);
     static void SetCheckboxGroupStyle(FrameNode* frameNode, CheckBoxStyle checkboxGroupStyle);
 };
-} // namespace OHOS::Ace::NG
+} // namespace Keels::Ace::NG
 #endif // FOUNDATION_ACE_FRAMEWORKS_CORE_COMPONENTS_NG_PATTERNS_CHECKBOXGROUP_CHECKBOXGROUP_MODEL_NG_H

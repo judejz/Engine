@@ -21,7 +21,7 @@
 #include <string>
 #include <vector>
 
-namespace OHOS {
+namespace Keels {
 namespace Media {
 struct TagDetails {
     int64_t val_; // Tag value
@@ -75,6 +75,6 @@ public:
     static std::unique_ptr<std::multimap<std::string, ValueFormatDelegate>> valueFormatConvertConfig;
 };
 } // namespace Media
-} // namespace OHOS
+} // namespace Keels
 
 #endif // FRAMEWORKS_INNERKITSIMPL_ACCESSOR_INCLUDE_EXIF_METADATA_FORMATTER_H

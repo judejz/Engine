@@ -18,7 +18,7 @@
 
 #include "core/common/task_runner_adapter.h"
 
-namespace OHOS::Ace {
+namespace Keels::Ace {
 class ThreadContainer {
 public:
     enum ThreadType {
@@ -39,5 +39,5 @@ public:
     RefPtr<TaskRunnerAdapter> gpuThread;
     RefPtr<TaskRunnerAdapter> ioThread;
 };
-} // namespace OHOS::Ace
+} // namespace Keels::Ace
 #endif // FOUNDATION_ACE_FRAMEWORKS_COMMON_THREAD_CONTAINER_H

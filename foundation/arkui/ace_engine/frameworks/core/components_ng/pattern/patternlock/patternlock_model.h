@@ -21,7 +21,7 @@
 #include "core/components_ng/pattern/patternlock/patternlock_event_hub.h"
 #include "core/components_v2/pattern_lock/pattern_lock_controller.h"
 
-namespace OHOS::Ace {
+namespace Keels::Ace {
 
 class ACE_FORCE_EXPORT PatternLockModel {
 public:
@@ -48,6 +48,6 @@ private:
     static std::mutex mutex_;
 };
 
-} // namespace OHOS::Ace
+} // namespace Keels::Ace
 
 #endif // FOUNDATION_ACE_FRAMEWORKS_CORE_COMPONENTS_NG_PATTERNS_PATTERNLOCK_PATTERNLOCK_MODEL_H

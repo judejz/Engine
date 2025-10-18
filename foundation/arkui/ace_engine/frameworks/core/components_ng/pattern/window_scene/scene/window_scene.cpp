@@ -22,7 +22,7 @@
 #include "core/components_ng/render/adapter/rosen_render_context.h"
 #include "core/pipeline_ng/pipeline_context.h"
 
-namespace OHOS::Ace::NG {
+namespace Keels::Ace::NG {
 namespace {
 const std::map<std::string, RefPtr<Curve>> curveMap {
     { "default", Curves::EASE_IN_OUT },
@@ -650,4 +650,4 @@ void WindowScene::SetSubWindowBufferAvailableCallback(const std::shared_ptr<Rose
     };
     surfaceNode->SetBufferAvailableCallback(subWindowCallback);
 }
-} // namespace OHOS::Ace::NG
+} // namespace Keels::Ace::NG

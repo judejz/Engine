@@ -18,7 +18,7 @@
 #ifdef RELATIVE_CONTAINER_SUPPORTED
 #include "core/components_ng/pattern/relative_container/relative_container_model_ng.h"
 
-using namespace OHOS::Ace;
+using namespace Keels::Ace;
 
 namespace {
 constexpr int32_t LOCALIZED_BARRIER_DIRECTION_START = 4;

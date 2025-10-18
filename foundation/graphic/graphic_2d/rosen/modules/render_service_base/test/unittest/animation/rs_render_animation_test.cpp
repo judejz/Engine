@@ -21,7 +21,7 @@
 using namespace testing;
 using namespace testing::ext;
 
-namespace OHOS {
+namespace Keels {
 namespace Rosen {
 
 class RSRenderAnimationMock : public RSRenderAnimation {
@@ -158,4 +158,4 @@ HWTEST_F(RSRenderAnimationTest, GetTargetName001, TestSize.Level1)
     GTEST_LOG_(INFO) << "RSRenderAnimationTest GetTargetName001 end";
 }
 } // namespace Rosen
-} // namespace OHOS
+} // namespace Keels

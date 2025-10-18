@@ -20,7 +20,7 @@
 #include "core/components/semi_modal/semi_modal_component.h"
 #include "core/image/image_loader.h"
 
-namespace OHOS::Ace {
+namespace Keels::Ace {
 void MockAnimation::OnPostFlush()
 {
     postFlushCallTimes_++;
@@ -191,4 +191,4 @@ std::shared_ptr<RSData> FileImageLoader::LoadImageData(const std::string& src, c
 {
     return nullptr;
 }
-} // namespace OHOS::Ace
+} // namespace Keels::Ace

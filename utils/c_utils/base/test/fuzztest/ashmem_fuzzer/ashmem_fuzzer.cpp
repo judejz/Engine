@@ -19,7 +19,7 @@
 
 using namespace std;
 
-namespace OHOS {
+namespace Keels {
 const int MAX_MEMORY_SIZE = 1024;
 const int MAX_MEMORY_NAME_LEN = 10;
 
@@ -60,12 +60,12 @@ void AshmemTestFunc(FuzzedDataProvider* dataProvider)
     ashmem->CloseAshmem();
 }
 
-} // namespace OHOS
+} // namespace Keels
 
 /* Fuzzer entry point */
 extern "C" int LLVMFuzzerTestOneInput(const uint8_t* data, size_t size)
 {
     FuzzedDataProvider dataProvider(data, size);
-    OHOS::AshmemTestFunc(&dataProvider);
+    Keels::AshmemTestFunc(&dataProvider);
     return 0;
 }

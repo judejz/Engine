@@ -15,7 +15,7 @@
 
 #include "base/log/event_report.h"
 
-namespace OHOS::Ace {
+namespace Keels::Ace {
 void EventReport::SendEvent(const EventInfo& eventInfo) {}
 
 void EventReport::SendAppStartException(AppStartExcepType type) {}
@@ -79,4 +79,4 @@ void EventReport::ReportFunctionTimeout(const std::string& functionName, int64_t
 void EventReport::ReportPageShowMsg(
     const std::string& pageUrl, const std::string& bundleName, const std::string& pageName)
 {}
-} // namespace OHOS::Ace
+} // namespace Keels::Ace

@@ -32,7 +32,7 @@
 #include "render/rs_motion_blur_filter.h"
 #include "utils/rect.h"
 
-namespace OHOS {
+namespace Keels {
 namespace Rosen {
 using namespace Drawing;
 
@@ -225,19 +225,19 @@ bool DoIsNearZero(const uint8_t* data, size_t size)
     return true;
 }
 } // namespace Rosen
-} // namespace OHOS
+} // namespace Keels
 
 /* Fuzzer entry point */
 extern "C" int LLVMFuzzerTestOneInput(const uint8_t* data, size_t size)
 {
     /* Run your code on data */
-    OHOS::Rosen::DoOtherFunc(data, size);
-    OHOS::Rosen::DoCompose(data, size);
-    OHOS::Rosen::DoAdd(data, size);
-    OHOS::Rosen::DoMultiply(data, size);
-    OHOS::Rosen::DoDrawImageRect(data, size);
-    OHOS::Rosen::DoSetGreyCoef(data, size);
-    OHOS::Rosen::DoIsNearEqual(data, size);
-    OHOS::Rosen::DoIsNearZero(data, size);
+    Keels::Rosen::DoOtherFunc(data, size);
+    Keels::Rosen::DoCompose(data, size);
+    Keels::Rosen::DoAdd(data, size);
+    Keels::Rosen::DoMultiply(data, size);
+    Keels::Rosen::DoDrawImageRect(data, size);
+    Keels::Rosen::DoSetGreyCoef(data, size);
+    Keels::Rosen::DoIsNearEqual(data, size);
+    Keels::Rosen::DoIsNearZero(data, size);
     return 0;
 }

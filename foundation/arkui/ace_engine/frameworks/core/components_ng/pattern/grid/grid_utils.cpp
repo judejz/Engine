@@ -18,7 +18,7 @@
 #include <cmath>
 #include <iostream>
 
-namespace OHOS::Ace::NG {
+namespace Keels::Ace::NG {
 namespace {
 
 const std::string UNIT_AUTO = "auto";
@@ -70,4 +70,4 @@ float GridUtils::GetCrossGap(const RefPtr<GridLayoutProperty>& props, const Size
     return axis == Axis::HORIZONTAL ? GetRowGap(props, frameSize.Height()) : GetColumnGap(props, frameSize.Width());
 }
 
-} // namespace OHOS::Ace::NG
+} // namespace Keels::Ace::NG

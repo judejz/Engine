@@ -19,7 +19,7 @@
 
 #include "base/log/log.h"
 
-namespace OHOS::Ace {
+namespace Keels::Ace {
 
 const char PARAM_NONE[] = "";
 const char PARAM_AND[] = "#HWJS-&-#";
@@ -272,4 +272,4 @@ void Resource::CallSyncResRegisterMethod(
     }
 }
 
-} // namespace OHOS::Ace
+} // namespace Keels::Ace

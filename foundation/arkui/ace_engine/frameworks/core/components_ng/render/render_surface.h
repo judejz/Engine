@@ -25,7 +25,7 @@
 #include "core/components_ng/render/ext_surface_callback_interface.h"
 #include "core/components_ng/render/render_context.h"
 
-namespace OHOS::Ace::NG {
+namespace Keels::Ace::NG {
 // RenderSurface is used for SurfaceNode
 class ACE_FORCE_EXPORT RenderSurface : public virtual AceType {
     DECLARE_ACE_TYPE(NG::RenderSurface, AceType)
@@ -131,6 +131,6 @@ public:
 protected:
     ACE_DISALLOW_COPY_AND_MOVE(RenderSurface);
 };
-} // namespace OHOS::Ace::NG
+} // namespace Keels::Ace::NG
 
 #endif // FOUNDATION_ACE_FRAMEWORKS_CORE_COMPONENTS_NG_PAINTS_RENDER_SURFACE_H

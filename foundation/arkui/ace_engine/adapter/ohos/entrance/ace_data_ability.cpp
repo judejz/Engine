@@ -28,11 +28,11 @@
 #include "core/common/ace_engine.h"
 #include "core/common/backend.h"
 
-namespace OHOS {
+namespace Keels {
 namespace Ace {
 
-using namespace OHOS::AAFwk;
-using namespace OHOS::AppExecFwk;
+using namespace Keels::AAFwk;
+using namespace Keels::AppExecFwk;
 
 using DataPlatformFinish = std::function<void()>;
 class DataPlatformEventCallback final : public Platform::PlatformEventCallback {
@@ -67,7 +67,7 @@ AceDataAbility::AceDataAbility()
     abilityId_ = Container::GenerateId<PA_DATA_CONTAINER>();
 }
 
-void AceDataAbility::OnStart(const OHOS::AAFwk::Want& want, sptr<AAFwk::SessionInfo> sessionInfo)
+void AceDataAbility::OnStart(const Keels::AAFwk::Want& want, sptr<AAFwk::SessionInfo> sessionInfo)
 {
     Ability::OnStart(want, sessionInfo);
     LOGI("AceDataAbility OnStart called");
@@ -215,4 +215,4 @@ std::shared_ptr<AppExecFwk::PacMap> AceDataAbility::Call(
     return ret;
 }
 } // namespace Ace
-} // namespace OHOS
+} // namespace Keels

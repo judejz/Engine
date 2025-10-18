@@ -23,7 +23,7 @@
 #include "core/event/key_event.h"
 #include "core/pipeline_ng/pipeline_context.h"
 
-namespace OHOS::Ace {
+namespace Keels::Ace {
 namespace {
 using tic = TextInputClient; // give it a shorter name to maintain a good code layout
 }
@@ -151,4 +151,4 @@ bool TextInputClient::HandleKeyEvent(const KeyEvent& keyEvent)
     }
     return false;
 }
-} // namespace OHOS::Ace
+} // namespace Keels::Ace

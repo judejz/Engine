@@ -23,7 +23,7 @@
 #include "core/components_ng/pattern/data_panel/data_panel_paint_property.h"
 #include "core/components_ng/property/gradient_property.h"
 
-namespace OHOS::Ace {
+namespace Keels::Ace {
 
 class ACE_FORCE_EXPORT DataPanelModel {
 public:
@@ -35,12 +35,12 @@ public:
     virtual void SetValueColors(const std::vector<NG::Gradient>& valueColors) = 0;
     virtual void SetTrackBackground(const Color& trackBackgroundColor) = 0;
     virtual void SetStrokeWidth(const Dimension& strokeWidth) = 0;
-    virtual void SetShadowOption(const OHOS::Ace::NG::DataPanelShadow& shadowOption) = 0;
+    virtual void SetShadowOption(const Keels::Ace::NG::DataPanelShadow& shadowOption) = 0;
 
 private:
     static std::unique_ptr<DataPanelModel> instance_;
     static std::mutex mutex_;
 };
-} // namespace OHOS::Ace
+} // namespace Keels::Ace
 
 #endif // FOUNDATION_ACE_FRAMEWORKS_CORE_COMPONENTS_NG_PATTERNS_DATA_PANEL_MODEL_H

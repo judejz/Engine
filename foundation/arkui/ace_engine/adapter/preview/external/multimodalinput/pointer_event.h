@@ -26,7 +26,7 @@
 
 #include "adapter/preview/external/multimodalinput/common_type.h"
 
-namespace OHOS {
+namespace Keels {
 namespace MMI {
 
 enum class TouchType : size_t {
@@ -149,5 +149,5 @@ public:
 };
 
 } // namespace MMI
-} // namespace OHOS
+} // namespace Keels
 #endif // FOUNDATION_ACE_ADAPTER_PREVIEW_EXTERNAL_MULTIMODALINPUT_POINTER_EVENT_H

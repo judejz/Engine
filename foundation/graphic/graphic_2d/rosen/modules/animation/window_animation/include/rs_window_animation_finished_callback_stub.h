@@ -21,7 +21,7 @@
 
 #include "rs_iwindow_animation_finished_callback.h"
 
-namespace OHOS {
+namespace Keels {
 namespace Rosen {
 class RSWindowAnimationFinishedCallbackStub : public IRemoteStub<RSIWindowAnimationFinishedCallback> {
 public:
@@ -34,6 +34,6 @@ private:
     DISALLOW_COPY_AND_MOVE(RSWindowAnimationFinishedCallbackStub);
 };
 } // namespace Rosen
-} // namespace OHOS
+} // namespace Keels
 
 #endif // WINDOW_ANIMATION_RS_WINDOW_ANIMATION_FINISH_CALLBACK_STUB_H

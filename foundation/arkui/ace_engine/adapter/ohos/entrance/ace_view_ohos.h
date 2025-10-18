@@ -33,7 +33,7 @@
 #include "core/components_ng/base/frame_node.h"
 #include "core/event/key_event_recognizer.h"
 
-namespace OHOS::Ace::Platform {
+namespace Keels::Ace::Platform {
 
 using ReleaseCallback = std::function<void()>;
 
@@ -45,7 +45,7 @@ public:
     ~AceViewOhos() override = default;
     static RefPtr<AceViewOhos> CreateView(
         int32_t instanceId, bool useCurrentEventRunner = false, bool usePlatformThread = false);
-    static void SurfaceCreated(const RefPtr<AceViewOhos>& view, OHOS::sptr<OHOS::Rosen::Window> window);
+    static void SurfaceCreated(const RefPtr<AceViewOhos>& view, Keels::sptr<Keels::Rosen::Window> window);
     static void ChangeViewSize(const RefPtr<AceViewOhos>& view, int32_t width, int32_t height);
     static void SurfaceChanged(const RefPtr<AceViewOhos>& view, int32_t width, int32_t height, int32_t orientation,
         WindowSizeChangeReason type = WindowSizeChangeReason::UNDEFINED,
@@ -55,7 +55,7 @@ public:
     static void TransformHintChanged(const RefPtr<AceViewOhos>& view, uint32_t transform);
 
     static void DispatchTouchEvent(const RefPtr<AceViewOhos>& view,
-        const std::shared_ptr<MMI::PointerEvent>& pointerEvent, const RefPtr<OHOS::Ace::NG::FrameNode>& node = nullptr,
+        const std::shared_ptr<MMI::PointerEvent>& pointerEvent, const RefPtr<Keels::Ace::NG::FrameNode>& node = nullptr,
         const std::function<void()>& callback = nullptr, bool isInjected = false);
     static bool DispatchKeyEvent(
         const RefPtr<AceViewOhos>& view, const std::shared_ptr<MMI::KeyEvent>& keyEvent, bool isPreIme = false);
@@ -77,24 +77,24 @@ public:
     void Launch() override;
 
     void ProcessTouchEvent(const std::shared_ptr<MMI::PointerEvent>& pointerEvent,
-        const RefPtr<OHOS::Ace::NG::FrameNode>& node = nullptr, const std::function<void()>& callback = nullptr,
+        const RefPtr<Keels::Ace::NG::FrameNode>& node = nullptr, const std::function<void()>& callback = nullptr,
         bool isInjected = false);
 
     void ProcessMouseEvent(const std::shared_ptr<MMI::PointerEvent>& pointerEvent,
-        const RefPtr<OHOS::Ace::NG::FrameNode>& node = nullptr, bool isInjected = false);
+        const RefPtr<Keels::Ace::NG::FrameNode>& node = nullptr, bool isInjected = false);
 
     void ProcessAxisEvent(const std::shared_ptr<MMI::PointerEvent>& pointerEvent,
-        const RefPtr<OHOS::Ace::NG::FrameNode>& node = nullptr, bool isInjected = false);
+        const RefPtr<Keels::Ace::NG::FrameNode>& node = nullptr, bool isInjected = false);
 
     bool ProcessKeyEvent(const std::shared_ptr<MMI::KeyEvent>& keyEvent, bool isPreIme);
 
     bool ProcessRotationEvent(float rotationValue);
 
     void ProcessDragEvent(
-        const std::shared_ptr<MMI::PointerEvent>& pointerEvent, const RefPtr<OHOS::Ace::NG::FrameNode>& node = nullptr);
+        const std::shared_ptr<MMI::PointerEvent>& pointerEvent, const RefPtr<Keels::Ace::NG::FrameNode>& node = nullptr);
 
     void ProcessDragEvent(
-        int32_t x, int32_t y, const DragEventAction& action, const RefPtr<OHOS::Ace::NG::FrameNode>& node = nullptr);
+        int32_t x, int32_t y, const DragEventAction& action, const RefPtr<Keels::Ace::NG::FrameNode>& node = nullptr);
 
     int32_t GetInstanceId() const override
     {
@@ -259,6 +259,6 @@ private:
 
     ACE_DISALLOW_COPY_AND_MOVE(AceViewOhos);
 };
-} // namespace OHOS::Ace::Platform
+} // namespace Keels::Ace::Platform
 
 #endif // FOUNDATION_ACE_ADAPTER_OHOS_ENTRANCE_ACE_VIEW_OHOS_H

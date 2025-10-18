@@ -15,7 +15,7 @@
 
 #include "interfaces/inner_api/ace/ace_forward_compatibility.h"
 
-namespace OHOS::Ace {
+namespace Keels::Ace {
 bool AceForwardCompatibility::IsUseNG()
 {
     return false;
@@ -25,4 +25,4 @@ const char* AceForwardCompatibility::GetAceLibName()
 {
     return "";
 }
-} // namespace OHOS::Ace
+} // namespace Keels::Ace

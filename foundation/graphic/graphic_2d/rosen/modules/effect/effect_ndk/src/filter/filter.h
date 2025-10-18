@@ -24,14 +24,14 @@
 #include "pixelmap_native_impl.h"
 #include "sk_image_filter_factory.h"
 
-namespace OHOS {
+namespace Keels {
 namespace Rosen {
 class Filter {
 public:
     Filter() {};
-    explicit Filter(std::shared_ptr<OHOS::Media::PixelMap> pixelMap);
+    explicit Filter(std::shared_ptr<Keels::Media::PixelMap> pixelMap);
 
-    std::shared_ptr<OHOS::Media::PixelMap> GetPixelMap();
+    std::shared_ptr<Keels::Media::PixelMap> GetPixelMap();
     bool Blur(float radius);
     bool Brightness(float brightness);
     bool Grayscale();
@@ -42,9 +42,9 @@ private:
     void AddNextFilter(sk_sp<SkImageFilter> filter);
     void Render(bool forceCPU);
     std::vector<sk_sp<SkImageFilter>> skFilters_;
-    std::shared_ptr<OHOS::Media::PixelMap> srcPixelMap_ = nullptr;
-    std::shared_ptr<OHOS::Media::PixelMap> dstPixelMap_ = nullptr;
+    std::shared_ptr<Keels::Media::PixelMap> srcPixelMap_ = nullptr;
+    std::shared_ptr<Keels::Media::PixelMap> dstPixelMap_ = nullptr;
 };
 } // namespace Rosen
-} // namespace OHOS
+} // namespace Keels
 #endif // EFFECT_NATIVE_FILTER_H

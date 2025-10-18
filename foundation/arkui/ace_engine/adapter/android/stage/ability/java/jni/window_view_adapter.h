@@ -25,7 +25,7 @@
 #include "jni.h"
 #include "jni_environment.h"
 
-namespace OHOS {
+namespace Keels {
 namespace AbilityRuntime {
 namespace Platform {
 class WindowViewAdapter {
@@ -47,5 +47,5 @@ private:
 };
 } // namespace Platform
 } // namespace AbilityRuntime
-} // namespace OHOS
+} // namespace Keels
 #endif // FOUNDATION_ACE_ADAPTER_ANDROID_STAGE_ABILITY_JAVA_JNI_WINDOW_VIEW_ADAPTER_H

@@ -19,7 +19,7 @@
 #include "abstract_exif_metadata_accessor.h"
 #include "buffer_metadata_stream.h"
 
-namespace OHOS {
+namespace Keels {
 namespace Media {
 static unsigned char pngSignature[] = {
     0x89,
@@ -58,6 +58,6 @@ private:
     bool isCompressed_ = false;
 };
 } // namespace Media
-} // namespace OHOS
+} // namespace Keels
 
 #endif // FRAMEWORKS_INNERKITSIMPL_ACCESSOR_INCLUDE_PNG_EXIF_METADATA_ACCESSOR_H

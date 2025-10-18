@@ -19,8 +19,8 @@
 #include "media_errors.h"
 
 using namespace testing::ext;
-using namespace OHOS::Media;
-namespace OHOS {
+using namespace Keels::Media;
+namespace Keels {
 namespace ImagePlugin {
 class GifEncoderTest : public testing::Test {
 public:
@@ -162,4 +162,4 @@ HWTEST_F(GifEncoderTest, Write001, TestSize.Level3)
 }
 
 } // namespace ImagePlugin
-} // namespace OHOS
+} // namespace Keels

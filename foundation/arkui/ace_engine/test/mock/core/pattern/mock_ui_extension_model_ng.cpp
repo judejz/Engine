@@ -18,7 +18,7 @@
 #include "core/components_ng/pattern/ui_extension/session_wrapper.h"
 #include "core/components_ng/pattern/ui_extension/ui_extension_model_ng.h"
 
-namespace OHOS::Ace::NG {
+namespace Keels::Ace::NG {
 RefPtr<FrameNode> UIExtensionModelNG::Create(const std::string& bundleName, const std::string& abilityName,
     const std::map<std::string, std::string>& params, std::function<void(int32_t)>&& onRelease,
     std::function<void(int32_t, const std::string&, const std::string&)>&& onError)
@@ -26,9 +26,9 @@ RefPtr<FrameNode> UIExtensionModelNG::Create(const std::string& bundleName, cons
     return nullptr;
 }
 
-void UIExtensionModelNG::Create(const RefPtr<OHOS::Ace::WantWrap>& wantWrap, bool transferringCaller) {}
+void UIExtensionModelNG::Create(const RefPtr<Keels::Ace::WantWrap>& wantWrap, bool transferringCaller) {}
 
-void UIExtensionModelNG::Create(const RefPtr<OHOS::Ace::WantWrap>& wantWrap, SessionType sessionType) {}
+void UIExtensionModelNG::Create(const RefPtr<Keels::Ace::WantWrap>& wantWrap, SessionType sessionType) {}
 
 void UIExtensionModelNG::Create() {}
 
@@ -37,7 +37,7 @@ void UIExtensionModelNG::InitializeDynamicComponent(const RefPtr<NG::FrameNode>&
 {}
 
 void UIExtensionModelNG::InitializeIsolatedComponent(
-    const RefPtr<NG::FrameNode>& frameNode, const RefPtr<OHOS::Ace::WantWrap>& wantWrap, void* runtime)
+    const RefPtr<NG::FrameNode>& frameNode, const RefPtr<Keels::Ace::WantWrap>& wantWrap, void* runtime)
 {}
 
 void UIExtensionModelNG::SetOnSizeChanged(std::function<void(int32_t, int32_t)>&& onSizeChanged) {}
@@ -57,4 +57,4 @@ void UIExtensionModelNG::SetOnError(
 void UIExtensionModelNG::SetPlatformOnError(
     std::function<void(int32_t code, const std::string& name, const std::string& message)>&& onError)
 {}
-} // namespace OHOS::Ace::NG
+} // namespace Keels::Ace::NG

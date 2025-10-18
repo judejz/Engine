@@ -79,7 +79,7 @@
 
 using namespace testing;
 using namespace testing::ext;
-namespace OHOS::Ace::NG {
+namespace Keels::Ace::NG {
 namespace {
 const std::string TEXT_TAG = "text";
 const OffsetF MENU_OFFSET(10.0, 10.0);
@@ -113,7 +113,7 @@ protected:
     void CreateSheetBuilder();
     DatePickerSettingData GenDatePickerSettingData();
     void TestUpdateAlign(
-        RefPtr<OHOS::Ace::NG::LayoutAlgorithm> toastLayoutAlgorithm, LayoutWrapper* layoutWrapper, ToastInfo toastInfo);
+        RefPtr<Keels::Ace::NG::LayoutAlgorithm> toastLayoutAlgorithm, LayoutWrapper* layoutWrapper, ToastInfo toastInfo);
 };
 
 void OverlayTestUpdate::SetUpTestCase()
@@ -227,7 +227,7 @@ DatePickerSettingData OverlayTestUpdate::GenDatePickerSettingData()
 }
 
 void OverlayTestUpdate::TestUpdateAlign(
-    RefPtr<OHOS::Ace::NG::LayoutAlgorithm> toastLayoutAlgorithm, LayoutWrapper* layoutWrapper, ToastInfo toastInfo)
+    RefPtr<Keels::Ace::NG::LayoutAlgorithm> toastLayoutAlgorithm, LayoutWrapper* layoutWrapper, ToastInfo toastInfo)
 {
     ASSERT_NE(toastLayoutAlgorithm, nullptr);
     ASSERT_NE(layoutWrapper, nullptr);
@@ -1691,4 +1691,4 @@ HWTEST_F(OverlayTestUpdate, ToastTest029, TestSize.Level1)
     auto textMaxHeight = pattern->GetTextMaxHeight();
     EXPECT_EQ(textMaxHeight, 0);
 }
-} // namespace OHOS::Ace::NG
+} // namespace Keels::Ace::NG

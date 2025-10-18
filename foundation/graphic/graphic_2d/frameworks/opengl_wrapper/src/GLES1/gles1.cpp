@@ -19,7 +19,7 @@
 #undef CALL_HOOK_API
 #define CALL_HOOK_API(api, ...)                                                        \
     do {                                                                               \
-        OHOS::GlHookTable const* table = OHOS::ThreadPrivateDataCtl::GetGlHookTable(); \
+        Keels::GlHookTable const* table = Keels::ThreadPrivateDataCtl::GetGlHookTable(); \
         if (table && table->table1.api) {                                              \
             table->table1.api(__VA_ARGS__);                                            \
         } else {                                                                       \
@@ -31,7 +31,7 @@
 #undef CALL_HOOK_API_RET
 #define CALL_HOOK_API_RET(api, ...)                                                    \
     do {                                                                               \
-        OHOS::GlHookTable const* table = OHOS::ThreadPrivateDataCtl::GetGlHookTable(); \
+        Keels::GlHookTable const* table = Keels::ThreadPrivateDataCtl::GetGlHookTable(); \
         if (table && table->table1.api) {                                              \
             return table->table1.api(__VA_ARGS__);                                     \
         } else {                                                                       \

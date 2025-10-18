@@ -18,7 +18,7 @@
 #include <vector>
 #include <memory>
 
-namespace OHOS {
+namespace Keels {
 namespace Rosen {
 
 RSColorExtract::RSColorExtract(std::shared_ptr<Drawing::Pixmap> pixmap)
@@ -292,4 +292,4 @@ void RSColorExtract::GetNFeatureColors(int colorNum)
 }
 
 } // namespace Rosen
-} // namespace OHOS
+} // namespace Keels

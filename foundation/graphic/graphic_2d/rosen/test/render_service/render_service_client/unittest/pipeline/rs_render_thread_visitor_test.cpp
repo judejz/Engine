@@ -40,7 +40,7 @@
 using namespace testing;
 using namespace testing::ext;
 
-namespace OHOS::Rosen {
+namespace Keels::Rosen {
 class RSRenderThreadVisitorTest : public testing::Test {
 public:
     static void SetUpTestCase();
@@ -1277,4 +1277,4 @@ HWTEST_F(RSRenderThreadVisitorTest, ProcessOtherSurfaceRenderNode001, TestSize.L
         EXPECT_NE(visitor.childSurfaceNodeIds_.size(), -1);
     }
 }
-} // namespace OHOS::Rosen
+} // namespace Keels::Rosen

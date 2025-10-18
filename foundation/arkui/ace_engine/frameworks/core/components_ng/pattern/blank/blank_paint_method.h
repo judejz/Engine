@@ -19,7 +19,7 @@
 #include "core/components_ng/render/drawing.h"
 #include "core/components_ng/render/node_paint_method.h"
 #include "core/components_ng/render/paint_wrapper.h"
-namespace OHOS::Ace::NG {
+namespace Keels::Ace::NG {
 class ACE_EXPORT BlankPaintMethod : public NodePaintMethod {
     DECLARE_ACE_TYPE(BlankPaintMethod, NodePaintMethod)
 public:
@@ -47,6 +47,6 @@ private:
 
     ACE_DISALLOW_COPY_AND_MOVE(BlankPaintMethod);
 };
-} // namespace OHOS::Ace::NG
+} // namespace Keels::Ace::NG
 
 #endif // FOUNDATION_ACE_FRAMEWORKS_CORE_COMPONENTS_NG_PATTERN_BLANK_BLANK_PAINT_METHOD_H

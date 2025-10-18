@@ -20,7 +20,7 @@
 #include "core/components_ng/base/modifier.h"
 #include "core/components_ng/render/node_paint_method.h"
 
-namespace OHOS::Ace::NG {
+namespace Keels::Ace::NG {
 enum class OpacityAnimationType {
     /*
      * do not run opacity animation.
@@ -160,6 +160,6 @@ private:
 
     bool isScrollable_ = true;
 };
-} // namespace OHOS::Ace::NG
+} // namespace Keels::Ace::NG
 
 #endif // FOUNDATION_ACE_FRAMEWORKS_CORE_COMPONENTS_NG_PATTERNS_SCROLL_BAR_OVERLAY_MODIFIER_H

@@ -22,7 +22,7 @@
 #include "core/components/theme/theme_constants.h"
 #include "core/components/theme/theme_constants_defines.h"
 #include "core/components/theme/theme_manager.h"
-namespace OHOS::Ace::V2 {
+namespace Keels::Ace::V2 {
 class PatternLockTheme : public virtual Theme {
     DECLARE_ACE_TYPE(PatternLockTheme, Theme);
 
@@ -237,5 +237,5 @@ private:
     Dimension focusPaddingRadius_;
     Dimension focusPaintWidth_;
 };
-} // namespace OHOS::Ace::V2
+} // namespace Keels::Ace::V2
 #endif // FOUNDATION_ACE_FRAMEWORKS_CORE_COMPONENTS_V2_PATTERN_LOCK_PATTERN_LOCK_THEME_H

@@ -15,7 +15,7 @@
 
 #include "matrix_test.h"
 
-namespace OHOS {
+namespace Keels {
 namespace Rosen {
 namespace Drawing {
 void MatrixTest::TestMatrix(Canvas& canvas, uint32_t width, uint32_t height)
@@ -78,4 +78,4 @@ std::vector<MatrixTest::TestFunc> MatrixTest::MatrixTestCase()
 }
 } // namespace Drawing
 } // namespace Rosen
-} // namespace OHOS
+} // namespace Keels

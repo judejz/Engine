@@ -22,7 +22,7 @@
 using namespace testing;
 using namespace testing::ext;
 
-namespace OHOS::Rosen {
+namespace Keels::Rosen {
 class TouchScreenTest : public testing::Test {
 public:
     static void SetUpTestCase();
@@ -107,4 +107,4 @@ HWTEST_F(TouchScreenTest, SetFeatureConfig_003, TestSize.Level1)
     ASSERT_LT(TOUCH_SCREEN->tsSetFeatureConfig_(feature, config), 0);
 }
 
-} // namespace OHOS::Rosen
+} // namespace Keels::Rosen

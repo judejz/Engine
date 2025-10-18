@@ -17,7 +17,7 @@
 #include <getopt.h>
 #include <iostream>
 
-namespace OHOS::ImagePlugin {
+namespace Keels::ImagePlugin {
 using namespace std;
 
 enum ShortOption { OPT_UNKONWN = 0, OPT_HELP, OPT_INPUT = 'i', OPT_PIXEL_FORMAT };
@@ -85,4 +85,4 @@ void CommandOpt::Print() const
     std::cout << "=================================================================" << endl;
 }
 
-} // namespace OHOS::ImagePlugin
+} // namespace Keels::ImagePlugin

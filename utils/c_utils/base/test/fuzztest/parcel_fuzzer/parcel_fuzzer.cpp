@@ -23,7 +23,7 @@
 
 using namespace std;
 
-namespace OHOS {
+namespace Keels {
 const uint8_t MAX_BUFFER_SIZE = 255;
 const uint8_t MAX_STRING_LENGTH = 255;
 const uint8_t MAX_VECTOR_SIZE = 10;
@@ -539,12 +539,12 @@ void ParcelTestFunc(const uint8_t* data, size_t size, FuzzedDataProvider* dataPr
     FUZZ_LOGI("ParcelTestFunc end");
 }
 
-} // namespace OHOS
+} // namespace Keels
 
 /* Fuzzer entry point */
 extern "C" int LLVMFuzzerTestOneInput(const uint8_t* data, size_t size)
 {
     FuzzedDataProvider dataProvider(data, size);
-    OHOS::ParcelTestFunc(data, size, &dataProvider);
+    Keels::ParcelTestFunc(data, size, &dataProvider);
     return 0;
 }

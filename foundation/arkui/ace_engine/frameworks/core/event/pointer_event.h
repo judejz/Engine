@@ -21,11 +21,11 @@
 #include "base/geometry/point.h"
 #include "core/event/ace_events.h"
 
-namespace OHOS::MMI {
+namespace Keels::MMI {
 class PointerEvent;
 }
 
-namespace OHOS::Ace {
+namespace Keels::Ace {
 
 enum class KeyCode : int32_t;
 
@@ -104,5 +104,5 @@ struct PointerEvent final {
         return displayY;
     }
 };
-} // namespace OHOS::Ace
+} // namespace Keels::Ace
 #endif // FOUNDATION_ACE_FRAMEWORKS_CORE_EVENT_POINTER_EVENT_H

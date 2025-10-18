@@ -44,7 +44,7 @@
 
 #include "property/rs_filter_cache_manager.h"
 
-namespace OHOS {
+namespace Keels {
 namespace Rosen {
 class RSRenderNode;
 class RSObjAbsGeometry;
@@ -724,6 +724,6 @@ private:
 #endif
 };
 } // namespace Rosen
-} // namespace OHOS
+} // namespace Keels
 
 #endif // RENDER_SERVICE_CLIENT_CORE_PROPERTY_RS_PROPERTIES_H

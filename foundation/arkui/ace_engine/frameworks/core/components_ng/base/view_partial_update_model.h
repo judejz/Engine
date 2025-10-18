@@ -27,7 +27,7 @@
 #include "core/components_ng/layout/layout_wrapper.h"
 #include "frameworks/core/components_ng/pattern/custom/custom_node_base.h"
 
-namespace OHOS::Ace {
+namespace Keels::Ace {
 
 struct NodeInfoPU {
     std::function<void()> appearFunc;
@@ -77,5 +77,5 @@ public:
         const WeakPtr<AceType>& viewNode, int32_t id, std::function<void(const UpdateTask&)>&& emplaceTaskFunc) = 0;
 };
 
-} // namespace OHOS::Ace
+} // namespace Keels::Ace
 #endif // FOUNDATION_ACE_FRAMEWORKS_CORE_COMPONENTS_NG_BASE_VIEW_PARTIAL_UPDATE_MODEL_H

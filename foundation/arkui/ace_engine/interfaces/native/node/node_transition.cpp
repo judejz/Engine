@@ -19,7 +19,7 @@
 
 #include "base/utils/utils.h"
 
-namespace OHOS::Ace::TransitionModel {
+namespace Keels::Ace::TransitionModel {
 
 ArkUITransitionEffectOption* CreateEffectOption()
 {
@@ -127,4 +127,4 @@ ArkUITransitionEffectOption* ConvertToEffectOption(ArkUI_TransitionEffect* effec
     effectOption->toEffectOption = toEffectOption;
     return toEffectOption;
 }
-} // namespace OHOS::Ace::TransitionModel
+} // namespace Keels::Ace::TransitionModel

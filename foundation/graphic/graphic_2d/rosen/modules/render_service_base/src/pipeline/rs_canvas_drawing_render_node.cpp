@@ -39,7 +39,7 @@
 #include "include/gpu/GrDirectContext.h"
 #endif
 
-namespace OHOS {
+namespace Keels {
 namespace Rosen {
 static std::mutex drawingMutex_;
 namespace {
@@ -538,4 +538,4 @@ void RSCanvasDrawingRenderNode::ClearResource()
 }
 
 } // namespace Rosen
-} // namespace OHOS
+} // namespace Keels

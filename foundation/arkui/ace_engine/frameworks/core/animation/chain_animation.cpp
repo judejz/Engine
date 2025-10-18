@@ -19,7 +19,7 @@
 #include "base/utils/utils.h"
 #include "core/pipeline/pipeline_base.h"
 
-namespace OHOS::Ace {
+namespace Keels::Ace {
 namespace {
 constexpr int64_t NANOS_TO_MILLS = 1000000;
 constexpr int32_t CHAIN_NODE_NUMBER = 15;
@@ -233,4 +233,4 @@ void ChainAnimation::SetOverDrag(bool isOverDrag)
         timestamp_ = context->GetTimeFromExternalTimer();
     }
 }
-} // namespace OHOS::Ace
+} // namespace Keels::Ace

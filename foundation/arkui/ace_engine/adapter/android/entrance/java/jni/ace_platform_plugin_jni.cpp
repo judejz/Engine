@@ -23,7 +23,7 @@
 #include "base/utils/macros.h"
 #include "base/utils/utils.h"
 
-namespace OHOS::Ace::Platform {
+namespace Keels::Ace::Platform {
 using NativeWindowMap = std::unordered_map<int64_t, void*>;
 using NativeTextureMap = std::unordered_map<int64_t, fml::jni::JavaObjectWeakGlobalRef>;
 std::unordered_map<int, RefPtr<AceResourceRegister>> g_resRegisters;
@@ -203,4 +203,4 @@ void AcePlatformPluginJni::ReleaseInstance(int32_t instanceId)
     g_resRegisters.erase(instanceId);
     g_surfaceTextureMaps.erase(instanceId);
 }
-} // namespace OHOS::Ace::Platform
+} // namespace Keels::Ace::Platform

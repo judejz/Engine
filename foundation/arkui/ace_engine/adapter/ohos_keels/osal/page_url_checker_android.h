@@ -20,7 +20,7 @@
 
 #include "frameworks/core/common/page_url_checker.h"
 
-namespace OHOS::Ace {
+namespace Keels::Ace {
 class PageUrlCheckerAndroid : public PageUrlChecker {
     DECLARE_ACE_TYPE(PageUrlCheckerAndroid, PageUrlChecker)
 
@@ -30,6 +30,6 @@ public:
     void LoadPageUrl(const std::string& url, const std::function<void()>& callback,
         const std::function<void(int32_t, const std::string&)>& silentInstallErrorCallBack) override;
 };
-} // namespace OHOS::Ace
+} // namespace Keels::Ace
 
 #endif // FOUNDATION_ACE_ADAPTER_ANDROID_STAGE_PAGE_URL_CHECKER_ANDROID_H

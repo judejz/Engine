@@ -20,7 +20,7 @@
 using namespace testing;
 using namespace testing::ext;
 
-namespace OHOS {
+namespace Keels {
 namespace Rosen {
 /**
  * @tc.name: SetValue001
@@ -406,4 +406,4 @@ HWTEST_F(OutputUnittest, GetColorBuffer002, TestSize.Level1)
     EXPECT_TRUE(testResult);
 }
 } // namespace Rosen
-} // namespace OHOS
+} // namespace Keels

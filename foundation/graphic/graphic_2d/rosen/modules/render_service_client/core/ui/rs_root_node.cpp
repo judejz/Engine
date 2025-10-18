@@ -23,7 +23,7 @@
 #include "ui/rs_surface_node.h"
 #include "ui/rs_ui_director.h"
 
-namespace OHOS {
+namespace Keels {
 namespace Rosen {
 namespace {
 bool RegisterTypefaceCallback()
@@ -115,4 +115,4 @@ void RSRootNode::OnBoundsSizeChanged() const
     }
 }
 } // namespace Rosen
-} // namespace OHOS
+} // namespace Keels

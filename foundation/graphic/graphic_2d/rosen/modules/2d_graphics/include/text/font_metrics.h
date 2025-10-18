@@ -18,7 +18,7 @@
 
 #include "utils/scalar.h"
 
-namespace OHOS {
+namespace Keels {
 namespace Rosen {
 namespace Drawing {
 struct FontMetrics {
@@ -59,5 +59,5 @@ struct FontMetrics {
 };
 } // namespace Drawing
 } // namespace Rosen
-} // namespace OHOS
+} // namespace Keels
 #endif

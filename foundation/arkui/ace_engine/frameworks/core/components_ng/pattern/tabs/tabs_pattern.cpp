@@ -38,7 +38,7 @@
 #include "core/components_v2/inspector/inspector_constants.h"
 #include "core/pipeline_ng/pipeline_context.h"
 
-namespace OHOS::Ace::NG {
+namespace Keels::Ace::NG {
 namespace {
 constexpr int32_t CHILDREN_MIN_SIZE = 2;
 } // namespace
@@ -560,4 +560,4 @@ void TabsPattern::UpdateSelectedState(const RefPtr<FrameNode>& tabBarNode, const
     swiperLayoutProperty->UpdateIndex(index);
     tabsLayoutProperty->UpdateIndex(index);
 }
-} // namespace OHOS::Ace::NG
+} // namespace Keels::Ace::NG

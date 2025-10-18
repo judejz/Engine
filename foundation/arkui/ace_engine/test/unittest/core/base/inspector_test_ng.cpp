@@ -39,7 +39,7 @@
 
 using namespace testing;
 using namespace testing::ext;
-namespace OHOS::Ace::NG {
+namespace Keels::Ace::NG {
 namespace {
 std::string key = "key";
 }; // namespace
@@ -383,7 +383,7 @@ HWTEST_F(InspectorTestNg, InspectorTestNg008, TestSize.Level1)
      * @tc.steps: step3. construct assignments and call GetRectangleById.
      * @tc.expected: expect the GetRectangleById is run ok and result is expected.
      */
-    OHOS::Ace::NG::Rectangle rect;
+    Keels::Ace::NG::Rectangle rect;
     string key = "";
     Inspector::GetRectangleById(key, rect);
     float zResult = 1.0f;
@@ -434,7 +434,7 @@ HWTEST_F(InspectorTestNg, InspectorTestNg010, TestSize.Level1)
     context->rootNode_ = ONE;
     context->rootNode_->SetGeometryNode(AceType::MakeRefPtr<GeometryNode>());
     std::string key = "key";
-    OHOS::Ace::NG::Rectangle rect;
+    Keels::Ace::NG::Rectangle rect;
     Inspector::GetRectangleById(key, rect);
     EXPECT_EQ(rect.size.Width(), 0.0f);
 
@@ -582,4 +582,4 @@ HWTEST_F(InspectorTestNg, RemoveOffscreenNode_001, TestSize.Level1)
     EXPECT_EQ(Inspector::offscreenNodes.size(), num - 1);
     context->stageManager_ = nullptr;
 }
-} // namespace OHOS::Ace::NG
+} // namespace Keels::Ace::NG

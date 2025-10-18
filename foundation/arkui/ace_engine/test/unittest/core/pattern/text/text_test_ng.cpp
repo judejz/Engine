@@ -16,7 +16,7 @@
 #include "text_base.h"
 #include "core/components/text_overlay/text_overlay_theme.h"
 
-namespace OHOS::Ace::NG {
+namespace Keels::Ace::NG {
 
 namespace {
 int32_t callBack1 = 0;
@@ -3625,4 +3625,4 @@ HWTEST_F(TextTestNg, TextPattern018, TestSize.Level1)
     auto IsShowHandle = pattern->IsShowHandle();
     EXPECT_EQ(IsShowHandle, false);
 }
-} // namespace OHOS::Ace::NG
+} // namespace Keels::Ace::NG

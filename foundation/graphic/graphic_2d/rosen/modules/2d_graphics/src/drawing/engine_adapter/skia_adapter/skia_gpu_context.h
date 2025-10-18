@@ -26,7 +26,7 @@
 #include "image/gpu_context.h"
 #include "impl_interface/gpu_context_impl.h"
 
-namespace OHOS {
+namespace Keels {
 namespace Rosen {
 namespace Drawing {
 class SkiaPersistentCache : public GrContextOptions::PersistentCache {
@@ -126,5 +126,5 @@ private:
 };
 } // namespace Drawing
 } // namespace Rosen
-} // namespace OHOS
+} // namespace Keels
 #endif // SKIA_GPUCONTEXT_H

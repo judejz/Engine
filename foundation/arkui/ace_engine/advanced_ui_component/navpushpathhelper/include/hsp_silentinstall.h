@@ -18,7 +18,7 @@
 
 #include "bundlemgr/bundle_mgr_interface.h"
 #include "interfaces/inner_api/ace/ui_content.h"
-namespace OHOS::NavPushPathHelper {
+namespace Keels::NavPushPathHelper {
 
 class HspSilentInstall {
 public:
@@ -30,7 +30,7 @@ public:
     static bool IsHspExist(const std::string& moduleName, const std::string& pathName);
 
 private:
-    static OHOS::sptr<OHOS::AppExecFwk::IBundleMgr> GetBundleManager();
+    static Keels::sptr<Keels::AppExecFwk::IBundleMgr> GetBundleManager();
 };
-} // namespace OHOS::NavPushPathHelper
+} // namespace Keels::NavPushPathHelper
 #endif

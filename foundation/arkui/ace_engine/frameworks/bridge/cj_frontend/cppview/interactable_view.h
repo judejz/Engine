@@ -20,7 +20,7 @@
 #include "bridge/cj_frontend/cppview/view_abstract.h"
 #include "core/event/key_event.h"
 
-namespace OHOS::Ace::Framework {
+namespace Keels::Ace::Framework {
 
 class ACE_EXPORT InteractableView {
 public:
@@ -40,5 +40,5 @@ private:
         std::function<void(const ClickInfo& clickInfo)> callback, int32_t countNum = 1, int32_t fingerNum = 1);
 };
 
-} // namespace OHOS::Ace::Framework
+} // namespace Keels::Ace::Framework
 #endif // FRAMEWORKS_BRIDGE_CJ_FRONTEND_CPP_VIEW_INTERACTABLE_H

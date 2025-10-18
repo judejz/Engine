@@ -15,6 +15,6 @@
 
 #include "core/common/ace_engine_ext.h"
 
-namespace OHOS::Ace {
+namespace Keels::Ace {
 void CallDragExtFunc() {}
-} // namespace OHOS::Ace
+} // namespace Keels::Ace

@@ -22,7 +22,7 @@
 #include "core/components_ng/pattern/pattern.h"
 #include "core/pipeline_ng/pipeline_context.h"
 
-namespace OHOS::Ace::NG {
+namespace Keels::Ace::NG {
 class OffscreenCanvasPaintMethod;
 // OffscreenCanvasPattern is the base class for custom paint render node to perform paint canvas.
 class ACE_EXPORT OffscreenCanvasPattern : public Pattern {
@@ -126,6 +126,6 @@ private:
     TextDirection currentSetTextDirection_ = TextDirection::INHERIT;
     ACE_DISALLOW_COPY_AND_MOVE(OffscreenCanvasPattern);
 };
-} // namespace OHOS::Ace::NG
+} // namespace Keels::Ace::NG
 
 #endif // FOUNDATION_ACE_FRAMEWORKS_CORE_COMPONENTS_NG_PATTERN_CUSTOM_PAINT_OFFSCREEN_CANVAS_PATTERN_H

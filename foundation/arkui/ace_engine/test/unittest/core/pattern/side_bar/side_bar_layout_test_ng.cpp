@@ -43,7 +43,7 @@
 
 using namespace testing;
 using namespace testing::ext;
-namespace OHOS::Ace::NG {
+namespace Keels::Ace::NG {
 namespace {
 constexpr double SIDE_BAR_SIZE = 1.0;
 constexpr float SIZEF_WIDTH = 2.0f;
@@ -1266,4 +1266,4 @@ HWTEST_F(SideBarLayoutTestNg, SideBarLayoutTestNg029, TestSize.Level1)
     layoutAlgorithm->AdjustMinAndMaxSideBarWidth(&layoutWrapper);
     EXPECT_EQ(layoutAlgorithm->minSideBarWidth_, layoutAlgorithm->maxSideBarWidth_);
 }
-} // namespace OHOS::Ace::NG
+} // namespace Keels::Ace::NG

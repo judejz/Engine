@@ -19,7 +19,7 @@
 #include "core/components_ng/pattern/stepper/stepper_model_ng.h"
 #include "frameworks/bridge/declarative_frontend/jsview/js_view_common_def.h"
 
-namespace OHOS::Ace {
+namespace Keels::Ace {
 
 std::unique_ptr<StepperModel> StepperModel::instance_ = nullptr;
 std::mutex StepperModel::mutex_;
@@ -43,9 +43,9 @@ StepperModel* StepperModel::GetInstance()
     return instance_.get();
 }
 
-} // namespace OHOS::Ace
+} // namespace Keels::Ace
 
-namespace OHOS::Ace::Framework {
+namespace Keels::Ace::Framework {
 
 void ParseStepperIndexObject(const JSCallbackInfo& info, const JSRef<JSVal>& changeEventVal)
 {
@@ -167,4 +167,4 @@ void JSStepper::OnPrevious(const JSCallbackInfo& info)
     info.ReturnSelf();
 }
 
-} // namespace OHOS::Ace::Framework
+} // namespace Keels::Ace::Framework

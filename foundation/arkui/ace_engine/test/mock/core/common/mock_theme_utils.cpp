@@ -16,7 +16,7 @@
 #include "core/components/theme/theme_utils.h"
 #include "core/components/theme/theme_style.h"
 
-namespace OHOS::Ace {
+namespace Keels::Ace {
 IdParseResult ThemeUtils::ParseThemeIdReference(const std::string& str, const RefPtr<ThemeConstants>& themeConstants)
 {
     IdParseResult result { .parseSuccess = false, .isIdRef = false, .id = 0, .refAttr = "" };
@@ -32,4 +32,4 @@ std::string ThemeUtils::ProcessImageSource(const std::string& imageSrc, const Re
 {
     return "";
 }
-} // namespace OHOS::Ace
+} // namespace Keels::Ace

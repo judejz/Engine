@@ -17,7 +17,7 @@
 #include "securec.h"
 #include "utils_log.h"
 
-namespace OHOS {
+namespace Keels {
 
 static const size_t DEFAULT_CPACITY = 204800; // 200K
 static const size_t CAPACITY_THRESHOLD = 4096; // 4k
@@ -1616,4 +1616,4 @@ bool Parcel::ReadString16Vector(std::vector<std::u16string> *val)
 
     return true;
 }
-}  // namespace OHOS
+}  // namespace Keels

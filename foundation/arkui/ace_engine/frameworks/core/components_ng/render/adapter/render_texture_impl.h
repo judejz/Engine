@@ -24,7 +24,7 @@
 #include "core/components_ng/render/ext_surface_callback_interface.h"
 #include "core/components_ng/render/render_surface.h"
 
-namespace OHOS::Ace::NG {
+namespace Keels::Ace::NG {
 class RenderTextureImpl : public RenderSurface {
     DECLARE_ACE_TYPE(RenderTextureImpl, NG::RenderSurface)
 public:
@@ -84,5 +84,5 @@ private:
     RefPtr<ExtSurfaceCallbackInterface> extSurfaceCallback_;
     int64_t textureId_ = -1;
 };
-} // namespace OHOS::Ace::NG
+} // namespace Keels::Ace::NG
 #endif // FOUNDATION_ACE_FRAMEWORKS_CORE_COMPONENTS_NG_RENDER_ADAPTER_RENDER_SURFACE_IMPL_H

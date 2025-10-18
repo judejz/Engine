@@ -18,7 +18,7 @@
 #include "bridge/declarative_frontend/jsview/js_view_common_def.h"
 #include "bridge/declarative_frontend/view_stack_processor.h"
 
-namespace OHOS::Ace::Framework {
+namespace Keels::Ace::Framework {
 void IndexerModelImpl::Create(std::vector<std::string>& indexerArray, int32_t selectedVal)
 {
     if (static_cast<int32_t>(indexerArray.size()) <= 0) {
@@ -217,4 +217,4 @@ void IndexerModelImpl::SetTextStyle(TextStyle& textStyle, std::optional<Dimensio
         textStyle.SetFontStyle(fontStyle.value());
     }
 }
-} // namespace OHOS::Ace::Framework
+} // namespace Keels::Ace::Framework

@@ -20,7 +20,7 @@
 #include <memory>
 #include "transaction/rs_hgm_config_data.h"
 
-namespace OHOS {
+namespace Keels {
 namespace Rosen {
 enum class RSPropertyUnit : int16_t;
 struct AnimDynamicAttribute {
@@ -51,5 +51,5 @@ private:
     std::mutex mutex_;
 };
 } // namespace Rosen
-} // namespace OHOS
+} // namespace Keels
 #endif // RENDER_SERVICE_CLIENT_CORE_UI_RS_FRAME_RATE_POLICY_H

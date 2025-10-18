@@ -18,7 +18,7 @@
 
 #include <string>
 
-namespace OHOS {
+namespace Keels {
 namespace Rosen {
 using FrameGetEnableFunc = int (*)();
 using InitFunc = void (*)();
@@ -51,5 +51,5 @@ private:
     ReceiveVSyncFunc receiveVSyncFunc_ = nullptr;
 };
 } // namespace Rosen
-} // namespace OHOS
+} // namespace Keels
 #endif // UTILS_RS_FRAME_REPORT_EXT_H

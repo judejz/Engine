@@ -25,7 +25,7 @@
 #include "core/components_ng/render/drawing.h"
 #include "core/components_ng/render/drawing_prop_convertor.h"
 
-namespace OHOS::Ace::NG {
+namespace Keels::Ace::NG {
 
 namespace {
 
@@ -71,4 +71,4 @@ void LinearSplitPaintMethod::PaintContent(RSCanvas& canvas)
     canvas.DetachPen();
 }
 
-} // namespace OHOS::Ace::NG
+} // namespace Keels::Ace::NG

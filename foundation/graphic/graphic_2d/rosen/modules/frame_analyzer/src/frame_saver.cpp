@@ -26,7 +26,7 @@
 #include "frame_info.h"
 #include "sandbox_utils.h"
 
-namespace OHOS {
+namespace Keels {
 namespace Rosen {
 #undef LOG_DOMAIN
 #define LOG_DOMAIN 0xD001400
@@ -78,4 +78,4 @@ void FrameSaver::SaveFrameEvent(const FrameEventType& type, int64_t timeNs)
     ofs_ << GetNameByFrameEventType(type) << " " << timeNs << std::endl;
 }
 } // namespace Rosen
-} // namespace OHOS
+} // namespace Keels

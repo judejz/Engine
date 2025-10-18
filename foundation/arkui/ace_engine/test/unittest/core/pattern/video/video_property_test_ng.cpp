@@ -63,7 +63,7 @@
 using namespace testing;
 using namespace testing::ext;
 
-namespace OHOS::Ace::NG {
+namespace Keels::Ace::NG {
 struct TestProperty {
     std::optional<std::string> src;
     std::optional<double> progressRate;
@@ -832,8 +832,8 @@ HWTEST_F(VideoPropertyTestNg, VideoPatternTest020, TestSize.Level1)
     videoPattern->EnableDrag();
     auto eventHub = frameNode->GetEventHub<EventHub>();
     ASSERT_NE(eventHub, nullptr);
-    RefPtr<OHOS::Ace::DragEvent> dragEvent = AceType::MakeRefPtr<OHOS::Ace::DragEvent>();
-    RefPtr<OHOS::Ace::UnifiedData> unifiedData;
+    RefPtr<Keels::Ace::DragEvent> dragEvent = AceType::MakeRefPtr<Keels::Ace::DragEvent>();
+    RefPtr<Keels::Ace::UnifiedData> unifiedData;
     auto dragEnd = eventHub->onDrop_;
     std::string extraParams;
     dragEnd(dragEvent, extraParams);
@@ -1310,4 +1310,4 @@ HWTEST_F(VideoPropertyTestNg, VideoPatternTest030, TestSize.Level1)
     videoPattern->imageAnalyzerManager_ = nullptr;
     EXPECT_FALSE(videoPattern->IsSupportImageAnalyzer());
 }
-} // namespace OHOS::Ace::NG
+} // namespace Keels::Ace::NG

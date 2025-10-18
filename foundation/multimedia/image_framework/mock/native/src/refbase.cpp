@@ -15,7 +15,7 @@
 
 #include "refbase.h"
 
-namespace OHOS {
+namespace Keels {
 WeakRefCounter::WeakRefCounter(RefCounter* counter, void* cookie)
     : atomicWeak_(0), refCounter_(counter), cookie_(cookie)
 {
@@ -421,4 +421,4 @@ bool RefBase::OnAttemptPromoted(const void*)
 {
     return true;
 }
-} // namespace OHOS
+} // namespace Keels

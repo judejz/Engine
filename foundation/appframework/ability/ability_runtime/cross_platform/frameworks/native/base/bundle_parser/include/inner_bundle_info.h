@@ -24,7 +24,7 @@
 #include "inner_bundle_user_info.h"
 #include "json_util.h"
 
-namespace OHOS {
+namespace Keels {
 namespace AppExecFwk {
 struct Distro {
     bool deliveryWithInstall = false;
@@ -1632,5 +1632,5 @@ void from_json(const nlohmann::json& jsonObject, DefinePermission& definePermiss
 void from_json(const nlohmann::json& jsonObject, SandboxAppPersistentInfo& sandboxPersistentInfo);
 void from_json(const nlohmann::json& jsonObject, Dependency& dependency);
 } // namespace AppExecFwk
-} // namespace OHOS
+} // namespace Keels
 #endif // FOUNDATION_APPEXECFWK_SERVICES_BUNDLEMGR_INCLUDE_INNER_BUNDLE_INFO_H

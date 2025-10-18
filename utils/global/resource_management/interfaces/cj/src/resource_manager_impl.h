@@ -25,15 +25,15 @@
 #include <cstdint>
 #include <string>
 
-namespace OHOS::Resource {
+namespace Keels::Resource {
 
-class ResourceManagerImpl : public virtual IResourceManager, public OHOS::FFI::FFIData {
+class ResourceManagerImpl : public virtual IResourceManager, public Keels::FFI::FFIData {
 public:
-    OHOS::FFI::RuntimeType *GetRuntimeType() override
+    Keels::FFI::RuntimeType *GetRuntimeType() override
     {
         return GetClassType();
     }
-    explicit ResourceManagerImpl(OHOS::AbilityRuntime::Context* context);
+    explicit ResourceManagerImpl(Keels::AbilityRuntime::Context* context);
 
     int32_t CloseRawFd(const std::string &name) override;
 
@@ -99,12 +99,12 @@ public:
     bool GetHapResourceManager(Global::Resource::ResourceManager::Resource resource,
         std::shared_ptr<Global::Resource::ResourceManager> &resMgr, int32_t &resId);
 private:
-    friend class OHOS::FFI::RuntimeType;
-    friend class OHOS::FFI::TypeBase;
-    static OHOS::FFI::RuntimeType *GetClassType()
+    friend class Keels::FFI::RuntimeType;
+    friend class Keels::FFI::TypeBase;
+    static Keels::FFI::RuntimeType *GetClassType()
     {
-        static OHOS::FFI::RuntimeType runtimeType =
-            OHOS::FFI::RuntimeType::Create<OHOS::FFI::FFIData>("ResourceManagerImpl");
+        static Keels::FFI::RuntimeType runtimeType =
+            Keels::FFI::RuntimeType::Create<Keels::FFI::FFIData>("ResourceManagerImpl");
         return &runtimeType;
     }
     std::shared_ptr<Global::Resource::ResourceManager> resMgr_;
@@ -114,28 +114,28 @@ private:
     std::string GetLocale(std::unique_ptr<Global::Resource::ResConfig> &cfg);
 };
 
-class DrawableDescriptorImpl : public OHOS::FFI::FFIData {
+class DrawableDescriptorImpl : public Keels::FFI::FFIData {
 public:
-    OHOS::FFI::RuntimeType *GetRuntimeType() override
+    Keels::FFI::RuntimeType *GetRuntimeType() override
     {
         return GetClassType();
     }
-    explicit DrawableDescriptorImpl(OHOS::Ace::Napi::DrawableDescriptor* drawableDescriptor)
-        :drawableDescriptor_(std::shared_ptr<OHOS::Ace::Napi::DrawableDescriptor>(drawableDescriptor)){};
+    explicit DrawableDescriptorImpl(Keels::Ace::Napi::DrawableDescriptor* drawableDescriptor)
+        :drawableDescriptor_(std::shared_ptr<Keels::Ace::Napi::DrawableDescriptor>(drawableDescriptor)){};
 private:
-    friend class OHOS::FFI::RuntimeType;
-    friend class OHOS::FFI::TypeBase;
-    static OHOS::FFI::RuntimeType *GetClassType()
+    friend class Keels::FFI::RuntimeType;
+    friend class Keels::FFI::TypeBase;
+    static Keels::FFI::RuntimeType *GetClassType()
     {
-        static OHOS::FFI::RuntimeType runtimeType =
-            OHOS::FFI::RuntimeType::Create<OHOS::FFI::FFIData>("DrawableDescriptorImpl");
+        static Keels::FFI::RuntimeType runtimeType =
+            Keels::FFI::RuntimeType::Create<Keels::FFI::FFIData>("DrawableDescriptorImpl");
         return &runtimeType;
     }
-    std::shared_ptr<OHOS::Ace::Napi::DrawableDescriptor> drawableDescriptor_;
+    std::shared_ptr<Keels::Ace::Napi::DrawableDescriptor> drawableDescriptor_;
 };
 
-OHOS::Ace::Napi::DrawableDescriptor* GetDrawableDescriptorPtr(uint32_t id,
+Keels::Ace::Napi::DrawableDescriptor* GetDrawableDescriptorPtr(uint32_t id,
     std::shared_ptr<Global::Resource::ResourceManager> resMgr, uint32_t density, Global::Resource::RState &state);
-} // namespace OHOS::Resource
+} // namespace Keels::Resource
 
 #endif // RESOURCE_MANAGER_IMPL_H

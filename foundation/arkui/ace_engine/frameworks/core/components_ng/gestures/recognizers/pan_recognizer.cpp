@@ -28,7 +28,7 @@
 #include "core/event/axis_event.h"
 #include "core/pipeline_ng/pipeline_context.h"
 
-namespace OHOS::Ace::NG {
+namespace Keels::Ace::NG {
 
 namespace {
 
@@ -973,4 +973,4 @@ void PanRecognizer::DispatchPanStartedToPerf(const TouchEvent& event)
     }
     pMonitor->RecordInputEvent(FIRST_MOVE, PERF_TOUCH_EVENT, inputTime);
 }
-} // namespace OHOS::Ace::NG
+} // namespace Keels::Ace::NG

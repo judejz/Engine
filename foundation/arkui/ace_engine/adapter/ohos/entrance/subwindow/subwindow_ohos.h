@@ -39,13 +39,13 @@
 #include "core/pipeline/pipeline_base.h"
 #include "core/pipeline_ng/pipeline_context.h"
 
-namespace OHOS::Rosen {
+namespace Keels::Rosen {
 class Window;
 class WindowOption;
 class RSUIDirector;
-} // namespace OHOS::Rosen
+} // namespace Keels::Rosen
 
-namespace OHOS::Ace {
+namespace Keels::Ace {
 
 class SubwindowOhos : public Subwindow {
     DECLARE_ACE_TYPE(SubwindowOhos, Subwindow)
@@ -117,7 +117,7 @@ public:
     {
         return childContainerId_;
     }
-    sptr<OHOS::Rosen::Window> GetDialogWindow() const
+    sptr<Keels::Rosen::Window> GetDialogWindow() const
     {
         return dialogWindow_;
     }
@@ -139,7 +139,7 @@ public:
 
     bool IsFocused() override;
     void RequestFocus() override;
-    const sptr<OHOS::Rosen::Window>& GetSubWindow() const
+    const sptr<Keels::Rosen::Window>& GetSubWindow() const
     {
         return window_;
     }
@@ -194,12 +194,12 @@ private:
     int32_t windowId_ = 0;
     int32_t parentContainerId_ = -1;
     int32_t childContainerId_ = -1;
-    std::shared_ptr<OHOS::Rosen::RSUIDirector> rsUiDirector;
-    sptr<OHOS::Rosen::Window> window_ = nullptr;
+    std::shared_ptr<Keels::Rosen::RSUIDirector> rsUiDirector;
+    sptr<Keels::Rosen::Window> window_ = nullptr;
     RefPtr<SelectPopupComponent> popup_;
     std::unordered_map<int32_t, std::vector<Rosen::Rect>> hotAreasMap_;
 
-    sptr<OHOS::Rosen::Window> dialogWindow_;
+    sptr<Keels::Rosen::Window> dialogWindow_;
     std::shared_ptr<AppExecFwk::EventRunner> eventLoop_;
     std::shared_ptr<AppExecFwk::EventHandler> handler_;
     int32_t targetId_ = -1;
@@ -207,9 +207,9 @@ private:
     int32_t popupTargetId_ = -1;
     bool haveDialog_ = false;
     bool isShowed_ = false;
-    sptr<OHOS::Rosen::Window> parentWindow_ = nullptr;
+    sptr<Keels::Rosen::Window> parentWindow_ = nullptr;
 };
 
-} // namespace OHOS::Ace
+} // namespace Keels::Ace
 
 #endif // FOUNDATION_ACE_ADAPTER_OHOS_ENTRANCE_SUBWINDOW_OHOS_H

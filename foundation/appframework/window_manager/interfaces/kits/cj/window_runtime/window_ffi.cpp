@@ -19,16 +19,16 @@
 // #include "window_manager_hilog.h"
 #include "window_hilog.h"
 
-using namespace OHOS::FFI;
-using namespace OHOS::Media;
+using namespace Keels::FFI;
+using namespace Keels::Media;
 
-namespace OHOS {
+namespace Keels {
 namespace Rosen {
 extern "C" {
 const int32_t WM_ERROR_STATE_ABNORMALLY = 1300002;
 
 // [TODO]
-// RetDataI64 FfiOHOSCreateWindow(char* name, uint32_t windowType, OHOS::AbilityRuntime::Context* context,
+// RetDataI64 FfiOHOSCreateWindow(char* name, uint32_t windowType, Keels::AbilityRuntime::Context* context,
 //     int64_t displayId, int64_t parentId)
 // {
 //     TLOGI(WmsLogTag::WMS_DIALOG, "[Window] CreateWindow start");
@@ -41,7 +41,7 @@ const int32_t WM_ERROR_STATE_ABNORMALLY = 1300002;
 //     window.displayId = displayId;
 //     window.parentId = parentId;
 //     window.windowId = &ret.data;
-//     ret.code = OHOS::Rosen::WindowManagerImpl::CreateWindow(window);
+//     ret.code = Keels::Rosen::WindowManagerImpl::CreateWindow(window);
 //     TLOGI(WmsLogTag::WMS_DIALOG, "[Window] CreateWindow success");
 //     return ret;
 // }
@@ -49,7 +49,7 @@ const int32_t WM_ERROR_STATE_ABNORMALLY = 1300002;
 // int32_t FfiOHOSWindowSetWindowLayoutMode(uint32_t mode)
 // {
 //     TLOGI(WmsLogTag::WMS_DIALOG, "[Window] SetWindowLayoutMode start");
-//     int32_t ret = OHOS::Rosen::WindowManagerImpl::SetWindowLayoutMode(mode);
+//     int32_t ret = Keels::Rosen::WindowManagerImpl::SetWindowLayoutMode(mode);
 //     TLOGI(WmsLogTag::WMS_DIALOG, "[Window] SetWindowLayoutMode success");
 //     return ret;
 // }
@@ -57,16 +57,16 @@ const int32_t WM_ERROR_STATE_ABNORMALLY = 1300002;
 // int32_t FfiOHOSWindowMinimizeAll(int64_t displayId)
 // {
 //     TLOGI(WmsLogTag::WMS_DIALOG, "[Window] MinimizeAll start");
-//     int32_t ret = OHOS::Rosen::WindowManagerImpl::MinimizeAll(displayId);
+//     int32_t ret = Keels::Rosen::WindowManagerImpl::MinimizeAll(displayId);
 //     TLOGI(WmsLogTag::WMS_DIALOG, "[Window] MinimizeAll success");
 //     return ret;
 // }
 
-// RetDataI64 FfiOHOSGetLastWindow(OHOS::AbilityRuntime::Context* ctx)
+// RetDataI64 FfiOHOSGetLastWindow(Keels::AbilityRuntime::Context* ctx)
 // {
 //     TLOGI(WmsLogTag::WMS_DIALOG, "[Window] GetLastWindow start");
 //     RetDataI64 ret;
-//     ret.code = OHOS::Rosen::WindowManagerImpl::GetLastWindow(ctx, ret.data);
+//     ret.code = Keels::Rosen::WindowManagerImpl::GetLastWindow(ctx, ret.data);
 //     TLOGI(WmsLogTag::WMS_DIALOG, "[Window] GetLastWindow success");
 //     return ret;
 // }
@@ -401,7 +401,7 @@ const int32_t WM_ERROR_STATE_ABNORMALLY = 1300002;
 //     return res;
 // }
 
-// int32_t FFiOHOSWindowGetWindowAvoidArea(int64_t id, uint32_t areaType,  OHOS::Rosen::CAvoidArea *retPtr)
+// int32_t FFiOHOSWindowGetWindowAvoidArea(int64_t id, uint32_t areaType,  Keels::Rosen::CAvoidArea *retPtr)
 // {
 //     TLOGI(WmsLogTag::WMS_DIALOG, "[Window] FFiOHOSWindowGetWindowAvoidArea start");
 //     auto instance = FFIData::GetData<CJWindowImpl>(id);
@@ -886,4 +886,4 @@ int32_t FfiOHOSLoadContent(int64_t id, char* path)
 // }
 } // extern "C"
 } // namespace Rosen
-} // namespace OHOS
+} // namespace Keels

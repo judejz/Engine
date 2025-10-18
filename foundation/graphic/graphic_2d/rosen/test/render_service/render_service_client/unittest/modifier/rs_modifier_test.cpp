@@ -25,7 +25,7 @@
 using namespace testing;
 using namespace testing::ext;
 
-namespace OHOS::Rosen {
+namespace Keels::Rosen {
 constexpr static float FLOAT_DATA_INIT = 0.5f;
 
 class RSModifierTest : public testing::Test {
@@ -2020,4 +2020,4 @@ HWTEST_F(RSModifierTest, ModifierManager007, TestSize.Level1)
     manager.AddModifier(modifier);
     manager.Draw();
 }
-} // namespace OHOS::Rosen
+} // namespace Keels::Rosen

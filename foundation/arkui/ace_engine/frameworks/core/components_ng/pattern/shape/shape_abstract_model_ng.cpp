@@ -22,7 +22,7 @@
 #include "core/components_ng/pattern/shape/shape_paint_property.h"
 #include "core/components_v2/inspector/inspector_constants.h"
 
-namespace OHOS::Ace::NG {
+namespace Keels::Ace::NG {
 
 void ShapeAbstractModelNG::SetStroke(const Color& color)
 {
@@ -139,4 +139,4 @@ void ShapeAbstractModelNG::ResetHeight(FrameNode* frameNode)
 {
     ViewAbstract::ClearWidthOrHeight(frameNode, false);
 }
-} // namespace OHOS::Ace::NG
+} // namespace Keels::Ace::NG

@@ -20,7 +20,7 @@
 #define protected public
 
 #include "core/components_ng/base/frame_node.h"
-namespace OHOS::Ace::NG {
+namespace Keels::Ace::NG {
 class FrameNodeOnTree : public FrameNode {
     DECLARE_ACE_TYPE(FrameNodeOnTree, FrameNode);
 
@@ -48,6 +48,6 @@ public:
         return frameNode;
     }
 };
-} // namespace OHOS::Ace::NG
+} // namespace Keels::Ace::NG
 
 #endif // FOUNDATION_ACE_FRAMEWORKS_CORE_COMPONENTS_NG_TEST_EVENT_MANAGER_FRAME_NODE_ON_TREE_H

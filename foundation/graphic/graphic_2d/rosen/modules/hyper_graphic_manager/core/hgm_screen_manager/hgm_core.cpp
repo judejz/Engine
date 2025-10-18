@@ -30,7 +30,7 @@
 #include "frame_rate_report.h"
 #include "sandbox_utils.h"
 
-namespace OHOS::Rosen {
+namespace Keels::Rosen {
 static std::map<uint32_t, int64_t> IDEAL_PERIOD = {
     { 144, 6944444 },
     { 120, 8333333 },
@@ -526,4 +526,4 @@ int64_t HgmCore::GetIdealPeriod(uint32_t rate)
     }
     return 0;
 }
-} // namespace OHOS::Rosen
+} // namespace Keels::Rosen

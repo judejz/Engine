@@ -26,7 +26,7 @@
 #include "common/rs_vector2.h"
 #include "common/rs_vector4.h"
 
-namespace OHOS {
+namespace Keels {
 namespace Rosen {
 class RSPath;
 
@@ -114,6 +114,6 @@ private:
     std::shared_ptr<RSPath> animationPath_;
 };
 } // namespace Rosen
-} // namespace OHOS
+} // namespace Keels
 
 #endif // RENDER_SERVICE_CLIENT_CORE_ANIMATION_RS_PATH_ANIMATION_H

@@ -20,7 +20,7 @@
 #include "core/components/divider/divider_theme.h"
 #include "frameworks/bridge/common/utils/utils.h"
 
-namespace OHOS::Ace::Framework {
+namespace Keels::Ace::Framework {
 
 DOMDivider::DOMDivider(NodeId nodeId, const std::string& nodeName) : DOMNode(nodeId, nodeName)
 {
@@ -89,4 +89,4 @@ void DOMDivider::ResetInitializedStyle()
     InitializeStyle();
 }
 
-} // namespace OHOS::Ace::Framework
+} // namespace Keels::Ace::Framework

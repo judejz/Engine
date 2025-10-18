@@ -104,9 +104,9 @@
 #include "core/components_ng/render/image_painter.h"
 #include "core/pipeline_ng/pipeline_context.h"
 
-namespace OHOS::Ace::NG {
+namespace Keels::Ace::NG {
 
-using namespace OHOS::Rosen;
+using namespace Keels::Rosen;
 namespace {
 RefPtr<PixelMap> g_pixelMap {};
 std::mutex g_mutex;
@@ -1089,7 +1089,7 @@ void RosenRenderContext::OnParticleOptionArrayUpdate(const std::list<ParticleOpt
         return;
     }
     particleAnimationPlaying_ = true;
-    std::vector<OHOS::Rosen::ParticleParams> particleParams;
+    std::vector<Keels::Rosen::ParticleParams> particleParams;
     for (auto& item : optionList) {
         particleParams.emplace_back(ConvertParticleOptionToParams(item, rect));
     }
@@ -1112,25 +1112,25 @@ void RosenRenderContext::OnClickEffectLevelUpdate(const ClickEffectInfo& info)
     }
 }
 
-void RosenRenderContext::UpdateVisualEffect(const OHOS::Rosen::VisualEffect* visualEffect)
+void RosenRenderContext::UpdateVisualEffect(const Keels::Rosen::VisualEffect* visualEffect)
 {
     CHECK_NULL_VOID(visualEffect);
     rsNode_->SetVisualEffect(visualEffect);
 }
 
-void RosenRenderContext::UpdateBackgroundFilter(const OHOS::Rosen::Filter* backgroundFilter)
+void RosenRenderContext::UpdateBackgroundFilter(const Keels::Rosen::Filter* backgroundFilter)
 {
     CHECK_NULL_VOID(backgroundFilter);
     rsNode_->SetUIBackgroundFilter(backgroundFilter);
 }
 
-void RosenRenderContext::UpdateForegroundFilter(const OHOS::Rosen::Filter* foregroundFilter)
+void RosenRenderContext::UpdateForegroundFilter(const Keels::Rosen::Filter* foregroundFilter)
 {
     CHECK_NULL_VOID(foregroundFilter);
     rsNode_->SetUIForegroundFilter(foregroundFilter);
 }
 
-void RosenRenderContext::UpdateCompositingFilter(const OHOS::Rosen::Filter* compositingFilter)
+void RosenRenderContext::UpdateCompositingFilter(const Keels::Rosen::Filter* compositingFilter)
 {
     CHECK_NULL_VOID(compositingFilter);
     rsNode_->SetUICompositingFilter(compositingFilter);
@@ -1139,7 +1139,7 @@ void RosenRenderContext::UpdateCompositingFilter(const OHOS::Rosen::Filter* comp
 bool RosenRenderContext::NeedPreloadImage(const std::list<ParticleOption>& optionList, RectF& rect)
 {
     bool flag = false;
-    std::vector<OHOS::Rosen::ParticleParams> particleParams;
+    std::vector<Keels::Rosen::ParticleParams> particleParams;
     for (auto& item : optionList) {
         auto emitterOption = item.GetEmitterOption();
         auto particle = emitterOption.GetParticle();
@@ -1175,12 +1175,12 @@ Rosen::ParticleParams RosenRenderContext::ConvertParticleOptionToParams(
     auto accelerationOpt = particleOption.GetParticleAccelerationOption();
     auto spinOptionOpt = particleOption.GetParticleSpinOption();
     auto rsEmitterConfig = ConvertParticleEmitterOption(emitterOption, rect);
-    std::optional<OHOS::Rosen::ParticleColorParaType> rsColorOpt;
-    std::optional<OHOS::Rosen::ParticleParaType<float>> rsSpinOpt;
-    std::optional<OHOS::Rosen::ParticleVelocity> rsVelocityOpt;
-    std::optional<OHOS::Rosen::ParticleParaType<float>> rsOpacityOpt;
-    std::optional<OHOS::Rosen::ParticleParaType<float>> rsScaleOpt;
-    std::optional<OHOS::Rosen::ParticleAcceleration> rsAccelerationOpt;
+    std::optional<Keels::Rosen::ParticleColorParaType> rsColorOpt;
+    std::optional<Keels::Rosen::ParticleParaType<float>> rsSpinOpt;
+    std::optional<Keels::Rosen::ParticleVelocity> rsVelocityOpt;
+    std::optional<Keels::Rosen::ParticleParaType<float>> rsOpacityOpt;
+    std::optional<Keels::Rosen::ParticleParaType<float>> rsScaleOpt;
+    std::optional<Keels::Rosen::ParticleAcceleration> rsAccelerationOpt;
     if (colorOptionOpt.has_value()) {
         rsColorOpt = ConvertParticleColorOption(colorOptionOpt.value());
     } else {
@@ -1189,13 +1189,13 @@ Rosen::ParticleParams RosenRenderContext::ConvertParticleOptionToParams(
     if (opacityOptionOpt.has_value()) {
         rsOpacityOpt = ConvertParticleFloatOption(opacityOptionOpt.value());
     } else {
-        OHOS::Rosen::Range<float> rsInitRange(PARTICLE_DEFAULT_OPACITY, PARTICLE_DEFAULT_OPACITY);
+        Keels::Rosen::Range<float> rsInitRange(PARTICLE_DEFAULT_OPACITY, PARTICLE_DEFAULT_OPACITY);
         rsOpacityOpt = ConvertParticleDefaultFloatOption(rsInitRange);
     }
     if (scaleOptionOpt.has_value()) {
         rsScaleOpt = ConvertParticleFloatOption(scaleOptionOpt.value());
     } else {
-        OHOS::Rosen::Range<float> rsInitRange(PARTICLE_DEFAULT_SCALE, PARTICLE_DEFAULT_SCALE);
+        Keels::Rosen::Range<float> rsInitRange(PARTICLE_DEFAULT_SCALE, PARTICLE_DEFAULT_SCALE);
         rsScaleOpt = ConvertParticleDefaultFloatOption(rsInitRange);
     }
     if (velocityOptionOpt.has_value()) {
@@ -1211,10 +1211,10 @@ Rosen::ParticleParams RosenRenderContext::ConvertParticleOptionToParams(
     if (spinOptionOpt.has_value()) {
         rsSpinOpt = ConvertParticleFloatOption(spinOptionOpt.value());
     } else {
-        OHOS::Rosen::Range<float> rsInitRange(PARTICLE_DEFAULT_SPIN, PARTICLE_DEFAULT_SPIN);
+        Keels::Rosen::Range<float> rsInitRange(PARTICLE_DEFAULT_SPIN, PARTICLE_DEFAULT_SPIN);
         rsSpinOpt = ConvertParticleDefaultFloatOption(rsInitRange);
     }
-    return OHOS::Rosen::ParticleParams(rsEmitterConfig, rsVelocityOpt.value(), rsAccelerationOpt.value(),
+    return Keels::Rosen::ParticleParams(rsEmitterConfig, rsVelocityOpt.value(), rsAccelerationOpt.value(),
         rsColorOpt.value(), rsOpacityOpt.value(), rsScaleOpt.value(), rsSpinOpt.value());
 }
 
@@ -1241,14 +1241,14 @@ Rosen::EmitterConfig RosenRenderContext::ConvertParticleEmitterOption(
         lifeTimeMin = lifeTimeOpt.value() - lifeTimeRangeOpt.value();
     }
     auto rsPoint = pointOpt.has_value()
-                       ? OHOS::Rosen::Vector2f(ConvertDimensionToPx(pointOpt.value().first, rect.Width()),
+                       ? Keels::Rosen::Vector2f(ConvertDimensionToPx(pointOpt.value().first, rect.Width()),
                              ConvertDimensionToPx(pointOpt.value().second, rect.Height()))
-                       : OHOS::Rosen::Vector2f(0.0f, 0.0f);
-    auto rsSize = sizeOpt.has_value() ? OHOS::Rosen::Vector2f(ConvertDimensionToPx(sizeOpt.value().first, rect.Width()),
+                       : Keels::Rosen::Vector2f(0.0f, 0.0f);
+    auto rsSize = sizeOpt.has_value() ? Keels::Rosen::Vector2f(ConvertDimensionToPx(sizeOpt.value().first, rect.Width()),
                                             ConvertDimensionToPx(sizeOpt.value().second, rect.Height()))
-                                      : OHOS::Rosen::Vector2f(rect.Width(), rect.Height());
+                                      : Keels::Rosen::Vector2f(rect.Width(), rect.Height());
     auto shapeInt = static_cast<int32_t>(shapeOpt.value_or(ParticleEmitterShape::RECTANGLE));
-    auto lifeTimeRange = OHOS::Rosen::Range<int64_t>(
+    auto lifeTimeRange = Keels::Rosen::Range<int64_t>(
         lifeTimeMin.value_or(PARTICLE_DEFAULT_LIFETIME), lifeTimeMax.value_or(PARTICLE_DEFAULT_LIFETIME));
     if (particleType == ParticleType::IMAGE) {
         auto imageParameter = particleConfig.GetImageParticleParameter();
@@ -1261,17 +1261,17 @@ Rosen::EmitterConfig RosenRenderContext::ConvertParticleEmitterOption(
             SetRsParticleImage(rsImagePtr, imageSource);
         }
         rsImagePtr->SetImageFit(static_cast<int32_t>(imageParameter.GetImageFit().value_or(ImageFit::COVER)));
-        OHOS::Rosen::Vector2f rsImageSize(imageWidth.ConvertToPx(), imageHeight.ConvertToPx());
-        return OHOS::Rosen::EmitterConfig(emitterRateOpt.value_or(PARTICLE_DEFAULT_EMITTER_RATE),
-            static_cast<OHOS::Rosen::ShapeType>(shapeInt), rsPoint, rsSize, particleCount, lifeTimeRange,
-            OHOS::Rosen::ParticleType::IMAGES, 0.0f, rsImagePtr, rsImageSize);
+        Keels::Rosen::Vector2f rsImageSize(imageWidth.ConvertToPx(), imageHeight.ConvertToPx());
+        return Keels::Rosen::EmitterConfig(emitterRateOpt.value_or(PARTICLE_DEFAULT_EMITTER_RATE),
+            static_cast<Keels::Rosen::ShapeType>(shapeInt), rsPoint, rsSize, particleCount, lifeTimeRange,
+            Keels::Rosen::ParticleType::IMAGES, 0.0f, rsImagePtr, rsImageSize);
     } else {
         auto pointParameter = particleConfig.GetPointParticleParameter();
         auto radius = pointParameter.GetRadius();
-        return OHOS::Rosen::EmitterConfig(emitterRateOpt.value_or(PARTICLE_DEFAULT_EMITTER_RATE),
-            static_cast<OHOS::Rosen::ShapeType>(shapeInt), rsPoint, rsSize, particleCount, lifeTimeRange,
-            OHOS::Rosen::ParticleType::POINTS, radius, std::make_shared<OHOS::Rosen::RSImage>(),
-            OHOS::Rosen::Vector2f());
+        return Keels::Rosen::EmitterConfig(emitterRateOpt.value_or(PARTICLE_DEFAULT_EMITTER_RATE),
+            static_cast<Keels::Rosen::ShapeType>(shapeInt), rsPoint, rsSize, particleCount, lifeTimeRange,
+            Keels::Rosen::ParticleType::POINTS, radius, std::make_shared<Keels::Rosen::RSImage>(),
+            Keels::Rosen::Vector2f());
     }
 }
 
@@ -1391,16 +1391,16 @@ float RosenRenderContext::ConvertDimensionToPx(Dimension& src, float size)
 
 Rosen::ParticleVelocity RosenRenderContext::ConvertParticleVelocityOption(const VelocityProperty& velocity)
 {
-    auto rsSpeedRange = OHOS::Rosen::Range<float>(velocity.GetSpeedRange().first, velocity.GetSpeedRange().second);
-    auto rsAngleRange = OHOS::Rosen::Range<float>(velocity.GetAngleRange().first, velocity.GetAngleRange().second);
-    return OHOS::Rosen::ParticleVelocity(rsSpeedRange, rsAngleRange);
+    auto rsSpeedRange = Keels::Rosen::Range<float>(velocity.GetSpeedRange().first, velocity.GetSpeedRange().second);
+    auto rsAngleRange = Keels::Rosen::Range<float>(velocity.GetAngleRange().first, velocity.GetAngleRange().second);
+    return Keels::Rosen::ParticleVelocity(rsSpeedRange, rsAngleRange);
 }
 
 Rosen::ParticleVelocity RosenRenderContext::ConvertParticleDefaultVelocityOption()
 {
-    auto rsSpeedRange = OHOS::Rosen::Range<float>(PARTICLE_DEFAULT_SPEED, PARTICLE_DEFAULT_SPEED);
-    auto rsAngleRange = OHOS::Rosen::Range<float>(PARTICLE_DEFAULT_ANGLE, PARTICLE_DEFAULT_ANGLE);
-    return OHOS::Rosen::ParticleVelocity(rsSpeedRange, rsAngleRange);
+    auto rsSpeedRange = Keels::Rosen::Range<float>(PARTICLE_DEFAULT_SPEED, PARTICLE_DEFAULT_SPEED);
+    auto rsAngleRange = Keels::Rosen::Range<float>(PARTICLE_DEFAULT_ANGLE, PARTICLE_DEFAULT_ANGLE);
+    return Keels::Rosen::ParticleVelocity(rsSpeedRange, rsAngleRange);
 }
 
 Rosen::ParticleAcceleration RosenRenderContext::ConvertParticleAccelerationOption(
@@ -1408,27 +1408,27 @@ Rosen::ParticleAcceleration RosenRenderContext::ConvertParticleAccelerationOptio
 {
     auto speedOpt = acceleration.GetSpeed();
     auto angleOpt = acceleration.GetAngle();
-    std::optional<OHOS::Rosen::ParticleParaType<float>> rsSpeedOpt;
-    std::optional<OHOS::Rosen::ParticleParaType<float>> rsAngleOpt;
-    OHOS::Rosen::Range<float> rsInitSpeedRange(PARTICLE_DEFAULT_SPEED, PARTICLE_DEFAULT_SPEED);
+    std::optional<Keels::Rosen::ParticleParaType<float>> rsSpeedOpt;
+    std::optional<Keels::Rosen::ParticleParaType<float>> rsAngleOpt;
+    Keels::Rosen::Range<float> rsInitSpeedRange(PARTICLE_DEFAULT_SPEED, PARTICLE_DEFAULT_SPEED);
     if (speedOpt.has_value()) {
         rsSpeedOpt = ConvertParticleFloatOption(speedOpt.value());
     } else {
         rsSpeedOpt = ConvertParticleDefaultFloatOption(rsInitSpeedRange);
     }
-    OHOS::Rosen::Range<float> rsInitAngleRange(PARTICLE_DEFAULT_ANGLE, PARTICLE_DEFAULT_ANGLE);
+    Keels::Rosen::Range<float> rsInitAngleRange(PARTICLE_DEFAULT_ANGLE, PARTICLE_DEFAULT_ANGLE);
     if (angleOpt.has_value()) {
         rsAngleOpt = ConvertParticleFloatOption(angleOpt.value());
     } else {
         rsAngleOpt = ConvertParticleDefaultFloatOption(rsInitAngleRange);
     }
-    return OHOS::Rosen::ParticleAcceleration(rsSpeedOpt.value(), rsAngleOpt.value());
+    return Keels::Rosen::ParticleAcceleration(rsSpeedOpt.value(), rsAngleOpt.value());
 }
 
 Rosen::ParticleAcceleration RosenRenderContext::ConvertParticleDefaultAccelerationOption()
 {
-    OHOS::Rosen::Range<float> rsInitRange(PARTICLE_DEFAULT_SPEED, PARTICLE_DEFAULT_SPEED);
-    return OHOS::Rosen::ParticleAcceleration(
+    Keels::Rosen::Range<float> rsInitRange(PARTICLE_DEFAULT_SPEED, PARTICLE_DEFAULT_SPEED);
+    return Keels::Rosen::ParticleAcceleration(
         ConvertParticleDefaultFloatOption(rsInitRange), ConvertParticleDefaultFloatOption(rsInitRange));
 }
 
@@ -1438,10 +1438,10 @@ Rosen::ParticleColorParaType RosenRenderContext::ConvertParticleColorOption(
     auto initRange = colorOption.GetRange();
     auto colorDist = colorOption.GetDistribution();
     auto updaterOpt = colorOption.GetUpdater();
-    OHOS::Rosen::Range<OHOS::Rosen::RSColor> rsInitRange(
-        OHOS::Rosen::RSColor(initRange.first.GetRed(), initRange.first.GetGreen(), initRange.first.GetBlue(),
+    Keels::Rosen::Range<Keels::Rosen::RSColor> rsInitRange(
+        Keels::Rosen::RSColor(initRange.first.GetRed(), initRange.first.GetGreen(), initRange.first.GetBlue(),
             initRange.first.GetAlpha()),
-        OHOS::Rosen::RSColor(initRange.second.GetRed(), initRange.second.GetGreen(), initRange.second.GetBlue(),
+        Keels::Rosen::RSColor(initRange.second.GetRed(), initRange.second.GetGreen(), initRange.second.GetBlue(),
             initRange.second.GetAlpha()));
     auto colorDistInt = static_cast<int32_t>(colorDist.value_or(DistributionType::UNIFORM));
     if (updaterOpt.has_value()) {
@@ -1454,17 +1454,17 @@ Rosen::ParticleColorParaType RosenRenderContext::ConvertParticleColorOption(
             auto greenRandom = randomConfig.GetGreenRandom();
             auto blueRandom = randomConfig.GetBlueRandom();
             auto alphaRandom = randomConfig.GetAlphaRandom();
-            OHOS::Rosen::Range<float> rsRedRandom(redRandom.first, redRandom.second);
-            OHOS::Rosen::Range<float> rsGreenRandom(greenRandom.first, greenRandom.second);
-            OHOS::Rosen::Range<float> rsBlueRandom(blueRandom.first, blueRandom.second);
-            OHOS::Rosen::Range<float> rsAlphaRandom(alphaRandom.first, alphaRandom.second);
-            std::vector<OHOS::Rosen::Change<OHOS::Rosen::RSColor>> invalidCurve;
-            return OHOS::Rosen::ParticleColorParaType(rsInitRange,
-                static_cast<OHOS::Rosen::DistributionType>(colorDistInt), OHOS::Rosen::ParticleUpdator::RANDOM,
+            Keels::Rosen::Range<float> rsRedRandom(redRandom.first, redRandom.second);
+            Keels::Rosen::Range<float> rsGreenRandom(greenRandom.first, greenRandom.second);
+            Keels::Rosen::Range<float> rsBlueRandom(blueRandom.first, blueRandom.second);
+            Keels::Rosen::Range<float> rsAlphaRandom(alphaRandom.first, alphaRandom.second);
+            std::vector<Keels::Rosen::Change<Keels::Rosen::RSColor>> invalidCurve;
+            return Keels::Rosen::ParticleColorParaType(rsInitRange,
+                static_cast<Keels::Rosen::DistributionType>(colorDistInt), Keels::Rosen::ParticleUpdator::RANDOM,
                 rsRedRandom, rsGreenRandom, rsBlueRandom, rsAlphaRandom, invalidCurve);
         } else if (updateType == UpdaterType::CURVE) {
             auto& curveConfig = config.GetAnimationArray();
-            std::vector<OHOS::Rosen::Change<OHOS::Rosen::RSColor>> valChangeOverLife;
+            std::vector<Keels::Rosen::Change<Keels::Rosen::RSColor>> valChangeOverLife;
             for (const auto& colorAnimationConfig : curveConfig) {
                 auto fromColor = colorAnimationConfig.GetFrom();
                 auto toColor = colorAnimationConfig.GetTo();
@@ -1472,42 +1472,42 @@ Rosen::ParticleColorParaType RosenRenderContext::ConvertParticleColorOption(
                 auto endMills = colorAnimationConfig.GetEndMills();
                 auto curve = colorAnimationConfig.GetCurve();
                 auto rsCurve = NativeCurveHelper::ToNativeCurve(curve);
-                valChangeOverLife.emplace_back(OHOS::Rosen::Change<OHOS::Rosen::RSColor>(
-                    OHOS::Rosen::RSColor(
+                valChangeOverLife.emplace_back(Keels::Rosen::Change<Keels::Rosen::RSColor>(
+                    Keels::Rosen::RSColor(
                         fromColor.GetRed(), fromColor.GetGreen(), fromColor.GetBlue(), fromColor.GetAlpha()),
-                    OHOS::Rosen::RSColor(toColor.GetRed(), toColor.GetGreen(), toColor.GetBlue(), toColor.GetAlpha()),
+                    Keels::Rosen::RSColor(toColor.GetRed(), toColor.GetGreen(), toColor.GetBlue(), toColor.GetAlpha()),
                     startMills, endMills, rsCurve));
             }
-            return OHOS::Rosen::ParticleColorParaType(rsInitRange,
-                static_cast<OHOS::Rosen::DistributionType>(colorDistInt), ParticleUpdator::CURVE,
-                OHOS::Rosen::Range<float>(), OHOS::Rosen::Range<float>(), OHOS::Rosen::Range<float>(),
-                OHOS::Rosen::Range<float>(), valChangeOverLife);
+            return Keels::Rosen::ParticleColorParaType(rsInitRange,
+                static_cast<Keels::Rosen::DistributionType>(colorDistInt), ParticleUpdator::CURVE,
+                Keels::Rosen::Range<float>(), Keels::Rosen::Range<float>(), Keels::Rosen::Range<float>(),
+                Keels::Rosen::Range<float>(), valChangeOverLife);
         }
     }
     return ConvertParticleDefaultColorOption(rsInitRange);
 }
 
 Rosen::ParticleColorParaType RosenRenderContext::ConvertParticleDefaultColorOption(
-    std::optional<OHOS::Rosen::Range<OHOS::Rosen::RSColor>> rsInitRangeOpt)
+    std::optional<Keels::Rosen::Range<Keels::Rosen::RSColor>> rsInitRangeOpt)
 {
-    std::vector<OHOS::Rosen::Change<OHOS::Rosen::RSColor>> invalidCurve;
+    std::vector<Keels::Rosen::Change<Keels::Rosen::RSColor>> invalidCurve;
     if (rsInitRangeOpt.has_value()) {
-        return OHOS::Rosen::ParticleColorParaType(rsInitRangeOpt.value(), OHOS::Rosen::DistributionType::UNIFORM,
-            OHOS::Rosen::ParticleUpdator::NONE, OHOS::Rosen::Range<float>(), OHOS::Rosen::Range<float>(),
-            OHOS::Rosen::Range<float>(), OHOS::Rosen::Range<float>(), invalidCurve);
+        return Keels::Rosen::ParticleColorParaType(rsInitRangeOpt.value(), Keels::Rosen::DistributionType::UNIFORM,
+            Keels::Rosen::ParticleUpdator::NONE, Keels::Rosen::Range<float>(), Keels::Rosen::Range<float>(),
+            Keels::Rosen::Range<float>(), Keels::Rosen::Range<float>(), invalidCurve);
     }
-    return OHOS::Rosen::ParticleColorParaType(
-        OHOS::Rosen::Range<OHOS::Rosen::RSColor>(
-            OHOS::Rosen::RSColor(PARTICLE_DEFAULT_COLOR), OHOS::Rosen::RSColor(PARTICLE_DEFAULT_COLOR)),
-        OHOS::Rosen::DistributionType::UNIFORM, OHOS::Rosen::ParticleUpdator::NONE, OHOS::Rosen::Range<float>(),
-        OHOS::Rosen::Range<float>(), OHOS::Rosen::Range<float>(), OHOS::Rosen::Range<float>(), invalidCurve);
+    return Keels::Rosen::ParticleColorParaType(
+        Keels::Rosen::Range<Keels::Rosen::RSColor>(
+            Keels::Rosen::RSColor(PARTICLE_DEFAULT_COLOR), Keels::Rosen::RSColor(PARTICLE_DEFAULT_COLOR)),
+        Keels::Rosen::DistributionType::UNIFORM, Keels::Rosen::ParticleUpdator::NONE, Keels::Rosen::Range<float>(),
+        Keels::Rosen::Range<float>(), Keels::Rosen::Range<float>(), Keels::Rosen::Range<float>(), invalidCurve);
 }
 
 Rosen::ParticleParaType<float> RosenRenderContext::ConvertParticleFloatOption(
     const ParticleFloatPropertyOption& floatOption)
 {
     auto initRange = floatOption.GetRange();
-    OHOS::Rosen::Range<float> rsInitRange(initRange.first, initRange.second);
+    Keels::Rosen::Range<float> rsInitRange(initRange.first, initRange.second);
     auto updaterOpt = floatOption.GetUpdater();
     if (updaterOpt.has_value()) {
         auto updater = updaterOpt.value();
@@ -1515,35 +1515,35 @@ Rosen::ParticleParaType<float> RosenRenderContext::ConvertParticleFloatOption(
         auto& config = updater.GetConfig();
         if (updateType == UpdaterType::RANDOM) {
             auto& randomRangeConfig = config.GetRandomConfig();
-            std::vector<OHOS::Rosen::Change<float>> invalidChangeInOverLifeArray;
-            return OHOS::Rosen::ParticleParaType<float>(rsInitRange, OHOS::Rosen::ParticleUpdator::RANDOM,
-                OHOS::Rosen::Range<float>(randomRangeConfig.first, randomRangeConfig.second),
+            std::vector<Keels::Rosen::Change<float>> invalidChangeInOverLifeArray;
+            return Keels::Rosen::ParticleParaType<float>(rsInitRange, Keels::Rosen::ParticleUpdator::RANDOM,
+                Keels::Rosen::Range<float>(randomRangeConfig.first, randomRangeConfig.second),
                 invalidChangeInOverLifeArray);
         } else if (updateType == UpdaterType::CURVE) {
             auto curveConfig = config.GetAnimations();
-            std::vector<OHOS::Rosen::Change<float>> valChangeOverLife;
+            std::vector<Keels::Rosen::Change<float>> valChangeOverLife;
             for (auto& animationConfig : curveConfig) {
                 auto from = animationConfig.GetFrom();
                 auto to = animationConfig.GetTo();
                 auto startMills = animationConfig.GetStartMills();
                 auto endMills = animationConfig.GetEndMills();
                 auto rsCurve = NativeCurveHelper::ToNativeCurve(animationConfig.GetCurve());
-                valChangeOverLife.emplace_back(OHOS::Rosen::Change<float>(from, to, startMills, endMills, rsCurve));
+                valChangeOverLife.emplace_back(Keels::Rosen::Change<float>(from, to, startMills, endMills, rsCurve));
             }
-            OHOS::Rosen::Range<float> rsInvalidRange;
-            return OHOS::Rosen::ParticleParaType<float>(
-                rsInitRange, OHOS::Rosen::ParticleUpdator::CURVE, rsInvalidRange, valChangeOverLife);
+            Keels::Rosen::Range<float> rsInvalidRange;
+            return Keels::Rosen::ParticleParaType<float>(
+                rsInitRange, Keels::Rosen::ParticleUpdator::CURVE, rsInvalidRange, valChangeOverLife);
         }
     }
     return ConvertParticleDefaultFloatOption(rsInitRange);
 }
 
 Rosen::ParticleParaType<float> RosenRenderContext::ConvertParticleDefaultFloatOption(
-    OHOS::Rosen::Range<float>& rsInitRange)
+    Keels::Rosen::Range<float>& rsInitRange)
 {
-    std::vector<OHOS::Rosen::Change<float>> invalidChangeInOverLifeArray;
-    return OHOS::Rosen::ParticleParaType<float>(
-        rsInitRange, OHOS::Rosen::ParticleUpdator::NONE, OHOS::Rosen::Range<float>(), invalidChangeInOverLifeArray);
+    std::vector<Keels::Rosen::Change<float>> invalidChangeInOverLifeArray;
+    return Keels::Rosen::ParticleParaType<float>(
+        rsInitRange, Keels::Rosen::ParticleUpdator::NONE, Keels::Rosen::Range<float>(), invalidChangeInOverLifeArray);
 }
 
 void RosenRenderContext::OnOpacityUpdate(double opacity)
@@ -1671,7 +1671,7 @@ void RosenRenderContext::UpdateThumbnailPixelMapScale(float& scaleX, float& scal
 }
 
 #ifndef USE_ROSEN_DRAWING
-bool RosenRenderContext::GetBitmap(SkBitmap& bitmap, std::shared_ptr<OHOS::Rosen::DrawCmdList> drawCmdList)
+bool RosenRenderContext::GetBitmap(SkBitmap& bitmap, std::shared_ptr<Keels::Rosen::DrawCmdList> drawCmdList)
 #else
 bool RosenRenderContext::GetBitmap(RSBitmap& bitmap, std::shared_ptr<RSDrawCmdList> drawCmdList)
 #endif
@@ -1685,7 +1685,7 @@ bool RosenRenderContext::GetBitmap(RSBitmap& bitmap, std::shared_ptr<RSDrawCmdLi
 
 #ifndef USE_ROSEN_DRAWING
 bool RosenRenderContext::GetPixelMap(const std::shared_ptr<Media::PixelMap>& pixelMap,
-    std::shared_ptr<OHOS::Rosen::DrawCmdList> drawCmdList, SkRect* rect)
+    std::shared_ptr<Keels::Rosen::DrawCmdList> drawCmdList, SkRect* rect)
 #else
 bool RosenRenderContext::GetPixelMap(const std::shared_ptr<Media::PixelMap>& pixelMap,
     std::shared_ptr<RSDrawCmdList> drawCmdList, Rosen::Drawing::Rect* rect)
@@ -5075,7 +5075,7 @@ void RosenRenderContext::SetUsingContentRectForRenderFrame(bool value, bool adju
     adjustRSFrameByContentRect_ = adjustRSFrameByContentRect;
 }
 
-void RosenRenderContext::SetFrameGravity(OHOS::Rosen::Gravity gravity)
+void RosenRenderContext::SetFrameGravity(Keels::Rosen::Gravity gravity)
 {
     CHECK_NULL_VOID(rsNode_);
     rsNode_->SetFrameGravity(gravity);
@@ -6304,4 +6304,4 @@ PipelineContext* RosenRenderContext::GetPipelineContext() const
     }
     return PipelineContext::GetCurrentContextPtrSafelyWithCheck();
 }
-} // namespace OHOS::Ace::NG
+} // namespace Keels::Ace::NG

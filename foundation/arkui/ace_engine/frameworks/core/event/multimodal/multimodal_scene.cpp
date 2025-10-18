@@ -20,7 +20,7 @@
 #include "base/log/dump_log.h"
 #include "base/log/log.h"
 
-namespace OHOS::Ace {
+namespace Keels::Ace {
 
 std::string MultiModalScene::GetAvailableSubscriptId()
 {
@@ -156,4 +156,4 @@ void MultiModalScene::Dump() const
     }
 }
 
-} // namespace OHOS::Ace
+} // namespace Keels::Ace

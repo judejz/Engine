@@ -18,8 +18,8 @@
 #include "securec.h"
 
 using namespace testing::ext;
-using namespace OHOS::Media;
-namespace OHOS {
+using namespace Keels::Media;
+namespace Keels {
 namespace Multimedia {
 class ImageTransformTest : public testing::Test {
 public:
@@ -602,4 +602,4 @@ HWTEST_F(ImageTransformTest, ImageTransformTest0020, TestSize.Level3)
     GTEST_LOG_(INFO) << "ImageTransformTest: ImageTransform0020 end";
 }
 } // namespace Multimedia
-} // namespace OHOS
+} // namespace Keels

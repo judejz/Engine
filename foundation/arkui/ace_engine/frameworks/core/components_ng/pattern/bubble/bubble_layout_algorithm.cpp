@@ -38,7 +38,7 @@
 #include "core/pipeline/pipeline_base.h"
 #include "core/pipeline_ng/pipeline_context.h"
 
-namespace OHOS::Ace::NG {
+namespace Keels::Ace::NG {
 namespace {
 constexpr double HALF = 2.0;
 constexpr double DOUBLE = 2.0;
@@ -2270,4 +2270,4 @@ void BubbleLayoutAlgorithm::UpdateMarginByWidth()
     marginEnd_ = isGreatWrapperWidth_ ? 0.0f : marginEnd_;
 }
 
-} // namespace OHOS::Ace::NG
+} // namespace Keels::Ace::NG

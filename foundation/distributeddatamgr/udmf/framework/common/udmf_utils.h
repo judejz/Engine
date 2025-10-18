@@ -18,7 +18,7 @@
 
 #include <string>
 #include <vector>
-namespace OHOS {
+namespace Keels {
 namespace UDMF {
 namespace UTILS {
 std::vector<std::string> StrSplit(const std::string& str, const std::string& delimiter);
@@ -27,6 +27,6 @@ std::string GenerateId();
 
 } // namespace UTILS
 } // namespace UDMF
-} // namespace OHOS
+} // namespace Keels
 
 #endif /* UDMF_UTILS_H */

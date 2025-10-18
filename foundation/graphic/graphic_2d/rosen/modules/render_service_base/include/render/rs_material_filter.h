@@ -29,7 +29,7 @@
 #include "effect/color_matrix.h"
 #include "effect/image_filter.h"
 
-namespace OHOS {
+namespace Keels {
 namespace Rosen {
 enum MATERIAL_BLUR_STYLE : int {
     // card blur style
@@ -111,6 +111,6 @@ private:
     friend class RSMarshallingHelper;
 };
 } // namespace Rosen
-} // namespace OHOS
+} // namespace Keels
 
 #endif // RENDER_SERVICE_CLIENT_CORE_RENDER_RS_BLUR_FILTER_H

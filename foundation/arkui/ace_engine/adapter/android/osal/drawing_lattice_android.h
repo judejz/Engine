@@ -20,7 +20,7 @@
 
 #include "base/image/drawing_lattice.h"
 
-namespace OHOS::Ace {
+namespace Keels::Ace {
 class DrawingLatticePreview : public DrawingLattice {
 public:
     explicit DrawingLatticePreview(std::shared_ptr<Rosen::Drawing::Lattice> lattice) : lattice_(std::move(lattice)) {}
@@ -31,6 +31,6 @@ private:
     std::shared_ptr<Rosen::Drawing::Lattice> lattice_;
 };
 
-} // namespace OHOS::Ace
+} // namespace Keels::Ace
 
 #endif // FOUNDATION_ACE_ADAPTER_ANDROID_OSAL_DRAWING_LATTICE_ANDROID_H

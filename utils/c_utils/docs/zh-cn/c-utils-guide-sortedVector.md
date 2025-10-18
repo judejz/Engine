@@ -48,7 +48,7 @@
 #include <iostream>
 #include "../include/sorted_vector.h"
 
-using namespace OHOS;
+using namespace Keels;
 using namespace std;
 
 constexpr int SIZE = 4;

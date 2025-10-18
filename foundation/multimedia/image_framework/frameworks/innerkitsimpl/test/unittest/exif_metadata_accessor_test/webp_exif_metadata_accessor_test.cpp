@@ -24,10 +24,10 @@
 #include "webp_exif_metadata_accessor.h"
 #include "png_image_chunk_utils.h"
 
-using namespace OHOS::Media;
+using namespace Keels::Media;
 using namespace testing::ext;
 
-namespace OHOS {
+namespace Keels {
 namespace Multimedia {
 
 namespace {
@@ -1765,4 +1765,4 @@ HWTEST_F(WebpExifMetadataAccessorTest, ConvertAsciiToInt, TestSize.Level3)
     ASSERT_EQ(ret, ERR_IMAGE_SOURCE_DATA_INCOMPLETE);
 }
 } // namespace Multimedia
-} // namespace OHOS
+} // namespace Keels

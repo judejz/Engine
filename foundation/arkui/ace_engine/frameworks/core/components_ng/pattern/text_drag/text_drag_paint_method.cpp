@@ -16,7 +16,7 @@
 
 #include "core/components_ng/pattern/text_drag/text_drag_pattern.h"
 
-namespace OHOS::Ace::NG {
+namespace Keels::Ace::NG {
 TextDragPaintMethod::TextDragPaintMethod(
     const WeakPtr<Pattern>& pattern, const RefPtr<TextDragOverlayModifier>& textDragOverlayModifier)
     : pattern_(pattern), overlayModifier_(textDragOverlayModifier)
@@ -26,4 +26,4 @@ RefPtr<Modifier> TextDragPaintMethod::GetOverlayModifier(PaintWrapper* paintWrap
 {
     return overlayModifier_;
 }
-} // namespace OHOS::Ace::NG
+} // namespace Keels::Ace::NG

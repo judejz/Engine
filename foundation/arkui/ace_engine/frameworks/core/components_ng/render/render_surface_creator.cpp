@@ -22,7 +22,7 @@
 #include "core/components_ng/render/adapter/render_surface_impl.h"
 #include "core/components_ng/render/render_surface.h"
 
-namespace OHOS::Ace::NG {
+namespace Keels::Ace::NG {
 // under the condition of supporting cross platform and texture rendering
 #ifdef RENDER_EXTRACT_SUPPORTED
 RefPtr<RenderSurface> RenderSurface::Create(const RenderSurfaceType& type)
@@ -51,4 +51,4 @@ RefPtr<RenderSurface> RenderSurface::Create()
     return MakeRefPtr<RenderSurface>();
 }
 #endif
-} // namespace OHOS::Ace::NG
+} // namespace Keels::Ace::NG

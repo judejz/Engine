@@ -20,7 +20,7 @@
 using namespace testing;
 using namespace testing::ext;
 
-namespace OHOS {
+namespace Keels {
 namespace Rosen {
 class OHTexgineRosenConverterTest : public testing::Test {};
 namespace {
@@ -463,4 +463,4 @@ HWTEST_F(OHTexgineRosenConverterTest, OHTexgineRosenConverterTest016, TestSize.L
     EXPECT_EQ(textStyle.affinity, Affinity::NEXT);
 }
 } // namespace Rosen
-} // namespace OHOS
+} // namespace Keels

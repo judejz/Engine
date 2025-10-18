@@ -26,7 +26,7 @@
 
 #include "frame_saver.h"
 
-namespace OHOS {
+namespace Keels {
 namespace Rosen {
 
 #undef LOG_DOMAIN
@@ -215,4 +215,4 @@ void FrameCollector::SwitchFunction(const char* key, const char* value, void* co
     }
 }
 } // namespace Rosen
-} // namespace OHOS
+} // namespace Keels

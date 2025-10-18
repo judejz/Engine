@@ -20,13 +20,13 @@
 #include "frameworks/bridge/declarative_frontend/jsview/js_view_common_def.h"
 #include "frameworks/bridge/declarative_frontend/view_stack_processor.h"
 
-namespace OHOS::Ace::Framework {
+namespace Keels::Ace::Framework {
 
 void JSSheet::Create(const JSCallbackInfo& info)
 {
     std::list<RefPtr<Component>> children;
     RefPtr<SheetComponent> sheetComponent =
-        AceType::MakeRefPtr<OHOS::Ace::SheetComponent>(FlexAlign::FLEX_START, FlexAlign::CENTER, children);
+        AceType::MakeRefPtr<Keels::Ace::SheetComponent>(FlexAlign::FLEX_START, FlexAlign::CENTER, children);
     ViewStackProcessor::GetInstance()->Push(sheetComponent);
 }
 
@@ -38,4 +38,4 @@ void JSSheet::JSBind(BindingTarget globalObj)
     JSClass<JSSheet>::InheritAndBind<JSViewAbstract>(globalObj);
 }
 
-} // namespace OHOS::Ace::Framework
+} // namespace Keels::Ace::Framework

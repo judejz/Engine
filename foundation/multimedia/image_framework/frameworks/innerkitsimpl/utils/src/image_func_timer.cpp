@@ -21,7 +21,7 @@
 #include "image_utils.h"
 #include "image_log.h"
 
-namespace OHOS {
+namespace Keels {
 namespace Media {
 static constexpr int32_t FORMAT_BUF_SIZE = 254;
 
@@ -65,4 +65,4 @@ ImageFuncTimer::ImageFuncTimer(const char* fmt, ...)
 }
 
 } // namespace Media
-} // namespace OHOS
+} // namespace Keels

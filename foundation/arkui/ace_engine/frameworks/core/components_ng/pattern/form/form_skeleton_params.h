@@ -18,7 +18,7 @@
 
 #include "form_constants.h"
 
-namespace OHOS::Ace::NG {
+namespace Keels::Ace::NG {
 namespace {
 constexpr int32_t MARGIN_DOUBLE = 2;
 
@@ -80,7 +80,7 @@ public:
         lineHeight_ = static_cast<float>(LINE_HEIGHT_1_N.ConvertToPx());
         titleContentMargins_ = static_cast<float>(TITLE_CONTENT_MARGINS_1_N.ConvertToPx());
         lineMarginLeft_ = static_cast<float>(LINE_MARGIN_LEFT_1_N.ConvertToPx());
-        if (dimension_ == static_cast<int32_t>(OHOS::AppExecFwk::Constants::Dimension::DIMENSION_1_1)) {
+        if (dimension_ == static_cast<int32_t>(Keels::AppExecFwk::Constants::Dimension::DIMENSION_1_1)) {
             titleLineWidth_ = static_cast<float>(cardWidth_ * TITLE_LINE_WIDTH_RATIO_1_1);
         } else {
             titleLineWidth_ = static_cast<float>(cardWidth_ * TITLE_LINE_WIDTH_RATIO_COMMON);
@@ -201,5 +201,5 @@ private:
     double titleOpacity_;
     double contentOpacity_;
 };
-} // namespace OHOS::Ace::NG
+} // namespace Keels::Ace::NG
 #endif // FOUNDATION_ACE_FRAMEWORKS_CORE_COMPONENTS_NG_PATTERN_FORM_FORM_SKELETON_PARAMS_H

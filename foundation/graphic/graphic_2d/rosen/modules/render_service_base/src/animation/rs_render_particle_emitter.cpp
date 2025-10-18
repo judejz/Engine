@@ -19,7 +19,7 @@
 #include <cstdint>
 #include <vector>
 
-namespace OHOS {
+namespace Keels {
 namespace Rosen {
 constexpr int MAX_EMIT_RATE = 5000;
 RSRenderParticleEmitter::RSRenderParticleEmitter(std::shared_ptr<ParticleRenderParams> particleParams)
@@ -122,4 +122,4 @@ const std::vector<std::shared_ptr<RSRenderParticle>>& RSRenderParticleEmitter::G
 }
 
 } // namespace Rosen
-} // namespace OHOS
+} // namespace Keels

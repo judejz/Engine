@@ -22,7 +22,7 @@
 #include "core/components/padding/padding_component.h"
 #include "core/pipeline/pipeline_base.h"
 
-namespace OHOS::Ace::Framework {
+namespace Keels::Ace::Framework {
 void ButtonModelImpl::SetFontSize(const Dimension& fontSize)
 {
     auto textComponent = GetTextComponent();
@@ -391,4 +391,4 @@ void ButtonModelImpl::SetRemoteMessage(RemoteCallback&& remoteCallback)
         buttonComponent->SetRemoteMessageEventId(remoteMessageEventId);
     }
 }
-} // namespace OHOS::Ace::Framework
+} // namespace Keels::Ace::Framework

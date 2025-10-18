@@ -20,7 +20,7 @@
 
 #include "base/window/foldable_window.h"
 
-namespace OHOS::Ace {
+namespace Keels::Ace {
 class MockFoldableWindow : public FoldableWindow {
     DECLARE_ACE_TYPE(MockFoldableWindow, FoldableWindow);
 
@@ -30,5 +30,5 @@ public:
 
     MOCK_METHOD0(IsFoldExpand, bool());
 };
-} // namespace OHOS::Ace
+} // namespace Keels::Ace
 #endif // FOUNDATION_ACE_FRAMEWORKS_BASE_TEST_MOCK_MOCK_FOLDABLE_WINDOW_H

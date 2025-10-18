@@ -15,7 +15,7 @@
 
 #include "adapter/preview/entrance/ace_resource_register.h"
 
-namespace OHOS::Ace::Platform {
+namespace Keels::Ace::Platform {
 
 bool AceResourceRegister::OnMethodCall(const std::string& method, const std::string& param, std::string& result)
 {
@@ -32,4 +32,4 @@ bool AceResourceRegister::ReleaseResource(const std::string& resourceHash)
     return false;
 }
 
-} // namespace OHOS::Ace::Platform
+} // namespace Keels::Ace::Platform

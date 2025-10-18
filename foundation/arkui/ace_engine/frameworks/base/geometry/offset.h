@@ -23,7 +23,7 @@
 #include "base/utils/utils.h"
 #include "core/components/common/properties/animation_option.h"
 
-namespace OHOS::Ace {
+namespace Keels::Ace {
 class Offset {
 public:
     Offset() = default;
@@ -171,6 +171,6 @@ private:
     AnimationOption deltaXAnimationOption_;
     AnimationOption deltaYAnimationOption_;
 };
-} // namespace OHOS::Ace
+} // namespace Keels::Ace
 
 #endif // FOUNDATION_ACE_FRAMEWORKS_BASE_GEOMETRY_OFFSET_H

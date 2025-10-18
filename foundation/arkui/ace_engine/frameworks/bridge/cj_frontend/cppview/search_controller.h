@@ -24,10 +24,10 @@
 #include "core/components/text_field/text_field_controller.h"
 #include "bridge/cj_frontend/interfaces/cj_ffi/cj_view_abstract_ffi.h"
 
-namespace OHOS::Ace::Framework {
+namespace Keels::Ace::Framework {
 
-class ACE_EXPORT SearchController : public OHOS::FFI::FFIData {
-    DECL_TYPE(SearchController, OHOS::FFI::FFIData)
+class ACE_EXPORT SearchController : public Keels::FFI::FFIData {
+    DECL_TYPE(SearchController, Keels::FFI::FFIData)
 public:
     SearchController() : FFIData()
     {
@@ -41,7 +41,7 @@ public:
     CJCaretOffset GetCaretOffset();
     void SetTextSelection(
         int32_t selectionStart, int32_t selectionEnd, const std::optional<SelectionOptions>& options = std::nullopt);
-    void SetController(const RefPtr<OHOS::Ace::TextFieldControllerBase>& controller)
+    void SetController(const RefPtr<Keels::Ace::TextFieldControllerBase>& controller)
     {
         controller_ = controller;
     }
@@ -49,5 +49,5 @@ public:
 private:
     WeakPtr<TextFieldControllerBase> controller_;
 };
-} // namespace OHOS::Ace::Framework
+} // namespace Keels::Ace::Framework
 #endif // FRAMEWORKS_BRIDGE_CJ_FRONTEND_CPP_VIEW_SEARCH_H

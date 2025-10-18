@@ -19,7 +19,7 @@
 #include "frameworks/bridge/common/dom/dom_svg_g.h"
 #include "frameworks/bridge/common/utils/utils.h"
 
-namespace OHOS::Ace::Framework {
+namespace Keels::Ace::Framework {
 
 DOMSvgBase::DOMSvgBase(NodeId nodeId, const std::string& nodeName) : DOMNode(nodeId, nodeName) {}
 
@@ -35,4 +35,4 @@ void DOMSvgBase::InheritAttrs(const RefPtr<DOMNode>& parentNode)
     declaration->Inherit(parentNode->GetDeclaration());
 }
 
-} // namespace OHOS::Ace::Framework
+} // namespace Keels::Ace::Framework

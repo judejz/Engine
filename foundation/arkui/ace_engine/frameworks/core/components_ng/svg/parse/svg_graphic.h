@@ -28,7 +28,7 @@
 
 #include "frameworks/core/components_ng/svg/parse/svg_node.h"
 
-namespace OHOS::Ace::NG {
+namespace Keels::Ace::NG {
 
 class SvgGraphic : public SvgNode {
     DECLARE_ACE_TYPE(SvgGraphic, SvgNode);
@@ -159,6 +159,6 @@ private:
     void UpdateColorFilter(RSFilter& filter);
 };
 
-} // namespace OHOS::Ace::NG
+} // namespace Keels::Ace::NG
 
 #endif // FOUNDATION_ACE_FRAMEWORKS_CORE_COMPONENTS_NG_SVG_PARSE_SVG_GRAPHIC_H

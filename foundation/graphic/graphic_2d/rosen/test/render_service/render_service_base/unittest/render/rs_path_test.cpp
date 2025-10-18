@@ -23,7 +23,7 @@
 using namespace testing;
 using namespace testing::ext;
 
-namespace OHOS::Rosen {
+namespace Keels::Rosen {
 class RSPathTest : public testing::Test {
 public:
     static void SetUpTestCase();
@@ -157,4 +157,4 @@ HWTEST_F(RSPathTest, ReverseTest002, TestSize.Level1)
     RSPath rsPath;
     EXPECT_NE(rsPath.Reverse(), nullptr);
 }
-} // namespace OHOS::Rosen
+} // namespace Keels::Rosen

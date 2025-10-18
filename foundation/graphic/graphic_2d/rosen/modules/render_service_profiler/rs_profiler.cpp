@@ -35,7 +35,7 @@
 #include "pipeline/rs_render_service_connection.h"
 #include "pipeline/rs_uni_render_util.h"
 
-namespace OHOS::Rosen {
+namespace Keels::Rosen {
 
 // (user): Move to RSProfiler
 static RSRenderService* g_renderService = nullptr;
@@ -1622,4 +1622,4 @@ uint32_t RSProfiler::GetFrameNumber()
     return g_frameNumber;
 }
 
-} // namespace OHOS::Rosen
+} // namespace Keels::Rosen

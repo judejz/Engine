@@ -388,7 +388,7 @@ typedef enum {
  *
  * @syscap SystemCapability.Graphic.Graphic2D.NativeWindow
  * @param pSurface Indicates the pointer to a <b>ProduceSurface</b>.
- * The type is a pointer to <b>sptr<OHOS::Surface></b>.
+ * The type is a pointer to <b>sptr<Keels::Surface></b>.
  * @return Returns the pointer to the <b>OHNativeWindow</b> instance created.
  * @since 8
  * @version 1.0
@@ -412,7 +412,7 @@ void OH_NativeWindow_DestroyNativeWindow(OHNativeWindow* window);
  * each time this function is called.
  *
  * @syscap SystemCapability.Graphic.Graphic2D.NativeWindow
- * @param pSurfaceBuffer Indicates the pointer to a produce buffer. The type is <b>sptr<OHOS::SurfaceBuffer></b>.
+ * @param pSurfaceBuffer Indicates the pointer to a produce buffer. The type is <b>sptr<Keels::SurfaceBuffer></b>.
  * @return Returns the pointer to the <b>OHNativeWindowBuffer</b> instance created.
  * @since 8
  * @version 1.0

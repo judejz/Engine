@@ -15,7 +15,7 @@
 
 #include "ability_lifecycle_executor.h"
 
-namespace OHOS {
+namespace Keels {
 namespace AppExecFwk {
 void AbilityLifecycleExecutor::DispatchLifecycleState(const AbilityLifecycleExecutor::LifecycleState& state)
 {
@@ -27,4 +27,4 @@ int AbilityLifecycleExecutor::GetState() const
     return state_;
 }
 } // namespace AppExecFwk
-} // namespace OHOS
+} // namespace Keels

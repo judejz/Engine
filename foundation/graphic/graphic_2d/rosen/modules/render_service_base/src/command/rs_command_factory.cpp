@@ -40,7 +40,7 @@
 
 #undef ROSEN_INSTANTIATE_COMMAND_TEMPLATE
 
-namespace OHOS {
+namespace Keels {
 namespace Rosen {
 
 namespace {
@@ -79,4 +79,4 @@ UnmarshallingFunc RSCommandFactory::GetUnmarshallingFunc(uint16_t type, uint16_t
     return it->second;
 }
 } // namespace Rosen
-} // namespace OHOS
+} // namespace Keels

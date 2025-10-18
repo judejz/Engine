@@ -22,7 +22,7 @@
 
 #include "base/utils/macros.h"
 
-namespace OHOS::Ace {
+namespace Keels::Ace {
 constexpr int32_t US_TO_MS = 1000;
 constexpr int32_t NS_TO_MS = 1000000;
 constexpr int32_t NS_TO_S = 1000000000;
@@ -167,5 +167,5 @@ private:
     void ProcessJank(double jank, const std::string& windowName);
     void ReportJankFrame(double jank, const std::string& windowName);
 };
-} // namespace OHOS::Ace
+} // namespace Keels::Ace
 #endif // ARKUI_PERF_MONITOR_H

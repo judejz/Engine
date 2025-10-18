@@ -21,7 +21,7 @@
 #include "effect/runtime_shader_builder.h"
 #include "render/rs_skia_filter.h"
 
-namespace OHOS {
+namespace Keels {
 namespace Rosen {
 class RSB_EXPORT RSFlyOutShaderFilter : public RSDrawingFilterOriginal {
 public:
@@ -55,6 +55,6 @@ private:
     friend class RSMarshallingHelper;
 };
 } // namespace Rosen
-} // namespace OHOS
+} // namespace Keels
 
 #endif // RENDER_SERVICE_CLIENT_CORE_RENDER_RS_FLY_OUT_SHADER_FILTER_H

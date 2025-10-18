@@ -20,7 +20,7 @@
 using namespace testing;
 using namespace testing::ext;
 
-namespace OHOS {
+namespace Keels {
 namespace Rosen {
 namespace TextEngine {
 namespace {
@@ -147,4 +147,4 @@ HWTEST_F(TextConverterTest, ToUTF32, TestSize.Level1)
 } // namespace
 } // namespace TextEngine
 } // namespace Rosen
-} // namespace OHOS
+} // namespace Keels

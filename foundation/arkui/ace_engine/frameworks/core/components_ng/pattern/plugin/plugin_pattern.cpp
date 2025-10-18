@@ -31,7 +31,7 @@
 #include "core/components_ng/pattern/plugin/plugin_event_hub.h"
 #include "core/components_ng/render/adapter/rosen_render_context.h"
 
-namespace OHOS::Ace::NG {
+namespace Keels::Ace::NG {
 namespace {
 #ifndef OS_ACCOUNT_EXISTS
 constexpr int32_t DEFAULT_OS_ACCOUNT_ID = 0; // 0 is the default id when there is no os_account part
@@ -542,4 +542,4 @@ void PluginPattern::FlushReload() const
     CHECK_NULL_VOID(customNode);
     customNode->FireReloadFunction(true);
 }
-} // namespace OHOS::Ace::NG
+} // namespace Keels::Ace::NG

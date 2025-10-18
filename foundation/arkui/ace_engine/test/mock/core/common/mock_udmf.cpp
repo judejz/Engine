@@ -15,10 +15,10 @@
 
 #include "test/mock/core/common/mock_udmf.h"
 
-namespace OHOS::Ace {
+namespace Keels::Ace {
 UdmfClient* UdmfClient::GetInstance()
 {
     static MockUdmfClient instance;
     return &instance;
 };
-} // namespace OHOS::Ace
+} // namespace Keels::Ace

@@ -18,7 +18,7 @@
 #include "pipeline/rs_canvas_render_node.h"
 #include "pipeline/rs_render_node_gc.h"
 
-namespace OHOS {
+namespace Keels {
 namespace Rosen {
 
 void RSCanvasNodeCommandHelper::Create(RSContext& context, NodeId id, bool isTextureExportNode)
@@ -74,4 +74,4 @@ void RSCanvasNodeCommandHelper::ClearRecording(RSContext& context, NodeId id)
 }
 
 } // namespace Rosen
-} // namespace OHOS
+} // namespace Keels

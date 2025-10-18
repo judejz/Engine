@@ -18,7 +18,7 @@
 
 #include <stdint.h>
 
-namespace OHOS {
+namespace Keels {
 namespace OpenSourceLibyuv {
 #ifdef __cplusplus
 extern "C" {
@@ -155,5 +155,5 @@ struct ImageYuvConverter GetImageYuvConverter(void);
 }
 #endif
 } // namespace OpenSourceLibyuv
-} // namespace OHOS
+} // namespace Keels
 #endif // FRAMEWORKS_INNERKITSIMPL_COMMON_INCLUDE_IMAGE_CONVERTER_H

@@ -27,7 +27,7 @@
 struct ALooper;
 struct AChoreographer;
 
-namespace OHOS {
+namespace Keels {
 namespace Rosen {
 class RSVsyncClientOhos : public RSVsyncClient {
 public:
@@ -49,6 +49,6 @@ private:
     bool needVsyncOnce_ = false;
 };
 } // namespace Rosen
-} // namespace OHOS
+} // namespace Keels
 
 #endif // RENDER_SERVICE_BASE_ADAPTER_RS_VSYNC_CLIENT_ANDROID_H

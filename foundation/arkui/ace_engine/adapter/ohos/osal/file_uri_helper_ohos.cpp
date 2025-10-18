@@ -16,10 +16,10 @@
 #include "base/image/file_uri_helper.h"
 #include "file_uri.h"
 
-namespace OHOS::Ace {
+namespace Keels::Ace {
 std::string FileUriHelper::GetRealPath(std::string fileUriStr)
 {
     AppFileService::ModuleFileUri::FileUri fileUri(fileUriStr);
     return fileUri.GetRealPath();
 }
-} // namespace OHOS::Ace
+} // namespace Keels::Ace

@@ -31,7 +31,7 @@
 #include "core/components_ng/pattern/waterflow/water_flow_model_ng.h"
 #include "core/components_ng/pattern/waterflow/water_flow_sections.h"
 
-namespace OHOS::Ace {
+namespace Keels::Ace {
 std::unique_ptr<WaterFlowModel> WaterFlowModel::instance_ = nullptr;
 std::mutex WaterFlowModel::mutex_;
 
@@ -53,8 +53,8 @@ WaterFlowModel* WaterFlowModel::GetInstance()
     }
     return instance_.get();
 }
-} // namespace OHOS::Ace
-namespace OHOS::Ace::Framework {
+} // namespace Keels::Ace
+namespace Keels::Ace::Framework {
 namespace {
 const std::vector<FlexDirection> LAYOUT_DIRECTION = { FlexDirection::ROW, FlexDirection::COLUMN,
     FlexDirection::ROW_REVERSE, FlexDirection::COLUMN_REVERSE };
@@ -555,4 +555,4 @@ void JSWaterFlow::SetScrollBarWidth(const JSCallbackInfo& scrollWidth)
         WaterFlowModel::GetInstance()->SetScrollBarWidth(scrollBarWidth);
     }
 }
-} // namespace OHOS::Ace::Framework
+} // namespace Keels::Ace::Framework

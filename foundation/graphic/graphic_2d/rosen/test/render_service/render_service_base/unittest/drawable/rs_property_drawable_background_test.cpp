@@ -24,7 +24,7 @@
 using namespace testing;
 using namespace testing::ext;
 
-namespace OHOS::Rosen {
+namespace Keels::Rosen {
 class RSRSBinarizationDrawableTest : public testing::Test {
 public:
     static void SetUpTestCase();
@@ -232,4 +232,4 @@ HWTEST_F(RSRSBinarizationDrawableTest, RSDynamicLightUpDrawable, TestSize.Level1
     ASSERT_TRUE(DrawableV2::RSDynamicLightUpDrawable::MakeDynamicLightUpBlender(1.0f, 1.0f, 1.0f));
     ASSERT_TRUE(DrawableV2::RSDynamicLightUpDrawable::MakeDynamicLightUpBlender(1.0f, 1.0f, 1.0f));
 }
-} // namespace OHOS::Rosen
+} // namespace Keels::Rosen

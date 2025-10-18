@@ -21,7 +21,7 @@
 #include "frameworks/bridge/declarative_frontend/jsview/js_view.h"
 #include "frameworks/core/components_ng/pattern/dialog/custom_dialog_controller_model.h"
 
-namespace OHOS::Ace::Framework {
+namespace Keels::Ace::Framework {
 
 class JSCustomDialogController : public virtual AceType {
     DECLARE_ACE_TYPE(JSCustomDialogController, AceType)
@@ -54,5 +54,5 @@ private:
     std::list<DialogOperation> dialogOperation_;
 };
 
-} // namespace OHOS::Ace::Framework
+} // namespace Keels::Ace::Framework
 #endif // FRAMEWORKS_BRIDGE_DECLARATIVE_FRONTEND_JS_VIEW_DIALOG_JS_CUSTOM_DIALOG_CONTROLLER_H

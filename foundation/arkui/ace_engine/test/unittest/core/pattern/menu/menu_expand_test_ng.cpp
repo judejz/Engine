@@ -60,9 +60,9 @@
 
 using namespace testing;
 using namespace testing::ext;
-using namespace OHOS::Ace::Framework;
+using namespace Keels::Ace::Framework;
 
-namespace OHOS::Ace::NG {
+namespace Keels::Ace::NG {
 namespace {
 const InspectorFilter filter;
 const std::string EMPTY_TEXT = "";
@@ -334,4 +334,4 @@ HWTEST_F(MenuExpandTestNg, MenuExpandTestNg006, TestSize.Level1)
     MenuParam param;
     menuItemPattern_->ParseMenuRadius(param);
 }
-} // namespace OHOS::Ace::NG
+} // namespace Keels::Ace::NG

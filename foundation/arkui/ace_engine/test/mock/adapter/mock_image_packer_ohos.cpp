@@ -15,10 +15,10 @@
 
 #include "base/image/image_packer.h"
 
-namespace OHOS::Ace {
+namespace Keels::Ace {
 RefPtr<ImagePacker> ImagePacker::Create()
 {
     return nullptr;
 }
 
-} // namespace OHOS::Ace
+} // namespace Keels::Ace

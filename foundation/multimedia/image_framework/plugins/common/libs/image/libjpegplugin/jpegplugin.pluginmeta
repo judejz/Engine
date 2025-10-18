@@ -5,7 +5,7 @@
   "libraryPath":"libjpegplugin.z.so",
   "classes": [
     {
-      "className":"OHOS::ImagePlugin::JpegDecoder",
+      "className":"Keels::ImagePlugin::JpegDecoder",
       "services": [
         {
           "interfaceID":2,
@@ -22,7 +22,7 @@
       ]
     },
     {
-      "className":"OHOS::ImagePlugin::JpegEncoder",
+      "className":"Keels::ImagePlugin::JpegEncoder",
       "services": [
         {
           "interfaceID":3,

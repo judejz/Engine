@@ -24,7 +24,7 @@
 #include "memory_manager.h"
 #include "pixel_yuv.h"
 
-namespace OHOS {
+namespace Keels {
 namespace Media {
 
 class PixelYuvExt : public PixelYuv {
@@ -43,12 +43,12 @@ public:
     NATIVEEXPORT void SetPixelsAddr(
         void* addr, void* context, uint32_t size, AllocatorType type, CustomFreePixelMap func) override;
 #ifdef IMAGE_COLORSPACE_FLAG
-    bool CheckColorSpace(const OHOS::ColorManager::ColorSpace& grColorSpace);
+    bool CheckColorSpace(const Keels::ColorManager::ColorSpace& grColorSpace);
     int32_t ColorSpaceBGRAToYuv(uint8_t* bgraData, SkTransYuvInfo& dst, ImageInfo& imageInfo, PixelFormat& format,
-        const OHOS::ColorManager::ColorSpace& grColorSpace);
-    NATIVEEXPORT uint32_t ApplyColorSpace(const OHOS::ColorManager::ColorSpace& grColorSpace) override;
+        const Keels::ColorManager::ColorSpace& grColorSpace);
+    NATIVEEXPORT uint32_t ApplyColorSpace(const Keels::ColorManager::ColorSpace& grColorSpace) override;
 #endif
 };
 } // namespace Media
-} // namespace OHOS
+} // namespace Keels
 #endif // INTERFACES_INNERKITS_INCLUDE_PIXEL_YUV_EXT_H

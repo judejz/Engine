@@ -22,12 +22,12 @@
 #include "frameworks/base/utils/macros.h"
 #include "frameworks/core/components/common/properties/color.h"
 
-namespace OHOS::Ace::NG {
+namespace Keels::Ace::NG {
 enum class RefreshAnimationState : int32_t {
     FOLLOW_HAND = 1,
     FOLLOW_TO_RECYCLE = 2,
     RECYCLE = 3,
 };
-} // namespace OHOS::Ace::NG
+} // namespace Keels::Ace::NG
 
 #endif // FOUNDATION_ACE_FRAMEWORKS_CORE_COMPONENTS_NG_REFRESH_ANIMATION_STATE_H

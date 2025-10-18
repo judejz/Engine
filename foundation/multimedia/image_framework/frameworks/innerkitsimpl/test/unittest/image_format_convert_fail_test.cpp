@@ -27,7 +27,7 @@
 #include "media_errors.h"
 
 using namespace testing::ext;
-namespace OHOS {
+namespace Keels {
 namespace Media {
 static constexpr int32_t LENGTH = 8;
 
@@ -346,4 +346,4 @@ HWTEST_F(ImageFormatConvertFailTest, RGB1010102ConvertToYUVP010, TestSize.Level1
     EXPECT_EQ(cvtFunc(srcBuffer, rgbInfo, destInfo, colorspace), false);
 }
 } // namespace Media
-} // namespace OHOS
+} // namespace Keels

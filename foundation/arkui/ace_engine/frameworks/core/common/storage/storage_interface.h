@@ -20,7 +20,7 @@
 #include "base/thread/task_executor.h"
 #include "core/common/storage/storage.h"
 
-namespace OHOS::Ace {
+namespace Keels::Ace {
 
 class StorageInterface {
 public:
@@ -38,6 +38,6 @@ public:
     }
 };
 
-} // namespace OHOS::Ace
+} // namespace Keels::Ace
 
 #endif // FOUNDATION_ACE_FRAMEWORKS_CORE_COMMON_STORAGE_STORAGE_INTERFACE_H

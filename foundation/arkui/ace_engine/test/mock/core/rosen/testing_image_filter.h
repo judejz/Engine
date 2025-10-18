@@ -25,7 +25,7 @@
 #include "testing_rect.h"
 #include "testing_shader_effect.h"
 
-namespace OHOS::Ace::Testing {
+namespace Keels::Ace::Testing {
 static const TestingRect noCropRect(0.0, 0.0, 0.0, 0.0);
 enum class FilterType {
     NO_TYPE,
@@ -80,5 +80,5 @@ public:
         return std::make_shared<TestingImageFilter>();
     }
 };
-} // namespace OHOS::Ace::Testing
+} // namespace Keels::Ace::Testing
 #endif // FOUNDATION_ACE_FRAMEWORKS_CORE_COMPONENTS_NG_MOCK_ROSEN_TEST_TESTING_IMAGE_FILTER_H

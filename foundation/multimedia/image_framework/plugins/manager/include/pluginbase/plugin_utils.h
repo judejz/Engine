@@ -20,7 +20,7 @@
 #include <string>
 #include "plugin_class_base.h"
 
-namespace OHOS {
+namespace Keels {
 namespace MultimediaPlugin {
 template<class ImplClassType>
 PluginClassBase* CreatePluginObject()
@@ -28,13 +28,13 @@ PluginClassBase* CreatePluginObject()
     return static_cast<PluginClassBase*>(new (std::nothrow) ImplClassType()); // upward conversion.
 }
 } // namespace MultimediaPlugin
-} // namespace OHOS
+} // namespace Keels
 
-#define PLUGIN_OBJECT_CREATOR(ImplClassType) OHOS::MultimediaPlugin::CreatePluginObject<ImplClassType>
+#define PLUGIN_OBJECT_CREATOR(ImplClassType) Keels::MultimediaPlugin::CreatePluginObject<ImplClassType>
 
 #define IMPL_CLASS_NAME_STRING(ImplClassType) (#ImplClassType)
 
-using PluginObjectCreatorFunc = OHOS::MultimediaPlugin::PluginClassBase* (*)();
+using PluginObjectCreatorFunc = Keels::MultimediaPlugin::PluginClassBase* (*)();
 
 // --------- a set of code fragments that helps define a simple plugin_export.cpp file ----------
 #define PLUGIN_EXPORT_REGISTER_PACKAGE(packageName) \

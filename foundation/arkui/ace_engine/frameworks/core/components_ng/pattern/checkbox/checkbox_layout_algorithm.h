@@ -21,7 +21,7 @@
 #include "core/components_ng/layout/layout_algorithm.h"
 #include "core/components_ng/layout/layout_wrapper.h"
 
-namespace OHOS::Ace::NG {
+namespace Keels::Ace::NG {
 
 class ACE_EXPORT CheckBoxLayoutAlgorithm : public BoxLayoutAlgorithm {
     DECLARE_ACE_TYPE(CheckBoxLayoutAlgorithm, BoxLayoutAlgorithm);
@@ -49,6 +49,6 @@ private:
 
     ACE_DISALLOW_COPY_AND_MOVE(CheckBoxLayoutAlgorithm);
 };
-} // namespace OHOS::Ace::NG
+} // namespace Keels::Ace::NG
 
 #endif // FOUNDATION_ACE_FRAMEWORKS_CORE_COMPONENTS_NG_PATTERN_CHECKBOX_CHECKBOX_LAYOUT_ALGORITHM_H

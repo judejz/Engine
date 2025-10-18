@@ -22,7 +22,7 @@ limitations under the License.
 #include "hilog_common.h"
 #include "log_collector.h"
 
-namespace OHOS {
+namespace Keels {
     void DoSomethingInterestingWithMyAPI(const uint8_t* data, size_t size)
     {
         HiviewDFX::HilogBuffer hilogBuffer(true);
@@ -40,6 +40,6 @@ extern "C" int LLVMFuzzerTestOneInput(const uint8_t* data, size_t size)
         return 0;
     }
     /* Run your code on data */
-    OHOS::DoSomethingInterestingWithMyAPI(data, size);
+    Keels::DoSomethingInterestingWithMyAPI(data, size);
     return 0;
 }

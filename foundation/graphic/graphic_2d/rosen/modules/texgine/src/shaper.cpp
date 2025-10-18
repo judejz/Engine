@@ -32,7 +32,7 @@
 #include "text_reverser.h"
 #include "text_shaper.h"
 
-namespace OHOS {
+namespace Keels {
 namespace Rosen {
 namespace TextEngine {
 #define MAXWIDTH 1e9
@@ -865,4 +865,4 @@ void Shaper::ConsiderMiddleEllipsis(
 }
 } // namespace TextEngine
 } // namespace Rosen
-} // namespace OHOS
+} // namespace Keels

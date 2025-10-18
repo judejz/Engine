@@ -18,7 +18,7 @@
 #include "core/components_ng/render/drawing.h"
 #include "utils/rect.h"
 
-namespace OHOS::Ace::NG {
+namespace Keels::Ace::NG {
 const RefPtr<SvgDomBase>& SvgCanvasImage::GetSVGDom() const
 {
     return svgDom_;
@@ -64,4 +64,4 @@ void SvgCanvasImage::ControlAnimation(bool play)
 {
     svgDom_->ControlAnimation(play);
 }
-} // namespace OHOS::Ace::NG
+} // namespace Keels::Ace::NG

@@ -23,7 +23,7 @@
 #include "define_multimodal.h"
 #include "struct_multimodal.h"
 
-namespace OHOS {
+namespace Keels {
 
 // extern "C" {
 // int32_t ReadConfigInfo(const char* line, int32_t len, int32_t* element_key, int32_t* element_value);
@@ -148,5 +148,5 @@ inline bool MMI_LE(float left, float right) // less or equal
     return (left - right) < epsilon;
 }
 } // namespace MMI
-} // namespace OHOS
+} // namespace Keels
 #endif // UTIL_H

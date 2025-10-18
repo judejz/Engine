@@ -16,7 +16,7 @@
 #include "hilog.h"
 #include "iability_stage_monitor.h"
 
-namespace OHOS {
+namespace Keels {
 namespace AppExecFwk {
 IAbilityStageMonitor::IAbilityStageMonitor(const std::string& moduleName, const std::string& srcEntrance)
     : moduleName_(moduleName), srcEntrance_(srcEntrance)
@@ -72,4 +72,4 @@ std::shared_ptr<DelegatorAbilityStageProperty> IAbilityStageMonitor::WaitForAbil
     return matchedAbilityStage_;
 }
 } // namespace AppExecFwk
-} // namespace OHOS
+} // namespace Keels

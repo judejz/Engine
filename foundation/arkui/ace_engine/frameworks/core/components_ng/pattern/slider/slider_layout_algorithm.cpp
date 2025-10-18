@@ -21,7 +21,7 @@
 #include "core/components_ng/pattern/slider/slider_pattern.h"
 #include "core/pipeline_ng/pipeline_context.h"
 
-namespace OHOS::Ace::NG {
+namespace Keels::Ace::NG {
 namespace {
 constexpr float HALF = 0.5f;
 bool JudgeTrackness(Axis direction, float blockDiameter, float trackThickness, float width, float height)
@@ -268,4 +268,4 @@ void SliderLayoutAlgorithm::CalculateBlockOffset(
     child->Layout();
 }
 
-} // namespace OHOS::Ace::NG
+} // namespace Keels::Ace::NG

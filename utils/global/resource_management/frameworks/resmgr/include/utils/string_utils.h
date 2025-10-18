@@ -23,7 +23,7 @@
 #include <string>
 #include <vector>
 
-namespace OHOS {
+namespace Keels {
 namespace Global {
 namespace Resource {
 std::string FormatString(const char *fmt, ...);
@@ -37,5 +37,5 @@ bool ReplacePlaceholderWithParams(std::string &inputOutputValue, const ResConfig
     const std::vector<std::tuple<ResourceManager::NapiValueType, std::string>> &jsParams);
 } // namespace Resource
 } // namespace Global
-} // namespace OHOS
+} // namespace Keels
 #endif

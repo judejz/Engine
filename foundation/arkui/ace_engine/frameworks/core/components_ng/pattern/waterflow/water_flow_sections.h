@@ -23,7 +23,7 @@
 #include "base/geometry/dimension.h"
 #include "core/components_ng/property/measure_property.h"
 
-namespace OHOS::Ace::NG {
+namespace Keels::Ace::NG {
 using GetItemMainSizeByIndex = std::function<float(int32_t)>;
 
 class WaterFlowSections : public virtual AceType {
@@ -99,5 +99,5 @@ private:
     std::function<void(int32_t start, int32_t count)> notifyDataChange_;
 };
 
-} // namespace OHOS::Ace::NG
+} // namespace Keels::Ace::NG
 #endif // FOUNDATION_ACE_FRAMEWORKS_CORE_COMPONENTS_NG_PATTERNS_WATERFLOW_WATER_FLOW_SECTIONS_H

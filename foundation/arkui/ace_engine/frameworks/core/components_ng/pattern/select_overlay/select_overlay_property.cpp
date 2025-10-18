@@ -20,7 +20,7 @@
 #include "core/components/text_overlay/text_overlay_theme.h"
 #include "core/pipeline_ng/pipeline_context.h"
 
-namespace OHOS::Ace::NG {
+namespace Keels::Ace::NG {
 Dimension SelectHandleInfo::GetDefaultLineWidth()
 {
     const Dimension defaultLineWidth = 2.0_vp;
@@ -55,4 +55,4 @@ const RectF& SelectOverlayInfo::GetSecondHandlePaintRect()
 {
     return handleLevelMode == HandleLevelMode::OVERLAY ? secondHandle.paintRect : secondHandle.localPaintRect;
 }
-} // namespace OHOS::Ace::NG
+} // namespace Keels::Ace::NG

@@ -25,14 +25,14 @@
 #include "core/components_ng/render/drawing_prop_convertor.h"
 #include "core/components/text/text_theme.h"
 
-namespace OHOS::Ace::NG {
+namespace Keels::Ace::NG {
 constexpr float DEFAULT_LIGHT_HEIGHT = 600.0f;
 constexpr uint32_t DEFAULT_AMBIENT_COLOR = 0X0A000000;
 constexpr float DEFAULT_SHADOW_COLOR = 0x33000000;
 constexpr float DEFAULT_LIGHT_RADIUS = 800.0f;
 constexpr float DEFAULT_ELEVATION = 120.0f;
 
-TextDragOverlayModifier::TextDragOverlayModifier(const WeakPtr<OHOS::Ace::NG::Pattern>& pattern) : pattern_(pattern)
+TextDragOverlayModifier::TextDragOverlayModifier(const WeakPtr<Keels::Ace::NG::Pattern>& pattern) : pattern_(pattern)
 {
     backgroundOffset_ = AceType::MakeRefPtr<AnimatablePropertyFloat>(TEXT_DRAG_OFFSET.ConvertToPx());
     selectedBackgroundOpacity_ = AceType::MakeRefPtr<AnimatablePropertyFloat>(0.0);
@@ -143,4 +143,4 @@ void TextDragOverlayModifier::SetSelectedBackgroundOpacity(float offset)
 {
     selectedBackgroundOpacity_->Set(offset);
 }
-} // namespace OHOS::Ace::NG
+} // namespace Keels::Ace::NG

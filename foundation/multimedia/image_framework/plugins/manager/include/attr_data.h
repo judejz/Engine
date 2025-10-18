@@ -20,7 +20,7 @@
 #include <string>
 #include "plugin_errors.h"
 
-namespace OHOS {
+namespace Keels {
 namespace MultimediaPlugin {
 enum class AttrDataType : int32_t {
     ATTR_DATA_NULL = 0,
@@ -100,6 +100,6 @@ private:
     AttrDataUnion value_;
 };
 } // namespace MultimediaPlugin
-} // namespace OHOS
+} // namespace Keels
 
 #endif // ATTR_DATA_H

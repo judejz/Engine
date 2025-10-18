@@ -18,7 +18,7 @@
 
 #include <memory>
 
-namespace OHOS {
+namespace Keels {
 namespace AbilityRuntime {
 class Runtime;
 namespace Platform {
@@ -84,5 +84,5 @@ private:
 };
 } // namespace Platform
 } // namespace AbilityRuntime
-} // namespace OHOS
+} // namespace Keels
 #endif // FOUNDATION_ABILITY_RUNTIME_CROSS_PLATFORM_INTERFACES_KITS_NATIVE_APPKIT_BINDABLE_H

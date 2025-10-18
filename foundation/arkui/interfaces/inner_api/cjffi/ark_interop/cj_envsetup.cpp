@@ -46,7 +46,7 @@ static void* FindSym(void* handle, const char* name)
 #endif
 #define GET_ENV_INS_NAME "OHOS_GetCJEnvInstance"
 
-namespace OHOS {
+namespace Keels {
 CJEnvMethodsArkInterop* CJEnvArkInterop::LoadInstance()
 {
     auto handle = OpenLib(LIB_NAME);
@@ -61,4 +61,4 @@ CJEnvMethodsArkInterop* CJEnvArkInterop::LoadInstance()
     return func();
 }
 
-} // namespace OHOS
+} // namespace Keels

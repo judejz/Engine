@@ -19,7 +19,7 @@
 
 #include "base/log/log_wrapper.h"
 
-namespace OHOS::Ace::Framework {
+namespace Keels::Ace::Framework {
 
 NativeCanvasPath::NativeCanvasPath() : FFIData()
 {
@@ -93,4 +93,4 @@ void NativeCanvasPath::ClosePath()
 {
     path2d_->ClosePath();
 }
-} // namespace OHOS::Ace::Framework
+} // namespace Keels::Ace::Framework

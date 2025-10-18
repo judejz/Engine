@@ -19,7 +19,7 @@
 #include "core/components_ng/base/frame_node.h"
 #include "core/components_ng/pattern/picker/datepicker_pattern.h"
 
-namespace OHOS::Ace::NG {
+namespace Keels::Ace::NG {
 std::string DatePickerAccessibilityProperty::GetText() const
 {
     auto frameNode = host_.Upgrade();
@@ -38,4 +38,4 @@ std::string DatePickerAccessibilityProperty::GetText() const
                std::to_string(lunarDate.day);
     }
 }
-} // namespace OHOS::Ace::NG
+} // namespace Keels::Ace::NG

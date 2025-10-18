@@ -21,7 +21,7 @@
 
 #include "ui_service_stub.h"
 
-namespace OHOS {
+namespace Keels {
 namespace Ace {
 class MockUIServiceStub : public Ace::UIServiceStub {
 public:
@@ -34,5 +34,5 @@ public:
                                       const std::string& extraData));
 };
 } // namespace Ace
-} // namespace OHOS
+} // namespace Keels
 #endif /* MOCK_DATA_ABILITY_OBSERVER_STUB_H */

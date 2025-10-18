@@ -22,7 +22,7 @@
 #include "frameworks/core/animation/curve_animation.h"
 #include "frameworks/core/animation/keyframe_animation.h"
 
-namespace OHOS::Ace {
+namespace Keels::Ace {
 
 enum class Fill {
     FREEZE,
@@ -479,6 +479,6 @@ private:
     bool SplineWithKeyTimes(const RefPtr<KeyframeAnimation<T>>& animation);
 };
 
-} // namespace OHOS::Ace
+} // namespace Keels::Ace
 
 #endif // FOUNDATION_ACE_FRAMEWORKS_CORE_ANIMATION_SVG_ANIMATE_H

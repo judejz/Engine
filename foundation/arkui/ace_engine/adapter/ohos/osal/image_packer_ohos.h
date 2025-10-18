@@ -20,7 +20,7 @@
 
 #include "base/image/image_packer.h"
 
-namespace OHOS::Ace {
+namespace Keels::Ace {
 class ImagePackerOhos : public ImagePacker {
     DECLARE_ACE_TYPE(ImagePackerOhos, ImagePacker)
 public:
@@ -34,6 +34,6 @@ public:
 private:
     std::unique_ptr<Media::ImagePacker> imagePacker_;
 };
-} // namespace OHOS::Ace
+} // namespace Keels::Ace
 
 #endif // FOUNDATION_ACE_ADAPTER_OHOS_OSAL_IMAGE_PACKER_OHOS_H

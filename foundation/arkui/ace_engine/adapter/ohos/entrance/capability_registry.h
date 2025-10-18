@@ -20,7 +20,7 @@
 
 #include "base/log/log.h"
 
-namespace OHOS::Ace {
+namespace Keels::Ace {
 
 class CapabilityRegistry {
 public:
@@ -30,6 +30,6 @@ public:
     static void Register();
 };
 
-} // namespace OHOS::Ace
+} // namespace Keels::Ace
 
 #endif // FOUNDATION_ACE_ACE_ENGINE_ADAPTER_OHOS_ENTRANCE_CAPABILITY_REGISTRY_H

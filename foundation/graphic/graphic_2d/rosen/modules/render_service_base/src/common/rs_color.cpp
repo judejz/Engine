@@ -19,7 +19,7 @@
 
 #include "common/rs_common_def.h"
 
-namespace OHOS {
+namespace Keels {
 namespace Rosen {
 RSColor::RSColor(uint32_t rgba) noexcept
 {
@@ -177,4 +177,4 @@ void RSColor::MultiplyAlpha(float alpha)
     alpha_ = static_cast<int16_t>(alpha_ * std::clamp(alpha, 0.0f, 1.0f));
 }
 } // namespace Rosen
-} // namespace OHOS
+} // namespace Keels

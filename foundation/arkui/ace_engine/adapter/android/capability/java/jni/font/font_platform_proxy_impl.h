@@ -20,7 +20,7 @@
 
 #include "core/common/font/font_platform_interface.h"
 
-namespace OHOS::Ace::Platform {
+namespace Keels::Ace::Platform {
 
 class FontPlatformProxyImpl final : public FontPlatformInterface {
 public:
@@ -32,5 +32,5 @@ public:
     ACE_DISALLOW_COPY_AND_MOVE(FontPlatformProxyImpl);
 };
 
-} // namespace OHOS::Ace::Platform
+} // namespace Keels::Ace::Platform
 #endif // FOUNDATION_ACE_ADAPTER_ANDROID_CAPABILITY_JAVA_JNI_FONT_FONT_PLATFORM_PROXY_IMPL_H

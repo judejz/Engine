@@ -26,7 +26,7 @@
 #include "core/components_v2/inspector/inspector_constants.h"
 #include "core/pipeline_ng/pipeline_context.h"
 
-namespace OHOS::Ace::NG {
+namespace Keels::Ace::NG {
 namespace {
 const Dimension LIFT_HEIGHT = 28.0_vp;
 float CalControlBarHeight(bool needLift = false)
@@ -127,4 +127,4 @@ std::optional<SizeF> VideoLayoutAlgorithm::MeasureContent(
     return layoutSize;
 }
 
-} // namespace OHOS::Ace::NG
+} // namespace Keels::Ace::NG

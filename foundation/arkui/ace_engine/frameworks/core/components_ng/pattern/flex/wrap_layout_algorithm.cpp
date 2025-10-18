@@ -34,7 +34,7 @@
 #include "core/components_ng/property/measure_property.h"
 #include "core/components_ng/property/measure_utils.h"
 
-namespace OHOS::Ace::NG {
+namespace Keels::Ace::NG {
 
 /**
  * Determine whether to start the layout from the upper left corner
@@ -824,4 +824,4 @@ void WrapLayoutAlgorithm::TraverseColumnContent(
     }
 }
 
-} // namespace OHOS::Ace::NG
+} // namespace Keels::Ace::NG

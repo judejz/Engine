@@ -26,7 +26,7 @@
 #include "core/components_ng/pattern/list/list_item_group_layout_algorithm.h"
 #include "core/components_ng/pattern/list/list_item_group_pattern.h"
 
-namespace OHOS::Ace::NG {
+namespace Keels::Ace::NG {
 struct DividerGroupInfo {
     int32_t lanes = 1;
     float crossSize = 0.0f;
@@ -79,5 +79,5 @@ private:
     TextDirection layoutDirection_ = TextDirection::LTR;
     float mainSize_ = 0.0f;
 };
-} // namespace OHOS::Ace::NG
+} // namespace Keels::Ace::NG
 #endif // FOUNDATION_ACE_FRAMEWORKS_CORE_COMPONENTS_NG_PATTERN_LIST_LIST_PAINT_METHOD_H

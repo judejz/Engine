@@ -15,7 +15,7 @@
 
 #include "adapter/preview/external/ability/stage/stage_hap_module_info.h"
 
-namespace OHOS::Ace {
+namespace Keels::Ace {
 void StageHapModuleInfo::Parse(const std::unique_ptr<JsonValue>& root)
 {
     if (!root) {
@@ -67,4 +67,4 @@ uint32_t StageHapModuleInfo::GetLabelId() const
 {
     return labelId_;
 }
-} // namespace OHOS::Ace
+} // namespace Keels::Ace

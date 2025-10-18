@@ -15,7 +15,7 @@
 #include "core/pipeline/pipeline_base.h"
 #include "core/components_ng/manager/display_sync/ui_display_sync.h"
 
-namespace OHOS::Ace {
+namespace Keels::Ace {
 void UIDisplaySync::CheckRate(int32_t vsyncRate, int32_t refreshRateMode)
 {
     SetVsyncRate(vsyncRate);
@@ -372,4 +372,4 @@ bool UIDisplaySync::IsCommonDivisor(int32_t expectedRate, int32_t vsyncRate)
     }
     return false;
 }
-} // namespace OHOS::Ace
+} // namespace Keels::Ace
