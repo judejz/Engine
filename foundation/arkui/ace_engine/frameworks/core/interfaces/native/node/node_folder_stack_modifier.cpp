@@ -23,28 +23,28 @@
 
 namespace OHOS::Ace::NG {
 namespace {
-void SetEnableAnimation(CJMP_ArkUINodeHandle node, ArkUI_Bool value)
+void SetEnableAnimation(ArkUINodeHandle node, ArkUI_Bool value)
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_VOID(frameNode);
     FolderStackModelNG::SetEnableAnimation(frameNode, static_cast<bool>(value));
 }
 
-void ResetEnableAnimation(CJMP_ArkUINodeHandle node)
+void ResetEnableAnimation(ArkUINodeHandle node)
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_VOID(frameNode);
     FolderStackModelNG::SetEnableAnimation(frameNode, true);
 }
 
-void SetAutoHalfFold(CJMP_ArkUINodeHandle node, ArkUI_Bool value)
+void SetAutoHalfFold(ArkUINodeHandle node, ArkUI_Bool value)
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_VOID(frameNode);
     FolderStackModelNG::SetAutoHalfFold(frameNode, static_cast<bool>(value));
 }
 
-void ResetAutoHalfFold(CJMP_ArkUINodeHandle node)
+void ResetAutoHalfFold(ArkUINodeHandle node)
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_VOID(frameNode);

@@ -34,8 +34,8 @@
  * @since 12
  */
 
-#ifndef CJMP_ARKUI_NATIVE_COMPATIBLE
-#define CJMP_ARKUI_NATIVE_COMPATIBLE
+#ifndef ARKUI_NATIVE_COMPATIBLE
+#define ARKUI_NATIVE_COMPATIBLE
 
 #include <cstdint>
 
@@ -53,14 +53,14 @@ extern "C" {
  */
 typedef enum {
     /** Unknown tool type. */
-    CJMP_NODE_TOOL_TYPE_UNKNOWN = -1,
+    NODE_TOOL_TYPE_UNKNOWN = -1,
 
     /** Finger. */
-    CJMP_NODE_TOOL_TYPE_FINGER = 0,
+    NODE_TOOL_TYPE_FINGER = 0,
 
     /** Stylus. */
-    CJMP_NODE_TOOL_TYPE_STYLUS = 1,
-} CJMP_ArkUI_NodeToolType;
+    NODE_TOOL_TYPE_STYLUS = 1,
+} ArkUI_NodeToolType;
 
 /**
  * @brief Enumerates the source types of the touch event.
@@ -69,14 +69,14 @@ typedef enum {
  */
 typedef enum {
     /** Unknown source type. */
-    CJMP_NODE_SOURCE_TYPE_UNKNOWN = -1,
+    NODE_SOURCE_TYPE_UNKNOWN = -1,
     /** Touchscreen. */
-    CJMP_NODE_SOURCE_TYPE_TOUCH_SCREEN = 0,
+    NODE_SOURCE_TYPE_TOUCH_SCREEN = 0,
     /** Stylus. */
-    CJMP_NODE_SOURCE_TYPE_STYLUS = 1,
+    NODE_SOURCE_TYPE_STYLUS = 1,
     /** Touchpad. */
-    CJMP_NODE_SOURCE_TYPE_TOUCHPAD = 2,
-} CJMP_ArkUI_NodeSourceType;
+    NODE_SOURCE_TYPE_TOUCHPAD = 2,
+} ArkUI_NodeSourceType;
 
 /**
  * @brief Defines the data structure of the touch point information of the
@@ -144,8 +144,8 @@ typedef struct {
     int32_t rawY;
 
     /** Tool type. */
-    CJMP_ArkUI_NodeToolType toolType;
-} CJMP_ArkUI_NodeTouchPoint;
+    ArkUI_NodeToolType toolType;
+} ArkUI_NodeTouchPoint;
 
 /**
  * @brief Enumerates touch event types.
@@ -154,14 +154,14 @@ typedef struct {
  */
 typedef enum {
     /** Cancellation of touch. */
-    CJMP_NODE_ACTION_CANCEL = 0,
+    NODE_ACTION_CANCEL = 0,
     /** Pressing of a touch point. */
-    CJMP_NODE_ACTION_DOWN = 1,
+    NODE_ACTION_DOWN = 1,
     /** Moving of a touch point. */
-    CJMP_NODE_ACTION_MOVE = 2,
+    NODE_ACTION_MOVE = 2,
     /** Lifting of a touch point. */
-    CJMP_NODE_ACTION_UP = 3,
-} CJMP_ArkUI_NodeTouchEventAction;
+    NODE_ACTION_UP = 3,
+} ArkUI_NodeTouchEventAction;
 
 /**
 
@@ -171,14 +171,14 @@ typedef enum {
  */
 typedef struct {
     /** Touch event type. */
-    CJMP_ArkUI_NodeTouchEventAction action;
+    ArkUI_NodeTouchEventAction action;
     /** Timestamp of the historical touch event, in μs. */
     int64_t timeStamp;
     /** Source type of the historical touch event. */
-    CJMP_ArkUI_NodeTouchPoint actionTouch;
+    ArkUI_NodeTouchPoint actionTouch;
     /** Source type of the historical touch event. */
-    CJMP_ArkUI_NodeSourceType sourceType;
-} CJMP_ArkUI_NodeHistoricalTouchPoint;
+    ArkUI_NodeSourceType sourceType;
+} ArkUI_NodeHistoricalTouchPoint;
 
 /**
  * @brief Defines the data structure of the touch event.
@@ -187,13 +187,13 @@ typedef struct {
  */
 typedef struct {
     /** Touch event type. */
-    CJMP_ArkUI_NodeTouchEventAction action;
+    ArkUI_NodeTouchEventAction action;
 
     /** Timestamp of the touch event, in μs. */
     int64_t timeStamp;
 
     /** Touch point information of the touch event. */
-    CJMP_ArkUI_NodeTouchPoint actionTouch;
+    ArkUI_NodeTouchPoint actionTouch;
 
     /**
      * @brief Returns information about all touch points when this event occurs.
@@ -204,7 +204,7 @@ typedef struct {
      * returns the pointer to the pointer. You need to call <b>delete[]</b> to manually free the memory when the
      * object is not in use.
      */
-    int32_t (*getTouches)(CJMP_ArkUI_NodeTouchPoint** points);
+    int32_t (*getTouches)(ArkUI_NodeTouchPoint** points);
 
     /**
      * @brief Returns the historical point information of this event, which covers actions that occur between
@@ -216,10 +216,10 @@ typedef struct {
      * and returns the pointer to the pointer. You need to call <b>delete[]</b> to manually free the memory
      * when the object is not in use.
      */
-    int32_t (*getHistoricalPoints)(CJMP_ArkUI_NodeHistoricalTouchPoint** historicalPoints);
+    int32_t (*getHistoricalPoints)(ArkUI_NodeHistoricalTouchPoint** historicalPoints);
 
     /** Source type of the touch event. */
-    CJMP_ArkUI_NodeSourceType sourceType;
+    ArkUI_NodeSourceType sourceType;
 
     /** Whether to prevent propagation of the event to the parent node. */
     bool stopPropagation;
@@ -227,7 +227,7 @@ typedef struct {
     /** Whether to prevent the default event processing behavior of
      * the current node and allow propagation of the event. */
     bool preventDefault;
-} CJMP_ArkUI_NodeTouchEvent;
+} ArkUI_NodeTouchEvent;
 
 /**
  * @brief Defines the common structure type of a component event.
@@ -238,7 +238,7 @@ typedef struct {
     /**
      * @brief Enumerates the event types.
      *
-     * @see CJMP_ArkUI_NodeEventType
+     * @see ArkUI_NodeEventType
      */
     int32_t kind;
 
@@ -251,14 +251,14 @@ typedef struct {
     int32_t eventId;
 
     /** Component object that triggers the event. */
-    CJMP_ArkUI_NodeHandle node;
+    ArkUI_NodeHandle node;
     union {
         /** Callback parameter of the touch event type. */
-        CJMP_ArkUI_NodeTouchEvent touchEvent;
+        ArkUI_NodeTouchEvent touchEvent;
         /** The universal component event uses callback parameters of the number type. */
-        CJMP_ArkUI_NodeComponentEvent componentEvent;
+        ArkUI_NodeComponentEvent componentEvent;
         /** The universal component event uses callback parameters of the string type. */
-        CJMP_ArkUI_StringAsyncEvent stringEvent;
+        ArkUI_StringAsyncEvent stringEvent;
     };
     /**
      * @brief Defines the custom parameter of the event.
@@ -267,7 +267,7 @@ typedef struct {
      * is triggered.
      */
     void* extraParam;
-} CJMP_ArkUI_CompatibleNodeEvent;
+} ArkUI_CompatibleNodeEvent;
 
 /**
  * @brief Declares a collection of native node APIs provided by ArkUI.
@@ -280,12 +280,12 @@ typedef struct {
     int32_t version;
 
     /**
-     * @brief Creates a component based on {@link CJMP_ArkUI_NodeType} and returns the pointer to the created component.
+     * @brief Creates a component based on {@link ArkUI_NodeType} and returns the pointer to the created component.
      *
      * @param type Indicates the type of component to create.
      * @return Returns the pointer to the created component. If the component fails to be created, NULL is returned.
      */
-    CJMP_ArkUI_NodeHandle (*createNode)(CJMP_ArkUI_NodeType type);
+    ArkUI_NodeHandle (*createNode)(ArkUI_NodeType type);
 
     /**
      * @brief Destroys the component to which the specified pointer points.
@@ -294,7 +294,7 @@ typedef struct {
      *
      * @param node Indicates the pointer.
      */
-    void (*disposeNode)(CJMP_ArkUI_NodeHandle node);
+    void (*disposeNode)(ArkUI_NodeHandle node);
 
     /**
      * @brief Adds a component to a parent node.
@@ -306,7 +306,7 @@ typedef struct {
      * @return Returns 0 if success.
      * Returns 401 if a parameter exception occurs.
      */
-    int32_t (*addChild)(CJMP_ArkUI_NodeHandle parent, CJMP_ArkUI_NodeHandle child);
+    int32_t (*addChild)(ArkUI_NodeHandle parent, ArkUI_NodeHandle child);
 
     /**
      * @brief Removes a component from its parent node.
@@ -318,7 +318,7 @@ typedef struct {
      * @return Returns 0 if success.
      * Returns 401 if a parameter exception occurs.
      */
-    int32_t (*removeChild)(CJMP_ArkUI_NodeHandle parent, CJMP_ArkUI_NodeHandle child);
+    int32_t (*removeChild)(ArkUI_NodeHandle parent, ArkUI_NodeHandle child);
 
     /**
      * @brief Inserts a component to a parent node after the specified <b>sibling</b> node.
@@ -332,7 +332,7 @@ typedef struct {
      * @return Returns 0 if success.
      * Returns 401 if a parameter exception occurs.
      */
-    int32_t (*insertChildAfter)(CJMP_ArkUI_NodeHandle parent, CJMP_ArkUI_NodeHandle child, CJMP_ArkUI_NodeHandle sibling);
+    int32_t (*insertChildAfter)(ArkUI_NodeHandle parent, ArkUI_NodeHandle child, ArkUI_NodeHandle sibling);
 
     /**
      * @brief Inserts a component to a parent node before the specified <b>sibling</b> node.
@@ -346,7 +346,7 @@ typedef struct {
      * @return Returns 0 if success.
      * Returns 401 if a parameter exception occurs.
      */
-    int32_t (*insertChildBefore)(CJMP_ArkUI_NodeHandle parent, CJMP_ArkUI_NodeHandle child, CJMP_ArkUI_NodeHandle sibling);
+    int32_t (*insertChildBefore)(ArkUI_NodeHandle parent, ArkUI_NodeHandle child, ArkUI_NodeHandle sibling);
 
     /**
      * @brief Inserts a component to the specified position in a parent node.
@@ -360,7 +360,7 @@ typedef struct {
      * @return Returns 0 if success.
      * Returns 401 if a parameter exception occurs.
      */
-    int32_t (*insertChildAt)(CJMP_ArkUI_NodeHandle parent, CJMP_ArkUI_NodeHandle child, int32_t position);
+    int32_t (*insertChildAt)(ArkUI_NodeHandle parent, ArkUI_NodeHandle child, int32_t position);
 
     /**
      * @brief Sets the attribute of a node.
@@ -374,7 +374,7 @@ typedef struct {
      * Returns 401 if a parameter exception occurs.
      * Returns 106102 if the dynamic implementation library of the native API was not found.
      */
-    int32_t (*setAttribute)(CJMP_ArkUI_NodeHandle node, CJMP_ArkUI_NodeAttributeType attribute, const CJMP_ArkUI_AttributeItem* item);
+    int32_t (*setAttribute)(ArkUI_NodeHandle node, ArkUI_NodeAttributeType attribute, const ArkUI_AttributeItem* item);
 
     /**
      * @brief Obtains an attribute.
@@ -388,7 +388,7 @@ typedef struct {
      * @param attribute Indicates the type of attribute to obtain.
      * @return Returns the attribute value. If the operation fails, a null pointer is returned.
      */
-    const CJMP_ArkUI_AttributeItem* (*getAttribute)(CJMP_ArkUI_NodeHandle node, CJMP_ArkUI_NodeAttributeType attribute);
+    const ArkUI_AttributeItem* (*getAttribute)(ArkUI_NodeHandle node, ArkUI_NodeAttributeType attribute);
 
     /**
      * @brief Resets an attribute.
@@ -401,7 +401,7 @@ typedef struct {
      * Returns 401 if a parameter exception occurs.
      * Returns 106102 if the dynamic implementation library of the native API was not found.
      */
-    int32_t (*resetAttribute)(CJMP_ArkUI_NodeHandle node, CJMP_ArkUI_NodeAttributeType attribute);
+    int32_t (*resetAttribute)(ArkUI_NodeHandle node, ArkUI_NodeAttributeType attribute);
 
     /**
      * @brief Registers an event for the specified node.
@@ -410,13 +410,13 @@ typedef struct {
      *
      * @param node Indicates the target node.
      * @param eventType Indicates the type of event to register.
-     * @param eventId Indicates the custom event ID, which is passed in the callback of <@link CJMP_ArkUI_NodeEvent>
+     * @param eventId Indicates the custom event ID, which is passed in the callback of <@link ArkUI_NodeEvent>
      * when the event is triggered.
      * @return Returns 0 if success.
      * Returns 401 if a parameter exception occurs.
      * Returns 106102 if the dynamic implementation library of the native API was not found.
      */
-    int32_t (*registerNodeEvent)(CJMP_ArkUI_NodeHandle node, CJMP_ArkUI_NodeEventType eventType, int32_t eventId);
+    int32_t (*registerNodeEvent)(ArkUI_NodeHandle node, ArkUI_NodeEventType eventType, int32_t eventId);
 
     /**
      * @brief Unregisters an event for the specified node.
@@ -426,7 +426,7 @@ typedef struct {
      * @param node Indicates the target node.
      * @param eventType Indicates the type of event to unregister.
      */
-    void (*unregisterNodeEvent)(CJMP_ArkUI_NodeHandle node, CJMP_ArkUI_NodeEventType eventType);
+    void (*unregisterNodeEvent)(ArkUI_NodeHandle node, ArkUI_NodeEventType eventType);
 
     /**
      * @brief Registers an event receiver.
@@ -437,7 +437,7 @@ typedef struct {
      *
      * @param eventReceiver Indicates the event receiver to register.
      */
-    void (*registerNodeEventReceiver)(void (*eventReceiver)(CJMP_ArkUI_CompatibleNodeEvent* event));
+    void (*registerNodeEventReceiver)(void (*eventReceiver)(ArkUI_CompatibleNodeEvent* event));
 
     /**
      * @brief Unregisters the event receiver.
@@ -455,12 +455,12 @@ typedef struct {
      * @param node Indicates the node for which you want to mark as dirty area.
      * @param dirtyFlag Indicates type of dirty area.
      */
-    void (*markDirty)(CJMP_ArkUI_NodeHandle node, CJMP_ArkUI_NodeDirtyFlag dirtyFlag);
-} CJMP_ArkUI_NativeNodeAPI_Compatible;
+    void (*markDirty)(ArkUI_NodeHandle node, ArkUI_NodeDirtyFlag dirtyFlag);
+} ArkUI_NativeNodeAPI_Compatible;
 
 #ifdef __cplusplus
 };
 #endif
 
-#endif // CJMP_ARKUI_NATIVE_COMPATIBLE
+#endif // ARKUI_NATIVE_COMPATIBLE
 /** @} */

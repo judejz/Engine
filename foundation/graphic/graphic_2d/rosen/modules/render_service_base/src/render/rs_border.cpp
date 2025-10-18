@@ -425,7 +425,7 @@ void RSBorder::PaintTopPath(Drawing::Canvas& canvas, Drawing::Pen& pen, const Dr
         topClipPath.LineTo(trip.GetX(), trip.GetY());
         topClipPath.LineTo(offsetX + width, offsetY);
         topClipPath.Close();
-        canvas.ClipPath(topClipPath, Drawing::ClipOp::CJMP_INTERSECT, true);
+        canvas.ClipPath(topClipPath, Drawing::ClipOp::INTERSECT, true);
         DrawTopBorder(canvas, pen, rrect, offsetX, offsetY);
     }
 }
@@ -492,7 +492,7 @@ void RSBorder::PaintRightPath(Drawing::Canvas& canvas, Drawing::Pen& pen, const 
         rightClipPath.LineTo(brip.GetX(), brip.GetY());
         rightClipPath.LineTo(offsetX + width, offsetY + height);
         rightClipPath.Close();
-        canvas.ClipPath(rightClipPath, Drawing::ClipOp::CJMP_INTERSECT, true);
+        canvas.ClipPath(rightClipPath, Drawing::ClipOp::INTERSECT, true);
         DrawRightBorder(canvas, pen, rrect, offsetX, offsetY);
     }
 }
@@ -556,7 +556,7 @@ void RSBorder::PaintBottomPath(Drawing::Canvas& canvas, Drawing::Pen& pen, const
         bottomClipPath.LineTo(brip.GetX(), brip.GetY());
         bottomClipPath.LineTo(offsetX + width, offsetY + rrect.GetRect().GetHeight());
         bottomClipPath.Close();
-        canvas.ClipPath(bottomClipPath, Drawing::ClipOp::CJMP_INTERSECT, true);
+        canvas.ClipPath(bottomClipPath, Drawing::ClipOp::INTERSECT, true);
         DrawBottomBorder(canvas, pen, rrect, offsetX, offsetY);
     }
 }
@@ -620,7 +620,7 @@ void RSBorder::PaintLeftPath(Drawing::Canvas& canvas, Drawing::Pen& pen, const D
         leftClipPath.LineTo(blip.GetX(), blip.GetY());
         leftClipPath.LineTo(offsetX, offsetY + height);
         leftClipPath.Close();
-        canvas.ClipPath(leftClipPath, Drawing::ClipOp::CJMP_INTERSECT, true);
+        canvas.ClipPath(leftClipPath, Drawing::ClipOp::INTERSECT, true);
         DrawLeftBorder(canvas, pen, rrect, offsetX, offsetY);
     }
 }

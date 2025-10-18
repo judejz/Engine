@@ -23,22 +23,22 @@ using namespace OHOS;
 using namespace Rosen;
 using namespace Drawing;
 
-static Point* CastToPoint(CJMP_Drawing_Point* cPoint)
+static Point* CastToPoint(OH_Drawing_Point* cPoint)
 {
     return reinterpret_cast<Point*>(cPoint);
 }
 
-static const Point* CastToPoint(const CJMP_Drawing_Point* cPoint)
+static const Point* CastToPoint(const OH_Drawing_Point* cPoint)
 {
     return reinterpret_cast<const Point*>(cPoint);
 }
 
-CJMP_Drawing_Point* CJMP_Drawing_PointCreate(float x, float y)
+OH_Drawing_Point* OH_Drawing_PointCreate(float x, float y)
 {
-    return (CJMP_Drawing_Point*)new Point(x, y);
+    return (OH_Drawing_Point*)new Point(x, y);
 }
 
-void CJMP_Drawing_PointDestroy(CJMP_Drawing_Point* cPoint)
+void OH_Drawing_PointDestroy(OH_Drawing_Point* cPoint)
 {
     if (!cPoint) {
         return;
@@ -46,32 +46,32 @@ void CJMP_Drawing_PointDestroy(CJMP_Drawing_Point* cPoint)
     delete CastToPoint(cPoint);
 }
 
-CJMP_Drawing_ErrorCode CJMP_Drawing_PointGetX(const CJMP_Drawing_Point* cPoint, float* x)
+OH_Drawing_ErrorCode OH_Drawing_PointGetX(const OH_Drawing_Point* cPoint, float* x)
 {
     const Point* point = CastToPoint(cPoint);
     if (point == nullptr || x == nullptr) {
-        return CJMP_DRAWING_ERROR_INVALID_PARAMETER;
+        return OH_DRAWING_ERROR_INVALID_PARAMETER;
     }
     *x = point->GetX();
-    return CJMP_DRAWING_SUCCESS;
+    return OH_DRAWING_SUCCESS;
 }
 
-CJMP_Drawing_ErrorCode CJMP_Drawing_PointGetY(const CJMP_Drawing_Point* cPoint, float* y)
+OH_Drawing_ErrorCode OH_Drawing_PointGetY(const OH_Drawing_Point* cPoint, float* y)
 {
     const Point* point = CastToPoint(cPoint);
     if (point == nullptr || y == nullptr) {
-        return CJMP_DRAWING_ERROR_INVALID_PARAMETER;
+        return OH_DRAWING_ERROR_INVALID_PARAMETER;
     }
     *y = point->GetY();
-    return CJMP_DRAWING_SUCCESS;
+    return OH_DRAWING_SUCCESS;
 }
 
-CJMP_Drawing_ErrorCode CJMP_Drawing_PointSet(CJMP_Drawing_Point* cPoint, float x, float y)
+OH_Drawing_ErrorCode OH_Drawing_PointSet(OH_Drawing_Point* cPoint, float x, float y)
 {
     Point* point = CastToPoint(cPoint);
     if (point == nullptr) {
-        return CJMP_DRAWING_ERROR_INVALID_PARAMETER;
+        return OH_DRAWING_ERROR_INVALID_PARAMETER;
     }
     point->Set(x, y);
-    return CJMP_DRAWING_SUCCESS;
+    return OH_DRAWING_SUCCESS;
 }

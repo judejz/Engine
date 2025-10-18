@@ -33,12 +33,12 @@ constexpr int32_t DEFAULT_BUTTON_TYPE = (int32_t)ButtonType::CAPSULE;
 constexpr bool DEFAULT_STATE_EFFECT = true;
 constexpr Ace::FontWeight DEFAULT_FONT_WEIGHT = Ace::FontWeight::NORMAL;
 constexpr Ace::FontStyle DEFAULT_FONT_STYLE = Ace::FontStyle::NORMAL;
-constexpr uint32_t INDEX_STRING_CJMP_FONT_WEIGHT_0 = 0;
+constexpr uint32_t INDEX_STRING_FONT_WEIGHT_0 = 0;
 constexpr uint32_t INDEX_STRING_FONT_FAMILY_1 = 1;
 constexpr uint32_t INDEX_VALUE_TEXT_OVERFLOW_0 = 0;
 constexpr uint32_t INDEX_VALUE_MAX_LINES_1 = 1;
 constexpr uint32_t INDEX_VALUE_ADAPT_HEIGHT_2 = 2;
-constexpr uint32_t INDEX_VALUE_CJMP_FONT_STYLE_3 = 3;
+constexpr uint32_t INDEX_VALUE_FONT_STYLE_3 = 3;
 constexpr uint32_t INDEX_DIMENSION_MIN_FONT_SIZE_0 = 0;
 constexpr uint32_t INDEX_DIMENSION_MAX_FONT_SIZE_1 = 1;
 constexpr uint32_t INDEX_DIMENSION_FONT_SIZE_2 = 2;
@@ -104,21 +104,21 @@ void SetOptionalBorderRadius(
     offset = offset + OFFSET_3;
 }
 
-void SetButtonLabel(CJMP_ArkUINodeHandle node, ArkUI_CharPtr label)
+void SetButtonLabel(ArkUINodeHandle node, ArkUI_CharPtr label)
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_VOID(frameNode);
     ButtonModelNG::SetLabel(frameNode, label);
 }
 
-void ResetButtonLabel(CJMP_ArkUINodeHandle node)
+void ResetButtonLabel(ArkUINodeHandle node)
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_VOID(frameNode);
     ButtonModelNG::SetLabel(frameNode, "");
 }
 
-void SetButtonType(CJMP_ArkUINodeHandle node, int type)
+void SetButtonType(ArkUINodeHandle node, int type)
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_VOID(frameNode);
@@ -128,7 +128,7 @@ void SetButtonType(CJMP_ArkUINodeHandle node, int type)
     }
 }
 
-void ResetButtonType(CJMP_ArkUINodeHandle node)
+void ResetButtonType(ArkUINodeHandle node)
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_VOID(frameNode);
@@ -136,28 +136,28 @@ void ResetButtonType(CJMP_ArkUINodeHandle node)
     return;
 }
 
-void SetButtonStateEffect(CJMP_ArkUINodeHandle node, ArkUI_Bool stateEffect)
+void SetButtonStateEffect(ArkUINodeHandle node, ArkUI_Bool stateEffect)
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_VOID(frameNode);
     ButtonModelNG::SetStateEffect(frameNode, stateEffect);
 }
 
-void ResetButtonStateEffect(CJMP_ArkUINodeHandle node)
+void ResetButtonStateEffect(ArkUINodeHandle node)
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_VOID(frameNode);
     ButtonModelNG::SetStateEffect(frameNode, DEFAULT_STATE_EFFECT);
 }
 
-void SetButtonFontColor(CJMP_ArkUINodeHandle node, uint32_t fontColor)
+void SetButtonFontColor(ArkUINodeHandle node, uint32_t fontColor)
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_VOID(frameNode);
     ButtonModelNG::SetFontColor(frameNode, Color(fontColor));
 }
 
-void ResetButtonFontColor(CJMP_ArkUINodeHandle node)
+void ResetButtonFontColor(ArkUINodeHandle node)
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_VOID(frameNode);
@@ -169,7 +169,7 @@ void ResetButtonFontColor(CJMP_ArkUINodeHandle node)
     ButtonModelNG::SetFontColor(frameNode, textColor);
 }
 
-void ResetButtonFontSizeInternal(CJMP_ArkUINodeHandle node)
+void ResetButtonFontSizeInternal(ArkUINodeHandle node)
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_VOID(frameNode);
@@ -181,7 +181,7 @@ void ResetButtonFontSizeInternal(CJMP_ArkUINodeHandle node)
     ButtonModelNG::SetFontSize(frameNode, fontSize);
 }
 
-void SetButtonFontSize(CJMP_ArkUINodeHandle node, ArkUI_Float32 fontSizeValue, int fontSizeUnit)
+void SetButtonFontSize(ArkUINodeHandle node, ArkUI_Float32 fontSizeValue, int fontSizeUnit)
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_VOID(frameNode);
@@ -192,12 +192,12 @@ void SetButtonFontSize(CJMP_ArkUINodeHandle node, ArkUI_Float32 fontSizeValue, i
     }
 }
 
-void ResetButtonFontSize(CJMP_ArkUINodeHandle node)
+void ResetButtonFontSize(ArkUINodeHandle node)
 {
     ResetButtonFontSizeInternal(node);
 }
 
-void SetButtonFontWeight(CJMP_ArkUINodeHandle node, ArkUI_CharPtr fontWeight)
+void SetButtonFontWeight(ArkUINodeHandle node, ArkUI_CharPtr fontWeight)
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_VOID(frameNode);
@@ -205,21 +205,21 @@ void SetButtonFontWeight(CJMP_ArkUINodeHandle node, ArkUI_CharPtr fontWeight)
     ButtonModelNG::SetFontWeight(frameNode, Framework::ConvertStrToFontWeight(fontWeightStr));
 }
 
-void SetButtonFontWeightEnum(CJMP_ArkUINodeHandle node, int fontWeight)
+void SetButtonFontWeightEnum(ArkUINodeHandle node, int fontWeight)
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_VOID(frameNode);
     ButtonModelNG::SetFontWeight(frameNode, static_cast<FontWeight>(fontWeight));
 }
 
-void ResetButtonFontWeight(CJMP_ArkUINodeHandle node)
+void ResetButtonFontWeight(ArkUINodeHandle node)
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_VOID(frameNode);
     ButtonModelNG::SetFontWeight(frameNode, DEFAULT_FONT_WEIGHT);
 }
 
-void SetButtonFontStyle(CJMP_ArkUINodeHandle node, int32_t fontStyle)
+void SetButtonFontStyle(ArkUINodeHandle node, int32_t fontStyle)
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_VOID(frameNode);
@@ -230,14 +230,14 @@ void SetButtonFontStyle(CJMP_ArkUINodeHandle node, int32_t fontStyle)
     }
 }
 
-void ResetButtonFontStyle(CJMP_ArkUINodeHandle node)
+void ResetButtonFontStyle(ArkUINodeHandle node)
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_VOID(frameNode);
     ButtonModelNG::SetFontStyle(frameNode, DEFAULT_FONT_STYLE);
 }
 
-void SetButtonFontFamily(CJMP_ArkUINodeHandle node, ArkUI_CharPtr fontFamily)
+void SetButtonFontFamily(ArkUINodeHandle node, ArkUI_CharPtr fontFamily)
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_VOID(frameNode);
@@ -246,7 +246,7 @@ void SetButtonFontFamily(CJMP_ArkUINodeHandle node, ArkUI_CharPtr fontFamily)
     ButtonModelNG::SetFontFamily(frameNode, fontFamilyResult);
 }
 
-void ResetButtonFontFamily(CJMP_ArkUINodeHandle node)
+void ResetButtonFontFamily(ArkUINodeHandle node)
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_VOID(frameNode);
@@ -362,7 +362,7 @@ void SetButtonValueParameters(const int32_t* valueArray, const size_t dataCount,
         buttonParameters.heightAdaptivePolicy = HEIGHT_ADAPTIVE_POLICY[result];
     }
     buttonParameters.fontStyle = std::nullopt;
-    if (SetButtonValue(valueArray, INDEX_VALUE_CJMP_FONT_STYLE_3, dataCount, result) && result >= 0 &&
+    if (SetButtonValue(valueArray, INDEX_VALUE_FONT_STYLE_3, dataCount, result) && result >= 0 &&
         result < static_cast<int32_t>(FONT_STYLES.size())) {
         buttonParameters.fontStyle = FONT_STYLES[result];
     }
@@ -373,8 +373,8 @@ void SetButtonStringParameters(
 {
     CHECK_NULL_VOID(stringParameters);
     buttonParameters.fontWeight = std::nullopt;
-    if (INDEX_STRING_CJMP_FONT_WEIGHT_0 < dataCount && stringParameters[INDEX_STRING_CJMP_FONT_WEIGHT_0] != nullptr) {
-        std::string fontWeightStr = stringParameters[INDEX_STRING_CJMP_FONT_WEIGHT_0];
+    if (INDEX_STRING_FONT_WEIGHT_0 < dataCount && stringParameters[INDEX_STRING_FONT_WEIGHT_0] != nullptr) {
+        std::string fontWeightStr = stringParameters[INDEX_STRING_FONT_WEIGHT_0];
         buttonParameters.fontWeight = Framework::ConvertStrToFontWeight(fontWeightStr);
     }
     buttonParameters.fontFamily = std::nullopt;
@@ -389,7 +389,7 @@ void SetButtonStringParameters(
     }
 }
 
-void SetButtonLabelStyle(CJMP_ArkUINodeHandle node, ArkUI_CharPtr* stringParameters, const CJMP_ArkUI_Int32* valueArray,
+void SetButtonLabelStyle(ArkUINodeHandle node, ArkUI_CharPtr* stringParameters, const ArkUI_Int32* valueArray,
     const ArkUI_Float32* dimensionArray, const ArkUI_Uint32* dataCountArray)
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
@@ -402,16 +402,16 @@ void SetButtonLabelStyle(CJMP_ArkUINodeHandle node, ArkUI_CharPtr* stringParamet
     ButtonModelNG::SetLabelStyle(frameNode, buttonParameters);
 }
 
-void ResetButtonLabelStyle(CJMP_ArkUINodeHandle node) {}
+void ResetButtonLabelStyle(ArkUINodeHandle node) {}
 
-void SetButtonBackgroundColor(CJMP_ArkUINodeHandle node, uint32_t color)
+void SetButtonBackgroundColor(ArkUINodeHandle node, uint32_t color)
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_VOID(frameNode);
     ButtonModelNG::BackgroundColor(frameNode, Color(color), true);
 }
 
-void ResetButtonBackgroundColor(CJMP_ArkUINodeHandle node)
+void ResetButtonBackgroundColor(ArkUINodeHandle node)
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_VOID(frameNode);
@@ -433,7 +433,7 @@ void ResetButtonBackgroundColor(CJMP_ArkUINodeHandle node)
  * values[offset + 9], option[offset + 10], option[offset + 11]: borderRadius bottomRight(hasValue, value, unit)
  * @param optionsLength options valuesSize
  */
-void SetButtonBorderRadius(CJMP_ArkUINodeHandle node, const ArkUI_Float32* values, int32_t valuesSize)
+void SetButtonBorderRadius(ArkUINodeHandle node, const ArkUI_Float32* values, int32_t valuesSize)
 {
     if ((values == nullptr) || (valuesSize != BORDER_RADIUS_SIZE)) {
         return;
@@ -453,7 +453,7 @@ void SetButtonBorderRadius(CJMP_ArkUINodeHandle node, const ArkUI_Float32* value
     ButtonModelNG::SetBorderRadius(frameNode, radiusTopLeft, radiusTopRight, radiusBottomLeft, radiusBottomRight);
 }
 
-void ResetButtonBorderRadius(CJMP_ArkUINodeHandle node)
+void ResetButtonBorderRadius(ArkUINodeHandle node)
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_VOID(frameNode);
@@ -462,7 +462,7 @@ void ResetButtonBorderRadius(CJMP_ArkUINodeHandle node)
 }
 
 void SetButtonSize(
-    CJMP_ArkUINodeHandle node, ArkUI_CharPtr widthValue, int32_t widthUnit, ArkUI_CharPtr heightValue, int32_t heightUnit)
+    ArkUINodeHandle node, ArkUI_CharPtr widthValue, int32_t widthUnit, ArkUI_CharPtr heightValue, int32_t heightUnit)
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_VOID(frameNode);
@@ -483,7 +483,7 @@ void SetButtonSize(
     ButtonModelNG::SetSize(frameNode, widthInfo, heightInfo);
 }
 
-void ResetButtonSize(CJMP_ArkUINodeHandle node)
+void ResetButtonSize(ArkUINodeHandle node)
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_VOID(frameNode);
@@ -491,7 +491,7 @@ void ResetButtonSize(CJMP_ArkUINodeHandle node)
     ViewAbstract::ClearWidthOrHeight(frameNode, false);
 }
 
-ArkUI_CharPtr GetButtonLabel(CJMP_ArkUINodeHandle node)
+ArkUI_CharPtr GetButtonLabel(ArkUINodeHandle node)
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_RETURN(frameNode, "");
@@ -499,28 +499,28 @@ ArkUI_CharPtr GetButtonLabel(CJMP_ArkUINodeHandle node)
     return g_strValue.c_str();
 }
 
-ArkUI_Float32 GetButtonFontSize(CJMP_ArkUINodeHandle node, CJMP_ArkUI_Int32 unit)
+ArkUI_Float32 GetButtonFontSize(ArkUINodeHandle node, ArkUI_Int32 unit)
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_RETURN(frameNode, ERROR_FLOAT_CODE);
     return ButtonModelNG::GetFontSize(frameNode).GetNativeValue(static_cast<DimensionUnit>(unit));
 }
 
-CJMP_ArkUI_Int32 GetButtonFontWeight(CJMP_ArkUINodeHandle node)
+ArkUI_Int32 GetButtonFontWeight(ArkUINodeHandle node)
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_RETURN(frameNode, ERROR_INT_CODE);
-    return static_cast<CJMP_ArkUI_Int32>(ButtonModelNG::GetFontWeight(frameNode));
+    return static_cast<ArkUI_Int32>(ButtonModelNG::GetFontWeight(frameNode));
 }
 
-ArkUI_Uint32 GetButtonFontColor(CJMP_ArkUINodeHandle node)
+ArkUI_Uint32 GetButtonFontColor(ArkUINodeHandle node)
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_RETURN(frameNode, ERROR_UINT_CODE);
     return ButtonModelNG::GetFontColor(frameNode).GetValue();
 }
 
-void SetButtonRole(CJMP_ArkUINodeHandle node, ArkUI_Uint32 buttonRole)
+void SetButtonRole(ArkUINodeHandle node, ArkUI_Uint32 buttonRole)
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_VOID(frameNode);
@@ -532,14 +532,14 @@ void SetButtonRole(CJMP_ArkUINodeHandle node, ArkUI_Uint32 buttonRole)
     ButtonModelNG::SetRole(frameNode, role);
 }
 
-void ResetButtonRole(CJMP_ArkUINodeHandle node)
+void ResetButtonRole(ArkUINodeHandle node)
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_VOID(frameNode);
     ButtonModelNG::SetRole(frameNode, ButtonRole::NORMAL);
 }
 
-void SetButtonStyle(CJMP_ArkUINodeHandle node, ArkUI_Uint32 buttonStyle)
+void SetButtonStyle(ArkUINodeHandle node, ArkUI_Uint32 buttonStyle)
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_VOID(frameNode);
@@ -551,14 +551,14 @@ void SetButtonStyle(CJMP_ArkUINodeHandle node, ArkUI_Uint32 buttonStyle)
     ButtonModelNG::SetButtonStyle(frameNode, style);
 }
 
-void ResetButtonStyle(CJMP_ArkUINodeHandle node)
+void ResetButtonStyle(ArkUINodeHandle node)
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_VOID(frameNode);
     ButtonModelNG::SetButtonStyle(frameNode, ButtonStyleMode::EMPHASIZE);
 }
 
-void SetButtonControlSize(CJMP_ArkUINodeHandle node, ArkUI_Uint32 controlSize)
+void SetButtonControlSize(ArkUINodeHandle node, ArkUI_Uint32 controlSize)
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_VOID(frameNode);
@@ -570,35 +570,35 @@ void SetButtonControlSize(CJMP_ArkUINodeHandle node, ArkUI_Uint32 controlSize)
     ButtonModelNG::SetControlSize(frameNode, size);
 }
 
-void ResetButtonControlSize(CJMP_ArkUINodeHandle node)
+void ResetButtonControlSize(ArkUINodeHandle node)
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_VOID(frameNode);
     ButtonModelNG::SetControlSize(frameNode, ControlSize::NORMAL);
 }
 
-CJMP_ArkUI_Int32 GetButtonType(CJMP_ArkUINodeHandle node)
+ArkUI_Int32 GetButtonType(ArkUINodeHandle node)
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_RETURN(frameNode, ERROR_INT_CODE);
-    return static_cast<CJMP_ArkUI_Int32>(ButtonModelNG::GetType(frameNode));
+    return static_cast<ArkUI_Int32>(ButtonModelNG::GetType(frameNode));
 }
 
-void SetButtonLabelWithCheck(CJMP_ArkUINodeHandle node, ArkUI_CharPtr value)
+void SetButtonLabelWithCheck(ArkUINodeHandle node, ArkUI_CharPtr value)
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_VOID(frameNode);
     ButtonModelNG::SetLabelWithCheck(frameNode, value);
 }
 
-void ResetButtonLabelWithCheck(CJMP_ArkUINodeHandle node)
+void ResetButtonLabelWithCheck(ArkUINodeHandle node)
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_VOID(frameNode);
     ButtonModelNG::SetLabelWithCheck(frameNode, "");
 }
 
-void SetButtonOptions(CJMP_ArkUINodeHandle node, ArkUI_Uint32 buttonStyle, ArkUI_Uint32 buttonRole)
+void SetButtonOptions(ArkUINodeHandle node, ArkUI_Uint32 buttonStyle, ArkUI_Uint32 buttonRole)
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_VOID(frameNode);
@@ -615,7 +615,7 @@ void SetButtonOptions(CJMP_ArkUINodeHandle node, ArkUI_Uint32 buttonStyle, ArkUI
     ButtonModelNG::ApplyTheme(frameNode, style, role);
 }
 
-void ResetButtonOptions(CJMP_ArkUINodeHandle node)
+void ResetButtonOptions(ArkUINodeHandle node)
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_VOID(frameNode);
@@ -626,7 +626,7 @@ void ResetButtonOptions(CJMP_ArkUINodeHandle node)
     ButtonModelNG::SetRole(frameNode, ButtonRole::NORMAL);
 }
 
-void SetCreateWithLabel(CJMP_ArkUINodeHandle node, bool createWithLabel)
+void SetCreateWithLabel(ArkUINodeHandle node, bool createWithLabel)
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_VOID(frameNode);

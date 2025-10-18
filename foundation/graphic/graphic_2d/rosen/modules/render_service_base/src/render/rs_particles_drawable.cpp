@@ -183,7 +183,7 @@ void RSParticlesDrawable::Draw(Drawing::Canvas& canvas, std::shared_ptr<RectF> b
             auto particleType = particle->GetParticleType();
             auto clipBounds = Drawing::Rect(
                 bounds->left_, bounds->top_, bounds->left_ + bounds->width_, bounds->top_ + bounds->height_);
-            canvas.ClipRect(clipBounds, Drawing::ClipOp::CJMP_INTERSECT, true);
+            canvas.ClipRect(clipBounds, Drawing::ClipOp::INTERSECT, true);
             if (particleType == ParticleType::POINTS) {
                 CaculatePointAtlsArry(particle, position, opacity, scale);
             } else {

@@ -74,7 +74,7 @@ void SvgMask::OnDrawTraversedAfter(RSCanvas& canvas, const Size& viewPort, const
     maskBrush.SetBlendMode(RSBlendMode::SRC_IN);
     RSSaveLayerOps slo(&maskBounds_, &maskBrush);
     rsCanvas_->SaveLayer(slo);
-    rsCanvas_->ClipRect(maskBounds_, RSClipOp::CJMP_INTERSECT, true);
+    rsCanvas_->ClipRect(maskBounds_, RSClipOp::INTERSECT, true);
 #endif
 }
 

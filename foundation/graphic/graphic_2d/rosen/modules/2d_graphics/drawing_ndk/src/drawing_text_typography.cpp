@@ -89,27 +89,27 @@ inline T1* ConvertToNDKText(T2* ptr)
     return reinterpret_cast<T1*>(ptr);
 }
 
-CJMP_Drawing_TypographyStyle* CJMP_Drawing_CreateTypographyStyle(void)
+OH_Drawing_TypographyStyle* OH_Drawing_CreateTypographyStyle(void)
 {
-    return (CJMP_Drawing_TypographyStyle*)new TypographyStyle;
+    return (OH_Drawing_TypographyStyle*)new TypographyStyle;
 }
 
-void CJMP_Drawing_DestroyTypographyStyle(CJMP_Drawing_TypographyStyle* style)
+void OH_Drawing_DestroyTypographyStyle(OH_Drawing_TypographyStyle* style)
 {
     // __android_log_print(ANDROID_LOG_ERROR, "[CJMP]", "%s", "OH_Drawing_DestroyTypographyStyle");
     delete ConvertToOriginalText<TypographyStyle>(style);
 }
 
-void CJMP_Drawing_SetTypographyTextDirection(CJMP_Drawing_TypographyStyle* style, int direction)
+void OH_Drawing_SetTypographyTextDirection(OH_Drawing_TypographyStyle* style, int direction)
 {
     // __android_log_print(ANDROID_LOG_ERROR, "[CJMP]", "%s", "OH_Drawing_SetTypographyTextDirection");
     TextDirection textDirection;
     switch (direction) {
-        case CJMP_TEXT_DIRECTION_RTL: {
+        case TEXT_DIRECTION_RTL: {
             textDirection = TextDirection::RTL;
             break;
         }
-        case CJMP_TEXT_DIRECTION_LTR: {
+        case TEXT_DIRECTION_LTR: {
             textDirection = TextDirection::LTR;
             break;
         }
@@ -125,32 +125,32 @@ void CJMP_Drawing_SetTypographyTextDirection(CJMP_Drawing_TypographyStyle* style
 #endif
 }
 
-void CJMP_Drawing_SetTypographyTextAlign(CJMP_Drawing_TypographyStyle* style, int align)
+void OH_Drawing_SetTypographyTextAlign(OH_Drawing_TypographyStyle* style, int align)
 {
     // __android_log_print(ANDROID_LOG_ERROR, "[CJMP]", "%s", "OH_Drawing_SetTypographyTextAlign");
     TextAlign textAlign;
     switch (align) {
-        case CJMP_TEXT_ALIGN_LEFT: {
+        case TEXT_ALIGN_LEFT: {
             textAlign = TextAlign::LEFT;
             break;
         }
-        case CJMP_TEXT_ALIGN_RIGHT: {
+        case TEXT_ALIGN_RIGHT: {
             textAlign = TextAlign::RIGHT;
             break;
         }
-        case CJMP_TEXT_ALIGN_CENTER: {
+        case TEXT_ALIGN_CENTER: {
             textAlign = TextAlign::CENTER;
             break;
         }
-        case CJMP_TEXT_ALIGN_JUSTIFY: {
+        case TEXT_ALIGN_JUSTIFY: {
             textAlign = TextAlign::JUSTIFY;
             break;
         }
-        case CJMP_TEXT_ALIGN_START: {
+        case TEXT_ALIGN_START: {
             textAlign = TextAlign::START;
             break;
         }
-        case CJMP_TEXT_ALIGN_END: {
+        case TEXT_ALIGN_END: {
             textAlign = TextAlign::END;
             break;
         }
@@ -165,7 +165,7 @@ void CJMP_Drawing_SetTypographyTextAlign(CJMP_Drawing_TypographyStyle* style, in
 #endif
 }
 
-void CJMP_Drawing_SetTypographyTextMaxLines(CJMP_Drawing_TypographyStyle* style, int lineNumber)
+void OH_Drawing_SetTypographyTextMaxLines(OH_Drawing_TypographyStyle* style, int lineNumber)
 {
     // __android_log_print(ANDROID_LOG_ERROR, "[CJMP]", "%s", "OH_Drawing_SetTypographyTextMaxLines");
     if (!style) {
@@ -175,17 +175,17 @@ void CJMP_Drawing_SetTypographyTextMaxLines(CJMP_Drawing_TypographyStyle* style,
     ConvertToOriginalText<TypographyStyle>(style)->maxLines = static_cast<size_t>(lineNumber);
 }
 
-CJMP_Drawing_TextStyle* CJMP_Drawing_CreateTextStyle(void)
+OH_Drawing_TextStyle* OH_Drawing_CreateTextStyle(void)
 {
-    return (CJMP_Drawing_TextStyle*)new TextStyle;
+    return (OH_Drawing_TextStyle*)new TextStyle;
 }
 
-void CJMP_Drawing_DestroyTextStyle(CJMP_Drawing_TextStyle* style)
+void OH_Drawing_DestroyTextStyle(OH_Drawing_TextStyle* style)
 {
     delete ConvertToOriginalText<TextStyle>(style);
 }
 
-void CJMP_Drawing_SetTextStyleColor(CJMP_Drawing_TextStyle* style, uint32_t color)
+void OH_Drawing_SetTextStyleColor(OH_Drawing_TextStyle* style, uint32_t color)
 {
 #ifndef USE_GRAPHIC_TEXT_GINE
     ConvertToOriginalText<TextStyle>(style)->color_.SetColorQuad(color);
@@ -194,7 +194,7 @@ void CJMP_Drawing_SetTextStyleColor(CJMP_Drawing_TextStyle* style, uint32_t colo
 #endif
 }
 
-void CJMP_Drawing_SetTextStyleFontSize(CJMP_Drawing_TextStyle* style, double fontSize)
+void OH_Drawing_SetTextStyleFontSize(OH_Drawing_TextStyle* style, double fontSize)
 {
 #ifndef USE_GRAPHIC_TEXT_GINE
     ConvertToOriginalText<TextStyle>(style)->fontSize_ = fontSize;
@@ -203,43 +203,43 @@ void CJMP_Drawing_SetTextStyleFontSize(CJMP_Drawing_TextStyle* style, double fon
 #endif
 }
 
-void CJMP_Drawing_SetTextStyleFontWeight(CJMP_Drawing_TextStyle* style, int fontWeight)
+void OH_Drawing_SetTextStyleFontWeight(OH_Drawing_TextStyle* style, int fontWeight)
 {
     FontWeight rosenFontWeight;
     switch (fontWeight) {
-        case CJMP_FONT_WEIGHT_100: {
+        case FONT_WEIGHT_100: {
             rosenFontWeight = FontWeight::W100;
             break;
         }
-        case CJMP_FONT_WEIGHT_200: {
+        case FONT_WEIGHT_200: {
             rosenFontWeight = FontWeight::W200;
             break;
         }
-        case CJMP_FONT_WEIGHT_300: {
+        case FONT_WEIGHT_300: {
             rosenFontWeight = FontWeight::W300;
             break;
         }
-        case CJMP_FONT_WEIGHT_400: {
+        case FONT_WEIGHT_400: {
             rosenFontWeight = FontWeight::W400;
             break;
         }
-        case CJMP_FONT_WEIGHT_500: {
+        case FONT_WEIGHT_500: {
             rosenFontWeight = FontWeight::W500;
             break;
         }
-        case CJMP_FONT_WEIGHT_600: {
+        case FONT_WEIGHT_600: {
             rosenFontWeight = FontWeight::W600;
             break;
         }
-        case CJMP_FONT_WEIGHT_700: {
+        case FONT_WEIGHT_700: {
             rosenFontWeight = FontWeight::W700;
             break;
         }
-        case CJMP_FONT_WEIGHT_800: {
+        case FONT_WEIGHT_800: {
             rosenFontWeight = FontWeight::W800;
             break;
         }
-        case CJMP_FONT_WEIGHT_900: {
+        case FONT_WEIGHT_900: {
             rosenFontWeight = FontWeight::W900;
             break;
         }
@@ -254,15 +254,15 @@ void CJMP_Drawing_SetTextStyleFontWeight(CJMP_Drawing_TextStyle* style, int font
 #endif
 }
 
-void CJMP_Drawing_SetTextStyleBaseLine(CJMP_Drawing_TextStyle* style, int baseline)
+void OH_Drawing_SetTextStyleBaseLine(OH_Drawing_TextStyle* style, int baseline)
 {
     TextBaseline rosenBaseLine;
     switch (baseline) {
-        case CJMP_TEXT_BASELINE_ALPHABETIC: {
+        case TEXT_BASELINE_ALPHABETIC: {
             rosenBaseLine = TextBaseline::ALPHABETIC;
             break;
         }
-        case CJMP_TEXT_BASELINE_IDEOGRAPHIC: {
+        case TEXT_BASELINE_IDEOGRAPHIC: {
             rosenBaseLine = TextBaseline::IDEOGRAPHIC;
             break;
         }
@@ -277,23 +277,23 @@ void CJMP_Drawing_SetTextStyleBaseLine(CJMP_Drawing_TextStyle* style, int baseli
 #endif
 }
 
-void CJMP_Drawing_SetTextStyleDecoration(CJMP_Drawing_TextStyle* style, int decoration)
+void OH_Drawing_SetTextStyleDecoration(OH_Drawing_TextStyle* style, int decoration)
 {
     TextDecoration rosenDecoration;
     switch (decoration) {
-        case CJMP_TEXT_DECORATION_NONE: {
+        case TEXT_DECORATION_NONE: {
             rosenDecoration = TextDecoration::NONE;
             break;
         }
-        case CJMP_TEXT_DECORATION_UNDERLINE: {
+        case TEXT_DECORATION_UNDERLINE: {
             rosenDecoration = TextDecoration::UNDERLINE;
             break;
         }
-        case CJMP_TEXT_DECORATION_OVERLINE: {
+        case TEXT_DECORATION_OVERLINE: {
             rosenDecoration = TextDecoration::OVERLINE;
             break;
         }
-        case CJMP_TEXT_DECORATION_LINE_THROUGH: {
+        case TEXT_DECORATION_LINE_THROUGH: {
 #ifndef USE_GRAPHIC_TEXT_GINE
             rosenDecoration = TextDecoration::LINETHROUGH;
 #else
@@ -301,7 +301,7 @@ void CJMP_Drawing_SetTextStyleDecoration(CJMP_Drawing_TextStyle* style, int deco
 #endif
             break;
         }
-        case CJMP_TEXT_DECORATION_UNDERLINE | CJMP_TEXT_DECORATION_LINE_THROUGH: {
+        case TEXT_DECORATION_UNDERLINE | TEXT_DECORATION_LINE_THROUGH: {
             rosenDecoration = static_cast<TextDecoration>(TextDecoration::UNDERLINE | TextDecoration::LINE_THROUGH);
             break;
         }
@@ -316,7 +316,7 @@ void CJMP_Drawing_SetTextStyleDecoration(CJMP_Drawing_TextStyle* style, int deco
 #endif
 }
 
-void CJMP_Drawing_SetTextStyleDecorationColor(CJMP_Drawing_TextStyle* style, uint32_t color)
+void OH_Drawing_SetTextStyleDecorationColor(OH_Drawing_TextStyle* style, uint32_t color)
 {
 #ifndef USE_GRAPHIC_TEXT_GINE
     ConvertToOriginalText<TextStyle>(style)->decorationColor_.SetColorQuad(color);
@@ -325,7 +325,7 @@ void CJMP_Drawing_SetTextStyleDecorationColor(CJMP_Drawing_TextStyle* style, uin
 #endif
 }
 
-void CJMP_Drawing_SetTextStyleFontHeight(CJMP_Drawing_TextStyle* style, double fontHeight)
+void OH_Drawing_SetTextStyleFontHeight(OH_Drawing_TextStyle* style, double fontHeight)
 {
 #ifndef USE_GRAPHIC_TEXT_GINE
     ConvertToOriginalText<TextStyle>(style)->height_ = fontHeight;
@@ -336,8 +336,8 @@ void CJMP_Drawing_SetTextStyleFontHeight(CJMP_Drawing_TextStyle* style, double f
 #endif
 }
 
-void CJMP_Drawing_SetTextStyleFontFamilies(
-    CJMP_Drawing_TextStyle* style, int fontFamiliesNumber, const char* fontFamilies[])
+void OH_Drawing_SetTextStyleFontFamilies(
+    OH_Drawing_TextStyle* style, int fontFamiliesNumber, const char* fontFamilies[])
 {
     std::vector<std::string> rosenFontFamilies;
     for (int i = 0; i < fontFamiliesNumber; i++) {
@@ -350,16 +350,16 @@ void CJMP_Drawing_SetTextStyleFontFamilies(
 #endif
 }
 
-void CJMP_Drawing_SetTextStyleFontStyle(CJMP_Drawing_TextStyle* style, int fontStyle)
+void OH_Drawing_SetTextStyleFontStyle(OH_Drawing_TextStyle* style, int fontStyle)
 {
 #ifndef USE_GRAPHIC_TEXT_GINE
     rosen::FontStyle rosenFontStyle;
     switch (fontStyle) {
-        case CJMP_FONT_STYLE_NORMAL: {
+        case FONT_STYLE_NORMAL: {
             rosenFontStyle = rosen::FontStyle::NORMAL;
             break;
         }
-        case CJMP_FONT_STYLE_ITALIC: {
+        case FONT_STYLE_ITALIC: {
             rosenFontStyle = rosen::FontStyle::ITALIC;
             break;
         }
@@ -371,12 +371,12 @@ void CJMP_Drawing_SetTextStyleFontStyle(CJMP_Drawing_TextStyle* style, int fontS
 #else
     FontStyle rosenFontStyle;
     switch (fontStyle) {
-        case CJMP_FONT_STYLE_NORMAL: {
+        case FONT_STYLE_NORMAL: {
             rosenFontStyle = FontStyle::NORMAL;
             break;
         }
-        case CJMP_FONT_STYLE_ITALIC:
-        case CJMP_FONT_STYLE_OBLIQUE: {
+        case FONT_STYLE_ITALIC:
+        case FONT_STYLE_OBLIQUE: {
             rosenFontStyle = FontStyle::ITALIC;
             break;
         }
@@ -388,7 +388,7 @@ void CJMP_Drawing_SetTextStyleFontStyle(CJMP_Drawing_TextStyle* style, int fontS
 #endif
 }
 
-void CJMP_Drawing_SetTextStyleLocale(CJMP_Drawing_TextStyle* style, const char* locale)
+void OH_Drawing_SetTextStyleLocale(OH_Drawing_TextStyle* style, const char* locale)
 {
 #ifndef USE_GRAPHIC_TEXT_GINE
     ConvertToOriginalText<TextStyle>(style)->locale_ = locale;
@@ -397,8 +397,8 @@ void CJMP_Drawing_SetTextStyleLocale(CJMP_Drawing_TextStyle* style, const char* 
 #endif
 }
 
-CJMP_Drawing_TypographyCreate* CJMP_Drawing_CreateTypographyHandler(
-    CJMP_Drawing_TypographyStyle* style, CJMP_Drawing_FontCollection* fontCollection)
+OH_Drawing_TypographyCreate* OH_Drawing_CreateTypographyHandler(
+    OH_Drawing_TypographyStyle* style, OH_Drawing_FontCollection* fontCollection)
 {
     if (!style || !fontCollection) {
         return nullptr;
@@ -425,16 +425,16 @@ CJMP_Drawing_TypographyCreate* CJMP_Drawing_CreateTypographyHandler(
 #endif
     }
 
-    return ConvertToNDKText<CJMP_Drawing_TypographyCreate>(handler.release());
+    return ConvertToNDKText<OH_Drawing_TypographyCreate>(handler.release());
 }
 
-void CJMP_Drawing_DestroyTypographyHandler(CJMP_Drawing_TypographyCreate* handler)
+void OH_Drawing_DestroyTypographyHandler(OH_Drawing_TypographyCreate* handler)
 {
     // __android_log_print(ANDROID_LOG_ERROR, "[CJMP]", "%s", "OH_Drawing_DestroyTypographyHandler");
     delete ConvertToOriginalText<TypographyCreate>(handler);
 }
 
-void CJMP_Drawing_TypographyHandlerPushTextStyle(CJMP_Drawing_TypographyCreate* handler, CJMP_Drawing_TextStyle* style)
+void OH_Drawing_TypographyHandlerPushTextStyle(OH_Drawing_TypographyCreate* handler, OH_Drawing_TextStyle* style)
 {
     if (!handler || !style) {
         return;
@@ -473,7 +473,7 @@ static bool IsUtf8(const char* text)
     return true;
 }
 
-void CJMP_Drawing_TypographyHandlerAddText(CJMP_Drawing_TypographyCreate* handler, const char* text)
+void OH_Drawing_TypographyHandlerAddText(OH_Drawing_TypographyCreate* handler, const char* text)
 {
     if (!text) {
         LOGE("null text");
@@ -492,7 +492,7 @@ void CJMP_Drawing_TypographyHandlerAddText(CJMP_Drawing_TypographyCreate* handle
 #endif
 }
 
-void CJMP_Drawing_TypographyHandlerPopTextStyle(CJMP_Drawing_TypographyCreate* handler)
+void OH_Drawing_TypographyHandlerPopTextStyle(OH_Drawing_TypographyCreate* handler)
 {
 #ifndef USE_GRAPHIC_TEXT_GINE
     ConvertToOriginalText<TypographyCreate>(handler)->Pop();
@@ -501,7 +501,7 @@ void CJMP_Drawing_TypographyHandlerPopTextStyle(CJMP_Drawing_TypographyCreate* h
 #endif
 }
 
-CJMP_Drawing_Typography* CJMP_Drawing_CreateTypography(CJMP_Drawing_TypographyCreate* handler)
+OH_Drawing_Typography* OH_Drawing_CreateTypography(OH_Drawing_TypographyCreate* handler)
 {
     TypographyCreate* rosenHandler = ConvertToOriginalText<TypographyCreate>(handler);
 #ifndef USE_GRAPHIC_TEXT_GINE
@@ -509,28 +509,28 @@ CJMP_Drawing_Typography* CJMP_Drawing_CreateTypography(CJMP_Drawing_TypographyCr
 #else
     std::unique_ptr<Typography> typography = rosenHandler->CreateTypography();
 #endif
-    return ConvertToNDKText<CJMP_Drawing_Typography>(typography.release());
+    return ConvertToNDKText<OH_Drawing_Typography>(typography.release());
 }
 
-void CJMP_Drawing_DestroyTypography(CJMP_Drawing_Typography* typography)
+void OH_Drawing_DestroyTypography(OH_Drawing_Typography* typography)
 {
     delete ConvertToOriginalText<Typography>(typography);
 }
 
-void CJMP_Drawing_TypographyLayout(CJMP_Drawing_Typography* typography, double maxWidth)
+void OH_Drawing_TypographyLayout(OH_Drawing_Typography* typography, double maxWidth)
 {
     ConvertToOriginalText<Typography>(typography)->Layout(maxWidth);
 }
 
-void CJMP_Drawing_TypographyPaint(
-    CJMP_Drawing_Typography* typography, CJMP_Drawing_Canvas* canvas, double potisionX, double potisionY)
+void OH_Drawing_TypographyPaint(
+    OH_Drawing_Typography* typography, OH_Drawing_Canvas* canvas, double potisionX, double potisionY)
 {
     ConvertToOriginalText<Typography>(typography)
         ->Paint(reinterpret_cast<OHOS::Rosen::Drawing::Canvas*>(canvas), potisionX, potisionY);
 }
 
-void CJMP_Drawing_TypographyPaintOnPath(
-    CJMP_Drawing_Typography* typography, CJMP_Drawing_Canvas* canvas, CJMP_Drawing_Path* path, double hOffset, double vOffset)
+void OH_Drawing_TypographyPaintOnPath(
+    OH_Drawing_Typography* typography, OH_Drawing_Canvas* canvas, OH_Drawing_Path* path, double hOffset, double vOffset)
 {
     auto drawingCanvas = reinterpret_cast<OHOS::Rosen::Drawing::Canvas*>(canvas);
     if (!path) {
@@ -543,17 +543,17 @@ void CJMP_Drawing_TypographyPaintOnPath(
     ConvertToOriginalText<Typography>(typography)->Paint(drawingCanvas, drawingpath, hOffset, vOffset);
 }
 
-double CJMP_Drawing_TypographyGetMaxWidth(CJMP_Drawing_Typography* typography)
+double OH_Drawing_TypographyGetMaxWidth(OH_Drawing_Typography* typography)
 {
     return ConvertToOriginalText<Typography>(typography)->GetMaxWidth();
 }
 
-double CJMP_Drawing_TypographyGetHeight(CJMP_Drawing_Typography* typography)
+double OH_Drawing_TypographyGetHeight(OH_Drawing_Typography* typography)
 {
     return ConvertToOriginalText<Typography>(typography)->GetHeight();
 }
 
-double CJMP_Drawing_TypographyGetLongestLine(CJMP_Drawing_Typography* typography)
+double OH_Drawing_TypographyGetLongestLine(OH_Drawing_Typography* typography)
 {
 #ifndef USE_GRAPHIC_TEXT_GINE
     return ConvertToOriginalText<Typography>(typography)->GetLongestLine();
@@ -561,34 +561,34 @@ double CJMP_Drawing_TypographyGetLongestLine(CJMP_Drawing_Typography* typography
     return ConvertToOriginalText<Typography>(typography)->GetActualWidth();
 #endif
 }
-double CJMP_Drawing_TypographyGetLongestLineWithIndent(CJMP_Drawing_Typography* typography)
+double OH_Drawing_TypographyGetLongestLineWithIndent(OH_Drawing_Typography* typography)
 {
     if (typography == nullptr) {
         return 0.0;
     }
     return ConvertToOriginalText<Typography>(typography)->GetLongestLineWithIndent();
 }
-double CJMP_Drawing_TypographyGetMinIntrinsicWidth(CJMP_Drawing_Typography* typography)
+double OH_Drawing_TypographyGetMinIntrinsicWidth(OH_Drawing_Typography* typography)
 {
     return ConvertToOriginalText<Typography>(typography)->GetMinIntrinsicWidth();
 }
 
-double CJMP_Drawing_TypographyGetMaxIntrinsicWidth(CJMP_Drawing_Typography* typography)
+double OH_Drawing_TypographyGetMaxIntrinsicWidth(OH_Drawing_Typography* typography)
 {
     return ConvertToOriginalText<Typography>(typography)->GetMaxIntrinsicWidth();
 }
 
-double CJMP_Drawing_TypographyGetAlphabeticBaseline(CJMP_Drawing_Typography* typography)
+double OH_Drawing_TypographyGetAlphabeticBaseline(OH_Drawing_Typography* typography)
 {
     return ConvertToOriginalText<Typography>(typography)->GetAlphabeticBaseline();
 }
 
-double CJMP_Drawing_TypographyGetIdeographicBaseline(CJMP_Drawing_Typography* typography)
+double OH_Drawing_TypographyGetIdeographicBaseline(OH_Drawing_Typography* typography)
 {
     return ConvertToOriginalText<Typography>(typography)->GetIdeographicBaseline();
 }
 
-void CJMP_Drawing_TypographyHandlerAddPlaceholder(CJMP_Drawing_TypographyCreate* handler, CJMP_Drawing_PlaceholderSpan* span)
+void OH_Drawing_TypographyHandlerAddPlaceholder(OH_Drawing_TypographyCreate* handler, OH_Drawing_PlaceholderSpan* span)
 {
 #ifndef USE_GRAPHIC_TEXT_GINE
     auto originalAlignment = ConvertToOriginalText<PlaceholderAlignment>(&span->alignment);
@@ -602,13 +602,13 @@ void CJMP_Drawing_TypographyHandlerAddPlaceholder(CJMP_Drawing_TypographyCreate*
 #endif
 }
 
-bool CJMP_Drawing_TypographyDidExceedMaxLines(CJMP_Drawing_Typography* typography)
+bool OH_Drawing_TypographyDidExceedMaxLines(OH_Drawing_Typography* typography)
 {
     return ConvertToOriginalText<Typography>(typography)->DidExceedMaxLines();
 }
 
-CJMP_Drawing_TextBox* CJMP_Drawing_TypographyGetRectsForRange(CJMP_Drawing_Typography* typography, size_t start, size_t end,
-    CJMP_Drawing_RectHeightStyle heightStyle, CJMP_Drawing_RectWidthStyle widthStyle)
+OH_Drawing_TextBox* OH_Drawing_TypographyGetRectsForRange(OH_Drawing_Typography* typography, size_t start, size_t end,
+    OH_Drawing_RectHeightStyle heightStyle, OH_Drawing_RectWidthStyle widthStyle)
 {
 #ifndef USE_GRAPHIC_TEXT_GINE
     std::vector<TypographyProperties::TextBox>* originalVector = new std::vector<TypographyProperties::TextBox>;
@@ -623,10 +623,10 @@ CJMP_Drawing_TextBox* CJMP_Drawing_TypographyGetRectsForRange(CJMP_Drawing_Typog
     *originalVector = ConvertToOriginalText<Typography>(typography)
                           ->GetTextRectsByBoundary(start, end, *originalRectHeightStyle, *originalRectWidthStyle);
 #endif
-    return (CJMP_Drawing_TextBox*)originalVector;
+    return (OH_Drawing_TextBox*)originalVector;
 }
 
-CJMP_Drawing_TextBox* CJMP_Drawing_TypographyGetRectsForPlaceholders(CJMP_Drawing_Typography* typography)
+OH_Drawing_TextBox* OH_Drawing_TypographyGetRectsForPlaceholders(OH_Drawing_Typography* typography)
 {
 #ifndef USE_GRAPHIC_TEXT_GINE
     std::vector<TypographyProperties::TextBox>* originalVector = new std::vector<TypographyProperties::TextBox>;
@@ -635,10 +635,10 @@ CJMP_Drawing_TextBox* CJMP_Drawing_TypographyGetRectsForPlaceholders(CJMP_Drawin
     std::vector<TextRect>* originalVector = new std::vector<TextRect>;
     *originalVector = ConvertToOriginalText<Typography>(typography)->GetTextRectsOfPlaceholders();
 #endif
-    return (CJMP_Drawing_TextBox*)originalVector;
+    return (OH_Drawing_TextBox*)originalVector;
 }
 
-float CJMP_Drawing_GetLeftFromTextBox(CJMP_Drawing_TextBox* textbox, int index)
+float OH_Drawing_GetLeftFromTextBox(OH_Drawing_TextBox* textbox, int index)
 {
 #ifndef USE_GRAPHIC_TEXT_GINE
     std::vector<TypographyProperties::TextBox>* textboxVector =
@@ -658,7 +658,7 @@ float CJMP_Drawing_GetLeftFromTextBox(CJMP_Drawing_TextBox* textbox, int index)
 #endif
 }
 
-float CJMP_Drawing_GetRightFromTextBox(CJMP_Drawing_TextBox* textbox, int index)
+float OH_Drawing_GetRightFromTextBox(OH_Drawing_TextBox* textbox, int index)
 {
 #ifndef USE_GRAPHIC_TEXT_GINE
     std::vector<TypographyProperties::TextBox>* textboxVector =
@@ -678,7 +678,7 @@ float CJMP_Drawing_GetRightFromTextBox(CJMP_Drawing_TextBox* textbox, int index)
 #endif
 }
 
-float CJMP_Drawing_GetTopFromTextBox(CJMP_Drawing_TextBox* textbox, int index)
+float OH_Drawing_GetTopFromTextBox(OH_Drawing_TextBox* textbox, int index)
 {
 #ifndef USE_GRAPHIC_TEXT_GINE
     std::vector<TypographyProperties::TextBox>* textboxVector =
@@ -698,7 +698,7 @@ float CJMP_Drawing_GetTopFromTextBox(CJMP_Drawing_TextBox* textbox, int index)
 #endif
 }
 
-float CJMP_Drawing_GetBottomFromTextBox(CJMP_Drawing_TextBox* textbox, int index)
+float OH_Drawing_GetBottomFromTextBox(OH_Drawing_TextBox* textbox, int index)
 {
 #ifndef USE_GRAPHIC_TEXT_GINE
     std::vector<TypographyProperties::TextBox>* textboxVector =
@@ -718,7 +718,7 @@ float CJMP_Drawing_GetBottomFromTextBox(CJMP_Drawing_TextBox* textbox, int index
 #endif
 }
 
-int CJMP_Drawing_GetTextDirectionFromTextBox(CJMP_Drawing_TextBox* textbox, int index)
+int OH_Drawing_GetTextDirectionFromTextBox(OH_Drawing_TextBox* textbox, int index)
 {
 #ifndef USE_GRAPHIC_TEXT_GINE
     std::vector<TypographyProperties::TextBox>* textboxVector =
@@ -760,7 +760,7 @@ int CJMP_Drawing_GetTextDirectionFromTextBox(CJMP_Drawing_TextBox* textbox, int 
 #endif
 }
 
-size_t CJMP_Drawing_GetSizeOfTextBox(CJMP_Drawing_TextBox* textbox)
+size_t OH_Drawing_GetSizeOfTextBox(OH_Drawing_TextBox* textbox)
 {
 #ifndef USE_GRAPHIC_TEXT_GINE
     std::vector<TypographyProperties::TextBox>* textboxVector =
@@ -772,8 +772,8 @@ size_t CJMP_Drawing_GetSizeOfTextBox(CJMP_Drawing_TextBox* textbox)
 #endif
 }
 
-CJMP_Drawing_PositionAndAffinity* CJMP_Drawing_TypographyGetGlyphPositionAtCoordinate(
-    CJMP_Drawing_Typography* typography, double dx, double dy)
+OH_Drawing_PositionAndAffinity* OH_Drawing_TypographyGetGlyphPositionAtCoordinate(
+    OH_Drawing_Typography* typography, double dx, double dy)
 {
 #ifndef USE_GRAPHIC_TEXT_GINE
     TypographyProperties::PositionAndAffinity* originalPositionAndAffinity =
@@ -782,11 +782,11 @@ CJMP_Drawing_PositionAndAffinity* CJMP_Drawing_TypographyGetGlyphPositionAtCoord
 #else
     IndexAndAffinity* originalPositionAndAffinity = new IndexAndAffinity(0, Affinity::PREV);
 #endif
-    return (CJMP_Drawing_PositionAndAffinity*)originalPositionAndAffinity;
+    return (OH_Drawing_PositionAndAffinity*)originalPositionAndAffinity;
 }
 
-CJMP_Drawing_PositionAndAffinity* CJMP_Drawing_TypographyGetGlyphPositionAtCoordinateWithCluster(
-    CJMP_Drawing_Typography* typography, double dx, double dy)
+OH_Drawing_PositionAndAffinity* OH_Drawing_TypographyGetGlyphPositionAtCoordinateWithCluster(
+    OH_Drawing_Typography* typography, double dx, double dy)
 {
 #ifndef USE_GRAPHIC_TEXT_GINE
     TypographyProperties::PositionAndAffinity* originalPositionAndAffinity =
@@ -797,10 +797,10 @@ CJMP_Drawing_PositionAndAffinity* CJMP_Drawing_TypographyGetGlyphPositionAtCoord
     IndexAndAffinity* originalPositionAndAffinity = new IndexAndAffinity(0, Affinity::PREV);
     *originalPositionAndAffinity = ConvertToOriginalText<Typography>(typography)->GetGlyphIndexByCoordinate(dx, dy);
 #endif
-    return (CJMP_Drawing_PositionAndAffinity*)originalPositionAndAffinity;
+    return (OH_Drawing_PositionAndAffinity*)originalPositionAndAffinity;
 }
 
-size_t CJMP_Drawing_GetPositionFromPositionAndAffinity(CJMP_Drawing_PositionAndAffinity* positionandaffinity)
+size_t OH_Drawing_GetPositionFromPositionAndAffinity(OH_Drawing_PositionAndAffinity* positionandaffinity)
 {
 #ifndef USE_GRAPHIC_TEXT_GINE
     TypographyProperties::PositionAndAffinity* textPositionAndAffinity =
@@ -812,7 +812,7 @@ size_t CJMP_Drawing_GetPositionFromPositionAndAffinity(CJMP_Drawing_PositionAndA
 #endif
 }
 
-int CJMP_Drawing_GetAffinityFromPositionAndAffinity(CJMP_Drawing_PositionAndAffinity* positionandaffinity)
+int OH_Drawing_GetAffinityFromPositionAndAffinity(OH_Drawing_PositionAndAffinity* positionandaffinity)
 {
 #ifndef USE_GRAPHIC_TEXT_GINE
     TypographyProperties::PositionAndAffinity* textPositionAndAffinity =
@@ -844,7 +844,7 @@ int CJMP_Drawing_GetAffinityFromPositionAndAffinity(CJMP_Drawing_PositionAndAffi
 #endif
 }
 
-CJMP_Drawing_Range* CJMP_Drawing_TypographyGetWordBoundary(CJMP_Drawing_Typography* typography, size_t offset)
+OH_Drawing_Range* OH_Drawing_TypographyGetWordBoundary(OH_Drawing_Typography* typography, size_t offset)
 {
 #ifndef USE_GRAPHIC_TEXT_GINE
     TypographyProperties::Range<size_t>* originalRange = new TypographyProperties::Range<size_t>;
@@ -853,10 +853,10 @@ CJMP_Drawing_Range* CJMP_Drawing_TypographyGetWordBoundary(CJMP_Drawing_Typograp
     Boundary* originalRange = new Boundary(0, 0);
     *originalRange = ConvertToOriginalText<Typography>(typography)->GetWordBoundaryByIndex(offset);
 #endif
-    return (CJMP_Drawing_Range*)originalRange;
+    return (OH_Drawing_Range*)originalRange;
 }
 
-size_t CJMP_Drawing_GetStartFromRange(CJMP_Drawing_Range* range)
+size_t OH_Drawing_GetStartFromRange(OH_Drawing_Range* range)
 {
 #ifndef USE_GRAPHIC_TEXT_GINE
     TypographyProperties::Range<size_t>* textRange = ConvertToOriginalText<TypographyProperties::Range<size_t>>(range);
@@ -867,7 +867,7 @@ size_t CJMP_Drawing_GetStartFromRange(CJMP_Drawing_Range* range)
 #endif
 }
 
-size_t CJMP_Drawing_GetEndFromRange(CJMP_Drawing_Range* range)
+size_t OH_Drawing_GetEndFromRange(OH_Drawing_Range* range)
 {
 #ifndef USE_GRAPHIC_TEXT_GINE
     TypographyProperties::Range<size_t>* textRange = ConvertToOriginalText<TypographyProperties::Range<size_t>>(range);
@@ -878,32 +878,32 @@ size_t CJMP_Drawing_GetEndFromRange(CJMP_Drawing_Range* range)
 #endif
 }
 
-size_t CJMP_Drawing_TypographyGetLineCount(CJMP_Drawing_Typography* typography)
+size_t OH_Drawing_TypographyGetLineCount(OH_Drawing_Typography* typography)
 {
     return ConvertToOriginalText<Typography>(typography)->GetLineCount();
 }
 
-void CJMP_Drawing_SetTextStyleDecorationStyle(CJMP_Drawing_TextStyle* style, int decorationStyle)
+void OH_Drawing_SetTextStyleDecorationStyle(OH_Drawing_TextStyle* style, int decorationStyle)
 {
     TextDecorationStyle rosenDecorationStyle;
     switch (decorationStyle) {
-        case CJMP_TEXT_DECORATION_STYLE_SOLID: {
+        case TEXT_DECORATION_STYLE_SOLID: {
             rosenDecorationStyle = TextDecorationStyle::SOLID;
             break;
         }
-        case CJMP_TEXT_DECORATION_STYLE_DOUBLE: {
+        case TEXT_DECORATION_STYLE_DOUBLE: {
             rosenDecorationStyle = TextDecorationStyle::DOUBLE;
             break;
         }
-        case CJMP_TEXT_DECORATION_STYLE_DOTTED: {
+        case TEXT_DECORATION_STYLE_DOTTED: {
             rosenDecorationStyle = TextDecorationStyle::DOTTED;
             break;
         }
-        case CJMP_TEXT_DECORATION_STYLE_DASHED: {
+        case TEXT_DECORATION_STYLE_DASHED: {
             rosenDecorationStyle = TextDecorationStyle::DASHED;
             break;
         }
-        case CJMP_TEXT_DECORATION_STYLE_WAVY: {
+        case TEXT_DECORATION_STYLE_WAVY: {
             rosenDecorationStyle = TextDecorationStyle::WAVY;
             break;
         }
@@ -918,7 +918,7 @@ void CJMP_Drawing_SetTextStyleDecorationStyle(CJMP_Drawing_TextStyle* style, int
 #endif
 }
 
-void CJMP_Drawing_SetTextStyleDecorationThicknessScale(CJMP_Drawing_TextStyle* style, double decorationThicknessScale)
+void OH_Drawing_SetTextStyleDecorationThicknessScale(OH_Drawing_TextStyle* style, double decorationThicknessScale)
 {
 #ifndef USE_GRAPHIC_TEXT_GINE
     ConvertToOriginalText<TextStyle>(style)->decorationThicknessMultiplier_ = decorationThicknessScale;
@@ -927,7 +927,7 @@ void CJMP_Drawing_SetTextStyleDecorationThicknessScale(CJMP_Drawing_TextStyle* s
 #endif
 }
 
-void CJMP_Drawing_SetTextStyleLetterSpacing(CJMP_Drawing_TextStyle* style, double letterSpacing)
+void OH_Drawing_SetTextStyleLetterSpacing(OH_Drawing_TextStyle* style, double letterSpacing)
 {
 #ifndef USE_GRAPHIC_TEXT_GINE
     ConvertToOriginalText<TextStyle>(style)->letterSpacing_ = letterSpacing;
@@ -936,7 +936,7 @@ void CJMP_Drawing_SetTextStyleLetterSpacing(CJMP_Drawing_TextStyle* style, doubl
 #endif
 }
 
-void CJMP_Drawing_SetTextStyleWordSpacing(CJMP_Drawing_TextStyle* style, double wordSpacing)
+void OH_Drawing_SetTextStyleWordSpacing(OH_Drawing_TextStyle* style, double wordSpacing)
 {
 #ifndef USE_GRAPHIC_TEXT_GINE
     ConvertToOriginalText<TextStyle>(style)->wordSpacing_ = wordSpacing;
@@ -945,7 +945,7 @@ void CJMP_Drawing_SetTextStyleWordSpacing(CJMP_Drawing_TextStyle* style, double 
 #endif
 }
 
-void CJMP_Drawing_SetTextStyleHalfLeading(CJMP_Drawing_TextStyle* style, bool halfLeading)
+void OH_Drawing_SetTextStyleHalfLeading(OH_Drawing_TextStyle* style, bool halfLeading)
 {
 #ifndef USE_GRAPHIC_TEXT_GINE
 #else
@@ -953,7 +953,7 @@ void CJMP_Drawing_SetTextStyleHalfLeading(CJMP_Drawing_TextStyle* style, bool ha
 #endif
 }
 
-void CJMP_Drawing_SetTextStyleEllipsis(CJMP_Drawing_TextStyle* style, const char* ellipsis)
+void OH_Drawing_SetTextStyleEllipsis(OH_Drawing_TextStyle* style, const char* ellipsis)
 {
     std::wstring_convert<std::codecvt_utf8_utf16<char16_t>, char16_t> converter;
     std::u16string u16Ellipsis = converter.from_bytes(ellipsis);
@@ -964,19 +964,19 @@ void CJMP_Drawing_SetTextStyleEllipsis(CJMP_Drawing_TextStyle* style, const char
 #endif
 }
 
-void CJMP_Drawing_SetTextStyleEllipsisModal(CJMP_Drawing_TextStyle* style, int ellipsisModal)
+void OH_Drawing_SetTextStyleEllipsisModal(OH_Drawing_TextStyle* style, int ellipsisModal)
 {
     EllipsisModal rosenEllipsisModal;
     switch (ellipsisModal) {
-        case CJMP_ELLIPSIS_MODAL_HEAD: {
+        case ELLIPSIS_MODAL_HEAD: {
             rosenEllipsisModal = EllipsisModal::HEAD;
             break;
         }
-        case CJMP_ELLIPSIS_MODAL_MIDDLE: {
+        case ELLIPSIS_MODAL_MIDDLE: {
             rosenEllipsisModal = EllipsisModal::MIDDLE;
             break;
         }
-        case CJMP_ELLIPSIS_MODAL_TAIL: {
+        case ELLIPSIS_MODAL_TAIL: {
             rosenEllipsisModal = EllipsisModal::TAIL;
             break;
         }
@@ -991,20 +991,20 @@ void CJMP_Drawing_SetTextStyleEllipsisModal(CJMP_Drawing_TextStyle* style, int e
 #endif
 }
 
-void CJMP_Drawing_SetTypographyTextBreakStrategy(CJMP_Drawing_TypographyStyle* style, int breakStrategy)
+void OH_Drawing_SetTypographyTextBreakStrategy(OH_Drawing_TypographyStyle* style, int breakStrategy)
 {
     BreakStrategy rosenBreakStrategy;
 #ifndef USE_GRAPHIC_TEXT_GINE
     switch (breakStrategy) {
-        case CJMP_BREAK_STRATEGY_GREEDY: {
+        case BREAK_STRATEGY_GREEDY: {
             rosenBreakStrategy = BreakStrategy::BreakStrategyGreedy;
             break;
         }
-        case CJMP_BREAK_STRATEGY_HIGH_QUALITY: {
+        case BREAK_STRATEGY_HIGH_QUALITY: {
             rosenBreakStrategy = BreakStrategy::BreakStrategyHighQuality;
             break;
         }
-        case CJMP_BREAK_STRATEGY_BALANCED: {
+        case BREAK_STRATEGY_BALANCED: {
             rosenBreakStrategy = BreakStrategy::BreakStrategyBalanced;
             break;
         }
@@ -1015,15 +1015,15 @@ void CJMP_Drawing_SetTypographyTextBreakStrategy(CJMP_Drawing_TypographyStyle* s
     ConvertToOriginalText<TypographyStyle>(style)->breakStrategy_ = rosenBreakStrategy;
 #else
     switch (breakStrategy) {
-        case CJMP_BREAK_STRATEGY_GREEDY: {
+        case BREAK_STRATEGY_GREEDY: {
             rosenBreakStrategy = BreakStrategy::GREEDY;
             break;
         }
-        case CJMP_BREAK_STRATEGY_HIGH_QUALITY: {
+        case BREAK_STRATEGY_HIGH_QUALITY: {
             rosenBreakStrategy = BreakStrategy::HIGH_QUALITY;
             break;
         }
-        case CJMP_BREAK_STRATEGY_BALANCED: {
+        case BREAK_STRATEGY_BALANCED: {
             rosenBreakStrategy = BreakStrategy::BALANCED;
             break;
         }
@@ -1035,21 +1035,21 @@ void CJMP_Drawing_SetTypographyTextBreakStrategy(CJMP_Drawing_TypographyStyle* s
 #endif
 }
 
-void CJMP_Drawing_SetTypographyTextWordBreakType(CJMP_Drawing_TypographyStyle* style, int wordBreakType)
+void OH_Drawing_SetTypographyTextWordBreakType(OH_Drawing_TypographyStyle* style, int wordBreakType)
 {
     // __android_log_print(ANDROID_LOG_ERROR, "[CJMP]", "%s", "OH_Drawing_SetTypographyTextWordBreakType");
     WordBreakType rosenWordBreakType;
 #ifndef USE_GRAPHIC_TEXT_GINE
     switch (wordBreakType) {
-        case CJMP_WORD_BREAK_TYPE_NORMAL: {
+        case WORD_BREAK_TYPE_NORMAL: {
             rosenWordBreakType = WordBreakType::WordBreakTypeNormal;
             break;
         }
-        case CJMP_WORD_BREAK_TYPE_BREAK_ALL: {
+        case WORD_BREAK_TYPE_BREAK_ALL: {
             rosenWordBreakType = WordBreakType::WordBreakTypeBreakAll;
             break;
         }
-        case CJMP_WORD_BREAK_TYPE_BREAK_WORD: {
+        case WORD_BREAK_TYPE_BREAK_WORD: {
             rosenWordBreakType = WordBreakType::WordBreakTypeBreakWord;
             break;
         }
@@ -1060,15 +1060,15 @@ void CJMP_Drawing_SetTypographyTextWordBreakType(CJMP_Drawing_TypographyStyle* s
     ConvertToOriginalText<TypographyStyle>(style)->wordBreakType_ = rosenWordBreakType;
 #else
     switch (wordBreakType) {
-        case CJMP_WORD_BREAK_TYPE_NORMAL: {
+        case WORD_BREAK_TYPE_NORMAL: {
             rosenWordBreakType = WordBreakType::NORMAL;
             break;
         }
-        case CJMP_WORD_BREAK_TYPE_BREAK_ALL: {
+        case WORD_BREAK_TYPE_BREAK_ALL: {
             rosenWordBreakType = WordBreakType::BREAK_ALL;
             break;
         }
-        case CJMP_WORD_BREAK_TYPE_BREAK_WORD: {
+        case WORD_BREAK_TYPE_BREAK_WORD: {
             rosenWordBreakType = WordBreakType::BREAK_WORD;
             break;
         }
@@ -1080,20 +1080,20 @@ void CJMP_Drawing_SetTypographyTextWordBreakType(CJMP_Drawing_TypographyStyle* s
 #endif
 }
 
-void CJMP_Drawing_SetTypographyTextEllipsisModal(CJMP_Drawing_TypographyStyle* style, int ellipsisModal)
+void OH_Drawing_SetTypographyTextEllipsisModal(OH_Drawing_TypographyStyle* style, int ellipsisModal)
 {
     // __android_log_print(ANDROID_LOG_ERROR, "[CJMP]", "%s", "OH_Drawing_SetTypographyTextEllipsisModal");
     EllipsisModal rosenEllipsisModal;
     switch (ellipsisModal) {
-        case CJMP_ELLIPSIS_MODAL_HEAD: {
+        case ELLIPSIS_MODAL_HEAD: {
             rosenEllipsisModal = EllipsisModal::HEAD;
             break;
         }
-        case CJMP_ELLIPSIS_MODAL_MIDDLE: {
+        case ELLIPSIS_MODAL_MIDDLE: {
             rosenEllipsisModal = EllipsisModal::MIDDLE;
             break;
         }
-        case CJMP_ELLIPSIS_MODAL_TAIL: {
+        case ELLIPSIS_MODAL_TAIL: {
             rosenEllipsisModal = EllipsisModal::TAIL;
             break;
         }
@@ -1108,20 +1108,20 @@ void CJMP_Drawing_SetTypographyTextEllipsisModal(CJMP_Drawing_TypographyStyle* s
 #endif
 }
 
-double CJMP_Drawing_TypographyGetLineHeight(CJMP_Drawing_Typography* typography, int lineNumber)
+double OH_Drawing_TypographyGetLineHeight(OH_Drawing_Typography* typography, int lineNumber)
 {
     Typography* typographyInner = ConvertToOriginalText<Typography>(typography);
     return typographyInner->GetLineHeight(lineNumber);
 }
 
-double CJMP_Drawing_TypographyGetLineWidth(CJMP_Drawing_Typography* typography, int lineNumber)
+double OH_Drawing_TypographyGetLineWidth(OH_Drawing_Typography* typography, int lineNumber)
 {
     Typography* typographyInner = ConvertToOriginalText<Typography>(typography);
     return typographyInner->GetLineWidth(lineNumber);
 }
 
-CJMP_Drawing_Range* CJMP_Drawing_TypographyGetLineTextRange(
-    CJMP_Drawing_Typography* typography, int lineNumber, bool includeSpaces)
+OH_Drawing_Range* OH_Drawing_TypographyGetLineTextRange(
+    OH_Drawing_Typography* typography, int lineNumber, bool includeSpaces)
 {
 #ifndef USE_GRAPHIC_TEXT_GINE
     TypographyProperties::Range<size_t>* originalRange = new TypographyProperties::Range<size_t>;
@@ -1130,10 +1130,10 @@ CJMP_Drawing_Range* CJMP_Drawing_TypographyGetLineTextRange(
     Boundary* originalRange = new Boundary(0, 0);
     *originalRange = ConvertToOriginalText<Typography>(typography)->GetActualTextRange(lineNumber, includeSpaces);
 #endif
-    return (CJMP_Drawing_Range*)originalRange;
+    return (OH_Drawing_Range*)originalRange;
 }
 
-static void ConvertFontMetrics(const Drawing::FontMetrics& fontMetrics, CJMP_Drawing_Font_Metrics& drawingFontMetrics)
+static void ConvertFontMetrics(const Drawing::FontMetrics& fontMetrics, OH_Drawing_Font_Metrics& drawingFontMetrics)
 {
     drawingFontMetrics.flags = fontMetrics.fFlags;
     drawingFontMetrics.top = fontMetrics.fTop;
@@ -1153,7 +1153,7 @@ static void ConvertFontMetrics(const Drawing::FontMetrics& fontMetrics, CJMP_Dra
     drawingFontMetrics.strikeoutPosition = fontMetrics.fStrikeoutPosition;
 }
 
-static void ConvertLineMetrics(const LineMetrics& lineMetrics, CJMP_Drawing_LineMetrics& drawingLineMetrics)
+static void ConvertLineMetrics(const LineMetrics& lineMetrics, OH_Drawing_LineMetrics& drawingLineMetrics)
 {
     drawingLineMetrics.ascender = lineMetrics.ascender;
     drawingLineMetrics.descender = lineMetrics.descender;
@@ -1169,8 +1169,8 @@ static void ConvertLineMetrics(const LineMetrics& lineMetrics, CJMP_Drawing_Line
     ConvertFontMetrics(lineMetrics.firstCharMetrics, drawingLineMetrics.firstCharMetrics);
 }
 
-bool CJMP_Drawing_TypographyGetLineInfo(CJMP_Drawing_Typography* typography, int lineNumber, bool oneLine,
-    bool includeWhitespace, CJMP_Drawing_LineMetrics* drawingLineMetrics)
+bool OH_Drawing_TypographyGetLineInfo(OH_Drawing_Typography* typography, int lineNumber, bool oneLine,
+    bool includeWhitespace, OH_Drawing_LineMetrics* drawingLineMetrics)
 {
     Typography* typographyInner = ConvertToOriginalText<Typography>(typography);
     if (typographyInner == nullptr || drawingLineMetrics == nullptr) {
@@ -1186,7 +1186,7 @@ bool CJMP_Drawing_TypographyGetLineInfo(CJMP_Drawing_Typography* typography, int
     return true;
 }
 
-void CJMP_Drawing_SetTextStyleForegroundBrush(CJMP_Drawing_TextStyle* style, CJMP_Drawing_Brush* foregroundBrush)
+void OH_Drawing_SetTextStyleForegroundBrush(OH_Drawing_TextStyle* style, OH_Drawing_Brush* foregroundBrush)
 {
     if (style == nullptr || foregroundBrush == nullptr) {
         return;
@@ -1194,7 +1194,7 @@ void CJMP_Drawing_SetTextStyleForegroundBrush(CJMP_Drawing_TextStyle* style, CJM
     ConvertToOriginalText<TextStyle>(style)->foregroundBrush = *reinterpret_cast<Drawing::Brush*>(foregroundBrush);
 }
 
-void CJMP_Drawing_TextStyleGetForegroundBrush(CJMP_Drawing_TextStyle* style, CJMP_Drawing_Brush* foregroundBrush)
+void OH_Drawing_TextStyleGetForegroundBrush(OH_Drawing_TextStyle* style, OH_Drawing_Brush* foregroundBrush)
 {
     if (style == nullptr || foregroundBrush == nullptr) {
         return;
@@ -1204,7 +1204,7 @@ void CJMP_Drawing_TextStyleGetForegroundBrush(CJMP_Drawing_TextStyle* style, CJM
     *brush = *ConvertToOriginalText<TextStyle>(style)->foregroundBrush;
 }
 
-void CJMP_Drawing_SetTextStyleForegroundPen(CJMP_Drawing_TextStyle* style, CJMP_Drawing_Pen* foregroundPen)
+void OH_Drawing_SetTextStyleForegroundPen(OH_Drawing_TextStyle* style, OH_Drawing_Pen* foregroundPen)
 {
     if (style == nullptr || foregroundPen == nullptr) {
         return;
@@ -1212,7 +1212,7 @@ void CJMP_Drawing_SetTextStyleForegroundPen(CJMP_Drawing_TextStyle* style, CJMP_
     ConvertToOriginalText<TextStyle>(style)->foregroundPen = *reinterpret_cast<Drawing::Pen*>(foregroundPen);
 }
 
-void CJMP_Drawing_TextStyleGetForegroundPen(CJMP_Drawing_TextStyle* style, CJMP_Drawing_Pen* foregroundPen)
+void OH_Drawing_TextStyleGetForegroundPen(OH_Drawing_TextStyle* style, OH_Drawing_Pen* foregroundPen)
 {
     if (style == nullptr || foregroundPen == nullptr) {
         return;
@@ -1222,7 +1222,7 @@ void CJMP_Drawing_TextStyleGetForegroundPen(CJMP_Drawing_TextStyle* style, CJMP_
     *pen = *ConvertToOriginalText<TextStyle>(style)->foregroundPen;
 }
 
-void CJMP_Drawing_SetTextStyleBackgroundBrush(CJMP_Drawing_TextStyle* style, CJMP_Drawing_Brush* backgroundBrush)
+void OH_Drawing_SetTextStyleBackgroundBrush(OH_Drawing_TextStyle* style, OH_Drawing_Brush* backgroundBrush)
 {
     if (style == nullptr || backgroundBrush == nullptr) {
         return;
@@ -1230,7 +1230,7 @@ void CJMP_Drawing_SetTextStyleBackgroundBrush(CJMP_Drawing_TextStyle* style, CJM
     ConvertToOriginalText<TextStyle>(style)->backgroundBrush = *reinterpret_cast<Drawing::Brush*>(backgroundBrush);
 }
 
-void CJMP_Drawing_TextStyleGetBackgroundBrush(CJMP_Drawing_TextStyle* style, CJMP_Drawing_Brush* backgroundBrush)
+void OH_Drawing_TextStyleGetBackgroundBrush(OH_Drawing_TextStyle* style, OH_Drawing_Brush* backgroundBrush)
 {
     if (style == nullptr || backgroundBrush == nullptr) {
         return;
@@ -1240,7 +1240,7 @@ void CJMP_Drawing_TextStyleGetBackgroundBrush(CJMP_Drawing_TextStyle* style, CJM
     *brush = *ConvertToOriginalText<TextStyle>(style)->backgroundBrush;
 }
 
-void CJMP_Drawing_SetTextStyleBackgroundPen(CJMP_Drawing_TextStyle* style, CJMP_Drawing_Pen* backgroundPen)
+void OH_Drawing_SetTextStyleBackgroundPen(OH_Drawing_TextStyle* style, OH_Drawing_Pen* backgroundPen)
 {
     if (style == nullptr || backgroundPen == nullptr) {
         return;
@@ -1248,7 +1248,7 @@ void CJMP_Drawing_SetTextStyleBackgroundPen(CJMP_Drawing_TextStyle* style, CJMP_
     ConvertToOriginalText<TextStyle>(style)->backgroundPen = *reinterpret_cast<Drawing::Pen*>(backgroundPen);
 }
 
-void CJMP_Drawing_TextStyleGetBackgroundPen(CJMP_Drawing_TextStyle* style, CJMP_Drawing_Pen* backgroundPen)
+void OH_Drawing_TextStyleGetBackgroundPen(OH_Drawing_TextStyle* style, OH_Drawing_Pen* backgroundPen)
 {
     if (style == nullptr || backgroundPen == nullptr) {
         return;
@@ -1258,16 +1258,16 @@ void CJMP_Drawing_TextStyleGetBackgroundPen(CJMP_Drawing_TextStyle* style, CJMP_
     *pen = *ConvertToOriginalText<TextStyle>(style)->backgroundPen;
 }
 
-CJMP_Drawing_FontDescriptor* CJMP_Drawing_CreateFontDescriptor(void)
+OH_Drawing_FontDescriptor* OH_Drawing_CreateFontDescriptor(void)
 {
     auto fontDescriptor = new TextEngine::FontParser::FontDescriptor;
     if (fontDescriptor == nullptr) {
         return nullptr;
     }
-    return (CJMP_Drawing_FontDescriptor*)fontDescriptor;
+    return (OH_Drawing_FontDescriptor*)fontDescriptor;
 }
 
-void CJMP_Drawing_DestroyFontDescriptor(CJMP_Drawing_FontDescriptor* descriptor)
+void OH_Drawing_DestroyFontDescriptor(OH_Drawing_FontDescriptor* descriptor)
 {
     if (descriptor) {
         delete ConvertToOriginalText<TextEngine::FontParser::FontDescriptor>(descriptor);
@@ -1275,16 +1275,16 @@ void CJMP_Drawing_DestroyFontDescriptor(CJMP_Drawing_FontDescriptor* descriptor)
     }
 }
 
-CJMP_Drawing_FontParser* CJMP_Drawing_CreateFontParser(void)
+OH_Drawing_FontParser* OH_Drawing_CreateFontParser(void)
 {
     auto fontParser = new TextEngine::FontParser;
     if (fontParser == nullptr) {
         return nullptr;
     }
-    return (CJMP_Drawing_FontParser*)fontParser;
+    return (OH_Drawing_FontParser*)fontParser;
 }
 
-void CJMP_Drawing_DestroyFontParser(CJMP_Drawing_FontParser* parser)
+void OH_Drawing_DestroyFontParser(OH_Drawing_FontParser* parser)
 {
     if (parser) {
         delete ConvertToOriginalText<TextEngine::FontParser>(parser);
@@ -1293,7 +1293,7 @@ void CJMP_Drawing_DestroyFontParser(CJMP_Drawing_FontParser* parser)
 }
 
 static void SetFontConfigInfoErrorCode(
-    const CJMP_Drawing_FontConfigInfoErrorCode srcCode, CJMP_Drawing_FontConfigInfoErrorCode* dstCode)
+    const OH_Drawing_FontConfigInfoErrorCode srcCode, OH_Drawing_FontConfigInfoErrorCode* dstCode)
 {
     if (!dstCode) {
         return;
@@ -1302,30 +1302,30 @@ static void SetFontConfigInfoErrorCode(
 }
 
 static bool CopyStrData(
-    char** destination, const std::string& source, CJMP_Drawing_FontConfigInfoErrorCode* code = nullptr)
+    char** destination, const std::string& source, OH_Drawing_FontConfigInfoErrorCode* code = nullptr)
 {
     if (destination == nullptr || source.empty()) {
-        SetFontConfigInfoErrorCode(CJMP_Drawing_FontConfigInfoErrorCode::CJMP_FONT_CONFIG_INFO_COPY_STRING_DATA, code);
+        SetFontConfigInfoErrorCode(OH_Drawing_FontConfigInfoErrorCode::ERROR_FONT_CONFIG_INFO_COPY_STRING_DATA, code);
         return false;
     }
     size_t destinationSize = source.size() + 1;
     *destination = new char[destinationSize];
     if (!(*destination)) {
-        SetFontConfigInfoErrorCode(CJMP_Drawing_FontConfigInfoErrorCode::CJMP_ERROR_FONT_CONFIG_INFO_ALLOC_MEMORY, code);
+        SetFontConfigInfoErrorCode(OH_Drawing_FontConfigInfoErrorCode::ERROR_FONT_CONFIG_INFO_ALLOC_MEMORY, code);
         return false;
     }
     auto retCopy = strcpy_s(*destination, destinationSize, source.c_str());
     if (retCopy != 0) {
         delete[] * destination;
         *destination = nullptr;
-        SetFontConfigInfoErrorCode(CJMP_Drawing_FontConfigInfoErrorCode::CJMP_FONT_CONFIG_INFO_COPY_STRING_DATA, code);
+        SetFontConfigInfoErrorCode(OH_Drawing_FontConfigInfoErrorCode::ERROR_FONT_CONFIG_INFO_COPY_STRING_DATA, code);
         return false;
     }
-    SetFontConfigInfoErrorCode(CJMP_Drawing_FontConfigInfoErrorCode::CJMP_SUCCESS_FONT_CONFIG_INFO, code);
+    SetFontConfigInfoErrorCode(OH_Drawing_FontConfigInfoErrorCode::SUCCESS_FONT_CONFIG_INFO, code);
     return true;
 }
 
-char** CJMP_Drawing_FontParserGetSystemFontList(CJMP_Drawing_FontParser* fontParser, size_t* num)
+char** OH_Drawing_FontParserGetSystemFontList(OH_Drawing_FontParser* fontParser, size_t* num)
 {
     if (fontParser == nullptr || num == nullptr) {
         return nullptr;
@@ -1355,7 +1355,7 @@ char** CJMP_Drawing_FontParserGetSystemFontList(CJMP_Drawing_FontParser* fontPar
     return fontList;
 }
 
-void CJMP_Drawing_DestroySystemFontList(char** fontList, size_t num)
+void OH_Drawing_DestroySystemFontList(char** fontList, size_t num)
 {
     if (fontList == nullptr) {
         return;
@@ -1371,7 +1371,7 @@ void CJMP_Drawing_DestroySystemFontList(char** fontList, size_t num)
     fontList = nullptr;
 }
 
-CJMP_Drawing_FontDescriptor* CJMP_Drawing_FontParserGetFontByName(CJMP_Drawing_FontParser* fontParser, const char* name)
+OH_Drawing_FontDescriptor* OH_Drawing_FontParserGetFontByName(OH_Drawing_FontParser* fontParser, const char* name)
 {
     if (fontParser == nullptr || name == nullptr) {
         return nullptr;
@@ -1382,14 +1382,14 @@ CJMP_Drawing_FontDescriptor* CJMP_Drawing_FontParserGetFontByName(CJMP_Drawing_F
     for (size_t i = 0; i < systemFontList.size(); ++i) {
         if (strcmp(name, systemFontList[i].fullName.c_str()) == 0) {
             *descriptor = systemFontList[i];
-            return (CJMP_Drawing_FontDescriptor*)descriptor;
+            return (OH_Drawing_FontDescriptor*)descriptor;
         }
     }
     delete descriptor;
     return nullptr;
 }
 
-CJMP_Drawing_LineMetrics* CJMP_Drawing_TypographyGetLineMetrics(CJMP_Drawing_Typography* typography)
+OH_Drawing_LineMetrics* OH_Drawing_TypographyGetLineMetrics(OH_Drawing_Typography* typography)
 {
     if (typography == nullptr) {
         return nullptr;
@@ -1398,7 +1398,7 @@ CJMP_Drawing_LineMetrics* CJMP_Drawing_TypographyGetLineMetrics(CJMP_Drawing_Typ
     if (lineMetrics.size() == 0) {
         return nullptr;
     }
-    CJMP_Drawing_LineMetrics* lineMetricsArr = new CJMP_Drawing_LineMetrics[lineMetrics.size()];
+    OH_Drawing_LineMetrics* lineMetricsArr = new OH_Drawing_LineMetrics[lineMetrics.size()];
     if (lineMetricsArr == nullptr) {
         return nullptr;
     }
@@ -1409,7 +1409,7 @@ CJMP_Drawing_LineMetrics* CJMP_Drawing_TypographyGetLineMetrics(CJMP_Drawing_Typ
     return lineMetricsArr;
 }
 
-size_t CJMP_Drawing_LineMetricsGetSize(CJMP_Drawing_LineMetrics* lineMetrics)
+size_t OH_Drawing_LineMetricsGetSize(OH_Drawing_LineMetrics* lineMetrics)
 {
     if (lineMetrics == nullptr) {
         return 0;
@@ -1417,7 +1417,7 @@ size_t CJMP_Drawing_LineMetricsGetSize(CJMP_Drawing_LineMetrics* lineMetrics)
     return GetArrSizeFromMgr(static_cast<void*>(lineMetrics));
 }
 
-void CJMP_Drawing_DestroyLineMetrics(CJMP_Drawing_LineMetrics* lineMetrics)
+void OH_Drawing_DestroyLineMetrics(OH_Drawing_LineMetrics* lineMetrics)
 {
     if (lineMetrics) {
         MgrRemoveSize(static_cast<void*>(lineMetrics));
@@ -1426,8 +1426,8 @@ void CJMP_Drawing_DestroyLineMetrics(CJMP_Drawing_LineMetrics* lineMetrics)
     }
 }
 
-bool CJMP_Drawing_TypographyGetLineMetricsAt(
-    CJMP_Drawing_Typography* typography, int lineNumber, CJMP_Drawing_LineMetrics* lineMetric)
+bool OH_Drawing_TypographyGetLineMetricsAt(
+    OH_Drawing_Typography* typography, int lineNumber, OH_Drawing_LineMetrics* lineMetric)
 {
     if (typography == nullptr || lineMetric == nullptr) {
         return false;
@@ -1440,7 +1440,7 @@ bool CJMP_Drawing_TypographyGetLineMetricsAt(
     return false;
 }
 
-float CJMP_Drawing_TypographyGetIndentsWithIndex(CJMP_Drawing_Typography* typography, int index)
+float OH_Drawing_TypographyGetIndentsWithIndex(OH_Drawing_Typography* typography, int index)
 {
     if (typography == nullptr || index < 0) {
         return 0.0;
@@ -1452,7 +1452,7 @@ float CJMP_Drawing_TypographyGetIndentsWithIndex(CJMP_Drawing_Typography* typogr
     return innerTypography->DetectIndents(static_cast<size_t>(index));
 }
 
-void CJMP_Drawing_TypographySetIndents(CJMP_Drawing_Typography* typography, int indentsNumber, const float indents[])
+void OH_Drawing_TypographySetIndents(OH_Drawing_Typography* typography, int indentsNumber, const float indents[])
 {
     if (typography == nullptr || indents == nullptr) {
         return;
@@ -1464,12 +1464,12 @@ void CJMP_Drawing_TypographySetIndents(CJMP_Drawing_Typography* typography, int 
     ConvertToOriginalText<Typography>(typography)->SetIndents(rosenIndents);
 }
 
-CJMP_Drawing_TextShadow* CJMP_Drawing_CreateTextShadow(void)
+OH_Drawing_TextShadow* OH_Drawing_CreateTextShadow(void)
 {
-    return (CJMP_Drawing_TextShadow*)new TextShadow;
+    return (OH_Drawing_TextShadow*)new TextShadow;
 }
 
-void CJMP_Drawing_DestroyTextShadow(CJMP_Drawing_TextShadow* shadow)
+void OH_Drawing_DestroyTextShadow(OH_Drawing_TextShadow* shadow)
 {
     if (shadow == nullptr) {
         return;
@@ -1478,7 +1478,7 @@ void CJMP_Drawing_DestroyTextShadow(CJMP_Drawing_TextShadow* shadow)
     shadow = NULL;
 }
 
-int CJMP_Drawing_TextStyleGetShadowCount(CJMP_Drawing_TextStyle* style)
+int OH_Drawing_TextStyleGetShadowCount(OH_Drawing_TextStyle* style)
 {
     if (style == nullptr) {
         return 0;
@@ -1486,18 +1486,18 @@ int CJMP_Drawing_TextStyleGetShadowCount(CJMP_Drawing_TextStyle* style)
     return ConvertToOriginalText<TextStyle>(style)->shadows.size();
 }
 
-CJMP_Drawing_TextShadow* CJMP_Drawing_TextStyleGetShadows(CJMP_Drawing_TextStyle* style)
+OH_Drawing_TextShadow* OH_Drawing_TextStyleGetShadows(OH_Drawing_TextStyle* style)
 {
     if (style) {
         std::vector<TextShadow>* originalShadows = new std::vector<TextShadow>;
         *originalShadows = ConvertToOriginalText<TextStyle>(style)->shadows;
-        return (CJMP_Drawing_TextShadow*)originalShadows;
+        return (OH_Drawing_TextShadow*)originalShadows;
     }
     return nullptr;
 }
 
-void CJMP_Drawing_SetTextShadow(
-    CJMP_Drawing_TextShadow* shadow, uint32_t color, CJMP_Drawing_Point* offset, double blurRadius)
+void OH_Drawing_SetTextShadow(
+    OH_Drawing_TextShadow* shadow, uint32_t color, OH_Drawing_Point* offset, double blurRadius)
 {
     if (!shadow || !offset) {
         return;
@@ -1510,7 +1510,7 @@ void CJMP_Drawing_SetTextShadow(
     return;
 }
 
-void CJMP_Drawing_TextStyleAddShadow(CJMP_Drawing_TextStyle* style, CJMP_Drawing_TextShadow* shadow)
+void OH_Drawing_TextStyleAddShadow(OH_Drawing_TextStyle* style, OH_Drawing_TextShadow* shadow)
 {
     if (shadow == nullptr || style == nullptr) {
         return;
@@ -1518,14 +1518,14 @@ void CJMP_Drawing_TextStyleAddShadow(CJMP_Drawing_TextStyle* style, CJMP_Drawing
     ConvertToOriginalText<TextStyle>(style)->shadows.emplace_back(*(ConvertToOriginalText<TextShadow>(shadow)));
 }
 
-void CJMP_Drawing_TextStyleClearShadows(CJMP_Drawing_TextStyle* style)
+void OH_Drawing_TextStyleClearShadows(OH_Drawing_TextStyle* style)
 {
     if (style) {
         ConvertToOriginalText<TextStyle>(style)->shadows.clear();
     }
 }
 
-CJMP_Drawing_TextShadow* CJMP_Drawing_TextStyleGetShadowWithIndex(CJMP_Drawing_TextStyle* style, int index)
+OH_Drawing_TextShadow* OH_Drawing_TextStyleGetShadowWithIndex(OH_Drawing_TextStyle* style, int index)
 {
     if (style == nullptr || index < 0) {
         return nullptr;
@@ -1533,10 +1533,10 @@ CJMP_Drawing_TextShadow* CJMP_Drawing_TextStyleGetShadowWithIndex(CJMP_Drawing_T
     if (index >= static_cast<int>(ConvertToOriginalText<TextStyle>(style)->shadows.size())) {
         return nullptr;
     }
-    return (CJMP_Drawing_TextShadow*)(&(ConvertToOriginalText<TextStyle>(style)->shadows.at(index)));
+    return (OH_Drawing_TextShadow*)(&(ConvertToOriginalText<TextStyle>(style)->shadows.at(index)));
 }
 
-void CJMP_Drawing_DestroyTextShadows(CJMP_Drawing_TextShadow* shadow)
+void OH_Drawing_DestroyTextShadows(OH_Drawing_TextShadow* shadow)
 {
     if (shadow == nullptr) {
         return;
@@ -1545,46 +1545,46 @@ void CJMP_Drawing_DestroyTextShadows(CJMP_Drawing_TextShadow* shadow)
     shadow = NULL;
 }
 
-void CJMP_Drawing_SetTypographyTextFontWeight(CJMP_Drawing_TypographyStyle* style, int weight)
+void OH_Drawing_SetTypographyTextFontWeight(OH_Drawing_TypographyStyle* style, int weight)
 {
     if (style == nullptr) {
         return;
     }
     FontWeight fontWeight;
     switch (weight) {
-        case CJMP_FONT_WEIGHT_100: {
+        case FONT_WEIGHT_100: {
             fontWeight = FontWeight::W100;
             break;
         }
-        case CJMP_FONT_WEIGHT_200: {
+        case FONT_WEIGHT_200: {
             fontWeight = FontWeight::W200;
             break;
         }
-        case CJMP_FONT_WEIGHT_300: {
+        case FONT_WEIGHT_300: {
             fontWeight = FontWeight::W300;
             break;
         }
-        case CJMP_FONT_WEIGHT_400: {
+        case FONT_WEIGHT_400: {
             fontWeight = FontWeight::W400;
             break;
         }
-        case CJMP_FONT_WEIGHT_500: {
+        case FONT_WEIGHT_500: {
             fontWeight = FontWeight::W500;
             break;
         }
-        case CJMP_FONT_WEIGHT_600: {
+        case FONT_WEIGHT_600: {
             fontWeight = FontWeight::W600;
             break;
         }
-        case CJMP_FONT_WEIGHT_700: {
+        case FONT_WEIGHT_700: {
             fontWeight = FontWeight::W700;
             break;
         }
-        case CJMP_FONT_WEIGHT_800: {
+        case FONT_WEIGHT_800: {
             fontWeight = FontWeight::W800;
             break;
         }
-        case CJMP_FONT_WEIGHT_900: {
+        case FONT_WEIGHT_900: {
             fontWeight = FontWeight::W900;
             break;
         }
@@ -1595,18 +1595,18 @@ void CJMP_Drawing_SetTypographyTextFontWeight(CJMP_Drawing_TypographyStyle* styl
     ConvertToOriginalText<TypographyStyle>(style)->fontWeight = fontWeight;
 }
 
-void CJMP_Drawing_SetTypographyTextFontStyle(CJMP_Drawing_TypographyStyle* style, int fontStyle)
+void OH_Drawing_SetTypographyTextFontStyle(OH_Drawing_TypographyStyle* style, int fontStyle)
 {
     if (style == nullptr) {
         return;
     }
     FontStyle rosenFontStyle;
     switch (fontStyle) {
-        case CJMP_FONT_STYLE_NORMAL: {
+        case FONT_STYLE_NORMAL: {
             rosenFontStyle = FontStyle::NORMAL;
             break;
         }
-        case CJMP_FONT_STYLE_ITALIC: {
+        case FONT_STYLE_ITALIC: {
             rosenFontStyle = FontStyle::ITALIC;
             break;
         }
@@ -1617,21 +1617,21 @@ void CJMP_Drawing_SetTypographyTextFontStyle(CJMP_Drawing_TypographyStyle* style
     ConvertToOriginalText<TypographyStyle>(style)->fontStyle = rosenFontStyle;
 }
 
-void CJMP_Drawing_SetTypographyTextFontFamily(CJMP_Drawing_TypographyStyle* style, const char* fontFamily)
+void OH_Drawing_SetTypographyTextFontFamily(OH_Drawing_TypographyStyle* style, const char* fontFamily)
 {
     if (style) {
         ConvertToOriginalText<TypographyStyle>(style)->fontFamily = fontFamily;
     }
 }
 
-void CJMP_Drawing_SetTypographyTextFontSize(CJMP_Drawing_TypographyStyle* style, double fontSize)
+void OH_Drawing_SetTypographyTextFontSize(OH_Drawing_TypographyStyle* style, double fontSize)
 {
     if (style) {
         ConvertToOriginalText<TypographyStyle>(style)->fontSize = fontSize;
     }
 }
 
-void CJMP_Drawing_SetTypographyTextFontHeight(CJMP_Drawing_TypographyStyle* style, double fontHeight)
+void OH_Drawing_SetTypographyTextFontHeight(OH_Drawing_TypographyStyle* style, double fontHeight)
 {
     if (style) {
         ConvertToOriginalText<TypographyStyle>(style)->heightScale = fontHeight < 0 ? 0 : fontHeight;
@@ -1639,60 +1639,60 @@ void CJMP_Drawing_SetTypographyTextFontHeight(CJMP_Drawing_TypographyStyle* styl
     }
 }
 
-void CJMP_Drawing_SetTypographyTextHalfLeading(CJMP_Drawing_TypographyStyle* style, bool halfLeading)
+void OH_Drawing_SetTypographyTextHalfLeading(OH_Drawing_TypographyStyle* style, bool halfLeading)
 {
     if (style) {
         ConvertToOriginalText<TypographyStyle>(style)->halfLeading = halfLeading;
     }
 }
 
-void CJMP_Drawing_SetTypographyTextUseLineStyle(CJMP_Drawing_TypographyStyle* style, bool useLineStyle)
+void OH_Drawing_SetTypographyTextUseLineStyle(OH_Drawing_TypographyStyle* style, bool useLineStyle)
 {
     if (style) {
         ConvertToOriginalText<TypographyStyle>(style)->useLineStyle = useLineStyle;
     }
 }
 
-void CJMP_Drawing_SetTypographyTextLineStyleFontWeight(CJMP_Drawing_TypographyStyle* style, int weight)
+void OH_Drawing_SetTypographyTextLineStyleFontWeight(OH_Drawing_TypographyStyle* style, int weight)
 {
     if (style == nullptr) {
         return;
     }
     FontWeight fontWeight;
     switch (weight) {
-        case CJMP_FONT_WEIGHT_100: {
+        case FONT_WEIGHT_100: {
             fontWeight = FontWeight::W100;
             break;
         }
-        case CJMP_FONT_WEIGHT_200: {
+        case FONT_WEIGHT_200: {
             fontWeight = FontWeight::W200;
             break;
         }
-        case CJMP_FONT_WEIGHT_300: {
+        case FONT_WEIGHT_300: {
             fontWeight = FontWeight::W300;
             break;
         }
-        case CJMP_FONT_WEIGHT_400: {
+        case FONT_WEIGHT_400: {
             fontWeight = FontWeight::W400;
             break;
         }
-        case CJMP_FONT_WEIGHT_500: {
+        case FONT_WEIGHT_500: {
             fontWeight = FontWeight::W500;
             break;
         }
-        case CJMP_FONT_WEIGHT_600: {
+        case FONT_WEIGHT_600: {
             fontWeight = FontWeight::W600;
             break;
         }
-        case CJMP_FONT_WEIGHT_700: {
+        case FONT_WEIGHT_700: {
             fontWeight = FontWeight::W700;
             break;
         }
-        case CJMP_FONT_WEIGHT_800: {
+        case FONT_WEIGHT_800: {
             fontWeight = FontWeight::W800;
             break;
         }
-        case CJMP_FONT_WEIGHT_900: {
+        case FONT_WEIGHT_900: {
             fontWeight = FontWeight::W900;
             break;
         }
@@ -1703,18 +1703,18 @@ void CJMP_Drawing_SetTypographyTextLineStyleFontWeight(CJMP_Drawing_TypographySt
     ConvertToOriginalText<TypographyStyle>(style)->lineStyleFontWeight = fontWeight;
 }
 
-void CJMP_Drawing_SetTypographyTextLineStyleFontStyle(CJMP_Drawing_TypographyStyle* style, int fontStyle)
+void OH_Drawing_SetTypographyTextLineStyleFontStyle(OH_Drawing_TypographyStyle* style, int fontStyle)
 {
     if (style == nullptr) {
         return;
     }
     FontStyle rosenFontStyle;
     switch (fontStyle) {
-        case CJMP_FONT_STYLE_NORMAL: {
+        case FONT_STYLE_NORMAL: {
             rosenFontStyle = FontStyle::NORMAL;
             break;
         }
-        case CJMP_FONT_STYLE_ITALIC: {
+        case FONT_STYLE_ITALIC: {
             rosenFontStyle = FontStyle::ITALIC;
             break;
         }
@@ -1725,8 +1725,8 @@ void CJMP_Drawing_SetTypographyTextLineStyleFontStyle(CJMP_Drawing_TypographySty
     ConvertToOriginalText<TypographyStyle>(style)->lineStyleFontStyle = rosenFontStyle;
 }
 
-void CJMP_Drawing_SetTypographyTextLineStyleFontFamilies(
-    CJMP_Drawing_TypographyStyle* style, int fontFamiliesNumber, const char* fontFamilies[])
+void OH_Drawing_SetTypographyTextLineStyleFontFamilies(
+    OH_Drawing_TypographyStyle* style, int fontFamiliesNumber, const char* fontFamilies[])
 {
     if (style != nullptr && fontFamilies != nullptr) {
         std::vector<std::string> rosenFontFamilies;
@@ -1737,7 +1737,7 @@ void CJMP_Drawing_SetTypographyTextLineStyleFontFamilies(
     }
 }
 
-void CJMP_Drawing_SetTypographyTextLineStyleFontSize(CJMP_Drawing_TypographyStyle* style, double lineStyleFontSize)
+void OH_Drawing_SetTypographyTextLineStyleFontSize(OH_Drawing_TypographyStyle* style, double lineStyleFontSize)
 {
     if (style == nullptr) {
         return;
@@ -1749,7 +1749,7 @@ void CJMP_Drawing_SetTypographyTextLineStyleFontSize(CJMP_Drawing_TypographyStyl
     typoStyle->lineStyleFontSize = lineStyleFontSize;
 }
 
-void CJMP_Drawing_SetTypographyTextLineStyleFontHeight(CJMP_Drawing_TypographyStyle* style, double lineStyleFontHeight)
+void OH_Drawing_SetTypographyTextLineStyleFontHeight(OH_Drawing_TypographyStyle* style, double lineStyleFontHeight)
 {
     if (style == nullptr) {
         return;
@@ -1764,7 +1764,7 @@ void CJMP_Drawing_SetTypographyTextLineStyleFontHeight(CJMP_Drawing_TypographySt
     }
 }
 
-void CJMP_Drawing_SetTypographyTextLineStyleHalfLeading(CJMP_Drawing_TypographyStyle* style, bool lineStyleHalfLeading)
+void OH_Drawing_SetTypographyTextLineStyleHalfLeading(OH_Drawing_TypographyStyle* style, bool lineStyleHalfLeading)
 {
     if (style == nullptr) {
         return;
@@ -1776,22 +1776,22 @@ void CJMP_Drawing_SetTypographyTextLineStyleHalfLeading(CJMP_Drawing_TypographyS
     typoStyle->lineStyleHalfLeading = lineStyleHalfLeading;
 }
 
-void CJMP_Drawing_SetTypographyTextLineStyleSpacingScale(CJMP_Drawing_TypographyStyle* style, double spacingScale)
+void OH_Drawing_SetTypographyTextLineStyleSpacingScale(OH_Drawing_TypographyStyle* style, double spacingScale)
 {
     if (style) {
         ConvertToOriginalText<TypographyStyle>(style)->lineStyleSpacingScale = spacingScale;
     }
 }
 
-void CJMP_Drawing_SetTypographyTextLineStyleOnly(CJMP_Drawing_TypographyStyle* style, bool lineStyleOnly)
+void OH_Drawing_SetTypographyTextLineStyleOnly(OH_Drawing_TypographyStyle* style, bool lineStyleOnly)
 {
     if (style) {
         ConvertToOriginalText<TypographyStyle>(style)->lineStyleOnly = lineStyleOnly;
     }
 }
 
-bool CJMP_Drawing_TextStyleGetFontMetrics(
-    CJMP_Drawing_Typography* typography, CJMP_Drawing_TextStyle* style, CJMP_Drawing_Font_Metrics* fontmetrics)
+bool OH_Drawing_TextStyleGetFontMetrics(
+    OH_Drawing_Typography* typography, OH_Drawing_TextStyle* style, OH_Drawing_Font_Metrics* fontmetrics)
 {
     bool startGetMetrics = false;
     if (!typography || !style || !fontmetrics) {
@@ -1805,7 +1805,7 @@ bool CJMP_Drawing_TextStyleGetFontMetrics(
     return startGetMetrics;
 }
 
-void CJMP_Drawing_SetTypographyTextStyle(CJMP_Drawing_TypographyStyle* handler, CJMP_Drawing_TextStyle* style)
+void OH_Drawing_SetTypographyTextStyle(OH_Drawing_TypographyStyle* handler, OH_Drawing_TextStyle* style)
 {
     if (!handler || !style) {
         return;
@@ -1816,7 +1816,7 @@ void CJMP_Drawing_SetTypographyTextStyle(CJMP_Drawing_TypographyStyle* handler, 
     return;
 }
 
-void CJMP_Drawing_SetTypographyTextLocale(CJMP_Drawing_TypographyStyle* style, const char* locale)
+void OH_Drawing_SetTypographyTextLocale(OH_Drawing_TypographyStyle* style, const char* locale)
 {
 #ifndef USE_GRAPHIC_TEXT_GINE
     ConvertToOriginalText<TypographyStyle>(style)->locale_ = locale;
@@ -1825,13 +1825,13 @@ void CJMP_Drawing_SetTypographyTextLocale(CJMP_Drawing_TypographyStyle* style, c
 #endif
 }
 
-void CJMP_Drawing_SetTypographyTextSplitRatio(CJMP_Drawing_TypographyStyle* style, float textSplitRatio)
+void OH_Drawing_SetTypographyTextSplitRatio(OH_Drawing_TypographyStyle* style, float textSplitRatio)
 {
     // __android_log_print(ANDROID_LOG_ERROR, "[CJMP]", "%s", "OH_Drawing_SetTypographyTextSplitRatio");
     ConvertToOriginalText<TypographyStyle>(style)->textSplitRatio = textSplitRatio;
 }
 
-CJMP_Drawing_TextStyle* CJMP_Drawing_TypographyGetTextStyle(CJMP_Drawing_TypographyStyle* style)
+OH_Drawing_TextStyle* OH_Drawing_TypographyGetTextStyle(OH_Drawing_TypographyStyle* style)
 {
 #ifndef USE_GRAPHIC_TEXT_GINE
     TextStyle* originalTextStyle = new TextStyle;
@@ -1840,10 +1840,10 @@ CJMP_Drawing_TextStyle* CJMP_Drawing_TypographyGetTextStyle(CJMP_Drawing_Typogra
     TextStyle* originalTextStyle = new TextStyle;
     *originalTextStyle = ConvertToOriginalText<TypographyStyle>(style)->GetTextStyle();
 #endif
-    return (CJMP_Drawing_TextStyle*)originalTextStyle;
+    return (OH_Drawing_TextStyle*)originalTextStyle;
 }
 
-int CJMP_Drawing_TypographyGetEffectiveAlignment(CJMP_Drawing_TypographyStyle* style)
+int OH_Drawing_TypographyGetEffectiveAlignment(OH_Drawing_TypographyStyle* style)
 {
 #ifndef USE_GRAPHIC_TEXT_GINE
     TextAlign originalTextAlign = ConvertToOriginalText<TypographyStyle>(style)->EffectiveAlign();
@@ -1853,7 +1853,7 @@ int CJMP_Drawing_TypographyGetEffectiveAlignment(CJMP_Drawing_TypographyStyle* s
     return static_cast<int>(originalTextAlign);
 }
 
-bool CJMP_Drawing_TypographyIsLineUnlimited(CJMP_Drawing_TypographyStyle* style)
+bool OH_Drawing_TypographyIsLineUnlimited(OH_Drawing_TypographyStyle* style)
 {
 #ifndef USE_GRAPHIC_TEXT_GINE
     return ConvertToOriginalText<TypographyStyle>(style)->UnlimitedLines();
@@ -1862,7 +1862,7 @@ bool CJMP_Drawing_TypographyIsLineUnlimited(CJMP_Drawing_TypographyStyle* style)
 #endif
 }
 
-bool CJMP_Drawing_TypographyIsEllipsized(CJMP_Drawing_TypographyStyle* style)
+bool OH_Drawing_TypographyIsEllipsized(OH_Drawing_TypographyStyle* style)
 {
 #ifndef USE_GRAPHIC_TEXT_GINE
     return ConvertToOriginalText<TypographyStyle>(style)->Ellipsized();
@@ -1871,7 +1871,7 @@ bool CJMP_Drawing_TypographyIsEllipsized(CJMP_Drawing_TypographyStyle* style)
 #endif
 }
 
-void CJMP_Drawing_SetTypographyTextEllipsis(CJMP_Drawing_TypographyStyle* style, const char* ellipsis)
+void OH_Drawing_SetTypographyTextEllipsis(OH_Drawing_TypographyStyle* style, const char* ellipsis)
 {
     // __android_log_print(ANDROID_LOG_ERROR, "[CJMP]", "%s", "OH_Drawing_SetTypographyTextEllipsis");
     std::wstring_convert<std::codecvt_utf8_utf16<char16_t>, char16_t> converter;
@@ -1883,8 +1883,8 @@ void CJMP_Drawing_SetTypographyTextEllipsis(CJMP_Drawing_TypographyStyle* style,
 #endif
 }
 
-void CJMP_Drawing_TextStyleSetBackgroundRect(
-    CJMP_Drawing_TextStyle* style, const CJMP_Drawing_RectStyle_Info* rectStyleInfo, int styleId)
+void OH_Drawing_TextStyleSetBackgroundRect(
+    OH_Drawing_TextStyle* style, const OH_Drawing_RectStyle_Info* rectStyleInfo, int styleId)
 {
     if (style == nullptr || rectStyleInfo == nullptr) {
         return;
@@ -1902,7 +1902,7 @@ void CJMP_Drawing_TextStyleSetBackgroundRect(
     convertStyle->styleId = styleId;
 }
 
-void CJMP_Drawing_TypographyHandlerAddSymbol(CJMP_Drawing_TypographyCreate* handler, uint32_t symbol)
+void OH_Drawing_TypographyHandlerAddSymbol(OH_Drawing_TypographyCreate* handler, uint32_t symbol)
 {
     if (!handler) {
         return;
@@ -1913,7 +1913,7 @@ void CJMP_Drawing_TypographyHandlerAddSymbol(CJMP_Drawing_TypographyCreate* hand
     }
 }
 
-void CJMP_Drawing_TextStyleAddFontFeature(CJMP_Drawing_TextStyle* style, const char* tag, int value)
+void OH_Drawing_TextStyleAddFontFeature(OH_Drawing_TextStyle* style, const char* tag, int value)
 {
     if (style == nullptr || tag == nullptr) {
         return;
@@ -1924,7 +1924,7 @@ void CJMP_Drawing_TextStyleAddFontFeature(CJMP_Drawing_TextStyle* style, const c
     }
 }
 
-size_t CJMP_Drawing_TextStyleGetFontFeatureSize(CJMP_Drawing_TextStyle* style)
+size_t OH_Drawing_TextStyleGetFontFeatureSize(OH_Drawing_TextStyle* style)
 {
     if (style == nullptr) {
         return 0;
@@ -1936,7 +1936,7 @@ size_t CJMP_Drawing_TextStyleGetFontFeatureSize(CJMP_Drawing_TextStyle* style)
     return 0;
 }
 
-void CJMP_Drawing_TextStyleClearFontFeature(CJMP_Drawing_TextStyle* style)
+void OH_Drawing_TextStyleClearFontFeature(OH_Drawing_TextStyle* style)
 {
     if (style == nullptr) {
         return;
@@ -1948,7 +1948,7 @@ void CJMP_Drawing_TextStyleClearFontFeature(CJMP_Drawing_TextStyle* style)
     convertStyle->fontFeatures.Clear();
 }
 
-CJMP_Drawing_FontFeature* CJMP_Drawing_TextStyleGetFontFeatures(CJMP_Drawing_TextStyle* style)
+OH_Drawing_FontFeature* OH_Drawing_TextStyleGetFontFeatures(OH_Drawing_TextStyle* style)
 {
     TextStyle* convertStyle = ConvertToOriginalText<TextStyle>(style);
     if (style == nullptr || convertStyle == nullptr) {
@@ -1959,13 +1959,13 @@ CJMP_Drawing_FontFeature* CJMP_Drawing_TextStyleGetFontFeatures(CJMP_Drawing_Tex
     if (fontFeatureSize <= 0) {
         return nullptr;
     }
-    CJMP_Drawing_FontFeature* fontFeatureArray = new CJMP_Drawing_FontFeature[fontFeatureSize];
+    OH_Drawing_FontFeature* fontFeatureArray = new OH_Drawing_FontFeature[fontFeatureSize];
     size_t index = 0;
     for (auto& kv : originMap) {
         (fontFeatureArray + index)->tag = new char[(kv.first).size() + 1];
         auto result = strcpy_s((fontFeatureArray + index)->tag, ((kv.first).size() + 1), (kv.first).c_str());
         if (result != 0) {
-            CJMP_Drawing_TextStyleDestroyFontFeatures(fontFeatureArray, index);
+            OH_Drawing_TextStyleDestroyFontFeatures(fontFeatureArray, index);
             return nullptr;
         }
         (fontFeatureArray + index)->value = kv.second;
@@ -1974,7 +1974,7 @@ CJMP_Drawing_FontFeature* CJMP_Drawing_TextStyleGetFontFeatures(CJMP_Drawing_Tex
     return fontFeatureArray;
 }
 
-void CJMP_Drawing_TextStyleDestroyFontFeatures(CJMP_Drawing_FontFeature* fontFeature, size_t fontFeatureSize)
+void OH_Drawing_TextStyleDestroyFontFeatures(OH_Drawing_FontFeature* fontFeature, size_t fontFeatureSize)
 {
     if (fontFeature == nullptr) {
         return;
@@ -1990,7 +1990,7 @@ void CJMP_Drawing_TextStyleDestroyFontFeatures(CJMP_Drawing_FontFeature* fontFea
     fontFeature = nullptr;
 }
 
-void CJMP_Drawing_TextStyleSetBaselineShift(CJMP_Drawing_TextStyle* style, double lineShift)
+void OH_Drawing_TextStyleSetBaselineShift(OH_Drawing_TextStyle* style, double lineShift)
 {
     if (style == nullptr) {
         return;
@@ -2001,7 +2001,7 @@ void CJMP_Drawing_TextStyleSetBaselineShift(CJMP_Drawing_TextStyle* style, doubl
     }
 }
 
-double CJMP_Drawing_TextStyleGetBaselineShift(CJMP_Drawing_TextStyle* style)
+double OH_Drawing_TextStyleGetBaselineShift(OH_Drawing_TextStyle* style)
 {
     TextStyle* convertStyle = ConvertToOriginalText<TextStyle>(style);
     if (convertStyle == nullptr) {
@@ -2010,7 +2010,7 @@ double CJMP_Drawing_TextStyleGetBaselineShift(CJMP_Drawing_TextStyle* style)
     return convertStyle->baseLineShift;
 }
 
-uint32_t CJMP_Drawing_TextStyleGetColor(CJMP_Drawing_TextStyle* style)
+uint32_t OH_Drawing_TextStyleGetColor(OH_Drawing_TextStyle* style)
 {
     if (style == nullptr) {
         return 0xFFFFFFFF;
@@ -2022,55 +2022,55 @@ uint32_t CJMP_Drawing_TextStyleGetColor(CJMP_Drawing_TextStyle* style)
     return textStyle->color.CastToColorQuad();
 }
 
-CJMP_Drawing_TextDecorationStyle CJMP_Drawing_TextStyleGetDecorationStyle(CJMP_Drawing_TextStyle* style)
+OH_Drawing_TextDecorationStyle OH_Drawing_TextStyleGetDecorationStyle(OH_Drawing_TextStyle* style)
 {
     if (style == nullptr) {
-        return CJMP_TEXT_DECORATION_STYLE_SOLID;
+        return TEXT_DECORATION_STYLE_SOLID;
     }
     TextStyle* textStyle = ConvertToOriginalText<TextStyle>(style);
     if (textStyle == nullptr) {
-        return CJMP_TEXT_DECORATION_STYLE_SOLID;
+        return TEXT_DECORATION_STYLE_SOLID;
     }
-    return static_cast<CJMP_Drawing_TextDecorationStyle>(textStyle->decorationStyle);
+    return static_cast<OH_Drawing_TextDecorationStyle>(textStyle->decorationStyle);
 }
 
-CJMP_Drawing_FontWeight CJMP_Drawing_TextStyleGetFontWeight(CJMP_Drawing_TextStyle* style)
+OH_Drawing_FontWeight OH_Drawing_TextStyleGetFontWeight(OH_Drawing_TextStyle* style)
 {
     if (style == nullptr) {
-        return CJMP_FONT_WEIGHT_400;
+        return FONT_WEIGHT_400;
     }
     TextStyle* textStyle = ConvertToOriginalText<TextStyle>(style);
     if (textStyle == nullptr) {
-        return CJMP_FONT_WEIGHT_400;
+        return FONT_WEIGHT_400;
     }
-    return static_cast<CJMP_Drawing_FontWeight>(textStyle->fontWeight);
+    return static_cast<OH_Drawing_FontWeight>(textStyle->fontWeight);
 }
 
-CJMP_Drawing_FontStyle CJMP_Drawing_TextStyleGetFontStyle(CJMP_Drawing_TextStyle* style)
+OH_Drawing_FontStyle OH_Drawing_TextStyleGetFontStyle(OH_Drawing_TextStyle* style)
 {
     if (style == nullptr) {
-        return CJMP_FONT_STYLE_NORMAL;
+        return FONT_STYLE_NORMAL;
     }
     TextStyle* textStyle = ConvertToOriginalText<TextStyle>(style);
     if (textStyle == nullptr) {
-        return CJMP_FONT_STYLE_NORMAL;
+        return FONT_STYLE_NORMAL;
     }
-    return static_cast<CJMP_Drawing_FontStyle>(textStyle->fontStyle);
+    return static_cast<OH_Drawing_FontStyle>(textStyle->fontStyle);
 }
 
-CJMP_Drawing_TextBaseline CJMP_Drawing_TextStyleGetBaseline(CJMP_Drawing_TextStyle* style)
+OH_Drawing_TextBaseline OH_Drawing_TextStyleGetBaseline(OH_Drawing_TextStyle* style)
 {
     if (style == nullptr) {
-        return CJMP_TEXT_BASELINE_ALPHABETIC;
+        return TEXT_BASELINE_ALPHABETIC;
     }
     TextStyle* textStyle = ConvertToOriginalText<TextStyle>(style);
     if (textStyle == nullptr) {
-        return CJMP_TEXT_BASELINE_ALPHABETIC;
+        return TEXT_BASELINE_ALPHABETIC;
     }
-    return static_cast<CJMP_Drawing_TextBaseline>(textStyle->baseline);
+    return static_cast<OH_Drawing_TextBaseline>(textStyle->baseline);
 }
 
-char** CJMP_Drawing_TextStyleGetFontFamilies(CJMP_Drawing_TextStyle* style, size_t* num)
+char** OH_Drawing_TextStyleGetFontFamilies(OH_Drawing_TextStyle* style, size_t* num)
 {
     if (style == nullptr || num == nullptr || ConvertToOriginalText<TextStyle>(style) == nullptr) {
         return nullptr;
@@ -2098,7 +2098,7 @@ char** CJMP_Drawing_TextStyleGetFontFamilies(CJMP_Drawing_TextStyle* style, size
     return fontFamilies;
 }
 
-void CJMP_Drawing_TextStyleDestroyFontFamilies(char** fontFamilies, size_t num)
+void OH_Drawing_TextStyleDestroyFontFamilies(char** fontFamilies, size_t num)
 {
     if (fontFamilies == nullptr) {
         return;
@@ -2113,7 +2113,7 @@ void CJMP_Drawing_TextStyleDestroyFontFamilies(char** fontFamilies, size_t num)
     fontFamilies = nullptr;
 }
 
-double CJMP_Drawing_TextStyleGetFontSize(CJMP_Drawing_TextStyle* style)
+double OH_Drawing_TextStyleGetFontSize(OH_Drawing_TextStyle* style)
 {
     if (style == nullptr) {
         return 0.0;
@@ -2125,7 +2125,7 @@ double CJMP_Drawing_TextStyleGetFontSize(CJMP_Drawing_TextStyle* style)
     return textStyle->fontSize;
 }
 
-double CJMP_Drawing_TextStyleGetLetterSpacing(CJMP_Drawing_TextStyle* style)
+double OH_Drawing_TextStyleGetLetterSpacing(OH_Drawing_TextStyle* style)
 {
     if (style == nullptr) {
         return 0.0;
@@ -2137,7 +2137,7 @@ double CJMP_Drawing_TextStyleGetLetterSpacing(CJMP_Drawing_TextStyle* style)
     return textStyle->letterSpacing;
 }
 
-double CJMP_Drawing_TextStyleGetWordSpacing(CJMP_Drawing_TextStyle* style)
+double OH_Drawing_TextStyleGetWordSpacing(OH_Drawing_TextStyle* style)
 {
     if (style == nullptr) {
         return 0.0;
@@ -2149,7 +2149,7 @@ double CJMP_Drawing_TextStyleGetWordSpacing(CJMP_Drawing_TextStyle* style)
     return textStyle->wordSpacing;
 }
 
-double CJMP_Drawing_TextStyleGetFontHeight(CJMP_Drawing_TextStyle* style)
+double OH_Drawing_TextStyleGetFontHeight(OH_Drawing_TextStyle* style)
 {
     if (style == nullptr) {
         return 0.0;
@@ -2161,7 +2161,7 @@ double CJMP_Drawing_TextStyleGetFontHeight(CJMP_Drawing_TextStyle* style)
     return textStyle->heightScale;
 }
 
-bool CJMP_Drawing_TextStyleGetHalfLeading(CJMP_Drawing_TextStyle* style)
+bool OH_Drawing_TextStyleGetHalfLeading(OH_Drawing_TextStyle* style)
 {
     if (style == nullptr) {
         return false;
@@ -2173,7 +2173,7 @@ bool CJMP_Drawing_TextStyleGetHalfLeading(CJMP_Drawing_TextStyle* style)
     return textStyle->halfLeading;
 }
 
-const char* CJMP_Drawing_TextStyleGetLocale(CJMP_Drawing_TextStyle* style)
+const char* OH_Drawing_TextStyleGetLocale(OH_Drawing_TextStyle* style)
 {
     if (style == nullptr) {
         return nullptr;
@@ -2185,8 +2185,8 @@ const char* CJMP_Drawing_TextStyleGetLocale(CJMP_Drawing_TextStyle* style)
     return textStyle->locale.c_str();
 }
 
-void CJMP_Drawing_TypographyTextSetHeightBehavior(
-    CJMP_Drawing_TypographyStyle* style, CJMP_Drawing_TextHeightBehavior heightMode)
+void OH_Drawing_TypographyTextSetHeightBehavior(
+    OH_Drawing_TypographyStyle* style, OH_Drawing_TextHeightBehavior heightMode)
 {
     TypographyStyle* convertStyle = ConvertToOriginalText<TypographyStyle>(style);
     if (convertStyle == nullptr) {
@@ -2194,19 +2194,19 @@ void CJMP_Drawing_TypographyTextSetHeightBehavior(
     }
     TextHeightBehavior rosenHeightBehavior;
     switch (heightMode) {
-        case CJMP_TEXT_HEIGHT_ALL: {
+        case TEXT_HEIGHT_ALL: {
             rosenHeightBehavior = TextHeightBehavior::ALL;
             break;
         }
-        case CJMP_TEXT_HEIGHT_DISABLE_FIRST_ASCENT: {
+        case TEXT_HEIGHT_DISABLE_FIRST_ASCENT: {
             rosenHeightBehavior = TextHeightBehavior::DISABLE_FIRST_ASCENT;
             break;
         }
-        case CJMP_TEXT_HEIGHT_DISABLE_LAST_ASCENT: {
+        case TEXT_HEIGHT_DISABLE_LAST_ASCENT: {
             rosenHeightBehavior = TextHeightBehavior::DISABLE_LAST_ASCENT;
             break;
         }
-        case CJMP_TEXT_HEIGHT_DISABLE_ALL: {
+        case TEXT_HEIGHT_DISABLE_ALL: {
             rosenHeightBehavior = TextHeightBehavior::DISABLE_ALL;
             break;
         }
@@ -2217,17 +2217,17 @@ void CJMP_Drawing_TypographyTextSetHeightBehavior(
     convertStyle->textHeightBehavior = rosenHeightBehavior;
 }
 
-CJMP_Drawing_TextHeightBehavior CJMP_Drawing_TypographyTextGetHeightBehavior(CJMP_Drawing_TypographyStyle* style)
+OH_Drawing_TextHeightBehavior OH_Drawing_TypographyTextGetHeightBehavior(OH_Drawing_TypographyStyle* style)
 {
     TypographyStyle* convertStyle = ConvertToOriginalText<TypographyStyle>(style);
     if (convertStyle == nullptr) {
-        return CJMP_TEXT_HEIGHT_ALL;
+        return TEXT_HEIGHT_ALL;
     }
     TextHeightBehavior innerHeightBehavior = ConvertToOriginalText<TypographyStyle>(style)->textHeightBehavior;
-    return static_cast<CJMP_Drawing_TextHeightBehavior>(innerHeightBehavior);
+    return static_cast<OH_Drawing_TextHeightBehavior>(innerHeightBehavior);
 }
 
-void CJMP_Drawing_TypographyMarkDirty(CJMP_Drawing_Typography* typography)
+void OH_Drawing_TypographyMarkDirty(OH_Drawing_Typography* typography)
 {
     if (typography == nullptr || ConvertToOriginalText<Typography>(typography) == nullptr) {
         return;
@@ -2235,7 +2235,7 @@ void CJMP_Drawing_TypographyMarkDirty(CJMP_Drawing_Typography* typography)
     ConvertToOriginalText<Typography>(typography)->MarkDirty();
 }
 
-int32_t CJMP_Drawing_TypographyGetUnresolvedGlyphsCount(CJMP_Drawing_Typography* typography)
+int32_t OH_Drawing_TypographyGetUnresolvedGlyphsCount(OH_Drawing_Typography* typography)
 {
     if (typography == nullptr || ConvertToOriginalText<Typography>(typography) == nullptr) {
         return 0;
@@ -2243,7 +2243,7 @@ int32_t CJMP_Drawing_TypographyGetUnresolvedGlyphsCount(CJMP_Drawing_Typography*
     return ConvertToOriginalText<Typography>(typography)->GetUnresolvedGlyphsCount();
 }
 
-void CJMP_Drawing_TypographyUpdateFontSize(CJMP_Drawing_Typography* typography, size_t from, size_t to, float fontSize)
+void OH_Drawing_TypographyUpdateFontSize(OH_Drawing_Typography* typography, size_t from, size_t to, float fontSize)
 {
     if (typography == nullptr || ConvertToOriginalText<Typography>(typography) == nullptr) {
         return;
@@ -2251,7 +2251,7 @@ void CJMP_Drawing_TypographyUpdateFontSize(CJMP_Drawing_Typography* typography, 
     ConvertToOriginalText<Typography>(typography)->UpdateFontSize(from, to, fontSize);
 }
 
-bool CJMP_Drawing_TypographyTextGetLineStyle(CJMP_Drawing_TypographyStyle* style)
+bool OH_Drawing_TypographyTextGetLineStyle(OH_Drawing_TypographyStyle* style)
 {
     if (style == nullptr || ConvertToOriginalText<TypographyStyle>(style) == nullptr) {
         return false;
@@ -2259,23 +2259,23 @@ bool CJMP_Drawing_TypographyTextGetLineStyle(CJMP_Drawing_TypographyStyle* style
     return ConvertToOriginalText<TypographyStyle>(style)->useLineStyle;
 }
 
-CJMP_Drawing_FontWeight CJMP_Drawing_TypographyTextlineStyleGetFontWeight(CJMP_Drawing_TypographyStyle* style)
+OH_Drawing_FontWeight OH_Drawing_TypographyTextlineStyleGetFontWeight(OH_Drawing_TypographyStyle* style)
 {
     if (style == nullptr || ConvertToOriginalText<TypographyStyle>(style) == nullptr) {
-        return CJMP_FONT_WEIGHT_400;
+        return FONT_WEIGHT_400;
     }
-    return static_cast<CJMP_Drawing_FontWeight>(ConvertToOriginalText<TypographyStyle>(style)->lineStyleFontWeight);
+    return static_cast<OH_Drawing_FontWeight>(ConvertToOriginalText<TypographyStyle>(style)->lineStyleFontWeight);
 }
 
-CJMP_Drawing_FontStyle CJMP_Drawing_TypographyTextlineStyleGetFontStyle(CJMP_Drawing_TypographyStyle* style)
+OH_Drawing_FontStyle OH_Drawing_TypographyTextlineStyleGetFontStyle(OH_Drawing_TypographyStyle* style)
 {
     if (style == nullptr || ConvertToOriginalText<TypographyStyle>(style) == nullptr) {
-        return CJMP_FONT_STYLE_NORMAL;
+        return FONT_STYLE_NORMAL;
     }
-    return static_cast<CJMP_Drawing_FontStyle>(ConvertToOriginalText<TypographyStyle>(style)->lineStyleFontStyle);
+    return static_cast<OH_Drawing_FontStyle>(ConvertToOriginalText<TypographyStyle>(style)->lineStyleFontStyle);
 }
 
-char** CJMP_Drawing_TypographyTextlineStyleGetFontFamilies(CJMP_Drawing_TypographyStyle* style, size_t* num)
+char** OH_Drawing_TypographyTextlineStyleGetFontFamilies(OH_Drawing_TypographyStyle* style, size_t* num)
 {
     if (style == nullptr || num == nullptr || ConvertToOriginalText<TypographyStyle>(style) == nullptr) {
         return nullptr;
@@ -2307,7 +2307,7 @@ char** CJMP_Drawing_TypographyTextlineStyleGetFontFamilies(CJMP_Drawing_Typograp
     return fontFamilie;
 }
 
-void CJMP_Drawing_TypographyTextlineStyleDestroyFontFamilies(char** fontFamilies, size_t num)
+void OH_Drawing_TypographyTextlineStyleDestroyFontFamilies(char** fontFamilies, size_t num)
 {
     if (fontFamilies == nullptr) {
         return;
@@ -2323,7 +2323,7 @@ void CJMP_Drawing_TypographyTextlineStyleDestroyFontFamilies(char** fontFamilies
     fontFamilies = nullptr;
 }
 
-double CJMP_Drawing_TypographyTextlineStyleGetFontSize(CJMP_Drawing_TypographyStyle* style)
+double OH_Drawing_TypographyTextlineStyleGetFontSize(OH_Drawing_TypographyStyle* style)
 {
     if (style == nullptr || ConvertToOriginalText<TypographyStyle>(style) == nullptr) {
         return 0;
@@ -2331,7 +2331,7 @@ double CJMP_Drawing_TypographyTextlineStyleGetFontSize(CJMP_Drawing_TypographySt
     return ConvertToOriginalText<TypographyStyle>(style)->lineStyleFontSize;
 }
 
-double CJMP_Drawing_TypographyTextlineStyleGetHeightScale(CJMP_Drawing_TypographyStyle* style)
+double OH_Drawing_TypographyTextlineStyleGetHeightScale(OH_Drawing_TypographyStyle* style)
 {
     if (style == nullptr || ConvertToOriginalText<TypographyStyle>(style) == nullptr) {
         return 0;
@@ -2339,7 +2339,7 @@ double CJMP_Drawing_TypographyTextlineStyleGetHeightScale(CJMP_Drawing_Typograph
     return ConvertToOriginalText<TypographyStyle>(style)->lineStyleHeightScale;
 }
 
-bool CJMP_Drawing_TypographyTextlineStyleGetHeightOnly(CJMP_Drawing_TypographyStyle* style)
+bool OH_Drawing_TypographyTextlineStyleGetHeightOnly(OH_Drawing_TypographyStyle* style)
 {
     if (style == nullptr || ConvertToOriginalText<TypographyStyle>(style) == nullptr) {
         return false;
@@ -2347,7 +2347,7 @@ bool CJMP_Drawing_TypographyTextlineStyleGetHeightOnly(CJMP_Drawing_TypographySt
     return ConvertToOriginalText<TypographyStyle>(style)->lineStyleHeightOnly;
 }
 
-bool CJMP_Drawing_TypographyTextlineStyleGetHalfLeading(CJMP_Drawing_TypographyStyle* style)
+bool OH_Drawing_TypographyTextlineStyleGetHalfLeading(OH_Drawing_TypographyStyle* style)
 {
     if (style == nullptr || ConvertToOriginalText<TypographyStyle>(style) == nullptr) {
         return false;
@@ -2355,7 +2355,7 @@ bool CJMP_Drawing_TypographyTextlineStyleGetHalfLeading(CJMP_Drawing_TypographyS
     return ConvertToOriginalText<TypographyStyle>(style)->lineStyleHalfLeading;
 }
 
-double CJMP_Drawing_TypographyTextlineStyleGetSpacingScale(CJMP_Drawing_TypographyStyle* style)
+double OH_Drawing_TypographyTextlineStyleGetSpacingScale(OH_Drawing_TypographyStyle* style)
 {
     if (style == nullptr || ConvertToOriginalText<TypographyStyle>(style) == nullptr) {
         return 0;
@@ -2363,7 +2363,7 @@ double CJMP_Drawing_TypographyTextlineStyleGetSpacingScale(CJMP_Drawing_Typograp
     return ConvertToOriginalText<TypographyStyle>(style)->lineStyleSpacingScale;
 }
 
-bool CJMP_Drawing_TypographyTextlineGetStyleOnly(CJMP_Drawing_TypographyStyle* style)
+bool OH_Drawing_TypographyTextlineGetStyleOnly(OH_Drawing_TypographyStyle* style)
 {
     if (style == nullptr || ConvertToOriginalText<TypographyStyle>(style) == nullptr) {
         return false;
@@ -2371,23 +2371,23 @@ bool CJMP_Drawing_TypographyTextlineGetStyleOnly(CJMP_Drawing_TypographyStyle* s
     return ConvertToOriginalText<TypographyStyle>(style)->lineStyleOnly;
 }
 
-CJMP_Drawing_TextAlign CJMP_Drawing_TypographyGetTextAlign(CJMP_Drawing_TypographyStyle* style)
+OH_Drawing_TextAlign OH_Drawing_TypographyGetTextAlign(OH_Drawing_TypographyStyle* style)
 {
     if (style == nullptr || ConvertToOriginalText<TypographyStyle>(style) == nullptr) {
-        return CJMP_TEXT_ALIGN_LEFT;
+        return TEXT_ALIGN_LEFT;
     }
-    return static_cast<CJMP_Drawing_TextAlign>(ConvertToOriginalText<TypographyStyle>(style)->textAlign);
+    return static_cast<OH_Drawing_TextAlign>(ConvertToOriginalText<TypographyStyle>(style)->textAlign);
 }
 
-CJMP_Drawing_TextDirection CJMP_Drawing_TypographyGetTextDirection(CJMP_Drawing_TypographyStyle* style)
+OH_Drawing_TextDirection OH_Drawing_TypographyGetTextDirection(OH_Drawing_TypographyStyle* style)
 {
     if (style == nullptr || ConvertToOriginalText<TypographyStyle>(style) == nullptr) {
-        return CJMP_TEXT_DIRECTION_LTR;
+        return TEXT_DIRECTION_LTR;
     }
-    return static_cast<CJMP_Drawing_TextDirection>(ConvertToOriginalText<TypographyStyle>(style)->textDirection);
+    return static_cast<OH_Drawing_TextDirection>(ConvertToOriginalText<TypographyStyle>(style)->textDirection);
 }
 
-size_t CJMP_Drawing_TypographyGetTextMaxLines(CJMP_Drawing_TypographyStyle* style)
+size_t OH_Drawing_TypographyGetTextMaxLines(OH_Drawing_TypographyStyle* style)
 {
     if (style == nullptr || ConvertToOriginalText<TypographyStyle>(style) == nullptr) {
         return 0;
@@ -2395,7 +2395,7 @@ size_t CJMP_Drawing_TypographyGetTextMaxLines(CJMP_Drawing_TypographyStyle* styl
     return ConvertToOriginalText<TypographyStyle>(style)->maxLines;
 }
 
-char* CJMP_Drawing_TypographyGetTextEllipsis(CJMP_Drawing_TypographyStyle* style)
+char* OH_Drawing_TypographyGetTextEllipsis(OH_Drawing_TypographyStyle* style)
 {
     if (style == nullptr || ConvertToOriginalText<TypographyStyle>(style) == nullptr) {
         return nullptr;
@@ -2412,7 +2412,7 @@ char* CJMP_Drawing_TypographyGetTextEllipsis(CJMP_Drawing_TypographyStyle* style
     return result;
 }
 
-void CJMP_Drawing_TypographyDestroyEllipsis(char* ellipsis)
+void OH_Drawing_TypographyDestroyEllipsis(char* ellipsis)
 {
     if (ellipsis == nullptr) {
         return;
@@ -2421,7 +2421,7 @@ void CJMP_Drawing_TypographyDestroyEllipsis(char* ellipsis)
     ellipsis = nullptr;
 }
 
-bool CJMP_Drawing_TypographyStyleEquals(CJMP_Drawing_TypographyStyle* from, CJMP_Drawing_TypographyStyle* to)
+bool OH_Drawing_TypographyStyleEquals(OH_Drawing_TypographyStyle* from, OH_Drawing_TypographyStyle* to)
 {
     if (from == to) {
         return true;
@@ -2432,20 +2432,20 @@ bool CJMP_Drawing_TypographyStyleEquals(CJMP_Drawing_TypographyStyle* from, CJMP
     return *ConvertToOriginalText<TypographyStyle>(from) == *ConvertToOriginalText<TypographyStyle>(to);
 }
 
-static CJMP_Drawing_FontAliasInfo* InitDrawingAliasInfoSet(
-    const size_t aliasInfoSize, CJMP_Drawing_FontConfigInfoErrorCode& code)
+static OH_Drawing_FontAliasInfo* InitDrawingAliasInfoSet(
+    const size_t aliasInfoSize, OH_Drawing_FontConfigInfoErrorCode& code)
 {
     if (!aliasInfoSize) {
-        code = CJMP_SUCCESS_FONT_CONFIG_INFO;
+        code = SUCCESS_FONT_CONFIG_INFO;
         return nullptr;
     }
     if (aliasInfoSize >= std::numeric_limits<int16_t>::max()) {
-        code = CJMP_ERROR_FONT_CONFIG_INFO_ALLOC_MEMORY;
+        code = ERROR_FONT_CONFIG_INFO_ALLOC_MEMORY;
         return nullptr;
     }
-    CJMP_Drawing_FontAliasInfo* aliasInfoArray = new CJMP_Drawing_FontAliasInfo[aliasInfoSize];
+    OH_Drawing_FontAliasInfo* aliasInfoArray = new OH_Drawing_FontAliasInfo[aliasInfoSize];
     if (aliasInfoArray == nullptr) {
-        code = CJMP_ERROR_FONT_CONFIG_INFO_ALLOC_MEMORY;
+        code = ERROR_FONT_CONFIG_INFO_ALLOC_MEMORY;
         return nullptr;
     }
 
@@ -2454,7 +2454,7 @@ static CJMP_Drawing_FontAliasInfo* InitDrawingAliasInfoSet(
         aliasInfoArray[i].weight = 0;
         i++;
     }
-    code = CJMP_SUCCESS_FONT_CONFIG_INFO;
+    code = SUCCESS_FONT_CONFIG_INFO;
     return aliasInfoArray;
 }
 
@@ -2467,7 +2467,7 @@ static void ResetString(char** ptr)
     (*ptr) = nullptr;
 }
 
-static void ResetDrawingAliasInfoSet(CJMP_Drawing_FontAliasInfo** aliasInfoArray, size_t& aliasInfoSize)
+static void ResetDrawingAliasInfoSet(OH_Drawing_FontAliasInfo** aliasInfoArray, size_t& aliasInfoSize)
 {
     if (aliasInfoArray == nullptr || *aliasInfoArray == nullptr) {
         return;
@@ -2482,20 +2482,20 @@ static void ResetDrawingAliasInfoSet(CJMP_Drawing_FontAliasInfo** aliasInfoArray
     aliasInfoSize = 0;
 }
 
-static CJMP_Drawing_FontAdjustInfo* InitDrawingAdjustInfoSet(
-    const size_t adjustInfoSize, CJMP_Drawing_FontConfigInfoErrorCode& code)
+static OH_Drawing_FontAdjustInfo* InitDrawingAdjustInfoSet(
+    const size_t adjustInfoSize, OH_Drawing_FontConfigInfoErrorCode& code)
 {
     if (!adjustInfoSize) {
-        code = CJMP_SUCCESS_FONT_CONFIG_INFO;
+        code = SUCCESS_FONT_CONFIG_INFO;
         return nullptr;
     }
     if (adjustInfoSize >= std::numeric_limits<int16_t>::max()) {
-        code = CJMP_ERROR_FONT_CONFIG_INFO_ALLOC_MEMORY;
+        code = ERROR_FONT_CONFIG_INFO_ALLOC_MEMORY;
         return nullptr;
     }
-    CJMP_Drawing_FontAdjustInfo* adjustInfoArray = new CJMP_Drawing_FontAdjustInfo[adjustInfoSize];
+    OH_Drawing_FontAdjustInfo* adjustInfoArray = new OH_Drawing_FontAdjustInfo[adjustInfoSize];
     if (adjustInfoArray == nullptr) {
-        code = CJMP_ERROR_FONT_CONFIG_INFO_ALLOC_MEMORY;
+        code = ERROR_FONT_CONFIG_INFO_ALLOC_MEMORY;
         return nullptr;
     }
 
@@ -2504,11 +2504,11 @@ static CJMP_Drawing_FontAdjustInfo* InitDrawingAdjustInfoSet(
         adjustInfoArray[i].to = 0;
         i++;
     }
-    code = CJMP_SUCCESS_FONT_CONFIG_INFO;
+    code = SUCCESS_FONT_CONFIG_INFO;
     return adjustInfoArray;
 }
 
-static void ResetDrawingAdjustInfo(CJMP_Drawing_FontAdjustInfo** adjustInfoArray, size_t& adjustInfoSize)
+static void ResetDrawingAdjustInfo(OH_Drawing_FontAdjustInfo** adjustInfoArray, size_t& adjustInfoSize)
 {
     if (adjustInfoArray == nullptr || *adjustInfoArray == nullptr) {
         return;
@@ -2518,21 +2518,21 @@ static void ResetDrawingAdjustInfo(CJMP_Drawing_FontAdjustInfo** adjustInfoArray
     adjustInfoSize = 0;
 }
 
-static CJMP_Drawing_FontGenericInfo* InitDrawingFontGenericInfoSet(
-    const size_t fontGenericInfoSize, CJMP_Drawing_FontConfigInfoErrorCode& code)
+static OH_Drawing_FontGenericInfo* InitDrawingFontGenericInfoSet(
+    const size_t fontGenericInfoSize, OH_Drawing_FontConfigInfoErrorCode& code)
 {
     if (!fontGenericInfoSize) {
-        code = CJMP_ERROR_FONT_CONFIG_INFO_PARSE_FILE;
+        code = ERROR_FONT_CONFIG_INFO_PARSE_FILE;
         return nullptr;
     }
     if (fontGenericInfoSize >= std::numeric_limits<int16_t>::max()) {
-        code = CJMP_ERROR_FONT_CONFIG_INFO_ALLOC_MEMORY;
+        code = ERROR_FONT_CONFIG_INFO_ALLOC_MEMORY;
         return nullptr;
     }
 
-    CJMP_Drawing_FontGenericInfo* fontGenericInfoArray = new CJMP_Drawing_FontGenericInfo[fontGenericInfoSize];
+    OH_Drawing_FontGenericInfo* fontGenericInfoArray = new OH_Drawing_FontGenericInfo[fontGenericInfoSize];
     if (fontGenericInfoArray == nullptr) {
-        code = CJMP_ERROR_FONT_CONFIG_INFO_ALLOC_MEMORY;
+        code = ERROR_FONT_CONFIG_INFO_ALLOC_MEMORY;
         return nullptr;
     }
 
@@ -2544,11 +2544,11 @@ static CJMP_Drawing_FontGenericInfo* InitDrawingFontGenericInfoSet(
         fontGenericInfoArray[index].adjustInfoSet = nullptr;
         index++;
     }
-    code = CJMP_SUCCESS_FONT_CONFIG_INFO;
+    code = SUCCESS_FONT_CONFIG_INFO;
     return fontGenericInfoArray;
 }
 
-static void ResetDrawingFontGenericInfo(CJMP_Drawing_FontGenericInfo& fontGenericInfo)
+static void ResetDrawingFontGenericInfo(OH_Drawing_FontGenericInfo& fontGenericInfo)
 {
     ResetString(&fontGenericInfo.familyName);
     ResetDrawingAliasInfoSet(&fontGenericInfo.aliasInfoSet, fontGenericInfo.aliasInfoSize);
@@ -2556,7 +2556,7 @@ static void ResetDrawingFontGenericInfo(CJMP_Drawing_FontGenericInfo& fontGeneri
 }
 
 static void ResetDrawingFontGenericInfoSet(
-    CJMP_Drawing_FontGenericInfo** fontGenericInfoArray, size_t& fontGenericInfoSize)
+    OH_Drawing_FontGenericInfo** fontGenericInfoArray, size_t& fontGenericInfoSize)
 {
     if (fontGenericInfoArray == nullptr || *fontGenericInfoArray == nullptr) {
         return;
@@ -2571,20 +2571,20 @@ static void ResetDrawingFontGenericInfoSet(
     fontGenericInfoSize = 0;
 }
 
-static CJMP_Drawing_FontFallbackInfo* InitDrawingDrawingFallbackInfoSet(
-    const size_t fallbackInfoSize, CJMP_Drawing_FontConfigInfoErrorCode& code)
+static OH_Drawing_FontFallbackInfo* InitDrawingDrawingFallbackInfoSet(
+    const size_t fallbackInfoSize, OH_Drawing_FontConfigInfoErrorCode& code)
 {
     if (!fallbackInfoSize) {
-        code = CJMP_SUCCESS_FONT_CONFIG_INFO;
+        code = SUCCESS_FONT_CONFIG_INFO;
         return nullptr;
     }
     if (fallbackInfoSize >= std::numeric_limits<int16_t>::max()) {
-        code = CJMP_ERROR_FONT_CONFIG_INFO_ALLOC_MEMORY;
+        code = ERROR_FONT_CONFIG_INFO_ALLOC_MEMORY;
         return nullptr;
     }
-    CJMP_Drawing_FontFallbackInfo* fallbackInfoArray = new CJMP_Drawing_FontFallbackInfo[fallbackInfoSize];
+    OH_Drawing_FontFallbackInfo* fallbackInfoArray = new OH_Drawing_FontFallbackInfo[fallbackInfoSize];
     if (fallbackInfoArray == nullptr) {
-        code = CJMP_ERROR_FONT_CONFIG_INFO_ALLOC_MEMORY;
+        code = ERROR_FONT_CONFIG_INFO_ALLOC_MEMORY;
         return nullptr;
     }
 
@@ -2593,17 +2593,17 @@ static CJMP_Drawing_FontFallbackInfo* InitDrawingDrawingFallbackInfoSet(
         fallbackInfoArray[i].familyName = nullptr;
         i++;
     }
-    code = CJMP_SUCCESS_FONT_CONFIG_INFO;
+    code = SUCCESS_FONT_CONFIG_INFO;
     return fallbackInfoArray;
 }
 
-static void ResetDrawingFallbackInfo(CJMP_Drawing_FontFallbackInfo& fallbackInfo)
+static void ResetDrawingFallbackInfo(OH_Drawing_FontFallbackInfo& fallbackInfo)
 {
     ResetString(&fallbackInfo.language);
     ResetString(&fallbackInfo.familyName);
 }
 
-static void ResetDrawingFallbackInfoSet(CJMP_Drawing_FontFallbackInfo** fallbackInfoArray, size_t& fallbackInfoSize)
+static void ResetDrawingFallbackInfoSet(OH_Drawing_FontFallbackInfo** fallbackInfoArray, size_t& fallbackInfoSize)
 {
     if (fallbackInfoArray == nullptr || *fallbackInfoArray == nullptr) {
         return;
@@ -2617,20 +2617,20 @@ static void ResetDrawingFallbackInfoSet(CJMP_Drawing_FontFallbackInfo** fallback
     fallbackInfoSize = 0;
 }
 
-static CJMP_Drawing_FontFallbackGroup* InitDrawingFallbackGroupSet(
-    const size_t fallbackGroupSize, CJMP_Drawing_FontConfigInfoErrorCode& code)
+static OH_Drawing_FontFallbackGroup* InitDrawingFallbackGroupSet(
+    const size_t fallbackGroupSize, OH_Drawing_FontConfigInfoErrorCode& code)
 {
     if (!fallbackGroupSize) {
-        code = CJMP_SUCCESS_FONT_CONFIG_INFO;
+        code = SUCCESS_FONT_CONFIG_INFO;
         return nullptr;
     }
     if (fallbackGroupSize >= std::numeric_limits<int16_t>::max()) {
-        code = CJMP_ERROR_FONT_CONFIG_INFO_ALLOC_MEMORY;
+        code = ERROR_FONT_CONFIG_INFO_ALLOC_MEMORY;
         return nullptr;
     }
-    CJMP_Drawing_FontFallbackGroup* fallbackGroupArray = new CJMP_Drawing_FontFallbackGroup[fallbackGroupSize];
+    OH_Drawing_FontFallbackGroup* fallbackGroupArray = new OH_Drawing_FontFallbackGroup[fallbackGroupSize];
     if (fallbackGroupArray == nullptr) {
-        code = CJMP_ERROR_FONT_CONFIG_INFO_ALLOC_MEMORY;
+        code = ERROR_FONT_CONFIG_INFO_ALLOC_MEMORY;
         return nullptr;
     }
 
@@ -2640,17 +2640,17 @@ static CJMP_Drawing_FontFallbackGroup* InitDrawingFallbackGroupSet(
         fallbackGroupArray[i].fallbackInfoSet = nullptr;
         i++;
     }
-    code = CJMP_SUCCESS_FONT_CONFIG_INFO;
+    code = SUCCESS_FONT_CONFIG_INFO;
     return fallbackGroupArray;
 }
 
-static void ResetDrawingFallbackGroup(CJMP_Drawing_FontFallbackGroup& fallbackGroup)
+static void ResetDrawingFallbackGroup(OH_Drawing_FontFallbackGroup& fallbackGroup)
 {
     ResetString(&fallbackGroup.groupName);
     ResetDrawingFallbackInfoSet(&fallbackGroup.fallbackInfoSet, fallbackGroup.fallbackInfoSize);
 }
 
-static void ResetDrawingFallbackGroupSet(CJMP_Drawing_FontFallbackGroup** fallbackGroupArray, size_t& fallbackGroupSize)
+static void ResetDrawingFallbackGroupSet(OH_Drawing_FontFallbackGroup** fallbackGroupArray, size_t& fallbackGroupSize)
 {
     if (fallbackGroupArray == nullptr || *fallbackGroupArray == nullptr) {
         return;
@@ -2664,9 +2664,9 @@ static void ResetDrawingFallbackGroupSet(CJMP_Drawing_FontFallbackGroup** fallba
     fallbackGroupSize = 0;
 }
 
-static CJMP_Drawing_FontConfigInfo* InitDrawingFontConfigJsonInfo()
+static OH_Drawing_FontConfigInfo* InitDrawingFontConfigJsonInfo()
 {
-    CJMP_Drawing_FontConfigInfo* drawFontCfgInfo = new CJMP_Drawing_FontConfigInfo;
+    OH_Drawing_FontConfigInfo* drawFontCfgInfo = new OH_Drawing_FontConfigInfo;
     if (drawFontCfgInfo == nullptr) {
         return nullptr;
     }
@@ -2715,7 +2715,7 @@ static void ResetStringArray(char*** ptr, size_t& charArraySize)
     charArraySize = 0;
 }
 
-static void ResetDrawingFontConfigJsonInfo(CJMP_Drawing_FontConfigInfo** drawFontCfgInfo)
+static void ResetDrawingFontConfigJsonInfo(OH_Drawing_FontConfigInfo** drawFontCfgInfo)
 {
     if (drawFontCfgInfo == nullptr || *drawFontCfgInfo == nullptr) {
         return;
@@ -2725,21 +2725,21 @@ static void ResetDrawingFontConfigJsonInfo(CJMP_Drawing_FontConfigInfo** drawFon
 }
 
 static bool CopyDrawingFontDirSet(char*** drawFontDirSet, size_t& fontDirSize,
-    const std::vector<std::string>& fontDirSet, CJMP_Drawing_FontConfigInfoErrorCode& code)
+    const std::vector<std::string>& fontDirSet, OH_Drawing_FontConfigInfoErrorCode& code)
 {
     if (!drawFontDirSet) {
-        code = CJMP_ERROR_FONT_CONFIG_INFO_ALLOC_MEMORY;
+        code = ERROR_FONT_CONFIG_INFO_ALLOC_MEMORY;
         return false;
     }
     if (fontDirSet.empty()) {
-        code = CJMP_ERROR_FONT_CONFIG_INFO_PARSE_FILE;
+        code = ERROR_FONT_CONFIG_INFO_PARSE_FILE;
         return false;
     }
 
     size_t size = fontDirSet.size();
     (*drawFontDirSet) = InitStringArray(size);
     if (!(*drawFontDirSet)) {
-        code = CJMP_ERROR_FONT_CONFIG_INFO_ALLOC_MEMORY;
+        code = ERROR_FONT_CONFIG_INFO_ALLOC_MEMORY;
         return false;
     }
 
@@ -2758,23 +2758,23 @@ static bool CopyDrawingFontDirSet(char*** drawFontDirSet, size_t& fontDirSize,
     return true;
 }
 
-static bool CopyDrawingAliasInfo(CJMP_Drawing_FontAliasInfo& drawAliasInfo, const TextEngine::AliasInfo& aliasInfo,
-    CJMP_Drawing_FontConfigInfoErrorCode& code)
+static bool CopyDrawingAliasInfo(OH_Drawing_FontAliasInfo& drawAliasInfo, const TextEngine::AliasInfo& aliasInfo,
+    OH_Drawing_FontConfigInfoErrorCode& code)
 {
     bool result = CopyStrData(&drawAliasInfo.familyName, aliasInfo.familyName, &code);
     if (!result) {
         return false;
     }
     drawAliasInfo.weight = aliasInfo.weight;
-    code = CJMP_SUCCESS_FONT_CONFIG_INFO;
+    code = SUCCESS_FONT_CONFIG_INFO;
     return true;
 }
 
-static bool CopyDrawingAliasInfoSet(CJMP_Drawing_FontAliasInfo** drawAliasInfoSet, size_t& aliasInfoSize,
-    const std::vector<TextEngine::AliasInfo>& aliasSet, CJMP_Drawing_FontConfigInfoErrorCode& code)
+static bool CopyDrawingAliasInfoSet(OH_Drawing_FontAliasInfo** drawAliasInfoSet, size_t& aliasInfoSize,
+    const std::vector<TextEngine::AliasInfo>& aliasSet, OH_Drawing_FontConfigInfoErrorCode& code)
 {
     if (!drawAliasInfoSet) {
-        code = CJMP_ERROR_FONT_CONFIG_INFO_ALLOC_MEMORY;
+        code = ERROR_FONT_CONFIG_INFO_ALLOC_MEMORY;
         return false;
     }
 
@@ -2800,17 +2800,17 @@ static bool CopyDrawingAliasInfoSet(CJMP_Drawing_FontAliasInfo** drawAliasInfoSe
     return true;
 }
 
-static void CopyDrawingAdjustInfo(CJMP_Drawing_FontAdjustInfo& drawAdjustInfo, const TextEngine::AdjustInfo& adjustInfo)
+static void CopyDrawingAdjustInfo(OH_Drawing_FontAdjustInfo& drawAdjustInfo, const TextEngine::AdjustInfo& adjustInfo)
 {
     drawAdjustInfo.weight = adjustInfo.origValue;
     drawAdjustInfo.to = adjustInfo.newValue;
 }
 
-static bool CopyDrawingAdjustSet(CJMP_Drawing_FontAdjustInfo** drawAdjustInfoSet, size_t& adjustInfoSize,
-    const std::vector<TextEngine::AdjustInfo>& adjustSet, CJMP_Drawing_FontConfigInfoErrorCode& code)
+static bool CopyDrawingAdjustSet(OH_Drawing_FontAdjustInfo** drawAdjustInfoSet, size_t& adjustInfoSize,
+    const std::vector<TextEngine::AdjustInfo>& adjustSet, OH_Drawing_FontConfigInfoErrorCode& code)
 {
     if (!drawAdjustInfoSet) {
-        code = CJMP_ERROR_FONT_CONFIG_INFO_ALLOC_MEMORY;
+        code = ERROR_FONT_CONFIG_INFO_ALLOC_MEMORY;
         return false;
     }
 
@@ -2829,12 +2829,12 @@ static bool CopyDrawingAdjustSet(CJMP_Drawing_FontAdjustInfo** drawAdjustInfoSet
             return false;
         }
     }
-    code = CJMP_SUCCESS_FONT_CONFIG_INFO;
+    code = SUCCESS_FONT_CONFIG_INFO;
     return true;
 }
 
-static bool CopyDrawingFontGenericInfo(CJMP_Drawing_FontGenericInfo& drawFontGenericInfo,
-    const TextEngine::FontGenericInfo& genericInfo, CJMP_Drawing_FontConfigInfoErrorCode& code)
+static bool CopyDrawingFontGenericInfo(OH_Drawing_FontGenericInfo& drawFontGenericInfo,
+    const TextEngine::FontGenericInfo& genericInfo, OH_Drawing_FontConfigInfoErrorCode& code)
 {
     bool result = CopyStrData(&drawFontGenericInfo.familyName, genericInfo.familyName, &code);
     if (!result) {
@@ -2855,12 +2855,12 @@ static bool CopyDrawingFontGenericInfo(CJMP_Drawing_FontGenericInfo& drawFontGen
     return true;
 }
 
-static bool CopyDrawingFontGenericInfoSetInner(CJMP_Drawing_FontGenericInfo** fontGenericInfoSet,
+static bool CopyDrawingFontGenericInfoSetInner(OH_Drawing_FontGenericInfo** fontGenericInfoSet,
     size_t& fontGenericInfoSize, const std::vector<TextEngine::FontGenericInfo>& genericSet,
-    CJMP_Drawing_FontConfigInfoErrorCode& code)
+    OH_Drawing_FontConfigInfoErrorCode& code)
 {
     if (!fontGenericInfoSet || !(*fontGenericInfoSet)) {
-        code = CJMP_ERROR_FONT_CONFIG_INFO_ALLOC_MEMORY;
+        code = ERROR_FONT_CONFIG_INFO_ALLOC_MEMORY;
         return false;
     }
     size_t genericInfoNum = 0;
@@ -2879,12 +2879,12 @@ static bool CopyDrawingFontGenericInfoSetInner(CJMP_Drawing_FontGenericInfo** fo
         ResetDrawingFontGenericInfoSet(fontGenericInfoSet, fontGenericInfoSize);
         return false;
     }
-    code = CJMP_SUCCESS_FONT_CONFIG_INFO;
+    code = SUCCESS_FONT_CONFIG_INFO;
     return true;
 }
 
-static bool CopyDrawingFallbackInfo(CJMP_Drawing_FontFallbackInfo& drawFallbackInfo,
-    const TextEngine::FallbackInfo& fallbackInfo, CJMP_Drawing_FontConfigInfoErrorCode& code)
+static bool CopyDrawingFallbackInfo(OH_Drawing_FontFallbackInfo& drawFallbackInfo,
+    const TextEngine::FallbackInfo& fallbackInfo, OH_Drawing_FontConfigInfoErrorCode& code)
 {
     if (!fallbackInfo.font.empty() && !CopyStrData(&drawFallbackInfo.language, fallbackInfo.font, &code)) {
         return false;
@@ -2896,8 +2896,8 @@ static bool CopyDrawingFallbackInfo(CJMP_Drawing_FontFallbackInfo& drawFallbackI
     return true;
 }
 
-static bool CopyDrawingFallbackGroup(CJMP_Drawing_FontFallbackGroup& drawFallbackGroup,
-    const TextEngine::FallbackGroup& fallbackGroup, CJMP_Drawing_FontConfigInfoErrorCode& code)
+static bool CopyDrawingFallbackGroup(OH_Drawing_FontFallbackGroup& drawFallbackGroup,
+    const TextEngine::FallbackGroup& fallbackGroup, OH_Drawing_FontConfigInfoErrorCode& code)
 {
     if (!fallbackGroup.groupName.empty()) {
         if (!CopyStrData(&drawFallbackGroup.groupName, fallbackGroup.groupName, &code)) {
@@ -2906,7 +2906,7 @@ static bool CopyDrawingFallbackGroup(CJMP_Drawing_FontFallbackGroup& drawFallbac
     }
     auto& fallbackInfoSet = fallbackGroup.fallbackInfoSet;
     if (fallbackInfoSet.empty()) {
-        code = CJMP_SUCCESS_FONT_CONFIG_INFO;
+        code = SUCCESS_FONT_CONFIG_INFO;
         return true;
     }
     drawFallbackGroup.fallbackInfoSet = InitDrawingDrawingFallbackInfoSet(fallbackInfoSet.size(), code);
@@ -2931,12 +2931,12 @@ static bool CopyDrawingFallbackGroup(CJMP_Drawing_FontFallbackGroup& drawFallbac
     return true;
 }
 
-static bool CopyDrawingFallbackGroupSetInner(CJMP_Drawing_FontFallbackGroup** drawFallbackGroupSet,
+static bool CopyDrawingFallbackGroupSetInner(OH_Drawing_FontFallbackGroup** drawFallbackGroupSet,
     size_t& fallbackGroupSize, const std::vector<TextEngine::FallbackGroup>& fallbackGroupSet,
-    CJMP_Drawing_FontConfigInfoErrorCode& code)
+    OH_Drawing_FontConfigInfoErrorCode& code)
 {
     if (!drawFallbackGroupSet) {
-        code = CJMP_ERROR_FONT_CONFIG_INFO_ALLOC_MEMORY;
+        code = ERROR_FONT_CONFIG_INFO_ALLOC_MEMORY;
         return false;
     }
     (*drawFallbackGroupSet) = InitDrawingFallbackGroupSet(fallbackGroupSet.size(), code);
@@ -2962,11 +2962,11 @@ static bool CopyDrawingFallbackGroupSetInner(CJMP_Drawing_FontFallbackGroup** dr
     return true;
 }
 
-static bool CopyDrawingFontGenericInfoSet(CJMP_Drawing_FontConfigInfo** drawFontCfgInfo,
-    const std::vector<TextEngine::FontGenericInfo>& genericSet, CJMP_Drawing_FontConfigInfoErrorCode& code)
+static bool CopyDrawingFontGenericInfoSet(OH_Drawing_FontConfigInfo** drawFontCfgInfo,
+    const std::vector<TextEngine::FontGenericInfo>& genericSet, OH_Drawing_FontConfigInfoErrorCode& code)
 {
     if (!drawFontCfgInfo || !(*drawFontCfgInfo)) {
-        code = CJMP_ERROR_FONT_CONFIG_INFO_ALLOC_MEMORY;
+        code = ERROR_FONT_CONFIG_INFO_ALLOC_MEMORY;
         return false;
     }
 
@@ -2988,16 +2988,16 @@ static bool CopyDrawingFontGenericInfoSet(CJMP_Drawing_FontConfigInfo** drawFont
     return true;
 }
 
-static bool CopyDrawingFallbackGroupSet(CJMP_Drawing_FontConfigInfo** drawFontCfgInfo,
-    const std::vector<TextEngine::FallbackGroup>& fallbackGroupSet, CJMP_Drawing_FontConfigInfoErrorCode& code)
+static bool CopyDrawingFallbackGroupSet(OH_Drawing_FontConfigInfo** drawFontCfgInfo,
+    const std::vector<TextEngine::FallbackGroup>& fallbackGroupSet, OH_Drawing_FontConfigInfoErrorCode& code)
 {
     if (!drawFontCfgInfo || !(*drawFontCfgInfo)) {
-        code = CJMP_ERROR_FONT_CONFIG_INFO_ALLOC_MEMORY;
+        code = ERROR_FONT_CONFIG_INFO_ALLOC_MEMORY;
         return false;
     }
 
     if (fallbackGroupSet.empty()) {
-        code = CJMP_SUCCESS_FONT_CONFIG_INFO;
+        code = SUCCESS_FONT_CONFIG_INFO;
         return true;
     }
     bool result = CopyDrawingFallbackGroupSetInner(
@@ -3012,25 +3012,25 @@ static bool CopyDrawingFallbackGroupSet(CJMP_Drawing_FontConfigInfo** drawFontCf
     return true;
 }
 
-CJMP_Drawing_FontConfigInfo* CJMP_Drawing_GetSystemFontConfigInfo(CJMP_Drawing_FontConfigInfoErrorCode* errorCode)
+OH_Drawing_FontConfigInfo* OH_Drawing_GetSystemFontConfigInfo(OH_Drawing_FontConfigInfoErrorCode* errorCode)
 {
-    CJMP_Drawing_FontConfigInfoErrorCode code = CJMP_ERROR_FONT_CONFIG_INFO_UNKNOWN;
+    OH_Drawing_FontConfigInfoErrorCode code = ERROR_FONT_CONFIG_INFO_UNKNOWN;
     TextEngine::FontConfigJson fontConfigJson;
     int res = fontConfigJson.ParseFile();
     if (res) {
-        code = CJMP_ERROR_FONT_CONFIG_INFO_PARSE_FILE;
+        code = ERROR_FONT_CONFIG_INFO_PARSE_FILE;
         SetFontConfigInfoErrorCode(code, errorCode);
         return nullptr;
     }
     auto fontCfgJsonInfo = fontConfigJson.GetFontConfigJsonInfo();
     if (!fontCfgJsonInfo) {
-        SetFontConfigInfoErrorCode(CJMP_Drawing_FontConfigInfoErrorCode::CJMP_ERROR_FONT_CONFIG_INFO_PARSE_FILE, errorCode);
+        SetFontConfigInfoErrorCode(OH_Drawing_FontConfigInfoErrorCode::ERROR_FONT_CONFIG_INFO_PARSE_FILE, errorCode);
         return nullptr;
     }
 
-    CJMP_Drawing_FontConfigInfo* drawFontCfgInfo = InitDrawingFontConfigJsonInfo();
+    OH_Drawing_FontConfigInfo* drawFontCfgInfo = InitDrawingFontConfigJsonInfo();
     if (!drawFontCfgInfo) {
-        SetFontConfigInfoErrorCode(CJMP_Drawing_FontConfigInfoErrorCode::CJMP_ERROR_FONT_CONFIG_INFO_ALLOC_MEMORY, errorCode);
+        SetFontConfigInfoErrorCode(OH_Drawing_FontConfigInfoErrorCode::ERROR_FONT_CONFIG_INFO_ALLOC_MEMORY, errorCode);
         return nullptr;
     }
 
@@ -3053,7 +3053,7 @@ CJMP_Drawing_FontConfigInfo* CJMP_Drawing_GetSystemFontConfigInfo(CJMP_Drawing_F
     return drawFontCfgInfo;
 }
 
-void CJMP_Drawing_DestroySystemFontConfigInfo(CJMP_Drawing_FontConfigInfo* drawFontCfgInfo)
+void OH_Drawing_DestroySystemFontConfigInfo(OH_Drawing_FontConfigInfo* drawFontCfgInfo)
 {
     if (drawFontCfgInfo == nullptr) {
         return;
@@ -3065,7 +3065,7 @@ void CJMP_Drawing_DestroySystemFontConfigInfo(CJMP_Drawing_FontConfigInfo* drawF
     delete drawFontCfgInfo;
 }
 
-bool CJMP_Drawing_TextStyleIsEqual(const CJMP_Drawing_TextStyle* style, const CJMP_Drawing_TextStyle* comparedStyle)
+bool OH_Drawing_TextStyleIsEqual(const OH_Drawing_TextStyle* style, const OH_Drawing_TextStyle* comparedStyle)
 {
     auto convertStyle = ConvertToOriginalText<const OHOS::Rosen::TextStyle>(style);
     auto convertComparedStyle = ConvertToOriginalText<const OHOS::Rosen::TextStyle>(comparedStyle);
@@ -3079,7 +3079,7 @@ bool CJMP_Drawing_TextStyleIsEqual(const CJMP_Drawing_TextStyle* style, const CJ
     return convertStyle == convertComparedStyle || *convertStyle == *convertComparedStyle;
 }
 
-bool CJMP_Drawing_TextStyleIsEqualByFont(const CJMP_Drawing_TextStyle* style, const CJMP_Drawing_TextStyle* comparedStyle)
+bool OH_Drawing_TextStyleIsEqualByFont(const OH_Drawing_TextStyle* style, const OH_Drawing_TextStyle* comparedStyle)
 {
     auto convertStyle = ConvertToOriginalText<const OHOS::Rosen::TextStyle>(style);
     auto convertComparedStyle = ConvertToOriginalText<const OHOS::Rosen::TextStyle>(comparedStyle);
@@ -3089,8 +3089,8 @@ bool CJMP_Drawing_TextStyleIsEqualByFont(const CJMP_Drawing_TextStyle* style, co
     return convertStyle->EqualByFonts(*convertComparedStyle);
 }
 
-bool CJMP_Drawing_TextStyleIsAttributeMatched(const CJMP_Drawing_TextStyle* style,
-    const CJMP_Drawing_TextStyle* comparedStyle, CJMP_Drawing_TextStyleType textStyleType)
+bool OH_Drawing_TextStyleIsAttributeMatched(const OH_Drawing_TextStyle* style,
+    const OH_Drawing_TextStyle* comparedStyle, OH_Drawing_TextStyleType textStyleType)
 {
     auto convertStyle = ConvertToOriginalText<const OHOS::Rosen::TextStyle>(style);
     auto convertComparedStyle = ConvertToOriginalText<const OHOS::Rosen::TextStyle>(comparedStyle);
@@ -3100,7 +3100,7 @@ bool CJMP_Drawing_TextStyleIsAttributeMatched(const CJMP_Drawing_TextStyle* styl
     return convertStyle->MatchOneAttribute(static_cast<StyleType>(textStyleType), *convertComparedStyle);
 }
 
-void CJMP_Drawing_TextStyleSetPlaceholder(CJMP_Drawing_TextStyle* style)
+void OH_Drawing_TextStyleSetPlaceholder(OH_Drawing_TextStyle* style)
 {
     TextStyle* textStyle = ConvertToOriginalText<TextStyle>(style);
     if (textStyle == nullptr) {
@@ -3109,7 +3109,7 @@ void CJMP_Drawing_TextStyleSetPlaceholder(CJMP_Drawing_TextStyle* style)
     textStyle->isPlaceholder = true;
 }
 
-bool CJMP_Drawing_TextStyleIsPlaceholder(CJMP_Drawing_TextStyle* style)
+bool OH_Drawing_TextStyleIsPlaceholder(OH_Drawing_TextStyle* style)
 {
     TextStyle* textStyle = ConvertToOriginalText<TextStyle>(style);
     if (textStyle == nullptr) {
@@ -3118,16 +3118,16 @@ bool CJMP_Drawing_TextStyleIsPlaceholder(CJMP_Drawing_TextStyle* style)
     return textStyle->isPlaceholder;
 }
 
-CJMP_Drawing_TextAlign CJMP_Drawing_TypographyStyleGetEffectiveAlignment(CJMP_Drawing_TypographyStyle* style)
+OH_Drawing_TextAlign OH_Drawing_TypographyStyleGetEffectiveAlignment(OH_Drawing_TypographyStyle* style)
 {
     TypographyStyle* typographyStyle = ConvertToOriginalText<TypographyStyle>(style);
     if (typographyStyle == nullptr) {
-        return CJMP_TEXT_ALIGN_START;
+        return TEXT_ALIGN_START;
     }
-    return static_cast<CJMP_Drawing_TextAlign>(typographyStyle->GetEffectiveAlign());
+    return static_cast<OH_Drawing_TextAlign>(typographyStyle->GetEffectiveAlign());
 }
 
-bool CJMP_Drawing_TypographyStyleIsHintEnabled(CJMP_Drawing_TypographyStyle* style)
+bool OH_Drawing_TypographyStyleIsHintEnabled(OH_Drawing_TypographyStyle* style)
 {
     TypographyStyle* typographyStyle = ConvertToOriginalText<TypographyStyle>(style);
     if (typographyStyle == nullptr) {
@@ -3136,23 +3136,23 @@ bool CJMP_Drawing_TypographyStyleIsHintEnabled(CJMP_Drawing_TypographyStyle* sty
     return typographyStyle->hintingIsOn;
 }
 
-void CJMP_Drawing_SetTypographyStyleTextStrutStyle(CJMP_Drawing_TypographyStyle* style, CJMP_Drawing_StrutStyle* strutstyle)
+void OH_Drawing_SetTypographyStyleTextStrutStyle(OH_Drawing_TypographyStyle* style, OH_Drawing_StrutStyle* strutstyle)
 {
     if (style == nullptr || strutstyle == nullptr) {
         return;
     }
-    CJMP_Drawing_SetTypographyTextLineStyleFontWeight(style, strutstyle->weight);
-    CJMP_Drawing_SetTypographyTextLineStyleFontStyle(style, strutstyle->style);
-    CJMP_Drawing_SetTypographyTextLineStyleFontFamilies(
+    OH_Drawing_SetTypographyTextLineStyleFontWeight(style, strutstyle->weight);
+    OH_Drawing_SetTypographyTextLineStyleFontStyle(style, strutstyle->style);
+    OH_Drawing_SetTypographyTextLineStyleFontFamilies(
         style, strutstyle->familiesSize, const_cast<const char**>(strutstyle->families));
-    CJMP_Drawing_SetTypographyTextLineStyleFontSize(style, strutstyle->size);
-    CJMP_Drawing_SetTypographyTextLineStyleFontHeight(style, strutstyle->heightScale);
-    CJMP_Drawing_SetTypographyTextLineStyleHalfLeading(style, strutstyle->halfLeading);
-    CJMP_Drawing_SetTypographyTextLineStyleSpacingScale(style, strutstyle->leading);
-    CJMP_Drawing_SetTypographyTextLineStyleOnly(style, strutstyle->forceStrutHeight);
+    OH_Drawing_SetTypographyTextLineStyleFontSize(style, strutstyle->size);
+    OH_Drawing_SetTypographyTextLineStyleFontHeight(style, strutstyle->heightScale);
+    OH_Drawing_SetTypographyTextLineStyleHalfLeading(style, strutstyle->halfLeading);
+    OH_Drawing_SetTypographyTextLineStyleSpacingScale(style, strutstyle->leading);
+    OH_Drawing_SetTypographyTextLineStyleOnly(style, strutstyle->forceStrutHeight);
 }
 
-void CJMP_Drawing_TypographyStyleDestroyStrutStyle(CJMP_Drawing_StrutStyle* strutstyle)
+void OH_Drawing_TypographyStyleDestroyStrutStyle(OH_Drawing_StrutStyle* strutstyle)
 {
     if (strutstyle == nullptr) {
         return;
@@ -3172,18 +3172,18 @@ void CJMP_Drawing_TypographyStyleDestroyStrutStyle(CJMP_Drawing_StrutStyle* stru
     strutstyle = nullptr;
 }
 
-CJMP_Drawing_StrutStyle* CJMP_Drawing_TypographyStyleGetStrutStyle(CJMP_Drawing_TypographyStyle* style)
+OH_Drawing_StrutStyle* OH_Drawing_TypographyStyleGetStrutStyle(OH_Drawing_TypographyStyle* style)
 {
     TypographyStyle* typographyStyle = ConvertToOriginalText<TypographyStyle>(style);
     if (typographyStyle == nullptr) {
         return nullptr;
     }
-    CJMP_Drawing_StrutStyle* strutstyle = new CJMP_Drawing_StrutStyle();
+    OH_Drawing_StrutStyle* strutstyle = new OH_Drawing_StrutStyle();
     if (strutstyle == nullptr) {
         return nullptr;
     }
-    strutstyle->weight = (CJMP_Drawing_FontWeight)(typographyStyle->lineStyleFontWeight);
-    strutstyle->style = (CJMP_Drawing_FontStyle)(typographyStyle->lineStyleFontStyle);
+    strutstyle->weight = (OH_Drawing_FontWeight)(typographyStyle->lineStyleFontWeight);
+    strutstyle->style = (OH_Drawing_FontStyle)(typographyStyle->lineStyleFontStyle);
     strutstyle->size = typographyStyle->lineStyleFontSize;
     strutstyle->heightScale = typographyStyle->lineStyleHeightScale;
     strutstyle->heightOverride = typographyStyle->lineStyleHeightOnly;
@@ -3223,7 +3223,7 @@ CJMP_Drawing_StrutStyle* CJMP_Drawing_TypographyStyleGetStrutStyle(CJMP_Drawing_
     return strutstyle;
 }
 
-bool CJMP_Drawing_TypographyStyleStrutStyleEquals(CJMP_Drawing_StrutStyle* from, CJMP_Drawing_StrutStyle* to)
+bool OH_Drawing_TypographyStyleStrutStyleEquals(OH_Drawing_StrutStyle* from, OH_Drawing_StrutStyle* to)
 {
     if (from == nullptr || to == nullptr) {
         return false;
@@ -3242,7 +3242,7 @@ bool CJMP_Drawing_TypographyStyleStrutStyleEquals(CJMP_Drawing_StrutStyle* from,
     return false;
 }
 
-void CJMP_Drawing_TypographyStyleSetHintsEnabled(CJMP_Drawing_TypographyStyle* style, bool hintsEnabled)
+void OH_Drawing_TypographyStyleSetHintsEnabled(OH_Drawing_TypographyStyle* style, bool hintsEnabled)
 {
     TypographyStyle* typographyStyle = ConvertToOriginalText<TypographyStyle>(style);
     if (typographyStyle == nullptr) {
@@ -3251,8 +3251,8 @@ void CJMP_Drawing_TypographyStyleSetHintsEnabled(CJMP_Drawing_TypographyStyle* s
     typographyStyle->hintingIsOn = hintsEnabled;
 }
 
-CJMP_Drawing_Font_Metrics* CJMP_Drawing_TypographyGetLineFontMetrics(
-    CJMP_Drawing_Typography* typography, size_t lineNumber, size_t* fontMetricsSize)
+OH_Drawing_Font_Metrics* OH_Drawing_TypographyGetLineFontMetrics(
+    OH_Drawing_Typography* typography, size_t lineNumber, size_t* fontMetricsSize)
 {
     if (!typography || !fontMetricsSize || !lineNumber) {
         return nullptr;
@@ -3264,7 +3264,7 @@ CJMP_Drawing_Font_Metrics* CJMP_Drawing_TypographyGetLineFontMetrics(
         return nullptr;
     }
 
-    CJMP_Drawing_Font_Metrics* fontMetrics = new CJMP_Drawing_Font_Metrics[grabFontMetrics.size()];
+    OH_Drawing_Font_Metrics* fontMetrics = new OH_Drawing_Font_Metrics[grabFontMetrics.size()];
     if (fontMetrics == nullptr || !grabFontMetrics.size()) {
         if (fontMetrics != nullptr) {
             delete[] fontMetrics;
@@ -3278,7 +3278,7 @@ CJMP_Drawing_Font_Metrics* CJMP_Drawing_TypographyGetLineFontMetrics(
     return fontMetrics;
 }
 
-void CJMP_Drawing_TypographyDestroyLineFontMetrics(CJMP_Drawing_Font_Metrics* lineFontMetric)
+void OH_Drawing_TypographyDestroyLineFontMetrics(OH_Drawing_Font_Metrics* lineFontMetric)
 {
     if (!lineFontMetric) {
         return;
@@ -3287,16 +3287,16 @@ void CJMP_Drawing_TypographyDestroyLineFontMetrics(CJMP_Drawing_Font_Metrics* li
     lineFontMetric = nullptr;
 }
 
-static FontStyle GetFontStyle(CJMP_Drawing_FontStyle style)
+static FontStyle GetFontStyle(OH_Drawing_FontStyle style)
 {
     FontStyle fontStyle;
     switch (style) {
-        case CJMP_FONT_STYLE_NORMAL: {
+        case FONT_STYLE_NORMAL: {
             fontStyle = FontStyle::NORMAL;
             break;
         }
-        case CJMP_FONT_STYLE_ITALIC:
-        case CJMP_FONT_STYLE_OBLIQUE: {
+        case FONT_STYLE_ITALIC:
+        case FONT_STYLE_OBLIQUE: {
             fontStyle = FontStyle::ITALIC;
             break;
         }
@@ -3307,43 +3307,43 @@ static FontStyle GetFontStyle(CJMP_Drawing_FontStyle style)
     return fontStyle;
 }
 
-static FontWeight GetFontWeight(CJMP_Drawing_FontWeight weight)
+static FontWeight GetFontWeight(OH_Drawing_FontWeight weight)
 {
     FontWeight fontWeight;
     switch (weight) {
-        case CJMP_FONT_WEIGHT_100: {
+        case FONT_WEIGHT_100: {
             fontWeight = FontWeight::W100;
             break;
         }
-        case CJMP_FONT_WEIGHT_200: {
+        case FONT_WEIGHT_200: {
             fontWeight = FontWeight::W200;
             break;
         }
-        case CJMP_FONT_WEIGHT_300: {
+        case FONT_WEIGHT_300: {
             fontWeight = FontWeight::W300;
             break;
         }
-        case CJMP_FONT_WEIGHT_400: {
+        case FONT_WEIGHT_400: {
             fontWeight = FontWeight::W400;
             break;
         }
-        case CJMP_FONT_WEIGHT_500: {
+        case FONT_WEIGHT_500: {
             fontWeight = FontWeight::W500;
             break;
         }
-        case CJMP_FONT_WEIGHT_600: {
+        case FONT_WEIGHT_600: {
             fontWeight = FontWeight::W600;
             break;
         }
-        case CJMP_FONT_WEIGHT_700: {
+        case FONT_WEIGHT_700: {
             fontWeight = FontWeight::W700;
             break;
         }
-        case CJMP_FONT_WEIGHT_800: {
+        case FONT_WEIGHT_800: {
             fontWeight = FontWeight::W800;
             break;
         }
-        case CJMP_FONT_WEIGHT_900: {
+        case FONT_WEIGHT_900: {
             fontWeight = FontWeight::W900;
             break;
         }
@@ -3354,43 +3354,43 @@ static FontWeight GetFontWeight(CJMP_Drawing_FontWeight weight)
     return fontWeight;
 }
 
-static FontWidth GetFontWidth(CJMP_Drawing_FontWidth width)
+static FontWidth GetFontWidth(OH_Drawing_FontWidth width)
 {
     FontWidth fontWidth;
     switch (width) {
-        case CJMP_FONT_WIDTH_ULTRA_CONDENSED: {
+        case FONT_WIDTH_ULTRA_CONDENSED: {
             fontWidth = FontWidth::ULTRA_CONDENSED;
             break;
         }
-        case CJMP_FONT_WIDTH_EXTRA_CONDENSED: {
+        case FONT_WIDTH_EXTRA_CONDENSED: {
             fontWidth = FontWidth::EXTRA_CONDENSED;
             break;
         }
-        case CJMP_FONT_WIDTH_CONDENSED: {
+        case FONT_WIDTH_CONDENSED: {
             fontWidth = FontWidth::CONDENSED;
             break;
         }
-        case CJMP_FONT_WIDTH_SEMI_CONDENSED: {
+        case FONT_WIDTH_SEMI_CONDENSED: {
             fontWidth = FontWidth::SEMI_CONDENSED;
             break;
         }
-        case CJMP_FONT_WIDTH_NORMAL: {
+        case FONT_WIDTH_NORMAL: {
             fontWidth = FontWidth::NORMAL;
             break;
         }
-        case CJMP_FONT_WIDTH_SEMI_EXPANDED: {
+        case FONT_WIDTH_SEMI_EXPANDED: {
             fontWidth = FontWidth::SEMI_EXPANDED;
             break;
         }
-        case CJMP_FONT_WIDTH_EXPANDED: {
+        case FONT_WIDTH_EXPANDED: {
             fontWidth = FontWidth::EXPANDED;
             break;
         }
-        case CJMP_FONT_WIDTH_EXTRA_EXPANDED: {
+        case FONT_WIDTH_EXTRA_EXPANDED: {
             fontWidth = FontWidth::EXTRA_EXPANDED;
             break;
         }
-        case CJMP_FONT_WIDTH_ULTRA_EXPANDED: {
+        case FONT_WIDTH_ULTRA_EXPANDED: {
             fontWidth = FontWidth::ULTRA_EXPANDED;
             break;
         }
@@ -3400,8 +3400,8 @@ static FontWidth GetFontWidth(CJMP_Drawing_FontWidth width)
     }
     return fontWidth;
 }
-void CJMP_Drawing_SetTextStyleFontStyleStruct(
-    CJMP_Drawing_TextStyle* drawingTextStyle, CJMP_Drawing_FontStyleStruct fontStyle)
+void OH_Drawing_SetTextStyleFontStyleStruct(
+    OH_Drawing_TextStyle* drawingTextStyle, OH_Drawing_FontStyleStruct fontStyle)
 {
     TextStyle* style = ConvertToOriginalText<TextStyle>(drawingTextStyle);
     if (style == nullptr) {
@@ -3412,24 +3412,24 @@ void CJMP_Drawing_SetTextStyleFontStyleStruct(
     style->fontStyle = GetFontStyle(fontStyle.slant);
 }
 
-CJMP_Drawing_FontStyleStruct CJMP_Drawing_TextStyleGetFontStyleStruct(CJMP_Drawing_TextStyle* drawingTextStyle)
+OH_Drawing_FontStyleStruct OH_Drawing_TextStyleGetFontStyleStruct(OH_Drawing_TextStyle* drawingTextStyle)
 {
-    CJMP_Drawing_FontStyleStruct fontStyle;
+    OH_Drawing_FontStyleStruct fontStyle;
     TextStyle* style = ConvertToOriginalText<TextStyle>(drawingTextStyle);
     if (style == nullptr) {
-        fontStyle.weight = CJMP_FONT_WEIGHT_400;
-        fontStyle.width = CJMP_FONT_WIDTH_NORMAL;
-        fontStyle.slant = CJMP_FONT_STYLE_NORMAL;
+        fontStyle.weight = FONT_WEIGHT_400;
+        fontStyle.width = FONT_WIDTH_NORMAL;
+        fontStyle.slant = FONT_STYLE_NORMAL;
         return fontStyle;
     }
-    fontStyle.weight = static_cast<CJMP_Drawing_FontWeight>(style->fontWeight);
-    fontStyle.width = static_cast<CJMP_Drawing_FontWidth>(style->fontWidth);
-    fontStyle.slant = static_cast<CJMP_Drawing_FontStyle>(style->fontStyle);
+    fontStyle.weight = static_cast<OH_Drawing_FontWeight>(style->fontWeight);
+    fontStyle.width = static_cast<OH_Drawing_FontWidth>(style->fontWidth);
+    fontStyle.slant = static_cast<OH_Drawing_FontStyle>(style->fontStyle);
     return fontStyle;
 }
 
-void CJMP_Drawing_SetTypographyStyleFontStyleStruct(
-    CJMP_Drawing_TypographyStyle* drawingStyle, CJMP_Drawing_FontStyleStruct fontStyle)
+void OH_Drawing_SetTypographyStyleFontStyleStruct(
+    OH_Drawing_TypographyStyle* drawingStyle, OH_Drawing_FontStyleStruct fontStyle)
 {
     TypographyStyle* style = ConvertToOriginalText<TypographyStyle>(drawingStyle);
     if (style == nullptr) {
@@ -3440,23 +3440,23 @@ void CJMP_Drawing_SetTypographyStyleFontStyleStruct(
     style->fontStyle = GetFontStyle(fontStyle.slant);
 }
 
-CJMP_Drawing_FontStyleStruct CJMP_Drawing_TypographyStyleGetFontStyleStruct(CJMP_Drawing_TypographyStyle* drawingStyle)
+OH_Drawing_FontStyleStruct OH_Drawing_TypographyStyleGetFontStyleStruct(OH_Drawing_TypographyStyle* drawingStyle)
 {
-    CJMP_Drawing_FontStyleStruct fontStyle;
+    OH_Drawing_FontStyleStruct fontStyle;
     TypographyStyle* style = ConvertToOriginalText<TypographyStyle>(drawingStyle);
     if (style == nullptr) {
-        fontStyle.weight = CJMP_FONT_WEIGHT_400;
-        fontStyle.width = CJMP_FONT_WIDTH_NORMAL;
-        fontStyle.slant = CJMP_FONT_STYLE_NORMAL;
+        fontStyle.weight = FONT_WEIGHT_400;
+        fontStyle.width = FONT_WIDTH_NORMAL;
+        fontStyle.slant = FONT_STYLE_NORMAL;
         return fontStyle;
     }
-    fontStyle.weight = static_cast<CJMP_Drawing_FontWeight>(style->fontWeight);
-    fontStyle.width = static_cast<CJMP_Drawing_FontWidth>(style->fontWidth);
-    fontStyle.slant = static_cast<CJMP_Drawing_FontStyle>(style->fontStyle);
+    fontStyle.weight = static_cast<OH_Drawing_FontWeight>(style->fontWeight);
+    fontStyle.width = static_cast<OH_Drawing_FontWidth>(style->fontWidth);
+    fontStyle.slant = static_cast<OH_Drawing_FontStyle>(style->fontStyle);
     return fontStyle;
 }
 
-void CJMP_Drawing_TypographyDestroyTextBox(CJMP_Drawing_TextBox* textBox)
+void OH_Drawing_TypographyDestroyTextBox(OH_Drawing_TextBox* textBox)
 {
     if (!textBox) {
         return;
@@ -3476,7 +3476,7 @@ void CJMP_Drawing_TypographyDestroyTextBox(CJMP_Drawing_TextBox* textBox)
     textRectArr = nullptr;
 }
 
-void CJMP_Drawing_TextStyleAddFontVariation(CJMP_Drawing_TextStyle* style, const char* axis, const float value)
+void OH_Drawing_TextStyleAddFontVariation(OH_Drawing_TextStyle* style, const char* axis, const float value)
 {
     if (style == nullptr || axis == nullptr) {
         return;

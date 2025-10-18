@@ -33,8 +33,8 @@
  * @version 1.0
  */
 
-#ifndef _CJMP_NATIVE_INTERFACE_XCOMPONENT_H_
-#define _CJMP_NATIVE_INTERFACE_XCOMPONENT_H_
+#ifndef _NATIVE_INTERFACE_XCOMPONENT_H_
+#define _NATIVE_INTERFACE_XCOMPONENT_H_
 
 #include <stdbool.h>
 #include <stdint.h>
@@ -49,8 +49,8 @@ extern "C" {
 
 #define OH_NATIVE_XCOMPONENT_OBJ ("__NATIVE_XCOMPONENT_OBJ__")
 
-const uint32_t CJMP_XCOMPONENT_ID_LEN_MAX = 128;
-const uint32_t CJMP_MAX_TOUCH_POINTS_NUMBER = 10;
+const uint32_t OH_XCOMPONENT_ID_LEN_MAX = 128;
+const uint32_t OH_MAX_TOUCH_POINTS_NUMBER = 10;
 
 /**
  * @brief Enumerates the API access states.
@@ -60,24 +60,24 @@ const uint32_t CJMP_MAX_TOUCH_POINTS_NUMBER = 10;
  */
 enum {
     /** Successful. */
-    CJMP_NATIVEXCOMPONENT_RESULT_SUCCESS = 0,
+    OH_NATIVEXCOMPONENT_RESULT_SUCCESS = 0,
     /** Failed. */
-    CJMP_NATIVEXCOMPONENT_RESULT_FAILED = -1,
+    OH_NATIVEXCOMPONENT_RESULT_FAILED = -1,
     /** Invalid parameters. */
-    CJMP_NATIVEXCOMPONENT_RESULT_BAD_PARAMETER = -2,
+    OH_NATIVEXCOMPONENT_RESULT_BAD_PARAMETER = -2,
 };
 
 typedef enum {
     /** Trigger a touch event when a finger is pressed. */
-    CJMP_NATIVEXCOMPONENT_DOWN = 0,
+    OH_NATIVEXCOMPONENT_DOWN = 0,
     /** Trigger a touch event when a finger is lifted. */
-    CJMP_NATIVEXCOMPONENT_UP,
+    OH_NATIVEXCOMPONENT_UP,
     /** Trigger a touch event when a finger moves on the screen in pressed state. */
-    CJMP_NATIVEXCOMPONENT_MOVE,
+    OH_NATIVEXCOMPONENT_MOVE,
     /** Trigger an event when a touch event is canceled. */
-    CJMP_NATIVEXCOMPONENT_CANCEL,
+    OH_NATIVEXCOMPONENT_CANCEL,
     /** Invalid touch type. */
-    CJMP_NATIVEXCOMPONENT_UNKNOWN,
+    OH_NATIVEXCOMPONENT_UNKNOWN,
 } OH_NativeXComponent_TouchEventType;
 
 /**
@@ -88,23 +88,23 @@ typedef enum {
  */
 typedef enum {
     /** Indicates invalid tool type. */
-    CJMP_NATIVEXCOMPONENT_TOOL_TYPE_UNKNOWN = 0,
+    OH_NATIVEXCOMPONENT_TOOL_TYPE_UNKNOWN = 0,
     /** Indicates a finger. */
-    CJMP_NATIVEXCOMPONENT_TOOL_TYPE_FINGER,
+    OH_NATIVEXCOMPONENT_TOOL_TYPE_FINGER,
     /** Indicates a stylus. */
-    CJMP_NATIVEXCOMPONENT_TOOL_TYPE_PEN,
+    OH_NATIVEXCOMPONENT_TOOL_TYPE_PEN,
     /** Indicates a eraser. */
-    CJMP_NATIVEXCOMPONENT_TOOL_TYPE_RUBBER,
+    OH_NATIVEXCOMPONENT_TOOL_TYPE_RUBBER,
     /** Indicates a brush. */
-    CJMP_NATIVEXCOMPONENT_TOOL_TYPE_BRUSH,
+    OH_NATIVEXCOMPONENT_TOOL_TYPE_BRUSH,
     /** Indicates a pencil. */
-    CJMP_NATIVEXCOMPONENT_TOOL_TYPE_PENCIL,
+    OH_NATIVEXCOMPONENT_TOOL_TYPE_PENCIL,
     /** Indicates a brush. */
-    CJMP_NATIVEXCOMPONENT_TOOL_TYPE_AIRBRUSH,
+    OH_NATIVEXCOMPONENT_TOOL_TYPE_AIRBRUSH,
     /** Indicates a mouse. */
-    CJMP_NATIVEXCOMPONENT_TOOL_TYPE_MOUSE,
+    OH_NATIVEXCOMPONENT_TOOL_TYPE_MOUSE,
     /** Indicates a lens. */
-    CJMP_NATIVEXCOMPONENT_TOOL_TYPE_LENS,
+    OH_NATIVEXCOMPONENT_TOOL_TYPE_LENS,
 } OH_NativeXComponent_TouchPointToolType;
 
 /**
@@ -115,22 +115,22 @@ typedef enum {
  */
 typedef enum {
     /** Indicates an unknown input source type. */
-    CJMP_NATIVEXCOMPONENT_SOURCE_TYPE_UNKNOWN = 0,
+    OH_NATIVEXCOMPONENT_SOURCE_TYPE_UNKNOWN = 0,
     /** Indicates that the input source generates a mouse multi-touch event. */
-    CJMP_NATIVEXCOMPONENT_SOURCE_TYPE_MOUSE,
+    OH_NATIVEXCOMPONENT_SOURCE_TYPE_MOUSE,
     /** Indicates that the input source generates a touchscreen multi-touch event. */
-    CJMP_NATIVEXCOMPONENT_SOURCE_TYPE_TOUCHSCREEN,
+    OH_NATIVEXCOMPONENT_SOURCE_TYPE_TOUCHSCREEN,
     /** Indicates that the input source generates a touchpad multi-touch event. */
-    CJMP_NATIVEXCOMPONENT_SOURCE_TYPE_TOUCHPAD,
+    OH_NATIVEXCOMPONENT_SOURCE_TYPE_TOUCHPAD,
     /** Indicates that the input source generates a joystick multi-touch event. */
-    CJMP_NATIVEXCOMPONENT_SOURCE_TYPE_JOYSTICK,
+    OH_NATIVEXCOMPONENT_SOURCE_TYPE_JOYSTICK,
     /**
      * @brief Indicates that the input source generates a keyboard event.
      *
      * @since 10
      * @version 1.0
      */
-    CJMP_NATIVEXCOMPONENT_SOURCE_TYPE_KEYBOARD,
+    OH_NATIVEXCOMPONENT_SOURCE_TYPE_KEYBOARD,
 } OH_NativeXComponent_EventSourceType;
 
 /**
@@ -140,10 +140,10 @@ typedef enum {
  * @version 1.0
  */
 typedef enum {
-    CJMP_NATIVEXCOMPONENT_MOUSE_NONE = 0,
-    CJMP_NATIVEXCOMPONENT_MOUSE_PRESS,
-    CJMP_NATIVEXCOMPONENT_MOUSE_RELEASE,
-    CJMP_NATIVEXCOMPONENT_MOUSE_MOVE,
+    OH_NATIVEXCOMPONENT_MOUSE_NONE = 0,
+    OH_NATIVEXCOMPONENT_MOUSE_PRESS,
+    OH_NATIVEXCOMPONENT_MOUSE_RELEASE,
+    OH_NATIVEXCOMPONENT_MOUSE_MOVE,
 } OH_NativeXComponent_MouseEventAction;
 
 /**
@@ -153,12 +153,12 @@ typedef enum {
  * @version 1.0
  */
 typedef enum {
-    CJMP_NATIVEXCOMPONENT_NONE_BUTTON = 0,
-    CJMP_NATIVEXCOMPONENT_LEFT_BUTTON = 0x01,
-    CJMP_NATIVEXCOMPONENT_RIGHT_BUTTON = 0x02,
-    CJMP_NATIVEXCOMPONENT_MIDDLE_BUTTON = 0x04,
-    CJMP_NATIVEXCOMPONENT_BACK_BUTTON = 0x08,
-    CJMP_NATIVEXCOMPONENT_FORWARD_BUTTON = 0x10,
+    OH_NATIVEXCOMPONENT_NONE_BUTTON = 0,
+    OH_NATIVEXCOMPONENT_LEFT_BUTTON = 0x01,
+    OH_NATIVEXCOMPONENT_RIGHT_BUTTON = 0x02,
+    OH_NATIVEXCOMPONENT_MIDDLE_BUTTON = 0x04,
+    OH_NATIVEXCOMPONENT_BACK_BUTTON = 0x08,
+    OH_NATIVEXCOMPONENT_FORWARD_BUTTON = 0x10,
 } OH_NativeXComponent_MouseEventButton;
 
 /**
@@ -168,16 +168,16 @@ typedef enum {
  * @version 1.0
  */
 typedef enum {
-    CJMP_NATIVEXCOMPONENT_SOURCETOOL_UNKNOWN = 0,
-    CJMP_NATIVEXCOMPONENT_SOURCETOOL_FINGER = 1,
-    CJMP_NATIVEXCOMPONENT_SOURCETOOL_PEN = 2,
-    CJMP_NATIVEXCOMPONENT_SOURCETOOL_RUBBER = 3,
-    CJMP_NATIVEXCOMPONENT_SOURCETOOL_BRUSH = 4,
-    CJMP_NATIVEXCOMPONENT_SOURCETOOL_PENCIL = 5,
-    CJMP_NATIVEXCOMPONENT_SOURCETOOL_AIRBRUSH = 6,
-    CJMP_NATIVEXCOMPONENT_SOURCETOOL_MOUSE = 7,
-    CJMP_NATIVEXCOMPONENT_SOURCETOOL_LENS = 8,
-    CJMP_NATIVEXCOMPONENT_SOURCETOOL_TOUCHPAD = 9,
+    OH_NATIVEXCOMPONENT_SOURCETOOL_UNKNOWN = 0,
+    OH_NATIVEXCOMPONENT_SOURCETOOL_FINGER = 1,
+    OH_NATIVEXCOMPONENT_SOURCETOOL_PEN = 2,
+    OH_NATIVEXCOMPONENT_SOURCETOOL_RUBBER = 3,
+    OH_NATIVEXCOMPONENT_SOURCETOOL_BRUSH = 4,
+    OH_NATIVEXCOMPONENT_SOURCETOOL_PENCIL = 5,
+    OH_NATIVEXCOMPONENT_SOURCETOOL_AIRBRUSH = 6,
+    OH_NATIVEXCOMPONENT_SOURCETOOL_MOUSE = 7,
+    OH_NATIVEXCOMPONENT_SOURCETOOL_LENS = 8,
+    OH_NATIVEXCOMPONENT_SOURCETOOL_TOUCHPAD = 9,
 } OH_NativeXComponent_TouchEvent_SourceTool;
 
 typedef struct {
@@ -253,7 +253,7 @@ typedef struct {
     /** Timestamp of the current touch event. */
     int64_t timeStamp;
     /** Array of the current touch points. */
-    OH_NativeXComponent_TouchPoint touchPoints[CJMP_MAX_TOUCH_POINTS_NUMBER];
+    OH_NativeXComponent_TouchPoint touchPoints[OH_MAX_TOUCH_POINTS_NUMBER];
     /** Number of current touch points. */
     uint32_t numPoints;
 } OH_NativeXComponent_TouchEvent;
@@ -350,7 +350,7 @@ typedef struct {
  * @param id Indicates the char buffer to keep the ID of this <b>OH_NativeXComponent</b> instance.\n
  *        Notice that a null-terminator will be appended to the char buffer, so the size of the\n
  *        char buffer should be at least as large as the size of the real id length plus 1.\n
- *        It is recommended that the size of the char buffer be [CJMP_XCOMPONENT_ID_LEN_MAX + 1].
+ *        It is recommended that the size of the char buffer be [OH_XCOMPONENT_ID_LEN_MAX + 1].
  * @param size Indicates the pointer to the length of <b>id</b>, which you can set and receive.
  * @return Returns the status code of the execution.
  * @since 8
@@ -383,7 +383,7 @@ int32_t OH_NativeXComponent_GetXComponentSize(
  * @since 8
  * @version 1.0
  */
-int32_t CJMP_NativeXComponent_GetXComponentOffset(
+int32_t OH_NativeXComponent_GetXComponentOffset(
     OH_NativeXComponent* component, const void* window, double* x, double* y);
 
 /**
@@ -396,7 +396,7 @@ int32_t CJMP_NativeXComponent_GetXComponentOffset(
  * @since 8
  * @version 1.0
  */
-int32_t CJMP_NativeXComponent_GetTouchEvent(
+int32_t OH_NativeXComponent_GetTouchEvent(
     OH_NativeXComponent* component, const void* window, OH_NativeXComponent_TouchEvent* touchEvent);
 
 /**
@@ -409,7 +409,7 @@ int32_t CJMP_NativeXComponent_GetTouchEvent(
  * @since 9
  * @version 1.0
  */
-int32_t CJMP_NativeXComponent_GetTouchPointToolType(
+int32_t OH_NativeXComponent_GetTouchPointToolType(
     OH_NativeXComponent* component, uint32_t pointIndex, OH_NativeXComponent_TouchPointToolType* toolType);
 
 /**
@@ -422,7 +422,7 @@ int32_t CJMP_NativeXComponent_GetTouchPointToolType(
  * @since 9
  * @version 1.0
  */
-int32_t CJMP_NativeXComponent_GetTouchPointTiltX(OH_NativeXComponent* component, uint32_t pointIndex, float* tiltX);
+int32_t OH_NativeXComponent_GetTouchPointTiltX(OH_NativeXComponent* component, uint32_t pointIndex, float* tiltX);
 
 /**
  * @brief Obtains the touch pointer tiltY by the ArkUI XComponent.
@@ -434,7 +434,7 @@ int32_t CJMP_NativeXComponent_GetTouchPointTiltX(OH_NativeXComponent* component,
  * @since 9
  * @version 1.0
  */
-int32_t CJMP_NativeXComponent_GetTouchPointTiltY(OH_NativeXComponent* component, uint32_t pointIndex, float* tiltY);
+int32_t OH_NativeXComponent_GetTouchPointTiltY(OH_NativeXComponent* component, uint32_t pointIndex, float* tiltY);
 
 /**
  * @brief Obtains the x coordinate of a specific touch point relative to the upper left corner of\n
@@ -445,13 +445,13 @@ int32_t CJMP_NativeXComponent_GetTouchPointTiltY(OH_NativeXComponent* component,
  * @param windowX Indicates the x coordinate relative to the upper left corner of the current\n
           application window.
  * @return Returns the status code of the execution.
- *         {@link CJMP_NATIVEXCOMPONENT_RESULT_SUCCESS} get windowX success.
- *         {@link CJMP_NATIVEXCOMPONENT_RESULT_BAD_PARAMETER} component is NULL, windowX is NULL\n
+ *         {@link OH_NATIVEXCOMPONENT_RESULT_SUCCESS} get windowX success.
+ *         {@link OH_NATIVEXCOMPONENT_RESULT_BAD_PARAMETER} component is NULL, windowX is NULL\n
  *         or native XComponent is NULL.
  * @since 12
  * @version 1.0
  */
-int32_t CJMP_NativeXComponent_GetTouchPointWindowX(OH_NativeXComponent* component, uint32_t pointIndex, float* windowX);
+int32_t OH_NativeXComponent_GetTouchPointWindowX(OH_NativeXComponent* component, uint32_t pointIndex, float* windowX);
 
 /**
  * @brief Obtains the y coordinate of a specific touch point relative to the upper left corner of\n
@@ -462,13 +462,13 @@ int32_t CJMP_NativeXComponent_GetTouchPointWindowX(OH_NativeXComponent* componen
  * @param windowY Indicates the y coordinate relative to the upper left corner of the current\n
           application window.
  * @return Returns the status code of the execution.
- *         {@link CJMP_NATIVEXCOMPONENT_RESULT_SUCCESS} get windowY success.
- *         {@link CJMP_NATIVEXCOMPONENT_RESULT_BAD_PARAMETER} component is NULL, windowY is NULL\n
+ *         {@link OH_NATIVEXCOMPONENT_RESULT_SUCCESS} get windowY success.
+ *         {@link OH_NATIVEXCOMPONENT_RESULT_BAD_PARAMETER} component is NULL, windowY is NULL\n
  *         or native XComponent is NULL.
  * @since 12
  * @version 1.0
  */
-int32_t CJMP_NativeXComponent_GetTouchPointWindowY(OH_NativeXComponent* component, uint32_t pointIndex, float* windowY);
+int32_t OH_NativeXComponent_GetTouchPointWindowY(OH_NativeXComponent* component, uint32_t pointIndex, float* windowY);
 
 /**
  * @brief Obtains the x coordinate of a specific touch point relative to the upper left corner of\n
@@ -479,13 +479,13 @@ int32_t CJMP_NativeXComponent_GetTouchPointWindowY(OH_NativeXComponent* componen
  * @param displayX Indicates the x coordinate relative to the upper left corner of the current\n
           screen.
  * @return Returns the status code of the execution.
- *         {@link CJMP_NATIVEXCOMPONENT_RESULT_SUCCESS} get displayX success.
- *         {@link CJMP_NATIVEXCOMPONENT_RESULT_BAD_PARAMETER} component is NULL, displayX is NULL\n
+ *         {@link OH_NATIVEXCOMPONENT_RESULT_SUCCESS} get displayX success.
+ *         {@link OH_NATIVEXCOMPONENT_RESULT_BAD_PARAMETER} component is NULL, displayX is NULL\n
  *         or native XComponent is NULL.
  * @since 12
  * @version 1.0
  */
-int32_t CJMP_NativeXComponent_GetTouchPointDisplayX(OH_NativeXComponent* component, uint32_t pointIndex, float* displayX);
+int32_t OH_NativeXComponent_GetTouchPointDisplayX(OH_NativeXComponent* component, uint32_t pointIndex, float* displayX);
 
 /**
  * @brief Obtains the y coordinate of a specific touch point relative to the upper left corner of\n
@@ -496,13 +496,13 @@ int32_t CJMP_NativeXComponent_GetTouchPointDisplayX(OH_NativeXComponent* compone
  * @param displayY Indicates the y coordinate relative to the upper left corner of the current\n
           screen.
  * @return Returns the status code of the execution.
- *         {@link CJMP_NATIVEXCOMPONENT_RESULT_SUCCESS} get displayY success.
- *         {@link CJMP_NATIVEXCOMPONENT_RESULT_BAD_PARAMETER} component is NULL, displayY is NULL\n
+ *         {@link OH_NATIVEXCOMPONENT_RESULT_SUCCESS} get displayY success.
+ *         {@link OH_NATIVEXCOMPONENT_RESULT_BAD_PARAMETER} component is NULL, displayY is NULL\n
  *         or native XComponent is NULL.
  * @since 12
  * @version 1.0
  */
-int32_t CJMP_NativeXComponent_GetTouchPointDisplayY(OH_NativeXComponent* component, uint32_t pointIndex, float* displayY);
+int32_t OH_NativeXComponent_GetTouchPointDisplayY(OH_NativeXComponent* component, uint32_t pointIndex, float* displayY);
 
 /**
  * @brief Obtains the touch event dispatched by the ArkUI XComponent.
@@ -514,7 +514,7 @@ int32_t CJMP_NativeXComponent_GetTouchPointDisplayY(OH_NativeXComponent* compone
  * @since 10
  * @version 1.0
  */
-int32_t CJMP_NativeXComponent_GetHistoricalPoints(OH_NativeXComponent* component, const void* window, int32_t* size,
+int32_t OH_NativeXComponent_GetHistoricalPoints(OH_NativeXComponent* component, const void* window, int32_t* size,
     OH_NativeXComponent_HistoricalPoint** historicalPoints);
 
 /**
@@ -527,7 +527,7 @@ int32_t CJMP_NativeXComponent_GetHistoricalPoints(OH_NativeXComponent* component
  * @since 9
  * @version 1.0
  */
-int32_t CJMP_NativeXComponent_GetMouseEvent(
+int32_t OH_NativeXComponent_GetMouseEvent(
     OH_NativeXComponent* component, const void* window, OH_NativeXComponent_MouseEvent* mouseEvent);
 
 /**
@@ -539,7 +539,7 @@ int32_t CJMP_NativeXComponent_GetMouseEvent(
  * @since 8
  * @version 1.0
  */
-int32_t CJMP_NativeXComponent_RegisterCallback(OH_NativeXComponent* component, OH_NativeXComponent_Callback* callback);
+int32_t OH_NativeXComponent_RegisterCallback(OH_NativeXComponent* component, OH_NativeXComponent_Callback* callback);
 
 /**
  * @brief Registers a callback for this <b>OH_NativeXComponent</b> instance.
@@ -550,7 +550,7 @@ int32_t CJMP_NativeXComponent_RegisterCallback(OH_NativeXComponent* component, O
  * @since 9
  * @version 1.0
  */
-int32_t CJMP_NativeXComponent_RegisterMouseEventCallback(
+int32_t OH_NativeXComponent_RegisterMouseEventCallback(
     OH_NativeXComponent* component, OH_NativeXComponent_MouseEvent_Callback* callback);
 
 /**
@@ -562,7 +562,7 @@ int32_t CJMP_NativeXComponent_RegisterMouseEventCallback(
  * @since 10
  * @version 1.0
  */
-int32_t CJMP_NativeXComponent_RegisterFocusEventCallback(
+int32_t OH_NativeXComponent_RegisterFocusEventCallback(
     OH_NativeXComponent* component, void (*callback)(OH_NativeXComponent* component, void* window));
 
 /**
@@ -574,7 +574,7 @@ int32_t CJMP_NativeXComponent_RegisterFocusEventCallback(
  * @since 10
  * @version 1.0
  */
-int32_t CJMP_NativeXComponent_RegisterKeyEventCallback(
+int32_t OH_NativeXComponent_RegisterKeyEventCallback(
     OH_NativeXComponent* component, void (*callback)(OH_NativeXComponent* component, void* window));
 
 /**
@@ -586,7 +586,7 @@ int32_t CJMP_NativeXComponent_RegisterKeyEventCallback(
  * @since 10
  * @version 1.0
  */
-int32_t CJMP_NativeXComponent_RegisterBlurEventCallback(
+int32_t OH_NativeXComponent_RegisterBlurEventCallback(
     OH_NativeXComponent* component, void (*callback)(OH_NativeXComponent* component, void* window));
 
 /**
@@ -598,7 +598,7 @@ int32_t CJMP_NativeXComponent_RegisterBlurEventCallback(
  * @since 10
  * @version 1.0
  */
-int32_t CJMP_NativeXComponent_GetKeyEvent(OH_NativeXComponent* component, OH_NativeXComponent_KeyEvent** keyEvent);
+int32_t OH_NativeXComponent_GetKeyEvent(OH_NativeXComponent* component, OH_NativeXComponent_KeyEvent** keyEvent);
 
 /**
  * @brief Obtains the action of the key event.
@@ -609,8 +609,8 @@ int32_t CJMP_NativeXComponent_GetKeyEvent(OH_NativeXComponent* component, OH_Nat
  * @since 10
  * @version 1.0
  */
-int32_t CJMP_NativeXComponent_GetKeyEventAction(
-    OH_NativeXComponent_KeyEvent* keyEvent, CJMP_NativeXComponent_KeyAction* action);
+int32_t OH_NativeXComponent_GetKeyEventAction(
+    OH_NativeXComponent_KeyEvent* keyEvent, OH_NativeXComponent_KeyAction* action);
 
 /**
  * @brief Obtains the keyCode of the key event.
@@ -621,7 +621,7 @@ int32_t CJMP_NativeXComponent_GetKeyEventAction(
  * @since 10
  * @version 1.0
  */
-int32_t CJMP_NativeXComponent_GetKeyEventCode(OH_NativeXComponent_KeyEvent* keyEvent, CJMP_NativeXComponent_KeyCode* code);
+int32_t OH_NativeXComponent_GetKeyEventCode(OH_NativeXComponent_KeyEvent* keyEvent, OH_NativeXComponent_KeyCode* code);
 
 /**
  * @brief Obtains the sourceType of the key event.
@@ -632,7 +632,7 @@ int32_t CJMP_NativeXComponent_GetKeyEventCode(OH_NativeXComponent_KeyEvent* keyE
  * @since 10
  * @version 1.0
  */
-int32_t CJMP_NativeXComponent_GetKeyEventSourceType(
+int32_t OH_NativeXComponent_GetKeyEventSourceType(
     OH_NativeXComponent_KeyEvent* keyEvent, OH_NativeXComponent_EventSourceType* sourceType);
 
 /**
@@ -644,7 +644,7 @@ int32_t CJMP_NativeXComponent_GetKeyEventSourceType(
  * @since 10
  * @version 1.0
  */
-int32_t CJMP_NativeXComponent_GetKeyEventDeviceId(OH_NativeXComponent_KeyEvent* keyEvent, int64_t* deviceId);
+int32_t OH_NativeXComponent_GetKeyEventDeviceId(OH_NativeXComponent_KeyEvent* keyEvent, int64_t* deviceId);
 
 /**
  * @brief Obtains the timestamp of the key event.
@@ -655,7 +655,7 @@ int32_t CJMP_NativeXComponent_GetKeyEventDeviceId(OH_NativeXComponent_KeyEvent* 
  * @since 10
  * @version 1.0
  */
-int32_t CJMP_NativeXComponent_GetKeyEventTimestamp(OH_NativeXComponent_KeyEvent* keyEvent, int64_t* timestamp);
+int32_t OH_NativeXComponent_GetKeyEventTimestamp(OH_NativeXComponent_KeyEvent* keyEvent, int64_t* timestamp);
 
 /**
  * @brief Set the Expected FrameRateRange.
@@ -666,7 +666,7 @@ int32_t CJMP_NativeXComponent_GetKeyEventTimestamp(OH_NativeXComponent_KeyEvent*
  * @since 11
  * @version 1.0
  */
-int32_t CJMP_NativeXComponent_SetExpectedFrameRateRange(
+int32_t OH_NativeXComponent_SetExpectedFrameRateRange(
     OH_NativeXComponent* component, OH_NativeXComponent_ExpectedRateRange* range);
 
 /**
@@ -678,7 +678,7 @@ int32_t CJMP_NativeXComponent_SetExpectedFrameRateRange(
  * @since 11
  * @version 1.0
  */
-int32_t CJMP_NativeXComponent_RegisterOnFrameCallback(OH_NativeXComponent* component,
+int32_t OH_NativeXComponent_RegisterOnFrameCallback(OH_NativeXComponent* component,
     void (*callback)(OH_NativeXComponent* component, uint64_t timestamp, uint64_t targetTimestamp));
 
 /**
@@ -689,7 +689,7 @@ int32_t CJMP_NativeXComponent_RegisterOnFrameCallback(OH_NativeXComponent* compo
  * @since 11
  * @version 1.0
  */
-int32_t CJMP_NativeXComponent_UnregisterOnFrameCallback(OH_NativeXComponent* component);
+int32_t OH_NativeXComponent_UnregisterOnFrameCallback(OH_NativeXComponent* component);
 
 /**
  * @brief Attaches the UI component created through the native API of ArkUI to this <b>OH_NativeXComponent</b> instance.
@@ -701,7 +701,7 @@ int32_t CJMP_NativeXComponent_UnregisterOnFrameCallback(OH_NativeXComponent* com
  *
  * @since 12
  */
-int32_t CJMP_NativeXComponent_AttachNativeRootNode(OH_NativeXComponent* component, CJMP_ArkUI_NodeHandle root);
+int32_t OH_NativeXComponent_AttachNativeRootNode(OH_NativeXComponent* component, ArkUI_NodeHandle root);
 
 /**
  * @brief Detaches the native component of ArkUI from this <b>OH_NativeXComponent</b> instance.
@@ -713,7 +713,7 @@ int32_t CJMP_NativeXComponent_AttachNativeRootNode(OH_NativeXComponent* componen
  *
  * @since 12
  */
-int32_t CJMP_NativeXComponent_DetachNativeRootNode(OH_NativeXComponent* component, CJMP_ArkUI_NodeHandle root);
+int32_t OH_NativeXComponent_DetachNativeRootNode(OH_NativeXComponent* component, ArkUI_NodeHandle root);
 
 /**
  * @brief Registers a callback for this <b>OH_NativeXComponent</b> instance.
@@ -724,7 +724,7 @@ int32_t CJMP_NativeXComponent_DetachNativeRootNode(OH_NativeXComponent* componen
  * @since 12
  * @version 1.0
  */
-int32_t CJMP_NativeXComponent_RegisterSurfaceShowCallback(
+int32_t OH_NativeXComponent_RegisterSurfaceShowCallback(
     OH_NativeXComponent* component, void (*callback)(OH_NativeXComponent* component, void* window));
 
 /**
@@ -736,7 +736,7 @@ int32_t CJMP_NativeXComponent_RegisterSurfaceShowCallback(
  * @since 12
  * @version 1.0
  */
-int32_t CJMP_NativeXComponent_RegisterSurfaceHideCallback(
+int32_t OH_NativeXComponent_RegisterSurfaceHideCallback(
     OH_NativeXComponent* component, void (*callback)(OH_NativeXComponent* component, void* window));
 
 /**
@@ -750,9 +750,9 @@ int32_t CJMP_NativeXComponent_RegisterSurfaceHideCallback(
  * Returns 401 if a parameter exception occurs.
  * @since 12
  */
-int32_t CJMP_NativeXComponent_RegisterUIInputEventCallback(OH_NativeXComponent* component,
-    void (*callback)(OH_NativeXComponent* component, CJMP_ArkUI_UIInputEvent* event, CJMP_ArkUI_UIInputEvent_Type type),
-    CJMP_ArkUI_UIInputEvent_Type type);
+int32_t OH_NativeXComponent_RegisterUIInputEventCallback(OH_NativeXComponent* component,
+    void (*callback)(OH_NativeXComponent* component, ArkUI_UIInputEvent* event, ArkUI_UIInputEvent_Type type),
+    ArkUI_UIInputEvent_Type type);
 
 /**
  * @brief Registers a callback for this <b>OH_NativeXComponent</b> instance.
@@ -763,8 +763,8 @@ int32_t CJMP_NativeXComponent_RegisterUIInputEventCallback(OH_NativeXComponent* 
  * @since 10
  * @version 1.0
  */
-int32_t CJMP_NativeXComponent_RegisterOnTouchInterceptCallback(
-    OH_NativeXComponent* component, CJMP_HitTestMode (*callback)(OH_NativeXComponent* component, CJMP_ArkUI_UIInputEvent* event));
+int32_t OH_NativeXComponent_RegisterOnTouchInterceptCallback(
+    OH_NativeXComponent* component, HitTestMode (*callback)(OH_NativeXComponent* component, ArkUI_UIInputEvent* event));
 
 /**
  * @brief Set whether the <b>OH_NativeXComponent</b> instance needs soft keyboard.
@@ -775,7 +775,7 @@ int32_t CJMP_NativeXComponent_RegisterOnTouchInterceptCallback(
  * @since 12
  * @version 1.0
  */
-int32_t CJMP_NativeXComponent_SetNeedSoftKeyboard(OH_NativeXComponent* component, bool needSoftKeyboard);
+int32_t OH_NativeXComponent_SetNeedSoftKeyboard(OH_NativeXComponent* component, bool needSoftKeyboard);
 
 /**
  * @brief Obtains the touch event's source type dispatched by the ArkUI XComponent.
@@ -783,13 +783,13 @@ int32_t CJMP_NativeXComponent_SetNeedSoftKeyboard(OH_NativeXComponent* component
  * @param component Indicates the pointer to this <b>OH_NativeXComponent</b> instance.
  * @param pointId Indicates the id of the touch point which triggers this touch event.
  * @param sourceType Indicates the source type of this touch event.
- * @return Returns CJMP_NATIVEXCOMPONENT_RESULT_SUCCESS if success.
- *         Returns CJMP_NATIVEXCOMPONENT_RESULT_BAD_PARAMETER if a parameter exception occurs.
- *         Returns CJMP_NATIVEXCOMPONENT_RESULT_FAILED if other exceptions occur.
+ * @return Returns OH_NATIVEXCOMPONENT_RESULT_SUCCESS if success.
+ *         Returns OH_NATIVEXCOMPONENT_RESULT_BAD_PARAMETER if a parameter exception occurs.
+ *         Returns OH_NATIVEXCOMPONENT_RESULT_FAILED if other exceptions occur.
  * @since 12
  * @version 1.0
  */
-int32_t CJMP_NativeXComponent_GetTouchEventSourceType(
+int32_t OH_NativeXComponent_GetTouchEventSourceType(
     OH_NativeXComponent* component, int32_t pointId, OH_NativeXComponent_EventSourceType* sourceType);
 
 /**
@@ -801,9 +801,9 @@ int32_t CJMP_NativeXComponent_GetTouchEventSourceType(
  * @since 12
  * @version 1.0
  */
-OH_NativeXComponent* CJMP_NativeXComponent_GetNativeXComponent(CJMP_ArkUI_NodeHandle node);
+OH_NativeXComponent* OH_NativeXComponent_GetNativeXComponent(ArkUI_NodeHandle node);
 
 #ifdef __cplusplus
 };
 #endif
-#endif // _CJMP_NATIVE_INTERFACE_XCOMPONENT_H_
+#endif // _NATIVE_INTERFACE_XCOMPONENT_H_

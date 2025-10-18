@@ -94,18 +94,18 @@ public:
     void DrawBitmap(const Bitmap& bitmap, const scalar px, const scalar py) override;
     void DrawImage(const Image& image, const scalar px, const scalar py, const SamplingOptions& sampling) override;
     void DrawImageRect(const Image& image, const Rect& src, const Rect& dst, const SamplingOptions& sampling,
-        SrcRectConstraint constraint = SrcRectConstraint::CJMP_STRICT_SRC_RECT_CONSTRAINT) override;
+        SrcRectConstraint constraint = SrcRectConstraint::STRICT_SRC_RECT_CONSTRAINT) override;
     void DrawImageRect(const Image& image, const Rect& dst, const SamplingOptions& sampling) override;
     void DrawPicture(const Picture& picture) override;
     void DrawTextBlob(const TextBlob* blob, const scalar x, const scalar y) override;
     void DrawSymbol(const DrawingHMSymbolData& symbol, Point locate) override;
 
     void ClipRect(const Rect& rect, ClipOp op, bool doAntiAlias) override;
-    void ClipIRect(const RectI& rect, ClipOp op = ClipOp::CJMP_INTERSECT) override;
+    void ClipIRect(const RectI& rect, ClipOp op = ClipOp::INTERSECT) override;
     void ClipRoundRect(const RoundRect& roundRect, ClipOp op, bool doAntiAlias) override;
     void ClipRoundRect(const Rect& rect, std::vector<Point>& pts, bool doAntiAlias) override;
     void ClipPath(const Path& path, ClipOp op, bool doAntiAlias) override;
-    void ClipRegion(const Region& region, ClipOp op = ClipOp::CJMP_INTERSECT) override;
+    void ClipRegion(const Region& region, ClipOp op = ClipOp::INTERSECT) override;
 
     void SetMatrix(const Matrix& matrix) override;
     void ResetMatrix() override;

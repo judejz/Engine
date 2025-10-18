@@ -13,8 +13,8 @@
  * limitations under the License.
  */
 
-#ifndef ROSEN_MODULES_TEXGINE_SRC_DYNAMIC_CJMP_FONT_STYLE_SET_H
-#define ROSEN_MODULES_TEXGINE_SRC_DYNAMIC_CJMP_FONT_STYLE_SET_H
+#ifndef ROSEN_MODULES_TEXGINE_SRC_DYNAMIC_FONT_STYLE_SET_H
+#define ROSEN_MODULES_TEXGINE_SRC_DYNAMIC_FONT_STYLE_SET_H
 
 #include "texgine_font_style.h"
 #include "texgine_font_style_set.h"
@@ -59,4 +59,4 @@ private:
 } // namespace Rosen
 } // namespace OHOS
 
-#endif // ROSEN_MODULES_TEXGINE_SRC_DYNAMIC_CJMP_FONT_STYLE_SET_H
+#endif // ROSEN_MODULES_TEXGINE_SRC_DYNAMIC_FONT_STYLE_SET_H

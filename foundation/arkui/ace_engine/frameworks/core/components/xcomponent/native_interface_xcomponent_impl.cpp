@@ -22,227 +22,227 @@
 int32_t OH_NativeXComponent::GetXComponentId(char* id, uint64_t* size)
 {
     if (xcomponentImpl_ == nullptr) {
-        return CJMP_NATIVEXCOMPONENT_RESULT_BAD_PARAMETER;
+        return OH_NATIVEXCOMPONENT_RESULT_BAD_PARAMETER;
     }
     auto xcomponentId = xcomponentImpl_->GetXComponentId();
     uint64_t idSize = static_cast<uint64_t>(xcomponentId.size());
-    if (idSize > (uint64_t)(CJMP_XCOMPONENT_ID_LEN_MAX)) {
-        LOGE("Length of XComponent id should be no more than CJMP_XCOMPONENT_ID_LEN_MAX");
-        return CJMP_NATIVEXCOMPONENT_RESULT_BAD_PARAMETER;
+    if (idSize > (uint64_t)(OH_XCOMPONENT_ID_LEN_MAX)) {
+        LOGE("Length of XComponent id should be no more than OH_XCOMPONENT_ID_LEN_MAX");
+        return OH_NATIVEXCOMPONENT_RESULT_BAD_PARAMETER;
     }
     if (strncpy_s(id, (*size), xcomponentId.c_str(), idSize) == 0) {
         (*size) = idSize;
-        return CJMP_NATIVEXCOMPONENT_RESULT_SUCCESS;
+        return OH_NATIVEXCOMPONENT_RESULT_SUCCESS;
     } else {
-        return CJMP_NATIVEXCOMPONENT_RESULT_FAILED;
+        return OH_NATIVEXCOMPONENT_RESULT_FAILED;
     }
 }
 
 int32_t OH_NativeXComponent::GetNativeWindow(void** window)
 {
     if (xcomponentImpl_ == nullptr) {
-        return CJMP_NATIVEXCOMPONENT_RESULT_BAD_PARAMETER;
+        return OH_NATIVEXCOMPONENT_RESULT_BAD_PARAMETER;
     }
     auto surface = const_cast<void*>(xcomponentImpl_->GetSurface());
     if (surface) {
         (*window) = surface;
-        return CJMP_NATIVEXCOMPONENT_RESULT_SUCCESS;
+        return OH_NATIVEXCOMPONENT_RESULT_SUCCESS;
     } else {
-        return CJMP_NATIVEXCOMPONENT_RESULT_FAILED;
+        return OH_NATIVEXCOMPONENT_RESULT_FAILED;
     }
 }
 
 int32_t OH_NativeXComponent::GetXComponentSize(const void* window, uint64_t* width, uint64_t* height)
 {
     if (xcomponentImpl_ == nullptr) {
-        return CJMP_NATIVEXCOMPONENT_RESULT_BAD_PARAMETER;
+        return OH_NATIVEXCOMPONENT_RESULT_BAD_PARAMETER;
     }
     auto surfaceWindow = const_cast<void*>(xcomponentImpl_->GetSurface());
     if (window != surfaceWindow) {
-        return CJMP_NATIVEXCOMPONENT_RESULT_FAILED;
+        return OH_NATIVEXCOMPONENT_RESULT_FAILED;
     }
     (*width) = static_cast<uint64_t>(xcomponentImpl_->GetXComponentWidth());
     (*height) = static_cast<uint64_t>(xcomponentImpl_->GetXComponentHeight());
 
-    return CJMP_NATIVEXCOMPONENT_RESULT_SUCCESS;
+    return OH_NATIVEXCOMPONENT_RESULT_SUCCESS;
 }
 
 int32_t OH_NativeXComponent::GetXComponentOffset(const void* window, double* x, double* y)
 {
     if (xcomponentImpl_ == nullptr) {
-        return CJMP_NATIVEXCOMPONENT_RESULT_BAD_PARAMETER;
+        return OH_NATIVEXCOMPONENT_RESULT_BAD_PARAMETER;
     }
     auto surfaceWindow = const_cast<void*>(xcomponentImpl_->GetSurface());
     if (window != surfaceWindow) {
-        return CJMP_NATIVEXCOMPONENT_RESULT_FAILED;
+        return OH_NATIVEXCOMPONENT_RESULT_FAILED;
     }
     (*x) = static_cast<double>(xcomponentImpl_->GetXComponentOffsetX());
     (*y) = static_cast<double>(xcomponentImpl_->GetXComponentOffsetY());
 
-    return CJMP_NATIVEXCOMPONENT_RESULT_SUCCESS;
+    return OH_NATIVEXCOMPONENT_RESULT_SUCCESS;
 }
 
 int32_t OH_NativeXComponent::GetHistoryPoints(
     const void* window, int32_t* size, OH_NativeXComponent_HistoricalPoint** historicalPoints)
 {
     if (xcomponentImpl_ == nullptr) {
-        return CJMP_NATIVEXCOMPONENT_RESULT_BAD_PARAMETER;
+        return OH_NATIVEXCOMPONENT_RESULT_BAD_PARAMETER;
     }
     auto surfaceWindow = const_cast<void*>(xcomponentImpl_->GetSurface());
     if (window != surfaceWindow) {
-        return CJMP_NATIVEXCOMPONENT_RESULT_FAILED;
+        return OH_NATIVEXCOMPONENT_RESULT_FAILED;
     }
     xcomponentImpl_->GetHistoryPoints(size, historicalPoints);
-    return CJMP_NATIVEXCOMPONENT_RESULT_SUCCESS;
+    return OH_NATIVEXCOMPONENT_RESULT_SUCCESS;
 }
 
 int32_t OH_NativeXComponent::GetTouchEvent(const void* window, OH_NativeXComponent_TouchEvent* touchEvent)
 {
     if (xcomponentImpl_ == nullptr) {
-        return CJMP_NATIVEXCOMPONENT_RESULT_BAD_PARAMETER;
+        return OH_NATIVEXCOMPONENT_RESULT_BAD_PARAMETER;
     }
     auto surfaceWindow = const_cast<void*>(xcomponentImpl_->GetSurface());
     if (window != surfaceWindow) {
-        return CJMP_NATIVEXCOMPONENT_RESULT_FAILED;
+        return OH_NATIVEXCOMPONENT_RESULT_FAILED;
     }
     (*touchEvent) = xcomponentImpl_->GetTouchEvent();
-    return CJMP_NATIVEXCOMPONENT_RESULT_SUCCESS;
+    return OH_NATIVEXCOMPONENT_RESULT_SUCCESS;
 }
 
 int32_t OH_NativeXComponent::GetToolType(size_t pointIndex, OH_NativeXComponent_TouchPointToolType* toolType)
 {
     if (xcomponentImpl_ == nullptr) {
-        return CJMP_NATIVEXCOMPONENT_RESULT_BAD_PARAMETER;
+        return OH_NATIVEXCOMPONENT_RESULT_BAD_PARAMETER;
     }
     (*toolType) = xcomponentImpl_->GetToolType(pointIndex);
-    return CJMP_NATIVEXCOMPONENT_RESULT_SUCCESS;
+    return OH_NATIVEXCOMPONENT_RESULT_SUCCESS;
 }
 
 int32_t OH_NativeXComponent::GetTiltX(size_t pointIndex, float* tiltX)
 {
     if (xcomponentImpl_ == nullptr) {
-        return CJMP_NATIVEXCOMPONENT_RESULT_BAD_PARAMETER;
+        return OH_NATIVEXCOMPONENT_RESULT_BAD_PARAMETER;
     }
     (*tiltX) = xcomponentImpl_->GetTiltX(pointIndex);
-    return CJMP_NATIVEXCOMPONENT_RESULT_SUCCESS;
+    return OH_NATIVEXCOMPONENT_RESULT_SUCCESS;
 }
 
 int32_t OH_NativeXComponent::GetTiltY(size_t pointIndex, float* tiltY)
 {
     if (xcomponentImpl_ == nullptr) {
-        return CJMP_NATIVEXCOMPONENT_RESULT_BAD_PARAMETER;
+        return OH_NATIVEXCOMPONENT_RESULT_BAD_PARAMETER;
     }
     (*tiltY) = xcomponentImpl_->GetTiltY(pointIndex);
-    return CJMP_NATIVEXCOMPONENT_RESULT_SUCCESS;
+    return OH_NATIVEXCOMPONENT_RESULT_SUCCESS;
 }
 
 int32_t OH_NativeXComponent::GetWindowX(size_t pointIndex, float* windowX)
 {
     if (xcomponentImpl_ == nullptr) {
-        return CJMP_NATIVEXCOMPONENT_RESULT_BAD_PARAMETER;
+        return OH_NATIVEXCOMPONENT_RESULT_BAD_PARAMETER;
     }
     (*windowX) = xcomponentImpl_->GetWindowX(pointIndex);
-    return CJMP_NATIVEXCOMPONENT_RESULT_SUCCESS;
+    return OH_NATIVEXCOMPONENT_RESULT_SUCCESS;
 }
 
 int32_t OH_NativeXComponent::GetWindowY(size_t pointIndex, float* windowY)
 {
     if (xcomponentImpl_ == nullptr) {
-        return CJMP_NATIVEXCOMPONENT_RESULT_BAD_PARAMETER;
+        return OH_NATIVEXCOMPONENT_RESULT_BAD_PARAMETER;
     }
     (*windowY) = xcomponentImpl_->GetWindowY(pointIndex);
-    return CJMP_NATIVEXCOMPONENT_RESULT_SUCCESS;
+    return OH_NATIVEXCOMPONENT_RESULT_SUCCESS;
 }
 
 int32_t OH_NativeXComponent::GetDisplayX(size_t pointIndex, float* displayX)
 {
     if (xcomponentImpl_ == nullptr) {
-        return CJMP_NATIVEXCOMPONENT_RESULT_BAD_PARAMETER;
+        return OH_NATIVEXCOMPONENT_RESULT_BAD_PARAMETER;
     }
     (*displayX) = xcomponentImpl_->GetDisplayX(pointIndex);
-    return CJMP_NATIVEXCOMPONENT_RESULT_SUCCESS;
+    return OH_NATIVEXCOMPONENT_RESULT_SUCCESS;
 }
 
 int32_t OH_NativeXComponent::GetDisplayY(size_t pointIndex, float* displayY)
 {
     if (xcomponentImpl_ == nullptr) {
-        return CJMP_NATIVEXCOMPONENT_RESULT_BAD_PARAMETER;
+        return OH_NATIVEXCOMPONENT_RESULT_BAD_PARAMETER;
     }
     (*displayY) = xcomponentImpl_->GetDisplayY(pointIndex);
-    return CJMP_NATIVEXCOMPONENT_RESULT_SUCCESS;
+    return OH_NATIVEXCOMPONENT_RESULT_SUCCESS;
 }
 
 int32_t OH_NativeXComponent::GetMouseEvent(const void* window, OH_NativeXComponent_MouseEvent* mouseEvent)
 {
     if (xcomponentImpl_ == nullptr) {
-        return CJMP_NATIVEXCOMPONENT_RESULT_BAD_PARAMETER;
+        return OH_NATIVEXCOMPONENT_RESULT_BAD_PARAMETER;
     }
     auto surfaceWindow = const_cast<void*>(xcomponentImpl_->GetSurface());
     if (window != surfaceWindow) {
-        return CJMP_NATIVEXCOMPONENT_RESULT_FAILED;
+        return OH_NATIVEXCOMPONENT_RESULT_FAILED;
     }
     (*mouseEvent) = xcomponentImpl_->GetMouseEvent();
-    return CJMP_NATIVEXCOMPONENT_RESULT_SUCCESS;
+    return OH_NATIVEXCOMPONENT_RESULT_SUCCESS;
 }
 
 int32_t OH_NativeXComponent::RegisterCallback(OH_NativeXComponent_Callback* callback)
 {
     if (xcomponentImpl_ == nullptr) {
-        return CJMP_NATIVEXCOMPONENT_RESULT_BAD_PARAMETER;
+        return OH_NATIVEXCOMPONENT_RESULT_BAD_PARAMETER;
     }
     xcomponentImpl_->SetCallback(callback);
-    return CJMP_NATIVEXCOMPONENT_RESULT_SUCCESS;
+    return OH_NATIVEXCOMPONENT_RESULT_SUCCESS;
 }
 
 int32_t OH_NativeXComponent::RegisterMouseEventCallback(OH_NativeXComponent_MouseEvent_Callback* callback)
 {
     if (xcomponentImpl_ == nullptr) {
-        return CJMP_NATIVEXCOMPONENT_RESULT_BAD_PARAMETER;
+        return OH_NATIVEXCOMPONENT_RESULT_BAD_PARAMETER;
     }
     xcomponentImpl_->SetMouseEventCallback(callback);
-    return CJMP_NATIVEXCOMPONENT_RESULT_SUCCESS;
+    return OH_NATIVEXCOMPONENT_RESULT_SUCCESS;
 }
 
 int32_t OH_NativeXComponent::RegisterFocusEventCallback(void (*callback)(OH_NativeXComponent* component, void* window))
 {
     if (xcomponentImpl_ == nullptr) {
-        return CJMP_NATIVEXCOMPONENT_RESULT_BAD_PARAMETER;
+        return OH_NATIVEXCOMPONENT_RESULT_BAD_PARAMETER;
     }
     xcomponentImpl_->SetFocusEventCallback(callback);
-    return CJMP_NATIVEXCOMPONENT_RESULT_SUCCESS;
+    return OH_NATIVEXCOMPONENT_RESULT_SUCCESS;
 }
 
 int32_t OH_NativeXComponent::RegisterKeyEventCallback(void (*callback)(OH_NativeXComponent* component, void* window))
 {
     if (xcomponentImpl_ == nullptr) {
-        return CJMP_NATIVEXCOMPONENT_RESULT_BAD_PARAMETER;
+        return OH_NATIVEXCOMPONENT_RESULT_BAD_PARAMETER;
     }
     xcomponentImpl_->SetKeyEventCallback(callback);
-    return CJMP_NATIVEXCOMPONENT_RESULT_SUCCESS;
+    return OH_NATIVEXCOMPONENT_RESULT_SUCCESS;
 }
 
 int32_t OH_NativeXComponent::RegisterBlurEventCallback(void (*callback)(OH_NativeXComponent* component, void* window))
 {
     if (xcomponentImpl_ == nullptr) {
-        return CJMP_NATIVEXCOMPONENT_RESULT_BAD_PARAMETER;
+        return OH_NATIVEXCOMPONENT_RESULT_BAD_PARAMETER;
     }
     xcomponentImpl_->SetBlurEventCallback(callback);
-    return CJMP_NATIVEXCOMPONENT_RESULT_SUCCESS;
+    return OH_NATIVEXCOMPONENT_RESULT_SUCCESS;
 }
 
 int32_t OH_NativeXComponent::GetKeyEvent(OH_NativeXComponent_KeyEvent** keyEvent)
 {
     if (xcomponentImpl_ == nullptr) {
-        return CJMP_NATIVEXCOMPONENT_RESULT_BAD_PARAMETER;
+        return OH_NATIVEXCOMPONENT_RESULT_BAD_PARAMETER;
     }
     (*keyEvent) = xcomponentImpl_->GetKeyEvent();
-    return CJMP_NATIVEXCOMPONENT_RESULT_SUCCESS;
+    return OH_NATIVEXCOMPONENT_RESULT_SUCCESS;
 }
 
 int32_t OH_NativeXComponent::SetExpectedFrameRateRange(OH_NativeXComponent_ExpectedRateRange* range)
 {
     if (xcomponentImpl_ == nullptr || range == nullptr || !xcomponentImpl_->setExpectedRateRangeCallback_) {
-        return CJMP_NATIVEXCOMPONENT_RESULT_BAD_PARAMETER;
+        return OH_NATIVEXCOMPONENT_RESULT_BAD_PARAMETER;
     }
     int32_t min = range->min;
     int32_t max = range->max;
@@ -250,102 +250,102 @@ int32_t OH_NativeXComponent::SetExpectedFrameRateRange(OH_NativeXComponent_Expec
 
     if (!(min <= max && expected >= min && expected <= max)) {
         LOGE("Xcomponent Expeted FrameRateRange Error.");
-        return CJMP_NATIVEXCOMPONENT_RESULT_BAD_PARAMETER;
+        return OH_NATIVEXCOMPONENT_RESULT_BAD_PARAMETER;
     }
     xcomponentImpl_->SetRateRange(range);
     xcomponentImpl_->setExpectedRateRangeCallback_();
-    return CJMP_NATIVEXCOMPONENT_RESULT_SUCCESS;
+    return OH_NATIVEXCOMPONENT_RESULT_SUCCESS;
 }
 
 int32_t OH_NativeXComponent::RegisterOnFrameCallback(
     void (*callback)(OH_NativeXComponent* component, uint64_t timestamp, uint64_t targetTimestamp))
 {
     if (xcomponentImpl_ == nullptr || !xcomponentImpl_->setOnFrameEventCallback_) {
-        return CJMP_NATIVEXCOMPONENT_RESULT_BAD_PARAMETER;
+        return OH_NATIVEXCOMPONENT_RESULT_BAD_PARAMETER;
     }
     xcomponentImpl_->SetOnFrameCallback(callback);
     xcomponentImpl_->setOnFrameEventCallback_();
-    return CJMP_NATIVEXCOMPONENT_RESULT_SUCCESS;
+    return OH_NATIVEXCOMPONENT_RESULT_SUCCESS;
 }
 
 int32_t OH_NativeXComponent::UnregisterOnFrameCallback()
 {
     if (xcomponentImpl_ == nullptr || !xcomponentImpl_->setUnregisterOnFrameEventCallback_) {
-        return CJMP_NATIVEXCOMPONENT_RESULT_BAD_PARAMETER;
+        return OH_NATIVEXCOMPONENT_RESULT_BAD_PARAMETER;
     }
     xcomponentImpl_->SetOnFrameCallback(nullptr);
     xcomponentImpl_->setUnregisterOnFrameEventCallback_();
-    return CJMP_NATIVEXCOMPONENT_RESULT_SUCCESS;
+    return OH_NATIVEXCOMPONENT_RESULT_SUCCESS;
 }
 
 int32_t OH_NativeXComponent::AttachNativeRootNode(void* root)
 {
     if (root == nullptr) {
-        return CJMP_NATIVEXCOMPONENT_RESULT_BAD_PARAMETER;
+        return OH_NATIVEXCOMPONENT_RESULT_BAD_PARAMETER;
     }
     xcomponentImpl_->AttachContainer(root);
-    return CJMP_NATIVEXCOMPONENT_RESULT_SUCCESS;
+    return OH_NATIVEXCOMPONENT_RESULT_SUCCESS;
 }
 
 int32_t OH_NativeXComponent::DetachNativeRootNode(void* root)
 {
     if (root == nullptr) {
-        return CJMP_NATIVEXCOMPONENT_RESULT_BAD_PARAMETER;
+        return OH_NATIVEXCOMPONENT_RESULT_BAD_PARAMETER;
     }
     xcomponentImpl_->DetachContainer(root);
-    return CJMP_NATIVEXCOMPONENT_RESULT_SUCCESS;
+    return OH_NATIVEXCOMPONENT_RESULT_SUCCESS;
 }
 
 int32_t OH_NativeXComponent::RegisterSurfaceShowCallback(NativeXComponent_Surface_Callback callback)
 {
     if (xcomponentImpl_ == nullptr) {
-        return CJMP_NATIVEXCOMPONENT_RESULT_BAD_PARAMETER;
+        return OH_NATIVEXCOMPONENT_RESULT_BAD_PARAMETER;
     }
     xcomponentImpl_->SetSurfaceShowCallback(callback);
-    return CJMP_NATIVEXCOMPONENT_RESULT_SUCCESS;
+    return OH_NATIVEXCOMPONENT_RESULT_SUCCESS;
 }
 
 int32_t OH_NativeXComponent::RegisterSurfaceHideCallback(NativeXComponent_Surface_Callback callback)
 {
     if (xcomponentImpl_ == nullptr) {
-        return CJMP_NATIVEXCOMPONENT_RESULT_BAD_PARAMETER;
+        return OH_NATIVEXCOMPONENT_RESULT_BAD_PARAMETER;
     }
     xcomponentImpl_->SetSurfaceHideCallback(callback);
-    return CJMP_NATIVEXCOMPONENT_RESULT_SUCCESS;
+    return OH_NATIVEXCOMPONENT_RESULT_SUCCESS;
 }
 
 int32_t OH_NativeXComponent::RegisterUIAxisEventCallback(
-    void (*callback)(OH_NativeXComponent* component, CJMP_ArkUI_UIInputEvent* event, CJMP_ArkUI_UIInputEvent_Type type))
+    void (*callback)(OH_NativeXComponent* component, ArkUI_UIInputEvent* event, ArkUI_UIInputEvent_Type type))
 {
     if (xcomponentImpl_ == nullptr) {
         return OHOS::Ace::ERROR_CODE_PARAM_INVALID;
     }
     xcomponentImpl_->SetUIAxisEventCallback(callback);
-    return CJMP_NATIVEXCOMPONENT_RESULT_SUCCESS;
+    return OH_NATIVEXCOMPONENT_RESULT_SUCCESS;
 }
 
 int32_t OH_NativeXComponent::RegisterOnTouchInterceptCallback(
-    CJMP_HitTestMode (*callback)(OH_NativeXComponent* component, CJMP_ArkUI_UIInputEvent* event))
+    HitTestMode (*callback)(OH_NativeXComponent* component, ArkUI_UIInputEvent* event))
 {
     if (xcomponentImpl_ == nullptr) {
         return OHOS::Ace::ERROR_CODE_PARAM_INVALID;
     }
     xcomponentImpl_->SetOnTouchInterceptCallback(callback);
-    return CJMP_NATIVEXCOMPONENT_RESULT_SUCCESS;
+    return OH_NATIVEXCOMPONENT_RESULT_SUCCESS;
 }
 
 int32_t OH_NativeXComponent::SetNeedSoftKeyboard(bool needSoftKeyboard)
 {
     if (xcomponentImpl_ == nullptr) {
-        return CJMP_NATIVEXCOMPONENT_RESULT_BAD_PARAMETER;
+        return OH_NATIVEXCOMPONENT_RESULT_BAD_PARAMETER;
     }
     xcomponentImpl_->SetNeedSoftKeyboard(needSoftKeyboard);
-    return CJMP_NATIVEXCOMPONENT_RESULT_SUCCESS;
+    return OH_NATIVEXCOMPONENT_RESULT_SUCCESS;
 }
 
 int32_t OH_NativeXComponent::GetSourceType(int32_t pointId, OH_NativeXComponent_EventSourceType* sourceType)
 {
     return (xcomponentImpl_ && xcomponentImpl_->GetSourceType(pointId, sourceType))
-               ? CJMP_NATIVEXCOMPONENT_RESULT_SUCCESS
-               : CJMP_NATIVEXCOMPONENT_RESULT_BAD_PARAMETER;
+               ? OH_NATIVEXCOMPONENT_RESULT_SUCCESS
+               : OH_NATIVEXCOMPONENT_RESULT_BAD_PARAMETER;
 }

@@ -26,8 +26,8 @@
 #include "render_service_client/core/animation/rs_symbol_animation.h"
 
 // win API conflict handle
-#ifdef CJMP_DIFFERENCE
-#undef CJMP_DIFFERENCE
+#ifdef DIFFERENCE
+#undef DIFFERENCE
 #endif
 #ifdef DrawText
 #undef DrawText

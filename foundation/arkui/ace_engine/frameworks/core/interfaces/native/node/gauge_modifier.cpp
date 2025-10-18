@@ -24,49 +24,49 @@ constexpr float DEFAULT_START_ANGLE = 0.0f;
 constexpr float DEFAULT_END_ANGLE = 360.0f;
 constexpr int32_t DEFAULT_STROKE_WIDTH = 4;
 
-void SetGaugeValue(CJMP_ArkUINodeHandle node, ArkUI_Float32 value)
+void SetGaugeValue(ArkUINodeHandle node, ArkUI_Float32 value)
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_VOID(frameNode);
     GaugeModelNG::SetValue(frameNode, value);
 }
 
-void ResetGaugeValue(CJMP_ArkUINodeHandle node)
+void ResetGaugeValue(ArkUINodeHandle node)
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_VOID(frameNode);
     GaugeModelNG::SetValue(frameNode, MIN_VALUE);
 }
 
-void SetGaugeStartAngle(CJMP_ArkUINodeHandle node, ArkUI_Float32 value)
+void SetGaugeStartAngle(ArkUINodeHandle node, ArkUI_Float32 value)
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_VOID(frameNode);
     GaugeModelNG::SetStartAngle(frameNode, value);
 }
 
-void ResetGaugeStartAngle(CJMP_ArkUINodeHandle node)
+void ResetGaugeStartAngle(ArkUINodeHandle node)
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_VOID(frameNode);
     GaugeModelNG::SetStartAngle(frameNode, DEFAULT_START_ANGLE);
 }
 
-void SetGaugeEndAngle(CJMP_ArkUINodeHandle node, ArkUI_Float32 value)
+void SetGaugeEndAngle(ArkUINodeHandle node, ArkUI_Float32 value)
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_VOID(frameNode);
     GaugeModelNG::SetEndAngle(frameNode, value);
 }
 
-void ResetGaugeEndAngle(CJMP_ArkUINodeHandle node)
+void ResetGaugeEndAngle(ArkUINodeHandle node)
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_VOID(frameNode);
     GaugeModelNG::SetEndAngle(frameNode, DEFAULT_END_ANGLE);
 }
 
-void SetGaugeStrokeWidth(CJMP_ArkUINodeHandle node, ArkUI_Float32 value, int32_t unit)
+void SetGaugeStrokeWidth(ArkUINodeHandle node, ArkUI_Float32 value, int32_t unit)
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_VOID(frameNode);
@@ -74,14 +74,14 @@ void SetGaugeStrokeWidth(CJMP_ArkUINodeHandle node, ArkUI_Float32 value, int32_t
     GaugeModelNG::SetGaugeStrokeWidth(frameNode, Dimension(value, unitEnum));
 }
 
-void ResetGaugeStrokeWidth(CJMP_ArkUINodeHandle node)
+void ResetGaugeStrokeWidth(ArkUINodeHandle node)
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_VOID(frameNode);
     GaugeModelNG::SetGaugeStrokeWidth(frameNode, Dimension(DEFAULT_STROKE_WIDTH, DimensionUnit::VP));
 }
 
-void SetShadowOptions(CJMP_ArkUINodeHandle node, ArkUI_Float32 radius, ArkUI_Float32 offsetX, ArkUI_Float32 offsetY,
+void SetShadowOptions(ArkUINodeHandle node, ArkUI_Float32 radius, ArkUI_Float32 offsetX, ArkUI_Float32 offsetY,
     ArkUI_Bool isShadowVisible)
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
@@ -94,20 +94,20 @@ void SetShadowOptions(CJMP_ArkUINodeHandle node, ArkUI_Float32 radius, ArkUI_Flo
     GaugeModelNG::SetShadowOptions(frameNode, shadowOptions);
 }
 
-void ResetShadowOptions(CJMP_ArkUINodeHandle node)
+void ResetShadowOptions(ArkUINodeHandle node)
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_VOID(frameNode);
     GaugeModelNG::ResetShadowOptions(frameNode);
 }
 
-void SetIsShowIndicator(CJMP_ArkUINodeHandle node, ArkUI_Bool isShowIndicator)
+void SetIsShowIndicator(ArkUINodeHandle node, ArkUI_Bool isShowIndicator)
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_VOID(frameNode);
     GaugeModelNG::SetIsShowIndicator(frameNode, isShowIndicator);
 }
-void SetIndicatorIconPath(CJMP_ArkUINodeHandle node, const char* iconPath, const char* bundleName, const char* moduleName)
+void SetIndicatorIconPath(ArkUINodeHandle node, const char* iconPath, const char* bundleName, const char* moduleName)
 
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
@@ -127,14 +127,14 @@ void SetIndicatorIconPath(CJMP_ArkUINodeHandle node, const char* iconPath, const
     GaugeModelNG::SetIndicatorIconPath(frameNode, iconPathStr, bundleNameStr, moduleNameStr);
 }
 
-void ResetIndicatorIconPath(CJMP_ArkUINodeHandle node)
+void ResetIndicatorIconPath(ArkUINodeHandle node)
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_VOID(frameNode);
     GaugeModelNG::ResetIndicatorIconPath(frameNode);
 }
 
-void SetIndicatorSpace(CJMP_ArkUINodeHandle node, const char* spaceStrValue, ArkUI_Float32 spaceValue, int32_t spaceUnit)
+void SetIndicatorSpace(ArkUINodeHandle node, const char* spaceStrValue, ArkUI_Float32 spaceValue, int32_t spaceUnit)
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_VOID(frameNode);
@@ -152,14 +152,14 @@ void SetIndicatorSpace(CJMP_ArkUINodeHandle node, const char* spaceStrValue, Ark
     GaugeModelNG::SetIndicatorSpace(frameNode, space);
 }
 
-void ResetIndicatorSpace(CJMP_ArkUINodeHandle node)
+void ResetIndicatorSpace(ArkUINodeHandle node)
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_VOID(frameNode);
     GaugeModelNG::ResetIndicatorSpace(frameNode);
 }
 
-void SetColors(CJMP_ArkUINodeHandle node, const uint32_t* colors, const ArkUI_Float32* weight, uint32_t length)
+void SetColors(ArkUINodeHandle node, const uint32_t* colors, const ArkUI_Float32* weight, uint32_t length)
 {
     CHECK_NULL_VOID(colors);
     CHECK_NULL_VOID(weight);
@@ -174,7 +174,7 @@ void SetColors(CJMP_ArkUINodeHandle node, const uint32_t* colors, const ArkUI_Fl
     GaugeModelNG::SetColors(frameNode, inputColor, weights);
 }
 
-void ResetColors(CJMP_ArkUINodeHandle node)
+void ResetColors(ArkUINodeHandle node)
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_VOID(frameNode);
@@ -199,7 +199,7 @@ void SortColorStopByOffset(std::vector<NG::ColorStopArray>& colors)
     }
 }
 
-void SetGradientColors(CJMP_ArkUINodeHandle node, const struct ArkUIGradientType* gradient, uint32_t weightLength)
+void SetGradientColors(ArkUINodeHandle node, const struct ArkUIGradientType* gradient, uint32_t weightLength)
 {
     CHECK_NULL_VOID(gradient->gradientLength);
     CHECK_NULL_VOID(gradient->color);
@@ -232,7 +232,7 @@ void SetGradientColors(CJMP_ArkUINodeHandle node, const struct ArkUIGradientType
     GaugeModelNG::SetGradientColors(frameNode, colors, weight, type);
 }
 
-void ResetGradientColors(CJMP_ArkUINodeHandle node)
+void ResetGradientColors(ArkUINodeHandle node)
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_VOID(frameNode);

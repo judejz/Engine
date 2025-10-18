@@ -212,7 +212,7 @@ bool RSPropertiesPainter::GetGravityMatrix(Gravity gravity, RectF rect, float w,
 
 void RSPropertiesPainter::Clip(Drawing::Canvas& canvas, RectF rect, bool isAntiAlias)
 {
-    canvas.ClipRect(Rect2DrawingRect(rect), Drawing::ClipOp::CJMP_INTERSECT, isAntiAlias);
+    canvas.ClipRect(Rect2DrawingRect(rect), Drawing::ClipOp::INTERSECT, isAntiAlias);
 }
 
 void RSPropertiesPainter::GetShadowDirtyRect(
@@ -300,23 +300,23 @@ void RSPropertiesPainter::DrawShadow(const RSProperties& properties, RSPaintFilt
     if (properties.GetShadowPath() && properties.GetShadowPath()->GetDrawingPath().IsValid()) {
         path = properties.GetShadowPath()->GetDrawingPath();
         if (!properties.GetShadowIsFilled()) {
-            canvas.ClipPath(path, Drawing::ClipOp::CJMP_DIFFERENCE, true);
+            canvas.ClipPath(path, Drawing::ClipOp::DIFFERENCE, true);
         }
     } else if (properties.GetClipBounds()) {
         path = properties.GetClipBounds()->GetDrawingPath();
         if (!properties.GetShadowIsFilled()) {
-            canvas.ClipPath(path, Drawing::ClipOp::CJMP_DIFFERENCE, true);
+            canvas.ClipPath(path, Drawing::ClipOp::DIFFERENCE, true);
         }
     } else {
         if (rrect != nullptr) {
             path.AddRoundRect(RRect2DrawingRRect(*rrect));
             if (!properties.GetShadowIsFilled()) {
-                canvas.ClipRoundRect(RRect2DrawingRRect(*rrect), Drawing::ClipOp::CJMP_DIFFERENCE, true);
+                canvas.ClipRoundRect(RRect2DrawingRRect(*rrect), Drawing::ClipOp::DIFFERENCE, true);
             }
         } else {
             path.AddRoundRect(RRect2DrawingRRect(properties.GetRRect()));
             if (!properties.GetShadowIsFilled()) {
-                canvas.ClipRoundRect(RRect2DrawingRRect(properties.GetRRect()), Drawing::ClipOp::CJMP_DIFFERENCE, true);
+                canvas.ClipRoundRect(RRect2DrawingRRect(properties.GetRRect()), Drawing::ClipOp::DIFFERENCE, true);
             }
         }
     }
@@ -347,7 +347,7 @@ void RSPropertiesPainter::DrawColorfulShadowInner(
 
     canvas.Translate(properties.GetShadowOffsetX(), properties.GetShadowOffsetY());
 
-    canvas.ClipPath(path, Drawing::ClipOp::CJMP_INTERSECT, false);
+    canvas.ClipPath(path, Drawing::ClipOp::INTERSECT, false);
     // draw node content as shadow
     // [PLANNING]: maybe we should also draw background color / image here, and we should cache the shadow image
     if (auto node = RSBaseRenderNode::ReinterpretCast<RSCanvasRenderNode>(properties.backref_.lock())) {
@@ -664,7 +664,7 @@ void RSPropertiesPainter::DrawFilter(const RSProperties& properties, RSPaintFilt
     auto visibleIRect = Drawing::RectI(static_cast<int>(visibleRect.GetLeft()), static_cast<int>(visibleRect.GetTop()),
         static_cast<int>(visibleRect.GetRight()), static_cast<int>(visibleRect.GetBottom()));
     if (!visibleIRect.IsEmpty()) {
-        canvas.ClipIRect(visibleIRect, Drawing::ClipOp::CJMP_INTERSECT);
+        canvas.ClipIRect(visibleIRect, Drawing::ClipOp::INTERSECT);
     }
     Drawing::Rect srcRect = Drawing::Rect(0, 0, imageSnapshot->GetWidth(), imageSnapshot->GetHeight());
     Drawing::Rect dstRect = clipIBounds;
@@ -825,7 +825,7 @@ void RSPropertiesPainter::ClipVisibleCanvas(const RSProperties& properties, RSPa
     auto visibleIRect = Drawing::RectI(static_cast<int>(visibleRect.GetLeft()), static_cast<int>(visibleRect.GetTop()),
         static_cast<int>(visibleRect.GetRight()), static_cast<int>(visibleRect.GetBottom()));
     if (!visibleIRect.IsEmpty()) {
-        canvas.ClipIRect(visibleIRect, Drawing::ClipOp::CJMP_INTERSECT);
+        canvas.ClipIRect(visibleIRect, Drawing::ClipOp::INTERSECT);
     }
 }
 
@@ -849,7 +849,7 @@ void RSPropertiesPainter::ApplyBackgroundEffect(const RSProperties& properties, 
     Drawing::Rect srcRect = dstRect;
     srcRect.Offset(-effectData->cachedRect_.GetLeft(), -effectData->cachedRect_.GetTop());
     canvas.DrawImageRect(*effectData->cachedImage_, srcRect, dstRect, Drawing::SamplingOptions(),
-        Drawing::SrcRectConstraint::CJMP_FAST_SRC_RECT_CONSTRAINT);
+        Drawing::SrcRectConstraint::FAST_SRC_RECT_CONSTRAINT);
     canvas.DetachBrush();
 }
 
@@ -913,7 +913,7 @@ void RSPropertiesPainter::DrawPixelStretch(const RSProperties& properties, RSPai
 bool RSPropertiesPainter::ProcessPixelStretch(RSPaintFilterCanvas& canvas, Drawing::Rect& bounds,
     const std::optional<Vector4f>& pixelStretch, Drawing::Rect& fClipBounds, Drawing::Rect& scaledBounds)
 {
-    canvas.ClipRect(bounds, Drawing::ClipOp::CJMP_INTERSECT, false);
+    canvas.ClipRect(bounds, Drawing::ClipOp::INTERSECT, false);
     auto tmpBounds = canvas.GetDeviceClipBounds();
     Drawing::Rect clipBounds(
         tmpBounds.GetLeft(), tmpBounds.GetTop(), tmpBounds.GetRight() - 1, tmpBounds.GetBottom() - 1);
@@ -1073,14 +1073,14 @@ void RSPropertiesPainter::DrawBackground(
     }
     if (const auto& bgShader = properties.GetBackgroundShader()) {
         Drawing::AutoCanvasRestore acr(canvas, true);
-        canvas.ClipRoundRect(RRect2DrawingRRect(properties.GetRRect()), Drawing::ClipOp::CJMP_INTERSECT, antiAlias);
+        canvas.ClipRoundRect(RRect2DrawingRRect(properties.GetRRect()), Drawing::ClipOp::INTERSECT, antiAlias);
         auto shaderEffect = bgShader->GetDrawingShader();
         brush.SetShaderEffect(shaderEffect);
         canvas.DrawBackground(brush);
     }
     if (const auto& bgImage = properties.GetBgImage()) {
         Drawing::AutoCanvasRestore acr(canvas, true);
-        canvas.ClipRoundRect(RRect2DrawingRRect(properties.GetRRect()), Drawing::ClipOp::CJMP_INTERSECT, antiAlias);
+        canvas.ClipRoundRect(RRect2DrawingRRect(properties.GetRRect()), Drawing::ClipOp::INTERSECT, antiAlias);
         auto boundsRect = Rect2DrawingRect(properties.GetBoundsRect());
         bgImage->SetDstRect(properties.GetBgImageRect());
         canvas.AttachBrush(brush);
@@ -1094,15 +1094,15 @@ void RSPropertiesPainter::ApplyClipIfNeed(
 {
     if (properties.GetClipBounds() != nullptr) {
         auto& path = properties.GetClipBounds()->GetDrawingPath();
-        canvas.ClipPath(path, Drawing::ClipOp::CJMP_INTERSECT, antiAlias);
+        canvas.ClipPath(path, Drawing::ClipOp::INTERSECT, antiAlias);
     } else if (properties.GetClipToBounds()) {
         if (properties.GetCornerRadius().IsZero()) {
-            canvas.ClipRect(Rect2DrawingRect(properties.GetBoundsRect()), Drawing::ClipOp::CJMP_INTERSECT, antiAlias);
+            canvas.ClipRect(Rect2DrawingRect(properties.GetBoundsRect()), Drawing::ClipOp::INTERSECT, antiAlias);
         } else {
-            canvas.ClipRoundRect(RRect2DrawingRRect(properties.GetRRect()), Drawing::ClipOp::CJMP_INTERSECT, antiAlias);
+            canvas.ClipRoundRect(RRect2DrawingRRect(properties.GetRRect()), Drawing::ClipOp::INTERSECT, antiAlias);
         }
     } else if (properties.GetClipToRRect()) {
-        canvas.ClipRoundRect(RRect2DrawingRRect(properties.GetClipRRect()), Drawing::ClipOp::CJMP_INTERSECT, antiAlias);
+        canvas.ClipRoundRect(RRect2DrawingRRect(properties.GetClipRRect()), Drawing::ClipOp::INTERSECT, antiAlias);
     }
 }
 
@@ -1360,9 +1360,9 @@ void RSPropertiesPainter::DrawBorderIfNoFill(const RSProperties& properties, Dra
     } else {
         Drawing::AutoCanvasRestore acr(canvas, true);
         auto rrect = RRect2DrawingRRect(GetRRectForDrawingBorder(properties, border, isOutline));
-        canvas.ClipRoundRect(rrect, Drawing::ClipOp::CJMP_INTERSECT, true);
+        canvas.ClipRoundRect(rrect, Drawing::ClipOp::INTERSECT, true);
         auto innerRoundRect = RRect2DrawingRRect(GetInnerRRectForDrawingBorder(properties, border, isOutline));
-        canvas.ClipRoundRect(innerRoundRect, Drawing::ClipOp::CJMP_DIFFERENCE, true);
+        canvas.ClipRoundRect(innerRoundRect, Drawing::ClipOp::DIFFERENCE, true);
         Drawing::scalar centerX = innerRoundRect.GetRect().GetLeft() + innerRoundRect.GetRect().GetWidth() / 2;
         Drawing::scalar centerY = innerRoundRect.GetRect().GetTop() + innerRoundRect.GetRect().GetHeight() / 2;
         Drawing::Point center = { centerX, centerY };
@@ -1418,11 +1418,11 @@ void RSPropertiesPainter::DrawForegroundColor(const RSProperties& properties, Dr
     }
     // clip
     if (properties.GetClipBounds() != nullptr) {
-        canvas.ClipPath(properties.GetClipBounds()->GetDrawingPath(), Drawing::ClipOp::CJMP_INTERSECT, true);
+        canvas.ClipPath(properties.GetClipBounds()->GetDrawingPath(), Drawing::ClipOp::INTERSECT, true);
     } else if (properties.GetClipToBounds()) {
-        canvas.ClipRect(Rect2DrawingRect(properties.GetBoundsRect()), Drawing::ClipOp::CJMP_INTERSECT, true);
+        canvas.ClipRect(Rect2DrawingRect(properties.GetBoundsRect()), Drawing::ClipOp::INTERSECT, true);
     } else if (properties.GetClipToRRect()) {
-        canvas.ClipRoundRect(RRect2DrawingRRect(properties.GetClipRRect()), Drawing::ClipOp::CJMP_INTERSECT, true);
+        canvas.ClipRoundRect(RRect2DrawingRRect(properties.GetClipRRect()), Drawing::ClipOp::INTERSECT, true);
     }
 
     Drawing::Brush brush;
@@ -1458,7 +1458,7 @@ void RSPropertiesPainter::DrawMask(const RSProperties& properties, Drawing::Canv
     maskPaint.SetBlendMode(Drawing::BlendMode::SRC_IN);
     Drawing::SaveLayerOps slrContent(&maskBounds, &maskPaint);
     canvas.SaveLayer(slrContent);
-    canvas.ClipRect(maskBounds, Drawing::ClipOp::CJMP_INTERSECT, true);
+    canvas.ClipRect(maskBounds, Drawing::ClipOp::INTERSECT, true);
 }
 
 void RSPropertiesPainter::ApplyMaskToCanvas(
@@ -1611,7 +1611,7 @@ void RSPropertiesPainter::DrawCustomPath(Drawing::Canvas& canvas, const float of
     path.CubicTo(ctrlPoints[4], ctrlPoints[5], ctrlPoints[6]);   // right edge
     path.CubicTo(ctrlPoints[7], ctrlPoints[8], ctrlPoints[9]);   // bottom edge
     path.CubicTo(ctrlPoints[10], ctrlPoints[11], ctrlPoints[0]); // left edge
-    canvas.ClipPath(path, Drawing::ClipOp::CJMP_INTERSECT, true);
+    canvas.ClipPath(path, Drawing::ClipOp::INTERSECT, true);
     canvas.DrawPatch(ctrlPoints.data(), nullptr, texCoords.data(), Drawing::BlendMode::SRC_OVER);
     canvas.DetachBrush();
 }
@@ -1624,7 +1624,7 @@ void RSPropertiesPainter::DrawColorFilter(const RSProperties& properties, RSPain
         return;
     }
     Drawing::AutoCanvasRestore acr(canvas, true);
-    canvas.ClipRoundRect(RRect2DrawingRRect(properties.GetRRect()), Drawing::ClipOp::CJMP_INTERSECT, true);
+    canvas.ClipRoundRect(RRect2DrawingRRect(properties.GetRRect()), Drawing::ClipOp::INTERSECT, true);
     Drawing::Brush brush;
     brush.SetAntiAlias(true);
     Drawing::Filter filter;
@@ -1652,7 +1652,7 @@ void RSPropertiesPainter::DrawColorFilter(const RSProperties& properties, RSPain
 void RSPropertiesPainter::DrawBinarizationShader(const RSProperties& properties, RSPaintFilterCanvas& canvas)
 {
     Drawing::AutoCanvasRestore acr(canvas, true);
-    canvas.ClipRoundRect(RRect2DrawingRRect(properties.GetRRect()), Drawing::ClipOp::CJMP_INTERSECT, true);
+    canvas.ClipRoundRect(RRect2DrawingRRect(properties.GetRRect()), Drawing::ClipOp::INTERSECT, true);
     auto drSurface = canvas.GetSurface();
     if (drSurface == nullptr) {
         ROSEN_LOGE("RSPropertiesPainter::DrawColorFilter drSurface is null");
@@ -1728,9 +1728,9 @@ void RSPropertiesPainter::DrawLightUpEffect(const RSProperties& properties, RSPa
     }
     Drawing::AutoCanvasRestore acr(canvas, true);
     if (properties.GetClipBounds() != nullptr) {
-        canvas.ClipPath(properties.GetClipBounds()->GetDrawingPath(), Drawing::ClipOp::CJMP_INTERSECT, true);
+        canvas.ClipPath(properties.GetClipBounds()->GetDrawingPath(), Drawing::ClipOp::INTERSECT, true);
     } else {
-        canvas.ClipRoundRect(RRect2DrawingRRect(properties.GetRRect()), Drawing::ClipOp::CJMP_INTERSECT, true);
+        canvas.ClipRoundRect(RRect2DrawingRRect(properties.GetRRect()), Drawing::ClipOp::INTERSECT, true);
     }
 
     auto clipBounds = canvas.GetDeviceClipBounds();
@@ -1814,9 +1814,9 @@ void RSPropertiesPainter::DrawDynamicDim(const RSProperties& properties, RSPaint
     }
     Drawing::AutoCanvasRestore acr(canvas, true);
     if (properties.GetClipBounds() != nullptr) {
-        canvas.ClipPath(properties.GetClipBounds()->GetDrawingPath(), Drawing::ClipOp::CJMP_INTERSECT, true);
+        canvas.ClipPath(properties.GetClipBounds()->GetDrawingPath(), Drawing::ClipOp::INTERSECT, true);
     } else {
-        canvas.ClipRoundRect(RRect2DrawingRRect(properties.GetRRect()), Drawing::ClipOp::CJMP_INTERSECT, true);
+        canvas.ClipRoundRect(RRect2DrawingRRect(properties.GetRRect()), Drawing::ClipOp::INTERSECT, true);
     }
 
     auto clipBounds = canvas.GetDeviceClipBounds();

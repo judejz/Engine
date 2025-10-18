@@ -149,7 +149,7 @@ std::unique_ptr<Ace::ImageData> OffscreenCanvasPaintMethod::GetImageData(
     RSImage rsImage;
     rsImage.BuildFromBitmap(bitmap_);
     tempCanvas.DrawImageRect(
-        rsImage, srcRect, dstRect, RSSamplingOptions(), RSSrcRectConstraint::CJMP_FAST_SRC_RECT_CONSTRAINT);
+        rsImage, srcRect, dstRect, RSSamplingOptions(), RSSrcRectConstraint::FAST_SRC_RECT_CONSTRAINT);
     // write color
     uint8_t* pixels = static_cast<uint8_t*>(tempCache.GetPixels());
     std::unique_ptr<Ace::ImageData> imageData = std::make_unique<Ace::ImageData>();

@@ -49,7 +49,7 @@ enum class BlendMode : int16_t {
     HARD_LIGHT,  // multiply or screen, depending on source
     SOFT_LIGHT,  // lighten or darken, depending on source
     DIFF,        // rc = s + d - 2*(min(s*da, d*sa)), ra = SRC_OVER
-                 // Due to naming conflicts with macro in winuser.h, CJMP_DIFFERENCE was changed to DIFF
+                 // Due to naming conflicts with macro in winuser.h, DIFFERENCE was changed to DIFF
     EXCLUSION,   // rc = s + d - two(s*d), ra = SRC_OVER
     MULTIPLY,    // r = s*(1-da) + d*(1-sa) + s*d
 

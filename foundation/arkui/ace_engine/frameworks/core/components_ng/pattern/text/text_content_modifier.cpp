@@ -36,7 +36,7 @@ constexpr float RACE_SPACE_WIDTH = 48.0f;
 constexpr float ROUND_VALUE = 0.5f;
 constexpr uint32_t POINT_COUNT = 4;
 constexpr float OBSCURED_ALPHA = 0.2f;
-const FontWeight CJMP_FONT_WEIGHT_CONVERT_MAP[] = {
+const FontWeight FONT_WEIGHT_CONVERT_MAP[] = {
     FontWeight::W100, FontWeight::W200, FontWeight::W300, FontWeight::W400, FontWeight::W500, FontWeight::W600,
     FontWeight::W700, FontWeight::W800, FontWeight::W900,
     FontWeight::W700, // FontWeight::BOLD
@@ -49,7 +49,7 @@ const FontWeight CJMP_FONT_WEIGHT_CONVERT_MAP[] = {
 
 inline FontWeight ConvertFontWeight(FontWeight fontWeight)
 {
-    return CJMP_FONT_WEIGHT_CONVERT_MAP[(int)fontWeight];
+    return FONT_WEIGHT_CONVERT_MAP[(int)fontWeight];
 }
 } // namespace
 
@@ -380,7 +380,7 @@ void TextContentModifier::onDraw(DrawingContext& drawingContext)
                 NearEqual(fontSize_.value().Value(), fontSizeFloat_->Get()))) {
             RSRect clipInnerRect = RSRect(contentOffset.GetX(), contentOffset.GetY(),
                 contentSize.Width() + contentOffset.GetX(), contentSize.Height() + contentOffset.GetY());
-            canvas.ClipRect(clipInnerRect, RSClipOp::CJMP_INTERSECT);
+            canvas.ClipRect(clipInnerRect, RSClipOp::INTERSECT);
         }
         if (!CheckMarqueeState(MarqueeState::RUNNING)) {
             auto paintOffsetY = paintOffset_.GetY();

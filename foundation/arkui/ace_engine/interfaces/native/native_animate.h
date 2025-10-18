@@ -13,8 +13,8 @@
  * limitations under the License.
  */
 
-#ifndef CJMP_ARKUI_NATIVE_ANIMATE_H
-#define CJMP_ARKUI_NATIVE_ANIMATE_H
+#ifndef ARKUI_NATIVE_ANIMATE_H
+#define ARKUI_NATIVE_ANIMATE_H
 
 #include <cstdint>
 
@@ -36,7 +36,7 @@ typedef struct {
     uint32_t max;
     /** Expected optimal frame rate. */
     uint32_t expected;
-} CJMP_ArkUI_ExpectedFrameRateRange;
+} ArkUI_ExpectedFrameRateRange;
 
 /**
  * @brief Defines the callback type for when the animation playback is complete.
@@ -45,31 +45,31 @@ typedef struct {
  */
 typedef struct {
     /** Type of the <b>onFinish</b> callback. */
-    CJMP_ArkUI_FinishCallbackType type;
+    ArkUI_FinishCallbackType type;
     /** Callback invoked when the animation playback is complete. */
     void (*callback)(void* userData);
     /** Custom type. */
     void* userData;
-} CJMP_ArkUI_AnimateCompleteCallback;
+} ArkUI_AnimateCompleteCallback;
 
 /**
  * @brief Defines the animation configuration.
  *
  * @since 12
  */
-typedef struct CJMP_ArkUI_AnimateOption CJMP_ArkUI_AnimateOption;
+typedef struct ArkUI_AnimateOption ArkUI_AnimateOption;
 
-typedef struct CJMP_ArkUI_Curve CJMP_ArkUI_Curve;
-typedef struct CJMP_ArkUI_Curve* CJMP_ArkUI_CurveHandle;
+typedef struct ArkUI_Curve ArkUI_Curve;
+typedef struct ArkUI_Curve* ArkUI_CurveHandle;
 
-typedef struct CJMP_ArkUI_KeyframeAnimateOption CJMP_ArkUI_KeyframeAnimateOption;
-typedef struct CJMP_ArkUI_AnimatorOption CJMP_ArkUI_AnimatorOption;
-typedef struct CJMP_ArkUI_Animator* CJMP_ArkUI_AnimatorHandle;
+typedef struct ArkUI_KeyframeAnimateOption ArkUI_KeyframeAnimateOption;
+typedef struct ArkUI_AnimatorOption ArkUI_AnimatorOption;
+typedef struct ArkUI_Animator* ArkUI_AnimatorHandle;
 
-typedef struct CJMP_ArkUI_AnimatorEvent CJMP_ArkUI_AnimatorEvent;
-typedef struct CJMP_ArkUI_AnimatorOnFrameEvent CJMP_ArkUI_AnimatorOnFrameEvent;
+typedef struct ArkUI_AnimatorEvent ArkUI_AnimatorEvent;
+typedef struct ArkUI_AnimatorOnFrameEvent ArkUI_AnimatorOnFrameEvent;
 
-typedef struct CJMP_ArkUI_TransitionEffect CJMP_ArkUI_TransitionEffect;
+typedef struct ArkUI_TransitionEffect ArkUI_TransitionEffect;
 
 /**
  * @brief Implements the native animation APIs provided by ArkUI.
@@ -90,13 +90,13 @@ typedef struct {
      * @param complete Indicates the callback to be invoked when the animation playback is complete.
      * @return Returns <b>0</b> if the operation is successful; returns <b>401</b> if a parameter error occurs.
      */
-    int32_t (*animateTo)(CJMP_ArkUI_ContextHandle context, CJMP_ArkUI_AnimateOption* option, CJMP_ArkUI_ContextCallback* update,
-        CJMP_ArkUI_AnimateCompleteCallback* complete);
+    int32_t (*animateTo)(ArkUI_ContextHandle context, ArkUI_AnimateOption* option, ArkUI_ContextCallback* update,
+        ArkUI_AnimateCompleteCallback* complete);
 
-    int32_t (*keyframeAnimateTo)(CJMP_ArkUI_ContextHandle context, CJMP_ArkUI_KeyframeAnimateOption* option);
-    CJMP_ArkUI_AnimatorHandle (*createAnimator)(CJMP_ArkUI_ContextHandle context, CJMP_ArkUI_AnimatorOption* option);
-    void (*disposeAnimator)(CJMP_ArkUI_AnimatorHandle animator);
-} CJMP_ArkUI_NativeAnimateAPI_1;
+    int32_t (*keyframeAnimateTo)(ArkUI_ContextHandle context, ArkUI_KeyframeAnimateOption* option);
+    ArkUI_AnimatorHandle (*createAnimator)(ArkUI_ContextHandle context, ArkUI_AnimatorOption* option);
+    void (*disposeAnimator)(ArkUI_AnimatorHandle animator);
+} ArkUI_NativeAnimateAPI_1;
 
 /**
  * @brief Creates an animation configuration.
@@ -104,14 +104,14 @@ typedef struct {
  * @return Returns the pointer to the created animation configuration.
  * @since 12
  */
-CJMP_ArkUI_AnimateOption* CJMP_ArkUI_AnimateOption_Create(void);
+ArkUI_AnimateOption* OH_ArkUI_AnimateOption_Create(void);
 
 /**
  * @brief Destroys an animation configuration.
  *
  * @since 12
  */
-void CJMP_ArkUI_AnimateOption_Dispose(CJMP_ArkUI_AnimateOption* option);
+void OH_ArkUI_AnimateOption_Dispose(ArkUI_AnimateOption* option);
 
 /**
  * @brief Obtains the animation duration, in milliseconds.
@@ -120,7 +120,7 @@ void CJMP_ArkUI_AnimateOption_Dispose(CJMP_ArkUI_AnimateOption* option);
  * @return Returns the duration.
  * @since 12
  */
-uint32_t CJMP_ArkUI_AnimateOption_GetDuration(CJMP_ArkUI_AnimateOption* option);
+uint32_t OH_ArkUI_AnimateOption_GetDuration(ArkUI_AnimateOption* option);
 
 /**
  * @brief Obtains the animation playback speed.
@@ -129,7 +129,7 @@ uint32_t CJMP_ArkUI_AnimateOption_GetDuration(CJMP_ArkUI_AnimateOption* option);
  * @return Returns the animation playback speed.
  * @since 12
  */
-float CJMP_ArkUI_AnimateOption_GetTempo(CJMP_ArkUI_AnimateOption* option);
+float OH_ArkUI_AnimateOption_GetTempo(ArkUI_AnimateOption* option);
 
 /**
  * @brief Obtains the animation curve.
@@ -138,7 +138,7 @@ float CJMP_ArkUI_AnimateOption_GetTempo(CJMP_ArkUI_AnimateOption* option);
  * @return Returns the animated curve.
  * @since 12
  */
-CJMP_ArkUI_AnimationCurve CJMP_ArkUI_AnimateOption_GetCurve(CJMP_ArkUI_AnimateOption* option);
+ArkUI_AnimationCurve OH_ArkUI_AnimateOption_GetCurve(ArkUI_AnimateOption* option);
 
 /**
  * @brief Obtains the animation delay, in milliseconds.
@@ -147,7 +147,7 @@ CJMP_ArkUI_AnimationCurve CJMP_ArkUI_AnimateOption_GetCurve(CJMP_ArkUI_AnimateOp
  * @return Returns the animation delay.
  * @since 12
  */
-int32_t CJMP_ArkUI_AnimateOption_GetDelay(CJMP_ArkUI_AnimateOption* option);
+int32_t OH_ArkUI_AnimateOption_GetDelay(ArkUI_AnimateOption* option);
 
 /**
  * @brief Obtains the number of times that an animation is played.
@@ -156,7 +156,7 @@ int32_t CJMP_ArkUI_AnimateOption_GetDelay(CJMP_ArkUI_AnimateOption* option);
  * @return Returns the number of times that the animation is played.
  * @since 12
  */
-int32_t CJMP_ArkUI_AnimateOption_GetIterations(CJMP_ArkUI_AnimateOption* option);
+int32_t OH_ArkUI_AnimateOption_GetIterations(ArkUI_AnimateOption* option);
 
 /**
  * @brief Obtains the animation playback mode.
@@ -165,7 +165,7 @@ int32_t CJMP_ArkUI_AnimateOption_GetIterations(CJMP_ArkUI_AnimateOption* option)
  * @return Returns the animation playback mode.
  * @since 12
  */
-CJMP_ArkUI_AnimationPlayMode CJMP_ArkUI_AnimateOption_GetPlayMode(CJMP_ArkUI_AnimateOption* option);
+ArkUI_AnimationPlayMode OH_ArkUI_AnimateOption_GetPlayMode(ArkUI_AnimateOption* option);
 
 /**
  * @brief Obtains the expected frame rate range of an animation.
@@ -174,7 +174,7 @@ CJMP_ArkUI_AnimationPlayMode CJMP_ArkUI_AnimateOption_GetPlayMode(CJMP_ArkUI_Ani
  * @return Returns the expected frame rate range.
  * @since 12
  */
-CJMP_ArkUI_ExpectedFrameRateRange* CJMP_ArkUI_AnimateOption_GetExpectedFrameRateRange(CJMP_ArkUI_AnimateOption* option);
+ArkUI_ExpectedFrameRateRange* OH_ArkUI_AnimateOption_GetExpectedFrameRateRange(ArkUI_AnimateOption* option);
 
 /**
  * @brief Sets the animation duration.
@@ -183,7 +183,7 @@ CJMP_ArkUI_ExpectedFrameRateRange* CJMP_ArkUI_AnimateOption_GetExpectedFrameRate
  * @param value Indicates the duration, in milliseconds.
  * @since 12
  */
-void CJMP_ArkUI_AnimateOption_SetDuration(CJMP_ArkUI_AnimateOption* option, int32_t value);
+void OH_ArkUI_AnimateOption_SetDuration(ArkUI_AnimateOption* option, int32_t value);
 
 /**
  * @brief Sets the animation playback speed.
@@ -192,7 +192,7 @@ void CJMP_ArkUI_AnimateOption_SetDuration(CJMP_ArkUI_AnimateOption* option, int3
  * @param value Indicates the animation playback speed.
  * @since 12
  */
-void CJMP_ArkUI_AnimateOption_SetTempo(CJMP_ArkUI_AnimateOption* option, float value);
+void OH_ArkUI_AnimateOption_SetTempo(ArkUI_AnimateOption* option, float value);
 
 /**
  * @brief Sets the animation curve.
@@ -201,7 +201,7 @@ void CJMP_ArkUI_AnimateOption_SetTempo(CJMP_ArkUI_AnimateOption* option, float v
  * @param value Indicates the animated curve.
  * @since 12
  */
-void CJMP_ArkUI_AnimateOption_SetCurve(CJMP_ArkUI_AnimateOption* option, CJMP_ArkUI_AnimationCurve value);
+void OH_ArkUI_AnimateOption_SetCurve(ArkUI_AnimateOption* option, ArkUI_AnimationCurve value);
 
 /**
  * @brief Sets the animation delay.
@@ -210,7 +210,7 @@ void CJMP_ArkUI_AnimateOption_SetCurve(CJMP_ArkUI_AnimateOption* option, CJMP_Ar
  * @param value Indicates the animation delay.
  * @since 12
  */
-void CJMP_ArkUI_AnimateOption_SetDelay(CJMP_ArkUI_AnimateOption* option, int32_t value);
+void OH_ArkUI_AnimateOption_SetDelay(ArkUI_AnimateOption* option, int32_t value);
 
 /**
  * @brief Sets the number of times that an animation is played.
@@ -219,7 +219,7 @@ void CJMP_ArkUI_AnimateOption_SetDelay(CJMP_ArkUI_AnimateOption* option, int32_t
  * @param value Indicates the number of times that the animation is played.
  * @since 12
  */
-void CJMP_ArkUI_AnimateOption_SetIterations(CJMP_ArkUI_AnimateOption* option, int32_t value);
+void OH_ArkUI_AnimateOption_SetIterations(ArkUI_AnimateOption* option, int32_t value);
 
 /**
  * @brief Sets the animation playback mode.
@@ -228,7 +228,7 @@ void CJMP_ArkUI_AnimateOption_SetIterations(CJMP_ArkUI_AnimateOption* option, in
  * @param value Indicates the animation playback mode.
  * @since 12
  */
-void CJMP_ArkUI_AnimateOption_SetPlayMode(CJMP_ArkUI_AnimateOption* option, CJMP_ArkUI_AnimationPlayMode value);
+void OH_ArkUI_AnimateOption_SetPlayMode(ArkUI_AnimateOption* option, ArkUI_AnimationPlayMode value);
 
 /**
  * @brief Sets the expected frame rate range of an animation.
@@ -237,93 +237,93 @@ void CJMP_ArkUI_AnimateOption_SetPlayMode(CJMP_ArkUI_AnimateOption* option, CJMP
  * @param value Indicates the expected frame rate range.
  * @since 12
  */
-void CJMP_ArkUI_AnimateOption_SetExpectedFrameRateRange(CJMP_ArkUI_AnimateOption* option, CJMP_ArkUI_ExpectedFrameRateRange* value);
+void OH_ArkUI_AnimateOption_SetExpectedFrameRateRange(ArkUI_AnimateOption* option, ArkUI_ExpectedFrameRateRange* value);
 
-void CJMP_ArkUI_AnimateOption_SetICurve(CJMP_ArkUI_AnimateOption* option, CJMP_ArkUI_CurveHandle value);
-CJMP_ArkUI_CurveHandle CJMP_ArkUI_AnimateOption_GetICurve(CJMP_ArkUI_AnimateOption* option);
+void OH_ArkUI_AnimateOption_SetICurve(ArkUI_AnimateOption* option, ArkUI_CurveHandle value);
+ArkUI_CurveHandle OH_ArkUI_AnimateOption_GetICurve(ArkUI_AnimateOption* option);
 
-CJMP_ArkUI_KeyframeAnimateOption* CJMP_ArkUI_KeyframeAnimateOption_Create(int32_t size);
-void CJMP_ArkUI_KeyframeAnimateOption_Dispose(CJMP_ArkUI_KeyframeAnimateOption* option);
-int32_t CJMP_ArkUI_KeyframeAnimateOption_SetDelay(CJMP_ArkUI_KeyframeAnimateOption* option, int32_t value);
-int32_t CJMP_ArkUI_KeyframeAnimateOption_SetIterations(CJMP_ArkUI_KeyframeAnimateOption* option, int32_t value);
-int32_t CJMP_ArkUI_KeyframeAnimateOption_RegisterOnFinishCallback(
-    CJMP_ArkUI_KeyframeAnimateOption* option, void* userData, void (*onFinish)(void* userData));
-int32_t CJMP_ArkUI_KeyframeAnimateOption_SetDuration(CJMP_ArkUI_KeyframeAnimateOption* option, int32_t value, int32_t index);
-int32_t CJMP_ArkUI_KeyframeAnimateOption_SetCurve(
-    CJMP_ArkUI_KeyframeAnimateOption* option, CJMP_ArkUI_CurveHandle value, int32_t index);
-int32_t CJMP_ArkUI_KeyframeAnimateOption_RegisterOnEventCallback(
-    CJMP_ArkUI_KeyframeAnimateOption* option, void* userData, void (*event)(void* userData), int32_t index);
-int32_t CJMP_ArkUI_KeyframeAnimateOption_GetDelay(CJMP_ArkUI_KeyframeAnimateOption* option);
-int32_t CJMP_ArkUI_KeyframeAnimateOption_GetIterations(CJMP_ArkUI_KeyframeAnimateOption* option);
-int32_t CJMP_ArkUI_KeyframeAnimateOption_GetDuration(CJMP_ArkUI_KeyframeAnimateOption* option, int32_t index);
-CJMP_ArkUI_CurveHandle CJMP_ArkUI_KeyframeAnimateOption_GetCurve(CJMP_ArkUI_KeyframeAnimateOption* option, int32_t index);
-CJMP_ArkUI_AnimatorOption* CJMP_ArkUI_AnimatorOption_Create(int32_t keyframeSize);
-void CJMP_ArkUI_AnimatorOption_Dispose(CJMP_ArkUI_AnimatorOption* option);
-int32_t CJMP_ArkUI_AnimatorOption_SetDuration(CJMP_ArkUI_AnimatorOption* option, int32_t value);
-int32_t CJMP_ArkUI_AnimatorOption_SetDelay(CJMP_ArkUI_AnimatorOption* option, int32_t value);
-int32_t CJMP_ArkUI_AnimatorOption_SetIterations(CJMP_ArkUI_AnimatorOption* option, int32_t value);
-int32_t CJMP_ArkUI_AnimatorOption_SetFill(CJMP_ArkUI_AnimatorOption* option, CJMP_ArkUI_AnimationFillMode value);
-int32_t CJMP_ArkUI_AnimatorOption_SetDirection(CJMP_ArkUI_AnimatorOption* option, CJMP_ArkUI_AnimationDirection value);
-int32_t CJMP_ArkUI_AnimatorOption_SetCurve(CJMP_ArkUI_AnimatorOption* option, CJMP_ArkUI_CurveHandle value);
-int32_t CJMP_ArkUI_AnimatorOption_SetBegin(CJMP_ArkUI_AnimatorOption* option, float value);
-int32_t CJMP_ArkUI_AnimatorOption_SetEnd(CJMP_ArkUI_AnimatorOption* option, float value);
-int32_t CJMP_ArkUI_AnimatorOption_SetExpectedFrameRateRange(
-    CJMP_ArkUI_AnimatorOption* option, CJMP_ArkUI_ExpectedFrameRateRange* value);
-int32_t CJMP_ArkUI_AnimatorOption_SetKeyframe(CJMP_ArkUI_AnimatorOption* option, float time, float value, int32_t index);
-int32_t CJMP_ArkUI_AnimatorOption_SetKeyframeCurve(CJMP_ArkUI_AnimatorOption* option, CJMP_ArkUI_CurveHandle value, int32_t index);
-int32_t CJMP_ArkUI_AnimatorOption_GetDuration(CJMP_ArkUI_AnimatorOption* option);
-int32_t CJMP_ArkUI_AnimatorOption_GetDelay(CJMP_ArkUI_AnimatorOption* option);
-int32_t CJMP_ArkUI_AnimatorOption_GetIterations(CJMP_ArkUI_AnimatorOption* option);
-CJMP_ArkUI_AnimationFillMode CJMP_ArkUI_AnimatorOption_GetFill(CJMP_ArkUI_AnimatorOption* option);
-CJMP_ArkUI_AnimationDirection CJMP_ArkUI_AnimatorOption_GetDirection(CJMP_ArkUI_AnimatorOption* option);
-CJMP_ArkUI_CurveHandle CJMP_ArkUI_AnimatorOption_GetCurve(CJMP_ArkUI_AnimatorOption* option);
-float CJMP_ArkUI_AnimatorOption_GetBegin(CJMP_ArkUI_AnimatorOption* option);
-float CJMP_ArkUI_AnimatorOption_GetEnd(CJMP_ArkUI_AnimatorOption* option);
-CJMP_ArkUI_ExpectedFrameRateRange* CJMP_ArkUI_AnimatorOption_GetExpectedFrameRateRange(CJMP_ArkUI_AnimatorOption* option);
-float CJMP_ArkUI_AnimatorOption_GetKeyframeTime(CJMP_ArkUI_AnimatorOption* option, int32_t index);
-float CJMP_ArkUI_AnimatorOption_GetKeyframeValue(CJMP_ArkUI_AnimatorOption* option, int32_t index);
-CJMP_ArkUI_CurveHandle CJMP_ArkUI_AnimatorOption_GetKeyframeCurve(CJMP_ArkUI_AnimatorOption* option, int32_t index);
-void* CJMP_ArkUI_AnimatorEvent_GetUserData(CJMP_ArkUI_AnimatorEvent* event);
-void* CJMP_ArkUI_AnimatorOnFrameEvent_GetUserData(CJMP_ArkUI_AnimatorOnFrameEvent* event);
-float CJMP_ArkUI_AnimatorOnFrameEvent_GetValue(CJMP_ArkUI_AnimatorOnFrameEvent* event);
-int32_t CJMP_ArkUI_AnimatorOption_RegisterOnFrameCallback(
-    CJMP_ArkUI_AnimatorOption* option, void* userData, void (*callback)(CJMP_ArkUI_AnimatorOnFrameEvent* event));
-int32_t CJMP_ArkUI_AnimatorOption_RegisterOnFinishCallback(
-    CJMP_ArkUI_AnimatorOption* option, void* userData, void (*callback)(CJMP_ArkUI_AnimatorEvent* event));
-int32_t CJMP_ArkUI_AnimatorOption_RegisterOnCancelCallback(
-    CJMP_ArkUI_AnimatorOption* option, void* userData, void (*callback)(CJMP_ArkUI_AnimatorEvent* event));
-int32_t CJMP_ArkUI_AnimatorOption_RegisterOnRepeatCallback(
-    CJMP_ArkUI_AnimatorOption* option, void* userData, void (*callback)(CJMP_ArkUI_AnimatorEvent* event));
-int32_t CJMP_ArkUI_Animator_ResetAnimatorOption(CJMP_ArkUI_AnimatorHandle animator, CJMP_ArkUI_AnimatorOption* option);
-int32_t CJMP_ArkUI_Animator_Play(CJMP_ArkUI_AnimatorHandle animator);
-int32_t CJMP_ArkUI_Animator_Finish(CJMP_ArkUI_AnimatorHandle animator);
-int32_t CJMP_ArkUI_Animator_Pause(CJMP_ArkUI_AnimatorHandle animator);
-int32_t CJMP_ArkUI_Animator_Cancel(CJMP_ArkUI_AnimatorHandle animator);
-int32_t CJMP_ArkUI_Animator_Reverse(CJMP_ArkUI_AnimatorHandle animator);
-CJMP_ArkUI_CurveHandle CJMP_ArkUI_Curve_CreateCurveByType(CJMP_ArkUI_AnimationCurve curve);
-CJMP_ArkUI_CurveHandle CJMP_ArkUI_Curve_CreateStepsCurve(int32_t count, bool end);
-CJMP_ArkUI_CurveHandle CJMP_ArkUI_Curve_CreateCubicBezierCurve(float x1, float y1, float x2, float y2);
-CJMP_ArkUI_CurveHandle CJMP_ArkUI_Curve_CreateSpringCurve(float velocity, float mass, float stiffness, float damping);
-CJMP_ArkUI_CurveHandle CJMP_ArkUI_Curve_CreateSpringMotion(float response, float dampingFraction, float overlapDuration);
-CJMP_ArkUI_CurveHandle CJMP_ArkUI_Curve_CreateResponsiveSpringMotion(
+ArkUI_KeyframeAnimateOption* OH_ArkUI_KeyframeAnimateOption_Create(int32_t size);
+void OH_ArkUI_KeyframeAnimateOption_Dispose(ArkUI_KeyframeAnimateOption* option);
+int32_t OH_ArkUI_KeyframeAnimateOption_SetDelay(ArkUI_KeyframeAnimateOption* option, int32_t value);
+int32_t OH_ArkUI_KeyframeAnimateOption_SetIterations(ArkUI_KeyframeAnimateOption* option, int32_t value);
+int32_t OH_ArkUI_KeyframeAnimateOption_RegisterOnFinishCallback(
+    ArkUI_KeyframeAnimateOption* option, void* userData, void (*onFinish)(void* userData));
+int32_t OH_ArkUI_KeyframeAnimateOption_SetDuration(ArkUI_KeyframeAnimateOption* option, int32_t value, int32_t index);
+int32_t OH_ArkUI_KeyframeAnimateOption_SetCurve(
+    ArkUI_KeyframeAnimateOption* option, ArkUI_CurveHandle value, int32_t index);
+int32_t OH_ArkUI_KeyframeAnimateOption_RegisterOnEventCallback(
+    ArkUI_KeyframeAnimateOption* option, void* userData, void (*event)(void* userData), int32_t index);
+int32_t OH_ArkUI_KeyframeAnimateOption_GetDelay(ArkUI_KeyframeAnimateOption* option);
+int32_t OH_ArkUI_KeyframeAnimateOption_GetIterations(ArkUI_KeyframeAnimateOption* option);
+int32_t OH_ArkUI_KeyframeAnimateOption_GetDuration(ArkUI_KeyframeAnimateOption* option, int32_t index);
+ArkUI_CurveHandle OH_ArkUI_KeyframeAnimateOption_GetCurve(ArkUI_KeyframeAnimateOption* option, int32_t index);
+ArkUI_AnimatorOption* OH_ArkUI_AnimatorOption_Create(int32_t keyframeSize);
+void OH_ArkUI_AnimatorOption_Dispose(ArkUI_AnimatorOption* option);
+int32_t OH_ArkUI_AnimatorOption_SetDuration(ArkUI_AnimatorOption* option, int32_t value);
+int32_t OH_ArkUI_AnimatorOption_SetDelay(ArkUI_AnimatorOption* option, int32_t value);
+int32_t OH_ArkUI_AnimatorOption_SetIterations(ArkUI_AnimatorOption* option, int32_t value);
+int32_t OH_ArkUI_AnimatorOption_SetFill(ArkUI_AnimatorOption* option, ArkUI_AnimationFillMode value);
+int32_t OH_ArkUI_AnimatorOption_SetDirection(ArkUI_AnimatorOption* option, ArkUI_AnimationDirection value);
+int32_t OH_ArkUI_AnimatorOption_SetCurve(ArkUI_AnimatorOption* option, ArkUI_CurveHandle value);
+int32_t OH_ArkUI_AnimatorOption_SetBegin(ArkUI_AnimatorOption* option, float value);
+int32_t OH_ArkUI_AnimatorOption_SetEnd(ArkUI_AnimatorOption* option, float value);
+int32_t OH_ArkUI_AnimatorOption_SetExpectedFrameRateRange(
+    ArkUI_AnimatorOption* option, ArkUI_ExpectedFrameRateRange* value);
+int32_t OH_ArkUI_AnimatorOption_SetKeyframe(ArkUI_AnimatorOption* option, float time, float value, int32_t index);
+int32_t OH_ArkUI_AnimatorOption_SetKeyframeCurve(ArkUI_AnimatorOption* option, ArkUI_CurveHandle value, int32_t index);
+int32_t OH_ArkUI_AnimatorOption_GetDuration(ArkUI_AnimatorOption* option);
+int32_t OH_ArkUI_AnimatorOption_GetDelay(ArkUI_AnimatorOption* option);
+int32_t OH_ArkUI_AnimatorOption_GetIterations(ArkUI_AnimatorOption* option);
+ArkUI_AnimationFillMode OH_ArkUI_AnimatorOption_GetFill(ArkUI_AnimatorOption* option);
+ArkUI_AnimationDirection OH_ArkUI_AnimatorOption_GetDirection(ArkUI_AnimatorOption* option);
+ArkUI_CurveHandle OH_ArkUI_AnimatorOption_GetCurve(ArkUI_AnimatorOption* option);
+float OH_ArkUI_AnimatorOption_GetBegin(ArkUI_AnimatorOption* option);
+float OH_ArkUI_AnimatorOption_GetEnd(ArkUI_AnimatorOption* option);
+ArkUI_ExpectedFrameRateRange* OH_ArkUI_AnimatorOption_GetExpectedFrameRateRange(ArkUI_AnimatorOption* option);
+float OH_ArkUI_AnimatorOption_GetKeyframeTime(ArkUI_AnimatorOption* option, int32_t index);
+float OH_ArkUI_AnimatorOption_GetKeyframeValue(ArkUI_AnimatorOption* option, int32_t index);
+ArkUI_CurveHandle OH_ArkUI_AnimatorOption_GetKeyframeCurve(ArkUI_AnimatorOption* option, int32_t index);
+void* OH_ArkUI_AnimatorEvent_GetUserData(ArkUI_AnimatorEvent* event);
+void* OH_ArkUI_AnimatorOnFrameEvent_GetUserData(ArkUI_AnimatorOnFrameEvent* event);
+float OH_ArkUI_AnimatorOnFrameEvent_GetValue(ArkUI_AnimatorOnFrameEvent* event);
+int32_t OH_ArkUI_AnimatorOption_RegisterOnFrameCallback(
+    ArkUI_AnimatorOption* option, void* userData, void (*callback)(ArkUI_AnimatorOnFrameEvent* event));
+int32_t OH_ArkUI_AnimatorOption_RegisterOnFinishCallback(
+    ArkUI_AnimatorOption* option, void* userData, void (*callback)(ArkUI_AnimatorEvent* event));
+int32_t OH_ArkUI_AnimatorOption_RegisterOnCancelCallback(
+    ArkUI_AnimatorOption* option, void* userData, void (*callback)(ArkUI_AnimatorEvent* event));
+int32_t OH_ArkUI_AnimatorOption_RegisterOnRepeatCallback(
+    ArkUI_AnimatorOption* option, void* userData, void (*callback)(ArkUI_AnimatorEvent* event));
+int32_t OH_ArkUI_Animator_ResetAnimatorOption(ArkUI_AnimatorHandle animator, ArkUI_AnimatorOption* option);
+int32_t OH_ArkUI_Animator_Play(ArkUI_AnimatorHandle animator);
+int32_t OH_ArkUI_Animator_Finish(ArkUI_AnimatorHandle animator);
+int32_t OH_ArkUI_Animator_Pause(ArkUI_AnimatorHandle animator);
+int32_t OH_ArkUI_Animator_Cancel(ArkUI_AnimatorHandle animator);
+int32_t OH_ArkUI_Animator_Reverse(ArkUI_AnimatorHandle animator);
+ArkUI_CurveHandle OH_ArkUI_Curve_CreateCurveByType(ArkUI_AnimationCurve curve);
+ArkUI_CurveHandle OH_ArkUI_Curve_CreateStepsCurve(int32_t count, bool end);
+ArkUI_CurveHandle OH_ArkUI_Curve_CreateCubicBezierCurve(float x1, float y1, float x2, float y2);
+ArkUI_CurveHandle OH_ArkUI_Curve_CreateSpringCurve(float velocity, float mass, float stiffness, float damping);
+ArkUI_CurveHandle OH_ArkUI_Curve_CreateSpringMotion(float response, float dampingFraction, float overlapDuration);
+ArkUI_CurveHandle OH_ArkUI_Curve_CreateResponsiveSpringMotion(
     float response, float dampingFraction, float overlapDuration);
-CJMP_ArkUI_CurveHandle CJMP_ArkUI_Curve_CreateInterpolatingSpring(float velocity, float mass, float stiffness, float damping);
-CJMP_ArkUI_CurveHandle CJMP_ArkUI_Curve_CreateCustomCurve(
+ArkUI_CurveHandle OH_ArkUI_Curve_CreateInterpolatingSpring(float velocity, float mass, float stiffness, float damping);
+ArkUI_CurveHandle OH_ArkUI_Curve_CreateCustomCurve(
     void* userData, float (*interpolate)(float fraction, void* userdata));
-void CJMP_ArkUI_Curve_DisposeCurve(CJMP_ArkUI_CurveHandle curveHandle);
+void OH_ArkUI_Curve_DisposeCurve(ArkUI_CurveHandle curveHandle);
 
-CJMP_ArkUI_TransitionEffect* CJMP_ArkUI_CreateOpacityTransitionEffect(float opacity);
-CJMP_ArkUI_TransitionEffect* CJMP_ArkUI_CreateTranslationTransitionEffect(CJMP_ArkUI_TranslationOptions* translate);
-CJMP_ArkUI_TransitionEffect* CJMP_ArkUI_CreateScaleTransitionEffect(CJMP_ArkUI_ScaleOptions* scale);
-CJMP_ArkUI_TransitionEffect* CJMP_ArkUI_CreateRotationTransitionEffect(CJMP_ArkUI_RotationOptions* rotate);
-CJMP_ArkUI_TransitionEffect* CJMP_ArkUI_CreateMovementTransitionEffect(CJMP_ArkUI_TransitionEdge move);
-CJMP_ArkUI_TransitionEffect* CJMP_ArkUI_CreateAsymmetricTransitionEffect(
-    CJMP_ArkUI_TransitionEffect* appear, CJMP_ArkUI_TransitionEffect* disappear);
-void CJMP_ArkUI_TransitionEffect_Dispose(CJMP_ArkUI_TransitionEffect* effect);
-int32_t CJMP_ArkUI_TransitionEffect_Combine(CJMP_ArkUI_TransitionEffect* effect, CJMP_ArkUI_TransitionEffect* combine);
-int32_t CJMP_ArkUI_TransitionEffect_SetAnimation(CJMP_ArkUI_TransitionEffect* effect, CJMP_ArkUI_AnimateOption* animation);
+ArkUI_TransitionEffect* OH_ArkUI_CreateOpacityTransitionEffect(float opacity);
+ArkUI_TransitionEffect* OH_ArkUI_CreateTranslationTransitionEffect(ArkUI_TranslationOptions* translate);
+ArkUI_TransitionEffect* OH_ArkUI_CreateScaleTransitionEffect(ArkUI_ScaleOptions* scale);
+ArkUI_TransitionEffect* OH_ArkUI_CreateRotationTransitionEffect(ArkUI_RotationOptions* rotate);
+ArkUI_TransitionEffect* OH_ArkUI_CreateMovementTransitionEffect(ArkUI_TransitionEdge move);
+ArkUI_TransitionEffect* OH_ArkUI_CreateAsymmetricTransitionEffect(
+    ArkUI_TransitionEffect* appear, ArkUI_TransitionEffect* disappear);
+void OH_ArkUI_TransitionEffect_Dispose(ArkUI_TransitionEffect* effect);
+int32_t OH_ArkUI_TransitionEffect_Combine(ArkUI_TransitionEffect* effect, ArkUI_TransitionEffect* combine);
+int32_t OH_ArkUI_TransitionEffect_SetAnimation(ArkUI_TransitionEffect* effect, ArkUI_AnimateOption* animation);
 #ifdef __cplusplus
 };
 #endif
 
-#endif // CJMP_ARKUI_NATIVE_ANIMATE_H
+#endif // ARKUI_NATIVE_ANIMATE_H

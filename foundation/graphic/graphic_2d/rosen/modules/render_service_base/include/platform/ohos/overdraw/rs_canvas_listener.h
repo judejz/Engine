@@ -62,7 +62,7 @@ public:
         const Drawing::SamplingOptions& sampling) {};
     virtual void DrawImageRect(const Drawing::Image& image, const Drawing::Rect& src, const Drawing::Rect& dst,
         const Drawing::SamplingOptions& sampling,
-        Drawing::SrcRectConstraint constraint = Drawing::SrcRectConstraint::CJMP_STRICT_SRC_RECT_CONSTRAINT) {};
+        Drawing::SrcRectConstraint constraint = Drawing::SrcRectConstraint::STRICT_SRC_RECT_CONSTRAINT) {};
     virtual void DrawImageRect(
         const Drawing::Image& image, const Drawing::Rect& dst, const Drawing::SamplingOptions& sampling) {};
     virtual void DrawPicture(const Drawing::Picture& picture) {};

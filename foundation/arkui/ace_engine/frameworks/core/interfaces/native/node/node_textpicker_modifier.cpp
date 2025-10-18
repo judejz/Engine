@@ -41,14 +41,14 @@ constexpr uint32_t MAX_SIZE = 12;
 std::string g_strValue;
 const std::vector<OHOS::Ace::FontStyle> FONT_STYLES = { OHOS::Ace::FontStyle::NORMAL, OHOS::Ace::FontStyle::ITALIC };
 
-void SetTextPickerBackgroundColor(CJMP_ArkUINodeHandle node, ArkUI_Uint32 color)
+void SetTextPickerBackgroundColor(ArkUINodeHandle node, ArkUI_Uint32 color)
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_VOID(frameNode);
     TextPickerModelNG::SetBackgroundColor(frameNode, Color(color));
 }
 
-void ResetTextPickerBackgroundColor(CJMP_ArkUINodeHandle node)
+void ResetTextPickerBackgroundColor(ArkUINodeHandle node)
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_VOID(frameNode);
@@ -59,28 +59,28 @@ void ResetTextPickerBackgroundColor(CJMP_ArkUINodeHandle node)
     TextPickerModelNG::SetBackgroundColor(frameNode, theme->GetBackgroundColor());
 }
 
-CJMP_ArkUI_Int32 GetTextPickerCanLoop(CJMP_ArkUINodeHandle node)
+ArkUI_Int32 GetTextPickerCanLoop(ArkUINodeHandle node)
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_RETURN(frameNode, 1);
     return TextPickerModelNG::GetCanLoop(frameNode);
 }
 
-void SetTextPickerCanLoop(CJMP_ArkUINodeHandle node, int canLoop)
+void SetTextPickerCanLoop(ArkUINodeHandle node, int canLoop)
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_VOID(frameNode);
     TextPickerModelNG::SetCanLoop(frameNode, canLoop);
 }
 
-void ResetTextPickerCanLoop(CJMP_ArkUINodeHandle node)
+void ResetTextPickerCanLoop(ArkUINodeHandle node)
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_VOID(frameNode);
     TextPickerModelNG::SetCanLoop(frameNode, true);
 }
 
-void GetTextPickerSelectedIndex(CJMP_ArkUINodeHandle node, ArkUI_Uint32* values, CJMP_ArkUI_Int32 size)
+void GetTextPickerSelectedIndex(ArkUINodeHandle node, ArkUI_Uint32* values, ArkUI_Int32 size)
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_VOID(frameNode);
@@ -98,7 +98,7 @@ void GetTextPickerSelectedIndex(CJMP_ArkUINodeHandle node, ArkUI_Uint32* values,
     }
 }
 
-void SetTextPickerSelectedIndex(CJMP_ArkUINodeHandle node, ArkUI_Uint32* values, CJMP_ArkUI_Int32 size)
+void SetTextPickerSelectedIndex(ArkUINodeHandle node, ArkUI_Uint32* values, ArkUI_Int32 size)
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_VOID(frameNode);
@@ -110,7 +110,7 @@ void SetTextPickerSelectedIndex(CJMP_ArkUINodeHandle node, ArkUI_Uint32* values,
     }
 }
 
-void ResetTextPickerSelectedIndex(CJMP_ArkUINodeHandle node)
+void ResetTextPickerSelectedIndex(ArkUINodeHandle node)
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_VOID(frameNode);
@@ -123,7 +123,7 @@ void ResetTextPickerSelectedIndex(CJMP_ArkUINodeHandle node)
     }
 }
 
-void SetTextPickerTextStyle(CJMP_ArkUINodeHandle node, ArkUI_Uint32 color, ArkUI_CharPtr fontInfo, CJMP_ArkUI_Int32 style)
+void SetTextPickerTextStyle(ArkUINodeHandle node, ArkUI_Uint32 color, ArkUI_CharPtr fontInfo, ArkUI_Int32 style)
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_VOID(frameNode);
@@ -153,7 +153,7 @@ void SetTextPickerTextStyle(CJMP_ArkUINodeHandle node, ArkUI_Uint32 color, ArkUI
     TextPickerModelNG::SetNormalTextStyle(frameNode, theme, textStyle);
 }
 
-void ResetTextPickerTextStyle(CJMP_ArkUINodeHandle node)
+void ResetTextPickerTextStyle(ArkUINodeHandle node)
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_VOID(frameNode);
@@ -166,7 +166,7 @@ void ResetTextPickerTextStyle(CJMP_ArkUINodeHandle node)
     TextPickerModelNG::SetNormalTextStyle(frameNode, pickerTheme, pickerTextStyle);
 }
 
-void SetTextPickerSelectedTextStyle(CJMP_ArkUINodeHandle node, ArkUI_Uint32 color, ArkUI_CharPtr fontInfo, CJMP_ArkUI_Int32 style)
+void SetTextPickerSelectedTextStyle(ArkUINodeHandle node, ArkUI_Uint32 color, ArkUI_CharPtr fontInfo, ArkUI_Int32 style)
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_VOID(frameNode);
@@ -196,7 +196,7 @@ void SetTextPickerSelectedTextStyle(CJMP_ArkUINodeHandle node, ArkUI_Uint32 colo
     TextPickerModelNG::SetSelectedTextStyle(frameNode, theme, textStyle);
 }
 
-void ResetTextPickerSelectedTextStyle(CJMP_ArkUINodeHandle node)
+void ResetTextPickerSelectedTextStyle(ArkUINodeHandle node)
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_VOID(frameNode);
@@ -210,7 +210,7 @@ void ResetTextPickerSelectedTextStyle(CJMP_ArkUINodeHandle node)
 }
 
 void SetTextPickerDisappearTextStyle(
-    CJMP_ArkUINodeHandle node, ArkUI_Uint32 color, ArkUI_CharPtr fontInfo, CJMP_ArkUI_Int32 style)
+    ArkUINodeHandle node, ArkUI_Uint32 color, ArkUI_CharPtr fontInfo, ArkUI_Int32 style)
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_VOID(frameNode);
@@ -240,7 +240,7 @@ void SetTextPickerDisappearTextStyle(
     TextPickerModelNG::SetDisappearTextStyle(frameNode, theme, textStyle);
 }
 
-void ResetTextPickerDisappearTextStyle(CJMP_ArkUINodeHandle node)
+void ResetTextPickerDisappearTextStyle(ArkUINodeHandle node)
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_VOID(frameNode);
@@ -253,21 +253,21 @@ void ResetTextPickerDisappearTextStyle(CJMP_ArkUINodeHandle node)
     TextPickerModelNG::SetDisappearTextStyle(frameNode, pickerTheme, pickerTextStyle);
 }
 
-ArkUI_Float32 GetTextPickerDefaultPickerItemHeight(CJMP_ArkUINodeHandle node, CJMP_ArkUI_Int32 dUnit)
+ArkUI_Float32 GetTextPickerDefaultPickerItemHeight(ArkUINodeHandle node, ArkUI_Int32 dUnit)
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_RETURN(frameNode, -1.0f);
     return TextPickerModelNG::GetDefaultPickerItemHeight(frameNode).GetNativeValue(static_cast<DimensionUnit>(dUnit));
 }
 
-void SetTextPickerDefaultPickerItemHeight(CJMP_ArkUINodeHandle node, float dVal, CJMP_ArkUI_Int32 dUnit)
+void SetTextPickerDefaultPickerItemHeight(ArkUINodeHandle node, float dVal, ArkUI_Int32 dUnit)
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_VOID(frameNode);
     TextPickerModelNG::SetDefaultPickerItemHeight(frameNode, Dimension(dVal, static_cast<DimensionUnit>(dUnit)));
 }
 
-void ResetTextPickerDefaultPickerItemHeight(CJMP_ArkUINodeHandle node)
+void ResetTextPickerDefaultPickerItemHeight(ArkUINodeHandle node)
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_VOID(frameNode);
@@ -275,7 +275,7 @@ void ResetTextPickerDefaultPickerItemHeight(CJMP_ArkUINodeHandle node)
     TextPickerModelNG::SetDefaultPickerItemHeight(frameNode, height);
 }
 
-ArkUI_CharPtr GetTextPickerRangeStr(CJMP_ArkUINodeHandle node)
+ArkUI_CharPtr GetTextPickerRangeStr(ArkUINodeHandle node)
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_RETURN(frameNode, "");
@@ -283,7 +283,7 @@ ArkUI_CharPtr GetTextPickerRangeStr(CJMP_ArkUINodeHandle node)
     return g_strValue.c_str();
 }
 
-CJMP_ArkUI_Int32 GetTextPickerSingleRange(CJMP_ArkUINodeHandle node)
+ArkUI_Int32 GetTextPickerSingleRange(ArkUINodeHandle node)
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_RETURN(frameNode, ERROR_INT_CODE);
@@ -291,7 +291,7 @@ CJMP_ArkUI_Int32 GetTextPickerSingleRange(CJMP_ArkUINodeHandle node)
 }
 
 void SetTextPickerRangeStr(
-    CJMP_ArkUINodeHandle node, ArkUI_CharPtr rangeStr, ArkUI_Bool isSingleRange, CJMP_ArkUI_Int32 rangeType)
+    ArkUINodeHandle node, ArkUI_CharPtr rangeStr, ArkUI_Bool isSingleRange, ArkUI_Int32 rangeType)
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_VOID(frameNode);
@@ -319,7 +319,7 @@ void SetTextPickerRangeStr(
     TextPickerModelNG::SetTextPickerRangeType(frameNode, rangeType);
 }
 
-ArkUI_CharPtr GetTextPickerValue(CJMP_ArkUINodeHandle node)
+ArkUI_CharPtr GetTextPickerValue(ArkUINodeHandle node)
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_RETURN(frameNode, "");
@@ -331,7 +331,7 @@ ArkUI_CharPtr GetTextPickerValue(CJMP_ArkUINodeHandle node)
     return g_strValue.c_str();
 }
 
-void SetTextPickerValue(CJMP_ArkUINodeHandle node, ArkUI_CharPtr valueStr)
+void SetTextPickerValue(ArkUINodeHandle node, ArkUI_CharPtr valueStr)
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_VOID(frameNode);
@@ -344,7 +344,7 @@ void SetTextPickerValue(CJMP_ArkUINodeHandle node, ArkUI_CharPtr valueStr)
     }
 }
 
-ArkUI_CharPtr GetTextPickerSelectedTextStyle(CJMP_ArkUINodeHandle node)
+ArkUI_CharPtr GetTextPickerSelectedTextStyle(ArkUINodeHandle node)
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_RETURN(frameNode, "");
@@ -372,7 +372,7 @@ ArkUI_CharPtr GetTextPickerSelectedTextStyle(CJMP_ArkUINodeHandle node)
     return g_strValue.c_str();
 }
 
-ArkUI_CharPtr GetTextPickerTextStyle(CJMP_ArkUINodeHandle node)
+ArkUI_CharPtr GetTextPickerTextStyle(ArkUINodeHandle node)
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_RETURN(frameNode, "");
@@ -400,7 +400,7 @@ ArkUI_CharPtr GetTextPickerTextStyle(CJMP_ArkUINodeHandle node)
     return g_strValue.c_str();
 }
 
-ArkUI_CharPtr GetTextPickerDisappearTextStyle(CJMP_ArkUINodeHandle node)
+ArkUI_CharPtr GetTextPickerDisappearTextStyle(ArkUINodeHandle node)
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_RETURN(frameNode, "");
@@ -429,7 +429,7 @@ ArkUI_CharPtr GetTextPickerDisappearTextStyle(CJMP_ArkUINodeHandle node)
 }
 
 void SetTextPickerDivider(
-    CJMP_ArkUINodeHandle node, ArkUI_Uint32 color, const ArkUI_Float32* values, const CJMP_ArkUI_Int32* units, CJMP_ArkUI_Int32 length)
+    ArkUINodeHandle node, ArkUI_Uint32 color, const ArkUI_Float32* values, const ArkUI_Int32* units, ArkUI_Int32 length)
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_VOID(frameNode);
@@ -447,7 +447,7 @@ void SetTextPickerDivider(
     TextPickerModelNG::SetDivider(frameNode, divider);
 }
 
-void ResetTextPickerDivider(CJMP_ArkUINodeHandle node)
+void ResetTextPickerDivider(ArkUINodeHandle node)
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_VOID(frameNode);
@@ -455,14 +455,14 @@ void ResetTextPickerDivider(CJMP_ArkUINodeHandle node)
     TextPickerModelNG::SetDivider(frameNode, divider);
 }
 
-void SetTextPickerGradientHeight(CJMP_ArkUINodeHandle node, ArkUI_Float32 dVal, CJMP_ArkUI_Int32 dUnit)
+void SetTextPickerGradientHeight(ArkUINodeHandle node, ArkUI_Float32 dVal, ArkUI_Int32 dUnit)
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_VOID(frameNode);
     TextPickerModelNG::SetGradientHeight(frameNode, Dimension(dVal, static_cast<DimensionUnit>(dUnit)));
 }
 
-void ResetTextPickerGradientHeight(CJMP_ArkUINodeHandle node)
+void ResetTextPickerGradientHeight(ArkUINodeHandle node)
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_VOID(frameNode);
@@ -484,7 +484,7 @@ void ResetTextPickerGradientHeight(CJMP_ArkUINodeHandle node)
     TextPickerModelNG::SetGradientHeight(frameNode, height);
 }
 
-CJMP_ArkUI_Int32 GetTextPickerSelectedSize(CJMP_ArkUINodeHandle node)
+ArkUI_Int32 GetTextPickerSelectedSize(ArkUINodeHandle node)
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_RETURN(frameNode, 0);
@@ -657,13 +657,13 @@ void ProcessCascadeSelected(
     }
 }
 
-void SetTextPickerOnChange(CJMP_ArkUINodeHandle node, void* extraParam)
+void SetTextPickerOnChange(ArkUINodeHandle node, void* extraParam)
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_VOID(frameNode);
     auto onChangeEvent = [node, extraParam](
                              const std::vector<std::string>& value, const std::vector<double>& indexVector) {
-        CJMP_ArkUINodeEvent event;
+        ArkUINodeEvent event;
         event.kind = COMPONENT_ASYNC_EVENT;
         event.extraParam = reinterpret_cast<intptr_t>(extraParam);
         event.componentAsyncEvent.subKind = ON_TEXT_PICKER_CHANGE;

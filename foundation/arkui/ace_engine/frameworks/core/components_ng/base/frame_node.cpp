@@ -1012,7 +1012,7 @@ void FrameNode::TouchToJsonValue(std::unique_ptr<JsonValue>& json, const Inspect
 {
     bool touchable = true;
     bool monopolizeEvents = false;
-    std::string hitTestMode = "CJMP_HitTestMode.Default";
+    std::string hitTestMode = "HitTestMode.Default";
     /* no fixed attr below, just return */
     if (filter.IsFastFilter()) {
         return;
@@ -2378,13 +2378,13 @@ bool FrameNode::IsAtomicNode() const
     return pattern_->IsAtomicNode();
 }
 
-CJMP_HitTestMode FrameNode::GetHitTestMode() const
+HitTestMode FrameNode::GetHitTestMode() const
 {
     auto gestureHub = eventHub_->GetGestureEventHub();
-    return gestureHub ? gestureHub->GetHitTestMode() : CJMP_HitTestMode::HTMDEFAULT;
+    return gestureHub ? gestureHub->GetHitTestMode() : HitTestMode::HTMDEFAULT;
 }
 
-void FrameNode::SetHitTestMode(CJMP_HitTestMode mode)
+void FrameNode::SetHitTestMode(HitTestMode mode)
 {
     auto gestureHub = eventHub_->GetOrCreateGestureEventHub();
     CHECK_NULL_VOID(gestureHub);
@@ -2554,12 +2554,12 @@ HitTestResult FrameNode::TouchTest(const PointF& globalPoint, const PointF& pare
     auto subRevertPoint = revertPoint - origRect.GetOffset();
     bool consumed = false;
 
-    CJMP_HitTestMode onTouchInterceptresult = CJMP_HitTestMode::HTMDEFAULT;
+    HitTestMode onTouchInterceptresult = HitTestMode::HTMDEFAULT;
     if (touchRestrict.inputEventType != InputEventType::MOUSE_BUTTON) {
         onTouchInterceptresult = TriggerOnTouchIntercept(touchRestrict.touchEvent);
     }
     TouchResult touchRes;
-    if (onTouchInterceptresult != CJMP_HitTestMode::HTMBLOCK) {
+    if (onTouchInterceptresult != HitTestMode::HTMBLOCK) {
         std::vector<TouchTestInfo> touchInfos;
         CollectTouchInfos(globalPoint, subRevertPoint, touchInfos);
         touchRes = GetOnChildTouchTestRet(touchInfos);
@@ -2591,10 +2591,10 @@ HitTestResult FrameNode::TouchTest(const PointF& globalPoint, const PointF& pare
     }
 
     for (auto iter = frameChildren_.rbegin(); iter != frameChildren_.rend(); ++iter) {
-        if (GetHitTestMode() == CJMP_HitTestMode::HTMBLOCK) {
+        if (GetHitTestMode() == HitTestMode::HTMBLOCK) {
             break;
         }
-        if (onTouchInterceptresult != CJMP_HitTestMode::HTMBLOCK) {
+        if (onTouchInterceptresult != HitTestMode::HTMBLOCK) {
             if (touchRes.strategy == TouchTestStrategy::FORWARD) {
                 break;
             }
@@ -2604,7 +2604,7 @@ HitTestResult FrameNode::TouchTest(const PointF& globalPoint, const PointF& pare
         if (!child) {
             continue;
         }
-        if (onTouchInterceptresult != CJMP_HitTestMode::HTMBLOCK) {
+        if (onTouchInterceptresult != HitTestMode::HTMBLOCK) {
             std::string id;
             if (child->GetInspectorId().has_value()) {
                 id = child->GetInspectorId().value();
@@ -2619,19 +2619,19 @@ HitTestResult FrameNode::TouchTest(const PointF& globalPoint, const PointF& pare
         if (childHitResult == HitTestResult::STOP_BUBBLING) {
             preventBubbling = true;
             consumed = true;
-            if ((child->GetHitTestMode() == CJMP_HitTestMode::HTMBLOCK) ||
-                (child->GetHitTestMode() == CJMP_HitTestMode::HTMDEFAULT) ||
-                (child->GetHitTestMode() == CJMP_HitTestMode::HTMTRANSPARENT_SELF) ||
-                ((child->GetHitTestMode() != CJMP_HitTestMode::HTMTRANSPARENT) && IsExclusiveEventForChild())) {
+            if ((child->GetHitTestMode() == HitTestMode::HTMBLOCK) ||
+                (child->GetHitTestMode() == HitTestMode::HTMDEFAULT) ||
+                (child->GetHitTestMode() == HitTestMode::HTMTRANSPARENT_SELF) ||
+                ((child->GetHitTestMode() != HitTestMode::HTMTRANSPARENT) && IsExclusiveEventForChild())) {
                 break;
             }
         }
 
         // In normal process, the node block the brother node.
         if (childHitResult == HitTestResult::BUBBLING &&
-            ((child->GetHitTestMode() == CJMP_HitTestMode::HTMDEFAULT) ||
-                (child->GetHitTestMode() == CJMP_HitTestMode::HTMTRANSPARENT_SELF) ||
-                ((child->GetHitTestMode() != CJMP_HitTestMode::HTMTRANSPARENT) && IsExclusiveEventForChild()))) {
+            ((child->GetHitTestMode() == HitTestMode::HTMDEFAULT) ||
+                (child->GetHitTestMode() == HitTestMode::HTMTRANSPARENT_SELF) ||
+                ((child->GetHitTestMode() != HitTestMode::HTMTRANSPARENT) && IsExclusiveEventForChild()))) {
             consumed = true;
             break;
         }
@@ -2641,11 +2641,11 @@ HitTestResult FrameNode::TouchTest(const PointF& globalPoint, const PointF& pare
     if (consumed) {
         testResult = preventBubbling ? HitTestResult::STOP_BUBBLING : HitTestResult::BUBBLING;
         consumed = false;
-    } else if (GetHitTestMode() == CJMP_HitTestMode::HTMBLOCK) {
+    } else if (GetHitTestMode() == HitTestMode::HTMBLOCK) {
         testResult = HitTestResult::STOP_BUBBLING;
     }
 
-    if (!preventBubbling && (GetHitTestMode() != CJMP_HitTestMode::HTMNONE) &&
+    if (!preventBubbling && (GetHitTestMode() != HitTestMode::HTMNONE) &&
         (isDispatch || (InResponseRegionList(revertPoint, responseRegionList)))) {
         pattern_->OnTouchTestHit(touchRestrict.hitTestType);
         consumed = true;
@@ -2689,7 +2689,7 @@ HitTestResult FrameNode::TouchTest(const PointF& globalPoint, const PointF& pare
         if (preventBubbling) {
             return HitTestResult::STOP_BUBBLING;
         }
-        return (GetHitTestMode() == CJMP_HitTestMode::HTMTRANSPARENT_SELF) ? HitTestResult::SELF_TRANSPARENT
+        return (GetHitTestMode() == HitTestMode::HTMTRANSPARENT_SELF) ? HitTestResult::SELF_TRANSPARENT
                                                                       : HitTestResult::BUBBLING;
     }
     // consume by self and children.
@@ -4505,12 +4505,12 @@ void FrameNode::PaintDebugBoundary(bool flag)
     }
 }
 
-CJMP_HitTestMode FrameNode::TriggerOnTouchIntercept(const TouchEvent& touchEvent)
+HitTestMode FrameNode::TriggerOnTouchIntercept(const TouchEvent& touchEvent)
 {
     auto gestureHub = eventHub_->GetGestureEventHub();
-    CHECK_NULL_RETURN(gestureHub, CJMP_HitTestMode::HTMDEFAULT);
+    CHECK_NULL_RETURN(gestureHub, HitTestMode::HTMDEFAULT);
     auto onTouchIntercept = gestureHub->GetOnTouchIntercept();
-    CHECK_NULL_RETURN(onTouchIntercept, CJMP_HitTestMode::HTMDEFAULT);
+    CHECK_NULL_RETURN(onTouchIntercept, HitTestMode::HTMDEFAULT);
     TouchEventInfo event("touchEvent");
     event.SetTimeStamp(touchEvent.time);
     event.SetDeviceId(touchEvent.deviceId);

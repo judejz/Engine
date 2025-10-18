@@ -228,7 +228,7 @@ void BaseTextSelectOverlay::OnUpdateSelectOverlayInfo(SelectOverlayInfo& overlay
     overlayInfo.rightClickOffset = mouseMenuOffset_;
     overlayInfo.isUsingMouse = isUsingMouse_;
     overlayInfo.isNewAvoid = true;
-    overlayInfo.hitTestMode = CJMP_HitTestMode::HTMDEFAULT;
+    overlayInfo.hitTestMode = HitTestMode::HTMDEFAULT;
     if (hasTransform_) {
         overlayInfo.callerNodeInfo = { .paintFrameRect = GetPaintRectWithTransform(),
             .paintOffset = GetPaintRectOffsetWithTransform() };

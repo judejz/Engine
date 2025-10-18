@@ -25,21 +25,21 @@ namespace OHOS::Ace::NG {
 constexpr FlexAlign DEFAULT_JUSTIFY_CONTENT = FlexAlign::FLEX_START;
 const int32_t ERROR_INT_CODE = -1;
 
-void SetColumnJustifyContent(CJMP_ArkUINodeHandle node, int32_t flexAlign)
+void SetColumnJustifyContent(ArkUINodeHandle node, int32_t flexAlign)
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_VOID(frameNode);
     ColumnModelNG::SetJustifyContent(frameNode, static_cast<FlexAlign>(flexAlign));
 }
 
-void ResetColumnJustifyContent(CJMP_ArkUINodeHandle node)
+void ResetColumnJustifyContent(ArkUINodeHandle node)
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_VOID(frameNode);
     ColumnModelNG::SetJustifyContent(frameNode, DEFAULT_JUSTIFY_CONTENT);
 }
 
-void SetColumnAlignItems(CJMP_ArkUINodeHandle node, int32_t value)
+void SetColumnAlignItems(ArkUINodeHandle node, int32_t value)
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_VOID(frameNode);
@@ -54,28 +54,28 @@ void SetColumnAlignItems(CJMP_ArkUINodeHandle node, int32_t value)
     ColumnModelNG::SetAlignItems(frameNode, value_flexAlign);
 }
 
-void ResetColumnAlignItems(CJMP_ArkUINodeHandle node)
+void ResetColumnAlignItems(ArkUINodeHandle node)
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_VOID(frameNode);
     ColumnModelNG::SetAlignItems(frameNode, FlexAlign::CENTER);
 }
 
-CJMP_ArkUI_Int32 GetColumnJustifyContent(CJMP_ArkUINodeHandle node)
+ArkUI_Int32 GetColumnJustifyContent(ArkUINodeHandle node)
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_RETURN(frameNode, ERROR_INT_CODE);
-    return static_cast<CJMP_ArkUI_Int32>(ColumnModelNG::GetJustifyContent(frameNode));
+    return static_cast<ArkUI_Int32>(ColumnModelNG::GetJustifyContent(frameNode));
 }
 
-CJMP_ArkUI_Int32 GetColumnAlignItems(CJMP_ArkUINodeHandle node)
+ArkUI_Int32 GetColumnAlignItems(ArkUINodeHandle node)
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_RETURN(frameNode, ERROR_INT_CODE);
-    return static_cast<CJMP_ArkUI_Int32>(ColumnModelNG::GetAlignItems(frameNode));
+    return static_cast<ArkUI_Int32>(ColumnModelNG::GetAlignItems(frameNode));
 }
 
-void SetColumnSpace(CJMP_ArkUINodeHandle node, ArkUI_Float32 value, CJMP_ArkUI_Int32 unit)
+void SetColumnSpace(ArkUINodeHandle node, ArkUI_Float32 value, ArkUI_Int32 unit)
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_VOID(frameNode);
@@ -83,7 +83,7 @@ void SetColumnSpace(CJMP_ArkUINodeHandle node, ArkUI_Float32 value, CJMP_ArkUI_I
     ColumnModelNG::SetSpace(frameNode, space);
 }
 
-void ResetColumnSpace(CJMP_ArkUINodeHandle node)
+void ResetColumnSpace(ArkUINodeHandle node)
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_VOID(frameNode);
@@ -91,14 +91,14 @@ void ResetColumnSpace(CJMP_ArkUINodeHandle node)
     ColumnModelNG::SetSpace(frameNode, space);
 }
 
-void SetColumnReverse(CJMP_ArkUINodeHandle node, ArkUI_Bool value)
+void SetColumnReverse(ArkUINodeHandle node, ArkUI_Bool value)
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_VOID(frameNode);
     ColumnModelNG::SetIsReverse(frameNode, value);
 }
 
-void ResetColumnReverse(CJMP_ArkUINodeHandle node)
+void ResetColumnReverse(ArkUINodeHandle node)
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_VOID(frameNode);

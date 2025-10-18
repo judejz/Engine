@@ -23,9 +23,9 @@
 
 namespace OHOS::Ace::NG::ViewModel {
 
-void* CreateNode(ArkUINodeType tag, CJMP_ArkUI_Int32 nodeId);
+void* CreateNode(ArkUINodeType tag, ArkUI_Int32 nodeId);
 
-void* CreateNodeWithParams(ArkUINodeType tag, CJMP_ArkUI_Int32 nodeId, const ArkUI_Params& params);
+void* CreateNodeWithParams(ArkUINodeType tag, ArkUI_Int32 nodeId, const ArkUI_Params& params);
 
 ArkUI_CharPtr GetName(void* nativePtr);
 
@@ -41,25 +41,25 @@ void InsertChildAfter(void* parentNode, void* childNode, void* siblingNode);
 
 void InsertChildBefore(void* parentNode, void* childNode, void* siblingNode);
 
-void RegisterCompanion(void* node, int peerId, CJMP_ArkUI_Int32 flags);
+void RegisterCompanion(void* node, int peerId, ArkUI_Int32 flags);
 
 ExtensionCompanionNode* GetCompanion(void* nodePtr);
 
-void SetCustomCallback(ArkUIVMContext context, void* nodePtr, CJMP_ArkUI_Int32 callback);
+void SetCustomCallback(ArkUIVMContext context, void* nodePtr, ArkUI_Int32 callback);
 
 void SetCallbackMethod(ArkUIAPICallbackMethod* method);
 
 ArkUIAPICallbackMethod* GetCallbackMethod();
 
-CJMP_ArkUI_Int32 MeasureNode(ArkUIVMContext context, CJMP_ArkUINodeHandle nodePtr, ArkUI_Float32* data);
+ArkUI_Int32 MeasureNode(ArkUIVMContext context, ArkUINodeHandle nodePtr, ArkUI_Float32* data);
 
-CJMP_ArkUI_Int32 LayoutNode(ArkUIVMContext context, CJMP_ArkUINodeHandle nodePtr, ArkUI_Float32 (*data)[2]);
+ArkUI_Int32 LayoutNode(ArkUIVMContext context, ArkUINodeHandle nodePtr, ArkUI_Float32 (*data)[2]);
 
-CJMP_ArkUI_Int32 DrawNode(ArkUIVMContext context, CJMP_ArkUINodeHandle nodePtr, ArkUI_Float32* data);
+ArkUI_Int32 DrawNode(ArkUIVMContext context, ArkUINodeHandle nodePtr, ArkUI_Float32* data);
 
-void SetAttachNodePtr(CJMP_ArkUINodeHandle nodePtr, void* attachNode);
+void SetAttachNodePtr(ArkUINodeHandle nodePtr, void* attachNode);
 
-void* GetAttachNodePtr(CJMP_ArkUINodeHandle nodePtr);
+void* GetAttachNodePtr(ArkUINodeHandle nodePtr);
 
 ArkUI_Bool IsBuilderNode(void* nodePtr);
 } // namespace OHOS::Ace::NG::ViewModel

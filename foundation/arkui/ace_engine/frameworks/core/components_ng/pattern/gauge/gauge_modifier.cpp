@@ -741,10 +741,10 @@ void GaugeModifier::DrawHighLight(RSCanvas& canvas, RenderRingInfo& data, float 
         data.center.GetY() + radius * std::sin((drawStartDegree - offsetDegree) * M_PI / HALF_CIRCLE),
         (data.thickness * PERCENT_HALF + space));
 
-    canvas.ClipPath(path2, RSClipOp::CJMP_DIFFERENCE, true);
+    canvas.ClipPath(path2, RSClipOp::DIFFERENCE, true);
 
     RSPath path3;
-    path3.Op(path2, path1, RSPathOp::CJMP_DIFFERENCE);
+    path3.Op(path2, path1, RSPathOp::DIFFERENCE);
 
     float tempDegree = GetOffsetDegree(data, data.thickness * PERCENT_HALF + space);
     RSPath path4;
@@ -764,9 +764,9 @@ void GaugeModifier::DrawHighLight(RSCanvas& canvas, RenderRingInfo& data, float 
             (data.radius) * std::sin((drawStartDegree - offsetDegree - tempDegree) * M_PI / HALF_CIRCLE));
 
     RSPath path5;
-    path5.Op(path3, path4, RSPathOp::CJMP_DIFFERENCE);
+    path5.Op(path3, path4, RSPathOp::DIFFERENCE);
 
-    canvas.ClipPath(path5, RSClipOp::CJMP_DIFFERENCE, true);
+    canvas.ClipPath(path5, RSClipOp::DIFFERENCE, true);
 }
 
 float GaugeModifier::GetOffsetDegree(RenderRingInfo& data, float oppositeSide)

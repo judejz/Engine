@@ -21,17 +21,17 @@
 #include "base/error/error_code.h"
 
 namespace OHOS::Ace::DialogModel {
-CJMP_ArkUI_NativeDialogHandle Create()
+ArkUI_NativeDialogHandle Create()
 {
     auto* impl = OHOS::Ace::NodeModel::GetFullImpl();
     if (!impl) {
         return nullptr;
     }
     auto dialog = impl->getDialogAPI()->create();
-    return new CJMP_ArkUI_NativeDialog({ dialog });
+    return new ArkUI_NativeDialog({ dialog });
 }
 
-void Dispose(CJMP_ArkUI_NativeDialogHandle handle)
+void Dispose(ArkUI_NativeDialogHandle handle)
 {
     auto* impl = OHOS::Ace::NodeModel::GetFullImpl();
     if (!impl || !handle) {
@@ -42,7 +42,7 @@ void Dispose(CJMP_ArkUI_NativeDialogHandle handle)
     handle = nullptr;
 }
 
-int32_t SetContent(CJMP_ArkUI_NativeDialogHandle handle, CJMP_ArkUI_NodeHandle content)
+int32_t SetContent(ArkUI_NativeDialogHandle handle, ArkUI_NodeHandle content)
 {
     auto* impl = OHOS::Ace::NodeModel::GetFullImpl();
     if (!impl || !handle || !content) {
@@ -51,7 +51,7 @@ int32_t SetContent(CJMP_ArkUI_NativeDialogHandle handle, CJMP_ArkUI_NodeHandle c
     return impl->getDialogAPI()->setContent(handle->controller, content->uiNodeHandle);
 }
 
-int32_t RemoveContent(CJMP_ArkUI_NativeDialogHandle handle)
+int32_t RemoveContent(ArkUI_NativeDialogHandle handle)
 {
     auto* impl = OHOS::Ace::NodeModel::GetFullImpl();
     if (!impl || !handle) {
@@ -60,7 +60,7 @@ int32_t RemoveContent(CJMP_ArkUI_NativeDialogHandle handle)
     return impl->getDialogAPI()->removeContent(handle->controller);
 }
 
-int32_t SetContentAlignment(CJMP_ArkUI_NativeDialogHandle handle, int32_t alignment, float offsetX, float offsetY)
+int32_t SetContentAlignment(ArkUI_NativeDialogHandle handle, int32_t alignment, float offsetX, float offsetY)
 {
     auto* impl = OHOS::Ace::NodeModel::GetFullImpl();
     if (!impl || !handle) {
@@ -69,7 +69,7 @@ int32_t SetContentAlignment(CJMP_ArkUI_NativeDialogHandle handle, int32_t alignm
     return impl->getDialogAPI()->setContentAlignment(handle->controller, alignment, offsetX, offsetY);
 }
 
-int32_t ResetContentAlignment(CJMP_ArkUI_NativeDialogHandle handle)
+int32_t ResetContentAlignment(ArkUI_NativeDialogHandle handle)
 {
     auto* impl = OHOS::Ace::NodeModel::GetFullImpl();
     if (!impl || !handle) {
@@ -78,7 +78,7 @@ int32_t ResetContentAlignment(CJMP_ArkUI_NativeDialogHandle handle)
     return impl->getDialogAPI()->resetContentAlignment(handle->controller);
 }
 
-int32_t SetModalMode(CJMP_ArkUI_NativeDialogHandle handle, bool isModal)
+int32_t SetModalMode(ArkUI_NativeDialogHandle handle, bool isModal)
 {
     auto* impl = OHOS::Ace::NodeModel::GetFullImpl();
     if (!impl || !handle) {
@@ -87,7 +87,7 @@ int32_t SetModalMode(CJMP_ArkUI_NativeDialogHandle handle, bool isModal)
     return impl->getDialogAPI()->setModalMode(handle->controller, isModal);
 }
 
-int32_t SetAutoCancel(CJMP_ArkUI_NativeDialogHandle handle, bool autoCancel)
+int32_t SetAutoCancel(ArkUI_NativeDialogHandle handle, bool autoCancel)
 {
     auto* impl = OHOS::Ace::NodeModel::GetFullImpl();
     if (!impl || !handle) {
@@ -96,7 +96,7 @@ int32_t SetAutoCancel(CJMP_ArkUI_NativeDialogHandle handle, bool autoCancel)
     return impl->getDialogAPI()->setAutoCancel(handle->controller, autoCancel);
 }
 
-int32_t SetMask(CJMP_ArkUI_NativeDialogHandle handle, uint32_t maskColor, const CJMP_ArkUI_Rect* maskRect)
+int32_t SetMask(ArkUI_NativeDialogHandle handle, uint32_t maskColor, const ArkUI_Rect* maskRect)
 {
     auto* impl = OHOS::Ace::NodeModel::GetFullImpl();
     if (!impl || !handle) {
@@ -110,7 +110,7 @@ int32_t SetMask(CJMP_ArkUI_NativeDialogHandle handle, uint32_t maskColor, const 
     }
 }
 
-int32_t SetBackgroundColor(CJMP_ArkUI_NativeDialogHandle handle, uint32_t backgroundColor)
+int32_t SetBackgroundColor(ArkUI_NativeDialogHandle handle, uint32_t backgroundColor)
 {
     auto* impl = OHOS::Ace::NodeModel::GetFullImpl();
     if (!impl || !handle) {
@@ -120,7 +120,7 @@ int32_t SetBackgroundColor(CJMP_ArkUI_NativeDialogHandle handle, uint32_t backgr
 }
 
 int32_t SetCornerRadius(
-    CJMP_ArkUI_NativeDialogHandle handle, float topLeft, float topRight, float bottomLeft, float bottomRight)
+    ArkUI_NativeDialogHandle handle, float topLeft, float topRight, float bottomLeft, float bottomRight)
 {
     auto* impl = OHOS::Ace::NodeModel::GetFullImpl();
     if (!impl || !handle) {
@@ -129,7 +129,7 @@ int32_t SetCornerRadius(
     return impl->getDialogAPI()->setCornerRadius(handle->controller, topLeft, topRight, bottomLeft, bottomRight);
 }
 
-int32_t SetGridColumnCount(CJMP_ArkUI_NativeDialogHandle handle, int32_t gridCount)
+int32_t SetGridColumnCount(ArkUI_NativeDialogHandle handle, int32_t gridCount)
 {
     auto* impl = OHOS::Ace::NodeModel::GetFullImpl();
     if (!impl || !handle) {
@@ -138,7 +138,7 @@ int32_t SetGridColumnCount(CJMP_ArkUI_NativeDialogHandle handle, int32_t gridCou
     return impl->getDialogAPI()->setGridColumnCount(handle->controller, gridCount);
 }
 
-int32_t EnableCustomStyle(CJMP_ArkUI_NativeDialogHandle handle, bool enableCustomStyle)
+int32_t EnableCustomStyle(ArkUI_NativeDialogHandle handle, bool enableCustomStyle)
 {
     auto* impl = OHOS::Ace::NodeModel::GetFullImpl();
     if (!impl || !handle) {
@@ -147,7 +147,7 @@ int32_t EnableCustomStyle(CJMP_ArkUI_NativeDialogHandle handle, bool enableCusto
     return impl->getDialogAPI()->enableCustomStyle(handle->controller, enableCustomStyle);
 }
 
-int32_t EnableCustomAnimation(CJMP_ArkUI_NativeDialogHandle handle, bool enableCustomAnimation)
+int32_t EnableCustomAnimation(ArkUI_NativeDialogHandle handle, bool enableCustomAnimation)
 {
     auto* impl = OHOS::Ace::NodeModel::GetFullImpl();
     if (!impl || !handle) {
@@ -156,7 +156,7 @@ int32_t EnableCustomAnimation(CJMP_ArkUI_NativeDialogHandle handle, bool enableC
     return impl->getDialogAPI()->enableCustomAnimation(handle->controller, enableCustomAnimation);
 }
 
-int32_t Show(CJMP_ArkUI_NativeDialogHandle handle, bool showInSubWindow)
+int32_t Show(ArkUI_NativeDialogHandle handle, bool showInSubWindow)
 {
     auto* impl = OHOS::Ace::NodeModel::GetFullImpl();
     if (!impl || !handle) {
@@ -165,7 +165,7 @@ int32_t Show(CJMP_ArkUI_NativeDialogHandle handle, bool showInSubWindow)
     return impl->getDialogAPI()->show(handle->controller, showInSubWindow);
 }
 
-int32_t Close(CJMP_ArkUI_NativeDialogHandle handle)
+int32_t Close(ArkUI_NativeDialogHandle handle)
 {
     auto* impl = OHOS::Ace::NodeModel::GetFullImpl();
     if (!impl || !handle) {
@@ -174,7 +174,7 @@ int32_t Close(CJMP_ArkUI_NativeDialogHandle handle)
     return impl->getDialogAPI()->close(handle->controller);
 }
 
-int32_t RegisterOnWillDismiss(CJMP_ArkUI_NativeDialogHandle handle, CJMP_ArkUI_OnWillDismissEvent eventHandler)
+int32_t RegisterOnWillDismiss(ArkUI_NativeDialogHandle handle, ArkUI_OnWillDismissEvent eventHandler)
 {
     auto* impl = OHOS::Ace::NodeModel::GetFullImpl();
     if (!impl || !handle) {
@@ -184,7 +184,7 @@ int32_t RegisterOnWillDismiss(CJMP_ArkUI_NativeDialogHandle handle, CJMP_ArkUI_O
 }
 
 int32_t RegisterOnWillDismissWithUserData(
-    CJMP_ArkUI_NativeDialogHandle handle, void* userData, void (*callback)(CJMP_ArkUI_DialogDismissEvent* event))
+    ArkUI_NativeDialogHandle handle, void* userData, void (*callback)(ArkUI_DialogDismissEvent* event))
 {
     auto* impl = OHOS::Ace::NodeModel::GetFullImpl();
     if (!impl || !handle) {
@@ -200,7 +200,7 @@ int32_t RegisterOnWillDismissWithUserData(
 extern "C" {
 #endif
 
-void CJMP_ArkUI_DialogDismissEvent_SetShouldBlockDismiss(CJMP_ArkUI_DialogDismissEvent* event, bool shouldBlockDismiss)
+void OH_ArkUI_DialogDismissEvent_SetShouldBlockDismiss(ArkUI_DialogDismissEvent* event, bool shouldBlockDismiss)
 {
     if (!event) {
         return;
@@ -208,7 +208,7 @@ void CJMP_ArkUI_DialogDismissEvent_SetShouldBlockDismiss(CJMP_ArkUI_DialogDismis
     event->BlockDismiss = shouldBlockDismiss;
 }
 
-void* CJMP_ArkUI_DialogDismissEvent_GetUserData(CJMP_ArkUI_DialogDismissEvent* event)
+void* OH_ArkUI_DialogDismissEvent_GetUserData(ArkUI_DialogDismissEvent* event)
 {
     if (!event) {
         return nullptr;
@@ -216,7 +216,7 @@ void* CJMP_ArkUI_DialogDismissEvent_GetUserData(CJMP_ArkUI_DialogDismissEvent* e
     return event->userData;
 }
 
-int32_t CJMP_ArkUI_DialogDismissEvent_GetDismissReason(CJMP_ArkUI_DialogDismissEvent* event)
+int32_t OH_ArkUI_DialogDismissEvent_GetDismissReason(ArkUI_DialogDismissEvent* event)
 {
     if (!event) {
         return -1;

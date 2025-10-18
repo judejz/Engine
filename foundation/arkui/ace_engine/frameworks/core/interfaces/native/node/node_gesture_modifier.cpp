@@ -40,7 +40,7 @@ namespace OHOS::Ace::NG {
 namespace {
 constexpr int32_t MAX_POINTS = 10;
 }
-ArkUIGesture* createPanGesture(CJMP_ArkUI_Int32 fingers, CJMP_ArkUI_Int32 direction, ArkUI_Float64 distance, void* userData)
+ArkUIGesture* createPanGesture(ArkUI_Int32 fingers, ArkUI_Int32 direction, ArkUI_Float64 distance, void* userData)
 {
     PanDirection panDirection;
     switch (direction) {
@@ -78,7 +78,7 @@ ArkUIGesture* createPanGesture(CJMP_ArkUI_Int32 fingers, CJMP_ArkUI_Int32 direct
     return reinterpret_cast<ArkUIGesture*>(AceType::RawPtr(panGestureObject));
 }
 
-ArkUIGesture* createTapGesture(CJMP_ArkUI_Int32 count, CJMP_ArkUI_Int32 fingers, void* userData)
+ArkUIGesture* createTapGesture(ArkUI_Int32 count, ArkUI_Int32 fingers, void* userData)
 {
     auto tapGestureObject = AceType::MakeRefPtr<TapGesture>(count, fingers, std::numeric_limits<double>::infinity());
     tapGestureObject->SetUserData(userData);
@@ -87,7 +87,7 @@ ArkUIGesture* createTapGesture(CJMP_ArkUI_Int32 count, CJMP_ArkUI_Int32 fingers,
 }
 
 ArkUIGesture* createTapGestureWithDistanceThreshold(
-    CJMP_ArkUI_Int32 count, CJMP_ArkUI_Int32 fingers, double distanceThreshold, void* userData)
+    ArkUI_Int32 count, ArkUI_Int32 fingers, double distanceThreshold, void* userData)
 {
     distanceThreshold = Dimension(distanceThreshold, DimensionUnit::VP).ConvertToPx();
     auto tapGestureObject = AceType::MakeRefPtr<TapGesture>(count, fingers, distanceThreshold);
@@ -96,7 +96,7 @@ ArkUIGesture* createTapGestureWithDistanceThreshold(
     return reinterpret_cast<ArkUIGesture*>(AceType::RawPtr(tapGestureObject));
 }
 
-ArkUIGesture* createLongPressGesture(CJMP_ArkUI_Int32 fingers, bool repeat, CJMP_ArkUI_Int32 duration, void* userData)
+ArkUIGesture* createLongPressGesture(ArkUI_Int32 fingers, bool repeat, ArkUI_Int32 duration, void* userData)
 {
     auto longPressGestureObject = AceType::MakeRefPtr<LongPressGesture>(fingers, repeat, duration);
     longPressGestureObject->SetUserData(userData);
@@ -104,7 +104,7 @@ ArkUIGesture* createLongPressGesture(CJMP_ArkUI_Int32 fingers, bool repeat, CJMP
     return reinterpret_cast<ArkUIGesture*>(AceType::RawPtr(longPressGestureObject));
 }
 
-ArkUIGesture* createPinchGesture(CJMP_ArkUI_Int32 fingers, ArkUI_Float64 distance, void* userData)
+ArkUIGesture* createPinchGesture(ArkUI_Int32 fingers, ArkUI_Float64 distance, void* userData)
 {
     auto pinchGestureObject = AceType::MakeRefPtr<PinchGesture>(fingers, distance);
     pinchGestureObject->SetUserData(userData);
@@ -112,7 +112,7 @@ ArkUIGesture* createPinchGesture(CJMP_ArkUI_Int32 fingers, ArkUI_Float64 distanc
     return reinterpret_cast<ArkUIGesture*>(AceType::RawPtr(pinchGestureObject));
 }
 
-ArkUIGesture* createRotationGesture(CJMP_ArkUI_Int32 fingers, ArkUI_Float64 angle, void* userData)
+ArkUIGesture* createRotationGesture(ArkUI_Int32 fingers, ArkUI_Float64 angle, void* userData)
 {
     auto rotationGestureObject = AceType::MakeRefPtr<RotationGesture>(fingers, angle);
     rotationGestureObject->SetUserData(userData);
@@ -120,7 +120,7 @@ ArkUIGesture* createRotationGesture(CJMP_ArkUI_Int32 fingers, ArkUI_Float64 angl
     return reinterpret_cast<ArkUIGesture*>(AceType::RawPtr(rotationGestureObject));
 }
 
-ArkUIGesture* createSwipeGesture(CJMP_ArkUI_Int32 fingers, CJMP_ArkUI_Int32 directions, ArkUI_Float64 speed, void* userData)
+ArkUIGesture* createSwipeGesture(ArkUI_Int32 fingers, ArkUI_Int32 directions, ArkUI_Float64 speed, void* userData)
 {
     SwipeDirection swipeDirection { SwipeDirection::NONE };
     if (static_cast<uint32_t>(directions) & ArkUI_GESTURE_DIRECTION_HORIZONTAL) {
@@ -135,7 +135,7 @@ ArkUIGesture* createSwipeGesture(CJMP_ArkUI_Int32 fingers, CJMP_ArkUI_Int32 dire
     return reinterpret_cast<ArkUIGesture*>(AceType::RawPtr(swipeGestureObject));
 }
 
-ArkUIGesture* createSwipeGestureByModifier(CJMP_ArkUI_Int32 fingers, CJMP_ArkUI_Int32 direction, ArkUI_Float64 speed)
+ArkUIGesture* createSwipeGestureByModifier(ArkUI_Int32 fingers, ArkUI_Int32 direction, ArkUI_Float64 speed)
 {
     SwipeDirection swipeDirection { SwipeDirection::NONE };
     switch (direction) {
@@ -160,7 +160,7 @@ ArkUIGesture* createSwipeGestureByModifier(CJMP_ArkUI_Int32 fingers, CJMP_ArkUI_
     return reinterpret_cast<ArkUIGesture*>(AceType::RawPtr(swipeGestureObject));
 }
 
-ArkUIGesture* createGestureGroup(CJMP_ArkUI_Int32 mode)
+ArkUIGesture* createGestureGroup(ArkUI_Int32 mode)
 {
     auto gestureMode = static_cast<GestureMode>(mode);
     auto gestureGroupObject = AceType::MakeRefPtr<GestureGroup>(gestureMode);
@@ -254,7 +254,7 @@ void ConvertIMMEventToTouchEvent(
         tempTouchEvent.pointers.size() < MAX_POINTS ? tempTouchEvent.pointers.size() : MAX_POINTS;
 }
 
-void GetGestureEvent(CJMP_ArkUIAPIEventGestureAsyncEvent& ret, GestureEvent& info)
+void GetGestureEvent(ArkUIAPIEventGestureAsyncEvent& ret, GestureEvent& info)
 {
     ret.repeat = info.GetRepeat();
     ret.velocityX = info.GetVelocity().GetVelocityX();
@@ -271,13 +271,13 @@ void GetGestureEvent(CJMP_ArkUIAPIEventGestureAsyncEvent& ret, GestureEvent& inf
 }
 
 void GetBaseGestureEvent(
-    CJMP_ArkUIAPIEventGestureAsyncEvent* ret, ArkUITouchEvent& rawInputEvent, const std::shared_ptr<BaseGestureEvent>& info)
+    ArkUIAPIEventGestureAsyncEvent* ret, ArkUITouchEvent& rawInputEvent, const std::shared_ptr<BaseGestureEvent>& info)
 {
-    rawInputEvent.sourceType = static_cast<CJMP_ArkUI_Int32>(info->GetSourceDevice());
+    rawInputEvent.sourceType = static_cast<ArkUI_Int32>(info->GetSourceDevice());
     rawInputEvent.timeStamp = info->GetTimeStamp().time_since_epoch().count();
     rawInputEvent.actionTouchPoint.tiltX = info->GetTiltX().value_or(0.0f);
     rawInputEvent.actionTouchPoint.tiltY = info->GetTiltY().value_or(0.0f);
-    rawInputEvent.actionTouchPoint.toolType = static_cast<CJMP_ArkUI_Int32>(info->GetSourceTool());
+    rawInputEvent.actionTouchPoint.toolType = static_cast<ArkUI_Int32>(info->GetSourceTool());
     rawInputEvent.actionTouchPoint.pressure = info->GetForce();
     std::array<ArkUITouchPoint, MAX_POINTS> points;
     auto fingerList = info->GetFingerList();
@@ -298,7 +298,7 @@ void GetBaseGestureEvent(
 }
 
 void GetUniqueGestureEvent(
-    CJMP_ArkUIAPIEventGestureAsyncEvent* ret, GestureTypeName typeName, const std::shared_ptr<BaseGestureEvent>& info)
+    ArkUIAPIEventGestureAsyncEvent* ret, GestureTypeName typeName, const std::shared_ptr<BaseGestureEvent>& info)
 {
     switch (typeName) {
         case OHOS::Ace::GestureTypeName::LONG_PRESS_GESTURE: {
@@ -351,7 +351,7 @@ void GetUniqueGestureEvent(
 void setCancelActionFunc(Gesture* gestureRef, void* extraParam)
 {
     auto onActionCancel = [extraParam]() {
-        CJMP_ArkUINodeEvent eventData;
+        ArkUINodeEvent eventData;
         eventData.kind = GESTURE_ASYNC_EVENT;
         eventData.nodeId = 0;
         eventData.extraParam = reinterpret_cast<ArkUI_Int64>(extraParam);
@@ -383,7 +383,7 @@ void ConvertIMMEventToMouseEvent(GestureEvent& info, ArkUIMouseEvent& mouseEvent
 
 void SendGestureEvent(GestureEvent& info, int32_t eventKind, void* extraParam)
 {
-    CJMP_ArkUINodeEvent eventData;
+    ArkUINodeEvent eventData;
     eventData.kind = GESTURE_ASYNC_EVENT;
     eventData.nodeId = 0;
     eventData.extraParam = reinterpret_cast<ArkUI_Int64>(extraParam);
@@ -430,7 +430,7 @@ void registerGestureEvent(ArkUIGesture* gesture, ArkUI_Uint32 actionTypeMask, vo
     }
 }
 
-void addGestureToNode(CJMP_ArkUINodeHandle node, ArkUIGesture* gesture, CJMP_ArkUI_Int32 priorityNum, CJMP_ArkUI_Int32 mask)
+void addGestureToNode(ArkUINodeHandle node, ArkUIGesture* gesture, ArkUI_Int32 priorityNum, ArkUI_Int32 mask)
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     auto gestureHub = frameNode->GetOrCreateGestureEventHub();
@@ -452,7 +452,7 @@ void addGestureToNode(CJMP_ArkUINodeHandle node, ArkUIGesture* gesture, CJMP_Ark
 }
 
 void addGestureToNodeWithRefCountDecrease(
-    CJMP_ArkUINodeHandle node, ArkUIGesture* gesture, CJMP_ArkUI_Int32 priorityNum, CJMP_ArkUI_Int32 mask)
+    ArkUINodeHandle node, ArkUIGesture* gesture, ArkUI_Int32 priorityNum, ArkUI_Int32 mask)
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_VOID(frameNode);
@@ -476,7 +476,7 @@ void addGestureToNodeWithRefCountDecrease(
     gesturePtr->DecRefCount();
 }
 
-void removeGestureFromNode(CJMP_ArkUINodeHandle node, ArkUIGesture* gesture)
+void removeGestureFromNode(ArkUINodeHandle node, ArkUIGesture* gesture)
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     auto gestureHub = frameNode->GetOrCreateGestureEventHub();
@@ -484,7 +484,7 @@ void removeGestureFromNode(CJMP_ArkUINodeHandle node, ArkUIGesture* gesture)
     gestureHub->RemoveGesture(gesturePtr);
 }
 
-void removeGestureFromNodeByTag(CJMP_ArkUINodeHandle node, ArkUI_CharPtr gestureTag)
+void removeGestureFromNodeByTag(ArkUINodeHandle node, ArkUI_CharPtr gestureTag)
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     auto gestureHub = frameNode->GetOrCreateGestureEventHub();
@@ -492,7 +492,7 @@ void removeGestureFromNodeByTag(CJMP_ArkUINodeHandle node, ArkUI_CharPtr gesture
     gestureHub->RemoveGesturesByTag(tag);
 }
 
-void clearGestures(CJMP_ArkUINodeHandle node)
+void clearGestures(ArkUINodeHandle node)
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     auto gestureHub = frameNode->GetOrCreateGestureEventHub();
@@ -500,30 +500,30 @@ void clearGestures(CJMP_ArkUINodeHandle node)
 }
 
 void setGestureInterrupterToNode(
-    CJMP_ArkUINodeHandle node, CJMP_ArkUI_Int32 (*interrupter)(CJMP_ArkUIGestureInterruptInfo* interrupterInfo))
+    ArkUINodeHandle node, ArkUI_Int32 (*interrupter)(ArkUIGestureInterruptInfo* interrupterInfo))
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     auto onGestureRecognizerJudgeBegin =
         [frameNode, interrupter](const std::shared_ptr<BaseGestureEvent>& info,
             const RefPtr<NG::NGGestureRecognizer>& current,
             const std::list<RefPtr<NG::NGGestureRecognizer>>& others) -> GestureJudgeResult {
-        CJMP_ArkUIAPIEventGestureAsyncEvent gestureEvent;
+        ArkUIAPIEventGestureAsyncEvent gestureEvent;
         ArkUITouchEvent rawInputEvent;
         GetBaseGestureEvent(&gestureEvent, rawInputEvent, info);
         auto gestureInfo = current->GetGestureInfo();
         CHECK_NULL_RETURN(gestureInfo, GestureJudgeResult::CONTINUE);
         GetUniqueGestureEvent(&gestureEvent, gestureInfo->GetRecognizerType(), info);
-        CJMP_ArkUIGestureInterruptInfo interruptInfo;
+        ArkUIGestureInterruptInfo interruptInfo;
         interruptInfo.isSystemGesture = gestureInfo->IsSystemGesture();
-        interruptInfo.systemRecognizerType = static_cast<CJMP_ArkUI_Int32>(gestureInfo->GetType());
+        interruptInfo.systemRecognizerType = static_cast<ArkUI_Int32>(gestureInfo->GetType());
         interruptInfo.event = &gestureEvent;
         interruptInfo.userData = gestureInfo->GetUserData();
-        CJMP_ArkUIGestureRecognizer* currentArkUIGestureRecognizer = NodeModifier::CreateGestureRecognizer(current);
+        ArkUIGestureRecognizer* currentArkUIGestureRecognizer = NodeModifier::CreateGestureRecognizer(current);
         interruptInfo.userData = reinterpret_cast<void*>(currentArkUIGestureRecognizer);
         auto count = static_cast<int32_t>(others.size());
-        CJMP_ArkUIGestureRecognizer** othersRecognizer = nullptr;
+        ArkUIGestureRecognizer** othersRecognizer = nullptr;
         if (count > 0) {
-            othersRecognizer = new CJMP_ArkUIGestureRecognizer*[count];
+            othersRecognizer = new ArkUIGestureRecognizer*[count];
         }
         int32_t index = 0;
         for (const auto& item : others) {
@@ -532,7 +532,7 @@ void setGestureInterrupterToNode(
         }
         interruptInfo.responseLinkRecognizer = othersRecognizer;
         interruptInfo.count = count;
-        CJMP_ArkUI_UIInputEvent inputEvent { CJMP_ARKUI_UIINPUTEVENT_TYPE_TOUCH, C_TOUCH_EVENT_ID, &rawInputEvent };
+        ArkUI_UIInputEvent inputEvent { ARKUI_UIINPUTEVENT_TYPE_TOUCH, C_TOUCH_EVENT_ID, &rawInputEvent };
         ArkUIGestureEvent arkUIGestureEvent { gestureEvent, nullptr };
         interruptInfo.inputEvent = &inputEvent;
         interruptInfo.gestureEvent = &arkUIGestureEvent;
@@ -543,8 +543,8 @@ void setGestureInterrupterToNode(
     ViewAbstract::SetOnGestureRecognizerJudgeBegin(frameNode, std::move(onGestureRecognizerJudgeBegin));
 }
 
-CJMP_ArkUI_Int32 setInnerGestureParallelTo(CJMP_ArkUINodeHandle node, void* userData,
-    CJMP_ArkUIGestureRecognizer* (*parallelInnerGesture)(ArkUIParallelInnerGestureEvent* event))
+ArkUI_Int32 setInnerGestureParallelTo(ArkUINodeHandle node, void* userData,
+    ArkUIGestureRecognizer* (*parallelInnerGesture)(ArkUIParallelInnerGestureEvent* event))
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     auto parallelInnerGestureTo =
@@ -552,9 +552,9 @@ CJMP_ArkUI_Int32 setInnerGestureParallelTo(CJMP_ArkUINodeHandle node, void* user
             const std::vector<RefPtr<NGGestureRecognizer>>& others) -> RefPtr<NGGestureRecognizer> {
         auto* currentArkUIGestureRecognizer = NodeModifier::CreateGestureRecognizer(current);
         auto count = static_cast<int32_t>(others.size());
-        CJMP_ArkUIGestureRecognizer** othersArkUIGestureRecognizer = nullptr;
+        ArkUIGestureRecognizer** othersArkUIGestureRecognizer = nullptr;
         if (count > 0) {
-            othersArkUIGestureRecognizer = new CJMP_ArkUIGestureRecognizer*[count];
+            othersArkUIGestureRecognizer = new ArkUIGestureRecognizer*[count];
         }
         for (auto index = 0; index < count; index++) {
             othersArkUIGestureRecognizer[index] = NodeModifier::CreateGestureRecognizer(others[index]);
@@ -575,7 +575,7 @@ CJMP_ArkUI_Int32 setInnerGestureParallelTo(CJMP_ArkUINodeHandle node, void* user
     return ERROR_CODE_NO_ERROR;
 }
 
-CJMP_ArkUI_Int32 setGestureRecognizerEnabled(CJMP_ArkUIGestureRecognizer* recognizer, bool enabled)
+ArkUI_Int32 setGestureRecognizerEnabled(ArkUIGestureRecognizer* recognizer, bool enabled)
 {
     auto* gestureRecognizer = reinterpret_cast<NG::NGGestureRecognizer*>(recognizer->recognizer);
     CHECK_NULL_RETURN(gestureRecognizer, ERROR_CODE_PARAM_INVALID);
@@ -583,7 +583,7 @@ CJMP_ArkUI_Int32 setGestureRecognizerEnabled(CJMP_ArkUIGestureRecognizer* recogn
     return ERROR_CODE_NO_ERROR;
 }
 
-ArkUI_Bool getGestureRecognizerEnabled(CJMP_ArkUIGestureRecognizer* recognizer)
+ArkUI_Bool getGestureRecognizerEnabled(ArkUIGestureRecognizer* recognizer)
 {
     auto* rawRecognizer = reinterpret_cast<NG::NGGestureRecognizer*>(recognizer->recognizer);
     CHECK_NULL_RETURN(rawRecognizer, false);
@@ -591,7 +591,7 @@ ArkUI_Bool getGestureRecognizerEnabled(CJMP_ArkUIGestureRecognizer* recognizer)
     return gestureRecognizer->IsEnabled();
 }
 
-CJMP_ArkUI_Int32 getGestureRecognizerState(CJMP_ArkUIGestureRecognizer* recognizer, ArkUIGestureRecognizerState* state)
+ArkUI_Int32 getGestureRecognizerState(ArkUIGestureRecognizer* recognizer, ArkUIGestureRecognizerState* state)
 {
     auto* rawRecognizer = reinterpret_cast<NG::NGGestureRecognizer*>(recognizer->recognizer);
     CHECK_NULL_RETURN(rawRecognizer, ERROR_CODE_PARAM_INVALID);
@@ -622,7 +622,7 @@ CJMP_ArkUI_Int32 getGestureRecognizerState(CJMP_ArkUIGestureRecognizer* recogniz
     }
 }
 
-CJMP_ArkUI_Int32 gestureEventTargetInfoIsScrollBegin(ArkUIGestureEventTargetInfo* info, bool* ret)
+ArkUI_Int32 gestureEventTargetInfoIsScrollBegin(ArkUIGestureEventTargetInfo* info, bool* ret)
 {
     auto frameNode = AceType::Claim(reinterpret_cast<NG::FrameNode*>(info->uiNode));
     CHECK_NULL_RETURN(frameNode, ERROR_CODE_PARAM_INVALID);
@@ -639,7 +639,7 @@ CJMP_ArkUI_Int32 gestureEventTargetInfoIsScrollBegin(ArkUIGestureEventTargetInfo
     return ERROR_CODE_NON_SCROLLABLE_CONTAINER;
 }
 
-CJMP_ArkUI_Int32 gestureEventTargetInfoIsScrollEnd(ArkUIGestureEventTargetInfo* info, bool* ret)
+ArkUI_Int32 gestureEventTargetInfoIsScrollEnd(ArkUIGestureEventTargetInfo* info, bool* ret)
 {
     auto frameNode = AceType::Claim(reinterpret_cast<NG::FrameNode*>(info->uiNode));
     CHECK_NULL_RETURN(frameNode, ERROR_CODE_PARAM_INVALID);
@@ -656,7 +656,7 @@ CJMP_ArkUI_Int32 gestureEventTargetInfoIsScrollEnd(ArkUIGestureEventTargetInfo* 
     return ERROR_CODE_NON_SCROLLABLE_CONTAINER;
 }
 
-CJMP_ArkUI_Int32 getPanGestureDirectionMask(CJMP_ArkUIGestureRecognizer* recognizer, ArkUIGestureDirection* direction)
+ArkUI_Int32 getPanGestureDirectionMask(ArkUIGestureRecognizer* recognizer, ArkUIGestureDirection* direction)
 {
     auto* rawRecognizer = reinterpret_cast<NG::NGGestureRecognizer*>(recognizer->recognizer);
     CHECK_NULL_RETURN(rawRecognizer, ERROR_CODE_PARAM_INVALID);
@@ -667,7 +667,7 @@ CJMP_ArkUI_Int32 getPanGestureDirectionMask(CJMP_ArkUIGestureRecognizer* recogni
     return ERROR_CODE_NO_ERROR;
 }
 
-ArkUI_Bool isBuiltInGesture(CJMP_ArkUIGestureRecognizer* recognizer)
+ArkUI_Bool isBuiltInGesture(ArkUIGestureRecognizer* recognizer)
 {
     auto* rawRecognizer = reinterpret_cast<NG::NGGestureRecognizer*>(recognizer->recognizer);
     CHECK_NULL_RETURN(rawRecognizer, false);
@@ -675,7 +675,7 @@ ArkUI_Bool isBuiltInGesture(CJMP_ArkUIGestureRecognizer* recognizer)
     return gestureRecognizer->IsSystemGesture();
 }
 
-CJMP_ArkUI_Int32 getGestureTag(CJMP_ArkUIGestureRecognizer* recognizer, char* buffer, CJMP_ArkUI_Int32 bufferSize, CJMP_ArkUI_Int32* result)
+ArkUI_Int32 getGestureTag(ArkUIGestureRecognizer* recognizer, char* buffer, ArkUI_Int32 bufferSize, ArkUI_Int32* result)
 {
     auto* rawRecognizer = reinterpret_cast<NG::NGGestureRecognizer*>(recognizer->recognizer);
     CHECK_NULL_RETURN(rawRecognizer, ERROR_CODE_PARAM_INVALID);
@@ -696,8 +696,8 @@ CJMP_ArkUI_Int32 getGestureTag(CJMP_ArkUIGestureRecognizer* recognizer, char* bu
     return ERROR_CODE_NO_ERROR;
 }
 
-CJMP_ArkUI_Int32 getGestureBindNodeId(
-    CJMP_ArkUIGestureRecognizer* recognizer, char* nodeId, CJMP_ArkUI_Int32 size, CJMP_ArkUI_Int32* result)
+ArkUI_Int32 getGestureBindNodeId(
+    ArkUIGestureRecognizer* recognizer, char* nodeId, ArkUI_Int32 size, ArkUI_Int32* result)
 {
     auto* rawRecognizer = reinterpret_cast<NG::NGGestureRecognizer*>(recognizer->recognizer);
     CHECK_NULL_RETURN(rawRecognizer, ERROR_CODE_PARAM_INVALID);
@@ -717,7 +717,7 @@ CJMP_ArkUI_Int32 getGestureBindNodeId(
     return ERROR_CODE_NO_ERROR;
 }
 
-ArkUI_Bool isGestureRecognizerValid(CJMP_ArkUIGestureRecognizer* recognizer)
+ArkUI_Bool isGestureRecognizerValid(ArkUIGestureRecognizer* recognizer)
 {
     auto* rawRecognizer = reinterpret_cast<NG::NGGestureRecognizer*>(recognizer->recognizer);
     CHECK_NULL_RETURN(rawRecognizer, false);
@@ -725,14 +725,14 @@ ArkUI_Bool isGestureRecognizerValid(CJMP_ArkUIGestureRecognizer* recognizer)
     return gestureRecognizer->IsInResponseLinkRecognizers();
 }
 
-CJMP_ArkUI_Int32 setArkUIGestureRecognizerDisposeNotify(CJMP_ArkUIGestureRecognizer* recognizer, void* userData,
-    void (*callback)(CJMP_ArkUIGestureRecognizer* recognizer, void* userData))
+ArkUI_Int32 setArkUIGestureRecognizerDisposeNotify(ArkUIGestureRecognizer* recognizer, void* userData,
+    void (*callback)(ArkUIGestureRecognizer* recognizer, void* userData))
 {
     auto* rawRecognizer = reinterpret_cast<NG::NGGestureRecognizer*>(recognizer->recognizer);
     CHECK_NULL_RETURN(rawRecognizer, ERROR_CODE_PARAM_INVALID);
     auto gestureRecognizer = AceType::Claim(rawRecognizer);
     auto disposeNotify = [userData, callback](void* recognizer) {
-        auto* arkuiGestureRecognizer = reinterpret_cast<CJMP_ArkUIGestureRecognizer*>(recognizer);
+        auto* arkuiGestureRecognizer = reinterpret_cast<ArkUIGestureRecognizer*>(recognizer);
         callback(arkuiGestureRecognizer, userData);
     };
     gestureRecognizer->SetDisposeNotifyCallback(std::move(disposeNotify));
@@ -803,17 +803,17 @@ const CJUIGestureModifier* GetCJUIGestureModifier()
     return &modifier;
 }
 
-CJMP_ArkUIGestureRecognizer* CreateGestureRecognizer(const RefPtr<NG::NGGestureRecognizer>& recognizer)
+ArkUIGestureRecognizer* CreateGestureRecognizer(const RefPtr<NG::NGGestureRecognizer>& recognizer)
 {
     CHECK_NULL_RETURN(recognizer, nullptr);
-    CJMP_ArkUIGestureRecognizer* arkUIGestureRecognizer;
+    ArkUIGestureRecognizer* arkUIGestureRecognizer;
     auto gestureInfo = recognizer->GetGestureInfo();
     CHECK_NULL_RETURN(gestureInfo, nullptr);
     auto* userData = gestureInfo->GetUserData();
     if (userData) {
-        arkUIGestureRecognizer = reinterpret_cast<CJMP_ArkUIGestureRecognizer*>(userData);
+        arkUIGestureRecognizer = reinterpret_cast<ArkUIGestureRecognizer*>(userData);
     } else {
-        arkUIGestureRecognizer = new CJMP_ArkUIGestureRecognizer();
+        arkUIGestureRecognizer = new ArkUIGestureRecognizer();
         arkUIGestureRecognizer->capi = false;
         gestureInfo->SetUserData(arkUIGestureRecognizer);
     }

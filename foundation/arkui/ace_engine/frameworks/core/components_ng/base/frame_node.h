@@ -658,8 +658,8 @@ public:
         std::function<void(const RefPtr<CustomAnimatableArithmetic>&)>& onCallbackEvent);
     void UpdateAnimatableArithmeticProperty(const std::string& propertyName, RefPtr<CustomAnimatableArithmetic>& value);
 
-    void SetHitTestMode(CJMP_HitTestMode mode);
-    CJMP_HitTestMode GetHitTestMode() const override;
+    void SetHitTestMode(HitTestMode mode);
+    HitTestMode GetHitTestMode() const override;
 
     TouchResult GetOnChildTouchTestRet(const std::vector<TouchTestInfo>& touchInfo);
     OnChildTouchTestFunc GetOnTouchTestFunc();
@@ -1140,7 +1140,7 @@ private:
 
     void SetCachedTransformRelativeOffset(const std::pair<uint64_t, OffsetF>& timestampOffset);
 
-    CJMP_HitTestMode TriggerOnTouchIntercept(const TouchEvent& touchEvent);
+    HitTestMode TriggerOnTouchIntercept(const TouchEvent& touchEvent);
 
     void TriggerShouldParallelInnerWith(
         const ResponseLinkResult& currentRecognizers, const ResponseLinkResult& responseLinkRecognizers);

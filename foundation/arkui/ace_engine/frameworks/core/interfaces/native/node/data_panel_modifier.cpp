@@ -29,35 +29,35 @@ constexpr double DEFAULT_OFFSET_X = 5.0;
 constexpr double DEFAULT_OFFSET_Y = 5.0;
 const std::string DEFAULT_TRACK_BACKGROUND = "#08182431";
 } // namespace
-void SetCloseEffect(CJMP_ArkUINodeHandle node, ArkUI_Bool value)
+void SetCloseEffect(ArkUINodeHandle node, ArkUI_Bool value)
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_VOID(frameNode);
     DataPanelModelNG::SetCloseEffect(frameNode, value);
 }
 
-void ResetCloseEffect(CJMP_ArkUINodeHandle node)
+void ResetCloseEffect(ArkUINodeHandle node)
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_VOID(frameNode);
     DataPanelModelNG::SetCloseEffect(frameNode, IS_CLOSE_EFFECT);
 }
 
-void SetDataPanelTrackBackgroundColor(CJMP_ArkUINodeHandle node, uint32_t value)
+void SetDataPanelTrackBackgroundColor(ArkUINodeHandle node, uint32_t value)
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_VOID(frameNode);
     DataPanelModelNG::SetTrackBackground(frameNode, Color(value));
 }
 
-void ResetDataPanelTrackBackgroundColor(CJMP_ArkUINodeHandle node)
+void ResetDataPanelTrackBackgroundColor(ArkUINodeHandle node)
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_VOID(frameNode);
     DataPanelModelNG::SetTrackBackground(frameNode, Color::FromString(DEFAULT_TRACK_BACKGROUND));
 }
 
-void SetDataPanelStrokeWidth(CJMP_ArkUINodeHandle node, ArkUI_Float32 value, int32_t unit)
+void SetDataPanelStrokeWidth(ArkUINodeHandle node, ArkUI_Float32 value, int32_t unit)
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_VOID(frameNode);
@@ -65,7 +65,7 @@ void SetDataPanelStrokeWidth(CJMP_ArkUINodeHandle node, ArkUI_Float32 value, int
     DataPanelModelNG::SetStrokeWidth(frameNode, Dimension(value, unitEnum));
 }
 
-void ResetDataPanelStrokeWidth(CJMP_ArkUINodeHandle node)
+void ResetDataPanelStrokeWidth(ArkUINodeHandle node)
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_VOID(frameNode);
@@ -96,7 +96,7 @@ void ConvertThemeColor(std::vector<OHOS::Ace::NG::Gradient>& colors)
     }
 }
 
-void SetValueColors(CJMP_ArkUINodeHandle node, const struct ArkUIGradientType* gradient)
+void SetValueColors(ArkUINodeHandle node, const struct ArkUIGradientType* gradient)
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_VOID(frameNode);
@@ -121,7 +121,7 @@ void SetValueColors(CJMP_ArkUINodeHandle node, const struct ArkUIGradientType* g
     DataPanelModelNG::SetValueColors(frameNode, shadowColors);
 }
 
-void ResetValueColors(CJMP_ArkUINodeHandle node)
+void ResetValueColors(ArkUINodeHandle node)
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_VOID(frameNode);
@@ -130,7 +130,7 @@ void ResetValueColors(CJMP_ArkUINodeHandle node)
     DataPanelModelNG::SetValueColors(frameNode, colors);
 }
 
-void SetTrackShadow(CJMP_ArkUINodeHandle node, const struct ArkUIGradientType* gradient, ArkUI_Float32 radius,
+void SetTrackShadow(ArkUINodeHandle node, const struct ArkUIGradientType* gradient, ArkUI_Float32 radius,
     ArkUI_Float32 offsetX, ArkUI_Float32 offsetY)
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
@@ -163,7 +163,7 @@ void SetTrackShadow(CJMP_ArkUINodeHandle node, const struct ArkUIGradientType* g
     DataPanelModelNG::SetShadowOption(frameNode, shadow);
 }
 
-void SetNullTrackShadow(CJMP_ArkUINodeHandle node)
+void SetNullTrackShadow(ArkUINodeHandle node)
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_VOID(frameNode);
@@ -172,7 +172,7 @@ void SetNullTrackShadow(CJMP_ArkUINodeHandle node)
     DataPanelModelNG::SetShadowOption(frameNode, shadow);
 }
 
-void ResetTrackShadow(CJMP_ArkUINodeHandle node)
+void ResetTrackShadow(ArkUINodeHandle node)
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_VOID(frameNode);

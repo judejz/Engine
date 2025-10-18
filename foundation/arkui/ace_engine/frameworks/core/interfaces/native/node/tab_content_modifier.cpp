@@ -20,7 +20,7 @@
 
 namespace OHOS::Ace::NG {
 
-void SetTabContentBuilder(CJMP_ArkUINodeHandle node, CJMP_ArkUI_Int32 methodId)
+void SetTabContentBuilder(ArkUINodeHandle node, ArkUI_Int32 methodId)
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_VOID(frameNode);
@@ -38,7 +38,7 @@ void SetTabContentBuilder(CJMP_ArkUINodeHandle node, CJMP_ArkUI_Int32 methodId)
     TabContentModelNG::SetTabBarBuilder(frameNode, std::move(builder));
 }
 
-void SetTabContentLabel(CJMP_ArkUINodeHandle node, ArkUI_CharPtr label)
+void SetTabContentLabel(ArkUINodeHandle node, ArkUI_CharPtr label)
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_VOID(frameNode);

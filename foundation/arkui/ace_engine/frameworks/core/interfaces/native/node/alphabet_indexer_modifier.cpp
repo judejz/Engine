@@ -24,7 +24,7 @@
 namespace OHOS::Ace::NG {
 namespace {
 constexpr int FONT_SIZE_INDEX = 0;
-constexpr int CJMP_FONT_WEIGHT_INDEX = 1;
+constexpr int FONT_WEIGHT_INDEX = 1;
 constexpr int FONT_FAMILY_INDEX = 2;
 const std::vector<Ace::FontStyle> FONT_STYLES = { Ace::FontStyle::NORMAL, Ace::FontStyle::ITALIC };
 constexpr bool DEFAULT_USINGPOPUP = false;
@@ -39,7 +39,7 @@ constexpr double ITEM_DEFAULT_RADIUS = 8.0;
 constexpr double RADIUS_OFFSET = 4.0;
 } // namespace
 
-void SetPopupItemFont(CJMP_ArkUINodeHandle node, ArkUI_Float32 size, int unit, const char* weight)
+void SetPopupItemFont(ArkUINodeHandle node, ArkUI_Float32 size, int unit, const char* weight)
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_VOID(frameNode);
@@ -48,7 +48,7 @@ void SetPopupItemFont(CJMP_ArkUINodeHandle node, ArkUI_Float32 size, int unit, c
     IndexerModelNG::SetFontWeight(frameNode, StringUtils::StringToFontWeight(std::string(weight), FontWeight::MEDIUM));
 }
 
-void ResetPopupItemFont(CJMP_ArkUINodeHandle node)
+void ResetPopupItemFont(ArkUINodeHandle node)
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_VOID(frameNode);
@@ -62,7 +62,7 @@ void ResetPopupItemFont(CJMP_ArkUINodeHandle node)
     IndexerModelNG::SetFontWeight(frameNode, fontWeight);
 }
 
-void SetSelectedFont(CJMP_ArkUINodeHandle node, const char* fontInfo, int32_t style)
+void SetSelectedFont(ArkUINodeHandle node, const char* fontInfo, int32_t style)
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_VOID(frameNode);
@@ -71,7 +71,7 @@ void SetSelectedFont(CJMP_ArkUINodeHandle node, const char* fontInfo, int32_t st
     StringUtils::StringSplitter(fontValues, '|', res);
     std::optional<Dimension> fontSize =
         StringUtils::StringToCalcDimension(res[FONT_SIZE_INDEX], false, DimensionUnit::FP);
-    std::optional<FontWeight> fontWeight = StringUtils::StringToFontWeight(res[CJMP_FONT_WEIGHT_INDEX]);
+    std::optional<FontWeight> fontWeight = StringUtils::StringToFontWeight(res[FONT_WEIGHT_INDEX]);
     std::optional<std::vector<std::string>> fontFamily = Framework::ConvertStrToFontFamilies(res[FONT_FAMILY_INDEX]);
     std::optional<Ace::FontStyle> fontStyle = FONT_STYLES[0];
     if (style >= 0 && style < static_cast<int32_t>(FONT_STYLES.size())) {
@@ -80,7 +80,7 @@ void SetSelectedFont(CJMP_ArkUINodeHandle node, const char* fontInfo, int32_t st
     IndexerModelNG::SetSelectedFont(frameNode, fontSize, fontWeight, fontFamily, fontStyle);
 }
 
-void ResetSelectedFont(CJMP_ArkUINodeHandle node)
+void ResetSelectedFont(ArkUINodeHandle node)
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_VOID(frameNode);
@@ -96,7 +96,7 @@ void ResetSelectedFont(CJMP_ArkUINodeHandle node)
     IndexerModelNG::SetSelectedFont(frameNode, fontSize, fontWeight, fontFamily, fontStyle);
 }
 
-void SetPopupFont(CJMP_ArkUINodeHandle node, const char* fontInfo, int32_t style)
+void SetPopupFont(ArkUINodeHandle node, const char* fontInfo, int32_t style)
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_VOID(frameNode);
@@ -105,7 +105,7 @@ void SetPopupFont(CJMP_ArkUINodeHandle node, const char* fontInfo, int32_t style
     StringUtils::StringSplitter(fontValues, '|', res);
     std::optional<Dimension> fontSize =
         StringUtils::StringToCalcDimension(res[FONT_SIZE_INDEX], false, DimensionUnit::FP);
-    std::optional<FontWeight> fontWeight = StringUtils::StringToFontWeight(res[CJMP_FONT_WEIGHT_INDEX]);
+    std::optional<FontWeight> fontWeight = StringUtils::StringToFontWeight(res[FONT_WEIGHT_INDEX]);
     std::optional<std::vector<std::string>> fontFamily = Framework::ConvertStrToFontFamilies(res[FONT_FAMILY_INDEX]);
     std::optional<Ace::FontStyle> fontStyle = FONT_STYLES[0];
     if (style >= 0 && style < static_cast<int32_t>(FONT_STYLES.size())) {
@@ -114,7 +114,7 @@ void SetPopupFont(CJMP_ArkUINodeHandle node, const char* fontInfo, int32_t style
     IndexerModelNG::SetPopupFont(frameNode, fontSize, fontWeight, fontFamily, fontStyle);
 }
 
-void ResetPopupFont(CJMP_ArkUINodeHandle node)
+void ResetPopupFont(ArkUINodeHandle node)
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_VOID(frameNode);
@@ -130,7 +130,7 @@ void ResetPopupFont(CJMP_ArkUINodeHandle node)
     IndexerModelNG::SetPopupFont(frameNode, fontSize, fontWeight, fontFamily, fontStyle);
 }
 
-void SetAlphabetIndexerFont(CJMP_ArkUINodeHandle node, const char* fontInfo, int32_t style)
+void SetAlphabetIndexerFont(ArkUINodeHandle node, const char* fontInfo, int32_t style)
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_VOID(frameNode);
@@ -139,7 +139,7 @@ void SetAlphabetIndexerFont(CJMP_ArkUINodeHandle node, const char* fontInfo, int
     StringUtils::StringSplitter(fontValues, '|', res);
     std::optional<Dimension> fontSize =
         StringUtils::StringToCalcDimension(res[FONT_SIZE_INDEX], false, DimensionUnit::FP);
-    std::optional<FontWeight> fontWeight = StringUtils::StringToFontWeight(res[CJMP_FONT_WEIGHT_INDEX]);
+    std::optional<FontWeight> fontWeight = StringUtils::StringToFontWeight(res[FONT_WEIGHT_INDEX]);
     std::optional<std::vector<std::string>> fontFamily = Framework::ConvertStrToFontFamilies(res[FONT_FAMILY_INDEX]);
     std::optional<Ace::FontStyle> fontStyle = FONT_STYLES[0];
     if (style >= 0 && style < static_cast<int32_t>(FONT_STYLES.size())) {
@@ -148,7 +148,7 @@ void SetAlphabetIndexerFont(CJMP_ArkUINodeHandle node, const char* fontInfo, int
     IndexerModelNG::SetFont(frameNode, fontSize, fontWeight, fontFamily, fontStyle);
 }
 
-void ResetAlphabetIndexerFont(CJMP_ArkUINodeHandle node)
+void ResetAlphabetIndexerFont(ArkUINodeHandle node)
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_VOID(frameNode);
@@ -164,14 +164,14 @@ void ResetAlphabetIndexerFont(CJMP_ArkUINodeHandle node)
     IndexerModelNG::SetFont(frameNode, fontSize, fontWeight, fontFamily, fontStyle);
 }
 
-void SetPopupItemBackgroundColor(CJMP_ArkUINodeHandle node, uint32_t color)
+void SetPopupItemBackgroundColor(ArkUINodeHandle node, uint32_t color)
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_VOID(frameNode);
     IndexerModelNG::SetPopupItemBackground(frameNode, Color(color));
 }
 
-void ResetPopupItemBackgroundColor(CJMP_ArkUINodeHandle node)
+void ResetPopupItemBackgroundColor(ArkUINodeHandle node)
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_VOID(frameNode);
@@ -185,14 +185,14 @@ void ResetPopupItemBackgroundColor(CJMP_ArkUINodeHandle node)
     IndexerModelNG::SetPopupItemBackground(frameNode, color);
 }
 
-void SetAlphabetIndexerColor(CJMP_ArkUINodeHandle node, uint32_t color)
+void SetAlphabetIndexerColor(ArkUINodeHandle node, uint32_t color)
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_VOID(frameNode);
     IndexerModelNG::SetColor(frameNode, Color(color));
 }
 
-void ResetAlphabetIndexerColor(CJMP_ArkUINodeHandle node)
+void ResetAlphabetIndexerColor(ArkUINodeHandle node)
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_VOID(frameNode);
@@ -204,14 +204,14 @@ void ResetAlphabetIndexerColor(CJMP_ArkUINodeHandle node)
     IndexerModelNG::SetColor(frameNode, color);
 }
 
-void SetPopupColor(CJMP_ArkUINodeHandle node, uint32_t color)
+void SetPopupColor(ArkUINodeHandle node, uint32_t color)
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_VOID(frameNode);
     IndexerModelNG::SetPopupColor(frameNode, Color(color));
 }
 
-void ResetPopupColor(CJMP_ArkUINodeHandle node)
+void ResetPopupColor(ArkUINodeHandle node)
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_VOID(frameNode);
@@ -223,14 +223,14 @@ void ResetPopupColor(CJMP_ArkUINodeHandle node)
     IndexerModelNG::SetPopupColor(frameNode, color);
 }
 
-void SetAlphabetIndexerSelectedColor(CJMP_ArkUINodeHandle node, uint32_t color)
+void SetAlphabetIndexerSelectedColor(ArkUINodeHandle node, uint32_t color)
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_VOID(frameNode);
     IndexerModelNG::SetSelectedColor(frameNode, Color(color));
 }
 
-void ResetAlphabetIndexerSelectedColor(CJMP_ArkUINodeHandle node)
+void ResetAlphabetIndexerSelectedColor(ArkUINodeHandle node)
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_VOID(frameNode);
@@ -242,14 +242,14 @@ void ResetAlphabetIndexerSelectedColor(CJMP_ArkUINodeHandle node)
     IndexerModelNG::SetSelectedColor(frameNode, color);
 }
 
-void SetPopupBackground(CJMP_ArkUINodeHandle node, uint32_t color)
+void SetPopupBackground(ArkUINodeHandle node, uint32_t color)
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_VOID(frameNode);
     IndexerModelNG::SetPopupBackground(frameNode, Color(color));
 }
 
-void ResetPopupBackground(CJMP_ArkUINodeHandle node)
+void ResetPopupBackground(ArkUINodeHandle node)
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_VOID(frameNode);
@@ -261,14 +261,14 @@ void ResetPopupBackground(CJMP_ArkUINodeHandle node)
     IndexerModelNG::SetPopupBackground(frameNode, color);
 }
 
-void SetSelectedBackgroundColor(CJMP_ArkUINodeHandle node, uint32_t color)
+void SetSelectedBackgroundColor(ArkUINodeHandle node, uint32_t color)
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_VOID(frameNode);
     IndexerModelNG::SetSelectedBackgroundColor(frameNode, Color(color));
 }
 
-void ResetSelectedBackgroundColor(CJMP_ArkUINodeHandle node)
+void ResetSelectedBackgroundColor(ArkUINodeHandle node)
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_VOID(frameNode);
@@ -280,14 +280,14 @@ void ResetSelectedBackgroundColor(CJMP_ArkUINodeHandle node)
     IndexerModelNG::SetSelectedBackgroundColor(frameNode, color);
 }
 
-void SetPopupUnselectedColor(CJMP_ArkUINodeHandle node, uint32_t color)
+void SetPopupUnselectedColor(ArkUINodeHandle node, uint32_t color)
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_VOID(frameNode);
     IndexerModelNG::SetPopupUnselectedColor(frameNode, Color(color));
 }
 
-void ResetPopupUnselectedColor(CJMP_ArkUINodeHandle node)
+void ResetPopupUnselectedColor(ArkUINodeHandle node)
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_VOID(frameNode);
@@ -299,69 +299,69 @@ void ResetPopupUnselectedColor(CJMP_ArkUINodeHandle node)
     IndexerModelNG::SetPopupUnselectedColor(frameNode, color);
 }
 
-void SetAlignStyle(CJMP_ArkUINodeHandle node, int32_t value)
+void SetAlignStyle(ArkUINodeHandle node, int32_t value)
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_VOID(frameNode);
     IndexerModelNG::SetAlignStyle(frameNode, value);
 }
 
-void ResetAlignStyle(CJMP_ArkUINodeHandle node)
+void ResetAlignStyle(ArkUINodeHandle node)
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_VOID(frameNode);
     IndexerModelNG::SetAlignStyle(frameNode, DEFAULT_ALIGN_STYLE);
 }
 
-void SetPopupHorizontalSpace(CJMP_ArkUINodeHandle node, ArkUI_Float32 value, int unit)
+void SetPopupHorizontalSpace(ArkUINodeHandle node, ArkUI_Float32 value, int unit)
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_VOID(frameNode);
     IndexerModelNG::SetPopupHorizontalSpace(frameNode, Dimension(value, static_cast<OHOS::Ace::DimensionUnit>(unit)));
 }
 
-void ResetPopupHorizontalSpace(CJMP_ArkUINodeHandle node)
+void ResetPopupHorizontalSpace(ArkUINodeHandle node)
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_VOID(frameNode);
     IndexerModelNG::SetPopupHorizontalSpace(frameNode, DEFAULT_POPUPHORIZONTALSPACE);
 }
 
-void SetUsingPopup(CJMP_ArkUINodeHandle node, ArkUI_Bool value)
+void SetUsingPopup(ArkUINodeHandle node, ArkUI_Bool value)
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_VOID(frameNode);
     IndexerModelNG::SetUsingPopup(frameNode, value);
 }
 
-void ResetUsingPopup(CJMP_ArkUINodeHandle node)
+void ResetUsingPopup(ArkUINodeHandle node)
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_VOID(frameNode);
     IndexerModelNG::SetUsingPopup(frameNode, DEFAULT_USINGPOPUP);
 }
 
-void SetAlphabetIndexerSelected(CJMP_ArkUINodeHandle node, int32_t value)
+void SetAlphabetIndexerSelected(ArkUINodeHandle node, int32_t value)
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_VOID(frameNode);
     IndexerModelNG::SetSelected(frameNode, value);
 }
 
-void ResetAlphabetIndexerSelected(CJMP_ArkUINodeHandle node)
+void ResetAlphabetIndexerSelected(ArkUINodeHandle node)
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_VOID(frameNode);
     IndexerModelNG::SetSelected(frameNode, DEFAULT_SELECTED);
 }
 
-void SetPopupSelectedColor(CJMP_ArkUINodeHandle node, uint32_t color)
+void SetPopupSelectedColor(ArkUINodeHandle node, uint32_t color)
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_VOID(frameNode);
     IndexerModelNG::SetPopupSelectedColor(frameNode, Color(color));
 }
-void ResetPopupSelectedColor(CJMP_ArkUINodeHandle node)
+void ResetPopupSelectedColor(ArkUINodeHandle node)
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_VOID(frameNode);
@@ -373,21 +373,21 @@ void ResetPopupSelectedColor(CJMP_ArkUINodeHandle node)
     IndexerModelNG::SetPopupSelectedColor(frameNode, color);
 }
 
-void SetItemSize(CJMP_ArkUINodeHandle node, ArkUI_Float32 value, int unit)
+void SetItemSize(ArkUINodeHandle node, ArkUI_Float32 value, int unit)
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_VOID(frameNode);
     IndexerModelNG::SetItemSize(frameNode, Dimension(value, static_cast<OHOS::Ace::DimensionUnit>(unit)));
 }
 
-void ResetItemSize(CJMP_ArkUINodeHandle node)
+void ResetItemSize(ArkUINodeHandle node)
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_VOID(frameNode);
     IndexerModelNG::SetItemSize(frameNode, Dimension(DEFAULT_ITEM_SIZE, DimensionUnit::VP));
 }
 
-void SetPopupPosition(CJMP_ArkUINodeHandle node, ArkUI_Float32 xValue, int xUnit, ArkUI_Float32 yValue, int yUnit)
+void SetPopupPosition(ArkUINodeHandle node, ArkUI_Float32 xValue, int xUnit, ArkUI_Float32 yValue, int yUnit)
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_VOID(frameNode);
@@ -395,7 +395,7 @@ void SetPopupPosition(CJMP_ArkUINodeHandle node, ArkUI_Float32 xValue, int xUnit
     IndexerModelNG::SetPopupPositionY(frameNode, Dimension(yValue, static_cast<OHOS::Ace::DimensionUnit>(yUnit)));
 }
 
-void ResetPopupPosition(CJMP_ArkUINodeHandle node)
+void ResetPopupPosition(ArkUINodeHandle node)
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_VOID(frameNode);
@@ -403,8 +403,8 @@ void ResetPopupPosition(CJMP_ArkUINodeHandle node)
     IndexerModelNG::SetPopupPositionY(frameNode, Dimension(DEFAULT_POPUP_POSITION_Y, DimensionUnit::VP));
 }
 
-void SetPopupItemBorderRadius(CJMP_ArkUINodeHandle node, ArkUI_Float32 radiusValue, CJMP_ArkUI_Int32 radiusUnit,
-    ArkUI_Float32 popupValue, CJMP_ArkUI_Int32 popupUnit)
+void SetPopupItemBorderRadius(ArkUINodeHandle node, ArkUI_Float32 radiusValue, ArkUI_Int32 radiusUnit,
+    ArkUI_Float32 popupValue, ArkUI_Int32 popupUnit)
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_VOID(frameNode);
@@ -413,7 +413,7 @@ void SetPopupItemBorderRadius(CJMP_ArkUINodeHandle node, ArkUI_Float32 radiusVal
     IndexerModelNG::SetPopupBorderRadius(
         frameNode, Dimension(popupValue, static_cast<OHOS::Ace::DimensionUnit>(popupUnit)));
 }
-void ResetPopupItemBorderRadius(CJMP_ArkUINodeHandle node)
+void ResetPopupItemBorderRadius(ArkUINodeHandle node)
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_VOID(frameNode);
@@ -426,8 +426,8 @@ void ResetPopupItemBorderRadius(CJMP_ArkUINodeHandle node)
     IndexerModelNG::SetPopupItemBorderRadius(frameNode, radius);
     IndexerModelNG::SetPopupBorderRadius(frameNode, popupRadius);
 }
-void SetItemBorderRadius(CJMP_ArkUINodeHandle node, ArkUI_Float32 radiusValue, CJMP_ArkUI_Int32 radiusUnit,
-    ArkUI_Float32 indexerValue, CJMP_ArkUI_Int32 indexerUnit)
+void SetItemBorderRadius(ArkUINodeHandle node, ArkUI_Float32 radiusValue, ArkUI_Int32 radiusUnit,
+    ArkUI_Float32 indexerValue, ArkUI_Int32 indexerUnit)
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_VOID(frameNode);
@@ -436,7 +436,7 @@ void SetItemBorderRadius(CJMP_ArkUINodeHandle node, ArkUI_Float32 radiusValue, C
     IndexerModelNG::SetIndexerBorderRadius(
         frameNode, Dimension(indexerValue, static_cast<OHOS::Ace::DimensionUnit>(indexerUnit)));
 }
-void ResetItemBorderRadius(CJMP_ArkUINodeHandle node)
+void ResetItemBorderRadius(ArkUINodeHandle node)
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_VOID(frameNode);
@@ -449,7 +449,7 @@ void ResetItemBorderRadius(CJMP_ArkUINodeHandle node)
     IndexerModelNG::SetIndexerBorderRadius(frameNode, indexerRadius);
     IndexerModelNG::SetItemBorderRadius(frameNode, radius);
 }
-void SetPopupBackgroundBlurStyle(CJMP_ArkUINodeHandle node, ArkUI_Uint32 value)
+void SetPopupBackgroundBlurStyle(ArkUINodeHandle node, ArkUI_Uint32 value)
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_VOID(frameNode);
@@ -460,7 +460,7 @@ void SetPopupBackgroundBlurStyle(CJMP_ArkUINodeHandle node, ArkUI_Uint32 value)
     }
     IndexerModelNG::SetPopupBackgroundBlurStyle(frameNode, styleOption);
 }
-void ResetPopupBackgroundBlurStyle(CJMP_ArkUINodeHandle node)
+void ResetPopupBackgroundBlurStyle(ArkUINodeHandle node)
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_VOID(frameNode);
@@ -468,13 +468,13 @@ void ResetPopupBackgroundBlurStyle(CJMP_ArkUINodeHandle node)
     styleOption.blurStyle = BlurStyle::COMPONENT_REGULAR;
     IndexerModelNG::SetPopupBackgroundBlurStyle(frameNode, styleOption);
 }
-void SetPopupTitleBackground(CJMP_ArkUINodeHandle node, ArkUI_Uint32 color)
+void SetPopupTitleBackground(ArkUINodeHandle node, ArkUI_Uint32 color)
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_VOID(frameNode);
     IndexerModelNG::SetPopupTitleBackground(frameNode, Color(color));
 }
-void ResetPopupTitleBackground(CJMP_ArkUINodeHandle node)
+void ResetPopupTitleBackground(ArkUINodeHandle node)
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_VOID(frameNode);
@@ -486,21 +486,21 @@ void ResetPopupTitleBackground(CJMP_ArkUINodeHandle node)
     IndexerModelNG::SetPopupTitleBackground(frameNode, color);
 }
 
-void SetAdaptiveWidth(CJMP_ArkUINodeHandle node)
+void SetAdaptiveWidth(ArkUINodeHandle node)
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_VOID(frameNode);
     IndexerModelNG::SetAdaptiveWidth(frameNode, true);
 }
 
-void ResetAdaptiveWidth(CJMP_ArkUINodeHandle node)
+void ResetAdaptiveWidth(ArkUINodeHandle node)
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_VOID(frameNode);
     IndexerModelNG::SetAdaptiveWidth(frameNode, false);
 }
 
-void SetArrayValue(CJMP_ArkUINodeHandle node, ArkUI_CharPtr* value, ArkUI_Uint32 length)
+void SetArrayValue(ArkUINodeHandle node, ArkUI_CharPtr* value, ArkUI_Uint32 length)
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_VOID(frameNode);
@@ -512,7 +512,7 @@ void SetArrayValue(CJMP_ArkUINodeHandle node, ArkUI_CharPtr* value, ArkUI_Uint32
     IndexerModelNG::SetArrayValue(frameNode, valueVector);
 }
 
-void ResetArrayValue(CJMP_ArkUINodeHandle node)
+void ResetArrayValue(ArkUINodeHandle node)
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_VOID(frameNode);
@@ -520,28 +520,28 @@ void ResetArrayValue(CJMP_ArkUINodeHandle node)
     IndexerModelNG::SetArrayValue(frameNode, valueVector);
 }
 
-void SetAutoCollapse(CJMP_ArkUINodeHandle node, ArkUI_Bool value)
+void SetAutoCollapse(ArkUINodeHandle node, ArkUI_Bool value)
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_VOID(frameNode);
     IndexerModelNG::SetAutoCollapse(frameNode, value);
 }
 
-void ResetAutoCollapse(CJMP_ArkUINodeHandle node)
+void ResetAutoCollapse(ArkUINodeHandle node)
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_VOID(frameNode);
     IndexerModelNG::SetAutoCollapse(frameNode, true);
 }
 
-void SetEnableHapticFeedback(CJMP_ArkUINodeHandle node, ArkUI_Bool value)
+void SetEnableHapticFeedback(ArkUINodeHandle node, ArkUI_Bool value)
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_VOID(frameNode);
     IndexerModelNG::SetEnableHapticFeedback(frameNode, value);
 }
 
-void ResetEnableHapticFeedback(CJMP_ArkUINodeHandle node)
+void ResetEnableHapticFeedback(ArkUINodeHandle node)
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_VOID(frameNode);
@@ -585,12 +585,12 @@ const CJUIAlphabetIndexerModifier* GetCJUIAlphabetIndexerModifier()
     return &modifier;
 }
 
-void SetOnIndexerSelected(CJMP_ArkUINodeHandle node, void* extraParam)
+void SetOnIndexerSelected(ArkUINodeHandle node, void* extraParam)
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_VOID(frameNode);
     auto onEvent = [node, extraParam](const int32_t selected) {
-        CJMP_ArkUINodeEvent event;
+        ArkUINodeEvent event;
         event.kind = COMPONENT_ASYNC_EVENT;
         event.extraParam = reinterpret_cast<intptr_t>(extraParam);
         event.componentAsyncEvent.subKind = ON_ALPHABET_INDEXER_SELECTED;
@@ -600,22 +600,22 @@ void SetOnIndexerSelected(CJMP_ArkUINodeHandle node, void* extraParam)
     IndexerModelNG::SetOnSelected(frameNode, std::move(onEvent));
 }
 
-void SetOnIndexerRequestPopupData(CJMP_ArkUINodeHandle node, void* extraParam)
+void SetOnIndexerRequestPopupData(ArkUINodeHandle node, void* extraParam)
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_VOID(frameNode);
     auto onEvent = [node, extraParam](const int32_t selected) {
-        CJMP_ArkUINodeEvent event;
+        ArkUINodeEvent event;
         event.kind = COMPONENT_ASYNC_EVENT;
         event.extraParam = reinterpret_cast<intptr_t>(extraParam);
         event.componentAsyncEvent.subKind = ON_ALPHABET_INDEXER_REQUEST_POPUP_DATA;
         event.componentAsyncEvent.data[0].i32 = selected;
         SendArkUIAsyncEvent(&event);
         char** valueArray = reinterpret_cast<char**>(event.textArrayEvent.nativeStringArrayPtr);
-        CJMP_ArkUI_Int32 length = event.textArrayEvent.length;
+        ArkUI_Int32 length = event.textArrayEvent.length;
         std::vector<std::string> valueVector;
         if (length != 0 && valueArray != nullptr) {
-            for (CJMP_ArkUI_Int32 i = 0; i < length; i++) {
+            for (ArkUI_Int32 i = 0; i < length; i++) {
                 valueVector.emplace_back(valueArray[i]);
                 free(valueArray[i]);
             }
@@ -626,12 +626,12 @@ void SetOnIndexerRequestPopupData(CJMP_ArkUINodeHandle node, void* extraParam)
     IndexerModelNG::SetOnRequestPopupData(frameNode, std::move(onEvent));
 }
 
-void SetOnIndexerPopupSelected(CJMP_ArkUINodeHandle node, void* extraParam)
+void SetOnIndexerPopupSelected(ArkUINodeHandle node, void* extraParam)
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_VOID(frameNode);
     auto onEvent = [node, extraParam](const int32_t selected) {
-        CJMP_ArkUINodeEvent event;
+        ArkUINodeEvent event;
         event.kind = COMPONENT_ASYNC_EVENT;
         event.extraParam = reinterpret_cast<intptr_t>(extraParam);
         event.componentAsyncEvent.subKind = ON_ALPHABET_INDEXER_POPUP_SELECTED;
@@ -641,12 +641,12 @@ void SetOnIndexerPopupSelected(CJMP_ArkUINodeHandle node, void* extraParam)
     IndexerModelNG::SetOnPopupSelected(frameNode, std::move(onEvent));
 }
 
-void SetIndexerChangeEvent(CJMP_ArkUINodeHandle node, void* extraParam)
+void SetIndexerChangeEvent(ArkUINodeHandle node, void* extraParam)
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_VOID(frameNode);
     auto onEvent = [node, extraParam](const int32_t selected) {
-        CJMP_ArkUINodeEvent event;
+        ArkUINodeEvent event;
         event.kind = COMPONENT_ASYNC_EVENT;
         event.extraParam = reinterpret_cast<intptr_t>(extraParam);
         event.componentAsyncEvent.subKind = ON_ALPHABET_INDEXER_CHANGE_EVENT;
@@ -656,12 +656,12 @@ void SetIndexerChangeEvent(CJMP_ArkUINodeHandle node, void* extraParam)
     IndexerModelNG::SetChangeEvent(frameNode, std::move(onEvent));
 }
 
-void SetIndexerCreatChangeEvent(CJMP_ArkUINodeHandle node, void* extraParam)
+void SetIndexerCreatChangeEvent(ArkUINodeHandle node, void* extraParam)
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_VOID(frameNode);
     auto onEvent = [node, extraParam](const int32_t selected) {
-        CJMP_ArkUINodeEvent event;
+        ArkUINodeEvent event;
         event.kind = COMPONENT_ASYNC_EVENT;
         event.extraParam = reinterpret_cast<intptr_t>(extraParam);
         event.componentAsyncEvent.subKind = ON_ALPHABET_INDEXER_CREAT_CHANGE_EVENT;

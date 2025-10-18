@@ -68,7 +68,7 @@ bool CheckSnapPagination(const std::vector<Dimension>& snapPagination)
     }
     return true;
 }
-void SetScrollNestedScroll(CJMP_ArkUINodeHandle node, CJMP_ArkUI_Int32 scrollForward, CJMP_ArkUI_Int32 scrollBackward)
+void SetScrollNestedScroll(ArkUINodeHandle node, ArkUI_Int32 scrollForward, ArkUI_Int32 scrollBackward)
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_VOID(frameNode);
@@ -81,7 +81,7 @@ void SetScrollNestedScroll(CJMP_ArkUINodeHandle node, CJMP_ArkUI_Int32 scrollFor
     ScrollModelNG::SetNestedScroll(frameNode, nestedOpt);
 }
 
-void ResetScrollNestedScroll(CJMP_ArkUINodeHandle node)
+void ResetScrollNestedScroll(ArkUINodeHandle node)
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_VOID(frameNode);
@@ -92,56 +92,56 @@ void ResetScrollNestedScroll(CJMP_ArkUINodeHandle node)
     ScrollModelNG::SetNestedScroll(frameNode, nestedOpt);
 }
 
-ArkUI_Bool GetScrollEnableScroll(CJMP_ArkUINodeHandle node)
+ArkUI_Bool GetScrollEnableScroll(ArkUINodeHandle node)
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_RETURN(frameNode, ERROR_INT_CODE);
     return ScrollModelNG::GetScrollEnabled(frameNode);
 }
 
-void SetScrollEnableScroll(CJMP_ArkUINodeHandle node, ArkUI_Bool isEnabled)
+void SetScrollEnableScroll(ArkUINodeHandle node, ArkUI_Bool isEnabled)
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_VOID(frameNode);
     ScrollModelNG::SetScrollEnabled(frameNode, isEnabled);
 }
 
-void ResetScrollEnableScroll(CJMP_ArkUINodeHandle node)
+void ResetScrollEnableScroll(ArkUINodeHandle node)
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_VOID(frameNode);
     ScrollModelNG::SetScrollEnabled(frameNode, true);
 }
 
-ArkUI_Float32 GetScrollFriction(CJMP_ArkUINodeHandle node)
+ArkUI_Float32 GetScrollFriction(ArkUINodeHandle node)
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_RETURN(frameNode, ERROR_INT_CODE);
     return ScrollModelNG::GetFriction(frameNode);
 }
 
-void SetScrollFriction(CJMP_ArkUINodeHandle node, ArkUI_Float32 friction)
+void SetScrollFriction(ArkUINodeHandle node, ArkUI_Float32 friction)
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_VOID(frameNode);
     ScrollModelNG::SetFriction(frameNode, friction);
 }
 
-void ResetScrollFriction(CJMP_ArkUINodeHandle node)
+void ResetScrollFriction(ArkUINodeHandle node)
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_VOID(frameNode);
     ScrollModelNG::SetFriction(frameNode, FRICTION_DEFAULT);
 }
 
-CJMP_ArkUI_Int32 GetScrollScrollSnap(CJMP_ArkUINodeHandle node, ArkUI_Float32 (*values)[32])
+ArkUI_Int32 GetScrollScrollSnap(ArkUINodeHandle node, ArkUI_Float32 (*values)[32])
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_RETURN(frameNode, 0);
     ScrollSnapOptions options = ScrollModelNG::GetScrollSnap(frameNode);
-    (*values)[0] = static_cast<CJMP_ArkUI_Int32>(options.snapAlign);
-    (*values)[1] = static_cast<CJMP_ArkUI_Int32>(options.enableSnapToStart);
-    (*values)[2] = static_cast<CJMP_ArkUI_Int32>(options.enableSnapToEnd);
+    (*values)[0] = static_cast<ArkUI_Int32>(options.snapAlign);
+    (*values)[1] = static_cast<ArkUI_Int32>(options.enableSnapToStart);
+    (*values)[2] = static_cast<ArkUI_Int32>(options.enableSnapToEnd);
     auto index = 3;
     for (auto item : options.paginationParams) {
         (*values)[index] = item.ConvertToVp();
@@ -150,8 +150,8 @@ CJMP_ArkUI_Int32 GetScrollScrollSnap(CJMP_ArkUINodeHandle node, ArkUI_Float32 (*
     return index;
 }
 
-void SetScrollScrollSnap(CJMP_ArkUINodeHandle node, const ArkUI_Float32* paginationValue, CJMP_ArkUI_Int32 paginationSize,
-    const int32_t* paginationParam, CJMP_ArkUI_Int32 paramSize)
+void SetScrollScrollSnap(ArkUINodeHandle node, const ArkUI_Float32* paginationValue, ArkUI_Int32 paginationSize,
+    const int32_t* paginationParam, ArkUI_Int32 paramSize)
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_VOID(frameNode);
@@ -196,7 +196,7 @@ void SetScrollScrollSnap(CJMP_ArkUINodeHandle node, const ArkUI_Float32* paginat
         frameNode, static_cast<ScrollSnapAlign>(snapAlign), intervalSize, snapPagination, enableSnapToSide);
 }
 
-void ResetScrollScrollSnap(CJMP_ArkUINodeHandle node)
+void ResetScrollScrollSnap(ArkUINodeHandle node)
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_VOID(frameNode);
@@ -209,63 +209,63 @@ void ResetScrollScrollSnap(CJMP_ArkUINodeHandle node)
         frameNode, static_cast<ScrollSnapAlign>(snapAlign), intervalSize, snapPaginations, enableSnapToSide);
 }
 
-CJMP_ArkUI_Int32 GetScrollScrollBar(CJMP_ArkUINodeHandle node)
+ArkUI_Int32 GetScrollScrollBar(ArkUINodeHandle node)
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_RETURN(frameNode, ERROR_INT_CODE);
     return ScrollModelNG::GetScrollBar(frameNode);
 }
 
-void SetScrollScrollBar(CJMP_ArkUINodeHandle node, CJMP_ArkUI_Int32 direction)
+void SetScrollScrollBar(ArkUINodeHandle node, ArkUI_Int32 direction)
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_VOID(frameNode);
     ScrollModelNG::SetScrollBar(frameNode, static_cast<DisplayMode>(direction));
 }
 
-void ResetScrollScrollBar(CJMP_ArkUINodeHandle node)
+void ResetScrollScrollBar(ArkUINodeHandle node)
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_VOID(frameNode);
     ScrollModelNG::SetScrollBar(frameNode, DisplayMode::AUTO);
 }
 
-CJMP_ArkUI_Int32 GetScrollScrollable(CJMP_ArkUINodeHandle node)
+ArkUI_Int32 GetScrollScrollable(ArkUINodeHandle node)
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_RETURN(frameNode, ERROR_INT_CODE);
     return ScrollModelNG::GetAxis(frameNode);
 }
 
-void SetScrollScrollable(CJMP_ArkUINodeHandle node, CJMP_ArkUI_Int32 scrollDirection)
+void SetScrollScrollable(ArkUINodeHandle node, ArkUI_Int32 scrollDirection)
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_VOID(frameNode);
     ScrollModelNG::SetAxis(frameNode, static_cast<Axis>(scrollDirection));
 }
 
-void ResetScrollScrollable(CJMP_ArkUINodeHandle node)
+void ResetScrollScrollable(ArkUINodeHandle node)
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_VOID(frameNode);
     ScrollModelNG::SetAxis(frameNode, static_cast<Axis>(DEFAULT_SCROLLABLE_AXIS_VALUE));
 }
 
-ArkUI_Uint32 GetScrollScrollBarColor(CJMP_ArkUINodeHandle node)
+ArkUI_Uint32 GetScrollScrollBarColor(ArkUINodeHandle node)
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_RETURN(frameNode, ERROR_INT_CODE);
     return ScrollModelNG::GetScrollBarColor(frameNode);
 }
 
-void SetScrollScrollBarColor(CJMP_ArkUINodeHandle node, uint32_t scrollBarColor)
+void SetScrollScrollBarColor(ArkUINodeHandle node, uint32_t scrollBarColor)
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_VOID(frameNode);
     ScrollModelNG::SetScrollBarColor(frameNode, Color(scrollBarColor));
 }
 
-void ResetScrollScrollBarColor(CJMP_ArkUINodeHandle node)
+void ResetScrollScrollBarColor(ArkUINodeHandle node)
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_VOID(frameNode);
@@ -277,14 +277,14 @@ void ResetScrollScrollBarColor(CJMP_ArkUINodeHandle node)
     ScrollModelNG::SetScrollBarColor(frameNode, foregroundColor);
 }
 
-ArkUI_Float32 GetScrollScrollBarWidth(CJMP_ArkUINodeHandle node)
+ArkUI_Float32 GetScrollScrollBarWidth(ArkUINodeHandle node)
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_RETURN(frameNode, ERROR_INT_CODE);
     return ScrollModelNG::GetScrollBarWidth(frameNode);
 }
 
-void SetScrollScrollBarWidth(CJMP_ArkUINodeHandle node, ArkUI_Float32 value, CJMP_ArkUI_Int32 unit)
+void SetScrollScrollBarWidth(ArkUINodeHandle node, ArkUI_Float32 value, ArkUI_Int32 unit)
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_VOID(frameNode);
@@ -292,7 +292,7 @@ void SetScrollScrollBarWidth(CJMP_ArkUINodeHandle node, ArkUI_Float32 value, CJM
     ScrollModelNG::SetScrollBarWidth(frameNode, width);
 }
 
-void ResetScrollScrollBarWidth(CJMP_ArkUINodeHandle node)
+void ResetScrollScrollBarWidth(ArkUINodeHandle node)
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_VOID(frameNode);
@@ -300,51 +300,51 @@ void ResetScrollScrollBarWidth(CJMP_ArkUINodeHandle node)
     ScrollModelNG::SetScrollBarWidth(frameNode, width);
 }
 
-CJMP_ArkUI_Int32 GetScrollEdgeEffect(CJMP_ArkUINodeHandle node, CJMP_ArkUI_Int32 (*values)[2])
+ArkUI_Int32 GetScrollEdgeEffect(ArkUINodeHandle node, ArkUI_Int32 (*values)[2])
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_RETURN(frameNode, ERROR_INT_CODE);
-    (*values)[SCROLL_TO_INDEX_0] = static_cast<CJMP_ArkUI_Int32>(ScrollModelNG::GetEdgeEffect(frameNode));
-    (*values)[SCROLL_TO_INDEX_1] = static_cast<CJMP_ArkUI_Int32>(ScrollModelNG::GetEdgeEffectAlways(frameNode));
+    (*values)[SCROLL_TO_INDEX_0] = static_cast<ArkUI_Int32>(ScrollModelNG::GetEdgeEffect(frameNode));
+    (*values)[SCROLL_TO_INDEX_1] = static_cast<ArkUI_Int32>(ScrollModelNG::GetEdgeEffectAlways(frameNode));
     return SCROLL_TO_INDEX_2;
 }
 
-void SetScrollEdgeEffect(CJMP_ArkUINodeHandle node, CJMP_ArkUI_Int32 edgeEffect, ArkUI_Bool alwaysEnabled)
+void SetScrollEdgeEffect(ArkUINodeHandle node, ArkUI_Int32 edgeEffect, ArkUI_Bool alwaysEnabled)
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_VOID(frameNode);
     ScrollModelNG::SetEdgeEffect(frameNode, static_cast<EdgeEffect>(edgeEffect), alwaysEnabled);
 }
 
-void ResetScrollEdgeEffect(CJMP_ArkUINodeHandle node)
+void ResetScrollEdgeEffect(ArkUINodeHandle node)
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_VOID(frameNode);
     ScrollModelNG::SetEdgeEffect(frameNode, EdgeEffect::NONE, true);
 }
 
-ArkUI_Bool GetEnableScrollInteraction(CJMP_ArkUINodeHandle node)
+ArkUI_Bool GetEnableScrollInteraction(ArkUINodeHandle node)
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_RETURN(frameNode, ERROR_INT_CODE);
     return ScrollModelNG::GetScrollEnabled(frameNode);
 }
 
-void SetEnableScrollInteraction(CJMP_ArkUINodeHandle node, ArkUI_Bool enableScrollInteraction)
+void SetEnableScrollInteraction(ArkUINodeHandle node, ArkUI_Bool enableScrollInteraction)
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_VOID(frameNode);
     ScrollModelNG::SetScrollEnabled(frameNode, enableScrollInteraction);
 }
 
-void ResetEnableScrollInteraction(CJMP_ArkUINodeHandle node)
+void ResetEnableScrollInteraction(ArkUINodeHandle node)
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_VOID(frameNode);
     ScrollModelNG::SetScrollEnabled(frameNode, true);
 }
 
-RefPtr<ScrollControllerBase> GetController(CJMP_ArkUINodeHandle node)
+RefPtr<ScrollControllerBase> GetController(ArkUINodeHandle node)
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_RETURN(frameNode, nullptr);
@@ -360,7 +360,7 @@ RefPtr<ScrollControllerBase> GetController(CJMP_ArkUINodeHandle node)
     return nullptr;
 }
 
-void SetScrollTo(CJMP_ArkUINodeHandle node, const ArkUI_Float32 (*values)[8])
+void SetScrollTo(ArkUINodeHandle node, const ArkUI_Float32 (*values)[8])
 {
     RefPtr<ScrollControllerBase> scrollControllerBase = GetController(node);
     CHECK_NULL_VOID(scrollControllerBase);
@@ -379,32 +379,32 @@ void SetScrollTo(CJMP_ArkUINodeHandle node, const ArkUI_Float32 (*values)[8])
     scrollControllerBase->AnimateTo(position, duration, curve, smooth, canOverScroll);
 }
 
-void SetScrollEdge(CJMP_ArkUINodeHandle node, CJMP_ArkUI_Int32 value)
+void SetScrollEdge(ArkUINodeHandle node, ArkUI_Int32 value)
 {
     RefPtr<ScrollControllerBase> scrollControllerBase = GetController(node);
     CHECK_NULL_VOID(scrollControllerBase);
     scrollControllerBase->ScrollToEdge(static_cast<ScrollEdgeType>(value), true);
 }
 
-void ResetScrollTo(CJMP_ArkUINodeHandle node)
+void ResetScrollTo(ArkUINodeHandle node)
 {
     const ArkUI_Float32 values[8] = { DEFAULT_OFFSET_VALUE };
     SetScrollTo(node, &values);
 }
 
-void ResetScrollEdge(CJMP_ArkUINodeHandle node)
+void ResetScrollEdge(ArkUINodeHandle node)
 {
     SetScrollEdge(node, DEFAULT_SNAP_ALIGN_VALUE);
 }
 
-CJMP_ArkUI_Int32 GetScrollEnablePaging(CJMP_ArkUINodeHandle node)
+ArkUI_Int32 GetScrollEnablePaging(ArkUINodeHandle node)
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_RETURN(frameNode, ERROR_INT_CODE);
     return ScrollModelNG::GetEnablePaging(frameNode);
 }
 
-void SetScrollEnablePaging(CJMP_ArkUINodeHandle node, int32_t value)
+void SetScrollEnablePaging(ArkUINodeHandle node, int32_t value)
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_VOID(frameNode);
@@ -412,7 +412,7 @@ void SetScrollEnablePaging(CJMP_ArkUINodeHandle node, int32_t value)
     ScrollModelNG::SetEnablePaging(frameNode, value);
 }
 
-void ResetScrollEnablePaging(CJMP_ArkUINodeHandle node)
+void ResetScrollEnablePaging(ArkUINodeHandle node)
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_VOID(frameNode);
@@ -420,16 +420,16 @@ void ResetScrollEnablePaging(CJMP_ArkUINodeHandle node)
     ScrollModelNG::SetEnablePaging(frameNode, false);
 }
 
-void GetScrollNestedScroll(CJMP_ArkUINodeHandle node, CJMP_ArkUI_Int32 (*values)[2])
+void GetScrollNestedScroll(ArkUINodeHandle node, ArkUI_Int32 (*values)[2])
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_VOID(frameNode);
     NestedScrollOptions options = ScrollModelNG::GetNestedScroll(frameNode);
-    (*values)[0] = static_cast<CJMP_ArkUI_Int32>(options.forward);
-    (*values)[1] = static_cast<CJMP_ArkUI_Int32>(options.backward);
+    (*values)[0] = static_cast<ArkUI_Int32>(options.forward);
+    (*values)[1] = static_cast<ArkUI_Int32>(options.backward);
 }
 
-void GetScrollOffset(CJMP_ArkUINodeHandle node, ArkUI_Float32 (*values)[2])
+void GetScrollOffset(ArkUINodeHandle node, ArkUI_Float32 (*values)[2])
 {
     RefPtr<ScrollControllerBase> scrollControllerBase = GetController(node);
     CHECK_NULL_VOID(scrollControllerBase);
@@ -438,7 +438,7 @@ void GetScrollOffset(CJMP_ArkUINodeHandle node, ArkUI_Float32 (*values)[2])
     (*values)[1] = offset.GetY();
 }
 
-CJMP_ArkUI_Int32 GetScrollEdge(CJMP_ArkUINodeHandle node)
+ArkUI_Int32 GetScrollEdge(ArkUINodeHandle node)
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_RETURN(frameNode, EDGE_NONE);
@@ -446,11 +446,11 @@ CJMP_ArkUI_Int32 GetScrollEdge(CJMP_ArkUINodeHandle node)
     if (type == ScrollEdgeType::SCROLL_NONE) {
         return EDGE_NONE;
     }
-    return static_cast<CJMP_ArkUI_Int32>(type);
+    return static_cast<ArkUI_Int32>(type);
 }
 
-void SetScrollInitialOffset(CJMP_ArkUINodeHandle node, ArkUI_Float32 xOffsetValue, CJMP_ArkUI_Int32 xOffsetUnit,
-    ArkUI_Float32 yOffsetValue, CJMP_ArkUI_Int32 yOffsetUnit)
+void SetScrollInitialOffset(ArkUINodeHandle node, ArkUI_Float32 xOffsetValue, ArkUI_Int32 xOffsetUnit,
+    ArkUI_Float32 yOffsetValue, ArkUI_Int32 yOffsetUnit)
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_VOID(frameNode);
@@ -459,28 +459,28 @@ void SetScrollInitialOffset(CJMP_ArkUINodeHandle node, ArkUI_Float32 xOffsetValu
     ScrollModelNG::SetInitialOffset(frameNode, NG::OffsetT(xOffset, yOffset));
 }
 
-void ResetScrollInitialOffset(CJMP_ArkUINodeHandle node)
+void ResetScrollInitialOffset(ArkUINodeHandle node)
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_VOID(frameNode);
     ScrollModelNG::SetInitialOffset(frameNode, NG::OffsetT(CalcDimension(), CalcDimension()));
 }
 
-void SetScrollFlingSpeedLimit(CJMP_ArkUINodeHandle node, ArkUI_Float32 max)
+void SetScrollFlingSpeedLimit(ArkUINodeHandle node, ArkUI_Float32 max)
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_VOID(frameNode);
     ScrollableModelNG::SetMaxFlingSpeed(frameNode, max);
 }
 
-void ResetScrollFlingSpeedLimit(CJMP_ArkUINodeHandle node)
+void ResetScrollFlingSpeedLimit(ArkUINodeHandle node)
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_VOID(frameNode);
     ScrollableModelNG::SetMaxFlingSpeed(frameNode, -1.0f);
 }
 
-void SetScrollPage(CJMP_ArkUINodeHandle node, CJMP_ArkUI_Int32 next, CJMP_ArkUI_Int32 animation)
+void SetScrollPage(ArkUINodeHandle node, ArkUI_Int32 next, ArkUI_Int32 animation)
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_VOID(frameNode);
@@ -489,7 +489,7 @@ void SetScrollPage(CJMP_ArkUINodeHandle node, CJMP_ArkUI_Int32 next, CJMP_ArkUI_
     pattern->ScrollPage(next, animation);
 }
 
-void SetScrollBy(CJMP_ArkUINodeHandle node, ArkUI_Float64 x, ArkUI_Float64 y)
+void SetScrollBy(ArkUINodeHandle node, ArkUI_Float64 x, ArkUI_Float64 y)
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_VOID(frameNode);
@@ -500,15 +500,15 @@ void SetScrollBy(CJMP_ArkUINodeHandle node, ArkUI_Float64 x, ArkUI_Float64 y)
     controller->ScrollBy(x, y, false);
 }
 
-CJMP_ArkUINodeHandle GetScroll(CJMP_ArkUINodeHandle node)
+ArkUINodeHandle GetScroll(ArkUINodeHandle node)
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_RETURN(frameNode, nullptr);
     auto controller = ScrollModelNG::GetOrCreateController(frameNode);
-    return reinterpret_cast<CJMP_ArkUINodeHandle>(AceType::RawPtr(controller));
+    return reinterpret_cast<ArkUINodeHandle>(AceType::RawPtr(controller));
 }
 
-void SetScrollBarProxy(CJMP_ArkUINodeHandle node, CJMP_ArkUINodeHandle proxy)
+void SetScrollBarProxy(ArkUINodeHandle node, ArkUINodeHandle proxy)
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_VOID(frameNode);
@@ -517,7 +517,7 @@ void SetScrollBarProxy(CJMP_ArkUINodeHandle node, CJMP_ArkUINodeHandle proxy)
     ScrollModelNG::SetScrollBarProxy(frameNode, scrollProxy);
 }
 
-void SetScrollToIndex(CJMP_ArkUINodeHandle node, CJMP_ArkUI_Int32 index, CJMP_ArkUI_Int32 smooth, CJMP_ArkUI_Int32 align)
+void SetScrollToIndex(ArkUINodeHandle node, ArkUI_Int32 index, ArkUI_Int32 smooth, ArkUI_Int32 align)
 {
     RefPtr<ScrollControllerBase> scrollControllerBase = GetController(node);
     CHECK_NULL_VOID(scrollControllerBase);
@@ -624,12 +624,12 @@ const CJUIScrollModifier* GetCJUIScrollModifier()
     return &modifier;
 }
 
-void SetOnScroll(CJMP_ArkUINodeHandle node, void* extraParam)
+void SetOnScroll(ArkUINodeHandle node, void* extraParam)
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_VOID(frameNode);
     auto onScroll = [node, extraParam](Dimension scrollX, Dimension scrollY) {
-        CJMP_ArkUINodeEvent event;
+        ArkUINodeEvent event;
         event.kind = COMPONENT_ASYNC_EVENT;
         event.extraParam = reinterpret_cast<intptr_t>(extraParam);
         event.componentAsyncEvent.subKind = ON_SCROLL;
@@ -640,7 +640,7 @@ void SetOnScroll(CJMP_ArkUINodeHandle node, void* extraParam)
     ScrollModelNG::SetOnScroll(frameNode, std::move(onScroll));
 }
 
-void SetOnScrollFrameBegin(CJMP_ArkUINodeHandle node, void* extraParam)
+void SetOnScrollFrameBegin(ArkUINodeHandle node, void* extraParam)
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_VOID(frameNode);
@@ -648,7 +648,7 @@ void SetOnScrollFrameBegin(CJMP_ArkUINodeHandle node, void* extraParam)
     auto onScrollFrameBegin = [nodeId, node, extraParam](
                                   const Dimension& offset, const ScrollState& state) -> ScrollFrameResult {
         ScrollFrameResult scrollRes { .offset = offset };
-        CJMP_ArkUINodeEvent event;
+        ArkUINodeEvent event;
         event.kind = COMPONENT_ASYNC_EVENT;
         event.extraParam = reinterpret_cast<intptr_t>(extraParam);
         event.componentAsyncEvent.subKind = ON_SCROLL_FRAME_BEGIN;
@@ -661,7 +661,7 @@ void SetOnScrollFrameBegin(CJMP_ArkUINodeHandle node, void* extraParam)
     ScrollModelNG::SetOnScrollFrameBegin(frameNode, std::move(onScrollFrameBegin));
 }
 
-void SetScrollOnWillScroll(CJMP_ArkUINodeHandle node, void* extraParam)
+void SetScrollOnWillScroll(ArkUINodeHandle node, void* extraParam)
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_VOID(frameNode);
@@ -669,11 +669,11 @@ void SetScrollOnWillScroll(CJMP_ArkUINodeHandle node, void* extraParam)
     auto onWillScroll = [nodeId, node, extraParam](const Dimension& xOffset, const Dimension& yOffset,
                             const ScrollState& state, ScrollSource source) -> TwoDimensionScrollResult {
         TwoDimensionScrollResult scrollRes { .xOffset = xOffset, .yOffset = yOffset };
-        CJMP_ArkUINodeEvent event;
+        ArkUINodeEvent event;
         event.kind = COMPONENT_ASYNC_EVENT;
         event.extraParam = reinterpret_cast<intptr_t>(extraParam);
         event.componentAsyncEvent.subKind = ON_SCROLL_WILL_SCROLL;
-        bool usePx = NodeModel::UsePXUnit(reinterpret_cast<CJMP_ArkUI_Node*>(extraParam));
+        bool usePx = NodeModel::UsePXUnit(reinterpret_cast<ArkUI_Node*>(extraParam));
         if (usePx) {
             event.componentAsyncEvent.data[0].f32 = static_cast<float>(xOffset.ConvertToPx());
             event.componentAsyncEvent.data[1].f32 = static_cast<float>(yOffset.ConvertToPx());
@@ -697,18 +697,18 @@ void SetScrollOnWillScroll(CJMP_ArkUINodeHandle node, void* extraParam)
     ScrollModelNG::SetOnWillScroll(frameNode, std::move(onWillScroll));
 }
 
-void SetScrollOnDidScroll(CJMP_ArkUINodeHandle node, void* extraParam)
+void SetScrollOnDidScroll(ArkUINodeHandle node, void* extraParam)
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_VOID(frameNode);
     int32_t nodeId = frameNode->GetId();
     auto onDidScroll = [nodeId, node, extraParam](
                            const Dimension& xOffset, const Dimension& yOffset, const ScrollState& state) -> void {
-        CJMP_ArkUINodeEvent event;
+        ArkUINodeEvent event;
         event.kind = COMPONENT_ASYNC_EVENT;
         event.extraParam = reinterpret_cast<intptr_t>(extraParam);
         event.componentAsyncEvent.subKind = ON_SCROLL_DID_SCROLL;
-        bool usePx = NodeModel::UsePXUnit(reinterpret_cast<CJMP_ArkUI_Node*>(extraParam));
+        bool usePx = NodeModel::UsePXUnit(reinterpret_cast<ArkUI_Node*>(extraParam));
         if (usePx) {
             event.componentAsyncEvent.data[0].f32 = static_cast<float>(xOffset.ConvertToPx());
             event.componentAsyncEvent.data[1].f32 = static_cast<float>(yOffset.ConvertToPx());
@@ -722,13 +722,13 @@ void SetScrollOnDidScroll(CJMP_ArkUINodeHandle node, void* extraParam)
     ScrollModelNG::SetOnDidScroll(frameNode, std::move(onDidScroll));
 }
 
-void SetOnScrollStart(CJMP_ArkUINodeHandle node, void* extraParam)
+void SetOnScrollStart(ArkUINodeHandle node, void* extraParam)
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_VOID(frameNode);
     int32_t nodeId = frameNode->GetId();
     auto onScrollStart = [nodeId, node, extraParam]() -> void {
-        CJMP_ArkUINodeEvent event;
+        ArkUINodeEvent event;
         event.kind = COMPONENT_ASYNC_EVENT;
         event.extraParam = reinterpret_cast<intptr_t>(extraParam);
         event.componentAsyncEvent.subKind = ON_SCROLL_START;
@@ -737,13 +737,13 @@ void SetOnScrollStart(CJMP_ArkUINodeHandle node, void* extraParam)
     ScrollModelNG::SetOnScrollStart(frameNode, std::move(onScrollStart));
 }
 
-void SetOnScrollStop(CJMP_ArkUINodeHandle node, void* extraParam)
+void SetOnScrollStop(ArkUINodeHandle node, void* extraParam)
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_VOID(frameNode);
     int32_t nodeId = frameNode->GetId();
     auto onScrollStop = [nodeId, node, extraParam]() -> void {
-        CJMP_ArkUINodeEvent event;
+        ArkUINodeEvent event;
         event.kind = COMPONENT_ASYNC_EVENT;
         event.extraParam = reinterpret_cast<intptr_t>(extraParam);
         event.componentAsyncEvent.subKind = ON_SCROLL_STOP;
@@ -752,12 +752,12 @@ void SetOnScrollStop(CJMP_ArkUINodeHandle node, void* extraParam)
     ScrollModelNG::SetOnScrollStop(frameNode, std::move(onScrollStop));
 }
 
-void SetOnScrollEdge(CJMP_ArkUINodeHandle node, void* extraParam)
+void SetOnScrollEdge(ArkUINodeHandle node, void* extraParam)
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_VOID(frameNode);
     auto onScroll = [node, extraParam](ScrollEdge edge) {
-        CJMP_ArkUINodeEvent event;
+        ArkUINodeEvent event;
         event.kind = COMPONENT_ASYNC_EVENT;
         event.extraParam = reinterpret_cast<intptr_t>(extraParam);
         event.componentAsyncEvent.data[0].i32 = static_cast<int>(edge);
@@ -767,12 +767,12 @@ void SetOnScrollEdge(CJMP_ArkUINodeHandle node, void* extraParam)
     ScrollModelNG::SetOnScrollEdge(frameNode, std::move(onScroll));
 }
 
-void SetOnScrollReachStart(CJMP_ArkUINodeHandle node, void* extraParam)
+void SetOnScrollReachStart(ArkUINodeHandle node, void* extraParam)
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_VOID(frameNode);
     auto onReachStart = [node, extraParam]() -> void {
-        CJMP_ArkUINodeEvent event;
+        ArkUINodeEvent event;
         event.kind = COMPONENT_ASYNC_EVENT;
         event.extraParam = reinterpret_cast<intptr_t>(extraParam);
         event.componentAsyncEvent.subKind = ON_SCROLL_REACH_START;
@@ -781,12 +781,12 @@ void SetOnScrollReachStart(CJMP_ArkUINodeHandle node, void* extraParam)
     ScrollModelNG::SetOnReachStart(frameNode, std::move(onReachStart));
 }
 
-void SetOnScrollReachEnd(CJMP_ArkUINodeHandle node, void* extraParam)
+void SetOnScrollReachEnd(ArkUINodeHandle node, void* extraParam)
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_VOID(frameNode);
     auto onReachEnd = [node, extraParam]() -> void {
-        CJMP_ArkUINodeEvent event;
+        ArkUINodeEvent event;
         event.kind = COMPONENT_ASYNC_EVENT;
         event.extraParam = reinterpret_cast<intptr_t>(extraParam);
         event.componentAsyncEvent.subKind = ON_SCROLL_REACH_END;
@@ -795,62 +795,62 @@ void SetOnScrollReachEnd(CJMP_ArkUINodeHandle node, void* extraParam)
     ScrollModelNG::SetOnReachEnd(frameNode, std::move(onReachEnd));
 }
 
-void ResetOnScroll(CJMP_ArkUINodeHandle node)
+void ResetOnScroll(ArkUINodeHandle node)
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_VOID(frameNode);
     ScrollModelNG::SetOnScroll(frameNode, nullptr);
 }
-void ResetOnScrollFrameBegin(CJMP_ArkUINodeHandle node)
+void ResetOnScrollFrameBegin(ArkUINodeHandle node)
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_VOID(frameNode);
     ScrollModelNG::SetOnScrollFrameBegin(frameNode, nullptr);
 }
-void ResetScrollOnWillScroll(CJMP_ArkUINodeHandle node)
+void ResetScrollOnWillScroll(ArkUINodeHandle node)
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_VOID(frameNode);
     ScrollModelNG::SetOnWillScroll(frameNode, nullptr);
 }
-void ResetScrollOnDidScroll(CJMP_ArkUINodeHandle node)
+void ResetScrollOnDidScroll(ArkUINodeHandle node)
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_VOID(frameNode);
     ScrollModelNG::SetOnDidScroll(frameNode, nullptr);
 }
-void ResetOnScrollStart(CJMP_ArkUINodeHandle node)
+void ResetOnScrollStart(ArkUINodeHandle node)
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_VOID(frameNode);
     ScrollModelNG::SetOnScrollStart(frameNode, nullptr);
 }
-void ResetOnScrollStop(CJMP_ArkUINodeHandle node)
+void ResetOnScrollStop(ArkUINodeHandle node)
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_VOID(frameNode);
     ScrollModelNG::SetOnScrollStop(frameNode, nullptr);
 }
-void ResetOnScrollEdge(CJMP_ArkUINodeHandle node)
+void ResetOnScrollEdge(ArkUINodeHandle node)
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_VOID(frameNode);
     ScrollModelNG::SetOnScrollEdge(frameNode, nullptr);
 }
-void ResetOnScrollReachStart(CJMP_ArkUINodeHandle node)
+void ResetOnScrollReachStart(ArkUINodeHandle node)
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_VOID(frameNode);
     ScrollModelNG::SetOnReachStart(frameNode, nullptr);
 }
-void ResetOnScrollReachEnd(CJMP_ArkUINodeHandle node)
+void ResetOnScrollReachEnd(ArkUINodeHandle node)
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_VOID(frameNode);
     ScrollModelNG::SetOnReachEnd(frameNode, nullptr);
 }
 
-void SetScrollOnScrollStart(CJMP_ArkUINodeHandle node, void* callback)
+void SetScrollOnScrollStart(ArkUINodeHandle node, void* callback)
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_VOID(frameNode);
@@ -862,14 +862,14 @@ void SetScrollOnScrollStart(CJMP_ArkUINodeHandle node, void* callback)
     }
 }
 
-void ResetScrollOnScrollStart(CJMP_ArkUINodeHandle node)
+void ResetScrollOnScrollStart(ArkUINodeHandle node)
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_VOID(frameNode);
     ScrollModelNG::SetOnScrollStart(frameNode, nullptr);
 }
 
-void SetScrollOnScrollEnd(CJMP_ArkUINodeHandle node, void* callback)
+void SetScrollOnScrollEnd(ArkUINodeHandle node, void* callback)
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_VOID(frameNode);
@@ -881,14 +881,14 @@ void SetScrollOnScrollEnd(CJMP_ArkUINodeHandle node, void* callback)
     }
 }
 
-void ResetScrollOnScrollEnd(CJMP_ArkUINodeHandle node)
+void ResetScrollOnScrollEnd(ArkUINodeHandle node)
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_VOID(frameNode);
     ScrollModelNG::SetOnScrollStop(frameNode, nullptr);
 }
 
-void SetScrollOnScrollStop(CJMP_ArkUINodeHandle node, void* callback)
+void SetScrollOnScrollStop(ArkUINodeHandle node, void* callback)
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_VOID(frameNode);
@@ -900,14 +900,14 @@ void SetScrollOnScrollStop(CJMP_ArkUINodeHandle node, void* callback)
     }
 }
 
-void ResetScrollOnScrollStop(CJMP_ArkUINodeHandle node)
+void ResetScrollOnScrollStop(ArkUINodeHandle node)
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_VOID(frameNode);
     ScrollModelNG::SetOnScrollStop(frameNode, nullptr);
 }
 
-void SetScrollOnScroll(CJMP_ArkUINodeHandle node, void* callback)
+void SetScrollOnScroll(ArkUINodeHandle node, void* callback)
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_VOID(frameNode);
@@ -919,14 +919,14 @@ void SetScrollOnScroll(CJMP_ArkUINodeHandle node, void* callback)
     }
 }
 
-void ResetScrollOnScroll(CJMP_ArkUINodeHandle node)
+void ResetScrollOnScroll(ArkUINodeHandle node)
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_VOID(frameNode);
     ScrollModelNG::SetOnScroll(frameNode, nullptr);
 }
 
-void SetScrollOnScrollEdge(CJMP_ArkUINodeHandle node, void* callback)
+void SetScrollOnScrollEdge(ArkUINodeHandle node, void* callback)
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_VOID(frameNode);
@@ -938,14 +938,14 @@ void SetScrollOnScrollEdge(CJMP_ArkUINodeHandle node, void* callback)
     }
 }
 
-void ResetScrollOnScrollEdge(CJMP_ArkUINodeHandle node)
+void ResetScrollOnScrollEdge(ArkUINodeHandle node)
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_VOID(frameNode);
     ScrollModelNG::SetOnScrollEdge(frameNode, nullptr);
 }
 
-void SetScrollOnDidScrollCallBack(CJMP_ArkUINodeHandle node, void* callback)
+void SetScrollOnDidScrollCallBack(ArkUINodeHandle node, void* callback)
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_VOID(frameNode);
@@ -956,7 +956,7 @@ void SetScrollOnDidScrollCallBack(CJMP_ArkUINodeHandle node, void* callback)
         ScrollModelNG::SetOnDidScroll(frameNode, nullptr);
     }
 }
-void SetScrollOnWillScrollCallBack(CJMP_ArkUINodeHandle node, void* callback)
+void SetScrollOnWillScrollCallBack(ArkUINodeHandle node, void* callback)
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_VOID(frameNode);
@@ -968,14 +968,14 @@ void SetScrollOnWillScrollCallBack(CJMP_ArkUINodeHandle node, void* callback)
     }
 }
 
-void ResetScrollOnWillScrollCallBack(CJMP_ArkUINodeHandle node)
+void ResetScrollOnWillScrollCallBack(ArkUINodeHandle node)
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_VOID(frameNode);
     ScrollModelNG::SetOnWillScroll(frameNode, nullptr);
 }
 
-void SetOnScrollFrameBeginCallBack(CJMP_ArkUINodeHandle node, void* callback)
+void SetOnScrollFrameBeginCallBack(ArkUINodeHandle node, void* callback)
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_VOID(frameNode);
@@ -987,7 +987,7 @@ void SetOnScrollFrameBeginCallBack(CJMP_ArkUINodeHandle node, void* callback)
     }
 }
 
-void ResetOnScrollFrameBeginCallBack(CJMP_ArkUINodeHandle node)
+void ResetOnScrollFrameBeginCallBack(ArkUINodeHandle node)
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_VOID(frameNode);

@@ -13,8 +13,8 @@
  * limitations under the License.
  */
 
-#ifndef CJMP_C_INCLUDE_DRAWING_TYPEFACE_H
-#define CJMP_C_INCLUDE_DRAWING_TYPEFACE_H
+#ifndef C_INCLUDE_DRAWING_TYPEFACE_H
+#define C_INCLUDE_DRAWING_TYPEFACE_H
 
 /**
  * @addtogroup Drawing
@@ -44,50 +44,50 @@ extern "C" {
 #endif
 
 /**
- * @brief Creates a default <b>CJMP_Drawing_Typeface</b> object.
+ * @brief Creates a default <b>OH_Drawing_Typeface</b> object.
  *
  * @syscap SystemCapability.Graphic.Graphic2D.NativeDrawing
- * @return Returns the pointer to the <b>CJMP_Drawing_Typeface</b> object created.
+ * @return Returns the pointer to the <b>OH_Drawing_Typeface</b> object created.
  * @since 11
  * @version 1.0
  */
-CJMP_Drawing_Typeface* CJMP_Drawing_TypefaceCreateDefault(void);
+OH_Drawing_Typeface* OH_Drawing_TypefaceCreateDefault(void);
 
 /**
- * @brief Creates a <b>CJMP_Drawing_Typeface</b> object by file.
+ * @brief Creates a <b>OH_Drawing_Typeface</b> object by file.
  *
  * @syscap SystemCapability.Graphic.Graphic2D.NativeDrawing
  * @param path  file path.
  * @param index  file index.
- * @return Returns the pointer to the <b>CJMP_Drawing_Typeface</b> object created.
+ * @return Returns the pointer to the <b>OH_Drawing_Typeface</b> object created.
  * @since 12
  * @version 1.0
  */
-CJMP_Drawing_Typeface* CJMP_Drawing_TypefaceCreateFromFile(const char* path, int index);
+OH_Drawing_Typeface* OH_Drawing_TypefaceCreateFromFile(const char* path, int index);
 
 /**
- * @brief Creates a <b>CJMP_Drawing_Typeface</b> object by given a stream. If the stream is not a valid
+ * @brief Creates a <b>OH_Drawing_Typeface</b> object by given a stream. If the stream is not a valid
  * font file, returns nullptr. Ownership of the stream is transferred, so the caller must not reference
  * it or free it again.
  *
  * @syscap SystemCapability.Graphic.Graphic2D.NativeDrawing
- * @param CJMP_Drawing_MemoryStream Indicates the pointer to an <b>CJMP_Drawing_MemoryStream</b> object.
+ * @param OH_Drawing_MemoryStream Indicates the pointer to an <b>OH_Drawing_MemoryStream</b> object.
  * @param index  memory stream index.
- * @return Returns the pointer to the <b>CJMP_Drawing_Typeface</b> object created.
+ * @return Returns the pointer to the <b>OH_Drawing_Typeface</b> object created.
  * @since 12
  * @version 1.0
  */
-CJMP_Drawing_Typeface* CJMP_Drawing_TypefaceCreateFromStream(CJMP_Drawing_MemoryStream*, int32_t index);
+OH_Drawing_Typeface* OH_Drawing_TypefaceCreateFromStream(OH_Drawing_MemoryStream*, int32_t index);
 
 /**
- * @brief Destroys an <b>CJMP_Drawing_Typeface</b> object and reclaims the memory occupied by the object.
+ * @brief Destroys an <b>OH_Drawing_Typeface</b> object and reclaims the memory occupied by the object.
  *
  * @syscap SystemCapability.Graphic.Graphic2D.NativeDrawing
- * @param CJMP_Drawing_Typeface Indicates the pointer to an <b>CJMP_Drawing_Typeface</b> object.
+ * @param OH_Drawing_Typeface Indicates the pointer to an <b>OH_Drawing_Typeface</b> object.
  * @since 11
  * @version 1.0
  */
-void CJMP_Drawing_TypefaceDestroy(CJMP_Drawing_Typeface*);
+void OH_Drawing_TypefaceDestroy(OH_Drawing_Typeface*);
 
 #ifdef __cplusplus
 }

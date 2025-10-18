@@ -172,7 +172,7 @@ void RadioPattern::ImageNodeCreate()
         CHECK_NULL_VOID(builderChildNode_);
         auto gesturehub = builderChildNode_->GetOrCreateGestureEventHub();
         CHECK_NULL_VOID(gesturehub);
-        gesturehub->SetHitTestMode(CJMP_HitTestMode::HTMNONE);
+        gesturehub->SetHitTestMode(HitTestMode::HTMNONE);
     }
     CHECK_NULL_VOID(builderChildNode_);
     auto radioPaintProperty = host->GetPaintProperty<RadioPaintProperty>();

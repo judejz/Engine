@@ -13,8 +13,8 @@
  * limitations under the License.
  */
 
-#ifndef CJMP_C_INCLUDE_DRAWING_SHADOW_LAYER_H
-#define CJMP_C_INCLUDE_DRAWING_SHADOW_LAYER_H
+#ifndef C_INCLUDE_DRAWING_SHADOW_LAYER_H
+#define C_INCLUDE_DRAWING_SHADOW_LAYER_H
 
 /**
  * @addtogroup Drawing
@@ -45,28 +45,28 @@ extern "C" {
 #endif
 
 /**
- * @brief Creates an <b>CJMP_Drawing_ShadowLayer</b> object.
+ * @brief Creates an <b>OH_Drawing_ShadowLayer</b> object.
  *
  * @syscap SystemCapability.Graphic.Graphic2D.NativeDrawing
  * @param blurRadius Indicates the blur radius of the shadow.
  * @param x Indicates the offset point on x-axis.
  * @param y Indicates the offset point on y-axis.
  * @param color Indicates the shadow color.
- * @return Returns the pointer to the <b>CJMP_Drawing_ShadowLayer</b> object created.
+ * @return Returns the pointer to the <b>OH_Drawing_ShadowLayer</b> object created.
  * @since 12
  * @version 1.0
  */
-CJMP_Drawing_ShadowLayer* CJMP_Drawing_ShadowLayerCreate(float blurRadius, float x, float y, uint32_t color);
+OH_Drawing_ShadowLayer* OH_Drawing_ShadowLayerCreate(float blurRadius, float x, float y, uint32_t color);
 
 /**
- * @brief Destroys an <b>CJMP_Drawing_ShadowLayer</b> object and reclaims the memory occupied by the object.
+ * @brief Destroys an <b>OH_Drawing_ShadowLayer</b> object and reclaims the memory occupied by the object.
  *
  * @syscap SystemCapability.Graphic.Graphic2D.NativeDrawing
- * @param CJMP_Drawing_ShadowLayer Indicates the pointer to an <b>CJMP_Drawing_ShadowLayer</b> object.
+ * @param OH_Drawing_ShadowLayer Indicates the pointer to an <b>OH_Drawing_ShadowLayer</b> object.
  * @since 12
  * @version 1.0
  */
-void CJMP_Drawing_ShadowLayerDestroy(CJMP_Drawing_ShadowLayer*);
+void OH_Drawing_ShadowLayerDestroy(OH_Drawing_ShadowLayer*);
 
 #ifdef __cplusplus
 }

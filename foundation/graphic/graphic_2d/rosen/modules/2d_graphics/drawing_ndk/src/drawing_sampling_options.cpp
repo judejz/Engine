@@ -21,21 +21,21 @@ using namespace OHOS;
 using namespace Rosen;
 using namespace Drawing;
 
-static SamplingOptions* CastToSamplingOptions(CJMP_Drawing_SamplingOptions* cSamplingOptions)
+static SamplingOptions* CastToSamplingOptions(OH_Drawing_SamplingOptions* cSamplingOptions)
 {
     return reinterpret_cast<SamplingOptions*>(cSamplingOptions);
 }
 
-CJMP_Drawing_SamplingOptions* CJMP_Drawing_SamplingOptionsCreate(CJMP_Drawing_FilterMode fm, CJMP_Drawing_MipmapMode mm)
+OH_Drawing_SamplingOptions* OH_Drawing_SamplingOptionsCreate(OH_Drawing_FilterMode fm, OH_Drawing_MipmapMode mm)
 {
     if (mm < MIPMAP_MODE_NONE || mm > MIPMAP_MODE_LINEAR) {
-        g_drawingErrorCode = CJMP_DRAWING_ERROR_PARAMETER_OUT_OF_RANGE;
+        g_drawingErrorCode = OH_DRAWING_ERROR_PARAMETER_OUT_OF_RANGE;
         return nullptr;
     }
-    return (CJMP_Drawing_SamplingOptions*)new SamplingOptions(static_cast<FilterMode>(fm), static_cast<MipmapMode>(mm));
+    return (OH_Drawing_SamplingOptions*)new SamplingOptions(static_cast<FilterMode>(fm), static_cast<MipmapMode>(mm));
 }
 
-void CJMP_Drawing_SamplingOptionsDestroy(CJMP_Drawing_SamplingOptions* cSamplingOptions)
+void OH_Drawing_SamplingOptionsDestroy(OH_Drawing_SamplingOptions* cSamplingOptions)
 {
     if (!cSamplingOptions) {
         return;

@@ -27,17 +27,17 @@ extern "C" {
 #endif
 
 // 创建函数
-CJMP_ArkUI_WaterFlowSectionOption* CJMP_ArkUI_WaterFlowSectionOption_Create()
+ArkUI_WaterFlowSectionOption* OH_ArkUI_WaterFlowSectionOption_Create()
 {
-    // 分配 CJMP_ArkUI_WaterFlowSectionOption 对象的内存
-    CJMP_ArkUI_WaterFlowSectionOption* waterFlowSectionOption = new CJMP_ArkUI_WaterFlowSectionOption();
+    // 分配 ArkUI_WaterFlowSectionOption 对象的内存
+    ArkUI_WaterFlowSectionOption* waterFlowSectionOption = new ArkUI_WaterFlowSectionOption();
     waterFlowSectionOption->sections.resize(1);
     // 此时 sections 已经是空的 std::vector<Section>，无需额外操作
     return waterFlowSectionOption;
 }
 
 // 释放函数
-void CJMP_ArkUI_WaterFlowSectionOption_Dispose(CJMP_ArkUI_WaterFlowSectionOption* option)
+void OH_ArkUI_WaterFlowSectionOption_Dispose(ArkUI_WaterFlowSectionOption* option)
 {
     if (option != nullptr) {
         delete option;
@@ -45,7 +45,7 @@ void CJMP_ArkUI_WaterFlowSectionOption_Dispose(CJMP_ArkUI_WaterFlowSectionOption
     }
 }
 
-void CJMP_ArkUI_WaterFlowSectionOption_SetSize(CJMP_ArkUI_WaterFlowSectionOption* option, int32_t size)
+void OH_ArkUI_WaterFlowSectionOption_SetSize(ArkUI_WaterFlowSectionOption* option, int32_t size)
 {
     CHECK_NULL_VOID(option);
     if (size < 0) {
@@ -54,8 +54,8 @@ void CJMP_ArkUI_WaterFlowSectionOption_SetSize(CJMP_ArkUI_WaterFlowSectionOption
     option->sections.resize(size);
 }
 
-void CJMP_ArkUI_WaterFlowSectionOption_SetItemCount(
-    CJMP_ArkUI_WaterFlowSectionOption* option, int32_t index, int32_t itemCount)
+void OH_ArkUI_WaterFlowSectionOption_SetItemCount(
+    ArkUI_WaterFlowSectionOption* option, int32_t index, int32_t itemCount)
 {
     CHECK_NULL_VOID(option);
     if (index < 0) {
@@ -70,8 +70,8 @@ void CJMP_ArkUI_WaterFlowSectionOption_SetItemCount(
     }
 }
 
-void CJMP_ArkUI_WaterFlowSectionOption_SetCrossCount(
-    CJMP_ArkUI_WaterFlowSectionOption* option, int32_t index, int32_t crossCount)
+void OH_ArkUI_WaterFlowSectionOption_SetCrossCount(
+    ArkUI_WaterFlowSectionOption* option, int32_t index, int32_t crossCount)
 {
     CHECK_NULL_VOID(option);
     if (index < 0) {
@@ -86,7 +86,7 @@ void CJMP_ArkUI_WaterFlowSectionOption_SetCrossCount(
     }
 }
 
-void CJMP_ArkUI_WaterFlowSectionOption_SetColumnGap(CJMP_ArkUI_WaterFlowSectionOption* option, int32_t index, float columnGap)
+void OH_ArkUI_WaterFlowSectionOption_SetColumnGap(ArkUI_WaterFlowSectionOption* option, int32_t index, float columnGap)
 {
     CHECK_NULL_VOID(option);
     if (index < 0) {
@@ -101,7 +101,7 @@ void CJMP_ArkUI_WaterFlowSectionOption_SetColumnGap(CJMP_ArkUI_WaterFlowSectionO
     }
 }
 
-void CJMP_ArkUI_WaterFlowSectionOption_SetRowGap(CJMP_ArkUI_WaterFlowSectionOption* option, int32_t index, float rowGap)
+void OH_ArkUI_WaterFlowSectionOption_SetRowGap(ArkUI_WaterFlowSectionOption* option, int32_t index, float rowGap)
 {
     CHECK_NULL_VOID(option);
     if (index < 0) {
@@ -116,7 +116,7 @@ void CJMP_ArkUI_WaterFlowSectionOption_SetRowGap(CJMP_ArkUI_WaterFlowSectionOpti
     }
 }
 
-void CJMP_ArkUI_WaterFlowSectionOption_SetMargin(CJMP_ArkUI_WaterFlowSectionOption* option, int32_t index, float marginTop,
+void OH_ArkUI_WaterFlowSectionOption_SetMargin(ArkUI_WaterFlowSectionOption* option, int32_t index, float marginTop,
     float marginRight, float marginBottom, float marginLeft)
 {
     CHECK_NULL_VOID(option);
@@ -138,13 +138,13 @@ void CJMP_ArkUI_WaterFlowSectionOption_SetMargin(CJMP_ArkUI_WaterFlowSectionOpti
     }
 }
 
-int32_t CJMP_ArkUI_WaterFlowSectionOption_GetSize(CJMP_ArkUI_WaterFlowSectionOption* option)
+int32_t OH_ArkUI_WaterFlowSectionOption_GetSize(ArkUI_WaterFlowSectionOption* option)
 {
     CHECK_NULL_RETURN(option, -1);
     return static_cast<int32_t>(option->sections.size());
 }
 
-int32_t CJMP_ArkUI_WaterFlowSectionOption_GetItemCount(CJMP_ArkUI_WaterFlowSectionOption* option, int32_t index)
+int32_t OH_ArkUI_WaterFlowSectionOption_GetItemCount(ArkUI_WaterFlowSectionOption* option, int32_t index)
 {
     CHECK_NULL_RETURN(option, -1);
     auto size = static_cast<int32_t>(option->sections.size());
@@ -154,7 +154,7 @@ int32_t CJMP_ArkUI_WaterFlowSectionOption_GetItemCount(CJMP_ArkUI_WaterFlowSecti
     return option->sections[index].itemsCount;
 }
 
-int32_t CJMP_ArkUI_WaterFlowSectionOption_GetCrossCount(CJMP_ArkUI_WaterFlowSectionOption* option, int32_t index)
+int32_t OH_ArkUI_WaterFlowSectionOption_GetCrossCount(ArkUI_WaterFlowSectionOption* option, int32_t index)
 {
     CHECK_NULL_RETURN(option, -1);
     auto size = static_cast<int32_t>(option->sections.size());
@@ -164,7 +164,7 @@ int32_t CJMP_ArkUI_WaterFlowSectionOption_GetCrossCount(CJMP_ArkUI_WaterFlowSect
     return option->sections[index].crossCount;
 }
 
-float CJMP_ArkUI_WaterFlowSectionOption_GetColumnGap(CJMP_ArkUI_WaterFlowSectionOption* option, int32_t index)
+float OH_ArkUI_WaterFlowSectionOption_GetColumnGap(ArkUI_WaterFlowSectionOption* option, int32_t index)
 {
     CHECK_NULL_RETURN(option, 0.0f);
     auto size = static_cast<int32_t>(option->sections.size());
@@ -174,7 +174,7 @@ float CJMP_ArkUI_WaterFlowSectionOption_GetColumnGap(CJMP_ArkUI_WaterFlowSection
     return option->sections[index].columnsGap;
 }
 
-float CJMP_ArkUI_WaterFlowSectionOption_GetRowGap(CJMP_ArkUI_WaterFlowSectionOption* option, int32_t index)
+float OH_ArkUI_WaterFlowSectionOption_GetRowGap(ArkUI_WaterFlowSectionOption* option, int32_t index)
 {
     CHECK_NULL_RETURN(option, 0.0f);
     auto size = static_cast<int32_t>(option->sections.size());
@@ -184,9 +184,9 @@ float CJMP_ArkUI_WaterFlowSectionOption_GetRowGap(CJMP_ArkUI_WaterFlowSectionOpt
     return option->sections[index].rowsGap;
 }
 
-CJMP_ArkUI_Margin CJMP_ArkUI_WaterFlowSectionOption_GetMargin(CJMP_ArkUI_WaterFlowSectionOption* option, int32_t index)
+ArkUI_Margin OH_ArkUI_WaterFlowSectionOption_GetMargin(ArkUI_WaterFlowSectionOption* option, int32_t index)
 {
-    CJMP_ArkUI_Margin margin = { 0.0, 0.0, 0.0, 0.0 };
+    ArkUI_Margin margin = { 0.0, 0.0, 0.0, 0.0 };
     CHECK_NULL_RETURN(option, margin);
     auto size = static_cast<int32_t>(option->sections.size());
     if (size == 0 || size < index + 1) {
@@ -199,8 +199,8 @@ CJMP_ArkUI_Margin CJMP_ArkUI_WaterFlowSectionOption_GetMargin(CJMP_ArkUI_WaterFl
     return margin;
 }
 
-void CJMP_ArkUI_WaterFlowSectionOption_RegisterGetItemMainSizeCallbackByIndex(
-    CJMP_ArkUI_WaterFlowSectionOption* option, int32_t index, float (*callback)(int32_t itemIndex))
+void OH_ArkUI_WaterFlowSectionOption_RegisterGetItemMainSizeCallbackByIndex(
+    ArkUI_WaterFlowSectionOption* option, int32_t index, float (*callback)(int32_t itemIndex))
 {
     CHECK_NULL_VOID(option);
     auto size = static_cast<int32_t>(option->sections.size());
@@ -210,8 +210,8 @@ void CJMP_ArkUI_WaterFlowSectionOption_RegisterGetItemMainSizeCallbackByIndex(
     option->sections[index].onGetItemMainSizeByIndex = reinterpret_cast<void*>(callback);
 }
 
-void CJMP_ArkUI_WaterFlowSectionOption_RegisterGetItemMainSizeCallbackByIndexWithUserData(
-    CJMP_ArkUI_WaterFlowSectionOption* option, int32_t index, void* userData,
+void OH_ArkUI_WaterFlowSectionOption_RegisterGetItemMainSizeCallbackByIndexWithUserData(
+    ArkUI_WaterFlowSectionOption* option, int32_t index, void* userData,
     float (*callback)(int32_t itemIndex, void* extraParams))
 {
     CHECK_NULL_VOID(option);

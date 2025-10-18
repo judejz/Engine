@@ -23,26 +23,26 @@ using namespace OHOS;
 using namespace Rosen;
 using namespace Drawing;
 
-static const Rect& CastToRect(const CJMP_Drawing_Rect& cRect)
+static const Rect& CastToRect(const OH_Drawing_Rect& cRect)
 {
     return reinterpret_cast<const Rect&>(cRect);
 }
 
-static RoundRect* CastToRoundRect(CJMP_Drawing_RoundRect* cRoundRect)
+static RoundRect* CastToRoundRect(OH_Drawing_RoundRect* cRoundRect)
 {
     return reinterpret_cast<RoundRect*>(cRoundRect);
 }
 
-CJMP_Drawing_RoundRect* CJMP_Drawing_RoundRectCreate(const CJMP_Drawing_Rect* cRect, float xRad, float yRad)
+OH_Drawing_RoundRect* OH_Drawing_RoundRectCreate(const OH_Drawing_Rect* cRect, float xRad, float yRad)
 {
     if (cRect == nullptr) {
-        g_drawingErrorCode = CJMP_DRAWING_ERROR_INVALID_PARAMETER;
+        g_drawingErrorCode = OH_DRAWING_ERROR_INVALID_PARAMETER;
         return nullptr;
     }
-    return (CJMP_Drawing_RoundRect*)new RoundRect(CastToRect(*cRect), xRad, yRad);
+    return (OH_Drawing_RoundRect*)new RoundRect(CastToRect(*cRect), xRad, yRad);
 }
 
-static RoundRect::CornerPos CCornerPosCastToCornerPos(CJMP_Drawing_CornerPos pos)
+static RoundRect::CornerPos CCornerPosCastToCornerPos(OH_Drawing_CornerPos pos)
 {
     RoundRect::CornerPos roundPos = RoundRect::CornerPos::TOP_LEFT_POS;
     switch (pos) {
@@ -64,37 +64,37 @@ static RoundRect::CornerPos CCornerPosCastToCornerPos(CJMP_Drawing_CornerPos pos
     return roundPos;
 }
 
-void CJMP_Drawing_RoundRectSetCorner(
-    CJMP_Drawing_RoundRect* cRoundRect, CJMP_Drawing_CornerPos pos, CJMP_Drawing_Corner_Radii radiusXY)
+void OH_Drawing_RoundRectSetCorner(
+    OH_Drawing_RoundRect* cRoundRect, OH_Drawing_CornerPos pos, OH_Drawing_Corner_Radii radiusXY)
 {
     RoundRect* rounRect = CastToRoundRect(cRoundRect);
     if (rounRect == nullptr) {
-        g_drawingErrorCode = CJMP_DRAWING_ERROR_INVALID_PARAMETER;
+        g_drawingErrorCode = OH_DRAWING_ERROR_INVALID_PARAMETER;
         return;
     }
     if (pos < CORNER_POS_TOP_LEFT || pos > CORNER_POS_BOTTOM_LEFT) {
-        g_drawingErrorCode = CJMP_DRAWING_ERROR_PARAMETER_OUT_OF_RANGE;
+        g_drawingErrorCode = OH_DRAWING_ERROR_PARAMETER_OUT_OF_RANGE;
         return;
     }
     rounRect->SetCornerRadius(CCornerPosCastToCornerPos(pos), radiusXY.x, radiusXY.y);
 }
 
-CJMP_Drawing_Corner_Radii CJMP_Drawing_RoundRectGetCorner(CJMP_Drawing_RoundRect* cRoundRect, CJMP_Drawing_CornerPos pos)
+OH_Drawing_Corner_Radii OH_Drawing_RoundRectGetCorner(OH_Drawing_RoundRect* cRoundRect, OH_Drawing_CornerPos pos)
 {
     RoundRect* rounRect = CastToRoundRect(cRoundRect);
     if (rounRect == nullptr) {
-        g_drawingErrorCode = CJMP_DRAWING_ERROR_INVALID_PARAMETER;
+        g_drawingErrorCode = OH_DRAWING_ERROR_INVALID_PARAMETER;
         return { 0, 0 };
     }
     if (pos < CORNER_POS_TOP_LEFT || pos > CORNER_POS_BOTTOM_LEFT) {
-        g_drawingErrorCode = CJMP_DRAWING_ERROR_PARAMETER_OUT_OF_RANGE;
+        g_drawingErrorCode = OH_DRAWING_ERROR_PARAMETER_OUT_OF_RANGE;
         return { 0, 0 };
     }
     Point radiusXY = rounRect->GetCornerRadius(CCornerPosCastToCornerPos(pos));
     return { radiusXY.GetX(), radiusXY.GetY() };
 }
 
-void CJMP_Drawing_RoundRectDestroy(CJMP_Drawing_RoundRect* cRoundRect)
+void OH_Drawing_RoundRectDestroy(OH_Drawing_RoundRect* cRoundRect)
 {
     if (!cRoundRect) {
         return;
@@ -102,12 +102,12 @@ void CJMP_Drawing_RoundRectDestroy(CJMP_Drawing_RoundRect* cRoundRect)
     delete CastToRoundRect(cRoundRect);
 }
 
-CJMP_Drawing_ErrorCode CJMP_Drawing_RoundRectOffset(CJMP_Drawing_RoundRect* cRoundRect, float dx, float dy)
+OH_Drawing_ErrorCode OH_Drawing_RoundRectOffset(OH_Drawing_RoundRect* cRoundRect, float dx, float dy)
 {
     RoundRect* rounRect = CastToRoundRect(cRoundRect);
     if (rounRect == nullptr) {
-        return CJMP_DRAWING_ERROR_INVALID_PARAMETER;
+        return OH_DRAWING_ERROR_INVALID_PARAMETER;
     }
     rounRect->Offset(dx, dy);
-    return CJMP_DRAWING_SUCCESS;
+    return OH_DRAWING_SUCCESS;
 }

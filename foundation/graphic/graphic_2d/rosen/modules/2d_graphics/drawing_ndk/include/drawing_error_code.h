@@ -13,8 +13,8 @@
  * limitations under the License.
  */
 
-#ifndef CJMP_C_INCLUDE_DRAWING_ERROR_CODE_H
-#define CJMP_C_INCLUDE_DRAWING_ERROR_CODE_H
+#ifndef C_INCLUDE_DRAWING_ERROR_CODE_H
+#define C_INCLUDE_DRAWING_ERROR_CODE_H
 
 /**
  * @addtogroup Drawing
@@ -50,20 +50,20 @@ typedef enum {
     /**
      * @error operation completed successfully.
      */
-    CJMP_DRAWING_SUCCESS = 0,
+    OH_DRAWING_SUCCESS = 0,
     /**
      * @error permission verification failed.
      */
-    CJMP_DRAWING_ERROR_NO_PERMISSION = 201,
+    OH_DRAWING_ERROR_NO_PERMISSION = 201,
     /**
      * @error invalid input parameter, for example, the pointer in the parameter is a nullptr.
      */
-    CJMP_DRAWING_ERROR_INVALID_PARAMETER = 401,
+    OH_DRAWING_ERROR_INVALID_PARAMETER = 401,
     /**
      * @error parameter is not in a valid range.
      */
-    CJMP_DRAWING_ERROR_PARAMETER_OUT_OF_RANGE = 26200001,
-} CJMP_Drawing_ErrorCode;
+    OH_DRAWING_ERROR_PARAMETER_OUT_OF_RANGE = 26200001,
+} OH_Drawing_ErrorCode;
 
 /**
  * @brief Obtains the error code of the drawing module.
@@ -73,7 +73,7 @@ typedef enum {
  * @since 12
  * @version 1.0
  */
-CJMP_Drawing_ErrorCode CJMP_Drawing_ErrorCodeGet();
+OH_Drawing_ErrorCode OH_Drawing_ErrorCodeGet();
 
 #ifdef __cplusplus
 }

@@ -84,7 +84,7 @@ std::shared_ptr<Drawing::Image> GELinearGradientBlurShaderFilter::ProcessImageDD
     Drawing::Rect rect = clipIPadding;
     rect.Offset(-clipIPadding.GetLeft(), -clipIPadding.GetTop());
     canvas.DrawImageRect(
-        *image, rect, clipIPadding, Drawing::SamplingOptions(), Drawing::SrcRectConstraint::CJMP_FAST_SRC_RECT_CONSTRAINT);
+        *image, rect, clipIPadding, Drawing::SamplingOptions(), Drawing::SrcRectConstraint::FAST_SRC_RECT_CONSTRAINT);
     canvas.DetachBrush();
     return image;
 }

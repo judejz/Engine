@@ -22,14 +22,14 @@
 #include "core/components_ng/pattern/patternlock/patternlock_model_ng.h"
 #include "core/pipeline/base/element_register.h"
 namespace OHOS::Ace::NG {
-void SetPatternLockActiveColor(CJMP_ArkUINodeHandle node, uint32_t value)
+void SetPatternLockActiveColor(ArkUINodeHandle node, uint32_t value)
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_VOID(frameNode);
     PatternLockModelNG::SetActiveColor(frameNode, Color(value));
 }
 
-void ResetPatternLockActiveColor(CJMP_ArkUINodeHandle node)
+void ResetPatternLockActiveColor(ArkUINodeHandle node)
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_VOID(frameNode);
@@ -39,7 +39,7 @@ void ResetPatternLockActiveColor(CJMP_ArkUINodeHandle node)
     PatternLockModelNG::SetActiveColor(frameNode, activeColor);
 }
 
-void ResetPatternLockCircleRadius(CJMP_ArkUINodeHandle node)
+void ResetPatternLockCircleRadius(ArkUINodeHandle node)
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_VOID(frameNode);
@@ -49,21 +49,21 @@ void ResetPatternLockCircleRadius(CJMP_ArkUINodeHandle node)
     PatternLockModelNG::SetCircleRadius(frameNode, Dimension(radius.Value(), radius.Unit()));
 }
 
-void SetPatternLockCircleRadius(CJMP_ArkUINodeHandle node, ArkUI_Float32 number, CJMP_ArkUI_Int32 unit)
+void SetPatternLockCircleRadius(ArkUINodeHandle node, ArkUI_Float32 number, ArkUI_Int32 unit)
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_VOID(frameNode);
     PatternLockModelNG::SetCircleRadius(frameNode, Dimension(number, static_cast<DimensionUnit>(unit)));
 }
 
-void SetPatternLockSelectedColor(CJMP_ArkUINodeHandle node, uint32_t value)
+void SetPatternLockSelectedColor(ArkUINodeHandle node, uint32_t value)
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_VOID(frameNode);
     PatternLockModelNG::SetSelectedColor(frameNode, Color(value));
 }
 
-void ResetPatternLockSelectedColor(CJMP_ArkUINodeHandle node)
+void ResetPatternLockSelectedColor(ArkUINodeHandle node)
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_VOID(frameNode);
@@ -73,14 +73,14 @@ void ResetPatternLockSelectedColor(CJMP_ArkUINodeHandle node)
     PatternLockModelNG::SetSelectedColor(frameNode, selectedColor);
 }
 
-void SetPatternLockSideLength(CJMP_ArkUINodeHandle node, ArkUI_Float32 number, CJMP_ArkUI_Int32 unit)
+void SetPatternLockSideLength(ArkUINodeHandle node, ArkUI_Float32 number, ArkUI_Int32 unit)
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_VOID(frameNode);
     PatternLockModelNG::SetSideLength(frameNode, Dimension(number, static_cast<DimensionUnit>(unit)));
 }
 
-void ResetPatternLockSideLength(CJMP_ArkUINodeHandle node)
+void ResetPatternLockSideLength(ArkUINodeHandle node)
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_VOID(frameNode);
@@ -90,28 +90,28 @@ void ResetPatternLockSideLength(CJMP_ArkUINodeHandle node)
     PatternLockModelNG::SetSideLength(frameNode, Dimension(sideLength.Value(), sideLength.Unit()));
 }
 
-void SetPatternLockAutoReset(CJMP_ArkUINodeHandle node, uint32_t value)
+void SetPatternLockAutoReset(ArkUINodeHandle node, uint32_t value)
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_VOID(frameNode);
     PatternLockModelNG::SetAutoReset(frameNode, static_cast<bool>(value));
 }
 
-void ResetPatternLockAutoReset(CJMP_ArkUINodeHandle node)
+void ResetPatternLockAutoReset(ArkUINodeHandle node)
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_VOID(frameNode);
     PatternLockModelNG::SetAutoReset(frameNode, true);
 }
 
-void SetPatternLockPathStrokeWidth(CJMP_ArkUINodeHandle node, ArkUI_Float32 number, CJMP_ArkUI_Int32 unit)
+void SetPatternLockPathStrokeWidth(ArkUINodeHandle node, ArkUI_Float32 number, ArkUI_Int32 unit)
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_VOID(frameNode);
     PatternLockModelNG::SetStrokeWidth(frameNode, Dimension(number, static_cast<DimensionUnit>(unit)));
 }
 
-void ResetPatternLockPathStrokeWidth(CJMP_ArkUINodeHandle node)
+void ResetPatternLockPathStrokeWidth(ArkUINodeHandle node)
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_VOID(frameNode);
@@ -121,14 +121,14 @@ void ResetPatternLockPathStrokeWidth(CJMP_ArkUINodeHandle node)
     PatternLockModelNG::SetStrokeWidth(frameNode, lineWidth);
 }
 
-void SetPatternLockRegularColor(CJMP_ArkUINodeHandle node, uint32_t color)
+void SetPatternLockRegularColor(ArkUINodeHandle node, uint32_t color)
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_VOID(frameNode);
     PatternLockModelNG::SetRegularColor(frameNode, Color(color));
 }
 
-void ResetPatternLockRegularColor(CJMP_ArkUINodeHandle node)
+void ResetPatternLockRegularColor(ArkUINodeHandle node)
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_VOID(frameNode);
@@ -138,14 +138,14 @@ void ResetPatternLockRegularColor(CJMP_ArkUINodeHandle node)
     PatternLockModelNG::SetRegularColor(frameNode, regularColor);
 }
 
-void SetPatternLockPathColor(CJMP_ArkUINodeHandle node, uint32_t color)
+void SetPatternLockPathColor(ArkUINodeHandle node, uint32_t color)
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_VOID(frameNode);
     PatternLockModelNG::SetPathColor(frameNode, Color(color));
 }
 
-void ResetPatternLockPathColor(CJMP_ArkUINodeHandle node)
+void ResetPatternLockPathColor(ArkUINodeHandle node)
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_VOID(frameNode);
@@ -155,28 +155,28 @@ void ResetPatternLockPathColor(CJMP_ArkUINodeHandle node)
     PatternLockModelNG::SetPathColor(frameNode, pathColor);
 }
 
-void SetPatternLockActiveCircleColor(CJMP_ArkUINodeHandle node, uint32_t value)
+void SetPatternLockActiveCircleColor(ArkUINodeHandle node, uint32_t value)
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_VOID(frameNode);
     PatternLockModelNG::SetActiveCircleColor(frameNode, Color(value));
 }
 
-void ResetPatternLockActiveCircleColor(CJMP_ArkUINodeHandle node)
+void ResetPatternLockActiveCircleColor(ArkUINodeHandle node)
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_VOID(frameNode);
     PatternLockModelNG::SetActiveCircleColor(frameNode, Color::TRANSPARENT);
 }
 
-void SetPatternLockActiveCircleRadius(CJMP_ArkUINodeHandle node, ArkUI_Float32 number, CJMP_ArkUI_Int32 unit)
+void SetPatternLockActiveCircleRadius(ArkUINodeHandle node, ArkUI_Float32 number, ArkUI_Int32 unit)
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_VOID(frameNode);
     PatternLockModelNG::SetActiveCircleRadius(frameNode, Dimension(number, static_cast<DimensionUnit>(unit)));
 }
 
-void ResetPatternLockActiveCircleRadius(CJMP_ArkUINodeHandle node)
+void ResetPatternLockActiveCircleRadius(ArkUINodeHandle node)
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_VOID(frameNode);
@@ -186,14 +186,14 @@ void ResetPatternLockActiveCircleRadius(CJMP_ArkUINodeHandle node)
     PatternLockModelNG::SetActiveCircleRadius(frameNode, Dimension(0.0f, DimensionUnit::VP));
 }
 
-void SetPatternLockEnableWaveEffect(CJMP_ArkUINodeHandle node, uint32_t value)
+void SetPatternLockEnableWaveEffect(ArkUINodeHandle node, uint32_t value)
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_VOID(frameNode);
     PatternLockModelNG::SetEnableWaveEffect(frameNode, static_cast<bool>(value));
 }
 
-void ResetPatternLockEnableWaveEffect(CJMP_ArkUINodeHandle node)
+void ResetPatternLockEnableWaveEffect(ArkUINodeHandle node)
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_VOID(frameNode);

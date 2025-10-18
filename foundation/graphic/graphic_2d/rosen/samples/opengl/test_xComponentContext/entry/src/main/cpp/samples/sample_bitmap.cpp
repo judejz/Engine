@@ -59,18 +59,18 @@ void SampleBitMap::Create() // 创建bitmap 和 canvas 并把它们关联
 {
     uint32_t width = static_cast<uint32_t>(bufferHandle_->stride / 4);
     // 创建一个bitmap对象
-    cBitmap_ = CJMP_Drawing_BitmapCreate();
+    cBitmap_ = OH_Drawing_BitmapCreate();
     // 定义bitmap的像素格式
-    CJMP_Drawing_BitmapFormat cFormat { CJMP_COLOR_FORMAT_RGBA_8888, CJMP_ALPHA_FORMAT_OPAQUE };
+    OH_Drawing_BitmapFormat cFormat { COLOR_FORMAT_RGBA_8888, ALPHA_FORMAT_OPAQUE };
     // 构造对应格式的bitmap
-    CJMP_Drawing_BitmapBuild(cBitmap_, width, height_, &cFormat);
+    OH_Drawing_BitmapBuild(cBitmap_, width, height_, &cFormat);
 
     // 创建一个canvas对象
-    cCanvas_ = CJMP_Drawing_CanvasCreate();
+    cCanvas_ = OH_Drawing_CanvasCreate();
     // 将画布与bitmap绑定，画布画的内容会输出到绑定的bitmap内存中
-    CJMP_Drawing_CanvasBind(cCanvas_, cBitmap_);
+    OH_Drawing_CanvasBind(cCanvas_, cBitmap_);
     // 使用白色清除画布内容
-    CJMP_Drawing_CanvasClear(cCanvas_, CJMP_Drawing_ColorSetArgb(0xFF, 0xCD, 0xCD, 0x0));
+    OH_Drawing_CanvasClear(cCanvas_, OH_Drawing_ColorSetArgb(0xFF, 0xCD, 0xCD, 0x0));
 }
 
 void SampleBitMap::ConstructPath()
@@ -104,23 +104,23 @@ void SampleBitMap::ConstructPath()
     float x12 = width_ / blockSize * x2Offset;
     float y12 = height_ / blockSize * x2Offset;
 
-    cPath_ = CJMP_Drawing_PathCreate();
+    cPath_ = OH_Drawing_PathCreate();
     // 指定path的起始位置
-    CJMP_Drawing_PathMoveTo(cPath_, x1, y1);
+    OH_Drawing_PathMoveTo(cPath_, x1, y1);
     // 用直线连接到目标点
-    CJMP_Drawing_PathLineTo(cPath_, x2, y2);
-    CJMP_Drawing_PathLineTo(cPath_, x3, y3);
-    CJMP_Drawing_PathLineTo(cPath_, x4, y4);
-    CJMP_Drawing_PathLineTo(cPath_, x5, y5);
-    CJMP_Drawing_PathLineTo(cPath_, x6, y6);
-    CJMP_Drawing_PathLineTo(cPath_, x7, y7);
-    CJMP_Drawing_PathLineTo(cPath_, x8, y8);
-    CJMP_Drawing_PathLineTo(cPath_, x9, y9);
-    CJMP_Drawing_PathLineTo(cPath_, x10, y10);
-    CJMP_Drawing_PathLineTo(cPath_, x11, y11);
-    CJMP_Drawing_PathLineTo(cPath_, x12, y12);
+    OH_Drawing_PathLineTo(cPath_, x2, y2);
+    OH_Drawing_PathLineTo(cPath_, x3, y3);
+    OH_Drawing_PathLineTo(cPath_, x4, y4);
+    OH_Drawing_PathLineTo(cPath_, x5, y5);
+    OH_Drawing_PathLineTo(cPath_, x6, y6);
+    OH_Drawing_PathLineTo(cPath_, x7, y7);
+    OH_Drawing_PathLineTo(cPath_, x8, y8);
+    OH_Drawing_PathLineTo(cPath_, x9, y9);
+    OH_Drawing_PathLineTo(cPath_, x10, y10);
+    OH_Drawing_PathLineTo(cPath_, x11, y11);
+    OH_Drawing_PathLineTo(cPath_, x12, y12);
     // 闭合形状，path绘制完毕
-    CJMP_Drawing_PathClose(cPath_);
+    OH_Drawing_PathClose(cPath_);
 }
 
 // 设置画笔的宽度和颜色
@@ -128,26 +128,26 @@ void SampleBitMap::SetPenAndBrush()
 {
     constexpr float penWidth = 40.0f; // pen width 40.0
 
-    cPen_ = CJMP_Drawing_PenCreate(); // 创建一个画笔Pen对象，Pen对象用于形状的边框线绘制
-    CJMP_Drawing_PenSetAntiAlias(cPen_, true);
-    CJMP_Drawing_PenSetColor(cPen_, CJMP_Drawing_ColorSetArgb(0xFF, 0x0, 0x0, 0xCD));
-    CJMP_Drawing_PenSetWidth(cPen_, penWidth);
-    CJMP_Drawing_PenSetJoin(cPen_, LINE_ROUND_JOIN);
+    cPen_ = OH_Drawing_PenCreate(); // 创建一个画笔Pen对象，Pen对象用于形状的边框线绘制
+    OH_Drawing_PenSetAntiAlias(cPen_, true);
+    OH_Drawing_PenSetColor(cPen_, OH_Drawing_ColorSetArgb(0xFF, 0x0, 0x0, 0xCD));
+    OH_Drawing_PenSetWidth(cPen_, penWidth);
+    OH_Drawing_PenSetJoin(cPen_, LINE_ROUND_JOIN);
 
     // 将Pen画笔设置到canvas中
-    CJMP_Drawing_CanvasAttachPen(cCanvas_, cPen_);
+    OH_Drawing_CanvasAttachPen(cCanvas_, cPen_);
 }
 
 void SampleBitMap::DrawPath()
 {
     // 在画布上画path的形状，边框样式为pen设置，颜色填充为Brush设置
-    CJMP_Drawing_CanvasDrawPath(cCanvas_, cPath_);
+    OH_Drawing_CanvasDrawPath(cCanvas_, cPath_);
 }
 
 void SampleBitMap::DisPlay()
 {
     // 画完后获取像素地址，地址指向的内存包含画布画的像素数据
-    void* bitmapAddr = CJMP_Drawing_BitmapGetPixels(cBitmap_);
+    void* bitmapAddr = OH_Drawing_BitmapGetPixels(cBitmap_);
     uint32_t* value = static_cast<uint32_t*>(bitmapAddr);
 
     uint32_t* pixel = static_cast<uint32_t*>(mappedAddr_); // 使用mmap获取到的地址来访问内存
@@ -177,15 +177,15 @@ void SampleBitMap::DisPlay()
 void SampleBitMap::Destroy()
 {
     // 销毁创建的对象
-    CJMP_Drawing_PenDestroy(cPen_);
+    OH_Drawing_PenDestroy(cPen_);
     cPen_ = nullptr;
-    CJMP_Drawing_PathDestroy(cPath_);
+    OH_Drawing_PathDestroy(cPath_);
     cPath_ = nullptr;
     // 销毁canvas对象
-    CJMP_Drawing_CanvasDestroy(cCanvas_);
+    OH_Drawing_CanvasDestroy(cCanvas_);
     cCanvas_ = nullptr;
     // 销毁bitmap对象
-    CJMP_Drawing_BitmapDestroy(cBitmap_);
+    OH_Drawing_BitmapDestroy(cBitmap_);
 }
 
 napi_value SampleBitMap::NapiDrawPattern(napi_env env, napi_callback_info info)
@@ -210,9 +210,9 @@ napi_value SampleBitMap::NapiDrawPattern(napi_env env, napi_callback_info info)
         return nullptr;
     }
 
-    char idStr[CJMP_XCOMPONENT_ID_LEN_MAX + 1] = { '\0' };
-    uint64_t idSize = CJMP_XCOMPONENT_ID_LEN_MAX + 1;
-    if (OH_NativeXComponent_GetXComponentId(nativeXComponent, idStr, &idSize) != CJMP_NATIVEXCOMPONENT_RESULT_SUCCESS) {
+    char idStr[OH_XCOMPONENT_ID_LEN_MAX + 1] = { '\0' };
+    uint64_t idSize = OH_XCOMPONENT_ID_LEN_MAX + 1;
+    if (OH_NativeXComponent_GetXComponentId(nativeXComponent, idStr, &idSize) != OH_NATIVEXCOMPONENT_RESULT_SUCCESS) {
         return nullptr;
     }
     DRAWING_LOGI("ID = %{public}s", idStr);
@@ -247,15 +247,15 @@ void SampleBitMap::Export(napi_env env, napi_value exports) // 定义并导出�
 SampleBitMap::~SampleBitMap()
 {
     // 销毁创建的对象
-    CJMP_Drawing_PenDestroy(cPen_);
+    OH_Drawing_PenDestroy(cPen_);
     cPen_ = nullptr;
-    CJMP_Drawing_PathDestroy(cPath_);
+    OH_Drawing_PathDestroy(cPath_);
     cPath_ = nullptr;
     // 销毁canvas对象
-    CJMP_Drawing_CanvasDestroy(cCanvas_);
+    OH_Drawing_CanvasDestroy(cCanvas_);
     cCanvas_ = nullptr;
     // 销毁bitmap对象
-    CJMP_Drawing_BitmapDestroy(cBitmap_);
+    OH_Drawing_BitmapDestroy(cBitmap_);
     cBitmap_ = nullptr;
 
     buffer_ = nullptr;
@@ -294,9 +294,9 @@ static void OnSurfaceCreatedCB(OH_NativeXComponent* component,
     if ((component == nullptr) || (window == nullptr)) {
         return;
     }
-    char idStr[CJMP_XCOMPONENT_ID_LEN_MAX + 1] = { '\0' };
-    uint64_t idSize = CJMP_XCOMPONENT_ID_LEN_MAX + 1;
-    if (OH_NativeXComponent_GetXComponentId(component, idStr, &idSize) != CJMP_NATIVEXCOMPONENT_RESULT_SUCCESS) {
+    char idStr[OH_XCOMPONENT_ID_LEN_MAX + 1] = { '\0' };
+    uint64_t idSize = OH_XCOMPONENT_ID_LEN_MAX + 1;
+    if (OH_NativeXComponent_GetXComponentId(component, idStr, &idSize) != OH_NATIVEXCOMPONENT_RESULT_SUCCESS) {
         return;
     }
     std::string id(idStr);
@@ -310,7 +310,7 @@ static void OnSurfaceCreatedCB(OH_NativeXComponent* component,
     uint64_t width;
     uint64_t height;
     int32_t xSize = OH_NativeXComponent_GetXComponentSize(component, window, &width, &height);
-    if (xSize == CJMP_NATIVEXCOMPONENT_RESULT_SUCCESS) {
+    if (xSize == OH_NATIVEXCOMPONENT_RESULT_SUCCESS) {
         render->SetHeight(height);
         render->SetWidth(width);
         DRAWING_LOGI("xComponent width = %{public}llu, height = %{public}llu", width, height);
@@ -323,9 +323,9 @@ static void OnSurfaceDestroyedCB(OH_NativeXComponent* component, void* window) /
     if ((component == nullptr) || (window == nullptr)) {
         return;
     }
-    char idStr[CJMP_XCOMPONENT_ID_LEN_MAX + 1] = { '\0' };
-    uint64_t idSize = CJMP_XCOMPONENT_ID_LEN_MAX + 1;
-    if (OH_NativeXComponent_GetXComponentId(component, idStr, &idSize) != CJMP_NATIVEXCOMPONENT_RESULT_SUCCESS) {
+    char idStr[OH_XCOMPONENT_ID_LEN_MAX + 1] = { '\0' };
+    uint64_t idSize = OH_XCOMPONENT_ID_LEN_MAX + 1;
+    if (OH_NativeXComponent_GetXComponentId(component, idStr, &idSize) != OH_NATIVEXCOMPONENT_RESULT_SUCCESS) {
         return;
     }
     std::string id(idStr);
@@ -340,5 +340,5 @@ void SampleBitMap::RegisterCallback(OH_NativeXComponent* nativeXComponent) //注
     // Callback must be initialized
     renderCallback_.DispatchTouchEvent = nullptr;
     renderCallback_.OnSurfaceChanged = nullptr;
-    CJMP_NativeXComponent_RegisterCallback(nativeXComponent, &renderCallback_);
+    OH_NativeXComponent_RegisterCallback(nativeXComponent, &renderCallback_);
 }

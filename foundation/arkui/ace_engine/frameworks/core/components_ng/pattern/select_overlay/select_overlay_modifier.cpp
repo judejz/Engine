@@ -268,7 +268,7 @@ void SelectOverlayModifier::DrawbBackArrow(DrawingContext& drawingContext)
     auto maskOffset = menuOptionOffset_->Get() + OffsetF(-sideWidth / 2.0, MASK_OFFSET_Y.ConvertToPx());
     RSRect clipInnerRect = RSRect(maskOffset.GetX(), maskOffset.GetY(), sideWidth + maskOffset.GetX(),
         maskOffset.GetY() + MASK_HEIGHT.ConvertToPx());
-    canvas.ClipRect(clipInnerRect, RSClipOp::CJMP_INTERSECT);
+    canvas.ClipRect(clipInnerRect, RSClipOp::INTERSECT);
     RSPen pen;
     pen.SetAntiAlias(true);
     pen.SetColor(iconColor.GetValue());

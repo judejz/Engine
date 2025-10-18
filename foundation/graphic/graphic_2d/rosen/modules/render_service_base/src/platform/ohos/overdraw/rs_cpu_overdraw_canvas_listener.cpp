@@ -39,7 +39,7 @@ void RSCPUOverdrawCanvasListener::Draw()
         }
 
         auto toDraw = regions_[i];
-        toDraw.Op(drawed, Drawing::RegionOp::CJMP_DIFFERENCE);
+        toDraw.Op(drawed, Drawing::RegionOp::DIFFERENCE);
         canvas_.AttachBrush(brush);
         canvas_.DrawRegion(toDraw);
         canvas_.DetachBrush();
@@ -199,7 +199,7 @@ void RSCPUOverdrawCanvasListener::AppendRegion(Drawing::Path& path)
     for (size_t i = regions_.size(); i > 0; i--) {
         if (regions_[i].IsIntersects(target)) {
             auto regi = regions_[i];
-            regi.Op(target, Drawing::RegionOp::CJMP_INTERSECT);
+            regi.Op(target, Drawing::RegionOp::INTERSECT);
             regions_[i + 1].Op(regi, Drawing::RegionOp::UNION);
         }
     }

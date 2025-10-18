@@ -484,7 +484,7 @@ void CustomPaintPaintMethod::DrawSvgImage(
 
     CHECK_NULL_VOID(rsCanvas_);
     rsCanvas_->Save();
-    rsCanvas_->ClipRect(dstRect, RSClipOp::CJMP_INTERSECT);
+    rsCanvas_->ClipRect(dstRect, RSClipOp::INTERSECT);
     rsCanvas_->Translate(startPoint.GetX(), startPoint.GetY());
     rsCanvas_->Scale(scaleX, scaleY);
     svgDom->DrawImage(*rsCanvas_, imageFit, Size(srcRect.GetWidth(), srcRect.GetHeight()));
@@ -529,7 +529,7 @@ void CustomPaintPaintMethod::DrawImageInternal(
             RSRect srcRect = RSRect(canvasImage.sx, canvasImage.sy, canvasImage.sWidth + canvasImage.sx,
                 canvasImage.sHeight + canvasImage.sy);
             rsCanvas_->DrawImageRect(
-                *image, srcRect, dstRect, sampleOptions_, RSSrcRectConstraint::CJMP_FAST_SRC_RECT_CONSTRAINT);
+                *image, srcRect, dstRect, sampleOptions_, RSSrcRectConstraint::FAST_SRC_RECT_CONSTRAINT);
             break;
         }
         default:
@@ -881,7 +881,7 @@ void CustomPaintPaintMethod::Path2DStroke()
 
 void CustomPaintPaintMethod::Clip()
 {
-    rsCanvas_->ClipPath(rsPath_, RSClipOp::CJMP_INTERSECT);
+    rsCanvas_->ClipPath(rsPath_, RSClipOp::INTERSECT);
 }
 
 void CustomPaintPaintMethod::Clip(const RefPtr<CanvasPath2D>& path)
@@ -894,7 +894,7 @@ void CustomPaintPaintMethod::Clip(const RefPtr<CanvasPath2D>& path)
 
 void CustomPaintPaintMethod::Path2DClip()
 {
-    rsCanvas_->ClipPath(rsPath2d_, RSClipOp::CJMP_INTERSECT);
+    rsCanvas_->ClipPath(rsPath2d_, RSClipOp::INTERSECT);
 }
 
 void CustomPaintPaintMethod::BeginPath()

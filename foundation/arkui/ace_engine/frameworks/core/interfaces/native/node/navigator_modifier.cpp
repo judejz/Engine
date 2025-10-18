@@ -20,7 +20,7 @@
 #include "core/pipeline/base/element_register.h"
 
 namespace OHOS::Ace::NG {
-void SetTarget(CJMP_ArkUINodeHandle node, ArkUI_CharPtr value)
+void SetTarget(ArkUINodeHandle node, ArkUI_CharPtr value)
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_VOID(frameNode);
@@ -28,14 +28,14 @@ void SetTarget(CJMP_ArkUINodeHandle node, ArkUI_CharPtr value)
     NavigatorModelNG::SetUri(frameNode, uri);
 }
 
-void ResetTarget(CJMP_ArkUINodeHandle node)
+void ResetTarget(ArkUINodeHandle node)
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_VOID(frameNode);
     NavigatorModelNG::SetUri(frameNode, "");
 }
 
-void SetType(CJMP_ArkUINodeHandle node, int32_t value)
+void SetType(ArkUINodeHandle node, int32_t value)
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_VOID(frameNode);
@@ -43,28 +43,28 @@ void SetType(CJMP_ArkUINodeHandle node, int32_t value)
     NavigatorModelNG::SetType(frameNode, barMode);
 }
 
-void ResetType(CJMP_ArkUINodeHandle node)
+void ResetType(ArkUINodeHandle node)
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_VOID(frameNode);
     NavigatorModelNG::SetType(frameNode, OHOS::Ace::NavigatorType::PUSH);
 }
 
-void SetActive(CJMP_ArkUINodeHandle node, ArkUI_Bool active)
+void SetActive(ArkUINodeHandle node, ArkUI_Bool active)
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_VOID(frameNode);
     NavigatorModelNG::SetActive(frameNode, active);
 }
 
-void ResetActive(CJMP_ArkUINodeHandle node)
+void ResetActive(ArkUINodeHandle node)
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_VOID(frameNode);
     NavigatorModelNG::SetActive(frameNode, false);
 }
 
-void SetParams(CJMP_ArkUINodeHandle node, ArkUI_CharPtr value)
+void SetParams(ArkUINodeHandle node, ArkUI_CharPtr value)
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_VOID(frameNode);
@@ -72,7 +72,7 @@ void SetParams(CJMP_ArkUINodeHandle node, ArkUI_CharPtr value)
     NavigatorModelNG::SetParams(frameNode, args);
 }
 
-void ResetParams(CJMP_ArkUINodeHandle node)
+void ResetParams(ArkUINodeHandle node)
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_VOID(frameNode);

@@ -13,8 +13,8 @@
  * limitations under the License.
  */
 
-#ifndef CJMP_C_INCLUDE_DRAWING_FONT_MGR_H
-#define CJMP_C_INCLUDE_DRAWING_FONT_MGR_H
+#ifndef C_INCLUDE_DRAWING_FONT_MGR_H
+#define C_INCLUDE_DRAWING_FONT_MGR_H
 
 /**
  * @addtogroup Drawing
@@ -47,47 +47,47 @@ extern "C" {
 #endif
 
 /**
- * @brief Creates an <b>CJMP_Drawing_FontMgr</b> object.
+ * @brief Creates an <b>OH_Drawing_FontMgr</b> object.
  *
  * @syscap SystemCapability.Graphic.Graphic2D.NativeDrawing
- * @return Returns the pointer to the <b>CJMP_Drawing_FontMgr</b> object created.
+ * @return Returns the pointer to the <b>OH_Drawing_FontMgr</b> object created.
  * @since 12
  * @version 1.0
  */
-CJMP_Drawing_FontMgr* CJMP_Drawing_FontMgrCreate(void);
+OH_Drawing_FontMgr* OH_Drawing_FontMgrCreate(void);
 
 /**
- * @brief Releases the memory occupied by an <b>CJMP_Drawing_FontMgr</b> object.
+ * @brief Releases the memory occupied by an <b>OH_Drawing_FontMgr</b> object.
  *
  * @syscap SystemCapability.Graphic.Graphic2D.NativeDrawing
- * @param CJMP_Drawing_FontMgr Indicates the pointer to an <b>CJMP_Drawing_FontMgr</b> object.
+ * @param OH_Drawing_FontMgr Indicates the pointer to an <b>OH_Drawing_FontMgr</b> object.
  * @since 12
  * @version 1.0
  */
-void CJMP_Drawing_FontMgrDestroy(CJMP_Drawing_FontMgr*);
+void OH_Drawing_FontMgrDestroy(OH_Drawing_FontMgr*);
 
 /**
  * @brief Gets the count of font families.
  *
  * @syscap SystemCapability.Graphic.Graphic2D.NativeDrawing
- * @param CJMP_Drawing_FontMgr Indicates the pointer to an <b>CJMP_Drawing_FontMgr</b> object.
+ * @param OH_Drawing_FontMgr Indicates the pointer to an <b>OH_Drawing_FontMgr</b> object.
  * @return Returns the count of font families.
  * @since 12
  * @version 1.0
  */
-int CJMP_Drawing_FontMgrGetFamilyCount(CJMP_Drawing_FontMgr*);
+int OH_Drawing_FontMgrGetFamilyCount(OH_Drawing_FontMgr*);
 
 /**
  * @brief Gets the font family name by the index.
  *
  * @syscap SystemCapability.Graphic.Graphic2D.NativeDrawing
- * @param CJMP_Drawing_FontMgr Indicates the pointer to an <b>CJMP_Drawing_FontMgr</b> object.
+ * @param OH_Drawing_FontMgr Indicates the pointer to an <b>OH_Drawing_FontMgr</b> object.
  * @param index Indicates the index to get the font family name.
  * @return Returns the font family name corresponding to the index value.
  * @since 12
  * @version 1.0
  */
-char* CJMP_Drawing_FontMgrGetFamilyName(CJMP_Drawing_FontMgr*, int index);
+char* OH_Drawing_FontMgrGetFamilyName(OH_Drawing_FontMgr*, int index);
 
 /**
  * @brief Releases the memory occupied by font family name.
@@ -97,97 +97,97 @@ char* CJMP_Drawing_FontMgrGetFamilyName(CJMP_Drawing_FontMgr*, int index);
  * @since 12
  * @version 1.0
  */
-void CJMP_Drawing_FontMgrDestroyFamilyName(char* familyName);
+void OH_Drawing_FontMgrDestroyFamilyName(char* familyName);
 
 /**
- * @brief Creates an <b>CJMP_Drawing_FontStyleSet</b> object by <b>CJMP_Drawing_FontMgr</b> object.
+ * @brief Creates an <b>OH_Drawing_FontStyleSet</b> object by <b>OH_Drawing_FontMgr</b> object.
  *
  * @syscap SystemCapability.Graphic.Graphic2D.NativeDrawing
- * @param CJMP_Drawing_FontMgr Indicates the pointer to an <b>CJMP_Drawing_FontMgr</b> object.
+ * @param OH_Drawing_FontMgr Indicates the pointer to an <b>OH_Drawing_FontMgr</b> object.
  * @param index Indicates the index used to get the font style set object from the font manager object.
- * @return Returns the pointer to the <b>CJMP_Drawing_FontStyleSet</b> object created.
+ * @return Returns the pointer to the <b>OH_Drawing_FontStyleSet</b> object created.
  * @since 12
  * @version 1.0
  */
-CJMP_Drawing_FontStyleSet* CJMP_Drawing_FontMgrCreateFontStyleSet(CJMP_Drawing_FontMgr*, int index);
+OH_Drawing_FontStyleSet* OH_Drawing_FontMgrCreateFontStyleSet(OH_Drawing_FontMgr*, int index);
 
 /**
- * @brief Releases the memory occupied by an <b>CJMP_Drawing_FontStyleSet</b> object.
+ * @brief Releases the memory occupied by an <b>OH_Drawing_FontStyleSet</b> object.
  *
  * @syscap SystemCapability.Graphic.Graphic2D.NativeDrawing
- * @param CJMP_Drawing_FontStyleSet Indicates the pointer to an <b>CJMP_Drawing_FontStyleSet</b> object.
+ * @param OH_Drawing_FontStyleSet Indicates the pointer to an <b>OH_Drawing_FontStyleSet</b> object.
  * @since 12
  * @version 1.0
  */
-void CJMP_Drawing_FontMgrDestroyFontStyleSet(CJMP_Drawing_FontStyleSet*);
+void OH_Drawing_FontMgrDestroyFontStyleSet(OH_Drawing_FontStyleSet*);
 
 /**
- * @brief Get the pointer to an <b>CJMP_Drawing_FontStyleSet</b> object for the given font style set family name.
+ * @brief Get the pointer to an <b>OH_Drawing_FontStyleSet</b> object for the given font style set family name.
  *
  * @syscap SystemCapability.Graphic.Graphic2D.NativeDrawing
- * @param CJMP_Drawing_FontMgr Indicates the pointer to an <b>CJMP_Drawing_FontMgr</b> object.
+ * @param OH_Drawing_FontMgr Indicates the pointer to an <b>OH_Drawing_FontMgr</b> object.
  * @param familyName Indicates the family name of a font style set to be matched.
- * @return Returns the pointer to the <b>CJMP_Drawing_FontStyleSet</b> object matched.
+ * @return Returns the pointer to the <b>OH_Drawing_FontStyleSet</b> object matched.
  * @since 12
  * @version 1.0
  */
-CJMP_Drawing_FontStyleSet* CJMP_Drawing_FontMgrMatchFamily(CJMP_Drawing_FontMgr*, const char* familyName);
+OH_Drawing_FontStyleSet* OH_Drawing_FontMgrMatchFamily(OH_Drawing_FontMgr*, const char* familyName);
 
 /**
- * @brief Get the pointer to an <b>CJMP_Drawing_Typeface</b> object based on the given font style and family name.
+ * @brief Get the pointer to an <b>OH_Drawing_Typeface</b> object based on the given font style and family name.
  *
  * @syscap SystemCapability.Graphic.Graphic2D.NativeDrawing
- * @param CJMP_Drawing_FontMgr Indicates the pointer to an <b>CJMP_Drawing_FontMgr</b> object.
+ * @param OH_Drawing_FontMgr Indicates the pointer to an <b>OH_Drawing_FontMgr</b> object.
  * @param familyName Indicates the family name of a font style set to be matched.
- * @param CJMP_Drawing_FontStyleStruct Indicates an <b>CJMP_Drawing_FontStyleStruct</b> object.
- * @return Returns the pointer to the <b>CJMP_Drawing_Typeface</b> object matched.
+ * @param OH_Drawing_FontStyleStruct Indicates an <b>OH_Drawing_FontStyleStruct</b> object.
+ * @return Returns the pointer to the <b>OH_Drawing_Typeface</b> object matched.
  * @since 12
  * @version 1.0
  */
-CJMP_Drawing_Typeface* CJMP_Drawing_FontMgrMatchFamilyStyle(
-    CJMP_Drawing_FontMgr*, const char* familyName, CJMP_Drawing_FontStyleStruct fontStyle);
+OH_Drawing_Typeface* OH_Drawing_FontMgrMatchFamilyStyle(
+    OH_Drawing_FontMgr*, const char* familyName, OH_Drawing_FontStyleStruct fontStyle);
 
 /**
- * @brief Get the pointer to an <b>CJMP_Drawing_Typeface</b> object for the given character.
+ * @brief Get the pointer to an <b>OH_Drawing_Typeface</b> object for the given character.
  *
  * @syscap SystemCapability.Graphic.Graphic2D.NativeDrawing
- * @param CJMP_Drawing_FontMgr Indicates the pointer to an <b>CJMP_Drawing_FontMgr</b> object.
+ * @param OH_Drawing_FontMgr Indicates the pointer to an <b>OH_Drawing_FontMgr</b> object.
  * @param familyName Indicates the family name of a font style set to be matched.
- * @param CJMP_Drawing_FontStyleStruct Indicates an <b>CJMP_Drawing_FontStyleStruct</b> object.
+ * @param OH_Drawing_FontStyleStruct Indicates an <b>OH_Drawing_FontStyleStruct</b> object.
  * @param bcp47 Indicates an array of languages which indicate the language of character.
  * @param bcp47Count Indicates the array size of bcp47.
  * @param character Indicates a UTF8 value to be matched.
- * @return Returns the pointer to the <b>CJMP_Drawing_Typeface</b> object matched.
+ * @return Returns the pointer to the <b>OH_Drawing_Typeface</b> object matched.
  * @since 12
  * @version 1.0
  */
-CJMP_Drawing_Typeface* CJMP_Drawing_FontMgrMatchFamilyStyleCharacter(CJMP_Drawing_FontMgr*, const char* familyName,
-    CJMP_Drawing_FontStyleStruct fontStyle, const char* bcp47[], int bcp47Count, int32_t character);
+OH_Drawing_Typeface* OH_Drawing_FontMgrMatchFamilyStyleCharacter(OH_Drawing_FontMgr*, const char* familyName,
+    OH_Drawing_FontStyleStruct fontStyle, const char* bcp47[], int bcp47Count, int32_t character);
 
 /**
  * @brief Create a typeface for the given index.
  *
  * @syscap SystemCapability.Graphic.Graphic2D.NativeDrawing
- * @param CJMP_Drawing_FontStyleSet Indicates the pointer to an <b>CJMP_Drawing_FontStyleSet</b> object.
+ * @param OH_Drawing_FontStyleSet Indicates the pointer to an <b>OH_Drawing_FontStyleSet</b> object.
  * @param index Indicates the index of the typeface in this fontStyleSet.
- * @return If successful, return a pointer to <b>CJMP_Drawing_Typeface</b> object; if failed, return nullptr.
+ * @return If successful, return a pointer to <b>OH_Drawing_Typeface</b> object; if failed, return nullptr.
  * @since 12
  * @version 1.0
  */
-CJMP_Drawing_Typeface* CJMP_Drawing_FontStyleSetCreateTypeface(CJMP_Drawing_FontStyleSet*, int index);
+OH_Drawing_Typeface* OH_Drawing_FontStyleSetCreateTypeface(OH_Drawing_FontStyleSet*, int index);
 
 /**
  * @brief Get font style for the specified typeface.
  *
  * @syscap SystemCapability.Graphic.Graphic2D.NativeDrawing
- * @param CJMP_Drawing_FontStyleSet Indicates the pointer to an <b>CJMP_Drawing_FontStyleSet</b> object.
+ * @param OH_Drawing_FontStyleSet Indicates the pointer to an <b>OH_Drawing_FontStyleSet</b> object.
  * @param index Indicates the index of the typeface in this fontStyleSet.
  * @param styleName Indicates the style name returned.
- * @return Return the <b>CJMP_Drawing_FontStyleStruct<b> structure.
+ * @return Return the <b>OH_Drawing_FontStyleStruct<b> structure.
  * @since 12
  * @version 1.0
  */
-CJMP_Drawing_FontStyleStruct CJMP_Drawing_FontStyleSetGetStyle(CJMP_Drawing_FontStyleSet*, int32_t index, char** styleName);
+OH_Drawing_FontStyleStruct OH_Drawing_FontStyleSetGetStyle(OH_Drawing_FontStyleSet*, int32_t index, char** styleName);
 
 /**
  * @brief Releases the memory styleName string.
@@ -197,31 +197,31 @@ CJMP_Drawing_FontStyleStruct CJMP_Drawing_FontStyleSetGetStyle(CJMP_Drawing_Font
  * @since 12
  * @version 1.0
  */
-void CJMP_Drawing_FontStyleSetFreeStyleName(char** styleName);
+void OH_Drawing_FontStyleSetFreeStyleName(char** styleName);
 
 /**
  * @brief Get the closest matching typeface.
  *
  * @syscap SystemCapability.Graphic.Graphic2D.NativeDrawing
- * @param CJMP_Drawing_FontStyleSet Indicates the pointer to an <b>CJMP_Drawing_FontStyleSet</b> object.
- * @param fontStyleStruct Indicates the <b>CJMP_Drawing_FontStyleStruct</b> structure.
- * @return A pointer to matched <b>CJMP_Drawing_Typeface</b>.
+ * @param OH_Drawing_FontStyleSet Indicates the pointer to an <b>OH_Drawing_FontStyleSet</b> object.
+ * @param fontStyleStruct Indicates the <b>OH_Drawing_FontStyleStruct</b> structure.
+ * @return A pointer to matched <b>OH_Drawing_Typeface</b>.
  * @since 12
  * @version 1.0
  */
-CJMP_Drawing_Typeface* CJMP_Drawing_FontStyleSetMatchStyle(
-    CJMP_Drawing_FontStyleSet*, CJMP_Drawing_FontStyleStruct fontStyleStruct);
+OH_Drawing_Typeface* OH_Drawing_FontStyleSetMatchStyle(
+    OH_Drawing_FontStyleSet*, OH_Drawing_FontStyleStruct fontStyleStruct);
 
 /**
  * @brief Get the count of typeface.
  *
  * @syscap SystemCapability.Graphic.Graphic2D.NativeDrawing
- * @param CJMP_Drawing_FontStyleSet Indicates the pointer to an <b>CJMP_Drawing_FontStyleSet</b> object.
+ * @param OH_Drawing_FontStyleSet Indicates the pointer to an <b>OH_Drawing_FontStyleSet</b> object.
  * @return The count of typeface in this font style set.
  * @since 12
  * @version 1.0
  */
-int CJMP_Drawing_FontStyleSetCount(CJMP_Drawing_FontStyleSet*);
+int OH_Drawing_FontStyleSetCount(OH_Drawing_FontStyleSet*);
 #ifdef __cplusplus
 }
 #endif

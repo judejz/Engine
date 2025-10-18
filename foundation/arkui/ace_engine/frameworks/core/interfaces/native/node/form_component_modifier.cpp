@@ -25,7 +25,7 @@ namespace OHOS::Ace::NG {
 const int32_t DEFAULT_VISIBILITY = 0;
 const int32_t DEFAULT_FORM_DIM = 1;
 const bool DEFAULT_ALLOW_UPDATE = true;
-void SetFormVisibility(CJMP_ArkUINodeHandle node, CJMP_ArkUI_Int32 visible)
+void SetFormVisibility(ArkUINodeHandle node, ArkUI_Int32 visible)
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_VOID(frameNode);
@@ -33,21 +33,21 @@ void SetFormVisibility(CJMP_ArkUINodeHandle node, CJMP_ArkUI_Int32 visible)
     FormModelNG::SetVisibility(frameNode, visibility);
 }
 
-void AllowUpdate(CJMP_ArkUINodeHandle node, ArkUI_Bool value)
+void AllowUpdate(ArkUINodeHandle node, ArkUI_Bool value)
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_VOID(frameNode);
     FormModelNG::AllowUpdate(frameNode, value);
 }
 
-void SetDimension(CJMP_ArkUINodeHandle node, CJMP_ArkUI_Int32 dimension)
+void SetDimension(ArkUINodeHandle node, ArkUI_Int32 dimension)
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_VOID(frameNode);
     FormModelNG::SetDimension(frameNode, dimension);
 }
 
-void SetModuleName(CJMP_ArkUINodeHandle node, const char* value)
+void SetModuleName(ArkUINodeHandle node, const char* value)
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_VOID(frameNode);
@@ -55,8 +55,8 @@ void SetModuleName(CJMP_ArkUINodeHandle node, const char* value)
     FormModelNG::SetModuleName(frameNode, moduleName);
 }
 
-void SetFormSize(CJMP_ArkUINodeHandle node, ArkUI_Float32 widthValue, CJMP_ArkUI_Int32 widthUnit, ArkUI_Float32 heightValue,
-    CJMP_ArkUI_Int32 heightUnit)
+void SetFormSize(ArkUINodeHandle node, ArkUI_Float32 widthValue, ArkUI_Int32 widthUnit, ArkUI_Float32 heightValue,
+    ArkUI_Int32 heightUnit)
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_VOID(frameNode);
@@ -64,7 +64,7 @@ void SetFormSize(CJMP_ArkUINodeHandle node, ArkUI_Float32 widthValue, CJMP_ArkUI
         Dimension(heightValue, static_cast<OHOS::Ace::DimensionUnit>(heightUnit)));
 }
 
-void ResetFormVisibility(CJMP_ArkUINodeHandle node)
+void ResetFormVisibility(ArkUINodeHandle node)
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_VOID(frameNode);
@@ -72,23 +72,23 @@ void ResetFormVisibility(CJMP_ArkUINodeHandle node)
     FormModelNG::SetVisibility(frameNode, visibility);
 }
 
-void DisallowUpdate(CJMP_ArkUINodeHandle node)
+void DisallowUpdate(ArkUINodeHandle node)
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_VOID(frameNode);
     FormModelNG::AllowUpdate(frameNode, DEFAULT_ALLOW_UPDATE);
 }
 
-void ResetDimension(CJMP_ArkUINodeHandle node)
+void ResetDimension(ArkUINodeHandle node)
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_VOID(frameNode);
     FormModelNG::SetDimension(frameNode, DEFAULT_FORM_DIM);
 }
 
-void ResetModuleName(CJMP_ArkUINodeHandle node) {}
+void ResetModuleName(ArkUINodeHandle node) {}
 
-void ResetFormSize(CJMP_ArkUINodeHandle node)
+void ResetFormSize(ArkUINodeHandle node)
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_VOID(frameNode);

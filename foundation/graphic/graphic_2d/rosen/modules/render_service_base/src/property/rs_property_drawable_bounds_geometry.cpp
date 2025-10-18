@@ -50,16 +50,16 @@ void RSClipBoundsDrawable::Draw(const RSRenderContent& content, RSPaintFilterCan
     // Planning: Generate() should calculate the draw op and cache it
     auto& properties = content.GetRenderProperties();
     if (properties.GetClipBounds() != nullptr) {
-        canvas.ClipPath(properties.GetClipBounds()->GetDrawingPath(), Drawing::ClipOp::CJMP_INTERSECT, true);
+        canvas.ClipPath(properties.GetClipBounds()->GetDrawingPath(), Drawing::ClipOp::INTERSECT, true);
     } else if (properties.GetClipToRRect()) {
         canvas.ClipRoundRect(
-            RSPropertiesPainter::RRect2DrawingRRect(properties.GetClipRRect()), Drawing::ClipOp::CJMP_INTERSECT, false);
+            RSPropertiesPainter::RRect2DrawingRRect(properties.GetClipRRect()), Drawing::ClipOp::INTERSECT, false);
     } else if (!properties.GetCornerRadius().IsZero()) {
         canvas.ClipRoundRect(
-            RSPropertiesPainter::RRect2DrawingRRect(properties.GetRRect()), Drawing::ClipOp::CJMP_INTERSECT, true);
+            RSPropertiesPainter::RRect2DrawingRRect(properties.GetRRect()), Drawing::ClipOp::INTERSECT, true);
     } else {
         canvas.ClipRect(
-            RSPropertiesPainter::Rect2DrawingRect(properties.GetBoundsRect()), Drawing::ClipOp::CJMP_INTERSECT, true);
+            RSPropertiesPainter::Rect2DrawingRect(properties.GetBoundsRect()), Drawing::ClipOp::INTERSECT, true);
     }
 }
 
@@ -221,8 +221,8 @@ void RSBorderFourLineRoundCornerDrawable::Draw(const RSRenderContent& content, R
     auto pen = pen_;
     Drawing::AutoCanvasRestore acr(canvas, true);
     auto& properties = content.GetRenderProperties();
-    canvas.ClipRoundRect(rrect_, Drawing::ClipOp::CJMP_INTERSECT, true);
-    canvas.ClipRoundRect(innerRrect_, Drawing::ClipOp::CJMP_DIFFERENCE, true);
+    canvas.ClipRoundRect(rrect_, Drawing::ClipOp::INTERSECT, true);
+    canvas.ClipRoundRect(innerRrect_, Drawing::ClipOp::DIFFERENCE, true);
     Drawing::scalar centerX = innerRrect_.GetRect().GetLeft() + innerRrect_.GetRect().GetWidth() / 2;
     Drawing::scalar centerY = innerRrect_.GetRect().GetTop() + innerRrect_.GetRect().GetHeight() / 2;
     Drawing::Point center = { centerX, centerY };
@@ -325,7 +325,7 @@ void RSSvgDomMaskDrawable::Draw(const RSRenderContent& content, RSPaintFilterCan
     canvas.RestoreToCount(tmpLayer);
     Drawing::SaveLayerOps slrContent(&bounds, &maskBrush_);
     canvas.SaveLayer(slrContent);
-    canvas.ClipRect(bounds, Drawing::ClipOp::CJMP_INTERSECT, true);
+    canvas.ClipRect(bounds, Drawing::ClipOp::INTERSECT, true);
 }
 
 RSSvgPictureMaskDrawable::RSSvgPictureMaskDrawable(std::shared_ptr<RSMask> mask) : RSMaskDrawable(mask) {}
@@ -349,7 +349,7 @@ void RSSvgPictureMaskDrawable::Draw(const RSRenderContent& content, RSPaintFilte
     canvas.RestoreToCount(tmpLayer);
     Drawing::SaveLayerOps slrContent(&bounds, &maskBrush_);
     canvas.SaveLayer(slrContent);
-    canvas.ClipRect(bounds, Drawing::ClipOp::CJMP_INTERSECT, true);
+    canvas.ClipRect(bounds, Drawing::ClipOp::INTERSECT, true);
 }
 
 RSGradientMaskDrawable::RSGradientMaskDrawable(std::shared_ptr<RSMask> mask) : RSMaskDrawable(mask) {}
@@ -376,7 +376,7 @@ void RSGradientMaskDrawable::Draw(const RSRenderContent& content, RSPaintFilterC
     canvas.RestoreToCount(tmpLayer);
     Drawing::SaveLayerOps slrContent(&bounds, &maskBrush_);
     canvas.SaveLayer(slrContent);
-    canvas.ClipRect(bounds, Drawing::ClipOp::CJMP_INTERSECT, true);
+    canvas.ClipRect(bounds, Drawing::ClipOp::INTERSECT, true);
 }
 
 RSPathMaskDrawable::RSPathMaskDrawable(std::shared_ptr<RSMask> mask) : RSMaskDrawable(mask) {}
@@ -403,7 +403,7 @@ void RSPathMaskDrawable::Draw(const RSRenderContent& content, RSPaintFilterCanva
     canvas.RestoreToCount(tmpLayer);
     Drawing::SaveLayerOps slrContent(&bounds, &maskBrush_);
     canvas.SaveLayer(slrContent);
-    canvas.ClipRect(bounds, Drawing::ClipOp::CJMP_INTERSECT, true);
+    canvas.ClipRect(bounds, Drawing::ClipOp::INTERSECT, true);
 }
 
 RSPixelMapMaskDrawable::RSPixelMapMaskDrawable(std::shared_ptr<RSMask> mask) : RSMaskDrawable(mask) {}
@@ -427,7 +427,7 @@ void RSPixelMapMaskDrawable::Draw(const RSRenderContent& content, RSPaintFilterC
     canvas.RestoreToCount(tmpLayer);
     Drawing::SaveLayerOps slrContent(&bounds, &maskBrush_);
     canvas.SaveLayer(slrContent);
-    canvas.ClipRect(bounds, Drawing::ClipOp::CJMP_INTERSECT, true);
+    canvas.ClipRect(bounds, Drawing::ClipOp::INTERSECT, true);
 }
 
 // ============================================================================
@@ -466,18 +466,18 @@ void RSShadowBaseDrawable::ClipShadowPath(
     if (properties.GetShadowPath() && properties.GetShadowPath()->GetDrawingPath().IsValid()) {
         path = properties.GetShadowPath()->GetDrawingPath();
         if (!properties.GetShadowIsFilled()) {
-            canvas.ClipPath(path, Drawing::ClipOp::CJMP_DIFFERENCE, true);
+            canvas.ClipPath(path, Drawing::ClipOp::DIFFERENCE, true);
         }
     } else if (properties.GetClipBounds()) {
         path = properties.GetClipBounds()->GetDrawingPath();
         if (!properties.GetShadowIsFilled()) {
-            canvas.ClipPath(path, Drawing::ClipOp::CJMP_DIFFERENCE, true);
+            canvas.ClipPath(path, Drawing::ClipOp::DIFFERENCE, true);
         }
     } else {
         path.AddRoundRect(RSPropertiesPainter::RRect2DrawingRRect(properties.GetRRect()));
         if (!properties.GetShadowIsFilled()) {
             canvas.ClipRoundRect(
-                RSPropertiesPainter::RRect2DrawingRRect(properties.GetRRect()), Drawing::ClipOp::CJMP_DIFFERENCE, true);
+                RSPropertiesPainter::RRect2DrawingRRect(properties.GetRRect()), Drawing::ClipOp::DIFFERENCE, true);
         }
     }
 }
@@ -576,7 +576,7 @@ void RSColorfulShadowDrawable::Draw(const RSRenderContent& content, RSPaintFilte
     Drawing::SaveLayerOps slr(nullptr, &blurBrush_);
     canvas.SaveLayer(slr);
     canvas.Translate(offsetX_, offsetY_);
-    canvas.ClipPath(path, Drawing::ClipOp::CJMP_INTERSECT, false);
+    canvas.ClipPath(path, Drawing::ClipOp::INTERSECT, false);
     // draw node content as shadow
     // [PLANNING]: maybe we should also draw background color / image here, and we should cache the shadow image
     if (auto node = RSBaseRenderNode::ReinterpretCast<RSCanvasRenderNode>(node_.lock())) {

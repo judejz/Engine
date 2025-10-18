@@ -13,8 +13,8 @@
  * limitations under the License.
  */
 
-#ifndef CJMP_FONT_STYLE_SET_H
-#define CJMP_FONT_STYLE_SET_H
+#ifndef FONT_STYLE_SET_H
+#define FONT_STYLE_SET_H
 
 #include <cstdint>
 #include <memory>

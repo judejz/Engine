@@ -1605,7 +1605,7 @@ void SheetPresentationPattern::StartSheetTransitionAnimation(
     } else {
         host->OnAccessibilityEvent(
             AccessibilityEventType::CHANGE, WindowsContentChangeTypes::CONTENT_CHANGE_TYPE_SUBTREE);
-        sheetParent->GetEventHub<EventHub>()->GetOrCreateGestureEventHub()->SetHitTestMode(CJMP_HitTestMode::HTMTRANSPARENT);
+        sheetParent->GetEventHub<EventHub>()->GetOrCreateGestureEventHub()->SetHitTestMode(HitTestMode::HTMTRANSPARENT);
         animation_ = AnimationUtils::StartAnimation(
             option,
             [context, this]() {

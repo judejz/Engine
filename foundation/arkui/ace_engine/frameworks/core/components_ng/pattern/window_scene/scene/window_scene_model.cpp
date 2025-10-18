@@ -54,8 +54,8 @@ void WindowSceneModel::Create(int32_t persistentId)
     stack->Push(windowNode);
     ACE_UPDATE_LAYOUT_PROPERTY(LayoutProperty, Alignment, Alignment::TOP_LEFT);
 
-    if (windowNode->GetHitTestMode() == CJMP_HitTestMode::HTMDEFAULT) {
-        windowNode->SetHitTestMode(CJMP_HitTestMode::HTMBLOCK);
+    if (windowNode->GetHitTestMode() == HitTestMode::HTMDEFAULT) {
+        windowNode->SetHitTestMode(HitTestMode::HTMBLOCK);
     }
 }
 } // namespace OHOS::Ace::NG

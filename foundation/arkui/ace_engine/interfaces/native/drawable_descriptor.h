@@ -33,8 +33,8 @@
  * @since 12
  */
 
-#ifndef CJMP_ARKUI_NATIVE_DRAWABLE_DESCRIPTOR_H
-#define CJMP_ARKUI_NATIVE_DRAWABLE_DESCRIPTOR_H
+#ifndef ARKUI_NATIVE_DRAWABLE_DESCRIPTOR_H
+#define ARKUI_NATIVE_DRAWABLE_DESCRIPTOR_H
 
 #include <stdint.h>
 
@@ -47,21 +47,21 @@ extern "C" {
  *
  * @since 12
  */
-typedef struct CJMP_ArkUI_DrawableDescriptor CJMP_ArkUI_DrawableDescriptor;
+typedef struct ArkUI_DrawableDescriptor ArkUI_DrawableDescriptor;
 
 /**
  * @brief Introduces the native pixel map information defined by Image Kit.
  *
  * @since 12
  */
-struct CJMP_PixelmapNative;
+struct OH_PixelmapNative;
 
 /**
- * @brief Defines the pointer to CJMP_PixelmapNative.
+ * @brief Defines the pointer to OH_PixelmapNative.
  *
  * @since 12
  */
-typedef struct CJMP_PixelmapNative* CJMP_PixelmapNativeHandle;
+typedef struct OH_PixelmapNative* OH_PixelmapNativeHandle;
 
 /**
  * @brief Creates a DrawableDescriptor from a Pixelmap.
@@ -70,7 +70,7 @@ typedef struct CJMP_PixelmapNative* CJMP_PixelmapNativeHandle;
  * @return Returns the pointer to the drawableDescriptor.
  * @since 12
  */
-CJMP_ArkUI_DrawableDescriptor* CJMP_ArkUI_DrawableDescriptor_CreateFromPixelMap(CJMP_PixelmapNativeHandle pixelMap);
+ArkUI_DrawableDescriptor* OH_ArkUI_DrawableDescriptor_CreateFromPixelMap(OH_PixelmapNativeHandle pixelMap);
 
 /**
  * @brief Creates a DrawableDescriptor from a Pixelmap array.
@@ -80,8 +80,8 @@ CJMP_ArkUI_DrawableDescriptor* CJMP_ArkUI_DrawableDescriptor_CreateFromPixelMap(
  * @return Returns the pointer to the drawableDescriptor.
  * @since 12
  */
-CJMP_ArkUI_DrawableDescriptor* CJMP_ArkUI_DrawableDescriptor_CreateFromAnimatedPixelMap(
-    CJMP_PixelmapNativeHandle* array, int32_t size);
+ArkUI_DrawableDescriptor* OH_ArkUI_DrawableDescriptor_CreateFromAnimatedPixelMap(
+    OH_PixelmapNativeHandle* array, int32_t size);
 
 /**
  * @brief Destroys the pointer to the drawableDescriptor.
@@ -89,7 +89,7 @@ CJMP_ArkUI_DrawableDescriptor* CJMP_ArkUI_DrawableDescriptor_CreateFromAnimatedP
  * @param drawableDescriptor Indicates the pointer to the drawableDescriptor.
  * @since 12
  */
-void CJMP_ArkUI_DrawableDescriptor_Dispose(CJMP_ArkUI_DrawableDescriptor* drawableDescriptor);
+void OH_ArkUI_DrawableDescriptor_Dispose(ArkUI_DrawableDescriptor* drawableDescriptor);
 
 /**
  * @brief Obtains the Pixelmap object.
@@ -98,7 +98,7 @@ void CJMP_ArkUI_DrawableDescriptor_Dispose(CJMP_ArkUI_DrawableDescriptor* drawab
  * @return Returns the pointer to the PixelMap.
  * @since 12
  */
-CJMP_PixelmapNativeHandle CJMP_ArkUI_DrawableDescriptor_GetStaticPixelMap(CJMP_ArkUI_DrawableDescriptor* drawableDescriptor);
+OH_PixelmapNativeHandle OH_ArkUI_DrawableDescriptor_GetStaticPixelMap(ArkUI_DrawableDescriptor* drawableDescriptor);
 
 /**
  * @brief Obtains the Pixelmap array used to play the animation.
@@ -107,8 +107,8 @@ CJMP_PixelmapNativeHandle CJMP_ArkUI_DrawableDescriptor_GetStaticPixelMap(CJMP_A
  * @return Returns the pointer to the PixelMap array.
  * @since 12
  */
-CJMP_PixelmapNativeHandle* CJMP_ArkUI_DrawableDescriptor_GetAnimatedPixelMapArray(
-    CJMP_ArkUI_DrawableDescriptor* drawableDescriptor);
+OH_PixelmapNativeHandle* OH_ArkUI_DrawableDescriptor_GetAnimatedPixelMapArray(
+    ArkUI_DrawableDescriptor* drawableDescriptor);
 
 /**
  * @brief Obtains the size of the Pixelmap array used to play the animation.
@@ -117,7 +117,7 @@ CJMP_PixelmapNativeHandle* CJMP_ArkUI_DrawableDescriptor_GetAnimatedPixelMapArra
  * @return Returns the size of the Pixelmap array.
  * @since 12
  */
-int32_t CJMP_ArkUI_DrawableDescriptor_GetAnimatedPixelMapArraySize(CJMP_ArkUI_DrawableDescriptor* drawableDescriptor);
+int32_t OH_ArkUI_DrawableDescriptor_GetAnimatedPixelMapArraySize(ArkUI_DrawableDescriptor* drawableDescriptor);
 
 /**
  * @brief Sets the total playback duration.
@@ -126,7 +126,7 @@ int32_t CJMP_ArkUI_DrawableDescriptor_GetAnimatedPixelMapArraySize(CJMP_ArkUI_Dr
  * @param duration Indicates the total playback duration. The unit is millisecond.
  * @since 12
  */
-void CJMP_ArkUI_DrawableDescriptor_SetAnimationDuration(CJMP_ArkUI_DrawableDescriptor* drawableDescriptor, int32_t duration);
+void OH_ArkUI_DrawableDescriptor_SetAnimationDuration(ArkUI_DrawableDescriptor* drawableDescriptor, int32_t duration);
 
 /**
  * @brief Obtains the total playback duration.
@@ -135,7 +135,7 @@ void CJMP_ArkUI_DrawableDescriptor_SetAnimationDuration(CJMP_ArkUI_DrawableDescr
  * @return Return the total playback duration. The unit is millisecond.
  * @since 12
  */
-int32_t CJMP_ArkUI_DrawableDescriptor_GetAnimationDuration(CJMP_ArkUI_DrawableDescriptor* drawableDescriptor);
+int32_t OH_ArkUI_DrawableDescriptor_GetAnimationDuration(ArkUI_DrawableDescriptor* drawableDescriptor);
 
 /**
  * @brief Sets the number of playback times.
@@ -144,7 +144,7 @@ int32_t CJMP_ArkUI_DrawableDescriptor_GetAnimationDuration(CJMP_ArkUI_DrawableDe
  * @param iterations Indicates the number of playback times.
  * @since 12
  */
-void CJMP_ArkUI_DrawableDescriptor_SetAnimationIteration(CJMP_ArkUI_DrawableDescriptor* drawableDescriptor, int32_t iteration);
+void OH_ArkUI_DrawableDescriptor_SetAnimationIteration(ArkUI_DrawableDescriptor* drawableDescriptor, int32_t iteration);
 
 /**
  * @brief Obtains the number of playback times.
@@ -153,10 +153,10 @@ void CJMP_ArkUI_DrawableDescriptor_SetAnimationIteration(CJMP_ArkUI_DrawableDesc
  * @return Returns the number of playback times.
  * @since 12
  */
-int32_t CJMP_ArkUI_DrawableDescriptor_GetAnimationIteration(CJMP_ArkUI_DrawableDescriptor* drawableDescriptor);
+int32_t OH_ArkUI_DrawableDescriptor_GetAnimationIteration(ArkUI_DrawableDescriptor* drawableDescriptor);
 #ifdef __cplusplus
 };
 #endif
 
-#endif // CJMP_ARKUI_NATIVE_DRAWABLE_DESCRIPTOR_H
+#endif // ARKUI_NATIVE_DRAWABLE_DESCRIPTOR_H
 /** @} */

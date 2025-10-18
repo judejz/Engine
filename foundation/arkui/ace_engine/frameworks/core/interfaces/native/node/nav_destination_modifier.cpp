@@ -23,35 +23,35 @@
 namespace OHOS::Ace::NG {
 constexpr int32_t DEFAULT_SAFE_AREA_TYPE = 0b1;
 constexpr int32_t DEFAULT_SAFE_AREA_EDGE = 0b1111;
-void SetHideTitleBar(CJMP_ArkUINodeHandle node, ArkUI_Bool hideTitle)
+void SetHideTitleBar(ArkUINodeHandle node, ArkUI_Bool hideTitle)
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_VOID(frameNode);
     NavDestinationModelNG::SetHideTitleBar(frameNode, hideTitle);
 }
 
-void ResetHideTitleBar(CJMP_ArkUINodeHandle node)
+void ResetHideTitleBar(ArkUINodeHandle node)
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_VOID(frameNode);
     NavDestinationModelNG::SetHideTitleBar(frameNode, false);
 }
 
-void SetNavDestinationMode(CJMP_ArkUINodeHandle node, int32_t value)
+void SetNavDestinationMode(ArkUINodeHandle node, int32_t value)
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_VOID(frameNode);
     NavDestinationModelNG::SetNavDestinationMode(frameNode, static_cast<NG::NavDestinationMode>(value));
 }
 
-void ResetNavDestinationMode(CJMP_ArkUINodeHandle node)
+void ResetNavDestinationMode(ArkUINodeHandle node)
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_VOID(frameNode);
     NavDestinationModelNG::SetNavDestinationMode(frameNode, NG::NavDestinationMode::STANDARD);
 }
 
-void SetIgnoreLayoutSafeArea(CJMP_ArkUINodeHandle node, const char* typeStr, const char* edgesStr)
+void SetIgnoreLayoutSafeArea(ArkUINodeHandle node, const char* typeStr, const char* edgesStr)
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_VOID(frameNode);
@@ -87,7 +87,7 @@ void SetIgnoreLayoutSafeArea(CJMP_ArkUINodeHandle node, const char* typeStr, con
     NavDestinationModelNG::SetIgnoreLayoutSafeArea(frameNode, opts);
 }
 
-void ResetIgnoreLayoutSafeArea(CJMP_ArkUINodeHandle node)
+void ResetIgnoreLayoutSafeArea(ArkUINodeHandle node)
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_VOID(frameNode);

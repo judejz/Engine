@@ -208,7 +208,7 @@ void WindowPattern::CreateAppWindow()
     appWindow_ = FrameNode::CreateFrameNode(
         V2::WINDOW_SCENE_ETS_TAG, ElementRegister::GetInstance()->MakeUniqueId(), AceType::MakeRefPtr<Pattern>());
     appWindow_->GetLayoutProperty()->UpdateMeasureType(MeasureType::MATCH_PARENT);
-    appWindow_->SetHitTestMode(CJMP_HitTestMode::HTMNONE);
+    appWindow_->SetHitTestMode(HitTestMode::HTMNONE);
     CHECK_NULL_VOID(session_);
     auto surfaceNode = session_->GetSurfaceNode();
     if (surfaceNode) {
@@ -345,7 +345,7 @@ void WindowPattern::CreateASStartingWindow()
     auto asStartingLayoutProperty = startingWindow_->GetLayoutProperty<StackLayoutProperty>();
     CHECK_NULL_VOID(asStartingLayoutProperty);
     asStartingLayoutProperty->UpdateMeasureType(MeasureType::MATCH_PARENT);
-    startingWindow_->SetHitTestMode(CJMP_HitTestMode::HTMNONE);
+    startingWindow_->SetHitTestMode(HitTestMode::HTMNONE);
     startingWindow_->GetRenderContext()->UpdateBackgroundColor(
         SystemProperties::GetColorMode() == ColorMode::DARK ? Color::BLACK : Color::WHITE);
 
@@ -377,7 +377,7 @@ void WindowPattern::CreateStartingWindow()
         V2::IMAGE_ETS_TAG, ElementRegister::GetInstance()->MakeUniqueId(), AceType::MakeRefPtr<ImagePattern>());
     auto imageLayoutProperty = startingWindow_->GetLayoutProperty<ImageLayoutProperty>();
     imageLayoutProperty->UpdateMeasureType(MeasureType::MATCH_PARENT);
-    startingWindow_->SetHitTestMode(CJMP_HitTestMode::HTMNONE);
+    startingWindow_->SetHitTestMode(HitTestMode::HTMNONE);
 
     std::string startupPagePath;
     auto backgroundColor = SystemProperties::GetColorMode() == ColorMode::DARK ? COLOR_BLACK : COLOR_WHITE;
@@ -426,7 +426,7 @@ void WindowPattern::CreateSnapshotWindow(std::optional<std::shared_ptr<Media::Pi
     imageLayoutProperty->UpdateMeasureType(MeasureType::MATCH_PARENT);
     auto imagePaintProperty = snapshotWindow_->GetPaintProperty<ImageRenderProperty>();
     imagePaintProperty->UpdateImageInterpolation(ImageInterpolation::MEDIUM);
-    snapshotWindow_->SetHitTestMode(CJMP_HitTestMode::HTMNONE);
+    snapshotWindow_->SetHitTestMode(HitTestMode::HTMNONE);
 
     if (snapshot) {
         auto pixelMap = PixelMap::CreatePixelMap(&snapshot.value());

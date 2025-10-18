@@ -419,7 +419,7 @@ void LayeredDrawableDescriptor::DrawOntoCanvas(
     Rosen::Drawing::Image image;
     image.BuildFromBitmap(*bitMap);
     canvas.DrawImageRect(image, srcRect, dstRect, Rosen::Drawing::SamplingOptions(),
-        Rosen::Drawing::SrcRectConstraint::CJMP_FAST_SRC_RECT_CONSTRAINT);
+        Rosen::Drawing::SrcRectConstraint::FAST_SRC_RECT_CONSTRAINT);
 }
 bool LayeredDrawableDescriptor::GetLayeredIconParm(std::shared_ptr<Rosen::Drawing::Bitmap>& foreground,
     std::shared_ptr<Rosen::Drawing::Bitmap>& background, std::shared_ptr<Rosen::Drawing::Bitmap>& mask)
@@ -505,7 +505,7 @@ bool LayeredDrawableDescriptor::CompositeIconAdaptive(std::shared_ptr<Rosen::Dra
         brush.SetBlendMode(Rosen::Drawing::BlendMode::DST_IN);
         bitmapCanvas.AttachBrush(brush);
         bitmapCanvas.DrawImageRect(image, srcRect, dstRect, Rosen::Drawing::SamplingOptions(),
-            Rosen::Drawing::SrcRectConstraint::CJMP_FAST_SRC_RECT_CONSTRAINT);
+            Rosen::Drawing::SrcRectConstraint::FAST_SRC_RECT_CONSTRAINT);
         bitmapCanvas.DetachBrush();
     }
     if (foreground) {
@@ -541,7 +541,7 @@ void LayeredDrawableDescriptor::BlendForeground(Rosen::Drawing::Canvas& bitmapCa
     bitmapCanvas.AttachBrush(brush);
     image.BuildFromBitmap(*foreground);
     bitmapCanvas.DrawImageRect(image, rsSrcRect, rsDstRect, Rosen::Drawing::SamplingOptions(),
-        Rosen::Drawing::SrcRectConstraint::CJMP_FAST_SRC_RECT_CONSTRAINT);
+        Rosen::Drawing::SrcRectConstraint::FAST_SRC_RECT_CONSTRAINT);
     bitmapCanvas.DetachBrush();
 }
 
@@ -655,7 +655,7 @@ bool LayeredDrawableDescriptor::GetCompositePixelMapWithBadge(const std::shared_
         Rosen::Drawing::Image image;
         image.BuildFromBitmap(*layeredBitmap);
         bitmapCanvas.DrawImageRect(image, srcRect, dstRect, Rosen::Drawing::SamplingOptions(),
-            Rosen::Drawing::SrcRectConstraint::CJMP_FAST_SRC_RECT_CONSTRAINT);
+            Rosen::Drawing::SrcRectConstraint::FAST_SRC_RECT_CONSTRAINT);
         bitmapCanvas.DetachBrush();
     }
     std::shared_ptr<Rosen::Drawing::Bitmap> badgedBitmap = ImageConverter::PixelMapToBitmap(badgedPixelMap);
@@ -668,7 +668,7 @@ bool LayeredDrawableDescriptor::GetCompositePixelMapWithBadge(const std::shared_
         Rosen::Drawing::Image image;
         image.BuildFromBitmap(*badgedBitmap);
         bitmapCanvas.DrawImageRect(image, srcRect, dstRect, Rosen::Drawing::SamplingOptions(),
-            Rosen::Drawing::SrcRectConstraint::CJMP_FAST_SRC_RECT_CONSTRAINT);
+            Rosen::Drawing::SrcRectConstraint::FAST_SRC_RECT_CONSTRAINT);
         bitmapCanvas.DetachBrush();
     }
     bitmapCanvas.ReadPixels(imageInfo, tempCache.GetPixels(), tempCache.GetRowBytes(), 0, 0);

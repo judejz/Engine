@@ -21,9 +21,9 @@
 namespace OHOS::Ace::NG::NodeModifier {
 const ArkUIToggleModifier* GetToggleModifier();
 const CJUIToggleModifier* GetCJUIToggleModifier();
-void SetOnToggleChange(CJMP_ArkUINodeHandle node, void* extraParam);
+void SetOnToggleChange(ArkUINodeHandle node, void* extraParam);
 
-void ResetOnToggleChange(CJMP_ArkUINodeHandle node);
+void ResetOnToggleChange(ArkUINodeHandle node);
 } // namespace OHOS::Ace::NG::NodeModifier
 
 #endif // FRAMEWORKS_INTERFACE_INNER_API_NATIVE_NODE_NODE_TOGGLE_MODIFIER_H

@@ -29,15 +29,15 @@ public:
 
     ~ExtensionCompanionNode() = default;
 
-    CJMP_ArkUI_Int32 GetPeerId() const;
-    CJMP_ArkUI_Int32 GetCallbackId() const;
+    ArkUI_Int32 GetPeerId() const;
+    ArkUI_Int32 GetCallbackId() const;
     void SetCallbackId(ArkUIVMContext context, int id);
 
-    void SetAlignmentValue(CJMP_ArkUI_Int32 value)
+    void SetAlignmentValue(ArkUI_Int32 value)
     {
         alignment_ = value;
     }
-    CJMP_ArkUI_Int32 GetAlignmentValue() const
+    ArkUI_Int32 GetAlignmentValue() const
     {
         return alignment_;
     }
@@ -61,9 +61,9 @@ public:
     bool HasCustomerLayout() const override;
     bool NeedRender() const override;
 
-    void SetExtraParam(CJMP_ArkUI_Int32 type, void* extraParam);
-    ArkUI_Int64 GetExtraParam(CJMP_ArkUI_Int32 type);
-    void EraseExtraParam(CJMP_ArkUI_Int32 type);
+    void SetExtraParam(ArkUI_Int32 type, void* extraParam);
+    ArkUI_Int64 GetExtraParam(ArkUI_Int32 type);
+    void EraseExtraParam(ArkUI_Int32 type);
 
 protected:
     // FrameNode measure, layout, draw process stump function.
@@ -75,18 +75,18 @@ protected:
     void OnOverlayDraw(DrawingContext& context) override;
 
 private:
-    CJMP_ArkUI_Int32 peerId_ = 0;
-    CJMP_ArkUI_Int32 customCallbackId_ = 0;
+    ArkUI_Int32 peerId_ = 0;
+    ArkUI_Int32 customCallbackId_ = 0;
     ArkUI_Uint32 flags_ = 0;
     void* peer_ = nullptr;
     ArkUIVMContext context_ = nullptr;
-    CJMP_ArkUI_Int32 alignment_ = 0;
+    ArkUI_Int32 alignment_ = 0;
 
     ArkUICanvasHandle GetCanvas();
     ArkUIEventCallbackArg Arg(ArkUI_Float32 f32);
-    ArkUIEventCallbackArg Arg(CJMP_ArkUI_Int32 i32);
+    ArkUIEventCallbackArg Arg(ArkUI_Int32 i32);
 
-    std::unordered_map<CJMP_ArkUI_Int32, void*> extraParamMap_;
+    std::unordered_map<ArkUI_Int32, void*> extraParamMap_;
 };
 
 } // namespace OHOS::Ace::NG

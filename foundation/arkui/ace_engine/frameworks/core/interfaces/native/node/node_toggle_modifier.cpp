@@ -58,14 +58,14 @@ bool SetToggleDimension(const ArkUI_Float32* dimensionArray, ArkUI_Uint32 offset
     return true;
 }
 
-void SetToggleSelectedColor(CJMP_ArkUINodeHandle node, ArkUI_Uint32 selectedColor)
+void SetToggleSelectedColor(ArkUINodeHandle node, ArkUI_Uint32 selectedColor)
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_VOID(frameNode);
     ToggleModelNG::SetSelectedColor(frameNode, Color(selectedColor));
 }
 
-void ResetToggleSelectedColor(CJMP_ArkUINodeHandle node)
+void ResetToggleSelectedColor(ArkUINodeHandle node)
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_VOID(frameNode);
@@ -73,14 +73,14 @@ void ResetToggleSelectedColor(CJMP_ArkUINodeHandle node)
     ToggleModelNG::SetSelectedColor(frameNode, selectedColor);
 }
 
-void SetToggleSwitchPointColor(CJMP_ArkUINodeHandle node, ArkUI_Uint32 switchPointColor)
+void SetToggleSwitchPointColor(ArkUINodeHandle node, ArkUI_Uint32 switchPointColor)
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_VOID(frameNode);
     ToggleModelNG::SetSwitchPointColor(frameNode, Color(switchPointColor));
 }
 
-void ResetToggleSwitchPointColor(CJMP_ArkUINodeHandle node)
+void ResetToggleSwitchPointColor(ArkUINodeHandle node)
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_VOID(frameNode);
@@ -96,21 +96,21 @@ void ResetToggleSwitchPointColor(CJMP_ArkUINodeHandle node)
     ToggleModelNG::SetSwitchPointColor(frameNode, Color(color));
 }
 
-ArkUI_Uint32 GetToggleSelectedColor(CJMP_ArkUINodeHandle node)
+ArkUI_Uint32 GetToggleSelectedColor(ArkUINodeHandle node)
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_RETURN(frameNode, ERROR_UINT_CODE);
     return ToggleModelNG::GetSelectedColor(frameNode).GetValue();
 }
 
-ArkUI_Uint32 GetToggleSwitchPointColor(CJMP_ArkUINodeHandle node)
+ArkUI_Uint32 GetToggleSwitchPointColor(ArkUINodeHandle node)
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_RETURN(frameNode, ERROR_UINT_CODE);
     return ToggleModelNG::GetSwitchPointColor(frameNode).GetValue();
 }
 
-void SetToggleHeight(CJMP_ArkUINodeHandle node, ArkUI_Float32 value, CJMP_ArkUI_Int32 unit)
+void SetToggleHeight(ArkUINodeHandle node, ArkUI_Float32 value, ArkUI_Int32 unit)
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_VOID(frameNode);
@@ -119,7 +119,7 @@ void SetToggleHeight(CJMP_ArkUINodeHandle node, ArkUI_Float32 value, CJMP_ArkUI_
     ToggleModelNG::SetHeight(frameNode, dimensionValue);
 }
 
-void ResetToggleHeight(CJMP_ArkUINodeHandle node)
+void ResetToggleHeight(ArkUINodeHandle node)
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_VOID(frameNode);
@@ -133,7 +133,7 @@ void ResetToggleHeight(CJMP_ArkUINodeHandle node)
 }
 
 void SetToggleResponseRegion(
-    CJMP_ArkUINodeHandle node, const ArkUI_Float32* values, const CJMP_ArkUI_Int32* units, ArkUI_Uint32 length)
+    ArkUINodeHandle node, const ArkUI_Float32* values, const ArkUI_Int32* units, ArkUI_Uint32 length)
 {
     CHECK_NULL_VOID(values);
     CHECK_NULL_VOID(units);
@@ -153,7 +153,7 @@ void SetToggleResponseRegion(
     ToggleModelNG::SetResponseRegion(frameNode, region);
 }
 
-void ResetToggleResponseRegion(CJMP_ArkUINodeHandle node)
+void ResetToggleResponseRegion(ArkUINodeHandle node)
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_VOID(frameNode);
@@ -168,7 +168,7 @@ void ResetToggleResponseRegion(CJMP_ArkUINodeHandle node)
     ToggleModelNG::SetResponseRegion(frameNode, region);
 }
 
-void SetTogglePadding(CJMP_ArkUINodeHandle node, const ArkUI_Float32* values, const ArkUI_Uint32 length)
+void SetTogglePadding(ArkUINodeHandle node, const ArkUI_Float32* values, const ArkUI_Uint32 length)
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_VOID(frameNode);
@@ -211,7 +211,7 @@ void SetTogglePadding(CJMP_ArkUINodeHandle node, const ArkUI_Float32* values, co
     ToggleModelNG::SetPadding(frameNode, oldPaddings, paddings);
 }
 
-void ResetTogglePadding(CJMP_ArkUINodeHandle node)
+void ResetTogglePadding(ArkUINodeHandle node)
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_VOID(frameNode);
@@ -224,21 +224,21 @@ void ResetTogglePadding(CJMP_ArkUINodeHandle node)
     ToggleModelNG::SetPadding(frameNode, oldPaddings, paddings);
 }
 
-void SetToggleBackgroundColor(CJMP_ArkUINodeHandle node, ArkUI_Uint32 color)
+void SetToggleBackgroundColor(ArkUINodeHandle node, ArkUI_Uint32 color)
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_VOID(frameNode);
     ToggleModelNG::SetBackgroundColor(frameNode, Color(color));
 }
 
-void ResetToggleBackgroundColor(CJMP_ArkUINodeHandle node)
+void ResetToggleBackgroundColor(ArkUINodeHandle node)
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_VOID(frameNode);
     ToggleModelNG::SetBackgroundColor(frameNode, Color(Color::TRANSPARENT));
 }
 
-void SetToggleHoverEffect(CJMP_ArkUINodeHandle node, CJMP_ArkUI_Int32 hoverEffectValue)
+void SetToggleHoverEffect(ArkUINodeHandle node, ArkUI_Int32 hoverEffectValue)
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_VOID(frameNode);
@@ -247,14 +247,14 @@ void SetToggleHoverEffect(CJMP_ArkUINodeHandle node, CJMP_ArkUI_Int32 hoverEffec
     ToggleModelNG::SetHoverEffect(frameNode, hoverEffect);
 }
 
-void ResetToggleHoverEffect(CJMP_ArkUINodeHandle node)
+void ResetToggleHoverEffect(ArkUINodeHandle node)
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_VOID(frameNode);
     ToggleModelNG::SetHoverEffect(frameNode, OHOS::Ace::HoverEffectType::AUTO);
 }
 
-void SetTogglePointRadius(CJMP_ArkUINodeHandle node, ArkUI_Float32 value, CJMP_ArkUI_Int32 unit)
+void SetTogglePointRadius(ArkUINodeHandle node, ArkUI_Float32 value, ArkUI_Int32 unit)
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_VOID(frameNode);
@@ -263,21 +263,21 @@ void SetTogglePointRadius(CJMP_ArkUINodeHandle node, ArkUI_Float32 value, CJMP_A
     ToggleModelNG::SetPointRadius(frameNode, switchPointRadius);
 }
 
-void ResetTogglePointRadius(CJMP_ArkUINodeHandle node)
+void ResetTogglePointRadius(ArkUINodeHandle node)
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_VOID(frameNode);
     ToggleModelNG::ResetPointRadius(frameNode);
 }
 
-void SetToggleUnselectedColor(CJMP_ArkUINodeHandle node, ArkUI_Uint32 unselectedColor)
+void SetToggleUnselectedColor(ArkUINodeHandle node, ArkUI_Uint32 unselectedColor)
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_VOID(frameNode);
     ToggleModelNG::SetUnselectedColor(frameNode, Color(unselectedColor));
 }
 
-void ResetToggleUnselectedColor(CJMP_ArkUINodeHandle node)
+void ResetToggleUnselectedColor(ArkUINodeHandle node)
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_VOID(frameNode);
@@ -294,7 +294,7 @@ void ResetToggleUnselectedColor(CJMP_ArkUINodeHandle node)
     ToggleModelNG::SetUnselectedColor(frameNode, unselectedColor);
 }
 
-void SetToggleTrackBorderRadius(CJMP_ArkUINodeHandle node, ArkUI_Float32 value, CJMP_ArkUI_Int32 unit)
+void SetToggleTrackBorderRadius(ArkUINodeHandle node, ArkUI_Float32 value, ArkUI_Int32 unit)
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_VOID(frameNode);
@@ -303,35 +303,35 @@ void SetToggleTrackBorderRadius(CJMP_ArkUINodeHandle node, ArkUI_Float32 value, 
     ToggleModelNG::SetTrackBorderRadius(frameNode, borderRadius);
 }
 
-void ResetToggleTrackBorderRadius(CJMP_ArkUINodeHandle node)
+void ResetToggleTrackBorderRadius(ArkUINodeHandle node)
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_VOID(frameNode);
     ToggleModelNG::ResetTrackBorderRadius(frameNode);
 }
 
-void SetToggleIsOn(CJMP_ArkUINodeHandle node, ArkUI_Bool switchPointColor)
+void SetToggleIsOn(ArkUINodeHandle node, ArkUI_Bool switchPointColor)
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_VOID(frameNode);
     ToggleModelNG::SetSwitchIsOn(frameNode, static_cast<bool>(switchPointColor));
 }
 
-void ResetToggleIsOn(CJMP_ArkUINodeHandle node)
+void ResetToggleIsOn(ArkUINodeHandle node)
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_VOID(frameNode);
     ToggleModelNG::SetSwitchIsOn(frameNode, false);
 }
 
-ArkUI_Bool GetToggleIsOn(CJMP_ArkUINodeHandle node)
+ArkUI_Bool GetToggleIsOn(ArkUINodeHandle node)
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_RETURN(frameNode, ERROR_UINT_CODE);
     return static_cast<ArkUI_Bool>(ToggleModelNG::GetSwitchIsOn(frameNode));
 }
 
-ArkUI_Uint32 GetToggleUnselectedColor(CJMP_ArkUINodeHandle node)
+ArkUI_Uint32 GetToggleUnselectedColor(ArkUINodeHandle node)
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_RETURN(frameNode, ERROR_UINT_CODE);
@@ -407,12 +407,12 @@ const CJUIToggleModifier* GetCJUIToggleModifier()
     return &modifier;
 }
 
-void SetOnToggleChange(CJMP_ArkUINodeHandle node, void* extraParam)
+void SetOnToggleChange(ArkUINodeHandle node, void* extraParam)
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_VOID(frameNode);
     auto onChange = [node, extraParam](const bool isOn) {
-        CJMP_ArkUINodeEvent event;
+        ArkUINodeEvent event;
         event.kind = COMPONENT_ASYNC_EVENT;
         event.extraParam = reinterpret_cast<intptr_t>(extraParam);
         event.componentAsyncEvent.subKind = ON_TOGGLE_CHANGE;
@@ -422,7 +422,7 @@ void SetOnToggleChange(CJMP_ArkUINodeHandle node, void* extraParam)
     ToggleModelNG::OnChange(frameNode, std::move(onChange));
 }
 
-void ResetOnToggleChange(CJMP_ArkUINodeHandle node)
+void ResetOnToggleChange(ArkUINodeHandle node)
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_VOID(frameNode);

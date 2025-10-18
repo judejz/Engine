@@ -127,9 +127,9 @@ void SetHitTestMode(RefPtr<FrameNode>& popupNode, bool isBlockEvent)
     if (hub) {
         auto ges = hub->GetOrCreateGestureEventHub();
         if (!isBlockEvent) {
-            ges->SetHitTestMode(CJMP_HitTestMode::HTMTRANSPARENT_SELF);
+            ges->SetHitTestMode(HitTestMode::HTMTRANSPARENT_SELF);
         } else {
-            ges->SetHitTestMode(CJMP_HitTestMode::HTMDEFAULT);
+            ges->SetHitTestMode(HitTestMode::HTMDEFAULT);
         }
     }
 }

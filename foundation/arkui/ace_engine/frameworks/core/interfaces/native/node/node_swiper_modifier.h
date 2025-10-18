@@ -21,10 +21,10 @@
 namespace OHOS::Ace::NG::NodeModifier {
 const ArkUISwiperModifier* GetSwiperModifier();
 const CJUISwiperModifier* GetCJUISwiperModifier();
-void SetSwiperChange(CJMP_ArkUINodeHandle node, void* extraParam);
-void SetSwiperAnimationStart(CJMP_ArkUINodeHandle node, void* extraParam);
-void SetSwiperAnimationEnd(CJMP_ArkUINodeHandle node, void* extraParam);
-void SetSwiperGestureSwipe(CJMP_ArkUINodeHandle node, void* extraParam);
-void SetSwiperOnContentDidScroll(CJMP_ArkUINodeHandle node, void* extraParam);
+void SetSwiperChange(ArkUINodeHandle node, void* extraParam);
+void SetSwiperAnimationStart(ArkUINodeHandle node, void* extraParam);
+void SetSwiperAnimationEnd(ArkUINodeHandle node, void* extraParam);
+void SetSwiperGestureSwipe(ArkUINodeHandle node, void* extraParam);
+void SetSwiperOnContentDidScroll(ArkUINodeHandle node, void* extraParam);
 } // namespace OHOS::Ace::NG::NodeModifier
 #endif // FOUNDATION_ACE_FRAMEWORKS_CORE_INTERFACES_NATIVE_NODE_NODE_SWIPER_MODIFIER_H

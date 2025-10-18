@@ -1163,7 +1163,7 @@ public:
         ViewAbstract::SetHoverEffect(hoverEffect);
     }
 
-    void SetHitTestMode(NG::CJMP_HitTestMode hitTestMode) override
+    void SetHitTestMode(NG::HitTestMode hitTestMode) override
     {
         ViewAbstract::SetHitTestMode(hitTestMode);
     }

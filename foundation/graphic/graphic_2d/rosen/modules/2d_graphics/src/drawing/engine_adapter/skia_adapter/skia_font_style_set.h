@@ -13,8 +13,8 @@
  * limitations under the License.
  */
 
-#ifndef SKIA_CJMP_FONT_STYLE_SET_H
-#define SKIA_CJMP_FONT_STYLE_SET_H
+#ifndef SKIA_FONT_STYLE_SET_H
+#define SKIA_FONT_STYLE_SET_H
 
 #include <memory>
 

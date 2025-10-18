@@ -42,7 +42,7 @@ void SideBarContainerPaintMethod::ClipPadding(PaintWrapper* paintWrapper, RSCanv
     if (!renderContext || renderContext->GetClipEdge().value_or(true)) {
         auto clipRect = RSRect(paddingOffset.GetX(), paddingOffset.GetY(), frameSize.Width() + paddingOffset.GetX(),
             paddingOffset.GetY() + frameSize.Height());
-        canvas.ClipRect(clipRect, RSClipOp::CJMP_INTERSECT);
+        canvas.ClipRect(clipRect, RSClipOp::INTERSECT);
     }
 }
 } // namespace OHOS::Ace::NG

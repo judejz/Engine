@@ -47,7 +47,7 @@ void ScrollFadePainter::Paint(RSCanvas& canvas, const SizeF& size, const OffsetF
     canvas.DetachPen();
     canvas.AttachBrush(brush);
     canvas.Scale(1.0, scaleH);
-    canvas.ClipRect({ clipRect.Left(), clipRect.Top(), clipRect.Right(), clipRect.Bottom() }, RSClipOp::CJMP_INTERSECT);
+    canvas.ClipRect({ clipRect.Left(), clipRect.Top(), clipRect.Right(), clipRect.Bottom() }, RSClipOp::INTERSECT);
     canvas.DrawCircle({ center.GetX(), center.GetY() }, radius);
     canvas.DetachBrush();
     canvas.Restore();

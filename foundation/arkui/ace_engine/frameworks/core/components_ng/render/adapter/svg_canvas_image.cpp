@@ -39,7 +39,7 @@ void SvgCanvasImage::DrawRect(RSCanvas& canvas, const RSRect& /* srcRect */, con
     auto clipRect = RSRect(0, 0, dstRect.GetWidth(), dstRect.GetHeight());
     canvas.Save();
     canvas.Translate(dstRect.GetLeft(), dstRect.GetTop());
-    canvas.ClipRect(clipRect, RSClipOp::CJMP_INTERSECT);
+    canvas.ClipRect(clipRect, RSClipOp::INTERSECT);
     DrawToRSCanvas(canvas, dstRect, dstRect, BorderRadiusArray());
     canvas.Restore();
 }

@@ -20,14 +20,14 @@
 #include "core/components/common/layout/constants.h"
 
 namespace OHOS::Ace::NG {
-void SetNavRouteMode(CJMP_ArkUINodeHandle node, int32_t mode)
+void SetNavRouteMode(ArkUINodeHandle node, int32_t mode)
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_VOID(frameNode);
     NavRouterModelNG::SetNavRouteMode(frameNode, mode);
 }
 
-void ResetNavRouteMode(CJMP_ArkUINodeHandle node)
+void ResetNavRouteMode(ArkUINodeHandle node)
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_VOID(frameNode);

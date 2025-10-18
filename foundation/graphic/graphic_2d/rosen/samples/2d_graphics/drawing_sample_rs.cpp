@@ -299,7 +299,7 @@ void TestDrawImageRect(Canvas& canvas, uint32_t width, uint32_t height)
     Brush brush;
     brush.SetColor(Drawing::Color::COLOR_RED);
     canvas.AttachBrush(brush);
-    canvas.DrawImageRect(image, r1, r2, sampling, SrcRectConstraint::CJMP_STRICT_SRC_RECT_CONSTRAINT);
+    canvas.DrawImageRect(image, r1, r2, sampling, SrcRectConstraint::STRICT_SRC_RECT_CONSTRAINT);
 
     LOGI("------- TestDrawImageRect");
 }

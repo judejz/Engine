@@ -47,7 +47,7 @@ void ParseImage(CalcDimension* dimension, int32_t dimensionLength, const ArkUIIm
     }
 }
 
-void SetState(CJMP_ArkUINodeHandle node, int32_t state)
+void SetState(ArkUINodeHandle node, int32_t state)
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_VOID(frameNode);
@@ -61,14 +61,14 @@ void SetState(CJMP_ArkUINodeHandle node, int32_t state)
     ImageAnimatorModelNG::SetState(frameNode, value);
 }
 
-void ResetState(CJMP_ArkUINodeHandle node)
+void ResetState(ArkUINodeHandle node)
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_VOID(frameNode);
     ImageAnimatorModelNG::SetState(frameNode, static_cast<int32_t>(Animator::Status::IDLE));
 }
 
-void SetDuration(CJMP_ArkUINodeHandle node, int32_t duration)
+void SetDuration(ArkUINodeHandle node, int32_t duration)
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_VOID(frameNode);
@@ -78,7 +78,7 @@ void SetDuration(CJMP_ArkUINodeHandle node, int32_t duration)
     ImageAnimatorModelNG::SetDuration(frameNode, duration);
 }
 
-void SetFixedSize(CJMP_ArkUINodeHandle node, uint32_t fixedSize)
+void SetFixedSize(ArkUINodeHandle node, uint32_t fixedSize)
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_VOID(frameNode);
@@ -86,7 +86,7 @@ void SetFixedSize(CJMP_ArkUINodeHandle node, uint32_t fixedSize)
     ImageAnimatorModelNG::SetFixedSize(frameNode, static_cast<bool>(fixedSize));
 }
 
-void ResetFixedSize(CJMP_ArkUINodeHandle node)
+void ResetFixedSize(ArkUINodeHandle node)
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_VOID(frameNode);
@@ -94,7 +94,7 @@ void ResetFixedSize(CJMP_ArkUINodeHandle node)
     ImageAnimatorModelNG::SetFixedSize(frameNode, true);
 }
 
-void SetFillMode(CJMP_ArkUINodeHandle node, int32_t fillMode)
+void SetFillMode(ArkUINodeHandle node, int32_t fillMode)
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_VOID(frameNode);
@@ -107,28 +107,28 @@ void SetFillMode(CJMP_ArkUINodeHandle node, int32_t fillMode)
     ImageAnimatorModelNG::SetFillMode(frameNode, value);
 }
 
-void ResetFillMode(CJMP_ArkUINodeHandle node)
+void ResetFillMode(ArkUINodeHandle node)
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_VOID(frameNode);
     ImageAnimatorModelNG::SetFillMode(frameNode, static_cast<int32_t>(DEFAULT_FILL_MODE));
 }
 
-void SetReverse(CJMP_ArkUINodeHandle node, uint32_t value)
+void SetReverse(ArkUINodeHandle node, uint32_t value)
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_VOID(frameNode);
     ImageAnimatorModelNG::SetIsReverse(frameNode, static_cast<bool>(value));
 }
 
-void ResetReverse(CJMP_ArkUINodeHandle node)
+void ResetReverse(ArkUINodeHandle node)
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_VOID(frameNode);
     ImageAnimatorModelNG::SetIsReverse(frameNode, false);
 }
 
-void SetImages(CJMP_ArkUINodeHandle node, struct ArkUIImagePropertiesStruct* images, int32_t length)
+void SetImages(ArkUINodeHandle node, struct ArkUIImagePropertiesStruct* images, int32_t length)
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_VOID(frameNode);
@@ -153,14 +153,14 @@ void SetImages(CJMP_ArkUINodeHandle node, struct ArkUIImagePropertiesStruct* ima
     ImageAnimatorModelNG::SetImages(frameNode, imageList);
 }
 
-void ResetImages(CJMP_ArkUINodeHandle node)
+void ResetImages(ArkUINodeHandle node)
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_VOID(frameNode);
     ImageAnimatorModelNG::SetImages(frameNode, std::vector<ImageProperties>());
 }
 
-void SetImageAnimatorIteration(CJMP_ArkUINodeHandle node, int32_t value)
+void SetImageAnimatorIteration(ArkUINodeHandle node, int32_t value)
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_VOID(frameNode);
@@ -173,14 +173,14 @@ void SetImageAnimatorIteration(CJMP_ArkUINodeHandle node, int32_t value)
     ImageAnimatorModelNG::SetIteration(frameNode, iteration);
 }
 
-void ResetImageAnimatorIteration(CJMP_ArkUINodeHandle node)
+void ResetImageAnimatorIteration(ArkUINodeHandle node)
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_VOID(frameNode);
     ImageAnimatorModelNG::SetIteration(frameNode, DEFAULT_ITERATION);
 }
 
-void SetImageAnimatorSrc(CJMP_ArkUINodeHandle node, ArkUIImageFrameInfo* imageInfos, CJMP_ArkUI_Int32 size)
+void SetImageAnimatorSrc(ArkUINodeHandle node, ArkUIImageFrameInfo* imageInfos, ArkUI_Int32 size)
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_VOID(frameNode);
@@ -210,56 +210,56 @@ void SetImageAnimatorSrc(CJMP_ArkUINodeHandle node, ArkUIImageFrameInfo* imageIn
     ImageAnimatorModelNG::SetImages(frameNode, imageList);
 }
 
-void ResetDuration(CJMP_ArkUINodeHandle node)
+void ResetDuration(ArkUINodeHandle node)
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_VOID(frameNode);
     ImageAnimatorModelNG::SetDuration(frameNode, DEFAULT_DURATION);
 }
 
-ArkUI_Bool GetIsReverse(CJMP_ArkUINodeHandle node)
+ArkUI_Bool GetIsReverse(ArkUINodeHandle node)
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_RETURN(frameNode, false);
     return static_cast<ArkUI_Bool>(ImageAnimatorModelNG::IsReverse(frameNode));
 }
 
-int32_t GetDuration(CJMP_ArkUINodeHandle node)
+int32_t GetDuration(ArkUINodeHandle node)
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_RETURN(frameNode, DEFAULT_DURATION);
     return ImageAnimatorModelNG::GetDuration(frameNode);
 }
 
-int32_t GetState(CJMP_ArkUINodeHandle node)
+int32_t GetState(ArkUINodeHandle node)
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_RETURN(frameNode, DEFAULT_STATE);
     return ImageAnimatorModelNG::GetState(frameNode);
 }
 
-ArkUI_Bool GetIsFixedSize(CJMP_ArkUINodeHandle node)
+ArkUI_Bool GetIsFixedSize(ArkUINodeHandle node)
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_RETURN(frameNode, true);
     return static_cast<ArkUI_Bool>(ImageAnimatorModelNG::IsFixedSize(frameNode));
 }
 
-int32_t GetFillMode(CJMP_ArkUINodeHandle node)
+int32_t GetFillMode(ArkUINodeHandle node)
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_RETURN(frameNode, static_cast<int32_t>(DEFAULT_FILL_MODE));
     return ImageAnimatorModelNG::GetFillMode(frameNode);
 }
 
-int32_t GetIteration(CJMP_ArkUINodeHandle node)
+int32_t GetIteration(ArkUINodeHandle node)
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_RETURN(frameNode, DEFAULT_ITERATION);
     return ImageAnimatorModelNG::GetIteration(frameNode);
 }
 
-int32_t GetImagesSize(CJMP_ArkUINodeHandle node)
+int32_t GetImagesSize(ArkUINodeHandle node)
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_RETURN(frameNode, 0);
@@ -298,12 +298,12 @@ const CJUIImageAnimatorModifier* GetCJUIImageAnimatorModifier()
     return &modifier;
 }
 
-void SetImageAnimatorOnStart(CJMP_ArkUINodeHandle node, void* extraParam)
+void SetImageAnimatorOnStart(ArkUINodeHandle node, void* extraParam)
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_VOID(frameNode);
     auto onEvent = [node, extraParam]() {
-        CJMP_ArkUINodeEvent event;
+        ArkUINodeEvent event;
         event.kind = COMPONENT_ASYNC_EVENT;
         event.extraParam = reinterpret_cast<intptr_t>(extraParam);
         event.componentAsyncEvent.subKind = ON_IMAGE_ANIMATOR_ON_START;
@@ -312,12 +312,12 @@ void SetImageAnimatorOnStart(CJMP_ArkUINodeHandle node, void* extraParam)
     ImageAnimatorModelNG::SetOnStart(frameNode, std::move(onEvent));
 }
 
-void SetImageAnimatorOnPause(CJMP_ArkUINodeHandle node, void* extraParam)
+void SetImageAnimatorOnPause(ArkUINodeHandle node, void* extraParam)
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_VOID(frameNode);
     auto onEvent = [node, extraParam]() {
-        CJMP_ArkUINodeEvent event;
+        ArkUINodeEvent event;
         event.kind = COMPONENT_ASYNC_EVENT;
         event.extraParam = reinterpret_cast<intptr_t>(extraParam);
         event.componentAsyncEvent.subKind = ON_IMAGE_ANIMATOR_ON_PAUSE;
@@ -326,12 +326,12 @@ void SetImageAnimatorOnPause(CJMP_ArkUINodeHandle node, void* extraParam)
     ImageAnimatorModelNG::SetOnPause(frameNode, std::move(onEvent));
 }
 
-void SetImageAnimatorOnRepeat(CJMP_ArkUINodeHandle node, void* extraParam)
+void SetImageAnimatorOnRepeat(ArkUINodeHandle node, void* extraParam)
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_VOID(frameNode);
     auto onEvent = [node, extraParam]() {
-        CJMP_ArkUINodeEvent event;
+        ArkUINodeEvent event;
         event.kind = COMPONENT_ASYNC_EVENT;
         event.extraParam = reinterpret_cast<intptr_t>(extraParam);
         event.componentAsyncEvent.subKind = ON_IMAGE_ANIMATOR_ON_REPEAT;
@@ -340,12 +340,12 @@ void SetImageAnimatorOnRepeat(CJMP_ArkUINodeHandle node, void* extraParam)
     ImageAnimatorModelNG::SetOnRepeat(frameNode, std::move(onEvent));
 }
 
-void SetImageAnimatorOnCancel(CJMP_ArkUINodeHandle node, void* extraParam)
+void SetImageAnimatorOnCancel(ArkUINodeHandle node, void* extraParam)
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_VOID(frameNode);
     auto onEvent = [node, extraParam]() {
-        CJMP_ArkUINodeEvent event;
+        ArkUINodeEvent event;
         event.kind = COMPONENT_ASYNC_EVENT;
         event.extraParam = reinterpret_cast<intptr_t>(extraParam);
         event.componentAsyncEvent.subKind = ON_IMAGE_ANIMATOR_ON_CANCEL;
@@ -354,12 +354,12 @@ void SetImageAnimatorOnCancel(CJMP_ArkUINodeHandle node, void* extraParam)
     ImageAnimatorModelNG::SetOnCancel(frameNode, std::move(onEvent));
 }
 
-void SetImageAnimatorOnFinish(CJMP_ArkUINodeHandle node, void* extraParam)
+void SetImageAnimatorOnFinish(ArkUINodeHandle node, void* extraParam)
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_VOID(frameNode);
     auto onEvent = [node, extraParam]() {
-        CJMP_ArkUINodeEvent event;
+        ArkUINodeEvent event;
         event.kind = COMPONENT_ASYNC_EVENT;
         event.extraParam = reinterpret_cast<intptr_t>(extraParam);
         event.componentAsyncEvent.subKind = ON_IMAGE_ANIMATOR_ON_FINISH;
@@ -368,31 +368,31 @@ void SetImageAnimatorOnFinish(CJMP_ArkUINodeHandle node, void* extraParam)
     ImageAnimatorModelNG::SetOnFinish(frameNode, std::move(onEvent));
 }
 
-void ResetImageAnimatorOnStart(CJMP_ArkUINodeHandle node)
+void ResetImageAnimatorOnStart(ArkUINodeHandle node)
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_VOID(frameNode);
     ImageAnimatorModelNG::SetOnStart(frameNode, nullptr);
 }
-void ResetImageAnimatorOnPause(CJMP_ArkUINodeHandle node)
+void ResetImageAnimatorOnPause(ArkUINodeHandle node)
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_VOID(frameNode);
     ImageAnimatorModelNG::SetOnPause(frameNode, nullptr);
 }
-void ResetImageAnimatorOnRepeat(CJMP_ArkUINodeHandle node)
+void ResetImageAnimatorOnRepeat(ArkUINodeHandle node)
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_VOID(frameNode);
     ImageAnimatorModelNG::SetOnRepeat(frameNode, nullptr);
 }
-void ResetImageAnimatorOnCancel(CJMP_ArkUINodeHandle node)
+void ResetImageAnimatorOnCancel(ArkUINodeHandle node)
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_VOID(frameNode);
     ImageAnimatorModelNG::SetOnCancel(frameNode, nullptr);
 }
-void ResetImageAnimatorOnFinish(CJMP_ArkUINodeHandle node)
+void ResetImageAnimatorOnFinish(ArkUINodeHandle node)
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_VOID(frameNode);

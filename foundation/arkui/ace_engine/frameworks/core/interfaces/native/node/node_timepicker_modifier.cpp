@@ -39,14 +39,14 @@ const char DEFAULT_DELIMITER = '|';
 const std::vector<OHOS::Ace::FontStyle> FONT_STYLES = { OHOS::Ace::FontStyle::NORMAL, OHOS::Ace::FontStyle::ITALIC };
 std::string g_strValue;
 
-void SetTimepickerSelected(CJMP_ArkUINodeHandle node, ArkUI_Uint32 hour, ArkUI_Uint32 minute)
+void SetTimepickerSelected(ArkUINodeHandle node, ArkUI_Uint32 hour, ArkUI_Uint32 minute)
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_VOID(frameNode);
     TimePickerModelNG::SetSelectedTime(frameNode, PickerTime(hour, minute, 0));
 }
 
-void ResetTimepickerSelected(CJMP_ArkUINodeHandle node)
+void ResetTimepickerSelected(ArkUINodeHandle node)
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_VOID(frameNode);
@@ -58,21 +58,21 @@ void ResetTimepickerSelected(CJMP_ArkUINodeHandle node)
     TimePickerModelNG::SetSelectedTime(frameNode, pickerTime);
 }
 
-void SetTimepickerBackgroundColor(CJMP_ArkUINodeHandle node, uint32_t color)
+void SetTimepickerBackgroundColor(ArkUINodeHandle node, uint32_t color)
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_VOID(frameNode);
     TimePickerModelNG::SetBackgroundColor(frameNode, Color(color));
 }
 
-void ResetTimepickerBackgroundColor(CJMP_ArkUINodeHandle node)
+void ResetTimepickerBackgroundColor(ArkUINodeHandle node)
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_VOID(frameNode);
     TimePickerModelNG::SetBackgroundColor(frameNode, Color(DEFAULT_BG_COLOR));
 }
 
-void SetTimepickerTextStyle(CJMP_ArkUINodeHandle node, uint32_t color, const char* fontInfo, int32_t style)
+void SetTimepickerTextStyle(ArkUINodeHandle node, uint32_t color, const char* fontInfo, int32_t style)
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_VOID(frameNode);
@@ -102,7 +102,7 @@ void SetTimepickerTextStyle(CJMP_ArkUINodeHandle node, uint32_t color, const cha
     TimePickerModelNG::SetNormalTextStyle(frameNode, theme, textStyle);
 }
 
-void ResetTimepickerTextStyle(CJMP_ArkUINodeHandle node)
+void ResetTimepickerTextStyle(ArkUINodeHandle node)
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_VOID(frameNode);
@@ -116,7 +116,7 @@ void ResetTimepickerTextStyle(CJMP_ArkUINodeHandle node)
     TimePickerModelNG::SetNormalTextStyle(frameNode, pickerTheme, pickerTextStyle);
 }
 
-void SetTimepickerSelectedTextStyle(CJMP_ArkUINodeHandle node, uint32_t color, const char* fontInfo, int32_t style)
+void SetTimepickerSelectedTextStyle(ArkUINodeHandle node, uint32_t color, const char* fontInfo, int32_t style)
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_VOID(frameNode);
@@ -145,7 +145,7 @@ void SetTimepickerSelectedTextStyle(CJMP_ArkUINodeHandle node, uint32_t color, c
     TimePickerModelNG::SetSelectedTextStyle(frameNode, theme, textStyle);
 }
 
-void ResetTimepickerSelectedTextStyle(CJMP_ArkUINodeHandle node)
+void ResetTimepickerSelectedTextStyle(ArkUINodeHandle node)
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_VOID(frameNode);
@@ -159,7 +159,7 @@ void ResetTimepickerSelectedTextStyle(CJMP_ArkUINodeHandle node)
     TimePickerModelNG::SetSelectedTextStyle(frameNode, pickerTheme, pickerTextStyle);
 }
 
-void SetTimepickerDisappearTextStyle(CJMP_ArkUINodeHandle node, uint32_t color, const char* fontInfo, int32_t style)
+void SetTimepickerDisappearTextStyle(ArkUINodeHandle node, uint32_t color, const char* fontInfo, int32_t style)
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_VOID(frameNode);
@@ -189,7 +189,7 @@ void SetTimepickerDisappearTextStyle(CJMP_ArkUINodeHandle node, uint32_t color, 
     TimePickerModelNG::SetDisappearTextStyle(frameNode, theme, textStyle);
 }
 
-void ResetTimepickerDisappearTextStyle(CJMP_ArkUINodeHandle node)
+void ResetTimepickerDisappearTextStyle(ArkUINodeHandle node)
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_VOID(frameNode);
@@ -204,28 +204,28 @@ void ResetTimepickerDisappearTextStyle(CJMP_ArkUINodeHandle node)
     TimePickerModelNG::SetDisappearTextStyle(frameNode, pickerTheme, pickerTextStyle);
 }
 
-void SetTimepickerUseMilitaryTime(CJMP_ArkUINodeHandle node, int isUseMilitaryTime)
+void SetTimepickerUseMilitaryTime(ArkUINodeHandle node, int isUseMilitaryTime)
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_VOID(frameNode);
     TimePickerModelNG::SetHour24(frameNode, isUseMilitaryTime);
 }
 
-void ResetTimepickerUseMilitaryTime(CJMP_ArkUINodeHandle node)
+void ResetTimepickerUseMilitaryTime(ArkUINodeHandle node)
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_VOID(frameNode);
     TimePickerModelNG::SetHour24(frameNode, false);
 }
 
-void SetTimepickerLoop(CJMP_ArkUINodeHandle node, int isLoop)
+void SetTimepickerLoop(ArkUINodeHandle node, int isLoop)
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_VOID(frameNode);
     TimePickerModelNG::SetWheelModeEnabled(frameNode, isLoop);
 }
 
-void ResetTimepickerLoop(CJMP_ArkUINodeHandle node)
+void ResetTimepickerLoop(ArkUINodeHandle node)
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_VOID(frameNode);
@@ -233,7 +233,7 @@ void ResetTimepickerLoop(CJMP_ArkUINodeHandle node)
 }
 
 void SetTimepickerDateTimeOptions(
-    CJMP_ArkUINodeHandle node, CJMP_ArkUI_Int32 hourType, CJMP_ArkUI_Int32 minuteType, CJMP_ArkUI_Int32 secondType)
+    ArkUINodeHandle node, ArkUI_Int32 hourType, ArkUI_Int32 minuteType, ArkUI_Int32 secondType)
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_VOID(frameNode);
@@ -243,7 +243,7 @@ void SetTimepickerDateTimeOptions(
     TimePickerModelNG::SetDateTimeOptions(frameNode, hour, minute, second);
 }
 
-void ResetTimepickerDateTimeOptions(CJMP_ArkUINodeHandle node)
+void ResetTimepickerDateTimeOptions(ArkUINodeHandle node)
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_VOID(frameNode);
@@ -253,7 +253,7 @@ void ResetTimepickerDateTimeOptions(CJMP_ArkUINodeHandle node)
     TimePickerModelNG::SetDateTimeOptions(frameNode, hourType, minuteType, secondType);
 }
 
-ArkUI_CharPtr GetTimepickerSelectedTextStyle(CJMP_ArkUINodeHandle node)
+ArkUI_CharPtr GetTimepickerSelectedTextStyle(ArkUINodeHandle node)
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_RETURN(frameNode, "");
@@ -281,7 +281,7 @@ ArkUI_CharPtr GetTimepickerSelectedTextStyle(CJMP_ArkUINodeHandle node)
     return g_strValue.c_str();
 }
 
-ArkUI_CharPtr GetTimepickerTextStyle(CJMP_ArkUINodeHandle node)
+ArkUI_CharPtr GetTimepickerTextStyle(ArkUINodeHandle node)
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_RETURN(frameNode, "");
@@ -309,7 +309,7 @@ ArkUI_CharPtr GetTimepickerTextStyle(CJMP_ArkUINodeHandle node)
     return g_strValue.c_str();
 }
 
-ArkUI_CharPtr GetTimepickerDisappearTextStyle(CJMP_ArkUINodeHandle node)
+ArkUI_CharPtr GetTimepickerDisappearTextStyle(ArkUINodeHandle node)
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_RETURN(frameNode, "");
@@ -337,7 +337,7 @@ ArkUI_CharPtr GetTimepickerDisappearTextStyle(CJMP_ArkUINodeHandle node)
     return g_strValue.c_str();
 }
 
-ArkUI_CharPtr GetTimepickerSelected(CJMP_ArkUINodeHandle node)
+ArkUI_CharPtr GetTimepickerSelected(ArkUINodeHandle node)
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_RETURN(frameNode, "");
@@ -348,14 +348,14 @@ ArkUI_CharPtr GetTimepickerSelected(CJMP_ArkUINodeHandle node)
     return g_strValue.c_str();
 }
 
-ArkUI_Uint32 GetTimepickerBackgroundColor(CJMP_ArkUINodeHandle node)
+ArkUI_Uint32 GetTimepickerBackgroundColor(ArkUINodeHandle node)
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_RETURN(frameNode, ERROR_INT_CODE);
     return TimePickerModelNG::getTimepickerBackgroundColor(frameNode);
 }
 
-CJMP_ArkUI_Int32 GetTimepickerUseMilitaryTime(CJMP_ArkUINodeHandle node)
+ArkUI_Int32 GetTimepickerUseMilitaryTime(ArkUINodeHandle node)
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_RETURN(frameNode, ERROR_INT_CODE);
@@ -393,12 +393,12 @@ const CJUITimepickerModifier* GetCJUITimepickerModifier()
     return &modifier;
 }
 
-void SetTimePickerOnChange(CJMP_ArkUINodeHandle node, void* extraParam)
+void SetTimePickerOnChange(ArkUINodeHandle node, void* extraParam)
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_VOID(frameNode);
     auto onChange = [extraParam](const BaseEventInfo* info) {
-        CJMP_ArkUINodeEvent event;
+        ArkUINodeEvent event;
         event.kind = COMPONENT_ASYNC_EVENT;
         event.componentAsyncEvent.subKind = ON_TIME_PICKER_CHANGE;
         event.extraParam = reinterpret_cast<intptr_t>(extraParam);

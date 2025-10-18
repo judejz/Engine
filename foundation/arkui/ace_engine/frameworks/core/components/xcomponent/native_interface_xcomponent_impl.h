@@ -38,26 +38,26 @@ struct XComponentTouchPoint {
     float displayX = 0.0f;
     float displayY = 0.0f;
     OH_NativeXComponent_TouchPointToolType sourceToolType =
-        OH_NativeXComponent_TouchPointToolType::CJMP_NATIVEXCOMPONENT_TOOL_TYPE_UNKNOWN;
+        OH_NativeXComponent_TouchPointToolType::OH_NATIVEXCOMPONENT_TOOL_TYPE_UNKNOWN;
 };
 
 struct OH_NativeXComponent_KeyEvent {
-    CJMP_NativeXComponent_KeyAction action = CJMP_NativeXComponent_KeyAction::CJMP_NATIVEXCOMPONENT_KEY_ACTION_UNKNOWN;
-    CJMP_NativeXComponent_KeyCode code = CJMP_NativeXComponent_KeyCode::KEY_UNKNOWN;
+    OH_NativeXComponent_KeyAction action = OH_NativeXComponent_KeyAction::OH_NATIVEXCOMPONENT_KEY_ACTION_UNKNOWN;
+    OH_NativeXComponent_KeyCode code = OH_NativeXComponent_KeyCode::KEY_UNKNOWN;
     OH_NativeXComponent_EventSourceType sourceType =
-        OH_NativeXComponent_EventSourceType::CJMP_NATIVEXCOMPONENT_SOURCE_TYPE_UNKNOWN;
+        OH_NativeXComponent_EventSourceType::OH_NATIVEXCOMPONENT_SOURCE_TYPE_UNKNOWN;
     int64_t deviceId {};
     int64_t timestamp {};
 };
 
-using OnTouchIntercept_Callback = CJMP_HitTestMode (*)(OH_NativeXComponent*, CJMP_ArkUI_UIInputEvent*);
+using OnTouchIntercept_Callback = HitTestMode (*)(OH_NativeXComponent*, ArkUI_UIInputEvent*);
 
 namespace OHOS::Ace {
 class NativeXComponentImpl : public virtual AceType {
     DECLARE_ACE_TYPE(NativeXComponentImpl, AceType);
     using NativeXComponent_Callback = void (*)(OH_NativeXComponent*, void*);
     using NativeXComponent_UIEventCallback = void (*)(
-        OH_NativeXComponent*, CJMP_ArkUI_UIInputEvent*, CJMP_ArkUI_UIInputEvent_Type);
+        OH_NativeXComponent*, ArkUI_UIInputEvent*, ArkUI_UIInputEvent_Type);
     using SetExpectedRateRangeEvent_Callback = std::function<void()>;
     using SetOnFrameEvent_Callback = std::function<void()>;
     using SetUnregisterOnFrameEvent_Callback = std::function<void()>;
@@ -218,7 +218,7 @@ public:
 
     void SetToolType(size_t pointIndex, OH_NativeXComponent_TouchPointToolType toolType)
     {
-        if (pointIndex >= CJMP_MAX_TOUCH_POINTS_NUMBER || pointIndex >= touchPoints_.size()) {
+        if (pointIndex >= OH_MAX_TOUCH_POINTS_NUMBER || pointIndex >= touchPoints_.size()) {
             return;
         }
         touchPoints_[pointIndex].sourceToolType = toolType;
@@ -226,15 +226,15 @@ public:
 
     OH_NativeXComponent_TouchPointToolType GetToolType(size_t pointIndex) const
     {
-        if (pointIndex >= CJMP_MAX_TOUCH_POINTS_NUMBER || pointIndex >= touchPoints_.size()) {
-            return OH_NativeXComponent_TouchPointToolType::CJMP_NATIVEXCOMPONENT_TOOL_TYPE_UNKNOWN;
+        if (pointIndex >= OH_MAX_TOUCH_POINTS_NUMBER || pointIndex >= touchPoints_.size()) {
+            return OH_NativeXComponent_TouchPointToolType::OH_NATIVEXCOMPONENT_TOOL_TYPE_UNKNOWN;
         }
         return touchPoints_[pointIndex].sourceToolType;
     }
 
     float GetTiltX(size_t pointIndex) const
     {
-        if (pointIndex >= CJMP_MAX_TOUCH_POINTS_NUMBER || pointIndex >= touchPoints_.size()) {
+        if (pointIndex >= OH_MAX_TOUCH_POINTS_NUMBER || pointIndex >= touchPoints_.size()) {
             return 0.0f;
         }
         return touchPoints_[pointIndex].tiltX;
@@ -242,7 +242,7 @@ public:
 
     float GetTiltY(size_t pointIndex) const
     {
-        if (pointIndex >= CJMP_MAX_TOUCH_POINTS_NUMBER || pointIndex >= touchPoints_.size()) {
+        if (pointIndex >= OH_MAX_TOUCH_POINTS_NUMBER || pointIndex >= touchPoints_.size()) {
             return 0.0f;
         }
         return touchPoints_[pointIndex].tiltY;
@@ -250,7 +250,7 @@ public:
 
     float GetWindowX(size_t pointIndex) const
     {
-        if (pointIndex >= CJMP_MAX_TOUCH_POINTS_NUMBER || pointIndex >= touchPoints_.size()) {
+        if (pointIndex >= OH_MAX_TOUCH_POINTS_NUMBER || pointIndex >= touchPoints_.size()) {
             return 0.0f;
         }
         return touchPoints_[pointIndex].windowX;
@@ -258,7 +258,7 @@ public:
 
     float GetWindowY(size_t pointIndex) const
     {
-        if (pointIndex >= CJMP_MAX_TOUCH_POINTS_NUMBER || pointIndex >= touchPoints_.size()) {
+        if (pointIndex >= OH_MAX_TOUCH_POINTS_NUMBER || pointIndex >= touchPoints_.size()) {
             return 0.0f;
         }
         return touchPoints_[pointIndex].windowY;
@@ -266,7 +266,7 @@ public:
 
     float GetDisplayX(size_t pointIndex) const
     {
-        if (pointIndex >= CJMP_MAX_TOUCH_POINTS_NUMBER || pointIndex >= touchPoints_.size()) {
+        if (pointIndex >= OH_MAX_TOUCH_POINTS_NUMBER || pointIndex >= touchPoints_.size()) {
             return 0.0f;
         }
         return touchPoints_[pointIndex].displayX;
@@ -274,7 +274,7 @@ public:
 
     float GetDisplayY(size_t pointIndex) const
     {
-        if (pointIndex >= CJMP_MAX_TOUCH_POINTS_NUMBER || pointIndex >= touchPoints_.size()) {
+        if (pointIndex >= OH_MAX_TOUCH_POINTS_NUMBER || pointIndex >= touchPoints_.size()) {
             return 0.0f;
         }
         return touchPoints_[pointIndex].displayY;
@@ -451,7 +451,7 @@ private:
     void* container_ = nullptr;
     bool needSoftKeyboard_ = false;
     std::pair<int32_t, OH_NativeXComponent_EventSourceType> curSourceType_ { -1,
-        OH_NativeXComponent_EventSourceType::CJMP_NATIVEXCOMPONENT_SOURCE_TYPE_UNKNOWN };
+        OH_NativeXComponent_EventSourceType::OH_NATIVEXCOMPONENT_SOURCE_TYPE_UNKNOWN };
 };
 } // namespace OHOS::Ace
 
@@ -487,10 +487,10 @@ struct OH_NativeXComponent {
     int32_t AttachNativeRootNode(void* root);
     int32_t DetachNativeRootNode(void* root);
     int32_t RegisterUIAxisEventCallback(
-        void (*callback)(OH_NativeXComponent* component, CJMP_ArkUI_UIInputEvent* event, CJMP_ArkUI_UIInputEvent_Type type));
+        void (*callback)(OH_NativeXComponent* component, ArkUI_UIInputEvent* event, ArkUI_UIInputEvent_Type type));
     int32_t SetNeedSoftKeyboard(bool needSoftKeyboard);
     int32_t RegisterOnTouchInterceptCallback(
-        CJMP_HitTestMode (*callback)(OH_NativeXComponent* component, CJMP_ArkUI_UIInputEvent* event));
+        HitTestMode (*callback)(OH_NativeXComponent* component, ArkUI_UIInputEvent* event));
     int32_t GetSourceType(int32_t pointId, OH_NativeXComponent_EventSourceType* sourceType);
 
 private:

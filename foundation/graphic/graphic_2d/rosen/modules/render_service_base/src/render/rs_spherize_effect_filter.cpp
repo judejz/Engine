@@ -128,7 +128,7 @@ void RSSpherizeEffectFilter::DrawImageRect(Drawing::Canvas& canvas, const std::s
     path.CubicTo(ctrlPoints[7], ctrlPoints[8], ctrlPoints[9]);
     // The 0th, 10th, and 11th control points are connected to represent the left edge.
     path.CubicTo(ctrlPoints[10], ctrlPoints[11], ctrlPoints[0]);
-    canvas.ClipPath(path, Drawing::ClipOp::CJMP_INTERSECT, true);
+    canvas.ClipPath(path, Drawing::ClipOp::INTERSECT, true);
     canvas.DrawPatch(ctrlPoints, nullptr, texCoords, Drawing::BlendMode::SRC_OVER);
     canvas.DetachBrush();
 }

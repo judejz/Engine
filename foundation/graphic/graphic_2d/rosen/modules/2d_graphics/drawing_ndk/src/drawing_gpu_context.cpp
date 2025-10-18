@@ -21,26 +21,26 @@ using namespace OHOS;
 using namespace Rosen;
 using namespace Drawing;
 
-static GPUContext* CastToGPUContext(CJMP_Drawing_GpuContext* cGpuContext)
+static GPUContext* CastToGPUContext(OH_Drawing_GpuContext* cGpuContext)
 {
     return reinterpret_cast<GPUContext*>(cGpuContext);
 }
 
-CJMP_Drawing_GpuContext* CJMP_Drawing_GpuContextCreateFromGL(CJMP_Drawing_GpuContextOptions ops)
+OH_Drawing_GpuContext* OH_Drawing_GpuContextCreateFromGL(OH_Drawing_GpuContextOptions ops)
 {
     GPUContextOptions contextOps;
     contextOps.SetAllowPathMaskCaching(ops.allowPathMaskCaching);
     GPUContext* context = new GPUContext();
     bool isSuccess = context->BuildFromGL(contextOps);
     if (isSuccess) {
-        return (CJMP_Drawing_GpuContext*)context;
+        return (OH_Drawing_GpuContext*)context;
     }
     delete context;
     context = nullptr;
     return nullptr;
 }
 
-void CJMP_Drawing_GpuContextDestroy(CJMP_Drawing_GpuContext* cGpuContext)
+void OH_Drawing_GpuContextDestroy(OH_Drawing_GpuContext* cGpuContext)
 {
     if (cGpuContext == nullptr) {
         return;

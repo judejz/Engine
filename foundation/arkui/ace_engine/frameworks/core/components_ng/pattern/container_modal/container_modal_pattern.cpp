@@ -553,7 +553,7 @@ void ContainerModalPattern::SetContainerModalTitleVisible(bool customTitleSetted
 
     auto buttonsRow = GetControlButtonRow();
     CHECK_NULL_VOID(buttonsRow);
-    buttonsRow->SetHitTestMode(CJMP_HitTestMode::HTMTRANSPARENT_SELF);
+    buttonsRow->SetHitTestMode(HitTestMode::HTMTRANSPARENT_SELF);
     UpdateGestureRowVisible();
     TrimFloatingWindowLayout();
 }

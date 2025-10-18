@@ -22,26 +22,26 @@
 namespace OHOS::Ace::NG::NodeModifier {
 const ArkUITextAreaModifier* GetTextAreaModifier();
 const CJUITextAreaModifier* GetCJUITextAreaModifier();
-void SetOnTextAreaChange(CJMP_ArkUINodeHandle node, void* extraParam);
-void SetOnTextAreaPaste(CJMP_ArkUINodeHandle node, void* extraParam);
-void SetOnTextAreaSelectionChange(CJMP_ArkUINodeHandle node, void* extraParam);
-void SetOnTextAreaEditChange(CJMP_ArkUINodeHandle node, void* extraParam);
-void SetOnTextAreaContentSizeChange(CJMP_ArkUINodeHandle node, void* extraParam);
-void SetOnTextAreaInputFilterError(CJMP_ArkUINodeHandle node, void* extraParam);
-void SetTextAreaOnTextContentScroll(CJMP_ArkUINodeHandle node, void* extraParam);
-void SetTextAreaOnSubmit(CJMP_ArkUINodeHandle node, void* extraParam);
+void SetOnTextAreaChange(ArkUINodeHandle node, void* extraParam);
+void SetOnTextAreaPaste(ArkUINodeHandle node, void* extraParam);
+void SetOnTextAreaSelectionChange(ArkUINodeHandle node, void* extraParam);
+void SetOnTextAreaEditChange(ArkUINodeHandle node, void* extraParam);
+void SetOnTextAreaContentSizeChange(ArkUINodeHandle node, void* extraParam);
+void SetOnTextAreaInputFilterError(ArkUINodeHandle node, void* extraParam);
+void SetTextAreaOnTextContentScroll(ArkUINodeHandle node, void* extraParam);
+void SetTextAreaOnSubmit(ArkUINodeHandle node, void* extraParam);
 
-void ResetOnTextAreaChange(CJMP_ArkUINodeHandle node);
-void ResetOnTextAreaPaste(CJMP_ArkUINodeHandle node);
-void ResetOnTextAreaSelectionChange(CJMP_ArkUINodeHandle node);
-void ResetOnTextAreaEditChange(CJMP_ArkUINodeHandle node);
-void ResetOnTextAreaContentSizeChange(CJMP_ArkUINodeHandle node);
-void ResetOnTextAreaInputFilterError(CJMP_ArkUINodeHandle node);
-void ResetTextAreaOnTextContentScroll(CJMP_ArkUINodeHandle node);
-void ResetTextAreaOnSubmit(CJMP_ArkUINodeHandle node);
-void SetTextAreaOnWillInsertValue(CJMP_ArkUINodeHandle node, void* extraParam);
-void SetTextAreaOnDidInsertValue(CJMP_ArkUINodeHandle node, void* extraParam);
-void SetTextAreaOnWillDeleteValue(CJMP_ArkUINodeHandle node, void* extraParam);
-void SetTextAreaOnDidDeleteValue(CJMP_ArkUINodeHandle node, void* extraParam);
+void ResetOnTextAreaChange(ArkUINodeHandle node);
+void ResetOnTextAreaPaste(ArkUINodeHandle node);
+void ResetOnTextAreaSelectionChange(ArkUINodeHandle node);
+void ResetOnTextAreaEditChange(ArkUINodeHandle node);
+void ResetOnTextAreaContentSizeChange(ArkUINodeHandle node);
+void ResetOnTextAreaInputFilterError(ArkUINodeHandle node);
+void ResetTextAreaOnTextContentScroll(ArkUINodeHandle node);
+void ResetTextAreaOnSubmit(ArkUINodeHandle node);
+void SetTextAreaOnWillInsertValue(ArkUINodeHandle node, void* extraParam);
+void SetTextAreaOnDidInsertValue(ArkUINodeHandle node, void* extraParam);
+void SetTextAreaOnWillDeleteValue(ArkUINodeHandle node, void* extraParam);
+void SetTextAreaOnDidDeleteValue(ArkUINodeHandle node, void* extraParam);
 } // namespace OHOS::Ace::NG::NodeModifier
 #endif

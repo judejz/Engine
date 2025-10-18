@@ -224,7 +224,7 @@ void SecurityUIExtensionPattern::OnConnect()
     contentNode_ = FrameNode::CreateFrameNode(
         V2::UI_EXTENSION_SURFACE_TAG, ElementRegister::GetInstance()->MakeUniqueId(), AceType::MakeRefPtr<Pattern>());
     contentNode_->GetLayoutProperty()->UpdateMeasureType(MeasureType::MATCH_PARENT);
-    contentNode_->SetHitTestMode(CJMP_HitTestMode::HTMNONE);
+    contentNode_->SetHitTestMode(HitTestMode::HTMNONE);
     auto host = GetHost();
     CHECK_NULL_VOID(host);
     auto&& opts = host->GetLayoutProperty()->GetSafeAreaExpandOpts();

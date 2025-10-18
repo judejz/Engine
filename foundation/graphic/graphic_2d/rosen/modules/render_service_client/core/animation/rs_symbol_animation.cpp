@@ -28,8 +28,8 @@ static const std::string ALPHA_PROP = "alpha";
 static const size_t PROPERTIES = 2;       // symbol animation property contains two values, change from one to the other
 static const unsigned int PROP_START = 0; // symbol animation property contains two values, change from START to the END
 static const unsigned int PROP_END = 1;   // symbol animation property contains two values, change from START to the END
-static const unsigned int CJMP_NODE_WIDTH = 2;
-static const unsigned int CJMP_NODE_HEIGHT = 3;
+static const unsigned int NODE_WIDTH = 2;
+static const unsigned int NODE_HEIGHT = 3;
 static const int INVALID_STATUS = -1; // invalid status label
 static const int APPEAR_STATUS = 1;   // appear status label
 
@@ -274,7 +274,7 @@ bool RSSymbolAnimation::SetReplaceAppear(
         }
         if (!SetSymbolGeometry(
                 canvasNode, Vector4f(offsets[0], offsets[1], // 0: offsetX of newNode 1: offsetY
-                                symbolNode.nodeBoundary[CJMP_NODE_WIDTH], symbolNode.nodeBoundary[CJMP_NODE_HEIGHT]))) {
+                                symbolNode.nodeBoundary[NODE_WIDTH], symbolNode.nodeBoundary[NODE_HEIGHT]))) {
             continue;
         }
         rsNode_->AddChild(canvasNode, -1);
@@ -389,7 +389,7 @@ bool RSSymbolAnimation::SetPublicAnimation(
         }
         if (!SetSymbolGeometry(
                 canvasNode, Vector4f(offsets[0], offsets[1], // 0: offsetX of newNode 1: offsetY
-                                symbolNode.nodeBoundary[CJMP_NODE_WIDTH], symbolNode.nodeBoundary[CJMP_NODE_HEIGHT]))) {
+                                symbolNode.nodeBoundary[NODE_WIDTH], symbolNode.nodeBoundary[NODE_HEIGHT]))) {
             return false;
         }
         rsNode_->AddChild(canvasNode, -1);
@@ -528,7 +528,7 @@ void RSSymbolAnimation::GroupDrawing(const std::shared_ptr<RSCanvasNode>& canvas
 
     // drawing a symbol or a path group
     auto recordingCanvas =
-        canvasNode->BeginRecording(symbolNode.nodeBoundary[CJMP_NODE_WIDTH], symbolNode.nodeBoundary[CJMP_NODE_HEIGHT]);
+        canvasNode->BeginRecording(symbolNode.nodeBoundary[NODE_WIDTH], symbolNode.nodeBoundary[NODE_HEIGHT]);
     if (isMultiLayer) {
         DrawPathOnCanvas(recordingCanvas, symbolNode, offsets);
     } else {

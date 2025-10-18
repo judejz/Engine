@@ -40,7 +40,7 @@ constexpr int Y_MD = 8;
 constexpr int Y_LG = 9;
 constexpr int Y_XL = 10;
 constexpr int Y_XXL = 11;
-void SetAlignItems(CJMP_ArkUINodeHandle node, int32_t alignItems)
+void SetAlignItems(ArkUINodeHandle node, int32_t alignItems)
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_VOID(frameNode);
@@ -48,7 +48,7 @@ void SetAlignItems(CJMP_ArkUINodeHandle node, int32_t alignItems)
     GridRowModelNG::SetAlignItems(frameNode, alignItemsValue);
 }
 
-void ResetAlignItems(CJMP_ArkUINodeHandle node)
+void ResetAlignItems(ArkUINodeHandle node)
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_VOID(frameNode);
@@ -91,7 +91,7 @@ void InheritGridRowOption(const RefPtr<OHOS::Ace::V2::GridContainerSize>& gridCo
     gridContainerSize->xxl = containerSizeArray[XXL];
 }
 
-void SetDirection(CJMP_ArkUINodeHandle node, int32_t direction)
+void SetDirection(ArkUINodeHandle node, int32_t direction)
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_VOID(frameNode);
@@ -100,7 +100,7 @@ void SetDirection(CJMP_ArkUINodeHandle node, int32_t direction)
     GridRowModelNG::SetDirection(frameNode, parsedDirection);
 }
 
-void ResetDirection(CJMP_ArkUINodeHandle node)
+void ResetDirection(ArkUINodeHandle node)
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_VOID(frameNode);
@@ -109,7 +109,7 @@ void ResetDirection(CJMP_ArkUINodeHandle node)
 }
 
 void SetBreakpoints(
-    CJMP_ArkUINodeHandle node, int32_t reference, const ArkUI_Float32* pointValues, const char* pointStr[], int32_t size)
+    ArkUINodeHandle node, int32_t reference, const ArkUI_Float32* pointValues, const char* pointStr[], int32_t size)
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_VOID(frameNode);
@@ -131,7 +131,7 @@ void SetBreakpoints(
     GridRowModelNG::SetBreakpoints(frameNode, parsedBreakpoints);
 }
 
-void ResetBreakpoints(CJMP_ArkUINodeHandle node)
+void ResetBreakpoints(ArkUINodeHandle node)
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_VOID(frameNode);
@@ -139,7 +139,7 @@ void ResetBreakpoints(CJMP_ArkUINodeHandle node)
     GridRowModelNG::SetBreakpoints(frameNode, parsedBreakpoints);
 }
 
-void SetColumns(CJMP_ArkUINodeHandle node, int32_t* containerSizeArray, int32_t size)
+void SetColumns(ArkUINodeHandle node, int32_t* containerSizeArray, int32_t size)
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_VOID(frameNode);
@@ -148,7 +148,7 @@ void SetColumns(CJMP_ArkUINodeHandle node, int32_t* containerSizeArray, int32_t 
     GridRowModelNG::SetColumns(frameNode, parsedColumns);
 }
 
-void ResetColumns(CJMP_ArkUINodeHandle node)
+void ResetColumns(ArkUINodeHandle node)
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_VOID(frameNode);
@@ -156,7 +156,7 @@ void ResetColumns(CJMP_ArkUINodeHandle node)
     GridRowModelNG::SetColumns(frameNode, parsedColumns);
 }
 
-void SetGutter(CJMP_ArkUINodeHandle node, int32_t* containerSizeArray, int32_t size)
+void SetGutter(ArkUINodeHandle node, int32_t* containerSizeArray, int32_t size)
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_VOID(frameNode);
@@ -166,7 +166,7 @@ void SetGutter(CJMP_ArkUINodeHandle node, int32_t* containerSizeArray, int32_t s
     GridRowModelNG::SetGutter(frameNode, parsedGutter);
 }
 
-void ResetGutter(CJMP_ArkUINodeHandle node)
+void ResetGutter(ArkUINodeHandle node)
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_VOID(frameNode);
@@ -174,7 +174,7 @@ void ResetGutter(CJMP_ArkUINodeHandle node)
     GridRowModelNG::SetGutter(frameNode, parsedGutter);
 }
 
-void SetOnBreakpointChange(CJMP_ArkUINodeHandle node, void* callback)
+void SetOnBreakpointChange(ArkUINodeHandle node, void* callback)
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_VOID(frameNode);
@@ -186,7 +186,7 @@ void SetOnBreakpointChange(CJMP_ArkUINodeHandle node, void* callback)
     }
 }
 
-void ResetOnBreakpointChange(CJMP_ArkUINodeHandle node)
+void ResetOnBreakpointChange(ArkUINodeHandle node)
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_VOID(frameNode);

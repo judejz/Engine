@@ -92,6 +92,6 @@ RSPropertyDrawable::DrawablePtr RSClipFrameDrawable::Generate(const RSRenderCont
 void RSClipFrameDrawable::Draw(const RSRenderContent& content, RSPaintFilterCanvas& canvas) const
 {
     canvas.ClipRect(RSPropertiesPainter::Rect2DrawingRect(content.GetRenderProperties().GetFrameRect()),
-        Drawing::ClipOp::CJMP_INTERSECT, false);
+        Drawing::ClipOp::INTERSECT, false);
 }
 } // namespace OHOS::Rosen

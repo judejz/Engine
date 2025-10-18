@@ -59,9 +59,9 @@ SwiperModel* SwiperModel::GetInstance()
 
 namespace OHOS::Ace::NG {
 typedef enum {
-    CJMP_ARKUI_SWIPER_ARROW_HIDE = 0,
-    CJMP_ARKUI_SWIPER_ARROW_SHOW,
-    CJMP_ARKUI_SWIPER_ARROW_SHOW_ON_HOVER,
+    ARKUI_SWIPER_ARROW_HIDE = 0,
+    ARKUI_SWIPER_ARROW_SHOW,
+    ARKUI_SWIPER_ARROW_SHOW_ON_HOVER,
 } SwiperArrow;
 
 RefPtr<SwiperController> SwiperModelNG::Create()
@@ -771,12 +771,12 @@ int SwiperModelNG::GetShowDisplayArrow(FrameNode* frameNode)
     ACE_GET_NODE_LAYOUT_PROPERTY_WITH_DEFAULT_VALUE(SwiperLayoutProperty, HoverShow, hoverShow, frameNode, hoverShow);
     int ArrowType = 0;
     if (show && hoverShow) {
-        return ArrowType = static_cast<int>(SwiperArrow::CJMP_ARKUI_SWIPER_ARROW_SHOW_ON_HOVER);
+        return ArrowType = static_cast<int>(SwiperArrow::ARKUI_SWIPER_ARROW_SHOW_ON_HOVER);
     }
     if (show) {
-        ArrowType = static_cast<int>(SwiperArrow::CJMP_ARKUI_SWIPER_ARROW_SHOW);
+        ArrowType = static_cast<int>(SwiperArrow::ARKUI_SWIPER_ARROW_SHOW);
     } else {
-        ArrowType = static_cast<int>(SwiperArrow::CJMP_ARKUI_SWIPER_ARROW_HIDE);
+        ArrowType = static_cast<int>(SwiperArrow::ARKUI_SWIPER_ARROW_HIDE);
     }
     return ArrowType;
 }

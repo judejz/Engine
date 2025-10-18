@@ -13,8 +13,8 @@
  * limitations under the License.
  */
 
-#ifndef CJMP_C_INCLUDE_DRAWING_PIXEL_MAP_H
-#define CJMP_C_INCLUDE_DRAWING_PIXEL_MAP_H
+#ifndef C_INCLUDE_DRAWING_PIXEL_MAP_H
+#define C_INCLUDE_DRAWING_PIXEL_MAP_H
 
 /**
  * @addtogroup Drawing
@@ -55,40 +55,40 @@ struct NativePixelMap_;
  * @since 12
  * @version 1.0
  */
-struct CJMP_PixelmapNative;
+struct OH_PixelmapNative;
 
 /**
- * @brief Gets an <b>CJMP_Drawing_PixelMap</b> object.
+ * @brief Gets an <b>OH_Drawing_PixelMap</b> object.
  *
  * @syscap SystemCapability.Graphic.Graphic2D.NativeDrawing
  * @param NativePixelMap_ Indicates a pointer to an native pixelmap supported by image framework.
- * @return Returns the pointer to the <b>CJMP_Drawing_PixelMap</b> object.
+ * @return Returns the pointer to the <b>OH_Drawing_PixelMap</b> object.
  * @since 12
  * @version 1.0
  */
-CJMP_Drawing_PixelMap* CJMP_Drawing_PixelMapGetFromNativePixelMap(NativePixelMap_*);
+OH_Drawing_PixelMap* OH_Drawing_PixelMapGetFromNativePixelMap(NativePixelMap_*);
 
 /**
- * @brief Gets an <b>CJMP_Drawing_PixelMap</b> object.
+ * @brief Gets an <b>OH_Drawing_PixelMap</b> object.
  *
  * @syscap SystemCapability.Graphic.Graphic2D.NativeDrawing
- * @param CJMP_PixelmapNative Indicates a pointer to the <b>CJMP_PixelmapNative</b> object supported by image framework.
- * @return Returns the pointer to the <b>CJMP_Drawing_PixelMap</b> object.
+ * @param OH_PixelmapNative Indicates a pointer to the <b>OH_PixelmapNative</b> object supported by image framework.
+ * @return Returns the pointer to the <b>OH_Drawing_PixelMap</b> object.
  * @since 12
  * @version 1.0
  */
-CJMP_Drawing_PixelMap* CJMP_Drawing_PixelMapGetFromOhPixelMapNative(CJMP_PixelmapNative*);
+OH_Drawing_PixelMap* OH_Drawing_PixelMapGetFromOhPixelMapNative(OH_PixelmapNative*);
 
 /**
- * @brief Dissolves the relationship between <b>CJMP_Drawing_PixelMap</b> object and <b>NativePixelMap_</b> or
-          <b>CJMP_PixelmapNative</b> which is build by 'GetFrom' function.
+ * @brief Dissolves the relationship between <b>OH_Drawing_PixelMap</b> object and <b>NativePixelMap_</b> or
+          <b>OH_PixelmapNative</b> which is build by 'GetFrom' function.
  *
  * @syscap SystemCapability.Graphic.Graphic2D.NativeDrawing
- * @param CJMP_Drawing_PixelMap Indicates a pointer to the <b>CJMP_Drawing_PixelMap</b>.
+ * @param OH_Drawing_PixelMap Indicates a pointer to the <b>OH_Drawing_PixelMap</b>.
  * @since 12
  * @version 1.0
  */
-void CJMP_Drawing_PixelMapDissolve(CJMP_Drawing_PixelMap*);
+void OH_Drawing_PixelMapDissolve(OH_Drawing_PixelMap*);
 
 #ifdef __cplusplus
 }

@@ -51,7 +51,7 @@ bool isHistoryCTouchEventParamValid(const ArkUITouchEvent* touchEvent, uint32_t 
     return true;
 }
 
-int32_t CJMP_ArkUI_UIInputEvent_GetType(const CJMP_ArkUI_UIInputEvent* event)
+int32_t OH_ArkUI_UIInputEvent_GetType(const ArkUI_UIInputEvent* event)
 {
     if (!event) {
         return 0;
@@ -59,7 +59,7 @@ int32_t CJMP_ArkUI_UIInputEvent_GetType(const CJMP_ArkUI_UIInputEvent* event)
     return event->inputType;
 }
 
-int32_t CJMP_ArkUI_UIInputEvent_GetAction(const CJMP_ArkUI_UIInputEvent* event)
+int32_t OH_ArkUI_UIInputEvent_GetAction(const ArkUI_UIInputEvent* event)
 {
     if (!event) {
         return -1;
@@ -85,59 +85,59 @@ int32_t CJMP_ArkUI_UIInputEvent_GetAction(const CJMP_ArkUI_UIInputEvent* event)
     return -1;
 }
 
-int32_t CJMP_ArkUI_UIInputEvent_GetSourceType(const CJMP_ArkUI_UIInputEvent* event)
+int32_t OH_ArkUI_UIInputEvent_GetSourceType(const ArkUI_UIInputEvent* event)
 {
     if (!event) {
-        return static_cast<int32_t>(CJMP_UI_INPUT_EVENT_SOURCE_TYPE_UNKNOWN);
+        return static_cast<int32_t>(UI_INPUT_EVENT_SOURCE_TYPE_UNKNOWN);
     }
     switch (event->eventTypeId) {
         case C_TOUCH_EVENT_ID: {
             const auto* touchEvent = reinterpret_cast<ArkUITouchEvent*>(event->inputEvent);
             if (!touchEvent) {
-                return static_cast<int32_t>(CJMP_UI_INPUT_EVENT_SOURCE_TYPE_UNKNOWN);
+                return static_cast<int32_t>(UI_INPUT_EVENT_SOURCE_TYPE_UNKNOWN);
             }
             return touchEvent->sourceType;
         }
         case C_MOUSE_EVENT_ID: {
             const auto* mouseEvent = reinterpret_cast<ArkUIMouseEvent*>(event->inputEvent);
             if (!mouseEvent) {
-                return static_cast<int32_t>(CJMP_UI_INPUT_EVENT_SOURCE_TYPE_UNKNOWN);
+                return static_cast<int32_t>(UI_INPUT_EVENT_SOURCE_TYPE_UNKNOWN);
             }
             return mouseEvent->sourceType;
         }
         default:
             break;
     }
-    return static_cast<int32_t>(CJMP_UI_INPUT_EVENT_SOURCE_TYPE_UNKNOWN);
+    return static_cast<int32_t>(UI_INPUT_EVENT_SOURCE_TYPE_UNKNOWN);
 }
 
-int32_t CJMP_ArkUI_UIInputEvent_GetToolType(const CJMP_ArkUI_UIInputEvent* event)
+int32_t OH_ArkUI_UIInputEvent_GetToolType(const ArkUI_UIInputEvent* event)
 {
     if (!event) {
-        return static_cast<int32_t>(CJMP_UI_INPUT_EVENT_TOOL_TYPE_UNKNOWN);
+        return static_cast<int32_t>(UI_INPUT_EVENT_TOOL_TYPE_UNKNOWN);
     }
     switch (event->eventTypeId) {
         case C_TOUCH_EVENT_ID: {
             const auto* touchEvent = reinterpret_cast<ArkUITouchEvent*>(event->inputEvent);
             if (!touchEvent) {
-                return static_cast<int32_t>(CJMP_UI_INPUT_EVENT_TOOL_TYPE_UNKNOWN);
+                return static_cast<int32_t>(UI_INPUT_EVENT_TOOL_TYPE_UNKNOWN);
             }
             return OHOS::Ace::NodeModel::ConvertToCInputEventToolType(touchEvent->actionTouchPoint.toolType);
         }
         case C_MOUSE_EVENT_ID: {
             const auto* mouseEvent = reinterpret_cast<ArkUIMouseEvent*>(event->inputEvent);
             if (!mouseEvent) {
-                return static_cast<int32_t>(CJMP_UI_INPUT_EVENT_TOOL_TYPE_UNKNOWN);
+                return static_cast<int32_t>(UI_INPUT_EVENT_TOOL_TYPE_UNKNOWN);
             }
             return OHOS::Ace::NodeModel::ConvertToCInputEventToolType(mouseEvent->actionTouchPoint.toolType);
         }
         default:
             break;
     }
-    return static_cast<int32_t>(CJMP_UI_INPUT_EVENT_TOOL_TYPE_UNKNOWN);
+    return static_cast<int32_t>(UI_INPUT_EVENT_TOOL_TYPE_UNKNOWN);
 }
 
-int64_t CJMP_ArkUI_UIInputEvent_GetEventTime(const CJMP_ArkUI_UIInputEvent* event)
+int64_t OH_ArkUI_UIInputEvent_GetEventTime(const ArkUI_UIInputEvent* event)
 {
     if (!event) {
         return 0;
@@ -153,7 +153,7 @@ int64_t CJMP_ArkUI_UIInputEvent_GetEventTime(const CJMP_ArkUI_UIInputEvent* even
         case TOUCH_EVENT_ID: {
             const auto* uiEvent = reinterpret_cast<const OHOS::Ace::UIInputEvent*>(event->inputEvent);
             if (!uiEvent) {
-                LOGE("The parameter of CJMP_ArkUI_UIInputEvent_GetEventTime is invalid");
+                LOGE("The parameter of OH_ArkUI_UIInputEvent_GetEventTime is invalid");
                 return 0;
             }
             return uiEvent->time.time_since_epoch().count();
@@ -161,7 +161,7 @@ int64_t CJMP_ArkUI_UIInputEvent_GetEventTime(const CJMP_ArkUI_UIInputEvent* even
         case AXIS_EVENT_ID: {
             const auto* uiEvent = reinterpret_cast<const OHOS::Ace::UIInputEvent*>(event->inputEvent);
             if (!uiEvent) {
-                LOGE("The parameter of CJMP_ArkUI_UIInputEvent_GetEventTime is invalid");
+                LOGE("The parameter of OH_ArkUI_UIInputEvent_GetEventTime is invalid");
                 return 0;
             }
             return uiEvent->time.time_since_epoch().count();
@@ -179,7 +179,7 @@ int64_t CJMP_ArkUI_UIInputEvent_GetEventTime(const CJMP_ArkUI_UIInputEvent* even
     return 0;
 }
 
-uint32_t CJMP_ArkUI_PointerEvent_GetPointerCount(const CJMP_ArkUI_UIInputEvent* event)
+uint32_t OH_ArkUI_PointerEvent_GetPointerCount(const ArkUI_UIInputEvent* event)
 {
     if (!event) {
         return 0;
@@ -205,7 +205,7 @@ uint32_t CJMP_ArkUI_PointerEvent_GetPointerCount(const CJMP_ArkUI_UIInputEvent* 
     return 0;
 }
 
-int32_t CJMP_ArkUI_PointerEvent_GetPointerId(const CJMP_ArkUI_UIInputEvent* event, uint32_t pointerIndex)
+int32_t OH_ArkUI_PointerEvent_GetPointerId(const ArkUI_UIInputEvent* event, uint32_t pointerIndex)
 {
     if (!event) {
         return 0;
@@ -231,7 +231,7 @@ int32_t CJMP_ArkUI_PointerEvent_GetPointerId(const CJMP_ArkUI_UIInputEvent* even
     return 0;
 }
 
-float CJMP_ArkUI_PointerEvent_GetX(const CJMP_ArkUI_UIInputEvent* event)
+float OH_ArkUI_PointerEvent_GetX(const ArkUI_UIInputEvent* event)
 {
     if (!event) {
         return 0.0f;
@@ -271,7 +271,7 @@ float CJMP_ArkUI_PointerEvent_GetX(const CJMP_ArkUI_UIInputEvent* event)
     return 0.0f;
 }
 
-float CJMP_ArkUI_PointerEvent_GetXByIndex(const CJMP_ArkUI_UIInputEvent* event, uint32_t pointerIndex)
+float OH_ArkUI_PointerEvent_GetXByIndex(const ArkUI_UIInputEvent* event, uint32_t pointerIndex)
 {
     if (!event) {
         return 0.0f;
@@ -297,7 +297,7 @@ float CJMP_ArkUI_PointerEvent_GetXByIndex(const CJMP_ArkUI_UIInputEvent* event, 
     return 0.0f;
 }
 
-float CJMP_ArkUI_PointerEvent_GetY(const CJMP_ArkUI_UIInputEvent* event)
+float OH_ArkUI_PointerEvent_GetY(const ArkUI_UIInputEvent* event)
 {
     if (!event) {
         return 0.0f;
@@ -334,11 +334,11 @@ float CJMP_ArkUI_PointerEvent_GetY(const CJMP_ArkUI_UIInputEvent* event)
         default:
             break;
     }
-    LOGE("The parameter of CJMP_ArkUI_PointerEvent_GetY is invalid");
+    LOGE("The parameter of OH_ArkUI_PointerEvent_GetY is invalid");
     return 0.0f;
 }
 
-float CJMP_ArkUI_PointerEvent_GetYByIndex(const CJMP_ArkUI_UIInputEvent* event, uint32_t pointerIndex)
+float OH_ArkUI_PointerEvent_GetYByIndex(const ArkUI_UIInputEvent* event, uint32_t pointerIndex)
 {
     if (!event) {
         return 0.0f;
@@ -364,7 +364,7 @@ float CJMP_ArkUI_PointerEvent_GetYByIndex(const CJMP_ArkUI_UIInputEvent* event, 
     return 0.0f;
 }
 
-float CJMP_ArkUI_PointerEvent_GetWindowX(const CJMP_ArkUI_UIInputEvent* event)
+float OH_ArkUI_PointerEvent_GetWindowX(const ArkUI_UIInputEvent* event)
 {
     if (!event) {
         return 0.0f;
@@ -401,11 +401,11 @@ float CJMP_ArkUI_PointerEvent_GetWindowX(const CJMP_ArkUI_UIInputEvent* event)
         default:
             break;
     }
-    LOGE("The parameter of CJMP_ArkUI_PointerEvent_GetWindowX is invalid");
+    LOGE("The parameter of OH_ArkUI_PointerEvent_GetWindowX is invalid");
     return 0.0f;
 }
 
-float CJMP_ArkUI_PointerEvent_GetWindowXByIndex(const CJMP_ArkUI_UIInputEvent* event, uint32_t pointerIndex)
+float OH_ArkUI_PointerEvent_GetWindowXByIndex(const ArkUI_UIInputEvent* event, uint32_t pointerIndex)
 {
     if (!event) {
         return 0.0f;
@@ -431,7 +431,7 @@ float CJMP_ArkUI_PointerEvent_GetWindowXByIndex(const CJMP_ArkUI_UIInputEvent* e
     return 0.0f;
 }
 
-float CJMP_ArkUI_PointerEvent_GetWindowY(const CJMP_ArkUI_UIInputEvent* event)
+float OH_ArkUI_PointerEvent_GetWindowY(const ArkUI_UIInputEvent* event)
 {
     if (!event) {
         return 0.0f;
@@ -468,11 +468,11 @@ float CJMP_ArkUI_PointerEvent_GetWindowY(const CJMP_ArkUI_UIInputEvent* event)
         default:
             break;
     }
-    LOGE("The parameter of CJMP_ArkUI_PointerEvent_GetWindowY is invalid");
+    LOGE("The parameter of OH_ArkUI_PointerEvent_GetWindowY is invalid");
     return 0.0f;
 }
 
-float CJMP_ArkUI_PointerEvent_GetWindowYByIndex(const CJMP_ArkUI_UIInputEvent* event, uint32_t pointerIndex)
+float OH_ArkUI_PointerEvent_GetWindowYByIndex(const ArkUI_UIInputEvent* event, uint32_t pointerIndex)
 {
     if (!event) {
         return 0.0f;
@@ -498,7 +498,7 @@ float CJMP_ArkUI_PointerEvent_GetWindowYByIndex(const CJMP_ArkUI_UIInputEvent* e
     return 0.0f;
 }
 
-float CJMP_ArkUI_PointerEvent_GetDisplayX(const CJMP_ArkUI_UIInputEvent* event)
+float OH_ArkUI_PointerEvent_GetDisplayX(const ArkUI_UIInputEvent* event)
 {
     if (!event) {
         return 0.0f;
@@ -535,11 +535,11 @@ float CJMP_ArkUI_PointerEvent_GetDisplayX(const CJMP_ArkUI_UIInputEvent* event)
         default:
             break;
     }
-    LOGE("The parameter of CJMP_ArkUI_PointerEvent_GetDisplayX is invalid");
+    LOGE("The parameter of OH_ArkUI_PointerEvent_GetDisplayX is invalid");
     return 0.0f;
 }
 
-float CJMP_ArkUI_PointerEvent_GetDisplayXByIndex(const CJMP_ArkUI_UIInputEvent* event, uint32_t pointerIndex)
+float OH_ArkUI_PointerEvent_GetDisplayXByIndex(const ArkUI_UIInputEvent* event, uint32_t pointerIndex)
 {
     if (!event) {
         return 0.0f;
@@ -565,7 +565,7 @@ float CJMP_ArkUI_PointerEvent_GetDisplayXByIndex(const CJMP_ArkUI_UIInputEvent* 
     return 0.0f;
 }
 
-float CJMP_ArkUI_PointerEvent_GetDisplayY(const CJMP_ArkUI_UIInputEvent* event)
+float OH_ArkUI_PointerEvent_GetDisplayY(const ArkUI_UIInputEvent* event)
 {
     if (!event) {
         return 0.0f;
@@ -602,11 +602,11 @@ float CJMP_ArkUI_PointerEvent_GetDisplayY(const CJMP_ArkUI_UIInputEvent* event)
         default:
             break;
     }
-    LOGE("The parameter of CJMP_ArkUI_PointerEvent_GetDisplayY is invalid");
+    LOGE("The parameter of OH_ArkUI_PointerEvent_GetDisplayY is invalid");
     return 0.0f;
 }
 
-float CJMP_ArkUI_PointerEvent_GetDisplayYByIndex(const CJMP_ArkUI_UIInputEvent* event, uint32_t pointerIndex)
+float OH_ArkUI_PointerEvent_GetDisplayYByIndex(const ArkUI_UIInputEvent* event, uint32_t pointerIndex)
 {
     if (!event) {
         return 0.0f;
@@ -632,7 +632,7 @@ float CJMP_ArkUI_PointerEvent_GetDisplayYByIndex(const CJMP_ArkUI_UIInputEvent* 
     return 0.0f;
 }
 
-float CJMP_ArkUI_PointerEvent_GetPressure(const CJMP_ArkUI_UIInputEvent* event, uint32_t pointerIndex)
+float OH_ArkUI_PointerEvent_GetPressure(const ArkUI_UIInputEvent* event, uint32_t pointerIndex)
 {
     if (!event) {
         return 0.0f;
@@ -658,7 +658,7 @@ float CJMP_ArkUI_PointerEvent_GetPressure(const CJMP_ArkUI_UIInputEvent* event, 
     return 0.0f;
 }
 
-float CJMP_ArkUI_PointerEvent_GetTiltX(const CJMP_ArkUI_UIInputEvent* event, uint32_t pointerIndex)
+float OH_ArkUI_PointerEvent_GetTiltX(const ArkUI_UIInputEvent* event, uint32_t pointerIndex)
 {
     if (!event) {
         return 0.0f;
@@ -684,7 +684,7 @@ float CJMP_ArkUI_PointerEvent_GetTiltX(const CJMP_ArkUI_UIInputEvent* event, uin
     return 0.0f;
 }
 
-float CJMP_ArkUI_PointerEvent_GetTiltY(const CJMP_ArkUI_UIInputEvent* event, uint32_t pointerIndex)
+float OH_ArkUI_PointerEvent_GetTiltY(const ArkUI_UIInputEvent* event, uint32_t pointerIndex)
 {
     if (!event) {
         return 0.0f;
@@ -710,7 +710,7 @@ float CJMP_ArkUI_PointerEvent_GetTiltY(const CJMP_ArkUI_UIInputEvent* event, uin
     return 0.0f;
 }
 
-float CJMP_ArkUI_PointerEvent_GetTouchAreaWidth(const CJMP_ArkUI_UIInputEvent* event, uint32_t pointerIndex)
+float OH_ArkUI_PointerEvent_GetTouchAreaWidth(const ArkUI_UIInputEvent* event, uint32_t pointerIndex)
 {
     if (!event) {
         return 0.0f;
@@ -736,7 +736,7 @@ float CJMP_ArkUI_PointerEvent_GetTouchAreaWidth(const CJMP_ArkUI_UIInputEvent* e
     return 0.0f;
 }
 
-float CJMP_ArkUI_PointerEvent_GetTouchAreaHeight(const CJMP_ArkUI_UIInputEvent* event, uint32_t pointerIndex)
+float OH_ArkUI_PointerEvent_GetTouchAreaHeight(const ArkUI_UIInputEvent* event, uint32_t pointerIndex)
 {
     if (!event) {
         return 0.0f;
@@ -762,7 +762,7 @@ float CJMP_ArkUI_PointerEvent_GetTouchAreaHeight(const CJMP_ArkUI_UIInputEvent* 
     return 0.0f;
 }
 
-uint32_t CJMP_ArkUI_PointerEvent_GetHistorySize(const CJMP_ArkUI_UIInputEvent* event)
+uint32_t OH_ArkUI_PointerEvent_GetHistorySize(const ArkUI_UIInputEvent* event)
 {
     if (!event) {
         return 0;
@@ -781,7 +781,7 @@ uint32_t CJMP_ArkUI_PointerEvent_GetHistorySize(const CJMP_ArkUI_UIInputEvent* e
     return 0;
 }
 
-int64_t CJMP_ArkUI_PointerEvent_GetHistoryEventTime(const CJMP_ArkUI_UIInputEvent* event, uint32_t historyIndex)
+int64_t OH_ArkUI_PointerEvent_GetHistoryEventTime(const ArkUI_UIInputEvent* event, uint32_t historyIndex)
 {
     if (!event) {
         return 0;
@@ -801,7 +801,7 @@ int64_t CJMP_ArkUI_PointerEvent_GetHistoryEventTime(const CJMP_ArkUI_UIInputEven
     return 0;
 }
 
-uint32_t CJMP_ArkUI_PointerEvent_GetHistoryPointerCount(const CJMP_ArkUI_UIInputEvent* event, uint32_t historyIndex)
+uint32_t OH_ArkUI_PointerEvent_GetHistoryPointerCount(const ArkUI_UIInputEvent* event, uint32_t historyIndex)
 {
     if (!event) {
         return 0;
@@ -821,8 +821,8 @@ uint32_t CJMP_ArkUI_PointerEvent_GetHistoryPointerCount(const CJMP_ArkUI_UIInput
     return 0;
 }
 
-int32_t CJMP_ArkUI_PointerEvent_GetHistoryPointerId(
-    const CJMP_ArkUI_UIInputEvent* event, uint32_t pointerIndex, uint32_t historyIndex)
+int32_t OH_ArkUI_PointerEvent_GetHistoryPointerId(
+    const ArkUI_UIInputEvent* event, uint32_t pointerIndex, uint32_t historyIndex)
 {
     if (!event) {
         return 0;
@@ -841,7 +841,7 @@ int32_t CJMP_ArkUI_PointerEvent_GetHistoryPointerId(
     return 0;
 }
 
-float CJMP_ArkUI_PointerEvent_GetHistoryX(const CJMP_ArkUI_UIInputEvent* event, uint32_t pointerIndex, uint32_t historyIndex)
+float OH_ArkUI_PointerEvent_GetHistoryX(const ArkUI_UIInputEvent* event, uint32_t pointerIndex, uint32_t historyIndex)
 {
     if (!event) {
         return 0.0f;
@@ -860,7 +860,7 @@ float CJMP_ArkUI_PointerEvent_GetHistoryX(const CJMP_ArkUI_UIInputEvent* event, 
     return 0.0f;
 }
 
-float CJMP_ArkUI_PointerEvent_GetHistoryY(const CJMP_ArkUI_UIInputEvent* event, uint32_t pointerIndex, uint32_t historyIndex)
+float OH_ArkUI_PointerEvent_GetHistoryY(const ArkUI_UIInputEvent* event, uint32_t pointerIndex, uint32_t historyIndex)
 {
     if (!event) {
         return 0.0f;
@@ -879,8 +879,8 @@ float CJMP_ArkUI_PointerEvent_GetHistoryY(const CJMP_ArkUI_UIInputEvent* event, 
     return 0.0f;
 }
 
-float CJMP_ArkUI_PointerEvent_GetHistoryWindowX(
-    const CJMP_ArkUI_UIInputEvent* event, uint32_t pointerIndex, uint32_t historyIndex)
+float OH_ArkUI_PointerEvent_GetHistoryWindowX(
+    const ArkUI_UIInputEvent* event, uint32_t pointerIndex, uint32_t historyIndex)
 {
     if (!event) {
         return 0.0f;
@@ -899,8 +899,8 @@ float CJMP_ArkUI_PointerEvent_GetHistoryWindowX(
     return 0.0f;
 }
 
-float CJMP_ArkUI_PointerEvent_GetHistoryWindowY(
-    const CJMP_ArkUI_UIInputEvent* event, uint32_t pointerIndex, uint32_t historyIndex)
+float OH_ArkUI_PointerEvent_GetHistoryWindowY(
+    const ArkUI_UIInputEvent* event, uint32_t pointerIndex, uint32_t historyIndex)
 {
     if (!event) {
         return 0.0f;
@@ -919,8 +919,8 @@ float CJMP_ArkUI_PointerEvent_GetHistoryWindowY(
     return 0.0f;
 }
 
-float CJMP_ArkUI_PointerEvent_GetHistoryDisplayX(
-    const CJMP_ArkUI_UIInputEvent* event, uint32_t pointerIndex, uint32_t historyIndex)
+float OH_ArkUI_PointerEvent_GetHistoryDisplayX(
+    const ArkUI_UIInputEvent* event, uint32_t pointerIndex, uint32_t historyIndex)
 {
     if (!event) {
         return 0.0f;
@@ -939,8 +939,8 @@ float CJMP_ArkUI_PointerEvent_GetHistoryDisplayX(
     return 0.0f;
 }
 
-float CJMP_ArkUI_PointerEvent_GetHistoryDisplayY(
-    const CJMP_ArkUI_UIInputEvent* event, uint32_t pointerIndex, uint32_t historyIndex)
+float OH_ArkUI_PointerEvent_GetHistoryDisplayY(
+    const ArkUI_UIInputEvent* event, uint32_t pointerIndex, uint32_t historyIndex)
 {
     if (!event) {
         return 0.0f;
@@ -959,8 +959,8 @@ float CJMP_ArkUI_PointerEvent_GetHistoryDisplayY(
     return 0.0f;
 }
 
-float CJMP_ArkUI_PointerEvent_GetHistoryPressure(
-    const CJMP_ArkUI_UIInputEvent* event, uint32_t pointerIndex, uint32_t historyIndex)
+float OH_ArkUI_PointerEvent_GetHistoryPressure(
+    const ArkUI_UIInputEvent* event, uint32_t pointerIndex, uint32_t historyIndex)
 {
     if (!event) {
         return 0.0f;
@@ -979,8 +979,8 @@ float CJMP_ArkUI_PointerEvent_GetHistoryPressure(
     return 0.0f;
 }
 
-float CJMP_ArkUI_PointerEvent_GetHistoryTiltX(
-    const CJMP_ArkUI_UIInputEvent* event, uint32_t pointerIndex, uint32_t historyIndex)
+float OH_ArkUI_PointerEvent_GetHistoryTiltX(
+    const ArkUI_UIInputEvent* event, uint32_t pointerIndex, uint32_t historyIndex)
 {
     if (!event) {
         return 0.0f;
@@ -999,8 +999,8 @@ float CJMP_ArkUI_PointerEvent_GetHistoryTiltX(
     return 0.0f;
 }
 
-float CJMP_ArkUI_PointerEvent_GetHistoryTiltY(
-    const CJMP_ArkUI_UIInputEvent* event, uint32_t pointerIndex, uint32_t historyIndex)
+float OH_ArkUI_PointerEvent_GetHistoryTiltY(
+    const ArkUI_UIInputEvent* event, uint32_t pointerIndex, uint32_t historyIndex)
 {
     if (!event) {
         return 0.0f;
@@ -1019,8 +1019,8 @@ float CJMP_ArkUI_PointerEvent_GetHistoryTiltY(
     return 0.0f;
 }
 
-float CJMP_ArkUI_PointerEvent_GetHistoryTouchAreaWidth(
-    const CJMP_ArkUI_UIInputEvent* event, uint32_t pointerIndex, uint32_t historyIndex)
+float OH_ArkUI_PointerEvent_GetHistoryTouchAreaWidth(
+    const ArkUI_UIInputEvent* event, uint32_t pointerIndex, uint32_t historyIndex)
 {
     if (!event) {
         return 0.0f;
@@ -1039,8 +1039,8 @@ float CJMP_ArkUI_PointerEvent_GetHistoryTouchAreaWidth(
     return 0.0f;
 }
 
-float CJMP_ArkUI_PointerEvent_GetHistoryTouchAreaHeight(
-    const CJMP_ArkUI_UIInputEvent* event, uint32_t pointerIndex, uint32_t historyIndex)
+float OH_ArkUI_PointerEvent_GetHistoryTouchAreaHeight(
+    const ArkUI_UIInputEvent* event, uint32_t pointerIndex, uint32_t historyIndex)
 {
     if (!event) {
         return 0.0f;
@@ -1059,7 +1059,7 @@ float CJMP_ArkUI_PointerEvent_GetHistoryTouchAreaHeight(
     return 0.0f;
 }
 
-double CJMP_ArkUI_AxisEvent_GetVerticalAxisValue(const CJMP_ArkUI_UIInputEvent* event)
+double OH_ArkUI_AxisEvent_GetVerticalAxisValue(const ArkUI_UIInputEvent* event)
 {
     if (!event) {
         return 0.0;
@@ -1078,7 +1078,7 @@ double CJMP_ArkUI_AxisEvent_GetVerticalAxisValue(const CJMP_ArkUI_UIInputEvent* 
     return 0.0;
 }
 
-double CJMP_ArkUI_AxisEvent_GetHorizontalAxisValue(const CJMP_ArkUI_UIInputEvent* event)
+double OH_ArkUI_AxisEvent_GetHorizontalAxisValue(const ArkUI_UIInputEvent* event)
 {
     if (!event) {
         return 0.0;
@@ -1097,7 +1097,7 @@ double CJMP_ArkUI_AxisEvent_GetHorizontalAxisValue(const CJMP_ArkUI_UIInputEvent
     return 0.0;
 }
 
-double CJMP_ArkUI_AxisEvent_GetPinchAxisScaleValue(const CJMP_ArkUI_UIInputEvent* event)
+double OH_ArkUI_AxisEvent_GetPinchAxisScaleValue(const ArkUI_UIInputEvent* event)
 {
     if (!event) {
         return 0.0;
@@ -1116,7 +1116,7 @@ double CJMP_ArkUI_AxisEvent_GetPinchAxisScaleValue(const CJMP_ArkUI_UIInputEvent
     return 0.0;
 }
 
-int32_t CJMP_ArkUI_PointerEvent_SetInterceptHitTestMode(const CJMP_ArkUI_UIInputEvent* event, CJMP_HitTestMode mode)
+int32_t OH_ArkUI_PointerEvent_SetInterceptHitTestMode(const ArkUI_UIInputEvent* event, HitTestMode mode)
 {
     if (!event) {
         return OHOS::Ace::ERROR_CODE_PARAM_INVALID;
@@ -1140,7 +1140,7 @@ int32_t CJMP_ArkUI_PointerEvent_SetInterceptHitTestMode(const CJMP_ArkUI_UIInput
     return OHOS::Ace::ERROR_CODE_NO_ERROR;
 }
 
-int32_t CJMP_ArkUI_PointerEvent_SetStopPropagation(const CJMP_ArkUI_UIInputEvent* event, bool stopPropagation)
+int32_t OH_ArkUI_PointerEvent_SetStopPropagation(const ArkUI_UIInputEvent* event, bool stopPropagation)
 {
     if (!event) {
         return OHOS::Ace::ERROR_CODE_PARAM_INVALID;
@@ -1157,7 +1157,7 @@ int32_t CJMP_ArkUI_PointerEvent_SetStopPropagation(const CJMP_ArkUI_UIInputEvent
     return OHOS::Ace::ERROR_CODE_NO_ERROR;
 }
 
-int32_t CJMP_ArkUI_MouseEvent_GetMouseButton(const CJMP_ArkUI_UIInputEvent* event)
+int32_t OH_ArkUI_MouseEvent_GetMouseButton(const ArkUI_UIInputEvent* event)
 {
     if (!event) {
         return -1;
@@ -1176,7 +1176,7 @@ int32_t CJMP_ArkUI_MouseEvent_GetMouseButton(const CJMP_ArkUI_UIInputEvent* even
     return -1;
 }
 
-int32_t CJMP_ArkUI_MouseEvent_GetMouseAction(const CJMP_ArkUI_UIInputEvent* event)
+int32_t OH_ArkUI_MouseEvent_GetMouseAction(const ArkUI_UIInputEvent* event)
 {
     if (!event) {
         return -1;

@@ -178,7 +178,7 @@ void RSFlyOutShaderFilter::DrawImageRect(Drawing::Canvas& canvas, const std::sha
     path.CubicTo(flyDown[10], flyDown[11], flyDown[0]);
     // The 0th, 10th, and 11th control points are connected to represent the left edge upper part.
     path.CubicTo(flyUp[10], flyUp[11], flyUp[0]);
-    canvas.ClipPath(path, Drawing::ClipOp::CJMP_INTERSECT, true);
+    canvas.ClipPath(path, Drawing::ClipOp::INTERSECT, true);
     canvas.DrawPatch(flyUp.data(), nullptr, texCoordsUp.data(), Drawing::BlendMode::SRC_OVER);
     canvas.DrawPatch(flyDown.data(), nullptr, texCoordsDown.data(), Drawing::BlendMode::SRC_OVER);
     canvas.DetachBrush();

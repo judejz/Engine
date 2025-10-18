@@ -37,7 +37,7 @@ constexpr uint32_t DEFAULT_CARET_COLOR = 0xFF007DFF;
 constexpr uint32_t DEFAULT_CARE_POSITION = 0;
 constexpr CopyOptions DEFAULT_TEXT_INPUT_COPY_OPTION = CopyOptions::Local;
 constexpr bool DEFAULT_SHOW_PASSWORD_ICON_VALUE = true;
-constexpr TextAlign DEFAULT_CJMP_TEXT_ALIGN_VALUE = TextAlign::START;
+constexpr TextAlign DEFAULT_TEXT_ALIGN_VALUE = TextAlign::START;
 constexpr InputStyle DEFAULT_INPUT_STYLE = InputStyle::DEFAULT;
 constexpr bool DEFAULT_SELECTION_MENU_HIDDEN = false;
 constexpr bool DEFAULT_SHOW_UNDER_LINE = false;
@@ -66,28 +66,28 @@ constexpr bool DEFAULT_SELECT_ALL = false;
 constexpr bool DEFAULT_ENABLE_PREVIEW_TEXT_VALUE = true;
 std::string g_strValue;
 
-void SetTextInputCaretColor(CJMP_ArkUINodeHandle node, ArkUI_Uint32 color)
+void SetTextInputCaretColor(ArkUINodeHandle node, ArkUI_Uint32 color)
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_VOID(frameNode);
     TextFieldModelNG::SetCaretColor(frameNode, Color(color));
 }
 
-void ResetTextInputCaretColor(CJMP_ArkUINodeHandle node)
+void ResetTextInputCaretColor(ArkUINodeHandle node)
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_VOID(frameNode);
     TextFieldModelNG::SetCaretColor(frameNode, Color(DEFAULT_CARET_COLOR));
 }
 
-void SetTextInputType(CJMP_ArkUINodeHandle node, CJMP_ArkUI_Int32 value)
+void SetTextInputType(ArkUINodeHandle node, ArkUI_Int32 value)
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_VOID(frameNode);
     TextFieldModelNG::SetType(frameNode, CastToTextInputType(value));
 }
 
-void ResetTextInputType(CJMP_ArkUINodeHandle node)
+void ResetTextInputType(ArkUINodeHandle node)
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_VOID(frameNode);
@@ -95,7 +95,7 @@ void ResetTextInputType(CJMP_ArkUINodeHandle node)
     return;
 }
 
-void SetTextInputMaxLines(CJMP_ArkUINodeHandle node, CJMP_ArkUI_Int32 value)
+void SetTextInputMaxLines(ArkUINodeHandle node, ArkUI_Int32 value)
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_VOID(frameNode);
@@ -107,21 +107,21 @@ void SetTextInputMaxLines(CJMP_ArkUINodeHandle node, CJMP_ArkUI_Int32 value)
     TextFieldModelNG::SetMaxViewLines(frameNode, value);
 }
 
-void ResetTextInputMaxLines(CJMP_ArkUINodeHandle node)
+void ResetTextInputMaxLines(ArkUINodeHandle node)
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_VOID(frameNode);
     TextFieldModelNG::SetMaxViewLines(frameNode, MAX_LINES);
 }
 
-void SetTextInputPlaceholderColor(CJMP_ArkUINodeHandle node, ArkUI_Uint32 color)
+void SetTextInputPlaceholderColor(ArkUINodeHandle node, ArkUI_Uint32 color)
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_VOID(frameNode);
     TextFieldModelNG::SetPlaceholderColor(frameNode, Color(color));
 }
 
-void ResetTextInputPlaceholderColor(CJMP_ArkUINodeHandle node)
+void ResetTextInputPlaceholderColor(ArkUINodeHandle node)
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_VOID(frameNode);
@@ -132,49 +132,49 @@ void ResetTextInputPlaceholderColor(CJMP_ArkUINodeHandle node)
     TextFieldModelNG::SetPlaceholderColor(frameNode, theme->GetPlaceholderColor());
 }
 
-void SetTextInputCaretPosition(CJMP_ArkUINodeHandle node, CJMP_ArkUI_Int32 caretPosition)
+void SetTextInputCaretPosition(ArkUINodeHandle node, ArkUI_Int32 caretPosition)
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_VOID(frameNode);
     TextFieldModelNG::SetCaretPosition(frameNode, caretPosition);
 }
 
-void ResetTextInputCaretPosition(CJMP_ArkUINodeHandle node)
+void ResetTextInputCaretPosition(ArkUINodeHandle node)
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_VOID(frameNode);
     TextFieldModelNG::SetCaretPosition(frameNode, DEFAULT_CARE_POSITION);
 }
 
-void SetTextInputCopyOption(CJMP_ArkUINodeHandle node, CJMP_ArkUI_Int32 copyOption)
+void SetTextInputCopyOption(ArkUINodeHandle node, ArkUI_Int32 copyOption)
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_VOID(frameNode);
     TextFieldModelNG::SetCopyOption(frameNode, static_cast<CopyOptions>(copyOption));
 }
 
-void ResetTextInputCopyOption(CJMP_ArkUINodeHandle node)
+void ResetTextInputCopyOption(ArkUINodeHandle node)
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_VOID(frameNode);
     TextFieldModelNG::SetCopyOption(frameNode, DEFAULT_TEXT_INPUT_COPY_OPTION);
 }
 
-void SetTextInputShowPasswordIcon(CJMP_ArkUINodeHandle node, ArkUI_Uint32 value)
+void SetTextInputShowPasswordIcon(ArkUINodeHandle node, ArkUI_Uint32 value)
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_VOID(frameNode);
     TextFieldModelNG::SetShowPasswordIcon(frameNode, static_cast<bool>(value));
 }
 
-void ResetTextInputShowPasswordIcon(CJMP_ArkUINodeHandle node)
+void ResetTextInputShowPasswordIcon(ArkUINodeHandle node)
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_VOID(frameNode);
     TextFieldModelNG::SetShowPasswordIcon(frameNode, DEFAULT_SHOW_PASSWORD_ICON_VALUE);
 }
 
-void SetTextInputPasswordIcon(CJMP_ArkUINodeHandle node, const struct ArkUIPasswordIconType* value)
+void SetTextInputPasswordIcon(ArkUINodeHandle node, const struct ArkUIPasswordIconType* value)
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_VOID(frameNode);
@@ -202,7 +202,7 @@ void SetTextInputPasswordIcon(CJMP_ArkUINodeHandle node, const struct ArkUIPassw
     TextFieldModelNG::SetPasswordIcon(frameNode, passwordIcon);
 }
 
-void ResetTextInputPasswordIcon(CJMP_ArkUINodeHandle node)
+void ResetTextInputPasswordIcon(ArkUINodeHandle node)
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_VOID(frameNode);
@@ -212,46 +212,46 @@ void ResetTextInputPasswordIcon(CJMP_ArkUINodeHandle node)
     TextFieldModelNG::SetPasswordIcon(frameNode, passwordIcon);
 }
 
-void SetTextInputTextAlign(CJMP_ArkUINodeHandle node, CJMP_ArkUI_Int32 value)
+void SetTextInputTextAlign(ArkUINodeHandle node, ArkUI_Int32 value)
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_VOID(frameNode);
     if (value >= 0 && value < static_cast<int32_t>(TEXT_ALIGNS.size())) {
         TextFieldModelNG::SetTextAlign(frameNode, TEXT_ALIGNS[value]);
     } else {
-        TextFieldModelNG::SetTextAlign(frameNode, DEFAULT_CJMP_TEXT_ALIGN_VALUE);
+        TextFieldModelNG::SetTextAlign(frameNode, DEFAULT_TEXT_ALIGN_VALUE);
     }
 }
 
-void ResetTextInputTextAlign(CJMP_ArkUINodeHandle node)
+void ResetTextInputTextAlign(ArkUINodeHandle node)
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_VOID(frameNode);
-    TextFieldModelNG::SetTextAlign(frameNode, DEFAULT_CJMP_TEXT_ALIGN_VALUE);
+    TextFieldModelNG::SetTextAlign(frameNode, DEFAULT_TEXT_ALIGN_VALUE);
 }
 
-void SetTextInputStyle(CJMP_ArkUINodeHandle node, CJMP_ArkUI_Int32 style)
+void SetTextInputStyle(ArkUINodeHandle node, ArkUI_Int32 style)
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_VOID(frameNode);
     TextFieldModelNG::SetInputStyle(frameNode, static_cast<InputStyle>(style));
 }
 
-CJMP_ArkUI_Int32 GetTextInputStyle(CJMP_ArkUINodeHandle node)
+ArkUI_Int32 GetTextInputStyle(ArkUINodeHandle node)
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_RETURN(frameNode, 0);
-    return static_cast<CJMP_ArkUI_Int32>(TextFieldModelNG::GetInputStyle(frameNode));
+    return static_cast<ArkUI_Int32>(TextFieldModelNG::GetInputStyle(frameNode));
 }
 
-void ResetTextInputStyle(CJMP_ArkUINodeHandle node)
+void ResetTextInputStyle(ArkUINodeHandle node)
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_VOID(frameNode);
     TextFieldModelNG::SetInputStyle(frameNode, DEFAULT_INPUT_STYLE);
 }
 
-void GetTextInputContentRect(CJMP_ArkUINodeHandle node, ArkUI_Float32 (*values)[4])
+void GetTextInputContentRect(ArkUINodeHandle node, ArkUI_Float32 (*values)[4])
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_VOID(frameNode);
@@ -263,43 +263,43 @@ void GetTextInputContentRect(CJMP_ArkUINodeHandle node, ArkUI_Float32 (*values)[
     (*values)[CALL_ARG_3] = rect.Height();
 }
 
-CJMP_ArkUI_Int32 GetTextInputContentLinesNum(CJMP_ArkUINodeHandle node)
+ArkUI_Int32 GetTextInputContentLinesNum(ArkUINodeHandle node)
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_RETURN(frameNode, 0);
     auto textFieldController = TextFieldModelNG::GetOrCreateController(frameNode);
-    return static_cast<CJMP_ArkUI_Int32>(textFieldController->GetTextContentLinesNum());
+    return static_cast<ArkUI_Int32>(textFieldController->GetTextContentLinesNum());
 }
 
-void SetTextInputSelectionMenuHidden(CJMP_ArkUINodeHandle node, ArkUI_Uint32 menuHiddenValue)
+void SetTextInputSelectionMenuHidden(ArkUINodeHandle node, ArkUI_Uint32 menuHiddenValue)
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_VOID(frameNode);
     TextFieldModelNG::SetSelectionMenuHidden(frameNode, static_cast<bool>(menuHiddenValue));
 }
 
-void ResetTextInputSelectionMenuHidden(CJMP_ArkUINodeHandle node)
+void ResetTextInputSelectionMenuHidden(ArkUINodeHandle node)
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_VOID(frameNode);
     TextFieldModelNG::SetSelectionMenuHidden(frameNode, DEFAULT_SELECTION_MENU_HIDDEN);
 }
 
-void SetTextInputShowUnderline(CJMP_ArkUINodeHandle node, ArkUI_Uint32 showUnderLine)
+void SetTextInputShowUnderline(ArkUINodeHandle node, ArkUI_Uint32 showUnderLine)
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_VOID(frameNode);
     TextFieldModelNG::SetShowUnderline(frameNode, static_cast<bool>(showUnderLine));
 }
 
-void ResetTextInputShowUnderline(CJMP_ArkUINodeHandle node)
+void ResetTextInputShowUnderline(ArkUINodeHandle node)
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_VOID(frameNode);
     TextFieldModelNG::SetShowUnderline(frameNode, DEFAULT_SHOW_UNDER_LINE);
 }
 
-void SetTextInputPasswordRules(CJMP_ArkUINodeHandle node, ArkUI_CharPtr passwordRules)
+void SetTextInputPasswordRules(ArkUINodeHandle node, ArkUI_CharPtr passwordRules)
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_VOID(frameNode);
@@ -307,7 +307,7 @@ void SetTextInputPasswordRules(CJMP_ArkUINodeHandle node, ArkUI_CharPtr password
     TextFieldModelNG::SetPasswordRules(frameNode, strValue);
 }
 
-ArkUI_CharPtr GetTextInputPasswordRules(CJMP_ArkUINodeHandle node)
+ArkUI_CharPtr GetTextInputPasswordRules(ArkUINodeHandle node)
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_RETURN(frameNode, "");
@@ -315,49 +315,49 @@ ArkUI_CharPtr GetTextInputPasswordRules(CJMP_ArkUINodeHandle node)
     return g_strValue.c_str();
 }
 
-void ResetTextInputPasswordRules(CJMP_ArkUINodeHandle node)
+void ResetTextInputPasswordRules(ArkUINodeHandle node)
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_VOID(frameNode);
     TextFieldModelNG::SetPasswordRules(frameNode, "");
 }
 
-void SetTextInputEnableAutoFill(CJMP_ArkUINodeHandle node, ArkUI_Uint32 enableAutoFill)
+void SetTextInputEnableAutoFill(ArkUINodeHandle node, ArkUI_Uint32 enableAutoFill)
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_VOID(frameNode);
     TextFieldModelNG::SetEnableAutoFill(frameNode, static_cast<bool>(enableAutoFill));
 }
 
-CJMP_ArkUI_Int32 GetTextInputEnableAutoFill(CJMP_ArkUINodeHandle node)
+ArkUI_Int32 GetTextInputEnableAutoFill(ArkUINodeHandle node)
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_RETURN(frameNode, ERROR_INT_CODE);
-    return static_cast<CJMP_ArkUI_Int32>(TextFieldModelNG::GetEnableAutoFill(frameNode));
+    return static_cast<ArkUI_Int32>(TextFieldModelNG::GetEnableAutoFill(frameNode));
 }
 
-void ResetTextInputEnableAutoFill(CJMP_ArkUINodeHandle node)
+void ResetTextInputEnableAutoFill(ArkUINodeHandle node)
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_VOID(frameNode);
     TextFieldModelNG::SetEnableAutoFill(frameNode, DEFAULT_ENABLE_AUTO_FILL);
 }
 
-CJMP_ArkUI_Int32 GetTextInputSelectAll(CJMP_ArkUINodeHandle node)
+ArkUI_Int32 GetTextInputSelectAll(ArkUINodeHandle node)
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_RETURN(frameNode, ERROR_INT_CODE);
-    return static_cast<CJMP_ArkUI_Int32>(TextFieldModelNG::GetSelectAllValue(frameNode));
+    return static_cast<ArkUI_Int32>(TextFieldModelNG::GetSelectAllValue(frameNode));
 }
 
-void SetTextInputInputFilter(CJMP_ArkUINodeHandle node, ArkUI_CharPtr inputFilter)
+void SetTextInputInputFilter(ArkUINodeHandle node, ArkUI_CharPtr inputFilter)
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_VOID(frameNode);
     TextFieldModelNG::SetInputFilter(frameNode, inputFilter);
 }
 
-ArkUI_CharPtr GetTextInputInputFilter(CJMP_ArkUINodeHandle node)
+ArkUI_CharPtr GetTextInputInputFilter(ArkUINodeHandle node)
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_RETURN(frameNode, "");
@@ -365,14 +365,14 @@ ArkUI_CharPtr GetTextInputInputFilter(CJMP_ArkUINodeHandle node)
     return g_strValue.c_str();
 }
 
-void ResetTextInputInputFilter(CJMP_ArkUINodeHandle node)
+void ResetTextInputInputFilter(ArkUINodeHandle node)
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_VOID(frameNode);
     TextFieldModelNG::SetInputFilter(frameNode, "");
 }
 
-CJMP_ArkUI_Int32 GetTextInputCaretIndex(CJMP_ArkUINodeHandle node)
+ArkUI_Int32 GetTextInputCaretIndex(ArkUINodeHandle node)
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_RETURN(frameNode, ERROR_INT_CODE);
@@ -380,7 +380,7 @@ CJMP_ArkUI_Int32 GetTextInputCaretIndex(CJMP_ArkUINodeHandle node)
     return textFieldController->GetCaretIndex();
 }
 
-void GetTextInputCaretOffset(CJMP_ArkUINodeHandle node, ArkUI_Float32 (*values)[2])
+void GetTextInputCaretOffset(ArkUINodeHandle node, ArkUI_Float32 (*values)[2])
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_VOID(frameNode);
@@ -390,7 +390,7 @@ void GetTextInputCaretOffset(CJMP_ArkUINodeHandle node, ArkUI_Float32 (*values)[
     (*values)[1] = offset.GetY();
 }
 
-void SetTextInputContentType(CJMP_ArkUINodeHandle node, ArkUI_Uint32 contentType)
+void SetTextInputContentType(ArkUINodeHandle node, ArkUI_Uint32 contentType)
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_VOID(frameNode);
@@ -400,21 +400,21 @@ void SetTextInputContentType(CJMP_ArkUINodeHandle node, ArkUI_Uint32 contentType
     TextFieldModelNG::SetContentType(frameNode, static_cast<NG::TextContentType>(contentType));
 }
 
-CJMP_ArkUI_Int32 GetTextInputContentType(CJMP_ArkUINodeHandle node)
+ArkUI_Int32 GetTextInputContentType(ArkUINodeHandle node)
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_RETURN(frameNode, ERROR_INT_CODE);
-    return static_cast<CJMP_ArkUI_Int32>(TextFieldModelNG::GetContentType(frameNode));
+    return static_cast<ArkUI_Int32>(TextFieldModelNG::GetContentType(frameNode));
 }
 
-void ResetTextInputContentType(CJMP_ArkUINodeHandle node)
+void ResetTextInputContentType(ArkUINodeHandle node)
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_VOID(frameNode);
     TextFieldModelNG::SetContentType(frameNode, static_cast<NG::TextContentType>(TextContentType::UNSPECIFIED));
 }
 
-void SetTextInputCaretStyle(CJMP_ArkUINodeHandle node, ArkUI_Float32 value, CJMP_ArkUI_Int32 unit, ArkUI_Uint32 caretColor)
+void SetTextInputCaretStyle(ArkUINodeHandle node, ArkUI_Float32 value, ArkUI_Int32 unit, ArkUI_Uint32 caretColor)
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_VOID(frameNode);
@@ -424,7 +424,7 @@ void SetTextInputCaretStyle(CJMP_ArkUINodeHandle node, ArkUI_Float32 value, CJMP
     TextFieldModelNG::SetCaretColor(frameNode, Color(caretColor));
 }
 
-void ResetTextInputCaretStyle(CJMP_ArkUINodeHandle node)
+void ResetTextInputCaretStyle(ArkUINodeHandle node)
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_VOID(frameNode);
@@ -441,70 +441,70 @@ void ResetTextInputCaretStyle(CJMP_ArkUINodeHandle node)
     TextFieldModelNG::SetCaretColor(frameNode, Color(caretColor));
 }
 
-void SetTextInputEnableKeyboardOnFocus(CJMP_ArkUINodeHandle node, ArkUI_Uint32 value)
+void SetTextInputEnableKeyboardOnFocus(ArkUINodeHandle node, ArkUI_Uint32 value)
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_VOID(frameNode);
     TextFieldModelNG::RequestKeyboardOnFocus(frameNode, static_cast<bool>(value));
 }
 
-void ResetTextInputEnableKeyboardOnFocus(CJMP_ArkUINodeHandle node)
+void ResetTextInputEnableKeyboardOnFocus(ArkUINodeHandle node)
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_VOID(frameNode);
     TextFieldModelNG::RequestKeyboardOnFocus(frameNode, DEFAULT_REQUEST_KEYBOARD_ON_FOCUS);
 }
 
-void SetTextInputBarState(CJMP_ArkUINodeHandle node, CJMP_ArkUI_Int32 value)
+void SetTextInputBarState(ArkUINodeHandle node, ArkUI_Int32 value)
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_VOID(frameNode);
     TextFieldModelNG::SetBarState(frameNode, static_cast<DisplayMode>(value));
 }
 
-void ResetTextInputBarState(CJMP_ArkUINodeHandle node)
+void ResetTextInputBarState(ArkUINodeHandle node)
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_VOID(frameNode);
     TextFieldModelNG::SetBarState(frameNode, DEFAULT_BAR_STATE);
 }
 
-void SetTextInputEnterKeyType(CJMP_ArkUINodeHandle node, CJMP_ArkUI_Int32 value)
+void SetTextInputEnterKeyType(ArkUINodeHandle node, ArkUI_Int32 value)
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_VOID(frameNode);
     TextFieldModelNG::SetEnterKeyType(frameNode, static_cast<TextInputAction>(value));
 }
 
-void ResetTextInputEnterKeyType(CJMP_ArkUINodeHandle node)
+void ResetTextInputEnterKeyType(ArkUINodeHandle node)
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_VOID(frameNode);
     TextFieldModelNG::SetEnterKeyType(frameNode, TextInputAction::DONE);
 }
 
-void SetTextInputFontWeightStr(CJMP_ArkUINodeHandle node, ArkUI_CharPtr fontWeight)
+void SetTextInputFontWeightStr(ArkUINodeHandle node, ArkUI_CharPtr fontWeight)
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_VOID(frameNode);
     TextFieldModelNG::SetFontWeight(frameNode, Framework::ConvertStrToFontWeight(fontWeight));
 }
 
-void SetTextInputFontWeight(CJMP_ArkUINodeHandle node, CJMP_ArkUI_Int32 fontWeight)
+void SetTextInputFontWeight(ArkUINodeHandle node, ArkUI_Int32 fontWeight)
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_VOID(frameNode);
     TextFieldModelNG::SetFontWeight(frameNode, static_cast<FontWeight>(fontWeight));
 }
 
-void ResetTextInputFontWeight(CJMP_ArkUINodeHandle node)
+void ResetTextInputFontWeight(ArkUINodeHandle node)
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_VOID(frameNode);
     TextFieldModelNG::SetFontWeight(frameNode, FontWeight::NORMAL);
 }
 
-void SetTextInputFontSize(CJMP_ArkUINodeHandle node, const struct ArkUILengthType* value)
+void SetTextInputFontSize(ArkUINodeHandle node, const struct ArkUILengthType* value)
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_VOID(frameNode);
@@ -518,7 +518,7 @@ void SetTextInputFontSize(CJMP_ArkUINodeHandle node, const struct ArkUILengthTyp
     TextFieldModelNG::SetFontSize(frameNode, fontSize);
 }
 
-void ResetTextInputFontSize(CJMP_ArkUINodeHandle node)
+void ResetTextInputFontSize(ArkUINodeHandle node)
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_VOID(frameNode);
@@ -529,28 +529,28 @@ void ResetTextInputFontSize(CJMP_ArkUINodeHandle node)
     TextFieldModelNG::SetFontSize(frameNode, theme->GetFontSize());
 }
 
-void SetTextInputMaxLength(CJMP_ArkUINodeHandle node, ArkUI_Uint32 value)
+void SetTextInputMaxLength(ArkUINodeHandle node, ArkUI_Uint32 value)
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_VOID(frameNode);
     TextFieldModelNG::SetMaxLength(frameNode, value);
 }
 
-void ResetTextInputMaxLength(CJMP_ArkUINodeHandle node)
+void ResetTextInputMaxLength(ArkUINodeHandle node)
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_VOID(frameNode);
     TextFieldModelNG::ResetMaxLength(frameNode);
 }
 
-void SetTextInputSelectedBackgroundColor(CJMP_ArkUINodeHandle node, ArkUI_Uint32 color)
+void SetTextInputSelectedBackgroundColor(ArkUINodeHandle node, ArkUI_Uint32 color)
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_VOID(frameNode);
     TextFieldModelNG::SetSelectedBackgroundColor(frameNode, Color(color));
 }
 
-void ResetTextInputSelectedBackgroundColor(CJMP_ArkUINodeHandle node)
+void ResetTextInputSelectedBackgroundColor(ArkUINodeHandle node)
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_VOID(frameNode);
@@ -567,21 +567,21 @@ void ResetTextInputSelectedBackgroundColor(CJMP_ArkUINodeHandle node)
     TextFieldModelNG::SetSelectedBackgroundColor(frameNode, selectedColor);
 }
 
-void SetTextInputShowError(CJMP_ArkUINodeHandle node, ArkUI_CharPtr error, ArkUI_Uint32 visible)
+void SetTextInputShowError(ArkUINodeHandle node, ArkUI_CharPtr error, ArkUI_Uint32 visible)
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_VOID(frameNode);
     TextFieldModelNG::SetShowError(frameNode, std::string(error), static_cast<bool>(visible));
 }
 
-void ResetTextInputShowError(CJMP_ArkUINodeHandle node)
+void ResetTextInputShowError(ArkUINodeHandle node)
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_VOID(frameNode);
     TextFieldModelNG::SetShowError(frameNode, std::string(""), false);
 }
 
-void SetTextInputPlaceholderFont(CJMP_ArkUINodeHandle node, const struct ArkUIPlaceholderFontType* placeholderFont)
+void SetTextInputPlaceholderFont(ArkUINodeHandle node, const struct ArkUIPlaceholderFontType* placeholderFont)
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_VOID(frameNode);
@@ -615,7 +615,7 @@ void SetTextInputPlaceholderFont(CJMP_ArkUINodeHandle node, const struct ArkUIPl
     TextFieldModelNG::SetPlaceholderFont(frameNode, font);
 }
 
-void ResetTextInputPlaceholderFont(CJMP_ArkUINodeHandle node)
+void ResetTextInputPlaceholderFont(ArkUINodeHandle node)
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_VOID(frameNode);
@@ -630,14 +630,14 @@ void ResetTextInputPlaceholderFont(CJMP_ArkUINodeHandle node)
     TextFieldModelNG::SetPlaceholderFont(frameNode, font);
 }
 
-void SetTextInputFontColor(CJMP_ArkUINodeHandle node, ArkUI_Uint32 color)
+void SetTextInputFontColor(ArkUINodeHandle node, ArkUI_Uint32 color)
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_VOID(frameNode);
     TextFieldModelNG::SetTextColor(frameNode, Color(color));
 }
 
-void ResetTextInputFontColor(CJMP_ArkUINodeHandle node)
+void ResetTextInputFontColor(ArkUINodeHandle node)
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_VOID(frameNode);
@@ -648,21 +648,21 @@ void ResetTextInputFontColor(CJMP_ArkUINodeHandle node)
     TextFieldModelNG::SetTextColor(frameNode, theme->GetTextColor());
 }
 
-void SetTextInputFontStyle(CJMP_ArkUINodeHandle node, ArkUI_Uint32 value)
+void SetTextInputFontStyle(ArkUINodeHandle node, ArkUI_Uint32 value)
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_VOID(frameNode);
     TextFieldModelNG::SetFontStyle(frameNode, static_cast<Ace::FontStyle>(value));
 }
 
-void ResetTextInputFontStyle(CJMP_ArkUINodeHandle node)
+void ResetTextInputFontStyle(ArkUINodeHandle node)
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_VOID(frameNode);
     TextFieldModelNG::SetFontStyle(frameNode, DEFAULT_FONT_STYLE);
 }
 
-void SetTextInputFontFamily(CJMP_ArkUINodeHandle node, ArkUI_CharPtr* fontFamilies, ArkUI_Uint32 length)
+void SetTextInputFontFamily(ArkUINodeHandle node, ArkUI_CharPtr* fontFamilies, ArkUI_Uint32 length)
 {
     CHECK_NULL_VOID(fontFamilies);
     if (length <= 0) {
@@ -680,14 +680,14 @@ void SetTextInputFontFamily(CJMP_ArkUINodeHandle node, ArkUI_CharPtr* fontFamili
     TextFieldModelNG::SetFontFamily(frameNode, families);
 }
 
-void ResetTextInputFontFamily(CJMP_ArkUINodeHandle node)
+void ResetTextInputFontFamily(ArkUINodeHandle node)
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_VOID(frameNode);
     TextFieldModelNG::SetFontFamily(frameNode, DEFAULT_FONT_FAMILY);
 }
 
-void SetTextInputPlaceholderString(CJMP_ArkUINodeHandle node, ArkUI_CharPtr value)
+void SetTextInputPlaceholderString(ArkUINodeHandle node, ArkUI_CharPtr value)
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_VOID(frameNode);
@@ -695,7 +695,7 @@ void SetTextInputPlaceholderString(CJMP_ArkUINodeHandle node, ArkUI_CharPtr valu
     TextFieldModelNG::SetTextFieldPlaceHolder(frameNode, placeholderStr);
 }
 
-void SetTextInputTextString(CJMP_ArkUINodeHandle node, ArkUI_CharPtr value)
+void SetTextInputTextString(ArkUINodeHandle node, ArkUI_CharPtr value)
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_VOID(frameNode);
@@ -703,7 +703,7 @@ void SetTextInputTextString(CJMP_ArkUINodeHandle node, ArkUI_CharPtr value)
     TextFieldModelNG::SetTextFieldText(frameNode, textStr);
 }
 
-void StopTextInputTextEditing(CJMP_ArkUINodeHandle node)
+void StopTextInputTextEditing(ArkUINodeHandle node)
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_VOID(frameNode);
@@ -711,7 +711,7 @@ void StopTextInputTextEditing(CJMP_ArkUINodeHandle node)
 }
 
 void SetTextInputCancelButton(
-    CJMP_ArkUINodeHandle node, CJMP_ArkUI_Int32 style, const struct ArkUISizeType* size, ArkUI_Uint32 color, ArkUI_CharPtr src)
+    ArkUINodeHandle node, ArkUI_Int32 style, const struct ArkUISizeType* size, ArkUI_Uint32 color, ArkUI_CharPtr src)
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_VOID(frameNode);
@@ -734,7 +734,7 @@ void SetTextInputCancelButton(
     TextFieldModelNG::SetCancelIconColor(frameNode, iconColor);
 }
 
-void resetTextInputCancelButton(CJMP_ArkUINodeHandle node)
+void resetTextInputCancelButton(ArkUINodeHandle node)
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_VOID(frameNode);
@@ -742,7 +742,7 @@ void resetTextInputCancelButton(CJMP_ArkUINodeHandle node)
     TextFieldModelNG::SetIsShowCancelButton(frameNode, false);
 }
 
-ArkUI_CharPtr GetTextInputPlaceholder(CJMP_ArkUINodeHandle node)
+ArkUI_CharPtr GetTextInputPlaceholder(ArkUINodeHandle node)
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_RETURN(frameNode, "");
@@ -750,7 +750,7 @@ ArkUI_CharPtr GetTextInputPlaceholder(CJMP_ArkUINodeHandle node)
     return g_strValue.c_str();
 }
 
-ArkUI_CharPtr GetTextInputText(CJMP_ArkUINodeHandle node)
+ArkUI_CharPtr GetTextInputText(ArkUINodeHandle node)
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_RETURN(frameNode, "");
@@ -758,49 +758,49 @@ ArkUI_CharPtr GetTextInputText(CJMP_ArkUINodeHandle node)
     return g_strValue.c_str();
 }
 
-ArkUI_Uint32 GetTextInputCaretColor(CJMP_ArkUINodeHandle node)
+ArkUI_Uint32 GetTextInputCaretColor(ArkUINodeHandle node)
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_RETURN(frameNode, ERROR_UINT_CODE);
     return TextFieldModelNG::GetCaretColor(frameNode).GetValue();
 }
 
-ArkUI_Float32 GetTextInputCaretStyle(CJMP_ArkUINodeHandle node, CJMP_ArkUI_Int32 unit)
+ArkUI_Float32 GetTextInputCaretStyle(ArkUINodeHandle node, ArkUI_Int32 unit)
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_RETURN(frameNode, ERROR_FLOAT_CODE);
     return TextFieldModelNG::GetCaretStyle(frameNode).GetNativeValue(static_cast<DimensionUnit>(unit));
 }
 
-ArkUI_Bool GetTextInputShowUnderline(CJMP_ArkUINodeHandle node)
+ArkUI_Bool GetTextInputShowUnderline(ArkUINodeHandle node)
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_RETURN(frameNode, ERROR_INT_CODE);
     return static_cast<ArkUI_Bool>(TextFieldModelNG::GetShowUnderline(frameNode));
 }
 
-ArkUI_Uint32 GetTextInputMaxLength(CJMP_ArkUINodeHandle node)
+ArkUI_Uint32 GetTextInputMaxLength(ArkUINodeHandle node)
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_RETURN(frameNode, ERROR_UINT_CODE);
     return TextFieldModelNG::GetMaxLength(frameNode);
 }
 
-CJMP_ArkUI_Int32 GetTextInputEnterKeyType(CJMP_ArkUINodeHandle node)
+ArkUI_Int32 GetTextInputEnterKeyType(ArkUINodeHandle node)
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_RETURN(frameNode, ERROR_INT_CODE);
-    return static_cast<CJMP_ArkUI_Int32>(TextFieldModelNG::GetEnterKeyType(frameNode));
+    return static_cast<ArkUI_Int32>(TextFieldModelNG::GetEnterKeyType(frameNode));
 }
 
-ArkUI_Uint32 GetTextInputPlaceholderColor(CJMP_ArkUINodeHandle node)
+ArkUI_Uint32 GetTextInputPlaceholderColor(ArkUINodeHandle node)
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_RETURN(frameNode, ERROR_UINT_CODE);
     return TextFieldModelNG::GetPlaceholderColor(frameNode).GetValue();
 }
 
-void GetTextInputPlaceholderFont(CJMP_ArkUINodeHandle node, ArkUITextFont* font)
+void GetTextInputPlaceholderFont(ArkUINodeHandle node, ArkUITextFont* font)
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_VOID(frameNode);
@@ -809,7 +809,7 @@ void GetTextInputPlaceholderFont(CJMP_ArkUINodeHandle node, ArkUITextFont* font)
         font->fontSize = value.fontSize.value().GetNativeValue(static_cast<DimensionUnit>(font->fontSizeUnit));
     }
     if (value.fontWeight.has_value()) {
-        font->fontWeight = static_cast<CJMP_ArkUI_Int32>(value.fontWeight.value());
+        font->fontWeight = static_cast<ArkUI_Int32>(value.fontWeight.value());
     }
     if (!value.fontFamilies.empty()) {
         std::string families;
@@ -825,67 +825,67 @@ void GetTextInputPlaceholderFont(CJMP_ArkUINodeHandle node, ArkUITextFont* font)
         font->fontFamilies = g_strValue.c_str();
     }
     if (value.fontStyle.has_value()) {
-        font->fontStyle = static_cast<CJMP_ArkUI_Int32>(value.fontStyle.value());
+        font->fontStyle = static_cast<ArkUI_Int32>(value.fontStyle.value());
     }
 }
 
-ArkUI_Bool GetTextInputRequestKeyboardOnFocus(CJMP_ArkUINodeHandle node)
+ArkUI_Bool GetTextInputRequestKeyboardOnFocus(ArkUINodeHandle node)
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_RETURN(frameNode, ERROR_INT_CODE);
     return static_cast<ArkUI_Bool>(TextFieldModelNG::GetRequestKeyboardOnFocus(frameNode));
 }
 
-CJMP_ArkUI_Int32 GetTextInputType(CJMP_ArkUINodeHandle node)
+ArkUI_Int32 GetTextInputType(ArkUINodeHandle node)
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_RETURN(frameNode, ERROR_INT_CODE);
-    return static_cast<CJMP_ArkUI_Int32>(TextFieldModelNG::GetType(frameNode));
+    return static_cast<ArkUI_Int32>(TextFieldModelNG::GetType(frameNode));
 }
 
-ArkUI_Uint32 GetTextInputSelectedBackgroundColor(CJMP_ArkUINodeHandle node)
+ArkUI_Uint32 GetTextInputSelectedBackgroundColor(ArkUINodeHandle node)
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_RETURN(frameNode, ERROR_UINT_CODE);
     return TextFieldModelNG::GetSelectedBackgroundColor(frameNode).GetValue();
 }
 
-ArkUI_Bool GetTextInputShowPasswordIcon(CJMP_ArkUINodeHandle node)
+ArkUI_Bool GetTextInputShowPasswordIcon(ArkUINodeHandle node)
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_RETURN(frameNode, ERROR_INT_CODE);
     return TextFieldModelNG::GetShowPasswordIcon(frameNode);
 }
 
-ArkUI_Bool GetTextInputEditing(CJMP_ArkUINodeHandle node)
+ArkUI_Bool GetTextInputEditing(ArkUINodeHandle node)
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_RETURN(frameNode, ERROR_INT_CODE);
     return TextFieldModelNG::GetTextFieldEditing(frameNode);
 }
 
-ArkUI_Bool GetTextInputShowCancelButton(CJMP_ArkUINodeHandle node)
+ArkUI_Bool GetTextInputShowCancelButton(ArkUINodeHandle node)
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_RETURN(frameNode, ERROR_INT_CODE);
     return TextFieldModelNG::GetShowCancelButton(frameNode);
 }
 
-CJMP_ArkUI_Int32 GetTextInputCancelButtonStyle(CJMP_ArkUINodeHandle node)
+ArkUI_Int32 GetTextInputCancelButtonStyle(ArkUINodeHandle node)
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_RETURN(frameNode, ERROR_INT_CODE);
-    return static_cast<CJMP_ArkUI_Int32>(TextFieldModelNG::GetCleanNodeStyle(frameNode));
+    return static_cast<ArkUI_Int32>(TextFieldModelNG::GetCleanNodeStyle(frameNode));
 }
 
-ArkUI_Float32 GetTextInputCancelIconSize(CJMP_ArkUINodeHandle node, CJMP_ArkUI_Int32 unit)
+ArkUI_Float32 GetTextInputCancelIconSize(ArkUINodeHandle node, ArkUI_Int32 unit)
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_RETURN(frameNode, ERROR_FLOAT_CODE);
     return TextFieldModelNG::GetCancelIconSize(frameNode).GetNativeValue(static_cast<DimensionUnit>(unit));
 }
 
-ArkUI_CharPtr getTextInputTextCancelIconSrc(CJMP_ArkUINodeHandle node)
+ArkUI_CharPtr getTextInputTextCancelIconSrc(ArkUINodeHandle node)
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_RETURN(frameNode, "");
@@ -893,56 +893,56 @@ ArkUI_CharPtr getTextInputTextCancelIconSrc(CJMP_ArkUINodeHandle node)
     return g_strValue.c_str();
 }
 
-ArkUI_Uint32 getTextInputTextCancelIconColor(CJMP_ArkUINodeHandle node)
+ArkUI_Uint32 getTextInputTextCancelIconColor(ArkUINodeHandle node)
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_RETURN(frameNode, ERROR_UINT_CODE);
     return TextFieldModelNG::GetCancelIconColor(frameNode).GetValue();
 }
 
-CJMP_ArkUI_Int32 GetTextInputTextAlign(CJMP_ArkUINodeHandle node)
+ArkUI_Int32 GetTextInputTextAlign(ArkUINodeHandle node)
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_RETURN(frameNode, ERROR_INT_CODE);
-    return static_cast<CJMP_ArkUI_Int32>(TextFieldModelNG::GetTextAlign(frameNode));
+    return static_cast<ArkUI_Int32>(TextFieldModelNG::GetTextAlign(frameNode));
 }
 
-ArkUI_Uint32 GetTextInputFontColor(CJMP_ArkUINodeHandle node)
+ArkUI_Uint32 GetTextInputFontColor(ArkUINodeHandle node)
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_RETURN(frameNode, ERROR_UINT_CODE);
     return TextFieldModelNG::GetTextColor(frameNode).GetValue();
 }
 
-CJMP_ArkUI_Int32 GetTextInputFontStyle(CJMP_ArkUINodeHandle node)
+ArkUI_Int32 GetTextInputFontStyle(ArkUINodeHandle node)
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_RETURN(frameNode, ERROR_INT_CODE);
-    return static_cast<CJMP_ArkUI_Int32>(TextFieldModelNG::GetFontStyle(frameNode));
+    return static_cast<ArkUI_Int32>(TextFieldModelNG::GetFontStyle(frameNode));
 }
 
-CJMP_ArkUI_Int32 GetTextInputFontWeight(CJMP_ArkUINodeHandle node)
+ArkUI_Int32 GetTextInputFontWeight(ArkUINodeHandle node)
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_RETURN(frameNode, ERROR_INT_CODE);
-    return static_cast<CJMP_ArkUI_Int32>(TextFieldModelNG::GetFontWeight(frameNode));
+    return static_cast<ArkUI_Int32>(TextFieldModelNG::GetFontWeight(frameNode));
 }
 
-ArkUI_Float32 GetTextInputFontSize(CJMP_ArkUINodeHandle node, CJMP_ArkUI_Int32 unit)
+ArkUI_Float32 GetTextInputFontSize(ArkUINodeHandle node, ArkUI_Int32 unit)
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_RETURN(frameNode, ERROR_FLOAT_CODE);
     return TextFieldModelNG::GetFontSize(frameNode).GetNativeValue(static_cast<DimensionUnit>(unit));
 }
 
-void SetTextInputBackgroundColor(CJMP_ArkUINodeHandle node, ArkUI_Uint32 color)
+void SetTextInputBackgroundColor(ArkUINodeHandle node, ArkUI_Uint32 color)
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_VOID(frameNode);
     TextFieldModelNG::SetBackgroundColor(frameNode, Color(color));
 }
 
-void ResetTextInputBackgroundColor(CJMP_ArkUINodeHandle node)
+void ResetTextInputBackgroundColor(ArkUINodeHandle node)
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_VOID(frameNode);
@@ -955,21 +955,21 @@ void ResetTextInputBackgroundColor(CJMP_ArkUINodeHandle node)
     TextFieldModelNG::SetBackgroundColor(frameNode, backgroundColor);
 }
 
-void SetTextInputTextSelection(CJMP_ArkUINodeHandle node, CJMP_ArkUI_Int32 start, CJMP_ArkUI_Int32 end)
+void SetTextInputTextSelection(ArkUINodeHandle node, ArkUI_Int32 start, ArkUI_Int32 end)
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_VOID(frameNode);
     TextFieldModelNG::SetTextSelection(frameNode, start, end);
 }
 
-CJMP_ArkUI_Int32 GetTextInputTextSelectionIndex(CJMP_ArkUINodeHandle node, ArkUI_Bool isEnd)
+ArkUI_Int32 GetTextInputTextSelectionIndex(ArkUINodeHandle node, ArkUI_Bool isEnd)
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_RETURN(frameNode, ERROR_INT_CODE);
     return TextFieldModelNG::GetTextSelectionIndex(frameNode, isEnd);
 }
 
-void SetTextInputPadding(CJMP_ArkUINodeHandle node, const struct ArkUISizeType* top, const struct ArkUISizeType* right,
+void SetTextInputPadding(ArkUINodeHandle node, const struct ArkUISizeType* top, const struct ArkUISizeType* right,
     const struct ArkUISizeType* bottom, const struct ArkUISizeType* left)
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
@@ -1006,13 +1006,13 @@ void SetTextInputPadding(CJMP_ArkUINodeHandle node, const struct ArkUISizeType* 
     TextFieldModelNG::SetPadding(frameNode, paddings);
 }
 
-void ResetTextInputPadding(CJMP_ArkUINodeHandle node)
+void ResetTextInputPadding(ArkUINodeHandle node)
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     TextFieldModelNG::ResetTextInputPadding(frameNode);
 }
 
-void SetTextInputFontFeature(CJMP_ArkUINodeHandle node, ArkUI_CharPtr value)
+void SetTextInputFontFeature(ArkUINodeHandle node, ArkUI_CharPtr value)
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_VOID(frameNode);
@@ -1020,14 +1020,14 @@ void SetTextInputFontFeature(CJMP_ArkUINodeHandle node, ArkUI_CharPtr value)
     TextFieldModelNG::SetFontFeature(frameNode, ParseFontFeatureSettings(strValue));
 }
 
-void ResetTextInputFontFeature(CJMP_ArkUINodeHandle node)
+void ResetTextInputFontFeature(ArkUINodeHandle node)
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     std::string strValue = "";
     TextFieldModelNG::SetFontFeature(frameNode, ParseFontFeatureSettings(strValue));
 }
 
-void SetTextInputDecoration(CJMP_ArkUINodeHandle node, CJMP_ArkUI_Int32 decoration, ArkUI_Uint32 color, CJMP_ArkUI_Int32 style)
+void SetTextInputDecoration(ArkUINodeHandle node, ArkUI_Int32 decoration, ArkUI_Uint32 color, ArkUI_Int32 style)
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_VOID(frameNode);
@@ -1036,7 +1036,7 @@ void SetTextInputDecoration(CJMP_ArkUINodeHandle node, CJMP_ArkUI_Int32 decorati
     TextFieldModelNG::SetTextDecorationStyle(frameNode, static_cast<TextDecorationStyle>(style));
 }
 
-void ResetTextInputDecoration(CJMP_ArkUINodeHandle node)
+void ResetTextInputDecoration(ArkUINodeHandle node)
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_VOID(frameNode);
@@ -1045,14 +1045,14 @@ void ResetTextInputDecoration(CJMP_ArkUINodeHandle node)
     TextFieldModelNG::SetTextDecorationStyle(frameNode, DEFAULT_DECORATION_STYLE);
 }
 
-void SetTextInputLetterSpacing(CJMP_ArkUINodeHandle node, ArkUI_Float32 value, CJMP_ArkUI_Int32 unit)
+void SetTextInputLetterSpacing(ArkUINodeHandle node, ArkUI_Float32 value, ArkUI_Int32 unit)
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_VOID(frameNode);
     TextFieldModelNG::SetLetterSpacing(frameNode, CalcDimension(value, (DimensionUnit)unit));
 }
 
-void ResetTextInputLetterSpacing(CJMP_ArkUINodeHandle node)
+void ResetTextInputLetterSpacing(ArkUINodeHandle node)
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_VOID(frameNode);
@@ -1061,14 +1061,14 @@ void ResetTextInputLetterSpacing(CJMP_ArkUINodeHandle node)
     TextFieldModelNG::SetLetterSpacing(frameNode, value);
 }
 
-void SetTextInputLineHeight(CJMP_ArkUINodeHandle node, ArkUI_Float32 value, CJMP_ArkUI_Int32 unit)
+void SetTextInputLineHeight(ArkUINodeHandle node, ArkUI_Float32 value, ArkUI_Int32 unit)
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_VOID(frameNode);
     TextFieldModelNG::SetLineHeight(frameNode, CalcDimension(value, (DimensionUnit)unit));
 }
 
-void ResetTextInputLineHeight(CJMP_ArkUINodeHandle node)
+void ResetTextInputLineHeight(ArkUINodeHandle node)
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_VOID(frameNode);
@@ -1077,7 +1077,7 @@ void ResetTextInputLineHeight(CJMP_ArkUINodeHandle node)
     TextFieldModelNG::SetLineHeight(frameNode, value);
 }
 
-void SetTextInputNormalUnderlineColor(CJMP_ArkUINodeHandle node, ArkUI_Uint32 normalColor)
+void SetTextInputNormalUnderlineColor(ArkUINodeHandle node, ArkUI_Uint32 normalColor)
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_VOID(frameNode);
@@ -1085,7 +1085,7 @@ void SetTextInputNormalUnderlineColor(CJMP_ArkUINodeHandle node, ArkUI_Uint32 no
 }
 
 void SetTextInputUserUnderlineColor(
-    CJMP_ArkUINodeHandle node, const ArkUI_Uint32* values, const ArkUI_Bool* hasValues, CJMP_ArkUI_Int32 length)
+    ArkUINodeHandle node, const ArkUI_Uint32* values, const ArkUI_Bool* hasValues, ArkUI_Int32 length)
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_VOID(frameNode);
@@ -1108,7 +1108,7 @@ void SetTextInputUserUnderlineColor(
     TextFieldModelNG::SetUserUnderlineColor(frameNode, userColor);
 }
 
-void GetTextInputUserUnderlineColor(CJMP_ArkUINodeHandle node, ArkUI_Uint32 (*values)[4])
+void GetTextInputUserUnderlineColor(ArkUINodeHandle node, ArkUI_Uint32 (*values)[4])
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_VOID(frameNode);
@@ -1119,7 +1119,7 @@ void GetTextInputUserUnderlineColor(CJMP_ArkUINodeHandle node, ArkUI_Uint32 (*va
     (*values)[CALL_ARG_3] = userColor.disable->GetValue();
 }
 
-void ResetTextInputUserUnderlineColor(CJMP_ArkUINodeHandle node)
+void ResetTextInputUserUnderlineColor(ArkUINodeHandle node)
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_VOID(frameNode);
@@ -1127,7 +1127,7 @@ void ResetTextInputUserUnderlineColor(CJMP_ArkUINodeHandle node)
     TextFieldModelNG::SetUserUnderlineColor(frameNode, userColor);
 }
 
-void SetTextInputWordBreak(CJMP_ArkUINodeHandle node, ArkUI_Uint32 wordBreak)
+void SetTextInputWordBreak(ArkUINodeHandle node, ArkUI_Uint32 wordBreak)
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_VOID(frameNode);
@@ -1137,22 +1137,22 @@ void SetTextInputWordBreak(CJMP_ArkUINodeHandle node, ArkUI_Uint32 wordBreak)
     TextFieldModelNG::SetWordBreak(frameNode, WORD_BREAK_TYPES[wordBreak]);
 }
 
-CJMP_ArkUI_Int32 GetTextInputWordBreak(CJMP_ArkUINodeHandle node)
+ArkUI_Int32 GetTextInputWordBreak(ArkUINodeHandle node)
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_RETURN(frameNode, ERROR_INT_CODE);
-    return static_cast<CJMP_ArkUI_Int32>(TextFieldModelNG::GetWordBreak(frameNode));
+    return static_cast<ArkUI_Int32>(TextFieldModelNG::GetWordBreak(frameNode));
 }
 
-void ResetTextInputWordBreak(CJMP_ArkUINodeHandle node)
+void ResetTextInputWordBreak(ArkUINodeHandle node)
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_VOID(frameNode);
     TextFieldModelNG::SetWordBreak(frameNode, WORD_BREAK_TYPES[2]); // 2 is the default value of WordBreak::BREAK_WORD
 }
 
-void SetTextInputPlaceholderFontEnum(CJMP_ArkUINodeHandle node, const struct ArkUIResourceLength* size, CJMP_ArkUI_Int32 weight,
-    ArkUI_CharPtr family, CJMP_ArkUI_Int32 style)
+void SetTextInputPlaceholderFontEnum(ArkUINodeHandle node, const struct ArkUIResourceLength* size, ArkUI_Int32 weight,
+    ArkUI_CharPtr family, ArkUI_Int32 style)
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_VOID(frameNode);
@@ -1194,14 +1194,14 @@ void SetTextInputPlaceholderFontEnum(CJMP_ArkUINodeHandle node, const struct Ark
     TextFieldModelNG::SetPlaceholderFont(frameNode, font);
 }
 
-void SetTextInputAdaptMinFontSize(CJMP_ArkUINodeHandle node, ArkUI_Float32 value, CJMP_ArkUI_Int32 unit)
+void SetTextInputAdaptMinFontSize(ArkUINodeHandle node, ArkUI_Float32 value, ArkUI_Int32 unit)
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_VOID(frameNode);
     TextFieldModelNG::SetAdaptMinFontSize(frameNode, CalcDimension(value, (DimensionUnit)unit));
 }
 
-void ResetTextInputAdaptMinFontSize(CJMP_ArkUINodeHandle node)
+void ResetTextInputAdaptMinFontSize(ArkUINodeHandle node)
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_VOID(frameNode);
@@ -1213,14 +1213,14 @@ void ResetTextInputAdaptMinFontSize(CJMP_ArkUINodeHandle node)
     TextFieldModelNG::SetAdaptMinFontSize(frameNode, minFontSize);
 }
 
-void SetTextInputAdaptMaxFontSize(CJMP_ArkUINodeHandle node, ArkUI_Float32 value, CJMP_ArkUI_Int32 unit)
+void SetTextInputAdaptMaxFontSize(ArkUINodeHandle node, ArkUI_Float32 value, ArkUI_Int32 unit)
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_VOID(frameNode);
     TextFieldModelNG::SetAdaptMaxFontSize(frameNode, CalcDimension(value, (DimensionUnit)unit));
 }
 
-void ResetTextInputAdaptMaxFontSize(CJMP_ArkUINodeHandle node)
+void ResetTextInputAdaptMaxFontSize(ArkUINodeHandle node)
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_VOID(frameNode);
@@ -1232,28 +1232,28 @@ void ResetTextInputAdaptMaxFontSize(CJMP_ArkUINodeHandle node)
     TextFieldModelNG::SetAdaptMaxFontSize(frameNode, maxFontSize);
 }
 
-void SetTextInputHeightAdaptivePolicy(CJMP_ArkUINodeHandle node, CJMP_ArkUI_Int32 value)
+void SetTextInputHeightAdaptivePolicy(ArkUINodeHandle node, ArkUI_Int32 value)
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_VOID(frameNode);
     TextFieldModelNG::SetHeightAdaptivePolicy(frameNode, static_cast<Ace::TextHeightAdaptivePolicy>(value));
 }
 
-void ResetTextInputHeightAdaptivePolicy(CJMP_ArkUINodeHandle node)
+void ResetTextInputHeightAdaptivePolicy(ArkUINodeHandle node)
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_VOID(frameNode);
     TextFieldModelNG::SetHeightAdaptivePolicy(frameNode, TextHeightAdaptivePolicy::MAX_LINES_FIRST);
 }
 
-ArkUI_Bool GetTextInputSelectionMenuHidden(CJMP_ArkUINodeHandle node)
+ArkUI_Bool GetTextInputSelectionMenuHidden(ArkUINodeHandle node)
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_RETURN(frameNode, ERROR_INT_CODE);
     return TextFieldModelNG::GetSelectionMenuHidden(frameNode);
 }
 
-void SetTextInputTextOverflow(CJMP_ArkUINodeHandle node, CJMP_ArkUI_Int32 value)
+void SetTextInputTextOverflow(ArkUINodeHandle node, ArkUI_Int32 value)
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_VOID(frameNode);
@@ -1261,28 +1261,28 @@ void SetTextInputTextOverflow(CJMP_ArkUINodeHandle node, CJMP_ArkUI_Int32 value)
     TextFieldModelNG::SetTextOverflow(frameNode, valueTextOverflow);
 }
 
-void ResetTextInputTextOverflow(CJMP_ArkUINodeHandle node)
+void ResetTextInputTextOverflow(ArkUINodeHandle node)
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_VOID(frameNode);
     TextFieldModelNG::SetTextOverflow(frameNode, TextOverflow::DEFAULT);
 }
 
-void SetTextInputTextIndent(CJMP_ArkUINodeHandle node, ArkUI_Float32 number, CJMP_ArkUI_Int32 unit)
+void SetTextInputTextIndent(ArkUINodeHandle node, ArkUI_Float32 number, ArkUI_Int32 unit)
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_VOID(frameNode);
     TextFieldModelNG::SetTextIndent(frameNode, Dimension(number, static_cast<DimensionUnit>(unit)));
 }
 
-void ResetTextInputTextIndent(CJMP_ArkUINodeHandle node)
+void ResetTextInputTextIndent(ArkUINodeHandle node)
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_VOID(frameNode);
     TextFieldModelNG::SetTextIndent(frameNode, CalcDimension(0, DimensionUnit::VP));
 }
 
-ArkUI_CharPtr GetTextInputFontFeature(CJMP_ArkUINodeHandle node)
+ArkUI_CharPtr GetTextInputFontFeature(ArkUINodeHandle node)
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_RETURN(frameNode, nullptr);
@@ -1290,52 +1290,52 @@ ArkUI_CharPtr GetTextInputFontFeature(CJMP_ArkUINodeHandle node)
     return g_strValue.c_str();
 }
 
-CJMP_ArkUINodeHandle GetTextInputController(CJMP_ArkUINodeHandle node)
+ArkUINodeHandle GetTextInputController(ArkUINodeHandle node)
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_RETURN(frameNode, nullptr);
     auto controller = TextFieldModelNG::GetOrCreateController(frameNode);
     CHECK_NULL_RETURN(controller, nullptr);
-    auto nodecontroller = reinterpret_cast<CJMP_ArkUINodeHandle>(OHOS::Ace::AceType::RawPtr(controller));
+    auto nodecontroller = reinterpret_cast<ArkUINodeHandle>(OHOS::Ace::AceType::RawPtr(controller));
     return nodecontroller;
 }
 
-ArkUI_Float32 GetTextInputAdaptMinFontSize(CJMP_ArkUINodeHandle node)
+ArkUI_Float32 GetTextInputAdaptMinFontSize(ArkUINodeHandle node)
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_RETURN(frameNode, ERROR_FLOAT_CODE);
     return TextFieldModelNG::GetAdaptMinFontSize(frameNode).Value();
 }
 
-ArkUI_Float32 GetTextInputAdaptMaxFontSize(CJMP_ArkUINodeHandle node)
+ArkUI_Float32 GetTextInputAdaptMaxFontSize(ArkUINodeHandle node)
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_RETURN(frameNode, ERROR_FLOAT_CODE);
     return TextFieldModelNG::GetAdaptMaxFontSize(frameNode).Value();
 }
 
-ArkUI_Float32 GetTextInputLineHeight(CJMP_ArkUINodeHandle node)
+ArkUI_Float32 GetTextInputLineHeight(ArkUINodeHandle node)
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_RETURN(frameNode, ERROR_FLOAT_CODE);
     return TextFieldModelNG::GetLineHeight(frameNode).Value();
 }
 
-CJMP_ArkUI_Int32 GetTextInputMaxLines(CJMP_ArkUINodeHandle node)
+ArkUI_Int32 GetTextInputMaxLines(ArkUINodeHandle node)
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_RETURN(frameNode, ERROR_FLOAT_CODE);
     return TextFieldModelNG::GetMaxLines(frameNode);
 }
 
-void SetTextInputSelectAll(CJMP_ArkUINodeHandle node, ArkUI_Uint32 enableSelectAll)
+void SetTextInputSelectAll(ArkUINodeHandle node, ArkUI_Uint32 enableSelectAll)
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_VOID(frameNode);
     TextFieldModelNG::SetSelectAllValue(frameNode, static_cast<bool>(enableSelectAll));
 }
 
-void ResetTextInputSelectAll(CJMP_ArkUINodeHandle node)
+void ResetTextInputSelectAll(ArkUINodeHandle node)
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_VOID(frameNode);
@@ -1343,7 +1343,7 @@ void ResetTextInputSelectAll(CJMP_ArkUINodeHandle node)
 }
 
 void SetTextInputShowCounter(
-    CJMP_ArkUINodeHandle node, ArkUI_Uint32 open, CJMP_ArkUI_Int32 thresholdPercentage, ArkUI_Uint32 highlightBorder)
+    ArkUINodeHandle node, ArkUI_Uint32 open, ArkUI_Int32 thresholdPercentage, ArkUI_Uint32 highlightBorder)
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_VOID(frameNode);
@@ -1352,7 +1352,7 @@ void SetTextInputShowCounter(
     TextFieldModelNG::SetShowCounterBorder(frameNode, static_cast<bool>(highlightBorder));
 }
 
-void ResetTextInputShowCounter(CJMP_ArkUINodeHandle node)
+void ResetTextInputShowCounter(ArkUINodeHandle node)
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_VOID(frameNode);
@@ -1361,7 +1361,7 @@ void ResetTextInputShowCounter(CJMP_ArkUINodeHandle node)
     TextFieldModelNG::SetShowCounterBorder(frameNode, true);
 }
 
-void SetTextInputOnEditChange(CJMP_ArkUINodeHandle node, void* callback)
+void SetTextInputOnEditChange(ArkUINodeHandle node, void* callback)
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_VOID(frameNode);
@@ -1373,14 +1373,14 @@ void SetTextInputOnEditChange(CJMP_ArkUINodeHandle node, void* callback)
     }
 }
 
-void ResetTextInputOnEditChange(CJMP_ArkUINodeHandle node)
+void ResetTextInputOnEditChange(ArkUINodeHandle node)
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_VOID(frameNode);
     TextFieldModelNG::SetOnEditChange(frameNode, nullptr);
 }
 
-void SetTextInputFilter(CJMP_ArkUINodeHandle node, ArkUI_CharPtr value, void* callback)
+void SetTextInputFilter(ArkUINodeHandle node, ArkUI_CharPtr value, void* callback)
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_VOID(frameNode);
@@ -1393,14 +1393,14 @@ void SetTextInputFilter(CJMP_ArkUINodeHandle node, ArkUI_CharPtr value, void* ca
     }
 }
 
-void ResetTextInputFilter(CJMP_ArkUINodeHandle node)
+void ResetTextInputFilter(ArkUINodeHandle node)
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_VOID(frameNode);
     TextFieldModelNG::SetInputFilter(frameNode, "", nullptr);
 }
 
-void SetTextInputOnSubmitWithEvent(CJMP_ArkUINodeHandle node, void* callback)
+void SetTextInputOnSubmitWithEvent(ArkUINodeHandle node, void* callback)
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_VOID(frameNode);
@@ -1412,14 +1412,14 @@ void SetTextInputOnSubmitWithEvent(CJMP_ArkUINodeHandle node, void* callback)
     }
 }
 
-void ResetTextInputOnSubmitWithEvent(CJMP_ArkUINodeHandle node)
+void ResetTextInputOnSubmitWithEvent(ArkUINodeHandle node)
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_VOID(frameNode);
     TextFieldModelNG::SetOnSubmit(frameNode, nullptr);
 }
 
-void SetTextInputOnChange(CJMP_ArkUINodeHandle node, void* callback)
+void SetTextInputOnChange(ArkUINodeHandle node, void* callback)
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_VOID(frameNode);
@@ -1431,14 +1431,14 @@ void SetTextInputOnChange(CJMP_ArkUINodeHandle node, void* callback)
     }
 }
 
-void ResetTextInputOnChange(CJMP_ArkUINodeHandle node)
+void ResetTextInputOnChange(ArkUINodeHandle node)
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_VOID(frameNode);
     TextFieldModelNG::SetOnChange(frameNode, nullptr);
 }
 
-void SetTextInputOnTextSelectionChange(CJMP_ArkUINodeHandle node, void* callback)
+void SetTextInputOnTextSelectionChange(ArkUINodeHandle node, void* callback)
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_VOID(frameNode);
@@ -1450,14 +1450,14 @@ void SetTextInputOnTextSelectionChange(CJMP_ArkUINodeHandle node, void* callback
     }
 }
 
-void ResetTextInputOnTextSelectionChange(CJMP_ArkUINodeHandle node)
+void ResetTextInputOnTextSelectionChange(ArkUINodeHandle node)
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_VOID(frameNode);
     TextFieldModelNG::SetOnTextSelectionChange(frameNode, nullptr);
 }
 
-void SetTextInputOnContentScroll(CJMP_ArkUINodeHandle node, void* callback)
+void SetTextInputOnContentScroll(ArkUINodeHandle node, void* callback)
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_VOID(frameNode);
@@ -1469,14 +1469,14 @@ void SetTextInputOnContentScroll(CJMP_ArkUINodeHandle node, void* callback)
     }
 }
 
-void ResetTextInputOnContentScroll(CJMP_ArkUINodeHandle node)
+void ResetTextInputOnContentScroll(ArkUINodeHandle node)
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_VOID(frameNode);
     TextFieldModelNG::SetOnContentScroll(frameNode, nullptr);
 }
 
-void SetTextInputOnCopy(CJMP_ArkUINodeHandle node, void* callback)
+void SetTextInputOnCopy(ArkUINodeHandle node, void* callback)
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_VOID(frameNode);
@@ -1488,14 +1488,14 @@ void SetTextInputOnCopy(CJMP_ArkUINodeHandle node, void* callback)
     }
 }
 
-void ResetTextInputOnCopy(CJMP_ArkUINodeHandle node)
+void ResetTextInputOnCopy(ArkUINodeHandle node)
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_VOID(frameNode);
     TextFieldModelNG::SetOnCopy(frameNode, nullptr);
 }
 
-void SetTextInputOnCut(CJMP_ArkUINodeHandle node, void* callback)
+void SetTextInputOnCut(ArkUINodeHandle node, void* callback)
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_VOID(frameNode);
@@ -1507,14 +1507,14 @@ void SetTextInputOnCut(CJMP_ArkUINodeHandle node, void* callback)
     }
 }
 
-void ResetTextInputOnCut(CJMP_ArkUINodeHandle node)
+void ResetTextInputOnCut(ArkUINodeHandle node)
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_VOID(frameNode);
     TextFieldModelNG::SetOnCut(frameNode, nullptr);
 }
 
-void SetTextInputOnPaste(CJMP_ArkUINodeHandle node, void* callback)
+void SetTextInputOnPaste(ArkUINodeHandle node, void* callback)
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_VOID(frameNode);
@@ -1527,28 +1527,28 @@ void SetTextInputOnPaste(CJMP_ArkUINodeHandle node, void* callback)
     }
 }
 
-void ResetTextInputOnPaste(CJMP_ArkUINodeHandle node)
+void ResetTextInputOnPaste(ArkUINodeHandle node)
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_VOID(frameNode);
     TextFieldModelNG::SetOnPasteWithEvent(frameNode, nullptr);
 }
 
-void SetBlurOnSubmit(CJMP_ArkUINodeHandle node, ArkUI_Bool blurOnSubmit)
+void SetBlurOnSubmit(ArkUINodeHandle node, ArkUI_Bool blurOnSubmit)
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_VOID(frameNode);
     TextFieldModelNG::SetBlurOnSubmit(frameNode, blurOnSubmit);
 }
 
-ArkUI_Bool GetBlurOnSubmit(CJMP_ArkUINodeHandle node)
+ArkUI_Bool GetBlurOnSubmit(ArkUINodeHandle node)
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_RETURN(frameNode, true);
     return TextFieldModelNG::GetBlurOnSubmit(frameNode);
 }
 
-void SetTextInputCustomKeyboard(CJMP_ArkUINodeHandle node, CJMP_ArkUINodeHandle customKeyboard, bool supportAvoidance)
+void SetTextInputCustomKeyboard(ArkUINodeHandle node, ArkUINodeHandle customKeyboard, bool supportAvoidance)
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_VOID(frameNode);
@@ -1557,93 +1557,93 @@ void SetTextInputCustomKeyboard(CJMP_ArkUINodeHandle node, CJMP_ArkUINodeHandle 
     TextFieldModelNG::SetCustomKeyboard(frameNode, customKeyboardNode, supportAvoidance);
 }
 
-CJMP_ArkUINodeHandle GetTextInputCustomKeyboard(CJMP_ArkUINodeHandle node)
+ArkUINodeHandle GetTextInputCustomKeyboard(ArkUINodeHandle node)
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_RETURN(frameNode, nullptr);
     auto customKeyboard = TextFieldModelNG::GetCustomKeyboard(frameNode);
     CHECK_NULL_RETURN(customKeyboard, nullptr);
-    return reinterpret_cast<CJMP_ArkUINodeHandle>(OHOS::Ace::AceType::RawPtr(customKeyboard));
+    return reinterpret_cast<ArkUINodeHandle>(OHOS::Ace::AceType::RawPtr(customKeyboard));
 }
 
-CJMP_ArkUI_Int32 GetTextInputCustomKeyboardOption(CJMP_ArkUINodeHandle node)
+ArkUI_Int32 GetTextInputCustomKeyboardOption(ArkUINodeHandle node)
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_RETURN(frameNode, 0);
-    return static_cast<CJMP_ArkUI_Int32>(TextFieldModelNG::GetCustomKeyboardOption(frameNode));
+    return static_cast<ArkUI_Int32>(TextFieldModelNG::GetCustomKeyboardOption(frameNode));
 }
 
-void ResetTextInputCustomKeyboard(CJMP_ArkUINodeHandle node)
+void ResetTextInputCustomKeyboard(ArkUINodeHandle node)
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_VOID(frameNode);
     TextFieldModelNG::SetCustomKeyboard(frameNode, nullptr, false);
 }
 
-void SetTextInputShowKeyBoardOnFocus(CJMP_ArkUINodeHandle node, ArkUI_Bool value)
+void SetTextInputShowKeyBoardOnFocus(ArkUINodeHandle node, ArkUI_Bool value)
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_VOID(frameNode);
     TextFieldModelNG::SetShowKeyBoardOnFocus(frameNode, value);
 }
 
-ArkUI_Bool GetTextInputShowKeyBoardOnFocus(CJMP_ArkUINodeHandle node)
+ArkUI_Bool GetTextInputShowKeyBoardOnFocus(ArkUINodeHandle node)
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_RETURN(frameNode, true);
     return static_cast<ArkUI_Bool>(TextFieldModelNG::GetShowKeyBoardOnFocus(frameNode));
 }
 
-void ResetTextInputShowKeyBoardOnFocus(CJMP_ArkUINodeHandle node)
+void ResetTextInputShowKeyBoardOnFocus(ArkUINodeHandle node)
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_VOID(frameNode);
     TextFieldModelNG::SetShowKeyBoardOnFocus(frameNode, true);
 }
 
-void SetTextInputNumberOfLines(CJMP_ArkUINodeHandle node, CJMP_ArkUI_Int32 value)
+void SetTextInputNumberOfLines(ArkUINodeHandle node, ArkUI_Int32 value)
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_VOID(frameNode);
     TextFieldModelNG::SetNumberOfLines(frameNode, value);
 }
 
-CJMP_ArkUI_Int32 GetTextInputNumberOfLines(CJMP_ArkUINodeHandle node)
+ArkUI_Int32 GetTextInputNumberOfLines(ArkUINodeHandle node)
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_RETURN(frameNode, ERROR_INT_CODE);
-    return static_cast<CJMP_ArkUI_Int32>(TextFieldModelNG::GetNumberOfLines(frameNode));
+    return static_cast<ArkUI_Int32>(TextFieldModelNG::GetNumberOfLines(frameNode));
 }
 
-void ResetTextInputNumberOfLines(CJMP_ArkUINodeHandle node)
+void ResetTextInputNumberOfLines(ArkUINodeHandle node)
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_VOID(frameNode);
     TextFieldModelNG::ResetNumberOfLines(frameNode);
 }
 
-void SetTextInputShowPassword(CJMP_ArkUINodeHandle node, ArkUI_Uint32 value)
+void SetTextInputShowPassword(ArkUINodeHandle node, ArkUI_Uint32 value)
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_VOID(frameNode);
     TextFieldModelNG::SetShowPassword(frameNode, static_cast<bool>(value));
 }
 
-void ResetTextInputShowPassword(CJMP_ArkUINodeHandle node)
+void ResetTextInputShowPassword(ArkUINodeHandle node)
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_VOID(frameNode);
     TextFieldModelNG::SetShowPassword(frameNode, false);
 }
 
-ArkUI_Bool GetTextInputShowPassword(CJMP_ArkUINodeHandle node)
+ArkUI_Bool GetTextInputShowPassword(ArkUINodeHandle node)
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_RETURN(frameNode, ERROR_INT_CODE);
     return TextFieldModelNG::GetShowPassword(frameNode);
 }
 
-void SetTextInputLineBreakStrategy(CJMP_ArkUINodeHandle node, ArkUI_Uint32 lineBreakStrategy)
+void SetTextInputLineBreakStrategy(ArkUINodeHandle node, ArkUI_Uint32 lineBreakStrategy)
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_VOID(frameNode);
@@ -1653,7 +1653,7 @@ void SetTextInputLineBreakStrategy(CJMP_ArkUINodeHandle node, ArkUI_Uint32 lineB
     TextFieldModelNG::SetLineBreakStrategy(frameNode, LINE_BREAK_STRATEGY_TYPES[lineBreakStrategy]);
 }
 
-void ResetTextInputLineBreakStrategy(CJMP_ArkUINodeHandle node)
+void ResetTextInputLineBreakStrategy(ArkUINodeHandle node)
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_VOID(frameNode);
@@ -1661,7 +1661,7 @@ void ResetTextInputLineBreakStrategy(CJMP_ArkUINodeHandle node)
     TextFieldModelNG::SetLineBreakStrategy(frameNode, LINE_BREAK_STRATEGY_TYPES[0]);
 }
 
-void SetTextInputMargin(CJMP_ArkUINodeHandle node, const struct ArkUISizeType* top, const struct ArkUISizeType* right,
+void SetTextInputMargin(ArkUINodeHandle node, const struct ArkUISizeType* top, const struct ArkUISizeType* right,
     const struct ArkUISizeType* bottom, const struct ArkUISizeType* left)
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
@@ -1698,7 +1698,7 @@ void SetTextInputMargin(CJMP_ArkUINodeHandle node, const struct ArkUISizeType* t
     TextFieldModelNG::SetMargin(frameNode, paddings);
 }
 
-void ResetTextInputMargin(CJMP_ArkUINodeHandle node)
+void ResetTextInputMargin(ArkUINodeHandle node)
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_VOID(frameNode);
@@ -1710,7 +1710,7 @@ void ResetTextInputMargin(CJMP_ArkUINodeHandle node)
     TextFieldModelNG::SetMargin(frameNode, paddings);
 }
 
-void GetTextInputMargin(CJMP_ArkUINodeHandle node, ArkUI_Float32 (*values)[4], CJMP_ArkUI_Int32 length, CJMP_ArkUI_Int32 unit)
+void GetTextInputMargin(ArkUINodeHandle node, ArkUI_Float32 (*values)[4], ArkUI_Int32 length, ArkUI_Int32 unit)
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_VOID(frameNode);
@@ -1722,7 +1722,7 @@ void GetTextInputMargin(CJMP_ArkUINodeHandle node, ArkUI_Float32 (*values)[4], C
     length = DEFAULT_MARGIN_VALUES_COUNT;
 }
 
-void SetTextInputCaret(CJMP_ArkUINodeHandle node, ArkUI_Float32 value, CJMP_ArkUI_Int32 unit)
+void SetTextInputCaret(ArkUINodeHandle node, ArkUI_Float32 value, ArkUI_Int32 unit)
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_VOID(frameNode);
@@ -1731,21 +1731,21 @@ void SetTextInputCaret(CJMP_ArkUINodeHandle node, ArkUI_Float32 value, CJMP_ArkU
     TextFieldModelNG::SetCaretStyle(frameNode, caretStyle);
 }
 
-void SetTextInputEnablePreviewText(CJMP_ArkUINodeHandle node, ArkUI_Uint32 value)
+void SetTextInputEnablePreviewText(ArkUINodeHandle node, ArkUI_Uint32 value)
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_VOID(frameNode);
     TextFieldModelNG::SetEnablePreviewText(frameNode, static_cast<bool>(value));
 }
 
-void ResetTextInputEnablePreviewText(CJMP_ArkUINodeHandle node)
+void ResetTextInputEnablePreviewText(ArkUINodeHandle node)
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_VOID(frameNode);
     TextFieldModelNG::SetEnablePreviewText(frameNode, DEFAULT_ENABLE_PREVIEW_TEXT_VALUE);
 }
 
-void SetTextInputSelectionMenuOptions(CJMP_ArkUINodeHandle node, void* onCreateMenuCallback, void* onMenuItemClickCallback)
+void SetTextInputSelectionMenuOptions(ArkUINodeHandle node, void* onCreateMenuCallback, void* onMenuItemClickCallback)
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_VOID(frameNode);
@@ -1768,7 +1768,7 @@ void SetTextInputSelectionMenuOptions(CJMP_ArkUINodeHandle node, void* onCreateM
     }
 }
 
-void ResetTextInputSelectionMenuOptions(CJMP_ArkUINodeHandle node)
+void ResetTextInputSelectionMenuOptions(ArkUINodeHandle node)
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_VOID(frameNode);
@@ -1890,12 +1890,12 @@ const CJUITextInputModifier* GetCJUITextInputModifier()
     return &modifier;
 }
 
-void SetOnTextInputChange(CJMP_ArkUINodeHandle node, void* extraParam)
+void SetOnTextInputChange(ArkUINodeHandle node, void* extraParam)
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_VOID(frameNode);
     auto onChange = [node, extraParam](const std::string& str, PreviewText&) {
-        CJMP_ArkUINodeEvent event;
+        ArkUINodeEvent event;
         event.kind = TEXT_INPUT;
         event.extraParam = reinterpret_cast<intptr_t>(extraParam);
         event.textInputEvent.subKind = ON_TEXT_INPUT_CHANGE;
@@ -1905,12 +1905,12 @@ void SetOnTextInputChange(CJMP_ArkUINodeHandle node, void* extraParam)
     TextFieldModelNG::SetOnChange(frameNode, std::move(onChange));
 }
 
-void SetTextInputOnSubmit(CJMP_ArkUINodeHandle node, void* extraParam)
+void SetTextInputOnSubmit(ArkUINodeHandle node, void* extraParam)
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_VOID(frameNode);
     auto onEvent = [node, extraParam](int32_t value, NG::TextFieldCommonEvent& commonEvent) {
-        CJMP_ArkUINodeEvent event;
+        ArkUINodeEvent event;
         event.kind = COMPONENT_ASYNC_EVENT;
         event.extraParam = reinterpret_cast<intptr_t>(extraParam);
         event.componentAsyncEvent.subKind = ON_TEXT_INPUT_SUBMIT;
@@ -1920,12 +1920,12 @@ void SetTextInputOnSubmit(CJMP_ArkUINodeHandle node, void* extraParam)
     TextFieldModelNG::SetOnSubmit(frameNode, std::move(onEvent));
 }
 
-void SetOnTextInputCut(CJMP_ArkUINodeHandle node, void* extraParam)
+void SetOnTextInputCut(ArkUINodeHandle node, void* extraParam)
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_VOID(frameNode);
     auto onCut = [node, extraParam](const std::string& str) {
-        CJMP_ArkUINodeEvent event;
+        ArkUINodeEvent event;
         event.kind = TEXT_INPUT;
         event.extraParam = reinterpret_cast<intptr_t>(extraParam);
         event.textInputEvent.subKind = ON_TEXT_INPUT_CUT;
@@ -1935,12 +1935,12 @@ void SetOnTextInputCut(CJMP_ArkUINodeHandle node, void* extraParam)
     TextFieldModelNG::SetOnCut(frameNode, std::move(onCut));
 }
 
-void SetOnTextInputPaste(CJMP_ArkUINodeHandle node, void* extraParam)
+void SetOnTextInputPaste(ArkUINodeHandle node, void* extraParam)
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_VOID(frameNode);
     auto onPaste = [node, extraParam](const std::string& str, NG::TextCommonEvent& commonEvent) {
-        CJMP_ArkUINodeEvent event;
+        ArkUINodeEvent event;
         event.kind = TEXT_INPUT;
         event.extraParam = reinterpret_cast<intptr_t>(extraParam);
         event.textInputEvent.subKind = ON_TEXT_INPUT_PASTE;
@@ -1950,12 +1950,12 @@ void SetOnTextInputPaste(CJMP_ArkUINodeHandle node, void* extraParam)
     TextFieldModelNG::SetOnPasteWithEvent(frameNode, std::move(onPaste));
 }
 
-void SetOnTextInputSelectionChange(CJMP_ArkUINodeHandle node, void* extraParam)
+void SetOnTextInputSelectionChange(ArkUINodeHandle node, void* extraParam)
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_VOID(frameNode);
     auto onSelectionChange = [node, extraParam](int32_t start, int32_t end) {
-        CJMP_ArkUINodeEvent event;
+        ArkUINodeEvent event;
         event.kind = COMPONENT_ASYNC_EVENT;
         event.extraParam = reinterpret_cast<intptr_t>(extraParam);
         event.componentAsyncEvent.subKind = ON_TEXT_INPUT_TEXT_SELECTION_CHANGE;
@@ -1966,12 +1966,12 @@ void SetOnTextInputSelectionChange(CJMP_ArkUINodeHandle node, void* extraParam)
     TextFieldModelNG::SetOnTextSelectionChange(frameNode, std::move(onSelectionChange));
 }
 
-void SetOnTextInputEditChange(CJMP_ArkUINodeHandle node, void* extraParam)
+void SetOnTextInputEditChange(ArkUINodeHandle node, void* extraParam)
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_VOID(frameNode);
     auto onChange = [node, extraParam](bool isEditing) {
-        CJMP_ArkUINodeEvent event;
+        ArkUINodeEvent event;
         event.kind = COMPONENT_ASYNC_EVENT;
         event.extraParam = reinterpret_cast<intptr_t>(extraParam);
         event.componentAsyncEvent.subKind = ON_TEXT_INPUT_EDIT_CHANGE;
@@ -1981,16 +1981,16 @@ void SetOnTextInputEditChange(CJMP_ArkUINodeHandle node, void* extraParam)
     TextFieldModelNG::SetOnEditChanged(frameNode, std::move(onChange));
 }
 
-void SetOnTextInputContentSizeChange(CJMP_ArkUINodeHandle node, void* extraParam)
+void SetOnTextInputContentSizeChange(ArkUINodeHandle node, void* extraParam)
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_VOID(frameNode);
     auto onChange = [node, extraParam](float width, float height) {
-        CJMP_ArkUINodeEvent event;
+        ArkUINodeEvent event;
         event.kind = COMPONENT_ASYNC_EVENT;
         event.extraParam = reinterpret_cast<intptr_t>(extraParam);
         event.componentAsyncEvent.subKind = ON_TEXT_INPUT_CONTENT_SIZE_CHANGE;
-        bool usePx = NodeModel::UsePXUnit(reinterpret_cast<CJMP_ArkUI_Node*>(extraParam));
+        bool usePx = NodeModel::UsePXUnit(reinterpret_cast<ArkUI_Node*>(extraParam));
         double density = usePx ? 1 : PipelineBase::GetCurrentDensity();
         // 0 width
         event.componentAsyncEvent.data[0].f32 = NearEqual(density, 0.0) ? 0.0f : width / density;
@@ -2001,12 +2001,12 @@ void SetOnTextInputContentSizeChange(CJMP_ArkUINodeHandle node, void* extraParam
     TextFieldModelNG::SetOnContentSizeChange(frameNode, std::move(onChange));
 }
 
-void SetOnTextInputInputFilterError(CJMP_ArkUINodeHandle node, void* extraParam)
+void SetOnTextInputInputFilterError(ArkUINodeHandle node, void* extraParam)
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_VOID(frameNode);
     auto onInputFilterError = [node, extraParam](const std::string& str) {
-        CJMP_ArkUINodeEvent event;
+        ArkUINodeEvent event;
         event.kind = TEXT_INPUT;
         event.extraParam = reinterpret_cast<intptr_t>(extraParam);
         event.textInputEvent.subKind = ON_TEXT_INPUT_INPUT_FILTER_ERROR;
@@ -2016,12 +2016,12 @@ void SetOnTextInputInputFilterError(CJMP_ArkUINodeHandle node, void* extraParam)
     TextFieldModelNG::SetInputFilterError(frameNode, std::move(onInputFilterError));
 }
 
-void SetTextInputOnTextContentScroll(CJMP_ArkUINodeHandle node, void* extraParam)
+void SetTextInputOnTextContentScroll(ArkUINodeHandle node, void* extraParam)
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_VOID(frameNode);
     auto onScroll = [node, extraParam](float totalOffsetX, float totalOffsetY) {
-        CJMP_ArkUINodeEvent event;
+        ArkUINodeEvent event;
         event.kind = COMPONENT_ASYNC_EVENT;
         event.extraParam = reinterpret_cast<intptr_t>(extraParam);
         event.componentAsyncEvent.subKind = ON_TEXT_INPUT_CONTENT_SCROLL;
@@ -2032,53 +2032,53 @@ void SetTextInputOnTextContentScroll(CJMP_ArkUINodeHandle node, void* extraParam
     TextFieldModelNG::SetOnContentScroll(frameNode, std::move(onScroll));
 }
 
-void ResetOnTextInputChange(CJMP_ArkUINodeHandle node)
+void ResetOnTextInputChange(ArkUINodeHandle node)
 {
     GetTextInputModifier()->resetTextInputOnChange(node);
 }
-void ResetTextInputOnSubmit(CJMP_ArkUINodeHandle node)
+void ResetTextInputOnSubmit(ArkUINodeHandle node)
 {
     GetTextInputModifier()->resetTextInputOnSubmitWithEvent(node);
 }
-void ResetOnTextInputCut(CJMP_ArkUINodeHandle node)
+void ResetOnTextInputCut(ArkUINodeHandle node)
 {
     GetTextInputModifier()->resetTextInputOnCut(node);
 }
-void ResetOnTextInputPaste(CJMP_ArkUINodeHandle node)
+void ResetOnTextInputPaste(ArkUINodeHandle node)
 {
     GetTextInputModifier()->resetTextInputOnPaste(node);
 }
-void ResetOnTextInputSelectionChange(CJMP_ArkUINodeHandle node)
+void ResetOnTextInputSelectionChange(ArkUINodeHandle node)
 {
     GetTextInputModifier()->resetTextInputOnTextSelectionChange(node);
 }
-void ResetOnTextInputEditChange(CJMP_ArkUINodeHandle node)
+void ResetOnTextInputEditChange(ArkUINodeHandle node)
 {
     GetTextInputModifier()->resetTextInputOnEditChange(node);
 }
-void ResetOnTextInputContentSizeChange(CJMP_ArkUINodeHandle node)
+void ResetOnTextInputContentSizeChange(ArkUINodeHandle node)
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_VOID(frameNode);
     TextFieldModelNG::SetOnContentSizeChange(frameNode, nullptr);
 }
-void ResetOnTextInputInputFilterError(CJMP_ArkUINodeHandle node)
+void ResetOnTextInputInputFilterError(ArkUINodeHandle node)
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_VOID(frameNode);
     TextFieldModelNG::SetInputFilterError(frameNode, nullptr);
 }
-void ResetTextInputOnTextContentScroll(CJMP_ArkUINodeHandle node)
+void ResetTextInputOnTextContentScroll(ArkUINodeHandle node)
 {
     GetTextInputModifier()->resetTextInputOnContentScroll(node);
 }
 
-void SetTextInputOnWillInsert(CJMP_ArkUINodeHandle node, void* extraParam)
+void SetTextInputOnWillInsert(ArkUINodeHandle node, void* extraParam)
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_VOID(frameNode);
     auto onWillInsert = [node, extraParam](const InsertValueInfo& Info) -> bool {
-        CJMP_ArkUINodeEvent event;
+        ArkUINodeEvent event;
         event.kind = MIXED_EVENT;
         event.extraParam = reinterpret_cast<intptr_t>(extraParam);
         event.mixedEvent.subKind = ON_TEXT_INPUT_WILL_INSERT;
@@ -2092,12 +2092,12 @@ void SetTextInputOnWillInsert(CJMP_ArkUINodeHandle node, void* extraParam)
     TextFieldModelNG::SetOnWillInsertValueEvent(frameNode, std::move(onWillInsert));
 }
 
-void SetTextInputOnDidInsert(CJMP_ArkUINodeHandle node, void* extraParam)
+void SetTextInputOnDidInsert(ArkUINodeHandle node, void* extraParam)
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_VOID(frameNode);
     auto onDidInsert = [node, extraParam](const InsertValueInfo& Info) {
-        CJMP_ArkUINodeEvent event;
+        ArkUINodeEvent event;
         event.kind = MIXED_EVENT;
         event.extraParam = reinterpret_cast<intptr_t>(extraParam);
         event.mixedEvent.subKind = ON_TEXT_INPUT_DID_INSERT;
@@ -2110,12 +2110,12 @@ void SetTextInputOnDidInsert(CJMP_ArkUINodeHandle node, void* extraParam)
     TextFieldModelNG::SetOnDidInsertValueEvent(frameNode, std::move(onDidInsert));
 }
 
-void SetTextInputOnWillDelete(CJMP_ArkUINodeHandle node, void* extraParam)
+void SetTextInputOnWillDelete(ArkUINodeHandle node, void* extraParam)
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_VOID(frameNode);
     auto onWillDelete = [node, extraParam](const DeleteValueInfo& Info) -> bool {
-        CJMP_ArkUINodeEvent event;
+        ArkUINodeEvent event;
         event.kind = MIXED_EVENT;
         event.extraParam = reinterpret_cast<intptr_t>(extraParam);
         event.mixedEvent.subKind = ON_TEXT_INPUT_WILL_DELETE;
@@ -2130,12 +2130,12 @@ void SetTextInputOnWillDelete(CJMP_ArkUINodeHandle node, void* extraParam)
     TextFieldModelNG::SetOnWillDeleteEvent(frameNode, std::move(onWillDelete));
 }
 
-void SetTextInputOnDidDelete(CJMP_ArkUINodeHandle node, void* extraParam)
+void SetTextInputOnDidDelete(ArkUINodeHandle node, void* extraParam)
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_VOID(frameNode);
     auto onDidDelete = [node, extraParam](const DeleteValueInfo& Info) {
-        CJMP_ArkUINodeEvent event;
+        ArkUINodeEvent event;
         event.kind = MIXED_EVENT;
         event.extraParam = reinterpret_cast<intptr_t>(extraParam);
         event.mixedEvent.subKind = ON_TEXT_INPUT_DID_DELETE;

@@ -20,22 +20,22 @@ using namespace OHOS;
 using namespace Rosen;
 using namespace Drawing;
 
-static ColorSpace* CastToColorSpace(CJMP_Drawing_ColorSpace* colorSpace)
+static ColorSpace* CastToColorSpace(OH_Drawing_ColorSpace* colorSpace)
 {
     return reinterpret_cast<ColorSpace*>(colorSpace);
 }
 
-CJMP_Drawing_ColorSpace* CJMP_Drawing_ColorSpaceCreateSrgb()
+OH_Drawing_ColorSpace* OH_Drawing_ColorSpaceCreateSrgb()
 {
-    return (CJMP_Drawing_ColorSpace*)new ColorSpace(ColorSpace::ColorSpaceType::SRGB);
+    return (OH_Drawing_ColorSpace*)new ColorSpace(ColorSpace::ColorSpaceType::SRGB);
 }
 
-CJMP_Drawing_ColorSpace* CJMP_Drawing_ColorSpaceCreateSrgbLinear()
+OH_Drawing_ColorSpace* OH_Drawing_ColorSpaceCreateSrgbLinear()
 {
-    return (CJMP_Drawing_ColorSpace*)new ColorSpace(ColorSpace::ColorSpaceType::SRGB_LINEAR);
+    return (OH_Drawing_ColorSpace*)new ColorSpace(ColorSpace::ColorSpaceType::SRGB_LINEAR);
 }
 
-void CJMP_Drawing_ColorSpaceDestroy(CJMP_Drawing_ColorSpace* colorSpace)
+void OH_Drawing_ColorSpaceDestroy(OH_Drawing_ColorSpace* colorSpace)
 {
     if (colorSpace == nullptr) {
         return;

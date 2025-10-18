@@ -12,8 +12,8 @@
  * See the License for the specific language governing permissions and
  * limitations under the License.
  */
-#ifndef CJMP_ARKUI_NATIVE_ANIMATE_IMPL_H
-#define CJMP_ARKUI_NATIVE_ANIMATE_IMPL_H
+#ifndef ARKUI_NATIVE_ANIMATE_IMPL_H
+#define ARKUI_NATIVE_ANIMATE_IMPL_H
 
 #include <cstdint>
 #include <vector>
@@ -27,79 +27,79 @@
 extern "C" {
 #endif
 
-struct CJMP_ArkUI_AnimateOption {
+struct ArkUI_AnimateOption {
     uint32_t duration;
     float tempo;
-    CJMP_ArkUI_AnimationCurve curve;
+    ArkUI_AnimationCurve curve;
     int32_t delay;
     int32_t iterations;
-    CJMP_ArkUI_AnimationPlayMode playMode;
-    CJMP_ArkUI_ExpectedFrameRateRange* expectedFrameRateRange;
-    CJMP_ArkUI_CurveHandle iCurve;
+    ArkUI_AnimationPlayMode playMode;
+    ArkUI_ExpectedFrameRateRange* expectedFrameRateRange;
+    ArkUI_CurveHandle iCurve;
 };
 
 typedef enum {
-    CJMP_ARKUI_CURVE_TYPE_BASE = 0,
-    CJMP_ARKUI_CURVE_TYPE_STEPS,
-    CJMP_ARKUI_CURVE_TYPE_CUBIC_BEZIER,
-    CJMP_ARKUI_CURVE_TYPE_SPRING,
-    CJMP_ARKUI_CURVE_TYPE_SPRING_MOTION,
-    CJMP_ARKUI_CURVE_TYPE_RESPONSIVE_SPRING_MOTION,
-    CJMP_ARKUI_CURVE_TYPE_INTERPOLATING_SPRING,
-    CJMP_ARKUI_CURVE_TYPE_CUSTOM,
-} CJMP_ArkUI_CurveType;
+    ARKUI_CURVE_TYPE_BASE = 0,
+    ARKUI_CURVE_TYPE_STEPS,
+    ARKUI_CURVE_TYPE_CUBIC_BEZIER,
+    ARKUI_CURVE_TYPE_SPRING,
+    ARKUI_CURVE_TYPE_SPRING_MOTION,
+    ARKUI_CURVE_TYPE_RESPONSIVE_SPRING_MOTION,
+    ARKUI_CURVE_TYPE_INTERPOLATING_SPRING,
+    ARKUI_CURVE_TYPE_CUSTOM,
+} ArkUI_CurveType;
 
-struct CJMP_ArkUI_Curve {
-    CJMP_ArkUI_CurveType type;
-    CJMP_ArkUICurveHandle curve;
-    CJMP_ArkUI_AnimationCurve baseCurveType;
+struct ArkUI_Curve {
+    ArkUI_CurveType type;
+    ArkUICurveHandle curve;
+    ArkUI_AnimationCurve baseCurveType;
 };
 
-struct CJMP_ArkUI_KeyframeState {
+struct ArkUI_KeyframeState {
     int32_t duration;
-    CJMP_ArkUI_CurveHandle curve;
+    ArkUI_CurveHandle curve;
     void (*event)(void* userData);
     void* userData;
 };
 
-struct CJMP_ArkUI_KeyframeAnimateOption {
+struct ArkUI_KeyframeAnimateOption {
     int32_t delay;
     int32_t iterations;
     void (*onFinish)(void* userData);
     void* userData;
-    std::vector<CJMP_ArkUI_KeyframeState> keyframes;
+    std::vector<ArkUI_KeyframeState> keyframes;
 };
 
-struct CJMP_ArkUI_Keyframe {
+struct ArkUI_Keyframe {
     float keyTime;
     float keyValue;
-    CJMP_ArkUI_CurveHandle curve;
+    ArkUI_CurveHandle curve;
 };
-struct CJMP_ArkUI_AnimatorOption {
+struct ArkUI_AnimatorOption {
     int32_t duration;
     int32_t delay;
     int32_t iterations;
-    CJMP_ArkUI_AnimationFillMode fill;
-    CJMP_ArkUI_AnimationDirection direction;
+    ArkUI_AnimationFillMode fill;
+    ArkUI_AnimationDirection direction;
     float begin;
     float end;
-    CJMP_ArkUI_CurveHandle easing;
-    CJMP_ArkUI_ExpectedFrameRateRange* expectedFrameRateRange;
-    std::vector<CJMP_ArkUI_Keyframe> keyframes;
-    void (*onFrame)(CJMP_ArkUI_AnimatorOnFrameEvent* event);
+    ArkUI_CurveHandle easing;
+    ArkUI_ExpectedFrameRateRange* expectedFrameRateRange;
+    std::vector<ArkUI_Keyframe> keyframes;
+    void (*onFrame)(ArkUI_AnimatorOnFrameEvent* event);
     void* frameUserData;
-    void (*onFinish)(CJMP_ArkUI_AnimatorEvent* event);
+    void (*onFinish)(ArkUI_AnimatorEvent* event);
     void* finishUserData;
-    void (*onCancel)(CJMP_ArkUI_AnimatorEvent* event);
+    void (*onCancel)(ArkUI_AnimatorEvent* event);
     void* cancelUserData;
-    void (*onRepeat)(CJMP_ArkUI_AnimatorEvent* event);
+    void (*onRepeat)(ArkUI_AnimatorEvent* event);
     void* repeatUserData;
 };
 
-struct CJMP_ArkUI_Animator {
-    CJMP_ArkUIAnimatorHandle animator;
-    CJMP_ArkUI_AnimatorOption* option;
-    CJMP_ArkUIAnimatorOption* animatorOption;
+struct ArkUI_Animator {
+    ArkUIAnimatorHandle animator;
+    ArkUI_AnimatorOption* option;
+    ArkUIAnimatorOption* animatorOption;
 };
 #ifdef __cplusplus
 };
@@ -107,29 +107,29 @@ struct CJMP_ArkUI_Animator {
 
 namespace OHOS::Ace::AnimateModel {
 
-CJMP_ArkUI_CurveHandle InitCurve(CJMP_ArkUI_AnimationCurve animationCurve);
-CJMP_ArkUI_CurveHandle StepsCurve(int32_t count, bool end);
-CJMP_ArkUI_CurveHandle CubicBezierCurve(float x1, float y1, float x2, float y2);
-CJMP_ArkUI_CurveHandle SpringCurve(float velocity, float mass, float stiffness, float damping);
-CJMP_ArkUI_CurveHandle SpringMotion(float response, float dampingFraction, float overlapDuration);
-CJMP_ArkUI_CurveHandle ResponsiveSpringMotion(float response, float dampingFraction, float overlapDuration);
-CJMP_ArkUI_CurveHandle InterpolatingSpring(float velocity, float mass, float stiffness, float damping);
-CJMP_ArkUI_CurveHandle CustomCurve(void* userData, float (*interpolate)(float fraction, void* userdata));
-void DisposeCurve(CJMP_ArkUI_CurveHandle curveHandle);
+ArkUI_CurveHandle InitCurve(ArkUI_AnimationCurve animationCurve);
+ArkUI_CurveHandle StepsCurve(int32_t count, bool end);
+ArkUI_CurveHandle CubicBezierCurve(float x1, float y1, float x2, float y2);
+ArkUI_CurveHandle SpringCurve(float velocity, float mass, float stiffness, float damping);
+ArkUI_CurveHandle SpringMotion(float response, float dampingFraction, float overlapDuration);
+ArkUI_CurveHandle ResponsiveSpringMotion(float response, float dampingFraction, float overlapDuration);
+ArkUI_CurveHandle InterpolatingSpring(float velocity, float mass, float stiffness, float damping);
+ArkUI_CurveHandle CustomCurve(void* userData, float (*interpolate)(float fraction, void* userdata));
+void DisposeCurve(ArkUI_CurveHandle curveHandle);
 
-int32_t AnimateTo(CJMP_ArkUI_ContextHandle context, CJMP_ArkUI_AnimateOption* option, CJMP_ArkUI_ContextCallback* update,
-    CJMP_ArkUI_AnimateCompleteCallback* complete);
+int32_t AnimateTo(ArkUI_ContextHandle context, ArkUI_AnimateOption* option, ArkUI_ContextCallback* update,
+    ArkUI_AnimateCompleteCallback* complete);
 
-int32_t KeyframeAnimateTo(CJMP_ArkUI_ContextHandle context, CJMP_ArkUI_KeyframeAnimateOption* option);
+int32_t KeyframeAnimateTo(ArkUI_ContextHandle context, ArkUI_KeyframeAnimateOption* option);
 
-CJMP_ArkUI_AnimatorHandle CreateAnimator(CJMP_ArkUI_ContextHandle context, CJMP_ArkUI_AnimatorOption* option);
-void DisposeAnimator(CJMP_ArkUI_AnimatorHandle animatorHandle);
+ArkUI_AnimatorHandle CreateAnimator(ArkUI_ContextHandle context, ArkUI_AnimatorOption* option);
+void DisposeAnimator(ArkUI_AnimatorHandle animatorHandle);
 
-int32_t AnimatorReset(CJMP_ArkUI_AnimatorHandle animatorHandle, CJMP_ArkUI_AnimatorOption* option);
-int32_t AnimatorPlay(CJMP_ArkUI_AnimatorHandle animatorHandle);
-int32_t AnimatorFinish(CJMP_ArkUI_AnimatorHandle animatorHandle);
-int32_t AnimatorPause(CJMP_ArkUI_AnimatorHandle animatorHandle);
-int32_t AnimatorCancel(CJMP_ArkUI_AnimatorHandle animatorHandle);
-int32_t AnimatorReverse(CJMP_ArkUI_AnimatorHandle animatorHandle);
+int32_t AnimatorReset(ArkUI_AnimatorHandle animatorHandle, ArkUI_AnimatorOption* option);
+int32_t AnimatorPlay(ArkUI_AnimatorHandle animatorHandle);
+int32_t AnimatorFinish(ArkUI_AnimatorHandle animatorHandle);
+int32_t AnimatorPause(ArkUI_AnimatorHandle animatorHandle);
+int32_t AnimatorCancel(ArkUI_AnimatorHandle animatorHandle);
+int32_t AnimatorReverse(ArkUI_AnimatorHandle animatorHandle);
 }; // namespace OHOS::Ace::AnimateModel
 #endif

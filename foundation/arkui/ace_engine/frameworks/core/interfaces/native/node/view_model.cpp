@@ -83,7 +83,7 @@ namespace OHOS::Ace::NG::ViewModel {
 
 ArkUIAPICallbackMethod* callbacks = nullptr;
 
-void* createTextNode(CJMP_ArkUI_Int32 nodeId)
+void* createTextNode(ArkUI_Int32 nodeId)
 {
     auto frameNode = TextModelNG::CreateFrameNode(nodeId, "");
     CHECK_NULL_RETURN(frameNode, nullptr);
@@ -91,7 +91,7 @@ void* createTextNode(CJMP_ArkUI_Int32 nodeId)
     return AceType::RawPtr(frameNode);
 }
 
-void* createSpanNode(CJMP_ArkUI_Int32 nodeId)
+void* createSpanNode(ArkUI_Int32 nodeId)
 {
     auto spanNode = SpanModelNG::CreateSpanNode(nodeId, "");
     CHECK_NULL_RETURN(spanNode, nullptr);
@@ -99,7 +99,7 @@ void* createSpanNode(CJMP_ArkUI_Int32 nodeId)
     return AceType::RawPtr(spanNode);
 }
 
-void* createImageSpanNode(CJMP_ArkUI_Int32 nodeId)
+void* createImageSpanNode(ArkUI_Int32 nodeId)
 {
     auto imageSpanNode = ImageSpanView::CreateFrameNode(nodeId);
     CHECK_NULL_RETURN(imageSpanNode, nullptr);
@@ -107,7 +107,7 @@ void* createImageSpanNode(CJMP_ArkUI_Int32 nodeId)
     return AceType::RawPtr(imageSpanNode);
 }
 
-void* createImageNode(CJMP_ArkUI_Int32 nodeId)
+void* createImageNode(ArkUI_Int32 nodeId)
 {
     RefPtr<PixelMap> pixmap = nullptr;
     auto frameNode = ImageModelNG::CreateFrameNode(nodeId, "", pixmap, "", "", false);
@@ -116,7 +116,7 @@ void* createImageNode(CJMP_ArkUI_Int32 nodeId)
     return AceType::RawPtr(frameNode);
 }
 #ifdef TOGGLE_SUPPORTED
-void* createToggleNode(CJMP_ArkUI_Int32 nodeId)
+void* createToggleNode(ArkUI_Int32 nodeId)
 {
     auto frameNode = ToggleModelNG::CreateFrameNode(nodeId, NG::ToggleType::SWITCH, false);
     CHECK_NULL_RETURN(frameNode, nullptr);
@@ -124,7 +124,7 @@ void* createToggleNode(CJMP_ArkUI_Int32 nodeId)
     return AceType::RawPtr(frameNode);
 }
 #endif
-void* createLoadingProgress(CJMP_ArkUI_Int32 nodeId)
+void* createLoadingProgress(ArkUI_Int32 nodeId)
 {
     auto frameNode = LoadingProgressModelNG::CreateFrameNode(nodeId);
     CHECK_NULL_RETURN(frameNode, nullptr);
@@ -132,7 +132,7 @@ void* createLoadingProgress(CJMP_ArkUI_Int32 nodeId)
     return AceType::RawPtr(frameNode);
 }
 
-void* createTextInputNode(CJMP_ArkUI_Int32 nodeId)
+void* createTextInputNode(ArkUI_Int32 nodeId)
 {
     auto frameNode = TextFieldModelNG::CreateFrameNode(nodeId, "", "", false);
     CHECK_NULL_RETURN(frameNode, nullptr);
@@ -140,7 +140,7 @@ void* createTextInputNode(CJMP_ArkUI_Int32 nodeId)
     return AceType::RawPtr(frameNode);
 }
 
-void* createStackNode(CJMP_ArkUI_Int32 nodeId)
+void* createStackNode(ArkUI_Int32 nodeId)
 {
     auto frameNode = StackModelNG::CreateFrameNode(nodeId);
     CHECK_NULL_RETURN(frameNode, nullptr);
@@ -148,7 +148,7 @@ void* createStackNode(CJMP_ArkUI_Int32 nodeId)
     return AceType::RawPtr(frameNode);
 }
 
-void* createScrollNode(CJMP_ArkUI_Int32 nodeId)
+void* createScrollNode(ArkUI_Int32 nodeId)
 {
     auto frameNode = ScrollModelNG::CreateFrameNode(nodeId);
     CHECK_NULL_RETURN(frameNode, nullptr);
@@ -156,7 +156,7 @@ void* createScrollNode(CJMP_ArkUI_Int32 nodeId)
     return AceType::RawPtr(frameNode);
 }
 
-void* createListNode(CJMP_ArkUI_Int32 nodeId)
+void* createListNode(ArkUI_Int32 nodeId)
 {
     auto frameNode = ListModelNG::CreateFrameNode(nodeId);
     CHECK_NULL_RETURN(frameNode, nullptr);
@@ -164,7 +164,7 @@ void* createListNode(CJMP_ArkUI_Int32 nodeId)
     return AceType::RawPtr(frameNode);
 }
 
-void* createSwiperNode(CJMP_ArkUI_Int32 nodeId)
+void* createSwiperNode(ArkUI_Int32 nodeId)
 {
     auto frameNode = SwiperModelNG::CreateFrameNode(nodeId);
     CHECK_NULL_RETURN(frameNode, nullptr);
@@ -172,7 +172,7 @@ void* createSwiperNode(CJMP_ArkUI_Int32 nodeId)
     return AceType::RawPtr(frameNode);
 }
 
-void* createTextAreaNode(CJMP_ArkUI_Int32 nodeId)
+void* createTextAreaNode(ArkUI_Int32 nodeId)
 {
     auto frameNode = TextFieldModelNG::CreateFrameNode(nodeId, "", "", true);
     CHECK_NULL_RETURN(frameNode, nullptr);
@@ -180,7 +180,7 @@ void* createTextAreaNode(CJMP_ArkUI_Int32 nodeId)
     return AceType::RawPtr(frameNode);
 }
 
-void* createButtonNode(CJMP_ArkUI_Int32 nodeId)
+void* createButtonNode(ArkUI_Int32 nodeId)
 {
     auto frameNode = ButtonModelNG::CreateFrameNode(nodeId);
     CHECK_NULL_RETURN(frameNode, nullptr);
@@ -188,7 +188,7 @@ void* createButtonNode(CJMP_ArkUI_Int32 nodeId)
     return AceType::RawPtr(frameNode);
 }
 
-void* createProgressNode(CJMP_ArkUI_Int32 nodeId)
+void* createProgressNode(ArkUI_Int32 nodeId)
 {
     auto frameNode = ProgressModelNG::CreateFrameNode(nodeId, 0, 100, NG::ProgressType::LINEAR);
     CHECK_NULL_RETURN(frameNode, nullptr);
@@ -196,7 +196,7 @@ void* createProgressNode(CJMP_ArkUI_Int32 nodeId)
     return AceType::RawPtr(frameNode);
 }
 
-void* createCheckBoxNode(CJMP_ArkUI_Int32 nodeId)
+void* createCheckBoxNode(ArkUI_Int32 nodeId)
 {
     auto frameNode = CheckBoxModelNG::CreateFrameNode(nodeId);
     CHECK_NULL_RETURN(frameNode, nullptr);
@@ -204,7 +204,7 @@ void* createCheckBoxNode(CJMP_ArkUI_Int32 nodeId)
     return AceType::RawPtr(frameNode);
 }
 
-void* createColumnNode(CJMP_ArkUI_Int32 nodeId)
+void* createColumnNode(ArkUI_Int32 nodeId)
 {
     auto frameNode = ColumnModelNG::CreateFrameNode(nodeId);
     CHECK_NULL_RETURN(frameNode, nullptr);
@@ -212,7 +212,7 @@ void* createColumnNode(CJMP_ArkUI_Int32 nodeId)
     return AceType::RawPtr(frameNode);
 }
 
-void* createRowNode(CJMP_ArkUI_Int32 nodeId)
+void* createRowNode(ArkUI_Int32 nodeId)
 {
     auto frameNode = RowModelNG::CreateFrameNode(nodeId);
     CHECK_NULL_RETURN(frameNode, nullptr);
@@ -220,7 +220,7 @@ void* createRowNode(CJMP_ArkUI_Int32 nodeId)
     return AceType::RawPtr(frameNode);
 }
 
-void* createFlexNode(CJMP_ArkUI_Int32 nodeId)
+void* createFlexNode(ArkUI_Int32 nodeId)
 {
     auto frameNode = FlexModelNG::CreateFrameNode(nodeId);
     CHECK_NULL_RETURN(frameNode, nullptr);
@@ -228,7 +228,7 @@ void* createFlexNode(CJMP_ArkUI_Int32 nodeId)
     return AceType::RawPtr(frameNode);
 }
 
-void* createListItemNode(CJMP_ArkUI_Int32 nodeId)
+void* createListItemNode(ArkUI_Int32 nodeId)
 {
     auto frameNode = ListItemModelNG::CreateFrameNode(nodeId);
     CHECK_NULL_RETURN(frameNode, nullptr);
@@ -236,7 +236,7 @@ void* createListItemNode(CJMP_ArkUI_Int32 nodeId)
     return AceType::RawPtr(frameNode);
 }
 
-void* createRefreshNode(CJMP_ArkUI_Int32 nodeId)
+void* createRefreshNode(ArkUI_Int32 nodeId)
 {
     auto frameNode = RefreshModelNG::CreateFrameNode(nodeId);
     CHECK_NULL_RETURN(frameNode, nullptr);
@@ -244,7 +244,7 @@ void* createRefreshNode(CJMP_ArkUI_Int32 nodeId)
     return AceType::RawPtr(frameNode);
 }
 
-void* createRootNode(CJMP_ArkUI_Int32 nodeId)
+void* createRootNode(ArkUI_Int32 nodeId)
 {
     auto container = Container::Current();
     CHECK_NULL_RETURN(container, nullptr);
@@ -260,7 +260,7 @@ void* createRootNode(CJMP_ArkUI_Int32 nodeId)
     return AceType::RawPtr(stageNode);
 }
 
-void* createComponentRootNode(CJMP_ArkUI_Int32 nodeId)
+void* createComponentRootNode(ArkUI_Int32 nodeId)
 {
     auto frameNode = CommonViewModelNG::CreateFrameNode(nodeId);
     CHECK_NULL_RETURN(frameNode, nullptr);
@@ -271,14 +271,14 @@ void* createComponentRootNode(CJMP_ArkUI_Int32 nodeId)
 }
 
 #ifdef XCOMPONENT_SUPPORTED
-void* createXComponentNode(CJMP_ArkUI_Int32 nodeId)
+void* createXComponentNode(ArkUI_Int32 nodeId)
 {
     auto frameNode = XComponentModelNG::CreateFrameNode(nodeId, "", XComponentType::SURFACE, "");
     frameNode->IncRefCount();
     return AceType::RawPtr(frameNode);
 }
 
-void* createXComponentNodeWithParams(CJMP_ArkUI_Int32 nodeId, const ArkUI_Params& params)
+void* createXComponentNodeWithParams(ArkUI_Int32 nodeId, const ArkUI_Params& params)
 {
     KeelsComponent_Params* xcParams = (KeelsComponent_Params*)(&params);
     CHECK_NULL_RETURN(xcParams, nullptr);
@@ -288,7 +288,7 @@ void* createXComponentNodeWithParams(CJMP_ArkUI_Int32 nodeId, const ArkUI_Params
 }
 #endif
 
-void* createListItemGroupNode(CJMP_ArkUI_Int32 nodeId)
+void* createListItemGroupNode(ArkUI_Int32 nodeId)
 {
     auto frameNode = ListItemGroupModelNG::CreateFrameNode(nodeId);
     CHECK_NULL_RETURN(frameNode, nullptr);
@@ -296,7 +296,7 @@ void* createListItemGroupNode(CJMP_ArkUI_Int32 nodeId)
     return AceType::RawPtr(frameNode);
 }
 
-void* createSliderNode(CJMP_ArkUI_Int32 nodeId)
+void* createSliderNode(ArkUI_Int32 nodeId)
 {
     auto frameNode = SliderModelNG::CreateFrameNode(nodeId);
     CHECK_NULL_RETURN(frameNode, nullptr);
@@ -304,14 +304,14 @@ void* createSliderNode(CJMP_ArkUI_Int32 nodeId)
     return AceType::RawPtr(frameNode);
 }
 
-void* createCanvasNode(CJMP_ArkUI_Int32 nodeId)
+void* createCanvasNode(ArkUI_Int32 nodeId)
 {
     auto frameNode = CanvasModelNG::CreateFrameNode(nodeId);
     frameNode->IncRefCount();
     return AceType::RawPtr(frameNode);
 }
 
-void* createDatePickerNode(CJMP_ArkUI_Int32 nodeId)
+void* createDatePickerNode(ArkUI_Int32 nodeId)
 {
     auto frameNode = DatePickerModelNG::CreateFrameNode(nodeId);
     CHECK_NULL_RETURN(frameNode, nullptr);
@@ -319,7 +319,7 @@ void* createDatePickerNode(CJMP_ArkUI_Int32 nodeId)
     return AceType::RawPtr(frameNode);
 }
 
-void* createTimePickerNode(CJMP_ArkUI_Int32 nodeId)
+void* createTimePickerNode(ArkUI_Int32 nodeId)
 {
     auto frameNode = TimePickerModelNG::CreateFrameNode(nodeId);
     CHECK_NULL_RETURN(frameNode, nullptr);
@@ -327,7 +327,7 @@ void* createTimePickerNode(CJMP_ArkUI_Int32 nodeId)
     return AceType::RawPtr(frameNode);
 }
 
-void* createTextPickerNode(CJMP_ArkUI_Int32 nodeId)
+void* createTextPickerNode(ArkUI_Int32 nodeId)
 {
     auto frameNode = TextPickerModelNG::CreateFrameNode(nodeId);
     CHECK_NULL_RETURN(frameNode, nullptr);
@@ -335,7 +335,7 @@ void* createTextPickerNode(CJMP_ArkUI_Int32 nodeId)
     return AceType::RawPtr(frameNode);
 }
 
-void* createCalendarPickerNode(CJMP_ArkUI_Int32 nodeId)
+void* createCalendarPickerNode(ArkUI_Int32 nodeId)
 {
     auto frameNode = CalendarPickerModelNG::CreateFrameNode(nodeId);
     CHECK_NULL_RETURN(frameNode, nullptr);
@@ -343,7 +343,7 @@ void* createCalendarPickerNode(CJMP_ArkUI_Int32 nodeId)
     return AceType::RawPtr(frameNode);
 }
 
-void* createCustomNode(CJMP_ArkUI_Int32 nodeId)
+void* createCustomNode(ArkUI_Int32 nodeId)
 {
     auto frameNode = FrameNode::CreateFrameNode("Custom", nodeId, AceType::MakeRefPtr<CustomPattern>());
     CHECK_NULL_RETURN(frameNode, nullptr);
@@ -351,14 +351,14 @@ void* createCustomNode(CJMP_ArkUI_Int32 nodeId)
     return AceType::RawPtr(frameNode);
 }
 
-void* createNavigationNode(CJMP_ArkUI_Int32 nodeId)
+void* createNavigationNode(ArkUI_Int32 nodeId)
 {
     auto frameNode = NavigationModelNG::CreateFrameNode(nodeId);
     frameNode->IncRefCount();
     return AceType::RawPtr(frameNode);
 }
 
-void* createWaterFlowNode(CJMP_ArkUI_Int32 nodeId)
+void* createWaterFlowNode(ArkUI_Int32 nodeId)
 {
     auto frameNode = WaterFlowModelNG::CreateFrameNode(nodeId);
     CHECK_NULL_RETURN(frameNode, nullptr);
@@ -366,7 +366,7 @@ void* createWaterFlowNode(CJMP_ArkUI_Int32 nodeId)
     return AceType::RawPtr(frameNode);
 }
 
-void* createFlowItemNode(CJMP_ArkUI_Int32 nodeId)
+void* createFlowItemNode(ArkUI_Int32 nodeId)
 {
     auto frameNode = WaterFlowItemModelNG::CreateFrameNode(nodeId);
     CHECK_NULL_RETURN(frameNode, nullptr);
@@ -374,7 +374,7 @@ void* createFlowItemNode(CJMP_ArkUI_Int32 nodeId)
     return AceType::RawPtr(frameNode);
 }
 
-void* createRelativeContainerNode(CJMP_ArkUI_Int32 nodeId)
+void* createRelativeContainerNode(ArkUI_Int32 nodeId)
 {
     auto frameNode = RelativeContainerModelNG::CreateFrameNode(nodeId);
     CHECK_NULL_RETURN(frameNode, nullptr);
@@ -382,7 +382,7 @@ void* createRelativeContainerNode(CJMP_ArkUI_Int32 nodeId)
     return AceType::RawPtr(frameNode);
 }
 
-void* createGridNode(CJMP_ArkUI_Int32 nodeId)
+void* createGridNode(ArkUI_Int32 nodeId)
 {
     auto frameNode = GridModelNG::CreateFrameNode(nodeId);
     CHECK_NULL_RETURN(frameNode, nullptr);
@@ -390,14 +390,14 @@ void* createGridNode(CJMP_ArkUI_Int32 nodeId)
     return AceType::RawPtr(frameNode);
 }
 
-void* createTabsNode(CJMP_ArkUI_Int32 nodeId)
+void* createTabsNode(ArkUI_Int32 nodeId)
 {
     auto frameNode = TabsModelNG::CreateFrameNode(nodeId);
     frameNode->IncRefCount();
     return AceType::RawPtr(frameNode);
 }
 
-void* createGridItemNode(CJMP_ArkUI_Int32 nodeId)
+void* createGridItemNode(ArkUI_Int32 nodeId)
 {
     auto frameNode = GridItemModelNG::CreateFrameNode(nodeId);
     CHECK_NULL_RETURN(frameNode, nullptr);
@@ -405,7 +405,7 @@ void* createGridItemNode(CJMP_ArkUI_Int32 nodeId)
     return AceType::RawPtr(frameNode);
 }
 
-void* createRadioNode(CJMP_ArkUI_Int32 nodeId)
+void* createRadioNode(ArkUI_Int32 nodeId)
 {
     auto frameNode = RadioModelNG::CreateFrameNode(nodeId);
     CHECK_NULL_RETURN(frameNode, nullptr);
@@ -413,7 +413,7 @@ void* createRadioNode(CJMP_ArkUI_Int32 nodeId)
     return AceType::RawPtr(frameNode);
 }
 
-void* createBlankNode(CJMP_ArkUI_Int32 nodeId)
+void* createBlankNode(ArkUI_Int32 nodeId)
 {
     auto frameNode = BlankModelNG::CreateFrameNode(nodeId);
     CHECK_NULL_RETURN(frameNode, nullptr);
@@ -421,7 +421,7 @@ void* createBlankNode(CJMP_ArkUI_Int32 nodeId)
     return AceType::RawPtr(frameNode);
 }
 
-void* createDividerNode(CJMP_ArkUI_Int32 nodeId)
+void* createDividerNode(ArkUI_Int32 nodeId)
 {
     auto frameNode = DividerModelNG::CreateFrameNode(nodeId);
     CHECK_NULL_RETURN(frameNode, nullptr);
@@ -429,7 +429,7 @@ void* createDividerNode(CJMP_ArkUI_Int32 nodeId)
     return AceType::RawPtr(frameNode);
 }
 
-void* createSearchNode(CJMP_ArkUI_Int32 nodeId)
+void* createSearchNode(ArkUI_Int32 nodeId)
 {
     auto frameNode = SearchModelNG::CreateFrameNode(nodeId);
     CHECK_NULL_RETURN(frameNode, nullptr);
@@ -437,7 +437,7 @@ void* createSearchNode(CJMP_ArkUI_Int32 nodeId)
     return AceType::RawPtr(frameNode);
 }
 
-void* createGridRowNode(CJMP_ArkUI_Int32 nodeId)
+void* createGridRowNode(ArkUI_Int32 nodeId)
 {
     auto frameNode = GridRowModelNG::CreateFrameNode(nodeId);
     CHECK_NULL_RETURN(frameNode, nullptr);
@@ -445,7 +445,7 @@ void* createGridRowNode(CJMP_ArkUI_Int32 nodeId)
     return AceType::RawPtr(frameNode);
 }
 
-void* createGridColNode(CJMP_ArkUI_Int32 nodeId)
+void* createGridColNode(ArkUI_Int32 nodeId)
 {
     auto frameNode = GridColModelNG::CreateFrameNode(nodeId);
     CHECK_NULL_RETURN(frameNode, nullptr);
@@ -453,7 +453,7 @@ void* createGridColNode(CJMP_ArkUI_Int32 nodeId)
     return AceType::RawPtr(frameNode);
 }
 
-void* createCircleNode(CJMP_ArkUI_Int32 nodeId)
+void* createCircleNode(ArkUI_Int32 nodeId)
 {
     auto frameNode = CircleModelNG::CreateFrameNode(nodeId);
     CHECK_NULL_RETURN(frameNode, nullptr);
@@ -461,7 +461,7 @@ void* createCircleNode(CJMP_ArkUI_Int32 nodeId)
     return AceType::RawPtr(frameNode);
 }
 
-void* createTabContentNode(CJMP_ArkUI_Int32 nodeId)
+void* createTabContentNode(ArkUI_Int32 nodeId)
 {
     auto frameNode = TabContentModelNG::CreateFrameNode(nodeId);
     CHECK_NULL_RETURN(frameNode, nullptr);
@@ -469,28 +469,28 @@ void* createTabContentNode(CJMP_ArkUI_Int32 nodeId)
     return AceType::RawPtr(frameNode);
 }
 
-void* createImageAnimatorNode(CJMP_ArkUI_Int32 nodeId)
+void* createImageAnimatorNode(ArkUI_Int32 nodeId)
 {
     auto frameNode = ImageAnimatorModelNG::CreateFrameNode(nodeId);
     frameNode->IncRefCount();
     return AceType::RawPtr(frameNode);
 }
 
-void* createAlphabetIndexerNode(CJMP_ArkUI_Int32 nodeId)
+void* createAlphabetIndexerNode(ArkUI_Int32 nodeId)
 {
     auto frameNode = IndexerModelNG::CreateFrameNode(nodeId);
     frameNode->IncRefCount();
     return AceType::RawPtr(frameNode);
 }
 
-void* createSelectNode(CJMP_ArkUI_Int32 nodeId)
+void* createSelectNode(ArkUI_Int32 nodeId)
 {
     auto frameNode = SelectModelNG::CreateFrameNode(nodeId);
     frameNode->IncRefCount();
     return AceType::RawPtr(frameNode);
 }
 
-void* createCustomSpanNode(CJMP_ArkUI_Int32 nodeId)
+void* createCustomSpanNode(ArkUI_Int32 nodeId)
 {
     auto customSpanNode = CustomSpanNode::CreateFrameNode(nodeId);
     CHECK_NULL_RETURN(customSpanNode, nullptr);
@@ -498,7 +498,7 @@ void* createCustomSpanNode(CJMP_ArkUI_Int32 nodeId)
     return AceType::RawPtr(customSpanNode);
 }
 
-using createArkUIFrameNode = void*(CJMP_ArkUI_Int32 nodeId);
+using createArkUIFrameNode = void*(ArkUI_Int32 nodeId);
 
 static createArkUIFrameNode* createArkUIFrameNodes[] = {
     nullptr,
@@ -565,9 +565,8 @@ static createArkUIFrameNode* createArkUIFrameNodes[] = {
     nullptr, // createCustomSpanNode,
 };
 
-void* CreateNode(ArkUINodeType tag, CJMP_ArkUI_Int32 nodeId)
+void* CreateNode(ArkUINodeType tag, ArkUI_Int32 nodeId)
 {
-    TAG_LOGE(AceLogTag::ACE_NATIVE_NODE, "CreateNode %{public}d", tag);
     if (tag >= sizeof(createArkUIFrameNodes) / sizeof(createArkUIFrameNode*)) {
         TAG_LOGE(AceLogTag::ACE_NATIVE_NODE, "fail to create %{public}d type of node", tag);
         return nullptr;
@@ -579,7 +578,7 @@ void* CreateNode(ArkUINodeType tag, CJMP_ArkUI_Int32 nodeId)
     return createArkUIFrameNodes[tag](nodeId);
 }
 
-void* CreateNodeWithParams(ArkUINodeType tag, CJMP_ArkUI_Int32 nodeId, const ArkUI_Params& params)
+void* CreateNodeWithParams(ArkUINodeType tag, ArkUI_Int32 nodeId, const ArkUI_Params& params)
 {
     if (tag >= sizeof(createArkUIFrameNodes) / sizeof(createArkUIFrameNode*)) {
         TAG_LOGE(AceLogTag::ACE_NATIVE_NODE, "fail to create %{public}d type of node", tag);
@@ -701,7 +700,7 @@ void InsertChildBefore(void* parentNode, void* childNode, void* siblingNode)
     }
 }
 
-void RegisterCompanion(void* node, int peerId, CJMP_ArkUI_Int32 flags)
+void RegisterCompanion(void* node, int peerId, ArkUI_Int32 flags)
 {
     if (flags == ArkUIAPINodeFlags::NONE) {
         return;
@@ -723,7 +722,7 @@ ExtensionCompanionNode* GetCompanion(void* nodePtr)
     return nullptr;
 }
 
-void SetCustomCallback(ArkUIVMContext context, void* nodePtr, CJMP_ArkUI_Int32 callback)
+void SetCustomCallback(ArkUIVMContext context, void* nodePtr, ArkUI_Int32 callback)
 {
     auto* node = GetCompanion(nodePtr);
     CHECK_NULL_VOID(node);
@@ -740,7 +739,7 @@ ArkUIAPICallbackMethod* GetCallbackMethod()
     return callbacks;
 }
 
-CJMP_ArkUI_Int32 MeasureNode(ArkUIVMContext context, CJMP_ArkUINodeHandle nodePtr, ArkUI_Float32* data)
+ArkUI_Int32 MeasureNode(ArkUIVMContext context, ArkUINodeHandle nodePtr, ArkUI_Float32* data)
 {
     // call frameNode measure.
     auto* frameNode = AceType::DynamicCast<FrameNode>(reinterpret_cast<UINode*>(nodePtr));
@@ -772,7 +771,7 @@ CJMP_ArkUI_Int32 MeasureNode(ArkUIVMContext context, CJMP_ArkUINodeHandle nodePt
     return 0;
 }
 
-CJMP_ArkUI_Int32 LayoutNode(ArkUIVMContext context, CJMP_ArkUINodeHandle nodePtr, ArkUI_Float32 (*data)[2])
+ArkUI_Int32 LayoutNode(ArkUIVMContext context, ArkUINodeHandle nodePtr, ArkUI_Float32 (*data)[2])
 {
     // call frameNode layout.
     auto* frameNode = AceType::DynamicCast<FrameNode>(reinterpret_cast<UINode*>(nodePtr));
@@ -785,7 +784,7 @@ CJMP_ArkUI_Int32 LayoutNode(ArkUIVMContext context, CJMP_ArkUINodeHandle nodePtr
     return 0;
 }
 
-CJMP_ArkUI_Int32 DrawNode(ArkUIVMContext context, CJMP_ArkUINodeHandle nodePtr, ArkUI_Float32* data)
+ArkUI_Int32 DrawNode(ArkUIVMContext context, ArkUINodeHandle nodePtr, ArkUI_Float32* data)
 {
     // rsnode draw by data, no need to directly call.
     auto* frameNode = AceType::DynamicCast<FrameNode>(reinterpret_cast<UINode*>(nodePtr));
@@ -799,7 +798,7 @@ CJMP_ArkUI_Int32 DrawNode(ArkUIVMContext context, CJMP_ArkUINodeHandle nodePtr, 
     return 0;
 }
 
-void SetAttachNodePtr(CJMP_ArkUINodeHandle nodePtr, void* attachNode)
+void SetAttachNodePtr(ArkUINodeHandle nodePtr, void* attachNode)
 {
     auto* frameNode = AceType::DynamicCast<FrameNode>(reinterpret_cast<UINode*>(nodePtr));
     if (frameNode) {
@@ -807,7 +806,7 @@ void SetAttachNodePtr(CJMP_ArkUINodeHandle nodePtr, void* attachNode)
     }
 }
 
-void* GetAttachNodePtr(CJMP_ArkUINodeHandle nodePtr)
+void* GetAttachNodePtr(ArkUINodeHandle nodePtr)
 {
     auto* frameNode = AceType::DynamicCast<FrameNode>(reinterpret_cast<UINode*>(nodePtr));
     CHECK_NULL_RETURN(frameNode, nullptr);
@@ -818,6 +817,6 @@ ArkUI_Bool IsBuilderNode(void* nodePtr)
 {
     CHECK_NULL_RETURN(nodePtr, false);
     auto* node = reinterpret_cast<UINode*>(nodePtr);
-    return static_cast<CJMP_ArkUI_Int32>(node->GetNodeStatus()) != 0;
+    return static_cast<ArkUI_Int32>(node->GetNodeStatus()) != 0;
 }
 } // namespace OHOS::Ace::NG::ViewModel

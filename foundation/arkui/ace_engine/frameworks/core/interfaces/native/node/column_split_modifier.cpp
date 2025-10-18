@@ -26,14 +26,14 @@ namespace OHOS::Ace::NG {
 constexpr bool DEFAULT_COLUMN_SPLIT_RESIZABLE = false;
 constexpr Dimension DEFAULT_DIVIDER_START = Dimension(0.0, DimensionUnit::VP);
 constexpr Dimension DEFAULT_DIVIDER_END = Dimension(0.0, DimensionUnit::VP);
-void SetColumnSplitResizable(CJMP_ArkUINodeHandle node, ArkUI_Bool resizable)
+void SetColumnSplitResizable(ArkUINodeHandle node, ArkUI_Bool resizable)
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_VOID(frameNode);
     LinearSplitModelNG::SetResizable(frameNode, NG::SplitType::COLUMN_SPLIT, resizable);
 }
 
-void ResetColumnSplitResizable(CJMP_ArkUINodeHandle node)
+void ResetColumnSplitResizable(ArkUINodeHandle node)
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_VOID(frameNode);
@@ -41,7 +41,7 @@ void ResetColumnSplitResizable(CJMP_ArkUINodeHandle node)
 }
 
 void SetColumnSplitDivider(
-    CJMP_ArkUINodeHandle node, ArkUI_Float32 stVal, int32_t stUnit, ArkUI_Float32 endVal, int32_t endUnit)
+    ArkUINodeHandle node, ArkUI_Float32 stVal, int32_t stUnit, ArkUI_Float32 endVal, int32_t endUnit)
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_VOID(frameNode);
@@ -51,7 +51,7 @@ void SetColumnSplitDivider(
     LinearSplitModelNG::SetDivider(frameNode, SplitType::COLUMN_SPLIT, divider);
 }
 
-void ResetColumnSplitDivider(CJMP_ArkUINodeHandle node)
+void ResetColumnSplitDivider(ArkUINodeHandle node)
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_VOID(frameNode);

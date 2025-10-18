@@ -20,12 +20,12 @@
 
 namespace OHOS::Ace::NG::NodeModifier {
 
-void SetCanvasOnReady(CJMP_ArkUINodeHandle node, void* extraParam)
+void SetCanvasOnReady(ArkUINodeHandle node, void* extraParam)
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_VOID(frameNode);
     auto onChange = []() {
-        CJMP_ArkUINodeEvent event;
+        ArkUINodeEvent event;
         event.kind = COMPONENT_ASYNC_EVENT;
         event.componentAsyncEvent.subKind = ON_CANVAS_READY;
         SendArkUIAsyncEvent(&event);

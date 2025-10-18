@@ -13,8 +13,8 @@
  * limitations under the License.
  */
 
-#ifndef CJMP_C_INCLUDE_DRAWING_PEN_H
-#define CJMP_C_INCLUDE_DRAWING_PEN_H
+#ifndef C_INCLUDE_DRAWING_PEN_H
+#define C_INCLUDE_DRAWING_PEN_H
 
 /**
  * @addtogroup Drawing
@@ -44,126 +44,126 @@ extern "C" {
 #endif
 
 /**
- * @brief Creates an <b>CJMP_Drawing_Pen</b> object.
+ * @brief Creates an <b>OH_Drawing_Pen</b> object.
  *
  * @syscap SystemCapability.Graphic.Graphic2D.NativeDrawing
- * @return Returns the pointer to the <b>CJMP_Drawing_Pen</b> object created.
+ * @return Returns the pointer to the <b>OH_Drawing_Pen</b> object created.
  * @since 8
  * @version 1.0
  */
-CJMP_Drawing_Pen* CJMP_Drawing_PenCreate(void);
+OH_Drawing_Pen* OH_Drawing_PenCreate(void);
 
 /**
- * @brief Creates an <b>CJMP_Drawing_Pen</b> copy object.
+ * @brief Creates an <b>OH_Drawing_Pen</b> copy object.
  *
  * @syscap SystemCapability.Graphic.Graphic2D.NativeDrawing
- * @param CJMP_Drawing_Pen Indicates the pointer to an <b>CJMP_Drawing_Pen</b> object.
- * @return Returns the pointer to the <b>CJMP_Drawing_Pen</b> object created.
+ * @param OH_Drawing_Pen Indicates the pointer to an <b>OH_Drawing_Pen</b> object.
+ * @return Returns the pointer to the <b>OH_Drawing_Pen</b> object created.
  * @since 12
  * @version 1.0
  */
-CJMP_Drawing_Pen* CJMP_Drawing_PenCopy(CJMP_Drawing_Pen*);
+OH_Drawing_Pen* OH_Drawing_PenCopy(OH_Drawing_Pen*);
 
 /**
- * @brief Destroys an <b>CJMP_Drawing_Pen</b> object and reclaims the memory occupied by the object.
+ * @brief Destroys an <b>OH_Drawing_Pen</b> object and reclaims the memory occupied by the object.
  *
  * @syscap SystemCapability.Graphic.Graphic2D.NativeDrawing
- * @param CJMP_Drawing_Pen Indicates the pointer to an <b>CJMP_Drawing_Pen</b> object.
+ * @param OH_Drawing_Pen Indicates the pointer to an <b>OH_Drawing_Pen</b> object.
  * @since 8
  * @version 1.0
  */
-void CJMP_Drawing_PenDestroy(CJMP_Drawing_Pen*);
+void OH_Drawing_PenDestroy(OH_Drawing_Pen*);
 
 /**
  * @brief Checks whether anti-aliasing is enabled for a pen. If anti-aliasing is enabled,
  * edges will be drawn with partial transparency.
  *
  * @syscap SystemCapability.Graphic.Graphic2D.NativeDrawing
- * @param CJMP_Drawing_Pen Indicates the pointer to an <b>CJMP_Drawing_Pen</b> object.
+ * @param OH_Drawing_Pen Indicates the pointer to an <b>OH_Drawing_Pen</b> object.
  * @return Returns <b>true</b> if anti-aliasing is enabled; returns <b>false</b> otherwise.
  * @since 8
  * @version 1.0
  */
-bool CJMP_Drawing_PenIsAntiAlias(const CJMP_Drawing_Pen*);
+bool OH_Drawing_PenIsAntiAlias(const OH_Drawing_Pen*);
 
 /**
  * @brief Enables or disables anti-aliasing for a pen. If anti-aliasing is enabled,
  * edges will be drawn with partial transparency.
  *
  * @syscap SystemCapability.Graphic.Graphic2D.NativeDrawing
- * @param CJMP_Drawing_Pen Indicates the pointer to an <b>CJMP_Drawing_Pen</b> object.
+ * @param OH_Drawing_Pen Indicates the pointer to an <b>OH_Drawing_Pen</b> object.
  * @param bool Specifies whether to enable anti-aliasing. The value <b>true</b> means
  *             to enable anti-aliasing, and <b>false</b> means the opposite.
  * @since 8
  * @version 1.0
  */
-void CJMP_Drawing_PenSetAntiAlias(CJMP_Drawing_Pen*, bool);
+void OH_Drawing_PenSetAntiAlias(OH_Drawing_Pen*, bool);
 
 /**
  * @brief Obtains the color of a pen. The color is used by the pen to outline a shape.
  *
  * @syscap SystemCapability.Graphic.Graphic2D.NativeDrawing
- * @param CJMP_Drawing_Pen Indicates the pointer to an <b>CJMP_Drawing_Pen</b> object.
+ * @param OH_Drawing_Pen Indicates the pointer to an <b>OH_Drawing_Pen</b> object.
  * @return Returns a 32-bit (ARGB) variable that describes the color.
  * @since 8
  * @version 1.0
  */
-uint32_t CJMP_Drawing_PenGetColor(const CJMP_Drawing_Pen*);
+uint32_t OH_Drawing_PenGetColor(const OH_Drawing_Pen*);
 
 /**
  * @brief Sets the color for a pen. The color is used by the pen to outline a shape.
  *
  * @syscap SystemCapability.Graphic.Graphic2D.NativeDrawing
- * @param CJMP_Drawing_Pen Indicates the pointer to an <b>CJMP_Drawing_Pen</b> object.
+ * @param OH_Drawing_Pen Indicates the pointer to an <b>OH_Drawing_Pen</b> object.
  * @param color Indicates the color to set, which is a 32-bit (ARGB) variable.
  * @since 8
  * @version 1.0
  */
-void CJMP_Drawing_PenSetColor(CJMP_Drawing_Pen*, uint32_t color);
+void OH_Drawing_PenSetColor(OH_Drawing_Pen*, uint32_t color);
 
 /**
  * @brief Obtains the alpha of a pen. The alpha is used by the pen to outline a shape.
  *
  * @syscap SystemCapability.Graphic.Graphic2D.NativeDrawing
- * @param CJMP_Drawing_Pen Indicates the pointer to an <b>CJMP_Drawing_Pen</b> object.
+ * @param OH_Drawing_Pen Indicates the pointer to an <b>OH_Drawing_Pen</b> object.
  * @return Returns a 8-bit variable that describes the alpha.
  * @since 11
  * @version 1.0
  */
-uint8_t CJMP_Drawing_PenGetAlpha(const CJMP_Drawing_Pen*);
+uint8_t OH_Drawing_PenGetAlpha(const OH_Drawing_Pen*);
 
 /**
  * @brief Sets the alpha for a pen. The alpha is used by the pen to outline a shape.
  *
  * @syscap SystemCapability.Graphic.Graphic2D.NativeDrawing
- * @param CJMP_Drawing_Pen Indicates the pointer to an <b>CJMP_Drawing_Pen</b> object.
+ * @param OH_Drawing_Pen Indicates the pointer to an <b>OH_Drawing_Pen</b> object.
  * @param alpha Indicates the alpha to set, which is a 8-bit variable.
  * @since 11
  * @version 1.0
  */
-void CJMP_Drawing_PenSetAlpha(CJMP_Drawing_Pen*, uint8_t alpha);
+void OH_Drawing_PenSetAlpha(OH_Drawing_Pen*, uint8_t alpha);
 
 /**
  * @brief Obtains the thickness of a pen. This thickness determines the width of the outline of a shape.
  *
  * @syscap SystemCapability.Graphic.Graphic2D.NativeDrawing
- * @param CJMP_Drawing_Pen Indicates the pointer to an <b>CJMP_Drawing_Pen</b> object.
+ * @param OH_Drawing_Pen Indicates the pointer to an <b>OH_Drawing_Pen</b> object.
  * @return Returns the thickness.
  * @since 8
  * @version 1.0
  */
-float CJMP_Drawing_PenGetWidth(const CJMP_Drawing_Pen*);
+float OH_Drawing_PenGetWidth(const OH_Drawing_Pen*);
 
 /**
  * @brief Sets the thickness for a pen. This thickness determines the width of the outline of a shape.
  *
  * @syscap SystemCapability.Graphic.Graphic2D.NativeDrawing
- * @param CJMP_Drawing_Pen Indicates the pointer to an <b>CJMP_Drawing_Pen</b> object.
+ * @param OH_Drawing_Pen Indicates the pointer to an <b>OH_Drawing_Pen</b> object.
  * @param width Indicates the thickness to set, which is a variable.
  * @since 8
  * @version 1.0
  */
-void CJMP_Drawing_PenSetWidth(CJMP_Drawing_Pen*, float width);
+void OH_Drawing_PenSetWidth(OH_Drawing_Pen*, float width);
 
 /**
  * @brief Obtains the stroke miter limit of a polyline drawn by a pen.
@@ -172,12 +172,12 @@ void CJMP_Drawing_PenSetWidth(CJMP_Drawing_Pen*, float width);
  * and a mitered corner is displayed if the miter limit is not exceeded.
  *
  * @syscap SystemCapability.Graphic.Graphic2D.NativeDrawing
- * @param CJMP_Drawing_Pen Indicates the pointer to an <b>CJMP_Drawing_Pen</b> object.
+ * @param OH_Drawing_Pen Indicates the pointer to an <b>OH_Drawing_Pen</b> object.
  * @return Returns the miter limit.
  * @since 8
  * @version 1.0
  */
-float CJMP_Drawing_PenGetMiterLimit(const CJMP_Drawing_Pen*);
+float OH_Drawing_PenGetMiterLimit(const OH_Drawing_Pen*);
 
 /**
  * @brief Sets the stroke miter limit for a polyline drawn by a pen.
@@ -186,12 +186,12 @@ float CJMP_Drawing_PenGetMiterLimit(const CJMP_Drawing_Pen*);
  * and a mitered corner is displayed if the miter limit is not exceeded.
  *
  * @syscap SystemCapability.Graphic.Graphic2D.NativeDrawing
- * @param CJMP_Drawing_Pen Indicates the pointer to an <b>CJMP_Drawing_Pen</b> object.
+ * @param OH_Drawing_Pen Indicates the pointer to an <b>OH_Drawing_Pen</b> object.
  * @param miter Indicates a variable that describes the miter limit.
  * @since 8
  * @version 1.0
  */
-void CJMP_Drawing_PenSetMiterLimit(CJMP_Drawing_Pen*, float miter);
+void OH_Drawing_PenSetMiterLimit(OH_Drawing_Pen*, float miter);
 
 /**
  * @brief Enumerates line cap styles of a pen. The line cap style defines
@@ -215,29 +215,29 @@ typedef enum {
      * is the same as the width of the line segment.
      */
     LINE_ROUND_CAP
-} CJMP_Drawing_PenLineCapStyle;
+} OH_Drawing_PenLineCapStyle;
 
 /**
  * @brief Obtains the line cap style of a pen.
  *
  * @syscap SystemCapability.Graphic.Graphic2D.NativeDrawing
- * @param CJMP_Drawing_Pen Indicates the pointer to an <b>CJMP_Drawing_Pen</b> object.
+ * @param OH_Drawing_Pen Indicates the pointer to an <b>OH_Drawing_Pen</b> object.
  * @return Returns the line cap style.
  * @since 8
  * @version 1.0
  */
-CJMP_Drawing_PenLineCapStyle CJMP_Drawing_PenGetCap(const CJMP_Drawing_Pen*);
+OH_Drawing_PenLineCapStyle OH_Drawing_PenGetCap(const OH_Drawing_Pen*);
 
 /**
  * @brief Sets the line cap style for a pen.
  *
  * @syscap SystemCapability.Graphic.Graphic2D.NativeDrawing
- * @param CJMP_Drawing_Pen Indicates the pointer to an <b>CJMP_Drawing_Pen</b> object.
- * @param CJMP_Drawing_PenLineCapStyle Indicates a variable that describes the line cap style.
+ * @param OH_Drawing_Pen Indicates the pointer to an <b>OH_Drawing_Pen</b> object.
+ * @param OH_Drawing_PenLineCapStyle Indicates a variable that describes the line cap style.
  * @since 8
  * @version 1.0
  */
-void CJMP_Drawing_PenSetCap(CJMP_Drawing_Pen*, CJMP_Drawing_PenLineCapStyle);
+void OH_Drawing_PenSetCap(OH_Drawing_Pen*, OH_Drawing_PenLineCapStyle);
 
 /**
  * @brief Enumerates pen line join styles. The line join style defines
@@ -256,123 +256,123 @@ typedef enum {
     LINE_ROUND_JOIN,
     /** Beveled corner. */
     LINE_BEVEL_JOIN
-} CJMP_Drawing_PenLineJoinStyle;
+} OH_Drawing_PenLineJoinStyle;
 
 /**
  * @brief Obtains the line join style of a pen.
  *
  * @syscap SystemCapability.Graphic.Graphic2D.NativeDrawing
- * @param CJMP_Drawing_Pen Indicates the pointer to an <b>CJMP_Drawing_Pen</b> object.
+ * @param OH_Drawing_Pen Indicates the pointer to an <b>OH_Drawing_Pen</b> object.
  * @return Returns the line join style.
  * @since 8
  * @version 1.0
  */
-CJMP_Drawing_PenLineJoinStyle CJMP_Drawing_PenGetJoin(const CJMP_Drawing_Pen*);
+OH_Drawing_PenLineJoinStyle OH_Drawing_PenGetJoin(const OH_Drawing_Pen*);
 
 /**
  * @brief Sets the line join style for a pen.
  *
  * @syscap SystemCapability.Graphic.Graphic2D.NativeDrawing
- * @param CJMP_Drawing_Pen Indicates the pointer to an <b>CJMP_Drawing_Pen</b> object.
- * @param CJMP_Drawing_PenLineJoinStyle Indicates a variable that describes the line join style.
+ * @param OH_Drawing_Pen Indicates the pointer to an <b>OH_Drawing_Pen</b> object.
+ * @param OH_Drawing_PenLineJoinStyle Indicates a variable that describes the line join style.
  * @since 8
  * @version 1.0
  */
-void CJMP_Drawing_PenSetJoin(CJMP_Drawing_Pen*, CJMP_Drawing_PenLineJoinStyle);
+void OH_Drawing_PenSetJoin(OH_Drawing_Pen*, OH_Drawing_PenLineJoinStyle);
 
 /**
  * @brief Sets the shaderEffect for a pen.
  *
  * @syscap SystemCapability.Graphic.Graphic2D.NativeDrawing
- * @param CJMP_Drawing_Pen Indicates the pointer to an <b>CJMP_Drawing_Pen</b> object.
- * @param CJMP_Drawing_ShaderEffect Indicates the pointer to an <b>CJMP_Drawing_ShaderEffect</b> object.
+ * @param OH_Drawing_Pen Indicates the pointer to an <b>OH_Drawing_Pen</b> object.
+ * @param OH_Drawing_ShaderEffect Indicates the pointer to an <b>OH_Drawing_ShaderEffect</b> object.
  * @since 11
  * @version 1.0
  */
-void CJMP_Drawing_PenSetShaderEffect(CJMP_Drawing_Pen*, CJMP_Drawing_ShaderEffect*);
+void OH_Drawing_PenSetShaderEffect(OH_Drawing_Pen*, OH_Drawing_ShaderEffect*);
 
 /**
  * @brief Sets the shadowLayer for a pen.
  *
  * @syscap SystemCapability.Graphic.Graphic2D.NativeDrawing
- * @param CJMP_Drawing_Pen Indicates the pointer to an <b>CJMP_Drawing_Pen</b> object.
- * @param CJMP_Drawing_ShadowLayer Indicates the pointer to an <b>CJMP_Drawing_ShadowLayer</b> object.
+ * @param OH_Drawing_Pen Indicates the pointer to an <b>OH_Drawing_Pen</b> object.
+ * @param OH_Drawing_ShadowLayer Indicates the pointer to an <b>OH_Drawing_ShadowLayer</b> object.
  * @since 12
  * @version 1.0
  */
-void CJMP_Drawing_PenSetShadowLayer(CJMP_Drawing_Pen*, CJMP_Drawing_ShadowLayer*);
+void OH_Drawing_PenSetShadowLayer(OH_Drawing_Pen*, OH_Drawing_ShadowLayer*);
 
 /**
  * @brief Sets the pathEffect for a pen.
  *
  * @syscap SystemCapability.Graphic.Graphic2D.NativeDrawing
- * @param CJMP_Drawing_Pen Indicates the pointer to an <b>CJMP_Drawing_Pen</b> object.
- * @param CJMP_Drawing_PathEffect Indicates the pointer to an <b>CJMP_Drawing_PathEffect</b> object.
+ * @param OH_Drawing_Pen Indicates the pointer to an <b>OH_Drawing_Pen</b> object.
+ * @param OH_Drawing_PathEffect Indicates the pointer to an <b>OH_Drawing_PathEffect</b> object.
  * @since 12
  * @version 1.0
  */
-void CJMP_Drawing_PenSetPathEffect(CJMP_Drawing_Pen*, CJMP_Drawing_PathEffect*);
+void OH_Drawing_PenSetPathEffect(OH_Drawing_Pen*, OH_Drawing_PathEffect*);
 
 /**
  * @brief Sets the filter for a pen.
  *
  * @syscap SystemCapability.Graphic.Graphic2D.NativeDrawing
- * @param CJMP_Drawing_Pen Indicates the pointer to an <b>CJMP_Drawing_Pen</b> object.
- * @param CJMP_Drawing_Filter Indicates the pointer to an <b>CJMP_Drawing_Filter</b> object.
+ * @param OH_Drawing_Pen Indicates the pointer to an <b>OH_Drawing_Pen</b> object.
+ * @param OH_Drawing_Filter Indicates the pointer to an <b>OH_Drawing_Filter</b> object.
  * @since 11
  * @version 1.0
  */
-void CJMP_Drawing_PenSetFilter(CJMP_Drawing_Pen*, CJMP_Drawing_Filter*);
+void OH_Drawing_PenSetFilter(OH_Drawing_Pen*, OH_Drawing_Filter*);
 
 /**
  * @brief Gets the filter from a pen.
  *
  * @syscap SystemCapability.Graphic.Graphic2D.NativeDrawing
- * @param CJMP_Drawing_Pen Indicates the pointer to an <b>CJMP_Drawing_Pen</b> object.
- * @param CJMP_Drawing_Filter Indicates the pointer to an <b>CJMP_Drawing_Filter</b> object.
+ * @param OH_Drawing_Pen Indicates the pointer to an <b>OH_Drawing_Pen</b> object.
+ * @param OH_Drawing_Filter Indicates the pointer to an <b>OH_Drawing_Filter</b> object.
  * @since 12
  * @version 1.0
  */
-void CJMP_Drawing_PenGetFilter(CJMP_Drawing_Pen*, CJMP_Drawing_Filter*);
+void OH_Drawing_PenGetFilter(OH_Drawing_Pen*, OH_Drawing_Filter*);
 
 /**
  * @brief Sets a blender that implements the specified blendmode enum for a pen.
  *
  * @syscap SystemCapability.Graphic.Graphic2D.NativeDrawing
- * @param CJMP_Drawing_Pen Indicates the pointer to an <b>CJMP_Drawing_Pen</b> object.
- * @param CJMP_Drawing_BlendMode Indicates the blend mode.
+ * @param OH_Drawing_Pen Indicates the pointer to an <b>OH_Drawing_Pen</b> object.
+ * @param OH_Drawing_BlendMode Indicates the blend mode.
  * @since 12
  * @version 1.0
  */
-void CJMP_Drawing_PenSetBlendMode(CJMP_Drawing_Pen*, CJMP_Drawing_BlendMode);
+void OH_Drawing_PenSetBlendMode(OH_Drawing_Pen*, OH_Drawing_BlendMode);
 
 /**
  * @brief Gets the filled equivalent of the src path.
  *
  * @syscap SystemCapability.Graphic.Graphic2D.NativeDrawing
- * @param CJMP_Drawing_Pen Indicates the pointer to an <b>CJMP_Drawing_Pen</b> object.
+ * @param OH_Drawing_Pen Indicates the pointer to an <b>OH_Drawing_Pen</b> object.
  * @param src Indicates the Path read to create a filled version.
  * @param dst Indicates the resulting Path.
- * @param CJMP_Drawing_Rect Indicates the pointer to an <b>CJMP_Drawing_Rect</b> object that limits the PathEffect area if
+ * @param OH_Drawing_Rect Indicates the pointer to an <b>OH_Drawing_Rect</b> object that limits the PathEffect area if
                           Pen has PathEffect.
- * @param CJMP_Drawing_Matrix Indicates the pointer to an <b>CJMP_Drawing_Matrix</b> object that tranfomation applied to
+ * @param OH_Drawing_Matrix Indicates the pointer to an <b>OH_Drawing_Matrix</b> object that tranfomation applied to
                           PathEffect if Pen has PathEffect.
  * @return true if get success, otherwise false.
  * @since 12
  * @version 1.0
  */
-bool CJMP_Drawing_PenGetFillPath(CJMP_Drawing_Pen*, const CJMP_Drawing_Path* src, CJMP_Drawing_Path* dst,
-    const CJMP_Drawing_Rect*, const CJMP_Drawing_Matrix*);
+bool OH_Drawing_PenGetFillPath(OH_Drawing_Pen*, const OH_Drawing_Path* src, OH_Drawing_Path* dst,
+    const OH_Drawing_Rect*, const OH_Drawing_Matrix*);
 
 /**
  * @brief Resets all pen contents to their initial values.
  *
  * @syscap SystemCapability.Graphic.Graphic2D.NativeDrawing
- * @param CJMP_Drawing_Pen Indicates the pointer to an <b>CJMP_Drawing_Pen</b> object.
+ * @param OH_Drawing_Pen Indicates the pointer to an <b>OH_Drawing_Pen</b> object.
  * @since 12
  * @version 1.0
  */
-void CJMP_Drawing_PenReset(CJMP_Drawing_Pen*);
+void OH_Drawing_PenReset(OH_Drawing_Pen*);
 
 #ifdef __cplusplus
 }

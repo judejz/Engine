@@ -21,9 +21,9 @@
 #include "core/components/theme/theme_manager.h"
 #include "core/pipeline/pipeline_base.h"
 
-inline CJMP_ArkUINodeHandle nodePtr(void* ptr)
+inline ArkUINodeHandle nodePtr(void* ptr)
 {
-    return reinterpret_cast<CJMP_ArkUINodeHandle>(ptr);
+    return reinterpret_cast<ArkUINodeHandle>(ptr);
 }
 
 constexpr int32_t INVALID_FONT_STYLE = -1;

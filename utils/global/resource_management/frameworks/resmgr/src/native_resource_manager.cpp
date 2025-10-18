@@ -249,13 +249,13 @@ ResourceManager_ErrorCode OH_ResourceManager_GetMediaDataByName(const NativeReso
 }
 
 ResourceManager_ErrorCode OH_ResourceManager_GetDrawableDescriptor(const NativeResourceManager *mgr,
-    uint32_t resId, CJMP_ArkUI_DrawableDescriptor **drawableDescriptor, uint32_t density, uint32_t type)
+    uint32_t resId, ArkUI_DrawableDescriptor **drawableDescriptor, uint32_t density, uint32_t type)
 {
     return OH_ResourceManager_GetDrawableDescriptorData(mgr, resId, drawableDescriptor, density, type);
 }
 
 ResourceManager_ErrorCode OH_ResourceManager_GetDrawableDescriptorData(const NativeResourceManager *mgr,
-    uint32_t resId, CJMP_ArkUI_DrawableDescriptor **drawableDescriptor, uint32_t density, uint32_t type)
+    uint32_t resId, ArkUI_DrawableDescriptor **drawableDescriptor, uint32_t density, uint32_t type)
 {
     if (mgr == nullptr || drawableDescriptor == nullptr) {
         return ResourceManager_ErrorCode::ERROR_CODE_INVALID_INPUT_PARAMETER;
@@ -270,7 +270,7 @@ ResourceManager_ErrorCode OH_ResourceManager_GetDrawableDescriptorData(const Nat
         if (state == RState::SUCCESS) {
             auto descriptor = DrawableDescriptorFactory::Create(foregroundInfo, backgroundInfo,
             themeMask, drawableType, mgr->resManager);
-            *drawableDescriptor = CJMP_ArkUI_CreateFromNapiDrawable(descriptor.get());
+            *drawableDescriptor = OH_ArkUI_CreateFromNapiDrawable(descriptor.get());
             return (*drawableDescriptor != nullptr) ? ResourceManager_ErrorCode::SUCCESS :
                 ResourceManager_ErrorCode::ERROR_CODE_RES_NOT_FOUND_BY_ID;
         }
@@ -280,19 +280,19 @@ ResourceManager_ErrorCode OH_ResourceManager_GetDrawableDescriptorData(const Nat
         RESMGR_HILOGE(RESMGR_NATIVE_TAG, "Failed to Create drawableDescriptor");
         return static_cast<ResourceManager_ErrorCode>(state);
     }
-    *drawableDescriptor = CJMP_ArkUI_CreateFromNapiDrawable(descriptor.get());
+    *drawableDescriptor = OH_ArkUI_CreateFromNapiDrawable(descriptor.get());
     return (*drawableDescriptor != nullptr) ? ResourceManager_ErrorCode::SUCCESS :
         ResourceManager_ErrorCode::ERROR_CODE_RES_NOT_FOUND_BY_ID;
 }
 
 ResourceManager_ErrorCode OH_ResourceManager_GetDrawableDescriptorByName(const NativeResourceManager *mgr,
-    const char *resName, CJMP_ArkUI_DrawableDescriptor **drawableDescriptor, uint32_t density, uint32_t type)
+    const char *resName, ArkUI_DrawableDescriptor **drawableDescriptor, uint32_t density, uint32_t type)
 {
     return OH_ResourceManager_GetDrawableDescriptorDataByName(mgr, resName, drawableDescriptor, density, type);
 }
 
 ResourceManager_ErrorCode OH_ResourceManager_GetDrawableDescriptorDataByName(const NativeResourceManager *mgr,
-    const char *resName, CJMP_ArkUI_DrawableDescriptor **drawableDescriptor, uint32_t density, uint32_t type)
+    const char *resName, ArkUI_DrawableDescriptor **drawableDescriptor, uint32_t density, uint32_t type)
 {
     if (mgr == nullptr || drawableDescriptor == nullptr) {
         return ResourceManager_ErrorCode::ERROR_CODE_INVALID_INPUT_PARAMETER;
@@ -307,7 +307,7 @@ ResourceManager_ErrorCode OH_ResourceManager_GetDrawableDescriptorDataByName(con
         if (state == RState::SUCCESS) {
             auto descriptor = DrawableDescriptorFactory::Create(foregroundInfo, backgroundInfo,
             themeMask, drawableType, mgr->resManager);
-            *drawableDescriptor = CJMP_ArkUI_CreateFromNapiDrawable(descriptor.get());
+            *drawableDescriptor = OH_ArkUI_CreateFromNapiDrawable(descriptor.get());
             return (*drawableDescriptor != nullptr) ? ResourceManager_ErrorCode::SUCCESS :
                 ResourceManager_ErrorCode::ERROR_CODE_RES_NOT_FOUND_BY_ID;
         }
@@ -317,7 +317,7 @@ ResourceManager_ErrorCode OH_ResourceManager_GetDrawableDescriptorDataByName(con
         state = mgr->resManager->GetDynamicIcon(resName, iconInfo, density);
         if (state == RState::SUCCESS) {
             auto descriptor = std::make_unique<DrawableDescriptor>(std::move(iconInfo.first), iconInfo.second);
-            *drawableDescriptor = CJMP_ArkUI_CreateFromNapiDrawable(descriptor.get());
+            *drawableDescriptor = OH_ArkUI_CreateFromNapiDrawable(descriptor.get());
             return (*drawableDescriptor != nullptr) ? ResourceManager_ErrorCode::SUCCESS :
                 ResourceManager_ErrorCode::ERROR_CODE_RES_NOT_FOUND_BY_ID;
         }
@@ -328,7 +328,7 @@ ResourceManager_ErrorCode OH_ResourceManager_GetDrawableDescriptorDataByName(con
         RESMGR_HILOGE(RESMGR_NATIVE_TAG, "Failed to Create drawableDescriptor");
         return static_cast<ResourceManager_ErrorCode>(state);
     }
-    *drawableDescriptor = CJMP_ArkUI_CreateFromNapiDrawable(descriptor.get());
+    *drawableDescriptor = OH_ArkUI_CreateFromNapiDrawable(descriptor.get());
     return (*drawableDescriptor != nullptr) ? ResourceManager_ErrorCode::SUCCESS :
         ResourceManager_ErrorCode::ERROR_CODE_RES_NOT_FOUND_BY_ID;
 }

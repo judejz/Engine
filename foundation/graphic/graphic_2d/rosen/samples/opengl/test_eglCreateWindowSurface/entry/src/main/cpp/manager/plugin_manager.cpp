@@ -63,9 +63,9 @@ void PluginManager::Export(napi_env env, napi_value exports)
         return;
     }
 
-    char idStr[CJMP_XCOMPONENT_ID_LEN_MAX + 1] = { '\0' };
-    uint64_t idSize = CJMP_XCOMPONENT_ID_LEN_MAX + 1;
-    if (OH_NativeXComponent_GetXComponentId(nativeXComponent, idStr, &idSize) != CJMP_NATIVEXCOMPONENT_RESULT_SUCCESS) {
+    char idStr[OH_XCOMPONENT_ID_LEN_MAX + 1] = { '\0' };
+    uint64_t idSize = OH_XCOMPONENT_ID_LEN_MAX + 1;
+    if (OH_NativeXComponent_GetXComponentId(nativeXComponent, idStr, &idSize) != OH_NATIVEXCOMPONENT_RESULT_SUCCESS) {
         OH_LOG_Print(
             LOG_APP, LOG_ERROR, LOG_PRINT_DOMAIN, "PluginManager", "Export: OH_NativeXComponent_GetXComponentId fail");
         return;
@@ -76,7 +76,7 @@ void PluginManager::Export(napi_env env, napi_value exports)
     if ((context != nullptr) && (nativeXComponent != nullptr)) {
         context->SetNativeXComponent(id, nativeXComponent);
         auto render = context->GetRender(id);
-        CJMP_NativeXComponent_RegisterCallback(nativeXComponent, &PluginRender::callback_);
+        OH_NativeXComponent_RegisterCallback(nativeXComponent, &PluginRender::callback_);
         if (render != nullptr) {
             render->Export(env, exports);
         }

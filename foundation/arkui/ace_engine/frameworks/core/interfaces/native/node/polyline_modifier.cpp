@@ -22,7 +22,7 @@
 
 namespace OHOS::Ace::NG {
 
-void SetPoints(CJMP_ArkUINodeHandle node, const ArkUI_Float32* pointX, const ArkUI_Float32* pointY, int32_t length)
+void SetPoints(ArkUINodeHandle node, const ArkUI_Float32* pointX, const ArkUI_Float32* pointY, int32_t length)
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_VOID(frameNode);
@@ -39,7 +39,7 @@ void SetPoints(CJMP_ArkUINodeHandle node, const ArkUI_Float32* pointX, const Ark
     PolygonModelNG::SetPoints(frameNode, shapePoints);
 }
 
-void ResetPoints(CJMP_ArkUINodeHandle node)
+void ResetPoints(ArkUINodeHandle node)
 {
     ShapePoints points;
     auto* frameNode = reinterpret_cast<FrameNode*>(node);

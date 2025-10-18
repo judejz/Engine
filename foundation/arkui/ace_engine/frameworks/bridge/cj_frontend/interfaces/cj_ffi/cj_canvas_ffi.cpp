@@ -40,10 +40,10 @@ enum class CanvasImageType { COORDINATES_ONLY = 0, COORDINATES_AND_SIZE, COORDIN
 const std::vector<LineCapStyle> LINE_CAP_STYLE_LIST = { LineCapStyle::BUTT, LineCapStyle::ROUND, LineCapStyle::SQUARE };
 const std::vector<LineJoinStyle> LINE_JOIN_STYLE_LIST = { LineJoinStyle::MITER, LineJoinStyle::ROUND,
     LineJoinStyle::BEVEL };
-const std::vector<FontStyle> CJMP_FONT_STYLE_LIST = { FontStyle::NORMAL, FontStyle::ITALIC };
-const std::vector<TextAlign> CJMP_TEXT_ALIGN_LIST = { TextAlign::LEFT, TextAlign::RIGHT, TextAlign::CENTER,
+const std::vector<FontStyle> FONT_STYLE_LIST = { FontStyle::NORMAL, FontStyle::ITALIC };
+const std::vector<TextAlign> TEXT_ALIGN_LIST = { TextAlign::LEFT, TextAlign::RIGHT, TextAlign::CENTER,
     TextAlign::JUSTIFY, TextAlign::START, TextAlign::END };
-const std::vector<TextBaseline> CJMP_TEXT_BASELINE_LIST = { TextBaseline::ALPHABETIC, TextBaseline::IDEOGRAPHIC,
+const std::vector<TextBaseline> TEXT_BASELINE_LIST = { TextBaseline::ALPHABETIC, TextBaseline::IDEOGRAPHIC,
     TextBaseline::TOP, TextBaseline::BOTTOM, TextBaseline::MIDDLE, TextBaseline::HANGING };
 const std::vector<CompositeOperation> COMPOSITE_OPERATION_LIST = { CompositeOperation::SOURCE_OVER,
     CompositeOperation::SOURCE_ATOP, CompositeOperation::SOURCE_IN, CompositeOperation::SOURCE_OUT,
@@ -287,12 +287,12 @@ void FfiOHOSAceFrameworkRenderingContextSetFont(
     int64_t contextId, int32_t style, const char* weight, double size, int32_t sizeUnit, const char* family)
 {
 #ifdef CANVAS_COMPONENTS_SUPPORTED
-    if (!OHOS::Ace::Framework::Utils::CheckParamsValid(style, CJMP_FONT_STYLE_LIST.size())) {
+    if (!OHOS::Ace::Framework::Utils::CheckParamsValid(style, FONT_STYLE_LIST.size())) {
         return;
     }
     auto context = FFIData::GetData<NativeCanvasRenderer>(contextId);
     if (context != nullptr) {
-        context->SetFont(CJMP_FONT_STYLE_LIST[style], weight, Dimension(size, static_cast<DimensionUnit>(sizeUnit)), family);
+        context->SetFont(FONT_STYLE_LIST[style], weight, Dimension(size, static_cast<DimensionUnit>(sizeUnit)), family);
     } else {
         LOGE("canvas font error, Cannot get NativeCanvasRenderer by id: %{public}" PRId64, contextId);
     }
@@ -302,12 +302,12 @@ void FfiOHOSAceFrameworkRenderingContextSetFont(
 void FfiOHOSAceFrameworkRenderingContextSetTextAlign(int64_t contextId, int32_t align)
 {
 #ifdef CANVAS_COMPONENTS_SUPPORTED
-    if (!OHOS::Ace::Framework::Utils::CheckParamsValid(align, CJMP_TEXT_ALIGN_LIST.size())) {
+    if (!OHOS::Ace::Framework::Utils::CheckParamsValid(align, TEXT_ALIGN_LIST.size())) {
         return;
     }
     auto context = FFIData::GetData<NativeCanvasRenderer>(contextId);
     if (context != nullptr) {
-        context->SetTextAlign(CJMP_TEXT_ALIGN_LIST[align]);
+        context->SetTextAlign(TEXT_ALIGN_LIST[align]);
     } else {
         LOGE("canvas textAlign error, Cannot get NativeCanvasRenderer by id: %{public}" PRId64, contextId);
     }
@@ -317,12 +317,12 @@ void FfiOHOSAceFrameworkRenderingContextSetTextAlign(int64_t contextId, int32_t 
 void FfiOHOSAceFrameworkRenderingContextSetTextBaseline(int64_t contextId, int32_t baseline)
 {
 #ifdef CANVAS_COMPONENTS_SUPPORTED
-    if (!OHOS::Ace::Framework::Utils::CheckParamsValid(baseline, CJMP_TEXT_BASELINE_LIST.size())) {
+    if (!OHOS::Ace::Framework::Utils::CheckParamsValid(baseline, TEXT_BASELINE_LIST.size())) {
         return;
     }
     auto context = FFIData::GetData<NativeCanvasRenderer>(contextId);
     if (context != nullptr) {
-        context->SetTextBaseline(CJMP_TEXT_BASELINE_LIST[baseline]);
+        context->SetTextBaseline(TEXT_BASELINE_LIST[baseline]);
     } else {
         LOGE("canvas textBaseline error, Cannot get NativeCanvasRenderer by id: %{public}" PRId64, contextId);
     }

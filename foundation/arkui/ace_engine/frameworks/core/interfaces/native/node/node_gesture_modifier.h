@@ -21,6 +21,6 @@
 namespace OHOS::Ace::NG::NodeModifier {
 const ArkUIGestureModifier* GetGestureModifier();
 const CJUIGestureModifier* GetCJUIGestureModifier();
-CJMP_ArkUIGestureRecognizer* CreateGestureRecognizer(const RefPtr<NG::NGGestureRecognizer>& recognizer);
+ArkUIGestureRecognizer* CreateGestureRecognizer(const RefPtr<NG::NGGestureRecognizer>& recognizer);
 } // namespace OHOS::Ace::NG::NodeModifier
 #endif

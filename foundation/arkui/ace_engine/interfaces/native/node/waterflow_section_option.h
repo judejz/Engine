@@ -13,15 +13,15 @@
  * limitations under the License.
  */
 
-#ifndef CJMP_ARKUI_NATIVE_NODE_WATERFLOW_SECTION_OPTION_H
-#define CJMP_ARKUI_NATIVE_NODE_WATERFLOW_SECTION_OPTION_H
+#ifndef ARKUI_NATIVE_NODE_WATERFLOW_SECTION_OPTION_H
+#define ARKUI_NATIVE_NODE_WATERFLOW_SECTION_OPTION_H
 
 #include "core/components_ng/pattern/waterflow/water_flow_sections.h"
 
 #ifdef __cplusplus
 extern "C" {
 #endif
-struct CJMP_ArkUIWaterFlowSection {
+struct ArkUIWaterFlowSection {
     int32_t itemsCount = 0;
     int32_t crossCount;
     float columnsGap;
@@ -31,11 +31,11 @@ struct CJMP_ArkUIWaterFlowSection {
     void* userData;
 };
 
-struct CJMP_ArkUI_WaterFlowSectionOption {
-    std::vector<CJMP_ArkUIWaterFlowSection> sections;
+struct ArkUI_WaterFlowSectionOption {
+    std::vector<ArkUIWaterFlowSection> sections;
 };
 
 #ifdef __cplusplus
 };
 #endif
-#endif // CJMP_ARKUI_NATIVE_NODE_WATERFLOW_SECTION_OPTION_H
+#endif // ARKUI_NATIVE_NODE_WATERFLOW_SECTION_OPTION_H

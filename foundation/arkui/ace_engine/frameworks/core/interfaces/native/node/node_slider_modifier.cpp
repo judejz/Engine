@@ -54,7 +54,7 @@ namespace SliderModifier {
 
 std::string g_strValue;
 
-void SetShowTips(CJMP_ArkUINodeHandle node, ArkUI_Bool isShow, const char* value)
+void SetShowTips(ArkUINodeHandle node, ArkUI_Bool isShow, const char* value)
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_VOID(frameNode);
@@ -68,7 +68,7 @@ void SetShowTips(CJMP_ArkUINodeHandle node, ArkUI_Bool isShow, const char* value
     SliderModelNG::SetShowTips(frameNode, static_cast<bool>(isShow), content);
 }
 
-void ResetShowTips(CJMP_ArkUINodeHandle node)
+void ResetShowTips(ArkUINodeHandle node)
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_VOID(frameNode);
@@ -76,7 +76,7 @@ void ResetShowTips(CJMP_ArkUINodeHandle node)
     SliderModelNG::SetShowTips(frameNode, DEFAULT_SHOW_TIPS, content);
 }
 
-void SetSliderStepSize(CJMP_ArkUINodeHandle node, ArkUI_Float32 value, int unit)
+void SetSliderStepSize(ArkUINodeHandle node, ArkUI_Float32 value, int unit)
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_VOID(frameNode);
@@ -84,7 +84,7 @@ void SetSliderStepSize(CJMP_ArkUINodeHandle node, ArkUI_Float32 value, int unit)
     SliderModelNG::SetStepSize(frameNode, size);
 }
 
-void ResetSliderStepSize(CJMP_ArkUINodeHandle node)
+void ResetSliderStepSize(ArkUINodeHandle node)
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_VOID(frameNode);
@@ -97,7 +97,7 @@ void ResetSliderStepSize(CJMP_ArkUINodeHandle node)
     SliderModelNG::SetStepSize(frameNode, stepSize);
 }
 
-void SetBlockSize(CJMP_ArkUINodeHandle node, ArkUI_Float32 widthVal, int widthUnit, ArkUI_Float32 heightVal, int heightUnit)
+void SetBlockSize(ArkUINodeHandle node, ArkUI_Float32 widthVal, int widthUnit, ArkUI_Float32 heightVal, int heightUnit)
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_VOID(frameNode);
@@ -114,14 +114,14 @@ void SetBlockSize(CJMP_ArkUINodeHandle node, ArkUI_Float32 widthVal, int widthUn
     SliderModelNG::SetBlockSize(frameNode, blockWidth, blockHeight);
 }
 
-void ResetBlockSize(CJMP_ArkUINodeHandle node)
+void ResetBlockSize(ArkUINodeHandle node)
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_VOID(frameNode);
     SliderModelNG::ResetBlockSize(frameNode);
 }
 
-void SetTrackBorderRadius(CJMP_ArkUINodeHandle node, float value, int unit)
+void SetTrackBorderRadius(ArkUINodeHandle node, float value, int unit)
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_VOID(frameNode);
@@ -129,42 +129,42 @@ void SetTrackBorderRadius(CJMP_ArkUINodeHandle node, float value, int unit)
     SliderModelNG::SetTrackBorderRadius(frameNode, radius);
 }
 
-void ResetTrackBorderRadius(CJMP_ArkUINodeHandle node)
+void ResetTrackBorderRadius(ArkUINodeHandle node)
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_VOID(frameNode);
     SliderModelNG::ResetTrackBorderRadius(frameNode);
 }
 
-void SetStepColor(CJMP_ArkUINodeHandle node, uint32_t color)
+void SetStepColor(ArkUINodeHandle node, uint32_t color)
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_VOID(frameNode);
     SliderModelNG::SetStepColor(frameNode, Color(color));
 }
 
-void ResetStepColor(CJMP_ArkUINodeHandle node)
+void ResetStepColor(ArkUINodeHandle node)
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_VOID(frameNode);
     SliderModelNG::ResetStepColor(frameNode);
 }
 
-void SetBlockBorderColor(CJMP_ArkUINodeHandle node, uint32_t color)
+void SetBlockBorderColor(ArkUINodeHandle node, uint32_t color)
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_VOID(frameNode);
     SliderModelNG::SetBlockBorderColor(frameNode, Color(color));
 }
 
-void ResetBlockBorderColor(CJMP_ArkUINodeHandle node)
+void ResetBlockBorderColor(ArkUINodeHandle node)
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_VOID(frameNode);
     SliderModelNG::ResetBlockBorderColor(frameNode);
 }
 
-void SetBlockBorderWidth(CJMP_ArkUINodeHandle node, ArkUI_Float32 value, int unit)
+void SetBlockBorderWidth(ArkUINodeHandle node, ArkUI_Float32 value, int unit)
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_VOID(frameNode);
@@ -172,35 +172,35 @@ void SetBlockBorderWidth(CJMP_ArkUINodeHandle node, ArkUI_Float32 value, int uni
     SliderModelNG::SetBlockBorderWidth(frameNode, width);
 }
 
-void ResetBlockBorderWidth(CJMP_ArkUINodeHandle node)
+void ResetBlockBorderWidth(ArkUINodeHandle node)
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_VOID(frameNode);
     SliderModelNG::ResetBlockBorderWidth(frameNode);
 }
 
-void SetBlockColor(CJMP_ArkUINodeHandle node, uint32_t color)
+void SetBlockColor(ArkUINodeHandle node, uint32_t color)
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_VOID(frameNode);
     SliderModelNG::SetBlockColor(frameNode, Color(color));
 }
 
-void ResetBlockColor(CJMP_ArkUINodeHandle node)
+void ResetBlockColor(ArkUINodeHandle node)
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_VOID(frameNode);
     SliderModelNG::ResetBlockColor(frameNode);
 }
 
-void SetTrackBackgroundColor(CJMP_ArkUINodeHandle node, uint32_t color)
+void SetTrackBackgroundColor(ArkUINodeHandle node, uint32_t color)
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_VOID(frameNode);
     SliderModelNG::SetTrackBackgroundColor(frameNode, SliderModelNG::CreateSolidGradient(Color(color)), true);
 }
 
-void ResetTrackBackgroundColor(CJMP_ArkUINodeHandle node)
+void ResetTrackBackgroundColor(ArkUINodeHandle node)
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_VOID(frameNode);
@@ -213,14 +213,14 @@ void ResetTrackBackgroundColor(CJMP_ArkUINodeHandle node)
         frameNode, SliderModelNG::CreateSolidGradient(theme->GetTrackBgColor()), true);
 }
 
-void SetSelectColor(CJMP_ArkUINodeHandle node, uint32_t color)
+void SetSelectColor(ArkUINodeHandle node, uint32_t color)
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_VOID(frameNode);
     SliderModelNG::SetSelectColor(frameNode, Color(color));
 }
 
-void ResetSelectColor(CJMP_ArkUINodeHandle node)
+void ResetSelectColor(ArkUINodeHandle node)
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_VOID(frameNode);
@@ -231,21 +231,21 @@ void ResetSelectColor(CJMP_ArkUINodeHandle node)
     SliderModelNG::SetSelectColor(frameNode, theme->GetTrackSelectedColor());
 }
 
-void SetShowSteps(CJMP_ArkUINodeHandle node, int showSteps)
+void SetShowSteps(ArkUINodeHandle node, int showSteps)
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_VOID(frameNode);
     SliderModelNG::SetShowSteps(frameNode, static_cast<bool>(showSteps));
 }
 
-void ResetShowSteps(CJMP_ArkUINodeHandle node)
+void ResetShowSteps(ArkUINodeHandle node)
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_VOID(frameNode);
     SliderModelNG::SetShowSteps(frameNode, DEFAULT_SHOW_STEPS);
 }
 
-void SetThickness(CJMP_ArkUINodeHandle node, ArkUI_Float32 value, int unit)
+void SetThickness(ArkUINodeHandle node, ArkUI_Float32 value, int unit)
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_VOID(frameNode);
@@ -253,56 +253,56 @@ void SetThickness(CJMP_ArkUINodeHandle node, ArkUI_Float32 value, int unit)
     SliderModelNG::SetThickness(frameNode, thickness);
 }
 
-void ResetThickness(CJMP_ArkUINodeHandle node)
+void ResetThickness(ArkUINodeHandle node)
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_VOID(frameNode);
     SliderModelNG::SetThickness(frameNode, CalcDimension(0.0));
 }
 
-void SetSliderValue(CJMP_ArkUINodeHandle node, float value)
+void SetSliderValue(ArkUINodeHandle node, float value)
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_VOID(frameNode);
     SliderModelNG::SetSliderValue(frameNode, value);
 }
 
-void SetMinLabel(CJMP_ArkUINodeHandle node, float value)
+void SetMinLabel(ArkUINodeHandle node, float value)
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_VOID(frameNode);
     SliderModelNG::SetMinLabel(frameNode, value);
 }
 
-void SetMaxLabel(CJMP_ArkUINodeHandle node, float value)
+void SetMaxLabel(ArkUINodeHandle node, float value)
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_VOID(frameNode);
     SliderModelNG::SetMaxLabel(frameNode, value);
 }
 
-void SetDirection(CJMP_ArkUINodeHandle node, int value)
+void SetDirection(ArkUINodeHandle node, int value)
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_VOID(frameNode);
     SliderModelNG::SetDirection(frameNode, static_cast<Axis>(value));
 }
 
-void SetStep(CJMP_ArkUINodeHandle node, float value)
+void SetStep(ArkUINodeHandle node, float value)
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_VOID(frameNode);
     SliderModelNG::SetStep(frameNode, value);
 }
 
-void SetReverse(CJMP_ArkUINodeHandle node, int value)
+void SetReverse(ArkUINodeHandle node, int value)
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_VOID(frameNode);
     SliderModelNG::SetReverse(frameNode, static_cast<bool>(value));
 }
 
-void SetSliderStyle(CJMP_ArkUINodeHandle node, int value)
+void SetSliderStyle(ArkUINodeHandle node, int value)
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_VOID(frameNode);
@@ -312,56 +312,56 @@ void SetSliderStyle(CJMP_ArkUINodeHandle node, int value)
     SliderModelNG::SetSliderMode(frameNode, SLIDER_MODE[value]);
 }
 
-void ResetSliderValue(CJMP_ArkUINodeHandle node)
+void ResetSliderValue(ArkUINodeHandle node)
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_VOID(frameNode);
     SliderModelNG::SetSliderValue(frameNode, DEFAULT_VALUE);
 }
 
-void ResetMinLabel(CJMP_ArkUINodeHandle node)
+void ResetMinLabel(ArkUINodeHandle node)
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_VOID(frameNode);
     SliderModelNG::SetMinLabel(frameNode, DEFAULT_MIN_VALUE);
 }
 
-void ResetMaxLabel(CJMP_ArkUINodeHandle node)
+void ResetMaxLabel(ArkUINodeHandle node)
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_VOID(frameNode);
     SliderModelNG::SetMaxLabel(frameNode, DEFAULT_MAX_VALUE);
 }
 
-void ResetDirection(CJMP_ArkUINodeHandle node)
+void ResetDirection(ArkUINodeHandle node)
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_VOID(frameNode);
     SliderModelNG::SetDirection(frameNode, Axis::HORIZONTAL);
 }
 
-void ResetStep(CJMP_ArkUINodeHandle node)
+void ResetStep(ArkUINodeHandle node)
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_VOID(frameNode);
     SliderModelNG::SetStep(frameNode, DEFAULT_STEP_VALUE);
 }
 
-void ResetReverse(CJMP_ArkUINodeHandle node)
+void ResetReverse(ArkUINodeHandle node)
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_VOID(frameNode);
     SliderModelNG::SetReverse(frameNode, false);
 }
 
-void ResetSliderStyle(CJMP_ArkUINodeHandle node)
+void ResetSliderStyle(ArkUINodeHandle node)
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_VOID(frameNode);
     SliderModelNG::SetSliderMode(frameNode, SliderModel::SliderMode::OUTSET);
 }
 
-void SetSliderBlockImage(CJMP_ArkUINodeHandle node, const char* src, const char* bundle, const char* module)
+void SetSliderBlockImage(ArkUINodeHandle node, const char* src, const char* bundle, const char* module)
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_VOID(frameNode);
@@ -371,7 +371,7 @@ void SetSliderBlockImage(CJMP_ArkUINodeHandle node, const char* src, const char*
     SliderModelNG::SetBlockImage(frameNode, srcStr, bundleStr, moduleStr);
 }
 
-void ResetSliderBlockImage(CJMP_ArkUINodeHandle node)
+void ResetSliderBlockImage(ArkUINodeHandle node)
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_VOID(frameNode);
@@ -379,7 +379,7 @@ void ResetSliderBlockImage(CJMP_ArkUINodeHandle node)
 }
 
 void SetSliderBlockPath(
-    CJMP_ArkUINodeHandle node, const char* type, const ArkUI_Float32 (*attribute)[2], const char* commands)
+    ArkUINodeHandle node, const char* type, const ArkUI_Float32 (*attribute)[2], const char* commands)
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_VOID(frameNode);
@@ -393,7 +393,7 @@ void SetSliderBlockPath(
     SliderModelNG::SetBlockShape(frameNode, path);
 }
 
-void SetSliderBlockShape(CJMP_ArkUINodeHandle node, const char* type, const ArkUI_Float32* attribute, int length)
+void SetSliderBlockShape(ArkUINodeHandle node, const char* type, const ArkUI_Float32* attribute, int length)
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_VOID(frameNode);
@@ -430,42 +430,42 @@ void SetSliderBlockShape(CJMP_ArkUINodeHandle node, const char* type, const ArkU
     }
 }
 
-void ResetSliderBlockShape(CJMP_ArkUINodeHandle node)
+void ResetSliderBlockShape(ArkUINodeHandle node)
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_VOID(frameNode);
     SliderModelNG::ResetBlockImage(frameNode);
 }
 
-void SetSliderBlockType(CJMP_ArkUINodeHandle node, int value)
+void SetSliderBlockType(ArkUINodeHandle node, int value)
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_VOID(frameNode);
     SliderModelNG::SetBlockType(frameNode, SLIDER_STYLE_TYPE[value]);
 }
 
-void ResetSliderBlockType(CJMP_ArkUINodeHandle node)
+void ResetSliderBlockType(ArkUINodeHandle node)
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_VOID(frameNode);
     SliderModelNG::ResetBlockType(frameNode);
 }
 
-void SetSliderValidSlideRange(CJMP_ArkUINodeHandle node, float from, float to)
+void SetSliderValidSlideRange(ArkUINodeHandle node, float from, float to)
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_VOID(frameNode);
     SliderModelNG::SetValidSlideRange(frameNode, from, to);
 }
 
-void ResetSliderValidSlideRange(CJMP_ArkUINodeHandle node)
+void ResetSliderValidSlideRange(ArkUINodeHandle node)
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_VOID(frameNode);
     SliderModelNG::ResetValidSlideRange(frameNode);
 }
 
-void SetSelectedBorderRadius(CJMP_ArkUINodeHandle node, float value, int unit)
+void SetSelectedBorderRadius(ArkUINodeHandle node, float value, int unit)
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_VOID(frameNode);
@@ -473,49 +473,49 @@ void SetSelectedBorderRadius(CJMP_ArkUINodeHandle node, float value, int unit)
     SliderModelNG::SetSelectedBorderRadius(frameNode, radius);
 }
 
-void ResetSelectedBorderRadius(CJMP_ArkUINodeHandle node)
+void ResetSelectedBorderRadius(ArkUINodeHandle node)
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_VOID(frameNode);
     SliderModelNG::ResetSelectedBorderRadius(frameNode);
 }
 
-void SetInteractionMode(CJMP_ArkUINodeHandle node, int value)
+void SetInteractionMode(ArkUINodeHandle node, int value)
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_VOID(frameNode);
     SliderModelNG::SetSliderInteractionMode(frameNode, static_cast<SliderModel::SliderInteraction>(value));
 }
 
-void ResetInteractionMode(CJMP_ArkUINodeHandle node)
+void ResetInteractionMode(ArkUINodeHandle node)
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_VOID(frameNode);
     SliderModelNG::ResetSliderInteractionMode(frameNode);
 }
 
-void SetMinResponsiveDistance(CJMP_ArkUINodeHandle node, float value)
+void SetMinResponsiveDistance(ArkUINodeHandle node, float value)
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_VOID(frameNode);
     SliderModelNG::SetMinResponsiveDistance(frameNode, value);
 }
 
-void ResetMinResponsiveDistance(CJMP_ArkUINodeHandle node)
+void ResetMinResponsiveDistance(ArkUINodeHandle node)
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_VOID(frameNode);
     SliderModelNG::ResetMinResponsiveDistance(frameNode);
 }
 
-ArkUI_Uint32 GetBlockColor(CJMP_ArkUINodeHandle node)
+ArkUI_Uint32 GetBlockColor(ArkUINodeHandle node)
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_RETURN(frameNode, ERROR_UINT_CODE);
     return SliderModelNG::GetBlockColor(frameNode).GetValue();
 }
 
-ArkUI_Uint32 GetTrackBackgroundColor(CJMP_ArkUINodeHandle node)
+ArkUI_Uint32 GetTrackBackgroundColor(ArkUINodeHandle node)
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_RETURN(frameNode, ERROR_UINT_CODE);
@@ -523,76 +523,76 @@ ArkUI_Uint32 GetTrackBackgroundColor(CJMP_ArkUINodeHandle node)
     return gradient.GetColors().at(0).GetLinearColor().ToColor().GetValue();
 }
 
-ArkUI_Uint32 GetSelectColor(CJMP_ArkUINodeHandle node)
+ArkUI_Uint32 GetSelectColor(ArkUINodeHandle node)
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_RETURN(frameNode, ERROR_UINT_CODE);
     return SliderModelNG::GetSelectColor(frameNode).GetValue();
 }
 
-ArkUI_Bool GetShowSteps(CJMP_ArkUINodeHandle node)
+ArkUI_Bool GetShowSteps(ArkUINodeHandle node)
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_RETURN(frameNode, ERROR_INT_CODE);
     return static_cast<ArkUI_Bool>(SliderModelNG::GetShowSteps(frameNode));
 }
 
-CJMP_ArkUI_Int32 GetBlockType(CJMP_ArkUINodeHandle node)
+ArkUI_Int32 GetBlockType(ArkUINodeHandle node)
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_RETURN(frameNode, ERROR_INT_CODE);
     return SLIDER_STYLE_TYPE_MAP[SliderModelNG::GetBlockType(frameNode)];
 }
 
-ArkUI_Float32 GetSliderValue(CJMP_ArkUINodeHandle node)
+ArkUI_Float32 GetSliderValue(ArkUINodeHandle node)
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_RETURN(frameNode, ERROR_FLOAT_CODE);
     return SliderModelNG::GetSliderValue(frameNode);
 }
 
-ArkUI_Float32 GetMinLabel(CJMP_ArkUINodeHandle node)
+ArkUI_Float32 GetMinLabel(ArkUINodeHandle node)
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_RETURN(frameNode, ERROR_FLOAT_CODE);
     return SliderModelNG::GetMinLabel(frameNode);
 }
 
-ArkUI_Float32 GetMaxLabel(CJMP_ArkUINodeHandle node)
+ArkUI_Float32 GetMaxLabel(ArkUINodeHandle node)
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_RETURN(frameNode, ERROR_FLOAT_CODE);
     return SliderModelNG::GetMaxLabel(frameNode);
 }
 
-CJMP_ArkUI_Int32 GetDirection(CJMP_ArkUINodeHandle node)
+ArkUI_Int32 GetDirection(ArkUINodeHandle node)
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_RETURN(frameNode, ERROR_INT_CODE);
-    return static_cast<CJMP_ArkUI_Int32>(SliderModelNG::GetDirection(frameNode));
+    return static_cast<ArkUI_Int32>(SliderModelNG::GetDirection(frameNode));
 }
 
-ArkUI_Float32 GetStep(CJMP_ArkUINodeHandle node)
+ArkUI_Float32 GetStep(ArkUINodeHandle node)
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_RETURN(frameNode, ERROR_FLOAT_CODE);
     return SliderModelNG::GetStep(frameNode);
 }
 
-ArkUI_Bool GetReverse(CJMP_ArkUINodeHandle node)
+ArkUI_Bool GetReverse(ArkUINodeHandle node)
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_RETURN(frameNode, ERROR_INT_CODE);
     return static_cast<ArkUI_Bool>(SliderModelNG::GetReverse(frameNode));
 }
 
-CJMP_ArkUI_Int32 GetSliderStyle(CJMP_ArkUINodeHandle node)
+ArkUI_Int32 GetSliderStyle(ArkUINodeHandle node)
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_RETURN(frameNode, ERROR_INT_CODE);
     return SLIDER_MODE_MAP[SliderModelNG::GetSliderMode(frameNode)];
 }
-ArkUI_CharPtr GetBlockImageValue(CJMP_ArkUINodeHandle node)
+ArkUI_CharPtr GetBlockImageValue(ArkUINodeHandle node)
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_RETURN(frameNode, nullptr);
@@ -600,7 +600,7 @@ ArkUI_CharPtr GetBlockImageValue(CJMP_ArkUINodeHandle node)
     return g_strValue.c_str();
 }
 
-ArkUI_CharPtr GetSliderBlockShape(CJMP_ArkUINodeHandle node, ArkUI_Float32 (*value)[5])
+ArkUI_CharPtr GetSliderBlockShape(ArkUINodeHandle node, ArkUI_Float32 (*value)[5])
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_RETURN(frameNode, nullptr);
@@ -632,14 +632,14 @@ ArkUI_CharPtr GetSliderBlockShape(CJMP_ArkUINodeHandle node, ArkUI_Float32 (*val
     return nullptr;
 }
 
-ArkUI_Float32 GetThickness(CJMP_ArkUINodeHandle node, int unit)
+ArkUI_Float32 GetThickness(ArkUINodeHandle node, int unit)
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_RETURN(frameNode, ERROR_FLOAT_CODE);
     return SliderModelNG::GetThickness(frameNode).GetNativeValue(static_cast<DimensionUnit>(unit));
 }
 
-ArkUISliderValidSlideRange GetSliderValidSlideRange(CJMP_ArkUINodeHandle node)
+ArkUISliderValidSlideRange GetSliderValidSlideRange(ArkUINodeHandle node)
 {
     ArkUISliderValidSlideRange errorReturn = { std::numeric_limits<float>::quiet_NaN(),
         std::numeric_limits<float>::quiet_NaN() };
@@ -806,12 +806,12 @@ const CJUISliderModifier* GetCJUISliderModifier()
     return &modifier;
 }
 
-void SetSliderChange(CJMP_ArkUINodeHandle node, void* extraParam)
+void SetSliderChange(ArkUINodeHandle node, void* extraParam)
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_VOID(frameNode);
     auto onEvent = [node, extraParam](float value, int32_t mode) {
-        CJMP_ArkUINodeEvent event;
+        ArkUINodeEvent event;
         event.kind = COMPONENT_ASYNC_EVENT;
         event.extraParam = reinterpret_cast<intptr_t>(extraParam);
         event.componentAsyncEvent.subKind = ON_SLIDER_CHANGE;

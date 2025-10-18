@@ -90,21 +90,21 @@ int32_t WriteStringToBuffer(const std::string& src, char* buffer, int32_t buffer
     return ERROR_CODE_NO_ERROR;
 }
 
-std::shared_ptr<NavDestinationInfo> GetNavDestinationInfoByNode(CJMP_ArkUINodeHandle node)
+std::shared_ptr<NavDestinationInfo> GetNavDestinationInfoByNode(ArkUINodeHandle node)
 {
     FrameNode* currentNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_RETURN(currentNode, nullptr);
     return NG::UIObserverHandler::GetInstance().GetNavigationState(Ace::AceType::Claim<FrameNode>(currentNode));
 }
 
-std::shared_ptr<RouterPageInfoNG> GetRouterPageInfoByNode(CJMP_ArkUINodeHandle node)
+std::shared_ptr<RouterPageInfoNG> GetRouterPageInfoByNode(ArkUINodeHandle node)
 {
     FrameNode* currentNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_RETURN(currentNode, nullptr);
     return NG::UIObserverHandler::GetInstance().GetRouterPageState(Ace::AceType::Claim<FrameNode>(currentNode));
 }
 
-RefPtr<NavigationStack> GetNavigationStackByNode(CJMP_ArkUINodeHandle node)
+RefPtr<NavigationStack> GetNavigationStackByNode(ArkUINodeHandle node)
 {
     FrameNode* currentNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_RETURN(currentNode, nullptr);
@@ -118,7 +118,7 @@ RefPtr<NavigationStack> GetNavigationStackByNode(CJMP_ArkUINodeHandle node)
 }
 } // namespace
 
-ArkUI_Int64 GetUIState(CJMP_ArkUINodeHandle node)
+ArkUI_Int64 GetUIState(ArkUINodeHandle node)
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_RETURN(frameNode, 0);
@@ -127,7 +127,7 @@ ArkUI_Int64 GetUIState(CJMP_ArkUINodeHandle node)
     return eventHub->GetCurrentUIState();
 }
 
-void SetSupportedUIState(CJMP_ArkUINodeHandle node, ArkUI_Int64 state)
+void SetSupportedUIState(ArkUINodeHandle node, ArkUI_Int64 state)
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_VOID(frameNode);
@@ -151,8 +151,8 @@ const CJUIStateModifier* GetCJUIStateModifier()
 } // namespace NodeModifier
 
 namespace NodeEvent {
-std::deque<CJMP_ArkUINodeEvent> g_eventQueue;
-int CheckEvent(CJMP_ArkUINodeEvent* event)
+std::deque<ArkUINodeEvent> g_eventQueue;
+int CheckEvent(ArkUINodeEvent* event)
 {
     if (!g_eventQueue.empty()) {
         *event = g_eventQueue.front();
@@ -164,7 +164,7 @@ int CheckEvent(CJMP_ArkUINodeEvent* event)
 
 static EventReceiver globalEventReceiver = nullptr;
 
-void SendArkUIAsyncEvent(CJMP_ArkUINodeEvent* event)
+void SendArkUIAsyncEvent(ArkUINodeEvent* event)
 {
     if (globalEventReceiver) {
         globalEventReceiver(event);
@@ -175,8 +175,8 @@ void SendArkUIAsyncEvent(CJMP_ArkUINodeEvent* event)
 } // namespace NodeEvent
 
 namespace CustomNodeEvent {
-std::deque<CJMP_ArkUICustomNodeEvent> g_eventQueue;
-int CheckEvent(CJMP_ArkUICustomNodeEvent* event)
+std::deque<ArkUICustomNodeEvent> g_eventQueue;
+int CheckEvent(ArkUICustomNodeEvent* event)
 {
     if (!g_eventQueue.empty()) {
         *event = g_eventQueue.front();
@@ -186,8 +186,8 @@ int CheckEvent(CJMP_ArkUICustomNodeEvent* event)
     return 0;
 }
 
-void (*g_fliter)(CJMP_ArkUICustomNodeEvent* event) = nullptr;
-void SendArkUIAsyncEvent(CJMP_ArkUICustomNodeEvent* event)
+void (*g_fliter)(ArkUICustomNodeEvent* event) = nullptr;
+void SendArkUIAsyncEvent(ArkUICustomNodeEvent* event)
 {
     if (g_fliter) {
         g_fliter(event);
@@ -199,52 +199,52 @@ void SendArkUIAsyncEvent(CJMP_ArkUICustomNodeEvent* event)
 
 namespace {
 
-void SetCustomCallback(ArkUIVMContext context, CJMP_ArkUINodeHandle node, CJMP_ArkUI_Int32 callback)
+void SetCustomCallback(ArkUIVMContext context, ArkUINodeHandle node, ArkUI_Int32 callback)
 {
     ViewModel::SetCustomCallback(context, node, callback);
 }
 
-CJMP_ArkUINodeHandle CreateNode(ArkUINodeType type, int peerId, CJMP_ArkUI_Int32 flags)
+ArkUINodeHandle CreateNode(ArkUINodeType type, int peerId, ArkUI_Int32 flags)
 {
-    TAG_LOGI(AceLogTag::ACE_NATIVE_NODE, "CJMP_ArkUINodeHandle CreateNode %d", type);
-    CJMP_ArkUINodeHandle node = nullptr;
+    TAG_LOGI(AceLogTag::ACE_NATIVE_NODE, "ArkUINodeHandle CreateNode %d", type);
+    ArkUINodeHandle node = nullptr;
     if (flags == ARKUI_NODE_FLAG_C) {
         TAG_LOGI(AceLogTag::ACE_NATIVE_NODE, "ARKUI_NODE_FLAG_C");
         ContainerScope Scope(Container::CurrentIdSafelyWithCheck());
-        node = reinterpret_cast<CJMP_ArkUINodeHandle>(ViewModel::CreateNode(type, peerId));
+        node = reinterpret_cast<ArkUINodeHandle>(ViewModel::CreateNode(type, peerId));
     } else {
-        node = reinterpret_cast<CJMP_ArkUINodeHandle>(ViewModel::CreateNode(type, peerId));
+        node = reinterpret_cast<ArkUINodeHandle>(ViewModel::CreateNode(type, peerId));
     }
     return node;
 }
 
-CJMP_ArkUINodeHandle CreateNodeWithParams(ArkUINodeType type, int peerId, CJMP_ArkUI_Int32 flags, const ArkUI_Params& params)
+ArkUINodeHandle CreateNodeWithParams(ArkUINodeType type, int peerId, ArkUI_Int32 flags, const ArkUI_Params& params)
 {
-    auto* node = reinterpret_cast<CJMP_ArkUINodeHandle>(ViewModel::CreateNodeWithParams(type, peerId, params));
+    auto* node = reinterpret_cast<ArkUINodeHandle>(ViewModel::CreateNodeWithParams(type, peerId, params));
     return node;
 }
 
-void DisposeNode(CJMP_ArkUINodeHandle node)
+void DisposeNode(ArkUINodeHandle node)
 {
     ViewModel::DisposeNode(node);
 }
 
-ArkUI_CharPtr GetName(CJMP_ArkUINodeHandle node)
+ArkUI_CharPtr GetName(ArkUINodeHandle node)
 {
     return ViewModel::GetName(node);
 }
 
-static void DumpTree(CJMP_ArkUINodeHandle node, int indent)
+static void DumpTree(ArkUINodeHandle node, int indent)
 {
     TAG_LOGI(AceLogTag::ACE_NATIVE_NODE, "dumpTree %{public}p", node);
 }
 
-void DumpTreeNode(CJMP_ArkUINodeHandle node)
+void DumpTreeNode(ArkUINodeHandle node)
 {
     DumpTree(node, 0);
 }
 
-CJMP_ArkUI_Int32 AddChild(CJMP_ArkUINodeHandle parent, CJMP_ArkUINodeHandle child)
+ArkUI_Int32 AddChild(ArkUINodeHandle parent, ArkUINodeHandle child)
 {
     auto* nodeAdapter = NodeAdapter::GetNodeAdapterAPI()->getNodeAdapter(parent);
     if (nodeAdapter) {
@@ -254,7 +254,7 @@ CJMP_ArkUI_Int32 AddChild(CJMP_ArkUINodeHandle parent, CJMP_ArkUINodeHandle chil
     return ERROR_CODE_NO_ERROR;
 }
 
-CJMP_ArkUI_Int32 InsertChildAt(CJMP_ArkUINodeHandle parent, CJMP_ArkUINodeHandle child, int32_t position)
+ArkUI_Int32 InsertChildAt(ArkUINodeHandle parent, ArkUINodeHandle child, int32_t position)
 {
     auto* nodeAdapter = NodeAdapter::GetNodeAdapterAPI()->getNodeAdapter(parent);
     if (nodeAdapter) {
@@ -264,12 +264,12 @@ CJMP_ArkUI_Int32 InsertChildAt(CJMP_ArkUINodeHandle parent, CJMP_ArkUINodeHandle
     return ERROR_CODE_NO_ERROR;
 }
 
-void RemoveChild(CJMP_ArkUINodeHandle parent, CJMP_ArkUINodeHandle child)
+void RemoveChild(ArkUINodeHandle parent, ArkUINodeHandle child)
 {
     ViewModel::RemoveChild(parent, child);
 }
 
-CJMP_ArkUI_Int32 InsertChildAfter(CJMP_ArkUINodeHandle parent, CJMP_ArkUINodeHandle child, CJMP_ArkUINodeHandle sibling)
+ArkUI_Int32 InsertChildAfter(ArkUINodeHandle parent, ArkUINodeHandle child, ArkUINodeHandle sibling)
 {
     auto* nodeAdapter = NodeAdapter::GetNodeAdapterAPI()->getNodeAdapter(parent);
     if (nodeAdapter) {
@@ -279,18 +279,18 @@ CJMP_ArkUI_Int32 InsertChildAfter(CJMP_ArkUINodeHandle parent, CJMP_ArkUINodeHan
     return ERROR_CODE_NO_ERROR;
 }
 
-ArkUI_Bool IsBuilderNode(CJMP_ArkUINodeHandle node)
+ArkUI_Bool IsBuilderNode(ArkUINodeHandle node)
 {
     return ViewModel::IsBuilderNode(node);
 }
 
-ArkUI_Float64 ConvertLengthMetricsUnit(ArkUI_Float64 value, CJMP_ArkUI_Int32 originUnit, CJMP_ArkUI_Int32 targetUnit)
+ArkUI_Float64 ConvertLengthMetricsUnit(ArkUI_Float64 value, ArkUI_Int32 originUnit, ArkUI_Int32 targetUnit)
 {
     Dimension lengthMetric(value, static_cast<DimensionUnit>(originUnit));
     return lengthMetric.GetNativeValue(static_cast<DimensionUnit>(targetUnit));
 }
 
-CJMP_ArkUI_Int32 InsertChildBefore(CJMP_ArkUINodeHandle parent, CJMP_ArkUINodeHandle child, CJMP_ArkUINodeHandle sibling)
+ArkUI_Int32 InsertChildBefore(ArkUINodeHandle parent, ArkUINodeHandle child, ArkUINodeHandle sibling)
 {
     auto* nodeAdapter = NodeAdapter::GetNodeAdapterAPI()->getNodeAdapter(parent);
     if (nodeAdapter) {
@@ -300,29 +300,29 @@ CJMP_ArkUI_Int32 InsertChildBefore(CJMP_ArkUINodeHandle parent, CJMP_ArkUINodeHa
     return ERROR_CODE_NO_ERROR;
 }
 
-void SetAttribute(CJMP_ArkUINodeHandle node, ArkUI_CharPtr attribute, ArkUI_CharPtr value)
+void SetAttribute(ArkUINodeHandle node, ArkUI_CharPtr attribute, ArkUI_CharPtr value)
 {
     TAG_LOGE(AceLogTag::ACE_NATIVE_NODE, "%{public}p SetAttribute %{public}s, %{public}s", node, attribute, value);
 }
 
-ArkUI_CharPtr GetAttribute(CJMP_ArkUINodeHandle node, ArkUI_CharPtr attribute)
+ArkUI_CharPtr GetAttribute(ArkUINodeHandle node, ArkUI_CharPtr attribute)
 {
     TAG_LOGE(AceLogTag::ACE_NATIVE_NODE, "%{public}p GetAttribute %{public}s", node, attribute);
     return "";
 }
 
-void ResetAttribute(CJMP_ArkUINodeHandle nodePtr, ArkUI_CharPtr attribute)
+void ResetAttribute(ArkUINodeHandle nodePtr, ArkUI_CharPtr attribute)
 {
     TAG_LOGI(AceLogTag::ACE_NATIVE_NODE, "Reset attribute %{public}s", attribute);
 }
 
-typedef void (*ComponentAsyncEventHandler)(CJMP_ArkUINodeHandle node, void* extraParam);
+typedef void (*ComponentAsyncEventHandler)(ArkUINodeHandle node, void* extraParam);
 
-typedef void (*ResetComponentAsyncEventHandler)(CJMP_ArkUINodeHandle node);
+typedef void (*ResetComponentAsyncEventHandler)(ArkUINodeHandle node);
 
 /**
  * IMPORTANT!!!
- * the order of declaring the handler must be same as the in the CJMP_ArkUIEventSubKind enum
+ * the order of declaring the handler must be same as the in the ArkUIEventSubKind enum
  */
 /* clang-format off */
 const ComponentAsyncEventHandler commonNodeAsyncEventHandlers[] = {
@@ -699,7 +699,7 @@ const ResetComponentAsyncEventHandler IMAGE_ANIMATOR_NODE_RESET_ASYNC_EVENT_HAND
 };
 
 /* clang-format on */
-void NotifyComponentAsyncEvent(CJMP_ArkUINodeHandle node, CJMP_ArkUIEventSubKind kind, ArkUI_Int64 extraParam)
+void NotifyComponentAsyncEvent(ArkUINodeHandle node, ArkUIEventSubKind kind, ArkUI_Int64 extraParam)
 {
     unsigned int subClassType = kind / ARKUI_MAX_EVENT_NUM;
     unsigned int subKind = kind % ARKUI_MAX_EVENT_NUM;
@@ -939,7 +939,7 @@ void NotifyComponentAsyncEvent(CJMP_ArkUINodeHandle node, CJMP_ArkUIEventSubKind
     }
 }
 
-void NotifyResetComponentAsyncEvent(CJMP_ArkUINodeHandle node, CJMP_ArkUIEventSubKind kind)
+void NotifyResetComponentAsyncEvent(ArkUINodeHandle node, ArkUIEventSubKind kind)
 {
     unsigned int subClassType = kind / ARKUI_MAX_EVENT_NUM;
     unsigned int subKind = kind % ARKUI_MAX_EVENT_NUM;
@@ -1223,7 +1223,7 @@ void UnregisterNodeAsyncEventReceiver()
     NodeEvent::globalEventReceiver = nullptr;
 }
 
-void ApplyModifierFinish(CJMP_ArkUINodeHandle nodePtr)
+void ApplyModifierFinish(ArkUINodeHandle nodePtr)
 {
     auto* uiNode = reinterpret_cast<UINode*>(nodePtr);
     auto* frameNode = AceType::DynamicCast<FrameNode>(uiNode);
@@ -1232,7 +1232,7 @@ void ApplyModifierFinish(CJMP_ArkUINodeHandle nodePtr)
     }
 }
 
-void MarkDirty(CJMP_ArkUINodeHandle nodePtr, ArkUI_Uint32 flag)
+void MarkDirty(ArkUINodeHandle nodePtr, ArkUI_Uint32 flag)
 {
     auto* uiNode = reinterpret_cast<UINode*>(nodePtr);
     if (uiNode) {
@@ -1250,13 +1250,13 @@ ArkUIAPICallbackMethod* GetArkUIAPICallbackMethod()
     return ViewModel::GetCallbackMethod();
 }
 
-ArkUIPipelineContext GetPipelineContext(CJMP_ArkUINodeHandle node)
+ArkUIPipelineContext GetPipelineContext(ArkUINodeHandle node)
 {
     auto frameNode = reinterpret_cast<FrameNode*>(node);
     return reinterpret_cast<ArkUIPipelineContext>(frameNode->GetContext());
 }
 
-void SetVsyncCallback(ArkUIVMContext vmContext, ArkUIPipelineContext pipelineContext, CJMP_ArkUI_Int32 callbackId)
+void SetVsyncCallback(ArkUIVMContext vmContext, ArkUIPipelineContext pipelineContext, ArkUI_Int32 callbackId)
 {
     static int vsyncCount = 1;
     auto vsync = [vmContext, callbackId]() {
@@ -1275,32 +1275,32 @@ void UnblockVsyncWait(ArkUIVMContext vmContext, ArkUIPipelineContext pipelineCon
     reinterpret_cast<PipelineContext*>(pipelineContext)->RequestFrame();
 }
 
-CJMP_ArkUI_Int32 MeasureNode(ArkUIVMContext vmContext, CJMP_ArkUINodeHandle node, ArkUI_Float32* data)
+ArkUI_Int32 MeasureNode(ArkUIVMContext vmContext, ArkUINodeHandle node, ArkUI_Float32* data)
 {
     return ViewModel::MeasureNode(vmContext, node, data);
 }
 
-CJMP_ArkUI_Int32 LayoutNode(ArkUIVMContext vmContext, CJMP_ArkUINodeHandle node, ArkUI_Float32 (*data)[2])
+ArkUI_Int32 LayoutNode(ArkUIVMContext vmContext, ArkUINodeHandle node, ArkUI_Float32 (*data)[2])
 {
     return ViewModel::LayoutNode(vmContext, node, data);
 }
 
-CJMP_ArkUI_Int32 DrawNode(ArkUIVMContext vmContext, CJMP_ArkUINodeHandle node, ArkUI_Float32* data)
+ArkUI_Int32 DrawNode(ArkUIVMContext vmContext, ArkUINodeHandle node, ArkUI_Float32* data)
 {
     return ViewModel::DrawNode(vmContext, node, data);
 }
 
-void SetAttachNodePtr(CJMP_ArkUINodeHandle node, void* value)
+void SetAttachNodePtr(ArkUINodeHandle node, void* value)
 {
     return ViewModel::SetAttachNodePtr(node, value);
 }
 
-void* GetAttachNodePtr(CJMP_ArkUINodeHandle node)
+void* GetAttachNodePtr(ArkUINodeHandle node)
 {
     return ViewModel::GetAttachNodePtr(node);
 }
 
-CJMP_ArkUI_Int32 MeasureLayoutAndDraw(ArkUIVMContext vmContext, CJMP_ArkUINodeHandle rootPtr)
+ArkUI_Int32 MeasureLayoutAndDraw(ArkUIVMContext vmContext, ArkUINodeHandle rootPtr)
 {
     auto* root = reinterpret_cast<FrameNode*>(rootPtr);
     float width = root->GetGeometryNode()->GetFrameSize().Width();
@@ -1318,7 +1318,7 @@ CJMP_ArkUI_Int32 MeasureLayoutAndDraw(ArkUIVMContext vmContext, CJMP_ArkUINodeHa
     return 0;
 }
 
-void RegisterCustomNodeAsyncEvent(CJMP_ArkUINodeHandle node, int32_t eventType, void* extraParam)
+void RegisterCustomNodeAsyncEvent(ArkUINodeHandle node, int32_t eventType, void* extraParam)
 {
     auto companion = ViewModel::GetCompanion(node);
     if (!companion) {
@@ -1333,7 +1333,7 @@ void RegisterCustomNodeAsyncEvent(CJMP_ArkUINodeHandle node, int32_t eventType, 
     }
 }
 
-void RegisterCustomSpanAsyncEvent(CJMP_ArkUINodeHandle node, int32_t eventType, void* extraParam)
+void RegisterCustomSpanAsyncEvent(ArkUINodeHandle node, int32_t eventType, void* extraParam)
 {
     switch (eventType) {
         case ArkUIAPINodeFlags::CUSTOM_MEASURE:
@@ -1347,7 +1347,7 @@ void RegisterCustomSpanAsyncEvent(CJMP_ArkUINodeHandle node, int32_t eventType, 
     }
 }
 
-CJMP_ArkUI_Int32 UnregisterCustomNodeEvent(CJMP_ArkUINodeHandle node, CJMP_ArkUI_Int32 eventType)
+ArkUI_Int32 UnregisterCustomNodeEvent(ArkUINodeHandle node, ArkUI_Int32 eventType)
 {
     auto companion = ViewModel::GetCompanion(node);
     CHECK_NULL_RETURN(companion, -1);
@@ -1361,12 +1361,12 @@ CJMP_ArkUI_Int32 UnregisterCustomNodeEvent(CJMP_ArkUINodeHandle node, CJMP_ArkUI
     return 0;
 }
 
-void RegisterCustomNodeEventReceiver(void (*eventReceiver)(CJMP_ArkUICustomNodeEvent* event))
+void RegisterCustomNodeEventReceiver(void (*eventReceiver)(ArkUICustomNodeEvent* event))
 {
     CustomNodeEvent::g_fliter = eventReceiver;
 }
 
-void SetMeasureWidth(CJMP_ArkUINodeHandle node, CJMP_ArkUI_Int32 value)
+void SetMeasureWidth(ArkUINodeHandle node, ArkUI_Int32 value)
 {
     // directly set frameNode measure width.
     auto* frameNode = AceType::DynamicCast<FrameNode>(reinterpret_cast<UINode*>(node));
@@ -1376,7 +1376,7 @@ void SetMeasureWidth(CJMP_ArkUINodeHandle node, CJMP_ArkUI_Int32 value)
     frameNode->GetGeometryNode()->SetFrameWidth(value);
 }
 
-CJMP_ArkUI_Int32 GetMeasureWidth(CJMP_ArkUINodeHandle node)
+ArkUI_Int32 GetMeasureWidth(ArkUINodeHandle node)
 {
     auto* frameNode = AceType::DynamicCast<FrameNode>(reinterpret_cast<UINode*>(node));
     if (!frameNode) {
@@ -1385,7 +1385,7 @@ CJMP_ArkUI_Int32 GetMeasureWidth(CJMP_ArkUINodeHandle node)
     return frameNode->GetGeometryNode()->GetFrameSize().Width();
 }
 
-void SetMeasureHeight(CJMP_ArkUINodeHandle node, CJMP_ArkUI_Int32 value)
+void SetMeasureHeight(ArkUINodeHandle node, ArkUI_Int32 value)
 {
     // directly set frameNode measure height.
     auto* frameNode = AceType::DynamicCast<FrameNode>(reinterpret_cast<UINode*>(node));
@@ -1395,7 +1395,7 @@ void SetMeasureHeight(CJMP_ArkUINodeHandle node, CJMP_ArkUI_Int32 value)
     frameNode->GetGeometryNode()->SetFrameHeight(value);
 }
 
-CJMP_ArkUI_Int32 GetMeasureHeight(CJMP_ArkUINodeHandle node)
+ArkUI_Int32 GetMeasureHeight(ArkUINodeHandle node)
 {
     auto* frameNode = AceType::DynamicCast<FrameNode>(reinterpret_cast<UINode*>(node));
     if (!frameNode) {
@@ -1404,7 +1404,7 @@ CJMP_ArkUI_Int32 GetMeasureHeight(CJMP_ArkUINodeHandle node)
     return frameNode->GetGeometryNode()->GetFrameSize().Height();
 }
 
-void SetX(CJMP_ArkUINodeHandle node, CJMP_ArkUI_Int32 value)
+void SetX(ArkUINodeHandle node, ArkUI_Int32 value)
 {
     // directly set frameNode measure postionX.
     auto* frameNode = AceType::DynamicCast<FrameNode>(reinterpret_cast<UINode*>(node));
@@ -1414,7 +1414,7 @@ void SetX(CJMP_ArkUINodeHandle node, CJMP_ArkUI_Int32 value)
     frameNode->GetGeometryNode()->SetMarginFrameOffsetX(value);
 }
 
-void SetY(CJMP_ArkUINodeHandle node, CJMP_ArkUI_Int32 value)
+void SetY(ArkUINodeHandle node, ArkUI_Int32 value)
 {
     // directly set frameNode measure postionY.
     auto* frameNode = AceType::DynamicCast<FrameNode>(reinterpret_cast<UINode*>(node));
@@ -1424,7 +1424,7 @@ void SetY(CJMP_ArkUINodeHandle node, CJMP_ArkUI_Int32 value)
     frameNode->GetGeometryNode()->SetMarginFrameOffsetY(value);
 }
 
-CJMP_ArkUI_Int32 GetX(CJMP_ArkUINodeHandle node)
+ArkUI_Int32 GetX(ArkUINodeHandle node)
 {
     auto* frameNode = AceType::DynamicCast<FrameNode>(reinterpret_cast<UINode*>(node));
     if (!frameNode) {
@@ -1433,7 +1433,7 @@ CJMP_ArkUI_Int32 GetX(CJMP_ArkUINodeHandle node)
     return frameNode->GetGeometryNode()->GetMarginFrameOffset().GetX();
 }
 
-CJMP_ArkUI_Int32 GetY(CJMP_ArkUINodeHandle node)
+ArkUI_Int32 GetY(ArkUINodeHandle node)
 {
     auto* frameNode = AceType::DynamicCast<FrameNode>(reinterpret_cast<UINode*>(node));
     if (!frameNode) {
@@ -1442,56 +1442,56 @@ CJMP_ArkUI_Int32 GetY(CJMP_ArkUINodeHandle node)
     return frameNode->GetGeometryNode()->GetMarginFrameOffset().GetY();
 }
 
-void SetCustomMethodFlag(CJMP_ArkUINodeHandle node, CJMP_ArkUI_Int32 flag)
+void SetCustomMethodFlag(ArkUINodeHandle node, ArkUI_Int32 flag)
 {
     auto* companion = ViewModel::GetCompanion(node);
     CHECK_NULL_VOID(companion);
     companion->SetFlags(flag);
 }
 
-CJMP_ArkUI_Int32 GetCustomMethodFlag(CJMP_ArkUINodeHandle node)
+ArkUI_Int32 GetCustomMethodFlag(ArkUINodeHandle node)
 {
     auto* companion = ViewModel::GetCompanion(node);
     CHECK_NULL_RETURN(companion, 0);
     return companion->GetFlags();
 }
 
-void SetAlignment(CJMP_ArkUINodeHandle node, CJMP_ArkUI_Int32 value)
+void SetAlignment(ArkUINodeHandle node, ArkUI_Int32 value)
 {
     auto* companion = ViewModel::GetCompanion(node);
     CHECK_NULL_VOID(companion);
     companion->SetAlignmentValue(value);
 }
 
-CJMP_ArkUI_Int32 GetAlignment(CJMP_ArkUINodeHandle node)
+ArkUI_Int32 GetAlignment(ArkUINodeHandle node)
 {
     auto* companion = ViewModel::GetCompanion(node);
     CHECK_NULL_RETURN(companion, 0);
     return companion->GetAlignmentValue();
 }
 
-void GetLayoutConstraint(CJMP_ArkUINodeHandle node, CJMP_ArkUI_Int32* value)
+void GetLayoutConstraint(ArkUINodeHandle node, ArkUI_Int32* value)
 {
     auto* frameNode = AceType::DynamicCast<FrameNode>(reinterpret_cast<UINode*>(node));
     CHECK_NULL_VOID(frameNode);
     auto layoutConstraint = frameNode->GetLayoutProperty()->GetContentLayoutConstraint();
     if (layoutConstraint.has_value()) {
         // min
-        value[0] = static_cast<CJMP_ArkUI_Int32>(layoutConstraint.value().minSize.Width());
+        value[0] = static_cast<ArkUI_Int32>(layoutConstraint.value().minSize.Width());
         // min
-        value[1] = static_cast<CJMP_ArkUI_Int32>(layoutConstraint.value().minSize.Height());
+        value[1] = static_cast<ArkUI_Int32>(layoutConstraint.value().minSize.Height());
         //.max
-        value[2] = static_cast<CJMP_ArkUI_Int32>(layoutConstraint.value().maxSize.Width());
+        value[2] = static_cast<ArkUI_Int32>(layoutConstraint.value().maxSize.Width());
         //.max
-        value[3] = static_cast<CJMP_ArkUI_Int32>(layoutConstraint.value().maxSize.Height());
+        value[3] = static_cast<ArkUI_Int32>(layoutConstraint.value().maxSize.Height());
         // percentReference
-        value[4] = static_cast<CJMP_ArkUI_Int32>(layoutConstraint.value().percentReference.Width());
+        value[4] = static_cast<ArkUI_Int32>(layoutConstraint.value().percentReference.Width());
         // percentReference
-        value[5] = static_cast<CJMP_ArkUI_Int32>(layoutConstraint.value().percentReference.Height());
+        value[5] = static_cast<ArkUI_Int32>(layoutConstraint.value().percentReference.Height());
     }
 }
 
-CJMP_ArkUI_Int32 GetNavigationId(CJMP_ArkUINodeHandle node, char* buffer, CJMP_ArkUI_Int32 bufferSize, CJMP_ArkUI_Int32* writeLen)
+ArkUI_Int32 GetNavigationId(ArkUINodeHandle node, char* buffer, ArkUI_Int32 bufferSize, ArkUI_Int32* writeLen)
 {
     auto navDesInfo = GetNavDestinationInfoByNode(node);
     CHECK_NULL_RETURN(navDesInfo, ERROR_CODE_NATIVE_IMPL_GET_INFO_FAILED);
@@ -1499,7 +1499,7 @@ CJMP_ArkUI_Int32 GetNavigationId(CJMP_ArkUINodeHandle node, char* buffer, CJMP_A
     return WriteStringToBuffer(navigationId, buffer, bufferSize, writeLen);
 }
 
-CJMP_ArkUI_Int32 GetNavDestinationName(CJMP_ArkUINodeHandle node, char* buffer, CJMP_ArkUI_Int32 bufferSize, CJMP_ArkUI_Int32* writeLen)
+ArkUI_Int32 GetNavDestinationName(ArkUINodeHandle node, char* buffer, ArkUI_Int32 bufferSize, ArkUI_Int32* writeLen)
 {
     auto navDesInfo = GetNavDestinationInfoByNode(node);
     CHECK_NULL_RETURN(navDesInfo, ERROR_CODE_NATIVE_IMPL_GET_INFO_FAILED);
@@ -1507,15 +1507,15 @@ CJMP_ArkUI_Int32 GetNavDestinationName(CJMP_ArkUINodeHandle node, char* buffer, 
     return WriteStringToBuffer(name, buffer, bufferSize, writeLen);
 }
 
-CJMP_ArkUI_Int32 GetStackLength(CJMP_ArkUINodeHandle node)
+ArkUI_Int32 GetStackLength(ArkUINodeHandle node)
 {
     auto navigationStack = GetNavigationStackByNode(node);
     CHECK_NULL_RETURN(navigationStack, INVLID_VALUE);
     return navigationStack->Size();
 }
 
-CJMP_ArkUI_Int32 GetNavDesNameByIndex(
-    CJMP_ArkUINodeHandle node, CJMP_ArkUI_Int32 index, char* buffer, CJMP_ArkUI_Int32 bufferSize, CJMP_ArkUI_Int32* writeLen)
+ArkUI_Int32 GetNavDesNameByIndex(
+    ArkUINodeHandle node, ArkUI_Int32 index, char* buffer, ArkUI_Int32 bufferSize, ArkUI_Int32* writeLen)
 {
     auto navigationStack = GetNavigationStackByNode(node);
     CHECK_NULL_RETURN(navigationStack, ERROR_CODE_NATIVE_IMPL_GET_INFO_FAILED);
@@ -1527,7 +1527,7 @@ CJMP_ArkUI_Int32 GetNavDesNameByIndex(
     return WriteStringToBuffer(name, buffer, bufferSize, writeLen);
 }
 
-CJMP_ArkUI_Int32 GetNavDestinationId(CJMP_ArkUINodeHandle node, char* buffer, CJMP_ArkUI_Int32 bufferSize, CJMP_ArkUI_Int32* writeLen)
+ArkUI_Int32 GetNavDestinationId(ArkUINodeHandle node, char* buffer, ArkUI_Int32 bufferSize, ArkUI_Int32* writeLen)
 {
     auto navDesInfo = GetNavDestinationInfoByNode(node);
     CHECK_NULL_RETURN(navDesInfo, ERROR_CODE_NATIVE_IMPL_GET_INFO_FAILED);
@@ -1535,35 +1535,35 @@ CJMP_ArkUI_Int32 GetNavDestinationId(CJMP_ArkUINodeHandle node, char* buffer, CJ
     return WriteStringToBuffer(navDestinationId, buffer, bufferSize, writeLen);
 }
 
-CJMP_ArkUI_Int32 GetNavDestinationState(CJMP_ArkUINodeHandle node)
+ArkUI_Int32 GetNavDestinationState(ArkUINodeHandle node)
 {
     auto navDesInfo = GetNavDestinationInfoByNode(node);
     CHECK_NULL_RETURN(navDesInfo, INVLID_VALUE);
     return static_cast<int32_t>(navDesInfo->state);
 }
 
-CJMP_ArkUI_Int32 GetNavDestinationIndex(CJMP_ArkUINodeHandle node)
+ArkUI_Int32 GetNavDestinationIndex(ArkUINodeHandle node)
 {
     auto navDesInfo = GetNavDestinationInfoByNode(node);
     CHECK_NULL_RETURN(navDesInfo, INVLID_VALUE);
     return navDesInfo->index;
 }
 
-void* GetNavDestinationParam(CJMP_ArkUINodeHandle node)
+void* GetNavDestinationParam(ArkUINodeHandle node)
 {
     auto navDesInfo = GetNavDestinationInfoByNode(node);
     CHECK_NULL_RETURN(navDesInfo, nullptr);
     return reinterpret_cast<void*>(navDesInfo->param);
 }
 
-CJMP_ArkUI_Int32 GetRouterPageIndex(CJMP_ArkUINodeHandle node)
+ArkUI_Int32 GetRouterPageIndex(ArkUINodeHandle node)
 {
     auto routerInfo = GetRouterPageInfoByNode(node);
     CHECK_NULL_RETURN(routerInfo, INVLID_VALUE);
     return routerInfo->index;
 }
 
-CJMP_ArkUI_Int32 GetRouterPageName(CJMP_ArkUINodeHandle node, char* buffer, CJMP_ArkUI_Int32 bufferSize, CJMP_ArkUI_Int32* writeLen)
+ArkUI_Int32 GetRouterPageName(ArkUINodeHandle node, char* buffer, ArkUI_Int32 bufferSize, ArkUI_Int32* writeLen)
 {
     auto routerInfo = GetRouterPageInfoByNode(node);
     CHECK_NULL_RETURN(routerInfo, ERROR_CODE_NATIVE_IMPL_GET_INFO_FAILED);
@@ -1571,7 +1571,7 @@ CJMP_ArkUI_Int32 GetRouterPageName(CJMP_ArkUINodeHandle node, char* buffer, CJMP
     return WriteStringToBuffer(name, buffer, bufferSize, writeLen);
 }
 
-CJMP_ArkUI_Int32 GetRouterPagePath(CJMP_ArkUINodeHandle node, char* buffer, CJMP_ArkUI_Int32 bufferSize, CJMP_ArkUI_Int32* writeLen)
+ArkUI_Int32 GetRouterPagePath(ArkUINodeHandle node, char* buffer, ArkUI_Int32 bufferSize, ArkUI_Int32* writeLen)
 {
     auto routerInfo = GetRouterPageInfoByNode(node);
     CHECK_NULL_RETURN(routerInfo, ERROR_CODE_NATIVE_IMPL_GET_INFO_FAILED);
@@ -1579,14 +1579,14 @@ CJMP_ArkUI_Int32 GetRouterPagePath(CJMP_ArkUINodeHandle node, char* buffer, CJMP
     return WriteStringToBuffer(path, buffer, bufferSize, writeLen);
 }
 
-CJMP_ArkUI_Int32 GetRouterPageState(CJMP_ArkUINodeHandle node)
+ArkUI_Int32 GetRouterPageState(ArkUINodeHandle node)
 {
     auto routerInfo = GetRouterPageInfoByNode(node);
     CHECK_NULL_RETURN(routerInfo, INVLID_VALUE);
     return static_cast<int32_t>(routerInfo->state);
 }
 
-CJMP_ArkUI_Int32 GetRouterPageId(CJMP_ArkUINodeHandle node, char* buffer, CJMP_ArkUI_Int32 bufferSize, CJMP_ArkUI_Int32* writeLen)
+ArkUI_Int32 GetRouterPageId(ArkUINodeHandle node, char* buffer, ArkUI_Int32 bufferSize, ArkUI_Int32* writeLen)
 {
     auto routerInfo = GetRouterPageInfoByNode(node);
     CHECK_NULL_RETURN(routerInfo, ERROR_CODE_NATIVE_IMPL_GET_INFO_FAILED);
@@ -1594,7 +1594,7 @@ CJMP_ArkUI_Int32 GetRouterPageId(CJMP_ArkUINodeHandle node, char* buffer, CJMP_A
     return WriteStringToBuffer(pageId, buffer, bufferSize, writeLen);
 }
 
-int32_t GetContextByNode(CJMP_ArkUINodeHandle node)
+int32_t GetContextByNode(ArkUINodeHandle node)
 {
     int32_t instanceId = -1;
     FrameNode* currentNode = reinterpret_cast<FrameNode*>(node);
@@ -1680,97 +1680,97 @@ const CJUIBasicAPI* GetCJUIBasicAPI()
     return &basicImpl;
 }
 
-CJMP_ArkUIDialogHandle CreateDialog()
+ArkUIDialogHandle CreateDialog()
 {
     return CustomDialog::CreateDialog();
 }
 
-void DisposeDialog(CJMP_ArkUIDialogHandle handle)
+void DisposeDialog(ArkUIDialogHandle handle)
 {
     CustomDialog::DisposeDialog(handle);
 }
 
-CJMP_ArkUI_Int32 SetDialogContent(CJMP_ArkUIDialogHandle handle, CJMP_ArkUINodeHandle contentNode)
+ArkUI_Int32 SetDialogContent(ArkUIDialogHandle handle, ArkUINodeHandle contentNode)
 {
     return CustomDialog::SetDialogContent(handle, contentNode);
 }
 
-CJMP_ArkUI_Int32 RemoveDialogContent(CJMP_ArkUIDialogHandle handle)
+ArkUI_Int32 RemoveDialogContent(ArkUIDialogHandle handle)
 {
     return CustomDialog::RemoveDialogContent(handle);
 }
 
-CJMP_ArkUI_Int32 SetDialogContentAlignment(
-    CJMP_ArkUIDialogHandle handle, CJMP_ArkUI_Int32 alignment, ArkUI_Float32 offsetX, ArkUI_Float32 offsetY)
+ArkUI_Int32 SetDialogContentAlignment(
+    ArkUIDialogHandle handle, ArkUI_Int32 alignment, ArkUI_Float32 offsetX, ArkUI_Float32 offsetY)
 {
     return CustomDialog::SetDialogContentAlignment(handle, alignment, offsetX, offsetY);
 }
 
-CJMP_ArkUI_Int32 ResetDialogContentAlignment(CJMP_ArkUIDialogHandle handle)
+ArkUI_Int32 ResetDialogContentAlignment(ArkUIDialogHandle handle)
 {
     return CustomDialog::ResetDialogContentAlignment(handle);
 }
 
-CJMP_ArkUI_Int32 SetDialogModalMode(CJMP_ArkUIDialogHandle handle, ArkUI_Bool isModal)
+ArkUI_Int32 SetDialogModalMode(ArkUIDialogHandle handle, ArkUI_Bool isModal)
 {
     return CustomDialog::SetDialogModalMode(handle, isModal);
 }
 
-CJMP_ArkUI_Int32 SetDialogAutoCancel(CJMP_ArkUIDialogHandle handle, ArkUI_Bool autoCancel)
+ArkUI_Int32 SetDialogAutoCancel(ArkUIDialogHandle handle, ArkUI_Bool autoCancel)
 {
     return CustomDialog::SetDialogAutoCancel(handle, autoCancel);
 }
 
-CJMP_ArkUI_Int32 SetDialogMask(CJMP_ArkUIDialogHandle handle, ArkUI_Uint32 maskColor, ArkUIRect* rect)
+ArkUI_Int32 SetDialogMask(ArkUIDialogHandle handle, ArkUI_Uint32 maskColor, ArkUIRect* rect)
 {
     return CustomDialog::SetDialogMask(handle, maskColor, rect);
 }
 
-CJMP_ArkUI_Int32 SetDialogBackgroundColor(CJMP_ArkUIDialogHandle handle, uint32_t backgroundColor)
+ArkUI_Int32 SetDialogBackgroundColor(ArkUIDialogHandle handle, uint32_t backgroundColor)
 {
     return CustomDialog::SetDialogBackgroundColor(handle, backgroundColor);
 }
 
-CJMP_ArkUI_Int32 SetDialogCornerRadius(
-    CJMP_ArkUIDialogHandle handle, float topLeft, float topRight, float bottomLeft, float bottomRight)
+ArkUI_Int32 SetDialogCornerRadius(
+    ArkUIDialogHandle handle, float topLeft, float topRight, float bottomLeft, float bottomRight)
 {
     return CustomDialog::SetDialogCornerRadius(handle, topLeft, topRight, bottomLeft, bottomRight);
 }
 
-CJMP_ArkUI_Int32 SetDialogGridColumnCount(CJMP_ArkUIDialogHandle handle, int32_t gridCount)
+ArkUI_Int32 SetDialogGridColumnCount(ArkUIDialogHandle handle, int32_t gridCount)
 {
     return CustomDialog::SetDialogGridColumnCount(handle, gridCount);
 }
 
-CJMP_ArkUI_Int32 EnableDialogCustomStyle(CJMP_ArkUIDialogHandle handle, ArkUI_Bool enableCustomStyle)
+ArkUI_Int32 EnableDialogCustomStyle(ArkUIDialogHandle handle, ArkUI_Bool enableCustomStyle)
 {
     return CustomDialog::EnableDialogCustomStyle(handle, enableCustomStyle);
 }
 
-CJMP_ArkUI_Int32 EnableDialogCustomAnimation(CJMP_ArkUIDialogHandle handle, ArkUI_Bool enableCustomAnimation)
+ArkUI_Int32 EnableDialogCustomAnimation(ArkUIDialogHandle handle, ArkUI_Bool enableCustomAnimation)
 {
     return CustomDialog::EnableDialogCustomAnimation(handle, enableCustomAnimation);
 }
 
-CJMP_ArkUI_Int32 ShowDialog(CJMP_ArkUIDialogHandle handle, ArkUI_Bool showInSubWindow)
+ArkUI_Int32 ShowDialog(ArkUIDialogHandle handle, ArkUI_Bool showInSubWindow)
 {
     return CustomDialog::ShowDialog(handle, showInSubWindow);
 }
 
-CJMP_ArkUI_Int32 CloseDialog(CJMP_ArkUIDialogHandle handle)
+ArkUI_Int32 CloseDialog(ArkUIDialogHandle handle)
 {
     return CustomDialog::CloseDialog(handle);
 }
 
 // Register closing event
-CJMP_ArkUI_Int32 RegisterOnWillDialogDismiss(CJMP_ArkUIDialogHandle handle, bool (*eventHandler)(CJMP_ArkUI_Int32))
+ArkUI_Int32 RegisterOnWillDialogDismiss(ArkUIDialogHandle handle, bool (*eventHandler)(ArkUI_Int32))
 {
     return CustomDialog::RegisterOnWillDialogDismiss(handle, eventHandler);
 }
 
 // Register closing event
-CJMP_ArkUI_Int32 RegisterOnWillDismissWithUserData(
-    CJMP_ArkUIDialogHandle handler, void* userData, void (*callback)(CJMP_ArkUI_DialogDismissEvent* event))
+ArkUI_Int32 RegisterOnWillDismissWithUserData(
+    ArkUIDialogHandle handler, void* userData, void (*callback)(ArkUI_DialogDismissEvent* event))
 {
     return CustomDialog::RegisterOnWillDialogDismissWithUserData(handler, userData, callback);
 }
@@ -1867,7 +1867,7 @@ const ArkUIGraphicsCanvas* GetCanvasAPI()
 }
 
 struct DummyPaint {
-    CJMP_ArkUI_Int32 color;
+    ArkUI_Int32 color;
 };
 
 ArkUIPaintHandle PaintMake()
@@ -1912,91 +1912,91 @@ void KeyframeAnimateTo(ArkUIContext* context, ArkUIKeyframeAnimateOption* animat
     ViewAnimate::KeyframeAnimateTo(context, animateOption);
 }
 
-CJMP_ArkUIAnimatorHandle CreateAnimator(ArkUIContext* context, CJMP_ArkUIAnimatorOption* animateOption)
+ArkUIAnimatorHandle CreateAnimator(ArkUIContext* context, ArkUIAnimatorOption* animateOption)
 {
     return ViewAnimate::CreateAnimator(context, animateOption);
 }
 
-void DisposeAnimator(CJMP_ArkUIAnimatorHandle animator)
+void DisposeAnimator(ArkUIAnimatorHandle animator)
 {
     ViewAnimate::DisposeAnimator(animator);
 }
 
-CJMP_ArkUI_Int32 AnimatorReset(CJMP_ArkUIAnimatorHandle animator, CJMP_ArkUIAnimatorOption* option)
+ArkUI_Int32 AnimatorReset(ArkUIAnimatorHandle animator, ArkUIAnimatorOption* option)
 {
     return ViewAnimate::AnimatorReset(animator, option);
 }
 
-CJMP_ArkUI_Int32 AnimatorPlay(CJMP_ArkUIAnimatorHandle animator)
+ArkUI_Int32 AnimatorPlay(ArkUIAnimatorHandle animator)
 {
     return ViewAnimate::AnimatorPlay(animator);
 }
 
-CJMP_ArkUI_Int32 AnimatorFinish(CJMP_ArkUIAnimatorHandle animator)
+ArkUI_Int32 AnimatorFinish(ArkUIAnimatorHandle animator)
 {
     return ViewAnimate::AnimatorFinish(animator);
 }
 
-CJMP_ArkUI_Int32 AnimatorPause(CJMP_ArkUIAnimatorHandle animator)
+ArkUI_Int32 AnimatorPause(ArkUIAnimatorHandle animator)
 {
     return ViewAnimate::AnimatorPause(animator);
 }
 
-CJMP_ArkUI_Int32 AnimatorCancel(CJMP_ArkUIAnimatorHandle animator)
+ArkUI_Int32 AnimatorCancel(ArkUIAnimatorHandle animator)
 {
     return ViewAnimate::AnimatorCancel(animator);
 }
 
-CJMP_ArkUI_Int32 AnimatorReverse(CJMP_ArkUIAnimatorHandle animator)
+ArkUI_Int32 AnimatorReverse(ArkUIAnimatorHandle animator)
 {
     return ViewAnimate::AnimatorReverse(animator);
 }
 
-CJMP_ArkUICurveHandle CreateCurve(CJMP_ArkUI_Int32 curve)
+ArkUICurveHandle CreateCurve(ArkUI_Int32 curve)
 {
     return ViewAnimate::CreateCurve(curve);
 }
 
-CJMP_ArkUICurveHandle CreateStepsCurve(CJMP_ArkUI_Int32 count, ArkUI_Bool end)
+ArkUICurveHandle CreateStepsCurve(ArkUI_Int32 count, ArkUI_Bool end)
 {
     return ViewAnimate::CreateStepsCurve(count, end);
 }
 
-CJMP_ArkUICurveHandle CreateCubicBezierCurve(ArkUI_Float32 x1, ArkUI_Float32 y1, ArkUI_Float32 x2, ArkUI_Float32 y2)
+ArkUICurveHandle CreateCubicBezierCurve(ArkUI_Float32 x1, ArkUI_Float32 y1, ArkUI_Float32 x2, ArkUI_Float32 y2)
 {
     return ViewAnimate::CreateCubicBezierCurve(x1, y1, x2, y2);
 }
 
-CJMP_ArkUICurveHandle CreateSpringCurve(
+ArkUICurveHandle CreateSpringCurve(
     ArkUI_Float32 velocity, ArkUI_Float32 mass, ArkUI_Float32 stiffness, ArkUI_Float32 damping)
 {
     return ViewAnimate::CreateSpringCurve(velocity, mass, stiffness, damping);
 }
 
-CJMP_ArkUICurveHandle CreateSpringMotion(
+ArkUICurveHandle CreateSpringMotion(
     ArkUI_Float32 response, ArkUI_Float32 dampingFraction, ArkUI_Float32 overlapDuration)
 {
     return ViewAnimate::CreateSpringMotion(response, dampingFraction, overlapDuration);
 }
 
-CJMP_ArkUICurveHandle CreateResponsiveSpringMotion(
+ArkUICurveHandle CreateResponsiveSpringMotion(
     ArkUI_Float32 response, ArkUI_Float32 dampingFraction, ArkUI_Float32 overlapDuration)
 {
     return ViewAnimate::CreateResponsiveSpringMotion(response, dampingFraction, overlapDuration);
 }
 
-CJMP_ArkUICurveHandle CreateInterpolatingSpring(
+ArkUICurveHandle CreateInterpolatingSpring(
     ArkUI_Float32 velocity, ArkUI_Float32 mass, ArkUI_Float32 stiffness, ArkUI_Float32 damping)
 {
     return ViewAnimate::CreateInterpolatingSpring(velocity, mass, stiffness, damping);
 }
 
-CJMP_ArkUICurveHandle CreateCustomCurve(ArkUI_Float32 (*interpolate)(ArkUI_Float32 fraction, void* userData), void* userData)
+ArkUICurveHandle CreateCustomCurve(ArkUI_Float32 (*interpolate)(ArkUI_Float32 fraction, void* userData), void* userData)
 {
     return ViewAnimate::CreateCustomCurve(interpolate, userData);
 }
 
-void DisposeCurve(CJMP_ArkUICurveHandle curve)
+void DisposeCurve(ArkUICurveHandle curve)
 {
     return ViewAnimate::DisposeCurve(curve);
 }
@@ -2058,7 +2058,7 @@ const ArkUIExtendedNodeAPI* GetExtendedAPI()
 }
 
 /* clang-format off */
-CJMP_ArkUIFullNodeAPI impl_full = {
+ArkUIFullNodeAPI impl_full = {
     ARKUI_NODE_API_VERSION,
     SetCallbackMethod,      // CallbackMethod
     GetBasicAPI,            // BasicAPI
@@ -2238,22 +2238,22 @@ ACE_FORCE_EXPORT ArkUIAnyAPI* GetArkUIAnyFullNodeAPI(int version)
     }
 }
 
-const CJMP_ArkUIFullNodeAPI* GetArkUIFullNodeAPI()
+const ArkUIFullNodeAPI* GetArkUIFullNodeAPI()
 {
     return &OHOS::Ace::NG::impl_full;
 }
 
-void SendArkUIAsyncEvent(CJMP_ArkUINodeEvent* event)
+void SendArkUIAsyncEvent(ArkUINodeEvent* event)
 {
     OHOS::Ace::NG::NodeEvent::SendArkUIAsyncEvent(event);
 }
 
-void SendArkUIAsyncCustomEvent(CJMP_ArkUICustomNodeEvent* event)
+void SendArkUIAsyncCustomEvent(ArkUICustomNodeEvent* event)
 {
     OHOS::Ace::NG::CustomNodeEvent::SendArkUIAsyncEvent(event);
 }
 
-ACE_FORCE_EXPORT const ArkUIAnyAPI* GetArkUIAPI(ArkUIAPIVariantKind kind, CJMP_ArkUI_Int32 version)
+ACE_FORCE_EXPORT const ArkUIAnyAPI* GetArkUIAPI(ArkUIAPIVariantKind kind, ArkUI_Int32 version)
 {
     switch (kind) {
         case ArkUIAPIVariantKind::BASIC: {

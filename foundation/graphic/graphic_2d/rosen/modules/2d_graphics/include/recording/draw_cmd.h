@@ -965,7 +965,7 @@ private:
 class ClipIRectOpItem : public DrawOpItem {
 public:
     struct ConstructorHandle : public OpItem {
-        ConstructorHandle(const RectI& rect, ClipOp op = ClipOp::CJMP_INTERSECT)
+        ConstructorHandle(const RectI& rect, ClipOp op = ClipOp::INTERSECT)
             : OpItem(DrawOpItem::CLIP_IRECT_OPITEM), rect(rect), clipOp(op)
         {}
         ~ConstructorHandle() override = default;
@@ -1044,7 +1044,7 @@ private:
 class ClipRegionOpItem : public DrawOpItem {
 public:
     struct ConstructorHandle : public OpItem {
-        ConstructorHandle(const OpDataHandle& region, ClipOp clipOp = ClipOp::CJMP_INTERSECT)
+        ConstructorHandle(const OpDataHandle& region, ClipOp clipOp = ClipOp::INTERSECT)
             : OpItem(DrawOpItem::CLIP_REGION_OPITEM), region(region), clipOp(clipOp)
         {}
         ~ConstructorHandle() override = default;

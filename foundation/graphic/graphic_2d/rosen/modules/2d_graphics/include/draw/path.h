@@ -27,8 +27,8 @@
 #include "utils/rect.h"
 
 #ifdef WINDOWS_PLATFORM
-#ifdef CJMP_DIFFERENCE
-#undef CJMP_DIFFERENCE
+#ifdef DIFFERENCE
+#undef DIFFERENCE
 #endif
 #ifdef WINDING
 #undef WINDING
@@ -51,8 +51,8 @@ enum class PathFillType {
 };
 
 enum class PathOp {
-    CJMP_DIFFERENCE,
-    CJMP_INTERSECT,
+    DIFFERENCE,
+    INTERSECT,
     UNION,
     XOR,
     REVERSE_DIFFERENCE,

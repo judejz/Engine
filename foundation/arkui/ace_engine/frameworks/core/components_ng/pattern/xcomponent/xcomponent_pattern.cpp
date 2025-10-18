@@ -95,15 +95,15 @@ OH_NativeXComponent_TouchEventType ConvertNativeXComponentTouchEvent(const Touch
 {
     switch (touchType) {
         case TouchType::DOWN:
-            return OH_NativeXComponent_TouchEventType::CJMP_NATIVEXCOMPONENT_DOWN;
+            return OH_NativeXComponent_TouchEventType::OH_NATIVEXCOMPONENT_DOWN;
         case TouchType::UP:
-            return OH_NativeXComponent_TouchEventType::CJMP_NATIVEXCOMPONENT_UP;
+            return OH_NativeXComponent_TouchEventType::OH_NATIVEXCOMPONENT_UP;
         case TouchType::MOVE:
-            return OH_NativeXComponent_TouchEventType::CJMP_NATIVEXCOMPONENT_MOVE;
+            return OH_NativeXComponent_TouchEventType::OH_NATIVEXCOMPONENT_MOVE;
         case TouchType::CANCEL:
-            return OH_NativeXComponent_TouchEventType::CJMP_NATIVEXCOMPONENT_CANCEL;
+            return OH_NativeXComponent_TouchEventType::OH_NATIVEXCOMPONENT_CANCEL;
         default:
-            return OH_NativeXComponent_TouchEventType::CJMP_NATIVEXCOMPONENT_UNKNOWN;
+            return OH_NativeXComponent_TouchEventType::OH_NATIVEXCOMPONENT_UNKNOWN;
     }
 }
 
@@ -111,35 +111,35 @@ OH_NativeXComponent_TouchPointToolType ConvertNativeXComponentTouchToolType(cons
 {
     switch (toolType) {
         case SourceTool::FINGER:
-            return OH_NativeXComponent_TouchPointToolType::CJMP_NATIVEXCOMPONENT_TOOL_TYPE_FINGER;
+            return OH_NativeXComponent_TouchPointToolType::OH_NATIVEXCOMPONENT_TOOL_TYPE_FINGER;
         case SourceTool::PEN:
-            return OH_NativeXComponent_TouchPointToolType::CJMP_NATIVEXCOMPONENT_TOOL_TYPE_PEN;
+            return OH_NativeXComponent_TouchPointToolType::OH_NATIVEXCOMPONENT_TOOL_TYPE_PEN;
         case SourceTool::RUBBER:
-            return OH_NativeXComponent_TouchPointToolType::CJMP_NATIVEXCOMPONENT_TOOL_TYPE_RUBBER;
+            return OH_NativeXComponent_TouchPointToolType::OH_NATIVEXCOMPONENT_TOOL_TYPE_RUBBER;
         case SourceTool::BRUSH:
-            return OH_NativeXComponent_TouchPointToolType::CJMP_NATIVEXCOMPONENT_TOOL_TYPE_BRUSH;
+            return OH_NativeXComponent_TouchPointToolType::OH_NATIVEXCOMPONENT_TOOL_TYPE_BRUSH;
         case SourceTool::PENCIL:
-            return OH_NativeXComponent_TouchPointToolType::CJMP_NATIVEXCOMPONENT_TOOL_TYPE_PENCIL;
+            return OH_NativeXComponent_TouchPointToolType::OH_NATIVEXCOMPONENT_TOOL_TYPE_PENCIL;
         case SourceTool::AIRBRUSH:
-            return OH_NativeXComponent_TouchPointToolType::CJMP_NATIVEXCOMPONENT_TOOL_TYPE_AIRBRUSH;
+            return OH_NativeXComponent_TouchPointToolType::OH_NATIVEXCOMPONENT_TOOL_TYPE_AIRBRUSH;
         case SourceTool::MOUSE:
-            return OH_NativeXComponent_TouchPointToolType::CJMP_NATIVEXCOMPONENT_TOOL_TYPE_MOUSE;
+            return OH_NativeXComponent_TouchPointToolType::OH_NATIVEXCOMPONENT_TOOL_TYPE_MOUSE;
         case SourceTool::LENS:
-            return OH_NativeXComponent_TouchPointToolType::CJMP_NATIVEXCOMPONENT_TOOL_TYPE_LENS;
+            return OH_NativeXComponent_TouchPointToolType::OH_NATIVEXCOMPONENT_TOOL_TYPE_LENS;
         default:
-            return OH_NativeXComponent_TouchPointToolType::CJMP_NATIVEXCOMPONENT_TOOL_TYPE_UNKNOWN;
+            return OH_NativeXComponent_TouchPointToolType::OH_NATIVEXCOMPONENT_TOOL_TYPE_UNKNOWN;
     }
 }
 
-CJMP_NativeXComponent_KeyAction ConvertNativeXComponentKeyAction(const KeyAction& keyAction)
+OH_NativeXComponent_KeyAction ConvertNativeXComponentKeyAction(const KeyAction& keyAction)
 {
     switch (keyAction) {
         case KeyAction::DOWN:
-            return CJMP_NativeXComponent_KeyAction::CJMP_NATIVEXCOMPONENT_KEY_ACTION_DOWN;
+            return OH_NativeXComponent_KeyAction::OH_NATIVEXCOMPONENT_KEY_ACTION_DOWN;
         case KeyAction::UP:
-            return CJMP_NativeXComponent_KeyAction::CJMP_NATIVEXCOMPONENT_KEY_ACTION_UP;
+            return OH_NativeXComponent_KeyAction::OH_NATIVEXCOMPONENT_KEY_ACTION_UP;
         default:
-            return CJMP_NativeXComponent_KeyAction::CJMP_NATIVEXCOMPONENT_KEY_ACTION_UNKNOWN;
+            return OH_NativeXComponent_KeyAction::OH_NATIVEXCOMPONENT_KEY_ACTION_UNKNOWN;
     }
 }
 
@@ -147,15 +147,15 @@ OH_NativeXComponent_EventSourceType ConvertNativeXComponentEventSourceType(const
 {
     switch (sourceType) {
         case SourceType::MOUSE:
-            return OH_NativeXComponent_EventSourceType::CJMP_NATIVEXCOMPONENT_SOURCE_TYPE_MOUSE;
+            return OH_NativeXComponent_EventSourceType::OH_NATIVEXCOMPONENT_SOURCE_TYPE_MOUSE;
         case SourceType::TOUCH:
-            return OH_NativeXComponent_EventSourceType::CJMP_NATIVEXCOMPONENT_SOURCE_TYPE_TOUCHSCREEN;
+            return OH_NativeXComponent_EventSourceType::OH_NATIVEXCOMPONENT_SOURCE_TYPE_TOUCHSCREEN;
         case SourceType::TOUCH_PAD:
-            return OH_NativeXComponent_EventSourceType::CJMP_NATIVEXCOMPONENT_SOURCE_TYPE_TOUCHPAD;
+            return OH_NativeXComponent_EventSourceType::OH_NATIVEXCOMPONENT_SOURCE_TYPE_TOUCHPAD;
         case SourceType::KEYBOARD:
-            return OH_NativeXComponent_EventSourceType::CJMP_NATIVEXCOMPONENT_SOURCE_TYPE_KEYBOARD;
+            return OH_NativeXComponent_EventSourceType::OH_NATIVEXCOMPONENT_SOURCE_TYPE_KEYBOARD;
         default:
-            return OH_NativeXComponent_EventSourceType::CJMP_NATIVEXCOMPONENT_SOURCE_TYPE_UNKNOWN;
+            return OH_NativeXComponent_EventSourceType::OH_NATIVEXCOMPONENT_SOURCE_TYPE_UNKNOWN;
     }
 }
 
@@ -163,7 +163,7 @@ OH_NativeXComponent_KeyEvent ConvertNativeXComponentKeyEvent(const KeyEvent& eve
 {
     OH_NativeXComponent_KeyEvent nativeKeyEvent;
     nativeKeyEvent.action = ConvertNativeXComponentKeyAction(event.action);
-    nativeKeyEvent.code = static_cast<CJMP_NativeXComponent_KeyCode>(event.code);
+    nativeKeyEvent.code = static_cast<OH_NativeXComponent_KeyCode>(event.code);
     nativeKeyEvent.sourceType = ConvertNativeXComponentEventSourceType(event.sourceType);
     nativeKeyEvent.deviceId = event.deviceId;
     nativeKeyEvent.timestamp = event.timeStamp.time_since_epoch().count();
@@ -867,17 +867,17 @@ void XComponentPattern::InitAxisEvent(const RefPtr<InputEventHub>& inputHub)
 
 void XComponentPattern::InitOnTouchIntercept(const RefPtr<GestureEventHub>& gestureHub)
 {
-    gestureHub->SetOnTouchIntercept([weak = WeakClaim(this)](const TouchEventInfo& touchEvent) -> CJMP_HitTestMode {
+    gestureHub->SetOnTouchIntercept([weak = WeakClaim(this)](const TouchEventInfo& touchEvent) -> HitTestMode {
         auto pattern = weak.Upgrade();
-        CHECK_NULL_RETURN(pattern, NG::CJMP_HitTestMode::HTMDEFAULT);
+        CHECK_NULL_RETURN(pattern, NG::HitTestMode::HTMDEFAULT);
         auto hostNode = pattern->GetHost();
-        CHECK_NULL_RETURN(hostNode, NG::CJMP_HitTestMode::HTMDEFAULT);
+        CHECK_NULL_RETURN(hostNode, NG::HitTestMode::HTMDEFAULT);
         CHECK_NULL_RETURN(pattern->nativeXComponentImpl_, hostNode->GetHitTestMode());
         const auto onTouchInterceptCallback = pattern->nativeXComponentImpl_->GetOnTouchInterceptCallback();
         CHECK_NULL_RETURN(onTouchInterceptCallback, hostNode->GetHitTestMode());
         auto event = touchEvent.ConvertToTouchEvent();
-        CJMP_ArkUI_UIInputEvent uiEvent { CJMP_ARKUI_UIINPUTEVENT_TYPE_TOUCH, TOUCH_EVENT_ID, &event };
-        return static_cast<NG::CJMP_HitTestMode>(onTouchInterceptCallback(pattern->nativeXComponent_.get(), &uiEvent));
+        ArkUI_UIInputEvent uiEvent { ARKUI_UIINPUTEVENT_TYPE_TOUCH, TOUCH_EVENT_ID, &event };
+        return static_cast<NG::HitTestMode>(onTouchInterceptCallback(pattern->nativeXComponent_.get(), &uiEvent));
     });
 }
 
@@ -1021,36 +1021,36 @@ void XComponentPattern::HandleMouseEvent(const MouseInfo& info)
     mouseEventPoint.screenY = static_cast<float>(info.GetScreenLocation().GetY());
     switch (info.GetAction()) {
         case MouseAction::PRESS:
-            mouseEventPoint.action = OH_NativeXComponent_MouseEventAction::CJMP_NATIVEXCOMPONENT_MOUSE_PRESS;
+            mouseEventPoint.action = OH_NativeXComponent_MouseEventAction::OH_NATIVEXCOMPONENT_MOUSE_PRESS;
             break;
         case MouseAction::RELEASE:
-            mouseEventPoint.action = OH_NativeXComponent_MouseEventAction::CJMP_NATIVEXCOMPONENT_MOUSE_RELEASE;
+            mouseEventPoint.action = OH_NativeXComponent_MouseEventAction::OH_NATIVEXCOMPONENT_MOUSE_RELEASE;
             break;
         case MouseAction::MOVE:
-            mouseEventPoint.action = OH_NativeXComponent_MouseEventAction::CJMP_NATIVEXCOMPONENT_MOUSE_MOVE;
+            mouseEventPoint.action = OH_NativeXComponent_MouseEventAction::OH_NATIVEXCOMPONENT_MOUSE_MOVE;
             break;
         default:
-            mouseEventPoint.action = OH_NativeXComponent_MouseEventAction::CJMP_NATIVEXCOMPONENT_MOUSE_NONE;
+            mouseEventPoint.action = OH_NativeXComponent_MouseEventAction::OH_NATIVEXCOMPONENT_MOUSE_NONE;
             break;
     }
     switch (info.GetButton()) {
         case MouseButton::LEFT_BUTTON:
-            mouseEventPoint.button = OH_NativeXComponent_MouseEventButton::CJMP_NATIVEXCOMPONENT_LEFT_BUTTON;
+            mouseEventPoint.button = OH_NativeXComponent_MouseEventButton::OH_NATIVEXCOMPONENT_LEFT_BUTTON;
             break;
         case MouseButton::RIGHT_BUTTON:
-            mouseEventPoint.button = OH_NativeXComponent_MouseEventButton::CJMP_NATIVEXCOMPONENT_RIGHT_BUTTON;
+            mouseEventPoint.button = OH_NativeXComponent_MouseEventButton::OH_NATIVEXCOMPONENT_RIGHT_BUTTON;
             break;
         case MouseButton::MIDDLE_BUTTON:
-            mouseEventPoint.button = OH_NativeXComponent_MouseEventButton::CJMP_NATIVEXCOMPONENT_MIDDLE_BUTTON;
+            mouseEventPoint.button = OH_NativeXComponent_MouseEventButton::OH_NATIVEXCOMPONENT_MIDDLE_BUTTON;
             break;
         case MouseButton::BACK_BUTTON:
-            mouseEventPoint.button = OH_NativeXComponent_MouseEventButton::CJMP_NATIVEXCOMPONENT_BACK_BUTTON;
+            mouseEventPoint.button = OH_NativeXComponent_MouseEventButton::OH_NATIVEXCOMPONENT_BACK_BUTTON;
             break;
         case MouseButton::FORWARD_BUTTON:
-            mouseEventPoint.button = OH_NativeXComponent_MouseEventButton::CJMP_NATIVEXCOMPONENT_FORWARD_BUTTON;
+            mouseEventPoint.button = OH_NativeXComponent_MouseEventButton::OH_NATIVEXCOMPONENT_FORWARD_BUTTON;
             break;
         default:
-            mouseEventPoint.button = OH_NativeXComponent_MouseEventButton::CJMP_NATIVEXCOMPONENT_NONE_BUTTON;
+            mouseEventPoint.button = OH_NativeXComponent_MouseEventButton::OH_NATIVEXCOMPONENT_NONE_BUTTON;
             break;
     }
     mouseEventPoint.timestamp = info.GetTimeStamp().time_since_epoch().count();
@@ -1094,18 +1094,18 @@ void XComponentPattern::NativeXComponentDispatchAxisEvent(AxisEvent* axisEvent)
     CHECK_NULL_VOID(nativeXComponentImpl_);
     const auto callback = nativeXComponentImpl_->GetUIAxisEventCallback();
     CHECK_NULL_VOID(callback);
-    CJMP_ArkUI_UIInputEvent uiEvent { CJMP_ARKUI_UIINPUTEVENT_TYPE_AXIS, AXIS_EVENT_ID, axisEvent };
-    callback(nativeXComponent_.get(), &uiEvent, CJMP_ArkUI_UIInputEvent_Type::CJMP_ARKUI_UIINPUTEVENT_TYPE_AXIS);
+    ArkUI_UIInputEvent uiEvent { ARKUI_UIINPUTEVENT_TYPE_AXIS, AXIS_EVENT_ID, axisEvent };
+    callback(nativeXComponent_.get(), &uiEvent, ArkUI_UIInputEvent_Type::ARKUI_UIINPUTEVENT_TYPE_AXIS);
 }
 
 void XComponentPattern::SetTouchPoint(
     const std::list<TouchLocationInfo>& touchInfoList, const int64_t timeStamp, const TouchType& touchType)
 {
     touchEventPoint_.numPoints =
-        touchInfoList.size() <= CJMP_MAX_TOUCH_POINTS_NUMBER ? touchInfoList.size() : CJMP_MAX_TOUCH_POINTS_NUMBER;
+        touchInfoList.size() <= OH_MAX_TOUCH_POINTS_NUMBER ? touchInfoList.size() : OH_MAX_TOUCH_POINTS_NUMBER;
     nativeXComponentTouchPoints_.clear();
     uint32_t index = 0;
-    for (auto iterator = touchInfoList.begin(); iterator != touchInfoList.end() && index < CJMP_MAX_TOUCH_POINTS_NUMBER;
+    for (auto iterator = touchInfoList.begin(); iterator != touchInfoList.end() && index < OH_MAX_TOUCH_POINTS_NUMBER;
          iterator++) {
         OH_NativeXComponent_TouchPoint ohTouchPoint;
         const auto& pointTouchInfo = *iterator;
@@ -1135,14 +1135,14 @@ void XComponentPattern::SetTouchPoint(
         xcomponentTouchPoint.sourceToolType = ConvertNativeXComponentTouchToolType(pointTouchInfo.GetSourceTool());
         nativeXComponentTouchPoints_.emplace_back(xcomponentTouchPoint);
     }
-    while (index < CJMP_MAX_TOUCH_POINTS_NUMBER) {
+    while (index < OH_MAX_TOUCH_POINTS_NUMBER) {
         OH_NativeXComponent_TouchPoint ohTouchPoint;
         ohTouchPoint.id = 0;
         ohTouchPoint.screenX = 0;
         ohTouchPoint.screenY = 0;
         ohTouchPoint.x = 0;
         ohTouchPoint.y = 0;
-        ohTouchPoint.type = OH_NativeXComponent_TouchEventType::CJMP_NATIVEXCOMPONENT_UNKNOWN;
+        ohTouchPoint.type = OH_NativeXComponent_TouchEventType::OH_NATIVEXCOMPONENT_UNKNOWN;
         ohTouchPoint.size = 0;
         ohTouchPoint.force = 0;
         ohTouchPoint.timeStamp = 0;

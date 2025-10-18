@@ -22,14 +22,14 @@
 extern "C" {
 #endif
 
-CJMP_ArkUI_GuidelineOption* CJMP_ArkUI_GuidelineOption_Create(int32_t size)
+ArkUI_GuidelineOption* OH_ArkUI_GuidelineOption_Create(int32_t size)
 {
-    CJMP_ArkUI_GuidelineOption* guidelinePtr = new CJMP_ArkUI_GuidelineOption;
+    ArkUI_GuidelineOption* guidelinePtr = new ArkUI_GuidelineOption;
     guidelinePtr->styles.resize(size);
     return guidelinePtr;
 }
 
-void CJMP_ArkUI_GuidelineOption_Dispose(CJMP_ArkUI_GuidelineOption* guideline)
+void OH_ArkUI_GuidelineOption_Dispose(ArkUI_GuidelineOption* guideline)
 {
     if (guideline == nullptr) {
         return;
@@ -37,7 +37,7 @@ void CJMP_ArkUI_GuidelineOption_Dispose(CJMP_ArkUI_GuidelineOption* guideline)
     delete guideline;
 }
 
-void CJMP_ArkUI_GuidelineOption_SetId(CJMP_ArkUI_GuidelineOption* guideline, const char* value, int32_t index)
+void OH_ArkUI_GuidelineOption_SetId(ArkUI_GuidelineOption* guideline, const char* value, int32_t index)
 {
     if (guideline == nullptr || index < 0 || index >= static_cast<int32_t>(guideline->styles.size())) {
         return;
@@ -45,7 +45,7 @@ void CJMP_ArkUI_GuidelineOption_SetId(CJMP_ArkUI_GuidelineOption* guideline, con
     guideline->styles[index].id = value;
 }
 
-void CJMP_ArkUI_GuidelineOption_SetDirection(CJMP_ArkUI_GuidelineOption* guideline, CJMP_ArkUI_Axis value, int32_t index)
+void OH_ArkUI_GuidelineOption_SetDirection(ArkUI_GuidelineOption* guideline, ArkUI_Axis value, int32_t index)
 {
     if (guideline == nullptr || index < 0 || index >= static_cast<int32_t>(guideline->styles.size())) {
         return;
@@ -53,7 +53,7 @@ void CJMP_ArkUI_GuidelineOption_SetDirection(CJMP_ArkUI_GuidelineOption* guideli
     guideline->styles[index].direction = value;
 }
 
-void CJMP_ArkUI_GuidelineOption_SetPositionStart(CJMP_ArkUI_GuidelineOption* guideline, float value, int32_t index)
+void OH_ArkUI_GuidelineOption_SetPositionStart(ArkUI_GuidelineOption* guideline, float value, int32_t index)
 {
     if (guideline == nullptr || index < 0 || index >= static_cast<int32_t>(guideline->styles.size())) {
         return;
@@ -62,7 +62,7 @@ void CJMP_ArkUI_GuidelineOption_SetPositionStart(CJMP_ArkUI_GuidelineOption* gui
     guideline->styles[index].start = value;
 }
 
-void CJMP_ArkUI_GuidelineOption_SetPositionEnd(CJMP_ArkUI_GuidelineOption* guideline, float value, int32_t index)
+void OH_ArkUI_GuidelineOption_SetPositionEnd(ArkUI_GuidelineOption* guideline, float value, int32_t index)
 {
     if (guideline == nullptr || index < 0 || index >= static_cast<int32_t>(guideline->styles.size())) {
         return;
@@ -71,7 +71,7 @@ void CJMP_ArkUI_GuidelineOption_SetPositionEnd(CJMP_ArkUI_GuidelineOption* guide
     guideline->styles[index].end = value;
 }
 
-const char* CJMP_ArkUI_GuidelineOption_GetId(CJMP_ArkUI_GuidelineOption* guideline, int32_t index)
+const char* OH_ArkUI_GuidelineOption_GetId(ArkUI_GuidelineOption* guideline, int32_t index)
 {
     if (guideline == nullptr || index < 0 || index >= static_cast<int32_t>(guideline->styles.size())) {
         return nullptr;
@@ -79,15 +79,15 @@ const char* CJMP_ArkUI_GuidelineOption_GetId(CJMP_ArkUI_GuidelineOption* guideli
     return guideline->styles[index].id.c_str();
 }
 
-CJMP_ArkUI_Axis CJMP_ArkUI_GuidelineOption_GetDirection(CJMP_ArkUI_GuidelineOption* guideline, int32_t index)
+ArkUI_Axis OH_ArkUI_GuidelineOption_GetDirection(ArkUI_GuidelineOption* guideline, int32_t index)
 {
     if (guideline == nullptr || index < 0 || index >= static_cast<int32_t>(guideline->styles.size())) {
-        return static_cast<CJMP_ArkUI_Axis>(-1);
+        return static_cast<ArkUI_Axis>(-1);
     }
     return guideline->styles[index].direction;
 }
 
-float CJMP_ArkUI_GuidelineOption_GetPositionStart(CJMP_ArkUI_GuidelineOption* guideline, int32_t index)
+float OH_ArkUI_GuidelineOption_GetPositionStart(ArkUI_GuidelineOption* guideline, int32_t index)
 {
     if (guideline == nullptr || index < 0 || index >= static_cast<int32_t>(guideline->styles.size())) {
         return 0.0f;
@@ -95,7 +95,7 @@ float CJMP_ArkUI_GuidelineOption_GetPositionStart(CJMP_ArkUI_GuidelineOption* gu
     return guideline->styles[index].start;
 }
 
-float CJMP_ArkUI_GuidelineOption_GetPositionEnd(CJMP_ArkUI_GuidelineOption* guideline, int32_t index)
+float OH_ArkUI_GuidelineOption_GetPositionEnd(ArkUI_GuidelineOption* guideline, int32_t index)
 {
     if (guideline == nullptr || index < 0 || index >= static_cast<int32_t>(guideline->styles.size())) {
         return 0.0f;
@@ -103,9 +103,9 @@ float CJMP_ArkUI_GuidelineOption_GetPositionEnd(CJMP_ArkUI_GuidelineOption* guid
     return guideline->styles[index].end;
 }
 
-CJMP_ArkUI_BarrierOption* CJMP_ArkUI_BarrierOption_Create(int32_t size)
+ArkUI_BarrierOption* OH_ArkUI_BarrierOption_Create(int32_t size)
 {
-    CJMP_ArkUI_BarrierOption* barrierStylePtr = new CJMP_ArkUI_BarrierOption;
+    ArkUI_BarrierOption* barrierStylePtr = new ArkUI_BarrierOption;
     if (size < 0) {
         return barrierStylePtr;
     }
@@ -113,7 +113,7 @@ CJMP_ArkUI_BarrierOption* CJMP_ArkUI_BarrierOption_Create(int32_t size)
     return barrierStylePtr;
 }
 
-void CJMP_ArkUI_BarrierOption_Dispose(CJMP_ArkUI_BarrierOption* barrierStyle)
+void OH_ArkUI_BarrierOption_Dispose(ArkUI_BarrierOption* barrierStyle)
 {
     if (barrierStyle == nullptr) {
         return;
@@ -121,7 +121,7 @@ void CJMP_ArkUI_BarrierOption_Dispose(CJMP_ArkUI_BarrierOption* barrierStyle)
     delete barrierStyle;
 }
 
-void CJMP_ArkUI_BarrierOption_SetId(CJMP_ArkUI_BarrierOption* barrierStyle, const char* value, int32_t index)
+void OH_ArkUI_BarrierOption_SetId(ArkUI_BarrierOption* barrierStyle, const char* value, int32_t index)
 {
     if (barrierStyle == nullptr || index < 0 || index >= static_cast<int32_t>(barrierStyle->styles.size())) {
         return;
@@ -129,7 +129,7 @@ void CJMP_ArkUI_BarrierOption_SetId(CJMP_ArkUI_BarrierOption* barrierStyle, cons
     barrierStyle->styles[index].id = value;
 }
 
-void CJMP_ArkUI_BarrierOption_SetDirection(CJMP_ArkUI_BarrierOption* barrierStyle, CJMP_ArkUI_BarrierDirection value, int32_t index)
+void OH_ArkUI_BarrierOption_SetDirection(ArkUI_BarrierOption* barrierStyle, ArkUI_BarrierDirection value, int32_t index)
 {
     if (barrierStyle == nullptr || index < 0 || index >= static_cast<int32_t>(barrierStyle->styles.size())) {
         return;
@@ -137,7 +137,7 @@ void CJMP_ArkUI_BarrierOption_SetDirection(CJMP_ArkUI_BarrierOption* barrierStyl
     barrierStyle->styles[index].direction = value;
 }
 
-void CJMP_ArkUI_BarrierOption_SetReferencedId(CJMP_ArkUI_BarrierOption* barrierStyle, const char* value, int32_t index)
+void OH_ArkUI_BarrierOption_SetReferencedId(ArkUI_BarrierOption* barrierStyle, const char* value, int32_t index)
 {
     if (barrierStyle == nullptr || index < 0 || index >= static_cast<int32_t>(barrierStyle->styles.size())) {
         return;
@@ -145,7 +145,7 @@ void CJMP_ArkUI_BarrierOption_SetReferencedId(CJMP_ArkUI_BarrierOption* barrierS
     barrierStyle->styles[index].referencedId.push_back(value);
 }
 
-const char* CJMP_ArkUI_BarrierOption_GetId(CJMP_ArkUI_BarrierOption* barrierStyle, int32_t index)
+const char* OH_ArkUI_BarrierOption_GetId(ArkUI_BarrierOption* barrierStyle, int32_t index)
 {
     if (barrierStyle == nullptr || index < 0 || index >= static_cast<int32_t>(barrierStyle->styles.size())) {
         return nullptr;
@@ -153,16 +153,16 @@ const char* CJMP_ArkUI_BarrierOption_GetId(CJMP_ArkUI_BarrierOption* barrierStyl
     return barrierStyle->styles[index].id.c_str();
 }
 
-CJMP_ArkUI_BarrierDirection CJMP_ArkUI_BarrierOption_GetDirection(CJMP_ArkUI_BarrierOption* barrierStyle, int32_t index)
+ArkUI_BarrierDirection OH_ArkUI_BarrierOption_GetDirection(ArkUI_BarrierOption* barrierStyle, int32_t index)
 {
     if (barrierStyle == nullptr || index < 0 || index >= static_cast<int32_t>(barrierStyle->styles.size())) {
-        return CJMP_ARKUI_BARRIER_DIRECTION_TOP; // or any default value
+        return ARKUI_BARRIER_DIRECTION_TOP; // or any default value
     }
     return barrierStyle->styles[index].direction;
 }
 
-const char* CJMP_ArkUI_BarrierOption_GetReferencedId(
-    CJMP_ArkUI_BarrierOption* barrierStyle, int32_t index, int32_t referencedIndex)
+const char* OH_ArkUI_BarrierOption_GetReferencedId(
+    ArkUI_BarrierOption* barrierStyle, int32_t index, int32_t referencedIndex)
 {
     if (barrierStyle == nullptr || index < 0 || index >= static_cast<int32_t>(barrierStyle->styles.size()) ||
         referencedIndex < 0 ||
@@ -172,7 +172,7 @@ const char* CJMP_ArkUI_BarrierOption_GetReferencedId(
     return barrierStyle->styles[index].referencedId[referencedIndex].c_str();
 }
 
-int32_t CJMP_ArkUI_BarrierOption_GetReferencedIdSize(CJMP_ArkUI_BarrierOption* barrierStyle, int32_t index)
+int32_t OH_ArkUI_BarrierOption_GetReferencedIdSize(ArkUI_BarrierOption* barrierStyle, int32_t index)
 {
     if (barrierStyle == nullptr || index < 0 || index >= static_cast<int32_t>(barrierStyle->styles.size())) {
         return 0;
@@ -180,21 +180,21 @@ int32_t CJMP_ArkUI_BarrierOption_GetReferencedIdSize(CJMP_ArkUI_BarrierOption* b
     return static_cast<int32_t>(barrierStyle->styles[index].referencedId.size());
 }
 
-CJMP_ArkUI_AlignmentRuleOption* CJMP_ArkUI_AlignmentRuleOption_Create()
+ArkUI_AlignmentRuleOption* OH_ArkUI_AlignmentRuleOption_Create()
 {
-    CJMP_ArkUI_AlignmentRuleOption* option = new CJMP_ArkUI_AlignmentRuleOption { .biasHorizontal = 0.5, .biasVertical = 0.5 };
+    ArkUI_AlignmentRuleOption* option = new ArkUI_AlignmentRuleOption { .biasHorizontal = 0.5, .biasVertical = 0.5 };
     return option;
 }
 
-void CJMP_ArkUI_AlignmentRuleOption_Dispose(CJMP_ArkUI_AlignmentRuleOption* option)
+void OH_ArkUI_AlignmentRuleOption_Dispose(ArkUI_AlignmentRuleOption* option)
 {
     if (option == nullptr) {
         return;
     }
     delete option;
 }
-void CJMP_ArkUI_AlignmentRuleOption_SetStart(
-    CJMP_ArkUI_AlignmentRuleOption* option, const char* id, CJMP_ArkUI_HorizontalAlignment alignment)
+void OH_ArkUI_AlignmentRuleOption_SetStart(
+    ArkUI_AlignmentRuleOption* option, const char* id, ArkUI_HorizontalAlignment alignment)
 {
     if (option == nullptr) {
         return;
@@ -208,8 +208,8 @@ void CJMP_ArkUI_AlignmentRuleOption_SetStart(
     option->left.align = alignment;
 }
 
-void CJMP_ArkUI_AlignmentRuleOption_SetEnd(
-    CJMP_ArkUI_AlignmentRuleOption* option, const char* id, CJMP_ArkUI_HorizontalAlignment alignment)
+void OH_ArkUI_AlignmentRuleOption_SetEnd(
+    ArkUI_AlignmentRuleOption* option, const char* id, ArkUI_HorizontalAlignment alignment)
 {
     if (option == nullptr) {
         return;
@@ -223,8 +223,8 @@ void CJMP_ArkUI_AlignmentRuleOption_SetEnd(
     option->right.align = alignment;
 }
 
-void CJMP_ArkUI_AlignmentRuleOption_SetCenterHorizontal(
-    CJMP_ArkUI_AlignmentRuleOption* option, const char* id, CJMP_ArkUI_HorizontalAlignment alignment)
+void OH_ArkUI_AlignmentRuleOption_SetCenterHorizontal(
+    ArkUI_AlignmentRuleOption* option, const char* id, ArkUI_HorizontalAlignment alignment)
 {
     if (option == nullptr) {
         return;
@@ -238,8 +238,8 @@ void CJMP_ArkUI_AlignmentRuleOption_SetCenterHorizontal(
     option->middle.align = alignment;
 }
 
-void CJMP_ArkUI_AlignmentRuleOption_SetTop(
-    CJMP_ArkUI_AlignmentRuleOption* option, const char* id, CJMP_ArkUI_VerticalAlignment alignment)
+void OH_ArkUI_AlignmentRuleOption_SetTop(
+    ArkUI_AlignmentRuleOption* option, const char* id, ArkUI_VerticalAlignment alignment)
 {
     if (option == nullptr) {
         return;
@@ -253,8 +253,8 @@ void CJMP_ArkUI_AlignmentRuleOption_SetTop(
     option->top.align = alignment;
 }
 
-void CJMP_ArkUI_AlignmentRuleOption_SetBottom(
-    CJMP_ArkUI_AlignmentRuleOption* option, const char* id, CJMP_ArkUI_VerticalAlignment alignment)
+void OH_ArkUI_AlignmentRuleOption_SetBottom(
+    ArkUI_AlignmentRuleOption* option, const char* id, ArkUI_VerticalAlignment alignment)
 {
     if (option == nullptr) {
         return;
@@ -268,8 +268,8 @@ void CJMP_ArkUI_AlignmentRuleOption_SetBottom(
     option->bottom.align = alignment;
 }
 
-void CJMP_ArkUI_AlignmentRuleOption_SetCenterVertical(
-    CJMP_ArkUI_AlignmentRuleOption* option, const char* id, CJMP_ArkUI_VerticalAlignment alignment)
+void OH_ArkUI_AlignmentRuleOption_SetCenterVertical(
+    ArkUI_AlignmentRuleOption* option, const char* id, ArkUI_VerticalAlignment alignment)
 {
     if (option == nullptr) {
         return;
@@ -283,7 +283,7 @@ void CJMP_ArkUI_AlignmentRuleOption_SetCenterVertical(
     option->center.align = alignment;
 }
 
-void CJMP_ArkUI_AlignmentRuleOption_SetBiasHorizontal(CJMP_ArkUI_AlignmentRuleOption* option, float horizontal)
+void OH_ArkUI_AlignmentRuleOption_SetBiasHorizontal(ArkUI_AlignmentRuleOption* option, float horizontal)
 {
     if (option == nullptr) {
         return;
@@ -291,7 +291,7 @@ void CJMP_ArkUI_AlignmentRuleOption_SetBiasHorizontal(CJMP_ArkUI_AlignmentRuleOp
     option->biasHorizontal = horizontal;
 }
 
-void CJMP_ArkUI_AlignmentRuleOption_SetBiasVertical(CJMP_ArkUI_AlignmentRuleOption* option, float vertical)
+void OH_ArkUI_AlignmentRuleOption_SetBiasVertical(ArkUI_AlignmentRuleOption* option, float vertical)
 {
     if (option == nullptr) {
         return;
@@ -299,7 +299,7 @@ void CJMP_ArkUI_AlignmentRuleOption_SetBiasVertical(CJMP_ArkUI_AlignmentRuleOpti
     option->biasVertical = vertical;
 }
 
-const char* CJMP_ArkUI_AlignmentRuleOption_GetStartId(CJMP_ArkUI_AlignmentRuleOption* option)
+const char* OH_ArkUI_AlignmentRuleOption_GetStartId(ArkUI_AlignmentRuleOption* option)
 {
     if (option == nullptr || !option->left.hasValue) {
         return nullptr;
@@ -307,15 +307,15 @@ const char* CJMP_ArkUI_AlignmentRuleOption_GetStartId(CJMP_ArkUI_AlignmentRuleOp
     return option->left.anchor.c_str();
 }
 
-CJMP_ArkUI_HorizontalAlignment CJMP_ArkUI_AlignmentRuleOption_GetStartAlignment(CJMP_ArkUI_AlignmentRuleOption* option)
+ArkUI_HorizontalAlignment OH_ArkUI_AlignmentRuleOption_GetStartAlignment(ArkUI_AlignmentRuleOption* option)
 {
     if (option == nullptr || !option->left.hasValue) {
-        return static_cast<CJMP_ArkUI_HorizontalAlignment>(-1);
+        return static_cast<ArkUI_HorizontalAlignment>(-1);
     }
     return option->left.align;
 }
 
-const char* CJMP_ArkUI_AlignmentRuleOption_GetEndId(CJMP_ArkUI_AlignmentRuleOption* option)
+const char* OH_ArkUI_AlignmentRuleOption_GetEndId(ArkUI_AlignmentRuleOption* option)
 {
     if (option == nullptr || !option->right.hasValue) {
         return nullptr;
@@ -323,15 +323,15 @@ const char* CJMP_ArkUI_AlignmentRuleOption_GetEndId(CJMP_ArkUI_AlignmentRuleOpti
     return option->right.anchor.c_str();
 }
 
-CJMP_ArkUI_HorizontalAlignment CJMP_ArkUI_AlignmentRuleOption_GetEndAlignment(CJMP_ArkUI_AlignmentRuleOption* option)
+ArkUI_HorizontalAlignment OH_ArkUI_AlignmentRuleOption_GetEndAlignment(ArkUI_AlignmentRuleOption* option)
 {
     if (option == nullptr || !option->right.hasValue) {
-        return static_cast<CJMP_ArkUI_HorizontalAlignment>(-1);
+        return static_cast<ArkUI_HorizontalAlignment>(-1);
     }
     return option->right.align;
 }
 
-const char* CJMP_ArkUI_AlignmentRuleOption_GetCenterIdHorizontal(CJMP_ArkUI_AlignmentRuleOption* option)
+const char* OH_ArkUI_AlignmentRuleOption_GetCenterIdHorizontal(ArkUI_AlignmentRuleOption* option)
 {
     if (option == nullptr || !option->middle.hasValue) {
         return nullptr;
@@ -339,15 +339,15 @@ const char* CJMP_ArkUI_AlignmentRuleOption_GetCenterIdHorizontal(CJMP_ArkUI_Alig
     return option->middle.anchor.c_str();
 }
 
-CJMP_ArkUI_HorizontalAlignment CJMP_ArkUI_AlignmentRuleOption_GetCenterAlignmentHorizontal(CJMP_ArkUI_AlignmentRuleOption* option)
+ArkUI_HorizontalAlignment OH_ArkUI_AlignmentRuleOption_GetCenterAlignmentHorizontal(ArkUI_AlignmentRuleOption* option)
 {
     if (option == nullptr || !option->middle.hasValue) {
-        return static_cast<CJMP_ArkUI_HorizontalAlignment>(-1);
+        return static_cast<ArkUI_HorizontalAlignment>(-1);
     }
     return option->middle.align;
 }
 
-const char* CJMP_ArkUI_AlignmentRuleOption_GetTopId(CJMP_ArkUI_AlignmentRuleOption* option)
+const char* OH_ArkUI_AlignmentRuleOption_GetTopId(ArkUI_AlignmentRuleOption* option)
 {
     if (option == nullptr || !option->top.hasValue) {
         return nullptr;
@@ -355,14 +355,14 @@ const char* CJMP_ArkUI_AlignmentRuleOption_GetTopId(CJMP_ArkUI_AlignmentRuleOpti
     return option->top.anchor.c_str();
 }
 
-CJMP_ArkUI_VerticalAlignment CJMP_ArkUI_AlignmentRuleOption_GetTopAlignment(CJMP_ArkUI_AlignmentRuleOption* option)
+ArkUI_VerticalAlignment OH_ArkUI_AlignmentRuleOption_GetTopAlignment(ArkUI_AlignmentRuleOption* option)
 {
     if (option == nullptr || !option->top.hasValue) {
-        return static_cast<CJMP_ArkUI_VerticalAlignment>(-1);
+        return static_cast<ArkUI_VerticalAlignment>(-1);
     }
     return option->top.align;
 }
-const char* CJMP_ArkUI_AlignmentRuleOption_GetBottomId(CJMP_ArkUI_AlignmentRuleOption* option)
+const char* OH_ArkUI_AlignmentRuleOption_GetBottomId(ArkUI_AlignmentRuleOption* option)
 {
     if (option == nullptr || !option->bottom.hasValue) {
         return nullptr;
@@ -370,15 +370,15 @@ const char* CJMP_ArkUI_AlignmentRuleOption_GetBottomId(CJMP_ArkUI_AlignmentRuleO
     return option->bottom.anchor.c_str();
 }
 
-CJMP_ArkUI_VerticalAlignment CJMP_ArkUI_AlignmentRuleOption_GetBottomAlignment(CJMP_ArkUI_AlignmentRuleOption* option)
+ArkUI_VerticalAlignment OH_ArkUI_AlignmentRuleOption_GetBottomAlignment(ArkUI_AlignmentRuleOption* option)
 {
     if (option == nullptr || !option->bottom.hasValue) {
-        return static_cast<CJMP_ArkUI_VerticalAlignment>(-1);
+        return static_cast<ArkUI_VerticalAlignment>(-1);
     }
     return option->bottom.align;
 }
 
-const char* CJMP_ArkUI_AlignmentRuleOption_GetCenterIdVertical(CJMP_ArkUI_AlignmentRuleOption* option)
+const char* OH_ArkUI_AlignmentRuleOption_GetCenterIdVertical(ArkUI_AlignmentRuleOption* option)
 {
     if (option == nullptr || !option->center.hasValue) {
         return nullptr;
@@ -386,15 +386,15 @@ const char* CJMP_ArkUI_AlignmentRuleOption_GetCenterIdVertical(CJMP_ArkUI_Alignm
     return option->center.anchor.c_str();
 }
 
-CJMP_ArkUI_VerticalAlignment CJMP_ArkUI_AlignmentRuleOption_GetCenterAlignmentVertical(CJMP_ArkUI_AlignmentRuleOption* option)
+ArkUI_VerticalAlignment OH_ArkUI_AlignmentRuleOption_GetCenterAlignmentVertical(ArkUI_AlignmentRuleOption* option)
 {
     if (option == nullptr || !option->center.hasValue) {
-        return static_cast<CJMP_ArkUI_VerticalAlignment>(-1);
+        return static_cast<ArkUI_VerticalAlignment>(-1);
     }
     return option->center.align;
 }
 
-float CJMP_ArkUI_AlignmentRuleOption_GetBiasHorizontal(CJMP_ArkUI_AlignmentRuleOption* option)
+float OH_ArkUI_AlignmentRuleOption_GetBiasHorizontal(ArkUI_AlignmentRuleOption* option)
 {
     if (option == nullptr) {
         return -1.0f;
@@ -402,7 +402,7 @@ float CJMP_ArkUI_AlignmentRuleOption_GetBiasHorizontal(CJMP_ArkUI_AlignmentRuleO
     return option->biasHorizontal;
 }
 
-float CJMP_ArkUI_AlignmentRuleOption_GetBiasVertical(CJMP_ArkUI_AlignmentRuleOption* option)
+float OH_ArkUI_AlignmentRuleOption_GetBiasVertical(ArkUI_AlignmentRuleOption* option)
 {
     if (option == nullptr) {
         return -1.0f;

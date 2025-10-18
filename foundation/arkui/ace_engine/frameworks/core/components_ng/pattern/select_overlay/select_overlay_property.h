@@ -247,7 +247,7 @@ struct SelectOverlayInfo {
     SelectHandleInfo secondHandle;
     std::function<bool(const RectF&, const RectF&)> checkHandleReverse;
     std::optional<Color> handlerColor;
-    CJMP_HitTestMode hitTestMode = CJMP_HitTestMode::HTMTRANSPARENT_SELF;
+    HitTestMode hitTestMode = HitTestMode::HTMTRANSPARENT_SELF;
 
     // show area
     bool useFullScreen = true;

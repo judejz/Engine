@@ -33,9 +33,9 @@ FontWeight ConvertStrToFontWeight(ArkUI_CharPtr weight, FontWeight defaultFontWe
     return StringUtils::StringToFontWeight(weightStr, defaultFontWeight);
 }
 
-FontWeight ConvertIntToFontWeight(CJMP_ArkUI_Int32 weight)
+FontWeight ConvertIntToFontWeight(ArkUI_Int32 weight)
 {
-    static const std::unordered_map<CJMP_ArkUI_Int32, FontWeight> fontWeightMap = {
+    static const std::unordered_map<ArkUI_Int32, FontWeight> fontWeightMap = {
         { 100, FontWeight::W100 },
         { 200, FontWeight::W200 },
         { 300, FontWeight::W300 },
@@ -53,7 +53,7 @@ FontWeight ConvertIntToFontWeight(CJMP_ArkUI_Int32 weight)
     return FontWeight::NORMAL;
 }
 
-void SetFontColor(CJMP_ArkUINodeHandle node, ArkUI_Uint32* color, int32_t size)
+void SetFontColor(ArkUINodeHandle node, ArkUI_Uint32* color, int32_t size)
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_VOID(frameNode);
@@ -64,7 +64,7 @@ void SetFontColor(CJMP_ArkUINodeHandle node, ArkUI_Uint32* color, int32_t size)
     SymbolModelNG::SetFontColor(frameNode, colorArray);
 }
 
-void ResetFontColor(CJMP_ArkUINodeHandle node)
+void ResetFontColor(ArkUINodeHandle node)
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_VOID(frameNode);
@@ -75,7 +75,7 @@ void ResetFontColor(CJMP_ArkUINodeHandle node)
     SymbolModelNG::SetFontColor(frameNode, colorArray);
 }
 
-void SetFontSize(CJMP_ArkUINodeHandle node, ArkUI_Float32 fontSize, CJMP_ArkUI_Int32 unit)
+void SetFontSize(ArkUINodeHandle node, ArkUI_Float32 fontSize, ArkUI_Int32 unit)
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_VOID(frameNode);
@@ -92,7 +92,7 @@ void SetFontSize(CJMP_ArkUINodeHandle node, ArkUI_Float32 fontSize, CJMP_ArkUI_I
     }
 }
 
-void ResetFontSize(CJMP_ArkUINodeHandle node)
+void ResetFontSize(ArkUINodeHandle node)
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_VOID(frameNode);
@@ -102,56 +102,56 @@ void ResetFontSize(CJMP_ArkUINodeHandle node)
     SymbolModelNG::SetFontSize(frameNode, fontSize);
 }
 
-void SetFontWeightStr(CJMP_ArkUINodeHandle node, ArkUI_CharPtr weight)
+void SetFontWeightStr(ArkUINodeHandle node, ArkUI_CharPtr weight)
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_VOID(frameNode);
     SymbolModelNG::SetFontWeight(frameNode, ConvertStrToFontWeight(weight));
 }
 
-void SetFontWeight(CJMP_ArkUINodeHandle node, CJMP_ArkUI_Int32 weight)
+void SetFontWeight(ArkUINodeHandle node, ArkUI_Int32 weight)
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_VOID(frameNode);
     SymbolModelNG::SetFontWeight(frameNode, ConvertIntToFontWeight(weight));
 }
 
-void ResetFontWeight(CJMP_ArkUINodeHandle node)
+void ResetFontWeight(ArkUINodeHandle node)
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_VOID(frameNode);
     SymbolModelNG::SetFontWeight(frameNode, Ace::FontWeight::NORMAL);
 }
 
-void SetRenderingStrategy(CJMP_ArkUINodeHandle node, ArkUI_Uint32 renderingStrategy)
+void SetRenderingStrategy(ArkUINodeHandle node, ArkUI_Uint32 renderingStrategy)
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_VOID(frameNode);
     SymbolModelNG::SetRenderingStrategy(frameNode, renderingStrategy);
 }
 
-void ResetRenderingStrategy(CJMP_ArkUINodeHandle node)
+void ResetRenderingStrategy(ArkUINodeHandle node)
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_VOID(frameNode);
     SymbolModelNG::SetRenderingStrategy(frameNode, 0);
 }
 
-void SetEffectStrategy(CJMP_ArkUINodeHandle node, ArkUI_Uint32 effectStrategy)
+void SetEffectStrategy(ArkUINodeHandle node, ArkUI_Uint32 effectStrategy)
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_VOID(frameNode);
     SymbolModelNG::SetSymbolEffect(frameNode, effectStrategy);
 }
 
-void ResetEffectStrategy(CJMP_ArkUINodeHandle node)
+void ResetEffectStrategy(ArkUINodeHandle node)
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_VOID(frameNode);
     SymbolModelNG::SetSymbolEffect(frameNode, 0);
 }
 
-void SetSymbolId(CJMP_ArkUINodeHandle node, ArkUI_Uint32 symbolId)
+void SetSymbolId(ArkUINodeHandle node, ArkUI_Uint32 symbolId)
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_VOID(frameNode);

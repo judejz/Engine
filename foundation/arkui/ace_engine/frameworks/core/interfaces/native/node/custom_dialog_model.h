@@ -21,46 +21,46 @@
 struct _ArkUIDialog {
     void* dialogHandle;
     void* contentHandle;
-    CJMP_ArkUI_Int32 alignment;
+    ArkUI_Int32 alignment;
     ArkUI_Float32 offsetX;
     ArkUI_Float32 offsetY;
-    CJMP_ArkUI_Int32 isModal;
-    CJMP_ArkUI_Int32 autoCancel;
+    ArkUI_Int32 isModal;
+    ArkUI_Int32 autoCancel;
     ArkUI_Uint32 maskColor;
     ArkUIRect* maskRect;
     ArkUI_Uint32 backgroundColor;
     ArkUICornerRadius* cornerRadiusRect;
-    CJMP_ArkUI_Int32 gridCount;
-    CJMP_ArkUI_Int32 enableCustomStyle;
-    CJMP_ArkUI_Int32 showInSubWindow;
+    ArkUI_Int32 gridCount;
+    ArkUI_Int32 enableCustomStyle;
+    ArkUI_Int32 showInSubWindow;
     ArkUI_Bool enableCustomAnimation;
-    bool (*onWillDismissCall)(CJMP_ArkUI_Int32);
-    void (*onWillDismissCallByNDK)(CJMP_ArkUI_DialogDismissEvent*);
+    bool (*onWillDismissCall)(ArkUI_Int32);
+    void (*onWillDismissCallByNDK)(ArkUI_DialogDismissEvent*);
     void* userData;
 };
 
 namespace OHOS::Ace::NG::CustomDialog {
-CJMP_ArkUIDialogHandle CreateDialog();
-void DisposeDialog(CJMP_ArkUIDialogHandle handle);
-CJMP_ArkUI_Int32 SetDialogContent(CJMP_ArkUIDialogHandle handle, CJMP_ArkUINodeHandle contentNode);
-CJMP_ArkUI_Int32 RemoveDialogContent(CJMP_ArkUIDialogHandle handle);
-CJMP_ArkUI_Int32 SetDialogContentAlignment(
-    CJMP_ArkUIDialogHandle handle, CJMP_ArkUI_Int32 alignment, ArkUI_Float32 offsetX, ArkUI_Float32 offsetY);
-CJMP_ArkUI_Int32 ResetDialogContentAlignment(CJMP_ArkUIDialogHandle handle);
-CJMP_ArkUI_Int32 SetDialogModalMode(CJMP_ArkUIDialogHandle handle, bool isModal);
-CJMP_ArkUI_Int32 SetDialogAutoCancel(CJMP_ArkUIDialogHandle handle, bool autoCancel);
-CJMP_ArkUI_Int32 SetDialogMask(CJMP_ArkUIDialogHandle handle, ArkUI_Uint32 maskColor, ArkUIRect* rect);
-CJMP_ArkUI_Int32 SetDialogBackgroundColor(CJMP_ArkUIDialogHandle handle, ArkUI_Uint32 backgroundColor);
-CJMP_ArkUI_Int32 SetDialogCornerRadius(CJMP_ArkUIDialogHandle handle, ArkUI_Float32 topLeft, ArkUI_Float32 topRight,
+ArkUIDialogHandle CreateDialog();
+void DisposeDialog(ArkUIDialogHandle handle);
+ArkUI_Int32 SetDialogContent(ArkUIDialogHandle handle, ArkUINodeHandle contentNode);
+ArkUI_Int32 RemoveDialogContent(ArkUIDialogHandle handle);
+ArkUI_Int32 SetDialogContentAlignment(
+    ArkUIDialogHandle handle, ArkUI_Int32 alignment, ArkUI_Float32 offsetX, ArkUI_Float32 offsetY);
+ArkUI_Int32 ResetDialogContentAlignment(ArkUIDialogHandle handle);
+ArkUI_Int32 SetDialogModalMode(ArkUIDialogHandle handle, bool isModal);
+ArkUI_Int32 SetDialogAutoCancel(ArkUIDialogHandle handle, bool autoCancel);
+ArkUI_Int32 SetDialogMask(ArkUIDialogHandle handle, ArkUI_Uint32 maskColor, ArkUIRect* rect);
+ArkUI_Int32 SetDialogBackgroundColor(ArkUIDialogHandle handle, ArkUI_Uint32 backgroundColor);
+ArkUI_Int32 SetDialogCornerRadius(ArkUIDialogHandle handle, ArkUI_Float32 topLeft, ArkUI_Float32 topRight,
     ArkUI_Float32 bottomLeft, ArkUI_Float32 bottomRight);
-CJMP_ArkUI_Int32 SetDialogGridColumnCount(CJMP_ArkUIDialogHandle handle, CJMP_ArkUI_Int32 gridCount);
-CJMP_ArkUI_Int32 EnableDialogCustomStyle(CJMP_ArkUIDialogHandle handle, bool enableCustomStyle);
-CJMP_ArkUI_Int32 EnableDialogCustomAnimation(CJMP_ArkUIDialogHandle handle, bool enableCustomAnimation);
-CJMP_ArkUI_Int32 ShowDialog(CJMP_ArkUIDialogHandle handle, bool showInSubWindow);
-CJMP_ArkUI_Int32 CloseDialog(CJMP_ArkUIDialogHandle handle);
-CJMP_ArkUI_Int32 RegisterOnWillDialogDismiss(CJMP_ArkUIDialogHandle handler, bool (*eventHandler)(CJMP_ArkUI_Int32));
-CJMP_ArkUI_Int32 RegisterOnWillDialogDismissWithUserData(
-    CJMP_ArkUIDialogHandle handler, void* userData, void (*callback)(CJMP_ArkUI_DialogDismissEvent* event));
+ArkUI_Int32 SetDialogGridColumnCount(ArkUIDialogHandle handle, ArkUI_Int32 gridCount);
+ArkUI_Int32 EnableDialogCustomStyle(ArkUIDialogHandle handle, bool enableCustomStyle);
+ArkUI_Int32 EnableDialogCustomAnimation(ArkUIDialogHandle handle, bool enableCustomAnimation);
+ArkUI_Int32 ShowDialog(ArkUIDialogHandle handle, bool showInSubWindow);
+ArkUI_Int32 CloseDialog(ArkUIDialogHandle handle);
+ArkUI_Int32 RegisterOnWillDialogDismiss(ArkUIDialogHandle handler, bool (*eventHandler)(ArkUI_Int32));
+ArkUI_Int32 RegisterOnWillDialogDismissWithUserData(
+    ArkUIDialogHandle handler, void* userData, void (*callback)(ArkUI_DialogDismissEvent* event));
 } // namespace OHOS::Ace::NG::CustomDialog
 
 #endif

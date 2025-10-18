@@ -12,8 +12,8 @@
  * See the License for the specific language governing permissions and
  * limitations under the License.
  */
-#ifndef CJMP_ARKUI_NATIVE_NODE_STYLED_STRING_H
-#define CJMP_ARKUI_NATIVE_NODE_STYLED_STRING_H
+#ifndef ARKUI_NATIVE_NODE_STYLED_STRING_H
+#define ARKUI_NATIVE_NODE_STYLED_STRING_H
 
 #include <stack>
 #include <string>
@@ -23,21 +23,21 @@
 extern "C" {
 #endif
 
-struct CJMP_ArkUI_SpanItem {
+struct ArkUI_SpanItem {
     void* textStyle = nullptr;
     std::string content;
     void* placeholder = nullptr;
 };
 
-struct CJMP_ArkUI_StyledString {
+struct ArkUI_StyledString {
     void* builder = nullptr;
     void* paragraph = nullptr;
     void* paragraphStyle = nullptr;
-    std::vector<CJMP_ArkUI_SpanItem*> items;
+    std::vector<ArkUI_SpanItem*> items;
     std::stack<void*> styles;
 };
 
 #ifdef __cplusplus
 };
 #endif
-#endif // CJMP_ARKUI_NATIVE_NODE_STYLED_STRING_H
+#endif // ARKUI_NATIVE_NODE_STYLED_STRING_H

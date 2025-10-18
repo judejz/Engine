@@ -29,7 +29,7 @@ void Rebuild(int32_t nodeId)
     pattern->RemakeNode();
 }
 
-void Clean(CJMP_ArkUINodeHandle node)
+void Clean(ArkUINodeHandle node)
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_VOID(frameNode);

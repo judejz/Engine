@@ -49,7 +49,7 @@ void InheritGridContainerSize(const RefPtr<OHOS::Ace::V2::GridContainerSize>& gr
     gridContainerSize->xxl = containerSizeArray[COL_5];
 }
 
-void SetSpan(CJMP_ArkUINodeHandle node, int32_t* containerSizeArray, int32_t size)
+void SetSpan(ArkUINodeHandle node, int32_t* containerSizeArray, int32_t size)
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_VOID(frameNode);
@@ -58,7 +58,7 @@ void SetSpan(CJMP_ArkUINodeHandle node, int32_t* containerSizeArray, int32_t siz
     GridColModelNG::SetSpan(frameNode, span);
 }
 
-void ResetSpan(CJMP_ArkUINodeHandle node)
+void ResetSpan(ArkUINodeHandle node)
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_VOID(frameNode);
@@ -68,7 +68,7 @@ void ResetSpan(CJMP_ArkUINodeHandle node)
     GridColModelNG::SetSpan(frameNode, span);
 }
 
-void SetGridColOffset(CJMP_ArkUINodeHandle node, int32_t* containerSizeArray, int32_t size)
+void SetGridColOffset(ArkUINodeHandle node, int32_t* containerSizeArray, int32_t size)
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_VOID(frameNode);
@@ -77,7 +77,7 @@ void SetGridColOffset(CJMP_ArkUINodeHandle node, int32_t* containerSizeArray, in
     GridColModelNG::SetOffset(frameNode, offset);
 }
 
-void ResetGridColOffset(CJMP_ArkUINodeHandle node)
+void ResetGridColOffset(ArkUINodeHandle node)
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_VOID(frameNode);
@@ -87,7 +87,7 @@ void ResetGridColOffset(CJMP_ArkUINodeHandle node)
     GridColModelNG::SetOffset(frameNode, offset);
 }
 
-void SetOrder(CJMP_ArkUINodeHandle node, int32_t* containerSizeArray, int32_t size)
+void SetOrder(ArkUINodeHandle node, int32_t* containerSizeArray, int32_t size)
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_VOID(frameNode);
@@ -96,7 +96,7 @@ void SetOrder(CJMP_ArkUINodeHandle node, int32_t* containerSizeArray, int32_t si
     GridColModelNG::SetOrder(frameNode, Order);
 }
 
-void ResetOrder(CJMP_ArkUINodeHandle node)
+void ResetOrder(ArkUINodeHandle node)
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_VOID(frameNode);

@@ -878,7 +878,7 @@ enum class SideBarStatus {
     AUTO,
 };
 
-enum class CJMP_HitTestMode {
+enum class HitTestMode {
     /**
      *  Both self and children respond to the hit test for touch events,
      *  but block hit test of the other nodes which is masked by this node.

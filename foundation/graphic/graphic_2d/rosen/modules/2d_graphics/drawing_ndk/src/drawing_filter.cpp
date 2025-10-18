@@ -23,36 +23,36 @@ using namespace OHOS;
 using namespace Rosen;
 using namespace Drawing;
 
-static Filter* CastToFilter(CJMP_Drawing_Filter* cFilter)
+static Filter* CastToFilter(OH_Drawing_Filter* cFilter)
 {
     return reinterpret_cast<Filter*>(cFilter);
 }
 
-static ImageFilter* CastToImageFilter(CJMP_Drawing_ImageFilter* cImageFilter)
+static ImageFilter* CastToImageFilter(OH_Drawing_ImageFilter* cImageFilter)
 {
     return reinterpret_cast<ImageFilter*>(cImageFilter);
 }
 
-static MaskFilter* CastToMaskFilter(CJMP_Drawing_MaskFilter* cMaskFilter)
+static MaskFilter* CastToMaskFilter(OH_Drawing_MaskFilter* cMaskFilter)
 {
     return reinterpret_cast<MaskFilter*>(cMaskFilter);
 }
 
-static ColorFilter* CastToColorFilter(CJMP_Drawing_ColorFilter* cColorFilter)
+static ColorFilter* CastToColorFilter(OH_Drawing_ColorFilter* cColorFilter)
 {
     return reinterpret_cast<ColorFilter*>(cColorFilter);
 }
 
-CJMP_Drawing_Filter* CJMP_Drawing_FilterCreate()
+OH_Drawing_Filter* OH_Drawing_FilterCreate()
 {
-    return (CJMP_Drawing_Filter*)new Filter();
+    return (OH_Drawing_Filter*)new Filter();
 }
 
-void CJMP_Drawing_FilterSetImageFilter(CJMP_Drawing_Filter* cFliter, CJMP_Drawing_ImageFilter* cImageFilter)
+void OH_Drawing_FilterSetImageFilter(OH_Drawing_Filter* cFliter, OH_Drawing_ImageFilter* cImageFilter)
 {
     Filter* filter = CastToFilter(cFliter);
     if (filter == nullptr) {
-        g_drawingErrorCode = CJMP_DRAWING_ERROR_INVALID_PARAMETER;
+        g_drawingErrorCode = OH_DRAWING_ERROR_INVALID_PARAMETER;
         return;
     }
     if (cImageFilter == nullptr) {
@@ -62,11 +62,11 @@ void CJMP_Drawing_FilterSetImageFilter(CJMP_Drawing_Filter* cFliter, CJMP_Drawin
     filter->SetImageFilter(std::shared_ptr<ImageFilter> { CastToImageFilter(cImageFilter), [](auto p) {} });
 }
 
-void CJMP_Drawing_FilterSetMaskFilter(CJMP_Drawing_Filter* cFliter, CJMP_Drawing_MaskFilter* cMaskFilter)
+void OH_Drawing_FilterSetMaskFilter(OH_Drawing_Filter* cFliter, OH_Drawing_MaskFilter* cMaskFilter)
 {
     Filter* filter = CastToFilter(cFliter);
     if (filter == nullptr) {
-        g_drawingErrorCode = CJMP_DRAWING_ERROR_INVALID_PARAMETER;
+        g_drawingErrorCode = OH_DRAWING_ERROR_INVALID_PARAMETER;
         return;
     }
     if (cMaskFilter == nullptr) {
@@ -76,11 +76,11 @@ void CJMP_Drawing_FilterSetMaskFilter(CJMP_Drawing_Filter* cFliter, CJMP_Drawing
     filter->SetMaskFilter(std::shared_ptr<MaskFilter> { CastToMaskFilter(cMaskFilter), [](auto p) {} });
 }
 
-void CJMP_Drawing_FilterSetColorFilter(CJMP_Drawing_Filter* cFliter, CJMP_Drawing_ColorFilter* cColorFilter)
+void OH_Drawing_FilterSetColorFilter(OH_Drawing_Filter* cFliter, OH_Drawing_ColorFilter* cColorFilter)
 {
     Filter* filter = CastToFilter(cFliter);
     if (filter == nullptr) {
-        g_drawingErrorCode = CJMP_DRAWING_ERROR_INVALID_PARAMETER;
+        g_drawingErrorCode = OH_DRAWING_ERROR_INVALID_PARAMETER;
         return;
     }
     if (cColorFilter == nullptr) {
@@ -90,16 +90,16 @@ void CJMP_Drawing_FilterSetColorFilter(CJMP_Drawing_Filter* cFliter, CJMP_Drawin
     filter->SetColorFilter(std::shared_ptr<ColorFilter> { CastToColorFilter(cColorFilter), [](auto p) {} });
 }
 
-void CJMP_Drawing_FilterGetColorFilter(CJMP_Drawing_Filter* cFliter, CJMP_Drawing_ColorFilter* cColorFilter)
+void OH_Drawing_FilterGetColorFilter(OH_Drawing_Filter* cFliter, OH_Drawing_ColorFilter* cColorFilter)
 {
     Filter* filter = CastToFilter(cFliter);
     if (filter == nullptr) {
-        g_drawingErrorCode = CJMP_DRAWING_ERROR_INVALID_PARAMETER;
+        g_drawingErrorCode = OH_DRAWING_ERROR_INVALID_PARAMETER;
         return;
     }
     ColorFilter* colorFilter = CastToColorFilter(cColorFilter);
     if (colorFilter == nullptr) {
-        g_drawingErrorCode = CJMP_DRAWING_ERROR_INVALID_PARAMETER;
+        g_drawingErrorCode = OH_DRAWING_ERROR_INVALID_PARAMETER;
         return;
     }
     std::shared_ptr<ColorFilter> colorFilterPtr = filter->GetColorFilter();
@@ -110,7 +110,7 @@ void CJMP_Drawing_FilterGetColorFilter(CJMP_Drawing_Filter* cFliter, CJMP_Drawin
     *colorFilter = *(colorFilterPtr.get());
 }
 
-void CJMP_Drawing_FilterDestroy(CJMP_Drawing_Filter* cFilter)
+void OH_Drawing_FilterDestroy(OH_Drawing_Filter* cFilter)
 {
     if (!cFilter) {
         return;

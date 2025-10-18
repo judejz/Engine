@@ -20,22 +20,22 @@
 
 namespace OHOS::Ace::NG {
 
-CJMP_ArkUINodeHandle GetSwiperController(CJMP_ArkUINodeHandle node)
+ArkUINodeHandle GetSwiperController(ArkUINodeHandle node)
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_RETURN(frameNode, nullptr);
     auto controller = SwiperModelNG::GetOrCreateSwiperController(frameNode);
-    return reinterpret_cast<CJMP_ArkUINodeHandle>(AceType::RawPtr(controller));
+    return reinterpret_cast<ArkUINodeHandle>(AceType::RawPtr(controller));
 }
 
-void ShowNext(CJMP_ArkUINodeHandle controller)
+void ShowNext(ArkUINodeHandle controller)
 {
     CHECK_NULL_VOID(controller);
     auto* swiperController = reinterpret_cast<SwiperController*>(controller);
     swiperController->ShowNext();
 }
 
-void ShowPrevious(CJMP_ArkUINodeHandle controller)
+void ShowPrevious(ArkUINodeHandle controller)
 {
     CHECK_NULL_VOID(controller);
     auto* swiperController = reinterpret_cast<SwiperController*>(controller);

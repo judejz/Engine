@@ -62,7 +62,7 @@ const std::vector<ResizableOption> directions = { ResizableOption::TOP, Resizabl
 std::string g_strValue;
 
 bool SetCalcDimension(std::optional<CalcDimension>& optDimension, const ArkUIStringAndFloat* options,
-    CJMP_ArkUI_Int32 optionsLength, CJMP_ArkUI_Int32 offset)
+    ArkUI_Int32 optionsLength, ArkUI_Int32 offset)
 {
     if ((options == nullptr) || (offset < 0) || ((offset + NUM_3) > optionsLength)) {
         return false;
@@ -99,7 +99,7 @@ void SetResizableFromVec(ImageResizableSlice& resizable, const ArkUIStringAndFlo
     }
 }
 
-void SetImageSrc(CJMP_ArkUINodeHandle node, const char* value)
+void SetImageSrc(ArkUINodeHandle node, const char* value)
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_VOID(frameNode);
@@ -107,7 +107,7 @@ void SetImageSrc(CJMP_ArkUINodeHandle node, const char* value)
     ImageModelNG::InitImage(frameNode, src);
 }
 
-const char* GetImageSrc(CJMP_ArkUINodeHandle node)
+const char* GetImageSrc(ArkUINodeHandle node)
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_RETURN(frameNode, nullptr);
@@ -115,7 +115,7 @@ const char* GetImageSrc(CJMP_ArkUINodeHandle node)
     return g_strValue.c_str();
 }
 
-void SetCopyOption(CJMP_ArkUINodeHandle node, CJMP_ArkUI_Int32 copyOption)
+void SetCopyOption(ArkUINodeHandle node, ArkUI_Int32 copyOption)
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_VOID(frameNode);
@@ -126,7 +126,7 @@ void SetCopyOption(CJMP_ArkUINodeHandle node, CJMP_ArkUI_Int32 copyOption)
     ImageModelNG::SetCopyOption(frameNode, copyOptions);
 }
 
-void SetImageShowSrc(CJMP_ArkUINodeHandle node, ArkUI_CharPtr src, ArkUI_CharPtr bundleName, ArkUI_CharPtr moduleName,
+void SetImageShowSrc(ArkUINodeHandle node, ArkUI_CharPtr src, ArkUI_CharPtr bundleName, ArkUI_CharPtr moduleName,
     ArkUI_Bool isUriPureNumber)
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
@@ -134,35 +134,35 @@ void SetImageShowSrc(CJMP_ArkUINodeHandle node, ArkUI_CharPtr src, ArkUI_CharPtr
     ImageModelNG::SetInitialSrc(frameNode, src, bundleName, moduleName, isUriPureNumber);
 }
 
-void ResetCopyOption(CJMP_ArkUINodeHandle node)
+void ResetCopyOption(ArkUINodeHandle node)
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_VOID(frameNode);
     ImageModelNG::SetCopyOption(frameNode, DEFAULT_IMAGE_COPYOPTION);
 }
 
-void SetAutoResize(CJMP_ArkUINodeHandle node, ArkUI_Bool autoResize)
+void SetAutoResize(ArkUINodeHandle node, ArkUI_Bool autoResize)
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_VOID(frameNode);
     ImageModelNG::SetAutoResize(frameNode, autoResize);
 }
 
-int32_t GetAutoResize(CJMP_ArkUINodeHandle node)
+int32_t GetAutoResize(ArkUINodeHandle node)
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_RETURN(frameNode, true);
     return ImageModelNG::GetAutoResize(frameNode);
 }
 
-void ResetAutoResize(CJMP_ArkUINodeHandle node)
+void ResetAutoResize(ArkUINodeHandle node)
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_VOID(frameNode);
     ImageModelNG::ResetAutoResize(frameNode);
 }
 
-void SetObjectRepeat(CJMP_ArkUINodeHandle node, CJMP_ArkUI_Int32 imageRepeat)
+void SetObjectRepeat(ArkUINodeHandle node, ArkUI_Int32 imageRepeat)
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_VOID(frameNode);
@@ -173,7 +173,7 @@ void SetObjectRepeat(CJMP_ArkUINodeHandle node, CJMP_ArkUI_Int32 imageRepeat)
     ImageModelNG::SetImageRepeat(frameNode, repeat);
 }
 
-int32_t GetObjectRepeat(CJMP_ArkUINodeHandle node)
+int32_t GetObjectRepeat(ArkUINodeHandle node)
 {
     int32_t defaultObjectRepeat = static_cast<int32_t>(ImageRepeat::NO_REPEAT);
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
@@ -181,14 +181,14 @@ int32_t GetObjectRepeat(CJMP_ArkUINodeHandle node)
     return static_cast<int32_t>(ImageModelNG::GetObjectRepeat(frameNode));
 }
 
-void ResetObjectRepeat(CJMP_ArkUINodeHandle node)
+void ResetObjectRepeat(ArkUINodeHandle node)
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_VOID(frameNode);
     ImageModelNG::SetImageRepeat(frameNode, ImageRepeat::NO_REPEAT);
 }
 
-void SetRenderMode(CJMP_ArkUINodeHandle node, CJMP_ArkUI_Int32 imageRenderMode)
+void SetRenderMode(ArkUINodeHandle node, ArkUI_Int32 imageRenderMode)
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_VOID(frameNode);
@@ -199,14 +199,14 @@ void SetRenderMode(CJMP_ArkUINodeHandle node, CJMP_ArkUI_Int32 imageRenderMode)
     ImageModelNG::SetImageRenderMode(frameNode, renderMode);
 }
 
-void ResetRenderMode(CJMP_ArkUINodeHandle node)
+void ResetRenderMode(ArkUINodeHandle node)
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_VOID(frameNode);
     ImageModelNG::SetImageRenderMode(frameNode, ImageRenderMode::ORIGINAL);
 }
 
-int32_t GetRenderMode(CJMP_ArkUINodeHandle node)
+int32_t GetRenderMode(ArkUINodeHandle node)
 {
     int32_t defaultRenderMode = static_cast<int32_t>(ImageRenderMode::ORIGINAL);
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
@@ -214,21 +214,21 @@ int32_t GetRenderMode(CJMP_ArkUINodeHandle node)
     return static_cast<int32_t>(ImageModelNG::GetImageRenderMode(frameNode));
 }
 
-void SetSyncLoad(CJMP_ArkUINodeHandle node, ArkUI_Bool syncLoadValue)
+void SetSyncLoad(ArkUINodeHandle node, ArkUI_Bool syncLoadValue)
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_VOID(frameNode);
     ImageModelNG::SetSyncMode(frameNode, syncLoadValue);
 }
 
-void ResetSyncLoad(CJMP_ArkUINodeHandle node)
+void ResetSyncLoad(ArkUINodeHandle node)
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_VOID(frameNode);
     ImageModelNG::SetSyncMode(frameNode, DEFAULT_SYNC_LOAD_VALUE);
 }
 
-void SetObjectFit(CJMP_ArkUINodeHandle node, CJMP_ArkUI_Int32 objectFitNumber)
+void SetObjectFit(ArkUINodeHandle node, ArkUI_Int32 objectFitNumber)
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_VOID(frameNode);
@@ -236,7 +236,7 @@ void SetObjectFit(CJMP_ArkUINodeHandle node, CJMP_ArkUI_Int32 objectFitNumber)
     ImageModelNG::SetImageFit(frameNode, objectFitValue);
 }
 
-int32_t GetObjectFit(CJMP_ArkUINodeHandle node)
+int32_t GetObjectFit(ArkUINodeHandle node)
 {
     int32_t defaultObjectFit = static_cast<int32_t>(ImageFit::COVER);
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
@@ -244,28 +244,28 @@ int32_t GetObjectFit(CJMP_ArkUINodeHandle node)
     return static_cast<int32_t>(ImageModelNG::GetObjectFit(frameNode));
 }
 
-void ResetObjectFit(CJMP_ArkUINodeHandle node)
+void ResetObjectFit(ArkUINodeHandle node)
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_VOID(frameNode);
     ImageModelNG::SetImageFit(frameNode, DEFAULT_OBJECT_FIT_VALUE);
 }
 
-void SetFitOriginalSize(CJMP_ArkUINodeHandle node, ArkUI_Bool fitOriginalSizeValue)
+void SetFitOriginalSize(ArkUINodeHandle node, ArkUI_Bool fitOriginalSizeValue)
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_VOID(frameNode);
     ImageModelNG::SetFitOriginSize(frameNode, fitOriginalSizeValue);
 }
 
-void ResetFitOriginalSize(CJMP_ArkUINodeHandle node)
+void ResetFitOriginalSize(ArkUINodeHandle node)
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_VOID(frameNode);
     ImageModelNG::SetFitOriginSize(frameNode, DEFAULT_FIT_ORIGINAL_SIZE);
 }
 
-void SetSourceSize(CJMP_ArkUINodeHandle node, ArkUI_Float32 width, ArkUI_Float32 height)
+void SetSourceSize(ArkUINodeHandle node, ArkUI_Float32 width, ArkUI_Float32 height)
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_VOID(frameNode);
@@ -274,35 +274,35 @@ void SetSourceSize(CJMP_ArkUINodeHandle node, ArkUI_Float32 width, ArkUI_Float32
     ImageModelNG::SetImageSourceSize(frameNode, std::pair<CalcDimension, CalcDimension>(widthObj, heightObj));
 }
 
-void ResetSourceSize(CJMP_ArkUINodeHandle node)
+void ResetSourceSize(ArkUINodeHandle node)
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_VOID(frameNode);
     ImageModelNG::SetImageSourceSize(frameNode, std::pair<CalcDimension, CalcDimension>());
 }
 
-void SetMatchTextDirection(CJMP_ArkUINodeHandle node, ArkUI_Uint32 value)
+void SetMatchTextDirection(ArkUINodeHandle node, ArkUI_Uint32 value)
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_VOID(frameNode);
     ImageModelNG::SetMatchTextDirection(frameNode, static_cast<bool>(value));
 }
 
-void ResetMatchTextDirection(CJMP_ArkUINodeHandle node)
+void ResetMatchTextDirection(ArkUINodeHandle node)
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_VOID(frameNode);
     ImageModelNG::SetMatchTextDirection(frameNode, false);
 }
 
-void SetFillColor(CJMP_ArkUINodeHandle node, ArkUI_Uint32 value)
+void SetFillColor(ArkUINodeHandle node, ArkUI_Uint32 value)
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_VOID(frameNode);
     ImageModelNG::SetImageFill(frameNode, Color(value));
 }
 
-void ResetFillColor(CJMP_ArkUINodeHandle node)
+void ResetFillColor(ArkUINodeHandle node)
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_VOID(frameNode);
@@ -313,7 +313,7 @@ void ResetFillColor(CJMP_ArkUINodeHandle node)
     ImageModelNG::SetImageFill(frameNode, theme->GetFillColor());
 }
 
-void SetAlt(CJMP_ArkUINodeHandle node, const char* src, const char* bundleName, const char* moduleName)
+void SetAlt(ArkUINodeHandle node, const char* src, const char* bundleName, const char* moduleName)
 {
     if (ImageSourceInfo::ResolveURIType(src) == SrcType::NETWORK) {
         return;
@@ -324,7 +324,7 @@ void SetAlt(CJMP_ArkUINodeHandle node, const char* src, const char* bundleName, 
     ImageModelNG::SetAlt(frameNode, ImageSourceInfo { src, bundleName, moduleName });
 }
 
-const char* GetAlt(CJMP_ArkUINodeHandle node)
+const char* GetAlt(ArkUINodeHandle node)
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_RETURN(frameNode, nullptr);
@@ -332,14 +332,14 @@ const char* GetAlt(CJMP_ArkUINodeHandle node)
     return g_strValue.c_str();
 }
 
-void ResetAlt(CJMP_ArkUINodeHandle node)
+void ResetAlt(ArkUINodeHandle node)
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_VOID(frameNode);
     ImageModelNG::ResetImageAlt(frameNode);
 }
 
-void SetImageInterpolation(CJMP_ArkUINodeHandle node, CJMP_ArkUI_Int32 value)
+void SetImageInterpolation(ArkUINodeHandle node, ArkUI_Int32 value)
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_VOID(frameNode);
@@ -350,7 +350,7 @@ void SetImageInterpolation(CJMP_ArkUINodeHandle node, CJMP_ArkUI_Int32 value)
     ImageModelNG::SetImageInterpolation(frameNode, interpolation);
 }
 
-int32_t GetImageInterpolation(CJMP_ArkUINodeHandle node)
+int32_t GetImageInterpolation(ArkUINodeHandle node)
 {
     int32_t defaultInterpolation = static_cast<int32_t>(ImageInterpolation::NONE);
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
@@ -358,14 +358,14 @@ int32_t GetImageInterpolation(CJMP_ArkUINodeHandle node)
     return static_cast<int32_t>(ImageModelNG::GetInterpolation(frameNode));
 }
 
-void ResetImageInterpolation(CJMP_ArkUINodeHandle node)
+void ResetImageInterpolation(ArkUINodeHandle node)
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_VOID(frameNode);
     ImageModelNG::ResetImageInterpolation(frameNode);
 }
 
-void SetColorFilter(CJMP_ArkUINodeHandle node, const ArkUI_Float32* array, int length)
+void SetColorFilter(ArkUINodeHandle node, const ArkUI_Float32* array, int length)
 {
     // CHECK_NULL_VOID(array);
     // if (length != COLOR_FILTER_MATRIX_SIZE) {
@@ -376,7 +376,7 @@ void SetColorFilter(CJMP_ArkUINodeHandle node, const ArkUI_Float32* array, int l
     // ImageModelNG::SetColorFilterMatrix(frameNode, std::vector<float>(array, array + length));
 }
 
-void GetColorFilter(CJMP_ArkUINodeHandle node, ArkUIFilterColorType* colorFilter)
+void GetColorFilter(ArkUINodeHandle node, ArkUIFilterColorType* colorFilter)
 {
     CHECK_NULL_VOID(colorFilter);
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
@@ -390,14 +390,14 @@ void GetColorFilter(CJMP_ArkUINodeHandle node, ArkUIFilterColorType* colorFilter
     }
 }
 
-void ResetColorFilter(CJMP_ArkUINodeHandle node)
+void ResetColorFilter(ArkUINodeHandle node)
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_VOID(frameNode);
     ImageModelNG::SetColorFilterMatrix(frameNode, DEFAULT_COLOR_FILTER);
 }
 
-void SetDrawingColorFilter(CJMP_ArkUINodeHandle node, void* colorFilter)
+void SetDrawingColorFilter(ArkUINodeHandle node, void* colorFilter)
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_VOID(frameNode);
@@ -407,7 +407,7 @@ void SetDrawingColorFilter(CJMP_ArkUINodeHandle node, void* colorFilter)
     ImageModelNG::SetDrawingColorFilter(frameNode, drawingColorFilter);
 }
 
-void* GetDrawingColorFilter(CJMP_ArkUINodeHandle node)
+void* GetDrawingColorFilter(ArkUINodeHandle node)
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_RETURN(frameNode, nullptr);
@@ -419,21 +419,21 @@ void* GetDrawingColorFilter(CJMP_ArkUINodeHandle node)
     return (*filterSptr).get();
 }
 
-void SetImageSyncLoad(CJMP_ArkUINodeHandle node, ArkUI_Bool syncLoadValue)
+void SetImageSyncLoad(ArkUINodeHandle node, ArkUI_Bool syncLoadValue)
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_VOID(frameNode);
     ImageModelNG::SetSyncMode(frameNode, syncLoadValue);
 }
 
-void ResetImageSyncLoad(CJMP_ArkUINodeHandle node)
+void ResetImageSyncLoad(ArkUINodeHandle node)
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_VOID(frameNode);
     ImageModelNG::SetSyncMode(frameNode, DEFAULT_SYNC_LOAD_VALUE);
 }
 
-void SetImageObjectFit(CJMP_ArkUINodeHandle node, CJMP_ArkUI_Int32 objectFitNumber)
+void SetImageObjectFit(ArkUINodeHandle node, ArkUI_Int32 objectFitNumber)
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_VOID(frameNode);
@@ -441,42 +441,42 @@ void SetImageObjectFit(CJMP_ArkUINodeHandle node, CJMP_ArkUI_Int32 objectFitNumb
     ImageModelNG::SetImageFit(frameNode, objectFitValue);
 }
 
-void ResetImageObjectFit(CJMP_ArkUINodeHandle node)
+void ResetImageObjectFit(ArkUINodeHandle node)
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_VOID(frameNode);
     ImageModelNG::SetImageFit(frameNode, DEFAULT_OBJECT_FIT_VALUE);
 }
 
-void SetImageFitOriginalSize(CJMP_ArkUINodeHandle node, ArkUI_Bool fitOriginalSizeValue)
+void SetImageFitOriginalSize(ArkUINodeHandle node, ArkUI_Bool fitOriginalSizeValue)
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_VOID(frameNode);
     ImageModelNG::SetFitOriginSize(frameNode, fitOriginalSizeValue);
 }
 
-void ResetImageFitOriginalSize(CJMP_ArkUINodeHandle node)
+void ResetImageFitOriginalSize(ArkUINodeHandle node)
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_VOID(frameNode);
     ImageModelNG::SetFitOriginSize(frameNode, DEFAULT_FIT_ORIGINAL_SIZE);
 }
 
-void SetImageDraggable(CJMP_ArkUINodeHandle node, ArkUI_Bool value)
+void SetImageDraggable(ArkUINodeHandle node, ArkUI_Bool value)
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_VOID(frameNode);
     ImageModelNG::SetDraggable(frameNode, value);
 }
 
-void ResetImageDraggable(CJMP_ArkUINodeHandle node)
+void ResetImageDraggable(ArkUINodeHandle node)
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_VOID(frameNode);
     ImageModelNG::SetDraggable(frameNode, DEFAULT_DRAGGABLE);
 }
 
-int32_t GetImageDraggable(CJMP_ArkUINodeHandle node)
+int32_t GetImageDraggable(ArkUINodeHandle node)
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_RETURN(frameNode, DEFAULT_DRAGGABLE);
@@ -491,7 +491,7 @@ int32_t GetImageDraggable(CJMP_ArkUINodeHandle node)
  * units[0]: radius unit for TopLeft ,units[1] : radius unit for TopRight
  * units[2]: radius unit for BottomLeft, units[3] : radius unit for TopRight
  */
-void SetImageBorderRadius(CJMP_ArkUINodeHandle node, const ArkUI_Float32* values, const int* units, CJMP_ArkUI_Int32 length)
+void SetImageBorderRadius(ArkUINodeHandle node, const ArkUI_Float32* values, const int* units, ArkUI_Int32 length)
 {
     GetArkUINodeModifiers()->getCommonModifier()->setBorderRadius(node, values, units, length);
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
@@ -499,7 +499,7 @@ void SetImageBorderRadius(CJMP_ArkUINodeHandle node, const ArkUI_Float32* values
     ImageModelNG::SetBackBorder(frameNode);
 }
 
-void ResetImageBorderRadius(CJMP_ArkUINodeHandle node)
+void ResetImageBorderRadius(ArkUINodeHandle node)
 {
     GetArkUINodeModifiers()->getCommonModifier()->resetBorderRadius(node);
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
@@ -507,21 +507,21 @@ void ResetImageBorderRadius(CJMP_ArkUINodeHandle node)
     ImageModelNG::SetBackBorder(frameNode);
 }
 
-void SetImageBorder(CJMP_ArkUINodeHandle node)
+void SetImageBorder(ArkUINodeHandle node)
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_VOID(frameNode);
     ImageModelNG::SetBackBorder(frameNode);
 }
 
-void ResetImageBorder(CJMP_ArkUINodeHandle node)
+void ResetImageBorder(ArkUINodeHandle node)
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_VOID(frameNode);
     ImageModelNG::SetBackBorder(frameNode);
 }
 
-void SetImageOpacity(CJMP_ArkUINodeHandle node, ArkUI_Float32 opacity)
+void SetImageOpacity(ArkUINodeHandle node, ArkUI_Float32 opacity)
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_VOID(frameNode);
@@ -532,28 +532,28 @@ void SetImageOpacity(CJMP_ArkUINodeHandle node, ArkUI_Float32 opacity)
     ViewAbstract::SetOpacity(frameNode, opacityValue);
 }
 
-void ResetImageOpacity(CJMP_ArkUINodeHandle node)
+void ResetImageOpacity(ArkUINodeHandle node)
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_VOID(frameNode);
     ViewAbstract::SetOpacity(frameNode, 0.0f);
 }
 
-void SetEdgeAntialiasing(CJMP_ArkUINodeHandle node, ArkUI_Float32 edgeAntialiasing)
+void SetEdgeAntialiasing(ArkUINodeHandle node, ArkUI_Float32 edgeAntialiasing)
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_VOID(frameNode);
     ImageModelNG::SetSmoothEdge(frameNode, edgeAntialiasing);
 }
 
-void ResetEdgeAntialiasing(CJMP_ArkUINodeHandle node)
+void ResetEdgeAntialiasing(ArkUINodeHandle node)
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_VOID(frameNode);
     ImageModelNG::SetSmoothEdge(frameNode, DEFAULT_IMAGE_EDGE_ANTIALIASING);
 }
 
-void SetResizable(CJMP_ArkUINodeHandle node, const ArkUIStringAndFloat* options)
+void SetResizable(ArkUINodeHandle node, const ArkUIStringAndFloat* options)
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_VOID(frameNode);
@@ -562,42 +562,42 @@ void SetResizable(CJMP_ArkUINodeHandle node, const ArkUIStringAndFloat* options)
     ImageModelNG::SetResizableSlice(frameNode, resizable);
 }
 
-void ResetResizable(CJMP_ArkUINodeHandle node)
+void ResetResizable(ArkUINodeHandle node)
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_VOID(frameNode);
     ImageModelNG::SetResizableSlice(frameNode, DEFAULT_IMAGE_SLICE);
 }
 
-int32_t GetFitOriginalSize(CJMP_ArkUINodeHandle node)
+int32_t GetFitOriginalSize(ArkUINodeHandle node)
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_RETURN(frameNode, DEFAULT_FALSE);
     return ImageModelNG::GetFitOriginalSize(frameNode);
 }
 
-uint32_t GetFillColor(CJMP_ArkUINodeHandle node)
+uint32_t GetFillColor(ArkUINodeHandle node)
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_RETURN(frameNode, ERROR_UINT_CODE);
     return ImageModelNG::GetFillColor(frameNode);
 }
 
-void SetPixelMap(CJMP_ArkUINodeHandle node, void* drawableDescriptor)
+void SetPixelMap(ArkUINodeHandle node, void* drawableDescriptor)
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_VOID(frameNode);
     ImageModelNG::SetPixelMap(frameNode, drawableDescriptor);
 }
 
-void SetPixelMapArray(CJMP_ArkUINodeHandle node, void* animatedDrawableDescriptor)
+void SetPixelMapArray(ArkUINodeHandle node, void* animatedDrawableDescriptor)
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_VOID(frameNode);
     ImageModelNG::SetPixelMapArray(frameNode, animatedDrawableDescriptor);
 }
 
-void SetResourceSrc(CJMP_ArkUINodeHandle node, void* resource)
+void SetResourceSrc(ArkUINodeHandle node, void* resource)
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_VOID(frameNode);
@@ -605,7 +605,7 @@ void SetResourceSrc(CJMP_ArkUINodeHandle node, void* resource)
 }
 
 void SetImageResizable(
-    CJMP_ArkUINodeHandle node, ArkUI_Float32 left, ArkUI_Float32 top, ArkUI_Float32 right, ArkUI_Float32 bottom)
+    ArkUINodeHandle node, ArkUI_Float32 left, ArkUI_Float32 top, ArkUI_Float32 right, ArkUI_Float32 bottom)
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_VOID(frameNode);
@@ -621,7 +621,7 @@ void SetImageResizable(
     ImageModelNG::SetResizableSlice(frameNode, resizable);
 }
 
-void GetImageResizable(CJMP_ArkUINodeHandle node, ArkUI_Float32* arrayValue, CJMP_ArkUI_Int32 size)
+void GetImageResizable(ArkUINodeHandle node, ArkUI_Float32* arrayValue, ArkUI_Int32 size)
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_VOID(frameNode);
@@ -640,7 +640,7 @@ void GetImageResizable(CJMP_ArkUINodeHandle node, ArkUI_Float32* arrayValue, CJM
     }
 }
 
-void SetDynamicRangeMode(CJMP_ArkUINodeHandle node, CJMP_ArkUI_Int32 dynamicRangeMode)
+void SetDynamicRangeMode(ArkUINodeHandle node, ArkUI_Int32 dynamicRangeMode)
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_VOID(frameNode);
@@ -651,7 +651,7 @@ void SetDynamicRangeMode(CJMP_ArkUINodeHandle node, CJMP_ArkUI_Int32 dynamicRang
     ImageModelNG::SetDynamicRangeMode(frameNode, dynamicRangeModeValue);
 }
 
-void SetAltSourceInfo(CJMP_ArkUINodeHandle node, const ArkUIImageSourceInfo* sourceInfo)
+void SetAltSourceInfo(ArkUINodeHandle node, const ArkUIImageSourceInfo* sourceInfo)
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_VOID(frameNode);
@@ -673,14 +673,14 @@ void SetAltSourceInfo(CJMP_ArkUINodeHandle node, const ArkUIImageSourceInfo* sou
     }
 }
 
-void ResetDynamicRangeMode(CJMP_ArkUINodeHandle node)
+void ResetDynamicRangeMode(ArkUINodeHandle node)
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_VOID(frameNode);
     ImageModelNG::SetDynamicRangeMode(frameNode, DynamicRangeMode::STANDARD);
 }
 
-void SetEnhancedImageQuality(CJMP_ArkUINodeHandle node, CJMP_ArkUI_Int32 imageQuality)
+void SetEnhancedImageQuality(ArkUINodeHandle node, ArkUI_Int32 imageQuality)
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_VOID(frameNode);
@@ -691,21 +691,21 @@ void SetEnhancedImageQuality(CJMP_ArkUINodeHandle node, CJMP_ArkUI_Int32 imageQu
     ImageModelNG::SetEnhancedImageQuality(frameNode, imageQualityValue);
 }
 
-void ResetEnhancedImageQuality(CJMP_ArkUINodeHandle node)
+void ResetEnhancedImageQuality(ArkUINodeHandle node)
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_VOID(frameNode);
     ImageModelNG::SetEnhancedImageQuality(frameNode, AIImageQuality::NONE);
 }
 
-void EnableAnalyzer(CJMP_ArkUINodeHandle node, ArkUI_Bool enable)
+void EnableAnalyzer(ArkUINodeHandle node, ArkUI_Bool enable)
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_VOID(frameNode);
     ImageModelNG::EnableAnalyzer(frameNode, enable);
 }
 
-void SetImagePrivacySensitve(CJMP_ArkUINodeHandle node, CJMP_ArkUI_Int32 sensitive)
+void SetImagePrivacySensitve(ArkUINodeHandle node, ArkUI_Int32 sensitive)
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_VOID(frameNode);
@@ -713,7 +713,7 @@ void SetImagePrivacySensitve(CJMP_ArkUINodeHandle node, CJMP_ArkUI_Int32 sensiti
     frameNode->MarkDirtyNode(PROPERTY_UPDATE_MEASURE);
 }
 
-void ResetImagePrivacySensitve(CJMP_ArkUINodeHandle node)
+void ResetImagePrivacySensitve(ArkUINodeHandle node)
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_VOID(frameNode);
@@ -721,28 +721,28 @@ void ResetImagePrivacySensitve(CJMP_ArkUINodeHandle node)
     frameNode->MarkDirtyNode(PROPERTY_UPDATE_MEASURE);
 }
 
-void AnalyzerConfig(CJMP_ArkUINodeHandle node, void* config)
+void AnalyzerConfig(ArkUINodeHandle node, void* config)
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_VOID(frameNode);
     ImageModelNG::SetImageAnalyzerConfig(frameNode, config);
 }
 
-void ResetImageContent(CJMP_ArkUINodeHandle node)
+void ResetImageContent(ArkUINodeHandle node)
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_VOID(frameNode);
     ImageModelNG::ResetImage(frameNode);
 }
 
-void ResetImageSrc(CJMP_ArkUINodeHandle node)
+void ResetImageSrc(ArkUINodeHandle node)
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_VOID(frameNode);
     ImageModelNG::ResetImageSrc(frameNode);
 }
 
-void SetInitialPixelMap(CJMP_ArkUINodeHandle node, ArkUI_Int64 pixelMap)
+void SetInitialPixelMap(ArkUINodeHandle node, ArkUI_Int64 pixelMap)
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_VOID(frameNode);
@@ -752,7 +752,7 @@ void SetInitialPixelMap(CJMP_ArkUINodeHandle node, ArkUI_Int64 pixelMap)
     ImageModelNG::SetInitialPixelMap(frameNode, pixelMapRef);
 }
 
-void SetOnComplete(CJMP_ArkUINodeHandle node, void* callback)
+void SetOnComplete(ArkUINodeHandle node, void* callback)
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_VOID(frameNode);
@@ -764,7 +764,7 @@ void SetOnComplete(CJMP_ArkUINodeHandle node, void* callback)
     }
 }
 
-void SetOnError(CJMP_ArkUINodeHandle node, void* callback)
+void SetOnError(ArkUINodeHandle node, void* callback)
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_VOID(frameNode);
@@ -776,14 +776,14 @@ void SetOnError(CJMP_ArkUINodeHandle node, void* callback)
     }
 }
 
-void ResetOnError(CJMP_ArkUINodeHandle node)
+void ResetOnError(ArkUINodeHandle node)
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_VOID(frameNode);
     ImageModelNG::SetOnError(frameNode, nullptr);
 }
 
-void SetImageOnFinish(CJMP_ArkUINodeHandle node, void* callback)
+void SetImageOnFinish(ArkUINodeHandle node, void* callback)
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_VOID(frameNode);
@@ -795,7 +795,7 @@ void SetImageOnFinish(CJMP_ArkUINodeHandle node, void* callback)
     }
 }
 
-void ResetImageOnFinish(CJMP_ArkUINodeHandle node)
+void ResetImageOnFinish(ArkUINodeHandle node)
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_VOID(frameNode);
@@ -844,12 +844,12 @@ const CJUIImageModifier* GetCJUIImageModifier()
     return &modifier;
 }
 
-void SetImageOnComplete(CJMP_ArkUINodeHandle node, void* extraParam)
+void SetImageOnComplete(ArkUINodeHandle node, void* extraParam)
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_VOID(frameNode);
     auto onEvent = [node, extraParam](const LoadImageSuccessEvent& info) {
-        CJMP_ArkUINodeEvent event;
+        ArkUINodeEvent event;
         event.kind = COMPONENT_ASYNC_EVENT;
         event.extraParam = reinterpret_cast<intptr_t>(extraParam);
         event.componentAsyncEvent.subKind = ON_IMAGE_COMPLETE;
@@ -867,12 +867,12 @@ void SetImageOnComplete(CJMP_ArkUINodeHandle node, void* extraParam)
     ImageModelNG::SetOnComplete(frameNode, std::move(onEvent));
 }
 
-void SetImageOnError(CJMP_ArkUINodeHandle node, void* extraParam)
+void SetImageOnError(ArkUINodeHandle node, void* extraParam)
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_VOID(frameNode);
     auto onEvent = [node, extraParam](const LoadImageFailEvent& info) {
-        CJMP_ArkUINodeEvent event;
+        ArkUINodeEvent event;
         event.kind = COMPONENT_ASYNC_EVENT;
         event.extraParam = reinterpret_cast<intptr_t>(extraParam);
         event.componentAsyncEvent.subKind = ON_IMAGE_ERROR;
@@ -882,12 +882,12 @@ void SetImageOnError(CJMP_ArkUINodeHandle node, void* extraParam)
     ImageModelNG::SetOnError(frameNode, std::move(onEvent));
 }
 
-void SetImageOnSvgPlayFinish(CJMP_ArkUINodeHandle node, void* extraParam)
+void SetImageOnSvgPlayFinish(ArkUINodeHandle node, void* extraParam)
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_VOID(frameNode);
     auto onSvgPlayFinishEvent = [node, extraParam]() {
-        CJMP_ArkUINodeEvent event;
+        ArkUINodeEvent event;
         event.kind = COMPONENT_ASYNC_EVENT;
         event.extraParam = reinterpret_cast<intptr_t>(extraParam);
         event.componentAsyncEvent.subKind = ON_IMAGE_SVG_PLAY_FINISH;
@@ -896,12 +896,12 @@ void SetImageOnSvgPlayFinish(CJMP_ArkUINodeHandle node, void* extraParam)
     ImageModelNG::SetOnSvgPlayFinish(frameNode, std::move(onSvgPlayFinishEvent));
 }
 
-void SetImageOnDownloadProgress(CJMP_ArkUINodeHandle node, void* extraParam)
+void SetImageOnDownloadProgress(ArkUINodeHandle node, void* extraParam)
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_VOID(frameNode);
     auto onDownloadProgress = [node, extraParam](const uint32_t& dlNow, const uint32_t& dlTotal) {
-        CJMP_ArkUINodeEvent event;
+        ArkUINodeEvent event;
         event.kind = COMPONENT_ASYNC_EVENT;
         event.extraParam = reinterpret_cast<intptr_t>(extraParam);
         event.componentAsyncEvent.subKind = ON_IMAGE_DOWNLOAD_PROGRESS;
@@ -912,25 +912,25 @@ void SetImageOnDownloadProgress(CJMP_ArkUINodeHandle node, void* extraParam)
     ImageModelNG::SetOnDownloadProgress(frameNode, std::move(onDownloadProgress));
 }
 
-void ResetImageOnComplete(CJMP_ArkUINodeHandle node)
+void ResetImageOnComplete(ArkUINodeHandle node)
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_VOID(frameNode);
     ImageModelNG::SetOnComplete(frameNode, nullptr);
 }
-void ResetImageOnError(CJMP_ArkUINodeHandle node)
+void ResetImageOnError(ArkUINodeHandle node)
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_VOID(frameNode);
     ImageModelNG::SetOnError(frameNode, nullptr);
 }
-void ResetImageOnSvgPlayFinish(CJMP_ArkUINodeHandle node)
+void ResetImageOnSvgPlayFinish(ArkUINodeHandle node)
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_VOID(frameNode);
     ImageModelNG::SetOnSvgPlayFinish(frameNode, nullptr);
 }
-void ResetImageOnDownloadProgress(CJMP_ArkUINodeHandle node)
+void ResetImageOnDownloadProgress(ArkUINodeHandle node)
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_VOID(frameNode);

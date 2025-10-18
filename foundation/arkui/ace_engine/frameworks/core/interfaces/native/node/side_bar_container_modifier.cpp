@@ -40,7 +40,7 @@ constexpr SideBarPosition DEFAULT_SIDE_BAR_POSITION = SideBarPosition::START;
 constexpr uint32_t DEFAULT_SIDE_BAR_DIVIDER_COLOR = 0x08000000;
 const Dimension DEFAULT_START_MARGIN(0.0, DimensionUnit::VP);
 const Dimension DEFAULT_END_MARGIN(0.0, DimensionUnit::VP);
-void SetSideBarWidth(CJMP_ArkUINodeHandle node, ArkUI_Float32 value, CJMP_ArkUI_Int32 unit)
+void SetSideBarWidth(ArkUINodeHandle node, ArkUI_Float32 value, ArkUI_Int32 unit)
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_VOID(frameNode);
@@ -48,7 +48,7 @@ void SetSideBarWidth(CJMP_ArkUINodeHandle node, ArkUI_Float32 value, CJMP_ArkUI_
     SideBarContainerModelNG::SetSideBarWidth(frameNode, sideBarWidthDimension);
 }
 
-void ResetSideBarWidth(CJMP_ArkUINodeHandle node)
+void ResetSideBarWidth(ArkUINodeHandle node)
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_VOID(frameNode);
@@ -59,7 +59,7 @@ void ResetSideBarWidth(CJMP_ArkUINodeHandle node)
     SideBarContainerModelNG::SetSideBarWidth(frameNode, DEFAULT_SIDE_BAR_WIDTH);
 }
 
-void SetMinSideBarWidth(CJMP_ArkUINodeHandle node, ArkUI_Float32 value, CJMP_ArkUI_Int32 unit)
+void SetMinSideBarWidth(ArkUINodeHandle node, ArkUI_Float32 value, ArkUI_Int32 unit)
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_VOID(frameNode);
@@ -67,7 +67,7 @@ void SetMinSideBarWidth(CJMP_ArkUINodeHandle node, ArkUI_Float32 value, CJMP_Ark
     SideBarContainerModelNG::SetMinSideBarWidth(frameNode, minSideBarWidthDimension);
 }
 
-void ResetMinSideBarWidth(CJMP_ArkUINodeHandle node)
+void ResetMinSideBarWidth(ArkUINodeHandle node)
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_VOID(frameNode);
@@ -79,7 +79,7 @@ void ResetMinSideBarWidth(CJMP_ArkUINodeHandle node)
 }
 
 void SetControlButton(
-    CJMP_ArkUINodeHandle node, const ArkUI_Float32* values, int32_t valueLength, const struct ArkUIIconsStruct* iconsStruct)
+    ArkUINodeHandle node, const ArkUI_Float32* values, int32_t valueLength, const struct ArkUIIconsStruct* iconsStruct)
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_VOID(frameNode);
@@ -104,7 +104,7 @@ void SetControlButton(
     }
 }
 
-void ResetControlButton(CJMP_ArkUINodeHandle node)
+void ResetControlButton(ArkUINodeHandle node)
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_VOID(frameNode);
@@ -120,35 +120,35 @@ void ResetControlButton(CJMP_ArkUINodeHandle node)
     SideBarContainerModelNG::SetControlButtonHeight(frameNode, DEFAULT_CONTROL_BUTTON_HEIGHT);
 }
 
-void SetShowControlButton(CJMP_ArkUINodeHandle node, ArkUI_Bool isShow)
+void SetShowControlButton(ArkUINodeHandle node, ArkUI_Bool isShow)
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_VOID(frameNode);
     SideBarContainerModelNG::SetShowControlButton(frameNode, isShow);
 }
 
-void ResetShowControlButton(CJMP_ArkUINodeHandle node)
+void ResetShowControlButton(ArkUINodeHandle node)
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_VOID(frameNode);
     SideBarContainerModelNG::SetShowControlButton(frameNode, DEFAULT_SHOW_CONTROL_BUTTON);
 }
 
-void SetAutoHide(CJMP_ArkUINodeHandle node, ArkUI_Uint32 value)
+void SetAutoHide(ArkUINodeHandle node, ArkUI_Uint32 value)
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_VOID(frameNode);
     SideBarContainerModelNG::SetAutoHide(frameNode, static_cast<bool>(value));
 }
 
-void ResetAutoHide(CJMP_ArkUINodeHandle node)
+void ResetAutoHide(ArkUINodeHandle node)
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_VOID(frameNode);
     SideBarContainerModelNG::SetAutoHide(frameNode, DEFAULT_AUTO_HIDE);
 }
 
-void SetSideBarContainerMaxSideBarWidth(CJMP_ArkUINodeHandle node, ArkUI_Float32 value, CJMP_ArkUI_Int32 unit)
+void SetSideBarContainerMaxSideBarWidth(ArkUINodeHandle node, ArkUI_Float32 value, ArkUI_Int32 unit)
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_VOID(frameNode);
@@ -156,14 +156,14 @@ void SetSideBarContainerMaxSideBarWidth(CJMP_ArkUINodeHandle node, ArkUI_Float32
     SideBarContainerModelNG::SetMaxSideBarWidth(frameNode, maxSideBarWidthDimension);
 }
 
-void ResetSideBarContainerMaxSideBarWidth(CJMP_ArkUINodeHandle node)
+void ResetSideBarContainerMaxSideBarWidth(ArkUINodeHandle node)
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_VOID(frameNode);
     SideBarContainerModelNG::SetMaxSideBarWidth(frameNode, DEFAULT_SIDE_BAR_CONTAINER_MAX_SIDE_BAR_WIDTH);
 }
 
-void SetSideBarContainerMinContentWidth(CJMP_ArkUINodeHandle node, ArkUI_Float32 value, CJMP_ArkUI_Int32 unit)
+void SetSideBarContainerMinContentWidth(ArkUINodeHandle node, ArkUI_Float32 value, ArkUI_Int32 unit)
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_VOID(frameNode);
@@ -171,35 +171,35 @@ void SetSideBarContainerMinContentWidth(CJMP_ArkUINodeHandle node, ArkUI_Float32
     SideBarContainerModelNG::SetMinContentWidth(frameNode, maxSideBarWidthDimension);
 }
 
-void ResetSideBarContainerMinContentWidth(CJMP_ArkUINodeHandle node)
+void ResetSideBarContainerMinContentWidth(ArkUINodeHandle node)
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_VOID(frameNode);
     SideBarContainerModelNG::SetMinContentWidth(frameNode, -1.0_vp);
 }
 
-void SetSideBarPosition(CJMP_ArkUINodeHandle node, CJMP_ArkUI_Int32 sideBarPosition)
+void SetSideBarPosition(ArkUINodeHandle node, ArkUI_Int32 sideBarPosition)
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_VOID(frameNode);
     SideBarContainerModelNG::SetSideBarPosition(frameNode, static_cast<SideBarPosition>(sideBarPosition));
 }
 
-void ResetSideBarPosition(CJMP_ArkUINodeHandle node)
+void ResetSideBarPosition(ArkUINodeHandle node)
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_VOID(frameNode);
     SideBarContainerModelNG::SetSideBarPosition(frameNode, DEFAULT_SIDE_BAR_POSITION);
 }
 
-void SetShowSideBar(CJMP_ArkUINodeHandle node, ArkUI_Bool isShow)
+void SetShowSideBar(ArkUINodeHandle node, ArkUI_Bool isShow)
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_VOID(frameNode);
     SideBarContainerModelNG::SetShowSideBar(frameNode, isShow);
 }
 
-void ResetShowSideBar(CJMP_ArkUINodeHandle node)
+void ResetShowSideBar(ArkUINodeHandle node)
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_VOID(frameNode);
@@ -207,7 +207,7 @@ void ResetShowSideBar(CJMP_ArkUINodeHandle node)
 }
 
 void SetSideBarContainerDivider(
-    CJMP_ArkUINodeHandle node, const ArkUI_Float32* values, const CJMP_ArkUI_Int32* units, CJMP_ArkUI_Int32 length, ArkUI_Uint32 color)
+    ArkUINodeHandle node, const ArkUI_Float32* values, const ArkUI_Int32* units, ArkUI_Int32 length, ArkUI_Uint32 color)
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_VOID(frameNode);
@@ -225,7 +225,7 @@ void SetSideBarContainerDivider(
     SideBarContainerModelNG::SetDividerEndMargin(frameNode, endMargin);
 }
 
-void ResetSideBarContainerDivider(CJMP_ArkUINodeHandle node)
+void ResetSideBarContainerDivider(ArkUINodeHandle node)
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_VOID(frameNode);

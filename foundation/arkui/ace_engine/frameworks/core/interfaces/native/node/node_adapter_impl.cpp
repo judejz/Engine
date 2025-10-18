@@ -48,7 +48,7 @@ void NativeLazyForEachBuilder::RegisterDataChangeListener(const RefPtr<V2::DataC
     if (lazyForEachNode) {
         auto parent = lazyForEachNode->GetParent();
         if (parent) {
-            event.handle = reinterpret_cast<CJMP_ArkUINodeHandle>(RawPtr(parent));
+            event.handle = reinterpret_cast<ArkUINodeHandle>(RawPtr(parent));
         }
     }
     receiver_(&event);
@@ -94,7 +94,7 @@ LazyForEachChild NativeLazyForEachBuilder::OnGetChildByIndex(
         // For not change C-API receiver
         if (needUpdateEvent_) {
             getIdevent.type = ON_UPDATE_NODE;
-            getIdevent.handle = reinterpret_cast<CJMP_ArkUINodeHandle>(AceType::RawPtr(child.second));
+            getIdevent.handle = reinterpret_cast<ArkUINodeHandle>(AceType::RawPtr(child.second));
             if (!getIdevent.idSet) {
                 getIdevent.id = index;
             }
@@ -132,18 +132,18 @@ void NativeLazyForEachBuilder::OnItemDeleted(UINode* node, const std::string& ke
         .id = std::stoi(key), .idSet = false, .type = ON_REMOVE_NODE_FROM_ADAPTER, .nodeSet = false
     };
     event.extraParam = reinterpret_cast<intptr_t>(userData_);
-    event.handle = reinterpret_cast<CJMP_ArkUINodeHandle>(node);
+    event.handle = reinterpret_cast<ArkUINodeHandle>(node);
     receiver_(&event);
 }
 
-CJMP_ArkUI_Int32 NativeLazyForEachBuilder::GetAllItem(CJMP_ArkUINodeHandle** items, ArkUI_Uint32* size)
+ArkUI_Int32 NativeLazyForEachBuilder::GetAllItem(ArkUINodeHandle** items, ArkUI_Uint32* size)
 {
     std::vector<UINode*> childList;
     GetAllItems(childList);
     *size = childList.size();
-    *items = new CJMP_ArkUINodeHandle[*size];
+    *items = new ArkUINodeHandle[*size];
     for (uint32_t i = 0; i < *size; i++) {
-        (*items)[i] = reinterpret_cast<CJMP_ArkUINodeHandle>(childList[i]);
+        (*items)[i] = reinterpret_cast<ArkUINodeHandle>(childList[i]);
     }
     return ERROR_CODE_NO_ERROR;
 }
@@ -262,13 +262,13 @@ void UINodeAdapter::NotifyItemRemoved(uint32_t start, uint32_t count)
     handle_->builder->NotifyItemRemoved(start, count);
 }
 
-std::vector<CJMP_ArkUINodeHandle> UINodeAdapter::GetAllItems()
+std::vector<ArkUINodeHandle> UINodeAdapter::GetAllItems()
 {
-    std::vector<CJMP_ArkUINodeHandle> items;
+    std::vector<ArkUINodeHandle> items;
     CHECK_NULL_RETURN(handle_, items);
     CHECK_NULL_RETURN(handle_->builder, items);
 
-    CJMP_ArkUINodeHandle* itemArray = nullptr;
+    ArkUINodeHandle* itemArray = nullptr;
     uint32_t size = 0;
     handle_->builder->GetAllItem(&itemArray, &size);
     for (uint32_t i = 0; i < size; i++) {
@@ -309,7 +309,7 @@ void Dispose(ArkUINodeAdapterHandle handle)
     delete handle;
 }
 
-CJMP_ArkUI_Int32 SetTotalNodeCount(ArkUINodeAdapterHandle handle, ArkUI_Uint32 size)
+ArkUI_Int32 SetTotalNodeCount(ArkUINodeAdapterHandle handle, ArkUI_Uint32 size)
 {
     if (handle) {
         handle->builder->SetNodeTotalCount(size);
@@ -326,7 +326,7 @@ ArkUI_Uint32 GetTotalNodeCount(ArkUINodeAdapterHandle handle)
     return 0;
 }
 
-CJMP_ArkUI_Int32 RegisterEventReceiver(
+ArkUI_Int32 RegisterEventReceiver(
     ArkUINodeAdapterHandle handle, void* userData, void (*receiver)(ArkUINodeAdapterEvent* event))
 {
     if (!handle) {
@@ -346,7 +346,7 @@ void UnregisterEventReceiver(ArkUINodeAdapterHandle handle)
     handle->builder->SetReceiver(nullptr);
 }
 
-CJMP_ArkUI_Int32 NotifyItemReloaded(ArkUINodeAdapterHandle handle)
+ArkUI_Int32 NotifyItemReloaded(ArkUINodeAdapterHandle handle)
 {
     if (!handle) {
         return ERROR_CODE_PARAM_INVALID;
@@ -354,7 +354,7 @@ CJMP_ArkUI_Int32 NotifyItemReloaded(ArkUINodeAdapterHandle handle)
     return handle->builder->NotifyItemReloaded();
 }
 
-CJMP_ArkUI_Int32 NotifyItemChanged(ArkUINodeAdapterHandle handle, ArkUI_Uint32 startPosition, ArkUI_Uint32 itemCount)
+ArkUI_Int32 NotifyItemChanged(ArkUINodeAdapterHandle handle, ArkUI_Uint32 startPosition, ArkUI_Uint32 itemCount)
 {
     if (!handle) {
         return ERROR_CODE_PARAM_INVALID;
@@ -362,7 +362,7 @@ CJMP_ArkUI_Int32 NotifyItemChanged(ArkUINodeAdapterHandle handle, ArkUI_Uint32 s
     return handle->builder->NotifyItemChanged(startPosition, itemCount);
 }
 
-CJMP_ArkUI_Int32 NotifyItemRemoved(ArkUINodeAdapterHandle handle, ArkUI_Uint32 startPosition, ArkUI_Uint32 itemCount)
+ArkUI_Int32 NotifyItemRemoved(ArkUINodeAdapterHandle handle, ArkUI_Uint32 startPosition, ArkUI_Uint32 itemCount)
 {
     if (!handle) {
         return ERROR_CODE_PARAM_INVALID;
@@ -370,7 +370,7 @@ CJMP_ArkUI_Int32 NotifyItemRemoved(ArkUINodeAdapterHandle handle, ArkUI_Uint32 s
     return handle->builder->NotifyItemRemoved(startPosition, itemCount);
 }
 
-CJMP_ArkUI_Int32 NotifyItemInserted(ArkUINodeAdapterHandle handle, ArkUI_Uint32 startPosition, ArkUI_Uint32 itemCount)
+ArkUI_Int32 NotifyItemInserted(ArkUINodeAdapterHandle handle, ArkUI_Uint32 startPosition, ArkUI_Uint32 itemCount)
 {
     if (!handle) {
         return ERROR_CODE_PARAM_INVALID;
@@ -378,7 +378,7 @@ CJMP_ArkUI_Int32 NotifyItemInserted(ArkUINodeAdapterHandle handle, ArkUI_Uint32 
     return handle->builder->NotifyItemInserted(startPosition, itemCount);
 }
 
-CJMP_ArkUI_Int32 NotifyItemMoved(ArkUINodeAdapterHandle handle, ArkUI_Uint32 from, ArkUI_Uint32 to)
+ArkUI_Int32 NotifyItemMoved(ArkUINodeAdapterHandle handle, ArkUI_Uint32 from, ArkUI_Uint32 to)
 {
     if (!handle) {
         return ERROR_CODE_PARAM_INVALID;
@@ -386,7 +386,7 @@ CJMP_ArkUI_Int32 NotifyItemMoved(ArkUINodeAdapterHandle handle, ArkUI_Uint32 fro
     return handle->builder->NotifyItemMoved(from, to);
 }
 
-CJMP_ArkUI_Int32 GetAllItem(ArkUINodeAdapterHandle handle, CJMP_ArkUINodeHandle** items, ArkUI_Uint32* size)
+ArkUI_Int32 GetAllItem(ArkUINodeAdapterHandle handle, ArkUINodeHandle** items, ArkUI_Uint32* size)
 {
     if (!handle) {
         return ERROR_CODE_PARAM_INVALID;
@@ -394,7 +394,7 @@ CJMP_ArkUI_Int32 GetAllItem(ArkUINodeAdapterHandle handle, CJMP_ArkUINodeHandle*
     return handle->builder->GetAllItem(items, size);
 }
 
-void AttachHostNode(ArkUINodeAdapterHandle handle, CJMP_ArkUINodeHandle host)
+void AttachHostNode(ArkUINodeAdapterHandle handle, ArkUINodeHandle host)
 {
     CHECK_NULL_VOID(handle);
     CHECK_NULL_VOID(host);
@@ -406,7 +406,7 @@ void AttachHostNode(ArkUINodeAdapterHandle handle, CJMP_ArkUINodeHandle host)
     uiNode->AddChild(handle->node);
 }
 
-void DetachHostNode(CJMP_ArkUINodeHandle host)
+void DetachHostNode(ArkUINodeHandle host)
 {
     CHECK_NULL_VOID(host);
     auto* uiNode = reinterpret_cast<NG::UINode*>(host);
@@ -420,7 +420,7 @@ void DetachHostNode(CJMP_ArkUINodeHandle host)
     handle->node = nullptr;
 }
 
-ArkUINodeAdapterHandle GetNodeAdapter(CJMP_ArkUINodeHandle host)
+ArkUINodeAdapterHandle GetNodeAdapter(ArkUINodeHandle host)
 {
     CHECK_NULL_RETURN(host, nullptr);
     auto* uiNode = reinterpret_cast<NG::UINode*>(host);

@@ -245,7 +245,7 @@ ResourceManager_ErrorCode OH_ResourceManager_GetMediaDataByName(const NativeReso
  * @since 12
  */
 ResourceManager_ErrorCode OH_ResourceManager_GetDrawableDescriptor(const NativeResourceManager *mgr,
-    uint32_t resId, CJMP_ArkUI_DrawableDescriptor **drawableDescriptor, uint32_t density = 0, uint32_t type = 0);
+    uint32_t resId, ArkUI_DrawableDescriptor **drawableDescriptor, uint32_t density = 0, uint32_t type = 0);
 
 /**
  * @brief Obtains the DrawableDescriptor of the media file.
@@ -268,7 +268,7 @@ ResourceManager_ErrorCode OH_ResourceManager_GetDrawableDescriptor(const NativeR
  * @since 12
  */
 ResourceManager_ErrorCode OH_ResourceManager_GetDrawableDescriptorData(const NativeResourceManager *mgr,
-    uint32_t resId, CJMP_ArkUI_DrawableDescriptor **drawableDescriptor, uint32_t density, uint32_t type);
+    uint32_t resId, ArkUI_DrawableDescriptor **drawableDescriptor, uint32_t density, uint32_t type);
 
 /**
  * @brief Obtains the DrawableDescriptor of the media file.
@@ -290,7 +290,7 @@ ResourceManager_ErrorCode OH_ResourceManager_GetDrawableDescriptorData(const Nat
  * @since 12
  */
 ResourceManager_ErrorCode OH_ResourceManager_GetDrawableDescriptorByName(const NativeResourceManager *mgr,
-    const char *resName, CJMP_ArkUI_DrawableDescriptor **drawableDescriptor, uint32_t density = 0, uint32_t type = 0);
+    const char *resName, ArkUI_DrawableDescriptor **drawableDescriptor, uint32_t density = 0, uint32_t type = 0);
 
 /**
  * @brief Obtains the DrawableDescriptor of the media file.
@@ -312,7 +312,7 @@ ResourceManager_ErrorCode OH_ResourceManager_GetDrawableDescriptorByName(const N
  * @since 12
  */
 ResourceManager_ErrorCode OH_ResourceManager_GetDrawableDescriptorDataByName(const NativeResourceManager *mgr,
-    const char *resName, CJMP_ArkUI_DrawableDescriptor **drawableDescriptor, uint32_t density, uint32_t type);
+    const char *resName, ArkUI_DrawableDescriptor **drawableDescriptor, uint32_t density, uint32_t type);
 
 /**
  * @brief Obtains the symbol resource.

@@ -367,7 +367,7 @@ void SearchPattern::HandleTouchableAndHitTestMode()
     auto searchGestureHub = searchEventHub->GetGestureEventHub();
     CHECK_NULL_VOID(searchGestureHub);
     bool searchTouchable = true;
-    CJMP_HitTestMode searchHitTestMode = CJMP_HitTestMode::HTMDEFAULT;
+    HitTestMode searchHitTestMode = HitTestMode::HTMDEFAULT;
     if (searchGestureHub) {
         searchTouchable = searchGestureHub->GetTouchable();
         searchHitTestMode = searchGestureHub->GetHitTestMode();

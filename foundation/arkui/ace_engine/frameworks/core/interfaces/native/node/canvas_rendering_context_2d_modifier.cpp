@@ -26,7 +26,7 @@
 
 namespace OHOS::Ace::NG {
 
-void SetCanvasBeginPath(CJMP_ArkUINodeHandle node)
+void SetCanvasBeginPath(ArkUINodeHandle node)
 {
     TAG_LOGD(AceLogTag::ACE_CANVAS_COMPONENT, "Arkoala SetCanvasBeginPath:node:%{public}p", node);
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
@@ -37,7 +37,7 @@ void SetCanvasBeginPath(CJMP_ArkUINodeHandle node)
     canvasPattern->BeginPath();
 }
 
-void SetCanvasClosePath(CJMP_ArkUINodeHandle node)
+void SetCanvasClosePath(ArkUINodeHandle node)
 {
     TAG_LOGD(AceLogTag::ACE_CANVAS_COMPONENT, "Arkoala SetCanvasClosePath:node:%{public}p", node);
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
@@ -48,7 +48,7 @@ void SetCanvasClosePath(CJMP_ArkUINodeHandle node)
     canvasPattern->ClosePath();
 }
 
-void SetCanvasFill(CJMP_ArkUINodeHandle node, const char* value)
+void SetCanvasFill(ArkUINodeHandle node, const char* value)
 {
     TAG_LOGD(AceLogTag::ACE_CANVAS_COMPONENT, "Arkoala SetCanvasFill:node:%{public}p, value: %{public}s", node, value);
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
@@ -67,7 +67,7 @@ void SetCanvasFill(CJMP_ArkUINodeHandle node, const char* value)
     canvasPattern->Fill();
 }
 
-void SetCanvasMoveTo(CJMP_ArkUINodeHandle node, float x, float y)
+void SetCanvasMoveTo(ArkUINodeHandle node, float x, float y)
 {
     TAG_LOGD(AceLogTag::ACE_CANVAS_COMPONENT, "Arkoala SetCanvasMoveTo:node:%{public}p, x: %{public}f, y: %{public}f",
         node, x, y);
@@ -79,7 +79,7 @@ void SetCanvasMoveTo(CJMP_ArkUINodeHandle node, float x, float y)
     canvasPattern->MoveTo(x, y);
 }
 
-void SetCanvasArc(CJMP_ArkUINodeHandle node, ArkUICanvasArcOptions* options)
+void SetCanvasArc(ArkUINodeHandle node, ArkUICanvasArcOptions* options)
 {
     CHECK_NULL_VOID(options);
     TAG_LOGD(AceLogTag::ACE_CANVAS_COMPONENT, "Arkoala SetCanvasArc:node:%{public}p, x: %{public}f, y: %{public}f, \
@@ -100,7 +100,7 @@ void SetCanvasArc(CJMP_ArkUINodeHandle node, ArkUICanvasArcOptions* options)
     canvasPattern->Arc(param);
 }
 
-void SetCanvasLineTo(CJMP_ArkUINodeHandle node, float x, float y)
+void SetCanvasLineTo(ArkUINodeHandle node, float x, float y)
 {
     TAG_LOGD(AceLogTag::ACE_CANVAS_COMPONENT, "Arkoala SetCanvasLineTo:node:%{public}p, x: %{public}f, y: %{public}f",
         node, x, y);
@@ -112,7 +112,7 @@ void SetCanvasLineTo(CJMP_ArkUINodeHandle node, float x, float y)
     canvasPattern->LineTo(Dimension(x, DimensionUnit::VP).ConvertToPx(), Dimension(y, DimensionUnit::VP).ConvertToPx());
 }
 
-void SetCanvasStrokeStyle(CJMP_ArkUINodeHandle node, int color)
+void SetCanvasStrokeStyle(ArkUINodeHandle node, int color)
 {
     TAG_LOGD(
         AceLogTag::ACE_CANVAS_COMPONENT, "Arkoala SetCanvasStrokStyle:node:%{public}p, color: %{public}d", node, color);
@@ -124,13 +124,13 @@ void SetCanvasStrokeStyle(CJMP_ArkUINodeHandle node, int color)
     canvasPattern->UpdateStrokeColor(Color(color));
 }
 
-CJMP_ArkUI_Int32 GetCanvasStrokeStyle(CJMP_ArkUINodeHandle node)
+ArkUI_Int32 GetCanvasStrokeStyle(ArkUINodeHandle node)
 {
     TAG_LOGD(AceLogTag::ACE_CANVAS_COMPONENT, "Arkoala GetCanvasStrokeStyle STUB");
     return 0xff000000;
 }
 
-void SetCanvasLineWidth(CJMP_ArkUINodeHandle node, float width)
+void SetCanvasLineWidth(ArkUINodeHandle node, float width)
 {
     TAG_LOGD(
         AceLogTag::ACE_CANVAS_COMPONENT, "Arkoala SetCanvasStrokStyle:node:%{public}p, width: %{public}f", node, width);
@@ -142,13 +142,13 @@ void SetCanvasLineWidth(CJMP_ArkUINodeHandle node, float width)
     canvasPattern->UpdateLineWidth(Dimension(width, DimensionUnit::VP).ConvertToPx());
 }
 
-ArkUI_Float32 GetCanvasLineWidth(CJMP_ArkUINodeHandle node)
+ArkUI_Float32 GetCanvasLineWidth(ArkUINodeHandle node)
 {
     TAG_LOGD(AceLogTag::ACE_CANVAS_COMPONENT, "Arkoala GetCanvasLineWidth STUB");
     return 0xff000000;
 }
 
-void SetCanvasStroke(CJMP_ArkUINodeHandle node)
+void SetCanvasStroke(ArkUINodeHandle node)
 {
     TAG_LOGD(AceLogTag::ACE_CANVAS_COMPONENT, "Arkoala SetCanvasStroke:node:%{public}p", node);
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
@@ -159,7 +159,7 @@ void SetCanvasStroke(CJMP_ArkUINodeHandle node)
     canvasPattern->Stroke();
 }
 
-void SetCanvasAntiAlias(CJMP_ArkUINodeHandle node, ArkUI_Bool antialias)
+void SetCanvasAntiAlias(ArkUINodeHandle node, ArkUI_Bool antialias)
 {
     TAG_LOGD(AceLogTag::ACE_CANVAS_COMPONENT, "Arkoala SetCanvasAntiAlias:node:%{public}p, antialias:%{public}d", node,
         antialias);
@@ -171,7 +171,7 @@ void SetCanvasAntiAlias(CJMP_ArkUINodeHandle node, ArkUI_Bool antialias)
     canvasPattern->SetAntiAlias(static_cast<bool>(antialias));
 }
 
-void SetCanvasFillColor(CJMP_ArkUINodeHandle node, int color)
+void SetCanvasFillColor(ArkUINodeHandle node, int color)
 {
     TAG_LOGD(
         AceLogTag::ACE_CANVAS_COMPONENT, "Arkoala SetCanvasFillColor:node:%{public}p, color: %{public}d", node, color);
@@ -183,13 +183,13 @@ void SetCanvasFillColor(CJMP_ArkUINodeHandle node, int color)
     canvasPattern->UpdateFillColor(Color(color));
 }
 
-CJMP_ArkUI_Int32 GetCanvasFillColor(CJMP_ArkUINodeHandle node)
+ArkUI_Int32 GetCanvasFillColor(ArkUINodeHandle node)
 {
     TAG_LOGD(AceLogTag::ACE_CANVAS_COMPONENT, "Arkoala GetCanvasFillColor STUB");
     return 0xff000000;
 }
 
-void SetCanvasGlobalAlpha(CJMP_ArkUINodeHandle node, float alpha)
+void SetCanvasGlobalAlpha(ArkUINodeHandle node, float alpha)
 {
     TAG_LOGD(AceLogTag::ACE_CANVAS_COMPONENT, "Arkoala SetCanvasGlobalAlpha");
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
@@ -200,13 +200,13 @@ void SetCanvasGlobalAlpha(CJMP_ArkUINodeHandle node, float alpha)
     canvasPattern->UpdateGlobalAlpha(alpha);
 }
 
-ArkUI_Float32 GetCanvasGlobalAlpha(CJMP_ArkUINodeHandle node)
+ArkUI_Float32 GetCanvasGlobalAlpha(ArkUINodeHandle node)
 {
     TAG_LOGD(AceLogTag::ACE_CANVAS_COMPONENT, "Arkoala GetCanvasGlobalAlpha STUB");
     return 0;
 }
 
-void SetCanvasFillRect(CJMP_ArkUINodeHandle node, float x, float y, float w, float h)
+void SetCanvasFillRect(ArkUINodeHandle node, float x, float y, float w, float h)
 {
     TAG_LOGD(AceLogTag::ACE_CANVAS_COMPONENT, "Arkoala SetCanvasFillRect 1:node:%{public}p, x: %{public}f, \
         y: %{public}f, w: %{public}f, h: %{public}f",
@@ -221,7 +221,7 @@ void SetCanvasFillRect(CJMP_ArkUINodeHandle node, float x, float y, float w, flo
             Dimension(w, DimensionUnit::VP).ConvertToPx(), Dimension(h, DimensionUnit::VP).ConvertToPx() });
 }
 
-void SetCanvasFillText(CJMP_ArkUINodeHandle node, const char* value, float x, float y, float maxWidth)
+void SetCanvasFillText(ArkUINodeHandle node, const char* value, float x, float y, float maxWidth)
 {
     TAG_LOGD(AceLogTag::ACE_CANVAS_COMPONENT, "Arkoala SetCanvasFillText:node:%{public}p, value:%{public}s, \
         x: %{public}f, y: %{public}f, maxWith: %{public}f",

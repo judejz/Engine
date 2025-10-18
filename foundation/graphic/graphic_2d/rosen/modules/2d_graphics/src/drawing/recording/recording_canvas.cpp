@@ -347,14 +347,14 @@ void RecordingCanvas::DrawImageRect(const Image& image, const Rect& dst, const S
 {
     if (!addDrawOpImmediate_) {
         Rect src(0, 0, image.GetWidth(), image.GetHeight());
-        AddDrawOpDeferred<DrawImageRectOpItem>(image, src, dst, sampling, SrcRectConstraint::CJMP_FAST_SRC_RECT_CONSTRAINT);
+        AddDrawOpDeferred<DrawImageRectOpItem>(image, src, dst, sampling, SrcRectConstraint::FAST_SRC_RECT_CONSTRAINT);
         return;
     }
     opCount++;
     auto imageHandle = CmdListHelper::AddImageToCmdList(*cmdList_, image);
     Rect src(0, 0, image.GetWidth(), image.GetHeight());
     AddDrawOpImmediate<DrawImageRectOpItem::ConstructorHandle>(
-        imageHandle, src, dst, sampling, SrcRectConstraint::CJMP_FAST_SRC_RECT_CONSTRAINT);
+        imageHandle, src, dst, sampling, SrcRectConstraint::FAST_SRC_RECT_CONSTRAINT);
 }
 
 void RecordingCanvas::DrawPicture(const Picture& picture)
@@ -441,12 +441,12 @@ void RecordingCanvas::ClipRoundRect(const Rect& rect, std::vector<Point>& pts, b
 {
     CheckForLazySave();
     RoundRect roundRect = RoundRect(rect, pts);
-    Canvas::ClipRoundRect(roundRect, ClipOp::CJMP_INTERSECT, doAntiAlias);
+    Canvas::ClipRoundRect(roundRect, ClipOp::INTERSECT, doAntiAlias);
     if (!addDrawOpImmediate_) {
-        cmdList_->AddDrawOp(std::make_shared<ClipRoundRectOpItem>(roundRect, ClipOp::CJMP_INTERSECT, doAntiAlias));
+        cmdList_->AddDrawOp(std::make_shared<ClipRoundRectOpItem>(roundRect, ClipOp::INTERSECT, doAntiAlias));
         return;
     }
-    cmdList_->AddDrawOp<ClipRoundRectOpItem::ConstructorHandle>(roundRect, ClipOp::CJMP_INTERSECT, doAntiAlias);
+    cmdList_->AddDrawOp<ClipRoundRectOpItem::ConstructorHandle>(roundRect, ClipOp::INTERSECT, doAntiAlias);
 }
 
 void RecordingCanvas::ClipPath(const Path& path, ClipOp op, bool doAntiAlias)

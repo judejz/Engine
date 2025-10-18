@@ -564,7 +564,7 @@ void ImageModelNG::SetPixelMapArray(FrameNode* frameNode, void* animatedDrawable
 
 void ImageModelNG::SetResource(FrameNode* frameNode, void* resource)
 {
-    auto res = reinterpret_cast<CJMP_ArkUI_Resource*>(resource);
+    auto res = reinterpret_cast<ArkUI_Resource*>(resource);
     CHECK_NULL_VOID(res);
     RefPtr<PixelMap> pixMapPtr;
     auto srcInfo = CreateSourceInfo(res->src, pixMapPtr, res->bundleName, res->moduleName);
@@ -683,7 +683,7 @@ void ImageModelNG::SetAlt(FrameNode* frameNode, const ImageSourceInfo& src)
 void ImageModelNG::SetAltResource(FrameNode* frameNode, void* resource)
 {
     CHECK_NULL_VOID(frameNode);
-    auto res = reinterpret_cast<CJMP_ArkUI_Resource*>(resource);
+    auto res = reinterpret_cast<ArkUI_Resource*>(resource);
     CHECK_NULL_VOID(res);
     RefPtr<PixelMap> pixMapPtr = nullptr;
     auto srcInfo = CreateSourceInfo(res->src, pixMapPtr, res->bundleName, res->moduleName);

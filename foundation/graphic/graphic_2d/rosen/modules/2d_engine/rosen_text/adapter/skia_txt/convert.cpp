@@ -21,7 +21,7 @@ namespace OHOS {
 namespace Rosen {
 namespace AdapterTxt {
 const std::string WGHT_AXIS = "wght";
-constexpr float CJMP_FONT_WEIGHT_MULTIPLE = 100.0;
+constexpr float FONT_WEIGHT_MULTIPLE = 100.0;
 
 std::shared_ptr<OHOS::Rosen::AdapterTxt::FontCollection> Convert(
     const std::shared_ptr<OHOS::Rosen::FontCollection>& fontCollection)
@@ -156,7 +156,7 @@ void SplitTextStyleConvert(SPText::TextStyle& textStyle, const TextStyle& style)
         }
     } else {
         textStyle.fontVariations.SetAxisValue(
-            WGHT_AXIS, (static_cast<float>(style.fontWeight) + 1.0) * CJMP_FONT_WEIGHT_MULTIPLE);
+            WGHT_AXIS, (static_cast<float>(style.fontWeight) + 1.0) * FONT_WEIGHT_MULTIPLE);
     }
 }
 

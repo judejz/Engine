@@ -213,11 +213,11 @@ void TextFieldOverlayModifier::PaintSelection(DrawingContext& context) const
     if (defaultStyle) {
         clipInnerRect = RSRect(paintOffset.GetX(), paintOffset.GetY(),
             paintOffset.GetX() + contentSize_->Get().Width() + textFieldPattern->GetInlinePadding(), clipRectHeight);
-        canvas.ClipRect(clipInnerRect, RSClipOp::CJMP_INTERSECT);
+        canvas.ClipRect(clipInnerRect, RSClipOp::INTERSECT);
     } else {
         clipInnerRect = RSRect(paintOffset.GetX(), 0.0f, paintOffset.GetX() + contentSize_->Get().Width(),
             textFieldPattern->GetFrameRect().Height());
-        canvas.ClipRect(clipInnerRect, RSClipOp::CJMP_INTERSECT);
+        canvas.ClipRect(clipInnerRect, RSClipOp::INTERSECT);
     }
     // for default style, selection height is equal to the content height
     for (const auto& textBox : textBoxes) {
@@ -259,7 +259,7 @@ void TextFieldOverlayModifier::PaintCursor(DrawingContext& context) const
         paintOffset.GetX() + contentSize_->Get().Width() +
             (LessOrEqual(contentSize_->Get().Width(), 0.0) ? cursorWidth_->Get() : 0.0f),
         clipRectHeight);
-    canvas.ClipRect(clipInnerRect, RSClipOp::CJMP_INTERSECT);
+    canvas.ClipRect(clipInnerRect, RSClipOp::INTERSECT);
 
     auto caretRect = textFieldPattern->GetCaretRect();
     float midPosX = caretRect.GetX() + cursorWidth / 2;
@@ -320,11 +320,11 @@ void TextFieldOverlayModifier::PaintPreviewTextDecoration(DrawingContext& contex
     if (defaultStyle) {
         clipInnerRect = RSRect(paintOffset.GetX(), paintOffset.GetY(),
             paintOffset.GetX() + contentSize_->Get().Width() + textFieldPattern->GetInlinePadding(), clipRectHeight);
-        canvas.ClipRect(clipInnerRect, RSClipOp::CJMP_INTERSECT);
+        canvas.ClipRect(clipInnerRect, RSClipOp::INTERSECT);
     } else {
         clipInnerRect = RSRect(paintOffset.GetX(), 0.0f, paintOffset.GetX() + contentSize_->Get().Width(),
             textFieldPattern->GetFrameRect().Height());
-        canvas.ClipRect(clipInnerRect, RSClipOp::CJMP_INTERSECT);
+        canvas.ClipRect(clipInnerRect, RSClipOp::INTERSECT);
     }
 
     auto underlineWidth = textFieldPattern->GetPreviewUnderlineWidth();

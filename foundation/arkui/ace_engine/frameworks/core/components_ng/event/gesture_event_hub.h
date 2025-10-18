@@ -48,7 +48,7 @@ enum class MenuPreviewMode {
 };
 namespace OHOS::Ace::NG {
 
-enum class CJMP_HitTestMode {
+enum class HitTestMode {
     /**
      *  Both self and children respond to the hit test for touch events,
      *  but block hit test of the other nodes which is masked by this node.
@@ -81,7 +81,7 @@ enum class CJMP_HitTestMode {
     HTMTRANSPARENT_SELF,
 };
 
-using TouchInterceptFunc = std::function<NG::CJMP_HitTestMode(TouchEventInfo&)>;
+using TouchInterceptFunc = std::function<NG::HitTestMode(TouchEventInfo&)>;
 
 using ShouldBuiltInRecognizerParallelWithFunc = std::function<RefPtr<NGGestureRecognizer>(
     const RefPtr<NGGestureRecognizer>&, const std::vector<RefPtr<NGGestureRecognizer>>&)>;
@@ -438,12 +438,12 @@ public:
 
     std::string GetHitTestModeStr() const;
 
-    CJMP_HitTestMode GetHitTestMode() const
+    HitTestMode GetHitTestMode() const
     {
         return hitTestMode_;
     }
 
-    void SetHitTestMode(CJMP_HitTestMode hitTestMode)
+    void SetHitTestMode(HitTestMode hitTestMode)
     {
         hitTestMode_ = hitTestMode;
     }
@@ -751,7 +751,7 @@ private:
     // used in bindMenu, need to delete the old callback when bindMenu runs again
     RefPtr<ClickEvent> showMenu_;
 
-    CJMP_HitTestMode hitTestMode_ = CJMP_HitTestMode::HTMDEFAULT;
+    HitTestMode hitTestMode_ = HitTestMode::HTMDEFAULT;
     bool recreateGesture_ = true;
     bool needRecollect_ = false;
     bool isResponseRegion_ = false;

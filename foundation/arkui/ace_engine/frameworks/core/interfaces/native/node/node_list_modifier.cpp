@@ -50,7 +50,7 @@ constexpr int32_t INDEX_0 = 0;
 constexpr int32_t INDEX_1 = 1;
 constexpr int32_t INDEX_2 = 2;
 
-void SetListLanes(CJMP_ArkUINodeHandle node, CJMP_ArkUI_Int32 lanesNum, const struct ArkUIDimensionType* minLengthType,
+void SetListLanes(ArkUINodeHandle node, ArkUI_Int32 lanesNum, const struct ArkUIDimensionType* minLengthType,
     const struct ArkUIDimensionType* maxLengthType, const struct ArkUIDimensionType* gutterType)
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
@@ -75,7 +75,7 @@ void SetListLanes(CJMP_ArkUINodeHandle node, CJMP_ArkUI_Int32 lanesNum, const st
     ListModelNG::SetLaneGutter(frameNode, gutter);
 }
 
-void ResetListLanes(CJMP_ArkUINodeHandle node)
+void ResetListLanes(ArkUINodeHandle node)
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_VOID(frameNode);
@@ -83,49 +83,49 @@ void ResetListLanes(CJMP_ArkUINodeHandle node)
     ListModelNG::SetLaneGutter(frameNode, Dimension(0));
 }
 
-void SetEditMode(CJMP_ArkUINodeHandle node, ArkUI_Bool editMode)
+void SetEditMode(ArkUINodeHandle node, ArkUI_Bool editMode)
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_VOID(frameNode);
     ListModelNG::SetEditMode(frameNode, editMode);
 }
 
-void ResetEditMode(CJMP_ArkUINodeHandle node)
+void ResetEditMode(ArkUINodeHandle node)
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_VOID(frameNode);
     ListModelNG::SetEditMode(frameNode, false);
 }
 
-void SetMultiSelectable(CJMP_ArkUINodeHandle node, ArkUI_Bool selectable)
+void SetMultiSelectable(ArkUINodeHandle node, ArkUI_Bool selectable)
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_VOID(frameNode);
     ListModelNG::SetMultiSelectable(frameNode, selectable);
 }
 
-void ResetMultiSelectable(CJMP_ArkUINodeHandle node)
+void ResetMultiSelectable(ArkUINodeHandle node)
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_VOID(frameNode);
     ListModelNG::SetMultiSelectable(frameNode, false);
 }
 
-void SetChainAnimation(CJMP_ArkUINodeHandle node, ArkUI_Bool chainAnimation)
+void SetChainAnimation(ArkUINodeHandle node, ArkUI_Bool chainAnimation)
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_VOID(frameNode);
     ListModelNG::SetChainAnimation(frameNode, chainAnimation);
 }
 
-void ResetChainAnimation(CJMP_ArkUINodeHandle node)
+void ResetChainAnimation(ArkUINodeHandle node)
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_VOID(frameNode);
     ListModelNG::SetChainAnimation(frameNode, false);
 }
 
-void SetCachedCount(CJMP_ArkUINodeHandle node, CJMP_ArkUI_Int32 cachedCount)
+void SetCachedCount(ArkUINodeHandle node, ArkUI_Int32 cachedCount)
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_VOID(frameNode);
@@ -135,77 +135,77 @@ void SetCachedCount(CJMP_ArkUINodeHandle node, CJMP_ArkUI_Int32 cachedCount)
     ListModelNG::SetCachedCount(frameNode, cachedCount);
 }
 
-void ResetCachedCount(CJMP_ArkUINodeHandle node)
+void ResetCachedCount(ArkUINodeHandle node)
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_VOID(frameNode);
     ListModelNG::SetCachedCount(frameNode, DEFAULT_CACHED_COUNT);
 }
 
-ArkUI_Bool GetEnableScrollInteraction(CJMP_ArkUINodeHandle node)
+ArkUI_Bool GetEnableScrollInteraction(ArkUINodeHandle node)
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_RETURN(frameNode, ERROR_INT_CODE);
     return ListModelNG::GetScrollEnabled(frameNode);
 }
 
-void SetEnableScrollInteraction(CJMP_ArkUINodeHandle node, ArkUI_Bool enableScrollInteraction)
+void SetEnableScrollInteraction(ArkUINodeHandle node, ArkUI_Bool enableScrollInteraction)
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_VOID(frameNode);
     ListModelNG::SetScrollEnabled(frameNode, enableScrollInteraction);
 }
 
-void ResetEnableScrollInteraction(CJMP_ArkUINodeHandle node)
+void ResetEnableScrollInteraction(ArkUINodeHandle node)
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_VOID(frameNode);
     ListModelNG::SetScrollEnabled(frameNode, DEFAULT_SCROLL_ENABLE);
 }
 
-CJMP_ArkUI_Int32 GetSticky(CJMP_ArkUINodeHandle node)
+ArkUI_Int32 GetSticky(ArkUINodeHandle node)
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_RETURN(frameNode, ERROR_INT_CODE);
     return ListModelNG::GetSticky(frameNode);
 }
 
-void SetSticky(CJMP_ArkUINodeHandle node, CJMP_ArkUI_Int32 stickyStyle)
+void SetSticky(ArkUINodeHandle node, ArkUI_Int32 stickyStyle)
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_VOID(frameNode);
     ListModelNG::SetSticky(frameNode, stickyStyle);
 }
 
-void ResetSticky(CJMP_ArkUINodeHandle node)
+void ResetSticky(ArkUINodeHandle node)
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_VOID(frameNode);
     ListModelNG::SetSticky(frameNode, DEFAULT_STICKY_STYLE);
 }
 
-ArkUI_Float32 GetListSpace(CJMP_ArkUINodeHandle node)
+ArkUI_Float32 GetListSpace(ArkUINodeHandle node)
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_RETURN(frameNode, ERROR_INT_CODE);
     return ListModelNG::GetListSpace(frameNode);
 }
 
-void SetListSpace(CJMP_ArkUINodeHandle node, ArkUI_Float32 space)
+void SetListSpace(ArkUINodeHandle node, ArkUI_Float32 space)
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_VOID(frameNode);
     ListModelNG::SetListSpace(frameNode, Dimension(space, DimensionUnit::VP));
 }
 
-void ResetListSpace(CJMP_ArkUINodeHandle node)
+void ResetListSpace(ArkUINodeHandle node)
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_VOID(frameNode);
     ListModelNG::SetListSpace(frameNode, Dimension(0, DimensionUnit::VP));
 }
 
-CJMP_ArkUI_Int32 GetListEdgeEffect(CJMP_ArkUINodeHandle node, CJMP_ArkUI_Int32 (*values)[2])
+ArkUI_Int32 GetListEdgeEffect(ArkUINodeHandle node, ArkUI_Int32 (*values)[2])
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_RETURN(frameNode, ERROR_INT_CODE);
@@ -214,56 +214,56 @@ CJMP_ArkUI_Int32 GetListEdgeEffect(CJMP_ArkUINodeHandle node, CJMP_ArkUI_Int32 (
     return INDEX_2;
 }
 
-void SetListEdgeEffect(CJMP_ArkUINodeHandle node, CJMP_ArkUI_Int32 edgeEffect, ArkUI_Bool alwaysEnabled)
+void SetListEdgeEffect(ArkUINodeHandle node, ArkUI_Int32 edgeEffect, ArkUI_Bool alwaysEnabled)
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_VOID(frameNode);
     ListModelNG::SetEdgeEffect(frameNode, edgeEffect, alwaysEnabled);
 }
 
-void ResetListEdgeEffect(CJMP_ArkUINodeHandle node)
+void ResetListEdgeEffect(ArkUINodeHandle node)
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_VOID(frameNode);
     ListModelNG::SetEdgeEffect(frameNode, DEFAULT_EDGE_EFFECT, false);
 }
 
-CJMP_ArkUI_Int32 GetListDirection(CJMP_ArkUINodeHandle node)
+ArkUI_Int32 GetListDirection(ArkUINodeHandle node)
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_RETURN(frameNode, ERROR_INT_CODE);
     return ListModelNG::GetListDirection(frameNode);
 }
 
-void SetListDirection(CJMP_ArkUINodeHandle node, CJMP_ArkUI_Int32 axis)
+void SetListDirection(ArkUINodeHandle node, ArkUI_Int32 axis)
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_VOID(frameNode);
     ListModelNG::SetListDirection(frameNode, axis);
 }
 
-void ResetListDirection(CJMP_ArkUINodeHandle node)
+void ResetListDirection(ArkUINodeHandle node)
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_VOID(frameNode);
     ListModelNG::SetListDirection(frameNode, DEFAULT_DIRECTION);
 }
 
-ArkUI_Float32 GetListFriction(CJMP_ArkUINodeHandle node)
+ArkUI_Float32 GetListFriction(ArkUINodeHandle node)
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_RETURN(frameNode, ERROR_INT_CODE);
     return ListModelNG::GetListFriction(frameNode);
 }
 
-void SetListFriction(CJMP_ArkUINodeHandle node, ArkUI_Float32 friction)
+void SetListFriction(ArkUINodeHandle node, ArkUI_Float32 friction)
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_VOID(frameNode);
     ListModelNG::SetListFriction(frameNode, friction);
 }
 
-void ResetListFriction(CJMP_ArkUINodeHandle node)
+void ResetListFriction(ArkUINodeHandle node)
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_VOID(frameNode);
@@ -271,16 +271,16 @@ void ResetListFriction(CJMP_ArkUINodeHandle node)
     ListModelNG::SetListFriction(frameNode, friction);
 }
 
-void GetListNestedScroll(CJMP_ArkUINodeHandle node, CJMP_ArkUI_Int32 (*values)[2])
+void GetListNestedScroll(ArkUINodeHandle node, ArkUI_Int32 (*values)[2])
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_VOID(frameNode);
     NestedScrollOptions options = ListModelNG::GetListNestedScroll(frameNode);
-    (*values)[0] = static_cast<CJMP_ArkUI_Int32>(options.forward);
-    (*values)[1] = static_cast<CJMP_ArkUI_Int32>(options.backward);
+    (*values)[0] = static_cast<ArkUI_Int32>(options.forward);
+    (*values)[1] = static_cast<ArkUI_Int32>(options.backward);
 }
 
-void SetListNestedScroll(CJMP_ArkUINodeHandle node, CJMP_ArkUI_Int32 forward, CJMP_ArkUI_Int32 backward)
+void SetListNestedScroll(ArkUINodeHandle node, ArkUI_Int32 forward, ArkUI_Int32 backward)
 {
     NestedScrollOptions opt = {
         .forward = static_cast<NestedScrollMode>(forward),
@@ -291,7 +291,7 @@ void SetListNestedScroll(CJMP_ArkUINodeHandle node, CJMP_ArkUI_Int32 forward, CJ
     ListModelNG::SetListNestedScroll(frameNode, opt);
 }
 
-void ResetListNestedScroll(CJMP_ArkUINodeHandle node)
+void ResetListNestedScroll(ArkUINodeHandle node)
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_VOID(frameNode);
@@ -302,35 +302,35 @@ void ResetListNestedScroll(CJMP_ArkUINodeHandle node)
     ListModelNG::SetListNestedScroll(frameNode, nestedOpt);
 }
 
-CJMP_ArkUI_Int32 GetListScrollBar(CJMP_ArkUINodeHandle node)
+ArkUI_Int32 GetListScrollBar(ArkUINodeHandle node)
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_RETURN(frameNode, ERROR_INT_CODE);
     return ListModelNG::GetListScrollBar(frameNode);
 }
 
-void SetListScrollBar(CJMP_ArkUINodeHandle node, CJMP_ArkUI_Int32 barState)
+void SetListScrollBar(ArkUINodeHandle node, ArkUI_Int32 barState)
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_VOID(frameNode);
     ListModelNG::SetListScrollBar(frameNode, barState);
 }
 
-void ResetListScrollBar(CJMP_ArkUINodeHandle node)
+void ResetListScrollBar(ArkUINodeHandle node)
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_VOID(frameNode);
     ListModelNG::SetListScrollBar(frameNode, DEFAULT_SCROLL_BAR);
 }
 
-ArkUI_Float32 GetListScrollBarWidth(CJMP_ArkUINodeHandle node)
+ArkUI_Float32 GetListScrollBarWidth(ArkUINodeHandle node)
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_RETURN(frameNode, ERROR_INT_CODE);
     return ListModelNG::GetScrollBarWidth(frameNode);
 }
 
-void SetListScrollBarWidth(CJMP_ArkUINodeHandle node, ArkUI_CharPtr value)
+void SetListScrollBarWidth(ArkUINodeHandle node, ArkUI_CharPtr value)
 {
     CHECK_NULL_VOID(value);
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
@@ -338,21 +338,21 @@ void SetListScrollBarWidth(CJMP_ArkUINodeHandle node, ArkUI_CharPtr value)
     ListModelNG::SetListScrollBarWidth(frameNode, value);
 }
 
-void ResetListScrollBarWidth(CJMP_ArkUINodeHandle node)
+void ResetListScrollBarWidth(ArkUINodeHandle node)
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_VOID(frameNode);
     ListModelNG::SetListScrollBarWidth(frameNode, "0vp");
 }
 
-ArkUI_Uint32 GetListScrollBarColor(CJMP_ArkUINodeHandle node)
+ArkUI_Uint32 GetListScrollBarColor(ArkUINodeHandle node)
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_RETURN(frameNode, ERROR_INT_CODE);
     return ListModelNG::GetScrollBarColor(frameNode);
 }
 
-void SetListScrollBarColor(CJMP_ArkUINodeHandle node, ArkUI_CharPtr value)
+void SetListScrollBarColor(ArkUINodeHandle node, ArkUI_CharPtr value)
 {
     CHECK_NULL_VOID(value);
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
@@ -360,70 +360,70 @@ void SetListScrollBarColor(CJMP_ArkUINodeHandle node, ArkUI_CharPtr value)
     ListModelNG::SetListScrollBarColor(frameNode, value);
 }
 
-void ResetListScrollBarColor(CJMP_ArkUINodeHandle node)
+void ResetListScrollBarColor(ArkUINodeHandle node)
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_VOID(frameNode);
     ListModelNG::SetListScrollBarColor(frameNode, "#FF000000");
 }
 
-CJMP_ArkUI_Int32 GetAlignListItem(CJMP_ArkUINodeHandle node)
+ArkUI_Int32 GetAlignListItem(ArkUINodeHandle node)
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_RETURN(frameNode, ERROR_INT_CODE);
     return ListModelNG::GetListItemAlign(frameNode);
 }
 
-void SetAlignListItem(CJMP_ArkUINodeHandle node, CJMP_ArkUI_Int32 listItemAlign)
+void SetAlignListItem(ArkUINodeHandle node, ArkUI_Int32 listItemAlign)
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_VOID(frameNode);
     ListModelNG::SetListItemAlign(frameNode, static_cast<V2::ListItemAlign>(listItemAlign));
 }
 
-void ResetAlignListItem(CJMP_ArkUINodeHandle node)
+void ResetAlignListItem(ArkUINodeHandle node)
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_VOID(frameNode);
     ListModelNG::SetListItemAlign(frameNode, V2::ListItemAlign::START);
 }
 
-void SetScrollSnapAlign(CJMP_ArkUINodeHandle node, CJMP_ArkUI_Int32 scrollSnapAlign)
+void SetScrollSnapAlign(ArkUINodeHandle node, ArkUI_Int32 scrollSnapAlign)
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_VOID(frameNode);
     ListModelNG::SetScrollSnapAlign(frameNode, static_cast<V2::ScrollSnapAlign>(scrollSnapAlign));
 }
 
-void ResetScrollSnapAlign(CJMP_ArkUINodeHandle node)
+void ResetScrollSnapAlign(ArkUINodeHandle node)
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_VOID(frameNode);
     ListModelNG::SetScrollSnapAlign(frameNode, V2::ScrollSnapAlign::NONE);
 }
 
-void SetContentStartOffset(CJMP_ArkUINodeHandle node, ArkUI_Float32 startOffset)
+void SetContentStartOffset(ArkUINodeHandle node, ArkUI_Float32 startOffset)
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_VOID(frameNode);
     ListModelNG::SetContentStartOffset(frameNode, startOffset);
 }
 
-void ResetContentStartOffset(CJMP_ArkUINodeHandle node)
+void ResetContentStartOffset(ArkUINodeHandle node)
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_VOID(frameNode);
     ListModelNG::SetContentStartOffset(frameNode, DEFAULT_OFFSET);
 }
 
-void SetContentEndOffset(CJMP_ArkUINodeHandle node, ArkUI_Float32 endOffset)
+void SetContentEndOffset(ArkUINodeHandle node, ArkUI_Float32 endOffset)
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_VOID(frameNode);
     ListModelNG::SetContentEndOffset(frameNode, endOffset);
 }
 
-void ResetContentEndOffset(CJMP_ArkUINodeHandle node)
+void ResetContentEndOffset(ArkUINodeHandle node)
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_VOID(frameNode);
@@ -431,7 +431,7 @@ void ResetContentEndOffset(CJMP_ArkUINodeHandle node)
 }
 
 void ListSetDivider(
-    CJMP_ArkUINodeHandle node, ArkUI_Uint32 color, const ArkUI_Float32* values, const int32_t* units, CJMP_ArkUI_Int32 length)
+    ArkUINodeHandle node, ArkUI_Uint32 color, const ArkUI_Float32* values, const int32_t* units, ArkUI_Int32 length)
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_VOID(frameNode);
@@ -452,7 +452,7 @@ void ListSetDivider(
     ListModelNG::SetDivider(frameNode, divider);
 }
 
-void ListResetDivider(CJMP_ArkUINodeHandle node)
+void ListResetDivider(ArkUINodeHandle node)
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_VOID(frameNode);
@@ -461,7 +461,7 @@ void ListResetDivider(CJMP_ArkUINodeHandle node)
     ListModelNG::SetDivider(frameNode, divider);
 }
 
-void SetChainAnimationOptions(CJMP_ArkUINodeHandle node, const struct ArkUIChainAnimationOptionsType* chainAnimationOptions)
+void SetChainAnimationOptions(ArkUINodeHandle node, const struct ArkUIChainAnimationOptionsType* chainAnimationOptions)
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_VOID(frameNode);
@@ -479,7 +479,7 @@ void SetChainAnimationOptions(CJMP_ArkUINodeHandle node, const struct ArkUIChain
     ListModelNG::SetChainAnimationOptions(frameNode, options);
 }
 
-void ResetChainAnimationOptions(CJMP_ArkUINodeHandle node)
+void ResetChainAnimationOptions(ArkUINodeHandle node)
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_VOID(frameNode);
@@ -498,7 +498,7 @@ void ResetChainAnimationOptions(CJMP_ArkUINodeHandle node)
     ListModelNG::SetChainAnimationOptions(frameNode, options);
 }
 
-CJMP_ArkUI_Int32 SetNodeAdapter(CJMP_ArkUINodeHandle node, ArkUINodeAdapterHandle handle)
+ArkUI_Int32 SetNodeAdapter(ArkUINodeHandle node, ArkUINodeAdapterHandle handle)
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_RETURN(frameNode, ERROR_CODE_PARAM_INVALID);
@@ -510,52 +510,52 @@ CJMP_ArkUI_Int32 SetNodeAdapter(CJMP_ArkUINodeHandle node, ArkUINodeAdapterHandl
     return ERROR_CODE_NO_ERROR;
 }
 
-void ResetNodeAdapter(CJMP_ArkUINodeHandle node)
+void ResetNodeAdapter(ArkUINodeHandle node)
 {
     NodeAdapter::GetNodeAdapterAPI()->detachHostNode(node);
 }
 
-ArkUINodeAdapterHandle GetNodeAdapter(CJMP_ArkUINodeHandle node)
+ArkUINodeAdapterHandle GetNodeAdapter(ArkUINodeHandle node)
 {
     return NodeAdapter::GetNodeAdapterAPI()->getNodeAdapter(node);
 }
 
-CJMP_ArkUI_Int32 GetCachedCount(CJMP_ArkUINodeHandle node)
+ArkUI_Int32 GetCachedCount(ArkUINodeHandle node)
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_RETURN(frameNode, 1);
     return ListModelNG::GetCachedCount(frameNode);
 }
 
-void SetScrollToIndex(CJMP_ArkUINodeHandle node, CJMP_ArkUI_Int32 index, CJMP_ArkUI_Int32 animation, CJMP_ArkUI_Int32 alignment)
+void SetScrollToIndex(ArkUINodeHandle node, ArkUI_Int32 index, ArkUI_Int32 animation, ArkUI_Int32 alignment)
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_VOID(frameNode);
     ListModelNG::SetScrollToIndex(frameNode, index, animation, alignment);
 }
 
-void SetScrollBy(CJMP_ArkUINodeHandle node, ArkUI_Float64 x, ArkUI_Float64 y)
+void SetScrollBy(ArkUINodeHandle node, ArkUI_Float64 x, ArkUI_Float64 y)
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_VOID(frameNode);
     ListModelNG::SetScrollBy(frameNode, x, y);
 }
 
-void SetInitialIndex(CJMP_ArkUINodeHandle node, CJMP_ArkUI_Int32 index)
+void SetInitialIndex(ArkUINodeHandle node, ArkUI_Int32 index)
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_VOID(frameNode);
     ListModelNG::SetInitialIndex(frameNode, index);
 }
 
-void ResetInitialIndex(CJMP_ArkUINodeHandle node)
+void ResetInitialIndex(ArkUINodeHandle node)
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_VOID(frameNode);
     ListModelNG::SetInitialIndex(frameNode, 0);
 }
 
-void SetListChildrenMainSize(CJMP_ArkUINodeHandle node, ArkUIListChildrenMainSize option, CJMP_ArkUI_Int32 unit)
+void SetListChildrenMainSize(ArkUINodeHandle node, ArkUIListChildrenMainSize option, ArkUI_Int32 unit)
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_VOID(frameNode);
@@ -572,14 +572,14 @@ void SetListChildrenMainSize(CJMP_ArkUINodeHandle node, ArkUIListChildrenMainSiz
     ListModelNG::SetListChildrenMainSize(frameNode, option->defaultMainSize, option->mainSize);
 }
 
-void ResetListChildrenMainSize(CJMP_ArkUINodeHandle node)
+void ResetListChildrenMainSize(ArkUINodeHandle node)
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_VOID(frameNode);
     ListModelNG::ResetListChildrenMainSize(frameNode);
 }
 
-void SetListCloseAllSwipeActions(CJMP_ArkUINodeHandle node, void* userData, void(onFinish)(void* userData))
+void SetListCloseAllSwipeActions(ArkUINodeHandle node, void* userData, void(onFinish)(void* userData))
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_VOID(frameNode);
@@ -592,28 +592,28 @@ void SetListCloseAllSwipeActions(CJMP_ArkUINodeHandle node, void* userData, void
     }
 }
 
-void SetListFlingSpeedLimit(CJMP_ArkUINodeHandle node, ArkUI_Float32 maxSpeed)
+void SetListFlingSpeedLimit(ArkUINodeHandle node, ArkUI_Float32 maxSpeed)
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_VOID(frameNode);
     ListModelNG::SetFlingSpeedLimit(frameNode, maxSpeed);
 }
 
-void ResetListFlingSpeedLimit(CJMP_ArkUINodeHandle node)
+void ResetListFlingSpeedLimit(ArkUINodeHandle node)
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_VOID(frameNode);
     ListModelNG::SetFlingSpeedLimit(frameNode, -1.0);
 }
 
-CJMP_ArkUI_Int32 GetInitialIndex(CJMP_ArkUINodeHandle node)
+ArkUI_Int32 GetInitialIndex(ArkUINodeHandle node)
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_RETURN(frameNode, 0);
     return ListModelNG::GetInitialIndex(frameNode);
 }
 
-void GetlistDivider(CJMP_ArkUINodeHandle node, ArkUIdividerOptions* option, CJMP_ArkUI_Int32 unit)
+void GetlistDivider(ArkUINodeHandle node, ArkUIdividerOptions* option, ArkUI_Int32 unit)
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_VOID(frameNode);
@@ -624,7 +624,7 @@ void GetlistDivider(CJMP_ArkUINodeHandle node, ArkUIdividerOptions* option, CJMP
     option->endMargin = divider.endMargin.GetNativeValue(static_cast<DimensionUnit>(unit));
 }
 
-void SetInitialScroller(CJMP_ArkUINodeHandle node, CJMP_ArkUINodeHandle controller, CJMP_ArkUINodeHandle proxy)
+void SetInitialScroller(ArkUINodeHandle node, ArkUINodeHandle controller, ArkUINodeHandle proxy)
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_VOID(frameNode);
@@ -633,7 +633,7 @@ void SetInitialScroller(CJMP_ArkUINodeHandle node, CJMP_ArkUINodeHandle controll
     ListModelNG::SetScroller(frameNode, listController, listProxy);
 }
 
-void ResetInitialScroller(CJMP_ArkUINodeHandle node)
+void ResetInitialScroller(ArkUINodeHandle node)
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_VOID(frameNode);
@@ -642,14 +642,14 @@ void ResetInitialScroller(CJMP_ArkUINodeHandle node)
     ListModelNG::SetScroller(frameNode, listController, listProxy);
 }
 
-void SetListMaintainVisibleContentPosition(CJMP_ArkUINodeHandle node, ArkUI_Bool enabled)
+void SetListMaintainVisibleContentPosition(ArkUINodeHandle node, ArkUI_Bool enabled)
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_VOID(frameNode);
     ListModelNG::SetListMaintainVisibleContentPosition(frameNode, enabled);
 }
 
-void ResetListMaintainVisibleContentPosition(CJMP_ArkUINodeHandle node)
+void ResetListMaintainVisibleContentPosition(ArkUINodeHandle node)
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_VOID(frameNode);
@@ -697,12 +697,12 @@ const CJUIListModifier* GetCJUIListModifier()
     return &modifier;
 }
 
-void SetOnListScroll(CJMP_ArkUINodeHandle node, void* extraParam)
+void SetOnListScroll(ArkUINodeHandle node, void* extraParam)
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_VOID(frameNode);
     auto onScroll = [node, extraParam](Dimension scrollOffset, ScrollState scrollState) {
-        CJMP_ArkUINodeEvent event;
+        ArkUINodeEvent event;
         event.kind = COMPONENT_ASYNC_EVENT;
         event.extraParam = reinterpret_cast<intptr_t>(extraParam);
         event.componentAsyncEvent.subKind = ON_LIST_SCROLL;
@@ -713,7 +713,7 @@ void SetOnListScroll(CJMP_ArkUINodeHandle node, void* extraParam)
     ListModelNG::SetOnScroll(frameNode, std::move(onScroll));
 }
 
-void SetOnListScrollFrameBegin(CJMP_ArkUINodeHandle node, void* extraParam)
+void SetOnListScrollFrameBegin(ArkUINodeHandle node, void* extraParam)
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_VOID(frameNode);
@@ -721,7 +721,7 @@ void SetOnListScrollFrameBegin(CJMP_ArkUINodeHandle node, void* extraParam)
     auto onScrollFrameBegin = [nodeId, node, extraParam](
                                   const Dimension& offset, const ScrollState& state) -> ScrollFrameResult {
         ScrollFrameResult scrollRes { .offset = offset };
-        CJMP_ArkUINodeEvent event;
+        ArkUINodeEvent event;
         event.kind = COMPONENT_ASYNC_EVENT;
         event.extraParam = reinterpret_cast<intptr_t>(extraParam);
         event.componentAsyncEvent.subKind = ON_LIST_SCROLL_FRAME_BEGIN;
@@ -734,13 +734,13 @@ void SetOnListScrollFrameBegin(CJMP_ArkUINodeHandle node, void* extraParam)
     ListModelNG::SetOnScrollFrameBegin(frameNode, std::move(onScrollFrameBegin));
 }
 
-void SetOnListScrollStart(CJMP_ArkUINodeHandle node, void* extraParam)
+void SetOnListScrollStart(ArkUINodeHandle node, void* extraParam)
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_VOID(frameNode);
     int32_t nodeId = frameNode->GetId();
     auto onScrollStart = [nodeId, node, extraParam]() -> void {
-        CJMP_ArkUINodeEvent event;
+        ArkUINodeEvent event;
         event.kind = COMPONENT_ASYNC_EVENT;
         event.extraParam = reinterpret_cast<intptr_t>(extraParam);
         event.componentAsyncEvent.subKind = ON_LIST_SCROLL_START;
@@ -749,13 +749,13 @@ void SetOnListScrollStart(CJMP_ArkUINodeHandle node, void* extraParam)
     ListModelNG::SetOnScrollStart(frameNode, std::move(onScrollStart));
 }
 
-void SetOnListScrollStop(CJMP_ArkUINodeHandle node, void* extraParam)
+void SetOnListScrollStop(ArkUINodeHandle node, void* extraParam)
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_VOID(frameNode);
     int32_t nodeId = frameNode->GetId();
     auto onScrollStop = [nodeId, node, extraParam]() -> void {
-        CJMP_ArkUINodeEvent event;
+        ArkUINodeEvent event;
         event.kind = COMPONENT_ASYNC_EVENT;
         event.extraParam = reinterpret_cast<intptr_t>(extraParam);
         event.componentAsyncEvent.subKind = ON_LIST_SCROLL_STOP;
@@ -764,7 +764,7 @@ void SetOnListScrollStop(CJMP_ArkUINodeHandle node, void* extraParam)
     ListModelNG::SetOnScrollStop(frameNode, std::move(onScrollStop));
 }
 
-void SetOnListWillScroll(CJMP_ArkUINodeHandle node, void* extraParam)
+void SetOnListWillScroll(ArkUINodeHandle node, void* extraParam)
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_VOID(frameNode);
@@ -772,8 +772,8 @@ void SetOnListWillScroll(CJMP_ArkUINodeHandle node, void* extraParam)
     auto onWillScroll = [nodeId, node, extraParam](const Dimension& offset, const ScrollState& state,
                             ScrollSource source) -> ScrollFrameResult {
         ScrollFrameResult scrollRes { .offset = offset };
-        CJMP_ArkUINodeEvent event;
-        bool usePx = NodeModel::UsePXUnit(reinterpret_cast<CJMP_ArkUI_Node*>(extraParam));
+        ArkUINodeEvent event;
+        bool usePx = NodeModel::UsePXUnit(reinterpret_cast<ArkUI_Node*>(extraParam));
         event.kind = COMPONENT_ASYNC_EVENT;
         event.extraParam = reinterpret_cast<intptr_t>(extraParam);
         event.componentAsyncEvent.subKind = ON_LIST_WILL_SCROLL;
@@ -789,16 +789,16 @@ void SetOnListWillScroll(CJMP_ArkUINodeHandle node, void* extraParam)
     ScrollableModelNG::SetOnWillScroll(frameNode, std::move(onWillScroll));
 }
 
-void SetOnListDidScroll(CJMP_ArkUINodeHandle node, void* extraParam)
+void SetOnListDidScroll(ArkUINodeHandle node, void* extraParam)
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_VOID(frameNode);
     int32_t nodeId = frameNode->GetId();
     auto onDidScroll = [nodeId, node, extraParam](const Dimension& offset, const ScrollState& state) -> void {
-        CJMP_ArkUINodeEvent event;
+        ArkUINodeEvent event;
         event.kind = COMPONENT_ASYNC_EVENT;
         event.extraParam = reinterpret_cast<intptr_t>(extraParam);
-        bool usePx = NodeModel::UsePXUnit(reinterpret_cast<CJMP_ArkUI_Node*>(extraParam));
+        bool usePx = NodeModel::UsePXUnit(reinterpret_cast<ArkUI_Node*>(extraParam));
         event.componentAsyncEvent.subKind = ON_LIST_DID_SCROLL;
         event.componentAsyncEvent.data[0].f32 =
             usePx ? static_cast<float>(offset.ConvertToPx()) : static_cast<float>(offset.Value());
@@ -808,13 +808,13 @@ void SetOnListDidScroll(CJMP_ArkUINodeHandle node, void* extraParam)
     ScrollableModelNG::SetOnDidScroll(frameNode, std::move(onDidScroll));
 }
 
-void SetOnListScrollIndex(CJMP_ArkUINodeHandle node, void* extraParam)
+void SetOnListScrollIndex(ArkUINodeHandle node, void* extraParam)
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_VOID(frameNode);
     int32_t nodeId = frameNode->GetId();
     auto onScrollIndex = [nodeId, node, extraParam](int32_t first, int32_t last, int32_t center) -> void {
-        CJMP_ArkUINodeEvent event;
+        ArkUINodeEvent event;
         event.kind = COMPONENT_ASYNC_EVENT;
         event.extraParam = reinterpret_cast<intptr_t>(extraParam);
         event.componentAsyncEvent.subKind = ON_LIST_SCROLL_INDEX;
@@ -826,12 +826,12 @@ void SetOnListScrollIndex(CJMP_ArkUINodeHandle node, void* extraParam)
     ListModelNG::SetOnScrollIndex(frameNode, std::move(onScrollIndex));
 }
 
-void SetOnListReachStart(CJMP_ArkUINodeHandle node, void* extraParam)
+void SetOnListReachStart(ArkUINodeHandle node, void* extraParam)
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_VOID(frameNode);
     auto onReachStart = [node, extraParam]() -> void {
-        CJMP_ArkUINodeEvent event;
+        ArkUINodeEvent event;
         event.kind = COMPONENT_ASYNC_EVENT;
         event.extraParam = reinterpret_cast<intptr_t>(extraParam);
         event.componentAsyncEvent.subKind = ON_LIST_REACH_START;
@@ -840,12 +840,12 @@ void SetOnListReachStart(CJMP_ArkUINodeHandle node, void* extraParam)
     ListModelNG::SetOnReachStart(frameNode, std::move(onReachStart));
 }
 
-void SetOnListReachEnd(CJMP_ArkUINodeHandle node, void* extraParam)
+void SetOnListReachEnd(ArkUINodeHandle node, void* extraParam)
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_VOID(frameNode);
     auto onReachEnd = [node, extraParam]() -> void {
-        CJMP_ArkUINodeEvent event;
+        ArkUINodeEvent event;
         event.kind = COMPONENT_ASYNC_EVENT;
         event.extraParam = reinterpret_cast<intptr_t>(extraParam);
         event.componentAsyncEvent.subKind = ON_LIST_REACH_END;
@@ -854,55 +854,55 @@ void SetOnListReachEnd(CJMP_ArkUINodeHandle node, void* extraParam)
     ListModelNG::SetOnReachEnd(frameNode, std::move(onReachEnd));
 }
 
-void ResetOnListScroll(CJMP_ArkUINodeHandle node)
+void ResetOnListScroll(ArkUINodeHandle node)
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_VOID(frameNode);
     ListModelNG::SetOnScroll(frameNode, nullptr);
 }
-void ResetOnListScrollIndex(CJMP_ArkUINodeHandle node)
+void ResetOnListScrollIndex(ArkUINodeHandle node)
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_VOID(frameNode);
     ListModelNG::SetOnScrollIndex(frameNode, nullptr);
 }
-void ResetOnListScrollStart(CJMP_ArkUINodeHandle node)
+void ResetOnListScrollStart(ArkUINodeHandle node)
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_VOID(frameNode);
     ListModelNG::SetOnScrollStart(frameNode, nullptr);
 }
-void ResetOnListScrollStop(CJMP_ArkUINodeHandle node)
+void ResetOnListScrollStop(ArkUINodeHandle node)
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_VOID(frameNode);
     ListModelNG::SetOnScrollStop(frameNode, nullptr);
 }
-void ResetOnListScrollFrameBegin(CJMP_ArkUINodeHandle node)
+void ResetOnListScrollFrameBegin(ArkUINodeHandle node)
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_VOID(frameNode);
     ListModelNG::SetOnScrollFrameBegin(frameNode, nullptr);
 }
-void ResetOnListWillScroll(CJMP_ArkUINodeHandle node)
+void ResetOnListWillScroll(ArkUINodeHandle node)
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_VOID(frameNode);
     ScrollableModelNG::SetOnWillScroll(frameNode, nullptr);
 }
-void ResetOnListDidScroll(CJMP_ArkUINodeHandle node)
+void ResetOnListDidScroll(ArkUINodeHandle node)
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_VOID(frameNode);
     ScrollableModelNG::SetOnDidScroll(frameNode, nullptr);
 }
-void ResetOnListReachStart(CJMP_ArkUINodeHandle node)
+void ResetOnListReachStart(ArkUINodeHandle node)
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_VOID(frameNode);
     ListModelNG::SetOnReachStart(frameNode, nullptr);
 }
-void ResetOnListReachEnd(CJMP_ArkUINodeHandle node)
+void ResetOnListReachEnd(ArkUINodeHandle node)
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_VOID(frameNode);

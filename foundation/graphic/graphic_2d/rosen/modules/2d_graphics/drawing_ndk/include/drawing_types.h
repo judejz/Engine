@@ -13,8 +13,8 @@
  * limitations under the License.
  */
 
-#ifndef CJMP_C_INCLUDE_DRAWING_TYPES_H
-#define CJMP_C_INCLUDE_DRAWING_TYPES_H
+#ifndef C_INCLUDE_DRAWING_TYPES_H
+#define C_INCLUDE_DRAWING_TYPES_H
 
 /**
  * @addtogroup Drawing
@@ -51,7 +51,7 @@ extern "C" {
  * @since 8
  * @version 1.0
  */
-typedef struct CJMP_Drawing_Canvas CJMP_Drawing_Canvas;
+typedef struct OH_Drawing_Canvas OH_Drawing_Canvas;
 
 /**
  * @brief Defines a pen, which is used to describe the style and color to outline a shape.
@@ -59,7 +59,7 @@ typedef struct CJMP_Drawing_Canvas CJMP_Drawing_Canvas;
  * @since 8
  * @version 1.0
  */
-typedef struct CJMP_Drawing_Pen CJMP_Drawing_Pen;
+typedef struct OH_Drawing_Pen OH_Drawing_Pen;
 
 /**
  * @brief Defines a region, which is used to represent an enclosed area on the canvas layer.
@@ -67,7 +67,7 @@ typedef struct CJMP_Drawing_Pen CJMP_Drawing_Pen;
  * @since 12
  * @version 1.0
  */
-typedef struct CJMP_Drawing_Region CJMP_Drawing_Region;
+typedef struct OH_Drawing_Region OH_Drawing_Region;
 
 /**
  * @brief Defines as a brush, which is used to describe the style and color to fill in a shape.
@@ -75,7 +75,7 @@ typedef struct CJMP_Drawing_Region CJMP_Drawing_Region;
  * @since 8
  * @version 1.0
  */
-typedef struct CJMP_Drawing_Brush CJMP_Drawing_Brush;
+typedef struct OH_Drawing_Brush OH_Drawing_Brush;
 
 /**
  * @brief Defines a path, which is used to customize various shapes.
@@ -83,7 +83,7 @@ typedef struct CJMP_Drawing_Brush CJMP_Drawing_Brush;
  * @since 8
  * @version 1.0
  */
-typedef struct CJMP_Drawing_Path CJMP_Drawing_Path;
+typedef struct OH_Drawing_Path OH_Drawing_Path;
 
 /**
  * @brief Defines a bitmap, which is a memory that contains the pixel data of a shape.
@@ -91,7 +91,7 @@ typedef struct CJMP_Drawing_Path CJMP_Drawing_Path;
  * @since 8
  * @version 1.0
  */
-typedef struct CJMP_Drawing_Bitmap CJMP_Drawing_Bitmap;
+typedef struct OH_Drawing_Bitmap OH_Drawing_Bitmap;
 
 /**
  * @brief Defines a point, which is used to describe the coordinate point.
@@ -99,7 +99,7 @@ typedef struct CJMP_Drawing_Bitmap CJMP_Drawing_Bitmap;
  * @since 11
  * @version 1.0
  */
-typedef struct CJMP_Drawing_Point CJMP_Drawing_Point;
+typedef struct OH_Drawing_Point OH_Drawing_Point;
 
 /**
  * @brief Define color space to determine color information.
@@ -107,7 +107,7 @@ typedef struct CJMP_Drawing_Point CJMP_Drawing_Point;
  * @since 12
  * @version 1.0
  */
-typedef struct CJMP_Drawing_ColorSpace CJMP_Drawing_ColorSpace;
+typedef struct OH_Drawing_ColorSpace OH_Drawing_ColorSpace;
 
 /**
  * @brief Defines a pixelmap, which is used to wrap real pixelmap supported by image framework.
@@ -115,7 +115,7 @@ typedef struct CJMP_Drawing_ColorSpace CJMP_Drawing_ColorSpace;
  * @since 12
  * @version 1.0
  */
-typedef struct CJMP_Drawing_PixelMap CJMP_Drawing_PixelMap;
+typedef struct OH_Drawing_PixelMap OH_Drawing_PixelMap;
 
 /**
  * @brief Defines a point of 2d.
@@ -126,7 +126,7 @@ typedef struct CJMP_Drawing_PixelMap CJMP_Drawing_PixelMap;
 typedef struct {
     float x;
     float y;
-} CJMP_Drawing_Point2D;
+} OH_Drawing_Point2D;
 
 /**
  * @brief Defines a corner radii, which is on x-axis and y-axis.
@@ -134,7 +134,7 @@ typedef struct {
  * @since 12
  * @version 1.0
  */
-typedef CJMP_Drawing_Point2D CJMP_Drawing_Corner_Radii;
+typedef OH_Drawing_Point2D OH_Drawing_Corner_Radii;
 
 /**
  * @brief Defines a point of 3d, which is used to describe the coordinate point.
@@ -146,7 +146,7 @@ typedef struct {
     float x;
     float y;
     float z;
-} CJMP_Drawing_Point3D;
+} OH_Drawing_Point3D;
 
 /**
  * @brief Defines a pathEffect, which is used to affects stroked paths.
@@ -154,7 +154,7 @@ typedef struct {
  * @since 12
  * @version 1.0
  */
-typedef struct CJMP_Drawing_PathEffect CJMP_Drawing_PathEffect;
+typedef struct OH_Drawing_PathEffect OH_Drawing_PathEffect;
 
 /**
  * @brief Defines a rect, which is used to describe the rectangle.
@@ -162,7 +162,7 @@ typedef struct CJMP_Drawing_PathEffect CJMP_Drawing_PathEffect;
  * @since 11
  * @version 1.0
  */
-typedef struct CJMP_Drawing_Rect CJMP_Drawing_Rect;
+typedef struct OH_Drawing_Rect OH_Drawing_Rect;
 
 /**
  * @brief Defines a roundRect, which is used to describe the round rectangle.
@@ -170,7 +170,7 @@ typedef struct CJMP_Drawing_Rect CJMP_Drawing_Rect;
  * @since 11
  * @version 1.0
  */
-typedef struct CJMP_Drawing_RoundRect CJMP_Drawing_RoundRect;
+typedef struct OH_Drawing_RoundRect OH_Drawing_RoundRect;
 
 /**
  * @brief Defines a matrix, which is used to describe the transforming coordinates.
@@ -178,7 +178,7 @@ typedef struct CJMP_Drawing_RoundRect CJMP_Drawing_RoundRect;
  * @since 11
  * @version 1.0
  */
-typedef struct CJMP_Drawing_Matrix CJMP_Drawing_Matrix;
+typedef struct OH_Drawing_Matrix OH_Drawing_Matrix;
 
 /**
  * @brief Defines a shaderEffect, which is used to describe the source color(s) for what is being drawn.
@@ -186,7 +186,7 @@ typedef struct CJMP_Drawing_Matrix CJMP_Drawing_Matrix;
  * @since 11
  * @version 1.0
  */
-typedef struct CJMP_Drawing_ShaderEffect CJMP_Drawing_ShaderEffect;
+typedef struct OH_Drawing_ShaderEffect OH_Drawing_ShaderEffect;
 
 /**
  * @brief Defines a shadowLayer, which is used to draw shaded parts.
@@ -194,7 +194,7 @@ typedef struct CJMP_Drawing_ShaderEffect CJMP_Drawing_ShaderEffect;
  * @since 12
  * @version 1.0
  */
-typedef struct CJMP_Drawing_ShadowLayer CJMP_Drawing_ShadowLayer;
+typedef struct OH_Drawing_ShadowLayer OH_Drawing_ShadowLayer;
 
 /**
  * @brief Defines a filter, which is used to store maskFilter, colorFilter and imageFilter.
@@ -202,7 +202,7 @@ typedef struct CJMP_Drawing_ShadowLayer CJMP_Drawing_ShadowLayer;
  * @since 11
  * @version 1.0
  */
-typedef struct CJMP_Drawing_Filter CJMP_Drawing_Filter;
+typedef struct OH_Drawing_Filter OH_Drawing_Filter;
 
 /**
  * @brief Defines a maskFilter, which is used to perform transformations on the mask before drawing it.
@@ -210,7 +210,7 @@ typedef struct CJMP_Drawing_Filter CJMP_Drawing_Filter;
  * @since 11
  * @version 1.0
  */
-typedef struct CJMP_Drawing_MaskFilter CJMP_Drawing_MaskFilter;
+typedef struct OH_Drawing_MaskFilter OH_Drawing_MaskFilter;
 
 /**
  * @brief Defines a colorFilter, which is called a color and returns a new color.
@@ -218,7 +218,7 @@ typedef struct CJMP_Drawing_MaskFilter CJMP_Drawing_MaskFilter;
  * @since 11
  * @version 1.0
  */
-typedef struct CJMP_Drawing_ColorFilter CJMP_Drawing_ColorFilter;
+typedef struct OH_Drawing_ColorFilter OH_Drawing_ColorFilter;
 
 /**
  * @brief Defines a font, which is used to describe the font.
@@ -226,7 +226,7 @@ typedef struct CJMP_Drawing_ColorFilter CJMP_Drawing_ColorFilter;
  * @since 11
  * @version 1.0
  */
-typedef struct CJMP_Drawing_Font CJMP_Drawing_Font;
+typedef struct OH_Drawing_Font OH_Drawing_Font;
 
 /**
  * @brief Defines a memoryStream, which is used to describe the memory stream.
@@ -234,7 +234,7 @@ typedef struct CJMP_Drawing_Font CJMP_Drawing_Font;
  * @since 12
  * @version 1.0
  */
-typedef struct CJMP_Drawing_MemoryStream CJMP_Drawing_MemoryStream;
+typedef struct OH_Drawing_MemoryStream OH_Drawing_MemoryStream;
 
 /**
  * @brief Defines a typeface, which is used to describe the typeface.
@@ -242,7 +242,7 @@ typedef struct CJMP_Drawing_MemoryStream CJMP_Drawing_MemoryStream;
  * @since 11
  * @version 1.0
  */
-typedef struct CJMP_Drawing_Typeface CJMP_Drawing_Typeface;
+typedef struct OH_Drawing_Typeface OH_Drawing_Typeface;
 
 /**
  * @brief Defines a textBlob, which combines multiple text runs into an immutable container.
@@ -251,7 +251,7 @@ typedef struct CJMP_Drawing_Typeface CJMP_Drawing_Typeface;
  * @since 11
  * @version 1.0
  */
-typedef struct CJMP_Drawing_TextBlob CJMP_Drawing_TextBlob;
+typedef struct OH_Drawing_TextBlob OH_Drawing_TextBlob;
 
 /**
  * @brief Defines a image, which is used to describe a two dimensional array of pixels to draw.
@@ -259,7 +259,7 @@ typedef struct CJMP_Drawing_TextBlob CJMP_Drawing_TextBlob;
  * @since 12
  * @version 1.0
  */
-typedef struct CJMP_Drawing_Image CJMP_Drawing_Image;
+typedef struct OH_Drawing_Image OH_Drawing_Image;
 
 /**
  * @brief Defines a image filter, which is used to operate on all the color bits of pixels that make up an image.
@@ -267,7 +267,7 @@ typedef struct CJMP_Drawing_Image CJMP_Drawing_Image;
  * @since 12
  * @version 1.0
  */
-typedef struct CJMP_Drawing_ImageFilter CJMP_Drawing_ImageFilter;
+typedef struct OH_Drawing_ImageFilter OH_Drawing_ImageFilter;
 
 /**
  * @brief Defines a sampling options, which is used to describe the sampling mode.
@@ -275,7 +275,7 @@ typedef struct CJMP_Drawing_ImageFilter CJMP_Drawing_ImageFilter;
  * @since 12
  * @version 1.0
  */
-typedef struct CJMP_Drawing_SamplingOptions CJMP_Drawing_SamplingOptions;
+typedef struct OH_Drawing_SamplingOptions OH_Drawing_SamplingOptions;
 
 /**
  * @brief Defines a textBlobBuilder, which is used to build the textBlob.
@@ -283,7 +283,7 @@ typedef struct CJMP_Drawing_SamplingOptions CJMP_Drawing_SamplingOptions;
  * @since 11
  * @version 1.0
  */
-typedef struct CJMP_Drawing_TextBlobBuilder CJMP_Drawing_TextBlobBuilder;
+typedef struct OH_Drawing_TextBlobBuilder OH_Drawing_TextBlobBuilder;
 
 /**
  * @brief Defines a GPU context, which is used to describe the GPU backend context.
@@ -291,7 +291,7 @@ typedef struct CJMP_Drawing_TextBlobBuilder CJMP_Drawing_TextBlobBuilder;
  * @since 12
  * @version 1.0
  */
-typedef struct CJMP_Drawing_GpuContext CJMP_Drawing_GpuContext;
+typedef struct OH_Drawing_GpuContext OH_Drawing_GpuContext;
 
 /**
  * @brief Defines a surface, which is used to manage the pixels that a canvas draws into.
@@ -299,7 +299,7 @@ typedef struct CJMP_Drawing_GpuContext CJMP_Drawing_GpuContext;
  * @since 12
  * @version 1.0
  */
-typedef struct CJMP_Drawing_Surface CJMP_Drawing_Surface;
+typedef struct OH_Drawing_Surface OH_Drawing_Surface;
 
 /**
  * @brief Enumerates storage formats of bitmap pixels.
@@ -309,30 +309,30 @@ typedef struct CJMP_Drawing_Surface CJMP_Drawing_Surface;
  */
 typedef enum {
     /** Unknown format. */
-    CJMP_COLOR_FORMAT_UNKNOWN,
+    COLOR_FORMAT_UNKNOWN,
     /** Each pixel is represented by 8 bits, which together indicate alpha. */
-    CJMP_COLOR_FORMAT_ALPHA_8,
+    COLOR_FORMAT_ALPHA_8,
     /**
      * Each pixel is represented by 16 bits. From the most significant bit to the least significant bit,
      * the first 5 bits indicate red, the subsequent 6 bits indicate green, and the last 5 bits indicate blue.
      */
-    CJMP_COLOR_FORMAT_RGB_565,
+    COLOR_FORMAT_RGB_565,
     /**
      * Each pixel is represented by 16 bits. From the most significant bit to the least significant bit,
      * every 4 bits indicate alpha, red, green, and blue, respectively.
      */
-    CJMP_COLOR_FORMAT_ARGB_4444,
+    COLOR_FORMAT_ARGB_4444,
     /**
      * Each pixel is represented by 32 bits. From the most significant bit to the least significant bit,
      * every 8 bits indicate alpha, red, green, and blue, respectively.
      */
-    CJMP_COLOR_FORMAT_RGBA_8888,
+    COLOR_FORMAT_RGBA_8888,
     /**
      * Each pixel is represented by 32 bits. From the most significant bit to the least significant bit,
      * every 8 bits indicate blue, green, red, and alpha, respectively.
      */
-    CJMP_COLOR_FORMAT_BGRA_8888
-} CJMP_Drawing_ColorFormat;
+    COLOR_FORMAT_BGRA_8888
+} OH_Drawing_ColorFormat;
 
 /**
  * @brief Enumerates alpha formats of bitmap pixels.
@@ -342,14 +342,14 @@ typedef enum {
  */
 typedef enum {
     /** Unknown format. */
-    CJMP_ALPHA_FORMAT_UNKNOWN,
+    ALPHA_FORMAT_UNKNOWN,
     /** The bitmap does not have the alpha component. */
-    CJMP_ALPHA_FORMAT_OPAQUE,
+    ALPHA_FORMAT_OPAQUE,
     /** The color component of each pixel is premultiplied by the alpha component. */
-    CJMP_ALPHA_FORMAT_PREMUL,
+    ALPHA_FORMAT_PREMUL,
     /** The color component of each pixel is not premultiplied by the alpha component. */
-    CJMP_ALPHA_FORMAT_UNPREMUL
-} CJMP_Drawing_AlphaFormat;
+    ALPHA_FORMAT_UNPREMUL
+} OH_Drawing_AlphaFormat;
 
 /**
  * @brief The blending operation generates a new color for the two colors (source, destination).
@@ -372,64 +372,64 @@ typedef enum {
  */
 typedef enum {
     /** r = 0. */
-    CJMP_BLEND_MODE_CLEAR,
+    BLEND_MODE_CLEAR,
     /** r = s. */
-    CJMP_BLEND_MODE_SRC,
+    BLEND_MODE_SRC,
     /** r = d. */
-    CJMP_BLEND_MODE_DST,
+    BLEND_MODE_DST,
     /** r = s + (1-sa)*d. */
-    CJMP_BLEND_MODE_SRC_OVER,
+    BLEND_MODE_SRC_OVER,
     /** r = d + (1-da)*s. */
-    CJMP_BLEND_MODE_DST_OVER,
+    BLEND_MODE_DST_OVER,
     /** r = s * da. */
-    CJMP_BLEND_MODE_SRC_IN,
+    BLEND_MODE_SRC_IN,
     /** r = d * sa. */
-    CJMP_BLEND_MODE_DST_IN,
+    BLEND_MODE_DST_IN,
     /** r = s * (1-da). */
-    CJMP_BLEND_MODE_SRC_OUT,
+    BLEND_MODE_SRC_OUT,
     /** r = d * (1-sa). */
-    CJMP_BLEND_MODE_DST_OUT,
+    BLEND_MODE_DST_OUT,
     /** r = s*da + d*(1-sa). */
-    CJMP_BLEND_MODE_SRC_ATOP,
+    BLEND_MODE_SRC_ATOP,
     /** r = d*sa + s*(1-da). */
-    CJMP_BLEND_MODE_DST_ATOP,
+    BLEND_MODE_DST_ATOP,
     /** r = s*(1-da) + d*(1-sa). */
-    CJMP_BLEND_MODE_XOR,
+    BLEND_MODE_XOR,
     /** r = min(s + d, 1). */
-    CJMP_BLEND_MODE_PLUS,
+    BLEND_MODE_PLUS,
     /** r = s*d. */
-    CJMP_BLEND_MODE_MODULATE,
+    BLEND_MODE_MODULATE,
     /** r = s + d - s*d. */
-    CJMP_BLEND_MODE_SCREEN,
+    BLEND_MODE_SCREEN,
     /** multiply or screen, depending on destination. */
-    CJMP_BLEND_MODE_OVERLAY,
+    BLEND_MODE_OVERLAY,
     /** rc = s + d - max(s*da, d*sa), ra = s + (1-sa)*d. */
-    CJMP_BLEND_MODE_DARKEN,
+    BLEND_MODE_DARKEN,
     /** rc = s + d - min(s*da, d*sa), ra = s + (1-sa)*d. */
-    CJMP_BLEND_MODE_LIGHTEN,
+    BLEND_MODE_LIGHTEN,
     /** brighten destination to reflect source. */
-    CJMP_BLEND_MODE_COLOR_DODGE,
+    BLEND_MODE_COLOR_DODGE,
     /** darken destination to reflect source. */
-    CJMP_BLEND_MODE_COLOR_BURN,
+    BLEND_MODE_COLOR_BURN,
     /** multiply or screen, depending on source. */
-    CJMP_BLEND_MODE_HARD_LIGHT,
+    BLEND_MODE_HARD_LIGHT,
     /** lighten or darken, depending on source. */
-    CJMP_BLEND_MODE_SOFT_LIGHT,
+    BLEND_MODE_SOFT_LIGHT,
     /** rc = s + d - 2*(min(s*da, d*sa)), ra = s + (1-sa)*d. */
-    CJMP_BLEND_MODE_DIFFERENCE,
+    BLEND_MODE_DIFFERENCE,
     /** rc = s + d - two(s*d), ra = s + (1-sa)*d. */
-    CJMP_BLEND_MODE_EXCLUSION,
+    BLEND_MODE_EXCLUSION,
     /** r = s*(1-da) + d*(1-sa) + s*d. */
-    CJMP_BLEND_MODE_MULTIPLY,
+    BLEND_MODE_MULTIPLY,
     /** hue of source with saturation and luminosity of destination. */
-    CJMP_BLEND_MODE_HUE,
+    BLEND_MODE_HUE,
     /** saturation of source with hue and luminosity of destination. */
-    CJMP_BLEND_MODE_SATURATION,
+    BLEND_MODE_SATURATION,
     /** hue and saturation of source with luminosity of destination. */
-    CJMP_BLEND_MODE_COLOR,
+    BLEND_MODE_COLOR,
     /** luminosity of source with hue and saturation of destination. */
-    CJMP_BLEND_MODE_LUMINOSITY,
-} CJMP_Drawing_BlendMode;
+    BLEND_MODE_LUMINOSITY,
+} OH_Drawing_BlendMode;
 
 /**
  * @brief Defines image info struct.
@@ -443,10 +443,10 @@ typedef struct {
     /** storage for height of image */
     int32_t height;
     /** storage for color formats */
-    CJMP_Drawing_ColorFormat colorType;
+    OH_Drawing_ColorFormat colorType;
     /** storage for alpha formats */
-    CJMP_Drawing_AlphaFormat alphaType;
-} CJMP_Drawing_Image_Info;
+    OH_Drawing_AlphaFormat alphaType;
+} OH_Drawing_Image_Info;
 
 /**
  * @brief Defines rectstyle info struct.
@@ -465,7 +465,7 @@ typedef struct {
     double rightBottomRadius;
     /** radius in left bottom of rectstyle */
     double leftBottomRadius;
-} CJMP_Drawing_RectStyle_Info;
+} OH_Drawing_RectStyle_Info;
 
 /**
  * @brief Enumerates text encoding types.
@@ -474,30 +474,30 @@ typedef struct {
  */
 typedef enum {
     /** uses bytes to represent UTF-8 or ASCII */
-    CJMP_TEXT_ENCODING_UTF8,
+    TEXT_ENCODING_UTF8,
     /** uses two byte words to represent most of Unicode */
-    CJMP_TEXT_ENCODING_UTF16,
+    TEXT_ENCODING_UTF16,
     /** uses four byte words to represent all of Unicode */
-    CJMP_TEXT_ENCODING_UTF32,
+    TEXT_ENCODING_UTF32,
     /** uses two byte words to represent glyph indices */
-    CJMP_TEXT_ENCODING_GLYPH_ID,
-} CJMP_Drawing_TextEncoding;
+    TEXT_ENCODING_GLYPH_ID,
+} OH_Drawing_TextEncoding;
 
 /**
- * @brief Defines a CJMP_Drawing_FontMgr, which is used to manage font family.
+ * @brief Defines a OH_Drawing_FontMgr, which is used to manage font family.
  *
  * @since 12
  * @version 1.0
  */
-typedef struct CJMP_Drawing_FontMgr CJMP_Drawing_FontMgr;
+typedef struct OH_Drawing_FontMgr OH_Drawing_FontMgr;
 
 /**
- * @brief Defines a CJMP_Drawing_FontStyleSet, which is used to manage font style.
+ * @brief Defines a OH_Drawing_FontStyleSet, which is used to manage font style.
  *
  * @since 12
  * @version 1.0
  */
-typedef struct CJMP_Drawing_FontStyleSet CJMP_Drawing_FontStyleSet;
+typedef struct OH_Drawing_FontStyleSet OH_Drawing_FontStyleSet;
 
 #ifdef __cplusplus
 }

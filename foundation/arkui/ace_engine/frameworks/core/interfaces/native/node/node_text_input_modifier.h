@@ -21,29 +21,29 @@
 namespace OHOS::Ace::NG::NodeModifier {
 const ArkUITextInputModifier* GetTextInputModifier();
 const CJUITextInputModifier* GetCJUITextInputModifier();
-void SetOnTextInputChange(CJMP_ArkUINodeHandle node, void* extraParam);
-void SetTextInputOnSubmit(CJMP_ArkUINodeHandle node, void* extraParam);
-void SetOnTextInputCut(CJMP_ArkUINodeHandle node, void* extraParam);
-void SetOnTextInputPaste(CJMP_ArkUINodeHandle node, void* extraParam);
-void SetOnTextInputSelectionChange(CJMP_ArkUINodeHandle node, void* extraParam);
-void SetOnTextInputEditChange(CJMP_ArkUINodeHandle node, void* extraParam);
-void SetOnTextInputContentSizeChange(CJMP_ArkUINodeHandle node, void* extraParam);
-void SetOnTextInputInputFilterError(CJMP_ArkUINodeHandle node, void* extraParam);
-void SetTextInputOnTextContentScroll(CJMP_ArkUINodeHandle node, void* extraParam);
+void SetOnTextInputChange(ArkUINodeHandle node, void* extraParam);
+void SetTextInputOnSubmit(ArkUINodeHandle node, void* extraParam);
+void SetOnTextInputCut(ArkUINodeHandle node, void* extraParam);
+void SetOnTextInputPaste(ArkUINodeHandle node, void* extraParam);
+void SetOnTextInputSelectionChange(ArkUINodeHandle node, void* extraParam);
+void SetOnTextInputEditChange(ArkUINodeHandle node, void* extraParam);
+void SetOnTextInputContentSizeChange(ArkUINodeHandle node, void* extraParam);
+void SetOnTextInputInputFilterError(ArkUINodeHandle node, void* extraParam);
+void SetTextInputOnTextContentScroll(ArkUINodeHandle node, void* extraParam);
 
-void ResetOnTextInputChange(CJMP_ArkUINodeHandle node);
-void ResetTextInputOnSubmit(CJMP_ArkUINodeHandle node);
-void ResetOnTextInputCut(CJMP_ArkUINodeHandle node);
-void ResetOnTextInputPaste(CJMP_ArkUINodeHandle node);
-void ResetOnTextInputSelectionChange(CJMP_ArkUINodeHandle node);
-void ResetOnTextInputEditChange(CJMP_ArkUINodeHandle node);
-void ResetOnTextInputContentSizeChange(CJMP_ArkUINodeHandle node);
-void ResetOnTextInputInputFilterError(CJMP_ArkUINodeHandle node);
-void ResetTextInputOnTextContentScroll(CJMP_ArkUINodeHandle node);
+void ResetOnTextInputChange(ArkUINodeHandle node);
+void ResetTextInputOnSubmit(ArkUINodeHandle node);
+void ResetOnTextInputCut(ArkUINodeHandle node);
+void ResetOnTextInputPaste(ArkUINodeHandle node);
+void ResetOnTextInputSelectionChange(ArkUINodeHandle node);
+void ResetOnTextInputEditChange(ArkUINodeHandle node);
+void ResetOnTextInputContentSizeChange(ArkUINodeHandle node);
+void ResetOnTextInputInputFilterError(ArkUINodeHandle node);
+void ResetTextInputOnTextContentScroll(ArkUINodeHandle node);
 
-void SetTextInputOnWillInsert(CJMP_ArkUINodeHandle node, void* extraParam);
-void SetTextInputOnDidInsert(CJMP_ArkUINodeHandle node, void* extraParam);
-void SetTextInputOnWillDelete(CJMP_ArkUINodeHandle node, void* extraParam);
-void SetTextInputOnDidDelete(CJMP_ArkUINodeHandle node, void* extraParam);
+void SetTextInputOnWillInsert(ArkUINodeHandle node, void* extraParam);
+void SetTextInputOnDidInsert(ArkUINodeHandle node, void* extraParam);
+void SetTextInputOnWillDelete(ArkUINodeHandle node, void* extraParam);
+void SetTextInputOnDidDelete(ArkUINodeHandle node, void* extraParam);
 } // namespace OHOS::Ace::NG::NodeModifier
 #endif // FRAMEWORKS_CORE_INTERFACES_NATIVE_NODE_NODE_TEXT_INPUT_MODIFIER_H

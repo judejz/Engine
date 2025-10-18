@@ -22,7 +22,7 @@
 
 namespace OHOS::Ace::NG {
 void SetStartPoint(
-    CJMP_ArkUINodeHandle node, const ArkUI_Float32* pointValues, const CJMP_ArkUI_Int32* pointUnits, const char* pointStr[])
+    ArkUINodeHandle node, const ArkUI_Float32* pointValues, const ArkUI_Int32* pointUnits, const char* pointStr[])
 {
     ShapePoint point;
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
@@ -32,7 +32,7 @@ void SetStartPoint(
     LineModelNG::StartPoint(frameNode, point);
 }
 
-void ResetStartPoint(CJMP_ArkUINodeHandle node)
+void ResetStartPoint(ArkUINodeHandle node)
 {
     ShapePoint point;
     point.first = 0.0_vp;
@@ -43,7 +43,7 @@ void ResetStartPoint(CJMP_ArkUINodeHandle node)
 }
 
 void SetEndPoint(
-    CJMP_ArkUINodeHandle node, const ArkUI_Float32* pointValues, const CJMP_ArkUI_Int32* pointUnits, const char* pointStr[])
+    ArkUINodeHandle node, const ArkUI_Float32* pointValues, const ArkUI_Int32* pointUnits, const char* pointStr[])
 {
     ShapePoint point;
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
@@ -53,7 +53,7 @@ void SetEndPoint(
     LineModelNG::EndPoint(frameNode, point);
 }
 
-void ResetEndPoint(CJMP_ArkUINodeHandle node)
+void ResetEndPoint(ArkUINodeHandle node)
 {
     ShapePoint point;
     point.first = 0.0_vp;

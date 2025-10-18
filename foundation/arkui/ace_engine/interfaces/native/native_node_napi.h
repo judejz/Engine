@@ -33,8 +33,8 @@
  * @since 12
  */
 
-#ifndef CJMP_ARKUI_NATIVE_NODE_NAPI_H
-#define CJMP_ARKUI_NATIVE_NODE_NAPI_H
+#ifndef ARKUI_NATIVE_NODE_NAPI_H
+#define ARKUI_NATIVE_NODE_NAPI_H
 
 #include "napi/native_api.h"
 #include "native_type.h"
@@ -43,7 +43,7 @@
 extern "C" {
 #endif
 
-int32_t OH_ArkUI_GetNodeHandleFromNapiValue(napi_env env, napi_value value, CJMP_ArkUI_NodeHandle* handle);
+int32_t OH_ArkUI_GetNodeHandleFromNapiValue(napi_env env, napi_value value, ArkUI_NodeHandle* handle);
 
 /**
  * @brief 获取ArkTS侧创建的UIContext对象映射到native侧的ArkUI_ContextHandle。
@@ -55,7 +55,7 @@ int32_t OH_ArkUI_GetNodeHandleFromNapiValue(napi_env env, napi_value value, CJMP
  *         401 - 函数参数异常。
  * @since 12
  */
-int32_t OH_ArkUI_GetContextFromNapiValue(napi_env env, napi_value value, CJMP_ArkUI_ContextHandle* context);
+int32_t OH_ArkUI_GetContextFromNapiValue(napi_env env, napi_value value, ArkUI_ContextHandle* context);
 
 /**
  * @brief 获取ArkTS侧创建的NodeContent对象映射到native侧的ArkUI_NodeContentHandle。
@@ -67,7 +67,7 @@ int32_t OH_ArkUI_GetContextFromNapiValue(napi_env env, napi_value value, CJMP_Ar
  *         401 - 函数参数异常。
  * @since 12
  */
-int32_t OH_ArkUI_GetNodeContentFromNapiValue(napi_env env, napi_value value, CJMP_ArkUI_NodeContentHandle* content);
+int32_t OH_ArkUI_GetNodeContentFromNapiValue(napi_env env, napi_value value, ArkUI_NodeContentHandle* content);
 
 /**
  * @brief Obtain the ID of the Navigation component where the node is located.
@@ -77,18 +77,18 @@ int32_t OH_ArkUI_GetNodeContentFromNapiValue(napi_env env, napi_value value, CJM
  *               memory space needs to be allocated by the developer.
  * @param bufferSize The buffer size
  * @param writeLength Indicates the string length actually written to the buffer
- *                    when returning {@link CJMP_ARKUI_ERROR_CODE_NO_ERROR}.
+ *                    when returning {@link ARKUI_ERROR_CODE_NO_ERROR}.
  *                    Indicates the minimum buffer size that can accommodate the target
- *                    when {@link CJMP_ARKUI_ERROR_CODE_BUFFER_SIZE_ERROR} is returned.
+ *                    when {@link ARKUI_ERROR_CODE_BUFFER_SIZE_ERROR} is returned.
  * @return The error code.
- *         {@link CJMP_ARKUI_ERROR_CODE_NO_ERROR} if the operation is successful.
- *         {@link CJMP_ARKUI_ERROR_CODE_PARAM_INVALID} if the node, buffer or writeLength is null.
- *         {@link CJMP_ARKUI_ERROR_CODE_GET_INFO_FAILED} if query information failed,
+ *         {@link ARKUI_ERROR_CODE_NO_ERROR} if the operation is successful.
+ *         {@link ARKUI_ERROR_CODE_PARAM_INVALID} if the node, buffer or writeLength is null.
+ *         {@link ARKUI_ERROR_CODE_GET_INFO_FAILED} if query information failed,
  *         this may be because the node is not in Navigation.
- *         {@link CJMP_ARKUI_ERROR_CODE_BUFFER_SIZE_ERROR} If the buffer size is less than the minimum buffer size.
+ *         {@link ARKUI_ERROR_CODE_BUFFER_SIZE_ERROR} If the buffer size is less than the minimum buffer size.
  * @since 12
  */
-CJMP_ArkUI_ErrorCode OH_ArkUI_GetNavigationId(CJMP_ArkUI_NodeHandle node, char* buffer, int32_t bufferSize, int32_t* writeLength);
+ArkUI_ErrorCode OH_ArkUI_GetNavigationId(ArkUI_NodeHandle node, char* buffer, int32_t bufferSize, int32_t* writeLength);
 
 /**
  * @brief Obtain the name of the NavDestination component where the node is located.
@@ -98,19 +98,19 @@ CJMP_ArkUI_ErrorCode OH_ArkUI_GetNavigationId(CJMP_ArkUI_NodeHandle node, char* 
  *               memory space needs to be allocated by the developer.
  * @param bufferSize The buffer size
  * @param writeLength Indicates the string length actually written to the buffer
- *                    when returning {@link CJMP_ARKUI_ERROR_CODE_NO_ERROR}.
+ *                    when returning {@link ARKUI_ERROR_CODE_NO_ERROR}.
  *                    Indicates the minimum buffer size that can accommodate the target
- *                    when {@link CJMP_ARKUI_ERROR_CODE_BUFFER_SIZE_ERROR} is returned.
+ *                    when {@link ARKUI_ERROR_CODE_BUFFER_SIZE_ERROR} is returned.
  * @return The error code.
- *         {@link CJMP_ARKUI_ERROR_CODE_NO_ERROR} if the operation is successful.
- *         {@link CJMP_ARKUI_ERROR_CODE_PARAM_INVALID} if the node, buffer or writeLength is null.
- *         {@link CJMP_ARKUI_ERROR_CODE_GET_INFO_FAILED} if query information failed,
+ *         {@link ARKUI_ERROR_CODE_NO_ERROR} if the operation is successful.
+ *         {@link ARKUI_ERROR_CODE_PARAM_INVALID} if the node, buffer or writeLength is null.
+ *         {@link ARKUI_ERROR_CODE_GET_INFO_FAILED} if query information failed,
  *         this may be because the node is not in Navigation.
- *         {@link CJMP_ARKUI_ERROR_CODE_BUFFER_SIZE_ERROR} If the buffer size is less than the minimum buffer size.
+ *         {@link ARKUI_ERROR_CODE_BUFFER_SIZE_ERROR} If the buffer size is less than the minimum buffer size.
  * @since 12
  */
-CJMP_ArkUI_ErrorCode OH_ArkUI_GetNavDestinationName(
-    CJMP_ArkUI_NodeHandle node, char* buffer, int32_t bufferSize, int32_t* writeLength);
+ArkUI_ErrorCode OH_ArkUI_GetNavDestinationName(
+    ArkUI_NodeHandle node, char* buffer, int32_t bufferSize, int32_t* writeLength);
 
 /**
  * @brief Based on the given index value, obtain the length of the Navigation stack where the node is located.
@@ -118,13 +118,13 @@ CJMP_ArkUI_ErrorCode OH_ArkUI_GetNavDestinationName(
  * @param node The node.
  * @param length The length of the stack. After the operation succeeds, the result is written back to this parameter.
  * @return The error code.
- *         {@link CJMP_ARKUI_ERROR_CODE_NO_ERROR} if the operation is successful.
- *         {@link CJMP_ARKUI_ERROR_CODE_PARAM_INVALID} if the node or length is null.
- *         {@link CJMP_ARKUI_ERROR_CODE_GET_INFO_FAILED} if query information failed,
+ *         {@link ARKUI_ERROR_CODE_NO_ERROR} if the operation is successful.
+ *         {@link ARKUI_ERROR_CODE_PARAM_INVALID} if the node or length is null.
+ *         {@link ARKUI_ERROR_CODE_GET_INFO_FAILED} if query information failed,
  *         this may be because the node is not in Navigation.
  * @since 12
  */
-CJMP_ArkUI_ErrorCode OH_ArkUI_GetNavStackLength(CJMP_ArkUI_NodeHandle node, int32_t* length);
+ArkUI_ErrorCode OH_ArkUI_GetNavStackLength(ArkUI_NodeHandle node, int32_t* length);
 
 /**
  * @brief Based on the given index value, obtain the page name of the corresponding position
@@ -137,20 +137,20 @@ CJMP_ArkUI_ErrorCode OH_ArkUI_GetNavStackLength(CJMP_ArkUI_NodeHandle node, int3
  *               memory space needs to be allocated by the developer.
  * @param bufferSize The buffer size
  * @param writeLength Indicates the string length actually written to the buffer
- *                    when returning {@link CJMP_ARKUI_ERROR_CODE_NO_ERROR}.
+ *                    when returning {@link ARKUI_ERROR_CODE_NO_ERROR}.
  *                    Indicates the minimum buffer size that can accommodate the target
- *                    when {@link CJMP_ARKUI_ERROR_CODE_BUFFER_SIZE_ERROR} is returned.
+ *                    when {@link ARKUI_ERROR_CODE_BUFFER_SIZE_ERROR} is returned.
  * @return The error code.
- *         {@link CJMP_ARKUI_ERROR_CODE_NO_ERROR} if the operation is successful.
- *         {@link CJMP_ARKUI_ERROR_CODE_PARAM_INVALID} if the node, buffer or writeLength is null.
- *         {@link CJMP_ARKUI_ERROR_CODE_NODE_INDEX_INVALID} if index is an invalid value.
- *         {@link CJMP_ARKUI_ERROR_CODE_GET_INFO_FAILED} if query information failed,
+ *         {@link ARKUI_ERROR_CODE_NO_ERROR} if the operation is successful.
+ *         {@link ARKUI_ERROR_CODE_PARAM_INVALID} if the node, buffer or writeLength is null.
+ *         {@link ARKUI_ERROR_CODE_NODE_INDEX_INVALID} if index is an invalid value.
+ *         {@link ARKUI_ERROR_CODE_GET_INFO_FAILED} if query information failed,
  *         this may be because the node is not in Navigation.
- *         {@link CJMP_ARKUI_ERROR_CODE_BUFFER_SIZE_ERROR} If the buffer size is less than the minimum buffer size.
+ *         {@link ARKUI_ERROR_CODE_BUFFER_SIZE_ERROR} If the buffer size is less than the minimum buffer size.
  * @since 12
  */
-CJMP_ArkUI_ErrorCode OH_ArkUI_GetNavDestinationNameByIndex(
-    CJMP_ArkUI_NodeHandle node, int32_t index, char* buffer, int32_t bufferSize, int32_t* writeLength);
+ArkUI_ErrorCode OH_ArkUI_GetNavDestinationNameByIndex(
+    ArkUI_NodeHandle node, int32_t index, char* buffer, int32_t bufferSize, int32_t* writeLength);
 
 /**
  * @brief Obtain the ID of the NavDestination component where the node is located.
@@ -160,19 +160,19 @@ CJMP_ArkUI_ErrorCode OH_ArkUI_GetNavDestinationNameByIndex(
  *               memory space needs to be allocated by the developer.
  * @param bufferSize The buffer size
  * @param writeLength Indicates the string length actually written to the buffer
- *                    when returning {@link CJMP_ARKUI_ERROR_CODE_NO_ERROR}.
+ *                    when returning {@link ARKUI_ERROR_CODE_NO_ERROR}.
  *                    Indicates the minimum buffer size that can accommodate the target
- *                    when {@link CJMP_ARKUI_ERROR_CODE_BUFFER_SIZE_ERROR} is returned.
+ *                    when {@link ARKUI_ERROR_CODE_BUFFER_SIZE_ERROR} is returned.
  * @return The error code.
- *         {@link CJMP_ARKUI_ERROR_CODE_NO_ERROR} if the operation is successful.
- *         {@link CJMP_ARKUI_ERROR_CODE_PARAM_INVALID} if the node, buffer or writeLength is null.
- *         {@link CJMP_ARKUI_ERROR_CODE_GET_INFO_FAILED} if query information failed,
+ *         {@link ARKUI_ERROR_CODE_NO_ERROR} if the operation is successful.
+ *         {@link ARKUI_ERROR_CODE_PARAM_INVALID} if the node, buffer or writeLength is null.
+ *         {@link ARKUI_ERROR_CODE_GET_INFO_FAILED} if query information failed,
  *         this may be because the node is not in Navigation.
- *         {@link CJMP_ARKUI_ERROR_CODE_BUFFER_SIZE_ERROR} If the buffer size is less than the minimum buffer size.
+ *         {@link ARKUI_ERROR_CODE_BUFFER_SIZE_ERROR} If the buffer size is less than the minimum buffer size.
  * @since 12
  */
-CJMP_ArkUI_ErrorCode OH_ArkUI_GetNavDestinationId(
-    CJMP_ArkUI_NodeHandle node, char* buffer, int32_t bufferSize, int32_t* writeLength);
+ArkUI_ErrorCode OH_ArkUI_GetNavDestinationId(
+    ArkUI_NodeHandle node, char* buffer, int32_t bufferSize, int32_t* writeLength);
 
 /**
  * @brief Obtain the state of the NavDestination component where the node is located.
@@ -180,13 +180,13 @@ CJMP_ArkUI_ErrorCode OH_ArkUI_GetNavDestinationId(
  * @param node The node.
  * @param state The state value of NavDestination is written back into this parameter.
  * @return The error code.
- *         {@link CJMP_ARKUI_ERROR_CODE_NO_ERROR} if the operation is successful.
- *         {@link CJMP_ARKUI_ERROR_CODE_PARAM_INVALID} if the node or state is null.
- *         {@link CJMP_ARKUI_ERROR_CODE_GET_INFO_FAILED} if query information failed,
+ *         {@link ARKUI_ERROR_CODE_NO_ERROR} if the operation is successful.
+ *         {@link ARKUI_ERROR_CODE_PARAM_INVALID} if the node or state is null.
+ *         {@link ARKUI_ERROR_CODE_GET_INFO_FAILED} if query information failed,
  *         this may be because the node is not in Navigation.
  * @since 12
  */
-CJMP_ArkUI_ErrorCode OH_ArkUI_GetNavDestinationState(CJMP_ArkUI_NodeHandle node, CJMP_ArkUI_NavDestinationState* state);
+ArkUI_ErrorCode OH_ArkUI_GetNavDestinationState(ArkUI_NodeHandle node, ArkUI_NavDestinationState* state);
 
 /**
  * @brief Obtain the index of the NavDestination component on the Navigation stack where the node is located.
@@ -194,13 +194,13 @@ CJMP_ArkUI_ErrorCode OH_ArkUI_GetNavDestinationState(CJMP_ArkUI_NodeHandle node,
  * @param node The node.
  * @param index Index value, counted from 0.
  * @return The error code.
- *         {@link CJMP_ARKUI_ERROR_CODE_NO_ERROR} if the operation is successful.
- *         {@link CJMP_ARKUI_ERROR_CODE_PARAM_INVALID} if the node or index is null.
- *         {@link CJMP_ARKUI_ERROR_CODE_GET_INFO_FAILED} if query information failed,
+ *         {@link ARKUI_ERROR_CODE_NO_ERROR} if the operation is successful.
+ *         {@link ARKUI_ERROR_CODE_PARAM_INVALID} if the node or index is null.
+ *         {@link ARKUI_ERROR_CODE_GET_INFO_FAILED} if query information failed,
  *         this may be because the node is not in Navigation.
  * @since 12
  */
-CJMP_ArkUI_ErrorCode OH_ArkUI_GetNavDestinationIndex(CJMP_ArkUI_NodeHandle node, int32_t* index);
+ArkUI_ErrorCode OH_ArkUI_GetNavDestinationIndex(ArkUI_NodeHandle node, int32_t* index);
 
 /**
  * @brief Obtain the parameters of the NavDestination component where the node is located.
@@ -210,7 +210,7 @@ CJMP_ArkUI_ErrorCode OH_ArkUI_GetNavDestinationIndex(CJMP_ArkUI_NodeHandle node,
  *         If a null pointer is returned, it may be because the node is empty or the parameters does not exist.
  * @since 12
  */
-napi_value OH_ArkUI_GetNavDestinationParam(CJMP_ArkUI_NodeHandle node);
+napi_value OH_ArkUI_GetNavDestinationParam(ArkUI_NodeHandle node);
 
 /**
  * @brief Obtain the index of the page where the node resides in the Router page stack.
@@ -218,13 +218,13 @@ napi_value OH_ArkUI_GetNavDestinationParam(CJMP_ArkUI_NodeHandle node);
  * @param node The node.
  * @param index Index value, counted from 1.
  * @return The error code.
- *         {@link CJMP_ARKUI_ERROR_CODE_NO_ERROR} if the operation is successful.
- *         {@link CJMP_ARKUI_ERROR_CODE_PARAM_INVALID} if the node or index is null.
- *         {@link CJMP_ARKUI_ERROR_CODE_GET_INFO_FAILED} if query information failed,
+ *         {@link ARKUI_ERROR_CODE_NO_ERROR} if the operation is successful.
+ *         {@link ARKUI_ERROR_CODE_PARAM_INVALID} if the node or index is null.
+ *         {@link ARKUI_ERROR_CODE_GET_INFO_FAILED} if query information failed,
  *         this may be because the node is not in RouterPage.
  * @since 12
  */
-CJMP_ArkUI_ErrorCode OH_ArkUI_GetRouterPageIndex(CJMP_ArkUI_NodeHandle node, int32_t* index);
+ArkUI_ErrorCode OH_ArkUI_GetRouterPageIndex(ArkUI_NodeHandle node, int32_t* index);
 
 /**
  * @brief Obtain the name of the page where the node is located.
@@ -234,19 +234,19 @@ CJMP_ArkUI_ErrorCode OH_ArkUI_GetRouterPageIndex(CJMP_ArkUI_NodeHandle node, int
  *               memory space needs to be allocated by the developer.
  * @param bufferSize The buffer size
  * @param writeLength Indicates the string length actually written to the buffer
- *                    when returning {@link CJMP_ARKUI_ERROR_CODE_NO_ERROR}.
+ *                    when returning {@link ARKUI_ERROR_CODE_NO_ERROR}.
  *                    Indicates the minimum buffer size that can accommodate the target
- *                    when {@link CJMP_ARKUI_ERROR_CODE_BUFFER_SIZE_ERROR} is returned.
+ *                    when {@link ARKUI_ERROR_CODE_BUFFER_SIZE_ERROR} is returned.
  * @return The error code.
- *         {@link CJMP_ARKUI_ERROR_CODE_NO_ERROR} if the operation is successful.
- *         {@link CJMP_ARKUI_ERROR_CODE_PARAM_INVALID} if the node, buffer or writeLength is null.
- *         {@link CJMP_ARKUI_ERROR_CODE_GET_INFO_FAILED} if query information failed,
+ *         {@link ARKUI_ERROR_CODE_NO_ERROR} if the operation is successful.
+ *         {@link ARKUI_ERROR_CODE_PARAM_INVALID} if the node, buffer or writeLength is null.
+ *         {@link ARKUI_ERROR_CODE_GET_INFO_FAILED} if query information failed,
  *         this may be because the node is not in RouterPage.
- *         {@link CJMP_ARKUI_ERROR_CODE_BUFFER_SIZE_ERROR} If the buffer size is less than the minimum buffer size.
+ *         {@link ARKUI_ERROR_CODE_BUFFER_SIZE_ERROR} If the buffer size is less than the minimum buffer size.
  * @since 12
  */
-CJMP_ArkUI_ErrorCode OH_ArkUI_GetRouterPageName(
-    CJMP_ArkUI_NodeHandle node, char* buffer, int32_t bufferSize, int32_t* writeLength);
+ArkUI_ErrorCode OH_ArkUI_GetRouterPageName(
+    ArkUI_NodeHandle node, char* buffer, int32_t bufferSize, int32_t* writeLength);
 
 /**
  * @brief Obtain the path of the page where the node is located.
@@ -256,32 +256,32 @@ CJMP_ArkUI_ErrorCode OH_ArkUI_GetRouterPageName(
  *               memory space needs to be allocated by the developer.
  * @param bufferSize The buffer size
  * @param writeLength Indicates the string length actually written to the buffer
- *                    when returning {@link CJMP_ARKUI_ERROR_CODE_NO_ERROR}.
+ *                    when returning {@link ARKUI_ERROR_CODE_NO_ERROR}.
  *                    Indicates the minimum buffer size that can accommodate the target
- *                    when {@link CJMP_ARKUI_ERROR_CODE_BUFFER_SIZE_ERROR} is returned.
+ *                    when {@link ARKUI_ERROR_CODE_BUFFER_SIZE_ERROR} is returned.
  * @return The error code.
- *         {@link CJMP_ARKUI_ERROR_CODE_NO_ERROR} if the operation is successful.
- *         {@link CJMP_ARKUI_ERROR_CODE_PARAM_INVALID} if the node, buffer or writeLength is null.
- *         {@link CJMP_ARKUI_ERROR_CODE_GET_INFO_FAILED} if query information failed,
+ *         {@link ARKUI_ERROR_CODE_NO_ERROR} if the operation is successful.
+ *         {@link ARKUI_ERROR_CODE_PARAM_INVALID} if the node, buffer or writeLength is null.
+ *         {@link ARKUI_ERROR_CODE_GET_INFO_FAILED} if query information failed,
  *         this may be because the node is not in RouterPage.
- *         {@link CJMP_ARKUI_ERROR_CODE_BUFFER_SIZE_ERROR} If the buffer size is less than the minimum buffer size.
+ *         {@link ARKUI_ERROR_CODE_BUFFER_SIZE_ERROR} If the buffer size is less than the minimum buffer size.
  * @since 12
  */
-CJMP_ArkUI_ErrorCode OH_ArkUI_GetRouterPagePath(
-    CJMP_ArkUI_NodeHandle node, char* buffer, int32_t bufferSize, int32_t* writeLength);
+ArkUI_ErrorCode OH_ArkUI_GetRouterPagePath(
+    ArkUI_NodeHandle node, char* buffer, int32_t bufferSize, int32_t* writeLength);
 /**
  * @brief Obtain the state of the page where the node is located.
  *
  * @param node The node.
  * @param state The state value of the page is written back to this parameter.
  * @return The error code.
- *         {@link CJMP_ARKUI_ERROR_CODE_NO_ERROR} if the operation is successful.
- *         {@link CJMP_ARKUI_ERROR_CODE_PARAM_INVALID} if the node or state is null.
- *         {@link CJMP_ARKUI_ERROR_CODE_GET_INFO_FAILED} if query information failed,
+ *         {@link ARKUI_ERROR_CODE_NO_ERROR} if the operation is successful.
+ *         {@link ARKUI_ERROR_CODE_PARAM_INVALID} if the node or state is null.
+ *         {@link ARKUI_ERROR_CODE_GET_INFO_FAILED} if query information failed,
  *         this may be because the node is not in RouterPage.
  * @since 12
  */
-CJMP_ArkUI_ErrorCode OH_ArkUI_GetRouterPageState(CJMP_ArkUI_NodeHandle node, CJMP_ArkUI_RouterPageState* state);
+ArkUI_ErrorCode OH_ArkUI_GetRouterPageState(ArkUI_NodeHandle node, ArkUI_RouterPageState* state);
 
 /**
  * @brief Obtain the ID of the page where the node is located.
@@ -290,22 +290,22 @@ CJMP_ArkUI_ErrorCode OH_ArkUI_GetRouterPageState(CJMP_ArkUI_NodeHandle node, CJM
  * @param buffer The buffer to which page ID writes to the memory, memory space needs to be allocated by the developer.
  * @param bufferSize The buffer size
  * @param writeLength Indicates the string length actually written to the buffer
- *                    when returning {@link CJMP_ARKUI_ERROR_CODE_NO_ERROR}.
+ *                    when returning {@link ARKUI_ERROR_CODE_NO_ERROR}.
  *                    Indicates the minimum buffer size that can accommodate the target
- *                    when {@link CJMP_ARKUI_ERROR_CODE_BUFFER_SIZE_ERROR} is returned.
+ *                    when {@link ARKUI_ERROR_CODE_BUFFER_SIZE_ERROR} is returned.
  * @return The error code.
- *         {@link CJMP_ARKUI_ERROR_CODE_NO_ERROR} if the operation is successful.
- *         {@link CJMP_ARKUI_ERROR_CODE_PARAM_INVALID} if the node, buffer or writeLength is null.
- *         {@link CJMP_ARKUI_ERROR_CODE_GET_INFO_FAILED} if query information failed,
+ *         {@link ARKUI_ERROR_CODE_NO_ERROR} if the operation is successful.
+ *         {@link ARKUI_ERROR_CODE_PARAM_INVALID} if the node, buffer or writeLength is null.
+ *         {@link ARKUI_ERROR_CODE_GET_INFO_FAILED} if query information failed,
  *         this may be because the node is not in RouterPage.
- *         {@link CJMP_ARKUI_ERROR_CODE_BUFFER_SIZE_ERROR} If the buffer size is less than the minimum buffer size.
+ *         {@link ARKUI_ERROR_CODE_BUFFER_SIZE_ERROR} If the buffer size is less than the minimum buffer size.
  * @since 12
  */
-CJMP_ArkUI_ErrorCode OH_ArkUI_GetRouterPageId(CJMP_ArkUI_NodeHandle node, char* buffer, int32_t bufferSize, int32_t* writeLength);
+ArkUI_ErrorCode OH_ArkUI_GetRouterPageId(ArkUI_NodeHandle node, char* buffer, int32_t bufferSize, int32_t* writeLength);
 
 #ifdef __cplusplus
 };
 #endif
 
-#endif // CJMP_ARKUI_NATIVE_NODE_NAPI_H
+#endif // ARKUI_NATIVE_NODE_NAPI_H
 /** @} */

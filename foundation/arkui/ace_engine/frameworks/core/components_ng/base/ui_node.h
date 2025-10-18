@@ -298,9 +298,9 @@ public:
     virtual HitTestResult TouchTest(const PointF& globalPoint, const PointF& parentLocalPoint,
         const PointF& parentRevertPoint, TouchRestrict& touchRestrict, TouchTestResult& result, int32_t touchId,
         ResponseLinkResult& responseLinkResult, bool isDispatch = false);
-    virtual CJMP_HitTestMode GetHitTestMode() const
+    virtual HitTestMode GetHitTestMode() const
     {
-        return CJMP_HitTestMode::HTMDEFAULT;
+        return HitTestMode::HTMDEFAULT;
     }
 
     virtual HitTestResult MouseTest(const PointF& globalPoint, const PointF& parentLocalPoint,

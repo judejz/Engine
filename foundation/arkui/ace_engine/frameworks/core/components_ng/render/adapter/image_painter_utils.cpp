@@ -159,6 +159,6 @@ void ImagePainterUtils::ClipRRect(RSCanvas& canvas, const RSRect& dstRect, const
     radius[2] = RSPoint(radiusXY[3].GetX(), radiusXY[3].GetY());
     radius[3] = RSPoint(radiusXY[2].GetX(), radiusXY[2].GetY());
     RSRoundRect rRect(dstRect, radius);
-    canvas.ClipRoundRect(rRect, RSClipOp::CJMP_INTERSECT, true);
+    canvas.ClipRoundRect(rRect, RSClipOp::INTERSECT, true);
 }
 } // namespace OHOS::Ace::NG

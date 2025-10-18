@@ -27,10 +27,10 @@ extern "C" {
 const struct ArkUINodeModifiers* GetArkUINodeModifiers(void);
 ACE_FORCE_EXPORT ArkUIAnyAPI* GetArkUIAnyFullNodeAPI(int version);
 // use internal, not for export.
-const struct CJMP_ArkUIFullNodeAPI* GetArkUIFullNodeAPI(void);
+const struct ArkUIFullNodeAPI* GetArkUIFullNodeAPI(void);
 const struct CJUINodeModifiers* GetCJUINodeModifiers(void);
-void SendArkUIAsyncEvent(struct CJMP_ArkUINodeEvent* event);
-void SendArkUIAsyncCustomEvent(struct CJMP_ArkUICustomNodeEvent* event);
+void SendArkUIAsyncEvent(struct ArkUINodeEvent* event);
+void SendArkUIAsyncCustomEvent(struct ArkUICustomNodeEvent* event);
 #ifdef __cplusplus
 };
 #endif

@@ -13,8 +13,8 @@
  * limitations under the License.
  */
 
-#ifndef CJMP_C_INCLUDE_DRAWING_SAMPLING_OPTIONS_H
-#define CJMP_C_INCLUDE_DRAWING_SAMPLING_OPTIONS_H
+#ifndef C_INCLUDE_DRAWING_SAMPLING_OPTIONS_H
+#define C_INCLUDE_DRAWING_SAMPLING_OPTIONS_H
 
 /**
  * @addtogroup Drawing
@@ -54,7 +54,7 @@ typedef enum {
     FILTER_MODE_NEAREST,
     /** interporate between 2x2 sample points (bilinear interpolation) */
     FILTER_MODE_LINEAR,
-} CJMP_Drawing_FilterMode;
+} OH_Drawing_FilterMode;
 
 /**
  * @brief Enumerates storage formats mipmap mode.
@@ -69,29 +69,29 @@ typedef enum {
     MIPMAP_MODE_NEAREST,
     /** interpolate between the two nearest levels */
     MIPMAP_MODE_LINEAR,
-} CJMP_Drawing_MipmapMode;
+} OH_Drawing_MipmapMode;
 
 /**
- * @brief Creates an <b>CJMP_Drawing_SamplingOptions</b> object.
+ * @brief Creates an <b>OH_Drawing_SamplingOptions</b> object.
  *
  * @syscap SystemCapability.Graphic.Graphic2D.NativeDrawing
- * @param CJMP_Drawing_FilterMode sampling filter mode.
- * @param CJMP_Drawing_MipmapMode sampling mipmap mode..
- * @return Returns the pointer to the <b>CJMP_Drawing_SamplingOptions</b> object created.
+ * @param OH_Drawing_FilterMode sampling filter mode.
+ * @param OH_Drawing_MipmapMode sampling mipmap mode..
+ * @return Returns the pointer to the <b>OH_Drawing_SamplingOptions</b> object created.
  * @since 12
  * @version 1.0
  */
-CJMP_Drawing_SamplingOptions* CJMP_Drawing_SamplingOptionsCreate(CJMP_Drawing_FilterMode, CJMP_Drawing_MipmapMode);
+OH_Drawing_SamplingOptions* OH_Drawing_SamplingOptionsCreate(OH_Drawing_FilterMode, OH_Drawing_MipmapMode);
 
 /**
- * @brief Destroys an <b>CJMP_Drawing_SamplingOptions</b> object and reclaims the memory occupied by the object.
+ * @brief Destroys an <b>OH_Drawing_SamplingOptions</b> object and reclaims the memory occupied by the object.
  *
  * @syscap SystemCapability.Graphic.Graphic2D.NativeDrawing
- * @param CJMP_Drawing_SamplingOptions Indicates the pointer to an <b>CJMP_Drawing_SamplingOptions</b> object.
+ * @param OH_Drawing_SamplingOptions Indicates the pointer to an <b>OH_Drawing_SamplingOptions</b> object.
  * @since 12
  * @version 1.0
  */
-void CJMP_Drawing_SamplingOptionsDestroy(CJMP_Drawing_SamplingOptions*);
+void OH_Drawing_SamplingOptionsDestroy(OH_Drawing_SamplingOptions*);
 
 #ifdef __cplusplus
 }

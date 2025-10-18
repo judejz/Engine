@@ -47,7 +47,7 @@ constexpr double DEFAULT_OPACITY = 0.2;
 constexpr bool DEFAULT_ENABLE_PREVIEW_TEXT_VALUE = true;
 constexpr int32_t DEFAULT_CARET_POSITION = 0;
 
-void SetSearchTextFont(CJMP_ArkUINodeHandle node, const struct ArkUIFontStruct* value)
+void SetSearchTextFont(ArkUINodeHandle node, const struct ArkUIFontStruct* value)
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_VOID(frameNode);
@@ -60,7 +60,7 @@ void SetSearchTextFont(CJMP_ArkUINodeHandle node, const struct ArkUIFontStruct* 
     SearchModelNG::SetTextFont(frameNode, font);
 }
 
-void ResetSearchTextFont(CJMP_ArkUINodeHandle node)
+void ResetSearchTextFont(ArkUINodeHandle node)
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_VOID(frameNode);
@@ -71,35 +71,35 @@ void ResetSearchTextFont(CJMP_ArkUINodeHandle node)
     SearchModelNG::SetTextFont(frameNode, font);
 }
 
-void SetSearchPlaceholderColor(CJMP_ArkUINodeHandle node, ArkUI_Uint32 color)
+void SetSearchPlaceholderColor(ArkUINodeHandle node, ArkUI_Uint32 color)
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_VOID(frameNode);
     SearchModelNG::SetPlaceholderColor(frameNode, Color(color));
 }
 
-void ResetSearchPlaceholderColor(CJMP_ArkUINodeHandle node)
+void ResetSearchPlaceholderColor(ArkUINodeHandle node)
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_VOID(frameNode);
     SearchModelNG::SetPlaceholderColor(frameNode, Color(DEFAULT_SEARCH_COLOR));
 }
 
-void SetSearchSelectionMenuHidden(CJMP_ArkUINodeHandle node, ArkUI_Uint32 selectionMenuHidden)
+void SetSearchSelectionMenuHidden(ArkUINodeHandle node, ArkUI_Uint32 selectionMenuHidden)
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_VOID(frameNode);
     SearchModelNG::SetSelectionMenuHidden(frameNode, static_cast<bool>(selectionMenuHidden));
 }
 
-void ResetSearchSelectionMenuHidden(CJMP_ArkUINodeHandle node)
+void ResetSearchSelectionMenuHidden(ArkUINodeHandle node)
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_VOID(frameNode);
     SearchModelNG::SetSelectionMenuHidden(frameNode, DEFAULT_SELECTION_MENU_HIDDEN);
 }
 
-void SetSearchCaretStyle(CJMP_ArkUINodeHandle node, const ArkUI_Float32 number, CJMP_ArkUI_Int32 unit, ArkUI_Uint32 caretColor)
+void SetSearchCaretStyle(ArkUINodeHandle node, const ArkUI_Float32 number, ArkUI_Int32 unit, ArkUI_Uint32 caretColor)
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_VOID(frameNode);
@@ -107,7 +107,7 @@ void SetSearchCaretStyle(CJMP_ArkUINodeHandle node, const ArkUI_Float32 number, 
     SearchModelNG::SetCaretColor(frameNode, Color(caretColor));
 }
 
-void ResetSearchCaretStyle(CJMP_ArkUINodeHandle node)
+void ResetSearchCaretStyle(ArkUINodeHandle node)
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_VOID(frameNode);
@@ -119,7 +119,7 @@ void ResetSearchCaretStyle(CJMP_ArkUINodeHandle node)
     SearchModelNG::SetCaretColor(frameNode, Color(caretColor));
 }
 
-void SetSearchTextAlign(CJMP_ArkUINodeHandle node, CJMP_ArkUI_Int32 value)
+void SetSearchTextAlign(ArkUINodeHandle node, ArkUI_Int32 value)
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_VOID(frameNode);
@@ -127,7 +127,7 @@ void SetSearchTextAlign(CJMP_ArkUINodeHandle node, CJMP_ArkUI_Int32 value)
     SearchModelNG::SetTextAlign(frameNode, value_textAlign);
 }
 
-void ResetSearchTextAlign(CJMP_ArkUINodeHandle node)
+void ResetSearchTextAlign(ArkUINodeHandle node)
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_VOID(frameNode);
@@ -135,7 +135,7 @@ void ResetSearchTextAlign(CJMP_ArkUINodeHandle node)
 }
 
 void SetSearchCancelButton(
-    CJMP_ArkUINodeHandle node, CJMP_ArkUI_Int32 style, const struct ArkUISizeType* size, ArkUI_Uint32 color, ArkUI_CharPtr src)
+    ArkUINodeHandle node, ArkUI_Int32 style, const struct ArkUISizeType* size, ArkUI_Uint32 color, ArkUI_CharPtr src)
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_VOID(frameNode);
@@ -145,28 +145,28 @@ void SetSearchCancelButton(
     SearchModelNG::SetCancelImageIcon(frameNode, cancelIconOptions);
 }
 
-void ResetSearchCancelButton(CJMP_ArkUINodeHandle node)
+void ResetSearchCancelButton(ArkUINodeHandle node)
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_VOID(frameNode);
     SearchModelNG::SetCancelButtonStyle(frameNode, DEFAULT_CANCEL_BUTTON_STYLE);
 }
 
-void SetSearchEnableKeyboardOnFocus(CJMP_ArkUINodeHandle node, ArkUI_Uint32 value)
+void SetSearchEnableKeyboardOnFocus(ArkUINodeHandle node, ArkUI_Uint32 value)
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_VOID(frameNode);
     SearchModelNG::RequestKeyboardOnFocus(frameNode, static_cast<bool>(value));
 }
 
-void ResetSearchEnableKeyboardOnFocus(CJMP_ArkUINodeHandle node)
+void ResetSearchEnableKeyboardOnFocus(ArkUINodeHandle node)
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_VOID(frameNode);
     SearchModelNG::RequestKeyboardOnFocus(frameNode, true);
 }
 
-void SetSearchPlaceholderFont(CJMP_ArkUINodeHandle node, const struct ArkUIFontStruct* value)
+void SetSearchPlaceholderFont(ArkUINodeHandle node, const struct ArkUIFontStruct* value)
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_VOID(frameNode);
@@ -179,7 +179,7 @@ void SetSearchPlaceholderFont(CJMP_ArkUINodeHandle node, const struct ArkUIFontS
     SearchModelNG::SetPlaceholderFont(frameNode, font);
 }
 
-void ResetSearchPlaceholderFont(CJMP_ArkUINodeHandle node)
+void ResetSearchPlaceholderFont(ArkUINodeHandle node)
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_VOID(frameNode);
@@ -190,7 +190,7 @@ void ResetSearchPlaceholderFont(CJMP_ArkUINodeHandle node)
     SearchModelNG::SetPlaceholderFont(frameNode, font);
 }
 
-void SetSearchSearchIcon(CJMP_ArkUINodeHandle node, const struct ArkUIIconOptionsStruct* value)
+void SetSearchSearchIcon(ArkUINodeHandle node, const struct ArkUIIconOptionsStruct* value)
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_VOID(frameNode);
@@ -204,14 +204,14 @@ void SetSearchSearchIcon(CJMP_ArkUINodeHandle node, const struct ArkUIIconOption
     SearchModelNG::SetSearchImageIcon(frameNode, cancelInconOptions);
 }
 
-void ResetSearchSearchIcon(CJMP_ArkUINodeHandle node)
+void ResetSearchSearchIcon(ArkUINodeHandle node)
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_VOID(frameNode);
     SearchModelNG::SetSearchSrcPath(frameNode, "");
 }
 
-void SetSearchSearchButton(CJMP_ArkUINodeHandle node, const struct ArkUISearchButtonOptionsStruct* value)
+void SetSearchSearchButton(ArkUINodeHandle node, const struct ArkUISearchButtonOptionsStruct* value)
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_VOID(frameNode);
@@ -221,28 +221,28 @@ void SetSearchSearchButton(CJMP_ArkUINodeHandle node, const struct ArkUISearchBu
     SearchModelNG::SetSearchButtonFontColor(frameNode, Color(value->fontColor));
 }
 
-void ResetSearchSearchButton(CJMP_ArkUINodeHandle node)
+void ResetSearchSearchButton(ArkUINodeHandle node)
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_VOID(frameNode);
     SearchModelNG::SetSearchButton(frameNode, "");
 }
 
-void SetSearchFontColor(CJMP_ArkUINodeHandle node, ArkUI_Uint32 value)
+void SetSearchFontColor(ArkUINodeHandle node, ArkUI_Uint32 value)
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_VOID(frameNode);
     SearchModelNG::SetTextColor(frameNode, Color(value));
 }
 
-void ResetSearchFontColor(CJMP_ArkUINodeHandle node)
+void ResetSearchFontColor(ArkUINodeHandle node)
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_VOID(frameNode);
     SearchModelNG::SetTextColor(frameNode, THEME_SEARCH_TEXT_COLOR);
 }
 
-void SetSearchCopyOption(CJMP_ArkUINodeHandle node, ArkUI_Uint32 value)
+void SetSearchCopyOption(ArkUINodeHandle node, ArkUI_Uint32 value)
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_VOID(frameNode);
@@ -251,7 +251,7 @@ void SetSearchCopyOption(CJMP_ArkUINodeHandle node, ArkUI_Uint32 value)
     SearchModelNG::SetCopyOption(frameNode, copyOptions);
 }
 
-void ResetSearchCopyOption(CJMP_ArkUINodeHandle node)
+void ResetSearchCopyOption(ArkUINodeHandle node)
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_VOID(frameNode);
@@ -259,35 +259,35 @@ void ResetSearchCopyOption(CJMP_ArkUINodeHandle node)
     SearchModelNG::SetCopyOption(frameNode, copyOptions);
 }
 
-void SetSearchEnterKeyType(CJMP_ArkUINodeHandle node, CJMP_ArkUI_Int32 value)
+void SetSearchEnterKeyType(ArkUINodeHandle node, ArkUI_Int32 value)
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_VOID(frameNode);
     SearchModelNG::SetSearchEnterKeyType(frameNode, CastToTextInputAction(value));
 }
 
-void ResetSearchEnterKeyType(CJMP_ArkUINodeHandle node)
+void ResetSearchEnterKeyType(ArkUINodeHandle node)
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_VOID(frameNode);
     SearchModelNG::SetSearchEnterKeyType(frameNode, TextInputAction::SEARCH);
 }
 
-void SetSearchHeight(CJMP_ArkUINodeHandle node, ArkUI_Float32 heightValue, CJMP_ArkUI_Int32 heightUnit)
+void SetSearchHeight(ArkUINodeHandle node, ArkUI_Float32 heightValue, ArkUI_Int32 heightUnit)
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_VOID(frameNode);
     SearchModelNG::SetHeight(frameNode, CalcDimension(heightValue, (DimensionUnit)heightUnit));
 }
 
-void ResetSearchHeight(CJMP_ArkUINodeHandle node)
+void ResetSearchHeight(ArkUINodeHandle node)
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_VOID(frameNode);
     ViewAbstract::ClearWidthOrHeight(frameNode, false);
 }
 
-void SetSearchFontFeature(CJMP_ArkUINodeHandle node, ArkUI_CharPtr value)
+void SetSearchFontFeature(ArkUINodeHandle node, ArkUI_CharPtr value)
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_VOID(frameNode);
@@ -295,7 +295,7 @@ void SetSearchFontFeature(CJMP_ArkUINodeHandle node, ArkUI_CharPtr value)
     SearchModelNG::SetFontFeature(frameNode, ParseFontFeatureSettings(strValue));
 }
 
-void ResetSearchFontFeature(CJMP_ArkUINodeHandle node)
+void ResetSearchFontFeature(ArkUINodeHandle node)
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_VOID(frameNode);
@@ -303,7 +303,7 @@ void ResetSearchFontFeature(CJMP_ArkUINodeHandle node)
     SearchModelNG::SetFontFeature(frameNode, ParseFontFeatureSettings(strValue));
 }
 
-void SetSearchDecoration(CJMP_ArkUINodeHandle node, CJMP_ArkUI_Int32 decoration, ArkUI_Uint32 color, CJMP_ArkUI_Int32 style)
+void SetSearchDecoration(ArkUINodeHandle node, ArkUI_Int32 decoration, ArkUI_Uint32 color, ArkUI_Int32 style)
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_VOID(frameNode);
@@ -312,7 +312,7 @@ void SetSearchDecoration(CJMP_ArkUINodeHandle node, CJMP_ArkUI_Int32 decoration,
     SearchModelNG::SetTextDecorationStyle(frameNode, static_cast<TextDecorationStyle>(style));
 }
 
-void ResetSearchDecoration(CJMP_ArkUINodeHandle node)
+void ResetSearchDecoration(ArkUINodeHandle node)
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_VOID(frameNode);
@@ -321,14 +321,14 @@ void ResetSearchDecoration(CJMP_ArkUINodeHandle node)
     SearchModelNG::SetTextDecorationStyle(frameNode, DEFAULT_DECORATION_STYLE);
 }
 
-void SetSearchLetterSpacing(CJMP_ArkUINodeHandle node, ArkUI_Float32 value, CJMP_ArkUI_Int32 unit)
+void SetSearchLetterSpacing(ArkUINodeHandle node, ArkUI_Float32 value, ArkUI_Int32 unit)
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_VOID(frameNode);
     SearchModelNG::SetLetterSpacing(frameNode, CalcDimension(value, (DimensionUnit)unit));
 }
 
-void ResetSearchLetterSpacing(CJMP_ArkUINodeHandle node)
+void ResetSearchLetterSpacing(ArkUINodeHandle node)
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_VOID(frameNode);
@@ -336,13 +336,13 @@ void ResetSearchLetterSpacing(CJMP_ArkUINodeHandle node)
     value.Reset();
     SearchModelNG::SetLetterSpacing(frameNode, value);
 }
-void SetSearchLineHeight(CJMP_ArkUINodeHandle node, ArkUI_Float32 value, CJMP_ArkUI_Int32 unit)
+void SetSearchLineHeight(ArkUINodeHandle node, ArkUI_Float32 value, ArkUI_Int32 unit)
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_VOID(frameNode);
     SearchModelNG::SetLineHeight(frameNode, CalcDimension(value, (DimensionUnit)unit));
 }
-void ResetSearchLineHeight(CJMP_ArkUINodeHandle node)
+void ResetSearchLineHeight(ArkUINodeHandle node)
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_VOID(frameNode);
@@ -351,14 +351,14 @@ void ResetSearchLineHeight(CJMP_ArkUINodeHandle node)
     SearchModelNG::SetLineHeight(frameNode, value);
 }
 
-void SetSearchAdaptMinFontSize(CJMP_ArkUINodeHandle node, ArkUI_Float32 value, CJMP_ArkUI_Int32 unit)
+void SetSearchAdaptMinFontSize(ArkUINodeHandle node, ArkUI_Float32 value, ArkUI_Int32 unit)
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_VOID(frameNode);
     SearchModelNG::SetAdaptMinFontSize(frameNode, CalcDimension(value, (DimensionUnit)unit));
 }
 
-void ResetSearchAdaptMinFontSize(CJMP_ArkUINodeHandle node)
+void ResetSearchAdaptMinFontSize(ArkUINodeHandle node)
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_VOID(frameNode);
@@ -370,14 +370,14 @@ void ResetSearchAdaptMinFontSize(CJMP_ArkUINodeHandle node)
     SearchModelNG::SetAdaptMinFontSize(frameNode, minFontSize);
 }
 
-void SetSearchAdaptMaxFontSize(CJMP_ArkUINodeHandle node, ArkUI_Float32 value, CJMP_ArkUI_Int32 unit)
+void SetSearchAdaptMaxFontSize(ArkUINodeHandle node, ArkUI_Float32 value, ArkUI_Int32 unit)
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_VOID(frameNode);
     SearchModelNG::SetAdaptMaxFontSize(frameNode, CalcDimension(value, (DimensionUnit)unit));
 }
 
-void ResetSearchAdaptMaxFontSize(CJMP_ArkUINodeHandle node)
+void ResetSearchAdaptMaxFontSize(ArkUINodeHandle node)
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_VOID(frameNode);
@@ -389,7 +389,7 @@ void ResetSearchAdaptMaxFontSize(CJMP_ArkUINodeHandle node)
     SearchModelNG::SetAdaptMaxFontSize(frameNode, maxFontSize);
 }
 
-void SetSearchSelectedBackgroundColor(CJMP_ArkUINodeHandle node, ArkUI_Uint32 color)
+void SetSearchSelectedBackgroundColor(ArkUINodeHandle node, ArkUI_Uint32 color)
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_VOID(frameNode);
@@ -401,7 +401,7 @@ void SetSearchSelectedBackgroundColor(CJMP_ArkUINodeHandle node, ArkUI_Uint32 co
     SearchModelNG::SetSelectedBackgroundColor(frameNode, selectedColor);
 }
 
-void ResetSearchSelectedBackgroundColor(CJMP_ArkUINodeHandle node)
+void ResetSearchSelectedBackgroundColor(ArkUINodeHandle node)
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_VOID(frameNode);
@@ -418,49 +418,49 @@ void ResetSearchSelectedBackgroundColor(CJMP_ArkUINodeHandle node)
     SearchModelNG::SetSelectedBackgroundColor(frameNode, selectedColor);
 }
 
-void SetSearchTextIndent(CJMP_ArkUINodeHandle node, ArkUI_Float32 number, CJMP_ArkUI_Int32 unit)
+void SetSearchTextIndent(ArkUINodeHandle node, ArkUI_Float32 number, ArkUI_Int32 unit)
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_VOID(frameNode);
     SearchModelNG::SetTextIndent(frameNode, Dimension(number, static_cast<DimensionUnit>(unit)));
 }
 
-void ResetSearchTextIndent(CJMP_ArkUINodeHandle node)
+void ResetSearchTextIndent(ArkUINodeHandle node)
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_VOID(frameNode);
     SearchModelNG::SetTextIndent(frameNode, CalcDimension(0, DimensionUnit::VP));
 }
 
-void SetSearchMaxLength(CJMP_ArkUINodeHandle node, CJMP_ArkUI_Int32 value)
+void SetSearchMaxLength(ArkUINodeHandle node, ArkUI_Int32 value)
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_VOID(frameNode);
     SearchModelNG::SetMaxLength(frameNode, value);
 }
 
-void ResetSearchMaxLength(CJMP_ArkUINodeHandle node)
+void ResetSearchMaxLength(ArkUINodeHandle node)
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_VOID(frameNode);
     SearchModelNG::ResetMaxLength(frameNode);
 }
 
-void SetSearchType(CJMP_ArkUINodeHandle node, CJMP_ArkUI_Int32 value)
+void SetSearchType(ArkUINodeHandle node, ArkUI_Int32 value)
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_VOID(frameNode);
     SearchModelNG::SetType(frameNode, CastToTextInputType(value));
 }
 
-void ResetSearchType(CJMP_ArkUINodeHandle node)
+void ResetSearchType(ArkUINodeHandle node)
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_VOID(frameNode);
     SearchModelNG::SetType(frameNode, Ace::TextInputType::TEXT);
 }
 
-void SetSearchOnEditChange(CJMP_ArkUINodeHandle node, void* callback)
+void SetSearchOnEditChange(ArkUINodeHandle node, void* callback)
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_VOID(frameNode);
@@ -472,14 +472,14 @@ void SetSearchOnEditChange(CJMP_ArkUINodeHandle node, void* callback)
     }
 }
 
-void ResetSearchOnEditChange(CJMP_ArkUINodeHandle node)
+void ResetSearchOnEditChange(ArkUINodeHandle node)
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_VOID(frameNode);
     SearchModelNG::SetOnEditChange(frameNode, nullptr);
 }
 
-void SetSearchOnSubmitWithEvent(CJMP_ArkUINodeHandle node, void* callback)
+void SetSearchOnSubmitWithEvent(ArkUINodeHandle node, void* callback)
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_VOID(frameNode);
@@ -491,14 +491,14 @@ void SetSearchOnSubmitWithEvent(CJMP_ArkUINodeHandle node, void* callback)
     }
 }
 
-void ResetSearchOnSubmitWithEvent(CJMP_ArkUINodeHandle node)
+void ResetSearchOnSubmitWithEvent(ArkUINodeHandle node)
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_VOID(frameNode);
     SearchModelNG::SetOnSubmit(frameNode, nullptr);
 }
 
-void SetSearchOnCopy(CJMP_ArkUINodeHandle node, void* callback)
+void SetSearchOnCopy(ArkUINodeHandle node, void* callback)
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_VOID(frameNode);
@@ -510,14 +510,14 @@ void SetSearchOnCopy(CJMP_ArkUINodeHandle node, void* callback)
     }
 }
 
-void ResetSearchOnCopy(CJMP_ArkUINodeHandle node)
+void ResetSearchOnCopy(ArkUINodeHandle node)
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_VOID(frameNode);
     SearchModelNG::SetOnCopy(frameNode, nullptr);
 }
 
-void SetSearchOnCut(CJMP_ArkUINodeHandle node, void* callback)
+void SetSearchOnCut(ArkUINodeHandle node, void* callback)
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_VOID(frameNode);
@@ -529,14 +529,14 @@ void SetSearchOnCut(CJMP_ArkUINodeHandle node, void* callback)
     }
 }
 
-void ResetSearchOnCut(CJMP_ArkUINodeHandle node)
+void ResetSearchOnCut(ArkUINodeHandle node)
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_VOID(frameNode);
     SearchModelNG::SetOnCut(frameNode, nullptr);
 }
 
-void SetSearchOnPaste(CJMP_ArkUINodeHandle node, void* callback)
+void SetSearchOnPaste(ArkUINodeHandle node, void* callback)
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_VOID(frameNode);
@@ -549,14 +549,14 @@ void SetSearchOnPaste(CJMP_ArkUINodeHandle node, void* callback)
     }
 }
 
-void ResetSearchOnPaste(CJMP_ArkUINodeHandle node)
+void ResetSearchOnPaste(ArkUINodeHandle node)
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_VOID(frameNode);
     SearchModelNG::SetOnPasteWithEvent(frameNode, nullptr);
 }
 
-void SetSearchOnChange(CJMP_ArkUINodeHandle node, void* callback)
+void SetSearchOnChange(ArkUINodeHandle node, void* callback)
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_VOID(frameNode);
@@ -568,14 +568,14 @@ void SetSearchOnChange(CJMP_ArkUINodeHandle node, void* callback)
     }
 }
 
-void ResetSearchOnChange(CJMP_ArkUINodeHandle node)
+void ResetSearchOnChange(ArkUINodeHandle node)
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_VOID(frameNode);
     SearchModelNG::SetOnChange(frameNode, nullptr);
 }
 
-void SetSearchOnTextSelectionChange(CJMP_ArkUINodeHandle node, void* callback)
+void SetSearchOnTextSelectionChange(ArkUINodeHandle node, void* callback)
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_VOID(frameNode);
@@ -587,14 +587,14 @@ void SetSearchOnTextSelectionChange(CJMP_ArkUINodeHandle node, void* callback)
     }
 }
 
-void ResetSearchOnTextSelectionChange(CJMP_ArkUINodeHandle node)
+void ResetSearchOnTextSelectionChange(ArkUINodeHandle node)
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_VOID(frameNode);
     SearchModelNG::SetOnTextSelectionChange(frameNode, nullptr);
 }
 
-void SetSearchOnContentScroll(CJMP_ArkUINodeHandle node, void* callback)
+void SetSearchOnContentScroll(ArkUINodeHandle node, void* callback)
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_VOID(frameNode);
@@ -606,7 +606,7 @@ void SetSearchOnContentScroll(CJMP_ArkUINodeHandle node, void* callback)
     }
 }
 
-void ResetSearchOnContentScroll(CJMP_ArkUINodeHandle node)
+void ResetSearchOnContentScroll(ArkUINodeHandle node)
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_VOID(frameNode);
@@ -614,7 +614,7 @@ void ResetSearchOnContentScroll(CJMP_ArkUINodeHandle node)
 }
 
 void SetSearchShowCounterOptions(
-    CJMP_ArkUINodeHandle node, ArkUI_Bool open, CJMP_ArkUI_Int32 thresholdPercentage, ArkUI_Bool highlightBorder)
+    ArkUINodeHandle node, ArkUI_Bool open, ArkUI_Int32 thresholdPercentage, ArkUI_Bool highlightBorder)
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_VOID(frameNode);
@@ -623,7 +623,7 @@ void SetSearchShowCounterOptions(
     SearchModelNG::SetShowCounterBorder(frameNode, highlightBorder);
 }
 
-void ResetSearchShowCounterOptions(CJMP_ArkUINodeHandle node)
+void ResetSearchShowCounterOptions(ArkUINodeHandle node)
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_VOID(frameNode);
@@ -632,17 +632,17 @@ void ResetSearchShowCounterOptions(CJMP_ArkUINodeHandle node)
     SearchModelNG::SetShowCounterBorder(frameNode, true);
 }
 
-CJMP_ArkUINodeHandle GetSearchController(CJMP_ArkUINodeHandle node)
+ArkUINodeHandle GetSearchController(ArkUINodeHandle node)
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_RETURN(frameNode, nullptr);
     auto controller = SearchModelNG::GetSearchController(frameNode);
     CHECK_NULL_RETURN(controller, nullptr);
-    auto nodecontroller = reinterpret_cast<CJMP_ArkUINodeHandle>(OHOS::Ace::AceType::RawPtr(controller));
+    auto nodecontroller = reinterpret_cast<ArkUINodeHandle>(OHOS::Ace::AceType::RawPtr(controller));
     return nodecontroller;
 }
 
-void SetSearchValue(CJMP_ArkUINodeHandle node, ArkUI_CharPtr value)
+void SetSearchValue(ArkUINodeHandle node, ArkUI_CharPtr value)
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_VOID(frameNode);
@@ -651,14 +651,14 @@ void SetSearchValue(CJMP_ArkUINodeHandle node, ArkUI_CharPtr value)
     SearchModelNG::SetTextValue(frameNode, valueNG);
 }
 
-void ResetSearchValue(CJMP_ArkUINodeHandle node)
+void ResetSearchValue(ArkUINodeHandle node)
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_VOID(frameNode);
     SearchModelNG::SetTextValue(frameNode, "");
 }
 
-void SetSearchPlaceholder(CJMP_ArkUINodeHandle node, ArkUI_CharPtr placeholder)
+void SetSearchPlaceholder(ArkUINodeHandle node, ArkUI_CharPtr placeholder)
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_VOID(frameNode);
@@ -667,14 +667,14 @@ void SetSearchPlaceholder(CJMP_ArkUINodeHandle node, ArkUI_CharPtr placeholder)
     SearchModelNG::SetPlaceholder(frameNode, placeholderNG);
 }
 
-void ResetSearchPlaceholder(CJMP_ArkUINodeHandle node)
+void ResetSearchPlaceholder(ArkUINodeHandle node)
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_VOID(frameNode);
     SearchModelNG::SetPlaceholder(frameNode, "");
 }
 
-void SetSearchIcon(CJMP_ArkUINodeHandle node, ArkUI_CharPtr icon)
+void SetSearchIcon(ArkUINodeHandle node, ArkUI_CharPtr icon)
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_VOID(frameNode);
@@ -683,14 +683,14 @@ void SetSearchIcon(CJMP_ArkUINodeHandle node, ArkUI_CharPtr icon)
     SearchModelNG::SetIcon(frameNode, iconNG);
 }
 
-void ResetSearchIcon(CJMP_ArkUINodeHandle node)
+void ResetSearchIcon(ArkUINodeHandle node)
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_VOID(frameNode);
     SearchModelNG::SetIcon(frameNode, "");
 }
 
-void SetSearchOnWillInsert(CJMP_ArkUINodeHandle node, ArkUI_Int64 callback)
+void SetSearchOnWillInsert(ArkUINodeHandle node, ArkUI_Int64 callback)
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_VOID(frameNode);
@@ -702,14 +702,14 @@ void SetSearchOnWillInsert(CJMP_ArkUINodeHandle node, ArkUI_Int64 callback)
     }
 }
 
-void ResetSearchOnWillInsert(CJMP_ArkUINodeHandle node)
+void ResetSearchOnWillInsert(ArkUINodeHandle node)
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_VOID(frameNode);
     SearchModelNG::SetOnWillInsertValueEvent(frameNode, nullptr);
 }
 
-void SetSearchOnDidInsert(CJMP_ArkUINodeHandle node, ArkUI_Int64 callback)
+void SetSearchOnDidInsert(ArkUINodeHandle node, ArkUI_Int64 callback)
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_VOID(frameNode);
@@ -721,14 +721,14 @@ void SetSearchOnDidInsert(CJMP_ArkUINodeHandle node, ArkUI_Int64 callback)
     }
 }
 
-void ResetSearchOnDidInsert(CJMP_ArkUINodeHandle node)
+void ResetSearchOnDidInsert(ArkUINodeHandle node)
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_VOID(frameNode);
     SearchModelNG::SetOnDidInsertValueEvent(frameNode, nullptr);
 }
 
-void SetSearchOnWillDelete(CJMP_ArkUINodeHandle node, ArkUI_Int64 callback)
+void SetSearchOnWillDelete(ArkUINodeHandle node, ArkUI_Int64 callback)
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_VOID(frameNode);
@@ -740,14 +740,14 @@ void SetSearchOnWillDelete(CJMP_ArkUINodeHandle node, ArkUI_Int64 callback)
     }
 }
 
-void ResetSearchOnWillDelete(CJMP_ArkUINodeHandle node)
+void ResetSearchOnWillDelete(ArkUINodeHandle node)
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_VOID(frameNode);
     SearchModelNG::SetOnWillDeleteEvent(frameNode, nullptr);
 }
 
-void SetSearchOnDidDelete(CJMP_ArkUINodeHandle node, ArkUI_Int64 callback)
+void SetSearchOnDidDelete(ArkUINodeHandle node, ArkUI_Int64 callback)
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_VOID(frameNode);
@@ -759,28 +759,28 @@ void SetSearchOnDidDelete(CJMP_ArkUINodeHandle node, ArkUI_Int64 callback)
     }
 }
 
-void ResetSearchOnDidDelete(CJMP_ArkUINodeHandle node)
+void ResetSearchOnDidDelete(ArkUINodeHandle node)
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_VOID(frameNode);
     SearchModelNG::SetOnDidDeleteEvent(frameNode, nullptr);
 }
 
-void SetSearchEnablePreviewText(CJMP_ArkUINodeHandle node, ArkUI_Uint32 value)
+void SetSearchEnablePreviewText(ArkUINodeHandle node, ArkUI_Uint32 value)
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_VOID(frameNode);
     SearchModelNG::SetEnablePreviewText(frameNode, static_cast<bool>(value));
 }
 
-void ResetSearchEnablePreviewText(CJMP_ArkUINodeHandle node)
+void ResetSearchEnablePreviewText(ArkUINodeHandle node)
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_VOID(frameNode);
     SearchModelNG::SetEnablePreviewText(frameNode, DEFAULT_ENABLE_PREVIEW_TEXT_VALUE);
 }
 
-void SetSearchCaretPosition(CJMP_ArkUINodeHandle node, CJMP_ArkUI_Int32 value)
+void SetSearchCaretPosition(ArkUINodeHandle node, ArkUI_Int32 value)
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_VOID(frameNode);
@@ -788,7 +788,7 @@ void SetSearchCaretPosition(CJMP_ArkUINodeHandle node, CJMP_ArkUI_Int32 value)
     SearchModelNG::SetCaretPosition(frameNode, value);
 }
 
-void ResetSearchCaretPosition(CJMP_ArkUINodeHandle node)
+void ResetSearchCaretPosition(ArkUINodeHandle node)
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_VOID(frameNode);
@@ -796,7 +796,7 @@ void ResetSearchCaretPosition(CJMP_ArkUINodeHandle node)
     SearchModelNG::SetCaretPosition(frameNode, DEFAULT_CARET_POSITION);
 }
 
-void SetSearchSelectionMenuOptions(CJMP_ArkUINodeHandle node, void* onCreateMenuCallback, void* onMenuItemClickCallback)
+void SetSearchSelectionMenuOptions(ArkUINodeHandle node, void* onCreateMenuCallback, void* onMenuItemClickCallback)
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_VOID(frameNode);
@@ -816,7 +816,7 @@ void SetSearchSelectionMenuOptions(CJMP_ArkUINodeHandle node, void* onCreateMenu
     }
 }
 
-void ResetSearchSelectionMenuOptions(CJMP_ArkUINodeHandle node)
+void ResetSearchSelectionMenuOptions(ArkUINodeHandle node)
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_VOID(frameNode);
@@ -880,12 +880,12 @@ const CJUISearchModifier* GetCJUISearchModifier()
     return &modifier;
 }
 
-void SetOnSearchSubmit(CJMP_ArkUINodeHandle node, void* extraParam)
+void SetOnSearchSubmit(ArkUINodeHandle node, void* extraParam)
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_VOID(frameNode);
     auto onEvent = [node, extraParam](const std::string& text) {
-        CJMP_ArkUINodeEvent event;
+        ArkUINodeEvent event;
         event.kind = TEXT_INPUT;
         event.extraParam = reinterpret_cast<intptr_t>(extraParam);
         event.textInputEvent.subKind = ON_SEARCH_SUBMIT;
@@ -895,12 +895,12 @@ void SetOnSearchSubmit(CJMP_ArkUINodeHandle node, void* extraParam)
     SearchModelNG::SetOnSubmit(frameNode, std::move(onEvent));
 }
 
-void SetOnSearchChange(CJMP_ArkUINodeHandle node, void* extraParam)
+void SetOnSearchChange(ArkUINodeHandle node, void* extraParam)
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_VOID(frameNode);
     auto onEvent = [node, extraParam](const std::string& text, PreviewText&) {
-        CJMP_ArkUINodeEvent event;
+        ArkUINodeEvent event;
         event.kind = TEXT_INPUT;
         event.extraParam = reinterpret_cast<intptr_t>(extraParam);
         event.textInputEvent.subKind = ON_SEARCH_CHANGE;
@@ -910,12 +910,12 @@ void SetOnSearchChange(CJMP_ArkUINodeHandle node, void* extraParam)
     SearchModelNG::SetOnChange(frameNode, std::move(onEvent));
 }
 
-void SetOnSearchCopy(CJMP_ArkUINodeHandle node, void* extraParam)
+void SetOnSearchCopy(ArkUINodeHandle node, void* extraParam)
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_VOID(frameNode);
     auto onEvent = [node, extraParam](const std::string& text) {
-        CJMP_ArkUINodeEvent event;
+        ArkUINodeEvent event;
         event.kind = TEXT_INPUT;
         event.extraParam = reinterpret_cast<intptr_t>(extraParam);
         event.textInputEvent.subKind = ON_SEARCH_COPY;
@@ -925,12 +925,12 @@ void SetOnSearchCopy(CJMP_ArkUINodeHandle node, void* extraParam)
     SearchModelNG::SetOnCopy(frameNode, std::move(onEvent));
 }
 
-void SetOnSearchCut(CJMP_ArkUINodeHandle node, void* extraParam)
+void SetOnSearchCut(ArkUINodeHandle node, void* extraParam)
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_VOID(frameNode);
     auto onEvent = [node, extraParam](const std::string& text) {
-        CJMP_ArkUINodeEvent event;
+        ArkUINodeEvent event;
         event.kind = TEXT_INPUT;
         event.extraParam = reinterpret_cast<intptr_t>(extraParam);
         event.textInputEvent.subKind = ON_SEARCH_CUT;
@@ -940,12 +940,12 @@ void SetOnSearchCut(CJMP_ArkUINodeHandle node, void* extraParam)
     SearchModelNG::SetOnCut(frameNode, std::move(onEvent));
 }
 
-void SetOnSearchPaste(CJMP_ArkUINodeHandle node, void* extraParam)
+void SetOnSearchPaste(ArkUINodeHandle node, void* extraParam)
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_VOID(frameNode);
     auto onEvent = [node, extraParam](const std::string& text, NG::TextCommonEvent& textEvent) {
-        CJMP_ArkUINodeEvent event;
+        ArkUINodeEvent event;
         event.kind = TEXT_INPUT;
         event.extraParam = reinterpret_cast<intptr_t>(extraParam);
         event.textInputEvent.subKind = ON_SEARCH_PASTE;

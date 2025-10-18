@@ -29,28 +29,28 @@ constexpr Dimension DEFAULT_FONT_SIZE = Dimension(16.0, DimensionUnit::FP);
 const std::string DEFAULT_FONT_FAMILY = "HarmonyOS Sans";
 
 namespace TextClockModifier {
-void SetFormat(CJMP_ArkUINodeHandle node, ArkUI_CharPtr format)
+void SetFormat(ArkUINodeHandle node, ArkUI_CharPtr format)
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_VOID(frameNode);
     TextClockModelNG::SetFormat(frameNode, format);
 }
 
-void ResetFormat(CJMP_ArkUINodeHandle node)
+void ResetFormat(ArkUINodeHandle node)
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_VOID(frameNode);
     TextClockModelNG::SetFormat(frameNode, "");
 }
 
-void SetFontColor(CJMP_ArkUINodeHandle node, ArkUI_Uint32 color)
+void SetFontColor(ArkUINodeHandle node, ArkUI_Uint32 color)
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_VOID(frameNode);
     TextClockModelNG::SetFontColor(frameNode, Color(color));
 }
 
-void ResetFontColor(CJMP_ArkUINodeHandle node)
+void ResetFontColor(ArkUINodeHandle node)
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_VOID(frameNode);
@@ -61,35 +61,35 @@ void ResetFontColor(CJMP_ArkUINodeHandle node)
     TextClockModelNG::SetFontColor(frameNode, theme->GetTextStyle().GetTextColor());
 }
 
-void SetFontSize(CJMP_ArkUINodeHandle node, ArkUI_Float32 fontSizeValue, CJMP_ArkUI_Int32 fontSizeUnit)
+void SetFontSize(ArkUINodeHandle node, ArkUI_Float32 fontSizeValue, ArkUI_Int32 fontSizeUnit)
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_VOID(frameNode);
     TextClockModelNG::SetFontSize(frameNode, CalcDimension(fontSizeValue, (DimensionUnit)fontSizeUnit));
 }
 
-void ResetFontSize(CJMP_ArkUINodeHandle node)
+void ResetFontSize(ArkUINodeHandle node)
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_VOID(frameNode);
     TextClockModelNG::SetFontSize(frameNode, DEFAULT_FONT_SIZE);
 }
 
-void SetFontStyle(CJMP_ArkUINodeHandle node, ArkUI_Uint32 fontStyle)
+void SetFontStyle(ArkUINodeHandle node, ArkUI_Uint32 fontStyle)
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_VOID(frameNode);
     TextClockModelNG::SetFontStyle(frameNode, FONT_STYLES[fontStyle]);
 }
 
-void ResetFontStyle(CJMP_ArkUINodeHandle node)
+void ResetFontStyle(ArkUINodeHandle node)
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_VOID(frameNode);
     TextClockModelNG::SetFontStyle(frameNode, DEFAULT_FONT_STYLE);
 }
 
-void SetFontWeight(CJMP_ArkUINodeHandle node, ArkUI_CharPtr fontWeight)
+void SetFontWeight(ArkUINodeHandle node, ArkUI_CharPtr fontWeight)
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_VOID(frameNode);
@@ -97,14 +97,14 @@ void SetFontWeight(CJMP_ArkUINodeHandle node, ArkUI_CharPtr fontWeight)
     TextClockModelNG::SetFontWeight(frameNode, Framework::ConvertStrToFontWeight(fontWeightStr));
 }
 
-void ResetFontWeight(CJMP_ArkUINodeHandle node)
+void ResetFontWeight(ArkUINodeHandle node)
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_VOID(frameNode);
     TextClockModelNG::SetFontWeight(frameNode, DEFAULT_FONT_WEIGHT);
 }
 
-void SetFontFamily(CJMP_ArkUINodeHandle node, ArkUI_CharPtr fontFamily)
+void SetFontFamily(ArkUINodeHandle node, ArkUI_CharPtr fontFamily)
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_VOID(frameNode);
@@ -113,7 +113,7 @@ void SetFontFamily(CJMP_ArkUINodeHandle node, ArkUI_CharPtr fontFamily)
     TextClockModelNG::SetFontFamily(frameNode, fontFamilyResult);
 }
 
-void ResetFontFamily(CJMP_ArkUINodeHandle node)
+void ResetFontFamily(ArkUINodeHandle node)
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_VOID(frameNode);
@@ -122,7 +122,7 @@ void ResetFontFamily(CJMP_ArkUINodeHandle node)
     TextClockModelNG::SetFontFamily(frameNode, fontFamilyResult);
 }
 
-void SetTextShadow(CJMP_ArkUINodeHandle node, struct ArkUITextShadowStruct* shadows, ArkUI_Uint32 length)
+void SetTextShadow(ArkUINodeHandle node, struct ArkUITextShadowStruct* shadows, ArkUI_Uint32 length)
 {
     CHECK_NULL_VOID(shadows);
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
@@ -142,7 +142,7 @@ void SetTextShadow(CJMP_ArkUINodeHandle node, struct ArkUITextShadowStruct* shad
     TextClockModelNG::SetTextShadow(frameNode, shadowList);
 }
 
-void ResetTextShadow(CJMP_ArkUINodeHandle node)
+void ResetTextShadow(ArkUINodeHandle node)
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_VOID(frameNode);
@@ -152,7 +152,7 @@ void ResetTextShadow(CJMP_ArkUINodeHandle node)
     TextClockModelNG::SetTextShadow(frameNode, std::vector<Shadow> { shadow });
 }
 
-void SetFontFeature(CJMP_ArkUINodeHandle node, ArkUI_CharPtr value)
+void SetFontFeature(ArkUINodeHandle node, ArkUI_CharPtr value)
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_VOID(frameNode);
@@ -160,7 +160,7 @@ void SetFontFeature(CJMP_ArkUINodeHandle node, ArkUI_CharPtr value)
     TextClockModelNG::SetFontFeature(frameNode, ParseFontFeatureSettings(strValue));
 }
 
-void ResetFontFeature(CJMP_ArkUINodeHandle node)
+void ResetFontFeature(ArkUINodeHandle node)
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_VOID(frameNode);
@@ -168,7 +168,7 @@ void ResetFontFeature(CJMP_ArkUINodeHandle node)
     TextClockModelNG::SetFontFeature(frameNode, ParseFontFeatureSettings(strValue));
 }
 
-void SetDateTimeOptions(CJMP_ArkUINodeHandle node, CJMP_ArkUI_Int32 hourType)
+void SetDateTimeOptions(ArkUINodeHandle node, ArkUI_Int32 hourType)
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_VOID(frameNode);
@@ -176,7 +176,7 @@ void SetDateTimeOptions(CJMP_ArkUINodeHandle node, CJMP_ArkUI_Int32 hourType)
     TextClockModelNG::SetDateTimeOptions(frameNode, hour);
 }
 
-void ResetDateTimeOptions(CJMP_ArkUINodeHandle node)
+void ResetDateTimeOptions(ArkUINodeHandle node)
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_VOID(frameNode);

@@ -63,7 +63,7 @@ static void MergeMaskPath(const std::vector<size_t>& maskIndexes, std::vector<RS
 
     for (size_t j = pathsColorIndex; j < pathsColor.size(); j++) {
         Drawing::Path outPath;
-        bool isOk = outPath.Op(pathsColor[j].path, maskPath, Drawing::PathOp::CJMP_DIFFERENCE);
+        bool isOk = outPath.Op(pathsColor[j].path, maskPath, Drawing::PathOp::DIFFERENCE);
         pathsColor[j].path = isOk ? outPath : pathsColor[j].path;
     }
 }

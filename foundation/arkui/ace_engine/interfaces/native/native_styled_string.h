@@ -32,8 +32,8 @@
  * @since 12
  */
 
-#ifndef CJMP_ARKUI_NATIVE_STYLED_STRING_H
-#define CJMP_ARKUI_NATIVE_STYLED_STRING_H
+#ifndef ARKUI_NATIVE_STYLED_STRING_H
+#define ARKUI_NATIVE_STYLED_STRING_H
 
 // should be careful this path is not same in SDK.
 #include "drawing_text_typography.h"
@@ -47,18 +47,18 @@ extern "C" {
  *
  * @since 12
  */
-typedef struct CJMP_ArkUI_StyledString CJMP_ArkUI_StyledString;
+typedef struct ArkUI_StyledString ArkUI_StyledString;
 
 /**
  * @brief 创建指向ArkUI_StyledString对象的指针。
  *
- * @param style 指向CJMP_Drawing_TypographyStyle的指针，由{@link CJMP_Drawing_CreateTypographyStyle}获取。
- * @param collection 指向CJMP_Drawing_FontCollection的指针，由{@link CJMP_Drawing_CreateFontCollection}获取。
+ * @param style 指向OH_Drawing_TypographyStyle的指针，由{@link OH_Drawing_CreateTypographyStyle}获取。
+ * @param collection 指向OH_Drawing_FontCollection的指针，由{@link OH_Drawing_CreateFontCollection}获取。
  * @return 创建指向ArkUI_StyledString对象的指针，异常返回空指针。
  * @since 12
  */
-CJMP_ArkUI_StyledString* CJMP_ArkUI_StyledString_Create(
-    CJMP_Drawing_TypographyStyle* style, CJMP_Drawing_FontCollection* collection);
+ArkUI_StyledString* OH_ArkUI_StyledString_Create(
+    OH_Drawing_TypographyStyle* style, OH_Drawing_FontCollection* collection);
 
 /**
  * @brief 释放被ArkUI_StyledString对象占据的内存。
@@ -66,16 +66,16 @@ CJMP_ArkUI_StyledString* CJMP_ArkUI_StyledString_Create(
  * @param handle 指向ArkUI_StyledString对象的指针。
  * @since 12
  */
-void CJMP_ArkUI_StyledString_Destroy(CJMP_ArkUI_StyledString* handle);
+void OH_ArkUI_StyledString_Destroy(ArkUI_StyledString* handle);
 
 /**
  * @brief 将新的排版风格设置到当前格式化字符串样式栈顶。
  *
  * @param handle 指向ArkUI_StyledString对象的指针。
- * @param style 指向CJMP_Drawing_TextStyle对象的指针。
+ * @param style 指向OH_Drawing_TextStyle对象的指针。
  * @since 12
  */
-void CJMP_ArkUI_StyledString_PushTextStyle(CJMP_ArkUI_StyledString* handle, CJMP_Drawing_TextStyle* style);
+void OH_ArkUI_StyledString_PushTextStyle(ArkUI_StyledString* handle, OH_Drawing_TextStyle* style);
 
 /**
  * @brief 基于当前格式化字符串样式设置对应的文本内容。
@@ -84,7 +84,7 @@ void CJMP_ArkUI_StyledString_PushTextStyle(CJMP_ArkUI_StyledString* handle, CJMP
  * @param content 指向文本内容的指针。
  * @since 12
  */
-void CJMP_ArkUI_StyledString_AddText(CJMP_ArkUI_StyledString* handle, const char* content);
+void OH_ArkUI_StyledString_AddText(ArkUI_StyledString* handle, const char* content);
 
 /**
  * @brief 将当前格式化字符串对象中栈顶样式出栈。
@@ -92,28 +92,28 @@ void CJMP_ArkUI_StyledString_AddText(CJMP_ArkUI_StyledString* handle, const char
  * @param handle 指向ArkUI_StyledString对象的指针。
  * @since 12
  */
-void CJMP_ArkUI_StyledString_PopTextStyle(CJMP_ArkUI_StyledString* handle);
+void OH_ArkUI_StyledString_PopTextStyle(ArkUI_StyledString* handle);
 
 /**
- * @brief 基于格式字符串对象创建指向CJMP_Drawing_Typography对象的指针，用于提前进行文本测算排版。
+ * @brief 基于格式字符串对象创建指向OH_Drawing_Typography对象的指针，用于提前进行文本测算排版。
  *
  * @param handle 指向ArkUI_StyledString对象的指针。
- * @return 指向CJMP_Drawing_Typography对象的指针。
+ * @return 指向OH_Drawing_Typography对象的指针。
  * @since 12
  */
-CJMP_Drawing_Typography* CJMP_ArkUI_StyledString_CreateTypography(CJMP_ArkUI_StyledString* handle);
+OH_Drawing_Typography* OH_ArkUI_StyledString_CreateTypography(ArkUI_StyledString* handle);
 
 /**
  * @brief 设置占位符。
  *
  * @param handle 指向ArkUI_StyledString对象的指针。
- * @param placeholder 指向CJMP_Drawing_PlaceholderSpan对象的指针。
+ * @param placeholder 指向OH_Drawing_PlaceholderSpan对象的指针。
  * @since 12
  */
-void CJMP_ArkUI_StyledString_AddPlaceholder(CJMP_ArkUI_StyledString* handle, CJMP_Drawing_PlaceholderSpan* placeholder);
+void OH_ArkUI_StyledString_AddPlaceholder(ArkUI_StyledString* handle, OH_Drawing_PlaceholderSpan* placeholder);
 
 #ifdef __cplusplus
 };
 #endif
 
-#endif // CJMP_ARKUI_NATIVE_STYLED_STRING_H
+#endif // ARKUI_NATIVE_STYLED_STRING_H

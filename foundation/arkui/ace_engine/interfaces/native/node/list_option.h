@@ -12,8 +12,8 @@
  * See the License for the specific language governing permissions and
  * limitations under the License.
  */
-#ifndef CJMP_ARKUI_NATIVE_NODE_LIST_OPTION_H
-#define CJMP_ARKUI_NATIVE_NODE_LIST_OPTION_H
+#ifndef ARKUI_NATIVE_NODE_LIST_OPTION_H
+#define ARKUI_NATIVE_NODE_LIST_OPTION_H
 
 #include <vector>
 #include "core/interfaces/arkoala/arkoala_api.h"
@@ -22,7 +22,7 @@
 extern "C" {
 #endif
 
-struct CJMP_ArkUI_ListItemSwipeActionItem {
+struct ArkUI_ListItemSwipeActionItem {
     void* node;
 
     float actionAreaDistance;
@@ -36,15 +36,15 @@ struct CJMP_ArkUI_ListItemSwipeActionItem {
     void* onStateChangeUserData;
 };
 
-struct CJMP_ArkUI_ListItemSwipeActionOption {
-    CJMP_ArkUI_ListItemSwipeActionItem* start;
-    CJMP_ArkUI_ListItemSwipeActionItem* end;
-    CJMP_ArkUI_Int32 edgeEffect;
+struct ArkUI_ListItemSwipeActionOption {
+    ArkUI_ListItemSwipeActionItem* start;
+    ArkUI_ListItemSwipeActionItem* end;
+    ArkUI_Int32 edgeEffect;
     void* onOffsetChange;
     void* userData;
 };
 
-struct CJMP_ArkUI_ListChildrenMainSize {
+struct ArkUI_ListChildrenMainSize {
     float defaultMainSize;
     std::vector<float> mainSize;
 };

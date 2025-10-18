@@ -40,7 +40,7 @@ public:
         const Drawing::Rect& dst, Drawing::FilterMode filter, const Drawing::Brush* brush);
     void DrawPixelMapRect(const std::shared_ptr<Media::PixelMap>& pixelMap, const Drawing::Rect& src,
         const Drawing::Rect& dst, const Drawing::SamplingOptions& sampling,
-        Drawing::SrcRectConstraint constraint = Drawing::SrcRectConstraint::CJMP_STRICT_SRC_RECT_CONSTRAINT);
+        Drawing::SrcRectConstraint constraint = Drawing::SrcRectConstraint::STRICT_SRC_RECT_CONSTRAINT);
     void DrawDrawFunc(Drawing::RecordingCanvas::DrawFunc&& drawFunc);
 #ifdef ROSEN_OHOS
     void DrawSurfaceBuffer(const DrawingSurfaceBufferInfo& surfaceBufferInfo);

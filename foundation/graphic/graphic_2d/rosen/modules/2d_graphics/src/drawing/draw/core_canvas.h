@@ -27,8 +27,8 @@ namespace OHOS {
 namespace Rosen {
 namespace Drawing {
 enum class SrcRectConstraint {
-    CJMP_STRICT_SRC_RECT_CONSTRAINT,
-    CJMP_FAST_SRC_RECT_CONSTRAINT,
+    STRICT_SRC_RECT_CONSTRAINT,
+    FAST_SRC_RECT_CONSTRAINT,
 };
 
 struct HpsBlurParameter {
@@ -426,7 +426,7 @@ public:
     virtual void DrawBitmap(const Bitmap& bitmap, const scalar px, const scalar py);
     virtual void DrawImage(const Image& image, const scalar px, const scalar py, const SamplingOptions& sampling);
     virtual void DrawImageRect(const Image& image, const Rect& src, const Rect& dst, const SamplingOptions& sampling,
-        SrcRectConstraint constraint = SrcRectConstraint::CJMP_STRICT_SRC_RECT_CONSTRAINT);
+        SrcRectConstraint constraint = SrcRectConstraint::STRICT_SRC_RECT_CONSTRAINT);
     virtual void DrawImageRect(const Image& image, const Rect& dst, const SamplingOptions& sampling);
 
     /**
@@ -482,7 +482,7 @@ public:
      * @param op          To apply to clip.
      * @param doAntiAlias true if clip is to be anti-aliased. The default value is false.
      */
-    virtual void ClipRect(const Rect& rect, ClipOp op = ClipOp::CJMP_INTERSECT, bool doAntiAlias = false);
+    virtual void ClipRect(const Rect& rect, ClipOp op = ClipOp::INTERSECT, bool doAntiAlias = false);
 
     /**
      * @brief Replace the clipping area with the intersection or difference between the
@@ -490,7 +490,7 @@ public:
      * @param rect        To combine with clipping area.
      * @param op          To apply to clip.
      */
-    virtual void ClipIRect(const RectI& rect, ClipOp op = ClipOp::CJMP_INTERSECT);
+    virtual void ClipIRect(const RectI& rect, ClipOp op = ClipOp::INTERSECT);
 
     /**
      * @brief Replace the clipping area with the intersection or difference of the
@@ -499,7 +499,7 @@ public:
      * @param op          To apply to clip.
      * @param doAntiAlias true if clip is to be anti-aliased. The default value is false.
      */
-    virtual void ClipRoundRect(const RoundRect& roundRect, ClipOp op = ClipOp::CJMP_INTERSECT, bool doAntiAlias = false);
+    virtual void ClipRoundRect(const RoundRect& roundRect, ClipOp op = ClipOp::INTERSECT, bool doAntiAlias = false);
 
     virtual void ClipRoundRect(const Rect& rect, std::vector<Point>& pts, bool doAntiAlias = false);
 
@@ -510,15 +510,15 @@ public:
      * @param op           To apply to clip.
      * @param doAntiAlias  true if clip is to be anti-aliased. The default value is false.
      */
-    virtual void ClipPath(const Path& path, ClipOp op = ClipOp::CJMP_INTERSECT, bool doAntiAlias = false);
+    virtual void ClipPath(const Path& path, ClipOp op = ClipOp::INTERSECT, bool doAntiAlias = false);
 
     /**
      * @brief Replace the clipping area with the intersection or difference of the
      * current clipping area and Region, and use a clipping edge that is aliased or anti-aliased.
      * @param region To combine with clip.
-     * @param op     To apply to clip.The default value is ClipOp::CJMP_INTERSECT
+     * @param op     To apply to clip.The default value is ClipOp::INTERSECT
      */
-    virtual void ClipRegion(const Region& region, ClipOp op = ClipOp::CJMP_INTERSECT);
+    virtual void ClipRegion(const Region& region, ClipOp op = ClipOp::INTERSECT);
 
     /**
      * @brief Returns true if clip is empty.

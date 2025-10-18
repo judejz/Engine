@@ -21,14 +21,14 @@ namespace OHOS::Ace::NG {
 namespace {
 constexpr uint32_t VALID_RADIUS_PAIR_FLAG = 1;
 } // namespace
-void SetRectRadiusWidth(CJMP_ArkUINodeHandle node, ArkUI_Float32 radiusWidthValue, CJMP_ArkUI_Int32 radiusWidthUnit)
+void SetRectRadiusWidth(ArkUINodeHandle node, ArkUI_Float32 radiusWidthValue, ArkUI_Int32 radiusWidthUnit)
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_VOID(frameNode);
     RectModelNG::SetRadiusWidth(frameNode, CalcDimension(radiusWidthValue, (DimensionUnit)radiusWidthUnit));
 }
 
-void ResetRectRadiusWidth(CJMP_ArkUINodeHandle node)
+void ResetRectRadiusWidth(ArkUINodeHandle node)
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_VOID(frameNode);
@@ -38,14 +38,14 @@ void ResetRectRadiusWidth(CJMP_ArkUINodeHandle node)
     return;
 }
 
-void SetRectRadiusHeight(CJMP_ArkUINodeHandle node, ArkUI_Float32 radiusHeightValue, CJMP_ArkUI_Int32 radiusHeightUnit)
+void SetRectRadiusHeight(ArkUINodeHandle node, ArkUI_Float32 radiusHeightValue, ArkUI_Int32 radiusHeightUnit)
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_VOID(frameNode);
     RectModelNG::SetRadiusHeight(frameNode, CalcDimension(radiusHeightValue, (DimensionUnit)radiusHeightUnit));
 }
 
-void ResetRectRadiusHeight(CJMP_ArkUINodeHandle node)
+void ResetRectRadiusHeight(ArkUINodeHandle node)
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_VOID(frameNode);
@@ -54,7 +54,7 @@ void ResetRectRadiusHeight(CJMP_ArkUINodeHandle node)
     RectModelNG::SetRadiusHeight(frameNode, defaultDimension);
 }
 
-void SetRectRadiusWithArray(CJMP_ArkUINodeHandle node, ArkUI_Float32* radiusValues, CJMP_ArkUI_Int32* radiusUnits,
+void SetRectRadiusWithArray(ArkUINodeHandle node, ArkUI_Float32* radiusValues, ArkUI_Int32* radiusUnits,
     ArkUI_Uint32* radiusValidPairs, ArkUI_Uint32 radiusValidPairsSize)
 {
     NG::ResetRectRadiusHeight(node);
@@ -75,7 +75,7 @@ void SetRectRadiusWithArray(CJMP_ArkUINodeHandle node, ArkUI_Float32* radiusValu
     }
 }
 
-void SetRectRadiusWithValue(CJMP_ArkUINodeHandle node, ArkUI_Float32 radiusValue, CJMP_ArkUI_Int32 radiusUnit)
+void SetRectRadiusWithValue(ArkUINodeHandle node, ArkUI_Float32 radiusValue, ArkUI_Int32 radiusUnit)
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_VOID(frameNode);
@@ -85,7 +85,7 @@ void SetRectRadiusWithValue(CJMP_ArkUINodeHandle node, ArkUI_Float32 radiusValue
     RectModelNG::SetRadiusHeight(frameNode, CalcDimension(radiusValue, (DimensionUnit)radiusUnit));
 }
 
-void ResetRectRadius(CJMP_ArkUINodeHandle node)
+void ResetRectRadius(ArkUINodeHandle node)
 {
     NG::ResetRectRadiusHeight(node);
     NG::ResetRectRadiusWidth(node);

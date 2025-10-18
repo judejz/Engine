@@ -21,7 +21,7 @@
 namespace OHOS::Ace::NG::NodeModifier {
 const ArkUISpanModifier* GetSpanModifier();
 const CJUISpanModifier* GetCJUISpanModifier();
-void SetCustomSpanOnMeasure(CJMP_ArkUINodeHandle node, void* extraParam);
-void SetCustomSpanOnDraw(CJMP_ArkUINodeHandle node, void* extraParam);
+void SetCustomSpanOnMeasure(ArkUINodeHandle node, void* extraParam);
+void SetCustomSpanOnDraw(ArkUINodeHandle node, void* extraParam);
 } // namespace OHOS::Ace::NG::NodeModifier
 #endif

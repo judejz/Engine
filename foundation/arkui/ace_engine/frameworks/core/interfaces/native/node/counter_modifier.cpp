@@ -21,40 +21,40 @@
 #include "core/pipeline/base/element_register.h"
 
 namespace OHOS::Ace::NG {
-void SetEnableInc(CJMP_ArkUINodeHandle node, ArkUI_Bool enableInc)
+void SetEnableInc(ArkUINodeHandle node, ArkUI_Bool enableInc)
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_VOID(frameNode);
     CounterModelNG::SetEnableInc(frameNode, enableInc);
 }
-void ResetEnableInc(CJMP_ArkUINodeHandle node)
+void ResetEnableInc(ArkUINodeHandle node)
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_VOID(frameNode);
     CounterModelNG::SetEnableInc(frameNode, true);
 }
-void SetEnableDec(CJMP_ArkUINodeHandle node, ArkUI_Bool enableDec)
+void SetEnableDec(ArkUINodeHandle node, ArkUI_Bool enableDec)
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_VOID(frameNode);
     CounterModelNG::SetEnableDec(frameNode, enableDec);
 }
-void ResetEnableDec(CJMP_ArkUINodeHandle node)
+void ResetEnableDec(ArkUINodeHandle node)
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_VOID(frameNode);
     CounterModelNG::SetEnableDec(frameNode, true);
 }
 
-void SetCounterHeight(CJMP_ArkUINodeHandle node, ArkUI_Float32 value, CJMP_ArkUI_Int32 unit)
+void SetCounterHeight(ArkUINodeHandle node, ArkUI_Float32 value, ArkUI_Int32 unit)
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_VOID(frameNode);
     Dimension height = Dimension(value, static_cast<OHOS::Ace::DimensionUnit>(unit));
     CounterModelNG::SetHeight(frameNode, height);
 }
-void ResetCounterHeight(CJMP_ArkUINodeHandle node) {}
-void SetCounterWidth(CJMP_ArkUINodeHandle node, ArkUI_Float32 value, CJMP_ArkUI_Int32 unit)
+void ResetCounterHeight(ArkUINodeHandle node) {}
+void SetCounterWidth(ArkUINodeHandle node, ArkUI_Float32 value, ArkUI_Int32 unit)
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_VOID(frameNode);
@@ -62,15 +62,15 @@ void SetCounterWidth(CJMP_ArkUINodeHandle node, ArkUI_Float32 value, CJMP_ArkUI_
     CounterModelNG::SetWidth(frameNode, width);
 }
 
-void ResetCounterWidth(CJMP_ArkUINodeHandle node) {}
+void ResetCounterWidth(ArkUINodeHandle node) {}
 
-void SetCounterBackgroundColor(CJMP_ArkUINodeHandle node, ArkUI_Uint32 color)
+void SetCounterBackgroundColor(ArkUINodeHandle node, ArkUI_Uint32 color)
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_VOID(frameNode);
     CounterModelNG::SetBackgroundColor(frameNode, Color(color));
 }
-void ResetCounterBackgroundColor(CJMP_ArkUINodeHandle node) {}
+void ResetCounterBackgroundColor(ArkUINodeHandle node) {}
 
 namespace NodeModifier {
 const ArkUICounterModifier* GetCounterModifier()

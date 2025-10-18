@@ -25,2846 +25,2846 @@ extern "C" {
 #endif
 
 struct CJUICommonModifier {
-    void (*setBackgroundColor)(CJMP_ArkUINodeHandle node, ArkUI_Uint32 color);
-    void (*resetBackgroundColor)(CJMP_ArkUINodeHandle node);
-    void (*setWidth)(CJMP_ArkUINodeHandle node, ArkUI_Float32 value, CJMP_ArkUI_Int32 unit, ArkUI_CharPtr calcValue);
-    void (*resetWidth)(CJMP_ArkUINodeHandle node);
-    void (*setHeight)(CJMP_ArkUINodeHandle node, ArkUI_Float32 value, CJMP_ArkUI_Int32 unit, ArkUI_CharPtr calcValue);
-    void (*resetHeight)(CJMP_ArkUINodeHandle node);
+    void (*setBackgroundColor)(ArkUINodeHandle node, ArkUI_Uint32 color);
+    void (*resetBackgroundColor)(ArkUINodeHandle node);
+    void (*setWidth)(ArkUINodeHandle node, ArkUI_Float32 value, ArkUI_Int32 unit, ArkUI_CharPtr calcValue);
+    void (*resetWidth)(ArkUINodeHandle node);
+    void (*setHeight)(ArkUINodeHandle node, ArkUI_Float32 value, ArkUI_Int32 unit, ArkUI_CharPtr calcValue);
+    void (*resetHeight)(ArkUINodeHandle node);
     void (*setBorderRadius)(
-        CJMP_ArkUINodeHandle node, const ArkUI_Float32* values, const CJMP_ArkUI_Int32* units, CJMP_ArkUI_Int32 length);
-    void (*resetBorderRadius)(CJMP_ArkUINodeHandle node);
+        ArkUINodeHandle node, const ArkUI_Float32* values, const ArkUI_Int32* units, ArkUI_Int32 length);
+    void (*resetBorderRadius)(ArkUINodeHandle node);
     void (*setBorderWidth)(
-        CJMP_ArkUINodeHandle node, const ArkUI_Float32* values, const CJMP_ArkUI_Int32* units, CJMP_ArkUI_Int32 length);
-    void (*resetBorderWidth)(CJMP_ArkUINodeHandle node);
-    void (*setTransform)(CJMP_ArkUINodeHandle node, const ArkUI_Float32* matrix, CJMP_ArkUI_Int32 length);
-    void (*resetTransform)(CJMP_ArkUINodeHandle node);
-    void (*setBorderColor)(CJMP_ArkUINodeHandle node, ArkUI_Uint32 leftColorInt, ArkUI_Uint32 rightColorInt,
+        ArkUINodeHandle node, const ArkUI_Float32* values, const ArkUI_Int32* units, ArkUI_Int32 length);
+    void (*resetBorderWidth)(ArkUINodeHandle node);
+    void (*setTransform)(ArkUINodeHandle node, const ArkUI_Float32* matrix, ArkUI_Int32 length);
+    void (*resetTransform)(ArkUINodeHandle node);
+    void (*setBorderColor)(ArkUINodeHandle node, ArkUI_Uint32 leftColorInt, ArkUI_Uint32 rightColorInt,
         ArkUI_Uint32 topColorInt, ArkUI_Uint32 bottomColorInt);
-    void (*resetBorderColor)(CJMP_ArkUINodeHandle node);
+    void (*resetBorderColor)(ArkUINodeHandle node);
     void (*setPosition)(
-        CJMP_ArkUINodeHandle node, ArkUI_Float32 xValue, CJMP_ArkUI_Int32 xUnit, ArkUI_Float32 yValue, CJMP_ArkUI_Int32 yUnit);
-    void (*resetPosition)(CJMP_ArkUINodeHandle node);
-    void (*setPositionEdges)(CJMP_ArkUINodeHandle node, ArkUI_Bool useEdges, const ArkUIStringAndFloat* options);
-    void (*resetPositionEdges)(CJMP_ArkUINodeHandle node);
-    void (*setBorderStyle)(CJMP_ArkUINodeHandle node, const CJMP_ArkUI_Int32* styles, CJMP_ArkUI_Int32 length);
-    void (*resetBorderStyle)(CJMP_ArkUINodeHandle node);
-    void (*setBackShadow)(CJMP_ArkUINodeHandle node, const ArkUIInt32orFloat32* shadows, CJMP_ArkUI_Int32 length);
-    void (*resetBackShadow)(CJMP_ArkUINodeHandle node);
-    void (*setHitTestBehavior)(CJMP_ArkUINodeHandle node, ArkUI_Uint32 value);
-    void (*resetHitTestBehavior)(CJMP_ArkUINodeHandle node);
-    void (*setZIndex)(CJMP_ArkUINodeHandle node, CJMP_ArkUI_Int32 value);
-    void (*resetZIndex)(CJMP_ArkUINodeHandle node);
-    void (*setOpacity)(CJMP_ArkUINodeHandle node, ArkUI_Float32 opacity);
-    void (*resetOpacity)(CJMP_ArkUINodeHandle node);
-    void (*setAlign)(CJMP_ArkUINodeHandle node, CJMP_ArkUI_Int32 align);
-    void (*resetAlign)(CJMP_ArkUINodeHandle node);
+        ArkUINodeHandle node, ArkUI_Float32 xValue, ArkUI_Int32 xUnit, ArkUI_Float32 yValue, ArkUI_Int32 yUnit);
+    void (*resetPosition)(ArkUINodeHandle node);
+    void (*setPositionEdges)(ArkUINodeHandle node, ArkUI_Bool useEdges, const ArkUIStringAndFloat* options);
+    void (*resetPositionEdges)(ArkUINodeHandle node);
+    void (*setBorderStyle)(ArkUINodeHandle node, const ArkUI_Int32* styles, ArkUI_Int32 length);
+    void (*resetBorderStyle)(ArkUINodeHandle node);
+    void (*setBackShadow)(ArkUINodeHandle node, const ArkUIInt32orFloat32* shadows, ArkUI_Int32 length);
+    void (*resetBackShadow)(ArkUINodeHandle node);
+    void (*setHitTestBehavior)(ArkUINodeHandle node, ArkUI_Uint32 value);
+    void (*resetHitTestBehavior)(ArkUINodeHandle node);
+    void (*setZIndex)(ArkUINodeHandle node, ArkUI_Int32 value);
+    void (*resetZIndex)(ArkUINodeHandle node);
+    void (*setOpacity)(ArkUINodeHandle node, ArkUI_Float32 opacity);
+    void (*resetOpacity)(ArkUINodeHandle node);
+    void (*setAlign)(ArkUINodeHandle node, ArkUI_Int32 align);
+    void (*resetAlign)(ArkUINodeHandle node);
     void (*setBackdropBlur)(
-        CJMP_ArkUINodeHandle node, ArkUI_Float32 value, const ArkUI_Float32* blurValues, CJMP_ArkUI_Int32 blurValuesSize);
-    void (*resetBackdropBlur)(CJMP_ArkUINodeHandle node);
-    void (*setHueRotate)(CJMP_ArkUINodeHandle node, ArkUI_Float32 deg);
-    void (*resetHueRotate)(CJMP_ArkUINodeHandle node);
-    void (*setInvert)(CJMP_ArkUINodeHandle node, ArkUI_Float32* invert, CJMP_ArkUI_Int32 length);
-    void (*resetInvert)(CJMP_ArkUINodeHandle node);
-    void (*setSepia)(CJMP_ArkUINodeHandle node, ArkUI_Float32 sepia);
-    void (*resetSepia)(CJMP_ArkUINodeHandle node);
-    void (*setSaturate)(CJMP_ArkUINodeHandle node, ArkUI_Float32 saturate);
-    void (*resetSaturate)(CJMP_ArkUINodeHandle node);
-    void (*setColorBlend)(CJMP_ArkUINodeHandle node, ArkUI_Uint32 color);
-    void (*resetColorBlend)(CJMP_ArkUINodeHandle node);
-    void (*setGrayscale)(CJMP_ArkUINodeHandle node, ArkUI_Float64 grayScale);
-    void (*resetGrayscale)(CJMP_ArkUINodeHandle node);
-    void (*setContrast)(CJMP_ArkUINodeHandle node, ArkUI_Float64 contrast);
-    void (*resetContrast)(CJMP_ArkUINodeHandle node);
-    void (*setBrightness)(CJMP_ArkUINodeHandle node, ArkUI_Float64 brightness);
-    void (*resetBrightness)(CJMP_ArkUINodeHandle node);
+        ArkUINodeHandle node, ArkUI_Float32 value, const ArkUI_Float32* blurValues, ArkUI_Int32 blurValuesSize);
+    void (*resetBackdropBlur)(ArkUINodeHandle node);
+    void (*setHueRotate)(ArkUINodeHandle node, ArkUI_Float32 deg);
+    void (*resetHueRotate)(ArkUINodeHandle node);
+    void (*setInvert)(ArkUINodeHandle node, ArkUI_Float32* invert, ArkUI_Int32 length);
+    void (*resetInvert)(ArkUINodeHandle node);
+    void (*setSepia)(ArkUINodeHandle node, ArkUI_Float32 sepia);
+    void (*resetSepia)(ArkUINodeHandle node);
+    void (*setSaturate)(ArkUINodeHandle node, ArkUI_Float32 saturate);
+    void (*resetSaturate)(ArkUINodeHandle node);
+    void (*setColorBlend)(ArkUINodeHandle node, ArkUI_Uint32 color);
+    void (*resetColorBlend)(ArkUINodeHandle node);
+    void (*setGrayscale)(ArkUINodeHandle node, ArkUI_Float64 grayScale);
+    void (*resetGrayscale)(ArkUINodeHandle node);
+    void (*setContrast)(ArkUINodeHandle node, ArkUI_Float64 contrast);
+    void (*resetContrast)(ArkUINodeHandle node);
+    void (*setBrightness)(ArkUINodeHandle node, ArkUI_Float64 brightness);
+    void (*resetBrightness)(ArkUINodeHandle node);
     void (*setBlur)(
-        CJMP_ArkUINodeHandle node, ArkUI_Float32 value, const ArkUI_Float32* blurValues, CJMP_ArkUI_Int32 blurValuesSize);
-    void (*resetBlur)(CJMP_ArkUINodeHandle node);
-    void (*setLinearGradient)(CJMP_ArkUINodeHandle node, const ArkUIInt32orFloat32* values, CJMP_ArkUI_Int32 valuesLength,
-        const ArkUIInt32orFloat32* colors, CJMP_ArkUI_Int32 colorsLength);
-    void (*resetLinearGradient)(CJMP_ArkUINodeHandle node);
-    void (*setSweepGradient)(CJMP_ArkUINodeHandle node, const ArkUIInt32orFloat32* values, CJMP_ArkUI_Int32 valuesLength,
-        const ArkUIInt32orFloat32* colors, CJMP_ArkUI_Int32 colorsLength);
-    void (*resetSweepGradient)(CJMP_ArkUINodeHandle node);
-    void (*setRadialGradient)(CJMP_ArkUINodeHandle node, const ArkUIInt32orFloat32* values, CJMP_ArkUI_Int32 valuesLength,
-        const ArkUIInt32orFloat32* colors, CJMP_ArkUI_Int32 colorsLength);
-    void (*resetRadialGradient)(CJMP_ArkUINodeHandle node);
+        ArkUINodeHandle node, ArkUI_Float32 value, const ArkUI_Float32* blurValues, ArkUI_Int32 blurValuesSize);
+    void (*resetBlur)(ArkUINodeHandle node);
+    void (*setLinearGradient)(ArkUINodeHandle node, const ArkUIInt32orFloat32* values, ArkUI_Int32 valuesLength,
+        const ArkUIInt32orFloat32* colors, ArkUI_Int32 colorsLength);
+    void (*resetLinearGradient)(ArkUINodeHandle node);
+    void (*setSweepGradient)(ArkUINodeHandle node, const ArkUIInt32orFloat32* values, ArkUI_Int32 valuesLength,
+        const ArkUIInt32orFloat32* colors, ArkUI_Int32 colorsLength);
+    void (*resetSweepGradient)(ArkUINodeHandle node);
+    void (*setRadialGradient)(ArkUINodeHandle node, const ArkUIInt32orFloat32* values, ArkUI_Int32 valuesLength,
+        const ArkUIInt32orFloat32* colors, ArkUI_Int32 colorsLength);
+    void (*resetRadialGradient)(ArkUINodeHandle node);
     void (*setOverlay)(
-        CJMP_ArkUINodeHandle node, ArkUI_CharPtr text, const ArkUI_Float32* options, CJMP_ArkUI_Int32 optionsLength);
-    void (*resetOverlay)(CJMP_ArkUINodeHandle node);
+        ArkUINodeHandle node, ArkUI_CharPtr text, const ArkUI_Float32* options, ArkUI_Int32 optionsLength);
+    void (*resetOverlay)(ArkUINodeHandle node);
     void (*setBorderImage)(
-        CJMP_ArkUINodeHandle node, ArkUI_CharPtr src, const ArkUIStringAndFloat* options, CJMP_ArkUI_Int32 optionsLength);
-    void (*resetBorderImage)(CJMP_ArkUINodeHandle node);
-    void (*setBorderImageGradient)(CJMP_ArkUINodeHandle node, const ArkUIInt32orFloat32* values, CJMP_ArkUI_Int32 valuesLength,
-        const ArkUIInt32orFloat32* colors, CJMP_ArkUI_Int32 colorsLength);
-    void (*setForegroundBlurStyle)(CJMP_ArkUINodeHandle node, CJMP_ArkUI_Int32 (*intArray)[3], ArkUI_Float32 scale,
-        const ArkUI_Float32* blurValues, CJMP_ArkUI_Int32 blurValuesSize);
-    void (*resetForegroundBlurStyle)(CJMP_ArkUINodeHandle node);
-    void (*setLinearGradientBlur)(CJMP_ArkUINodeHandle node, ArkUI_Float32 blurRadius, const ArkUI_Float32* stops,
-        ArkUI_Uint32 stopsLength, CJMP_ArkUI_Int32 directionValue);
-    void (*resetLinearGradientBlur)(CJMP_ArkUINodeHandle node);
-    void (*setBackgroundBlurStyle)(CJMP_ArkUINodeHandle node, CJMP_ArkUI_Int32 (*intArray)[3], ArkUI_Float32 scale,
-        const ArkUI_Float32* blurValues, CJMP_ArkUI_Int32 blurValuesSize);
-    void (*resetBackgroundBlurStyle)(CJMP_ArkUINodeHandle node);
-    void (*setBorder)(CJMP_ArkUINodeHandle node, const ArkUI_Float32* values, CJMP_ArkUI_Int32 valuesSize,
-        const ArkUI_Uint32* colorAndStyle, CJMP_ArkUI_Int32 colorAndStyleSize);
-    void (*resetBorder)(CJMP_ArkUINodeHandle node);
-    void (*setBackgroundImagePosition)(CJMP_ArkUINodeHandle node, const ArkUI_Float32* values, const CJMP_ArkUI_Int32* types,
-        ArkUI_Bool isAlign, CJMP_ArkUI_Int32 size);
-    void (*resetBackgroundImagePosition)(CJMP_ArkUINodeHandle node);
-    void (*setBackgroundImageSize)(CJMP_ArkUINodeHandle node, ArkUI_Float32 valueWidth, ArkUI_Float32 valueHeight,
-        CJMP_ArkUI_Int32 typeWidth, CJMP_ArkUI_Int32 typeHeight);
-    void (*resetBackgroundImageSize)(CJMP_ArkUINodeHandle node);
+        ArkUINodeHandle node, ArkUI_CharPtr src, const ArkUIStringAndFloat* options, ArkUI_Int32 optionsLength);
+    void (*resetBorderImage)(ArkUINodeHandle node);
+    void (*setBorderImageGradient)(ArkUINodeHandle node, const ArkUIInt32orFloat32* values, ArkUI_Int32 valuesLength,
+        const ArkUIInt32orFloat32* colors, ArkUI_Int32 colorsLength);
+    void (*setForegroundBlurStyle)(ArkUINodeHandle node, ArkUI_Int32 (*intArray)[3], ArkUI_Float32 scale,
+        const ArkUI_Float32* blurValues, ArkUI_Int32 blurValuesSize);
+    void (*resetForegroundBlurStyle)(ArkUINodeHandle node);
+    void (*setLinearGradientBlur)(ArkUINodeHandle node, ArkUI_Float32 blurRadius, const ArkUI_Float32* stops,
+        ArkUI_Uint32 stopsLength, ArkUI_Int32 directionValue);
+    void (*resetLinearGradientBlur)(ArkUINodeHandle node);
+    void (*setBackgroundBlurStyle)(ArkUINodeHandle node, ArkUI_Int32 (*intArray)[3], ArkUI_Float32 scale,
+        const ArkUI_Float32* blurValues, ArkUI_Int32 blurValuesSize);
+    void (*resetBackgroundBlurStyle)(ArkUINodeHandle node);
+    void (*setBorder)(ArkUINodeHandle node, const ArkUI_Float32* values, ArkUI_Int32 valuesSize,
+        const ArkUI_Uint32* colorAndStyle, ArkUI_Int32 colorAndStyleSize);
+    void (*resetBorder)(ArkUINodeHandle node);
+    void (*setBackgroundImagePosition)(ArkUINodeHandle node, const ArkUI_Float32* values, const ArkUI_Int32* types,
+        ArkUI_Bool isAlign, ArkUI_Int32 size);
+    void (*resetBackgroundImagePosition)(ArkUINodeHandle node);
+    void (*setBackgroundImageSize)(ArkUINodeHandle node, ArkUI_Float32 valueWidth, ArkUI_Float32 valueHeight,
+        ArkUI_Int32 typeWidth, ArkUI_Int32 typeHeight);
+    void (*resetBackgroundImageSize)(ArkUINodeHandle node);
     void (*setBackgroundImage)(
-        CJMP_ArkUINodeHandle node, ArkUI_CharPtr src, ArkUI_CharPtr bundle, ArkUI_CharPtr module, CJMP_ArkUI_Int32 repeatIndex);
-    void (*resetBackgroundImage)(CJMP_ArkUINodeHandle node);
+        ArkUINodeHandle node, ArkUI_CharPtr src, ArkUI_CharPtr bundle, ArkUI_CharPtr module, ArkUI_Int32 repeatIndex);
+    void (*resetBackgroundImage)(ArkUINodeHandle node);
     void (*setTranslate)(
-        CJMP_ArkUINodeHandle node, const ArkUI_Float32* values, const CJMP_ArkUI_Int32* units, CJMP_ArkUI_Int32 length);
-    void (*resetTranslate)(CJMP_ArkUINodeHandle node);
-    void (*setScale)(CJMP_ArkUINodeHandle node, const ArkUI_Float32* values, CJMP_ArkUI_Int32 valLength, const CJMP_ArkUI_Int32* units,
-        CJMP_ArkUI_Int32 unitLength);
-    void (*setScaleWithoutTransformCenter)(CJMP_ArkUINodeHandle node, const ArkUI_Float32* values, CJMP_ArkUI_Int32 valLength);
-    void (*resetScale)(CJMP_ArkUINodeHandle node);
-    void (*setRotate)(CJMP_ArkUINodeHandle node, const ArkUI_Float32* values, CJMP_ArkUI_Int32 valLength,
-        const CJMP_ArkUI_Int32* units, CJMP_ArkUI_Int32 unitLength);
-    void (*setRotateWithoutTransformCenter)(CJMP_ArkUINodeHandle node, const ArkUI_Float32* values, CJMP_ArkUI_Int32 valLength);
-    void (*resetRotate)(CJMP_ArkUINodeHandle node);
+        ArkUINodeHandle node, const ArkUI_Float32* values, const ArkUI_Int32* units, ArkUI_Int32 length);
+    void (*resetTranslate)(ArkUINodeHandle node);
+    void (*setScale)(ArkUINodeHandle node, const ArkUI_Float32* values, ArkUI_Int32 valLength, const ArkUI_Int32* units,
+        ArkUI_Int32 unitLength);
+    void (*setScaleWithoutTransformCenter)(ArkUINodeHandle node, const ArkUI_Float32* values, ArkUI_Int32 valLength);
+    void (*resetScale)(ArkUINodeHandle node);
+    void (*setRotate)(ArkUINodeHandle node, const ArkUI_Float32* values, ArkUI_Int32 valLength,
+        const ArkUI_Int32* units, ArkUI_Int32 unitLength);
+    void (*setRotateWithoutTransformCenter)(ArkUINodeHandle node, const ArkUI_Float32* values, ArkUI_Int32 valLength);
+    void (*resetRotate)(ArkUINodeHandle node);
     void (*setGeometryTransition)(
-        CJMP_ArkUINodeHandle node, ArkUI_CharPtr id, const ArkUIGeometryTransitionOptions* options);
-    void (*resetGeometryTransition)(CJMP_ArkUINodeHandle node);
+        ArkUINodeHandle node, ArkUI_CharPtr id, const ArkUIGeometryTransitionOptions* options);
+    void (*resetGeometryTransition)(ArkUINodeHandle node);
     void (*setPixelStretchEffect)(
-        CJMP_ArkUINodeHandle node, const ArkUI_Float32* values, const CJMP_ArkUI_Int32* units, CJMP_ArkUI_Int32 length);
-    void (*resetPixelStretchEffect)(CJMP_ArkUINodeHandle node);
-    void (*setLightUpEffect)(CJMP_ArkUINodeHandle node, ArkUI_Float32 radio);
-    void (*resetLightUpEffect)(CJMP_ArkUINodeHandle node);
-    void (*setSphericalEffect)(CJMP_ArkUINodeHandle node, ArkUI_Float64 radio);
-    void (*resetSphericalEffect)(CJMP_ArkUINodeHandle node);
-    void (*setRenderGroup)(CJMP_ArkUINodeHandle node, ArkUI_Bool isRenderGroup);
-    void (*resetRenderGroup)(CJMP_ArkUINodeHandle node);
-    void (*setRenderFit)(CJMP_ArkUINodeHandle node, CJMP_ArkUI_Int32 renderFit);
-    void (*resetRenderFit)(CJMP_ArkUINodeHandle node);
-    void (*setUseEffect)(CJMP_ArkUINodeHandle node, ArkUI_Bool useEffect);
-    void (*resetUseEffect)(CJMP_ArkUINodeHandle node);
-    void (*setForegroundColor)(CJMP_ArkUINodeHandle node, ArkUI_Bool isColor, ArkUI_Uint32 color);
-    void (*resetForegroundColor)(CJMP_ArkUINodeHandle node);
+        ArkUINodeHandle node, const ArkUI_Float32* values, const ArkUI_Int32* units, ArkUI_Int32 length);
+    void (*resetPixelStretchEffect)(ArkUINodeHandle node);
+    void (*setLightUpEffect)(ArkUINodeHandle node, ArkUI_Float32 radio);
+    void (*resetLightUpEffect)(ArkUINodeHandle node);
+    void (*setSphericalEffect)(ArkUINodeHandle node, ArkUI_Float64 radio);
+    void (*resetSphericalEffect)(ArkUINodeHandle node);
+    void (*setRenderGroup)(ArkUINodeHandle node, ArkUI_Bool isRenderGroup);
+    void (*resetRenderGroup)(ArkUINodeHandle node);
+    void (*setRenderFit)(ArkUINodeHandle node, ArkUI_Int32 renderFit);
+    void (*resetRenderFit)(ArkUINodeHandle node);
+    void (*setUseEffect)(ArkUINodeHandle node, ArkUI_Bool useEffect);
+    void (*resetUseEffect)(ArkUINodeHandle node);
+    void (*setForegroundColor)(ArkUINodeHandle node, ArkUI_Bool isColor, ArkUI_Uint32 color);
+    void (*resetForegroundColor)(ArkUINodeHandle node);
     void (*setMotionPath)(
-        CJMP_ArkUINodeHandle node, ArkUI_CharPtr path, ArkUI_Float32 from, ArkUI_Float32 to, ArkUI_Bool rotatable);
-    void (*resetMotionPath)(CJMP_ArkUINodeHandle node);
-    void (*setMotionBlur)(CJMP_ArkUINodeHandle node, ArkUI_Float32 radius, ArkUI_Float32 anchorX, ArkUI_Float32 anchorY);
-    void (*resetMotionBlur)(CJMP_ArkUINodeHandle node);
-    void (*setGroupDefaultFocus)(CJMP_ArkUINodeHandle node, ArkUI_Bool groupDefaultFocus);
-    void (*resetGroupDefaultFocus)(CJMP_ArkUINodeHandle node);
-    void (*setFocusOnTouch)(CJMP_ArkUINodeHandle node, ArkUI_Bool focusOnTouch);
-    void (*resetFocusOnTouch)(CJMP_ArkUINodeHandle node);
-    void (*setFocusable)(CJMP_ArkUINodeHandle node, ArkUI_Bool focusable);
-    void (*resetFocusable)(CJMP_ArkUINodeHandle node);
-    void (*setTouchable)(CJMP_ArkUINodeHandle node, ArkUI_Bool touchable);
-    void (*resetTouchable)(CJMP_ArkUINodeHandle node);
-    void (*setDefaultFocus)(CJMP_ArkUINodeHandle node, ArkUI_Bool defaultFocus);
-    void (*resetDefaultFocus)(CJMP_ArkUINodeHandle node);
-    void (*setDisplayPriority)(CJMP_ArkUINodeHandle node, ArkUI_Float32 value);
-    void (*resetDisplayPriority)(CJMP_ArkUINodeHandle node);
-    void (*setOffset)(CJMP_ArkUINodeHandle node, const ArkUI_Float32* number, const CJMP_ArkUI_Int32* unit);
-    void (*setOffsetEdges)(CJMP_ArkUINodeHandle node, ArkUI_Bool useEdges, const ArkUIStringAndFloat* options);
-    void (*resetOffset)(CJMP_ArkUINodeHandle node);
-    void (*setPadding)(CJMP_ArkUINodeHandle node, const struct ArkUISizeType* top, const struct ArkUISizeType* right,
+        ArkUINodeHandle node, ArkUI_CharPtr path, ArkUI_Float32 from, ArkUI_Float32 to, ArkUI_Bool rotatable);
+    void (*resetMotionPath)(ArkUINodeHandle node);
+    void (*setMotionBlur)(ArkUINodeHandle node, ArkUI_Float32 radius, ArkUI_Float32 anchorX, ArkUI_Float32 anchorY);
+    void (*resetMotionBlur)(ArkUINodeHandle node);
+    void (*setGroupDefaultFocus)(ArkUINodeHandle node, ArkUI_Bool groupDefaultFocus);
+    void (*resetGroupDefaultFocus)(ArkUINodeHandle node);
+    void (*setFocusOnTouch)(ArkUINodeHandle node, ArkUI_Bool focusOnTouch);
+    void (*resetFocusOnTouch)(ArkUINodeHandle node);
+    void (*setFocusable)(ArkUINodeHandle node, ArkUI_Bool focusable);
+    void (*resetFocusable)(ArkUINodeHandle node);
+    void (*setTouchable)(ArkUINodeHandle node, ArkUI_Bool touchable);
+    void (*resetTouchable)(ArkUINodeHandle node);
+    void (*setDefaultFocus)(ArkUINodeHandle node, ArkUI_Bool defaultFocus);
+    void (*resetDefaultFocus)(ArkUINodeHandle node);
+    void (*setDisplayPriority)(ArkUINodeHandle node, ArkUI_Float32 value);
+    void (*resetDisplayPriority)(ArkUINodeHandle node);
+    void (*setOffset)(ArkUINodeHandle node, const ArkUI_Float32* number, const ArkUI_Int32* unit);
+    void (*setOffsetEdges)(ArkUINodeHandle node, ArkUI_Bool useEdges, const ArkUIStringAndFloat* options);
+    void (*resetOffset)(ArkUINodeHandle node);
+    void (*setPadding)(ArkUINodeHandle node, const struct ArkUISizeType* top, const struct ArkUISizeType* right,
         const struct ArkUISizeType* bottom, const struct ArkUISizeType* left);
-    void (*resetPadding)(CJMP_ArkUINodeHandle node);
-    void (*setMargin)(CJMP_ArkUINodeHandle node, const struct ArkUISizeType* top, const struct ArkUISizeType* right,
+    void (*resetPadding)(ArkUINodeHandle node);
+    void (*setMargin)(ArkUINodeHandle node, const struct ArkUISizeType* top, const struct ArkUISizeType* right,
         const struct ArkUISizeType* bottom, const struct ArkUISizeType* left);
-    void (*resetMargin)(CJMP_ArkUINodeHandle node);
+    void (*resetMargin)(ArkUINodeHandle node);
     void (*setMarkAnchor)(
-        CJMP_ArkUINodeHandle node, ArkUI_Float32 xValue, CJMP_ArkUI_Int32 xUnit, ArkUI_Float32 yValue, CJMP_ArkUI_Int32 yUnit);
-    void (*resetMarkAnchor)(CJMP_ArkUINodeHandle node);
-    void (*setVisibility)(CJMP_ArkUINodeHandle node, CJMP_ArkUI_Int32 value);
-    void (*resetVisibility)(CJMP_ArkUINodeHandle node);
-    void (*setAccessibilityText)(CJMP_ArkUINodeHandle node, ArkUI_CharPtr value);
-    void (*resetAccessibilityText)(CJMP_ArkUINodeHandle node);
-    void (*setAllowDrop)(CJMP_ArkUINodeHandle node, ArkUI_CharPtr* value, CJMP_ArkUI_Int32 length);
-    void (*resetAllowDrop)(CJMP_ArkUINodeHandle node);
-    void (*setAccessibilityLevel)(CJMP_ArkUINodeHandle node, ArkUI_CharPtr value);
-    void (*resetAccessibilityLevel)(CJMP_ArkUINodeHandle node);
-    void (*setDirection)(CJMP_ArkUINodeHandle node, CJMP_ArkUI_Int32 direction);
-    void (*resetDirection)(CJMP_ArkUINodeHandle node);
-    void (*setLayoutWeight)(CJMP_ArkUINodeHandle node, CJMP_ArkUI_Int32 layoutWeight);
-    void (*resetLayoutWeight)(CJMP_ArkUINodeHandle node);
-    void (*setMinWidth)(CJMP_ArkUINodeHandle node, const struct ArkUISizeType* minWidth);
-    void (*resetMinWidth)(CJMP_ArkUINodeHandle node);
-    void (*setMaxWidth)(CJMP_ArkUINodeHandle node, const struct ArkUISizeType* maxWidth);
-    void (*resetMaxWidth)(CJMP_ArkUINodeHandle node);
-    void (*setMinHeight)(CJMP_ArkUINodeHandle node, const struct ArkUISizeType* minHeight);
-    void (*resetMinHeight)(CJMP_ArkUINodeHandle node);
-    void (*setMaxHeight)(CJMP_ArkUINodeHandle node, const struct ArkUISizeType* maxHeight);
-    void (*resetMaxHeight)(CJMP_ArkUINodeHandle node);
-    void (*setSize)(CJMP_ArkUINodeHandle node, const ArkUI_Float32* number, const CJMP_ArkUI_Int32* unit, ArkUI_CharPtr* calc);
-    void (*resetSize)(CJMP_ArkUINodeHandle node);
-    void (*clearWidthOrHeight)(CJMP_ArkUINodeHandle node, ArkUI_Bool isWidth);
-    void (*setAlignSelf)(CJMP_ArkUINodeHandle node, CJMP_ArkUI_Int32 value);
-    void (*resetAlignSelf)(CJMP_ArkUINodeHandle node);
-    void (*setAspectRatio)(CJMP_ArkUINodeHandle node, ArkUI_Float32 value);
-    void (*resetAspectRatio)(CJMP_ArkUINodeHandle node);
-    void (*setFlexGrow)(CJMP_ArkUINodeHandle node, ArkUI_Float32 value);
-    void (*resetFlexGrow)(CJMP_ArkUINodeHandle node);
-    void (*setFlexShrink)(CJMP_ArkUINodeHandle node, ArkUI_Float32 value);
-    void (*resetFlexShrink)(CJMP_ArkUINodeHandle node);
-    void (*setGridOffset)(CJMP_ArkUINodeHandle node, CJMP_ArkUI_Int32 offset);
-    void (*resetGridOffset)(CJMP_ArkUINodeHandle node);
-    void (*setGridSpan)(CJMP_ArkUINodeHandle node, CJMP_ArkUI_Int32 value);
-    void (*resetGridSpan)(CJMP_ArkUINodeHandle node);
-    void (*setExpandSafeArea)(CJMP_ArkUINodeHandle node, ArkUI_Uint32 typeStr, ArkUI_Uint32 edgesStr);
-    void (*resetExpandSafeArea)(CJMP_ArkUINodeHandle node);
-    void (*setFlexBasis)(CJMP_ArkUINodeHandle node, const struct ArkUIStringAndFloat* flexBasisValue);
-    void (*resetFlexBasis)(CJMP_ArkUINodeHandle node);
-    void (*setAlignRules)(CJMP_ArkUINodeHandle node, char** anchors, const CJMP_ArkUI_Int32* direction, CJMP_ArkUI_Int32 length);
-    void (*resetAlignRules)(CJMP_ArkUINodeHandle node);
-    void (*setAccessibilityDescription)(CJMP_ArkUINodeHandle node, ArkUI_CharPtr value);
-    void (*resetAccessibilityDescription)(CJMP_ArkUINodeHandle node);
-    void (*setId)(CJMP_ArkUINodeHandle node, ArkUI_CharPtr id);
-    void (*resetId)(CJMP_ArkUINodeHandle node);
-    void (*setKey)(CJMP_ArkUINodeHandle node, ArkUI_CharPtr key);
-    void (*resetKey)(CJMP_ArkUINodeHandle node);
-    void (*setRestoreId)(CJMP_ArkUINodeHandle node, ArkUI_Uint32 id);
-    void (*resetRestoreId)(CJMP_ArkUINodeHandle node);
-    void (*setTabIndex)(CJMP_ArkUINodeHandle node, CJMP_ArkUI_Int32 index);
-    void (*resetTabIndex)(CJMP_ArkUINodeHandle node);
-    void (*setObscured)(CJMP_ArkUINodeHandle node, const CJMP_ArkUI_Int32* reasons, CJMP_ArkUI_Int32 length);
-    void (*resetObscured)(CJMP_ArkUINodeHandle node);
+        ArkUINodeHandle node, ArkUI_Float32 xValue, ArkUI_Int32 xUnit, ArkUI_Float32 yValue, ArkUI_Int32 yUnit);
+    void (*resetMarkAnchor)(ArkUINodeHandle node);
+    void (*setVisibility)(ArkUINodeHandle node, ArkUI_Int32 value);
+    void (*resetVisibility)(ArkUINodeHandle node);
+    void (*setAccessibilityText)(ArkUINodeHandle node, ArkUI_CharPtr value);
+    void (*resetAccessibilityText)(ArkUINodeHandle node);
+    void (*setAllowDrop)(ArkUINodeHandle node, ArkUI_CharPtr* value, ArkUI_Int32 length);
+    void (*resetAllowDrop)(ArkUINodeHandle node);
+    void (*setAccessibilityLevel)(ArkUINodeHandle node, ArkUI_CharPtr value);
+    void (*resetAccessibilityLevel)(ArkUINodeHandle node);
+    void (*setDirection)(ArkUINodeHandle node, ArkUI_Int32 direction);
+    void (*resetDirection)(ArkUINodeHandle node);
+    void (*setLayoutWeight)(ArkUINodeHandle node, ArkUI_Int32 layoutWeight);
+    void (*resetLayoutWeight)(ArkUINodeHandle node);
+    void (*setMinWidth)(ArkUINodeHandle node, const struct ArkUISizeType* minWidth);
+    void (*resetMinWidth)(ArkUINodeHandle node);
+    void (*setMaxWidth)(ArkUINodeHandle node, const struct ArkUISizeType* maxWidth);
+    void (*resetMaxWidth)(ArkUINodeHandle node);
+    void (*setMinHeight)(ArkUINodeHandle node, const struct ArkUISizeType* minHeight);
+    void (*resetMinHeight)(ArkUINodeHandle node);
+    void (*setMaxHeight)(ArkUINodeHandle node, const struct ArkUISizeType* maxHeight);
+    void (*resetMaxHeight)(ArkUINodeHandle node);
+    void (*setSize)(ArkUINodeHandle node, const ArkUI_Float32* number, const ArkUI_Int32* unit, ArkUI_CharPtr* calc);
+    void (*resetSize)(ArkUINodeHandle node);
+    void (*clearWidthOrHeight)(ArkUINodeHandle node, ArkUI_Bool isWidth);
+    void (*setAlignSelf)(ArkUINodeHandle node, ArkUI_Int32 value);
+    void (*resetAlignSelf)(ArkUINodeHandle node);
+    void (*setAspectRatio)(ArkUINodeHandle node, ArkUI_Float32 value);
+    void (*resetAspectRatio)(ArkUINodeHandle node);
+    void (*setFlexGrow)(ArkUINodeHandle node, ArkUI_Float32 value);
+    void (*resetFlexGrow)(ArkUINodeHandle node);
+    void (*setFlexShrink)(ArkUINodeHandle node, ArkUI_Float32 value);
+    void (*resetFlexShrink)(ArkUINodeHandle node);
+    void (*setGridOffset)(ArkUINodeHandle node, ArkUI_Int32 offset);
+    void (*resetGridOffset)(ArkUINodeHandle node);
+    void (*setGridSpan)(ArkUINodeHandle node, ArkUI_Int32 value);
+    void (*resetGridSpan)(ArkUINodeHandle node);
+    void (*setExpandSafeArea)(ArkUINodeHandle node, ArkUI_Uint32 typeStr, ArkUI_Uint32 edgesStr);
+    void (*resetExpandSafeArea)(ArkUINodeHandle node);
+    void (*setFlexBasis)(ArkUINodeHandle node, const struct ArkUIStringAndFloat* flexBasisValue);
+    void (*resetFlexBasis)(ArkUINodeHandle node);
+    void (*setAlignRules)(ArkUINodeHandle node, char** anchors, const ArkUI_Int32* direction, ArkUI_Int32 length);
+    void (*resetAlignRules)(ArkUINodeHandle node);
+    void (*setAccessibilityDescription)(ArkUINodeHandle node, ArkUI_CharPtr value);
+    void (*resetAccessibilityDescription)(ArkUINodeHandle node);
+    void (*setId)(ArkUINodeHandle node, ArkUI_CharPtr id);
+    void (*resetId)(ArkUINodeHandle node);
+    void (*setKey)(ArkUINodeHandle node, ArkUI_CharPtr key);
+    void (*resetKey)(ArkUINodeHandle node);
+    void (*setRestoreId)(ArkUINodeHandle node, ArkUI_Uint32 id);
+    void (*resetRestoreId)(ArkUINodeHandle node);
+    void (*setTabIndex)(ArkUINodeHandle node, ArkUI_Int32 index);
+    void (*resetTabIndex)(ArkUINodeHandle node);
+    void (*setObscured)(ArkUINodeHandle node, const ArkUI_Int32* reasons, ArkUI_Int32 length);
+    void (*resetObscured)(ArkUINodeHandle node);
     void (*setResponseRegion)(
-        CJMP_ArkUINodeHandle node, const ArkUI_Float32* values, const CJMP_ArkUI_Int32* units, CJMP_ArkUI_Int32 length);
-    void (*resetResponseRegion)(CJMP_ArkUINodeHandle node);
-    void (*setForegroundEffect)(CJMP_ArkUINodeHandle node, ArkUI_Float32 radius);
-    void (*resetForegroundEffect)(CJMP_ArkUINodeHandle node);
-    void (*setBackgroundEffect)(CJMP_ArkUINodeHandle node, ArkUI_Float32 radius, ArkUI_Float32 saturation,
-        ArkUI_Float32 brightness, ArkUI_Uint32 color, CJMP_ArkUI_Int32 adaptiveColor, const ArkUI_Float32* blurValues,
-        CJMP_ArkUI_Int32 blurValuesSize);
-    void (*resetBackgroundEffect)(CJMP_ArkUINodeHandle node);
-    void (*setBackgroundBrightness)(CJMP_ArkUINodeHandle node, ArkUI_Float32 rate, ArkUI_Float32 lightUpDegree);
-    void (*resetBackgroundBrightness)(CJMP_ArkUINodeHandle node);
-    void (*setBackgroundBrightnessInternal)(CJMP_ArkUINodeHandle node, ArkUI_Float32 rate, ArkUI_Float32 lightUpDegree,
+        ArkUINodeHandle node, const ArkUI_Float32* values, const ArkUI_Int32* units, ArkUI_Int32 length);
+    void (*resetResponseRegion)(ArkUINodeHandle node);
+    void (*setForegroundEffect)(ArkUINodeHandle node, ArkUI_Float32 radius);
+    void (*resetForegroundEffect)(ArkUINodeHandle node);
+    void (*setBackgroundEffect)(ArkUINodeHandle node, ArkUI_Float32 radius, ArkUI_Float32 saturation,
+        ArkUI_Float32 brightness, ArkUI_Uint32 color, ArkUI_Int32 adaptiveColor, const ArkUI_Float32* blurValues,
+        ArkUI_Int32 blurValuesSize);
+    void (*resetBackgroundEffect)(ArkUINodeHandle node);
+    void (*setBackgroundBrightness)(ArkUINodeHandle node, ArkUI_Float32 rate, ArkUI_Float32 lightUpDegree);
+    void (*resetBackgroundBrightness)(ArkUINodeHandle node);
+    void (*setBackgroundBrightnessInternal)(ArkUINodeHandle node, ArkUI_Float32 rate, ArkUI_Float32 lightUpDegree,
         ArkUI_Float32 cubicCoeff, ArkUI_Float32 quadCoeff, ArkUI_Float32 saturation, const ArkUI_Float32* posRGBValues,
-        CJMP_ArkUI_Int32 posRGBValuesSize, const ArkUI_Float32* negRGBValues, CJMP_ArkUI_Int32 negRGBValuesSize,
+        ArkUI_Int32 posRGBValuesSize, const ArkUI_Float32* negRGBValues, ArkUI_Int32 negRGBValuesSize,
         ArkUI_Float32 fraction);
-    void (*resetBackgroundBrightnessInternal)(CJMP_ArkUINodeHandle node);
-    void (*setForegroundBrightness)(CJMP_ArkUINodeHandle node, ArkUI_Float32 rate, ArkUI_Float32 lightUpDegree,
+    void (*resetBackgroundBrightnessInternal)(ArkUINodeHandle node);
+    void (*setForegroundBrightness)(ArkUINodeHandle node, ArkUI_Float32 rate, ArkUI_Float32 lightUpDegree,
         ArkUI_Float32 cubicCoeff, ArkUI_Float32 quadCoeff, ArkUI_Float32 saturation, const ArkUI_Float32* posRGBValues,
-        CJMP_ArkUI_Int32 posRGBValuesSize, const ArkUI_Float32* negRGBValues, CJMP_ArkUI_Int32 negRGBValuesSize,
+        ArkUI_Int32 posRGBValuesSize, const ArkUI_Float32* negRGBValues, ArkUI_Int32 negRGBValuesSize,
         ArkUI_Float32 fraction);
-    void (*resetForegroundBrightness)(CJMP_ArkUINodeHandle node);
-    void (*setDragPreviewOptions)(CJMP_ArkUINodeHandle node, ArkUIDragPreViewOptions dragPreviewOptions,
+    void (*resetForegroundBrightness)(ArkUINodeHandle node);
+    void (*setDragPreviewOptions)(ArkUINodeHandle node, ArkUIDragPreViewOptions dragPreviewOptions,
         ArkUIDragInteractionOptions dragInteractionOptions);
-    void (*resetDragPreviewOptions)(CJMP_ArkUINodeHandle node);
+    void (*resetDragPreviewOptions)(ArkUINodeHandle node);
     void (*setMouseResponseRegion)(
-        CJMP_ArkUINodeHandle node, const ArkUI_Float32* values, const CJMP_ArkUI_Int32* units, CJMP_ArkUI_Int32 length);
-    void (*resetMouseResponseRegion)(CJMP_ArkUINodeHandle node);
-    void (*setEnabled)(CJMP_ArkUINodeHandle node, ArkUI_Bool value);
-    void (*resetEnabled)(CJMP_ArkUINodeHandle node);
-    void (*setUseShadowBatching)(CJMP_ArkUINodeHandle node, ArkUI_Bool value);
-    void (*resetUseShadowBatching)(CJMP_ArkUINodeHandle node);
-    void (*setDraggable)(CJMP_ArkUINodeHandle node, ArkUI_Bool value);
-    void (*resetDraggable)(CJMP_ArkUINodeHandle node);
-    void (*setAccessibilityGroup)(CJMP_ArkUINodeHandle node, ArkUI_Bool value);
-    void (*resetAccessibilityGroup)(CJMP_ArkUINodeHandle node);
-    void (*setHoverEffect)(CJMP_ArkUINodeHandle node, CJMP_ArkUI_Int32 hoverEffectValue);
-    void (*resetHoverEffect)(CJMP_ArkUINodeHandle node);
-    void (*setClickEffect)(CJMP_ArkUINodeHandle node, CJMP_ArkUI_Int32 level, ArkUI_Float32 scaleValue);
-    void (*resetClickEffect)(CJMP_ArkUINodeHandle node);
+        ArkUINodeHandle node, const ArkUI_Float32* values, const ArkUI_Int32* units, ArkUI_Int32 length);
+    void (*resetMouseResponseRegion)(ArkUINodeHandle node);
+    void (*setEnabled)(ArkUINodeHandle node, ArkUI_Bool value);
+    void (*resetEnabled)(ArkUINodeHandle node);
+    void (*setUseShadowBatching)(ArkUINodeHandle node, ArkUI_Bool value);
+    void (*resetUseShadowBatching)(ArkUINodeHandle node);
+    void (*setDraggable)(ArkUINodeHandle node, ArkUI_Bool value);
+    void (*resetDraggable)(ArkUINodeHandle node);
+    void (*setAccessibilityGroup)(ArkUINodeHandle node, ArkUI_Bool value);
+    void (*resetAccessibilityGroup)(ArkUINodeHandle node);
+    void (*setHoverEffect)(ArkUINodeHandle node, ArkUI_Int32 hoverEffectValue);
+    void (*resetHoverEffect)(ArkUINodeHandle node);
+    void (*setClickEffect)(ArkUINodeHandle node, ArkUI_Int32 level, ArkUI_Float32 scaleValue);
+    void (*resetClickEffect)(ArkUINodeHandle node);
     void (*setKeyBoardShortCut)(
-        CJMP_ArkUINodeHandle node, ArkUI_CharPtr value, const CJMP_ArkUI_Int32* keysIntArray, CJMP_ArkUI_Int32 length);
-    void (*resetKeyBoardShortCut)(CJMP_ArkUINodeHandle node);
-    void (*setPointLightPosition)(CJMP_ArkUINodeHandle node, const struct ArkUISizeType* positionX,
+        ArkUINodeHandle node, ArkUI_CharPtr value, const ArkUI_Int32* keysIntArray, ArkUI_Int32 length);
+    void (*resetKeyBoardShortCut)(ArkUINodeHandle node);
+    void (*setPointLightPosition)(ArkUINodeHandle node, const struct ArkUISizeType* positionX,
         const struct ArkUISizeType* positionY, const struct ArkUISizeType* positionZ);
-    void (*resetPointLightPosition)(CJMP_ArkUINodeHandle node);
-    void (*setPointLightIntensity)(CJMP_ArkUINodeHandle node, ArkUI_Float32 intensity);
-    void (*resetPointLightIntensity)(CJMP_ArkUINodeHandle node);
-    void (*setPointLightColor)(CJMP_ArkUINodeHandle node, ArkUI_Uint32 color);
-    void (*resetPointLightColor)(CJMP_ArkUINodeHandle node);
+    void (*resetPointLightPosition)(ArkUINodeHandle node);
+    void (*setPointLightIntensity)(ArkUINodeHandle node, ArkUI_Float32 intensity);
+    void (*resetPointLightIntensity)(ArkUINodeHandle node);
+    void (*setPointLightColor)(ArkUINodeHandle node, ArkUI_Uint32 color);
+    void (*resetPointLightColor)(ArkUINodeHandle node);
     void (*setPointLightIlluminated)(
-        CJMP_ArkUINodeHandle node, ArkUI_Uint32 illuminated, const struct ArkUISizeType* illuminatedBorderWidth);
-    void (*resetPointLightIlluminated)(CJMP_ArkUINodeHandle node);
+        ArkUINodeHandle node, ArkUI_Uint32 illuminated, const struct ArkUISizeType* illuminatedBorderWidth);
+    void (*resetPointLightIlluminated)(ArkUINodeHandle node);
     void (*setPointLightBloom)(
-        CJMP_ArkUINodeHandle node, ArkUI_Float32 bloom, ArkUI_Float32 bloomRadius, ArkUI_Uint32 bloomColor);
-    void (*resetPointLightBloom)(CJMP_ArkUINodeHandle node);
-    void (*setClip)(CJMP_ArkUINodeHandle node, CJMP_ArkUI_Int32 isClip);
+        ArkUINodeHandle node, ArkUI_Float32 bloom, ArkUI_Float32 bloomRadius, ArkUI_Uint32 bloomColor);
+    void (*resetPointLightBloom)(ArkUINodeHandle node);
+    void (*setClip)(ArkUINodeHandle node, ArkUI_Int32 isClip);
     void (*setClipShape)(
-        CJMP_ArkUINodeHandle node, ArkUI_CharPtr type, const ArkUI_Float32* attribute, CJMP_ArkUI_Int32 length, CJMP_ArkUI_Int32 unit);
-    void (*setClipPath)(CJMP_ArkUINodeHandle node, ArkUI_CharPtr type, const ArkUI_Float32 (*attribute)[2],
-        ArkUI_CharPtr commands, CJMP_ArkUI_Int32 unit);
-    void (*resetClip)(CJMP_ArkUINodeHandle node);
-    void (*setTransitionCenter)(CJMP_ArkUINodeHandle node, ArkUI_Float32 centerX, CJMP_ArkUI_Int32 centerXUnit,
-        ArkUI_Float32 centerY, CJMP_ArkUI_Int32 centerYUnit, ArkUI_Float32 centerZValue, CJMP_ArkUI_Int32 centerZUnit);
+        ArkUINodeHandle node, ArkUI_CharPtr type, const ArkUI_Float32* attribute, ArkUI_Int32 length, ArkUI_Int32 unit);
+    void (*setClipPath)(ArkUINodeHandle node, ArkUI_CharPtr type, const ArkUI_Float32 (*attribute)[2],
+        ArkUI_CharPtr commands, ArkUI_Int32 unit);
+    void (*resetClip)(ArkUINodeHandle node);
+    void (*setTransitionCenter)(ArkUINodeHandle node, ArkUI_Float32 centerX, ArkUI_Int32 centerXUnit,
+        ArkUI_Float32 centerY, ArkUI_Int32 centerYUnit, ArkUI_Float32 centerZValue, ArkUI_Int32 centerZUnit);
     void (*setOpacityTransition)(
-        CJMP_ArkUINodeHandle node, ArkUI_Float32 value, const ArkUIAnimationOptionType* opacityOption);
-    void (*setRotateTransition)(CJMP_ArkUINodeHandle node, ArkUI_Float32* arrayValue, CJMP_ArkUI_Int32 length,
+        ArkUINodeHandle node, ArkUI_Float32 value, const ArkUIAnimationOptionType* opacityOption);
+    void (*setRotateTransition)(ArkUINodeHandle node, ArkUI_Float32* arrayValue, ArkUI_Int32 length,
         ArkUI_Float32 perspective, ArkUI_Float32 angle, const ArkUIAnimationOptionType* opacityOption);
-    void (*setScaleTransition)(CJMP_ArkUINodeHandle node, ArkUI_Float32* arrayValue, CJMP_ArkUI_Int32 length,
+    void (*setScaleTransition)(ArkUINodeHandle node, ArkUI_Float32* arrayValue, ArkUI_Int32 length,
         const ArkUIAnimationOptionType* opacityOption);
-    void (*setTranslateTransition)(CJMP_ArkUINodeHandle node, ArkUI_Float32 xValue, CJMP_ArkUI_Int32 xUnit, ArkUI_Float32 yValue,
-        CJMP_ArkUI_Int32 yUnit, ArkUI_Float32 zValue, CJMP_ArkUI_Int32 zUnit, const ArkUIAnimationOptionType* opacityOption);
-    void (*setMaskShape)(CJMP_ArkUINodeHandle node, ArkUI_CharPtr type, ArkUI_Uint32 fill, ArkUI_Uint32 stroke,
-        ArkUI_Float32 strokeWidth, const ArkUI_Float32* attribute, CJMP_ArkUI_Int32 length, CJMP_ArkUI_Int32 unit);
-    void (*setMaskPath)(CJMP_ArkUINodeHandle node, ArkUI_CharPtr type, ArkUI_Uint32 fill, ArkUI_Uint32 stroke,
-        ArkUI_Float32 strokeWidth, const ArkUI_Float32 (*attribute)[2], ArkUI_CharPtr commands, CJMP_ArkUI_Int32 unit);
-    void (*setProgressMask)(CJMP_ArkUINodeHandle node, const ArkUI_Float32* attribute, ArkUI_Uint32 color);
-    void (*setBlendMode)(CJMP_ArkUINodeHandle node, CJMP_ArkUI_Int32 blendMode, CJMP_ArkUI_Int32 blendApplyTypeValue);
-    void (*resetBlendMode)(CJMP_ArkUINodeHandle node);
-    void (*setMonopolizeEvents)(CJMP_ArkUINodeHandle node, ArkUI_Bool value);
-    void (*resetMonopolizeEvents)(CJMP_ArkUINodeHandle node);
-    void (*setConstraintSize)(CJMP_ArkUINodeHandle node, const ArkUI_Float32* values, const CJMP_ArkUI_Int32* units);
-    void (*resetConstraintSize)(CJMP_ArkUINodeHandle node);
-    void (*setOutlineColor)(CJMP_ArkUINodeHandle node, const ArkUI_Uint32* values, CJMP_ArkUI_Int32 valuesSize);
-    void (*resetOutlineColor)(CJMP_ArkUINodeHandle node);
-    void (*setOutlineRadius)(CJMP_ArkUINodeHandle node, const ArkUI_Float32* values, CJMP_ArkUI_Int32 valuesSize);
-    void (*resetOutlineRadius)(CJMP_ArkUINodeHandle node);
-    void (*setOutlineWidth)(CJMP_ArkUINodeHandle node, const ArkUI_Float32* values, CJMP_ArkUI_Int32 valuesSize);
-    void (*resetOutlineWidth)(CJMP_ArkUINodeHandle node);
-    void (*setOutlineStyle)(CJMP_ArkUINodeHandle node, const ArkUI_Uint32* values, CJMP_ArkUI_Int32 valuesSize);
-    void (*resetOutlineStyle)(CJMP_ArkUINodeHandle node);
-    void (*setOutline)(CJMP_ArkUINodeHandle node, const ArkUI_Float32* values, CJMP_ArkUI_Int32 valuesSize,
-        const ArkUI_Uint32* colorAndStyle, CJMP_ArkUI_Int32 colorAndStyleSize);
-    void (*resetOutline)(CJMP_ArkUINodeHandle node);
-    void (*setBindPopup)(CJMP_ArkUINodeHandle node, ArkUIPopupParam* param, CJMP_ArkUINodeHandle customNode);
-    void (*resetBindPopup)(CJMP_ArkUINodeHandle node);
-    ArkUI_Bool (*getFocusable)(CJMP_ArkUINodeHandle node);
-    ArkUI_Bool (*getDefaultFocus)(CJMP_ArkUINodeHandle node);
-    CJMP_ArkUI_Int32 (*getResponseRegion)(CJMP_ArkUINodeHandle node, ArkUI_Float32 (*values)[32]);
-    ArkUI_CharPtr (*getOverlay)(CJMP_ArkUINodeHandle node, ArkUIOverlayOptions* options, CJMP_ArkUI_Int32 unit);
-    ArkUI_Bool (*getAccessibilityGroup)(CJMP_ArkUINodeHandle node);
-    ArkUI_CharPtr (*getAccessibilityText)(CJMP_ArkUINodeHandle node);
-    ArkUI_CharPtr (*getAccessibilityDescription)(CJMP_ArkUINodeHandle node);
-    ArkUI_CharPtr (*getAccessibilityLevel)(CJMP_ArkUINodeHandle node);
-    void (*setNeedFocus)(CJMP_ArkUINodeHandle node, ArkUI_Bool value);
-    ArkUI_Bool (*getNeedFocus)(CJMP_ArkUINodeHandle node);
-    ArkUI_Float32 (*getOpacity)(CJMP_ArkUINodeHandle node);
-    void (*getBorderWidth)(CJMP_ArkUINodeHandle node, ArkUI_Float32 (*values)[4], CJMP_ArkUI_Int32 unit);
-    void (*getBorderWidthDimension)(CJMP_ArkUINodeHandle node, ArkUI_Float32 (*values)[4], CJMP_ArkUI_Int32 (*units)[4]);
-    void (*getBorderRadius)(CJMP_ArkUINodeHandle node, ArkUI_Float32 (*values)[4], CJMP_ArkUI_Int32 unit);
-    void (*getBorderColor)(CJMP_ArkUINodeHandle node, ArkUI_Uint32 (*values)[4]);
-    void (*getBorderStyle)(CJMP_ArkUINodeHandle node, CJMP_ArkUI_Int32 (*values)[4]);
-    CJMP_ArkUI_Int32 (*getZIndex)(CJMP_ArkUINodeHandle node);
-    CJMP_ArkUI_Int32 (*getVisibility)(CJMP_ArkUINodeHandle node);
-    CJMP_ArkUI_Int32 (*getClip)(CJMP_ArkUINodeHandle node);
-    void (*getClipShape)(CJMP_ArkUINodeHandle node, ArkUIClipShapeOptions* options, CJMP_ArkUI_Int32 unit);
-    void (*getTransform)(CJMP_ArkUINodeHandle node, ArkUI_Float32 (*values)[16]);
-    CJMP_ArkUI_Int32 (*getHitTestBehavior)(CJMP_ArkUINodeHandle node);
-    void (*getPosition)(CJMP_ArkUINodeHandle node, ArkUIPositionOptions* options, CJMP_ArkUI_Int32 unit);
-    CJMP_ArkUI_Int32 (*getShadow)(CJMP_ArkUINodeHandle node);
-    void (*getCustomShadow)(CJMP_ArkUINodeHandle node, ArkUICustomShadowOptions* options);
-    CJMP_ArkUI_Int32 (*getSweepGradient)(CJMP_ArkUINodeHandle node, ArkUI_Float32 (*values)[6], ArkUI_Uint32 (*colors)[10],
-        ArkUI_Float32 (*stops)[10], CJMP_ArkUI_Int32 unit);
-    CJMP_ArkUI_Int32 (*getRadialGradient)(CJMP_ArkUINodeHandle node, ArkUI_Float32 (*values)[4], ArkUI_Uint32 (*colors)[10],
-        ArkUI_Float32 (*stops)[10], CJMP_ArkUI_Int32 unit);
-    void (*getMask)(CJMP_ArkUINodeHandle node, ArkUIMaskOptions* options, CJMP_ArkUI_Int32 unit);
-    void (*getBlendMode)(CJMP_ArkUINodeHandle node, ArkUIBlendModeOptions* options);
-    CJMP_ArkUI_Int32 (*getDirection)(CJMP_ArkUINodeHandle node);
-    CJMP_ArkUI_Int32 (*getAlignSelf)(CJMP_ArkUINodeHandle node);
-    ArkUITransformCenterType (*getTransformCenter)(CJMP_ArkUINodeHandle node);
-    ArkUIOpacityTransitionType (*getOpacityTransition)(CJMP_ArkUINodeHandle node);
-    ArkUIRotateTransitionType (*getRotateTransition)(CJMP_ArkUINodeHandle node);
-    ArkUIScaleTransitionType (*getScaleTransition)(CJMP_ArkUINodeHandle node);
-    ArkUITranslateTransitionType (*getTranslateTransition)(CJMP_ArkUINodeHandle node);
-    ArkUIOffsetType (*getOffset)(CJMP_ArkUINodeHandle node);
-    ArkUIAnchorType (*getMarkAnchor)(CJMP_ArkUINodeHandle node);
-    void (*getAlignRules)(CJMP_ArkUINodeHandle node, ArkUI_CharPtr* anchors, CJMP_ArkUI_Int32* direction, CJMP_ArkUI_Int32 length);
-    ArkUIBlurStyleOptionType (*getBackgroundBlurStyle)(CJMP_ArkUINodeHandle node);
-    ArkUIImageSizeType (*getBackgroundImageSize)(CJMP_ArkUINodeHandle node, CJMP_ArkUI_Int32 unit);
-    CJMP_ArkUI_Int32 (*getBackgroundImageSizeWithStyle)(CJMP_ArkUINodeHandle node);
+    void (*setTranslateTransition)(ArkUINodeHandle node, ArkUI_Float32 xValue, ArkUI_Int32 xUnit, ArkUI_Float32 yValue,
+        ArkUI_Int32 yUnit, ArkUI_Float32 zValue, ArkUI_Int32 zUnit, const ArkUIAnimationOptionType* opacityOption);
+    void (*setMaskShape)(ArkUINodeHandle node, ArkUI_CharPtr type, ArkUI_Uint32 fill, ArkUI_Uint32 stroke,
+        ArkUI_Float32 strokeWidth, const ArkUI_Float32* attribute, ArkUI_Int32 length, ArkUI_Int32 unit);
+    void (*setMaskPath)(ArkUINodeHandle node, ArkUI_CharPtr type, ArkUI_Uint32 fill, ArkUI_Uint32 stroke,
+        ArkUI_Float32 strokeWidth, const ArkUI_Float32 (*attribute)[2], ArkUI_CharPtr commands, ArkUI_Int32 unit);
+    void (*setProgressMask)(ArkUINodeHandle node, const ArkUI_Float32* attribute, ArkUI_Uint32 color);
+    void (*setBlendMode)(ArkUINodeHandle node, ArkUI_Int32 blendMode, ArkUI_Int32 blendApplyTypeValue);
+    void (*resetBlendMode)(ArkUINodeHandle node);
+    void (*setMonopolizeEvents)(ArkUINodeHandle node, ArkUI_Bool value);
+    void (*resetMonopolizeEvents)(ArkUINodeHandle node);
+    void (*setConstraintSize)(ArkUINodeHandle node, const ArkUI_Float32* values, const ArkUI_Int32* units);
+    void (*resetConstraintSize)(ArkUINodeHandle node);
+    void (*setOutlineColor)(ArkUINodeHandle node, const ArkUI_Uint32* values, ArkUI_Int32 valuesSize);
+    void (*resetOutlineColor)(ArkUINodeHandle node);
+    void (*setOutlineRadius)(ArkUINodeHandle node, const ArkUI_Float32* values, ArkUI_Int32 valuesSize);
+    void (*resetOutlineRadius)(ArkUINodeHandle node);
+    void (*setOutlineWidth)(ArkUINodeHandle node, const ArkUI_Float32* values, ArkUI_Int32 valuesSize);
+    void (*resetOutlineWidth)(ArkUINodeHandle node);
+    void (*setOutlineStyle)(ArkUINodeHandle node, const ArkUI_Uint32* values, ArkUI_Int32 valuesSize);
+    void (*resetOutlineStyle)(ArkUINodeHandle node);
+    void (*setOutline)(ArkUINodeHandle node, const ArkUI_Float32* values, ArkUI_Int32 valuesSize,
+        const ArkUI_Uint32* colorAndStyle, ArkUI_Int32 colorAndStyleSize);
+    void (*resetOutline)(ArkUINodeHandle node);
+    void (*setBindPopup)(ArkUINodeHandle node, ArkUIPopupParam* param, ArkUINodeHandle customNode);
+    void (*resetBindPopup)(ArkUINodeHandle node);
+    ArkUI_Bool (*getFocusable)(ArkUINodeHandle node);
+    ArkUI_Bool (*getDefaultFocus)(ArkUINodeHandle node);
+    ArkUI_Int32 (*getResponseRegion)(ArkUINodeHandle node, ArkUI_Float32 (*values)[32]);
+    ArkUI_CharPtr (*getOverlay)(ArkUINodeHandle node, ArkUIOverlayOptions* options, ArkUI_Int32 unit);
+    ArkUI_Bool (*getAccessibilityGroup)(ArkUINodeHandle node);
+    ArkUI_CharPtr (*getAccessibilityText)(ArkUINodeHandle node);
+    ArkUI_CharPtr (*getAccessibilityDescription)(ArkUINodeHandle node);
+    ArkUI_CharPtr (*getAccessibilityLevel)(ArkUINodeHandle node);
+    void (*setNeedFocus)(ArkUINodeHandle node, ArkUI_Bool value);
+    ArkUI_Bool (*getNeedFocus)(ArkUINodeHandle node);
+    ArkUI_Float32 (*getOpacity)(ArkUINodeHandle node);
+    void (*getBorderWidth)(ArkUINodeHandle node, ArkUI_Float32 (*values)[4], ArkUI_Int32 unit);
+    void (*getBorderWidthDimension)(ArkUINodeHandle node, ArkUI_Float32 (*values)[4], ArkUI_Int32 (*units)[4]);
+    void (*getBorderRadius)(ArkUINodeHandle node, ArkUI_Float32 (*values)[4], ArkUI_Int32 unit);
+    void (*getBorderColor)(ArkUINodeHandle node, ArkUI_Uint32 (*values)[4]);
+    void (*getBorderStyle)(ArkUINodeHandle node, ArkUI_Int32 (*values)[4]);
+    ArkUI_Int32 (*getZIndex)(ArkUINodeHandle node);
+    ArkUI_Int32 (*getVisibility)(ArkUINodeHandle node);
+    ArkUI_Int32 (*getClip)(ArkUINodeHandle node);
+    void (*getClipShape)(ArkUINodeHandle node, ArkUIClipShapeOptions* options, ArkUI_Int32 unit);
+    void (*getTransform)(ArkUINodeHandle node, ArkUI_Float32 (*values)[16]);
+    ArkUI_Int32 (*getHitTestBehavior)(ArkUINodeHandle node);
+    void (*getPosition)(ArkUINodeHandle node, ArkUIPositionOptions* options, ArkUI_Int32 unit);
+    ArkUI_Int32 (*getShadow)(ArkUINodeHandle node);
+    void (*getCustomShadow)(ArkUINodeHandle node, ArkUICustomShadowOptions* options);
+    ArkUI_Int32 (*getSweepGradient)(ArkUINodeHandle node, ArkUI_Float32 (*values)[6], ArkUI_Uint32 (*colors)[10],
+        ArkUI_Float32 (*stops)[10], ArkUI_Int32 unit);
+    ArkUI_Int32 (*getRadialGradient)(ArkUINodeHandle node, ArkUI_Float32 (*values)[4], ArkUI_Uint32 (*colors)[10],
+        ArkUI_Float32 (*stops)[10], ArkUI_Int32 unit);
+    void (*getMask)(ArkUINodeHandle node, ArkUIMaskOptions* options, ArkUI_Int32 unit);
+    void (*getBlendMode)(ArkUINodeHandle node, ArkUIBlendModeOptions* options);
+    ArkUI_Int32 (*getDirection)(ArkUINodeHandle node);
+    ArkUI_Int32 (*getAlignSelf)(ArkUINodeHandle node);
+    ArkUITransformCenterType (*getTransformCenter)(ArkUINodeHandle node);
+    ArkUIOpacityTransitionType (*getOpacityTransition)(ArkUINodeHandle node);
+    ArkUIRotateTransitionType (*getRotateTransition)(ArkUINodeHandle node);
+    ArkUIScaleTransitionType (*getScaleTransition)(ArkUINodeHandle node);
+    ArkUITranslateTransitionType (*getTranslateTransition)(ArkUINodeHandle node);
+    ArkUIOffsetType (*getOffset)(ArkUINodeHandle node);
+    ArkUIAnchorType (*getMarkAnchor)(ArkUINodeHandle node);
+    void (*getAlignRules)(ArkUINodeHandle node, ArkUI_CharPtr* anchors, ArkUI_Int32* direction, ArkUI_Int32 length);
+    ArkUIBlurStyleOptionType (*getBackgroundBlurStyle)(ArkUINodeHandle node);
+    ArkUIImageSizeType (*getBackgroundImageSize)(ArkUINodeHandle node, ArkUI_Int32 unit);
+    ArkUI_Int32 (*getBackgroundImageSizeWithStyle)(ArkUINodeHandle node);
     void (*setOutlineWidthFloat)(
-        CJMP_ArkUINodeHandle node, ArkUI_Float32 left, ArkUI_Float32 top, ArkUI_Float32 right, ArkUI_Float32 bottom);
-    void (*getOutlineWidthFloat)(CJMP_ArkUINodeHandle node, ArkUI_Float32* borderWidthVector, CJMP_ArkUI_Int32 borderWidthSize);
-    CJMP_ArkUI_Int32 (*getDisplayPriority)(CJMP_ArkUINodeHandle node);
-    void (*setAlignRulesWidthType)(CJMP_ArkUINodeHandle node, const ArkUIAlignRulesType* alignRulesType);
-    ArkUI_Float32 (*getLayoutWeight)(CJMP_ArkUINodeHandle node);
-    void (*getScale)(CJMP_ArkUINodeHandle node, ArkUIScaleType* scaleType);
-    void (*getRotate)(CJMP_ArkUINodeHandle node, ArkUIRotateType* rotateType);
-    ArkUI_Float32 (*getBrightness)(CJMP_ArkUINodeHandle node);
-    ArkUI_Float32 (*getSaturate)(CJMP_ArkUINodeHandle node);
-    void (*getBackgroundImagePosition)(CJMP_ArkUINodeHandle node, ArkUIPositionOptions* position, CJMP_ArkUI_Int32 unit);
-    ArkUI_Float32 (*getFlexGrow)(CJMP_ArkUINodeHandle node);
-    ArkUI_Float32 (*getFlexShrink)(CJMP_ArkUINodeHandle node);
-    ArkUI_Float32 (*getFlexBasis)(CJMP_ArkUINodeHandle node);
-    void (*getConstraintSize)(CJMP_ArkUINodeHandle node, ArkUIConstraintSizeOptions* options, CJMP_ArkUI_Int32 unit);
-    ArkUI_Float32 (*getGrayScale)(CJMP_ArkUINodeHandle node);
-    ArkUI_Float32 (*getInvert)(CJMP_ArkUINodeHandle node);
-    ArkUI_Float32 (*getSepia)(CJMP_ArkUINodeHandle node);
-    ArkUI_Float32 (*getContrast)(CJMP_ArkUINodeHandle node);
-    ArkUI_Uint32 (*getForegroundColor)(CJMP_ArkUINodeHandle node);
-    ArkUI_Float32 (*getBlur)(CJMP_ArkUINodeHandle node);
-    CJMP_ArkUI_Int32 (*getLinearGradient)(
-        CJMP_ArkUINodeHandle node, ArkUI_Float32 (*values)[3], ArkUI_Uint32 (*colors)[10], ArkUI_Float32 (*stop)[10]);
-    CJMP_ArkUI_Int32 (*getAlign)(CJMP_ArkUINodeHandle node);
-    ArkUI_Float32 (*getWidth)(CJMP_ArkUINodeHandle node, CJMP_ArkUI_Int32 unit);
-    ArkUI_Float32 (*getHeight)(CJMP_ArkUINodeHandle node, CJMP_ArkUI_Int32 unit);
-    ArkUI_Uint32 (*getBackgroundColor)(CJMP_ArkUINodeHandle node);
-    void (*getBackgroundImage)(CJMP_ArkUINodeHandle node, ArkUIBackgroundImage* options);
-    void (*getPadding)(CJMP_ArkUINodeHandle node, ArkUI_Float32 (*values)[4], CJMP_ArkUI_Int32 length, CJMP_ArkUI_Int32 unit);
-    void (*getPaddingDimension)(CJMP_ArkUINodeHandle node, ArkUI_Float32 (*values)[4], CJMP_ArkUI_Int32 (*units)[4]);
-    void (*getConfigSize)(CJMP_ArkUINodeHandle node, ArkUI_Float32 (*values)[2], CJMP_ArkUI_Int32 (*units)[2]);
-    ArkUI_CharPtr (*getKey)(CJMP_ArkUINodeHandle node);
-    CJMP_ArkUI_Int32 (*getEnabled)(CJMP_ArkUINodeHandle node);
-    void (*getMargin)(CJMP_ArkUINodeHandle node, ArkUI_Float32 (*values)[4], CJMP_ArkUI_Int32 length, CJMP_ArkUI_Int32 unit);
-    void (*getMarginDimension)(CJMP_ArkUINodeHandle node, ArkUI_Float32 (*values)[4], CJMP_ArkUI_Int32 (*units)[4]);
-    void (*getTranslate)(CJMP_ArkUINodeHandle node, ArkUI_Float32 (*values)[3], CJMP_ArkUI_Int32 unit);
-    void (*setMoveTransition)(CJMP_ArkUINodeHandle node, CJMP_ArkUI_Int32 value, const ArkUIAnimationOptionType* opacityOption);
-    ArkUIMoveTransitionType (*getMoveTransition)(CJMP_ArkUINodeHandle node);
-    void (*resetMask)(CJMP_ArkUINodeHandle node);
-    ArkUI_Float32 (*getAspectRatio)(CJMP_ArkUINodeHandle node);
-    void (*setBackgroundImageResizable)(CJMP_ArkUINodeHandle node, ArkUIStringAndFloat* options);
-    void (*resetBackgroundImageResizable)(CJMP_ArkUINodeHandle node);
+        ArkUINodeHandle node, ArkUI_Float32 left, ArkUI_Float32 top, ArkUI_Float32 right, ArkUI_Float32 bottom);
+    void (*getOutlineWidthFloat)(ArkUINodeHandle node, ArkUI_Float32* borderWidthVector, ArkUI_Int32 borderWidthSize);
+    ArkUI_Int32 (*getDisplayPriority)(ArkUINodeHandle node);
+    void (*setAlignRulesWidthType)(ArkUINodeHandle node, const ArkUIAlignRulesType* alignRulesType);
+    ArkUI_Float32 (*getLayoutWeight)(ArkUINodeHandle node);
+    void (*getScale)(ArkUINodeHandle node, ArkUIScaleType* scaleType);
+    void (*getRotate)(ArkUINodeHandle node, ArkUIRotateType* rotateType);
+    ArkUI_Float32 (*getBrightness)(ArkUINodeHandle node);
+    ArkUI_Float32 (*getSaturate)(ArkUINodeHandle node);
+    void (*getBackgroundImagePosition)(ArkUINodeHandle node, ArkUIPositionOptions* position, ArkUI_Int32 unit);
+    ArkUI_Float32 (*getFlexGrow)(ArkUINodeHandle node);
+    ArkUI_Float32 (*getFlexShrink)(ArkUINodeHandle node);
+    ArkUI_Float32 (*getFlexBasis)(ArkUINodeHandle node);
+    void (*getConstraintSize)(ArkUINodeHandle node, ArkUIConstraintSizeOptions* options, ArkUI_Int32 unit);
+    ArkUI_Float32 (*getGrayScale)(ArkUINodeHandle node);
+    ArkUI_Float32 (*getInvert)(ArkUINodeHandle node);
+    ArkUI_Float32 (*getSepia)(ArkUINodeHandle node);
+    ArkUI_Float32 (*getContrast)(ArkUINodeHandle node);
+    ArkUI_Uint32 (*getForegroundColor)(ArkUINodeHandle node);
+    ArkUI_Float32 (*getBlur)(ArkUINodeHandle node);
+    ArkUI_Int32 (*getLinearGradient)(
+        ArkUINodeHandle node, ArkUI_Float32 (*values)[3], ArkUI_Uint32 (*colors)[10], ArkUI_Float32 (*stop)[10]);
+    ArkUI_Int32 (*getAlign)(ArkUINodeHandle node);
+    ArkUI_Float32 (*getWidth)(ArkUINodeHandle node, ArkUI_Int32 unit);
+    ArkUI_Float32 (*getHeight)(ArkUINodeHandle node, ArkUI_Int32 unit);
+    ArkUI_Uint32 (*getBackgroundColor)(ArkUINodeHandle node);
+    void (*getBackgroundImage)(ArkUINodeHandle node, ArkUIBackgroundImage* options);
+    void (*getPadding)(ArkUINodeHandle node, ArkUI_Float32 (*values)[4], ArkUI_Int32 length, ArkUI_Int32 unit);
+    void (*getPaddingDimension)(ArkUINodeHandle node, ArkUI_Float32 (*values)[4], ArkUI_Int32 (*units)[4]);
+    void (*getConfigSize)(ArkUINodeHandle node, ArkUI_Float32 (*values)[2], ArkUI_Int32 (*units)[2]);
+    ArkUI_CharPtr (*getKey)(ArkUINodeHandle node);
+    ArkUI_Int32 (*getEnabled)(ArkUINodeHandle node);
+    void (*getMargin)(ArkUINodeHandle node, ArkUI_Float32 (*values)[4], ArkUI_Int32 length, ArkUI_Int32 unit);
+    void (*getMarginDimension)(ArkUINodeHandle node, ArkUI_Float32 (*values)[4], ArkUI_Int32 (*units)[4]);
+    void (*getTranslate)(ArkUINodeHandle node, ArkUI_Float32 (*values)[3], ArkUI_Int32 unit);
+    void (*setMoveTransition)(ArkUINodeHandle node, ArkUI_Int32 value, const ArkUIAnimationOptionType* opacityOption);
+    ArkUIMoveTransitionType (*getMoveTransition)(ArkUINodeHandle node);
+    void (*resetMask)(ArkUINodeHandle node);
+    ArkUI_Float32 (*getAspectRatio)(ArkUINodeHandle node);
+    void (*setBackgroundImageResizable)(ArkUINodeHandle node, ArkUIStringAndFloat* options);
+    void (*resetBackgroundImageResizable)(ArkUINodeHandle node);
     void (*setBackgroundImageSizeWithUnit)(
-        CJMP_ArkUINodeHandle node, ArkUI_Float32 valueWidth, ArkUI_Float32 valueHeight, CJMP_ArkUI_Int32 unit);
-    CJMP_ArkUI_Int32 (*getRenderFit)(CJMP_ArkUINodeHandle node);
-    void (*getOutlineColor)(CJMP_ArkUINodeHandle node, ArkUI_Uint32 (*values)[4]);
-    void (*getSize)(CJMP_ArkUINodeHandle node, ArkUI_Float32 (*values)[2], CJMP_ArkUI_Int32 unit);
-    ArkUI_Bool (*getRenderGroup)(CJMP_ArkUINodeHandle node);
+        ArkUINodeHandle node, ArkUI_Float32 valueWidth, ArkUI_Float32 valueHeight, ArkUI_Int32 unit);
+    ArkUI_Int32 (*getRenderFit)(ArkUINodeHandle node);
+    void (*getOutlineColor)(ArkUINodeHandle node, ArkUI_Uint32 (*values)[4]);
+    void (*getSize)(ArkUINodeHandle node, ArkUI_Float32 (*values)[2], ArkUI_Int32 unit);
+    ArkUI_Bool (*getRenderGroup)(ArkUINodeHandle node);
     void (*setOnVisibleAreaChange)(
-        CJMP_ArkUINodeHandle node, ArkUI_Int64 extraParam, ArkUI_Float32* values, CJMP_ArkUI_Int32 size);
-    ArkUI_CharPtr (*getGeometryTransition)(CJMP_ArkUINodeHandle node, ArkUIGeometryTransitionOptions* options);
-    void (*setChainStyle)(CJMP_ArkUINodeHandle node, CJMP_ArkUI_Int32 direction, CJMP_ArkUI_Int32 style);
-    void (*getChainStyle)(CJMP_ArkUINodeHandle node, CJMP_ArkUI_Int32 (*values)[2]);
-    void (*resetChainStyle)(CJMP_ArkUINodeHandle node);
-    void (*setBias)(CJMP_ArkUINodeHandle node, ArkUI_Float32 horizontal, ArkUI_Float32 vertical);
-    void (*getBias)(CJMP_ArkUINodeHandle node, ArkUI_Float32* values);
-    void (*resetBias)(CJMP_ArkUINodeHandle node);
-    ArkUI_Uint32 (*getColorBlend)(CJMP_ArkUINodeHandle node);
-    ArkUIBlurStyleOptionType (*getForegroundBlurStyle)(CJMP_ArkUINodeHandle node);
-    void (*setBackgroundImagePixelMap)(CJMP_ArkUINodeHandle node, void* drawableDescriptor, CJMP_ArkUI_Int32 repeatIndex);
-    void (*setBackgroundImagePixelMapByPixelMapPtr)(CJMP_ArkUINodeHandle node, void* pixelMapPtr, CJMP_ArkUI_Int32 repeatIndex);
-    void (*setLayoutRect)(CJMP_ArkUINodeHandle node, CJMP_ArkUI_Int32 (*values)[4]);
-    void (*getLayoutRect)(CJMP_ArkUINodeHandle node, CJMP_ArkUI_Int32 (*values)[4]);
-    void (*resetLayoutRect)(CJMP_ArkUINodeHandle node);
-    ArkUI_Bool (*getFocusOnTouch)(CJMP_ArkUINodeHandle node);
-    void (*setSystemBarEffect)(CJMP_ArkUINodeHandle node, ArkUI_Bool enable);
-    CJMP_ArkUI_Int32 (*getAccessibilityID)(CJMP_ArkUINodeHandle node);
-    void (*setAccessibilityState)(CJMP_ArkUINodeHandle node, const ArkUIAccessibilityState& state);
-    void (*getAccessibilityState)(CJMP_ArkUINodeHandle node, ArkUIAccessibilityState& state);
-    void (*resetAccessibilityState)(CJMP_ArkUINodeHandle node);
-    void (*setAccessibilityValue)(CJMP_ArkUINodeHandle node, const ArkUIAccessibilityValue& value);
-    void (*getAccessibilityValue)(CJMP_ArkUINodeHandle node, ArkUIAccessibilityValue& value);
-    void (*resetAccessibilityValue)(CJMP_ArkUINodeHandle node);
-    void (*setAccessibilityActions)(CJMP_ArkUINodeHandle node, ArkUI_Uint32 actions);
-    void (*resetAccessibilityActions)(CJMP_ArkUINodeHandle node);
-    ArkUI_Uint32 (*getAccessibilityActions)(CJMP_ArkUINodeHandle node);
-    void (*setAccessibilityRole)(CJMP_ArkUINodeHandle node, ArkUI_CharPtr role);
-    void (*resetAccessibilityRole)(CJMP_ArkUINodeHandle node);
-    ArkUI_CharPtr (*getAccessibilityRole)(CJMP_ArkUINodeHandle node);
-    void (*setFocusScopeId)(CJMP_ArkUINodeHandle node, ArkUI_CharPtr id, ArkUI_Bool isGroup);
-    void (*resetFocusScopeId)(CJMP_ArkUINodeHandle node);
-    void (*setFocusScopePriority)(CJMP_ArkUINodeHandle node, ArkUI_CharPtr scopeId, CJMP_ArkUI_Int32 priority);
-    void (*resetFocusScopePriority)(CJMP_ArkUINodeHandle node);
-    void (*setPixelRound)(CJMP_ArkUINodeHandle node, const CJMP_ArkUI_Int32* values, CJMP_ArkUI_Int32 length);
-    void (*resetPixelRound)(CJMP_ArkUINodeHandle node);
-    void (*setBorderDashParams)(CJMP_ArkUINodeHandle node, const ArkUI_Float32* values, CJMP_ArkUI_Int32 valuesSize);
-    void (*getExpandSafeArea)(CJMP_ArkUINodeHandle node, ArkUI_Uint32 (*values)[2]);
-    void (*setTransition)(CJMP_ArkUINodeHandle node, CJMP_ArkUITransitionEffectOption* option);
-    void (*setDragPreview)(CJMP_ArkUINodeHandle node, ArkUIDragPreview dragPreview);
-    void (*resetDragPreview)(CJMP_ArkUINodeHandle node);
+        ArkUINodeHandle node, ArkUI_Int64 extraParam, ArkUI_Float32* values, ArkUI_Int32 size);
+    ArkUI_CharPtr (*getGeometryTransition)(ArkUINodeHandle node, ArkUIGeometryTransitionOptions* options);
+    void (*setChainStyle)(ArkUINodeHandle node, ArkUI_Int32 direction, ArkUI_Int32 style);
+    void (*getChainStyle)(ArkUINodeHandle node, ArkUI_Int32 (*values)[2]);
+    void (*resetChainStyle)(ArkUINodeHandle node);
+    void (*setBias)(ArkUINodeHandle node, ArkUI_Float32 horizontal, ArkUI_Float32 vertical);
+    void (*getBias)(ArkUINodeHandle node, ArkUI_Float32* values);
+    void (*resetBias)(ArkUINodeHandle node);
+    ArkUI_Uint32 (*getColorBlend)(ArkUINodeHandle node);
+    ArkUIBlurStyleOptionType (*getForegroundBlurStyle)(ArkUINodeHandle node);
+    void (*setBackgroundImagePixelMap)(ArkUINodeHandle node, void* drawableDescriptor, ArkUI_Int32 repeatIndex);
+    void (*setBackgroundImagePixelMapByPixelMapPtr)(ArkUINodeHandle node, void* pixelMapPtr, ArkUI_Int32 repeatIndex);
+    void (*setLayoutRect)(ArkUINodeHandle node, ArkUI_Int32 (*values)[4]);
+    void (*getLayoutRect)(ArkUINodeHandle node, ArkUI_Int32 (*values)[4]);
+    void (*resetLayoutRect)(ArkUINodeHandle node);
+    ArkUI_Bool (*getFocusOnTouch)(ArkUINodeHandle node);
+    void (*setSystemBarEffect)(ArkUINodeHandle node, ArkUI_Bool enable);
+    ArkUI_Int32 (*getAccessibilityID)(ArkUINodeHandle node);
+    void (*setAccessibilityState)(ArkUINodeHandle node, const ArkUIAccessibilityState& state);
+    void (*getAccessibilityState)(ArkUINodeHandle node, ArkUIAccessibilityState& state);
+    void (*resetAccessibilityState)(ArkUINodeHandle node);
+    void (*setAccessibilityValue)(ArkUINodeHandle node, const ArkUIAccessibilityValue& value);
+    void (*getAccessibilityValue)(ArkUINodeHandle node, ArkUIAccessibilityValue& value);
+    void (*resetAccessibilityValue)(ArkUINodeHandle node);
+    void (*setAccessibilityActions)(ArkUINodeHandle node, ArkUI_Uint32 actions);
+    void (*resetAccessibilityActions)(ArkUINodeHandle node);
+    ArkUI_Uint32 (*getAccessibilityActions)(ArkUINodeHandle node);
+    void (*setAccessibilityRole)(ArkUINodeHandle node, ArkUI_CharPtr role);
+    void (*resetAccessibilityRole)(ArkUINodeHandle node);
+    ArkUI_CharPtr (*getAccessibilityRole)(ArkUINodeHandle node);
+    void (*setFocusScopeId)(ArkUINodeHandle node, ArkUI_CharPtr id, ArkUI_Bool isGroup);
+    void (*resetFocusScopeId)(ArkUINodeHandle node);
+    void (*setFocusScopePriority)(ArkUINodeHandle node, ArkUI_CharPtr scopeId, ArkUI_Int32 priority);
+    void (*resetFocusScopePriority)(ArkUINodeHandle node);
+    void (*setPixelRound)(ArkUINodeHandle node, const ArkUI_Int32* values, ArkUI_Int32 length);
+    void (*resetPixelRound)(ArkUINodeHandle node);
+    void (*setBorderDashParams)(ArkUINodeHandle node, const ArkUI_Float32* values, ArkUI_Int32 valuesSize);
+    void (*getExpandSafeArea)(ArkUINodeHandle node, ArkUI_Uint32 (*values)[2]);
+    void (*setTransition)(ArkUINodeHandle node, ArkUITransitionEffectOption* option);
+    void (*setDragPreview)(ArkUINodeHandle node, ArkUIDragPreview dragPreview);
+    void (*resetDragPreview)(ArkUINodeHandle node);
 };
 
 struct CJUICommonShapeModifier {
     void (*setStrokeDashArray)(
-        CJMP_ArkUINodeHandle node, const ArkUI_Float32* dashArray, CJMP_ArkUI_Int32* dimUnits, CJMP_ArkUI_Int32 size);
-    void (*resetStrokeDashArray)(CJMP_ArkUINodeHandle node);
-    void (*setStrokeMiterLimit)(CJMP_ArkUINodeHandle node, const ArkUI_Float32 miterLimit);
-    void (*resetStrokeMiterLimit)(CJMP_ArkUINodeHandle node);
-    void (*setFillOpacity)(CJMP_ArkUINodeHandle node, const ArkUI_Float32 fillOpacity);
-    void (*resetFillOpacity)(CJMP_ArkUINodeHandle node);
-    void (*setStrokeOpacity)(CJMP_ArkUINodeHandle node, const ArkUI_Float32 strokeOpacity);
-    void (*resetStrokeOpacity)(CJMP_ArkUINodeHandle node);
-    void (*setStrokeWidth)(CJMP_ArkUINodeHandle node, ArkUI_Float32 value, CJMP_ArkUI_Int32 unit);
-    void (*resetStrokeWidth)(CJMP_ArkUINodeHandle node);
-    void (*setAntiAlias)(CJMP_ArkUINodeHandle node, const ArkUI_Bool antiAlias);
-    void (*resetAntiAlias)(CJMP_ArkUINodeHandle node);
-    void (*setStroke)(CJMP_ArkUINodeHandle node, const ArkUI_Uint32 stroke);
-    void (*resetStroke)(CJMP_ArkUINodeHandle node);
-    void (*setFill)(CJMP_ArkUINodeHandle node, const ArkUI_Uint32 fill);
-    void (*resetFill)(CJMP_ArkUINodeHandle node);
-    void (*setStrokeDashOffset)(CJMP_ArkUINodeHandle node, ArkUI_Float32 value, CJMP_ArkUI_Int32 unit);
-    void (*resetStrokeDashOffset)(CJMP_ArkUINodeHandle node);
-    void (*setStrokeLineCap)(CJMP_ArkUINodeHandle node, CJMP_ArkUI_Int32 strokeLineCap);
-    void (*resetStrokeLineCap)(CJMP_ArkUINodeHandle node);
-    void (*setStrokeLineJoin)(CJMP_ArkUINodeHandle node, CJMP_ArkUI_Int32 lineJoinStyle);
-    void (*resetStrokeLineJoin)(CJMP_ArkUINodeHandle node);
-    void (*setShapeWidth)(CJMP_ArkUINodeHandle node, ArkUI_Float32 value, CJMP_ArkUI_Int32 unit);
-    void (*resetShapeWidth)(CJMP_ArkUINodeHandle node);
-    void (*setShapeHeight)(CJMP_ArkUINodeHandle node, ArkUI_Float32 value, CJMP_ArkUI_Int32 unit);
-    void (*resetShapeHeight)(CJMP_ArkUINodeHandle node);
-    void (*setShapeForegroundColor)(CJMP_ArkUINodeHandle node, CJMP_ArkUI_Int32 isColor, ArkUI_Uint32 color);
-    void (*resetShapeForegroundColor)(CJMP_ArkUINodeHandle node);
+        ArkUINodeHandle node, const ArkUI_Float32* dashArray, ArkUI_Int32* dimUnits, ArkUI_Int32 size);
+    void (*resetStrokeDashArray)(ArkUINodeHandle node);
+    void (*setStrokeMiterLimit)(ArkUINodeHandle node, const ArkUI_Float32 miterLimit);
+    void (*resetStrokeMiterLimit)(ArkUINodeHandle node);
+    void (*setFillOpacity)(ArkUINodeHandle node, const ArkUI_Float32 fillOpacity);
+    void (*resetFillOpacity)(ArkUINodeHandle node);
+    void (*setStrokeOpacity)(ArkUINodeHandle node, const ArkUI_Float32 strokeOpacity);
+    void (*resetStrokeOpacity)(ArkUINodeHandle node);
+    void (*setStrokeWidth)(ArkUINodeHandle node, ArkUI_Float32 value, ArkUI_Int32 unit);
+    void (*resetStrokeWidth)(ArkUINodeHandle node);
+    void (*setAntiAlias)(ArkUINodeHandle node, const ArkUI_Bool antiAlias);
+    void (*resetAntiAlias)(ArkUINodeHandle node);
+    void (*setStroke)(ArkUINodeHandle node, const ArkUI_Uint32 stroke);
+    void (*resetStroke)(ArkUINodeHandle node);
+    void (*setFill)(ArkUINodeHandle node, const ArkUI_Uint32 fill);
+    void (*resetFill)(ArkUINodeHandle node);
+    void (*setStrokeDashOffset)(ArkUINodeHandle node, ArkUI_Float32 value, ArkUI_Int32 unit);
+    void (*resetStrokeDashOffset)(ArkUINodeHandle node);
+    void (*setStrokeLineCap)(ArkUINodeHandle node, ArkUI_Int32 strokeLineCap);
+    void (*resetStrokeLineCap)(ArkUINodeHandle node);
+    void (*setStrokeLineJoin)(ArkUINodeHandle node, ArkUI_Int32 lineJoinStyle);
+    void (*resetStrokeLineJoin)(ArkUINodeHandle node);
+    void (*setShapeWidth)(ArkUINodeHandle node, ArkUI_Float32 value, ArkUI_Int32 unit);
+    void (*resetShapeWidth)(ArkUINodeHandle node);
+    void (*setShapeHeight)(ArkUINodeHandle node, ArkUI_Float32 value, ArkUI_Int32 unit);
+    void (*resetShapeHeight)(ArkUINodeHandle node);
+    void (*setShapeForegroundColor)(ArkUINodeHandle node, ArkUI_Int32 isColor, ArkUI_Uint32 color);
+    void (*resetShapeForegroundColor)(ArkUINodeHandle node);
 };
 
 struct CJUILineModifier {
-    void (*setStartPoint)(CJMP_ArkUINodeHandle node, const ArkUI_Float32* pointValues, const CJMP_ArkUI_Int32* pointUnits,
+    void (*setStartPoint)(ArkUINodeHandle node, const ArkUI_Float32* pointValues, const ArkUI_Int32* pointUnits,
         ArkUI_CharPtr pointStr[]);
-    void (*resetStartPoint)(CJMP_ArkUINodeHandle node);
-    void (*setEndPoint)(CJMP_ArkUINodeHandle node, const ArkUI_Float32* pointValues, const CJMP_ArkUI_Int32* pointUnits,
+    void (*resetStartPoint)(ArkUINodeHandle node);
+    void (*setEndPoint)(ArkUINodeHandle node, const ArkUI_Float32* pointValues, const ArkUI_Int32* pointUnits,
         ArkUI_CharPtr pointStr[]);
-    void (*resetEndPoint)(CJMP_ArkUINodeHandle node);
+    void (*resetEndPoint)(ArkUINodeHandle node);
 };
 
 struct CJUIPathModifier {
-    void (*setPathCommands)(CJMP_ArkUINodeHandle node, ArkUI_CharPtr commands);
-    void (*resetPathCommands)(CJMP_ArkUINodeHandle node);
+    void (*setPathCommands)(ArkUINodeHandle node, ArkUI_CharPtr commands);
+    void (*resetPathCommands)(ArkUINodeHandle node);
 };
 
 struct CJUIPolygonModifier {
     void (*setPolygonPoints)(
-        CJMP_ArkUINodeHandle node, const ArkUI_Float32* pointX, const ArkUI_Float32* pointY, CJMP_ArkUI_Int32 length);
-    void (*resetPolygonPoints)(CJMP_ArkUINodeHandle node);
+        ArkUINodeHandle node, const ArkUI_Float32* pointX, const ArkUI_Float32* pointY, ArkUI_Int32 length);
+    void (*resetPolygonPoints)(ArkUINodeHandle node);
 };
 
 struct CJUIPolylineModifier {
     void (*setPoints)(
-        CJMP_ArkUINodeHandle node, const ArkUI_Float32* pointX, const ArkUI_Float32* pointY, CJMP_ArkUI_Int32 length);
-    void (*resetPoints)(CJMP_ArkUINodeHandle node);
+        ArkUINodeHandle node, const ArkUI_Float32* pointX, const ArkUI_Float32* pointY, ArkUI_Int32 length);
+    void (*resetPoints)(ArkUINodeHandle node);
 };
 
 struct CJUIRectModifier {
-    void (*setRectRadiusWidth)(CJMP_ArkUINodeHandle node, ArkUI_Float32 radiusWidthValue, CJMP_ArkUI_Int32 radiusWidthUnit);
-    void (*resetRectRadiusWidth)(CJMP_ArkUINodeHandle node);
-    void (*setRectRadiusHeight)(CJMP_ArkUINodeHandle node, ArkUI_Float32 radiusHeightValue, CJMP_ArkUI_Int32 radiusHeightUnit);
-    void (*resetRectRadiusHeight)(CJMP_ArkUINodeHandle node);
-    void (*setRectRadiusWithArray)(CJMP_ArkUINodeHandle node, ArkUI_Float32* radiusValues, CJMP_ArkUI_Int32* radiusUnits,
+    void (*setRectRadiusWidth)(ArkUINodeHandle node, ArkUI_Float32 radiusWidthValue, ArkUI_Int32 radiusWidthUnit);
+    void (*resetRectRadiusWidth)(ArkUINodeHandle node);
+    void (*setRectRadiusHeight)(ArkUINodeHandle node, ArkUI_Float32 radiusHeightValue, ArkUI_Int32 radiusHeightUnit);
+    void (*resetRectRadiusHeight)(ArkUINodeHandle node);
+    void (*setRectRadiusWithArray)(ArkUINodeHandle node, ArkUI_Float32* radiusValues, ArkUI_Int32* radiusUnits,
         ArkUI_Uint32* radiusValidPairs, ArkUI_Uint32 radiusValidPairsSize);
-    void (*setRectRadiusWithValue)(CJMP_ArkUINodeHandle node, ArkUI_Float32 radiusValue, CJMP_ArkUI_Int32 radiusUnit);
-    void (*resetRectRadius)(CJMP_ArkUINodeHandle node);
+    void (*setRectRadiusWithValue)(ArkUINodeHandle node, ArkUI_Float32 radiusValue, ArkUI_Int32 radiusUnit);
+    void (*resetRectRadius)(ArkUINodeHandle node);
 };
 
 struct CJUIShapeModifier {
-    void (*setShapeViewPort)(CJMP_ArkUINodeHandle node, const ArkUI_Float32* dimValues, const CJMP_ArkUI_Int32* dimUnits);
-    void (*resetShapeViewPort)(CJMP_ArkUINodeHandle node);
-    void (*setShapeMesh)(CJMP_ArkUINodeHandle node, const ArkUI_Float32* mesh, ArkUI_Uint32 arrayItemCount,
-        CJMP_ArkUI_Int32 column, CJMP_ArkUI_Int32 row);
-    void (*resetShapeMesh)(CJMP_ArkUINodeHandle node);
+    void (*setShapeViewPort)(ArkUINodeHandle node, const ArkUI_Float32* dimValues, const ArkUI_Int32* dimUnits);
+    void (*resetShapeViewPort)(ArkUINodeHandle node);
+    void (*setShapeMesh)(ArkUINodeHandle node, const ArkUI_Float32* mesh, ArkUI_Uint32 arrayItemCount,
+        ArkUI_Int32 column, ArkUI_Int32 row);
+    void (*resetShapeMesh)(ArkUINodeHandle node);
 };
 
 struct CJUITextModifier {
-    void (*setContent)(CJMP_ArkUINodeHandle node, ArkUI_CharPtr value);
-    void (*setFontWeight)(CJMP_ArkUINodeHandle node, CJMP_ArkUI_Int32 weight);
-    void (*resetFontWeight)(CJMP_ArkUINodeHandle node);
-    void (*setFontStyle)(CJMP_ArkUINodeHandle node, ArkUI_Uint32 fontStyle);
-    void (*resetFontStyle)(CJMP_ArkUINodeHandle node);
-    void (*setTextAlign)(CJMP_ArkUINodeHandle node, ArkUI_Uint32 testAlign);
-    void (*resetTextAlign)(CJMP_ArkUINodeHandle node);
-    void (*setFontColor)(CJMP_ArkUINodeHandle node, ArkUI_Uint32 color);
-    void (*resetFontColor)(CJMP_ArkUINodeHandle node);
-    void (*setTextForegroundColor)(CJMP_ArkUINodeHandle node, ArkUI_Bool isColor, ArkUI_Uint32 color);
-    void (*resetTextForegroundColor)(CJMP_ArkUINodeHandle node);
-    void (*setFontSize)(CJMP_ArkUINodeHandle node, ArkUI_Float32 value, CJMP_ArkUI_Int32 unit);
-    void (*resetFontSize)(CJMP_ArkUINodeHandle node);
-    void (*setTextLineHeight)(CJMP_ArkUINodeHandle node, ArkUI_Float32 number, CJMP_ArkUI_Int32 unit);
-    void (*resetTextLineHeight)(CJMP_ArkUINodeHandle node);
-    void (*setTextOverflow)(CJMP_ArkUINodeHandle node, CJMP_ArkUI_Int32 value);
-    void (*resetTextOverflow)(CJMP_ArkUINodeHandle node);
-    void (*setTextDecoration)(CJMP_ArkUINodeHandle node, CJMP_ArkUI_Int32 decoration, ArkUI_Uint32 color, CJMP_ArkUI_Int32 style);
-    void (*resetTextDecoration)(CJMP_ArkUINodeHandle node);
-    void (*setTextCase)(CJMP_ArkUINodeHandle node, CJMP_ArkUI_Int32 value);
-    void (*resetTextCase)(CJMP_ArkUINodeHandle node);
-    void (*setTextMaxLines)(CJMP_ArkUINodeHandle node, ArkUI_Uint32 maxLine);
-    void (*resetTextMaxLines)(CJMP_ArkUINodeHandle node);
-    void (*setTextMinFontSize)(CJMP_ArkUINodeHandle node, const ArkUI_Float32 number, CJMP_ArkUI_Int32 unit);
-    void (*resetTextMinFontSize)(CJMP_ArkUINodeHandle node);
-    void (*setTextDraggable)(CJMP_ArkUINodeHandle node, ArkUI_Uint32 draggable);
-    void (*resetTextDraggable)(CJMP_ArkUINodeHandle node);
-    void (*setTextPrivacySensitive)(CJMP_ArkUINodeHandle node, ArkUI_Uint32 sensitive);
-    void (*resetTextPrivacySensitive)(CJMP_ArkUINodeHandle node);
-    void (*setTextMaxFontSize)(CJMP_ArkUINodeHandle node, const ArkUI_Float32 number, CJMP_ArkUI_Int32 unit);
-    void (*resetTextMaxFontSize)(CJMP_ArkUINodeHandle node);
-    void (*setTextFontFamily)(CJMP_ArkUINodeHandle node, ArkUI_CharPtr* fontFamilies, ArkUI_Uint32 length);
-    void (*resetTextFontFamily)(CJMP_ArkUINodeHandle node);
-    void (*setTextCopyOption)(CJMP_ArkUINodeHandle node, CJMP_ArkUI_Int32 copyOption);
-    void (*resetTextCopyOption)(CJMP_ArkUINodeHandle node);
-    void (*setTextShadow)(CJMP_ArkUINodeHandle node, struct ArkUITextShadowStruct* shadows, ArkUI_Uint32 length);
-    void (*resetTextShadow)(CJMP_ArkUINodeHandle node);
-    void (*setTextHeightAdaptivePolicy)(CJMP_ArkUINodeHandle node, CJMP_ArkUI_Int32 value);
-    void (*resetTextHeightAdaptivePolicy)(CJMP_ArkUINodeHandle node);
-    void (*setTextIndent)(CJMP_ArkUINodeHandle node, ArkUI_Float32 value, CJMP_ArkUI_Int32 unit);
-    void (*resetTextIndent)(CJMP_ArkUINodeHandle node);
-    void (*setTextBaselineOffset)(CJMP_ArkUINodeHandle node, ArkUI_Float32 value, CJMP_ArkUI_Int32 unit);
-    void (*resetTextBaselineOffset)(CJMP_ArkUINodeHandle node);
-    void (*setTextLetterSpacing)(CJMP_ArkUINodeHandle node, ArkUI_Float32 value, CJMP_ArkUI_Int32 unit);
-    void (*resetTextLetterSpacing)(CJMP_ArkUINodeHandle node);
-    void (*setTextFont)(CJMP_ArkUINodeHandle node, const struct ArkUIFontWithOptionsStruct* fontInfo);
-    void (*resetTextFont)(CJMP_ArkUINodeHandle node);
-    void (*setFontWeightStr)(CJMP_ArkUINodeHandle node, ArkUI_CharPtr weight);
-    void (*setWordBreak)(CJMP_ArkUINodeHandle node, ArkUI_Uint32 wordBreak);
-    void (*resetWordBreak)(CJMP_ArkUINodeHandle node);
-    ArkUI_CharPtr (*getFontFamily)(CJMP_ArkUINodeHandle node);
-    CJMP_ArkUI_Int32 (*getCopyOption)(CJMP_ArkUINodeHandle node);
-    CJMP_ArkUI_Int32 (*getHeightAdaptivePolicy)(CJMP_ArkUINodeHandle node);
-    ArkUI_Float32 (*getTextMinFontSize)(CJMP_ArkUINodeHandle node);
-    ArkUI_Float32 (*getTextMaxFontSize)(CJMP_ArkUINodeHandle node);
-    void (*getFont)(CJMP_ArkUINodeHandle node, ArkUITextFont* font);
-    ArkUI_Float32 (*getFontSize)(CJMP_ArkUINodeHandle node, CJMP_ArkUI_Int32 unit);
-    CJMP_ArkUI_Int32 (*getFontWeight)(CJMP_ArkUINodeHandle node);
-    CJMP_ArkUI_Int32 (*getItalicFontStyle)(CJMP_ArkUINodeHandle node);
-    void (*setEllipsisMode)(CJMP_ArkUINodeHandle node, ArkUI_Uint32 ellipsisMode);
-    void (*resetEllipsisMode)(CJMP_ArkUINodeHandle node);
-    void (*setEnableDataDetector)(CJMP_ArkUINodeHandle node, ArkUI_Uint32 enableDataDetector);
-    void (*resetEnableDataDetector)(CJMP_ArkUINodeHandle node);
-    ArkUI_CharPtr (*getTextContent)(CJMP_ArkUINodeHandle node);
-    ArkUI_Float32 (*getTextLineHeight)(CJMP_ArkUINodeHandle node);
-    void (*getTextDecoration)(CJMP_ArkUINodeHandle node, ArkUITextDecorationType* decoration);
-    CJMP_ArkUI_Int32 (*getTextTextCase)(CJMP_ArkUINodeHandle node);
-    ArkUI_Float32 (*getTextLetterSpacing)(CJMP_ArkUINodeHandle node);
-    CJMP_ArkUI_Int32 (*getTextMaxLines)(CJMP_ArkUINodeHandle node);
-    CJMP_ArkUI_Int32 (*getTextAlign)(CJMP_ArkUINodeHandle node);
-    CJMP_ArkUI_Int32 (*getTextTextOverflow)(CJMP_ArkUINodeHandle node);
-    ArkUI_Float32 (*getTextTextIndent)(CJMP_ArkUINodeHandle node);
-    ArkUI_Uint32 (*getFontColor)(CJMP_ArkUINodeHandle node);
-    ArkUI_Float32 (*getTextBaselineOffset)(CJMP_ArkUINodeHandle node);
-    ArkUI_Uint32 (*getTextShadowsCount)(CJMP_ArkUINodeHandle node);
-    void (*getTextShadows)(CJMP_ArkUINodeHandle node, ArkUITextShadowStruct* textShadow, ArkUI_Uint32 size);
-    CJMP_ArkUI_Int32 (*getTextWordBreak)(CJMP_ArkUINodeHandle node);
-    CJMP_ArkUI_Int32 (*getTextEllipsisMode)(CJMP_ArkUINodeHandle node);
-    void (*setTextFontFeature)(CJMP_ArkUINodeHandle node, ArkUI_CharPtr value);
-    void (*resetTextFontFeature)(CJMP_ArkUINodeHandle node);
-    ArkUI_CharPtr (*getTextFontFeature)(CJMP_ArkUINodeHandle node);
-    CJMP_ArkUI_Int32 (*getEnableDataDetector)(CJMP_ArkUINodeHandle node);
-    void (*setTextDataDetectorConfig)(CJMP_ArkUINodeHandle node, ArkUI_Uint32* values, CJMP_ArkUI_Int32 size);
-    CJMP_ArkUI_Int32 (*getTextDataDetectorConfig)(CJMP_ArkUINodeHandle node, CJMP_ArkUI_Int32 (*values)[32]);
-    void (*resetTextDataDetectorConfig)(CJMP_ArkUINodeHandle node);
-    void (*setTextLineSpacing)(CJMP_ArkUINodeHandle node, ArkUI_Float32 value, CJMP_ArkUI_Int32 unit);
-    ArkUI_Float32 (*getTextLineSpacing)(CJMP_ArkUINodeHandle node);
-    void (*resetTextLineSpacing)(CJMP_ArkUINodeHandle node);
-    void (*setTextSelectedBackgroundColor)(CJMP_ArkUINodeHandle node, ArkUI_Uint32 color);
-    ArkUI_Uint32 (*getTextSelectedBackgroundColor)(CJMP_ArkUINodeHandle node);
-    void (*resetTextSelectedBackgroundColor)(CJMP_ArkUINodeHandle node);
-    void (*setLineBreakStrategy)(CJMP_ArkUINodeHandle node, ArkUI_Uint32 lineBreakStrategy);
-    void (*resetLineBreakStrategy)(CJMP_ArkUINodeHandle node);
-    CJMP_ArkUI_Int32 (*getTextLineBreakStrategy)(CJMP_ArkUINodeHandle node);
-    void (*setTextContentWithStyledString)(CJMP_ArkUINodeHandle node, CJMP_ArkUI_StyledString* styledString);
-    void (*resetTextContentWithStyledString)(CJMP_ArkUINodeHandle node);
-    void (*setTextSelection)(CJMP_ArkUINodeHandle node, CJMP_ArkUI_Int32 startIndex, CJMP_ArkUI_Int32 endIndex);
-    void (*resetTextSelection)(CJMP_ArkUINodeHandle node);
-    void (*setTextSelectableMode)(CJMP_ArkUINodeHandle node, ArkUI_Uint32 textSelectableMode);
-    void (*resetTextSelectableMode)(CJMP_ArkUINodeHandle node);
+    void (*setContent)(ArkUINodeHandle node, ArkUI_CharPtr value);
+    void (*setFontWeight)(ArkUINodeHandle node, ArkUI_Int32 weight);
+    void (*resetFontWeight)(ArkUINodeHandle node);
+    void (*setFontStyle)(ArkUINodeHandle node, ArkUI_Uint32 fontStyle);
+    void (*resetFontStyle)(ArkUINodeHandle node);
+    void (*setTextAlign)(ArkUINodeHandle node, ArkUI_Uint32 testAlign);
+    void (*resetTextAlign)(ArkUINodeHandle node);
+    void (*setFontColor)(ArkUINodeHandle node, ArkUI_Uint32 color);
+    void (*resetFontColor)(ArkUINodeHandle node);
+    void (*setTextForegroundColor)(ArkUINodeHandle node, ArkUI_Bool isColor, ArkUI_Uint32 color);
+    void (*resetTextForegroundColor)(ArkUINodeHandle node);
+    void (*setFontSize)(ArkUINodeHandle node, ArkUI_Float32 value, ArkUI_Int32 unit);
+    void (*resetFontSize)(ArkUINodeHandle node);
+    void (*setTextLineHeight)(ArkUINodeHandle node, ArkUI_Float32 number, ArkUI_Int32 unit);
+    void (*resetTextLineHeight)(ArkUINodeHandle node);
+    void (*setTextOverflow)(ArkUINodeHandle node, ArkUI_Int32 value);
+    void (*resetTextOverflow)(ArkUINodeHandle node);
+    void (*setTextDecoration)(ArkUINodeHandle node, ArkUI_Int32 decoration, ArkUI_Uint32 color, ArkUI_Int32 style);
+    void (*resetTextDecoration)(ArkUINodeHandle node);
+    void (*setTextCase)(ArkUINodeHandle node, ArkUI_Int32 value);
+    void (*resetTextCase)(ArkUINodeHandle node);
+    void (*setTextMaxLines)(ArkUINodeHandle node, ArkUI_Uint32 maxLine);
+    void (*resetTextMaxLines)(ArkUINodeHandle node);
+    void (*setTextMinFontSize)(ArkUINodeHandle node, const ArkUI_Float32 number, ArkUI_Int32 unit);
+    void (*resetTextMinFontSize)(ArkUINodeHandle node);
+    void (*setTextDraggable)(ArkUINodeHandle node, ArkUI_Uint32 draggable);
+    void (*resetTextDraggable)(ArkUINodeHandle node);
+    void (*setTextPrivacySensitive)(ArkUINodeHandle node, ArkUI_Uint32 sensitive);
+    void (*resetTextPrivacySensitive)(ArkUINodeHandle node);
+    void (*setTextMaxFontSize)(ArkUINodeHandle node, const ArkUI_Float32 number, ArkUI_Int32 unit);
+    void (*resetTextMaxFontSize)(ArkUINodeHandle node);
+    void (*setTextFontFamily)(ArkUINodeHandle node, ArkUI_CharPtr* fontFamilies, ArkUI_Uint32 length);
+    void (*resetTextFontFamily)(ArkUINodeHandle node);
+    void (*setTextCopyOption)(ArkUINodeHandle node, ArkUI_Int32 copyOption);
+    void (*resetTextCopyOption)(ArkUINodeHandle node);
+    void (*setTextShadow)(ArkUINodeHandle node, struct ArkUITextShadowStruct* shadows, ArkUI_Uint32 length);
+    void (*resetTextShadow)(ArkUINodeHandle node);
+    void (*setTextHeightAdaptivePolicy)(ArkUINodeHandle node, ArkUI_Int32 value);
+    void (*resetTextHeightAdaptivePolicy)(ArkUINodeHandle node);
+    void (*setTextIndent)(ArkUINodeHandle node, ArkUI_Float32 value, ArkUI_Int32 unit);
+    void (*resetTextIndent)(ArkUINodeHandle node);
+    void (*setTextBaselineOffset)(ArkUINodeHandle node, ArkUI_Float32 value, ArkUI_Int32 unit);
+    void (*resetTextBaselineOffset)(ArkUINodeHandle node);
+    void (*setTextLetterSpacing)(ArkUINodeHandle node, ArkUI_Float32 value, ArkUI_Int32 unit);
+    void (*resetTextLetterSpacing)(ArkUINodeHandle node);
+    void (*setTextFont)(ArkUINodeHandle node, const struct ArkUIFontWithOptionsStruct* fontInfo);
+    void (*resetTextFont)(ArkUINodeHandle node);
+    void (*setFontWeightStr)(ArkUINodeHandle node, ArkUI_CharPtr weight);
+    void (*setWordBreak)(ArkUINodeHandle node, ArkUI_Uint32 wordBreak);
+    void (*resetWordBreak)(ArkUINodeHandle node);
+    ArkUI_CharPtr (*getFontFamily)(ArkUINodeHandle node);
+    ArkUI_Int32 (*getCopyOption)(ArkUINodeHandle node);
+    ArkUI_Int32 (*getHeightAdaptivePolicy)(ArkUINodeHandle node);
+    ArkUI_Float32 (*getTextMinFontSize)(ArkUINodeHandle node);
+    ArkUI_Float32 (*getTextMaxFontSize)(ArkUINodeHandle node);
+    void (*getFont)(ArkUINodeHandle node, ArkUITextFont* font);
+    ArkUI_Float32 (*getFontSize)(ArkUINodeHandle node, ArkUI_Int32 unit);
+    ArkUI_Int32 (*getFontWeight)(ArkUINodeHandle node);
+    ArkUI_Int32 (*getItalicFontStyle)(ArkUINodeHandle node);
+    void (*setEllipsisMode)(ArkUINodeHandle node, ArkUI_Uint32 ellipsisMode);
+    void (*resetEllipsisMode)(ArkUINodeHandle node);
+    void (*setEnableDataDetector)(ArkUINodeHandle node, ArkUI_Uint32 enableDataDetector);
+    void (*resetEnableDataDetector)(ArkUINodeHandle node);
+    ArkUI_CharPtr (*getTextContent)(ArkUINodeHandle node);
+    ArkUI_Float32 (*getTextLineHeight)(ArkUINodeHandle node);
+    void (*getTextDecoration)(ArkUINodeHandle node, ArkUITextDecorationType* decoration);
+    ArkUI_Int32 (*getTextTextCase)(ArkUINodeHandle node);
+    ArkUI_Float32 (*getTextLetterSpacing)(ArkUINodeHandle node);
+    ArkUI_Int32 (*getTextMaxLines)(ArkUINodeHandle node);
+    ArkUI_Int32 (*getTextAlign)(ArkUINodeHandle node);
+    ArkUI_Int32 (*getTextTextOverflow)(ArkUINodeHandle node);
+    ArkUI_Float32 (*getTextTextIndent)(ArkUINodeHandle node);
+    ArkUI_Uint32 (*getFontColor)(ArkUINodeHandle node);
+    ArkUI_Float32 (*getTextBaselineOffset)(ArkUINodeHandle node);
+    ArkUI_Uint32 (*getTextShadowsCount)(ArkUINodeHandle node);
+    void (*getTextShadows)(ArkUINodeHandle node, ArkUITextShadowStruct* textShadow, ArkUI_Uint32 size);
+    ArkUI_Int32 (*getTextWordBreak)(ArkUINodeHandle node);
+    ArkUI_Int32 (*getTextEllipsisMode)(ArkUINodeHandle node);
+    void (*setTextFontFeature)(ArkUINodeHandle node, ArkUI_CharPtr value);
+    void (*resetTextFontFeature)(ArkUINodeHandle node);
+    ArkUI_CharPtr (*getTextFontFeature)(ArkUINodeHandle node);
+    ArkUI_Int32 (*getEnableDataDetector)(ArkUINodeHandle node);
+    void (*setTextDataDetectorConfig)(ArkUINodeHandle node, ArkUI_Uint32* values, ArkUI_Int32 size);
+    ArkUI_Int32 (*getTextDataDetectorConfig)(ArkUINodeHandle node, ArkUI_Int32 (*values)[32]);
+    void (*resetTextDataDetectorConfig)(ArkUINodeHandle node);
+    void (*setTextLineSpacing)(ArkUINodeHandle node, ArkUI_Float32 value, ArkUI_Int32 unit);
+    ArkUI_Float32 (*getTextLineSpacing)(ArkUINodeHandle node);
+    void (*resetTextLineSpacing)(ArkUINodeHandle node);
+    void (*setTextSelectedBackgroundColor)(ArkUINodeHandle node, ArkUI_Uint32 color);
+    ArkUI_Uint32 (*getTextSelectedBackgroundColor)(ArkUINodeHandle node);
+    void (*resetTextSelectedBackgroundColor)(ArkUINodeHandle node);
+    void (*setLineBreakStrategy)(ArkUINodeHandle node, ArkUI_Uint32 lineBreakStrategy);
+    void (*resetLineBreakStrategy)(ArkUINodeHandle node);
+    ArkUI_Int32 (*getTextLineBreakStrategy)(ArkUINodeHandle node);
+    void (*setTextContentWithStyledString)(ArkUINodeHandle node, ArkUI_StyledString* styledString);
+    void (*resetTextContentWithStyledString)(ArkUINodeHandle node);
+    void (*setTextSelection)(ArkUINodeHandle node, ArkUI_Int32 startIndex, ArkUI_Int32 endIndex);
+    void (*resetTextSelection)(ArkUINodeHandle node);
+    void (*setTextSelectableMode)(ArkUINodeHandle node, ArkUI_Uint32 textSelectableMode);
+    void (*resetTextSelectableMode)(ArkUINodeHandle node);
     void (*setTextDataDetectorConfigWithEvent)(
-        CJMP_ArkUINodeHandle node, const struct ArkUITextDetectConfigStruct* arkUITextDetectConfig);
-    void (*resetTextDataDetectorConfigWithEvent)(CJMP_ArkUINodeHandle node);
-    void (*setTextOnCopy)(CJMP_ArkUINodeHandle node, void* callback);
-    void (*resetTextOnCopy)(CJMP_ArkUINodeHandle node);
-    void (*setTextOnTextSelectionChange)(CJMP_ArkUINodeHandle node, void* callback);
-    void (*resetTextOnTextSelectionChange)(CJMP_ArkUINodeHandle node);
+        ArkUINodeHandle node, const struct ArkUITextDetectConfigStruct* arkUITextDetectConfig);
+    void (*resetTextDataDetectorConfigWithEvent)(ArkUINodeHandle node);
+    void (*setTextOnCopy)(ArkUINodeHandle node, void* callback);
+    void (*resetTextOnCopy)(ArkUINodeHandle node);
+    void (*setTextOnTextSelectionChange)(ArkUINodeHandle node, void* callback);
+    void (*resetTextOnTextSelectionChange)(ArkUINodeHandle node);
 };
 
 struct CJUIButtonModifier {
-    void (*setButtonLabel)(CJMP_ArkUINodeHandle node, ArkUI_CharPtr label);
-    void (*resetButtonLabel)(CJMP_ArkUINodeHandle node);
-    void (*setButtonType)(CJMP_ArkUINodeHandle node, CJMP_ArkUI_Int32 type);
-    void (*resetButtonType)(CJMP_ArkUINodeHandle node);
-    void (*setButtonStateEffect)(CJMP_ArkUINodeHandle node, ArkUI_Bool stateEffect);
-    void (*resetButtonStateEffect)(CJMP_ArkUINodeHandle node);
-    void (*setButtonFontColor)(CJMP_ArkUINodeHandle node, ArkUI_Uint32 fontColor);
-    void (*resetButtonFontColor)(CJMP_ArkUINodeHandle node);
-    void (*setButtonFontSize)(CJMP_ArkUINodeHandle node, ArkUI_Float32 fontSizeValue, CJMP_ArkUI_Int32 fontSizeUnit);
-    void (*resetButtonFontSize)(CJMP_ArkUINodeHandle node);
-    void (*setButtonFontWeight)(CJMP_ArkUINodeHandle node, ArkUI_CharPtr fontWeight);
-    void (*resetButtonFontWeight)(CJMP_ArkUINodeHandle node);
-    void (*setButtonFontStyle)(CJMP_ArkUINodeHandle node, CJMP_ArkUI_Int32 fontStyle);
-    void (*resetButtonFontStyle)(CJMP_ArkUINodeHandle node);
-    void (*setButtonFontFamily)(CJMP_ArkUINodeHandle node, ArkUI_CharPtr fontFamily);
-    void (*resetButtonFontFamily)(CJMP_ArkUINodeHandle node);
-    void (*setButtonLabelStyle)(CJMP_ArkUINodeHandle node, ArkUI_CharPtr* stringParameters, const CJMP_ArkUI_Int32* valueArray,
+    void (*setButtonLabel)(ArkUINodeHandle node, ArkUI_CharPtr label);
+    void (*resetButtonLabel)(ArkUINodeHandle node);
+    void (*setButtonType)(ArkUINodeHandle node, ArkUI_Int32 type);
+    void (*resetButtonType)(ArkUINodeHandle node);
+    void (*setButtonStateEffect)(ArkUINodeHandle node, ArkUI_Bool stateEffect);
+    void (*resetButtonStateEffect)(ArkUINodeHandle node);
+    void (*setButtonFontColor)(ArkUINodeHandle node, ArkUI_Uint32 fontColor);
+    void (*resetButtonFontColor)(ArkUINodeHandle node);
+    void (*setButtonFontSize)(ArkUINodeHandle node, ArkUI_Float32 fontSizeValue, ArkUI_Int32 fontSizeUnit);
+    void (*resetButtonFontSize)(ArkUINodeHandle node);
+    void (*setButtonFontWeight)(ArkUINodeHandle node, ArkUI_CharPtr fontWeight);
+    void (*resetButtonFontWeight)(ArkUINodeHandle node);
+    void (*setButtonFontStyle)(ArkUINodeHandle node, ArkUI_Int32 fontStyle);
+    void (*resetButtonFontStyle)(ArkUINodeHandle node);
+    void (*setButtonFontFamily)(ArkUINodeHandle node, ArkUI_CharPtr fontFamily);
+    void (*resetButtonFontFamily)(ArkUINodeHandle node);
+    void (*setButtonLabelStyle)(ArkUINodeHandle node, ArkUI_CharPtr* stringParameters, const ArkUI_Int32* valueArray,
         const ArkUI_Float32* dimensionArray, const ArkUI_Uint32* dataCountArray);
-    void (*resetButtonLabelStyle)(CJMP_ArkUINodeHandle node);
-    void (*setButtonBackgroundColor)(CJMP_ArkUINodeHandle node, ArkUI_Uint32 color);
-    void (*resetButtonBackgroundColor)(CJMP_ArkUINodeHandle node);
-    void (*setButtonBorderRadius)(CJMP_ArkUINodeHandle node, const ArkUI_Float32* values, CJMP_ArkUI_Int32 valuesSize);
-    void (*resetButtonBorderRadius)(CJMP_ArkUINodeHandle node);
-    void (*setButtonFontWeightEnum)(CJMP_ArkUINodeHandle node, CJMP_ArkUI_Int32 fontWeight);
-    void (*setButtonSize)(CJMP_ArkUINodeHandle node, ArkUI_CharPtr widthValue, CJMP_ArkUI_Int32 widthUnit,
-        ArkUI_CharPtr heightValue, CJMP_ArkUI_Int32 heightUnit);
-    void (*resetButtonSize)(CJMP_ArkUINodeHandle node);
-    ArkUI_CharPtr (*getButtonLabel)(CJMP_ArkUINodeHandle node);
-    ArkUI_Float32 (*getButtonFontSize)(CJMP_ArkUINodeHandle node, CJMP_ArkUI_Int32 unit);
-    CJMP_ArkUI_Int32 (*getButtonFontWeight)(CJMP_ArkUINodeHandle node);
-    ArkUI_Uint32 (*getButtonFontColor)(CJMP_ArkUINodeHandle node);
-    void (*setButtonRole)(CJMP_ArkUINodeHandle node, ArkUI_Uint32 buttonRole);
-    void (*resetButtonRole)(CJMP_ArkUINodeHandle node);
-    void (*setButtonStyle)(CJMP_ArkUINodeHandle node, ArkUI_Uint32 buttonStyle);
-    void (*resetButtonStyle)(CJMP_ArkUINodeHandle node);
-    void (*setButtonControlSize)(CJMP_ArkUINodeHandle node, ArkUI_Uint32 controlSize);
-    void (*resetButtonControlSize)(CJMP_ArkUINodeHandle node);
-    CJMP_ArkUI_Int32 (*getButtonType)(CJMP_ArkUINodeHandle node);
-    void (*setButtonLabelWithCheck)(CJMP_ArkUINodeHandle node, ArkUI_CharPtr label);
-    void (*resetButtonLabelWithCheck)(CJMP_ArkUINodeHandle node);
-    void (*setButtonOptions)(CJMP_ArkUINodeHandle node, ArkUI_Uint32 buttonStyle, ArkUI_Uint32 buttonRole);
-    void (*resetButtonOptions)(CJMP_ArkUINodeHandle node);
-    void (*setCreateWithLabel)(CJMP_ArkUINodeHandle node, bool createWithLabel);
+    void (*resetButtonLabelStyle)(ArkUINodeHandle node);
+    void (*setButtonBackgroundColor)(ArkUINodeHandle node, ArkUI_Uint32 color);
+    void (*resetButtonBackgroundColor)(ArkUINodeHandle node);
+    void (*setButtonBorderRadius)(ArkUINodeHandle node, const ArkUI_Float32* values, ArkUI_Int32 valuesSize);
+    void (*resetButtonBorderRadius)(ArkUINodeHandle node);
+    void (*setButtonFontWeightEnum)(ArkUINodeHandle node, ArkUI_Int32 fontWeight);
+    void (*setButtonSize)(ArkUINodeHandle node, ArkUI_CharPtr widthValue, ArkUI_Int32 widthUnit,
+        ArkUI_CharPtr heightValue, ArkUI_Int32 heightUnit);
+    void (*resetButtonSize)(ArkUINodeHandle node);
+    ArkUI_CharPtr (*getButtonLabel)(ArkUINodeHandle node);
+    ArkUI_Float32 (*getButtonFontSize)(ArkUINodeHandle node, ArkUI_Int32 unit);
+    ArkUI_Int32 (*getButtonFontWeight)(ArkUINodeHandle node);
+    ArkUI_Uint32 (*getButtonFontColor)(ArkUINodeHandle node);
+    void (*setButtonRole)(ArkUINodeHandle node, ArkUI_Uint32 buttonRole);
+    void (*resetButtonRole)(ArkUINodeHandle node);
+    void (*setButtonStyle)(ArkUINodeHandle node, ArkUI_Uint32 buttonStyle);
+    void (*resetButtonStyle)(ArkUINodeHandle node);
+    void (*setButtonControlSize)(ArkUINodeHandle node, ArkUI_Uint32 controlSize);
+    void (*resetButtonControlSize)(ArkUINodeHandle node);
+    ArkUI_Int32 (*getButtonType)(ArkUINodeHandle node);
+    void (*setButtonLabelWithCheck)(ArkUINodeHandle node, ArkUI_CharPtr label);
+    void (*resetButtonLabelWithCheck)(ArkUINodeHandle node);
+    void (*setButtonOptions)(ArkUINodeHandle node, ArkUI_Uint32 buttonStyle, ArkUI_Uint32 buttonRole);
+    void (*resetButtonOptions)(ArkUINodeHandle node);
+    void (*setCreateWithLabel)(ArkUINodeHandle node, bool createWithLabel);
 };
 
 struct CJUIImageModifier {
-    void (*setSrc)(CJMP_ArkUINodeHandle node, ArkUI_CharPtr value);
+    void (*setSrc)(ArkUINodeHandle node, ArkUI_CharPtr value);
     // Do we need resetSrc() ?
-    void (*setImageShowSrc)(CJMP_ArkUINodeHandle node, ArkUI_CharPtr src, ArkUI_CharPtr bundleName, ArkUI_CharPtr moduleName,
+    void (*setImageShowSrc)(ArkUINodeHandle node, ArkUI_CharPtr src, ArkUI_CharPtr bundleName, ArkUI_CharPtr moduleName,
         ArkUI_Bool isUriPureNumber);
-    void (*setCopyOption)(CJMP_ArkUINodeHandle node, CJMP_ArkUI_Int32 copyOption);
-    void (*resetCopyOption)(CJMP_ArkUINodeHandle node);
-    void (*setAutoResize)(CJMP_ArkUINodeHandle node, ArkUI_Bool autoResize);
-    void (*resetAutoResize)(CJMP_ArkUINodeHandle node);
-    void (*setObjectRepeat)(CJMP_ArkUINodeHandle node, CJMP_ArkUI_Int32 imageRepeat);
-    void (*resetObjectRepeat)(CJMP_ArkUINodeHandle node);
-    void (*setRenderMode)(CJMP_ArkUINodeHandle node, CJMP_ArkUI_Int32 imageRenderMode);
-    void (*resetRenderMode)(CJMP_ArkUINodeHandle node);
-    void (*setSyncLoad)(CJMP_ArkUINodeHandle node, ArkUI_Bool syncLoadValue);
-    void (*resetSyncLoad)(CJMP_ArkUINodeHandle node);
-    void (*setObjectFit)(CJMP_ArkUINodeHandle node, CJMP_ArkUI_Int32 objectFitNumber);
-    void (*resetObjectFit)(CJMP_ArkUINodeHandle node);
-    void (*setFitOriginalSize)(CJMP_ArkUINodeHandle node, ArkUI_Bool fitOriginalSizeValue);
-    void (*resetFitOriginalSize)(CJMP_ArkUINodeHandle node);
-    void (*setSourceSize)(CJMP_ArkUINodeHandle node, ArkUI_Float32 width, ArkUI_Float32 height);
-    void (*resetSourceSize)(CJMP_ArkUINodeHandle node);
-    void (*setMatchTextDirection)(CJMP_ArkUINodeHandle node, ArkUI_Uint32 value);
-    void (*resetMatchTextDirection)(CJMP_ArkUINodeHandle node);
-    void (*setFillColor)(CJMP_ArkUINodeHandle node, ArkUI_Uint32 value);
-    void (*resetFillColor)(CJMP_ArkUINodeHandle node);
-    void (*setAlt)(CJMP_ArkUINodeHandle node, ArkUI_CharPtr src, ArkUI_CharPtr bundleName, ArkUI_CharPtr moduleName);
-    void (*resetAlt)(CJMP_ArkUINodeHandle node);
-    void (*setImageInterpolation)(CJMP_ArkUINodeHandle node, CJMP_ArkUI_Int32 value);
-    void (*resetImageInterpolation)(CJMP_ArkUINodeHandle node);
-    void (*setColorFilter)(CJMP_ArkUINodeHandle node, const ArkUI_Float32* array, CJMP_ArkUI_Int32 length);
-    void (*resetColorFilter)(CJMP_ArkUINodeHandle node);
-    void (*setImageSyncLoad)(CJMP_ArkUINodeHandle node, ArkUI_Bool syncLoadValue);
-    void (*resetImageSyncLoad)(CJMP_ArkUINodeHandle node);
-    void (*setImageObjectFit)(CJMP_ArkUINodeHandle node, CJMP_ArkUI_Int32 objectFitNumber);
-    void (*resetImageObjectFit)(CJMP_ArkUINodeHandle node);
-    void (*setImageFitOriginalSize)(CJMP_ArkUINodeHandle node, ArkUI_Bool fitOriginalSizeValue);
-    void (*resetImageFitOriginalSize)(CJMP_ArkUINodeHandle node);
-    void (*setImageDraggable)(CJMP_ArkUINodeHandle node, ArkUI_Bool value);
-    void (*resetImageDraggable)(CJMP_ArkUINodeHandle node);
+    void (*setCopyOption)(ArkUINodeHandle node, ArkUI_Int32 copyOption);
+    void (*resetCopyOption)(ArkUINodeHandle node);
+    void (*setAutoResize)(ArkUINodeHandle node, ArkUI_Bool autoResize);
+    void (*resetAutoResize)(ArkUINodeHandle node);
+    void (*setObjectRepeat)(ArkUINodeHandle node, ArkUI_Int32 imageRepeat);
+    void (*resetObjectRepeat)(ArkUINodeHandle node);
+    void (*setRenderMode)(ArkUINodeHandle node, ArkUI_Int32 imageRenderMode);
+    void (*resetRenderMode)(ArkUINodeHandle node);
+    void (*setSyncLoad)(ArkUINodeHandle node, ArkUI_Bool syncLoadValue);
+    void (*resetSyncLoad)(ArkUINodeHandle node);
+    void (*setObjectFit)(ArkUINodeHandle node, ArkUI_Int32 objectFitNumber);
+    void (*resetObjectFit)(ArkUINodeHandle node);
+    void (*setFitOriginalSize)(ArkUINodeHandle node, ArkUI_Bool fitOriginalSizeValue);
+    void (*resetFitOriginalSize)(ArkUINodeHandle node);
+    void (*setSourceSize)(ArkUINodeHandle node, ArkUI_Float32 width, ArkUI_Float32 height);
+    void (*resetSourceSize)(ArkUINodeHandle node);
+    void (*setMatchTextDirection)(ArkUINodeHandle node, ArkUI_Uint32 value);
+    void (*resetMatchTextDirection)(ArkUINodeHandle node);
+    void (*setFillColor)(ArkUINodeHandle node, ArkUI_Uint32 value);
+    void (*resetFillColor)(ArkUINodeHandle node);
+    void (*setAlt)(ArkUINodeHandle node, ArkUI_CharPtr src, ArkUI_CharPtr bundleName, ArkUI_CharPtr moduleName);
+    void (*resetAlt)(ArkUINodeHandle node);
+    void (*setImageInterpolation)(ArkUINodeHandle node, ArkUI_Int32 value);
+    void (*resetImageInterpolation)(ArkUINodeHandle node);
+    void (*setColorFilter)(ArkUINodeHandle node, const ArkUI_Float32* array, ArkUI_Int32 length);
+    void (*resetColorFilter)(ArkUINodeHandle node);
+    void (*setImageSyncLoad)(ArkUINodeHandle node, ArkUI_Bool syncLoadValue);
+    void (*resetImageSyncLoad)(ArkUINodeHandle node);
+    void (*setImageObjectFit)(ArkUINodeHandle node, ArkUI_Int32 objectFitNumber);
+    void (*resetImageObjectFit)(ArkUINodeHandle node);
+    void (*setImageFitOriginalSize)(ArkUINodeHandle node, ArkUI_Bool fitOriginalSizeValue);
+    void (*resetImageFitOriginalSize)(ArkUINodeHandle node);
+    void (*setImageDraggable)(ArkUINodeHandle node, ArkUI_Bool value);
+    void (*resetImageDraggable)(ArkUINodeHandle node);
     void (*setImageBorderRadius)(
-        CJMP_ArkUINodeHandle node, const ArkUI_Float32* values, const CJMP_ArkUI_Int32* units, CJMP_ArkUI_Int32 length);
-    void (*resetImageBorderRadius)(CJMP_ArkUINodeHandle node);
-    void (*setImageBorder)(CJMP_ArkUINodeHandle node);
-    void (*resetImageBorder)(CJMP_ArkUINodeHandle node);
-    void (*setImageOpacity)(CJMP_ArkUINodeHandle node, ArkUI_Float32 opacity);
-    void (*resetImageOpacity)(CJMP_ArkUINodeHandle node);
-    void (*setEdgeAntialiasing)(CJMP_ArkUINodeHandle node, ArkUI_Float32 edgeAntialiasing);
-    void (*resetEdgeAntialiasing)(CJMP_ArkUINodeHandle node);
-    void (*setResizable)(CJMP_ArkUINodeHandle node, const ArkUIStringAndFloat* options);
-    void (*resetResizable)(CJMP_ArkUINodeHandle node);
-    void (*setDynamicRangeMode)(CJMP_ArkUINodeHandle node, CJMP_ArkUI_Int32 dynamicRangeMode);
-    void (*resetDynamicRangeMode)(CJMP_ArkUINodeHandle node);
-    void (*setEnhancedImageQuality)(CJMP_ArkUINodeHandle node, CJMP_ArkUI_Int32 imageQuality);
-    void (*resetEnhancedImageQuality)(CJMP_ArkUINodeHandle node);
-    ArkUI_CharPtr (*getImageSrc)(CJMP_ArkUINodeHandle node);
-    CJMP_ArkUI_Int32 (*getAutoResize)(CJMP_ArkUINodeHandle node);
-    CJMP_ArkUI_Int32 (*getObjectRepeat)(CJMP_ArkUINodeHandle node);
-    CJMP_ArkUI_Int32 (*getObjectFit)(CJMP_ArkUINodeHandle node);
-    CJMP_ArkUI_Int32 (*getImageInterpolation)(CJMP_ArkUINodeHandle node);
-    void (*getColorFilter)(CJMP_ArkUINodeHandle node, ArkUIFilterColorType* colorFilter);
-    ArkUI_CharPtr (*getAlt)(CJMP_ArkUINodeHandle node);
-    CJMP_ArkUI_Int32 (*getImageDraggable)(CJMP_ArkUINodeHandle node);
-    CJMP_ArkUI_Int32 (*getRenderMode)(CJMP_ArkUINodeHandle node);
+        ArkUINodeHandle node, const ArkUI_Float32* values, const ArkUI_Int32* units, ArkUI_Int32 length);
+    void (*resetImageBorderRadius)(ArkUINodeHandle node);
+    void (*setImageBorder)(ArkUINodeHandle node);
+    void (*resetImageBorder)(ArkUINodeHandle node);
+    void (*setImageOpacity)(ArkUINodeHandle node, ArkUI_Float32 opacity);
+    void (*resetImageOpacity)(ArkUINodeHandle node);
+    void (*setEdgeAntialiasing)(ArkUINodeHandle node, ArkUI_Float32 edgeAntialiasing);
+    void (*resetEdgeAntialiasing)(ArkUINodeHandle node);
+    void (*setResizable)(ArkUINodeHandle node, const ArkUIStringAndFloat* options);
+    void (*resetResizable)(ArkUINodeHandle node);
+    void (*setDynamicRangeMode)(ArkUINodeHandle node, ArkUI_Int32 dynamicRangeMode);
+    void (*resetDynamicRangeMode)(ArkUINodeHandle node);
+    void (*setEnhancedImageQuality)(ArkUINodeHandle node, ArkUI_Int32 imageQuality);
+    void (*resetEnhancedImageQuality)(ArkUINodeHandle node);
+    ArkUI_CharPtr (*getImageSrc)(ArkUINodeHandle node);
+    ArkUI_Int32 (*getAutoResize)(ArkUINodeHandle node);
+    ArkUI_Int32 (*getObjectRepeat)(ArkUINodeHandle node);
+    ArkUI_Int32 (*getObjectFit)(ArkUINodeHandle node);
+    ArkUI_Int32 (*getImageInterpolation)(ArkUINodeHandle node);
+    void (*getColorFilter)(ArkUINodeHandle node, ArkUIFilterColorType* colorFilter);
+    ArkUI_CharPtr (*getAlt)(ArkUINodeHandle node);
+    ArkUI_Int32 (*getImageDraggable)(ArkUINodeHandle node);
+    ArkUI_Int32 (*getRenderMode)(ArkUINodeHandle node);
     void (*setImageResizable)(
-        CJMP_ArkUINodeHandle node, ArkUI_Float32 left, ArkUI_Float32 top, ArkUI_Float32 right, ArkUI_Float32 bottom);
-    void (*getImageResizable)(CJMP_ArkUINodeHandle node, ArkUI_Float32* arrayValue, CJMP_ArkUI_Int32 size);
-    CJMP_ArkUI_Int32 (*getFitOriginalSize)(CJMP_ArkUINodeHandle node);
-    ArkUI_Uint32 (*getFillColor)(CJMP_ArkUINodeHandle node);
-    void (*setPixelMap)(CJMP_ArkUINodeHandle node, void* drawableDescriptor);
-    void (*setPixelMapArray)(CJMP_ArkUINodeHandle node, void* animatedDrawableDescriptor);
-    void (*setResourceSrc)(CJMP_ArkUINodeHandle node, void* resource);
-    void (*enableAnalyzer)(CJMP_ArkUINodeHandle node, ArkUI_Bool enable);
-    void (*setImagePrivacySensitive)(CJMP_ArkUINodeHandle node, CJMP_ArkUI_Int32 sensitive);
-    void (*resetImagePrivacySensitive)(CJMP_ArkUINodeHandle node);
-    void (*analyzerConfig)(CJMP_ArkUINodeHandle node, void* config);
-    void (*setDrawingColorFilter)(CJMP_ArkUINodeHandle node, void* colorFilter);
-    void* (*getDrawingColorFilter)(CJMP_ArkUINodeHandle node);
-    void (*resetImageSrc)(CJMP_ArkUINodeHandle node);
-    void (*setInitialPixelMap)(CJMP_ArkUINodeHandle node, ArkUI_Int64 pixelMap);
-    void (*setOnComplete)(CJMP_ArkUINodeHandle node, void* callback);
-    void (*setOnError)(CJMP_ArkUINodeHandle node, void* callback);
-    void (*resetOnError)(CJMP_ArkUINodeHandle node);
-    void (*setImageOnFinish)(CJMP_ArkUINodeHandle node, void* callback);
-    void (*resetImageOnFinish)(CJMP_ArkUINodeHandle node);
+        ArkUINodeHandle node, ArkUI_Float32 left, ArkUI_Float32 top, ArkUI_Float32 right, ArkUI_Float32 bottom);
+    void (*getImageResizable)(ArkUINodeHandle node, ArkUI_Float32* arrayValue, ArkUI_Int32 size);
+    ArkUI_Int32 (*getFitOriginalSize)(ArkUINodeHandle node);
+    ArkUI_Uint32 (*getFillColor)(ArkUINodeHandle node);
+    void (*setPixelMap)(ArkUINodeHandle node, void* drawableDescriptor);
+    void (*setPixelMapArray)(ArkUINodeHandle node, void* animatedDrawableDescriptor);
+    void (*setResourceSrc)(ArkUINodeHandle node, void* resource);
+    void (*enableAnalyzer)(ArkUINodeHandle node, ArkUI_Bool enable);
+    void (*setImagePrivacySensitive)(ArkUINodeHandle node, ArkUI_Int32 sensitive);
+    void (*resetImagePrivacySensitive)(ArkUINodeHandle node);
+    void (*analyzerConfig)(ArkUINodeHandle node, void* config);
+    void (*setDrawingColorFilter)(ArkUINodeHandle node, void* colorFilter);
+    void* (*getDrawingColorFilter)(ArkUINodeHandle node);
+    void (*resetImageSrc)(ArkUINodeHandle node);
+    void (*setInitialPixelMap)(ArkUINodeHandle node, ArkUI_Int64 pixelMap);
+    void (*setOnComplete)(ArkUINodeHandle node, void* callback);
+    void (*setOnError)(ArkUINodeHandle node, void* callback);
+    void (*resetOnError)(ArkUINodeHandle node);
+    void (*setImageOnFinish)(ArkUINodeHandle node, void* callback);
+    void (*resetImageOnFinish)(ArkUINodeHandle node);
 };
 
 struct CJUIColumnModifier {
-    void (*setColumnJustifyContent)(CJMP_ArkUINodeHandle node, CJMP_ArkUI_Int32 flexAlign);
-    void (*resetColumnJustifyContent)(CJMP_ArkUINodeHandle node);
-    void (*setColumnAlignItems)(CJMP_ArkUINodeHandle node, CJMP_ArkUI_Int32 value);
-    void (*resetColumnAlignItems)(CJMP_ArkUINodeHandle node);
-    CJMP_ArkUI_Int32 (*getColumnJustifyContent)(CJMP_ArkUINodeHandle node);
-    CJMP_ArkUI_Int32 (*getColumnAlignItems)(CJMP_ArkUINodeHandle node);
-    void (*setColumnSpace)(CJMP_ArkUINodeHandle node, ArkUI_Float32 value, CJMP_ArkUI_Int32 unit);
-    void (*resetColumnSpace)(CJMP_ArkUINodeHandle node);
+    void (*setColumnJustifyContent)(ArkUINodeHandle node, ArkUI_Int32 flexAlign);
+    void (*resetColumnJustifyContent)(ArkUINodeHandle node);
+    void (*setColumnAlignItems)(ArkUINodeHandle node, ArkUI_Int32 value);
+    void (*resetColumnAlignItems)(ArkUINodeHandle node);
+    ArkUI_Int32 (*getColumnJustifyContent)(ArkUINodeHandle node);
+    ArkUI_Int32 (*getColumnAlignItems)(ArkUINodeHandle node);
+    void (*setColumnSpace)(ArkUINodeHandle node, ArkUI_Float32 value, ArkUI_Int32 unit);
+    void (*resetColumnSpace)(ArkUINodeHandle node);
 };
 
 struct CJUIRowModifier {
-    void (*setRowJustifyContent)(CJMP_ArkUINodeHandle node, CJMP_ArkUI_Int32 flexAlign);
-    void (*resetRowJustifyContent)(CJMP_ArkUINodeHandle node);
-    void (*setRowAlignItems)(CJMP_ArkUINodeHandle node, CJMP_ArkUI_Int32 verticalAlign);
-    void (*resetRowAlignItems)(CJMP_ArkUINodeHandle node);
-    CJMP_ArkUI_Int32 (*getRowJustifyContent)(CJMP_ArkUINodeHandle node);
-    CJMP_ArkUI_Int32 (*getRowAlignItems)(CJMP_ArkUINodeHandle node);
-    void (*setRowSpace)(CJMP_ArkUINodeHandle node, ArkUI_Float32 value, CJMP_ArkUI_Int32 unit);
-    void (*resetRowSpace)(CJMP_ArkUINodeHandle node);
+    void (*setRowJustifyContent)(ArkUINodeHandle node, ArkUI_Int32 flexAlign);
+    void (*resetRowJustifyContent)(ArkUINodeHandle node);
+    void (*setRowAlignItems)(ArkUINodeHandle node, ArkUI_Int32 verticalAlign);
+    void (*resetRowAlignItems)(ArkUINodeHandle node);
+    ArkUI_Int32 (*getRowJustifyContent)(ArkUINodeHandle node);
+    ArkUI_Int32 (*getRowAlignItems)(ArkUINodeHandle node);
+    void (*setRowSpace)(ArkUINodeHandle node, ArkUI_Float32 value, ArkUI_Int32 unit);
+    void (*resetRowSpace)(ArkUINodeHandle node);
 };
 
 struct CJUIDividerModifier {
-    void (*setDividerStrokeWidth)(CJMP_ArkUINodeHandle node, ArkUI_Float32 value, CJMP_ArkUI_Int32 unit);
-    void (*resetDividerStrokeWidth)(CJMP_ArkUINodeHandle node);
-    void (*setDividerLineCap)(CJMP_ArkUINodeHandle node, CJMP_ArkUI_Int32 lineCap);
-    void (*resetDividerLineCap)(CJMP_ArkUINodeHandle node);
-    void (*setDividerColor)(CJMP_ArkUINodeHandle node, ArkUI_Uint32 color);
-    void (*resetDividerColor)(CJMP_ArkUINodeHandle node);
-    void (*setDividerVertical)(CJMP_ArkUINodeHandle node, ArkUI_Bool value);
-    void (*resetDividerVertical)(CJMP_ArkUINodeHandle node);
+    void (*setDividerStrokeWidth)(ArkUINodeHandle node, ArkUI_Float32 value, ArkUI_Int32 unit);
+    void (*resetDividerStrokeWidth)(ArkUINodeHandle node);
+    void (*setDividerLineCap)(ArkUINodeHandle node, ArkUI_Int32 lineCap);
+    void (*resetDividerLineCap)(ArkUINodeHandle node);
+    void (*setDividerColor)(ArkUINodeHandle node, ArkUI_Uint32 color);
+    void (*resetDividerColor)(ArkUINodeHandle node);
+    void (*setDividerVertical)(ArkUINodeHandle node, ArkUI_Bool value);
+    void (*resetDividerVertical)(ArkUINodeHandle node);
 };
 
 struct CJUIFlexModifier {
-    void (*setFlexOptions)(CJMP_ArkUINodeHandle node, CJMP_ArkUI_Int32* options, CJMP_ArkUI_Int32 length);
-    void (*resetFlexOptions)(CJMP_ArkUINodeHandle node);
-    void (*getFlexOptions)(CJMP_ArkUINodeHandle node, ArkUIFlexOptions* options);
-    void (*setFlexCrossSpace)(CJMP_ArkUINodeHandle node, ArkUI_Float32 value, CJMP_ArkUI_Int32 unit);
-    void (*setFlexMainSpace)(CJMP_ArkUINodeHandle node, ArkUI_Float32 value, CJMP_ArkUI_Int32 unit);
+    void (*setFlexOptions)(ArkUINodeHandle node, ArkUI_Int32* options, ArkUI_Int32 length);
+    void (*resetFlexOptions)(ArkUINodeHandle node);
+    void (*getFlexOptions)(ArkUINodeHandle node, ArkUIFlexOptions* options);
+    void (*setFlexCrossSpace)(ArkUINodeHandle node, ArkUI_Float32 value, ArkUI_Int32 unit);
+    void (*setFlexMainSpace)(ArkUINodeHandle node, ArkUI_Float32 value, ArkUI_Int32 unit);
 };
 
 struct CJUIListModifier {
-    void (*setListLanes)(CJMP_ArkUINodeHandle node, CJMP_ArkUI_Int32 lanesNum, const struct ArkUIDimensionType* minLength,
+    void (*setListLanes)(ArkUINodeHandle node, ArkUI_Int32 lanesNum, const struct ArkUIDimensionType* minLength,
         const struct ArkUIDimensionType* maxLength, const struct ArkUIDimensionType* gutter);
-    void (*resetListLanes)(CJMP_ArkUINodeHandle node);
-    void (*setEditMode)(CJMP_ArkUINodeHandle node, ArkUI_Bool editMode);
-    void (*resetEditMode)(CJMP_ArkUINodeHandle node);
-    void (*setMultiSelectable)(CJMP_ArkUINodeHandle node, ArkUI_Bool selectable);
-    void (*resetMultiSelectable)(CJMP_ArkUINodeHandle node);
-    void (*setChainAnimation)(CJMP_ArkUINodeHandle node, ArkUI_Bool chainAnimation);
-    void (*resetChainAnimation)(CJMP_ArkUINodeHandle node);
-    void (*setCachedCount)(CJMP_ArkUINodeHandle node, CJMP_ArkUI_Int32 cachedCount);
-    void (*resetCachedCount)(CJMP_ArkUINodeHandle node);
-    CJMP_ArkUI_Int32 (*getEnableScrollInteraction)(CJMP_ArkUINodeHandle node);
-    void (*setEnableScrollInteraction)(CJMP_ArkUINodeHandle node, ArkUI_Bool enableScrollInteraction);
-    void (*resetEnableScrollInteraction)(CJMP_ArkUINodeHandle node);
-    CJMP_ArkUI_Int32 (*getSticky)(CJMP_ArkUINodeHandle node);
-    void (*setSticky)(CJMP_ArkUINodeHandle node, CJMP_ArkUI_Int32 stickyStyle);
-    void (*resetSticky)(CJMP_ArkUINodeHandle node);
-    CJMP_ArkUI_Int32 (*getListEdgeEffect)(CJMP_ArkUINodeHandle node, CJMP_ArkUI_Int32 (*values)[2]);
-    void (*setListEdgeEffect)(CJMP_ArkUINodeHandle node, CJMP_ArkUI_Int32 edgeEffect, ArkUI_Bool alwaysEnabled);
-    void (*resetListEdgeEffect)(CJMP_ArkUINodeHandle node);
-    CJMP_ArkUI_Int32 (*getListDirection)(CJMP_ArkUINodeHandle node);
-    void (*setListDirection)(CJMP_ArkUINodeHandle node, CJMP_ArkUI_Int32 axis);
-    void (*resetListDirection)(CJMP_ArkUINodeHandle node);
-    ArkUI_Float32 (*getListFriction)(CJMP_ArkUINodeHandle node);
-    void (*setListFriction)(CJMP_ArkUINodeHandle node, ArkUI_Float32 friction);
-    void (*resetListFriction)(CJMP_ArkUINodeHandle node);
-    void (*getListNestedScroll)(CJMP_ArkUINodeHandle node, CJMP_ArkUI_Int32 (*values)[2]);
-    void (*setListNestedScroll)(CJMP_ArkUINodeHandle node, CJMP_ArkUI_Int32 forward, CJMP_ArkUI_Int32 backward);
-    void (*resetListNestedScroll)(CJMP_ArkUINodeHandle node);
-    CJMP_ArkUI_Int32 (*getListScrollBar)(CJMP_ArkUINodeHandle node);
-    void (*setListScrollBar)(CJMP_ArkUINodeHandle node, CJMP_ArkUI_Int32 barState);
-    void (*resetListScrollBar)(CJMP_ArkUINodeHandle node);
-    ArkUI_Float32 (*getListScrollBarWidth)(CJMP_ArkUINodeHandle node);
-    void (*setListScrollBarWidth)(CJMP_ArkUINodeHandle node, ArkUI_CharPtr value);
-    void (*resetListScrollBarWidth)(CJMP_ArkUINodeHandle node);
-    ArkUI_Uint32 (*getListScrollBarColor)(CJMP_ArkUINodeHandle node);
-    void (*setListScrollBarColor)(CJMP_ArkUINodeHandle node, ArkUI_CharPtr value);
-    void (*resetListScrollBarColor)(CJMP_ArkUINodeHandle node);
-    CJMP_ArkUI_Int32 (*getAlignListItem)(CJMP_ArkUINodeHandle node);
-    void (*setAlignListItem)(CJMP_ArkUINodeHandle node, CJMP_ArkUI_Int32 listItemAlign);
-    void (*resetAlignListItem)(CJMP_ArkUINodeHandle node);
-    void (*setScrollSnapAlign)(CJMP_ArkUINodeHandle node, CJMP_ArkUI_Int32 scrollSnapAlign);
-    void (*resetScrollSnapAlign)(CJMP_ArkUINodeHandle node);
-    void (*setContentStartOffset)(CJMP_ArkUINodeHandle node, ArkUI_Float32 startOffset);
-    void (*resetContentStartOffset)(CJMP_ArkUINodeHandle node);
-    void (*setContentEndOffset)(CJMP_ArkUINodeHandle node, ArkUI_Float32 endOffset);
-    void (*resetContentEndOffset)(CJMP_ArkUINodeHandle node);
-    void (*listSetDivider)(CJMP_ArkUINodeHandle node, const ArkUI_Uint32 color, const ArkUI_Float32* values,
-        const CJMP_ArkUI_Int32* units, CJMP_ArkUI_Int32 length);
-    void (*listResetDivider)(CJMP_ArkUINodeHandle node);
+    void (*resetListLanes)(ArkUINodeHandle node);
+    void (*setEditMode)(ArkUINodeHandle node, ArkUI_Bool editMode);
+    void (*resetEditMode)(ArkUINodeHandle node);
+    void (*setMultiSelectable)(ArkUINodeHandle node, ArkUI_Bool selectable);
+    void (*resetMultiSelectable)(ArkUINodeHandle node);
+    void (*setChainAnimation)(ArkUINodeHandle node, ArkUI_Bool chainAnimation);
+    void (*resetChainAnimation)(ArkUINodeHandle node);
+    void (*setCachedCount)(ArkUINodeHandle node, ArkUI_Int32 cachedCount);
+    void (*resetCachedCount)(ArkUINodeHandle node);
+    ArkUI_Int32 (*getEnableScrollInteraction)(ArkUINodeHandle node);
+    void (*setEnableScrollInteraction)(ArkUINodeHandle node, ArkUI_Bool enableScrollInteraction);
+    void (*resetEnableScrollInteraction)(ArkUINodeHandle node);
+    ArkUI_Int32 (*getSticky)(ArkUINodeHandle node);
+    void (*setSticky)(ArkUINodeHandle node, ArkUI_Int32 stickyStyle);
+    void (*resetSticky)(ArkUINodeHandle node);
+    ArkUI_Int32 (*getListEdgeEffect)(ArkUINodeHandle node, ArkUI_Int32 (*values)[2]);
+    void (*setListEdgeEffect)(ArkUINodeHandle node, ArkUI_Int32 edgeEffect, ArkUI_Bool alwaysEnabled);
+    void (*resetListEdgeEffect)(ArkUINodeHandle node);
+    ArkUI_Int32 (*getListDirection)(ArkUINodeHandle node);
+    void (*setListDirection)(ArkUINodeHandle node, ArkUI_Int32 axis);
+    void (*resetListDirection)(ArkUINodeHandle node);
+    ArkUI_Float32 (*getListFriction)(ArkUINodeHandle node);
+    void (*setListFriction)(ArkUINodeHandle node, ArkUI_Float32 friction);
+    void (*resetListFriction)(ArkUINodeHandle node);
+    void (*getListNestedScroll)(ArkUINodeHandle node, ArkUI_Int32 (*values)[2]);
+    void (*setListNestedScroll)(ArkUINodeHandle node, ArkUI_Int32 forward, ArkUI_Int32 backward);
+    void (*resetListNestedScroll)(ArkUINodeHandle node);
+    ArkUI_Int32 (*getListScrollBar)(ArkUINodeHandle node);
+    void (*setListScrollBar)(ArkUINodeHandle node, ArkUI_Int32 barState);
+    void (*resetListScrollBar)(ArkUINodeHandle node);
+    ArkUI_Float32 (*getListScrollBarWidth)(ArkUINodeHandle node);
+    void (*setListScrollBarWidth)(ArkUINodeHandle node, ArkUI_CharPtr value);
+    void (*resetListScrollBarWidth)(ArkUINodeHandle node);
+    ArkUI_Uint32 (*getListScrollBarColor)(ArkUINodeHandle node);
+    void (*setListScrollBarColor)(ArkUINodeHandle node, ArkUI_CharPtr value);
+    void (*resetListScrollBarColor)(ArkUINodeHandle node);
+    ArkUI_Int32 (*getAlignListItem)(ArkUINodeHandle node);
+    void (*setAlignListItem)(ArkUINodeHandle node, ArkUI_Int32 listItemAlign);
+    void (*resetAlignListItem)(ArkUINodeHandle node);
+    void (*setScrollSnapAlign)(ArkUINodeHandle node, ArkUI_Int32 scrollSnapAlign);
+    void (*resetScrollSnapAlign)(ArkUINodeHandle node);
+    void (*setContentStartOffset)(ArkUINodeHandle node, ArkUI_Float32 startOffset);
+    void (*resetContentStartOffset)(ArkUINodeHandle node);
+    void (*setContentEndOffset)(ArkUINodeHandle node, ArkUI_Float32 endOffset);
+    void (*resetContentEndOffset)(ArkUINodeHandle node);
+    void (*listSetDivider)(ArkUINodeHandle node, const ArkUI_Uint32 color, const ArkUI_Float32* values,
+        const ArkUI_Int32* units, ArkUI_Int32 length);
+    void (*listResetDivider)(ArkUINodeHandle node);
     void (*setChainAnimationOptions)(
-        CJMP_ArkUINodeHandle node, const struct ArkUIChainAnimationOptionsType* chainAnimationOptions);
-    void (*resetChainAnimationOptions)(CJMP_ArkUINodeHandle node);
-    ArkUI_Float32 (*getListSpace)(CJMP_ArkUINodeHandle node);
-    void (*setListSpace)(CJMP_ArkUINodeHandle node, ArkUI_Float32 space);
-    void (*resetListSpace)(CJMP_ArkUINodeHandle node);
-    CJMP_ArkUI_Int32 (*setNodeAdapter)(CJMP_ArkUINodeHandle node, ArkUINodeAdapterHandle handle);
-    void (*resetNodeAdapter)(CJMP_ArkUINodeHandle node);
-    ArkUINodeAdapterHandle (*getNodeAdapter)(CJMP_ArkUINodeHandle node);
-    CJMP_ArkUI_Int32 (*getCachedCount)(CJMP_ArkUINodeHandle node);
-    void (*setScrollToIndex)(CJMP_ArkUINodeHandle node, CJMP_ArkUI_Int32 index, CJMP_ArkUI_Int32 animation, CJMP_ArkUI_Int32 alignment);
-    void (*setScrollBy)(CJMP_ArkUINodeHandle node, ArkUI_Float64 x, ArkUI_Float64 y);
-    void (*setInitialIndex)(CJMP_ArkUINodeHandle node, CJMP_ArkUI_Int32 index);
-    void (*resetInitialIndex)(CJMP_ArkUINodeHandle node);
-    void (*setListChildrenMainSize)(CJMP_ArkUINodeHandle node, ArkUIListChildrenMainSize option, CJMP_ArkUI_Int32 unit);
-    void (*resetListChildrenMainSize)(CJMP_ArkUINodeHandle node);
-    void (*setListCloseAllSwipeActions)(CJMP_ArkUINodeHandle node, void* userData, void(onFinish)(void* userData));
-    void (*setListFlingSpeedLimit)(CJMP_ArkUINodeHandle node, ArkUI_Float32 maxSpeed);
-    void (*resetListFlingSpeedLimit)(CJMP_ArkUINodeHandle node);
-    CJMP_ArkUI_Int32 (*getInitialIndex)(CJMP_ArkUINodeHandle node);
-    void (*getlistDivider)(CJMP_ArkUINodeHandle node, ArkUIdividerOptions* option, CJMP_ArkUI_Int32 unit);
+        ArkUINodeHandle node, const struct ArkUIChainAnimationOptionsType* chainAnimationOptions);
+    void (*resetChainAnimationOptions)(ArkUINodeHandle node);
+    ArkUI_Float32 (*getListSpace)(ArkUINodeHandle node);
+    void (*setListSpace)(ArkUINodeHandle node, ArkUI_Float32 space);
+    void (*resetListSpace)(ArkUINodeHandle node);
+    ArkUI_Int32 (*setNodeAdapter)(ArkUINodeHandle node, ArkUINodeAdapterHandle handle);
+    void (*resetNodeAdapter)(ArkUINodeHandle node);
+    ArkUINodeAdapterHandle (*getNodeAdapter)(ArkUINodeHandle node);
+    ArkUI_Int32 (*getCachedCount)(ArkUINodeHandle node);
+    void (*setScrollToIndex)(ArkUINodeHandle node, ArkUI_Int32 index, ArkUI_Int32 animation, ArkUI_Int32 alignment);
+    void (*setScrollBy)(ArkUINodeHandle node, ArkUI_Float64 x, ArkUI_Float64 y);
+    void (*setInitialIndex)(ArkUINodeHandle node, ArkUI_Int32 index);
+    void (*resetInitialIndex)(ArkUINodeHandle node);
+    void (*setListChildrenMainSize)(ArkUINodeHandle node, ArkUIListChildrenMainSize option, ArkUI_Int32 unit);
+    void (*resetListChildrenMainSize)(ArkUINodeHandle node);
+    void (*setListCloseAllSwipeActions)(ArkUINodeHandle node, void* userData, void(onFinish)(void* userData));
+    void (*setListFlingSpeedLimit)(ArkUINodeHandle node, ArkUI_Float32 maxSpeed);
+    void (*resetListFlingSpeedLimit)(ArkUINodeHandle node);
+    ArkUI_Int32 (*getInitialIndex)(ArkUINodeHandle node);
+    void (*getlistDivider)(ArkUINodeHandle node, ArkUIdividerOptions* option, ArkUI_Int32 unit);
 };
 
 struct CJUIListItemGroupModifier {
-    void (*listItemGroupSetDivider)(CJMP_ArkUINodeHandle node, ArkUI_Uint32 color, const ArkUI_Float32* values,
-        const CJMP_ArkUI_Int32* units, CJMP_ArkUI_Int32 length);
-    void (*listItemGroupResetDivider)(CJMP_ArkUINodeHandle node);
-    void (*listItemGroupSetHeader)(CJMP_ArkUINodeHandle node, CJMP_ArkUINodeHandle header);
-    void (*listItemGroupSetFooter)(CJMP_ArkUINodeHandle node, CJMP_ArkUINodeHandle footer);
-    void (*setListItemGroupChildrenMainSize)(CJMP_ArkUINodeHandle node, ArkUIListChildrenMainSize option, CJMP_ArkUI_Int32 unit);
-    void (*resetListItemGroupChildrenMainSize)(CJMP_ArkUINodeHandle node);
-    void (*getlistItemGroupDivider)(CJMP_ArkUINodeHandle node, ArkUIdividerOptions* option, CJMP_ArkUI_Int32 unit);
+    void (*listItemGroupSetDivider)(ArkUINodeHandle node, ArkUI_Uint32 color, const ArkUI_Float32* values,
+        const ArkUI_Int32* units, ArkUI_Int32 length);
+    void (*listItemGroupResetDivider)(ArkUINodeHandle node);
+    void (*listItemGroupSetHeader)(ArkUINodeHandle node, ArkUINodeHandle header);
+    void (*listItemGroupSetFooter)(ArkUINodeHandle node, ArkUINodeHandle footer);
+    void (*setListItemGroupChildrenMainSize)(ArkUINodeHandle node, ArkUIListChildrenMainSize option, ArkUI_Int32 unit);
+    void (*resetListItemGroupChildrenMainSize)(ArkUINodeHandle node);
+    void (*getlistItemGroupDivider)(ArkUINodeHandle node, ArkUIdividerOptions* option, ArkUI_Int32 unit);
 };
 
 struct CJUIParticleModifier {
-    void (*SetDisturbanceField)(CJMP_ArkUINodeHandle node, const ArkUIInt32orFloat32* valuesArray, CJMP_ArkUI_Int32 length);
-    void (*ResetDisturbanceField)(CJMP_ArkUINodeHandle node);
-    void (*SetEmitter)(CJMP_ArkUINodeHandle node, const ArkUIInt32orFloat32* valuesArray, CJMP_ArkUI_Int32 length);
-    void (*ResetEmitter)(CJMP_ArkUINodeHandle node);
+    void (*SetDisturbanceField)(ArkUINodeHandle node, const ArkUIInt32orFloat32* valuesArray, ArkUI_Int32 length);
+    void (*ResetDisturbanceField)(ArkUINodeHandle node);
+    void (*SetEmitter)(ArkUINodeHandle node, const ArkUIInt32orFloat32* valuesArray, ArkUI_Int32 length);
+    void (*ResetEmitter)(ArkUINodeHandle node);
 };
 
 struct CJUISwiperModifier {
     void (*setSwiperNextMargin)(
-        CJMP_ArkUINodeHandle node, ArkUI_Float32 nextMarginValue, CJMP_ArkUI_Int32 nextMarginUnit, ArkUI_Bool ignoreBlank);
-    void (*resetSwiperNextMargin)(CJMP_ArkUINodeHandle node);
+        ArkUINodeHandle node, ArkUI_Float32 nextMarginValue, ArkUI_Int32 nextMarginUnit, ArkUI_Bool ignoreBlank);
+    void (*resetSwiperNextMargin)(ArkUINodeHandle node);
     void (*setSwiperPrevMargin)(
-        CJMP_ArkUINodeHandle node, ArkUI_Float32 prevMarginValue, CJMP_ArkUI_Int32 prevMarginUnit, ArkUI_Bool ignoreBlank);
-    void (*resetSwiperPrevMargin)(CJMP_ArkUINodeHandle node);
-    void (*setSwiperDisplayCount)(CJMP_ArkUINodeHandle node, ArkUI_CharPtr displayCountChar, ArkUI_CharPtr displayCountType);
-    void (*resetSwiperDisplayCount)(CJMP_ArkUINodeHandle node);
-    void (*setSwiperSwipeByGroup)(CJMP_ArkUINodeHandle node, ArkUI_Bool swipeByGroup);
-    void (*resetSwiperSwipeByGroup)(CJMP_ArkUINodeHandle node);
-    void (*setSwiperDisplayArrow)(CJMP_ArkUINodeHandle node, ArkUI_CharPtr displayArrowStr);
-    void (*resetSwiperDisplayArrow)(CJMP_ArkUINodeHandle node);
-    void (*setSwiperCurve)(CJMP_ArkUINodeHandle node, ArkUI_CharPtr curveChar);
-    void (*resetSwiperCurve)(CJMP_ArkUINodeHandle node);
-    void (*setSwiperDisableSwipe)(CJMP_ArkUINodeHandle node, ArkUI_Bool disableSwipe);
-    void (*resetSwiperDisableSwipe)(CJMP_ArkUINodeHandle node);
-    void (*setSwiperEffectMode)(CJMP_ArkUINodeHandle node, CJMP_ArkUI_Int32 edgeEffect);
-    void (*resetSwiperEffectMode)(CJMP_ArkUINodeHandle node);
-    void (*setSwiperCachedCount)(CJMP_ArkUINodeHandle node, CJMP_ArkUI_Int32 cachedCount);
-    void (*resetSwiperCachedCount)(CJMP_ArkUINodeHandle node);
-    void (*setSwiperDisplayMode)(CJMP_ArkUINodeHandle node, CJMP_ArkUI_Int32 displayMode);
-    void (*resetSwiperDisplayMode)(CJMP_ArkUINodeHandle node);
-    void (*setSwiperItemSpace)(CJMP_ArkUINodeHandle node, ArkUI_Float32 itemSpaceValue, CJMP_ArkUI_Int32 itemSpaceUnit);
-    void (*resetSwiperItemSpace)(CJMP_ArkUINodeHandle node);
-    void (*setSwiperVertical)(CJMP_ArkUINodeHandle node, ArkUI_Bool isVertical);
-    void (*resetSwiperVertical)(CJMP_ArkUINodeHandle node);
-    void (*setSwiperLoop)(CJMP_ArkUINodeHandle node, ArkUI_Bool loop);
-    void (*resetSwiperLoop)(CJMP_ArkUINodeHandle node);
-    void (*setSwiperInterval)(CJMP_ArkUINodeHandle node, CJMP_ArkUI_Int32 interval);
-    void (*resetSwiperInterval)(CJMP_ArkUINodeHandle node);
-    void (*setSwiperAutoPlay)(CJMP_ArkUINodeHandle node, ArkUI_Bool autoPlay);
-    void (*resetSwiperAutoPlay)(CJMP_ArkUINodeHandle node);
-    void (*setSwiperIndex)(CJMP_ArkUINodeHandle node, CJMP_ArkUI_Int32 index);
-    void (*resetSwiperIndex)(CJMP_ArkUINodeHandle node);
-    void (*setSwiperIndicator)(CJMP_ArkUINodeHandle node, ArkUI_CharPtr indicatorStr);
-    void (*resetSwiperIndicator)(CJMP_ArkUINodeHandle node);
-    void (*setSwiperDuration)(CJMP_ArkUINodeHandle node, ArkUI_Float32 duration);
-    void (*resetSwiperDuration)(CJMP_ArkUINodeHandle node);
-    void (*setSwiperEnabled)(CJMP_ArkUINodeHandle node, ArkUI_Bool enabled);
-    void (*resetSwiperEnabled)(CJMP_ArkUINodeHandle node);
-    CJMP_ArkUI_Int32 (*getSwiperLoop)(CJMP_ArkUINodeHandle node);
-    CJMP_ArkUI_Int32 (*getSwiperAutoPlay)(CJMP_ArkUINodeHandle node);
-    CJMP_ArkUI_Int32 (*getSwiperIndex)(CJMP_ArkUINodeHandle node);
-    CJMP_ArkUI_Int32 (*getSwiperVertical)(CJMP_ArkUINodeHandle node);
-    ArkUI_Float32 (*getSwiperDuration)(CJMP_ArkUINodeHandle node);
-    CJMP_ArkUI_Int32 (*getSwiperDisplayCount)(CJMP_ArkUINodeHandle node);
-    ArkUI_Float32 (*getSwiperInterval)(CJMP_ArkUINodeHandle node);
-    CJMP_ArkUI_Int32 (*getSwiperCurve)(CJMP_ArkUINodeHandle node);
-    CJMP_ArkUI_Int32 (*getSwiperDisableSwipe)(CJMP_ArkUINodeHandle node);
-    ArkUI_Float32 (*getSwiperItemSpace)(CJMP_ArkUINodeHandle node);
-    CJMP_ArkUI_Int32 (*getSwiperShowIndicator)(CJMP_ArkUINodeHandle node);
-    CJMP_ArkUI_Int32 (*getSwiperShowDisplayArrow)(CJMP_ArkUINodeHandle node);
-    CJMP_ArkUI_Int32 (*getSwiperEffectMode)(CJMP_ArkUINodeHandle node);
-    void (*setIndicatorInteractive)(CJMP_ArkUINodeHandle node, ArkUI_Bool enabled);
-    void (*resetIndicatorInteractive)(CJMP_ArkUINodeHandle node);
-    CJMP_ArkUI_Int32 (*setNodeAdapter)(CJMP_ArkUINodeHandle node, ArkUINodeAdapterHandle handle);
-    void (*resetNodeAdapter)(CJMP_ArkUINodeHandle node);
-    ArkUINodeAdapterHandle (*getNodeAdapter)(CJMP_ArkUINodeHandle node);
-    CJMP_ArkUI_Int32 (*getCachedCount)(CJMP_ArkUINodeHandle node);
-    void (*setSwiperNestedScroll)(CJMP_ArkUINodeHandle node, CJMP_ArkUI_Int32 (*value)[1]);
-    void (*resetSwiperNestedScroll)(CJMP_ArkUINodeHandle node);
-    CJMP_ArkUI_Int32 (*getSwiperNestedScroll)(CJMP_ArkUINodeHandle node);
-    void (*setSwiperToIndex)(CJMP_ArkUINodeHandle node, CJMP_ArkUI_Int32 (*values)[2]);
-    void (*getSwiperPrevMargin)(CJMP_ArkUINodeHandle node, CJMP_ArkUI_Int32 unit, ArkUISwiperMarginOptions* options);
-    void (*getSwiperNextMargin)(CJMP_ArkUINodeHandle node, CJMP_ArkUI_Int32 unit, ArkUISwiperMarginOptions* options);
-    void (*setSwiperIndicatorStyle)(CJMP_ArkUINodeHandle node, ArkUISwiperIndicator* swiperIndicator);
-    void (*getSwiperIndicator)(CJMP_ArkUINodeHandle node, ArkUISwiperIndicator* swiperIndicator);
-    CJMP_ArkUINodeHandle (*getSwiperController)(CJMP_ArkUINodeHandle node);
-    void (*setSwiperOnChange)(CJMP_ArkUINodeHandle node, void* callback);
-    void (*resetSwiperOnChange)(CJMP_ArkUINodeHandle node);
-    void (*setSwiperOnAnimationStart)(CJMP_ArkUINodeHandle node, void* callback);
-    void (*resetSwiperOnAnimationStart)(CJMP_ArkUINodeHandle node);
-    void (*setSwiperOnAnimationEnd)(CJMP_ArkUINodeHandle node, void* callback);
-    void (*resetSwiperOnAnimationEnd)(CJMP_ArkUINodeHandle node);
-    void (*setSwiperOnGestureSwipe)(CJMP_ArkUINodeHandle node, void* callback);
-    void (*resetSwiperOnGestureSwipe)(CJMP_ArkUINodeHandle node);
+        ArkUINodeHandle node, ArkUI_Float32 prevMarginValue, ArkUI_Int32 prevMarginUnit, ArkUI_Bool ignoreBlank);
+    void (*resetSwiperPrevMargin)(ArkUINodeHandle node);
+    void (*setSwiperDisplayCount)(ArkUINodeHandle node, ArkUI_CharPtr displayCountChar, ArkUI_CharPtr displayCountType);
+    void (*resetSwiperDisplayCount)(ArkUINodeHandle node);
+    void (*setSwiperSwipeByGroup)(ArkUINodeHandle node, ArkUI_Bool swipeByGroup);
+    void (*resetSwiperSwipeByGroup)(ArkUINodeHandle node);
+    void (*setSwiperDisplayArrow)(ArkUINodeHandle node, ArkUI_CharPtr displayArrowStr);
+    void (*resetSwiperDisplayArrow)(ArkUINodeHandle node);
+    void (*setSwiperCurve)(ArkUINodeHandle node, ArkUI_CharPtr curveChar);
+    void (*resetSwiperCurve)(ArkUINodeHandle node);
+    void (*setSwiperDisableSwipe)(ArkUINodeHandle node, ArkUI_Bool disableSwipe);
+    void (*resetSwiperDisableSwipe)(ArkUINodeHandle node);
+    void (*setSwiperEffectMode)(ArkUINodeHandle node, ArkUI_Int32 edgeEffect);
+    void (*resetSwiperEffectMode)(ArkUINodeHandle node);
+    void (*setSwiperCachedCount)(ArkUINodeHandle node, ArkUI_Int32 cachedCount);
+    void (*resetSwiperCachedCount)(ArkUINodeHandle node);
+    void (*setSwiperDisplayMode)(ArkUINodeHandle node, ArkUI_Int32 displayMode);
+    void (*resetSwiperDisplayMode)(ArkUINodeHandle node);
+    void (*setSwiperItemSpace)(ArkUINodeHandle node, ArkUI_Float32 itemSpaceValue, ArkUI_Int32 itemSpaceUnit);
+    void (*resetSwiperItemSpace)(ArkUINodeHandle node);
+    void (*setSwiperVertical)(ArkUINodeHandle node, ArkUI_Bool isVertical);
+    void (*resetSwiperVertical)(ArkUINodeHandle node);
+    void (*setSwiperLoop)(ArkUINodeHandle node, ArkUI_Bool loop);
+    void (*resetSwiperLoop)(ArkUINodeHandle node);
+    void (*setSwiperInterval)(ArkUINodeHandle node, ArkUI_Int32 interval);
+    void (*resetSwiperInterval)(ArkUINodeHandle node);
+    void (*setSwiperAutoPlay)(ArkUINodeHandle node, ArkUI_Bool autoPlay);
+    void (*resetSwiperAutoPlay)(ArkUINodeHandle node);
+    void (*setSwiperIndex)(ArkUINodeHandle node, ArkUI_Int32 index);
+    void (*resetSwiperIndex)(ArkUINodeHandle node);
+    void (*setSwiperIndicator)(ArkUINodeHandle node, ArkUI_CharPtr indicatorStr);
+    void (*resetSwiperIndicator)(ArkUINodeHandle node);
+    void (*setSwiperDuration)(ArkUINodeHandle node, ArkUI_Float32 duration);
+    void (*resetSwiperDuration)(ArkUINodeHandle node);
+    void (*setSwiperEnabled)(ArkUINodeHandle node, ArkUI_Bool enabled);
+    void (*resetSwiperEnabled)(ArkUINodeHandle node);
+    ArkUI_Int32 (*getSwiperLoop)(ArkUINodeHandle node);
+    ArkUI_Int32 (*getSwiperAutoPlay)(ArkUINodeHandle node);
+    ArkUI_Int32 (*getSwiperIndex)(ArkUINodeHandle node);
+    ArkUI_Int32 (*getSwiperVertical)(ArkUINodeHandle node);
+    ArkUI_Float32 (*getSwiperDuration)(ArkUINodeHandle node);
+    ArkUI_Int32 (*getSwiperDisplayCount)(ArkUINodeHandle node);
+    ArkUI_Float32 (*getSwiperInterval)(ArkUINodeHandle node);
+    ArkUI_Int32 (*getSwiperCurve)(ArkUINodeHandle node);
+    ArkUI_Int32 (*getSwiperDisableSwipe)(ArkUINodeHandle node);
+    ArkUI_Float32 (*getSwiperItemSpace)(ArkUINodeHandle node);
+    ArkUI_Int32 (*getSwiperShowIndicator)(ArkUINodeHandle node);
+    ArkUI_Int32 (*getSwiperShowDisplayArrow)(ArkUINodeHandle node);
+    ArkUI_Int32 (*getSwiperEffectMode)(ArkUINodeHandle node);
+    void (*setIndicatorInteractive)(ArkUINodeHandle node, ArkUI_Bool enabled);
+    void (*resetIndicatorInteractive)(ArkUINodeHandle node);
+    ArkUI_Int32 (*setNodeAdapter)(ArkUINodeHandle node, ArkUINodeAdapterHandle handle);
+    void (*resetNodeAdapter)(ArkUINodeHandle node);
+    ArkUINodeAdapterHandle (*getNodeAdapter)(ArkUINodeHandle node);
+    ArkUI_Int32 (*getCachedCount)(ArkUINodeHandle node);
+    void (*setSwiperNestedScroll)(ArkUINodeHandle node, ArkUI_Int32 (*value)[1]);
+    void (*resetSwiperNestedScroll)(ArkUINodeHandle node);
+    ArkUI_Int32 (*getSwiperNestedScroll)(ArkUINodeHandle node);
+    void (*setSwiperToIndex)(ArkUINodeHandle node, ArkUI_Int32 (*values)[2]);
+    void (*getSwiperPrevMargin)(ArkUINodeHandle node, ArkUI_Int32 unit, ArkUISwiperMarginOptions* options);
+    void (*getSwiperNextMargin)(ArkUINodeHandle node, ArkUI_Int32 unit, ArkUISwiperMarginOptions* options);
+    void (*setSwiperIndicatorStyle)(ArkUINodeHandle node, ArkUISwiperIndicator* swiperIndicator);
+    void (*getSwiperIndicator)(ArkUINodeHandle node, ArkUISwiperIndicator* swiperIndicator);
+    ArkUINodeHandle (*getSwiperController)(ArkUINodeHandle node);
+    void (*setSwiperOnChange)(ArkUINodeHandle node, void* callback);
+    void (*resetSwiperOnChange)(ArkUINodeHandle node);
+    void (*setSwiperOnAnimationStart)(ArkUINodeHandle node, void* callback);
+    void (*resetSwiperOnAnimationStart)(ArkUINodeHandle node);
+    void (*setSwiperOnAnimationEnd)(ArkUINodeHandle node, void* callback);
+    void (*resetSwiperOnAnimationEnd)(ArkUINodeHandle node);
+    void (*setSwiperOnGestureSwipe)(ArkUINodeHandle node, void* callback);
+    void (*resetSwiperOnGestureSwipe)(ArkUINodeHandle node);
 };
 
 struct CJUISwiperControllerModifier {
-    CJMP_ArkUINodeHandle (*getSwiperController)(CJMP_ArkUINodeHandle node);
-    void (*showNext)(CJMP_ArkUINodeHandle node);
-    void (*showPrevious)(CJMP_ArkUINodeHandle node);
+    ArkUINodeHandle (*getSwiperController)(ArkUINodeHandle node);
+    void (*showNext)(ArkUINodeHandle node);
+    void (*showPrevious)(ArkUINodeHandle node);
 };
 
 struct CJUIStackModifier {
-    void (*setAlignContent)(CJMP_ArkUINodeHandle node, CJMP_ArkUI_Int32 alignment);
-    void (*resetAlignContent)(CJMP_ArkUINodeHandle node);
-    CJMP_ArkUI_Int32 (*getAlignContent)(CJMP_ArkUINodeHandle node);
+    void (*setAlignContent)(ArkUINodeHandle node, ArkUI_Int32 alignment);
+    void (*resetAlignContent)(ArkUINodeHandle node);
+    ArkUI_Int32 (*getAlignContent)(ArkUINodeHandle node);
 };
 
 struct CJUIFolderStackModifier {
-    void (*setEnableAnimation)(CJMP_ArkUINodeHandle node, ArkUI_Bool value);
-    void (*resetEnableAnimation)(CJMP_ArkUINodeHandle node);
-    void (*setAutoHalfFold)(CJMP_ArkUINodeHandle node, ArkUI_Bool value);
-    void (*resetAutoHalfFold)(CJMP_ArkUINodeHandle node);
+    void (*setEnableAnimation)(ArkUINodeHandle node, ArkUI_Bool value);
+    void (*resetEnableAnimation)(ArkUINodeHandle node);
+    void (*setAutoHalfFold)(ArkUINodeHandle node, ArkUI_Bool value);
+    void (*resetAutoHalfFold)(ArkUINodeHandle node);
 };
 
 struct CJUINavigatorModifier {
-    void (*setTarget)(CJMP_ArkUINodeHandle node, ArkUI_CharPtr value);
-    void (*resetTarget)(CJMP_ArkUINodeHandle node);
-    void (*setType)(CJMP_ArkUINodeHandle node, CJMP_ArkUI_Int32 value);
-    void (*resetType)(CJMP_ArkUINodeHandle node);
-    void (*setActive)(CJMP_ArkUINodeHandle node, ArkUI_Bool active);
-    void (*resetActive)(CJMP_ArkUINodeHandle node);
-    void (*setParams)(CJMP_ArkUINodeHandle node, ArkUI_CharPtr args);
-    void (*resetParams)(CJMP_ArkUINodeHandle node);
+    void (*setTarget)(ArkUINodeHandle node, ArkUI_CharPtr value);
+    void (*resetTarget)(ArkUINodeHandle node);
+    void (*setType)(ArkUINodeHandle node, ArkUI_Int32 value);
+    void (*resetType)(ArkUINodeHandle node);
+    void (*setActive)(ArkUINodeHandle node, ArkUI_Bool active);
+    void (*resetActive)(ArkUINodeHandle node);
+    void (*setParams)(ArkUINodeHandle node, ArkUI_CharPtr args);
+    void (*resetParams)(ArkUINodeHandle node);
 };
 
 struct CJUINodeContainerModifier {
-    void (*rebuild)(CJMP_ArkUI_Int32 nodeId);
-    void (*clean)(CJMP_ArkUINodeHandle node);
+    void (*rebuild)(ArkUI_Int32 nodeId);
+    void (*clean)(ArkUINodeHandle node);
 };
 
 struct CJUITimepickerModifier {
-    ArkUI_CharPtr (*getTimepickerSelected)(CJMP_ArkUINodeHandle node);
-    void (*setTimepickerSelected)(CJMP_ArkUINodeHandle node, ArkUI_Uint32 hour, ArkUI_Uint32 minute);
-    void (*resetTimepickerSelected)(CJMP_ArkUINodeHandle node);
-    ArkUI_Uint32 (*getTimepickerBackgroundColor)(CJMP_ArkUINodeHandle node);
-    void (*setTimepickerBackgroundColor)(CJMP_ArkUINodeHandle node, ArkUI_Uint32 color);
-    ArkUI_CharPtr (*getTimepickerDisappearTextStyle)(CJMP_ArkUINodeHandle node);
+    ArkUI_CharPtr (*getTimepickerSelected)(ArkUINodeHandle node);
+    void (*setTimepickerSelected)(ArkUINodeHandle node, ArkUI_Uint32 hour, ArkUI_Uint32 minute);
+    void (*resetTimepickerSelected)(ArkUINodeHandle node);
+    ArkUI_Uint32 (*getTimepickerBackgroundColor)(ArkUINodeHandle node);
+    void (*setTimepickerBackgroundColor)(ArkUINodeHandle node, ArkUI_Uint32 color);
+    ArkUI_CharPtr (*getTimepickerDisappearTextStyle)(ArkUINodeHandle node);
     void (*setTimepickerDisappearTextStyle)(
-        CJMP_ArkUINodeHandle node, ArkUI_Uint32 color, ArkUI_CharPtr fontInfo, CJMP_ArkUI_Int32 styleVal);
-    ArkUI_CharPtr (*getTimepickerTextStyle)(CJMP_ArkUINodeHandle node);
+        ArkUINodeHandle node, ArkUI_Uint32 color, ArkUI_CharPtr fontInfo, ArkUI_Int32 styleVal);
+    ArkUI_CharPtr (*getTimepickerTextStyle)(ArkUINodeHandle node);
     void (*setTimepickerTextStyle)(
-        CJMP_ArkUINodeHandle node, ArkUI_Uint32 color, ArkUI_CharPtr fontInfo, CJMP_ArkUI_Int32 styleVal);
-    ArkUI_CharPtr (*getTimepickerSelectedTextStyle)(CJMP_ArkUINodeHandle node);
+        ArkUINodeHandle node, ArkUI_Uint32 color, ArkUI_CharPtr fontInfo, ArkUI_Int32 styleVal);
+    ArkUI_CharPtr (*getTimepickerSelectedTextStyle)(ArkUINodeHandle node);
     void (*setTimepickerSelectedTextStyle)(
-        CJMP_ArkUINodeHandle node, ArkUI_Uint32 color, ArkUI_CharPtr fontInfo, CJMP_ArkUI_Int32 styleVal);
-    void (*resetTimepickerDisappearTextStyle)(CJMP_ArkUINodeHandle node);
-    void (*resetTimepickerTextStyle)(CJMP_ArkUINodeHandle node);
-    void (*resetTimepickerSelectedTextStyle)(CJMP_ArkUINodeHandle node);
-    void (*resetTimepickerBackgroundColor)(CJMP_ArkUINodeHandle node);
-    CJMP_ArkUI_Int32 (*getTimepickerUseMilitaryTime)(CJMP_ArkUINodeHandle node);
-    void (*setTimepickerUseMilitaryTime)(CJMP_ArkUINodeHandle node, ArkUI_Bool isUseMilitaryTime);
-    void (*resetTimepickerUseMilitaryTime)(CJMP_ArkUINodeHandle node);
-    void (*setTimepickerLoop)(CJMP_ArkUINodeHandle node, ArkUI_Bool isLoop);
-    void (*resetTimepickerLoop)(CJMP_ArkUINodeHandle node);
+        ArkUINodeHandle node, ArkUI_Uint32 color, ArkUI_CharPtr fontInfo, ArkUI_Int32 styleVal);
+    void (*resetTimepickerDisappearTextStyle)(ArkUINodeHandle node);
+    void (*resetTimepickerTextStyle)(ArkUINodeHandle node);
+    void (*resetTimepickerSelectedTextStyle)(ArkUINodeHandle node);
+    void (*resetTimepickerBackgroundColor)(ArkUINodeHandle node);
+    ArkUI_Int32 (*getTimepickerUseMilitaryTime)(ArkUINodeHandle node);
+    void (*setTimepickerUseMilitaryTime)(ArkUINodeHandle node, ArkUI_Bool isUseMilitaryTime);
+    void (*resetTimepickerUseMilitaryTime)(ArkUINodeHandle node);
+    void (*setTimepickerLoop)(ArkUINodeHandle node, ArkUI_Bool isLoop);
+    void (*resetTimepickerLoop)(ArkUINodeHandle node);
     void (*setTimepickerDateTimeOptions)(
-        CJMP_ArkUINodeHandle node, CJMP_ArkUI_Int32 hourType, CJMP_ArkUI_Int32 minuteType, CJMP_ArkUI_Int32 secondType);
-    void (*resetTimepickerDateTimeOptions)(CJMP_ArkUINodeHandle node);
+        ArkUINodeHandle node, ArkUI_Int32 hourType, ArkUI_Int32 minuteType, ArkUI_Int32 secondType);
+    void (*resetTimepickerDateTimeOptions)(ArkUINodeHandle node);
 };
 
 struct CJUIVideoModifier {
-    void (*setAutoPlay)(CJMP_ArkUINodeHandle node, ArkUI_Uint32 autoPlay);
-    void (*resetAutoPlay)(CJMP_ArkUINodeHandle node);
-    void (*setVideoObjectFit)(CJMP_ArkUINodeHandle node, CJMP_ArkUI_Int32 objectFit);
-    void (*resetVideoObjectFit)(CJMP_ArkUINodeHandle node);
-    void (*setVideoControls)(CJMP_ArkUINodeHandle node, ArkUI_Uint32 controlsValue);
-    void (*resetVideoControls)(CJMP_ArkUINodeHandle node);
-    void (*setVideoLoop)(CJMP_ArkUINodeHandle node, ArkUI_Uint32 value);
-    void (*resetVideoLoop)(CJMP_ArkUINodeHandle node);
-    void (*setVideoMuted)(CJMP_ArkUINodeHandle node, ArkUI_Uint32 value);
-    void (*resetVideoMuted)(CJMP_ArkUINodeHandle node);
-    void (*setVideoOpacity)(CJMP_ArkUINodeHandle node, ArkUI_Float32 value);
-    void (*resetVideoOpacity)(CJMP_ArkUINodeHandle node);
+    void (*setAutoPlay)(ArkUINodeHandle node, ArkUI_Uint32 autoPlay);
+    void (*resetAutoPlay)(ArkUINodeHandle node);
+    void (*setVideoObjectFit)(ArkUINodeHandle node, ArkUI_Int32 objectFit);
+    void (*resetVideoObjectFit)(ArkUINodeHandle node);
+    void (*setVideoControls)(ArkUINodeHandle node, ArkUI_Uint32 controlsValue);
+    void (*resetVideoControls)(ArkUINodeHandle node);
+    void (*setVideoLoop)(ArkUINodeHandle node, ArkUI_Uint32 value);
+    void (*resetVideoLoop)(ArkUINodeHandle node);
+    void (*setVideoMuted)(ArkUINodeHandle node, ArkUI_Uint32 value);
+    void (*resetVideoMuted)(ArkUINodeHandle node);
+    void (*setVideoOpacity)(ArkUINodeHandle node, ArkUI_Float32 value);
+    void (*resetVideoOpacity)(ArkUINodeHandle node);
 };
 
 struct CJUIVideoControllerModifier {
-    CJMP_ArkUINodeHandle (*getVideoController)(CJMP_ArkUINodeHandle node);
-    void (*setVideoStart)(CJMP_ArkUINodeHandle node);
-    void (*setVideoStop)(CJMP_ArkUINodeHandle node);
-    void (*setVideoPause)(CJMP_ArkUINodeHandle node);
+    ArkUINodeHandle (*getVideoController)(ArkUINodeHandle node);
+    void (*setVideoStart)(ArkUINodeHandle node);
+    void (*setVideoStop)(ArkUINodeHandle node);
+    void (*setVideoPause)(ArkUINodeHandle node);
 };
 
 struct CJUIGridModifier {
-    void (*setGridColumnsTemplate)(CJMP_ArkUINodeHandle node, ArkUI_CharPtr columnsTemplate);
-    void (*resetGridColumnsTemplate)(CJMP_ArkUINodeHandle node);
-    void (*setGridRowsTemplate)(CJMP_ArkUINodeHandle node, ArkUI_CharPtr rowsTemplate);
-    void (*resetGridRowsTemplate)(CJMP_ArkUINodeHandle node);
-    void (*setGridColumnsGap)(CJMP_ArkUINodeHandle node, const struct ArkUIResourceLength* columnsGap);
-    void (*resetGridColumnsGap)(CJMP_ArkUINodeHandle node);
-    void (*setGridRowsGap)(CJMP_ArkUINodeHandle node, const struct ArkUIResourceLength* rowsGap);
-    void (*resetGridRowsGap)(CJMP_ArkUINodeHandle node);
-    void (*setGridScrollBar)(CJMP_ArkUINodeHandle node, CJMP_ArkUI_Int32 scrollBar);
-    void (*resetGridScrollBar)(CJMP_ArkUINodeHandle node);
-    void (*setGridScrollBarWidth)(CJMP_ArkUINodeHandle node, ArkUI_Float32 value, CJMP_ArkUI_Int32 unit);
-    void (*resetGridScrollBarWidth)(CJMP_ArkUINodeHandle node);
-    void (*setGridScrollBarColor)(CJMP_ArkUINodeHandle node, ArkUI_Uint32 scrollBarColor);
-    void (*resetGridScrollBarColor)(CJMP_ArkUINodeHandle node);
-    void (*setGridCachedCount)(CJMP_ArkUINodeHandle node, CJMP_ArkUI_Int32 cachedCount);
-    void (*resetGridCachedCount)(CJMP_ArkUINodeHandle node);
-    void (*setGridEditMode)(CJMP_ArkUINodeHandle node, ArkUI_Bool editMode);
-    void (*resetGridEditMode)(CJMP_ArkUINodeHandle node);
-    void (*setGridMultiSelectable)(CJMP_ArkUINodeHandle node, ArkUI_Bool multiSelectable);
-    void (*resetGridMultiSelectable)(CJMP_ArkUINodeHandle node);
-    void (*setGridMaxCount)(CJMP_ArkUINodeHandle node, CJMP_ArkUI_Int32 maxCount);
-    void (*resetGridMaxCount)(CJMP_ArkUINodeHandle node);
-    void (*setGridMinCount)(CJMP_ArkUINodeHandle node, CJMP_ArkUI_Int32 minCount);
-    void (*resetGridMinCount)(CJMP_ArkUINodeHandle node);
-    void (*setGridCellLength)(CJMP_ArkUINodeHandle node, CJMP_ArkUI_Int32 cellLength);
-    void (*resetGridCellLength)(CJMP_ArkUINodeHandle node);
-    void (*setGridLayoutDirection)(CJMP_ArkUINodeHandle node, CJMP_ArkUI_Int32 layoutDirection);
-    void (*resetGridLayoutDirection)(CJMP_ArkUINodeHandle node);
-    void (*setGridSupportAnimation)(CJMP_ArkUINodeHandle node, ArkUI_Bool supportAnimation);
-    void (*resetGridSupportAnimation)(CJMP_ArkUINodeHandle node);
+    void (*setGridColumnsTemplate)(ArkUINodeHandle node, ArkUI_CharPtr columnsTemplate);
+    void (*resetGridColumnsTemplate)(ArkUINodeHandle node);
+    void (*setGridRowsTemplate)(ArkUINodeHandle node, ArkUI_CharPtr rowsTemplate);
+    void (*resetGridRowsTemplate)(ArkUINodeHandle node);
+    void (*setGridColumnsGap)(ArkUINodeHandle node, const struct ArkUIResourceLength* columnsGap);
+    void (*resetGridColumnsGap)(ArkUINodeHandle node);
+    void (*setGridRowsGap)(ArkUINodeHandle node, const struct ArkUIResourceLength* rowsGap);
+    void (*resetGridRowsGap)(ArkUINodeHandle node);
+    void (*setGridScrollBar)(ArkUINodeHandle node, ArkUI_Int32 scrollBar);
+    void (*resetGridScrollBar)(ArkUINodeHandle node);
+    void (*setGridScrollBarWidth)(ArkUINodeHandle node, ArkUI_Float32 value, ArkUI_Int32 unit);
+    void (*resetGridScrollBarWidth)(ArkUINodeHandle node);
+    void (*setGridScrollBarColor)(ArkUINodeHandle node, ArkUI_Uint32 scrollBarColor);
+    void (*resetGridScrollBarColor)(ArkUINodeHandle node);
+    void (*setGridCachedCount)(ArkUINodeHandle node, ArkUI_Int32 cachedCount);
+    void (*resetGridCachedCount)(ArkUINodeHandle node);
+    void (*setGridEditMode)(ArkUINodeHandle node, ArkUI_Bool editMode);
+    void (*resetGridEditMode)(ArkUINodeHandle node);
+    void (*setGridMultiSelectable)(ArkUINodeHandle node, ArkUI_Bool multiSelectable);
+    void (*resetGridMultiSelectable)(ArkUINodeHandle node);
+    void (*setGridMaxCount)(ArkUINodeHandle node, ArkUI_Int32 maxCount);
+    void (*resetGridMaxCount)(ArkUINodeHandle node);
+    void (*setGridMinCount)(ArkUINodeHandle node, ArkUI_Int32 minCount);
+    void (*resetGridMinCount)(ArkUINodeHandle node);
+    void (*setGridCellLength)(ArkUINodeHandle node, ArkUI_Int32 cellLength);
+    void (*resetGridCellLength)(ArkUINodeHandle node);
+    void (*setGridLayoutDirection)(ArkUINodeHandle node, ArkUI_Int32 layoutDirection);
+    void (*resetGridLayoutDirection)(ArkUINodeHandle node);
+    void (*setGridSupportAnimation)(ArkUINodeHandle node, ArkUI_Bool supportAnimation);
+    void (*resetGridSupportAnimation)(ArkUINodeHandle node);
 
-    void (*setEdgeEffect)(CJMP_ArkUINodeHandle node, CJMP_ArkUI_Int32 edgeEffect, ArkUI_Bool alwaysEnabled);
-    void (*resetEdgeEffect)(CJMP_ArkUINodeHandle node);
-    void (*setNestedScroll)(CJMP_ArkUINodeHandle node, CJMP_ArkUI_Int32 forward, CJMP_ArkUI_Int32 backward);
-    void (*resetNestedScroll)(CJMP_ArkUINodeHandle node);
-    void (*setEnableScroll)(CJMP_ArkUINodeHandle node, ArkUI_Bool scrollEnabled);
-    void (*resetEnableScroll)(CJMP_ArkUINodeHandle node);
-    void (*setFriction)(CJMP_ArkUINodeHandle node, ArkUI_Float32 friction);
-    void (*resetFriction)(CJMP_ArkUINodeHandle node);
-    ArkUI_CharPtr (*getGridColumnsTemplate)(CJMP_ArkUINodeHandle node);
-    ArkUI_CharPtr (*getGridRowsTemplate)(CJMP_ArkUINodeHandle node);
-    ArkUI_Float32 (*getGridColumnsGap)(CJMP_ArkUINodeHandle node);
-    ArkUI_Float32 (*getGridRowsGap)(CJMP_ArkUINodeHandle node);
-    CJMP_ArkUI_Int32 (*setNodeAdapter)(CJMP_ArkUINodeHandle node, ArkUINodeAdapterHandle handle);
-    void (*resetNodeAdapter)(CJMP_ArkUINodeHandle node);
-    ArkUINodeAdapterHandle (*getNodeAdapter)(CJMP_ArkUINodeHandle node);
-    void (*setCachedCount)(CJMP_ArkUINodeHandle node, CJMP_ArkUI_Int32 cachedCount);
-    void (*resetCachedCount)(CJMP_ArkUINodeHandle node);
-    CJMP_ArkUI_Int32 (*getCachedCount)(CJMP_ArkUINodeHandle node);
-    void (*setFlingSpeedLimit)(CJMP_ArkUINodeHandle node, ArkUI_Float32 flingSpeedLimit);
-    void (*resetFlingSpeedLimit)(CJMP_ArkUINodeHandle node);
+    void (*setEdgeEffect)(ArkUINodeHandle node, ArkUI_Int32 edgeEffect, ArkUI_Bool alwaysEnabled);
+    void (*resetEdgeEffect)(ArkUINodeHandle node);
+    void (*setNestedScroll)(ArkUINodeHandle node, ArkUI_Int32 forward, ArkUI_Int32 backward);
+    void (*resetNestedScroll)(ArkUINodeHandle node);
+    void (*setEnableScroll)(ArkUINodeHandle node, ArkUI_Bool scrollEnabled);
+    void (*resetEnableScroll)(ArkUINodeHandle node);
+    void (*setFriction)(ArkUINodeHandle node, ArkUI_Float32 friction);
+    void (*resetFriction)(ArkUINodeHandle node);
+    ArkUI_CharPtr (*getGridColumnsTemplate)(ArkUINodeHandle node);
+    ArkUI_CharPtr (*getGridRowsTemplate)(ArkUINodeHandle node);
+    ArkUI_Float32 (*getGridColumnsGap)(ArkUINodeHandle node);
+    ArkUI_Float32 (*getGridRowsGap)(ArkUINodeHandle node);
+    ArkUI_Int32 (*setNodeAdapter)(ArkUINodeHandle node, ArkUINodeAdapterHandle handle);
+    void (*resetNodeAdapter)(ArkUINodeHandle node);
+    ArkUINodeAdapterHandle (*getNodeAdapter)(ArkUINodeHandle node);
+    void (*setCachedCount)(ArkUINodeHandle node, ArkUI_Int32 cachedCount);
+    void (*resetCachedCount)(ArkUINodeHandle node);
+    ArkUI_Int32 (*getCachedCount)(ArkUINodeHandle node);
+    void (*setFlingSpeedLimit)(ArkUINodeHandle node, ArkUI_Float32 flingSpeedLimit);
+    void (*resetFlingSpeedLimit)(ArkUINodeHandle node);
 };
 
 struct CJUIGridItemModifier {
-    void (*setGridItemSelectable)(CJMP_ArkUINodeHandle node, ArkUI_Bool selectable);
-    void (*resetGridItemSelectable)(CJMP_ArkUINodeHandle node);
-    void (*setGridItemSelected)(CJMP_ArkUINodeHandle node, ArkUI_Bool selected);
-    void (*resetGridItemSelected)(CJMP_ArkUINodeHandle node);
-    void (*setGridItemRowStart)(CJMP_ArkUINodeHandle node, CJMP_ArkUI_Int32 rowStart);
-    void (*resetGridItemRowStart)(CJMP_ArkUINodeHandle node);
-    void (*setGridItemRowEnd)(CJMP_ArkUINodeHandle node, CJMP_ArkUI_Int32 rowEnd);
-    void (*resetGridItemRowEnd)(CJMP_ArkUINodeHandle node);
-    void (*setGridItemColumnStart)(CJMP_ArkUINodeHandle node, CJMP_ArkUI_Int32 columnStart);
-    void (*resetGridItemColumnStart)(CJMP_ArkUINodeHandle node);
-    void (*setGridItemColumnEnd)(CJMP_ArkUINodeHandle node, CJMP_ArkUI_Int32 columnEnd);
-    void (*resetGridItemColumnEnd)(CJMP_ArkUINodeHandle node);
+    void (*setGridItemSelectable)(ArkUINodeHandle node, ArkUI_Bool selectable);
+    void (*resetGridItemSelectable)(ArkUINodeHandle node);
+    void (*setGridItemSelected)(ArkUINodeHandle node, ArkUI_Bool selected);
+    void (*resetGridItemSelected)(ArkUINodeHandle node);
+    void (*setGridItemRowStart)(ArkUINodeHandle node, ArkUI_Int32 rowStart);
+    void (*resetGridItemRowStart)(ArkUINodeHandle node);
+    void (*setGridItemRowEnd)(ArkUINodeHandle node, ArkUI_Int32 rowEnd);
+    void (*resetGridItemRowEnd)(ArkUINodeHandle node);
+    void (*setGridItemColumnStart)(ArkUINodeHandle node, ArkUI_Int32 columnStart);
+    void (*resetGridItemColumnStart)(ArkUINodeHandle node);
+    void (*setGridItemColumnEnd)(ArkUINodeHandle node, ArkUI_Int32 columnEnd);
+    void (*resetGridItemColumnEnd)(ArkUINodeHandle node);
 };
 
 struct CJUIScrollModifier {
-    void (*setScrollNestedScroll)(CJMP_ArkUINodeHandle node, CJMP_ArkUI_Int32 scrollForward, CJMP_ArkUI_Int32 scrollBackward);
-    void (*resetScrollNestedScroll)(CJMP_ArkUINodeHandle node);
-    ArkUI_Bool (*getScrollEnableScroll)(CJMP_ArkUINodeHandle node);
-    void (*setScrollEnableScroll)(CJMP_ArkUINodeHandle node, ArkUI_Bool value);
-    void (*resetScrollEnableScroll)(CJMP_ArkUINodeHandle node);
-    ArkUI_Float32 (*getScrollFriction)(CJMP_ArkUINodeHandle node);
-    void (*setScrollFriction)(CJMP_ArkUINodeHandle node, ArkUI_Float32 value);
-    void (*resetScrollFriction)(CJMP_ArkUINodeHandle node);
-    CJMP_ArkUI_Int32 (*getScrollScrollSnap)(CJMP_ArkUINodeHandle node, ArkUI_Float32 (*values)[32]);
-    void (*setScrollScrollSnap)(CJMP_ArkUINodeHandle node, const ArkUI_Float32* paginationValue, CJMP_ArkUI_Int32 paginationSize,
-        const CJMP_ArkUI_Int32* paginationParam, CJMP_ArkUI_Int32 paramSize);
-    void (*resetScrollScrollSnap)(CJMP_ArkUINodeHandle node);
-    CJMP_ArkUI_Int32 (*getScrollScrollBar)(CJMP_ArkUINodeHandle node);
-    void (*setScrollScrollBar)(CJMP_ArkUINodeHandle node, CJMP_ArkUI_Int32 value);
-    void (*resetScrollScrollBar)(CJMP_ArkUINodeHandle node);
-    CJMP_ArkUI_Int32 (*getScrollScrollable)(CJMP_ArkUINodeHandle node);
-    void (*setScrollScrollable)(CJMP_ArkUINodeHandle node, CJMP_ArkUI_Int32 scrollDirection);
-    void (*resetScrollScrollable)(CJMP_ArkUINodeHandle node);
-    ArkUI_Uint32 (*getScrollScrollBarColor)(CJMP_ArkUINodeHandle node);
-    void (*setScrollScrollBarColor)(CJMP_ArkUINodeHandle node, ArkUI_Uint32 scrollBarColor);
-    void (*resetScrollScrollBarColor)(CJMP_ArkUINodeHandle node);
-    ArkUI_Float32 (*getScrollScrollBarWidth)(CJMP_ArkUINodeHandle node);
-    void (*setScrollScrollBarWidth)(CJMP_ArkUINodeHandle node, ArkUI_Float32 value, CJMP_ArkUI_Int32 unit);
-    void (*resetScrollScrollBarWidth)(CJMP_ArkUINodeHandle node);
-    CJMP_ArkUI_Int32 (*getScrollEdgeEffect)(CJMP_ArkUINodeHandle node, CJMP_ArkUI_Int32 (*values)[2]);
-    void (*setScrollEdgeEffect)(CJMP_ArkUINodeHandle node, CJMP_ArkUI_Int32 edgeEffect, ArkUI_Bool alwaysEnabled);
-    void (*resetScrollEdgeEffect)(CJMP_ArkUINodeHandle node);
-    ArkUI_Bool (*getEnableScrollInteraction)(CJMP_ArkUINodeHandle node);
-    void (*setEnableScrollInteraction)(CJMP_ArkUINodeHandle node, ArkUI_Bool enableScrollInteraction);
-    void (*resetEnableScrollInteraction)(CJMP_ArkUINodeHandle node);
-    void (*setScrollTo)(CJMP_ArkUINodeHandle node, const ArkUI_Float32 (*values)[8]);
-    void (*setScrollEdge)(CJMP_ArkUINodeHandle node, CJMP_ArkUI_Int32 value);
-    void (*resetScrollTo)(CJMP_ArkUINodeHandle node);
-    void (*resetScrollEdge)(CJMP_ArkUINodeHandle node);
-    CJMP_ArkUI_Int32 (*getScrollEnablePaging)(CJMP_ArkUINodeHandle node);
-    void (*setScrollEnablePaging)(CJMP_ArkUINodeHandle node, CJMP_ArkUI_Int32 value);
-    void (*resetScrollEnablePaging)(CJMP_ArkUINodeHandle node);
-    void (*getScrollNestedScroll)(CJMP_ArkUINodeHandle node, CJMP_ArkUI_Int32 (*values)[2]);
-    void (*getScrollOffset)(CJMP_ArkUINodeHandle node, ArkUI_Float32 (*values)[2]);
-    CJMP_ArkUI_Int32 (*getScrollEdge)(CJMP_ArkUINodeHandle node);
-    void (*setScrollInitialOffset)(CJMP_ArkUINodeHandle node, ArkUI_Float32 xOffsetValue, CJMP_ArkUI_Int32 xOffsetUnit,
-        ArkUI_Float32 yOffsetValue, CJMP_ArkUI_Int32 yOffsetUnit);
-    void (*resetScrollInitialOffset)(CJMP_ArkUINodeHandle node);
-    void (*setScrollFlingSpeedLimit)(CJMP_ArkUINodeHandle node, ArkUI_Float32 value);
-    void (*resetScrollFlingSpeedLimit)(CJMP_ArkUINodeHandle node);
-    void (*setScrollPage)(CJMP_ArkUINodeHandle node, CJMP_ArkUI_Int32 next, CJMP_ArkUI_Int32 animation);
-    void (*setScrollBy)(CJMP_ArkUINodeHandle node, ArkUI_Float64 x, ArkUI_Float64 y);
-    CJMP_ArkUINodeHandle (*getScroll)(CJMP_ArkUINodeHandle node);
-    void (*setScrollBarProxy)(CJMP_ArkUINodeHandle node, CJMP_ArkUINodeHandle proxy);
-    void (*setScrollToIndex)(CJMP_ArkUINodeHandle node, CJMP_ArkUI_Int32 index, CJMP_ArkUI_Int32 smooth, CJMP_ArkUI_Int32 align);
+    void (*setScrollNestedScroll)(ArkUINodeHandle node, ArkUI_Int32 scrollForward, ArkUI_Int32 scrollBackward);
+    void (*resetScrollNestedScroll)(ArkUINodeHandle node);
+    ArkUI_Bool (*getScrollEnableScroll)(ArkUINodeHandle node);
+    void (*setScrollEnableScroll)(ArkUINodeHandle node, ArkUI_Bool value);
+    void (*resetScrollEnableScroll)(ArkUINodeHandle node);
+    ArkUI_Float32 (*getScrollFriction)(ArkUINodeHandle node);
+    void (*setScrollFriction)(ArkUINodeHandle node, ArkUI_Float32 value);
+    void (*resetScrollFriction)(ArkUINodeHandle node);
+    ArkUI_Int32 (*getScrollScrollSnap)(ArkUINodeHandle node, ArkUI_Float32 (*values)[32]);
+    void (*setScrollScrollSnap)(ArkUINodeHandle node, const ArkUI_Float32* paginationValue, ArkUI_Int32 paginationSize,
+        const ArkUI_Int32* paginationParam, ArkUI_Int32 paramSize);
+    void (*resetScrollScrollSnap)(ArkUINodeHandle node);
+    ArkUI_Int32 (*getScrollScrollBar)(ArkUINodeHandle node);
+    void (*setScrollScrollBar)(ArkUINodeHandle node, ArkUI_Int32 value);
+    void (*resetScrollScrollBar)(ArkUINodeHandle node);
+    ArkUI_Int32 (*getScrollScrollable)(ArkUINodeHandle node);
+    void (*setScrollScrollable)(ArkUINodeHandle node, ArkUI_Int32 scrollDirection);
+    void (*resetScrollScrollable)(ArkUINodeHandle node);
+    ArkUI_Uint32 (*getScrollScrollBarColor)(ArkUINodeHandle node);
+    void (*setScrollScrollBarColor)(ArkUINodeHandle node, ArkUI_Uint32 scrollBarColor);
+    void (*resetScrollScrollBarColor)(ArkUINodeHandle node);
+    ArkUI_Float32 (*getScrollScrollBarWidth)(ArkUINodeHandle node);
+    void (*setScrollScrollBarWidth)(ArkUINodeHandle node, ArkUI_Float32 value, ArkUI_Int32 unit);
+    void (*resetScrollScrollBarWidth)(ArkUINodeHandle node);
+    ArkUI_Int32 (*getScrollEdgeEffect)(ArkUINodeHandle node, ArkUI_Int32 (*values)[2]);
+    void (*setScrollEdgeEffect)(ArkUINodeHandle node, ArkUI_Int32 edgeEffect, ArkUI_Bool alwaysEnabled);
+    void (*resetScrollEdgeEffect)(ArkUINodeHandle node);
+    ArkUI_Bool (*getEnableScrollInteraction)(ArkUINodeHandle node);
+    void (*setEnableScrollInteraction)(ArkUINodeHandle node, ArkUI_Bool enableScrollInteraction);
+    void (*resetEnableScrollInteraction)(ArkUINodeHandle node);
+    void (*setScrollTo)(ArkUINodeHandle node, const ArkUI_Float32 (*values)[8]);
+    void (*setScrollEdge)(ArkUINodeHandle node, ArkUI_Int32 value);
+    void (*resetScrollTo)(ArkUINodeHandle node);
+    void (*resetScrollEdge)(ArkUINodeHandle node);
+    ArkUI_Int32 (*getScrollEnablePaging)(ArkUINodeHandle node);
+    void (*setScrollEnablePaging)(ArkUINodeHandle node, ArkUI_Int32 value);
+    void (*resetScrollEnablePaging)(ArkUINodeHandle node);
+    void (*getScrollNestedScroll)(ArkUINodeHandle node, ArkUI_Int32 (*values)[2]);
+    void (*getScrollOffset)(ArkUINodeHandle node, ArkUI_Float32 (*values)[2]);
+    ArkUI_Int32 (*getScrollEdge)(ArkUINodeHandle node);
+    void (*setScrollInitialOffset)(ArkUINodeHandle node, ArkUI_Float32 xOffsetValue, ArkUI_Int32 xOffsetUnit,
+        ArkUI_Float32 yOffsetValue, ArkUI_Int32 yOffsetUnit);
+    void (*resetScrollInitialOffset)(ArkUINodeHandle node);
+    void (*setScrollFlingSpeedLimit)(ArkUINodeHandle node, ArkUI_Float32 value);
+    void (*resetScrollFlingSpeedLimit)(ArkUINodeHandle node);
+    void (*setScrollPage)(ArkUINodeHandle node, ArkUI_Int32 next, ArkUI_Int32 animation);
+    void (*setScrollBy)(ArkUINodeHandle node, ArkUI_Float64 x, ArkUI_Float64 y);
+    ArkUINodeHandle (*getScroll)(ArkUINodeHandle node);
+    void (*setScrollBarProxy)(ArkUINodeHandle node, ArkUINodeHandle proxy);
+    void (*setScrollToIndex)(ArkUINodeHandle node, ArkUI_Int32 index, ArkUI_Int32 smooth, ArkUI_Int32 align);
 };
 
 struct CJUIListItemModifier {
-    void (*setListItemSelected)(CJMP_ArkUINodeHandle node, ArkUI_Bool selected);
-    void (*resetListItemSelected)(CJMP_ArkUINodeHandle node);
-    void (*setSelectable)(CJMP_ArkUINodeHandle node, ArkUI_Bool selectable);
-    void (*resetSelectable)(CJMP_ArkUINodeHandle node);
-    void (*setListItemSwipeAction)(CJMP_ArkUINodeHandle node, ArkUIListItemSwipeActionOptionHandle option);
-    void (*resetListItemSwipeAction)(CJMP_ArkUINodeHandle node);
+    void (*setListItemSelected)(ArkUINodeHandle node, ArkUI_Bool selected);
+    void (*resetListItemSelected)(ArkUINodeHandle node);
+    void (*setSelectable)(ArkUINodeHandle node, ArkUI_Bool selectable);
+    void (*resetSelectable)(ArkUINodeHandle node);
+    void (*setListItemSwipeAction)(ArkUINodeHandle node, ArkUIListItemSwipeActionOptionHandle option);
+    void (*resetListItemSwipeAction)(ArkUINodeHandle node);
 };
 
 struct CJUIScrollBarModifier {
-    void (*setScrollBarDirection)(CJMP_ArkUINodeHandle node, CJMP_ArkUI_Int32 direction);
-    void (*resetScrollBarDirection)(CJMP_ArkUINodeHandle node);
-    void (*setScrollBarState)(CJMP_ArkUINodeHandle node, CJMP_ArkUI_Int32 state);
-    void (*resetScrollBarState)(CJMP_ArkUINodeHandle node);
-    void (*setScrollBarScroller)(CJMP_ArkUINodeHandle node, CJMP_ArkUINodeHandle controller);
+    void (*setScrollBarDirection)(ArkUINodeHandle node, ArkUI_Int32 direction);
+    void (*resetScrollBarDirection)(ArkUINodeHandle node);
+    void (*setScrollBarState)(ArkUINodeHandle node, ArkUI_Int32 state);
+    void (*resetScrollBarState)(ArkUINodeHandle node);
+    void (*setScrollBarScroller)(ArkUINodeHandle node, ArkUINodeHandle controller);
 };
 
 struct CJUIScrollerModifier {
-    CJMP_ArkUINodeHandle (*getScroller)(CJMP_ArkUINodeHandle node, CJMP_ArkUINodeHandle proxy);
-    CJMP_ArkUINodeHandle (*getScrollerProxy)(CJMP_ArkUINodeHandle node);
-    void (*scrollToIndex)(CJMP_ArkUINodeHandle node, CJMP_ArkUI_Int32 value, ArkUI_Bool smooth, ArkUIScrollAlign align);
-    void (*scrollBy)(CJMP_ArkUINodeHandle node, ArkUI_Float32* values, CJMP_ArkUI_Int32* units);
-    void (*getCurrentOffset)(CJMP_ArkUINodeHandle node, ArkUI_Float32* out);
-    void (*scrollTo)(CJMP_ArkUINodeHandle node, ArkUI_Float32* xOffsetArray, ArkUI_Float32* yOffsetArray,
+    ArkUINodeHandle (*getScroller)(ArkUINodeHandle node, ArkUINodeHandle proxy);
+    ArkUINodeHandle (*getScrollerProxy)(ArkUINodeHandle node);
+    void (*scrollToIndex)(ArkUINodeHandle node, ArkUI_Int32 value, ArkUI_Bool smooth, ArkUIScrollAlign align);
+    void (*scrollBy)(ArkUINodeHandle node, ArkUI_Float32* values, ArkUI_Int32* units);
+    void (*getCurrentOffset)(ArkUINodeHandle node, ArkUI_Float32* out);
+    void (*scrollTo)(ArkUINodeHandle node, ArkUI_Float32* xOffsetArray, ArkUI_Float32* yOffsetArray,
         ArkUI_Bool animation, const struct ArkUIScrollerAnimationType* animationType);
 };
 
 struct CJUITabsModifier {
-    void (*setTabBarMode)(CJMP_ArkUINodeHandle node, CJMP_ArkUI_Int32 tabsBarMode);
+    void (*setTabBarMode)(ArkUINodeHandle node, ArkUI_Int32 tabsBarMode);
     void (*setScrollableBarModeOptions)(
-        CJMP_ArkUINodeHandle node, const ArkUI_Float32 value, CJMP_ArkUI_Int32 unit, CJMP_ArkUI_Int32 layoutStyle);
-    void (*setBarGridAlign)(CJMP_ArkUINodeHandle node, const ArkUI_Float32* values, CJMP_ArkUI_Int32 valuesLength,
-        const CJMP_ArkUI_Int32* units, CJMP_ArkUI_Int32 unitsLength);
-    void (*setDivider)(CJMP_ArkUINodeHandle node, ArkUI_Uint32 color, const ArkUI_Float32* values, const CJMP_ArkUI_Int32* units,
-        CJMP_ArkUI_Int32 length);
-    void (*setFadingEdge)(CJMP_ArkUINodeHandle node, ArkUI_Bool fadingEdge);
-    void (*setBarBackgroundColor)(CJMP_ArkUINodeHandle node, ArkUI_Uint32 color);
-    void (*setBarBackgroundBlurStyle)(CJMP_ArkUINodeHandle node, CJMP_ArkUI_Int32 blurStyle);
-    void (*setBarOverlap)(CJMP_ArkUINodeHandle node, ArkUI_Bool overlap);
-    void (*setIsVertical)(CJMP_ArkUINodeHandle node, ArkUI_Bool isVertical);
-    void (*setTabBarPosition)(CJMP_ArkUINodeHandle node, CJMP_ArkUI_Int32 barVal);
-    void (*setScrollable)(CJMP_ArkUINodeHandle node, ArkUI_Bool scrollable);
-    void (*setTabBarWidth)(CJMP_ArkUINodeHandle node, ArkUI_Float32 value, CJMP_ArkUI_Int32 unit);
-    void (*setTabBarHeight)(CJMP_ArkUINodeHandle node, ArkUI_Float32 value, CJMP_ArkUI_Int32 unit);
-    void (*setBarAdaptiveHeight)(CJMP_ArkUINodeHandle node, ArkUI_Bool value);
-    void (*setAnimationDuration)(CJMP_ArkUINodeHandle node, ArkUI_Float32 duration);
-    void (*resetTabBarMode)(CJMP_ArkUINodeHandle node);
-    void (*resetScrollableBarModeOptions)(CJMP_ArkUINodeHandle node);
-    void (*resetBarGridAlign)(CJMP_ArkUINodeHandle node);
-    void (*resetDivider)(CJMP_ArkUINodeHandle node);
-    void (*resetFadingEdge)(CJMP_ArkUINodeHandle node);
-    void (*resetBarBackgroundColor)(CJMP_ArkUINodeHandle node);
-    void (*resetBarBackgroundBlurStyle)(CJMP_ArkUINodeHandle node);
-    void (*resetBarOverlap)(CJMP_ArkUINodeHandle node);
-    void (*resetIsVertical)(CJMP_ArkUINodeHandle node);
-    void (*resetTabBarPosition)(CJMP_ArkUINodeHandle node);
-    void (*resetScrollable)(CJMP_ArkUINodeHandle node);
-    void (*resetTabBarWidth)(CJMP_ArkUINodeHandle node);
-    void (*resetTabBarHeight)(CJMP_ArkUINodeHandle node);
-    void (*resetBarAdaptiveHeight)(CJMP_ArkUINodeHandle node);
-    void (*resetAnimationDuration)(CJMP_ArkUINodeHandle node);
-    void (*setTabClip)(CJMP_ArkUINodeHandle node, ArkUI_Bool clipEdge);
-    void (*resetTabClip)(CJMP_ArkUINodeHandle node);
-    void (*setTabWidthAuto)(CJMP_ArkUINodeHandle node);
-    void (*resetTabWidthAuto)(CJMP_ArkUINodeHandle node);
-    void (*setTabHeightAuto)(CJMP_ArkUINodeHandle node);
-    void (*resetTabHeightAuto)(CJMP_ArkUINodeHandle node);
-    void (*setAnimateMode)(CJMP_ArkUINodeHandle node, ArkUI_Uint32 mode);
-    void (*resetAnimateMode)(CJMP_ArkUINodeHandle node);
+        ArkUINodeHandle node, const ArkUI_Float32 value, ArkUI_Int32 unit, ArkUI_Int32 layoutStyle);
+    void (*setBarGridAlign)(ArkUINodeHandle node, const ArkUI_Float32* values, ArkUI_Int32 valuesLength,
+        const ArkUI_Int32* units, ArkUI_Int32 unitsLength);
+    void (*setDivider)(ArkUINodeHandle node, ArkUI_Uint32 color, const ArkUI_Float32* values, const ArkUI_Int32* units,
+        ArkUI_Int32 length);
+    void (*setFadingEdge)(ArkUINodeHandle node, ArkUI_Bool fadingEdge);
+    void (*setBarBackgroundColor)(ArkUINodeHandle node, ArkUI_Uint32 color);
+    void (*setBarBackgroundBlurStyle)(ArkUINodeHandle node, ArkUI_Int32 blurStyle);
+    void (*setBarOverlap)(ArkUINodeHandle node, ArkUI_Bool overlap);
+    void (*setIsVertical)(ArkUINodeHandle node, ArkUI_Bool isVertical);
+    void (*setTabBarPosition)(ArkUINodeHandle node, ArkUI_Int32 barVal);
+    void (*setScrollable)(ArkUINodeHandle node, ArkUI_Bool scrollable);
+    void (*setTabBarWidth)(ArkUINodeHandle node, ArkUI_Float32 value, ArkUI_Int32 unit);
+    void (*setTabBarHeight)(ArkUINodeHandle node, ArkUI_Float32 value, ArkUI_Int32 unit);
+    void (*setBarAdaptiveHeight)(ArkUINodeHandle node, ArkUI_Bool value);
+    void (*setAnimationDuration)(ArkUINodeHandle node, ArkUI_Float32 duration);
+    void (*resetTabBarMode)(ArkUINodeHandle node);
+    void (*resetScrollableBarModeOptions)(ArkUINodeHandle node);
+    void (*resetBarGridAlign)(ArkUINodeHandle node);
+    void (*resetDivider)(ArkUINodeHandle node);
+    void (*resetFadingEdge)(ArkUINodeHandle node);
+    void (*resetBarBackgroundColor)(ArkUINodeHandle node);
+    void (*resetBarBackgroundBlurStyle)(ArkUINodeHandle node);
+    void (*resetBarOverlap)(ArkUINodeHandle node);
+    void (*resetIsVertical)(ArkUINodeHandle node);
+    void (*resetTabBarPosition)(ArkUINodeHandle node);
+    void (*resetScrollable)(ArkUINodeHandle node);
+    void (*resetTabBarWidth)(ArkUINodeHandle node);
+    void (*resetTabBarHeight)(ArkUINodeHandle node);
+    void (*resetBarAdaptiveHeight)(ArkUINodeHandle node);
+    void (*resetAnimationDuration)(ArkUINodeHandle node);
+    void (*setTabClip)(ArkUINodeHandle node, ArkUI_Bool clipEdge);
+    void (*resetTabClip)(ArkUINodeHandle node);
+    void (*setTabWidthAuto)(ArkUINodeHandle node);
+    void (*resetTabWidthAuto)(ArkUINodeHandle node);
+    void (*setTabHeightAuto)(ArkUINodeHandle node);
+    void (*resetTabHeightAuto)(ArkUINodeHandle node);
+    void (*setAnimateMode)(ArkUINodeHandle node, ArkUI_Uint32 mode);
+    void (*resetAnimateMode)(ArkUINodeHandle node);
 };
 
 struct CJUIStepperItemModifier {
-    void (*setNextLabel)(CJMP_ArkUINodeHandle node, ArkUI_CharPtr rightLabel);
-    void (*resetNextLabel)(CJMP_ArkUINodeHandle node);
-    void (*setPrevLabel)(CJMP_ArkUINodeHandle node, ArkUI_CharPtr rightLabel);
-    void (*resetPrevLabel)(CJMP_ArkUINodeHandle node);
-    void (*setStatus)(CJMP_ArkUINodeHandle node, ArkUI_CharPtr labelStatus);
-    void (*resetStatus)(CJMP_ArkUINodeHandle node);
+    void (*setNextLabel)(ArkUINodeHandle node, ArkUI_CharPtr rightLabel);
+    void (*resetNextLabel)(ArkUINodeHandle node);
+    void (*setPrevLabel)(ArkUINodeHandle node, ArkUI_CharPtr rightLabel);
+    void (*resetPrevLabel)(ArkUINodeHandle node);
+    void (*setStatus)(ArkUINodeHandle node, ArkUI_CharPtr labelStatus);
+    void (*resetStatus)(ArkUINodeHandle node);
 };
 
 struct CJUITabContentModifier {
-    void (*setTabContentBuilder)(CJMP_ArkUINodeHandle node, CJMP_ArkUI_Int32 methodId);
-    void (*setTabContentLabel)(CJMP_ArkUINodeHandle node, ArkUI_CharPtr label);
+    void (*setTabContentBuilder)(ArkUINodeHandle node, ArkUI_Int32 methodId);
+    void (*setTabContentLabel)(ArkUINodeHandle node, ArkUI_CharPtr label);
 };
 
 struct CJUITabsControllerModifier {
-    CJMP_ArkUINodeHandle (*getTabsController)(CJMP_ArkUINodeHandle node);
+    ArkUINodeHandle (*getTabsController)(ArkUINodeHandle node);
 };
 
 struct CJUIGesture;
 
 struct CJUIGestureInterruptInfo {
     bool isSystemGesture;
-    CJMP_ArkUI_Int32 systemRecognizerType;
-    CJMP_ArkUIAPIEventGestureAsyncEvent* event = nullptr;
+    ArkUI_Int32 systemRecognizerType;
+    ArkUIAPIEventGestureAsyncEvent* event = nullptr;
     void* userData = nullptr;
 };
 
 struct CJUIGestureModifier {
-    ArkUIGesture* (*createTapGesture)(CJMP_ArkUI_Int32 count, CJMP_ArkUI_Int32 fingers, void* userData);
-    ArkUIGesture* (*createLongPressGesture)(CJMP_ArkUI_Int32 fingers, bool repeat, CJMP_ArkUI_Int32 duration, void* userData);
+    ArkUIGesture* (*createTapGesture)(ArkUI_Int32 count, ArkUI_Int32 fingers, void* userData);
+    ArkUIGesture* (*createLongPressGesture)(ArkUI_Int32 fingers, bool repeat, ArkUI_Int32 duration, void* userData);
     ArkUIGesture* (*createPanGesture)(
-        CJMP_ArkUI_Int32 fingers, CJMP_ArkUI_Int32 direction, ArkUI_Float64 distance, void* userData);
-    ArkUIGesture* (*createPinchGesture)(CJMP_ArkUI_Int32 fingers, ArkUI_Float64 distance, void* userData);
-    ArkUIGesture* (*createRotationGesture)(CJMP_ArkUI_Int32 fingers, ArkUI_Float64 angle, void* userData);
+        ArkUI_Int32 fingers, ArkUI_Int32 direction, ArkUI_Float64 distance, void* userData);
+    ArkUIGesture* (*createPinchGesture)(ArkUI_Int32 fingers, ArkUI_Float64 distance, void* userData);
+    ArkUIGesture* (*createRotationGesture)(ArkUI_Int32 fingers, ArkUI_Float64 angle, void* userData);
     ArkUIGesture* (*createSwipeGesture)(
-        CJMP_ArkUI_Int32 fingers, CJMP_ArkUI_Int32 directions, ArkUI_Float64 speed, void* userData);
-    ArkUIGesture* (*createSwipeGestureByModifier)(CJMP_ArkUI_Int32 fingers, CJMP_ArkUI_Int32 direction, ArkUI_Float64 speed);
-    ArkUIGesture* (*createGestureGroup)(CJMP_ArkUI_Int32 mode);
+        ArkUI_Int32 fingers, ArkUI_Int32 directions, ArkUI_Float64 speed, void* userData);
+    ArkUIGesture* (*createSwipeGestureByModifier)(ArkUI_Int32 fingers, ArkUI_Int32 direction, ArkUI_Float64 speed);
+    ArkUIGesture* (*createGestureGroup)(ArkUI_Int32 mode);
     void (*addGestureToGestureGroup)(ArkUIGesture* group, ArkUIGesture* child);
     void (*removeGestureFromGestureGroup)(ArkUIGesture* group, ArkUIGesture* child);
     void (*dispose)(ArkUIGesture* recognizer);
     // gesture event will received in common async event queue.
     void (*registerGestureEvent)(ArkUIGesture* gesture, ArkUI_Uint32 actionTypeMask, void* extraParam);
-    void (*addGestureToNode)(CJMP_ArkUINodeHandle node, ArkUIGesture* gesture, CJMP_ArkUI_Int32 priorityNum, CJMP_ArkUI_Int32 mask);
-    void (*removeGestureFromNode)(CJMP_ArkUINodeHandle node, ArkUIGesture* recognizer);
-    void (*removeGestureFromNodeByTag)(CJMP_ArkUINodeHandle node, ArkUI_CharPtr gestureTag);
-    void (*clearGestures)(CJMP_ArkUINodeHandle node);
+    void (*addGestureToNode)(ArkUINodeHandle node, ArkUIGesture* gesture, ArkUI_Int32 priorityNum, ArkUI_Int32 mask);
+    void (*removeGestureFromNode)(ArkUINodeHandle node, ArkUIGesture* recognizer);
+    void (*removeGestureFromNodeByTag)(ArkUINodeHandle node, ArkUI_CharPtr gestureTag);
+    void (*clearGestures)(ArkUINodeHandle node);
     void (*setGestureInterrupterToNode)(
-        CJMP_ArkUINodeHandle node, CJMP_ArkUI_Int32 (*interrupter)(CJMP_ArkUIGestureInterruptInfo* interrupterInfo));
+        ArkUINodeHandle node, ArkUI_Int32 (*interrupter)(ArkUIGestureInterruptInfo* interrupterInfo));
 };
 
 struct CJUISliderModifier {
-    void (*setShowTips)(CJMP_ArkUINodeHandle node, ArkUI_Bool isShow, ArkUI_CharPtr value);
-    void (*resetShowTips)(CJMP_ArkUINodeHandle node);
-    void (*setSliderStepSize)(CJMP_ArkUINodeHandle node, ArkUI_Float32 value, CJMP_ArkUI_Int32 unit);
-    void (*resetSliderStepSize)(CJMP_ArkUINodeHandle node);
-    void (*setBlockSize)(CJMP_ArkUINodeHandle node, ArkUI_Float32 widthVal, CJMP_ArkUI_Int32 widthUnit, ArkUI_Float32 heightVal,
-        CJMP_ArkUI_Int32 heightUnit);
-    void (*resetBlockSize)(CJMP_ArkUINodeHandle node);
-    void (*setTrackBorderRadius)(CJMP_ArkUINodeHandle node, ArkUI_Float32 value, CJMP_ArkUI_Int32 unit);
-    void (*resetTrackBorderRadius)(CJMP_ArkUINodeHandle node);
-    void (*setStepColor)(CJMP_ArkUINodeHandle node, ArkUI_Uint32 color);
-    void (*resetStepColor)(CJMP_ArkUINodeHandle node);
-    void (*setBlockBorderColor)(CJMP_ArkUINodeHandle node, ArkUI_Uint32 color);
-    void (*resetBlockBorderColor)(CJMP_ArkUINodeHandle node);
-    void (*setBlockBorderWidth)(CJMP_ArkUINodeHandle node, ArkUI_Float32 value, CJMP_ArkUI_Int32 unit);
-    void (*resetBlockBorderWidth)(CJMP_ArkUINodeHandle node);
-    void (*setBlockColor)(CJMP_ArkUINodeHandle node, ArkUI_Uint32 color);
-    void (*resetBlockColor)(CJMP_ArkUINodeHandle node);
-    void (*setTrackBackgroundColor)(CJMP_ArkUINodeHandle node, ArkUI_Uint32 color);
-    void (*resetTrackBackgroundColor)(CJMP_ArkUINodeHandle node);
-    void (*setSelectColor)(CJMP_ArkUINodeHandle node, ArkUI_Uint32 color);
-    void (*resetSelectColor)(CJMP_ArkUINodeHandle node);
-    void (*setShowSteps)(CJMP_ArkUINodeHandle node, ArkUI_Bool showSteps);
-    void (*resetShowSteps)(CJMP_ArkUINodeHandle node);
-    void (*setThickness)(CJMP_ArkUINodeHandle node, ArkUI_Float32 value, CJMP_ArkUI_Int32 unit);
-    void (*resetThickness)(CJMP_ArkUINodeHandle node);
-    void (*setSliderValue)(CJMP_ArkUINodeHandle node, ArkUI_Float32 value);
-    void (*setMinLabel)(CJMP_ArkUINodeHandle node, ArkUI_Float32 value);
-    void (*setMaxLabel)(CJMP_ArkUINodeHandle node, ArkUI_Float32 value);
-    void (*setDirection)(CJMP_ArkUINodeHandle node, CJMP_ArkUI_Int32 value);
-    void (*setStep)(CJMP_ArkUINodeHandle node, ArkUI_Float32 value);
-    void (*setReverse)(CJMP_ArkUINodeHandle node, CJMP_ArkUI_Int32 value);
-    void (*setSliderStyle)(CJMP_ArkUINodeHandle node, CJMP_ArkUI_Int32 value);
-    void (*resetSliderValue)(CJMP_ArkUINodeHandle node);
-    void (*resetMinLabel)(CJMP_ArkUINodeHandle node);
-    void (*resetMaxLabel)(CJMP_ArkUINodeHandle node);
-    void (*resetDirection)(CJMP_ArkUINodeHandle node);
-    void (*resetStep)(CJMP_ArkUINodeHandle node);
-    void (*resetReverse)(CJMP_ArkUINodeHandle node);
-    void (*resetSliderStyle)(CJMP_ArkUINodeHandle node);
-    void (*setSliderBlockImage)(CJMP_ArkUINodeHandle node, ArkUI_CharPtr src, ArkUI_CharPtr bundle, ArkUI_CharPtr module);
-    void (*resetSliderBlockImage)(CJMP_ArkUINodeHandle node);
+    void (*setShowTips)(ArkUINodeHandle node, ArkUI_Bool isShow, ArkUI_CharPtr value);
+    void (*resetShowTips)(ArkUINodeHandle node);
+    void (*setSliderStepSize)(ArkUINodeHandle node, ArkUI_Float32 value, ArkUI_Int32 unit);
+    void (*resetSliderStepSize)(ArkUINodeHandle node);
+    void (*setBlockSize)(ArkUINodeHandle node, ArkUI_Float32 widthVal, ArkUI_Int32 widthUnit, ArkUI_Float32 heightVal,
+        ArkUI_Int32 heightUnit);
+    void (*resetBlockSize)(ArkUINodeHandle node);
+    void (*setTrackBorderRadius)(ArkUINodeHandle node, ArkUI_Float32 value, ArkUI_Int32 unit);
+    void (*resetTrackBorderRadius)(ArkUINodeHandle node);
+    void (*setStepColor)(ArkUINodeHandle node, ArkUI_Uint32 color);
+    void (*resetStepColor)(ArkUINodeHandle node);
+    void (*setBlockBorderColor)(ArkUINodeHandle node, ArkUI_Uint32 color);
+    void (*resetBlockBorderColor)(ArkUINodeHandle node);
+    void (*setBlockBorderWidth)(ArkUINodeHandle node, ArkUI_Float32 value, ArkUI_Int32 unit);
+    void (*resetBlockBorderWidth)(ArkUINodeHandle node);
+    void (*setBlockColor)(ArkUINodeHandle node, ArkUI_Uint32 color);
+    void (*resetBlockColor)(ArkUINodeHandle node);
+    void (*setTrackBackgroundColor)(ArkUINodeHandle node, ArkUI_Uint32 color);
+    void (*resetTrackBackgroundColor)(ArkUINodeHandle node);
+    void (*setSelectColor)(ArkUINodeHandle node, ArkUI_Uint32 color);
+    void (*resetSelectColor)(ArkUINodeHandle node);
+    void (*setShowSteps)(ArkUINodeHandle node, ArkUI_Bool showSteps);
+    void (*resetShowSteps)(ArkUINodeHandle node);
+    void (*setThickness)(ArkUINodeHandle node, ArkUI_Float32 value, ArkUI_Int32 unit);
+    void (*resetThickness)(ArkUINodeHandle node);
+    void (*setSliderValue)(ArkUINodeHandle node, ArkUI_Float32 value);
+    void (*setMinLabel)(ArkUINodeHandle node, ArkUI_Float32 value);
+    void (*setMaxLabel)(ArkUINodeHandle node, ArkUI_Float32 value);
+    void (*setDirection)(ArkUINodeHandle node, ArkUI_Int32 value);
+    void (*setStep)(ArkUINodeHandle node, ArkUI_Float32 value);
+    void (*setReverse)(ArkUINodeHandle node, ArkUI_Int32 value);
+    void (*setSliderStyle)(ArkUINodeHandle node, ArkUI_Int32 value);
+    void (*resetSliderValue)(ArkUINodeHandle node);
+    void (*resetMinLabel)(ArkUINodeHandle node);
+    void (*resetMaxLabel)(ArkUINodeHandle node);
+    void (*resetDirection)(ArkUINodeHandle node);
+    void (*resetStep)(ArkUINodeHandle node);
+    void (*resetReverse)(ArkUINodeHandle node);
+    void (*resetSliderStyle)(ArkUINodeHandle node);
+    void (*setSliderBlockImage)(ArkUINodeHandle node, ArkUI_CharPtr src, ArkUI_CharPtr bundle, ArkUI_CharPtr module);
+    void (*resetSliderBlockImage)(ArkUINodeHandle node);
     void (*setSliderBlockPath)(
-        CJMP_ArkUINodeHandle node, ArkUI_CharPtr type, const ArkUI_Float32 (*attribute)[2], ArkUI_CharPtr commands);
+        ArkUINodeHandle node, ArkUI_CharPtr type, const ArkUI_Float32 (*attribute)[2], ArkUI_CharPtr commands);
     void (*setSliderBlockShape)(
-        CJMP_ArkUINodeHandle node, ArkUI_CharPtr type, const ArkUI_Float32* attribute, CJMP_ArkUI_Int32 length);
-    void (*resetSliderBlockShape)(CJMP_ArkUINodeHandle node);
-    void (*setSliderBlockType)(CJMP_ArkUINodeHandle node, CJMP_ArkUI_Int32 value);
-    void (*resetSliderBlockType)(CJMP_ArkUINodeHandle node);
-    void (*setSliderValidSlideRange)(CJMP_ArkUINodeHandle node, ArkUI_Float32 from, ArkUI_Float32 to);
-    void (*resetSliderValidSlideRange)(CJMP_ArkUINodeHandle node);
-    void (*setSelectedBorderRadius)(CJMP_ArkUINodeHandle node, ArkUI_Float32 value, CJMP_ArkUI_Int32 unit);
-    void (*resetSelectedBorderRadius)(CJMP_ArkUINodeHandle node);
-    void (*setInteractionMode)(CJMP_ArkUINodeHandle node, CJMP_ArkUI_Int32 value);
-    void (*resetInteractionMode)(CJMP_ArkUINodeHandle node);
-    void (*setMinResponsiveDistance)(CJMP_ArkUINodeHandle node, ArkUI_Float32 value);
-    void (*resetMinResponsiveDistance)(CJMP_ArkUINodeHandle node);
+        ArkUINodeHandle node, ArkUI_CharPtr type, const ArkUI_Float32* attribute, ArkUI_Int32 length);
+    void (*resetSliderBlockShape)(ArkUINodeHandle node);
+    void (*setSliderBlockType)(ArkUINodeHandle node, ArkUI_Int32 value);
+    void (*resetSliderBlockType)(ArkUINodeHandle node);
+    void (*setSliderValidSlideRange)(ArkUINodeHandle node, ArkUI_Float32 from, ArkUI_Float32 to);
+    void (*resetSliderValidSlideRange)(ArkUINodeHandle node);
+    void (*setSelectedBorderRadius)(ArkUINodeHandle node, ArkUI_Float32 value, ArkUI_Int32 unit);
+    void (*resetSelectedBorderRadius)(ArkUINodeHandle node);
+    void (*setInteractionMode)(ArkUINodeHandle node, ArkUI_Int32 value);
+    void (*resetInteractionMode)(ArkUINodeHandle node);
+    void (*setMinResponsiveDistance)(ArkUINodeHandle node, ArkUI_Float32 value);
+    void (*resetMinResponsiveDistance)(ArkUINodeHandle node);
 
-    ArkUI_Uint32 (*getBlockColor)(CJMP_ArkUINodeHandle node);
-    ArkUI_Uint32 (*getTrackBackgroundColor)(CJMP_ArkUINodeHandle node);
-    ArkUI_Uint32 (*getSelectColor)(CJMP_ArkUINodeHandle node);
-    ArkUI_Bool (*getShowSteps)(CJMP_ArkUINodeHandle node);
-    CJMP_ArkUI_Int32 (*getBlockType)(CJMP_ArkUINodeHandle node);
-    ArkUI_Float32 (*getSliderValue)(CJMP_ArkUINodeHandle node);
-    ArkUI_Float32 (*getMinLabel)(CJMP_ArkUINodeHandle node);
-    ArkUI_Float32 (*getMaxLabel)(CJMP_ArkUINodeHandle node);
-    CJMP_ArkUI_Int32 (*getDirection)(CJMP_ArkUINodeHandle node);
-    ArkUI_Float32 (*getStep)(CJMP_ArkUINodeHandle node);
-    ArkUI_Bool (*getReverse)(CJMP_ArkUINodeHandle node);
-    CJMP_ArkUI_Int32 (*getSliderStyle)(CJMP_ArkUINodeHandle node);
-    ArkUI_CharPtr (*getBlockImageValue)(CJMP_ArkUINodeHandle node);
-    ArkUI_CharPtr (*getSliderBlockShape)(CJMP_ArkUINodeHandle node, ArkUI_Float32 (*value)[5]);
-    ArkUI_Float32 (*getThickness)(CJMP_ArkUINodeHandle node, CJMP_ArkUI_Int32 unit);
-    ArkUISliderValidSlideRange (*getSliderValidSlideRange)(CJMP_ArkUINodeHandle node);
+    ArkUI_Uint32 (*getBlockColor)(ArkUINodeHandle node);
+    ArkUI_Uint32 (*getTrackBackgroundColor)(ArkUINodeHandle node);
+    ArkUI_Uint32 (*getSelectColor)(ArkUINodeHandle node);
+    ArkUI_Bool (*getShowSteps)(ArkUINodeHandle node);
+    ArkUI_Int32 (*getBlockType)(ArkUINodeHandle node);
+    ArkUI_Float32 (*getSliderValue)(ArkUINodeHandle node);
+    ArkUI_Float32 (*getMinLabel)(ArkUINodeHandle node);
+    ArkUI_Float32 (*getMaxLabel)(ArkUINodeHandle node);
+    ArkUI_Int32 (*getDirection)(ArkUINodeHandle node);
+    ArkUI_Float32 (*getStep)(ArkUINodeHandle node);
+    ArkUI_Bool (*getReverse)(ArkUINodeHandle node);
+    ArkUI_Int32 (*getSliderStyle)(ArkUINodeHandle node);
+    ArkUI_CharPtr (*getBlockImageValue)(ArkUINodeHandle node);
+    ArkUI_CharPtr (*getSliderBlockShape)(ArkUINodeHandle node, ArkUI_Float32 (*value)[5]);
+    ArkUI_Float32 (*getThickness)(ArkUINodeHandle node, ArkUI_Int32 unit);
+    ArkUISliderValidSlideRange (*getSliderValidSlideRange)(ArkUINodeHandle node);
 };
 
 struct CJUIProgressModifier {
-    void (*setProgressValue)(CJMP_ArkUINodeHandle node, ArkUI_Float32 value);
-    void (*resetProgressValue)(CJMP_ArkUINodeHandle node);
+    void (*setProgressValue)(ArkUINodeHandle node, ArkUI_Float32 value);
+    void (*resetProgressValue)(ArkUINodeHandle node);
     void (*setProgressGradientColor)(
-        CJMP_ArkUINodeHandle node, const struct ArkUIGradientType* gradient, CJMP_ArkUI_Int32 length);
-    void (*setProgressColor)(CJMP_ArkUINodeHandle node, ArkUI_Uint32 color);
-    void (*resetProgressColor)(CJMP_ArkUINodeHandle node);
-    void (*setProgressStyle)(CJMP_ArkUINodeHandle node, ArkUIProgressStyle* value);
-    void (*resetProgressStyle)(CJMP_ArkUINodeHandle node);
-    void (*setProgressBackgroundColor)(CJMP_ArkUINodeHandle node, ArkUI_Uint32 color);
-    void (*resetProgressBackgroundColor)(CJMP_ArkUINodeHandle node);
-    void (*setProgressTotal)(CJMP_ArkUINodeHandle node, ArkUI_Float32 value);
-    void (*setProgressType)(CJMP_ArkUINodeHandle node, CJMP_ArkUI_Int32 type);
-    void (*resetProgressType)(CJMP_ArkUINodeHandle node);
+        ArkUINodeHandle node, const struct ArkUIGradientType* gradient, ArkUI_Int32 length);
+    void (*setProgressColor)(ArkUINodeHandle node, ArkUI_Uint32 color);
+    void (*resetProgressColor)(ArkUINodeHandle node);
+    void (*setProgressStyle)(ArkUINodeHandle node, ArkUIProgressStyle* value);
+    void (*resetProgressStyle)(ArkUINodeHandle node);
+    void (*setProgressBackgroundColor)(ArkUINodeHandle node, ArkUI_Uint32 color);
+    void (*resetProgressBackgroundColor)(ArkUINodeHandle node);
+    void (*setProgressTotal)(ArkUINodeHandle node, ArkUI_Float32 value);
+    void (*setProgressType)(ArkUINodeHandle node, ArkUI_Int32 type);
+    void (*resetProgressType)(ArkUINodeHandle node);
 
-    ArkUI_Float32 (*getProgressValue)(CJMP_ArkUINodeHandle node);
-    ArkUI_Float32 (*getProgressTotal)(CJMP_ArkUINodeHandle node);
-    CJMP_ArkUI_Int32 (*getProgressType)(CJMP_ArkUINodeHandle node);
-    ArkUI_Uint32 (*getProgressColor)(CJMP_ArkUINodeHandle node);
+    ArkUI_Float32 (*getProgressValue)(ArkUINodeHandle node);
+    ArkUI_Float32 (*getProgressTotal)(ArkUINodeHandle node);
+    ArkUI_Int32 (*getProgressType)(ArkUINodeHandle node);
+    ArkUI_Uint32 (*getProgressColor)(ArkUINodeHandle node);
     void (*setProgressInitialize)(
-        CJMP_ArkUINodeHandle node, ArkUI_Float32 value, ArkUI_Float32 total, CJMP_ArkUI_Int32 progressStyle);
-    void (*resetProgressInitialize)(CJMP_ArkUINodeHandle node);
+        ArkUINodeHandle node, ArkUI_Float32 value, ArkUI_Float32 total, ArkUI_Int32 progressStyle);
+    void (*resetProgressInitialize)(ArkUINodeHandle node);
 };
 
 struct CJUIPluginModifier {
-    void (*setPluginWidth)(CJMP_ArkUINodeHandle node, ArkUI_Float32 widthVal, CJMP_ArkUI_Int32 widthUnit);
-    void (*setPluginHeight)(CJMP_ArkUINodeHandle node, ArkUI_Float32 heightVal, CJMP_ArkUI_Int32 heightUnit);
-    void (*setPluginSize)(CJMP_ArkUINodeHandle node, ArkUI_Float32 widthVal, ArkUI_Float32 heightVal, CJMP_ArkUI_Int32 widthUnit,
-        CJMP_ArkUI_Int32 heightUnit);
-    void (*resetPluginWidth)(CJMP_ArkUINodeHandle node);
-    void (*resetPluginHeight)(CJMP_ArkUINodeHandle node);
-    void (*resetPluginSize)(CJMP_ArkUINodeHandle node);
+    void (*setPluginWidth)(ArkUINodeHandle node, ArkUI_Float32 widthVal, ArkUI_Int32 widthUnit);
+    void (*setPluginHeight)(ArkUINodeHandle node, ArkUI_Float32 heightVal, ArkUI_Int32 heightUnit);
+    void (*setPluginSize)(ArkUINodeHandle node, ArkUI_Float32 widthVal, ArkUI_Float32 heightVal, ArkUI_Int32 widthUnit,
+        ArkUI_Int32 heightUnit);
+    void (*resetPluginWidth)(ArkUINodeHandle node);
+    void (*resetPluginHeight)(ArkUINodeHandle node);
+    void (*resetPluginSize)(ArkUINodeHandle node);
 };
 
 struct CJUINavDestinationModifier {
-    void (*setHideTitleBar)(CJMP_ArkUINodeHandle node, ArkUI_Bool hideTitle);
-    void (*resetHideTitleBar)(CJMP_ArkUINodeHandle node);
-    void (*setNavDestinationMode)(CJMP_ArkUINodeHandle node, CJMP_ArkUI_Int32 value);
-    void (*resetNavDestinationMode)(CJMP_ArkUINodeHandle node);
-    void (*setIgnoreLayoutSafeArea)(CJMP_ArkUINodeHandle node, ArkUI_CharPtr typeStr, ArkUI_CharPtr edgesStr);
-    void (*resetIgnoreLayoutSafeArea)(CJMP_ArkUINodeHandle node);
+    void (*setHideTitleBar)(ArkUINodeHandle node, ArkUI_Bool hideTitle);
+    void (*resetHideTitleBar)(ArkUINodeHandle node);
+    void (*setNavDestinationMode)(ArkUINodeHandle node, ArkUI_Int32 value);
+    void (*resetNavDestinationMode)(ArkUINodeHandle node);
+    void (*setIgnoreLayoutSafeArea)(ArkUINodeHandle node, ArkUI_CharPtr typeStr, ArkUI_CharPtr edgesStr);
+    void (*resetIgnoreLayoutSafeArea)(ArkUINodeHandle node);
 };
 
 struct CJUITextAreaModifier {
-    void (*setTextAreaStyle)(CJMP_ArkUINodeHandle node, CJMP_ArkUI_Int32 style);
-    void (*resetTextAreaStyle)(CJMP_ArkUINodeHandle node);
-    void (*setTextAreaSelectionMenuHidden)(CJMP_ArkUINodeHandle node, ArkUI_Uint32 contextMenuHidden);
-    void (*resetTextAreaSelectionMenuHidden)(CJMP_ArkUINodeHandle node);
-    void (*setTextAreaMaxLines)(CJMP_ArkUINodeHandle node, ArkUI_Uint32 maxLine);
-    void (*resetTextAreaMaxLines)(CJMP_ArkUINodeHandle node);
-    void (*setTextAreaCopyOption)(CJMP_ArkUINodeHandle node, CJMP_ArkUI_Int32 copyOptions);
-    void (*resetTextAreaCopyOption)(CJMP_ArkUINodeHandle node);
-    void (*setTextAreaPlaceholderColor)(CJMP_ArkUINodeHandle node, ArkUI_Uint32 color);
-    void (*resetTextAreaPlaceholderColor)(CJMP_ArkUINodeHandle node);
-    void (*setTextAreaTextAlign)(CJMP_ArkUINodeHandle node, CJMP_ArkUI_Int32 value);
-    void (*resetTextAreaTextAlign)(CJMP_ArkUINodeHandle node);
-    void (*setTextAreaPlaceholderFont)(CJMP_ArkUINodeHandle node, const struct ArkUIResourceLength* size,
-        ArkUI_CharPtr weight, ArkUI_CharPtr family, CJMP_ArkUI_Int32 style);
-    void (*resetTextAreaPlaceholderFont)(CJMP_ArkUINodeHandle node);
-    void (*setTextAreaBarState)(CJMP_ArkUINodeHandle node, ArkUI_Uint32 barStateValue);
-    void (*resetTextAreaBarState)(CJMP_ArkUINodeHandle node);
-    void (*setTextAreaEnableKeyboardOnFocus)(CJMP_ArkUINodeHandle node, ArkUI_Uint32 keyboardOnFocusValue);
-    void (*resetTextAreaEnableKeyboardOnFocus)(CJMP_ArkUINodeHandle node);
-    void (*setTextAreaFontFamily)(CJMP_ArkUINodeHandle node, ArkUI_CharPtr fontFamily);
-    void (*resetTextAreaFontFamily)(CJMP_ArkUINodeHandle node);
-    void (*setTextAreaShowCounter)(CJMP_ArkUINodeHandle node, ArkUI_Uint32 value);
-    void (*resetTextAreaShowCounter)(CJMP_ArkUINodeHandle node);
-    void (*setTextAreaCaretColor)(CJMP_ArkUINodeHandle node, ArkUI_Uint32 color);
-    void (*resetTextAreaCaretColor)(CJMP_ArkUINodeHandle node);
-    void (*setTextAreaMaxLength)(CJMP_ArkUINodeHandle node, CJMP_ArkUI_Int32 value);
-    void (*resetTextAreaMaxLength)(CJMP_ArkUINodeHandle node);
-    void (*setTextAreaFontColor)(CJMP_ArkUINodeHandle node, ArkUI_Uint32 color);
-    void (*resetTextAreaFontColor)(CJMP_ArkUINodeHandle node);
-    void (*setTextAreaFontStyle)(CJMP_ArkUINodeHandle node, ArkUI_Uint32 value);
-    void (*resetTextAreaFontStyle)(CJMP_ArkUINodeHandle node);
-    void (*setTextAreaFontWeight)(CJMP_ArkUINodeHandle node, CJMP_ArkUI_Int32 fontWeight);
-    void (*resetTextAreaFontWeight)(CJMP_ArkUINodeHandle node);
-    void (*setTextAreaFontSize)(CJMP_ArkUINodeHandle node, const struct ArkUIResourceLength* size);
-    void (*resetTextAreaFontSize)(CJMP_ArkUINodeHandle node);
-    void (*setCounterType)(CJMP_ArkUINodeHandle node, CJMP_ArkUI_Int32 value);
-    void (*setTextAreaPlaceholderString)(CJMP_ArkUINodeHandle node, ArkUI_CharPtr value);
-    void (*setTextAreaTextString)(CJMP_ArkUINodeHandle node, ArkUI_CharPtr value);
-    void (*stopTextAreaTextEditing)(CJMP_ArkUINodeHandle node);
-    void (*setTextAreaFontWeightStr)(CJMP_ArkUINodeHandle node, ArkUI_CharPtr fontWeight);
-    void (*setTextAreaPlaceholderFontEnum)(CJMP_ArkUINodeHandle node, const struct ArkUIResourceLength* size,
-        CJMP_ArkUI_Int32 weight, ArkUI_CharPtr family, CJMP_ArkUI_Int32 style);
-    ArkUI_CharPtr (*getTextAreaPlaceholder)(CJMP_ArkUINodeHandle node);
-    ArkUI_CharPtr (*getTextAreaText)(CJMP_ArkUINodeHandle node);
-    ArkUI_Uint32 (*getTextAreaCaretColor)(CJMP_ArkUINodeHandle node);
-    ArkUI_Uint32 (*getTextAreaMaxLength)(CJMP_ArkUINodeHandle node);
-    ArkUI_Uint32 (*getTextAreaPlaceholderColor)(CJMP_ArkUINodeHandle node);
-    void (*getTextAreaPlaceholderFont)(CJMP_ArkUINodeHandle node, ArkUITextFont* font);
-    ArkUI_Bool (*getTextAreaEditing)(CJMP_ArkUINodeHandle node);
-    void (*setTextAreaBackgroundColor)(CJMP_ArkUINodeHandle node, ArkUI_Uint32 color);
-    void (*resetTextAreaBackgroundColor)(CJMP_ArkUINodeHandle node);
-    void (*setTextAreaType)(CJMP_ArkUINodeHandle node, CJMP_ArkUI_Int32 type);
-    void (*resetTextAreaType)(CJMP_ArkUINodeHandle node);
-    CJMP_ArkUI_Int32 (*getTextAreaType)(CJMP_ArkUINodeHandle node);
-    CJMP_ArkUI_Int32 (*getTextAreaTextAlign)(CJMP_ArkUINodeHandle node);
+    void (*setTextAreaStyle)(ArkUINodeHandle node, ArkUI_Int32 style);
+    void (*resetTextAreaStyle)(ArkUINodeHandle node);
+    void (*setTextAreaSelectionMenuHidden)(ArkUINodeHandle node, ArkUI_Uint32 contextMenuHidden);
+    void (*resetTextAreaSelectionMenuHidden)(ArkUINodeHandle node);
+    void (*setTextAreaMaxLines)(ArkUINodeHandle node, ArkUI_Uint32 maxLine);
+    void (*resetTextAreaMaxLines)(ArkUINodeHandle node);
+    void (*setTextAreaCopyOption)(ArkUINodeHandle node, ArkUI_Int32 copyOptions);
+    void (*resetTextAreaCopyOption)(ArkUINodeHandle node);
+    void (*setTextAreaPlaceholderColor)(ArkUINodeHandle node, ArkUI_Uint32 color);
+    void (*resetTextAreaPlaceholderColor)(ArkUINodeHandle node);
+    void (*setTextAreaTextAlign)(ArkUINodeHandle node, ArkUI_Int32 value);
+    void (*resetTextAreaTextAlign)(ArkUINodeHandle node);
+    void (*setTextAreaPlaceholderFont)(ArkUINodeHandle node, const struct ArkUIResourceLength* size,
+        ArkUI_CharPtr weight, ArkUI_CharPtr family, ArkUI_Int32 style);
+    void (*resetTextAreaPlaceholderFont)(ArkUINodeHandle node);
+    void (*setTextAreaBarState)(ArkUINodeHandle node, ArkUI_Uint32 barStateValue);
+    void (*resetTextAreaBarState)(ArkUINodeHandle node);
+    void (*setTextAreaEnableKeyboardOnFocus)(ArkUINodeHandle node, ArkUI_Uint32 keyboardOnFocusValue);
+    void (*resetTextAreaEnableKeyboardOnFocus)(ArkUINodeHandle node);
+    void (*setTextAreaFontFamily)(ArkUINodeHandle node, ArkUI_CharPtr fontFamily);
+    void (*resetTextAreaFontFamily)(ArkUINodeHandle node);
+    void (*setTextAreaShowCounter)(ArkUINodeHandle node, ArkUI_Uint32 value);
+    void (*resetTextAreaShowCounter)(ArkUINodeHandle node);
+    void (*setTextAreaCaretColor)(ArkUINodeHandle node, ArkUI_Uint32 color);
+    void (*resetTextAreaCaretColor)(ArkUINodeHandle node);
+    void (*setTextAreaMaxLength)(ArkUINodeHandle node, ArkUI_Int32 value);
+    void (*resetTextAreaMaxLength)(ArkUINodeHandle node);
+    void (*setTextAreaFontColor)(ArkUINodeHandle node, ArkUI_Uint32 color);
+    void (*resetTextAreaFontColor)(ArkUINodeHandle node);
+    void (*setTextAreaFontStyle)(ArkUINodeHandle node, ArkUI_Uint32 value);
+    void (*resetTextAreaFontStyle)(ArkUINodeHandle node);
+    void (*setTextAreaFontWeight)(ArkUINodeHandle node, ArkUI_Int32 fontWeight);
+    void (*resetTextAreaFontWeight)(ArkUINodeHandle node);
+    void (*setTextAreaFontSize)(ArkUINodeHandle node, const struct ArkUIResourceLength* size);
+    void (*resetTextAreaFontSize)(ArkUINodeHandle node);
+    void (*setCounterType)(ArkUINodeHandle node, ArkUI_Int32 value);
+    void (*setTextAreaPlaceholderString)(ArkUINodeHandle node, ArkUI_CharPtr value);
+    void (*setTextAreaTextString)(ArkUINodeHandle node, ArkUI_CharPtr value);
+    void (*stopTextAreaTextEditing)(ArkUINodeHandle node);
+    void (*setTextAreaFontWeightStr)(ArkUINodeHandle node, ArkUI_CharPtr fontWeight);
+    void (*setTextAreaPlaceholderFontEnum)(ArkUINodeHandle node, const struct ArkUIResourceLength* size,
+        ArkUI_Int32 weight, ArkUI_CharPtr family, ArkUI_Int32 style);
+    ArkUI_CharPtr (*getTextAreaPlaceholder)(ArkUINodeHandle node);
+    ArkUI_CharPtr (*getTextAreaText)(ArkUINodeHandle node);
+    ArkUI_Uint32 (*getTextAreaCaretColor)(ArkUINodeHandle node);
+    ArkUI_Uint32 (*getTextAreaMaxLength)(ArkUINodeHandle node);
+    ArkUI_Uint32 (*getTextAreaPlaceholderColor)(ArkUINodeHandle node);
+    void (*getTextAreaPlaceholderFont)(ArkUINodeHandle node, ArkUITextFont* font);
+    ArkUI_Bool (*getTextAreaEditing)(ArkUINodeHandle node);
+    void (*setTextAreaBackgroundColor)(ArkUINodeHandle node, ArkUI_Uint32 color);
+    void (*resetTextAreaBackgroundColor)(ArkUINodeHandle node);
+    void (*setTextAreaType)(ArkUINodeHandle node, ArkUI_Int32 type);
+    void (*resetTextAreaType)(ArkUINodeHandle node);
+    ArkUI_Int32 (*getTextAreaType)(ArkUINodeHandle node);
+    ArkUI_Int32 (*getTextAreaTextAlign)(ArkUINodeHandle node);
     void (*setTextAreaShowCounterOptions)(
-        CJMP_ArkUINodeHandle node, CJMP_ArkUI_Int32 open, CJMP_ArkUI_Int32 thresholdPercentage, CJMP_ArkUI_Int32 highlightBorder);
-    void (*resetTextAreaShowCounterOptions)(CJMP_ArkUINodeHandle node);
-    void (*getTextAreaShowCounterOptions)(CJMP_ArkUINodeHandle node, ArkUIShowCountOptions* options);
-    void (*setTextAreaDecoration)(CJMP_ArkUINodeHandle node, CJMP_ArkUI_Int32 decoration, ArkUI_Uint32 color, CJMP_ArkUI_Int32 style);
-    void (*resetTextAreaDecoration)(CJMP_ArkUINodeHandle node);
-    void (*setTextAreaLetterSpacing)(CJMP_ArkUINodeHandle node, ArkUI_Float32 value, CJMP_ArkUI_Int32 unit);
-    void (*resetTextAreaLetterSpacing)(CJMP_ArkUINodeHandle node);
-    void (*setTextAreaLineHeight)(CJMP_ArkUINodeHandle node, ArkUI_Float32 value, CJMP_ArkUI_Int32 unit);
-    void (*resetTextAreaLineHeight)(CJMP_ArkUINodeHandle node);
-    void (*setTextAreaFontFeature)(CJMP_ArkUINodeHandle node, ArkUI_CharPtr value);
-    void (*resetTextAreaFontFeature)(CJMP_ArkUINodeHandle node);
-    void (*setTextAreaWordBreak)(CJMP_ArkUINodeHandle node, ArkUI_Uint32 wordBreak);
-    void (*resetTextAreaWordBreak)(CJMP_ArkUINodeHandle node);
-    void (*setTextAreaAdaptMinFontSize)(CJMP_ArkUINodeHandle node, ArkUI_Float32 value, CJMP_ArkUI_Int32 unit);
-    void (*resetTextAreaAdaptMinFontSize)(CJMP_ArkUINodeHandle node);
-    void (*setTextAreaAdaptMaxFontSize)(CJMP_ArkUINodeHandle node, ArkUI_Float32 value, CJMP_ArkUI_Int32 unit);
-    void (*resetTextAreaAdaptMaxFontSize)(CJMP_ArkUINodeHandle node);
-    void (*setTextAreaHeightAdaptivePolicy)(CJMP_ArkUINodeHandle node, CJMP_ArkUI_Int32 value);
-    void (*resetTextAreaHeightAdaptivePolicy)(CJMP_ArkUINodeHandle node);
-    void (*setTextAreaSelectedBackgroundColor)(CJMP_ArkUINodeHandle node, ArkUI_Uint32 color);
-    void (*resetTextAreaSelectedBackgroundColor)(CJMP_ArkUINodeHandle node);
-    void (*setTextAreaCaretStyle)(CJMP_ArkUINodeHandle node, ArkUI_Float32 value, CJMP_ArkUI_Int32 unit, ArkUI_Uint32 caretColor);
-    void (*resetTextAreaCaretStyle)(CJMP_ArkUINodeHandle node);
-    void (*setTextAreaTextOverflow)(CJMP_ArkUINodeHandle node, CJMP_ArkUI_Int32 value);
-    void (*resetTextAreaTextOverflow)(CJMP_ArkUINodeHandle node);
-    void (*setTextAreaTextIndent)(CJMP_ArkUINodeHandle node, ArkUI_Float32 value, CJMP_ArkUI_Int32 unit);
-    void (*resetTextAreaTextIndent)(CJMP_ArkUINodeHandle node);
-    void (*setTextAreaLineSpacing)(CJMP_ArkUINodeHandle node, ArkUI_Float32 value, CJMP_ArkUI_Int32 unit);
-    void (*resetTextAreaLineSpacing)(CJMP_ArkUINodeHandle node);
-    ArkUI_Bool (*getTextAreaSelectionMenuHidden)(CJMP_ArkUINodeHandle node);
-    ArkUI_Float32 (*getTextAreaAdaptMinFontSize)(CJMP_ArkUINodeHandle node);
-    ArkUI_Float32 (*getTextAreaAdaptMaxFontSize)(CJMP_ArkUINodeHandle node);
-    ArkUI_Float32 (*getTextAreaLineHeight)(CJMP_ArkUINodeHandle node);
-    CJMP_ArkUI_Int32 (*getTextAreaMaxLines)(CJMP_ArkUINodeHandle node);
-    void (*setTextAreaPadding)(CJMP_ArkUINodeHandle node, const struct ArkUISizeType* top, const struct ArkUISizeType* right,
+        ArkUINodeHandle node, ArkUI_Int32 open, ArkUI_Int32 thresholdPercentage, ArkUI_Int32 highlightBorder);
+    void (*resetTextAreaShowCounterOptions)(ArkUINodeHandle node);
+    void (*getTextAreaShowCounterOptions)(ArkUINodeHandle node, ArkUIShowCountOptions* options);
+    void (*setTextAreaDecoration)(ArkUINodeHandle node, ArkUI_Int32 decoration, ArkUI_Uint32 color, ArkUI_Int32 style);
+    void (*resetTextAreaDecoration)(ArkUINodeHandle node);
+    void (*setTextAreaLetterSpacing)(ArkUINodeHandle node, ArkUI_Float32 value, ArkUI_Int32 unit);
+    void (*resetTextAreaLetterSpacing)(ArkUINodeHandle node);
+    void (*setTextAreaLineHeight)(ArkUINodeHandle node, ArkUI_Float32 value, ArkUI_Int32 unit);
+    void (*resetTextAreaLineHeight)(ArkUINodeHandle node);
+    void (*setTextAreaFontFeature)(ArkUINodeHandle node, ArkUI_CharPtr value);
+    void (*resetTextAreaFontFeature)(ArkUINodeHandle node);
+    void (*setTextAreaWordBreak)(ArkUINodeHandle node, ArkUI_Uint32 wordBreak);
+    void (*resetTextAreaWordBreak)(ArkUINodeHandle node);
+    void (*setTextAreaAdaptMinFontSize)(ArkUINodeHandle node, ArkUI_Float32 value, ArkUI_Int32 unit);
+    void (*resetTextAreaAdaptMinFontSize)(ArkUINodeHandle node);
+    void (*setTextAreaAdaptMaxFontSize)(ArkUINodeHandle node, ArkUI_Float32 value, ArkUI_Int32 unit);
+    void (*resetTextAreaAdaptMaxFontSize)(ArkUINodeHandle node);
+    void (*setTextAreaHeightAdaptivePolicy)(ArkUINodeHandle node, ArkUI_Int32 value);
+    void (*resetTextAreaHeightAdaptivePolicy)(ArkUINodeHandle node);
+    void (*setTextAreaSelectedBackgroundColor)(ArkUINodeHandle node, ArkUI_Uint32 color);
+    void (*resetTextAreaSelectedBackgroundColor)(ArkUINodeHandle node);
+    void (*setTextAreaCaretStyle)(ArkUINodeHandle node, ArkUI_Float32 value, ArkUI_Int32 unit, ArkUI_Uint32 caretColor);
+    void (*resetTextAreaCaretStyle)(ArkUINodeHandle node);
+    void (*setTextAreaTextOverflow)(ArkUINodeHandle node, ArkUI_Int32 value);
+    void (*resetTextAreaTextOverflow)(ArkUINodeHandle node);
+    void (*setTextAreaTextIndent)(ArkUINodeHandle node, ArkUI_Float32 value, ArkUI_Int32 unit);
+    void (*resetTextAreaTextIndent)(ArkUINodeHandle node);
+    void (*setTextAreaLineSpacing)(ArkUINodeHandle node, ArkUI_Float32 value, ArkUI_Int32 unit);
+    void (*resetTextAreaLineSpacing)(ArkUINodeHandle node);
+    ArkUI_Bool (*getTextAreaSelectionMenuHidden)(ArkUINodeHandle node);
+    ArkUI_Float32 (*getTextAreaAdaptMinFontSize)(ArkUINodeHandle node);
+    ArkUI_Float32 (*getTextAreaAdaptMaxFontSize)(ArkUINodeHandle node);
+    ArkUI_Float32 (*getTextAreaLineHeight)(ArkUINodeHandle node);
+    ArkUI_Int32 (*getTextAreaMaxLines)(ArkUINodeHandle node);
+    void (*setTextAreaPadding)(ArkUINodeHandle node, const struct ArkUISizeType* top, const struct ArkUISizeType* right,
         const struct ArkUISizeType* bottom, const struct ArkUISizeType* left);
-    void (*resetTextAreaPadding)(CJMP_ArkUINodeHandle node);
-    ArkUI_CharPtr (*getTextAreaFontFeature)(CJMP_ArkUINodeHandle node);
-    void (*setTextAreaOnChange)(CJMP_ArkUINodeHandle node, void* callback);
-    void (*resetTextAreaOnChange)(CJMP_ArkUINodeHandle node);
-    void (*setTextAreaEnterKeyType)(CJMP_ArkUINodeHandle node, CJMP_ArkUI_Int32 value);
-    void (*resetTextAreaEnterKeyType)(CJMP_ArkUINodeHandle node);
-    void (*setTextAreaInputFilter)(CJMP_ArkUINodeHandle node, ArkUI_CharPtr value, void* callback);
-    void (*resetTextAreaInputFilter)(CJMP_ArkUINodeHandle node);
-    void (*setTextAreaOnTextSelectionChange)(CJMP_ArkUINodeHandle node, void* callback);
-    void (*resetTextAreaOnTextSelectionChange)(CJMP_ArkUINodeHandle node);
-    void (*setTextAreaOnContentScroll)(CJMP_ArkUINodeHandle node, void* callback);
-    void (*resetTextAreaOnContentScroll)(CJMP_ArkUINodeHandle node);
-    void (*setTextAreaOnEditChange)(CJMP_ArkUINodeHandle node, void* callback);
-    void (*resetTextAreaOnEditChange)(CJMP_ArkUINodeHandle node);
-    void (*setTextAreaOnCopy)(CJMP_ArkUINodeHandle node, void* callback);
-    void (*resetTextAreaOnCopy)(CJMP_ArkUINodeHandle node);
-    void (*setTextAreaOnCut)(CJMP_ArkUINodeHandle node, void* callback);
-    void (*resetTextAreaOnCut)(CJMP_ArkUINodeHandle node);
-    void (*setTextAreaOnPaste)(CJMP_ArkUINodeHandle node, void* callback);
-    void (*resetTextAreaOnPaste)(CJMP_ArkUINodeHandle node);
-    void (*setTextAreaLineBreakStrategy)(CJMP_ArkUINodeHandle node, ArkUI_Uint32 lineBreakStrategy);
-    void (*resetTextAreaLineBreakStrategy)(CJMP_ArkUINodeHandle node);
-    void (*setTextAreaOnSubmitWithEvent)(CJMP_ArkUINodeHandle node, void* callback);
-    void (*resetTextAreaOnSubmitWithEvent)(CJMP_ArkUINodeHandle node);
-    void (*setTextAreaContentType)(CJMP_ArkUINodeHandle node, CJMP_ArkUI_Int32 contentType);
-    void (*resetTextAreaContentType)(CJMP_ArkUINodeHandle node);
-    void (*setTextAreaEnableAutoFill)(CJMP_ArkUINodeHandle node, ArkUI_Uint32 enableAutoFill);
-    void (*resetTextAreaEnableAutoFill)(CJMP_ArkUINodeHandle node);
-    void (*setTextAreaBorder)(CJMP_ArkUINodeHandle node, const ArkUI_Float32* values, CJMP_ArkUI_Int32 valuesSize,
-        const ArkUI_Uint32* colorAndStyle, CJMP_ArkUI_Int32 colorAndStyleSize);
-    void (*resetTextAreaBorder)(CJMP_ArkUINodeHandle node);
+    void (*resetTextAreaPadding)(ArkUINodeHandle node);
+    ArkUI_CharPtr (*getTextAreaFontFeature)(ArkUINodeHandle node);
+    void (*setTextAreaOnChange)(ArkUINodeHandle node, void* callback);
+    void (*resetTextAreaOnChange)(ArkUINodeHandle node);
+    void (*setTextAreaEnterKeyType)(ArkUINodeHandle node, ArkUI_Int32 value);
+    void (*resetTextAreaEnterKeyType)(ArkUINodeHandle node);
+    void (*setTextAreaInputFilter)(ArkUINodeHandle node, ArkUI_CharPtr value, void* callback);
+    void (*resetTextAreaInputFilter)(ArkUINodeHandle node);
+    void (*setTextAreaOnTextSelectionChange)(ArkUINodeHandle node, void* callback);
+    void (*resetTextAreaOnTextSelectionChange)(ArkUINodeHandle node);
+    void (*setTextAreaOnContentScroll)(ArkUINodeHandle node, void* callback);
+    void (*resetTextAreaOnContentScroll)(ArkUINodeHandle node);
+    void (*setTextAreaOnEditChange)(ArkUINodeHandle node, void* callback);
+    void (*resetTextAreaOnEditChange)(ArkUINodeHandle node);
+    void (*setTextAreaOnCopy)(ArkUINodeHandle node, void* callback);
+    void (*resetTextAreaOnCopy)(ArkUINodeHandle node);
+    void (*setTextAreaOnCut)(ArkUINodeHandle node, void* callback);
+    void (*resetTextAreaOnCut)(ArkUINodeHandle node);
+    void (*setTextAreaOnPaste)(ArkUINodeHandle node, void* callback);
+    void (*resetTextAreaOnPaste)(ArkUINodeHandle node);
+    void (*setTextAreaLineBreakStrategy)(ArkUINodeHandle node, ArkUI_Uint32 lineBreakStrategy);
+    void (*resetTextAreaLineBreakStrategy)(ArkUINodeHandle node);
+    void (*setTextAreaOnSubmitWithEvent)(ArkUINodeHandle node, void* callback);
+    void (*resetTextAreaOnSubmitWithEvent)(ArkUINodeHandle node);
+    void (*setTextAreaContentType)(ArkUINodeHandle node, ArkUI_Int32 contentType);
+    void (*resetTextAreaContentType)(ArkUINodeHandle node);
+    void (*setTextAreaEnableAutoFill)(ArkUINodeHandle node, ArkUI_Uint32 enableAutoFill);
+    void (*resetTextAreaEnableAutoFill)(ArkUINodeHandle node);
+    void (*setTextAreaBorder)(ArkUINodeHandle node, const ArkUI_Float32* values, ArkUI_Int32 valuesSize,
+        const ArkUI_Uint32* colorAndStyle, ArkUI_Int32 colorAndStyleSize);
+    void (*resetTextAreaBorder)(ArkUINodeHandle node);
     void (*setTextAreaBorderWidth)(
-        CJMP_ArkUINodeHandle node, const ArkUI_Float32* values, const CJMP_ArkUI_Int32* units, CJMP_ArkUI_Int32 length);
-    void (*resetTextAreaBorderWidth)(CJMP_ArkUINodeHandle node);
-    void (*setTextAreaBorderColor)(CJMP_ArkUINodeHandle node, ArkUI_Uint32 topColorInt, ArkUI_Uint32 rightColorInt,
+        ArkUINodeHandle node, const ArkUI_Float32* values, const ArkUI_Int32* units, ArkUI_Int32 length);
+    void (*resetTextAreaBorderWidth)(ArkUINodeHandle node);
+    void (*setTextAreaBorderColor)(ArkUINodeHandle node, ArkUI_Uint32 topColorInt, ArkUI_Uint32 rightColorInt,
         ArkUI_Uint32 bottomColorInt, ArkUI_Uint32 leftColorInt);
-    void (*resetTextAreaBorderColor)(CJMP_ArkUINodeHandle node);
-    void (*setTextAreaBorderStyle)(CJMP_ArkUINodeHandle node, const CJMP_ArkUI_Int32* styles, CJMP_ArkUI_Int32 length);
-    void (*resetTextAreaBorderStyle)(CJMP_ArkUINodeHandle node);
+    void (*resetTextAreaBorderColor)(ArkUINodeHandle node);
+    void (*setTextAreaBorderStyle)(ArkUINodeHandle node, const ArkUI_Int32* styles, ArkUI_Int32 length);
+    void (*resetTextAreaBorderStyle)(ArkUINodeHandle node);
     void (*setTextAreaBorderRadius)(
-        CJMP_ArkUINodeHandle node, const ArkUI_Float32* values, const CJMP_ArkUI_Int32* units, CJMP_ArkUI_Int32 length);
-    void (*resetTextAreaBorderRadius)(CJMP_ArkUINodeHandle node);
-    void (*setTextAreaMargin)(CJMP_ArkUINodeHandle node, const struct ArkUISizeType* top, const struct ArkUISizeType* right,
+        ArkUINodeHandle node, const ArkUI_Float32* values, const ArkUI_Int32* units, ArkUI_Int32 length);
+    void (*resetTextAreaBorderRadius)(ArkUINodeHandle node);
+    void (*setTextAreaMargin)(ArkUINodeHandle node, const struct ArkUISizeType* top, const struct ArkUISizeType* right,
         const struct ArkUISizeType* bottom, const struct ArkUISizeType* left);
-    void (*resetTextAreaMargin)(CJMP_ArkUINodeHandle node);
-    void (*getTextAreaMargin)(CJMP_ArkUINodeHandle node, ArkUI_Float32 (*values)[4], CJMP_ArkUI_Int32 length, CJMP_ArkUI_Int32 unit);
-    void (*setTextAreaCaret)(CJMP_ArkUINodeHandle node, ArkUI_Float32 value, CJMP_ArkUI_Int32 unit);
-    void (*setTextAreaOnWillInsert)(CJMP_ArkUINodeHandle node, ArkUI_Int64 callback);
-    void (*resetTextAreaOnWillInsert)(CJMP_ArkUINodeHandle node);
-    void (*setTextAreaOnDidInsert)(CJMP_ArkUINodeHandle node, ArkUI_Int64 callback);
-    void (*resetTextAreaOnDidInsert)(CJMP_ArkUINodeHandle node);
-    void (*setTextAreaOnWillDelete)(CJMP_ArkUINodeHandle node, ArkUI_Int64 callback);
-    void (*resetTextAreaOnWillDelete)(CJMP_ArkUINodeHandle node);
-    void (*setTextAreaOnDidDelete)(CJMP_ArkUINodeHandle node, ArkUI_Int64 callback);
-    void (*resetTextAreaOnDidDelete)(CJMP_ArkUINodeHandle node);
-    void (*setTextAreaEnablePreviewText)(CJMP_ArkUINodeHandle node, ArkUI_Uint32 value);
-    void (*resetTextAreaEnablePreviewText)(CJMP_ArkUINodeHandle node);
-    void (*getTextAreaPadding)(CJMP_ArkUINodeHandle node, ArkUI_Float32 (*values)[4], CJMP_ArkUI_Int32 length, CJMP_ArkUI_Int32 unit);
+    void (*resetTextAreaMargin)(ArkUINodeHandle node);
+    void (*getTextAreaMargin)(ArkUINodeHandle node, ArkUI_Float32 (*values)[4], ArkUI_Int32 length, ArkUI_Int32 unit);
+    void (*setTextAreaCaret)(ArkUINodeHandle node, ArkUI_Float32 value, ArkUI_Int32 unit);
+    void (*setTextAreaOnWillInsert)(ArkUINodeHandle node, ArkUI_Int64 callback);
+    void (*resetTextAreaOnWillInsert)(ArkUINodeHandle node);
+    void (*setTextAreaOnDidInsert)(ArkUINodeHandle node, ArkUI_Int64 callback);
+    void (*resetTextAreaOnDidInsert)(ArkUINodeHandle node);
+    void (*setTextAreaOnWillDelete)(ArkUINodeHandle node, ArkUI_Int64 callback);
+    void (*resetTextAreaOnWillDelete)(ArkUINodeHandle node);
+    void (*setTextAreaOnDidDelete)(ArkUINodeHandle node, ArkUI_Int64 callback);
+    void (*resetTextAreaOnDidDelete)(ArkUINodeHandle node);
+    void (*setTextAreaEnablePreviewText)(ArkUINodeHandle node, ArkUI_Uint32 value);
+    void (*resetTextAreaEnablePreviewText)(ArkUINodeHandle node);
+    void (*getTextAreaPadding)(ArkUINodeHandle node, ArkUI_Float32 (*values)[4], ArkUI_Int32 length, ArkUI_Int32 unit);
 };
 
 struct CJUITextInputModifier {
-    void (*setTextInputCaretColor)(CJMP_ArkUINodeHandle node, ArkUI_Uint32 color);
-    void (*resetTextInputCaretColor)(CJMP_ArkUINodeHandle node);
-    void (*setTextInputType)(CJMP_ArkUINodeHandle node, CJMP_ArkUI_Int32 value);
-    void (*resetTextInputType)(CJMP_ArkUINodeHandle node);
-    void (*setTextInputMaxLines)(CJMP_ArkUINodeHandle node, CJMP_ArkUI_Int32 value);
-    void (*resetTextInputMaxLines)(CJMP_ArkUINodeHandle node);
-    void (*setTextInputPlaceholderColor)(CJMP_ArkUINodeHandle node, ArkUI_Uint32 color);
-    void (*resetTextInputPlaceholderColor)(CJMP_ArkUINodeHandle node);
-    void (*setTextInputCaretPosition)(CJMP_ArkUINodeHandle node, CJMP_ArkUI_Int32 caretPosition);
-    void (*resetTextInputCaretPosition)(CJMP_ArkUINodeHandle node);
-    void (*setTextInputCopyOption)(CJMP_ArkUINodeHandle node, CJMP_ArkUI_Int32 copyOption);
-    void (*resetTextInputCopyOption)(CJMP_ArkUINodeHandle node);
-    void (*setTextInputShowPasswordIcon)(CJMP_ArkUINodeHandle node, ArkUI_Uint32 showPasswordIcon);
-    void (*resetTextInputShowPasswordIcon)(CJMP_ArkUINodeHandle node);
-    void (*setTextInputPasswordIcon)(CJMP_ArkUINodeHandle node, const struct ArkUIPasswordIconType* passwordIcon);
-    void (*resetTextInputPasswordIcon)(CJMP_ArkUINodeHandle node);
-    void (*setTextInputTextAlign)(CJMP_ArkUINodeHandle node, CJMP_ArkUI_Int32 textAlign);
-    void (*resetTextInputTextAlign)(CJMP_ArkUINodeHandle node);
-    void (*setTextInputStyle)(CJMP_ArkUINodeHandle node, CJMP_ArkUI_Int32 style);
-    void (*resetTextInputStyle)(CJMP_ArkUINodeHandle node);
-    void (*setTextInputSelectionMenuHidden)(CJMP_ArkUINodeHandle node, ArkUI_Uint32 menuHiddenValue);
-    void (*resetTextInputSelectionMenuHidden)(CJMP_ArkUINodeHandle node);
-    void (*setTextInputShowUnderline)(CJMP_ArkUINodeHandle node, ArkUI_Uint32 showUnderLine);
-    void (*resetTextInputShowUnderline)(CJMP_ArkUINodeHandle node);
+    void (*setTextInputCaretColor)(ArkUINodeHandle node, ArkUI_Uint32 color);
+    void (*resetTextInputCaretColor)(ArkUINodeHandle node);
+    void (*setTextInputType)(ArkUINodeHandle node, ArkUI_Int32 value);
+    void (*resetTextInputType)(ArkUINodeHandle node);
+    void (*setTextInputMaxLines)(ArkUINodeHandle node, ArkUI_Int32 value);
+    void (*resetTextInputMaxLines)(ArkUINodeHandle node);
+    void (*setTextInputPlaceholderColor)(ArkUINodeHandle node, ArkUI_Uint32 color);
+    void (*resetTextInputPlaceholderColor)(ArkUINodeHandle node);
+    void (*setTextInputCaretPosition)(ArkUINodeHandle node, ArkUI_Int32 caretPosition);
+    void (*resetTextInputCaretPosition)(ArkUINodeHandle node);
+    void (*setTextInputCopyOption)(ArkUINodeHandle node, ArkUI_Int32 copyOption);
+    void (*resetTextInputCopyOption)(ArkUINodeHandle node);
+    void (*setTextInputShowPasswordIcon)(ArkUINodeHandle node, ArkUI_Uint32 showPasswordIcon);
+    void (*resetTextInputShowPasswordIcon)(ArkUINodeHandle node);
+    void (*setTextInputPasswordIcon)(ArkUINodeHandle node, const struct ArkUIPasswordIconType* passwordIcon);
+    void (*resetTextInputPasswordIcon)(ArkUINodeHandle node);
+    void (*setTextInputTextAlign)(ArkUINodeHandle node, ArkUI_Int32 textAlign);
+    void (*resetTextInputTextAlign)(ArkUINodeHandle node);
+    void (*setTextInputStyle)(ArkUINodeHandle node, ArkUI_Int32 style);
+    void (*resetTextInputStyle)(ArkUINodeHandle node);
+    void (*setTextInputSelectionMenuHidden)(ArkUINodeHandle node, ArkUI_Uint32 menuHiddenValue);
+    void (*resetTextInputSelectionMenuHidden)(ArkUINodeHandle node);
+    void (*setTextInputShowUnderline)(ArkUINodeHandle node, ArkUI_Uint32 showUnderLine);
+    void (*resetTextInputShowUnderline)(ArkUINodeHandle node);
     void (*setTextInputCaretStyle)(
-        CJMP_ArkUINodeHandle node, ArkUI_Float32 value, CJMP_ArkUI_Int32 unit, ArkUI_Uint32 caretColor);
-    void (*resetTextInputCaretStyle)(CJMP_ArkUINodeHandle node);
-    void (*setTextInputEnableKeyboardOnFocus)(CJMP_ArkUINodeHandle node, ArkUI_Uint32 value);
-    void (*resetTextInputEnableKeyboardOnFocus)(CJMP_ArkUINodeHandle node);
-    void (*setTextInputBarState)(CJMP_ArkUINodeHandle node, CJMP_ArkUI_Int32 value);
-    void (*resetTextInputBarState)(CJMP_ArkUINodeHandle node);
-    void (*setTextInputEnterKeyType)(CJMP_ArkUINodeHandle node, CJMP_ArkUI_Int32 value);
-    void (*resetTextInputEnterKeyType)(CJMP_ArkUINodeHandle node);
-    void (*setTextInputFontWeight)(CJMP_ArkUINodeHandle node, CJMP_ArkUI_Int32 fontWeight);
-    void (*resetTextInputFontWeight)(CJMP_ArkUINodeHandle node);
-    void (*setTextInputFontSize)(CJMP_ArkUINodeHandle node, const struct ArkUILengthType* value);
-    void (*resetTextInputFontSize)(CJMP_ArkUINodeHandle node);
-    void (*setTextInputMaxLength)(CJMP_ArkUINodeHandle node, ArkUI_Uint32 value);
-    void (*resetTextInputMaxLength)(CJMP_ArkUINodeHandle node);
-    void (*setTextInputSelectedBackgroundColor)(CJMP_ArkUINodeHandle node, ArkUI_Uint32 color);
-    void (*resetTextInputSelectedBackgroundColor)(CJMP_ArkUINodeHandle node);
-    void (*setTextInputShowError)(CJMP_ArkUINodeHandle node, ArkUI_CharPtr error, ArkUI_Uint32 visible);
-    void (*resetTextInputShowError)(CJMP_ArkUINodeHandle node);
-    void (*setTextInputPlaceholderFont)(CJMP_ArkUINodeHandle node, const struct ArkUIPlaceholderFontType* placeholderFont);
-    void (*resetTextInputPlaceholderFont)(CJMP_ArkUINodeHandle node);
-    void (*setTextInputFontColor)(CJMP_ArkUINodeHandle node, ArkUI_Uint32 color);
-    void (*resetTextInputFontColor)(CJMP_ArkUINodeHandle node);
-    void (*setTextInputFontStyle)(CJMP_ArkUINodeHandle node, ArkUI_Uint32 value);
-    void (*resetTextInputFontStyle)(CJMP_ArkUINodeHandle node);
-    void (*setTextInputFontFamily)(CJMP_ArkUINodeHandle node, ArkUI_CharPtr* fontFamilies, ArkUI_Uint32 length);
-    void (*resetTextInputFontFamily)(CJMP_ArkUINodeHandle node);
-    void (*setTextInputPlaceholderString)(CJMP_ArkUINodeHandle node, ArkUI_CharPtr value);
-    void (*setTextInputTextString)(CJMP_ArkUINodeHandle node, ArkUI_CharPtr value);
-    void (*setTextInputFontWeightStr)(CJMP_ArkUINodeHandle node, ArkUI_CharPtr fontWeight);
-    void (*stopTextInputTextEditing)(CJMP_ArkUINodeHandle node);
-    void (*setTextInputCancelButton)(CJMP_ArkUINodeHandle node, CJMP_ArkUI_Int32 style, const struct ArkUISizeType* size,
+        ArkUINodeHandle node, ArkUI_Float32 value, ArkUI_Int32 unit, ArkUI_Uint32 caretColor);
+    void (*resetTextInputCaretStyle)(ArkUINodeHandle node);
+    void (*setTextInputEnableKeyboardOnFocus)(ArkUINodeHandle node, ArkUI_Uint32 value);
+    void (*resetTextInputEnableKeyboardOnFocus)(ArkUINodeHandle node);
+    void (*setTextInputBarState)(ArkUINodeHandle node, ArkUI_Int32 value);
+    void (*resetTextInputBarState)(ArkUINodeHandle node);
+    void (*setTextInputEnterKeyType)(ArkUINodeHandle node, ArkUI_Int32 value);
+    void (*resetTextInputEnterKeyType)(ArkUINodeHandle node);
+    void (*setTextInputFontWeight)(ArkUINodeHandle node, ArkUI_Int32 fontWeight);
+    void (*resetTextInputFontWeight)(ArkUINodeHandle node);
+    void (*setTextInputFontSize)(ArkUINodeHandle node, const struct ArkUILengthType* value);
+    void (*resetTextInputFontSize)(ArkUINodeHandle node);
+    void (*setTextInputMaxLength)(ArkUINodeHandle node, ArkUI_Uint32 value);
+    void (*resetTextInputMaxLength)(ArkUINodeHandle node);
+    void (*setTextInputSelectedBackgroundColor)(ArkUINodeHandle node, ArkUI_Uint32 color);
+    void (*resetTextInputSelectedBackgroundColor)(ArkUINodeHandle node);
+    void (*setTextInputShowError)(ArkUINodeHandle node, ArkUI_CharPtr error, ArkUI_Uint32 visible);
+    void (*resetTextInputShowError)(ArkUINodeHandle node);
+    void (*setTextInputPlaceholderFont)(ArkUINodeHandle node, const struct ArkUIPlaceholderFontType* placeholderFont);
+    void (*resetTextInputPlaceholderFont)(ArkUINodeHandle node);
+    void (*setTextInputFontColor)(ArkUINodeHandle node, ArkUI_Uint32 color);
+    void (*resetTextInputFontColor)(ArkUINodeHandle node);
+    void (*setTextInputFontStyle)(ArkUINodeHandle node, ArkUI_Uint32 value);
+    void (*resetTextInputFontStyle)(ArkUINodeHandle node);
+    void (*setTextInputFontFamily)(ArkUINodeHandle node, ArkUI_CharPtr* fontFamilies, ArkUI_Uint32 length);
+    void (*resetTextInputFontFamily)(ArkUINodeHandle node);
+    void (*setTextInputPlaceholderString)(ArkUINodeHandle node, ArkUI_CharPtr value);
+    void (*setTextInputTextString)(ArkUINodeHandle node, ArkUI_CharPtr value);
+    void (*setTextInputFontWeightStr)(ArkUINodeHandle node, ArkUI_CharPtr fontWeight);
+    void (*stopTextInputTextEditing)(ArkUINodeHandle node);
+    void (*setTextInputCancelButton)(ArkUINodeHandle node, ArkUI_Int32 style, const struct ArkUISizeType* size,
         ArkUI_Uint32 color, ArkUI_CharPtr src);
-    void (*resetTextInputCancelButton)(CJMP_ArkUINodeHandle node);
-    ArkUI_CharPtr (*getTextInputPlaceholder)(CJMP_ArkUINodeHandle node);
-    ArkUI_CharPtr (*getTextInputText)(CJMP_ArkUINodeHandle node);
-    ArkUI_Uint32 (*getTextInputCaretColor)(CJMP_ArkUINodeHandle node);
-    ArkUI_Float32 (*getTextInputCaretStyle)(CJMP_ArkUINodeHandle node, CJMP_ArkUI_Int32 unit);
-    ArkUI_Bool (*getTextInputShowUnderline)(CJMP_ArkUINodeHandle node);
-    ArkUI_Uint32 (*getTextInputMaxLength)(CJMP_ArkUINodeHandle node);
-    CJMP_ArkUI_Int32 (*getTextInputEnterKeyType)(CJMP_ArkUINodeHandle node);
-    ArkUI_Uint32 (*getTextInputPlaceholderColor)(CJMP_ArkUINodeHandle node);
-    void (*getTextInputPlaceholderFont)(CJMP_ArkUINodeHandle node, ArkUITextFont* font);
-    ArkUI_Bool (*getTextInputRequestKeyboardOnFocus)(CJMP_ArkUINodeHandle node);
-    CJMP_ArkUI_Int32 (*getTextInputType)(CJMP_ArkUINodeHandle node);
-    ArkUI_Uint32 (*getTextInputSelectedBackgroundColor)(CJMP_ArkUINodeHandle node);
-    ArkUI_Bool (*getTextInputShowPasswordIcon)(CJMP_ArkUINodeHandle node);
-    ArkUI_Bool (*getTextInputEditing)(CJMP_ArkUINodeHandle node);
-    ArkUI_Bool (*getTextInputShowCancelButton)(CJMP_ArkUINodeHandle node);
-    ArkUI_Float32 (*getTextInputCancelIconSize)(CJMP_ArkUINodeHandle node, CJMP_ArkUI_Int32 unit);
-    ArkUI_CharPtr (*getTextInputTextCancelIconSrc)(CJMP_ArkUINodeHandle node);
-    ArkUI_Uint32 (*getTextInputTextCancelIconColor)(CJMP_ArkUINodeHandle node);
-    CJMP_ArkUI_Int32 (*getTextInputTextAlign)(CJMP_ArkUINodeHandle node);
-    ArkUI_Uint32 (*getTextInputFontColor)(CJMP_ArkUINodeHandle node);
-    CJMP_ArkUI_Int32 (*getTextInputFontStyle)(CJMP_ArkUINodeHandle node);
-    CJMP_ArkUI_Int32 (*getTextInputFontWeight)(CJMP_ArkUINodeHandle node);
-    ArkUI_Float32 (*getTextInputFontSize)(CJMP_ArkUINodeHandle node, CJMP_ArkUI_Int32 unit);
-    CJMP_ArkUI_Int32 (*getTextInputCancelButtonStyle)(CJMP_ArkUINodeHandle node);
-    void (*setTextInputBackgroundColor)(CJMP_ArkUINodeHandle node, ArkUI_Uint32 color);
-    void (*resetTextInputBackgroundColor)(CJMP_ArkUINodeHandle node);
-    void (*setTextInputTextSelection)(CJMP_ArkUINodeHandle node, CJMP_ArkUI_Int32 start, CJMP_ArkUI_Int32 end);
-    CJMP_ArkUI_Int32 (*getTextInputTextSelectionIndex)(CJMP_ArkUINodeHandle node, ArkUI_Bool isEnd);
-    void (*setTextInputPasswordRules)(CJMP_ArkUINodeHandle node, ArkUI_CharPtr passwordRules);
-    void (*resetTextInputPasswordRules)(CJMP_ArkUINodeHandle node);
-    void (*setTextInputEnableAutoFill)(CJMP_ArkUINodeHandle node, ArkUI_Uint32 enableAutoFill);
-    void (*resetTextInputEnableAutoFill)(CJMP_ArkUINodeHandle node);
-    void (*setTextInputPadding)(CJMP_ArkUINodeHandle node, const struct ArkUISizeType* top,
+    void (*resetTextInputCancelButton)(ArkUINodeHandle node);
+    ArkUI_CharPtr (*getTextInputPlaceholder)(ArkUINodeHandle node);
+    ArkUI_CharPtr (*getTextInputText)(ArkUINodeHandle node);
+    ArkUI_Uint32 (*getTextInputCaretColor)(ArkUINodeHandle node);
+    ArkUI_Float32 (*getTextInputCaretStyle)(ArkUINodeHandle node, ArkUI_Int32 unit);
+    ArkUI_Bool (*getTextInputShowUnderline)(ArkUINodeHandle node);
+    ArkUI_Uint32 (*getTextInputMaxLength)(ArkUINodeHandle node);
+    ArkUI_Int32 (*getTextInputEnterKeyType)(ArkUINodeHandle node);
+    ArkUI_Uint32 (*getTextInputPlaceholderColor)(ArkUINodeHandle node);
+    void (*getTextInputPlaceholderFont)(ArkUINodeHandle node, ArkUITextFont* font);
+    ArkUI_Bool (*getTextInputRequestKeyboardOnFocus)(ArkUINodeHandle node);
+    ArkUI_Int32 (*getTextInputType)(ArkUINodeHandle node);
+    ArkUI_Uint32 (*getTextInputSelectedBackgroundColor)(ArkUINodeHandle node);
+    ArkUI_Bool (*getTextInputShowPasswordIcon)(ArkUINodeHandle node);
+    ArkUI_Bool (*getTextInputEditing)(ArkUINodeHandle node);
+    ArkUI_Bool (*getTextInputShowCancelButton)(ArkUINodeHandle node);
+    ArkUI_Float32 (*getTextInputCancelIconSize)(ArkUINodeHandle node, ArkUI_Int32 unit);
+    ArkUI_CharPtr (*getTextInputTextCancelIconSrc)(ArkUINodeHandle node);
+    ArkUI_Uint32 (*getTextInputTextCancelIconColor)(ArkUINodeHandle node);
+    ArkUI_Int32 (*getTextInputTextAlign)(ArkUINodeHandle node);
+    ArkUI_Uint32 (*getTextInputFontColor)(ArkUINodeHandle node);
+    ArkUI_Int32 (*getTextInputFontStyle)(ArkUINodeHandle node);
+    ArkUI_Int32 (*getTextInputFontWeight)(ArkUINodeHandle node);
+    ArkUI_Float32 (*getTextInputFontSize)(ArkUINodeHandle node, ArkUI_Int32 unit);
+    ArkUI_Int32 (*getTextInputCancelButtonStyle)(ArkUINodeHandle node);
+    void (*setTextInputBackgroundColor)(ArkUINodeHandle node, ArkUI_Uint32 color);
+    void (*resetTextInputBackgroundColor)(ArkUINodeHandle node);
+    void (*setTextInputTextSelection)(ArkUINodeHandle node, ArkUI_Int32 start, ArkUI_Int32 end);
+    ArkUI_Int32 (*getTextInputTextSelectionIndex)(ArkUINodeHandle node, ArkUI_Bool isEnd);
+    void (*setTextInputPasswordRules)(ArkUINodeHandle node, ArkUI_CharPtr passwordRules);
+    void (*resetTextInputPasswordRules)(ArkUINodeHandle node);
+    void (*setTextInputEnableAutoFill)(ArkUINodeHandle node, ArkUI_Uint32 enableAutoFill);
+    void (*resetTextInputEnableAutoFill)(ArkUINodeHandle node);
+    void (*setTextInputPadding)(ArkUINodeHandle node, const struct ArkUISizeType* top,
         const struct ArkUISizeType* right, const struct ArkUISizeType* bottom, const struct ArkUISizeType* left);
-    void (*resetTextInputPadding)(CJMP_ArkUINodeHandle node);
-    void (*setTextInputFontFeature)(CJMP_ArkUINodeHandle node, ArkUI_CharPtr value);
-    void (*resetTextInputFontFeature)(CJMP_ArkUINodeHandle node);
-    void (*setTextInputDecoration)(CJMP_ArkUINodeHandle node, CJMP_ArkUI_Int32 decoration, ArkUI_Uint32 color, CJMP_ArkUI_Int32 style);
-    void (*resetTextInputDecoration)(CJMP_ArkUINodeHandle node);
-    void (*setTextInputLetterSpacing)(CJMP_ArkUINodeHandle node, ArkUI_Float32 value, CJMP_ArkUI_Int32 unit);
-    void (*resetTextInputLetterSpacing)(CJMP_ArkUINodeHandle node);
-    void (*setTextInputLineHeight)(CJMP_ArkUINodeHandle node, ArkUI_Float32 value, CJMP_ArkUI_Int32 unit);
-    void (*resetTextInputLineHeight)(CJMP_ArkUINodeHandle node);
-    void (*setTextInputNormalUnderlineColor)(CJMP_ArkUINodeHandle node, ArkUI_Uint32 typingColor);
+    void (*resetTextInputPadding)(ArkUINodeHandle node);
+    void (*setTextInputFontFeature)(ArkUINodeHandle node, ArkUI_CharPtr value);
+    void (*resetTextInputFontFeature)(ArkUINodeHandle node);
+    void (*setTextInputDecoration)(ArkUINodeHandle node, ArkUI_Int32 decoration, ArkUI_Uint32 color, ArkUI_Int32 style);
+    void (*resetTextInputDecoration)(ArkUINodeHandle node);
+    void (*setTextInputLetterSpacing)(ArkUINodeHandle node, ArkUI_Float32 value, ArkUI_Int32 unit);
+    void (*resetTextInputLetterSpacing)(ArkUINodeHandle node);
+    void (*setTextInputLineHeight)(ArkUINodeHandle node, ArkUI_Float32 value, ArkUI_Int32 unit);
+    void (*resetTextInputLineHeight)(ArkUINodeHandle node);
+    void (*setTextInputNormalUnderlineColor)(ArkUINodeHandle node, ArkUI_Uint32 typingColor);
     void (*setTextInputUserUnderlineColor)(
-        CJMP_ArkUINodeHandle node, const ArkUI_Uint32* values, const ArkUI_Bool* hasValues, CJMP_ArkUI_Int32 length);
-    void (*resetTextInputUserUnderlineColor)(CJMP_ArkUINodeHandle node);
-    void (*setTextInputWordBreak)(CJMP_ArkUINodeHandle node, ArkUI_Uint32 wordBreak);
-    void (*resetTextInputWordBreak)(CJMP_ArkUINodeHandle node);
-    void (*setTextInputPlaceholderFontEnum)(CJMP_ArkUINodeHandle node, const struct ArkUIResourceLength* size,
-        CJMP_ArkUI_Int32 weight, ArkUI_CharPtr family, CJMP_ArkUI_Int32 style);
-    void (*setTextInputAdaptMinFontSize)(CJMP_ArkUINodeHandle node, ArkUI_Float32 value, CJMP_ArkUI_Int32 unit);
-    void (*resetTextInputAdaptMinFontSize)(CJMP_ArkUINodeHandle node);
-    void (*setTextInputAdaptMaxFontSize)(CJMP_ArkUINodeHandle node, ArkUI_Float32 value, CJMP_ArkUI_Int32 unit);
-    void (*resetTextInputAdaptMaxFontSize)(CJMP_ArkUINodeHandle node);
-    void (*setTextInputHeightAdaptivePolicy)(CJMP_ArkUINodeHandle node, CJMP_ArkUI_Int32 value);
-    void (*resetTextInputHeightAdaptivePolicy)(CJMP_ArkUINodeHandle node);
-    void (*setTextInputTextOverflow)(CJMP_ArkUINodeHandle node, CJMP_ArkUI_Int32 value);
-    void (*resetTextInputTextOverflow)(CJMP_ArkUINodeHandle node);
-    void (*setTextInputTextIndent)(CJMP_ArkUINodeHandle node, ArkUI_Float32 value, CJMP_ArkUI_Int32 unit);
-    void (*resetTextInputTextIndent)(CJMP_ArkUINodeHandle node);
-    ArkUI_Bool (*getTextInputSelectionMenuHidden)(CJMP_ArkUINodeHandle node);
-    CJMP_ArkUI_Int32 (*getTextInputWordBreak)(CJMP_ArkUINodeHandle node);
-    CJMP_ArkUI_Int32 (*getTextInputEnableAutoFill)(CJMP_ArkUINodeHandle node);
-    void (*setTextInputContentType)(CJMP_ArkUINodeHandle node, ArkUI_Uint32 contentType);
-    void (*resetTextInputContentType)(CJMP_ArkUINodeHandle node);
-    CJMP_ArkUI_Int32 (*getTextInputContentType)(CJMP_ArkUINodeHandle node);
-    void (*getTextInputUserUnderlineColor)(CJMP_ArkUINodeHandle node, ArkUI_Uint32 (*values)[4]);
-    ArkUI_CharPtr (*getTextInputPasswordRules)(CJMP_ArkUINodeHandle node);
-    CJMP_ArkUI_Int32 (*getTextInputSelectAll)(CJMP_ArkUINodeHandle node);
-    void (*setTextInputInputFilter)(CJMP_ArkUINodeHandle node, ArkUI_CharPtr inputFilter);
-    ArkUI_CharPtr (*getTextInputInputFilter)(CJMP_ArkUINodeHandle node);
-    void (*resetTextInputInputFilter)(CJMP_ArkUINodeHandle node);
-    CJMP_ArkUI_Int32 (*getTextInputCaretIndex)(CJMP_ArkUINodeHandle node);
-    void (*getTextInputCaretOffset)(CJMP_ArkUINodeHandle node, ArkUI_Float32 (*values)[2]);
-    CJMP_ArkUI_Int32 (*getTextInputStyle)(CJMP_ArkUINodeHandle node);
-    void (*getTextInputContentRect)(CJMP_ArkUINodeHandle node, ArkUI_Float32 (*values)[4]);
-    CJMP_ArkUI_Int32 (*getTextInputContentLinesNum)(CJMP_ArkUINodeHandle node);
-    void (*setBlurOnSubmit)(CJMP_ArkUINodeHandle node, ArkUI_Bool blurOnSubmit);
-    ArkUI_Bool (*getBlurOnSubmit)(CJMP_ArkUINodeHandle node);
-    ArkUI_Float32 (*getTextInputAdaptMinFontSize)(CJMP_ArkUINodeHandle node);
-    ArkUI_Float32 (*getTextInputAdaptMaxFontSize)(CJMP_ArkUINodeHandle node);
-    ArkUI_Float32 (*getTextInputLineHeight)(CJMP_ArkUINodeHandle node);
-    CJMP_ArkUI_Int32 (*getTextInputMaxLines)(CJMP_ArkUINodeHandle node);
-    ArkUI_CharPtr (*getTextInputFontFeature)(CJMP_ArkUINodeHandle node);
-    void (*setTextInputCustomKeyboard)(CJMP_ArkUINodeHandle node, CJMP_ArkUINodeHandle customKeyboard, bool supportAvoidance);
-    CJMP_ArkUINodeHandle (*getTextInputCustomKeyboard)(CJMP_ArkUINodeHandle node);
-    CJMP_ArkUI_Int32 (*getTextInputCustomKeyboardOption)(CJMP_ArkUINodeHandle node);
-    void (*resetTextInputCustomKeyboard)(CJMP_ArkUINodeHandle node);
-    void (*setTextInputSelectAll)(CJMP_ArkUINodeHandle node, ArkUI_Uint32 enableSelectAll);
-    void (*resetTextInputSelectAll)(CJMP_ArkUINodeHandle node);
+        ArkUINodeHandle node, const ArkUI_Uint32* values, const ArkUI_Bool* hasValues, ArkUI_Int32 length);
+    void (*resetTextInputUserUnderlineColor)(ArkUINodeHandle node);
+    void (*setTextInputWordBreak)(ArkUINodeHandle node, ArkUI_Uint32 wordBreak);
+    void (*resetTextInputWordBreak)(ArkUINodeHandle node);
+    void (*setTextInputPlaceholderFontEnum)(ArkUINodeHandle node, const struct ArkUIResourceLength* size,
+        ArkUI_Int32 weight, ArkUI_CharPtr family, ArkUI_Int32 style);
+    void (*setTextInputAdaptMinFontSize)(ArkUINodeHandle node, ArkUI_Float32 value, ArkUI_Int32 unit);
+    void (*resetTextInputAdaptMinFontSize)(ArkUINodeHandle node);
+    void (*setTextInputAdaptMaxFontSize)(ArkUINodeHandle node, ArkUI_Float32 value, ArkUI_Int32 unit);
+    void (*resetTextInputAdaptMaxFontSize)(ArkUINodeHandle node);
+    void (*setTextInputHeightAdaptivePolicy)(ArkUINodeHandle node, ArkUI_Int32 value);
+    void (*resetTextInputHeightAdaptivePolicy)(ArkUINodeHandle node);
+    void (*setTextInputTextOverflow)(ArkUINodeHandle node, ArkUI_Int32 value);
+    void (*resetTextInputTextOverflow)(ArkUINodeHandle node);
+    void (*setTextInputTextIndent)(ArkUINodeHandle node, ArkUI_Float32 value, ArkUI_Int32 unit);
+    void (*resetTextInputTextIndent)(ArkUINodeHandle node);
+    ArkUI_Bool (*getTextInputSelectionMenuHidden)(ArkUINodeHandle node);
+    ArkUI_Int32 (*getTextInputWordBreak)(ArkUINodeHandle node);
+    ArkUI_Int32 (*getTextInputEnableAutoFill)(ArkUINodeHandle node);
+    void (*setTextInputContentType)(ArkUINodeHandle node, ArkUI_Uint32 contentType);
+    void (*resetTextInputContentType)(ArkUINodeHandle node);
+    ArkUI_Int32 (*getTextInputContentType)(ArkUINodeHandle node);
+    void (*getTextInputUserUnderlineColor)(ArkUINodeHandle node, ArkUI_Uint32 (*values)[4]);
+    ArkUI_CharPtr (*getTextInputPasswordRules)(ArkUINodeHandle node);
+    ArkUI_Int32 (*getTextInputSelectAll)(ArkUINodeHandle node);
+    void (*setTextInputInputFilter)(ArkUINodeHandle node, ArkUI_CharPtr inputFilter);
+    ArkUI_CharPtr (*getTextInputInputFilter)(ArkUINodeHandle node);
+    void (*resetTextInputInputFilter)(ArkUINodeHandle node);
+    ArkUI_Int32 (*getTextInputCaretIndex)(ArkUINodeHandle node);
+    void (*getTextInputCaretOffset)(ArkUINodeHandle node, ArkUI_Float32 (*values)[2]);
+    ArkUI_Int32 (*getTextInputStyle)(ArkUINodeHandle node);
+    void (*getTextInputContentRect)(ArkUINodeHandle node, ArkUI_Float32 (*values)[4]);
+    ArkUI_Int32 (*getTextInputContentLinesNum)(ArkUINodeHandle node);
+    void (*setBlurOnSubmit)(ArkUINodeHandle node, ArkUI_Bool blurOnSubmit);
+    ArkUI_Bool (*getBlurOnSubmit)(ArkUINodeHandle node);
+    ArkUI_Float32 (*getTextInputAdaptMinFontSize)(ArkUINodeHandle node);
+    ArkUI_Float32 (*getTextInputAdaptMaxFontSize)(ArkUINodeHandle node);
+    ArkUI_Float32 (*getTextInputLineHeight)(ArkUINodeHandle node);
+    ArkUI_Int32 (*getTextInputMaxLines)(ArkUINodeHandle node);
+    ArkUI_CharPtr (*getTextInputFontFeature)(ArkUINodeHandle node);
+    void (*setTextInputCustomKeyboard)(ArkUINodeHandle node, ArkUINodeHandle customKeyboard, bool supportAvoidance);
+    ArkUINodeHandle (*getTextInputCustomKeyboard)(ArkUINodeHandle node);
+    ArkUI_Int32 (*getTextInputCustomKeyboardOption)(ArkUINodeHandle node);
+    void (*resetTextInputCustomKeyboard)(ArkUINodeHandle node);
+    void (*setTextInputSelectAll)(ArkUINodeHandle node, ArkUI_Uint32 enableSelectAll);
+    void (*resetTextInputSelectAll)(ArkUINodeHandle node);
     void (*setTextInputShowCounter)(
-        CJMP_ArkUINodeHandle node, ArkUI_Uint32 open, CJMP_ArkUI_Int32 thresholdPercentage, ArkUI_Uint32 highlightBorder);
-    void (*resetTextInputShowCounter)(CJMP_ArkUINodeHandle node);
-    void (*setTextInputOnEditChange)(CJMP_ArkUINodeHandle node, void* callback);
-    void (*resetTextInputOnEditChange)(CJMP_ArkUINodeHandle node);
-    void (*setTextInputFilter)(CJMP_ArkUINodeHandle node, ArkUI_CharPtr value, void* callback);
-    void (*resetTextInputFilter)(CJMP_ArkUINodeHandle node);
-    void (*setTextInputOnSubmitWithEvent)(CJMP_ArkUINodeHandle node, void* callback);
-    void (*resetTextInputOnSubmitWithEvent)(CJMP_ArkUINodeHandle node);
-    void (*setTextInputOnChange)(CJMP_ArkUINodeHandle node, void* callback);
-    void (*resetTextInputOnChange)(CJMP_ArkUINodeHandle node);
-    void (*setTextInputOnTextSelectionChange)(CJMP_ArkUINodeHandle node, void* callback);
-    void (*resetTextInputOnTextSelectionChange)(CJMP_ArkUINodeHandle node);
-    void (*setTextInputOnContentScroll)(CJMP_ArkUINodeHandle node, void* callback);
-    void (*resetTextInputOnContentScroll)(CJMP_ArkUINodeHandle node);
-    void (*setTextInputOnCopy)(CJMP_ArkUINodeHandle node, void* callback);
-    void (*resetTextInputOnCopy)(CJMP_ArkUINodeHandle node);
-    void (*setTextInputOnCut)(CJMP_ArkUINodeHandle node, void* callback);
-    void (*resetTextInputOnCut)(CJMP_ArkUINodeHandle node);
-    void (*setTextInputOnPaste)(CJMP_ArkUINodeHandle node, void* callback);
-    void (*resetTextInputOnPaste)(CJMP_ArkUINodeHandle node);
-    void (*setTextInputShowKeyBoardOnFocus)(CJMP_ArkUINodeHandle node, ArkUI_Bool value);
-    ArkUI_Bool (*getTextInputShowKeyBoardOnFocus)(CJMP_ArkUINodeHandle node);
-    void (*resetTextInputShowKeyBoardOnFocus)(CJMP_ArkUINodeHandle node);
-    void (*setTextInputNumberOfLines)(CJMP_ArkUINodeHandle node, CJMP_ArkUI_Int32 value);
-    CJMP_ArkUI_Int32 (*getTextInputNumberOfLines)(CJMP_ArkUINodeHandle node);
-    void (*resetTextInputNumberOfLines)(CJMP_ArkUINodeHandle node);
-    void (*setTextInputShowPassword)(CJMP_ArkUINodeHandle node, ArkUI_Uint32 showPassword);
-    void (*resetTextInputShowPassword)(CJMP_ArkUINodeHandle node);
-    ArkUI_Bool (*getTextInputShowPassword)(CJMP_ArkUINodeHandle node);
-    void (*setTextInputLineBreakStrategy)(CJMP_ArkUINodeHandle node, ArkUI_Uint32 lineBreakStrategy);
-    void (*resetTextInputLineBreakStrategy)(CJMP_ArkUINodeHandle node);
-    void (*setTextInputMargin)(CJMP_ArkUINodeHandle node, const struct ArkUISizeType* top, const struct ArkUISizeType* right,
+        ArkUINodeHandle node, ArkUI_Uint32 open, ArkUI_Int32 thresholdPercentage, ArkUI_Uint32 highlightBorder);
+    void (*resetTextInputShowCounter)(ArkUINodeHandle node);
+    void (*setTextInputOnEditChange)(ArkUINodeHandle node, void* callback);
+    void (*resetTextInputOnEditChange)(ArkUINodeHandle node);
+    void (*setTextInputFilter)(ArkUINodeHandle node, ArkUI_CharPtr value, void* callback);
+    void (*resetTextInputFilter)(ArkUINodeHandle node);
+    void (*setTextInputOnSubmitWithEvent)(ArkUINodeHandle node, void* callback);
+    void (*resetTextInputOnSubmitWithEvent)(ArkUINodeHandle node);
+    void (*setTextInputOnChange)(ArkUINodeHandle node, void* callback);
+    void (*resetTextInputOnChange)(ArkUINodeHandle node);
+    void (*setTextInputOnTextSelectionChange)(ArkUINodeHandle node, void* callback);
+    void (*resetTextInputOnTextSelectionChange)(ArkUINodeHandle node);
+    void (*setTextInputOnContentScroll)(ArkUINodeHandle node, void* callback);
+    void (*resetTextInputOnContentScroll)(ArkUINodeHandle node);
+    void (*setTextInputOnCopy)(ArkUINodeHandle node, void* callback);
+    void (*resetTextInputOnCopy)(ArkUINodeHandle node);
+    void (*setTextInputOnCut)(ArkUINodeHandle node, void* callback);
+    void (*resetTextInputOnCut)(ArkUINodeHandle node);
+    void (*setTextInputOnPaste)(ArkUINodeHandle node, void* callback);
+    void (*resetTextInputOnPaste)(ArkUINodeHandle node);
+    void (*setTextInputShowKeyBoardOnFocus)(ArkUINodeHandle node, ArkUI_Bool value);
+    ArkUI_Bool (*getTextInputShowKeyBoardOnFocus)(ArkUINodeHandle node);
+    void (*resetTextInputShowKeyBoardOnFocus)(ArkUINodeHandle node);
+    void (*setTextInputNumberOfLines)(ArkUINodeHandle node, ArkUI_Int32 value);
+    ArkUI_Int32 (*getTextInputNumberOfLines)(ArkUINodeHandle node);
+    void (*resetTextInputNumberOfLines)(ArkUINodeHandle node);
+    void (*setTextInputShowPassword)(ArkUINodeHandle node, ArkUI_Uint32 showPassword);
+    void (*resetTextInputShowPassword)(ArkUINodeHandle node);
+    ArkUI_Bool (*getTextInputShowPassword)(ArkUINodeHandle node);
+    void (*setTextInputLineBreakStrategy)(ArkUINodeHandle node, ArkUI_Uint32 lineBreakStrategy);
+    void (*resetTextInputLineBreakStrategy)(ArkUINodeHandle node);
+    void (*setTextInputMargin)(ArkUINodeHandle node, const struct ArkUISizeType* top, const struct ArkUISizeType* right,
         const struct ArkUISizeType* bottom, const struct ArkUISizeType* left);
-    void (*resetTextInputMargin)(CJMP_ArkUINodeHandle node);
-    void (*getTextInputMargin)(CJMP_ArkUINodeHandle node, ArkUI_Float32 (*values)[4], CJMP_ArkUI_Int32 length, CJMP_ArkUI_Int32 unit);
-    void (*setTextInputCaret)(CJMP_ArkUINodeHandle node, ArkUI_Float32 value, CJMP_ArkUI_Int32 unit);
-    CJMP_ArkUINodeHandle (*getTextInputController)(CJMP_ArkUINodeHandle node);
-    void (*setTextInputEnablePreviewText)(CJMP_ArkUINodeHandle node, ArkUI_Uint32 value);
-    void (*resetTextInputEnablePreviewText)(CJMP_ArkUINodeHandle node);
+    void (*resetTextInputMargin)(ArkUINodeHandle node);
+    void (*getTextInputMargin)(ArkUINodeHandle node, ArkUI_Float32 (*values)[4], ArkUI_Int32 length, ArkUI_Int32 unit);
+    void (*setTextInputCaret)(ArkUINodeHandle node, ArkUI_Float32 value, ArkUI_Int32 unit);
+    ArkUINodeHandle (*getTextInputController)(ArkUINodeHandle node);
+    void (*setTextInputEnablePreviewText)(ArkUINodeHandle node, ArkUI_Uint32 value);
+    void (*resetTextInputEnablePreviewText)(ArkUINodeHandle node);
 };
 
 struct CJUIWebModifier {
-    CJMP_ArkUINodeHandle (*getWebController)(CJMP_ArkUINodeHandle node);
-    CJMP_ArkUINodeHandle (*getWebviewController)(CJMP_ArkUINodeHandle node);
-    void (*setWebOptions)(CJMP_ArkUINodeHandle node, ArkUI_CharPtr value);
-    void (*setWebSrcResources)(CJMP_ArkUINodeHandle node, CJMP_ArkUI_Int32 id, CJMP_ArkUI_Int32 type, ArkUI_CharPtr name,
+    ArkUINodeHandle (*getWebController)(ArkUINodeHandle node);
+    ArkUINodeHandle (*getWebviewController)(ArkUINodeHandle node);
+    void (*setWebOptions)(ArkUINodeHandle node, ArkUI_CharPtr value);
+    void (*setWebSrcResources)(ArkUINodeHandle node, ArkUI_Int32 id, ArkUI_Int32 type, ArkUI_CharPtr name,
         ArkUI_CharPtr bundleName, ArkUI_CharPtr moduleName);
-    void (*setWebMixedMode)(CJMP_ArkUINodeHandle node, CJMP_ArkUI_Int32 value);
+    void (*setWebMixedMode)(ArkUINodeHandle node, ArkUI_Int32 value);
 };
 
 struct CJUIBlankModifier {
-    void (*setColor)(CJMP_ArkUINodeHandle node, ArkUI_Uint32 value);
-    void (*resetColor)(CJMP_ArkUINodeHandle node);
-    void (*setBlankHeight)(CJMP_ArkUINodeHandle node, ArkUI_Float32 heightValue, CJMP_ArkUI_Int32 heightUnit);
-    void (*resetBlankHeight)(CJMP_ArkUINodeHandle node);
-    void (*setBlankMin)(CJMP_ArkUINodeHandle node, ArkUI_Float32 minValue, CJMP_ArkUI_Int32 minUnit);
-    void (*resetBlankMin)(CJMP_ArkUINodeHandle node);
+    void (*setColor)(ArkUINodeHandle node, ArkUI_Uint32 value);
+    void (*resetColor)(ArkUINodeHandle node);
+    void (*setBlankHeight)(ArkUINodeHandle node, ArkUI_Float32 heightValue, ArkUI_Int32 heightUnit);
+    void (*resetBlankHeight)(ArkUINodeHandle node);
+    void (*setBlankMin)(ArkUINodeHandle node, ArkUI_Float32 minValue, ArkUI_Int32 minUnit);
+    void (*resetBlankMin)(ArkUINodeHandle node);
 };
 
 struct CJUICounterModifier {
-    void (*setEnableInc)(CJMP_ArkUINodeHandle node, ArkUI_Bool value);
-    void (*resetEnableInc)(CJMP_ArkUINodeHandle node);
-    void (*setEnableDec)(CJMP_ArkUINodeHandle node, ArkUI_Bool value);
-    void (*resetEnableDec)(CJMP_ArkUINodeHandle node);
-    void (*setCounterHeight)(CJMP_ArkUINodeHandle node, ArkUI_Float32 value, CJMP_ArkUI_Int32 unit);
-    void (*resetCounterHeight)(CJMP_ArkUINodeHandle node);
-    void (*setCounterWidth)(CJMP_ArkUINodeHandle node, ArkUI_Float32 value, CJMP_ArkUI_Int32 unit);
-    void (*resetCounterWidth)(CJMP_ArkUINodeHandle node);
-    void (*setCounterBackgroundColor)(CJMP_ArkUINodeHandle node, ArkUI_Uint32 color);
-    void (*resetCounterBackgroundColor)(CJMP_ArkUINodeHandle node);
+    void (*setEnableInc)(ArkUINodeHandle node, ArkUI_Bool value);
+    void (*resetEnableInc)(ArkUINodeHandle node);
+    void (*setEnableDec)(ArkUINodeHandle node, ArkUI_Bool value);
+    void (*resetEnableDec)(ArkUINodeHandle node);
+    void (*setCounterHeight)(ArkUINodeHandle node, ArkUI_Float32 value, ArkUI_Int32 unit);
+    void (*resetCounterHeight)(ArkUINodeHandle node);
+    void (*setCounterWidth)(ArkUINodeHandle node, ArkUI_Float32 value, ArkUI_Int32 unit);
+    void (*resetCounterWidth)(ArkUINodeHandle node);
+    void (*setCounterBackgroundColor)(ArkUINodeHandle node, ArkUI_Uint32 color);
+    void (*resetCounterBackgroundColor)(ArkUINodeHandle node);
 };
 
 struct CJUICheckboxModifier {
-    void (*setSelect)(CJMP_ArkUINodeHandle node, ArkUI_Bool isSelected);
-    void (*setSelectedColor)(CJMP_ArkUINodeHandle node, ArkUI_Uint32 color);
-    void (*setUnSelectedColor)(CJMP_ArkUINodeHandle node, ArkUI_Uint32 color);
-    void (*setCheckboxWidth)(CJMP_ArkUINodeHandle node, ArkUI_Float32 widthVal, CJMP_ArkUI_Int32 widthUnit);
-    void (*setCheckboxHeight)(CJMP_ArkUINodeHandle node, ArkUI_Float32 heightVal, CJMP_ArkUI_Int32 heightUnit);
-    void (*setMark)(CJMP_ArkUINodeHandle node, ArkUI_Uint32 color, ArkUI_Float32 sizeValue, CJMP_ArkUI_Int32 sizeUnit,
-        ArkUI_Float32 widthValue, CJMP_ArkUI_Int32 widthUnit);
+    void (*setSelect)(ArkUINodeHandle node, ArkUI_Bool isSelected);
+    void (*setSelectedColor)(ArkUINodeHandle node, ArkUI_Uint32 color);
+    void (*setUnSelectedColor)(ArkUINodeHandle node, ArkUI_Uint32 color);
+    void (*setCheckboxWidth)(ArkUINodeHandle node, ArkUI_Float32 widthVal, ArkUI_Int32 widthUnit);
+    void (*setCheckboxHeight)(ArkUINodeHandle node, ArkUI_Float32 heightVal, ArkUI_Int32 heightUnit);
+    void (*setMark)(ArkUINodeHandle node, ArkUI_Uint32 color, ArkUI_Float32 sizeValue, ArkUI_Int32 sizeUnit,
+        ArkUI_Float32 widthValue, ArkUI_Int32 widthUnit);
 
     void (*setCheckboxPadding)(
-        CJMP_ArkUINodeHandle node, const ArkUI_Float32* values, const CJMP_ArkUI_Int32* units, ArkUI_Uint32 length);
+        ArkUINodeHandle node, const ArkUI_Float32* values, const ArkUI_Int32* units, ArkUI_Uint32 length);
     void (*setCheckboxResponseRegion)(
-        CJMP_ArkUINodeHandle node, const ArkUI_Float32* values, const CJMP_ArkUI_Int32* units, ArkUI_Uint32 length);
+        ArkUINodeHandle node, const ArkUI_Float32* values, const ArkUI_Int32* units, ArkUI_Uint32 length);
 
-    void (*resetSelect)(CJMP_ArkUINodeHandle node);
-    void (*resetSelectedColor)(CJMP_ArkUINodeHandle node);
-    void (*resetUnSelectedColor)(CJMP_ArkUINodeHandle node);
-    void (*resetCheckboxWidth)(CJMP_ArkUINodeHandle node);
-    void (*resetCheckboxHeight)(CJMP_ArkUINodeHandle node);
-    void (*resetMark)(CJMP_ArkUINodeHandle node);
-    void (*setCheckboxShape)(CJMP_ArkUINodeHandle node, CJMP_ArkUI_Int32 value);
-    void (*resetCheckboxShape)(CJMP_ArkUINodeHandle node);
+    void (*resetSelect)(ArkUINodeHandle node);
+    void (*resetSelectedColor)(ArkUINodeHandle node);
+    void (*resetUnSelectedColor)(ArkUINodeHandle node);
+    void (*resetCheckboxWidth)(ArkUINodeHandle node);
+    void (*resetCheckboxHeight)(ArkUINodeHandle node);
+    void (*resetMark)(ArkUINodeHandle node);
+    void (*setCheckboxShape)(ArkUINodeHandle node, ArkUI_Int32 value);
+    void (*resetCheckboxShape)(ArkUINodeHandle node);
 
-    void (*resetCheckboxPadding)(CJMP_ArkUINodeHandle node);
-    void (*resetCheckboxResponseRegion)(CJMP_ArkUINodeHandle node);
+    void (*resetCheckboxPadding)(ArkUINodeHandle node);
+    void (*resetCheckboxResponseRegion)(ArkUINodeHandle node);
 
-    ArkUI_Bool (*getSelect)(CJMP_ArkUINodeHandle node);
-    ArkUI_Uint32 (*getSelectedColor)(CJMP_ArkUINodeHandle node);
-    ArkUI_Uint32 (*getUnSelectedColor)(CJMP_ArkUINodeHandle node);
-    ArkUI_Uint32 (*getCheckMarkColor)(CJMP_ArkUINodeHandle node);
-    ArkUI_Float64 (*getCheckMarkSize)(CJMP_ArkUINodeHandle node);
-    ArkUI_Float64 (*getCheckMarkWidth)(CJMP_ArkUINodeHandle node);
-    CJMP_ArkUI_Int32 (*getCheckboxShape)(CJMP_ArkUINodeHandle node);
+    ArkUI_Bool (*getSelect)(ArkUINodeHandle node);
+    ArkUI_Uint32 (*getSelectedColor)(ArkUINodeHandle node);
+    ArkUI_Uint32 (*getUnSelectedColor)(ArkUINodeHandle node);
+    ArkUI_Uint32 (*getCheckMarkColor)(ArkUINodeHandle node);
+    ArkUI_Float64 (*getCheckMarkSize)(ArkUINodeHandle node);
+    ArkUI_Float64 (*getCheckMarkWidth)(ArkUINodeHandle node);
+    ArkUI_Int32 (*getCheckboxShape)(ArkUINodeHandle node);
 };
 
 struct CJUICheckboxGroupModifier {
-    void (*setCheckboxGroupSelectedColor)(CJMP_ArkUINodeHandle node, ArkUI_Uint32 color);
-    void (*resetCheckboxGroupSelectedColor)(CJMP_ArkUINodeHandle node);
-    void (*setCheckboxGroupUnSelectedColor)(CJMP_ArkUINodeHandle node, ArkUI_Uint32 color);
-    void (*resetCheckboxGroupUnSelectedColor)(CJMP_ArkUINodeHandle node);
-    void (*setCheckboxGroupSelectAll)(CJMP_ArkUINodeHandle node, ArkUI_Bool isSelected);
-    void (*resetCheckboxGroupSelectAll)(CJMP_ArkUINodeHandle node);
-    void (*setCheckboxGroupWidth)(CJMP_ArkUINodeHandle node, ArkUI_Float32 value, CJMP_ArkUI_Int32 unit, ArkUI_CharPtr calcValue);
-    void (*resetCheckboxGroupWidth)(CJMP_ArkUINodeHandle node);
+    void (*setCheckboxGroupSelectedColor)(ArkUINodeHandle node, ArkUI_Uint32 color);
+    void (*resetCheckboxGroupSelectedColor)(ArkUINodeHandle node);
+    void (*setCheckboxGroupUnSelectedColor)(ArkUINodeHandle node, ArkUI_Uint32 color);
+    void (*resetCheckboxGroupUnSelectedColor)(ArkUINodeHandle node);
+    void (*setCheckboxGroupSelectAll)(ArkUINodeHandle node, ArkUI_Bool isSelected);
+    void (*resetCheckboxGroupSelectAll)(ArkUINodeHandle node);
+    void (*setCheckboxGroupWidth)(ArkUINodeHandle node, ArkUI_Float32 value, ArkUI_Int32 unit, ArkUI_CharPtr calcValue);
+    void (*resetCheckboxGroupWidth)(ArkUINodeHandle node);
     void (*setCheckboxGroupHeight)(
-        CJMP_ArkUINodeHandle node, ArkUI_Float32 value, CJMP_ArkUI_Int32 unit, ArkUI_CharPtr calcValue);
-    void (*resetCheckboxGroupHeight)(CJMP_ArkUINodeHandle node);
+        ArkUINodeHandle node, ArkUI_Float32 value, ArkUI_Int32 unit, ArkUI_CharPtr calcValue);
+    void (*resetCheckboxGroupHeight)(ArkUINodeHandle node);
     void (*setCheckboxGroupMark)(
-        CJMP_ArkUINodeHandle node, ArkUI_Uint32 color, ArkUI_Float32 sizeValue, ArkUI_Float32 widthValue);
-    void (*resetCheckboxGroupMark)(CJMP_ArkUINodeHandle node);
-    void (*setCheckboxGroupStyle)(CJMP_ArkUINodeHandle node, CJMP_ArkUI_Int32 value);
-    void (*resetCheckboxGroupStyle)(CJMP_ArkUINodeHandle node);
+        ArkUINodeHandle node, ArkUI_Uint32 color, ArkUI_Float32 sizeValue, ArkUI_Float32 widthValue);
+    void (*resetCheckboxGroupMark)(ArkUINodeHandle node);
+    void (*setCheckboxGroupStyle)(ArkUINodeHandle node, ArkUI_Int32 value);
+    void (*resetCheckboxGroupStyle)(ArkUINodeHandle node);
 };
 
 struct CJUIImageSpanModifier {
-    void (*setImageSpanVerticalAlign)(CJMP_ArkUINodeHandle node, CJMP_ArkUI_Int32 value);
-    void (*resetImageSpanVerticalAlign)(CJMP_ArkUINodeHandle node);
-    void (*setImageSpanObjectFit)(CJMP_ArkUINodeHandle node, CJMP_ArkUI_Int32 value);
-    void (*resetImageSpanObjectFit)(CJMP_ArkUINodeHandle node);
-    CJMP_ArkUI_Int32 (*getImageSpanVerticalAlign)(CJMP_ArkUINodeHandle node);
-    CJMP_ArkUI_Int32 (*getImageSpanObjectFit)(CJMP_ArkUINodeHandle node);
-    void (*setImageSpanTextBackgroundStyle)(CJMP_ArkUINodeHandle node, ArkUI_Uint32 color, const ArkUI_Float32* values,
-        const CJMP_ArkUI_Int32* units, CJMP_ArkUI_Int32 length);
-    void (*resetImageSpanTextBackgroundStyle)(CJMP_ArkUINodeHandle node);
-    void (*getImageSpanTextBackgroundStyle)(CJMP_ArkUINodeHandle node, ArkUITextBackgroundStyleOptions* options);
-    void (*setImageSpanBaselineOffset)(CJMP_ArkUINodeHandle node, ArkUI_Float32 value, CJMP_ArkUI_Int32 unit);
-    void (*resetImageSpanBaselineOffset)(CJMP_ArkUINodeHandle node);
-    void (*setImageSpanOnComplete)(CJMP_ArkUINodeHandle node, void* callback);
-    void (*resetImageSpanOnComplete)(CJMP_ArkUINodeHandle node);
-    void (*setImageSpanOnError)(CJMP_ArkUINodeHandle node, void* callback);
-    void (*resetImageSpanOnError)(CJMP_ArkUINodeHandle node);
+    void (*setImageSpanVerticalAlign)(ArkUINodeHandle node, ArkUI_Int32 value);
+    void (*resetImageSpanVerticalAlign)(ArkUINodeHandle node);
+    void (*setImageSpanObjectFit)(ArkUINodeHandle node, ArkUI_Int32 value);
+    void (*resetImageSpanObjectFit)(ArkUINodeHandle node);
+    ArkUI_Int32 (*getImageSpanVerticalAlign)(ArkUINodeHandle node);
+    ArkUI_Int32 (*getImageSpanObjectFit)(ArkUINodeHandle node);
+    void (*setImageSpanTextBackgroundStyle)(ArkUINodeHandle node, ArkUI_Uint32 color, const ArkUI_Float32* values,
+        const ArkUI_Int32* units, ArkUI_Int32 length);
+    void (*resetImageSpanTextBackgroundStyle)(ArkUINodeHandle node);
+    void (*getImageSpanTextBackgroundStyle)(ArkUINodeHandle node, ArkUITextBackgroundStyleOptions* options);
+    void (*setImageSpanBaselineOffset)(ArkUINodeHandle node, ArkUI_Float32 value, ArkUI_Int32 unit);
+    void (*resetImageSpanBaselineOffset)(ArkUINodeHandle node);
+    void (*setImageSpanOnComplete)(ArkUINodeHandle node, void* callback);
+    void (*resetImageSpanOnComplete)(ArkUINodeHandle node);
+    void (*setImageSpanOnError)(ArkUINodeHandle node, void* callback);
+    void (*resetImageSpanOnError)(ArkUINodeHandle node);
 };
 
 struct CJUIMenuModifier {
-    void (*setMenuFontColor)(CJMP_ArkUINodeHandle node, ArkUI_Uint32 colorVal);
-    void (*resetMenuFontColor)(CJMP_ArkUINodeHandle node);
-    void (*setFont)(CJMP_ArkUINodeHandle node, ArkUI_CharPtr fontInfo, CJMP_ArkUI_Int32 styleVal);
-    void (*resetFont)(CJMP_ArkUINodeHandle node);
-    void (*setRadius)(CJMP_ArkUINodeHandle node, const ArkUI_Float32* values, const CJMP_ArkUI_Int32* units);
-    void (*resetRadius)(CJMP_ArkUINodeHandle node);
-    void (*setMenuWidth)(CJMP_ArkUINodeHandle node, ArkUI_Float32 value, CJMP_ArkUI_Int32 unit);
-    void (*resetMenuWidth)(CJMP_ArkUINodeHandle node);
+    void (*setMenuFontColor)(ArkUINodeHandle node, ArkUI_Uint32 colorVal);
+    void (*resetMenuFontColor)(ArkUINodeHandle node);
+    void (*setFont)(ArkUINodeHandle node, ArkUI_CharPtr fontInfo, ArkUI_Int32 styleVal);
+    void (*resetFont)(ArkUINodeHandle node);
+    void (*setRadius)(ArkUINodeHandle node, const ArkUI_Float32* values, const ArkUI_Int32* units);
+    void (*resetRadius)(ArkUINodeHandle node);
+    void (*setMenuWidth)(ArkUINodeHandle node, ArkUI_Float32 value, ArkUI_Int32 unit);
+    void (*resetMenuWidth)(ArkUINodeHandle node);
 };
 
 struct CJUIWaterFlowModifier {
-    void (*resetColumnsTemplate)(CJMP_ArkUINodeHandle node);
-    void (*setColumnsTemplate)(CJMP_ArkUINodeHandle node, ArkUI_CharPtr value);
-    void (*resetRowsTemplate)(CJMP_ArkUINodeHandle node);
-    void (*setRowsTemplate)(CJMP_ArkUINodeHandle node, ArkUI_CharPtr value);
-    void (*resetWaterFlowEnableScrollInteraction)(CJMP_ArkUINodeHandle node);
-    void (*setWaterFlowEnableScrollInteraction)(CJMP_ArkUINodeHandle node, ArkUI_Bool value);
-    void (*setColumnsGap)(CJMP_ArkUINodeHandle node, ArkUI_Float32 value, CJMP_ArkUI_Int32 unit, ArkUI_CharPtr calcValue);
-    void (*resetColumnsGap)(CJMP_ArkUINodeHandle node);
-    void (*setRowsGap)(CJMP_ArkUINodeHandle node, ArkUI_Float32 value, CJMP_ArkUI_Int32 unit, ArkUI_CharPtr calcValue);
-    void (*resetRowsGap)(CJMP_ArkUINodeHandle node);
-    void (*setItemMinWidth)(CJMP_ArkUINodeHandle node, ArkUI_Float32 value, CJMP_ArkUI_Int32 unit, ArkUI_CharPtr calcValue);
-    void (*resetItemMinWidth)(CJMP_ArkUINodeHandle node);
-    void (*setItemMaxWidth)(CJMP_ArkUINodeHandle node, ArkUI_Float32 value, CJMP_ArkUI_Int32 unit, ArkUI_CharPtr calcValue);
-    void (*resetItemMaxWidth)(CJMP_ArkUINodeHandle node);
-    void (*setItemMinHeight)(CJMP_ArkUINodeHandle node, ArkUI_Float32 value, CJMP_ArkUI_Int32 unit, ArkUI_CharPtr calcValue);
-    void (*resetItemMinHeight)(CJMP_ArkUINodeHandle node);
-    void (*setItemMaxHeight)(CJMP_ArkUINodeHandle node, ArkUI_Float32 value, CJMP_ArkUI_Int32 unit, ArkUI_CharPtr calcValue);
-    void (*resetItemMaxHeight)(CJMP_ArkUINodeHandle node);
-    void (*setLayoutDirection)(CJMP_ArkUINodeHandle node, CJMP_ArkUI_Int32 value);
-    void (*resetLayoutDirection)(CJMP_ArkUINodeHandle node);
-    void (*setWaterFlowNestedScroll)(CJMP_ArkUINodeHandle node, CJMP_ArkUI_Int32 scrollForward, CJMP_ArkUI_Int32 scrollBackward);
-    void (*resetWaterFlowNestedScroll)(CJMP_ArkUINodeHandle node);
-    void (*setWaterFlowFriction)(CJMP_ArkUINodeHandle node, ArkUI_Float32 friction);
-    void (*resetWaterFlowFriction)(CJMP_ArkUINodeHandle node);
-    CJMP_ArkUI_Int32 (*getLayoutDirection)(CJMP_ArkUINodeHandle node);
-    ArkUI_CharPtr (*getColumnsTemplate)(CJMP_ArkUINodeHandle node);
-    ArkUI_CharPtr (*getRowsTemplate)(CJMP_ArkUINodeHandle node);
-    ArkUI_Float32 (*getColumnsGap)(CJMP_ArkUINodeHandle node);
-    ArkUI_Float32 (*getRowsGap)(CJMP_ArkUINodeHandle node);
-    void (*getWaterFlowNestedScroll)(CJMP_ArkUINodeHandle node, CJMP_ArkUI_Int32 (*value)[2]);
-    CJMP_ArkUI_Int32 (*setNodeAdapter)(CJMP_ArkUINodeHandle node, ArkUINodeAdapterHandle handle);
-    void (*resetNodeAdapter)(CJMP_ArkUINodeHandle node);
-    ArkUINodeAdapterHandle (*getNodeAdapter)(CJMP_ArkUINodeHandle node);
-    void (*setCachedCount)(CJMP_ArkUINodeHandle node, CJMP_ArkUI_Int32 cachedCount);
-    void (*resetCachedCount)(CJMP_ArkUINodeHandle node);
-    CJMP_ArkUI_Int32 (*getCachedCount)(CJMP_ArkUINodeHandle node);
-    void (*setEdgeEffect)(CJMP_ArkUINodeHandle node, CJMP_ArkUI_Int32 edgeEffect, ArkUI_Bool alwaysEnabled);
-    void (*resetEdgeEffect)(CJMP_ArkUINodeHandle node);
-    void (*setWaterFlowScrollBar)(CJMP_ArkUINodeHandle node, CJMP_ArkUI_Int32 barState);
-    void (*resetWaterFlowScrollBar)(CJMP_ArkUINodeHandle node);
-    CJMP_ArkUI_Int32 (*getWaterFlowScrollBar)(CJMP_ArkUINodeHandle node);
-    void (*setWaterFlowScrollBarWidth)(CJMP_ArkUINodeHandle node, ArkUI_CharPtr value);
-    void (*resetWaterFlowScrollBarWidth)(CJMP_ArkUINodeHandle node);
-    ArkUI_Float32 (*getWaterFlowScrollBarWidth)(CJMP_ArkUINodeHandle node);
-    void (*setWaterFlowScrollBarColor)(CJMP_ArkUINodeHandle node, ArkUI_CharPtr value);
-    void (*resetWaterFlowScrollBarColor)(CJMP_ArkUINodeHandle node);
-    ArkUI_Uint32 (*getWaterFlowScrollBarColor)(CJMP_ArkUINodeHandle node);
-    CJMP_ArkUI_Int32 (*getEdgeEffect)(CJMP_ArkUINodeHandle node, CJMP_ArkUI_Int32 (*values)[2]);
-    void (*setSectionOption)(CJMP_ArkUINodeHandle node, CJMP_ArkUI_Int32 start, ArkUIWaterFlowSectionOption option);
-    void (*resetSectionOption)(CJMP_ArkUINodeHandle node);
-    CJMP_ArkUI_WaterFlowSectionOption (*getSectionOption)(CJMP_ArkUINodeHandle node);
-    ArkUI_Float32 (*getItemMinWidth)(CJMP_ArkUINodeHandle node, CJMP_ArkUI_Int32 unit);
-    ArkUI_Float32 (*getItemMaxWidth)(CJMP_ArkUINodeHandle node, CJMP_ArkUI_Int32 unit);
-    ArkUI_Float32 (*getItemMinHeight)(CJMP_ArkUINodeHandle node, CJMP_ArkUI_Int32 unit);
-    ArkUI_Float32 (*getItemMaxHeight)(CJMP_ArkUINodeHandle node, CJMP_ArkUI_Int32 unit);
-    CJMP_ArkUI_Int32 (*getWaterFlowEnableScrollInteraction)(CJMP_ArkUINodeHandle node);
-    ArkUI_Float32 (*getWaterFlowFriction)(CJMP_ArkUINodeHandle node);
-    void (*setWaterflowFooter)(CJMP_ArkUINodeHandle node, CJMP_ArkUINodeHandle footer);
-    void (*resetWaterflowFooter)(CJMP_ArkUINodeHandle node);
-    void (*setScrollToIndex)(CJMP_ArkUINodeHandle node, CJMP_ArkUI_Int32 index, CJMP_ArkUI_Int32 animation, CJMP_ArkUI_Int32 alignment);
-    void (*setWaterFlowFlingSpeedLimit)(CJMP_ArkUINodeHandle node, ArkUI_Float32 maxSpeed);
-    void (*resetWaterFlowFlingSpeedLimit)(CJMP_ArkUINodeHandle node);
+    void (*resetColumnsTemplate)(ArkUINodeHandle node);
+    void (*setColumnsTemplate)(ArkUINodeHandle node, ArkUI_CharPtr value);
+    void (*resetRowsTemplate)(ArkUINodeHandle node);
+    void (*setRowsTemplate)(ArkUINodeHandle node, ArkUI_CharPtr value);
+    void (*resetWaterFlowEnableScrollInteraction)(ArkUINodeHandle node);
+    void (*setWaterFlowEnableScrollInteraction)(ArkUINodeHandle node, ArkUI_Bool value);
+    void (*setColumnsGap)(ArkUINodeHandle node, ArkUI_Float32 value, ArkUI_Int32 unit, ArkUI_CharPtr calcValue);
+    void (*resetColumnsGap)(ArkUINodeHandle node);
+    void (*setRowsGap)(ArkUINodeHandle node, ArkUI_Float32 value, ArkUI_Int32 unit, ArkUI_CharPtr calcValue);
+    void (*resetRowsGap)(ArkUINodeHandle node);
+    void (*setItemMinWidth)(ArkUINodeHandle node, ArkUI_Float32 value, ArkUI_Int32 unit, ArkUI_CharPtr calcValue);
+    void (*resetItemMinWidth)(ArkUINodeHandle node);
+    void (*setItemMaxWidth)(ArkUINodeHandle node, ArkUI_Float32 value, ArkUI_Int32 unit, ArkUI_CharPtr calcValue);
+    void (*resetItemMaxWidth)(ArkUINodeHandle node);
+    void (*setItemMinHeight)(ArkUINodeHandle node, ArkUI_Float32 value, ArkUI_Int32 unit, ArkUI_CharPtr calcValue);
+    void (*resetItemMinHeight)(ArkUINodeHandle node);
+    void (*setItemMaxHeight)(ArkUINodeHandle node, ArkUI_Float32 value, ArkUI_Int32 unit, ArkUI_CharPtr calcValue);
+    void (*resetItemMaxHeight)(ArkUINodeHandle node);
+    void (*setLayoutDirection)(ArkUINodeHandle node, ArkUI_Int32 value);
+    void (*resetLayoutDirection)(ArkUINodeHandle node);
+    void (*setWaterFlowNestedScroll)(ArkUINodeHandle node, ArkUI_Int32 scrollForward, ArkUI_Int32 scrollBackward);
+    void (*resetWaterFlowNestedScroll)(ArkUINodeHandle node);
+    void (*setWaterFlowFriction)(ArkUINodeHandle node, ArkUI_Float32 friction);
+    void (*resetWaterFlowFriction)(ArkUINodeHandle node);
+    ArkUI_Int32 (*getLayoutDirection)(ArkUINodeHandle node);
+    ArkUI_CharPtr (*getColumnsTemplate)(ArkUINodeHandle node);
+    ArkUI_CharPtr (*getRowsTemplate)(ArkUINodeHandle node);
+    ArkUI_Float32 (*getColumnsGap)(ArkUINodeHandle node);
+    ArkUI_Float32 (*getRowsGap)(ArkUINodeHandle node);
+    void (*getWaterFlowNestedScroll)(ArkUINodeHandle node, ArkUI_Int32 (*value)[2]);
+    ArkUI_Int32 (*setNodeAdapter)(ArkUINodeHandle node, ArkUINodeAdapterHandle handle);
+    void (*resetNodeAdapter)(ArkUINodeHandle node);
+    ArkUINodeAdapterHandle (*getNodeAdapter)(ArkUINodeHandle node);
+    void (*setCachedCount)(ArkUINodeHandle node, ArkUI_Int32 cachedCount);
+    void (*resetCachedCount)(ArkUINodeHandle node);
+    ArkUI_Int32 (*getCachedCount)(ArkUINodeHandle node);
+    void (*setEdgeEffect)(ArkUINodeHandle node, ArkUI_Int32 edgeEffect, ArkUI_Bool alwaysEnabled);
+    void (*resetEdgeEffect)(ArkUINodeHandle node);
+    void (*setWaterFlowScrollBar)(ArkUINodeHandle node, ArkUI_Int32 barState);
+    void (*resetWaterFlowScrollBar)(ArkUINodeHandle node);
+    ArkUI_Int32 (*getWaterFlowScrollBar)(ArkUINodeHandle node);
+    void (*setWaterFlowScrollBarWidth)(ArkUINodeHandle node, ArkUI_CharPtr value);
+    void (*resetWaterFlowScrollBarWidth)(ArkUINodeHandle node);
+    ArkUI_Float32 (*getWaterFlowScrollBarWidth)(ArkUINodeHandle node);
+    void (*setWaterFlowScrollBarColor)(ArkUINodeHandle node, ArkUI_CharPtr value);
+    void (*resetWaterFlowScrollBarColor)(ArkUINodeHandle node);
+    ArkUI_Uint32 (*getWaterFlowScrollBarColor)(ArkUINodeHandle node);
+    ArkUI_Int32 (*getEdgeEffect)(ArkUINodeHandle node, ArkUI_Int32 (*values)[2]);
+    void (*setSectionOption)(ArkUINodeHandle node, ArkUI_Int32 start, ArkUIWaterFlowSectionOption option);
+    void (*resetSectionOption)(ArkUINodeHandle node);
+    ArkUI_WaterFlowSectionOption (*getSectionOption)(ArkUINodeHandle node);
+    ArkUI_Float32 (*getItemMinWidth)(ArkUINodeHandle node, ArkUI_Int32 unit);
+    ArkUI_Float32 (*getItemMaxWidth)(ArkUINodeHandle node, ArkUI_Int32 unit);
+    ArkUI_Float32 (*getItemMinHeight)(ArkUINodeHandle node, ArkUI_Int32 unit);
+    ArkUI_Float32 (*getItemMaxHeight)(ArkUINodeHandle node, ArkUI_Int32 unit);
+    ArkUI_Int32 (*getWaterFlowEnableScrollInteraction)(ArkUINodeHandle node);
+    ArkUI_Float32 (*getWaterFlowFriction)(ArkUINodeHandle node);
+    void (*setWaterflowFooter)(ArkUINodeHandle node, ArkUINodeHandle footer);
+    void (*resetWaterflowFooter)(ArkUINodeHandle node);
+    void (*setScrollToIndex)(ArkUINodeHandle node, ArkUI_Int32 index, ArkUI_Int32 animation, ArkUI_Int32 alignment);
+    void (*setWaterFlowFlingSpeedLimit)(ArkUINodeHandle node, ArkUI_Float32 maxSpeed);
+    void (*resetWaterFlowFlingSpeedLimit)(ArkUINodeHandle node);
 };
 
 struct CJUIMenuItemModifier {
-    void (*setMenuItemSelected)(CJMP_ArkUINodeHandle node, ArkUI_Bool value);
-    void (*resetMenuItemSelected)(CJMP_ArkUINodeHandle node);
-    void (*setLabelFontColor)(CJMP_ArkUINodeHandle node, const ArkUI_Uint32 colorVal);
-    void (*resetLabelFontColor)(CJMP_ArkUINodeHandle node);
-    void (*setContentFontColor)(CJMP_ArkUINodeHandle node, const ArkUI_Uint32 colorVal);
-    void (*resetContentFontColor)(CJMP_ArkUINodeHandle node);
-    void (*setLabelFont)(CJMP_ArkUINodeHandle node, ArkUI_CharPtr fontInfo, CJMP_ArkUI_Int32 styleVal);
-    void (*resetLabelFont)(CJMP_ArkUINodeHandle node);
-    void (*setContentFont)(CJMP_ArkUINodeHandle node, ArkUI_CharPtr fontInfo, CJMP_ArkUI_Int32 styleVal);
-    void (*resetContentFont)(CJMP_ArkUINodeHandle node);
-    void (*setSelectIcon)(CJMP_ArkUINodeHandle node, ArkUI_Bool showIcon);
-    void (*resetSelectIcon)(CJMP_ArkUINodeHandle node);
-    void (*setSelectIconSrc)(CJMP_ArkUINodeHandle node, ArkUI_CharPtr iconSrc);
-    void (*resetSelectIconSrc)(CJMP_ArkUINodeHandle node);
-    void (*setSelectIconSymbol)(CJMP_ArkUINodeHandle node, void* symbolFunction);
-    void (*resetSelectIconSymbol)(CJMP_ArkUINodeHandle node);
+    void (*setMenuItemSelected)(ArkUINodeHandle node, ArkUI_Bool value);
+    void (*resetMenuItemSelected)(ArkUINodeHandle node);
+    void (*setLabelFontColor)(ArkUINodeHandle node, const ArkUI_Uint32 colorVal);
+    void (*resetLabelFontColor)(ArkUINodeHandle node);
+    void (*setContentFontColor)(ArkUINodeHandle node, const ArkUI_Uint32 colorVal);
+    void (*resetContentFontColor)(ArkUINodeHandle node);
+    void (*setLabelFont)(ArkUINodeHandle node, ArkUI_CharPtr fontInfo, ArkUI_Int32 styleVal);
+    void (*resetLabelFont)(ArkUINodeHandle node);
+    void (*setContentFont)(ArkUINodeHandle node, ArkUI_CharPtr fontInfo, ArkUI_Int32 styleVal);
+    void (*resetContentFont)(ArkUINodeHandle node);
+    void (*setSelectIcon)(ArkUINodeHandle node, ArkUI_Bool showIcon);
+    void (*resetSelectIcon)(ArkUINodeHandle node);
+    void (*setSelectIconSrc)(ArkUINodeHandle node, ArkUI_CharPtr iconSrc);
+    void (*resetSelectIconSrc)(ArkUINodeHandle node);
+    void (*setSelectIconSymbol)(ArkUINodeHandle node, void* symbolFunction);
+    void (*resetSelectIconSymbol)(ArkUINodeHandle node);
 };
 
 struct CJUIMenuItemGroupModifier {
-    void (*setMenuItemGroupHeader)(CJMP_ArkUINodeHandle node, ArkUI_CharPtr value);
-    void (*setMenuItemGroupFooter)(CJMP_ArkUINodeHandle node, ArkUI_CharPtr value);
+    void (*setMenuItemGroupHeader)(ArkUINodeHandle node, ArkUI_CharPtr value);
+    void (*setMenuItemGroupFooter)(ArkUINodeHandle node, ArkUI_CharPtr value);
 };
 
 struct CJUIToggleModifier {
-    void (*setToggleSelectedColor)(CJMP_ArkUINodeHandle node, ArkUI_Uint32 selectedColor);
-    void (*resetToggleSelectedColor)(CJMP_ArkUINodeHandle node);
-    void (*setToggleSwitchPointColor)(CJMP_ArkUINodeHandle node, ArkUI_Uint32 switchPointColor);
-    void (*resetToggleSwitchPointColor)(CJMP_ArkUINodeHandle node);
-    void (*setToggleHeight)(CJMP_ArkUINodeHandle node, ArkUI_Float32 value, CJMP_ArkUI_Int32 unit);
-    void (*resetToggleHeight)(CJMP_ArkUINodeHandle node);
+    void (*setToggleSelectedColor)(ArkUINodeHandle node, ArkUI_Uint32 selectedColor);
+    void (*resetToggleSelectedColor)(ArkUINodeHandle node);
+    void (*setToggleSwitchPointColor)(ArkUINodeHandle node, ArkUI_Uint32 switchPointColor);
+    void (*resetToggleSwitchPointColor)(ArkUINodeHandle node);
+    void (*setToggleHeight)(ArkUINodeHandle node, ArkUI_Float32 value, ArkUI_Int32 unit);
+    void (*resetToggleHeight)(ArkUINodeHandle node);
     void (*setToggleResponseRegion)(
-        CJMP_ArkUINodeHandle node, const ArkUI_Float32* values, const CJMP_ArkUI_Int32* units, ArkUI_Uint32 length);
-    void (*resetToggleResponseRegion)(CJMP_ArkUINodeHandle node);
-    void (*setTogglePadding)(CJMP_ArkUINodeHandle node, const ArkUI_Float32* values, const ArkUI_Uint32 length);
-    void (*resetTogglePadding)(CJMP_ArkUINodeHandle node);
-    void (*setToggleBackgroundColor)(CJMP_ArkUINodeHandle node, ArkUI_Uint32 color);
-    void (*resetToggleBackgroundColor)(CJMP_ArkUINodeHandle node);
-    void (*setToggleHoverEffect)(CJMP_ArkUINodeHandle node, CJMP_ArkUI_Int32 hoverEffectValue);
-    void (*resetToggleHoverEffect)(CJMP_ArkUINodeHandle node);
-    ArkUI_Uint32 (*getToggleSelectedColor)(CJMP_ArkUINodeHandle node);
-    ArkUI_Uint32 (*getToggleSwitchPointColor)(CJMP_ArkUINodeHandle node);
-    void (*setToggleIsOn)(CJMP_ArkUINodeHandle node, ArkUI_Bool isOn);
-    void (*resetToggleIsOn)(CJMP_ArkUINodeHandle node);
-    CJMP_ArkUI_Int32 (*getToggleIsOn)(CJMP_ArkUINodeHandle node);
-    void (*setTogglePointRadius)(CJMP_ArkUINodeHandle node, ArkUI_Float32 value, CJMP_ArkUI_Int32 unit);
-    void (*resetTogglePointRadius)(CJMP_ArkUINodeHandle node);
-    void (*setToggleUnselectedColor)(CJMP_ArkUINodeHandle node, ArkUI_Uint32 unselectedColor);
-    void (*resetToggleUnselectedColor)(CJMP_ArkUINodeHandle node);
-    void (*setToggleTrackBorderRadius)(CJMP_ArkUINodeHandle node, ArkUI_Float32 value, CJMP_ArkUI_Int32 unit);
-    void (*resetToggleTrackBorderRadius)(CJMP_ArkUINodeHandle node);
-    ArkUI_Uint32 (*getToggleUnselectedColor)(CJMP_ArkUINodeHandle node);
+        ArkUINodeHandle node, const ArkUI_Float32* values, const ArkUI_Int32* units, ArkUI_Uint32 length);
+    void (*resetToggleResponseRegion)(ArkUINodeHandle node);
+    void (*setTogglePadding)(ArkUINodeHandle node, const ArkUI_Float32* values, const ArkUI_Uint32 length);
+    void (*resetTogglePadding)(ArkUINodeHandle node);
+    void (*setToggleBackgroundColor)(ArkUINodeHandle node, ArkUI_Uint32 color);
+    void (*resetToggleBackgroundColor)(ArkUINodeHandle node);
+    void (*setToggleHoverEffect)(ArkUINodeHandle node, ArkUI_Int32 hoverEffectValue);
+    void (*resetToggleHoverEffect)(ArkUINodeHandle node);
+    ArkUI_Uint32 (*getToggleSelectedColor)(ArkUINodeHandle node);
+    ArkUI_Uint32 (*getToggleSwitchPointColor)(ArkUINodeHandle node);
+    void (*setToggleIsOn)(ArkUINodeHandle node, ArkUI_Bool isOn);
+    void (*resetToggleIsOn)(ArkUINodeHandle node);
+    ArkUI_Int32 (*getToggleIsOn)(ArkUINodeHandle node);
+    void (*setTogglePointRadius)(ArkUINodeHandle node, ArkUI_Float32 value, ArkUI_Int32 unit);
+    void (*resetTogglePointRadius)(ArkUINodeHandle node);
+    void (*setToggleUnselectedColor)(ArkUINodeHandle node, ArkUI_Uint32 unselectedColor);
+    void (*resetToggleUnselectedColor)(ArkUINodeHandle node);
+    void (*setToggleTrackBorderRadius)(ArkUINodeHandle node, ArkUI_Float32 value, ArkUI_Int32 unit);
+    void (*resetToggleTrackBorderRadius)(ArkUINodeHandle node);
+    ArkUI_Uint32 (*getToggleUnselectedColor)(ArkUINodeHandle node);
 };
 
 struct CJUINavigationModifier {
-    void (*setHideToolBar)(CJMP_ArkUINodeHandle node, ArkUI_Bool hide);
-    void (*resetHideToolBar)(CJMP_ArkUINodeHandle node);
-    void (*setHideNavBar)(CJMP_ArkUINodeHandle node, ArkUI_Bool hideNavBar);
-    void (*resetHideNavBar)(CJMP_ArkUINodeHandle node);
-    void (*setTitleMode)(CJMP_ArkUINodeHandle node, CJMP_ArkUI_Int32 value);
-    void (*resetTitleMode)(CJMP_ArkUINodeHandle node);
-    void (*setHideBackButton)(CJMP_ArkUINodeHandle node, ArkUI_Bool hideBackButton);
-    void (*resetHideBackButton)(CJMP_ArkUINodeHandle node);
-    void (*setSubtitle)(CJMP_ArkUINodeHandle node, ArkUI_CharPtr subtitle);
-    void (*resetSubtitle)(CJMP_ArkUINodeHandle node);
-    void (*resetUsrNavigationMode)(CJMP_ArkUINodeHandle node);
-    void (*setUsrNavigationMode)(CJMP_ArkUINodeHandle node, CJMP_ArkUI_Int32 value);
-    void (*setNavHideTitleBar)(CJMP_ArkUINodeHandle node, ArkUI_Bool hideTitle);
-    void (*resetNavHideTitleBar)(CJMP_ArkUINodeHandle node);
-    void (*setNavBarPosition)(CJMP_ArkUINodeHandle node, CJMP_ArkUI_Int32 value);
-    void (*resetNavBarPosition)(CJMP_ArkUINodeHandle node);
-    void (*setMinContentWidth)(CJMP_ArkUINodeHandle node, ArkUI_Float32 value, CJMP_ArkUI_Int32 unit);
-    void (*resetMinContentWidth)(CJMP_ArkUINodeHandle node);
-    void (*setMaxNavBarWidth)(CJMP_ArkUINodeHandle node, ArkUI_Float32 maxValue, CJMP_ArkUI_Int32 maxUnit);
-    void (*resetMaxNavBarWidth)(CJMP_ArkUINodeHandle node);
-    void (*setMinNavBarWidth)(CJMP_ArkUINodeHandle node, ArkUI_Float32 minValue, CJMP_ArkUI_Int32 minUnit);
-    void (*resetMinNavBarWidth)(CJMP_ArkUINodeHandle node);
-    void (*setNavBarWidth)(CJMP_ArkUINodeHandle node, ArkUI_Float32 value, CJMP_ArkUI_Int32 unit);
-    void (*resetNavBarWidth)(CJMP_ArkUINodeHandle node);
-    void (*setNavIgnoreLayoutSafeArea)(CJMP_ArkUINodeHandle node, ArkUI_CharPtr typeStr, ArkUI_CharPtr edgesStr);
-    void (*resetNavIgnoreLayoutSafeArea)(CJMP_ArkUINodeHandle node);
+    void (*setHideToolBar)(ArkUINodeHandle node, ArkUI_Bool hide);
+    void (*resetHideToolBar)(ArkUINodeHandle node);
+    void (*setHideNavBar)(ArkUINodeHandle node, ArkUI_Bool hideNavBar);
+    void (*resetHideNavBar)(ArkUINodeHandle node);
+    void (*setTitleMode)(ArkUINodeHandle node, ArkUI_Int32 value);
+    void (*resetTitleMode)(ArkUINodeHandle node);
+    void (*setHideBackButton)(ArkUINodeHandle node, ArkUI_Bool hideBackButton);
+    void (*resetHideBackButton)(ArkUINodeHandle node);
+    void (*setSubtitle)(ArkUINodeHandle node, ArkUI_CharPtr subtitle);
+    void (*resetSubtitle)(ArkUINodeHandle node);
+    void (*resetUsrNavigationMode)(ArkUINodeHandle node);
+    void (*setUsrNavigationMode)(ArkUINodeHandle node, ArkUI_Int32 value);
+    void (*setNavHideTitleBar)(ArkUINodeHandle node, ArkUI_Bool hideTitle);
+    void (*resetNavHideTitleBar)(ArkUINodeHandle node);
+    void (*setNavBarPosition)(ArkUINodeHandle node, ArkUI_Int32 value);
+    void (*resetNavBarPosition)(ArkUINodeHandle node);
+    void (*setMinContentWidth)(ArkUINodeHandle node, ArkUI_Float32 value, ArkUI_Int32 unit);
+    void (*resetMinContentWidth)(ArkUINodeHandle node);
+    void (*setMaxNavBarWidth)(ArkUINodeHandle node, ArkUI_Float32 maxValue, ArkUI_Int32 maxUnit);
+    void (*resetMaxNavBarWidth)(ArkUINodeHandle node);
+    void (*setMinNavBarWidth)(ArkUINodeHandle node, ArkUI_Float32 minValue, ArkUI_Int32 minUnit);
+    void (*resetMinNavBarWidth)(ArkUINodeHandle node);
+    void (*setNavBarWidth)(ArkUINodeHandle node, ArkUI_Float32 value, ArkUI_Int32 unit);
+    void (*resetNavBarWidth)(ArkUINodeHandle node);
+    void (*setNavIgnoreLayoutSafeArea)(ArkUINodeHandle node, ArkUI_CharPtr typeStr, ArkUI_CharPtr edgesStr);
+    void (*resetNavIgnoreLayoutSafeArea)(ArkUINodeHandle node);
 };
 
 struct CJUINavRouterModifier {
-    void (*setNavRouteMode)(CJMP_ArkUINodeHandle node, CJMP_ArkUI_Int32 mode);
-    void (*resetNavRouteMode)(CJMP_ArkUINodeHandle node);
+    void (*setNavRouteMode)(ArkUINodeHandle node, ArkUI_Int32 mode);
+    void (*resetNavRouteMode)(ArkUINodeHandle node);
 };
 
 struct CJUIGaugeModifier {
-    void (*setGaugeValue)(CJMP_ArkUINodeHandle node, ArkUI_Float32 value);
-    void (*resetGaugeValue)(CJMP_ArkUINodeHandle node);
-    void (*setGaugeStartAngle)(CJMP_ArkUINodeHandle node, ArkUI_Float32 value);
-    void (*resetGaugeStartAngle)(CJMP_ArkUINodeHandle node);
-    void (*setGaugeEndAngle)(CJMP_ArkUINodeHandle node, ArkUI_Float32 value);
-    void (*resetGaugeEndAngle)(CJMP_ArkUINodeHandle node);
-    void (*setGaugeStrokeWidth)(CJMP_ArkUINodeHandle node, ArkUI_Float32 value, CJMP_ArkUI_Int32 unit);
-    void (*resetGaugeStrokeWidth)(CJMP_ArkUINodeHandle node);
-    void (*setShadowOptions)(CJMP_ArkUINodeHandle node, ArkUI_Float32 radius, ArkUI_Float32 offsetX, ArkUI_Float32 offsetY,
+    void (*setGaugeValue)(ArkUINodeHandle node, ArkUI_Float32 value);
+    void (*resetGaugeValue)(ArkUINodeHandle node);
+    void (*setGaugeStartAngle)(ArkUINodeHandle node, ArkUI_Float32 value);
+    void (*resetGaugeStartAngle)(ArkUINodeHandle node);
+    void (*setGaugeEndAngle)(ArkUINodeHandle node, ArkUI_Float32 value);
+    void (*resetGaugeEndAngle)(ArkUINodeHandle node);
+    void (*setGaugeStrokeWidth)(ArkUINodeHandle node, ArkUI_Float32 value, ArkUI_Int32 unit);
+    void (*resetGaugeStrokeWidth)(ArkUINodeHandle node);
+    void (*setShadowOptions)(ArkUINodeHandle node, ArkUI_Float32 radius, ArkUI_Float32 offsetX, ArkUI_Float32 offsetY,
         ArkUI_Bool isShadowVisible);
-    void (*resetShadowOptions)(CJMP_ArkUINodeHandle node);
-    void (*setIsShowIndicator)(CJMP_ArkUINodeHandle node, ArkUI_Bool isShowIndicator);
+    void (*resetShadowOptions)(ArkUINodeHandle node);
+    void (*setIsShowIndicator)(ArkUINodeHandle node, ArkUI_Bool isShowIndicator);
     void (*setIndicatorIconPath)(
-        CJMP_ArkUINodeHandle node, ArkUI_CharPtr iconPath, ArkUI_CharPtr bundleName, ArkUI_CharPtr moduleName);
-    void (*resetIndicatorIconPath)(CJMP_ArkUINodeHandle node);
+        ArkUINodeHandle node, ArkUI_CharPtr iconPath, ArkUI_CharPtr bundleName, ArkUI_CharPtr moduleName);
+    void (*resetIndicatorIconPath)(ArkUINodeHandle node);
     void (*setIndicatorSpace)(
-        CJMP_ArkUINodeHandle node, ArkUI_CharPtr spaceStrValue, ArkUI_Float32 spaceValue, CJMP_ArkUI_Int32 spaceUnit);
-    void (*resetIndicatorSpace)(CJMP_ArkUINodeHandle node);
+        ArkUINodeHandle node, ArkUI_CharPtr spaceStrValue, ArkUI_Float32 spaceValue, ArkUI_Int32 spaceUnit);
+    void (*resetIndicatorSpace)(ArkUINodeHandle node);
     void (*setColors)(
-        CJMP_ArkUINodeHandle node, const ArkUI_Uint32* colors, const ArkUI_Float32* weight, ArkUI_Uint32 length);
-    void (*resetColors)(CJMP_ArkUINodeHandle node);
+        ArkUINodeHandle node, const ArkUI_Uint32* colors, const ArkUI_Float32* weight, ArkUI_Uint32 length);
+    void (*resetColors)(ArkUINodeHandle node);
     void (*setGradientColors)(
-        CJMP_ArkUINodeHandle node, const struct ArkUIGradientType* gradient, ArkUI_Uint32 weightLength);
-    void (*resetGradientColors)(CJMP_ArkUINodeHandle node);
+        ArkUINodeHandle node, const struct ArkUIGradientType* gradient, ArkUI_Uint32 weightLength);
+    void (*resetGradientColors)(ArkUINodeHandle node);
 };
 
 struct CJUIBadgeModifier {
-    void (*setBadgeParameters)(CJMP_ArkUINodeHandle node, CJMP_ArkUI_Int32* intValue, ArkUI_Float32* floatValue);
-    void (*setBadgeValue)(CJMP_ArkUINodeHandle node, ArkUI_CharPtr value);
-    void (*setBadgeCount)(CJMP_ArkUINodeHandle node, CJMP_ArkUI_Int32 value);
-    void (*setBadgeMaxCount)(CJMP_ArkUINodeHandle node, CJMP_ArkUI_Int32 value);
-    void (*setBadgeFontWeight)(CJMP_ArkUINodeHandle node, CJMP_ArkUI_Int32 value);
+    void (*setBadgeParameters)(ArkUINodeHandle node, ArkUI_Int32* intValue, ArkUI_Float32* floatValue);
+    void (*setBadgeValue)(ArkUINodeHandle node, ArkUI_CharPtr value);
+    void (*setBadgeCount)(ArkUINodeHandle node, ArkUI_Int32 value);
+    void (*setBadgeMaxCount)(ArkUINodeHandle node, ArkUI_Int32 value);
+    void (*setBadgeFontWeight)(ArkUINodeHandle node, ArkUI_Int32 value);
 };
 
 struct CJUIRefreshModifier {
-    void (*setRefreshing)(CJMP_ArkUINodeHandle node, ArkUI_Bool value);
-    ArkUI_Bool (*getRefreshing)(CJMP_ArkUINodeHandle node);
-    void (*setRefreshContent)(CJMP_ArkUINodeHandle node, CJMP_ArkUINodeHandle content);
-    void (*setRefreshOffset)(CJMP_ArkUINodeHandle node, ArkUI_Float32 value, CJMP_ArkUI_Int32 unit);
-    void (*resetRefreshOffset)(CJMP_ArkUINodeHandle node);
-    void (*setPullToRefresh)(CJMP_ArkUINodeHandle node, ArkUI_Bool value);
-    void (*resetPullToRefresh)(CJMP_ArkUINodeHandle node);
-    void (*setPullDownRatio)(CJMP_ArkUINodeHandle node, ArkUI_Float32 ratio);
-    void (*resetPullDownRatio)(CJMP_ArkUINodeHandle node);
-    ArkUI_Float32 (*getPullDownRatio)(CJMP_ArkUINodeHandle node);
-    ArkUI_Float32 (*getRefreshOffset)(CJMP_ArkUINodeHandle node, CJMP_ArkUI_Int32 unit);
-    ArkUI_Bool (*getPullToRefresh)(CJMP_ArkUINodeHandle node);
+    void (*setRefreshing)(ArkUINodeHandle node, ArkUI_Bool value);
+    ArkUI_Bool (*getRefreshing)(ArkUINodeHandle node);
+    void (*setRefreshContent)(ArkUINodeHandle node, ArkUINodeHandle content);
+    void (*setRefreshOffset)(ArkUINodeHandle node, ArkUI_Float32 value, ArkUI_Int32 unit);
+    void (*resetRefreshOffset)(ArkUINodeHandle node);
+    void (*setPullToRefresh)(ArkUINodeHandle node, ArkUI_Bool value);
+    void (*resetPullToRefresh)(ArkUINodeHandle node);
+    void (*setPullDownRatio)(ArkUINodeHandle node, ArkUI_Float32 ratio);
+    void (*resetPullDownRatio)(ArkUINodeHandle node);
+    ArkUI_Float32 (*getPullDownRatio)(ArkUINodeHandle node);
+    ArkUI_Float32 (*getRefreshOffset)(ArkUINodeHandle node, ArkUI_Int32 unit);
+    ArkUI_Bool (*getPullToRefresh)(ArkUINodeHandle node);
 };
 
 struct CJUIHyperlinkModifier {
-    void (*setHyperlinkColor)(CJMP_ArkUINodeHandle node, ArkUI_Uint32 color);
-    void (*resetHyperlinkColor)(CJMP_ArkUINodeHandle node);
-    void (*setHyperlinkDraggable)(CJMP_ArkUINodeHandle node, ArkUI_Bool draggable);
-    void (*resetHyperlinkDraggable)(CJMP_ArkUINodeHandle node);
+    void (*setHyperlinkColor)(ArkUINodeHandle node, ArkUI_Uint32 color);
+    void (*resetHyperlinkColor)(ArkUINodeHandle node);
+    void (*setHyperlinkDraggable)(ArkUINodeHandle node, ArkUI_Bool draggable);
+    void (*resetHyperlinkDraggable)(ArkUINodeHandle node);
 };
 
 struct CJUIAlphabetIndexerModifier {
-    void (*setPopupItemFont)(CJMP_ArkUINodeHandle node, ArkUI_Float32 size, CJMP_ArkUI_Int32 unit, ArkUI_CharPtr weight);
-    void (*resetPopupItemFont)(CJMP_ArkUINodeHandle node);
-    void (*setSelectedFont)(CJMP_ArkUINodeHandle node, ArkUI_CharPtr fontInfo, CJMP_ArkUI_Int32 style);
-    void (*resetSelectedFont)(CJMP_ArkUINodeHandle node);
-    void (*setPopupFont)(CJMP_ArkUINodeHandle node, ArkUI_CharPtr fontInfo, CJMP_ArkUI_Int32 style);
-    void (*resetPopupFont)(CJMP_ArkUINodeHandle node);
-    void (*setAlphabetIndexerFont)(CJMP_ArkUINodeHandle node, ArkUI_CharPtr fontInfo, CJMP_ArkUI_Int32 style);
-    void (*resetAlphabetIndexerFont)(CJMP_ArkUINodeHandle node);
-    void (*setPopupItemBackgroundColor)(CJMP_ArkUINodeHandle node, ArkUI_Uint32 color);
-    void (*resetPopupItemBackgroundColor)(CJMP_ArkUINodeHandle node);
-    void (*setAlphabetIndexerColor)(CJMP_ArkUINodeHandle node, ArkUI_Uint32 color);
-    void (*resetAlphabetIndexerColor)(CJMP_ArkUINodeHandle node);
-    void (*setPopupColor)(CJMP_ArkUINodeHandle node, ArkUI_Uint32 color);
-    void (*resetPopupColor)(CJMP_ArkUINodeHandle node);
-    void (*setAlphabetIndexerSelectedColor)(CJMP_ArkUINodeHandle node, ArkUI_Uint32 color);
-    void (*resetAlphabetIndexerSelectedColor)(CJMP_ArkUINodeHandle node);
-    void (*setPopupBackground)(CJMP_ArkUINodeHandle node, ArkUI_Uint32 color);
-    void (*resetPopupBackground)(CJMP_ArkUINodeHandle node);
-    void (*setSelectedBackgroundColor)(CJMP_ArkUINodeHandle node, ArkUI_Uint32 color);
-    void (*resetSelectedBackgroundColor)(CJMP_ArkUINodeHandle node);
-    void (*setPopupUnselectedColor)(CJMP_ArkUINodeHandle node, ArkUI_Uint32 color);
-    void (*resetPopupUnselectedColor)(CJMP_ArkUINodeHandle node);
-    void (*setAlignStyle)(CJMP_ArkUINodeHandle node, CJMP_ArkUI_Int32 value);
-    void (*resetAlignStyle)(CJMP_ArkUINodeHandle node);
-    void (*setUsingPopup)(CJMP_ArkUINodeHandle node, ArkUI_Bool value);
-    void (*resetUsingPopup)(CJMP_ArkUINodeHandle node);
-    void (*setAlphabetIndexerSelected)(CJMP_ArkUINodeHandle node, CJMP_ArkUI_Int32 value);
-    void (*resetAlphabetIndexerSelected)(CJMP_ArkUINodeHandle node);
-    void (*setPopupHorizontalSpace)(CJMP_ArkUINodeHandle node, ArkUI_Float32 value, CJMP_ArkUI_Int32 unit);
-    void (*resetPopupHorizontalSpace)(CJMP_ArkUINodeHandle node);
-    void (*setPopupSelectedColor)(CJMP_ArkUINodeHandle node, ArkUI_Uint32 color);
-    void (*resetPopupSelectedColor)(CJMP_ArkUINodeHandle node);
-    void (*setItemSize)(CJMP_ArkUINodeHandle node, ArkUI_Float32 value, CJMP_ArkUI_Int32 unit);
-    void (*resetItemSize)(CJMP_ArkUINodeHandle node);
+    void (*setPopupItemFont)(ArkUINodeHandle node, ArkUI_Float32 size, ArkUI_Int32 unit, ArkUI_CharPtr weight);
+    void (*resetPopupItemFont)(ArkUINodeHandle node);
+    void (*setSelectedFont)(ArkUINodeHandle node, ArkUI_CharPtr fontInfo, ArkUI_Int32 style);
+    void (*resetSelectedFont)(ArkUINodeHandle node);
+    void (*setPopupFont)(ArkUINodeHandle node, ArkUI_CharPtr fontInfo, ArkUI_Int32 style);
+    void (*resetPopupFont)(ArkUINodeHandle node);
+    void (*setAlphabetIndexerFont)(ArkUINodeHandle node, ArkUI_CharPtr fontInfo, ArkUI_Int32 style);
+    void (*resetAlphabetIndexerFont)(ArkUINodeHandle node);
+    void (*setPopupItemBackgroundColor)(ArkUINodeHandle node, ArkUI_Uint32 color);
+    void (*resetPopupItemBackgroundColor)(ArkUINodeHandle node);
+    void (*setAlphabetIndexerColor)(ArkUINodeHandle node, ArkUI_Uint32 color);
+    void (*resetAlphabetIndexerColor)(ArkUINodeHandle node);
+    void (*setPopupColor)(ArkUINodeHandle node, ArkUI_Uint32 color);
+    void (*resetPopupColor)(ArkUINodeHandle node);
+    void (*setAlphabetIndexerSelectedColor)(ArkUINodeHandle node, ArkUI_Uint32 color);
+    void (*resetAlphabetIndexerSelectedColor)(ArkUINodeHandle node);
+    void (*setPopupBackground)(ArkUINodeHandle node, ArkUI_Uint32 color);
+    void (*resetPopupBackground)(ArkUINodeHandle node);
+    void (*setSelectedBackgroundColor)(ArkUINodeHandle node, ArkUI_Uint32 color);
+    void (*resetSelectedBackgroundColor)(ArkUINodeHandle node);
+    void (*setPopupUnselectedColor)(ArkUINodeHandle node, ArkUI_Uint32 color);
+    void (*resetPopupUnselectedColor)(ArkUINodeHandle node);
+    void (*setAlignStyle)(ArkUINodeHandle node, ArkUI_Int32 value);
+    void (*resetAlignStyle)(ArkUINodeHandle node);
+    void (*setUsingPopup)(ArkUINodeHandle node, ArkUI_Bool value);
+    void (*resetUsingPopup)(ArkUINodeHandle node);
+    void (*setAlphabetIndexerSelected)(ArkUINodeHandle node, ArkUI_Int32 value);
+    void (*resetAlphabetIndexerSelected)(ArkUINodeHandle node);
+    void (*setPopupHorizontalSpace)(ArkUINodeHandle node, ArkUI_Float32 value, ArkUI_Int32 unit);
+    void (*resetPopupHorizontalSpace)(ArkUINodeHandle node);
+    void (*setPopupSelectedColor)(ArkUINodeHandle node, ArkUI_Uint32 color);
+    void (*resetPopupSelectedColor)(ArkUINodeHandle node);
+    void (*setItemSize)(ArkUINodeHandle node, ArkUI_Float32 value, ArkUI_Int32 unit);
+    void (*resetItemSize)(ArkUINodeHandle node);
     void (*setPopupPosition)(
-        CJMP_ArkUINodeHandle node, ArkUI_Float32 xValue, CJMP_ArkUI_Int32 xUnit, ArkUI_Float32 yValue, CJMP_ArkUI_Int32 yUnit);
-    void (*resetPopupPosition)(CJMP_ArkUINodeHandle node);
-    void (*setPopupItemBorderRadius)(CJMP_ArkUINodeHandle node, ArkUI_Float32 radiusValue, CJMP_ArkUI_Int32 radiusUnit,
-        ArkUI_Float32 popupValue, CJMP_ArkUI_Int32 popupUnit);
-    void (*resetPopupItemBorderRadius)(CJMP_ArkUINodeHandle node);
-    void (*setItemBorderRadius)(CJMP_ArkUINodeHandle node, ArkUI_Float32 radiusValue, CJMP_ArkUI_Int32 radiusUnit,
-        ArkUI_Float32 indexerValue, CJMP_ArkUI_Int32 indexerUnit);
-    void (*resetItemBorderRadius)(CJMP_ArkUINodeHandle node);
-    void (*setPopupBackgroundBlurStyle)(CJMP_ArkUINodeHandle node, ArkUI_Uint32 value);
-    void (*resetPopupBackgroundBlurStyle)(CJMP_ArkUINodeHandle node);
-    void (*setPopupTitleBackground)(CJMP_ArkUINodeHandle node, ArkUI_Uint32 color);
-    void (*resetPopupTitleBackground)(CJMP_ArkUINodeHandle node);
-    void (*setAdaptiveWidth)(CJMP_ArkUINodeHandle node);
-    void (*resetAdaptiveWidth)(CJMP_ArkUINodeHandle node);
-    void (*setAutoCollapse)(CJMP_ArkUINodeHandle node, ArkUI_Bool value);
-    void (*resetAutoCollapse)(CJMP_ArkUINodeHandle node);
-    void (*setEnableHapticFeedback)(CJMP_ArkUINodeHandle node, ArkUI_Bool value);
-    void (*resetEnableHapticFeedback)(CJMP_ArkUINodeHandle node);
-    void (*setArrayValue)(CJMP_ArkUINodeHandle node, ArkUI_CharPtr* value, ArkUI_Uint32 length);
-    void (*resetArrayValue)(CJMP_ArkUINodeHandle node);
+        ArkUINodeHandle node, ArkUI_Float32 xValue, ArkUI_Int32 xUnit, ArkUI_Float32 yValue, ArkUI_Int32 yUnit);
+    void (*resetPopupPosition)(ArkUINodeHandle node);
+    void (*setPopupItemBorderRadius)(ArkUINodeHandle node, ArkUI_Float32 radiusValue, ArkUI_Int32 radiusUnit,
+        ArkUI_Float32 popupValue, ArkUI_Int32 popupUnit);
+    void (*resetPopupItemBorderRadius)(ArkUINodeHandle node);
+    void (*setItemBorderRadius)(ArkUINodeHandle node, ArkUI_Float32 radiusValue, ArkUI_Int32 radiusUnit,
+        ArkUI_Float32 indexerValue, ArkUI_Int32 indexerUnit);
+    void (*resetItemBorderRadius)(ArkUINodeHandle node);
+    void (*setPopupBackgroundBlurStyle)(ArkUINodeHandle node, ArkUI_Uint32 value);
+    void (*resetPopupBackgroundBlurStyle)(ArkUINodeHandle node);
+    void (*setPopupTitleBackground)(ArkUINodeHandle node, ArkUI_Uint32 color);
+    void (*resetPopupTitleBackground)(ArkUINodeHandle node);
+    void (*setAdaptiveWidth)(ArkUINodeHandle node);
+    void (*resetAdaptiveWidth)(ArkUINodeHandle node);
+    void (*setAutoCollapse)(ArkUINodeHandle node, ArkUI_Bool value);
+    void (*resetAutoCollapse)(ArkUINodeHandle node);
+    void (*setEnableHapticFeedback)(ArkUINodeHandle node, ArkUI_Bool value);
+    void (*resetEnableHapticFeedback)(ArkUINodeHandle node);
+    void (*setArrayValue)(ArkUINodeHandle node, ArkUI_CharPtr* value, ArkUI_Uint32 length);
+    void (*resetArrayValue)(ArkUINodeHandle node);
 };
 
 struct CJUILoadingProgressModifier {
-    ArkUI_Uint32 (*getColor)(CJMP_ArkUINodeHandle node);
-    void (*setColor)(CJMP_ArkUINodeHandle node, ArkUI_Uint32 color);
-    void (*resetColor)(CJMP_ArkUINodeHandle node);
-    ArkUI_Bool (*getEnableLoading)(CJMP_ArkUINodeHandle node);
-    void (*setEnableLoading)(CJMP_ArkUINodeHandle node, ArkUI_Bool value);
-    void (*resetEnableLoading)(CJMP_ArkUINodeHandle node);
-    void (*setForegroundColor)(CJMP_ArkUINodeHandle node, ArkUI_Uint32 color);
-    void (*resetForegroundColor)(CJMP_ArkUINodeHandle node);
+    ArkUI_Uint32 (*getColor)(ArkUINodeHandle node);
+    void (*setColor)(ArkUINodeHandle node, ArkUI_Uint32 color);
+    void (*resetColor)(ArkUINodeHandle node);
+    ArkUI_Bool (*getEnableLoading)(ArkUINodeHandle node);
+    void (*setEnableLoading)(ArkUINodeHandle node, ArkUI_Bool value);
+    void (*resetEnableLoading)(ArkUINodeHandle node);
+    void (*setForegroundColor)(ArkUINodeHandle node, ArkUI_Uint32 color);
+    void (*resetForegroundColor)(ArkUINodeHandle node);
 };
 
 struct CJUIImageAnimatorModifier {
-    void (*setState)(CJMP_ArkUINodeHandle node, CJMP_ArkUI_Int32 state);
-    void (*resetState)(CJMP_ArkUINodeHandle node);
-    void (*setDuration)(CJMP_ArkUINodeHandle node, CJMP_ArkUI_Int32 duration);
-    void (*setFixedSize)(CJMP_ArkUINodeHandle node, ArkUI_Uint32 fixedSize);
-    void (*resetFixedSize)(CJMP_ArkUINodeHandle node);
-    void (*setFillMode)(CJMP_ArkUINodeHandle node, CJMP_ArkUI_Int32 fillMode);
-    void (*resetFillMode)(CJMP_ArkUINodeHandle node);
-    void (*setReverse)(CJMP_ArkUINodeHandle node, ArkUI_Uint32 value);
-    void (*resetReverse)(CJMP_ArkUINodeHandle node);
-    void (*setImages)(CJMP_ArkUINodeHandle node, struct ArkUIImagePropertiesStruct* images, CJMP_ArkUI_Int32 length);
-    void (*resetImages)(CJMP_ArkUINodeHandle node);
-    void (*setImageAnimatorIteration)(CJMP_ArkUINodeHandle node, CJMP_ArkUI_Int32 value);
-    void (*resetImageAnimatorIteration)(CJMP_ArkUINodeHandle node);
-    void (*setImageAnimatorSrc)(CJMP_ArkUINodeHandle node, ArkUIImageFrameInfo* imageInfos, CJMP_ArkUI_Int32 size);
-    void (*resetDuration)(CJMP_ArkUINodeHandle node);
-    ArkUI_Bool (*getIsReverse)(CJMP_ArkUINodeHandle node);
-    CJMP_ArkUI_Int32 (*getDuration)(CJMP_ArkUINodeHandle node);
-    CJMP_ArkUI_Int32 (*getState)(CJMP_ArkUINodeHandle node);
-    ArkUI_Bool (*getFixedSize)(CJMP_ArkUINodeHandle node);
-    CJMP_ArkUI_Int32 (*getFillMode)(CJMP_ArkUINodeHandle node);
-    CJMP_ArkUI_Int32 (*getIteration)(CJMP_ArkUINodeHandle node);
-    CJMP_ArkUI_Int32 (*getImagesSize)(CJMP_ArkUINodeHandle node);
+    void (*setState)(ArkUINodeHandle node, ArkUI_Int32 state);
+    void (*resetState)(ArkUINodeHandle node);
+    void (*setDuration)(ArkUINodeHandle node, ArkUI_Int32 duration);
+    void (*setFixedSize)(ArkUINodeHandle node, ArkUI_Uint32 fixedSize);
+    void (*resetFixedSize)(ArkUINodeHandle node);
+    void (*setFillMode)(ArkUINodeHandle node, ArkUI_Int32 fillMode);
+    void (*resetFillMode)(ArkUINodeHandle node);
+    void (*setReverse)(ArkUINodeHandle node, ArkUI_Uint32 value);
+    void (*resetReverse)(ArkUINodeHandle node);
+    void (*setImages)(ArkUINodeHandle node, struct ArkUIImagePropertiesStruct* images, ArkUI_Int32 length);
+    void (*resetImages)(ArkUINodeHandle node);
+    void (*setImageAnimatorIteration)(ArkUINodeHandle node, ArkUI_Int32 value);
+    void (*resetImageAnimatorIteration)(ArkUINodeHandle node);
+    void (*setImageAnimatorSrc)(ArkUINodeHandle node, ArkUIImageFrameInfo* imageInfos, ArkUI_Int32 size);
+    void (*resetDuration)(ArkUINodeHandle node);
+    ArkUI_Bool (*getIsReverse)(ArkUINodeHandle node);
+    ArkUI_Int32 (*getDuration)(ArkUINodeHandle node);
+    ArkUI_Int32 (*getState)(ArkUINodeHandle node);
+    ArkUI_Bool (*getFixedSize)(ArkUINodeHandle node);
+    ArkUI_Int32 (*getFillMode)(ArkUINodeHandle node);
+    ArkUI_Int32 (*getIteration)(ArkUINodeHandle node);
+    ArkUI_Int32 (*getImagesSize)(ArkUINodeHandle node);
 };
 
 struct CJUISideBarContainerModifier {
-    void (*setSideBarWidth)(CJMP_ArkUINodeHandle node, ArkUI_Float32 value, CJMP_ArkUI_Int32 unit);
-    void (*resetSideBarWidth)(CJMP_ArkUINodeHandle node);
-    void (*setMinSideBarWidth)(CJMP_ArkUINodeHandle node, ArkUI_Float32 value, CJMP_ArkUI_Int32 unit);
-    void (*resetMinSideBarWidth)(CJMP_ArkUINodeHandle node);
-    void (*setControlButton)(CJMP_ArkUINodeHandle node, const ArkUI_Float32* values, CJMP_ArkUI_Int32 valueLength,
+    void (*setSideBarWidth)(ArkUINodeHandle node, ArkUI_Float32 value, ArkUI_Int32 unit);
+    void (*resetSideBarWidth)(ArkUINodeHandle node);
+    void (*setMinSideBarWidth)(ArkUINodeHandle node, ArkUI_Float32 value, ArkUI_Int32 unit);
+    void (*resetMinSideBarWidth)(ArkUINodeHandle node);
+    void (*setControlButton)(ArkUINodeHandle node, const ArkUI_Float32* values, ArkUI_Int32 valueLength,
         const struct ArkUIIconsStruct* sideBarWidth);
-    void (*resetControlButton)(CJMP_ArkUINodeHandle node);
-    void (*setShowControlButton)(CJMP_ArkUINodeHandle node, ArkUI_Bool isShow);
-    void (*resetShowControlButton)(CJMP_ArkUINodeHandle node);
-    void (*setAutoHide)(CJMP_ArkUINodeHandle node, ArkUI_Uint32 value);
-    void (*resetAutoHide)(CJMP_ArkUINodeHandle node);
-    void (*setSideBarContainerMaxSideBarWidth)(CJMP_ArkUINodeHandle node, ArkUI_Float32 value, CJMP_ArkUI_Int32 unit);
-    void (*resetSideBarContainerMaxSideBarWidth)(CJMP_ArkUINodeHandle node);
-    void (*setSideBarContainerMinContentWidth)(CJMP_ArkUINodeHandle node, ArkUI_Float32 value, CJMP_ArkUI_Int32 unit);
-    void (*resetSideBarContainerMinContentWidth)(CJMP_ArkUINodeHandle node);
-    void (*setSideBarPosition)(CJMP_ArkUINodeHandle node, CJMP_ArkUI_Int32 sideBarPosition);
-    void (*resetSideBarPosition)(CJMP_ArkUINodeHandle node);
-    void (*setShowSideBar)(CJMP_ArkUINodeHandle node, ArkUI_Bool isShow);
-    void (*resetShowSideBar)(CJMP_ArkUINodeHandle node);
-    void (*setSideBarContainerDivider)(CJMP_ArkUINodeHandle node, const ArkUI_Float32* values, const CJMP_ArkUI_Int32* units,
-        CJMP_ArkUI_Int32 length, ArkUI_Uint32 color);
-    void (*resetSideBarContainerDivider)(CJMP_ArkUINodeHandle node);
+    void (*resetControlButton)(ArkUINodeHandle node);
+    void (*setShowControlButton)(ArkUINodeHandle node, ArkUI_Bool isShow);
+    void (*resetShowControlButton)(ArkUINodeHandle node);
+    void (*setAutoHide)(ArkUINodeHandle node, ArkUI_Uint32 value);
+    void (*resetAutoHide)(ArkUINodeHandle node);
+    void (*setSideBarContainerMaxSideBarWidth)(ArkUINodeHandle node, ArkUI_Float32 value, ArkUI_Int32 unit);
+    void (*resetSideBarContainerMaxSideBarWidth)(ArkUINodeHandle node);
+    void (*setSideBarContainerMinContentWidth)(ArkUINodeHandle node, ArkUI_Float32 value, ArkUI_Int32 unit);
+    void (*resetSideBarContainerMinContentWidth)(ArkUINodeHandle node);
+    void (*setSideBarPosition)(ArkUINodeHandle node, ArkUI_Int32 sideBarPosition);
+    void (*resetSideBarPosition)(ArkUINodeHandle node);
+    void (*setShowSideBar)(ArkUINodeHandle node, ArkUI_Bool isShow);
+    void (*resetShowSideBar)(ArkUINodeHandle node);
+    void (*setSideBarContainerDivider)(ArkUINodeHandle node, const ArkUI_Float32* values, const ArkUI_Int32* units,
+        ArkUI_Int32 length, ArkUI_Uint32 color);
+    void (*resetSideBarContainerDivider)(ArkUINodeHandle node);
 };
 
 struct CJUICalendarPickerModifier {
-    void (*setHintRadius)(CJMP_ArkUINodeHandle node, ArkUI_Float32 radius, CJMP_ArkUI_Int32 unit);
-    void (*setSelectDate)(CJMP_ArkUINodeHandle node, ArkUI_Uint32 year, ArkUI_Uint32 month, ArkUI_Uint32 day);
-    void (*resetSelectDate)(CJMP_ArkUINodeHandle node);
+    void (*setHintRadius)(ArkUINodeHandle node, ArkUI_Float32 radius, ArkUI_Int32 unit);
+    void (*setSelectDate)(ArkUINodeHandle node, ArkUI_Uint32 year, ArkUI_Uint32 month, ArkUI_Uint32 day);
+    void (*resetSelectDate)(ArkUINodeHandle node);
     void (*setTextStyleWithWeightEnum)(
-        CJMP_ArkUINodeHandle node, ArkUI_Uint32 color, ArkUI_Float32 fontSize, CJMP_ArkUI_Int32 unit, CJMP_ArkUI_Int32 fontWeight);
-    void (*setTextStyle)(CJMP_ArkUINodeHandle node, ArkUI_Uint32 color, ArkUI_CharPtr fontSize, ArkUI_CharPtr fontWeight);
-    void (*resetTextStyle)(CJMP_ArkUINodeHandle node);
-    void (*setEdgeAlign)(CJMP_ArkUINodeHandle node, const ArkUI_Float32* values, const CJMP_ArkUI_Int32* units, CJMP_ArkUI_Int32 size,
-        CJMP_ArkUI_Int32 alignType);
-    void (*resetEdgeAlign)(CJMP_ArkUINodeHandle node);
-    void (*setCalendarPickerPadding)(CJMP_ArkUINodeHandle node, const struct ArkUISizeType* top,
+        ArkUINodeHandle node, ArkUI_Uint32 color, ArkUI_Float32 fontSize, ArkUI_Int32 unit, ArkUI_Int32 fontWeight);
+    void (*setTextStyle)(ArkUINodeHandle node, ArkUI_Uint32 color, ArkUI_CharPtr fontSize, ArkUI_CharPtr fontWeight);
+    void (*resetTextStyle)(ArkUINodeHandle node);
+    void (*setEdgeAlign)(ArkUINodeHandle node, const ArkUI_Float32* values, const ArkUI_Int32* units, ArkUI_Int32 size,
+        ArkUI_Int32 alignType);
+    void (*resetEdgeAlign)(ArkUINodeHandle node);
+    void (*setCalendarPickerPadding)(ArkUINodeHandle node, const struct ArkUISizeType* top,
         const struct ArkUISizeType* right, const struct ArkUISizeType* bottom, const struct ArkUISizeType* left);
-    void (*resetCalendarPickerPadding)(CJMP_ArkUINodeHandle node);
-    void (*setCalendarPickerBorder)(CJMP_ArkUINodeHandle node, const ArkUI_Uint32 color);
-    void (*resetCalendarPickerBorder)(CJMP_ArkUINodeHandle node);
-    ArkUI_Float32 (*getHintRadius)(CJMP_ArkUINodeHandle node);
-    ArkUISelectedDateType (*getSelectedDate)(CJMP_ArkUINodeHandle node);
-    ArkUICalendarTextStyleType (*getCalendarPickerTextStyle)(CJMP_ArkUINodeHandle node);
-    ArkUIEdgeAlignType (*getEdgeAlign)(CJMP_ArkUINodeHandle node);
+    void (*resetCalendarPickerPadding)(ArkUINodeHandle node);
+    void (*setCalendarPickerBorder)(ArkUINodeHandle node, const ArkUI_Uint32 color);
+    void (*resetCalendarPickerBorder)(ArkUINodeHandle node);
+    ArkUI_Float32 (*getHintRadius)(ArkUINodeHandle node);
+    ArkUISelectedDateType (*getSelectedDate)(ArkUINodeHandle node);
+    ArkUICalendarTextStyleType (*getCalendarPickerTextStyle)(ArkUINodeHandle node);
+    ArkUIEdgeAlignType (*getEdgeAlign)(ArkUINodeHandle node);
 };
 
 struct CJUIRatingModifier {
-    void (*setStars)(CJMP_ArkUINodeHandle node, CJMP_ArkUI_Int32 value);
-    void (*setRatingStepSize)(CJMP_ArkUINodeHandle node, ArkUI_Float32 value);
+    void (*setStars)(ArkUINodeHandle node, ArkUI_Int32 value);
+    void (*setRatingStepSize)(ArkUINodeHandle node, ArkUI_Float32 value);
     void (*setStarStyle)(
-        CJMP_ArkUINodeHandle node, ArkUI_CharPtr backgroundUri, ArkUI_CharPtr foregroundUri, ArkUI_CharPtr secondaryUri);
-    void (*resetStars)(CJMP_ArkUINodeHandle node);
-    void (*resetRatingStepSize)(CJMP_ArkUINodeHandle node);
-    void (*resetStarStyle)(CJMP_ArkUINodeHandle node);
+        ArkUINodeHandle node, ArkUI_CharPtr backgroundUri, ArkUI_CharPtr foregroundUri, ArkUI_CharPtr secondaryUri);
+    void (*resetStars)(ArkUINodeHandle node);
+    void (*resetRatingStepSize)(ArkUINodeHandle node);
+    void (*resetStarStyle)(ArkUINodeHandle node);
 };
 
 struct CJUIRowSplitModifier {
-    void (*setRowSplitResizable)(CJMP_ArkUINodeHandle node, ArkUI_Bool resizable);
-    void (*resetRowSplitResizable)(CJMP_ArkUINodeHandle node);
+    void (*setRowSplitResizable)(ArkUINodeHandle node, ArkUI_Bool resizable);
+    void (*resetRowSplitResizable)(ArkUINodeHandle node);
 };
 
 struct CJUISearchModifier {
-    void (*setSearchPlaceholderColor)(CJMP_ArkUINodeHandle node, ArkUI_Uint32 color);
-    void (*resetSearchPlaceholderColor)(CJMP_ArkUINodeHandle node);
-    void (*setSearchTextFont)(CJMP_ArkUINodeHandle node, const struct ArkUIFontStruct* value);
-    void (*resetSearchTextFont)(CJMP_ArkUINodeHandle node);
-    void (*setSearchSelectionMenuHidden)(CJMP_ArkUINodeHandle node, ArkUI_Uint32 selectionMenuHidden);
-    void (*resetSearchSelectionMenuHidden)(CJMP_ArkUINodeHandle node);
+    void (*setSearchPlaceholderColor)(ArkUINodeHandle node, ArkUI_Uint32 color);
+    void (*resetSearchPlaceholderColor)(ArkUINodeHandle node);
+    void (*setSearchTextFont)(ArkUINodeHandle node, const struct ArkUIFontStruct* value);
+    void (*resetSearchTextFont)(ArkUINodeHandle node);
+    void (*setSearchSelectionMenuHidden)(ArkUINodeHandle node, ArkUI_Uint32 selectionMenuHidden);
+    void (*resetSearchSelectionMenuHidden)(ArkUINodeHandle node);
     void (*setSearchCaretStyle)(
-        CJMP_ArkUINodeHandle node, const ArkUI_Float32 number, CJMP_ArkUI_Int32 unit, ArkUI_Uint32 caretColor);
-    void (*resetSearchCaretStyle)(CJMP_ArkUINodeHandle node);
-    void (*setSearchTextAlign)(CJMP_ArkUINodeHandle node, CJMP_ArkUI_Int32 value);
-    void (*resetSearchTextAlign)(CJMP_ArkUINodeHandle node);
-    void (*setSearchCancelButton)(CJMP_ArkUINodeHandle node, CJMP_ArkUI_Int32 style, const struct ArkUISizeType* size,
+        ArkUINodeHandle node, const ArkUI_Float32 number, ArkUI_Int32 unit, ArkUI_Uint32 caretColor);
+    void (*resetSearchCaretStyle)(ArkUINodeHandle node);
+    void (*setSearchTextAlign)(ArkUINodeHandle node, ArkUI_Int32 value);
+    void (*resetSearchTextAlign)(ArkUINodeHandle node);
+    void (*setSearchCancelButton)(ArkUINodeHandle node, ArkUI_Int32 style, const struct ArkUISizeType* size,
         ArkUI_Uint32 color, ArkUI_CharPtr src);
-    void (*resetSearchCancelButton)(CJMP_ArkUINodeHandle node);
-    void (*setSearchEnableKeyboardOnFocus)(CJMP_ArkUINodeHandle node, ArkUI_Uint32 value);
-    void (*resetSearchEnableKeyboardOnFocus)(CJMP_ArkUINodeHandle node);
-    void (*setSearchPlaceholderFont)(CJMP_ArkUINodeHandle node, const struct ArkUIFontStruct* value);
-    void (*resetSearchPlaceholderFont)(CJMP_ArkUINodeHandle node);
-    void (*setSearchSearchIcon)(CJMP_ArkUINodeHandle node, const struct ArkUIIconOptionsStruct* value);
-    void (*resetSearchSearchIcon)(CJMP_ArkUINodeHandle node);
-    void (*setSearchSearchButton)(CJMP_ArkUINodeHandle node, const struct ArkUISearchButtonOptionsStruct* value);
-    void (*resetSearchSearchButton)(CJMP_ArkUINodeHandle node);
-    void (*setSearchFontColor)(CJMP_ArkUINodeHandle node, ArkUI_Uint32 value);
-    void (*resetSearchFontColor)(CJMP_ArkUINodeHandle node);
-    void (*setSearchCopyOption)(CJMP_ArkUINodeHandle node, ArkUI_Uint32 value);
-    void (*resetSearchCopyOption)(CJMP_ArkUINodeHandle node);
-    void (*setSearchEnterKeyType)(CJMP_ArkUINodeHandle node, CJMP_ArkUI_Int32 value);
-    void (*resetSearchEnterKeyType)(CJMP_ArkUINodeHandle node);
-    void (*setSearchHeight)(CJMP_ArkUINodeHandle node, ArkUI_Float32 heightValue, CJMP_ArkUI_Int32 heightUnit);
-    void (*resetSearchHeight)(CJMP_ArkUINodeHandle node);
-    void (*setSearchFontFeature)(CJMP_ArkUINodeHandle node, ArkUI_CharPtr value);
-    void (*resetSearchFontFeature)(CJMP_ArkUINodeHandle node);
-    void (*setSearchDecoration)(CJMP_ArkUINodeHandle node, CJMP_ArkUI_Int32 decoration, ArkUI_Uint32 color, CJMP_ArkUI_Int32 style);
-    void (*resetSearchDecoration)(CJMP_ArkUINodeHandle node);
-    void (*setSearchLetterSpacing)(CJMP_ArkUINodeHandle node, ArkUI_Float32 value, CJMP_ArkUI_Int32 unit);
-    void (*resetSearchLetterSpacing)(CJMP_ArkUINodeHandle node);
-    void (*setSearchLineHeight)(CJMP_ArkUINodeHandle node, ArkUI_Float32 value, CJMP_ArkUI_Int32 unit);
-    void (*resetSearchLineHeight)(CJMP_ArkUINodeHandle node);
-    void (*setSearchAdaptMinFontSize)(CJMP_ArkUINodeHandle node, ArkUI_Float32 value, CJMP_ArkUI_Int32 unit);
-    void (*resetSearchAdaptMinFontSize)(CJMP_ArkUINodeHandle node);
-    void (*setSearchAdaptMaxFontSize)(CJMP_ArkUINodeHandle node, ArkUI_Float32 value, CJMP_ArkUI_Int32 unit);
-    void (*resetSearchAdaptMaxFontSize)(CJMP_ArkUINodeHandle node);
-    void (*setSearchSelectedBackgroundColor)(CJMP_ArkUINodeHandle node, ArkUI_Uint32 color);
-    void (*resetSearchSelectedBackgroundColor)(CJMP_ArkUINodeHandle node);
-    void (*setSearchTextIndent)(CJMP_ArkUINodeHandle node, ArkUI_Float32 value, CJMP_ArkUI_Int32 unit);
-    void (*resetSearchTextIndent)(CJMP_ArkUINodeHandle node);
-    void (*setSearchMaxLength)(CJMP_ArkUINodeHandle node, CJMP_ArkUI_Int32 value);
-    void (*resetSearchMaxLength)(CJMP_ArkUINodeHandle node);
-    void (*setSearchType)(CJMP_ArkUINodeHandle node, CJMP_ArkUI_Int32 value);
-    void (*resetSearchType)(CJMP_ArkUINodeHandle node);
-    void (*setSearchOnEditChange)(CJMP_ArkUINodeHandle node, void* callback);
-    void (*resetSearchOnEditChange)(CJMP_ArkUINodeHandle node);
-    void (*setSearchOnSubmitWithEvent)(CJMP_ArkUINodeHandle node, void* callback);
-    void (*resetSearchOnSubmitWithEvent)(CJMP_ArkUINodeHandle node);
-    void (*setSearchOnCopy)(CJMP_ArkUINodeHandle node, void* callback);
-    void (*resetSearchOnCopy)(CJMP_ArkUINodeHandle node);
-    void (*setSearchOnCut)(CJMP_ArkUINodeHandle node, void* callback);
-    void (*resetSearchOnCut)(CJMP_ArkUINodeHandle node);
-    void (*setSearchOnPaste)(CJMP_ArkUINodeHandle node, void* callback);
-    void (*resetSearchOnPaste)(CJMP_ArkUINodeHandle node);
-    void (*setSearchOnChange)(CJMP_ArkUINodeHandle node, void* callback);
-    void (*resetSearchOnChange)(CJMP_ArkUINodeHandle node);
-    void (*setSearchOnTextSelectionChange)(CJMP_ArkUINodeHandle node, void* callback);
-    void (*resetSearchOnTextSelectionChange)(CJMP_ArkUINodeHandle node);
-    void (*setSearchOnContentScroll)(CJMP_ArkUINodeHandle node, void* callback);
-    void (*resetSearchOnContentScroll)(CJMP_ArkUINodeHandle node);
+    void (*resetSearchCancelButton)(ArkUINodeHandle node);
+    void (*setSearchEnableKeyboardOnFocus)(ArkUINodeHandle node, ArkUI_Uint32 value);
+    void (*resetSearchEnableKeyboardOnFocus)(ArkUINodeHandle node);
+    void (*setSearchPlaceholderFont)(ArkUINodeHandle node, const struct ArkUIFontStruct* value);
+    void (*resetSearchPlaceholderFont)(ArkUINodeHandle node);
+    void (*setSearchSearchIcon)(ArkUINodeHandle node, const struct ArkUIIconOptionsStruct* value);
+    void (*resetSearchSearchIcon)(ArkUINodeHandle node);
+    void (*setSearchSearchButton)(ArkUINodeHandle node, const struct ArkUISearchButtonOptionsStruct* value);
+    void (*resetSearchSearchButton)(ArkUINodeHandle node);
+    void (*setSearchFontColor)(ArkUINodeHandle node, ArkUI_Uint32 value);
+    void (*resetSearchFontColor)(ArkUINodeHandle node);
+    void (*setSearchCopyOption)(ArkUINodeHandle node, ArkUI_Uint32 value);
+    void (*resetSearchCopyOption)(ArkUINodeHandle node);
+    void (*setSearchEnterKeyType)(ArkUINodeHandle node, ArkUI_Int32 value);
+    void (*resetSearchEnterKeyType)(ArkUINodeHandle node);
+    void (*setSearchHeight)(ArkUINodeHandle node, ArkUI_Float32 heightValue, ArkUI_Int32 heightUnit);
+    void (*resetSearchHeight)(ArkUINodeHandle node);
+    void (*setSearchFontFeature)(ArkUINodeHandle node, ArkUI_CharPtr value);
+    void (*resetSearchFontFeature)(ArkUINodeHandle node);
+    void (*setSearchDecoration)(ArkUINodeHandle node, ArkUI_Int32 decoration, ArkUI_Uint32 color, ArkUI_Int32 style);
+    void (*resetSearchDecoration)(ArkUINodeHandle node);
+    void (*setSearchLetterSpacing)(ArkUINodeHandle node, ArkUI_Float32 value, ArkUI_Int32 unit);
+    void (*resetSearchLetterSpacing)(ArkUINodeHandle node);
+    void (*setSearchLineHeight)(ArkUINodeHandle node, ArkUI_Float32 value, ArkUI_Int32 unit);
+    void (*resetSearchLineHeight)(ArkUINodeHandle node);
+    void (*setSearchAdaptMinFontSize)(ArkUINodeHandle node, ArkUI_Float32 value, ArkUI_Int32 unit);
+    void (*resetSearchAdaptMinFontSize)(ArkUINodeHandle node);
+    void (*setSearchAdaptMaxFontSize)(ArkUINodeHandle node, ArkUI_Float32 value, ArkUI_Int32 unit);
+    void (*resetSearchAdaptMaxFontSize)(ArkUINodeHandle node);
+    void (*setSearchSelectedBackgroundColor)(ArkUINodeHandle node, ArkUI_Uint32 color);
+    void (*resetSearchSelectedBackgroundColor)(ArkUINodeHandle node);
+    void (*setSearchTextIndent)(ArkUINodeHandle node, ArkUI_Float32 value, ArkUI_Int32 unit);
+    void (*resetSearchTextIndent)(ArkUINodeHandle node);
+    void (*setSearchMaxLength)(ArkUINodeHandle node, ArkUI_Int32 value);
+    void (*resetSearchMaxLength)(ArkUINodeHandle node);
+    void (*setSearchType)(ArkUINodeHandle node, ArkUI_Int32 value);
+    void (*resetSearchType)(ArkUINodeHandle node);
+    void (*setSearchOnEditChange)(ArkUINodeHandle node, void* callback);
+    void (*resetSearchOnEditChange)(ArkUINodeHandle node);
+    void (*setSearchOnSubmitWithEvent)(ArkUINodeHandle node, void* callback);
+    void (*resetSearchOnSubmitWithEvent)(ArkUINodeHandle node);
+    void (*setSearchOnCopy)(ArkUINodeHandle node, void* callback);
+    void (*resetSearchOnCopy)(ArkUINodeHandle node);
+    void (*setSearchOnCut)(ArkUINodeHandle node, void* callback);
+    void (*resetSearchOnCut)(ArkUINodeHandle node);
+    void (*setSearchOnPaste)(ArkUINodeHandle node, void* callback);
+    void (*resetSearchOnPaste)(ArkUINodeHandle node);
+    void (*setSearchOnChange)(ArkUINodeHandle node, void* callback);
+    void (*resetSearchOnChange)(ArkUINodeHandle node);
+    void (*setSearchOnTextSelectionChange)(ArkUINodeHandle node, void* callback);
+    void (*resetSearchOnTextSelectionChange)(ArkUINodeHandle node);
+    void (*setSearchOnContentScroll)(ArkUINodeHandle node, void* callback);
+    void (*resetSearchOnContentScroll)(ArkUINodeHandle node);
     void (*setSearchShowCounter)(
-        CJMP_ArkUINodeHandle node, ArkUI_Bool open, CJMP_ArkUI_Int32 thresholdPercentage, ArkUI_Bool highlightBorderr);
-    void (*resetSearchShowCounter)(CJMP_ArkUINodeHandle node);
-    CJMP_ArkUINodeHandle (*getSearchController)(CJMP_ArkUINodeHandle node);
-    void (*setSearchValue)(CJMP_ArkUINodeHandle node, ArkUI_CharPtr value);
-    void (*resetSearchValue)(CJMP_ArkUINodeHandle node);
-    void (*setSearchPlaceholder)(CJMP_ArkUINodeHandle node, ArkUI_CharPtr placeholder);
-    void (*resetSearchPlaceholder)(CJMP_ArkUINodeHandle node);
-    void (*setSearchIcon)(CJMP_ArkUINodeHandle node, ArkUI_CharPtr icon);
-    void (*resetSearchIcon)(CJMP_ArkUINodeHandle node);
-    void (*setSearchOnWillInsert)(CJMP_ArkUINodeHandle node, ArkUI_Int64 callback);
-    void (*resetSearchOnWillInsert)(CJMP_ArkUINodeHandle node);
-    void (*setSearchOnDidInsert)(CJMP_ArkUINodeHandle node, ArkUI_Int64 callback);
-    void (*resetSearchOnDidInsert)(CJMP_ArkUINodeHandle node);
-    void (*setSearchOnWillDelete)(CJMP_ArkUINodeHandle node, ArkUI_Int64 callback);
-    void (*resetSearchOnWillDelete)(CJMP_ArkUINodeHandle node);
-    void (*setSearchOnDidDelete)(CJMP_ArkUINodeHandle node, ArkUI_Int64 callback);
-    void (*resetSearchOnDidDelete)(CJMP_ArkUINodeHandle node);
-    void (*setSearchEnablePreviewText)(CJMP_ArkUINodeHandle node, ArkUI_Uint32 value);
-    void (*resetSearchEnablePreviewText)(CJMP_ArkUINodeHandle node);
-    void (*setSearchCaretPosition)(CJMP_ArkUINodeHandle node, CJMP_ArkUI_Int32 value);
-    void (*resetSearchCaretPosition)(CJMP_ArkUINodeHandle node);
+        ArkUINodeHandle node, ArkUI_Bool open, ArkUI_Int32 thresholdPercentage, ArkUI_Bool highlightBorderr);
+    void (*resetSearchShowCounter)(ArkUINodeHandle node);
+    ArkUINodeHandle (*getSearchController)(ArkUINodeHandle node);
+    void (*setSearchValue)(ArkUINodeHandle node, ArkUI_CharPtr value);
+    void (*resetSearchValue)(ArkUINodeHandle node);
+    void (*setSearchPlaceholder)(ArkUINodeHandle node, ArkUI_CharPtr placeholder);
+    void (*resetSearchPlaceholder)(ArkUINodeHandle node);
+    void (*setSearchIcon)(ArkUINodeHandle node, ArkUI_CharPtr icon);
+    void (*resetSearchIcon)(ArkUINodeHandle node);
+    void (*setSearchOnWillInsert)(ArkUINodeHandle node, ArkUI_Int64 callback);
+    void (*resetSearchOnWillInsert)(ArkUINodeHandle node);
+    void (*setSearchOnDidInsert)(ArkUINodeHandle node, ArkUI_Int64 callback);
+    void (*resetSearchOnDidInsert)(ArkUINodeHandle node);
+    void (*setSearchOnWillDelete)(ArkUINodeHandle node, ArkUI_Int64 callback);
+    void (*resetSearchOnWillDelete)(ArkUINodeHandle node);
+    void (*setSearchOnDidDelete)(ArkUINodeHandle node, ArkUI_Int64 callback);
+    void (*resetSearchOnDidDelete)(ArkUINodeHandle node);
+    void (*setSearchEnablePreviewText)(ArkUINodeHandle node, ArkUI_Uint32 value);
+    void (*resetSearchEnablePreviewText)(ArkUINodeHandle node);
+    void (*setSearchCaretPosition)(ArkUINodeHandle node, ArkUI_Int32 value);
+    void (*resetSearchCaretPosition)(ArkUINodeHandle node);
 };
 
 struct CJUISearchControllerModifier {
-    CJMP_ArkUINodeHandle (*getSearchController)(CJMP_ArkUINodeHandle node);
-    void (*setSearchCaretPosition)(CJMP_ArkUINodeHandle node, CJMP_ArkUI_Int32 value);
-    void (*setSearchStopEditing)(CJMP_ArkUINodeHandle node);
+    ArkUINodeHandle (*getSearchController)(ArkUINodeHandle node);
+    void (*setSearchCaretPosition)(ArkUINodeHandle node, ArkUI_Int32 value);
+    void (*setSearchStopEditing)(ArkUINodeHandle node);
 };
 
 struct CJUITextClockModifier {
-    void (*setFormat)(CJMP_ArkUINodeHandle node, ArkUI_CharPtr format);
-    void (*resetFormat)(CJMP_ArkUINodeHandle node);
-    void (*setFontColor)(CJMP_ArkUINodeHandle node, ArkUI_Uint32 color);
-    void (*resetFontColor)(CJMP_ArkUINodeHandle node);
-    void (*setFontSize)(CJMP_ArkUINodeHandle node, ArkUI_Float32 value, CJMP_ArkUI_Int32 unit);
-    void (*resetFontSize)(CJMP_ArkUINodeHandle node);
-    void (*setFontStyle)(CJMP_ArkUINodeHandle node, ArkUI_Uint32 fontStyle);
-    void (*resetFontStyle)(CJMP_ArkUINodeHandle node);
-    void (*setFontWeight)(CJMP_ArkUINodeHandle node, ArkUI_CharPtr weight);
-    void (*resetFontWeight)(CJMP_ArkUINodeHandle node);
-    void (*setFontFamily)(CJMP_ArkUINodeHandle node, ArkUI_CharPtr fontFamily);
-    void (*resetFontFamily)(CJMP_ArkUINodeHandle node);
-    void (*setTextShadow)(CJMP_ArkUINodeHandle node, struct ArkUITextShadowStruct* shadows, ArkUI_Uint32 length);
-    void (*resetTextShadow)(CJMP_ArkUINodeHandle node);
-    void (*setFontFeature)(CJMP_ArkUINodeHandle node, ArkUI_CharPtr value);
-    void (*resetFontFeature)(CJMP_ArkUINodeHandle node);
+    void (*setFormat)(ArkUINodeHandle node, ArkUI_CharPtr format);
+    void (*resetFormat)(ArkUINodeHandle node);
+    void (*setFontColor)(ArkUINodeHandle node, ArkUI_Uint32 color);
+    void (*resetFontColor)(ArkUINodeHandle node);
+    void (*setFontSize)(ArkUINodeHandle node, ArkUI_Float32 value, ArkUI_Int32 unit);
+    void (*resetFontSize)(ArkUINodeHandle node);
+    void (*setFontStyle)(ArkUINodeHandle node, ArkUI_Uint32 fontStyle);
+    void (*resetFontStyle)(ArkUINodeHandle node);
+    void (*setFontWeight)(ArkUINodeHandle node, ArkUI_CharPtr weight);
+    void (*resetFontWeight)(ArkUINodeHandle node);
+    void (*setFontFamily)(ArkUINodeHandle node, ArkUI_CharPtr fontFamily);
+    void (*resetFontFamily)(ArkUINodeHandle node);
+    void (*setTextShadow)(ArkUINodeHandle node, struct ArkUITextShadowStruct* shadows, ArkUI_Uint32 length);
+    void (*resetTextShadow)(ArkUINodeHandle node);
+    void (*setFontFeature)(ArkUINodeHandle node, ArkUI_CharPtr value);
+    void (*resetFontFeature)(ArkUINodeHandle node);
 };
 
 struct CJUITextClockControllerModifier {
-    CJMP_ArkUINodeHandle (*getTextClockController)(CJMP_ArkUINodeHandle node);
-    void (*setTextClockStart)(CJMP_ArkUINodeHandle node);
-    void (*setTextClockStop)(CJMP_ArkUINodeHandle node);
+    ArkUINodeHandle (*getTextClockController)(ArkUINodeHandle node);
+    void (*setTextClockStart)(ArkUINodeHandle node);
+    void (*setTextClockStop)(ArkUINodeHandle node);
 };
 
 struct CJUITextPickerModifier {
-    void (*setTextPickerBackgroundColor)(CJMP_ArkUINodeHandle node, ArkUI_Uint32 color);
-    void (*setTextPickerCanLoop)(CJMP_ArkUINodeHandle node, ArkUI_Bool value);
-    void (*getTextPickerSelectedIndex)(CJMP_ArkUINodeHandle node, ArkUI_Uint32* values, CJMP_ArkUI_Int32 size);
-    void (*setTextPickerSelectedIndex)(CJMP_ArkUINodeHandle node, ArkUI_Uint32* values, CJMP_ArkUI_Int32 size);
-    ArkUI_CharPtr (*getTextPickerTextStyle)(CJMP_ArkUINodeHandle node);
+    void (*setTextPickerBackgroundColor)(ArkUINodeHandle node, ArkUI_Uint32 color);
+    void (*setTextPickerCanLoop)(ArkUINodeHandle node, ArkUI_Bool value);
+    void (*getTextPickerSelectedIndex)(ArkUINodeHandle node, ArkUI_Uint32* values, ArkUI_Int32 size);
+    void (*setTextPickerSelectedIndex)(ArkUINodeHandle node, ArkUI_Uint32* values, ArkUI_Int32 size);
+    ArkUI_CharPtr (*getTextPickerTextStyle)(ArkUINodeHandle node);
     void (*setTextPickerTextStyle)(
-        CJMP_ArkUINodeHandle node, ArkUI_Uint32 color, ArkUI_CharPtr fontInfo, CJMP_ArkUI_Int32 styleVal);
-    ArkUI_CharPtr (*getTextPickerSelectedTextStyle)(CJMP_ArkUINodeHandle node);
+        ArkUINodeHandle node, ArkUI_Uint32 color, ArkUI_CharPtr fontInfo, ArkUI_Int32 styleVal);
+    ArkUI_CharPtr (*getTextPickerSelectedTextStyle)(ArkUINodeHandle node);
     void (*setTextPickerSelectedTextStyle)(
-        CJMP_ArkUINodeHandle node, ArkUI_Uint32 color, ArkUI_CharPtr fontInfo, CJMP_ArkUI_Int32 styleVal);
-    ArkUI_CharPtr (*getTextPickerDisappearTextStyle)(CJMP_ArkUINodeHandle node);
+        ArkUINodeHandle node, ArkUI_Uint32 color, ArkUI_CharPtr fontInfo, ArkUI_Int32 styleVal);
+    ArkUI_CharPtr (*getTextPickerDisappearTextStyle)(ArkUINodeHandle node);
     void (*setTextPickerDisappearTextStyle)(
-        CJMP_ArkUINodeHandle node, ArkUI_Uint32 color, ArkUI_CharPtr fontInfo, CJMP_ArkUI_Int32 styleVal);
-    void (*setTextPickerDefaultPickerItemHeight)(CJMP_ArkUINodeHandle node, ArkUI_Float32 dVal, CJMP_ArkUI_Int32 dUnit);
-    void (*resetTextPickerCanLoop)(CJMP_ArkUINodeHandle node);
-    void (*resetTextPickerSelectedIndex)(CJMP_ArkUINodeHandle node);
-    void (*resetTextPickerTextStyle)(CJMP_ArkUINodeHandle node);
-    void (*resetTextPickerSelectedTextStyle)(CJMP_ArkUINodeHandle node);
-    void (*resetTextPickerDisappearTextStyle)(CJMP_ArkUINodeHandle node);
-    void (*resetTextPickerDefaultPickerItemHeight)(CJMP_ArkUINodeHandle node);
-    void (*resetTextPickerBackgroundColor)(CJMP_ArkUINodeHandle node);
-    ArkUI_CharPtr (*getTextPickerRangeStr)(CJMP_ArkUINodeHandle node);
-    CJMP_ArkUI_Int32 (*getTextPickerSingleRange)(CJMP_ArkUINodeHandle node);
+        ArkUINodeHandle node, ArkUI_Uint32 color, ArkUI_CharPtr fontInfo, ArkUI_Int32 styleVal);
+    void (*setTextPickerDefaultPickerItemHeight)(ArkUINodeHandle node, ArkUI_Float32 dVal, ArkUI_Int32 dUnit);
+    void (*resetTextPickerCanLoop)(ArkUINodeHandle node);
+    void (*resetTextPickerSelectedIndex)(ArkUINodeHandle node);
+    void (*resetTextPickerTextStyle)(ArkUINodeHandle node);
+    void (*resetTextPickerSelectedTextStyle)(ArkUINodeHandle node);
+    void (*resetTextPickerDisappearTextStyle)(ArkUINodeHandle node);
+    void (*resetTextPickerDefaultPickerItemHeight)(ArkUINodeHandle node);
+    void (*resetTextPickerBackgroundColor)(ArkUINodeHandle node);
+    ArkUI_CharPtr (*getTextPickerRangeStr)(ArkUINodeHandle node);
+    ArkUI_Int32 (*getTextPickerSingleRange)(ArkUINodeHandle node);
     void (*setTextPickerRangeStr)(
-        CJMP_ArkUINodeHandle node, ArkUI_CharPtr rangeStr, ArkUI_Bool isSingleRange, CJMP_ArkUI_Int32 rangeType);
-    ArkUI_CharPtr (*getTextPickerValue)(CJMP_ArkUINodeHandle node);
-    void (*setTextPickerValue)(CJMP_ArkUINodeHandle node, ArkUI_CharPtr valueStr);
-    void (*setTextPickerDivider)(CJMP_ArkUINodeHandle node, ArkUI_Uint32 color, const ArkUI_Float32* values,
-        const CJMP_ArkUI_Int32* units, CJMP_ArkUI_Int32 length);
-    void (*resetTextPickerDivider)(CJMP_ArkUINodeHandle node);
-    void (*setTextPickerGradientHeight)(CJMP_ArkUINodeHandle node, ArkUI_Float32 dVal, CJMP_ArkUI_Int32 dUnit);
-    void (*resetTextPickerGradientHeight)(CJMP_ArkUINodeHandle node);
-    CJMP_ArkUI_Int32 (*getTextPickerSelectedSize)(CJMP_ArkUINodeHandle node);
-    CJMP_ArkUI_Int32 (*getTextPickerCanLoop)(CJMP_ArkUINodeHandle node);
-    ArkUI_Float32 (*getTextPickerDefaultPickerItemHeight)(CJMP_ArkUINodeHandle node, CJMP_ArkUI_Int32 dUnit);
+        ArkUINodeHandle node, ArkUI_CharPtr rangeStr, ArkUI_Bool isSingleRange, ArkUI_Int32 rangeType);
+    ArkUI_CharPtr (*getTextPickerValue)(ArkUINodeHandle node);
+    void (*setTextPickerValue)(ArkUINodeHandle node, ArkUI_CharPtr valueStr);
+    void (*setTextPickerDivider)(ArkUINodeHandle node, ArkUI_Uint32 color, const ArkUI_Float32* values,
+        const ArkUI_Int32* units, ArkUI_Int32 length);
+    void (*resetTextPickerDivider)(ArkUINodeHandle node);
+    void (*setTextPickerGradientHeight)(ArkUINodeHandle node, ArkUI_Float32 dVal, ArkUI_Int32 dUnit);
+    void (*resetTextPickerGradientHeight)(ArkUINodeHandle node);
+    ArkUI_Int32 (*getTextPickerSelectedSize)(ArkUINodeHandle node);
+    ArkUI_Int32 (*getTextPickerCanLoop)(ArkUINodeHandle node);
+    ArkUI_Float32 (*getTextPickerDefaultPickerItemHeight)(ArkUINodeHandle node, ArkUI_Int32 dUnit);
 };
 
 struct CJUITextTimerModifier {
-    void (*setFontColor)(CJMP_ArkUINodeHandle node, ArkUI_Uint32 color);
-    void (*resetFontColor)(CJMP_ArkUINodeHandle node);
-    void (*setFontSize)(CJMP_ArkUINodeHandle node, ArkUI_Float32 value, CJMP_ArkUI_Int32 unit);
-    void (*resetFontSize)(CJMP_ArkUINodeHandle node);
-    void (*setFontStyle)(CJMP_ArkUINodeHandle node, ArkUI_Uint32 fontStyle);
-    void (*resetFontStyle)(CJMP_ArkUINodeHandle node);
-    void (*setFontWeight)(CJMP_ArkUINodeHandle node, ArkUI_CharPtr weight);
-    void (*resetFontWeight)(CJMP_ArkUINodeHandle node);
-    void (*setFontFamily)(CJMP_ArkUINodeHandle node, ArkUI_CharPtr fontFamily);
-    void (*resetFontFamily)(CJMP_ArkUINodeHandle node);
-    void (*setFormat)(CJMP_ArkUINodeHandle node, ArkUI_CharPtr format);
-    void (*resetFormat)(CJMP_ArkUINodeHandle node);
-    void (*setTextShadow)(CJMP_ArkUINodeHandle node, struct ArkUITextShadowStruct* shadows, ArkUI_Uint32 length);
-    void (*resetTextShadow)(CJMP_ArkUINodeHandle node);
+    void (*setFontColor)(ArkUINodeHandle node, ArkUI_Uint32 color);
+    void (*resetFontColor)(ArkUINodeHandle node);
+    void (*setFontSize)(ArkUINodeHandle node, ArkUI_Float32 value, ArkUI_Int32 unit);
+    void (*resetFontSize)(ArkUINodeHandle node);
+    void (*setFontStyle)(ArkUINodeHandle node, ArkUI_Uint32 fontStyle);
+    void (*resetFontStyle)(ArkUINodeHandle node);
+    void (*setFontWeight)(ArkUINodeHandle node, ArkUI_CharPtr weight);
+    void (*resetFontWeight)(ArkUINodeHandle node);
+    void (*setFontFamily)(ArkUINodeHandle node, ArkUI_CharPtr fontFamily);
+    void (*resetFontFamily)(ArkUINodeHandle node);
+    void (*setFormat)(ArkUINodeHandle node, ArkUI_CharPtr format);
+    void (*resetFormat)(ArkUINodeHandle node);
+    void (*setTextShadow)(ArkUINodeHandle node, struct ArkUITextShadowStruct* shadows, ArkUI_Uint32 length);
+    void (*resetTextShadow)(ArkUINodeHandle node);
 };
 
 struct CJUISymbolGlyphModifier {
-    void (*setFontColor)(CJMP_ArkUINodeHandle node, ArkUI_Uint32* color, CJMP_ArkUI_Int32 size);
-    void (*resetFontColor)(CJMP_ArkUINodeHandle node);
-    void (*setFontSize)(CJMP_ArkUINodeHandle node, ArkUI_Float32 value, CJMP_ArkUI_Int32 unit);
-    void (*resetFontSize)(CJMP_ArkUINodeHandle node);
-    void (*setFontWeightStr)(CJMP_ArkUINodeHandle node, ArkUI_CharPtr weight);
-    void (*setFontWeight)(CJMP_ArkUINodeHandle node, CJMP_ArkUI_Int32 weight);
-    void (*resetFontWeight)(CJMP_ArkUINodeHandle node);
-    void (*setRenderingStrategy)(CJMP_ArkUINodeHandle node, ArkUI_Uint32 renderingStrategy);
-    void (*resetRenderingStrategy)(CJMP_ArkUINodeHandle node);
-    void (*setEffectStrategy)(CJMP_ArkUINodeHandle node, ArkUI_Uint32 effectStrategy);
-    void (*resetEffectStrategy)(CJMP_ArkUINodeHandle node);
-    void (*setSymbolId)(CJMP_ArkUINodeHandle node, ArkUI_Uint32 copyOption);
+    void (*setFontColor)(ArkUINodeHandle node, ArkUI_Uint32* color, ArkUI_Int32 size);
+    void (*resetFontColor)(ArkUINodeHandle node);
+    void (*setFontSize)(ArkUINodeHandle node, ArkUI_Float32 value, ArkUI_Int32 unit);
+    void (*resetFontSize)(ArkUINodeHandle node);
+    void (*setFontWeightStr)(ArkUINodeHandle node, ArkUI_CharPtr weight);
+    void (*setFontWeight)(ArkUINodeHandle node, ArkUI_Int32 weight);
+    void (*resetFontWeight)(ArkUINodeHandle node);
+    void (*setRenderingStrategy)(ArkUINodeHandle node, ArkUI_Uint32 renderingStrategy);
+    void (*resetRenderingStrategy)(ArkUINodeHandle node);
+    void (*setEffectStrategy)(ArkUINodeHandle node, ArkUI_Uint32 effectStrategy);
+    void (*resetEffectStrategy)(ArkUINodeHandle node);
+    void (*setSymbolId)(ArkUINodeHandle node, ArkUI_Uint32 copyOption);
 };
 
 struct CJUISymbolSpanModifier {
-    void (*setSymbolSpanFontColor)(CJMP_ArkUINodeHandle node, ArkUI_Uint32* color, CJMP_ArkUI_Int32 size);
-    void (*resetSymbolSpanFontColor)(CJMP_ArkUINodeHandle node);
-    void (*setSymbolSpanFontSize)(CJMP_ArkUINodeHandle node, ArkUI_Float32 value, CJMP_ArkUI_Int32 unit);
-    void (*resetSymbolSpanFontSize)(CJMP_ArkUINodeHandle node);
-    void (*setSymbolSpanFontWeightStr)(CJMP_ArkUINodeHandle node, ArkUI_CharPtr weight);
-    void (*setSymbolSpanFontWeight)(CJMP_ArkUINodeHandle node, CJMP_ArkUI_Int32 weight);
-    void (*resetSymbolSpanFontWeight)(CJMP_ArkUINodeHandle node);
-    void (*setSymbolSpanRenderingStrategy)(CJMP_ArkUINodeHandle node, ArkUI_Uint32 renderingStrategy);
-    void (*resetSymbolSpanRenderingStrategy)(CJMP_ArkUINodeHandle node);
-    void (*setSymbolSpanEffectStrategy)(CJMP_ArkUINodeHandle node, ArkUI_Uint32 effectStrategy);
-    void (*resetSymbolSpanEffectStrategy)(CJMP_ArkUINodeHandle node);
-    void (*setSymbolSpanId)(CJMP_ArkUINodeHandle node, ArkUI_Uint32 symbolId);
+    void (*setSymbolSpanFontColor)(ArkUINodeHandle node, ArkUI_Uint32* color, ArkUI_Int32 size);
+    void (*resetSymbolSpanFontColor)(ArkUINodeHandle node);
+    void (*setSymbolSpanFontSize)(ArkUINodeHandle node, ArkUI_Float32 value, ArkUI_Int32 unit);
+    void (*resetSymbolSpanFontSize)(ArkUINodeHandle node);
+    void (*setSymbolSpanFontWeightStr)(ArkUINodeHandle node, ArkUI_CharPtr weight);
+    void (*setSymbolSpanFontWeight)(ArkUINodeHandle node, ArkUI_Int32 weight);
+    void (*resetSymbolSpanFontWeight)(ArkUINodeHandle node);
+    void (*setSymbolSpanRenderingStrategy)(ArkUINodeHandle node, ArkUI_Uint32 renderingStrategy);
+    void (*resetSymbolSpanRenderingStrategy)(ArkUINodeHandle node);
+    void (*setSymbolSpanEffectStrategy)(ArkUINodeHandle node, ArkUI_Uint32 effectStrategy);
+    void (*resetSymbolSpanEffectStrategy)(ArkUINodeHandle node);
+    void (*setSymbolSpanId)(ArkUINodeHandle node, ArkUI_Uint32 symbolId);
 };
 
 struct CJUIComponent3DModifier {
-    void (*setShaderInputBuffer)(CJMP_ArkUINodeHandle node, ArkUI_Float32* buffer, CJMP_ArkUI_Int32 size);
-    void (*resetShaderInputBuffer)(CJMP_ArkUINodeHandle node);
+    void (*setShaderInputBuffer)(ArkUINodeHandle node, ArkUI_Float32* buffer, ArkUI_Int32 size);
+    void (*resetShaderInputBuffer)(ArkUINodeHandle node);
 };
 
 struct CJUITextTimerControllerModifier {
-    CJMP_ArkUINodeHandle (*getTextTimerController)(CJMP_ArkUINodeHandle node);
-    void (*setTextTimerStart)(CJMP_ArkUINodeHandle node);
-    void (*setTextTimerPause)(CJMP_ArkUINodeHandle node);
-    void (*setTextTimerReset)(CJMP_ArkUINodeHandle node);
+    ArkUINodeHandle (*getTextTimerController)(ArkUINodeHandle node);
+    void (*setTextTimerStart)(ArkUINodeHandle node);
+    void (*setTextTimerPause)(ArkUINodeHandle node);
+    void (*setTextTimerReset)(ArkUINodeHandle node);
 };
 
 struct CJUIMarqueeModifier {
-    void (*setMarqueeFontSize)(CJMP_ArkUINodeHandle node, ArkUI_Float32 value, CJMP_ArkUI_Int32 unit);
-    void (*resetMarqueeFontSize)(CJMP_ArkUINodeHandle node);
-    void (*setMarqueeFontColor)(CJMP_ArkUINodeHandle node, ArkUI_Uint32 color);
-    void (*resetMarqueeFontColor)(CJMP_ArkUINodeHandle node);
-    void (*setMarqueeAllowScale)(CJMP_ArkUINodeHandle node, ArkUI_Bool allowScale);
-    void (*resetMarqueeAllowScale)(CJMP_ArkUINodeHandle node);
-    void (*setMarqueeFontWeight)(CJMP_ArkUINodeHandle node, ArkUI_CharPtr fontWeight);
-    void (*resetMarqueeFontWeight)(CJMP_ArkUINodeHandle node);
-    void (*setMarqueeFontFamily)(CJMP_ArkUINodeHandle node, ArkUI_CharPtr fontFamily);
-    void (*resetMarqueeFontFamily)(CJMP_ArkUINodeHandle node);
-    void (*setMarqueeUpdateStrategy)(CJMP_ArkUINodeHandle node, ArkUI_Uint32 value);
-    void (*resetMarqueeUpdateStrategy)(CJMP_ArkUINodeHandle node);
-    void (*setMarqueeOnStart)(CJMP_ArkUINodeHandle node, void* callback);
-    void (*resetMarqueeOnStart)(CJMP_ArkUINodeHandle node);
-    void (*setMarqueeOnBounce)(CJMP_ArkUINodeHandle node, void* callback);
-    void (*resetMarqueeOnBounce)(CJMP_ArkUINodeHandle node);
-    void (*setMarqueeOnFinish)(CJMP_ArkUINodeHandle node, void* callback);
-    void (*resetMarqueeOnFinish)(CJMP_ArkUINodeHandle node);
+    void (*setMarqueeFontSize)(ArkUINodeHandle node, ArkUI_Float32 value, ArkUI_Int32 unit);
+    void (*resetMarqueeFontSize)(ArkUINodeHandle node);
+    void (*setMarqueeFontColor)(ArkUINodeHandle node, ArkUI_Uint32 color);
+    void (*resetMarqueeFontColor)(ArkUINodeHandle node);
+    void (*setMarqueeAllowScale)(ArkUINodeHandle node, ArkUI_Bool allowScale);
+    void (*resetMarqueeAllowScale)(ArkUINodeHandle node);
+    void (*setMarqueeFontWeight)(ArkUINodeHandle node, ArkUI_CharPtr fontWeight);
+    void (*resetMarqueeFontWeight)(ArkUINodeHandle node);
+    void (*setMarqueeFontFamily)(ArkUINodeHandle node, ArkUI_CharPtr fontFamily);
+    void (*resetMarqueeFontFamily)(ArkUINodeHandle node);
+    void (*setMarqueeUpdateStrategy)(ArkUINodeHandle node, ArkUI_Uint32 value);
+    void (*resetMarqueeUpdateStrategy)(ArkUINodeHandle node);
+    void (*setMarqueeOnStart)(ArkUINodeHandle node, void* callback);
+    void (*resetMarqueeOnStart)(ArkUINodeHandle node);
+    void (*setMarqueeOnBounce)(ArkUINodeHandle node, void* callback);
+    void (*resetMarqueeOnBounce)(ArkUINodeHandle node);
+    void (*setMarqueeOnFinish)(ArkUINodeHandle node, void* callback);
+    void (*resetMarqueeOnFinish)(ArkUINodeHandle node);
 };
 
 struct CJUIDatePickerModifier {
-    ArkUI_CharPtr (*getSelectedTextStyle)(CJMP_ArkUINodeHandle node);
-    void (*setSelectedTextStyle)(CJMP_ArkUINodeHandle node, ArkUI_CharPtr fontInfo, ArkUI_Uint32 color, CJMP_ArkUI_Int32 style);
-    void (*resetSelectedTextStyle)(CJMP_ArkUINodeHandle node);
-    ArkUI_CharPtr (*getDatePickerTextStyle)(CJMP_ArkUINodeHandle node);
-    void (*setDatePickerTextStyle)(CJMP_ArkUINodeHandle node, ArkUI_CharPtr fontInfo, ArkUI_Uint32 color, CJMP_ArkUI_Int32 style);
-    void (*resetDatePickerTextStyle)(CJMP_ArkUINodeHandle node);
-    ArkUI_CharPtr (*getDisappearTextStyle)(CJMP_ArkUINodeHandle node);
-    void (*setDisappearTextStyle)(CJMP_ArkUINodeHandle node, ArkUI_CharPtr fontInfo, ArkUI_Uint32 color, CJMP_ArkUI_Int32 style);
-    void (*resetDisappearTextStyle)(CJMP_ArkUINodeHandle node);
-    CJMP_ArkUI_Int32 (*getLunar)(CJMP_ArkUINodeHandle node);
-    void (*setLunar)(CJMP_ArkUINodeHandle node, ArkUI_Bool isLunar);
-    void (*resetLunar)(CJMP_ArkUINodeHandle node);
-    ArkUI_CharPtr (*getStartDate)(CJMP_ArkUINodeHandle node);
-    void (*setStartDate)(CJMP_ArkUINodeHandle node, ArkUI_Uint32 year, ArkUI_Uint32 month, ArkUI_Uint32 day);
-    void (*resetStartDate)(CJMP_ArkUINodeHandle node);
-    ArkUI_CharPtr (*getEndDate)(CJMP_ArkUINodeHandle node);
-    void (*setEndDate)(CJMP_ArkUINodeHandle node, ArkUI_Uint32 year, ArkUI_Uint32 month, ArkUI_Uint32 day);
-    void (*resetEndDate)(CJMP_ArkUINodeHandle node);
-    ArkUI_CharPtr (*getSelectedDate)(CJMP_ArkUINodeHandle node);
-    void (*setSelectedDate)(CJMP_ArkUINodeHandle node, ArkUI_Uint32 year, ArkUI_Uint32 month, ArkUI_Uint32 day);
-    void (*resetSelectedDate)(CJMP_ArkUINodeHandle node);
-    ArkUI_Uint32 (*getDatePickerBackgroundColor)(CJMP_ArkUINodeHandle node);
-    void (*setDatePickerBackgroundColor)(CJMP_ArkUINodeHandle node, ArkUI_Uint32 color);
-    void (*resetDatePickerBackgroundColor)(CJMP_ArkUINodeHandle node);
+    ArkUI_CharPtr (*getSelectedTextStyle)(ArkUINodeHandle node);
+    void (*setSelectedTextStyle)(ArkUINodeHandle node, ArkUI_CharPtr fontInfo, ArkUI_Uint32 color, ArkUI_Int32 style);
+    void (*resetSelectedTextStyle)(ArkUINodeHandle node);
+    ArkUI_CharPtr (*getDatePickerTextStyle)(ArkUINodeHandle node);
+    void (*setDatePickerTextStyle)(ArkUINodeHandle node, ArkUI_CharPtr fontInfo, ArkUI_Uint32 color, ArkUI_Int32 style);
+    void (*resetDatePickerTextStyle)(ArkUINodeHandle node);
+    ArkUI_CharPtr (*getDisappearTextStyle)(ArkUINodeHandle node);
+    void (*setDisappearTextStyle)(ArkUINodeHandle node, ArkUI_CharPtr fontInfo, ArkUI_Uint32 color, ArkUI_Int32 style);
+    void (*resetDisappearTextStyle)(ArkUINodeHandle node);
+    ArkUI_Int32 (*getLunar)(ArkUINodeHandle node);
+    void (*setLunar)(ArkUINodeHandle node, ArkUI_Bool isLunar);
+    void (*resetLunar)(ArkUINodeHandle node);
+    ArkUI_CharPtr (*getStartDate)(ArkUINodeHandle node);
+    void (*setStartDate)(ArkUINodeHandle node, ArkUI_Uint32 year, ArkUI_Uint32 month, ArkUI_Uint32 day);
+    void (*resetStartDate)(ArkUINodeHandle node);
+    ArkUI_CharPtr (*getEndDate)(ArkUINodeHandle node);
+    void (*setEndDate)(ArkUINodeHandle node, ArkUI_Uint32 year, ArkUI_Uint32 month, ArkUI_Uint32 day);
+    void (*resetEndDate)(ArkUINodeHandle node);
+    ArkUI_CharPtr (*getSelectedDate)(ArkUINodeHandle node);
+    void (*setSelectedDate)(ArkUINodeHandle node, ArkUI_Uint32 year, ArkUI_Uint32 month, ArkUI_Uint32 day);
+    void (*resetSelectedDate)(ArkUINodeHandle node);
+    ArkUI_Uint32 (*getDatePickerBackgroundColor)(ArkUINodeHandle node);
+    void (*setDatePickerBackgroundColor)(ArkUINodeHandle node, ArkUI_Uint32 color);
+    void (*resetDatePickerBackgroundColor)(ArkUINodeHandle node);
 };
 
 struct CJUISpanModifier {
-    void (*setSpanSrc)(CJMP_ArkUINodeHandle node, ArkUI_CharPtr src);
-    void (*setContent)(CJMP_ArkUINodeHandle node, ArkUI_CharPtr value);
-    void (*setSpanTextCase)(CJMP_ArkUINodeHandle node, CJMP_ArkUI_Int32 value);
-    void (*resetSpanTextCase)(CJMP_ArkUINodeHandle node);
-    void (*setSpanFontWeight)(CJMP_ArkUINodeHandle node, CJMP_ArkUI_Int32 value);
-    void (*resetSpanFontWeight)(CJMP_ArkUINodeHandle node);
-    void (*setSpanLineHeight)(CJMP_ArkUINodeHandle node, ArkUI_Float32 number, CJMP_ArkUI_Int32 unit);
-    void (*resetSpanLineHeight)(CJMP_ArkUINodeHandle node);
-    void (*setSpanFontStyle)(CJMP_ArkUINodeHandle node, CJMP_ArkUI_Int32 fontStyle);
-    void (*resetSpanFontStyle)(CJMP_ArkUINodeHandle node);
-    void (*setSpanFontSize)(CJMP_ArkUINodeHandle node, ArkUI_Float32 number, CJMP_ArkUI_Int32 unit);
-    void (*resetSpanFontSize)(CJMP_ArkUINodeHandle node);
-    void (*setSpanFontFamily)(CJMP_ArkUINodeHandle node, ArkUI_CharPtr* fontFamilies, ArkUI_Uint32 length);
-    void (*resetSpanFontFamily)(CJMP_ArkUINodeHandle node);
+    void (*setSpanSrc)(ArkUINodeHandle node, ArkUI_CharPtr src);
+    void (*setContent)(ArkUINodeHandle node, ArkUI_CharPtr value);
+    void (*setSpanTextCase)(ArkUINodeHandle node, ArkUI_Int32 value);
+    void (*resetSpanTextCase)(ArkUINodeHandle node);
+    void (*setSpanFontWeight)(ArkUINodeHandle node, ArkUI_Int32 value);
+    void (*resetSpanFontWeight)(ArkUINodeHandle node);
+    void (*setSpanLineHeight)(ArkUINodeHandle node, ArkUI_Float32 number, ArkUI_Int32 unit);
+    void (*resetSpanLineHeight)(ArkUINodeHandle node);
+    void (*setSpanFontStyle)(ArkUINodeHandle node, ArkUI_Int32 fontStyle);
+    void (*resetSpanFontStyle)(ArkUINodeHandle node);
+    void (*setSpanFontSize)(ArkUINodeHandle node, ArkUI_Float32 number, ArkUI_Int32 unit);
+    void (*resetSpanFontSize)(ArkUINodeHandle node);
+    void (*setSpanFontFamily)(ArkUINodeHandle node, ArkUI_CharPtr* fontFamilies, ArkUI_Uint32 length);
+    void (*resetSpanFontFamily)(ArkUINodeHandle node);
     void (*setSpanDecoration)(
-        CJMP_ArkUINodeHandle node, CJMP_ArkUI_Int32 decoration, ArkUI_Uint32 color, const CJMP_ArkUI_Int32 style);
-    void (*resetSpanDecoration)(CJMP_ArkUINodeHandle node);
-    void (*setSpanFontColor)(CJMP_ArkUINodeHandle node, ArkUI_Uint32 textColor);
-    void (*resetSpanFontColor)(CJMP_ArkUINodeHandle node);
-    void (*setSpanLetterSpacing)(CJMP_ArkUINodeHandle node, const struct ArkUIStringAndFloat* letterSpacingValue);
-    void (*resetSpanLetterSpacing)(CJMP_ArkUINodeHandle node);
-    void (*setSpanBaselineOffset)(CJMP_ArkUINodeHandle node, ArkUI_Float32 value, CJMP_ArkUI_Int32 unit);
-    void (*resetSpanBaselineOffset)(CJMP_ArkUINodeHandle node);
-    void (*setSpanFont)(CJMP_ArkUINodeHandle node, const struct ArkUIFontStruct* fontInfo);
-    void (*resetSpanFont)(CJMP_ArkUINodeHandle node);
-    void (*setSpanFontWeightStr)(CJMP_ArkUINodeHandle node, ArkUI_CharPtr value);
-    ArkUI_CharPtr (*getSpanContent)(CJMP_ArkUINodeHandle node);
-    void (*getSpanDecoration)(CJMP_ArkUINodeHandle node, ArkUITextDecorationType* decorationType);
-    ArkUI_Uint32 (*getSpanFontColor)(CJMP_ArkUINodeHandle node);
-    ArkUI_Float32 (*getSpanFontSize)(CJMP_ArkUINodeHandle node, CJMP_ArkUI_Int32 unit);
-    CJMP_ArkUI_Int32 (*getSpanFontStyle)(CJMP_ArkUINodeHandle node);
-    CJMP_ArkUI_Int32 (*getSpanFontWeight)(CJMP_ArkUINodeHandle node);
-    ArkUI_Float32 (*getSpanLineHeight)(CJMP_ArkUINodeHandle node);
-    CJMP_ArkUI_Int32 (*getSpanTextCase)(CJMP_ArkUINodeHandle node);
-    ArkUI_Float32 (*getSpanLetterSpacing)(CJMP_ArkUINodeHandle node);
-    ArkUI_Float32 (*getSpanBaselineOffset)(CJMP_ArkUINodeHandle node);
-    void (*setSpanTextBackgroundStyle)(CJMP_ArkUINodeHandle node, ArkUI_Uint32 color, const ArkUI_Float32* values,
-        const CJMP_ArkUI_Int32* units, CJMP_ArkUI_Int32 length);
-    void (*resetSpanTextBackgroundStyle)(CJMP_ArkUINodeHandle node);
-    void (*getSpanTextBackgroundStyle)(CJMP_ArkUINodeHandle node, ArkUITextBackgroundStyleOptions* options);
-    void (*setTextShadow)(CJMP_ArkUINodeHandle node, struct ArkUITextShadowStruct* shadows, ArkUI_Uint32 length);
-    void (*resetTextShadow)(CJMP_ArkUINodeHandle node);
-    void (*getTextShadows)(CJMP_ArkUINodeHandle node, ArkUITextShadowStruct* textShadow, ArkUI_Uint32 size);
+        ArkUINodeHandle node, ArkUI_Int32 decoration, ArkUI_Uint32 color, const ArkUI_Int32 style);
+    void (*resetSpanDecoration)(ArkUINodeHandle node);
+    void (*setSpanFontColor)(ArkUINodeHandle node, ArkUI_Uint32 textColor);
+    void (*resetSpanFontColor)(ArkUINodeHandle node);
+    void (*setSpanLetterSpacing)(ArkUINodeHandle node, const struct ArkUIStringAndFloat* letterSpacingValue);
+    void (*resetSpanLetterSpacing)(ArkUINodeHandle node);
+    void (*setSpanBaselineOffset)(ArkUINodeHandle node, ArkUI_Float32 value, ArkUI_Int32 unit);
+    void (*resetSpanBaselineOffset)(ArkUINodeHandle node);
+    void (*setSpanFont)(ArkUINodeHandle node, const struct ArkUIFontStruct* fontInfo);
+    void (*resetSpanFont)(ArkUINodeHandle node);
+    void (*setSpanFontWeightStr)(ArkUINodeHandle node, ArkUI_CharPtr value);
+    ArkUI_CharPtr (*getSpanContent)(ArkUINodeHandle node);
+    void (*getSpanDecoration)(ArkUINodeHandle node, ArkUITextDecorationType* decorationType);
+    ArkUI_Uint32 (*getSpanFontColor)(ArkUINodeHandle node);
+    ArkUI_Float32 (*getSpanFontSize)(ArkUINodeHandle node, ArkUI_Int32 unit);
+    ArkUI_Int32 (*getSpanFontStyle)(ArkUINodeHandle node);
+    ArkUI_Int32 (*getSpanFontWeight)(ArkUINodeHandle node);
+    ArkUI_Float32 (*getSpanLineHeight)(ArkUINodeHandle node);
+    ArkUI_Int32 (*getSpanTextCase)(ArkUINodeHandle node);
+    ArkUI_Float32 (*getSpanLetterSpacing)(ArkUINodeHandle node);
+    ArkUI_Float32 (*getSpanBaselineOffset)(ArkUINodeHandle node);
+    void (*setSpanTextBackgroundStyle)(ArkUINodeHandle node, ArkUI_Uint32 color, const ArkUI_Float32* values,
+        const ArkUI_Int32* units, ArkUI_Int32 length);
+    void (*resetSpanTextBackgroundStyle)(ArkUINodeHandle node);
+    void (*getSpanTextBackgroundStyle)(ArkUINodeHandle node, ArkUITextBackgroundStyleOptions* options);
+    void (*setTextShadow)(ArkUINodeHandle node, struct ArkUITextShadowStruct* shadows, ArkUI_Uint32 length);
+    void (*resetTextShadow)(ArkUINodeHandle node);
+    void (*getTextShadows)(ArkUINodeHandle node, ArkUITextShadowStruct* textShadow, ArkUI_Uint32 size);
 };
 
 struct CJUISelectModifier {
-    void (*setSpace)(CJMP_ArkUINodeHandle node, ArkUI_Float32 value, CJMP_ArkUI_Int32 unit);
-    void (*setValue)(CJMP_ArkUINodeHandle node, ArkUI_CharPtr value);
-    void (*setSelected)(CJMP_ArkUINodeHandle node, CJMP_ArkUI_Int32 idx);
-    void (*setSelectFontColor)(CJMP_ArkUINodeHandle node, const ArkUI_Uint32 colorVal);
-    void (*setSelectedOptionBgColor)(CJMP_ArkUINodeHandle node, const ArkUI_Uint32 colorVal);
-    void (*setOptionBgColor)(CJMP_ArkUINodeHandle node, const ArkUI_Uint32 colorVal);
-    void (*setOptionFontColor)(CJMP_ArkUINodeHandle node, const ArkUI_Uint32 colorVal);
-    void (*setSelectedOptionFontColor)(CJMP_ArkUINodeHandle node, const ArkUI_Uint32 colorVal);
-    void (*setArrowPosition)(CJMP_ArkUINodeHandle node, CJMP_ArkUI_Int32 arrowPosition);
-    void (*setMenuAlign)(CJMP_ArkUINodeHandle node, CJMP_ArkUI_Int32 alignType, const ArkUI_Float32* values,
-        const CJMP_ArkUI_Int32* units, CJMP_ArkUI_Int32 size);
-    void (*setFont)(CJMP_ArkUINodeHandle node, ArkUI_CharPtr fontInfo, CJMP_ArkUI_Int32 style);
-    void (*setOptionFont)(CJMP_ArkUINodeHandle node, ArkUI_CharPtr fontInfo, CJMP_ArkUI_Int32 style);
-    void (*setSelectedOptionFont)(CJMP_ArkUINodeHandle node, ArkUI_CharPtr fontInfo, CJMP_ArkUI_Int32 style);
-    void (*resetSpace)(CJMP_ArkUINodeHandle node);
-    void (*resetValue)(CJMP_ArkUINodeHandle node);
-    void (*resetSelected)(CJMP_ArkUINodeHandle node);
-    void (*resetSelectFontColor)(CJMP_ArkUINodeHandle node);
-    void (*resetSelectedOptionBgColor)(CJMP_ArkUINodeHandle node);
-    void (*resetOptionBgColor)(CJMP_ArkUINodeHandle node);
-    void (*resetOptionFontColor)(CJMP_ArkUINodeHandle node);
-    void (*resetSelectedOptionFontColor)(CJMP_ArkUINodeHandle node);
-    void (*resetArrowPosition)(CJMP_ArkUINodeHandle node);
-    void (*resetMenuAlign)(CJMP_ArkUINodeHandle node);
-    void (*resetFont)(CJMP_ArkUINodeHandle node);
-    void (*resetOptionFont)(CJMP_ArkUINodeHandle node);
-    void (*resetSelectedOptionFont)(CJMP_ArkUINodeHandle node);
+    void (*setSpace)(ArkUINodeHandle node, ArkUI_Float32 value, ArkUI_Int32 unit);
+    void (*setValue)(ArkUINodeHandle node, ArkUI_CharPtr value);
+    void (*setSelected)(ArkUINodeHandle node, ArkUI_Int32 idx);
+    void (*setSelectFontColor)(ArkUINodeHandle node, const ArkUI_Uint32 colorVal);
+    void (*setSelectedOptionBgColor)(ArkUINodeHandle node, const ArkUI_Uint32 colorVal);
+    void (*setOptionBgColor)(ArkUINodeHandle node, const ArkUI_Uint32 colorVal);
+    void (*setOptionFontColor)(ArkUINodeHandle node, const ArkUI_Uint32 colorVal);
+    void (*setSelectedOptionFontColor)(ArkUINodeHandle node, const ArkUI_Uint32 colorVal);
+    void (*setArrowPosition)(ArkUINodeHandle node, ArkUI_Int32 arrowPosition);
+    void (*setMenuAlign)(ArkUINodeHandle node, ArkUI_Int32 alignType, const ArkUI_Float32* values,
+        const ArkUI_Int32* units, ArkUI_Int32 size);
+    void (*setFont)(ArkUINodeHandle node, ArkUI_CharPtr fontInfo, ArkUI_Int32 style);
+    void (*setOptionFont)(ArkUINodeHandle node, ArkUI_CharPtr fontInfo, ArkUI_Int32 style);
+    void (*setSelectedOptionFont)(ArkUINodeHandle node, ArkUI_CharPtr fontInfo, ArkUI_Int32 style);
+    void (*resetSpace)(ArkUINodeHandle node);
+    void (*resetValue)(ArkUINodeHandle node);
+    void (*resetSelected)(ArkUINodeHandle node);
+    void (*resetSelectFontColor)(ArkUINodeHandle node);
+    void (*resetSelectedOptionBgColor)(ArkUINodeHandle node);
+    void (*resetOptionBgColor)(ArkUINodeHandle node);
+    void (*resetOptionFontColor)(ArkUINodeHandle node);
+    void (*resetSelectedOptionFontColor)(ArkUINodeHandle node);
+    void (*resetArrowPosition)(ArkUINodeHandle node);
+    void (*resetMenuAlign)(ArkUINodeHandle node);
+    void (*resetFont)(ArkUINodeHandle node);
+    void (*resetOptionFont)(ArkUINodeHandle node);
+    void (*resetSelectedOptionFont)(ArkUINodeHandle node);
 
-    void (*setSelectWidth)(CJMP_ArkUINodeHandle node, ArkUI_Float32 value, CJMP_ArkUI_Int32 unit, ArkUI_CharPtr calcValue);
-    void (*resetSelectWidth)(CJMP_ArkUINodeHandle node);
-    void (*setSelectHeight)(CJMP_ArkUINodeHandle node, ArkUI_Float32 value, CJMP_ArkUI_Int32 unit, ArkUI_CharPtr calcValue);
-    void (*resetSelectHeight)(CJMP_ArkUINodeHandle node);
+    void (*setSelectWidth)(ArkUINodeHandle node, ArkUI_Float32 value, ArkUI_Int32 unit, ArkUI_CharPtr calcValue);
+    void (*resetSelectWidth)(ArkUINodeHandle node);
+    void (*setSelectHeight)(ArkUINodeHandle node, ArkUI_Float32 value, ArkUI_Int32 unit, ArkUI_CharPtr calcValue);
+    void (*resetSelectHeight)(ArkUINodeHandle node);
     void (*setSelectSize)(
-        CJMP_ArkUINodeHandle node, const ArkUI_Float32* number, const CJMP_ArkUI_Int32* unit, ArkUI_CharPtr* calc);
-    void (*resetSelectSize)(CJMP_ArkUINodeHandle node);
-    void (*setOptionWidthFitTrigger)(CJMP_ArkUINodeHandle node, ArkUI_Bool trigger);
-    void (*setSelectOptionWidth)(CJMP_ArkUINodeHandle node, ArkUI_Float32 value, CJMP_ArkUI_Int32 unit);
-    void (*resetSelectOptionWidth)(CJMP_ArkUINodeHandle node);
-    void (*setSelectOptionHeight)(CJMP_ArkUINodeHandle node, ArkUI_Float32 value, CJMP_ArkUI_Int32 unit);
-    void (*resetSelectOptionHeight)(CJMP_ArkUINodeHandle node);
-    void (*setControlSize)(CJMP_ArkUINodeHandle node, CJMP_ArkUI_Int32 controlSize);
-    void (*resetControlSize)(CJMP_ArkUINodeHandle node);
-    void (*setMenuBgColor)(CJMP_ArkUINodeHandle node, ArkUI_Uint32 color);
-    void (*resetMenuBgColor)(CJMP_ArkUINodeHandle node);
-    void (*setMenuBgBlurStyle)(CJMP_ArkUINodeHandle node, CJMP_ArkUI_Int32 style);
-    void (*resetMenuBgBlurStyle)(CJMP_ArkUINodeHandle node);
-    void (*setSelectValue)(CJMP_ArkUINodeHandle node, ArkUI_CharPtr* values, ArkUI_CharPtr* icons, ArkUI_Uint32 length);
-    void (*resetSelectValue)(CJMP_ArkUINodeHandle node);
-    void (*setSelectDivider)(CJMP_ArkUINodeHandle node, ArkUI_Uint32 color, const ArkUI_Float32* values,
-        const CJMP_ArkUI_Int32* units, CJMP_ArkUI_Int32 length);
-    void (*resetSelectDivider)(CJMP_ArkUINodeHandle node);
-    void (*resetSelectDividerNull)(CJMP_ArkUINodeHandle node);
+        ArkUINodeHandle node, const ArkUI_Float32* number, const ArkUI_Int32* unit, ArkUI_CharPtr* calc);
+    void (*resetSelectSize)(ArkUINodeHandle node);
+    void (*setOptionWidthFitTrigger)(ArkUINodeHandle node, ArkUI_Bool trigger);
+    void (*setSelectOptionWidth)(ArkUINodeHandle node, ArkUI_Float32 value, ArkUI_Int32 unit);
+    void (*resetSelectOptionWidth)(ArkUINodeHandle node);
+    void (*setSelectOptionHeight)(ArkUINodeHandle node, ArkUI_Float32 value, ArkUI_Int32 unit);
+    void (*resetSelectOptionHeight)(ArkUINodeHandle node);
+    void (*setControlSize)(ArkUINodeHandle node, ArkUI_Int32 controlSize);
+    void (*resetControlSize)(ArkUINodeHandle node);
+    void (*setMenuBgColor)(ArkUINodeHandle node, ArkUI_Uint32 color);
+    void (*resetMenuBgColor)(ArkUINodeHandle node);
+    void (*setMenuBgBlurStyle)(ArkUINodeHandle node, ArkUI_Int32 style);
+    void (*resetMenuBgBlurStyle)(ArkUINodeHandle node);
+    void (*setSelectValue)(ArkUINodeHandle node, ArkUI_CharPtr* values, ArkUI_CharPtr* icons, ArkUI_Uint32 length);
+    void (*resetSelectValue)(ArkUINodeHandle node);
+    void (*setSelectDivider)(ArkUINodeHandle node, ArkUI_Uint32 color, const ArkUI_Float32* values,
+        const ArkUI_Int32* units, ArkUI_Int32 length);
+    void (*resetSelectDivider)(ArkUINodeHandle node);
+    void (*resetSelectDividerNull)(ArkUINodeHandle node);
 };
 
 /** Common for all API variants.*/
 struct CJUIAny {
-    CJMP_ArkUI_Int32 version;
+    ArkUI_Int32 version;
     void (*setCallbackMethod)(ArkUIAPICallbackMethod* method);
 };
 
 struct CJUIGridColModifier {
-    void (*setSpan)(CJMP_ArkUINodeHandle node, CJMP_ArkUI_Int32* containerSizeArray, CJMP_ArkUI_Int32 size);
-    void (*resetSpan)(CJMP_ArkUINodeHandle node);
-    void (*setGridColOffset)(CJMP_ArkUINodeHandle node, CJMP_ArkUI_Int32* containerSizeArray, CJMP_ArkUI_Int32 size);
-    void (*resetGridColOffset)(CJMP_ArkUINodeHandle node);
-    void (*setOrder)(CJMP_ArkUINodeHandle node, CJMP_ArkUI_Int32* containerSizeArray, CJMP_ArkUI_Int32 size);
-    void (*resetOrder)(CJMP_ArkUINodeHandle node);
+    void (*setSpan)(ArkUINodeHandle node, ArkUI_Int32* containerSizeArray, ArkUI_Int32 size);
+    void (*resetSpan)(ArkUINodeHandle node);
+    void (*setGridColOffset)(ArkUINodeHandle node, ArkUI_Int32* containerSizeArray, ArkUI_Int32 size);
+    void (*resetGridColOffset)(ArkUINodeHandle node);
+    void (*setOrder)(ArkUINodeHandle node, ArkUI_Int32* containerSizeArray, ArkUI_Int32 size);
+    void (*resetOrder)(ArkUINodeHandle node);
 };
 
 struct CJUIGridRowModifier {
-    void (*setAlignItems)(CJMP_ArkUINodeHandle node, CJMP_ArkUI_Int32 alignItems);
-    void (*resetAlignItems)(CJMP_ArkUINodeHandle node);
-    void (*setDirection)(CJMP_ArkUINodeHandle node, CJMP_ArkUI_Int32 direction);
-    void (*resetDirection)(CJMP_ArkUINodeHandle node);
-    void (*setBreakpoints)(CJMP_ArkUINodeHandle node, CJMP_ArkUI_Int32 reference, const ArkUI_Float32* pointValues,
-        ArkUI_CharPtr pointStr[], CJMP_ArkUI_Int32 size);
-    void (*resetBreakpoints)(CJMP_ArkUINodeHandle node);
-    void (*setColumns)(CJMP_ArkUINodeHandle node, CJMP_ArkUI_Int32* containerSizeArray, CJMP_ArkUI_Int32 size);
-    void (*resetColumns)(CJMP_ArkUINodeHandle node);
-    void (*setGutter)(CJMP_ArkUINodeHandle node, CJMP_ArkUI_Int32* containerSizeArray, CJMP_ArkUI_Int32 size);
-    void (*resetGutter)(CJMP_ArkUINodeHandle node);
+    void (*setAlignItems)(ArkUINodeHandle node, ArkUI_Int32 alignItems);
+    void (*resetAlignItems)(ArkUINodeHandle node);
+    void (*setDirection)(ArkUINodeHandle node, ArkUI_Int32 direction);
+    void (*resetDirection)(ArkUINodeHandle node);
+    void (*setBreakpoints)(ArkUINodeHandle node, ArkUI_Int32 reference, const ArkUI_Float32* pointValues,
+        ArkUI_CharPtr pointStr[], ArkUI_Int32 size);
+    void (*resetBreakpoints)(ArkUINodeHandle node);
+    void (*setColumns)(ArkUINodeHandle node, ArkUI_Int32* containerSizeArray, ArkUI_Int32 size);
+    void (*resetColumns)(ArkUINodeHandle node);
+    void (*setGutter)(ArkUINodeHandle node, ArkUI_Int32* containerSizeArray, ArkUI_Int32 size);
+    void (*resetGutter)(ArkUINodeHandle node);
 };
 
 struct CJUIPanelModifier {
-    void (*setPanelMode)(CJMP_ArkUINodeHandle node, CJMP_ArkUI_Int32 mode);
-    void (*resetPanelMode)(CJMP_ArkUINodeHandle node);
-    void (*setPanelFullHeight)(CJMP_ArkUINodeHandle node, ArkUI_Float32 value, CJMP_ArkUI_Int32 unit);
-    void (*resetPanelFullHeight)(CJMP_ArkUINodeHandle node);
-    void (*setPanelHalfHeight)(CJMP_ArkUINodeHandle node, ArkUI_Float32 value, CJMP_ArkUI_Int32 unit);
-    void (*resetPanelHalfHeight)(CJMP_ArkUINodeHandle node);
-    void (*setPanelMiniHeight)(CJMP_ArkUINodeHandle node, ArkUI_Float32 value, CJMP_ArkUI_Int32 unit);
-    void (*resetPanelMiniHeight)(CJMP_ArkUINodeHandle node);
-    void (*setPanelBackgroundMask)(CJMP_ArkUINodeHandle node, ArkUI_Uint32 color);
-    void (*resetPanelBackgroundMask)(CJMP_ArkUINodeHandle node);
-    void (*setPanelType)(CJMP_ArkUINodeHandle node, CJMP_ArkUI_Int32 type);
-    void (*resetPanelType)(CJMP_ArkUINodeHandle node);
-    void (*setPanelCustomHeight)(CJMP_ArkUINodeHandle node, ArkUI_Float32 value, CJMP_ArkUI_Int32 unit);
-    void (*setPanelCustomHeightByString)(CJMP_ArkUINodeHandle node, ArkUI_CharPtr value);
-    void (*resetPanelCustomHeight)(CJMP_ArkUINodeHandle node);
-    void (*setShowCloseIcon)(CJMP_ArkUINodeHandle node, ArkUI_Bool value);
-    void (*resetShowCloseIcon)(CJMP_ArkUINodeHandle node);
-    void (*setDragBar)(CJMP_ArkUINodeHandle node, ArkUI_Bool value);
-    void (*resetDragBar)(CJMP_ArkUINodeHandle node);
-    void (*setShow)(CJMP_ArkUINodeHandle node, ArkUI_Bool value);
-    void (*resetShow)(CJMP_ArkUINodeHandle node);
+    void (*setPanelMode)(ArkUINodeHandle node, ArkUI_Int32 mode);
+    void (*resetPanelMode)(ArkUINodeHandle node);
+    void (*setPanelFullHeight)(ArkUINodeHandle node, ArkUI_Float32 value, ArkUI_Int32 unit);
+    void (*resetPanelFullHeight)(ArkUINodeHandle node);
+    void (*setPanelHalfHeight)(ArkUINodeHandle node, ArkUI_Float32 value, ArkUI_Int32 unit);
+    void (*resetPanelHalfHeight)(ArkUINodeHandle node);
+    void (*setPanelMiniHeight)(ArkUINodeHandle node, ArkUI_Float32 value, ArkUI_Int32 unit);
+    void (*resetPanelMiniHeight)(ArkUINodeHandle node);
+    void (*setPanelBackgroundMask)(ArkUINodeHandle node, ArkUI_Uint32 color);
+    void (*resetPanelBackgroundMask)(ArkUINodeHandle node);
+    void (*setPanelType)(ArkUINodeHandle node, ArkUI_Int32 type);
+    void (*resetPanelType)(ArkUINodeHandle node);
+    void (*setPanelCustomHeight)(ArkUINodeHandle node, ArkUI_Float32 value, ArkUI_Int32 unit);
+    void (*setPanelCustomHeightByString)(ArkUINodeHandle node, ArkUI_CharPtr value);
+    void (*resetPanelCustomHeight)(ArkUINodeHandle node);
+    void (*setShowCloseIcon)(ArkUINodeHandle node, ArkUI_Bool value);
+    void (*resetShowCloseIcon)(ArkUINodeHandle node);
+    void (*setDragBar)(ArkUINodeHandle node, ArkUI_Bool value);
+    void (*resetDragBar)(ArkUINodeHandle node);
+    void (*setShow)(ArkUINodeHandle node, ArkUI_Bool value);
+    void (*resetShow)(ArkUINodeHandle node);
 };
 
 struct CJUIRadioModifier {
-    void (*setRadioChecked)(CJMP_ArkUINodeHandle node, ArkUI_Bool isCheck);
-    void (*resetRadioChecked)(CJMP_ArkUINodeHandle node);
-    void (*setRadioStyle)(CJMP_ArkUINodeHandle node, ArkUI_Uint32 checkedBackgroundColor, ArkUI_Uint32 uncheckedBorderColor,
+    void (*setRadioChecked)(ArkUINodeHandle node, ArkUI_Bool isCheck);
+    void (*resetRadioChecked)(ArkUINodeHandle node);
+    void (*setRadioStyle)(ArkUINodeHandle node, ArkUI_Uint32 checkedBackgroundColor, ArkUI_Uint32 uncheckedBorderColor,
         ArkUI_Uint32 indicatorColor);
-    void (*resetRadioStyle)(CJMP_ArkUINodeHandle node);
-    void (*setRadioWidth)(CJMP_ArkUINodeHandle node, ArkUI_Float32 value, CJMP_ArkUI_Int32 unit, ArkUI_CharPtr calcValue);
-    void (*resetRadioWidth)(CJMP_ArkUINodeHandle node);
-    void (*setRadioHeight)(CJMP_ArkUINodeHandle node, ArkUI_Float32 value, CJMP_ArkUI_Int32 unit, ArkUI_CharPtr calcValue);
-    void (*resetRadioHeight)(CJMP_ArkUINodeHandle node);
-    void (*setRadioSize)(CJMP_ArkUINodeHandle node, ArkUI_Float32 widthValue, CJMP_ArkUI_Int32 widthUnit,
-        ArkUI_Float32 heightValue, CJMP_ArkUI_Int32 heightUnit);
-    void (*resetRadioSize)(CJMP_ArkUINodeHandle node);
-    void (*setRadioHoverEffect)(CJMP_ArkUINodeHandle node, CJMP_ArkUI_Int32 hoverEffectValue);
-    void (*resetRadioHoverEffect)(CJMP_ArkUINodeHandle node);
-    void (*setRadioPadding)(CJMP_ArkUINodeHandle node, const struct ArkUISizeType* top, const struct ArkUISizeType* right,
+    void (*resetRadioStyle)(ArkUINodeHandle node);
+    void (*setRadioWidth)(ArkUINodeHandle node, ArkUI_Float32 value, ArkUI_Int32 unit, ArkUI_CharPtr calcValue);
+    void (*resetRadioWidth)(ArkUINodeHandle node);
+    void (*setRadioHeight)(ArkUINodeHandle node, ArkUI_Float32 value, ArkUI_Int32 unit, ArkUI_CharPtr calcValue);
+    void (*resetRadioHeight)(ArkUINodeHandle node);
+    void (*setRadioSize)(ArkUINodeHandle node, ArkUI_Float32 widthValue, ArkUI_Int32 widthUnit,
+        ArkUI_Float32 heightValue, ArkUI_Int32 heightUnit);
+    void (*resetRadioSize)(ArkUINodeHandle node);
+    void (*setRadioHoverEffect)(ArkUINodeHandle node, ArkUI_Int32 hoverEffectValue);
+    void (*resetRadioHoverEffect)(ArkUINodeHandle node);
+    void (*setRadioPadding)(ArkUINodeHandle node, const struct ArkUISizeType* top, const struct ArkUISizeType* right,
         const struct ArkUISizeType* bottom, const struct ArkUISizeType* left);
-    void (*resetRadioPadding)(CJMP_ArkUINodeHandle node);
+    void (*resetRadioPadding)(ArkUINodeHandle node);
     void (*setRadioResponseRegion)(
-        CJMP_ArkUINodeHandle node, const ArkUI_Float32* values, const CJMP_ArkUI_Int32* units, ArkUI_Uint32 length);
-    void (*resetRadioResponseRegion)(CJMP_ArkUINodeHandle node);
-    CJMP_ArkUI_Int32 (*getRadioChecked)(CJMP_ArkUINodeHandle node);
-    void (*getRadioStyle)(CJMP_ArkUINodeHandle node, ArkUIRadioStyleOption* options);
-    void (*setRadioValue)(CJMP_ArkUINodeHandle node, ArkUI_CharPtr value);
-    void (*resetRadioValue)(CJMP_ArkUINodeHandle node);
-    ArkUI_CharPtr (*getRadioValue)(CJMP_ArkUINodeHandle node);
-    void (*setRadioGroup)(CJMP_ArkUINodeHandle node, ArkUI_CharPtr value);
-    void (*resetRadioGroup)(CJMP_ArkUINodeHandle node);
-    ArkUI_CharPtr (*getRadioGroup)(CJMP_ArkUINodeHandle node);
+        ArkUINodeHandle node, const ArkUI_Float32* values, const ArkUI_Int32* units, ArkUI_Uint32 length);
+    void (*resetRadioResponseRegion)(ArkUINodeHandle node);
+    ArkUI_Int32 (*getRadioChecked)(ArkUINodeHandle node);
+    void (*getRadioStyle)(ArkUINodeHandle node, ArkUIRadioStyleOption* options);
+    void (*setRadioValue)(ArkUINodeHandle node, ArkUI_CharPtr value);
+    void (*resetRadioValue)(ArkUINodeHandle node);
+    ArkUI_CharPtr (*getRadioValue)(ArkUINodeHandle node);
+    void (*setRadioGroup)(ArkUINodeHandle node, ArkUI_CharPtr value);
+    void (*resetRadioGroup)(ArkUINodeHandle node);
+    ArkUI_CharPtr (*getRadioGroup)(ArkUINodeHandle node);
 };
 
 struct CJUIPatternLockControllerModifier {
-    CJMP_ArkUINodeHandle (*getPatternLockController)(CJMP_ArkUINodeHandle node);
-    void (*setPatternLockReset)(CJMP_ArkUINodeHandle node);
+    ArkUINodeHandle (*getPatternLockController)(ArkUINodeHandle node);
+    void (*setPatternLockReset)(ArkUINodeHandle node);
 };
 
 struct CJUIPatternLockModifier {
-    void (*setPatternLockActiveColor)(CJMP_ArkUINodeHandle node, ArkUI_Uint32 value);
-    void (*resetPatternLockActiveColor)(CJMP_ArkUINodeHandle node);
-    void (*setPatternLockCircleRadius)(CJMP_ArkUINodeHandle node, ArkUI_Float32 number, CJMP_ArkUI_Int32 unit);
-    void (*resetPatternLockCircleRadius)(CJMP_ArkUINodeHandle node);
-    void (*setPatternLockSelectedColor)(CJMP_ArkUINodeHandle node, ArkUI_Uint32 value);
-    void (*resetPatternLockSelectedColor)(CJMP_ArkUINodeHandle node);
-    void (*setPatternLockSideLength)(CJMP_ArkUINodeHandle node, ArkUI_Float32 number, CJMP_ArkUI_Int32 unit);
-    void (*resetPatternLockSideLength)(CJMP_ArkUINodeHandle node);
-    void (*setPatternLockAutoReset)(CJMP_ArkUINodeHandle node, ArkUI_Uint32 value);
-    void (*resetPatternLockAutoReset)(CJMP_ArkUINodeHandle node);
-    void (*setPatternLockPathStrokeWidth)(CJMP_ArkUINodeHandle node, ArkUI_Float32 number, CJMP_ArkUI_Int32 unit);
-    void (*resetPatternLockPathStrokeWidth)(CJMP_ArkUINodeHandle node);
-    void (*setPatternLockRegularColor)(CJMP_ArkUINodeHandle node, ArkUI_Uint32 color);
-    void (*resetPatternLockRegularColor)(CJMP_ArkUINodeHandle node);
-    void (*setPatternLockPathColor)(CJMP_ArkUINodeHandle node, ArkUI_Uint32 color);
-    void (*resetPatternLockPathColor)(CJMP_ArkUINodeHandle node);
-    void (*setPatternLockActiveCircleColor)(CJMP_ArkUINodeHandle node, ArkUI_Uint32 value);
-    void (*resetPatternLockActiveCircleColor)(CJMP_ArkUINodeHandle node);
-    void (*setPatternLockActiveCircleRadius)(CJMP_ArkUINodeHandle node, ArkUI_Float32 number, CJMP_ArkUI_Int32 unit);
-    void (*resetPatternLockActiveCircleRadius)(CJMP_ArkUINodeHandle node);
-    void (*setPatternLockEnableWaveEffect)(CJMP_ArkUINodeHandle node, ArkUI_Uint32 value);
-    void (*resetPatternLockEnableWaveEffect)(CJMP_ArkUINodeHandle node);
+    void (*setPatternLockActiveColor)(ArkUINodeHandle node, ArkUI_Uint32 value);
+    void (*resetPatternLockActiveColor)(ArkUINodeHandle node);
+    void (*setPatternLockCircleRadius)(ArkUINodeHandle node, ArkUI_Float32 number, ArkUI_Int32 unit);
+    void (*resetPatternLockCircleRadius)(ArkUINodeHandle node);
+    void (*setPatternLockSelectedColor)(ArkUINodeHandle node, ArkUI_Uint32 value);
+    void (*resetPatternLockSelectedColor)(ArkUINodeHandle node);
+    void (*setPatternLockSideLength)(ArkUINodeHandle node, ArkUI_Float32 number, ArkUI_Int32 unit);
+    void (*resetPatternLockSideLength)(ArkUINodeHandle node);
+    void (*setPatternLockAutoReset)(ArkUINodeHandle node, ArkUI_Uint32 value);
+    void (*resetPatternLockAutoReset)(ArkUINodeHandle node);
+    void (*setPatternLockPathStrokeWidth)(ArkUINodeHandle node, ArkUI_Float32 number, ArkUI_Int32 unit);
+    void (*resetPatternLockPathStrokeWidth)(ArkUINodeHandle node);
+    void (*setPatternLockRegularColor)(ArkUINodeHandle node, ArkUI_Uint32 color);
+    void (*resetPatternLockRegularColor)(ArkUINodeHandle node);
+    void (*setPatternLockPathColor)(ArkUINodeHandle node, ArkUI_Uint32 color);
+    void (*resetPatternLockPathColor)(ArkUINodeHandle node);
+    void (*setPatternLockActiveCircleColor)(ArkUINodeHandle node, ArkUI_Uint32 value);
+    void (*resetPatternLockActiveCircleColor)(ArkUINodeHandle node);
+    void (*setPatternLockActiveCircleRadius)(ArkUINodeHandle node, ArkUI_Float32 number, ArkUI_Int32 unit);
+    void (*resetPatternLockActiveCircleRadius)(ArkUINodeHandle node);
+    void (*setPatternLockEnableWaveEffect)(ArkUINodeHandle node, ArkUI_Uint32 value);
+    void (*resetPatternLockEnableWaveEffect)(ArkUINodeHandle node);
 };
 
 struct CJUIColumnSplitModifier {
     void (*setColumnSplitDivider)(
-        CJMP_ArkUINodeHandle node, ArkUI_Float32 stVal, CJMP_ArkUI_Int32 stUnit, ArkUI_Float32 endVal, CJMP_ArkUI_Int32 endUnit);
-    void (*resetColumnSplitDivider)(CJMP_ArkUINodeHandle node);
-    void (*setColumnSplitResizable)(CJMP_ArkUINodeHandle node, ArkUI_Bool resizable);
-    void (*resetColumnSplitResizable)(CJMP_ArkUINodeHandle node);
+        ArkUINodeHandle node, ArkUI_Float32 stVal, ArkUI_Int32 stUnit, ArkUI_Float32 endVal, ArkUI_Int32 endUnit);
+    void (*resetColumnSplitDivider)(ArkUINodeHandle node);
+    void (*setColumnSplitResizable)(ArkUINodeHandle node, ArkUI_Bool resizable);
+    void (*resetColumnSplitResizable)(ArkUINodeHandle node);
 };
 
 struct CJUIRichEditorModifier {
-    void (*setRichEditorEnableDataDetector)(CJMP_ArkUINodeHandle node, ArkUI_Uint32 enableDataDetector);
-    void (*resetRichEditorEnableDataDetector)(CJMP_ArkUINodeHandle node);
-    void (*setRichEditorCopyOptions)(CJMP_ArkUINodeHandle node, CJMP_ArkUI_Int32 copyOptionsValue);
-    void (*resetRichEditorCopyOptions)(CJMP_ArkUINodeHandle node);
-    void (*setRichEditorCaretColor)(CJMP_ArkUINodeHandle node, ArkUI_Uint32 color);
-    void (*resetRichEditorCaretColor)(CJMP_ArkUINodeHandle node);
-    void (*setOnReady)(CJMP_ArkUINodeHandle node, void* callback);
-    void (*resetOnReady)(CJMP_ArkUINodeHandle node);
-    void (*setOnDeleteComplete)(CJMP_ArkUINodeHandle node, void* callback);
-    void (*resetOnDeleteComplete)(CJMP_ArkUINodeHandle node);
-    void (*setOnEditingChange)(CJMP_ArkUINodeHandle node, void* callback);
-    void (*resetOnEditingChange)(CJMP_ArkUINodeHandle node);
-    void (*setRichEditorSelectedBackgroundColor)(CJMP_ArkUINodeHandle node, ArkUI_Uint32 color);
-    void (*resetRichEditorSelectedBackgroundColor)(CJMP_ArkUINodeHandle node);
-    void (*setRichEditorEnterKeyType)(CJMP_ArkUINodeHandle node, ArkUI_Uint32 enterKeyType);
-    void (*resetRichEditorEnterKeyType)(CJMP_ArkUINodeHandle node);
+    void (*setRichEditorEnableDataDetector)(ArkUINodeHandle node, ArkUI_Uint32 enableDataDetector);
+    void (*resetRichEditorEnableDataDetector)(ArkUINodeHandle node);
+    void (*setRichEditorCopyOptions)(ArkUINodeHandle node, ArkUI_Int32 copyOptionsValue);
+    void (*resetRichEditorCopyOptions)(ArkUINodeHandle node);
+    void (*setRichEditorCaretColor)(ArkUINodeHandle node, ArkUI_Uint32 color);
+    void (*resetRichEditorCaretColor)(ArkUINodeHandle node);
+    void (*setOnReady)(ArkUINodeHandle node, void* callback);
+    void (*resetOnReady)(ArkUINodeHandle node);
+    void (*setOnDeleteComplete)(ArkUINodeHandle node, void* callback);
+    void (*resetOnDeleteComplete)(ArkUINodeHandle node);
+    void (*setOnEditingChange)(ArkUINodeHandle node, void* callback);
+    void (*resetOnEditingChange)(ArkUINodeHandle node);
+    void (*setRichEditorSelectedBackgroundColor)(ArkUINodeHandle node, ArkUI_Uint32 color);
+    void (*resetRichEditorSelectedBackgroundColor)(ArkUINodeHandle node);
+    void (*setRichEditorEnterKeyType)(ArkUINodeHandle node, ArkUI_Uint32 enterKeyType);
+    void (*resetRichEditorEnterKeyType)(ArkUINodeHandle node);
 };
 
 struct CJUIRichEditorControllerModifier {
-    CJMP_ArkUINodeHandle (*getRichEditorController)(CJMP_ArkUINodeHandle node);
+    ArkUINodeHandle (*getRichEditorController)(ArkUINodeHandle node);
 };
 
 struct CJUIDataPanelModifier {
-    void (*setCloseEffect)(CJMP_ArkUINodeHandle node, ArkUI_Bool value);
-    void (*resetCloseEffect)(CJMP_ArkUINodeHandle node);
-    void (*setDataPanelTrackBackgroundColor)(CJMP_ArkUINodeHandle node, ArkUI_Uint32 value);
-    void (*resetDataPanelTrackBackgroundColor)(CJMP_ArkUINodeHandle node);
-    void (*setDataPanelStrokeWidth)(CJMP_ArkUINodeHandle node, ArkUI_Float32 value, CJMP_ArkUI_Int32 unit);
-    void (*resetDataPanelStrokeWidth)(CJMP_ArkUINodeHandle node);
-    void (*setValueColors)(CJMP_ArkUINodeHandle node, const struct ArkUIGradientType* gradient);
-    void (*resetValueColors)(CJMP_ArkUINodeHandle node);
-    void (*setTrackShadow)(CJMP_ArkUINodeHandle node, const struct ArkUIGradientType* gradient, ArkUI_Float32 radius,
+    void (*setCloseEffect)(ArkUINodeHandle node, ArkUI_Bool value);
+    void (*resetCloseEffect)(ArkUINodeHandle node);
+    void (*setDataPanelTrackBackgroundColor)(ArkUINodeHandle node, ArkUI_Uint32 value);
+    void (*resetDataPanelTrackBackgroundColor)(ArkUINodeHandle node);
+    void (*setDataPanelStrokeWidth)(ArkUINodeHandle node, ArkUI_Float32 value, ArkUI_Int32 unit);
+    void (*resetDataPanelStrokeWidth)(ArkUINodeHandle node);
+    void (*setValueColors)(ArkUINodeHandle node, const struct ArkUIGradientType* gradient);
+    void (*resetValueColors)(ArkUINodeHandle node);
+    void (*setTrackShadow)(ArkUINodeHandle node, const struct ArkUIGradientType* gradient, ArkUI_Float32 radius,
         ArkUI_Float32 offsetX, ArkUI_Float32 offsetY);
-    void (*setNullTrackShadow)(CJMP_ArkUINodeHandle node);
-    void (*resetTrackShadow)(CJMP_ArkUINodeHandle node);
+    void (*setNullTrackShadow)(ArkUINodeHandle node);
+    void (*resetTrackShadow)(ArkUINodeHandle node);
 };
 
 struct CJUIQRCodeModifier {
-    void (*setQRColor)(CJMP_ArkUINodeHandle node, ArkUI_Uint32 color);
-    void (*resetQRColor)(CJMP_ArkUINodeHandle node);
-    void (*setQRBackgroundColor)(CJMP_ArkUINodeHandle node, ArkUI_Uint32 color);
-    void (*resetQRBackgroundColor)(CJMP_ArkUINodeHandle node);
-    void (*setContentOpacity)(CJMP_ArkUINodeHandle node, ArkUI_Float32 opacity);
-    void (*resetContentOpacity)(CJMP_ArkUINodeHandle node);
+    void (*setQRColor)(ArkUINodeHandle node, ArkUI_Uint32 color);
+    void (*resetQRColor)(ArkUINodeHandle node);
+    void (*setQRBackgroundColor)(ArkUINodeHandle node, ArkUI_Uint32 color);
+    void (*resetQRBackgroundColor)(ArkUINodeHandle node);
+    void (*setContentOpacity)(ArkUINodeHandle node, ArkUI_Float32 opacity);
+    void (*resetContentOpacity)(ArkUINodeHandle node);
 };
 
 struct CJUIFormComponentModifier {
-    void (*setFormVisibility)(CJMP_ArkUINodeHandle node, CJMP_ArkUI_Int32 visible);
-    void (*allowUpdate)(CJMP_ArkUINodeHandle node, ArkUI_Bool value);
-    void (*setDimension)(CJMP_ArkUINodeHandle node, CJMP_ArkUI_Int32 dimension);
-    void (*setModuleName)(CJMP_ArkUINodeHandle node, ArkUI_CharPtr value);
-    void (*setFormSize)(CJMP_ArkUINodeHandle node, ArkUI_Float32 widthValue, CJMP_ArkUI_Int32 widthUnit,
-        ArkUI_Float32 heightValue, CJMP_ArkUI_Int32 heightUnit);
-    void (*resetFormVisibility)(CJMP_ArkUINodeHandle node);
-    void (*disallowUpdate)(CJMP_ArkUINodeHandle node);
-    void (*resetDimension)(CJMP_ArkUINodeHandle node);
-    void (*resetModuleName)(CJMP_ArkUINodeHandle node);
-    void (*resetFormSize)(CJMP_ArkUINodeHandle node);
+    void (*setFormVisibility)(ArkUINodeHandle node, ArkUI_Int32 visible);
+    void (*allowUpdate)(ArkUINodeHandle node, ArkUI_Bool value);
+    void (*setDimension)(ArkUINodeHandle node, ArkUI_Int32 dimension);
+    void (*setModuleName)(ArkUINodeHandle node, ArkUI_CharPtr value);
+    void (*setFormSize)(ArkUINodeHandle node, ArkUI_Float32 widthValue, ArkUI_Int32 widthUnit,
+        ArkUI_Float32 heightValue, ArkUI_Int32 heightUnit);
+    void (*resetFormVisibility)(ArkUINodeHandle node);
+    void (*disallowUpdate)(ArkUINodeHandle node);
+    void (*resetDimension)(ArkUINodeHandle node);
+    void (*resetModuleName)(ArkUINodeHandle node);
+    void (*resetFormSize)(ArkUINodeHandle node);
 };
 
 struct CJUITextAreaControllerModifier {
-    CJMP_ArkUINodeHandle (*getTextAreaController)(CJMP_ArkUINodeHandle node);
+    ArkUINodeHandle (*getTextAreaController)(ArkUINodeHandle node);
 };
 
 struct CJUICanvasRenderingContext2DModifier {
-    CJMP_ArkUINodeHandle (*getCanvasRenderingContext2D)(CJMP_ArkUINodeHandle node);
-    void (*setCanvasBeginPath)(CJMP_ArkUINodeHandle node);
-    void (*setCanvasClosePath)(CJMP_ArkUINodeHandle node);
-    void (*setCanvasFill)(CJMP_ArkUINodeHandle node, ArkUI_CharPtr value);
-    void (*setCanvasMoveTo)(CJMP_ArkUINodeHandle node, ArkUI_Float32 x, ArkUI_Float32 y);
-    void (*setCanvasArc)(CJMP_ArkUINodeHandle node, ArkUICanvasArcOptions* options);
-    void (*setCanvasLineTo)(CJMP_ArkUINodeHandle node, ArkUI_Float32 x, ArkUI_Float32 y);
-    void (*setCanvasStrokeStyle)(CJMP_ArkUINodeHandle node, CJMP_ArkUI_Int32 color);
-    CJMP_ArkUI_Int32 (*getCanvasStrokeStyle)(CJMP_ArkUINodeHandle node);
-    void (*setCanvasLineWidth)(CJMP_ArkUINodeHandle node, ArkUI_Float32 width);
-    ArkUI_Float32 (*getCanvasLineWidth)(CJMP_ArkUINodeHandle node);
-    void (*setCanvasStroke)(CJMP_ArkUINodeHandle node);
-    void (*setCanvasAntiAlias)(CJMP_ArkUINodeHandle node, ArkUI_Bool antialias);
-    void (*setCanvasFillColor)(CJMP_ArkUINodeHandle node, CJMP_ArkUI_Int32 color);
-    CJMP_ArkUI_Int32 (*getCanvasFillColor)(CJMP_ArkUINodeHandle node);
-    void (*setCanvasGlobalAlpha)(CJMP_ArkUINodeHandle node, ArkUI_Float32 value);
-    ArkUI_Float32 (*getCanvasGlobalAlpha)(CJMP_ArkUINodeHandle node);
-    void (*setCanvasFillRect)(CJMP_ArkUINodeHandle node, ArkUI_Float32 x, ArkUI_Float32 y, ArkUI_Float32 w, ArkUI_Float32 h);
+    ArkUINodeHandle (*getCanvasRenderingContext2D)(ArkUINodeHandle node);
+    void (*setCanvasBeginPath)(ArkUINodeHandle node);
+    void (*setCanvasClosePath)(ArkUINodeHandle node);
+    void (*setCanvasFill)(ArkUINodeHandle node, ArkUI_CharPtr value);
+    void (*setCanvasMoveTo)(ArkUINodeHandle node, ArkUI_Float32 x, ArkUI_Float32 y);
+    void (*setCanvasArc)(ArkUINodeHandle node, ArkUICanvasArcOptions* options);
+    void (*setCanvasLineTo)(ArkUINodeHandle node, ArkUI_Float32 x, ArkUI_Float32 y);
+    void (*setCanvasStrokeStyle)(ArkUINodeHandle node, ArkUI_Int32 color);
+    ArkUI_Int32 (*getCanvasStrokeStyle)(ArkUINodeHandle node);
+    void (*setCanvasLineWidth)(ArkUINodeHandle node, ArkUI_Float32 width);
+    ArkUI_Float32 (*getCanvasLineWidth)(ArkUINodeHandle node);
+    void (*setCanvasStroke)(ArkUINodeHandle node);
+    void (*setCanvasAntiAlias)(ArkUINodeHandle node, ArkUI_Bool antialias);
+    void (*setCanvasFillColor)(ArkUINodeHandle node, ArkUI_Int32 color);
+    ArkUI_Int32 (*getCanvasFillColor)(ArkUINodeHandle node);
+    void (*setCanvasGlobalAlpha)(ArkUINodeHandle node, ArkUI_Float32 value);
+    ArkUI_Float32 (*getCanvasGlobalAlpha)(ArkUINodeHandle node);
+    void (*setCanvasFillRect)(ArkUINodeHandle node, ArkUI_Float32 x, ArkUI_Float32 y, ArkUI_Float32 w, ArkUI_Float32 h);
     void (*setCanvasFillText)(
-        CJMP_ArkUINodeHandle node, ArkUI_CharPtr value, ArkUI_Float32 x, ArkUI_Float32 y, ArkUI_Float32 maxWidth);
+        ArkUINodeHandle node, ArkUI_CharPtr value, ArkUI_Float32 x, ArkUI_Float32 y, ArkUI_Float32 maxWidth);
 };
 
 struct CJUIUtilsModifier {
-    ArkUI_Float32 (*getDensity)(CJMP_ArkUI_Int32 deviceId);
-    ArkUI_Float32 (*getFontScale)(CJMP_ArkUI_Int32 deviceId);
-    ArkUI_Float32 (*getDesignWidthScale)(CJMP_ArkUI_Int32 deviceId);
+    ArkUI_Float32 (*getDensity)(ArkUI_Int32 deviceId);
+    ArkUI_Float32 (*getFontScale)(ArkUI_Int32 deviceId);
+    ArkUI_Float32 (*getDesignWidthScale)(ArkUI_Int32 deviceId);
 };
 
 struct CJUISideBarModifier {
-    void (*setShowSideBar)(CJMP_ArkUINodeHandle node, ArkUI_Bool value);
-    void (*setControlButton)(CJMP_ArkUINodeHandle node, ArkUI_Float32* position, CJMP_ArkUI_Int32 positionArrayLength,
-        ArkUI_CharPtr* showIcon, CJMP_ArkUI_Int32 showArrayLength, ArkUI_CharPtr* hiddenIcon, CJMP_ArkUI_Int32 hiddenArrayLength,
-        ArkUI_CharPtr* switchingIcon, CJMP_ArkUI_Int32 switchingArrayLength);
-    void (*setShowControlButton)(CJMP_ArkUINodeHandle node, ArkUI_Bool value);
-    void (*setSideBarWidth)(CJMP_ArkUINodeHandle node, ArkUI_Float32 value, CJMP_ArkUI_Int32 unit);
-    void (*setMinSideBarWidth)(CJMP_ArkUINodeHandle node, ArkUI_Float32 value, CJMP_ArkUI_Int32 unit);
-    void (*setMaxSideBarWidth)(CJMP_ArkUINodeHandle node, ArkUI_Float32 value, CJMP_ArkUI_Int32 unit);
-    void (*setAutoHide)(CJMP_ArkUINodeHandle node, ArkUI_Bool value);
-    void (*setSideBarPosition)(CJMP_ArkUINodeHandle node, CJMP_ArkUI_Int32 unit);
-    void (*setSideBarDivider)(CJMP_ArkUINodeHandle node, ArkUI_Float32* strokeWidth, CJMP_ArkUI_Int32 color,
+    void (*setShowSideBar)(ArkUINodeHandle node, ArkUI_Bool value);
+    void (*setControlButton)(ArkUINodeHandle node, ArkUI_Float32* position, ArkUI_Int32 positionArrayLength,
+        ArkUI_CharPtr* showIcon, ArkUI_Int32 showArrayLength, ArkUI_CharPtr* hiddenIcon, ArkUI_Int32 hiddenArrayLength,
+        ArkUI_CharPtr* switchingIcon, ArkUI_Int32 switchingArrayLength);
+    void (*setShowControlButton)(ArkUINodeHandle node, ArkUI_Bool value);
+    void (*setSideBarWidth)(ArkUINodeHandle node, ArkUI_Float32 value, ArkUI_Int32 unit);
+    void (*setMinSideBarWidth)(ArkUINodeHandle node, ArkUI_Float32 value, ArkUI_Int32 unit);
+    void (*setMaxSideBarWidth)(ArkUINodeHandle node, ArkUI_Float32 value, ArkUI_Int32 unit);
+    void (*setAutoHide)(ArkUINodeHandle node, ArkUI_Bool value);
+    void (*setSideBarPosition)(ArkUINodeHandle node, ArkUI_Int32 unit);
+    void (*setSideBarDivider)(ArkUINodeHandle node, ArkUI_Float32* strokeWidth, ArkUI_Int32 color,
         ArkUI_Float32* startMargin, ArkUI_Float32* endMargin);
-    void (*setMinContentWidth)(CJMP_ArkUINodeHandle node, ArkUI_Float32 value, CJMP_ArkUI_Int32 unit);
+    void (*setMinContentWidth)(ArkUINodeHandle node, ArkUI_Float32 value, ArkUI_Int32 unit);
 };
 
 struct CJUIXComponentModifier {
@@ -2873,185 +2873,185 @@ struct CJUIXComponentModifier {
     // differentiate which VM shall be used to load. Embedder code must use kind
     // matching VM we're embedding into. errorCallbackId is invoked if operation
     // cannot be completed.
-    ArkUIVMObject (*loadXComponent)(ArkUIVMContext vmContext, CJMP_ArkUINodeHandle node, ArkUIVMKind vmKind,
-        ArkUI_CharPtr libraryName, CJMP_ArkUI_Int32 errorCallbackId);
-    void (*setXComponentOptions)(CJMP_ArkUINodeHandle node, ArkUI_CharPtr id, ArkUI_CharPtr type, ArkUI_CharPtr libraryName);
+    ArkUIVMObject (*loadXComponent)(ArkUIVMContext vmContext, ArkUINodeHandle node, ArkUIVMKind vmKind,
+        ArkUI_CharPtr libraryName, ArkUI_Int32 errorCallbackId);
+    void (*setXComponentOptions)(ArkUINodeHandle node, ArkUI_CharPtr id, ArkUI_CharPtr type, ArkUI_CharPtr libraryName);
     ArkUI_CharPtr (*getXComponentSurfaceId)(KeelsComponentControllerHandle controller);
-    KeelsComponentControllerHandle (*getXComponentController)(CJMP_ArkUINodeHandle node);
+    KeelsComponentControllerHandle (*getXComponentController)(ArkUINodeHandle node);
 
-    void (*setXComponentBackgroundColor)(CJMP_ArkUINodeHandle node, ArkUI_Uint32 color);
-    void (*resetXComponentBackgroundColor)(CJMP_ArkUINodeHandle node);
-    void (*setXComponentOpacity)(CJMP_ArkUINodeHandle node, ArkUI_Float32 opacity);
-    void (*resetXComponentOpacity)(CJMP_ArkUINodeHandle node);
-    void (*setXComponentId)(CJMP_ArkUINodeHandle node, ArkUI_CharPtr id);
-    void (*setXComponentType)(CJMP_ArkUINodeHandle node, ArkUI_Uint32 type);
-    void (*setXComponentSurfaceSize)(CJMP_ArkUINodeHandle node, ArkUI_Uint32 width, ArkUI_Uint32 height);
-    ArkUI_CharPtr (*getXComponentId)(CJMP_ArkUINodeHandle node);
-    CJMP_ArkUI_Int32 (*getXComponentType)(CJMP_ArkUINodeHandle node);
-    ArkUI_Uint32 (*getXComponentSurfaceWidth)(CJMP_ArkUINodeHandle node);
-    ArkUI_Uint32 (*getXComponentSurfaceHeight)(CJMP_ArkUINodeHandle node);
-    void* (*getNativeXComponent)(CJMP_ArkUINodeHandle node);
-    void (*setXComponentLibraryname)(CJMP_ArkUINodeHandle node, ArkUI_CharPtr libraryname);
-    void (*setImageAIOptions)(CJMP_ArkUINodeHandle node, void* options);
+    void (*setXComponentBackgroundColor)(ArkUINodeHandle node, ArkUI_Uint32 color);
+    void (*resetXComponentBackgroundColor)(ArkUINodeHandle node);
+    void (*setXComponentOpacity)(ArkUINodeHandle node, ArkUI_Float32 opacity);
+    void (*resetXComponentOpacity)(ArkUINodeHandle node);
+    void (*setXComponentId)(ArkUINodeHandle node, ArkUI_CharPtr id);
+    void (*setXComponentType)(ArkUINodeHandle node, ArkUI_Uint32 type);
+    void (*setXComponentSurfaceSize)(ArkUINodeHandle node, ArkUI_Uint32 width, ArkUI_Uint32 height);
+    ArkUI_CharPtr (*getXComponentId)(ArkUINodeHandle node);
+    ArkUI_Int32 (*getXComponentType)(ArkUINodeHandle node);
+    ArkUI_Uint32 (*getXComponentSurfaceWidth)(ArkUINodeHandle node);
+    ArkUI_Uint32 (*getXComponentSurfaceHeight)(ArkUINodeHandle node);
+    void* (*getNativeXComponent)(ArkUINodeHandle node);
+    void (*setXComponentLibraryname)(ArkUINodeHandle node, ArkUI_CharPtr libraryname);
+    void (*setImageAIOptions)(ArkUINodeHandle node, void* options);
 };
 
 struct CJUIStateModifier {
-    ArkUI_Int64 (*getUIState)(CJMP_ArkUINodeHandle node);
-    void (*setSupportedUIState)(CJMP_ArkUINodeHandle node, ArkUI_Int64 state);
+    ArkUI_Int64 (*getUIState)(ArkUINodeHandle node);
+    void (*setSupportedUIState)(ArkUINodeHandle node, ArkUI_Int64 state);
 };
 
 struct CJUIRenderNodeModifier {
-    void (*appendChild)(CJMP_ArkUINodeHandle node, CJMP_ArkUINodeHandle child);
-    void (*insertChildAfter)(CJMP_ArkUINodeHandle node, CJMP_ArkUINodeHandle child, CJMP_ArkUINodeHandle sibling);
-    void (*removeChild)(CJMP_ArkUINodeHandle node, CJMP_ArkUINodeHandle child);
-    void (*clearChildren)(CJMP_ArkUINodeHandle node);
-    void (*setClipToFrame)(CJMP_ArkUINodeHandle node, ArkUI_Bool useClip);
-    void (*setRotation)(CJMP_ArkUINodeHandle node, ArkUI_Float32 rotationX, ArkUI_Float32 rotationY, ArkUI_Float32 rotationZ,
-        CJMP_ArkUI_Int32 unitValue);
-    void (*setShadowColor)(CJMP_ArkUINodeHandle node, ArkUI_Uint32 color);
-    void (*setShadowOffset)(CJMP_ArkUINodeHandle node, ArkUI_Float32 offsetX, ArkUI_Float32 offsetY, CJMP_ArkUI_Int32 unitValue);
-    void (*setShadowAlpha)(CJMP_ArkUINodeHandle node, ArkUI_Float32 alpha);
-    void (*setShadowElevation)(CJMP_ArkUINodeHandle node, ArkUI_Float32 elevation);
-    void (*setShadowRadius)(CJMP_ArkUINodeHandle node, ArkUI_Float32 radius);
-    void (*invalidate)(CJMP_ArkUINodeHandle node);
-    void (*setScale)(CJMP_ArkUINodeHandle node, ArkUI_Float32 scaleX, ArkUI_Float32 scaleY);
-    void (*setRenderNodeBackgroundColor)(CJMP_ArkUINodeHandle node, ArkUI_Uint32 colorValue);
-    void (*setPivot)(CJMP_ArkUINodeHandle node, ArkUI_Float32 pivotX, ArkUI_Float32 pivotY);
-    void (*setFrame)(CJMP_ArkUINodeHandle node, ArkUI_Float32 positionX, ArkUI_Float32 positionY, ArkUI_Float32 width,
+    void (*appendChild)(ArkUINodeHandle node, ArkUINodeHandle child);
+    void (*insertChildAfter)(ArkUINodeHandle node, ArkUINodeHandle child, ArkUINodeHandle sibling);
+    void (*removeChild)(ArkUINodeHandle node, ArkUINodeHandle child);
+    void (*clearChildren)(ArkUINodeHandle node);
+    void (*setClipToFrame)(ArkUINodeHandle node, ArkUI_Bool useClip);
+    void (*setRotation)(ArkUINodeHandle node, ArkUI_Float32 rotationX, ArkUI_Float32 rotationY, ArkUI_Float32 rotationZ,
+        ArkUI_Int32 unitValue);
+    void (*setShadowColor)(ArkUINodeHandle node, ArkUI_Uint32 color);
+    void (*setShadowOffset)(ArkUINodeHandle node, ArkUI_Float32 offsetX, ArkUI_Float32 offsetY, ArkUI_Int32 unitValue);
+    void (*setShadowAlpha)(ArkUINodeHandle node, ArkUI_Float32 alpha);
+    void (*setShadowElevation)(ArkUINodeHandle node, ArkUI_Float32 elevation);
+    void (*setShadowRadius)(ArkUINodeHandle node, ArkUI_Float32 radius);
+    void (*invalidate)(ArkUINodeHandle node);
+    void (*setScale)(ArkUINodeHandle node, ArkUI_Float32 scaleX, ArkUI_Float32 scaleY);
+    void (*setRenderNodeBackgroundColor)(ArkUINodeHandle node, ArkUI_Uint32 colorValue);
+    void (*setPivot)(ArkUINodeHandle node, ArkUI_Float32 pivotX, ArkUI_Float32 pivotY);
+    void (*setFrame)(ArkUINodeHandle node, ArkUI_Float32 positionX, ArkUI_Float32 positionY, ArkUI_Float32 width,
         ArkUI_Float32 height);
-    void (*setSize)(CJMP_ArkUINodeHandle node, ArkUI_Float32 width, ArkUI_Float32 height, CJMP_ArkUI_Int32 unitValue);
-    void (*setOpacity)(CJMP_ArkUINodeHandle node, ArkUI_Float32 opacity);
+    void (*setSize)(ArkUINodeHandle node, ArkUI_Float32 width, ArkUI_Float32 height, ArkUI_Int32 unitValue);
+    void (*setOpacity)(ArkUINodeHandle node, ArkUI_Float32 opacity);
     void (*setTranslate)(
-        CJMP_ArkUINodeHandle node, ArkUI_Float32 translateX, ArkUI_Float32 translateY, ArkUI_Float32 translateZ);
+        ArkUINodeHandle node, ArkUI_Float32 translateX, ArkUI_Float32 translateY, ArkUI_Float32 translateZ);
     void (*setBorderStyle)(
-        CJMP_ArkUINodeHandle node, CJMP_ArkUI_Int32 left, CJMP_ArkUI_Int32 top, CJMP_ArkUI_Int32 right, CJMP_ArkUI_Int32 bottom);
-    void (*setBorderWidth)(CJMP_ArkUINodeHandle node, ArkUI_Float32 left, ArkUI_Float32 top, ArkUI_Float32 right,
-        ArkUI_Float32 bottom, CJMP_ArkUI_Int32 unitValue);
+        ArkUINodeHandle node, ArkUI_Int32 left, ArkUI_Int32 top, ArkUI_Int32 right, ArkUI_Int32 bottom);
+    void (*setBorderWidth)(ArkUINodeHandle node, ArkUI_Float32 left, ArkUI_Float32 top, ArkUI_Float32 right,
+        ArkUI_Float32 bottom, ArkUI_Int32 unitValue);
     void (*setBorderColor)(
-        CJMP_ArkUINodeHandle node, ArkUI_Uint32 left, ArkUI_Uint32 top, ArkUI_Uint32 right, ArkUI_Uint32 bottom);
-    void (*setBorderRadius)(CJMP_ArkUINodeHandle node, ArkUI_Float32 topLeft, ArkUI_Float32 topRight,
-        ArkUI_Float32 bottomLeft, ArkUI_Float32 bottomRight, CJMP_ArkUI_Int32 unitValue);
-    void (*setRectMask)(CJMP_ArkUINodeHandle node, ArkUI_Float32 rectX, ArkUI_Float32 rectY, ArkUI_Float32 rectW,
+        ArkUINodeHandle node, ArkUI_Uint32 left, ArkUI_Uint32 top, ArkUI_Uint32 right, ArkUI_Uint32 bottom);
+    void (*setBorderRadius)(ArkUINodeHandle node, ArkUI_Float32 topLeft, ArkUI_Float32 topRight,
+        ArkUI_Float32 bottomLeft, ArkUI_Float32 bottomRight, ArkUI_Int32 unitValue);
+    void (*setRectMask)(ArkUINodeHandle node, ArkUI_Float32 rectX, ArkUI_Float32 rectY, ArkUI_Float32 rectW,
         ArkUI_Float32 rectH, ArkUI_Uint32 fillColor, ArkUI_Uint32 strokeColor, ArkUI_Float32 strokeWidth);
-    void (*setCircleMask)(CJMP_ArkUINodeHandle node, ArkUI_Float32 centerXValue, ArkUI_Float32 centerYValue,
+    void (*setCircleMask)(ArkUINodeHandle node, ArkUI_Float32 centerXValue, ArkUI_Float32 centerYValue,
         ArkUI_Float32 radiusValue, ArkUI_Uint32 fillColor, ArkUI_Uint32 strokeColor, ArkUI_Float32 strokeWidth);
-    void (*setRoundRectMask)(CJMP_ArkUINodeHandle node, const ArkUI_Float32* roundRect, const ArkUI_Uint32 roundRectSize,
+    void (*setRoundRectMask)(ArkUINodeHandle node, const ArkUI_Float32* roundRect, const ArkUI_Uint32 roundRectSize,
         ArkUI_Uint32 fillColor, ArkUI_Uint32 strokeColor, ArkUI_Float32 strokeWidth);
-    void (*setOvalMask)(CJMP_ArkUINodeHandle node, ArkUI_Float32 rectX, ArkUI_Float32 rectY, ArkUI_Float32 rectW,
+    void (*setOvalMask)(ArkUINodeHandle node, ArkUI_Float32 rectX, ArkUI_Float32 rectY, ArkUI_Float32 rectW,
         ArkUI_Float32 rectH, ArkUI_Uint32 fillColor, ArkUI_Uint32 strokeColor, ArkUI_Float32 strokeWidth);
-    void (*setCommandPathMask)(CJMP_ArkUINodeHandle node, ArkUI_CharPtr commands, ArkUI_Uint32 fillColor,
+    void (*setCommandPathMask)(ArkUINodeHandle node, ArkUI_CharPtr commands, ArkUI_Uint32 fillColor,
         ArkUI_Uint32 strokeColor, ArkUI_Float32 strokeWidth);
-    void (*setPosition)(CJMP_ArkUINodeHandle node, ArkUI_Float32 xAxis, ArkUI_Float32 yAxis, CJMP_ArkUI_Int32 unitValue);
-    void (*setMarkNodeGroup)(CJMP_ArkUINodeHandle node, ArkUI_Bool isNodeGroup);
+    void (*setPosition)(ArkUINodeHandle node, ArkUI_Float32 xAxis, ArkUI_Float32 yAxis, ArkUI_Int32 unitValue);
+    void (*setMarkNodeGroup)(ArkUINodeHandle node, ArkUI_Bool isNodeGroup);
 };
 
 struct CJUIFrameNodeModifier {
-    ArkUI_Bool (*isModifiable)(CJMP_ArkUINodeHandle node);
-    CJMP_ArkUINodeHandle (*createFrameNode)();
-    void (*invalidate)(CJMP_ArkUINodeHandle node);
-    ArkUI_Bool (*appendChild)(CJMP_ArkUINodeHandle node, CJMP_ArkUINodeHandle child);
-    ArkUI_Bool (*insertChildAfter)(CJMP_ArkUINodeHandle node, CJMP_ArkUINodeHandle child, CJMP_ArkUINodeHandle sibling);
-    void (*removeChild)(CJMP_ArkUINodeHandle node, CJMP_ArkUINodeHandle child);
-    void (*clearChildren)(CJMP_ArkUINodeHandle node);
-    ArkUI_Uint32 (*getChildrenCount)(CJMP_ArkUINodeHandle node, ArkUI_Bool isExpanded);
-    CJMP_ArkUINodeHandle (*getChild)(CJMP_ArkUINodeHandle node, CJMP_ArkUI_Int32 index, ArkUI_Bool isExpanded);
-    CJMP_ArkUINodeHandle (*getFirst)(CJMP_ArkUINodeHandle node, ArkUI_Bool isExpanded);
-    CJMP_ArkUINodeHandle (*getNextSibling)(CJMP_ArkUINodeHandle node, ArkUI_Bool isExpanded);
-    CJMP_ArkUINodeHandle (*getPreviousSibling)(CJMP_ArkUINodeHandle node, ArkUI_Bool isExpanded);
-    CJMP_ArkUINodeHandle (*getParent)(CJMP_ArkUINodeHandle node);
-    CJMP_ArkUI_Int32 (*getIdByNodePtr)(CJMP_ArkUINodeHandle node);
-    void (*propertyUpdate)(CJMP_ArkUINodeHandle node);
-    CJMP_ArkUINodeHandle (*getLast)(CJMP_ArkUINodeHandle node, ArkUI_Bool isExpanded);
-    void (*getPositionToParent)(CJMP_ArkUINodeHandle node, ArkUI_Float32 (*parentOffset)[2], ArkUI_Bool useVp);
-    void (*getPositionToScreen)(CJMP_ArkUINodeHandle node, ArkUI_Float32 (*screenPosition)[2], ArkUI_Bool useVp);
-    void (*getPositionToWindow)(CJMP_ArkUINodeHandle node, ArkUI_Float32 (*windowOffset)[2], ArkUI_Bool useVp);
+    ArkUI_Bool (*isModifiable)(ArkUINodeHandle node);
+    ArkUINodeHandle (*createFrameNode)();
+    void (*invalidate)(ArkUINodeHandle node);
+    ArkUI_Bool (*appendChild)(ArkUINodeHandle node, ArkUINodeHandle child);
+    ArkUI_Bool (*insertChildAfter)(ArkUINodeHandle node, ArkUINodeHandle child, ArkUINodeHandle sibling);
+    void (*removeChild)(ArkUINodeHandle node, ArkUINodeHandle child);
+    void (*clearChildren)(ArkUINodeHandle node);
+    ArkUI_Uint32 (*getChildrenCount)(ArkUINodeHandle node, ArkUI_Bool isExpanded);
+    ArkUINodeHandle (*getChild)(ArkUINodeHandle node, ArkUI_Int32 index, ArkUI_Bool isExpanded);
+    ArkUINodeHandle (*getFirst)(ArkUINodeHandle node, ArkUI_Bool isExpanded);
+    ArkUINodeHandle (*getNextSibling)(ArkUINodeHandle node, ArkUI_Bool isExpanded);
+    ArkUINodeHandle (*getPreviousSibling)(ArkUINodeHandle node, ArkUI_Bool isExpanded);
+    ArkUINodeHandle (*getParent)(ArkUINodeHandle node);
+    ArkUI_Int32 (*getIdByNodePtr)(ArkUINodeHandle node);
+    void (*propertyUpdate)(ArkUINodeHandle node);
+    ArkUINodeHandle (*getLast)(ArkUINodeHandle node, ArkUI_Bool isExpanded);
+    void (*getPositionToParent)(ArkUINodeHandle node, ArkUI_Float32 (*parentOffset)[2], ArkUI_Bool useVp);
+    void (*getPositionToScreen)(ArkUINodeHandle node, ArkUI_Float32 (*screenPosition)[2], ArkUI_Bool useVp);
+    void (*getPositionToWindow)(ArkUINodeHandle node, ArkUI_Float32 (*windowOffset)[2], ArkUI_Bool useVp);
     void (*getPositionToParentWithTransform)(
-        CJMP_ArkUINodeHandle node, ArkUI_Float32 (*parentPosition)[2], ArkUI_Bool useVp);
+        ArkUINodeHandle node, ArkUI_Float32 (*parentPosition)[2], ArkUI_Bool useVp);
     void (*getPositionToScreenWithTransform)(
-        CJMP_ArkUINodeHandle node, ArkUI_Float32 (*screenPosition)[2], ArkUI_Bool useVp);
+        ArkUINodeHandle node, ArkUI_Float32 (*screenPosition)[2], ArkUI_Bool useVp);
     void (*getPositionToWindowWithTransform)(
-        CJMP_ArkUINodeHandle node, ArkUI_Float32 (*windowPosition)[2], ArkUI_Bool useVp);
-    ArkUI_Float32* (*getMeasuredSize)(CJMP_ArkUINodeHandle node);
-    ArkUI_Float32* (*getLayoutPosition)(CJMP_ArkUINodeHandle node);
-    ArkUI_CharPtr (*getInspectorId)(CJMP_ArkUINodeHandle node);
-    ArkUI_CharPtr (*getNodeType)(CJMP_ArkUINodeHandle node);
-    ArkUI_Bool (*isVisible)(CJMP_ArkUINodeHandle node);
-    ArkUI_Bool (*isAttached)(CJMP_ArkUINodeHandle node);
-    ArkUI_CharPtr (*getInspectorInfo)(CJMP_ArkUINodeHandle node);
-    CJMP_ArkUINodeHandle (*getFrameNodeById)(CJMP_ArkUI_Int32 nodeId);
-    CJMP_ArkUINodeHandle (*getFrameNodeByUniqueId)(CJMP_ArkUI_Int32 uniqueId);
-    CJMP_ArkUINodeHandle (*getFrameNodeByKey)(ArkUI_CharPtr key);
-    CJMP_ArkUINodeHandle (*getFirstUINode)(CJMP_ArkUINodeHandle node);
-    void (*getLayoutSize)(CJMP_ArkUINodeHandle node, CJMP_ArkUI_Int32* size);
-    ArkUI_Float32* (*getLayoutPositionWithoutMargin)(CJMP_ArkUINodeHandle node);
+        ArkUINodeHandle node, ArkUI_Float32 (*windowPosition)[2], ArkUI_Bool useVp);
+    ArkUI_Float32* (*getMeasuredSize)(ArkUINodeHandle node);
+    ArkUI_Float32* (*getLayoutPosition)(ArkUINodeHandle node);
+    ArkUI_CharPtr (*getInspectorId)(ArkUINodeHandle node);
+    ArkUI_CharPtr (*getNodeType)(ArkUINodeHandle node);
+    ArkUI_Bool (*isVisible)(ArkUINodeHandle node);
+    ArkUI_Bool (*isAttached)(ArkUINodeHandle node);
+    ArkUI_CharPtr (*getInspectorInfo)(ArkUINodeHandle node);
+    ArkUINodeHandle (*getFrameNodeById)(ArkUI_Int32 nodeId);
+    ArkUINodeHandle (*getFrameNodeByUniqueId)(ArkUI_Int32 uniqueId);
+    ArkUINodeHandle (*getFrameNodeByKey)(ArkUI_CharPtr key);
+    ArkUINodeHandle (*getFirstUINode)(ArkUINodeHandle node);
+    void (*getLayoutSize)(ArkUINodeHandle node, ArkUI_Int32* size);
+    ArkUI_Float32* (*getLayoutPositionWithoutMargin)(ArkUINodeHandle node);
 };
 
 struct CJUINodeContentEvent {
-    CJMP_ArkUI_Int32 type;
+    ArkUI_Int32 type;
     void* userData;
     ArkUINodeContentHandle nodeContent;
 };
 
 struct CJUINodeContentModifier {
-    CJMP_ArkUI_Int32 (*addChild)(ArkUINodeContentHandle content, CJMP_ArkUINodeHandle child);
-    CJMP_ArkUI_Int32 (*insertChild)(ArkUINodeContentHandle content, CJMP_ArkUINodeHandle child, CJMP_ArkUI_Int32 position);
-    CJMP_ArkUI_Int32 (*removeChild)(ArkUINodeContentHandle content, CJMP_ArkUINodeHandle child);
-    CJMP_ArkUI_Int32 (*registerEvent)(
+    ArkUI_Int32 (*addChild)(ArkUINodeContentHandle content, ArkUINodeHandle child);
+    ArkUI_Int32 (*insertChild)(ArkUINodeContentHandle content, ArkUINodeHandle child, ArkUI_Int32 position);
+    ArkUI_Int32 (*removeChild)(ArkUINodeContentHandle content, ArkUINodeHandle child);
+    ArkUI_Int32 (*registerEvent)(
         ArkUINodeContentHandle content, void* userData, void (*receiver)(ArkUINodeContentEvent* event));
-    CJMP_ArkUI_Int32 (*setUserData)(ArkUINodeContentHandle content, void* userData);
+    ArkUI_Int32 (*setUserData)(ArkUINodeContentHandle content, void* userData);
     void* (*getUserData)(ArkUINodeContentHandle content);
 };
 
 struct CJUIAnimation {
-    CJMP_ArkUI_Int32 (*startAnimation)(const ArkUIAPIAnimationSpec* spec, CJMP_ArkUI_Int32 callbackId);
+    ArkUI_Int32 (*startAnimation)(const ArkUIAPIAnimationSpec* spec, ArkUI_Int32 callbackId);
     void (*openImplicitAnimation)(
-        ArkUIVMContext vmContext, CJMP_ArkUI_Int32 curve, ArkUI_Float32* options, CJMP_ArkUI_Int32 callbackId);
+        ArkUIVMContext vmContext, ArkUI_Int32 curve, ArkUI_Float32* options, ArkUI_Int32 callbackId);
     void (*closeImplicitAnimation)();
     void (*animateTo)(ArkUIContext* context, ArkUIAnimateOption option, void* event, void* userData);
     void (*keyframeAnimateTo)(ArkUIContext* context, ArkUIKeyframeAnimateOption* option);
-    CJMP_ArkUIAnimatorHandle (*createAnimator)(ArkUIContext* context, CJMP_ArkUIAnimatorOption* option);
-    void (*disposeAnimator)(CJMP_ArkUIAnimatorHandle animator);
-    CJMP_ArkUI_Int32 (*animatorReset)(CJMP_ArkUIAnimatorHandle animator, CJMP_ArkUIAnimatorOption* option);
-    CJMP_ArkUI_Int32 (*animatorPlay)(CJMP_ArkUIAnimatorHandle animator);
-    CJMP_ArkUI_Int32 (*animatorFinish)(CJMP_ArkUIAnimatorHandle animator);
-    CJMP_ArkUI_Int32 (*animatorPause)(CJMP_ArkUIAnimatorHandle animator);
-    CJMP_ArkUI_Int32 (*animatorCancel)(CJMP_ArkUIAnimatorHandle animator);
-    CJMP_ArkUI_Int32 (*animatorReverse)(CJMP_ArkUIAnimatorHandle animator);
-    CJMP_ArkUICurveHandle (*initCurve)(CJMP_ArkUI_Int32 curve);
-    CJMP_ArkUICurveHandle (*stepsCurve)(CJMP_ArkUI_Int32 count, ArkUI_Bool end);
-    CJMP_ArkUICurveHandle (*cubicBezierCurve)(ArkUI_Float32 x1, ArkUI_Float32 y1, ArkUI_Float32 x2, ArkUI_Float32 y2);
-    CJMP_ArkUICurveHandle (*springCurve)(
+    ArkUIAnimatorHandle (*createAnimator)(ArkUIContext* context, ArkUIAnimatorOption* option);
+    void (*disposeAnimator)(ArkUIAnimatorHandle animator);
+    ArkUI_Int32 (*animatorReset)(ArkUIAnimatorHandle animator, ArkUIAnimatorOption* option);
+    ArkUI_Int32 (*animatorPlay)(ArkUIAnimatorHandle animator);
+    ArkUI_Int32 (*animatorFinish)(ArkUIAnimatorHandle animator);
+    ArkUI_Int32 (*animatorPause)(ArkUIAnimatorHandle animator);
+    ArkUI_Int32 (*animatorCancel)(ArkUIAnimatorHandle animator);
+    ArkUI_Int32 (*animatorReverse)(ArkUIAnimatorHandle animator);
+    ArkUICurveHandle (*initCurve)(ArkUI_Int32 curve);
+    ArkUICurveHandle (*stepsCurve)(ArkUI_Int32 count, ArkUI_Bool end);
+    ArkUICurveHandle (*cubicBezierCurve)(ArkUI_Float32 x1, ArkUI_Float32 y1, ArkUI_Float32 x2, ArkUI_Float32 y2);
+    ArkUICurveHandle (*springCurve)(
         ArkUI_Float32 velocity, ArkUI_Float32 mass, ArkUI_Float32 stiffness, ArkUI_Float32 damping);
-    CJMP_ArkUICurveHandle (*springMotion)(
+    ArkUICurveHandle (*springMotion)(
         ArkUI_Float32 response, ArkUI_Float32 dampingFraction, ArkUI_Float32 overlapDuration);
-    CJMP_ArkUICurveHandle (*responsiveSpringMotion)(
+    ArkUICurveHandle (*responsiveSpringMotion)(
         ArkUI_Float32 response, ArkUI_Float32 dampingFraction, ArkUI_Float32 overlapDuration);
-    CJMP_ArkUICurveHandle (*interpolatingSpring)(
+    ArkUICurveHandle (*interpolatingSpring)(
         ArkUI_Float32 velocity, ArkUI_Float32 mass, ArkUI_Float32 stiffness, ArkUI_Float32 damping);
-    CJMP_ArkUICurveHandle (*customCurve)(
+    ArkUICurveHandle (*customCurve)(
         ArkUI_Float32 (*interpolate)(ArkUI_Float32 fraction, void* userdata), void* userdata);
-    void (*disposeCurve)(CJMP_ArkUICurveHandle curve);
+    void (*disposeCurve)(ArkUICurveHandle curve);
 };
 
 struct CJUINavigation {
-    void (*popPageToIndex)(CJMP_ArkUI_Int32 index);
-    void (*setNavDestinationBackPressed)(ArkUIVMContext vmContext, CJMP_ArkUINodeHandle node, CJMP_ArkUI_Int32 indexerId);
-    CJMP_ArkUI_Int32 (*getNavigationId)(CJMP_ArkUINodeHandle node, char* buffer, CJMP_ArkUI_Int32 bufferSize, CJMP_ArkUI_Int32* writeLen);
-    CJMP_ArkUI_Int32 (*getNavDestinationName)(
-        CJMP_ArkUINodeHandle node, char* buffer, CJMP_ArkUI_Int32 bufferSize, CJMP_ArkUI_Int32* writeLen);
-    CJMP_ArkUI_Int32 (*getStackLength)(CJMP_ArkUINodeHandle node);
-    CJMP_ArkUI_Int32 (*getNavDesNameByIndex)(
-        CJMP_ArkUINodeHandle node, CJMP_ArkUI_Int32 index, char* buffer, CJMP_ArkUI_Int32 bufferSize, CJMP_ArkUI_Int32* writeLen);
-    CJMP_ArkUI_Int32 (*getNavDestinationId)(
-        CJMP_ArkUINodeHandle node, char* buffer, CJMP_ArkUI_Int32 bufferSize, CJMP_ArkUI_Int32* writeLen);
-    CJMP_ArkUI_Int32 (*getNavDestinationState)(CJMP_ArkUINodeHandle node);
-    CJMP_ArkUI_Int32 (*getNavDestinationIndex)(CJMP_ArkUINodeHandle node);
-    void* (*getNavDestinationParam)(CJMP_ArkUINodeHandle node);
-    CJMP_ArkUI_Int32 (*getRouterPageIndex)(CJMP_ArkUINodeHandle node);
-    CJMP_ArkUI_Int32 (*getRouterPageName)(CJMP_ArkUINodeHandle node, char* buffer, CJMP_ArkUI_Int32 bufferSize, CJMP_ArkUI_Int32* writeLen);
-    CJMP_ArkUI_Int32 (*getRouterPagePath)(CJMP_ArkUINodeHandle node, char* buffer, CJMP_ArkUI_Int32 bufferSize, CJMP_ArkUI_Int32* writeLen);
-    CJMP_ArkUI_Int32 (*getRouterPageState)(CJMP_ArkUINodeHandle node);
-    CJMP_ArkUI_Int32 (*getRouterPageId)(CJMP_ArkUINodeHandle node, char* buffer, CJMP_ArkUI_Int32 bufferSize, CJMP_ArkUI_Int32* writeLen);
+    void (*popPageToIndex)(ArkUI_Int32 index);
+    void (*setNavDestinationBackPressed)(ArkUIVMContext vmContext, ArkUINodeHandle node, ArkUI_Int32 indexerId);
+    ArkUI_Int32 (*getNavigationId)(ArkUINodeHandle node, char* buffer, ArkUI_Int32 bufferSize, ArkUI_Int32* writeLen);
+    ArkUI_Int32 (*getNavDestinationName)(
+        ArkUINodeHandle node, char* buffer, ArkUI_Int32 bufferSize, ArkUI_Int32* writeLen);
+    ArkUI_Int32 (*getStackLength)(ArkUINodeHandle node);
+    ArkUI_Int32 (*getNavDesNameByIndex)(
+        ArkUINodeHandle node, ArkUI_Int32 index, char* buffer, ArkUI_Int32 bufferSize, ArkUI_Int32* writeLen);
+    ArkUI_Int32 (*getNavDestinationId)(
+        ArkUINodeHandle node, char* buffer, ArkUI_Int32 bufferSize, ArkUI_Int32* writeLen);
+    ArkUI_Int32 (*getNavDestinationState)(ArkUINodeHandle node);
+    ArkUI_Int32 (*getNavDestinationIndex)(ArkUINodeHandle node);
+    void* (*getNavDestinationParam)(ArkUINodeHandle node);
+    ArkUI_Int32 (*getRouterPageIndex)(ArkUINodeHandle node);
+    ArkUI_Int32 (*getRouterPageName)(ArkUINodeHandle node, char* buffer, ArkUI_Int32 bufferSize, ArkUI_Int32* writeLen);
+    ArkUI_Int32 (*getRouterPagePath)(ArkUINodeHandle node, char* buffer, ArkUI_Int32 bufferSize, ArkUI_Int32* writeLen);
+    ArkUI_Int32 (*getRouterPageState)(ArkUINodeHandle node);
+    ArkUI_Int32 (*getRouterPageId)(ArkUINodeHandle node, char* buffer, ArkUI_Int32 bufferSize, ArkUI_Int32* writeLen);
 };
 
 struct CJUIGraphicsCanvas {
@@ -3059,7 +3059,7 @@ struct CJUIGraphicsCanvas {
 
     void (*drawPoint)(ArkUICanvasHandle canvas, ArkUI_Float32 x, ArkUI_Float32 y, ArkUIPaintHandle paint);
     void (*drawPoints)(
-        ArkUICanvasHandle canvas, CJMP_ArkUI_Int32 mode, ArkUI_Float32* coords, CJMP_ArkUI_Int32 count, ArkUIPaintHandle paint);
+        ArkUICanvasHandle canvas, ArkUI_Int32 mode, ArkUI_Float32* coords, ArkUI_Int32 count, ArkUIPaintHandle paint);
     void (*drawLine)(ArkUICanvasHandle canvas, ArkUI_Float32 x0, ArkUI_Float32 y0, ArkUI_Float32 x1, ArkUI_Float32 y1,
         ArkUIPaintHandle paint);
     void (*drawArc)(ArkUICanvasHandle canvas, ArkUI_Float32 left, ArkUI_Float32 top, ArkUI_Float32 right,
@@ -3072,10 +3072,10 @@ struct CJUIGraphicsCanvas {
     void (*drawCircle)(
         ArkUICanvasHandle canvas, ArkUI_Float32 x, ArkUI_Float32 y, ArkUI_Float32 radius, ArkUIPaintHandle paintPtr);
     void (*drawRRect)(ArkUICanvasHandle canvas, ArkUI_Float32 left, ArkUI_Float32 top, ArkUI_Float32 right,
-        ArkUI_Float32 bottom, ArkUI_Float32* jradii, CJMP_ArkUI_Int32 jradiiSize, ArkUIPaintHandle paintPtr);
+        ArkUI_Float32 bottom, ArkUI_Float32* jradii, ArkUI_Int32 jradiiSize, ArkUIPaintHandle paintPtr);
     void (*drawDRRect)(ArkUICanvasHandle canvas, ArkUI_Float32 ol, ArkUI_Float32 ot, ArkUI_Float32 oright,
-        ArkUI_Float32 ob, ArkUI_Float32* ojradii, CJMP_ArkUI_Int32 ojradiiSize, ArkUI_Float32 il, ArkUI_Float32 it,
-        ArkUI_Float32 ir, ArkUI_Float32 ib, ArkUI_Float32* ijradii, CJMP_ArkUI_Int32 ijradiiSize, ArkUIPaintHandle paint);
+        ArkUI_Float32 ob, ArkUI_Float32* ojradii, ArkUI_Int32 ojradiiSize, ArkUI_Float32 il, ArkUI_Float32 it,
+        ArkUI_Float32 ir, ArkUI_Float32 ib, ArkUI_Float32* ijradii, ArkUI_Int32 ijradiiSize, ArkUIPaintHandle paint);
     void (*drawString)(ArkUICanvasHandle canvas, ArkUI_CharPtr string, ArkUI_Float32 x, ArkUI_Float32 y,
         ArkUIFontHandle font, ArkUIPaintHandle paint);
 };
@@ -3084,8 +3084,8 @@ struct CJUIGraphicsPaint {
     ArkUIPaintHandle (*make)();
     void (*finalize)(ArkUIPaintHandle handle);
 
-    void (*setColor)(ArkUIPaintHandle paint, CJMP_ArkUI_Int32 color);
-    CJMP_ArkUI_Int32 (*getColor)(ArkUIPaintHandle paint);
+    void (*setColor)(ArkUIPaintHandle paint, ArkUI_Int32 color);
+    ArkUI_Int32 (*getColor)(ArkUIPaintHandle paint);
     void (*setAlpha)(ArkUIPaintHandle paint, ArkUI_Float32 alpha);
     ArkUI_Float32 (*getAlpha)(ArkUIPaintHandle paint);
 };
@@ -3096,7 +3096,7 @@ struct CJUIGraphicsFont {
 };
 
 struct CJUIGraphicsAPI {
-    CJMP_ArkUI_Int32 version;
+    ArkUI_Int32 version;
     void (*setCallbackMethod)(ArkUIAPICallbackMethod* method);
 
     /**
@@ -3108,18 +3108,18 @@ struct CJUIGraphicsAPI {
 };
 
 struct CJUIRelativeContainerModifier {
-    void (*setGuideLine)(CJMP_ArkUINodeHandle node, ArkUIGuidelineStyle* values, CJMP_ArkUI_Int32 size);
-    void (*setBarrier)(CJMP_ArkUINodeHandle node, ArkUIBarrierStyle* values, CJMP_ArkUI_Int32 size);
-    void (*getGuideLine)(CJMP_ArkUINodeHandle node, ArkUIGuidelineStyle* values, CJMP_ArkUI_Int32* size);
-    void (*getBarrier)(CJMP_ArkUINodeHandle node, ArkUIBarrierStyle* values, CJMP_ArkUI_Int32* size);
-    void (*resetGuideline)(CJMP_ArkUINodeHandle node);
-    void (*resetBarrier)(CJMP_ArkUINodeHandle node);
+    void (*setGuideLine)(ArkUINodeHandle node, ArkUIGuidelineStyle* values, ArkUI_Int32 size);
+    void (*setBarrier)(ArkUINodeHandle node, ArkUIBarrierStyle* values, ArkUI_Int32 size);
+    void (*getGuideLine)(ArkUINodeHandle node, ArkUIGuidelineStyle* values, ArkUI_Int32* size);
+    void (*getBarrier)(ArkUINodeHandle node, ArkUIBarrierStyle* values, ArkUI_Int32* size);
+    void (*resetGuideline)(ArkUINodeHandle node);
+    void (*resetBarrier)(ArkUINodeHandle node);
 };
 
 struct CJUIContainerSpanModifier {
-    void (*setContainerSpanTextBackgroundStyle)(CJMP_ArkUINodeHandle node, ArkUI_Uint32 color, const ArkUI_Float32* values,
-        const CJMP_ArkUI_Int32* units, CJMP_ArkUI_Int32 length);
-    void (*resetContainerSpanTextBackgroundStyle)(CJMP_ArkUINodeHandle node);
+    void (*setContainerSpanTextBackgroundStyle)(ArkUINodeHandle node, ArkUI_Uint32 color, const ArkUI_Float32* values,
+        const ArkUI_Int32* units, ArkUI_Int32 length);
+    void (*resetContainerSpanTextBackgroundStyle)(ArkUINodeHandle node);
 };
 
 /**
@@ -3128,7 +3128,7 @@ struct CJUIContainerSpanModifier {
  * layout checks.
  */
 struct CJUINodeModifiers {
-    CJMP_ArkUI_Int32 version;
+    ArkUI_Int32 version;
     const CJUICommonModifier* (*getCommonModifier)();
     const CJUICheckboxGroupModifier* (*getCheckboxGroupModifier)();
     const CJUICounterModifier* (*getCounterModifier)();
@@ -3236,75 +3236,75 @@ struct CJUINodeModifiers {
 
 struct CJUIBasicAPI {
     /// Tree operations.
-    CJMP_ArkUINodeHandle (*createNode)(ArkUINodeType type, CJMP_ArkUI_Int32 id, CJMP_ArkUI_Int32 flags);
-    void (*disposeNode)(CJMP_ArkUINodeHandle node);
+    ArkUINodeHandle (*createNode)(ArkUINodeType type, ArkUI_Int32 id, ArkUI_Int32 flags);
+    void (*disposeNode)(ArkUINodeHandle node);
     // Returned pointer is valid only till node is alive.
-    ArkUI_CharPtr (*getName)(CJMP_ArkUINodeHandle node);
-    void (*dump)(CJMP_ArkUINodeHandle node);
+    ArkUI_CharPtr (*getName)(ArkUINodeHandle node);
+    void (*dump)(ArkUINodeHandle node);
 
-    CJMP_ArkUI_Int32 (*addChild)(CJMP_ArkUINodeHandle parent, CJMP_ArkUINodeHandle child);
-    void (*removeChild)(CJMP_ArkUINodeHandle parent, CJMP_ArkUINodeHandle child);
-    CJMP_ArkUI_Int32 (*insertChildAfter)(CJMP_ArkUINodeHandle parent, CJMP_ArkUINodeHandle child, CJMP_ArkUINodeHandle sibling);
-    CJMP_ArkUI_Int32 (*insertChildBefore)(CJMP_ArkUINodeHandle parent, CJMP_ArkUINodeHandle child, CJMP_ArkUINodeHandle sibling);
-    CJMP_ArkUI_Int32 (*insertChildAt)(CJMP_ArkUINodeHandle parent, CJMP_ArkUINodeHandle child, CJMP_ArkUI_Int32 position);
+    ArkUI_Int32 (*addChild)(ArkUINodeHandle parent, ArkUINodeHandle child);
+    void (*removeChild)(ArkUINodeHandle parent, ArkUINodeHandle child);
+    ArkUI_Int32 (*insertChildAfter)(ArkUINodeHandle parent, ArkUINodeHandle child, ArkUINodeHandle sibling);
+    ArkUI_Int32 (*insertChildBefore)(ArkUINodeHandle parent, ArkUINodeHandle child, ArkUINodeHandle sibling);
+    ArkUI_Int32 (*insertChildAt)(ArkUINodeHandle parent, ArkUINodeHandle child, ArkUI_Int32 position);
 
     // Returned pointer is valid only till node is alive.
-    ArkUI_CharPtr (*getAttribute)(CJMP_ArkUINodeHandle node, ArkUI_CharPtr attribute);
-    void (*setAttribute)(CJMP_ArkUINodeHandle node, ArkUI_CharPtr attribute, ArkUI_CharPtr value);
-    void (*resetAttribute)(CJMP_ArkUINodeHandle node, ArkUI_CharPtr attribute);
+    ArkUI_CharPtr (*getAttribute)(ArkUINodeHandle node, ArkUI_CharPtr attribute);
+    void (*setAttribute)(ArkUINodeHandle node, ArkUI_CharPtr attribute, ArkUI_CharPtr value);
+    void (*resetAttribute)(ArkUINodeHandle node, ArkUI_CharPtr attribute);
 
     /**
      * notify the node to send node event back
      */
-    void (*registerNodeAsyncEvent)(CJMP_ArkUINodeHandle nodePtr, CJMP_ArkUIEventSubKind kind, ArkUI_Int64 extraParam);
-    void (*unRegisterNodeAsyncEvent)(CJMP_ArkUINodeHandle nodePtr, CJMP_ArkUIEventSubKind kind);
+    void (*registerNodeAsyncEvent)(ArkUINodeHandle nodePtr, ArkUIEventSubKind kind, ArkUI_Int64 extraParam);
+    void (*unRegisterNodeAsyncEvent)(ArkUINodeHandle nodePtr, ArkUIEventSubKind kind);
     /* registerNodeAsyncEventReceiver() must be redesigned */
     void (*registerNodeAsyncEventReceiver)(EventReceiver eventReceiver);
     void (*unRegisterNodeAsyncEventReceiver)();
-    CJMP_ArkUI_Int32 (*checkAsyncEvent)(CJMP_ArkUINodeEvent* event);
+    ArkUI_Int32 (*checkAsyncEvent)(ArkUINodeEvent* event);
 
     // Commit attributes updates for node.
-    void (*applyModifierFinish)(CJMP_ArkUINodeHandle nodePtr);
+    void (*applyModifierFinish)(ArkUINodeHandle nodePtr);
     // the flag can combine different flag like ARKUI_DIRTY_FLAG_MEASURE | ARKUI_DIRTY_FLAG_RENDER
-    void (*markDirty)(CJMP_ArkUINodeHandle nodePtr, ArkUI_Uint32 dirtyFlag);
-    ArkUI_Bool (*isBuilderNode)(CJMP_ArkUINodeHandle node);
+    void (*markDirty)(ArkUINodeHandle nodePtr, ArkUI_Uint32 dirtyFlag);
+    ArkUI_Bool (*isBuilderNode)(ArkUINodeHandle node);
 
-    ArkUI_Float64 (*convertLengthMetricsUnit)(ArkUI_Float64 value, CJMP_ArkUI_Int32 originUnit, CJMP_ArkUI_Int32 targetUnit);
+    ArkUI_Float64 (*convertLengthMetricsUnit)(ArkUI_Float64 value, ArkUI_Int32 originUnit, ArkUI_Int32 targetUnit);
 
-    CJMP_ArkUI_Int32 (*getContextByNode)(CJMP_ArkUINodeHandle node);
+    ArkUI_Int32 (*getContextByNode)(ArkUINodeHandle node);
 };
 
 struct CJUIDialogAPI {
-    CJMP_ArkUIDialogHandle (*create)();
-    void (*dispose)(CJMP_ArkUIDialogHandle handle);
-    CJMP_ArkUI_Int32 (*setContent)(CJMP_ArkUIDialogHandle handle, CJMP_ArkUINodeHandle contentNode);
-    CJMP_ArkUI_Int32 (*removeContent)(CJMP_ArkUIDialogHandle handle);
-    CJMP_ArkUI_Int32 (*setContentAlignment)(
-        CJMP_ArkUIDialogHandle handle, CJMP_ArkUI_Int32 alignment, ArkUI_Float32 offsetX, ArkUI_Float32 offsetY);
-    CJMP_ArkUI_Int32 (*resetContentAlignment)(CJMP_ArkUIDialogHandle handle);
-    CJMP_ArkUI_Int32 (*setModalMode)(CJMP_ArkUIDialogHandle handle, ArkUI_Bool isModal);
-    CJMP_ArkUI_Int32 (*setAutoCancel)(CJMP_ArkUIDialogHandle handle, ArkUI_Bool autoCancel);
-    CJMP_ArkUI_Int32 (*setMask)(CJMP_ArkUIDialogHandle handle, ArkUI_Uint32 maskColor, ArkUIRect* rect);
-    CJMP_ArkUI_Int32 (*setBackgroundColor)(CJMP_ArkUIDialogHandle handle, ArkUI_Uint32 backgroundColor);
-    CJMP_ArkUI_Int32 (*setCornerRadius)(CJMP_ArkUIDialogHandle handle, ArkUI_Float32 topLeft, ArkUI_Float32 topRight,
+    ArkUIDialogHandle (*create)();
+    void (*dispose)(ArkUIDialogHandle handle);
+    ArkUI_Int32 (*setContent)(ArkUIDialogHandle handle, ArkUINodeHandle contentNode);
+    ArkUI_Int32 (*removeContent)(ArkUIDialogHandle handle);
+    ArkUI_Int32 (*setContentAlignment)(
+        ArkUIDialogHandle handle, ArkUI_Int32 alignment, ArkUI_Float32 offsetX, ArkUI_Float32 offsetY);
+    ArkUI_Int32 (*resetContentAlignment)(ArkUIDialogHandle handle);
+    ArkUI_Int32 (*setModalMode)(ArkUIDialogHandle handle, ArkUI_Bool isModal);
+    ArkUI_Int32 (*setAutoCancel)(ArkUIDialogHandle handle, ArkUI_Bool autoCancel);
+    ArkUI_Int32 (*setMask)(ArkUIDialogHandle handle, ArkUI_Uint32 maskColor, ArkUIRect* rect);
+    ArkUI_Int32 (*setBackgroundColor)(ArkUIDialogHandle handle, ArkUI_Uint32 backgroundColor);
+    ArkUI_Int32 (*setCornerRadius)(ArkUIDialogHandle handle, ArkUI_Float32 topLeft, ArkUI_Float32 topRight,
         ArkUI_Float32 bottomLeft, ArkUI_Float32 bottomRight);
-    CJMP_ArkUI_Int32 (*setGridColumnCount)(CJMP_ArkUIDialogHandle handle, CJMP_ArkUI_Int32 gridCount);
-    CJMP_ArkUI_Int32 (*enableCustomStyle)(CJMP_ArkUIDialogHandle handle, ArkUI_Bool enableCustomStyle);
-    CJMP_ArkUI_Int32 (*enableCustomAnimation)(CJMP_ArkUIDialogHandle handle, ArkUI_Bool enableCustomAnimation);
+    ArkUI_Int32 (*setGridColumnCount)(ArkUIDialogHandle handle, ArkUI_Int32 gridCount);
+    ArkUI_Int32 (*enableCustomStyle)(ArkUIDialogHandle handle, ArkUI_Bool enableCustomStyle);
+    ArkUI_Int32 (*enableCustomAnimation)(ArkUIDialogHandle handle, ArkUI_Bool enableCustomAnimation);
     // show dialog
-    CJMP_ArkUI_Int32 (*show)(CJMP_ArkUIDialogHandle handle, ArkUI_Bool showInSubWindow);
-    CJMP_ArkUI_Int32 (*close)(CJMP_ArkUIDialogHandle handle);
-    CJMP_ArkUI_Int32 (*registerOnWillDismiss)(CJMP_ArkUIDialogHandle handle, bool (*eventHandler)(CJMP_ArkUI_Int32));
+    ArkUI_Int32 (*show)(ArkUIDialogHandle handle, ArkUI_Bool showInSubWindow);
+    ArkUI_Int32 (*close)(ArkUIDialogHandle handle);
+    ArkUI_Int32 (*registerOnWillDismiss)(ArkUIDialogHandle handle, bool (*eventHandler)(ArkUI_Int32));
 };
 
 struct CJUIBasicNodeAPI {
-    CJMP_ArkUI_Int32 version;
+    ArkUI_Int32 version;
     void (*setCallbackMethod)(ArkUIAPICallbackMethod* method);
     const ArkUIBasicAPI* (*getBasicModifier)();
 };
 
 struct CJUIExtendedNodeAPI {
-    CJMP_ArkUI_Int32 version;
+    ArkUI_Int32 version;
 
     const ArkUIUtilsModifier* (*getUtilsModifier)();
     const ArkUICanvasRenderingContext2DModifier* (*getCanvasRenderingContext2DModifier)();
@@ -3312,40 +3312,40 @@ struct CJUIExtendedNodeAPI {
     void (*setCallbackMethod)(ArkUIAPICallbackMethod* method);
 
     // for ndk side, the custom method is not set in create.
-    void (*setCustomMethodFlag)(CJMP_ArkUINodeHandle node, CJMP_ArkUI_Int32 flag);
-    CJMP_ArkUI_Int32 (*getCustomMethodFlag)(CJMP_ArkUINodeHandle node);
+    void (*setCustomMethodFlag)(ArkUINodeHandle node, ArkUI_Int32 flag);
+    ArkUI_Int32 (*getCustomMethodFlag)(ArkUINodeHandle node);
 
-    void (*registerCustomNodeAsyncEvent)(CJMP_ArkUINodeHandle nodePtr, CJMP_ArkUI_Int32 kind, void* extraParam);
-    CJMP_ArkUI_Int32 (*unregisterCustomNodeAsyncEvent)(CJMP_ArkUINodeHandle nodePtr, CJMP_ArkUI_Int32 kind);
-    void (*registerCustomNodeAsyncEventReceiver)(void (*eventReceiver)(CJMP_ArkUICustomNodeEvent* event));
+    void (*registerCustomNodeAsyncEvent)(ArkUINodeHandle nodePtr, ArkUI_Int32 kind, void* extraParam);
+    ArkUI_Int32 (*unregisterCustomNodeAsyncEvent)(ArkUINodeHandle nodePtr, ArkUI_Int32 kind);
+    void (*registerCustomNodeAsyncEventReceiver)(void (*eventReceiver)(ArkUICustomNodeEvent* event));
 
-    void (*setCustomCallback)(ArkUIVMContext vmContext, CJMP_ArkUINodeHandle node, CJMP_ArkUI_Int32 callbackId);
-    CJMP_ArkUI_Int32 (*measureLayoutAndDraw)(ArkUIVMContext vmContext, CJMP_ArkUINodeHandle node);
-    CJMP_ArkUI_Int32 (*measureNode)(ArkUIVMContext vmContext, CJMP_ArkUINodeHandle node, ArkUI_Float32* data);
-    CJMP_ArkUI_Int32 (*layoutNode)(ArkUIVMContext vmContext, CJMP_ArkUINodeHandle node, ArkUI_Float32 (*data)[2]);
-    CJMP_ArkUI_Int32 (*drawNode)(ArkUIVMContext vmContext, CJMP_ArkUINodeHandle node, ArkUI_Float32* data);
+    void (*setCustomCallback)(ArkUIVMContext vmContext, ArkUINodeHandle node, ArkUI_Int32 callbackId);
+    ArkUI_Int32 (*measureLayoutAndDraw)(ArkUIVMContext vmContext, ArkUINodeHandle node);
+    ArkUI_Int32 (*measureNode)(ArkUIVMContext vmContext, ArkUINodeHandle node, ArkUI_Float32* data);
+    ArkUI_Int32 (*layoutNode)(ArkUIVMContext vmContext, ArkUINodeHandle node, ArkUI_Float32 (*data)[2]);
+    ArkUI_Int32 (*drawNode)(ArkUIVMContext vmContext, ArkUINodeHandle node, ArkUI_Float32* data);
 
-    void (*setAttachNodePtr)(CJMP_ArkUINodeHandle node, void* value);
-    void* (*getAttachNodePtr)(CJMP_ArkUINodeHandle node);
+    void (*setAttachNodePtr)(ArkUINodeHandle node, void* value);
+    void* (*getAttachNodePtr)(ArkUINodeHandle node);
 
     // maybe better to use int in px unit.
-    void (*setMeasureWidth)(CJMP_ArkUINodeHandle node, CJMP_ArkUI_Int32 value);
-    CJMP_ArkUI_Int32 (*getMeasureWidth)(CJMP_ArkUINodeHandle node);
-    void (*setMeasureHeight)(CJMP_ArkUINodeHandle node, CJMP_ArkUI_Int32 value);
-    CJMP_ArkUI_Int32 (*getMeasureHeight)(CJMP_ArkUINodeHandle node);
-    void (*setX)(CJMP_ArkUINodeHandle node, CJMP_ArkUI_Int32 value);
-    void (*setY)(CJMP_ArkUINodeHandle node, CJMP_ArkUI_Int32 value);
-    CJMP_ArkUI_Int32 (*getX)(CJMP_ArkUINodeHandle node);
-    CJMP_ArkUI_Int32 (*getY)(CJMP_ArkUINodeHandle node);
-    void (*getLayoutConstraint)(CJMP_ArkUINodeHandle node, CJMP_ArkUI_Int32* value);
-    void (*setAlignment)(CJMP_ArkUINodeHandle node, CJMP_ArkUI_Int32 value);
-    CJMP_ArkUI_Int32 (*getAlignment)(CJMP_ArkUINodeHandle node);
-    CJMP_ArkUI_Int32 (*indexerChecker)(ArkUIVMContext context, CJMP_ArkUINodeHandle node);
-    void (*setRangeUpdater)(CJMP_ArkUINodeHandle node, CJMP_ArkUI_Int32 updaterId);
-    void (*setLazyItemIndexer)(ArkUIVMContext vmContext, CJMP_ArkUINodeHandle node, CJMP_ArkUI_Int32 indexerId);
+    void (*setMeasureWidth)(ArkUINodeHandle node, ArkUI_Int32 value);
+    ArkUI_Int32 (*getMeasureWidth)(ArkUINodeHandle node);
+    void (*setMeasureHeight)(ArkUINodeHandle node, ArkUI_Int32 value);
+    ArkUI_Int32 (*getMeasureHeight)(ArkUINodeHandle node);
+    void (*setX)(ArkUINodeHandle node, ArkUI_Int32 value);
+    void (*setY)(ArkUINodeHandle node, ArkUI_Int32 value);
+    ArkUI_Int32 (*getX)(ArkUINodeHandle node);
+    ArkUI_Int32 (*getY)(ArkUINodeHandle node);
+    void (*getLayoutConstraint)(ArkUINodeHandle node, ArkUI_Int32* value);
+    void (*setAlignment)(ArkUINodeHandle node, ArkUI_Int32 value);
+    ArkUI_Int32 (*getAlignment)(ArkUINodeHandle node);
+    ArkUI_Int32 (*indexerChecker)(ArkUIVMContext context, ArkUINodeHandle node);
+    void (*setRangeUpdater)(ArkUINodeHandle node, ArkUI_Int32 updaterId);
+    void (*setLazyItemIndexer)(ArkUIVMContext vmContext, ArkUINodeHandle node, ArkUI_Int32 indexerId);
     /// Vsync support.
-    ArkUIPipelineContext (*getPipelineContext)(CJMP_ArkUINodeHandle node);
-    void (*setVsyncCallback)(ArkUIVMContext vmContext, ArkUIPipelineContext pipelineContext, CJMP_ArkUI_Int32 callbackId);
+    ArkUIPipelineContext (*getPipelineContext)(ArkUINodeHandle node);
+    void (*setVsyncCallback)(ArkUIVMContext vmContext, ArkUIPipelineContext pipelineContext, ArkUI_Int32 callbackId);
     void (*unblockVsyncWait)(ArkUIVMContext vmContext, ArkUIPipelineContext pipelineContext);
     /// Events.
     /**
@@ -3354,16 +3354,16 @@ struct CJUIExtendedNodeAPI {
      * Must not block, blocking is performed by
      * ArkoalaHostApi.waitForVsync().
      */
-    CJMP_ArkUI_Int32 (*checkEvent)(CJMP_ArkUINodeEvent* event);
+    ArkUI_Int32 (*checkEvent)(ArkUINodeEvent* event);
     /**
      * Add an event to the event queue, so that
      * it will be picked up later by checkEvent().
      */
-    void (*sendEvent)(CJMP_ArkUINodeEvent* event);
+    void (*sendEvent)(ArkUINodeEvent* event);
 
     /// Continuations on native side.
-    void (*callContinuation)(CJMP_ArkUI_Int32 continuationId, CJMP_ArkUI_Int32 argCount, ArkUIEventCallbackArg* args);
-    void (*setChildTotalCount)(CJMP_ArkUINodeHandle node, CJMP_ArkUI_Int32 totalCount);
+    void (*callContinuation)(ArkUI_Int32 continuationId, ArkUI_Int32 argCount, ArkUIEventCallbackArg* args);
+    void (*setChildTotalCount)(ArkUINodeHandle node, ArkUI_Int32 totalCount);
 
     /// Error reporting.
     void (*showCrash)(ArkUI_CharPtr message);
@@ -3372,23 +3372,23 @@ struct CJUIExtendedNodeAPI {
 struct CJUINodeAdapterAPI {
     ArkUINodeAdapterHandle (*create)();
     void (*dispose)(ArkUINodeAdapterHandle handle);
-    CJMP_ArkUI_Int32 (*setTotalNodeCount)(ArkUINodeAdapterHandle handle, ArkUI_Uint32 size);
+    ArkUI_Int32 (*setTotalNodeCount)(ArkUINodeAdapterHandle handle, ArkUI_Uint32 size);
     ArkUI_Uint32 (*getTotalNodeCount)(ArkUINodeAdapterHandle handle);
-    CJMP_ArkUI_Int32 (*registerEventReceiver)(
+    ArkUI_Int32 (*registerEventReceiver)(
         ArkUINodeAdapterHandle handle, void* userData, void (*receiver)(ArkUINodeAdapterEvent* event));
     void (*unregisterEventReceiver)(ArkUINodeAdapterHandle handle);
 
-    CJMP_ArkUI_Int32 (*notifyItemReloaded)(ArkUINodeAdapterHandle handle);
-    CJMP_ArkUI_Int32 (*notifyItemChanged)(ArkUINodeAdapterHandle handle, ArkUI_Uint32 startPosition, ArkUI_Uint32 itemCount);
-    CJMP_ArkUI_Int32 (*notifyItemRemoved)(ArkUINodeAdapterHandle handle, ArkUI_Uint32 startPosition, ArkUI_Uint32 itemCount);
-    CJMP_ArkUI_Int32 (*notifyItemInserted)(
+    ArkUI_Int32 (*notifyItemReloaded)(ArkUINodeAdapterHandle handle);
+    ArkUI_Int32 (*notifyItemChanged)(ArkUINodeAdapterHandle handle, ArkUI_Uint32 startPosition, ArkUI_Uint32 itemCount);
+    ArkUI_Int32 (*notifyItemRemoved)(ArkUINodeAdapterHandle handle, ArkUI_Uint32 startPosition, ArkUI_Uint32 itemCount);
+    ArkUI_Int32 (*notifyItemInserted)(
         ArkUINodeAdapterHandle handle, ArkUI_Uint32 startPosition, ArkUI_Uint32 itemCount);
-    CJMP_ArkUI_Int32 (*notifyItemMoved)(ArkUINodeAdapterHandle handle, ArkUI_Uint32 from, ArkUI_Uint32 to);
-    CJMP_ArkUI_Int32 (*getAllItem)(ArkUINodeAdapterHandle handle, CJMP_ArkUINodeHandle** items, ArkUI_Uint32* size);
+    ArkUI_Int32 (*notifyItemMoved)(ArkUINodeAdapterHandle handle, ArkUI_Uint32 from, ArkUI_Uint32 to);
+    ArkUI_Int32 (*getAllItem)(ArkUINodeAdapterHandle handle, ArkUINodeHandle** items, ArkUI_Uint32* size);
 
-    void (*attachHostNode)(ArkUINodeAdapterHandle handle, CJMP_ArkUINodeHandle host);
-    void (*detachHostNode)(CJMP_ArkUINodeHandle host);
-    ArkUINodeAdapterHandle (*getNodeAdapter)(CJMP_ArkUINodeHandle host);
+    void (*attachHostNode)(ArkUINodeAdapterHandle handle, ArkUINodeHandle host);
+    void (*detachHostNode)(ArkUINodeHandle host);
+    ArkUINodeAdapterHandle (*getNodeAdapter)(ArkUINodeHandle host);
 };
 
 struct CJUIFullNodeAPI {

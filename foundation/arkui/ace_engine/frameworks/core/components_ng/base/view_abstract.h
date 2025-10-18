@@ -289,7 +289,7 @@ public:
     static void SetResponseRegion(const std::vector<DimensionRect>& responseRegion);
     static void SetMouseResponseRegion(const std::vector<DimensionRect>& mouseResponseRegion);
     static void SetTouchable(bool touchable);
-    static void SetHitTestMode(CJMP_HitTestMode hitTestMode);
+    static void SetHitTestMode(HitTestMode hitTestMode);
     static void SetOnTouchTestFunc(NG::OnChildTouchTestFunc&& onChildTouchTest);
     static void SetDraggable(bool draggable);
     static void SetDragPreviewOptions(const DragPreviewOption& previewOption);
@@ -472,7 +472,7 @@ public:
     static void SetPositionEdges(FrameNode* frameNode, const EdgesParam& value);
     static void ResetPosition(FrameNode* frameNode);
     static void SetTransformMatrix(FrameNode* frameNode, const Matrix4& matrix);
-    static void SetHitTestMode(FrameNode* frameNode, CJMP_HitTestMode hitTestMode);
+    static void SetHitTestMode(FrameNode* frameNode, HitTestMode hitTestMode);
     static void SetOpacity(FrameNode* frameNode, double opacity);
     static void SetZIndex(FrameNode* frameNode, int32_t value);
     static void SetAlign(FrameNode* frameNode, Alignment alignment);
@@ -648,7 +648,7 @@ public:
     static bool GetClip(FrameNode* frameNode);
     static RefPtr<BasicShape> GetClipShape(FrameNode* frameNode);
     static Matrix4 GetTransform(FrameNode* frameNode);
-    static CJMP_HitTestMode GetHitTestBehavior(FrameNode* frameNode);
+    static HitTestMode GetHitTestBehavior(FrameNode* frameNode);
     static OffsetT<Dimension> GetPosition(FrameNode* frameNode);
     static std::optional<Shadow> GetShadow(FrameNode* frameNode);
     static NG::Gradient GetSweepGradient(FrameNode* frameNode);

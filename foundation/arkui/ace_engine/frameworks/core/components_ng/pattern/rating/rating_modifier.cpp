@@ -85,7 +85,7 @@ void RatingModifier::PaintBoard(DrawingContext& context)
         const RSRoundRect rsRoundRect(rsRect, static_cast<float>(pressBorderRadius.ConvertToPx()),
             static_cast<float>(pressBorderRadius.ConvertToPx()));
         canvas.Save();
-        canvas.ClipRoundRect(rsRoundRect, RSClipOp::CJMP_INTERSECT);
+        canvas.ClipRoundRect(rsRoundRect, RSClipOp::INTERSECT);
         canvas.DrawBackground(rsBrush);
         canvas.Restore();
     }
@@ -116,7 +116,7 @@ void RatingModifier::PaintStar(DrawingContext& context)
     // step2.1: calculate the clip area in order to display the secondary image.
     auto clipRect1 = RSRect(offset.GetX(), offsetTemp.GetY(),
         static_cast<float>(offset.GetX() + singleStarWidth * drawScore), offset.GetY() + singleStarHeight);
-    canvas.ClipRect(clipRect1, RSClipOp::CJMP_INTERSECT);
+    canvas.ClipRect(clipRect1, RSClipOp::INTERSECT);
     for (int32_t i = 0; i < foregroundImageRepeatNum; i++) {
         foregroundImagePainter.DrawImage(canvas, offsetTemp, contentSize);
         offsetTemp.SetX(static_cast<float>(offsetTemp.GetX() + singleStarWidth));
@@ -130,7 +130,7 @@ void RatingModifier::PaintStar(DrawingContext& context)
             static_cast<float>(offset.GetX() + singleStarWidth * static_cast<float>(foregroundImageRepeatNum)),
             offset.GetY() + singleStarHeight);
         // step3.1: calculate the clip area which already occupied by the foreground image.
-        canvas.ClipRect(clipRect2, RSClipOp::CJMP_INTERSECT);
+        canvas.ClipRect(clipRect2, RSClipOp::INTERSECT);
         offsetTemp.SetX(static_cast<float>(offsetTemp.GetX() - singleStarWidth));
         secondaryImagePainter.DrawImage(canvas, offsetTemp, contentSize);
         offsetTemp.SetX(offsetTemp.GetX() + singleStarWidth);
@@ -176,14 +176,14 @@ void RatingModifier::PaintReverseStar(DrawingContext& context)
             RSRect(static_cast<float>(offset.GetX() + singleStarWidth * backgroundImageRepeatNum), offsetTemp.GetY(),
                 static_cast<float>(offset.GetX() + singleStarWidth * (static_cast<float>(starNum) - drawScore)),
                 offset.GetY() + singleStarHeight);
-        canvas.ClipRect(clipRect2, RSClipOp::CJMP_INTERSECT);
+        canvas.ClipRect(clipRect2, RSClipOp::INTERSECT);
         secondaryImagePainter.DrawImage(canvas, offsetTemp, contentSize);
         canvas.Restore();
     }
     auto clipRect1 =
         RSRect(static_cast<float>(offset.GetX() + singleStarWidth * (static_cast<float>(starNum) - drawScore)),
             offsetTemp.GetY(), offset.GetX() + singleStarWidth * starNum, offset.GetY() + singleStarHeight);
-    canvas.ClipRect(clipRect1, RSClipOp::CJMP_INTERSECT);
+    canvas.ClipRect(clipRect1, RSClipOp::INTERSECT);
     for (int32_t i = 0; i < foregroundImageRepeatNum; i++) {
         foregroundImagePainter.DrawImage(canvas, offsetTemp, contentSize);
         offsetTemp.SetX(static_cast<float>(offsetTemp.GetX() + singleStarWidth));

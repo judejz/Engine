@@ -332,7 +332,7 @@ void SvgDom::FitImage(RSCanvas& canvas, const ImageFit& imageFit, const Size& la
     if (radius_) {
         ImagePainterUtils::ClipRRect(canvas, clipRect, *radius_);
     } else {
-        canvas.ClipRect(clipRect, RSClipOp::CJMP_INTERSECT);
+        canvas.ClipRect(clipRect, RSClipOp::INTERSECT);
     }
     if (!layout_.IsEmpty()) {
         Size svgContentSize;

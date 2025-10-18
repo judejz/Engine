@@ -13,8 +13,8 @@
  * limitations under the License.
  */
 
-#ifndef CJMP_C_INCLUDE_DRAWING_TEXT_DECLARATION_H
-#define CJMP_C_INCLUDE_DRAWING_TEXT_DECLARATION_H
+#ifndef C_INCLUDE_DRAWING_TEXT_DECLARATION_H
+#define C_INCLUDE_DRAWING_TEXT_DECLARATION_H
 
 /**
  * @addtogroup Drawing
@@ -42,85 +42,85 @@ extern "C" {
 #endif
 
 /**
- * @brief Defines an <b>CJMP_Drawing_FontCollection</b>, which is used to load fonts.
+ * @brief Defines an <b>OH_Drawing_FontCollection</b>, which is used to load fonts.
  *
  * @since 8
  * @version 1.0
  */
-typedef struct CJMP_Drawing_FontCollection CJMP_Drawing_FontCollection;
+typedef struct OH_Drawing_FontCollection OH_Drawing_FontCollection;
 
 /**
- * @brief Defines an <b>CJMP_Drawing_Typography</b>, which is used to manage the typography layout and display.
+ * @brief Defines an <b>OH_Drawing_Typography</b>, which is used to manage the typography layout and display.
  *
  * @since 8
  * @version 1.0
  */
-typedef struct CJMP_Drawing_Typography CJMP_Drawing_Typography;
+typedef struct OH_Drawing_Typography OH_Drawing_Typography;
 
 /**
- * @brief Defines an <b>CJMP_Drawing_TextStyle</b>, which is used to manage text colors and decorations.
+ * @brief Defines an <b>OH_Drawing_TextStyle</b>, which is used to manage text colors and decorations.
  *
  * @since 8
  * @version 1.0
  */
-typedef struct CJMP_Drawing_TextStyle CJMP_Drawing_TextStyle;
+typedef struct OH_Drawing_TextStyle OH_Drawing_TextStyle;
 
 /**
- * @brief Defines an <b>CJMP_Drawing_TypographyStyle</b>, which is used to manage the typography style,
+ * @brief Defines an <b>OH_Drawing_TypographyStyle</b>, which is used to manage the typography style,
  * such as the text direction.
  *
  * @since 8
  * @version 1.0
  */
-typedef struct CJMP_Drawing_TypographyStyle CJMP_Drawing_TypographyStyle;
+typedef struct OH_Drawing_TypographyStyle OH_Drawing_TypographyStyle;
 
 /**
- * @brief Defines an <b>CJMP_Drawing_TypographyCreate</b>, which is used to create an <b>CJMP_Drawing_Typography</b> object.
+ * @brief Defines an <b>OH_Drawing_TypographyCreate</b>, which is used to create an <b>OH_Drawing_Typography</b> object.
  *
  * @since 8
  * @version 1.0
  */
-typedef struct CJMP_Drawing_TypographyCreate CJMP_Drawing_TypographyCreate;
+typedef struct OH_Drawing_TypographyCreate OH_Drawing_TypographyCreate;
 
 /**
- * @brief Defines an <b>CJMP_Drawing_TextBox</b>, which is used to create an <b>CJMP_Drawing_TextBox</b> object.
+ * @brief Defines an <b>OH_Drawing_TextBox</b>, which is used to create an <b>OH_Drawing_TextBox</b> object.
  *
  * @since 11
  * @version 1.0
  */
-typedef struct CJMP_Drawing_TextBox CJMP_Drawing_TextBox;
+typedef struct OH_Drawing_TextBox OH_Drawing_TextBox;
 
 /**
- * @brief Defines an <b>CJMP_Drawing_PositionAndAffinity</b>,
- * which is used to create an <b>CJMP_Drawing_PositionAndAffinity</b> object.
+ * @brief Defines an <b>OH_Drawing_PositionAndAffinity</b>,
+ * which is used to create an <b>OH_Drawing_PositionAndAffinity</b> object.
  * @since 11
  * @version 1.0
  */
-typedef struct CJMP_Drawing_PositionAndAffinity CJMP_Drawing_PositionAndAffinity;
+typedef struct OH_Drawing_PositionAndAffinity OH_Drawing_PositionAndAffinity;
 
 /**
- * @brief Defines an <b>CJMP_Drawing_Range</b>, which is used to create an <b>CJMP_Drawing_Range</b> object.
+ * @brief Defines an <b>OH_Drawing_Range</b>, which is used to create an <b>OH_Drawing_Range</b> object.
  *
  * @since 11
  * @version 1.0
  */
-typedef struct CJMP_Drawing_Range CJMP_Drawing_Range;
+typedef struct OH_Drawing_Range OH_Drawing_Range;
 
 /**
- * @brief Defines an <b>CJMP_Drawing_FontParser</b>, which is used to parse system font files.
+ * @brief Defines an <b>OH_Drawing_FontParser</b>, which is used to parse system font files.
  *
  * @since 12
  * @version 1.0
  */
-typedef struct CJMP_Drawing_FontParser CJMP_Drawing_FontParser;
+typedef struct OH_Drawing_FontParser OH_Drawing_FontParser;
 
 /**
- * @brief Defines an <b>CJMP_Drawing_TextShadow</b>, which is used to create an <b>CJMP_Drawing_TextShadow</b> object.
+ * @brief Defines an <b>OH_Drawing_TextShadow</b>, which is used to create an <b>OH_Drawing_TextShadow</b> object.
  *
  * @since 12
  * @version 1.0
  */
-typedef struct CJMP_Drawing_TextShadow CJMP_Drawing_TextShadow;
+typedef struct OH_Drawing_TextShadow OH_Drawing_TextShadow;
 
 #ifdef __cplusplus
 }

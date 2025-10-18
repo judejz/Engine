@@ -24,7 +24,7 @@ namespace OHOS::Ace::NG {
 const DimensionUnit DEFAULT_UNIT = DimensionUnit::VP;
 const double DEFAULT_VALUE = 0.0;
 
-void SetPluginWidth(CJMP_ArkUINodeHandle node, ArkUI_Float32 value, CJMP_ArkUI_Int32 widthUnit)
+void SetPluginWidth(ArkUINodeHandle node, ArkUI_Float32 value, ArkUI_Int32 widthUnit)
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_VOID(frameNode);
@@ -32,7 +32,7 @@ void SetPluginWidth(CJMP_ArkUINodeHandle node, ArkUI_Float32 value, CJMP_ArkUI_I
     PluginModelNG::SetWidth(frameNode, width);
 }
 
-void SetPluginHeight(CJMP_ArkUINodeHandle node, ArkUI_Float32 value, CJMP_ArkUI_Int32 heightUnit)
+void SetPluginHeight(ArkUINodeHandle node, ArkUI_Float32 value, ArkUI_Int32 heightUnit)
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_VOID(frameNode);
@@ -40,8 +40,8 @@ void SetPluginHeight(CJMP_ArkUINodeHandle node, ArkUI_Float32 value, CJMP_ArkUI_
     PluginModelNG::SetHeight(frameNode, height);
 }
 
-void SetPluginSize(CJMP_ArkUINodeHandle node, ArkUI_Float32 widthVal, ArkUI_Float32 heightVal, CJMP_ArkUI_Int32 widthUnit,
-    CJMP_ArkUI_Int32 heightUnit)
+void SetPluginSize(ArkUINodeHandle node, ArkUI_Float32 widthVal, ArkUI_Float32 heightVal, ArkUI_Int32 widthUnit,
+    ArkUI_Int32 heightUnit)
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_VOID(frameNode);
@@ -50,7 +50,7 @@ void SetPluginSize(CJMP_ArkUINodeHandle node, ArkUI_Float32 widthVal, ArkUI_Floa
     PluginModelNG::SetPluginSize(frameNode, width, height);
 }
 
-void ResetPluginWidth(CJMP_ArkUINodeHandle node)
+void ResetPluginWidth(ArkUINodeHandle node)
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_VOID(frameNode);
@@ -58,7 +58,7 @@ void ResetPluginWidth(CJMP_ArkUINodeHandle node)
     PluginModelNG::SetWidth(frameNode, width);
 }
 
-void ResetPluginHeight(CJMP_ArkUINodeHandle node)
+void ResetPluginHeight(ArkUINodeHandle node)
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_VOID(frameNode);
@@ -66,7 +66,7 @@ void ResetPluginHeight(CJMP_ArkUINodeHandle node)
     PluginModelNG::SetHeight(frameNode, height);
 }
 
-void ResetPluginSize(CJMP_ArkUINodeHandle node)
+void ResetPluginSize(ArkUINodeHandle node)
 {
     auto* frameNode = reinterpret_cast<FrameNode*>(node);
     CHECK_NULL_VOID(frameNode);

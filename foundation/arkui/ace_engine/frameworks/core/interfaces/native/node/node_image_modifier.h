@@ -21,14 +21,14 @@
 namespace OHOS::Ace::NG::NodeModifier {
 const ArkUIImageModifier* GetImageModifier();
 const CJUIImageModifier* GetCJUIImageModifier();
-void SetImageOnComplete(CJMP_ArkUINodeHandle node, void* extraParam);
-void SetImageOnError(CJMP_ArkUINodeHandle node, void* extraParam);
-void SetImageOnSvgPlayFinish(CJMP_ArkUINodeHandle node, void* extraParam);
-void SetImageOnDownloadProgress(CJMP_ArkUINodeHandle node, void* extraParam);
+void SetImageOnComplete(ArkUINodeHandle node, void* extraParam);
+void SetImageOnError(ArkUINodeHandle node, void* extraParam);
+void SetImageOnSvgPlayFinish(ArkUINodeHandle node, void* extraParam);
+void SetImageOnDownloadProgress(ArkUINodeHandle node, void* extraParam);
 
-void ResetImageOnComplete(CJMP_ArkUINodeHandle node);
-void ResetImageOnError(CJMP_ArkUINodeHandle node);
-void ResetImageOnSvgPlayFinish(CJMP_ArkUINodeHandle node);
-void ResetImageOnDownloadProgress(CJMP_ArkUINodeHandle node);
+void ResetImageOnComplete(ArkUINodeHandle node);
+void ResetImageOnError(ArkUINodeHandle node);
+void ResetImageOnSvgPlayFinish(ArkUINodeHandle node);
+void ResetImageOnDownloadProgress(ArkUINodeHandle node);
 } // namespace OHOS::Ace::NG::NodeModifier
 #endif

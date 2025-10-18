@@ -932,7 +932,7 @@ void PatternLockModifier::SetCircleClip(RSCanvas& canvas)
         clipRadius = backgroundCircleRadius > activeCircleRadius ? backgroundCircleRadius : activeCircleRadius;
         path.AddCircle(center.GetX(), center.GetY(), clipRadius);
     }
-    canvas.ClipPath(path, RSClipOp::CJMP_DIFFERENCE, true);
+    canvas.ClipPath(path, RSClipOp::DIFFERENCE, true);
 }
 
 void PatternLockModifier::UpdateBoundsRect()

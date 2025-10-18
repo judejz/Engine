@@ -137,7 +137,7 @@ CConfiguration CreateCConfiguration(const Configuration& configuration)
     // std::string fontSizeScale = configuration.GetItem(OHOS::AAFwk::GlobalConfigurationKey::SYSTEM_FONT_SIZE_SCALE);
     // cfg.fontSizeScale = fontSizeScale == "" ? 1.0 : std::stod(fontSizeScale);
     // std::string fontWeightScale = configuration.GetItem(
-    //     OHOS::AAFwk::GlobalConfigurationKey::SYSTEM_CJMP_FONT_WEIGHT_SCALE);
+    //     OHOS::AAFwk::GlobalConfigurationKey::SYSTEM_FONT_WEIGHT_SCALE);
     // cfg.fontWeightScale = fontWeightScale == "" ? 1.0 : std::stod(fontWeightScale);
     // cfg.mcc = CreateCStringFromString(configuration.GetItem(OHOS::AAFwk::GlobalConfigurationKey::SYSTEM_MCC));
     // cfg.mnc = CreateCStringFromString(configuration.GetItem(OHOS::AAFwk::GlobalConfigurationKey::SYSTEM_MNC));

@@ -117,7 +117,7 @@ RefPtr<FrameNode> AppBarView::BuildMenuBarRow()
     // background color
     renderContext->UpdateBackgroundColor(Color::TRANSPARENT);
     // hit test mode
-    menuBarRow->SetHitTestMode(CJMP_HitTestMode::HTMTRANSPARENT_SELF);
+    menuBarRow->SetHitTestMode(HitTestMode::HTMTRANSPARENT_SELF);
 
     menuBarRow->MarkModifyDone();
     return menuBarRow;

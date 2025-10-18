@@ -22,32 +22,32 @@ namespace OHOS::Ace::NG::NodeModifier {
 const ArkUICommonModifier* GetCommonModifier();
 const CJUICommonModifier* GetCJUICommonModifier();
 
-void SetOnAppear(CJMP_ArkUINodeHandle node, void* extraParam);
-void SetOnDisappear(CJMP_ArkUINodeHandle node, void* extraParam);
-void SetOnAttach(CJMP_ArkUINodeHandle node, void* extraParam);
-void SetOnDetach(CJMP_ArkUINodeHandle node, void* extraParam);
-void SetOnFocus(CJMP_ArkUINodeHandle node, void* extraParam);
-void SetOnBlur(CJMP_ArkUINodeHandle node, void* extraParam);
-void SetOnAreaChange(CJMP_ArkUINodeHandle node, void* extraParam);
-void SetOnClick(CJMP_ArkUINodeHandle node, void* extraParam);
-void SetOnTouch(CJMP_ArkUINodeHandle node, void* extraParam);
-void SetOnTouchIntercept(CJMP_ArkUINodeHandle node, void* extraParam);
-void SetOnHover(CJMP_ArkUINodeHandle node, void* extraParam);
-void SetOnMouse(CJMP_ArkUINodeHandle node, void* extraParam);
-void SetOnAccessibilityActions(CJMP_ArkUINodeHandle node, void* extraParam);
+void SetOnAppear(ArkUINodeHandle node, void* extraParam);
+void SetOnDisappear(ArkUINodeHandle node, void* extraParam);
+void SetOnAttach(ArkUINodeHandle node, void* extraParam);
+void SetOnDetach(ArkUINodeHandle node, void* extraParam);
+void SetOnFocus(ArkUINodeHandle node, void* extraParam);
+void SetOnBlur(ArkUINodeHandle node, void* extraParam);
+void SetOnAreaChange(ArkUINodeHandle node, void* extraParam);
+void SetOnClick(ArkUINodeHandle node, void* extraParam);
+void SetOnTouch(ArkUINodeHandle node, void* extraParam);
+void SetOnTouchIntercept(ArkUINodeHandle node, void* extraParam);
+void SetOnHover(ArkUINodeHandle node, void* extraParam);
+void SetOnMouse(ArkUINodeHandle node, void* extraParam);
+void SetOnAccessibilityActions(ArkUINodeHandle node, void* extraParam);
 
-void ResetOnAppear(CJMP_ArkUINodeHandle node);
-void ResetOnDisappear(CJMP_ArkUINodeHandle node);
-void ResetOnAttach(CJMP_ArkUINodeHandle node);
-void ResetOnDetach(CJMP_ArkUINodeHandle node);
-void ResetOnFocus(CJMP_ArkUINodeHandle node);
-void ResetOnBlur(CJMP_ArkUINodeHandle node);
-void ResetOnAreaChange(CJMP_ArkUINodeHandle node);
-void ResetOnVisibleAreaChange(CJMP_ArkUINodeHandle node);
-void ResetOnClick(CJMP_ArkUINodeHandle node);
-void ResetOnTouch(CJMP_ArkUINodeHandle node);
-void ResetOnTouchIntercept(CJMP_ArkUINodeHandle node);
-void ResetOnHover(CJMP_ArkUINodeHandle node);
-void ResetOnMouse(CJMP_ArkUINodeHandle node);
+void ResetOnAppear(ArkUINodeHandle node);
+void ResetOnDisappear(ArkUINodeHandle node);
+void ResetOnAttach(ArkUINodeHandle node);
+void ResetOnDetach(ArkUINodeHandle node);
+void ResetOnFocus(ArkUINodeHandle node);
+void ResetOnBlur(ArkUINodeHandle node);
+void ResetOnAreaChange(ArkUINodeHandle node);
+void ResetOnVisibleAreaChange(ArkUINodeHandle node);
+void ResetOnClick(ArkUINodeHandle node);
+void ResetOnTouch(ArkUINodeHandle node);
+void ResetOnTouchIntercept(ArkUINodeHandle node);
+void ResetOnHover(ArkUINodeHandle node);
+void ResetOnMouse(ArkUINodeHandle node);
 } // namespace OHOS::Ace::NG::NodeModifier
 #endif // FRAMEWORKS_CORE_INTERFACES_NATIVE_NODE_NODE_COMMON_MODIFIER_H

@@ -42,22 +42,22 @@ inline T1* ConvertToFontCollection(T2* ptr)
     return reinterpret_cast<T1*>(ptr);
 }
 
-CJMP_Drawing_FontCollection* CJMP_Drawing_CreateFontCollection(void)
+OH_Drawing_FontCollection* OH_Drawing_CreateFontCollection(void)
 {
 #ifndef USE_GRAPHIC_TEXT_GINE
-    CJMP_Drawing_FontCollection* fc = (CJMP_Drawing_FontCollection*)new rosen::FontCollection;
+    OH_Drawing_FontCollection* fc = (OH_Drawing_FontCollection*)new rosen::FontCollection;
 #else
 #ifndef USE_TEXGINE
-    CJMP_Drawing_FontCollection* fc = (CJMP_Drawing_FontCollection*)new OHOS::Rosen::AdapterTxt::FontCollection;
+    OH_Drawing_FontCollection* fc = (OH_Drawing_FontCollection*)new OHOS::Rosen::AdapterTxt::FontCollection;
 #else
-    CJMP_Drawing_FontCollection* fc = (CJMP_Drawing_FontCollection*)new OHOS::Rosen::AdapterTextEngine::FontCollection;
+    OH_Drawing_FontCollection* fc = (OH_Drawing_FontCollection*)new OHOS::Rosen::AdapterTextEngine::FontCollection;
 #endif
 #endif
     objectMgr->AddObject(fc);
     return fc;
 }
 
-CJMP_Drawing_FontCollection* CJMP_Drawing_CreateSharedFontCollection(void)
+OH_Drawing_FontCollection* OH_Drawing_CreateSharedFontCollection(void)
 {
 #ifndef USE_GRAPHIC_TEXT_GINE
     auto fc = std::make_shared<rosen::FontCollection>();
@@ -68,12 +68,12 @@ CJMP_Drawing_FontCollection* CJMP_Drawing_CreateSharedFontCollection(void)
     auto fc = std::make_shared<OHOS::Rosen::AdapterTextEngine::FontCollection>();
 #endif
 #endif
-    CJMP_Drawing_FontCollection* pointer = reinterpret_cast<CJMP_Drawing_FontCollection*>(fc.get());
+    OH_Drawing_FontCollection* pointer = reinterpret_cast<OH_Drawing_FontCollection*>(fc.get());
     FontCollectionMgr::GetInstance().Insert(pointer, fc);
     return pointer;
 }
 
-void CJMP_Drawing_DestroyFontCollection(CJMP_Drawing_FontCollection* fontCollection)
+void OH_Drawing_DestroyFontCollection(OH_Drawing_FontCollection* fontCollection)
 {
     if (!fontCollection) {
         return;
@@ -97,7 +97,7 @@ void CJMP_Drawing_DestroyFontCollection(CJMP_Drawing_FontCollection* fontCollect
 #endif
 }
 
-void CJMP_Drawing_DisableFontCollectionFallback(CJMP_Drawing_FontCollection* fontCollection)
+void OH_Drawing_DisableFontCollectionFallback(OH_Drawing_FontCollection* fontCollection)
 {
     if (!fontCollection) {
         return;
@@ -105,7 +105,7 @@ void CJMP_Drawing_DisableFontCollectionFallback(CJMP_Drawing_FontCollection* fon
     ConvertToFontCollection<OHOS::Rosen::AdapterTxt::FontCollection>(fontCollection)->DisableFallback();
 }
 
-void CJMP_Drawing_DisableFontCollectionSystemFont(CJMP_Drawing_FontCollection* fontCollection)
+void OH_Drawing_DisableFontCollectionSystemFont(OH_Drawing_FontCollection* fontCollection)
 {
 #ifndef USE_GRAPHIC_TEXT_GINE
     ConvertToFontCollection<rosen::FontCollection>(fontCollection)->DisableSystemFont();
@@ -118,7 +118,7 @@ void CJMP_Drawing_DisableFontCollectionSystemFont(CJMP_Drawing_FontCollection* f
 #endif
 }
 
-void CJMP_Drawing_ClearFontCaches(CJMP_Drawing_FontCollection* fontCollection)
+void OH_Drawing_ClearFontCaches(OH_Drawing_FontCollection* fontCollection)
 {
     if (!fontCollection) {
         return;

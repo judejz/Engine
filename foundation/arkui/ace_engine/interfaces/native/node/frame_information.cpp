@@ -20,86 +20,86 @@
 extern "C" {
 #endif
 
-CJMP_ArkUI_ImageAnimatorFrameInfo* CJMP_ArkUI_ImageAnimatorFrameInfo_CreateFromString(char* src)
+ArkUI_ImageAnimatorFrameInfo* OH_ArkUI_ImageAnimatorFrameInfo_CreateFromString(char* src)
 {
     CHECK_NULL_RETURN(src, nullptr);
-    CJMP_ArkUI_ImageAnimatorFrameInfo* imageInfo = new CJMP_ArkUI_ImageAnimatorFrameInfo;
+    ArkUI_ImageAnimatorFrameInfo* imageInfo = new ArkUI_ImageAnimatorFrameInfo;
     imageInfo->src = src;
     imageInfo->drawableDescriptor = nullptr;
     return imageInfo;
 }
 
-CJMP_ArkUI_ImageAnimatorFrameInfo* CJMP_ArkUI_ImageAnimatorFrameInfo_CreateFromDrawableDescriptor(
-    CJMP_ArkUI_DrawableDescriptor* drawable)
+ArkUI_ImageAnimatorFrameInfo* OH_ArkUI_ImageAnimatorFrameInfo_CreateFromDrawableDescriptor(
+    ArkUI_DrawableDescriptor* drawable)
 {
     CHECK_NULL_RETURN(drawable, nullptr);
-    CJMP_ArkUI_ImageAnimatorFrameInfo* imageInfo = new CJMP_ArkUI_ImageAnimatorFrameInfo;
+    ArkUI_ImageAnimatorFrameInfo* imageInfo = new ArkUI_ImageAnimatorFrameInfo;
     imageInfo->src = "";
     imageInfo->drawableDescriptor = drawable;
     return imageInfo;
 }
 
-void CJMP_ArkUI_ImageAnimatorFrameInfo_Dispose(CJMP_ArkUI_ImageAnimatorFrameInfo* imageInfo)
+void OH_ArkUI_ImageAnimatorFrameInfo_Dispose(ArkUI_ImageAnimatorFrameInfo* imageInfo)
 {
     CHECK_NULL_VOID(imageInfo);
     delete imageInfo;
 }
 
-void CJMP_ArkUI_ImageAnimatorFrameInfo_SetWidth(CJMP_ArkUI_ImageAnimatorFrameInfo* imageInfo, int32_t width)
+void OH_ArkUI_ImageAnimatorFrameInfo_SetWidth(ArkUI_ImageAnimatorFrameInfo* imageInfo, int32_t width)
 {
     CHECK_NULL_VOID(imageInfo);
     imageInfo->width = width;
 }
 
-int32_t CJMP_ArkUI_ImageAnimatorFrameInfo_GetWidth(CJMP_ArkUI_ImageAnimatorFrameInfo* imageInfo)
+int32_t OH_ArkUI_ImageAnimatorFrameInfo_GetWidth(ArkUI_ImageAnimatorFrameInfo* imageInfo)
 {
     CHECK_NULL_RETURN(imageInfo, 0);
     return imageInfo->width.value_or(0);
 }
 
-void CJMP_ArkUI_ImageAnimatorFrameInfo_SetHeight(CJMP_ArkUI_ImageAnimatorFrameInfo* imageInfo, int32_t height)
+void OH_ArkUI_ImageAnimatorFrameInfo_SetHeight(ArkUI_ImageAnimatorFrameInfo* imageInfo, int32_t height)
 {
     CHECK_NULL_VOID(imageInfo);
     imageInfo->height = height;
 }
 
-int32_t CJMP_ArkUI_ImageAnimatorFrameInfo_GetHeight(CJMP_ArkUI_ImageAnimatorFrameInfo* imageInfo)
+int32_t OH_ArkUI_ImageAnimatorFrameInfo_GetHeight(ArkUI_ImageAnimatorFrameInfo* imageInfo)
 {
     CHECK_NULL_RETURN(imageInfo, 0);
     return imageInfo->height.value_or(0);
 }
 
-void CJMP_ArkUI_ImageAnimatorFrameInfo_SetTop(CJMP_ArkUI_ImageAnimatorFrameInfo* imageInfo, int32_t top)
+void OH_ArkUI_ImageAnimatorFrameInfo_SetTop(ArkUI_ImageAnimatorFrameInfo* imageInfo, int32_t top)
 {
     CHECK_NULL_VOID(imageInfo);
     imageInfo->top = top;
 }
 
-int32_t CJMP_ArkUI_ImageAnimatorFrameInfo_GetTop(CJMP_ArkUI_ImageAnimatorFrameInfo* imageInfo)
+int32_t OH_ArkUI_ImageAnimatorFrameInfo_GetTop(ArkUI_ImageAnimatorFrameInfo* imageInfo)
 {
     CHECK_NULL_RETURN(imageInfo, 0);
     return imageInfo->top.value_or(0);
 }
 
-void CJMP_ArkUI_ImageAnimatorFrameInfo_SetLeft(CJMP_ArkUI_ImageAnimatorFrameInfo* imageInfo, int32_t left)
+void OH_ArkUI_ImageAnimatorFrameInfo_SetLeft(ArkUI_ImageAnimatorFrameInfo* imageInfo, int32_t left)
 {
     CHECK_NULL_VOID(imageInfo);
     imageInfo->left = left;
 }
 
-int32_t CJMP_ArkUI_ImageAnimatorFrameInfo_GetLeft(CJMP_ArkUI_ImageAnimatorFrameInfo* imageInfo)
+int32_t OH_ArkUI_ImageAnimatorFrameInfo_GetLeft(ArkUI_ImageAnimatorFrameInfo* imageInfo)
 {
     CHECK_NULL_RETURN(imageInfo, 0);
     return imageInfo->left.value_or(0);
 }
 
-void CJMP_ArkUI_ImageAnimatorFrameInfo_SetDuration(CJMP_ArkUI_ImageAnimatorFrameInfo* imageInfo, int32_t duration)
+void OH_ArkUI_ImageAnimatorFrameInfo_SetDuration(ArkUI_ImageAnimatorFrameInfo* imageInfo, int32_t duration)
 {
     CHECK_NULL_VOID(imageInfo);
     imageInfo->duration = duration;
 }
 
-int32_t CJMP_ArkUI_ImageAnimatorFrameInfo_GetDuration(CJMP_ArkUI_ImageAnimatorFrameInfo* imageInfo)
+int32_t OH_ArkUI_ImageAnimatorFrameInfo_GetDuration(ArkUI_ImageAnimatorFrameInfo* imageInfo)
 {
     CHECK_NULL_RETURN(imageInfo, 0);
     return imageInfo->duration.value_or(0);

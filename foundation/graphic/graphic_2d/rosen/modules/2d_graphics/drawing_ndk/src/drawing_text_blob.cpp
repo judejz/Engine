@@ -30,50 +30,50 @@ using namespace Drawing;
 static std::mutex g_textBlobLockMutex;
 static std::unordered_map<void*, std::shared_ptr<TextBlob>> g_textBlobMap;
 
-static TextBlobBuilder* CastToTextBlobBuilder(CJMP_Drawing_TextBlobBuilder* cTextBlobBuilder)
+static TextBlobBuilder* CastToTextBlobBuilder(OH_Drawing_TextBlobBuilder* cTextBlobBuilder)
 {
     return reinterpret_cast<TextBlobBuilder*>(cTextBlobBuilder);
 }
 
-static const Font& CastToFont(const CJMP_Drawing_Font& cFont)
+static const Font& CastToFont(const OH_Drawing_Font& cFont)
 {
     return reinterpret_cast<const Font&>(cFont);
 }
 
-static TextBlob* CastToTextBlob(CJMP_Drawing_TextBlob* cTextBlob)
+static TextBlob* CastToTextBlob(OH_Drawing_TextBlob* cTextBlob)
 {
     return reinterpret_cast<TextBlob*>(cTextBlob);
 }
 
-static const TextBlob* CastToTextBlob(const CJMP_Drawing_TextBlob* cTextBlob)
+static const TextBlob* CastToTextBlob(const OH_Drawing_TextBlob* cTextBlob)
 {
     return reinterpret_cast<const TextBlob*>(cTextBlob);
 }
 
-static const Rect* CastToRect(const CJMP_Drawing_Rect* cRect)
+static const Rect* CastToRect(const OH_Drawing_Rect* cRect)
 {
     return reinterpret_cast<const Rect*>(cRect);
 }
 
-static const Point CastToPoint(const CJMP_Drawing_Point2D& cPoint)
+static const Point CastToPoint(const OH_Drawing_Point2D& cPoint)
 {
     return { cPoint.x, cPoint.y };
 }
 
-CJMP_Drawing_TextBlobBuilder* CJMP_Drawing_TextBlobBuilderCreate()
+OH_Drawing_TextBlobBuilder* OH_Drawing_TextBlobBuilderCreate()
 {
-    return (CJMP_Drawing_TextBlobBuilder*)new TextBlobBuilder;
+    return (OH_Drawing_TextBlobBuilder*)new TextBlobBuilder;
 }
 
-CJMP_Drawing_TextBlob* CJMP_Drawing_TextBlobCreateFromText(
-    const void* text, size_t byteLength, const CJMP_Drawing_Font* cFont, CJMP_Drawing_TextEncoding cTextEncoding)
+OH_Drawing_TextBlob* OH_Drawing_TextBlobCreateFromText(
+    const void* text, size_t byteLength, const OH_Drawing_Font* cFont, OH_Drawing_TextEncoding cTextEncoding)
 {
     if (text == nullptr || cFont == nullptr) {
-        g_drawingErrorCode = CJMP_DRAWING_ERROR_INVALID_PARAMETER;
+        g_drawingErrorCode = OH_DRAWING_ERROR_INVALID_PARAMETER;
         return nullptr;
     }
-    if (cTextEncoding < CJMP_TEXT_ENCODING_UTF8 || cTextEncoding > CJMP_TEXT_ENCODING_GLYPH_ID) {
-        g_drawingErrorCode = CJMP_DRAWING_ERROR_PARAMETER_OUT_OF_RANGE;
+    if (cTextEncoding < TEXT_ENCODING_UTF8 || cTextEncoding > TEXT_ENCODING_GLYPH_ID) {
+        g_drawingErrorCode = OH_DRAWING_ERROR_PARAMETER_OUT_OF_RANGE;
         return nullptr;
     }
     const Font& font = CastToFont(*cFont);
@@ -84,18 +84,18 @@ CJMP_Drawing_TextBlob* CJMP_Drawing_TextBlobCreateFromText(
     }
     std::lock_guard<std::mutex> lock(g_textBlobLockMutex);
     g_textBlobMap.insert({ textBlob.get(), textBlob });
-    return (CJMP_Drawing_TextBlob*)textBlob.get();
+    return (OH_Drawing_TextBlob*)textBlob.get();
 }
 
-CJMP_Drawing_TextBlob* CJMP_Drawing_TextBlobCreateFromPosText(const void* text, size_t byteLength,
-    CJMP_Drawing_Point2D* cPoints, const CJMP_Drawing_Font* cFont, CJMP_Drawing_TextEncoding cTextEncoding)
+OH_Drawing_TextBlob* OH_Drawing_TextBlobCreateFromPosText(const void* text, size_t byteLength,
+    OH_Drawing_Point2D* cPoints, const OH_Drawing_Font* cFont, OH_Drawing_TextEncoding cTextEncoding)
 {
     if (text == nullptr || cFont == nullptr || cPoints == nullptr || byteLength == 0) {
-        g_drawingErrorCode = CJMP_DRAWING_ERROR_INVALID_PARAMETER;
+        g_drawingErrorCode = OH_DRAWING_ERROR_INVALID_PARAMETER;
         return nullptr;
     }
-    if (cTextEncoding < CJMP_TEXT_ENCODING_UTF8 || cTextEncoding > CJMP_TEXT_ENCODING_GLYPH_ID) {
-        g_drawingErrorCode = CJMP_DRAWING_ERROR_PARAMETER_OUT_OF_RANGE;
+    if (cTextEncoding < TEXT_ENCODING_UTF8 || cTextEncoding > TEXT_ENCODING_GLYPH_ID) {
+        g_drawingErrorCode = OH_DRAWING_ERROR_PARAMETER_OUT_OF_RANGE;
         return nullptr;
     }
     const Font& font = CastToFont(*cFont);
@@ -119,18 +119,18 @@ CJMP_Drawing_TextBlob* CJMP_Drawing_TextBlobCreateFromPosText(const void* text, 
     std::lock_guard<std::mutex> lock(g_textBlobLockMutex);
     g_textBlobMap.insert({ textBlob.get(), textBlob });
     delete[] pts;
-    return (CJMP_Drawing_TextBlob*)textBlob.get();
+    return (OH_Drawing_TextBlob*)textBlob.get();
 }
 
-CJMP_Drawing_TextBlob* CJMP_Drawing_TextBlobCreateFromString(
-    const char* str, const CJMP_Drawing_Font* cFont, CJMP_Drawing_TextEncoding cTextEncoding)
+OH_Drawing_TextBlob* OH_Drawing_TextBlobCreateFromString(
+    const char* str, const OH_Drawing_Font* cFont, OH_Drawing_TextEncoding cTextEncoding)
 {
     if (str == nullptr || cFont == nullptr) {
-        g_drawingErrorCode = CJMP_DRAWING_ERROR_INVALID_PARAMETER;
+        g_drawingErrorCode = OH_DRAWING_ERROR_INVALID_PARAMETER;
         return nullptr;
     }
-    if (cTextEncoding < CJMP_TEXT_ENCODING_UTF8 || cTextEncoding > CJMP_TEXT_ENCODING_GLYPH_ID) {
-        g_drawingErrorCode = CJMP_DRAWING_ERROR_PARAMETER_OUT_OF_RANGE;
+    if (cTextEncoding < TEXT_ENCODING_UTF8 || cTextEncoding > TEXT_ENCODING_GLYPH_ID) {
+        g_drawingErrorCode = OH_DRAWING_ERROR_PARAMETER_OUT_OF_RANGE;
         return nullptr;
     }
     const Font& font = CastToFont(*cFont);
@@ -140,59 +140,59 @@ CJMP_Drawing_TextBlob* CJMP_Drawing_TextBlobCreateFromString(
     }
     std::lock_guard<std::mutex> lock(g_textBlobLockMutex);
     g_textBlobMap.insert({ textBlob.get(), textBlob });
-    return (CJMP_Drawing_TextBlob*)textBlob.get();
+    return (OH_Drawing_TextBlob*)textBlob.get();
 }
 
-void CJMP_Drawing_TextBlobGetBounds(CJMP_Drawing_TextBlob* cTextBlob, CJMP_Drawing_Rect* cRect)
+void OH_Drawing_TextBlobGetBounds(OH_Drawing_TextBlob* cTextBlob, OH_Drawing_Rect* cRect)
 {
     Rect* outRect = const_cast<Rect*>(CastToRect(cRect));
     if (outRect == nullptr) {
-        g_drawingErrorCode = CJMP_DRAWING_ERROR_INVALID_PARAMETER;
+        g_drawingErrorCode = OH_DRAWING_ERROR_INVALID_PARAMETER;
         return;
     }
     TextBlob* textblob = CastToTextBlob(cTextBlob);
     if (textblob == nullptr) {
-        g_drawingErrorCode = CJMP_DRAWING_ERROR_INVALID_PARAMETER;
+        g_drawingErrorCode = OH_DRAWING_ERROR_INVALID_PARAMETER;
         return;
     }
     std::shared_ptr<Rect> rect = textblob->Bounds();
     if (rect == nullptr) {
-        g_drawingErrorCode = CJMP_DRAWING_ERROR_INVALID_PARAMETER;
+        g_drawingErrorCode = OH_DRAWING_ERROR_INVALID_PARAMETER;
         return;
     }
     *outRect = Rect(rect->GetLeft(), rect->GetTop(), rect->GetRight(), rect->GetBottom());
 }
 
-uint32_t CJMP_Drawing_TextBlobUniqueID(const CJMP_Drawing_TextBlob* cTextBlob)
+uint32_t OH_Drawing_TextBlobUniqueID(const OH_Drawing_TextBlob* cTextBlob)
 {
     if (cTextBlob == nullptr) {
-        g_drawingErrorCode = CJMP_DRAWING_ERROR_INVALID_PARAMETER;
+        g_drawingErrorCode = OH_DRAWING_ERROR_INVALID_PARAMETER;
         return 0;
     }
     const TextBlob* textblob = CastToTextBlob(cTextBlob);
     return textblob->UniqueID();
 }
 
-const CJMP_Drawing_RunBuffer* CJMP_Drawing_TextBlobBuilderAllocRunPos(CJMP_Drawing_TextBlobBuilder* cTextBlobBuilder,
-    const CJMP_Drawing_Font* cFont, int32_t count, const CJMP_Drawing_Rect* cRect)
+const OH_Drawing_RunBuffer* OH_Drawing_TextBlobBuilderAllocRunPos(OH_Drawing_TextBlobBuilder* cTextBlobBuilder,
+    const OH_Drawing_Font* cFont, int32_t count, const OH_Drawing_Rect* cRect)
 {
     if (cFont == nullptr || count <= 0) {
-        g_drawingErrorCode = CJMP_DRAWING_ERROR_INVALID_PARAMETER;
+        g_drawingErrorCode = OH_DRAWING_ERROR_INVALID_PARAMETER;
         return nullptr;
     }
     TextBlobBuilder* textBlobBuilder = CastToTextBlobBuilder(cTextBlobBuilder);
     if (textBlobBuilder == nullptr) {
-        g_drawingErrorCode = CJMP_DRAWING_ERROR_INVALID_PARAMETER;
+        g_drawingErrorCode = OH_DRAWING_ERROR_INVALID_PARAMETER;
         return nullptr;
     }
-    return (const CJMP_Drawing_RunBuffer*)&textBlobBuilder->AllocRunPos(CastToFont(*cFont), count, CastToRect(cRect));
+    return (const OH_Drawing_RunBuffer*)&textBlobBuilder->AllocRunPos(CastToFont(*cFont), count, CastToRect(cRect));
 }
 
-CJMP_Drawing_TextBlob* CJMP_Drawing_TextBlobBuilderMake(CJMP_Drawing_TextBlobBuilder* cTextBlobBuilder)
+OH_Drawing_TextBlob* OH_Drawing_TextBlobBuilderMake(OH_Drawing_TextBlobBuilder* cTextBlobBuilder)
 {
     TextBlobBuilder* textBlobBuilder = CastToTextBlobBuilder(cTextBlobBuilder);
     if (textBlobBuilder == nullptr) {
-        g_drawingErrorCode = CJMP_DRAWING_ERROR_INVALID_PARAMETER;
+        g_drawingErrorCode = OH_DRAWING_ERROR_INVALID_PARAMETER;
         return nullptr;
     }
     std::shared_ptr<TextBlob> textBlob = textBlobBuilder->Make();
@@ -201,10 +201,10 @@ CJMP_Drawing_TextBlob* CJMP_Drawing_TextBlobBuilderMake(CJMP_Drawing_TextBlobBui
     }
     std::lock_guard<std::mutex> lock(g_textBlobLockMutex);
     g_textBlobMap.insert({ textBlob.get(), textBlob });
-    return (CJMP_Drawing_TextBlob*)textBlob.get();
+    return (OH_Drawing_TextBlob*)textBlob.get();
 }
 
-void CJMP_Drawing_TextBlobDestroy(CJMP_Drawing_TextBlob* cTextBlob)
+void OH_Drawing_TextBlobDestroy(OH_Drawing_TextBlob* cTextBlob)
 {
     std::lock_guard<std::mutex> lock(g_textBlobLockMutex);
     auto it = g_textBlobMap.find(cTextBlob);
@@ -214,7 +214,7 @@ void CJMP_Drawing_TextBlobDestroy(CJMP_Drawing_TextBlob* cTextBlob)
     g_textBlobMap.erase(it);
 }
 
-void CJMP_Drawing_TextBlobBuilderDestroy(CJMP_Drawing_TextBlobBuilder* cTextBlobBuilder)
+void OH_Drawing_TextBlobBuilderDestroy(OH_Drawing_TextBlobBuilder* cTextBlobBuilder)
 {
     if (!cTextBlobBuilder) {
         return;

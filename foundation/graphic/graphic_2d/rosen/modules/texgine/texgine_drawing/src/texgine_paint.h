@@ -57,7 +57,7 @@ public:
         COLOR_BURN,
         HARD_LIGHT,
         SOFT_LIGHT,
-        CJMP_DIFFERENCE,
+        DIFFERENCE,
         EXCLUSION,
         MULTIPLY,
         HUE,
